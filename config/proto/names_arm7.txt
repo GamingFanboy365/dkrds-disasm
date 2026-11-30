@@ -1,0 +1,2 @@
+# <address> <name>
+0x037f8000 _start  # ARM7 stub entry

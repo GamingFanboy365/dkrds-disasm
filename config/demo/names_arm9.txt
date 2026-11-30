@@ -1,0 +1,2 @@
+# <address> <name>
+0x02000850 _start  # crt0 entry (header ARM9 entry point)

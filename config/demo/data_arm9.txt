@@ -1,0 +1,2 @@
+# start end  -- regions never decoded as code
+0x02008de4 0x02240560  # Actimagine VX video stream(s) (two VXDS headers: 0x02008DE4, 0x0216F770) up to end of .main

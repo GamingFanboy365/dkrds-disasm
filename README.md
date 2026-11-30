@@ -1,0 +1,114 @@
+# Diddy Kong Racing DS disassembly
+
+A matching disassembly of **Diddy Kong Racing DS** (Rare, 2007) for the
+Nintendo DS, covering four builds:
+
+| key | build |
+|---|---|
+| `usa`   | Diddy Kong Racing DS (USA), `AWDE` |
+| `eur`   | Diddy Kong Racing DS (Europe) (En,Fr,De,Es,It), `AWDP` |
+| `demo`  | Diddy Kong Racing DS - Video (USA) (DS Download Station multiboot demo) |
+| `proto` | `NitroDefault.bin`, a May 2004 "TEST CAR" prototype (IS-NITRO image) |
+
+Every code module (ARM9 static binary + ITCM/DTCM autoloads, all ARM9
+overlays, ARM7) is disassembled into GNU-as source that reassembles
+byte-for-byte, and the ROMs rebuild to the original SHA-1s.
+
+## Progress
+
+<!-- progress:start -->
+**Project completion: 32.1%** `######--------------`
+
+| Version | Overall | Matching rebuild | Functions named | File formats documented | Bytes decoded as code | Raw-encoded insns |
+|---|---|---|---|---|---|---|
+| USA (AWDE) | **34.0%** `#######-------------` | 100% (10/10 modules) | 0.0% (2/11591) | 20% | 63.3% (0x118a72/0x1bb534) | 480 |
+| Europe (AWDP) | **34.0%** `#######-------------` | 100% (10/10 modules) | 0.0% (2/11608) | 20% | 63.1% (0x11a75a/0x1bf4b4) | 478 |
+| Download Station video demo | **30.1%** `######--------------` | 100% (2/2 modules) | 0.1% (2/1711) | 0% | 7.5% (0x2ecda/0x270ab8) | 7 |
+| May 2004 "TEST CAR" prototype | **30.4%** `######--------------` | 100% (2/2 modules) | 0.7% (2/282) | 0% | 12.3% (0xb89e/0x5de14) | 17 |
+
+Overall = 30% matching rebuild + 50% functions named + 20% file formats documented (`make progress` recomputes this table).
+<!-- progress:end -->
+
+What the columns mean:
+
+- **Matching rebuild** -- code modules whose assembled output is identical
+  to the original binary.
+- **Functions named** -- functions with a real name in
+  `config/<ver>/names_<module>.txt` instead of `func_XXXXXXXX`. This is the
+  long tail of the project.
+- **File formats documented** -- see [`docs/formats.md`](docs/formats.md).
+- **Bytes decoded as code** -- share of each module's bytes disassembled as
+  instructions (the rest is data: rodata, literal pools, tables, the demo's
+  video stream...). Informational, not expected to reach 100%.
+- **Raw-encoded insns** -- instructions kept as `.inst`/`.short` with the
+  decoded text in a comment, because GNU as cannot express that exact
+  encoding (e.g. ARMv4/v5-unpredictable hi-register forms, branches into
+  undecoded bytes) or because they sit in code that was decoded from data.
+
+## Unused content
+
+Findings are collected in [`docs/unused.md`](docs/unused.md) (verified
+from the ROM/disassembly) and [`docs/research_leads.md`](docs/research_leads.md)
+(leads not yet confirmed). Version notes are in [`docs/versions.md`](docs/versions.md).
+
+## Building
+
+Requirements: Python 3.9+ with `capstone` (only needed to regenerate the
+disassembly) and GNU binutils for ARM (`arm-none-eabi-as`, `-ld`,
+`-objcopy`; e.g. `apt install binutils-arm-none-eabi`).
+
+1. Put your own dumps in `baserom/` (names and SHA-1s in
+   [`baserom/README.md`](baserom/README.md)). Nothing derived from the ROMs
+   besides the disassembly text is committed; data blobs are pulled from
+   your baserom at build time via `.incbin`.
+2. `make extract` -- split each ROM into `build/<ver>/extract/`.
+3. `make` (or `make VER=usa`) -- assemble and link every module, compare it
+   with the original, and rebuild `build/<ver>/dkrds_<ver>.nds`, checking
+   the SHA-1.
+
+## Layout
+
+```
+asm/<ver>/<module>.s        top-level source per module (includes the chunks)
+asm/<ver>/<module>/*.s      code + data, split at function boundaries
+asm/<ver>/<module>.ld       linker script (segment VMAs/LMAs)
+asm/<ver>/<module>_ext.inc  addresses in other modules
+config/<ver>/               symbol lists, stats, names, raw-instruction lists
+include/macros.inc          shared assembler macros
+tools/                      extractor, disassembler, verifier, ROM builder
+docs/                       formats, versions, unused content
+```
+
+Modules: `arm9` (sections `.main`, `.itcm`, `.dtcm`, `.autoload_list`),
+`ov00`-`ov07` (USA/EUR), `arm7` (`.main`, `.wram`, `.mainmem`, ...).
+Symbols are named after their address: `func_02001234`, `data_...`,
+`ov05_func_...`, `arm7_func_...`; local branch targets are `.L...`.
+
+## Tools
+
+| tool | purpose |
+|---|---|
+| `tools/extract.py <ver>` | split a baserom; records every region and gap so the ROM can be rebuilt exactly |
+| `tools/rombuild.py <ver> <out> [--override part=file]` | rebuild a ROM from parts |
+| `tools/disasm.py <ver> [module...]` | regenerate `asm/<ver>` (recursive descent + prologue/pointer sweep, entropy filter for packed data) |
+| `tools/verify.py <ver> [--fix]` | assemble/link/compare; `--fix` records non-round-tripping instructions as raw |
+| `tools/regen.sh <ver>` | disasm + verify loop until everything matches |
+| `tools/unref_funcs.py <ver>` | list functions nothing refers to (dead-code candidates) |
+| `tools/unref_files.py <ver>` | list filesystem files whose names never appear in code |
+| `tools/progress.py` | update the progress table above |
+
+To name a function, add `<address> <name>` to
+`config/<ver>/names_<module>.txt` and run `tools/regen.sh <ver>`.
+
+## Roadmap
+
+1. Name SDK / DWC / GameSpy library functions (assert strings give many
+   source file and function names).
+2. Name game functions; map the scene table and level loader.
+3. Document `assets.bin` and the remaining formats.
+4. Asset extractor (once the formats above are understood).
+
+## Legal
+
+This repository contains no ROM data. You need your own legally obtained
+copies of the games to build anything.

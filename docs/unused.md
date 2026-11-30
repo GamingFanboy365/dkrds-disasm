@@ -1,0 +1,115 @@
+# Unused content
+
+Everything here was checked against the ROMs / the disassembly in this
+repository. Leads that still need checking live in
+[`research_leads.md`](research_leads.md). Addresses are USA unless noted.
+
+## Unreferenced level files (USA and EUR)
+
+The game opens levels by file name: the names of every level it can load
+are stored as strings in the ARM9 binary (`ALWAYS_LOADED.lev`, hubs,
+bosses, the scene table at `0x0208D1B4`) and in overlays 0 (races,
+battles), 2 (front end: `ESRB_SCREEN`, `LEVEL_TRACK_SELECT`,
+`LEVEL_FE_*`, ...), 4 (cutscenes) and 7 (`LEVEL_FE_WISHES`,
+`Character_Select`). The following `.lev` files exist in `game/` but
+their names appear in **no** code module of either retail version
+(`tools/unref_files.py`):
+
+| file | assets | object IDs | notes |
+|---|---|---|---|
+| `ARTUROTESTLEVEL.lev` | 211 | 34 | developer test map ("Arturo") |
+| `BENTESTLEVEL.lev` | 221 | 12 | developer test map ("Ben") |
+| `ROBTESTLEVEL.lev` | 33 | 0 | developer test map ("Rob"); the prototype's `carRob_Mat2` material may be the same Rob |
+| `TREVTESTLEVEL.lev` | 12 | 0 | developer test map ("Trev") |
+| `SFXTESTLEVEL.lev` | 1 | 229 | sound-effect test: one asset, but instantiates 229 object types |
+| `LEVEL_DEBUG_MENU.lev` | 40 | 0 | assets for a debug menu (IDs 0x08-0x2C, 0x65, 0xB82, 0xF5D, 0x11C2) |
+| `LEVEL_TEXT_MENU.lev` | 1 | 0 | text-only menu (asset `0x030A`) |
+| `LEVEL_DWC_TEST.lev` | 262 | 0 | Nintendo Wi-Fi Connection (DWC) test |
+| `LEVEL_MB_TEST.lev` | 45 | 0 | multiboot (Download Play) test |
+| `LEVEL_DL_MINIGAMES.lev` | 29 | 5 | download-play minigames screen |
+| `ALL_TRACKS_1.lev` / `ALL_TRACKS_2.lev` | 51 / 24 | 0 | asset bundles spanning the tracks |
+| `LEVEL_INTRO_PART2.lev` | 12 | 0 | second part of the intro |
+| `LEVEL_STORY_PART2.lev` / `LEVEL_STORY_PART3.lev` | 4 / 13 | 0 | further story scenes |
+| `wish_race_test.lev` | 488 | 136 | Wish Race test track |
+
+Caveats: a file could still be opened by FAT index rather than by name;
+`LEVEL_INTRO_PART2`/`LEVEL_STORY_PART2/3` may be reached through the scene
+table (to be confirmed once the scene table is mapped). The developer
+test maps and the debug/test menus have no route in the code at all.
+
+EUR regenerated the manifests of several of these (`SFXTESTLEVEL`,
+`LEVEL_DEBUG_MENU`, `LEVEL_DWC_TEST`, `LEVEL_MB_TEST`, `wish_race_test`),
+so they were still part of the build pipeline at release.
+
+## Debug / error text in code
+
+- ARM9: `Assertion (%s) failed in "%s", function "%s", line %d` -- the
+  assert handler is compiled in, along with the allocator failure screen:
+  `Alloc Failed (ID %d)`, `Why: Heap Corruption!`, `Why: Ran out of
+  memory!`, `Req: %db [%dkb]`, `Avail: %db [%dkb]`, `Why: Unknown!`.
+- ov05 (Wi-Fi) keeps GameSpy/DWC debug output and asserts:
+  `recv buffer size = %d`, `send buffer size = %d`,
+  `unknown connect mode %d`, `decided channel = %d`, `CMD: %s`,
+  `SENDXXXX(%s): Connection closed`, `RECVTOTL(%s): %d`, many
+  `file.c` + condition assert strings (`gpi.c`, `gpiBuddy.c`, `gt2Auth.c`,
+  `darray.c`, `hashtable.c`, ...).
+- Prototype: SDK exception screen (`**** Exception Occurred ****` plus a
+  register dump) and `End addr for car image %x`-style memory prints.
+
+## Overlay 6
+
+Overlay 6 contains no code: 277,536 bytes of zeros with a single `0x01` at
+offset 0x20, loaded into the same region as the Wi-Fi overlay. It is a
+preset memory pool rather than unused content, listed here because it
+looks like an empty overlay at first glance.
+
+## Unreferenced functions (dead-code candidates)
+
+`tools/unref_funcs.py` lists functions that no instruction, pointer or
+jump table in any module refers to; the full lists are in
+`config/<ver>/unreferenced_functions.txt`. Most are library functions
+(NitroSDK, MSL C runtime, DWC/GameSpy) that were linked in but never
+called; game functions on the list are the interesting part and will be
+annotated as they get named. Counts:
+
+<!-- unref:start -->
+| version | module | unreferenced / functions |
+|---|---|---|
+| usa | arm7 | 65 / 1101 |
+| usa | arm9 | 340 / 5614 |
+| usa | ov00 | 65 / 512 |
+| usa | ov01 | 89 / 577 |
+| usa | ov02 | 63 / 689 |
+| usa | ov03 | 48 / 533 |
+| usa | ov04 | 19 / 372 |
+| usa | ov05 | 93 / 2092 |
+| usa | ov07 | 14 / 101 |
+| eur | arm7 | 65 / 1101 |
+| eur | arm9 | 268 / 5625 |
+| eur | ov00 | 52 / 511 |
+| eur | ov01 | 73 / 576 |
+| eur | ov02 | 67 / 690 |
+| eur | ov03 | 60 / 538 |
+| eur | ov04 | 20 / 373 |
+| eur | ov05 | 93 / 2092 |
+| eur | ov07 | 14 / 102 |
+| demo | arm7 | 30 / 1018 |
+| demo | arm9 | 23 / 693 |
+| proto | arm7 | 0 / 17 |
+| proto | arm9 | 53 / 265 |
+<!-- unref:end -->
+
+Examples with recognisable strings (USA ARM9):
+
+- `func_0205d8a0` -- "Communications Error / Please power off your DS"
+  error screen.
+- `func_0205def0` -- "Cannot read data. / Turn off power and / reinsert
+  Game Card." error screen.
+- `func_0208161a` -- C runtime float formatting (`INF`/`NAN`), unused
+  printf path.
+
+## Prototype-only content
+
+See [`versions.md`](versions.md#may-2004-prototype-nitrodefaultbin): the
+whole May 2004 build is content that never shipped (Diddy Kong kart model
+test with `world_root` scene graph and `carRob_Mat2` material).

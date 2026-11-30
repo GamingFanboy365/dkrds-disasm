@@ -1,0 +1,17 @@
+_start 0x037f8000 arm
+arm7_func_037f8048 0x037f8048 arm
+arm7_func_037f80a0 0x037f80a0 arm
+arm7_func_037f81c0 0x037f81c0 thumb
+arm7_func_037f81f0 0x037f81f0 thumb
+arm7_func_037f8218 0x037f8218 thumb
+arm7_func_037f821c 0x037f821c thumb
+arm7_func_037f822c 0x037f822c thumb
+arm7_func_037f826c 0x037f826c thumb
+arm7_func_037f829a 0x037f829a thumb
+arm7_func_037f82a0 0x037f82a0 thumb
+arm7_func_037f82b0 0x037f82b0 thumb
+arm7_func_037f82c0 0x037f82c0 thumb
+arm7_func_037f82e8 0x037f82e8 thumb
+arm7_func_037f8304 0x037f8304 thumb
+arm7_func_037f8360 0x037f8360 thumb
+arm7_func_037f836a 0x037f836a thumb

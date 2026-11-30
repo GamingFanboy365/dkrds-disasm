@@ -1,0 +1,17 @@
+{
+ "_matching": true,
+ "arm7": {
+  "bytes": 1152,
+  "code_bytes": 700,
+  "functions": 17,
+  "named": 1,
+  "raw_insns": 0
+ },
+ "arm9": {
+  "bytes": 383380,
+  "code_bytes": 46562,
+  "functions": 265,
+  "named": 1,
+  "raw_insns": 0
+ }
+}

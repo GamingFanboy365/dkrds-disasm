@@ -1,0 +1,73 @@
+{
+ "_matching": true,
+ "arm7": {
+  "bytes": 155644,
+  "code_bytes": 127154,
+  "functions": 1101,
+  "named": 1,
+  "raw_insns": 0
+ },
+ "arm9": {
+  "bytes": 692152,
+  "code_bytes": 499754,
+  "functions": 5625,
+  "named": 1,
+  "raw_insns": 0
+ },
+ "ov00": {
+  "bytes": 95552,
+  "code_bytes": 74166,
+  "functions": 511,
+  "named": 0,
+  "raw_insns": 0
+ },
+ "ov01": {
+  "bytes": 86336,
+  "code_bytes": 70550,
+  "functions": 576,
+  "named": 0,
+  "raw_insns": 0
+ },
+ "ov02": {
+  "bytes": 128832,
+  "code_bytes": 95432,
+  "functions": 690,
+  "named": 0,
+  "raw_insns": 0
+ },
+ "ov03": {
+  "bytes": 59136,
+  "code_bytes": 50354,
+  "functions": 538,
+  "named": 0,
+  "raw_insns": 0
+ },
+ "ov04": {
+  "bytes": 31136,
+  "code_bytes": 16838,
+  "functions": 373,
+  "named": 0,
+  "raw_insns": 0
+ },
+ "ov05": {
+  "bytes": 273888,
+  "code_bytes": 201026,
+  "functions": 2092,
+  "named": 0,
+  "raw_insns": 0
+ },
+ "ov06": {
+  "bytes": 277536,
+  "code_bytes": 0,
+  "functions": 0,
+  "named": 0,
+  "raw_insns": 0
+ },
+ "ov07": {
+  "bytes": 31904,
+  "code_bytes": 21680,
+  "functions": 102,
+  "named": 0,
+  "raw_insns": 0
+ }
+}

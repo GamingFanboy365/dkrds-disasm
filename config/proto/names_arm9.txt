@@ -1,0 +1,2 @@
+# <address> <name>
+0x02004000 _start  # IS-NITRO image ARM9 entry
