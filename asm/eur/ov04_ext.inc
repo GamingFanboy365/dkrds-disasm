@@ -139,10 +139,10 @@
 	.type func_02041b70, %function
 	.set func_02041c00, 0x02041c00
 	.type func_02041c00, %function
-	.thumb_set func_02041c8c, 0x02041c8d
+	.thumb_set Scene_Ctor, 0x02041c8d
 	.thumb_set func_02041ca8, 0x02041ca9
-	.thumb_set func_02041cdc, 0x02041cdd
-	.thumb_set func_02041d00, 0x02041d01
+	.thumb_set Scene_Find, 0x02041cdd
+	.thumb_set Scene_GetDef, 0x02041d01
 	.thumb_set func_02041e34, 0x02041e35
 	.thumb_set func_02042c08, 0x02042c09
 	.thumb_set func_02042d7c, 0x02042d7d

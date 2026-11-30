@@ -79,7 +79,7 @@ ov03_func_020e4b24: @ 0x020e4b24
 	blx func_020762e8
 	ldr r0, ov03_data_020e4eec @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_02041d00
+	bl Scene_GetDef
 	str r0, [r4, #0x68]
 	ldr r1, [r0]
 	ldr r0, ov03_data_020e4ef0 @ =0x020d3550

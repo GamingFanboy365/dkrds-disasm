@@ -61,7 +61,7 @@ ov01_func_020e2204: @ 0x020e2204
 	str r1, [r0]
 	ldr r0, ov01_data_020e25b0 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_02041848
+	bl Scene_GetDef
 	adds r1, r4, #0
 	adds r1, #0xa0
 	str r0, [r1]

@@ -42,9 +42,15 @@ open lead.
    credits, `0xBA` possibly an unused alternate ending cutscene,
    `0xC0`-`0xC3` the four DK Island tracks (`0xC4`-`0xC7` token tussle
    variants, `0xC8`-`0xCB` again), `0x192`-`0x195` DK Island tracks,
-   `0x204` ESRB screen. Many other values hang the game. To confirm: find
-   the scene table in the disassembly and check which entries have no
-   caller.
+   `0x204` ESRB screen. Many other values hang the game.
+   **Verified/corrected** by the recovered scene table
+   ([`scenes.md`](scenes.md)): IDs run `0x01`-`0xD0` and ESRB is `0xCC`; no
+   scene definition uses the larger values above (`0x138`, `0x144`,
+   `0x192`-`0x195`, `0x204`), so some other code must interpret them
+   (still unresolved). `0x15`-`0x28` and `0x3D`-`0x50`
+   are races, `0x29`-`0x3C` Balloon Touch Challenges, `0x51`-`0x64` a third
+   race variant in ov00, `0x65`-`0x78` reverse BTC (files missing, hence
+   the hangs), `0xBA` is `LEVEL_WIZPIG2DEFEATEDPART3.lev`.
 3. **assets.bin graphics** (asset IDs inside the big archive):
    - `0x09B2` palette + `0x09B3`/`0x09B4` top/bottom of an unused T.T.
      picture frame.

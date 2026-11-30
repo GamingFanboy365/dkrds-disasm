@@ -3850,7 +3850,7 @@ func_0208d128: @ 0x0208d128
 	push {r3, lr}
 	ldr r0, data_0208d144 @ =0x020d4dc8
 	ldr r1, data_0208d148 @ =0x0209b4b4
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d14c @ =0x0209b4b0
 	ldr r0, data_0208d150 @ =0x020d4db8
 	ldr r2, data_0208d154 @ =0x020d4dbc
@@ -3877,7 +3877,7 @@ func_0208d15c: @ 0x0208d15c
 	push {r3, lr}
 	ldr r0, data_0208d1f0 @ =0x020d4e98
 	ldr r1, data_0208d1f4 @ =0x0208e720
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d1f8 @ =0x0209b57c
 	ldr r0, data_0208d1fc @ =0x020d4e30
 	ldr r2, data_0208d200 @ =0x020d4e48
@@ -3887,7 +3887,7 @@ func_0208d15c: @ 0x0208d15c
 	bl func_0208c744
 	ldr r0, data_0208d208 @ =0x020d4ec8
 	ldr r1, data_0208d20c @ =0x0208e768
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d1f8 @ =0x0209b57c
 	ldr r0, data_0208d210 @ =0x020d4eb0
 	ldr r2, data_0208d214 @ =0x020d4e6c
@@ -3897,7 +3897,7 @@ func_0208d15c: @ 0x0208d15c
 	bl func_0208c744
 	ldr r0, data_0208d218 @ =0x020d4e78
 	ldr r1, data_0208d21c @ =0x0208e78c
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d1f8 @ =0x0209b57c
 	ldr r0, data_0208d1fc @ =0x020d4e30
 	ldr r2, data_0208d220 @ =0x020d4e54
@@ -3907,7 +3907,7 @@ func_0208d15c: @ 0x0208d15c
 	bl func_0208c744
 	ldr r0, data_0208d224 @ =0x020d4ea8
 	ldr r1, data_0208d228 @ =0x0208e744
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d1f8 @ =0x0209b57c
 	ldr r0, data_0208d1fc @ =0x020d4e30
 	ldr r2, data_0208d22c @ =0x020d4e30
@@ -3917,7 +3917,7 @@ func_0208d15c: @ 0x0208d15c
 	bl func_0208c744
 	ldr r0, data_0208d230 @ =0x020d4e88
 	ldr r1, data_0208d234 @ =0x0208e7b0
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d1f8 @ =0x0209b57c
 	ldr r0, data_0208d1fc @ =0x020d4e30
 	ldr r2, data_0208d238 @ =0x020d4e60
@@ -3927,7 +3927,7 @@ func_0208d15c: @ 0x0208d15c
 	bl func_0208c744
 	ldr r0, data_0208d23c @ =0x020d4eb8
 	ldr r1, data_0208d240 @ =0x0208e7d4
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d1f8 @ =0x0209b57c
 	ldr r0, data_0208d210 @ =0x020d4eb0
 	ldr r2, data_0208d244 @ =0x020d4e3c
@@ -4023,7 +4023,7 @@ func_0208d290: @ 0x0208d290
 	push {r3, lr}
 	ldr r0, data_0208d650 @ =0x020d56ac
 	ldr r1, data_0208d654 @ =0x0208ec04
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d65c @ =0x020d5668
 	ldr r2, data_0208d660 @ =0x020d52c8
@@ -4033,7 +4033,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d668 @ =0x0209c1c4
 	ldr r1, data_0208d66c @ =0x0208ec28
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d670 @ =0x0209c1ac
 	ldr r2, data_0208d674 @ =0x020d5154
@@ -4043,7 +4043,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d678 @ =0x020d56ec
 	ldr r1, data_0208d67c @ =0x0208ec70
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d680 @ =0x020d56e8
 	ldr r2, data_0208d684 @ =0x020d51b4
@@ -4053,7 +4053,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d688 @ =0x020d55dc
 	ldr r1, data_0208d68c @ =0x0208ecb8
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d690 @ =0x020d5568
 	ldr r2, data_0208d694 @ =0x020d5310
@@ -4063,7 +4063,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d698 @ =0x020d54bc
 	ldr r1, data_0208d69c @ =0x0208ed00
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d6a0 @ =0x020d5468
 	ldr r2, data_0208d6a4 @ =0x020d5340
@@ -4073,7 +4073,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d6a8 @ =0x020d551c
 	ldr r1, data_0208d6ac @ =0x0208ed48
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d6b0 @ =0x020d54e8
 	ldr r2, data_0208d6b4 @ =0x020d50e8
@@ -4083,7 +4083,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d6b8 @ =0x020d54ec
 	ldr r1, data_0208d6bc @ =0x0208ed90
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d6b0 @ =0x020d54e8
 	ldr r2, data_0208d6c0 @ =0x020d5148
@@ -4093,7 +4093,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d6c4 @ =0x020d569c
 	ldr r1, data_0208d6c8 @ =0x0208edb4
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d65c @ =0x020d5668
 	ldr r2, data_0208d6cc @ =0x020d51f0
@@ -4103,7 +4103,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d6d0 @ =0x020d553c
 	ldr r1, data_0208d6d4 @ =0x0208edfc
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d6b0 @ =0x020d54e8
 	ldr r2, data_0208d6d8 @ =0x020d5100
@@ -4113,7 +4113,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d6dc @ =0x020d545c
 	ldr r1, data_0208d6e0 @ =0x0208ee68
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d6e4 @ =0x020d53e8
 	ldr r2, data_0208d6e8 @ =0x020d5298
@@ -4123,7 +4123,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d6ec @ =0x020d557c
 	ldr r1, data_0208d6f0 @ =0x0208eeb0
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d690 @ =0x020d5568
 	ldr r2, data_0208d6f4 @ =0x020d5334
@@ -4133,7 +4133,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d6f8 @ =0x020d55bc
 	ldr r1, data_0208d6fc @ =0x0208eef8
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d690 @ =0x020d5568
 	ldr r2, data_0208d700 @ =0x020d5364
@@ -4143,7 +4143,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d704 @ =0x020d567c
 	ldr r1, data_0208d708 @ =0x0208ef64
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d65c @ =0x020d5668
 	ldr r2, data_0208d70c @ =0x020d531c
@@ -4153,7 +4153,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d710 @ =0x020d55ec
 	ldr r1, data_0208d714 @ =0x0208efac
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d718 @ =0x020d55e8
 	ldr r2, data_0208d71c @ =0x020d5214
@@ -4163,7 +4163,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d720 @ =0x020d559c
 	ldr r1, data_0208d724 @ =0x0208f018
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d690 @ =0x020d5568
 	ldr r2, data_0208d728 @ =0x020d537c
@@ -4173,7 +4173,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d72c @ =0x020d55ac
 	ldr r1, data_0208d730 @ =0x0208f060
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d690 @ =0x020d5568
 	ldr r2, data_0208d734 @ =0x020d52e0
@@ -4183,7 +4183,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d738 @ =0x020d568c
 	ldr r1, data_0208d73c @ =0x0208f084
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d65c @ =0x020d5668
 	ldr r2, data_0208d740 @ =0x020d51d8
@@ -4193,7 +4193,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d744 @ =0x020d56fc
 	ldr r1, data_0208d748 @ =0x0208f0cc
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d680 @ =0x020d56e8
 	ldr r2, data_0208d74c @ =0x020d52ec
@@ -4203,7 +4203,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d750 @ =0x020d54dc
 	ldr r1, data_0208d754 @ =0x0208f0f0
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d6a0 @ =0x020d5468
 	ldr r2, data_0208d758 @ =0x020d5274
@@ -4213,7 +4213,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d75c @ =0x020d547c
 	ldr r1, data_0208d760 @ =0x0208f114
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d6a0 @ =0x020d5468
 	ldr r2, data_0208d764 @ =0x020d5250
@@ -4223,7 +4223,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d768 @ =0x020d571c
 	ldr r1, data_0208d76c @ =0x0208f15c
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d680 @ =0x020d56e8
 	ldr r2, data_0208d770 @ =0x020d53a0
@@ -4233,7 +4233,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d774 @ =0x0209c1d4
 	ldr r1, data_0208d778 @ =0x0208f1a4
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d670 @ =0x0209c1ac
 	ldr r2, data_0208d77c @ =0x020d5370
@@ -4243,7 +4243,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d780 @ =0x020d572c
 	ldr r1, data_0208d784 @ =0x0208f1c8
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d680 @ =0x020d56e8
 	ldr r2, data_0208d788 @ =0x020d52bc
@@ -4253,7 +4253,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d78c @ =0x020d53cc
 	ldr r1, data_0208d790 @ =0x0208eac0
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d794 @ =0x020d5368
 	ldr r2, data_0208d798 @ =0x020d5190
@@ -4263,7 +4263,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d79c @ =0x020d53ec
 	ldr r1, data_0208d7a0 @ =0x0208eae4
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d6e4 @ =0x020d53e8
 	ldr r2, data_0208d7a4 @ =0x020d5178
@@ -4273,7 +4273,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d7a8 @ =0x020d540c
 	ldr r1, data_0208d7ac @ =0x0208eb08
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d6e4 @ =0x020d53e8
 	ldr r2, data_0208d7b0 @ =0x020d5130
@@ -4283,7 +4283,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d7b4 @ =0x020d542c
 	ldr r1, data_0208d7b8 @ =0x0208eb2c
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d6e4 @ =0x020d53e8
 	ldr r2, data_0208d7bc @ =0x020d516c
@@ -4293,7 +4293,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d7c0 @ =0x020d566c
 	ldr r1, data_0208d7c4 @ =0x0208eb74
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d65c @ =0x020d5668
 	ldr r2, data_0208d7c8 @ =0x020d534c
@@ -4303,7 +4303,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d7cc @ =0x020d544c
 	ldr r1, data_0208d7d0 @ =0x0208ebbc
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d6e4 @ =0x020d53e8
 	ldr r2, data_0208d7d4 @ =0x020d528c
@@ -4313,7 +4313,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d7d8 @ =0x020d56cc
 	ldr r1, data_0208d7dc @ =0x0208ebe0
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d65c @ =0x020d5668
 	ldr r2, data_0208d7e0 @ =0x020d50f4
@@ -4323,7 +4323,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d7e4 @ =0x020d562c
 	ldr r1, data_0208d7e8 @ =0x0208ec4c
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d718 @ =0x020d55e8
 	ldr r2, data_0208d7ec @ =0x020d5118
@@ -4333,7 +4333,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d7f0 @ =0x020d558c
 	ldr r1, data_0208d7f4 @ =0x0208ec94
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d690 @ =0x020d5568
 	ldr r2, data_0208d7f8 @ =0x020d5394
@@ -4343,7 +4343,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d7fc @ =0x020d54cc
 	ldr r1, data_0208d800 @ =0x0208ed24
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d6a0 @ =0x020d5468
 	ldr r2, data_0208d804 @ =0x020d525c
@@ -4353,7 +4353,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d808 @ =0x020d54fc
 	ldr r1, data_0208d80c @ =0x0208ed6c
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d6b0 @ =0x020d54e8
 	ldr r2, data_0208d810 @ =0x020d51c0
@@ -4363,7 +4363,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d814 @ =0x020d552c
 	ldr r1, data_0208d818 @ =0x0208edd8
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d6b0 @ =0x020d54e8
 	ldr r2, data_0208d81c @ =0x020d5304
@@ -4373,7 +4373,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d820 @ =0x020d554c
 	ldr r1, data_0208d824 @ =0x0208ee44
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d6b0 @ =0x020d54e8
 	ldr r2, data_0208d828 @ =0x020d5208
@@ -4383,7 +4383,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d82c @ =0x020d541c
 	ldr r1, data_0208d830 @ =0x0208eed4
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d6e4 @ =0x020d53e8
 	ldr r2, data_0208d834 @ =0x020d519c
@@ -4393,7 +4393,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d838 @ =0x020d55cc
 	ldr r1, data_0208d83c @ =0x0208ef40
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d690 @ =0x020d5568
 	ldr r2, data_0208d840 @ =0x020d5388
@@ -4403,7 +4403,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d844 @ =0x020d55fc
 	ldr r1, data_0208d848 @ =0x0208efd0
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d718 @ =0x020d55e8
 	ldr r2, data_0208d84c @ =0x020d51fc
@@ -4413,7 +4413,7 @@ func_0208d290: @ 0x0208d290
 	bl func_0208c744
 	ldr r0, data_0208d850 @ =0x020d563c
 	ldr r1, data_0208d854 @ =0x0208f03c
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208d658 @ =0x0209c1b4
 	ldr r0, data_0208d718 @ =0x020d55e8
 	ldr r2, data_0208d858 @ =0x020d52f8
@@ -4687,7 +4687,7 @@ data_0208d858: @ 0x0208d858
 	bl func_0208c744
 	ldr r0, data_0208da2c @ =0x020d56bc
 	ldr r1, data_0208da30 @ =0x0208ea78
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208da34 @ =0x0209c1c0
 	ldr r0, data_0208da38 @ =0x020d5668
 	ldr r2, data_0208da3c @ =0x020d52d4
@@ -4697,7 +4697,7 @@ data_0208d858: @ 0x0208d858
 	bl func_0208c744
 	ldr r0, data_0208da44 @ =0x020d570c
 	ldr r1, data_0208da48 @ =0x0208ea90
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208da34 @ =0x0209c1c0
 	ldr r0, data_0208da4c @ =0x020d56e8
 	ldr r2, data_0208da50 @ =0x020d5238
@@ -4707,7 +4707,7 @@ data_0208d858: @ 0x0208d858
 	bl func_0208c744
 	ldr r0, data_0208da54 @ =0x020d53ac
 	ldr r1, data_0208da58 @ =0x0208eaa8
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208da34 @ =0x0209c1c0
 	ldr r0, data_0208da5c @ =0x020d5368
 	ldr r2, data_0208da60 @ =0x020d5244
@@ -4717,7 +4717,7 @@ data_0208d858: @ 0x0208d858
 	bl func_0208c744
 	ldr r0, data_0208da64 @ =0x020d53fc
 	ldr r1, data_0208da68 @ =0x0208ea18
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208da34 @ =0x0209c1c0
 	ldr r0, data_0208da6c @ =0x020d53e8
 	ldr r2, data_0208da70 @ =0x020d5268
@@ -4727,7 +4727,7 @@ data_0208d858: @ 0x0208d858
 	bl func_0208c744
 	ldr r0, data_0208da74 @ =0x020d565c
 	ldr r1, data_0208da78 @ =0x0208ea30
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208da34 @ =0x0209c1c0
 	ldr r0, data_0208da7c @ =0x020d55e8
 	ldr r2, data_0208da80 @ =0x020d51a8
@@ -4737,7 +4737,7 @@ data_0208d858: @ 0x0208d858
 	bl func_0208c744
 	ldr r0, data_0208da84 @ =0x020d548c
 	ldr r1, data_0208da88 @ =0x0208ea48
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208da34 @ =0x0209c1c0
 	ldr r0, data_0208da8c @ =0x020d5468
 	ldr r2, data_0208da90 @ =0x020d52a4
@@ -4747,7 +4747,7 @@ data_0208d858: @ 0x0208d858
 	bl func_0208c744
 	ldr r0, data_0208da94 @ =0x020d556c
 	ldr r1, data_0208da98 @ =0x0208ea60
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208da34 @ =0x0209c1c0
 	ldr r0, data_0208da9c @ =0x020d5568
 	ldr r2, data_0208daa0 @ =0x020d51cc
@@ -4757,7 +4757,7 @@ data_0208d858: @ 0x0208d858
 	bl func_0208c744
 	ldr r0, data_0208daa4 @ =0x020d546c
 	ldr r1, data_0208daa8 @ =0x0208ee20
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208daac @ =0x0209c1b4
 	ldr r0, data_0208da8c @ =0x020d5468
 	ldr r2, data_0208dab0 @ =0x020d51e4
@@ -4767,7 +4767,7 @@ data_0208d858: @ 0x0208d858
 	bl func_0208c744
 	ldr r0, data_0208dab8 @ =0x020d560c
 	ldr r1, data_0208dabc @ =0x0208ef88
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208daac @ =0x0209c1b4
 	ldr r0, data_0208da7c @ =0x020d55e8
 	ldr r2, data_0208dac0 @ =0x020d5184
@@ -4777,7 +4777,7 @@ data_0208d858: @ 0x0208d858
 	bl func_0208c744
 	ldr r0, data_0208dac4 @ =0x020d56dc
 	ldr r1, data_0208dac8 @ =0x0208f0a8
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208daac @ =0x0209c1b4
 	ldr r0, data_0208da38 @ =0x020d5668
 	ldr r2, data_0208dacc @ =0x020d522c
@@ -4787,7 +4787,7 @@ data_0208d858: @ 0x0208d858
 	bl func_0208c744
 	ldr r0, data_0208dad0 @ =0x020d53bc
 	ldr r1, data_0208dad4 @ =0x0208f180
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208daac @ =0x0209c1b4
 	ldr r0, data_0208da5c @ =0x020d5368
 	ldr r2, data_0208dad8 @ =0x020d52b0
@@ -4797,7 +4797,7 @@ data_0208d858: @ 0x0208d858
 	bl func_0208c744
 	ldr r0, data_0208dadc @ =0x020d543c
 	ldr r1, data_0208dae0 @ =0x0208eb50
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208daac @ =0x0209c1b4
 	ldr r0, data_0208da6c @ =0x020d53e8
 	ldr r2, data_0208dae4 @ =0x020d5358
@@ -4807,7 +4807,7 @@ data_0208d858: @ 0x0208d858
 	bl func_0208c744
 	ldr r0, data_0208dae8 @ =0x020d550c
 	ldr r1, data_0208daec @ =0x0208ecdc
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208daac @ =0x0209c1b4
 	ldr r0, data_0208daf0 @ =0x020d54e8
 	ldr r2, data_0208daf4 @ =0x020d5160
@@ -4817,7 +4817,7 @@ data_0208d858: @ 0x0208d858
 	bl func_0208c744
 	ldr r0, data_0208daf8 @ =0x020d561c
 	ldr r1, data_0208dafc @ =0x0208ef1c
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208daac @ =0x0209c1b4
 	ldr r0, data_0208da7c @ =0x020d55e8
 	ldr r2, data_0208db00 @ =0x020d5328
@@ -4827,7 +4827,7 @@ data_0208d858: @ 0x0208d858
 	bl func_0208c744
 	ldr r0, data_0208db04 @ =0x020d53dc
 	ldr r1, data_0208db08 @ =0x0208f138
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208daac @ =0x0209c1b4
 	ldr r0, data_0208da5c @ =0x020d5368
 	ldr r2, data_0208db0c @ =0x020d5220
@@ -4837,7 +4837,7 @@ data_0208d858: @ 0x0208d858
 	bl func_0208c744
 	ldr r0, data_0208db10 @ =0x020d555c
 	ldr r1, data_0208db14 @ =0x0208eb98
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208daac @ =0x0209c1b4
 	ldr r0, data_0208daf0 @ =0x020d54e8
 	ldr r2, data_0208db18 @ =0x020d513c
@@ -4847,7 +4847,7 @@ data_0208d858: @ 0x0208d858
 	bl func_0208c744
 	ldr r0, data_0208db1c @ =0x020d564c
 	ldr r1, data_0208db20 @ =0x0208ee8c
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208daac @ =0x0209c1b4
 	ldr r0, data_0208da7c @ =0x020d55e8
 	ldr r2, data_0208db24 @ =0x020d510c
@@ -4857,7 +4857,7 @@ data_0208d858: @ 0x0208d858
 	bl func_0208c744
 	ldr r0, data_0208db28 @ =0x020d549c
 	ldr r1, data_0208db2c @ =0x0208f1ec
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208daac @ =0x0209c1b4
 	ldr r0, data_0208da8c @ =0x020d5468
 	ldr r2, data_0208db30 @ =0x020d5280
@@ -4867,7 +4867,7 @@ data_0208d858: @ 0x0208d858
 	bl func_0208c744
 	ldr r0, data_0208db34 @ =0x020d54ac
 	ldr r1, data_0208db38 @ =0x0208eff4
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, data_0208daac @ =0x0209c1b4
 	ldr r0, data_0208da8c @ =0x020d5468
 	ldr r2, data_0208db3c @ =0x020d5124

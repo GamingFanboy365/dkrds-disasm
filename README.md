@@ -21,8 +21,8 @@ byte-for-byte, and the ROMs rebuild to the original SHA-1s.
 
 | Version | Overall | Matching rebuild | Functions named | File formats documented | Bytes decoded as code | Raw-encoded insns |
 |---|---|---|---|---|---|---|
-| USA (AWDE) | **34.0%** `#######-------------` | 100% (10/10 modules) | 0.0% (2/11591) | 20% | 63.3% (0x118a72/0x1bb534) | 480 |
-| Europe (AWDP) | **34.0%** `#######-------------` | 100% (10/10 modules) | 0.0% (2/11608) | 20% | 63.1% (0x11a75a/0x1bf4b4) | 478 |
+| USA (AWDE) | **34.1%** `#######-------------` | 100% (10/10 modules) | 0.1% (12/11591) | 20% | 63.3% (0x118a72/0x1bb534) | 480 |
+| Europe (AWDP) | **34.1%** `#######-------------` | 100% (10/10 modules) | 0.1% (12/11608) | 20% | 63.1% (0x11a75a/0x1bf4b4) | 478 |
 | Download Station video demo | **30.1%** `######--------------` | 100% (2/2 modules) | 0.1% (2/1711) | 0% | 7.5% (0x2ecda/0x270ab8) | 7 |
 | May 2004 "TEST CAR" prototype | **30.4%** `######--------------` | 100% (2/2 modules) | 0.7% (2/282) | 0% | 12.3% (0xb89e/0x5de14) | 17 |
 
@@ -49,7 +49,9 @@ What the columns mean:
 
 Findings are collected in [`docs/unused.md`](docs/unused.md) (verified
 from the ROM/disassembly) and [`docs/research_leads.md`](docs/research_leads.md)
-(leads not yet confirmed). Version notes are in [`docs/versions.md`](docs/versions.md).
+(leads not yet confirmed). Version notes are in [`docs/versions.md`](docs/versions.md); the scene
+table (every menu/race/cutscene ID and its level file) is in
+[`docs/scenes.md`](docs/scenes.md).
 
 ## Building
 
@@ -107,6 +109,9 @@ To name a function, add `<address> <name>` to
 2. Name game functions; map the scene table and level loader.
 3. Document `assets.bin` and the remaining formats.
 4. Asset extractor (once the formats above are understood).
+5. Later: a mod that brings the game closer to the N64 original using
+   only the DS game's own assets (the N64 version is used for reference
+   only).
 
 ## Legal
 

@@ -2554,8 +2554,8 @@ func_02041c44: @ 0x02041c44
 	bl func_02041900
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_02041c8c
-func_02041c8c: @ 0x02041c8c
+	thumb_func_start Scene_Ctor
+Scene_Ctor: @ 0x02041c8c
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r2, #0
@@ -2564,7 +2564,7 @@ func_02041c8c: @ 0x02041c8c
 	ldr r2, data_02041ca4 @ =0x0209a73c
 	str r2, [r4]
 	str r1, [r4, #0xc]
-	bl func_02041cbc
+	bl SceneList_Register
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02041ca4: @ 0x02041ca4
@@ -2576,36 +2576,36 @@ func_02041ca8: @ 0x02041ca8
 	ldr r1, data_02041cb8 @ =0x0209a73c
 	adds r4, r0, #0
 	str r1, [r4]
-	bl func_02041ccc
+	bl SceneList_Unregister
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02041cb8: @ 0x02041cb8
 	.word data_0209a73c
 
-	thumb_func_start func_02041cbc
-func_02041cbc: @ 0x02041cbc
+	thumb_func_start SceneList_Register
+SceneList_Register: @ 0x02041cbc
 	ldr r3, data_02041cc4 @ =0x02041d2d
 	adds r1, r0, #0
 	ldr r0, data_02041cc8 @ =0x020d4d90
 	bx r3
 data_02041cc4: @ 0x02041cc4
-	.word func_02041d2c
+	.word List_Append
 data_02041cc8: @ 0x02041cc8
 	.word 0x020d4d90
 
-	thumb_func_start func_02041ccc
-func_02041ccc: @ 0x02041ccc
+	thumb_func_start SceneList_Unregister
+SceneList_Unregister: @ 0x02041ccc
 	ldr r3, data_02041cd4 @ =0x02041d49
 	adds r1, r0, #0
 	ldr r0, data_02041cd8 @ =0x020d4d90
 	bx r3
 data_02041cd4: @ 0x02041cd4
-	.word func_02041d48
+	.word List_Remove
 data_02041cd8: @ 0x02041cd8
 	.word 0x020d4d90
 
-	thumb_func_start func_02041cdc
-func_02041cdc: @ 0x02041cdc
+	thumb_func_start Scene_Find
+Scene_Find: @ 0x02041cdc
 	ldr r1, data_02041cfc @ =0x020d4d90
 	ldr r2, [r1]
 	cmp r2, #0
@@ -2628,10 +2628,10 @@ func_02041cdc: @ 0x02041cdc
 data_02041cfc: @ 0x02041cfc
 	.word 0x020d4d90
 
-	thumb_func_start func_02041d00
-func_02041d00: @ 0x02041d00
+	thumb_func_start Scene_GetDef
+Scene_GetDef: @ 0x02041d00
 	push {r3, lr}
-	bl func_02041cdc
+	bl Scene_Find
 	cmp r0, #0
 	beq .L02041d0e
 	ldr r0, [r0, #0xc]
@@ -2641,10 +2641,10 @@ func_02041d00: @ 0x02041d00
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02041d14
-func_02041d14: @ 0x02041d14
+	thumb_func_start Scene_CallVirtual0ById
+Scene_CallVirtual0ById: @ 0x02041d14
 	push {r3, lr}
-	bl func_02041cdc
+	bl Scene_Find
 	cmp r0, #0
 	beq .L02041d26
 	ldr r1, [r0]
@@ -2656,8 +2656,8 @@ func_02041d14: @ 0x02041d14
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02041d2c
-func_02041d2c: @ 0x02041d2c
+	thumb_func_start List_Append
+List_Append: @ 0x02041d2c
 	ldr r2, [r0]
 	cmp r2, #0
 	beq .L02041d3a
@@ -2675,8 +2675,8 @@ func_02041d2c: @ 0x02041d2c
 	strh r1, [r0, #8]
 	bx lr
 
-	thumb_func_start func_02041d48
-func_02041d48: @ 0x02041d48
+	thumb_func_start List_Remove
+List_Remove: @ 0x02041d48
 	ldr r3, [r0, #4]
 	ldr r2, [r0]
 	cmp r2, r3
@@ -2733,7 +2733,7 @@ func_02041d98: @ 0x02041d98
 	beq .L02041dae
 .L02041da2:
 	adds r0, r4, #0
-	bl func_02041d48
+	bl List_Remove
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .L02041da2

@@ -985,7 +985,7 @@ func_02044bdc: @ 0x02044bdc
 	bl func_02044b90
 	ldr r0, data_02044cec @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_02041848
+	bl Scene_GetDef
 	movs r2, #0xf
 	lsls r2, r2, #6
 	str r0, [r4, r2]
@@ -5695,7 +5695,7 @@ data_020473e0: @ 0x020473e0
 .L020474c0:
 	ldr r0, data_02047728 @ =0x020d0c30
 	ldr r0, [r0]
-	bl func_02041848
+	bl Scene_GetDef
 	str r0, [r4, #0x38]
 	ldr r1, [r0, #4]
 	ldr r0, data_0204772c @ =0x020986b0

@@ -88,7 +88,7 @@ ov00_func_020e4b24: @ 0x020e4b24
 	blx func_020762e8
 	ldr r0, ov00_data_020e4ee8 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_02041d00
+	bl Scene_GetDef
 	adds r1, r5, #0
 	adds r1, #0xd8
 	str r0, [r1]

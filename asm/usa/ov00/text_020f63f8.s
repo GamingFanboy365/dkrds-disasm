@@ -755,7 +755,7 @@ ov00_func_020f7298: @ 0x020f7298
 	push {r3, lr}
 	ldr r0, ov00_data_020f753c @ =0x020f94d8
 	ldr r1, ov00_data_020f7540 @ =0x020f6838
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f7548 @ =0x020f94c8
 	ldr r2, ov00_data_020f754c @ =0x020f93d8
@@ -765,7 +765,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f7554 @ =0x020f9618
 	ldr r1, ov00_data_020f7558 @ =0x020f68a4
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f755c @ =0x020f95c8
 	ldr r2, ov00_data_020f7560 @ =0x020f942c
@@ -775,7 +775,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f7564 @ =0x020f95c8
 	ldr r1, ov00_data_020f7568 @ =0x020f68c8
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f755c @ =0x020f95c8
 	ldr r2, ov00_data_020f756c @ =0x020f93cc
@@ -785,7 +785,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f7570 @ =0x020f94f8
 	ldr r1, ov00_data_020f7574 @ =0x020f6910
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f7548 @ =0x020f94c8
 	ldr r2, ov00_data_020f7578 @ =0x020f9348
@@ -795,7 +795,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f757c @ =0x020f9588
 	ldr r1, ov00_data_020f7580 @ =0x020f6934
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f7584 @ =0x020f9548
 	ldr r2, ov00_data_020f7588 @ =0x020f9408
@@ -805,7 +805,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f758c @ =0x020f852c
 	ldr r1, ov00_data_020f7590 @ =0x020f69c4
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f7594 @ =0x020f8520
 	ldr r2, ov00_data_020f7598 @ =0x020f93f0
@@ -815,7 +815,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f759c @ =0x020f9558
 	ldr r1, ov00_data_020f75a0 @ =0x020f69e8
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f7584 @ =0x020f9548
 	ldr r2, ov00_data_020f75a4 @ =0x020f9420
@@ -825,7 +825,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f75a8 @ =0x020f9508
 	ldr r1, ov00_data_020f75ac @ =0x020f6a30
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f7548 @ =0x020f94c8
 	ldr r2, ov00_data_020f75b0 @ =0x020f9384
@@ -835,7 +835,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f75b4 @ =0x020f9598
 	ldr r1, ov00_data_020f75b8 @ =0x020f6a54
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f7584 @ =0x020f9548
 	ldr r2, ov00_data_020f75bc @ =0x020f93a8
@@ -845,7 +845,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f75c0 @ =0x020f95b8
 	ldr r1, ov00_data_020f75c4 @ =0x020f6ac0
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f7584 @ =0x020f9548
 	ldr r2, ov00_data_020f75c8 @ =0x020f9438
@@ -855,7 +855,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f75cc @ =0x020f95f8
 	ldr r1, ov00_data_020f75d0 @ =0x020f6ae4
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f755c @ =0x020f95c8
 	ldr r2, ov00_data_020f75d4 @ =0x020f9474
@@ -865,7 +865,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f75d8 @ =0x020f9628
 	ldr r1, ov00_data_020f75dc @ =0x020f6b2c
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f755c @ =0x020f95c8
 	ldr r2, ov00_data_020f75e0 @ =0x020f936c
@@ -875,7 +875,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f75e4 @ =0x020f9498
 	ldr r1, ov00_data_020f75e8 @ =0x020f6b50
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f75ec @ =0x020f9448
 	ldr r2, ov00_data_020f75f0 @ =0x020f9480
@@ -885,7 +885,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f75f4 @ =0x020f94b8
 	ldr r1, ov00_data_020f75f8 @ =0x020f6814
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f75ec @ =0x020f9448
 	ldr r2, ov00_data_020f75fc @ =0x020f9354
@@ -895,7 +895,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f7600 @ =0x020f95d8
 	ldr r1, ov00_data_020f7604 @ =0x020f685c
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f755c @ =0x020f95c8
 	ldr r2, ov00_data_020f7608 @ =0x020f9468
@@ -905,7 +905,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f760c @ =0x020f9538
 	ldr r1, ov00_data_020f7610 @ =0x020f68ec
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f7548 @ =0x020f94c8
 	ldr r2, ov00_data_020f7614 @ =0x020f945c
@@ -915,7 +915,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f7618 @ =0x020f9528
 	ldr r1, ov00_data_020f761c @ =0x020f6958
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f7548 @ =0x020f94c8
 	ldr r2, ov00_data_020f7620 @ =0x020f93fc
@@ -925,7 +925,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f7624 @ =0x020f95e8
 	ldr r1, ov00_data_020f7628 @ =0x020f6a0c
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f755c @ =0x020f95c8
 	ldr r2, ov00_data_020f762c @ =0x020f9378
@@ -935,7 +935,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f7630 @ =0x020f95a8
 	ldr r1, ov00_data_020f7634 @ =0x020f6a78
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f7584 @ =0x020f9548
 	ldr r2, ov00_data_020f7638 @ =0x020f93b4
@@ -945,7 +945,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f763c @ =0x020f9608
 	ldr r1, ov00_data_020f7640 @ =0x020f6b08
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f755c @ =0x020f95c8
 	ldr r2, ov00_data_020f7644 @ =0x020f939c
@@ -955,7 +955,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f7648 @ =0x020f94a8
 	ldr r1, ov00_data_020f764c @ =0x020f6b74
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f75ec @ =0x020f9448
 	ldr r2, ov00_data_020f7650 @ =0x020f9444
@@ -965,7 +965,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f7654 @ =0x020f9568
 	ldr r1, ov00_data_020f7658 @ =0x020f6880
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f7584 @ =0x020f9548
 	ldr r2, ov00_data_020f765c @ =0x020f93c0
@@ -975,7 +975,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f7660 @ =0x020f94c8
 	ldr r1, ov00_data_020f7664 @ =0x020f697c
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f7548 @ =0x020f94c8
 	ldr r2, ov00_data_020f7668 @ =0x020f9450
@@ -985,7 +985,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f766c @ =0x020f9518
 	ldr r1, ov00_data_020f7670 @ =0x020f6a9c
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f7548 @ =0x020f94c8
 	ldr r2, ov00_data_020f7674 @ =0x020f948c
@@ -995,7 +995,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f7678 @ =0x020f9548
 	ldr r1, ov00_data_020f767c @ =0x020f6b98
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f7584 @ =0x020f9548
 	ldr r2, ov00_data_020f7680 @ =0x020f93e4
@@ -1005,7 +1005,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f7684 @ =0x020f9578
 	ldr r1, ov00_data_020f7688 @ =0x020f69a0
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f7584 @ =0x020f9548
 	ldr r2, ov00_data_020f768c @ =0x020f9414
@@ -1015,7 +1015,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f7690 @ =0x020f94e8
 	ldr r1, ov00_data_020f7694 @ =0x020f6bbc
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f7548 @ =0x020f94c8
 	ldr r2, ov00_data_020f7698 @ =0x020f9360
@@ -1025,7 +1025,7 @@ ov00_func_020f7298: @ 0x020f7298
 	bl func_0208b044
 	ldr r0, ov00_data_020f769c @ =0x020f9638
 	ldr r1, ov00_data_020f76a0 @ =0x020f6be0
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7544 @ =0x020f8528
 	ldr r0, ov00_data_020f755c @ =0x020f95c8
 	ldr r2, ov00_data_020f76a4 @ =0x020f9390
@@ -1222,7 +1222,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	push {r3, lr}
 	ldr r0, ov00_data_020f7a68 @ =0x020f99dc
 	ldr r1, ov00_data_020f7a6c @ =0x020f6e78
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7a74 @ =0x020f99cc
 	ldr r2, ov00_data_020f7a78 @ =0x020f97f0
@@ -1232,7 +1232,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7a80 @ =0x020f88f4
 	ldr r1, ov00_data_020f7a84 @ =0x020f6ef8
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7a88 @ =0x020f88d8
 	ldr r2, ov00_data_020f7a8c @ =0x020f97b4
@@ -1242,7 +1242,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7a90 @ =0x020f9a0c
 	ldr r1, ov00_data_020f7a94 @ =0x020f6f18
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7a74 @ =0x020f99cc
 	ldr r2, ov00_data_020f7a98 @ =0x020f9658
@@ -1252,7 +1252,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7a9c @ =0x020f99ec
 	ldr r1, ov00_data_020f7aa0 @ =0x020f6f58
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7a74 @ =0x020f99cc
 	ldr r2, ov00_data_020f7aa4 @ =0x020f97fc
@@ -1262,7 +1262,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7aa8 @ =0x020f9a1c
 	ldr r1, ov00_data_020f7aac @ =0x020f6f78
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7a74 @ =0x020f99cc
 	ldr r2, ov00_data_020f7ab0 @ =0x020f9718
@@ -1272,7 +1272,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7ab4 @ =0x020f9a3c
 	ldr r1, ov00_data_020f7ab8 @ =0x020f6fd8
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7a74 @ =0x020f99cc
 	ldr r2, ov00_data_020f7abc @ =0x020f9664
@@ -1282,7 +1282,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7ac0 @ =0x020f9a5c
 	ldr r1, ov00_data_020f7ac4 @ =0x020f6ff8
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7ac8 @ =0x020f9a4c
 	ldr r2, ov00_data_020f7acc @ =0x020f9790
@@ -1292,7 +1292,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7ad0 @ =0x020f9a7c
 	ldr r1, ov00_data_020f7ad4 @ =0x020f7058
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7ac8 @ =0x020f9a4c
 	ldr r2, ov00_data_020f7ad8 @ =0x020f9724
@@ -1302,7 +1302,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7adc @ =0x020f982c
 	ldr r1, ov00_data_020f7ae0 @ =0x020f7078
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7ae4 @ =0x020f97cc
 	ldr r2, ov00_data_020f7ae8 @ =0x020f9688
@@ -1312,7 +1312,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7aec @ =0x020f986c
 	ldr r1, ov00_data_020f7af0 @ =0x020f6c18
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7af4 @ =0x020f984c
 	ldr r2, ov00_data_020f7af8 @ =0x020f97cc
@@ -1322,7 +1322,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7afc @ =0x020f992c
 	ldr r1, ov00_data_020f7b00 @ =0x020f6c38
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7b04 @ =0x020f98cc
 	ldr r2, ov00_data_020f7b08 @ =0x020f964c
@@ -1332,7 +1332,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7b0c @ =0x020f985c
 	ldr r1, ov00_data_020f7b10 @ =0x020f6c78
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7af4 @ =0x020f984c
 	ldr r2, ov00_data_020f7b14 @ =0x020f970c
@@ -1342,7 +1342,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7b18 @ =0x020f98ec
 	ldr r1, ov00_data_020f7b1c @ =0x020f6c98
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7b04 @ =0x020f98cc
 	ldr r2, ov00_data_020f7b20 @ =0x020f96b8
@@ -1352,7 +1352,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7b24 @ =0x020f989c
 	ldr r1, ov00_data_020f7b28 @ =0x020f6cf8
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7af4 @ =0x020f984c
 	ldr r2, ov00_data_020f7b2c @ =0x020f9820
@@ -1362,7 +1362,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7b30 @ =0x020f98cc
 	ldr r1, ov00_data_020f7b34 @ =0x020f6d18
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7b04 @ =0x020f98cc
 	ldr r2, ov00_data_020f7b38 @ =0x020f967c
@@ -1372,7 +1372,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7b3c @ =0x020f990c
 	ldr r1, ov00_data_020f7b40 @ =0x020f6d58
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7b04 @ =0x020f98cc
 	ldr r2, ov00_data_020f7b44 @ =0x020f96dc
@@ -1382,7 +1382,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7b48 @ =0x020f994c
 	ldr r1, ov00_data_020f7b4c @ =0x020f6d78
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7b50 @ =0x020f994c
 	ldr r2, ov00_data_020f7b54 @ =0x020f9760
@@ -1392,7 +1392,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7b58 @ =0x020f996c
 	ldr r1, ov00_data_020f7b5c @ =0x020f6df8
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7b50 @ =0x020f994c
 	ldr r2, ov00_data_020f7b60 @ =0x020f9778
@@ -1402,7 +1402,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7b64 @ =0x020f999c
 	ldr r1, ov00_data_020f7b68 @ =0x020f6e18
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7b50 @ =0x020f994c
 	ldr r2, ov00_data_020f7b6c @ =0x020f97a8
@@ -1412,7 +1412,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7b70 @ =0x020f99cc
 	ldr r1, ov00_data_020f7b74 @ =0x020f6e58
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7a74 @ =0x020f99cc
 	ldr r2, ov00_data_020f7b78 @ =0x020f96f4
@@ -1422,7 +1422,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7b7c @ =0x020f99bc
 	ldr r1, ov00_data_020f7b80 @ =0x020f6e98
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7b50 @ =0x020f994c
 	ldr r2, ov00_data_020f7b84 @ =0x020f9808
@@ -1432,7 +1432,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7b88 @ =0x020f88e4
 	ldr r1, ov00_data_020f7b8c @ =0x020f6f38
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7a88 @ =0x020f88d8
 	ldr r2, ov00_data_020f7b90 @ =0x020f9700
@@ -1442,7 +1442,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7b94 @ =0x020f9a2c
 	ldr r1, ov00_data_020f7b98 @ =0x020f6f98
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7a74 @ =0x020f99cc
 	ldr r2, ov00_data_020f7b9c @ =0x020f973c
@@ -1452,7 +1452,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7ba0 @ =0x020f9a6c
 	ldr r1, ov00_data_020f7ba4 @ =0x020f7018
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7ac8 @ =0x020f9a4c
 	ldr r2, ov00_data_020f7ba8 @ =0x020f9754
@@ -1462,7 +1462,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7bac @ =0x020f988c
 	ldr r1, ov00_data_020f7bb0 @ =0x020f7098
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7af4 @ =0x020f984c
 	ldr r2, ov00_data_020f7bb4 @ =0x020f9748
@@ -1472,7 +1472,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7bb8 @ =0x020f984c
 	ldr r1, ov00_data_020f7bbc @ =0x020f6c58
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7af4 @ =0x020f984c
 	ldr r2, ov00_data_020f7bc0 @ =0x020f9670
@@ -1482,7 +1482,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7bc4 @ =0x020f98dc
 	ldr r1, ov00_data_020f7bc8 @ =0x020f6cb8
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7b04 @ =0x020f98cc
 	ldr r2, ov00_data_020f7bcc @ =0x020f979c
@@ -1492,7 +1492,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7bd0 @ =0x020f98fc
 	ldr r1, ov00_data_020f7bd4 @ =0x020f6d38
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7b04 @ =0x020f98cc
 	ldr r2, ov00_data_020f7bd8 @ =0x020f976c
@@ -1502,7 +1502,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7bdc @ =0x020f995c
 	ldr r1, ov00_data_020f7be0 @ =0x020f6d98
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7b50 @ =0x020f994c
 	ldr r2, ov00_data_020f7be4 @ =0x020f9694
@@ -1512,7 +1512,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7be8 @ =0x020f99ac
 	ldr r1, ov00_data_020f7bec @ =0x020f6e38
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7b50 @ =0x020f994c
 	ldr r2, ov00_data_020f7bf0 @ =0x020f96e8
@@ -1522,7 +1522,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7bf4 @ =0x020f9a4c
 	ldr r1, ov00_data_020f7bf8 @ =0x020f6eb8
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7ac8 @ =0x020f9a4c
 	ldr r2, ov00_data_020f7bfc @ =0x020f9784
@@ -1532,7 +1532,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7c00 @ =0x020f997c
 	ldr r1, ov00_data_020f7c04 @ =0x020f6fb8
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7b50 @ =0x020f994c
 	ldr r2, ov00_data_020f7c08 @ =0x020f97c0
@@ -1542,7 +1542,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7c0c @ =0x020f987c
 	ldr r1, ov00_data_020f7c10 @ =0x020f70b8
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7af4 @ =0x020f984c
 	ldr r2, ov00_data_020f7c14 @ =0x020f97e4
@@ -1552,7 +1552,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7c18 @ =0x020f98ac
 	ldr r1, ov00_data_020f7c1c @ =0x020f6cd8
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7af4 @ =0x020f984c
 	ldr r2, ov00_data_020f7c20 @ =0x020f9814
@@ -1562,7 +1562,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7c24 @ =0x020f998c
 	ldr r1, ov00_data_020f7c28 @ =0x020f6db8
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7b50 @ =0x020f994c
 	ldr r2, ov00_data_020f7c2c @ =0x020f96ac
@@ -1572,7 +1572,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7c30 @ =0x020f99fc
 	ldr r1, ov00_data_020f7c34 @ =0x020f6ed8
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7a74 @ =0x020f99cc
 	ldr r2, ov00_data_020f7c38 @ =0x020f9730
@@ -1582,7 +1582,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7c3c @ =0x020f983c
 	ldr r1, ov00_data_020f7c40 @ =0x020f70d8
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7ae4 @ =0x020f97cc
 	ldr r2, ov00_data_020f7c44 @ =0x020f96d0
@@ -1592,7 +1592,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7c48 @ =0x020f991c
 	ldr r1, ov00_data_020f7c4c @ =0x020f6dd8
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7b04 @ =0x020f98cc
 	ldr r2, ov00_data_020f7c50 @ =0x020f96c4
@@ -1602,7 +1602,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7c54 @ =0x020f98bc
 	ldr r1, ov00_data_020f7c58 @ =0x020f7038
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7af4 @ =0x020f984c
 	ldr r2, ov00_data_020f7c5c @ =0x020f97d8
@@ -1612,7 +1612,7 @@ ov00_func_020f76a8: @ 0x020f76a8
 	bl func_0208b044
 	ldr r0, ov00_data_020f7c60 @ =0x020f993c
 	ldr r1, ov00_data_020f7c64 @ =0x020f70f8
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov00_data_020f7a70 @ =0x020f88e0
 	ldr r0, ov00_data_020f7b04 @ =0x020f98cc
 	ldr r2, ov00_data_020f7c68 @ =0x020f96a0

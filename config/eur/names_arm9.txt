@@ -1,2 +1,11 @@
 # <address> <name>
 0x02000800 _start  # crt0 entry (header ARM9 entry point)
+# scene system (see docs/scenes.md)
+0x02041c8c Scene_Ctor
+0x02041cbc SceneList_Register
+0x02041ccc SceneList_Unregister
+0x02041cdc Scene_Find
+0x02041d00 Scene_GetDef
+0x02041d14 Scene_CallVirtual0ById
+0x02041d2c List_Append
+0x02041d48 List_Remove

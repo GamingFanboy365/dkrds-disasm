@@ -2990,7 +2990,7 @@ ov00_func_020effc0: @ 0x020effc0
 	bl data_02019674
 	ldr r0, ov00_data_020f0334 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_02041848
+	bl Scene_GetDef
 	str r0, [r5, #0x28]
 	ldr r1, [r0]
 	ldr r0, ov00_data_020f0338 @ =0x020d0c14

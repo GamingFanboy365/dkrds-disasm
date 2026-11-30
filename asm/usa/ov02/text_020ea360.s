@@ -92,11 +92,11 @@ ov02_func_020ea3b0: @ 0x020ea3b0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov02_func_020ea3f4
-ov02_func_020ea3f4: @ 0x020ea3f4
+	thumb_func_start ResultsScene_Ctor
+ResultsScene_Ctor: @ 0x020ea3f4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r0, ov02_data_020ea404 @ =0x020ffbf8
 	str r0, [r4]
 	adds r0, r4, #0

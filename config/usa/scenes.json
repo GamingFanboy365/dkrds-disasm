@@ -1,0 +1,1982 @@
+[
+ {
+  "id": 1,
+  "module": "arm9",
+  "def": 34183488,
+  "object": 34415772,
+  "level": null,
+  "exists": null,
+  "word2": 65535,
+  "word3": 0
+ },
+ {
+  "id": 9,
+  "module": "ov02",
+  "def": 34606244,
+  "object": 34607980,
+  "level": "Front_end_car.lev",
+  "exists": true,
+  "word2": 4,
+  "word3": 0
+ },
+ {
+  "id": 10,
+  "module": "ov02",
+  "def": 34603904,
+  "object": 34607032,
+  "level": "LEVEL_FE_MPLOBBY.lev",
+  "exists": true,
+  "word2": 2,
+  "word3": 0
+ },
+ {
+  "id": 11,
+  "module": "ov02",
+  "def": 34603928,
+  "object": 34606968,
+  "level": "LEVEL_FE_1CART.lev",
+  "exists": true,
+  "word2": 2,
+  "word3": 12
+ },
+ {
+  "id": 12,
+  "module": "ov02",
+  "def": 34603940,
+  "object": 34607016,
+  "level": "LEVEL_FE_1CART_WISH.lev",
+  "exists": true,
+  "word2": 2,
+  "word3": 0
+ },
+ {
+  "id": 13,
+  "module": "ov02",
+  "def": 34603892,
+  "object": 34606984,
+  "level": "LEVEL_FE_WIFI.lev",
+  "exists": true,
+  "word2": 2,
+  "word3": 10
+ },
+ {
+  "id": 14,
+  "module": "ov07",
+  "def": 34639364,
+  "object": 34639624,
+  "level": "Character_Select.lev",
+  "exists": true,
+  "word2": 79,
+  "word3": 0
+ },
+ {
+  "id": 17,
+  "module": "ov07",
+  "def": 34639172,
+  "object": 34639596,
+  "level": "LEVEL_FE_WISHES.lev",
+  "exists": true,
+  "word2": 1,
+  "word3": 0
+ },
+ {
+  "id": 18,
+  "module": "ov02",
+  "def": 34600076,
+  "object": 34606856,
+  "level": "LEVEL_TRACK_SELECT.lev",
+  "exists": true,
+  "word2": 79,
+  "word3": 0
+ },
+ {
+  "id": 19,
+  "module": "ov02",
+  "def": 34601956,
+  "object": 34606884,
+  "level": "LEVEL_RESULTS.lev",
+  "exists": true,
+  "word2": 78,
+  "word3": 0
+ },
+ {
+  "id": 20,
+  "module": "ov02",
+  "def": 34603880,
+  "object": 34607000,
+  "level": "LEVEL_FE_MP_TRACK_SELECT.lev",
+  "exists": true,
+  "word2": 2,
+  "word3": 13
+ },
+ {
+  "id": 21,
+  "module": "arm9",
+  "def": 34132892,
+  "object": 34418048,
+  "level": "forward_ancient_lake.lev",
+  "exists": true,
+  "word2": 18,
+  "word3": 1310739
+ },
+ {
+  "id": 22,
+  "module": "arm9",
+  "def": 34132928,
+  "object": 34186216,
+  "level": "forward_fossil_canyon.lev",
+  "exists": true,
+  "word2": 21,
+  "word3": 1507350
+ },
+ {
+  "id": 23,
+  "module": "arm9",
+  "def": 34133000,
+  "object": 34418112,
+  "level": "forward_jungle_falls.lev",
+  "exists": true,
+  "word2": 24,
+  "word3": 1703961
+ },
+ {
+  "id": 24,
+  "module": "arm9",
+  "def": 34133072,
+  "object": 34417840,
+  "level": "forward_hot_top_volcano.lev",
+  "exists": true,
+  "word2": 27,
+  "word3": 1900572
+ },
+ {
+  "id": 25,
+  "module": "arm9",
+  "def": 34133144,
+  "object": 34417552,
+  "level": "forward_everfrost_peak.lev",
+  "exists": true,
+  "word2": 30,
+  "word3": 2097183
+ },
+ {
+  "id": 26,
+  "module": "arm9",
+  "def": 34133216,
+  "object": 34417648,
+  "level": "forward_walrus_cove.lev",
+  "exists": true,
+  "word2": 33,
+  "word3": 2293794
+ },
+ {
+  "id": 27,
+  "module": "arm9",
+  "def": 34133288,
+  "object": 34417600,
+  "level": "forward_snowball_valley.lev",
+  "exists": true,
+  "word2": 120,
+  "word3": 7995513
+ },
+ {
+  "id": 28,
+  "module": "arm9",
+  "def": 34133324,
+  "object": 34418032,
+  "level": "forward_frosty_village.lev",
+  "exists": true,
+  "word2": 36,
+  "word3": 2490405
+ },
+ {
+  "id": 29,
+  "module": "arm9",
+  "def": 34133396,
+  "object": 34417680,
+  "level": "forward_whale_bay.lev",
+  "exists": true,
+  "word2": 60,
+  "word3": 4063293
+ },
+ {
+  "id": 30,
+  "module": "arm9",
+  "def": 34133504,
+  "object": 34417456,
+  "level": "forward_pirate_lagoon.lev",
+  "exists": true,
+  "word2": 99,
+  "word3": 6357090
+ },
+ {
+  "id": 31,
+  "module": "arm9",
+  "def": 34133576,
+  "object": 34417744,
+  "level": "forward_crescent_island.lev",
+  "exists": true,
+  "word2": 39,
+  "word3": 2687016
+ },
+ {
+  "id": 32,
+  "module": "arm9",
+  "def": 34133648,
+  "object": 34417808,
+  "level": "forward_treasure_caves.lev",
+  "exists": true,
+  "word2": 102,
+  "word3": 6750312
+ },
+ {
+  "id": 33,
+  "module": "arm9",
+  "def": 34133756,
+  "object": 34418000,
+  "level": "forward_boulder_canyon.lev",
+  "exists": true,
+  "word2": 54,
+  "word3": 3670071
+ },
+ {
+  "id": 34,
+  "module": "arm9",
+  "def": 34133828,
+  "object": 34417856,
+  "level": "forward_greenwood_village.lev",
+  "exists": true,
+  "word2": 42,
+  "word3": 2883627
+ },
+ {
+  "id": 35,
+  "module": "arm9",
+  "def": 34133936,
+  "object": 34417776,
+  "level": "forward_windmill_plains.lev",
+  "exists": true,
+  "word2": 117,
+  "word3": 7798902
+ },
+ {
+  "id": 36,
+  "module": "arm9",
+  "def": 34134008,
+  "object": 34417792,
+  "level": "forward_haunted_woods.lev",
+  "exists": true,
+  "word2": 45,
+  "word3": 3080238
+ },
+ {
+  "id": 37,
+  "module": "arm9",
+  "def": 34134044,
+  "object": 34418016,
+  "level": "forward_space_dust_alley.lev",
+  "exists": true,
+  "word2": 51,
+  "word3": 3473460
+ },
+ {
+  "id": 38,
+  "module": "arm9",
+  "def": 34134116,
+  "object": 34418128,
+  "level": "forward_darkmoon_caverns.lev",
+  "exists": true,
+  "word2": 48,
+  "word3": 3276849
+ },
+ {
+  "id": 39,
+  "module": "arm9",
+  "def": 34134152,
+  "object": 34417584,
+  "level": "forward_spaceport_alpha.lev",
+  "exists": true,
+  "word2": 64,
+  "word3": 4325441
+ },
+ {
+  "id": 40,
+  "module": "arm9",
+  "def": 34134188,
+  "object": 34417488,
+  "level": "forward_star_city.lev",
+  "exists": true,
+  "word2": 57,
+  "word3": 3866682
+ },
+ {
+  "id": 41,
+  "module": "ov00",
+  "def": 34565752,
+  "object": 34576860,
+  "level": "btc_ancient_lake.lev",
+  "exists": true,
+  "word2": 18,
+  "word3": 73728534
+ },
+ {
+  "id": 42,
+  "module": "ov00",
+  "def": 34565880,
+  "object": 34572532,
+  "level": "btc_fossil_canyon.lev",
+  "exists": true,
+  "word2": 21,
+  "word3": 73073189
+ },
+ {
+  "id": 43,
+  "module": "ov00",
+  "def": 34565912,
+  "object": 34576908,
+  "level": "btc_jungle_falls.lev",
+  "exists": true,
+  "word2": 24,
+  "word3": 74449431
+ },
+ {
+  "id": 44,
+  "module": "ov00",
+  "def": 34565976,
+  "object": 34576876,
+  "level": "btc_hot_top_volcano.lev",
+  "exists": true,
+  "word2": 27,
+  "word3": 73007641
+ },
+ {
+  "id": 45,
+  "module": "ov00",
+  "def": 34566008,
+  "object": 34576924,
+  "level": "btc_everfrost_peak.lev",
+  "exists": true,
+  "word2": 30,
+  "word3": 74122017
+ },
+ {
+  "id": 46,
+  "module": "ov00",
+  "def": 34566104,
+  "object": 34576956,
+  "level": "btc_walrus_cove.lev",
+  "exists": true,
+  "word2": 33,
+  "word3": 74122016
+ },
+ {
+  "id": 47,
+  "module": "ov00",
+  "def": 34566136,
+  "object": 34576988,
+  "level": "btc_snowball_valley.lev",
+  "exists": true,
+  "word2": 120,
+  "word3": 74449437
+ },
+ {
+  "id": 48,
+  "module": "ov00",
+  "def": 34566232,
+  "object": 34577020,
+  "level": "btc_frosty_village.lev",
+  "exists": true,
+  "word2": 36,
+  "word3": 73597470
+ },
+ {
+  "id": 49,
+  "module": "ov00",
+  "def": 34566264,
+  "object": 34576428,
+  "level": "btc_whale_bay.lev",
+  "exists": true,
+  "word2": 60,
+  "word3": 74383903
+ },
+ {
+  "id": 50,
+  "module": "ov00",
+  "def": 34565144,
+  "object": 34576492,
+  "level": "btc_pirate_lagoon.lev",
+  "exists": true,
+  "word2": 99,
+  "word3": 73073188
+ },
+ {
+  "id": 51,
+  "module": "ov00",
+  "def": 34565176,
+  "object": 34576684,
+  "level": "btc_crescent_island.lev",
+  "exists": true,
+  "word2": 39,
+  "word3": 73925152
+ },
+ {
+  "id": 52,
+  "module": "ov00",
+  "def": 34565240,
+  "object": 34576476,
+  "level": "btc_treasure_caves.lev",
+  "exists": true,
+  "word2": 102,
+  "word3": 73925158
+ },
+ {
+  "id": 53,
+  "module": "ov00",
+  "def": 34565272,
+  "object": 34576620,
+  "level": "btc_boulder_canyon.lev",
+  "exists": true,
+  "word2": 54,
+  "word3": 73728538
+ },
+ {
+  "id": 54,
+  "module": "ov00",
+  "def": 34565368,
+  "object": 34576540,
+  "level": "btc_greenwood_village.lev",
+  "exists": true,
+  "word2": 42,
+  "word3": 73925154
+ },
+ {
+  "id": 55,
+  "module": "ov00",
+  "def": 34565400,
+  "object": 34576588,
+  "level": "btc_windmill_plains.lev",
+  "exists": true,
+  "word2": 117,
+  "word3": 74449432
+ },
+ {
+  "id": 56,
+  "module": "ov00",
+  "def": 34565464,
+  "object": 34576652,
+  "level": "btc_haunted_woods.lev",
+  "exists": true,
+  "word2": 45,
+  "word3": 73531937
+ },
+ {
+  "id": 57,
+  "module": "ov00",
+  "def": 34565496,
+  "object": 34576716,
+  "level": "btc_space_dust_alley.lev",
+  "exists": true,
+  "word2": 51,
+  "word3": 74252828
+ },
+ {
+  "id": 58,
+  "module": "ov00",
+  "def": 34565624,
+  "object": 34576748,
+  "level": "btc_darkmoon_caverns.lev",
+  "exists": true,
+  "word2": 48,
+  "word3": 74187291
+ },
+ {
+  "id": 59,
+  "module": "ov00",
+  "def": 34565656,
+  "object": 34576796,
+  "level": "btc_spaceport_alpha.lev",
+  "exists": true,
+  "word2": 64,
+  "word3": 74187299
+ },
+ {
+  "id": 60,
+  "module": "ov00",
+  "def": 34565720,
+  "object": 34576844,
+  "level": "btc_star_city.lev",
+  "exists": true,
+  "word2": 57,
+  "word3": 74187550
+ },
+ {
+  "id": 61,
+  "module": "arm9",
+  "def": 34134260,
+  "object": 34418160,
+  "level": "forward_ancient_lake.lev",
+  "exists": true,
+  "word2": 18,
+  "word3": 1310739
+ },
+ {
+  "id": 62,
+  "module": "arm9",
+  "def": 34134332,
+  "object": 34186232,
+  "level": "forward_fossil_canyon.lev",
+  "exists": true,
+  "word2": 21,
+  "word3": 1507350
+ },
+ {
+  "id": 63,
+  "module": "arm9",
+  "def": 34134368,
+  "object": 34418176,
+  "level": "forward_jungle_falls.lev",
+  "exists": true,
+  "word2": 24,
+  "word3": 1703961
+ },
+ {
+  "id": 64,
+  "module": "arm9",
+  "def": 34132568,
+  "object": 34417312,
+  "level": "forward_hot_top_volcano.lev",
+  "exists": true,
+  "word2": 27,
+  "word3": 1900572
+ },
+ {
+  "id": 65,
+  "module": "arm9",
+  "def": 34132604,
+  "object": 34417344,
+  "level": "forward_everfrost_peak.lev",
+  "exists": true,
+  "word2": 30,
+  "word3": 2097183
+ },
+ {
+  "id": 66,
+  "module": "arm9",
+  "def": 34132640,
+  "object": 34417376,
+  "level": "forward_walrus_cove.lev",
+  "exists": true,
+  "word2": 33,
+  "word3": 2293794
+ },
+ {
+  "id": 67,
+  "module": "arm9",
+  "def": 34132676,
+  "object": 34417408,
+  "level": "forward_snowball_valley.lev",
+  "exists": true,
+  "word2": 120,
+  "word3": 7995513
+ },
+ {
+  "id": 68,
+  "module": "arm9",
+  "def": 34132748,
+  "object": 34417984,
+  "level": "forward_frosty_village.lev",
+  "exists": true,
+  "word2": 36,
+  "word3": 2490405
+ },
+ {
+  "id": 69,
+  "module": "arm9",
+  "def": 34132820,
+  "object": 34417440,
+  "level": "forward_whale_bay.lev",
+  "exists": true,
+  "word2": 60,
+  "word3": 4063293
+ },
+ {
+  "id": 70,
+  "module": "arm9",
+  "def": 34132856,
+  "object": 34418080,
+  "level": "forward_pirate_lagoon.lev",
+  "exists": true,
+  "word2": 99,
+  "word3": 6357090
+ },
+ {
+  "id": 71,
+  "module": "arm9",
+  "def": 34132964,
+  "object": 34417920,
+  "level": "forward_crescent_island.lev",
+  "exists": true,
+  "word2": 39,
+  "word3": 2687016
+ },
+ {
+  "id": 72,
+  "module": "arm9",
+  "def": 34133036,
+  "object": 34417760,
+  "level": "forward_treasure_caves.lev",
+  "exists": true,
+  "word2": 102,
+  "word3": 6750312
+ },
+ {
+  "id": 73,
+  "module": "arm9",
+  "def": 34133180,
+  "object": 34417568,
+  "level": "forward_boulder_canyon.lev",
+  "exists": true,
+  "word2": 54,
+  "word3": 3670071
+ },
+ {
+  "id": 74,
+  "module": "arm9",
+  "def": 34133252,
+  "object": 34417616,
+  "level": "forward_greenwood_village.lev",
+  "exists": true,
+  "word2": 42,
+  "word3": 2883627
+ },
+ {
+  "id": 75,
+  "module": "arm9",
+  "def": 34133360,
+  "object": 34417664,
+  "level": "forward_windmill_plains.lev",
+  "exists": true,
+  "word2": 117,
+  "word3": 7798902
+ },
+ {
+  "id": 76,
+  "module": "arm9",
+  "def": 34133468,
+  "object": 34417696,
+  "level": "forward_haunted_woods.lev",
+  "exists": true,
+  "word2": 45,
+  "word3": 3080238
+ },
+ {
+  "id": 77,
+  "module": "arm9",
+  "def": 34133612,
+  "object": 34417392,
+  "level": "forward_space_dust_alley.lev",
+  "exists": true,
+  "word2": 51,
+  "word3": 3473460
+ },
+ {
+  "id": 78,
+  "module": "arm9",
+  "def": 34133720,
+  "object": 34417824,
+  "level": "forward_darkmoon_caverns.lev",
+  "exists": true,
+  "word2": 48,
+  "word3": 3276849
+ },
+ {
+  "id": 79,
+  "module": "arm9",
+  "def": 34133864,
+  "object": 34417872,
+  "level": "forward_spaceport_alpha.lev",
+  "exists": true,
+  "word2": 64,
+  "word3": 4325441
+ },
+ {
+  "id": 80,
+  "module": "arm9",
+  "def": 34133972,
+  "object": 34417936,
+  "level": "forward_star_city.lev",
+  "exists": true,
+  "word2": 57,
+  "word3": 3866682
+ },
+ {
+  "id": 81,
+  "module": "ov00",
+  "def": 34564404,
+  "object": 34575752,
+  "level": "forward_ancient_lake.lev",
+  "exists": true,
+  "word2": 18,
+  "word3": 1310739
+ },
+ {
+  "id": 82,
+  "module": "ov00",
+  "def": 34564548,
+  "object": 34571564,
+  "level": "forward_fossil_canyon.lev",
+  "exists": true,
+  "word2": 21,
+  "word3": 1507350
+ },
+ {
+  "id": 83,
+  "module": "ov00",
+  "def": 34564584,
+  "object": 34575704,
+  "level": "forward_jungle_falls.lev",
+  "exists": true,
+  "word2": 24,
+  "word3": 1703961
+ },
+ {
+  "id": 84,
+  "module": "ov00",
+  "def": 34564656,
+  "object": 34575624,
+  "level": "forward_hot_top_volcano.lev",
+  "exists": true,
+  "word2": 27,
+  "word3": 1900572
+ },
+ {
+  "id": 85,
+  "module": "ov00",
+  "def": 34564692,
+  "object": 34575768,
+  "level": "forward_everfrost_peak.lev",
+  "exists": true,
+  "word2": 30,
+  "word3": 2097183
+ },
+ {
+  "id": 86,
+  "module": "ov00",
+  "def": 34564800,
+  "object": 34575800,
+  "level": "forward_walrus_cove.lev",
+  "exists": true,
+  "word2": 33,
+  "word3": 2293794
+ },
+ {
+  "id": 87,
+  "module": "ov00",
+  "def": 34564836,
+  "object": 34575864,
+  "level": "forward_snowball_valley.lev",
+  "exists": true,
+  "word2": 120,
+  "word3": 7995513
+ },
+ {
+  "id": 88,
+  "module": "ov00",
+  "def": 34564908,
+  "object": 34575912,
+  "level": "forward_frosty_village.lev",
+  "exists": true,
+  "word2": 36,
+  "word3": 2490405
+ },
+ {
+  "id": 89,
+  "module": "ov00",
+  "def": 34564944,
+  "object": 34575512,
+  "level": "forward_whale_bay.lev",
+  "exists": true,
+  "word2": 60,
+  "word3": 4063293
+ },
+ {
+  "id": 90,
+  "module": "ov00",
+  "def": 34564116,
+  "object": 34575544,
+  "level": "forward_pirate_lagoon.lev",
+  "exists": true,
+  "word2": 99,
+  "word3": 6357090
+ },
+ {
+  "id": 91,
+  "module": "ov00",
+  "def": 34564188,
+  "object": 34575832,
+  "level": "forward_crescent_island.lev",
+  "exists": true,
+  "word2": 39,
+  "word3": 2687016
+ },
+ {
+  "id": 92,
+  "module": "ov00",
+  "def": 34564332,
+  "object": 34575672,
+  "level": "forward_treasure_caves.lev",
+  "exists": true,
+  "word2": 102,
+  "word3": 6750312
+ },
+ {
+  "id": 93,
+  "module": "ov00",
+  "def": 34564440,
+  "object": 34575656,
+  "level": "forward_boulder_canyon.lev",
+  "exists": true,
+  "word2": 54,
+  "word3": 3670071
+ },
+ {
+  "id": 94,
+  "module": "ov00",
+  "def": 34564620,
+  "object": 34575848,
+  "level": "forward_greenwood_village.lev",
+  "exists": true,
+  "word2": 42,
+  "word3": 2883627
+ },
+ {
+  "id": 95,
+  "module": "ov00",
+  "def": 34564728,
+  "object": 34575784,
+  "level": "forward_windmill_plains.lev",
+  "exists": true,
+  "word2": 117,
+  "word3": 7798902
+ },
+ {
+  "id": 96,
+  "module": "ov00",
+  "def": 34564872,
+  "object": 34575880,
+  "level": "forward_haunted_woods.lev",
+  "exists": true,
+  "word2": 45,
+  "word3": 3080238
+ },
+ {
+  "id": 97,
+  "module": "ov00",
+  "def": 34564980,
+  "object": 34575528,
+  "level": "forward_space_dust_alley.lev",
+  "exists": true,
+  "word2": 51,
+  "word3": 3473460
+ },
+ {
+  "id": 98,
+  "module": "ov00",
+  "def": 34564224,
+  "object": 34575720,
+  "level": "forward_darkmoon_caverns.lev",
+  "exists": true,
+  "word2": 48,
+  "word3": 3276849
+ },
+ {
+  "id": 99,
+  "module": "ov00",
+  "def": 34564476,
+  "object": 34575560,
+  "level": "forward_spaceport_alpha.lev",
+  "exists": true,
+  "word2": 64,
+  "word3": 4325441
+ },
+ {
+  "id": 100,
+  "module": "ov00",
+  "def": 34564764,
+  "object": 34575640,
+  "level": "forward_star_city.lev",
+  "exists": true,
+  "word2": 57,
+  "word3": 3866682
+ },
+ {
+  "id": 101,
+  "module": "ov00",
+  "def": 34565784,
+  "object": 34576828,
+  "level": "reverse_btc_ancient_lake.lev",
+  "exists": false,
+  "word2": 18,
+  "word3": 73728534
+ },
+ {
+  "id": 102,
+  "module": "ov00",
+  "def": 34565944,
+  "object": 34572516,
+  "level": "reverse_btc_fossil_canyon.lev",
+  "exists": false,
+  "word2": 21,
+  "word3": 73073189
+ },
+ {
+  "id": 103,
+  "module": "ov00",
+  "def": 34566040,
+  "object": 34576940,
+  "level": "reverse_btc_jungle_falls.lev",
+  "exists": false,
+  "word2": 24,
+  "word3": 74449431
+ },
+ {
+  "id": 104,
+  "module": "ov00",
+  "def": 34566168,
+  "object": 34577004,
+  "level": "reverse_btc_hot_top_volcano.lev",
+  "exists": false,
+  "word2": 27,
+  "word3": 73007641
+ },
+ {
+  "id": 105,
+  "module": "ov00",
+  "def": 34566296,
+  "object": 34576524,
+  "level": "reverse_btc_everfrost_peak.lev",
+  "exists": false,
+  "word2": 30,
+  "word3": 74122017
+ },
+ {
+  "id": 106,
+  "module": "ov00",
+  "def": 34565208,
+  "object": 34576460,
+  "level": "reverse_btc_walrus_cove.lev",
+  "exists": false,
+  "word2": 33,
+  "word3": 74122016
+ },
+ {
+  "id": 107,
+  "module": "ov00",
+  "def": 34565304,
+  "object": 34576604,
+  "level": "reverse_btc_snowball_valley.lev",
+  "exists": false,
+  "word2": 30,
+  "word3": 4294902301
+ },
+ {
+  "id": 108,
+  "module": "ov00",
+  "def": 34565432,
+  "object": 34576636,
+  "level": "reverse_btc_frosty_village.lev",
+  "exists": false,
+  "word2": 36,
+  "word3": 73597470
+ },
+ {
+  "id": 109,
+  "module": "ov00",
+  "def": 34565528,
+  "object": 34576732,
+  "level": "reverse_btc_whale_bay.lev",
+  "exists": false,
+  "word2": 60,
+  "word3": 74383903
+ },
+ {
+  "id": 110,
+  "module": "ov00",
+  "def": 34565688,
+  "object": 34576812,
+  "level": "reverse_btc_pirate_lagoon.lev",
+  "exists": false,
+  "word2": 65535,
+  "word3": 73073188
+ },
+ {
+  "id": 111,
+  "module": "ov00",
+  "def": 34565816,
+  "object": 34576972,
+  "level": "reverse_btc_crescent_island.lev",
+  "exists": false,
+  "word2": 39,
+  "word3": 73925152
+ },
+ {
+  "id": 112,
+  "module": "ov00",
+  "def": 34566072,
+  "object": 34576764,
+  "level": "reverse_btc_treasure_caves.lev",
+  "exists": false,
+  "word2": 65535,
+  "word3": 73925158
+ },
+ {
+  "id": 113,
+  "module": "ov00",
+  "def": 34566328,
+  "object": 34576508,
+  "level": "reverse_btc_boulder_canyon.lev",
+  "exists": false,
+  "word2": 54,
+  "word3": 73728538
+ },
+ {
+  "id": 114,
+  "module": "ov00",
+  "def": 34565336,
+  "object": 34576556,
+  "level": "reverse_btc_greenwood_village.lev",
+  "exists": false,
+  "word2": 42,
+  "word3": 73925154
+ },
+ {
+  "id": 115,
+  "module": "ov00",
+  "def": 34565560,
+  "object": 34576780,
+  "level": "reverse_btc_windmill_plains.lev",
+  "exists": false,
+  "word2": 42,
+  "word3": 74449432
+ },
+ {
+  "id": 116,
+  "module": "ov00",
+  "def": 34565848,
+  "object": 34576892,
+  "level": "reverse_btc_haunted_woods.lev",
+  "exists": false,
+  "word2": 45,
+  "word3": 73531937
+ },
+ {
+  "id": 117,
+  "module": "ov00",
+  "def": 34566360,
+  "object": 34576444,
+  "level": "reverse_btc_space_dust_alley.lev",
+  "exists": false,
+  "word2": 64,
+  "word3": 74252828
+ },
+ {
+  "id": 118,
+  "module": "ov00",
+  "def": 34565592,
+  "object": 34576668,
+  "level": "reverse_btc_darkmoon_caverns.lev",
+  "exists": false,
+  "word2": 48,
+  "word3": 73597467
+ },
+ {
+  "id": 119,
+  "module": "ov00",
+  "def": 34566200,
+  "object": 34576572,
+  "level": "reverse_btc_spaceport_alpha.lev",
+  "exists": false,
+  "word2": 51,
+  "word3": 73531939
+ },
+ {
+  "id": 120,
+  "module": "ov00",
+  "def": 34566392,
+  "object": 34576700,
+  "level": "reverse_btc_star_city.lev",
+  "exists": false,
+  "word2": 57,
+  "word3": 73597726
+ },
+ {
+  "id": 121,
+  "module": "arm9",
+  "def": 34132496,
+  "object": 34418064,
+  "level": "dino_domain.lev",
+  "exists": true,
+  "word2": 1,
+  "word3": 73728339
+ },
+ {
+  "id": 122,
+  "module": "arm9",
+  "def": 34132520,
+  "object": 34418144,
+  "level": "sherbet_island.lev",
+  "exists": true,
+  "word2": 1,
+  "word3": 73924949
+ },
+ {
+  "id": 123,
+  "module": "arm9",
+  "def": 34132400,
+  "object": 34417360,
+  "level": "snowflake_mountain.lev",
+  "exists": true,
+  "word2": 1,
+  "word3": 74122067
+ },
+ {
+  "id": 124,
+  "module": "arm9",
+  "def": 34132544,
+  "object": 34417280,
+  "level": "dragon_forest.lev",
+  "exists": true,
+  "word2": 1,
+  "word3": 73925412
+ },
+ {
+  "id": 125,
+  "module": "arm9",
+  "def": 34132424,
+  "object": 34417968,
+  "level": "future_fun_land.lev",
+  "exists": true,
+  "word2": 1,
+  "word3": 74187012
+ },
+ {
+  "id": 126,
+  "module": "arm9",
+  "def": 34132448,
+  "object": 34417504,
+  "level": "central_hub.lev",
+  "exists": true,
+  "word2": 67,
+  "word3": 192086096
+ },
+ {
+  "id": 127,
+  "module": "arm9",
+  "def": 34132472,
+  "object": 34417728,
+  "level": "taj_tent.lev",
+  "exists": true,
+  "word2": 6,
+  "word3": 4294903053
+ },
+ {
+  "id": 128,
+  "module": "ov00",
+  "def": 34564152,
+  "object": 34575576,
+  "level": "battle_fire_mountain.lev",
+  "exists": true,
+  "word2": 63,
+  "word3": 86
+ },
+ {
+  "id": 129,
+  "module": "ov00",
+  "def": 34564260,
+  "object": 34575896,
+  "level": "battle_darkwater_beach.lev",
+  "exists": true,
+  "word2": 63,
+  "word3": 86
+ },
+ {
+  "id": 130,
+  "module": "ov00",
+  "def": 34564296,
+  "object": 34575816,
+  "level": "battle_icicle_pyramid.lev",
+  "exists": true,
+  "word2": 63,
+  "word3": 86
+ },
+ {
+  "id": 131,
+  "module": "ov00",
+  "def": 34564368,
+  "object": 34575608,
+  "level": "battle_smokeys_castle.lev",
+  "exists": true,
+  "word2": 63,
+  "word3": 86
+ },
+ {
+  "id": 132,
+  "module": "arm9",
+  "def": 34131904,
+  "object": 34415980,
+  "level": "boss_tricky.lev",
+  "exists": true,
+  "word2": 5,
+  "word3": 1307
+ },
+ {
+  "id": 133,
+  "module": "arm9",
+  "def": 34131976,
+  "object": 34416028,
+  "level": "boss_wally.lev",
+  "exists": true,
+  "word2": 5,
+  "word3": 853
+ },
+ {
+  "id": 134,
+  "module": "arm9",
+  "def": 34132012,
+  "object": 34415948,
+  "level": "boss_Bubbler.lev",
+  "exists": true,
+  "word2": 5,
+  "word3": 854
+ },
+ {
+  "id": 135,
+  "module": "arm9",
+  "def": 34131940,
+  "object": 34415996,
+  "level": "boss_Smokey.lev",
+  "exists": true,
+  "word2": 5,
+  "word3": 852
+ },
+ {
+  "id": 136,
+  "module": "arm9",
+  "def": 34132048,
+  "object": 34415964,
+  "level": "boss_Wizpig.lev",
+  "exists": true,
+  "word2": 11,
+  "word3": 807
+ },
+ {
+  "id": 137,
+  "module": "arm9",
+  "def": 34132084,
+  "object": 34416012,
+  "level": "boss_Wizpig2.lev",
+  "exists": true,
+  "word2": 11,
+  "word3": 808
+ },
+ {
+  "id": 138,
+  "module": "ov02",
+  "def": 34604508,
+  "object": 34607060,
+  "level": "LEVEL_FE_TRACK_EDITOR.lev",
+  "exists": true,
+  "word2": 3,
+  "word3": 0
+ },
+ {
+  "id": 139,
+  "module": "arm9",
+  "def": 34133432,
+  "object": 34417472,
+  "level": "WISH_RACE_DINO_DOMAIN.lev",
+  "exists": true,
+  "word2": 17,
+  "word3": 7405676
+ },
+ {
+  "id": 140,
+  "module": "arm9",
+  "def": 34134080,
+  "object": 34418096,
+  "level": "WISH_RACE_SHERBERT_ISLAND.lev",
+  "exists": true,
+  "word2": 69,
+  "word3": 7471213
+ },
+ {
+  "id": 141,
+  "module": "arm9",
+  "def": 34134296,
+  "object": 34417296,
+  "level": "WISH_RACE_SNOWFLAKE_MOUNTAIN.lev",
+  "exists": true,
+  "word2": 70,
+  "word3": 7536750
+ },
+ {
+  "id": 142,
+  "module": "arm9",
+  "def": 34133792,
+  "object": 34417888,
+  "level": "WISH_RACE_DRAGON_FOREST.lev",
+  "exists": true,
+  "word2": 71,
+  "word3": 7602287
+ },
+ {
+  "id": 144,
+  "module": "ov04",
+  "def": 34506020,
+  "object": 34511656,
+  "level": "LEVEL_INTRO.lev",
+  "exists": true,
+  "word2": 89,
+  "word3": 0
+ },
+ {
+  "id": 145,
+  "module": "ov04",
+  "def": 34509536,
+  "object": 34512552,
+  "level": "LEVEL_STORY.lev",
+  "exists": true,
+  "word2": 85,
+  "word3": 0
+ },
+ {
+  "id": 146,
+  "module": "ov04",
+  "def": 34505916,
+  "object": 34511628,
+  "level": "LEVEL_BALLOON_WIN.lev",
+  "exists": true,
+  "word2": 7,
+  "word3": 0
+ },
+ {
+  "id": 147,
+  "module": "ov04",
+  "def": 34506104,
+  "object": 34511684,
+  "level": "LEVEL_WIZPIG_DEFEATED.lev",
+  "exists": true,
+  "word2": 84,
+  "word3": 0
+ },
+ {
+  "id": 148,
+  "module": "ov04",
+  "def": 34506292,
+  "object": 34511712,
+  "level": "LEVEL_FINAL_CUTSCENE.lev",
+  "exists": true,
+  "word2": 95,
+  "word3": 0
+ },
+ {
+  "id": 149,
+  "module": "ov04",
+  "def": 34506400,
+  "object": 34511740,
+  "level": "LEVEL_WIZPIGEND_BEFORESPACE.lev",
+  "exists": true,
+  "word2": 84,
+  "word3": 0
+ },
+ {
+  "id": 150,
+  "module": "ov04",
+  "def": 34506512,
+  "object": 34511768,
+  "level": "LEVEL_TAJ_STARTGAME.lev",
+  "exists": true,
+  "word2": 87,
+  "word3": 0
+ },
+ {
+  "id": 151,
+  "module": "ov04",
+  "def": 34506616,
+  "object": 34511796,
+  "level": "LEVEL_DINOKEY.lev",
+  "exists": true,
+  "word2": 90,
+  "word3": 0
+ },
+ {
+  "id": 152,
+  "module": "ov04",
+  "def": 34506916,
+  "object": 34511880,
+  "level": "LEVEL_DRAGONKEY.lev",
+  "exists": true,
+  "word2": 90,
+  "word3": 0
+ },
+ {
+  "id": 153,
+  "module": "ov04",
+  "def": 34506816,
+  "object": 34511852,
+  "level": "LEVEL_ICEKEY.lev",
+  "exists": true,
+  "word2": 90,
+  "word3": 0
+ },
+ {
+  "id": 154,
+  "module": "ov04",
+  "def": 34506716,
+  "object": 34511824,
+  "level": "LEVEL_BEACHKEY.lev",
+  "exists": true,
+  "word2": 90,
+  "word3": 0
+ },
+ {
+  "id": 155,
+  "module": "ov04",
+  "def": 34507016,
+  "object": 34511908,
+  "level": "LEVEL_DRUMSTICK_UNLOCKED.lev",
+  "exists": true,
+  "word2": 91,
+  "word3": 0
+ },
+ {
+  "id": 156,
+  "module": "ov04",
+  "def": 34507128,
+  "object": 34511936,
+  "level": "LEVEL_LIGHTHOUSE_LAUNCH.lev",
+  "exists": true,
+  "word2": 94,
+  "word3": 0
+ },
+ {
+  "id": 157,
+  "module": "ov04",
+  "def": 34507236,
+  "object": 34511964,
+  "level": "LEVEL_TRICKYBOSS_BEFORERACE.lev",
+  "exists": true,
+  "word2": 84,
+  "word3": 0
+ },
+ {
+  "id": 158,
+  "module": "ov04",
+  "def": 34507348,
+  "object": 34511992,
+  "level": "LEVEL_TRICKYBOSS_WIN.lev",
+  "exists": true,
+  "word2": 13,
+  "word3": 0
+ },
+ {
+  "id": 159,
+  "module": "ov04",
+  "def": 34507456,
+  "object": 34512020,
+  "level": "LEVEL_TRICKYBOSS_LOSE.lev",
+  "exists": true,
+  "word2": 12,
+  "word3": 0
+ },
+ {
+  "id": 160,
+  "module": "ov04",
+  "def": 34507564,
+  "object": 34512048,
+  "level": "LEVEL_WALLYBOSS_BEFORERACE.lev",
+  "exists": true,
+  "word2": 84,
+  "word3": 0
+ },
+ {
+  "id": 161,
+  "module": "ov04",
+  "def": 34507676,
+  "object": 34512076,
+  "level": "LEVEL_WALLYBOSS_WIN.lev",
+  "exists": true,
+  "word2": 13,
+  "word3": 0
+ },
+ {
+  "id": 162,
+  "module": "ov04",
+  "def": 34507780,
+  "object": 34512104,
+  "level": "LEVEL_WALLYBOSS_LOSE.lev",
+  "exists": true,
+  "word2": 12,
+  "word3": 0
+ },
+ {
+  "id": 163,
+  "module": "ov04",
+  "def": 34507888,
+  "object": 34512132,
+  "level": "LEVEL_BUBBLERBOSS_BEFORERACE.lev",
+  "exists": true,
+  "word2": 84,
+  "word3": 0
+ },
+ {
+  "id": 164,
+  "module": "ov04",
+  "def": 34508004,
+  "object": 34512160,
+  "level": "LEVEL_BUBBLERBOSS_WIN.lev",
+  "exists": true,
+  "word2": 13,
+  "word3": 0
+ },
+ {
+  "id": 165,
+  "module": "ov04",
+  "def": 34508112,
+  "object": 34512188,
+  "level": "LEVEL_BUBBLERBOSS_LOSE.lev",
+  "exists": true,
+  "word2": 12,
+  "word3": 0
+ },
+ {
+  "id": 166,
+  "module": "ov04",
+  "def": 34508220,
+  "object": 34512216,
+  "level": "LEVEL_SMOKEYBOSS_BEFORERACE.lev",
+  "exists": true,
+  "word2": 84,
+  "word3": 0
+ },
+ {
+  "id": 167,
+  "module": "ov04",
+  "def": 34508332,
+  "object": 34512244,
+  "level": "LEVEL_SMOKEYBOSS_WIN.lev",
+  "exists": true,
+  "word2": 12,
+  "word3": 0
+ },
+ {
+  "id": 168,
+  "module": "ov04",
+  "def": 34508440,
+  "object": 34512272,
+  "level": "LEVEL_SMOKEYBOSS_LOSE.lev",
+  "exists": true,
+  "word2": 84,
+  "word3": 0
+ },
+ {
+  "id": 169,
+  "module": "ov04",
+  "def": 34508548,
+  "object": 34512300,
+  "level": "LEVEL_TT_AMULET_PART1.lev",
+  "exists": true,
+  "word2": 91,
+  "word3": 0
+ },
+ {
+  "id": 170,
+  "module": "ov04",
+  "def": 34508656,
+  "object": 34512328,
+  "level": "LEVEL_TT_AMULET_PART2.lev",
+  "exists": true,
+  "word2": 91,
+  "word3": 0
+ },
+ {
+  "id": 171,
+  "module": "ov04",
+  "def": 34508764,
+  "object": 34512356,
+  "level": "LEVEL_TT_AMULET_PART3.lev",
+  "exists": true,
+  "word2": 91,
+  "word3": 0
+ },
+ {
+  "id": 172,
+  "module": "ov04",
+  "def": 34508872,
+  "object": 34512384,
+  "level": "LEVEL_TT_AMULET_PART4.lev",
+  "exists": true,
+  "word2": 91,
+  "word3": 0
+ },
+ {
+  "id": 173,
+  "module": "ov04",
+  "def": 34508980,
+  "object": 34512412,
+  "level": "LEVEL_WIZPIG_AMULET_PART1.lev",
+  "exists": true,
+  "word2": 91,
+  "word3": 0
+ },
+ {
+  "id": 174,
+  "module": "ov04",
+  "def": 34509092,
+  "object": 34512440,
+  "level": "LEVEL_WIZPIG_AMULET_PART2.lev",
+  "exists": true,
+  "word2": 91,
+  "word3": 0
+ },
+ {
+  "id": 175,
+  "module": "ov04",
+  "def": 34509204,
+  "object": 34512468,
+  "level": "LEVEL_WIZPIG_AMULET_PART3.lev",
+  "exists": true,
+  "word2": 91,
+  "word3": 0
+ },
+ {
+  "id": 176,
+  "module": "ov04",
+  "def": 34509316,
+  "object": 34512496,
+  "level": "LEVEL_WIZPIG_AMULET_PART4.lev",
+  "exists": true,
+  "word2": 91,
+  "word3": 0
+ },
+ {
+  "id": 177,
+  "module": "ov04",
+  "def": 34509428,
+  "object": 34512524,
+  "level": "LEVEL_WIZPIG_PRERACE.lev",
+  "exists": true,
+  "word2": 84,
+  "word3": 0
+ },
+ {
+  "id": 178,
+  "module": "ov04",
+  "def": 34509632,
+  "object": 34512580,
+  "level": "LEVEL_WIZPIG2_PRERACE.lev",
+  "exists": true,
+  "word2": 84,
+  "word3": 0
+ },
+ {
+  "id": 179,
+  "module": "ov04",
+  "def": 34509740,
+  "object": 34512608,
+  "level": "LEVEL_WIZPIG2_WIN.lev",
+  "exists": true,
+  "word2": 84,
+  "word3": 0
+ },
+ {
+  "id": 180,
+  "module": "ov04",
+  "def": 34509844,
+  "object": 34512636,
+  "level": "LEVEL_WIZPIG2_LOSE.lev",
+  "exists": true,
+  "word2": 84,
+  "word3": 0
+ },
+ {
+  "id": 181,
+  "module": "ov04",
+  "def": 34509948,
+  "object": 34512664,
+  "level": "LEVEL_WIZPIGHEADOPEN.lev",
+  "exists": true,
+  "word2": 92,
+  "word3": 0
+ },
+ {
+  "id": 182,
+  "module": "ov04",
+  "def": 34510068,
+  "object": 34512692,
+  "level": "LEVEL_PLAYERLOSE.lev",
+  "exists": true,
+  "word2": 93,
+  "word3": 0
+ },
+ {
+  "id": 183,
+  "module": "ov04",
+  "def": 34510172,
+  "object": 34512720,
+  "level": "LEVEL_credits.lev",
+  "exists": true,
+  "word2": 10,
+  "word3": 0
+ },
+ {
+  "id": 184,
+  "module": "ov04",
+  "def": 34510260,
+  "object": 34512748,
+  "level": "LEVEL_WIZPIG2DEFEATED.lev",
+  "exists": true,
+  "word2": 100,
+  "word3": 0
+ },
+ {
+  "id": 185,
+  "module": "ov04",
+  "def": 34510368,
+  "object": 34512776,
+  "level": "LEVEL_WIZPIG2DEFEATEDPART2.lev",
+  "exists": true,
+  "word2": 101,
+  "word3": 0
+ },
+ {
+  "id": 186,
+  "module": "ov04",
+  "def": 34510480,
+  "object": 34512804,
+  "level": "LEVEL_WIZPIG2DEFEATEDPART3.lev",
+  "exists": true,
+  "word2": 101,
+  "word3": 0
+ },
+ {
+  "id": 187,
+  "module": "ov04",
+  "def": 34510592,
+  "object": 34512832,
+  "level": "LEVEL_WIZPIGBOSS_LOSE.lev",
+  "exists": true,
+  "word2": 13,
+  "word3": 0
+ },
+ {
+  "id": 188,
+  "module": "ov04",
+  "def": 34510700,
+  "object": 34512860,
+  "level": "LEVEL_TROPHYSIGN1.lev",
+  "exists": true,
+  "word2": 90,
+  "word3": 0
+ },
+ {
+  "id": 189,
+  "module": "ov04",
+  "def": 34510804,
+  "object": 34512888,
+  "level": "LEVEL_TROPHYSIGN2.lev",
+  "exists": true,
+  "word2": 90,
+  "word3": 0
+ },
+ {
+  "id": 190,
+  "module": "ov04",
+  "def": 34510908,
+  "object": 34512916,
+  "level": "LEVEL_TROPHYSIGN3.lev",
+  "exists": true,
+  "word2": 90,
+  "word3": 0
+ },
+ {
+  "id": 191,
+  "module": "ov04",
+  "def": 34511012,
+  "object": 34512944,
+  "level": "LEVEL_TROPHYSIGN4.lev",
+  "exists": true,
+  "word2": 90,
+  "word3": 0
+ },
+ {
+  "id": 192,
+  "module": "arm9",
+  "def": 34132712,
+  "object": 34417424,
+  "level": "forward_thunder_cove.lev",
+  "exists": true,
+  "word2": 72,
+  "word3": 4784202
+ },
+ {
+  "id": 193,
+  "module": "arm9",
+  "def": 34133108,
+  "object": 34417632,
+  "level": "forward_meandering_mount.lev",
+  "exists": true,
+  "word2": 75,
+  "word3": 4980813
+ },
+ {
+  "id": 194,
+  "module": "arm9",
+  "def": 34133684,
+  "object": 34417904,
+  "level": "forward_splashdown_pass.lev",
+  "exists": true,
+  "word2": 80,
+  "word3": 5308498
+ },
+ {
+  "id": 195,
+  "module": "arm9",
+  "def": 34134224,
+  "object": 34417328,
+  "level": "forward_strangled_shrine.lev",
+  "exists": true,
+  "word2": 123,
+  "word3": 8192124
+ },
+ {
+  "id": 196,
+  "module": "ov00",
+  "def": 34565016,
+  "object": 34575688,
+  "level": "forward_thunder_cove.lev",
+  "exists": true,
+  "word2": 72,
+  "word3": 4784202
+ },
+ {
+  "id": 197,
+  "module": "ov00",
+  "def": 34564512,
+  "object": 34575736,
+  "level": "forward_meandering_mount.lev",
+  "exists": true,
+  "word2": 75,
+  "word3": 4980813
+ },
+ {
+  "id": 198,
+  "module": "ov00",
+  "def": 34565052,
+  "object": 34575592,
+  "level": "forward_splashdown_pass.lev",
+  "exists": true,
+  "word2": 80,
+  "word3": 5308498
+ },
+ {
+  "id": 199,
+  "module": "ov00",
+  "def": 34565088,
+  "object": 34575928,
+  "level": "forward_strangled_shrine.lev",
+  "exists": true,
+  "word2": 123,
+  "word3": 8192124
+ },
+ {
+  "id": 200,
+  "module": "arm9",
+  "def": 34132784,
+  "object": 34417712,
+  "level": "forward_thunder_cove.lev",
+  "exists": true,
+  "word2": 72,
+  "word3": 4784202
+ },
+ {
+  "id": 201,
+  "module": "arm9",
+  "def": 34133540,
+  "object": 34417952,
+  "level": "forward_meandering_mount.lev",
+  "exists": true,
+  "word2": 75,
+  "word3": 4980813
+ },
+ {
+  "id": 202,
+  "module": "arm9",
+  "def": 34134404,
+  "object": 34417520,
+  "level": "forward_splashdown_pass.lev",
+  "exists": true,
+  "word2": 80,
+  "word3": 5308498
+ },
+ {
+  "id": 203,
+  "module": "arm9",
+  "def": 34133900,
+  "object": 34417536,
+  "level": "forward_strangled_shrine.lev",
+  "exists": true,
+  "word2": 123,
+  "word3": 8192124
+ },
+ {
+  "id": 204,
+  "module": "ov02",
+  "def": 34599764,
+  "object": 34606828,
+  "level": "ESRB_SCREEN.lev",
+  "exists": true,
+  "word2": 65535,
+  "word3": 0
+ },
+ {
+  "id": 205,
+  "module": "ov04",
+  "def": 34511116,
+  "object": 34512972,
+  "level": "LEVEL_TT_UNLOCKED.lev",
+  "exists": true,
+  "word2": 91,
+  "word3": 0
+ },
+ {
+  "id": 206,
+  "module": "ov04",
+  "def": 34511220,
+  "object": 34513000,
+  "level": "LEVEL_TAJ_UNLOCKED.lev",
+  "exists": true,
+  "word2": 91,
+  "word3": 0
+ },
+ {
+  "id": 207,
+  "module": "ov04",
+  "def": 34511324,
+  "object": 34513028,
+  "level": "LEVEL_WIZPIG_UNLOCKED.lev",
+  "exists": true,
+  "word2": 91,
+  "word3": 0
+ },
+ {
+  "id": 208,
+  "module": "ov04",
+  "def": 34511492,
+  "object": 34513056,
+  "level": "LEVEL_SILVERCOIN_UNLOCKED.lev",
+  "exists": true,
+  "word2": 91,
+  "word3": 0
+ }
+]

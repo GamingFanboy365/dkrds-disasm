@@ -32,14 +32,25 @@ their names appear in **no** code module of either retail version
 | `LEVEL_STORY_PART2.lev` / `LEVEL_STORY_PART3.lev` | 4 / 13 | 0 | further story scenes |
 | `wish_race_test.lev` | 488 | 136 | Wish Race test track |
 
-Caveats: a file could still be opened by FAT index rather than by name;
-`LEVEL_INTRO_PART2`/`LEVEL_STORY_PART2/3` may be reached through the scene
-table (to be confirmed once the scene table is mapped). The developer
-test maps and the debug/test menus have no route in the code at all.
+Confirmed with the scene table ([`scenes.md`](scenes.md)): none of these
+files is used by any of the 198 scene definitions either, and
+`ALWAYS_LOADED.lev` is the only other level the engine opens by name. So
+all 16 are unreachable in the retail game, including the extra intro and
+story parts.
 
 EUR regenerated the manifests of several of these (`SFXTESTLEVEL`,
 `LEVEL_DEBUG_MENU`, `LEVEL_DWC_TEST`, `LEVEL_MB_TEST`, `wish_race_test`),
 so they were still part of the build pipeline at release.
+
+## Cut mode: reverse Balloon Touch Challenges
+
+Scenes `0x65`-`0x78` in overlay 0 define a *reverse* Balloon Touch
+Challenge for each of the 20 N64 tracks (`reverse_btc_ancient_lake.lev`
+... `reverse_btc_star_city.lev`), and every forward challenge record
+(`0x29`-`0x3C`) points to its reverse counterpart. None of the 20
+`reverse_btc_*.lev` files exist in either retail ROM, so these scenes
+cannot load. The level files were dropped but the definitions and code
+shipped. Unused scene IDs: `0x00`, `0x02`-`0x08`, `0x0F`, `0x10`, `0x8F`.
 
 ## Debug / error text in code
 

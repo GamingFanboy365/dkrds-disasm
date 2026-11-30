@@ -210,7 +210,7 @@ ov04_func_020e4b24: @ 0x020e4b24
 	str r0, [r1, #0x40]
 	ldr r0, ov04_data_020e4e3c @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_02041d00
+	bl Scene_GetDef
 	movs r1, #8
 	ldrsh r0, [r0, r1]
 	ldr r1, ov04_data_020e4e40 @ =0x020d399c
@@ -1420,7 +1420,7 @@ ov04_func_020e5728: @ 0x020e5728
 	adds r7, r0, #0
 .Lov04_020e5748:
 	adds r0, r7, #0
-	bl func_02041cdc
+	bl Scene_Find
 	adds r6, r0, #0
 	adds r0, r7, #0
 	bl func_01fff5fc
@@ -1934,7 +1934,7 @@ ov04_func_020e5ae4: @ 0x020e5ae4
 	adds r4, r0, #0
 .Lov04_020e5b24:
 	adds r0, r4, #0
-	bl func_02041cdc
+	bl Scene_Find
 	movs r4, #1
 	ldr r6, [r0, #0xc]
 	cmp r4, #0xd2
@@ -1945,7 +1945,7 @@ ov04_func_020e5ae4: @ 0x020e5ae4
 	cmp r0, #0
 	beq .Lov04_020e5b7a
 	adds r0, r4, #0
-	bl func_02041cdc
+	bl Scene_Find
 	ldr r7, [r0, #0xc]
 	movs r0, #0x10
 	ldrsh r1, [r7, r0]

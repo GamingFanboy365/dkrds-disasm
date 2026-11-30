@@ -846,11 +846,11 @@ ov02_data_020e68dc: @ 0x020e68dc
 ov02_data_020e68e0: @ 0x020e68e0
 	.word ov02_data_020ff4b0
 
-	thumb_func_start ov02_func_020e68e4
-ov02_func_020e68e4: @ 0x020e68e4
+	thumb_func_start TrackSelectScene_Ctor
+TrackSelectScene_Ctor: @ 0x020e68e4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r0, ov02_data_020e68f4 @ =0x020ff4ac
 	str r0, [r4]
 	adds r0, r4, #0

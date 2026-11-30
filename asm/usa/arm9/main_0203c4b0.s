@@ -5733,7 +5733,7 @@ func_0203f398: @ 0x0203f398
 	bl func_0201f818
 	ldr r0, data_0203f5c0 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_0204185c
+	bl Scene_CallVirtual0ById
 	ldr r1, [r0]
 	adds r4, r0, #0
 	ldr r1, [r1, #8]

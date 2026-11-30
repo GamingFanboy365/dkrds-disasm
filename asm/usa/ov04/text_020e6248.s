@@ -2028,7 +2028,7 @@ ov04_func_020e78e0: @ 0x020e78e0
 	push {r3, lr}
 	ldr r0, ov04_data_020e78fc @ =0x020e9b0c
 	ldr r1, ov04_data_020e7900 @ =0x020e84bc
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7904 @ =0x020e84b8
 	ldr r0, ov04_data_020e7908 @ =0x020e9b00
 	ldr r2, ov04_data_020e790c @ =0x020e9b00
@@ -2055,7 +2055,7 @@ ov04_func_020e7914: @ 0x020e7914
 	push {r3, lr}
 	ldr r0, ov04_data_020e7930 @ =0x020e9b28
 	ldr r1, ov04_data_020e7934 @ =0x020e8524
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7938 @ =0x020e8520
 	ldr r0, ov04_data_020e793c @ =0x020e9b1c
 	ldr r2, ov04_data_020e7940 @ =0x020e9b1c
@@ -2082,7 +2082,7 @@ ov04_func_020e7948: @ 0x020e7948
 	push {r3, lr}
 	ldr r0, ov04_data_020e7964 @ =0x020e9b44
 	ldr r1, ov04_data_020e7968 @ =0x020e8578
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e796c @ =0x020e858c
 	ldr r0, ov04_data_020e7970 @ =0x020e9b38
 	ldr r2, ov04_data_020e7974 @ =0x020e9b38
@@ -2109,7 +2109,7 @@ ov04_func_020e797c: @ 0x020e797c
 	push {r3, lr}
 	ldr r0, ov04_data_020e7998 @ =0x020e9b60
 	ldr r1, ov04_data_020e799c @ =0x020e8634
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e79a0 @ =0x020e8648
 	ldr r0, ov04_data_020e79a4 @ =0x020e9b54
 	ldr r2, ov04_data_020e79a8 @ =0x020e9b54
@@ -2136,7 +2136,7 @@ ov04_func_020e79b0: @ 0x020e79b0
 	push {r3, lr}
 	ldr r0, ov04_data_020e79cc @ =0x020e9b7c
 	ldr r1, ov04_data_020e79d0 @ =0x020e86a0
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e79d4 @ =0x020e86b4
 	ldr r0, ov04_data_020e79d8 @ =0x020e9b70
 	ldr r2, ov04_data_020e79dc @ =0x020e9b70
@@ -2163,7 +2163,7 @@ ov04_func_020e79e4: @ 0x020e79e4
 	push {r3, lr}
 	ldr r0, ov04_data_020e7a00 @ =0x020e9b98
 	ldr r1, ov04_data_020e7a04 @ =0x020e8710
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7a08 @ =0x020e8724
 	ldr r0, ov04_data_020e7a0c @ =0x020e9b8c
 	ldr r2, ov04_data_020e7a10 @ =0x020e9b8c
@@ -2190,7 +2190,7 @@ ov04_func_020e7a18: @ 0x020e7a18
 	push {r3, lr}
 	ldr r0, ov04_data_020e7a34 @ =0x020e9bb4
 	ldr r1, ov04_data_020e7a38 @ =0x020e8778
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7a3c @ =0x020e878c
 	ldr r0, ov04_data_020e7a40 @ =0x020e9ba8
 	ldr r2, ov04_data_020e7a44 @ =0x020e9ba8
@@ -2217,7 +2217,7 @@ ov04_func_020e7a4c: @ 0x020e7a4c
 	push {r3, lr}
 	ldr r0, ov04_data_020e7a68 @ =0x020e9bd0
 	ldr r1, ov04_data_020e7a6c @ =0x020e87dc
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7a70 @ =0x020e87f0
 	ldr r0, ov04_data_020e7a74 @ =0x020e9bc4
 	ldr r2, ov04_data_020e7a78 @ =0x020e9bc4
@@ -2244,7 +2244,7 @@ ov04_func_020e7a80: @ 0x020e7a80
 	push {r3, lr}
 	ldr r0, ov04_data_020e7a9c @ =0x020e9bec
 	ldr r1, ov04_data_020e7aa0 @ =0x020e8840
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7aa4 @ =0x020e8854
 	ldr r0, ov04_data_020e7aa8 @ =0x020e9be0
 	ldr r2, ov04_data_020e7aac @ =0x020e9be0
@@ -2271,7 +2271,7 @@ ov04_func_020e7ab4: @ 0x020e7ab4
 	push {r3, lr}
 	ldr r0, ov04_data_020e7ad0 @ =0x020e9c08
 	ldr r1, ov04_data_020e7ad4 @ =0x020e88a4
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7ad8 @ =0x020e88b8
 	ldr r0, ov04_data_020e7adc @ =0x020e9bfc
 	ldr r2, ov04_data_020e7ae0 @ =0x020e9bfc
@@ -2298,7 +2298,7 @@ ov04_func_020e7ae8: @ 0x020e7ae8
 	push {r3, lr}
 	ldr r0, ov04_data_020e7b04 @ =0x020e9c24
 	ldr r1, ov04_data_020e7b08 @ =0x020e8908
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7b0c @ =0x020e891c
 	ldr r0, ov04_data_020e7b10 @ =0x020e9c18
 	ldr r2, ov04_data_020e7b14 @ =0x020e9c18
@@ -2325,7 +2325,7 @@ ov04_func_020e7b1c: @ 0x020e7b1c
 	push {r3, lr}
 	ldr r0, ov04_data_020e7b38 @ =0x020e9c40
 	ldr r1, ov04_data_020e7b3c @ =0x020e8978
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7b40 @ =0x020e898c
 	ldr r0, ov04_data_020e7b44 @ =0x020e9c34
 	ldr r2, ov04_data_020e7b48 @ =0x020e9c34
@@ -2352,7 +2352,7 @@ ov04_func_020e7b50: @ 0x020e7b50
 	push {r3, lr}
 	ldr r0, ov04_data_020e7b6c @ =0x020e9c5c
 	ldr r1, ov04_data_020e7b70 @ =0x020e89e4
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7b74 @ =0x020e89f8
 	ldr r0, ov04_data_020e7b78 @ =0x020e9c50
 	ldr r2, ov04_data_020e7b7c @ =0x020e9c50
@@ -2379,7 +2379,7 @@ ov04_func_020e7b84: @ 0x020e7b84
 	push {r3, lr}
 	ldr r0, ov04_data_020e7ba0 @ =0x020e9c78
 	ldr r1, ov04_data_020e7ba4 @ =0x020e8a54
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7ba8 @ =0x020e8a68
 	ldr r0, ov04_data_020e7bac @ =0x020e9c6c
 	ldr r2, ov04_data_020e7bb0 @ =0x020e9c6c
@@ -2406,7 +2406,7 @@ ov04_func_020e7bb8: @ 0x020e7bb8
 	push {r3, lr}
 	ldr r0, ov04_data_020e7bd4 @ =0x020e9c94
 	ldr r1, ov04_data_020e7bd8 @ =0x020e8ac0
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7bdc @ =0x020e8ad4
 	ldr r0, ov04_data_020e7be0 @ =0x020e9c88
 	ldr r2, ov04_data_020e7be4 @ =0x020e9c88
@@ -2433,7 +2433,7 @@ ov04_func_020e7bec: @ 0x020e7bec
 	push {r3, lr}
 	ldr r0, ov04_data_020e7c08 @ =0x020e9cb0
 	ldr r1, ov04_data_020e7c0c @ =0x020e8b2c
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7c10 @ =0x020e8b40
 	ldr r0, ov04_data_020e7c14 @ =0x020e9ca4
 	ldr r2, ov04_data_020e7c18 @ =0x020e9ca4
@@ -2460,7 +2460,7 @@ ov04_func_020e7c20: @ 0x020e7c20
 	push {r3, lr}
 	ldr r0, ov04_data_020e7c3c @ =0x020e9ccc
 	ldr r1, ov04_data_020e7c40 @ =0x020e8b9c
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7c44 @ =0x020e8bb0
 	ldr r0, ov04_data_020e7c48 @ =0x020e9cc0
 	ldr r2, ov04_data_020e7c4c @ =0x020e9cc0
@@ -2487,7 +2487,7 @@ ov04_func_020e7c54: @ 0x020e7c54
 	push {r3, lr}
 	ldr r0, ov04_data_020e7c70 @ =0x020e9ce8
 	ldr r1, ov04_data_020e7c74 @ =0x020e8c04
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7c78 @ =0x020e8c18
 	ldr r0, ov04_data_020e7c7c @ =0x020e9cdc
 	ldr r2, ov04_data_020e7c80 @ =0x020e9cdc
@@ -2514,7 +2514,7 @@ ov04_func_020e7c88: @ 0x020e7c88
 	push {r3, lr}
 	ldr r0, ov04_data_020e7ca4 @ =0x020e9d04
 	ldr r1, ov04_data_020e7ca8 @ =0x020e8c70
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7cac @ =0x020e8c84
 	ldr r0, ov04_data_020e7cb0 @ =0x020e9cf8
 	ldr r2, ov04_data_020e7cb4 @ =0x020e9cf8
@@ -2541,7 +2541,7 @@ ov04_func_020e7cbc: @ 0x020e7cbc
 	push {r3, lr}
 	ldr r0, ov04_data_020e7cd8 @ =0x020e9d20
 	ldr r1, ov04_data_020e7cdc @ =0x020e8ce4
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7ce0 @ =0x020e8cf8
 	ldr r0, ov04_data_020e7ce4 @ =0x020e9d14
 	ldr r2, ov04_data_020e7ce8 @ =0x020e9d14
@@ -2568,7 +2568,7 @@ ov04_func_020e7cf0: @ 0x020e7cf0
 	push {r3, lr}
 	ldr r0, ov04_data_020e7d0c @ =0x020e9d3c
 	ldr r1, ov04_data_020e7d10 @ =0x020e8d50
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7d14 @ =0x020e8d64
 	ldr r0, ov04_data_020e7d18 @ =0x020e9d30
 	ldr r2, ov04_data_020e7d1c @ =0x020e9d30
@@ -2595,7 +2595,7 @@ ov04_func_020e7d24: @ 0x020e7d24
 	push {r3, lr}
 	ldr r0, ov04_data_020e7d40 @ =0x020e9d58
 	ldr r1, ov04_data_020e7d44 @ =0x020e8dbc
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7d48 @ =0x020e8dd0
 	ldr r0, ov04_data_020e7d4c @ =0x020e9d4c
 	ldr r2, ov04_data_020e7d50 @ =0x020e9d4c
@@ -2622,7 +2622,7 @@ ov04_func_020e7d58: @ 0x020e7d58
 	push {r3, lr}
 	ldr r0, ov04_data_020e7d74 @ =0x020e9d74
 	ldr r1, ov04_data_020e7d78 @ =0x020e8e2c
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7d7c @ =0x020e8e40
 	ldr r0, ov04_data_020e7d80 @ =0x020e9d68
 	ldr r2, ov04_data_020e7d84 @ =0x020e9d68
@@ -2649,7 +2649,7 @@ ov04_func_020e7d8c: @ 0x020e7d8c
 	push {r3, lr}
 	ldr r0, ov04_data_020e7da8 @ =0x020e9d90
 	ldr r1, ov04_data_020e7dac @ =0x020e8e98
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7db0 @ =0x020e8eac
 	ldr r0, ov04_data_020e7db4 @ =0x020e9d84
 	ldr r2, ov04_data_020e7db8 @ =0x020e9d84
@@ -2676,7 +2676,7 @@ ov04_func_020e7dc0: @ 0x020e7dc0
 	push {r3, lr}
 	ldr r0, ov04_data_020e7ddc @ =0x020e9dac
 	ldr r1, ov04_data_020e7de0 @ =0x020e8f04
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7de4 @ =0x020e8f18
 	ldr r0, ov04_data_020e7de8 @ =0x020e9da0
 	ldr r2, ov04_data_020e7dec @ =0x020e9da0
@@ -2703,7 +2703,7 @@ ov04_func_020e7df4: @ 0x020e7df4
 	push {r3, lr}
 	ldr r0, ov04_data_020e7e10 @ =0x020e9dc8
 	ldr r1, ov04_data_020e7e14 @ =0x020e8f70
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7e18 @ =0x020e8f84
 	ldr r0, ov04_data_020e7e1c @ =0x020e9dbc
 	ldr r2, ov04_data_020e7e20 @ =0x020e9dbc
@@ -2730,7 +2730,7 @@ ov04_func_020e7e28: @ 0x020e7e28
 	push {r3, lr}
 	ldr r0, ov04_data_020e7e44 @ =0x020e9de4
 	ldr r1, ov04_data_020e7e48 @ =0x020e8fdc
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7e4c @ =0x020e8ff0
 	ldr r0, ov04_data_020e7e50 @ =0x020e9dd8
 	ldr r2, ov04_data_020e7e54 @ =0x020e9dd8
@@ -2757,7 +2757,7 @@ ov04_func_020e7e5c: @ 0x020e7e5c
 	push {r3, lr}
 	ldr r0, ov04_data_020e7e78 @ =0x020e9e00
 	ldr r1, ov04_data_020e7e7c @ =0x020e9048
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7e80 @ =0x020e905c
 	ldr r0, ov04_data_020e7e84 @ =0x020e9df4
 	ldr r2, ov04_data_020e7e88 @ =0x020e9df4
@@ -2784,7 +2784,7 @@ ov04_func_020e7e90: @ 0x020e7e90
 	push {r3, lr}
 	ldr r0, ov04_data_020e7eac @ =0x020e9e1c
 	ldr r1, ov04_data_020e7eb0 @ =0x020e90b4
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7eb4 @ =0x020e90c8
 	ldr r0, ov04_data_020e7eb8 @ =0x020e9e10
 	ldr r2, ov04_data_020e7ebc @ =0x020e9e10
@@ -2811,7 +2811,7 @@ ov04_func_020e7ec4: @ 0x020e7ec4
 	push {r3, lr}
 	ldr r0, ov04_data_020e7ee0 @ =0x020e9e38
 	ldr r1, ov04_data_020e7ee4 @ =0x020e9124
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7ee8 @ =0x020e9138
 	ldr r0, ov04_data_020e7eec @ =0x020e9e2c
 	ldr r2, ov04_data_020e7ef0 @ =0x020e9e2c
@@ -2838,7 +2838,7 @@ ov04_func_020e7ef8: @ 0x020e7ef8
 	push {r3, lr}
 	ldr r0, ov04_data_020e7f14 @ =0x020e9e54
 	ldr r1, ov04_data_020e7f18 @ =0x020e9194
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7f1c @ =0x020e91a8
 	ldr r0, ov04_data_020e7f20 @ =0x020e9e48
 	ldr r2, ov04_data_020e7f24 @ =0x020e9e48
@@ -2865,7 +2865,7 @@ ov04_func_020e7f2c: @ 0x020e7f2c
 	push {r3, lr}
 	ldr r0, ov04_data_020e7f48 @ =0x020e9e70
 	ldr r1, ov04_data_020e7f4c @ =0x020e9204
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7f50 @ =0x020e9218
 	ldr r0, ov04_data_020e7f54 @ =0x020e9e64
 	ldr r2, ov04_data_020e7f58 @ =0x020e9e64
@@ -2892,7 +2892,7 @@ ov04_func_020e7f60: @ 0x020e7f60
 	push {r3, lr}
 	ldr r0, ov04_data_020e7f7c @ =0x020e9e8c
 	ldr r1, ov04_data_020e7f80 @ =0x020e9274
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7f84 @ =0x020e9288
 	ldr r0, ov04_data_020e7f88 @ =0x020e9e80
 	ldr r2, ov04_data_020e7f8c @ =0x020e9e80
@@ -2919,7 +2919,7 @@ ov04_func_020e7f94: @ 0x020e7f94
 	push {r3, lr}
 	ldr r0, ov04_data_020e7fb0 @ =0x020e9ea8
 	ldr r1, ov04_data_020e7fb4 @ =0x020e92e0
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7fb8 @ =0x020e92f4
 	ldr r0, ov04_data_020e7fbc @ =0x020e9e9c
 	ldr r2, ov04_data_020e7fc0 @ =0x020e9e9c
@@ -2946,7 +2946,7 @@ ov04_func_020e7fc8: @ 0x020e7fc8
 	push {r3, lr}
 	ldr r0, ov04_data_020e7fe4 @ =0x020e9ec4
 	ldr r1, ov04_data_020e7fe8 @ =0x020e9340
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e7fec @ =0x020e9354
 	ldr r0, ov04_data_020e7ff0 @ =0x020e9eb8
 	ldr r2, ov04_data_020e7ff4 @ =0x020e9eb8
@@ -2973,7 +2973,7 @@ ov04_func_020e7ffc: @ 0x020e7ffc
 	push {r3, lr}
 	ldr r0, ov04_data_020e8018 @ =0x020e9ee0
 	ldr r1, ov04_data_020e801c @ =0x020e93ac
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e8020 @ =0x020e93c0
 	ldr r0, ov04_data_020e8024 @ =0x020e9ed4
 	ldr r2, ov04_data_020e8028 @ =0x020e9ed4
@@ -3000,7 +3000,7 @@ ov04_func_020e8030: @ 0x020e8030
 	push {r3, lr}
 	ldr r0, ov04_data_020e804c @ =0x020e9efc
 	ldr r1, ov04_data_020e8050 @ =0x020e9414
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e8054 @ =0x020e9428
 	ldr r0, ov04_data_020e8058 @ =0x020e9ef0
 	ldr r2, ov04_data_020e805c @ =0x020e9ef0
@@ -3027,7 +3027,7 @@ ov04_func_020e8064: @ 0x020e8064
 	push {r3, lr}
 	ldr r0, ov04_data_020e8080 @ =0x020e9f18
 	ldr r1, ov04_data_020e8084 @ =0x020e947c
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e8088 @ =0x020e9490
 	ldr r0, ov04_data_020e808c @ =0x020e9f0c
 	ldr r2, ov04_data_020e8090 @ =0x020e9f0c
@@ -3054,7 +3054,7 @@ ov04_func_020e8098: @ 0x020e8098
 	push {r3, lr}
 	ldr r0, ov04_data_020e80b4 @ =0x020e9f34
 	ldr r1, ov04_data_020e80b8 @ =0x020e94f4
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e80bc @ =0x020e94f0
 	ldr r0, ov04_data_020e80c0 @ =0x020e9f28
 	ldr r2, ov04_data_020e80c4 @ =0x020e9f28
@@ -3081,7 +3081,7 @@ ov04_func_020e80cc: @ 0x020e80cc
 	push {r3, lr}
 	ldr r0, ov04_data_020e80e8 @ =0x020e9f50
 	ldr r1, ov04_data_020e80ec @ =0x020e955c
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e80f0 @ =0x020e9558
 	ldr r0, ov04_data_020e80f4 @ =0x020e9f44
 	ldr r2, ov04_data_020e80f8 @ =0x020e9f44
@@ -3108,7 +3108,7 @@ ov04_func_020e8100: @ 0x020e8100
 	push {r3, lr}
 	ldr r0, ov04_data_020e811c @ =0x020e9f6c
 	ldr r1, ov04_data_020e8120 @ =0x020e95b4
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e8124 @ =0x020e95c8
 	ldr r0, ov04_data_020e8128 @ =0x020e9f60
 	ldr r2, ov04_data_020e812c @ =0x020e9f60
@@ -3135,7 +3135,7 @@ ov04_func_020e8134: @ 0x020e8134
 	push {r3, lr}
 	ldr r0, ov04_data_020e8150 @ =0x020e9f88
 	ldr r1, ov04_data_020e8154 @ =0x020e9620
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e8158 @ =0x020e9634
 	ldr r0, ov04_data_020e815c @ =0x020e9f7c
 	ldr r2, ov04_data_020e8160 @ =0x020e9f7c
@@ -3162,7 +3162,7 @@ ov04_func_020e8168: @ 0x020e8168
 	push {r3, lr}
 	ldr r0, ov04_data_020e8184 @ =0x020e9fa4
 	ldr r1, ov04_data_020e8188 @ =0x020e9690
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e818c @ =0x020e96a4
 	ldr r0, ov04_data_020e8190 @ =0x020e9f98
 	ldr r2, ov04_data_020e8194 @ =0x020e9f98
@@ -3189,7 +3189,7 @@ ov04_func_020e819c: @ 0x020e819c
 	push {r3, lr}
 	ldr r0, ov04_data_020e81b8 @ =0x020e9fc0
 	ldr r1, ov04_data_020e81bc @ =0x020e9700
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e81c0 @ =0x020e9714
 	ldr r0, ov04_data_020e81c4 @ =0x020e9fb4
 	ldr r2, ov04_data_020e81c8 @ =0x020e9fb4
@@ -3216,7 +3216,7 @@ ov04_func_020e81d0: @ 0x020e81d0
 	push {r3, lr}
 	ldr r0, ov04_data_020e81ec @ =0x020e9fdc
 	ldr r1, ov04_data_020e81f0 @ =0x020e976c
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e81f4 @ =0x020e9780
 	ldr r0, ov04_data_020e81f8 @ =0x020e9fd0
 	ldr r2, ov04_data_020e81fc @ =0x020e9fd0
@@ -3243,7 +3243,7 @@ ov04_func_020e8204: @ 0x020e8204
 	push {r3, lr}
 	ldr r0, ov04_data_020e8220 @ =0x020e9ff8
 	ldr r1, ov04_data_020e8224 @ =0x020e97d4
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e8228 @ =0x020e97e8
 	ldr r0, ov04_data_020e822c @ =0x020e9fec
 	ldr r2, ov04_data_020e8230 @ =0x020e9fec
@@ -3270,7 +3270,7 @@ ov04_func_020e8238: @ 0x020e8238
 	push {r3, lr}
 	ldr r0, ov04_data_020e8254 @ =0x020ea014
 	ldr r1, ov04_data_020e8258 @ =0x020e983c
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e825c @ =0x020e9850
 	ldr r0, ov04_data_020e8260 @ =0x020ea008
 	ldr r2, ov04_data_020e8264 @ =0x020ea008
@@ -3297,7 +3297,7 @@ ov04_func_020e826c: @ 0x020e826c
 	push {r3, lr}
 	ldr r0, ov04_data_020e8288 @ =0x020ea030
 	ldr r1, ov04_data_020e828c @ =0x020e98a4
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e8290 @ =0x020e98b8
 	ldr r0, ov04_data_020e8294 @ =0x020ea024
 	ldr r2, ov04_data_020e8298 @ =0x020ea024
@@ -3324,7 +3324,7 @@ ov04_func_020e82a0: @ 0x020e82a0
 	push {r3, lr}
 	ldr r0, ov04_data_020e82bc @ =0x020ea04c
 	ldr r1, ov04_data_020e82c0 @ =0x020e990c
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e82c4 @ =0x020e9920
 	ldr r0, ov04_data_020e82c8 @ =0x020ea040
 	ldr r2, ov04_data_020e82cc @ =0x020ea040
@@ -3351,7 +3351,7 @@ ov04_func_020e82d4: @ 0x020e82d4
 	push {r3, lr}
 	ldr r0, ov04_data_020e82f0 @ =0x020ea068
 	ldr r1, ov04_data_020e82f4 @ =0x020e9974
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e82f8 @ =0x020e9988
 	ldr r0, ov04_data_020e82fc @ =0x020ea05c
 	ldr r2, ov04_data_020e8300 @ =0x020ea05c
@@ -3378,7 +3378,7 @@ ov04_func_020e8308: @ 0x020e8308
 	push {r3, lr}
 	ldr r0, ov04_data_020e8324 @ =0x020ea084
 	ldr r1, ov04_data_020e8328 @ =0x020e99dc
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e832c @ =0x020e99f0
 	ldr r0, ov04_data_020e8330 @ =0x020ea078
 	ldr r2, ov04_data_020e8334 @ =0x020ea078
@@ -3405,7 +3405,7 @@ ov04_func_020e833c: @ 0x020e833c
 	push {r3, lr}
 	ldr r0, ov04_data_020e8358 @ =0x020ea0a0
 	ldr r1, ov04_data_020e835c @ =0x020e9a84
-	bl func_020417d4
+	bl Scene_Ctor
 	ldr r1, ov04_data_020e8360 @ =0x020e9a98
 	ldr r0, ov04_data_020e8364 @ =0x020ea094
 	ldr r2, ov04_data_020e8368 @ =0x020ea094

@@ -1,2 +1,11 @@
 # <address> <name>
 0x02000800 _start  # crt0 entry (header ARM9 entry point)
+# scene system (see docs/scenes.md)
+0x020417d4 Scene_Ctor               # (Scene *this, const SceneDef *def): vtable, links into the global scene list
+0x02041804 SceneList_Register       # appends this to the list at 0x020D2464
+0x02041814 SceneList_Unregister
+0x02041824 Scene_Find               # (u32 id) -> Scene * whose def->id matches, or NULL
+0x02041848 Scene_GetDef             # (u32 id) -> const SceneDef *
+0x0204185c Scene_CallVirtual0ById   # finds the scene and calls its first virtual method
+0x02041874 List_Append
+0x02041890 List_Remove

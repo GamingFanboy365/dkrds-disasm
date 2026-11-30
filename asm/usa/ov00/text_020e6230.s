@@ -2044,7 +2044,7 @@ ov00_func_020e6f8c: @ 0x020e6f8c
 	bne .Lov00_020e71b8
 	ldr r0, ov00_data_020e7224 @ =0x020d0c30
 	ldr r0, [r0]
-	bl func_02041848
+	bl Scene_GetDef
 	adds r4, r0, #0
 	movs r0, #0x1a
 	ldrsh r1, [r4, r0]
@@ -2103,7 +2103,7 @@ ov00_func_020e6f8c: @ 0x020e6f8c
 	cmp r4, #0
 	beq .Lov00_020e720a
 	adds r0, r4, #0
-	bl func_02041848
+	bl Scene_GetDef
 	cmp r0, #0
 	beq .Lov00_020e720a
 	movs r1, #0x18

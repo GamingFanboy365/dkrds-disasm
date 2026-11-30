@@ -122,7 +122,7 @@
 	.type func_02041b70, %function
 	.set func_02041bb4, 0x02041bb4
 	.type func_02041bb4, %function
-	.thumb_set func_02041c8c, 0x02041c8d
+	.thumb_set Scene_Ctor, 0x02041c8d
 	.thumb_set func_02041ca8, 0x02041ca9
 	.thumb_set data_02043840, 0x02043841
 	.thumb_set func_020445a4, 0x020445a5

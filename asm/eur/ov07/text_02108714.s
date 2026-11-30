@@ -5578,7 +5578,7 @@ ov07_func_0210c0c4: @ 0x0210c0c4
 	push {r3, lr}
 	ldr r0, ov07_data_0210c0e0 @ =0x0210c3ac
 	ldr r1, ov07_data_0210c0e4 @ =0x0210c204
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, ov07_data_0210c0e8 @ =0x0210c200
 	ldr r0, ov07_data_0210c0ec @ =0x0210c3a0
 	ldr r2, ov07_data_0210c0f0 @ =0x0210c3a0
@@ -5605,7 +5605,7 @@ ov07_func_0210c0f8: @ 0x0210c0f8
 	push {r3, lr}
 	ldr r0, ov07_data_0210c114 @ =0x0210c3c8
 	ldr r1, ov07_data_0210c118 @ =0x0210c2c4
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r1, ov07_data_0210c11c @ =0x0210c2d8
 	ldr r0, ov07_data_0210c120 @ =0x0210c3bc
 	ldr r2, ov07_data_0210c124 @ =0x0210c3bc

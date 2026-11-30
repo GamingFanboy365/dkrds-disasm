@@ -601,11 +601,11 @@ ov02_func_020ed118: @ 0x020ed118
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov02_func_020ed15c
-ov02_func_020ed15c: @ 0x020ed15c
+	thumb_func_start ResultsScene_Ctor
+ResultsScene_Ctor: @ 0x020ed15c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02041c8c
+	bl Scene_Ctor
 	ldr r0, ov02_data_020ed16c @ =0x02103008
 	str r0, [r4]
 	adds r0, r4, #0
