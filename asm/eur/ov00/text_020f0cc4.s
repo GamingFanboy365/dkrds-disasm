@@ -3364,7 +3364,7 @@ ov00_func_020f2620: @ 0x020f2620
 	str r0, [r4, #0x10]
 	ldr r0, ov00_data_020f29bc @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e998
+	bl Scene_IsAltRace
 	cmp r0, #0
 	beq .Lov00_020f26c4
 	movs r0, #0xd0
@@ -3556,7 +3556,7 @@ ov00_func_020f2620: @ 0x020f2620
 .Lov00_020f2816:
 	ldr r0, ov00_data_020f29bc @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e998
+	bl Scene_IsAltRace
 	cmp r0, #0
 	beq .Lov00_020f284e
 	ldr r0, [r4, #0xc]
@@ -3600,7 +3600,7 @@ ov00_func_020f2620: @ 0x020f2620
 .Lov00_020f2874:
 	ldr r0, ov00_data_020f29bc @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e998
+	bl Scene_IsAltRace
 	cmp r0, #0
 	beq .Lov00_020f28a0
 	ldr r0, [r4, #0x1c]
@@ -3889,7 +3889,7 @@ ov00_data_020f2a04: @ 0x020f2a04
 	bl func_0204d5c8
 	ldr r0, ov00_data_020f2c18 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e998
+	bl Scene_IsAltRace
 	cmp r0, #0
 	beq .Lov00_020f2ac4
 	bl func_02009398
@@ -6238,7 +6238,7 @@ ov00_func_020f3c48: @ 0x020f3c48
 	movs r4, #0
 	ldr r0, [r0]
 	bl Track_FromScene
-	bl func_020413a4
+	bl Track_GetHub
 	ldr r1, ov00_data_020f3ea0 @ =0x000006a8
 	str r0, [r5, r1]
 	adds r0, r1, #0

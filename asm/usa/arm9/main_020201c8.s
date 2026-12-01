@@ -3188,7 +3188,7 @@ func_020218a8: @ 0x020218a8
 .L0202190a:
 	ldr r0, data_020219f8 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_0203e5f8
+	bl Scene_IsBoss
 	cmp r0, #0
 	beq .L02021922
 	ldr r0, data_020219fc @ =0x020d0c24
@@ -8430,7 +8430,7 @@ func_0202415c: @ 0x0202415c
 	adds r4, r0, #0
 	ldr r0, data_020241c0 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_0203e5f8
+	bl Scene_IsBoss
 	cmp r0, #0
 	ldr r3, data_020241c4 @ =0x0000099a
 	beq .L0202417c

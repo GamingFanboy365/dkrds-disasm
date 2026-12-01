@@ -1840,8 +1840,8 @@ func_020412c0: @ 0x020412c0
 data_020412c8: @ 0x020412c8
 	.word data_0208e6a4
 
-	thumb_func_start func_020412cc
-func_020412cc: @ 0x020412cc
+	thumb_func_start Track_GetScene
+Track_GetScene: @ 0x020412cc
 	push {r3, r4}
 	ldr r4, data_020412f8 @ =0x0209a290
 	movs r3, #0
@@ -1971,8 +1971,8 @@ data_0204139c: @ 0x0204139c
 data_020413a0: @ 0x020413a0
 	.word data_0209a294
 
-	thumb_func_start func_020413a4
-func_020413a4: @ 0x020413a4
+	thumb_func_start Track_GetHub
+Track_GetHub: @ 0x020413a4
 	ldr r3, data_020413c8 @ =0x0209a290
 	movs r2, #0
 .L020413a8:
@@ -1998,15 +1998,15 @@ data_020413c8: @ 0x020413c8
 data_020413cc: @ 0x020413cc
 	.word data_0209a294
 
-	thumb_func_start func_020413d0
-func_020413d0: @ 0x020413d0
+	thumb_func_start Track_GetBossScene
+Track_GetBossScene: @ 0x020413d0
 	push {r3, lr}
-	bl func_020413a4
-	bl func_020413dc
+	bl Track_GetHub
+	bl Hub_GetBossScene
 	pop {r3, pc}
 
-	thumb_func_start func_020413dc
-func_020413dc: @ 0x020413dc
+	thumb_func_start Hub_GetBossScene
+Hub_GetBossScene: @ 0x020413dc
 	subs r0, #0x79
 	cmp r0, #3
 	bhi .L02041406
@@ -2037,8 +2037,8 @@ func_020413dc: @ 0x020413dc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204140c
-func_0204140c: @ 0x0204140c
+	thumb_func_start Track_HasScene
+Track_HasScene: @ 0x0204140c
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -2046,7 +2046,7 @@ func_0204140c: @ 0x0204140c
 .L02041414:
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl func_020412cc
+	bl Track_GetScene
 	cmp r5, r0
 	bne .L02041424
 	movs r0, #1

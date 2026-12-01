@@ -2898,7 +2898,7 @@ ov00_func_020eb8d8: @ 0x020eb8d8
 	ldr r0, ov00_data_020eba5c @ =0x027e0bcc
 	adds r4, r1, #0
 	ldr r0, [r0]
-	bl func_0203e638
+	bl Scene_IsAltRace
 	str r0, [sp, #4]
 	movs r0, #0x43
 	lsls r0, r0, #2
@@ -3710,7 +3710,7 @@ ov00_func_020ebeb0: @ 0x020ebeb0
 	bne .Lov00_020ec016
 	ldr r0, ov00_data_020ec028 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_0203e638
+	bl Scene_IsAltRace
 	cmp r0, #0
 	beq .Lov00_020ebf30
 	movs r1, #0x21
@@ -3852,7 +3852,7 @@ ov00_func_020ec034: @ 0x020ec034
 	ldr r0, ov00_data_020ec1d8 @ =0x027e0bcc
 	adds r4, r1, #0
 	ldr r0, [r0]
-	bl func_0203e638
+	bl Scene_IsAltRace
 	ldrb r1, [r4]
 	movs r0, #0x3f
 	ands r0, r1
@@ -3973,7 +3973,7 @@ ov00_func_020ec034: @ 0x020ec034
 	str r0, [r5, r1]
 	ldr r0, ov00_data_020ec1d8 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_0203e638
+	bl Scene_IsAltRace
 	cmp r0, #0
 	beq .Lov00_020ec174
 	movs r0, #0x43
@@ -4075,7 +4075,7 @@ ov00_func_020ec204: @ 0x020ec204
 	bl func_020598a0
 	ldr r0, ov00_data_020ec280 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_0203e638
+	bl Scene_IsAltRace
 	cmp r0, #0
 	beq .Lov00_020ec23a
 	movs r0, #0x43
@@ -4285,7 +4285,7 @@ ov00_func_020ec3c0: @ 0x020ec3c0
 	adds r4, r0, #0
 	ldr r0, ov00_data_020ec3f0 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_0203e638
+	bl Scene_IsAltRace
 	ldr r3, [r4, #0x14]
 	adds r0, r4, #0
 	ldr r1, [r3, #8]
@@ -4580,7 +4580,7 @@ ov00_func_020ec5dc: @ 0x020ec5dc
 	bne .Lov00_020ec620
 	ldr r0, ov00_data_020ec64c @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_0203e638
+	bl Scene_IsAltRace
 	cmp r0, #0
 	beq .Lov00_020ec618
 	adds r0, r4, #0
@@ -5113,7 +5113,7 @@ AltRaceScene_Ctor: @ 0x020ec98c
 	strb r1, [r4, r0]
 	ldr r0, ov00_data_020ecd40 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_0203e638
+	bl Scene_IsAltRace
 	cmp r0, #0
 	beq .Lov00_020eca4a
 	ldr r0, ov00_data_020ecd4c @ =0x000007a8

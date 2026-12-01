@@ -1484,20 +1484,20 @@ ov04_func_020e5728: @ 0x020e5728
 	adds r7, r1, #0
 	adds r5, r0, #0
 	adds r0, r7, #0
-	bl func_0203e9b0
+	bl Scene_IsBalloonChallenge
 	cmp r0, #0
 	beq .Lov04_020e5748
 	adds r0, r7, #0
 	bl Track_FromScene
 	movs r1, #0
-	bl func_020412cc
+	bl Track_GetScene
 	adds r7, r0, #0
 .Lov04_020e5748:
 	adds r0, r7, #0
 	bl Scene_Find
 	adds r6, r0, #0
 	adds r0, r7, #0
-	bl func_01fff5fc
+	bl Scene_IsRace
 	cmp r0, #0
 	beq .Lov04_020e5772
 	ldr r0, [r6, #0xc]
@@ -1514,7 +1514,7 @@ ov04_func_020e5728: @ 0x020e5728
 	b .Lov04_020e5798
 .Lov04_020e5772:
 	adds r0, r7, #0
-	bl func_0203e958
+	bl Scene_IsBoss
 	cmp r0, #0
 	beq .Lov04_020e5798
 	ldr r0, [r6, #0xc]
@@ -1982,7 +1982,7 @@ ov04_func_020e5ae4: @ 0x020e5ae4
 	ldr r0, ov04_data_020e5d10 @ =0x020d3558
 	movs r4, #0x15
 	ldr r0, [r0]
-	bl func_01fff5fc
+	bl Scene_IsRace
 	cmp r0, #0
 	beq .Lov04_020e5b08
 	ldr r0, ov04_data_020e5d10 @ =0x020d3558
@@ -1991,14 +1991,14 @@ ov04_func_020e5ae4: @ 0x020e5ae4
 .Lov04_020e5b08:
 	ldr r0, ov04_data_020e5d10 @ =0x020d3558
 	ldr r0, [r0]
-	bl func_0203e9b0
+	bl Scene_IsBalloonChallenge
 	cmp r0, #0
 	beq .Lov04_020e5b24
 	ldr r0, ov04_data_020e5d10 @ =0x020d3558
 	ldr r0, [r0]
 	bl Track_FromScene
 	movs r1, #0
-	bl func_020412cc
+	bl Track_GetScene
 	adds r4, r0, #0
 .Lov04_020e5b24:
 	adds r0, r4, #0
@@ -2009,7 +2009,7 @@ ov04_func_020e5ae4: @ 0x020e5ae4
 	bge .Lov04_020e5b80
 .Lov04_020e5b32:
 	adds r0, r4, #0
-	bl func_01fff5fc
+	bl Scene_IsRace
 	cmp r0, #0
 	beq .Lov04_020e5b7a
 	adds r0, r4, #0
@@ -2507,12 +2507,12 @@ CutBalloonWin_Create: @ 0x020e5f1c
 	ldr r0, ov04_data_020e6008 @ =0x020d3558
 	movs r5, #0x15
 	ldr r0, [r0]
-	bl func_01fff5fc
+	bl Scene_IsRace
 	cmp r0, #0
 	bne .Lov04_020e5f52
 	ldr r0, ov04_data_020e6008 @ =0x020d3558
 	ldr r0, [r0]
-	bl func_0203e9b0
+	bl Scene_IsBalloonChallenge
 	cmp r0, #0
 	beq .Lov04_020e5f56
 .Lov04_020e5f52:
@@ -8319,12 +8319,12 @@ CutPlayerlose_Create: @ 0x020e8a74
 	ldr r0, ov04_data_020e8b2c @ =0x020d3558
 	movs r5, #0x15
 	ldr r0, [r0]
-	bl func_01fff5fc
+	bl Scene_IsRace
 	cmp r0, #0
 	bne .Lov04_020e8aaa
 	ldr r0, ov04_data_020e8b2c @ =0x020d3558
 	ldr r0, [r0]
-	bl func_0203e9b0
+	bl Scene_IsBalloonChallenge
 	cmp r0, #0
 	beq .Lov04_020e8aae
 .Lov04_020e8aaa:

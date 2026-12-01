@@ -3737,7 +3737,7 @@ func_02021bd4: @ 0x02021bd4
 .L02021c36:
 	ldr r0, data_02021d24 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e958
+	bl Scene_IsBoss
 	cmp r0, #0
 	beq .L02021c4e
 	ldr r0, data_02021d28 @ =0x020d3534

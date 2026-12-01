@@ -3351,7 +3351,7 @@ func_01ffe748: @ 0x01ffe748
 	strb r0, [sl, #0x586]
 	str r0, [sl, #0x63c]
 	ldr r0, [r1]
-	blx func_01fff648
+	blx Scene_IsWishRace
 	cmp r0, #0
 	beq .L01ffec64
 	add r0, sl, #0x500
@@ -4021,8 +4021,8 @@ data_01fff5f4: @ 0x01fff5f4
 data_01fff5f8: @ 0x01fff5f8
 	.word 0x000fffff
 
-	thumb_func_start func_01fff5fc
-func_01fff5fc: @ 0x01fff5fc
+	thumb_func_start Scene_IsRace
+Scene_IsRace: @ 0x01fff5fc
 	push {r4, lr}
 	adds r4, r0, #0
 	cmp r4, #0x15
@@ -4035,7 +4035,7 @@ func_01fff5fc: @ 0x01fff5fc
 	cmp r0, #3
 	bls .L01fff628
 	adds r0, r4, #0
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	bne .L01fff628
 	cmp r4, #0x3d
@@ -4071,8 +4071,8 @@ func_01fff630: @ 0x01fff630
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_01fff648
-func_01fff648: @ 0x01fff648
+	thumb_func_start Scene_IsWishRace
+Scene_IsWishRace: @ 0x01fff648
 	subs r0, #0x8b
 	cmp r0, #3
 	bhi .L01fff666

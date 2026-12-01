@@ -1070,7 +1070,7 @@ func_02038c7c: @ 0x02038c7c
 .L02038cb0:
 	ldr r0, data_02038ce4 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_0203e5e8
+	bl Scene_IsHub
 	cmp r0, #0
 	bne .L02038cdc
 	movs r0, #0x5e
@@ -1739,7 +1739,7 @@ func_02038fd4: @ 0x02038fd4
 	bne .L0203923a
 	ldr r0, data_020392e4 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_0203e5f8
+	bl Scene_IsBoss
 	cmp r0, #0
 	beq .L020391e2
 	ldr r0, data_020392e8 @ =0x020d0c24
@@ -1867,7 +1867,7 @@ func_02038fd4: @ 0x02038fd4
 .L020392c6:
 	ldr r0, data_020392e4 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_01fff5fc
+	bl Scene_IsRace
 	cmp r0, #0
 	beq .L020393ac
 	ldr r0, data_020392f4 @ =0x027e0b90
@@ -2179,7 +2179,7 @@ func_020394f4: @ 0x020394f4
 .L02039520:
 	ldr r0, data_020395e0 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	beq .L020395da
 	ldr r5, [r4, #0x10]
@@ -2502,7 +2502,7 @@ func_02039734: @ 0x02039734
 	blo .L02039782
 	ldr r0, data_020397b8 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_0203e5f8
+	bl Scene_IsBoss
 	cmp r0, #0
 	bne .L020397a2
 	adds r0, r4, #0
@@ -3318,7 +3318,7 @@ func_02039dd0: @ 0x02039dd0
 .L02039e0e:
 	ldr r0, data_02039f18 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_0203e638
+	bl Scene_IsAltRace
 	cmp r0, #0
 	beq .L02039e5c
 	movs r0, #0x21
@@ -4604,7 +4604,7 @@ func_0203a6b8: @ 0x0203a6b8
 .L0203a82c:
 	ldr r0, data_0203a8b0 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_0203e5f8
+	bl Scene_IsBoss
 	cmp r0, #0
 	beq .L0203a84e
 	movs r1, #2
@@ -8394,7 +8394,7 @@ func_0203c3c4: @ 0x0203c3c4
 .L0203c3fc:
 	ldr r0, data_0203c4ac @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	beq .L0203c42a
 	adds r0, r5, #0

@@ -1173,12 +1173,12 @@ func_02030ca0: @ 0x02030ca0
 	str r0, [r5, r1]
 	ldr r0, data_02030da4 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_01fff5fc
+	bl Scene_IsRace
 	cmp r0, #0
 	bne .L02030d4a
 	ldr r0, data_02030da4 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e998
+	bl Scene_IsAltRace
 	cmp r0, #0
 	beq .L02030d4e
 .L02030d4a:
@@ -2382,7 +2382,7 @@ data_020314e4: @ 0x020314e4
 .L0203163c:
 	ldr r0, data_02031824 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e958
+	bl Scene_IsBoss
 	cmp r0, #0
 	beq .L02031668
 	ldr r0, data_02031828 @ =0x020d3534
@@ -6727,7 +6727,7 @@ func_02033604: @ 0x02033604
 	bl func_0200fc04
 	ldr r0, data_020338c4 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e948
+	bl Scene_IsHub
 	cmp r0, #0
 	beq .L02033748
 	adds r0, r4, #0
@@ -6949,7 +6949,7 @@ func_020338dc: @ 0x020338dc
 	bne .L02033926
 	ldr r0, data_02033928 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e948
+	bl Scene_IsHub
 	cmp r0, #0
 	beq .L02033926
 	bl Touch_JustTouched
@@ -7373,7 +7373,7 @@ func_02033bf8: @ 0x02033bf8
 	adds r4, r0, #0
 	ldr r0, data_02033c34 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e948
+	bl Scene_IsHub
 	cmp r0, #0
 	beq .L02033c32
 	ldr r0, data_02033c38 @ =0x027e0be0

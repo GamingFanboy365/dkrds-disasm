@@ -309,6 +309,15 @@ record whose index is -1.
 | `+0x14` | second race variant (`0x3D`-`0x50`, ARM9) |
 | `+0x18` | third race variant (`0x51`-`0x64`, overlay 0) |
 
+Queries: `Track_GetScene(track, column)`, `Track_GetHub`,
+`Track_HasScene`, `Hub_GetBossScene` (Dino Domain -> Tricky `0x84`,
+Sherbet Island -> Bubbler `0x86`, Snowflake Mountain -> `boss_wally`
+`0x85`, i.e. Bluey, Dragon Forest -> Smokey `0x87`), and a family of
+scene-ID predicates (`Scene_IsRace`, `Scene_IsAltRace`,
+`Scene_IsBalloonChallenge`, `Scene_IsBattle`, `Scene_IsBoss`,
+`Scene_IsHub`, `Scene_IsMenu`, ...). Hubs only ever pick column 0 (race)
+or 1 (balloon challenge) when the player enters a track door.
+
 All three race variants load the same `forward_*.lev`; which game modes
 `+0x14` and `+0x18` stand for is not identified yet. The cut reverse
 challenges are wired into this table like every live mode.

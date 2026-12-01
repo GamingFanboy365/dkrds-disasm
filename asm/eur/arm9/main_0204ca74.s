@@ -6925,7 +6925,7 @@ func_0204fe84: @ 0x0204fe84
 	strh r1, [r0]
 	ldr r0, data_0204ff2c @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e948
+	bl Scene_IsHub
 	adds r1, r4, #0
 	adds r1, #0x8c
 	strb r0, [r1]
@@ -6955,7 +6955,7 @@ func_0204fe84: @ 0x0204fe84
 .L0204fed4:
 	ldr r0, data_0204ff2c @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e9b0
+	bl Scene_IsBalloonChallenge
 	cmp r0, #0
 	bne .L0204fef0
 	ldr r0, data_0204ff30 @ =0x020d3534

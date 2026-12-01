@@ -87,8 +87,8 @@
 	.type func_01ffdc68, %function
 	.set func_01ffe748, 0x01ffe748
 	.type func_01ffe748, %function
-	.thumb_set func_01fff5fc, 0x01fff5fd
-	.thumb_set func_01fff648, 0x01fff649
+	.thumb_set Scene_IsRace, 0x01fff5fd
+	.thumb_set Scene_IsWishRace, 0x01fff649
 	.set SceneBase_OnVBlank, 0x01fff718
 	.type SceneBase_OnVBlank, %function
 	.set SceneBase_OnHBlank, 0x01fff76c
@@ -593,7 +593,7 @@
 	.thumb_set func_0203de40, 0x0203de41
 	.thumb_set func_0203e740, 0x0203e741
 	.thumb_set func_0203e8c8, 0x0203e8c9
-	.thumb_set func_0203e998, 0x0203e999
+	.thumb_set Scene_IsAltRace, 0x0203e999
 	.thumb_set func_0203ee54, 0x0203ee55
 	.thumb_set func_0203ef3c, 0x0203ef3d
 	.thumb_set func_0203f028, 0x0203f029
@@ -637,10 +637,10 @@
 	.thumb_set func_02040da0, 0x02040da1
 	.thumb_set func_02040f50, 0x02040f51
 	.thumb_set func_020412c0, 0x020412c1
-	.thumb_set func_020412cc, 0x020412cd
+	.thumb_set Track_GetScene, 0x020412cd
 	.thumb_set Track_FromScene, 0x02041301
 	.thumb_set func_02041364, 0x02041365
-	.thumb_set func_020413a4, 0x020413a5
+	.thumb_set Track_GetHub, 0x020413a5
 	.thumb_set func_02041464, 0x02041465
 	.thumb_set func_02041494, 0x02041495
 	.thumb_set func_02041548, 0x02041549

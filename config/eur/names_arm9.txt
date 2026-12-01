@@ -545,3 +545,18 @@
 0x02048a3c BossScene_Create
 0x02054b40 HubScene_Create
 0x02054b54 RaceScene_Create
+# propagated from usa arm9 by fingerprint
+0x01fff5fc Scene_IsRace
+0x01fff648 Scene_IsWishRace
+0x0203e948 Scene_IsHub
+0x0203e958 Scene_IsBoss
+0x0203e988 Scene_IsBattle
+0x0203e998 Scene_IsAltRace
+0x0203e9b0 Scene_IsBalloonChallenge
+0x0203e9c0 Scene_IsMenu
+0x0203ea00 Scene_IsMultiplayerMenu
+0x020412cc Track_GetScene
+0x020413a4 Track_GetHub
+0x020413d0 Track_GetBossScene
+0x020413dc Hub_GetBossScene
+0x0204140c Track_HasScene

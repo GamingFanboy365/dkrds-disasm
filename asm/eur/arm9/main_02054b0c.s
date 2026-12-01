@@ -575,7 +575,7 @@ func_02054e40: @ 0x02054e40
 	ldr r6, [r0]
 	ldr r0, data_0205518c @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_01fff5fc
+	bl Scene_IsRace
 	cmp r0, #0
 	beq .L0205508c
 	ldr r0, [r5]
@@ -856,7 +856,7 @@ data_0205519c: @ 0x0205519c
 .L020551ac:
 	ldr r0, data_02055270 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_01fff5fc
+	bl Scene_IsRace
 	cmp r0, #0
 	beq .L02055202
 	bl Net_GetLocalPlayerId
@@ -898,12 +898,12 @@ data_0205519c: @ 0x0205519c
 .L02055202:
 	ldr r0, data_02055270 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e988
+	bl Scene_IsBattle
 	cmp r0, #0
 	bne .L0205521a
 	ldr r0, data_02055270 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e998
+	bl Scene_IsAltRace
 	cmp r0, #0
 	beq .L0205524e
 .L0205521a:
@@ -1244,7 +1244,7 @@ func_02055478: @ 0x02055478
 	str r1, [r0, #4]
 	ldr r0, data_0205552c @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_01fff5fc
+	bl Scene_IsRace
 	cmp r0, #0
 	beq .L020554e8
 	bl func_02009398
@@ -1287,12 +1287,12 @@ func_02055478: @ 0x02055478
 .L020554e8:
 	ldr r0, data_0205552c @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e988
+	bl Scene_IsBattle
 	cmp r0, #0
 	bne .L02055500
 	ldr r0, data_0205552c @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e998
+	bl Scene_IsAltRace
 	cmp r0, #0
 	beq .L02055524
 .L02055500:
@@ -1573,7 +1573,7 @@ func_020555d8: @ 0x020555d8
 	bne .L0205580e
 	ldr r0, data_020558a4 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_01fff5fc
+	bl Scene_IsRace
 	cmp r0, #0
 	beq .L0205573c
 	ldr r0, data_02055898 @ =0x027e0be0
@@ -1583,12 +1583,12 @@ func_020555d8: @ 0x020555d8
 .L0205573c:
 	ldr r0, data_020558a4 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e988
+	bl Scene_IsBattle
 	cmp r0, #0
 	bne .L02055754
 	ldr r0, data_020558a4 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e998
+	bl Scene_IsAltRace
 	cmp r0, #0
 	beq .L0205575c
 .L02055754:

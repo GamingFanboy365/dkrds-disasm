@@ -662,7 +662,7 @@ func_02050f9c: @ 0x02050f9c
 .L0205101a:
 	ldr r0, data_02051278 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e9b0
+	bl Scene_IsBalloonChallenge
 	cmp r0, #0
 	bne .L02051056
 	bl Net_GetLocalPlayerId
@@ -714,7 +714,7 @@ func_02050f9c: @ 0x02050f9c
 	ldr r0, data_02051278 @ =0x027e0bd8
 	movs r5, #0
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	beq .L020510f8
 	adds r0, r4, #0
@@ -771,7 +771,7 @@ func_02050f9c: @ 0x02050f9c
 .L020510f8:
 	ldr r0, data_02051278 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_01fff5fc
+	bl Scene_IsRace
 	cmp r0, #0
 	beq .L0205115e
 	ldr r0, data_02051274 @ =0x027e0be0
@@ -805,7 +805,7 @@ func_02050f9c: @ 0x02050f9c
 	ldr r0, data_02051278 @ =0x027e0bd8
 	ldr r0, [r0]
 	bl Track_FromScene
-	bl func_020413a4
+	bl Track_GetHub
 	adds r1, r0, #0
 	b .L0205114c
 .L0205114a:
@@ -821,7 +821,7 @@ func_02050f9c: @ 0x02050f9c
 .L0205115e:
 	ldr r0, data_02051278 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e9b0
+	bl Scene_IsBalloonChallenge
 	cmp r0, #0
 	beq .L0205119a
 	adds r0, r4, #0
@@ -836,7 +836,7 @@ func_02050f9c: @ 0x02050f9c
 	ldr r0, data_02051278 @ =0x027e0bd8
 	ldr r0, [r0]
 	bl Track_FromScene
-	bl func_020413a4
+	bl Track_GetHub
 	adds r1, r0, #0
 .L02051188:
 	ldr r0, data_02051274 @ =0x027e0be0
@@ -849,12 +849,12 @@ func_02050f9c: @ 0x02050f9c
 .L0205119a:
 	ldr r0, data_02051278 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e988
+	bl Scene_IsBattle
 	cmp r0, #0
 	bne .L020511b2
 	ldr r0, data_02051278 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e998
+	bl Scene_IsAltRace
 	cmp r0, #0
 	beq .L020511d6
 .L020511b2:
@@ -879,7 +879,7 @@ func_02050f9c: @ 0x02050f9c
 .L020511d6:
 	ldr r0, data_02051278 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e958
+	bl Scene_IsBoss
 	cmp r0, #0
 	beq .L0205123c
 	adds r0, r4, #0
@@ -1023,12 +1023,12 @@ func_0205129c: @ 0x0205129c
 	beq .L02051376
 	ldr r0, data_02051380 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_01fff5fc
+	bl Scene_IsRace
 	cmp r0, #0
 	bne .L02051304
 	ldr r0, data_02051380 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	beq .L02051324
 .L02051304:
@@ -1051,12 +1051,12 @@ func_0205129c: @ 0x0205129c
 .L02051324:
 	ldr r0, data_02051380 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e988
+	bl Scene_IsBattle
 	cmp r0, #0
 	bne .L0205133c
 	ldr r0, data_02051380 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e998
+	bl Scene_IsAltRace
 	cmp r0, #0
 	beq .L0205135a
 .L0205133c:

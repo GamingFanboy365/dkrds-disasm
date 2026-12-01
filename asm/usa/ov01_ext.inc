@@ -74,8 +74,8 @@
 	.type func_01ffdb14, %function
 	.set func_01ffdc68, 0x01ffdc68
 	.type func_01ffdc68, %function
-	.thumb_set func_01fff5fc, 0x01fff5fd
-	.thumb_set func_01fff648, 0x01fff649
+	.thumb_set Scene_IsRace, 0x01fff5fd
+	.thumb_set Scene_IsWishRace, 0x01fff649
 	.set SceneBase_OnVBlank, 0x01fff718
 	.type SceneBase_OnVBlank, %function
 	.set SceneBase_OnHBlank, 0x01fff76c
@@ -386,9 +386,9 @@
 	.thumb_set func_020396a4, 0x020396a5
 	.thumb_set func_02039734, 0x02039735
 	.thumb_set func_0203c040, 0x0203c041
-	.thumb_set func_0203e5e8, 0x0203e5e9
-	.thumb_set func_0203e5f8, 0x0203e5f9
-	.thumb_set func_0203e650, 0x0203e651
+	.thumb_set Scene_IsHub, 0x0203e5e9
+	.thumb_set Scene_IsBoss, 0x0203e5f9
+	.thumb_set Scene_IsBalloonChallenge, 0x0203e651
 	.thumb_set func_0203ea74, 0x0203ea75
 	.thumb_set func_0203eac0, 0x0203eac1
 	.thumb_set func_0203eae8, 0x0203eae9
@@ -433,14 +433,14 @@
 	.thumb_set func_02040884, 0x02040885
 	.thumb_set func_020408c0, 0x020408c1
 	.thumb_set func_02040908, 0x02040909
-	.thumb_set func_02040e30, 0x02040e31
+	.thumb_set Track_GetScene, 0x02040e31
 	.thumb_set Track_FromScene, 0x02040e65
 	.thumb_set func_02040ea0, 0x02040ea1
 	.thumb_set func_02040ec8, 0x02040ec9
-	.thumb_set func_02040f08, 0x02040f09
-	.thumb_set func_02040f34, 0x02040f35
-	.thumb_set func_02040f40, 0x02040f41
-	.thumb_set func_02040f70, 0x02040f71
+	.thumb_set Track_GetHub, 0x02040f09
+	.thumb_set Track_GetBossScene, 0x02040f35
+	.thumb_set Hub_GetBossScene, 0x02040f41
+	.thumb_set Track_HasScene, 0x02040f71
 	.thumb_set func_02040f94, 0x02040f95
 	.thumb_set func_02040fa4, 0x02040fa5
 	.thumb_set func_02040ff8, 0x02040ff9

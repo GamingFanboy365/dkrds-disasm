@@ -339,9 +339,9 @@
 	.thumb_set func_0203e2f4, 0x0203e2f5
 	.thumb_set func_0203e34c, 0x0203e34d
 	.thumb_set func_0203e384, 0x0203e385
-	.thumb_set func_0203e5e8, 0x0203e5e9
-	.thumb_set func_0203e628, 0x0203e629
-	.thumb_set func_0203e638, 0x0203e639
+	.thumb_set Scene_IsHub, 0x0203e5e9
+	.thumb_set Scene_IsBattle, 0x0203e629
+	.thumb_set Scene_IsAltRace, 0x0203e639
 	.thumb_set func_0203e824, 0x0203e825
 	.thumb_set func_0203e948, 0x0203e949
 	.thumb_set func_0203e98c, 0x0203e98d

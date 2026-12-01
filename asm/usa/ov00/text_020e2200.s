@@ -217,7 +217,7 @@ RaceScene_Ctor: @ 0x020e2200
 	str r1, [r0]
 	ldr r0, ov00_data_020e25c8 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	beq .Lov00_020e2400
 	adds r1, r5, #0
@@ -368,7 +368,7 @@ RaceScene_Ctor: @ 0x020e2200
 	bl GXS_SetGraphicsMode
 	ldr r0, ov00_data_020e25c8 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	ldr r2, ov00_data_020e2630 @ =0x04001000
 	ldr r0, ov00_data_020e2634 @ =0xffffe0ff
@@ -542,7 +542,7 @@ ov00_data_020e264c: @ 0x020e264c
 	bne .Lov00_020e2694
 	ldr r0, ov00_data_020e29ac @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	beq .Lov00_020e2698
 .Lov00_020e2694:
@@ -557,7 +557,7 @@ ov00_data_020e264c: @ 0x020e264c
 .Lov00_020e26a2:
 	ldr r0, ov00_data_020e29ac @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	beq .Lov00_020e26b4
 	adds r2, r5, #0
@@ -586,7 +586,7 @@ ov00_data_020e264c: @ 0x020e264c
 	bne .Lov00_020e26e8
 	ldr r0, ov00_data_020e29ac @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	beq .Lov00_020e26f2
 .Lov00_020e26e8:
@@ -793,7 +793,7 @@ ov00_data_020e264c: @ 0x020e264c
 .Lov00_020e289c:
 	ldr r0, ov00_data_020e29ac @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	beq .Lov00_020e2904
 	movs r0, #0
@@ -1759,7 +1759,7 @@ ov00_func_020e3030: @ 0x020e3030
 	bne .Lov00_020e307a
 	ldr r0, ov00_data_020e3084 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	bne .Lov00_020e307a
 	ldr r0, ov00_data_020e3088 @ =0x000008dc
@@ -1936,7 +1936,7 @@ ov00_func_020e3154: @ 0x020e3154
 	str r1, [r4, r0]
 	ldr r0, ov00_data_020e329c @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	beq .Lov00_020e322c
 	bl Net_IsConnected
@@ -2053,7 +2053,7 @@ ov00_func_020e3154: @ 0x020e3154
 	ldr r0, [r0]
 	ldr r0, [r0]
 	bl Track_FromScene
-	bl func_02040f08
+	bl Track_GetHub
 	ldr r1, ov00_data_020e3298 @ =0x000007ec
 	str r0, [r4, r1]
 .Lov00_020e3286:
@@ -2388,7 +2388,7 @@ ov00_func_020e3330: @ 0x020e3330
 	bl func_02036910
 	ldr r0, ov00_data_020e35b0 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	beq .Lov00_020e3548
 	bl Net_GetLocalPlayerId
@@ -2685,7 +2685,7 @@ ov00_func_020e35b8: @ 0x020e35b8
 	ldr r0, ov00_data_020e383c @ =0x027e0bcc
 	movs r4, #2
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	beq .Lov00_020e37be
 	ldr r1, ov00_data_020e3830 @ =0x020d0c2c
@@ -2952,7 +2952,7 @@ RaceScene_Dtor: @ 0x020e38fc
 	bl func_0200780c
 	ldr r0, ov00_data_020e3ae8 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	beq .Lov00_020e39c6
 	adds r0, r4, #0
@@ -3190,7 +3190,7 @@ RaceScene_DeletingDtor: @ 0x020e3b04
 	bl func_0200780c
 	ldr r0, ov00_data_020e3cf4 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	beq .Lov00_020e3bce
 	adds r0, r4, #0
@@ -4742,7 +4742,7 @@ ov00_func_020e4618: @ 0x020e4618
 	bl func_02055570
 	ldr r0, ov00_data_020e49a4 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	bne .Lov00_020e4806
 	movs r0, #3
@@ -5928,7 +5928,7 @@ ov00_func_020e5074: @ 0x020e5074
 .Lov00_020e5120:
 	ldr r0, ov00_data_020e539c @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	beq .Lov00_020e51c6
 	bl Net_IsConnected
@@ -6979,7 +6979,7 @@ ov00_func_020e5838: @ 0x020e5838
 	bne .Lov00_020e5902
 	ldr r0, ov00_data_020e5b78 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	beq .Lov00_020e5910
 .Lov00_020e5902:
@@ -7642,7 +7642,7 @@ ov00_data_020e5ba4: @ 0x020e5ba4
 	adds r5, r5, r0
 	ldr r0, ov00_data_020e5f6c @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	beq .Lov00_020e5e42
 	movs r5, #0
@@ -7775,7 +7775,7 @@ ov00_data_020e5ba4: @ 0x020e5ba4
 	bne .Lov00_020e5f4e
 	ldr r0, ov00_data_020e5f6c @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	beq .Lov00_020e5fb0
 .Lov00_020e5f4e:
@@ -7842,7 +7842,7 @@ ov00_data_020e5fac: @ 0x020e5fac
 	bne .Lov00_020e605c
 	ldr r0, ov00_data_020e6078 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	ldr r2, ov00_data_020e607c @ =0x04001000
 	ldr r0, ov00_data_020e6080 @ =0xffffe0ff

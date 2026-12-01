@@ -4355,12 +4355,12 @@ func_0202a260: @ 0x0202a260
 .L0202a274:
 	ldr r0, data_0202a2b4 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_01fff5fc
+	bl Scene_IsRace
 	cmp r0, #0
 	bne .L0202a28c
 	ldr r0, data_0202a2b4 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e998
+	bl Scene_IsAltRace
 	cmp r0, #0
 	beq .L0202a290
 .L0202a28c:
@@ -5081,7 +5081,7 @@ func_0202a750: @ 0x0202a750
 	str r0, [sp, #0x38]
 	ldr r0, data_0202aa40 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	beq .L0202a7b8
 	adds r0, r5, #0

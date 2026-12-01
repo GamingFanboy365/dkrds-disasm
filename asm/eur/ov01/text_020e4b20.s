@@ -1638,7 +1638,7 @@ ov01_func_020e585c: @ 0x020e585c
 	pop {r4, r5, r6, r7, pc}
 .Lov01_020e58ea:
 	adds r0, r5, #0
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	bne .Lov01_020e58fc
 	ldr r0, ov01_data_020e5998 @ =0x020d3558
@@ -1694,7 +1694,7 @@ ov01_func_020e585c: @ 0x020e585c
 	pop {r4, r5, r6, r7, pc}
 .Lov01_020e595e:
 	adds r0, r5, #0
-	bl func_0204140c
+	bl Track_HasScene
 	cmp r0, #0
 	beq .Lov01_020e596e
 	add sp, #0xc
@@ -3464,7 +3464,7 @@ ov01_data_020e669c: @ 0x020e669c
 ov01_func_020e66a0: @ 0x020e66a0
 	push {r4, lr}
 	adds r4, r1, #0
-	bl func_020413d0
+	bl Track_GetBossScene
 	adds r1, r4, #0
 	bl ov01_func_020e66b0
 	pop {r4, pc}
@@ -3718,7 +3718,7 @@ ov01_func_020e673c: @ 0x020e673c
 	movs r0, #0x26
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_0203e9b0
+	bl Scene_IsBalloonChallenge
 	str r0, [sp, #4]
 	cmp r0, #0
 	bne .Lov01_020e68a2
@@ -3754,7 +3754,7 @@ ov01_func_020e673c: @ 0x020e673c
 	adds r1, r2, #4
 	str r0, [r4, r1]
 	ldr r0, [sp, #8]
-	bl func_020413a4
+	bl Track_GetHub
 	add r1, sp, #0x28
 	adds r1, #1
 	add r2, sp, #0x28
@@ -4362,7 +4362,7 @@ ov01_func_020e6cb0: @ 0x020e6cb0
 	bne .Lov01_020e6d38
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_020412cc
+	bl Track_GetScene
 	adds r4, r0, #0
 	b .Lov01_020e6ec2
 .Lov01_020e6d38:
@@ -4371,7 +4371,7 @@ ov01_func_020e6cb0: @ 0x020e6cb0
 	bne .Lov01_020e6d4a
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_020412cc
+	bl Track_GetScene
 	adds r4, r0, #0
 	b .Lov01_020e6ec2
 .Lov01_020e6d4a:
@@ -4394,12 +4394,12 @@ ov01_func_020e6cb0: @ 0x020e6cb0
 	cmp r1, #0
 	bne .Lov01_020e6e3e
 	movs r1, #1
-	bl func_020412cc
+	bl Track_GetScene
 	adds r4, r0, #0
 	b .Lov01_020e6ec2
 .Lov01_020e6d7a:
 	adds r1, r4, #0
-	bl func_020412cc
+	bl Track_GetScene
 	adds r4, r0, #0
 	b .Lov01_020e6ec2
 .Lov01_020e6d84:
@@ -4787,7 +4787,7 @@ ov01_func_020e6ed0: @ 0x020e6ed0
 .Lov01_020e706a:
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_020412cc
+	bl Track_GetScene
 	movs r1, #0x26
 	lsls r1, r1, #4
 	str r0, [r5, r1]
@@ -4818,7 +4818,7 @@ ov01_func_020e6ed0: @ 0x020e6ed0
 	bne .Lov01_020e70fc
 	ldr r0, ov01_data_020e71f8 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_020413dc
+	bl Hub_GetBossScene
 	add r1, sp, #0x1c
 	adds r1, #2
 	adds r4, r0, #0
@@ -5912,7 +5912,7 @@ ov01_func_020e78fc: @ 0x020e78fc
 	movs r4, #0
 	adds r5, r0, #0
 	mvns r4, r4
-	bl func_0203e948
+	bl Scene_IsHub
 	cmp r0, #0
 	beq .Lov01_020e7940
 	subs r5, #0x79
@@ -6243,7 +6243,7 @@ ov01_func_020e7b14: @ 0x020e7b14
 	movs r1, #0
 	str r1, [r0]
 	ldr r0, [r5, #0x10]
-	bl func_01fff5fc
+	bl Scene_IsRace
 	cmp r0, #0
 	ldr r0, [r5, #0x10]
 	beq .Lov01_020e7b58
@@ -6253,7 +6253,7 @@ ov01_func_020e7b14: @ 0x020e7b14
 	str r0, [r1]
 	b .Lov01_020e7b8a
 .Lov01_020e7b58:
-	bl func_0203e948
+	bl Scene_IsHub
 	cmp r0, #0
 	beq .Lov01_020e7b8a
 	ldr r1, ov01_data_020e7c40 @ =0x020d355c
@@ -6420,7 +6420,7 @@ ov01_func_020e7c64: @ 0x020e7c64
 	movs r1, #0
 	str r1, [r0]
 	ldr r0, [r4, #0x10]
-	bl func_0203e958
+	bl Scene_IsBoss
 	cmp r0, #0
 	beq .Lov01_020e7cc4
 	adds r0, r5, #0
@@ -7195,7 +7195,7 @@ ov01_func_020e82a4: @ 0x020e82a4
 	adds r0, #0xcc
 	ldr r0, [r0]
 	adds r1, r4, #0
-	bl func_020412cc
+	bl Track_GetScene
 	adds r4, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xcc
@@ -7209,7 +7209,7 @@ ov01_func_020e82a4: @ 0x020e82a4
 	adds r0, #0xcc
 	ldr r0, [r0]
 	movs r1, #1
-	bl func_020412cc
+	bl Track_GetScene
 	adds r4, r0, #0
 	b .Lov01_020e83a2
 .Lov01_020e8300:
@@ -7218,7 +7218,7 @@ ov01_func_020e82a4: @ 0x020e82a4
 	str r1, [r0]
 	ldr r0, ov01_data_020e8418 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_020413dc
+	bl Hub_GetBossScene
 	adds r4, r0, #0
 	b .Lov01_020e83a2
 .Lov01_020e8312:
@@ -7227,7 +7227,7 @@ ov01_func_020e82a4: @ 0x020e82a4
 	str r1, [r0]
 	ldr r0, ov01_data_020e8418 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_020413dc
+	bl Hub_GetBossScene
 	adds r4, r0, #0
 	b .Lov01_020e83a2
 .Lov01_020e8324:
@@ -7300,7 +7300,7 @@ ov01_func_020e82a4: @ 0x020e82a4
 .Lov01_020e8398:
 	ldr r0, ov01_data_020e8418 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_020413dc
+	bl Hub_GetBossScene
 	adds r4, r0, #0
 .Lov01_020e83a2:
 	ldr r0, ov01_data_020e8420 @ =0x027e0be0

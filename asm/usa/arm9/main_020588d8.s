@@ -4892,7 +4892,7 @@ data_0205a924: @ 0x0205a924
 .L0205ae32:
 	ldr r0, data_0205b024 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_0203e650
+	bl Scene_IsBalloonChallenge
 	cmp r0, #0
 	beq .L0205ae50
 	movs r0, #0xce
@@ -4946,7 +4946,7 @@ data_0205a924: @ 0x0205a924
 .L0205aea8:
 	ldr r0, data_0205b024 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_0203e5e8
+	bl Scene_IsHub
 	cmp r0, #0
 	beq .L0205aec6
 	movs r0, #0x17

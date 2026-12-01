@@ -548,3 +548,18 @@
 0x02053b24 HubScene_Create        # operator_new(0x6A0) + HubScene_Ctor (overlay 1)
 0x02048150 BossScene_Create       # operator_new(0x738) + BossScene_Ctor (overlay 3)
 0x02047e30 RootScene_Create
+# scene-ID predicates and track-table queries
+0x01fff5fc Scene_IsRace           # 0x15-0x28, 0x3D-0x50, Wish Races, DK Island 0xC0-0xC3 / 0xC8-0xCB (RaceScene)
+0x01fff648 Scene_IsWishRace       # 0x8B-0x8E
+0x0203e638 Scene_IsAltRace        # 0x51-0x64, 0xC4-0xC7 (AltRaceScene)
+0x0203e650 Scene_IsBalloonChallenge # 0x29-0x3C
+0x0203e628 Scene_IsBattle         # 0x80-0x83
+0x0203e5f8 Scene_IsBoss           # 0x84-0x89
+0x0203e5e8 Scene_IsHub            # 0x79-0x7F
+0x0203e660 Scene_IsMenu           # 0x09-0x14, 0x8A, 0xCC
+0x0203e6a0 Scene_IsMultiplayerMenu # 0x0A-0x0D (Game_ChangeScene keeps a 0x4540-byte link object for these)
+0x02040e30 Track_GetScene         # (track, column 0-4): race, balloon challenge, reverse challenge, variant 2, variant 3
+0x02040f08 Track_GetHub
+0x02040f40 Hub_GetBossScene       # 0x79 -> 0x84 Tricky, 0x7A -> 0x86 Bubbler, 0x7B -> 0x85 Wally (Bluey), 0x7C -> 0x87 Smokey
+0x02040f34 Track_GetBossScene
+0x02040f70 Track_HasScene         # (scene, track): any of the five columns

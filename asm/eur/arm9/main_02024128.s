@@ -443,7 +443,7 @@ func_02024488: @ 0x02024488
 	adds r4, r0, #0
 	ldr r0, data_020244ec @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e958
+	bl Scene_IsBoss
 	cmp r0, #0
 	ldr r3, data_020244f0 @ =0x0000099a
 	beq .L020244a8
@@ -5073,7 +5073,7 @@ func_0202688c: @ 0x0202688c
 .L02026908:
 	ldr r0, data_0202695c @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e958
+	bl Scene_IsBoss
 	cmp r0, #0
 	beq .L02026926
 	movs r1, #0xa
@@ -5247,7 +5247,7 @@ func_020269fc: @ 0x020269fc
 	ldr r0, data_02026b60 @ =0x027e0bd8
 	movs r6, #0
 	ldr r0, [r0]
-	bl func_0203e958
+	bl Scene_IsBoss
 	cmp r0, #0
 	beq .L02026adc
 	bl Net_GetLocalPlayerId

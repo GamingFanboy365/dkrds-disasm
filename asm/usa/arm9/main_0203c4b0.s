@@ -4424,8 +4424,8 @@ data_0203e5e0: @ 0x0203e5e0
 data_0203e5e4: @ 0x0203e5e4
 	.word data_020981f4
 
-	thumb_func_start func_0203e5e8
-func_0203e5e8: @ 0x0203e5e8
+	thumb_func_start Scene_IsHub
+Scene_IsHub: @ 0x0203e5e8
 	subs r0, #0x79
 	cmp r0, #6
 	bhi .L0203e5f2
@@ -4436,8 +4436,8 @@ func_0203e5e8: @ 0x0203e5e8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0203e5f8
-func_0203e5f8: @ 0x0203e5f8
+	thumb_func_start Scene_IsBoss
+Scene_IsBoss: @ 0x0203e5f8
 	subs r0, #0x84
 	cmp r0, #5
 	bhi .L0203e602
@@ -4470,8 +4470,8 @@ func_0203e608: @ 0x0203e608
 data_0203e624: @ 0x0203e624
 	.word 0x020d0c04
 
-	thumb_func_start func_0203e628
-func_0203e628: @ 0x0203e628
+	thumb_func_start Scene_IsBattle
+Scene_IsBattle: @ 0x0203e628
 	subs r0, #0x80
 	cmp r0, #3
 	bhi .L0203e632
@@ -4482,8 +4482,8 @@ func_0203e628: @ 0x0203e628
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0203e638
-func_0203e638: @ 0x0203e638
+	thumb_func_start Scene_IsAltRace
+Scene_IsAltRace: @ 0x0203e638
 	cmp r0, #0x51
 	blt .L0203e640
 	cmp r0, #0x64
@@ -4500,8 +4500,8 @@ func_0203e638: @ 0x0203e638
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0203e650
-func_0203e650: @ 0x0203e650
+	thumb_func_start Scene_IsBalloonChallenge
+Scene_IsBalloonChallenge: @ 0x0203e650
 	cmp r0, #0x29
 	blt .L0203e65c
 	cmp r0, #0x3c
@@ -4512,8 +4512,8 @@ func_0203e650: @ 0x0203e650
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_0203e660
-func_0203e660: @ 0x0203e660
+	thumb_func_start Scene_IsMenu
+Scene_IsMenu: @ 0x0203e660
 	cmp r0, #0x8a
 	bgt .L0203e692
 	bge .L0203e696
@@ -4550,8 +4550,8 @@ func_0203e660: @ 0x0203e660
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0203e6a0
-func_0203e6a0: @ 0x0203e6a0
+	thumb_func_start Scene_IsMultiplayerMenu
+Scene_IsMultiplayerMenu: @ 0x0203e6a0
 	subs r0, #0xa
 	cmp r0, #3
 	bhi .L0203e6be
@@ -6519,7 +6519,7 @@ Game_ChangeScene: @ 0x0203f398
 	bne .L0203f58c
 	ldr r0, data_0203f5c4 @ =0x020d0c04
 	ldr r0, [r0, #0x2c]
-	bl func_0203e6a0
+	bl Scene_IsMultiplayerMenu
 	cmp r0, #0
 	beq .L0203f58c
 	ldr r0, data_0203f604 @ =0x00004540
@@ -7329,7 +7329,7 @@ func_0203fad4: @ 0x0203fad4
 	beq .L0203faf4
 	ldr r0, data_0203fbac @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_0203e660
+	bl Scene_IsMenu
 	cmp r0, #0
 	beq .L0203faf4
 	cmp r4, #5

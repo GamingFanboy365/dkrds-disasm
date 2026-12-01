@@ -7139,7 +7139,7 @@ data_0205bc00: @ 0x0205bc00
 .L0205c10e:
 	ldr r0, data_0205c300 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e9b0
+	bl Scene_IsBalloonChallenge
 	cmp r0, #0
 	beq .L0205c12c
 	movs r0, #0xce
@@ -7193,7 +7193,7 @@ data_0205bc00: @ 0x0205bc00
 .L0205c184:
 	ldr r0, data_0205c300 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_0203e948
+	bl Scene_IsHub
 	cmp r0, #0
 	beq .L0205c1a2
 	movs r0, #0x17

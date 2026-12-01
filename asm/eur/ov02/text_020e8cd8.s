@@ -1529,7 +1529,7 @@ ov02_func_020e9650: @ 0x020e9650
 .Lov02_020e9888:
 	ldr r0, ov02_data_020e991c @ =0x020d3558
 	ldr r0, [r0]
-	bl func_0203e988
+	bl Scene_IsBattle
 	cmp r0, #0
 	beq .Lov02_020e98b2
 	ldr r0, ov02_data_020e9968 @ =0x000004ac
@@ -1551,7 +1551,7 @@ ov02_func_020e9650: @ 0x020e9650
 .Lov02_020e98b2:
 	ldr r0, ov02_data_020e991c @ =0x020d3558
 	ldr r0, [r0]
-	bl func_0203e998
+	bl Scene_IsAltRace
 	cmp r0, #0
 	beq .Lov02_020e98ca
 	ldr r6, ov02_data_020e9978 @ =0x00000e91
@@ -7868,7 +7868,7 @@ ov02_func_020ec884: @ 0x020ec884
 .Lov02_020ec9c6:
 	ldr r0, ov02_data_020eca58 @ =0x020d4328
 	ldr r0, [r0]
-	bl func_0203e948
+	bl Scene_IsHub
 	cmp r0, #0
 	beq .Lov02_020eca18
 	ldr r1, ov02_data_020eca1c @ =0x00000684

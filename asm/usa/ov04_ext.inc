@@ -7,7 +7,7 @@
 	.type Math_Cos, %function
 	.set func_01ffce08, 0x01ffce08
 	.type func_01ffce08, %function
-	.thumb_set func_01fff5fc, 0x01fff5fd
+	.thumb_set Scene_IsRace, 0x01fff5fd
 	.set SceneBase_OnVBlank, 0x01fff718
 	.type SceneBase_OnVBlank, %function
 	.set SceneBase_OnHBlank, 0x01fff76c
@@ -117,8 +117,8 @@
 	.thumb_set func_02034ad8, 0x02034ad9
 	.thumb_set func_02034fc8, 0x02034fc9
 	.thumb_set func_0203ba34, 0x0203ba35
-	.thumb_set func_0203e5f8, 0x0203e5f9
-	.thumb_set func_0203e650, 0x0203e651
+	.thumb_set Scene_IsBoss, 0x0203e5f9
+	.thumb_set Scene_IsBalloonChallenge, 0x0203e651
 	.thumb_set func_0203eae8, 0x0203eae9
 	.thumb_set func_0203f608, 0x0203f609
 	.thumb_set func_0203f614, 0x0203f615
@@ -133,7 +133,7 @@
 	.thumb_set func_02040380, 0x02040381
 	.thumb_set func_02040410, 0x02040411
 	.thumb_set func_02040884, 0x02040885
-	.thumb_set func_02040e30, 0x02040e31
+	.thumb_set Track_GetScene, 0x02040e31
 	.thumb_set Track_FromScene, 0x02040e65
 	.thumb_set func_02040ec8, 0x02040ec9
 	.thumb_set SceneBase_Ctor, 0x020412a5

@@ -534,7 +534,7 @@ ov00_func_020e8e70: @ 0x020e8e70
 	str r0, [r5, #0x2c]
 	ldr r0, ov00_data_020e91c8 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	bne .Lov00_020e901c
 	ldr r1, [r5, #0x2c]
@@ -611,7 +611,7 @@ ov00_func_020e8e70: @ 0x020e8e70
 	beq .Lov00_020e90b8
 	ldr r0, ov00_data_020e91c8 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	bne .Lov00_020e90d6
 	adds r0, r5, #0
@@ -1856,7 +1856,7 @@ ov00_func_020e9978: @ 0x020e9978
 	bne .Lov00_020e9994
 	ldr r0, ov00_data_020e99b8 @ =0x020d3540
 	ldr r0, [r0]
-	bl func_01fff648
+	bl Scene_IsWishRace
 	cmp r0, #0
 	beq .Lov00_020e9998
 .Lov00_020e9994:
@@ -1900,7 +1900,7 @@ ov00_func_020e99c0: @ 0x020e99c0
 	ands r7, r0
 	ldr r0, ov00_data_020e9c58 @ =0x020d3540
 	ldr r0, [r0]
-	bl func_0203e998
+	bl Scene_IsAltRace
 	str r0, [sp]
 	bl Net_GetLocalPlayerId
 	movs r1, #0x48
@@ -2155,7 +2155,7 @@ ov00_func_020e99c0: @ 0x020e99c0
 	movs r6, #0
 	ldr r0, [r0]
 	adds r4, r6, #0
-	bl func_01fff5fc
+	bl Scene_IsRace
 	cmp r0, #0
 	beq .Lov00_020e9c0a
 	ldr r0, ov00_data_020e9c58 @ =0x020d3540
@@ -2164,7 +2164,7 @@ ov00_func_020e99c0: @ 0x020e99c0
 .Lov00_020e9c0a:
 	ldr r0, ov00_data_020e9c58 @ =0x020d3540
 	ldr r0, [r0]
-	bl func_0203e998
+	bl Scene_IsAltRace
 	cmp r0, #0
 	beq .Lov00_020e9c2c
 	ldr r0, ov00_data_020e9c58 @ =0x020d3540
@@ -2174,7 +2174,7 @@ ov00_func_020e99c0: @ 0x020e99c0
 	cmp r0, r1
 	beq .Lov00_020e9c2c
 	adds r1, r6, #0
-	bl func_020412cc
+	bl Track_GetScene
 	adds r4, r0, #0
 .Lov00_020e9c2c:
 	cmp r4, #0

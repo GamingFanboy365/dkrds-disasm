@@ -4583,7 +4583,7 @@ func_02026560: @ 0x02026560
 .L020265dc:
 	ldr r0, data_02026630 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_0203e5f8
+	bl Scene_IsBoss
 	cmp r0, #0
 	beq .L020265fa
 	movs r1, #0xa
@@ -4757,7 +4757,7 @@ func_020266d0: @ 0x020266d0
 	ldr r0, data_02026834 @ =0x027e0bcc
 	movs r6, #0
 	ldr r0, [r0]
-	bl func_0203e5f8
+	bl Scene_IsBoss
 	cmp r0, #0
 	beq .L020267b0
 	bl Net_GetLocalPlayerId
