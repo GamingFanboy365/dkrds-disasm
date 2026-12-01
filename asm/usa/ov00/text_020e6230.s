@@ -2092,7 +2092,7 @@ ov00_func_020e6f8c: @ 0x020e6f8c
 	beq .Lov00_020e71f8
 	ldr r0, ov00_data_020e7224 @ =0x020d0c30
 	ldr r0, [r0]
-	bl func_02040e64
+	bl Track_FromScene
 	subs r1, r6, #1
 	cmp r0, r1
 	beq .Lov00_020e71f8

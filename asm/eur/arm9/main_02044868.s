@@ -6365,7 +6365,7 @@ data_020478d0: @ 0x020478d0
 	beq .L02047bd6
 	ldr r0, data_02047c10 @ =0x020d3540
 	ldr r0, [r0]
-	bl func_02041300
+	bl Track_FromScene
 	adds r7, r0, #0
 	ldr r2, data_02047c30 @ =0x027e0bdc
 	movs r0, #0

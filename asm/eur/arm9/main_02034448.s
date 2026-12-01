@@ -4844,7 +4844,7 @@ func_02036dd0: @ 0x02036dd0
 	str r1, [r0, #4]
 	ldr r0, data_02036e40 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_02041300
+	bl Track_FromScene
 	movs r2, #0x73
 	lsls r2, r2, #2
 	ldr r1, [r4, r2]

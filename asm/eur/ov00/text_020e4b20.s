@@ -2086,7 +2086,7 @@ ov00_func_020e5ad0: @ 0x020e5ad0
 	adds r0, #0xd8
 	ldr r0, [r0]
 	ldr r0, [r0]
-	bl func_02041300
+	bl Track_FromScene
 	bl func_020413a4
 	ldr r1, ov00_data_020e5be8 @ =0x000007ec
 	str r0, [r4, r1]
@@ -2759,7 +2759,7 @@ ov00_func_020e5f20: @ 0x020e5f20
 .Lov00_020e6126:
 	ldr r0, ov00_data_020e61a4 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_02041300
+	bl Track_FromScene
 	adds r5, r0, #0
 	ldr r0, ov00_data_020e6190 @ =0x020d3de8
 	adds r1, r5, #0
@@ -2777,7 +2777,7 @@ ov00_func_020e5f20: @ 0x020e5f20
 .Lov00_020e6150:
 	ldr r0, ov00_data_020e61a4 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_02041300
+	bl Track_FromScene
 	adds r1, r0, #0
 	ldr r0, ov00_data_020e6190 @ =0x020d3de8
 	bl func_020402dc
@@ -7541,7 +7541,7 @@ ov00_data_020e852c: @ 0x020e852c
 	bl func_0201d2c0
 	ldr r0, ov00_data_020e88f8 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_02041300
+	bl Track_FromScene
 	cmp r0, #0xe
 	bne .Lov00_020e8670
 	movs r1, #0

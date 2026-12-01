@@ -5581,7 +5581,7 @@ func_0203f078: @ 0x0203f078
 	movs r0, #0
 	str r0, [r1, #0x3c]
 .L0203f1e4:
-	bl func_0203f398
+	bl Game_ChangeScene
 	bl func_020745b4
 	ldr r5, data_0203f380 @ =0x04001000
 	ldr r4, data_0203f350 @ =0x020d0c04
@@ -5782,8 +5782,8 @@ data_0203f390: @ 0x0203f390
 data_0203f394: @ 0x0203f394
 	.word 0x027fffa8
 
-	thumb_func_start func_0203f398
-func_0203f398: @ 0x0203f398
+	thumb_func_start Game_ChangeScene
+Game_ChangeScene: @ 0x0203f398
 	push {r4, lr}
 	ldr r0, data_0203f5bc @ =0x020d0cdc
 	bl func_020411f8
@@ -5966,7 +5966,7 @@ func_0203f398: @ 0x0203f398
 .L0203f51e:
 	ldr r0, data_0203f5c0 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_02040e64
+	bl Track_FromScene
 	ldr r1, data_0203f5c4 @ =0x020d0c04
 	str r0, [r1, #0x14]
 	movs r0, #0
@@ -6091,8 +6091,8 @@ func_0203f614: @ 0x0203f614
 data_0203f61c: @ 0x0203f61c
 	.word 0x027e0be4
 
-	thumb_func_start func_0203f620
-func_0203f620: @ 0x0203f620
+	thumb_func_start Game_RequestScene
+Game_RequestScene: @ 0x0203f620
 	ldr r1, data_0203f628 @ =0x020d0c04
 	str r0, [r1, #0x30]
 	bx lr

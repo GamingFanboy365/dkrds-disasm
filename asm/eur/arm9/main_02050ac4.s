@@ -804,7 +804,7 @@ func_02050f9c: @ 0x02050f9c
 .L0205113a:
 	ldr r0, data_02051278 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_02041300
+	bl Track_FromScene
 	bl func_020413a4
 	adds r1, r0, #0
 	b .L0205114c
@@ -835,7 +835,7 @@ func_02050f9c: @ 0x02050f9c
 .L0205117a:
 	ldr r0, data_02051278 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_02041300
+	bl Track_FromScene
 	bl func_020413a4
 	adds r1, r0, #0
 .L02051188:

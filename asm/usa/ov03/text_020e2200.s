@@ -2134,7 +2134,7 @@ ov03_func_020e3244: @ 0x020e3244
 
 	thumb_func_start ov03_func_020e32a4
 ov03_func_020e32a4: @ 0x020e32a4
-	bl func_0203f620
+	bl Game_RequestScene
 	bl func_0201dd88
 	ldr r0, ov03_data_020e32c8 @ =0x020d1070
 	movs r1, #0x20

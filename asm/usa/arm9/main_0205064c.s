@@ -6210,7 +6210,7 @@ func_020535c4: @ 0x020535c4
 	cmp r0, #0
 	beq .L02053644
 	movs r0, #0xb7
-	bl func_0203f620
+	bl Game_RequestScene
 .L02053644:
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -8510,7 +8510,7 @@ func_020545b8: @ 0x020545b8
 	beq .L0205481e
 	bl func_0203e98c
 	movs r0, #0xd
-	bl func_0203f620
+	bl Game_RequestScene
 	b .L02054822
 .L0205481e:
 	bl func_0200933c
@@ -8532,7 +8532,7 @@ func_020545b8: @ 0x020545b8
 .L02054840:
 	bl func_0203e98c
 	movs r0, #9
-	bl func_0203f620
+	bl Game_RequestScene
 .L0205484a:
 	pop {r3, r4, r5, pc}
 data_0205484c: @ 0x0205484c

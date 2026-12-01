@@ -124,7 +124,7 @@
 	.thumb_set func_020408a8, 0x020408a9
 	.thumb_set func_02040d1c, 0x02040d1d
 	.thumb_set func_020412cc, 0x020412cd
-	.thumb_set func_02041300, 0x02041301
+	.thumb_set Track_FromScene, 0x02041301
 	.thumb_set func_02041364, 0x02041365
 	.thumb_set func_0204175c, 0x0204175d
 	.thumb_set func_020417bc, 0x020417bd

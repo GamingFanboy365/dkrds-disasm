@@ -2212,7 +2212,7 @@ func_020454f4: @ 0x020454f4
 	movs r0, #0x35
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_0203f620
+	bl Game_RequestScene
 .L020455bc:
 	add sp, #4
 	pop {r3, r4, pc}
@@ -5679,7 +5679,7 @@ data_02047074: @ 0x02047074
 	beq .L0204737a
 	ldr r0, data_020473b4 @ =0x020d0c30
 	ldr r0, [r0]
-	bl func_02040e64
+	bl Track_FromScene
 	adds r7, r0, #0
 	ldr r2, data_020473d4 @ =0x027e0bd0
 	movs r0, #0
@@ -6592,7 +6592,7 @@ data_02047a84: @ 0x02047a84
 .L02047a88:
 	str r1, [r0]
 	movs r0, #0xb
-	bl func_0203f620
+	bl Game_RequestScene
 	b func_02047aa4
 .L02047a92:
 	adds r0, r4, #0
@@ -6601,7 +6601,7 @@ data_02047a84: @ 0x02047a84
 	bne func_02047aa4
 	ldr r0, data_02047ce8 @ =0x020d0c30
 	ldr r0, [r0]
-	bl func_0203f620
+	bl Game_RequestScene
 
 	thumb_func_start func_02047aa4
 func_02047aa4: @ 0x02047aa4

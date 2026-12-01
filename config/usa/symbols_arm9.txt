@@ -2872,10 +2872,10 @@ func_0203ed64 0x0203ed64 thumb
 func_0203ee4c 0x0203ee4c thumb
 func_0203ef58 0x0203ef58 thumb
 func_0203f078 0x0203f078 thumb
-func_0203f398 0x0203f398 thumb
+Game_ChangeScene 0x0203f398 thumb
 func_0203f608 0x0203f608 thumb
 func_0203f614 0x0203f614 thumb
-func_0203f620 0x0203f620 thumb
+Game_RequestScene 0x0203f620 thumb
 func_0203f62c 0x0203f62c thumb
 func_0203f658 0x0203f658 thumb
 func_0203f670 0x0203f670 thumb
@@ -3018,7 +3018,7 @@ func_02040d64 0x02040d64 thumb
 func_02040dc8 0x02040dc8 thumb
 func_02040e24 0x02040e24 thumb
 func_02040e30 0x02040e30 thumb
-func_02040e64 0x02040e64 thumb
+Track_FromScene 0x02040e64 thumb
 func_02040ea0 0x02040ea0 thumb
 func_02040ec8 0x02040ec8 thumb
 func_02040f08 0x02040f08 thumb

@@ -1439,7 +1439,7 @@ ov02_func_020e9650: @ 0x020e9650
 .Lov02_020e97d0:
 	ldr r0, ov02_data_020e991c @ =0x020d3558
 	ldr r0, [r0]
-	bl func_02041300
+	bl Track_FromScene
 	ldr r1, ov02_data_020e9964 @ =0x000004b4
 	str r0, [r4, r1]
 	adds r0, r4, #0

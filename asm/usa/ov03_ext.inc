@@ -432,7 +432,7 @@
 	.thumb_set func_0203eae8, 0x0203eae9
 	.thumb_set func_0203f608, 0x0203f609
 	.thumb_set func_0203f614, 0x0203f615
-	.thumb_set func_0203f620, 0x0203f621
+	.thumb_set Game_RequestScene, 0x0203f621
 	.thumb_set func_0203f8a8, 0x0203f8a9
 	.thumb_set func_0203f8bc, 0x0203f8bd
 	.thumb_set func_0203f994, 0x0203f995

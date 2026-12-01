@@ -6181,7 +6181,7 @@ func_0203f704: @ 0x0203f704
 .L0203f88e:
 	ldr r0, data_0203f930 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl func_02041300
+	bl Track_FromScene
 	ldr r1, data_0203f934 @ =0x020d3528
 	str r0, [r1, #0x38]
 	movs r0, #0

@@ -7765,7 +7765,7 @@ ov00_func_020edee8: @ 0x020edee8
 	bne .Lov00_020edf22
 	ldr r0, ov00_data_020edf24 @ =0x000005fc
 	ldr r0, [r4, r0]
-	bl func_0203f620
+	bl Game_RequestScene
 	bl func_0201dd88
 	ldr r0, ov00_data_020edf28 @ =0x020d1070
 	movs r1, #0x20

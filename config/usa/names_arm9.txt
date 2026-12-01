@@ -466,3 +466,6 @@
 0x02017df4 VramPool_Free          # (pool, offset, size)
 0x02016d04 Texture_FreeVram       # texture data from pool 0 (+0x02), palette from pool 1 (+0x04)
 0x02016b88 Texture_Init           # (slot, data, flag)
+0x0203f620 Game_RequestScene      # (scene id): stored at 0x020D0C34, applied by Game_ChangeScene
+0x0203f398 Game_ChangeScene       # switches to the requested scene: heap/asset reset, Scene_CallVirtual0ById, current scene at 0x027E0BC8
+0x02040e64 Track_FromScene        # (scene id) -> track index via the 20-entry track table at 0x0209873C

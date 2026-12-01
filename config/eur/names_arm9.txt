@@ -415,3 +415,5 @@
 0x0204011c Progress_HasFlags
 0x02040658 Progress_SetAllUnlocked
 0x02040660 Progress_IsAllUnlocked
+# propagated from usa arm9 by fingerprint
+0x02041300 Track_FromScene

@@ -393,7 +393,7 @@
 	.thumb_set func_0203eae8, 0x0203eae9
 	.thumb_set func_0203f608, 0x0203f609
 	.thumb_set func_0203f614, 0x0203f615
-	.thumb_set func_0203f620, 0x0203f621
+	.thumb_set Game_RequestScene, 0x0203f621
 	.thumb_set func_0203f7d8, 0x0203f7d9
 	.thumb_set func_0203f884, 0x0203f885
 	.thumb_set func_0203f8a8, 0x0203f8a9
@@ -433,7 +433,7 @@
 	.thumb_set func_020408c0, 0x020408c1
 	.thumb_set func_02040908, 0x02040909
 	.thumb_set func_02040e30, 0x02040e31
-	.thumb_set func_02040e64, 0x02040e65
+	.thumb_set Track_FromScene, 0x02040e65
 	.thumb_set func_02040ea0, 0x02040ea1
 	.thumb_set func_02040ec8, 0x02040ec9
 	.thumb_set func_02040f08, 0x02040f09

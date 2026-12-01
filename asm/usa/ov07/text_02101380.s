@@ -6129,7 +6129,7 @@ ov07_func_02104b94: @ 0x02104b94
 	movs r0, #0x35
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_0203f620
+	bl Game_RequestScene
 .Lov07_02104c0e:
 	add sp, #4
 	pop {r3, r4, pc}

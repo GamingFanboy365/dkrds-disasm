@@ -284,3 +284,23 @@ The rest depends on the class. Observed so far:
 | `0xCF` | `LEVEL_WIZPIG_UNLOCKED.lev` | ov04 | `0x020E99DC` | yes |
 | `0xD0` | `LEVEL_SILVERCOIN_UNLOCKED.lev` | ov04 | `0x020E9A84` | yes |
 <!-- scenes:end -->
+
+## Track table
+
+`Track_FromScene` (`0x02040E64` USA) maps any scene ID to a track index
+through a table at `0x0209873C`: 20 records of 0x1C bytes, ended by a
+record whose index is -1.
+
+| offset | meaning |
+|---|---|
+| `+0x00` | track index (`0x00`-`0x13`) |
+| `+0x04` | hub scene the track belongs to (`0x79` Dino Domain, `0x7A` Sherbet Island, `0x7B` Snowflake Mountain, `0x7C` Dragon Forest, `0x7D` Future Fun Land) |
+| `+0x08` | race scene (`0x15`-`0x28`, ARM9) |
+| `+0x0C` | Balloon Touch Challenge scene (`0x29`-`0x3C`, overlay 0) |
+| `+0x10` | reverse Balloon Touch Challenge scene (`0x65`-`0x78`; the cut mode, see `unused.md`) |
+| `+0x14` | second race variant (`0x3D`-`0x50`, ARM9) |
+| `+0x18` | third race variant (`0x51`-`0x64`, overlay 0) |
+
+All three race variants load the same `forward_*.lev`; which game modes
+`+0x14` and `+0x18` stand for is not identified yet. The cut reverse
+challenges are wired into this table like every live mode.

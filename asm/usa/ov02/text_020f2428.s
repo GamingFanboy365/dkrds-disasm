@@ -862,7 +862,7 @@ ov02_func_020f2a1c: @ 0x020f2a1c
 	bl SpriteList_RemoveAll
 	bl func_02017b68
 	adds r0, r5, #0
-	bl func_0203f620
+	bl Game_RequestScene
 .Lov02_020f2afa:
 	pop {r3, r4, r5, pc}
 ov02_data_020f2afc: @ 0x020f2afc
@@ -5264,7 +5264,7 @@ ov02_func_020f4c04: @ 0x020f4c04
 	cmp r1, #3
 	bne .Lov02_020f4cf2
 	movs r0, #9
-	bl func_0203f620
+	bl Game_RequestScene
 	pop {r3, r4, r5, pc}
 .Lov02_020f4cf2:
 	adds3 r0, r0, 1
@@ -5280,12 +5280,12 @@ ov02_func_020f4c04: @ 0x020f4c04
 .Lov02_020f4d06:
 	movs r0, #0xa
 .Lov02_020f4d08:
-	bl func_0203f620
+	bl Game_RequestScene
 	pop {r3, r4, r5, pc}
 .Lov02_020f4d0e:
 	ldr r0, ov02_data_020f4d34 @ =0x020d0c20
 	ldr r0, [r0]
-	bl func_0203f620
+	bl Game_RequestScene
 .Lov02_020f4d16:
 	pop {r3, r4, r5, pc}
 ov02_data_020f4d18: @ 0x020f4d18
@@ -5471,7 +5471,7 @@ ov02_func_020f4d38: @ 0x020f4d38
 	cmp r0, #0
 	beq .Lov02_020f4e9a
 	bl func_0205a4e8
-	bl func_0203f620
+	bl Game_RequestScene
 	b .Lov02_020f4f16
 .Lov02_020f4e9a:
 	ldr r0, ov02_data_020f4f64 @ =0x020d0c2c
@@ -5496,19 +5496,19 @@ ov02_func_020f4d38: @ 0x020f4d38
 	b .Lov02_020f4edc
 .Lov02_020f4ec4:
 	movs r0, #0x8c
-	bl func_0203f620
+	bl Game_RequestScene
 	b .Lov02_020f4f16
 .Lov02_020f4ecc:
 	movs r0, #0x8d
-	bl func_0203f620
+	bl Game_RequestScene
 	b .Lov02_020f4f16
 .Lov02_020f4ed4:
 	movs r0, #0x8e
-	bl func_0203f620
+	bl Game_RequestScene
 	b .Lov02_020f4f16
 .Lov02_020f4edc:
 	movs r0, #0x8b
-	bl func_0203f620
+	bl Game_RequestScene
 	b .Lov02_020f4f16
 .Lov02_020f4ee4:
 	ldr r0, ov02_data_020f4f6c @ =0x020d14bc
@@ -5522,19 +5522,19 @@ ov02_func_020f4d38: @ 0x020f4d38
 	b .Lov02_020f4f10
 .Lov02_020f4ef8:
 	movs r0, #0x8c
-	bl func_0203f620
+	bl Game_RequestScene
 	b .Lov02_020f4f16
 .Lov02_020f4f00:
 	movs r0, #0x8d
-	bl func_0203f620
+	bl Game_RequestScene
 	b .Lov02_020f4f16
 .Lov02_020f4f08:
 	movs r0, #0x8e
-	bl func_0203f620
+	bl Game_RequestScene
 	b .Lov02_020f4f16
 .Lov02_020f4f10:
 	movs r0, #0x8b
-	bl func_0203f620
+	bl Game_RequestScene
 .Lov02_020f4f16:
 	ldr r0, ov02_data_020f4f70 @ =0x00001420
 	ldrb r0, [r4, r0]

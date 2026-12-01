@@ -18,7 +18,7 @@ ov04_func_020e6248: @ 0x020e6248
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .Lov04_020e6276
-	bl func_0203f620
+	bl Game_RequestScene
 	ldr r0, ov04_data_020e6578 @ =0x020d19f0
 	movs r1, #0
 	str r1, [r0]
@@ -30,12 +30,12 @@ ov04_func_020e6248: @ 0x020e6248
 	cmp r0, #0x11
 	bne .Lov04_020e6288
 	movs r0, #0x11
-	bl func_0203f620
+	bl Game_RequestScene
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 .Lov04_020e6288:
 	movs r0, #0x7e
-	bl func_0203f620
+	bl Game_RequestScene
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 .Lov04_020e6292:
@@ -457,7 +457,7 @@ ov04_func_020e6b60: @ 0x020e6b60
 	movs r1, #0
 	str r1, [r0]
 	movs r0, #0xb9
-	bl func_0203f620
+	bl Game_RequestScene
 .Lov04_020e6b80:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -562,7 +562,7 @@ ov04_func_020e6c24: @ 0x020e6c24
 	movs r1, #0
 	str r1, [r0]
 	movs r0, #0xb7
-	bl func_0203f620
+	bl Game_RequestScene
 .Lov04_020e6c44:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -652,7 +652,7 @@ ov04_func_020e6ccc: @ 0x020e6ccc
 	movs r1, #0
 	str r1, [r0]
 	movs r0, #0xb7
-	bl func_0203f620
+	bl Game_RequestScene
 .Lov04_020e6cec:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -757,7 +757,7 @@ ov04_func_020e6d90: @ 0x020e6d90
 	movs r1, #0
 	str r1, [r0]
 	movs r0, #0x7e
-	bl func_0203f620
+	bl Game_RequestScene
 .Lov04_020e6db0:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -865,7 +865,7 @@ ov04_func_020e6e60: @ 0x020e6e60
 	beq .Lov04_020e6e7c
 	ldr r0, ov04_data_020e6e84 @ =0x020d19fc
 	ldr r0, [r0]
-	bl func_0203f620
+	bl Game_RequestScene
 .Lov04_020e6e7c:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -953,7 +953,7 @@ ov04_func_020e6f04: @ 0x020e6f04
 	beq .Lov04_020e6f20
 	ldr r0, ov04_data_020e6f28 @ =0x020d19fc
 	ldr r0, [r0]
-	bl func_0203f620
+	bl Game_RequestScene
 .Lov04_020e6f20:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -1044,7 +1044,7 @@ ov04_func_020e6fa8: @ 0x020e6fa8
 	beq .Lov04_020e6fc4
 	ldr r0, ov04_data_020e6fcc @ =0x020d19fc
 	ldr r0, [r0]
-	bl func_0203f620
+	bl Game_RequestScene
 .Lov04_020e6fc4:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -1132,7 +1132,7 @@ ov04_func_020e704c: @ 0x020e704c
 	beq .Lov04_020e7068
 	ldr r0, ov04_data_020e7070 @ =0x020d19fc
 	ldr r0, [r0]
-	bl func_0203f620
+	bl Game_RequestScene
 .Lov04_020e7068:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -1229,7 +1229,7 @@ ov04_func_020e70f0: @ 0x020e70f0
 	strb r1, [r0]
 .Lov04_020e7118:
 	movs r0, #0x13
-	bl func_0203f620
+	bl Game_RequestScene
 .Lov04_020e711e:
 	pop {r3, pc}
 ov04_data_020e7120: @ 0x020e7120
@@ -1321,7 +1321,7 @@ ov04_func_020e71b0: @ 0x020e71b0
 	cmp r0, #0
 	beq .Lov04_020e71ca
 	movs r0, #0x7e
-	bl func_0203f620
+	bl Game_RequestScene
 .Lov04_020e71ca:
 	pop {r3, pc}
 ov04_data_020e71cc: @ 0x020e71cc
@@ -1407,7 +1407,7 @@ ov04_func_020e7250: @ 0x020e7250
 	cmp r0, #0
 	beq .Lov04_020e726a
 	movs r0, #0x7e
-	bl func_0203f620
+	bl Game_RequestScene
 .Lov04_020e726a:
 	pop {r3, pc}
 ov04_data_020e726c: @ 0x020e726c
@@ -1614,7 +1614,7 @@ ov04_func_020e73c0: @ 0x020e73c0
 	ldr r0, ov04_data_020e73ec @ =0x020d14bc
 	ldr r1, [r1]
 	bl func_02040210
-	bl func_0203f620
+	bl Game_RequestScene
 .Lov04_020e73e2:
 	pop {r3, pc}
 ov04_data_020e73e4: @ 0x020e73e4

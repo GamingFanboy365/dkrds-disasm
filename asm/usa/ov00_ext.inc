@@ -600,7 +600,7 @@
 	.thumb_set func_0203ef58, 0x0203ef59
 	.thumb_set func_0203f608, 0x0203f609
 	.thumb_set func_0203f614, 0x0203f615
-	.thumb_set func_0203f620, 0x0203f621
+	.thumb_set Game_RequestScene, 0x0203f621
 	.thumb_set func_0203f8a8, 0x0203f8a9
 	.thumb_set func_0203f8bc, 0x0203f8bd
 	.thumb_set Progress_AddBalloon, 0x0203f951
@@ -636,7 +636,7 @@
 	.thumb_set func_02040ab8, 0x02040ab9
 	.thumb_set func_02040e24, 0x02040e25
 	.thumb_set func_02040e30, 0x02040e31
-	.thumb_set func_02040e64, 0x02040e65
+	.thumb_set Track_FromScene, 0x02040e65
 	.thumb_set func_02040ec8, 0x02040ec9
 	.thumb_set func_02040f08, 0x02040f09
 	.thumb_set func_02040fc8, 0x02040fc9

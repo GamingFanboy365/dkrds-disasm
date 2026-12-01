@@ -1414,7 +1414,7 @@ ov04_func_020e5728: @ 0x020e5728
 	cmp r0, #0
 	beq .Lov04_020e5748
 	adds r0, r7, #0
-	bl func_02041300
+	bl Track_FromScene
 	movs r1, #0
 	bl func_020412cc
 	adds r7, r0, #0
@@ -1928,7 +1928,7 @@ ov04_func_020e5ae4: @ 0x020e5ae4
 	beq .Lov04_020e5b24
 	ldr r0, ov04_data_020e5d10 @ =0x020d3558
 	ldr r0, [r0]
-	bl func_02041300
+	bl Track_FromScene
 	movs r1, #0
 	bl func_020412cc
 	adds r4, r0, #0

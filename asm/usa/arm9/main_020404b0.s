@@ -1327,8 +1327,8 @@ data_02040e5c: @ 0x02040e5c
 data_02040e60: @ 0x02040e60
 	.word data_02098744
 
-	thumb_func_start func_02040e64
-func_02040e64: @ 0x02040e64
+	thumb_func_start Track_FromScene
+Track_FromScene: @ 0x02040e64
 	push {r3, r4, r5, r6}
 	movs r3, #0
 	ldr r5, data_02040e9c @ =0x0209873c
@@ -1554,7 +1554,7 @@ data_02040fc4: @ 0x02040fc4
 	thumb_func_start func_02040fc8
 func_02040fc8: @ 0x02040fc8
 	push {r3, lr}
-	bl func_02040e64
+	bl Track_FromScene
 	bl func_02040fb8
 	pop {r3, pc}
 

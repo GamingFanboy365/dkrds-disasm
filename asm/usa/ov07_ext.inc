@@ -79,7 +79,7 @@
 	.thumb_set func_0203ebd0, 0x0203ebd1
 	.thumb_set func_0203ec9c, 0x0203ec9d
 	.thumb_set func_0203ecbc, 0x0203ecbd
-	.thumb_set func_0203f620, 0x0203f621
+	.thumb_set Game_RequestScene, 0x0203f621
 	.thumb_set Progress_Clear, 0x0203f945
 	.thumb_set func_0203f9a8, 0x0203f9a9
 	.thumb_set func_0203f9b4, 0x0203f9b5
