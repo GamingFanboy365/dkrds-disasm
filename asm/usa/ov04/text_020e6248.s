@@ -4183,8 +4183,8 @@ ov04_data_020e836c: @ 0x020e836c
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000
 ov04_data_020e8468: @ 0x020e8468
-	.word CutsceneScene_Dtor, CutsceneScene_DeletingDtor, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word CutsceneScene_Dtor, CutsceneScene_DeletingDtor, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word 0x00000000, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 	.word 0x00000000, 0x00000000
 ov04_data_020e84a0: @ 0x020e84a0
@@ -4196,8 +4196,8 @@ ov04_data_020e84bc: @ 0x020e84bc
 	.word 0x00000092, ov04_data_020e8500, 0x00000007, 0x00000000
 	.word 0x00000000
 ov04_data_020e84d0: @ 0x020e84d0
-	.word ov04_func_020e359c, ov04_func_020e34f0, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e359c, ov04_func_020e34f0, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e3528, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8500: @ 0x020e8500
 	.asciz "LEVEL_BALLOON_WIN.lev"
@@ -4209,8 +4209,8 @@ ov04_data_020e8524: @ 0x020e8524
 	.word 0x00000090, ov04_data_020e8568, 0x00000059, 0x00000000
 	.word 0x00000000
 ov04_data_020e8538: @ 0x020e8538
-	.word ov04_func_020e3c68, ov04_func_020e36d8, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e3c68, ov04_func_020e36d8, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e3724, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e3c0c
 ov04_data_020e8568: @ 0x020e8568
 	.asciz "LEVEL_INTRO.lev"
@@ -4220,8 +4220,8 @@ ov04_data_020e8578: @ 0x020e8578
 ov04_data_020e858c: @ 0x020e858c
 	.word ov04_func_020e3d90, 0x00000000, 0x00000000
 ov04_data_020e8598: @ 0x020e8598
-	.word ov04_func_020e3d64, ov04_func_020e3d70, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e3d64, ov04_func_020e3d70, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e3d38, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e85c8: @ 0x020e85c8
 	.asciz "LEVEL_WIZPIG_DEFEATED.lev"
@@ -4240,8 +4240,8 @@ ov04_data_020e8634: @ 0x020e8634
 ov04_data_020e8648: @ 0x020e8648
 	.word ov04_func_020e400c, 0x00000000, 0x00000000
 ov04_data_020e8654: @ 0x020e8654
-	.word ov04_func_020e3fe0, ov04_func_020e3fec, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e3fe0, ov04_func_020e3fec, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e3fb4, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8684: @ 0x020e8684
 	.asciz "LEVEL_FINAL_CUTSCENE.lev"
@@ -4252,8 +4252,8 @@ ov04_data_020e86a0: @ 0x020e86a0
 ov04_data_020e86b4: @ 0x020e86b4
 	.word ov04_func_020e4120, 0x00000000, 0x00000000
 ov04_data_020e86c0: @ 0x020e86c0
-	.word ov04_func_020e40f4, ov04_func_020e4100, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e40f4, ov04_func_020e4100, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e40c8, ov04_func_020e2df0, ov04_func_020e405c, ov04_func_020e2dec
 ov04_data_020e86f0: @ 0x020e86f0
 	.asciz "LEVEL_WIZPIGEND_BEFORESPACE.lev"
@@ -4263,8 +4263,8 @@ ov04_data_020e8710: @ 0x020e8710
 ov04_data_020e8724: @ 0x020e8724
 	.word ov04_func_020e41fc, 0x00000000, 0x00000000
 ov04_data_020e8730: @ 0x020e8730
-	.word ov04_func_020e41d0, ov04_func_020e41dc, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e41d0, ov04_func_020e41dc, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4180, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8760: @ 0x020e8760
 	.asciz "LEVEL_TAJ_STARTGAME.lev"
@@ -4274,8 +4274,8 @@ ov04_data_020e8778: @ 0x020e8778
 ov04_data_020e878c: @ 0x020e878c
 	.word ov04_func_020e42c4, 0x00000000, 0x00000000
 ov04_data_020e8798: @ 0x020e8798
-	.word ov04_func_020e4298, ov04_func_020e42a4, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e4298, ov04_func_020e42a4, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4258, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e87c8: @ 0x020e87c8
 	.asciz "LEVEL_DINOKEY.lev"
@@ -4286,8 +4286,8 @@ ov04_data_020e87dc: @ 0x020e87dc
 ov04_data_020e87f0: @ 0x020e87f0
 	.word ov04_func_020e4380, 0x00000000, 0x00000000
 ov04_data_020e87fc: @ 0x020e87fc
-	.word ov04_func_020e4354, ov04_func_020e4360, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e4354, ov04_func_020e4360, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4314, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e882c: @ 0x020e882c
 	.asciz "LEVEL_BEACHKEY.lev"
@@ -4298,8 +4298,8 @@ ov04_data_020e8840: @ 0x020e8840
 ov04_data_020e8854: @ 0x020e8854
 	.word ov04_func_020e443c, 0x00000000, 0x00000000
 ov04_data_020e8860: @ 0x020e8860
-	.word ov04_func_020e4410, ov04_func_020e441c, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e4410, ov04_func_020e441c, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e43d0, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8890: @ 0x020e8890
 	.asciz "LEVEL_ICEKEY.lev"
@@ -4310,8 +4310,8 @@ ov04_data_020e88a4: @ 0x020e88a4
 ov04_data_020e88b8: @ 0x020e88b8
 	.word ov04_func_020e44f8, 0x00000000, 0x00000000
 ov04_data_020e88c4: @ 0x020e88c4
-	.word ov04_func_020e44cc, ov04_func_020e44d8, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e44cc, ov04_func_020e44d8, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e448c, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e88f4: @ 0x020e88f4
 	.asciz "LEVEL_DRAGONKEY.lev"
@@ -4321,8 +4321,8 @@ ov04_data_020e8908: @ 0x020e8908
 ov04_data_020e891c: @ 0x020e891c
 	.word ov04_func_020e4594, 0x00000000, 0x00000000
 ov04_data_020e8928: @ 0x020e8928
-	.word ov04_func_020e4568, ov04_func_020e4574, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e4568, ov04_func_020e4574, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4548, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8958: @ 0x020e8958
 	.asciz "LEVEL_DRUMSTICK_UNLOCKED.lev"
@@ -4333,8 +4333,8 @@ ov04_data_020e8978: @ 0x020e8978
 ov04_data_020e898c: @ 0x020e898c
 	.word ov04_func_020e4634, 0x00000000, 0x00000000
 ov04_data_020e8998: @ 0x020e8998
-	.word ov04_func_020e4608, ov04_func_020e4614, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e4608, ov04_func_020e4614, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e45e8, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e89c8: @ 0x020e89c8
 	.asciz "LEVEL_LIGHTHOUSE_LAUNCH.lev"
@@ -4344,8 +4344,8 @@ ov04_data_020e89e4: @ 0x020e89e4
 ov04_data_020e89f8: @ 0x020e89f8
 	.word ov04_func_020e4714, 0x00000000, 0x00000000
 ov04_data_020e8a04: @ 0x020e8a04
-	.word ov04_func_020e46e8, ov04_func_020e46f4, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e46e8, ov04_func_020e46f4, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4684, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8a34: @ 0x020e8a34
 	.asciz "LEVEL_TRICKYBOSS_BEFORERACE.lev"
@@ -4355,8 +4355,8 @@ ov04_data_020e8a54: @ 0x020e8a54
 ov04_data_020e8a68: @ 0x020e8a68
 	.word ov04_func_020e481c, 0x00000000, 0x00000000
 ov04_data_020e8a74: @ 0x020e8a74
-	.word ov04_func_020e47f0, ov04_func_020e47fc, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e47f0, ov04_func_020e47fc, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e47c4, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8aa4: @ 0x020e8aa4
 	.asciz "LEVEL_TRICKYBOSS_WIN.lev"
@@ -4367,8 +4367,8 @@ ov04_data_020e8ac0: @ 0x020e8ac0
 ov04_data_020e8ad4: @ 0x020e8ad4
 	.word ov04_func_020e494c, 0x00000000, 0x00000000
 ov04_data_020e8ae0: @ 0x020e8ae0
-	.word ov04_func_020e4920, ov04_func_020e492c, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e4920, ov04_func_020e492c, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e48cc, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8b10: @ 0x020e8b10
 	.asciz "LEVEL_TRICKYBOSS_LOSE.lev"
@@ -4379,8 +4379,8 @@ ov04_data_020e8b2c: @ 0x020e8b2c
 ov04_data_020e8b40: @ 0x020e8b40
 	.word ov04_func_020e4a90, 0x00000000, 0x00000000
 ov04_data_020e8b4c: @ 0x020e8b4c
-	.word ov04_func_020e4a64, ov04_func_020e4a70, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e4a64, ov04_func_020e4a70, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4a00, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8b7c: @ 0x020e8b7c
 	.asciz "LEVEL_WALLYBOSS_BEFORERACE.lev"
@@ -4391,8 +4391,8 @@ ov04_data_020e8b9c: @ 0x020e8b9c
 ov04_data_020e8bb0: @ 0x020e8bb0
 	.word ov04_func_020e4b98, 0x00000000, 0x00000000
 ov04_data_020e8bbc: @ 0x020e8bbc
-	.word ov04_func_020e4b6c, ov04_func_020e4b78, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e4b6c, ov04_func_020e4b78, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4b40, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8bec: @ 0x020e8bec
 	.asciz "LEVEL_WALLYBOSS_WIN.lev"
@@ -4402,8 +4402,8 @@ ov04_data_020e8c04: @ 0x020e8c04
 ov04_data_020e8c18: @ 0x020e8c18
 	.word ov04_func_020e4cc8, 0x00000000, 0x00000000
 ov04_data_020e8c24: @ 0x020e8c24
-	.word ov04_func_020e4c9c, ov04_func_020e4ca8, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e4c9c, ov04_func_020e4ca8, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4c48, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8c54: @ 0x020e8c54
 	.asciz "LEVEL_WALLYBOSS_LOSE.lev"
@@ -4414,8 +4414,8 @@ ov04_data_020e8c70: @ 0x020e8c70
 ov04_data_020e8c84: @ 0x020e8c84
 	.word ov04_func_020e4e10, 0x00000000, 0x00000000
 ov04_data_020e8c90: @ 0x020e8c90
-	.word ov04_func_020e4de4, ov04_func_020e4df0, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e4de4, ov04_func_020e4df0, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4d80, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8cc0: @ 0x020e8cc0
 	.asciz "LEVEL_BUBBLERBOSS_BEFORERACE.lev"
@@ -4426,8 +4426,8 @@ ov04_data_020e8ce4: @ 0x020e8ce4
 ov04_data_020e8cf8: @ 0x020e8cf8
 	.word ov04_func_020e4f1c, 0x00000000, 0x00000000
 ov04_data_020e8d04: @ 0x020e8d04
-	.word ov04_func_020e4ef0, ov04_func_020e4efc, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e4ef0, ov04_func_020e4efc, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4ec4, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8d34: @ 0x020e8d34
 	.asciz "LEVEL_BUBBLERBOSS_WIN.lev"
@@ -4438,8 +4438,8 @@ ov04_data_020e8d50: @ 0x020e8d50
 ov04_data_020e8d64: @ 0x020e8d64
 	.word ov04_func_020e504c, 0x00000000, 0x00000000
 ov04_data_020e8d70: @ 0x020e8d70
-	.word ov04_func_020e5020, ov04_func_020e502c, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e5020, ov04_func_020e502c, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4fcc, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8da0: @ 0x020e8da0
 	.asciz "LEVEL_BUBBLERBOSS_LOSE.lev"
@@ -4450,8 +4450,8 @@ ov04_data_020e8dbc: @ 0x020e8dbc
 ov04_data_020e8dd0: @ 0x020e8dd0
 	.word ov04_func_020e5194, 0x00000000, 0x00000000
 ov04_data_020e8ddc: @ 0x020e8ddc
-	.word ov04_func_020e5168, ov04_func_020e5174, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e5168, ov04_func_020e5174, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5104, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8e0c: @ 0x020e8e0c
 	.asciz "LEVEL_SMOKEYBOSS_BEFORERACE.lev"
@@ -4461,8 +4461,8 @@ ov04_data_020e8e2c: @ 0x020e8e2c
 ov04_data_020e8e40: @ 0x020e8e40
 	.word ov04_func_020e5298, 0x00000000, 0x00000000
 ov04_data_020e8e4c: @ 0x020e8e4c
-	.word ov04_func_020e526c, ov04_func_020e5278, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e526c, ov04_func_020e5278, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5240, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8e7c: @ 0x020e8e7c
 	.asciz "LEVEL_SMOKEYBOSS_WIN.lev"
@@ -4473,8 +4473,8 @@ ov04_data_020e8e98: @ 0x020e8e98
 ov04_data_020e8eac: @ 0x020e8eac
 	.word ov04_func_020e53c8, 0x00000000, 0x00000000
 ov04_data_020e8eb8: @ 0x020e8eb8
-	.word ov04_func_020e539c, ov04_func_020e53a8, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e539c, ov04_func_020e53a8, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5348, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8ee8: @ 0x020e8ee8
 	.asciz "LEVEL_SMOKEYBOSS_LOSE.lev"
@@ -4485,8 +4485,8 @@ ov04_data_020e8f04: @ 0x020e8f04
 ov04_data_020e8f18: @ 0x020e8f18
 	.word ov04_func_020e54dc, 0x00000000, 0x00000000
 ov04_data_020e8f24: @ 0x020e8f24
-	.word ov04_func_020e54b0, ov04_func_020e54bc, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e54b0, ov04_func_020e54bc, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5480, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8f54: @ 0x020e8f54
 	.asciz "LEVEL_TT_AMULET_PART1.lev"
@@ -4497,8 +4497,8 @@ ov04_data_020e8f70: @ 0x020e8f70
 ov04_data_020e8f84: @ 0x020e8f84
 	.word ov04_func_020e5590, 0x00000000, 0x00000000
 ov04_data_020e8f90: @ 0x020e8f90
-	.word ov04_func_020e5564, ov04_func_020e5570, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e5564, ov04_func_020e5570, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5534, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8fc0: @ 0x020e8fc0
 	.asciz "LEVEL_TT_AMULET_PART2.lev"
@@ -4509,8 +4509,8 @@ ov04_data_020e8fdc: @ 0x020e8fdc
 ov04_data_020e8ff0: @ 0x020e8ff0
 	.word ov04_func_020e5644, 0x00000000, 0x00000000
 ov04_data_020e8ffc: @ 0x020e8ffc
-	.word ov04_func_020e5618, ov04_func_020e5624, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e5618, ov04_func_020e5624, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e55e8, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e902c: @ 0x020e902c
 	.asciz "LEVEL_TT_AMULET_PART3.lev"
@@ -4521,8 +4521,8 @@ ov04_data_020e9048: @ 0x020e9048
 ov04_data_020e905c: @ 0x020e905c
 	.word ov04_func_020e56f8, 0x00000000, 0x00000000
 ov04_data_020e9068: @ 0x020e9068
-	.word ov04_func_020e56cc, ov04_func_020e56d8, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e56cc, ov04_func_020e56d8, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e569c, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9098: @ 0x020e9098
 	.asciz "LEVEL_TT_AMULET_PART4.lev"
@@ -4533,8 +4533,8 @@ ov04_data_020e90b4: @ 0x020e90b4
 ov04_data_020e90c8: @ 0x020e90c8
 	.word ov04_func_020e57ac, 0x00000000, 0x00000000
 ov04_data_020e90d4: @ 0x020e90d4
-	.word ov04_func_020e5780, ov04_func_020e578c, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e5780, ov04_func_020e578c, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5750, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9104: @ 0x020e9104
 	.asciz "LEVEL_WIZPIG_AMULET_PART1.lev"
@@ -4545,8 +4545,8 @@ ov04_data_020e9124: @ 0x020e9124
 ov04_data_020e9138: @ 0x020e9138
 	.word ov04_func_020e5860, 0x00000000, 0x00000000
 ov04_data_020e9144: @ 0x020e9144
-	.word ov04_func_020e5834, ov04_func_020e5840, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e5834, ov04_func_020e5840, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5804, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9174: @ 0x020e9174
 	.asciz "LEVEL_WIZPIG_AMULET_PART2.lev"
@@ -4557,8 +4557,8 @@ ov04_data_020e9194: @ 0x020e9194
 ov04_data_020e91a8: @ 0x020e91a8
 	.word ov04_func_020e5914, 0x00000000, 0x00000000
 ov04_data_020e91b4: @ 0x020e91b4
-	.word ov04_func_020e58e8, ov04_func_020e58f4, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e58e8, ov04_func_020e58f4, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e58b8, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e91e4: @ 0x020e91e4
 	.asciz "LEVEL_WIZPIG_AMULET_PART3.lev"
@@ -4569,8 +4569,8 @@ ov04_data_020e9204: @ 0x020e9204
 ov04_data_020e9218: @ 0x020e9218
 	.word ov04_func_020e59c8, 0x00000000, 0x00000000
 ov04_data_020e9224: @ 0x020e9224
-	.word ov04_func_020e599c, ov04_func_020e59a8, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e599c, ov04_func_020e59a8, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e596c, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9254: @ 0x020e9254
 	.asciz "LEVEL_WIZPIG_AMULET_PART4.lev"
@@ -4581,8 +4581,8 @@ ov04_data_020e9274: @ 0x020e9274
 ov04_data_020e9288: @ 0x020e9288
 	.word ov04_func_020e5a94, 0x00000000, 0x00000000
 ov04_data_020e9294: @ 0x020e9294
-	.word ov04_func_020e5a68, ov04_func_020e5a74, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e5a68, ov04_func_020e5a74, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5a20, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e92c4: @ 0x020e92c4
 	.asciz "LEVEL_WIZPIG_PRERACE.lev"
@@ -4593,8 +4593,8 @@ ov04_data_020e92e0: @ 0x020e92e0
 ov04_data_020e92f4: @ 0x020e92f4
 	.word ov04_func_020e5cc8, 0x00000000, 0x00000000
 ov04_data_020e9300: @ 0x020e9300
-	.word ov04_func_020e5c9c, ov04_func_020e5ca8, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e5c9c, ov04_func_020e5ca8, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5c3c, ov04_func_020e5b84, ov04_func_020e5b18, ov04_func_020e2dec
 ov04_data_020e9330: @ 0x020e9330
 	.asciz "LEVEL_STORY.lev"
@@ -4604,8 +4604,8 @@ ov04_data_020e9340: @ 0x020e9340
 ov04_data_020e9354: @ 0x020e9354
 	.word ov04_func_020e5d98, 0x00000000, 0x00000000
 ov04_data_020e9360: @ 0x020e9360
-	.word ov04_func_020e5d6c, ov04_func_020e5d78, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e5d6c, ov04_func_020e5d78, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5d24, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9390: @ 0x020e9390
 	.asciz "LEVEL_WIZPIG2_PRERACE.lev"
@@ -4616,8 +4616,8 @@ ov04_data_020e93ac: @ 0x020e93ac
 ov04_data_020e93c0: @ 0x020e93c0
 	.word ov04_func_020e5e64, 0x00000000, 0x00000000
 ov04_data_020e93cc: @ 0x020e93cc
-	.word ov04_func_020e5e38, ov04_func_020e5e44, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e5e38, ov04_func_020e5e44, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5e18, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e93fc: @ 0x020e93fc
 	.asciz "LEVEL_WIZPIG2_WIN.lev"
@@ -4628,8 +4628,8 @@ ov04_data_020e9414: @ 0x020e9414
 ov04_data_020e9428: @ 0x020e9428
 	.word ov04_func_020e5f2c, 0x00000000, 0x00000000
 ov04_data_020e9434: @ 0x020e9434
-	.word ov04_func_020e5f00, ov04_func_020e5f0c, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e5f00, ov04_func_020e5f0c, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5ee0, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9464: @ 0x020e9464
 	.asciz "LEVEL_WIZPIG2_LOSE.lev"
@@ -4640,8 +4640,8 @@ ov04_data_020e947c: @ 0x020e947c
 ov04_data_020e9490: @ 0x020e9490
 	.word ov04_func_020e6018, 0x00000000, 0x00000000
 ov04_data_020e949c: @ 0x020e949c
-	.word ov04_func_020e5fec, ov04_func_020e5ff8, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e5fec, ov04_func_020e5ff8, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5fb4, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e94cc: @ 0x020e94cc
 	.asciz "LEVEL_WIZPIGHEADOPEN.lev"
@@ -4653,8 +4653,8 @@ ov04_data_020e94f4: @ 0x020e94f4
 	.word 0x000000b6, ov04_data_020e9538, 0x0000005d, 0x00000000
 	.word 0x00000000
 ov04_data_020e9508: @ 0x020e9508
-	.word ov04_func_020e60e0, ov04_func_020e6068, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e60e0, ov04_func_020e6068, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e60a0, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9538: @ 0x020e9538
 	.asciz "LEVEL_PLAYERLOSE.lev"
@@ -4666,8 +4666,8 @@ ov04_data_020e955c: @ 0x020e955c
 	.word 0x000000b7, ov04_data_020e95a0, 0x0000000a, 0x00000000
 	.word 0x00000000
 ov04_data_020e9570: @ 0x020e9570
-	.word ov04_func_020e6a50, ov04_func_020e61e4, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e6a50, ov04_func_020e61e4, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e6248, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e69f4
 ov04_data_020e95a0: @ 0x020e95a0
 	.asciz "LEVEL_credits.lev"
@@ -4678,8 +4678,8 @@ ov04_data_020e95b4: @ 0x020e95b4
 ov04_data_020e95c8: @ 0x020e95c8
 	.word ov04_func_020e6bb8, 0x00000000, 0x00000000
 ov04_data_020e95d4: @ 0x020e95d4
-	.word ov04_func_020e6b8c, ov04_func_020e6b98, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e6b8c, ov04_func_020e6b98, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e6b60, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9604: @ 0x020e9604
 	.asciz "LEVEL_WIZPIG2DEFEATED.lev"
@@ -4690,8 +4690,8 @@ ov04_data_020e9620: @ 0x020e9620
 ov04_data_020e9634: @ 0x020e9634
 	.word ov04_func_020e6c7c, 0x00000000, 0x00000000
 ov04_data_020e9640: @ 0x020e9640
-	.word ov04_func_020e6c50, ov04_func_020e6c5c, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e6c50, ov04_func_020e6c5c, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e6c24, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9670: @ 0x020e9670
 	.asciz "LEVEL_WIZPIG2DEFEATEDPART2.lev"
@@ -4702,8 +4702,8 @@ ov04_data_020e9690: @ 0x020e9690
 ov04_data_020e96a4: @ 0x020e96a4
 	.word ov04_func_020e6d24, 0x00000000, 0x00000000
 ov04_data_020e96b0: @ 0x020e96b0
-	.word ov04_func_020e6cf8, ov04_func_020e6d04, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e6cf8, ov04_func_020e6d04, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e6ccc, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e96e0: @ 0x020e96e0
 	.asciz "LEVEL_WIZPIG2DEFEATEDPART3.lev"
@@ -4714,8 +4714,8 @@ ov04_data_020e9700: @ 0x020e9700
 ov04_data_020e9714: @ 0x020e9714
 	.word ov04_func_020e6de8, 0x00000000, 0x00000000
 ov04_data_020e9720: @ 0x020e9720
-	.word ov04_func_020e6dbc, ov04_func_020e6dc8, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e6dbc, ov04_func_020e6dc8, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e6d90, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9750: @ 0x020e9750
 	.asciz "LEVEL_WIZPIGBOSS_LOSE.lev"
@@ -4726,8 +4726,8 @@ ov04_data_020e976c: @ 0x020e976c
 ov04_data_020e9780: @ 0x020e9780
 	.word ov04_func_020e6eb4, 0x00000000, 0x00000000
 ov04_data_020e978c: @ 0x020e978c
-	.word ov04_func_020e6e88, ov04_func_020e6e94, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e6e88, ov04_func_020e6e94, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e6e60, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e97bc: @ 0x020e97bc
 	.asciz "LEVEL_TROPHYSIGN1.lev"
@@ -4738,8 +4738,8 @@ ov04_data_020e97d4: @ 0x020e97d4
 ov04_data_020e97e8: @ 0x020e97e8
 	.word ov04_func_020e6f58, 0x00000000, 0x00000000
 ov04_data_020e97f4: @ 0x020e97f4
-	.word ov04_func_020e6f2c, ov04_func_020e6f38, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e6f2c, ov04_func_020e6f38, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e6f04, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9824: @ 0x020e9824
 	.asciz "LEVEL_TROPHYSIGN2.lev"
@@ -4750,8 +4750,8 @@ ov04_data_020e983c: @ 0x020e983c
 ov04_data_020e9850: @ 0x020e9850
 	.word ov04_func_020e6ffc, 0x00000000, 0x00000000
 ov04_data_020e985c: @ 0x020e985c
-	.word ov04_func_020e6fd0, ov04_func_020e6fdc, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e6fd0, ov04_func_020e6fdc, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e6fa8, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e988c: @ 0x020e988c
 	.asciz "LEVEL_TROPHYSIGN3.lev"
@@ -4762,8 +4762,8 @@ ov04_data_020e98a4: @ 0x020e98a4
 ov04_data_020e98b8: @ 0x020e98b8
 	.word ov04_func_020e70a0, 0x00000000, 0x00000000
 ov04_data_020e98c4: @ 0x020e98c4
-	.word ov04_func_020e7074, ov04_func_020e7080, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e7074, ov04_func_020e7080, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e704c, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e98f4: @ 0x020e98f4
 	.asciz "LEVEL_TROPHYSIGN4.lev"
@@ -4774,8 +4774,8 @@ ov04_data_020e990c: @ 0x020e990c
 ov04_data_020e9920: @ 0x020e9920
 	.word ov04_func_020e715c, 0x00000000, 0x00000000
 ov04_data_020e992c: @ 0x020e992c
-	.word ov04_func_020e7130, ov04_func_020e713c, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e7130, ov04_func_020e713c, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e70f0, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e995c: @ 0x020e995c
 	.asciz "LEVEL_TT_UNLOCKED.lev"
@@ -4786,8 +4786,8 @@ ov04_data_020e9974: @ 0x020e9974
 ov04_data_020e9988: @ 0x020e9988
 	.word ov04_func_020e71fc, 0x00000000, 0x00000000
 ov04_data_020e9994: @ 0x020e9994
-	.word ov04_func_020e71d0, ov04_func_020e71dc, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e71d0, ov04_func_020e71dc, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e71b0, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e99c4: @ 0x020e99c4
 	.asciz "LEVEL_TAJ_UNLOCKED.lev"
@@ -4798,8 +4798,8 @@ ov04_data_020e99dc: @ 0x020e99dc
 ov04_data_020e99f0: @ 0x020e99f0
 	.word ov04_func_020e729c, 0x00000000, 0x00000000
 ov04_data_020e99fc: @ 0x020e99fc
-	.word ov04_func_020e7270, ov04_func_020e727c, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e7270, ov04_func_020e727c, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e7250, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9a2c: @ 0x020e9a2c
 	.asciz "LEVEL_WIZPIG_UNLOCKED.lev"
@@ -4819,8 +4819,8 @@ ov04_data_020e9a84: @ 0x020e9a84
 ov04_data_020e9a98: @ 0x020e9a98
 	.word ov04_func_020e741c, 0x00000000, 0x00000000
 ov04_data_020e9aa4: @ 0x020e9aa4
-	.word ov04_func_020e73f0, ov04_func_020e73fc, func_02041318, ov04_func_020e291c
-	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
+	.word ov04_func_020e73f0, ov04_func_020e73fc, SceneBase_Start, CutsceneScene_Update
+	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e73c0, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9ad4: @ 0x020e9ad4
 	.asciz "LEVEL_SILVERCOIN_UNLOCKED.lev"

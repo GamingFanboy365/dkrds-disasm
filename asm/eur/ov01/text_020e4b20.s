@@ -1305,7 +1305,7 @@ ov01_func_020e55d8: @ 0x020e55d8
 	adds3 r0, r0, 1
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
-	blx func_01fff718
+	blx SceneBase_OnVBlank
 	pop {r4, pc}
 
 	thumb_func_start ov01_func_020e55f8

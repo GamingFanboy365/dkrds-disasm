@@ -4,3 +4,6 @@
 0x020e5144 CutsceneScene_BaseDtor
 0x020e5324 CutsceneScene_UpdateInput
 0x020e5870 CutsceneScene_SetupSubScreen
+# propagated from usa ov04 by fingerprint
+0x020e524c CutsceneScene_Update
+0x020e5a00 CutsceneScene_OnVBlank

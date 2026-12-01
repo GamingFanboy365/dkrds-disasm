@@ -1408,8 +1408,8 @@ data_02044f7c: @ 0x02044f7c
 data_02044f80: @ 0x02044f80
 	.word 0x04001000
 
-	thumb_func_start func_02044f84
-func_02044f84: @ 0x02044f84
+	thumb_func_start MenuScene_OnVBlank
+MenuScene_OnVBlank: @ 0x02044f84
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x29
@@ -1450,7 +1450,7 @@ func_02044f84: @ 0x02044f84
 	adds3 r0, r0, 1
 	str r0, [r5, #0x10]
 	adds r0, r5, #0
-	blx func_01fff718
+	blx SceneBase_OnVBlank
 	pop {r3, r4, r5, pc}
 data_02044fdc: @ 0x02044fdc
 	.word 0x027e0bec
@@ -5123,8 +5123,8 @@ func_02046c28: @ 0x02046c28
 	movs r0, #0xf
 	bx lr
 
-	thumb_func_start func_02046c60
-func_02046c60: @ 0x02046c60
+	thumb_func_start GameScene_DeletingDtor
+GameScene_DeletingDtor: @ 0x02046c60
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, data_02046cf8 @ =0x020999ac
@@ -5195,11 +5195,11 @@ data_02046cfc: @ 0x02046cfc
 data_02046d00: @ 0x02046d00
 	.word 0x027e0b98
 
-	thumb_func_start func_02046d04
-func_02046d04: @ 0x02046d04
+	thumb_func_start GameScene_OnVBlank
+GameScene_OnVBlank: @ 0x02046d04
 	push {r4, lr}
 	adds r4, r0, #0
-	blx func_01fff718
+	blx SceneBase_OnVBlank
 	ldr r0, data_02046d1c @ =0x020d8608
 	adds r4, #0xbc
 	ldr r0, [r0, #4]
@@ -5211,8 +5211,8 @@ func_02046d04: @ 0x02046d04
 data_02046d1c: @ 0x02046d1c
 	.word 0x020d8608
 
-	thumb_func_start func_02046d20
-func_02046d20: @ 0x02046d20
+	thumb_func_start GameScene_Update
+GameScene_Update: @ 0x02046d20
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x2c
 	adds r4, r0, #0
@@ -7294,8 +7294,8 @@ func_02047d7c: @ 0x02047d7c
 data_02047d80: @ 0x02047d80
 	.word func_0200dffc
 
-	thumb_func_start func_02047d84
-func_02047d84: @ 0x02047d84
+	thumb_func_start GameScene_Dtor
+GameScene_Dtor: @ 0x02047d84
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, data_02047e18 @ =0x020999ac

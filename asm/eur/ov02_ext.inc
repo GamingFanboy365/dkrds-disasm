@@ -43,8 +43,8 @@
 	.thumb_set func_01ffc8fc, 0x01ffc8fd
 	.set func_01ffce70, 0x01ffce70
 	.type func_01ffce70, %function
-	.set func_01fff76c, 0x01fff76c
-	.type func_01fff76c, %function
+	.set SceneBase_OnHBlank, 0x01fff76c
+	.type SceneBase_OnHBlank, %function
 	.set OS_EnableInterrupts, 0x01fffa54
 	.type OS_EnableInterrupts, %function
 	.thumb_set func_0200100c, 0x0200100d
@@ -404,8 +404,8 @@
 	.thumb_set func_020416f8, 0x020416f9
 	.thumb_set func_02041704, 0x02041705
 	.thumb_set func_0204173c, 0x0204173d
-	.set func_020417d8, 0x020417d8
-	.type func_020417d8, %function
+	.set SceneBase_OnVCount, 0x020417d8
+	.type SceneBase_OnVCount, %function
 	.set func_020417dc, 0x020417dc
 	.type func_020417dc, %function
 	.set func_02041848, 0x02041848
@@ -462,7 +462,7 @@
 	.thumb_set MenuScene_Shutdown, 0x02045539
 	.thumb_set MenuScene_BaseDtor, 0x0204562d
 	.thumb_set func_02045698, 0x02045699
-	.thumb_set func_0204579c, 0x0204579d
+	.thumb_set MenuScene_OnVBlank, 0x0204579d
 	.thumb_set func_020457fc, 0x020457fd
 	.thumb_set func_0204581c, 0x0204581d
 	.thumb_set func_02045988, 0x02045989

@@ -6657,7 +6657,7 @@ ov07_data_02108d44: @ 0x02108d44
 	.word 0x00000000
 ov07_data_02108d58: @ 0x02108d58
 	.word ov07_func_0210139c, ov07_func_021013e0, MenuScene_Start, MenuScene_Update
-	.word MenuScene_Shutdown, func_02044f84, func_02041320, func_01fff76c
+	.word MenuScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov07_func_02101898, ov07_func_0210143c, ov07_func_02104c18, ov07_func_02104c90
 	.word ov07_func_02104cf0, ov07_func_0210142c, ov07_func_02104ca8, ov07_func_02104b94
 	.word ov07_func_02101a3c, ov07_func_02104cc0, ov07_func_02104cd8
@@ -6690,7 +6690,7 @@ ov07_data_02108e18: @ 0x02108e18
 	.word ov07_func_02106d7c, 0x00000000, 0x00000000
 ov07_data_02108e24: @ 0x02108e24
 	.word ov07_func_02106460, ov07_func_021064f8, MenuScene_Start, ov07_func_02106834
-	.word MenuScene_Shutdown, func_02044f84, func_02041320, func_01fff76c
+	.word MenuScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov07_func_021066d8, ov07_func_02106594, func_020453d8, func_02045468
 	.word func_020454a4, ov07_func_02106810, func_020454ac, func_020454f4
 ov07_data_02108e64: @ 0x02108e64

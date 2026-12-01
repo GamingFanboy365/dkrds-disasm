@@ -7959,7 +7959,7 @@ ov00_func_020ee068: @ 0x020ee068
 	adds3 r0, r0, 1
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
-	blx func_01fff718
+	blx SceneBase_OnVBlank
 	pop {r4, pc}
 ov00_data_020ee090: @ 0x020ee090
 	.word 0x00000528

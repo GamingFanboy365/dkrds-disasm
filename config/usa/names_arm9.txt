@@ -531,3 +531,16 @@
 0x02044e14 MenuScene_BaseDtor     # called by derived menu scenes' destructors
 0x02044d14 MenuScene_Start        # vfunc 2 -> vfunc 9
 0x02044d20 MenuScene_Shutdown     # vfunc 4: deletes objects and sprites
+# running-scene vtables (slots: dtor, deleting dtor, start, update, shutdown, VBlank, VCount, HBlank)
+0x020412d4 SceneBase_Dtor
+0x020412e8 SceneBase_DeletingDtor
+0x02041318 SceneBase_Start        # empty
+0x0204131c SceneBase_Shutdown     # empty
+0x01fff718 SceneBase_OnVBlank     # HBlank IRQ enable, scanline effect when active
+0x02041320 SceneBase_OnVCount     # empty
+0x01fff76c SceneBase_OnHBlank     # per-scanline effect (VCOUNT) when active
+0x02044f84 MenuScene_OnVBlank
+0x02047d84 GameScene_Dtor         # 3D gameplay scene (ARM9), vtable 0x020999AC
+0x02046c60 GameScene_DeletingDtor
+0x02046d20 GameScene_Update
+0x02046d04 GameScene_OnVBlank

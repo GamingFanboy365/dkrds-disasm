@@ -7591,7 +7591,7 @@ ov01_data_020f5f88: @ 0x020f5f88
 	lsls r6, r1, #8
 	asrs r0, r4, #0xc
 	lsls r4, r0, #8
-	.word func_01fff76c, 0x00000000, 0x00000000
+	.word SceneBase_OnHBlank, 0x00000000, 0x00000000
 ov01_data_020f5fbc: @ 0x020f5fbc
 	.word ov01_func_020e34dc, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000

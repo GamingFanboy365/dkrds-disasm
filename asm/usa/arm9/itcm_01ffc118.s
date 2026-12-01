@@ -4151,8 +4151,8 @@ data_01fff710: @ 0x01fff710
 data_01fff714: @ 0x01fff714
 	.word data_027e0000
 
-	arm_func_start func_01fff718
-func_01fff718: @ 0x01fff718
+	arm_func_start SceneBase_OnVBlank
+SceneBase_OnVBlank: @ 0x01fff718
 	push {r3, lr}
 	mov r1, r0
 	ldrsh r0, [r1, #8]
@@ -4177,8 +4177,8 @@ func_01fff718: @ 0x01fff718
 	blx func_0206fb44
 	pop {r3, pc}
 
-	arm_func_start func_01fff76c
-func_01fff76c: @ 0x01fff76c
+	arm_func_start SceneBase_OnHBlank
+SceneBase_OnHBlank: @ 0x01fff76c
 	push {r3, lr}
 	ldr r0, [r0, #4]
 	cmp r0, #1

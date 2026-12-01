@@ -8,10 +8,10 @@
 	.set func_01ffce08, 0x01ffce08
 	.type func_01ffce08, %function
 	.thumb_set func_01fff5fc, 0x01fff5fd
-	.set func_01fff718, 0x01fff718
-	.type func_01fff718, %function
-	.set func_01fff76c, 0x01fff76c
-	.type func_01fff76c, %function
+	.set SceneBase_OnVBlank, 0x01fff718
+	.type SceneBase_OnVBlank, %function
+	.set SceneBase_OnHBlank, 0x01fff76c
+	.type SceneBase_OnHBlank, %function
 	.set func_02003ed8, 0x02003ed8
 	.type func_02003ed8, %function
 	.set AnimTimer_Update, 0x02003ef0
@@ -138,10 +138,10 @@
 	.thumb_set func_02040ec8, 0x02040ec9
 	.thumb_set SceneBase_Ctor, 0x020412a5
 	.thumb_set func_02041304, 0x02041305
-	.thumb_set func_02041318, 0x02041319
-	.thumb_set func_0204131c, 0x0204131d
-	.set func_02041320, 0x02041320
-	.type func_02041320, %function
+	.thumb_set SceneBase_Start, 0x02041319
+	.thumb_set SceneBase_Shutdown, 0x0204131d
+	.set SceneBase_OnVCount, 0x02041320
+	.type SceneBase_OnVCount, %function
 	.set func_02041494, 0x02041494
 	.type func_02041494, %function
 	.set func_020414b8, 0x020414b8

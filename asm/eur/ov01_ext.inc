@@ -76,10 +76,10 @@
 	.type func_01ffdc68, %function
 	.thumb_set func_01fff5fc, 0x01fff5fd
 	.thumb_set func_01fff648, 0x01fff649
-	.set func_01fff718, 0x01fff718
-	.type func_01fff718, %function
-	.set func_01fff76c, 0x01fff76c
-	.type func_01fff76c, %function
+	.set SceneBase_OnVBlank, 0x01fff718
+	.type SceneBase_OnVBlank, %function
+	.set SceneBase_OnHBlank, 0x01fff76c
+	.type SceneBase_OnHBlank, %function
 	.set func_01fff7b4, 0x01fff7b4
 	.type func_01fff7b4, %function
 	.set func_02003ed0, 0x02003ed0
@@ -457,10 +457,10 @@
 	.thumb_set func_020416f8, 0x020416f9
 	.thumb_set SceneBase_Ctor, 0x0204175d
 	.thumb_set func_020417bc, 0x020417bd
-	.thumb_set func_020417d0, 0x020417d1
-	.thumb_set func_020417d4, 0x020417d5
-	.set func_020417d8, 0x020417d8
-	.type func_020417d8, %function
+	.thumb_set SceneBase_Start, 0x020417d1
+	.thumb_set SceneBase_Shutdown, 0x020417d5
+	.set SceneBase_OnVCount, 0x020417d8
+	.type SceneBase_OnVCount, %function
 	.set func_020417dc, 0x020417dc
 	.type func_020417dc, %function
 	.set func_02041848, 0x02041848

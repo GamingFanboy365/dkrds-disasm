@@ -2235,8 +2235,8 @@ ov00_data_020fa9d0: @ 0x020fa9d0
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 ov00_data_020faa00: @ 0x020faa00
-	.word ov00_func_020e6264, ov00_func_020e646c, func_020417d0, ov00_func_020e5448
-	.word func_020417d4, ov00_func_020e623c, func_020417d8, func_01fff76c
+	.word ov00_func_020e6264, ov00_func_020e646c, SceneBase_Start, ov00_func_020e5448
+	.word SceneBase_Shutdown, ov00_func_020e623c, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov00_func_020e93f4, ov00_func_020e5c10, ov00_func_020e5c80, ov00_func_020e61a8
 ov00_data_020faa30: @ 0x020faa30
 	.word 0x00000000
@@ -2519,8 +2519,8 @@ ov00_data_020fb1f8: @ 0x020fb1f8
 	.word ov00_func_020edba0, 0x00000000, 0x00000000, 0x00000000
 	.word ov00_func_020e98c4, 0x00000000, 0x00000000
 ov00_data_020fb214: @ 0x020fb214
-	.word ov00_func_020f18b4, ov00_func_020f1a68, func_020417d0, ov00_func_020efc88
-	.word func_020417d4, ov00_func_020f0cd4, func_020417d8, func_01fff76c
+	.word ov00_func_020f18b4, ov00_func_020f1a68, SceneBase_Start, ov00_func_020efc88
+	.word SceneBase_Shutdown, ov00_func_020f0cd4, SceneBase_OnVCount, SceneBase_OnHBlank
 ov00_data_020fb234: @ 0x020fb234
 	.word 0x00000000
 ov00_data_020fb238: @ 0x020fb238
@@ -2624,8 +2624,8 @@ ov00_data_020fb5a4: @ 0x020fb5a4
 	.word ov00_func_020f3c48, 0x00000000, 0x00000000, 0x00000000
 	.word ov00_func_020e98c4, 0x00000000, 0x00000000
 ov00_data_020fb5c0: @ 0x020fb5c0
-	.word ov00_func_020f3f84, ov00_func_020f4118, func_020417d0, ov00_func_020f345c
-	.word func_020417d4, ov00_func_020f3f60, func_020417d8, func_01fff76c
+	.word ov00_func_020f3f84, ov00_func_020f4118, SceneBase_Start, ov00_func_020f345c
+	.word SceneBase_Shutdown, ov00_func_020f3f60, SceneBase_OnVCount, SceneBase_OnHBlank
 ov00_data_020fb5e0: @ 0x020fb5e0
 	.asciz "%d/50"
 	.byte 0, 0

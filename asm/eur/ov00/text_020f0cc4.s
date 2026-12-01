@@ -32,7 +32,7 @@ ov00_func_020f0cd4: @ 0x020f0cd4
 	adds3 r0, r0, 1
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
-	blx func_01fff718
+	blx SceneBase_OnVBlank
 	pop {r4, pc}
 ov00_data_020f0cfc: @ 0x020f0cfc
 	.word 0x00000528
@@ -6458,7 +6458,7 @@ ov00_func_020f3f60: @ 0x020f3f60
 	ldr r2, [r2, #0x10]
 	blx r2
 	adds r0, r4, #0
-	blx func_01fff718
+	blx SceneBase_OnVBlank
 	ldr r0, [r4, #0x10]
 	adds3 r0, r0, 1
 	str r0, [r4, #0x10]

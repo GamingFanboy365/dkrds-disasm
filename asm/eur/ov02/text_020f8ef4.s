@@ -1015,7 +1015,7 @@ ov02_func_020f96a0: @ 0x020f96a0
 	ldr r3, ov02_data_020f96a4 @ =0x0204579d
 	bx r3
 ov02_data_020f96a4: @ 0x020f96a4
-	.word func_0204579c
+	.word MenuScene_OnVBlank
 
 	thumb_func_start ov02_func_020f96a8
 ov02_func_020f96a8: @ 0x020f96a8

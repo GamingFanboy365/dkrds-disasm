@@ -527,3 +527,16 @@
 0x02045550 MenuScene_Dtor
 0x020455bc MenuScene_DeletingDtor
 0x0204562c MenuScene_BaseDtor
+# propagated from usa arm9 by fingerprint
+0x01fff718 SceneBase_OnVBlank
+0x01fff76c SceneBase_OnHBlank
+0x0204178c SceneBase_Dtor
+0x020417a0 SceneBase_DeletingDtor
+0x020417d0 SceneBase_Start
+0x020417d4 SceneBase_Shutdown
+0x020417d8 SceneBase_OnVCount
+0x0204579c MenuScene_OnVBlank
+0x020474bc GameScene_DeletingDtor
+0x02047560 GameScene_OnVBlank
+0x0204757c GameScene_Update
+0x02048670 GameScene_Dtor

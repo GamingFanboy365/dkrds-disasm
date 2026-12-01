@@ -10316,8 +10316,8 @@ data_0209a6d4: @ 0x0209a6d4
 	.word 0x00000004, 0x00000005, 0x00000006, 0x00000001
 	.word 0x00000002, 0x00000003, 0x00000000, 0x00000000
 data_0209a714: @ 0x0209a714
-	.word func_0204178c, func_020417a0, func_020417d0, 0x00000000
-	.word func_020417d4, func_01fff718, func_020417d8, func_01fff76c
+	.word SceneBase_Dtor, SceneBase_DeletingDtor, SceneBase_Start, 0x00000000
+	.word SceneBase_Shutdown, SceneBase_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word 0x00000000, 0x00000000
 data_0209a73c: @ 0x0209a73c
 	.word 0x00000000, 0x00000000, 0x00000000
@@ -10439,13 +10439,13 @@ data_0209ac30: @ 0x0209ac30
 	.word func_02044ab4, func_02044d28, 0x00000000, 0x00000000
 data_0209ac60: @ 0x0209ac60
 	.word MenuScene_Dtor, MenuScene_DeletingDtor, MenuScene_Start, MenuScene_Update
-	.word MenuScene_Shutdown, func_0204579c, func_020417d8, func_01fff76c
+	.word MenuScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word func_02045698, func_02045c08, func_02045c34, func_02045cc4
 	.word func_02045d00, func_02045d04, func_02045d08, func_02045d50
 	.word 0x00000000, 0x00000000
 data_0209aca8: @ 0x0209aca8
 	.word func_0204625c, func_02046268, MenuScene_Start, MenuScene_Update
-	.word MenuScene_Shutdown, func_0204579c, func_020417d8, func_01fff76c
+	.word MenuScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word func_02045698, func_02045f10, func_02045c34, func_02045cc4
 	.word func_02045f70, func_02045d04, func_02045fb0, func_02045d50
 	.word func_02045f0c, func_02045f34, func_02045fe8, 0x00000000
@@ -10668,8 +10668,8 @@ data_0209b524: @ 0x0209b524
 	.word 0x00440020, 0x00540041, 0x0053004f, 0x00000000
 	.word 0x00000000, 0x00000000
 data_0209b54c: @ 0x0209b54c
-	.word func_02048670, func_020474bc, func_020417d0, func_0204757c
-	.word func_020417d4, func_02047560, func_020417d8, func_01fff76c
+	.word GameScene_Dtor, GameScene_DeletingDtor, SceneBase_Start, GameScene_Update
+	.word SceneBase_Shutdown, GameScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 data_0209b56c: @ 0x0209b56c
 	.asciz "/game"
 	.byte 0, 0

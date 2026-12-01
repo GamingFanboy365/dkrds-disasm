@@ -76,10 +76,10 @@
 	.type func_01ffdc68, %function
 	.thumb_set func_01fff5fc, 0x01fff5fd
 	.thumb_set func_01fff648, 0x01fff649
-	.set func_01fff718, 0x01fff718
-	.type func_01fff718, %function
-	.set func_01fff76c, 0x01fff76c
-	.type func_01fff76c, %function
+	.set SceneBase_OnVBlank, 0x01fff718
+	.type SceneBase_OnVBlank, %function
+	.set SceneBase_OnHBlank, 0x01fff76c
+	.type SceneBase_OnHBlank, %function
 	.set func_01fff7b4, 0x01fff7b4
 	.type func_01fff7b4, %function
 	.set func_02003ee0, 0x02003ee0

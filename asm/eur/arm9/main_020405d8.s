@@ -2557,8 +2557,8 @@ data_02041784: @ 0x02041784
 data_02041788: @ 0x02041788
 	.word 0x00000333
 
-	thumb_func_start func_0204178c
-func_0204178c: @ 0x0204178c
+	thumb_func_start SceneBase_Dtor
+SceneBase_Dtor: @ 0x0204178c
 	push {r4, lr}
 	ldr r1, data_0204179c @ =0x0209a714
 	adds r4, r0, #0
@@ -2569,8 +2569,8 @@ func_0204178c: @ 0x0204178c
 data_0204179c: @ 0x0204179c
 	.word data_0209a714
 
-	thumb_func_start func_020417a0
-func_020417a0: @ 0x020417a0
+	thumb_func_start SceneBase_DeletingDtor
+SceneBase_DeletingDtor: @ 0x020417a0
 	push {r4, lr}
 	ldr r1, data_020417b8 @ =0x0209a714
 	adds r4, r0, #0
@@ -2596,18 +2596,18 @@ func_020417bc: @ 0x020417bc
 data_020417cc: @ 0x020417cc
 	.word data_0209a714
 
-	thumb_func_start func_020417d0
-func_020417d0: @ 0x020417d0
+	thumb_func_start SceneBase_Start
+SceneBase_Start: @ 0x020417d0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020417d4
-func_020417d4: @ 0x020417d4
+	thumb_func_start SceneBase_Shutdown
+SceneBase_Shutdown: @ 0x020417d4
 	bx lr
 	.byte 0x00, 0x00
 
-	arm_func_start func_020417d8
-func_020417d8: @ 0x020417d8
+	arm_func_start SceneBase_OnVCount
+SceneBase_OnVCount: @ 0x020417d8
 	bx lr
 
 	arm_func_start func_020417dc

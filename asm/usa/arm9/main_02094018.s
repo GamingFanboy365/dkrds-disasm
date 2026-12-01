@@ -2836,8 +2836,8 @@ data_02098b80: @ 0x02098b80
 	.word 0x00000004, 0x00000005, 0x00000006, 0x00000001
 	.word 0x00000002, 0x00000003, 0x00000000, 0x00000000
 data_02098bc0: @ 0x02098bc0
-	.word func_020412d4, func_020412e8, func_02041318, 0x00000000
-	.word func_0204131c, func_01fff718, func_02041320, func_01fff76c
+	.word SceneBase_Dtor, SceneBase_DeletingDtor, SceneBase_Start, 0x00000000
+	.word SceneBase_Shutdown, SceneBase_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word 0x00000000, 0x00000000
 data_02098be8: @ 0x02098be8
 	.word 0x00000000, 0x00000000, 0x00000000
@@ -2959,13 +2959,13 @@ data_020990dc: @ 0x020990dc
 	.word func_0204429c, func_02044510, 0x00000000, 0x00000000
 data_0209910c: @ 0x0209910c
 	.word MenuScene_Dtor, MenuScene_DeletingDtor, MenuScene_Start, MenuScene_Update
-	.word MenuScene_Shutdown, func_02044f84, func_02041320, func_01fff76c
+	.word MenuScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word func_02044e80, func_020453ac, func_020453d8, func_02045468
 	.word func_020454a4, func_020454a8, func_020454ac, func_020454f4
 	.word 0x00000000, 0x00000000
 data_02099154: @ 0x02099154
 	.word func_02045a00, func_02045a0c, MenuScene_Start, MenuScene_Update
-	.word MenuScene_Shutdown, func_02044f84, func_02041320, func_01fff76c
+	.word MenuScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word func_02044e80, func_020456b4, func_020453d8, func_02045468
 	.word func_02045714, func_020454a8, func_02045754, func_020454f4
 	.word func_020456b0, func_020456d8, func_0204578c, 0x00000000
@@ -3165,8 +3165,8 @@ data_0209998c: @ 0x0209998c
 	.word 0x006f004c, 0x00640061, 0x006e0069, 0x002e0067
 	.word 0x002e002e, 0x00000000, 0x00000000, 0x00000000
 data_020999ac: @ 0x020999ac
-	.word func_02047d84, func_02046c60, func_02041318, func_02046d20
-	.word func_0204131c, func_02046d04, func_02041320, func_01fff76c
+	.word GameScene_Dtor, GameScene_DeletingDtor, SceneBase_Start, GameScene_Update
+	.word SceneBase_Shutdown, GameScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 data_020999cc: @ 0x020999cc
 	.asciz "/game"
 	.byte 0, 0

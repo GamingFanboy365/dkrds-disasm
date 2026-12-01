@@ -844,8 +844,8 @@ ov04_data_020e2914: @ 0x020e2914
 ov04_data_020e2918: @ 0x020e2918
 	.word 0x027e0c48
 
-	thumb_func_start ov04_func_020e291c
-ov04_func_020e291c: @ 0x020e291c
+	thumb_func_start CutsceneScene_Update
+CutsceneScene_Update: @ 0x020e291c
 	push {r4, r5, r6, lr}
 	sub sp, #0x40
 	adds r5, r0, #0
@@ -1819,8 +1819,8 @@ ov04_func_020e309c: @ 0x020e309c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e30bc
-ov04_func_020e30bc: @ 0x020e30bc
+	thumb_func_start CutsceneScene_OnVBlank
+CutsceneScene_OnVBlank: @ 0x020e30bc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl func_02014b88
@@ -1852,7 +1852,7 @@ ov04_func_020e30bc: @ 0x020e30bc
 	adds3 r0, r0, 1
 	str r0, [r5, #0x10]
 	adds r0, r5, #0
-	blx func_01fff718
+	blx SceneBase_OnVBlank
 	ldr r0, ov04_data_020e311c @ =0x020d8608
 	adds r5, #0x48
 	ldr r0, [r0, #4]

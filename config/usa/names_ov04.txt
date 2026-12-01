@@ -5,3 +5,5 @@
 0x020e2814 CutsceneScene_BaseDtor # called by every derived cutscene's destructor: drops the input handler, deletes its objects, kills its worker thread (+0x48)
 0x020e29f4 CutsceneScene_UpdateInput # A / START (mask 9) or a new touch
 0x020e2f40 CutsceneScene_SetupSubScreen # sub-screen graphics mode 5 and display control
+0x020e291c CutsceneScene_Update
+0x020e30bc CutsceneScene_OnVBlank

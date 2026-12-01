@@ -3,8 +3,8 @@
 	.thumb_set Object_SetRotation, 0x01ffb109
 	.set Math_StepToward, 0x01ffb23c
 	.type Math_StepToward, %function
-	.set func_01fff76c, 0x01fff76c
-	.type func_01fff76c, %function
+	.set SceneBase_OnHBlank, 0x01fff76c
+	.type SceneBase_OnHBlank, %function
 	.thumb_set func_0200326c, 0x0200326d
 	.thumb_set func_0200365c, 0x0200365d
 	.thumb_set func_02003910, 0x02003911
@@ -105,8 +105,8 @@
 	.thumb_set func_02040c9c, 0x02040c9d
 	.thumb_set func_02040ff8, 0x02040ff9
 	.thumb_set func_02041060, 0x02041061
-	.set func_02041320, 0x02041320
-	.type func_02041320, %function
+	.set SceneBase_OnVCount, 0x02041320
+	.type SceneBase_OnVCount, %function
 	.set func_02041324, 0x02041324
 	.type func_02041324, %function
 	.set func_02041390, 0x02041390
@@ -149,7 +149,7 @@
 	.thumb_set MenuScene_Start, 0x02044d15
 	.thumb_set MenuScene_Shutdown, 0x02044d21
 	.thumb_set MenuScene_BaseDtor, 0x02044e15
-	.thumb_set func_02044f84, 0x02044f85
+	.thumb_set MenuScene_OnVBlank, 0x02044f85
 	.thumb_set func_02044fe4, 0x02044fe5
 	.thumb_set func_0204501c, 0x0204501d
 	.thumb_set func_0204512c, 0x0204512d

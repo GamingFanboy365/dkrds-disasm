@@ -6076,7 +6076,7 @@ ov00_func_020f12b4: @ 0x020f12b4
 	ldr r2, [r2, #0x10]
 	blx r2
 	adds r0, r4, #0
-	blx func_01fff718
+	blx SceneBase_OnVBlank
 	ldr r0, [r4, #0x10]
 	adds3 r0, r0, 1
 	str r0, [r4, #0x10]

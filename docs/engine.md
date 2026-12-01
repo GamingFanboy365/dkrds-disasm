@@ -142,6 +142,20 @@ a base class (`CutsceneScene_*`, vtable `0x020E8468`) whose destructor
 handler, deletes the scene's objects and stops its worker thread; A,
 START or a tap advances/skips (`CutsceneScene_UpdateInput`).
 
+Running-scene classes found by their vtables (USA):
+
+| vtable | module | class |
+|---|---|---|
+| `0x02098BC0` | ARM9 | `SceneBase` |
+| `0x0209910C` | ARM9 | `MenuScene` (+ one ARM9 subclass at `0x02099154`) |
+| `0x020999AC` | ARM9 | `GameScene` -- 3D gameplay (races, hubs, bosses) |
+| `0x020F7D00`, `0x020F84FC`, `0x020F88A8` | ov00 | three gameplay scene classes (challenges/battles) |
+| `0x020F5F94` | ov01 | one scene class |
+| `0x020FF368` ... `0x02100CD0` | ov02 | six `MenuScene` subclasses (front end) |
+| `0x020EF85C` | ov03 | one scene class |
+| `0x020E8468` + 52 subclasses | ov04 | `CutsceneScene` and one class per cutscene |
+| `0x02108D58`, `0x02108E24` | ov07 | two `MenuScene` subclasses (character select, wishes) |
+
 Scene changes go through `Game_RequestScene(id)`; `Game_ChangeScene`
 applies the request (memory/asset reset, then the new scene's first
 method).

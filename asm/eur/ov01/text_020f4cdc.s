@@ -7793,8 +7793,8 @@ ov01_data_020f8a38: @ 0x020f8a38
 ov01_data_020f8a48: @ 0x020f8a48
 	.word ov01_func_020e5d5c, 0x00000000, 0x00000000
 ov01_data_020f8a54: @ 0x020f8a54
-	.word ov01_func_020e55f8, ov01_func_020e5710, func_020417d0, ov01_func_020e5164
-	.word func_020417d4, ov01_func_020e55d8, func_020417d8, func_01fff76c
+	.word ov01_func_020e55f8, ov01_func_020e5710, SceneBase_Start, ov01_func_020e5164
+	.word SceneBase_Shutdown, ov01_func_020e55d8, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word 0x00000000, 0x00000000
 ov01_data_020f8a7c: @ 0x020f8a7c
 	.word ov01_func_020e5e24, 0x00000000, 0x00000000, 0x00000000

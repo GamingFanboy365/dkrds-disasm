@@ -2195,7 +2195,7 @@ ov03_func_020e5c1c: @ 0x020e5c1c
 	ldr r2, [r2, #0x10]
 	blx r2
 	adds r0, r4, #0
-	blx func_01fff718
+	blx SceneBase_OnVBlank
 	ldr r0, [r4, #0x10]
 	adds3 r0, r0, 1
 	str r0, [r4, #0x10]
