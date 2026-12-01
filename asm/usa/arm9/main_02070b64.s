@@ -1107,11 +1107,11 @@ func_02071374: @ 0x02071374
 .L020713a2:
 	movs r0, #0
 	movs r2, #0x10
-	blx func_02074acc
+	blx MIi_CpuClear32
 	ldr r1, data_020713d0 @ =0x04000360
 	movs r0, #0
 	movs r2, #0x60
-	blx func_02074acc
+	blx MIi_CpuClear32
 .L020713b4:
 	movs r2, #0
 	ldr r0, data_020713d4 @ =0x040004d0
@@ -3355,7 +3355,7 @@ func_02072480: @ 0x02072480
 	movs r0, #0
 	adds r1, #0x10
 	movs r2, #0x28
-	blx func_02074acc
+	blx MIi_CpuClear32
 	ldr r2, data_020724fc @ =0x04000204
 	ldrh r1, [r2]
 	lsrs r0, r2, #0xf
@@ -5210,7 +5210,7 @@ func_02073154: @ 0x02073154
 	movs r0, #0
 	adds r1, r6, #4
 	subs r2, #8
-	blx func_02074acc
+	blx MIi_CpuClear32
 	adds r0, r5, #0
 	movs r1, #0
 	adds r0, #0x84
@@ -5235,7 +5235,7 @@ func_02073154: @ 0x02073154
 	str r1, [r5, #0x7c]
 	adds r1, r5, #0
 	adds r1, #0xa4
-	blx func_02074acc
+	blx MIi_CpuClear32
 	movs r0, #0
 	adds r5, #0xb0
 	str r0, [r5]
@@ -8349,8 +8349,8 @@ MIi_CpuCopy16: @ 0x02074ab0
 	blt .L02074ab4
 	bx lr
 
-	arm_func_start func_02074acc
-func_02074acc: @ 0x02074acc
+	arm_func_start MIi_CpuClear32
+MIi_CpuClear32: @ 0x02074acc
 	add ip, r1, r2
 .L02074ad0:
 	cmp r1, ip

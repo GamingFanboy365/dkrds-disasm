@@ -5779,7 +5779,7 @@ func_0207b764: @ 0x0207b764
 	movs r0, #0
 	add r1, sp, #8
 	movs r2, #0x30
-	blx func_02074acc
+	blx MIi_CpuClear32
 	movs r1, #0xe
 	add r0, sp, #8
 	strh r1, [r0]
@@ -5816,7 +5816,7 @@ func_0207b858: @ 0x0207b858
 	add r1, sp, #8
 	movs r2, #0x1c
 	adds r7, r3, #0
-	blx func_02074acc
+	blx MIi_CpuClear32
 	ldr r3, data_0207b8b4 @ =0x00001e03
 	add r1, sp, #0x28
 	str r3, [sp, #8]
@@ -5866,7 +5866,7 @@ func_0207b8b8: @ 0x0207b8b8
 	add r1, sp, #8
 	movs r2, #0x1c
 	adds r7, r3, #0
-	blx func_02074acc
+	blx MIi_CpuClear32
 	movs r0, #3
 	str r0, [sp, #8]
 	add r1, sp, #0x28
@@ -5902,7 +5902,7 @@ func_0207b8f4: @ 0x0207b8f4
 	movs r0, #0
 	add r1, sp, #0
 	movs r2, #0x20
-	blx func_02074acc
+	blx MIi_CpuClear32
 	movs r1, #0x23
 	add r0, sp, #0
 	strh r1, [r0]
@@ -5929,7 +5929,7 @@ func_0207b93c: @ 0x0207b93c
 	movs r0, #0
 	add r1, sp, #0
 	movs r2, #0x1c
-	blx func_02074acc
+	blx MIi_CpuClear32
 	movs r0, #3
 	str r0, [sp]
 	add r0, sp, #0

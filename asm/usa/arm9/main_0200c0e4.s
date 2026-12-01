@@ -4285,7 +4285,7 @@ func_0200e1d8: @ 0x0200e1d8
 	mvns r0, r0
 	adds r1, #0x3c
 	movs r2, #0x3c
-	blx func_02074acc
+	blx MIi_CpuClear32
 	add sp, #4
 	pop {r3, r4, pc}
 data_0200e20c: @ 0x0200e20c

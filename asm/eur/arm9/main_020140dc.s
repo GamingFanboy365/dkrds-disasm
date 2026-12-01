@@ -7273,15 +7273,15 @@ func_0201746c: @ 0x0201746c
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_02017478
-func_02017478: @ 0x02017478
+	thumb_func_start Touch_Init
+Touch_Init: @ 0x02017478
 	push {r3, lr}
 	sub sp, #8
-	bl func_020798bc
+	bl TP_Init
 	add r0, sp, #0
-	bl func_02079904
+	bl TP_GetUserInfo
 	add r0, sp, #0
-	bl func_0207997c
+	bl TP_SetCalibrateParam
 	ldr r0, data_02017498 @ =0x020b3f10
 	movs r1, #0
 	strb r1, [r0, #0x1e]
@@ -7312,10 +7312,10 @@ data_020174c0: @ 0x020174c0
 data_020174c4: @ 0x020174c4
 	.word 0x020b3f60
 
-	thumb_func_start func_020174c8
-func_020174c8: @ 0x020174c8
+	thumb_func_start Touch_RequestSample
+Touch_RequestSample: @ 0x020174c8
 	push {r3, lr}
-	bl func_02079a2c
+	bl TP_RequestSamplingAsync
 	ldr r0, data_020174d8 @ =0x020b3f10
 	movs r1, #1
 	strb r1, [r0, #0x1e]
@@ -7324,8 +7324,8 @@ func_020174c8: @ 0x020174c8
 data_020174d8: @ 0x020174d8
 	.word 0x020b3f10
 
-	thumb_func_start func_020174dc
-func_020174dc: @ 0x020174dc
+	thumb_func_start Touch_Update
+Touch_Update: @ 0x020174dc
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7339,14 +7339,14 @@ func_020174dc: @ 0x020174dc
 	strb r1, [r0, #0x1e]
 .L020174f2:
 	adds r0, r5, #0
-	bl func_02079abc
+	bl TP_WaitCalibratedResult
 	cmp r0, #0
 	bne .L020174f2
 	b .L0201750c
 .L020174fe:
-	bl func_02079a2c
+	bl TP_RequestSamplingAsync
 	adds r0, r5, #0
-	bl func_02079abc
+	bl TP_WaitCalibratedResult
 	cmp r0, #0
 	bne .L020174fe
 .L0201750c:
@@ -7437,8 +7437,8 @@ func_020174dc: @ 0x020174dc
 data_020175b0: @ 0x020175b0
 	.word 0x020b3f10
 
-	thumb_func_start func_020175b4
-func_020175b4: @ 0x020175b4
+	thumb_func_start Touch_IsDown
+Touch_IsDown: @ 0x020175b4
 	ldr r0, data_020175bc @ =0x020b3f10
 	ldrb r0, [r0, #0x1c]
 	bx lr
@@ -7446,8 +7446,8 @@ func_020175b4: @ 0x020175b4
 data_020175bc: @ 0x020175bc
 	.word 0x020b3f10
 
-	thumb_func_start func_020175c0
-func_020175c0: @ 0x020175c0
+	thumb_func_start Touch_JustTouched
+Touch_JustTouched: @ 0x020175c0
 	ldr r0, data_020175c8 @ =0x020b3f10
 	ldrb r0, [r0, #0x1d]
 	bx lr
@@ -7505,8 +7505,8 @@ func_020175cc: @ 0x020175cc
 data_0201761c: @ 0x0201761c
 	.word 0x020b3f10
 
-	thumb_func_start func_02017620
-func_02017620: @ 0x02017620
+	thumb_func_start Touch_GetPos
+Touch_GetPos: @ 0x02017620
 	cmp r0, #0
 	beq .L02017628
 	movs r2, #0

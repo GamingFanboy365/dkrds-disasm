@@ -2891,7 +2891,7 @@ ov07_func_02102bcc: @ 0x02102bcc
 .Lov07_02102c1a:
 	ldr r0, ov07_data_02102d9c @ =0x00000519
 	ldrb r7, [r5, r0]
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov07_02102c68
 	movs r4, #0
@@ -6708,7 +6708,7 @@ ov07_func_02104da8: @ 0x02104da8
 	add r0, sp, #0xc
 	bl WString_Dtor
 .Lov07_021050b6:
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov07_02105188
 	movs r0, #0x59

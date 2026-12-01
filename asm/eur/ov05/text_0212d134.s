@@ -3518,13 +3518,13 @@ ov05_func_0212ebc0: @ 0x0212ebc0
 	ldr r1, ov05_data_0212ec10 @ =0x0214a474
 	str r0, [r1]
 	add r0, sp, #0
-	bl func_02079904
+	bl TP_GetUserInfo
 	cmp r0, #0
 	bne .Lov05_0212ebde
 	bl OS_Terminate
 .Lov05_0212ebde:
 	add r0, sp, #0
-	bl func_0207997c
+	bl TP_SetCalibrateParam
 	movs r0, #0
 	movs r1, #4
 	ldr r2, ov05_data_0212ec10 @ =0x0214a474

@@ -6701,10 +6701,10 @@ func_0204396c: @ 0x0204396c
 	adds r5, r0, #0
 	adds r7, r1, #0
 	str r2, [sp, #8]
-	bl func_020172a8
+	bl Touch_IsDown
 	cmp r0, #0
 	bne .L02043986
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .L02043a02
 .L02043986:
@@ -6794,10 +6794,10 @@ func_02043a14: @ 0x02043a14
 	strb r1, [r0]
 	str r2, [sp, #0xc]
 	ldrh r7, [r5, #0x38]
-	bl func_020172a8
+	bl Touch_IsDown
 	cmp r0, #0
 	bne .L02043a38
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .L02043af6
 .L02043a38:

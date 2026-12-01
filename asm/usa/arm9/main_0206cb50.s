@@ -1024,11 +1024,11 @@ func_0206d28c: @ 0x0206d28c
 	str r0, [r4, #0x1c]
 	ldr r1, [r4, #0xc]
 	ldr r2, [r4, #0x14]
-	blx func_02074acc
+	blx MIi_CpuClear32
 	movs r0, #0
 	ldr r1, [r4, #0x10]
 	ldr r2, [r4, #0x14]
-	blx func_02074acc
+	blx MIi_CpuClear32
 	ldr r0, [r4, #0xc]
 	ldr r1, [r4, #0x14]
 	blx DC_FlushRange
@@ -5668,13 +5668,13 @@ func_0206fa74: @ 0x0206fa74
 	adds r0, r2, #0
 	adds r1, r3, #4
 	movs r2, #0x60
-	blx func_02074acc
+	blx MIi_CpuClear32
 	ldr r1, data_0206fb34 @ =0x0400006c
 	movs r0, #0
 	strh r0, [r1]
 	ldr r1, data_0206fb38 @ =0x04001000
 	movs r2, #0x70
-	blx func_02074acc
+	blx MIi_CpuClear32
 .L0206fb02:
 	movs r1, #1
 	ldr r0, data_0206fb3c @ =0x04000020

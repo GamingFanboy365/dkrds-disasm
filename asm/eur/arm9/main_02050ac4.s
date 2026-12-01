@@ -304,12 +304,12 @@ func_02050c00: @ 0x02050c00
 	bl func_020502a0
 	b .L02050da6
 .L02050d3a:
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .L02050da6
 	add r0, sp, #0xc
 	add r1, sp, #8
-	bl func_02017620
+	bl Touch_GetPos
 	adds r0, r4, #0
 	adds r0, #0xb4
 	ldrb r0, [r0]
@@ -1264,10 +1264,10 @@ func_020514ac: @ 0x020514ac
 	bne .L02051522
 	add r0, sp, #0xc
 	add r1, sp, #8
-	bl func_02017620
+	bl Touch_GetPos
 	cmp r0, #0
 	beq .L0205151a
-	bl func_020175b4
+	bl Touch_IsDown
 	cmp r0, #0
 	beq .L020514da
 	adds r0, r5, #0
@@ -2376,7 +2376,7 @@ func_02051d30: @ 0x02051d30
 	adds r4, r0, #0
 	add r0, sp, #0xc
 	add r1, sp, #8
-	bl func_02017620
+	bl Touch_GetPos
 	movs r0, #9
 	str r0, [sp]
 	movs r0, #0x1c
@@ -2442,7 +2442,7 @@ func_02051d30: @ 0x02051d30
 	adds r0, r4, #0
 	bl func_02051cc0
 .L02051dc0:
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .L02051ec2
 	ldr r5, data_02051ed0 @ =0x0209bed0
@@ -4700,7 +4700,7 @@ func_02052ef8: @ 0x02052ef8
 	movs r4, #0
 	cmp r0, #0
 	bne .L02052f56
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	bne .L02052f54
 	adds r0, r5, #0
@@ -5767,7 +5767,7 @@ func_02053730: @ 0x02053730
 	adds r5, r0, #0
 	add r0, sp, #0xc
 	add r1, sp, #8
-	bl func_02017620
+	bl Touch_GetPos
 	movs r0, #0x65
 	lsls r0, r0, #2
 	ldrb r0, [r5, r0]
@@ -6859,7 +6859,7 @@ func_02053fc0: @ 0x02053fc0
 	adds r5, r0, #0
 	ldr r0, data_0205414c @ =0x0000017d
 	ldrb r4, [r5, r0]
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .L02053fde
 	movs r0, #0x5f
@@ -7303,7 +7303,7 @@ func_02054160: @ 0x02054160
 	bl Input_Read
 	movs r4, #0
 	mvns r4, r4
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	bne .L02054376
 	adds r0, r5, #0
@@ -7318,7 +7318,7 @@ func_02054160: @ 0x02054160
 	adds r6, r7, #0
 	str r7, [sp, #0xc]
 	str r7, [sp, #8]
-	bl func_02017620
+	bl Touch_GetPos
 	movs r0, #0x20
 	str r0, [sp]
 	movs r0, #8
@@ -7844,7 +7844,7 @@ func_020546bc: @ 0x020546bc
 	bl Input_Read
 	add r0, sp, #8
 	add r1, sp, #0xc
-	bl func_02017620
+	bl Touch_GetPos
 	adds r0, r4, #0
 	adds r0, #0x48
 	ldrb r0, [r0]
@@ -7877,7 +7877,7 @@ func_020546bc: @ 0x020546bc
 	adds r0, r4, #0
 	adds r0, #0x4c
 	bl sym_02101cc8
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .L02054870
 	ldr r0, [r4, #0x1c]

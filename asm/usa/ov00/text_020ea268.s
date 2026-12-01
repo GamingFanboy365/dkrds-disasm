@@ -5360,7 +5360,7 @@ ov00_func_020ecbbc: @ 0x020ecbbc
 	movs r2, #0
 	ldrb r1, [r1]
 	bl func_0201cf94
-	bl func_0201716c
+	bl Touch_Init
 	ldr r1, ov00_data_020ecdac @ =0x00000624
 	ldr r0, ov00_data_020ecdb0 @ =0x027e0c48
 	adds r1, r4, r1
@@ -6006,7 +6006,7 @@ ov00_func_020ed12c: @ 0x020ed12c
 	bl func_02014b4c
 	bl func_02014c84
 	bl func_02014d08
-	bl func_020171bc
+	bl Touch_RequestSample
 	ldr r0, ov00_data_020ed410 @ =0x027e0bbc
 	ldr r0, [r0]
 	cmp r0, #0
@@ -6024,7 +6024,7 @@ ov00_func_020ed12c: @ 0x020ed12c
 	blx func_020414b8
 	movs r0, #0
 	adds r1, r0, #0
-	bl func_020171d0
+	bl Touch_Update
 	ldr r1, ov00_data_020ed414 @ =0x00000624
 	ldr r0, ov00_data_020ed418 @ =0x027e0c48
 	adds r1, r5, r1

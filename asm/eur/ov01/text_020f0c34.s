@@ -3224,7 +3224,7 @@ ov01_func_020f257c: @ 0x020f257c
 	bl func_0203fd38
 	cmp r0, #0
 	bne .Lov01_020f25aa
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov01_020f25aa
 	ldr r1, ov01_data_020f25ac @ =0x00002fff
@@ -3587,7 +3587,7 @@ ov01_func_020f2804: @ 0x020f2804
 	adds r3, #0xfe
 	bl func_02007840
 .Lov01_020f284a:
-	bl func_020175b4
+	bl Touch_IsDown
 	cmp r0, #0
 	bne .Lov01_020f285c
 	ldr r3, ov01_data_020f286c @ =0x020f969c
@@ -3666,8 +3666,8 @@ ov01_func_020f2870: @ 0x020f2870
 .Lov01_020f28e6:
 	add r0, sp, #0x14
 	add r1, sp, #0x10
-	bl func_02017620
-	bl func_020175b4
+	bl Touch_GetPos
+	bl Touch_IsDown
 	cmp r0, #0
 	beq .Lov01_020f2998
 	ldr r0, [sp, #0x14]
@@ -3692,7 +3692,7 @@ ov01_func_020f2870: @ 0x020f2870
 	adds r0, r4, #0
 	adds r1, r2, r1
 	bl ov01_func_020f25ec
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov01_020f293a
 	movs r0, #0x9e
@@ -7053,7 +7053,7 @@ ov01_func_020f4398: @ 0x020f4398
 	ldrh r0, [r4, r0]
 	cmp r0, #0
 	bne .Lov01_020f43d0
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov01_020f43d0
 	ldr r0, ov01_data_020f43d4 @ =0x027e0c48

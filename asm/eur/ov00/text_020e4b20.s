@@ -410,7 +410,7 @@ ov00_func_020e4b24: @ 0x020e4b24
 	adds r1, r5, r1
 	movs r2, #0xb
 	bl Input_AddHandler
-	bl func_02017478
+	bl Touch_Init
 	movs r0, #0
 	ldr r2, ov00_data_020e4f68 @ =0x000008d8
 	mvns r0, r0
@@ -1052,7 +1052,7 @@ ov00_data_020e5320: @ 0x020e5320
 	bl ov00_func_020e5a80
 	movs r0, #0
 	adds r1, r0, #0
-	bl func_020174dc
+	bl Touch_Update
 	movs r0, #0x7f
 	lsls r0, r0, #4
 	adds r3, r5, r0
@@ -1136,7 +1136,7 @@ ov00_func_020e5448: @ 0x020e5448
 	bl func_02014b8c
 	bl func_02014cac
 	bl func_02014d30
-	bl func_020174c8
+	bl Touch_RequestSample
 	ldr r0, ov00_data_020e5790 @ =0x027e0bc0
 	ldr r0, [r0]
 	cmp r0, #0
@@ -1158,7 +1158,7 @@ ov00_func_020e5448: @ 0x020e5448
 	bl Input_Read
 	movs r0, #0
 	adds r1, r0, #0
-	bl func_020174dc
+	bl Touch_Update
 	ldr r0, ov00_data_020e579c @ =0x00000818
 	adds r0, r4, r0
 	bl func_020555d8
@@ -1777,7 +1777,7 @@ ov00_func_020e5980: @ 0x020e5980
 	bl func_0203fd38
 	cmp r0, #0
 	bne .Lov00_020e59ca
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov00_020e59ca
 	ldr r0, ov00_data_020e59cc @ =0x000008d4
@@ -7116,7 +7116,7 @@ ov00_func_020e81c0: @ 0x020e81c0
 	bl func_0203fd38
 	cmp r0, #0
 	bne .Lov00_020e830e
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	bne .Lov00_020e8310
 .Lov00_020e830e:
@@ -7261,7 +7261,7 @@ ov00_func_020e81c0: @ 0x020e81c0
 	bl func_0203fd38
 	cmp r0, #0
 	beq .Lov00_020e8420
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	bne .Lov00_020e8422
 .Lov00_020e8420:

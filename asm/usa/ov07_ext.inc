@@ -48,8 +48,8 @@
 	.thumb_set WStr_FromInt, 0x02015d41
 	.thumb_set Text_Get, 0x02015e65
 	.thumb_set func_02016028, 0x02016029
-	.thumb_set func_020172a8, 0x020172a9
-	.thumb_set func_020172b4, 0x020172b5
+	.thumb_set Touch_IsDown, 0x020172a9
+	.thumb_set Touch_JustTouched, 0x020172b5
 	.thumb_set func_02017aec, 0x02017aed
 	.thumb_set func_02017b68, 0x02017b69
 	.thumb_set Vram_AssignBanks, 0x02017b91

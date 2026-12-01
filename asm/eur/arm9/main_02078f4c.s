@@ -1006,8 +1006,8 @@ data_020798b4: @ 0x020798b4
 data_020798b8: @ 0x020798b8
 	.word 0x027fffaa
 
-	thumb_func_start func_020798bc
-func_020798bc: @ 0x020798bc
+	thumb_func_start TP_Init
+TP_Init: @ 0x020798bc
 	push {r3, r4, r5, lr}
 	ldr r0, data_020798fc @ =0x020dcf10
 	ldrh r1, [r0]
@@ -1044,8 +1044,8 @@ data_020798fc: @ 0x020798fc
 data_02079900: @ 0x02079900
 	.word func_0207974c
 
-	thumb_func_start func_02079904
-func_02079904: @ 0x02079904
+	thumb_func_start TP_GetUserInfo
+TP_GetUserInfo: @ 0x02079904
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r7, r0, #0
@@ -1109,8 +1109,8 @@ func_02079904: @ 0x02079904
 data_02079978: @ 0x02079978
 	.word 0x027ffc80
 
-	thumb_func_start func_0207997c
-func_0207997c: @ 0x0207997c
+	thumb_func_start TP_SetCalibrateParam
+TP_SetCalibrateParam: @ 0x0207997c
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	bne .L0207998a
@@ -1205,8 +1205,8 @@ data_02079a24: @ 0x02079a24
 data_02079a28: @ 0x02079a28
 	.word 0x040002a0
 
-	thumb_func_start func_02079a2c
-func_02079a2c: @ 0x02079a2c
+	thumb_func_start TP_RequestSamplingAsync
+TP_RequestSamplingAsync: @ 0x02079a2c
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
@@ -1283,8 +1283,8 @@ func_02079a8c: @ 0x02079a8c
 data_02079ab8: @ 0x02079ab8
 	.word 0x020dcf10
 
-	thumb_func_start func_02079abc
-func_02079abc: @ 0x02079abc
+	thumb_func_start TP_WaitCalibratedResult
+TP_WaitCalibratedResult: @ 0x02079abc
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1

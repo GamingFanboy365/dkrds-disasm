@@ -1291,7 +1291,7 @@ ov02_func_020f1afc: @ 0x020f1afc
 	str r1, [r5, r0]
 	b .Lov02_020f1cd2
 .Lov02_020f1b7a:
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	bne .Lov02_020f1b8e
 	movs r0, #0xb7
@@ -4440,7 +4440,7 @@ ov02_func_020f37dc: @ 0x020f37dc
 	adds r5, r0, #0
 	movs r0, #0
 	adds r1, r0, #0
-	bl func_020174dc
+	bl Touch_Update
 	ldr r0, [r5, #0xc]
 	blx func_02041970
 	bl Net_IsConnected

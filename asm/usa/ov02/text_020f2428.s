@@ -64,7 +64,7 @@ ov02_func_020f2428: @ 0x020f2428
 .Lov02_020f24a0:
 	ldr r0, ov02_data_020f259c @ =0x00000588
 	ldr r6, [r5, r0]
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov02_020f24c6
 	movs r0, #0xc
@@ -94,7 +94,7 @@ ov02_func_020f2428: @ 0x020f2428
 .Lov02_020f24e0:
 	ldr r0, ov02_data_020f25a0 @ =0x0000058c
 	ldr r6, [r5, r0]
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov02_020f2506
 	movs r0, #0xc
@@ -138,7 +138,7 @@ ov02_func_020f2428: @ 0x020f2428
 .Lov02_020f2538:
 	ldr r0, ov02_data_020f25a8 @ =0x000005fc
 	ldr r7, [r6, r0]
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov02_020f257c
 	movs r0, #0x18
@@ -2505,7 +2505,7 @@ ov02_func_020f373c: @ 0x020f373c
 	adds r0, r4, r1
 	adds3 r1, r1, 4
 	adds r1, r4, r1
-	bl func_020171d0
+	bl Touch_Update
 	ldr r1, ov02_data_020f3a30 @ =0x00000df8
 	strb r0, [r4, r1]
 	ldr r0, ov02_data_020f3a1c @ =0x00001434
@@ -3125,7 +3125,7 @@ ov02_func_020f3cb8: @ 0x020f3cb8
 	str r0, [sp]
 	add r0, sp, #0x14
 	add r1, sp, #0x10
-	bl func_02017314
+	bl Touch_GetPos
 	cmp r0, #0
 	beq .Lov02_020f3d9a
 	bl func_02017434
@@ -3146,7 +3146,7 @@ ov02_func_020f3cb8: @ 0x020f3cb8
 	adds r0, r4, r0
 	str r0, [sp, #8]
 .Lov02_020f3cf2:
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov02_020f3d2c
 	cmp r5, r6
@@ -4731,7 +4731,7 @@ ov02_func_020f4778: @ 0x020f4778
 	ldrb r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov02_020f48f6
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov02_020f48f6
 	movs r2, #0xdf
@@ -6083,7 +6083,7 @@ ov02_func_020f5130: @ 0x020f5130
 	ldrb r0, [r5, r1]
 	cmp r0, #0
 	beq .Lov02_020f53fe
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov02_020f53fe
 	ldr r0, ov02_data_020f54a8 @ =0x0000059c
@@ -6451,7 +6451,7 @@ ov02_func_020f5530: @ 0x020f5530
 	ldrb r0, [r5, r0]
 	cmp r0, #0
 	beq .Lov02_020f56fa
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov02_020f56fa
 	ldr r0, ov02_data_020f5790 @ =0x0000059c
@@ -6708,7 +6708,7 @@ ov02_func_020f57a8: @ 0x020f57a8
 	ldrb r0, [r5, r0]
 	cmp r0, #0
 	beq .Lov02_020f58d2
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov02_020f58d2
 	ldr r0, ov02_data_020f5930 @ =0x0000059c

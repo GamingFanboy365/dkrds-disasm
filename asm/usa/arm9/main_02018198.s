@@ -2214,7 +2214,7 @@ func_020191d0: @ 0x020191d0
 	movs r2, #4
 	bx r3
 data_020191dc: @ 0x020191dc
-	.word func_02074acc
+	.word MIi_CpuClear32
 
 	thumb_func_start func_020191e0
 func_020191e0: @ 0x020191e0

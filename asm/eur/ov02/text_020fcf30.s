@@ -6707,7 +6707,7 @@ ov02_func_021009a0: @ 0x021009a0
 	add r0, sp, #4
 	add r1, sp, #0
 	mvns r4, r4
-	bl func_020174dc
+	bl Touch_Update
 	movs r0, #0x15
 	lsls r0, r0, #6
 	ldrb r2, [r5, r0]
@@ -6744,7 +6744,7 @@ ov02_func_021009a0: @ 0x021009a0
 	bl ov02_func_020ffb40
 	bl Sound_PlayPress
 .Lov02_021009fa:
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov02_02100a10
 	ldr r1, [sp, #4]
@@ -6806,7 +6806,7 @@ ov02_func_021009a0: @ 0x021009a0
 	add sp, #8
 	pop {r4, r5, r6, pc}
 .Lov02_02100a7a:
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov02_02100a8e
 	ldr r1, [sp, #4]

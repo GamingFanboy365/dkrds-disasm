@@ -1384,7 +1384,7 @@ ov05_func_0212a7f8: @ 0x0212a7f8
 	movs r0, #0
 	add r1, sp, #0
 	movs r2, #8
-	blx func_02074acc
+	blx MIi_CpuClear32
 	movs r4, #0
 	cmp r7, #0
 	ble .Lov05_0212a83c
@@ -3518,13 +3518,13 @@ ov05_func_0212b840: @ 0x0212b840
 	ldr r1, ov05_data_0212b890 @ =0x021470f4
 	str r0, [r1]
 	add r0, sp, #0
-	bl func_02078208
+	bl TP_GetUserInfo
 	cmp r0, #0
 	bne .Lov05_0212b85e
 	bl OS_Terminate
 .Lov05_0212b85e:
 	add r0, sp, #0
-	bl func_02078280
+	bl TP_SetCalibrateParam
 	movs r0, #0
 	movs r1, #4
 	ldr r2, ov05_data_0212b890 @ =0x021470f4
@@ -6935,12 +6935,12 @@ ov05_func_0212d318: @ 0x0212d318
 	ldr r1, ov05_data_0212d334 @ =0x02147184
 	movs r0, #0
 	movs r2, #0x80
-	blx func_02074acc
+	blx MIi_CpuClear32
 	movs r2, #1
 	ldr r1, ov05_data_0212d338 @ =0x02147204
 	movs r0, #0
 	lsls r2, r2, #8
-	blx func_02074acc
+	blx MIi_CpuClear32
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 ov05_data_0212d334: @ 0x0212d334

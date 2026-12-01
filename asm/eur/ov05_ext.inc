@@ -247,9 +247,9 @@
 	.thumb_set func_02078f4c, 0x02078f4d
 	.thumb_set func_02078fcc, 0x02078fcd
 	.thumb_set func_02079064, 0x02079065
-	.thumb_set func_020798bc, 0x020798bd
-	.thumb_set func_02079904, 0x02079905
-	.thumb_set func_0207997c, 0x0207997d
+	.thumb_set TP_Init, 0x020798bd
+	.thumb_set TP_GetUserInfo, 0x02079905
+	.thumb_set TP_SetCalibrateParam, 0x0207997d
 	.thumb_set func_02079ad0, 0x02079ad1
 	.thumb_set func_02079b78, 0x02079b79
 	.thumb_set func_02079bd8, 0x02079bd9

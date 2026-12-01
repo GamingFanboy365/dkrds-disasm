@@ -6669,7 +6669,7 @@ ov00_func_020ebe5c: @ 0x020ebe5c
 	str r0, [r4, #0x10]
 	b .Lov00_020ebf38
 .Lov00_020ebee6:
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov00_020ebf38
 	movs r0, #2

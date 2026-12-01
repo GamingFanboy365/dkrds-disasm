@@ -371,7 +371,7 @@ ov03_func_020e4b24: @ 0x020e4b24
 	bl func_0201d404
 .Lov03_020e4e50:
 	bl func_0201da58
-	bl func_02017478
+	bl Touch_Init
 	movs r1, #0x5e
 	lsls r1, r1, #4
 	ldr r0, ov03_data_020e4f64 @ =0x027e0c28
@@ -1078,7 +1078,7 @@ ov03_func_020e5370: @ 0x020e5370
 	bl Input_Read
 	movs r0, #0
 	adds r1, r0, #0
-	bl func_020174dc
+	bl Touch_Update
 	adds r0, r4, #0
 	adds r0, #0x28
 	movs r1, #0
@@ -4258,7 +4258,7 @@ ov03_func_020e6ad0: @ 0x020e6ad0
 	movs r0, #1
 	tst r0, r1
 	bne .Lov03_020e6c38
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov03_020e6c54
 .Lov03_020e6c38:
@@ -4326,7 +4326,7 @@ ov03_func_020e6ad0: @ 0x020e6ad0
 	movs r0, #1
 	tst r0, r1
 	bne .Lov03_020e6cbe
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov03_020e6cd8
 .Lov03_020e6cbe:

@@ -71,6 +71,11 @@ claimed by higher-priority handlers, so a pop-up can take the A button
 away from the screen beneath it. `KeyRepeat_Update` is the auto-repeat
 timer (initial delay, then repeat interval) used for held directions.
 
+Touch screen: `Touch_Update` (`0x020171D0`) samples the NitroSDK touch
+panel each frame and keeps the current and previous stylus position,
+a "down" flag and a "just touched" flag (`Touch_IsDown`,
+`Touch_JustTouched`, `Touch_GetPos`).
+
 ## Sound handles
 
 `Sound_PlaySE` returns a handle: the low two bits select the channel

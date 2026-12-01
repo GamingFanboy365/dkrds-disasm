@@ -1666,7 +1666,7 @@ func_02045188: @ 0x02045188
 	adds r4, r0, #0
 	adds r0, r1, #0
 	adds r1, r2, #0
-	bl func_020171d0
+	bl Touch_Update
 	cmp r0, #0
 	bne .L020451a4
 	movs r0, #0xb7
@@ -1690,7 +1690,7 @@ func_020451b0: @ 0x020451b0
 	adds r5, r0, #0
 	adds r4, r1, #0
 	adds r6, r2, #0
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .L020451ee
 	movs r0, #0x37
@@ -1949,7 +1949,7 @@ func_020453ac: @ 0x020453ac
 	ldr r0, data_020453d0 @ =0x027e0bb0
 	adds r1, #0x28
 	str r1, [r0]
-	bl func_0201716c
+	bl Touch_Init
 	ldr r3, data_020453d4 @ =0x02098fc0
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -2552,7 +2552,7 @@ func_020457b8: @ 0x020457b8
 .L0204580c:
 	movs r0, #0
 	adds r1, r0, #0
-	bl func_020171d0
+	bl Touch_Update
 	movs r1, #0x35
 	ldr r0, data_02045878 @ =0x027e0bcc
 	lsls r1, r1, #4

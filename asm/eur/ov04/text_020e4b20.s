@@ -332,7 +332,7 @@ ov04_func_020e4b24: @ 0x020e4b24
 	ldr r0, [r4, r1]
 	movs r1, #0x40
 	bl Sprite_SetFlags
-	bl func_02017478
+	bl Touch_Init
 	adds r0, r4, #0
 	add sp, #8
 	pop {r3, r4, r5, pc}
@@ -962,7 +962,7 @@ ov04_func_020e5324: @ 0x020e5324
 	adds r1, r0, #0
 	str r2, [sp, #0xc]
 	adds r5, r3, #0
-	bl func_020174dc
+	bl Touch_Update
 	movs r1, #0x77
 	lsls r1, r1, #2
 	ldr r0, ov04_data_020e563c @ =0x027e0c28
@@ -975,7 +975,7 @@ ov04_func_020e5324: @ 0x020e5324
 	movs r7, #1
 	tst r0, r1
 	bne .Lov04_020e535c
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	bne .Lov04_020e535c
 	movs r7, #0

@@ -4116,7 +4116,7 @@ ov05_func_0211ee5c: @ 0x0211ee5c
 	movs r0, #0
 	mvns r0, r0
 	bl func_02078320
-	bl func_020798bc
+	bl TP_Init
 	bl func_0207a974
 	bl func_0207127c
 	ldr r2, ov05_data_0211eef4 @ =0x04001000

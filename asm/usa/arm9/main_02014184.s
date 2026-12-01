@@ -180,7 +180,7 @@ func_02014274: @ 0x02014274
 	adds r2, r0, #0
 	ldr r1, [r1]
 	movs r0, #0
-	blx func_02074acc
+	blx MIi_CpuClear32
 	adds r0, r4, #0
 	bl func_020130b8
 	adds r1, r0, #0
@@ -6769,15 +6769,15 @@ func_02017160: @ 0x02017160
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_0201716c
-func_0201716c: @ 0x0201716c
+	thumb_func_start Touch_Init
+Touch_Init: @ 0x0201716c
 	push {r3, lr}
 	sub sp, #8
-	bl func_020781c0
+	bl TP_Init
 	add r0, sp, #0
-	bl func_02078208
+	bl TP_GetUserInfo
 	add r0, sp, #0
-	bl func_02078280
+	bl TP_SetCalibrateParam
 	ldr r0, data_0201718c @ =0x020b15f0
 	movs r1, #0
 	strb r1, [r0, #0x1e]
@@ -6808,10 +6808,10 @@ data_020171b4: @ 0x020171b4
 data_020171b8: @ 0x020171b8
 	.word 0x020b1640
 
-	thumb_func_start func_020171bc
-func_020171bc: @ 0x020171bc
+	thumb_func_start Touch_RequestSample
+Touch_RequestSample: @ 0x020171bc
 	push {r3, lr}
-	bl func_02078330
+	bl TP_RequestSamplingAsync
 	ldr r0, data_020171cc @ =0x020b15f0
 	movs r1, #1
 	strb r1, [r0, #0x1e]
@@ -6820,8 +6820,8 @@ func_020171bc: @ 0x020171bc
 data_020171cc: @ 0x020171cc
 	.word 0x020b15f0
 
-	thumb_func_start func_020171d0
-func_020171d0: @ 0x020171d0
+	thumb_func_start Touch_Update
+Touch_Update: @ 0x020171d0
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -6835,14 +6835,14 @@ func_020171d0: @ 0x020171d0
 	strb r1, [r0, #0x1e]
 .L020171e6:
 	adds r0, r5, #0
-	bl func_020783c0
+	bl TP_WaitCalibratedResult
 	cmp r0, #0
 	bne .L020171e6
 	b .L02017200
 .L020171f2:
-	bl func_02078330
+	bl TP_RequestSamplingAsync
 	adds r0, r5, #0
-	bl func_020783c0
+	bl TP_WaitCalibratedResult
 	cmp r0, #0
 	bne .L020171f2
 .L02017200:
@@ -6933,8 +6933,8 @@ func_020171d0: @ 0x020171d0
 data_020172a4: @ 0x020172a4
 	.word 0x020b15f0
 
-	thumb_func_start func_020172a8
-func_020172a8: @ 0x020172a8
+	thumb_func_start Touch_IsDown
+Touch_IsDown: @ 0x020172a8
 	ldr r0, data_020172b0 @ =0x020b15f0
 	ldrb r0, [r0, #0x1c]
 	bx lr
@@ -6942,8 +6942,8 @@ func_020172a8: @ 0x020172a8
 data_020172b0: @ 0x020172b0
 	.word 0x020b15f0
 
-	thumb_func_start func_020172b4
-func_020172b4: @ 0x020172b4
+	thumb_func_start Touch_JustTouched
+Touch_JustTouched: @ 0x020172b4
 	ldr r0, data_020172bc @ =0x020b15f0
 	ldrb r0, [r0, #0x1d]
 	bx lr
@@ -7001,8 +7001,8 @@ func_020172c0: @ 0x020172c0
 data_02017310: @ 0x02017310
 	.word 0x020b15f0
 
-	thumb_func_start func_02017314
-func_02017314: @ 0x02017314
+	thumb_func_start Touch_GetPos
+Touch_GetPos: @ 0x02017314
 	cmp r0, #0
 	beq .L0201731c
 	movs r2, #0
@@ -7994,7 +7994,7 @@ func_0201796c: @ 0x0201796c
 	lsls r2, r0, #2
 	ldr r1, [r4, #0xc]
 	movs r0, #0
-	blx func_02074acc
+	blx MIi_CpuClear32
 	pop {r4, pc}
 	.byte 0x00, 0x00
 

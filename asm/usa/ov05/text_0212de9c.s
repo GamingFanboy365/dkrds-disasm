@@ -4260,7 +4260,7 @@ ov05_func_021300c0: @ 0x021300c0
 	movs r0, #0
 	add r1, sp, #0
 	movs r2, #8
-	blx func_02074acc
+	blx MIi_CpuClear32
 	movs r0, #2
 	add r1, sp, #0
 	strb r0, [r1, #1]
@@ -5763,7 +5763,7 @@ ov05_func_02130c5c: @ 0x02130c5c
 	adds r1, r2, r1
 	movs r0, #0
 	movs r2, #0x98
-	blx func_02074acc
+	blx MIi_CpuClear32
 	cmp r5, #2
 	bne .Lov05_02130d8c
 	bl ov05_func_0213503c
@@ -5866,7 +5866,7 @@ ov05_func_02130c5c: @ 0x02130c5c
 	adds r1, #0x24
 	movs r0, #0
 	movs r2, #0x80
-	blx func_02074acc
+	blx MIi_CpuClear32
 	bl ov05_func_0213503c
 	adds r1, r0, #0
 	adds r1, #0xa4
@@ -5878,7 +5878,7 @@ ov05_func_02130c5c: @ 0x02130c5c
 	adds r1, #0xf4
 	movs r0, #0
 	movs r2, #0x80
-	blx func_02074acc
+	blx MIi_CpuClear32
 	bl ov05_func_0213503c
 	movs r1, #0x65
 	adds r2, r0, #0
@@ -5886,7 +5886,7 @@ ov05_func_02130c5c: @ 0x02130c5c
 	adds r1, r2, r1
 	movs r0, #0
 	movs r2, #0xc
-	blx func_02074acc
+	blx MIi_CpuClear32
 	bl ov05_func_0213503c
 	movs r1, #0x21
 	adds r2, r0, #0
@@ -5894,7 +5894,7 @@ ov05_func_02130c5c: @ 0x02130c5c
 	adds r1, r2, r1
 	movs r0, #0
 	movs r2, #0x80
-	blx func_02074acc
+	blx MIi_CpuClear32
 	bl ov05_func_0213503c
 	movs r1, #0x29
 	adds r2, r0, #0
@@ -5917,7 +5917,7 @@ ov05_func_02130c5c: @ 0x02130c5c
 	adds r1, r2, r1
 	movs r0, #0
 	movs r2, #0x84
-	blx func_02074acc
+	blx MIi_CpuClear32
 	cmp r5, #1
 	bne .Lov05_02130ef6
 	bl ov05_func_0213503c

@@ -63,9 +63,9 @@
 	.thumb_set func_02014d08, 0x02014d09
 	.thumb_set func_02014d8c, 0x02014d8d
 	.thumb_set func_020167e4, 0x020167e5
-	.thumb_set func_0201716c, 0x0201716d
-	.thumb_set func_020171d0, 0x020171d1
-	.thumb_set func_020172b4, 0x020172b5
+	.thumb_set Touch_Init, 0x0201716d
+	.thumb_set Touch_Update, 0x020171d1
+	.thumb_set Touch_JustTouched, 0x020172b5
 	.thumb_set func_02017aec, 0x02017aed
 	.thumb_set func_02017b68, 0x02017b69
 	.thumb_set Vram_AssignBanks, 0x02017b91

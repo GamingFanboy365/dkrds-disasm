@@ -3411,7 +3411,7 @@ ov03_func_020ebb58: @ 0x020ebb58
 .Lov03_020ebb6a:
 	add r0, sp, #4
 	add r1, sp, #0
-	bl func_02017314
+	bl Touch_GetPos
 	movs r0, #0xe1
 	lsls r0, r0, #2
 	ldr r2, [sp]
@@ -3456,7 +3456,7 @@ ov03_func_020ebba0: @ 0x020ebba0
 .Lov03_020ebbba:
 	add r0, sp, #4
 	add r1, sp, #0
-	bl func_02017314
+	bl Touch_GetPos
 	movs r0, #0xe1
 	lsls r0, r0, #2
 	ldr r2, [sp]
@@ -4539,7 +4539,7 @@ ov03_func_020ec3ac: @ 0x020ec3ac
 	lsls r0, r0, #2
 	str r1, [r4, r0]
 .Lov03_020ec3c4:
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov03_020ec462
 	ldr r0, ov03_data_020ec4e4 @ =0x027e0bac
@@ -4556,7 +4556,7 @@ ov03_func_020ec3ac: @ 0x020ec3ac
 	beq .Lov03_020ec428
 	add r0, sp, #4
 	add r1, sp, #0
-	bl func_02017314
+	bl Touch_GetPos
 	movs r1, #0xda
 	lsls r1, r1, #2
 	ldr r2, [sp, #4]
@@ -4596,7 +4596,7 @@ ov03_func_020ec3ac: @ 0x020ec3ac
 	adds r1, #8
 	adds r0, r4, r0
 	adds r1, r4, r1
-	bl func_02017314
+	bl Touch_GetPos
 	movs r2, #0xda
 	ldr r0, ov03_data_020ec4e8 @ =0x027e0bd4
 	lsls r2, r2, #2
@@ -4616,7 +4616,7 @@ ov03_func_020ec3ac: @ 0x020ec3ac
 	lsls r1, r1, #2
 	str r0, [r4, r1]
 .Lov03_020ec462:
-	bl func_020172a8
+	bl Touch_IsDown
 	cmp r0, #0
 	beq .Lov03_020ec4e0
 	ldr r0, ov03_data_020ec4e4 @ =0x027e0bac
@@ -4712,7 +4712,7 @@ ov03_func_020ec4fc: @ 0x020ec4fc
 	adds r0, r4, #0
 	bl ov03_func_020eba1c
 .Lov03_020ec522:
-	bl func_020172a8
+	bl Touch_IsDown
 	cmp r0, #0
 	beq .Lov03_020ec5ae
 	adds r0, r4, #0
@@ -4721,7 +4721,7 @@ ov03_func_020ec4fc: @ 0x020ec4fc
 	bge .Lov03_020ec5a4
 	add r0, sp, #0x14
 	add r1, sp, #0x10
-	bl func_02017314
+	bl Touch_GetPos
 	movs r1, #0x33
 	lsls r1, r1, #4
 	ldrsh r0, [r4, r1]
@@ -4812,7 +4812,7 @@ ov03_func_020ec5e0: @ 0x020ec5e0
 	adds r5, r0, #0
 	add r0, sp, #0
 	add r1, sp, #4
-	bl func_02017314
+	bl Touch_GetPos
 	adds r0, r5, #0
 	bl Object_StateJustEntered
 	cmp r0, #0
@@ -4834,7 +4834,7 @@ ov03_func_020ec5e0: @ 0x020ec5e0
 	strb r1, [r5, r0]
 	adds3 r0, r0, 1
 	strb r1, [r5, r0]
-	bl func_020172a8
+	bl Touch_IsDown
 	cmp r0, #0
 	beq .Lov03_020ec6ce
 	movs r0, #0xd
@@ -4951,7 +4951,7 @@ ov03_func_020ec6f0: @ 0x020ec6f0
 	adds r5, r0, #0
 	add r0, sp, #8
 	add r1, sp, #0xc
-	bl func_02017314
+	bl Touch_GetPos
 	adds r0, r5, #0
 	bl Object_StateJustEntered
 	cmp r0, #0
@@ -4967,7 +4967,7 @@ ov03_func_020ec6f0: @ 0x020ec6f0
 	ldr r0, [r0]
 	str r0, [r5, r1]
 .Lov03_020ec71c:
-	bl func_020172a8
+	bl Touch_IsDown
 	cmp r0, #0
 	beq .Lov03_020ec7be
 	ldr r0, ov03_data_020ec7cc @ =0x027e0bac
@@ -5576,14 +5576,14 @@ ov03_func_020ecb84: @ 0x020ecb84
 	movs r0, #0
 	str r0, [r4, #0x6c]
 .Lov03_020ecb94:
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov03_020ecbd6
 	adds r0, r4, #0
 	adds r1, r4, #0
 	adds r0, #0x64
 	adds r1, #0x68
-	bl func_02017314
+	bl Touch_GetPos
 	adds r0, r4, #0
 	adds r0, #0xa5
 	ldrb r0, [r0]
@@ -5619,12 +5619,12 @@ ov03_func_020ecbdc: @ 0x020ecbdc
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
-	bl func_020172a8
+	bl Touch_IsDown
 	cmp r0, #0
 	beq .Lov03_020eccca
 	add r0, sp, #0
 	add r1, sp, #4
-	bl func_02017314
+	bl Touch_GetPos
 	movs r0, #0
 	str r0, [r4, #0x6c]
 	str r0, [r4, #0x7c]
@@ -6454,7 +6454,7 @@ ov03_func_020ed198: @ 0x020ed198
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov03_020ed1ee
 	movs r2, #0xd3
@@ -7604,7 +7604,7 @@ ov03_func_020eda88: @ 0x020eda88
 	sub sp, #8
 	adds r5, r0, #0
 	movs r4, #0
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov03_020edac2
 	ldr r3, [r5, #0x18]
@@ -8112,7 +8112,7 @@ ov03_func_020ede78: @ 0x020ede78
 	lsls r0, r0, #2
 	str r1, [r4, r0]
 .Lov03_020ede8c:
-	bl func_020172a8
+	bl Touch_IsDown
 	cmp r0, #0
 	bne .Lov03_020ede9a
 	ldr r0, ov03_data_020edeb8 @ =0x00000265
@@ -8650,7 +8650,7 @@ ov03_func_020ee25c: @ 0x020ee25c
 ov03_func_020ee294: @ 0x020ee294
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov03_020ee2b6
 	movs r1, #0xab

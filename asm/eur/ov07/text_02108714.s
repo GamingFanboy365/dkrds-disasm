@@ -2727,7 +2727,7 @@ ov07_func_02109cd0: @ 0x02109cd0
 	bl func_020459e4
 	cmp r0, #0
 	beq .Lov07_02109dd0
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov07_02109d0c
 	ldr r1, [sp, #0x10]
@@ -2792,7 +2792,7 @@ ov07_func_02109cd0: @ 0x02109cd0
 	adds r0, r7, #0
 	bl sym_0210189c
 	adds r4, r0, #0
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov07_02109dc8
 	movs r0, #0x10
@@ -5232,7 +5232,7 @@ ov07_func_0210afc0: @ 0x0210afc0
 	str r0, [sp, #8]
 	bl Sound_PlayButton3
 .Lov07_0210b0a0:
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov07_0210b11c
 	movs r0, #0x20
@@ -5292,7 +5292,7 @@ ov07_func_0210afc0: @ 0x0210afc0
 	blt .Lov07_0210b0ee
 	b .Lov07_0210b1c6
 .Lov07_0210b11c:
-	bl func_020175b4
+	bl Touch_IsDown
 	cmp r0, #0
 	beq .Lov07_0210b1c6
 	movs r0, #0x57
@@ -6339,7 +6339,7 @@ ov07_func_0210b794: @ 0x0210b794
 	bl KeyRepeat_Update
 	adds r6, r0, #0
 	movs r7, #0
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov07_0210b96e
 	adds r5, r7, #0

@@ -1018,7 +1018,7 @@ ov02_func_020e29c0: @ 0x020e29c0
 .Lov02_020e2a30:
 	ldr r0, ov02_data_020e2c78 @ =0x00000588
 	ldr r7, [r4, r0]
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov02_020e2a56
 	movs r0, #0xc
@@ -1051,7 +1051,7 @@ ov02_func_020e29c0: @ 0x020e29c0
 .Lov02_020e2a76:
 	ldr r0, ov02_data_020e2c7c @ =0x0000058c
 	ldr r7, [r4, r0]
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov02_020e2a9c
 	movs r0, #0xc
@@ -1102,7 +1102,7 @@ ov02_func_020e29c0: @ 0x020e29c0
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r6, [r7, r0]
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov02_020e2b54
 	movs r0, #0x18
@@ -1138,7 +1138,7 @@ ov02_func_020e29c0: @ 0x020e29c0
 	movs r0, #0x5b
 	lsls r0, r0, #4
 	ldr r6, [r7, r0]
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov02_020e2b54
 	movs r0, #0x18
@@ -3383,7 +3383,7 @@ ov02_func_020e4048: @ 0x020e4048
 	bl Sprite_SetFlags
 	b .Lov02_020e44aa
 .Lov02_020e40f4:
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	bne .Lov02_020e4102
 	cmp r4, #0
@@ -3578,7 +3578,7 @@ ov02_func_020e4048: @ 0x020e4048
 	movs r6, #1
 	b .Lov02_020e44aa
 .Lov02_020e428c:
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	bne .Lov02_020e4298
 	cmp r4, #0
@@ -3738,7 +3738,7 @@ ov02_data_020e4398: @ 0x020e4398
 	movs r6, #1
 	b .Lov02_020e44aa
 .Lov02_020e43d2:
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	bne .Lov02_020e43de
 	cmp r4, #0
@@ -5315,7 +5315,7 @@ ov02_func_020e5078: @ 0x020e5078
 	bne .Lov02_020e50a4
 	movs r0, #0
 	adds r1, r0, #0
-	bl func_020171d0
+	bl Touch_Update
 	ldr r0, ov02_data_020e50a8 @ =0x00000456
 	movs r1, #1
 	strb r1, [r4, r0]

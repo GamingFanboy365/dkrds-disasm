@@ -230,12 +230,12 @@
 	.thumb_set func_02016b88, 0x02016b89
 	.thumb_set func_02016c30, 0x02016c31
 	.thumb_set func_02016d04, 0x02016d05
-	.thumb_set func_0201716c, 0x0201716d
-	.thumb_set func_020171d0, 0x020171d1
-	.thumb_set func_020172a8, 0x020172a9
-	.thumb_set func_020172b4, 0x020172b5
+	.thumb_set Touch_Init, 0x0201716d
+	.thumb_set Touch_Update, 0x020171d1
+	.thumb_set Touch_IsDown, 0x020172a9
+	.thumb_set Touch_JustTouched, 0x020172b5
 	.thumb_set func_020172c0, 0x020172c1
-	.thumb_set func_02017314, 0x02017315
+	.thumb_set Touch_GetPos, 0x02017315
 	.thumb_set func_02017aec, 0x02017aed
 	.thumb_set func_02017b68, 0x02017b69
 	.thumb_set Vram_AssignBanks, 0x02017b91

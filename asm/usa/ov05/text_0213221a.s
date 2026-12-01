@@ -3349,7 +3349,7 @@ ov05_func_02133e10: @ 0x02133e10
 	ldr r1, ov05_data_02133e3c @ =0x02147328
 	ldr r2, ov05_data_02133e40 @ =0x00000738
 	movs r0, #0
-	blx func_02074acc
+	blx MIi_CpuClear32
 	pop {r3, r4, r5, r6, r7, pc}
 ov05_data_02133e3c: @ 0x02133e3c
 	.word 0x02147328

@@ -6404,7 +6404,7 @@ func_020779ea: @ 0x020779ea
 	str r0, [r1, #0x1c]
 	add r1, sp, #0x18
 	movs r2, #4
-	blx func_02074acc
+	blx MIi_CpuClear32
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -7035,8 +7035,8 @@ data_020781b8: @ 0x020781b8
 data_020781bc: @ 0x020781bc
 	.word 0x027fffaa
 
-	thumb_func_start func_020781c0
-func_020781c0: @ 0x020781c0
+	thumb_func_start TP_Init
+TP_Init: @ 0x020781c0
 	push {r3, r4, r5, lr}
 	ldr r0, data_02078200 @ =0x020da5f0
 	ldrh r1, [r0]
@@ -7073,8 +7073,8 @@ data_02078200: @ 0x02078200
 data_02078204: @ 0x02078204
 	.word func_02078050
 
-	thumb_func_start func_02078208
-func_02078208: @ 0x02078208
+	thumb_func_start TP_GetUserInfo
+TP_GetUserInfo: @ 0x02078208
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r7, r0, #0
@@ -7138,8 +7138,8 @@ func_02078208: @ 0x02078208
 data_0207827c: @ 0x0207827c
 	.word 0x027ffc80
 
-	thumb_func_start func_02078280
-func_02078280: @ 0x02078280
+	thumb_func_start TP_SetCalibrateParam
+TP_SetCalibrateParam: @ 0x02078280
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	bne .L0207828e
@@ -7234,8 +7234,8 @@ data_02078328: @ 0x02078328
 data_0207832c: @ 0x0207832c
 	.word 0x040002a0
 
-	thumb_func_start func_02078330
-func_02078330: @ 0x02078330
+	thumb_func_start TP_RequestSamplingAsync
+TP_RequestSamplingAsync: @ 0x02078330
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
@@ -7312,8 +7312,8 @@ func_02078390: @ 0x02078390
 data_020783bc: @ 0x020783bc
 	.word 0x020da5f0
 
-	thumb_func_start func_020783c0
-func_020783c0: @ 0x020783c0
+	thumb_func_start TP_WaitCalibratedResult
+TP_WaitCalibratedResult: @ 0x020783c0
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1

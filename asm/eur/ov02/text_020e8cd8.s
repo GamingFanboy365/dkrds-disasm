@@ -520,10 +520,10 @@ ov02_func_020e90e4: @ 0x020e90e4
 	cmp r0, #0
 	add r0, sp, #0xc
 	beq .Lov02_020e9102
-	bl func_020174dc
+	bl Touch_Update
 	b .Lov02_020e9106
 .Lov02_020e9102:
-	bl func_02017620
+	bl Touch_GetPos
 .Lov02_020e9106:
 	movs r0, #0xde
 	lsls r0, r0, #2
@@ -562,10 +562,10 @@ ov02_func_020e90e4: @ 0x020e90e4
 	bgt .Lov02_020e9134
 	b .Lov02_020e9286
 .Lov02_020e9146:
-	bl func_020175b4
+	bl Touch_IsDown
 	cmp r0, #0
 	beq .Lov02_020e9238
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	bne .Lov02_020e9158
 	b .Lov02_020e9286
@@ -728,7 +728,7 @@ ov02_func_020e90e4: @ 0x020e90e4
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl ov02_func_020e8cd8
-	bl func_020175b4
+	bl Touch_IsDown
 	cmp r0, #0
 	bne .Lov02_020e9332
 	movs r0, #0xb7

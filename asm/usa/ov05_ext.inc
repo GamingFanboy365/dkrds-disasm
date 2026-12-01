@@ -215,8 +215,8 @@
 	.type MIi_CpuClear16, %function
 	.set MIi_CpuCopy16, 0x02074ab0
 	.type MIi_CpuCopy16, %function
-	.set func_02074acc, 0x02074acc
-	.type func_02074acc, %function
+	.set MIi_CpuClear32, 0x02074acc
+	.type MIi_CpuClear32, %function
 	.set MIi_CpuClearFast, 0x02074ae0
 	.type MIi_CpuClearFast, %function
 	.set MIi_CpuCopyFast, 0x02074b2c
@@ -247,9 +247,9 @@
 	.thumb_set func_02077850, 0x02077851
 	.thumb_set func_020778d0, 0x020778d1
 	.thumb_set func_02077968, 0x02077969
-	.thumb_set func_020781c0, 0x020781c1
-	.thumb_set func_02078208, 0x02078209
-	.thumb_set func_02078280, 0x02078281
+	.thumb_set TP_Init, 0x020781c1
+	.thumb_set TP_GetUserInfo, 0x02078209
+	.thumb_set TP_SetCalibrateParam, 0x02078281
 	.thumb_set func_020783d4, 0x020783d5
 	.thumb_set func_0207847c, 0x0207847d
 	.thumb_set func_020784dc, 0x020784dd

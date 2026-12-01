@@ -2090,7 +2090,7 @@ func_0202524c: @ 0x0202524c
 	ldr r0, [r5, #0x2c]
 	cmp r0, #0
 	bne .L020252b2
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .L020252b2
 	movs r0, #2
@@ -7098,13 +7098,13 @@ func_02027944: @ 0x02027944
 	adds r4, r0, #0
 	add r0, sp, #4
 	add r1, sp, #0
-	bl func_02017314
+	bl Touch_GetPos
 	adds r0, r4, #0
 	adds r0, #0xf4
 	ldrb r0, [r0]
 	cmp r0, #1
 	bne .L020279b2
-	bl func_020172a8
+	bl Touch_IsDown
 	cmp r0, #0
 	beq .L02027984
 	adds r0, r4, #0
@@ -7148,7 +7148,7 @@ func_02027944: @ 0x02027944
 	str r0, [r4]
 	pop {r4, pc}
 .L020279b2:
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .L020279d4
 	adds r0, r4, #0
@@ -7413,8 +7413,8 @@ func_02027bbc: @ 0x02027bbc
 	adds r4, r0, #0
 	add r0, sp, #4
 	add r1, sp, #0
-	bl func_020171d0
-	bl func_020172a8
+	bl Touch_Update
+	bl Touch_IsDown
 	cmp r0, #0
 	beq .L02027c54
 	ldr r1, [sp, #4]
@@ -7488,7 +7488,7 @@ func_02027bbc: @ 0x02027bbc
 	str r0, [r4]
 	pop {r4, pc}
 .L02027c54:
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .L02027c76
 	ldr r1, [sp, #4]

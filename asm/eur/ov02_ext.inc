@@ -254,10 +254,10 @@
 	.thumb_set func_02016e94, 0x02016e95
 	.thumb_set func_02016f3c, 0x02016f3d
 	.thumb_set func_02017010, 0x02017011
-	.thumb_set func_020174dc, 0x020174dd
-	.thumb_set func_020175b4, 0x020175b5
-	.thumb_set func_020175c0, 0x020175c1
-	.thumb_set func_02017620, 0x02017621
+	.thumb_set Touch_Update, 0x020174dd
+	.thumb_set Touch_IsDown, 0x020175b5
+	.thumb_set Touch_JustTouched, 0x020175c1
+	.thumb_set Touch_GetPos, 0x02017621
 	.thumb_set func_02017660, 0x02017661
 	.thumb_set func_02017670, 0x02017671
 	.thumb_set func_02017690, 0x02017691

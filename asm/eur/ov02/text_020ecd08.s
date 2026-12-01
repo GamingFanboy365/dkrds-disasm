@@ -36,7 +36,7 @@ ov02_func_020ecd08: @ 0x020ecd08
 	cmp r0, #0
 	beq .Lov02_020ecd98
 .Lov02_020ecd46:
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov02_020ecd98
 	ldr r0, [r4, #0x1c]

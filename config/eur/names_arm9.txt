@@ -392,3 +392,15 @@
 0x0201d758 SoundRef_Clear
 0x0201dff4 Sound_IsPlaying
 0x0201e054 Sound_Stop
+# propagated from usa arm9 by fingerprint
+0x02017478 Touch_Init
+0x020174c8 Touch_RequestSample
+0x020174dc Touch_Update
+0x020175b4 Touch_IsDown
+0x020175c0 Touch_JustTouched
+0x02017620 Touch_GetPos
+0x020798bc TP_Init
+0x02079904 TP_GetUserInfo
+0x0207997c TP_SetCalibrateParam
+0x02079a2c TP_RequestSamplingAsync
+0x02079abc TP_WaitCalibratedResult

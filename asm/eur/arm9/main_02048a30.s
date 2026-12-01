@@ -3876,7 +3876,7 @@ func_0204a814: @ 0x0204a814
 	str r1, [sp, #8]
 	str r2, [sp, #0xc]
 	str r0, [sp, #0x18]
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	bne .L0204a82c
 	b .L0204a9ee
@@ -5611,13 +5611,13 @@ func_0204b5b0: @ 0x0204b5b0
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .L0204b5fa
 	add r0, sp, #4
 	add r1, sp, #0
-	bl func_02017620
-	bl func_020175c0
+	bl Touch_GetPos
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .L0204b5fa
 	ldr r1, [sp, #4]
@@ -6970,7 +6970,7 @@ func_0204c454: @ 0x0204c454
 	adds r5, r0, #0
 	adds r4, r1, #0
 	adds r6, r2, #0
-	bl func_020175c0
+	bl Touch_JustTouched
 	cmp r0, #0
 	bne .L0204c47e
 	adds r0, r5, #0

@@ -4790,7 +4790,7 @@ ov05_func_021388f4: @ 0x021388f4
 	str r1, [r0]
 	movs r0, #0
 	movs r2, #0x18
-	blx func_02074acc
+	blx MIi_CpuClear32
 	ldr r0, ov05_data_021389f4 @ =0x02147b38
 	ldr r1, [r0]
 	ldr r0, [r4]
@@ -4825,22 +4825,22 @@ ov05_func_021388f4: @ 0x021388f4
 	ldr r1, ov05_data_021389fc @ =0x02147b28
 	ldr r1, [r1]
 	ldr r2, ov05_data_021389f8 @ =0x00000d18
-	blx func_02074acc
+	blx MIi_CpuClear32
 	movs r0, #0
 	ldr r1, ov05_data_02138a04 @ =0x02147b2c
 	ldr r1, [r1]
 	ldr r2, ov05_data_02138a00 @ =0x00002300
-	blx func_02074acc
+	blx MIi_CpuClear32
 	movs r0, #0
 	ldr r1, ov05_data_02138a08 @ =0x02147b30
 	ldr r1, [r1]
 	movs r2, #0x58
-	blx func_02074acc
+	blx MIi_CpuClear32
 	movs r0, #0
 	ldr r1, ov05_data_02138a0c @ =0x02147b34
 	ldr r1, [r1]
 	movs r2, #0xc
-	blx func_02074acc
+	blx MIi_CpuClear32
 	ldr r0, ov05_data_021389fc @ =0x02147b28
 	ldr r0, [r0]
 	ldrb r2, [r4, #8]
@@ -4991,13 +4991,13 @@ ov05_func_02138a1c: @ 0x02138a1c
 	adds r1, #0x28
 	str r1, [sp]
 	movs r2, #4
-	blx func_02074acc
+	blx MIi_CpuClear32
 	movs r0, #0
 	ldr r2, ov05_data_02138ad0 @ =0x00000780
 	ldr r1, [sp, #4]
 	adds r1, r1, r2
 	movs r2, #0xc0
-	blx func_02074acc
+	blx MIi_CpuClear32
 	add sp, #0xd4
 	pop {r4, r5, r6, r7, pc}
 ov05_data_02138ac8: @ 0x02138ac8
@@ -6840,7 +6840,7 @@ ov05_func_0213983c: @ 0x0213983c
 	ldr r1, ov05_data_021398a8 @ =0x00000300
 	adds r1, r4, r1
 	ldr r2, ov05_data_021398ac @ =0x00000144
-	blx func_02074acc
+	blx MIi_CpuClear32
 	adds r0, r4, #0
 	bl ov05_func_021397b4
 	ldr r1, ov05_data_021398b0 @ =0x00000d10
@@ -6860,7 +6860,7 @@ ov05_func_0213983c: @ 0x0213983c
 	ldr r1, ov05_data_021398a8 @ =0x00000300
 	adds r1, r4, r1
 	ldr r2, ov05_data_021398ac @ =0x00000144
-	blx func_02074acc
+	blx MIi_CpuClear32
 	movs r1, #0
 	ldr r0, ov05_data_021398b4 @ =0x00000d0f
 	strb r1, [r4, r0]

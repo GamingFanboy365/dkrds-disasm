@@ -442,3 +442,16 @@
 0x02018268 Input_HasHandler
 0x0201829c Input_Read             # (input, handler): pressed/held minus keys claimed (+0x0E mask) by higher-priority handlers
 0x020183d0 KeyRepeat_Update       # (state, held, dt) -> fire? ; initial delay +0x08, repeat interval +0x0C
+0x02074acc MIi_CpuClear32         # (value, dst, bytes)
+# touch screen (state at 0x020B15F0: prev x/y +0x0C/+0x10, x/y +0x14/+0x18, down +0x1C, just touched +0x1D)
+0x020781c0 TP_Init
+0x02078208 TP_GetUserInfo         # calibration from the firmware user settings (0x027FFC80)
+0x02078280 TP_SetCalibrateParam
+0x02078330 TP_RequestSamplingAsync
+0x020783c0 TP_WaitCalibratedResult
+0x0201716c Touch_Init
+0x020171bc Touch_RequestSample
+0x020171d0 Touch_Update           # (&x, &y)
+0x02017314 Touch_GetPos           # (&x, &y) -> nonzero while touching
+0x020172a8 Touch_IsDown
+0x020172b4 Touch_JustTouched

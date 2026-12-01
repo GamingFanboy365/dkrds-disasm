@@ -3821,7 +3821,7 @@ func_0207ee24: @ 0x0207ee24
 	str r6, [r0, #0xc]
 	movs r0, #0
 	adds r1, r4, #0
-	blx func_02074acc
+	blx MIi_CpuClear32
 	movs r2, #0x4d
 	movs r0, #0
 	adds r1, r6, #0

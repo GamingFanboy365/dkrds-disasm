@@ -8209,7 +8209,7 @@ func_0201ff4c: @ 0x0201ff4c
 	ldr r2, [sp]
 	movs r0, #0
 	adds r1, #0xc
-	blx func_02074acc
+	blx MIi_CpuClear32
 	adds r6, #0xc
 	add sp, #0x14
 	adds r0, r6, #0

@@ -373,7 +373,7 @@ ov01_func_020e2204: @ 0x020e2204
 	movs r2, #0
 	bl func_0201d060
 .Lov01_020e2554:
-	bl func_0201716c
+	bl Touch_Init
 	ldr r0, ov01_data_020e25d8 @ =0x00000694
 	ldr r0, [r4, r0]
 	cmp r0, #0
@@ -768,7 +768,7 @@ ov01_func_020e2844: @ 0x020e2844
 	adds r0, r4, r1
 	adds3 r1, r1, 4
 	adds r1, r4, r1
-	bl func_020171d0
+	bl Touch_Update
 	adds r0, r4, #0
 	adds r0, #0x44
 	movs r1, #0
@@ -6561,7 +6561,7 @@ ov01_func_020e5450: @ 0x020e5450
 .Lov01_020e5574:
 	add r0, sp, #0x18
 	add r1, sp, #0x14
-	bl func_02017314
+	bl Touch_GetPos
 	adds r1, r5, #0
 	ldr r0, ov01_data_020e57ac @ =0x027e0c48
 	adds r1, #0x48
@@ -6598,7 +6598,7 @@ ov01_func_020e5450: @ 0x020e5450
 	movs r2, #2
 	bl KeyRepeat_Update
 	adds r4, r0, #0
-	bl func_020172b4
+	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov01_020e568e
 	adds r0, r5, #0
