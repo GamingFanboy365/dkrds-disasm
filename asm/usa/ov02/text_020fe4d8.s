@@ -458,7 +458,7 @@ ov02_func_020fe7c4: @ 0x020fe7c4
 	adds r3, r3, r4
 	adds3 r3, r3, 1
 	lsls r3, r3, #0xc
-	bl func_0200eeec
+	bl Object_Spawn
 	str r0, [r6]
 	adds r0, #0xb8
 	movs r1, #0
@@ -483,7 +483,7 @@ ov02_func_020fe7c4: @ 0x020fe7c4
 	ldr r0, [r0]
 	ldr r1, [r4, #4]
 	lsls r3, r3, #0xc
-	bl func_0200eeec
+	bl Object_Spawn
 	str r0, [r5]
 	cmp r7, #2
 	bne .Lov02_020fe8aa
@@ -492,7 +492,7 @@ ov02_func_020fe7c4: @ 0x020fe7c4
 	ldr r0, [r5]
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_01ffb100
+	bl Object_SetScale
 .Lov02_020fe8aa:
 	adds3 r7, r7, 1
 	adds3 r5, r5, 4

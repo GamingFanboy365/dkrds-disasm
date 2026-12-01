@@ -39,6 +39,7 @@ ov03_func_020e62a0 0x020e62a0 thumb
 ov03_func_020e62cc 0x020e62cc thumb
 ov03_func_020e6364 0x020e6364 thumb
 ov03_func_020e6390 0x020e6390 thumb
+ov03_func_020e657c 0x020e657c thumb
 ov03_func_020e662c 0x020e662c thumb
 ov03_func_020e6750 0x020e6750 thumb
 ov03_func_020e6778 0x020e6778 thumb

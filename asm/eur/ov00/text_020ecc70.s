@@ -760,6 +760,9 @@ ov00_func_020ed208: @ 0x020ed208
 	adds r0, r4, #0
 	bl func_0205ac04
 	movs r0, #0x43
+
+	thumb_func_start ov00_func_020ed228
+ov00_func_020ed228: @ 0x020ed228
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	bl func_02017010
@@ -1250,7 +1253,7 @@ ov00_func_020ed604: @ 0x020ed604
 	ldr r1, [r3, #8]
 	ldr r2, [r3, #0xc]
 	ldr r3, [r3, #0x10]
-	bl func_01ffb0b0
+	bl Object_SetPosition
 	adds r0, r4, #0
 	bl ov00_func_020ed5c0
 .Lov00_020ed61e:
@@ -1372,7 +1375,7 @@ ov00_func_020ed638: @ 0x020ed638
 	movs r3, #0
 .Lov00_020ed6f4:
 	cmp r3, #0
-	bne .Lov00_020ed710
+	bne ov00_func_020ed710
 	adds r5, #0xec
 	ldr r0, [r5]
 	lsls r1, r0, #2
@@ -1380,12 +1383,14 @@ ov00_func_020ed638: @ 0x020ed638
 	ldr r0, [r0, r1]
 	ldr r0, [r0, #0x10]
 	cmp r4, r0
-	bne .Lov00_020ed710
+	bne ov00_func_020ed710
 	add sp, #0x18
 	movs r0, #0
 	pop {r4, r5, r6, r7}
 	bx lr
-.Lov00_020ed710:
+
+	thumb_func_start ov00_func_020ed710
+ov00_func_020ed710: @ 0x020ed710
 	ldr r0, ov00_data_020ed740 @ =0x027e0c48
 	lsls r1, r4, #2
 	ldr r1, [r0, r1]
@@ -2191,7 +2196,7 @@ ov00_func_020edcc0: @ 0x020edcc0
 	cmp r1, r0
 	bne .Lov00_020eddba
 	bl func_01ffb07c
-	bl func_0200ed48
+	bl Object_NewHandle
 	adds r5, r0, #0
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -2283,7 +2288,7 @@ ov00_func_020eddec: @ 0x020eddec
 	adds r0, r4, #0
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_01ffb100
+	bl Object_SetScale
 	adds r0, r4, #0
 	bl ov00_func_020ee0cc
 	adds r0, r4, #0
@@ -4476,7 +4481,7 @@ ov00_func_020eef1c: @ 0x020eef1c
 	ldr r1, [r3, #8]
 	ldr r2, [r3, #0xc]
 	ldr r3, [r3, #0x10]
-	bl func_01ffb0b0
+	bl Object_SetPosition
 	movs r1, #0
 	movs r0, #0x43
 	ldr r3, ov00_data_020eef50 @ =0x020fb09c
@@ -5891,7 +5896,7 @@ ov00_func_020ef940: @ 0x020ef940
 	movs r1, #0xec
 	movs r2, #2
 	str r3, [sp, #4]
-	bl func_0200eee0
+	bl Object_Spawn
 	adds r0, r4, #0
 	movs r1, #0x13
 	bl ov00_func_020f0bb0
@@ -6748,6 +6753,9 @@ ov00_func_020f0140: @ 0x020f0140
 	sub sp, #0x7c
 	movs r1, #0
 	adds r6, r0, #0
+
+	thumb_func_start ov00_func_020f0148
+ov00_func_020f0148: @ 0x020f0148
 	str r1, [sp, #0x28]
 	bl ov00_func_020f10d0
 	ldr r0, ov00_data_020f0440 @ =0x000007ac
@@ -7777,6 +7785,9 @@ ov00_func_020f0770: @ 0x020f0770
 	str r0, [sp, #4]
 	ldr r0, ov00_data_020f0aac @ =0x027e0bb4
 	ldr r1, ov00_data_020f0ab0 @ =0x00000cfe
+
+	thumb_func_start ov00_func_020f093c
+ov00_func_020f093c: @ 0x020f093c
 	ldr r0, [r0]
 	adds r2, r1, #1
 	movs r3, #0x70

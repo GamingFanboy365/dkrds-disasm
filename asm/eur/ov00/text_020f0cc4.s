@@ -1088,7 +1088,7 @@ ov00_func_020f1380: @ 0x020f1380
 	movs r2, #4
 	ldr r0, [r0]
 	movs r3, #0
-	bl func_0200ede8
+	bl ObjectManager_SpawnInternal
 	adds r1, r0, #0
 	adds r0, #0xc4
 	str r4, [r0]
@@ -1228,7 +1228,7 @@ ov00_func_020f15c4: @ 0x020f15c4
 	cmp r0, #0x28
 	bgt .Lov00_020f1668
 	bl func_01ffb07c
-	bl func_0200ed48
+	bl Object_NewHandle
 	adds r6, r0, #0
 	adds r0, r5, #0
 	adds r1, r4, #0
@@ -3615,7 +3615,7 @@ ov00_func_020f2c54: @ 0x020f2c54
 	movs r1, #0xec
 	movs r2, #2
 	str r3, [sp, #4]
-	bl func_0200eee0
+	bl Object_Spawn
 	movs r0, #0
 	bl func_02051390
 	ldr r0, ov00_data_020f304c @ =0x0000071c
@@ -3814,7 +3814,7 @@ ov00_func_020f305c: @ 0x020f305c
 	ldr r0, [r0]
 	lsls r1, r1, #2
 	movs r2, #4
-	bl func_0200eee0
+	bl Object_Spawn
 	ldr r1, ov00_data_020f33a8 @ =0x000006a4
 	str r0, [r4, r1]
 	ldr r0, ov00_data_020f33ac @ =0x027e0be8
@@ -3948,7 +3948,7 @@ ov00_func_020f305c: @ 0x020f305c
 	adds r1, #0x45
 	movs r2, #4
 	movs r3, #0xe8
-	bl func_0200eee0
+	bl Object_Spawn
 	ldr r1, ov00_data_020f33c8 @ =0x000006dc
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
@@ -6227,7 +6227,7 @@ ov00_func_020f43a8: @ 0x020f43a8
 	ldr r0, [r0]
 	movs r1, #0xee
 	movs r2, #4
-	bl func_0200eee0
+	bl Object_Spawn
 	ldr r1, ov00_data_020f45a4 @ =0x0000110f
 	str r0, [r5, #0x10]
 	bl func_02052998

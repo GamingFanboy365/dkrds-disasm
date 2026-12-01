@@ -77,7 +77,7 @@ ov02_func_020e8d30: @ 0x020e8d30
 	lsls r1, r1, #0xc
 	lsls r2, r2, #0xc
 	movs r3, #0
-	bl func_01ffb0b0
+	bl Object_SetPosition
 	movs r0, #0xdd
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
@@ -815,7 +815,14 @@ ov02_data_020e9338: @ 0x020e9338
 ov02_data_020e933c: @ 0x020e933c
 	.word ov02_data_021028c0
 ov02_data_020e9340: @ 0x020e9340
-	.word 0x020d352c, 0x30741840, 0x47707800
+	.word 0x020d352c
+
+	thumb_func_start ov02_func_020e9344
+ov02_func_020e9344: @ 0x020e9344
+	adds r0, r0, r1
+	adds r0, #0x74
+	ldrb r0, [r0]
+	bx lr
 
 	thumb_func_start ov02_func_020e934c
 ov02_func_020e934c: @ 0x020e934c
@@ -852,7 +859,16 @@ ov02_func_020e9378: @ 0x020e9378
 	bx lr
 	.byte 0xc0, 0x46
 ov02_data_020e9388: @ 0x020e9388
-	.word ov02_data_021028c4, 0x480100c1, 0x47705840, ov02_data_021028c0
+	.word ov02_data_021028c4
+
+	thumb_func_start ov02_func_020e938c
+ov02_func_020e938c: @ 0x020e938c
+	lsls r1, r0, #3
+	ldr r0, ov02_data_020e9394 @ =0x021028c0
+	ldr r0, [r0, r1]
+	bx lr
+ov02_data_020e9394: @ 0x020e9394
+	.word ov02_data_021028c0
 
 	thumb_func_start ov02_func_020e9398
 ov02_func_020e9398: @ 0x020e9398
@@ -2682,7 +2698,7 @@ ov02_data_020ea368: @ 0x020ea368
 	ldr r1, ov02_data_020ea75c @ =0x00000142
 	ldr r0, [r0]
 	lsls r3, r2, #0x11
-	bl func_0200eee0
+	bl Object_Spawn
 	ldr r1, ov02_data_020ea760 @ =0x0000067c
 	adds r6, r0, #0
 	ldr r1, [r5, r1]
@@ -2703,7 +2719,7 @@ ov02_data_020ea368: @ 0x020ea368
 	ldr r0, ov02_data_020ea758 @ =0x027e0ba4
 	lsls r3, r2, #0x11
 	ldr r0, [r0]
-	bl func_0200eee0
+	bl Object_Spawn
 	movs r1, #0x1a
 	lsls r1, r1, #6
 	ldr r1, [r5, r1]
@@ -2809,6 +2825,9 @@ ov02_data_020ea368: @ 0x020ea368
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .Lov02_020ea6b2
+
+	thumb_func_start ov02_func_020ea6a8
+ov02_func_020ea6a8: @ 0x020ea6a8
 	cmp r0, #1
 	beq .Lov02_020ea6b8
 	cmp r0, #2
@@ -2961,7 +2980,7 @@ ov02_data_020ea78c: @ 0x020ea78c
 	adds r0, r5, #0
 	adds r0, #0x3c
 	lsls r3, r2, #0x11
-	bl func_0200eee0
+	bl Object_Spawn
 	movs r2, #2
 	movs r1, #0x65
 	adds r4, r0, #0
@@ -2979,12 +2998,12 @@ ov02_data_020ea78c: @ 0x020ea78c
 	lsls r1, r1, #0xc
 	lsls r2, r2, #0x13
 	movs r3, #0
-	bl func_01ffb108
+	bl Object_SetRotation
 	adds r0, r4, #0
 	adds r1, r6, #0
 	adds r2, r6, #0
 	adds r3, r6, #0
-	bl func_01ffb100
+	bl Object_SetScale
 	adds r0, r4, #0
 	ldr r2, [r0]
 	movs r1, #0

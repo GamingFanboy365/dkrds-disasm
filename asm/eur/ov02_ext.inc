@@ -2,10 +2,10 @@
 	.thumb_set func_01ffb060, 0x01ffb061
 	.thumb_set func_01ffb07c, 0x01ffb07d
 	.thumb_set func_01ffb09c, 0x01ffb09d
-	.thumb_set func_01ffb0b0, 0x01ffb0b1
+	.thumb_set Object_SetPosition, 0x01ffb0b1
 	.thumb_set func_01ffb0b8, 0x01ffb0b9
-	.thumb_set func_01ffb100, 0x01ffb101
-	.thumb_set func_01ffb108, 0x01ffb109
+	.thumb_set Object_SetScale, 0x01ffb101
+	.thumb_set Object_SetRotation, 0x01ffb109
 	.thumb_set func_01ffb110, 0x01ffb111
 	.set func_01ffb160, 0x01ffb160
 	.type func_01ffb160, %function
@@ -166,7 +166,7 @@
 	.thumb_set func_0200e894, 0x0200e895
 	.thumb_set func_0200e964, 0x0200e965
 	.thumb_set func_0200e9a4, 0x0200e9a5
-	.thumb_set func_0200eee0, 0x0200eee1
+	.thumb_set Object_Spawn, 0x0200eee1
 	.thumb_set func_0200ef4c, 0x0200ef4d
 	.thumb_set func_0200ef8c, 0x0200ef8d
 	.thumb_set func_0200efac, 0x0200efad

@@ -532,7 +532,7 @@ ov01_data_020e4f34: @ 0x020e4f34
 	movs r1, #0xec
 	movs r2, #2
 	str r3, [sp, #4]
-	bl func_0200eee0
+	bl Object_Spawn
 	bl func_0201bbac
 	movs r0, #0xfa
 	lsls r0, r0, #4
@@ -569,7 +569,7 @@ ov01_data_020e4f34: @ 0x020e4f34
 	ldr r0, ov01_data_020e5148 @ =0x027e0ba4
 	movs r2, #4
 	ldr r0, [r0]
-	bl func_0200eee0
+	bl Object_Spawn
 	str r5, [r0, #0x3c]
 	ldr r0, [sp, #8]
 	adds3 r6, r6, 1
@@ -601,11 +601,11 @@ ov01_data_020e4f34: @ 0x020e4f34
 	ldr r0, [r0]
 	lsls r1, r1, #2
 	movs r2, #4
-	bl func_0200eee0
+	bl Object_Spawn
 	b .Lov01_020e5064
 .Lov01_020e5052:
 	movs r0, #0
-	bl func_0200ed48
+	bl Object_NewHandle
 	adds r2, r0, #0
 	ldr r0, ov01_data_020e5148 @ =0x027e0ba4
 	adds r1, r5, #0
@@ -623,7 +623,7 @@ ov01_data_020e4f34: @ 0x020e4f34
 	bl func_0200ea30
 	adds r5, r0, #0
 	movs r0, #0
-	bl func_0200ed48
+	bl Object_NewHandle
 	adds r2, r0, #0
 	ldr r0, ov01_data_020e5148 @ =0x027e0ba4
 	adds r1, r5, #0
@@ -649,7 +649,7 @@ ov01_data_020e4f34: @ 0x020e4f34
 	cmp r0, #0
 	beq .Lov01_020e50cc
 	bl func_01ffb07c
-	bl func_0200ed48
+	bl Object_NewHandle
 	adds r2, r0, #0
 	ldr r0, ov01_data_020e5148 @ =0x027e0ba4
 	adds r1, r5, #0
@@ -3096,7 +3096,7 @@ ov01_func_020e63e4: @ 0x020e63e4
 	adds r0, r5, #0
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_01ffb100
+	bl Object_SetScale
 	movs r1, #0x55
 	lsls r1, r1, #2
 	adds r0, r5, #0
@@ -5529,7 +5529,7 @@ ov01_func_020e7700: @ 0x020e7700
 	ldr r0, [r0]
 	movs r1, #0xee
 	movs r2, #1
-	bl func_0200eee0
+	bl Object_Spawn
 	str r0, [r4, #0x7c]
 	movs r1, #1
 	adds r0, #0xcc
@@ -6298,7 +6298,7 @@ ov01_func_020e7c64: @ 0x020e7c64
 	adds r0, r5, #0
 	movs r2, #4
 	str r3, [sp, #4]
-	bl func_0200eee0
+	bl Object_Spawn
 	adds r5, r0, #0
 	ldr r0, ov01_data_020e7cf8 @ =0x020d3534
 	movs r1, #0
@@ -7668,7 +7668,7 @@ ov01_func_020e8728: @ 0x020e8728
 	ldr r0, [r0]
 	movs r1, #0xee
 	movs r2, #4
-	bl func_0200eee0
+	bl Object_Spawn
 	str r0, [r4, #0x2c]
 	ldr r1, [r4, #0x30]
 	bl func_020529a8
@@ -8185,7 +8185,7 @@ ov01_func_020e8a28: @ 0x020e8a28
 	ldr r3, [r4, #0x20]
 	ldr r0, [r0]
 	movs r2, #4
-	bl func_0200eee0
+	bl Object_Spawn
 	movs r1, #0x9b
 	lsls r1, r1, #2
 	str r0, [r4, r1]

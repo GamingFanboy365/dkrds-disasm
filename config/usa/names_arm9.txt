@@ -209,3 +209,12 @@
 0x0200fec4 Math_Clamp             # (x, lo, hi)
 0x02044070 Sound_PlayPress        # SE 285 SE_press1 (menu button press)
 0x0200e0cc Asset_GetThunk         # tail-calls Asset_Get
+# game objects
+0x0205a5e0 Object_CreateByType    # switch over 351 types: operator_new(size) + class constructor (tools/objects.py)
+0x0200eeec Object_Spawn           # (manager, type, ...) -> handle; position/scale/rotation set, added to manager
+0x0200edf4 ObjectManager_SpawnInternal
+0x0200ef1c ObjectManager_Add
+0x0200ed54 Object_NewHandle       # running counter | (kind + 1) << 28
+0x01ffb0b0 Object_SetPosition     # +0x20 x, y, z
+0x01ffb100 Object_SetScale        # +0x2C
+0x01ffb108 Object_SetRotation     # +0x38

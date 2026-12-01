@@ -1204,7 +1204,7 @@ func_02038cec: @ 0x02038cec
 	ldr r0, [r4, r0]
 	adds r2, r2, r3
 	mov r3, ip
-	bl func_01ffb0b0
+	bl Object_SetPosition
 	movs r2, #0x93
 	lsls r2, r2, #2
 	ldr r0, [r4, r2]
@@ -1329,7 +1329,7 @@ func_02038e54: @ 0x02038e54
 	ldr r1, [sp]
 	ldr r2, [sp, #4]
 	ldr r3, [sp, #8]
-	bl func_01ffb0b0
+	bl Object_SetPosition
 	movs r0, #9
 	lsls r0, r0, #6
 	ldr r2, [r4, #0x3c]
@@ -2123,7 +2123,7 @@ func_0203946c: @ 0x0203946c
 	ldr r0, data_020394e8 @ =0x027e0bb4
 	ldr r3, [r4, #0x20]
 	ldr r0, [r0]
-	bl func_0200eeec
+	bl Object_Spawn
 	adds r0, r4, #0
 	bl func_0203ab24
 	ldr r5, [r4, #0x10]
@@ -2461,7 +2461,7 @@ func_02039720: @ 0x02039720
 func_02039734: @ 0x02039734
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_01ffb0b0
+	bl Object_SetPosition
 	adds r0, r4, #0
 	bl func_020396a4
 	adds r0, r4, #0
@@ -2868,7 +2868,7 @@ func_02039dd0: @ 0x02039dd0
 	ldr r1, [r4, #0x20]
 	subs r2, r3, r2
 	ldr r3, [r4, #0x28]
-	bl func_01ffb0b0
+	bl Object_SetPosition
 	movs r0, #0x82
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -3359,7 +3359,7 @@ func_0203a1b4: @ 0x0203a1b4
 	ldr r3, [r5, #0x20]
 	ldr r0, [r0]
 	movs r2, #4
-	bl func_0200eeec
+	bl Object_Spawn
 	ldr r1, [sp, #8]
 	str r0, [r4]
 	bl func_020237d0
@@ -3408,7 +3408,7 @@ func_0203a1b4: @ 0x0203a1b4
 	ldr r1, [r5, #0x20]
 	ldr r2, [r5, #0x24]
 	ldr r3, [r5, #0x28]
-	bl func_01ffb0b0
+	bl Object_SetPosition
 	ldr r1, [r5, #0x3c]
 	ldr r0, [r4]
 	str r1, [r0, #0x3c]

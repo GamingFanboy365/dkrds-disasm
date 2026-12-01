@@ -1828,7 +1828,7 @@ func_020517f8: @ 0x020517f8
 	ldr r0, [r0]
 	ldr r1, data_02051984 @ =0x00000129
 	lsls r3, r2, #0x11
-	bl func_0200eee0
+	bl Object_Spawn
 	str r0, [r4, #0x50]
 	ldr r0, data_02051988 @ =0x000014b1
 	movs r1, #0
@@ -2341,7 +2341,7 @@ func_02051cc0: @ 0x02051cc0
 	ldr r1, data_02051d24 @ =0x00000127
 	movs r2, #4
 	lsls r3, r3, #0x12
-	bl func_0200eee0
+	bl Object_Spawn
 	ldr r1, data_02051d1c @ =0x020d3570
 	str r0, [r4, #0x54]
 	ldr r1, [r1, #4]
@@ -2699,7 +2699,7 @@ func_02051ef0: @ 0x02051ef0
 	ldr r0, [r0]
 	ldr r1, data_020520a0 @ =0x00000129
 	lsls r3, r2, #0x11
-	bl func_0200eee0
+	bl Object_Spawn
 	str r0, [r4, #0x48]
 	ldr r0, data_020520a4 @ =0x000014b2
 	movs r1, #0
@@ -5962,7 +5962,7 @@ func_02053890: @ 0x02053890
 	ldr r0, [r0]
 	movs r1, #0xf6
 	movs r2, #1
-	bl func_0200eee0
+	bl Object_Spawn
 	str r0, [r4, #0x7c]
 	movs r0, #0x5e
 	lsls r0, r0, #2

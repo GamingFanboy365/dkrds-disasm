@@ -341,7 +341,7 @@ ov00_func_020f261c: @ 0x020f261c
 	ldr r0, ov00_data_020f2684 @ =0x027e0bb4
 	ldr r3, [r4, #0x20]
 	ldr r0, [r0]
-	bl func_0200eeec
+	bl Object_Spawn
 	add sp, #8
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -7596,15 +7596,61 @@ ov00_func_020f5d34: @ 0x020f5d34
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	add pc, r0
-	.word 0x0014000a, 0x002c0020, 0x0044003a, 0x60084811
-	.word 0x60104811, 0x20034770, 0x60080280, 0x6010480e
-	.word 0x480c4770, 0x20026008, 0x60100280, 0x20034770
-	.word 0x60080280, 0x02802002, 0x47706010, 0x60082000
-	.word 0x60104806, 0x20004770, 0x20016008, 0x60100300
+	.short 0x000a @ case 0 -> .Lov00_020f5d48
+	.short 0x0014 @ case 1 -> .Lov00_020f5d52
+	.short 0x0020 @ case 2 -> .Lov00_020f5d5e
+	.short 0x002c @ case 3 -> .Lov00_020f5d6a
+	.short 0x003a @ case 4 -> .Lov00_020f5d78
+	.short 0x0044 @ case 5 -> .Lov00_020f5d82
+.Lov00_020f5d48:
+	ldr r0, ov00_data_020f5d90 @ =0xfffff400
+	str r0, [r1]
+	ldr r0, ov00_data_020f5d94 @ =0xfffff800
+	str r0, [r2]
+	bx lr
+.Lov00_020f5d52:
+	movs r0, #3
+	lsls r0, r0, #0xa
+	str r0, [r1]
+	ldr r0, ov00_data_020f5d94 @ =0xfffff800
+	str r0, [r2]
+	bx lr
+.Lov00_020f5d5e:
+	ldr r0, ov00_data_020f5d90 @ =0xfffff400
+	str r0, [r1]
+	movs r0, #2
+	lsls r0, r0, #0xa
+	str r0, [r2]
+	bx lr
+.Lov00_020f5d6a:
+	movs r0, #3
+	lsls r0, r0, #0xa
+	str r0, [r1]
+	movs r0, #2
+	lsls r0, r0, #0xa
+	str r0, [r2]
+	bx lr
+.Lov00_020f5d78:
+	movs r0, #0
+	str r0, [r1]
+	ldr r0, ov00_data_020f5d98 @ =0xfffff000
+	str r0, [r2]
+	bx lr
+.Lov00_020f5d82:
+	movs r0, #0
+	str r0, [r1]
+	movs r0, #1
+	lsls r0, r0, #0xc
+	str r0, [r2]
 .Lov00_020f5d8c:
 	bx lr
 	.byte 0xc0, 0x46
-	.word 0xfffff400, 0xfffff800, 0xfffff000
+ov00_data_020f5d90: @ 0x020f5d90
+	.word 0xfffff400
+ov00_data_020f5d94: @ 0x020f5d94
+	.word 0xfffff800
+ov00_data_020f5d98: @ 0x020f5d98
+	.word 0xfffff000
 
 	thumb_func_start ov00_func_020f5d9c
 ov00_func_020f5d9c: @ 0x020f5d9c

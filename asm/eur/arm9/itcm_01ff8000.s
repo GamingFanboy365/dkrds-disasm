@@ -3469,8 +3469,8 @@ func_01ffb09c: @ 0x01ffb09c
 data_01ffb0ac: @ 0x01ffb0ac
 	.word 0x027e0080
 
-	thumb_func_start func_01ffb0b0
-func_01ffb0b0: @ 0x01ffb0b0
+	thumb_func_start Object_SetPosition
+Object_SetPosition: @ 0x01ffb0b0
 	str r1, [r0, #0x20]
 	str r2, [r0, #0x24]
 	str r3, [r0, #0x28]
@@ -3519,15 +3519,15 @@ func_01ffb0e0: @ 0x01ffb0e0
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_01ffb100
-func_01ffb100: @ 0x01ffb100
+	thumb_func_start Object_SetScale
+Object_SetScale: @ 0x01ffb100
 	str r1, [r0, #0x2c]
 	str r2, [r0, #0x30]
 	str r3, [r0, #0x34]
 	bx lr
 
-	thumb_func_start func_01ffb108
-func_01ffb108: @ 0x01ffb108
+	thumb_func_start Object_SetRotation
+Object_SetRotation: @ 0x01ffb108
 	str r1, [r0, #0x38]
 	str r2, [r0, #0x3c]
 	str r3, [r0, #0x40]

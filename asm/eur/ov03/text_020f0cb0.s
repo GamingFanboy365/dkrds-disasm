@@ -1036,7 +1036,7 @@ ov03_func_020f1464: @ 0x020f1464
 	strb r1, [r4, r3]
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_01ffb100
+	bl Object_SetScale
 	adds r0, r4, #0
 	bl func_02030184
 	adds r0, r4, #0
@@ -1341,7 +1341,7 @@ ov03_func_020f168c: @ 0x020f168c
 	adds r0, r5, #0
 	adds r2, r4, #0
 	adds r3, r4, #0
-	bl func_01ffb100
+	bl Object_SetScale
 	adds r0, r5, #0
 
 	thumb_func_start ov03_func_020f16e4
@@ -1530,7 +1530,7 @@ ov03_func_020f17f4: @ 0x020f17f4
 	ldr r3, [r4, #0x20]
 	ldr r0, [r0]
 	movs r2, #4
-	bl func_0200eee0
+	bl Object_Spawn
 	adds r0, r4, #0
 	bl func_0202c214
 	adds r0, r4, #0

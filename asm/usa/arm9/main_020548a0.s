@@ -213,7 +213,7 @@ func_020549b4: @ 0x020549b4
 	ldr r0, [r0]
 	movs r2, #4
 	adds r3, r7, #0
-	bl func_0200edf4
+	bl ObjectManager_SpawnInternal
 	ldr r1, data_02054a64 @ =0x027e0bd0
 	ldr r1, [r1]
 	cmp r1, #2

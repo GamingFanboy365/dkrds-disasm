@@ -102,7 +102,7 @@ ov02_func_020f4e3c: @ 0x020f4e3c
 	ldr r0, [r0]
 	movs r2, #4
 	lsls r3, r3, #0xc
-	bl func_0200eee0
+	bl Object_Spawn
 	ldr r1, ov02_data_020f4ef8 @ =0x00000f89
 	str r0, [r5, #8]
 	subs r2, r1, #1
@@ -130,7 +130,7 @@ ov02_func_020f4e3c: @ 0x020f4e3c
 	ldr r1, ov02_data_020f4ef4 @ =0x00000127
 	movs r2, #4
 	lsls r3, r3, #0xc
-	bl func_0200eee0
+	bl Object_Spawn
 	ldr r1, ov02_data_020f4ef8 @ =0x00000f89
 	str r0, [r5, #0xc]
 	subs r2, r1, #1
@@ -197,10 +197,12 @@ ov02_func_020f4f14: @ 0x020f4f14
 	ldr r0, [r4]
 	beq .Lov02_020f4f38
 	cmp r0, #0
-	ble .Lov02_020f4f34
+	ble ov02_func_020f4f34
 	movs r0, #1
 	b .Lov02_020f4f42
-.Lov02_020f4f34:
+
+	thumb_func_start ov02_func_020f4f34
+ov02_func_020f4f34: @ 0x020f4f34
 	movs r0, #0
 	b .Lov02_020f4f42
 .Lov02_020f4f38:
@@ -405,7 +407,7 @@ ov02_func_020f5060: @ 0x020f5060
 	ldr r0, [r0]
 	movs r2, #4
 	lsls r3, r4, #0xc
-	bl func_0200eee0
+	bl Object_Spawn
 	str r0, [r5]
 	ldr r0, [sp, #0x18]
 	asrs r3, r0, #1
@@ -625,7 +627,7 @@ ov02_func_020f5204: @ 0x020f5204
 	ldr r1, [r2, #0x10]
 	adds r2, r4, #0
 	movs r3, #0
-	bl func_01ffb0b0
+	bl Object_SetPosition
 	ldr r2, ov02_data_020f524c @ =0x0000058c
 	adds r1, r2, #0
 	ldr r0, [r5, r2]
@@ -639,7 +641,7 @@ ov02_func_020f5204: @ 0x020f5204
 	adds r1, r1, r2
 	ldr r1, [r1, #0x14]
 	adds r2, r4, #0
-	bl func_01ffb0b0
+	bl Object_SetPosition
 	pop {r3, r4, r5, pc}
 ov02_data_020f5248: @ 0x020f5248
 	.word 0x00000628
@@ -887,6 +889,9 @@ ov02_func_020f5338: @ 0x020f5338
 	beq .Lov02_020f5436
 .Lov02_020f5422:
 	adds r0, r5, #0
+
+	thumb_func_start ov02_func_020f5424
+ov02_func_020f5424: @ 0x020f5424
 	bl ov02_func_020f54cc
 	ldr r1, ov02_data_020f54bc @ =0x00000628
 	adds r0, r5, #0
@@ -1068,7 +1073,7 @@ ov02_func_020f5538: @ 0x020f5538
 	adds r0, r5, #0
 	ldr r3, [r3, #4]
 	adds r0, #0x3c
-	bl func_0200eee0
+	bl Object_Spawn
 	movs r1, #0xda
 	lsls r1, r1, #2
 	adds r6, r0, #0
@@ -1140,7 +1145,7 @@ ov02_func_020f55c0: @ 0x020f55c0
 	adds r0, r4, #0
 	ldr r3, [r3, #0xc]
 	adds r0, #0x3c
-	bl func_0200eee0
+	bl Object_Spawn
 	movs r1, #0xda
 	lsls r1, r1, #2
 	adds r5, r0, #0
@@ -1190,7 +1195,7 @@ ov02_func_020f55c0: @ 0x020f55c0
 	adds r0, r4, #0
 	ldr r3, [r3, #0xc]
 	adds r0, #0x3c
-	bl func_0200eee0
+	bl Object_Spawn
 	movs r1, #0xda
 	lsls r1, r1, #2
 	adds r5, r0, #0
@@ -1239,7 +1244,7 @@ ov02_func_020f55c0: @ 0x020f55c0
 	ldr r3, [r5, r3]
 	adds r0, #0x3c
 	movs r2, #4
-	bl func_0200eee0
+	bl Object_Spawn
 	movs r1, #0xda
 	lsls r1, r1, #2
 	adds r5, r0, #0
@@ -2488,7 +2493,7 @@ ov02_func_020f5fb8: @ 0x020f5fb8
 	ldr r0, [r0]
 	ldr r1, ov02_data_020f62d0 @ =0x0000013a
 	movs r2, #4
-	bl func_0200eee0
+	bl Object_Spawn
 	ldr r0, ov02_data_020f62d4 @ =0x00001444
 	movs r1, #0
 	strb r1, [r5, r0]
@@ -5272,7 +5277,7 @@ ov02_func_020f7590: @ 0x020f7590
 	ldr r0, [r0]
 	movs r1, #0xee
 	movs r2, #1
-	bl func_0200eee0
+	bl Object_Spawn
 	ldr r1, ov02_data_020f7680 @ =0x00000d88
 	movs r2, #1
 	str r0, [r4, r1]
@@ -6678,7 +6683,7 @@ ov02_func_020f80ac: @ 0x020f80ac
 	ldr r0, [r0]
 	ldr r1, ov02_data_020f8418 @ =0x00000129
 	lsls r3, r2, #0x11
-	bl func_0200eee0
+	bl Object_Spawn
 	ldr r1, ov02_data_020f841c @ =0x00000598
 	movs r2, #2
 	str r0, [r5, r1]
@@ -6697,7 +6702,7 @@ ov02_func_020f80ac: @ 0x020f80ac
 	ldr r1, ov02_data_020f8420 @ =0x0000012a
 	movs r2, #4
 	lsls r3, r3, #0xc
-	bl func_0200eee0
+	bl Object_Spawn
 	ldr r1, ov02_data_020f8424 @ =0x0000059c
 	str r0, [r5, r1]
 	ldr r0, ov02_data_020f8428 @ =0x0000124e
@@ -6732,7 +6737,7 @@ ov02_func_020f80ac: @ 0x020f80ac
 	ldr r1, ov02_data_020f8420 @ =0x0000012a
 	movs r2, #4
 	lsls r3, r3, #0xc
-	bl func_0200eee0
+	bl Object_Spawn
 	movs r1, #0x5a
 	lsls r1, r1, #4
 	str r0, [r5, r1]
@@ -6784,7 +6789,7 @@ ov02_func_020f80ac: @ 0x020f80ac
 	ldr r0, [r0]
 	ldr r1, ov02_data_020f8418 @ =0x00000129
 	lsls r3, r2, #0x11
-	bl func_0200eee0
+	bl Object_Spawn
 	ldr r1, ov02_data_020f841c @ =0x00000598
 	movs r2, #2
 	str r0, [r5, r1]
@@ -6803,7 +6808,7 @@ ov02_func_020f80ac: @ 0x020f80ac
 	ldr r1, ov02_data_020f8420 @ =0x0000012a
 	movs r2, #4
 	lsls r3, r3, #0xc
-	bl func_0200eee0
+	bl Object_Spawn
 	ldr r1, ov02_data_020f8424 @ =0x0000059c
 	str r0, [r5, r1]
 	ldr r0, ov02_data_020f8438 @ =0x00000b76
@@ -6838,7 +6843,7 @@ ov02_func_020f80ac: @ 0x020f80ac
 	ldr r1, ov02_data_020f8420 @ =0x0000012a
 	movs r2, #4
 	lsls r3, r3, #0xc
-	bl func_0200eee0
+	bl Object_Spawn
 	movs r1, #0x5a
 	lsls r1, r1, #4
 	str r0, [r5, r1]
@@ -7155,7 +7160,7 @@ ov02_func_020f84ac: @ 0x020f84ac
 	ldr r0, [r0]
 	ldr r1, ov02_data_020f8700 @ =0x00000129
 	lsls r3, r2, #0x11
-	bl func_0200eee0
+	bl Object_Spawn
 	ldr r1, ov02_data_020f8704 @ =0x00000598
 	movs r2, #2
 	str r0, [r5, r1]
@@ -7174,7 +7179,7 @@ ov02_func_020f84ac: @ 0x020f84ac
 	ldr r1, ov02_data_020f8708 @ =0x0000012a
 	movs r2, #4
 	lsls r3, r3, #0xc
-	bl func_0200eee0
+	bl Object_Spawn
 	ldr r1, ov02_data_020f870c @ =0x0000059c
 	str r0, [r5, r1]
 	ldr r0, ov02_data_020f8710 @ =0x0000124e
@@ -7209,7 +7214,7 @@ ov02_func_020f84ac: @ 0x020f84ac
 	ldr r1, ov02_data_020f8708 @ =0x0000012a
 	movs r2, #4
 	lsls r3, r3, #0xc
-	bl func_0200eee0
+	bl Object_Spawn
 	movs r1, #0x5a
 	lsls r1, r1, #4
 	str r0, [r5, r1]
@@ -7457,7 +7462,7 @@ ov02_func_020f8724: @ 0x020f8724
 	ldr r0, [r0]
 	ldr r1, ov02_data_020f88a0 @ =0x00000129
 	lsls r3, r2, #0x11
-	bl func_0200eee0
+	bl Object_Spawn
 	ldr r1, ov02_data_020f88a4 @ =0x00000598
 	movs r2, #2
 	str r0, [r5, r1]
@@ -7475,7 +7480,7 @@ ov02_func_020f8724: @ 0x020f8724
 	ldr r0, [r0]
 	ldr r1, ov02_data_020f88a8 @ =0x0000012a
 	lsls r3, r2, #0x11
-	bl func_0200eee0
+	bl Object_Spawn
 	ldr r1, ov02_data_020f88ac @ =0x0000059c
 	str r0, [r5, r1]
 	ldr r0, ov02_data_020f88b0 @ =0x00000b76

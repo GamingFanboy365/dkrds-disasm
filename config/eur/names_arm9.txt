@@ -193,3 +193,12 @@
 0x02070d80 VecFx16_Normalize
 0x02070eac VEC_MultAdd
 0x02070f08 VEC_Distance
+# propagated from usa arm9 by fingerprint
+0x01ffb0b0 Object_SetPosition
+0x01ffb100 Object_SetScale
+0x01ffb108 Object_SetRotation
+0x0200ed48 Object_NewHandle
+0x0200ede8 ObjectManager_SpawnInternal
+0x0200eee0 Object_Spawn
+0x0200ef10 ObjectManager_Add
+0x0205b8bc Object_CreateByType

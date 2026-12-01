@@ -1978,7 +1978,7 @@ func_020559dc: @ 0x020559dc
 	ldr r0, [r0]
 	movs r2, #4
 	adds r3, r7, #0
-	bl func_0200ede8
+	bl ObjectManager_SpawnInternal
 	ldr r1, data_02055a8c @ =0x027e0bdc
 	ldr r1, [r1]
 	cmp r1, #2

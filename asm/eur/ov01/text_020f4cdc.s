@@ -304,6 +304,9 @@ ov01_func_020f4f14: @ 0x020f4f14
 	str r1, [sp, #4]
 	adds r0, #0x9c
 	subs r1, #0x44
+
+	thumb_func_start ov01_func_020f4f34
+ov01_func_020f4f34: @ 0x020f4f34
 	adds r3, r2, #0
 	bl AnimPlayer_PlayId
 	ldr r1, ov01_data_020f4f84 @ =0x00000366
@@ -835,7 +838,7 @@ ov01_func_020f50c0: @ 0x020f50c0
 	movs r1, #0xee
 	movs r2, #1
 	str r3, [sp, #4]
-	bl func_0200eee0
+	bl Object_Spawn
 	movs r1, #0xd2
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -883,11 +886,25 @@ ov01_data_020f5430: @ 0x020f5430
 ov01_data_020f5434: @ 0x020f5434
 	.word 0x00000585
 ov01_data_020f5438: @ 0x020f5438
-	.word 0x00000588, 0x0000058a, 0x00000593, 0x0000058d
-	.word 0x00000596
+	.word 0x00000588
+	lsls r2, r1, #0x16
+	movs r0, r0
+	lsls r3, r2, #0x16
+	movs r0, r0
+	lsls r5, r1, #0x16
+	movs r0, r0
+	lsls r6, r2, #0x16
+	movs r0, r0
 ov01_data_020f544c: @ 0x020f544c
-	.word 0x000003b1, 0x00000bac, 0x00000bad, 0x00000bae
-	.word 0x00000bb2
+	.word 0x000003b1
+	lsrs r4, r5, #0xe
+	movs r0, r0
+	lsrs r5, r5, #0xe
+	movs r0, r0
+	lsrs r6, r5, #0xe
+	movs r0, r0
+	lsrs r2, r6, #0xe
+	movs r0, r0
 ov01_data_020f5460: @ 0x020f5460
 	.word 0x00000592
 ov01_data_020f5464: @ 0x020f5464
@@ -895,7 +912,13 @@ ov01_data_020f5464: @ 0x020f5464
 ov01_data_020f5468: @ 0x020f5468
 	.word 0x0000058c
 ov01_data_020f546c: @ 0x020f546c
-	.word 0x00000595, 0x00000589, 0x00000bb1, 0x00000baf
+	.word 0x00000595
+	lsls r1, r1, #0x16
+	movs r0, r0
+	lsrs r1, r6, #0xe
+	movs r0, r0
+	lsrs r7, r5, #0xe
+	movs r0, r0
 ov01_data_020f547c: @ 0x020f547c
 	.word 0x000009c5
 ov01_data_020f5480: @ 0x020f5480
@@ -1757,7 +1780,7 @@ ov01_func_020f6468: @ 0x020f6468
 	ldr r0, ov01_data_020f64dc @ =0x027e0ba4
 	ldr r3, [r4, #0x20]
 	ldr r0, [r0]
-	bl func_0200eee0
+	bl Object_Spawn
 .Lov01_020f64b4:
 	ldr r3, ov01_data_020f64e0 @ =0x020f9970
 	adds r0, r4, #0
@@ -1887,7 +1910,7 @@ ov01_func_020f6598: @ 0x020f6598
 	ldr r0, ov01_data_020f660c @ =0x027e0ba4
 	ldr r3, [r4, #0x20]
 	ldr r0, [r0]
-	bl func_0200eee0
+	bl Object_Spawn
 	movs r1, #0xb1
 	lsls r1, r1, #2
 	adds r0, r1, #4
@@ -1919,7 +1942,7 @@ ov01_func_020f6598: @ 0x020f6598
 	ldr r0, ov01_data_020f660c @ =0x027e0ba4
 	ldr r3, [r4, #0x20]
 	ldr r0, [r0]
-	bl func_0200eee0
+	bl Object_Spawn
 	ldr r3, ov01_data_020f6610 @ =0x020f9900
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -1946,7 +1969,7 @@ ov01_func_020f6614: @ 0x020f6614
 	ldr r0, ov01_data_020f66b4 @ =0x027e0ba4
 	ldr r3, [r5, #0x20]
 	ldr r0, [r0]
-	bl func_0200eee0
+	bl Object_Spawn
 	ldr r0, ov01_data_020f66b8 @ =0x027e0bc8
 	movs r1, #0x73
 	ldr r0, [r0]
@@ -2003,7 +2026,7 @@ ov01_func_020f6614: @ 0x020f6614
 	ldr r0, ov01_data_020f66b4 @ =0x027e0ba4
 	ldr r3, [r5, #0x20]
 	ldr r0, [r0]
-	bl func_0200eee0
+	bl Object_Spawn
 	ldr r3, ov01_data_020f66c0 @ =0x020f98f8
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
@@ -2109,7 +2132,7 @@ ov01_func_020f66c4: @ 0x020f66c4
 	adds r4, r4, r7
 	ldr r1, ov01_data_020f682c @ =0x00000119
 	subs r3, r4, r3
-	bl func_0200eee0
+	bl Object_Spawn
 .Lov01_020f6784:
 	movs r0, #0xdb
 	lsls r0, r0, #2
@@ -2166,7 +2189,7 @@ ov01_func_020f66c4: @ 0x020f66c4
 	ldr r0, ov01_data_020f6828 @ =0x027e0ba4
 	ldr r3, [r5, #0x20]
 	ldr r0, [r0]
-	bl func_0200eee0
+	bl Object_Spawn
 .Lov01_020f67fa:
 	movs r0, #0xdb
 	lsls r0, r0, #2
@@ -2272,7 +2295,7 @@ ov01_func_020f6834: @ 0x020f6834
 	ldr r0, [r0]
 	ldr r1, ov01_data_020f694c @ =0x0000010e
 	movs r2, #4
-	bl func_0200eee0
+	bl Object_Spawn
 	movs r1, #0xeb
 	ldr r2, [r0]
 	lsls r1, r1, #2
@@ -2287,7 +2310,7 @@ ov01_func_020f6834: @ 0x020f6834
 	ldr r0, [r0]
 	ldr r1, ov01_data_020f6950 @ =0x0000010f
 	movs r2, #4
-	bl func_0200eee0
+	bl Object_Spawn
 	movs r1, #0xef
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -2304,7 +2327,7 @@ ov01_func_020f6834: @ 0x020f6834
 	ldr r0, [r0]
 	lsls r1, r1, #4
 	movs r2, #4
-	bl func_0200eee0
+	bl Object_Spawn
 	ldr r1, [r0]
 	ldr r1, [r1, #0x3c]
 	blx r1
@@ -2516,7 +2539,7 @@ ov01_func_020f6a00: @ 0x020f6a00
 	adds r4, r4, r7
 	ldr r1, ov01_data_020f6b68 @ =0x00000119
 	subs r3, r4, r3
-	bl func_0200eee0
+	bl Object_Spawn
 .Lov01_020f6ac0:
 	movs r0, #0xdb
 	lsls r0, r0, #2
@@ -2573,7 +2596,7 @@ ov01_func_020f6a00: @ 0x020f6a00
 	ldr r0, ov01_data_020f6b64 @ =0x027e0ba4
 	ldr r3, [r5, #0x20]
 	ldr r0, [r0]
-	bl func_0200eee0
+	bl Object_Spawn
 .Lov01_020f6b36:
 	movs r0, #0xdb
 	lsls r0, r0, #2
@@ -2722,7 +2745,7 @@ ov01_func_020f6b8c: @ 0x020f6b8c
 	ldr r1, ov01_data_020f6e30 @ =0x00000119
 	movs r2, #4
 	subs r3, r3, r6
-	bl func_0200eee0
+	bl Object_Spawn
 .Lov01_020f6c5e:
 	movs r2, #0xdb
 	lsls r2, r2, #2
@@ -2845,7 +2868,7 @@ ov01_func_020f6b8c: @ 0x020f6b8c
 	ldr r0, [r0]
 	ldr r2, [r5, r2]
 	ldr r3, [r5, r3]
-	bl func_01ffb0b0
+	bl Object_SetPosition
 	movs r3, #0xf3
 	lsls r3, r3, #2
 	ldr r0, ov01_data_020f6e18 @ =0x027e0c48
@@ -2855,7 +2878,7 @@ ov01_func_020f6b8c: @ 0x020f6b8c
 	ldr r0, [r0]
 	ldr r2, [r5, r2]
 	ldr r3, [r5, r3]
-	bl func_01ffb108
+	bl Object_SetRotation
 	ldr r7, ov01_data_020f6e18 @ =0x027e0c48
 	movs r2, #0xf6
 	movs r0, #0x56
@@ -4244,7 +4267,7 @@ ov01_func_020f780c: @ 0x020f780c
 	movs r1, #0xee
 	movs r2, #1
 	str r3, [sp, #4]
-	bl func_0200eee0
+	bl Object_Spawn
 	movs r1, #0xd3
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -5330,7 +5353,7 @@ ov01_func_020f7fe8: @ 0x020f7fe8
 	adds r0, r5, #0
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_01ffb100
+	bl Object_SetScale
 	cmp r4, #0
 	bne .Lov01_020f80bc
 	adds r3, r5, #0
@@ -5767,7 +5790,7 @@ ov01_func_020f82b4: @ 0x020f82b4
 	ldr r2, [r4, r2]
 	adds r0, r4, #0
 	adds r3, r1, #0
-	bl func_01ffb100
+	bl Object_SetScale
 	add sp, #0x18
 	pop {r3, r4, r5, pc}
 .Lov01_020f8412:
@@ -5866,7 +5889,7 @@ ov01_func_020f8434: @ 0x020f8434
 	adds r0, r4, #0
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_01ffb100
+	bl Object_SetScale
 	ldr r3, ov01_data_020f86d8 @ =0x020f9bd0
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -5935,7 +5958,7 @@ ov01_func_020f8434: @ 0x020f8434
 	ldr r2, [r4, r2]
 	adds r0, r4, #0
 	adds r3, r1, #0
-	bl func_01ffb100
+	bl Object_SetScale
 	ldr r0, ov01_data_020f86e0 @ =0x027e0bbc
 	movs r3, #0x25
 	ldr r0, [r0]
@@ -5999,7 +6022,7 @@ ov01_func_020f8434: @ 0x020f8434
 	adds r0, r4, #0
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_01ffb100
+	bl Object_SetScale
 	cmp r5, #0
 	bne .Lov01_020f8642
 	adds r1, r4, #0

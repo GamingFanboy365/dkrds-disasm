@@ -1,6 +1,6 @@
 @ addresses outside this module
-	.thumb_set func_01ffb0b0, 0x01ffb0b1
-	.thumb_set func_01ffb108, 0x01ffb109
+	.thumb_set Object_SetPosition, 0x01ffb0b1
+	.thumb_set Object_SetRotation, 0x01ffb109
 	.set Math_StepToward, 0x01ffb23c
 	.type Math_StepToward, %function
 	.set func_01fff76c, 0x01fff76c
@@ -18,7 +18,7 @@
 	.thumb_set func_02004f38, 0x02004f39
 	.thumb_set func_02005360, 0x02005361
 	.thumb_set func_0200e57c, 0x0200e57d
-	.thumb_set func_0200eee0, 0x0200eee1
+	.thumb_set Object_Spawn, 0x0200eee1
 	.thumb_set func_0200ef4c, 0x0200ef4d
 	.set Math_Clamp, 0x0200feb8
 	.type Math_Clamp, %function
@@ -83,6 +83,7 @@
 	.thumb_set func_0203fdd4, 0x0203fdd5
 	.thumb_set func_0203fe38, 0x0203fe39
 	.thumb_set func_0203fe44, 0x0203fe45
+	.thumb_set func_020400c0, 0x020400c1
 	.thumb_set func_020400dc, 0x020400dd
 	.thumb_set func_020401ec, 0x020401ed
 	.thumb_set func_020405a8, 0x020405a9
@@ -179,6 +180,7 @@
 	.thumb_set func_0204af18, 0x0204af19
 	.thumb_set func_0204af38, 0x0204af39
 	.thumb_set func_0204b01c, 0x0204b01d
+	.thumb_set func_0204b088, 0x0204b089
 	.thumb_set func_0204b098, 0x0204b099
 	.thumb_set func_0204b0bc, 0x0204b0bd
 	.thumb_set func_0204b278, 0x0204b279
@@ -187,6 +189,7 @@
 	.thumb_set func_0204bd14, 0x0204bd15
 	.thumb_set func_0204bf94, 0x0204bf95
 	.thumb_set func_0204c444, 0x0204c445
+	.thumb_set func_0204c834, 0x0204c835
 	.thumb_set func_0204d978, 0x0204d979
 	.thumb_set func_0204db84, 0x0204db85
 	.thumb_set func_0204dfa0, 0x0204dfa1
@@ -206,7 +209,9 @@
 	.thumb_set func_0205455c, 0x0205455d
 	.thumb_set func_02054664, 0x02054665
 	.thumb_set func_020546bc, 0x020546bd
+	.thumb_set func_020549e8, 0x020549e9
 	.thumb_set func_020549fc, 0x020549fd
+	.thumb_set func_02054a98, 0x02054a99
 	.thumb_set func_02054b0c, 0x02054b0d
 	.thumb_set func_02056e7c, 0x02056e7d
 	.thumb_set func_02056ec0, 0x02056ec1

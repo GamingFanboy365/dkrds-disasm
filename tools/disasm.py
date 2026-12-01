@@ -394,18 +394,36 @@ class Disasm:
             return None
         idx = mm.group(1)
         n = None
-        b = a - 12
-        for _ in range(4):
-            p = self.code.get(b)
+
+        def prev(x):
+            st = self.owner.get(x - 1)
+            return self.code.get(st) if st is not None else None
+
+        p = prev(a - 10)
+        for _ in range(5):
             if p is None:
                 break
             mm = re.match(rf"{idx}, #(0x[0-9a-f]+|\d+)$", p.ops) if p.mn == "cmp" else None
             if mm:
                 n = int(mm.group(1), 0) + 1
                 break
-            if p.mn not in ("bhi", "bls", "b"):
+            mr = re.match(rf"{idx}, (r\d+)$", p.ops) if p.mn == "cmp" else None
+            if mr:
+                # limit loaded from a literal pool a few instructions earlier
+                lp = prev(p.addr)
+                for _ in range(6):
+                    if lp is None:
+                        break
+                    if lp.pool is not None and lp.ops.startswith(mr.group(1) + ","):
+                        v = self.m.u32(lp.pool)
+                        if v is not None and v < 0x400:
+                            n = v + 1
+                        break
+                    lp = prev(lp.addr)
                 break
-            b -= 2
+            if p.mn not in ("bhi", "bls", "b", "bl"):
+                break
+            p = prev(p.addr)
         if n is None or n > 512:
             return None
         base = a - 8

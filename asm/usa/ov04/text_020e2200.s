@@ -1680,7 +1680,7 @@ ov04_func_020e2ff4: @ 0x020e2ff4
 	ldr r0, [r0]
 	movs r1, #0xee
 	movs r2, #1
-	bl func_0200eeec
+	bl Object_Spawn
 	ldr r1, ov04_data_020e307c @ =0x000004a4
 	str r0, [r5, r1]
 	movs r0, #0x49
@@ -2746,6 +2746,9 @@ ov04_func_020e3c0c: @ 0x020e3c0c
 .Lov04_020e3c30:
 	ldr r0, ov04_data_020e3c60 @ =0x000004d4
 	ldr r0, [r4, r0]
+
+	thumb_func_start ov04_func_020e3c34
+ov04_func_020e3c34: @ 0x020e3c34
 	cmp r0, #0
 	beq .Lov04_020e3c44
 	ldr r3, [r0]
@@ -5840,6 +5843,9 @@ ov04_func_020e5298: @ 0x020e5298
 	movs r0, #0
 .Lov04_020e5306:
 	ldr r1, ov04_data_020e5344 @ =0x00000499
+
+	thumb_func_start ov04_func_020e5308
+ov04_func_020e5308: @ 0x020e5308
 	movs r3, #0
 	strb r0, [r4, r1]
 	ldr r0, ov04_data_020e5340 @ =0x020d19e4

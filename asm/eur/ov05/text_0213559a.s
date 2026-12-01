@@ -44,7 +44,12 @@ ov05_func_021355e4: @ 0x021355e4
 	add sp, #0x12c
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
-	.word 0x000082ea, 0x0214a698, 0x000001a6
+ov05_data_021355ec: @ 0x021355ec
+	.word 0x000082ea
+ov05_data_021355f0: @ 0x021355f0
+	.word 0x0214a698
+ov05_data_021355f4: @ 0x021355f4
+	.word 0x000001a6
 
 	thumb_func_start ov05_func_021355f8
 ov05_func_021355f8: @ 0x021355f8

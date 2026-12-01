@@ -1454,7 +1454,7 @@ func_02034b18: @ 0x02034b18
 	adds r0, r4, #0
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_01ffb100
+	bl Object_SetScale
 	adds r0, r4, #0
 	adds r0, #0xbc
 	ldr r0, [r0]
@@ -1815,7 +1815,7 @@ func_020350b4: @ 0x020350b4
 	ldr r0, data_02035188 @ =0x027e0bb4
 	ldr r3, [r5, #0x20]
 	ldr r0, [r0]
-	bl func_0200eeec
+	bl Object_Spawn
 	movs r1, #0x92
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -1829,7 +1829,7 @@ func_020350b4: @ 0x020350b4
 	ldr r0, data_02035188 @ =0x027e0bb4
 	ldr r3, [r5, #0x20]
 	ldr r0, [r0]
-	bl func_0200eeec
+	bl Object_Spawn
 	movs r1, #0x93
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -1846,7 +1846,7 @@ func_020350b4: @ 0x020350b4
 	ldr r0, data_02035188 @ =0x027e0bb4
 	ldr r3, [r5, #0x20]
 	ldr r0, [r0]
-	bl func_0200eeec
+	bl Object_Spawn
 	movs r1, #9
 	lsls r1, r1, #6
 	str r0, [r5, r1]
@@ -1885,7 +1885,7 @@ func_020350b4: @ 0x020350b4
 	ldr r3, [r5, #0x20]
 	ldr r0, [r0]
 	movs r2, #4
-	bl func_0200eeec
+	bl Object_Spawn
 	movs r1, #0x8f
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -2199,7 +2199,7 @@ func_0203536c: @ 0x0203536c
 	ldr r0, data_02035408 @ =0x027e0bb4
 	ldr r3, [sp, #0x24]
 	ldr r0, [r0]
-	bl func_0200edf4
+	bl ObjectManager_SpawnInternal
 	adds r5, r0, #0
 	ldr r1, data_0203540c @ =0x0000014f
 	movs r0, #1
@@ -2292,7 +2292,7 @@ func_02035410: @ 0x02035410
 	ldr r0, data_020354bc @ =0x027e0bb4
 	ldr r3, [sp, #0x30]
 	ldr r0, [r0]
-	bl func_0200edf4
+	bl ObjectManager_SpawnInternal
 	adds r1, r0, #0
 	adds r1, #0xfc
 	add sp, #0x3c
@@ -2328,7 +2328,7 @@ func_020354c0: @ 0x020354c0
 	ldr r5, data_02035688 @ =0x00000000
 	bne .L020354da
 	ldr r0, [r4, #0x10]
-	bl func_0200ed54
+	bl Object_NewHandle
 	adds r6, r0, #0
 	ldr r0, data_0203568c @ =0x0000088c
 	movs r5, #1
@@ -2509,7 +2509,7 @@ func_020354c0: @ 0x020354c0
 	ldr r3, [r4, #0x20]
 	ldr r0, [r0]
 	movs r2, #4
-	bl func_0200eeec
+	bl Object_Spawn
 	movs r1, #5
 	lsls r1, r1, #0xe
 	str r1, [sp]
@@ -2576,7 +2576,7 @@ func_020356c0: @ 0x020356c0
 	cmp r0, #3
 	bne .L020356dc
 	ldr r0, [r4, #0x10]
-	bl func_0200ed54
+	bl Object_NewHandle
 	adds r1, r0, #0
 	ldr r0, data_020357c4 @ =0x0000088c
 	str r1, [r4, r0]
@@ -2716,7 +2716,7 @@ func_020357dc: @ 0x020357dc
 	cmp r1, #0
 	bne .L020357f2
 	ldr r0, [r4, #0x10]
-	bl func_0200ed54
+	bl Object_NewHandle
 	adds r1, r0, #0
 	ldr r0, data_02035984 @ =0x0000088c
 	str r1, [r4, r0]
@@ -3070,7 +3070,7 @@ func_02035a9c: @ 0x02035a9c
 	cmp r0, #3
 	bne .L02035ab8
 	ldr r0, [r4, #0x10]
-	bl func_0200ed54
+	bl Object_NewHandle
 	adds r1, r0, #0
 	ldr r0, data_02035bb0 @ =0x0000088c
 	str r1, [r4, r0]
@@ -3540,7 +3540,7 @@ func_02035f10: @ 0x02035f10
 	ldr r1, [r4, #0x20]
 	subs r2, r3, r2
 	ldr r3, [r4, #0x28]
-	bl func_01ffb0b0
+	bl Object_SetPosition
 	movs r0, #0x82
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -5345,7 +5345,7 @@ func_02037024: @ 0x02037024
 	ldr r0, data_020370a8 @ =0x027e0bb4
 	ldr r3, [r5, #0x20]
 	ldr r0, [r0]
-	bl func_0200eeec
+	bl Object_Spawn
 	str r0, [r7, r6]
 	ldr r0, [r5, #0x10]
 	str r0, [sp, #0xc]

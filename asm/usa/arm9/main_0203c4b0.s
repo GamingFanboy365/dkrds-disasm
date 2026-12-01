@@ -213,7 +213,7 @@ func_0203c538: @ 0x0203c538
 	adds r2, r3, r2
 	ldr r1, [sp]
 	ldr r3, [sp, #8]
-	bl func_01ffb0b0
+	bl Object_SetPosition
 	movs r3, #0x92
 	lsls r3, r3, #2
 	ldr r0, [r5, r3]
@@ -349,7 +349,7 @@ func_0203c6c8: @ 0x0203c6c8
 	adds r2, r2, r3
 	ldr r1, [sp, #0x18]
 	ldr r3, [sp, #0x20]
-	bl func_01ffb0b0
+	bl Object_SetPosition
 	movs r1, #0x92
 	lsls r1, r1, #2
 	ldr r0, [r4, r1]

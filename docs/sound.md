@@ -26,9 +26,9 @@ has its original name. List it with `tools/sdat.py <ver> [seq|seqarc|bank|wavear
   `SE_future_funland` (281). **`SE_dk_island` (283), the announcer line
   for the DS-only DK Island world, is not in that switch** -- consistent
   with DK Island never becoming an Adventure-mode hub. (The value 283 is
-  passed once elsewhere, by `func_0202F060` to the generic
-  `func_0200EEEC`; that function's ID space also holds values above 290,
-  so whether that call plays this line is still open.)
+  passed once elsewhere, by `func_0202F060` to `func_0200EEEC` -- but that
+  function turned out to be `Object_Spawn`, whose argument is an object
+  type, not a sound; see `docs/objects.md`. So nothing plays the line.)
 - No sound effect, sequence or bank name contains "Yoshi"; the reported
   Yoshi clips, if present, are unnamed waves inside `WAVE_SE`/`WAVE_BGM`
   (not checked yet).

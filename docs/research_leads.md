@@ -73,8 +73,8 @@ open lead.
    - An announcer line for "DK Island", suggesting the DS-only tracks
      once had their own Adventure-mode area. **Partly verified**: it is
      `SE_dk_island` (sound effect 283); the hub-world announcer switch only
-     covers the five Adventure worlds and never selects it (see
-     `docs/sound.md`).
+     covers the five Adventure worlds and never selects it, and no other
+     code plays it (see `docs/sound.md`).
    - The N64 music for the Future Fun Land Wizpig-defeated cutscene is
      present but unused.
    - Some sequences (notably Darkmoon Caverns) contain notes for

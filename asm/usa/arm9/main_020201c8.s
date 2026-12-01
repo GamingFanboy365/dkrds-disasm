@@ -3454,7 +3454,7 @@ func_02021b38: @ 0x02021b38
 	adds r0, r4, #0
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_01ffb100
+	bl Object_SetScale
 	pop {r4, pc}
 data_02021bb0: @ 0x02021bb0
 	.word data_020960f4
@@ -5948,7 +5948,7 @@ func_02022e94: @ 0x02022e94
 	ldr r0, data_02022f10 @ =0x027e0bb4
 	ldr r3, [r5, #0x20]
 	ldr r0, [r0]
-	bl func_0200eeec
+	bl Object_Spawn
 	adds r6, r0, #0
 	cmp r7, #0
 	bne .L02022ef2
@@ -6012,7 +6012,7 @@ func_02022f38: @ 0x02022f38
 	adds r2, r1, #0
 	adds r3, r1, #0
 	adds r4, r0, #0
-	bl func_01ffb100
+	bl Object_SetScale
 	ldr r2, data_02022f84 @ =0x0000099a
 	adds r1, r4, #0
 	adds r0, r4, #0
@@ -8149,7 +8149,7 @@ func_02023fc4: @ 0x02023fc4
 	ldr r0, data_02023ff0 @ =0x027e0bb4
 	ldr r3, [r4, #0x20]
 	ldr r0, [r0]
-	bl func_0200eeec
+	bl Object_Spawn
 	adds r0, r4, #0
 	bl func_02024218
 	adds r0, r4, #0

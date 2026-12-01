@@ -5723,7 +5723,7 @@ func_0205f758: @ 0x0205f758
 	adds r0, r4, #0
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_01ffb100
+	bl Object_SetScale
 	ldr r0, [r4, #0x14]
 	ldr r0, [r0, #0x1c]
 	cmp r0, #0
@@ -6176,7 +6176,7 @@ func_0205fa24: @ 0x0205fa24
 	ldr r2, [sp, #4]
 	ldr r3, [sp, #8]
 	adds r0, r5, #0
-	bl func_01ffb0b0
+	bl Object_SetPosition
 .L0205faf8:
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}

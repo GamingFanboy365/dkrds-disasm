@@ -192,7 +192,7 @@ func_02030354: @ 0x02030354
 	ldr r0, data_020303fc @ =0x027e0bb4
 	ldr r3, [r4, #0x20]
 	ldr r0, [r0]
-	bl func_0200eeec
+	bl Object_Spawn
 .L020303f2:
 	add sp, #8
 	pop {r4, pc}
@@ -5485,7 +5485,7 @@ func_02032c18: @ 0x02032c18
 	ldr r0, data_02032c50 @ =0x027e0bb4
 	ldr r3, [r4, #0x20]
 	ldr r0, [r0]
-	bl func_0200eeec
+	bl Object_Spawn
 	adds r0, #0xf0
 	str r4, [r0]
 	movs r0, #0xd5
@@ -7043,7 +7043,7 @@ func_020337d4: @ 0x020337d4
 	ldr r0, data_02033884 @ =0x027e0bb4
 	ldr r3, [r3, #0x20]
 	ldr r0, [r0]
-	bl func_0200eeec
+	bl Object_Spawn
 	add sp, #8
 	pop {r3, pc}
 .L0203384e:
@@ -7056,7 +7056,7 @@ func_020337d4: @ 0x020337d4
 	ldr r0, data_02033884 @ =0x027e0bb4
 	ldr r3, [r3, #0x20]
 	ldr r0, [r0]
-	bl func_0200eeec
+	bl Object_Spawn
 	add sp, #8
 	pop {r3, pc}
 .L02033868:
@@ -7069,7 +7069,7 @@ func_020337d4: @ 0x020337d4
 	ldr r0, data_02033884 @ =0x027e0bb4
 	ldr r3, [r3, #0x20]
 	ldr r0, [r0]
-	bl func_0200eeec
+	bl Object_Spawn
 .L0203387e:
 	add sp, #8
 	pop {r3, pc}
@@ -7404,7 +7404,7 @@ func_020339e4: @ 0x020339e4
 	ldr r3, [r4, #0x20]
 	ldr r0, [r0]
 	movs r2, #4
-	bl func_0200eeec
+	bl Object_Spawn
 	ldr r3, data_02033bd0 @ =0x027e0c10
 	adds r7, r0, #0
 	ldr r0, [r3, #8]
@@ -7884,7 +7884,7 @@ func_02033ea4: @ 0x02033ea4
 	ldr r0, data_02033eec @ =0x027e0bb4
 	ldr r3, [r4, #0x20]
 	ldr r0, [r0]
-	bl func_0200eeec
+	bl Object_Spawn
 	adds r0, r4, #0
 	adds r0, #0xd4
 	ldr r1, [r0]

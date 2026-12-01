@@ -821,7 +821,7 @@ ov00_func_020f5314: @ 0x020f5314
 	ldr r0, ov00_data_020f537c @ =0x027e0ba4
 	ldr r3, [r4, #0x20]
 	ldr r0, [r0]
-	bl func_0200eee0
+	bl Object_Spawn
 	add sp, #8
 	pop {r4, pc}
 	.byte 0xc0, 0x46

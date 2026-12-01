@@ -5916,8 +5916,8 @@ data_0200ed4c: @ 0x0200ed4c
 data_0200ed50: @ 0x0200ed50
 	.word 0x020ad644
 
-	thumb_func_start func_0200ed54
-func_0200ed54: @ 0x0200ed54
+	thumb_func_start Object_NewHandle
+Object_NewHandle: @ 0x0200ed54
 	ldr r1, data_0200ed64 @ =0x020938ec
 	adds3 r0, r0, 1
 	ldr r3, [r1]
@@ -6008,15 +6008,15 @@ func_0200ed68: @ 0x0200ed68
 	strb r0, [r7]
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0200edf4
-func_0200edf4: @ 0x0200edf4
+	thumb_func_start ObjectManager_SpawnInternal
+ObjectManager_SpawnInternal: @ 0x0200edf4
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r1, #0
 	adds r5, r0, #0
 	adds r0, r6, #0
 	adds r7, r2, #0
 	str r3, [sp]
-	bl func_0205a5e0
+	bl Object_CreateByType
 	adds r4, r0, #0
 	beq .L0200ee6c
 	ldr r2, [sp, #0x20]
@@ -6027,25 +6027,25 @@ func_0200edf4: @ 0x0200edf4
 	ldr r2, [sp, #0x18]
 	ldr r3, [sp, #0x1c]
 	adds r0, r4, #0
-	bl func_01ffb0b0
+	bl Object_SetPosition
 	movs r1, #1
 	lsls r1, r1, #0xc
 	adds r0, r4, #0
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_01ffb100
+	bl Object_SetScale
 	movs r1, #0
 	adds r0, r4, #0
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_01ffb108
+	bl Object_SetRotation
 	adds r0, r4, #0
 	ldr r1, [r0]
 	ldr r1, [r1]
 	blx r1
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0200ef1c
+	bl ObjectManager_Add
 	adds r5, #0x34
 	ldrb r0, [r5]
 	cmp r0, #0
@@ -6076,7 +6076,7 @@ func_0200ee70: @ 0x0200ee70
 	movs r0, #0
 	ldrsh r0, [r5, r0]
 	adds r7, r2, #0
-	bl func_0205a5e0
+	bl Object_CreateByType
 	adds r4, r0, #0
 	beq .L0200eee8
 	adds r1, r5, #0
@@ -6087,25 +6087,25 @@ func_0200ee70: @ 0x0200ee70
 	ldr r2, [r5, #0xc]
 	ldr r3, [r5, #0x10]
 	adds r0, r4, #0
-	bl func_01ffb0b0
+	bl Object_SetPosition
 	movs r1, #1
 	lsls r1, r1, #0xc
 	adds r0, r4, #0
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_01ffb100
+	bl Object_SetScale
 	movs r1, #0
 	adds r0, r4, #0
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_01ffb108
+	bl Object_SetRotation
 	adds r0, r4, #0
 	ldr r1, [r0]
 	ldr r1, [r1]
 	blx r1
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl func_0200ef1c
+	bl ObjectManager_Add
 	adds r6, #0x34
 	ldrb r0, [r6]
 	cmp r0, #0
@@ -6128,8 +6128,8 @@ func_0200ee70: @ 0x0200ee70
 	adds r0, r4, #0
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0200eeec
-func_0200eeec: @ 0x0200eeec
+	thumb_func_start Object_Spawn
+Object_Spawn: @ 0x0200eeec
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -6137,7 +6137,7 @@ func_0200eeec: @ 0x0200eeec
 	adds r6, r2, #0
 	adds r7, r3, #0
 	bl func_01ffb07c
-	bl func_0200ed54
+	bl Object_NewHandle
 	ldr r1, [sp, #0x20]
 	adds r2, r6, #0
 	str r1, [sp]
@@ -6147,13 +6147,13 @@ func_0200eeec: @ 0x0200eeec
 	str r0, [sp, #8]
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0200edf4
+	bl ObjectManager_SpawnInternal
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200ef1c
-func_0200ef1c: @ 0x0200ef1c
+	thumb_func_start ObjectManager_Add
+ObjectManager_Add: @ 0x0200ef1c
 	push {r4, lr}
 	ldr r2, [r1, #0x10]
 	cmp r2, #8

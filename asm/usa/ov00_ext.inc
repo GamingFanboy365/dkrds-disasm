@@ -14,9 +14,9 @@
 	.thumb_set func_01ffb060, 0x01ffb061
 	.thumb_set func_01ffb07c, 0x01ffb07d
 	.thumb_set func_01ffb09c, 0x01ffb09d
-	.thumb_set func_01ffb0b0, 0x01ffb0b1
+	.thumb_set Object_SetPosition, 0x01ffb0b1
 	.thumb_set func_01ffb0cc, 0x01ffb0cd
-	.thumb_set func_01ffb100, 0x01ffb101
+	.thumb_set Object_SetScale, 0x01ffb101
 	.thumb_set func_01ffb110, 0x01ffb111
 	.set func_01ffb12c, 0x01ffb12c
 	.type func_01ffb12c, %function
@@ -143,6 +143,7 @@
 	.thumb_set func_02008c9c, 0x02008c9d
 	.thumb_set func_02008cbc, 0x02008cbd
 	.thumb_set func_02008ce4, 0x02008ce5
+	.thumb_set func_02008d40, 0x02008d41
 	.thumb_set func_020093a8, 0x020093a9
 	.thumb_set func_020093fc, 0x020093fd
 	.thumb_set func_02009428, 0x02009429
@@ -151,6 +152,8 @@
 	.thumb_set func_0200d0b4, 0x0200d0b5
 	.thumb_set func_0200d2ec, 0x0200d2ed
 	.thumb_set func_0200d358, 0x0200d359
+	.thumb_set func_0200d36c, 0x0200d36d
+	.thumb_set func_0200d420, 0x0200d421
 	.thumb_set func_0200d4b4, 0x0200d4b5
 	.thumb_set func_0200d4dc, 0x0200d4dd
 	.thumb_set AssetDeps_Add, 0x0200d921
@@ -188,11 +191,11 @@
 	.thumb_set func_0200ecb0, 0x0200ecb1
 	.thumb_set func_0200ed20, 0x0200ed21
 	.thumb_set func_0200ed30, 0x0200ed31
-	.thumb_set func_0200ed54, 0x0200ed55
+	.thumb_set Object_NewHandle, 0x0200ed55
 	.thumb_set func_0200ed68, 0x0200ed69
-	.thumb_set func_0200edf4, 0x0200edf5
+	.thumb_set ObjectManager_SpawnInternal, 0x0200edf5
 	.thumb_set func_0200ee70, 0x0200ee71
-	.thumb_set func_0200eeec, 0x0200eeed
+	.thumb_set Object_Spawn, 0x0200eeed
 	.thumb_set func_0200ef58, 0x0200ef59
 	.thumb_set func_0200ef98, 0x0200ef99
 	.thumb_set func_0200efb8, 0x0200efb9
@@ -342,6 +345,7 @@
 	.thumb_set func_0201d010, 0x0201d011
 	.thumb_set func_0201d028, 0x0201d029
 	.thumb_set func_0201d044, 0x0201d045
+	.thumb_set func_0201d060, 0x0201d061
 	.thumb_set func_0201d0d8, 0x0201d0d9
 	.thumb_set func_0201d178, 0x0201d179
 	.thumb_set func_0201d72c, 0x0201d72d
@@ -397,6 +401,8 @@
 	.thumb_set func_02020f94, 0x02020f95
 	.thumb_set func_02021038, 0x02021039
 	.thumb_set func_02026c9c, 0x02026c9d
+	.thumb_set func_020274b4, 0x020274b5
+	.thumb_set func_02027738, 0x02027739
 	.thumb_set func_02028e4c, 0x02028e4d
 	.thumb_set func_02028f28, 0x02028f29
 	.thumb_set func_02028f40, 0x02028f41
@@ -518,6 +524,7 @@
 	.thumb_set func_020337d4, 0x020337d5
 	.thumb_set func_020338cc, 0x020338cd
 	.thumb_set func_020340b4, 0x020340b5
+	.thumb_set func_0203411c, 0x0203411d
 	.thumb_set func_020342b8, 0x020342b9
 	.thumb_set func_02034ad8, 0x02034ad9
 	.thumb_set func_02034b18, 0x02034b19
@@ -597,6 +604,7 @@
 	.thumb_set func_0203f8a8, 0x0203f8a9
 	.thumb_set func_0203f8bc, 0x0203f8bd
 	.thumb_set func_0203f950, 0x0203f951
+	.thumb_set func_0203f974, 0x0203f975
 	.thumb_set func_0203f994, 0x0203f995
 	.thumb_set func_0203f9b4, 0x0203f9b5
 	.thumb_set func_0203f9b8, 0x0203f9b9

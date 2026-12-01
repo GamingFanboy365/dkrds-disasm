@@ -21,8 +21,8 @@ byte-for-byte, and the ROMs rebuild to the original SHA-1s.
 
 | Version | Overall | Matching rebuild | Functions named | File formats documented | Bytes decoded as code | Raw-encoded insns |
 |---|---|---|---|---|---|---|
-| USA (AWDE) | **42.9%** `#########-----------` | 100% (10/10 modules) | 6.6% (784/11855) | 48% | 65.5% (0x122544/0x1bb534) | 5 |
-| Europe (AWDP) | **42.8%** `#########-----------` | 100% (10/10 modules) | 6.5% (768/11878) | 48% | 65.3% (0x1242e6/0x1bf4b4) | 3 |
+| USA (AWDE) | **42.9%** `#########-----------` | 100% (10/10 modules) | 6.7% (792/11880) | 48% | 66.1% (0x124d5e/0x1bb534) | 5 |
+| Europe (AWDP) | **42.9%** `#########-----------` | 100% (10/10 modules) | 6.5% (776/11907) | 48% | 65.9% (0x126c66/0x1bf4b4) | 3 |
 | Download Station video demo | **53.2%** `###########---------` | 100% (2/2 modules) | 46.4% (812/1750) | 0% | 8.3% (0x33f4e/0x270ab8) | 1 |
 | May 2004 "TEST CAR" prototype | **36.3%** `#######-------------` | 100% (2/2 modules) | 12.6% (38/302) | 0% | 14.4% (0xd90c/0x5de14) | 3 |
 
@@ -53,7 +53,8 @@ from the ROM/disassembly) and [`docs/research_leads.md`](docs/research_leads.md)
 table (every menu/race/cutscene ID and its level file) is in
 [`docs/scenes.md`](docs/scenes.md); the sound archive inventory (all 126
 music sequences and 291 sound effects by name) is in
-[`docs/sound.md`](docs/sound.md).
+[`docs/sound.md`](docs/sound.md); the object factory in
+[`docs/objects.md`](docs/objects.md).
 
 ## Building
 

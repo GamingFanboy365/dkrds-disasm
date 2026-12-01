@@ -83,6 +83,7 @@ ov02_func_020e5230 0x020e5230 thumb
 ov02_func_020e5238 0x020e5238 thumb
 ov02_func_020e5280 0x020e5280 thumb
 ov02_func_020e5290 0x020e5290 thumb
+ov02_func_020e5308 0x020e5308 thumb
 ov02_func_020e5328 0x020e5328 thumb
 ov02_func_020e53d0 0x020e53d0 thumb
 ov02_func_020e5478 0x020e5478 thumb
@@ -99,6 +100,7 @@ ov02_func_020e61b0 0x020e61b0 thumb
 ov02_func_020e6248 0x020e6248 thumb
 ov02_func_020e62cc 0x020e62cc thumb
 ov02_func_020e6564 0x020e6564 thumb
+ov02_func_020e67c4 0x020e67c4 thumb
 ov02_func_020e67cc 0x020e67cc thumb
 ov02_func_020e67f8 0x020e67f8 thumb
 ov02_func_020e6818 0x020e6818 thumb
@@ -119,6 +121,7 @@ ov02_func_020e7334 0x020e7334 thumb
 ov02_func_020e737c 0x020e737c thumb
 ov02_func_020e7c48 0x020e7c48 thumb
 ov02_func_020e7c64 0x020e7c64 thumb
+ov02_func_020e7c74 0x020e7c74 thumb
 ov02_func_020e7d10 0x020e7d10 thumb
 ov02_func_020e7e1c 0x020e7e1c thumb
 ov02_func_020e7eb0 0x020e7eb0 thumb
@@ -189,6 +192,7 @@ ov02_func_020ea7cc 0x020ea7cc thumb
 ov02_func_020ea7dc 0x020ea7dc thumb
 ov02_func_020ea804 0x020ea804 thumb
 ov02_func_020ea830 0x020ea830 thumb
+ov02_func_020ea88c 0x020ea88c thumb
 ov02_func_020ea8e8 0x020ea8e8 thumb
 ov02_func_020ea958 0x020ea958 thumb
 ov02_func_020ea974 0x020ea974 thumb
@@ -203,6 +207,7 @@ ov02_func_020eaca8 0x020eaca8 thumb
 ov02_func_020eacc4 0x020eacc4 thumb
 ov02_func_020ead00 0x020ead00 thumb
 ov02_func_020ead44 0x020ead44 thumb
+ov02_func_020ead74 0x020ead74 thumb
 ov02_func_020ead80 0x020ead80 thumb
 ov02_func_020eadbc 0x020eadbc thumb
 ov02_func_020eae10 0x020eae10 thumb
@@ -278,6 +283,7 @@ ov02_func_020ed3c4 0x020ed3c4 thumb
 ov02_func_020ed580 0x020ed580 thumb
 ov02_func_020ed618 0x020ed618 thumb
 ov02_func_020ed624 0x020ed624 thumb
+ov02_func_020ed7ac 0x020ed7ac thumb
 ov02_func_020edf44 0x020edf44 thumb
 ov02_func_020edfa0 0x020edfa0 thumb
 ov02_func_020edfe4 0x020edfe4 thumb
@@ -393,6 +399,7 @@ ov02_func_020f1b6c 0x020f1b6c thumb
 ov02_func_020f1ba0 0x020f1ba0 thumb
 ov02_func_020f1bbc 0x020f1bbc thumb
 ov02_func_020f1df0 0x020f1df0 thumb
+ov02_func_020f1e0c 0x020f1e0c thumb
 ov02_func_020f1ea4 0x020f1ea4 thumb
 ov02_func_020f1f10 0x020f1f10 thumb
 ov02_func_020f1f18 0x020f1f18 thumb

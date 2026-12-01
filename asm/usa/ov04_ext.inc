@@ -41,7 +41,7 @@
 	.thumb_set func_0200ed30, 0x0200ed31
 	.thumb_set func_0200ed68, 0x0200ed69
 	.thumb_set func_0200ee70, 0x0200ee71
-	.thumb_set func_0200eeec, 0x0200eeed
+	.thumb_set Object_Spawn, 0x0200eeed
 	.thumb_set func_0200ef58, 0x0200ef59
 	.thumb_set func_02011dfc, 0x02011dfd
 	.thumb_set func_02011e14, 0x02011e15
