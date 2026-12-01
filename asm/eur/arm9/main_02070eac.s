@@ -135,7 +135,7 @@ FX_Atan2: @ 0x02070f84
 	pop {r3, r4, r5, pc}
 .L02070ff8:
 	adds r0, r2, #0
-	bl func_02070964
+	bl FX_Div
 	asrs r0, r0, #5
 	lsls r1, r0, #1
 	ldr r0, data_02071024 @ =0x02093668
@@ -278,7 +278,7 @@ FX_Atan2Idx: @ 0x02071028
 	cmp r0, #0
 	beq .L02071104
 	adds r0, r2, #0
-	bl func_02070964
+	bl FX_Div
 	asrs r0, r0, #5
 	lsls r1, r0, #1
 	ldr r0, data_02071124 @ =0x0209376c
@@ -289,7 +289,7 @@ FX_Atan2Idx: @ 0x02071028
 	pop {r4, pc}
 .L02071104:
 	adds r0, r2, #0
-	bl func_02070964
+	bl FX_Div
 	asrs r0, r0, #5
 	lsls r1, r0, #1
 	ldr r0, data_02071124 @ =0x0209376c
@@ -394,13 +394,13 @@ func_02071164: @ 0x02071164
 	adds r0, r2, #0
 	adds r1, r3, #4
 	movs r2, #0x60
-	blx func_020761c8
+	blx MIi_CpuClear32
 	ldr r1, data_02071224 @ =0x0400006c
 	movs r0, #0
 	strh r0, [r1]
 	ldr r1, data_02071228 @ =0x04001000
 	movs r2, #0x70
-	blx func_020761c8
+	blx MIi_CpuClear32
 .L020711f2:
 	movs r1, #1
 	ldr r0, data_0207122c @ =0x04000020
@@ -1726,8 +1726,8 @@ GX_ResetBankFor_: @ 0x02071b98
 data_02071bb4: @ 0x02071bb4
 	.word 0x020dae48
 
-	thumb_func_start func_02071bb8
-func_02071bb8: @ 0x02071bb8
+	thumb_func_start GX_ResetBankForOBJExtPltt
+GX_ResetBankForOBJExtPltt: @ 0x02071bb8
 	movs r2, #1
 	lsls r2, r2, #0x1a
 	ldr r1, [r2]
@@ -1745,8 +1745,8 @@ data_02071bd0: @ 0x02071bd0
 data_02071bd4: @ 0x02071bd4
 	.word 0x020dae58
 
-	thumb_func_start func_02071bd8
-func_02071bd8: @ 0x02071bd8
+	thumb_func_start GX_ResetBankForTex
+GX_ResetBankForTex: @ 0x02071bd8
 	ldr r3, data_02071be0 @ =0x02071b99
 	ldr r0, data_02071be4 @ =0x020dae50
 	bx r3
@@ -1756,8 +1756,8 @@ data_02071be0: @ 0x02071be0
 data_02071be4: @ 0x02071be4
 	.word 0x020dae50
 
-	thumb_func_start func_02071be8
-func_02071be8: @ 0x02071be8
+	thumb_func_start GX_ResetBankForTexPltt
+GX_ResetBankForTexPltt: @ 0x02071be8
 	ldr r3, data_02071bf0 @ =0x02071b99
 	ldr r0, data_02071bf4 @ =0x020dae52
 	bx r3
@@ -3687,11 +3687,11 @@ func_02072a64: @ 0x02072a64
 .L02072a92:
 	movs r0, #0
 	movs r2, #0x10
-	blx func_020761c8
+	blx MIi_CpuClear32
 	ldr r1, data_02072ac0 @ =0x04000360
 	movs r0, #0
 	movs r2, #0x60
-	blx func_020761c8
+	blx MIi_CpuClear32
 .L02072aa4:
 	movs r2, #0
 	ldr r0, data_02072ac4 @ =0x040004d0
@@ -3821,7 +3821,7 @@ func_02072bb8: @ 0x02072bb8
 	str r3, [sp, #4]
 	ldr r6, [sp, #0x34]
 	ldr r5, [sp, #0x3c]
-	bl func_02070964
+	bl FX_Div
 	adds r7, r0, #0
 	movs r0, #1
 	lsls r0, r0, #0xc
@@ -5037,7 +5037,7 @@ data_02073500: @ 0x02073500
 	thumb_func_start func_02073504
 func_02073504: @ 0x02073504
 	push {r3, lr}
-	bl func_02071bb8
+	bl GX_ResetBankForOBJExtPltt
 	ldr r1, data_02073528 @ =0x020dae64
 	cmp r0, #0
 	str r0, [r1, #8]
@@ -5194,7 +5194,7 @@ data_0207361c: @ 0x0207361c
 	thumb_func_start func_02073620
 func_02073620: @ 0x02073620
 	push {r3, lr}
-	bl func_02071bd8
+	bl GX_ResetBankForTex
 	ldr r2, data_02073648 @ =0x020dae80
 	movs r1, #6
 	str r0, [r2, #0x14]
@@ -5351,7 +5351,7 @@ data_02073744: @ 0x02073744
 	thumb_func_start func_02073748
 func_02073748: @ 0x02073748
 	push {r3, lr}
-	bl func_02071be8
+	bl GX_ResetBankForTexPltt
 	ldr r1, data_02073760 @ =0x020dae80
 	str r0, [r1, #0xc]
 	asrs r0, r0, #4
@@ -5935,7 +5935,7 @@ func_02073b70: @ 0x02073b70
 	movs r0, #0
 	adds r1, #0x10
 	movs r2, #0x28
-	blx func_020761c8
+	blx MIi_CpuClear32
 	ldr r2, data_02073bec @ =0x04000204
 	ldrh r1, [r2]
 	lsrs r0, r2, #0xf
@@ -6349,8 +6349,8 @@ func_02073e8c: @ 0x02073e8c
 data_02073e9c: @ 0x02073e9c
 	.word 0x7fffffff
 
-	thumb_func_start func_02073ea0
-func_02073ea0: @ 0x02073ea0
+	thumb_func_start OS_SNPrintf
+OS_SNPrintf: @ 0x02073ea0
 	push {r0, r1, r2, r3}
 	push {r4, lr}
 	add r4, sp, #0x10
@@ -7790,7 +7790,7 @@ func_02074844: @ 0x02074844
 	movs r0, #0
 	adds r1, r6, #4
 	subs r2, #8
-	blx func_020761c8
+	blx MIi_CpuClear32
 	adds r0, r5, #0
 	movs r1, #0
 	adds r0, #0x84
@@ -7815,7 +7815,7 @@ func_02074844: @ 0x02074844
 	str r1, [r5, #0x7c]
 	adds r1, r5, #0
 	adds r1, #0xa4
-	blx func_020761c8
+	blx MIi_CpuClear32
 	movs r0, #0
 	adds r5, #0xb0
 	str r0, [r5]

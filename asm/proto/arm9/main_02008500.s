@@ -334,8 +334,8 @@ data_02008da8: @ 0x02008da8
 data_02008dac: @ 0x02008dac
 	.word 0x040000c9
 
-	arm_func_start func_02008db0
-func_02008db0: @ 0x02008db0
+	arm_func_start _ll_udiv
+_ll_udiv: @ 0x02008db0
 	push {r4, r5, r6, r7, fp, ip, lr}
 	mov r4, #0
 	b .L02008dc4
@@ -557,8 +557,8 @@ _s32_div_f: @ 0x02008fb8
 	rsbne r1, r1, #0
 	bx lr
 
-	arm_func_start func_020091c4
-func_020091c4: @ 0x020091c4
+	arm_func_start _u32_div_f
+_u32_div_f: @ 0x020091c4
 	cmp r1, #0
 	bxeq lr
 
@@ -3341,7 +3341,7 @@ func_0200ba78: @ 0x0200ba78
 	mov r1, sb
 	mov r2, r8
 	mov r3, fp
-	bl func_02008db0
+	bl _ll_udiv
 	mov sl, r0
 	cmp r4, #0xa
 	mov sb, r1
@@ -3614,11 +3614,11 @@ func_0200bebc: @ 0x0200bebc
 .L0200bffc:
 	mov r0, sl
 	mov r1, r8
-	bl func_020091c4
+	bl _u32_div_f
 	mov sb, r1
 	mov r0, sl
 	mov r1, r8
-	bl func_020091c4
+	bl _u32_div_f
 	cmp sb, #0xa
 	mov sl, r0
 	addlt sb, sb, #0x30

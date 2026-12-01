@@ -1067,7 +1067,7 @@ func_01ffcbe4: @ 0x01ffcbe4
 	ldr r0, [r6, r4]
 	cmp r0, #0
 	beq .L01ffcbfe
-	bl func_0201fe04
+	bl Heap_Free
 	movs r0, #0
 	str r0, [r6, r4]
 .L01ffcbfe:
@@ -3594,7 +3594,7 @@ func_01ffe748: @ 0x01ffe748
 	adc r2, r2, r5
 	lsr r1, r1, #0xc
 	orr r1, r1, r2, lsl #20
-	blx func_02070964
+	blx FX_Div
 .L01ffefd4:
 	mov r1, #0
 	mov r2, #0x1000
@@ -4094,8 +4094,8 @@ func_01fff648: @ 0x01fff648
 	bx lr
 	.byte 0x00, 0x00
 
-	arm_func_start func_01fff66c
-func_01fff66c: @ 0x01fff66c
+	arm_func_start Game_VBlankIrq
+Game_VBlankIrq: @ 0x01fff66c
 	push {r3, lr}
 	ldr r1, data_01fff6c8 @ =0x027e0bac
 	ldr r0, data_01fff6cc @ =0x020d3528

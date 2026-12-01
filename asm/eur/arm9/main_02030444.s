@@ -473,7 +473,7 @@ func_020307c8: @ 0x020307c8
 	adds r0, r4, #0
 	bl func_0200ec10
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1035,7 +1035,7 @@ func_02030be4: @ 0x02030be4
 	adds r0, r4, #0
 	bl func_02034968
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02030c28: @ 0x02030c28
@@ -1112,13 +1112,13 @@ func_02030ca0: @ 0x02030ca0
 	ldr r1, [r1, #0x24]
 	lsls r1, r1, #4
 	ldrsh r0, [r0, r1]
-	bl func_0200e078
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	ldr r0, data_02030d8c @ =0x000006b4
 	adds r0, r5, r0
 	bl ModelInstance_Init
 	ldr r0, data_02030d90 @ =0x0000056e
-	bl func_0200e078
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	movs r0, #0x69
 	lsls r0, r0, #4
@@ -1159,7 +1159,7 @@ func_02030ca0: @ 0x02030ca0
 	ldr r0, data_02030d98 @ =0x00000df3
 	bl Asset_Get
 	movs r1, #0
-	bl func_02016bc8
+	bl TextureBundle_Register
 	ldr r0, data_02030d9c @ =0x4bd6a849
 	movs r1, #0
 	bl Texture_Find
@@ -1182,7 +1182,7 @@ func_02030ca0: @ 0x02030ca0
 	movs r4, #0
 .L02030d50:
 	ldr r0, data_02030da8 @ =0x00000df4
-	bl func_0200e078
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	movs r0, #0x8b
 	lsls r0, r0, #4
@@ -1190,14 +1190,14 @@ func_02030ca0: @ 0x02030ca0
 	adds r2, r4, #0
 	bl Texture_Init
 	ldr r0, data_02030dac @ =0x00000501
-	bl func_0200e078
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	ldr r0, data_02030db0 @ =0x000008bc
 	movs r2, #0
 	adds r0, r5, r0
 	bl Texture_Init
 	ldr r0, data_02030dac @ =0x00000501
-	bl func_0200e078
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	ldr r0, data_02030db4 @ =0x000008c8
 	movs r2, #0
@@ -1499,7 +1499,7 @@ func_02030fa4: @ 0x02030fa4
 .L02030fc6:
 	movs r0, #0x11
 	lsls r0, r0, #4
-	bl func_02020100
+	bl operator_new
 	adds r1, r0, #0
 	beq .L02030fda
 	adds r1, r6, #0
@@ -2488,7 +2488,7 @@ data_020314e4: @ 0x020314e4
 	movs r0, #1
 	ldr r1, [sp, #0x14]
 	lsls r0, r0, #0xc
-	bl func_02070964
+	bl FX_Div
 	add r1, sp, #0x84
 	adds r2, r1, #0
 	blx VEC_Scale
@@ -3542,7 +3542,7 @@ data_02031f48: @ 0x02031f48
 data_02031f4c: @ 0x02031f4c
 	.word 0x0003ccc0
 .L02031f50:
-	bl func_02070964
+	bl FX_Div
 	movs r2, #1
 	ldr r1, data_02031f68 @ =0xfffff000
 	lsls r2, r2, #0xc
@@ -3621,7 +3621,7 @@ func_02031f74: @ 0x02031f74
 	movs r0, #1
 	lsls r0, r0, #0xc
 	adds r1, r4, #0
-	bl func_02070964
+	bl FX_Div
 	str r0, [sp]
 	adds r1, r5, #0
 	ldr r0, data_0203213c @ =0x0000050a
@@ -3691,7 +3691,7 @@ func_02031f74: @ 0x02031f74
 	movs r1, #0x35
 	lsls r1, r1, #6
 	ldr r1, [r5, r1]
-	bl func_02070964
+	bl FX_Div
 	ldr r1, data_02032130 @ =0x00000d04
 	ldr r1, [r5, r1]
 	lsls r2, r1, #2
@@ -3708,7 +3708,7 @@ func_02031f74: @ 0x02031f74
 	subs r0, r0, r1
 	movs r1, #2
 	lsls r1, r1, #0x10
-	bl func_02070964
+	bl FX_Div
 	movs r2, #1
 	movs r1, #0
 	lsls r2, r2, #0xc
@@ -3725,7 +3725,7 @@ func_02031f74: @ 0x02031f74
 	subs r0, r0, r1
 	movs r1, #5
 	lsls r1, r1, #0xe
-	bl func_02070964
+	bl FX_Div
 	movs r2, #1
 	movs r1, #0
 	lsls r2, r2, #0xc
@@ -3927,7 +3927,7 @@ func_020321f8: @ 0x020321f8
 	ldr r0, [r5, #0x30]
 	cmp r0, r1
 	beq .L0203224c
-	bl func_02070964
+	bl FX_Div
 	str r0, [sp, #0x34]
 .L0203224c:
 	movs r2, #0x69
@@ -4036,7 +4036,7 @@ func_020322dc: @ 0x020322dc
 	ldr r0, [r4, #0x30]
 	cmp r0, r1
 	beq .L0203232e
-	bl func_02070964
+	bl FX_Div
 	str r0, [sp, #0x54]
 .L0203232e:
 	ldr r0, data_020323c8 @ =0x0208e1b0
@@ -5231,7 +5231,7 @@ func_02032c10: @ 0x02032c10
 	movs r1, #0x35
 	lsls r1, r1, #6
 	ldr r1, [r4, r1]
-	bl func_02070964
+	bl FX_Div
 	movs r2, #1
 	movs r1, #0
 	lsls r2, r2, #0xc
@@ -5272,7 +5272,7 @@ func_02032c54: @ 0x02032c54
 	ldr r1, data_02032c88 @ =0x0003ccc0
 	adds r0, r0, r1
 	lsls r1, r1, #1
-	bl func_02070964
+	bl FX_Div
 	movs r2, #1
 	movs r1, #0
 	lsls r2, r2, #0xc
@@ -5811,7 +5811,7 @@ func_02033034: @ 0x02033034
 	adds r0, #0x78
 	bl ModelInstance_Release
 	adds r0, r4, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0203305c: @ 0x0203305c
@@ -5835,9 +5835,9 @@ func_02033064: @ 0x02033064
 	adds r0, #0x78
 	bl ModelInstance_Release
 	adds r0, r4, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -7014,7 +7014,7 @@ func_020339e4: @ 0x020339e4
 	adds r4, r0, #0
 	bl func_0200fb38
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -7123,7 +7123,7 @@ func_02033a8c: @ 0x02033a8c
 	ble .L02033af0
 	movs r1, #0x16
 	lsls r1, r1, #6
-	bl func_02070964
+	bl FX_Div
 	movs r1, #0xe
 	lsls r1, r1, #6
 	adds r2, r0, #0
@@ -8157,7 +8157,7 @@ func_020342a0: @ 0x020342a0
 	adds r0, r4, #0
 	bl func_0200ec10
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00

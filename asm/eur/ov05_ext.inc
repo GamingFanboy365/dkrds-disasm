@@ -178,7 +178,7 @@
 	.set OS_ReleaseLockID, 0x02073dc8
 	.type OS_ReleaseLockID, %function
 	.thumb_set func_02073e70, 0x02073e71
-	.thumb_set func_02073ea0, 0x02073ea1
+	.thumb_set OS_SNPrintf, 0x02073ea1
 	.thumb_set func_02074838, 0x02074839
 	.thumb_set func_02074844, 0x02074845
 	.thumb_set func_02074acc, 0x02074acd
@@ -215,8 +215,8 @@
 	.type MIi_CpuClear16, %function
 	.set MIi_CpuCopy16, 0x020761ac
 	.type MIi_CpuCopy16, %function
-	.set func_020761c8, 0x020761c8
-	.type func_020761c8, %function
+	.set MIi_CpuClear32, 0x020761c8
+	.type MIi_CpuClear32, %function
 	.set MIi_CpuClearFast, 0x020761dc
 	.type MIi_CpuClearFast, %function
 	.set MIi_CpuCopyFast, 0x02076228
@@ -242,7 +242,7 @@
 	.thumb_set FS_InitFile, 0x02078339
 	.thumb_set FS_OpenFile, 0x0207850d
 	.thumb_set FS_CloseFile, 0x02078539
-	.thumb_set func_020785f8, 0x020785f9
+	.thumb_set FS_ReadFile, 0x020785f9
 	.thumb_set FS_ChangeDir, 0x02078641
 	.thumb_set func_02078f4c, 0x02078f4d
 	.thumb_set func_02078fcc, 0x02078fcd

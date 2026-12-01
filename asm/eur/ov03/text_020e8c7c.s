@@ -1794,7 +1794,7 @@ ov03_func_020e9a5c: @ 0x020e9a5c
 	adds r0, r4, #0
 	bl ov03_func_020e774c
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -3386,7 +3386,7 @@ ov03_func_020ea658: @ 0x020ea658
 	adds r0, r4, #0
 	bl ov03_func_020e774c
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 ov03_data_020ea6a0: @ 0x020ea6a0
@@ -4936,7 +4936,7 @@ ov03_func_020eb244: @ 0x020eb244
 	adds r0, r4, #0
 	bl ov03_func_020e774c
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 ov03_data_020eb28c: @ 0x020eb28c
@@ -5501,7 +5501,7 @@ ov03_func_020eb6ec: @ 0x020eb6ec
 	movs r0, #1
 	lsls r0, r0, #0xc
 	subs r1, r4, r1
-	bl func_02070964
+	bl FX_Div
 	movs r1, #0x29
 	lsls r1, r1, #4
 	str r0, [r5, r1]
@@ -6480,7 +6480,7 @@ ov03_func_020ebe44: @ 0x020ebe44
 	adds r0, r4, #0
 	bl ov03_func_020e774c
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -8189,7 +8189,7 @@ ov03_func_020ecbac: @ 0x020ecbac
 	adds r0, #0x78
 	bl ModelInstance_Release
 	adds r0, r4, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -8210,9 +8210,9 @@ ov03_func_020ecbd4: @ 0x020ecbd4
 	adds r0, #0x78
 	bl ModelInstance_Release
 	adds r0, r4, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 ov03_data_020ecbf8: @ 0x020ecbf8

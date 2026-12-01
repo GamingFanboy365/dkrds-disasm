@@ -1532,7 +1532,7 @@ func_0200e1e8: @ 0x0200e1e8
 	mov r1, r8
 	mov r2, r4
 	mov r3, r6
-	bl func_02008db0
+	bl _ll_udiv
 	mov sb, r0
 	mov r8, r1
 	cmp r8, r6

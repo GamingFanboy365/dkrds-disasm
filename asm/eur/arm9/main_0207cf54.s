@@ -12,7 +12,7 @@ func_0207cf54: @ 0x0207cf54
 	add r1, sp, #8
 	movs r2, #0x1c
 	adds r7, r3, #0
-	blx func_020761c8
+	blx MIi_CpuClear32
 	ldr r3, data_0207cfb0 @ =0x00001e03
 	add r1, sp, #0x28
 	str r3, [sp, #8]
@@ -62,7 +62,7 @@ func_0207cfb4: @ 0x0207cfb4
 	add r1, sp, #8
 	movs r2, #0x1c
 	adds r7, r3, #0
-	blx func_020761c8
+	blx MIi_CpuClear32
 	movs r0, #3
 	str r0, [sp, #8]
 	add r1, sp, #0x28
@@ -98,7 +98,7 @@ func_0207cff0: @ 0x0207cff0
 	movs r0, #0
 	add r1, sp, #0
 	movs r2, #0x20
-	blx func_020761c8
+	blx MIi_CpuClear32
 	movs r1, #0x23
 	add r0, sp, #0
 	strh r1, [r0]
@@ -125,7 +125,7 @@ func_0207d038: @ 0x0207d038
 	movs r0, #0
 	add r1, sp, #0
 	movs r2, #0x1c
-	blx func_020761c8
+	blx MIi_CpuClear32
 	movs r0, #3
 	str r0, [sp]
 	add r0, sp, #0
@@ -2785,7 +2785,7 @@ func_0207e648: @ 0x0207e648
 	ldr r1, [r4, #8]
 	ldr r2, [r4, #4]
 	add r0, sp, #4
-	bl func_020785f8
+	bl FS_ReadFile
 	ldr r1, [r4, #4]
 	cmp r1, r0
 	bne .L0207e68e
@@ -3288,7 +3288,7 @@ func_0207ea64: @ 0x0207ea64
 	subs r6, r2, r1
 	add r1, sp, #0
 	movs r2, #0x60
-	bl func_020785f8
+	bl FS_ReadFile
 	cmp r0, #0x60
 	blo .L0207ea86
 	add r4, sp, #0
@@ -3358,7 +3358,7 @@ func_0207eab8: @ 0x0207eab8
 	subs r2, r3, r2
 	str r2, [sp, #0x18]
 	subs r2, r5, #4
-	bl func_020785f8
+	bl FS_ReadFile
 	subs r1, r5, #4
 	cmp r0, r1
 	bge .L0207eb0a
@@ -3424,7 +3424,7 @@ func_0207eab8: @ 0x0207eab8
 	adds r0, r7, #0
 	adds r1, r4, #0
 	movs r2, #0x88
-	bl func_020785f8
+	bl FS_ReadFile
 	ldr r0, [sp, #0x1c]
 	adds r4, #0x88
 	subs r0, #0x88
@@ -3520,7 +3520,7 @@ func_0207eab8: @ 0x0207eab8
 	ldr r2, [r6, #0x2c]
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl func_020785f8
+	bl FS_ReadFile
 	movs r0, #3
 	str r0, [sp]
 	ldr r1, [sp, #0x10]
@@ -3540,7 +3540,7 @@ func_0207eab8: @ 0x0207eab8
 	ldr r2, [r6, #0x3c]
 	adds r0, r7, #0
 	adds r1, r4, r5
-	bl func_020785f8
+	bl FS_ReadFile
 	movs r0, #3
 	str r0, [sp]
 	ldr r1, [sp, #0x10]
@@ -3570,7 +3570,7 @@ func_0207eab8: @ 0x0207eab8
 	adds r0, r7, #0
 	adds r1, r4, #0
 	lsls r2, r2, #0xa
-	bl func_020785f8
+	bl FS_ReadFile
 	movs r0, #3
 	str r0, [sp]
 	movs r2, #0x11
@@ -3591,7 +3591,7 @@ func_0207eab8: @ 0x0207eab8
 	lsls r2, r2, #0xa
 	adds r0, r7, #0
 	adds r1, r4, r2
-	bl func_020785f8
+	bl FS_ReadFile
 	movs r0, #2
 	movs r2, #0x11
 	lsls r2, r2, #0xa
@@ -3613,7 +3613,7 @@ func_0207eab8: @ 0x0207eab8
 	adds r1, r4, r2
 	adds r0, r7, #0
 	lsrs r2, r2, #1
-	bl func_020785f8
+	bl FS_ReadFile
 	movs r0, #2
 	movs r3, #0x22
 	lsls r3, r3, #0xa
@@ -4668,7 +4668,7 @@ func_0207f478: @ 0x0207f478
 .L0207f4ca:
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_020785f8
+	bl FS_ReadFile
 	add r0, sp, #0
 	bl FS_CloseFile
 	movs r0, #1
@@ -6349,7 +6349,7 @@ func_02080524: @ 0x02080524
 	str r6, [r0, #0xc]
 	movs r0, #0
 	adds r1, r4, #0
-	blx func_020761c8
+	blx MIi_CpuClear32
 	movs r2, #0x4d
 	movs r0, #0
 	adds r1, r6, #0

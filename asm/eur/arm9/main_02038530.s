@@ -135,7 +135,7 @@ func_02038530: @ 0x02038530
 	lsls r2, r2, #0xc
 	ldr r0, [r0]
 	adds r1, r1, r2
-	bl func_02070964
+	bl FX_Div
 	movs r1, #1
 	lsls r1, r1, #0xc
 	subs r0, r1, r0
@@ -491,7 +491,7 @@ func_020387b4: @ 0x020387b4
 	ldr r0, data_02038a6c @ =0x040002b4
 	ldr r1, [sp, #0x14]
 	ldr r0, [r0]
-	bl func_02070964
+	bl FX_Div
 	lsls r0, r0, #6
 	blx Math_Sin
 	movs r1, #1
@@ -2243,7 +2243,7 @@ data_02039620: @ 0x02039620
 	movs r2, #0x20
 	movs r1, #0
 	orrs r2, r3
-	bl func_02056f00
+	bl Hud_Send
 	b .L02039688
 .L0203966e:
 	ldr r0, [r5, #0x10]
@@ -2257,7 +2257,7 @@ data_02039620: @ 0x02039620
 	movs r2, #0x30
 	movs r1, #0
 	orrs r2, r3
-	bl func_02056f00
+	bl Hud_Send
 .L02039688:
 	cmp r4, #0
 	beq .L02039690
@@ -2455,7 +2455,7 @@ func_02039798: @ 0x02039798
 	lsls r1, r1, #2
 	ldr r0, data_02039818 @ =0x027e0c28
 	adds r1, r4, r1
-	bl func_02018568
+	bl Input_RemoveHandler
 	ldr r0, data_0203981c @ =0x027e0be0
 	movs r1, #0x3c
 	ldr r0, [r0]
@@ -3131,11 +3131,11 @@ func_0203a0fc: @ 0x0203a0fc
 	movs r1, #0
 	movs r0, #0x24
 	adds r2, r1, #0
-	bl func_02056f00
+	bl Hud_Send
 	movs r0, #0x24
 	movs r1, #4
 	movs r2, #0
-	bl func_02056f00
+	bl Hud_Send
 	adds r0, r4, #0
 	bl func_0203a404
 .L0203a13a:
@@ -3158,13 +3158,13 @@ func_0203a0fc: @ 0x0203a0fc
 	movs r0, #0x24
 	movs r1, #0
 	adds r2, r5, #0
-	bl func_02056f00
+	bl Hud_Send
 	cmp r5, #0
 	bne .L0203a176
 	movs r0, #0x24
 	movs r1, #4
 	movs r2, #0
-	bl func_02056f00
+	bl Hud_Send
 .L0203a176:
 	ldr r1, [r4, #0x10]
 	movs r0, #0x28
@@ -3426,7 +3426,7 @@ func_0203a2a8: @ 0x0203a2a8
 	ldr r2, [r5, r2]
 	movs r0, #0x25
 	movs r1, #0
-	bl func_02056f00
+	bl Hud_Send
 	movs r0, #0x22
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
@@ -3435,7 +3435,7 @@ func_0203a2a8: @ 0x0203a2a8
 	movs r0, #0x25
 	movs r1, #4
 	movs r2, #0
-	bl func_02056f00
+	bl Hud_Send
 .L0203a3b4:
 	movs r0, #0x22
 	lsls r0, r0, #4
@@ -4010,7 +4010,7 @@ func_0203a804: @ 0x0203a804
 	adds r4, r0, #0
 	ldrh r0, [r1, #0x10]
 	ldr r1, [r1]
-	bl func_02070964
+	bl FX_Div
 	asrs r1, r0, #1
 	adds r0, r4, #0
 	blx Math_DivHW
@@ -4139,7 +4139,7 @@ func_0203a90c: @ 0x0203a90c
 	movs r1, #9
 	lsls r1, r1, #0xc
 	subs r1, r1, r2
-	bl func_02070964
+	bl FX_Div
 	movs r1, #9
 	lsls r1, r1, #0xc
 	subs r1, r1, r4
@@ -4976,7 +4976,7 @@ func_0203af68: @ 0x0203af68
 	ldr r0, [r4, #0x18]
 	cmp r0, #0
 	beq .L0203af7a
-	bl func_02020150
+	bl operator_delete
 	movs r0, #0
 	str r0, [r4, #0x18]
 .L0203af7a:
@@ -5073,7 +5073,7 @@ func_0203b01c: @ 0x0203b01c
 	cmp r0, #0
 	bne .L0203b03c
 	movs r0, #0x18
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .L0203b03a
 	bl func_020085dc

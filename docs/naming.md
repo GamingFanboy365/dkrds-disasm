@@ -48,7 +48,13 @@ the same one. Generic words are denied (`time`).
 
 Copies names between versions (e.g. USA -> EUR, USA -> demo) when a
 function's fingerprint (bytes up to the next function, branch offsets and
-pointer-like words masked) is unique on both sides.
+pointer-like words masked) is unique on both sides. A second pass uses
+those unique matches as anchors: between two anchors with the same number
+of functions in between, functions are paired by position if they are
+the same kind (ARM/Thumb), similar in size (within 1/8) and at least 85%
+of their masked bytes agree. This catches functions whose bodies differ
+slightly between versions (e.g. a changed constant or a shifted literal
+pool) and brought EUR from 998 to 1051 named ARM9 functions.
 
 ## 5. By hand
 

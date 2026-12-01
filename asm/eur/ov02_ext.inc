@@ -151,8 +151,8 @@
 	.thumb_set func_0200d460, 0x0200d461
 	.thumb_set func_0200d488, 0x0200d489
 	.thumb_set Asset_Get, 0x0200e049
-	.thumb_set func_0200e078, 0x0200e079
-	.thumb_set func_0200e538, 0x0200e539
+	.thumb_set Asset_GetThunk, 0x0200e079
+	.thumb_set ObjectBase_Dtor, 0x0200e539
 	.thumb_set Object_StateJustEntered, 0x0200e53d
 	.thumb_set Object_SetState, 0x0200e55d
 	.thumb_set Object_Destroy, 0x0200e57d
@@ -160,7 +160,7 @@
 	.thumb_set func_0200e660, 0x0200e661
 	.thumb_set func_0200e6a0, 0x0200e6a1
 	.thumb_set func_0200e6a4, 0x0200e6a5
-	.thumb_set func_0200e764, 0x0200e765
+	.thumb_set Object_Dtor, 0x0200e765
 	.thumb_set func_0200e798, 0x0200e799
 	.thumb_set Object_SetBounds, 0x0200e7c1
 	.thumb_set func_0200e894, 0x0200e895
@@ -211,16 +211,16 @@
 	.thumb_set func_02013204, 0x02013205
 	.thumb_set func_02013548, 0x02013549
 	.thumb_set func_020135a8, 0x020135a9
-	.thumb_set func_02013ec4, 0x02013ec5
+	.thumb_set DeleteAndClear, 0x02013ec5
 	.thumb_set SpriteList_RemoveAll, 0x02013f89
 	.thumb_set func_02013fcc, 0x02013fcd
 	.thumb_set func_0201405c, 0x0201405d
 	.thumb_set func_0201409c, 0x0201409d
 	.thumb_set SpriteList_Add, 0x020140dd
 	.thumb_set func_02014180, 0x02014181
-	.thumb_set func_02014234, 0x02014235
+	.thumb_set SpriteList_AddAt, 0x02014235
 	.thumb_set func_02014250, 0x02014251
-	.thumb_set func_020142b0, 0x020142b1
+	.thumb_set SpriteList_AddText, 0x020142b1
 	.thumb_set func_020143a4, 0x020143a5
 	.thumb_set func_020143d0, 0x020143d1
 	.thumb_set func_020143f4, 0x020143f5
@@ -278,7 +278,7 @@
 	.thumb_set func_020184bc, 0x020184bd
 	.thumb_set func_020184e8, 0x020184e9
 	.thumb_set Input_AddHandler, 0x02018539
-	.thumb_set func_02018568, 0x02018569
+	.thumb_set Input_RemoveHandler, 0x02018569
 	.thumb_set func_02018580, 0x02018581
 	.thumb_set Input_Read, 0x020185a9
 	.thumb_set func_02018c30, 0x02018c31
@@ -313,14 +313,14 @@
 	.thumb_set Sound_Stop, 0x0201e055
 	.thumb_set func_0201e0c8, 0x0201e0c9
 	.thumb_set func_0201e238, 0x0201e239
-	.thumb_set func_0201fc88, 0x0201fc89
+	.thumb_set Heap_Alloc, 0x0201fc89
 	.thumb_set func_0201fc98, 0x0201fc99
-	.thumb_set func_0201fe04, 0x0201fe05
-	.thumb_set func_02020100, 0x02020101
-	.thumb_set func_02020118, 0x02020119
-	.thumb_set func_02020140, 0x02020141
-	.thumb_set func_02020150, 0x02020151
-	.thumb_set func_02020158, 0x02020159
+	.thumb_set Heap_Free, 0x0201fe05
+	.thumb_set operator_new, 0x02020101
+	.thumb_set operator_new_tagged, 0x02020119
+	.thumb_set operator_new_array_tagged, 0x02020141
+	.thumb_set operator_delete, 0x02020151
+	.thumb_set operator_delete_array, 0x02020159
 	.thumb_set func_02022b10, 0x02022b11
 	.thumb_set func_0203d290, 0x0203d291
 	.thumb_set func_0203de74, 0x0203de75
@@ -401,7 +401,7 @@
 	.set func_02041c44, 0x02041c44
 	.type func_02041c44, %function
 	.thumb_set Scene_Ctor, 0x02041c8d
-	.thumb_set func_02041ca8, 0x02041ca9
+	.thumb_set Scene_Dtor, 0x02041ca9
 	.thumb_set func_02043840, 0x02043841
 	.thumb_set Sound_PlayPress, 0x02044889
 	.thumb_set Sound_PlaySelect1, 0x020448a1
@@ -454,7 +454,7 @@
 	.thumb_set func_02045fe8, 0x02045fe9
 	.thumb_set func_02046014, 0x02046015
 	.thumb_set func_020460e4, 0x020460e5
-	.thumb_set func_020461d0, 0x020461d1
+	.thumb_set Object_ReleaseHandle, 0x020461d1
 	.thumb_set func_02046f78, 0x02046f79
 	.thumb_set func_02046f84, 0x02046f85
 	.thumb_set func_02046fe8, 0x02046fe9
@@ -529,7 +529,7 @@
 	.type MTX_Concat43, %function
 	.set MTX_MultVec43, 0x020708b0
 	.type MTX_MultVec43, %function
-	.thumb_set func_02070964, 0x02070965
+	.thumb_set FX_Div, 0x02070965
 	.thumb_set VEC_Add, 0x02070ae5
 	.thumb_set VEC_Subtract, 0x02070b05
 	.set VEC_Mag, 0x02070c08

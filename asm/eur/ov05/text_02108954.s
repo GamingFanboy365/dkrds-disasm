@@ -205,7 +205,7 @@ ov05_func_02108ab8: @ 0x02108ab8
 	adds r2, #0x1c
 	adds r1, r4, r2
 	ldr r2, ov05_data_02108c20 @ =0x02143128
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r2, #0x7d
 	lsls r2, r2, #2
 	adds r1, r4, r2
@@ -218,7 +218,7 @@ ov05_func_02108ab8: @ 0x02108ab8
 	ldr r2, ov05_data_02108c24 @ =0x02142fe4
 	adds r0, r5, #0
 	adds r1, r4, r1
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 .Lov05_02108b00:
 	movs r0, #1
 	str r0, [sp]
@@ -1526,7 +1526,7 @@ ov05_func_021094f4: @ 0x021094f4
 	cmp r2, #0
 	ble .Lov05_02109536
 	ldr r2, ov05_data_0210957c @ =0x021432f4
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r2, #0x66
 	lsls r2, r2, #2
 	ldr r2, [r4, r2]
@@ -1538,11 +1538,11 @@ ov05_func_021094f4: @ 0x021094f4
 	ldr r2, [r4, r2]
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	ldr r2, ov05_data_02109580 @ =0x0214330c
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	ldr r0, ov05_data_02109578 @ =0x00000448
 	movs r1, #0
 	str r1, [r4, r0]
@@ -1554,7 +1554,7 @@ ov05_func_021094f4: @ 0x021094f4
 	ldr r2, ov05_data_02109588 @ =0x02143314
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r2, #0x66
 	lsls r2, r2, #2
 	ldr r2, [r4, r2]
@@ -1566,11 +1566,11 @@ ov05_func_021094f4: @ 0x021094f4
 	ldr r2, [r4, r2]
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	ldr r2, ov05_data_02109580 @ =0x0214330c
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	ldr r0, ov05_data_02109584 @ =0x00000458
 	movs r1, #0
 	str r1, [r4, r0]
@@ -1599,7 +1599,7 @@ ov05_func_0210958c: @ 0x0210958c
 	lsls r1, r1, #6
 	adds r1, r4, r1
 	adds r2, r3, #0
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	cmp r0, #0
 	bne .Lov05_021095ba
 	movs r1, #0x11
@@ -1607,7 +1607,7 @@ ov05_func_0210958c: @ 0x0210958c
 	adds r0, r5, #0
 	adds r1, r4, r1
 	adds r2, r6, #0
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	cmp r0, #0
 	bne .Lov05_021095ba
 	movs r0, #0
@@ -1625,7 +1625,7 @@ ov05_func_021095bc: @ 0x021095bc
 	lsls r1, r1, #4
 	adds r1, r4, r1
 	adds r2, r3, #0
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	cmp r0, #0
 	bne .Lov05_021095ea
 	movs r1, #0x45
@@ -1633,7 +1633,7 @@ ov05_func_021095bc: @ 0x021095bc
 	adds r0, r5, #0
 	adds r1, r4, r1
 	adds r2, r6, #0
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	cmp r0, #0
 	bne .Lov05_021095ea
 	movs r0, #0
@@ -1844,7 +1844,7 @@ ov05_func_02109df8: @ 0x02109df8
 	lsls r1, r1, #2
 	ldr r2, ov05_data_02109e68 @ =0x02143450
 	adds r1, r4, r1
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r2, #0x7d
 	lsls r2, r2, #2
 	adds r1, r4, r2
@@ -1857,7 +1857,7 @@ ov05_func_02109df8: @ 0x02109df8
 	ldr r2, ov05_data_02109e6c @ =0x021431d0
 	adds r0, r5, #0
 	adds r1, r4, r1
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r1, #0x7d
 	lsls r1, r1, #2
 	adds r0, r5, #0
@@ -1869,7 +1869,7 @@ ov05_func_02109df8: @ 0x02109df8
 	ldr r2, ov05_data_02109e70 @ =0x02143468
 	adds r0, r5, #0
 	adds r1, r4, r1
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r1, #0x7d
 	lsls r1, r1, #2
 	adds r0, r5, #0
@@ -1881,7 +1881,7 @@ ov05_func_02109df8: @ 0x02109df8
 	ldr r2, ov05_data_02109e74 @ =0x0214330c
 	adds r0, r5, #0
 	adds r1, r4, r1
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 ov05_data_02109e68: @ 0x02109e68
@@ -2864,12 +2864,12 @@ gpiProcessPeerAcceptingConnection: @ 0x0210a684
 	ldr r2, ov05_data_0210a804 @ =0x02143674
 	adds r0, r5, #0
 	adds r1, #0x28
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	ldr r2, ov05_data_0210a7e8 @ =0x02143668
 	adds r0, r5, #0
 	adds r1, #0x28
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r0, #0x6a
 	str r0, [r4]
 	add sp, #0x184
@@ -2880,12 +2880,12 @@ gpiProcessPeerAcceptingConnection: @ 0x0210a684
 	ldr r2, ov05_data_0210a808 @ =0x021436a0
 	adds r0, r5, #0
 	adds r1, #0x28
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	ldr r2, ov05_data_0210a7e8 @ =0x02143668
 	adds r0, r5, #0
 	adds r1, #0x28
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r0, #0x69
 	str r0, [r4]
 	str r7, [r4, #0xc]
@@ -3748,7 +3748,7 @@ gpiPeerAddMessage: @ 0x0210ae20
 	ldr r2, ov05_data_0210af00 @ =0x02143804
 	adds r0, r5, #0
 	str r7, [sp, #0x14]
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	cmp r0, #0
 	bne .Lov05_0210aee6
 	adds r0, r5, #0
@@ -3760,7 +3760,7 @@ gpiPeerAddMessage: @ 0x0210ae20
 	ldr r2, ov05_data_0210af04 @ =0x02143808
 	adds r0, r5, #0
 	add r1, sp, #4
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	cmp r0, #0
 	bne .Lov05_0210aee6
 	ldr r2, [sp]
@@ -3772,7 +3772,7 @@ gpiPeerAddMessage: @ 0x0210ae20
 	ldr r2, ov05_data_0210af08 @ =0x02143810
 	adds r0, r5, #0
 	add r1, sp, #4
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	cmp r0, #0
 	bne .Lov05_0210aee6
 	ldr r0, [sp, #0xc]
@@ -4920,12 +4920,12 @@ gpiProcessSearch: @ 0x0210b6cc
 	ldr r2, ov05_data_0210ba48 @ =0x02143a80
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	ldr r2, ov05_data_0210ba4c @ =0x02143a8c
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r3, #0x66
 	adds r1, r4, #0
 	ldr r2, [sp, #0x58]
@@ -4938,7 +4938,7 @@ gpiProcessSearch: @ 0x0210b6cc
 	ldr r2, ov05_data_0210ba50 @ =0x02143a98
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r3, #0x1a
 	adds r1, r4, #0
 	ldr r2, [sp, #0x58]
@@ -4951,7 +4951,7 @@ gpiProcessSearch: @ 0x0210b6cc
 	ldr r2, ov05_data_0210ba54 @ =0x02143aa4
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r3, #0x47
 	adds r1, r4, #0
 	ldr r2, [sp, #0x58]
@@ -4968,13 +4968,13 @@ gpiProcessSearch: @ 0x0210b6cc
 	ldr r2, ov05_data_0210ba58 @ =0x02143ab4
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	adds r2, r4, #0
 	adds r0, r6, #0
 	adds r1, #0x18
 	adds r2, #0x28
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 .Lov05_0210b7be:
 	movs r0, #0x47
 	ldrsb r0, [r4, r0]
@@ -4984,13 +4984,13 @@ gpiProcessSearch: @ 0x0210b6cc
 	ldr r2, ov05_data_0210ba5c @ =0x02143abc
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	adds r2, r4, #0
 	adds r0, r6, #0
 	adds r1, #0x18
 	adds r2, #0x47
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 .Lov05_0210b7e0:
 	movs r0, #0x5c
 	ldrsb r0, [r4, r0]
@@ -5000,13 +5000,13 @@ gpiProcessSearch: @ 0x0210b6cc
 	ldr r2, ov05_data_0210ba60 @ =0x02143acc
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	adds r2, r4, #0
 	adds r0, r6, #0
 	adds r1, #0x18
 	adds r2, #0x5c
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 .Lov05_0210b802:
 	movs r0, #0x8f
 	ldrsb r0, [r4, r0]
@@ -5016,13 +5016,13 @@ gpiProcessSearch: @ 0x0210b6cc
 	ldr r2, ov05_data_0210ba64 @ =0x02143ad4
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	adds r2, r4, #0
 	adds r0, r6, #0
 	adds r1, #0x18
 	adds r2, #0x8f
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 .Lov05_0210b824:
 	movs r0, #0xae
 	ldrsb r0, [r4, r0]
@@ -5032,13 +5032,13 @@ gpiProcessSearch: @ 0x0210b6cc
 	ldr r2, ov05_data_0210ba68 @ =0x02143ae0
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	adds r2, r4, #0
 	adds r0, r6, #0
 	adds r1, #0x18
 	adds r2, #0xae
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 .Lov05_0210b846:
 	movs r0, #0x13
 	lsls r0, r0, #4
@@ -5049,7 +5049,7 @@ gpiProcessSearch: @ 0x0210b6cc
 	ldr r2, ov05_data_0210ba6c @ =0x02143aec
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r2, #0x13
 	lsls r2, r2, #4
 	adds r1, r4, #0
@@ -5069,7 +5069,7 @@ gpiProcessSearch: @ 0x0210b6cc
 	ldr r2, ov05_data_0210ba70 @ =0x02143af8
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r2, #0x4d
 	lsls r2, r2, #2
 	adds r1, r4, #0
@@ -5085,18 +5085,18 @@ gpiProcessSearch: @ 0x0210b6cc
 	ldr r2, ov05_data_0210ba74 @ =0x02143b00
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	ldr r2, ov05_data_0210ba60 @ =0x02143acc
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	adds r2, r4, #0
 	adds r0, r6, #0
 	adds r1, #0x18
 	adds r2, #0x5c
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	b .Lov05_0210bbe0
 .Lov05_0210b8c2:
 	cmp r0, #3
@@ -5105,34 +5105,34 @@ gpiProcessSearch: @ 0x0210b6cc
 	ldr r2, ov05_data_0210ba78 @ =0x02143b08
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	ldr r2, ov05_data_0210ba60 @ =0x02143acc
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	adds r2, r4, #0
 	adds r0, r6, #0
 	adds r1, #0x18
 	adds r2, #0x5c
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	ldr r2, ov05_data_0210ba7c @ =0x02143b10
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	adds r2, r4, #0
 	adds r0, r6, #0
 	adds r1, #0x18
 	adds r2, #0xcd
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	ldr r2, ov05_data_0210ba54 @ =0x02143aa4
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r3, #0x47
 	adds r1, r4, #0
 	ldr r2, [sp, #0x58]
@@ -5149,12 +5149,12 @@ gpiProcessSearch: @ 0x0210b6cc
 	ldr r2, ov05_data_0210ba80 @ =0x02143b18
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	ldr r2, ov05_data_0210ba4c @ =0x02143a8c
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r3, #0x66
 	adds r1, r4, #0
 	ldr r2, [sp, #0x58]
@@ -5167,7 +5167,7 @@ gpiProcessSearch: @ 0x0210b6cc
 	ldr r2, ov05_data_0210ba50 @ =0x02143a98
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r3, #0x1a
 	adds r1, r4, #0
 	ldr r2, [sp, #0x58]
@@ -5180,7 +5180,7 @@ gpiProcessSearch: @ 0x0210b6cc
 	ldr r2, ov05_data_0210ba84 @ =0x02143b24
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r2, #0x4e
 	lsls r2, r2, #2
 	adds r1, r4, #0
@@ -5196,40 +5196,40 @@ gpiProcessSearch: @ 0x0210b6cc
 	ldr r2, ov05_data_0210ba88 @ =0x02143b30
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	ldr r2, ov05_data_0210ba58 @ =0x02143ab4
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	adds r2, r4, #0
 	adds r0, r6, #0
 	adds r1, #0x18
 	adds r2, #0x28
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	ldr r2, ov05_data_0210ba60 @ =0x02143acc
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	adds r2, r4, #0
 	adds r0, r6, #0
 	adds r1, #0x18
 	adds r2, #0x5c
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	ldr r2, ov05_data_0210ba7c @ =0x02143b10
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	adds r2, r4, #0
 	adds r0, r6, #0
 	adds r1, #0x18
 	adds r2, #0xcd
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	b .Lov05_0210bbe0
 .Lov05_0210b9f0:
 	cmp r0, #6
@@ -5240,29 +5240,29 @@ gpiProcessSearch: @ 0x0210b6cc
 	ldr r2, ov05_data_0210ba8c @ =0x02143b38
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	ldr r2, ov05_data_0210ba58 @ =0x02143ab4
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	adds r2, r4, #0
 	adds r0, r6, #0
 	adds r1, #0x18
 	adds r2, #0x28
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	ldr r2, ov05_data_0210ba60 @ =0x02143acc
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	adds r2, r4, #0
 	adds r0, r6, #0
 	adds r1, #0x18
 	adds r2, #0x5c
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	ldr r2, ov05_data_0210ba7c @ =0x02143b10
 	b .Lov05_0210ba90
@@ -5311,18 +5311,18 @@ ov05_data_0210ba8c: @ 0x0210ba8c
 .Lov05_0210ba90:
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	adds r2, r4, #0
 	adds r0, r6, #0
 	adds r1, #0x18
 	adds r2, #0xcd
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	ldr r2, ov05_data_0210be10 @ =0x02143b44
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	ldr r3, ov05_data_0210be14 @ =0x0000046c
 	ldr r2, [sp, #0x58]
@@ -5334,7 +5334,7 @@ ov05_data_0210ba8c: @ 0x0210ba8c
 	ldr r2, ov05_data_0210be18 @ =0x02143aa4
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r3, #0x47
 	adds r1, r4, #0
 	ldr r2, [sp, #0x58]
@@ -5347,13 +5347,13 @@ ov05_data_0210ba8c: @ 0x0210ba8c
 	ldr r2, ov05_data_0210be1c @ =0x02143abc
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	adds r2, r4, #0
 	adds r0, r6, #0
 	adds r1, #0x18
 	adds r2, #0x47
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r0, #0xec
 	ldrsb r0, [r4, r0]
 	cmp r0, #0
@@ -5362,13 +5362,13 @@ ov05_data_0210ba8c: @ 0x0210ba8c
 	ldr r2, ov05_data_0210be20 @ =0x02143b50
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	adds r2, r4, #0
 	adds r0, r6, #0
 	adds r1, #0x18
 	adds r2, #0xec
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	b .Lov05_0210bbe0
 .Lov05_0210bb1e:
 	cmp r0, #7
@@ -5377,12 +5377,12 @@ ov05_data_0210ba8c: @ 0x0210ba8c
 	ldr r2, ov05_data_0210be24 @ =0x02143b58
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	ldr r2, ov05_data_0210be28 @ =0x02143a8c
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r3, #0x66
 	adds r1, r4, #0
 	ldr r2, [sp, #0x58]
@@ -5395,7 +5395,7 @@ ov05_data_0210ba8c: @ 0x0210ba8c
 	ldr r2, ov05_data_0210be2c @ =0x02143a98
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r3, #0x1a
 	adds r1, r4, #0
 	ldr r2, [sp, #0x58]
@@ -5408,7 +5408,7 @@ ov05_data_0210ba8c: @ 0x0210ba8c
 	ldr r2, ov05_data_0210be18 @ =0x02143aa4
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r3, #0x47
 	adds r1, r4, #0
 	ldr r2, [sp, #0x58]
@@ -5425,23 +5425,23 @@ ov05_data_0210ba8c: @ 0x0210ba8c
 	ldr r2, ov05_data_0210be30 @ =0x02143b64
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	ldr r2, ov05_data_0210be34 @ =0x02143b74
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	adds r2, r4, #0
 	adds r0, r6, #0
 	adds r1, #0x18
 	adds r2, #0x47
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	ldr r2, ov05_data_0210be18 @ =0x02143aa4
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	movs r3, #0x47
 	adds r1, r4, #0
 	ldr r2, [sp, #0x58]
@@ -5462,17 +5462,17 @@ ov05_data_0210ba8c: @ 0x0210ba8c
 	ldr r2, ov05_data_0210be48 @ =0x02143b88
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	ldr r2, ov05_data_0210be4c @ =0x0214757c
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	adds r1, r4, #0
 	ldr r2, ov05_data_0210be50 @ =0x02143b94
 	adds r0, r6, #0
 	adds r1, #0x18
-	bl ov05_func_0210738c
+	bl gpiAppendStringToBuffer
 	ldr r0, [sp, #0x1c]
 	movs r1, #4
 	str r1, [r0, #0x14]

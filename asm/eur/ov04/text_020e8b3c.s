@@ -39,11 +39,11 @@ ov04_func_020e8b3c: @ 0x020e8b3c
 	movs r0, #0x52
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02013ee8
+	bl SpriteList_Dtor
 	adds r0, r4, #0
 	bl ov04_func_020e5144
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -393,7 +393,7 @@ ov04_func_020e93d0: @ 0x020e93d0
 	movs r0, #0x52
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02013ee8
+	bl SpriteList_Dtor
 	adds r0, r4, #0
 	bl ov04_func_020e5144
 	adds r0, r4, #0
@@ -407,7 +407,7 @@ ov04_data_020e9428: @ 0x020e9428
 ov04_func_020e942c: @ 0x020e942c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02041ca8
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -416,7 +416,7 @@ ov04_func_020e9438: @ 0x020e9438
 	push {r3, r4, r5, lr}
 	movs r0, #0x53
 	lsls r0, r0, #4
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e94d2
 	bl ov04_func_020e4b20
@@ -533,7 +533,7 @@ ov04_func_020e951c: @ 0x020e951c
 	adds r4, r0, #0
 	bl ov04_func_020e5144
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -542,7 +542,7 @@ ov04_func_020e951c: @ 0x020e951c
 ov04_func_020e9530: @ 0x020e9530
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02041ca8
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -550,7 +550,7 @@ ov04_func_020e9530: @ 0x020e9530
 ov04_func_020e953c: @ 0x020e953c
 	push {r4, lr}
 	ldr r0, ov04_data_020e9598 @ =0x000004b4
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e9594
 	bl ov04_func_020e4b20
@@ -642,7 +642,7 @@ ov04_func_020e95e8: @ 0x020e95e8
 	adds r4, r0, #0
 	bl ov04_func_020e5144
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -651,7 +651,7 @@ ov04_func_020e95e8: @ 0x020e95e8
 ov04_func_020e95fc: @ 0x020e95fc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02041ca8
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -659,7 +659,7 @@ ov04_func_020e95fc: @ 0x020e95fc
 ov04_func_020e9608: @ 0x020e9608
 	push {r4, lr}
 	ldr r0, ov04_data_020e964c @ =0x000004b4
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e9646
 	bl ov04_func_020e4b20
@@ -732,7 +732,7 @@ ov04_func_020e9690: @ 0x020e9690
 	adds r4, r0, #0
 	bl ov04_func_020e5144
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -741,7 +741,7 @@ ov04_func_020e9690: @ 0x020e9690
 ov04_func_020e96a4: @ 0x020e96a4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02041ca8
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -749,7 +749,7 @@ ov04_func_020e96a4: @ 0x020e96a4
 ov04_func_020e96b0: @ 0x020e96b0
 	push {r4, lr}
 	ldr r0, ov04_data_020e9708 @ =0x000004b4
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e9702
 	bl ov04_func_020e4b20
@@ -837,7 +837,7 @@ ov04_func_020e9754: @ 0x020e9754
 	adds r4, r0, #0
 	bl ov04_func_020e5144
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -846,7 +846,7 @@ ov04_func_020e9754: @ 0x020e9754
 ov04_func_020e9768: @ 0x020e9768
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02041ca8
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -854,7 +854,7 @@ ov04_func_020e9768: @ 0x020e9768
 ov04_func_020e9774: @ 0x020e9774
 	push {r4, lr}
 	ldr r0, ov04_data_020e97d4 @ =0x000004b4
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e97d0
 	bl ov04_func_020e4b20
@@ -945,7 +945,7 @@ ov04_func_020e9820: @ 0x020e9820
 	adds r4, r0, #0
 	bl ov04_func_020e5144
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -954,7 +954,7 @@ ov04_func_020e9820: @ 0x020e9820
 ov04_func_020e9834: @ 0x020e9834
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02041ca8
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -962,7 +962,7 @@ ov04_func_020e9834: @ 0x020e9834
 ov04_func_020e9840: @ 0x020e9840
 	push {r4, lr}
 	ldr r0, ov04_data_020e9884 @ =0x000004b4
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e987e
 	bl ov04_func_020e4b20
@@ -1033,7 +1033,7 @@ ov04_func_020e98c4: @ 0x020e98c4
 	adds r4, r0, #0
 	bl ov04_func_020e5144
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1042,7 +1042,7 @@ ov04_func_020e98c4: @ 0x020e98c4
 ov04_func_020e98d8: @ 0x020e98d8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02041ca8
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1050,7 +1050,7 @@ ov04_func_020e98d8: @ 0x020e98d8
 ov04_func_020e98e4: @ 0x020e98e4
 	push {r4, lr}
 	ldr r0, ov04_data_020e9928 @ =0x000004b4
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e9922
 	bl ov04_func_020e4b20
@@ -1124,7 +1124,7 @@ ov04_func_020e9968: @ 0x020e9968
 	adds r4, r0, #0
 	bl ov04_func_020e5144
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1133,7 +1133,7 @@ ov04_func_020e9968: @ 0x020e9968
 ov04_func_020e997c: @ 0x020e997c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02041ca8
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1141,7 +1141,7 @@ ov04_func_020e997c: @ 0x020e997c
 ov04_func_020e9988: @ 0x020e9988
 	push {r4, lr}
 	ldr r0, ov04_data_020e99cc @ =0x000004b4
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e99c6
 	bl ov04_func_020e4b20
@@ -1212,7 +1212,7 @@ ov04_func_020e9a0c: @ 0x020e9a0c
 	adds r4, r0, #0
 	bl ov04_func_020e5144
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1221,7 +1221,7 @@ ov04_func_020e9a0c: @ 0x020e9a0c
 ov04_func_020e9a20: @ 0x020e9a20
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02041ca8
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1229,7 +1229,7 @@ ov04_func_020e9a20: @ 0x020e9a20
 ov04_func_020e9a2c: @ 0x020e9a2c
 	push {r4, lr}
 	ldr r0, ov04_data_020e9a70 @ =0x000004b4
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e9a6a
 	bl ov04_func_020e4b20
@@ -1312,7 +1312,7 @@ ov04_func_020e9ac8: @ 0x020e9ac8
 	adds r4, r0, #0
 	bl ov04_func_020e5144
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1321,7 +1321,7 @@ ov04_func_020e9ac8: @ 0x020e9ac8
 ov04_func_020e9adc: @ 0x020e9adc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02041ca8
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1329,7 +1329,7 @@ ov04_func_020e9adc: @ 0x020e9adc
 ov04_func_020e9ae8: @ 0x020e9ae8
 	push {r4, lr}
 	ldr r0, ov04_data_020e9b2c @ =0x000004b4
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e9b28
 	bl ov04_func_020e4b20
@@ -1398,7 +1398,7 @@ ov04_func_020e9b68: @ 0x020e9b68
 	adds r4, r0, #0
 	bl ov04_func_020e5144
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1407,7 +1407,7 @@ ov04_func_020e9b68: @ 0x020e9b68
 ov04_func_020e9b7c: @ 0x020e9b7c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02041ca8
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1415,7 +1415,7 @@ ov04_func_020e9b7c: @ 0x020e9b7c
 ov04_func_020e9b88: @ 0x020e9b88
 	push {r4, lr}
 	ldr r0, ov04_data_020e9bcc @ =0x000004b4
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e9bc8
 	bl ov04_func_020e4b20
@@ -1484,7 +1484,7 @@ ov04_func_020e9c08: @ 0x020e9c08
 	adds r4, r0, #0
 	bl ov04_func_020e5144
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1493,7 +1493,7 @@ ov04_func_020e9c08: @ 0x020e9c08
 ov04_func_020e9c1c: @ 0x020e9c1c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02041ca8
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1501,7 +1501,7 @@ ov04_func_020e9c1c: @ 0x020e9c1c
 ov04_func_020e9c28: @ 0x020e9c28
 	push {r4, lr}
 	ldr r0, ov04_data_020e9c6c @ =0x000004b4
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e9c68
 	bl ov04_func_020e4b20
@@ -1695,7 +1695,7 @@ ov04_func_020e9d88: @ 0x020e9d88
 	adds r4, r0, #0
 	bl ov04_func_020e5144
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1704,7 +1704,7 @@ ov04_func_020e9d88: @ 0x020e9d88
 ov04_func_020e9d9c: @ 0x020e9d9c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02041ca8
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1712,7 +1712,7 @@ ov04_func_020e9d9c: @ 0x020e9d9c
 ov04_func_020e9da8: @ 0x020e9da8
 	push {r4, lr}
 	ldr r0, ov04_data_020e9e08 @ =0x000004b4
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e9e02
 	bl ov04_func_020e4b20

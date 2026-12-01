@@ -128,12 +128,12 @@ func_02008898 0x02008898 arm
 func_02008c5c 0x02008c5c arm
 func_02008c94 0x02008c94 arm
 func_02008cd0 0x02008cd0 arm
-func_02008db0 0x02008db0 arm
+_ll_udiv 0x02008db0 arm
 _ull_mod 0x02008dbc arm
 _ll_mod 0x02008df8 arm
 _ll_sdiv 0x02008e08 arm
 _s32_div_f 0x02008fb8 arm
-func_020091c4 0x020091c4 arm
+_u32_div_f 0x020091c4 arm
 _u32_div_not_0_f 0x020091cc arm
 func_020093a8 0x020093a8 arm
 func_020093dc 0x020093dc arm

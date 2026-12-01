@@ -4015,9 +4015,9 @@ data_0205e9ac: @ 0x0205e9ac
 func_0205e9b0: @ 0x0205e9b0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e538
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -4026,7 +4026,7 @@ func_0205e9b0: @ 0x0205e9b0
 func_0205e9c4: @ 0x0205e9c4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e538
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -4093,7 +4093,7 @@ func_0205ea08: @ 0x0205ea08
 func_0205ea1c: @ 0x0205ea1c
 	push {r3, lr}
 	movs r0, #0xd0
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .L0205ea2c
 	bl func_02052698
@@ -4132,7 +4132,7 @@ func_0205ea3c: @ 0x0205ea3c
 	cmp r0, #0
 	beq .L0205ea78
 	movs r0, #8
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .L0205eab6
 	adds r1, r5, #0
@@ -4141,7 +4141,7 @@ func_0205ea3c: @ 0x0205ea3c
 	pop {r4, r5, r6, pc}
 .L0205ea78:
 	movs r0, #0x88
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .L0205eab6
 	adds r1, r5, #0
@@ -4151,7 +4151,7 @@ func_0205ea3c: @ 0x0205ea3c
 	pop {r4, r5, r6, pc}
 .L0205ea8e:
 	movs r0, #8
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .L0205eab6
 	adds r1, r5, #0
@@ -4160,7 +4160,7 @@ func_0205ea3c: @ 0x0205ea3c
 	pop {r4, r5, r6, pc}
 .L0205eaa2:
 	movs r0, #0x88
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .L0205eab6
 	adds r1, r5, #0
@@ -4193,7 +4193,7 @@ func_0205eac0: @ 0x0205eac0
 	bne .L0205eaf6
 .L0205eae0:
 	movs r0, #0x6c
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .L0205eb4a
 	adds r1, r5, #0
@@ -4206,7 +4206,7 @@ func_0205eac0: @ 0x0205eac0
 	cmp r4, r0
 	bne .L0205eb12
 	movs r0, #0x68
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .L0205eb4a
 	adds r1, r5, #0
@@ -4223,7 +4223,7 @@ func_0205eac0: @ 0x0205eac0
 	cmp r0, #0xb1
 	bne .L0205eb36
 	movs r0, #0x6c
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .L0205eb4a
 	adds r1, r5, #0
@@ -4233,7 +4233,7 @@ func_0205eac0: @ 0x0205eac0
 	pop {r4, r5, r6, pc}
 .L0205eb36:
 	movs r0, #0x68
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .L0205eb4a
 	adds r1, r5, #0
@@ -4457,7 +4457,7 @@ func_0205eccc: @ 0x0205eccc
 	str r3, [sp]
 	bl func_0207e9e8
 	ldr r0, data_0205edf8 @ =0x00004540
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .L0205ecee
 	bl func_0200cf60
@@ -4827,10 +4827,10 @@ func_0205f004: @ 0x0205f004
 	adds r1, r4, #0
 	blx MIi_CpuCopyFast
 	adds r0, r6, #0
-	bl func_0201fe04
+	bl Heap_Free
 	adds r0, r5, #0
 	bl func_0200364c
-	bl func_0201fe04
+	bl Heap_Free
 	adds r0, r6, #0
 	bl func_0201c4cc
 	add sp, #0xc
@@ -4848,7 +4848,7 @@ func_0205f004: @ 0x0205f004
 	adds r1, r4, #0
 	blx MIi_CpuCopyFast
 	ldr r0, [sp, #8]
-	bl func_0201fe04
+	bl Heap_Free
 	ldr r0, [sp, #4]
 	add sp, #0xc
 	pop {r3, r4, r5, r6, pc}
@@ -5670,7 +5670,7 @@ func_0205f700: @ 0x0205f700
 	adds r0, r4, r0
 	bl func_020117c8
 	adds r0, r4, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0205f720: @ 0x0205f720
@@ -5691,9 +5691,9 @@ func_0205f728: @ 0x0205f728
 	adds r0, r4, r0
 	bl func_020117c8
 	adds r0, r4, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -6004,7 +6004,7 @@ func_0205f97c: @ 0x0205f97c
 	lsls r1, r1, #0xc
 	bl func_02020c84
 	ldr r0, data_0205f9e4 @ =0x00000925
-	bl func_0200e078
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_02020984
@@ -6253,7 +6253,7 @@ func_0205fb80: @ 0x0205fb80
 	adds r4, r0, #0
 	bl func_020206c8
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -6655,7 +6655,7 @@ func_0205fde8: @ 0x0205fde8
 	adds r0, r6, #0
 	movs r1, #0x15
 	adds r3, #1
-	bl func_02073ea0
+	bl OS_SNPrintf
 	add sp, #0x40
 	pop {r4, r5, r6, pc}
 data_0205fe44: @ 0x0205fe44

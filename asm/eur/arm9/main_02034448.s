@@ -310,14 +310,14 @@ func_02034630: @ 0x02034630
 	lsls r1, r1, #2
 	ldr r0, data_020347b4 @ =0x027e0c28
 	adds r1, r4, r1
-	bl func_02018574
+	bl Input_HasHandler
 	cmp r0, #0
 	beq .L0203468a
 	movs r1, #0x62
 	lsls r1, r1, #2
 	ldr r0, data_020347b4 @ =0x027e0c28
 	adds r1, r4, r1
-	bl func_02018568
+	bl Input_RemoveHandler
 .L0203468a:
 	ldr r0, data_020347b8 @ =0x027e0bec
 	movs r1, #0x4a
@@ -353,7 +353,7 @@ func_02034630: @ 0x02034630
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L020346e4
-	bl func_02020150
+	bl operator_delete
 	movs r0, #0x85
 	movs r1, #0
 	lsls r0, r0, #2
@@ -452,7 +452,7 @@ func_02034630: @ 0x02034630
 	adds r0, r4, r0
 	bl func_0203af68
 	adds r0, r4, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_020347a8: @ 0x020347a8
@@ -506,14 +506,14 @@ func_020347c8: @ 0x020347c8
 	lsls r1, r1, #2
 	ldr r0, data_02034954 @ =0x027e0c28
 	adds r1, r4, r1
-	bl func_02018574
+	bl Input_HasHandler
 	cmp r0, #0
 	beq .L02034822
 	movs r1, #0x62
 	lsls r1, r1, #2
 	ldr r0, data_02034954 @ =0x027e0c28
 	adds r1, r4, r1
-	bl func_02018568
+	bl Input_RemoveHandler
 .L02034822:
 	ldr r0, data_02034958 @ =0x027e0bec
 	movs r1, #0x4a
@@ -549,7 +549,7 @@ func_020347c8: @ 0x020347c8
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L0203487c
-	bl func_02020150
+	bl operator_delete
 	movs r0, #0x85
 	movs r1, #0
 	lsls r0, r0, #2
@@ -648,9 +648,9 @@ func_020347c8: @ 0x020347c8
 	adds r0, r4, r0
 	bl func_0203af68
 	adds r0, r4, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -705,14 +705,14 @@ func_02034968: @ 0x02034968
 	lsls r1, r1, #2
 	ldr r0, data_02034aec @ =0x027e0c28
 	adds r1, r4, r1
-	bl func_02018574
+	bl Input_HasHandler
 	cmp r0, #0
 	beq .L020349c2
 	movs r1, #0x62
 	lsls r1, r1, #2
 	ldr r0, data_02034aec @ =0x027e0c28
 	adds r1, r4, r1
-	bl func_02018568
+	bl Input_RemoveHandler
 .L020349c2:
 	ldr r0, data_02034af0 @ =0x027e0bec
 	movs r1, #0x4a
@@ -748,7 +748,7 @@ func_02034968: @ 0x02034968
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02034a1c
-	bl func_02020150
+	bl operator_delete
 	movs r0, #0x85
 	movs r1, #0
 	lsls r0, r0, #2
@@ -847,7 +847,7 @@ func_02034968: @ 0x02034968
 	adds r0, r4, r0
 	bl func_0203af68
 	adds r0, r4, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02034ae0: @ 0x02034ae0
@@ -1591,7 +1591,7 @@ func_02034e44: @ 0x02034e44
 	beq .L020350aa
 .L0203508e:
 	movs r0, #0x38
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .L0203509c
 	bl sym_020f9190
@@ -2648,7 +2648,7 @@ func_020357ec: @ 0x020357ec
 	beq .L020358b8
 	movs r0, #0x21
 	movs r1, #0
-	bl func_02056f00
+	bl Hud_Send
 	b .L020358c2
 .L020358b8:
 	movs r0, #0x21
@@ -3130,7 +3130,7 @@ func_02035b08: @ 0x02035b08
 	beq .L02035c8c
 	movs r0, #0x21
 	movs r1, #0
-	bl func_02056f00
+	bl Hud_Send
 	b .L02035c96
 .L02035c8c:
 	movs r0, #0x21
@@ -4693,7 +4693,7 @@ func_02036cbc: @ 0x02036cbc
 	ldrb r1, [r0, #0x15]
 	cmp r1, #0
 	bne .L02036ce8
-	bl func_02020150
+	bl operator_delete
 	movs r0, #2
 	movs r1, #0
 	lsls r0, r0, #0xa
@@ -4785,11 +4785,11 @@ func_02036d58: @ 0x02036d58
 	movs r0, #0x21
 	movs r1, #0
 	adds r2, r6, #0
-	bl func_02056f00
+	bl Hud_Send
 	movs r0, #0x21
 	movs r1, #3
 	movs r2, #0
-	bl func_02056f00
+	bl Hud_Send
 .L02036d92:
 	pop {r4, r5, r6, pc}
 data_02036d94: @ 0x02036d94
@@ -5225,7 +5225,7 @@ func_020370c0: @ 0x020370c0
 	str r1, [r4, r0]
 	movs r0, #1
 	lsls r0, r0, #0xc
-	bl func_02070964
+	bl FX_Div
 	ldr r1, data_02037118 @ =0x0000083c
 	str r0, [r4, r1]
 .L02037100:
@@ -6045,7 +6045,7 @@ func_020374d8: @ 0x020374d8
 	bl func_0203dc60
 	ldr r1, [sp, #0x3c]
 	adds r0, r6, #0
-	bl func_02070964
+	bl FX_Div
 	movs r1, #1
 	adds r2, r0, #0
 	lsls r1, r1, #0xc
@@ -6799,7 +6799,7 @@ func_02037dc0: @ 0x02037dc0
 	lsrs r2, r1, #0xa
 	ldr r1, [sp, #0x14]
 	adds r1, r1, r2
-	bl func_02070964
+	bl FX_Div
 	lsls r0, r0, #6
 	blx Math_Sin
 	movs r1, #1
@@ -7429,7 +7429,7 @@ func_02038284: @ 0x02038284
 	lsls r2, r2, #0x10
 	ldr r0, [r0]
 	adds r1, r1, r2
-	bl func_02070964
+	bl FX_Div
 	lsls r0, r0, #6
 	blx Math_Sin
 	movs r1, #1

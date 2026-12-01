@@ -28,11 +28,11 @@
 	.thumb_set Sprite_SetAffine, 0x02012fb1
 	.thumb_set func_0201323c, 0x0201323d
 	.thumb_set func_02013548, 0x02013549
-	.thumb_set func_02013ec4, 0x02013ec5
+	.thumb_set DeleteAndClear, 0x02013ec5
 	.thumb_set func_02013fcc, 0x02013fcd
 	.thumb_set SpriteList_Add, 0x020140dd
 	.thumb_set func_02014180, 0x02014181
-	.thumb_set func_02014234, 0x02014235
+	.thumb_set SpriteList_AddAt, 0x02014235
 	.thumb_set func_020143f4, 0x020143f5
 	.thumb_set func_02014924, 0x02014925
 	.thumb_set func_020149ac, 0x020149ad
@@ -55,8 +55,8 @@
 	.thumb_set Vram_AssignBanks, 0x02017e9d
 	.thumb_set func_02017f3c, 0x02017f3d
 	.thumb_set Input_AddHandler, 0x02018539
-	.thumb_set func_02018568, 0x02018569
-	.thumb_set func_02018574, 0x02018575
+	.thumb_set Input_RemoveHandler, 0x02018569
+	.thumb_set Input_HasHandler, 0x02018575
 	.thumb_set Input_Read, 0x020185a9
 	.thumb_set func_020186c0, 0x020186c1
 	.thumb_set KeyRepeat_Update, 0x020186dd
@@ -69,11 +69,11 @@
 	.thumb_set Sound_PlaySE, 0x0201dcb5
 	.thumb_set Sound_IsPlaying, 0x0201dff5
 	.thumb_set Sound_Stop, 0x0201e055
-	.thumb_set func_0201fc88, 0x0201fc89
-	.thumb_set func_0201fe04, 0x0201fe05
-	.thumb_set func_02020100, 0x02020101
-	.thumb_set func_02020118, 0x02020119
-	.thumb_set func_02020150, 0x02020151
+	.thumb_set Heap_Alloc, 0x0201fc89
+	.thumb_set Heap_Free, 0x0201fe05
+	.thumb_set operator_new, 0x02020101
+	.thumb_set operator_new_tagged, 0x02020119
+	.thumb_set operator_delete, 0x02020151
 	.thumb_set func_0203e82c, 0x0203e82d
 	.thumb_set func_0203ee2c, 0x0203ee2d
 	.thumb_set func_0203ef3c, 0x0203ef3d
@@ -124,7 +124,7 @@
 	.set func_02041bb4, 0x02041bb4
 	.type func_02041bb4, %function
 	.thumb_set Scene_Ctor, 0x02041c8d
-	.thumb_set func_02041ca8, 0x02041ca9
+	.thumb_set Scene_Dtor, 0x02041ca9
 	.thumb_set func_02043840, 0x02043841
 	.thumb_set func_020445a4, 0x020445a5
 	.thumb_set func_02044868, 0x02044869
@@ -170,7 +170,7 @@
 	.thumb_set func_02045fe8, 0x02045fe9
 	.thumb_set func_02046014, 0x02046015
 	.thumb_set func_02046158, 0x02046159
-	.thumb_set func_020461d0, 0x020461d1
+	.thumb_set Object_ReleaseHandle, 0x020461d1
 	.thumb_set func_02049a98, 0x02049a99
 	.thumb_set func_02049b78, 0x02049b79
 	.thumb_set func_02049bac, 0x02049bad
@@ -217,7 +217,7 @@
 	.thumb_set func_02056ec0, 0x02056ec1
 	.thumb_set func_02056ee4, 0x02056ee5
 	.thumb_set func_02056ef4, 0x02056ef5
-	.thumb_set func_02056f00, 0x02056f01
+	.thumb_set Hud_Send, 0x02056f01
 	.thumb_set func_0205ef3c, 0x0205ef3d
 	.thumb_set func_0205f190, 0x0205f191
 	.thumb_set func_0205f1a4, 0x0205f1a5

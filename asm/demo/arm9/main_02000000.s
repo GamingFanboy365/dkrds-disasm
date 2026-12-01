@@ -1672,7 +1672,7 @@ func_02000f48: @ 0x02000f48
 	str r0, [r2, #0x34]
 	ldr r0, data_020010c8 @ =0x00ffb0ff
 	str r3, [r2, #0x48]
-	bl func_02007898
+	bl _u32_div_f
 	ldr r1, data_020010c4 @ =0x02240560
 	mov r4, r0
 	lsl r5, r4, #2
@@ -1891,7 +1891,7 @@ func_0200120c: @ 0x0200120c
 	mov r1, r0
 	lsl r0, r4, #0x10
 	lsl r1, r1, #7
-	bl func_02007898
+	bl _u32_div_f
 	mov r5, r0
 	add r0, r5, #1
 	add r2, r0, r0, lsl #2
@@ -1955,7 +1955,7 @@ func_0200120c: @ 0x0200120c
 	mov r2, #0x3e8
 	lsr r1, sl, #6
 	orr r0, r0, sl, lsl #26
-	bl func_02007644
+	bl _ll_udiv
 	ldr r1, data_02001748 @ =0x020011f8
 	mov r3, r0
 	str r1, [sp, #4]
@@ -5504,7 +5504,7 @@ OSi_InsertAlarm: @ 0x02003f90
 	mov r2, r5
 	mov r3, r4
 	sbc r1, r1, r6
-	bl func_02007644
+	bl _ll_udiv
 	mov r2, #1
 	adds r2, r0, r2
 	adc r0, r1, #0

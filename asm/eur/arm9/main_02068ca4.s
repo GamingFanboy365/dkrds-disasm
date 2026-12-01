@@ -6451,7 +6451,7 @@ func_0206c5ac: @ 0x0206c5ac
 	cmp r3, #0
 	beq .L0206c638
 	movs r0, #0
-	blx func_020761c8
+	blx MIi_CpuClear32
 .L0206c638:
 	str r6, [sp, #0x10]
 	ldr r0, [sp, #8]
@@ -6807,7 +6807,7 @@ func_0206c864: @ 0x0206c864
 	beq .L0206c8a2
 	movs r0, #0
 	adds r1, r4, #0
-	blx func_020761c8
+	blx MIi_CpuClear32
 .L0206c8a2:
 	str r4, [r5, #4]
 	adds r0, r4, #0
@@ -6848,7 +6848,7 @@ func_0206c8b0: @ 0x0206c8b0
 	beq .L0206c8ec
 	movs r0, #0
 	adds r1, r3, #0
-	blx func_020761c8
+	blx MIi_CpuClear32
 .L0206c8ec:
 	str r6, [r5]
 	adds r0, r4, #0

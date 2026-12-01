@@ -443,7 +443,7 @@ ov05_func_0212d428: @ 0x0212d428
 	str r1, [sp]
 	add r0, sp, #4
 	adds r2, r4, #0
-	bl func_020785f8
+	bl FS_ReadFile
 	add r0, sp, #4
 	bl FS_CloseFile
 	cmp r6, #0
@@ -624,11 +624,11 @@ ov05_func_0212d5ac: @ 0x0212d5ac
 	add r0, sp, #0x20
 	add r1, sp, #0x10
 	movs r2, #8
-	bl func_020785f8
+	bl FS_ReadFile
 	add r0, sp, #0x20
 	add r1, sp, #0x18
 	movs r2, #8
-	bl func_020785f8
+	bl FS_ReadFile
 	add r0, sp, #0x20
 	bl FS_CloseFile
 	ldr r0, ov05_data_0212d6a4 @ =0x0214a450
@@ -1384,7 +1384,7 @@ ov05_func_0212db78: @ 0x0212db78
 	movs r0, #0
 	add r1, sp, #0
 	movs r2, #8
-	blx func_020761c8
+	blx MIi_CpuClear32
 	movs r4, #0
 	cmp r7, #0
 	ble .Lov05_0212dbbc
@@ -5258,7 +5258,7 @@ ov05_func_0212f9bc: @ 0x0212f9bc
 	ldr r2, ov05_data_0212f9e0 @ =0x02145f68
 	adds r0, r4, #0
 	lsls r1, r1, #0xc
-	bl func_02073ea0
+	bl OS_SNPrintf
 	adds r0, r4, #0
 	bl strlen
 	add sp, #0xc
@@ -6935,12 +6935,12 @@ ov05_func_02130698: @ 0x02130698
 	ldr r1, ov05_data_021306b4 @ =0x0214a504
 	movs r0, #0
 	movs r2, #0x80
-	blx func_020761c8
+	blx MIi_CpuClear32
 	movs r2, #1
 	ldr r1, ov05_data_021306b8 @ =0x0214a584
 	movs r0, #0
 	lsls r2, r2, #8
-	blx func_020761c8
+	blx MIi_CpuClear32
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 ov05_data_021306b4: @ 0x021306b4

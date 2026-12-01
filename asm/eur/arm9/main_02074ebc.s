@@ -2393,8 +2393,8 @@ MIi_CpuCopy16: @ 0x020761ac
 	blt .L020761b0
 	bx lr
 
-	arm_func_start func_020761c8
-func_020761c8: @ 0x020761c8
+	arm_func_start MIi_CpuClear32
+MIi_CpuClear32: @ 0x020761c8
 	add ip, r1, r2
 .L020761cc:
 	cmp r1, ip
@@ -6510,7 +6510,7 @@ func_020780d4: @ 0x020780d4
 	ldr r2, [r5, #0x30]
 	add r0, sp, #4
 	adds r1, r4, #0
-	bl func_020785f8
+	bl FS_ReadFile
 	cmp r0, #0
 	bge .L0207812a
 	ldr r2, [r5, #0x30]
@@ -6538,7 +6538,7 @@ func_020780d4: @ 0x020780d4
 	ldr r2, [r5, #0x38]
 	add r0, sp, #4
 	adds r1, r4, #0
-	bl func_020785f8
+	bl FS_ReadFile
 	cmp r0, #0
 	bge .L02078166
 	ldr r2, [r5, #0x38]
@@ -7210,8 +7210,8 @@ func_02078560: @ 0x02078560
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_020785f8
-func_020785f8: @ 0x020785f8
+	thumb_func_start FS_ReadFile
+FS_ReadFile: @ 0x020785f8
 	push {r3, lr}
 	movs r3, #0
 	bl func_0207841c
@@ -7591,7 +7591,7 @@ func_0207884c: @ 0x0207884c
 	add r0, sp, #0x14
 	adds r1, r5, #0
 	movs r2, #0x20
-	bl func_020785f8
+	bl FS_ReadFile
 	cmp r0, #0x20
 	add r0, sp, #0x14
 	beq .L020788ae
@@ -7737,7 +7737,7 @@ func_02078988: @ 0x02078988
 	ldr r1, [r4, #4]
 	add r0, sp, #8
 	adds r2, r5, #0
-	bl func_020785f8
+	bl FS_ReadFile
 	cmp r5, r0
 	add r0, sp, #8
 	beq .L020789d8

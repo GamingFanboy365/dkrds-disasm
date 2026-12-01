@@ -155,7 +155,7 @@ ov02_func_021013b4: @ 0x021013b4
 	adds r0, #0x7b
 	str r1, [r4, r0]
 	movs r0, #0x90
-	bl func_02020100
+	bl operator_new
 	adds r1, r0, #0
 	beq .Lov02_021013da
 	movs r2, #0xa5
@@ -190,7 +190,7 @@ ov02_func_021013f8: @ 0x021013f8
 	lsls r1, r1, #0xc
 	str r1, [r4, r0]
 	movs r0, #0x90
-	bl func_02020100
+	bl operator_new
 	adds r1, r0, #0
 	beq .Lov02_0210141e
 	movs r2, #0xa5
@@ -291,7 +291,7 @@ ov02_func_021014c0: @ 0x021014c0
 	movs r0, #0x52
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_020461d0
+	bl Object_ReleaseHandle
 	movs r0, #0xa
 	lsls r0, r0, #0x10
 	str r0, [sp]
@@ -336,7 +336,7 @@ ov02_func_02101510: @ 0x02101510
 	adds r0, r4, #0
 	bl func_0204562c
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -345,7 +345,7 @@ ov02_func_02101510: @ 0x02101510
 ov02_func_02101530: @ 0x02101530
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02041ca8
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -353,7 +353,7 @@ ov02_func_02101530: @ 0x02101530
 ov02_func_0210153c: @ 0x0210153c
 	push {r3, lr}
 	ldr r0, ov02_data_02101550 @ =0x00001088
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .Lov02_0210154c
 	bl ov02_func_020ffcd8
@@ -620,7 +620,7 @@ ov02_func_0210173c: @ 0x0210173c
 	adds r0, #0x78
 	bl ModelInstance_Release
 	adds r0, r4, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -642,9 +642,9 @@ ov02_func_02101768: @ 0x02101768
 	adds r0, #0x78
 	bl ModelInstance_Release
 	adds r0, r4, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 ov02_data_02101790: @ 0x02101790
@@ -664,7 +664,7 @@ ov02_func_02101798: @ 0x02101798
 	adds r4, r0, #0
 	movs r0, #0
 	ldrsh r0, [r4, r0]
-	bl func_0200e078
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r5, #0
 	adds r0, #0x78
@@ -1258,7 +1258,7 @@ ov02_func_02101c28: @ 0x02101c28
 	ldr r0, [r7]
 	subs r2, r1, #3
 	movs r3, #0
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r5, #4]
 	bl func_02014e38
 	adds r3, r0, #0

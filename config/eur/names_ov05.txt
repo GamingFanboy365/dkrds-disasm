@@ -83,3 +83,5 @@
 0x02114434 ProcessAdHocData
 # matched against NitroSDK reference objects (see docs/naming.md)
 0x0212f5d0 CTRDGi_IsTaskAvailable
+# propagated from usa ov05 by fingerprint
+0x0210738c gpiAppendStringToBuffer

@@ -10,6 +10,12 @@ look for the same pattern at the function starts of <dst_ver>. A name is
 copied only when the match is unique in both directions. Modules are
 matched by name (arm9 also searches dst arm9, ov05 searches dst ov05, ...);
 pass e.g. `arm9:ov00` to map a source module to a different one.
+
+A second pass aligns the two function lists: every unique fingerprint
+match (named or not) is an anchor, and between two consecutive anchors
+with the same number of functions in between, functions are paired by
+position when they are the same kind (ARM/Thumb), their sizes differ by
+at most 1/8 and at least 85% of their masked bytes agree.
 """
 import os
 import struct
@@ -105,7 +111,45 @@ def main():
             hit = dprints.get((th, fp), [])
             if len(hit) == 1 and len(sprints.get((th, fp), [])) == 1 and hit[0] not in dnames:
                 new[hit[0]] = snames[a]
-        print(f"{src}->{dst} {sm}->{dm}: {len(snames)} source names, {len(new)} copied")
+        # pass 2: anchor alignment
+        anchors = []
+        for (th, fp), sl in sprints.items():
+            dl = dprints.get((th, fp), [])
+            if len(sl) == 1 and len(dl) == 1:
+                anchors.append((sl[0], dl[0]))
+        anchors.sort()
+        sidx = {a: i for i, (a, _) in enumerate(sf)}
+        didx = {a: i for i, (a, _) in enumerate(df)}
+        mono = []
+        for sa, da in anchors:  # keep a strictly increasing chain
+            if not mono or didx[da] > didx[mono[-1][1]]:
+                mono.append((sa, da))
+        taken = set(dnames) | set(new)
+        aligned = 0
+        for (sa0, da0), (sa1, da1) in zip(mono, mono[1:]):
+            i0, i1, j0, j1 = sidx[sa0], sidx[sa1], didx[da0], didx[da1]
+            if i1 - i0 != j1 - j0 or i1 - i0 < 2:
+                continue
+            for k in range(1, i1 - i0):
+                a, th = sf[i0 + k]
+                b, th2 = df[j0 + k]
+                if a not in snames or snames[a] in used or b in taken or th != th2:
+                    continue
+                ls, ld = sends[a] - a, dends[b] - b
+                if abs(ls - ld) * 8 > max(ls, ld):
+                    continue
+                f1 = fingerprint(smods[sm], a, th, sends[a], smods[sm].cpu)
+                f2 = fingerprint(dmods[dm], b, th, dends[b], dmods[dm].cpu)
+                if not f1 or not f2:
+                    continue
+                n = min(len(f1), len(f2))
+                same = sum(1 for x, y in zip(f1[:n], f2[:n]) if x == y)
+                if same >= 0.85 * max(len(f1), len(f2)):
+                    new[b] = snames[a]
+                    taken.add(b)
+                    used.add(snames[a])
+                    aligned += 1
+        print(f"{src}->{dst} {sm}->{dm}: {len(snames)} source names, {len(new)} copied ({aligned} by alignment)")
         if "--write" in sys.argv and new:
             with open(f"config/{dst}/names_{dm}.txt", "a") as f:
                 f.write(f"# propagated from {src} {sm} by fingerprint\n")

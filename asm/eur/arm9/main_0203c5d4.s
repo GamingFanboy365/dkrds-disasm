@@ -41,7 +41,7 @@ func_0203c5d4: @ 0x0203c5d4
 	cmp r5, r0
 	beq .L0203c6e2
 	adds r0, r5, #0
-	bl func_0200e078
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	movs r0, #3
 	str r0, [sp]
@@ -218,7 +218,7 @@ func_0203c7dc: @ 0x0203c7dc
 	lsls r1, r1, #0xa
 	cmp r0, r1
 	bge .L0203c83c
-	bl func_02070964
+	bl FX_Div
 	adds r1, r0, #0
 	ldr r0, data_0203c860 @ =0x00000ccd
 	blx FX_Mul
@@ -1521,7 +1521,7 @@ func_0203d0f8: @ 0x0203d0f8
 	movs r0, #1
 	lsls r0, r0, #0xc
 	lsls r1, r1, #0xc
-	bl func_02070964
+	bl FX_Div
 	ldr r1, [sp, #4]
 	adds r2, r1, #0
 	blx VEC_Scale
@@ -2035,7 +2035,7 @@ func_0203d888: @ 0x0203d888
 	str r1, [r4]
 	bl func_0203d92c
 	adds r0, r4, #0
-	bl func_0200e538
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2050,9 +2050,9 @@ func_0203d8a4: @ 0x0203d8a4
 	str r1, [r4]
 	bl func_0203d92c
 	adds r0, r4, #0
-	bl func_0200e538
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0203d8c0: @ 0x0203d8c0
@@ -3131,7 +3131,7 @@ func_0203e1bc: @ 0x0203e1bc
 	b .L0203e274
 .L0203e212:
 	adds r0, r1, #0
-	bl func_0200e078
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r5, #0
 	adds r0, #0x78
@@ -3288,7 +3288,7 @@ func_0203e32c: @ 0x0203e32c
 	bl ModelInstance_Release
 .L0203e348:
 	adds r0, r4, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -3314,9 +3314,9 @@ func_0203e35c: @ 0x0203e35c
 	bl ModelInstance_Release
 .L0203e378:
 	adds r0, r4, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0203e388: @ 0x0203e388
@@ -5646,8 +5646,8 @@ data_0203f3dc: @ 0x0203f3dc
 data_0203f3e0: @ 0x0203f3e0
 	.word 0x020d38bc
 
-	thumb_func_start func_0203f3e4
-func_0203f3e4: @ 0x0203f3e4
+	thumb_func_start Game_Init
+Game_Init: @ 0x0203f3e4
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, data_0203f67c @ =0x00002001
 	bl OS_DisableIrqMask
@@ -5708,7 +5708,7 @@ func_0203f3e4: @ 0x0203f3e4
 	movs r0, #1
 	bl func_02071258
 	ldr r0, data_0203f6b4 @ =0x0203fa2d
-	bl func_0207bd98
+	bl CARD_SetPulledOutCallback
 	ldr r1, data_0203f6b8 @ =0x0203fbc5
 	ldr r0, data_0203f6bc @ =0x020d3528
 	movs r2, #0
@@ -5947,7 +5947,7 @@ data_0203f69c: @ 0x0203f69c
 data_0203f6a0: @ 0x0203f6a0
 	.word 0x027e0c04
 data_0203f6a4: @ 0x0203f6a4
-	.word func_01fff66c
+	.word Game_VBlankIrq
 data_0203f6a8: @ 0x0203f6a8
 	.word Game_HBlankIrq
 data_0203f6ac: @ 0x0203f6ac
@@ -5955,7 +5955,7 @@ data_0203f6ac: @ 0x0203f6ac
 data_0203f6b0: @ 0x0203f6b0
 	.word Game_VCountIrq
 data_0203f6b4: @ 0x0203f6b4
-	.word func_0203fa2c
+	.word Game_OnCardPulledOut
 data_0203f6b8: @ 0x0203f6b8
 	.word func_0203fbc4
 data_0203f6bc: @ 0x0203f6bc
@@ -6204,7 +6204,7 @@ func_0203f704: @ 0x0203f704
 	adds r0, r4, #0
 	bl func_0200d008
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 .L0203f8cc:
 	movs r0, #0
 	bl func_0201fc6c
@@ -6218,7 +6218,7 @@ func_0203f704: @ 0x0203f704
 	cmp r0, #0
 	beq .L0203f8fc
 	ldr r0, data_0203f974 @ =0x00004540
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .L0203f8f4
 	bl func_0200cf60
@@ -6403,8 +6403,8 @@ data_0203fa24: @ 0x0203fa24
 data_0203fa28: @ 0x0203fa28
 	.word 0x020d3528
 
-	thumb_func_start func_0203fa2c
-func_0203fa2c: @ 0x0203fa2c
+	thumb_func_start Game_OnCardPulledOut
+Game_OnCardPulledOut: @ 0x0203fa2c
 	push {r3, lr}
 	ldr r0, data_0203fa40 @ =0x020d3528
 	ldrb r0, [r0, #6]

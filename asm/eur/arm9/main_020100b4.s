@@ -1685,9 +1685,9 @@ func_02011188: @ 0x02011188
 	str r0, [sp]
 	adds r0, r7, #0
 	str r2, [sp, #4]
-	bl func_02012bcc
+	bl Model_GetMeshes
 	adds r6, r0, #0
-	bl func_02012be4
+	bl Mesh_GetVertices
 	ldr r2, data_02011284 @ =0x7fffffff
 	movs r1, #4
 	adds r3, r2, #1
@@ -1775,7 +1775,7 @@ func_02011188: @ 0x02011188
 	cmp r0, #0
 	beq .L0201123a
 	movs r1, #0
-	bl func_02016bc8
+	bl TextureBundle_Register
 .L0201123a:
 	ldrh r0, [r7, #0xc]
 	movs r4, #0
@@ -1791,7 +1791,7 @@ func_02011188: @ 0x02011188
 	bl Model_GetEntry2C
 	ldr r0, [sp, #0xc]
 	movs r1, #0
-	bl func_02016bc8
+	bl TextureBundle_Register
 	movs r1, #0
 	ldr r0, [sp, #8]
 	ldr r2, [sp, #0xc]
@@ -2049,7 +2049,7 @@ func_020113dc: @ 0x020113dc
 	strh r1, [r4, r0]
 .L02011426:
 	ldr r0, [r4]
-	bl func_02012bcc
+	bl Model_GetMeshes
 	adds r2, r0, #0
 	ldr r0, [r4]
 	movs r3, #0
@@ -2126,7 +2126,7 @@ func_020113dc: @ 0x020113dc
 	movs r0, #0x14
 	muls r0, r1, r0
 	movs r1, #0xa
-	bl func_02020140
+	bl operator_new_array_tagged
 	movs r1, #0x13
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -2135,7 +2135,7 @@ func_020113dc: @ 0x020113dc
 	movs r0, #6
 	muls r0, r1, r0
 	movs r1, #0xa
-	bl func_02020140
+	bl operator_new_array_tagged
 	movs r1, #0x4d
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -2143,7 +2143,7 @@ func_020113dc: @ 0x020113dc
 	ldrsh r0, [r4, r1]
 	movs r1, #0xa
 	lsls r0, r0, #4
-	bl func_02020140
+	bl operator_new_array_tagged
 	movs r1, #0x4e
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -2151,13 +2151,13 @@ func_020113dc: @ 0x020113dc
 	ldrsh r1, [r4, r1]
 	movs r0, #0xc
 	muls r0, r1, r0
-	bl func_02020128
+	bl operator_new_array
 	str r0, [sp, #0x18]
 	ldr r0, data_02011798 @ =0x0000012e
 	ldrsh r1, [r4, r0]
 	movs r0, #6
 	muls r0, r1, r0
-	bl func_02020128
+	bl operator_new_array
 	movs r1, #0x4b
 	movs r2, #0
 	lsls r1, r1, #2
@@ -2168,7 +2168,7 @@ func_020113dc: @ 0x020113dc
 	adds r1, #0x10
 	strh r2, [r4, r1]
 	ldr r0, [r4]
-	bl func_02012bcc
+	bl Model_GetMeshes
 	str r0, [sp]
 	movs r0, #0
 	str r0, [sp, #0xc]
@@ -2192,7 +2192,7 @@ func_020113dc: @ 0x020113dc
 	b .L02011762
 .L02011542:
 	ldr r0, [sp]
-	bl func_02012be4
+	bl Mesh_GetVertices
 	adds r5, r0, #0
 	adds r0, r4, #0
 	adds r0, #0x24
@@ -2488,9 +2488,9 @@ func_020113dc: @ 0x020113dc
 	adds r2, r4, #0
 	bl func_0200fd5c
 	ldr r0, [sp, #0x18]
-	bl func_02020150
+	bl operator_delete
 	ldr r0, [sp, #0x14]
-	bl func_02020150
+	bl operator_delete
 	add sp, #0x20
 	pop {r3, r4, r5, r6, r7, pc}
 data_02011798: @ 0x02011798
@@ -2533,21 +2533,21 @@ func_020117c8: @ 0x020117c8
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L020117de
-	bl func_02020150
+	bl operator_delete
 .L020117de:
 	movs r0, #0x4d
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L020117ec
-	bl func_02020150
+	bl operator_delete
 .L020117ec:
 	movs r0, #0x4e
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L020117fa
-	bl func_02020150
+	bl operator_delete
 .L020117fa:
 	pop {r4, pc}
 
@@ -3144,7 +3144,7 @@ ModelInstance_Init: @ 0x02011c78
 	beq .L02011cb0
 	lsls r0, r4, #2
 	movs r1, #0xa
-	bl func_0201fc88
+	bl Heap_Alloc
 	movs r2, #0
 	str r0, [r5, #0x14]
 	cmp r4, #0
@@ -3165,14 +3165,14 @@ ModelInstance_Init: @ 0x02011c78
 	adds3 r0, r0, 1
 	str r0, [sp, #0x14]
 	lsls r0, r0, #3
-	bl func_0201fc88
+	bl Heap_Alloc
 	str r0, [r5, #0x18]
 	ldr r0, [sp, #8]
 	bl Model_GetTextureBundle
 	cmp r0, #0
 	beq .L02011cd2
 	adds r1, r5, #0
-	bl func_02016bc8
+	bl TextureBundle_Register
 .L02011cd2:
 	ldr r0, [sp, #8]
 	bl Model_GetSection24
@@ -3217,7 +3217,7 @@ ModelInstance_Init: @ 0x02011c78
 	beq .L02011dae
 	lsls r0, r4, #4
 	movs r1, #0xa
-	bl func_02020140
+	bl operator_new_array_tagged
 	cmp r0, #0
 	beq .L02011d40
 	movs r3, #0
@@ -3309,7 +3309,7 @@ ModelInstance_InitFromAsset: @ 0x02011ddc
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
-	bl func_0200e078
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl ModelInstance_Init
@@ -3409,25 +3409,25 @@ ModelInstance_Release: @ 0x02011e48
 	ldr r0, [r5, #0x14]
 	cmp r0, #0
 	beq .L02011ea0
-	bl func_0201fe04
+	bl Heap_Free
 	movs r0, #0
 	str r0, [r5, #0x14]
 .L02011ea0:
 	ldr r0, [r5, #0x18]
-	bl func_0201fe04
+	bl Heap_Free
 	movs r0, #0
 	str r0, [r5, #0x18]
 	ldr r0, [r5, #0x1c]
 	cmp r0, #0
 	beq .L02011eb8
-	bl func_0201fe04
+	bl Heap_Free
 	movs r0, #0
 	str r0, [r5, #0x1c]
 .L02011eb8:
 	ldr r0, [r5, #0x20]
 	cmp r0, #0
 	beq .L02011ec6
-	bl func_02020158
+	bl operator_delete_array
 	movs r0, #0
 	str r0, [r5, #0x20]
 .L02011ec6:
@@ -3624,7 +3624,7 @@ PlayerName_FlatToString: @ 0x02011ff8
 	bx r3
 	.byte 0xc0, 0x46
 data_02012004: @ 0x02012004
-	.word func_02016bc8
+	.word TextureBundle_Register
 
 	thumb_func_start func_02012008
 func_02012008: @ 0x02012008
@@ -3858,7 +3858,7 @@ func_020121c0: @ 0x020121c0
 	bl func_01ffce34
 	str r0, [sp, #0x30]
 	ldr r0, [sp, #0x48]
-	blx func_02012bcc
+	blx Model_GetMeshes
 	str r0, [sp, #0x44]
 	mov r0, #0
 	str r0, [sp, #0x40]
@@ -4146,7 +4146,7 @@ func_020125f8: @ 0x020125f8
 	str r1, [sp, #0xc]
 	sub fp, r3, #0xe
 	ldr r5, data_02012810 @ =0x0001ffff
-	blx func_02012bcc
+	blx Model_GetMeshes
 	ldr r1, [sp, #0x18]
 	str r0, [sp, #0x14]
 	ldrh r1, [r1, #4]
@@ -4333,7 +4333,7 @@ func_02012848: @ 0x02012848
 	str r0, [sp, #0x34]
 	ldr r0, [sp, #0x14]
 	ldr r0, [r0]
-	bl func_02012bcc
+	bl Model_GetMeshes
 	str r0, [sp, #0x4c]
 	movs r0, #0
 	str r0, [sp, #0x30]
@@ -4461,7 +4461,7 @@ func_02012848: @ 0x02012848
 	bl Mesh_GetFaces
 	str r0, [sp, #0x28]
 	ldr r0, [sp, #0x4c]
-	bl func_02012be4
+	bl Mesh_GetVertices
 	str r0, [sp, #0x2c]
 	ldr r0, [sp, #0x4c]
 	ldrh r1, [r0, #2]
@@ -4636,7 +4636,7 @@ func_02012aac: @ 0x02012aac
 	adds r5, r1, #2
 	adds r4, #0xf
 	ldr r6, data_02012bc4 @ =0x0001ffff
-	bl func_02012bcc
+	bl Model_GetMeshes
 	str r0, [sp, #0x1c]
 	movs r0, #0
 	str r0, [sp, #0x10]
@@ -4682,7 +4682,7 @@ func_02012aac: @ 0x02012aac
 	bl Mesh_GetFaces
 	adds r7, r0, #0
 	ldr r0, [sp, #0x1c]
-	bl func_02012be4
+	bl Mesh_GetVertices
 	ldr r0, [sp, #0x1c]
 	ldrh r1, [r0, #2]
 	subs r0, r1, #1
@@ -4772,8 +4772,8 @@ data_02012bc4: @ 0x02012bc4
 data_02012bc8: @ 0x02012bc8
 	.word 0x0000ffff
 
-	thumb_func_start func_02012bcc
-func_02012bcc: @ 0x02012bcc
+	thumb_func_start Model_GetMeshes
+Model_GetMeshes: @ 0x02012bcc
 	ldr r1, [r0, #0x1c]
 	adds r0, r0, r1
 	bx lr
@@ -4793,8 +4793,8 @@ func_02012bdc: @ 0x02012bdc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02012be4
-func_02012be4: @ 0x02012be4
+	thumb_func_start Mesh_GetVertices
+Mesh_GetVertices: @ 0x02012be4
 	ldr r1, [r0, #4]
 	adds r0, r0, r1
 	bx lr
@@ -4900,8 +4900,8 @@ data_02012c90: @ 0x02012c90
 data_02012c94: @ 0x02012c94
 	.word 0xbde31000
 
-	thumb_func_start func_02012c98
-func_02012c98: @ 0x02012c98
+	thumb_func_start Sprite_Ctor
+Sprite_Ctor: @ 0x02012c98
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r2, #0
@@ -4956,8 +4956,8 @@ data_02012d00: @ 0x02012d00
 data_02012d04: @ 0x02012d04
 	.word 0xbde31000
 
-	thumb_func_start func_02012d08
-func_02012d08: @ 0x02012d08
+	thumb_func_start Sprite_Dtor
+Sprite_Dtor: @ 0x02012d08
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, data_02012da0 @ =0x02095318
@@ -5031,7 +5031,7 @@ func_02012d08: @ 0x02012d08
 	tst r0, r1
 	beq .L02012d9c
 	ldr r0, [r4, #0x18]
-	bl func_0201fe04
+	bl Heap_Free
 	movs r0, #0
 	str r0, [r4, #0x18]
 .L02012d9c:
@@ -5115,12 +5115,12 @@ Sprite_DeletingDtor: @ 0x02012da4
 	tst r0, r1
 	beq .L02012e38
 	ldr r0, [r4, #0x18]
-	bl func_0201fe04
+	bl Heap_Free
 	movs r0, #0
 	str r0, [r4, #0x18]
 .L02012e38:
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -5202,7 +5202,7 @@ func_02012e48: @ 0x02012e48
 	tst r0, r1
 	beq .L02012edc
 	ldr r0, [r4, #0x18]
-	bl func_0201fe04
+	bl Heap_Free
 	movs r0, #0
 	str r0, [r4, #0x18]
 .L02012edc:
@@ -7417,8 +7417,8 @@ func_02013ec0: @ 0x02013ec0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02013ec4
-func_02013ec4: @ 0x02013ec4
+	thumb_func_start DeleteAndClear
+DeleteAndClear: @ 0x02013ec4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4]
@@ -7442,11 +7442,11 @@ SpriteList_Init: @ 0x02013edc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02013ee8
-func_02013ee8: @ 0x02013ee8
+	thumb_func_start SpriteList_Dtor
+SpriteList_Dtor: @ 0x02013ee8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02014520
+	bl SpriteList_UnlinkAll
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -7482,7 +7482,7 @@ SpriteList_Update: @ 0x02013ef8
 	adds r0, r6, #0
 	adds r1, r4, #0
 	ldr r5, [r4, #8]
-	bl func_020144dc
+	bl SpriteList_Unlink
 	cmp r4, #0
 	beq .L02013f3c
 	adds r0, r4, #0
@@ -7520,7 +7520,7 @@ func_02013f48: @ 0x02013f48
 	adds r0, r6, #0
 	adds r1, r4, #0
 	ldr r5, [r4, #8]
-	bl func_020144dc
+	bl SpriteList_Unlink
 	cmp r4, #0
 	beq .L02013f7c
 	adds r0, r4, #0
@@ -7627,7 +7627,7 @@ func_02013fcc: @ 0x02013fcc
 	bge .L02014030
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_020144dc
+	bl SpriteList_Unlink
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r7, #0
@@ -7643,7 +7643,7 @@ func_02013fcc: @ 0x02013fcc
 	ble .L02014052
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_020144dc
+	bl SpriteList_Unlink
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0

@@ -220,3 +220,6 @@
 0x0200768c _s32_div_f
 0x020078a0 _u32_div_not_0_f
 0x02008234 InitHeapSection
+# propagated from usa arm9 by fingerprint
+0x02007644 _ll_udiv
+0x02007898 _u32_div_f

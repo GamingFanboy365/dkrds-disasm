@@ -3866,11 +3866,11 @@ func_0206e97c: @ 0x0206e97c
 	str r0, [r4, #0x1c]
 	ldr r1, [r4, #0xc]
 	ldr r2, [r4, #0x14]
-	blx func_020761c8
+	blx MIi_CpuClear32
 	movs r0, #0
 	ldr r1, [r4, #0x10]
 	ldr r2, [r4, #0x14]
-	blx func_020761c8
+	blx MIi_CpuClear32
 	ldr r0, [r4, #0xc]
 	ldr r1, [r4, #0x14]
 	blx DC_FlushRange
@@ -4176,7 +4176,7 @@ func_0206eb6c: @ 0x0206eb6c
 	adds r0, r4, #0
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl func_020785f8
+	bl FS_ReadFile
 	pop {r4, r5, r6}
 	pop {r3}
 	bx r3
@@ -4566,7 +4566,7 @@ func_0206ee18: @ 0x0206ee18
 	adds r0, #0x34
 	adds r1, r5, #0
 	movs r2, #0x30
-	bl func_020785f8
+	bl FS_ReadFile
 	cmp r0, #0x30
 	beq .L0206ee54
 	movs r0, #0
@@ -4619,7 +4619,7 @@ func_0206ee18: @ 0x0206ee18
 	adds r1, #0x8c
 	ldr r1, [r1]
 	ldr r2, [r5, #0x1c]
-	bl func_020785f8
+	bl FS_ReadFile
 	ldr r1, [r5, #0x1c]
 	cmp r0, r1
 	beq .L0206eebe
@@ -4669,7 +4669,7 @@ func_0206ee18: @ 0x0206ee18
 	adds r1, #0x84
 	ldr r1, [r1]
 	ldr r2, [r5, #0x24]
-	bl func_020785f8
+	bl FS_ReadFile
 	ldr r1, [r5, #0x24]
 	cmp r0, r1
 	beq .L0206ef22
@@ -4723,7 +4723,7 @@ func_0206ee18: @ 0x0206ee18
 	adds r1, #0x88
 	ldr r1, [r1]
 	ldr r2, [r5, #0x14]
-	bl func_020785f8
+	bl FS_ReadFile
 	ldr r1, [r5, #0x14]
 	cmp r0, r1
 	beq .L0206ef8e
@@ -7583,8 +7583,8 @@ MTX_Identity44_: @ 0x02070938
 	stm r0!, {r1, r2}
 	bx lr
 
-	thumb_func_start func_02070964
-func_02070964: @ 0x02070964
+	thumb_func_start FX_Div
+FX_Div: @ 0x02070964
 	push {r3, lr}
 	bl FX_DivAsync
 	bl FX_GetDivResult

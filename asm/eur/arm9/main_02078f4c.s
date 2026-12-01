@@ -375,7 +375,7 @@ func_020790e6: @ 0x020790e6
 	str r0, [r1, #0x1c]
 	add r1, sp, #0x18
 	movs r2, #4
-	blx func_020761c8
+	blx MIi_CpuClear32
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -5820,8 +5820,8 @@ func_0207bd64: @ 0x0207bd64
 data_0207bd94: @ 0x0207bd94
 	.word 0x020dd8e0
 
-	thumb_func_start func_0207bd98
-func_0207bd98: @ 0x0207bd98
+	thumb_func_start CARD_SetPulledOutCallback
+CARD_SetPulledOutCallback: @ 0x0207bd98
 	ldr r1, data_0207bda0 @ =0x020dd8e0
 	str r0, [r1, #4]
 	bx lr
@@ -8194,7 +8194,7 @@ func_0207ce60: @ 0x0207ce60
 	movs r0, #0
 	add r1, sp, #8
 	movs r2, #0x30
-	blx func_020761c8
+	blx MIi_CpuClear32
 	movs r1, #0xe
 	add r0, sp, #8
 	strh r1, [r0]

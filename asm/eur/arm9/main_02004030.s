@@ -285,7 +285,7 @@ AnimPlayer_PlayId: @ 0x0200420c
 	adds r0, r1, #0
 	adds r4, r2, #0
 	adds r6, r3, #0
-	bl func_0200e078
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	ldr r0, [sp, #0x18]
 	adds r2, r4, #0
@@ -349,7 +349,7 @@ func_02004234: @ 0x02004234
 	movs r0, #0x30
 	muls r0, r1, r0
 	movs r1, #6
-	bl func_0201fc88
+	bl Heap_Alloc
 	adds r4, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xa8
@@ -399,7 +399,7 @@ func_02004234: @ 0x02004234
 	cmp r4, r0
 	beq .L020042fc
 	adds r0, r4, #0
-	bl func_0201fe04
+	bl Heap_Free
 .L020042fc:
 	ldr r0, [sp, #0x10]
 	bl func_0201fbdc
@@ -667,13 +667,13 @@ World_Init: @ 0x020044c0
 	adds r7, r0, #1
 	lsls r0, r7, #3
 	movs r1, #7
-	bl func_0201fc88
+	bl Heap_Alloc
 	str r0, [r5, #4]
 	ldr r0, [sp, #4]
-	bl func_0200779c
+	bl World_GetTextureBundle
 	movs r1, #0
 	adds r4, r0, #0
-	bl func_02016bc8
+	bl TextureBundle_Register
 	ldr r1, [r5, #4]
 	adds r0, r4, #0
 	adds r1, #8
@@ -737,7 +737,7 @@ World_Init: @ 0x020044c0
 	blo .L02004538
 .L02004568:
 	adds r0, r7, #0
-	bl func_0201fe04
+	bl Heap_Free
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
@@ -767,7 +767,7 @@ func_02004574: @ 0x02004574
 	blo .L02004586
 .L0200459e:
 	ldr r0, [r6, #4]
-	bl func_0201fe04
+	bl Heap_Free
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
@@ -778,7 +778,7 @@ func_020045a8: @ 0x020045a8
 	bx r3
 	.byte 0xc0, 0x46
 data_020045b0: @ 0x020045b0
-	.word func_02007760
+	.word World_GetSegmentCount
 
 	thumb_func_start func_020045b4
 func_020045b4: @ 0x020045b4
@@ -883,7 +883,7 @@ Segment_Draw: @ 0x0200464c
 	add r1, r1, r2
 	str r0, [sp, #0x4c]
 	str r1, [sp, #0x48]
-	blx func_02007784
+	blx Segment_GetColours
 	mov r7, r0
 	ldr r0, [sp, #0x4c]
 	blx Segment_GetUVs
@@ -1579,7 +1579,7 @@ func_02004d98: @ 0x02004d98
 	beq .L02004de2
 	movs r0, #0x6e
 	lsls r0, r0, #2
-	bl func_02020100
+	bl operator_new
 	adds r7, r0, #0
 	beq .L02004dde
 	bl func_02004f40
@@ -1604,7 +1604,7 @@ func_02004d98: @ 0x02004d98
 .L02004dfa:
 	movs r0, #0xb1
 	lsls r0, r0, #2
-	bl func_02020100
+	bl operator_new
 	adds r7, r0, #0
 	beq .L02004e0e
 	bl func_02004f40
@@ -1616,7 +1616,7 @@ func_02004d98: @ 0x02004d98
 .L02004e12:
 	movs r0, #0x1b
 	lsls r0, r0, #4
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .L02004e22
 	bl func_02004f4c
@@ -1835,7 +1835,7 @@ func_02004f70: @ 0x02004f70
 	ldr r1, [r1, #0x34]
 	blx r1
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02004f88: @ 0x02004f88
@@ -4842,7 +4842,7 @@ func_020066f4: @ 0x020066f4
 	adds r4, r0, #0
 	bl func_02004f8c
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -4856,7 +4856,7 @@ func_02006708: @ 0x02006708
 	movs r0, #0x1b
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_0201fe04
+	bl Heap_Free
 	adds r0, r4, #0
 	bl func_02004f8c
 	adds r0, r4, #0
@@ -4873,11 +4873,11 @@ func_02006728: @ 0x02006728
 	movs r0, #0x1b
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_0201fe04
+	bl Heap_Free
 	adds r0, r4, #0
 	bl func_02004f8c
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -5009,7 +5009,7 @@ func_02006750: @ 0x02006750
 	lsls r0, r0, #1
 	muls r0, r1, r0
 	movs r1, #0x1e
-	bl func_0201fc88
+	bl Heap_Alloc
 	movs r1, #0x1b
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -5610,7 +5610,7 @@ func_02006e48: @ 0x02006e48
 func_02006e4c: @ 0x02006e4c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -5744,7 +5744,7 @@ func_02006f30: @ 0x02006f30
 	movs r0, #8
 	ldrsh r0, [r5, r0]
 	lsls r0, r0, #2
-	bl func_02020128
+	bl operator_new_array
 	str r0, [r5, #0xc]
 	ldr r1, [sp, #0x10]
 	adds r0, r5, #0
@@ -5752,7 +5752,7 @@ func_02006f30: @ 0x02006f30
 	cmp r6, #0
 	ble .L02006f7c
 	movs r0, #0x4c
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .L02006f70
 	adds r1, r6, #0
@@ -5792,7 +5792,7 @@ func_02006f88: @ 0x02006f88
 	blt .L02006f9a
 .L02006fac:
 	ldr r0, [r5, #0xc]
-	bl func_02020150
+	bl operator_delete
 	movs r0, #0
 	str r0, [r5, #0xc]
 	ldr r1, [r5, #0x10]
@@ -5806,7 +5806,7 @@ func_02006f88: @ 0x02006f88
 	adds r0, r4, #0
 	bl func_02006e8c
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 .L02006fd4:
 	movs r0, #0
 	str r0, [r5, #0x10]
@@ -5862,7 +5862,7 @@ func_02007024: @ 0x02007024
 	ldrsh r0, [r5, r0]
 	str r1, [sp]
 	lsls r0, r0, #2
-	bl func_02020128
+	bl operator_new_array
 	str r0, [sp, #4]
 	movs r6, #0
 	ldr r0, [sp]
@@ -5883,7 +5883,7 @@ func_02007024: @ 0x02007024
 	tst r0, r1
 	beq .L0200708a
 	movs r0, #0x38
-	bl func_02020100
+	bl operator_new
 	adds r7, r0, #0
 	beq .L02007072
 	ldr r3, [sp]
@@ -5905,7 +5905,7 @@ func_02007024: @ 0x02007024
 	b .L020070a6
 .L0200708a:
 	movs r0, #0x30
-	bl func_02020100
+	bl operator_new
 	adds r2, r0, #0
 	beq .L0200709e
 	adds r1, r5, #0
@@ -5932,7 +5932,7 @@ func_02007024: @ 0x02007024
 	movs r4, #8
 .L020070be:
 	adds r0, r7, #0
-	bl func_02020100
+	bl operator_new
 	adds r2, r0, #0
 	beq .L020070d2
 	adds r1, r5, #0
@@ -5949,7 +5949,7 @@ func_02007024: @ 0x02007024
 	blt .L020070be
 .L020070e2:
 	ldr r0, [sp, #4]
-	bl func_02020158
+	bl operator_delete_array
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 
@@ -6426,7 +6426,7 @@ func_02007454: @ 0x02007454
 	adds r0, r4, #0
 	bl func_02006e58
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0200747c: @ 0x0200747c
@@ -6520,7 +6520,7 @@ func_02007518: @ 0x02007518
 	ldr r1, [r4, #8]
 	ldr r0, [r4, #0x14]
 	ldr r1, [r1, #0x30]
-	bl func_02070964
+	bl FX_Div
 	str r0, [r4, #0x14]
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -6804,8 +6804,8 @@ func_020076b4: @ 0x020076b4
 data_0200775c: @ 0x0200775c
 	.word 0x00035555
 
-	thumb_func_start func_02007760
-func_02007760: @ 0x02007760
+	thumb_func_start World_GetSegmentCount
+World_GetSegmentCount: @ 0x02007760
 	ldr r0, [r0]
 	bx lr
 
@@ -6834,8 +6834,8 @@ Segment_GetUVs: @ 0x0200777c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02007784
-func_02007784: @ 0x02007784
+	thumb_func_start Segment_GetColours
+Segment_GetColours: @ 0x02007784
 	ldr r1, [r0, #0x1c]
 	adds r0, r0, r1
 	bx lr
@@ -6852,8 +6852,8 @@ World_GetVisibility: @ 0x0200778c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200779c
-func_0200779c: @ 0x0200779c
+	thumb_func_start World_GetTextureBundle
+World_GetTextureBundle: @ 0x0200779c
 	ldr r1, [r0, #0x1c]
 	adds r0, r0, r1
 	bx lr
@@ -6961,7 +6961,7 @@ func_02007810: @ 0x02007810
 func_02007834: @ 0x02007834
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 

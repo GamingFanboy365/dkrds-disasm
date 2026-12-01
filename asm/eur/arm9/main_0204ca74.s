@@ -291,7 +291,7 @@ func_0204cc20: @ 0x0204cc20
 	adds r0, #0xf8
 	ldr r0, [r0]
 	movs r1, #0x15
-	bl func_0201fc88
+	bl Heap_Alloc
 	adds r5, r0, #0
 	adds r0, r4, #0
 	adds r2, r4, #0
@@ -405,7 +405,7 @@ func_0204cc20: @ 0x0204cc20
 	ldr r0, [r0]
 	adds r2, r1, #2
 	movs r3, #0x7f
-	bl func_02014234
+	bl SpriteList_AddAt
 	adds r1, r4, #0
 	adds r1, #0xb4
 	str r0, [r1]
@@ -491,7 +491,7 @@ func_0204cc20: @ 0x0204cc20
 	ldr r0, [r0]
 	adds r2, r1, #1
 	movs r3, #0x7f
-	bl func_02014234
+	bl SpriteList_AddAt
 	adds r1, r4, #0
 	adds r1, #0xb4
 	str r0, [r1]
@@ -746,15 +746,15 @@ func_0204d03c: @ 0x0204d03c
 	beq .L0204d106
 	movs r0, #0x14
 	movs r1, #0x2e
-	bl func_02020140
+	bl operator_new_array_tagged
 	adds r6, r0, #0
 	movs r0, #0x14
 	movs r1, #0x2e
-	bl func_02020140
+	bl operator_new_array_tagged
 	adds r7, r0, #0
 	movs r0, #0x2a
 	movs r1, #0x2e
-	bl func_02020140
+	bl operator_new_array_tagged
 	adds r4, r0, #0
 	adds r0, r5, #0
 	adds r0, #0x8c
@@ -811,11 +811,11 @@ func_0204d03c: @ 0x0204d03c
 	lsls r3, r3, #0xc
 	bl VEC_Set
 	adds r0, r6, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r7, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 .L0204d106:
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
@@ -899,7 +899,7 @@ func_0204d14c: @ 0x0204d14c
 .L0204d19c:
 	adds r0, r4, #0
 	bl func_0200364c
-	bl func_0201fe04
+	bl Heap_Free
 .L0204d1a6:
 	pop {r3, r4, r5, pc}
 data_0204d1a8: @ 0x0204d1a8
@@ -1473,7 +1473,7 @@ func_0204d5b0: @ 0x0204d5b0
 	str r1, [r0, #4]
 	adds r0, r1, #0
 	movs r1, #0x34
-	bl func_0201fc88
+	bl Heap_Alloc
 	ldr r1, data_0204d5c4 @ =0x020d4ed8
 	str r0, [r1, #8]
 	pop {r3, pc}
@@ -1565,7 +1565,7 @@ func_0204d64c: @ 0x0204d64c
 	strb r1, [r0]
 	ldr r0, data_0204d698 @ =0x027e0c28
 	adds r1, r4, #0
-	bl func_02018568
+	bl Input_RemoveHandler
 .L0204d666:
 	ldr r1, [r4, #0x1c]
 	cmp r1, #0
@@ -1588,7 +1588,7 @@ func_0204d64c: @ 0x0204d64c
 	strb r1, [r0]
 	ldr r0, data_0204d698 @ =0x027e0c28
 	adds r1, r4, #0
-	bl func_02018568
+	bl Input_RemoveHandler
 .L0204d694:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -1631,12 +1631,12 @@ func_0204d69c: @ 0x0204d69c
 	strb r1, [r0]
 	ldr r0, data_0204d718 @ =0x027e0c28
 	adds r1, r5, #0
-	bl func_02018574
+	bl Input_HasHandler
 	cmp r0, #0
 	beq .L0204d6f4
 	ldr r0, data_0204d718 @ =0x027e0c28
 	adds r1, r5, #0
-	bl func_02018568
+	bl Input_RemoveHandler
 .L0204d6f4:
 	cmp r4, #3
 	bne .L0204d714
@@ -1646,12 +1646,12 @@ func_0204d69c: @ 0x0204d69c
 	strb r1, [r0]
 	ldr r0, data_0204d718 @ =0x027e0c28
 	adds r1, r5, #0
-	bl func_02018574
+	bl Input_HasHandler
 	cmp r0, #0
 	beq .L0204d714
 	ldr r0, data_0204d718 @ =0x027e0c28
 	adds r1, r5, #0
-	bl func_02018568
+	bl Input_RemoveHandler
 .L0204d714:
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -1664,12 +1664,12 @@ func_0204d71c: @ 0x0204d71c
 	adds r4, r0, #0
 	ldr r0, data_0204d738 @ =0x027e0c28
 	adds r1, r4, #0
-	bl func_02018574
+	bl Input_HasHandler
 	cmp r0, #0
 	beq .L0204d734
 	ldr r0, data_0204d738 @ =0x027e0c28
 	adds r1, r4, #0
-	bl func_02018568
+	bl Input_RemoveHandler
 .L0204d734:
 	adds r0, r4, #0
 	pop {r4, pc}
@@ -1840,14 +1840,14 @@ func_0204d7e4: @ 0x0204d7e4
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0204d87a
-	bl func_0201fe04
+	bl Heap_Free
 .L0204d87a:
 	adds r0, r4, #0
 	adds r0, #0x98
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0204d888
-	bl func_0201fe04
+	bl Heap_Free
 .L0204d888:
 	adds r0, r4, #0
 	adds r0, #0x4c
@@ -1856,7 +1856,7 @@ func_0204d7e4: @ 0x0204d7e4
 	adds r0, #0x4c
 	bl func_02043bb0
 	adds r0, r4, #0
-	bl func_0200e538
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -1942,14 +1942,14 @@ func_0204d8ac: @ 0x0204d8ac
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0204d942
-	bl func_0201fe04
+	bl Heap_Free
 .L0204d942:
 	adds r0, r4, #0
 	adds r0, #0x98
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0204d950
-	bl func_0201fe04
+	bl Heap_Free
 .L0204d950:
 	adds r0, r4, #0
 	adds r0, #0x4c
@@ -1958,9 +1958,9 @@ func_0204d8ac: @ 0x0204d8ac
 	adds r0, #0x4c
 	bl func_02043bb0
 	adds r0, r4, #0
-	bl func_0200e538
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0204d970: @ 0x0204d970
@@ -2030,14 +2030,14 @@ func_0204d978: @ 0x0204d978
 	adds r0, r4, #0
 	bl func_0204df78
 	movs r1, #0x2e
-	bl func_0201fc88
+	bl Heap_Alloc
 	adds r1, r4, #0
 	adds r1, #0x94
 	str r0, [r1]
 	adds r0, r4, #0
 	bl func_0204df78
 	movs r1, #0x2e
-	bl func_0201fc88
+	bl Heap_Alloc
 	adds r1, r4, #0
 	adds r1, #0x98
 	str r0, [r1]
@@ -2061,7 +2061,7 @@ func_0204d978: @ 0x0204d978
 	ldr r0, [r0]
 	adds r2, r1, #3
 	movs r3, #0x18
-	bl func_02014234
+	bl SpriteList_AddAt
 	adds r1, r4, #0
 	adds r1, #0xb8
 	str r0, [r1]
@@ -2074,7 +2074,7 @@ func_0204d978: @ 0x0204d978
 	ldr r0, [r0]
 	adds r2, r1, #3
 	movs r3, #0xec
-	bl func_02014234
+	bl SpriteList_AddAt
 	adds r1, r4, #0
 	adds r1, #0xb4
 	str r0, [r1]
@@ -2093,7 +2093,7 @@ func_0204d978: @ 0x0204d978
 	ldr r3, [r5, r3]
 	ldr r0, [r0]
 	adds r2, r1, #3
-	bl func_02014234
+	bl SpriteList_AddAt
 	adds r1, r4, #0
 	adds r1, #0xbc
 	str r0, [r1]
@@ -2112,7 +2112,7 @@ func_0204d978: @ 0x0204d978
 	ldr r0, data_0204dadc @ =0x027e0bb4
 	ldr r3, [r5, r3]
 	ldr r0, [r0]
-	bl func_02014234
+	bl SpriteList_AddAt
 	adds r1, r4, #0
 	adds r1, #0xc0
 	str r0, [r1]
@@ -2131,7 +2131,7 @@ func_0204d978: @ 0x0204d978
 	ldr r0, data_0204dadc @ =0x027e0bb4
 	ldr r3, [r5, r3]
 	ldr r0, [r0]
-	bl func_02014234
+	bl SpriteList_AddAt
 	adds r4, #0xc4
 	str r0, [r4]
 	add sp, #8
@@ -2881,7 +2881,7 @@ func_0204e178: @ 0x0204e178
 	bl func_0204df78
 	movs r1, #0x2e
 	adds r6, r0, #0
-	bl func_0201fc88
+	bl Heap_Alloc
 	adds r4, r0, #0
 	adds r0, r5, #0
 	adds r0, #0x4c
@@ -2896,7 +2896,7 @@ func_0204e178: @ 0x0204e178
 	bl func_020106ec
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl func_0201fe04
+	bl Heap_Free
 	cmp r5, #0
 	bne .L0204e1b4
 	movs r0, #1
@@ -2959,9 +2959,9 @@ func_0204e200: @ 0x0204e200
 	bl func_02043bb0
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_02013ee8
+	bl SpriteList_Dtor
 	adds r0, r4, #0
-	bl func_0200e538
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0204e234: @ 0x0204e234
@@ -2985,11 +2985,11 @@ func_0204e238: @ 0x0204e238
 	bl func_02043bb0
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_02013ee8
+	bl SpriteList_Dtor
 	adds r0, r4, #0
-	bl func_0200e538
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -3014,9 +3014,9 @@ func_0204e278: @ 0x0204e278
 	bl func_02043bb0
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_02013ee8
+	bl SpriteList_Dtor
 	adds r0, r4, #0
-	bl func_0200e538
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0204e2ac: @ 0x0204e2ac
@@ -3109,7 +3109,7 @@ func_0204e33c: @ 0x0204e33c
 	ldr r0, [r5]
 	adds r2, r1, #1
 	movs r3, #0x73
-	bl func_02014234
+	bl SpriteList_AddAt
 	movs r1, #4
 	str r0, [r5, #8]
 	bl func_02013030
@@ -3135,7 +3135,7 @@ func_0204e33c: @ 0x0204e33c
 	ldr r0, [r5]
 	adds r2, r1, #1
 	movs r3, #0x75
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r5, #0x10]
 	ldr r0, data_0204e5bc @ =0x020d3de8
 	bl Progress_GetBalloons
@@ -3178,7 +3178,7 @@ func_0204e33c: @ 0x0204e33c
 	ldr r0, [r5]
 	ldr r2, data_0204e5c8 @ =0x00000d0d
 	movs r3, #0xdc
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r7, #0x18]
 	ldr r0, data_0204e5bc @ =0x020d3de8
 	adds3 r6, r6, 2
@@ -3205,7 +3205,7 @@ func_0204e33c: @ 0x0204e33c
 	ldr r0, [r5]
 	ldr r2, data_0204e5cc @ =0x00000dbe
 	movs r3, #0xdc
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r6, #0x18]
 	adds3 r4, r4, 1
 	adds3 r7, r7, 2
@@ -3240,7 +3240,7 @@ func_0204e33c: @ 0x0204e33c
 	ldr r0, [r5]
 	ldr r2, data_0204e5d0 @ =0x00000d0e
 	movs r3, #0x24
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r7, #0x28]
 	ldr r0, data_0204e5bc @ =0x020d3de8
 	adds3 r6, r6, 2
@@ -3267,7 +3267,7 @@ func_0204e33c: @ 0x0204e33c
 	ldr r0, [r5]
 	ldr r2, data_0204e5cc @ =0x00000dbe
 	movs r3, #0x24
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r6, #0x28]
 	adds3 r4, r4, 1
 	adds3 r7, r7, 2
@@ -3298,7 +3298,7 @@ func_0204e33c: @ 0x0204e33c
 	ldrsh r1, [r4, r1]
 	ldr r0, [r5]
 	ldr r3, [r4, #8]
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r6, #0x38]
 	adds3 r7, r7, 1
 	adds r4, #0x10
@@ -3353,7 +3353,7 @@ func_0204e33c: @ 0x0204e33c
 	ldrsh r1, [r4, r1]
 	ldr r0, [r5]
 	ldr r3, [r4, #0x10]
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r7, #0x48]
 	movs r0, #0
 	mvns r0, r0
@@ -3367,7 +3367,7 @@ func_0204e33c: @ 0x0204e33c
 	ldr r0, [r5]
 	ldr r2, data_0204e5cc @ =0x00000dbe
 	ldr r3, [r4, #0x10]
-	bl func_02014234
+	bl SpriteList_AddAt
 	b .L0204e57e
 .L0204e56c:
 	str r0, [sp]
@@ -3377,7 +3377,7 @@ func_0204e33c: @ 0x0204e33c
 	ldr r0, [r5]
 	ldr r3, [r4, #0x10]
 	adds r1, r6, #0
-	bl func_02014234
+	bl SpriteList_AddAt
 .L0204e57e:
 	str r0, [r7, #0x58]
 	ldr r0, [sp, #8]
@@ -3666,9 +3666,9 @@ func_0204e6e8: @ 0x0204e6e8
 	adds r1, r6, #0
 	ldr r0, data_0204e798 @ =0x027e0c28
 	adds r1, #0x48
-	bl func_02018568
+	bl Input_RemoveHandler
 	adds r0, r6, #0
-	bl func_0200e538
+	bl ObjectBase_Dtor
 	adds r0, r6, #0
 	pop {r3, r4, r5, r6, r7, pc}
 data_0204e794: @ 0x0204e794
@@ -3764,11 +3764,11 @@ func_0204e79c: @ 0x0204e79c
 	adds r1, r6, #0
 	ldr r0, data_0204e854 @ =0x027e0c28
 	adds r1, #0x48
-	bl func_02018568
+	bl Input_RemoveHandler
 	adds r0, r6, #0
-	bl func_0200e538
+	bl ObjectBase_Dtor
 	adds r0, r6, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r6, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -4685,7 +4685,7 @@ func_0204eec0: @ 0x0204eec0
 	ldr r3, [r3]
 	ldr r0, [r0]
 	subs r2, #0x33
-	bl func_02014234
+	bl SpriteList_AddAt
 	movs r1, #6
 	lsls r1, r1, #6
 	str r0, [r5, r1]
@@ -4705,7 +4705,7 @@ func_0204eec0: @ 0x0204eec0
 	ldr r3, [r3, #4]
 	ldr r0, [r0]
 	subs r2, #0x34
-	bl func_02014234
+	bl SpriteList_AddAt
 	movs r1, #0x61
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -5382,9 +5382,9 @@ func_0204f42c: @ 0x0204f42c
 	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_02013ee8
+	bl SpriteList_Dtor
 	adds r0, r4, #0
-	bl func_0200e538
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0204f450: @ 0x0204f450
@@ -5402,11 +5402,11 @@ func_0204f454: @ 0x0204f454
 	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_02013ee8
+	bl SpriteList_Dtor
 	adds r0, r4, #0
-	bl func_0200e538
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -5427,7 +5427,7 @@ func_0204f484: @ 0x0204f484
 	adds r0, #0x48
 	adds r2, r1, #1
 	movs r3, #9
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r4, #0x54]
 	ldr r3, data_0204f4b4 @ =0x0209bc20
 	adds r0, r4, #0
@@ -5662,7 +5662,7 @@ func_0204f5dc: @ 0x0204f5dc
 	ldr r0, [r0]
 	ldr r1, [r4]
 	adds r3, r2, #0
-	bl func_020142b0
+	bl SpriteList_AddText
 	str r0, [r4, #8]
 	ldr r0, data_0204f67c @ =0x027e0bb4
 	ldr r1, [r4, #8]
@@ -6735,15 +6735,15 @@ func_0204fdfc: @ 0x0204fdfc
 	adds r1, r4, #0
 	ldr r0, data_0204fe34 @ =0x027e0c28
 	adds r1, #0x48
-	bl func_02018568
+	bl Input_RemoveHandler
 	ldr r0, data_0204fe38 @ =0x020d50dc
 	movs r1, #0
 	str r1, [r0, #4]
 	adds r0, r4, #0
 	adds r0, #0x7c
-	bl func_02013ee8
+	bl SpriteList_Dtor
 	adds r0, r4, #0
-	bl func_0200e538
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0204fe30: @ 0x0204fe30
@@ -6766,17 +6766,17 @@ func_0204fe3c: @ 0x0204fe3c
 	adds r1, r4, #0
 	ldr r0, data_0204fe7c @ =0x027e0c28
 	adds r1, #0x48
-	bl func_02018568
+	bl Input_RemoveHandler
 	ldr r0, data_0204fe80 @ =0x020d50dc
 	movs r1, #0
 	str r1, [r0, #4]
 	adds r0, r4, #0
 	adds r0, #0x7c
-	bl func_02013ee8
+	bl SpriteList_Dtor
 	adds r0, r4, #0
-	bl func_0200e538
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -7111,7 +7111,7 @@ func_020500d0: @ 0x020500d0
 	adds r0, #0x7c
 	movs r2, #2
 	subs r3, r3, r4
-	bl func_020142b0
+	bl SpriteList_AddText
 	movs r1, #0
 	adds r4, r0, #0
 	bl func_02012f80
@@ -7310,7 +7310,7 @@ func_02050230: @ 0x02050230
 	adds r0, #0x7c
 	subs r2, r1, #2
 	adds r3, #0x32
-	bl func_02014234
+	bl SpriteList_AddAt
 	adds r1, r5, #0
 	adds r1, #0xa4
 	str r0, [r1]
@@ -7563,7 +7563,7 @@ func_0205067c: @ 0x0205067c
 	adds r5, r0, #0
 	movs r0, #4
 	adds r6, r1, #0
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .L0205069e
 	adds r0, r6, #0
@@ -7587,7 +7587,7 @@ func_0205067c: @ 0x0205067c
 	ldr r2, data_020506e4 @ =0x00000202
 	adds r0, #0x7c
 	subs r3, r3, r6
-	bl func_020142b0
+	bl SpriteList_AddText
 	adds r1, r5, #0
 	adds r1, #0xb0
 	str r0, [r1]
@@ -7601,7 +7601,7 @@ func_0205067c: @ 0x0205067c
 	adds r0, r4, #0
 	bl WString_Dtor
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 .L020506e0:
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46

@@ -10,15 +10,15 @@ SpriteList_Add: @ 0x020140dc
 	movs r1, #0xb
 	adds r5, r2, #0
 	adds r6, r3, #0
-	bl func_02020118
+	bl operator_new_tagged
 	adds r4, r0, #0
 	beq .L020140f8
-	bl func_02012c98
+	bl Sprite_Ctor
 	adds r4, r0, #0
 .L020140f8:
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl func_02014468
+	bl SpriteList_Link
 	ldr r1, [sp]
 	adds r0, r4, #0
 	bl Sprite_SetAsset
@@ -88,15 +88,15 @@ func_02014180: @ 0x02014180
 	movs r1, #0xb
 	adds r5, r2, #0
 	adds r6, r3, #0
-	bl func_02020118
+	bl operator_new_tagged
 	adds r4, r0, #0
 	beq .L0201419c
-	bl func_02012c98
+	bl Sprite_Ctor
 	adds r4, r0, #0
 .L0201419c:
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl func_02014468
+	bl SpriteList_Link
 	ldr r1, [sp]
 	adds r0, r4, #0
 	bl func_02012f18
@@ -165,8 +165,8 @@ func_02014180: @ 0x02014180
 	adds r0, r4, #0
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02014234
-func_02014234: @ 0x02014234
+	thumb_func_start SpriteList_AddAt
+SpriteList_AddAt: @ 0x02014234
 	push {r3, r4, r5, lr}
 	adds r5, r3, #0
 	ldr r3, [sp, #0x14]
@@ -222,7 +222,7 @@ func_02014250: @ 0x02014250
 	ldr r0, [sp, #8]
 	ldr r2, [r4, #0x10]
 	adds r3, r7, r3
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r4]
 .L020142a2:
 	ldr r0, [sp, #0xc]
@@ -234,15 +234,15 @@ func_02014250: @ 0x02014250
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020142b0
-func_020142b0: @ 0x020142b0
+	thumb_func_start SpriteList_AddText
+SpriteList_AddText: @ 0x020142b0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	movs r0, #0xac
 	str r1, [sp]
 	adds r5, r2, #0
 	adds r6, r3, #0
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .L020142ca
 	bl func_02014f24
@@ -254,7 +254,7 @@ func_020142b0: @ 0x020142b0
 	bl func_02015200
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl func_02014468
+	bl SpriteList_Link
 	adds r0, r4, #0
 	adds r1, r6, #0
 	bl Sprite_SetScreen
@@ -281,7 +281,7 @@ func_020142b0: @ 0x020142b0
 	adds r0, r4, #0
 	bl func_020130b4
 	movs r1, #0xb
-	bl func_0201fc88
+	bl Heap_Alloc
 	adds r1, r4, #0
 	adds r1, #0xa8
 	str r0, [r1]
@@ -292,7 +292,7 @@ func_020142b0: @ 0x020142b0
 	adds r2, r0, #0
 	ldr r1, [r1]
 	movs r0, #0
-	blx func_020761c8
+	blx MIi_CpuClear32
 	adds r0, r4, #0
 	bl func_020130b4
 	adds r1, r0, #0
@@ -359,7 +359,7 @@ func_020143a4: @ 0x020143a4
 	add r1, sp, #0
 	adds r2, r4, #0
 	adds r3, r6, #0
-	bl func_020142b0
+	bl SpriteList_AddText
 	add sp, #0x1fc
 	add sp, #0x1fc
 	add sp, #8
@@ -380,7 +380,7 @@ func_020143d0: @ 0x020143d0
 	add r1, sp, #0
 	adds r2, r4, #0
 	adds r3, r6, #0
-	bl func_020142b0
+	bl SpriteList_AddText
 	add sp, #0x14
 	pop {r3, r4, r5, r6, pc}
 	.byte 0x00, 0x00
@@ -390,7 +390,7 @@ func_020143f4: @ 0x020143f4
 	push {r3, r4, r5, lr}
 	adds r5, r3, #0
 	ldr r3, [sp, #0x14]
-	bl func_020142b0
+	bl SpriteList_AddText
 	ldr r3, [r0]
 	ldr r2, [sp, #0x10]
 	ldr r3, [r3, #0xc]
@@ -448,8 +448,8 @@ func_0201444c: @ 0x0201444c
 	adds r0, r4, #0
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_02014468
-func_02014468: @ 0x02014468
+	thumb_func_start SpriteList_Link
+SpriteList_Link: @ 0x02014468
 	ldr r2, [r0]
 	cmp r2, #0
 	beq .L02014476
@@ -472,13 +472,13 @@ func_02014484: @ 0x02014484
 	push {r3, lr}
 	cmp r2, #0
 	bne .L02014490
-	bl func_02014468
+	bl SpriteList_Link
 	pop {r3, pc}
 .L02014490:
 	ldr r3, [r2, #4]
 	cmp r3, #0
 	bne .L0201449c
-	bl func_02014468
+	bl SpriteList_Link
 	pop {r3, pc}
 .L0201449c:
 	str r1, [r3, #8]
@@ -497,7 +497,7 @@ func_020144b0: @ 0x020144b0
 	push {r3, lr}
 	cmp r2, #0
 	bne .L020144bc
-	bl func_02014468
+	bl SpriteList_Link
 	pop {r3, pc}
 .L020144bc:
 	ldr r3, [r2, #8]
@@ -517,8 +517,8 @@ func_020144b0: @ 0x020144b0
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020144dc
-func_020144dc: @ 0x020144dc
+	thumb_func_start SpriteList_Unlink
+SpriteList_Unlink: @ 0x020144dc
 	ldr r3, [r0, #4]
 	ldr r2, [r0]
 	cmp r2, r3
@@ -558,8 +558,8 @@ func_020144dc: @ 0x020144dc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02014520
-func_02014520: @ 0x02014520
+	thumb_func_start SpriteList_UnlinkAll
+SpriteList_UnlinkAll: @ 0x02014520
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4]
@@ -567,7 +567,7 @@ func_02014520: @ 0x02014520
 	beq .L02014536
 .L0201452a:
 	adds r0, r4, #0
-	bl func_020144dc
+	bl SpriteList_Unlink
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .L0201452a
@@ -671,7 +671,7 @@ func_02014590: @ 0x02014590
 	movs r1, #1
 	strb r1, [r0, r4]
 	adds r0, r2, #0
-	bl func_0200e078
+	bl Asset_GetThunk
 	ldr r1, [sp]
 	adds r5, r0, #0
 	cmp r1, #0
@@ -749,7 +749,7 @@ func_02014614: @ 0x02014614
 	movs r1, #1
 	strb r1, [r0, r4]
 	adds r0, r5, #0
-	bl func_0200e078
+	bl Asset_GetThunk
 	ldr r1, [sp]
 	adds r5, r0, #0
 	cmp r1, #0
@@ -1206,7 +1206,7 @@ func_020149ac: @ 0x020149ac
 	movs r0, #1
 	lsls r0, r0, #0xc
 	movs r1, #0xb
-	bl func_0201fc88
+	bl Heap_Alloc
 	ldr r1, data_02014adc @ =0x027e00c8
 	str r0, [r1]
 	movs r1, #2
@@ -1216,7 +1216,7 @@ func_020149ac: @ 0x020149ac
 	str r2, [r0]
 	adds r0, r1, #0
 	movs r1, #0xb
-	bl func_0201fc88
+	bl Heap_Alloc
 	ldr r2, data_02014ae4 @ =0x020b0628
 	movs r1, #1
 	lsls r1, r1, #0xa
@@ -1227,7 +1227,7 @@ func_020149ac: @ 0x020149ac
 	lsls r0, r1, #1
 	movs r1, #0xc
 	str r3, [r2, #0x14]
-	bl func_0201fc88
+	bl Heap_Alloc
 	ldr r2, data_02014ae4 @ =0x020b0628
 	movs r1, #1
 	lsls r1, r1, #0xa
@@ -1361,13 +1361,13 @@ func_02014afc: @ 0x02014afc
 	push {r3, lr}
 	ldr r0, data_02014b30 @ =0x020b0628
 	ldr r0, [r0, #8]
-	bl func_0201fe04
+	bl Heap_Free
 	ldr r0, data_02014b30 @ =0x020b0628
 	movs r1, #0
 	str r1, [r0, #0xc]
 	str r1, [r0, #8]
 	ldr r0, [r0]
-	bl func_0201fe04
+	bl Heap_Free
 	ldr r0, data_02014b30 @ =0x020b0628
 	movs r1, #0
 	str r1, [r0, #4]
@@ -1376,7 +1376,7 @@ func_02014afc: @ 0x02014afc
 	str r1, [r0]
 	ldr r0, data_02014b38 @ =0x027e00c8
 	ldr r0, [r0]
-	bl func_0201fe04
+	bl Heap_Free
 	ldr r0, data_02014b38 @ =0x027e00c8
 	movs r1, #0
 	str r1, [r0]
@@ -2024,7 +2024,7 @@ func_02014f64: @ 0x02014f64
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L02014fc4
-	bl func_02020158
+	bl operator_delete_array
 	adds r0, r5, #0
 	movs r1, #0
 	adds r0, #0xa0
@@ -2033,7 +2033,7 @@ func_02014f64: @ 0x02014f64
 	adds r0, r5, #0
 	adds r0, #0xa8
 	ldr r0, [r0]
-	bl func_0201fe04
+	bl Heap_Free
 	adds r0, r5, #0
 	adds r0, #0x44
 	bl func_02015ca0
@@ -2093,7 +2093,7 @@ func_02014fe8: @ 0x02014fe8
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L02015048
-	bl func_02020158
+	bl operator_delete_array
 	adds r0, r5, #0
 	movs r1, #0
 	adds r0, #0xa0
@@ -2102,14 +2102,14 @@ func_02014fe8: @ 0x02014fe8
 	adds r0, r5, #0
 	adds r0, #0xa8
 	ldr r0, [r0]
-	bl func_0201fe04
+	bl Heap_Free
 	adds r0, r5, #0
 	adds r0, #0x44
 	bl func_02015ca0
 	adds r0, r5, #0
 	bl func_02012e48
 	adds r0, r5, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r5, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -2213,7 +2213,7 @@ func_0201511c: @ 0x0201511c
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L02015134
-	bl func_02020158
+	bl operator_delete_array
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xa0
@@ -2258,7 +2258,7 @@ func_0201511c: @ 0x0201511c
 	beq .L0201519a
 	movs r0, #0x18
 	muls r0, r1, r0
-	bl func_02020128
+	bl operator_new_array
 	adds r1, r4, #0
 	adds r1, #0xa0
 	str r0, [r1]
@@ -2382,7 +2382,7 @@ func_02015200: @ 0x02015200
 	adds r0, r4, #0
 	bl WString_Dtor
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 .L0201526a:
 	movs r0, #0
 	str r0, [r5, #0x48]
@@ -2438,7 +2438,7 @@ func_0201529c: @ 0x0201529c
 	ldrh r4, [r0]
 	ldr r0, [r5, #0x50]
 	ldrh r0, [r0, #0xe]
-	bl func_0200e078
+	bl Asset_GetThunk
 	ldr r1, [sp, #0x10]
 	ldrb r1, [r1, #0x18]
 	lsls r1, r1, #3
@@ -3026,7 +3026,7 @@ func_020156c0: @ 0x020156c0
 	adds r0, r4, #0
 	adds r0, #0x20
 	movs r1, #0xd
-	bl func_0201fc88
+	bl Heap_Alloc
 	str r0, [sp, #0xc]
 	adds r0, #0xc
 	adds r2, r0, #0
@@ -3082,7 +3082,7 @@ Sprite_GetAssetData: @ 0x0201573c
 	movs r0, #0
 	pop {r3, pc}
 .L0201574a:
-	bl func_0200e078
+	bl Asset_GetThunk
 	pop {r3, pc}
 
 	thumb_func_start func_02015750
@@ -3236,7 +3236,7 @@ func_02015830: @ 0x02015830
 	beq .L0201587a
 	movs r0, #0xc0
 	movs r1, #0x1e
-	bl func_0201fc88
+	bl Heap_Alloc
 	lsls r1, r4, #0x18
 	adds r5, r0, #0
 	ldr r6, data_020158d0 @ =0x020976a0
@@ -3265,7 +3265,7 @@ func_02015830: @ 0x02015830
 .L0201587a:
 	movs r0, #0x60
 	movs r1, #0x1e
-	bl func_0201fc88
+	bl Heap_Alloc
 	ldr r7, data_020158d0 @ =0x020976a0
 	adds r5, r0, #0
 	movs r6, #0
@@ -3302,7 +3302,7 @@ func_02015830: @ 0x02015830
 	movs r2, #3
 	bl func_0200686c
 	adds r0, r5, #0
-	bl func_0201fe04
+	bl Heap_Free
 	pop {r3, r4, r5, r6, r7, pc}
 data_020158d0: @ 0x020158d0
 	.word data_020976a0
@@ -3452,7 +3452,7 @@ WString_Ctor: @ 0x020159d4
 	adds3 r0, r0, 1
 	lsls r0, r0, #1
 	movs r1, #0x12
-	bl func_0201fc88
+	bl Heap_Alloc
 	str r0, [r5]
 	ldr r1, [r5]
 	adds r0, r4, #0
@@ -3473,7 +3473,7 @@ func_020159f8: @ 0x020159f8
 	adds3 r0, r0, 1
 	lsls r0, r0, #1
 	movs r1, #0x12
-	bl func_0201fc88
+	bl Heap_Alloc
 	movs r1, #0
 	str r0, [r4]
 	adds r2, r1, #0
@@ -3550,7 +3550,7 @@ WString_Dtor: @ 0x02015a8c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4]
-	bl func_0201fe04
+	bl Heap_Free
 	movs r0, #0
 	str r0, [r4]
 	adds r0, r4, #0
@@ -3847,7 +3847,7 @@ func_02015ca0: @ 0x02015ca0
 	adds r0, r5, #0
 	bl WString_Dtor
 	adds r0, r5, #0
-	bl func_02020150
+	bl operator_delete
 .L02015cba:
 	movs r0, #0
 	str r0, [r4, #4]
@@ -3864,7 +3864,7 @@ TextLayout_Init: @ 0x02015cc8
 	movs r0, #4
 	adds r6, r1, #0
 	adds r4, r2, #0
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .L02015ce0
 	adds r1, r6, #0
@@ -5970,8 +5970,8 @@ func_02016b78: @ 0x02016b78
 data_02016bc4: @ 0x02016bc4
 	.word 0x020b066c
 
-	thumb_func_start func_02016bc8
-func_02016bc8: @ 0x02016bc8
+	thumb_func_start TextureBundle_Register
+TextureBundle_Register: @ 0x02016bc8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r6, r1, #0
@@ -6395,7 +6395,7 @@ Texture_Init: @ 0x02016e94
 	beq .L02016ec4
 	adds r0, r6, #0
 	movs r1, #0
-	bl func_02016bc8
+	bl TextureBundle_Register
 .L02016ec4:
 	ldrh r0, [r5, #0xe]
 	movs r1, #3
@@ -8439,7 +8439,7 @@ func_02017c04: @ 0x02017c04
 	adds r0, r4, #0
 	bl func_02017ca4
 	lsls r0, r0, #2
-	bl func_02020128
+	bl operator_new_array
 	str r0, [r4, #0xc]
 	adds r0, r4, #0
 	ldr r1, [r0]
@@ -8459,7 +8459,7 @@ func_02017c34: @ 0x02017c34
 	ldr r0, [r4, #0xc]
 	cmp r0, #0
 	beq .L02017c4a
-	bl func_02020158
+	bl operator_delete_array
 	movs r0, #0
 	str r0, [r4, #0xc]
 .L02017c4a:
@@ -8478,12 +8478,12 @@ func_02017c54: @ 0x02017c54
 	ldr r0, [r4, #0xc]
 	cmp r0, #0
 	beq .L02017c6a
-	bl func_02020158
+	bl operator_delete_array
 	movs r0, #0
 	str r0, [r4, #0xc]
 .L02017c6a:
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02017c74: @ 0x02017c74
@@ -8498,7 +8498,7 @@ func_02017c78: @ 0x02017c78
 	lsls r2, r0, #2
 	ldr r1, [r4, #0xc]
 	movs r0, #0
-	blx func_020761c8
+	blx MIi_CpuClear32
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
@@ -8702,7 +8702,7 @@ func_02017dc8: @ 0x02017dc8
 func_02017de8: @ 0x02017de8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -8903,7 +8903,7 @@ func_02017f3c: @ 0x02017f3c
 	str r0, [r7, r5]
 .L02017f56:
 	movs r0, #0x10
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .L02017f74
 	ldr r0, data_02017f7c @ =0x020b3f74

@@ -1003,7 +1003,7 @@ func_02008770: @ 0x02008770
 	subs r0, r1, r0
 	ldr r1, [r2]
 	ldrh r1, [r1, #0x10]
-	bl func_02070964
+	bl FX_Div
 	adds r1, r0, #0
 	movs r0, #1
 	lsls r0, r0, #0xc
@@ -1207,7 +1207,7 @@ func_0200894c: @ 0x0200894c
 	adds r4, r0, #0
 	bl func_02049358
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1435,7 +1435,7 @@ func_02008b1c: @ 0x02008b1c
 func_02008b20: @ 0x02008b20
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1513,7 +1513,7 @@ func_02008ba8: @ 0x02008ba8
 	adds r4, r0, #0
 	bl func_02008c44
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1580,7 +1580,7 @@ func_02008c1c: @ 0x02008c1c
 	adds r0, #0x90
 	bl func_0201e600
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -1624,7 +1624,7 @@ func_02008c64: @ 0x02008c64
 	lsls r0, r0, #0xc
 	pop {r3, pc}
 .L02008c86:
-	bl func_02070964
+	bl FX_Div
 	pop {r3, pc}
 
 	thumb_func_start func_02008c8c
@@ -1715,7 +1715,7 @@ func_02008d1c: @ 0x02008d1c
 	adds r4, r0, #0
 	bl func_02008c44
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1785,7 +1785,7 @@ func_02008d9c: @ 0x02008d9c
 	adds r4, r0, #0
 	bl func_02008c44
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1893,7 +1893,7 @@ func_02008e6c: @ 0x02008e6c
 	adds r0, r4, #0
 	bl func_02008c44
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1936,7 +1936,7 @@ func_02008eb8: @ 0x02008eb8
 func_02008ebc: @ 0x02008ebc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1997,7 +1997,7 @@ func_02008f20: @ 0x02008f20
 func_02008f24: @ 0x02008f24
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -2071,7 +2071,7 @@ func_02008fa4: @ 0x02008fa4
 func_02008fa8: @ 0x02008fa8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -2129,7 +2129,7 @@ func_02009008: @ 0x02009008
 func_0200900c: @ 0x0200900c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -2294,7 +2294,7 @@ func_02009070: @ 0x02009070
 	movs r1, #0x32
 	lsls r1, r1, #0xc
 	subs r0, r1, r2
-	bl func_02070964
+	bl FX_Div
 	movs r1, #2
 	lsls r1, r1, #0xa
 	blx FX_Mul
@@ -2504,13 +2504,13 @@ func_020092e4: @ 0x020092e4
 	adds r4, r0, #0
 	bl func_02049358
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020092f8
-func_020092f8: @ 0x020092f8
+	thumb_func_start Net_SetSession
+Net_SetSession: @ 0x020092f8
 	ldr r1, data_02009300 @ =0x027e0080
 	str r0, [r1]
 	bx lr
@@ -2518,8 +2518,8 @@ func_020092f8: @ 0x020092f8
 data_02009300: @ 0x02009300
 	.word 0x027e0080
 
-	thumb_func_start func_02009304
-func_02009304: @ 0x02009304
+	thumb_func_start Net_GetSession
+Net_GetSession: @ 0x02009304
 	ldr r0, data_0200930c @ =0x027e0080
 	ldr r0, [r0]
 	bx lr
@@ -2986,11 +2986,11 @@ data_020095e0: @ 0x020095e0
 	thumb_func_start func_020095e4
 func_020095e4: @ 0x020095e4
 	push {r3, lr}
-	bl func_02009304
+	bl Net_GetSession
 	ldr r1, data_0200964c @ =0x020a1074
 	str r0, [r1]
 	ldr r0, data_02009650 @ =0x020a0ff8
-	bl func_020092f8
+	bl Net_SetSession
 	movs r0, #1
 	bl func_02009a4c
 	movs r1, #0
@@ -3080,12 +3080,12 @@ func_02009684: @ 0x02009684
 	bl func_0207c528
 	ldr r0, data_020096cc @ =0x020a1074
 	ldr r0, [r0]
-	bl func_020092f8
+	bl Net_SetSession
 	movs r0, #0
 	bl func_02009a4c
 	ldr r0, data_020096c8 @ =0x020a0ff4
 	ldr r0, [r0]
-	bl func_0201fe04
+	bl Heap_Free
 .L020096b0:
 	adds r0, r4, #0
 	ldr r1, [r0]
@@ -3675,7 +3675,7 @@ func_02009acc: @ 0x02009acc
 	orrs r0, r2
 	str r0, [r1, #0x40]
 	adds r0, r4, #0
-	bl func_0201fe04
+	bl Heap_Free
 	pop {r4, pc}
 data_02009af0: @ 0x02009af0
 	.word 0x020a3900
@@ -3693,7 +3693,7 @@ func_02009af4: @ 0x02009af4
 	ldr r1, data_02009b58 @ =0x0200ad65
 	blx sym_0212f604
 	ldr r0, data_02009b5c @ =0x020a1080
-	bl func_020092f8
+	bl Net_SetSession
 	movs r7, #1
 	movs r5, #0
 	movs r6, #7
@@ -3754,8 +3754,8 @@ func_02009b70: @ 0x02009b70
 data_02009b78: @ 0x02009b78
 	.word 0x020a3900
 
-	thumb_func_start func_02009b7c
-func_02009b7c: @ 0x02009b7c
+	thumb_func_start WifiSession_Ctor
+WifiSession_Ctor: @ 0x02009b7c
 	ldr r1, data_02009b88 @ =0x02094d78
 	movs r2, #0
 	str r1, [r0]
@@ -3797,7 +3797,7 @@ func_02009b94: @ 0x02009b94
 	movs r0, #0
 	bl func_0201fff0
 	movs r0, #0
-	bl func_020092f8
+	bl Net_SetSession
 	movs r0, #0
 	bl func_0200ad7c
 	pop {r3, r4, r5, r6, r7, pc}
@@ -6090,7 +6090,7 @@ func_0200ad64: @ 0x0200ad64
 	bx r3
 	.byte 0xc0, 0x46
 data_0200ad6c: @ 0x0200ad6c
-	.word func_0201fe04
+	.word Heap_Free
 
 	thumb_func_start func_0200ad70
 func_0200ad70: @ 0x0200ad70
@@ -6539,7 +6539,7 @@ func_0200b078: @ 0x0200b078
 	ldr r0, data_0200b0a4 @ =0x02094eac
 	strb r4, [r0, #0x18]
 	ldr r0, data_0200b0a8 @ =0x020a398c
-	bl func_020092f8
+	bl Net_SetSession
 	movs r0, #1
 	bl func_0200b8dc
 	pop {r4, pc}
@@ -7045,7 +7045,7 @@ func_0200b4d4: @ 0x0200b4d4
 	adds r7, r0, #0
 	beq .L0200b54e
 	movs r1, #0x27
-	bl func_0201fc88
+	bl Heap_Alloc
 	ldr r1, data_0200b560 @ =0x020a398c
 	adds r2, r0, #0
 	ldr r0, [r1, #4]
@@ -7074,7 +7074,7 @@ func_0200b4d4: @ 0x0200b4d4
 	ldr r1, [r0, #4]
 	ldr r0, data_0200b564 @ =0x0000c044
 	ldr r0, [r1, r0]
-	bl func_0201fe04
+	bl Heap_Free
 .L0200b54e:
 	add r0, sp, #0
 	cmp r4, r0
@@ -7432,7 +7432,7 @@ func_0200b904: @ 0x0200b904
 	cmp r0, #0
 	bne .L0200b914
 	ldr r0, data_0200b93c @ =0x020a39a0
-	bl func_020092f8
+	bl Net_SetSession
 .L0200b914:
 	ldr r0, data_0200b940 @ =0x020a39c0
 	ldr r2, data_0200b944 @ =0x000020cc

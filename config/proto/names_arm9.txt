@@ -37,3 +37,6 @@
 0x020091cc _u32_div_not_0_f
 0x0200d1c0 copysign
 0x0200f338 abs
+# propagated from usa arm9 by fingerprint
+0x02008db0 _ll_udiv
+0x020091c4 _u32_div_f

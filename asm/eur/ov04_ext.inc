@@ -30,7 +30,7 @@
 	.thumb_set func_02008ec8, 0x02008ec9
 	.thumb_set AssetDeps_Add, 0x0200d8cd
 	.thumb_set func_0200d980, 0x0200d981
-	.thumb_set func_0200e078, 0x0200e079
+	.thumb_set Asset_GetThunk, 0x0200e079
 	.thumb_set Object_Destroy, 0x0200e57d
 	.thumb_set func_0200e848, 0x0200e849
 	.thumb_set func_0200e868, 0x0200e869
@@ -38,7 +38,7 @@
 	.thumb_set func_0200ea30, 0x0200ea31
 	.thumb_set func_0200ea60, 0x0200ea61
 	.thumb_set func_0200ed14, 0x0200ed15
-	.thumb_set func_0200ed24, 0x0200ed25
+	.thumb_set ObjectManager_Dtor, 0x0200ed25
 	.thumb_set func_0200ed5c, 0x0200ed5d
 	.thumb_set func_0200ee64, 0x0200ee65
 	.thumb_set Object_Spawn, 0x0200eee1
@@ -48,11 +48,11 @@
 	.thumb_set Sprite_SetFlags, 0x02012f31
 	.thumb_set Sprite_ClearFlags, 0x02012f65
 	.thumb_set SpriteList_Init, 0x02013edd
-	.thumb_set func_02013ee8, 0x02013ee9
+	.thumb_set SpriteList_Dtor, 0x02013ee9
 	.thumb_set SpriteList_Update, 0x02013ef9
 	.thumb_set SpriteList_RemoveAll, 0x02013f89
 	.thumb_set func_02013fb0, 0x02013fb1
-	.thumb_set func_02014234, 0x02014235
+	.thumb_set SpriteList_AddAt, 0x02014235
 	.thumb_set func_02014998, 0x02014999
 	.thumb_set func_020149ac, 0x020149ad
 	.thumb_set func_02014afc, 0x02014afd
@@ -72,7 +72,7 @@
 	.thumb_set func_02017f3c, 0x02017f3d
 	.thumb_set func_02017f80, 0x02017f81
 	.thumb_set Input_AddHandler, 0x02018539
-	.thumb_set func_02018568, 0x02018569
+	.thumb_set Input_RemoveHandler, 0x02018569
 	.thumb_set Input_Read, 0x020185a9
 	.thumb_set func_0201881c, 0x0201881d
 	.thumb_set func_02018c30, 0x02018c31
@@ -102,8 +102,8 @@
 	.thumb_set func_0201fbb4, 0x0201fbb5
 	.thumb_set func_0201fbdc, 0x0201fbdd
 	.thumb_set func_0202002c, 0x0202002d
-	.thumb_set func_02020100, 0x02020101
-	.thumb_set func_02020150, 0x02020151
+	.thumb_set operator_new, 0x02020101
+	.thumb_set operator_delete, 0x02020151
 	.thumb_set func_02034e04, 0x02034e05
 	.thumb_set func_020352f4, 0x020352f5
 	.thumb_set func_0203bd60, 0x0203bd61
@@ -141,7 +141,7 @@
 	.set func_02041c00, 0x02041c00
 	.type func_02041c00, %function
 	.thumb_set Scene_Ctor, 0x02041c8d
-	.thumb_set func_02041ca8, 0x02041ca9
+	.thumb_set Scene_Dtor, 0x02041ca9
 	.thumb_set Scene_Find, 0x02041cdd
 	.thumb_set Scene_GetDef, 0x02041d01
 	.thumb_set Character_DeclareAssets, 0x02041e35

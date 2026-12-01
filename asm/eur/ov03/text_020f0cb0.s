@@ -344,7 +344,7 @@ ov03_func_020f0f18: @ 0x020f0f18
 	adds r0, r4, #0
 	bl func_0200ec10
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -358,7 +358,7 @@ ov03_func_020f0f48: @ 0x020f0f48
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_020f0fbc @ =0x000011a2
-	bl func_0200e078
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	movs r0, #0x51
 	lsls r0, r0, #2
@@ -1566,7 +1566,7 @@ ov03_func_020f1878: @ 0x020f1878
 	adds r0, r4, #0
 	bl func_0200ec10
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1875,7 +1875,7 @@ ov03_func_020f1ab4: @ 0x020f1ab4
 ov03_func_020f1ab8: @ 0x020f1ab8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1883,9 +1883,9 @@ ov03_func_020f1ab8: @ 0x020f1ab8
 ov03_func_020f1ac4: @ 0x020f1ac4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1930,7 +1930,7 @@ ov03_func_020f1b04: @ 0x020f1b04
 	adds r0, r4, #0
 	bl func_02020c84
 	ldr r0, ov03_data_020f1b98 @ =0x00000bb4
-	bl func_0200e078
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_02020984
@@ -2649,7 +2649,7 @@ ov03_func_020f2098: @ 0x020f2098
 	adds r0, r4, #0
 	bl func_020206c8
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 ov03_data_020f20bc: @ 0x020f20bc

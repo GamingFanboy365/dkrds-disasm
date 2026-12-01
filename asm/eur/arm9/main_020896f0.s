@@ -2050,8 +2050,8 @@ _ddiv: @ 0x0208b17c
 data_0208b6bc: @ 0x0208b6bc
 	.word 0x00000ffe
 
-	arm_func_start func_0208b6c0
-func_0208b6c0: @ 0x0208b6c0
+	arm_func_start _fp_init
+_fp_init: @ 0x0208b6c0
 	bx lr
 
 	thumb_func_start func_0208b6c4
@@ -3122,7 +3122,7 @@ func_0208c4d0: @ 0x0208c4d0
 	adds r0, r0, r1
 	str r2, [r7]
 	str r3, [r7, #4]
-	bl func_02020128
+	bl operator_new_array
 	str r0, [r7, #8]
 	cmp r0, #0
 	bne .L0208c4f8
@@ -3375,7 +3375,7 @@ func_0208c700: @ 0x0208c700
 	bl func_0208c65c
 .L0208c71a:
 	subs r0, r4, r5
-	bl func_02020158
+	bl operator_delete_array
 .L0208c720:
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
@@ -3911,7 +3911,7 @@ func_0208cf08: @ 0x0208cf08
 	bx r3
 	.byte 0xc0, 0x46
 data_0208cf10: @ 0x0208cf10
-	.word func_02009b7c
+	.word WifiSession_Ctor
 data_0208cf14: @ 0x0208cf14
 	.word 0x020a1080
 
@@ -7644,7 +7644,7 @@ data_020952f0: @ 0x020952f0
 	.word func_0200fb44, func_0200f898, 0x00000000, func_0200f95c
 	.word 0x00000000, 0x00000000
 data_02095318: @ 0x02095318
-	.word func_02012d08, Sprite_DeletingDtor, func_02013ec0, Sprite_SetPosition
+	.word Sprite_Dtor, Sprite_DeletingDtor, func_02013ec0, Sprite_SetPosition
 	.word Sprite_Remove, 0x00000000, 0x00000000
 data_02095334: @ 0x02095334
 	.word func_02014f64, func_02014fe8, func_020154ac, func_020151a0

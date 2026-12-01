@@ -108,8 +108,8 @@
 	.thumb_set AssetDeps_Add, 0x0200d8cd
 	.thumb_set func_0200d8f8, 0x0200d8f9
 	.thumb_set func_0200d980, 0x0200d981
-	.thumb_set func_0200e078, 0x0200e079
-	.thumb_set func_0200e538, 0x0200e539
+	.thumb_set Asset_GetThunk, 0x0200e079
+	.thumb_set ObjectBase_Dtor, 0x0200e539
 	.thumb_set Object_StateJustEntered, 0x0200e53d
 	.thumb_set Object_SetState, 0x0200e55d
 	.thumb_set Object_Destroy, 0x0200e57d
@@ -120,7 +120,7 @@
 	.thumb_set func_0200e6a0, 0x0200e6a1
 	.thumb_set func_0200e6a4, 0x0200e6a5
 	.thumb_set Object_Ctor, 0x0200e6b1
-	.thumb_set func_0200e764, 0x0200e765
+	.thumb_set Object_Dtor, 0x0200e765
 	.thumb_set func_0200e798, 0x0200e799
 	.thumb_set Object_SetBounds, 0x0200e7c1
 	.thumb_set func_0200e848, 0x0200e849
@@ -135,7 +135,7 @@
 	.thumb_set func_0200ec20, 0x0200ec21
 	.thumb_set func_0200eca4, 0x0200eca5
 	.thumb_set func_0200ed14, 0x0200ed15
-	.thumb_set func_0200ed24, 0x0200ed25
+	.thumb_set ObjectManager_Dtor, 0x0200ed25
 	.thumb_set func_0200ed5c, 0x0200ed5d
 	.thumb_set func_0200ee64, 0x0200ee65
 	.thumb_set Object_Spawn, 0x0200eee1
@@ -181,12 +181,12 @@
 	.thumb_set func_02013548, 0x02013549
 	.thumb_set func_020135a8, 0x020135a9
 	.thumb_set SpriteList_Init, 0x02013edd
-	.thumb_set func_02013ee8, 0x02013ee9
+	.thumb_set SpriteList_Dtor, 0x02013ee9
 	.thumb_set SpriteList_Update, 0x02013ef9
 	.thumb_set func_02013f48, 0x02013f49
 	.thumb_set SpriteList_RemoveAll, 0x02013f89
 	.thumb_set func_02013fcc, 0x02013fcd
-	.thumb_set func_02014234, 0x02014235
+	.thumb_set SpriteList_AddAt, 0x02014235
 	.thumb_set func_020149ac, 0x020149ad
 	.thumb_set func_02014afc, 0x02014afd
 	.thumb_set func_02014b3c, 0x02014b3d
@@ -218,7 +218,7 @@
 	.thumb_set Vram_AssignBanks, 0x02017e9d
 	.thumb_set func_02017f3c, 0x02017f3d
 	.thumb_set Input_AddHandler, 0x02018539
-	.thumb_set func_02018568, 0x02018569
+	.thumb_set Input_RemoveHandler, 0x02018569
 	.thumb_set Input_Read, 0x020185a9
 	.thumb_set func_0201881c, 0x0201881d
 	.thumb_set func_020189b0, 0x020189b1
@@ -274,8 +274,8 @@
 	.thumb_set func_0201f384, 0x0201f385
 	.thumb_set func_0202002c, 0x0202002d
 	.thumb_set func_020200bc, 0x020200bd
-	.thumb_set func_02020100, 0x02020101
-	.thumb_set func_02020150, 0x02020151
+	.thumb_set operator_new, 0x02020101
+	.thumb_set operator_delete, 0x02020151
 	.thumb_set func_020206c8, 0x020206c9
 	.thumb_set func_02020714, 0x02020715
 	.thumb_set func_02020984, 0x02020985
@@ -509,7 +509,7 @@
 	.thumb_set func_02056e90, 0x02056e91
 	.thumb_set func_02056ec0, 0x02056ec1
 	.thumb_set func_02056ee4, 0x02056ee5
-	.thumb_set func_02056f00, 0x02056f01
+	.thumb_set Hud_Send, 0x02056f01
 	.thumb_set Hud_Create, 0x02056f45
 	.thumb_set func_02056fb0, 0x02056fb1
 	.thumb_set func_02056fd0, 0x02056fd1
@@ -545,7 +545,7 @@
 	.type MTX_Concat43, %function
 	.set MTX_MultVec43, 0x020708b0
 	.type MTX_MultVec43, %function
-	.thumb_set func_02070964, 0x02070965
+	.thumb_set FX_Div, 0x02070965
 	.thumb_set func_0207099c, 0x0207099d
 	.thumb_set FX_GetDivResult, 0x020709d9
 	.thumb_set FX_DivAsync, 0x02070a71

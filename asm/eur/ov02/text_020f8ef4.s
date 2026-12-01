@@ -1936,12 +1936,12 @@ ov02_func_020f9d58: @ 0x020f9d58
 	ldr r0, ov02_data_020f9e08 @ =0x0000dc80
 	movs r1, #0x29
 	str r2, [sp, #0x14]
-	bl func_02020140
+	bl operator_new_array_tagged
 	str r0, [sp, #0x1c]
 	movs r0, #0x22
 	lsls r0, r0, #4
 	movs r1, #0x29
-	bl func_02020118
+	bl operator_new_tagged
 	str r0, [sp, #0x18]
 	cmp r0, #0
 	beq .Lov02_020f9d98
@@ -1999,9 +1999,9 @@ ov02_func_020f9d58: @ 0x020f9d58
 	bl func_0205b71c
 	adds r4, r0, #0
 	ldr r0, [sp, #0x18]
-	bl func_02020150
+	bl operator_delete
 	ldr r0, [sp, #0x1c]
-	bl func_02020158
+	bl operator_delete_array
 	adds r0, r4, #0
 	add sp, #0x1fc
 	add sp, #0x1fc
@@ -2016,7 +2016,7 @@ ov02_data_020f9e0c: @ 0x020f9e0c
 ov02_func_020f9e10: @ 0x020f9e10
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02041ca8
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -2024,7 +2024,7 @@ ov02_func_020f9e10: @ 0x020f9e10
 ov02_func_020f9e1c: @ 0x020f9e1c
 	push {r3, lr}
 	ldr r0, ov02_data_020f9e30 @ =0x00001484
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .Lov02_020f9e2c
 	bl ov02_func_020f5c48
@@ -2094,7 +2094,7 @@ ov02_func_020f9e70: @ 0x020f9e70
 	blx r1
 .Lov02_020f9e9c:
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2309,7 +2309,7 @@ ov02_func_020f9fec: @ 0x020f9fec
 	blx r1
 .Lov02_020fa036:
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 ov02_data_020fa040: @ 0x020fa040
@@ -2326,19 +2326,19 @@ ov02_func_020fa04c: @ 0x020fa04c
 	movs r0, #0x42
 	lsls r0, r0, #4
 	adds r0, r5, r0
-	bl func_020461d0
+	bl Object_ReleaseHandle
 	ldr r0, ov02_data_020fa080 @ =0x00000424
 	adds r0, r5, r0
-	bl func_020461d0
+	bl Object_ReleaseHandle
 	ldr r0, ov02_data_020fa084 @ =0x00000428
 	adds r0, r5, r0
-	bl func_02013ec4
+	bl DeleteAndClear
 	movs r4, #0
 	adds r5, #8
 .Lov02_020fa06e:
 	lsls r0, r4, #2
 	adds r0, r5, r0
-	bl func_02013ec4
+	bl DeleteAndClear
 	adds3 r4, r4, 1
 	cmp r4, #4
 	blt .Lov02_020fa06e
@@ -2733,7 +2733,7 @@ ov02_func_020fa1f8: @ 0x020fa1f8
 	ldr r0, [r7]
 	adds r2, r1, #2
 	movs r3, #0x10
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r6, #8]
 	bl func_02014e38
 	adds r3, r0, #0
@@ -3358,11 +3358,11 @@ ov02_func_020fa79c: @ 0x020fa79c
 	lsls r2, r2, #0xa
 	bl func_0200a2b8
 	ldr r0, ov02_data_020faac4 @ =0x00000434
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov02_020fa8b6
 	movs r0, #0xc
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .Lov02_020fa890
 	ldr r1, ov02_data_020faac8 @ =0x02103dc8
@@ -3421,31 +3421,31 @@ ov02_func_020fa79c: @ 0x020fa79c
 	bl func_0200a2b8
 	movs r0, #0x41
 	lsls r0, r0, #4
-	bl func_02020100
+	bl operator_new
 	str r0, [sp, #4]
 	cmp r0, #0
 	beq .Lov02_020fa9e4
 	ldr r0, ov02_data_020faac4 @ =0x00000434
-	bl func_02020100
+	bl operator_new
 	adds r6, r0, #0
 	beq .Lov02_020fa9ca
 	movs r0, #0x41
 	lsls r0, r0, #4
-	bl func_02020100
+	bl operator_new
 	str r0, [sp]
 	cmp r0, #0
 	beq .Lov02_020fa9a4
 	movs r0, #0x41
 	lsls r0, r0, #4
-	bl func_02020100
+	bl operator_new
 	adds r7, r0, #0
 	beq .Lov02_020fa986
 	ldr r0, ov02_data_020faac4 @ =0x00000434
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov02_020fa96a
 	movs r0, #0xc
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .Lov02_020fa946
 	ldr r1, ov02_data_020faac8 @ =0x02103dc8
@@ -3544,11 +3544,11 @@ ov02_func_020fa79c: @ 0x020fa79c
 	lsls r2, r2, #0xa
 	bl func_0200a2b8
 	ldr r0, ov02_data_020faac4 @ =0x00000434
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov02_020faa42
 	movs r0, #0xc
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .Lov02_020faa1c
 	ldr r1, ov02_data_020faac8 @ =0x02103dc8
@@ -3768,7 +3768,7 @@ ov02_func_020fab74: @ 0x020fab74
 	str r1, [r0, #0x74]
 	movs r0, #0x41
 	lsls r0, r0, #4
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov02_020fabf6
 	ldr r0, ov02_data_020fac80 @ =0x000014f9
@@ -3801,12 +3801,12 @@ ov02_func_020fab74: @ 0x020fab74
 	lsls r2, r2, #0xa
 	bl func_0200a2b8
 	movs r0, #0xc
-	bl func_02020100
+	bl operator_new
 	adds r5, r0, #0
 	beq .Lov02_020fac4a
 	movs r0, #0x41
 	lsls r0, r0, #4
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov02_020fac44
 	ldr r0, ov02_data_020fac84 @ =0x02103d28
@@ -3943,12 +3943,12 @@ ov02_func_020facd8: @ 0x020facd8
 	lsls r2, r2, #0xa
 	bl func_0200a2b8
 	movs r0, #0xc
-	bl func_02020100
+	bl operator_new
 	adds r5, r0, #0
 	beq .Lov02_020fad68
 	movs r0, #0x41
 	lsls r0, r0, #4
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov02_020fad62
 	ldr r1, [r6, #8]
@@ -4244,7 +4244,7 @@ ov02_func_020faea8: @ 0x020faea8
 	ldr r0, ov02_data_020fb094 @ =0x02104364
 	str r1, [r0, #0x74]
 	ldr r0, ov02_data_020fb0ac @ =0x00000434
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov02_020fafce
 	ldr r0, ov02_data_020fb0b0 @ =0x02103be8
@@ -4389,22 +4389,22 @@ ov02_func_020fb0c8: @ 0x020fb0c8
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r0, #0x1c
-	bl func_020461d0
+	bl Object_ReleaseHandle
 	adds r0, r5, #0
 	adds r0, #0x20
-	bl func_020461d0
+	bl Object_ReleaseHandle
 	adds r0, r5, #0
 	adds r0, #0x24
 	bl func_020155b8
 	adds r0, r5, #0
 	adds r0, #0x28
-	bl func_020461d0
+	bl Object_ReleaseHandle
 	adds r0, r5, #0
 	adds r0, #0x38
-	bl func_02013ec4
+	bl DeleteAndClear
 	adds r0, r5, #0
 	adds r0, #0x3c
-	bl func_02013ec4
+	bl DeleteAndClear
 	ldr r0, ov02_data_020fb130 @ =0x02104364
 	movs r1, #0
 	ldr r0, [r0]
@@ -4423,7 +4423,7 @@ ov02_func_020fb0c8: @ 0x020fb0c8
 	adds r0, r6, #0
 	bl ov02_func_020f4efc
 	adds r0, r6, #0
-	bl func_02020150
+	bl operator_delete
 .Lov02_020fb124:
 	movs r0, #0
 	str r0, [r7, #8]
@@ -4505,7 +4505,7 @@ ov02_func_020fb134: @ 0x020fb134
 	movs r3, #1
 	bl TextLabel_SetText
 	movs r0, #0x18
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .Lov02_020fb1e4
 	movs r1, #0x7e
@@ -4515,7 +4515,7 @@ ov02_func_020fb134: @ 0x020fb134
 .Lov02_020fb1e4:
 	str r0, [r5, #8]
 	movs r0, #0x18
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .Lov02_020fb1fa
 	movs r1, #0
@@ -4562,13 +4562,13 @@ ov02_func_020fb134: @ 0x020fb134
 	bl func_020155b8
 	adds r0, r5, #0
 	adds r0, #0x28
-	bl func_020461d0
+	bl Object_ReleaseHandle
 	adds r0, r5, #0
 	adds r0, #0x38
-	bl func_02013ec4
+	bl DeleteAndClear
 	adds r0, r5, #0
 	adds r0, #0x3c
-	bl func_02013ec4
+	bl DeleteAndClear
 	movs r0, #0x1f
 	str r0, [sp]
 	movs r0, #1
@@ -4628,7 +4628,7 @@ ov02_func_020fb134: @ 0x020fb134
 	add r3, sp, #8
 	ldr r0, [r0]
 	ldr r3, [r3, r6]
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r5, #0x38]
 	ldr r3, [r5, #0x18]
 	movs r0, #0x7c
@@ -4645,7 +4645,7 @@ ov02_func_020fb134: @ 0x020fb134
 	add r3, sp, #0xc
 	ldr r0, [r0]
 	ldr r3, [r3, r6]
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r5, #0x3c]
 	str r4, [r5, #0x30]
 	movs r0, #1
@@ -4748,7 +4748,7 @@ ov02_func_020fb33c: @ 0x020fb33c
 	movs r3, #1
 	bl TextLabel_SetText
 	movs r0, #0x18
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .Lov02_020fb3ec
 	movs r1, #0x7e
@@ -4758,7 +4758,7 @@ ov02_func_020fb33c: @ 0x020fb33c
 .Lov02_020fb3ec:
 	str r0, [r5, #8]
 	movs r0, #0x18
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .Lov02_020fb402
 	movs r1, #0
@@ -4805,13 +4805,13 @@ ov02_func_020fb33c: @ 0x020fb33c
 	bl func_020155b8
 	adds r0, r5, #0
 	adds r0, #0x28
-	bl func_020461d0
+	bl Object_ReleaseHandle
 	adds r0, r5, #0
 	adds r0, #0x38
-	bl func_02013ec4
+	bl DeleteAndClear
 	adds r0, r5, #0
 	adds r0, #0x3c
-	bl func_02013ec4
+	bl DeleteAndClear
 	movs r0, #0x1f
 	str r0, [sp]
 	movs r0, #1
@@ -4871,7 +4871,7 @@ ov02_func_020fb33c: @ 0x020fb33c
 	add r3, sp, #8
 	ldr r0, [r0]
 	ldr r3, [r3, r6]
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r5, #0x38]
 	ldr r3, [r5, #0x18]
 	movs r0, #0x7c
@@ -4888,7 +4888,7 @@ ov02_func_020fb33c: @ 0x020fb33c
 	add r3, sp, #0xc
 	ldr r0, [r0]
 	ldr r3, [r3, r6]
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r5, #0x3c]
 	str r4, [r5, #0x30]
 	movs r0, #1
@@ -5025,13 +5025,13 @@ ov02_func_020fb544: @ 0x020fb544
 	bl func_020155b8
 	adds r0, r5, #0
 	adds r0, #0x28
-	bl func_020461d0
+	bl Object_ReleaseHandle
 	adds r0, r5, #0
 	adds r0, #0x38
-	bl func_02013ec4
+	bl DeleteAndClear
 	adds r0, r5, #0
 	adds r0, #0x3c
-	bl func_02013ec4
+	bl DeleteAndClear
 	movs r0, #0x1f
 	str r0, [sp]
 	movs r0, #1
@@ -5091,7 +5091,7 @@ ov02_func_020fb544: @ 0x020fb544
 	add r3, sp, #8
 	ldr r0, [r0]
 	ldr r3, [r3, r4]
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r5, #0x38]
 	ldr r3, [r5, #0x18]
 	movs r0, #0x7c
@@ -5108,7 +5108,7 @@ ov02_func_020fb544: @ 0x020fb544
 	add r3, sp, #0xc
 	ldr r0, [r0]
 	ldr r3, [r3, r4]
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r5, #0x3c]
 	ldr r0, [r5, #0x34]
 	movs r1, #0
@@ -5240,13 +5240,13 @@ ov02_func_020fb544: @ 0x020fb544
 	bl func_020155b8
 	adds r0, r5, #0
 	adds r0, #0x28
-	bl func_020461d0
+	bl Object_ReleaseHandle
 	adds r0, r5, #0
 	adds r0, #0x38
-	bl func_02013ec4
+	bl DeleteAndClear
 	adds r0, r5, #0
 	adds r0, #0x3c
-	bl func_02013ec4
+	bl DeleteAndClear
 	movs r0, #0x1f
 	str r0, [sp]
 	movs r0, #1
@@ -5306,7 +5306,7 @@ ov02_func_020fb544: @ 0x020fb544
 	add r3, sp, #0x30
 	ldr r0, [r0]
 	ldr r3, [r3, r4]
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r5, #0x38]
 	ldr r3, [r5, #0x18]
 	movs r0, #0x7c
@@ -5347,7 +5347,7 @@ ov02_data_020fb89c: @ 0x020fb89c
 	add r3, sp, #0x34
 	ldr r0, [r0]
 	ldr r3, [r3, r4]
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r5, #0x3c]
 	ldr r0, [r5, #0x34]
 	movs r1, #0
@@ -6058,7 +6058,7 @@ ov02_func_020fbdd0: @ 0x020fbdd0
 	movs r3, #1
 	bl TextLabel_SetText
 	movs r0, #0x18
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .Lov02_020fbe90
 	movs r1, #0x7e
@@ -6068,7 +6068,7 @@ ov02_func_020fbdd0: @ 0x020fbdd0
 .Lov02_020fbe90:
 	str r0, [r5, #8]
 	movs r0, #0x18
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .Lov02_020fbea6
 	movs r1, #0
@@ -6115,13 +6115,13 @@ ov02_func_020fbdd0: @ 0x020fbdd0
 	bl func_020155b8
 	adds r0, r5, #0
 	adds r0, #0x28
-	bl func_020461d0
+	bl Object_ReleaseHandle
 	adds r0, r5, #0
 	adds r0, #0x38
-	bl func_02013ec4
+	bl DeleteAndClear
 	adds r0, r5, #0
 	adds r0, #0x3c
-	bl func_02013ec4
+	bl DeleteAndClear
 	movs r0, #0x1f
 	str r0, [sp]
 	movs r0, #1
@@ -6181,7 +6181,7 @@ ov02_func_020fbdd0: @ 0x020fbdd0
 	add r3, sp, #8
 	ldr r0, [r0]
 	ldr r3, [r3, r6]
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r5, #0x38]
 	ldr r3, [r5, #0x18]
 	movs r0, #0x7c
@@ -6198,7 +6198,7 @@ ov02_func_020fbdd0: @ 0x020fbdd0
 	add r3, sp, #0xc
 	ldr r0, [r0]
 	ldr r3, [r3, r6]
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r5, #0x3c]
 	str r4, [r5, #0x30]
 	movs r0, #1
@@ -6335,13 +6335,13 @@ ov02_func_020fbfe8: @ 0x020fbfe8
 	bl func_020155b8
 	adds r0, r5, #0
 	adds r0, #0x28
-	bl func_020461d0
+	bl Object_ReleaseHandle
 	adds r0, r5, #0
 	adds r0, #0x38
-	bl func_02013ec4
+	bl DeleteAndClear
 	adds r0, r5, #0
 	adds r0, #0x3c
-	bl func_02013ec4
+	bl DeleteAndClear
 	movs r0, #0x1f
 	str r0, [sp]
 	movs r0, #1
@@ -6401,7 +6401,7 @@ ov02_func_020fbfe8: @ 0x020fbfe8
 	add r3, sp, #8
 	ldr r0, [r0]
 	ldr r3, [r3, r4]
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r5, #0x38]
 	ldr r3, [r5, #0x18]
 	movs r0, #0x7c
@@ -6418,7 +6418,7 @@ ov02_func_020fbfe8: @ 0x020fbfe8
 	add r3, sp, #0xc
 	ldr r0, [r0]
 	ldr r3, [r3, r4]
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r5, #0x3c]
 	ldr r0, [r5, #0x34]
 	movs r1, #0
@@ -6540,13 +6540,13 @@ ov02_func_020fbfe8: @ 0x020fbfe8
 	bl func_020155b8
 	adds r0, r5, #0
 	adds r0, #0x28
-	bl func_020461d0
+	bl Object_ReleaseHandle
 	adds r0, r5, #0
 	adds r0, #0x38
-	bl func_02013ec4
+	bl DeleteAndClear
 	adds r0, r5, #0
 	adds r0, #0x3c
-	bl func_02013ec4
+	bl DeleteAndClear
 	movs r0, #0x1f
 	str r0, [sp]
 	movs r0, #1
@@ -6606,7 +6606,7 @@ ov02_func_020fbfe8: @ 0x020fbfe8
 	add r3, sp, #0x30
 	ldr r0, [r0]
 	ldr r3, [r3, r4]
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r5, #0x38]
 	ldr r3, [r5, #0x18]
 	movs r0, #0x7c
@@ -6623,7 +6623,7 @@ ov02_func_020fbfe8: @ 0x020fbfe8
 	add r3, sp, #0x34
 	ldr r0, [r0]
 	ldr r3, [r3, r4]
-	bl func_02014234
+	bl SpriteList_AddAt
 	str r0, [r5, #0x3c]
 	ldr r0, [r5, #0x34]
 	movs r1, #0
@@ -6959,13 +6959,13 @@ ov02_func_020fc5bc: @ 0x020fc5bc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, #0xc
-	bl func_020461d0
+	bl Object_ReleaseHandle
 	movs r4, #0
 	adds r5, #0x10
 .Lov02_020fc5ca:
 	lsls r0, r4, #2
 	adds r0, r5, r0
-	bl func_020461d0
+	bl Object_ReleaseHandle
 	adds3 r4, r4, 1
 	cmp r4, #0xc
 	blt .Lov02_020fc5ca
@@ -6987,7 +6987,7 @@ ov02_func_020fc5dc: @ 0x020fc5dc
 	bne .Lov02_020fc62c
 	movs r0, #0x41
 	lsls r0, r0, #4
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov02_020fc61c
 	ldr r0, ov02_data_020fc700 @ =0x00000f6e
@@ -7185,13 +7185,13 @@ ov02_func_020fc774: @ 0x020fc774
 .Lov02_020fc792:
 	lsls r0, r4, #2
 	adds r0, r6, r0
-	bl func_020461d0
+	bl Object_ReleaseHandle
 	adds3 r4, r4, 1
 	cmp r4, #0xc
 	blt .Lov02_020fc792
 	adds r0, r5, #0
 	adds r0, #0x8c
-	bl func_02013ec4
+	bl DeleteAndClear
 	adds r0, r5, #0
 	adds r0, #0x68
 	bl ov02_func_020f50ec
@@ -7225,7 +7225,7 @@ ov02_func_020fc7bc: @ 0x020fc7bc
 	movs r4, #0
 .Lov02_020fc7ec:
 	movs r0, #0xc
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .Lov02_020fc80e
 	ldr r1, ov02_data_020fc894 @ =0x02101ef8
@@ -7247,7 +7247,7 @@ ov02_func_020fc7bc: @ 0x020fc7bc
 	cmp r4, #0xa
 	blt .Lov02_020fc7ec
 	movs r0, #0xc
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov02_020fc83e
 	ldr r0, ov02_data_020fc8a4 @ =0x000014aa
@@ -7264,7 +7264,7 @@ ov02_func_020fc7bc: @ 0x020fc7bc
 .Lov02_020fc83e:
 	movs r0, #0xc
 	str r4, [r5, #0x68]
-	bl func_02020100
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov02_020fc864
 	ldr r0, ov02_data_020fc8a8 @ =0x00000f6c
@@ -7858,7 +7858,7 @@ ov02_data_020fcc20: @ 0x020fcc20
 	ldr r0, [sp, #0x28]
 	lsls r1, r4, #2
 	adds r0, r0, r1
-	bl func_020461d0
+	bl Object_ReleaseHandle
 	ldr r0, [sp, #0x20]
 	cmp r4, r0
 	bge .Lov02_020fcd44

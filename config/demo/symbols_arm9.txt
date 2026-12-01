@@ -662,10 +662,10 @@ func_02007454 0x02007454 arm
 func_0200746c 0x0200746c arm
 _ll_mod 0x02007484 arm
 _ll_sdiv 0x02007494 arm
-func_02007644 0x02007644 arm
+_ll_udiv 0x02007644 arm
 _ull_mod 0x02007650 arm
 _s32_div_f 0x0200768c arm
-func_02007898 0x02007898 arm
+_u32_div_f 0x02007898 arm
 _u32_div_not_0_f 0x020078a0 arm
 func_02007a7c 0x02007a7c arm
 func_02007a80 0x02007a80 arm

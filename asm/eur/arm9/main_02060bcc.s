@@ -3100,7 +3100,7 @@ func_020621e0: @ 0x020621e0
 	movs r1, #0x10
 	ldr r2, data_02062238 @ =0x020a0500
 	ldrb r3, [r3, #7]
-	bl func_02073ea0
+	bl OS_SNPrintf
 	adds r0, r4, #0
 	add sp, #0x18
 	pop {r4}

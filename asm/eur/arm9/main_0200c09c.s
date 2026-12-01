@@ -915,7 +915,7 @@ func_0200c89c: @ 0x0200c89c
 	cmp r0, #1
 	bne .L0200c904
 	movs r0, #0
-	bl func_020092f8
+	bl Net_SetSession
 .L0200c904:
 	movs r0, #0
 	bl func_0200c9a0
@@ -1430,7 +1430,7 @@ func_0200cc68: @ 0x0200cc68
 	ldr r0, [r4]
 	bl func_020200e0
 	ldr r0, [r4]
-	bl func_0201fe04
+	bl Heap_Free
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -3003,12 +3003,12 @@ func_0200d86c: @ 0x0200d86c
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq .L0200d87e
-	bl func_02020150
+	bl operator_delete
 .L0200d87e:
 	ldr r0, [r4, #8]
 	cmp r0, #0
 	beq .L0200d888
-	bl func_02020150
+	bl operator_delete
 .L0200d888:
 	adds r0, r4, #0
 	pop {r4, pc}
@@ -3180,7 +3180,7 @@ func_0200d980: @ 0x0200d980
 	ldr r0, [r4, #0x14]
 	adds r0, r1, r0
 	lsls r0, r0, #2
-	bl func_02020128
+	bl operator_new_array
 	str r0, [r4, #4]
 .L0200d9aa:
 	ldr r1, [r4, #0x10]
@@ -3189,7 +3189,7 @@ func_0200d980: @ 0x0200d980
 	ldr r0, [r4, #0x18]
 	adds r0, r1, r0
 	lsls r0, r0, #2
-	bl func_02020128
+	bl operator_new_array
 	str r0, [r4, #8]
 .L0200d9bc:
 	ldr r0, [r4, #0xc]
@@ -3219,8 +3219,8 @@ func_0200d980: @ 0x0200d980
 	blx func_0201045c
 	pop {r4, pc}
 
-	thumb_func_start func_0200d9f0
-func_0200d9f0: @ 0x0200d9f0
+	thumb_func_start AssetSet_Init
+AssetSet_Init: @ 0x0200d9f0
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -3291,8 +3291,8 @@ func_0200d9f0: @ 0x0200d9f0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200da78
-func_0200da78: @ 0x0200da78
+	thumb_func_start AssetSet_AddManifest
+AssetSet_AddManifest: @ 0x0200da78
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #0
@@ -3311,7 +3311,7 @@ func_0200da78: @ 0x0200da78
 	bl FS_ChangeDir
 	adds r0, r6, #0
 	movs r1, #0
-	bl func_0200df2c
+	bl File_LoadAlloc
 	movs r1, #0
 	str r0, [r5, #0x24]
 	ldrsh r0, [r0, r1]
@@ -3344,7 +3344,7 @@ AssetSet_ReadAll: @ 0x0200dab8
 	str r0, [sp, #8]
 	movs r0, #1
 	lsls r0, r0, #0xc
-	bl func_02070964
+	bl FX_Div
 	str r0, [sp, #4]
 	bl AssetArchive_Open
 	movs r0, #3
@@ -3515,7 +3515,7 @@ AssetSet_Decompress: @ 0x0200dc18
 	movs r0, #1
 	ldrh r1, [r5, #2]
 	lsls r0, r0, #0xc
-	bl func_02070964
+	bl FX_Div
 	str r0, [sp, #8]
 	ldrh r0, [r5, #2]
 	subs3 r0, r0, 1
@@ -3627,9 +3627,9 @@ func_0200dcf4: @ 0x0200dcf4
 	bl func_02077f3c
 	bl func_02078188
 	ldr r0, [r4, #0x28]
-	bl func_0201fe04
+	bl Heap_Free
 	ldr r0, [r4, #0x24]
-	bl func_0201fe04
+	bl Heap_Free
 	movs r2, #0
 	str r2, [r4, #0x24]
 	adds r0, r4, #0
@@ -3708,7 +3708,7 @@ func_0200dd90: @ 0x0200dd90
 	lsrs r0, r0, #0x1f
 	beq .L0200dda8
 	ldr r0, [r4, #4]
-	bl func_0201fe04
+	bl Heap_Free
 	movs r0, #0
 	str r0, [r4, #4]
 .L0200dda8:
@@ -3742,7 +3742,7 @@ AssetArchive_Open: @ 0x0200ddc4
 	ldr r0, data_0200de0c @ =0x020a5a8c
 	ldr r1, data_0200de14 @ =0x020a5ad4
 	movs r2, #4
-	bl func_020785f8
+	bl FS_ReadFile
 	ldr r0, data_0200de18 @ =0x020a5a8c
 	ldr r1, [r0, #0x48]
 	lsls r0, r1, #1
@@ -3754,13 +3754,13 @@ AssetArchive_Open: @ 0x0200ddc4
 	bics r4, r0
 	adds r0, r4, #0
 	movs r1, #9
-	bl func_0201fc88
+	bl Heap_Alloc
 	adds r1, r0, #0
 	ldr r0, data_0200de18 @ =0x020a5a8c
 	adds r2, r4, #0
 	str r1, [r0, #0x4c]
 	ldr r0, data_0200de0c @ =0x020a5a8c
-	bl func_020785f8
+	bl FS_ReadFile
 .L0200de0a:
 	pop {r4, pc}
 data_0200de0c: @ 0x0200de0c
@@ -3807,7 +3807,7 @@ AssetArchive_Read: @ 0x0200de1c
 	ldr r0, data_0200de70 @ =0x020a5a8c
 	adds r1, r7, #0
 	adds r2, r4, #0
-	bl func_020785f8
+	bl FS_ReadFile
 	movs r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 .L0200de68:
@@ -3825,7 +3825,7 @@ AssetArchive_Close: @ 0x0200de74
 	bl FS_CloseFile
 	ldr r0, data_0200de90 @ =0x020a5a8c
 	ldr r0, [r0, #0x4c]
-	bl func_0201fe04
+	bl Heap_Free
 	ldr r0, data_0200de90 @ =0x020a5a8c
 	movs r1, #0
 	str r1, [r0, #0x4c]
@@ -3871,7 +3871,7 @@ File_Read: @ 0x0200dea0
 	add r0, sp, #0
 	adds r1, r7, #0
 	adds r2, r4, #0
-	bl func_020785f8
+	bl FS_ReadFile
 	cmp r4, r0
 	add r0, sp, #0
 	beq .L0200dee8
@@ -3917,8 +3917,8 @@ File_GetSize: @ 0x0200df00
 	add sp, #0x48
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0200df2c
-func_0200df2c: @ 0x0200df2c
+	thumb_func_start File_LoadAlloc
+File_LoadAlloc: @ 0x0200df2c
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
@@ -3930,7 +3930,7 @@ func_0200df2c: @ 0x0200df2c
 .L0200df3e:
 	adds r0, r5, #0
 	movs r1, #0x37
-	bl func_0201fc88
+	bl Heap_Alloc
 	adds r4, r0, #0
 	bne .L0200df4e
 	movs r0, #0
@@ -3947,7 +3947,7 @@ func_0200df2c: @ 0x0200df2c
 	pop {r4, r5, r6, pc}
 .L0200df62:
 	adds r0, r4, #0
-	bl func_0201fe04
+	bl Heap_Free
 	movs r0, #0
 	pop {r4, r5, r6, pc}
 
@@ -3959,11 +3959,11 @@ Assets_LoadAlwaysLoaded: @ 0x0200df6c
 	ldr r1, data_0200dfa0 @ =0x020a5b40
 	lsls r2, r2, #0xa
 	movs r3, #0
-	bl func_0200d9f0
+	bl AssetSet_Init
 	ldr r0, data_0200df9c @ =0x020a5b10
 	ldr r1, data_0200dfa4 @ =0x020950a0
 	movs r2, #0
-	bl func_0200da78
+	bl AssetSet_AddManifest
 	ldr r0, data_0200df9c @ =0x020a5b10
 	bl AssetSet_ReadAll
 	ldr r0, data_0200df9c @ =0x020a5b10
@@ -3998,7 +3998,7 @@ func_0200dfb8: @ 0x0200dfb8
 	ldr r0, data_0200dfd0 @ =0x020a5ae0
 	ldr r3, [r3]
 	adds r2, r1, #0
-	bl func_0200d9f0
+	bl AssetSet_Init
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_0200dfcc: @ 0x0200dfcc
@@ -4015,7 +4015,7 @@ func_0200dfd4: @ 0x0200dfd4
 	ldr r0, data_0200dfe4 @ =0x020a5ae0
 	bx r3
 data_0200dfe0: @ 0x0200dfe0
-	.word func_0200da78
+	.word AssetSet_AddManifest
 data_0200dfe4: @ 0x0200dfe4
 	.word 0x020a5ae0
 
@@ -4102,8 +4102,8 @@ data_0200e070: @ 0x0200e070
 data_0200e074: @ 0x0200e074
 	.word 0x020a5b10
 
-	thumb_func_start func_0200e078
-func_0200e078: @ 0x0200e078
+	thumb_func_start Asset_GetThunk
+Asset_GetThunk: @ 0x0200e078
 	ldr r3, data_0200e07c @ =0x0200e049
 	bx r3
 data_0200e07c: @ 0x0200e07c
@@ -4251,7 +4251,7 @@ func_0200e160: @ 0x0200e160
 	bl func_020200e0
 	ldr r0, data_0200e180 @ =0x020b0340
 	ldr r0, [r0, #4]
-	bl func_0201fe04
+	bl Heap_Free
 	ldr r0, data_0200e180 @ =0x020b0340
 	movs r1, #0
 	str r1, [r0, #4]
@@ -4283,7 +4283,7 @@ func_0200e184: @ 0x0200e184
 	mvns r0, r0
 	adds r1, #0x3c
 	movs r2, #0x3c
-	blx func_020761c8
+	blx MIi_CpuClear32
 	add sp, #4
 	pop {r3, r4, pc}
 data_0200e1b8: @ 0x0200e1b8
@@ -4383,7 +4383,7 @@ func_0200e25c: @ 0x0200e25c
 	ldr r0, [r0, #4]
 	cmp r1, #0
 	bne .L0200e276
-	bl func_0201fe04
+	bl Heap_Free
 	ldr r0, data_0200e298 @ =0x020b0340
 	movs r1, #0
 	str r1, [r0, #4]
@@ -4787,12 +4787,12 @@ func_0200e528: @ 0x0200e528
 func_0200e52c: @ 0x0200e52c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_0200e538
-func_0200e538: @ 0x0200e538
+	thumb_func_start ObjectBase_Dtor
+ObjectBase_Dtor: @ 0x0200e538
 	bx lr
 	.byte 0x00, 0x00
 
@@ -5071,7 +5071,7 @@ func_0200e6f8: @ 0x0200e6f8
 	ldr r0, [r0]
 	bl World_RemoveBounds
 	adds r0, r4, #0
-	bl func_0200e538
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -5099,9 +5099,9 @@ func_0200e72c: @ 0x0200e72c
 	ldr r0, [r0]
 	bl World_RemoveBounds
 	adds r0, r4, #0
-	bl func_0200e538
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0200e758: @ 0x0200e758
@@ -5111,8 +5111,8 @@ data_0200e75c: @ 0x0200e75c
 data_0200e760: @ 0x0200e760
 	.word 0x027e0bbc
 
-	thumb_func_start func_0200e764
-func_0200e764: @ 0x0200e764
+	thumb_func_start Object_Dtor
+Object_Dtor: @ 0x0200e764
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0200e78c @ =0x020950f4
@@ -5128,7 +5128,7 @@ func_0200e764: @ 0x0200e764
 	ldr r0, [r0]
 	bl World_RemoveBounds
 	adds r0, r4, #0
-	bl func_0200e538
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -5267,7 +5267,7 @@ func_0200e868: @ 0x0200e868
 	ldr r0, [r4, #0xc]
 	cmp r0, #0
 	beq .L0200e876
-	bl func_02020158
+	bl operator_delete_array
 .L0200e876:
 	adds r0, r4, #0
 	adds r0, #0x34
@@ -5776,7 +5776,7 @@ data_0200ebec: @ 0x0200ebec
 func_0200ebf0: @ 0x0200ebf0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -5784,9 +5784,9 @@ func_0200ebf0: @ 0x0200ebf0
 func_0200ebfc: @ 0x0200ebfc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -5795,7 +5795,7 @@ func_0200ebfc: @ 0x0200ebfc
 func_0200ec10: @ 0x0200ec10
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -5879,7 +5879,7 @@ func_0200eca4: @ 0x0200eca4
 	sub sp, #4
 	adds r4, r0, #0
 	adds r0, r1, #0
-	bl func_0200e078
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
 	adds r0, #0x78
@@ -5943,8 +5943,8 @@ func_0200ed14: @ 0x0200ed14
 	strb r2, [r1]
 	bx lr
 
-	thumb_func_start func_0200ed24
-func_0200ed24: @ 0x0200ed24
+	thumb_func_start ObjectManager_Dtor
+ObjectManager_Dtor: @ 0x0200ed24
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectManager_DeleteAll
@@ -6995,7 +6995,7 @@ func_0200f438: @ 0x0200f438
 func_0200f45c: @ 0x0200f45c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -7003,9 +7003,9 @@ func_0200f45c: @ 0x0200f45c
 func_0200f468: @ 0x0200f468
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -7111,7 +7111,7 @@ func_0200f4bc: @ 0x0200f4bc
 func_0200f538: @ 0x0200f538
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -7119,9 +7119,9 @@ func_0200f538: @ 0x0200f538
 func_0200f544: @ 0x0200f544
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -7271,7 +7271,7 @@ func_0200f62c: @ 0x0200f62c
 	ldr r2, [r2, #0x48]
 	blx r2
 	adds r0, r4, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -7315,9 +7315,9 @@ func_0200f680: @ 0x0200f680
 	ldr r2, [r2, #0x48]
 	blx r2
 	adds r0, r4, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0200f6cc: @ 0x0200f6cc
@@ -7360,7 +7360,7 @@ func_0200f6d8: @ 0x0200f6d8
 	ldr r2, [r2, #0x48]
 	blx r2
 	adds r0, r4, #0
-	bl func_0200e764
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -7729,7 +7729,7 @@ func_0200f9bc: @ 0x0200f9bc
 	ldr r0, [r0]
 	ldr r3, [r4, r3]
 	adds r2, r1, #1
-	bl func_02014234
+	bl SpriteList_AddAt
 	movs r1, #0x61
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -7817,7 +7817,7 @@ func_0200fa68: @ 0x0200fa68
 	adds r4, r0, #0
 	bl func_0200f6d8
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -7933,7 +7933,7 @@ func_0200fb24: @ 0x0200fb24
 	adds r4, r0, #0
 	bl func_0200f6d8
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -7973,7 +7973,7 @@ func_0200fb64: @ 0x0200fb64
 	movs r0, #0x8e
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_0200e078
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	movs r0, #0x22
 	lsls r0, r0, #4
@@ -8053,7 +8053,7 @@ func_0200fc04: @ 0x0200fc04
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
-	bl func_0200e078
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	movs r0, #0x22
 	lsls r0, r0, #4

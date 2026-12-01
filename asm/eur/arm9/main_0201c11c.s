@@ -172,7 +172,7 @@ func_0201c11c: @ 0x0201c11c
 	pop {r4, r5, r6, r7, pc}
 .L0201c25c:
 	ldr r0, [sp, #8]
-	bl func_0201fe04
+	bl Heap_Free
 	movs r0, #0
 	add sp, #0x3c
 	pop {r4, r5, r6, r7, pc}
@@ -411,10 +411,10 @@ func_0201c35c: @ 0x0201c35c
 .L0201c408:
 	movs r0, #2
 	lsls r0, r0, #0xe
-	bl func_02070964
+	bl FX_Div
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl func_0201fe04
+	bl Heap_Free
 	asrs r0, r5, #0xc
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
@@ -639,7 +639,7 @@ func_0201c4d4: @ 0x0201c4d4
 	adds r4, r0, #0
 	bne .L0201c5b4
 	ldr r0, [sp, #4]
-	bl func_0201fe04
+	bl Heap_Free
 	add sp, #0x10
 	movs r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
@@ -667,9 +667,9 @@ func_0201c4d4: @ 0x0201c4d4
 	str r5, [r4, #8]
 	ldr r0, [sp]
 	strb r6, [r4, #0xc]
-	bl func_0201fe04
+	bl Heap_Free
 	ldr r0, [sp, #4]
-	bl func_0201fe04
+	bl Heap_Free
 	adds r0, r4, #0
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
@@ -685,7 +685,7 @@ func_0201c5f8: @ 0x0201c5f8
 	ldr r0, [r6, #8]
 	ldrsb r1, [r6, r1]
 	lsls r0, r0, #3
-	bl func_02070964
+	bl FX_Div
 	lsrs r5, r0, #0xc
 	adds r0, r6, #0
 	bl func_0201c4cc
@@ -785,7 +785,7 @@ func_0201c6bc: @ 0x0201c6bc
 	ldr r0, [r0, #8]
 	cmp r0, #0
 	beq .L0201c6d0
-	bl func_0201fe04
+	bl Heap_Free
 	ldr r0, data_0201c6fc @ =0x020d29cc
 	movs r1, #0
 	str r1, [r0, #8]
@@ -801,7 +801,7 @@ func_0201c6bc: @ 0x0201c6bc
 	bl func_020200e0
 	ldr r0, data_0201c700 @ =0x020d2a4c
 	ldr r0, [r0, #0x20]
-	bl func_0201fe04
+	bl Heap_Free
 	ldr r0, data_0201c700 @ =0x020d2a4c
 	movs r1, #0
 	str r1, [r0, #0x20]
@@ -838,7 +838,7 @@ func_0201c71c: @ 0x0201c71c
 	str r2, [sp, #0x10]
 	str r3, [sp, #0x14]
 	ldr r5, [sp, #0x44]
-	bl func_0200df2c
+	bl File_LoadAlloc
 	str r0, [sp, #0x20]
 	movs r0, #0
 	ldr r1, [sp, #0x20]
@@ -854,7 +854,7 @@ func_0201c71c: @ 0x0201c71c
 	beq .L0201c752
 	lsls r0, r0, #1
 	movs r1, #0x11
-	bl func_0201fc88
+	bl Heap_Alloc
 	str r0, [sp, #0x1c]
 .L0201c752:
 	ldr r0, [sp, #0x18]
@@ -923,7 +923,7 @@ func_0201c71c: @ 0x0201c71c
 	beq .L0201c7ea
 	ldr r0, data_0201c890 @ =0x00002348
 	movs r1, #0x11
-	bl func_0201fc88
+	bl Heap_Alloc
 	ldr r1, data_0201c884 @ =0x020d29cc
 	ldr r2, [sp, #0x24]
 	str r0, [r1, #0xc]
@@ -936,7 +936,7 @@ func_0201c71c: @ 0x0201c71c
 	bl func_0206f190
 	ldr r0, data_0201c888 @ =0x020d2a4c
 	ldr r0, [r0, #0x20]
-	bl func_0201fe04
+	bl Heap_Free
 	ldr r3, data_0201c884 @ =0x020d29cc
 	ldr r0, [sp, #0x24]
 	ldr r3, [r3]
@@ -984,11 +984,11 @@ func_0201c71c: @ 0x0201c71c
 	bl func_0201cc10
 .L0201c85c:
 	ldr r0, [sp, #0x20]
-	bl func_0201fe04
+	bl Heap_Free
 	ldr r0, [sp, #0x1c]
 	cmp r0, #0
 	beq .L0201c86c
-	bl func_0201fe04
+	bl Heap_Free
 .L0201c86c:
 	ldr r0, data_0201c88c @ =0x027e0b84
 	ldrb r0, [r0]
@@ -1261,7 +1261,7 @@ func_0201c954: @ 0x0201c954
 	bl func_0201d22c
 	ldr r0, data_0201caa4 @ =0x020d29cc
 	ldr r0, [r0, #0xc]
-	bl func_0201fe04
+	bl Heap_Free
 	ldr r0, data_0201caa4 @ =0x020d29cc
 	movs r1, #0
 	str r1, [r0, #0xc]
@@ -1305,7 +1305,7 @@ func_0201cac4: @ 0x0201cac4
 .L0201cad0:
 	ldr r0, data_0201cb04 @ =0x00002348
 	movs r1, #0x11
-	bl func_0201fc88
+	bl Heap_Alloc
 	ldr r1, data_0201cb08 @ =0x020d29cc
 	str r0, [r1, #0xc]
 	pop {r3, pc}
@@ -1441,7 +1441,7 @@ func_0201cb10: @ 0x0201cb10
 .L0201cbd4:
 	ldr r0, data_0201cbf0 @ =0x020d29cc
 	ldr r0, [r0, #0xc]
-	bl func_0201fe04
+	bl Heap_Free
 	ldr r0, data_0201cbf0 @ =0x020d29cc
 	movs r1, #0
 	str r1, [r0, #0xc]
@@ -1555,7 +1555,7 @@ func_0201cc10: @ 0x0201cc10
 .L0201ccac:
 	ldr r0, data_0201ccc0 @ =0x020d29cc
 	ldr r0, [r0, #4]
-	bl func_02020158
+	bl operator_delete_array
 	ldr r0, data_0201ccc0 @ =0x020d29cc
 	movs r1, #0
 	str r1, [r0, #4]
@@ -1780,7 +1780,7 @@ func_0201cd2c: @ 0x0201cd2c
 	str r0, [sp, #0x1c]
 	adds r0, r4, #0
 	movs r1, #0x11
-	bl func_0201fc88
+	bl Heap_Alloc
 	str r0, [sp, #0x18]
 	ldr r0, [sp, #0x20]
 	ldr r1, [sp, #0x1c]
@@ -1898,9 +1898,9 @@ func_0201cd2c: @ 0x0201cd2c
 	movs r3, #1
 	bl func_0206f734
 	ldr r0, [sp, #0x18]
-	bl func_0201fe04
+	bl Heap_Free
 	ldr r0, [sp, #0x1c]
-	bl func_0201fe04
+	bl Heap_Free
 	add sp, #0x1fc
 	add sp, #0x1fc
 	add sp, #0x1fc
@@ -2510,7 +2510,7 @@ func_0201d38c: @ 0x0201d38c
 	ldr r0, [r5]
 	ldr r1, [sp]
 	subs r0, r7, r0
-	bl func_02070964
+	bl FX_Div
 	str r0, [r5, #8]
 	ldr r0, [sp, #4]
 	strh r0, [r5, #0xc]
@@ -2563,7 +2563,7 @@ func_0201d40c: @ 0x0201d40c
 	movs r1, #0x13
 	str r2, [sp, #8]
 	str r3, [sp, #0xc]
-	bl func_02020118
+	bl operator_new_tagged
 	adds r6, r0, #0
 	beq .L0201d42a
 	bl func_02019778
@@ -2571,7 +2571,7 @@ func_0201d40c: @ 0x0201d40c
 .L0201d42a:
 	movs r0, #0x18
 	movs r1, #0x13
-	bl func_02020118
+	bl operator_new_tagged
 	adds r4, r0, #0
 	beq .L0201d43e
 	bl func_020196b0
@@ -2580,7 +2580,7 @@ func_0201d40c: @ 0x0201d40c
 .L0201d43e:
 	movs r0, #0x18
 	movs r1, #0x13
-	bl func_02020118
+	bl operator_new_tagged
 	adds r5, r0, #0
 	beq .L0201d452
 	bl func_020196b0
@@ -2770,7 +2770,7 @@ func_0201d59c: @ 0x0201d59c
 	adds r4, r0, #0
 	bl func_02019714
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -2789,7 +2789,7 @@ func_0201d5bc: @ 0x0201d5bc
 	adds r4, r0, #0
 	bl func_02019714
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -2808,7 +2808,7 @@ func_0201d5dc: @ 0x0201d5dc
 	adds r4, r0, #0
 	bl func_02019714
 	adds r0, r4, #0
-	bl func_02020150
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -3097,13 +3097,13 @@ func_0201d770: @ 0x0201d770
 .L0201d7c4:
 	subs r0, r5, r4
 	subs r1, r5, r6
-	bl func_02070964
+	bl FX_Div
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 .L0201d7d0:
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl func_02070964
+	bl FX_Div
 	str r0, [sp]
 	cmp r4, r0
 	ble .L0201d7e0
@@ -3124,7 +3124,7 @@ func_0201d770: @ 0x0201d770
 	adds r1, r0, #0
 	subs r0, r5, r4
 	subs r1, r5, r1
-	bl func_02070964
+	bl FX_Div
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 
@@ -4502,7 +4502,7 @@ func_0201e238: @ 0x0201e238
 	beq .L0201e268
 	adds r0, r1, #0
 	lsls r1, r4, #0xc
-	bl func_02070964
+	bl FX_Div
 	ldr r1, data_0201e278 @ =0x0209799c
 	str r0, [r1, #0x1c]
 	pop {r4, pc}
@@ -4593,7 +4593,7 @@ func_0201e2d8: @ 0x0201e2d8
 	str r1, [r0, #0x70]
 	lsls r0, r2, #1
 	adds r1, r4, #0
-	bl func_02070964
+	bl FX_Div
 	ldr r1, data_0201e30c @ =0x020d2ed8
 	str r0, [r1, #0x6c]
 	pop {r3, r4, r5, pc}
@@ -4895,7 +4895,7 @@ func_0201e4f4: @ 0x0201e4f4
 	adds r0, r5, #0
 	bl func_0201c4cc
 	movs r1, #0x11
-	bl func_0201fc88
+	bl Heap_Alloc
 	str r0, [r4]
 	adds r0, r5, #0
 	bl func_0201c4cc
@@ -4934,7 +4934,7 @@ func_0201e560: @ 0x0201e560
 	lsrs r0, r0, #0x1f
 	beq .L0201e580
 	ldr r0, [r5]
-	bl func_0201fe04
+	bl Heap_Free
 .L0201e580:
 	movs r0, #0
 	str r0, [r5]
@@ -5021,14 +5021,14 @@ func_0201e60c: @ 0x0201e60c
 	ldr r0, [r4, #0x10]
 	cmp r0, #0
 	beq .L0201e61e
-	bl func_02020158
+	bl operator_delete_array
 	movs r0, #0
 	str r0, [r4, #0x10]
 .L0201e61e:
 	ldr r0, [r4, #0x30]
 	cmp r0, #0
 	beq .L0201e62c
-	bl func_02020158
+	bl operator_delete_array
 	movs r0, #0
 	str r0, [r4, #0x30]
 .L0201e62c:
@@ -5108,13 +5108,13 @@ func_0201e6a4: @ 0x0201e6a4
 	adds r1, r0, #1
 	movs r0, #0x34
 	muls r0, r1, r0
-	bl func_02020128
+	bl operator_new_array
 	str r0, [r4, #0x30]
 	movs r0, #0x1a
 	bl func_020200bc
 	ldr r0, [r4, #0x14]
 	lsls r0, r0, #2
-	bl func_02020128
+	bl operator_new_array
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
 	bl func_0201ef90
@@ -5213,7 +5213,7 @@ func_0201e728: @ 0x0201e728
 	ldr r1, [r1, #0x30]
 	ldr r0, [sp, #0x10]
 	subs r1, r2, r1
-	bl func_02070964
+	bl FX_Div
 	str r0, [sp, #8]
 	ldr r1, [r5, #0x30]
 	ldr r0, [sp, #4]
@@ -5415,7 +5415,7 @@ func_0201e8c4: @ 0x0201e8c4
 	str r0, [r4]
 	b .L0201e91a
 .L0201e914:
-	bl func_02070964
+	bl FX_Div
 	str r0, [r4]
 .L0201e91a:
 	cmp r6, #0
@@ -5620,7 +5620,7 @@ func_0201eab8: @ 0x0201eab8
 	ldr r1, [r5, #0x2c]
 	movs r6, #0
 	movs r0, #1
-	bl func_02070964
+	bl FX_Div
 	str r0, [sp, #0x18]
 	adds r0, r6, #0
 	str r0, [sp, #0x14]
@@ -6327,7 +6327,7 @@ func_0201efdc: @ 0x0201efdc
 	ldr r1, [r5, #0x2c]
 	movs r4, #0
 	movs r0, #1
-	bl func_02070964
+	bl FX_Div
 	str r0, [sp, #0x18]
 	adds r0, r4, #0
 	str r0, [sp, #0x14]
@@ -6583,7 +6583,7 @@ func_0201f170: @ 0x0201f170
 	movs r0, #0
 	ldrsh r0, [r5, r0]
 	lsls r0, r0, #2
-	bl func_02020128
+	bl operator_new_array
 	str r0, [r5, #0x1c]
 	adds r0, r6, #0
 	movs r1, #0x43
@@ -6595,7 +6595,7 @@ func_0201f170: @ 0x0201f170
 	movs r0, #0x22
 	bl func_020200bc
 	movs r0, #0x40
-	bl func_02020100
+	bl operator_new
 	cmp r0, #0
 	beq .L0201f1e8
 	adds r1, r6, #0
@@ -6667,7 +6667,7 @@ func_0201f23c: @ 0x0201f23c
 	adds r0, r7, #0
 	bl func_0201f508
 	adds r0, r7, #0
-	bl func_02020150
+	bl operator_delete
 .L0201f264:
 	ldr r1, [r5, #0x1c]
 	movs r0, #0
@@ -6679,7 +6679,7 @@ func_0201f23c: @ 0x0201f23c
 	blt .L0201f250
 .L0201f274:
 	ldr r0, [r5, #0x1c]
-	bl func_02020158
+	bl operator_delete_array
 	movs r0, #0
 	str r0, [r5, #0x1c]
 .L0201f27e:
@@ -6895,7 +6895,7 @@ func_0201f3e0: @ 0x0201f3e0
 	muls r4, r0, r4
 	lsls r6, r4, #2
 	adds r0, r6, #0
-	bl func_02020128
+	bl operator_new_array
 	lsls r1, r4, #1
 	str r0, [r5, #0x34]
 	adds r0, r0, r1
@@ -6946,7 +6946,7 @@ func_0201f3e0: @ 0x0201f3e0
 	str r0, [sp, #0x10]
 	ldr r0, [sp, #0xc]
 	ldr r1, [sp, #0x10]
-	bl func_02070964
+	bl FX_Div
 	movs r1, #1
 	lsls r1, r1, #0xe
 	subs r0, r1, r0
@@ -6963,7 +6963,7 @@ func_0201f3e0: @ 0x0201f3e0
 	adds r7, r0, #0
 	ldr r0, [sp, #0x14]
 	adds r1, r7, #0
-	bl func_02070964
+	bl FX_Div
 	str r0, [r5, #0x20]
 	adds r0, r4, #0
 	adds r1, r6, #0
@@ -6975,7 +6975,7 @@ func_0201f3e0: @ 0x0201f3e0
 	lsls r1, r1, #0xc
 	blx FX_Mul
 	adds r1, r7, #0
-	bl func_02070964
+	bl FX_Div
 	str r0, [r5, #0x24]
 	movs r0, #2
 	ldr r1, [sp, #4]
@@ -6985,12 +6985,12 @@ func_0201f3e0: @ 0x0201f3e0
 	lsls r1, r1, #0xc
 	blx FX_Mul
 	ldr r1, [sp, #0x10]
-	bl func_02070964
+	bl FX_Div
 	movs r1, #0xa
 	lsls r1, r1, #0xc
 	blx FX_Mul
 	adds r1, r7, #0
-	bl func_02070964
+	bl FX_Div
 	str r0, [r5, #0x28]
 	ldr r1, [sp]
 	adds r0, r5, #0
@@ -7014,7 +7014,7 @@ func_0201f514: @ 0x0201f514
 	ldr r0, [r4, #0x34]
 	cmp r0, #0
 	beq .L0201f528
-	bl func_02020158
+	bl operator_delete_array
 	movs r0, #0
 	str r0, [r4, #0x34]
 	str r0, [r4, #0x38]
@@ -7284,7 +7284,7 @@ func_0201f81c: @ 0x0201f81c
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
-	bl func_0200e078
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
 	movs r2, #0
@@ -7627,7 +7627,7 @@ func_0201fb44: @ 0x0201fb44
 	cmp r1, #0
 	beq .L0201fb5a
 	movs r1, #0
-	bl func_0201fc88
+	bl Heap_Alloc
 	ldr r1, data_0201fb80 @ =0x027e0b6c
 	b .L0201fb62
 .L0201fb5a:
@@ -7668,7 +7668,7 @@ func_0201fb8c: @ 0x0201fb8c
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0201fba2
-	bl func_0201fe04
+	bl Heap_Free
 .L0201fba2:
 	ldr r0, data_0201fbb0 @ =0x027e0b6c
 	movs r1, #0
@@ -7783,8 +7783,8 @@ func_0201fc6c: @ 0x0201fc6c
 data_0201fc84: @ 0x0201fc84
 	.word 0x020d3428
 
-	thumb_func_start func_0201fc88
-func_0201fc88: @ 0x0201fc88
+	thumb_func_start Heap_Alloc
+Heap_Alloc: @ 0x0201fc88
 	push {r3, lr}
 	adds r2, r1, #0
 	movs r1, #4
@@ -7973,8 +7973,8 @@ func_0201fdc0: @ 0x0201fdc0
 data_0201fe00: @ 0x0201fe00
 	.word 0x020d3428
 
-	thumb_func_start func_0201fe04
-func_0201fe04: @ 0x0201fe04
+	thumb_func_start Heap_Free
+Heap_Free: @ 0x0201fe04
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0201fe1c @ =0x020d3428
@@ -8389,8 +8389,8 @@ func_020200e0: @ 0x020200e0
 data_020200fc: @ 0x020200fc
 	.word 0x020d3428
 
-	thumb_func_start func_02020100
-func_02020100: @ 0x02020100
+	thumb_func_start operator_new
+operator_new: @ 0x02020100
 	push {r3, lr}
 	ldr r1, data_02020114 @ =0x020979bc
 	movs r3, #1
@@ -8403,8 +8403,8 @@ func_02020100: @ 0x02020100
 data_02020114: @ 0x02020114
 	.word data_020979bc
 
-	thumb_func_start func_02020118
-func_02020118: @ 0x02020118
+	thumb_func_start operator_new_tagged
+operator_new_tagged: @ 0x02020118
 	push {r3, lr}
 	adds r2, r1, #0
 	movs r1, #4

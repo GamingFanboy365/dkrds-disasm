@@ -4231,8 +4231,8 @@ _ll_sdiv: @ 0x02007494
 	pop {r4, r5, r6, r7, fp, ip, lr}
 	bx lr
 
-	arm_func_start func_02007644
-func_02007644: @ 0x02007644
+	arm_func_start _ll_udiv
+_ll_udiv: @ 0x02007644
 	push {r4, r5, r6, r7, fp, ip, lr}
 	mov r4, #0
 	b .L02007658
@@ -4319,8 +4319,8 @@ _s32_div_f: @ 0x0200768c
 	rsbne r1, r1, #0
 	bx lr
 
-	arm_func_start func_02007898
-func_02007898: @ 0x02007898
+	arm_func_start _u32_div_f
+_u32_div_f: @ 0x02007898
 	cmp r1, #0
 	bxeq lr
 
