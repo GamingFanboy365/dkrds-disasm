@@ -231,7 +231,7 @@
 	.thumb_set func_02016bc8, 0x02016bc9
 	.thumb_set func_02016ca8, 0x02016ca9
 	.thumb_set func_02016ccc, 0x02016ccd
-	.thumb_set func_02016d84, 0x02016d85
+	.thumb_set Texture_Find, 0x02016d85
 	.thumb_set func_02016e94, 0x02016e95
 	.thumb_set func_02016f3c, 0x02016f3d
 	.thumb_set func_02017010, 0x02017011

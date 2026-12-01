@@ -1462,7 +1462,7 @@ func_0202cde0: @ 0x0202cde0
 	bl func_02016bc8
 	ldr r0, data_0202ce58 @ =0x5f2020ae
 	movs r1, #0
-	bl func_02016d84
+	bl Texture_Find
 	ldr r1, data_0202ce5c @ =0x000007e8
 	str r0, [r5, r1]
 	pop {r3, r4, r5, pc}
@@ -5422,7 +5422,7 @@ func_0202ecc0: @ 0x0202ecc0
 	bl func_02011ddc
 	ldr r0, data_0202ecd8 @ =0x3df99785
 	movs r1, #0
-	bl func_02016d84
+	bl Texture_Find
 	adds r4, #0xc4
 	str r0, [r4]
 	pop {r4, pc}
@@ -7376,7 +7376,7 @@ func_0202fb70: @ 0x0202fb70
 	adds r2, #0x51
 	strb r0, [r2]
 	ldr r0, data_0202fba4 @ =0x3df99785
-	bl func_02016d84
+	bl Texture_Find
 	str r0, [r4, #4]
 	pop {r4, pc}
 	.byte 0xc0, 0x46

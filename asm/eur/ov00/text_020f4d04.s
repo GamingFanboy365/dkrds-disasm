@@ -465,7 +465,7 @@ ov00_func_020f500c: @ 0x020f500c
 	bl func_0201786c
 	ldr r0, ov00_data_020f50b8 @ =0x3df99785
 	movs r1, #0
-	bl func_02016d84
+	bl Texture_Find
 	movs r1, #0x27
 	lsls r1, r1, #4
 	str r0, [r4, r1]

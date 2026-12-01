@@ -6681,7 +6681,7 @@ ov02_func_020fe444: @ 0x020fe444
 	adds r1, r0, #0
 	adds r0, r5, #0
 	adds r0, #0x78
-	bl func_02011c84
+	bl ModelInstance_Init
 	adds r0, r5, #0
 	adds r0, #0x9c
 	bl func_02004040

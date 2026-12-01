@@ -5820,7 +5820,7 @@ func_020433dc: @ 0x020433dc
 	bl func_02043634
 	ldr r0, data_02043458 @ =0x3df99785
 	movs r1, #0
-	bl func_02016d84
+	bl Texture_Find
 	adds r1, r4, #0
 	adds r1, #0xa4
 	str r0, [r1]

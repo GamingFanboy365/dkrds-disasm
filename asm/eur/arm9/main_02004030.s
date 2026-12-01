@@ -686,7 +686,7 @@ func_020044c0: @ 0x020044c0
 	ldr r0, [r5, #4]
 	movs r1, #0
 	ldr r0, [r0, r4]
-	bl func_02016d84
+	bl Texture_Find
 	ldr r1, [r5, #4]
 	adds3 r6, r6, 1
 	adds r1, r1, r4
@@ -697,7 +697,7 @@ func_020044c0: @ 0x020044c0
 .L02004512:
 	movs r0, #0
 	adds r1, r0, #0
-	bl func_02016d84
+	bl Texture_Find
 	ldr r1, [r5, #4]
 	movs r2, #0
 	str r0, [r1, #4]

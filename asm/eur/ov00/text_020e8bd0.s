@@ -3108,7 +3108,7 @@ ov00_func_020ea2bc: @ 0x020ea2bc
 	str r0, [r5, #0x24]
 	ldr r0, ov00_data_020ea3a0 @ =0x3df99785
 	movs r1, #0
-	bl func_02016d84
+	bl Texture_Find
 	adds r1, r5, #0
 	adds r1, #0x90
 	str r0, [r1]
@@ -8073,7 +8073,7 @@ ov00_func_020ec8ac: @ 0x020ec8ac
 	bl func_0200e7c0
 	ldr r0, ov00_data_020eca8c @ =0x3df99785
 	movs r1, #0
-	bl func_02016d84
+	bl Texture_Find
 	movs r1, #0x7e
 	lsls r1, r1, #2
 	str r0, [r5, r1]

@@ -1874,7 +1874,7 @@ ov02_func_020eb164: @ 0x020eb164
 	movs r0, #0x67
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02011c84
+	bl ModelInstance_Init
 	movs r0, #7
 	lsls r0, r0, #6
 	adds r0, r4, r0

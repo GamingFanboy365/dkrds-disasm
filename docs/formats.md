@@ -172,15 +172,37 @@ exactly what the formats need (512 bytes for 256 colours, 64 for A3I5's
 32, 32 for 16 colours, 16 for A5I3's 8). Texture name hashes never occur
 inside other assets, so bundles hold textures that code asks for by name.
 
-Type `0x18` (and the single `0x63`) -- **3D models**. Header:
-`u16 1, u16 count`, ..., `+0x1C = 0x30` (header size), then section
-offsets at `+0x20`, `+0x24`, `+0x28`, `+0x2C`:
+Type `0x18` (and the single `0x63`) -- **3D models** (confirmed from the
+model code: `Model_GetMeshes` etc. in `config/usa/names_arm9.txt`; parser
+`model()` in `tools/assets.py`). Header:
 
-| section | content |
-|---|---|
-| `0x30` .. `[+0x20]` | geometry (starts with two u16 counts and a u32 size) |
-| `[+0x20]` .. `[+0x24]` | **an embedded texture bundle** (same layout as type `0x0C`) -- 354 of 364 models parse exactly; 6 of the rest use format-0 ("no texture") placeholders and 4 have a few spare bytes |
-| `[+0x24]` .. | a table that starts with the model's texture name hashes, then further sections (still unknown) |
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | u16 | 1 |
+| `+0x02` | u16 | skeleton node count (0 = rigid model) |
+| `+0x04` | u16 | mesh count |
+| `+0x1C` | u32 | offset of the mesh records (always `0x30`) |
+| `+0x20` | u32 | offset of the embedded texture bundle (same layout as type `0x0C`) |
+| `+0x24` | u32 | offset of a table that starts with the model's texture name hashes |
+| `+0x28` | u32 | offset of a table of 6-byte entries (unknown) |
+| `+0x2C` | u32 | offset of a counted table of 8-byte entries with offsets (unknown; animations?) |
+
+Mesh record (16 bytes, `mesh count` of them back to back at `+0x1C`):
+`u16 vertex_count, u16 face_count, u32 vertices_offset, u32 faces_offset`
+(both relative to the record), `u16 part` (`0xFFFF` = always drawn,
+otherwise the renderer checks it before drawing), `u16 render flags`.
+
+- **Face** (26 bytes; block padded to 4): `u16 texture` (index into the
+  model's texture bundle, `0xFFFF` = untextured), `u16 v0, v1, v2`,
+  `u16 c0, c1, c2` (BGR555 vertex colours), `s16 u0, v0, u1, v1, u2, v2`.
+- **Vertex**: `s16 x, y, z`, plus `u16 node` when the model has a skeleton
+  (6 bytes per vertex for rigid models, 8 for skinned ones).
+
+Check: all 364 current-format models in USA and EUR parse completely --
+54,033 triangles and 37,439 vertices; every vertex index is inside its
+mesh, every texture index is valid or `0xFFFF`, every vertex node index is
+below the node count, and every face/vertex block ends exactly where the
+next one starts.
 
 **Eleven type-`0x18` assets use an older layout with a 0x2C-byte header**
 (`0x1044`-`0x1047`, `0x10D0`-`0x10D4`, `0x110D`, `0x110E`); every one of

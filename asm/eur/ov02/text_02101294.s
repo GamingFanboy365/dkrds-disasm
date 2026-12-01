@@ -668,7 +668,7 @@ ov02_func_02101798: @ 0x02101798
 	adds r1, r0, #0
 	adds r0, r5, #0
 	adds r0, #0x78
-	bl func_02011c78
+	bl ModelInstance_Init
 	adds r0, r5, #0
 	adds r0, #0x9c
 	bl func_02004030

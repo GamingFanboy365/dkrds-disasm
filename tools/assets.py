@@ -5,6 +5,7 @@ usage:
   tools/assets.py <ver> list              one line per asset
   tools/assets.py <ver> stats             summary per type code
   tools/assets.py <ver> classify          sub-format guesses per type
+  tools/assets.py <ver> models            parse every model (counts)
   tools/assets.py <ver> dump <id> <out>   write one decompressed asset
 
 This is a reader for format research; the full asset extractor comes later.
@@ -134,6 +135,33 @@ def texture_bundle(b, p=0):
     return texs, pals, p
 
 
+def model(b):
+    """Parse a type 0x18/0x63 model (current 0x30-byte-header format).
+
+    Returns dict(nodes, meshes=[{part, flags, vertices, faces}], textures,
+    palettes). vertices: (x, y, z[, node]) s16 tuples (node only when the
+    model has a skeleton); faces: (texture or None, (i0, i1, i2),
+    (c0, c1, c2) BGR555, ((u0, v0), (u1, v1), (u2, v2))) with s16 UVs.
+    """
+    nnodes, nmesh = struct.unpack_from("<HH", b, 2)
+    geo, texsec = struct.unpack_from("<II", b, 0x1C)
+    stride = 8 if nnodes else 6
+    meshes = []
+    for k in range(nmesh):
+        r = geo + 16 * k
+        nv, nf, offv, offf, part, flags = struct.unpack_from("<HHIIHH", b, r)
+        verts = [struct.unpack_from("<hhhH" if nnodes else "<hhh", b, r + offv + stride * i)
+                 for i in range(nv)]
+        faces = []
+        for i in range(nf):
+            f = struct.unpack_from("<HHHHHHHhhhhhh", b, r + offf + 26 * i)
+            faces.append((None if f[0] == 0xFFFF else f[0], f[1:4], f[4:7],
+                          (f[7:9], f[9:11], f[11:13])))
+        meshes.append({"part": part, "flags": flags, "vertices": verts, "faces": faces})
+    texs, pals, _ = texture_bundle(b, texsec)
+    return {"nodes": nnodes, "meshes": meshes, "textures": texs, "palettes": pals}
+
+
 def classify(typ, body):
     """Best-effort sub-format guess for an unpacked asset (see docs/formats.md)."""
     n = len(body)
@@ -248,6 +276,22 @@ def main():
             c[(f"0x{typ:02x}", classify(typ, body))] += 1
         for (t, k), n in sorted(c.items()):
             print(f"type {t:>4}  {k:16} {n:5}")
+    elif cmd == "models":
+        tri = vtx = n = 0
+        for i, aid in enumerate(a.ids):
+            flags, typ, usize = a.header(i)
+            if typ not in (0x18, 0x63) or (flags & 0x7FF0):
+                continue
+            _, _, body, _ = a.get(aid)
+            if classify(typ, body) != "model":
+                continue
+            m = model(body)
+            nt = sum(len(x["faces"]) for x in m["meshes"])
+            nv = sum(len(x["vertices"]) for x in m["meshes"])
+            tri, vtx, n = tri + nt, vtx + nv, n + 1
+            print(f"0x{aid:04x} meshes={len(m['meshes'])} nodes={m['nodes']} triangles={nt} "
+                  f"vertices={nv} textures={len(m['textures'])}")
+        print(f"{n} models, {tri} triangles, {vtx} vertices")
     elif cmd == "dump":
         aid = int(sys.argv[3], 0)
         flags, typ, body, usize = a.get(aid)

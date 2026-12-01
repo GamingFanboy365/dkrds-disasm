@@ -2120,7 +2120,7 @@ ov01_func_020e7214: @ 0x020e7214
 	str r0, [r1]
 	ldr r0, ov01_data_020e7288 @ =0x3df99785
 	movs r1, #0
-	bl func_02016a78
+	bl Texture_Find
 	adds r1, r4, #0
 	adds r1, #0xa4
 	str r0, [r1]
@@ -2484,7 +2484,7 @@ ov01_func_020e7444: @ 0x020e7444
 .Lov01_020e751a:
 	ldr r0, ov01_data_020e7660 @ =0x3df99785
 	movs r1, #0
-	bl func_02016a78
+	bl Texture_Find
 	movs r1, #0xb6
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -7769,7 +7769,7 @@ ov01_func_020ea048: @ 0x020ea048
 	adds r4, r0, #0
 	ldr r0, ov01_data_020ea100 @ =0x3df99785
 	movs r1, #0
-	bl func_02016a78
+	bl Texture_Find
 	adds r1, r4, #0
 	adds r1, #0xd0
 	str r0, [r1]

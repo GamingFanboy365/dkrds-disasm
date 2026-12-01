@@ -1660,9 +1660,9 @@ func_02011194: @ 0x02011194
 	str r0, [sp]
 	adds r0, r7, #0
 	str r2, [sp, #4]
-	bl func_02012bd0
+	bl Model_GetMeshes
 	adds r6, r0, #0
-	bl func_02012be8
+	bl Mesh_GetVertices
 	ldr r2, data_02011290 @ =0x7fffffff
 	movs r1, #4
 	adds r3, r2, #1
@@ -1746,7 +1746,7 @@ func_02011194: @ 0x02011194
 	ldr r1, [sp, #4]
 	str r1, [r0, #0x14]
 	adds r0, r7, #0
-	bl func_02012bf0
+	bl Model_GetTextureBundle
 	cmp r0, #0
 	beq .L02011246
 	movs r1, #0
@@ -1763,7 +1763,7 @@ func_02011194: @ 0x02011194
 	adds r1, r4, #0
 	adds r2, r5, #0
 	adds r3, r6, #0
-	bl func_02012c0c
+	bl Model_GetEntry2C
 	ldr r0, [sp, #0xc]
 	movs r1, #0
 	bl TextureBundle_Register
@@ -1778,10 +1778,10 @@ func_02011194: @ 0x02011194
 	blt .L02011252
 .L0201127a:
 	adds r0, r7, #0
-	bl func_02012bf8
+	bl Model_GetSection24
 	ldr r0, [r0]
 	movs r1, #0
-	bl func_02016a78
+	bl Texture_Find
 	ldr r1, [sp]
 	str r0, [r1, #8]
 	add sp, #0x10
@@ -2024,7 +2024,7 @@ func_020113e8: @ 0x020113e8
 	strh r1, [r4, r0]
 .L02011432:
 	ldr r0, [r4]
-	bl func_02012bd0
+	bl Model_GetMeshes
 	adds r2, r0, #0
 	ldr r0, [r4]
 	movs r3, #0
@@ -2143,7 +2143,7 @@ func_020113e8: @ 0x020113e8
 	adds r1, #0x10
 	strh r2, [r4, r1]
 	ldr r0, [r4]
-	bl func_02012bd0
+	bl Model_GetMeshes
 	str r0, [sp]
 	movs r0, #0
 	str r0, [sp, #0xc]
@@ -2167,7 +2167,7 @@ func_020113e8: @ 0x020113e8
 	b .L0201176e
 .L0201154e:
 	ldr r0, [sp]
-	bl func_02012be8
+	bl Mesh_GetVertices
 	adds r5, r0, #0
 	adds r0, r4, #0
 	adds r0, #0x24
@@ -2368,7 +2368,7 @@ func_020113e8: @ 0x020113e8
 	blt .L020115fa
 .L020116d8:
 	ldr r0, [sp]
-	bl func_02012bd8
+	bl Mesh_GetFaces
 	str r0, [sp, #8]
 	movs r0, #0
 	str r0, [sp, #4]
@@ -3103,8 +3103,8 @@ data_02011c7c: @ 0x02011c7c
 data_02011c80: @ 0x02011c80
 	.word 0x0000014a
 
-	thumb_func_start func_02011c84
-func_02011c84: @ 0x02011c84
+	thumb_func_start ModelInstance_Init
+ModelInstance_Init: @ 0x02011c84
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	adds r5, r0, #0
@@ -3143,14 +3143,14 @@ func_02011c84: @ 0x02011c84
 	bl Heap_Alloc
 	str r0, [r5, #0x18]
 	ldr r0, [sp, #8]
-	bl func_02012bf0
+	bl Model_GetTextureBundle
 	cmp r0, #0
 	beq .L02011cde
 	adds r1, r5, #0
 	bl TextureBundle_Register
 .L02011cde:
 	ldr r0, [sp, #8]
-	bl func_02012bf8
+	bl Model_GetSection24
 	ldr r1, [sp, #0x14]
 	movs r7, #1
 	cmp r1, #1
@@ -3168,7 +3168,7 @@ func_02011c84: @ 0x02011c84
 	ldr r0, [sp, #0xc]
 	orrs r0, r1
 	ldr r1, [sp, #0x18]
-	bl func_02016a78
+	bl Texture_Find
 	ldr r1, [r5, #0x18]
 	adds3 r7, r7, 1
 	adds r1, r1, r4
@@ -3181,7 +3181,7 @@ func_02011c84: @ 0x02011c84
 .L02011d1a:
 	movs r0, #0
 	adds r1, r0, #0
-	bl func_02016a78
+	bl Texture_Find
 	ldr r1, [r5, #0x18]
 	str r0, [r1, #4]
 	movs r0, #0
@@ -3213,7 +3213,7 @@ func_02011c84: @ 0x02011c84
 	adds r1, r7, #0
 	add r2, sp, #0x20
 	add r3, sp, #0x1c
-	bl func_02012c0c
+	bl Model_GetEntry2C
 	ldr r0, [r5, #0x20]
 	adds r1, r0, r4
 	movs r0, #0
@@ -3287,7 +3287,7 @@ func_02011de8: @ 0x02011de8
 	bl func_0200e0cc
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_02011c84
+	bl ModelInstance_Init
 	pop {r4, pc}
 
 	thumb_func_start func_02011dfc
@@ -3349,7 +3349,7 @@ func_02011e54: @ 0x02011e54
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, [r5]
-	bl func_02012bf8
+	bl Model_GetSection24
 	adds r4, r0, #0
 	ldr r0, [r5]
 	movs r6, #0
@@ -3372,7 +3372,7 @@ func_02011e54: @ 0x02011e54
 	cmp r6, r1
 	blt .L02011e72
 .L02011e88:
-	bl func_02012bf0
+	bl Model_GetTextureBundle
 	cmp r0, #0
 	beq .L02011e96
 	adds r1, r5, #0
@@ -3542,7 +3542,7 @@ func_02011fa4: @ 0x02011fa4
 	push {r4, lr}
 	ldr r0, [r0]
 	adds r4, r2, #0
-	bl func_02012c00
+	bl Model_GetEntry28
 	movs r1, #4
 	ldrsh r3, [r0, r1]
 	movs r1, #2
@@ -3561,7 +3561,7 @@ func_02011fc4: @ 0x02011fc4
 	ldr r0, [r0]
 	adds r5, r2, #0
 	adds r4, r3, #0
-	bl func_02012c00
+	bl Model_GetEntry28
 	movs r2, #2
 	movs r1, #4
 	ldrsh r3, [r0, r2]
@@ -3833,7 +3833,7 @@ func_020121cc: @ 0x020121cc
 	bl func_01ffce34
 	str r0, [sp, #0x30]
 	ldr r0, [sp, #0x48]
-	blx func_02012bd0
+	blx Model_GetMeshes
 	str r0, [sp, #0x44]
 	mov r0, #0
 	str r0, [sp, #0x40]
@@ -3885,7 +3885,7 @@ func_020121cc: @ 0x020121cc
 	blx func_02012be0
 	str r0, [sp, #0x2c]
 	ldr r0, [sp, #0x44]
-	blx func_02012bd8
+	blx Mesh_GetFaces
 	mov r5, r0
 	ldr r0, [sp, #0x44]
 	mov r6, #0
@@ -4117,7 +4117,7 @@ func_02012854: @ 0x02012854
 	str r0, [sp, #0x34]
 	ldr r0, [sp, #0x14]
 	ldr r0, [r0]
-	bl func_02012bd0
+	bl Model_GetMeshes
 	str r0, [sp, #0x4c]
 	movs r0, #0
 	str r0, [sp, #0x30]
@@ -4239,10 +4239,10 @@ func_02012854: @ 0x02012854
 	bl func_020710e8
 .L0201296e:
 	ldr r0, [sp, #0x4c]
-	bl func_02012bd8
+	bl Mesh_GetFaces
 	str r0, [sp, #0x28]
 	ldr r0, [sp, #0x4c]
-	bl func_02012be8
+	bl Mesh_GetVertices
 	str r0, [sp, #0x2c]
 	ldr r0, [sp, #0x4c]
 	ldrh r1, [r0, #2]
@@ -4416,7 +4416,7 @@ func_02012ab0: @ 0x02012ab0
 	adds r5, r1, #2
 	adds r4, #0xf
 	ldr r6, data_02012bc8 @ =0x0001ffff
-	bl func_02012bd0
+	bl Model_GetMeshes
 	str r0, [sp, #0x1c]
 	movs r0, #0
 	str r0, [sp, #0x10]
@@ -4459,10 +4459,10 @@ func_02012ab0: @ 0x02012ab0
 	adds3 r4, r4, 2
 .L02012b20:
 	ldr r0, [sp, #0x1c]
-	bl func_02012bd8
+	bl Mesh_GetFaces
 	adds r7, r0, #0
 	ldr r0, [sp, #0x1c]
-	bl func_02012be8
+	bl Mesh_GetVertices
 	ldr r0, [sp, #0x1c]
 	ldrh r1, [r0, #2]
 	subs r0, r1, #1
@@ -4552,15 +4552,15 @@ data_02012bc8: @ 0x02012bc8
 data_02012bcc: @ 0x02012bcc
 	.word 0x0000ffff
 
-	thumb_func_start func_02012bd0
-func_02012bd0: @ 0x02012bd0
+	thumb_func_start Model_GetMeshes
+Model_GetMeshes: @ 0x02012bd0
 	ldr r1, [r0, #0x1c]
 	adds r0, r0, r1
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02012bd8
-func_02012bd8: @ 0x02012bd8
+	thumb_func_start Mesh_GetFaces
+Mesh_GetFaces: @ 0x02012bd8
 	ldr r1, [r0, #8]
 	adds r0, r0, r1
 	bx lr
@@ -4573,29 +4573,29 @@ func_02012be0: @ 0x02012be0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02012be8
-func_02012be8: @ 0x02012be8
+	thumb_func_start Mesh_GetVertices
+Mesh_GetVertices: @ 0x02012be8
 	ldr r1, [r0, #4]
 	adds r0, r0, r1
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02012bf0
-func_02012bf0: @ 0x02012bf0
+	thumb_func_start Model_GetTextureBundle
+Model_GetTextureBundle: @ 0x02012bf0
 	ldr r1, [r0, #0x20]
 	adds r0, r0, r1
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02012bf8
-func_02012bf8: @ 0x02012bf8
+	thumb_func_start Model_GetSection24
+Model_GetSection24: @ 0x02012bf8
 	ldr r1, [r0, #0x24]
 	adds r0, r0, r1
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02012c00
-func_02012c00: @ 0x02012c00
+	thumb_func_start Model_GetEntry28
+Model_GetEntry28: @ 0x02012c00
 	ldr r2, [r0, #0x28]
 	adds r2, r0, r2
 	movs r0, #6
@@ -4603,8 +4603,8 @@ func_02012c00: @ 0x02012c00
 	adds r0, r2, r0
 	bx lr
 
-	thumb_func_start func_02012c0c
-func_02012c0c: @ 0x02012c0c
+	thumb_func_start Model_GetEntry2C
+Model_GetEntry2C: @ 0x02012c0c
 	push {r3, r4}
 	ldr r4, [r0, #0x2c]
 	adds r4, r0, r4

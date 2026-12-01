@@ -2126,14 +2126,14 @@ func_020292e8: @ 0x020292e8
 	adds r1, r0, #0
 	ldr r0, data_0202935c @ =0x000006b4
 	adds r0, r4, r0
-	bl func_02011c78
+	bl ModelInstance_Init
 	ldr r0, data_02029360 @ =0x00000513
 	bl func_0200e078
 	adds r1, r0, #0
 	movs r0, #0x69
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02011c78
+	bl ModelInstance_Init
 	adds r1, r4, #0
 	adds r1, #0xbc
 	ldr r1, [r1]
@@ -2156,7 +2156,7 @@ func_020292e8: @ 0x020292e8
 	movs r1, #0
 	ldr r0, data_0202936c @ =0xb9cfdb6f
 	mvns r1, r1
-	bl func_02016d84
+	bl Texture_Find
 	ldr r1, data_02029370 @ =0x000007e8
 	str r0, [r4, r1]
 	pop {r4, pc}

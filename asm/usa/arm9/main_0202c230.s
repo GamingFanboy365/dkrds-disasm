@@ -1129,7 +1129,7 @@ func_0202cab4: @ 0x0202cab4
 	bl TextureBundle_Register
 	ldr r0, data_0202cb2c @ =0x5f2020ae
 	movs r1, #0
-	bl func_02016a78
+	bl Texture_Find
 	ldr r1, data_0202cb30 @ =0x000007e8
 	str r0, [r5, r1]
 	pop {r3, r4, r5, pc}
@@ -5089,7 +5089,7 @@ func_0202e994: @ 0x0202e994
 	bl func_02011de8
 	ldr r0, data_0202e9ac @ =0x3df99785
 	movs r1, #0
-	bl func_02016a78
+	bl Texture_Find
 	adds r4, #0xc4
 	str r0, [r4]
 	pop {r4, pc}
@@ -7043,7 +7043,7 @@ func_0202f844: @ 0x0202f844
 	adds r2, #0x51
 	strb r0, [r2]
 	ldr r0, data_0202f878 @ =0x3df99785
-	bl func_02016a78
+	bl Texture_Find
 	str r0, [r4, #4]
 	pop {r4, pc}
 	.byte 0xc0, 0x46

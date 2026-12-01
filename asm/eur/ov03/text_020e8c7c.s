@@ -1897,7 +1897,7 @@ ov03_func_020e9a9c: @ 0x020e9a9c
 	bl func_0200e7c0
 	ldr r0, ov03_data_020e9bfc @ =0x3df99785
 	movs r1, #0
-	bl func_02016d84
+	bl Texture_Find
 	movs r1, #7
 	lsls r1, r1, #6
 	str r0, [r5, r1]
@@ -3484,7 +3484,7 @@ ov03_func_020ea6ac: @ 0x020ea6ac
 	bl func_0200e7c0
 	ldr r0, ov03_data_020ea83c @ =0x3df99785
 	movs r1, #0
-	bl func_02016d84
+	bl Texture_Find
 	movs r1, #7
 	lsls r1, r1, #6
 	str r0, [r5, r1]
@@ -5019,7 +5019,7 @@ ov03_func_020eb298: @ 0x020eb298
 	bl func_0200e7c0
 	ldr r0, ov03_data_020eb460 @ =0x3df99785
 	movs r1, #0
-	bl func_02016d84
+	bl Texture_Find
 	movs r1, #7
 	lsls r1, r1, #6
 	str r0, [r4, r1]
@@ -6582,7 +6582,7 @@ ov03_func_020ebea8: @ 0x020ebea8
 	bl func_0200e7c0
 	ldr r0, ov03_data_020ec090 @ =0x3df99785
 	movs r1, #0
-	bl func_02016d84
+	bl Texture_Find
 	movs r1, #7
 	lsls r1, r1, #6
 	str r0, [r4, r1]

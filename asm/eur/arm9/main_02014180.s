@@ -6148,8 +6148,8 @@ func_02016d58: @ 0x02016d58
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start func_02016d84
-func_02016d84: @ 0x02016d84
+	thumb_func_start Texture_Find
+Texture_Find: @ 0x02016d84
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r1, #0
 	adds r5, r0, #0
@@ -6336,7 +6336,7 @@ func_02016e94: @ 0x02016e94
 	beq .L02016eea
 	ldr r0, [r5]
 	movs r1, #0
-	bl func_02016d84
+	bl Texture_Find
 	b .L02016f0e
 .L02016eea:
 	ldrh r1, [r5, #0xa]

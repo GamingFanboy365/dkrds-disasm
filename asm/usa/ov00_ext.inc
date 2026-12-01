@@ -270,7 +270,7 @@
 	.thumb_set func_02016028, 0x02016029
 	.thumb_set func_020162e0, 0x020162e1
 	.thumb_set func_02016a04, 0x02016a05
-	.thumb_set func_02016a78, 0x02016a79
+	.thumb_set Texture_Find, 0x02016a79
 	.thumb_set func_02016b88, 0x02016b89
 	.thumb_set func_02016c30, 0x02016c31
 	.thumb_set func_02016d04, 0x02016d05

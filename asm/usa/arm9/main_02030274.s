@@ -941,14 +941,14 @@ func_02030974: @ 0x02030974
 	adds r1, r0, #0
 	ldr r0, data_02030a60 @ =0x000006b4
 	adds r0, r5, r0
-	bl func_02011c84
+	bl ModelInstance_Init
 	ldr r0, data_02030a64 @ =0x0000056e
 	bl func_0200e0cc
 	adds r1, r0, #0
 	movs r0, #0x69
 	lsls r0, r0, #4
 	adds r0, r5, r0
-	bl func_02011c84
+	bl ModelInstance_Init
 	ldr r4, [r5, #0x10]
 	bl func_01ffb07c
 	cmp r4, r0
@@ -987,7 +987,7 @@ func_02030974: @ 0x02030974
 	bl TextureBundle_Register
 	ldr r0, data_02030a70 @ =0x4bd6a849
 	movs r1, #0
-	bl func_02016a78
+	bl Texture_Find
 	ldr r1, data_02030a74 @ =0x000007e8
 	str r0, [r5, r1]
 	ldr r0, data_02030a78 @ =0x027e0bcc
@@ -6634,7 +6634,7 @@ func_020332d8: @ 0x020332d8
 	bl func_02019204
 	ldr r0, data_020335a8 @ =0x3df99785
 	movs r1, #0
-	bl func_02016a78
+	bl Texture_Find
 	movs r1, #0x97
 	lsls r1, r1, #2
 	str r0, [r4, r1]

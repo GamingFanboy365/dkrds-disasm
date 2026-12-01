@@ -3442,7 +3442,7 @@ func_02025cc8: @ 0x02025cc8
 	bl func_02026078
 	ldr r0, data_02025d74 @ =0x3df99785
 	movs r1, #0
-	bl func_02016a78
+	bl Texture_Find
 	movs r1, #0x4e
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -4530,7 +4530,7 @@ func_02026560: @ 0x02026560
 	bl func_020268f0
 	ldr r0, data_02026620 @ =0x3df99785
 	movs r1, #0
-	bl func_02016a78
+	bl Texture_Find
 	movs r1, #0x41
 	lsls r1, r1, #2
 	str r0, [r4, r1]

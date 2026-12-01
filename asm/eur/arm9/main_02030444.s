@@ -1116,14 +1116,14 @@ func_02030ca0: @ 0x02030ca0
 	adds r1, r0, #0
 	ldr r0, data_02030d8c @ =0x000006b4
 	adds r0, r5, r0
-	bl func_02011c78
+	bl ModelInstance_Init
 	ldr r0, data_02030d90 @ =0x0000056e
 	bl func_0200e078
 	adds r1, r0, #0
 	movs r0, #0x69
 	lsls r0, r0, #4
 	adds r0, r5, r0
-	bl func_02011c78
+	bl ModelInstance_Init
 	ldr r4, [r5, #0x10]
 	bl func_01ffb07c
 	cmp r4, r0
@@ -1162,7 +1162,7 @@ func_02030ca0: @ 0x02030ca0
 	bl func_02016bc8
 	ldr r0, data_02030d9c @ =0x4bd6a849
 	movs r1, #0
-	bl func_02016d84
+	bl Texture_Find
 	ldr r1, data_02030da0 @ =0x000007e8
 	str r0, [r5, r1]
 	ldr r0, data_02030da4 @ =0x027e0bd8
@@ -6809,7 +6809,7 @@ func_02033604: @ 0x02033604
 	bl func_02019510
 	ldr r0, data_020338d4 @ =0x3df99785
 	movs r1, #0
-	bl func_02016d84
+	bl Texture_Find
 	movs r1, #0x97
 	lsls r1, r1, #2
 	str r0, [r4, r1]

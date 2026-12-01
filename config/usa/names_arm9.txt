@@ -135,3 +135,13 @@
 0x02016900 TextureBundle_Register # (bundle, flags): registers every texture + palette
 0x02016590 Texture_Register       # into the hash table at 0x020ADDE0 (max 0x10E = 270 textures)
 0x0201680c Palette_Register
+# 3D models (type 0x18/0x63, see docs/formats.md)
+0x02012bd0 Model_GetMeshes        # model + [+0x1C]
+0x02012bf0 Model_GetTextureBundle # model + [+0x20]
+0x02012bf8 Model_GetSection24     # model + [+0x24]: starts with the texture name hashes
+0x02012c00 Model_GetEntry28       # (model, i): 6-byte entries at model + [+0x28]
+0x02012c0c Model_GetEntry2C       # (model, i, &ptr, &count): table at model + [+0x2C]
+0x02012bd8 Mesh_GetFaces          # mesh record + [+8]
+0x02012be8 Mesh_GetVertices       # mesh record + [+4]
+0x02011c84 ModelInstance_Init     # registers the model's textures, resolves texture hashes
+0x02016a78 Texture_Find           # (name hash, ...) lookup in the registered-texture table

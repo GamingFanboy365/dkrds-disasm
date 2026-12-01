@@ -2393,7 +2393,7 @@ ov02_func_020edee0: @ 0x020edee0
 	movs r0, #0x67
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02011c78
+	bl ModelInstance_Init
 	movs r0, #7
 	lsls r0, r0, #6
 	adds r0, r4, r0

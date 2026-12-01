@@ -1029,7 +1029,7 @@ func_020117c8 0x020117c8 thumb
 func_020117fc 0x020117fc thumb
 func_020118f8 0x020118f8 thumb
 func_02011a64 0x02011a64 thumb
-func_02011c78 0x02011c78 thumb
+ModelInstance_Init 0x02011c78 thumb
 func_02011ddc 0x02011ddc thumb
 func_02011df0 0x02011df0 thumb
 func_02011df8 0x02011df8 thumb
@@ -1062,13 +1062,13 @@ func_0201283c 0x0201283c thumb
 func_02012848 0x02012848 thumb
 func_02012aac 0x02012aac thumb
 func_02012bcc 0x02012bcc thumb
-func_02012bd4 0x02012bd4 thumb
+Mesh_GetFaces 0x02012bd4 thumb
 func_02012bdc 0x02012bdc thumb
 func_02012be4 0x02012be4 thumb
-func_02012bec 0x02012bec thumb
-func_02012bf4 0x02012bf4 thumb
-func_02012bfc 0x02012bfc thumb
-func_02012c08 0x02012c08 thumb
+Model_GetTextureBundle 0x02012bec thumb
+Model_GetSection24 0x02012bf4 thumb
+Model_GetEntry28 0x02012bfc thumb
+Model_GetEntry2C 0x02012c08 thumb
 func_02012c28 0x02012c28 thumb
 func_02012c98 0x02012c98 thumb
 func_02012d08 0x02012d08 thumb
@@ -1272,7 +1272,7 @@ func_02016ca8 0x02016ca8 thumb
 func_02016ccc 0x02016ccc thumb
 func_02016d10 0x02016d10 thumb
 func_02016d58 0x02016d58 thumb
-func_02016d84 0x02016d84 thumb
+Texture_Find 0x02016d84 thumb
 func_02016dd4 0x02016dd4 thumb
 func_02016e00 0x02016e00 thumb
 func_02016e2c 0x02016e2c thumb

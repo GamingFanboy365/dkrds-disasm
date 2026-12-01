@@ -654,21 +654,21 @@ func_02020658: @ 0x02020658
 	adds r4, r1, #0
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl func_02012bd0
-	bl func_02012be8
+	bl Model_GetMeshes
+	bl Mesh_GetVertices
 	adds r0, r4, #0
 	str r4, [r5, #0x78]
-	bl func_02012bf0
+	bl Model_GetTextureBundle
 	cmp r0, #0
 	beq .L0202067a
 	movs r1, #0
 	bl TextureBundle_Register
 .L0202067a:
 	adds r0, r4, #0
-	bl func_02012bf8
+	bl Model_GetSection24
 	ldr r0, [r0]
 	movs r1, #0
-	bl func_02016a78
+	bl Texture_Find
 	adds r5, #0x80
 	str r0, [r5]
 	pop {r3, r4, r5, pc}
@@ -2839,7 +2839,7 @@ func_02021640: @ 0x02021640
 	bl func_02021730
 	ldr r0, data_020216ac @ =0x3df99785
 	movs r1, #0
-	bl func_02016a78
+	bl Texture_Find
 	movs r1, #0x41
 	lsls r1, r1, #2
 	str r0, [r4, r1]

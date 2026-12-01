@@ -130,3 +130,11 @@
 # propagated from usa arm9 by fingerprint
 0x02016858 Texture_Register
 0x02016ad4 Palette_Register
+# propagated from usa arm9 by fingerprint
+0x02011c78 ModelInstance_Init
+0x02012bd4 Mesh_GetFaces
+0x02012bec Model_GetTextureBundle
+0x02012bf4 Model_GetSection24
+0x02012bfc Model_GetEntry28
+0x02012c08 Model_GetEntry2C
+0x02016d84 Texture_Find

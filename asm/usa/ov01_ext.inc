@@ -225,7 +225,7 @@
 	.thumb_set func_02015e64, 0x02015e65
 	.thumb_set func_020162e0, 0x020162e1
 	.thumb_set TextureBundle_Register, 0x02016901
-	.thumb_set func_02016a78, 0x02016a79
+	.thumb_set Texture_Find, 0x02016a79
 	.thumb_set func_02016b88, 0x02016b89
 	.thumb_set func_02016c30, 0x02016c31
 	.thumb_set func_02016d04, 0x02016d05

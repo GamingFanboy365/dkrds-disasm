@@ -182,7 +182,7 @@
 	.thumb_set func_020105ec, 0x020105ed
 	.set func_02010b90, 0x02010b90
 	.type func_02010b90, %function
-	.thumb_set func_02011c84, 0x02011c85
+	.thumb_set ModelInstance_Init, 0x02011c85
 	.thumb_set func_02011de8, 0x02011de9
 	.thumb_set func_02011dfc, 0x02011dfd
 	.thumb_set func_02011e04, 0x02011e05
