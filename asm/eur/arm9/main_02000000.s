@@ -303,8 +303,8 @@ _start: @ 0x02000800
 	ldr r0, data_02000930 @ =0x01fff868
 	str r0, [r1]
 	bl func_0208b6c0
-	blx func_0203e4c4
-	blx func_0208c454
+	blx NitroStartUp
+	blx __call_static_initializers
 	ldr r1, data_02000934 @ =0x02003001
 	ldr lr, data_02000938 @ =0xffff0000
 	tst sp, #4
@@ -323,7 +323,7 @@ data_02000928: @ 0x02000928
 data_0200092c: @ 0x0200092c
 	.word 0x027fff9c
 data_02000930: @ 0x02000930
-	.word func_01fff868
+	.word OS_IrqHandler
 data_02000934: @ 0x02000934
 	.word func_02003000
 data_02000938: @ 0x02000938

@@ -417,3 +417,12 @@
 0x02040660 Progress_IsAllUnlocked
 # propagated from usa arm9 by fingerprint
 0x02041300 Track_FromScene
+# propagated from usa arm9 by fingerprint
+0x01fff6d8 Game_HBlankIrq
+0x01fff868 OS_IrqHandler
+0x0203e4c4 NitroStartUp
+0x0203f99c Game_VCountIrq
+0x0203f9c8 Game_SlotIrq
+0x020739d4 OS_SetIrqFunction
+0x02073adc OS_EnableIrqMask
+0x0208c454 __call_static_initializers

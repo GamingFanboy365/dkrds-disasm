@@ -469,3 +469,18 @@
 0x0203f620 Game_RequestScene      # (scene id): stored at 0x020D0C34, applied by Game_ChangeScene
 0x0203f398 Game_ChangeScene       # switches to the requested scene: heap/asset reset, Scene_CallVirtual0ById, current scene at 0x027E0BC8
 0x02040e64 Track_FromScene        # (scene id) -> track index via the 20-entry track table at 0x0209873C
+# main loop / interrupts
+0x020722e4 OS_SetIrqFunction
+0x020723ec OS_EnableIrqMask
+0x0207a69c CARD_SetPulledOutCallback
+0x0203f078 Game_Init              # registers the IRQ handlers below, enables VBlank | slot IRQs
+0x01fff66c Game_VBlankIrq         # frame counters (0x027E0BAC, state +0xF8), current scene vfunc 0x14
+0x01fff6d8 Game_HBlankIrq         # current scene vfunc 0x1C
+0x0203f62c Game_VCountIrq         # current scene vfunc 0x18
+0x0203f658 Game_SlotIrq           # GBA-slot interrupt (IRQ bit 13); only sets the check flag
+0x0203f6bc Game_OnCardPulledOut   # Error_CardRemoved unless suppressed (state +3)
+0x02003000 NitroMain              # entered from crt0; tail-calls Game_Init
+0x02089fc0 _fp_init
+0x0203e164 NitroStartUp
+0x0208ad54 __call_static_initializers
+0x01fff868 OS_IrqHandler          # installed at DTCM + 0x3FFC by crt0

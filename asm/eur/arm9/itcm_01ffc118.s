@@ -4129,8 +4129,8 @@ data_01fff6d0: @ 0x01fff6d0
 data_01fff6d4: @ 0x01fff6d4
 	.word data_027e0000
 
-	arm_func_start func_01fff6d8
-func_01fff6d8: @ 0x01fff6d8
+	arm_func_start Game_HBlankIrq
+Game_HBlankIrq: @ 0x01fff6d8
 	push {r3, lr}
 	ldr r0, data_01fff710 @ =0x027e0be0
 	ldr r0, [r0]
@@ -4166,7 +4166,7 @@ func_01fff718: @ 0x01fff718
 	blx func_0201f854
 .L01fff744:
 	mov r0, #2
-	blx func_02073adc
+	blx OS_EnableIrqMask
 	mov r0, #1
 	blx func_02071234
 	pop {r3, pc}
@@ -4276,8 +4276,8 @@ G3B_UpdateGXDLInfo: @ 0x01fff824
 	str r2, [r0, #4]
 	bx lr
 
-	arm_func_start func_01fff868
-func_01fff868: @ 0x01fff868
+	arm_func_start OS_IrqHandler
+OS_IrqHandler: @ 0x01fff868
 	mov ip, #0x4000000
 	add ip, ip, #0x210
 	ldr r1, [ip, #-8]
@@ -4420,7 +4420,7 @@ func_01fffa20: @ 0x01fffa20
 	ldr r0, data_01fffa4c @ =0x020daea8
 	str r2, [r0, r5]
 	adds r0, r4, #0
-	bl func_02073adc
+	bl OS_EnableIrqMask
 	adds r1, r4, #0
 	ands r1, r0
 	ldr r0, data_01fffa50 @ =0x020daea4

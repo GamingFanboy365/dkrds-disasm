@@ -1007,8 +1007,8 @@ _ddiv: @ 0x02089a7c
 data_02089fbc: @ 0x02089fbc
 	.word 0x00000ffe
 
-	arm_func_start func_02089fc0
-func_02089fc0: @ 0x02089fc0
+	arm_func_start _fp_init
+_fp_init: @ 0x02089fc0
 	bx lr
 
 	thumb_func_start func_02089fc4
@@ -1991,8 +1991,8 @@ func_0208ad3c: @ 0x0208ad3c
 .L0208ad52:
 	pop {r3, pc}
 
-	thumb_func_start func_0208ad54
-func_0208ad54: @ 0x0208ad54
+	thumb_func_start __call_static_initializers
+__call_static_initializers: @ 0x0208ad54
 	push {r4, lr}
 	ldr r4, data_0208ad6c @ =0x02093144
 	b .L0208ad5e
@@ -2837,7 +2837,7 @@ data_0208b3f0: @ 0x0208b3f0
 	.word 0x00400f80, func_0208ab2c, 0x00000034, data_0208b354
 	.word func_0208ab60, 0x0000010e, data_0208b35c, func_0208aca8
 	.word 0x00000095, 0x00700380, func_0208ad3c, 0x00000019
-	.word 0x00100080, func_0208ad54, 0x0000001d, 0x00100180
+	.word 0x00100080, __call_static_initializers, 0x0000001d, 0x00100180
 	.word func_0208ad70, 0x00000029, 0x00200380, func_0208ad98
 	.word 0x00000038, data_0208b364, func_0208add0, 0x00000094
 	.word data_0208b378, func_0208ae64, 0x0000008a, data_0208b38c

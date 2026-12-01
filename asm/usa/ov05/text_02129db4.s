@@ -1193,7 +1193,7 @@ ov05_func_0212a5b0: @ 0x0212a5b0
 	bl OS_Terminate
 .Lov05_0212a696:
 	ldr r0, [sp, #8]
-	bl func_020723ec
+	bl OS_EnableIrqMask
 	ldr r1, [sp]
 	ldr r0, [sp, #4]
 	strb r1, [r0, #0xc]
@@ -1465,7 +1465,7 @@ ov05_func_0212a880: @ 0x0212a880
 	ldr r4, [r0, #4]
 .Lov05_0212a8aa:
 	adds r0, r6, #0
-	bl func_020723ec
+	bl OS_EnableIrqMask
 	adds r0, r4, #0
 	pop {r4, r5, r6, pc}
 
@@ -1494,7 +1494,7 @@ ov05_func_0212a8b4: @ 0x0212a8b4
 	str r4, [r0, #4]
 	strb r6, [r5, #3]
 	adds r0, r7, #0
-	bl func_020723ec
+	bl OS_EnableIrqMask
 	add sp, #4
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
@@ -2787,7 +2787,7 @@ ov05_func_0212b314: @ 0x0212b314
 	adds r1, r5, #0
 	bl func_0206ac88
 	adds r0, r4, #0
-	bl func_020723ec
+	bl OS_EnableIrqMask
 .Lov05_0212b336:
 	add sp, #4
 	pop {r4, r5, pc}
@@ -2810,7 +2810,7 @@ ov05_func_0212b340: @ 0x0212b340
 	ldr r0, [r0]
 	bl func_0206ac88
 	adds r0, r4, #0
-	bl func_020723ec
+	bl OS_EnableIrqMask
 	movs r0, #0
 	str r0, [r5]
 .Lov05_0212b366:
@@ -2854,7 +2854,7 @@ ov05_func_0212b38c: @ 0x0212b38c
 	bl OS_Terminate
 .Lov05_0212b3b0:
 	adds r0, r6, #0
-	bl func_020723ec
+	bl OS_EnableIrqMask
 	adds r0, r4, #0
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
@@ -3580,7 +3580,7 @@ ov05_func_0212b8b8: @ 0x0212b8b8
 	movs r0, #1
 	ldr r1, ov05_data_0212b8e4 @ =0x02147108
 	ldr r1, [r1]
-	bl func_020722e4
+	bl OS_SetIrqFunction
 	add sp, #4
 	pop {pc}
 	.byte 0xc0, 0x46
@@ -3602,14 +3602,14 @@ ov05_func_0212b8e8: @ 0x0212b8e8
 	ldr r0, ov05_data_0212b930 @ =0x00040018
 	bl func_020723cc
 	movs r0, #1
-	bl func_020723ec
+	bl OS_EnableIrqMask
 	movs r0, #1
 	bl func_02072340
 	ldr r1, ov05_data_0212b934 @ =0x02147108
 	str r0, [r1]
 	movs r0, #1
 	ldr r1, ov05_data_0212b938 @ =0x0212b895
-	bl func_020722e4
+	bl OS_SetIrqFunction
 	movs r0, #1
 	bl func_02072434
 	ldr r1, ov05_data_0212b93c @ =0x04000208
@@ -3664,7 +3664,7 @@ ov05_func_0212b958: @ 0x0212b958
 	str r1, [r4]
 	str r5, [r4, #4]
 	str r4, [r5]
-	bl func_020723ec
+	bl OS_EnableIrqMask
 	add sp, #4
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
@@ -3685,7 +3685,7 @@ ov05_func_0212b97c: @ 0x0212b97c
 	str r1, [r4, #4]
 	ldr r1, [r4, #4]
 	str r1, [r4]
-	bl func_020723ec
+	bl OS_EnableIrqMask
 	pop {r4, pc}
 
 	thumb_func_start ov05_func_0212b9a0
@@ -4058,7 +4058,7 @@ ov05_func_0212bb6c: @ 0x0212bb6c
 	ldr r0, [sp]
 	str r1, [r0]
 	ldr r0, [sp, #8]
-	bl func_020723ec
+	bl OS_EnableIrqMask
 	ldr r0, [sp, #4]
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
@@ -4504,7 +4504,7 @@ ov05_func_0212bfa0: @ 0x0212bfa0
 	b .Lov05_0212bfd6
 .Lov05_0212bfe8:
 	adds r0, r7, #0
-	bl func_020723ec
+	bl OS_EnableIrqMask
 	adds r0, r4, #0
 	add sp, #4
 	pop {r4, r5, r6, r7, pc}

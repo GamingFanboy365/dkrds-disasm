@@ -5197,7 +5197,7 @@ func_0206bcd8: @ 0x0206bcd8
 	bx r3
 	.byte 0xc0, 0x46
 data_0206bd00: @ 0x0206bd00
-	.word func_01fff868
+	.word OS_IrqHandler
 
 	thumb_func_start func_0206bd04
 func_0206bd04: @ 0x0206bd04
@@ -5224,7 +5224,7 @@ func_0206bd04: @ 0x0206bd04
 	movs r0, #0
 	bx lr
 data_0206bd2c: @ 0x0206bd2c
-	.word func_01fff868
+	.word OS_IrqHandler
 
 	thumb_func_start func_0206bd30
 func_0206bd30: @ 0x0206bd30

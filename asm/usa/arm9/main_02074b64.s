@@ -1947,10 +1947,10 @@ func_02075adc: @ 0x02075adc
 	movs r0, #1
 	ldr r1, data_02075b80 @ =0x02075c6d
 	lsls r0, r0, #0x12
-	bl func_020722e4
+	bl OS_SetIrqFunction
 	movs r0, #1
 	lsls r0, r0, #0x12
-	bl func_020723ec
+	bl OS_EnableIrqMask
 	movs r4, #0xf
 	ldr r0, data_02075b84 @ =0x04000180
 	movs r3, #0

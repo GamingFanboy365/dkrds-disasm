@@ -95,3 +95,20 @@ unlocked" byte at `+0x64`. While the game mode at `0x020D0C2C` is 0, that
 byte overrides the getters: every flag test passes and the balloon count
 reads 47 (all of them). Overlay 7 sets it (after clearing the record) when
 the mode is 2. What modes 0 and 2 are is not identified yet.
+
+## Startup and interrupts
+
+crt0 (`_start`) installs `OS_IrqHandler` at DTCM + 0x3FFC, runs
+`_fp_init`, `NitroStartUp` and `__call_static_initializers` (which builds
+the scene definitions, see `scenes.md`), then jumps to `NitroMain`, which
+tail-calls `Game_Init`. `Game_Init` registers four interrupt handlers
+with `OS_SetIrqFunction` -- VBlank, HBlank, VCount and the GBA-slot
+interrupt -- and sets `Game_OnCardPulledOut` as the card-removal callback
+(it shows the "Game Card has been removed" screen). The VBlank, HBlank
+and VCount handlers forward to methods `+0x14`, `+0x1C` and `+0x18` of the
+current scene object (`0x027E0BC8`), so each scene can run its own
+per-frame interrupt work.
+
+Scene changes go through `Game_RequestScene(id)`; `Game_ChangeScene`
+applies the request (memory/asset reset, then the new scene's first
+method).

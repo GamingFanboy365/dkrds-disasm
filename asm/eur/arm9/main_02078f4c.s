@@ -5240,13 +5240,13 @@ func_0207b86c: @ 0x0207b86c
 	movs r0, #2
 	ldr r1, data_0207b980 @ =0x0207b7d1
 	lsls r0, r0, #0x12
-	bl func_020739d4
+	bl OS_SetIrqFunction
 	movs r0, #2
 	lsls r0, r0, #0x12
 	bl func_02073b24
 	movs r0, #2
 	lsls r0, r0, #0x12
-	bl func_02073adc
+	bl OS_EnableIrqMask
 	adds r0, r7, #0
 	blx OS_RestoreInterrupts
 	bl func_0207b794

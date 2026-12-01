@@ -3476,8 +3476,8 @@ data_0203e4bc: @ 0x0203e4bc
 data_0203e4c0: @ 0x0203e4c0
 	.word func_0203e390
 
-	thumb_func_start func_0203e4c4
-func_0203e4c4: @ 0x0203e4c4
+	thumb_func_start NitroStartUp
+NitroStartUp: @ 0x0203e4c4
 	ldr r3, data_0203e4cc @ =0x0201fbed
 	movs r0, #0
 	adds r1, r0, #0
@@ -5692,19 +5692,19 @@ func_0203f3e4: @ 0x0203f3e4
 	bl func_0201b58c
 	ldr r1, data_0203f6a4 @ =0x01fff66c
 	movs r0, #1
-	bl func_020739d4
+	bl OS_SetIrqFunction
 	ldr r1, data_0203f6a8 @ =0x01fff6d8
 	movs r0, #2
-	bl func_020739d4
+	bl OS_SetIrqFunction
 	movs r0, #2
 	ldr r1, data_0203f6ac @ =0x0203f9c9
 	lsls r0, r0, #0xc
-	bl func_020739d4
+	bl OS_SetIrqFunction
 	ldr r1, data_0203f6b0 @ =0x0203f99d
 	movs r0, #4
-	bl func_020739d4
+	bl OS_SetIrqFunction
 	ldr r0, data_0203f67c @ =0x00002001
-	bl func_02073adc
+	bl OS_EnableIrqMask
 	movs r0, #1
 	bl func_02071258
 	ldr r0, data_0203f6b4 @ =0x0203fa2d
@@ -5949,11 +5949,11 @@ data_0203f6a0: @ 0x0203f6a0
 data_0203f6a4: @ 0x0203f6a4
 	.word func_01fff66c
 data_0203f6a8: @ 0x0203f6a8
-	.word func_01fff6d8
+	.word Game_HBlankIrq
 data_0203f6ac: @ 0x0203f6ac
-	.word func_0203f9c8
+	.word Game_SlotIrq
 data_0203f6b0: @ 0x0203f6b0
-	.word func_0203f99c
+	.word Game_VCountIrq
 data_0203f6b4: @ 0x0203f6b4
 	.word func_0203fa2c
 data_0203f6b8: @ 0x0203f6b8
@@ -6315,8 +6315,8 @@ func_0203f990: @ 0x0203f990
 data_0203f998: @ 0x0203f998
 	.word 0x020d3528
 
-	thumb_func_start func_0203f99c
-func_0203f99c: @ 0x0203f99c
+	thumb_func_start Game_VCountIrq
+Game_VCountIrq: @ 0x0203f99c
 	push {r3, lr}
 	ldr r0, data_0203f9bc @ =0x027e0be0
 	ldr r0, [r0]
@@ -6341,8 +6341,8 @@ data_0203f9c0: @ 0x0203f9c0
 data_0203f9c4: @ 0x0203f9c4
 	.word 0x00003ff8
 
-	thumb_func_start func_0203f9c8
-func_0203f9c8: @ 0x0203f9c8
+	thumb_func_start Game_SlotIrq
+Game_SlotIrq: @ 0x0203f9c8
 	ldr r3, data_0203f9d8 @ =0x027e0000
 	ldr r1, data_0203f9dc @ =0x00003ff8
 	movs r0, #2

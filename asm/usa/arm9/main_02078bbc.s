@@ -2825,13 +2825,13 @@ func_0207a170: @ 0x0207a170
 	movs r0, #2
 	ldr r1, data_0207a284 @ =0x0207a0d5
 	lsls r0, r0, #0x12
-	bl func_020722e4
+	bl OS_SetIrqFunction
 	movs r0, #2
 	lsls r0, r0, #0x12
 	bl func_02072434
 	movs r0, #2
 	lsls r0, r0, #0x12
-	bl func_020723ec
+	bl OS_EnableIrqMask
 	adds r0, r7, #0
 	blx OS_RestoreInterrupts
 	bl func_0207a098
@@ -3405,8 +3405,8 @@ func_0207a668: @ 0x0207a668
 data_0207a698: @ 0x0207a698
 	.word 0x020dafc0
 
-	thumb_func_start func_0207a69c
-func_0207a69c: @ 0x0207a69c
+	thumb_func_start CARD_SetPulledOutCallback
+CARD_SetPulledOutCallback: @ 0x0207a69c
 	ldr r1, data_0207a6a4 @ =0x020dafc0
 	str r0, [r1, #4]
 	bx lr

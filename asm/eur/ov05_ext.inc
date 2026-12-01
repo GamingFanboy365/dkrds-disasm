@@ -167,10 +167,10 @@
 	.thumb_set func_020733d8, 0x020733d9
 	.thumb_set func_02073414, 0x02073415
 	.thumb_set func_0207348c, 0x0207348d
-	.thumb_set func_020739d4, 0x020739d5
+	.thumb_set OS_SetIrqFunction, 0x020739d5
 	.thumb_set func_02073a30, 0x02073a31
 	.thumb_set func_02073abc, 0x02073abd
-	.thumb_set func_02073adc, 0x02073add
+	.thumb_set OS_EnableIrqMask, 0x02073add
 	.thumb_set func_02073b00, 0x02073b01
 	.thumb_set func_02073b24, 0x02073b25
 	.set OS_GetLockID, 0x02073d70

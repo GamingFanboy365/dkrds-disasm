@@ -3269,8 +3269,8 @@ data_0203e15c: @ 0x0203e15c
 data_0203e160: @ 0x0203e160
 	.word func_0203e030
 
-	thumb_func_start func_0203e164
-func_0203e164: @ 0x0203e164
+	thumb_func_start NitroStartUp
+NitroStartUp: @ 0x0203e164
 	ldr r3, data_0203e16c @ =0x0201f8c1
 	movs r0, #0
 	adds r1, r0, #0
@@ -5433,8 +5433,8 @@ data_0203f070: @ 0x0203f070
 data_0203f074: @ 0x0203f074
 	.word 0x020d0f90
 
-	thumb_func_start func_0203f078
-func_0203f078: @ 0x0203f078
+	thumb_func_start Game_Init
+Game_Init: @ 0x0203f078
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, data_0203f310 @ =0x00002001
 	bl func_02072410
@@ -5479,23 +5479,23 @@ func_0203f078: @ 0x0203f078
 	bl func_0201b26c
 	ldr r1, data_0203f338 @ =0x01fff66c
 	movs r0, #1
-	bl func_020722e4
+	bl OS_SetIrqFunction
 	ldr r1, data_0203f33c @ =0x01fff6d8
 	movs r0, #2
-	bl func_020722e4
+	bl OS_SetIrqFunction
 	movs r0, #2
 	ldr r1, data_0203f340 @ =0x0203f659
 	lsls r0, r0, #0xc
-	bl func_020722e4
+	bl OS_SetIrqFunction
 	ldr r1, data_0203f344 @ =0x0203f62d
 	movs r0, #4
-	bl func_020722e4
+	bl OS_SetIrqFunction
 	ldr r0, data_0203f310 @ =0x00002001
-	bl func_020723ec
+	bl OS_EnableIrqMask
 	movs r0, #1
 	bl func_0206fb68
 	ldr r0, data_0203f348 @ =0x0203f6bd
-	bl func_0207a69c
+	bl CARD_SetPulledOutCallback
 	ldr r1, data_0203f34c @ =0x0203f735
 	ldr r0, data_0203f350 @ =0x020d0c04
 	movs r2, #0
@@ -5734,15 +5734,15 @@ data_0203f330: @ 0x0203f330
 data_0203f334: @ 0x0203f334
 	.word 0x027e0bf8
 data_0203f338: @ 0x0203f338
-	.word func_01fff66c
+	.word Game_VBlankIrq
 data_0203f33c: @ 0x0203f33c
-	.word func_01fff6d8
+	.word Game_HBlankIrq
 data_0203f340: @ 0x0203f340
-	.word func_0203f658
+	.word Game_SlotIrq
 data_0203f344: @ 0x0203f344
-	.word func_0203f62c
+	.word Game_VCountIrq
 data_0203f348: @ 0x0203f348
-	.word func_0203f6bc
+	.word Game_OnCardPulledOut
 data_0203f34c: @ 0x0203f34c
 	.word func_0203f734
 data_0203f350: @ 0x0203f350
@@ -6100,8 +6100,8 @@ Game_RequestScene: @ 0x0203f620
 data_0203f628: @ 0x0203f628
 	.word 0x020d0c04
 
-	thumb_func_start func_0203f62c
-func_0203f62c: @ 0x0203f62c
+	thumb_func_start Game_VCountIrq
+Game_VCountIrq: @ 0x0203f62c
 	push {r3, lr}
 	ldr r0, data_0203f64c @ =0x027e0bc8
 	ldr r0, [r0]
@@ -6126,8 +6126,8 @@ data_0203f650: @ 0x0203f650
 data_0203f654: @ 0x0203f654
 	.word 0x00003ff8
 
-	thumb_func_start func_0203f658
-func_0203f658: @ 0x0203f658
+	thumb_func_start Game_SlotIrq
+Game_SlotIrq: @ 0x0203f658
 	ldr r3, data_0203f668 @ =0x027e0000
 	ldr r1, data_0203f66c @ =0x00003ff8
 	movs r0, #2
@@ -6188,8 +6188,8 @@ data_0203f6b4: @ 0x0203f6b4
 data_0203f6b8: @ 0x0203f6b8
 	.word 0x020d0c04
 
-	thumb_func_start func_0203f6bc
-func_0203f6bc: @ 0x0203f6bc
+	thumb_func_start Game_OnCardPulledOut
+Game_OnCardPulledOut: @ 0x0203f6bc
 	push {r3, lr}
 	ldr r0, data_0203f6d0 @ =0x020d0c04
 	ldrb r0, [r0, #3]

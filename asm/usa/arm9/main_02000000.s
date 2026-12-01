@@ -306,9 +306,9 @@ _start: @ 0x02000800
 	add r1, r1, #0x3c
 	ldr r0, data_02000930 @ =0x01fff868
 	str r0, [r1]
-	bl func_02089fc0
-	blx func_0203e164
-	blx func_0208ad54
+	bl _fp_init
+	blx NitroStartUp
+	blx __call_static_initializers
 	ldr r1, data_02000934 @ =0x02003001
 	ldr lr, data_02000938 @ =0xffff0000
 	tst sp, #4
@@ -327,9 +327,9 @@ data_02000928: @ 0x02000928
 data_0200092c: @ 0x0200092c
 	.word 0x027fff9c
 data_02000930: @ 0x02000930
-	.word func_01fff868
+	.word OS_IrqHandler
 data_02000934: @ 0x02000934
-	.word func_02003000
+	.word NitroMain
 data_02000938: @ 0x02000938
 	.word 0xffff0000
 
@@ -3376,12 +3376,12 @@ func_020020fe: @ 0x020020fe
 	movs r0, r0
 	movs r0, r0
 
-	thumb_func_start func_02003000
-func_02003000: @ 0x02003000
+	thumb_func_start NitroMain
+NitroMain: @ 0x02003000
 	ldr r3, data_02003004 @ =0x0203f079
 	bx r3
 data_02003004: @ 0x02003004
-	.word func_0203f078
+	.word Game_Init
 
 	thumb_func_start func_02003008
 func_02003008: @ 0x02003008

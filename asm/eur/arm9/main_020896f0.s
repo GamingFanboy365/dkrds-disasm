@@ -3034,8 +3034,8 @@ func_0208c43c: @ 0x0208c43c
 .L0208c452:
 	pop {r3, pc}
 
-	thumb_func_start func_0208c454
-func_0208c454: @ 0x0208c454
+	thumb_func_start __call_static_initializers
+__call_static_initializers: @ 0x0208c454
 	push {r4, lr}
 	ldr r4, data_0208c46c @ =0x020949ac
 	b .L0208c45e
@@ -3880,7 +3880,7 @@ data_0208caf0: @ 0x0208caf0
 	.word 0x00400f80, func_0208c22c, 0x00000034, data_0208ca54
 	.word func_0208c260, 0x0000010e, data_0208ca5c, func_0208c3a8
 	.word 0x00000095, 0x00700380, func_0208c43c, 0x00000019
-	.word 0x00100080, func_0208c454, 0x0000001d, 0x00100180
+	.word 0x00100080, __call_static_initializers, 0x0000001d, 0x00100180
 	.word func_0208c470, 0x00000029, 0x00200380, func_0208c498
 	.word 0x00000038, data_0208ca64, func_0208c4d0, 0x00000094
 	.word data_0208ca78, func_0208c564, 0x0000008a, data_0208ca8c

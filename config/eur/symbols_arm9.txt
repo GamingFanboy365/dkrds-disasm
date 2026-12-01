@@ -161,7 +161,7 @@ func_01fff5fc 0x01fff5fc thumb
 func_01fff630 0x01fff630 thumb
 func_01fff648 0x01fff648 thumb
 func_01fff66c 0x01fff66c arm
-func_01fff6d8 0x01fff6d8 arm
+Game_HBlankIrq 0x01fff6d8 arm
 func_01fff718 0x01fff718 arm
 func_01fff76c 0x01fff76c arm
 func_01fff790 0x01fff790 arm
@@ -173,7 +173,7 @@ func_01fff7f4 0x01fff7f4 arm
 func_01fff800 0x01fff800 arm
 func_01fff80c 0x01fff80c arm
 G3B_UpdateGXDLInfo 0x01fff824 arm
-func_01fff868 0x01fff868 arm
+OS_IrqHandler 0x01fff868 arm
 func_01fff8c4 0x01fff8c4 arm
 func_01fffa20 0x01fffa20 thumb
 OS_EnableInterrupts 0x01fffa54 arm
@@ -2834,7 +2834,7 @@ func_0203e35c 0x0203e35c thumb
 func_0203e390 0x0203e390 thumb
 func_0203e490 0x0203e490 thumb
 func_0203e4a8 0x0203e4a8 thumb
-func_0203e4c4 0x0203e4c4 thumb
+NitroStartUp 0x0203e4c4 thumb
 func_0203e4d0 0x0203e4d0 thumb
 func_0203e590 0x0203e590 thumb
 func_0203e5f0 0x0203e5f0 thumb
@@ -2883,8 +2883,8 @@ func_0203f704 0x0203f704 thumb
 func_0203f978 0x0203f978 thumb
 func_0203f984 0x0203f984 thumb
 func_0203f990 0x0203f990 thumb
-func_0203f99c 0x0203f99c thumb
-func_0203f9c8 0x0203f9c8 thumb
+Game_VCountIrq 0x0203f99c thumb
+Game_SlotIrq 0x0203f9c8 thumb
 func_0203f9e0 0x0203f9e0 thumb
 func_0203fa2c 0x0203fa2c thumb
 func_0203fa44 0x0203fa44 thumb
@@ -5022,11 +5022,11 @@ func_020739a0 0x020739a0 thumb
 func_020739ac 0x020739ac thumb
 func_020739b8 0x020739b8 thumb
 func_020739c4 0x020739c4 thumb
-func_020739d4 0x020739d4 thumb
+OS_SetIrqFunction 0x020739d4 thumb
 func_02073a30 0x02073a30 thumb
 func_02073a8c 0x02073a8c thumb
 func_02073abc 0x02073abc thumb
-func_02073adc 0x02073adc thumb
+OS_EnableIrqMask 0x02073adc thumb
 func_02073b00 0x02073b00 thumb
 func_02073b24 0x02073b24 thumb
 func_02073b44 0x02073b44 thumb
@@ -5844,7 +5844,7 @@ func_0208c260 0x0208c260 thumb
 func_0208c370 0x0208c370 thumb
 func_0208c3a8 0x0208c3a8 thumb
 func_0208c43c 0x0208c43c thumb
-func_0208c454 0x0208c454 thumb
+__call_static_initializers 0x0208c454 thumb
 func_0208c470 0x0208c470 thumb
 func_0208c498 0x0208c498 thumb
 func_0208c4d0 0x0208c4d0 thumb

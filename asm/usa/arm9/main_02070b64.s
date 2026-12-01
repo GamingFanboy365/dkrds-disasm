@@ -3081,8 +3081,8 @@ func_020722d4: @ 0x020722d4
 data_020722e0: @ 0x020722e0
 	.word 0x027e0c68
 
-	thumb_func_start func_020722e4
-func_020722e4: @ 0x020722e4
+	thumb_func_start OS_SetIrqFunction
+OS_SetIrqFunction: @ 0x020722e4
 	push {r4, r5, r6, r7}
 	movs r4, #0
 	ldr r5, data_02072338 @ =0x027e000c
@@ -3202,7 +3202,7 @@ func_0207239c: @ 0x0207239c
 	adds r1, r0, #3
 	adds r0, r2, #0
 	lsls r0, r1
-	bl func_020723ec
+	bl OS_EnableIrqMask
 	ldr r0, data_020723c8 @ =0x020d85b4
 	movs r1, #1
 	str r1, [r0, r4]
@@ -3233,8 +3233,8 @@ func_020723cc: @ 0x020723cc
 data_020723e8: @ 0x020723e8
 	.word 0x04000208
 
-	thumb_func_start func_020723ec
-func_020723ec: @ 0x020723ec
+	thumb_func_start OS_EnableIrqMask
+OS_EnableIrqMask: @ 0x020723ec
 	push {r3, r4}
 	ldr r4, data_0207240c @ =0x04000208
 	movs r1, #0
@@ -7145,9 +7145,9 @@ func_02074148: @ 0x02074148
 	strh r0, [r1]
 	ldr r1, data_02074190 @ =0x020741a1
 	movs r0, #8
-	bl func_020722e4
+	bl OS_SetIrqFunction
 	movs r0, #8
-	bl func_020723ec
+	bl OS_EnableIrqMask
 	ldr r0, data_02074188 @ =0x020d891c
 	movs r1, #0
 	str r1, [r0, #4]
@@ -7318,7 +7318,7 @@ func_02074260: @ 0x02074260
 	movs r0, #0xc1
 	strh r0, [r1, #2]
 	movs r0, #0x10
-	bl func_020723ec
+	bl OS_EnableIrqMask
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 data_020742b8: @ 0x020742b8
