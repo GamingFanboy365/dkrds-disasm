@@ -3217,8 +3217,8 @@ data_0201d980: @ 0x0201d980
 data_0201d984: @ 0x0201d984
 	.word 0x020d072c
 
-	thumb_func_start func_0201d988
-func_0201d988: @ 0x0201d988
+	thumb_func_start Sound_PlaySE
+Sound_PlaySE: @ 0x0201d988
 	push {r4, lr}
 	sub sp, #0x10
 	movs r4, #0x40

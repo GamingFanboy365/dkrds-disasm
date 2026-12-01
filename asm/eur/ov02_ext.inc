@@ -63,9 +63,9 @@
 	.thumb_set func_02003eb4, 0x02003eb5
 	.set func_02003ec8, 0x02003ec8
 	.type func_02003ec8, %function
-	.set func_02003ee0, 0x02003ee0
-	.type func_02003ee0, %function
-	.thumb_set func_02004030, 0x02004031
+	.set AnimTimer_Update, 0x02003ee0
+	.type AnimTimer_Update, %function
+	.thumb_set AnimPlayer_Init, 0x02004031
 	.thumb_set func_02004050, 0x02004051
 	.thumb_set func_020040d4, 0x020040d5
 	.thumb_set AnimPlayer_Play, 0x02004151
@@ -197,7 +197,7 @@
 	.thumb_set func_02011f98, 0x02011f99
 	.thumb_set func_02011fb8, 0x02011fb9
 	.thumb_set func_02012008, 0x02012009
-	.thumb_set func_0201202c, 0x0201202d
+	.thumb_set ModelInstance_DrawAnimated, 0x0201202d
 	.thumb_set func_020120b8, 0x020120b9
 	.thumb_set func_02012108, 0x02012109
 	.thumb_set func_0201213c, 0x0201213d
@@ -307,7 +307,7 @@
 	.thumb_set func_0201d2c0, 0x0201d2c1
 	.thumb_set func_0201d308, 0x0201d309
 	.thumb_set func_0201d384, 0x0201d385
-	.thumb_set func_0201dcb4, 0x0201dcb5
+	.thumb_set Sound_PlaySE, 0x0201dcb5
 	.thumb_set func_0201dd04, 0x0201dd05
 	.thumb_set func_0201dff4, 0x0201dff5
 	.thumb_set func_0201e054, 0x0201e055

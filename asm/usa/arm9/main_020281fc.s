@@ -779,7 +779,7 @@ func_02028744: @ 0x02028744
 	adds r1, r5, #0
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	movs r1, #0x46
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -1364,7 +1364,7 @@ func_02028c18: @ 0x02028c18
 	movs r0, #0x35
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 .L02028c3e:
 	ldr r0, [r4, #0x24]
 	movs r1, #0x47
@@ -1407,7 +1407,7 @@ func_02028c80: @ 0x02028c80
 	movs r0, #0x39
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	adds r1, r4, #0
 	adds r1, #0xcc
 	str r0, [r1]
@@ -1861,7 +1861,7 @@ func_02028fbc: @ 0x02028fbc
 	bl func_0203aaa8
 	ldr r0, data_02029038 @ =0x00000708
 	adds r0, r4, r0
-	bl func_02004040
+	bl AnimPlayer_Init
 	adds r0, r4, #0
 	ldr r2, [r0]
 	movs r1, #0
@@ -3251,7 +3251,7 @@ func_020297c8: @ 0x020297c8
 	lsls r1, r1, #0xc
 	movs r2, #0x7f
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	ldr r1, data_02029b18 @ =0x00001058
 	str r0, [r5, r1]
 	ldr r0, [r5, r1]
@@ -3720,7 +3720,7 @@ func_02029d9c: @ 0x02029d9c
 	adds r1, #0xc
 	adds r2, r5, r2
 	add r3, sp, #0xc
-	bl func_02012038
+	bl ModelInstance_DrawAnimated
 .L02029e4a:
 	add r0, sp, #0xc
 	bl func_01ffc7fc
@@ -6837,7 +6837,7 @@ func_0202b5c4: @ 0x0202b5c4
 	movs r0, #0x2d
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	adds r0, r4, #0
 	movs r1, #8
 	adds r0, #0xfc

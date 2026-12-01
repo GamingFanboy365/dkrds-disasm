@@ -5435,26 +5435,26 @@ func_02003ee8: @ 0x02003ee8
 	ldrh r0, [r0, #6]
 	bx lr
 
-	arm_func_start func_02003ef0
-func_02003ef0: @ 0x02003ef0
+	arm_func_start AnimTimer_Update
+AnimTimer_Update: @ 0x02003ef0
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	mov r4, r2
-	bl func_02003f2c
+	bl AnimTimer_SetMode
 	mov r0, r5
 	mov r1, r4
-	bl func_02003f4c
+	bl AnimTimer_SetSpeed
 	ldr r2, [r5, #8]
 	ldr r1, [r5, #0xc]
 	mov r0, r5
 	add r1, r2, r1
 	mov r2, #1
-	bl func_02003f7c
+	bl AnimTimer_Step
 	str r0, [r5, #8]
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_02003f2c
-func_02003f2c: @ 0x02003f2c
+	arm_func_start AnimTimer_SetMode
+AnimTimer_SetMode: @ 0x02003f2c
 	ldrh r2, [r0]
 	cmp r1, r2
 	bxeq lr
@@ -5464,8 +5464,8 @@ func_02003f2c: @ 0x02003f2c
 	strh r1, [r0, #2]
 	bx lr
 
-	arm_func_start func_02003f4c
-func_02003f4c: @ 0x02003f4c
+	arm_func_start AnimTimer_SetSpeed
+AnimTimer_SetSpeed: @ 0x02003f4c
 	ldrh r2, [r0, #2]
 	ldrh r3, [r0]
 	tst r2, #1
@@ -5479,8 +5479,8 @@ func_02003f4c: @ 0x02003f4c
 	strh r2, [r0, #2]
 	bx lr
 
-	arm_func_start func_02003f7c
-func_02003f7c: @ 0x02003f7c
+	arm_func_start AnimTimer_Step
+AnimTimer_Step: @ 0x02003f7c
 	push {r4, r5}
 	ldrh r3, [r0, #6]
 	ldrh r4, [r0]

@@ -3562,8 +3562,8 @@ data_0201dcac: @ 0x0201dcac
 data_0201dcb0: @ 0x0201dcb0
 	.word 0x020d304c
 
-	thumb_func_start func_0201dcb4
-func_0201dcb4: @ 0x0201dcb4
+	thumb_func_start Sound_PlaySE
+Sound_PlaySE: @ 0x0201dcb4
 	push {r4, lr}
 	sub sp, #0x10
 	movs r4, #0x40

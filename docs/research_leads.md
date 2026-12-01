@@ -69,7 +69,10 @@ open lead.
    - Two Yoshi voice clips at a much higher sample rate than the rest.
    - An unused short jingle.
    - An announcer line for "DK Island", suggesting the DS-only tracks
-     once had their own Adventure-mode area.
+     once had their own Adventure-mode area. **Partly verified**: it is
+     `SE_dk_island` (sound effect 283); the hub-world announcer switch only
+     covers the five Adventure worlds and never selects it (see
+     `docs/sound.md`).
    - The N64 music for the Future Fun Land Wizpig-defeated cutscene is
      present but unused.
    - Some sequences (notably Darkmoon Caverns) contain notes for

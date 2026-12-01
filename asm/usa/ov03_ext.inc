@@ -80,7 +80,7 @@
 	.type func_02003ed8, %function
 	.set func_02003ee8, 0x02003ee8
 	.type func_02003ee8, %function
-	.thumb_set func_02004040, 0x02004041
+	.thumb_set AnimPlayer_Init, 0x02004041
 	.thumb_set func_02004100, 0x02004101
 	.thumb_set func_02004114, 0x02004115
 	.thumb_set AnimPlayer_PlayId, 0x0200421d
@@ -169,7 +169,7 @@
 	.thumb_set func_02011f40, 0x02011f41
 	.thumb_set func_02011f4c, 0x02011f4d
 	.thumb_set func_02012014, 0x02012015
-	.thumb_set func_02012038, 0x02012039
+	.thumb_set ModelInstance_DrawAnimated, 0x02012039
 	.thumb_set func_020120c4, 0x020120c5
 	.thumb_set func_02012f34, 0x02012f35
 	.thumb_set func_02012f84, 0x02012f85
@@ -247,7 +247,7 @@
 	.thumb_set func_0201d0d8, 0x0201d0d9
 	.thumb_set func_0201d72c, 0x0201d72d
 	.thumb_set func_0201d778, 0x0201d779
-	.thumb_set func_0201d988, 0x0201d989
+	.thumb_set Sound_PlaySE, 0x0201d989
 	.thumb_set func_0201d9d8, 0x0201d9d9
 	.thumb_set func_0201dcc8, 0x0201dcc9
 	.thumb_set func_0201dd28, 0x0201dd29

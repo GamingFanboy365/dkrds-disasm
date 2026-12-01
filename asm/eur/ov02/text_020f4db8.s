@@ -4680,7 +4680,7 @@ ov02_func_020f7134: @ 0x020f7134
 	movs r0, #0x1a
 	lsls r1, r1, #0xc
 	adds r3, r2, #0
-	bl func_0201dcb4
+	bl Sound_PlaySE
 	movs r1, #2
 	ldr r0, ov02_data_020f71f4 @ =0x00000568
 	lsls r1, r1, #0xa
@@ -7708,7 +7708,7 @@ ov02_func_020f88c0: @ 0x020f88c0
 	movs r2, #0
 	lsls r1, r0, #8
 	adds r3, r2, #0
-	bl func_0201dcb4
+	bl Sound_PlaySE
 	ldr r0, ov02_data_020f89b4 @ =0x0000142c
 	movs r1, #5
 	strh r1, [r4, r0]

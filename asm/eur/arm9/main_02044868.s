@@ -29,7 +29,7 @@ func_02044888: @ 0x02044888
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201dcb4
+	bl Sound_PlaySE
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_0204489c: @ 0x0204489c
@@ -43,7 +43,7 @@ func_020448a0: @ 0x020448a0
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201dcb4
+	bl Sound_PlaySE
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_020448b4: @ 0x020448b4
@@ -57,7 +57,7 @@ func_020448b8: @ 0x020448b8
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201dcb4
+	bl Sound_PlaySE
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
@@ -69,7 +69,7 @@ func_020448cc: @ 0x020448cc
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201dcb4
+	bl Sound_PlaySE
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
@@ -81,7 +81,7 @@ func_020448e0: @ 0x020448e0
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201dcb4
+	bl Sound_PlaySE
 	pop {r3, pc}
 	.byte 0x00, 0x00
 

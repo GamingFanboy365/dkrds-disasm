@@ -3621,8 +3621,8 @@ func_02012014: @ 0x02012014
 	bl func_02070e4c
 	pop {r4, pc}
 
-	thumb_func_start func_02012038
-func_02012038: @ 0x02012038
+	thumb_func_start ModelInstance_DrawAnimated
+ModelInstance_DrawAnimated: @ 0x02012038
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x30
 	adds r7, r1, #0
@@ -3716,7 +3716,7 @@ func_020120c4: @ 0x020120c4
 	ldr r3, [sp, #0x18]
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl func_02012038
+	bl ModelInstance_DrawAnimated
 	cmp r4, #0
 	beq .L02012110
 	ldr r0, [r5, #0x1c]

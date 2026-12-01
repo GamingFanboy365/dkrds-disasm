@@ -5469,7 +5469,7 @@ func_0201a8b0: @ 0x0201a8b0
 	ldr r2, data_0201a92c @ =0x0000059a
 	adds r0, #0x58
 	movs r1, #4
-	blx func_02003ee0
+	blx AnimTimer_Update
 	adds r0, r4, #0
 	adds r0, #0x58
 	blx func_02003ec8
@@ -5537,7 +5537,7 @@ func_0201a934: @ 0x0201a934
 	adds r1, r4, #0
 	add r2, sp, #0x18
 	add r3, sp, #4
-	bl func_0201202c
+	bl ModelInstance_DrawAnimated
 	add r0, sp, #4
 	bl func_01ffc7fc
 	movs r0, #0x24
@@ -5715,7 +5715,7 @@ func_0201aa88: @ 0x0201aa88
 	adds r1, r4, #0
 	adds r2, #0x54
 	add r3, sp, #0
-	bl func_0201202c
+	bl ModelInstance_DrawAnimated
 	adds r0, r5, #0
 	adds r0, #0x84
 	ldr r1, [r0]

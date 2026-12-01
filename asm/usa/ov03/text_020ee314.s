@@ -378,7 +378,7 @@ ov03_func_020ee5ac: @ 0x020ee5ac
 	movs r0, #0x25
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	ldr r1, ov03_data_020ee62c @ =0xfffff800
 	bl func_0201de70
 	adds r0, r4, #0
@@ -550,7 +550,7 @@ ov03_func_020ee6ec: @ 0x020ee6ec
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	ldr r3, ov03_data_020ee760 @ =0x020f06e8
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -1479,7 +1479,7 @@ ov03_func_020eee28: @ 0x020eee28
 	movs r0, #0x35
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 .Lov03_020eee4c:
 	adds r0, r4, #0
 	bl ov03_func_020eee58
@@ -1515,7 +1515,7 @@ ov03_func_020eee58: @ 0x020eee58
 	movs r0, #0x35
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 .Lov03_020eee8e:
 	ldr r0, [r4, #0x24]
 	movs r1, #0x47
@@ -1758,7 +1758,7 @@ ov03_func_020ef000: @ 0x020ef000
 	movs r0, #0x46
 	movs r2, #2
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	movs r1, #0x73
 	lsls r1, r1, #2
 	add sp, #4
@@ -2089,7 +2089,7 @@ ov03_func_020ef288: @ 0x020ef288
 	movs r0, #0x17
 	movs r2, #2
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	movs r1, #0x53
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -2315,7 +2315,7 @@ ov03_func_020ef430: @ 0x020ef430
 	movs r0, #0x17
 	movs r2, #2
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	movs r1, #0x53
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -2731,7 +2731,7 @@ ov03_func_020ef728: @ 0x020ef728
 	adds r1, r4, #0
 	adds r2, #0xec
 	add r3, sp, #0x58
-	bl func_02012038
+	bl ModelInstance_DrawAnimated
 	adds r5, #0xc8
 	adds r0, r5, #0
 	add r1, sp, #0x58

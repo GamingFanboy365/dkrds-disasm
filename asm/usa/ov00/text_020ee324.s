@@ -1620,7 +1620,7 @@ ov00_func_020eefa4: @ 0x020eefa4
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 .Lov00_020eefe6:
 	ldr r3, ov00_data_020ef0f4 @ =0x027e0c28
 	lsls r2, r4, #2
@@ -4595,7 +4595,7 @@ ov00_func_020f0c54: @ 0x020f0c54
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	movs r1, #0x71
 	lsls r1, r1, #4
 	ldr r0, [r5, r1]
@@ -4617,7 +4617,7 @@ ov00_func_020f0c54: @ 0x020f0c54
 	movs r0, #0xcd
 	movs r2, #3
 	movs r3, #1
-	bl func_0201d988
+	bl Sound_PlaySE
 	movs r1, #0x71
 	lsls r1, r1, #4
 	str r0, [r5, r1]
@@ -5047,7 +5047,7 @@ ov00_func_020f0f9c: @ 0x020f0f9c
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 .Lov00_020f10d6:
 	ldr r0, ov00_data_020f11e8 @ =0x000006c4
 	strb r7, [r5, r0]
@@ -5955,7 +5955,7 @@ ov00_func_020f16fc: @ 0x020f16fc
 	movs r0, #0x64
 	lsls r1, r1, #0xc
 	adds r3, r2, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	movs r0, #1
 	strh r0, [r5]
 	b .Lov00_020f18e0
@@ -5993,7 +5993,7 @@ ov00_func_020f16fc: @ 0x020f16fc
 	movs r0, #0x63
 	lsls r1, r1, #0xc
 	adds r3, r2, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	movs r0, #3
 	str r0, [r5, #4]
 	b .Lov00_020f18e0
@@ -6263,7 +6263,7 @@ ov00_func_020f19c4: @ 0x020f19c4
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #1
-	bl func_0201d988
+	bl Sound_PlaySE
 	str r0, [r4, #0x30]
 	movs r1, #0
 	str r1, [r4, #0x34]
@@ -6276,7 +6276,7 @@ ov00_func_020f19c4: @ 0x020f19c4
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 .Lov00_020f1a98:
 	ldr r1, [r5, #0x28]
 	movs r0, #0x1c
@@ -7127,7 +7127,7 @@ ov00_func_020f211c: @ 0x020f211c
 	bl func_02011de8
 	adds r0, r4, #0
 	adds r0, #0x9c
-	bl func_02004040
+	bl AnimPlayer_Init
 	movs r0, #3
 	str r0, [sp]
 	ldr r0, ov00_data_020f2164 @ =0x00000333

@@ -162,3 +162,12 @@
 0x0200421c AnimPlayer_PlayId      # same, by asset ID
 0x020043d0 AnimPlayer_Advance
 0x020043f8 AnimPlayer_IsFinished
+# animation playback timer (per channel)
+0x02003ef0 AnimTimer_Update
+0x02003f2c AnimTimer_SetMode      # 2 = play once (clamp), 3 = loop, 4 = ping-pong
+0x02003f4c AnimTimer_SetSpeed
+0x02003f7c AnimTimer_Step
+0x02004040 AnimPlayer_Init
+0x02012038 ModelInstance_DrawAnimated # <= 29 skeleton nodes: ITCM fast path 0x01FFC508
+# sound
+0x0201d988 Sound_PlaySE           # (se, ...) default volume 0x40, pitch 0x1000

@@ -3437,7 +3437,7 @@ func_02021b0c: @ 0x02021b0c
 	adds r1, r4, #0
 	adds r2, #0x9c
 	add r3, sp, #0x38
-	bl func_0201202c
+	bl ModelInstance_DrawAnimated
 	add r0, sp, #0x38
 	bl func_01ffc7fc
 	movs r0, #0x6c
@@ -4680,7 +4680,7 @@ func_020224b8: @ 0x020224b8
 	adds r1, r4, #0
 	adds r2, #0xec
 	add r3, sp, #0x58
-	bl func_0201202c
+	bl ModelInstance_DrawAnimated
 	adds r5, #0xc8
 	adds r0, r5, #0
 	add r1, sp, #0x58
@@ -8162,7 +8162,7 @@ func_0202403c: @ 0x0202403c
 	movs r0, #0x47
 	movs r2, #2
 	movs r3, #0
-	bl func_0201dcb4
+	bl Sound_PlaySE
 	movs r1, #0x72
 	lsls r1, r1, #2
 	add sp, #4

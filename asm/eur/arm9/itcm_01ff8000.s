@@ -89,7 +89,7 @@ func_01ff821c: @ 0x01ff821c
 	add r1, r1, #0x1000
 	mov r0, sl
 	mov r2, #0
-	bl func_02003f6c
+	bl AnimTimer_Step
 	asr r1, r0, #0xc
 	ldr r2, [sl, #8]
 	ldr r0, data_01ff84cc @ =0x00000fff

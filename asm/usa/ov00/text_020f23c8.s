@@ -273,7 +273,7 @@ ov00_func_020f25e0: @ 0x020f25e0
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	movs r1, #1
 	movs r0, #0x1d
 	adds r2, r1, #0

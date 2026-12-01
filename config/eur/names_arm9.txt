@@ -151,3 +151,11 @@
 0x0200420c AnimPlayer_PlayId
 0x020043c0 AnimPlayer_Advance
 0x020043e8 AnimPlayer_IsFinished
+# propagated from usa arm9 by fingerprint
+0x02003ee0 AnimTimer_Update
+0x02003f1c AnimTimer_SetMode
+0x02003f3c AnimTimer_SetSpeed
+0x02003f6c AnimTimer_Step
+0x02004030 AnimPlayer_Init
+0x0201202c ModelInstance_DrawAnimated
+0x0201dcb4 Sound_PlaySE

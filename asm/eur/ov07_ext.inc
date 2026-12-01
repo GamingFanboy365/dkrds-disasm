@@ -66,7 +66,7 @@
 	.thumb_set func_0201c4cc, 0x0201c4cd
 	.thumb_set func_0201d308, 0x0201d309
 	.thumb_set func_0201d354, 0x0201d355
-	.thumb_set func_0201dcb4, 0x0201dcb5
+	.thumb_set Sound_PlaySE, 0x0201dcb5
 	.thumb_set func_0201dff4, 0x0201dff5
 	.thumb_set func_0201e054, 0x0201e055
 	.thumb_set func_0201fc88, 0x0201fc89

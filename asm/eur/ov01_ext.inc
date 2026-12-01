@@ -85,7 +85,7 @@
 	.type func_02003ed0, %function
 	.set func_02003ed8, 0x02003ed8
 	.type func_02003ed8, %function
-	.thumb_set func_02004030, 0x02004031
+	.thumb_set AnimPlayer_Init, 0x02004031
 	.thumb_set func_02004050, 0x02004051
 	.thumb_set func_020040f0, 0x020040f1
 	.thumb_set func_02004104, 0x02004105
@@ -192,7 +192,7 @@
 	.thumb_set func_02011fe4, 0x02011fe5
 	.thumb_set PlayerName_FlatToString, 0x02011ff9
 	.thumb_set func_02012008, 0x02012009
-	.thumb_set func_0201202c, 0x0201202d
+	.thumb_set ModelInstance_DrawAnimated, 0x0201202d
 	.thumb_set func_020120b8, 0x020120b9
 	.thumb_set func_02012f20, 0x02012f21
 	.thumb_set func_02012f30, 0x02012f31
@@ -306,7 +306,7 @@
 	.thumb_set func_0201d4a4, 0x0201d4a5
 	.thumb_set func_0201da58, 0x0201da59
 	.thumb_set func_0201daa4, 0x0201daa5
-	.thumb_set func_0201dcb4, 0x0201dcb5
+	.thumb_set Sound_PlaySE, 0x0201dcb5
 	.thumb_set func_0201dce4, 0x0201dce5
 	.thumb_set func_0201de68, 0x0201de69
 	.thumb_set func_0201dff4, 0x0201dff5

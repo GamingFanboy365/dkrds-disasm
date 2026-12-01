@@ -558,7 +558,7 @@ ov02_func_021015f8: @ 0x021015f8
 	movs r1, #4
 	adds r0, r4, r0
 	lsls r2, r1, #9
-	blx func_02003ee0
+	blx AnimTimer_Update
 	movs r0, #0x7b
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -671,7 +671,7 @@ ov02_func_02101798: @ 0x02101798
 	bl ModelInstance_Init
 	adds r0, r5, #0
 	adds r0, #0x9c
-	bl func_02004030
+	bl AnimPlayer_Init
 	movs r0, #4
 	str r0, [sp]
 	ldr r0, [r4, #8]

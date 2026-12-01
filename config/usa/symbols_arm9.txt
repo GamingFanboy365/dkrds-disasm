@@ -268,11 +268,11 @@ func_02003ec4 0x02003ec4 thumb
 func_02003ed8 0x02003ed8 arm
 func_02003ee0 0x02003ee0 arm
 func_02003ee8 0x02003ee8 arm
-func_02003ef0 0x02003ef0 arm
-func_02003f2c 0x02003f2c arm
-func_02003f4c 0x02003f4c arm
-func_02003f7c 0x02003f7c arm
-func_02004040 0x02004040 thumb
+AnimTimer_Update 0x02003ef0 arm
+AnimTimer_SetMode 0x02003f2c arm
+AnimTimer_SetSpeed 0x02003f4c arm
+AnimTimer_Step 0x02003f7c arm
+AnimPlayer_Init 0x02004040 thumb
 func_02004060 0x02004060 thumb
 func_020040a8 0x020040a8 thumb
 func_020040e4 0x020040e4 thumb
@@ -1048,7 +1048,7 @@ func_02011fc4 0x02011fc4 thumb
 func_02011ff0 0x02011ff0 thumb
 PlayerName_FlatToString 0x02012004 thumb
 func_02012014 0x02012014 thumb
-func_02012038 0x02012038 thumb
+ModelInstance_DrawAnimated 0x02012038 thumb
 func_020120c4 0x020120c4 thumb
 func_02012114 0x02012114 thumb
 func_02012148 0x02012148 thumb
@@ -1720,7 +1720,7 @@ func_0201d638 0x0201d638 thumb
 func_0201d704 0x0201d704 thumb
 func_0201d72c 0x0201d72c thumb
 func_0201d778 0x0201d778 thumb
-func_0201d988 0x0201d988 thumb
+Sound_PlaySE 0x0201d988 thumb
 func_0201d9a4 0x0201d9a4 thumb
 func_0201d9b8 0x0201d9b8 thumb
 func_0201d9d8 0x0201d9d8 thumb

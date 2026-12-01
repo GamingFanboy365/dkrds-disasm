@@ -6732,7 +6732,7 @@ ov07_func_02104da8: @ 0x02104da8
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	movs r0, #0x46
 	lsls r0, r0, #2
 	bl func_0201fdd4
@@ -6849,7 +6849,7 @@ ov07_data_0210515c: @ 0x0210515c
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	ldr r0, ov07_data_02105270 @ =0x000005a8
 	ldr r5, [r4, r0]
 	cmp r5, #0

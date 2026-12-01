@@ -6074,7 +6074,7 @@ func_020435ac: @ 0x020435ac
 	lsls r1, r1, #0xc
 	movs r2, #4
 	movs r3, #0
-	bl func_0201dcb4
+	bl Sound_PlaySE
 	ldr r0, data_0204362c @ =0x027e0ba4
 	movs r1, #0x73
 	ldr r0, [r0]
@@ -6229,7 +6229,7 @@ func_02043688: @ 0x02043688
 	movs r0, #0x45
 	movs r2, #3
 	movs r3, #0
-	bl func_0201dcb4
+	bl Sound_PlaySE
 .L02043744:
 	add sp, #0x10
 	pop {r4, pc}

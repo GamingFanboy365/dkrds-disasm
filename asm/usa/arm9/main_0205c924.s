@@ -3217,7 +3217,7 @@ func_0205e18c: @ 0x0205e18c
 	movs r0, #0x46
 	movs r2, #2
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	movs r1, #0xc3
 	lsls r1, r1, #2
 	add sp, #4

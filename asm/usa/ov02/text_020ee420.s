@@ -739,7 +739,7 @@ ov02_func_020eecd0: @ 0x020eecd0
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	ldr r1, ov02_data_020eefc0 @ =0x000007dc
 	str r0, [r5, r1]
 	b .Lov02_020eee60
@@ -749,7 +749,7 @@ ov02_func_020eecd0: @ 0x020eecd0
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	ldr r1, ov02_data_020eefc0 @ =0x000007dc
 	str r0, [r5, r1]
 	b .Lov02_020eee60
@@ -6045,7 +6045,7 @@ ov02_func_020f1bbc: @ 0x020f1bbc
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 .Lov02_020f1c0e:
 	ldr r1, [r5, #0x18]
 	cmp r1, #1
@@ -6074,7 +6074,7 @@ ov02_func_020f1bbc: @ 0x020f1bbc
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 .Lov02_020f1c4c:
 	ldr r0, [r5, #0x18]
 	cmp r0, #0
@@ -6118,7 +6118,7 @@ ov02_func_020f1bbc: @ 0x020f1bbc
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 .Lov02_020f1ca2:
 	ldr r0, [r5, #0x18]
 	adds3 r4, r4, 1

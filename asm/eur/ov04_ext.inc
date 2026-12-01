@@ -14,8 +14,8 @@
 	.type func_01fff76c, %function
 	.set func_02003ec8, 0x02003ec8
 	.type func_02003ec8, %function
-	.set func_02003ee0, 0x02003ee0
-	.type func_02003ee0, %function
+	.set AnimTimer_Update, 0x02003ee0
+	.type AnimTimer_Update, %function
 	.thumb_set func_02004d78, 0x02004d79
 	.thumb_set func_02004d8c, 0x02004d8d
 	.thumb_set func_02004e8c, 0x02004e8d

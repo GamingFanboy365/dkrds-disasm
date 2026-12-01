@@ -147,7 +147,7 @@ ov00_func_020f4e14: @ 0x020f4e14
 	bl func_02011ddc
 	adds r0, r4, #0
 	adds r0, #0x9c
-	bl func_02004030
+	bl AnimPlayer_Init
 	movs r0, #3
 	str r0, [sp]
 	ldr r0, ov00_data_020f4e5c @ =0x00000333
@@ -753,7 +753,7 @@ ov00_func_020f52d8: @ 0x020f52d8
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201dcb4
+	bl Sound_PlaySE
 	movs r1, #1
 	movs r0, #0x29
 	adds r2, r1, #0

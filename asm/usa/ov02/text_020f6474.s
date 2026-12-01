@@ -978,7 +978,7 @@ ov02_func_020f6b60: @ 0x020f6b60
 	movs r0, #0x1a
 	lsls r1, r1, #0xc
 	adds r3, r2, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	ldr r3, ov02_data_020f6bf0 @ =0x0210047c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}

@@ -7030,7 +7030,7 @@ func_0200f4c8: @ 0x0200f4c8
 	adds r0, r5, #0
 	adds r1, r6, #0
 	add r3, sp, #8
-	bl func_02012038
+	bl ModelInstance_DrawAnimated
 .L0200f50a:
 	add r0, sp, #8
 	bl func_01ffc7fc

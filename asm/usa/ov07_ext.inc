@@ -66,7 +66,7 @@
 	.thumb_set func_0201c1a0, 0x0201c1a1
 	.thumb_set func_0201cfdc, 0x0201cfdd
 	.thumb_set func_0201d028, 0x0201d029
-	.thumb_set func_0201d988, 0x0201d989
+	.thumb_set Sound_PlaySE, 0x0201d989
 	.thumb_set func_0201dcc8, 0x0201dcc9
 	.thumb_set func_0201dd28, 0x0201dd29
 	.thumb_set Heap_Alloc, 0x0201f95d

@@ -1023,7 +1023,7 @@ func_0204cdb0: @ 0x0204cdb0
 	asrs r0, r0, #0x10
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_0204cde0: @ 0x0204cde0
@@ -1867,7 +1867,7 @@ func_0204d398: @ 0x0204d398
 	lsls r1, r1, #0xa
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	b .L0204d5d2
 .L0204d56e:
 	adds r0, r4, #0
@@ -2145,7 +2145,7 @@ func_0204d728: @ 0x0204d728
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	adds r1, r4, #0
 	adds r1, #0xcc
 	str r0, [r1]
@@ -6848,7 +6848,7 @@ func_0204fc98: @ 0x0204fc98
 	lsls r1, r1, #0xc
 	movs r2, #4
 	movs r3, #0
-	bl func_0201d988
+	bl Sound_PlaySE
 	cmp r0, #0
 	beq .L0204fd10
 	movs r1, #1

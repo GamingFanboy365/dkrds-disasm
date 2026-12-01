@@ -1485,7 +1485,7 @@ ov00_func_020ed744: @ 0x020ed744
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201dcb4
+	bl Sound_PlaySE
 .Lov00_020ed7da:
 	ldr r0, ov00_data_020ed808 @ =0x027e0bac
 	ldr r1, [r7, r4]
@@ -1727,7 +1727,7 @@ ov00_func_020ed994: @ 0x020ed994
 	movs r0, #0xd2
 	movs r2, #3
 	movs r3, #0
-	bl func_0201dcb4
+	bl Sound_PlaySE
 	adds r1, r4, #0
 	adds r1, #0xec
 	ldr r1, [r1]
@@ -2133,7 +2133,7 @@ ov00_func_020edcc0: @ 0x020edcc0
 	movs r0, #0xd0
 	movs r2, #3
 	movs r3, #0
-	bl func_0201dcb4
+	bl Sound_PlaySE
 	adds r0, r4, #0
 	adds r0, #0xec
 	ldr r0, [r0]
@@ -2266,7 +2266,7 @@ ov00_func_020eddec: @ 0x020eddec
 	movs r0, #0x41
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004030
+	bl AnimPlayer_Init
 	movs r0, #3
 	str r0, [sp]
 	ldr r0, ov00_data_020ede98 @ =0x000004cd
@@ -2511,7 +2511,7 @@ ov00_func_020edfd4: @ 0x020edfd4
 	beq .Lov00_020edff6
 	adds r0, r5, #0
 	movs r1, #0
-	blx func_02003f3c
+	blx AnimTimer_SetSpeed
 .Lov00_020edff6:
 	adds r0, r5, #0
 	movs r1, #0
@@ -2533,7 +2533,7 @@ ov00_func_020ee000: @ 0x020ee000
 	beq .Lov00_020ee022
 	ldr r1, ov00_data_020ee024 @ =0x000004cd
 	adds r0, r5, #0
-	blx func_02003f3c
+	blx AnimTimer_SetSpeed
 .Lov00_020ee022:
 	pop {r3, r4, r5, pc}
 ov00_data_020ee024: @ 0x020ee024
@@ -3152,7 +3152,7 @@ ov00_func_020ee434: @ 0x020ee434
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201dcb4
+	bl Sound_PlaySE
 	b .Lov00_020ee52a
 .Lov00_020ee4e0:
 	ldr r3, ov00_data_020ee5c0 @ =0x027e0c10
@@ -4007,7 +4007,7 @@ ov00_func_020eea0c: @ 0x020eea0c
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
-	bl func_0201dcb4
+	bl Sound_PlaySE
 	movs r0, #6
 	movs r1, #0x3c
 	lsls r0, r0, #6
@@ -7601,7 +7601,7 @@ ov00_func_020f0770: @ 0x020f0770
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #1
-	bl func_0201dcb4
+	bl Sound_PlaySE
 	movs r1, #0x7b
 	lsls r1, r1, #4
 	str r0, [r5, r1]
@@ -7685,7 +7685,7 @@ ov00_func_020f0770: @ 0x020f0770
 	lsls r1, r1, #0xc
 	movs r2, #4
 	movs r3, #0
-	bl func_0201dcb4
+	bl Sound_PlaySE
 	b .Lov00_020f088e
 .Lov00_020f087c:
 	movs r0, #3
@@ -7694,7 +7694,7 @@ ov00_func_020f0770: @ 0x020f0770
 	lsls r1, r1, #0xc
 	movs r2, #4
 	movs r3, #0
-	bl func_0201dcb4
+	bl Sound_PlaySE
 .Lov00_020f088e:
 	ldr r1, ov00_data_020f0a9c @ =0x00000624
 	ldr r0, ov00_data_020f0aa0 @ =0x027e0c28

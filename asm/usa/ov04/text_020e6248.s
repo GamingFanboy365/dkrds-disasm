@@ -1546,7 +1546,7 @@ ov04_func_020e7348: @ 0x020e7348
 	adds r0, #0x58
 	movs r1, #3
 	lsls r2, r2, #0xc
-	blx func_02003ef0
+	blx AnimTimer_Update
 	adds r0, r4, #0
 	adds r0, #0x58
 	blx func_02003ed8
