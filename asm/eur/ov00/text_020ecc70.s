@@ -2666,7 +2666,7 @@ ov00_func_020ee0e8: @ 0x020ee0e8
 	ldr r0, [r4, r1]
 	adds r1, #8
 	ldr r1, [r4, r1]
-	bl func_02071028
+	bl FX_Atan2Idx
 	lsls r0, r0, #4
 	str r0, [r4, #0x3c]
 	adds r0, r4, #0
@@ -5439,7 +5439,7 @@ ov00_func_020ef4e8: @ 0x020ef4e8
 	movs r0, #1
 	movs r1, #4
 	adds r2, r0, #0
-	bl func_020712e4
+	bl GX_SetGraphicsMode
 	movs r0, #1
 	lsls r0, r0, #0x1a
 	adds r3, r0, #0
@@ -7633,7 +7633,7 @@ ov00_func_020f0770: @ 0x020f0770
 	subs r0, r1, r0
 	ldr r1, [r4, #0x20]
 	subs r1, r2, r1
-	bl func_02070f84
+	bl FX_Atan2
 	movs r1, #1
 	lsls r1, r1, #0xe
 	adds r6, r0, r1

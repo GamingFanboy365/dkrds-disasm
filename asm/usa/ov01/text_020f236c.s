@@ -3141,7 +3141,7 @@ ov01_func_020f47d4: @ 0x020f47d4
 	ldr r0, [r4, r1]
 	adds r1, #8
 	ldr r1, [r4, r1]
-	bl func_0206f938
+	bl FX_Atan2Idx
 	lsls r0, r0, #4
 	str r0, [r4, #0x3c]
 	movs r0, #0x2f
@@ -5315,7 +5315,7 @@ ov01_func_020f57f4: @ 0x020f57f4
 	ldr r0, [r4, r1]
 	subs3 r1, r1, 4
 	ldr r1, [r4, r1]
-	bl func_0206f938
+	bl FX_Atan2Idx
 	movs r2, #1
 	lsls r0, r0, #4
 	lsls r2, r2, #0x12

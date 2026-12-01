@@ -980,7 +980,7 @@ func_0202c7c0: @ 0x0202c7c0
 	adds r1, #8
 	ldr r1, [r5, r1]
 	rsbs r1, r1, #0
-	bl func_02071028
+	bl FX_Atan2Idx
 	movs r1, #0
 	movs r2, #0x5a
 	lsls r2, r2, #0x12
@@ -1203,7 +1203,7 @@ func_0202c9ac: @ 0x0202c9ac
 	adds r1, #8
 	ldr r1, [r4, r1]
 	rsbs r1, r1, #0
-	bl func_02071028
+	bl FX_Atan2Idx
 	movs r1, #0
 	movs r2, #0x5a
 	lsls r2, r2, #0x12
@@ -1306,7 +1306,7 @@ func_0202cab0: @ 0x0202cab0
 	adds r1, #8
 	ldr r1, [r4, r1]
 	rsbs r1, r1, #0
-	bl func_02071028
+	bl FX_Atan2Idx
 	movs r1, #0
 	movs r2, #0x5a
 	lsls r2, r2, #0x12
@@ -3619,7 +3619,7 @@ func_0202dd1c: @ 0x0202dd1c
 	asrs r1, r0, #6
 	ldr r0, data_0202de28 @ =0x0000059c
 	ldr r0, [r5, r0]
-	blx func_01ffc350
+	blx Math_Atan2
 	blx Math_Cos
 	adds r1, r0, #0
 	ldr r0, data_0202de2c @ =0x00000548
@@ -3797,7 +3797,7 @@ func_0202de9c: @ 0x0202de9c
 	asrs r1, r0, #6
 	ldr r0, data_0202ded8 @ =0x0000059c
 	ldr r0, [r5, r0]
-	blx func_01ffc350
+	blx Math_Atan2
 	blx Math_Sin
 	asrs r1, r0, #0x1f
 	eors r0, r1
@@ -3857,7 +3857,7 @@ func_0202df10: @ 0x0202df10
 	ldr r5, [r4, r0]
 	ldr r0, [sp]
 	rsbs r1, r1, #0
-	blx func_01ffc350
+	blx Math_Atan2
 	ldr r1, data_0202dfa8 @ =0x000fffff
 	ands r0, r1
 	subs r0, r0, r5
@@ -3958,7 +3958,7 @@ func_0202dfb4: @ 0x0202dfb4
 	ldr r0, [r5, r1]
 	subs r1, #8
 	ldr r1, [r5, r1]
-	bl func_02070f84
+	bl FX_Atan2
 	add r1, sp, #0
 	blx Math_SinCos
 	ldr r1, data_0202e054 @ =0x00000598
@@ -5701,7 +5701,7 @@ func_0202ecdc: @ 0x0202ecdc
 	adds r1, #8
 	ldr r1, [r4, r1]
 	rsbs r1, r1, #0
-	bl func_02071028
+	bl FX_Atan2Idx
 	movs r1, #0
 	movs r2, #0x5a
 	lsls r2, r2, #0x12

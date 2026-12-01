@@ -762,7 +762,7 @@ ov02_func_020f942c: @ 0x020f942c
 	ldr r3, [r4, r1]
 	ldr r1, [r4, r2]
 	subs r1, r3, r1
-	bl func_02071028
+	bl FX_Atan2Idx
 	movs r5, #0
 	str r0, [sp, #0xc]
 	cmp r7, #0

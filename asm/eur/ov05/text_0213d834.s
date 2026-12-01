@@ -467,7 +467,7 @@ ov05_func_0213db7c: @ 0x0213db7c
 	beq .Lov05_0213db82
 	movs r0, #4
 	ldr r1, ov05_data_0213dbb8 @ =0x0213db51
-	bl func_02077284
+	bl PXI_SetFifoRecvCallback
 	ldr r4, ov05_data_0213dbbc @ =0x00040000
 	movs r5, #7
 	movs r6, #0
@@ -533,7 +533,7 @@ ov05_func_0213dbf0: @ 0x0213dbf0
 	beq .Lov05_0213dbfc
 	movs r0, #4
 	ldr r1, ov05_data_0213dc38 @ =0x0213db51
-	bl func_02077284
+	bl PXI_SetFifoRecvCallback
 	adds r0, r4, #0
 	adds r1, r5, #0
 	blx DC_StoreRange
@@ -576,7 +576,7 @@ ov05_func_0213dc40: @ 0x0213dc40
 	beq .Lov05_0213dc52
 	movs r0, #4
 	ldr r1, ov05_data_0213dc90 @ =0x0213db51
-	bl func_02077284
+	bl PXI_SetFifoRecvCallback
 	movs r7, #1
 .Lov05_0213dc68:
 	adds r0, r7, #0

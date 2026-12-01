@@ -1091,13 +1091,13 @@ func_02059090: @ 0x02059090
 	subs r0, r2, r0
 	str r0, [sp, #0xc]
 	ldr r0, [sp, #0x14]
-	bl func_0206f894
+	bl FX_Atan2
 	str r0, [sp, #0x20]
 	ldr r0, [sp, #0xc]
 	ldr r1, [sp, #0x10]
 	lsls r0, r0, #0xc
 	lsls r1, r1, #0xc
-	bl func_0206f894
+	bl FX_Atan2
 	str r0, [sp, #0x24]
 	movs r2, #0x4a
 	movs r0, #0x18

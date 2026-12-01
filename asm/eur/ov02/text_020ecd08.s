@@ -3081,7 +3081,7 @@ ov02_func_020ee3f4: @ 0x020ee3f4
 	subs r0, r0, r1
 	ldr r1, [sp, #0x4c]
 	subs r1, r1, r2
-	bl func_02071028
+	bl FX_Atan2Idx
 	rsbs r1, r0, #0
 	movs r0, #1
 	lsls r0, r0, #0xe

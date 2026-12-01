@@ -114,7 +114,7 @@
 	.thumb_set func_02071258, 0x02071259
 	.thumb_set func_0207127c, 0x0207127d
 	.thumb_set func_020712a8, 0x020712a9
-	.thumb_set func_020712e4, 0x020712e5
+	.thumb_set GX_SetGraphicsMode, 0x020712e5
 	.thumb_set GXS_SetGraphicsMode, 0x02071331
 	.thumb_set func_02071344, 0x02071345
 	.thumb_set GX_SetBankForBG, 0x0207145d
@@ -171,7 +171,7 @@
 	.thumb_set func_02073a30, 0x02073a31
 	.thumb_set func_02073abc, 0x02073abd
 	.thumb_set OS_EnableIrqMask, 0x02073add
-	.thumb_set func_02073b00, 0x02073b01
+	.thumb_set OS_DisableIrqMask, 0x02073b01
 	.thumb_set func_02073b24, 0x02073b25
 	.set OS_GetLockID, 0x02073d70
 	.type OS_GetLockID, %function
@@ -227,7 +227,7 @@
 	.type MI_CpuCopy8, %function
 	.set MI_UncompressLZ8, 0x020764b4
 	.type MI_UncompressLZ8, %function
-	.thumb_set func_02077284, 0x02077285
+	.thumb_set PXI_SetFifoRecvCallback, 0x02077285
 	.thumb_set func_020772d0, 0x020772d1
 	.thumb_set func_02077f24, 0x02077f25
 	.thumb_set func_02077f68, 0x02077f69

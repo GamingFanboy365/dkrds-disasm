@@ -225,7 +225,7 @@
 	.set FX_Mul, 0x0207112c
 	.type FX_Mul, %function
 	.thumb_set func_020712a8, 0x020712a9
-	.thumb_set func_020712e4, 0x020712e5
+	.thumb_set GX_SetGraphicsMode, 0x020712e5
 	.thumb_set GXS_SetGraphicsMode, 0x02071331
 	.thumb_set G2x_SetBlendAlpha_, 0x020721ad
 	.thumb_set func_02072a40, 0x02072a41

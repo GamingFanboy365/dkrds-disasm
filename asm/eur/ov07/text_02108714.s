@@ -2639,7 +2639,7 @@ ov07_func_02109b74: @ 0x02109b74
 	movs r0, #1
 	movs r1, #0
 	adds r2, r0, #0
-	bl func_020712e4
+	bl GX_SetGraphicsMode
 	movs r0, #1
 	lsls r0, r0, #0x1a
 	ldr r2, [r0]

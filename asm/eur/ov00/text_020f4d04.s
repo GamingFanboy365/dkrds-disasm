@@ -6277,7 +6277,7 @@ ov00_data_020f7a28: @ 0x020f7a28
 	subs r0, r1, r0
 	ldr r1, [r4, #0xc]
 	subs r1, r2, r1
-	blx func_01ffc350
+	blx Math_Atan2
 	movs r1, #1
 	lsls r1, r1, #0x12
 	adds r0, r0, r1

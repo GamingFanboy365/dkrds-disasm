@@ -1825,7 +1825,7 @@ func_02086306: @ 0x02086306
 	subs r4, #0xc
 	ldr r1, data_02086578 @ =0x020a0d64
 	adds r0, r4, #0
-	bl func_02087248
+	bl wcscpy
 	add sp, #0x60
 	adds r0, r4, #0
 	pop {r3, r4, r5, r6, r7}
@@ -1847,12 +1847,12 @@ func_02086306: @ 0x02086306
 	bne .L02086396
 	ldr r1, data_0208657c @ =0x020a0d70
 	adds r0, r4, #0
-	bl func_02087248
+	bl wcscpy
 	b .L020863ba
 .L02086396:
 	ldr r1, data_02086580 @ =0x020a0d7c
 	adds r0, r4, #0
-	bl func_02087248
+	bl wcscpy
 	b .L020863ba
 .L020863a0:
 	ldr r0, [sp, #0xc]
@@ -1861,12 +1861,12 @@ func_02086306: @ 0x02086306
 	bne .L020863b2
 	ldr r1, data_02086584 @ =0x020a0d88
 	adds r0, r4, #0
-	bl func_02087248
+	bl wcscpy
 	b .L020863ba
 .L020863b2:
 	ldr r1, data_02086588 @ =0x020a0d90
 	adds r0, r4, #0
-	bl func_02087248
+	bl wcscpy
 .L020863ba:
 	add sp, #0x60
 	adds r0, r4, #0
@@ -1887,12 +1887,12 @@ func_02086306: @ 0x02086306
 	bne .L020863e4
 	ldr r1, data_0208658c @ =0x020a0d98
 	adds r0, r4, #0
-	bl func_02087248
+	bl wcscpy
 	b .L02086408
 .L020863e4:
 	ldr r1, data_02086590 @ =0x020a0da4
 	adds r0, r4, #0
-	bl func_02087248
+	bl wcscpy
 	b .L02086408
 .L020863ee:
 	ldr r0, [sp, #0xc]
@@ -1901,12 +1901,12 @@ func_02086306: @ 0x02086306
 	bne .L02086400
 	ldr r1, data_02086594 @ =0x020a0db0
 	adds r0, r4, #0
-	bl func_02087248
+	bl wcscpy
 	b .L02086408
 .L02086400:
 	ldr r1, data_02086598 @ =0x020a0db8
 	adds r0, r4, #0
-	bl func_02087248
+	bl wcscpy
 .L02086408:
 	add sp, #0x60
 	adds r0, r4, #0
@@ -2346,12 +2346,12 @@ func_0208665a: @ 0x0208665a
 	beq .L0208671a
 	ldr r0, [sp]
 	ldr r1, data_020868ec @ =0x020a0d70
-	bl func_02087248
+	bl wcscpy
 	b .L02086754
 .L0208671a:
 	ldr r0, [sp]
 	ldr r1, data_020868f0 @ =0x020a0d7c
-	bl func_02087248
+	bl wcscpy
 	b .L02086754
 .L02086724:
 	ldr r0, [sp]
@@ -2373,12 +2373,12 @@ func_0208665a: @ 0x0208665a
 	beq .L0208674c
 	ldr r0, [sp]
 	ldr r1, data_020868f4 @ =0x020a0d88
-	bl func_02087248
+	bl wcscpy
 	b .L02086754
 .L0208674c:
 	ldr r0, [sp]
 	ldr r1, data_020868f8 @ =0x020a0d90
-	bl func_02087248
+	bl wcscpy
 .L02086754:
 	ldr r0, [sp]
 	add sp, #0x1fc
@@ -2410,12 +2410,12 @@ func_0208665a: @ 0x0208665a
 	beq .L02086790
 	ldr r0, [sp]
 	ldr r1, data_020868fc @ =0x020a0d98
-	bl func_02087248
+	bl wcscpy
 	b .L020867c8
 .L02086790:
 	ldr r0, [sp]
 	ldr r1, data_02086900 @ =0x020a0da4
-	bl func_02087248
+	bl wcscpy
 	b .L020867c8
 .L0208679a:
 	ldr r0, [sp]
@@ -2436,12 +2436,12 @@ func_0208665a: @ 0x0208665a
 	beq .L020867c0
 	ldr r0, [sp]
 	ldr r1, data_02086904 @ =0x020a0db0
-	bl func_02087248
+	bl wcscpy
 	b .L020867c8
 .L020867c0:
 	ldr r0, [sp]
 	ldr r1, data_02086908 @ =0x020a0db8
-	bl func_02087248
+	bl wcscpy
 .L020867c8:
 	ldr r0, [sp]
 	add sp, #0x1fc
@@ -3587,8 +3587,8 @@ func_02087234: @ 0x02087234
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02087248
-func_02087248: @ 0x02087248
+	thumb_func_start wcscpy
+wcscpy: @ 0x02087248
 	push {r3, r4}
 	adds r3, r0, #0
 .L0208724c:

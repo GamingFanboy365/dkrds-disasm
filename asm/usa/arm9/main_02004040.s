@@ -978,7 +978,7 @@ Segment_Draw: @ 0x0200465c
 	cmp r0, r1
 	beq .L020047f4
 	mov r0, r5
-	blx func_02071100
+	blx G3B_End
 .L020047f4:
 	tst r4, #2
 	movne r1, #0x1e
@@ -995,7 +995,7 @@ Segment_Draw: @ 0x0200465c
 	mov r0, r5
 	mov r1, #0
 	str r4, [sp, #0x40]
-	blx func_020710e8
+	blx G3B_Begin
 .L02004834:
 	ldr r1, [sp, #0x44]
 	ldr r0, [sp, #0x4c]
@@ -1066,7 +1066,7 @@ Segment_Draw: @ 0x0200465c
 .L02004934:
 	mov r0, r5
 	mov r1, #0
-	blx func_020710e8
+	blx G3B_Begin
 	ldr r0, [sp, #0x64]
 	ldr r1, [sp, #0x68]
 	sub r0, r0, #1
@@ -1173,7 +1173,7 @@ Segment_Draw: @ 0x0200465c
 .L02004ac0:
 	mov r0, r5
 	mov r1, #1
-	blx func_02070e4c
+	blx G3B_PopMtx
 	add sp, sp, #0x78
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 data_02004ad4: @ 0x02004ad4
@@ -7083,7 +7083,7 @@ func_02007850: @ 0x02007850
 	cmp r0, #4
 	ble .L0200794e
 	ldr r0, [sp, #0x10]
-	blx func_01ffc350
+	blx Math_Atan2
 	movs r1, #1
 	lsls r1, r1, #0x12
 	subs r0, r1, r0
@@ -7863,7 +7863,7 @@ func_02007e94: @ 0x02007e94
 	cmp r0, #4
 	ble .L02007f42
 	ldr r0, [sp, #0xc]
-	blx func_01ffc350
+	blx Math_Atan2
 	movs r1, #1
 	lsls r1, r1, #0x12
 	subs r0, r1, r0

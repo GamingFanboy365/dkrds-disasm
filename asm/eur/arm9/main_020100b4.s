@@ -3643,7 +3643,7 @@ func_02012008: @ 0x02012008
 .L02012022:
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_0207253c
+	bl G3B_PopMtx
 	pop {r4, pc}
 
 	thumb_func_start ModelInstance_DrawAnimated
@@ -3698,7 +3698,7 @@ ModelInstance_DrawAnimated: @ 0x0201202c
 	blx func_020121c0
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_0207253c
+	bl G3B_PopMtx
 	add sp, #0x30
 	pop {r3, r4, r5, r6, r7, pc}
 .L020120aa:
@@ -3928,7 +3928,7 @@ func_020121c0: @ 0x020121c0
 	cmp r0, r1
 	beq .L02012334
 	mov r0, sl
-	blx func_020727f0
+	blx G3B_End
 .L02012334:
 	ldr r3, [sp, #0x30]
 	str r7, [sp]
@@ -3940,7 +3940,7 @@ func_020121c0: @ 0x020121c0
 	mov r0, sl
 	mov r1, #0
 	str r5, [sp, #0x34]
-	blx func_020727d8
+	blx G3B_Begin
 .L02012360:
 	ldr r0, [sp, #0x44]
 	blx func_02012bdc
@@ -3993,7 +3993,7 @@ func_020121c0: @ 0x020121c0
 .L0201241c:
 	mov r0, sl
 	mov r1, #0
-	blx func_020727d8
+	blx G3B_Begin
 	ldr r0, [sp, #0x5c]
 	ldr r1, [sp, #0x60]
 	sub r0, r0, #1
@@ -4043,12 +4043,12 @@ func_020121c0: @ 0x020121c0
 	add r0, r8, r4
 	rsb r1, r0, #0
 	mov r0, sl
-	blx func_0207253c
+	blx G3B_PopMtx
 	b .L02012514
 .L020124e8:
 	mov r0, sl
 	mov r1, #1
-	blx func_0207253c
+	blx G3B_PopMtx
 	mov r0, sl
 	blx func_02072528
 	ldr r1, [sp, #0x14]
@@ -4113,10 +4113,10 @@ func_020121c0: @ 0x020121c0
 	beq .L020125dc
 	mov r0, sl
 	rsb r1, r4, #0
-	blx func_0207253c
+	blx G3B_PopMtx
 .L020125dc:
 	mov r0, sl
-	blx func_020727f0
+	blx G3B_End
 	add sp, sp, #0x70
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 data_020125ec: @ 0x020125ec
@@ -4441,7 +4441,7 @@ func_02012848: @ 0x02012848
 	cmp r0, r1
 	beq .L0201294a
 	adds r0, r5, #0
-	bl func_020727f0
+	bl G3B_End
 .L0201294a:
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x20]
@@ -4455,7 +4455,7 @@ func_02012848: @ 0x02012848
 	adds r0, r5, #0
 	movs r1, #0
 	str r4, [sp, #0x48]
-	bl func_020727d8
+	bl G3B_Begin
 .L02012968:
 	ldr r0, [sp, #0x4c]
 	bl Mesh_GetFaces
@@ -4517,7 +4517,7 @@ func_02012848: @ 0x02012848
 .L020129e0:
 	adds r0, r5, #0
 	movs r1, #0
-	bl func_020727d8
+	bl G3B_Begin
 	ldr r0, [sp, #0x60]
 	subs3 r0, r0, 1
 	str r0, [sp, #0x3c]
@@ -4605,7 +4605,7 @@ func_02012848: @ 0x02012848
 	b .L0201288e
 .L02012a90:
 	adds r0, r5, #0
-	bl func_020727f0
+	bl G3B_End
 	add sp, #0x74
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46

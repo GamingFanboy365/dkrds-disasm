@@ -536,11 +536,11 @@
 	.type VEC_Mag, %function
 	.set VEC_Normalize, 0x02070c68
 	.type VEC_Normalize, %function
-	.thumb_set func_02071028, 0x02071029
+	.thumb_set FX_Atan2Idx, 0x02071029
 	.set FX_Mul, 0x0207112c
 	.type FX_Mul, %function
 	.thumb_set func_020712a8, 0x020712a9
-	.thumb_set func_020712e4, 0x020712e5
+	.thumb_set GX_SetGraphicsMode, 0x020712e5
 	.thumb_set GXS_SetGraphicsMode, 0x02071331
 	.thumb_set GX_SetBankForLCDC, 0x02071a39
 	.thumb_set GX_SetBankForSubBG, 0x02071a4d

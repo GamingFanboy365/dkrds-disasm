@@ -4637,7 +4637,7 @@ func_0203acd8: @ 0x0203acd8
 	blx func_01ffbf94
 	ldr r0, [sp, #0xc]
 	ldr r1, [sp, #8]
-	blx func_01ffc350
+	blx Math_Atan2
 	str r0, [r4]
 	rsbs r0, r0, #0
 	add r1, sp, #0
@@ -4649,7 +4649,7 @@ func_0203acd8: @ 0x0203acd8
 	blx func_01ffbf50
 	ldr r0, [sp, #4]
 	ldr r1, [sp, #8]
-	blx func_01ffc350
+	blx Math_Atan2
 	rsbs r1, r0, #0
 	ldr r0, [sp, #0x20]
 	str r1, [r0]
@@ -5589,7 +5589,7 @@ func_0203b38c: @ 0x0203b38c
 	ldr r1, [r4, r1]
 	rsbs r0, r0, #0
 	rsbs r1, r1, #0
-	blx func_01ffc350
+	blx Math_Atan2
 	adds r1, r0, #0
 	movs r0, #0x59
 	ldr r2, data_0203b5f0 @ =0x000fffff
@@ -7613,13 +7613,13 @@ func_0203c25c: @ 0x0203c25c
 	ldr r1, [r7, #8]
 	rsbs r0, r0, #0
 	rsbs r1, r1, #0
-	blx func_01ffc350
+	blx Math_Atan2
 	adds r4, r0, #0
 	ldr r0, [r6]
 	ldr r1, [r6, #8]
 	rsbs r0, r0, #0
 	rsbs r1, r1, #0
-	blx func_01ffc350
+	blx Math_Atan2
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_020106b4

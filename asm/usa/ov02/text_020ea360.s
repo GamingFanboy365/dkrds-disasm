@@ -2562,7 +2562,7 @@ ov02_func_020eb678: @ 0x020eb678
 	subs r0, r0, r1
 	ldr r1, [sp, #0x4c]
 	subs r1, r1, r2
-	bl func_0206f938
+	bl FX_Atan2Idx
 	rsbs r1, r0, #0
 	movs r0, #1
 	lsls r0, r0, #0xe

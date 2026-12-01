@@ -468,7 +468,7 @@ func_02078ee0: @ 0x02078ee0
 	blx OS_DisableInterrupts
 	str r0, [sp, #0x18]
 	ldr r0, data_0207904c @ =0x003fffff
-	bl func_02072410
+	bl OS_DisableIrqMask
 	str r0, [sp, #0x14]
 	movs r0, #1
 	lsls r0, r0, #0x12
@@ -988,7 +988,7 @@ func_02079278: @ 0x02079278
 	beq .L0207929a
 	ldr r1, data_020792b4 @ =0x02079391
 	movs r0, #5
-	bl func_02075b88
+	bl PXI_SetFifoRecvCallback
 .L020792ae:
 	pop {r3, r4, r5, pc}
 data_020792b0: @ 0x020792b0
@@ -1678,7 +1678,7 @@ func_02079964: @ 0x02079964
 	bl OS_WakeupThreadDirect
 	ldr r1, data_02079a1c @ =0x0207a501
 	movs r0, #0xb
-	bl func_02075b88
+	bl PXI_SetFifoRecvCallback
 	ldr r0, data_02079a08 @ =0x027ffc40
 	ldrh r0, [r0]
 	cmp r0, #2
@@ -2665,7 +2665,7 @@ func_0207a0d4: @ 0x0207a0d4
 	bne .L0207a164
 	movs r0, #2
 	lsls r0, r0, #0x12
-	bl func_02072410
+	bl OS_DisableIrqMask
 	movs r0, #2
 	lsls r0, r0, #0x12
 	bl func_02072434
@@ -3364,7 +3364,7 @@ func_0207a648: @ 0x0207a648
 	bl func_02075ad4
 	ldr r1, data_0207a660 @ =0x0207a669
 	movs r0, #0xe
-	bl func_02075b88
+	bl PXI_SetFifoRecvCallback
 	ldr r0, data_0207a664 @ =0x020dafc0
 	movs r1, #0
 	str r1, [r0, #4]
@@ -3671,7 +3671,7 @@ func_0207a788: @ 0x0207a788
 	blt .L0207a874
 	ldr r1, data_0207a8bc @ =0x0207aabd
 	movs r0, #0xa
-	bl func_02075b88
+	bl PXI_SetFifoRecvCallback
 	ldr r0, data_0207a8ac @ =0x020dafe0
 	movs r1, #1
 	strh r1, [r0]
@@ -3712,7 +3712,7 @@ func_0207a8c0: @ 0x0207a8c0
 	bl func_0207ad48
 	movs r0, #0xa
 	movs r1, #0
-	bl func_02075b88
+	bl PXI_SetFifoRecvCallback
 	ldr r0, data_0207a904 @ =0x020dafe0
 	movs r1, #0
 	str r1, [r0, #4]

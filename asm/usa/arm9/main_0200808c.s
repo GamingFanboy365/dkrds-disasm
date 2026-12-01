@@ -652,7 +652,7 @@ func_0200851c: @ 0x0200851c
 	ble .L0200857c
 	ldr r0, [r5, #0x3c]
 	ldr r1, [r5, #0x54]
-	bl func_0206f894
+	bl FX_Atan2
 	ldr r1, data_020085d8 @ =0xbe60c000
 	movs r2, #0x28
 	blx FX_Mul32x64c
@@ -666,7 +666,7 @@ func_0200851c: @ 0x0200851c
 	bge .L0200859a
 	ldr r0, [r5, #0x3c]
 	ldr r1, [r5, #0x54]
-	bl func_0206f894
+	bl FX_Atan2
 	ldr r1, data_020085d8 @ =0xbe60c000
 	movs r2, #0x28
 	blx FX_Mul32x64c
@@ -678,7 +678,7 @@ func_0200851c: @ 0x0200851c
 	ldr r0, [r5, #0x4c]
 	ldr r1, [r5, #0x34]
 	rsbs r0, r0, #0
-	bl func_0206f894
+	bl FX_Atan2
 	ldr r1, data_020085d8 @ =0xbe60c000
 	movs r2, #0x28
 	blx FX_Mul32x64c
@@ -686,7 +686,7 @@ func_0200851c: @ 0x0200851c
 	ldr r0, [r5, #0x48]
 	ldr r1, [r5, #0x44]
 	rsbs r0, r0, #0
-	bl func_0206f894
+	bl FX_Atan2
 	ldr r1, data_020085d8 @ =0xbe60c000
 	movs r2, #0x28
 	blx FX_Mul32x64c
@@ -2259,7 +2259,7 @@ func_02009080: @ 0x02009080
 	rsbs r0, r2, #0
 	rsbs r1, r1, #0
 	str r2, [sp]
-	blx func_01ffc350
+	blx Math_Atan2
 	ldr r2, data_02009278 @ =0x000fffff
 	movs r1, #0x43
 	ands r0, r2
@@ -2472,7 +2472,7 @@ func_02009294: @ 0x02009294
 	ldr r1, [sp, #8]
 	rsbs r0, r0, #0
 	rsbs r1, r1, #0
-	blx func_01ffc350
+	blx Math_Atan2
 .L020092d0:
 	str r0, [r4, #0x20]
 	adds r0, r4, #0

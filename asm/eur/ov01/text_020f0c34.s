@@ -6553,10 +6553,10 @@ ov01_func_020f3f50: @ 0x020f3f50
 	bl func_020725cc
 	add r0, sp, #0x4c
 	movs r1, #1
-	bl func_020727d8
+	bl G3B_Begin
 	ldr r1, ov01_data_020f4068 @ =0x00007fff
 	add r0, sp, #0x4c
-	bl func_020725f0
+	bl G3B_Color
 	ldr r0, [sp, #0x38]
 	lsls r0, r0, #0xc
 	str r0, [sp, #0x20]
@@ -6634,10 +6634,10 @@ ov01_func_020f3fd4: @ 0x020f3fd4
 	blt .Lov01_020f3fc8
 .Lov01_020f404c:
 	add r0, sp, #0x4c
-	bl func_020727f0
+	bl G3B_End
 	add r0, sp, #0x4c
 	movs r1, #1
-	bl func_0207253c
+	bl G3B_PopMtx
 	add r0, sp, #0x4c
 	bl GeomBuffer_EndDL
 .Lov01_020f4060:
@@ -7712,7 +7712,7 @@ ov01_func_020f4860: @ 0x020f4860
 	ldr r0, [r4, r1]
 	adds r1, #8
 	ldr r1, [r4, r1]
-	bl func_02071028
+	bl FX_Atan2Idx
 	lsls r0, r0, #4
 	str r0, [r4, #0x3c]
 	movs r0, #0xba

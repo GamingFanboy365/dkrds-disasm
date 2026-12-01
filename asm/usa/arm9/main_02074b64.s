@@ -1311,7 +1311,7 @@ func_02075680: @ 0x02075680
 	push {r4, r5, r6, lr}
 	ldr r1, data_020756b8 @ =0x02075669
 	movs r0, #7
-	bl func_02075b88
+	bl PXI_SetFifoRecvCallback
 	bl func_02075704
 	cmp r0, #0
 	beq .L020756b6
@@ -2006,8 +2006,8 @@ data_02075b80: @ 0x02075b80
 data_02075b84: @ 0x02075b84
 	.word 0x04000180
 
-	thumb_func_start func_02075b88
-func_02075b88: @ 0x02075b88
+	thumb_func_start PXI_SetFifoRecvCallback
+PXI_SetFifoRecvCallback: @ 0x02075b88
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -7064,7 +7064,7 @@ TP_Init: @ 0x020781c0
 	beq .L020781e8
 	ldr r1, data_02078204 @ =0x02078051
 	movs r0, #6
-	bl func_02075b88
+	bl PXI_SetFifoRecvCallback
 .L020781fc:
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -7819,7 +7819,7 @@ func_02078730: @ 0x02078730
 	str r1, [r0]
 	ldr r1, data_02078770 @ =0x020788ad
 	movs r0, #9
-	bl func_02075b88
+	bl PXI_SetFifoRecvCallback
 .L02078766:
 	pop {r3, r4, r5, pc}
 data_02078768: @ 0x02078768
@@ -8342,7 +8342,7 @@ func_02078ad4: @ 0x02078ad4
 	beq .L02078af0
 	ldr r1, data_02078b28 @ =0x02078b39
 	movs r0, #8
-	bl func_02075b88
+	bl PXI_SetFifoRecvCallback
 	movs r1, #0
 	ldr r2, data_02078b2c @ =0x020da68c
 	adds r0, r1, #0

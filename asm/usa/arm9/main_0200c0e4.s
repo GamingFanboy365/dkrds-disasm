@@ -4676,7 +4676,7 @@ func_0200e4a8: @ 0x0200e4a8
 	movs r1, #0
 	movs r0, #2
 	adds r2, r1, #0
-	bl func_0206fbf4
+	bl GX_SetGraphicsMode
 	ldr r3, data_0200e4f4 @ =0x04000050
 	movs r0, #0
 	strh r0, [r3]

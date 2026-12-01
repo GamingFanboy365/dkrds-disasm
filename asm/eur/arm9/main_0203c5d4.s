@@ -144,7 +144,7 @@ func_0203c6f0: @ 0x0203c6f0
 	str r0, [sp, #0xc]
 	str r2, [sp, #0x14]
 	rsbs r1, r2, #0
-	blx func_01ffc350
+	blx Math_Atan2
 	str r0, [sp]
 	ldr r1, [sp, #8]
 	str r6, [sp, #4]
@@ -2982,11 +2982,11 @@ func_0203df2c: @ 0x0203df2c
 	blx func_02070a50
 	mov r1, r0
 	add r0, r5, r4
-	bl func_01ffc350
+	bl Math_Atan2
 	mov r6, r0
 	add r0, r5, r4
 	mov r1, r7
-	bl func_01ffc350
+	bl Math_Atan2
 	lsl r0, r0, #0xc
 	lsr r0, r0, #0x10
 	asr r1, r0, #4
@@ -3000,7 +3000,7 @@ func_0203df2c: @ 0x0203df2c
 	mov r1, r7
 	rsblt r4, r4, #0
 	rsblt r6, r6, #0
-	bl func_01ffc350
+	bl Math_Atan2
 	cmp r0, #0x80000
 	subgt r0, r0, #0x100000
 	smull r2, r1, r0, r4
@@ -3030,7 +3030,7 @@ func_0203df2c: @ 0x0203df2c
 	blx func_02070a28
 	ldr r0, [sp, #0x40]
 	ldr r1, [sp, #0x48]
-	bl func_01ffc350
+	bl Math_Atan2
 	str r5, [sp, #0x60]
 	str r0, [sp, #0x5c]
 	ldr r0, [sb, #4]
@@ -3044,7 +3044,7 @@ func_0203df2c: @ 0x0203df2c
 	blx func_02070a50
 	mov r1, r0
 	ldr r0, [sp, #0x44]
-	bl func_01ffc350
+	bl Math_Atan2
 	rsb r0, r0, #0
 	str r0, [sp, #0x58]
 	ldr r1, [sp, #0x70]
@@ -5650,7 +5650,7 @@ data_0203f3e0: @ 0x0203f3e0
 func_0203f3e4: @ 0x0203f3e4
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, data_0203f67c @ =0x00002001
-	bl func_02073b00
+	bl OS_DisableIrqMask
 	ldr r1, data_0203f680 @ =0x04000208
 	ldrh r0, [r1]
 	movs r0, #1

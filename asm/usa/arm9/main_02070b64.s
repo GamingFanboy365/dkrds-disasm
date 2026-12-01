@@ -249,8 +249,8 @@ func_02070ce4: @ 0x02070ce4
 	bx lr
 	.byte 0x00, 0x00
 
-	arm_func_start func_02070d04
-func_02070d04: @ 0x02070d04
+	arm_func_start G3BS_Direct0
+G3BS_Direct0: @ 0x02070d04
 	cmp r1, #0
 	beq .L02070d1c
 	ldr r2, [r0]
@@ -363,14 +363,14 @@ func_02070e38: @ 0x02070e38
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x11
-	blx func_02070d04
+	blx G3BS_Direct0
 	adds r0, r4, #0
 	movs r1, #0
 	blx G3B_UpdateGXDLInfo
 	pop {r4, pc}
 
-	thumb_func_start func_02070e4c
-func_02070e4c: @ 0x02070e4c
+	thumb_func_start G3B_PopMtx
+G3B_PopMtx: @ 0x02070e4c
 	push {r4, lr}
 	adds r2, r1, #0
 	adds r4, r0, #0
@@ -466,8 +466,8 @@ func_02070edc: @ 0x02070edc
 	pop {r3, r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02070f00
-func_02070f00: @ 0x02070f00
+	thumb_func_start G3B_Color
+G3B_Color: @ 0x02070f00
 	push {r4, lr}
 	adds r2, r1, #0
 	adds r4, r0, #0
@@ -727,8 +727,8 @@ func_020710cc: @ 0x020710cc
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020710e8
-func_020710e8: @ 0x020710e8
+	thumb_func_start G3B_Begin
+G3B_Begin: @ 0x020710e8
 	push {r4, lr}
 	adds r2, r1, #0
 	adds r4, r0, #0
@@ -740,12 +740,12 @@ func_020710e8: @ 0x020710e8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02071100
-func_02071100: @ 0x02071100
+	thumb_func_start G3B_End
+G3B_End: @ 0x02071100
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x41
-	blx func_02070d04
+	blx G3BS_Direct0
 	adds r0, r4, #0
 	movs r1, #0
 	blx G3B_UpdateGXDLInfo
@@ -2982,7 +2982,7 @@ func_0207221c: @ 0x0207221c
 	cmp r0, #0
 	bne .L0207225a
 	adds r0, r4, #0
-	bl func_02072410
+	bl OS_DisableIrqMask
 .L0207225a:
 	pop {r3, r4, r5, pc}
 data_0207225c: @ 0x0207225c
@@ -3254,8 +3254,8 @@ OS_EnableIrqMask: @ 0x020723ec
 data_0207240c: @ 0x0207240c
 	.word 0x04000208
 
-	thumb_func_start func_02072410
-func_02072410: @ 0x02072410
+	thumb_func_start OS_DisableIrqMask
+OS_DisableIrqMask: @ 0x02072410
 	push {r3, r4}
 	ldr r2, data_02072430 @ =0x04000208
 	movs r3, #0
@@ -7345,7 +7345,7 @@ func_020742c8: @ 0x020742c8
 	str r1, [r0, #4]
 	str r1, [r0, #8]
 	movs r0, #0x10
-	bl func_02072410
+	bl OS_DisableIrqMask
 .L020742e8:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -7591,7 +7591,7 @@ func_020744a4: @ 0x020744a4
 	movs r1, #0
 	strh r1, [r0]
 	movs r0, #0x10
-	bl func_02072410
+	bl OS_DisableIrqMask
 	ldr r3, data_0207453c @ =0x027e0000
 	ldr r1, data_02074540 @ =0x00003ff8
 	movs r0, #0x10
@@ -7684,7 +7684,7 @@ func_02074548: @ 0x02074548
 	str r1, [r0, #0xc]
 	str r1, [r0, #0x10]
 	movs r0, #4
-	bl func_02072410
+	bl OS_DisableIrqMask
 	ldr r0, data_0207456c @ =0x020d8938
 	movs r1, #0
 	str r1, [r0, #8]
@@ -7754,7 +7754,7 @@ func_020745c8: @ 0x020745c8
 	beq .L020745f0
 	ldr r1, data_02074618 @ =0x0207461c
 	mov r0, #0xc
-	blx func_02075b88
+	blx PXI_SetFifoRecvCallback
 	pop {r3, r4, r5, pc}
 data_02074614: @ 0x02074614
 	.word 0x020d894c

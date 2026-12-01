@@ -260,7 +260,7 @@ ov03_func_020e4b24: @ 0x020e4b24
 	movs r0, #1
 	movs r1, #4
 	adds r2, r0, #0
-	bl func_020712e4
+	bl GX_SetGraphicsMode
 	movs r2, #1
 	lsls r2, r2, #0x1a
 	ldr r1, [r2]
@@ -5890,7 +5890,7 @@ ov03_func_020e7858: @ 0x020e7858
 	ldr r0, [r4, r1]
 	subs r1, #8
 	ldr r1, [r4, r1]
-	blx func_01ffc350
+	blx Math_Atan2
 	movs r1, #1
 	lsls r1, r1, #0x12
 	subs r0, r1, r0

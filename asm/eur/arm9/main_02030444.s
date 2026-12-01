@@ -2573,7 +2573,7 @@ data_020314e4: @ 0x020314e4
 	asrs r1, r0, #6
 	ldr r0, data_02031838 @ =0x0000059c
 	ldr r0, [r5, r0]
-	blx func_01ffc350
+	blx Math_Atan2
 	adds r7, r0, #0
 	blx Math_Cos
 	adds r6, r0, #0
@@ -3847,7 +3847,7 @@ func_0203217c: @ 0x0203217c
 	beq .L020321d2
 	ldr r0, [sp, #0xc]
 	ldr r1, [sp, #8]
-	blx func_01ffc350
+	blx Math_Atan2
 	str r0, [r4]
 	rsbs r0, r0, #0
 	add r1, sp, #0
@@ -3859,7 +3859,7 @@ func_0203217c: @ 0x0203217c
 	blx func_01ffbf50
 	ldr r0, [sp, #4]
 	ldr r1, [sp, #8]
-	blx func_01ffc350
+	blx Math_Atan2
 	rsbs r1, r0, #0
 	ldr r0, [sp, #0x20]
 	str r1, [r0]
@@ -4700,13 +4700,13 @@ func_020326ec: @ 0x020326ec
 	ldr r1, [r6, #8]
 	rsbs r0, r0, #0
 	rsbs r1, r1, #0
-	blx func_01ffc350
+	blx Math_Atan2
 	adds r7, r0, #0
 	ldr r0, [r4]
 	ldr r1, [r4, #8]
 	rsbs r0, r0, #0
 	rsbs r1, r1, #0
-	blx func_01ffc350
+	blx Math_Atan2
 	adds r1, r0, #0
 	adds r0, r7, #0
 	bl func_020106b4
@@ -4808,11 +4808,11 @@ func_020326ec: @ 0x020326ec
 	adds r7, r0, #0
 	ldr r0, [r6, #4]
 	ldr r1, [sp, #0x14]
-	blx func_01ffc350
+	blx Math_Atan2
 	adds r6, r0, #0
 	ldr r0, [r4, #4]
 	adds r1, r7, #0
-	blx func_01ffc350
+	blx Math_Atan2
 	adds r1, r0, #0
 	adds r0, r6, #0
 	bl func_020106b4
@@ -4911,7 +4911,7 @@ func_020329a0: @ 0x020329a0
 	ldr r4, [r5, r0]
 	ldr r0, [sp]
 	rsbs r1, r1, #0
-	blx func_01ffc350
+	blx Math_Atan2
 	ldr r1, data_02032b1c @ =0x000fffff
 	ands r0, r1
 	subs r0, r0, r4

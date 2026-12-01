@@ -4804,7 +4804,7 @@ func_02036bf4: @ 0x02036bf4
 	movs r0, #0x16
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
-	bl func_0206f894
+	bl FX_Atan2
 	adds r4, r0, #0
 .L02036c5c:
 	ldr r3, data_02036d08 @ =0x027e0c10

@@ -761,7 +761,7 @@ ov07_func_02104c18: @ 0x02104c18
 	movs r0, #1
 	movs r1, #0
 	adds r2, r0, #0
-	bl func_020712e4
+	bl GX_SetGraphicsMode
 	movs r0, #6
 	str r0, [sp]
 	ldr r0, ov07_data_02104da0 @ =0x04000050

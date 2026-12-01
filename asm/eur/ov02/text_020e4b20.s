@@ -176,7 +176,7 @@ ov02_func_020e4c70: @ 0x020e4c70
 	movs r0, #1
 	movs r1, #5
 	movs r2, #0
-	bl func_020712e4
+	bl GX_SetGraphicsMode
 	movs r0, #1
 	lsls r0, r0, #0x1a
 	ldr r2, [r0]
@@ -5163,7 +5163,7 @@ ov02_func_020e7a34: @ 0x020e7a34
 	movs r1, #0
 	movs r0, #1
 	adds r2, r1, #0
-	bl func_020712e4
+	bl GX_SetGraphicsMode
 	movs r3, #1
 	lsls r3, r3, #0x1a
 	ldr r1, [r3]

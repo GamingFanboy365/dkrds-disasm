@@ -5853,14 +5853,14 @@ func_0207fd5c: @ 0x0207fd5c
 	beq .L0207fd7c
 	ldr r1, data_0207fdc4 @ =0x0207ff25
 	movs r0, #0xd
-	bl func_02075b88
+	bl PXI_SetFifoRecvCallback
 	bl func_0207fdd4
 	movs r0, #0xd
 	movs r1, #0
-	bl func_02075b88
+	bl PXI_SetFifoRecvCallback
 	ldr r1, data_0207fdc8 @ =0x0207ff41
 	movs r0, #0xd
-	bl func_02075b88
+	bl PXI_SetFifoRecvCallback
 	ldr r0, data_0207fdc0 @ =0x020e1620
 	movs r1, #0
 	str r1, [r0, #0x18]
@@ -5868,7 +5868,7 @@ func_0207fd5c: @ 0x0207fd5c
 	bl func_02080148
 	ldr r1, data_0207fdd0 @ =0x0207ffa5
 	movs r0, #0x11
-	bl func_02075b88
+	bl PXI_SetFifoRecvCallback
 	movs r0, #0
 	bl func_0207fd24
 .L0207fdbe:

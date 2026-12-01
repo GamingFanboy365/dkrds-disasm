@@ -130,7 +130,7 @@ ov04_func_020e2204: @ 0x020e2204
 	movs r0, #1
 	movs r1, #4
 	adds r2, r0, #0
-	bl func_0206fbf4
+	bl GX_SetGraphicsMode
 	movs r0, #1
 	lsls r0, r0, #0x1a
 	adds r3, r0, #0

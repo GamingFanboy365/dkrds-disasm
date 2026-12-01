@@ -163,7 +163,7 @@
 	.type func_0206ecb0, %function
 	.set MTX_Concat43, 0x0206f03c
 	.type MTX_Concat43, %function
-	.thumb_set func_0206fbf4, 0x0206fbf5
+	.thumb_set GX_SetGraphicsMode, 0x0206fbf5
 	.thumb_set GXS_SetGraphicsMode, 0x0206fc41
 	.thumb_set func_0206fc78, 0x0206fc79
 	.thumb_set func_02071350, 0x02071351

@@ -3828,7 +3828,7 @@ ov05_func_0211ec24: @ 0x0211ec24
 	movs r0, #1
 	movs r1, #0
 	adds r2, r1, #0
-	bl func_020712e4
+	bl GX_SetGraphicsMode
 	ldr r2, ov05_data_0211edc0 @ =0x04000000
 	ldr r1, [r2]
 	ldr r0, ov05_data_0211edc4 @ =0xffffe0ff

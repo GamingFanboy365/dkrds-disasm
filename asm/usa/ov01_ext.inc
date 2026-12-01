@@ -55,8 +55,8 @@
 	.type Math_Cos, %function
 	.set Math_SinCos, 0x01ffc2f8
 	.type Math_SinCos, %function
-	.set func_01ffc350, 0x01ffc350
-	.type func_01ffc350, %function
+	.set Math_Atan2, 0x01ffc350
+	.type Math_Atan2, %function
 	.set G3B_Vtx, 0x01ffc5f4
 	.type G3B_Vtx, %function
 	.set G3B_TexCoord, 0x01ffc6bc
@@ -572,27 +572,27 @@
 	.type VEC_Normalize, %function
 	.set VEC_MultAdd, 0x0206f7bc
 	.type VEC_MultAdd, %function
-	.thumb_set func_0206f894, 0x0206f895
-	.thumb_set func_0206f938, 0x0206f939
+	.thumb_set FX_Atan2, 0x0206f895
+	.thumb_set FX_Atan2Idx, 0x0206f939
 	.set FX_Mul, 0x0206fa3c
 	.type FX_Mul, %function
 	.set FX_Mul32x64c, 0x0206fa54
 	.type FX_Mul32x64c, %function
-	.thumb_set func_0206fbf4, 0x0206fbf5
+	.thumb_set GX_SetGraphicsMode, 0x0206fbf5
 	.thumb_set GXS_SetGraphicsMode, 0x0206fc41
 	.thumb_set G2x_SetBlendAlpha_, 0x02070abd
 	.thumb_set G2x_SetBlendBrightness_, 0x02070ad9
 	.thumb_set G2x_ChangeBlendBrightness_, 0x02070b29
 	.thumb_set func_02070e20, 0x02070e21
 	.thumb_set func_02070e38, 0x02070e39
-	.thumb_set func_02070e4c, 0x02070e4d
+	.thumb_set G3B_PopMtx, 0x02070e4d
 	.thumb_set func_02070edc, 0x02070edd
-	.thumb_set func_02070f00, 0x02070f01
+	.thumb_set G3B_Color, 0x02070f01
 	.thumb_set func_02070fc8, 0x02070fc9
 	.thumb_set func_02070ff8, 0x02070ff9
 	.thumb_set func_02071048, 0x02071049
-	.thumb_set func_020710e8, 0x020710e9
-	.thumb_set func_02071100, 0x02071101
+	.thumb_set G3B_Begin, 0x020710e9
+	.thumb_set G3B_End, 0x02071101
 	.thumb_set func_02071350, 0x02071351
 	.thumb_set func_020745b4, 0x020745b5
 	.set _fdiv, 0x02088b30

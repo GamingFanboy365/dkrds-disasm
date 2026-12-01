@@ -4724,7 +4724,7 @@ func_0200e49c: @ 0x0200e49c
 	movs r1, #0
 	movs r0, #2
 	adds r2, r1, #0
-	bl func_020712e4
+	bl GX_SetGraphicsMode
 	ldr r3, data_0200e4e8 @ =0x04000050
 	movs r0, #0
 	strh r0, [r3]

@@ -2497,10 +2497,10 @@ func_02019258: @ 0x02019258
 	bl func_020726b8
 	ldr r1, [sp, #0x18]
 	adds r0, r5, #0
-	bl func_020725f0
+	bl G3B_Color
 	adds r0, r5, #0
 	movs r1, #1
-	bl func_020727d8
+	bl G3B_Begin
 	ldr r2, [sp, #0x1c]
 	adds r0, r5, #0
 	adds r1, r6, #0
@@ -2538,10 +2538,10 @@ func_02019258: @ 0x02019258
 	adds r2, r1, #0
 	blx func_01ffc650
 	adds r0, r5, #0
-	bl func_020727f0
+	bl G3B_End
 	adds r0, r5, #0
 	movs r1, #1
-	bl func_0207253c
+	bl G3B_PopMtx
 	add sp, #0x20
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46

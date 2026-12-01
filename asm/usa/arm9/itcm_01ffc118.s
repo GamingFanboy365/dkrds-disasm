@@ -174,10 +174,10 @@ Math_SinCos: @ 0x01ffc2f8
 data_01ffc34c: @ 0x01ffc34c
 	.word data_0208de00
 
-	arm_func_start func_01ffc350
-func_01ffc350: @ 0x01ffc350
+	arm_func_start Math_Atan2
+Math_Atan2: @ 0x01ffc350
 	push {r3, lr}
-	blx func_0206f894
+	blx FX_Atan2
 	ldr r1, data_01ffc37c @ =0xbe60c000
 	mov r2, #0x28
 	umull ip, r3, r0, r1
@@ -1417,11 +1417,11 @@ func_01ffceac: @ 0x01ffceac
 	blx func_02070eb8
 	mov r0, r4
 	mov r1, #1
-	blx func_020710e8
+	blx G3B_Begin
 	ldr r1, data_01ffd154 @ =0x027e0008
 	mov r0, r4
 	ldrh r1, [r1]
-	blx func_02070f00
+	blx G3B_Color
 	tst r7, #0x10
 	ldr r0, [r5, #0x14]
 	ldr r1, [r5, #0x10]
@@ -1478,10 +1478,10 @@ func_01ffceac: @ 0x01ffceac
 	mov r1, #0x800
 	bl func_01ffc650
 	mov r0, r4
-	blx func_02071100
+	blx G3B_End
 	mov r0, r4
 	mov r1, #1
-	blx func_02070e4c
+	blx G3B_PopMtx
 	add sp, sp, #0x74
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, pc}
 data_01ffd14c: @ 0x01ffd14c
@@ -1555,7 +1555,7 @@ func_01ffd158: @ 0x01ffd158
 	blx func_02070e38
 	ldrh r1, [sp, #0xd0]
 	mov r0, sl
-	blx func_02070f00
+	blx G3B_Color
 	lsl r0, r6, #0xf
 	asr r0, r0, #0x10
 	str r0, [sp, #0x1c]
@@ -1591,7 +1591,7 @@ func_01ffd158: @ 0x01ffd158
 	lsl r2, r7, #1
 	ldrh r1, [r1, r2]
 	mov r0, sl
-	blx func_02070f00
+	blx G3B_Color
 .L01ffd2d8:
 	ldr r0, [sp, #0x18]
 	add r1, sp, #0x78
@@ -1659,7 +1659,7 @@ func_01ffd158: @ 0x01ffd158
 	blx func_02070fc8
 	mov r0, sl
 	mov r1, #1
-	blx func_020710e8
+	blx G3B_Begin
 	ldr r0, [sp, #0xd8]
 	cmp r0, #0
 	ldreq r8, [sp, #0x1c]
@@ -1718,7 +1718,7 @@ func_01ffd158: @ 0x01ffd158
 	mov r2, r1
 	bl func_01ffc650
 	mov r0, sl
-	blx func_02071100
+	blx G3B_End
 	ldr r0, [sp, #0xec]
 	add r7, r7, #1
 	add r4, r4, #0xc
@@ -1728,7 +1728,7 @@ func_01ffd158: @ 0x01ffd158
 .L01ffd4d8:
 	mov r0, sl
 	mov r1, #1
-	blx func_02070e4c
+	blx G3B_PopMtx
 	add sp, sp, #0xa8
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
@@ -1798,10 +1798,10 @@ func_01ffd4ec: @ 0x01ffd4ec
 	blx func_02070fc8
 	mov r0, sl
 	mov r1, #1
-	blx func_020710e8
+	blx G3B_Begin
 	ldrh r1, [sp, #0x90]
 	mov r0, sl
-	blx func_02070f00
+	blx G3B_Color
 	ldr r0, [r4, #0x10]
 	ldr r1, [r4, #0x14]
 	lsl r0, r0, #0xc
@@ -1903,10 +1903,10 @@ func_01ffd4ec: @ 0x01ffd4ec
 	blt .L01ffd64c
 .L01ffd778:
 	mov r0, sl
-	blx func_02071100
+	blx G3B_End
 	mov r0, sl
 	mov r1, #1
-	blx func_02070e4c
+	blx G3B_PopMtx
 	add sp, sp, #0x68
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
@@ -2027,10 +2027,10 @@ func_01ffd84c: @ 0x01ffd84c
 	blx func_02070fc8
 	mov r0, sl
 	mov r1, #0
-	blx func_020710e8
+	blx G3B_Begin
 	ldr r1, data_01ffdb0c @ =0x00007fff
 	mov r0, sl
-	blx func_02070f00
+	blx G3B_Color
 	blx FX_GetDivResult
 	mov r2, r0
 	ldr r0, [sp, #0xcc]
@@ -2059,7 +2059,7 @@ func_01ffd84c: @ 0x01ffd84c
 	beq .L01ffd9c4
 	mov r0, sl
 	mov r1, #1
-	blx func_02070e4c
+	blx G3B_PopMtx
 .L01ffd9c4:
 	ldr r0, [sp, #0x14]
 	ldr r1, [sp, #0x28]
@@ -2140,9 +2140,9 @@ func_01ffd84c: @ 0x01ffd84c
 .L01ffdaec:
 	mov r0, sl
 	mov r1, #1
-	blx func_02070e4c
+	blx G3B_PopMtx
 	mov r0, sl
-	blx func_02071100
+	blx G3B_End
 	add sp, sp, #0xa0
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 data_01ffdb08: @ 0x01ffdb08
@@ -4172,7 +4172,7 @@ func_01fff718: @ 0x01fff718
 	pop {r3, pc}
 .L01fff758:
 	mov r0, #2
-	blx func_02072410
+	blx OS_DisableIrqMask
 	mov r0, #0
 	blx func_0206fb44
 	pop {r3, pc}

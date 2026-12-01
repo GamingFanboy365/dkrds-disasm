@@ -3505,7 +3505,7 @@ ov00_func_020f2c54: @ 0x020f2c54
 	movs r0, #1
 	movs r1, #3
 	adds r2, r0, #0
-	bl func_020712e4
+	bl GX_SetGraphicsMode
 	ldr r0, ov00_data_020f3024 @ =0x0400000e
 	movs r1, #0x43
 	ldrh r2, [r0]

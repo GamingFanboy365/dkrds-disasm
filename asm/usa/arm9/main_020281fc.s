@@ -4032,7 +4032,7 @@ func_0202a0a8: @ 0x0202a0a8
 	ldr r5, [r4, r0]
 	ldr r0, [sp]
 	rsbs r1, r1, #0
-	blx func_01ffc350
+	blx Math_Atan2
 	ldr r1, data_0202a1b0 @ =0x000fffff
 	adds r6, r0, #0
 	ands r6, r1
@@ -5297,7 +5297,7 @@ data_0202a73c: @ 0x0202a73c
 	bl func_0206f2ac
 	asrs r1, r0, #6
 	ldr r0, [sp, #0x108]
-	blx func_01ffc350
+	blx Math_Atan2
 	adds r7, r0, #0
 	blx Math_Sin
 	asrs r1, r0, #0x1f

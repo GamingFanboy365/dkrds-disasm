@@ -62,8 +62,8 @@
 	.type Math_Cos, %function
 	.set Math_SinCos, 0x01ffc2f8
 	.type Math_SinCos, %function
-	.set func_01ffc350, 0x01ffc350
-	.type func_01ffc350, %function
+	.set Math_Atan2, 0x01ffc350
+	.type Math_Atan2, %function
 	.thumb_set GeomBuffer_BeginDL, 0x01ffc7c5
 	.thumb_set GeomBuffer_EndDL, 0x01ffc7fd
 	.thumb_set func_01ffc83c, 0x01ffc83d
@@ -793,13 +793,13 @@
 	.type VEC_Normalize, %function
 	.set VEC_MultAdd, 0x0206f7bc
 	.type VEC_MultAdd, %function
-	.thumb_set func_0206f894, 0x0206f895
-	.thumb_set func_0206f938, 0x0206f939
+	.thumb_set FX_Atan2, 0x0206f895
+	.thumb_set FX_Atan2Idx, 0x0206f939
 	.set FX_Mul, 0x0206fa3c
 	.type FX_Mul, %function
 	.set FX_Mul32x64c, 0x0206fa54
 	.type FX_Mul32x64c, %function
-	.thumb_set func_0206fbf4, 0x0206fbf5
+	.thumb_set GX_SetGraphicsMode, 0x0206fbf5
 	.thumb_set GXS_SetGraphicsMode, 0x0206fc41
 	.thumb_set G2x_SetBlendAlpha_, 0x02070abd
 	.thumb_set func_02070af4, 0x02070af5

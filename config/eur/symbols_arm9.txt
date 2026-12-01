@@ -102,7 +102,7 @@ Mem_Copy32 0x01ffc250 arm
 Math_Sin 0x01ffc288 arm
 Math_Cos 0x01ffc2c0 arm
 Math_SinCos 0x01ffc2f8 arm
-func_01ffc350 0x01ffc350 arm
+Math_Atan2 0x01ffc350 arm
 func_01ffc380 0x01ffc380 arm
 func_01ffc3e4 0x01ffc3e4 arm
 func_01ffc508 0x01ffc508 arm
@@ -4843,8 +4843,8 @@ VEC_Normalize 0x02070c68 arm
 VecFx16_Normalize 0x02070d80 arm
 VEC_MultAdd 0x02070eac arm
 VEC_Distance 0x02070f08 arm
-func_02070f84 0x02070f84 thumb
-func_02071028 0x02071028 thumb
+FX_Atan2 0x02070f84 thumb
+FX_Atan2Idx 0x02071028 thumb
 func_02071128 0x02071128 thumb
 FX_Mul 0x0207112c arm
 FX_Mul32x64c 0x02071144 arm
@@ -4853,7 +4853,7 @@ func_02071234 0x02071234 thumb
 func_02071258 0x02071258 thumb
 func_0207127c 0x0207127c thumb
 func_020712a8 0x020712a8 thumb
-func_020712e4 0x020712e4 thumb
+GX_SetGraphicsMode 0x020712e4 thumb
 GXS_SetGraphicsMode 0x02071330 thumb
 func_02071344 0x02071344 thumb
 func_02071368 0x02071368 thumb
@@ -4927,7 +4927,7 @@ func_0207234c 0x0207234c thumb
 func_0207239c 0x0207239c thumb
 func_020723bc 0x020723bc thumb
 func_020723d4 0x020723d4 thumb
-func_020723f4 0x020723f4 arm
+G3BS_Direct0 0x020723f4 arm
 G3BS_Direct1 0x02072418 arm
 G3BS_Direct2 0x02072434 arm
 func_02072458 0x02072458 arm
@@ -4936,14 +4936,14 @@ func_020724b8 0x020724b8 arm
 func_020724e4 0x020724e4 arm
 func_02072510 0x02072510 thumb
 func_02072528 0x02072528 thumb
-func_0207253c 0x0207253c thumb
+G3B_PopMtx 0x0207253c thumb
 func_02072554 0x02072554 thumb
 func_0207256c 0x0207256c thumb
 func_02072580 0x02072580 thumb
 func_02072594 0x02072594 thumb
 func_020725a8 0x020725a8 thumb
 func_020725cc 0x020725cc thumb
-func_020725f0 0x020725f0 thumb
+G3B_Color 0x020725f0 thumb
 func_02072608 0x02072608 thumb
 func_02072638 0x02072638 thumb
 func_02072668 0x02072668 thumb
@@ -4954,8 +4954,8 @@ func_02072738 0x02072738 thumb
 func_02072764 0x02072764 thumb
 func_02072790 0x02072790 thumb
 func_020727bc 0x020727bc thumb
-func_020727d8 0x020727d8 thumb
-func_020727f0 0x020727f0 thumb
+G3B_Begin 0x020727d8 thumb
+G3B_End 0x020727f0 thumb
 func_02072804 0x02072804 thumb
 func_020728c8 0x020728c8 thumb
 func_02072914 0x02072914 thumb
@@ -5027,7 +5027,7 @@ func_02073a30 0x02073a30 thumb
 func_02073a8c 0x02073a8c thumb
 func_02073abc 0x02073abc thumb
 OS_EnableIrqMask 0x02073adc thumb
-func_02073b00 0x02073b00 thumb
+OS_DisableIrqMask 0x02073b00 thumb
 func_02073b24 0x02073b24 thumb
 func_02073b44 0x02073b44 thumb
 func_02073b70 0x02073b70 thumb
@@ -5267,7 +5267,7 @@ func_02077184 0x02077184 thumb
 func_020771a4 0x020771a4 thumb
 func_020771d0 0x020771d0 thumb
 func_020771d8 0x020771d8 thumb
-func_02077284 0x02077284 thumb
+PXI_SetFifoRecvCallback 0x02077284 thumb
 func_020772d0 0x020772d0 thumb
 PXI_SendWordByFifo 0x020772f4 thumb
 func_02077368 0x02077368 thumb
@@ -5766,7 +5766,7 @@ func_020871d8 0x020871d8 thumb
 func_020871da 0x020871da thumb
 func_020871f4 0x020871f4 thumb
 func_02087234 0x02087234 thumb
-func_02087248 0x02087248 thumb
+wcscpy 0x02087248 thumb
 func_02087260 0x02087260 thumb
 func_02087284 0x02087284 thumb
 func_02087e40 0x02087e40 thumb

@@ -307,7 +307,7 @@ ov00_func_020e2204: @ 0x020e2204
 	movs r0, #1
 	movs r1, #4
 	adds r2, r0, #0
-	bl func_0206fbf4
+	bl GX_SetGraphicsMode
 	ldr r0, ov00_data_020e2618 @ =0x0400000e
 	movs r1, #0x43
 	ldrh r2, [r0]

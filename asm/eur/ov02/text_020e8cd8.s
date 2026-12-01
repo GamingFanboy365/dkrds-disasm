@@ -3808,7 +3808,7 @@ ov02_func_020ead78: @ 0x020ead78
 	movs r0, #1
 	movs r1, #0
 	adds r2, r0, #0
-	bl func_020712e4
+	bl GX_SetGraphicsMode
 	movs r0, #1
 	lsls r0, r0, #0x1a
 	ldr r2, [r0]

@@ -426,3 +426,16 @@
 0x020739d4 OS_SetIrqFunction
 0x02073adc OS_EnableIrqMask
 0x0208c454 __call_static_initializers
+# propagated from usa arm9 by fingerprint
+0x01ffc350 Math_Atan2
+0x02070f84 FX_Atan2
+0x02071028 FX_Atan2Idx
+0x020712e4 GX_SetGraphicsMode
+0x020723f4 G3BS_Direct0
+0x0207253c G3B_PopMtx
+0x020725f0 G3B_Color
+0x020727d8 G3B_Begin
+0x020727f0 G3B_End
+0x02073b00 OS_DisableIrqMask
+0x02077284 PXI_SetFifoRecvCallback
+0x02087248 wcscpy

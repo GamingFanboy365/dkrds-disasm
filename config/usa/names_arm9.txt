@@ -484,3 +484,15 @@
 0x0203e164 NitroStartUp
 0x0208ad54 __call_static_initializers
 0x01fff868 OS_IrqHandler          # installed at DTCM + 0x3FFC by crt0
+0x02070d04 G3BS_Direct0
+0x02070f00 G3B_Color              # op 0x20
+0x020710e8 G3B_Begin              # op 0x40
+0x02071100 G3B_End                # op 0x41
+0x02070e4c G3B_PopMtx             # op 0x12
+0x02072410 OS_DisableIrqMask
+0x0206fbf4 GX_SetGraphicsMode
+0x0206f938 FX_Atan2Idx            # (y, x) -> 16-bit angle
+0x0206f894 FX_Atan2               # (y, x) -> fx32 radians (uses pi/2 = 0x1922)
+0x01ffc350 Math_Atan2             # FX_Atan2 converted to the game's angle units
+0x02075b88 PXI_SetFifoRecvCallback # (tag, callback); updates the shared enabled-tag mask at 0x027FFF88
+0x02085b48 wcscpy

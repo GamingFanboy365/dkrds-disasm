@@ -837,7 +837,7 @@ ov03_func_020ed29c: @ 0x020ed29c
 	ldr r1, [r5, #0x28]
 	subs r1, r2, r1
 	rsbs r1, r1, #0
-	blx func_01ffc350
+	blx Math_Atan2
 	ldr r1, ov03_data_020ed304 @ =0x000fffff
 	ands r0, r1
 	subs r0, r0, r4
@@ -1787,7 +1787,7 @@ ov03_func_020ed94c: @ 0x020ed94c
 	ldr r1, [r5, #0x28]
 	subs r1, r2, r1
 	rsbs r1, r1, #0
-	blx func_01ffc350
+	blx Math_Atan2
 	ldr r1, ov03_data_020ed9a4 @ =0x000fffff
 	ands r0, r1
 	subs r0, r0, r4
@@ -4883,7 +4883,7 @@ ov03_func_020eef7c: @ 0x020eef7c
 .Lov03_020ef016:
 	lsls r0, r4, #0xc
 	lsls r1, r6, #0xc
-	bl func_02070f84
+	bl FX_Atan2
 	ldr r2, ov03_data_020ef080 @ =0xfffff371
 	cmp r0, r2
 	ble .Lov03_020ef034
@@ -5017,7 +5017,7 @@ ov03_func_020ef08c: @ 0x020ef08c
 	subs r0, r1, r0
 	ldr r1, [r3, #0x20]
 	subs r1, r2, r1
-	bl func_02070f84
+	bl FX_Atan2
 	ldr r1, ov03_data_020ef170 @ =0xbe60c000
 	movs r2, #0x28
 	blx FX_Mul32x64c
@@ -7076,7 +7076,7 @@ ov03_func_020f0010: @ 0x020f0010
 	ldr r0, [r4, r1]
 	subs r1, #8
 	ldr r1, [r4, r1]
-	blx func_01ffc350
+	blx Math_Atan2
 	movs r1, #1
 	lsls r1, r1, #0x12
 	subs r2, r1, r0

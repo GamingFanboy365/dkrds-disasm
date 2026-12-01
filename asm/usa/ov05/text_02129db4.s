@@ -1093,7 +1093,7 @@ ov05_func_0212a5b0: @ 0x0212a5b0
 	bl ov05_func_0212a880
 	str r0, [sp, #4]
 	movs r0, #1
-	bl func_02072410
+	bl OS_DisableIrqMask
 	str r0, [sp, #8]
 	cmp r5, #0
 	beq .Lov05_0212a63c
@@ -1448,7 +1448,7 @@ ov05_func_0212a880: @ 0x0212a880
 	adds r5, r0, #0
 	movs r4, #0
 	movs r0, #1
-	bl func_02072410
+	bl OS_DisableIrqMask
 	adds r6, r0, #0
 	ldrb r2, [r5, #3]
 	ldrb r0, [r5, #2]
@@ -1476,7 +1476,7 @@ ov05_func_0212a8b4: @ 0x0212a8b4
 	adds r5, r0, #0
 	adds r4, r1, #0
 	movs r0, #1
-	bl func_02072410
+	bl OS_DisableIrqMask
 	adds r7, r0, #0
 	ldrb r0, [r5, #3]
 	adds3 r0, r0, 1
@@ -2778,7 +2778,7 @@ ov05_func_0212b314: @ 0x0212b314
 	sub sp, #4
 	adds r5, r0, #0
 	movs r0, #1
-	bl func_02072410
+	bl OS_DisableIrqMask
 	adds r4, r0, #0
 	cmp r5, #0
 	beq .Lov05_0212b336
@@ -2801,7 +2801,7 @@ ov05_func_0212b340: @ 0x0212b340
 	sub sp, #4
 	adds r5, r0, #0
 	movs r0, #1
-	bl func_02072410
+	bl OS_DisableIrqMask
 	adds r4, r0, #0
 	ldr r1, [r5]
 	cmp r1, #0
@@ -2841,7 +2841,7 @@ ov05_func_0212b38c: @ 0x0212b38c
 	adds r5, r0, #0
 	adds r4, r1, #0
 	movs r0, #1
-	bl func_02072410
+	bl OS_DisableIrqMask
 	adds r6, r0, #0
 	ldr r0, ov05_data_0212b3bc @ =0x021470e8
 	ldr r0, [r0]
@@ -3657,7 +3657,7 @@ ov05_func_0212b958: @ 0x0212b958
 	adds r5, r0, #0
 	adds r4, r1, #0
 	movs r0, #1
-	bl func_02072410
+	bl OS_DisableIrqMask
 	ldr r1, [r5]
 	str r4, [r1, #4]
 	ldr r1, [r5]
@@ -3674,7 +3674,7 @@ ov05_func_0212b97c: @ 0x0212b97c
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1
-	bl func_02072410
+	bl OS_DisableIrqMask
 	ldr r2, [r4, #4]
 	ldr r1, [r4]
 	str r2, [r1, #4]
@@ -3960,7 +3960,7 @@ ov05_func_0212bb6c: @ 0x0212bb6c
 	ldr r0, [sp, #4]
 	strh r4, [r0, #0xa]
 	movs r0, #1
-	bl func_02072410
+	bl OS_DisableIrqMask
 	str r0, [sp, #8]
 	cmp r6, #0
 	beq .Lov05_0212bc00
@@ -4486,7 +4486,7 @@ ov05_func_0212bfa0: @ 0x0212bfa0
 	ldrb r0, [r0, #0x10]
 	strb r0, [r4, #0x11]
 	movs r0, #1
-	bl func_02072410
+	bl OS_DisableIrqMask
 	adds r7, r0, #0
 	ldr r0, ov05_data_0212bff4 @ =0x0214714c
 	ldr r0, [r0]

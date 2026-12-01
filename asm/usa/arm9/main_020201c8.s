@@ -6454,7 +6454,7 @@ func_0202329c: @ 0x0202329c
 	subs r0, r1, r0
 	ldr r1, [r3, #0x28]
 	subs r1, r2, r1
-	bl func_0206f938
+	bl FX_Atan2Idx
 	lsls r1, r0, #4
 	movs r0, #1
 	lsls r0, r0, #0x12
@@ -6806,10 +6806,10 @@ func_02023510: @ 0x02023510
 	bl func_02070ea4
 	adds r0, r4, #0
 	movs r1, #3
-	bl func_020710e8
+	bl G3B_Begin
 	ldr r1, data_02023720 @ =0x00007fff
 	adds r0, r4, #0
-	bl func_02070f00
+	bl G3B_Color
 	adds r2, r5, #0
 	adds r1, r5, #0
 	adds r2, #0xf0
@@ -6986,10 +6986,10 @@ func_02023510: @ 0x02023510
 	asrs r3, r3, #0x10
 	blx G3B_Vtx
 	adds r0, r4, #0
-	bl func_02071100
+	bl G3B_End
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_02070e4c
+	bl G3B_PopMtx
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 data_02023720: @ 0x02023720

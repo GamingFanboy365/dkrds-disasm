@@ -1936,10 +1936,10 @@ func_02018f4c: @ 0x02018f4c
 	bl func_02070fc8
 	ldr r1, [sp, #0x18]
 	adds r0, r5, #0
-	bl func_02070f00
+	bl G3B_Color
 	adds r0, r5, #0
 	movs r1, #1
-	bl func_020710e8
+	bl G3B_Begin
 	ldr r2, [sp, #0x1c]
 	adds r0, r5, #0
 	adds r1, r6, #0
@@ -1977,10 +1977,10 @@ func_02018f4c: @ 0x02018f4c
 	adds r2, r1, #0
 	blx func_01ffc650
 	adds r0, r5, #0
-	bl func_02071100
+	bl G3B_End
 	adds r0, r5, #0
 	movs r1, #1
-	bl func_02070e4c
+	bl G3B_PopMtx
 	add sp, #0x20
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46

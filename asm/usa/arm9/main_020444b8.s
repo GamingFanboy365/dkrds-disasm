@@ -1334,7 +1334,7 @@ func_02044e80: @ 0x02044e80
 	movs r0, #1
 	movs r1, #5
 	adds r2, r0, #0
-	bl func_0206fbf4
+	bl GX_SetGraphicsMode
 	ldr r0, data_02044f68 @ =0x04000008
 	movs r1, #3
 	ldrh r3, [r0]
@@ -4368,7 +4368,7 @@ func_02046884: @ 0x02046884
 	adds r1, #0xac
 	ldr r0, [r0]
 	ldr r1, [r1]
-	bl func_0206f938
+	bl FX_Atan2Idx
 	lsls r0, r0, #4
 	str r0, [r4, #0x3c]
 	add sp, #4
@@ -7235,7 +7235,7 @@ func_02047e30: @ 0x02047e30
 	movs r0, #1
 	movs r1, #5
 	movs r2, #0
-	bl func_0206fbf4
+	bl GX_SetGraphicsMode
 	movs r0, #1
 	lsls r0, r0, #0x1a
 	ldr r2, [r0]

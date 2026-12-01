@@ -5338,8 +5338,8 @@ data_0206f88c: @ 0x0206f88c
 data_0206f890: @ 0x0206f890
 	.word 0x040002b4
 
-	thumb_func_start func_0206f894
-func_0206f894: @ 0x0206f894
+	thumb_func_start FX_Atan2
+FX_Atan2: @ 0x0206f894
 	push {r3, r4, r5, lr}
 	movs r5, #1
 	cmp r0, #0
@@ -5433,8 +5433,8 @@ data_0206f930: @ 0x0206f930
 data_0206f934: @ 0x0206f934
 	.word data_02091e00
 
-	thumb_func_start func_0206f938
-func_0206f938: @ 0x0206f938
+	thumb_func_start FX_Atan2Idx
+FX_Atan2Idx: @ 0x0206f938
 	push {r4, lr}
 	cmp r0, #0
 	ble .L0206f992
@@ -5815,8 +5815,8 @@ data_0206fbec: @ 0x0206fbec
 data_0206fbf0: @ 0x0206fbf0
 	.word 0xfffcffff
 
-	thumb_func_start func_0206fbf4
-func_0206fbf4: @ 0x0206fbf4
+	thumb_func_start GX_SetGraphicsMode
+GX_SetGraphicsMode: @ 0x0206fbf4
 	push {r3, r4}
 	movs r3, #1
 	lsls r3, r3, #0x1a

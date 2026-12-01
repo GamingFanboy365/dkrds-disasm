@@ -3843,7 +3843,7 @@ ov03_func_020eaa2c: @ 0x020eaa2c
 	adds r4, r0, #0
 	ldr r0, [r1, #0x2c]
 	ldr r1, [r1, #0x24]
-	blx func_01ffc350
+	blx Math_Atan2
 	ldr r1, ov03_data_020eaa40 @ =0x000d0885
 	subs r0, r1, r0
 	str r0, [r4, #0x3c]

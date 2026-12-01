@@ -64,8 +64,8 @@ data_02070f7c: @ 0x02070f7c
 data_02070f80: @ 0x02070f80
 	.word 0x040002b4
 
-	thumb_func_start func_02070f84
-func_02070f84: @ 0x02070f84
+	thumb_func_start FX_Atan2
+FX_Atan2: @ 0x02070f84
 	push {r3, r4, r5, lr}
 	movs r5, #1
 	cmp r0, #0
@@ -159,8 +159,8 @@ data_02071020: @ 0x02071020
 data_02071024: @ 0x02071024
 	.word data_02093668
 
-	thumb_func_start func_02071028
-func_02071028: @ 0x02071028
+	thumb_func_start FX_Atan2Idx
+FX_Atan2Idx: @ 0x02071028
 	push {r4, lr}
 	cmp r0, #0
 	ble .L02071082
@@ -541,8 +541,8 @@ data_020712dc: @ 0x020712dc
 data_020712e0: @ 0x020712e0
 	.word 0xfffcffff
 
-	thumb_func_start func_020712e4
-func_020712e4: @ 0x020712e4
+	thumb_func_start GX_SetGraphicsMode
+GX_SetGraphicsMode: @ 0x020712e4
 	push {r3, r4}
 	movs r3, #1
 	lsls r3, r3, #0x1a
@@ -2829,8 +2829,8 @@ func_020723d4: @ 0x020723d4
 	bx lr
 	.byte 0x00, 0x00
 
-	arm_func_start func_020723f4
-func_020723f4: @ 0x020723f4
+	arm_func_start G3BS_Direct0
+G3BS_Direct0: @ 0x020723f4
 	cmp r1, #0
 	beq .L0207240c
 	ldr r2, [r0]
@@ -2943,14 +2943,14 @@ func_02072528: @ 0x02072528
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x11
-	blx func_020723f4
+	blx G3BS_Direct0
 	adds r0, r4, #0
 	movs r1, #0
 	blx G3B_UpdateGXDLInfo
 	pop {r4, pc}
 
-	thumb_func_start func_0207253c
-func_0207253c: @ 0x0207253c
+	thumb_func_start G3B_PopMtx
+G3B_PopMtx: @ 0x0207253c
 	push {r4, lr}
 	adds r2, r1, #0
 	adds r4, r0, #0
@@ -3046,8 +3046,8 @@ func_020725cc: @ 0x020725cc
 	pop {r3, r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020725f0
-func_020725f0: @ 0x020725f0
+	thumb_func_start G3B_Color
+G3B_Color: @ 0x020725f0
 	push {r4, lr}
 	adds r2, r1, #0
 	adds r4, r0, #0
@@ -3307,8 +3307,8 @@ func_020727bc: @ 0x020727bc
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020727d8
-func_020727d8: @ 0x020727d8
+	thumb_func_start G3B_Begin
+G3B_Begin: @ 0x020727d8
 	push {r4, lr}
 	adds r2, r1, #0
 	adds r4, r0, #0
@@ -3320,12 +3320,12 @@ func_020727d8: @ 0x020727d8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020727f0
-func_020727f0: @ 0x020727f0
+	thumb_func_start G3B_End
+G3B_End: @ 0x020727f0
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x41
-	blx func_020723f4
+	blx G3BS_Direct0
 	adds r0, r4, #0
 	movs r1, #0
 	blx G3B_UpdateGXDLInfo
@@ -5562,7 +5562,7 @@ func_0207390c: @ 0x0207390c
 	cmp r0, #0
 	bne .L0207394a
 	adds r0, r4, #0
-	bl func_02073b00
+	bl OS_DisableIrqMask
 .L0207394a:
 	pop {r3, r4, r5, pc}
 data_0207394c: @ 0x0207394c
@@ -5834,8 +5834,8 @@ OS_EnableIrqMask: @ 0x02073adc
 data_02073afc: @ 0x02073afc
 	.word 0x04000208
 
-	thumb_func_start func_02073b00
-func_02073b00: @ 0x02073b00
+	thumb_func_start OS_DisableIrqMask
+OS_DisableIrqMask: @ 0x02073b00
 	push {r3, r4}
 	ldr r2, data_02073b20 @ =0x04000208
 	movs r3, #0

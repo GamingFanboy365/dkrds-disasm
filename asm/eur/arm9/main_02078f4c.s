@@ -1035,7 +1035,7 @@ TP_Init: @ 0x020798bc
 	beq .L020798e4
 	ldr r1, data_02079900 @ =0x0207974d
 	movs r0, #6
-	bl func_02077284
+	bl PXI_SetFifoRecvCallback
 .L020798f8:
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -1790,7 +1790,7 @@ func_02079e2c: @ 0x02079e2c
 	str r1, [r0]
 	ldr r1, data_02079e6c @ =0x02079fa9
 	movs r0, #9
-	bl func_02077284
+	bl PXI_SetFifoRecvCallback
 .L02079e62:
 	pop {r3, r4, r5, pc}
 data_02079e64: @ 0x02079e64
@@ -2313,7 +2313,7 @@ func_0207a1d0: @ 0x0207a1d0
 	beq .L0207a1ec
 	ldr r1, data_0207a224 @ =0x0207a235
 	movs r0, #8
-	bl func_02077284
+	bl PXI_SetFifoRecvCallback
 	movs r1, #0
 	ldr r2, data_0207a228 @ =0x020dcfac
 	adds r0, r1, #0
@@ -2883,7 +2883,7 @@ func_0207a5dc: @ 0x0207a5dc
 	blx OS_DisableInterrupts
 	str r0, [sp, #0x18]
 	ldr r0, data_0207a748 @ =0x003fffff
-	bl func_02073b00
+	bl OS_DisableIrqMask
 	str r0, [sp, #0x14]
 	movs r0, #1
 	lsls r0, r0, #0x12
@@ -3403,7 +3403,7 @@ func_0207a974: @ 0x0207a974
 	beq .L0207a996
 	ldr r1, data_0207a9b0 @ =0x0207aa8d
 	movs r0, #5
-	bl func_02077284
+	bl PXI_SetFifoRecvCallback
 .L0207a9aa:
 	pop {r3, r4, r5, pc}
 data_0207a9ac: @ 0x0207a9ac
@@ -4093,7 +4093,7 @@ func_0207b060: @ 0x0207b060
 	bl OS_WakeupThreadDirect
 	ldr r1, data_0207b118 @ =0x0207bbfd
 	movs r0, #0xb
-	bl func_02077284
+	bl PXI_SetFifoRecvCallback
 	ldr r0, data_0207b104 @ =0x027ffc40
 	ldrh r0, [r0]
 	cmp r0, #2
@@ -5080,7 +5080,7 @@ func_0207b7d0: @ 0x0207b7d0
 	bne .L0207b860
 	movs r0, #2
 	lsls r0, r0, #0x12
-	bl func_02073b00
+	bl OS_DisableIrqMask
 	movs r0, #2
 	lsls r0, r0, #0x12
 	bl func_02073b24
@@ -5779,7 +5779,7 @@ func_0207bd44: @ 0x0207bd44
 	bl func_020771d0
 	ldr r1, data_0207bd5c @ =0x0207bd65
 	movs r0, #0xe
-	bl func_02077284
+	bl PXI_SetFifoRecvCallback
 	ldr r0, data_0207bd60 @ =0x020dd8e0
 	movs r1, #0
 	str r1, [r0, #4]
@@ -6086,7 +6086,7 @@ func_0207be84: @ 0x0207be84
 	blt .L0207bf70
 	ldr r1, data_0207bfb8 @ =0x0207c1b9
 	movs r0, #0xa
-	bl func_02077284
+	bl PXI_SetFifoRecvCallback
 	ldr r0, data_0207bfa8 @ =0x020dd900
 	movs r1, #1
 	strh r1, [r0]
@@ -6127,7 +6127,7 @@ func_0207bfbc: @ 0x0207bfbc
 	bl func_0207c444
 	movs r0, #0xa
 	movs r1, #0
-	bl func_02077284
+	bl PXI_SetFifoRecvCallback
 	ldr r0, data_0207c000 @ =0x020dd900
 	movs r1, #0
 	str r1, [r0, #4]

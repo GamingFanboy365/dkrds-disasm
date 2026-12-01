@@ -1498,7 +1498,7 @@ ov01_func_020e6cfc: @ 0x020e6cfc
 	adds r0, #0x34
 	ldr r0, [r0, #0x18]
 	ldr r1, [r1, #0x34]
-	bl func_0206f894
+	bl FX_Atan2
 	ldr r1, ov01_data_020e6e08 @ =0xbe60c000
 	movs r2, #0x28
 	blx FX_Mul32x64c
@@ -2516,7 +2516,7 @@ ov01_func_020e7444: @ 0x020e7444
 	ldr r0, [r4, r1]
 	adds r1, #8
 	ldr r1, [r4, r1]
-	bl func_0206f938
+	bl FX_Atan2Idx
 	lsls r0, r0, #4
 	str r0, [r4, #0x3c]
 	b .Lov01_020e75cc
@@ -3537,7 +3537,7 @@ ov01_func_020e7d0c: @ 0x020e7d0c
 	ldr r0, [r5, r1]
 	adds r1, #8
 	ldr r1, [r5, r1]
-	bl func_0206f938
+	bl FX_Atan2Idx
 	lsls r0, r0, #4
 	ldr r1, ov01_data_020e7e9c @ =0x00000322
 	str r0, [r5, #0x3c]
@@ -3817,7 +3817,7 @@ ov01_data_020e81f0: @ 0x020e81f0
 	subs r1, #0xd0
 	ldr r0, [r4, r0]
 	ldr r1, [r4, r1]
-	bl func_0206f938
+	bl FX_Atan2Idx
 	lsls r0, r0, #4
 	str r0, [r4, #0x3c]
 .Lov01_020e8224:
@@ -4360,7 +4360,7 @@ ov01_func_020e8604: @ 0x020e8604
 	ldr r1, [r5, r1]
 	subs r0, r6, r0
 	subs r1, r4, r1
-	blx func_01ffc350
+	blx Math_Atan2
 	movs r1, #1
 	lsls r1, r1, #0x12
 	adds r0, r0, r1

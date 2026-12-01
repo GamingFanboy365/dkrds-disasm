@@ -5887,7 +5887,7 @@ ov00_func_020e8ee4: @ 0x020e8ee4
 	ldr r1, [r1]
 	ldr r0, [r0]
 	rsbs r1, r1, #0
-	bl func_0206f938
+	bl FX_Atan2Idx
 	lsls r0, r0, #0xc
 	movs r1, #0x10
 	blx FX_Mul

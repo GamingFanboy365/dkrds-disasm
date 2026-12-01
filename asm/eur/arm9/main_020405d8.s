@@ -2693,7 +2693,7 @@ func_020418c4: @ 0x020418c4
 	cmp r0, #0
 	popeq {r4, pc}
 	mov r0, #2
-	blx func_02073b00
+	blx OS_DisableIrqMask
 	mov r0, #0
 	blx func_02071234
 	mov r0, #0
@@ -5685,7 +5685,7 @@ func_020432d4: @ 0x020432d4
 	ldr r2, [r4, r1]
 	ldr r1, [r3, #0x28]
 	subs r1, r2, r1
-	bl func_02071028
+	bl FX_Atan2Idx
 	lsls r0, r0, #4
 	rsbs r1, r0, #0
 	movs r0, #1
