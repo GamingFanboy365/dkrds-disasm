@@ -145,7 +145,7 @@
 	.thumb_set func_0200ed14, 0x0200ed15
 	.thumb_set ObjectManager_Dtor, 0x0200ed25
 	.thumb_set Object_NewHandle, 0x0200ed49
-	.thumb_set func_0200ed5c, 0x0200ed5d
+	.thumb_set ObjectManager_Update, 0x0200ed5d
 	.thumb_set func_0200ee64, 0x0200ee65
 	.thumb_set Object_Spawn, 0x0200eee1
 	.thumb_set ObjectManager_DeleteAll, 0x0200ef4d
@@ -455,7 +455,7 @@
 	.thumb_set func_02041668, 0x02041669
 	.thumb_set func_02041678, 0x02041679
 	.thumb_set func_020416f8, 0x020416f9
-	.thumb_set func_0204175c, 0x0204175d
+	.thumb_set SceneBase_Ctor, 0x0204175d
 	.thumb_set func_020417bc, 0x020417bd
 	.thumb_set func_020417d0, 0x020417d1
 	.thumb_set func_020417d4, 0x020417d5
@@ -611,7 +611,7 @@
 	.thumb_set G3B_Begin, 0x020727d9
 	.thumb_set G3B_End, 0x020727f1
 	.thumb_set func_02072a40, 0x02072a41
-	.thumb_set func_02075cb0, 0x02075cb1
+	.thumb_set OS_WaitVBlankIntr, 0x02075cb1
 	.set _fdiv, 0x0208a230
 	.type _fdiv, %function
 	.set _ffix, 0x0208a66c

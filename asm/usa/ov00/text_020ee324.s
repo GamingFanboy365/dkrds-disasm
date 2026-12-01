@@ -3732,7 +3732,7 @@ ov00_func_020effc0: @ 0x020effc0
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
-	bl func_020412a4
+	bl SceneBase_Ctor
 	ldr r0, ov00_data_020f0314 @ =0x020f88a8
 	str r0, [r5]
 	adds r0, r5, #0
@@ -4689,9 +4689,9 @@ ov00_func_020f07b0: @ 0x020f07b0
 	movs r0, #1
 	tst r0, r1
 	beq .Lov00_020f07c2
-	bl func_020745b4
+	bl OS_WaitVBlankIntr
 .Lov00_020f07c2:
-	bl func_020745b4
+	bl OS_WaitVBlankIntr
 	ldr r0, ov00_data_020f09ec @ =0x0000064c
 	adds r0, r4, r0
 	bl func_02004f2c
@@ -4722,7 +4722,7 @@ ov00_func_020f07b0: @ 0x020f07b0
 	adds r0, r4, #0
 	adds r0, #0x2c
 	movs r1, #0
-	bl func_0200ed68
+	bl ObjectManager_Update
 	bl func_0203f8a8
 	cmp r0, #0
 	bne .Lov00_020f08fc
@@ -4777,7 +4777,7 @@ ov00_func_020f07b0: @ 0x020f07b0
 	lsls r1, r1, #2
 	adds r0, #0x64
 	adds r1, r4, r1
-	bl func_0200ed68
+	bl ObjectManager_Update
 	ldr r0, ov00_data_020f0a0c @ =0x027e0be4
 	ldr r0, [r0]
 	blx func_01ffdc68
@@ -4935,7 +4935,7 @@ ov00_func_020f07b0: @ 0x020f07b0
 	ldr r0, [r4, #0x10]
 	cmp r0, r7
 	bne .Lov00_020f09e8
-	bl func_020745b4
+	bl OS_WaitVBlankIntr
 .Lov00_020f09e8:
 	add sp, #0x70
 	pop {r3, r4, r5, r6, r7, pc}

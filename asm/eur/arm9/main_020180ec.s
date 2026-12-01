@@ -1054,8 +1054,8 @@ func_020187bc: @ 0x020187bc
 	adds3 r5, r5, 1
 	cmp r4, #0x6e
 	blt .L020187c6
-	bl func_02075cb0
-	bl func_02075cb0
+	bl OS_WaitVBlankIntr
+	bl OS_WaitVBlankIntr
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 data_020187e4: @ 0x020187e4
@@ -2414,7 +2414,7 @@ func_02019204: @ 0x02019204
 	adds r1, r0, #0
 	movs r3, #0x3f
 	bl func_02072a40
-	bl func_02075cb0
+	bl OS_WaitVBlankIntr
 	movs r0, #0xfa
 	lsls r0, r0, #2
 	blx func_02075ca4
@@ -2422,7 +2422,7 @@ func_02019204: @ 0x02019204
 	ldr r0, data_02019254 @ =0x04000540
 	movs r1, #2
 	str r1, [r0]
-	bl func_02075cb0
+	bl OS_WaitVBlankIntr
 	movs r0, #0xfa
 	lsls r0, r0, #2
 	blx func_02075ca4
@@ -2430,8 +2430,8 @@ func_02019204: @ 0x02019204
 	ldr r0, data_02019254 @ =0x04000540
 	movs r1, #2
 	str r1, [r0]
-	bl func_02075cb0
-	bl func_02075cb0
+	bl OS_WaitVBlankIntr
+	bl OS_WaitVBlankIntr
 	bl func_020728c8
 	pop {r3, pc}
 data_02019250: @ 0x02019250

@@ -6,7 +6,7 @@ ov04_func_020e2200: @ 0x020e2200
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
-	bl func_020412a4
+	bl SceneBase_Ctor
 	ldr r0, ov04_data_020e24e8 @ =0x020e8468
 	str r0, [r4]
 	adds r0, r4, #0
@@ -877,7 +877,7 @@ ov04_func_020e291c: @ 0x020e291c
 	lsls r0, r0, #6
 	adds r0, r5, r0
 	movs r1, #0
-	bl func_0200ed68
+	bl ObjectManager_Update
 	ldr r0, [r5, #0x30]
 	cmp r0, #0
 	beq .Lov04_020e2976
@@ -1055,7 +1055,7 @@ CutsceneScene_UpdateInput: @ 0x020e29f4
 	movs r0, #5
 	lsls r0, r0, #6
 	adds r0, r4, r0
-	bl func_0200ed68
+	bl ObjectManager_Update
 .Lov04_020e2ada:
 	ldr r1, [r5]
 	ldr r0, [sp, #0xc]
@@ -1815,7 +1815,7 @@ ov04_func_020e309c: @ 0x020e309c
 	bl OS_WakeupThreadDirect
 	pop {r4, pc}
 .Lov04_020e30b4:
-	bl func_020745b4
+	bl OS_WaitVBlankIntr
 	pop {r4, pc}
 	.byte 0x00, 0x00
 

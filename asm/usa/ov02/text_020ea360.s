@@ -119,7 +119,7 @@ ov02_func_020ea414: @ 0x020ea414
 	bl operator_new
 	adds r4, r0, #0
 	beq .Lov02_020ea466
-	bl func_02044bdc
+	bl MenuScene_Ctor
 	ldr r0, ov02_data_020ea470 @ =0x020ffc6c
 	str r0, [r4]
 	movs r0, #0xf1

@@ -2532,8 +2532,8 @@ func_02041748: @ 0x02041748
 	str r1, [r0, #0x10]
 	bx lr
 
-	thumb_func_start func_0204175c
-func_0204175c: @ 0x0204175c
+	thumb_func_start SceneBase_Ctor
+SceneBase_Ctor: @ 0x0204175c
 	push {r4, lr}
 	ldr r1, data_02041784 @ =0x0209a714
 	adds r4, r0, #0

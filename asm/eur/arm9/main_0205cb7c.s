@@ -4514,7 +4514,7 @@ func_0205eccc: @ 0x0205eccc
 	ldr r0, [r4]
 	bl func_0200d134
 	bl func_02009340
-	bl func_02075cb0
+	bl OS_WaitVBlankIntr
 .L0205ed68:
 	bl func_02009378
 	cmp r0, #0
@@ -4529,7 +4529,7 @@ func_0205eccc: @ 0x0205eccc
 	ldr r0, [r4]
 	bl func_0200d134
 	bl func_02009340
-	bl func_02075cb0
+	bl OS_WaitVBlankIntr
 .L0205ed8e:
 	bl func_020093b8
 	cmp r0, #0
@@ -4556,7 +4556,7 @@ func_0205eccc: @ 0x0205eccc
 	ldr r0, [r5]
 	bl func_0200d134
 	bl func_02009340
-	bl func_02075cb0
+	bl OS_WaitVBlankIntr
 .L0205edd4:
 	bl func_02009700
 	cmp r0, #2

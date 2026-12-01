@@ -4224,7 +4224,7 @@ ov01_func_020ec2d4: @ 0x020ec2d4
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r1, #0
-	bl func_0200ed68
+	bl ObjectManager_Update
 	pop {r4, pc}
 ov01_data_020ec344: @ 0x020ec344
 	.word 0x027e0c48

@@ -1767,14 +1767,14 @@ func_02075ca4: @ 0x02075ca4
 	bhs func_02075ca4
 	bx lr
 
-	thumb_func_start func_02075cb0
-func_02075cb0: @ 0x02075cb0
+	thumb_func_start OS_WaitVBlankIntr
+OS_WaitVBlankIntr: @ 0x02075cb0
 	push {r3, lr}
 	movs r0, #1
 	bl SVC_WaitByLoop
 	movs r0, #1
 	adds r1, r0, #0
-	blx func_02073894
+	blx OS_WaitIrq
 	pop {r3, pc}
 	.byte 0x00, 0x00
 

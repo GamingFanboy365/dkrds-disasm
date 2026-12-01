@@ -1328,7 +1328,7 @@ ov02_data_020ff354: @ 0x020ff354
 	.word 0x000000cc, ov02_data_020ff3a8, 0x0000ffff, 0x00000000
 	.word 0x00000000
 ov02_data_020ff368: @ 0x020ff368
-	.word ov02_func_020e23d0, ov02_func_020e23f4, func_02044d14, func_02045264
+	.word ov02_func_020e23d0, ov02_func_020e23f4, MenuScene_Start, MenuScene_Update
 	.word ov02_func_020e22c0, func_02044f84, func_02041320, func_01fff76c
 	.word ov02_func_020e2350, ov02_func_020e22dc, func_020453d8, func_02045468
 	.word ov02_func_020e2240, func_020454a8, func_020454ac, func_020454f4
@@ -1385,8 +1385,8 @@ ov02_data_020ff4b4: @ 0x020ff4b4
 	.word ov02_data_020ff6e4, 0x00000004, ov02_data_020ff52c, 0x00000006
 	.word ov02_data_020ff5dc, 0x00000000, 0x00000000
 ov02_data_020ff4d0: @ 0x020ff4d0
-	.word ov02_func_020e4e5c, ov02_func_020e4eb4, func_02044d14, func_02045264
-	.word func_02044d20, func_02044f84, func_02041320, func_01fff76c
+	.word ov02_func_020e4e5c, ov02_func_020e4eb4, MenuScene_Start, MenuScene_Update
+	.word MenuScene_Shutdown, func_02044f84, func_02041320, func_01fff76c
 	.word ov02_func_020e4f10, ov02_func_020e4fdc, ov02_func_020e5064, ov02_func_020e5078
 	.word func_02045714, ov02_func_020e50c0, ov02_func_020e50f4, ov02_func_020e5108
 	.word ov02_func_020e4ff4, ov02_func_020e50ac, ov02_func_020e50e0, ov02_func_020e515c
@@ -1827,8 +1827,8 @@ ov02_data_021003a4: @ 0x021003a4
 	.word 0x0000000c, ov02_data_02100438, 0x00000002, 0x00000000
 	.word 0x00000000
 ov02_data_021003b8: @ 0x021003b8
-	.word ov02_func_020f2928, ov02_func_020f2970, func_02044d14, func_02045264
-	.word func_02044d20, func_02044f84, func_02041320, func_01fff76c
+	.word ov02_func_020f2928, ov02_func_020f2970, MenuScene_Start, MenuScene_Update
+	.word MenuScene_Shutdown, func_02044f84, func_02041320, func_01fff76c
 	.word ov02_func_020f2b0c, ov02_func_020f29c0, func_020453d8, func_02045468
 	.word ov02_func_020f2a1c, ov02_func_020f2b90, func_020454ac, func_020454f4
 ov02_data_021003f8: @ 0x021003f8
@@ -1964,8 +1964,8 @@ ov02_data_02100684: @ 0x02100684
 	.word 0x0000006b, 0x00000056, 0x0000004d, 0x00000056
 	.word 0x0000004d, 0x00000038, 0x00000000, 0x00000000
 ov02_data_021006d4: @ 0x021006d4
-	.word ov02_func_020f2f40, ov02_func_020f2fec, func_02044d14, func_02045264
-	.word func_02044d20, ov02_func_020f6724, func_02041320, func_01fff76c
+	.word ov02_func_020f2f40, ov02_func_020f2fec, MenuScene_Start, MenuScene_Update
+	.word MenuScene_Shutdown, ov02_func_020f6724, func_02041320, func_01fff76c
 	.word ov02_func_020f2dc4, ov02_func_020f309c, func_020453d8, func_02045468
 	.word ov02_func_020f373c, ov02_func_020f65a4, func_020454ac, func_020454f4
 ov02_data_02100714: @ 0x02100714
@@ -2109,8 +2109,8 @@ ov02_data_02100cb0: @ 0x02100cb0
 	.word 0x00000000, ov02_data_020feba0, ov02_data_020feba4, ov02_data_020febac
 	.word ov02_data_020febb8, ov02_data_020febc8, 0x00000000, 0x00000000
 ov02_data_02100cd0: @ 0x02100cd0
-	.word ov02_func_020fe1a4, ov02_func_020fe1bc, func_02044d14, ov02_func_020fcc4c
-	.word func_02044d20, func_02044f84, func_02041320, func_01fff76c
+	.word ov02_func_020fe1a4, ov02_func_020fe1bc, MenuScene_Start, ov02_func_020fcc4c
+	.word MenuScene_Shutdown, func_02044f84, func_02041320, func_01fff76c
 	.word func_02044e80, ov02_func_020fca70, func_020453d8, func_02045468
 	.word func_02045714, func_020454a8, func_02045754, func_020454f4
 	.word ov02_func_020fdf40, func_020456d8, func_0204578c

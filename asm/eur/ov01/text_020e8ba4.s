@@ -410,7 +410,7 @@ ov01_func_020e8d84: @ 0x020e8d84
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r1, #0
-	bl func_0200ed5c
+	bl ObjectManager_Update
 	movs r2, #6
 	lsls r2, r2, #0xc
 	adds r0, r4, #0
@@ -4688,7 +4688,7 @@ ov01_func_020eafbc: @ 0x020eafbc
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r1, #0
-	bl func_0200ed5c
+	bl ObjectManager_Update
 	pop {r4, pc}
 ov01_data_020eafe0: @ 0x020eafe0
 	.word 0x027e0c28
@@ -7242,7 +7242,7 @@ ov01_func_020ec338: @ 0x020ec338
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r1, #0
-	bl func_0200ed5c
+	bl ObjectManager_Update
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r1, r4, #0
@@ -8248,7 +8248,7 @@ ov01_func_020ecb10: @ 0x020ecb10
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r1, #0
-	bl func_0200ed5c
+	bl ObjectManager_Update
 	adds r3, r4, #0
 	adds r3, #0x18
 	ldr r1, [r3, #4]

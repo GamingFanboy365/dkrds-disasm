@@ -5557,8 +5557,8 @@ G3_EndMakeDL: @ 0x020737e8
 	sub r0, r1, r0
 	bx lr
 
-	arm_func_start func_02073894
-func_02073894: @ 0x02073894
+	arm_func_start OS_WaitIrq
+OS_WaitIrq: @ 0x02073894
 	push {r4, r5, r6, lr}
 	mov r5, r0
 	mov r4, r1

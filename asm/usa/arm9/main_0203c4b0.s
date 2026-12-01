@@ -6102,7 +6102,7 @@ Game_Init: @ 0x0203f078
 	str r0, [r1, #0x3c]
 .L0203f1e4:
 	bl Game_ChangeScene
-	bl func_020745b4
+	bl OS_WaitVBlankIntr
 	ldr r5, data_0203f380 @ =0x04001000
 	ldr r4, data_0203f350 @ =0x020d0c04
 	ldr r6, data_0203f384 @ =0x027e0bc8
@@ -6148,7 +6148,7 @@ Game_Init: @ 0x0203f078
 	bne .L0203f262
 .L0203f252:
 	bl func_02009350
-	bl func_020745b4
+	bl OS_WaitVBlankIntr
 	bl func_02009388
 	cmp r0, #0
 	beq .L0203f252

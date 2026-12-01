@@ -10438,14 +10438,14 @@ data_0209ac30: @ 0x0209ac30
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 	.word func_02044ab4, func_02044d28, 0x00000000, 0x00000000
 data_0209ac60: @ 0x0209ac60
-	.word func_02045550, func_020455bc, func_0204552c, func_02045ac0
-	.word func_02045538, func_0204579c, func_020417d8, func_01fff76c
+	.word MenuScene_Dtor, MenuScene_DeletingDtor, MenuScene_Start, MenuScene_Update
+	.word MenuScene_Shutdown, func_0204579c, func_020417d8, func_01fff76c
 	.word func_02045698, func_02045c08, func_02045c34, func_02045cc4
 	.word func_02045d00, func_02045d04, func_02045d08, func_02045d50
 	.word 0x00000000, 0x00000000
 data_0209aca8: @ 0x0209aca8
-	.word func_0204625c, func_02046268, func_0204552c, func_02045ac0
-	.word func_02045538, func_0204579c, func_020417d8, func_01fff76c
+	.word func_0204625c, func_02046268, MenuScene_Start, MenuScene_Update
+	.word MenuScene_Shutdown, func_0204579c, func_020417d8, func_01fff76c
 	.word func_02045698, func_02045f10, func_02045c34, func_02045cc4
 	.word func_02045f70, func_02045d04, func_02045fb0, func_02045d50
 	.word func_02045f0c, func_02045f34, func_02045fe8, 0x00000000

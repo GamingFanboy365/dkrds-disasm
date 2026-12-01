@@ -41,7 +41,7 @@ ov07_func_0210139c: @ 0x0210139c
 	adds r0, r4, r0
 	bl func_02004d9c
 	adds r0, r4, #0
-	bl func_02044e14
+	bl MenuScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 ov07_data_021013d4: @ 0x021013d4
@@ -73,7 +73,7 @@ ov07_func_021013e0: @ 0x021013e0
 	adds r0, r4, r0
 	bl func_02004d9c
 	adds r0, r4, #0
-	bl func_02044e14
+	bl MenuScene_BaseDtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -1208,7 +1208,7 @@ ov07_func_02101c4c: @ 0x02101c4c
 	ldr r3, ov07_data_02101dd0 @ =0x02108cb0
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045398
+	bl MenuScene_SetState
 	b .Lov07_02101daa
 .Lov07_02101d00:
 	movs r1, #0x51
@@ -1282,7 +1282,7 @@ ov07_func_02101c4c: @ 0x02101c4c
 	ldr r3, ov07_data_02101dd8 @ =0x02108ca8
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045398
+	bl MenuScene_SetState
 	b .Lov07_02101da2
 .Lov07_02101d8e:
 	ldr r0, ov07_data_02101ddc @ =0x00000518
@@ -7619,7 +7619,7 @@ ov07_func_02104c18: @ 0x02104c18
 	ldr r3, ov07_data_02104c8c @ =0x02108cd8
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045398
+	bl MenuScene_SetState
 .Lov07_02104c7e:
 	add sp, #4
 	pop {r3, r4, pc}
@@ -8540,7 +8540,7 @@ ov07_func_02105350: @ 0x02105350
 	ldr r3, ov07_data_02105404 @ =0x02108ddc
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl func_02045398
+	bl MenuScene_SetState
 .Lov07_021053f2:
 	add sp, #0xc
 	pop {r4, r5, pc}

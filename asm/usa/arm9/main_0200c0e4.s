@@ -6138,8 +6138,8 @@ Object_NewHandle: @ 0x0200ed54
 data_0200ed64: @ 0x0200ed64
 	.word data_020938ec
 
-	thumb_func_start func_0200ed68
-func_0200ed68: @ 0x0200ed68
+	thumb_func_start ObjectManager_Update
+ObjectManager_Update: @ 0x0200ed68
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r5, r1, #0

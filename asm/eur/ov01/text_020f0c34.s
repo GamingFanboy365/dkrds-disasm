@@ -166,7 +166,7 @@ ov01_func_020f0d44: @ 0x020f0d44
 	adds r4, #0xb0
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_0200ed5c
+	bl ObjectManager_Update
 	pop {r4, pc}
 
 	thumb_func_start ov01_func_020f0d58
@@ -3254,7 +3254,7 @@ ov01_func_020f25b8: @ 0x020f25b8
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r1, #0
-	bl func_0200ed5c
+	bl ObjectManager_Update
 	movs r1, #0x55
 	lsls r1, r1, #2
 	adds r0, r4, #0
@@ -7095,7 +7095,7 @@ ov01_func_020f43d8: @ 0x020f43d8
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r1, #0
-	bl func_0200ed5c
+	bl ObjectManager_Update
 	movs r1, #0xa
 	ldr r0, [r4, #0x20]
 	lsls r1, r1, #6

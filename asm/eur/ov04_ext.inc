@@ -39,7 +39,7 @@
 	.thumb_set func_0200ea60, 0x0200ea61
 	.thumb_set func_0200ed14, 0x0200ed15
 	.thumb_set ObjectManager_Dtor, 0x0200ed25
-	.thumb_set func_0200ed5c, 0x0200ed5d
+	.thumb_set ObjectManager_Update, 0x0200ed5d
 	.thumb_set func_0200ee64, 0x0200ee65
 	.thumb_set Object_Spawn, 0x0200eee1
 	.thumb_set ObjectManager_DeleteAll, 0x0200ef4d
@@ -137,7 +137,7 @@
 	.thumb_set func_020412cc, 0x020412cd
 	.thumb_set Track_FromScene, 0x02041301
 	.thumb_set func_02041364, 0x02041365
-	.thumb_set func_0204175c, 0x0204175d
+	.thumb_set SceneBase_Ctor, 0x0204175d
 	.thumb_set func_020417bc, 0x020417bd
 	.thumb_set func_020417d0, 0x020417d1
 	.thumb_set func_020417d4, 0x020417d5
@@ -194,7 +194,7 @@
 	.thumb_set OS_SleepThread, 0x02074afd
 	.thumb_set OS_WakeupThreadDirect, 0x02074b79
 	.thumb_set func_02074bac, 0x02074bad
-	.thumb_set func_02075cb0, 0x02075cb1
+	.thumb_set OS_WaitVBlankIntr, 0x02075cb1
 	.set MI_CpuFill8, 0x020762e8
 	.type MI_CpuFill8, %function
 	.thumb_set __register_global_object, 0x0208c745

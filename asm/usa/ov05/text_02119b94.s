@@ -4237,7 +4237,7 @@ ov05_func_0211bbd8: @ 0x0211bbd8
 	bl ov05_func_0212c008
 	bl ov05_func_0212b408
 	bl ov05_func_0212bd40
-	bl func_020745b4
+	bl OS_WaitVBlankIntr
 	ldrb r0, [r4]
 	cmp r0, #0
 	beq .Lov05_0211bc0e

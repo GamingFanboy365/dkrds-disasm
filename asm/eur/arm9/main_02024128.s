@@ -3444,7 +3444,7 @@ func_02025ab4: @ 0x02025ab4
 	adds r5, #0xb8
 	adds r0, r5, #0
 	movs r1, #0
-	bl func_0200ed5c
+	bl ObjectManager_Update
 	add sp, #0x44
 	pop {r4, r5, r6, r7, pc}
 data_02025c54: @ 0x02025c54

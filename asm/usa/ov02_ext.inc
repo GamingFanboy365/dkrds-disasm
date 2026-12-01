@@ -450,10 +450,10 @@
 	.thumb_set func_02044b30, 0x02044b31
 	.thumb_set VEC_Set, 0x02044b89
 	.thumb_set func_02044b9c, 0x02044b9d
-	.thumb_set func_02044bdc, 0x02044bdd
-	.thumb_set func_02044d14, 0x02044d15
-	.thumb_set func_02044d20, 0x02044d21
-	.thumb_set func_02044e14, 0x02044e15
+	.thumb_set MenuScene_Ctor, 0x02044bdd
+	.thumb_set MenuScene_Start, 0x02044d15
+	.thumb_set MenuScene_Shutdown, 0x02044d21
+	.thumb_set MenuScene_BaseDtor, 0x02044e15
 	.thumb_set func_02044e80, 0x02044e81
 	.thumb_set func_02044f84, 0x02044f85
 	.thumb_set func_02044fe4, 0x02044fe5
@@ -461,8 +461,8 @@
 	.thumb_set func_0204512c, 0x0204512d
 	.thumb_set func_02045188, 0x02045189
 	.thumb_set func_020451b0, 0x020451b1
-	.thumb_set func_02045264, 0x02045265
-	.thumb_set func_02045398, 0x02045399
+	.thumb_set MenuScene_Update, 0x02045265
+	.thumb_set MenuScene_SetState, 0x02045399
 	.thumb_set func_020453ac, 0x020453ad
 	.thumb_set func_020453d8, 0x020453d9
 	.thumb_set func_02045468, 0x02045469

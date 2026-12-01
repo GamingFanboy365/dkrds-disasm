@@ -2909,8 +2909,8 @@ G3_EndMakeDL: @ 0x020720f8
 	sub r0, r1, r0
 	bx lr
 
-	arm_func_start func_020721a4
-func_020721a4: @ 0x020721a4
+	arm_func_start OS_WaitIrq
+OS_WaitIrq: @ 0x020721a4
 	push {r4, r5, r6, lr}
 	mov r5, r0
 	mov r4, r1
@@ -7723,14 +7723,14 @@ func_020745a8: @ 0x020745a8
 	bhs func_020745a8
 	bx lr
 
-	thumb_func_start func_020745b4
-func_020745b4: @ 0x020745b4
+	thumb_func_start OS_WaitVBlankIntr
+OS_WaitVBlankIntr: @ 0x020745b4
 	push {r3, lr}
 	movs r0, #1
 	bl SVC_WaitByLoop
 	movs r0, #1
 	adds r1, r0, #0
-	blx func_020721a4
+	blx OS_WaitIrq
 	pop {r3, pc}
 	.byte 0x00, 0x00
 

@@ -6407,7 +6407,7 @@ Game_Init: @ 0x0203f3e4
 	str r0, [r1, #0x3c]
 .L0203f550:
 	bl func_0203f704
-	bl func_02075cb0
+	bl OS_WaitVBlankIntr
 	ldr r5, data_0203f6ec @ =0x04001000
 	ldr r4, data_0203f6bc @ =0x020d3528
 	ldr r6, data_0203f6f0 @ =0x027e0be0
@@ -6453,7 +6453,7 @@ Game_Init: @ 0x0203f3e4
 	bne .L0203f5ce
 .L0203f5be:
 	bl func_02009340
-	bl func_02075cb0
+	bl OS_WaitVBlankIntr
 	bl func_02009378
 	cmp r0, #0
 	beq .L0203f5be

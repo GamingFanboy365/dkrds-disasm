@@ -895,7 +895,7 @@ func_0200ed20 0x0200ed20 thumb
 ObjectManager_Dtor 0x0200ed30 thumb
 func_0200ed44 0x0200ed44 thumb
 Object_NewHandle 0x0200ed54 thumb
-func_0200ed68 0x0200ed68 thumb
+ObjectManager_Update 0x0200ed68 thumb
 ObjectManager_SpawnInternal 0x0200edf4 thumb
 func_0200ee70 0x0200ee70 thumb
 Object_Spawn 0x0200eeec thumb
@@ -3054,7 +3054,7 @@ func_02041240 0x02041240 thumb
 func_0204124c 0x0204124c thumb
 func_02041284 0x02041284 thumb
 func_02041290 0x02041290 thumb
-func_020412a4 0x020412a4 thumb
+SceneBase_Ctor 0x020412a4 thumb
 func_020412d4 0x020412d4 thumb
 func_020412e8 0x020412e8 thumb
 func_02041304 0x02041304 thumb
@@ -3236,12 +3236,12 @@ VEC_Set 0x02044b88 thumb
 func_02044b90 0x02044b90 thumb
 func_02044b98 0x02044b98 thumb
 func_02044b9c 0x02044b9c thumb
-func_02044bdc 0x02044bdc thumb
-func_02044d14 0x02044d14 thumb
-func_02044d20 0x02044d20 thumb
-func_02044d38 0x02044d38 thumb
-func_02044da4 0x02044da4 thumb
-func_02044e14 0x02044e14 thumb
+MenuScene_Ctor 0x02044bdc thumb
+MenuScene_Start 0x02044d14 thumb
+MenuScene_Shutdown 0x02044d20 thumb
+MenuScene_Dtor 0x02044d38 thumb
+MenuScene_DeletingDtor 0x02044da4 thumb
+MenuScene_BaseDtor 0x02044e14 thumb
 func_02044e80 0x02044e80 thumb
 func_02044f84 0x02044f84 thumb
 func_02044fe4 0x02044fe4 thumb
@@ -3250,9 +3250,9 @@ func_0204501c 0x0204501c thumb
 func_0204512c 0x0204512c thumb
 func_02045188 0x02045188 thumb
 func_020451b0 0x020451b0 thumb
-func_02045204 0x02045204 thumb
-func_02045264 0x02045264 thumb
-func_02045398 0x02045398 thumb
+MenuScene_UpdateStateChange 0x02045204 thumb
+MenuScene_Update 0x02045264 thumb
+MenuScene_SetState 0x02045398 thumb
 func_020453ac 0x020453ac thumb
 func_020453d8 0x020453d8 thumb
 func_02045468 0x02045468 thumb
@@ -5002,7 +5002,7 @@ func_02072078 0x02072078 thumb
 func_020720bc 0x020720bc thumb
 G3_BeginMakeDL 0x020720e8 thumb
 G3_EndMakeDL 0x020720f8 arm
-func_020721a4 0x020721a4 arm
+OS_WaitIrq 0x020721a4 arm
 func_02072218 0x02072218 thumb
 func_0207221c 0x0207221c thumb
 func_02072274 0x02072274 thumb
@@ -5157,7 +5157,7 @@ OS_DisableInterrupts_IrqAndFiq 0x02074570 arm
 OS_RestoreInterrupts_IrqAndFiq 0x02074584 arm
 OS_GetProcMode 0x0207459c arm
 func_020745a8 0x020745a8 arm
-func_020745b4 0x020745b4 thumb
+OS_WaitVBlankIntr 0x020745b4 thumb
 func_020745c8 0x020745c8 arm
 func_0207461c 0x0207461c arm
 func_02074650 0x02074650 arm

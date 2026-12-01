@@ -517,3 +517,17 @@
 0x02017c30 VramPool_Init          # (pool, granularity): replaces the pool's allocator with one over its assigned banks
 0x02017e40 Vram_BanksSizeKB       # (bank mask) -> total size in KB (A-D 128, E 64, ...)
 0x020178f8 VramAllocator_Ctor     # (alloc, size KB, granularity), vtable 0x02095D90
+# menu scene base class (front end, character select, wishes): state machine at +0x354
+0x02045398 MenuScene_SetState     # (scene, state member-function pointer) -> pending state +0x354/+0x358
+0x02045204 MenuScene_UpdateStateChange # applies a state change: previous kept at +0x35C, entered flag +0x364
+0x02045264 MenuScene_Update       # per frame: state change, wait VBlank, input for the scene's handler, current state, objects
+0x020745b4 OS_WaitVBlankIntr      # SVC_WaitByLoop(1) + OS_WaitIrq(TRUE, VBlank)
+0x020721a4 OS_WaitIrq             # (clear, mask)
+0x0200ed68 ObjectManager_Update   # calls every object's update method (vfunc 4)
+0x020412a4 SceneBase_Ctor         # running-scene base, vtable 0x02098BC0; embeds the fader (+0x16.., speed 0x333 at +0x1E)
+0x02044bdc MenuScene_Ctor         # vtable 0x0209910C: sprite list +0x28, objects +0x3C, input handler +0x2D4
+0x02044d38 MenuScene_Dtor
+0x02044da4 MenuScene_DeletingDtor
+0x02044e14 MenuScene_BaseDtor     # called by derived menu scenes' destructors
+0x02044d14 MenuScene_Start        # vfunc 2 -> vfunc 9
+0x02044d20 MenuScene_Shutdown     # vfunc 4: deletes objects and sprites

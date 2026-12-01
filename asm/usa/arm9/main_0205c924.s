@@ -2215,7 +2215,7 @@ func_0205d928: @ 0x0205d928
 	ldr r0, [r4]
 	bl func_0200d184
 	bl func_02009350
-	bl func_020745b4
+	bl OS_WaitVBlankIntr
 .L0205d9c4:
 	bl func_02009388
 	cmp r0, #0
@@ -2230,7 +2230,7 @@ func_0205d928: @ 0x0205d928
 	ldr r0, [r4]
 	bl func_0200d184
 	bl func_02009350
-	bl func_020745b4
+	bl OS_WaitVBlankIntr
 .L0205d9ea:
 	bl func_020093c8
 	cmp r0, #0
@@ -2257,7 +2257,7 @@ func_0205d928: @ 0x0205d928
 	ldr r0, [r5]
 	bl func_0200d184
 	bl func_02009350
-	bl func_020745b4
+	bl OS_WaitVBlankIntr
 .L0205da30:
 	bl func_02009710
 	cmp r0, #2

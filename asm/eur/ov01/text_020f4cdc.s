@@ -4781,7 +4781,7 @@ ov01_func_020f71d0: @ 0x020f71d0
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r1, #0
-	bl func_0200ed5c
+	bl ObjectManager_Update
 	movs r1, #0x29
 	ldr r0, [r4, #0x20]
 	lsls r1, r1, #4

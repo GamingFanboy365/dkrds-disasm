@@ -126,9 +126,17 @@ and VCount handlers forward to methods `+0x14`, `+0x1C` and `+0x18` of the
 current scene object (`0x027E0BC8`), so each scene can run its own
 per-frame interrupt work.
 
-A running scene object's vtable starts with its destructor and deleting
-destructor; slots `+0x14`, `+0x18` and `+0x1C` are the VBlank, VCount and
-HBlank hooks above (empty in the base class). Cutscenes (overlay 4) share
+A running scene object (`SceneBase_Ctor`, vtable `0x02098BC0`) has this
+vtable layout: `+0x00` destructor, `+0x04` deleting destructor, `+0x08`
+start (called by `Game_ChangeScene` right after creating it), `+0x0C`
+per-frame update, `+0x10` shutdown, and `+0x14`, `+0x18`, `+0x1C` the
+VBlank, VCount and HBlank hooks above (empty in the base class). The
+screen fader is part of this base object, which is why every scene can
+fade. Menu screens (front end, character select, wishes) derive from
+`MenuScene` (`MenuScene_Ctor`, vtable `0x0209910C`): it owns a sprite
+list, an object manager and an input handler, and runs a state machine
+like game objects do (`MenuScene_SetState`, state at `+0x354`), keeping
+the previous state. Cutscenes (overlay 4) share
 a base class (`CutsceneScene_*`, vtable `0x020E8468`) whose destructor
 (`CutsceneScene_BaseDtor`, called by every cutscene) removes the input
 handler, deletes the scene's objects and stops its worker thread; A,

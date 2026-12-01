@@ -16,7 +16,7 @@ ov02_func_020e220c: @ 0x020e220c
 	bl operator_new
 	adds r4, r0, #0
 	beq .Lov02_020e2234
-	bl func_02044bdc
+	bl MenuScene_Ctor
 	ldr r0, ov02_data_020e223c @ =0x020ff368
 	str r0, [r4]
 	movs r0, #0xf1
@@ -84,7 +84,7 @@ ov02_func_020e2240: @ 0x020e2240
 	str r0, [r4, r1]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_02045398
+	bl MenuScene_SetState
 .Lov02_020e22b6:
 	pop {r4, pc}
 ov02_data_020e22b8: @ 0x020e22b8
@@ -235,7 +235,7 @@ ov02_func_020e23d0: @ 0x020e23d0
 	adds r0, r4, r0
 	bl func_02004d9c
 	adds r0, r4, #0
-	bl func_02044e14
+	bl MenuScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -253,7 +253,7 @@ ov02_func_020e23f4: @ 0x020e23f4
 	adds r0, r4, r0
 	bl func_02004d9c
 	adds r0, r4, #0
-	bl func_02044e14
+	bl MenuScene_BaseDtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -2724,7 +2724,7 @@ ov02_data_020e3738: @ 0x020e3738
 	str r1, [r4, r0]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_02045398
+	bl MenuScene_SetState
 .Lov02_020e37d6:
 	add sp, #0x40
 	pop {r3, r4, r5, r6, r7, pc}
@@ -5556,7 +5556,7 @@ ov02_func_020e4e5c: @ 0x020e4e5c
 	adds r0, r4, r0
 	bl ov02_func_020e5494
 	adds r0, r4, #0
-	bl func_02044e14
+	bl MenuScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -5598,7 +5598,7 @@ ov02_func_020e4eb4: @ 0x020e4eb4
 	adds r0, r4, r0
 	bl ov02_func_020e5494
 	adds r0, r4, #0
-	bl func_02044e14
+	bl MenuScene_BaseDtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -5961,7 +5961,7 @@ ov02_func_020e515c: @ 0x020e515c
 	str r0, [r4, r2]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_02045398
+	bl MenuScene_SetState
 	pop {r4, pc}
 .Lov02_020e51b6:
 	ldr r0, ov02_data_020e5200 @ =0x020d0c08
@@ -5979,7 +5979,7 @@ ov02_func_020e515c: @ 0x020e515c
 	ldr r3, ov02_data_020e5214 @ =0x020ff46c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045398
+	bl MenuScene_SetState
 	pop {r4, pc}
 .Lov02_020e51de:
 	adds r0, r2, #0
@@ -5995,7 +5995,7 @@ ov02_func_020e515c: @ 0x020e515c
 	ldr r3, ov02_data_020e5218 @ =0x020ff47c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045398
+	bl MenuScene_SetState
 .Lov02_020e51fe:
 	pop {r4, pc}
 ov02_data_020e5200: @ 0x020e5200

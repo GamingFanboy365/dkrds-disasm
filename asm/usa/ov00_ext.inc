@@ -193,7 +193,7 @@
 	.thumb_set func_0200ed20, 0x0200ed21
 	.thumb_set ObjectManager_Dtor, 0x0200ed31
 	.thumb_set Object_NewHandle, 0x0200ed55
-	.thumb_set func_0200ed68, 0x0200ed69
+	.thumb_set ObjectManager_Update, 0x0200ed69
 	.thumb_set ObjectManager_SpawnInternal, 0x0200edf5
 	.thumb_set func_0200ee70, 0x0200ee71
 	.thumb_set Object_Spawn, 0x0200eeed
@@ -646,7 +646,7 @@
 	.thumb_set func_020410a4, 0x020410a5
 	.thumb_set func_020411b0, 0x020411b1
 	.thumb_set func_020411c0, 0x020411c1
-	.thumb_set func_020412a4, 0x020412a5
+	.thumb_set SceneBase_Ctor, 0x020412a5
 	.thumb_set func_02041304, 0x02041305
 	.thumb_set func_02041318, 0x02041319
 	.thumb_set func_0204131c, 0x0204131d
@@ -814,7 +814,7 @@
 	.thumb_set G2x_SetBlendAlpha_, 0x02070abd
 	.thumb_set func_02070af4, 0x02070af5
 	.thumb_set func_02071350, 0x02071351
-	.thumb_set func_020745b4, 0x020745b5
+	.thumb_set OS_WaitVBlankIntr, 0x020745b5
 	.set MI_CpuFill8, 0x02074bec
 	.type MI_CpuFill8, %function
 	.set MI_CpuCopy8, 0x02074c80

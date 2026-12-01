@@ -505,7 +505,7 @@ ov02_data_020f2810: @ 0x020f2810
 ov02_func_020f2814: @ 0x020f2814
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
-	bl func_02044bdc
+	bl MenuScene_Ctor
 	ldr r0, ov02_data_020f28f4 @ =0x021003b8
 	str r0, [r5]
 	movs r0, #0xf1
@@ -673,7 +673,7 @@ ov02_func_020f2928: @ 0x020f2928
 	adds r0, r4, r0
 	bl func_02004d9c
 	adds r0, r4, #0
-	bl func_02044e14
+	bl MenuScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 ov02_data_020f296c: @ 0x020f296c
@@ -706,7 +706,7 @@ ov02_func_020f2970: @ 0x020f2970
 	adds r0, r4, r0
 	bl func_02004d9c
 	adds r0, r4, #0
-	bl func_02044e14
+	bl MenuScene_BaseDtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -748,7 +748,7 @@ ov02_func_020f29c0: @ 0x020f29c0
 	ldr r3, ov02_data_020f2a18 @ =0x02100360
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045398
+	bl MenuScene_SetState
 	pop {r4, pc}
 ov02_data_020f2a0c: @ 0x020f2a0c
 	.word 0x04001050
@@ -1152,7 +1152,7 @@ ov02_func_020f2d00: @ 0x020f2d00
 ov02_func_020f2d24: @ 0x020f2d24
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02044bdc
+	bl MenuScene_Ctor
 	ldr r0, ov02_data_020f2dac @ =0x021006d4
 	movs r1, #0xf2
 	str r0, [r4]
@@ -1453,7 +1453,7 @@ ov02_func_020f2f40: @ 0x020f2f40
 	adds r0, r4, r0
 	bl func_02004d9c
 	adds r0, r4, #0
-	bl func_02044e14
+	bl MenuScene_BaseDtor
 	adds r0, r4, #0
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -1533,7 +1533,7 @@ ov02_func_020f2fec: @ 0x020f2fec
 	adds r0, r4, r0
 	bl func_02004d9c
 	adds r0, r4, #0
-	bl func_02044e14
+	bl MenuScene_BaseDtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -1835,7 +1835,7 @@ ov02_func_020f309c: @ 0x020f309c
 	ldr r3, ov02_data_020f33ec @ =0x02100494
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl func_02045398
+	bl MenuScene_SetState
 	ldr r0, ov02_data_020f33f0 @ =0x02100470
 	ldr r1, [r0]
 	movs r0, #0

@@ -1633,11 +1633,11 @@ func_020453b4: @ 0x020453b4
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_020453f4
-func_020453f4: @ 0x020453f4
+	thumb_func_start MenuScene_Ctor
+MenuScene_Ctor: @ 0x020453f4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0204175c
+	bl SceneBase_Ctor
 	ldr r0, data_020454fc @ =0x0209ac60
 	str r0, [r4]
 	adds r0, r4, #0
@@ -1731,7 +1731,7 @@ func_020453f4: @ 0x020453f4
 	ldr r3, data_0204551c @ =0x0209ab2c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045bf4
+	bl MenuScene_SetState
 	movs r1, #0xb5
 	lsls r1, r1, #2
 	ldr r0, data_02045520 @ =0x027e0c28
@@ -1780,8 +1780,8 @@ data_02045524: @ 0x02045524
 data_02045528: @ 0x02045528
 	.word 0x020d399c
 
-	thumb_func_start func_0204552c
-func_0204552c: @ 0x0204552c
+	thumb_func_start MenuScene_Start
+MenuScene_Start: @ 0x0204552c
 	push {r3, lr}
 	ldr r1, [r0]
 	ldr r1, [r1, #0x24]
@@ -1789,8 +1789,8 @@ func_0204552c: @ 0x0204552c
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02045538
-func_02045538: @ 0x02045538
+	thumb_func_start MenuScene_Shutdown
+MenuScene_Shutdown: @ 0x02045538
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x3c
@@ -1802,8 +1802,8 @@ func_02045538: @ 0x02045538
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02045550
-func_02045550: @ 0x02045550
+	thumb_func_start MenuScene_Dtor
+MenuScene_Dtor: @ 0x02045550
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020455b4 @ =0x0209ac60
@@ -1847,8 +1847,8 @@ data_020455b4: @ 0x020455b4
 data_020455b8: @ 0x020455b8
 	.word 0x027e0c28
 
-	thumb_func_start func_020455bc
-func_020455bc: @ 0x020455bc
+	thumb_func_start MenuScene_DeletingDtor
+MenuScene_DeletingDtor: @ 0x020455bc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02045624 @ =0x0209ac60
@@ -1893,8 +1893,8 @@ data_02045624: @ 0x02045624
 data_02045628: @ 0x02045628
 	.word 0x027e0c28
 
-	thumb_func_start func_0204562c
-func_0204562c: @ 0x0204562c
+	thumb_func_start MenuScene_BaseDtor
+MenuScene_BaseDtor: @ 0x0204562c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02045690 @ =0x0209ac60
@@ -2417,8 +2417,8 @@ func_02045a0c: @ 0x02045a0c
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02045a60
-func_02045a60: @ 0x02045a60
+	thumb_func_start MenuScene_UpdateStateChange
+MenuScene_UpdateStateChange: @ 0x02045a60
 	push {r3, r4, r5, r6}
 	movs r4, #0xd5
 	lsls r4, r4, #2
@@ -2471,18 +2471,18 @@ func_02045a60: @ 0x02045a60
 	pop {r3, r4, r5, r6}
 	bx lr
 
-	thumb_func_start func_02045ac0
-func_02045ac0: @ 0x02045ac0
+	thumb_func_start MenuScene_Update
+MenuScene_Update: @ 0x02045ac0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	bl func_02045a60
+	bl MenuScene_UpdateStateChange
 	ldr r1, [r4, #0x10]
 	movs r0, #1
 	tst r0, r1
 	beq .L02045ad4
-	bl func_02075cb0
+	bl OS_WaitVBlankIntr
 .L02045ad4:
-	bl func_02075cb0
+	bl OS_WaitVBlankIntr
 	adds r0, r4, #0
 	ldr r1, [r0]
 	ldr r1, [r1, #0x34]
@@ -2530,7 +2530,7 @@ func_02045ac0: @ 0x02045ac0
 	lsls r1, r1, #2
 	adds r0, #0x3c
 	adds r1, r4, r1
-	bl func_0200ed5c
+	bl ObjectManager_Update
 	bl func_02014bc8
 	cmp r0, #0
 	beq .L02045b6c
@@ -2601,7 +2601,7 @@ func_02045ac0: @ 0x02045ac0
 	ldr r0, [r4, r0]
 	cmp r1, r0
 	bne .L02045be6
-	bl func_02075cb0
+	bl OS_WaitVBlankIntr
 .L02045be6:
 	pop {r3, r4, r5, pc}
 data_02045be8: @ 0x02045be8
@@ -2611,8 +2611,8 @@ data_02045bec: @ 0x02045bec
 data_02045bf0: @ 0x02045bf0
 	.word 0x027e0bf0
 
-	thumb_func_start func_02045bf4
-func_02045bf4: @ 0x02045bf4
+	thumb_func_start MenuScene_SetState
+MenuScene_SetState: @ 0x02045bf4
 	push {r0, r1, r2, r3}
 	movs r1, #0xd5
 	ldr r3, [sp, #4]
@@ -2639,7 +2639,7 @@ func_02045c08: @ 0x02045c08
 	ldr r3, data_02045c30 @ =0x0209ab14
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045bf4
+	bl MenuScene_SetState
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_02045c2c: @ 0x02045c2c
@@ -2712,7 +2712,7 @@ func_02045c34: @ 0x02045c34
 	ldr r3, data_02045cc0 @ =0x0209ab34
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045bf4
+	bl MenuScene_SetState
 .L02045cba:
 	add sp, #4
 	pop {r3, r4, pc}
@@ -2746,7 +2746,7 @@ func_02045cc4: @ 0x02045cc4
 	ldr r3, data_02045cfc @ =0x0209ab1c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045bf4
+	bl MenuScene_SetState
 .L02045cf8:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2793,7 +2793,7 @@ func_02045d08: @ 0x02045d08
 	ldr r3, data_02045d4c @ =0x0209ab24
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045bf4
+	bl MenuScene_SetState
 .L02045d44:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2907,7 +2907,7 @@ func_02045d50: @ 0x02045d50
 func_02045e1c: @ 0x02045e1c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020453f4
+	bl MenuScene_Ctor
 	ldr r0, data_02045e44 @ =0x0209aca8
 	movs r1, #0
 	str r0, [r4]
@@ -3092,7 +3092,7 @@ func_02045f34: @ 0x02045f34
 	ldr r3, data_02045f6c @ =0x0209ab04
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045bf4
+	bl MenuScene_SetState
 .L02045f6a:
 	pop {r4, pc}
 data_02045f6c: @ 0x02045f6c
@@ -3156,7 +3156,7 @@ func_02045fb0: @ 0x02045fb0
 	ldr r3, data_02045fe4 @ =0x0209ab0c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045bf4
+	bl MenuScene_SetState
 	pop {r4, pc}
 .L02045fda:
 	adds r0, r4, #0
@@ -3249,7 +3249,7 @@ func_02046014: @ 0x02046014
 	ldr r3, data_020460d8 @ =0x0209aafc
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045bf4
+	bl MenuScene_SetState
 	pop {r4, pc}
 .L0204608a:
 	adds r0, r1, #0
@@ -3280,13 +3280,13 @@ func_02046014: @ 0x02046014
 	ldr r3, data_020460dc @ =0x0209ab44
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045bf4
+	bl MenuScene_SetState
 	pop {r4, pc}
 .L020460c8:
 	ldr r3, data_020460e0 @ =0x0209ab3c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045bf4
+	bl MenuScene_SetState
 .L020460d2:
 	pop {r4, pc}
 data_020460d4: @ 0x020460d4
@@ -3500,7 +3500,7 @@ func_02046244: @ 0x02046244
 func_0204625c: @ 0x0204625c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0204562c
+	bl MenuScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -3508,7 +3508,7 @@ func_0204625c: @ 0x0204625c
 func_02046268: @ 0x02046268
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0204562c
+	bl MenuScene_BaseDtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -7936,7 +7936,7 @@ func_02048304: @ 0x02048304
 	add sp, #0x130
 	pop {r3, r4, r5, r6, r7, pc}
 .L020485b2:
-	bl func_02075cb0
+	bl OS_WaitVBlankIntr
 .L020485b6:
 	add sp, #0x130
 	pop {r3, r4, r5, r6, r7, pc}
@@ -8140,7 +8140,7 @@ func_0204871c: @ 0x0204871c
 	bne .L0204872c
 	b .L020489f4
 .L0204872c:
-	bl func_0204175c
+	bl SceneBase_Ctor
 	ldr r0, data_020489f8 @ =0x0209b54c
 	str r0, [r4]
 	adds r0, r4, #0

@@ -512,3 +512,18 @@
 0x02017c04 VramAllocator_Ctor
 0x02017f3c VramPool_Init
 0x0201814c Vram_BanksSizeKB
+# propagated from usa arm9 by fingerprint
+0x0200ed5c ObjectManager_Update
+0x02045a60 MenuScene_UpdateStateChange
+0x02045ac0 MenuScene_Update
+0x02045bf4 MenuScene_SetState
+0x02073894 OS_WaitIrq
+0x02075cb0 OS_WaitVBlankIntr
+# propagated from usa arm9 by fingerprint
+0x0204175c SceneBase_Ctor
+0x020453f4 MenuScene_Ctor
+0x0204552c MenuScene_Start
+0x02045538 MenuScene_Shutdown
+0x02045550 MenuScene_Dtor
+0x020455bc MenuScene_DeletingDtor
+0x0204562c MenuScene_BaseDtor

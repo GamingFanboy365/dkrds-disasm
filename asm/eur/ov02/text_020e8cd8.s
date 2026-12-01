@@ -589,7 +589,7 @@ ov02_func_020e90e4: @ 0x020e90e4
 	str r2, [r1, r0]
 	ldr r0, [r5, #0x70]
 	ldm r3!, {r1, r2}
-	bl func_02045bf4
+	bl MenuScene_SetState
 	b .Lov02_020e9286
 .Lov02_020e9188:
 	movs r6, #0
@@ -805,7 +805,7 @@ ov02_func_020e90e4: @ 0x020e90e4
 	str r2, [r1, r0]
 	ldr r0, [r5, #0x70]
 	ldm r3!, {r1, r2}
-	bl func_02045bf4
+	bl MenuScene_SetState
 .Lov02_020e9332:
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
@@ -1087,7 +1087,7 @@ ov02_func_020e94b4: @ 0x020e94b4
 	adds r0, r4, r0
 	bl func_02004d8c
 	adds r0, r4, #0
-	bl func_0204562c
+	bl MenuScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -1172,7 +1172,7 @@ ov02_func_020e9568: @ 0x020e9568
 	adds r0, r4, r0
 	bl func_02004d8c
 	adds r0, r4, #0
-	bl func_0204562c
+	bl MenuScene_BaseDtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -4400,7 +4400,7 @@ ov02_data_020eaef0: @ 0x020eaef0
 ov02_func_020eaef4: @ 0x020eaef4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02045538
+	bl MenuScene_Shutdown
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -4928,7 +4928,7 @@ ov02_data_020eb2c0: @ 0x020eb2c0
 	str r1, [r4, r0]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_02045bf4
+	bl MenuScene_SetState
 .Lov02_020eb330:
 	add sp, #0x5c
 	pop {r4, r5, r6, r7, pc}
@@ -5069,7 +5069,7 @@ ov02_func_020eb344: @ 0x020eb344
 	strb r1, [r4, r0]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_02045bf4
+	bl MenuScene_SetState
 	b .Lov02_020eb9b8
 .Lov02_020eb462:
 	bl Net_IsConnected
@@ -5099,7 +5099,7 @@ ov02_func_020eb344: @ 0x020eb344
 	strb r0, [r4, r1]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_02045bf4
+	bl MenuScene_SetState
 	b .Lov02_020eb9b8
 .Lov02_020eb4a4:
 	ldr r0, ov02_data_020eb6e4 @ =0x00000621
@@ -5210,7 +5210,7 @@ ov02_func_020eb344: @ 0x020eb344
 	str r1, [r4, r0]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_02045bf4
+	bl MenuScene_SetState
 	b .Lov02_020eb9b8
 .Lov02_020eb576:
 	adds r0, r4, #0
@@ -5247,7 +5247,7 @@ ov02_func_020eb344: @ 0x020eb344
 	str r1, [r4, r0]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_02045bf4
+	bl MenuScene_SetState
 	b .Lov02_020eb9b8
 .Lov02_020eb5c4:
 	bl Net_IsConnected
@@ -5267,7 +5267,7 @@ ov02_func_020eb344: @ 0x020eb344
 	str r1, [r4, r0]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_02045bf4
+	bl MenuScene_SetState
 	b .Lov02_020eb9b8
 .Lov02_020eb5ec:
 	ldr r1, ov02_data_020eb6e8 @ =0x000004ac
@@ -5308,7 +5308,7 @@ ov02_func_020eb344: @ 0x020eb344
 	strb r1, [r4, r0]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_02045bf4
+	bl MenuScene_SetState
 	b .Lov02_020eb9b8
 .Lov02_020eb638:
 	adds r1, r0, #4
@@ -5320,7 +5320,7 @@ ov02_func_020eb344: @ 0x020eb344
 	strb r1, [r4, r0]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_02045bf4
+	bl MenuScene_SetState
 	b .Lov02_020eb9b8
 .Lov02_020eb650:
 	ldr r1, ov02_data_020eb6d4 @ =0x027e0b70
@@ -5352,7 +5352,7 @@ ov02_func_020eb344: @ 0x020eb344
 	str r1, [r4, r0]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_02045bf4
+	bl MenuScene_SetState
 	b .Lov02_020eb9b8
 .Lov02_020eb68c:
 	ldr r1, ov02_data_020eb6d4 @ =0x027e0b70
@@ -5428,7 +5428,7 @@ ov02_data_020eb710: @ 0x020eb710
 .Lov02_020eb714:
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045bf4
+	bl MenuScene_SetState
 	b .Lov02_020eb9b8
 .Lov02_020eb71e:
 	ldr r0, ov02_data_020eb9bc @ =0x000004ac
@@ -5729,7 +5729,7 @@ ov02_data_020eb710: @ 0x020eb710
 	ldr r3, ov02_data_020eba0c @ =0x02102fc4
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045bf4
+	bl MenuScene_SetState
 	b .Lov02_020eb99a
 .Lov02_020eb978:
 	cmp r0, #0
@@ -5746,7 +5746,7 @@ ov02_data_020eb710: @ 0x020eb710
 	ldr r3, ov02_data_020eba10 @ =0x02102fbc
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045bf4
+	bl MenuScene_SetState
 .Lov02_020eb99a:
 	cmp r5, #0
 	bne .Lov02_020eb9a6
@@ -6116,7 +6116,7 @@ ov02_func_020eba18: @ 0x020eba18
 	ldr r3, ov02_data_020ebd64 @ =0x02102fb4
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045bf4
+	bl MenuScene_SetState
 	b .Lov02_020ebd24
 .Lov02_020ebc8e:
 	cmp r0, #8
@@ -6154,7 +6154,7 @@ ov02_func_020eba18: @ 0x020eba18
 	str r1, [r4, r0]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_02045bf4
+	bl MenuScene_SetState
 	b .Lov02_020ebd24
 .Lov02_020ebcd8:
 	bl func_02047460
@@ -6164,13 +6164,13 @@ ov02_func_020eba18: @ 0x020eba18
 	ldr r3, ov02_data_020ebd70 @ =0x02102f64
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045bf4
+	bl MenuScene_SetState
 	b .Lov02_020ebd24
 .Lov02_020ebcee:
 	ldr r3, ov02_data_020ebd74 @ =0x02102f9c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045bf4
+	bl MenuScene_SetState
 	b .Lov02_020ebd24
 .Lov02_020ebcfa:
 	movs r0, #0x35
@@ -6180,7 +6180,7 @@ ov02_func_020eba18: @ 0x020eba18
 	str r1, [r4, r0]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_02045bf4
+	bl MenuScene_SetState
 	b .Lov02_020ebd24
 .Lov02_020ebd0e:
 	cmp r0, #9
@@ -6192,7 +6192,7 @@ ov02_func_020eba18: @ 0x020eba18
 	ldr r3, ov02_data_020ebd7c @ =0x02102f8c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045bf4
+	bl MenuScene_SetState
 .Lov02_020ebd24:
 	add sp, #8
 	pop {r3, r4, r5, pc}
@@ -6249,7 +6249,7 @@ ov02_func_020ebd80: @ 0x020ebd80
 	ldr r3, ov02_data_020ebd94 @ =0x02102f84
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_02045bf4
+	bl MenuScene_SetState
 	pop {r4, pc}
 ov02_data_020ebd94: @ 0x020ebd94
 	.word ov02_data_02102f84
@@ -6300,7 +6300,7 @@ ov02_func_020ebd98: @ 0x020ebd98
 	str r1, [r4, r0]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_02045bf4
+	bl MenuScene_SetState
 	b .Lov02_020ebe06
 .Lov02_020ebdfc:
 	bl func_0200932c
@@ -6328,7 +6328,7 @@ ov02_func_020ebd98: @ 0x020ebd98
 	str r1, [r4, r0]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_02045bf4
+	bl MenuScene_SetState
 	pop {r4, pc}
 .Lov02_020ebe38:
 	cmp r0, #2

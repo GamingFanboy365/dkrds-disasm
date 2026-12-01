@@ -1210,7 +1210,7 @@ ov02_func_020eecd0: @ 0x020eecd0
 	ldr r3, ov02_data_020eefb8 @ =0x02100180
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl func_02045398
+	bl MenuScene_SetState
 	ldr r0, ov02_data_020eefb4 @ =0x000007cc
 	adds r1, r7, #0
 	strb r1, [r5, r0]
@@ -1367,7 +1367,7 @@ ov02_func_020eecd0: @ 0x020eecd0
 	ldr r3, ov02_data_020eefd4 @ =0x02100178
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl func_02045398
+	bl MenuScene_SetState
 	ldr r0, ov02_data_020eefb4 @ =0x000007cc
 	movs r1, #0
 	strb r1, [r5, r0]

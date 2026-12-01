@@ -206,7 +206,7 @@
 	.thumb_set func_02075b30, 0x02075b31
 	.set func_02075ca4, 0x02075ca4
 	.type func_02075ca4, %function
-	.thumb_set func_02075cb0, 0x02075cb1
+	.thumb_set OS_WaitVBlankIntr, 0x02075cb1
 	.thumb_set func_02075df4, 0x02075df5
 	.thumb_set func_02075e08, 0x02075e09
 	.thumb_set func_02075ed8, 0x02075ed9
