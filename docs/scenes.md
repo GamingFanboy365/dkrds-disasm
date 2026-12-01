@@ -45,8 +45,13 @@ Common header:
 The rest depends on the class. Observed so far:
 
 - **Cutscenes (ov04)**: `+0x08` the music sequence (`TUNE_*` number, see
-  `docs/sound.md`), `+0x0C`/`+0x10` zero, `+0x14` onwards Thumb function pointers
-  (the scene's callbacks, e.g. `0x020E3C69` for the intro).
+  `docs/sound.md`), `+0x0C`/`+0x10` zero. The definition is 0x14 bytes;
+  what follows it in memory is the next class's vtable, not part of the
+  definition. Each cutscene scene object's vtable slot 0 is a creator
+  (`Cut<Name>_Create`, e.g. `CutIntro_Create` `0x020E3CBC`) that
+  allocates the running scene, calls `CutsceneScene` (base) and installs
+  the cutscene's own class; all 52 cutscene scenes have their own class
+  (`config/usa/names_ov04.txt`).
 - **Front-end scenes (ov02/ov07)**: `+0x08` a small number, later words
   point to data in the overlay; some (`0x0B`, `0x0D`, `0x14`) chain to a
   second scene ID + level (e.g. `0x0D` Wi-Fi menu -> `0x0A` lobby).

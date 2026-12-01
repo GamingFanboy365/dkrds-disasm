@@ -1048,8 +1048,8 @@ ov04_data_020e6a48: @ 0x020e6a48
 ov04_data_020e6a4c: @ 0x020e6a4c
 	.word 0xffffe0ff
 
-	thumb_func_start ov04_func_020e6a50
-ov04_func_020e6a50: @ 0x020e6a50
+	thumb_func_start CutCredits_Dtor
+CutCredits_Dtor: @ 0x020e6a50
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov04_data_020e6aa4 @ =0x020e9570
@@ -1104,8 +1104,8 @@ ov04_func_020e6aac: @ 0x020e6aac
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e6ab8
-ov04_func_020e6ab8: @ 0x020e6ab8
+	thumb_func_start CutCredits_Create
+CutCredits_Create: @ 0x020e6ab8
 	push {r3, r4, r5, lr}
 	movs r0, #0x53
 	lsls r0, r0, #4
@@ -1210,16 +1210,16 @@ ov04_data_020e6b84: @ 0x020e6b84
 ov04_data_020e6b88: @ 0x020e6b88
 	.word 0x027e0bd0
 
-	thumb_func_start ov04_func_020e6b8c
-ov04_func_020e6b8c: @ 0x020e6b8c
+	thumb_func_start CutWizpig2defeated_Dtor
+CutWizpig2defeated_Dtor: @ 0x020e6b8c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e6b98
-ov04_func_020e6b98: @ 0x020e6b98
+	thumb_func_start CutWizpig2defeated_DeletingDtor
+CutWizpig2defeated_DeletingDtor: @ 0x020e6b98
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
@@ -1237,8 +1237,8 @@ ov04_func_020e6bac: @ 0x020e6bac
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e6bb8
-ov04_func_020e6bb8: @ 0x020e6bb8
+	thumb_func_start CutWizpig2defeated_Create
+CutWizpig2defeated_Create: @ 0x020e6bb8
 	push {r4, lr}
 	ldr r0, ov04_data_020e6c10 @ =0x000004b4
 	bl operator_new
@@ -1315,16 +1315,16 @@ ov04_data_020e6c48: @ 0x020e6c48
 ov04_data_020e6c4c: @ 0x020e6c4c
 	.word 0x027e0bd0
 
-	thumb_func_start ov04_func_020e6c50
-ov04_func_020e6c50: @ 0x020e6c50
+	thumb_func_start CutWizpig2defeatedpart2_Dtor
+CutWizpig2defeatedpart2_Dtor: @ 0x020e6c50
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e6c5c
-ov04_func_020e6c5c: @ 0x020e6c5c
+	thumb_func_start CutWizpig2defeatedpart2_DeletingDtor
+CutWizpig2defeatedpart2_DeletingDtor: @ 0x020e6c5c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
@@ -1342,8 +1342,8 @@ ov04_func_020e6c70: @ 0x020e6c70
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e6c7c
-ov04_func_020e6c7c: @ 0x020e6c7c
+	thumb_func_start CutWizpig2defeatedpart2_Create
+CutWizpig2defeatedpart2_Create: @ 0x020e6c7c
 	push {r4, lr}
 	ldr r0, ov04_data_020e6cc0 @ =0x000004b4
 	bl operator_new
@@ -1405,16 +1405,16 @@ ov04_data_020e6cf0: @ 0x020e6cf0
 ov04_data_020e6cf4: @ 0x020e6cf4
 	.word 0x027e0bd0
 
-	thumb_func_start ov04_func_020e6cf8
-ov04_func_020e6cf8: @ 0x020e6cf8
+	thumb_func_start CutWizpig2defeatedpart3_Dtor
+CutWizpig2defeatedpart3_Dtor: @ 0x020e6cf8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e6d04
-ov04_func_020e6d04: @ 0x020e6d04
+	thumb_func_start CutWizpig2defeatedpart3_DeletingDtor
+CutWizpig2defeatedpart3_DeletingDtor: @ 0x020e6d04
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
@@ -1432,8 +1432,8 @@ ov04_func_020e6d18: @ 0x020e6d18
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e6d24
-ov04_func_020e6d24: @ 0x020e6d24
+	thumb_func_start CutWizpig2defeatedpart3_Create
+CutWizpig2defeatedpart3_Create: @ 0x020e6d24
 	push {r4, lr}
 	ldr r0, ov04_data_020e6d7c @ =0x000004b4
 	bl operator_new
@@ -1510,16 +1510,16 @@ ov04_data_020e6db4: @ 0x020e6db4
 ov04_data_020e6db8: @ 0x020e6db8
 	.word 0x027e0bd0
 
-	thumb_func_start ov04_func_020e6dbc
-ov04_func_020e6dbc: @ 0x020e6dbc
+	thumb_func_start CutWizpigbossLose_Dtor
+CutWizpigbossLose_Dtor: @ 0x020e6dbc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e6dc8
-ov04_func_020e6dc8: @ 0x020e6dc8
+	thumb_func_start CutWizpigbossLose_DeletingDtor
+CutWizpigbossLose_DeletingDtor: @ 0x020e6dc8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
@@ -1537,8 +1537,8 @@ ov04_func_020e6ddc: @ 0x020e6ddc
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e6de8
-ov04_func_020e6de8: @ 0x020e6de8
+	thumb_func_start CutWizpigbossLose_Create
+CutWizpigbossLose_Create: @ 0x020e6de8
 	push {r4, lr}
 	ldr r0, ov04_data_020e6e48 @ =0x000004b4
 	bl operator_new
@@ -1618,16 +1618,16 @@ ov04_data_020e6e80: @ 0x020e6e80
 ov04_data_020e6e84: @ 0x020e6e84
 	.word 0x020d19fc
 
-	thumb_func_start ov04_func_020e6e88
-ov04_func_020e6e88: @ 0x020e6e88
+	thumb_func_start CutTrophysign1_Dtor
+CutTrophysign1_Dtor: @ 0x020e6e88
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e6e94
-ov04_func_020e6e94: @ 0x020e6e94
+	thumb_func_start CutTrophysign1_DeletingDtor
+CutTrophysign1_DeletingDtor: @ 0x020e6e94
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
@@ -1645,8 +1645,8 @@ ov04_func_020e6ea8: @ 0x020e6ea8
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e6eb4
-ov04_func_020e6eb4: @ 0x020e6eb4
+	thumb_func_start CutTrophysign1_Create
+CutTrophysign1_Create: @ 0x020e6eb4
 	push {r4, lr}
 	ldr r0, ov04_data_020e6ef8 @ =0x000004b4
 	bl operator_new
@@ -1706,16 +1706,16 @@ ov04_data_020e6f24: @ 0x020e6f24
 ov04_data_020e6f28: @ 0x020e6f28
 	.word 0x020d19fc
 
-	thumb_func_start ov04_func_020e6f2c
-ov04_func_020e6f2c: @ 0x020e6f2c
+	thumb_func_start CutTrophysign2_Dtor
+CutTrophysign2_Dtor: @ 0x020e6f2c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e6f38
-ov04_func_020e6f38: @ 0x020e6f38
+	thumb_func_start CutTrophysign2_DeletingDtor
+CutTrophysign2_DeletingDtor: @ 0x020e6f38
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
@@ -1733,8 +1733,8 @@ ov04_func_020e6f4c: @ 0x020e6f4c
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e6f58
-ov04_func_020e6f58: @ 0x020e6f58
+	thumb_func_start CutTrophysign2_Create
+CutTrophysign2_Create: @ 0x020e6f58
 	push {r4, lr}
 	ldr r0, ov04_data_020e6f9c @ =0x000004b4
 	bl operator_new
@@ -1794,16 +1794,16 @@ ov04_data_020e6fc8: @ 0x020e6fc8
 ov04_data_020e6fcc: @ 0x020e6fcc
 	.word 0x020d19fc
 
-	thumb_func_start ov04_func_020e6fd0
-ov04_func_020e6fd0: @ 0x020e6fd0
+	thumb_func_start CutTrophysign3_Dtor
+CutTrophysign3_Dtor: @ 0x020e6fd0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e6fdc
-ov04_func_020e6fdc: @ 0x020e6fdc
+	thumb_func_start CutTrophysign3_DeletingDtor
+CutTrophysign3_DeletingDtor: @ 0x020e6fdc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
@@ -1821,8 +1821,8 @@ ov04_func_020e6ff0: @ 0x020e6ff0
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e6ffc
-ov04_func_020e6ffc: @ 0x020e6ffc
+	thumb_func_start CutTrophysign3_Create
+CutTrophysign3_Create: @ 0x020e6ffc
 	push {r4, lr}
 	ldr r0, ov04_data_020e7040 @ =0x000004b4
 	bl operator_new
@@ -1882,16 +1882,16 @@ ov04_data_020e706c: @ 0x020e706c
 ov04_data_020e7070: @ 0x020e7070
 	.word 0x020d19fc
 
-	thumb_func_start ov04_func_020e7074
-ov04_func_020e7074: @ 0x020e7074
+	thumb_func_start CutTrophysign4_Dtor
+CutTrophysign4_Dtor: @ 0x020e7074
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e7080
-ov04_func_020e7080: @ 0x020e7080
+	thumb_func_start CutTrophysign4_DeletingDtor
+CutTrophysign4_DeletingDtor: @ 0x020e7080
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
@@ -1909,8 +1909,8 @@ ov04_func_020e7094: @ 0x020e7094
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e70a0
-ov04_func_020e70a0: @ 0x020e70a0
+	thumb_func_start CutTrophysign4_Create
+CutTrophysign4_Create: @ 0x020e70a0
 	push {r4, lr}
 	ldr r0, ov04_data_020e70e4 @ =0x000004b4
 	bl operator_new
@@ -1982,16 +1982,16 @@ ov04_data_020e7128: @ 0x020e7128
 ov04_data_020e712c: @ 0x020e712c
 	.word 0x020d0c04
 
-	thumb_func_start ov04_func_020e7130
-ov04_func_020e7130: @ 0x020e7130
+	thumb_func_start CutTtUnlocked_Dtor
+CutTtUnlocked_Dtor: @ 0x020e7130
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e713c
-ov04_func_020e713c: @ 0x020e713c
+	thumb_func_start CutTtUnlocked_DeletingDtor
+CutTtUnlocked_DeletingDtor: @ 0x020e713c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
@@ -2009,8 +2009,8 @@ ov04_func_020e7150: @ 0x020e7150
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e715c
-ov04_func_020e715c: @ 0x020e715c
+	thumb_func_start CutTtUnlocked_Create
+CutTtUnlocked_Create: @ 0x020e715c
 	push {r4, lr}
 	ldr r0, ov04_data_020e71a0 @ =0x000004b4
 	bl operator_new
@@ -2068,16 +2068,16 @@ ov04_func_020e71b0: @ 0x020e71b0
 ov04_data_020e71cc: @ 0x020e71cc
 	.word ov04_data_020e78cc
 
-	thumb_func_start ov04_func_020e71d0
-ov04_func_020e71d0: @ 0x020e71d0
+	thumb_func_start CutTajUnlocked_Dtor
+CutTajUnlocked_Dtor: @ 0x020e71d0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e71dc
-ov04_func_020e71dc: @ 0x020e71dc
+	thumb_func_start CutTajUnlocked_DeletingDtor
+CutTajUnlocked_DeletingDtor: @ 0x020e71dc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
@@ -2095,8 +2095,8 @@ ov04_func_020e71f0: @ 0x020e71f0
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e71fc
-ov04_func_020e71fc: @ 0x020e71fc
+	thumb_func_start CutTajUnlocked_Create
+CutTajUnlocked_Create: @ 0x020e71fc
 	push {r4, lr}
 	ldr r0, ov04_data_020e7240 @ =0x000004b4
 	bl operator_new
@@ -2154,16 +2154,16 @@ ov04_func_020e7250: @ 0x020e7250
 ov04_data_020e726c: @ 0x020e726c
 	.word ov04_data_020e78d4
 
-	thumb_func_start ov04_func_020e7270
-ov04_func_020e7270: @ 0x020e7270
+	thumb_func_start CutWizpigUnlocked_Dtor
+CutWizpigUnlocked_Dtor: @ 0x020e7270
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e727c
-ov04_func_020e727c: @ 0x020e727c
+	thumb_func_start CutWizpigUnlocked_DeletingDtor
+CutWizpigUnlocked_DeletingDtor: @ 0x020e727c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
@@ -2181,8 +2181,8 @@ ov04_func_020e7290: @ 0x020e7290
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e729c
-ov04_func_020e729c: @ 0x020e729c
+	thumb_func_start CutWizpigUnlocked_Create
+CutWizpigUnlocked_Create: @ 0x020e729c
 	push {r4, lr}
 	ldr r0, ov04_data_020e72e0 @ =0x000004b4
 	bl operator_new
@@ -2365,16 +2365,16 @@ ov04_data_020e73e8: @ 0x020e73e8
 ov04_data_020e73ec: @ 0x020e73ec
 	.word 0x020d14bc
 
-	thumb_func_start ov04_func_020e73f0
-ov04_func_020e73f0: @ 0x020e73f0
+	thumb_func_start CutSilvercoinUnlocked_Dtor
+CutSilvercoinUnlocked_Dtor: @ 0x020e73f0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e73fc
-ov04_func_020e73fc: @ 0x020e73fc
+	thumb_func_start CutSilvercoinUnlocked_DeletingDtor
+CutSilvercoinUnlocked_DeletingDtor: @ 0x020e73fc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
@@ -2392,8 +2392,8 @@ ov04_func_020e7410: @ 0x020e7410
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e741c
-ov04_func_020e741c: @ 0x020e741c
+	thumb_func_start CutSilvercoinUnlocked_Create
+CutSilvercoinUnlocked_Create: @ 0x020e741c
 	push {r4, lr}
 	ldr r0, ov04_data_020e747c @ =0x000004b4
 	bl operator_new
@@ -4191,12 +4191,12 @@ ov04_data_020e84a0: @ 0x020e84a0
 	.word ov04_func_020e31a0, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000
 ov04_data_020e84b8: @ 0x020e84b8
-	.word ov04_func_020e35d8
+	.word CutBalloonWin_Create
 ov04_data_020e84bc: @ 0x020e84bc
 	.word 0x00000092, ov04_data_020e8500, 0x00000007, 0x00000000
 	.word 0x00000000
 ov04_data_020e84d0: @ 0x020e84d0
-	.word ov04_func_020e359c, ov04_func_020e34f0, SceneBase_Start, CutsceneScene_Update
+	.word CutBalloonWin_Dtor, CutBalloonWin_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e3528, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8500: @ 0x020e8500
@@ -4204,12 +4204,12 @@ ov04_data_020e8500: @ 0x020e8500
 	.byte 0, 0
 	.word 0x00000000, 0x00000000
 ov04_data_020e8520: @ 0x020e8520
-	.word ov04_func_020e3cbc
+	.word CutIntro_Create
 ov04_data_020e8524: @ 0x020e8524
 	.word 0x00000090, ov04_data_020e8568, 0x00000059, 0x00000000
 	.word 0x00000000
 ov04_data_020e8538: @ 0x020e8538
-	.word ov04_func_020e3c68, ov04_func_020e36d8, SceneBase_Start, CutsceneScene_Update
+	.word CutIntro_Dtor, CutIntro_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e3724, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e3c0c
 ov04_data_020e8568: @ 0x020e8568
@@ -4218,9 +4218,9 @@ ov04_data_020e8578: @ 0x020e8578
 	.word 0x00000093, ov04_data_020e85c8, 0x00000054, 0x00000000
 	.word 0x00000000
 ov04_data_020e858c: @ 0x020e858c
-	.word ov04_func_020e3d90, 0x00000000, 0x00000000
+	.word CutWizpigDefeated_Create, 0x00000000, 0x00000000
 ov04_data_020e8598: @ 0x020e8598
-	.word ov04_func_020e3d64, ov04_func_020e3d70, SceneBase_Start, CutsceneScene_Update
+	.word CutWizpigDefeated_Dtor, CutWizpigDefeated_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e3d38, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e85c8: @ 0x020e85c8
@@ -4238,9 +4238,9 @@ ov04_data_020e8634: @ 0x020e8634
 	.word 0x00000094, ov04_data_020e8684, 0x0000005f, 0x00000000
 	.word 0x00000000
 ov04_data_020e8648: @ 0x020e8648
-	.word ov04_func_020e400c, 0x00000000, 0x00000000
+	.word CutFinalCutscene_Create, 0x00000000, 0x00000000
 ov04_data_020e8654: @ 0x020e8654
-	.word ov04_func_020e3fe0, ov04_func_020e3fec, SceneBase_Start, CutsceneScene_Update
+	.word CutFinalCutscene_Dtor, CutFinalCutscene_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e3fb4, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8684: @ 0x020e8684
@@ -4250,9 +4250,9 @@ ov04_data_020e86a0: @ 0x020e86a0
 	.word 0x00000095, ov04_data_020e86f0, 0x00000054, 0x00000000
 	.word 0x00000000
 ov04_data_020e86b4: @ 0x020e86b4
-	.word ov04_func_020e4120, 0x00000000, 0x00000000
+	.word CutWizpigendBeforespace_Create, 0x00000000, 0x00000000
 ov04_data_020e86c0: @ 0x020e86c0
-	.word ov04_func_020e40f4, ov04_func_020e4100, SceneBase_Start, CutsceneScene_Update
+	.word CutWizpigendBeforespace_Dtor, CutWizpigendBeforespace_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e40c8, ov04_func_020e2df0, ov04_func_020e405c, ov04_func_020e2dec
 ov04_data_020e86f0: @ 0x020e86f0
@@ -4261,9 +4261,9 @@ ov04_data_020e8710: @ 0x020e8710
 	.word 0x00000096, ov04_data_020e8760, 0x00000057, 0x00000000
 	.word 0x00000000
 ov04_data_020e8724: @ 0x020e8724
-	.word ov04_func_020e41fc, 0x00000000, 0x00000000
+	.word CutTajStartgame_Create, 0x00000000, 0x00000000
 ov04_data_020e8730: @ 0x020e8730
-	.word ov04_func_020e41d0, ov04_func_020e41dc, SceneBase_Start, CutsceneScene_Update
+	.word CutTajStartgame_Dtor, CutTajStartgame_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4180, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8760: @ 0x020e8760
@@ -4272,9 +4272,9 @@ ov04_data_020e8778: @ 0x020e8778
 	.word 0x00000097, ov04_data_020e87c8, 0x0000005a, 0x00000000
 	.word 0x00000000
 ov04_data_020e878c: @ 0x020e878c
-	.word ov04_func_020e42c4, 0x00000000, 0x00000000
+	.word CutDinokey_Create, 0x00000000, 0x00000000
 ov04_data_020e8798: @ 0x020e8798
-	.word ov04_func_020e4298, ov04_func_020e42a4, SceneBase_Start, CutsceneScene_Update
+	.word CutDinokey_Dtor, CutDinokey_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4258, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e87c8: @ 0x020e87c8
@@ -4284,9 +4284,9 @@ ov04_data_020e87dc: @ 0x020e87dc
 	.word 0x0000009a, ov04_data_020e882c, 0x0000005a, 0x00000000
 	.word 0x00000000
 ov04_data_020e87f0: @ 0x020e87f0
-	.word ov04_func_020e4380, 0x00000000, 0x00000000
+	.word CutBeachkey_Create, 0x00000000, 0x00000000
 ov04_data_020e87fc: @ 0x020e87fc
-	.word ov04_func_020e4354, ov04_func_020e4360, SceneBase_Start, CutsceneScene_Update
+	.word CutBeachkey_Dtor, CutBeachkey_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4314, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e882c: @ 0x020e882c
@@ -4296,9 +4296,9 @@ ov04_data_020e8840: @ 0x020e8840
 	.word 0x00000099, ov04_data_020e8890, 0x0000005a, 0x00000000
 	.word 0x00000000
 ov04_data_020e8854: @ 0x020e8854
-	.word ov04_func_020e443c, 0x00000000, 0x00000000
+	.word CutIcekey_Create, 0x00000000, 0x00000000
 ov04_data_020e8860: @ 0x020e8860
-	.word ov04_func_020e4410, ov04_func_020e441c, SceneBase_Start, CutsceneScene_Update
+	.word CutIcekey_Dtor, CutIcekey_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e43d0, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8890: @ 0x020e8890
@@ -4308,9 +4308,9 @@ ov04_data_020e88a4: @ 0x020e88a4
 	.word 0x00000098, ov04_data_020e88f4, 0x0000005a, 0x00000000
 	.word 0x00000000
 ov04_data_020e88b8: @ 0x020e88b8
-	.word ov04_func_020e44f8, 0x00000000, 0x00000000
+	.word CutDragonkey_Create, 0x00000000, 0x00000000
 ov04_data_020e88c4: @ 0x020e88c4
-	.word ov04_func_020e44cc, ov04_func_020e44d8, SceneBase_Start, CutsceneScene_Update
+	.word CutDragonkey_Dtor, CutDragonkey_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e448c, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e88f4: @ 0x020e88f4
@@ -4319,9 +4319,9 @@ ov04_data_020e8908: @ 0x020e8908
 	.word 0x0000009b, ov04_data_020e8958, 0x0000005b, 0x00000000
 	.word 0x00000000
 ov04_data_020e891c: @ 0x020e891c
-	.word ov04_func_020e4594, 0x00000000, 0x00000000
+	.word CutDrumstickUnlocked_Create, 0x00000000, 0x00000000
 ov04_data_020e8928: @ 0x020e8928
-	.word ov04_func_020e4568, ov04_func_020e4574, SceneBase_Start, CutsceneScene_Update
+	.word CutDrumstickUnlocked_Dtor, CutDrumstickUnlocked_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4548, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8958: @ 0x020e8958
@@ -4331,9 +4331,9 @@ ov04_data_020e8978: @ 0x020e8978
 	.word 0x0000009c, ov04_data_020e89c8, 0x0000005e, 0x00000000
 	.word 0x00000000
 ov04_data_020e898c: @ 0x020e898c
-	.word ov04_func_020e4634, 0x00000000, 0x00000000
+	.word CutLighthouseLaunch_Create, 0x00000000, 0x00000000
 ov04_data_020e8998: @ 0x020e8998
-	.word ov04_func_020e4608, ov04_func_020e4614, SceneBase_Start, CutsceneScene_Update
+	.word CutLighthouseLaunch_Dtor, CutLighthouseLaunch_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e45e8, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e89c8: @ 0x020e89c8
@@ -4342,9 +4342,9 @@ ov04_data_020e89e4: @ 0x020e89e4
 	.word 0x0000009d, ov04_data_020e8a34, 0x00000054, 0x00000000
 	.word 0x00000000
 ov04_data_020e89f8: @ 0x020e89f8
-	.word ov04_func_020e4714, 0x00000000, 0x00000000
+	.word CutTrickybossBeforerace_Create, 0x00000000, 0x00000000
 ov04_data_020e8a04: @ 0x020e8a04
-	.word ov04_func_020e46e8, ov04_func_020e46f4, SceneBase_Start, CutsceneScene_Update
+	.word CutTrickybossBeforerace_Dtor, CutTrickybossBeforerace_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4684, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8a34: @ 0x020e8a34
@@ -4353,9 +4353,9 @@ ov04_data_020e8a54: @ 0x020e8a54
 	.word 0x0000009e, ov04_data_020e8aa4, 0x0000000d, 0x00000000
 	.word 0x00000000
 ov04_data_020e8a68: @ 0x020e8a68
-	.word ov04_func_020e481c, 0x00000000, 0x00000000
+	.word CutTrickybossWin_Create, 0x00000000, 0x00000000
 ov04_data_020e8a74: @ 0x020e8a74
-	.word ov04_func_020e47f0, ov04_func_020e47fc, SceneBase_Start, CutsceneScene_Update
+	.word CutTrickybossWin_Dtor, CutTrickybossWin_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e47c4, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8aa4: @ 0x020e8aa4
@@ -4365,9 +4365,9 @@ ov04_data_020e8ac0: @ 0x020e8ac0
 	.word 0x0000009f, ov04_data_020e8b10, 0x0000000c, 0x00000000
 	.word 0x00000000
 ov04_data_020e8ad4: @ 0x020e8ad4
-	.word ov04_func_020e494c, 0x00000000, 0x00000000
+	.word CutTrickybossLose_Create, 0x00000000, 0x00000000
 ov04_data_020e8ae0: @ 0x020e8ae0
-	.word ov04_func_020e4920, ov04_func_020e492c, SceneBase_Start, CutsceneScene_Update
+	.word CutTrickybossLose_Dtor, CutTrickybossLose_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e48cc, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8b10: @ 0x020e8b10
@@ -4377,9 +4377,9 @@ ov04_data_020e8b2c: @ 0x020e8b2c
 	.word 0x000000a0, ov04_data_020e8b7c, 0x00000054, 0x00000000
 	.word 0x00000000
 ov04_data_020e8b40: @ 0x020e8b40
-	.word ov04_func_020e4a90, 0x00000000, 0x00000000
+	.word CutWallybossBeforerace_Create, 0x00000000, 0x00000000
 ov04_data_020e8b4c: @ 0x020e8b4c
-	.word ov04_func_020e4a64, ov04_func_020e4a70, SceneBase_Start, CutsceneScene_Update
+	.word CutWallybossBeforerace_Dtor, CutWallybossBeforerace_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4a00, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8b7c: @ 0x020e8b7c
@@ -4389,9 +4389,9 @@ ov04_data_020e8b9c: @ 0x020e8b9c
 	.word 0x000000a1, ov04_data_020e8bec, 0x0000000d, 0x00000000
 	.word 0x00000000
 ov04_data_020e8bb0: @ 0x020e8bb0
-	.word ov04_func_020e4b98, 0x00000000, 0x00000000
+	.word CutWallybossWin_Create, 0x00000000, 0x00000000
 ov04_data_020e8bbc: @ 0x020e8bbc
-	.word ov04_func_020e4b6c, ov04_func_020e4b78, SceneBase_Start, CutsceneScene_Update
+	.word CutWallybossWin_Dtor, CutWallybossWin_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4b40, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8bec: @ 0x020e8bec
@@ -4400,9 +4400,9 @@ ov04_data_020e8c04: @ 0x020e8c04
 	.word 0x000000a2, ov04_data_020e8c54, 0x0000000c, 0x00000000
 	.word 0x00000000
 ov04_data_020e8c18: @ 0x020e8c18
-	.word ov04_func_020e4cc8, 0x00000000, 0x00000000
+	.word CutWallybossLose_Create, 0x00000000, 0x00000000
 ov04_data_020e8c24: @ 0x020e8c24
-	.word ov04_func_020e4c9c, ov04_func_020e4ca8, SceneBase_Start, CutsceneScene_Update
+	.word CutWallybossLose_Dtor, CutWallybossLose_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4c48, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8c54: @ 0x020e8c54
@@ -4412,9 +4412,9 @@ ov04_data_020e8c70: @ 0x020e8c70
 	.word 0x000000a3, ov04_data_020e8cc0, 0x00000054, 0x00000000
 	.word 0x00000000
 ov04_data_020e8c84: @ 0x020e8c84
-	.word ov04_func_020e4e10, 0x00000000, 0x00000000
+	.word CutBubblerbossBeforerace_Create, 0x00000000, 0x00000000
 ov04_data_020e8c90: @ 0x020e8c90
-	.word ov04_func_020e4de4, ov04_func_020e4df0, SceneBase_Start, CutsceneScene_Update
+	.word CutBubblerbossBeforerace_Dtor, CutBubblerbossBeforerace_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4d80, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8cc0: @ 0x020e8cc0
@@ -4424,9 +4424,9 @@ ov04_data_020e8ce4: @ 0x020e8ce4
 	.word 0x000000a4, ov04_data_020e8d34, 0x0000000d, 0x00000000
 	.word 0x00000000
 ov04_data_020e8cf8: @ 0x020e8cf8
-	.word ov04_func_020e4f1c, 0x00000000, 0x00000000
+	.word CutBubblerbossWin_Create, 0x00000000, 0x00000000
 ov04_data_020e8d04: @ 0x020e8d04
-	.word ov04_func_020e4ef0, ov04_func_020e4efc, SceneBase_Start, CutsceneScene_Update
+	.word CutBubblerbossWin_Dtor, CutBubblerbossWin_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4ec4, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8d34: @ 0x020e8d34
@@ -4436,9 +4436,9 @@ ov04_data_020e8d50: @ 0x020e8d50
 	.word 0x000000a5, ov04_data_020e8da0, 0x0000000c, 0x00000000
 	.word 0x00000000
 ov04_data_020e8d64: @ 0x020e8d64
-	.word ov04_func_020e504c, 0x00000000, 0x00000000
+	.word CutBubblerbossLose_Create, 0x00000000, 0x00000000
 ov04_data_020e8d70: @ 0x020e8d70
-	.word ov04_func_020e5020, ov04_func_020e502c, SceneBase_Start, CutsceneScene_Update
+	.word CutBubblerbossLose_Dtor, CutBubblerbossLose_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e4fcc, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8da0: @ 0x020e8da0
@@ -4448,9 +4448,9 @@ ov04_data_020e8dbc: @ 0x020e8dbc
 	.word 0x000000a6, ov04_data_020e8e0c, 0x00000054, 0x00000000
 	.word 0x00000000
 ov04_data_020e8dd0: @ 0x020e8dd0
-	.word ov04_func_020e5194, 0x00000000, 0x00000000
+	.word CutSmokeybossBeforerace_Create, 0x00000000, 0x00000000
 ov04_data_020e8ddc: @ 0x020e8ddc
-	.word ov04_func_020e5168, ov04_func_020e5174, SceneBase_Start, CutsceneScene_Update
+	.word CutSmokeybossBeforerace_Dtor, CutSmokeybossBeforerace_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5104, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8e0c: @ 0x020e8e0c
@@ -4459,9 +4459,9 @@ ov04_data_020e8e2c: @ 0x020e8e2c
 	.word 0x000000a7, ov04_data_020e8e7c, 0x0000000c, 0x00000000
 	.word 0x00000000
 ov04_data_020e8e40: @ 0x020e8e40
-	.word ov04_func_020e5298, 0x00000000, 0x00000000
+	.word CutSmokeybossWin_Create, 0x00000000, 0x00000000
 ov04_data_020e8e4c: @ 0x020e8e4c
-	.word ov04_func_020e526c, ov04_func_020e5278, SceneBase_Start, CutsceneScene_Update
+	.word CutSmokeybossWin_Dtor, CutSmokeybossWin_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5240, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8e7c: @ 0x020e8e7c
@@ -4471,9 +4471,9 @@ ov04_data_020e8e98: @ 0x020e8e98
 	.word 0x000000a8, ov04_data_020e8ee8, 0x00000054, 0x00000000
 	.word 0x00000000
 ov04_data_020e8eac: @ 0x020e8eac
-	.word ov04_func_020e53c8, 0x00000000, 0x00000000
+	.word CutSmokeybossLose_Create, 0x00000000, 0x00000000
 ov04_data_020e8eb8: @ 0x020e8eb8
-	.word ov04_func_020e539c, ov04_func_020e53a8, SceneBase_Start, CutsceneScene_Update
+	.word CutSmokeybossLose_Dtor, CutSmokeybossLose_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5348, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8ee8: @ 0x020e8ee8
@@ -4483,9 +4483,9 @@ ov04_data_020e8f04: @ 0x020e8f04
 	.word 0x000000a9, ov04_data_020e8f54, 0x0000005b, 0x00000000
 	.word 0x00000000
 ov04_data_020e8f18: @ 0x020e8f18
-	.word ov04_func_020e54dc, 0x00000000, 0x00000000
+	.word CutTtAmuletPart1_Create, 0x00000000, 0x00000000
 ov04_data_020e8f24: @ 0x020e8f24
-	.word ov04_func_020e54b0, ov04_func_020e54bc, SceneBase_Start, CutsceneScene_Update
+	.word CutTtAmuletPart1_Dtor, CutTtAmuletPart1_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5480, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8f54: @ 0x020e8f54
@@ -4495,9 +4495,9 @@ ov04_data_020e8f70: @ 0x020e8f70
 	.word 0x000000aa, ov04_data_020e8fc0, 0x0000005b, 0x00000000
 	.word 0x00000000
 ov04_data_020e8f84: @ 0x020e8f84
-	.word ov04_func_020e5590, 0x00000000, 0x00000000
+	.word CutTtAmuletPart2_Create, 0x00000000, 0x00000000
 ov04_data_020e8f90: @ 0x020e8f90
-	.word ov04_func_020e5564, ov04_func_020e5570, SceneBase_Start, CutsceneScene_Update
+	.word CutTtAmuletPart2_Dtor, CutTtAmuletPart2_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5534, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e8fc0: @ 0x020e8fc0
@@ -4507,9 +4507,9 @@ ov04_data_020e8fdc: @ 0x020e8fdc
 	.word 0x000000ab, ov04_data_020e902c, 0x0000005b, 0x00000000
 	.word 0x00000000
 ov04_data_020e8ff0: @ 0x020e8ff0
-	.word ov04_func_020e5644, 0x00000000, 0x00000000
+	.word CutTtAmuletPart3_Create, 0x00000000, 0x00000000
 ov04_data_020e8ffc: @ 0x020e8ffc
-	.word ov04_func_020e5618, ov04_func_020e5624, SceneBase_Start, CutsceneScene_Update
+	.word CutTtAmuletPart3_Dtor, CutTtAmuletPart3_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e55e8, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e902c: @ 0x020e902c
@@ -4519,9 +4519,9 @@ ov04_data_020e9048: @ 0x020e9048
 	.word 0x000000ac, ov04_data_020e9098, 0x0000005b, 0x00000000
 	.word 0x00000000
 ov04_data_020e905c: @ 0x020e905c
-	.word ov04_func_020e56f8, 0x00000000, 0x00000000
+	.word CutTtAmuletPart4_Create, 0x00000000, 0x00000000
 ov04_data_020e9068: @ 0x020e9068
-	.word ov04_func_020e56cc, ov04_func_020e56d8, SceneBase_Start, CutsceneScene_Update
+	.word CutTtAmuletPart4_Dtor, CutTtAmuletPart4_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e569c, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9098: @ 0x020e9098
@@ -4531,9 +4531,9 @@ ov04_data_020e90b4: @ 0x020e90b4
 	.word 0x000000ad, ov04_data_020e9104, 0x0000005b, 0x00000000
 	.word 0x00000000
 ov04_data_020e90c8: @ 0x020e90c8
-	.word ov04_func_020e57ac, 0x00000000, 0x00000000
+	.word CutWizpigAmuletPart1_Create, 0x00000000, 0x00000000
 ov04_data_020e90d4: @ 0x020e90d4
-	.word ov04_func_020e5780, ov04_func_020e578c, SceneBase_Start, CutsceneScene_Update
+	.word CutWizpigAmuletPart1_Dtor, CutWizpigAmuletPart1_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5750, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9104: @ 0x020e9104
@@ -4543,9 +4543,9 @@ ov04_data_020e9124: @ 0x020e9124
 	.word 0x000000ae, ov04_data_020e9174, 0x0000005b, 0x00000000
 	.word 0x00000000
 ov04_data_020e9138: @ 0x020e9138
-	.word ov04_func_020e5860, 0x00000000, 0x00000000
+	.word CutWizpigAmuletPart2_Create, 0x00000000, 0x00000000
 ov04_data_020e9144: @ 0x020e9144
-	.word ov04_func_020e5834, ov04_func_020e5840, SceneBase_Start, CutsceneScene_Update
+	.word CutWizpigAmuletPart2_Dtor, CutWizpigAmuletPart2_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5804, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9174: @ 0x020e9174
@@ -4555,9 +4555,9 @@ ov04_data_020e9194: @ 0x020e9194
 	.word 0x000000af, ov04_data_020e91e4, 0x0000005b, 0x00000000
 	.word 0x00000000
 ov04_data_020e91a8: @ 0x020e91a8
-	.word ov04_func_020e5914, 0x00000000, 0x00000000
+	.word CutWizpigAmuletPart3_Create, 0x00000000, 0x00000000
 ov04_data_020e91b4: @ 0x020e91b4
-	.word ov04_func_020e58e8, ov04_func_020e58f4, SceneBase_Start, CutsceneScene_Update
+	.word CutWizpigAmuletPart3_Dtor, CutWizpigAmuletPart3_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e58b8, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e91e4: @ 0x020e91e4
@@ -4567,9 +4567,9 @@ ov04_data_020e9204: @ 0x020e9204
 	.word 0x000000b0, ov04_data_020e9254, 0x0000005b, 0x00000000
 	.word 0x00000000
 ov04_data_020e9218: @ 0x020e9218
-	.word ov04_func_020e59c8, 0x00000000, 0x00000000
+	.word CutWizpigAmuletPart4_Create, 0x00000000, 0x00000000
 ov04_data_020e9224: @ 0x020e9224
-	.word ov04_func_020e599c, ov04_func_020e59a8, SceneBase_Start, CutsceneScene_Update
+	.word CutWizpigAmuletPart4_Dtor, CutWizpigAmuletPart4_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e596c, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9254: @ 0x020e9254
@@ -4579,9 +4579,9 @@ ov04_data_020e9274: @ 0x020e9274
 	.word 0x000000b1, ov04_data_020e92c4, 0x00000054, 0x00000000
 	.word 0x00000000
 ov04_data_020e9288: @ 0x020e9288
-	.word ov04_func_020e5a94, 0x00000000, 0x00000000
+	.word CutWizpigPrerace_Create, 0x00000000, 0x00000000
 ov04_data_020e9294: @ 0x020e9294
-	.word ov04_func_020e5a68, ov04_func_020e5a74, SceneBase_Start, CutsceneScene_Update
+	.word CutWizpigPrerace_Dtor, CutWizpigPrerace_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5a20, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e92c4: @ 0x020e92c4
@@ -4591,9 +4591,9 @@ ov04_data_020e92e0: @ 0x020e92e0
 	.word 0x00000091, ov04_data_020e9330, 0x00000055, 0x00000000
 	.word 0x00000000
 ov04_data_020e92f4: @ 0x020e92f4
-	.word ov04_func_020e5cc8, 0x00000000, 0x00000000
+	.word CutStory_Create, 0x00000000, 0x00000000
 ov04_data_020e9300: @ 0x020e9300
-	.word ov04_func_020e5c9c, ov04_func_020e5ca8, SceneBase_Start, CutsceneScene_Update
+	.word CutStory_Dtor, CutStory_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5c3c, ov04_func_020e5b84, ov04_func_020e5b18, ov04_func_020e2dec
 ov04_data_020e9330: @ 0x020e9330
@@ -4602,9 +4602,9 @@ ov04_data_020e9340: @ 0x020e9340
 	.word 0x000000b2, ov04_data_020e9390, 0x00000054, 0x00000000
 	.word 0x00000000
 ov04_data_020e9354: @ 0x020e9354
-	.word ov04_func_020e5d98, 0x00000000, 0x00000000
+	.word CutWizpig2Prerace_Create, 0x00000000, 0x00000000
 ov04_data_020e9360: @ 0x020e9360
-	.word ov04_func_020e5d6c, ov04_func_020e5d78, SceneBase_Start, CutsceneScene_Update
+	.word CutWizpig2Prerace_Dtor, CutWizpig2Prerace_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5d24, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9390: @ 0x020e9390
@@ -4614,9 +4614,9 @@ ov04_data_020e93ac: @ 0x020e93ac
 	.word 0x000000b3, ov04_data_020e93fc, 0x00000054, 0x00000000
 	.word 0x00000000
 ov04_data_020e93c0: @ 0x020e93c0
-	.word ov04_func_020e5e64, 0x00000000, 0x00000000
+	.word CutWizpig2Win_Create, 0x00000000, 0x00000000
 ov04_data_020e93cc: @ 0x020e93cc
-	.word ov04_func_020e5e38, ov04_func_020e5e44, SceneBase_Start, CutsceneScene_Update
+	.word CutWizpig2Win_Dtor, CutWizpig2Win_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5e18, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e93fc: @ 0x020e93fc
@@ -4626,9 +4626,9 @@ ov04_data_020e9414: @ 0x020e9414
 	.word 0x000000b4, ov04_data_020e9464, 0x00000054, 0x00000000
 	.word 0x00000000
 ov04_data_020e9428: @ 0x020e9428
-	.word ov04_func_020e5f2c, 0x00000000, 0x00000000
+	.word CutWizpig2Lose_Create, 0x00000000, 0x00000000
 ov04_data_020e9434: @ 0x020e9434
-	.word ov04_func_020e5f00, ov04_func_020e5f0c, SceneBase_Start, CutsceneScene_Update
+	.word CutWizpig2Lose_Dtor, CutWizpig2Lose_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5ee0, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9464: @ 0x020e9464
@@ -4638,9 +4638,9 @@ ov04_data_020e947c: @ 0x020e947c
 	.word 0x000000b5, ov04_data_020e94cc, 0x0000005c, 0x00000000
 	.word 0x00000000
 ov04_data_020e9490: @ 0x020e9490
-	.word ov04_func_020e6018, 0x00000000, 0x00000000
+	.word CutWizpigheadopen_Create, 0x00000000, 0x00000000
 ov04_data_020e949c: @ 0x020e949c
-	.word ov04_func_020e5fec, ov04_func_020e5ff8, SceneBase_Start, CutsceneScene_Update
+	.word CutWizpigheadopen_Dtor, CutWizpigheadopen_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e5fb4, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e94cc: @ 0x020e94cc
@@ -4648,12 +4648,12 @@ ov04_data_020e94cc: @ 0x020e94cc
 	.byte 0, 0, 0
 	.word 0x00000000, 0x00000000
 ov04_data_020e94f0: @ 0x020e94f0
-	.word ov04_func_020e611c
+	.word CutPlayerlose_Create
 ov04_data_020e94f4: @ 0x020e94f4
 	.word 0x000000b6, ov04_data_020e9538, 0x0000005d, 0x00000000
 	.word 0x00000000
 ov04_data_020e9508: @ 0x020e9508
-	.word ov04_func_020e60e0, ov04_func_020e6068, SceneBase_Start, CutsceneScene_Update
+	.word CutPlayerlose_Dtor, CutPlayerlose_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e60a0, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9538: @ 0x020e9538
@@ -4661,12 +4661,12 @@ ov04_data_020e9538: @ 0x020e9538
 	.byte 0, 0, 0
 	.word 0x00000000, 0x00000000
 ov04_data_020e9558: @ 0x020e9558
-	.word ov04_func_020e6ab8
+	.word CutCredits_Create
 ov04_data_020e955c: @ 0x020e955c
 	.word 0x000000b7, ov04_data_020e95a0, 0x0000000a, 0x00000000
 	.word 0x00000000
 ov04_data_020e9570: @ 0x020e9570
-	.word ov04_func_020e6a50, ov04_func_020e61e4, SceneBase_Start, CutsceneScene_Update
+	.word CutCredits_Dtor, CutCredits_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e6248, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e69f4
 ov04_data_020e95a0: @ 0x020e95a0
@@ -4676,9 +4676,9 @@ ov04_data_020e95b4: @ 0x020e95b4
 	.word 0x000000b8, ov04_data_020e9604, 0x00000064, 0x00000000
 	.word 0x00000000
 ov04_data_020e95c8: @ 0x020e95c8
-	.word ov04_func_020e6bb8, 0x00000000, 0x00000000
+	.word CutWizpig2defeated_Create, 0x00000000, 0x00000000
 ov04_data_020e95d4: @ 0x020e95d4
-	.word ov04_func_020e6b8c, ov04_func_020e6b98, SceneBase_Start, CutsceneScene_Update
+	.word CutWizpig2defeated_Dtor, CutWizpig2defeated_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e6b60, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9604: @ 0x020e9604
@@ -4688,9 +4688,9 @@ ov04_data_020e9620: @ 0x020e9620
 	.word 0x000000b9, ov04_data_020e9670, 0x00000065, 0x00000000
 	.word 0x00000000
 ov04_data_020e9634: @ 0x020e9634
-	.word ov04_func_020e6c7c, 0x00000000, 0x00000000
+	.word CutWizpig2defeatedpart2_Create, 0x00000000, 0x00000000
 ov04_data_020e9640: @ 0x020e9640
-	.word ov04_func_020e6c50, ov04_func_020e6c5c, SceneBase_Start, CutsceneScene_Update
+	.word CutWizpig2defeatedpart2_Dtor, CutWizpig2defeatedpart2_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e6c24, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9670: @ 0x020e9670
@@ -4700,9 +4700,9 @@ ov04_data_020e9690: @ 0x020e9690
 	.word 0x000000ba, ov04_data_020e96e0, 0x00000065, 0x00000000
 	.word 0x00000000
 ov04_data_020e96a4: @ 0x020e96a4
-	.word ov04_func_020e6d24, 0x00000000, 0x00000000
+	.word CutWizpig2defeatedpart3_Create, 0x00000000, 0x00000000
 ov04_data_020e96b0: @ 0x020e96b0
-	.word ov04_func_020e6cf8, ov04_func_020e6d04, SceneBase_Start, CutsceneScene_Update
+	.word CutWizpig2defeatedpart3_Dtor, CutWizpig2defeatedpart3_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e6ccc, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e96e0: @ 0x020e96e0
@@ -4712,9 +4712,9 @@ ov04_data_020e9700: @ 0x020e9700
 	.word 0x000000bb, ov04_data_020e9750, 0x0000000d, 0x00000000
 	.word 0x00000000
 ov04_data_020e9714: @ 0x020e9714
-	.word ov04_func_020e6de8, 0x00000000, 0x00000000
+	.word CutWizpigbossLose_Create, 0x00000000, 0x00000000
 ov04_data_020e9720: @ 0x020e9720
-	.word ov04_func_020e6dbc, ov04_func_020e6dc8, SceneBase_Start, CutsceneScene_Update
+	.word CutWizpigbossLose_Dtor, CutWizpigbossLose_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e6d90, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9750: @ 0x020e9750
@@ -4724,9 +4724,9 @@ ov04_data_020e976c: @ 0x020e976c
 	.word 0x000000bc, ov04_data_020e97bc, 0x0000005a, 0x00000000
 	.word 0x00000000
 ov04_data_020e9780: @ 0x020e9780
-	.word ov04_func_020e6eb4, 0x00000000, 0x00000000
+	.word CutTrophysign1_Create, 0x00000000, 0x00000000
 ov04_data_020e978c: @ 0x020e978c
-	.word ov04_func_020e6e88, ov04_func_020e6e94, SceneBase_Start, CutsceneScene_Update
+	.word CutTrophysign1_Dtor, CutTrophysign1_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e6e60, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e97bc: @ 0x020e97bc
@@ -4736,9 +4736,9 @@ ov04_data_020e97d4: @ 0x020e97d4
 	.word 0x000000bd, ov04_data_020e9824, 0x0000005a, 0x00000000
 	.word 0x00000000
 ov04_data_020e97e8: @ 0x020e97e8
-	.word ov04_func_020e6f58, 0x00000000, 0x00000000
+	.word CutTrophysign2_Create, 0x00000000, 0x00000000
 ov04_data_020e97f4: @ 0x020e97f4
-	.word ov04_func_020e6f2c, ov04_func_020e6f38, SceneBase_Start, CutsceneScene_Update
+	.word CutTrophysign2_Dtor, CutTrophysign2_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e6f04, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9824: @ 0x020e9824
@@ -4748,9 +4748,9 @@ ov04_data_020e983c: @ 0x020e983c
 	.word 0x000000be, ov04_data_020e988c, 0x0000005a, 0x00000000
 	.word 0x00000000
 ov04_data_020e9850: @ 0x020e9850
-	.word ov04_func_020e6ffc, 0x00000000, 0x00000000
+	.word CutTrophysign3_Create, 0x00000000, 0x00000000
 ov04_data_020e985c: @ 0x020e985c
-	.word ov04_func_020e6fd0, ov04_func_020e6fdc, SceneBase_Start, CutsceneScene_Update
+	.word CutTrophysign3_Dtor, CutTrophysign3_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e6fa8, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e988c: @ 0x020e988c
@@ -4760,9 +4760,9 @@ ov04_data_020e98a4: @ 0x020e98a4
 	.word 0x000000bf, ov04_data_020e98f4, 0x0000005a, 0x00000000
 	.word 0x00000000
 ov04_data_020e98b8: @ 0x020e98b8
-	.word ov04_func_020e70a0, 0x00000000, 0x00000000
+	.word CutTrophysign4_Create, 0x00000000, 0x00000000
 ov04_data_020e98c4: @ 0x020e98c4
-	.word ov04_func_020e7074, ov04_func_020e7080, SceneBase_Start, CutsceneScene_Update
+	.word CutTrophysign4_Dtor, CutTrophysign4_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e704c, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e98f4: @ 0x020e98f4
@@ -4772,9 +4772,9 @@ ov04_data_020e990c: @ 0x020e990c
 	.word 0x000000cd, ov04_data_020e995c, 0x0000005b, 0x00000000
 	.word 0x00000000
 ov04_data_020e9920: @ 0x020e9920
-	.word ov04_func_020e715c, 0x00000000, 0x00000000
+	.word CutTtUnlocked_Create, 0x00000000, 0x00000000
 ov04_data_020e992c: @ 0x020e992c
-	.word ov04_func_020e7130, ov04_func_020e713c, SceneBase_Start, CutsceneScene_Update
+	.word CutTtUnlocked_Dtor, CutTtUnlocked_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e70f0, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e995c: @ 0x020e995c
@@ -4784,9 +4784,9 @@ ov04_data_020e9974: @ 0x020e9974
 	.word 0x000000ce, ov04_data_020e99c4, 0x0000005b, 0x00000000
 	.word 0x00000000
 ov04_data_020e9988: @ 0x020e9988
-	.word ov04_func_020e71fc, 0x00000000, 0x00000000
+	.word CutTajUnlocked_Create, 0x00000000, 0x00000000
 ov04_data_020e9994: @ 0x020e9994
-	.word ov04_func_020e71d0, ov04_func_020e71dc, SceneBase_Start, CutsceneScene_Update
+	.word CutTajUnlocked_Dtor, CutTajUnlocked_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e71b0, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e99c4: @ 0x020e99c4
@@ -4796,9 +4796,9 @@ ov04_data_020e99dc: @ 0x020e99dc
 	.word 0x000000cf, ov04_data_020e9a2c, 0x0000005b, 0x00000000
 	.word 0x00000000
 ov04_data_020e99f0: @ 0x020e99f0
-	.word ov04_func_020e729c, 0x00000000, 0x00000000
+	.word CutWizpigUnlocked_Create, 0x00000000, 0x00000000
 ov04_data_020e99fc: @ 0x020e99fc
-	.word ov04_func_020e7270, ov04_func_020e727c, SceneBase_Start, CutsceneScene_Update
+	.word CutWizpigUnlocked_Dtor, CutWizpigUnlocked_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e7250, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9a2c: @ 0x020e9a2c
@@ -4817,9 +4817,9 @@ ov04_data_020e9a84: @ 0x020e9a84
 	.word 0x000000d0, ov04_data_020e9ad4, 0x0000005b, 0x00000000
 	.word 0x00000000
 ov04_data_020e9a98: @ 0x020e9a98
-	.word ov04_func_020e741c, 0x00000000, 0x00000000
+	.word CutSilvercoinUnlocked_Create, 0x00000000, 0x00000000
 ov04_data_020e9aa4: @ 0x020e9aa4
-	.word ov04_func_020e73f0, ov04_func_020e73fc, SceneBase_Start, CutsceneScene_Update
+	.word CutSilvercoinUnlocked_Dtor, CutSilvercoinUnlocked_DeletingDtor, SceneBase_Start, CutsceneScene_Update
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov04_func_020e73c0, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 ov04_data_020e9ad4: @ 0x020e9ad4

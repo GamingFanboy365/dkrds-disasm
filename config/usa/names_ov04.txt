@@ -7,3 +7,160 @@
 0x020e2f40 CutsceneScene_SetupSubScreen # sub-screen graphics mode 5 and display control
 0x020e291c CutsceneScene_Update
 0x020e30bc CutsceneScene_OnVBlank
+# per-cutscene classes (scene object vtable[0] = creator; class from tools: scene table + creator)
+0x020e3cbc CutIntro_Create        # scene 0x90 LEVEL_INTRO.lev; class vtable 0x020E8538
+0x020e3c68 CutIntro_Dtor
+0x020e36d8 CutIntro_DeletingDtor
+0x020e5cc8 CutStory_Create        # scene 0x91 LEVEL_STORY.lev; class vtable 0x020E9300
+0x020e5c9c CutStory_Dtor
+0x020e5ca8 CutStory_DeletingDtor
+0x020e35d8 CutBalloonWin_Create        # scene 0x92 LEVEL_BALLOON_WIN.lev; class vtable 0x020E84D0
+0x020e359c CutBalloonWin_Dtor
+0x020e34f0 CutBalloonWin_DeletingDtor
+0x020e3d90 CutWizpigDefeated_Create        # scene 0x93 LEVEL_WIZPIG_DEFEATED.lev; class vtable 0x020E8598
+0x020e3d64 CutWizpigDefeated_Dtor
+0x020e3d70 CutWizpigDefeated_DeletingDtor
+0x020e400c CutFinalCutscene_Create        # scene 0x94 LEVEL_FINAL_CUTSCENE.lev; class vtable 0x020E8654
+0x020e3fe0 CutFinalCutscene_Dtor
+0x020e3fec CutFinalCutscene_DeletingDtor
+0x020e4120 CutWizpigendBeforespace_Create        # scene 0x95 LEVEL_WIZPIGEND_BEFORESPACE.lev; class vtable 0x020E86C0
+0x020e40f4 CutWizpigendBeforespace_Dtor
+0x020e4100 CutWizpigendBeforespace_DeletingDtor
+0x020e41fc CutTajStartgame_Create        # scene 0x96 LEVEL_TAJ_STARTGAME.lev; class vtable 0x020E8730
+0x020e41d0 CutTajStartgame_Dtor
+0x020e41dc CutTajStartgame_DeletingDtor
+0x020e42c4 CutDinokey_Create        # scene 0x97 LEVEL_DINOKEY.lev; class vtable 0x020E8798
+0x020e4298 CutDinokey_Dtor
+0x020e42a4 CutDinokey_DeletingDtor
+0x020e44f8 CutDragonkey_Create        # scene 0x98 LEVEL_DRAGONKEY.lev; class vtable 0x020E88C4
+0x020e44cc CutDragonkey_Dtor
+0x020e44d8 CutDragonkey_DeletingDtor
+0x020e443c CutIcekey_Create        # scene 0x99 LEVEL_ICEKEY.lev; class vtable 0x020E8860
+0x020e4410 CutIcekey_Dtor
+0x020e441c CutIcekey_DeletingDtor
+0x020e4380 CutBeachkey_Create        # scene 0x9A LEVEL_BEACHKEY.lev; class vtable 0x020E87FC
+0x020e4354 CutBeachkey_Dtor
+0x020e4360 CutBeachkey_DeletingDtor
+0x020e4594 CutDrumstickUnlocked_Create        # scene 0x9B LEVEL_DRUMSTICK_UNLOCKED.lev; class vtable 0x020E8928
+0x020e4568 CutDrumstickUnlocked_Dtor
+0x020e4574 CutDrumstickUnlocked_DeletingDtor
+0x020e4634 CutLighthouseLaunch_Create        # scene 0x9C LEVEL_LIGHTHOUSE_LAUNCH.lev; class vtable 0x020E8998
+0x020e4608 CutLighthouseLaunch_Dtor
+0x020e4614 CutLighthouseLaunch_DeletingDtor
+0x020e4714 CutTrickybossBeforerace_Create        # scene 0x9D LEVEL_TRICKYBOSS_BEFORERACE.lev; class vtable 0x020E8A04
+0x020e46e8 CutTrickybossBeforerace_Dtor
+0x020e46f4 CutTrickybossBeforerace_DeletingDtor
+0x020e481c CutTrickybossWin_Create        # scene 0x9E LEVEL_TRICKYBOSS_WIN.lev; class vtable 0x020E8A74
+0x020e47f0 CutTrickybossWin_Dtor
+0x020e47fc CutTrickybossWin_DeletingDtor
+0x020e494c CutTrickybossLose_Create        # scene 0x9F LEVEL_TRICKYBOSS_LOSE.lev; class vtable 0x020E8AE0
+0x020e4920 CutTrickybossLose_Dtor
+0x020e492c CutTrickybossLose_DeletingDtor
+0x020e4a90 CutWallybossBeforerace_Create        # scene 0xA0 LEVEL_WALLYBOSS_BEFORERACE.lev; class vtable 0x020E8B4C
+0x020e4a64 CutWallybossBeforerace_Dtor
+0x020e4a70 CutWallybossBeforerace_DeletingDtor
+0x020e4b98 CutWallybossWin_Create        # scene 0xA1 LEVEL_WALLYBOSS_WIN.lev; class vtable 0x020E8BBC
+0x020e4b6c CutWallybossWin_Dtor
+0x020e4b78 CutWallybossWin_DeletingDtor
+0x020e4cc8 CutWallybossLose_Create        # scene 0xA2 LEVEL_WALLYBOSS_LOSE.lev; class vtable 0x020E8C24
+0x020e4c9c CutWallybossLose_Dtor
+0x020e4ca8 CutWallybossLose_DeletingDtor
+0x020e4e10 CutBubblerbossBeforerace_Create        # scene 0xA3 LEVEL_BUBBLERBOSS_BEFORERACE.lev; class vtable 0x020E8C90
+0x020e4de4 CutBubblerbossBeforerace_Dtor
+0x020e4df0 CutBubblerbossBeforerace_DeletingDtor
+0x020e4f1c CutBubblerbossWin_Create        # scene 0xA4 LEVEL_BUBBLERBOSS_WIN.lev; class vtable 0x020E8D04
+0x020e4ef0 CutBubblerbossWin_Dtor
+0x020e4efc CutBubblerbossWin_DeletingDtor
+0x020e504c CutBubblerbossLose_Create        # scene 0xA5 LEVEL_BUBBLERBOSS_LOSE.lev; class vtable 0x020E8D70
+0x020e5020 CutBubblerbossLose_Dtor
+0x020e502c CutBubblerbossLose_DeletingDtor
+0x020e5194 CutSmokeybossBeforerace_Create        # scene 0xA6 LEVEL_SMOKEYBOSS_BEFORERACE.lev; class vtable 0x020E8DDC
+0x020e5168 CutSmokeybossBeforerace_Dtor
+0x020e5174 CutSmokeybossBeforerace_DeletingDtor
+0x020e5298 CutSmokeybossWin_Create        # scene 0xA7 LEVEL_SMOKEYBOSS_WIN.lev; class vtable 0x020E8E4C
+0x020e526c CutSmokeybossWin_Dtor
+0x020e5278 CutSmokeybossWin_DeletingDtor
+0x020e53c8 CutSmokeybossLose_Create        # scene 0xA8 LEVEL_SMOKEYBOSS_LOSE.lev; class vtable 0x020E8EB8
+0x020e539c CutSmokeybossLose_Dtor
+0x020e53a8 CutSmokeybossLose_DeletingDtor
+0x020e54dc CutTtAmuletPart1_Create        # scene 0xA9 LEVEL_TT_AMULET_PART1.lev; class vtable 0x020E8F24
+0x020e54b0 CutTtAmuletPart1_Dtor
+0x020e54bc CutTtAmuletPart1_DeletingDtor
+0x020e5590 CutTtAmuletPart2_Create        # scene 0xAA LEVEL_TT_AMULET_PART2.lev; class vtable 0x020E8F90
+0x020e5564 CutTtAmuletPart2_Dtor
+0x020e5570 CutTtAmuletPart2_DeletingDtor
+0x020e5644 CutTtAmuletPart3_Create        # scene 0xAB LEVEL_TT_AMULET_PART3.lev; class vtable 0x020E8FFC
+0x020e5618 CutTtAmuletPart3_Dtor
+0x020e5624 CutTtAmuletPart3_DeletingDtor
+0x020e56f8 CutTtAmuletPart4_Create        # scene 0xAC LEVEL_TT_AMULET_PART4.lev; class vtable 0x020E9068
+0x020e56cc CutTtAmuletPart4_Dtor
+0x020e56d8 CutTtAmuletPart4_DeletingDtor
+0x020e57ac CutWizpigAmuletPart1_Create        # scene 0xAD LEVEL_WIZPIG_AMULET_PART1.lev; class vtable 0x020E90D4
+0x020e5780 CutWizpigAmuletPart1_Dtor
+0x020e578c CutWizpigAmuletPart1_DeletingDtor
+0x020e5860 CutWizpigAmuletPart2_Create        # scene 0xAE LEVEL_WIZPIG_AMULET_PART2.lev; class vtable 0x020E9144
+0x020e5834 CutWizpigAmuletPart2_Dtor
+0x020e5840 CutWizpigAmuletPart2_DeletingDtor
+0x020e5914 CutWizpigAmuletPart3_Create        # scene 0xAF LEVEL_WIZPIG_AMULET_PART3.lev; class vtable 0x020E91B4
+0x020e58e8 CutWizpigAmuletPart3_Dtor
+0x020e58f4 CutWizpigAmuletPart3_DeletingDtor
+0x020e59c8 CutWizpigAmuletPart4_Create        # scene 0xB0 LEVEL_WIZPIG_AMULET_PART4.lev; class vtable 0x020E9224
+0x020e599c CutWizpigAmuletPart4_Dtor
+0x020e59a8 CutWizpigAmuletPart4_DeletingDtor
+0x020e5a94 CutWizpigPrerace_Create        # scene 0xB1 LEVEL_WIZPIG_PRERACE.lev; class vtable 0x020E9294
+0x020e5a68 CutWizpigPrerace_Dtor
+0x020e5a74 CutWizpigPrerace_DeletingDtor
+0x020e5d98 CutWizpig2Prerace_Create        # scene 0xB2 LEVEL_WIZPIG2_PRERACE.lev; class vtable 0x020E9360
+0x020e5d6c CutWizpig2Prerace_Dtor
+0x020e5d78 CutWizpig2Prerace_DeletingDtor
+0x020e5e64 CutWizpig2Win_Create        # scene 0xB3 LEVEL_WIZPIG2_WIN.lev; class vtable 0x020E93CC
+0x020e5e38 CutWizpig2Win_Dtor
+0x020e5e44 CutWizpig2Win_DeletingDtor
+0x020e5f2c CutWizpig2Lose_Create        # scene 0xB4 LEVEL_WIZPIG2_LOSE.lev; class vtable 0x020E9434
+0x020e5f00 CutWizpig2Lose_Dtor
+0x020e5f0c CutWizpig2Lose_DeletingDtor
+0x020e6018 CutWizpigheadopen_Create        # scene 0xB5 LEVEL_WIZPIGHEADOPEN.lev; class vtable 0x020E949C
+0x020e5fec CutWizpigheadopen_Dtor
+0x020e5ff8 CutWizpigheadopen_DeletingDtor
+0x020e611c CutPlayerlose_Create        # scene 0xB6 LEVEL_PLAYERLOSE.lev; class vtable 0x020E9508
+0x020e60e0 CutPlayerlose_Dtor
+0x020e6068 CutPlayerlose_DeletingDtor
+0x020e6ab8 CutCredits_Create        # scene 0xB7 LEVEL_credits.lev; class vtable 0x020E9570
+0x020e6a50 CutCredits_Dtor
+0x020e61e4 CutCredits_DeletingDtor
+0x020e6bb8 CutWizpig2defeated_Create        # scene 0xB8 LEVEL_WIZPIG2DEFEATED.lev; class vtable 0x020E95D4
+0x020e6b8c CutWizpig2defeated_Dtor
+0x020e6b98 CutWizpig2defeated_DeletingDtor
+0x020e6c7c CutWizpig2defeatedpart2_Create        # scene 0xB9 LEVEL_WIZPIG2DEFEATEDPART2.lev; class vtable 0x020E9640
+0x020e6c50 CutWizpig2defeatedpart2_Dtor
+0x020e6c5c CutWizpig2defeatedpart2_DeletingDtor
+0x020e6d24 CutWizpig2defeatedpart3_Create        # scene 0xBA LEVEL_WIZPIG2DEFEATEDPART3.lev; class vtable 0x020E96B0
+0x020e6cf8 CutWizpig2defeatedpart3_Dtor
+0x020e6d04 CutWizpig2defeatedpart3_DeletingDtor
+0x020e6de8 CutWizpigbossLose_Create        # scene 0xBB LEVEL_WIZPIGBOSS_LOSE.lev; class vtable 0x020E9720
+0x020e6dbc CutWizpigbossLose_Dtor
+0x020e6dc8 CutWizpigbossLose_DeletingDtor
+0x020e6eb4 CutTrophysign1_Create        # scene 0xBC LEVEL_TROPHYSIGN1.lev; class vtable 0x020E978C
+0x020e6e88 CutTrophysign1_Dtor
+0x020e6e94 CutTrophysign1_DeletingDtor
+0x020e6f58 CutTrophysign2_Create        # scene 0xBD LEVEL_TROPHYSIGN2.lev; class vtable 0x020E97F4
+0x020e6f2c CutTrophysign2_Dtor
+0x020e6f38 CutTrophysign2_DeletingDtor
+0x020e6ffc CutTrophysign3_Create        # scene 0xBE LEVEL_TROPHYSIGN3.lev; class vtable 0x020E985C
+0x020e6fd0 CutTrophysign3_Dtor
+0x020e6fdc CutTrophysign3_DeletingDtor
+0x020e70a0 CutTrophysign4_Create        # scene 0xBF LEVEL_TROPHYSIGN4.lev; class vtable 0x020E98C4
+0x020e7074 CutTrophysign4_Dtor
+0x020e7080 CutTrophysign4_DeletingDtor
+0x020e715c CutTtUnlocked_Create        # scene 0xCD LEVEL_TT_UNLOCKED.lev; class vtable 0x020E992C
+0x020e7130 CutTtUnlocked_Dtor
+0x020e713c CutTtUnlocked_DeletingDtor
+0x020e71fc CutTajUnlocked_Create        # scene 0xCE LEVEL_TAJ_UNLOCKED.lev; class vtable 0x020E9994
+0x020e71d0 CutTajUnlocked_Dtor
+0x020e71dc CutTajUnlocked_DeletingDtor
+0x020e729c CutWizpigUnlocked_Create        # scene 0xCF LEVEL_WIZPIG_UNLOCKED.lev; class vtable 0x020E99FC
+0x020e7270 CutWizpigUnlocked_Dtor
+0x020e727c CutWizpigUnlocked_DeletingDtor
+0x020e741c CutSilvercoinUnlocked_Create        # scene 0xD0 LEVEL_SILVERCOIN_UNLOCKED.lev; class vtable 0x020E9AA4
+0x020e73f0 CutSilvercoinUnlocked_Dtor
+0x020e73fc CutSilvercoinUnlocked_DeletingDtor
