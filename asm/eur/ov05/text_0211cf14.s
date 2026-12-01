@@ -3877,7 +3877,7 @@ ov05_func_0211ec24: @ 0x0211ec24
 	ldr r0, ov05_data_0211edf8 @ =0x04000050
 	movs r1, #0x3f
 	movs r2, #0x10
-	bl func_020721c8
+	bl G2x_SetBlendBrightness_
 	movs r0, #0x80
 	bl func_02071a4c
 	ldr r0, ov05_data_0211edfc @ =0x00000100
@@ -3931,7 +3931,7 @@ ov05_func_0211ec24: @ 0x0211ec24
 	str r1, [r0]
 	ldr r0, ov05_data_0211ee28 @ =0x04001050
 	movs r1, #0x3f
-	bl func_020721c8
+	bl G2x_SetBlendBrightness_
 	ldr r0, ov05_data_0211edd8 @ =0x04000008
 	ldrh r3, [r0]
 	movs r2, #0x43
@@ -4786,7 +4786,7 @@ ov05_func_0211f428: @ 0x0211f428
 	bl OS_Terminate
 .Lov05_0211f456:
 	movs r0, #0xa
-	bl func_02074c98
+	bl OS_Sleep
 	add sp, #0xc
 	pop {pc}
 ov05_data_0211f460: @ 0x0211f460

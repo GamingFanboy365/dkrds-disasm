@@ -3896,7 +3896,7 @@ ov05_func_02127964: @ 0x02127964
 	ldr r0, ov05_data_02127998 @ =0x04000050
 	ldr r2, [r2]
 	ldrsb r1, [r2, r1]
-	bl func_02070b28
+	bl G2x_ChangeBlendBrightness_
 	ldr r0, ov05_data_02127994 @ =0x021470a4
 	ldr r1, [r0]
 	movs r0, #0x1a
@@ -4457,7 +4457,7 @@ ov05_func_02127da4: @ 0x02127da4
 	ldr r0, ov05_data_02127ddc @ =0x04000050
 	ldr r2, [r2]
 	ldrsb r1, [r2, r1]
-	bl func_02070b28
+	bl G2x_ChangeBlendBrightness_
 	ldr r0, ov05_data_02127dd8 @ =0x021470a4
 	ldr r1, [r0]
 	movs r0, #0x1a
@@ -4573,7 +4573,7 @@ ov05_func_02127e38: @ 0x02127e38
 	ldr r0, ov05_data_02128024 @ =0x04000050
 	movs r1, #0x1f
 	movs r2, #0
-	bl func_02070ad8
+	bl G2x_SetBlendBrightness_
 	movs r0, #0
 	ldr r2, ov05_data_02128028 @ =0x0213ecd8
 	ldr r1, [sp, #0x10]

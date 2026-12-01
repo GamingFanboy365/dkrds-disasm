@@ -1213,7 +1213,7 @@ func_02079a2c: @ 0x02079a2c
 	movs r0, #6
 	lsls r1, r0, #0x17
 	movs r2, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	blt .L02079a46
 	movs r0, #1
@@ -1326,7 +1326,7 @@ func_02079ad0: @ 0x02079ad0
 	orrs r1, r2
 	movs r0, #6
 	movs r2, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bge .L02079b16
 	movs r0, #0
@@ -1336,7 +1336,7 @@ func_02079ad0: @ 0x02079ad0
 	movs r0, #6
 	orrs r1, r7
 	movs r2, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bge .L02079b2a
 	movs r0, #0
@@ -1391,7 +1391,7 @@ func_02079b78: @ 0x02079b78
 	ldr r1, data_02079bd0 @ =0x03000200
 	movs r0, #6
 	movs r2, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	blt .L02079b92
 	movs r0, #1
@@ -2093,7 +2093,7 @@ func_0207a05c: @ 0x0207a05c
 	movs r0, #9
 	orrs r1, r3
 	movs r2, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bge .L0207a078
 	movs r0, #0
@@ -2105,7 +2105,7 @@ func_0207a05c: @ 0x0207a05c
 	orrs r1, r2
 	movs r0, #9
 	movs r2, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bge .L0207a090
 	movs r0, #0
@@ -2118,7 +2118,7 @@ func_0207a05c: @ 0x0207a05c
 	orrs r1, r2
 	movs r0, #9
 	movs r2, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bge .L0207a0aa
 	movs r0, #0
@@ -2130,7 +2130,7 @@ func_0207a05c: @ 0x0207a05c
 	orrs r1, r2
 	movs r0, #9
 	movs r2, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bge .L0207a0c2
 	movs r0, #0
@@ -2143,7 +2143,7 @@ func_0207a05c: @ 0x0207a05c
 	orrs r1, r2
 	movs r0, #9
 	movs r2, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bge .L0207a0dc
 	movs r0, #0
@@ -2155,7 +2155,7 @@ func_0207a05c: @ 0x0207a05c
 	orrs r1, r2
 	movs r0, #9
 	movs r2, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bge .L0207a0f4
 	movs r0, #0
@@ -2167,7 +2167,7 @@ func_0207a05c: @ 0x0207a05c
 	movs r0, #9
 	orrs r1, r2
 	movs r2, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	blt .L0207a10c
 	movs r0, #1
@@ -2186,7 +2186,7 @@ func_0207a118: @ 0x0207a118
 	ldr r1, data_0207a130 @ =0x03004200
 	movs r0, #9
 	movs r2, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	blt .L0207a12c
 	movs r0, #1
@@ -2859,7 +2859,7 @@ func_0207a5c4: @ 0x0207a5c4
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bne .L0207a5cc
 	pop {r4, r5, r6, pc}
@@ -3744,7 +3744,7 @@ func_0207ae38: @ 0x0207ae38
 	ands r1, r2
 	movs r0, #5
 	movs r2, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	blt .L0207ae54
 	movs r0, #1
@@ -3931,7 +3931,7 @@ func_0207af74: @ 0x0207af74
 	orrs r1, r3
 	adds r2, #0x10
 	str r1, [r4, r2]
-	bl func_02074b78
+	bl OS_WakeupThreadDirect
 	pop {r3, r4, r5, pc}
 data_0207afa8: @ 0x0207afa8
 	.word 0x020dd080
@@ -3962,7 +3962,7 @@ func_0207afac: @ 0x0207afac
 	b .L0207afe0
 .L0207afda:
 	adds r0, r4, #0
-	bl func_02074afc
+	bl OS_SleepThread
 .L0207afe0:
 	ldr r0, [r5, #8]
 	cmp r0, r6
@@ -4019,7 +4019,7 @@ func_0207b008: @ 0x0207b008
 	str r0, [r4, #0x18]
 	adds r0, r4, #0
 	adds r0, #0x10
-	bl func_02074b30
+	bl OS_WakeupThread
 .L0207b04c:
 	ldr r0, [r4]
 	movs r1, #0
@@ -4090,7 +4090,7 @@ func_0207b060: @ 0x0207b060
 	bl func_02074844
 	adds r4, #0x44
 	adds r0, r4, #0
-	bl func_02074b78
+	bl OS_WakeupThreadDirect
 	ldr r1, data_0207b118 @ =0x0207bbfd
 	movs r0, #0xb
 	bl func_02077284
@@ -4169,7 +4169,7 @@ func_0207b144: @ 0x0207b144
 	b .L0207b160
 .L0207b15a:
 	adds r0, r5, r4
-	bl func_02074afc
+	bl OS_SleepThread
 .L0207b160:
 	ldr r0, [r5, r7]
 	tst r0, r6
@@ -4667,7 +4667,7 @@ func_0207b3b8: @ 0x0207b3b8
 	str r2, [r4, r1]
 	subs r1, #8
 	adds r0, r4, r1
-	bl func_02074b30
+	bl OS_WakeupThread
 	movs r0, #0x45
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
@@ -4676,7 +4676,7 @@ func_0207b3b8: @ 0x0207b3b8
 	beq .L0207b50c
 	adds r4, #0x44
 	adds r0, r4, #0
-	bl func_02074b78
+	bl OS_WakeupThreadDirect
 .L0207b50c:
 	adds r0, r7, #0
 	blx OS_RestoreInterrupts
@@ -4717,7 +4717,7 @@ func_0207b524: @ 0x0207b524
 	movs r6, #4
 .L0207b554:
 	adds r0, r5, r4
-	bl func_02074afc
+	bl OS_SleepThread
 	ldr r0, [r5, r7]
 	tst r0, r6
 	bne .L0207b554
@@ -4840,7 +4840,7 @@ func_0207b600: @ 0x0207b600
 	movs r6, #4
 .L0207b638:
 	adds r0, r5, r4
-	bl func_02074afc
+	bl OS_SleepThread
 	ldr r0, [r5, r7]
 	tst r0, r6
 	bne .L0207b638
@@ -4892,7 +4892,7 @@ func_0207b600: @ 0x0207b600
 	str r2, [r5, r1]
 	subs r1, #8
 	adds r0, r5, r1
-	bl func_02074b30
+	bl OS_WakeupThread
 	movs r0, #0x45
 	lsls r0, r0, #2
 	ldr r1, [r5, r0]
@@ -4901,7 +4901,7 @@ func_0207b600: @ 0x0207b600
 	beq .L0207b6c4
 	adds r0, r5, #0
 	adds r0, #0x44
-	bl func_02074b78
+	bl OS_WakeupThreadDirect
 .L0207b6c4:
 	adds r0, r7, #0
 	blx OS_RestoreInterrupts
@@ -5102,7 +5102,7 @@ func_0207b7d0: @ 0x0207b7d0
 	str r2, [r5, r1]
 	subs r1, #8
 	adds r0, r5, r1
-	bl func_02074b30
+	bl OS_WakeupThread
 	movs r0, #0x45
 	lsls r0, r0, #2
 	ldr r1, [r5, r0]
@@ -5111,7 +5111,7 @@ func_0207b7d0: @ 0x0207b7d0
 	beq .L0207b850
 	adds r5, #0x44
 	adds r0, r5, #0
-	bl func_02074b78
+	bl OS_WakeupThreadDirect
 .L0207b850:
 	adds r0, r7, #0
 	blx OS_RestoreInterrupts
@@ -5435,7 +5435,7 @@ func_0207ba80: @ 0x0207ba80
 	str r2, [r5, r1]
 	subs r1, #8
 	adds r0, r5, r1
-	bl func_02074b30
+	bl OS_WakeupThread
 	movs r0, #0x45
 	lsls r0, r0, #2
 	ldr r1, [r5, r0]
@@ -5444,7 +5444,7 @@ func_0207ba80: @ 0x0207ba80
 	beq .L0207bad6
 	adds r5, #0x44
 	adds r0, r5, #0
-	bl func_02074b78
+	bl OS_WakeupThreadDirect
 .L0207bad6:
 	adds r0, r7, #0
 	blx OS_RestoreInterrupts
@@ -5480,7 +5480,7 @@ func_0207baf0: @ 0x0207baf0
 	b .L0207bb1a
 .L0207bb14:
 	adds r0, r5, r4
-	bl func_02074afc
+	bl OS_SleepThread
 .L0207bb1a:
 	ldr r0, [r5, r7]
 	tst r0, r6
@@ -5617,7 +5617,7 @@ func_0207bbfc: @ 0x0207bbfc
 	str r2, [r3, r1]
 	subs r1, #0x10
 	ldr r0, [r3, r1]
-	bl func_02074b78
+	bl OS_WakeupThreadDirect
 .L0207bc1c:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -5647,7 +5647,7 @@ func_0207bc24: @ 0x0207bc24
 	lsls r0, r0, #2
 	str r4, [r5, r0]
 	movs r0, #0
-	bl func_02074afc
+	bl OS_SleepThread
 	ldr r0, [r5, r7]
 	tst r0, r6
 	beq .L0207bc44
@@ -5716,7 +5716,7 @@ func_0207bc68: @ 0x0207bc68
 	adds r0, r7, #0
 	adds r1, r4, #0
 	movs r2, #1
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	blt .L0207bcce
 	cmp r4, #0
@@ -5726,7 +5726,7 @@ func_0207bc68: @ 0x0207bc68
 	movs r0, #0xb
 	adds r1, r6, #0
 	movs r2, #1
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	blt .L0207bce2
 .L0207bcf0:
@@ -5741,7 +5741,7 @@ func_0207bc68: @ 0x0207bc68
 	movs r6, #0x20
 .L0207bd04:
 	movs r0, #0
-	bl func_02074afc
+	bl OS_SleepThread
 	movs r0, #0x45
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
@@ -5919,7 +5919,7 @@ func_0207be38: @ 0x0207be38
 	movs r0, #0xe
 	adds r1, r5, #0
 	movs r2, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	beq .L0207be64
 	movs r6, #0xe
@@ -5930,7 +5930,7 @@ func_0207be38: @ 0x0207be38
 	adds r0, r6, #0
 	adds r1, r5, #0
 	adds r2, r7, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bne .L0207be50
 .L0207be64:
@@ -6225,7 +6225,7 @@ func_0207c050: @ 0x0207c050
 	movs r0, #0xa
 	adds r1, r4, #0
 	movs r2, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	adds r5, r0, #0
 	ldr r0, data_0207c0c8 @ =0x020dd908
 	adds r1, r4, #0
@@ -6269,7 +6269,7 @@ func_0207c0cc: @ 0x0207c0cc
 	movs r0, #0xa
 	adds r1, r4, #0
 	movs r2, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	adds r5, r0, #0
 	ldr r0, data_0207c114 @ =0x020dd908
 	adds r1, r4, #0

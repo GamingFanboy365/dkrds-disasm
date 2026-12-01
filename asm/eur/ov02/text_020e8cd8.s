@@ -3861,7 +3861,7 @@ ov02_func_020ead78: @ 0x020ead78
 	ldr r0, ov02_data_020eaed4 @ =0x04000050
 	movs r1, #0
 	movs r3, #0xa
-	bl func_020721ac
+	bl G2x_SetBlendAlpha_
 	ldr r2, ov02_data_020eaed8 @ =0x04001000
 	movs r0, #1
 	ldr r1, [r2]
@@ -3884,7 +3884,7 @@ ov02_func_020ead78: @ 0x020ead78
 	adds r0, #0x50
 	movs r1, #0
 	movs r2, #2
-	bl func_020721ac
+	bl G2x_SetBlendAlpha_
 	movs r1, #1
 	lsls r1, r1, #0xa
 	adds r0, r4, #0
@@ -4439,14 +4439,14 @@ ov02_data_020eb2c0: @ 0x020eb2c0
 	movs r1, #0
 	movs r2, #2
 	movs r3, #0xa
-	bl func_020721ac
+	bl G2x_SetBlendAlpha_
 	movs r0, #7
 	str r0, [sp]
 	ldr r0, ov02_data_020eb33c @ =0x04001050
 	movs r1, #0
 	movs r2, #2
 	movs r3, #0xa
-	bl func_020721ac
+	bl G2x_SetBlendAlpha_
 	movs r0, #0x4a
 	ldr r3, ov02_data_020eb340 @ =0x02102f44
 	movs r1, #0

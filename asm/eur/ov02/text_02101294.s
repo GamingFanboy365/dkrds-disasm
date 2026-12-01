@@ -239,7 +239,7 @@ ov02_func_0210143c: @ 0x0210143c
 	rsbs r2, r0, #0
 	ldr r0, ov02_data_02101494 @ =0x04000050
 	movs r1, #1
-	bl func_020721c8
+	bl G2x_SetBlendBrightness_
 	ldr r0, ov02_data_02101490 @ =0x00000544
 	movs r1, #1
 	ldr r2, [r5, r0]

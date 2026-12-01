@@ -1751,7 +1751,7 @@ ov04_func_020e309c: @ 0x020e309c
 	bne .Lov04_020e30b4
 	adds r4, #0x48
 	adds r0, r4, #0
-	bl func_02073488
+	bl OS_WakeupThreadDirect
 	pop {r4, pc}
 .Lov04_020e30b4:
 	bl func_020745b4
@@ -1798,7 +1798,7 @@ ov04_func_020e30bc: @ 0x020e30bc
 	cmp r0, r5
 	bne .Lov04_020e3116
 	movs r0, #0
-	bl func_0207340c
+	bl OS_SleepThread
 	bl func_020734bc
 .Lov04_020e3116:
 	pop {r3, r4, r5, pc}

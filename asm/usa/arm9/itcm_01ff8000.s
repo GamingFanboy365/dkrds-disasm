@@ -211,12 +211,12 @@ Anim_SamplePose: @ 0x01ff821c
 	add r1, r5, #0x18
 	add r2, sp, #0x38
 	mov r3, r7
-	bl func_01ffb174
+	bl VEC_Lerp
 	mov r0, r6
 	mov r1, r5
 	add r2, sp, #0x20
 	mov r3, r7
-	bl func_01ffb174
+	bl VEC_Lerp
 	ldr r0, [r6, #0xc]
 	ldr r1, [r5, #0xc]
 	mov r2, r7
@@ -2890,17 +2890,17 @@ func_01ffa748: @ 0x01ffa748
 	mov r1, #0
 	mov r0, sl
 	mov r2, r1
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	mov r1, #0
 	mov r0, sl
 	mov r2, r1
 	mov r3, r1
-	bl func_01ffc5f4
+	bl G3B_Vtx
 	lsl r6, r5, #0x10
 	mov r0, sl
 	mov r1, #0
 	mov r2, r6
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	mov r2, r6
 	mov r0, sl
 	mov r1, #0
@@ -2910,7 +2910,7 @@ func_01ffa748: @ 0x01ffa748
 	lsl r6, r4, #0x10
 	mov r0, sl
 	mov r1, r6
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	lsl r0, r5, #0x10
 	mov r1, r6
 	asr r2, r0, #0x10
@@ -2920,7 +2920,7 @@ func_01ffa748: @ 0x01ffa748
 	mov r1, r6
 	mov r0, sl
 	mov r2, #0
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	mov r0, r6
 	asr r1, r0, #0x10
 	mov r0, sl
@@ -3168,7 +3168,7 @@ func_01ffa748: @ 0x01ffa748
 	ldr r1, [sp, #0x18]
 	ldr r2, [sp, #0x20]
 	mov r0, sl
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	lsl r0, r7, #0x10
 	asr r1, r0, #0x10
 	ldr r0, [sp, #0x40]
@@ -3176,7 +3176,7 @@ func_01ffa748: @ 0x01ffa748
 	lsl r0, r0, #0x10
 	asr r2, r0, #0x10
 	mov r0, sl
-	bl func_01ffc5f4
+	bl G3B_Vtx
 	ldr r0, [sp, #0x2c]
 	cmp r0, #0
 	beq .L01ffad54
@@ -3209,7 +3209,7 @@ func_01ffa748: @ 0x01ffa748
 	ldr r1, [sp, #0x18]
 	ldr r2, [sp, #0x1c]
 	mov r0, sl
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	ldr r0, [sp, #0x3c]
 	ldr r2, [sp, #0x54]
 	lsl r0, r0, #0x10
@@ -3342,7 +3342,7 @@ func_01ffa748: @ 0x01ffa748
 	ldr r1, [sp, #0x28]
 	ldr r2, [sp, #0x14]
 	mov r0, sl
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	ldr r0, [sp, #0x30]
 	ldr r1, [sp, #0x58]
 	lsl r0, r0, #0x10
@@ -3350,7 +3350,7 @@ func_01ffa748: @ 0x01ffa748
 	lsl r0, r7, #0x10
 	asr r3, r0, #0x10
 	mov r0, sl
-	bl func_01ffc5f4
+	bl G3B_Vtx
 	ldr r0, [sp, #0x2c]
 	cmp r0, #0
 	beq .L01ffafdc
@@ -3383,7 +3383,7 @@ func_01ffa748: @ 0x01ffa748
 	ldr r2, [sp, #0x14]
 	ldr r1, [sp, #0x24]
 	mov r0, sl
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	ldr r0, [sp, #0x34]
 	ldr r1, [sp, #0x5c]
 	lsl r0, r0, #0x10
@@ -3476,8 +3476,8 @@ Object_SetPosition: @ 0x01ffb0b0
 	str r3, [r0, #0x28]
 	bx lr
 
-	thumb_func_start func_01ffb0b8
-func_01ffb0b8: @ 0x01ffb0b8
+	thumb_func_start Object_GetPositionXYZ
+Object_GetPositionXYZ: @ 0x01ffb0b8
 	push {r3, r4}
 	ldr r4, [r0, #0x20]
 	str r4, [r1]
@@ -3565,16 +3565,16 @@ Math_LerpAngle: @ 0x01ffb12c
 	add r0, r0, r1, asr #12
 	bx lr
 
-	arm_func_start func_01ffb160
-func_01ffb160: @ 0x01ffb160
+	arm_func_start Math_Lerp
+Math_Lerp: @ 0x01ffb160
 	sub r1, r1, r0
 	smull r2, r3, r1, r2
 	add r0, r0, r2, lsr #12
 	add r0, r0, r3, lsl #20
 	bx lr
 
-	arm_func_start func_01ffb174
-func_01ffb174: @ 0x01ffb174
+	arm_func_start VEC_Lerp
+VEC_Lerp: @ 0x01ffb174
 	push {r4, r5, r6, r7, r8, sb}
 	ldm r0, {r4, r6, r8}
 	ldm r1, {r5, r7, sb}
@@ -3607,7 +3607,7 @@ func_01ffb1bc: @ 0x01ffb1bc
 data_01ffb1dc: @ 0x01ffb1dc
 	.word data_0208de00
 data_01ffb1e0: @ 0x01ffb1e0
-	.word func_01ffb160
+	.word Math_Lerp
 
 	arm_func_start func_01ffb1e4
 func_01ffb1e4: @ 0x01ffb1e4
@@ -3622,7 +3622,7 @@ func_01ffb1e4: @ 0x01ffb1e4
 data_01ffb204: @ 0x01ffb204
 	.word data_0208de00
 data_01ffb208: @ 0x01ffb208
-	.word func_01ffb160
+	.word Math_Lerp
 
 	arm_func_start Math_LerpToward
 Math_LerpToward: @ 0x01ffb20c
@@ -3670,8 +3670,8 @@ data_01ffb28c: @ 0x01ffb28c
 data_01ffb290: @ 0x01ffb290
 	.word 0x040002a0
 
-	arm_func_start func_01ffb294
-func_01ffb294: @ 0x01ffb294
+	arm_func_start Math_ModHW
+Math_ModHW: @ 0x01ffb294
 	ldr r2, data_01ffb2c8 @ =0x04000280
 	mov r3, #0
 	strh r3, [r2]

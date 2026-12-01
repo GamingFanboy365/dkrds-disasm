@@ -7798,7 +7798,7 @@ func_020501c8: @ 0x020501c8
 	movs r1, #0
 	movs r2, #4
 	movs r3, #9
-	bl func_02070abc
+	bl G2x_SetBlendAlpha_
 	b .L020504d4
 .L020504ac:
 	ldr r0, data_020504e8 @ =0x027e0bcc
@@ -7818,7 +7818,7 @@ func_020501c8: @ 0x020501c8
 	movs r1, #2
 	movs r2, #0x1d
 	movs r3, #9
-	bl func_02070abc
+	bl G2x_SetBlendAlpha_
 .L020504d4:
 	ldr r3, data_0205050c @ =0x02099f80
 	adds r0, r4, #0

@@ -146,8 +146,8 @@
 	.thumb_set func_02071df4, 0x02071df5
 	.thumb_set func_02071e20, 0x02071e21
 	.thumb_set func_02072054, 0x02072055
-	.thumb_set func_020721c8, 0x020721c9
-	.thumb_set func_02072218, 0x02072219
+	.thumb_set G2x_SetBlendBrightness_, 0x020721c9
+	.thumb_set G2x_ChangeBlendBrightness_, 0x02072219
 	.thumb_set func_02072f6c, 0x02072f6d
 	.thumb_set func_02072fa8, 0x02072fa9
 	.thumb_set func_02072fe4, 0x02072fe5
@@ -183,9 +183,9 @@
 	.thumb_set func_02074844, 0x02074845
 	.thumb_set func_02074acc, 0x02074acd
 	.thumb_set func_02074aec, 0x02074aed
-	.thumb_set func_02074b78, 0x02074b79
+	.thumb_set OS_WakeupThreadDirect, 0x02074b79
 	.thumb_set func_02074c94, 0x02074c95
-	.thumb_set func_02074c98, 0x02074c99
+	.thumb_set OS_Sleep, 0x02074c99
 	.thumb_set func_02074ea8, 0x02074ea9
 	.thumb_set func_02074ebc, 0x02074ebd
 	.thumb_set func_02074f1c, 0x02074f1d
@@ -355,7 +355,7 @@
 	.type _ll_mul, %function
 	.set _s32_div_f, 0x0208ad74
 	.type _s32_div_f, %function
-	.set func_0208af80, 0x0208af80
-	.type func_0208af80, %function
+	.set _u32_div_f, 0x0208af80
+	.type _u32_div_f, %function
 	.set _ddiv, 0x0208b17c
 	.type _ddiv, %function

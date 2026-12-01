@@ -13,15 +13,15 @@
 	.type func_01ff9dc0, %function
 	.thumb_set func_01ffb07c, 0x01ffb07d
 	.thumb_set Object_SetPosition, 0x01ffb0b1
-	.thumb_set func_01ffb0b8, 0x01ffb0b9
+	.thumb_set Object_GetPositionXYZ, 0x01ffb0b9
 	.thumb_set func_01ffb0e0, 0x01ffb0e1
 	.thumb_set Object_SetScale, 0x01ffb101
 	.thumb_set Object_SetRotation, 0x01ffb109
 	.thumb_set Object_GetMatrix, 0x01ffb111
-	.set func_01ffb160, 0x01ffb160
-	.type func_01ffb160, %function
-	.set func_01ffb174, 0x01ffb174
-	.type func_01ffb174, %function
+	.set Math_Lerp, 0x01ffb160
+	.type Math_Lerp, %function
+	.set VEC_Lerp, 0x01ffb174
+	.type VEC_Lerp, %function
 	.set func_01ffb1e4, 0x01ffb1e4
 	.type func_01ffb1e4, %function
 	.set Math_LerpToward, 0x01ffb20c
@@ -30,8 +30,8 @@
 	.type Math_StepToward, %function
 	.set Math_DivHW, 0x01ffb258
 	.type Math_DivHW, %function
-	.set func_01ffb294, 0x01ffb294
-	.type func_01ffb294, %function
+	.set Math_ModHW, 0x01ffb294
+	.type Math_ModHW, %function
 	.set func_01ffb6b8, 0x01ffb6b8
 	.type func_01ffb6b8, %function
 	.set VEC_Scale, 0x01ffbb10
@@ -560,8 +560,8 @@
 	.thumb_set func_02070f84, 0x02070f85
 	.set FX_Mul, 0x0207112c
 	.type FX_Mul, %function
-	.set func_02071144, 0x02071144
-	.type func_02071144, %function
+	.set FX_Mul32x64c, 0x02071144
+	.type FX_Mul32x64c, %function
 	.thumb_set func_020712e4, 0x020712e5
 	.thumb_set func_02071330, 0x02071331
 	.thumb_set func_02072a40, 0x02072a41

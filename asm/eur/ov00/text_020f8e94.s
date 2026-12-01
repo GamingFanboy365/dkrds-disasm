@@ -422,7 +422,7 @@ ov00_func_020f9168: @ 0x020f9168
 .Lov00_020f917c:
 	ldr r1, [r4, #0x10]
 	adds r0, r4, #4
-	blx func_01ffb174
+	blx VEC_Lerp
 	pop {r4, pc}
 	.byte 0x00, 0x00
 

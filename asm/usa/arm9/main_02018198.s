@@ -1943,17 +1943,17 @@ func_02018f4c: @ 0x02018f4c
 	ldr r2, [sp, #0x1c]
 	adds r0, r5, #0
 	adds r1, r6, #0
-	blx func_01ffc6bc
+	blx G3B_TexCoord
 	movs r2, #1
 	ldr r1, data_0201903c @ =0xfffff000
 	adds r0, r5, #0
 	lsls r2, r2, #0xc
 	movs r3, #0
-	blx func_01ffc5f4
+	blx G3B_Vtx
 	adds r0, r5, #0
 	adds r1, r6, #0
 	adds r2, r4, #0
-	blx func_01ffc6bc
+	blx G3B_TexCoord
 	ldr r1, data_0201903c @ =0xfffff000
 	adds r0, r5, #0
 	adds r2, r1, #0
@@ -1961,7 +1961,7 @@ func_02018f4c: @ 0x02018f4c
 	adds r0, r5, #0
 	adds r1, r7, #0
 	adds r2, r4, #0
-	blx func_01ffc6bc
+	blx G3B_TexCoord
 	movs r1, #1
 	ldr r2, data_0201903c @ =0xfffff000
 	adds r0, r5, #0
@@ -1970,7 +1970,7 @@ func_02018f4c: @ 0x02018f4c
 	ldr r2, [sp, #0x1c]
 	adds r0, r5, #0
 	adds r1, r7, #0
-	blx func_01ffc6bc
+	blx G3B_TexCoord
 	movs r1, #1
 	lsls r1, r1, #0xc
 	adds r0, r5, #0
@@ -4291,12 +4291,12 @@ func_02019f14: @ 0x02019f14
 	adds r0, #0x18
 	adds r1, #0x18
 	add r2, sp, #0x64
-	blx func_01ffb174
+	blx VEC_Lerp
 	ldr r3, [sp, #0xc]
 	adds r0, r4, #0
 	adds r1, r6, #0
 	add r2, sp, #0x4c
-	blx func_01ffb174
+	blx VEC_Lerp
 	ldr r0, [r4, #0xc]
 	ldr r1, [r6, #0xc]
 	ldr r2, [sp, #0xc]

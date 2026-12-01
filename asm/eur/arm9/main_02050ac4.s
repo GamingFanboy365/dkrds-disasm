@@ -4973,7 +4973,7 @@ func_02053134: @ 0x02053134
 	movs r1, #1
 	movs r2, #0x14
 	movs r3, #0xa
-	bl func_020721ac
+	bl G2x_SetBlendAlpha_
 	pop {r3, pc}
 .L02053150:
 	movs r0, #6
@@ -4982,7 +4982,7 @@ func_02053134: @ 0x02053134
 	movs r1, #1
 	movs r2, #0x14
 	movs r3, #0xa
-	bl func_020721ac
+	bl G2x_SetBlendAlpha_
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_02053164: @ 0x02053164

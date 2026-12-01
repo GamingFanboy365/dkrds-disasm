@@ -3630,7 +3630,7 @@ func_0205222c: @ 0x0205222c
 	movs r1, #1
 	movs r2, #0x14
 	movs r3, #0xa
-	bl func_02070abc
+	bl G2x_SetBlendAlpha_
 	pop {r3, pc}
 .L02052248:
 	movs r0, #6
@@ -3639,7 +3639,7 @@ func_0205222c: @ 0x0205222c
 	movs r1, #1
 	movs r2, #0x14
 	movs r3, #0xa
-	bl func_02070abc
+	bl G2x_SetBlendAlpha_
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_0205225c: @ 0x0205225c
@@ -8370,7 +8370,7 @@ func_020545b8: @ 0x020545b8
 	ble .L020546e6
 	ldr r0, data_02054874 @ =0x04000050
 	movs r1, #9
-	bl func_02070ad8
+	bl G2x_SetBlendBrightness_
 .L020546e6:
 	ldr r0, data_02054870 @ =0x027e0bc8
 	movs r1, #1
@@ -8382,7 +8382,7 @@ func_020545b8: @ 0x020545b8
 	ble .L02054700
 	ldr r0, data_02054878 @ =0x04001050
 	movs r1, #0x1f
-	bl func_02070ad8
+	bl G2x_SetBlendBrightness_
 .L02054700:
 	ldr r0, [r5, #0x18]
 	cmp r0, #0

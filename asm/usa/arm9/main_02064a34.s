@@ -373,10 +373,10 @@ func_02064cb8: @ 0x02064cb8
 	strb r1, [r4, r0]
 	ldr r0, data_02064d10 @ =0x000002ec
 	adds r0, r4, r0
-	bl func_020676dc
+	bl SHA1_Init
 	ldr r0, data_02064d14 @ =0x000003a4
 	adds r0, r4, r0
-	bl func_02067154
+	bl MD5_Init
 	adds r0, r5, #0
 	bl func_02064d18
 	add sp, #4
@@ -501,10 +501,10 @@ func_02064dc8: @ 0x02064dc8
 	ldr r0, data_02064e34 @ =0x00000454
 	strb r1, [r4, r0]
 	adds r0, r6, #0
-	bl func_020676dc
+	bl SHA1_Init
 	ldr r0, data_02064e38 @ =0x000003a4
 	adds r0, r4, r0
-	bl func_02067154
+	bl MD5_Init
 	adds r0, r5, #0
 	bl func_02064e3c
 	cmp r0, #0
@@ -1350,17 +1350,17 @@ func_02065498: @ 0x02065498
 	adds r5, r0, #0
 	adds r4, r1, #0
 	add r0, sp, #0
-	bl func_020676dc
+	bl SHA1_Init
 	blx OS_DisableInterrupts
 	adds r6, r0, #0
 	add r0, sp, #0
 	ldr r1, data_020654dc @ =0x020d4928
 	movs r2, #0x14
-	bl func_02067650
+	bl SHA1_Update
 	add r0, sp, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02067650
+	bl SHA1_Update
 	add r0, sp, #0
 	ldr r1, data_020654dc @ =0x020d4928
 	bl func_020675fc
@@ -1417,13 +1417,13 @@ func_020654e4: @ 0x020654e4
 	cmp r2, #0x14
 	bne .L02065574
 	add r0, sp, #0x28
-	bl func_020676dc
+	bl SHA1_Init
 	blx OS_DisableInterrupts
 	adds r7, r0, #0
 	add r0, sp, #0x28
 	ldr r1, data_0206559c @ =0x020d4928
 	ldr r2, [sp, #8]
-	bl func_02067650
+	bl SHA1_Update
 	add r0, sp, #0x28
 	add r1, sp, #0x14
 	bl func_020675d4
@@ -1737,12 +1737,12 @@ func_02065880: @ 0x02065880
 	adds r6, r2, #0
 	ldr r0, data_020658a4 @ =0x000002ec
 	adds r0, r5, r0
-	bl func_02067650
+	bl SHA1_Update
 	ldr r0, data_020658a8 @ =0x000003a4
 	adds r0, r5, r0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl func_020670c8
+	bl MD5_Update
 	pop {r4, r5, r6}
 	pop {r3}
 	bx r3
@@ -1818,13 +1818,13 @@ func_020658fc: @ 0x020658fc
 	ldr r0, data_02065a64 @ =0x000003fc
 	adds r7, r5, r0
 	adds r0, r7, #0
-	bl func_02067154
+	bl MD5_Init
 	adds r0, r7, #0
 	adds r1, r5, #0
 	adds r1, #0xbc
 	ldr r1, [r1]
 	movs r2, #0x10
-	bl func_020670c8
+	bl MD5_Update
 	add r0, sp, #4
 	movs r1, #0x36
 	movs r2, #0x30
@@ -1832,31 +1832,31 @@ func_020658fc: @ 0x020658fc
 	adds r0, r7, #0
 	add r1, sp, #4
 	movs r2, #0x30
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r7, #0
 	ldr r1, data_02065a68 @ =0x000001cc
 	adds r1, r5, r1
 	movs r2, #8
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r7, #0
 	adds r1, r6, #0
 	movs r2, #1
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r7, #0
 	adds r1, r6, #3
 	adds r2, r4, #2
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r7, #0
 	ldr r1, [sp]
 	bl func_02067074
 	adds r0, r7, #0
-	bl func_02067154
+	bl MD5_Init
 	adds r0, r7, #0
 	adds r1, r5, #0
 	adds r1, #0xbc
 	ldr r1, [r1]
 	movs r2, #0x10
-	bl func_020670c8
+	bl MD5_Update
 	add r0, sp, #4
 	movs r1, #0x5c
 	movs r2, #0x30
@@ -1864,11 +1864,11 @@ func_020658fc: @ 0x020658fc
 	adds r0, r7, #0
 	add r1, sp, #4
 	movs r2, #0x30
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r7, #0
 	ldr r1, [sp]
 	movs r2, #0x10
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r7, #0
 	ldr r1, [sp]
 	bl func_02067074
@@ -1878,13 +1878,13 @@ func_020658fc: @ 0x020658fc
 	ldr r0, data_02065a6c @ =0x00000348
 	adds r7, r5, r0
 	adds r0, r7, #0
-	bl func_020676dc
+	bl SHA1_Init
 	adds r0, r7, #0
 	adds r1, r5, #0
 	adds r1, #0xbc
 	ldr r1, [r1]
 	movs r2, #0x14
-	bl func_02067650
+	bl SHA1_Update
 	add r0, sp, #4
 	movs r1, #0x36
 	movs r2, #0x28
@@ -1892,31 +1892,31 @@ func_020658fc: @ 0x020658fc
 	adds r0, r7, #0
 	add r1, sp, #4
 	movs r2, #0x28
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r7, #0
 	ldr r1, data_02065a68 @ =0x000001cc
 	adds r1, r5, r1
 	movs r2, #8
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r7, #0
 	adds r1, r6, #0
 	movs r2, #1
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r7, #0
 	adds r1, r6, #3
 	adds r2, r4, #2
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r7, #0
 	ldr r1, [sp]
 	bl func_020675fc
 	adds r0, r7, #0
-	bl func_020676dc
+	bl SHA1_Init
 	adds r0, r7, #0
 	adds r1, r5, #0
 	adds r1, #0xbc
 	ldr r1, [r1]
 	movs r2, #0x14
-	bl func_02067650
+	bl SHA1_Update
 	add r0, sp, #4
 	movs r1, #0x5c
 	movs r2, #0x28
@@ -1924,11 +1924,11 @@ func_020658fc: @ 0x020658fc
 	adds r0, r7, #0
 	add r1, sp, #4
 	movs r2, #0x28
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r7, #0
 	ldr r1, [sp]
 	movs r2, #0x14
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r7, #0
 	ldr r1, [sp]
 	bl func_020675fc
@@ -1986,12 +1986,12 @@ func_02065a74: @ 0x02065a74
 	ldr r0, data_02065bec @ =0x000003fc
 	adds r7, r5, r0
 	adds r0, r7, #0
-	bl func_02067154
+	bl MD5_Init
 	adds r0, r7, #0
 	ldr r1, data_02065bf0 @ =0x000001d4
 	ldr r1, [r5, r1]
 	movs r2, #0x10
-	bl func_020670c8
+	bl MD5_Update
 	add r0, sp, #0x14
 	movs r1, #0x36
 	movs r2, #0x30
@@ -1999,30 +1999,30 @@ func_02065a74: @ 0x02065a74
 	adds r0, r7, #0
 	add r1, sp, #0x14
 	movs r2, #0x30
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r7, #0
 	ldr r1, data_02065bf4 @ =0x000002e4
 	adds r1, r5, r1
 	movs r2, #8
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r7, #0
 	adds r1, r4, #0
 	movs r2, #1
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r7, #0
 	adds r1, r4, #3
 	adds r2, r6, #2
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r7, #0
 	add r1, sp, #0
 	bl func_02067074
 	adds r0, r7, #0
-	bl func_02067154
+	bl MD5_Init
 	adds r0, r7, #0
 	ldr r1, data_02065bf0 @ =0x000001d4
 	ldr r1, [r5, r1]
 	movs r2, #0x10
-	bl func_020670c8
+	bl MD5_Update
 	add r0, sp, #0x14
 	movs r1, #0x5c
 	movs r2, #0x30
@@ -2030,11 +2030,11 @@ func_02065a74: @ 0x02065a74
 	adds r0, r7, #0
 	add r1, sp, #0x14
 	movs r2, #0x30
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r7, #0
 	add r1, sp, #0
 	movs r2, #0x10
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r7, #0
 	add r1, sp, #0
 	bl func_02067074
@@ -2048,12 +2048,12 @@ func_02065a74: @ 0x02065a74
 	ldr r0, data_02065bf8 @ =0x00000348
 	adds r7, r5, r0
 	adds r0, r7, #0
-	bl func_020676dc
+	bl SHA1_Init
 	adds r0, r7, #0
 	ldr r1, data_02065bf0 @ =0x000001d4
 	ldr r1, [r5, r1]
 	movs r2, #0x14
-	bl func_02067650
+	bl SHA1_Update
 	add r0, sp, #0x14
 	movs r1, #0x36
 	movs r2, #0x28
@@ -2061,30 +2061,30 @@ func_02065a74: @ 0x02065a74
 	adds r0, r7, #0
 	add r1, sp, #0x14
 	movs r2, #0x28
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r7, #0
 	ldr r1, data_02065bf4 @ =0x000002e4
 	adds r1, r5, r1
 	movs r2, #8
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r7, #0
 	adds r1, r4, #0
 	movs r2, #1
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r7, #0
 	adds r1, r4, #3
 	adds r2, r6, #2
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r7, #0
 	add r1, sp, #0
 	bl func_020675fc
 	adds r0, r7, #0
-	bl func_020676dc
+	bl SHA1_Init
 	adds r0, r7, #0
 	ldr r1, data_02065bf0 @ =0x000001d4
 	ldr r1, [r5, r1]
 	movs r2, #0x14
-	bl func_02067650
+	bl SHA1_Update
 	add r0, sp, #0x14
 	movs r1, #0x5c
 	movs r2, #0x28
@@ -2092,11 +2092,11 @@ func_02065a74: @ 0x02065a74
 	adds r0, r7, #0
 	add r1, sp, #0x14
 	movs r2, #0x28
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r7, #0
 	add r1, sp, #0
 	movs r2, #0x14
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r7, #0
 	add r1, sp, #0
 	bl func_020675fc
@@ -2269,18 +2269,18 @@ func_02065ce8: @ 0x02065ce8
 	adds r0, r4, #0
 	ldr r1, data_02065d80 @ =0x0209d84c
 	movs r2, #4
-	bl func_02067650
+	bl SHA1_Update
 	b .L02065d14
 .L02065d0a:
 	adds r0, r4, #0
 	ldr r1, data_02065d84 @ =0x0209d854
 	movs r2, #4
-	bl func_02067650
+	bl SHA1_Update
 .L02065d14:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x30
-	bl func_02067650
+	bl SHA1_Update
 	add r0, sp, #0
 	movs r1, #0x36
 	movs r2, #0x28
@@ -2288,16 +2288,16 @@ func_02065ce8: @ 0x02065ce8
 	adds r0, r4, #0
 	add r1, sp, #0
 	movs r2, #0x28
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r4, #0
 	adds r1, r6, #0
 	bl func_020675fc
 	adds r0, r4, #0
-	bl func_020676dc
+	bl SHA1_Init
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x30
-	bl func_02067650
+	bl SHA1_Update
 	add r0, sp, #0
 	movs r1, #0x5c
 	movs r2, #0x28
@@ -2305,11 +2305,11 @@ func_02065ce8: @ 0x02065ce8
 	adds r0, r4, #0
 	add r1, sp, #0
 	movs r2, #0x28
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r4, #0
 	adds r1, r6, #0
 	movs r2, #0x14
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r4, #0
 	adds r1, r6, #0
 	bl func_020675fc
@@ -2342,18 +2342,18 @@ func_02065d88: @ 0x02065d88
 	adds r0, r4, #0
 	ldr r1, data_02065e20 @ =0x0209d84c
 	movs r2, #4
-	bl func_020670c8
+	bl MD5_Update
 	b .L02065db4
 .L02065daa:
 	adds r0, r4, #0
 	ldr r1, data_02065e24 @ =0x0209d854
 	movs r2, #4
-	bl func_020670c8
+	bl MD5_Update
 .L02065db4:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x30
-	bl func_020670c8
+	bl MD5_Update
 	add r0, sp, #0
 	movs r1, #0x36
 	movs r2, #0x30
@@ -2361,16 +2361,16 @@ func_02065d88: @ 0x02065d88
 	adds r0, r4, #0
 	add r1, sp, #0
 	movs r2, #0x30
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r4, #0
 	adds r1, r6, #0
 	bl func_02067074
 	adds r0, r4, #0
-	bl func_02067154
+	bl MD5_Init
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x30
-	bl func_020670c8
+	bl MD5_Update
 	add r0, sp, #0
 	movs r1, #0x5c
 	movs r2, #0x30
@@ -2378,11 +2378,11 @@ func_02065d88: @ 0x02065d88
 	adds r0, r4, #0
 	add r1, sp, #0
 	movs r2, #0x30
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r4, #0
 	adds r1, r6, #0
 	movs r2, #0x10
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r4, #0
 	adds r1, r6, #0
 	bl func_02067074
@@ -2465,7 +2465,7 @@ func_02065e60: @ 0x02065e60
 	ldr r0, data_02065fc8 @ =0x00000348
 	adds r4, r7, r0
 	adds r0, r4, #0
-	bl func_020676dc
+	bl SHA1_Init
 	adds r1, r6, #0
 	adds r1, #0x41
 	add r0, sp, #0x14
@@ -2478,7 +2478,7 @@ func_02065e60: @ 0x02065e60
 	adds r0, r4, #0
 	add r1, sp, #0x14
 	movs r2, #1
-	bl func_02067650
+	bl SHA1_Update
 	adds3 r5, r5, 1
 	adds r0, r6, #1
 	cmp r5, r0
@@ -2487,17 +2487,17 @@ func_02065e60: @ 0x02065e60
 	adds r0, r4, #0
 	adds r1, r7, #0
 	movs r2, #0x30
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r4, #0
 	adds r1, r7, #0
 	adds r1, #0x54
 	movs r2, #0x20
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r4, #0
 	adds r1, r7, #0
 	adds r1, #0x34
 	movs r2, #0x20
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r4, #0
 	add r1, sp, #0x14
 	adds r1, #1
@@ -2505,16 +2505,16 @@ func_02065e60: @ 0x02065e60
 	ldr r0, data_02065fcc @ =0x000003fc
 	adds r4, r7, r0
 	adds r0, r4, #0
-	bl func_02067154
+	bl MD5_Init
 	adds r0, r4, #0
 	adds r1, r7, #0
 	movs r2, #0x30
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r4, #0
 	add r1, sp, #0x14
 	adds r1, #1
 	movs r2, #0x14
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r4, #0
 	adds r2, r7, #0
 	adds r2, #0x74
@@ -2661,37 +2661,37 @@ func_02066024: @ 0x02066024
 	ldr r0, data_02066094 @ =0x00000348
 	adds r4, r5, r0
 	adds r0, r4, #0
-	bl func_020676dc
+	bl SHA1_Init
 	adds r0, r6, #0
 	bl strlen
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x30
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r1, #0x34
 	movs r2, #0x40
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r4, #0
 	add r1, sp, #0
 	bl func_020675fc
 	ldr r0, data_02066098 @ =0x000003fc
 	adds r4, r5, r0
 	adds r0, r4, #0
-	bl func_02067154
+	bl MD5_Init
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x30
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r4, #0
 	add r1, sp, #0
 	movs r2, #0x14
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r4, #0
 	adds r1, r7, #0
 	bl func_02067074
@@ -3528,14 +3528,14 @@ func_0206669c: @ 0x0206669c
 	ldr r0, data_02066774 @ =0x000003fc
 	adds r6, r5, r0
 	adds r0, r6, #0
-	bl func_02067154
+	bl MD5_Init
 	ldr r0, data_02066778 @ =0x00000460
 	ldr r1, [r5, r0]
 	adds r0, r6, #0
 	ldr r2, data_0206677c @ =0x00000464
 	ldr r2, [r5, r2]
 	subs r2, r2, r1
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r6, #0
 	ldr r1, data_02066780 @ =0x00000468
 	adds r1, r5, r1
@@ -3548,14 +3548,14 @@ func_0206669c: @ 0x0206669c
 	ldr r0, data_02066788 @ =0x00000348
 	adds r6, r5, r0
 	adds r0, r6, #0
-	bl func_020676dc
+	bl SHA1_Init
 	ldr r0, data_02066778 @ =0x00000460
 	ldr r1, [r5, r0]
 	adds r0, r6, #0
 	ldr r2, data_0206677c @ =0x00000464
 	ldr r2, [r5, r2]
 	subs r2, r2, r1
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r6, #0
 	ldr r1, data_02066780 @ =0x00000468
 	adds r1, r5, r1
@@ -4408,11 +4408,11 @@ func_02067074: @ 0x02067074
 .L0206709e:
 	adds r0, r5, #0
 	ldr r1, data_020670c4 @ =0x0209d8a8
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #8
-	bl func_020670c8
+	bl MD5_Update
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x10
@@ -4425,8 +4425,8 @@ func_02067074: @ 0x02067074
 data_020670c4: @ 0x020670c4
 	.word data_0209d8a8
 
-	thumb_func_start func_020670c8
-func_020670c8: @ 0x020670c8
+	thumb_func_start MD5_Update
+MD5_Update: @ 0x020670c8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -4469,7 +4469,7 @@ func_020670c8: @ 0x020670c8
 	adds r0, r5, #0
 	adds r1, r5, #0
 	adds r1, #0x18
-	bl func_02067188
+	bl MD5_Transform
 	adds r0, r4, #0
 	adds r0, #0x3f
 	cmp r0, r6
@@ -4477,7 +4477,7 @@ func_020670c8: @ 0x020670c8
 .L02067128:
 	adds r0, r5, #0
 	adds r1, r7, r4
-	bl func_02067188
+	bl MD5_Transform
 	adds r4, #0x40
 	adds r0, r4, #0
 	adds r0, #0x3f
@@ -4498,8 +4498,8 @@ func_020670c8: @ 0x020670c8
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_02067154
-func_02067154: @ 0x02067154
+	thumb_func_start MD5_Init
+MD5_Init: @ 0x02067154
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0
@@ -4526,8 +4526,8 @@ data_02067180: @ 0x02067180
 data_02067184: @ 0x02067184
 	.word 0x10325476
 
-	thumb_func_start func_02067188
-func_02067188: @ 0x02067188
+	thumb_func_start MD5_Transform
+MD5_Transform: @ 0x02067188
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x11c
 	str r0, [sp]
@@ -5097,7 +5097,7 @@ func_020675d4: @ 0x020675d4
 	adds r4, r1, #0
 	ldr r1, data_020675f8 @ =0x0209d9e9
 	movs r2, #0x2c
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x14
@@ -5136,11 +5136,11 @@ func_020675fc: @ 0x020675fc
 .L02067626:
 	adds r0, r5, #0
 	ldr r1, data_0206764c @ =0x0209d9e8
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #8
-	bl func_02067650
+	bl SHA1_Update
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x14
@@ -5153,8 +5153,8 @@ func_020675fc: @ 0x020675fc
 data_0206764c: @ 0x0206764c
 	.word data_0209d9e8
 
-	thumb_func_start func_02067650
-func_02067650: @ 0x02067650
+	thumb_func_start SHA1_Update
+SHA1_Update: @ 0x02067650
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -5197,7 +5197,7 @@ func_02067650: @ 0x02067650
 	adds r0, r5, #0
 	adds r1, r5, #0
 	adds r1, #0x1c
-	bl func_02067718
+	bl SHA1_Transform
 	adds r0, r4, #0
 	adds r0, #0x3f
 	cmp r0, r6
@@ -5205,7 +5205,7 @@ func_02067650: @ 0x02067650
 .L020676b0:
 	adds r0, r5, #0
 	adds r1, r7, r4
-	bl func_02067718
+	bl SHA1_Transform
 	adds r4, #0x40
 	adds r0, r4, #0
 	adds r0, #0x3f
@@ -5226,8 +5226,8 @@ func_02067650: @ 0x02067650
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_020676dc
-func_020676dc: @ 0x020676dc
+	thumb_func_start SHA1_Init
+SHA1_Init: @ 0x020676dc
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0
@@ -5258,8 +5258,8 @@ data_02067710: @ 0x02067710
 data_02067714: @ 0x02067714
 	.word 0xc3d2e1f0
 
-	thumb_func_start func_02067718
-func_02067718: @ 0x02067718
+	thumb_func_start SHA1_Transform
+SHA1_Transform: @ 0x02067718
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xb4
 	str r0, [sp]

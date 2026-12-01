@@ -243,7 +243,7 @@ func_02020278: @ 0x02020278
 	b .L020202dc
 .L020202d6:
 	adds r1, r7, #0
-	blx func_01ffb294
+	blx Math_ModHW
 .L020202dc:
 	cmp r0, #0
 	beq .L020202e2
@@ -6374,7 +6374,7 @@ func_020230f8: @ 0x020230f8
 	adds r1, #0xf4
 	ldr r1, [r1]
 	adds r0, r4, #0
-	blx func_01ffb294
+	blx Math_ModHW
 	adds r6, r5, #0
 	movs r1, #0xc
 	adds r2, r0, #0
@@ -7367,7 +7367,7 @@ func_0202383c: @ 0x0202383c
 	ldr r1, [r1]
 	adds r0, r4, #0
 	lsls r2, r2, #1
-	blx func_01ffc6bc
+	blx G3B_TexCoord
 	adds r1, r5, #0
 	adds r2, r5, #0
 	adds r1, #0xe4
@@ -7381,7 +7381,7 @@ func_0202383c: @ 0x0202383c
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
 	asrs r3, r3, #0x10
-	blx func_01ffc5f4
+	blx G3B_Vtx
 	adds r1, r5, #0
 	adds r2, r5, #0
 	adds r1, #0xf4
@@ -7389,7 +7389,7 @@ func_0202383c: @ 0x0202383c
 	ldr r1, [r1]
 	ldr r2, [r2]
 	adds r0, r4, #0
-	blx func_01ffc6bc
+	blx G3B_TexCoord
 	adds r2, r5, #0
 	adds r1, r5, #0
 	adds r2, #0xe0
@@ -7404,7 +7404,7 @@ func_0202383c: @ 0x0202383c
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
 	asrs r3, r3, #0x10
-	blx func_01ffc5f4
+	blx G3B_Vtx
 	adds r2, r5, #0
 	adds r1, r5, #0
 	adds r2, #0xf0
@@ -7413,7 +7413,7 @@ func_0202383c: @ 0x0202383c
 	ldr r1, [r1]
 	adds r0, r4, #0
 	lsls r2, r2, #1
-	blx func_01ffc6bc
+	blx G3B_TexCoord
 	adds r2, r5, #0
 	adds r2, #0xe0
 	ldr r2, [r2]
@@ -7422,7 +7422,7 @@ func_0202383c: @ 0x0202383c
 	adds r0, r4, #0
 	asrs r2, r2, #0x10
 	adds r3, r1, #0
-	blx func_01ffc5f4
+	blx G3B_Vtx
 	adds r1, r5, #0
 	adds r2, r5, #0
 	adds r1, #0xf8
@@ -7430,7 +7430,7 @@ func_0202383c: @ 0x0202383c
 	ldr r1, [r1]
 	ldr r2, [r2]
 	adds r0, r4, #0
-	blx func_01ffc6bc
+	blx G3B_TexCoord
 	adds r2, r5, #0
 	adds r2, #0xe0
 	ldr r2, [r2]
@@ -7440,7 +7440,7 @@ func_0202383c: @ 0x0202383c
 	adds r0, r4, #0
 	asrs r2, r2, #0x10
 	adds r3, r1, #0
-	blx func_01ffc5f4
+	blx G3B_Vtx
 	adds r2, r5, #0
 	adds r1, r5, #0
 	adds r2, #0xf0
@@ -7449,7 +7449,7 @@ func_0202383c: @ 0x0202383c
 	ldr r1, [r1]
 	adds r0, r4, #0
 	lsls r2, r2, #1
-	blx func_01ffc6bc
+	blx G3B_TexCoord
 	adds r1, r5, #0
 	adds r2, r5, #0
 	adds r1, #0xe8
@@ -7463,7 +7463,7 @@ func_0202383c: @ 0x0202383c
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
 	asrs r3, r3, #0x10
-	blx func_01ffc5f4
+	blx G3B_Vtx
 	adds r1, r5, #0
 	adds r2, r5, #0
 	adds r1, #0xfc
@@ -7471,7 +7471,7 @@ func_0202383c: @ 0x0202383c
 	ldr r1, [r1]
 	ldr r2, [r2]
 	adds r0, r4, #0
-	blx func_01ffc6bc
+	blx G3B_TexCoord
 	adds r2, r5, #0
 	adds r1, r5, #0
 	adds r2, #0xe0
@@ -7486,7 +7486,7 @@ func_0202383c: @ 0x0202383c
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
 	asrs r3, r3, #0x10
-	blx func_01ffc5f4
+	blx G3B_Vtx
 	adds r2, r5, #0
 	movs r1, #1
 	adds r2, #0xf0
@@ -7495,7 +7495,7 @@ func_0202383c: @ 0x0202383c
 	ldr r1, [r5, r1]
 	adds r0, r4, #0
 	lsls r2, r2, #1
-	blx func_01ffc6bc
+	blx G3B_TexCoord
 	adds r1, r5, #0
 	adds r2, r5, #0
 	adds r1, #0xec
@@ -7510,7 +7510,7 @@ func_0202383c: @ 0x0202383c
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
 	asrs r3, r3, #0x10
-	blx func_01ffc5f4
+	blx G3B_Vtx
 	movs r1, #1
 	adds r2, r5, #0
 	lsls r1, r1, #8
@@ -7518,7 +7518,7 @@ func_0202383c: @ 0x0202383c
 	ldr r1, [r5, r1]
 	ldr r2, [r2]
 	adds r0, r4, #0
-	blx func_01ffc6bc
+	blx G3B_TexCoord
 	adds r1, r5, #0
 	adds r5, #0xe0
 	adds r1, #0xec
@@ -7533,7 +7533,7 @@ func_0202383c: @ 0x0202383c
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
 	asrs r3, r3, #0x10
-	blx func_01ffc5f4
+	blx G3B_Vtx
 	adds r0, r4, #0
 	bl func_020727f0
 	adds r0, r4, #0

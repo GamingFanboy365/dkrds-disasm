@@ -2353,7 +2353,7 @@ func_020415fc: @ 0x020415fc
 	ldr r0, [r6, #0x20]
 	subs r0, r0, r1
 	movs r1, #0x3c
-	blx func_01ffb294
+	blx Math_ModHW
 	adds r7, r0, #0
 	adds r0, r6, #0
 	adds r1, r4, #0
@@ -2767,7 +2767,7 @@ func_02041970: @ 0x02041970
 	orr r2, r2, r1, lsl #20
 	mov r1, r4
 	asr r2, r2, #0xc
-	blx func_020721c8
+	blx G2x_SetBlendBrightness_
 .L020419d8:
 	ldrb r0, [r5, #0x21]
 	ldrsh r1, [r5, #0x18]
@@ -2792,7 +2792,7 @@ func_02041970: @ 0x02041970
 	orr r2, r2, r1, lsl #20
 	mov r1, r4
 	asr r2, r2, #0xc
-	blx func_020721c8
+	blx G2x_SetBlendBrightness_
 	pop {r3, r4, r5, pc}
 data_02041a3c: @ 0x02041a3c
 	.word 0x04000050
@@ -2831,12 +2831,12 @@ func_02041a74: @ 0x02041a74
 .L02041aa4:
 	ldr r0, data_02041af8 @ =0x04000050
 	mov r2, r6
-	blx func_020721c8
+	blx G2x_SetBlendBrightness_
 	b .L02041ac0
 .L02041ab4:
 	ldr r0, data_02041afc @ =0x04001050
 	mov r2, r6
-	blx func_020721c8
+	blx G2x_SetBlendBrightness_
 .L02041ac0:
 	lsl r1, r6, #0xc
 	asr r0, r1, #0x1f

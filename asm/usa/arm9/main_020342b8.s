@@ -2158,7 +2158,7 @@ func_0203536c: @ 0x0203536c
 	add r1, sp, #0x24
 	add r2, sp, #0x28
 	add r3, sp, #0x2c
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	adds r0, r4, #0
 	add r1, sp, #0x1c
 	add r2, sp, #0x20
@@ -2242,7 +2242,7 @@ func_02035410: @ 0x02035410
 	add r2, sp, #0x34
 	add r3, sp, #0x38
 	adds r5, r0, #0
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	add r3, sp, #0x30
 	ldm r3!, {r0, r1}
 	add r2, sp, #0x24

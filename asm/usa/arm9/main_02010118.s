@@ -172,7 +172,7 @@ func_02010234: @ 0x02010234
 	adds r1, r2, #0
 	adds r0, r6, #0
 	adds r2, r3, #0
-	blx func_0206fa54
+	blx FX_Mul32x64c
 	movs r2, #1
 	movs r1, #0
 	lsls r2, r2, #0xc
@@ -314,7 +314,7 @@ func_02010310: @ 0x02010310
 	ldr r1, [sp, #4]
 	adds r0, r4, #0
 	adds r2, r7, #0
-	blx func_0206fa54
+	blx FX_Mul32x64c
 	adds r4, r0, #0
 	bmi .L0201039e
 	movs r0, #1
@@ -329,7 +329,7 @@ func_02010310: @ 0x02010310
 	ldr r0, [sp]
 	ldr r1, [sp, #4]
 	adds r2, r7, #0
-	blx func_0206fa54
+	blx FX_Mul32x64c
 	cmp r0, #0
 	blt .L020103ba
 	movs r1, #1
@@ -1011,14 +1011,14 @@ func_02010998: @ 0x02010998
 	ldr r2, [sp, #4]
 	adds r0, r1, r0
 	adds r1, r6, #0
-	blx func_0206fa54
+	blx FX_Mul32x64c
 	str r0, [sp, #0xc]
 	ldr r1, [sp, #0x10]
 	ldr r0, [sp, #8]
 	ldr r2, [sp, #4]
 	adds r0, r1, r0
 	adds r1, r6, #0
-	blx func_0206fa54
+	blx FX_Mul32x64c
 	str r0, [sp, #0x10]
 	ldr r0, [sp, #0xc]
 	movs r1, #0xff
@@ -1042,7 +1042,7 @@ func_02010998: @ 0x02010998
 	ldr r1, [sp]
 	adds r2, r7, #0
 	str r0, [sp, #0x38]
-	blx func_0206fa54
+	blx FX_Mul32x64c
 	movs r1, #0xff
 	blx FX_Mul
 	ldr r1, [sp, #0x3c]
@@ -1178,7 +1178,7 @@ func_02010b34: @ 0x02010b34
 	adds r4, r1, #0
 	adds r6, r2, #0
 	adds r7, r3, #0
-	blx func_01ffb174
+	blx VEC_Lerp
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
@@ -1186,7 +1186,7 @@ func_02010b34: @ 0x02010b34
 	adds r1, #0xc
 	adds r2, #0xc
 	adds r3, r7, #0
-	blx func_01ffb174
+	blx VEC_Lerp
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
@@ -1194,7 +1194,7 @@ func_02010b34: @ 0x02010b34
 	adds r1, #0x18
 	adds r2, #0x18
 	adds r3, r7, #0
-	blx func_01ffb174
+	blx VEC_Lerp
 	adds r5, #0x24
 	adds r4, #0x24
 	adds r6, #0x24
@@ -1202,7 +1202,7 @@ func_02010b34: @ 0x02010b34
 	adds r1, r4, #0
 	adds r2, r6, #0
 	adds r3, r7, #0
-	blx func_01ffb174
+	blx VEC_Lerp
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
@@ -2799,7 +2799,7 @@ func_02011904: @ 0x02011904
 	str r0, [sp, #0x30]
 	add r0, sp, #0x28
 	adds r2, r0, #0
-	blx func_0206ea88
+	blx MTX_MultVec33
 	add r0, sp, #0x28
 	adds r1, r0, #0
 	blx VEC_Normalize
@@ -2991,7 +2991,7 @@ func_02011a70: @ 0x02011a70
 	str r0, [sp, #0x30]
 	add r0, sp, #0x28
 	adds r2, r0, #0
-	blx func_0206ea88
+	blx MTX_MultVec33
 	add r0, sp, #0x28
 	adds r1, r0, #0
 	blx VEC_Normalize
@@ -4006,7 +4006,7 @@ func_020121cc: @ 0x020121cc
 	mul r1, r2, r1
 	mul r2, r3, r8
 	mov r0, sl
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	ldrh r8, [r7, #6]
 	rsb r0, r8, #0
 	str r0, [sp, #0x1c]
@@ -4535,7 +4535,7 @@ func_02012854: @ 0x02012854
 	ldr r2, [sp, #0x38]
 	muls r3, r2, r3
 	adds r2, r3, #0
-	blx func_01ffc6bc
+	blx G3B_TexCoord
 	movs r1, #0
 	movs r2, #2
 	movs r3, #4
@@ -4543,7 +4543,7 @@ func_02012854: @ 0x02012854
 	ldrsh r2, [r7, r2]
 	ldrsh r3, [r7, r3]
 	adds r0, r5, #0
-	blx func_01ffc5f4
+	blx G3B_Vtx
 	ldr r0, [sp, #0x18]
 	adds3 r6, r6, 2
 	adds3 r0, r0, 1

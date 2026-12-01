@@ -170,8 +170,8 @@
 	.thumb_set func_02073154, 0x02073155
 	.thumb_set func_02073344, 0x02073345
 	.thumb_set func_020733fc, 0x020733fd
-	.thumb_set func_0207340c, 0x0207340d
-	.thumb_set func_02073488, 0x02073489
+	.thumb_set OS_SleepThread, 0x0207340d
+	.thumb_set OS_WakeupThreadDirect, 0x02073489
 	.thumb_set func_020734bc, 0x020734bd
 	.thumb_set func_020745b4, 0x020745b5
 	.set MI_CpuFill8, 0x02074bec

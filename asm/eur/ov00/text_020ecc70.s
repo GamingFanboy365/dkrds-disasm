@@ -1673,17 +1673,17 @@ ov00_func_020ed86c: @ 0x020ed86c
 .Lov00_020ed942:
 	ldr r1, [sp, #0xc]
 	ldr r2, ov00_data_020ed98c @ =0x00000e66
-	blx func_01ffb160
+	blx Math_Lerp
 	str r0, [r5, #0x20]
 	ldr r0, [r5, #0x24]
 	ldr r1, [sp, #0x10]
 	ldr r2, ov00_data_020ed98c @ =0x00000e66
-	blx func_01ffb160
+	blx Math_Lerp
 	str r0, [r5, #0x24]
 	ldr r0, [r5, #0x28]
 	ldr r1, [sp, #0x14]
 	ldr r2, ov00_data_020ed98c @ =0x00000e66
-	blx func_01ffb160
+	blx Math_Lerp
 .Lov00_020ed962:
 	str r0, [r5, #0x28]
 	movs r0, #0x42
@@ -2718,7 +2718,7 @@ ov00_func_020ee134: @ 0x020ee134
 	ldr r0, ov00_data_020ee1fc @ =0xffff6000
 	ldr r1, [sp, #0x54]
 	ldr r2, [sp, #0x58]
-	blx func_02071144
+	blx FX_Mul32x64c
 	ldr r1, [r5, #0x24]
 	movs r3, #0x1f
 	adds r4, #0xc
@@ -2830,7 +2830,7 @@ ov00_func_020ee21c: @ 0x020ee21c
 	str r0, [r4, r1]
 	ldr r0, [r4, #0x10]
 	movs r1, #8
-	blx func_01ffb294
+	blx Math_ModHW
 	movs r1, #0x65
 	lsls r1, r1, #2
 	strb r0, [r4, r1]

@@ -5233,7 +5233,7 @@ func_0201e728: @ 0x0201e728
 	adds r0, #0x24
 	adds r1, #0x24
 	add r2, sp, #0x14
-	blx func_01ffb174
+	blx VEC_Lerp
 	ldr r0, [sp, #0x38]
 	add r1, sp, #0x14
 	movs r2, #0
@@ -5244,7 +5244,7 @@ func_0201e728: @ 0x0201e728
 	adds r0, #0x18
 	adds r1, #0x18
 	add r2, sp, #0x14
-	blx func_01ffb174
+	blx VEC_Lerp
 	ldr r0, [sp, #0x38]
 	add r1, sp, #0x14
 	movs r2, #1
@@ -5255,7 +5255,7 @@ func_0201e728: @ 0x0201e728
 	adds r0, r7, #0
 	adds r1, r5, #0
 	add r2, sp, #0x14
-	blx func_01ffb174
+	blx VEC_Lerp
 	ldr r0, [sp, #0x38]
 	add r1, sp, #0x14
 	movs r2, #2

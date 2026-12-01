@@ -3069,7 +3069,7 @@ ov05_func_0212f58c: @ 0x0212f58c
 	add r0, sp, #0x3c
 	movs r1, #0xc
 	adds r3, r6, #0
-	bl func_020727b0
+	bl OS_SNPrintf
 	ldr r0, ov05_data_0212f728 @ =0x02142c64
 	add r1, sp, #0x3c
 	add r2, sp, #0x1c
@@ -3090,7 +3090,7 @@ ov05_func_0212f58c: @ 0x0212f58c
 	add r0, sp, #0x3c
 	movs r1, #0xc
 	movs r3, #3
-	bl func_020727b0
+	bl OS_SNPrintf
 	ldr r0, ov05_data_0212f738 @ =0x02142c74
 	add r1, sp, #0x3c
 	add r2, sp, #0x1c
@@ -4592,7 +4592,7 @@ ov05_func_02130320: @ 0x02130320
 	ldr r3, [r4, r3]
 	add r0, sp, #0x10
 	movs r1, #0xc
-	bl func_020727b0
+	bl OS_SNPrintf
 	bl ov05_func_0213503c
 	adds r5, r0, #0
 	bl ov05_func_0213503c
@@ -5564,7 +5564,7 @@ ov05_func_02130b74: @ 0x02130b74
 	add r0, sp, #0x20
 	movs r1, #0xc
 	adds3 r3, r3, 1
-	bl func_020727b0
+	bl OS_SNPrintf
 	ldr r0, ov05_data_02130bf4 @ =0x02142ca8
 	add r1, sp, #0x20
 	add r2, sp, #0
@@ -5577,7 +5577,7 @@ ov05_func_02130b74: @ 0x02130b74
 	add r0, sp, #0x20
 	movs r1, #0xc
 	adds3 r3, r3, 1
-	bl func_020727b0
+	bl OS_SNPrintf
 	ldr r0, ov05_data_02130bf8 @ =0x02142cac
 	add r1, sp, #0x20
 	add r2, sp, #0
@@ -5587,7 +5587,7 @@ ov05_func_02130b74: @ 0x02130b74
 	add r0, sp, #0x20
 	movs r1, #0xc
 	movs r3, #3
-	bl func_020727b0
+	bl OS_SNPrintf
 	ldr r0, ov05_data_02130bfc @ =0x02142c74
 	add r1, sp, #0x20
 	add r2, sp, #0
@@ -6205,7 +6205,7 @@ ov05_func_02131078: @ 0x02131078
 	ldr r2, ov05_data_021311b0 @ =0x02142ce8
 	lsls r1, r1, #8
 	adds r3, r0, #0
-	bl func_020727b0
+	bl OS_SNPrintf
 	b .Lov05_02131168
 .Lov05_02131142:
 	bl ov05_func_0213503c
@@ -6220,7 +6220,7 @@ ov05_func_02131078: @ 0x02131078
 	adds r0, #1
 	lsls r1, r1, #8
 	str r5, [sp]
-	bl func_020727b0
+	bl OS_SNPrintf
 	bl ov05_func_0213503c
 	movs r1, #0x81
 	lsls r1, r1, #2
@@ -6288,7 +6288,7 @@ ov05_func_021311bc: @ 0x021311bc
 	str r1, [sp, #0x1c]
 	adds r1, r5, #0
 	str r4, [sp, #0x20]
-	bl func_020727b0
+	bl OS_SNPrintf
 	add sp, #0x24
 	pop {r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -6678,7 +6678,7 @@ ov05_func_021314c4: @ 0x021314c4
 	ldr r3, [r3]
 	add r0, sp, #0x28
 	lsls r1, r1, #8
-	bl func_020727b0
+	bl OS_SNPrintf
 	adds r4, r0, #0
 	movs r7, #1
 	cmp r6, #1
@@ -6690,7 +6690,7 @@ ov05_func_021314c4: @ 0x021314c4
 	ldr r3, [r5]
 	add r0, sp, #0x18
 	movs r1, #0x10
-	bl func_020727b0
+	bl OS_SNPrintf
 	str r0, [sp, #0x14]
 	add r1, sp, #0x28
 	ldr r2, [sp, #0x14]
@@ -6888,7 +6888,7 @@ ov05_func_021316b8: @ 0x021316b8
 	ldr r3, ov05_data_0213171c @ =0x02142d68
 	add r0, sp, #0xc
 	lsls r1, r1, #8
-	bl func_020727b0
+	bl OS_SNPrintf
 	add r1, sp, #0xc
 	add r2, sp, #0xc
 	strb r4, [r1, r0]

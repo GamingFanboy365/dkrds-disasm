@@ -31,7 +31,7 @@ func_02068cc4: @ 0x02068cc4
 	adds r4, r1, #0
 	ldr r1, data_02068ce8 @ =0x020a0721
 	movs r2, #0x2c
-	bl func_02068d40
+	bl SHA1_Update
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x14
@@ -70,11 +70,11 @@ func_02068cec: @ 0x02068cec
 .L02068d16:
 	adds r0, r5, #0
 	ldr r1, data_02068d3c @ =0x020a0720
-	bl func_02068d40
+	bl SHA1_Update
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #8
-	bl func_02068d40
+	bl SHA1_Update
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x14
@@ -87,8 +87,8 @@ func_02068cec: @ 0x02068cec
 data_02068d3c: @ 0x02068d3c
 	.word data_020a0720
 
-	thumb_func_start func_02068d40
-func_02068d40: @ 0x02068d40
+	thumb_func_start SHA1_Update
+SHA1_Update: @ 0x02068d40
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -131,7 +131,7 @@ func_02068d40: @ 0x02068d40
 	adds r0, r5, #0
 	adds r1, r5, #0
 	adds r1, #0x1c
-	bl func_02068e08
+	bl SHA1_Transform
 	adds r0, r4, #0
 	adds r0, #0x3f
 	cmp r0, r6
@@ -139,7 +139,7 @@ func_02068d40: @ 0x02068d40
 .L02068da0:
 	adds r0, r5, #0
 	adds r1, r7, r4
-	bl func_02068e08
+	bl SHA1_Transform
 	adds r4, #0x40
 	adds r0, r4, #0
 	adds r0, #0x3f
@@ -160,8 +160,8 @@ func_02068d40: @ 0x02068d40
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_02068dcc
-func_02068dcc: @ 0x02068dcc
+	thumb_func_start SHA1_Init
+SHA1_Init: @ 0x02068dcc
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0
@@ -192,8 +192,8 @@ data_02068e00: @ 0x02068e00
 data_02068e04: @ 0x02068e04
 	.word 0xc3d2e1f0
 
-	thumb_func_start func_02068e08
-func_02068e08: @ 0x02068e08
+	thumb_func_start SHA1_Transform
+SHA1_Transform: @ 0x02068e08
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xb4
 	str r0, [sp]
@@ -4889,7 +4889,7 @@ func_0206ba98: @ 0x0206ba98
 	bls .L0206bb08
 	subs r0, #0xc
 	movs r1, #0xd0
-	blx func_0208af80
+	blx _u32_div_f
 	cmp r0, #0
 	beq .L0206bb08
 	ldr r1, [r5]
@@ -5190,7 +5190,7 @@ func_0206bcd8: @ 0x0206bcd8
 	bne .L0206bcf8
 	movs r1, #0
 	str r1, [r0, #8]
-	bl func_02074b30
+	bl OS_WakeupThread
 .L0206bcf8:
 	add sp, #4
 	pop {r3}
@@ -5253,7 +5253,7 @@ func_0206bd40: @ 0x0206bd40
 	bl func_0206aba4
 .L0206bd5a:
 	ldr r0, data_0206bd6c @ =0x020d73d4
-	bl func_02074b30
+	bl OS_WakeupThread
 .L0206bd60:
 	add sp, #4
 	pop {r3}

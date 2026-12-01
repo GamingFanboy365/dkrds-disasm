@@ -439,13 +439,13 @@ ov01_func_020eced8: @ 0x020eced8
 	add r1, sp, #0xc
 	adds r2, #0x20
 	adds r3, r4, #0
-	blx func_01ffb174
+	blx VEC_Lerp
 	movs r0, #1
 	movs r1, #5
 	lsls r0, r0, #0xc
 	lsls r1, r1, #0xe
 	adds r2, r4, #0
-	blx func_01ffb160
+	blx Math_Lerp
 	movs r1, #0x4f
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -471,14 +471,14 @@ ov01_func_020eced8: @ 0x020eced8
 	str r0, [r5, #0x28]
 	movs r0, #5
 	lsls r0, r0, #0xe
-	blx func_01ffb160
+	blx Math_Lerp
 	movs r1, #0x4f
 	lsls r1, r1, #2
 	str r0, [r5, r1]
 	ldr r1, ov01_data_020ed0cc @ =0xffffe000
 	movs r0, #0
 	adds r2, r4, #0
-	blx func_01ffb160
+	blx Math_Lerp
 	adds r1, r0, #0
 	movs r0, #0xd1
 	lsls r0, r0, #2
@@ -511,7 +511,7 @@ ov01_func_020eced8: @ 0x020eced8
 	add r1, sp, #0
 	adds r2, #0x20
 	adds r3, r6, #0
-	blx func_01ffb174
+	blx VEC_Lerp
 	movs r2, #2
 	ldr r0, [r4, #4]
 	lsls r2, r2, #0x12
@@ -522,7 +522,7 @@ ov01_func_020eced8: @ 0x020eced8
 	adds r1, r0, #0
 	ldr r0, [r5, #0x3c]
 	adds r2, r6, #0
-	blx func_01ffb160
+	blx Math_Lerp
 	str r0, [r5, #0x3c]
 	movs r0, #0x4f
 	movs r1, #0
@@ -1254,7 +1254,7 @@ ov01_func_020ed5dc: @ 0x020ed5dc
 	adds3 r1, r1, 6
 	ldrh r1, [r5, r1]
 	ldr r0, [r0]
-	blx func_01ffb294
+	blx Math_ModHW
 	cmp r0, #0
 	bne .Lov01_020ed662
 	movs r0, #0x89
@@ -1578,7 +1578,7 @@ ov01_func_020ed83c: @ 0x020ed83c
 	adds r1, r4, r1
 	adds r2, r0, #0
 	movs r3, #0xcd
-	blx func_01ffb174
+	blx VEC_Lerp
 	movs r1, #0x4b
 	lsls r1, r1, #2
 	ldr r0, [r4, r1]
@@ -5620,13 +5620,13 @@ ov01_func_020ef6e4: @ 0x020ef6e4
 	movs r1, #0
 	movs r2, #0xf
 	str r3, [sp]
-	bl func_020721ac
+	bl G2x_SetBlendAlpha_
 	movs r3, #8
 	ldr r0, ov01_data_020ef9c8 @ =0x04001050
 	movs r1, #1
 	movs r2, #0x1e
 	str r3, [sp]
-	bl func_020721ac
+	bl G2x_SetBlendAlpha_
 	add sp, #8
 	pop {r4, r5, r6, pc}
 .Lov01_020ef7b4:
@@ -7386,7 +7386,7 @@ ov01_func_020f053c: @ 0x020f053c
 	adds r2, r0, #0
 	ldr r0, ov01_data_020f0700 @ =0x04000050
 	movs r1, #0x1f
-	bl func_020721c8
+	bl G2x_SetBlendBrightness_
 	ldr r0, [r4, #0x70]
 	blx _fflt
 	ldr r1, ov01_data_020f06fc @ =0x45800000
@@ -7395,7 +7395,7 @@ ov01_func_020f053c: @ 0x020f053c
 	adds r2, r0, #0
 	ldr r0, ov01_data_020f0704 @ =0x04001050
 	movs r1, #0x1f
-	bl func_020721c8
+	bl G2x_SetBlendBrightness_
 	ldr r0, ov01_data_020f0708 @ =0x027e0be0
 	ldr r6, ov01_data_020f070c @ =0x020f94c0
 	ldr r2, [r0]
@@ -7479,7 +7479,7 @@ ov01_func_020f053c: @ 0x020f053c
 	blx _ffix
 	adds r1, r0, #0
 	ldr r0, ov01_data_020f0700 @ =0x04000050
-	bl func_02072218
+	bl G2x_ChangeBlendBrightness_
 	ldr r0, [r4, #0x70]
 	blx _fflt
 	ldr r1, ov01_data_020f06fc @ =0x45800000
@@ -7487,7 +7487,7 @@ ov01_func_020f053c: @ 0x020f053c
 	blx _ffix
 	adds r1, r0, #0
 	ldr r0, ov01_data_020f0704 @ =0x04001050
-	bl func_02072218
+	bl G2x_ChangeBlendBrightness_
 .Lov01_020f063e:
 	ldr r2, [r4, #0x74]
 	adds r0, r4, #0

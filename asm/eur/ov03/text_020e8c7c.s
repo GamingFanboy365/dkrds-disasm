@@ -119,7 +119,7 @@ ov03_func_020e8d24: @ 0x020e8d24
 	adds r1, r4, r1
 	add r2, sp, #4
 	orrs r3, r5
-	blx func_01ffb174
+	blx VEC_Lerp
 	movs r0, #0xa9
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
@@ -153,7 +153,7 @@ ov03_func_020e8d24: @ 0x020e8d24
 	adds r1, r4, r1
 	add r2, sp, #4
 	orrs r3, r5
-	blx func_01ffb174
+	blx VEC_Lerp
 	movs r1, #0xa9
 	lsls r1, r1, #2
 	ldr r2, [r4, r1]
@@ -443,7 +443,7 @@ ov03_func_020e8fb0: @ 0x020e8fb0
 	add r2, sp, #0x48
 	add r3, sp, #0x4c
 	adds r5, r0, #0
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	cmp r4, #0
 	beq .Lov03_020e8ff4
 	adds r5, #0x38
@@ -931,7 +931,7 @@ ov03_func_020e936c: @ 0x020e936c
 	ldr r0, [r0, r1]
 	add r1, sp, #0x10
 	add r3, sp, #0x18
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	add r0, sp, #0x10
 	adds r1, r5, #0
 	adds r1, #0x20
@@ -1540,7 +1540,7 @@ ov03_func_020e9804: @ 0x020e9804
 	adds r2, #0xfc
 	ldr r2, [r5, r2]
 	movs r1, #0
-	blx func_01ffb160
+	blx Math_Lerp
 	adds r1, r5, #0
 	adds r1, #0xb0
 	ldr r1, [r1]
@@ -2234,7 +2234,7 @@ ov03_func_020e9dc0: @ 0x020e9dc0
 	adds r4, r1, #0
 	ldr r1, [r5, #0x24]
 	ldr r2, [r5, r2]
-	blx func_01ffb160
+	blx Math_Lerp
 	movs r1, #0x25
 	lsls r1, r1, #4
 	ldr r2, [r5, r1]
@@ -2260,7 +2260,7 @@ ov03_func_020e9de4: @ 0x020e9de4
 	add r1, sp, #0x2c
 	add r2, sp, #0x30
 	add r3, sp, #0x34
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	movs r2, #0x23
 	lsls r2, r2, #4
 	subs r1, r2, #4
@@ -2301,7 +2301,7 @@ ov03_func_020e9de4: @ 0x020e9de4
 	ldr r0, [r0, r1]
 	add r1, sp, #0x38
 	add r3, sp, #0x40
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	add r0, sp, #0x38
 	adds r1, r5, #0
 	adds r1, #0x20
@@ -3198,7 +3198,7 @@ ov03_func_020ea4e8: @ 0x020ea4e8
 	adds r2, #0xd8
 	ldr r2, [r4, r2]
 	movs r1, #0
-	blx func_01ffb160
+	blx Math_Lerp
 	adds r1, r4, #0
 	adds r1, #0xb0
 	ldr r1, [r1]
@@ -4318,7 +4318,7 @@ ov03_func_020ead64: @ 0x020ead64
 	adds r2, #0x9c
 	ldr r2, [r5, r2]
 	movs r1, #0
-	blx func_01ffb160
+	blx Math_Lerp
 	adds r1, r5, #0
 	adds r1, #0xb0
 	ldr r1, [r1]
@@ -4467,7 +4467,7 @@ ov03_func_020eaeb8: @ 0x020eaeb8
 	ldr r0, [r0]
 	add r2, sp, #0xc
 	add r3, sp, #0x10
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	adds r0, r5, #0
 	add r1, sp, #8
 	bl func_01ffb0e0
@@ -6104,7 +6104,7 @@ ov03_func_020ebb08: @ 0x020ebb08
 	ldr r3, [r4, r3]
 	adds r1, r4, r1
 	adds r2, #0x20
-	blx func_01ffb174
+	blx VEC_Lerp
 	movs r2, #0xa3
 	lsls r2, r2, #2
 	movs r1, #6
@@ -6214,7 +6214,7 @@ ov03_func_020ebc1c: @ 0x020ebc1c
 	adds r2, #0xb8
 	ldr r2, [r5, r2]
 	movs r1, #0
-	blx func_01ffb160
+	blx Math_Lerp
 	adds r1, r5, #0
 	adds r1, #0xb0
 	ldr r1, [r1]
@@ -7079,7 +7079,7 @@ ov03_func_020ec330: @ 0x020ec330
 	adds r4, r1, #0
 	ldr r1, [r5, #0x24]
 	ldr r2, [r5, r2]
-	blx func_01ffb160
+	blx Math_Lerp
 	movs r1, #0x22
 	lsls r1, r1, #4
 	ldr r2, [r5, r1]
@@ -7870,7 +7870,7 @@ ov03_func_020ec8d8: @ 0x020ec8d8
 	adds r2, #0xf8
 	ldr r2, [r4, r2]
 	movs r1, #0
-	blx func_01ffb160
+	blx Math_Lerp
 	adds r1, r4, #0
 	adds r1, #0xb0
 	ldr r1, [r1]
@@ -7961,7 +7961,7 @@ ov03_func_020ec9a8: @ 0x020ec9a8
 	adds r2, #0xf8
 	ldr r2, [r4, r2]
 	movs r1, #0
-	blx func_01ffb160
+	blx Math_Lerp
 	adds r1, r4, #0
 	adds r1, #0xb0
 	ldr r1, [r1]

@@ -2796,7 +2796,7 @@ ov02_func_020eb8a4: @ 0x020eb8a4
 	add r2, sp, #0x80
 	str r1, [sp, #0x88]
 	add r1, sp, #0x7c
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	movs r3, #0x61
 	lsls r3, r3, #2
 	adds r0, r4, #0
@@ -3040,7 +3040,7 @@ ov02_func_020eba90: @ 0x020eba90
 	add r2, sp, #0x80
 	str r1, [sp, #0x88]
 	add r1, sp, #0x7c
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	movs r3, #0x61
 	lsls r3, r3, #2
 	adds r0, r4, #0
@@ -3115,7 +3115,7 @@ ov02_func_020ebb34: @ 0x020ebb34
 	ldr r1, [r5, #0x2c]
 	str r1, [sp, #0xc8]
 	add r1, sp, #0xbc
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	adds r0, r4, #0
 	adds r4, #0xc
 	add r1, sp, #0xb0
@@ -3165,7 +3165,7 @@ ov02_func_020ebb34: @ 0x020ebb34
 	add r0, sp, #0x34
 	add r1, sp, #0x40
 	adds r2, r0, #0
-	blx func_0206ea88
+	blx MTX_MultVec33
 	add r0, sp, #0x70
 	add r1, sp, #0x34
 	adds r2, r0, #0
@@ -3908,7 +3908,7 @@ ov02_func_020ecbe8: @ 0x020ecbe8
 .Lov02_020ecc04:
 	adds3 r0, r0, 1
 	movs r1, #4
-	blx func_01ffb294
+	blx Math_ModHW
 	str r0, [r5, r6]
 .Lov02_020ecc0e:
 	ldr r0, ov02_data_020eccac @ =0x0000490c

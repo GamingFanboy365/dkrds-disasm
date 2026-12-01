@@ -309,3 +309,33 @@
 0x01ffc250 Mem_Copy32             # (src, dst, bytes): unrolled word copy
 0x02044088 Sound_PlaySelect1      # SE 286 SE_select1
 0x0201a920 Bits_ReadAt            # (buf, bitpos, nbits) -> value, LSB-first
+# batch: SDK internals (thread, 2D blend, PXI, matrix) and hash functions
+0x0207340c OS_SleepThread         # (queue): current thread waits on queue, reschedule
+0x02073440 OS_WakeupThread        # (queue): wakes every thread on it
+0x02073488 OS_WakeupThreadDirect
+0x02072ff4 OS_RescheduleThread
+0x020735a8 OS_Sleep               # (ms): alarm at ms * 0x82EA / 64 ticks
+0x0206fa54 FX_Mul32x64c
+0x0206ea88 MTX_MultVec33          # (vec, mtx, out)
+0x02070abc G2x_SetBlendAlpha_     # BLDCNT effect 1 (alpha)
+0x02070ad8 G2x_SetBlendBrightness_ # BLDCNT effect 2/3 by sign, BLDY = |brightness|
+0x02070b28 G2x_ChangeBlendBrightness_
+0x02075bf8 PXI_SendWordByFifo     # (tag, data, err) -> IPC FIFO 0x04000184
+0x020727b0 OS_SNPrintf            # (dst, len, fmt, ...)
+0x020727cc OS_VSNPrintf
+0x02089880 _u32_div_f             # zero check, falls into _u32_div_not_0_f
+0x02067154 MD5_Init               # 0x58-byte context
+0x020670c8 MD5_Update
+0x02067188 MD5_Transform
+0x020676dc SHA1_Init              # 0x5C-byte context
+0x02067650 SHA1_Update
+0x02067718 SHA1_Transform
+0x02070d28 G3BS_Direct1           # (dl, op, param)
+0x02070d44 G3BS_Direct2           # (dl, op, p0, p1)
+0x01fff824 G3B_UpdateGXDLInfo     # (dl, nparams): ITCM copy
+0x01ffc6bc G3B_TexCoord           # op 0x22
+0x01ffc5f4 G3B_Vtx                # op 0x23 (VTX_16)
+0x01ffb294 Math_ModHW             # remainder on the hardware divider
+0x01ffb0b8 Object_GetPositionXYZ  # (obj, &x, &y, &z)
+0x01ffb160 Math_Lerp              # (a, b, t): a + (b - a) * t
+0x01ffb174 VEC_Lerp               # (a, b, out, t)

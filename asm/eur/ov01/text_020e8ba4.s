@@ -303,7 +303,7 @@ ov01_func_020e8d84: @ 0x020e8d84
 	adds r0, r4, r0
 	adds r1, r4, r1
 	adds r2, #0x20
-	blx func_01ffb174
+	blx VEC_Lerp
 	movs r1, #3
 	lsls r1, r1, #8
 	movs r0, #1
@@ -1552,7 +1552,7 @@ ov01_func_020e96f0: @ 0x020e96f0
 	bl func_02070f84
 	ldr r1, ov01_data_020e97fc @ =0xbe60c000
 	movs r2, #0x28
-	blx func_02071144
+	blx FX_Mul32x64c
 	lsls r0, r0, #0xc
 	lsrs r0, r0, #0x10
 	asrs r0, r0, #4

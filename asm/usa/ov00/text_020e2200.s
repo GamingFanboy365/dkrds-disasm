@@ -352,7 +352,7 @@ ov00_func_020e2204: @ 0x020e2204
 	str r1, [sp]
 	movs r1, #0
 	movs r2, #0xf
-	bl func_02070abc
+	bl G2x_SetBlendAlpha_
 	ldr r0, ov00_data_020e25c8 @ =0x027e0bcc
 	ldr r0, [r0]
 	bl func_02040fc8
@@ -397,14 +397,14 @@ ov00_func_020e2204: @ 0x020e2204
 	movs r1, #0
 	movs r2, #4
 	movs r3, #9
-	bl func_02070abc
+	bl G2x_SetBlendAlpha_
 	movs r0, #7
 	str r0, [sp]
 	ldr r0, ov00_data_020e263c @ =0x04001050
 	movs r1, #0
 	movs r2, #4
 	movs r3, #9
-	bl func_02070abc
+	bl G2x_SetBlendAlpha_
 	ldr r1, ov00_data_020e2640 @ =0x000008e4
 	ldr r0, ov00_data_020e2644 @ =0x027e0c48
 	adds r1, r5, r1
@@ -1844,7 +1844,7 @@ ov00_func_020e308c: @ 0x020e308c
 	movs r1, #0
 	movs r2, #4
 	movs r3, #9
-	bl func_02070abc
+	bl G2x_SetBlendAlpha_
 .Lov00_020e30f6:
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}

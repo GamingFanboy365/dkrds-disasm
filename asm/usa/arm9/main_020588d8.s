@@ -2675,12 +2675,12 @@ func_02059bd4: @ 0x02059bd4
 	adds r0, r7, #0
 	adds r0, #9
 	movs r1, #0x10
-	blx func_01ffb294
+	blx Math_ModHW
 	str r0, [sp, #0x1c]
 	ldr r0, [sp]
 	movs r1, #0xa
 	adds3 r0, r0, 6
-	blx func_01ffb294
+	blx Math_ModHW
 	lsls r1, r0, #4
 	ldr r0, data_02059d54 @ =0x0208da08
 	adds r1, r0, r1

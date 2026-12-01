@@ -1101,10 +1101,10 @@ Segment_Draw: @ 0x0200465c
 	lsl r2, r2, #0x10
 	mov r1, #0x22
 	orr r2, r2, r6, lsr #16
-	bl func_02070d28
+	bl G3BS_Direct1
 	mov r0, r5
 	mov r1, #1
-	bl func_01fff824
+	bl G3B_UpdateGXDLInfo
 	ldr r0, [sb, #0x10]
 	lsr r0, r0, r4
 	lsl r0, r0, #0x16
@@ -1115,10 +1115,10 @@ Segment_Draw: @ 0x0200465c
 	beq .L02004a10
 	mov r0, r5
 	mov r1, #0x20
-	bl func_02070d28
+	bl G3BS_Direct1
 	mov r0, r5
 	mov r1, #1
-	bl func_01fff824
+	bl G3B_UpdateGXDLInfo
 	ldrh r0, [r7, r6]
 	str r0, [sp, #0x38]
 .L02004a10:
@@ -6152,14 +6152,14 @@ func_02007170: @ 0x02007170
 .L0200726c:
 	ldr r1, data_02007300 @ =0x00001333
 	adds r0, r7, #0
-	blx func_01ffb294
+	blx Math_ModHW
 	adds r1, r0, #0
 	ldr r0, data_02007308 @ =0x00000d55
 	blx FX_Mul
 	adds r7, r0, #0
 	ldr r0, [sp, #0x10]
 	ldr r1, data_02007300 @ =0x00001333
-	blx func_01ffb294
+	blx Math_ModHW
 	adds r1, r0, #0
 	ldr r0, data_02007308 @ =0x00000d55
 	blx FX_Mul
@@ -6193,7 +6193,7 @@ func_02007170: @ 0x02007170
 	ldr r0, [sp, #0x1c]
 	ldr r1, [sp, #0x24]
 	adds r2, r7, #0
-	blx func_01ffb160
+	blx Math_Lerp
 	adds r5, r0, #0
 	ldr r0, [sp, #0x20]
 	cmp r0, r4
@@ -6210,7 +6210,7 @@ func_02007170: @ 0x02007170
 	ldr r0, [sp, #0x20]
 	ldr r1, [sp, #0x28]
 	adds r2, r7, #0
-	blx func_01ffb160
+	blx Math_Lerp
 	adds r1, r0, #0
 	cmp r5, r4
 	bne .L020072ee
@@ -6222,7 +6222,7 @@ func_02007170: @ 0x02007170
 .L020072f4:
 	ldr r2, [sp, #0x10]
 	adds r0, r5, #0
-	blx func_01ffb160
+	blx Math_Lerp
 .L020072fc:
 	add sp, #0x44
 	pop {r4, r5, r6, r7, pc}
@@ -6665,25 +6665,25 @@ FaceRange_ComputeBounds: @ 0x02007580
 	adds r1, r2, r1
 	str r1, [sp, #0x30]
 	movs r1, #0x4d
-	blx func_01ffb294
+	blx Math_ModHW
 	ldr r1, [sp, #0x34]
 	subs r0, r1, r0
 	str r0, [sp, #0x34]
 	ldr r0, [sp, #0x3c]
 	movs r1, #0x4d
-	blx func_01ffb294
+	blx Math_ModHW
 	ldr r1, [sp, #0x3c]
 	subs r0, r1, r0
 	str r0, [sp, #0x3c]
 	ldr r0, [sp, #0x28]
 	movs r1, #0x4d
-	blx func_01ffb294
+	blx Math_ModHW
 	ldr r1, [sp, #0x28]
 	subs r0, r1, r0
 	str r0, [sp, #0x28]
 	ldr r0, [sp, #0x30]
 	movs r1, #0x4d
-	blx func_01ffb294
+	blx Math_ModHW
 	ldr r1, [sp, #0x30]
 	subs r0, r1, r0
 	str r0, [sp, #0x30]
@@ -7517,7 +7517,7 @@ func_02007c68: @ 0x02007c68
 	adds r0, #8
 	adds r1, #0x10
 	adds r2, #0x28
-	blx func_01ffb174
+	blx VEC_Lerp
 .L02007c9a:
 	ldr r3, [r4, #4]
 	movs r2, #1
@@ -7577,7 +7577,7 @@ func_02007c68: @ 0x02007c68
 	adds r0, #0x14
 	adds r1, #0x1c
 	adds r2, #0x34
-	blx func_01ffb174
+	blx VEC_Lerp
 	ldr r1, [r4, #4]
 	movs r0, #4
 	tst r0, r1
@@ -7663,7 +7663,7 @@ func_02007d74: @ 0x02007d74
 	adds r1, #0x10
 	adds r2, #0x28
 	adds r3, r4, #0
-	blx func_01ffb174
+	blx VEC_Lerp
 .L02007db4:
 	ldr r2, [r5, #4]
 	movs r1, #1
@@ -7723,7 +7723,7 @@ func_02007d74: @ 0x02007d74
 	adds r1, #0x1c
 	adds r2, #0x34
 	adds r3, r4, #0
-	blx func_01ffb174
+	blx VEC_Lerp
 	ldr r1, [r5, #4]
 	movs r0, #4
 	tst r0, r1
@@ -7873,7 +7873,7 @@ func_02007e94: @ 0x02007e94
 	ldr r0, [r5, #0xc]
 	ldr r1, [r1, #0x14]
 	adds r2, r4, #0
-	blx func_01ffb160
+	blx Math_Lerp
 	str r0, [r5, #0x2c]
 	ldr r0, [r5, #0x4c]
 	ldr r1, [r5, #0x50]
@@ -7883,7 +7883,7 @@ func_02007e94: @ 0x02007e94
 	ldr r0, [r5, #0x40]
 	ldr r1, [r5, #0x44]
 	adds r2, r4, #0
-	blx func_01ffb160
+	blx Math_Lerp
 	str r0, [sp]
 	movs r0, #2
 	asrs r1, r6, #4
@@ -7967,7 +7967,7 @@ func_02007e94: @ 0x02007e94
 	adds r1, #0x1c
 	adds r2, #0x34
 	adds r3, r4, #0
-	blx func_01ffb174
+	blx VEC_Lerp
 	ldr r1, [r5, #4]
 	movs r0, #4
 	tst r0, r1

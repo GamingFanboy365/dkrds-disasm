@@ -1051,7 +1051,7 @@ ov03_func_020eeac8: @ 0x020eeac8
 	str r1, [r4, r0]
 	ldr r0, [r4, #0x10]
 	movs r1, #0xc
-	blx func_01ffb294
+	blx Math_ModHW
 	movs r1, #0x49
 	lsls r1, r1, #2
 	strh r0, [r4, r1]

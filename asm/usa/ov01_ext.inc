@@ -13,16 +13,16 @@
 	.thumb_set Object_SetScale, 0x01ffb101
 	.thumb_set Object_SetRotation, 0x01ffb109
 	.thumb_set Object_GetMatrix, 0x01ffb111
-	.set func_01ffb160, 0x01ffb160
-	.type func_01ffb160, %function
-	.set func_01ffb174, 0x01ffb174
-	.type func_01ffb174, %function
+	.set Math_Lerp, 0x01ffb160
+	.type Math_Lerp, %function
+	.set VEC_Lerp, 0x01ffb174
+	.type VEC_Lerp, %function
 	.set Math_StepToward, 0x01ffb23c
 	.type Math_StepToward, %function
 	.set Math_DivHW, 0x01ffb258
 	.type Math_DivHW, %function
-	.set func_01ffb294, 0x01ffb294
-	.type func_01ffb294, %function
+	.set Math_ModHW, 0x01ffb294
+	.type Math_ModHW, %function
 	.set func_01ffb6b8, 0x01ffb6b8
 	.type func_01ffb6b8, %function
 	.set VEC_Scale, 0x01ffbb10
@@ -57,10 +57,10 @@
 	.type Math_SinCos, %function
 	.set func_01ffc350, 0x01ffc350
 	.type func_01ffc350, %function
-	.set func_01ffc5f4, 0x01ffc5f4
-	.type func_01ffc5f4, %function
-	.set func_01ffc6bc, 0x01ffc6bc
-	.type func_01ffc6bc, %function
+	.set G3B_Vtx, 0x01ffc5f4
+	.type G3B_Vtx, %function
+	.set G3B_TexCoord, 0x01ffc6bc
+	.type G3B_TexCoord, %function
 	.thumb_set GeomBuffer_BeginDL, 0x01ffc7c5
 	.thumb_set GeomBuffer_EndDL, 0x01ffc7fd
 	.thumb_set func_01ffc83c, 0x01ffc83d
@@ -576,13 +576,13 @@
 	.thumb_set func_0206f938, 0x0206f939
 	.set FX_Mul, 0x0206fa3c
 	.type FX_Mul, %function
-	.set func_0206fa54, 0x0206fa54
-	.type func_0206fa54, %function
+	.set FX_Mul32x64c, 0x0206fa54
+	.type FX_Mul32x64c, %function
 	.thumb_set func_0206fbf4, 0x0206fbf5
 	.thumb_set func_0206fc40, 0x0206fc41
-	.thumb_set func_02070abc, 0x02070abd
-	.thumb_set func_02070ad8, 0x02070ad9
-	.thumb_set func_02070b28, 0x02070b29
+	.thumb_set G2x_SetBlendAlpha_, 0x02070abd
+	.thumb_set G2x_SetBlendBrightness_, 0x02070ad9
+	.thumb_set G2x_ChangeBlendBrightness_, 0x02070b29
 	.thumb_set func_02070e20, 0x02070e21
 	.thumb_set func_02070e38, 0x02070e39
 	.thumb_set func_02070e4c, 0x02070e4d

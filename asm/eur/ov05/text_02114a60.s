@@ -88,7 +88,7 @@ ov05_func_02114ab4: @ 0x02114ab4
 	movs r4, #0x64
 .Lov05_02114af8:
 	adds r0, r4, #0
-	bl func_02074c98
+	bl OS_Sleep
 	ldr r0, [r5]
 	cmp r0, #0
 	beq .Lov05_02114af8
@@ -414,14 +414,14 @@ ov05_func_02114d3c: @ 0x02114d3c
 	ldr r0, [r5]
 	adds3 r0, r0, 1
 	ldr r1, [sp]
-	blx func_0208af80
+	blx _u32_div_f
 	lsls r0, r1, #0x18
 	lsrs r6, r0, #0x18
 	ldrb r7, [r4, r6]
 	ldr r0, [r5, #4]
 	adds r0, r7, r0
 	ldr r1, [sp]
-	blx func_0208af80
+	blx _u32_div_f
 	lsls r0, r1, #0x18
 	lsrs r1, r0, #0x18
 	ldrb r0, [r4, r1]
@@ -431,7 +431,7 @@ ov05_func_02114d3c: @ 0x02114d3c
 	strb r0, [r4, r6]
 	adds r0, r7, r0
 	ldr r1, [r5, #0xc]
-	blx func_0208af80
+	blx _u32_div_f
 	ldrb r0, [r4, r1]
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -508,7 +508,7 @@ ov05_func_02114db4: @ 0x02114db4
 	adds r0, r7, r0
 	ldr r1, [sp]
 	ldr r1, [r1, #0xc]
-	blx func_0208af80
+	blx _u32_div_f
 	ldrb r0, [r5, r1]
 	strb r7, [r5, r1]
 	strb r0, [r5, r4]
@@ -4526,7 +4526,7 @@ ov05_func_02116e68: @ 0x02116e68
 	ldr r3, ov05_data_02116e6c @ =0x02074c99
 	bx r3
 ov05_data_02116e6c: @ 0x02116e6c
-	.word func_02074c98
+	.word OS_Sleep
 
 	thumb_func_start ov05_func_02116e70
 ov05_func_02116e70: @ 0x02116e70
@@ -5904,7 +5904,7 @@ ov05_func_02117d70: @ 0x02117d70
 	b .Lov05_02117d8e
 .Lov05_02117d88:
 	adds r0, r5, #0
-	bl func_02074c98
+	bl OS_Sleep
 .Lov05_02117d8e:
 	ldr r0, [r4]
 	cmp r0, #1
@@ -5913,7 +5913,7 @@ ov05_func_02117d70: @ 0x02117d70
 	ble .Lov05_02117d88
 .Lov05_02117d98:
 	ldr r0, ov05_data_02117e14 @ =0x000001f4
-	bl func_02074c98
+	bl OS_Sleep
 	ldr r0, ov05_data_02117e18 @ =0x02148ea8
 	bl func_02074aec
 	cmp r0, #0
@@ -5921,7 +5921,7 @@ ov05_func_02117d70: @ 0x02117d70
 	ldr r4, ov05_data_02117e18 @ =0x02148ea8
 .Lov05_02117daa:
 	adds r0, r4, #0
-	bl func_02074b78
+	bl OS_WakeupThreadDirect
 	adds r0, r4, #0
 	bl func_02074acc
 	adds r0, r4, #0
@@ -6097,7 +6097,7 @@ ov05_func_02117e28: @ 0x02117e28
 	stm r5!, {r0, r1}
 	bl ov05_func_02117cfc
 	ldr r0, ov05_data_02117f40 @ =0x02148ea8
-	bl func_02074b78
+	bl OS_WakeupThreadDirect
 	movs r0, #1
 	ldr r1, ov05_data_02117f58 @ =0x02148dd4
 	str r0, [r1]

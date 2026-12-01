@@ -2716,7 +2716,7 @@ ov05_func_02111df0: @ 0x02111df0
 	cmp r1, #0xb
 	bls .Lov05_02111e58
 	adds r1, r5, #0
-	blx func_0208af80
+	blx _u32_div_f
 	adds r0, r1, #0
 .Lov05_02111e58:
 	cmp r0, r5
@@ -4302,7 +4302,7 @@ ov05_func_02112934: @ 0x02112934
 .Lov05_0211295e:
 	adds r0, r5, #0
 	adds r1, r7, #0
-	blx func_0208af80
+	blx _u32_div_f
 	adds r0, r1, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -5646,7 +5646,7 @@ ov05_func_021133e0: @ 0x021133e0
 .Lov05_0211340a:
 	adds r0, r5, #0
 	adds r1, r7, #0
-	blx func_0208af80
+	blx _u32_div_f
 	adds r0, r1, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46

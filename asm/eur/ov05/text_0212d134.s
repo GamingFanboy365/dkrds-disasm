@@ -1661,11 +1661,11 @@ ov05_func_0212dd28: @ 0x0212dd28
 	cmp r4, r0
 	bne .Lov05_0212dd98
 	ldr r0, ov05_data_0212dde8 @ =0x04001050
-	bl func_02072218
+	bl G2x_ChangeBlendBrightness_
 	b .Lov05_0212dd9e
 .Lov05_0212dd98:
 	ldr r0, ov05_data_0212ddec @ =0x04000050
-	bl func_02072218
+	bl G2x_ChangeBlendBrightness_
 .Lov05_0212dd9e:
 	movs r0, #4
 	ldrsh r1, [r4, r0]
@@ -1680,14 +1680,14 @@ ov05_func_0212dd28: @ 0x0212dd28
 	ldrb r2, [r4, #8]
 	add r1, sp, #4
 	ldrsb r1, [r1, r2]
-	bl func_02072218
+	bl G2x_ChangeBlendBrightness_
 	b .Lov05_0212ddca
 .Lov05_0212ddbe:
 	ldr r0, ov05_data_0212ddec @ =0x04000050
 	ldrb r2, [r4, #8]
 	add r1, sp, #4
 	ldrsb r1, [r1, r2]
-	bl func_02072218
+	bl G2x_ChangeBlendBrightness_
 .Lov05_0212ddca:
 	movs r0, #0
 	strb r0, [r4, #9]
@@ -1749,13 +1749,13 @@ ov05_func_0212ddf0: @ 0x0212ddf0
 	ldr r0, ov05_data_0212de6c @ =0x04001050
 	add r2, sp, #0
 	ldrsb r2, [r2, r5]
-	bl func_020721c8
+	bl G2x_SetBlendBrightness_
 	b .Lov05_0212de46
 .Lov05_0212de3c:
 	ldr r0, ov05_data_0212de70 @ =0x04000050
 	add r2, sp, #0
 	ldrsb r2, [r2, r5]
-	bl func_020721c8
+	bl G2x_SetBlendBrightness_
 .Lov05_0212de46:
 	movs r0, #1
 	ldr r1, ov05_data_0212de74 @ =0x0212dd29
@@ -1822,11 +1822,11 @@ ov05_func_0212dea0: @ 0x0212dea0
 	ldr r0, ov05_data_0212decc @ =0x04000050
 	movs r1, #0x3f
 	movs r2, #0x10
-	bl func_020721c8
+	bl G2x_SetBlendBrightness_
 	ldr r0, ov05_data_0212ded0 @ =0x04001050
 	movs r1, #0x3f
 	movs r2, #0x10
-	bl func_020721c8
+	bl G2x_SetBlendBrightness_
 	add sp, #4
 	pop {pc}
 ov05_data_0212dec8: @ 0x0212dec8
@@ -5148,7 +5148,7 @@ ov05_func_0212f8d8: @ 0x0212f8d8
 	movs r4, #0xa
 .Lov05_0212f8f8:
 	adds r0, r4, #0
-	bl func_02074c98
+	bl OS_Sleep
 	bl ov05_func_0213bb30
 	cmp r0, #0
 	beq .Lov05_0212f8f8

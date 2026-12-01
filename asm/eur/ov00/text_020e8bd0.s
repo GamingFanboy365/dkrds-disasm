@@ -2612,7 +2612,7 @@ ov00_func_020e9f3c: @ 0x020e9f3c
 	lsls r0, r0, #0xc
 	lsls r1, r1, #0xc
 	adds r2, r4, #0
-	blx func_01ffb160
+	blx Math_Lerp
 	adds r6, r0, #0
 	ldr r0, ov00_data_020e9fa8 @ =0x020f9454
 	ldr r1, ov00_data_020e9fac @ =0x020f945c
@@ -2621,7 +2621,7 @@ ov00_func_020e9f3c: @ 0x020e9f3c
 	lsls r0, r0, #0xc
 	lsls r1, r1, #0xc
 	adds r2, r4, #0
-	blx func_01ffb160
+	blx Math_Lerp
 	asrs r1, r6, #0xc
 	str r1, [r7]
 	asrs r1, r0, #0xc
@@ -2943,7 +2943,7 @@ ov00_func_020ea1d8: @ 0x020ea1d8
 	bl func_0202e5a0
 	ldr r0, [r4, #0x10]
 	movs r1, #0xc
-	blx func_01ffb294
+	blx Math_ModHW
 	adds r4, #0xa2
 	strh r0, [r4]
 	pop {r4, pc}
@@ -4146,7 +4146,7 @@ ov00_func_020eab30: @ 0x020eab30
 	movs r1, #5
 	blx Math_DivHW
 	movs r1, #4
-	blx func_01ffb294
+	blx Math_ModHW
 	adds r6, r0, #0
 	cmp r6, #3
 	bne .Lov00_020eab50
@@ -4455,7 +4455,7 @@ ov00_func_020eaca4: @ 0x020eaca4
 	adds r1, r5, r1
 	adds r2, #0x20
 	adds r3, r6, #0
-	blx func_01ffb174
+	blx VEC_Lerp
 .Lov00_020eadb8:
 	movs r1, #0x55
 	lsls r1, r1, #2

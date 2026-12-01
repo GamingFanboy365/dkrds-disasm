@@ -20,10 +20,10 @@
 	.thumb_set Object_GetMatrix, 0x01ffb111
 	.set Math_LerpAngle, 0x01ffb12c
 	.type Math_LerpAngle, %function
-	.set func_01ffb160, 0x01ffb160
-	.type func_01ffb160, %function
-	.set func_01ffb174, 0x01ffb174
-	.type func_01ffb174, %function
+	.set Math_Lerp, 0x01ffb160
+	.type Math_Lerp, %function
+	.set VEC_Lerp, 0x01ffb174
+	.type VEC_Lerp, %function
 	.set func_01ffb1bc, 0x01ffb1bc
 	.type func_01ffb1bc, %function
 	.set Math_LerpToward, 0x01ffb20c
@@ -32,8 +32,8 @@
 	.type Math_StepToward, %function
 	.set Math_DivHW, 0x01ffb258
 	.type Math_DivHW, %function
-	.set func_01ffb294, 0x01ffb294
-	.type func_01ffb294, %function
+	.set Math_ModHW, 0x01ffb294
+	.type Math_ModHW, %function
 	.set Mtx_FromSRT, 0x01ffb990
 	.type Mtx_FromSRT, %function
 	.set VEC_Scale, 0x01ffbb10
@@ -797,11 +797,11 @@
 	.thumb_set func_0206f938, 0x0206f939
 	.set FX_Mul, 0x0206fa3c
 	.type FX_Mul, %function
-	.set func_0206fa54, 0x0206fa54
-	.type func_0206fa54, %function
+	.set FX_Mul32x64c, 0x0206fa54
+	.type FX_Mul32x64c, %function
 	.thumb_set func_0206fbf4, 0x0206fbf5
 	.thumb_set func_0206fc40, 0x0206fc41
-	.thumb_set func_02070abc, 0x02070abd
+	.thumb_set G2x_SetBlendAlpha_, 0x02070abd
 	.thumb_set func_02070af4, 0x02070af5
 	.thumb_set func_02071350, 0x02071351
 	.thumb_set func_020745b4, 0x020745b5

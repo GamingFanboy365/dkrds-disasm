@@ -576,7 +576,7 @@ func_020813f4: @ 0x020813f4
 	movs r0, #0xd
 	adds r1, r5, #0
 	movs r2, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	beq .L02081420
 	movs r4, #1
@@ -588,7 +588,7 @@ func_020813f4: @ 0x020813f4
 	adds r0, r6, #0
 	adds r1, r5, #0
 	adds r2, r7, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bne .L0208140c
 .L02081420:
@@ -925,7 +925,7 @@ func_02081694: @ 0x02081694
 	bx r3
 	.byte 0xc0, 0x46
 data_020816a0: @ 0x020816a0
-	.word func_020772f4
+	.word PXI_SendWordByFifo
 
 	thumb_func_start func_020816a4
 func_020816a4: @ 0x020816a4
@@ -1029,7 +1029,7 @@ func_0208170c: @ 0x0208170c
 	muls r0, r1, r0
 	lsrs r0, r0, #6
 	movs r1, #0xa
-	blx func_0208af80
+	blx _u32_div_f
 	ldr r1, data_020817cc @ =0x020e4120
 	subs r0, #0x13
 	str r0, [r1, #0x28]
@@ -1049,7 +1049,7 @@ func_0208170c: @ 0x0208170c
 	muls r0, r1, r0
 	lsrs r0, r0, #6
 	movs r1, #0xa
-	blx func_0208af80
+	blx _u32_div_f
 	subs r0, #0x13
 	lsls r1, r4, #2
 	str r0, [r6, r1]
@@ -1059,7 +1059,7 @@ func_0208170c: @ 0x0208170c
 	muls r0, r1, r0
 	lsrs r0, r0, #6
 	movs r1, #0xa
-	blx func_0208af80
+	blx _u32_div_f
 	lsls r1, r4, #2
 	subs r0, #0x13
 	str r0, [r7, r1]
@@ -1189,7 +1189,7 @@ func_02081848: @ 0x02081848
 	adds r2, r5, #0
 	bl func_02074844
 	adds r0, r5, #0
-	bl func_02074b78
+	bl OS_WakeupThreadDirect
 .L02081890:
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
@@ -1234,7 +1234,7 @@ func_020818b8: @ 0x020818b8
 	bne .L020818ea
 .L020818da:
 	adds r0, r4, #0
-	bl func_02074afc
+	bl OS_SleepThread
 	adds r0, r5, #0
 	adds r0, #0xc0
 	ldr r0, [r0]
@@ -2120,7 +2120,7 @@ func_02081d44: @ 0x02081d44
 .L02081ee8:
 	ldr r0, [sp, #0xc]
 	ldr r1, [sp]
-	blx func_0208af80
+	blx _u32_div_f
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 
@@ -3113,11 +3113,11 @@ func_02082568: @ 0x02082568
 .L02082618:
 	ldr r1, [sp, #0x1c]
 	adds r0, r6, #0
-	blx func_0208af80
+	blx _u32_div_f
 	adds r5, r1, #0
 	ldr r1, [sp, #0x1c]
 	adds r0, r6, #0
-	blx func_0208af80
+	blx _u32_div_f
 	adds r6, r0, #0
 	cmp r5, #0xa
 	bge .L02082634

@@ -227,7 +227,7 @@
 	.thumb_set func_020712a8, 0x020712a9
 	.thumb_set func_020712e4, 0x020712e5
 	.thumb_set func_02071330, 0x02071331
-	.thumb_set func_020721ac, 0x020721ad
+	.thumb_set G2x_SetBlendAlpha_, 0x020721ad
 	.thumb_set func_02072a40, 0x02072a41
 	.set MI_CpuFill8, 0x020762e8
 	.type MI_CpuFill8, %function

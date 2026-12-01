@@ -2012,7 +2012,7 @@ func_020310dc: @ 0x020310dc
 	adds r0, r5, r2
 	add r1, sp, #0x60
 	adds r2, r5, r2
-	blx func_02070178
+	blx MTX_MultVec33
 	b .L020313de
 .L020313b4:
 	subs r0, #0x18
@@ -4016,7 +4016,7 @@ func_020322dc: @ 0x020322dc
 	ldr r1, [r4, #0x2c]
 	str r1, [sp, #0xb0]
 	add r1, sp, #0xa4
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	ldr r0, [sp, #8]
 	add r1, sp, #0x98
 	adds r2, r0, #0
@@ -4595,17 +4595,17 @@ func_020326ec: @ 0x020326ec
 	strb r1, [r5, r0]
 	ldr r0, [r7]
 	ldr r1, [sp, #0x6c]
-	blx func_02071144
+	blx FX_Mul32x64c
 	str r0, [sp, #0x3c]
 	ldr r0, [r7, #4]
 	ldr r1, [sp, #0x6c]
 	ldr r2, [sp, #0x70]
-	blx func_02071144
+	blx FX_Mul32x64c
 	str r0, [sp, #0x40]
 	ldr r0, [r7, #8]
 	ldr r1, [sp, #0x6c]
 	ldr r2, [sp, #0x70]
-	blx func_02071144
+	blx FX_Mul32x64c
 	str r0, [sp, #0x44]
 	ldr r1, [sp]
 	add r0, sp, #0x3c

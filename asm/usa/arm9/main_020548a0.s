@@ -359,12 +359,12 @@ func_02054acc: @ 0x02054acc
 	adds r0, r7, #0
 	adds r1, r6, #0
 	adds r2, r4, #0
-	blx func_0206fa54
+	blx FX_Mul32x64c
 	adds r7, r0, #0
 	ldr r0, [sp]
 	adds r1, r6, #0
 	adds r2, r4, #0
-	blx func_0206fa54
+	blx FX_Mul32x64c
 	ldr r1, [sp, #0x14]
 	adds r0, r7, #0
 	blx FX_Mul
@@ -1097,7 +1097,7 @@ func_02055024: @ 0x02055024
 	adds r2, r1, #0
 	adds r0, r4, #0
 	adds r1, r3, #0
-	blx func_0206fa54
+	blx FX_Mul32x64c
 	adds r4, r0, #0
 .L020550dc:
 	movs r2, #1

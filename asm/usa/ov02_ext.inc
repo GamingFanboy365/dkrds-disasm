@@ -3,22 +3,22 @@
 	.thumb_set func_01ffb07c, 0x01ffb07d
 	.thumb_set func_01ffb09c, 0x01ffb09d
 	.thumb_set Object_SetPosition, 0x01ffb0b1
-	.thumb_set func_01ffb0b8, 0x01ffb0b9
+	.thumb_set Object_GetPositionXYZ, 0x01ffb0b9
 	.thumb_set Object_SetScale, 0x01ffb101
 	.thumb_set Object_SetRotation, 0x01ffb109
 	.thumb_set Object_GetMatrix, 0x01ffb111
-	.set func_01ffb160, 0x01ffb160
-	.type func_01ffb160, %function
-	.set func_01ffb174, 0x01ffb174
-	.type func_01ffb174, %function
+	.set Math_Lerp, 0x01ffb160
+	.type Math_Lerp, %function
+	.set VEC_Lerp, 0x01ffb174
+	.type VEC_Lerp, %function
 	.set Math_LerpToward, 0x01ffb20c
 	.type Math_LerpToward, %function
 	.set Math_StepToward, 0x01ffb23c
 	.type Math_StepToward, %function
 	.set Math_DivHW, 0x01ffb258
 	.type Math_DivHW, %function
-	.set func_01ffb294, 0x01ffb294
-	.type func_01ffb294, %function
+	.set Math_ModHW, 0x01ffb294
+	.type Math_ModHW, %function
 	.set VEC_Scale, 0x01ffbb10
 	.type VEC_Scale, %function
 	.set func_01ffbb80, 0x01ffbb80
@@ -507,8 +507,8 @@
 	.thumb_set func_0205e9f4, 0x0205e9f5
 	.thumb_set func_0205eaec, 0x0205eaed
 	.thumb_set func_0206d688, 0x0206d689
-	.set func_0206ea88, 0x0206ea88
-	.type func_0206ea88, %function
+	.set MTX_MultVec33, 0x0206ea88
+	.type MTX_MultVec33, %function
 	.set MTX_Identity43_, 0x0206eb04
 	.type MTX_Identity43_, %function
 	.set MTX_Concat43, 0x0206f03c
@@ -530,8 +530,8 @@
 	.thumb_set func_0206fc40, 0x0206fc41
 	.thumb_set func_02070348, 0x02070349
 	.thumb_set func_0207035c, 0x0207035d
-	.thumb_set func_02070abc, 0x02070abd
-	.thumb_set func_02070ad8, 0x02070ad9
+	.thumb_set G2x_SetBlendAlpha_, 0x02070abd
+	.thumb_set G2x_SetBlendBrightness_, 0x02070ad9
 	.thumb_set func_02070af4, 0x02070af5
 	.thumb_set func_02071350, 0x02071351
 	.thumb_set func_0207187c, 0x0207187d

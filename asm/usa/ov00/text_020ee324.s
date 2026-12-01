@@ -3956,7 +3956,7 @@ ov00_func_020f07b0: @ 0x020f07b0
 	movs r1, #0
 	movs r2, #4
 	movs r3, #6
-	bl func_02070abc
+	bl G2x_SetBlendAlpha_
 .Lov00_020f0860:
 	adds r0, r4, #0
 	bl ov00_func_020f0a34
@@ -5876,7 +5876,7 @@ ov00_func_020f16fc: @ 0x020f16fc
 	str r0, [sp]
 	ldr r0, ov00_data_020f18fc @ =0x04000050
 	movs r1, #2
-	bl func_02070abc
+	bl G2x_SetBlendAlpha_
 .Lov00_020f178a:
 	ldr r0, [r5, #0x10]
 	adds r1, r0, #0

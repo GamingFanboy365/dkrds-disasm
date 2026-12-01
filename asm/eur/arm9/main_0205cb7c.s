@@ -4395,7 +4395,7 @@ func_0205eb8c: @ 0x0205eb8c
 	movs r0, #0xe
 	movs r1, #1
 	movs r2, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	beq .L0205ec8a
 	movs r5, #1
@@ -4408,7 +4408,7 @@ func_0205eb8c: @ 0x0205eb8c
 	adds r0, r4, #0
 	adds r1, r6, #0
 	adds r2, r7, #0
-	bl func_020772f4
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bne .L0205ec76
 .L0205ec8a:
@@ -6171,7 +6171,7 @@ func_0205fa24: @ 0x0205fa24
 	add r1, sp, #0
 	add r2, sp, #4
 	add r3, sp, #8
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	ldr r1, [sp]
 	ldr r2, [sp, #4]
 	ldr r3, [sp, #8]
@@ -7850,7 +7850,7 @@ func_020606a0: @ 0x020606a0
 	bl func_02074844
 	adds r5, #0x20
 	adds r0, r5, #0
-	bl func_02074b78
+	bl OS_WakeupThreadDirect
 	adds r0, r7, #0
 	add sp, #0xc
 	pop {r4, r5, r6, r7}

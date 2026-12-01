@@ -2115,7 +2115,7 @@ func_0205d8a0: @ 0x0205d8a0
 	movs r0, #0xe
 	movs r1, #1
 	movs r2, #0
-	bl func_02075bf8
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	beq .L0205d90c
 	movs r5, #1
@@ -2128,7 +2128,7 @@ func_0205d8a0: @ 0x0205d8a0
 	adds r0, r4, #0
 	adds r1, r6, #0
 	adds r2, r7, #0
-	bl func_02075bf8
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bne .L0205d8f8
 .L0205d90c:
@@ -3478,7 +3478,7 @@ func_0205e334: @ 0x0205e334
 	add r1, sp, #0
 	add r2, sp, #4
 	add r3, sp, #8
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	ldr r1, [sp]
 	ldr r2, [sp, #4]
 	ldr r3, [sp, #8]
@@ -3962,7 +3962,7 @@ func_0205e6f8: @ 0x0205e6f8
 	adds r0, r6, #0
 	movs r1, #0x15
 	adds r3, #1
-	bl func_020727b0
+	bl OS_SNPrintf
 	add sp, #0x40
 	pop {r4, r5, r6, pc}
 data_0205e754: @ 0x0205e754
@@ -5157,7 +5157,7 @@ func_0205efb0: @ 0x0205efb0
 	bl func_02073154
 	adds r5, #0x20
 	adds r0, r5, #0
-	bl func_02073488
+	bl OS_WakeupThreadDirect
 	adds r0, r7, #0
 	add sp, #0xc
 	pop {r4, r5, r6, r7}
@@ -6179,7 +6179,7 @@ func_0205f700: @ 0x0205f700
 	str r0, [r6, #0x1c]
 	ldr r0, data_0205f7d4 @ =0x0000010c
 	adds r0, r5, r0
-	bl func_02073440
+	bl OS_WakeupThread
 	ldr r0, [sp, #4]
 	blx OS_RestoreInterrupts
 	movs r0, #1
@@ -6233,7 +6233,7 @@ func_0205f7d8: @ 0x0205f7d8
 .L0205f80a:
 	ldr r0, data_0205f8bc @ =0x0000010c
 	adds r0, r4, r0
-	bl func_0207340c
+	bl OS_SleepThread
 	adds r0, r5, #0
 	bl func_020609b0
 	cmp r0, #0
@@ -6451,7 +6451,7 @@ func_0205f950: @ 0x0205f950
 	b .L0205f9a6
 .L0205f99e:
 	movs r0, #0xa
-	bl func_020735a8
+	bl OS_Sleep
 	b .L0205f970
 .L0205f9a6:
 	movs r1, #0x73
@@ -7191,7 +7191,7 @@ func_0205fe28: @ 0x0205fe28
 	strh r2, [r0, r1]
 	ldr r1, data_0205ff04 @ =0x00000104
 	adds r0, r0, r1
-	bl func_02073440
+	bl OS_WakeupThread
 	adds r0, r4, #0
 	add sp, #0xc
 	pop {r4, r5, r6, r7}
@@ -7427,7 +7427,7 @@ func_02060054: @ 0x02060054
 .L020600a0:
 	ldr r0, data_020600c0 @ =0x00000104
 	adds r0, r4, r0
-	bl func_0207340c
+	bl OS_SleepThread
 	b .L02060076
 .L020600aa:
 	ldr r0, [sp, #0xc]
@@ -7933,7 +7933,7 @@ func_020603f0: @ 0x020603f0
 	ldr r1, [r5, #0x64]
 	ldr r0, data_020604a8 @ =0x0000010c
 	adds r0, r1, r0
-	bl func_02073440
+	bl OS_WakeupThread
 	ldr r0, [r5, #0x64]
 	bl func_02060380
 	b .L0206046e
@@ -8294,7 +8294,7 @@ func_020606ec: @ 0x020606ec
 	movs r5, #0x64
 .L0206070c:
 	adds r0, r5, #0
-	bl func_020735a8
+	bl OS_Sleep
 	bl func_02060614
 	cmp r0, r4
 	beq .L0206070c
@@ -8352,7 +8352,7 @@ func_02060760: @ 0x02060760
 	cmp r0, #0x12
 	beq .L02060792
 	movs r0, #0xa
-	bl func_020735a8
+	bl OS_Sleep
 	b .L02060792
 .L02060788:
 	ldr r0, data_020607a4 @ =0x020d2efc

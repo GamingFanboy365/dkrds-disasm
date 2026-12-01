@@ -1676,8 +1676,8 @@ _s32_div_f: @ 0x0208ad74
 	rsbne r1, r1, #0
 	bx lr
 
-	arm_func_start func_0208af80
-func_0208af80: @ 0x0208af80
+	arm_func_start _u32_div_f
+_u32_div_f: @ 0x0208af80
 	cmp r1, #0
 	bxeq lr
 

@@ -1813,7 +1813,7 @@ ov05_func_0213a544: @ 0x0213a544
 	adds r0, r4, r0
 	bl OS_UnlockMutex
 	movs r0, #0xa
-	bl func_02074c98
+	bl OS_Sleep
 	movs r0, #1
 	pop {r4, pc}
 ov05_data_0213a590: @ 0x0213a590
@@ -1911,7 +1911,7 @@ ov05_func_0213a5e8: @ 0x0213a5e8
 	bl func_02074844
 	ldr r0, ov05_data_0213a668 @ =0x00001b34
 	adds r0, r5, r0
-	bl func_02074b78
+	bl OS_WakeupThreadDirect
 .Lov05_0213a64c:
 	add sp, #0xc
 	pop {r4, r5, pc}
@@ -3305,7 +3305,7 @@ ov05_data_0213af58: @ 0x0213af58
 	ldr r0, [r4]
 	bl ov05_func_0213a15c
 	adds r0, r7, #0
-	bl func_02074c98
+	bl OS_Sleep
 	bl ov05_func_0213a852
 
 	thumb_func_start ov05_func_0213b1ca
@@ -3422,7 +3422,7 @@ ov05_func_0213b264: @ 0x0213b264
 	ldr r1, [r0]
 	ldr r0, ov05_data_0213b2b0 @ =0x0000111c
 	adds r0, r1, r0
-	bl func_02074b78
+	bl OS_WakeupThreadDirect
 .Lov05_0213b2a4:
 	add sp, #0xc
 	pop {pc}
@@ -4058,7 +4058,7 @@ ov05_func_0213b73c: @ 0x0213b73c
 	adds r7, r3, #0
 	adds r0, r4, #0
 	movs r1, #3
-	blx func_0208af80
+	blx _u32_div_f
 	cmp r1, #0
 	beq .Lov05_0213b758
 	movs r5, #4
@@ -4068,7 +4068,7 @@ ov05_func_0213b73c: @ 0x0213b73c
 .Lov05_0213b75a:
 	adds r0, r4, #0
 	movs r1, #3
-	blx func_0208af80
+	blx _u32_div_f
 	lsls r0, r0, #2
 	adds r0, r0, r5
 	ldr r1, [sp]

@@ -23,7 +23,7 @@ ov05_func_02136400: @ 0x02136400
 	adds r0, r7, #0
 	movs r1, #0xe
 	ldr r2, ov05_data_021365b4 @ =0x02142f70
-	bl func_020727b0
+	bl OS_SNPrintf
 	b .Lov05_02136440
 .Lov05_02136430:
 	ldr r3, [r4, #8]
@@ -32,14 +32,14 @@ ov05_func_02136400: @ 0x02136400
 	adds r0, r7, #0
 	movs r1, #0xe
 	ldr r2, ov05_data_021365b4 @ =0x02142f70
-	bl func_020727b0
+	bl OS_SNPrintf
 .Lov05_02136440:
 	adds r0, r7, #0
 	adds r0, #0xe
 	movs r1, #7
 	ldr r2, ov05_data_021365b8 @ =0x02142f78
 	ldrh r3, [r4, #0x10]
-	bl func_020727b0
+	bl OS_SNPrintf
 	ldr r0, ov05_data_021365bc @ =0x027ffe0c
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -97,7 +97,7 @@ ov05_func_02136400: @ 0x02136400
 	ldr r2, ov05_data_021365c4 @ =0x02142f80
 	add r3, sp, #0x3c
 	ldrb r3, [r3]
-	bl func_020727b0
+	bl OS_SNPrintf
 	add r0, sp, #0x40
 	adds r1, r7, #0
 	adds r1, #0x7e
@@ -111,7 +111,7 @@ ov05_func_02136400: @ 0x02136400
 	movs r1, #5
 	ldr r2, ov05_data_021365c8 @ =0x02142f88
 	ldrb r3, [r3, #2]
-	bl func_020727b0
+	bl OS_SNPrintf
 	add r0, sp, #0x20
 	bl func_02079300
 	cmp r0, #0
@@ -140,7 +140,7 @@ ov05_func_02136400: @ 0x02136400
 	movs r1, #0xd
 	ldr r2, ov05_data_021365cc @ =0x02142f94
 	ldr r3, [sp, #0x20]
-	bl func_020727b0
+	bl OS_SNPrintf
 	blx OS_DisableInterrupts
 	str r0, [sp, #0x14]
 	bl func_0206a81c
@@ -173,7 +173,7 @@ ov05_func_02136400: @ 0x02136400
 	adds r0, #0x6f
 	movs r1, #0xe
 	ldr r2, ov05_data_021365d0 @ =0x02142fb0
-	bl func_020727b0
+	bl OS_SNPrintf
 	add r0, sp, #0x18
 	bl func_0206a7c8
 	adds r4, r0, #0
@@ -1034,7 +1034,7 @@ ov05_func_02136b94: @ 0x02136b94
 	adds r1, r2, #0
 	ldr r2, ov05_data_02136bf4 @ =0x0214311c
 	adds r3, r7, #0
-	bl func_020727b0
+	bl OS_SNPrintf
 	cmp r0, r5
 	beq .Lov05_02136be2
 	movs r0, #1
@@ -1115,7 +1115,7 @@ ov05_func_02136bf8: @ 0x02136bf8
 	adds r1, r3, #0
 	adds r2, r6, #0
 	ldr r3, [sp]
-	bl func_020727b0
+	bl OS_SNPrintf
 	ldr r1, [r4, #4]
 	adds r0, r1, r0
 	str r0, [r4, #4]
@@ -1205,7 +1205,7 @@ ov05_func_02136cb4: @ 0x02136cb4
 	adds r1, r5, #1
 	ldr r2, ov05_data_02136d44 @ =0x0214312c
 	ldr r3, [sp, #4]
-	bl func_020727b0
+	bl OS_SNPrintf
 	strb r7, [r6, r0]
 	ldr r0, [r4, #4]
 	adds r0, r0, r5
@@ -1271,7 +1271,7 @@ ov05_func_02136d4c: @ 0x02136d4c
 	adds r2, r6, #0
 	ldr r3, ov05_data_02136dd4 @ =0x00001128
 	ldr r3, [r5, r3]
-	bl func_020727b0
+	bl OS_SNPrintf
 	ldr r1, [r4, #4]
 	adds r0, r1, r0
 	str r0, [r4, #4]
@@ -1813,7 +1813,7 @@ ov05_func_021371c4: @ 0x021371c4
 	adds r0, r4, r0
 	bl OS_UnlockMutex
 	movs r0, #0xa
-	bl func_020735a8
+	bl OS_Sleep
 	movs r0, #1
 	pop {r4, pc}
 ov05_data_02137210: @ 0x02137210
@@ -1911,7 +1911,7 @@ ov05_func_02137268: @ 0x02137268
 	bl func_02073154
 	ldr r0, ov05_data_021372e8 @ =0x00001b34
 	adds r0, r5, r0
-	bl func_02073488
+	bl OS_WakeupThreadDirect
 .Lov05_021372cc:
 	add sp, #0xc
 	pop {r4, r5, pc}
@@ -1960,7 +1960,7 @@ ov05_func_021372f4: @ 0x021372f4
 	add r0, sp, #0
 	movs r1, #7
 	ldr r2, ov05_data_02137358 @ =0x02143204
-	bl func_020727b0
+	bl OS_SNPrintf
 	adds r0, r4, #0
 	ldr r1, ov05_data_0213735c @ =0x02143208
 	add r2, sp, #0
@@ -3305,7 +3305,7 @@ ov05_data_02137bd8: @ 0x02137bd8
 	ldr r0, [r4]
 	bl ov05_func_02136ddc
 	adds r0, r7, #0
-	bl func_020735a8
+	bl OS_Sleep
 	bl ov05_func_021374d2
 
 	thumb_func_start ov05_func_02137e4a
@@ -3422,7 +3422,7 @@ ov05_func_02137ee4: @ 0x02137ee4
 	ldr r1, [r0]
 	ldr r0, ov05_data_02137f30 @ =0x0000111c
 	adds r0, r1, r0
-	bl func_02073488
+	bl OS_WakeupThreadDirect
 .Lov05_02137f24:
 	add sp, #0xc
 	pop {pc}
@@ -4058,7 +4058,7 @@ ov05_func_021383bc: @ 0x021383bc
 	adds r7, r3, #0
 	adds r0, r4, #0
 	movs r1, #3
-	blx func_02089880
+	blx _u32_div_f
 	cmp r1, #0
 	beq .Lov05_021383d8
 	movs r5, #4
@@ -4068,7 +4068,7 @@ ov05_func_021383bc: @ 0x021383bc
 .Lov05_021383da:
 	adds r0, r4, #0
 	movs r1, #3
-	blx func_02089880
+	blx _u32_div_f
 	lsls r0, r0, #2
 	adds r0, r0, r5
 	ldr r1, [sp]

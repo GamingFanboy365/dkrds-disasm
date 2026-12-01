@@ -4165,8 +4165,8 @@ func_0206e930: @ 0x0206e930
 	add sp, sp, #0x18
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_0206ea88
-func_0206ea88: @ 0x0206ea88
+	arm_func_start MTX_MultVec33
+MTX_MultVec33: @ 0x0206ea88
 	push {r4, r5, r6, lr}
 	ldr r4, [r1, #0xc]
 	ldm r0, {r3, ip}
@@ -5594,8 +5594,8 @@ FX_Mul: @ 0x0206fa3c
 	orr r0, r0, r1, lsl #20
 	bx lr
 
-	arm_func_start func_0206fa54
-func_0206fa54: @ 0x0206fa54
+	arm_func_start FX_Mul32x64c
+FX_Mul32x64c: @ 0x0206fa54
 	push {r3, lr}
 	asr r3, r0, #0x1f
 	umull lr, ip, r1, r0
@@ -7754,8 +7754,8 @@ func_02070a8c: @ 0x02070a8c
 data_02070ab8: @ 0x02070ab8
 	.word 0x04001000
 
-	thumb_func_start func_02070abc
-func_02070abc: @ 0x02070abc
+	thumb_func_start G2x_SetBlendAlpha_
+G2x_SetBlendAlpha_: @ 0x02070abc
 	push {r3, r4}
 	movs r4, #0x40
 	orrs r4, r1
@@ -7771,8 +7771,8 @@ func_02070abc: @ 0x02070abc
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start func_02070ad8
-func_02070ad8: @ 0x02070ad8
+	thumb_func_start G2x_SetBlendBrightness_
+G2x_SetBlendBrightness_: @ 0x02070ad8
 	cmp r2, #0
 	bge .L02070ae8
 	movs r3, #0xc0
@@ -7819,8 +7819,8 @@ func_02070af4: @ 0x02070af4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02070b28
-func_02070b28: @ 0x02070b28
+	thumb_func_start G2x_ChangeBlendBrightness_
+G2x_ChangeBlendBrightness_: @ 0x02070b28
 	push {r3, r4}
 	ldrh r2, [r0]
 	cmp r1, #0

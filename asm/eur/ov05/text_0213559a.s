@@ -7315,7 +7315,7 @@ ov05_func_02138fbc: @ 0x02138fbc
 	adds r0, r0, r7
 	bl OS_UnlockMutex
 	ldr r0, ov05_data_02139198 @ =0x00001388
-	bl func_02074c98
+	bl OS_Sleep
 	bl OS_GetTick
 	adds r2, r1, #0
 	subs r1, r0, r6
@@ -7725,7 +7725,7 @@ ov05_func_021393cc: @ 0x021393cc
 	ldr r1, [r0]
 	ldr r0, ov05_data_02139434 @ =0x00001318
 	adds r0, r1, r0
-	bl func_02074b78
+	bl OS_WakeupThreadDirect
 .Lov05_02139420:
 	add sp, #8
 	pop {r4, pc}

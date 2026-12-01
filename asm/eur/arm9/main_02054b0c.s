@@ -1554,7 +1554,7 @@ func_020555d8: @ 0x020555d8
 	ble .L02055706
 	ldr r0, data_0205589c @ =0x04000050
 	movs r1, #9
-	bl func_020721c8
+	bl G2x_SetBlendBrightness_
 .L02055706:
 	ldr r0, data_02055898 @ =0x027e0be0
 	movs r1, #1
@@ -1566,7 +1566,7 @@ func_020555d8: @ 0x020555d8
 	ble .L02055720
 	ldr r0, data_020558a0 @ =0x04001050
 	movs r1, #0x1f
-	bl func_020721c8
+	bl G2x_SetBlendBrightness_
 .L02055720:
 	ldr r0, [r5, #0x18]
 	cmp r0, #0
@@ -2124,12 +2124,12 @@ func_02055af4: @ 0x02055af4
 	adds r0, r7, #0
 	adds r1, r6, #0
 	adds r2, r4, #0
-	blx func_02071144
+	blx FX_Mul32x64c
 	adds r7, r0, #0
 	ldr r0, [sp]
 	adds r1, r6, #0
 	adds r2, r4, #0
-	blx func_02071144
+	blx FX_Mul32x64c
 	ldr r1, [sp, #0x14]
 	adds r0, r7, #0
 	blx FX_Mul
@@ -2862,7 +2862,7 @@ func_0205604c: @ 0x0205604c
 	adds r2, r1, #0
 	adds r0, r4, #0
 	adds r1, r3, #0
-	blx func_02071144
+	blx FX_Mul32x64c
 	adds r4, r0, #0
 .L02056104:
 	movs r2, #1

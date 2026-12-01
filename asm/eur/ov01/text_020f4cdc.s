@@ -933,14 +933,14 @@ ov01_data_020f548c: @ 0x020f548c
 	movs r1, #0
 	movs r2, #0xf
 	movs r3, #0xb
-	bl func_020721ac
+	bl G2x_SetBlendAlpha_
 	movs r0, #4
 	str r0, [sp]
 	ldr r0, ov01_data_020f575c @ =0x04001050
 	movs r1, #1
 	movs r2, #0x1e
 	movs r3, #0xc
-	bl func_020721ac
+	bl G2x_SetBlendAlpha_
 	cmp r6, #0
 	beq .Lov01_020f54c4
 	movs r0, #0xd2
@@ -2236,13 +2236,13 @@ ov01_func_020f6834: @ 0x020f6834
 	ldr r0, ov01_data_020f6938 @ =0x04000050
 	ldr r2, [r4, r2]
 	movs r1, #0x1f
-	bl func_020721c8
+	bl G2x_SetBlendBrightness_
 	movs r2, #0xee
 	lsls r2, r2, #2
 	ldr r0, ov01_data_020f693c @ =0x04001050
 	ldr r2, [r4, r2]
 	movs r1, #0x1f
-	bl func_020721c8
+	bl G2x_SetBlendBrightness_
 .Lov01_020f6862:
 	movs r1, #0xee
 	lsls r1, r1, #2
@@ -2340,13 +2340,13 @@ ov01_func_020f6834: @ 0x020f6834
 	ldr r1, [r4, r1]
 	ldr r0, ov01_data_020f6938 @ =0x04000050
 	asrs r1, r1, #0xc
-	bl func_02072218
+	bl G2x_ChangeBlendBrightness_
 	movs r1, #0xee
 	lsls r1, r1, #2
 	ldr r1, [r4, r1]
 	ldr r0, ov01_data_020f693c @ =0x04001050
 	asrs r1, r1, #0xc
-	bl func_02072218
+	bl G2x_ChangeBlendBrightness_
 	add sp, #8
 	pop {r3, r4, r5, pc}
 ov01_data_020f6938: @ 0x020f6938
@@ -4281,7 +4281,7 @@ ov01_func_020f780c: @ 0x020f780c
 	movs r1, #1
 	movs r2, #0x14
 	movs r3, #0xa
-	bl func_020721ac
+	bl G2x_SetBlendAlpha_
 .Lov01_020f7864:
 	movs r0, #0xd3
 	lsls r0, r0, #2
@@ -4639,7 +4639,7 @@ ov01_func_020f7a58: @ 0x020f7a58
 	str r1, [r5, r0]
 	ldr r0, [r5, #0x10]
 	movs r1, #8
-	blx func_01ffb294
+	blx Math_ModHW
 	movs r1, #0x13
 	lsls r1, r1, #6
 	strb r0, [r5, r1]
@@ -6036,7 +6036,7 @@ ov01_func_020f8434: @ 0x020f8434
 	adds3 r2, r2, 4
 	ldr r0, [sp, #0x1c]
 	ldr r2, [r4, r2]
-	blx func_02071144
+	blx FX_Mul32x64c
 	ldr r1, [r4, #0x20]
 	movs r2, #0x96
 	adds r0, r1, r0
@@ -6046,7 +6046,7 @@ ov01_func_020f8434: @ 0x020f8434
 	adds3 r2, r2, 4
 	ldr r0, [sp, #0x20]
 	ldr r2, [r4, r2]
-	blx func_02071144
+	blx FX_Mul32x64c
 	ldr r1, [r4, #0x24]
 	movs r2, #0x96
 	adds r0, r1, r0
@@ -6056,7 +6056,7 @@ ov01_func_020f8434: @ 0x020f8434
 	adds3 r2, r2, 4
 	ldr r0, [sp, #0x24]
 	ldr r2, [r4, r2]
-	blx func_02071144
+	blx FX_Mul32x64c
 	ldr r1, [r4, #0x28]
 	adds r0, r1, r0
 	b .Lov01_020f864c

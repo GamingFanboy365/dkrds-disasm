@@ -1150,7 +1150,7 @@ func_0203cd00: @ 0x0203cd00
 	add r0, sp, #0x48
 	add r1, sp, #0xc
 	adds r2, r0, #0
-	blx func_0206ea88
+	blx MTX_MultVec33
 	movs r6, #0
 	cmp r4, #0
 	ble .L0203cdb8
@@ -1988,12 +1988,12 @@ func_0203d624: @ 0x0203d624
 	add r1, sp, #0xc
 	add r2, sp, #0x10
 	add r3, sp, #0x14
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	adds r0, r5, #0
 	add r1, sp, #0x18
 	add r2, sp, #0x1c
 	add r3, sp, #0x20
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	adds r0, r4, #0
 	add r1, sp, #0x18
 	bl func_02011144
@@ -2054,12 +2054,12 @@ func_0203d6c8: @ 0x0203d6c8
 	add r1, sp, #0xc
 	add r2, sp, #0x10
 	add r3, sp, #0x14
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	adds r0, r4, #0
 	add r1, sp, #0x18
 	add r2, sp, #0x1c
 	add r3, sp, #0x20
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	adds r0, r5, #0
 	add r1, sp, #0x18
 	bl func_02011144
@@ -2256,12 +2256,12 @@ func_0203d864: @ 0x0203d864
 	add r1, sp, #0x18
 	add r2, sp, #0x1c
 	add r3, sp, #0x20
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	adds r0, r4, #0
 	add r1, sp, #0xc
 	add r2, sp, #0x10
 	add r3, sp, #0x14
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	adds r0, r5, #0
 	add r1, sp, #0xc
 	bl func_02011144
@@ -2327,12 +2327,12 @@ func_0203d8f8: @ 0x0203d8f8
 	add r1, sp, #0x18
 	add r2, sp, #0x1c
 	add r3, sp, #0x20
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	adds r0, r5, #0
 	add r1, sp, #0xc
 	add r2, sp, #0x10
 	add r3, sp, #0x14
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	add r0, sp, #0xc
 	add r1, sp, #0x18
 	add r2, sp, #0

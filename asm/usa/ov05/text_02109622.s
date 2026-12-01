@@ -7000,7 +7000,7 @@ ov05_func_0210c944: @ 0x0210c944
 	ldr r2, [r0]
 	ldrh r0, [r0, #4]
 	muls r0, r2, r0
-	blx func_02089880
+	blx _u32_div_f
 	adds r0, r1, #0
 	pop {r3, pc}
 	.byte 0x00, 0x00

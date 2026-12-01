@@ -7007,8 +7007,8 @@ func_02070020: @ 0x02070020
 	add sp, sp, #0x18
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_02070178
-func_02070178: @ 0x02070178
+	arm_func_start MTX_MultVec33
+MTX_MultVec33: @ 0x02070178
 	push {r4, r5, r6, lr}
 	ldr r4, [r1, #0xc]
 	ldm r0, {r3, ip}

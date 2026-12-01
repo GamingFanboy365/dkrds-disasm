@@ -2908,7 +2908,7 @@ ov02_data_020fe59c: @ 0x020fe59c
 .Lov02_020fe6c4:
 	adds3 r0, r0, 5
 	movs r1, #6
-	blx func_01ffb294
+	blx Math_ModHW
 	adds r1, r5, #0
 	adds r1, #0xb8
 	str r0, [r1]
@@ -5849,7 +5849,7 @@ ov02_func_020ffcd8: @ 0x020ffcd8
 	ldr r0, ov02_data_020ffddc @ =0x04000050
 	movs r1, #1
 	movs r2, #0
-	bl func_020721c8
+	bl G2x_SetBlendBrightness_
 	ldr r0, ov02_data_020ffde0 @ =0x020d3548
 	movs r1, #0x57
 	ldr r0, [r0]
@@ -6191,7 +6191,7 @@ ov02_func_02100028: @ 0x02100028
 	ldr r0, ov02_data_02100044 @ =0x04000050
 	movs r1, #0
 	movs r2, #0xf
-	bl func_020721ac
+	bl G2x_SetBlendAlpha_
 	pop {r3, pc}
 ov02_data_02100044: @ 0x02100044
 	.word 0x04000050

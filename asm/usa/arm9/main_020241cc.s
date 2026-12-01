@@ -234,7 +234,7 @@ func_02024368: @ 0x02024368
 	pop {r4, pc}
 .L0202437c:
 	movs r1, #0x1e
-	blx func_01ffb294
+	blx Math_ModHW
 	str r0, [r4, #0x48]
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1959,7 +1959,7 @@ func_02025160: @ 0x02025160
 	add r1, sp, #0xc
 	add r2, sp, #0x10
 	add r3, sp, #0x14
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	ldr r1, [sp, #0x10]
 	ldr r0, data_020251bc @ =0x00001ccd
 	add r2, sp, #0
@@ -2770,7 +2770,7 @@ func_02025788: @ 0x02025788
 	adds r1, #0x20
 	adds r2, #0x24
 	adds r3, #0x28
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	ldr r2, data_02025928 @ =0x027e0ba8
 	movs r0, #1
 	ldr r2, [r2]
@@ -3048,7 +3048,7 @@ func_020259a4: @ 0x020259a4
 	adds r1, #0x20
 	adds r2, #0x24
 	adds r3, #0x28
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	adds r0, r5, #0
 	ldr r1, [sp, #0x6c]
 	adds r0, #0xf4
@@ -4742,7 +4742,7 @@ func_020266d0: @ 0x020266d0
 	ldr r0, [r5, r1]
 	adds3 r1, r1, 4
 	ldr r1, [r5, r1]
-	blx func_01ffb294
+	blx Math_ModHW
 	cmp r0, #0
 	beq .L02026726
 	b .L0202682a
@@ -4766,7 +4766,7 @@ func_020266d0: @ 0x020266d0
 	add r1, sp, #0x2c
 	add r2, sp, #0x30
 	add r3, sp, #0x34
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	movs r2, #0x16
 	lsls r2, r2, #4
 	subs r1, r2, #4
@@ -5873,7 +5873,7 @@ func_02026f4c: @ 0x02026f4c
 	adds r0, r5, #0
 	adds r2, r1, #0
 	adds r3, r1, #0
-	blx func_01ffc5f4
+	blx G3B_Vtx
 	ldr r1, [sp, #0x1c]
 	adds r0, r5, #0
 	bl func_02070f00
@@ -5902,7 +5902,7 @@ func_02026f4c: @ 0x02026f4c
 	subs r3, r7, r3
 	lsls r3, r3, #0x10
 	asrs r3, r3, #0x10
-	blx func_01ffc5f4
+	blx G3B_Vtx
 	ldrh r1, [r6]
 	adds r0, r5, #0
 	bl func_02070f00
@@ -5910,7 +5910,7 @@ func_02026f4c: @ 0x02026f4c
 	ldr r2, [sp, #0x28]
 	adds r0, r5, #0
 	adds r3, r1, #0
-	blx func_01ffc5f4
+	blx G3B_Vtx
 	adds r0, r5, #0
 	bl func_02071100
 	ldr r0, [sp, #0x20]
@@ -6206,7 +6206,7 @@ func_02027160: @ 0x02027160
 	ldrsh r2, [r7, r2]
 	ldrsh r3, [r7, r3]
 	adds r0, r5, #0
-	blx func_01ffc5f4
+	blx G3B_Vtx
 	movs r1, #6
 	movs r2, #8
 	movs r3, #0xa
@@ -6214,7 +6214,7 @@ func_02027160: @ 0x02027160
 	ldrsh r2, [r7, r2]
 	ldrsh r3, [r7, r3]
 	adds r0, r5, #0
-	blx func_01ffc5f4
+	blx G3B_Vtx
 	ldrh r1, [r6, #0x10]
 	adds r0, r5, #0
 	bl func_02070f00
@@ -6225,7 +6225,7 @@ func_02027160: @ 0x02027160
 	ldrsh r2, [r6, r2]
 	ldrsh r3, [r6, r3]
 	adds r0, r5, #0
-	blx func_01ffc5f4
+	blx G3B_Vtx
 	movs r1, #0
 	movs r2, #2
 	movs r3, #4
@@ -6233,7 +6233,7 @@ func_02027160: @ 0x02027160
 	ldrsh r2, [r6, r2]
 	ldrsh r3, [r6, r3]
 	adds r0, r5, #0
-	blx func_01ffc5f4
+	blx G3B_Vtx
 	adds r0, r5, #0
 	bl func_02071100
 .L020272a8:

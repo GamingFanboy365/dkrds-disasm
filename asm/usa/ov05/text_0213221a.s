@@ -5251,7 +5251,7 @@ ov05_func_02134d24: @ 0x02134d24
 	ldr r3, [r6, r3]
 	add r0, sp, #0x10
 	movs r1, #0xc
-	bl func_020727b0
+	bl OS_SNPrintf
 	bl ov05_func_0213503c
 	adds r6, r0, #0
 	bl ov05_func_0213503c
@@ -7315,7 +7315,7 @@ ov05_func_02135c3c: @ 0x02135c3c
 	adds r0, r0, r7
 	bl OS_UnlockMutex
 	ldr r0, ov05_data_02135e18 @ =0x00001388
-	bl func_020735a8
+	bl OS_Sleep
 	bl OS_GetTick
 	adds r2, r1, #0
 	subs r1, r0, r6
@@ -7725,7 +7725,7 @@ ov05_func_0213604c: @ 0x0213604c
 	ldr r1, [r0]
 	ldr r0, ov05_data_021360b4 @ =0x00001318
 	adds r0, r1, r0
-	bl func_02073488
+	bl OS_WakeupThreadDirect
 .Lov05_021360a0:
 	add sp, #8
 	pop {r4, pc}
@@ -7875,7 +7875,7 @@ ov05_func_021361a0: @ 0x021361a0
 	movs r1, #0x21
 	ldr r2, ov05_data_021363b8 @ =0x02142ec0
 	movs r3, #1
-	bl func_020727b0
+	bl OS_SNPrintf
 	add r0, sp, #4
 	bl strlen
 	adds r3, r0, #0
@@ -8091,7 +8091,7 @@ ov05_func_021361a0: @ 0x021361a0
 	movs r1, #0x21
 	ldr r2, ov05_data_021363f4 @ =0x02142f3c
 	movs r3, #1
-	bl func_020727b0
+	bl OS_SNPrintf
 	adds r0, r5, #0
 	ldr r1, ov05_data_021363f8 @ =0x02142f54
 	add r2, sp, #4

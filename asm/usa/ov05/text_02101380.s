@@ -1535,7 +1535,7 @@ ov05_func_02101ea4: @ 0x02101ea4
 	ldr r3, ov05_data_02101ea8 @ =0x020735a9
 	bx r3
 ov05_data_02101ea8: @ 0x02101ea8
-	.word func_020735a8
+	.word OS_Sleep
 
 	thumb_func_start ov05_func_02101eac
 ov05_func_02101eac: @ 0x02101eac
@@ -7136,7 +7136,7 @@ ov05_func_0210486c: @ 0x0210486c
 .Lov05_0210487a:
 	bl func_02082348
 	movs r1, #0x3e
-	blx func_02089880
+	blx _u32_div_f
 	ldrsb r0, [r7, r1]
 	strb r0, [r5, r4]
 	adds3 r4, r4, 1

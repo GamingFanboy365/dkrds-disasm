@@ -1885,7 +1885,7 @@ ov05_func_02122d78: @ 0x02122d78
 	push {lr}
 	sub sp, #4
 	movs r0, #0xa
-	bl func_020735a8
+	bl OS_Sleep
 	bl ov05_func_02122bd0
 	bl ov05_func_02122d4c
 	bl ov05_func_02122d48
@@ -2306,7 +2306,7 @@ ov05_func_021230c8: @ 0x021230c8
 	push {lr}
 	sub sp, #4
 	movs r0, #0xa
-	bl func_020735a8
+	bl OS_Sleep
 	bl ov05_func_02122ef8
 	bl ov05_func_0212309c
 	bl ov05_func_02123098
@@ -2913,7 +2913,7 @@ ov05_func_02123578: @ 0x02123578
 	push {lr}
 	sub sp, #4
 	movs r0, #0xa
-	bl func_020735a8
+	bl OS_Sleep
 	bl ov05_func_021233d0
 	bl ov05_func_0212354c
 	bl ov05_func_02123548

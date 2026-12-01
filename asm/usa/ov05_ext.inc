@@ -146,8 +146,8 @@
 	.thumb_set func_02070704, 0x02070705
 	.thumb_set func_02070730, 0x02070731
 	.thumb_set func_02070964, 0x02070965
-	.thumb_set func_02070ad8, 0x02070ad9
-	.thumb_set func_02070b28, 0x02070b29
+	.thumb_set G2x_SetBlendBrightness_, 0x02070ad9
+	.thumb_set G2x_ChangeBlendBrightness_, 0x02070b29
 	.thumb_set func_0207187c, 0x0207187d
 	.thumb_set func_020718b8, 0x020718b9
 	.thumb_set func_020718f4, 0x020718f5
@@ -178,14 +178,14 @@
 	.set OS_ReleaseLockID, 0x020726d8
 	.type OS_ReleaseLockID, %function
 	.thumb_set func_02072780, 0x02072781
-	.thumb_set func_020727b0, 0x020727b1
+	.thumb_set OS_SNPrintf, 0x020727b1
 	.thumb_set func_02073148, 0x02073149
 	.thumb_set func_02073154, 0x02073155
 	.thumb_set func_020733dc, 0x020733dd
 	.thumb_set func_020733fc, 0x020733fd
-	.thumb_set func_02073488, 0x02073489
+	.thumb_set OS_WakeupThreadDirect, 0x02073489
 	.thumb_set func_020735a4, 0x020735a5
-	.thumb_set func_020735a8, 0x020735a9
+	.thumb_set OS_Sleep, 0x020735a9
 	.thumb_set func_020737b8, 0x020737b9
 	.thumb_set func_020737cc, 0x020737cd
 	.thumb_set func_0207382c, 0x0207382d
@@ -355,7 +355,7 @@
 	.type _ll_mul, %function
 	.set _s32_div_f, 0x02089674
 	.type _s32_div_f, %function
-	.set func_02089880, 0x02089880
-	.type func_02089880, %function
+	.set _u32_div_f, 0x02089880
+	.type _u32_div_f, %function
 	.set _ddiv, 0x02089a7c
 	.type _ddiv, %function

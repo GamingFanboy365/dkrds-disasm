@@ -3415,7 +3415,7 @@ func_0202dc88: @ 0x0202dc88
 	add r1, sp, #0x1c
 	adds r0, r5, r0
 	add r2, sp, #0x10
-	blx func_0206ea88
+	blx MTX_MultVec33
 	add r0, sp, #0x10
 	adds r1, r6, #0
 	blx VEC_DotProduct
@@ -3669,7 +3669,7 @@ func_0202ddd8: @ 0x0202ddd8
 	adds r0, r5, r2
 	add r1, sp, #0x44
 	adds r2, r5, r2
-	blx func_0206ea88
+	blx MTX_MultVec33
 .L0202dee2:
 	movs r0, #0x19
 	lsls r0, r0, #6
@@ -3699,7 +3699,7 @@ func_0202ddd8: @ 0x0202ddd8
 	adds r0, r5, r2
 	add r1, sp, #0x14
 	adds r2, r5, r2
-	blx func_0206ea88
+	blx MTX_MultVec33
 .L0202df24:
 	adds r0, r5, #0
 	bl func_0203c024

@@ -655,7 +655,7 @@ func_0200850c: @ 0x0200850c
 	bl func_02070f84
 	ldr r1, data_020085c8 @ =0xbe60c000
 	movs r2, #0x28
-	blx func_02071144
+	blx FX_Mul32x64c
 	adds r6, r0, #0
 	ldr r1, data_020085cc @ =0x921fb544
 	movs r0, #0
@@ -669,7 +669,7 @@ func_0200850c: @ 0x0200850c
 	bl func_02070f84
 	ldr r1, data_020085c8 @ =0xbe60c000
 	movs r2, #0x28
-	blx func_02071144
+	blx FX_Mul32x64c
 	adds r6, r0, #0
 	ldr r1, data_020085d4 @ =0x6de04abc
 	movs r0, #0
@@ -681,7 +681,7 @@ func_0200850c: @ 0x0200850c
 	bl func_02070f84
 	ldr r1, data_020085c8 @ =0xbe60c000
 	movs r2, #0x28
-	blx func_02071144
+	blx FX_Mul32x64c
 	adds r6, r0, #0
 	ldr r0, [r5, #0x48]
 	ldr r1, [r5, #0x44]
@@ -689,7 +689,7 @@ func_0200850c: @ 0x0200850c
 	bl func_02070f84
 	ldr r1, data_020085c8 @ =0xbe60c000
 	movs r2, #0x28
-	blx func_02071144
+	blx FX_Mul32x64c
 	movs r1, #0
 .L020085b2:
 	str r0, [r4]
@@ -1229,7 +1229,7 @@ func_02008960: @ 0x02008960
 	adds r1, #0x1c
 	adds r2, #0x20
 	adds r3, #0x24
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	adds r0, r5, #0
 	adds r0, #0x90
 	str r4, [r0]
@@ -1286,7 +1286,7 @@ func_020089d8: @ 0x020089d8
 	adds r1, #0x1c
 	adds r2, #0x20
 	adds r3, #0x24
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	adds r0, r5, #0
 	adds r0, #0xa0
 	ldr r1, [r0]
@@ -1767,7 +1767,7 @@ func_02008d50: @ 0x02008d50
 	adds r1, #0x1c
 	adds r2, #0x20
 	adds r3, r4, #0
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
@@ -2038,7 +2038,7 @@ func_02008f30: @ 0x02008f30
 	adds r1, #0x1c
 	adds r2, #0x20
 	adds r3, #0x24
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	adds r0, r6, #0
 	adds r0, #0x90
 	str r7, [r0]
@@ -2059,7 +2059,7 @@ func_02008f8c: @ 0x02008f8c
 	adds r1, #0x1c
 	adds r2, #0x20
 	adds r3, #0x24
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	pop {r3, pc}
 
 	thumb_func_start func_02008fa4
@@ -2096,7 +2096,7 @@ func_02008fb4: @ 0x02008fb4
 	adds r1, #0x1c
 	adds r2, #0x20
 	adds r3, #0x24
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	adds r0, r5, #0
 	adds r0, #0x90
 	str r4, [r0]
@@ -2117,7 +2117,7 @@ func_02008ff0: @ 0x02008ff0
 	adds r1, #0x1c
 	adds r2, #0x20
 	adds r3, #0x24
-	bl func_01ffb0b8
+	bl Object_GetPositionXYZ
 	pop {r3, pc}
 
 	thumb_func_start func_02009008

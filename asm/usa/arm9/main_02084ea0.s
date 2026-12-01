@@ -3447,11 +3447,11 @@ func_02086a94: @ 0x02086a94
 	subs3 r5, r5, 1
 	adds r0, r4, #0
 	movs r1, #0xa
-	blx func_02089880
+	blx _u32_div_f
 	strb r1, [r5]
 	adds r0, r4, #0
 	movs r1, #0xa
-	blx func_02089880
+	blx _u32_div_f
 	subs3 r7, r7, 1
 	adds r4, r0, #0
 	cmp r7, #0

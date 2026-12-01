@@ -1791,7 +1791,7 @@ ov05_func_02119bdc: @ 0x02119bdc
 	b .Lov05_02119fc0
 .Lov05_02119c18:
 	ldr r0, ov05_data_02119f68 @ =0x000001f4
-	bl func_02074c98
+	bl OS_Sleep
 	ldr r0, [r6]
 	cmp r0, #0xa
 	bls .Lov05_02119c26
@@ -2998,7 +2998,7 @@ ov05_func_0211a9fc: @ 0x0211a9fc
 	ldr r4, [sp, #0x30]
 .Lov05_0211aa90:
 	movs r0, #0xa
-	bl func_02074c98
+	bl OS_Sleep
 	bl ov05_func_02118014
 	ldr r1, ov05_data_0211acc0 @ =0x02144d44
 	ldr r1, [r1]
@@ -3522,7 +3522,7 @@ ov05_func_0211aebc: @ 0x0211aebc
 	movs r6, #0xa
 .Lov05_0211aed4:
 	adds r0, r6, #0
-	bl func_02074c98
+	bl OS_Sleep
 	bl ov05_func_0211b1e8
 	cmp r0, #0
 	beq .Lov05_0211aefc
@@ -3631,7 +3631,7 @@ ov05_func_0211af24: @ 0x0211af24
 	b .Lov05_0211b018
 .Lov05_0211afa0:
 	movs r0, #0xa
-	bl func_02074c98
+	bl OS_Sleep
 	bl ov05_func_0211b1e8
 	cmp r0, #0
 	beq .Lov05_0211b014
@@ -3755,7 +3755,7 @@ ov05_func_0211b078: @ 0x0211b078
 	movs r6, #0xa
 .Lov05_0211b088:
 	adds r0, r6, #0
-	bl func_02074c98
+	bl OS_Sleep
 	bl ov05_func_0211b1e8
 	cmp r0, #0
 	beq .Lov05_0211b0b0
@@ -3853,7 +3853,7 @@ ov05_func_0211b0d8: @ 0x0211b0d8
 	bx r3
 .Lov05_0211b140:
 	movs r0, #0xa
-	bl func_02074c98
+	bl OS_Sleep
 	bl ov05_func_0211b1e8
 	cmp r0, #0
 	beq .Lov05_0211b172

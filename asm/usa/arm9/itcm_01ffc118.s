@@ -361,18 +361,18 @@ func_01ffc508: @ 0x01ffc508
 	add sp, sp, #0x60
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_01ffc5f4
-func_01ffc5f4: @ 0x01ffc5f4
+	arm_func_start G3B_Vtx
+G3B_Vtx: @ 0x01ffc5f4
 	push {r0, lr}
 	mvn lr, #0
 	and r1, r1, lr, lsr #16
 	orr r2, r1, r2, lsl #16
 	and r3, r3, lr, lsr #16
 	mov r1, #0x23
-	bl func_02070d44
+	bl G3BS_Direct2
 	pop {r0, lr}
 	mov r1, #2
-	b func_01fff824
+	b G3B_UpdateGXDLInfo
 
 	arm_func_start func_01ffc61c
 func_01ffc61c: @ 0x01ffc61c
@@ -398,10 +398,10 @@ func_01ffc650: @ 0x01ffc650
 	and r1, r1, lr, lsr #16
 	orr r2, r1, r2, lsl #16
 	mov r1, #0x25
-	bl func_02070d28
+	bl G3BS_Direct1
 	pop {r0, lr}
 	mov r1, #1
-	b func_01fff824
+	b G3B_UpdateGXDLInfo
 
 	arm_func_start func_01ffc674
 func_01ffc674: @ 0x01ffc674
@@ -422,13 +422,13 @@ func_01ffc698: @ 0x01ffc698
 	and r1, r1, lr, lsr #16
 	orr r2, r1, r2, lsl #16
 	mov r1, #0x26
-	bl func_02070d28
+	bl G3BS_Direct1
 	pop {r0, lr}
 	mov r1, #1
-	b func_01fff824
+	b G3B_UpdateGXDLInfo
 
-	arm_func_start func_01ffc6bc
-func_01ffc6bc: @ 0x01ffc6bc
+	arm_func_start G3B_TexCoord
+G3B_TexCoord: @ 0x01ffc6bc
 	push {r0, lr}
 	asr r1, r1, #8
 	lsl r1, r1, #0x10
@@ -436,10 +436,10 @@ func_01ffc6bc: @ 0x01ffc6bc
 	lsr r2, r2, #8
 	orr r2, r1, r2, lsl #16
 	mov r1, #0x22
-	bl func_02070d28
+	bl G3BS_Direct1
 	pop {r0, lr}
 	mov r1, #1
-	b func_01fff824
+	b G3B_UpdateGXDLInfo
 
 	thumb_func_start func_01ffc6e8
 func_01ffc6e8: @ 0x01ffc6e8
@@ -1203,7 +1203,7 @@ func_01ffcd74: @ 0x01ffcd74
 	tsteq r2, #0x3f
 	tsteq r3, #0x3f
 	beq .L01ffcd88
-	b func_01ffc5f4
+	b G3B_Vtx
 .L01ffcd88:
 	ldr ip, [pc]
 	bx ip
@@ -1238,7 +1238,7 @@ func_01ffcd94: @ 0x01ffcd94
 	pop {r4, r5, r6, lr}
 	bx lr
 .L01ffcdfc:
-	bl func_01ffc5f4
+	bl G3B_Vtx
 	pop {r4, r5, r6, lr}
 	bx lr
 
@@ -1441,18 +1441,18 @@ func_01ffceac: @ 0x01ffceac
 	mov r2, r6
 	lsl sb, r5, #1
 	lsl sl, r6, #1
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	lsl r2, r7, #0x10
 	mov r1, #0x800
 	mov r0, r4
 	asr r2, r2, #0x10
 	rsb r1, r1, #0
 	mov r3, #0
-	bl func_01ffc5f4
+	bl G3B_Vtx
 	mov r1, r5
 	mov r0, r4
 	mov r2, sl
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	mov r0, r4
 	mov r1, #0x800
 	rsb r1, r1, #0
@@ -1462,7 +1462,7 @@ func_01ffceac: @ 0x01ffceac
 	mov r2, sl
 	mov r0, r4
 	mov r1, sb
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	lsl r0, r8, #0x10
 	asr r2, r0, #0x10
 	mov r0, r4
@@ -1471,7 +1471,7 @@ func_01ffceac: @ 0x01ffceac
 	mov r1, sb
 	mov r2, r6
 	mov r0, r4
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	lsl r0, r7, #0x10
 	asr r2, r0, #0x10
 	mov r0, r4
@@ -1680,7 +1680,7 @@ func_01ffd158: @ 0x01ffd158
 	ldr r1, [sp, #0x34]
 	ldr r2, [sp, #0x30]
 	mov r0, sl
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	rsb r6, r8, #0
 	lsl r1, r6, #0x10
 	lsl r2, r8, #0x10
@@ -1688,11 +1688,11 @@ func_01ffd158: @ 0x01ffd158
 	asr r1, r1, #0x10
 	asr r2, r2, #0x10
 	mov r3, #0
-	bl func_01ffc5f4
+	bl G3B_Vtx
 	ldr r1, [sp, #0x34]
 	ldr r2, [sp, #0x28]
 	mov r0, sl
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	lsl r1, r6, #0x10
 	asr r1, r1, #0x10
 	mov r0, sl
@@ -1701,7 +1701,7 @@ func_01ffd158: @ 0x01ffd158
 	ldr r1, [sp, #0x2c]
 	ldr r2, [sp, #0x28]
 	mov r0, sl
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	lsl r0, r6, #0x10
 	lsl r1, r8, #0x10
 	asr r2, r0, #0x10
@@ -1711,7 +1711,7 @@ func_01ffd158: @ 0x01ffd158
 	ldr r1, [sp, #0x2c]
 	ldr r2, [sp, #0x30]
 	mov r0, sl
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	lsl r0, r8, #0x10
 	asr r1, r0, #0x10
 	mov r0, sl
@@ -1858,18 +1858,18 @@ func_01ffd4ec: @ 0x01ffd4ec
 	ldr r1, [sp, #0x28]
 	ldr r2, [sp, #0x24]
 	mov r0, sl
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	lsl r1, r4, #0x10
 	lsl r2, r6, #0x10
 	ldrsh r3, [r8, #4]
 	mov r0, sl
 	asr r1, r1, #0x10
 	asr r2, r2, #0x10
-	bl func_01ffc5f4
+	bl G3B_Vtx
 	ldr r1, [sp, #0x28]
 	ldr r2, [sp, #0x1c]
 	mov r0, sl
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	lsl r0, r4, #0x10
 	lsl r2, r7, #0x10
 	asr r1, r0, #0x10
@@ -1879,7 +1879,7 @@ func_01ffd4ec: @ 0x01ffd4ec
 	ldr r1, [sp, #0x20]
 	ldr r2, [sp, #0x1c]
 	mov r0, sl
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	lsl r0, r7, #0x10
 	lsl r1, r5, #0x10
 	asr r2, r0, #0x10
@@ -1889,7 +1889,7 @@ func_01ffd4ec: @ 0x01ffd4ec
 	ldr r1, [sp, #0x20]
 	ldr r2, [sp, #0x24]
 	mov r0, sl
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	lsl r0, r5, #0x10
 	asr r1, r0, #0x10
 	lsl r0, r6, #0x10
@@ -2119,12 +2119,12 @@ func_01ffd84c: @ 0x01ffd84c
 	ldr r1, [sp, #0x1c]
 	ldr r2, [sp, #0x20]
 	mov r0, sl
-	bl func_01ffc6bc
+	bl G3B_TexCoord
 	ldrsh r1, [r7, r5]
 	ldrsh r2, [r8, #2]
 	ldrsh r3, [r8, #4]
 	mov r0, sl
-	bl func_01ffc5f4
+	bl G3B_Vtx
 	add sb, sb, #0xa
 	cmp sb, #0x1e
 	blt .L01ffda58
@@ -3063,7 +3063,7 @@ func_01ffe748: @ 0x01ffe748
 	mov r0, sb
 	mov r1, r6
 	mov r2, r8
-	bl func_0206ea88
+	bl MTX_MultVec33
 	mov r0, r4
 	mov r1, r5
 	mov r2, r5
@@ -3090,7 +3090,7 @@ func_01ffe748: @ 0x01ffe748
 	str r4, [sp, #0x8c]
 	str r3, [sp, #0x90]
 	str r4, [sp, #0x94]
-	bl func_0206ea88
+	bl MTX_MultVec33
 	b .L01ffe85c
 .L01ffe858:
 	bl VEC_Zero
@@ -4255,8 +4255,8 @@ func_01fff80c: @ 0x01fff80c
 data_01fff820: @ 0x01fff820
 	.word 0x000d0100
 
-	arm_func_start func_01fff824
-func_01fff824: @ 0x01fff824
+	arm_func_start G3B_UpdateGXDLInfo
+G3B_UpdateGXDLInfo: @ 0x01fff824
 	ldr r2, [r0, #4]
 	ldr r3, [r0]
 	add r2, r2, r1, lsl #2

@@ -2275,7 +2275,7 @@ func_0206a3a8: @ 0x0206a3a8
 	bls .L0206a418
 	subs r0, #0xc
 	movs r1, #0xd0
-	blx func_02089880
+	blx _u32_div_f
 	cmp r0, #0
 	beq .L0206a418
 	ldr r1, [r5]
@@ -2576,7 +2576,7 @@ func_0206a5e8: @ 0x0206a5e8
 	bne .L0206a608
 	movs r1, #0
 	str r1, [r0, #8]
-	bl func_02073440
+	bl OS_WakeupThread
 .L0206a608:
 	add sp, #4
 	pop {r3}
@@ -2639,7 +2639,7 @@ func_0206a650: @ 0x0206a650
 	bl func_020694b4
 .L0206a66a:
 	ldr r0, data_0206a67c @ =0x020d4ab4
-	bl func_02073440
+	bl OS_WakeupThread
 .L0206a670:
 	add sp, #4
 	pop {r3}

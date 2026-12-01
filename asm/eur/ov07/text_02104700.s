@@ -642,7 +642,7 @@ ov07_data_02104b38: @ 0x02104b38
 	movs r1, #2
 	movs r2, #5
 	movs r3, #6
-	bl func_020721ac
+	bl G2x_SetBlendAlpha_
 .Lov07_02104bd2:
 	adds r0, r4, #0
 	ldr r1, [r0]
@@ -768,7 +768,7 @@ ov07_func_02104c18: @ 0x02104c18
 	movs r1, #2
 	movs r2, #5
 	movs r3, #0xa
-	bl func_020721ac
+	bl G2x_SetBlendAlpha_
 	ldr r1, ov07_data_02104da4 @ =0x04000008
 	movs r0, #3
 	ldrh r2, [r1]
@@ -5977,7 +5977,7 @@ ov07_data_02107e34: @ 0x02107e34
 	movs r1, #2
 	movs r2, #5
 	movs r3, #6
-	bl func_020721ac
+	bl G2x_SetBlendAlpha_
 .Lov07_02107e5a:
 	add sp, #0x20
 	pop {r3, r4, r5, r6, r7, pc}

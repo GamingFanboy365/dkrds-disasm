@@ -104,11 +104,11 @@ func_02080e68: @ 0x02080e68
 .L02080f18:
 	ldr r1, [sp, #0x1c]
 	adds r0, r6, #0
-	blx func_02089880
+	blx _u32_div_f
 	adds r5, r1, #0
 	ldr r1, [sp, #0x1c]
 	adds r0, r6, #0
-	blx func_02089880
+	blx _u32_div_f
 	adds r6, r0, #0
 	cmp r5, #0xa
 	bge .L02080f34
@@ -5855,7 +5855,7 @@ func_02083e74: @ 0x02083e74
 	movs r0, #0
 	mvns r0, r0
 	adds r1, r7, #0
-	blx func_02089880
+	blx _u32_div_f
 	str r0, [sp, #0xc]
 	b .L0208407a
 .L02083eda:
@@ -5900,7 +5900,7 @@ func_02083e74: @ 0x02083e74
 	movs r0, #0
 	mvns r0, r0
 	adds r1, r7, #0
-	blx func_02089880
+	blx _u32_div_f
 	str r0, [sp, #0xc]
 .L02083fc6:
 	cmp r5, #0
@@ -7060,11 +7060,11 @@ func_0208483e: @ 0x0208483e
 .L020848ec:
 	ldr r1, [sp, #0x1c]
 	adds r0, r6, #0
-	blx func_02089880
+	blx _u32_div_f
 	adds r5, r1, #0
 	ldr r1, [sp, #0x1c]
 	adds r0, r6, #0
-	blx func_02089880
+	blx _u32_div_f
 	adds r6, r0, #0
 	cmp r5, #0xa
 	bge .L02084908

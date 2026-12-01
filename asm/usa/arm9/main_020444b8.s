@@ -6211,7 +6211,7 @@ data_02047734: @ 0x02047734
 	bl func_02073154
 	adds r0, r4, #0
 	adds r0, #0xbc
-	bl func_02073488
+	bl OS_WakeupThreadDirect
 .L0204777a:
 	adds r0, r4, #0
 	movs r1, #1
@@ -6469,7 +6469,7 @@ data_02047734: @ 0x02047734
 	bl func_02073154
 	adds r0, r4, #0
 	adds r0, #0xbc
-	bl func_02073488
+	bl OS_WakeupThreadDirect
 	adds r0, r4, #0
 	movs r1, #1
 	adds r0, #0x98
@@ -6853,7 +6853,7 @@ func_02047aa4: @ 0x02047aa4
 	movs r1, #3
 	str r0, [r2]
 	adds r0, r5, #0
-	blx func_01ffb294
+	blx Math_ModHW
 	lsls r1, r0, #2
 	add r0, sp, #0x14
 	ldr r1, [r0, r1]

@@ -5274,7 +5274,7 @@ ov01_func_020e4b44: @ 0x020e4b44
 	subs r2, #8
 	ldr r1, [r4, r1]
 	ldr r2, [r4, r2]
-	blx func_01ffb160
+	blx Math_Lerp
 	movs r2, #9
 	lsls r2, r2, #6
 	ldr r1, [r4, r2]
@@ -5550,7 +5550,7 @@ ov01_func_020e4d4c: @ 0x020e4d4c
 	movs r1, #1
 	movs r2, #0x14
 	movs r3, #0xa
-	bl func_02070abc
+	bl G2x_SetBlendAlpha_
 .Lov01_020e4e10:
 	add sp, #0x1c
 	pop {r3, r4, pc}

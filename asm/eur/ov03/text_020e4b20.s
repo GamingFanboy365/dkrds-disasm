@@ -6822,13 +6822,13 @@ ov03_func_020e7f60: @ 0x020e7f60
 	add r1, sp, #0x18
 	add r2, sp, #0xc
 	lsls r3, r3, #0xa
-	blx func_01ffb174
+	blx VEC_Lerp
 	movs r3, #3
 	add r0, sp, #0x24
 	add r1, sp, #0x18
 	add r2, sp, #0
 	lsls r3, r3, #0xa
-	blx func_01ffb174
+	blx VEC_Lerp
 	ldr r0, [sp, #0xc]
 	str r0, [sp, #0x24]
 	ldr r0, [sp, #0x10]
@@ -7660,7 +7660,7 @@ ov03_func_020e859c: @ 0x020e859c
 	lsls r2, r2, #2
 	ldr r2, [r4, r2]
 	asrs r1, r0, #1
-	blx func_01ffb160
+	blx Math_Lerp
 	adds r1, r4, #0
 	adds r1, #0xb0
 	ldr r1, [r1]
