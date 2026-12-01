@@ -1768,7 +1768,7 @@ ov03_func_020e7088: @ 0x020e7088
 	adds r0, r4, #0
 	pop {r4, pc}
 ov03_data_020e70b4: @ 0x020e70b4
-	.word ov03_data_020efbc8
+	.word 0x020efbc8
 ov03_data_020e70b8: @ 0x020e70b8
 	.word ov03_data_020efbf4
 ov03_data_020e70bc: @ 0x020e70bc
@@ -1799,7 +1799,7 @@ ov03_func_020e70c0: @ 0x020e70c0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov03_data_020e70f4: @ 0x020e70f4
-	.word ov03_data_020efbc8
+	.word 0x020efbc8
 ov03_data_020e70f8: @ 0x020e70f8
 	.word ov03_data_020efbf4
 ov03_data_020e70fc: @ 0x020e70fc
@@ -1974,7 +1974,7 @@ ov03_data_020e7268: @ 0x020e7268
 ov03_data_020e726c: @ 0x020e726c
 	.word 0x00000f18
 ov03_data_020e7270: @ 0x020e7270
-	.word ov03_data_020efba8
+	.word 0x020efba8
 ov03_data_020e7274: @ 0x020e7274
 	.word 0x027e0bd8
 ov03_data_020e7278: @ 0x020e7278
@@ -2114,7 +2114,7 @@ ov03_func_020e7334: @ 0x020e7334
 ov03_data_020e7360: @ 0x020e7360
 	.word 0x027e0c10
 ov03_data_020e7364: @ 0x020e7364
-	.word ov03_data_020efbb0
+	.word 0x020efbb0
 
 	thumb_func_start ov03_func_020e7368
 ov03_func_020e7368: @ 0x020e7368
@@ -2182,7 +2182,7 @@ ov03_func_020e73c4: @ 0x020e73c4
 .Lov03_020e73da:
 	pop {r3, pc}
 ov03_data_020e73dc: @ 0x020e73dc
-	.word ov03_data_020efba0
+	.word 0x020efba0
 
 	thumb_func_start ov03_func_020e73e0
 ov03_func_020e73e0: @ 0x020e73e0
@@ -2456,7 +2456,7 @@ ov03_func_020e75ec: @ 0x020e75ec
 	ldr r3, ov03_data_020e75f8 @ =0x0200e569
 	bx r3
 ov03_data_020e75f4: @ 0x020e75f4
-	.word ov03_data_020efb98
+	.word 0x020efb98
 ov03_data_020e75f8: @ 0x020e75f8
 	.word Object_SetState
 
@@ -2760,17 +2760,17 @@ ov03_func_020e75fc: @ 0x020e75fc
 ov03_data_020e7838: @ 0x020e7838
 	.word ov03_data_020efb30
 ov03_data_020e783c: @ 0x020e783c
-	.word ov03_data_020efb90
+	.word 0x020efb90
 ov03_data_020e7840: @ 0x020e7840
-	.word ov03_data_020efb88
+	.word 0x020efb88
 ov03_data_020e7844: @ 0x020e7844
-	.word ov03_data_020efb80
+	.word 0x020efb80
 ov03_data_020e7848: @ 0x020e7848
-	.word ov03_data_020efb78
+	.word 0x020efb78
 ov03_data_020e784c: @ 0x020e784c
-	.word ov03_data_020efb70
+	.word 0x020efb70
 ov03_data_020e7850: @ 0x020e7850
-	.word ov03_data_020efb68
+	.word 0x020efb68
 
 	thumb_func_start ov03_func_020e7854
 ov03_func_020e7854: @ 0x020e7854
@@ -3350,7 +3350,7 @@ ov03_func_020e7c74: @ 0x020e7c74
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov03_data_020e7cb0: @ 0x020e7cb0
-	.word 0x020efcb8
+	.word ov03_data_020efcb8
 ov03_data_020e7cb4: @ 0x020e7cb4
 	.word ov03_data_020efce4
 ov03_data_020e7cb8: @ 0x020e7cb8
@@ -3391,7 +3391,7 @@ ov03_func_020e7cbc: @ 0x020e7cbc
 	adds r0, r4, #0
 	pop {r4, pc}
 ov03_data_020e7d04: @ 0x020e7d04
-	.word 0x020efcb8
+	.word ov03_data_020efcb8
 ov03_data_020e7d08: @ 0x020e7d08
 	.word ov03_data_020efce4
 ov03_data_020e7d0c: @ 0x020e7d0c
@@ -3587,7 +3587,7 @@ ov03_data_020e7eac: @ 0x020e7eac
 ov03_data_020e7eb0: @ 0x020e7eb0
 	.word 0x00001066
 ov03_data_020e7eb4: @ 0x020e7eb4
-	.word 0x020efca0
+	.word ov03_data_020efca0
 ov03_data_020e7eb8: @ 0x020e7eb8
 	.word 0x027e0bd8
 ov03_data_020e7ebc: @ 0x020e7ebc
@@ -3776,7 +3776,7 @@ ov03_func_020e7fc0: @ 0x020e7fc0
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 ov03_data_020e8014: @ 0x020e8014
-	.word 0x020efc98
+	.word ov03_data_020efc98
 
 	thumb_func_start ov03_func_020e8018
 ov03_func_020e8018: @ 0x020e8018
@@ -3816,7 +3816,7 @@ ov03_func_020e8018: @ 0x020e8018
 ov03_data_020e8060: @ 0x020e8060
 	.word 0x027e0c10
 ov03_data_020e8064: @ 0x020e8064
-	.word 0x020efca8
+	.word ov03_data_020efca8
 
 	thumb_func_start ov03_func_020e8068
 ov03_func_020e8068: @ 0x020e8068
@@ -3918,7 +3918,7 @@ ov03_func_020e8108: @ 0x020e8108
 .Lov03_020e8122:
 	pop {r3, pc}
 ov03_data_020e8124: @ 0x020e8124
-	.word 0x020efc90
+	.word ov03_data_020efc90
 
 	thumb_func_start ov03_func_020e8128
 ov03_func_020e8128: @ 0x020e8128
@@ -3935,7 +3935,7 @@ ov03_func_020e8128: @ 0x020e8128
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 ov03_data_020e8140: @ 0x020e8140
-	.word 0x020efc88
+	.word ov03_data_020efc88
 
 	thumb_func_start ov03_func_020e8144
 ov03_func_020e8144: @ 0x020e8144
@@ -6720,7 +6720,7 @@ ov03_data_020e9700: @ 0x020e9700
 ov03_data_020e9704: @ 0x020e9704
 	.word 0x000011bd
 ov03_data_020e9708: @ 0x020e9708
-	.word ov03_data_020efe74
+	.word 0x020efe74
 ov03_data_020e970c: @ 0x020e970c
 	.word 0x027e0bd8
 ov03_data_020e9710: @ 0x020e9710
@@ -6798,7 +6798,7 @@ ov03_func_020e9778: @ 0x020e9778
 ov03_data_020e9790: @ 0x020e9790
 	.word 0x027e0c10
 ov03_data_020e9794: @ 0x020e9794
-	.word ov03_data_020efe84
+	.word 0x020efe84
 
 	thumb_func_start ov03_func_020e9798
 ov03_func_020e9798: @ 0x020e9798
@@ -7021,13 +7021,13 @@ ov03_func_020e98ec: @ 0x020e98ec
 	add sp, #8
 	pop {r3, r4, r5, pc}
 ov03_data_020e9940: @ 0x020e9940
-	.word ov03_data_020efe5c
+	.word 0x020efe5c
 ov03_data_020e9944: @ 0x020e9944
-	.word ov03_data_020efe6c
+	.word 0x020efe6c
 ov03_data_020e9948: @ 0x020e9948
-	.word ov03_data_020efe64
+	.word 0x020efe64
 ov03_data_020e994c: @ 0x020e994c
-	.word ov03_data_020efe5c
+	.word 0x020efe5c
 
 	thumb_func_start ov03_func_020e9950
 ov03_func_020e9950: @ 0x020e9950
@@ -7480,9 +7480,9 @@ ov03_data_020e9ca0: @ 0x020e9ca0
 ov03_data_020e9ca4: @ 0x020e9ca4
 	.word ov03_data_020efe2c
 ov03_data_020e9ca8: @ 0x020e9ca8
-	.word ov03_data_020efe5c
+	.word 0x020efe5c
 ov03_data_020e9cac: @ 0x020e9cac
-	.word ov03_data_020efe7c
+	.word 0x020efe7c
 ov03_data_020e9cb0: @ 0x020e9cb0
 	.word ov03_data_020efe1c
 
@@ -8192,7 +8192,7 @@ ov03_func_020ea210: @ 0x020ea210
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov03_data_020ea230: @ 0x020ea230
-	.word ov03_data_020efe98
+	.word 0x020efe98
 ov03_data_020ea234: @ 0x020ea234
 	.word ov03_data_020efec4
 
@@ -8214,7 +8214,7 @@ ov03_func_020ea238: @ 0x020ea238
 	adds r0, r4, #0
 	pop {r4, pc}
 ov03_data_020ea25c: @ 0x020ea25c
-	.word ov03_data_020efe98
+	.word 0x020efe98
 ov03_data_020ea260: @ 0x020ea260
 	.word ov03_data_020efec4
 

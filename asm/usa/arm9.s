@@ -18,7 +18,7 @@
 	.include "asm/usa/arm9/main_020281fc.s"
 	.include "asm/usa/arm9/main_0202c230.s"
 	.include "asm/usa/arm9/main_02030274.s"
-	.include "asm/usa/arm9/main_020342b8.s"
+	.include "asm/usa/arm9/main_020342a4.s"
 	.include "asm/usa/arm9/main_02038488.s"
 	.include "asm/usa/arm9/main_0203c4b0.s"
 	.include "asm/usa/arm9/main_020404b0.s"

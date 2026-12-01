@@ -328,6 +328,7 @@
 	.thumb_set func_0201e6e4, 0x0201e6e5
 	.thumb_set func_0201e728, 0x0201e729
 	.thumb_set func_0201e8a8, 0x0201e8a9
+	.thumb_set func_0201e8c4, 0x0201e8c5
 	.thumb_set func_0201e92c, 0x0201e92d
 	.thumb_set func_0201f0e0, 0x0201f0e1
 	.thumb_set func_0201f0fc, 0x0201f0fd

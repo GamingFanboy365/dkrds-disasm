@@ -366,8 +366,24 @@ ov01_func_020e2204: @ 0x020e2204
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.word 0x000c001e, 0x001e0016, 0x001e000c, 0x2130001e
-	.word 0x04004308, 0xe0030c00, 0x430821c0, 0x0c000400
+	.short 0x001e @ case 0 -> .Lov01_020e254c
+	.short 0x000c @ case 1 -> .Lov01_020e253a
+	.short 0x0016 @ case 2 -> .Lov01_020e2544
+	.short 0x001e @ case 3 -> .Lov01_020e254c
+	.short 0x000c @ case 4 -> .Lov01_020e253a
+	.short 0x001e @ case 5 -> .Lov01_020e254c
+	.short 0x001e @ case 6 -> .Lov01_020e254c
+.Lov01_020e253a:
+	movs r1, #0x30
+	orrs r0, r1
+	lsls r0, r0, #0x10
+	lsrs r0, r0, #0x10
+	b .Lov01_020e254c
+.Lov01_020e2544:
+	movs r1, #0xc0
+	orrs r0, r1
+	lsls r0, r0, #0x10
+	lsrs r0, r0, #0x10
 .Lov01_020e254c:
 	movs r1, #0x7f
 	movs r2, #0
@@ -2751,22 +2767,114 @@ ov01_func_020e382c: @ 0x020e382c
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.word 0x000800c6, 0x00500022, 0x30a80098, 0x28007800
-	.word 0x1c20d05a, 0x30ac2100, 0x20026001, 0xb00134b0
-	.word 0xbd186020, 0x31ac1c21, 0x1c4a6809, 0x31ac1c21
-	.word 0x1c21600a, 0x680931ac, 0xd145290b, 0x22031c21
-	.word 0x600a31b0, 0xf83cf776, 0x34ac2000, 0x6020b001
-	.word 0x30acbd18, 0x1c416800, 0x30ac1c20, 0x1c206001
-	.word 0x780030a8, 0xd0032800, 0x21001c20, 0x600130ac
-	.word 0x30ac1c20, 0x28b46800, 0x1c20d126, 0x30b02104
-	.word 0x49126001, 0x1c202300, 0x93001c4a, 0xffc2f775
-	.word 0x34ac200a, 0x6020b001, 0x30acbd18, 0x1e416800
-	.word 0x30ac1c20, 0x1c206001, 0x780030a8, 0xd0032800
-	.word 0x21021c20, 0x600130b0, 0x30ac1c20, 0x28006800
-	.word 0x2001d102, 0x602034b0
+	.short 0x00c6 @ case 0 -> .Lov01_020e3910
+	.short 0x0008 @ case 1 -> .Lov01_020e3852
+	.short 0x0022 @ case 2 -> .Lov01_020e386c
+	.short 0x0050 @ case 3 -> .Lov01_020e389a
+	.short 0x0098 @ case 4 -> .Lov01_020e38e2
+.Lov01_020e3852:
+	adds r0, #0xa8
+	ldrb r0, [r0]
+	cmp r0, #0
+	beq .Lov01_020e3910
+	adds r0, r4, #0
+	movs r1, #0
+	adds r0, #0xac
+	str r1, [r0]
+	movs r0, #2
+	adds r4, #0xb0
+	add sp, #4
+	str r0, [r4]
+	pop {r3, r4, pc}
+.Lov01_020e386c:
+	adds r1, r4, #0
+	adds r1, #0xac
+	ldr r1, [r1]
+	adds r2, r1, #1
+	adds r1, r4, #0
+	adds r1, #0xac
+	str r2, [r1]
+	adds r1, r4, #0
+	adds r1, #0xac
+	ldr r1, [r1]
+	cmp r1, #0xb
+	bne .Lov01_020e3910
+	adds r1, r4, #0
+	movs r2, #3
+	adds r1, #0xb0
+	str r2, [r1]
+	bl func_02059908
+	movs r0, #0
+	adds r4, #0xac
+	add sp, #4
+	str r0, [r4]
+	pop {r3, r4, pc}
+.Lov01_020e389a:
+	adds r0, #0xac
+	ldr r0, [r0]
+	adds r1, r0, #1
+	adds r0, r4, #0
+	adds r0, #0xac
+	str r1, [r0]
+	adds r0, r4, #0
+	adds r0, #0xa8
+	ldrb r0, [r0]
+	cmp r0, #0
+	beq .Lov01_020e38b8
+	adds r0, r4, #0
+	movs r1, #0
+	adds r0, #0xac
+	str r1, [r0]
+.Lov01_020e38b8:
+	adds r0, r4, #0
+	adds r0, #0xac
+	ldr r0, [r0]
+	cmp r0, #0xb4
+	bne .Lov01_020e3910
+	adds r0, r4, #0
+	movs r1, #4
+	adds r0, #0xb0
+	str r1, [r0]
+	ldr r1, ov01_data_020e3914 @ =0x000012aa
+	movs r3, #0
+	adds r0, r4, #0
+	adds r2, r1, #1
+	str r3, [sp]
+	bl func_0205985c
+	movs r0, #0xa
+	adds r4, #0xac
+	add sp, #4
+	str r0, [r4]
+	pop {r3, r4, pc}
+.Lov01_020e38e2:
+	adds r0, #0xac
+	ldr r0, [r0]
+	subs r1, r0, #1
+	adds r0, r4, #0
+	adds r0, #0xac
+	str r1, [r0]
+	adds r0, r4, #0
+	adds r0, #0xa8
+	ldrb r0, [r0]
+	cmp r0, #0
+	beq .Lov01_020e3900
+	adds r0, r4, #0
+	movs r1, #2
+	adds r0, #0xb0
+	str r1, [r0]
+.Lov01_020e3900:
+	adds r0, r4, #0
+	adds r0, #0xac
+	ldr r0, [r0]
+	cmp r0, #0
+	bne .Lov01_020e3910
+	movs r0, #1
+	adds r4, #0xb0
+	str r0, [r4]
 .Lov01_020e3910:
 	add sp, #4
 	pop {r3, r4, pc}
+ov01_data_020e3914: @ 0x020e3914
 	.word 0x000012aa
 
 	thumb_func_start ov01_func_020e3918
@@ -5221,12 +5329,42 @@ ov01_func_020e4b44: @ 0x020e4b44
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.byte 0x1c, 0x00
-	.word 0x00060030, 0x30280006, 0x28005820, 0xf739d019
-	.word 0x2099f8db, 0x00802100, 0xe0125021, 0x310c1c01
-	.word 0x1c015862, 0x58613110, 0x1851300c, 0xe0085021
-	.word 0x310c1c01, 0x1c015862, 0x58613110, 0x1a51300c
-	.byte 0x21, 0x50
+	.short 0x001c @ case 0 -> .Lov01_020e4b7c
+	.short 0x0030 @ case 1 -> .Lov01_020e4b90
+	.short 0x0006 @ case 2 -> .Lov01_020e4b66
+	.short 0x0006 @ case 3 -> .Lov01_020e4b66
+.Lov01_020e4b66:
+	adds r0, #0x28
+	ldr r0, [r4, r0]
+	cmp r0, #0
+	beq .Lov01_020e4ba2
+	bl Sound_Stop
+	movs r0, #0x99
+	movs r1, #0
+	lsls r0, r0, #2
+	str r1, [r4, r0]
+	b .Lov01_020e4ba2
+.Lov01_020e4b7c:
+	adds r1, r0, #0
+	adds r1, #0xc
+	ldr r2, [r4, r1]
+	adds r1, r0, #0
+	adds r1, #0x10
+	ldr r1, [r4, r1]
+	adds r0, #0xc
+	adds r1, r2, r1
+	str r1, [r4, r0]
+	b .Lov01_020e4ba2
+.Lov01_020e4b90:
+	adds r1, r0, #0
+	adds r1, #0xc
+	ldr r2, [r4, r1]
+	adds r1, r0, #0
+	adds r1, #0x10
+	ldr r1, [r4, r1]
+	adds r0, #0xc
+	subs r1, r2, r1
+	str r1, [r4, r0]
 .Lov01_020e4ba2:
 	movs r2, #0x92
 	lsls r2, r2, #2

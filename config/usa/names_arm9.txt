@@ -409,8 +409,8 @@
 0x0201c570 Sound_Init             # NNS_SndArcInit("sound_data.sdat"), player/heap setup
 0x0206d8b4 NNS_SndArcInit         # (arc, path, heap, load symbols)
 0x0203f6d4 Error_CardRemoved      # "The Game Card has been removed..."
-0x0205d8a0 Error_Communication    # "Communications Error / Please power off your DS" (unreferenced)
-0x0205def0 Error_CardRead         # "Cannot read data..." (unreferenced)
+0x0205d8a0 Error_Communication    # "Communications Error / Please power off your DS"; called by the wireless session code (0x0200BE80)
+0x0205def0 Error_CardRead         # "Cannot read data..."; called from 0x0205DE60
 0x0205df44 Error_SaveCorrupt      # "Some Diddy Kong Racing data is corrupt and will be deleted."
 0x0200ab9c WifiSession_InitDWC    # DWC game name "dkracingds", secret key
 0x0200a050 WifiSession_BuildMatchFilter # "game_mtype = 'DKR'"

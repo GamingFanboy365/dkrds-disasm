@@ -4988,7 +4988,13 @@ func_0205f13c: @ 0x0205f13c
 	bl func_0205f21c
 .L0205f14a:
 	pop {r3, pc}
-	.word 0x47184b00, func_02003bb4
+
+	thumb_func_start func_0205f14c
+func_0205f14c: @ 0x0205f14c
+	ldr r3, data_0205f150 @ =0x02003bb5
+	bx r3
+data_0205f150: @ 0x0205f150
+	.word func_02003bb4
 
 	thumb_func_start func_0205f154
 func_0205f154: @ 0x0205f154
@@ -5122,17 +5128,63 @@ func_0205f21c: @ 0x0205f21c
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.byte 0x72, 0x00
-	.word 0x00720072, 0x001a001a, 0x001a001a, 0x001a001a
-	.word 0x005c0052, 0x005c005c, 0xf0000020, 0xbd38f82d
-	.word 0x6ac04814, 0xffc2f7ff, 0x481268c1, 0x01406b00
-	.word 0xf7ff1808, 0x4d0fff93, 0xac009000, 0xf7ff1c20
-	.word 0x2800ff97, 0x68e8d005, 0xd1f72802, 0xf8cef000
-	.word 0xf7ffbd38, 0xf000ff61, 0xbd38f8c9, 0xf7e1380a
-	.word 0x2400fd6f, 0xf7e11c20, 0x2800fc6f, 0xf000d0fa
-	.byte 0xbd, 0xf8
+	.short 0x0072 @ case 0 -> .L0205f2a6
+	.short 0x0072 @ case 1 -> .L0205f2a6
+	.short 0x0072 @ case 2 -> .L0205f2a6
+	.short 0x001a @ case 3 -> .L0205f24e
+	.short 0x001a @ case 4 -> .L0205f24e
+	.short 0x001a @ case 5 -> .L0205f24e
+	.short 0x001a @ case 6 -> .L0205f24e
+	.short 0x001a @ case 7 -> .L0205f24e
+	.short 0x001a @ case 8 -> .L0205f24e
+	.short 0x0052 @ case 9 -> .L0205f286
+	.short 0x005c @ case 10 -> .L0205f290
+	.short 0x005c @ case 11 -> .L0205f290
+	.short 0x005c @ case 12 -> .L0205f290
+	.short 0x0020 @ case 13 -> .L0205f254
+.L0205f24e:
+	bl func_0205f2ac
+	pop {r3, r4, r5, pc}
+.L0205f254:
+	ldr r0, data_0205f2a8 @ =0x020a0fc0
+	ldr r0, [r0, #0x2c]
+	bl func_0205f1e0
+	ldr r1, [r0, #0xc]
+	ldr r0, data_0205f2a8 @ =0x020a0fc0
+	ldr r0, [r0, #0x30]
+	lsls r0, r0, #5
+	adds r0, r1, r0
+	bl func_0205f190
+	ldr r5, data_0205f2a8 @ =0x020a0fc0
+	str r0, [sp]
+	add r4, sp, #0
+.L0205f270:
+	adds r0, r4, #0
+	bl func_0205f1a4
+	cmp r0, #0
+	beq .L0205f286
+	ldr r0, [r5, #0xc]
+	cmp r0, #2
+	bne .L0205f270
+	bl func_0205f420
+	pop {r3, r4, r5, pc}
+.L0205f286:
+	bl func_0205f14c
+	bl func_0205f420
+	pop {r3, r4, r5, pc}
+.L0205f290:
+	subs r0, #0xa
+	bl func_02040d74
+	movs r4, #0
+.L0205f298:
+	adds r0, r4, #0
+	bl func_02040b7c
+	cmp r0, #0
+	beq .L0205f298
+	bl func_0205f420
 .L0205f2a6:
 	pop {r3, r4, r5, pc}
+data_0205f2a8: @ 0x0205f2a8
 	.word 0x020a0fc0
 
 	thumb_func_start func_0205f2ac

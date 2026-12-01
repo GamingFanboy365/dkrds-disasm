@@ -1,6 +1,5 @@
 # module address name -- functions with no static reference (dead-code candidates)
 arm9 0x02004000 _start
-arm9 0x02006154 func_02006154
 arm9 0x02008500 func_02008500
 arm9 0x0200852c func_0200852c
 arm9 0x02008558 func_02008558
@@ -12,7 +11,7 @@ arm9 0x02008df8 _ll_mod
 arm9 0x02008e08 _ll_sdiv
 arm9 0x0200941c func_0200941c
 arm9 0x02009bac func_02009bac
-arm9 0x0200a7fc func_0200a7fc
+arm9 0x0200a7f8 func_0200a7f8
 arm9 0x0202e0fe func_0202e0fe
 arm9 0x02050254 func_02050254
 arm9 0x02050278 func_02050278

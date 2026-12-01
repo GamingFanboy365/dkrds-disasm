@@ -8,7 +8,6 @@ CutsceneScene_DeletingDtor 0x020e2704 thumb
 CutsceneScene_BaseDtor 0x020e2814 thumb
 ov04_func_020e291c 0x020e291c thumb
 CutsceneScene_UpdateInput 0x020e29f4 thumb
-ov04_func_020e2c08 0x020e2c08 thumb
 ov04_func_020e2dec 0x020e2dec thumb
 ov04_func_020e2df0 0x020e2df0 thumb
 ov04_func_020e2df4 0x020e2df4 thumb

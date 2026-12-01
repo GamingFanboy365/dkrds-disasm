@@ -2245,27 +2245,150 @@ func_0204db8c: @ 0x0204db8c
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.byte 0x12, 0x00
-	.word 0x006a003e, 0x00c00096, 0x00ca00de, 0x010c00fa
-	.word 0x2100011e, 0x800130a0, 0x30a41c20, 0x1c206801
-	.word 0x600130a8, 0x21021c20, 0x600130a4, 0xfe5af7f6
-	.word 0x30c01c20, 0x21406800, 0xf9c2f7c5, 0x2101e077
-	.word 0x800130a0, 0x30a41c20, 0x1c206801, 0x600130a8
-	.word 0x21001c20, 0x600130a4, 0xfe44f7f6, 0x30c01c20
-	.word 0x21406800, 0xf9acf7c5, 0x2102e061, 0x800130a0
-	.word 0x30a41c20, 0x1c206801, 0x600130a8, 0x21011c20
-	.word 0x600130a4, 0x30c01c20, 0x21406800, 0xf97ef7c5
-	.word 0xfe28f7f6, 0x2203e04b, 0x800230a0, 0x30a41c20
-	.word 0x1c206801, 0x600130a8, 0x30a41c20, 0x1c206002
-	.word 0x680030c0, 0xf7c52140, 0xf7f6f983, 0xe036fe13
-	.word 0xfa14f000, 0xfe0ef7f6, 0xf000e031, 0x1c20f9fd
-	.word 0x2100304c, 0xf89af7f6, 0xfe04f7f6, 0xf000e027
-	.word 0x2800fa79, 0x1c20d006, 0x30482101, 0xf7f67001
-	.word 0xe01cfe05, 0xfe18f7f6, 0x2100e019, 0x8001309e
-	.word 0x30881c20, 0xf7f66001, 0xe010fded, 0x309e2101
-	.word 0x1c208001, 0x60013088, 0xfde4f7f6, 0x2102e007
-	.word 0x8001309e, 0x30881c20, 0xf7f66001
-	.byte 0xdb, 0xfd
+	.short 0x0012 @ case 0 -> .L0204dbb6
+	.short 0x003e @ case 1 -> .L0204dbe2
+	.short 0x006a @ case 2 -> .L0204dc0e
+	.short 0x0096 @ case 3 -> .L0204dc3a
+	.short 0x00c0 @ case 4 -> .L0204dc64
+	.short 0x00de @ case 5 -> .L0204dc82
+	.short 0x00ca @ case 6 -> .L0204dc6e
+	.short 0x00fa @ case 7 -> .L0204dc9e
+	.short 0x010c @ case 8 -> .L0204dcb0
+	.short 0x011e @ case 9 -> .L0204dcc2
+.L0204dbb6:
+	movs r1, #0
+	adds r0, #0xa0
+	strh r1, [r0]
+	adds r0, r4, #0
+	adds r0, #0xa4
+	ldr r1, [r0]
+	adds r0, r4, #0
+	adds r0, #0xa8
+	str r1, [r0]
+	adds r0, r4, #0
+	movs r1, #2
+	adds r0, #0xa4
+	str r1, [r0]
+	bl Sound_PlayPress
+	adds r0, r4, #0
+	adds r0, #0xc0
+	ldr r0, [r0]
+	movs r1, #0x40
+	bl Sprite_ClearFlags
+	b .L0204dcd2
+.L0204dbe2:
+	movs r1, #1
+	adds r0, #0xa0
+	strh r1, [r0]
+	adds r0, r4, #0
+	adds r0, #0xa4
+	ldr r1, [r0]
+	adds r0, r4, #0
+	adds r0, #0xa8
+	str r1, [r0]
+	adds r0, r4, #0
+	movs r1, #0
+	adds r0, #0xa4
+	str r1, [r0]
+	bl Sound_PlayPress
+	adds r0, r4, #0
+	adds r0, #0xc0
+	ldr r0, [r0]
+	movs r1, #0x40
+	bl Sprite_ClearFlags
+	b .L0204dcd2
+.L0204dc0e:
+	movs r1, #2
+	adds r0, #0xa0
+	strh r1, [r0]
+	adds r0, r4, #0
+	adds r0, #0xa4
+	ldr r1, [r0]
+	adds r0, r4, #0
+	adds r0, #0xa8
+	str r1, [r0]
+	adds r0, r4, #0
+	movs r1, #1
+	adds r0, #0xa4
+	str r1, [r0]
+	adds r0, r4, #0
+	adds r0, #0xc0
+	ldr r0, [r0]
+	movs r1, #0x40
+	bl Sprite_SetFlags
+	bl Sound_PlayPress
+	b .L0204dcd2
+.L0204dc3a:
+	movs r2, #3
+	adds r0, #0xa0
+	strh r2, [r0]
+	adds r0, r4, #0
+	adds r0, #0xa4
+	ldr r1, [r0]
+	adds r0, r4, #0
+	adds r0, #0xa8
+	str r1, [r0]
+	adds r0, r4, #0
+	adds r0, #0xa4
+	str r2, [r0]
+	adds r0, r4, #0
+	adds r0, #0xc0
+	ldr r0, [r0]
+	movs r1, #0x40
+	bl Sprite_ClearFlags
+	bl Sound_PlayPress
+	b .L0204dcd2
+.L0204dc64:
+	bl func_0204e090
+	bl Sound_PlayPress
+	b .L0204dcd2
+.L0204dc6e:
+	bl func_0204e06c
+	adds r0, r4, #0
+	adds r0, #0x4c
+	movs r1, #0
+	bl func_02043db0
+	bl Sound_PlayPress
+	b .L0204dcd2
+.L0204dc82:
+	bl func_0204e178
+	cmp r0, #0
+	beq .L0204dc98
+	adds r0, r4, #0
+	movs r1, #1
+	adds r0, #0x48
+	strb r1, [r0]
+	bl Sound_PlaySelect1
+	b .L0204dcd2
+.L0204dc98:
+	bl func_020448cc
+	b .L0204dcd2
+.L0204dc9e:
+	movs r1, #0
+	adds r0, #0x9e
+	strh r1, [r0]
+	adds r0, r4, #0
+	adds r0, #0x88
+	str r1, [r0]
+	bl Sound_PlayPress
+	b .L0204dcd2
+.L0204dcb0:
+	movs r1, #1
+	adds r0, #0x9e
+	strh r1, [r0]
+	adds r0, r4, #0
+	adds r0, #0x88
+	str r1, [r0]
+	bl Sound_PlayPress
+	b .L0204dcd2
+.L0204dcc2:
+	movs r1, #2
+	adds r0, #0x9e
+	strh r1, [r0]
+	adds r0, r4, #0
+	adds r0, #0x88
+	str r1, [r0]
+	bl Sound_PlayPress
 .L0204dcd2:
 	adds r0, r4, #0
 	adds r0, #0xa0
@@ -7362,38 +7485,219 @@ func_020502a0: @ 0x020502a0
 	lsls r2, r2, #0x10
 	asrs r2, r2, #0x10
 	add pc, r2
-	.byte 0x0e, 0x00
-	.word 0x00b200da, 0x005e0036, 0x0112009a, 0x29000144
-	.word 0x2901d004, 0x2902d007, 0xbd10d009, 0xcb064b56
-	.word 0xf93ef7be, 0x2102bd10, 0xf9a6f000, 0x2101bd10
-	.word 0xf9a2f000, 0x2900bd10, 0x2901d004, 0x2902d007
-	.word 0xbd10d009, 0xcb064b4d, 0xf92af7be, 0x2105bd10
-	.word 0xf992f000, 0x2106bd10, 0xf98ef000, 0x2903bd10
-	.byte 0x00, 0xd9
+	.short 0x000e @ case 0 -> .L020502ca
+	.short 0x00da @ case 1 -> .L02050396
+	.short 0x00b2 @ case 2 -> .L0205036e
+	.short 0x0036 @ case 3 -> .L020502f2
+	.short 0x005e @ case 4 -> .L0205031a
+	.short 0x009a @ case 5 -> .L02050356
+	.short 0x0112 @ case 6 -> .L020503ce
+	.short 0x0144 @ case 7 -> .L02050400
+.L020502ca:
+	cmp r1, #0
+	beq .L020502d8
+	cmp r1, #1
+	beq .L020502e2
+	cmp r1, #2
+	beq .L020502ea
+	pop {r4, pc}
+.L020502d8:
+	ldr r3, data_02050434 @ =0x0209bd3c
+	ldm r3!, {r1, r2}
+	bl Object_SetState
+	pop {r4, pc}
+.L020502e2:
+	movs r1, #2
+	bl func_02050634
+	pop {r4, pc}
+.L020502ea:
+	movs r1, #1
+	bl func_02050634
+	pop {r4, pc}
+.L020502f2:
+	cmp r1, #0
+	beq .L02050300
+	cmp r1, #1
+	beq .L0205030a
+	cmp r1, #2
+	beq .L02050312
+	pop {r4, pc}
+.L02050300:
+	ldr r3, data_02050438 @ =0x0209bd34
+	ldm r3!, {r1, r2}
+	bl Object_SetState
+	pop {r4, pc}
+.L0205030a:
+	movs r1, #5
+	bl func_02050634
+	pop {r4, pc}
+.L02050312:
+	movs r1, #6
+	bl func_02050634
+	pop {r4, pc}
+.L0205031a:
+	cmp r1, #3
+	bls .L02050320
 .L0205031e:
 	b .L02050430
-	.word 0x44791849, 0x040988c9, 0x448f1409, 0x00100006
-	.word 0x00200018, 0xcb064b41, 0xf910f7be, 0x2107bd10
-	.word 0xf978f000, 0x2105bd10, 0xf974f000, 0x2106bd10
-	.word 0xf970f000, 0x34babd10, 0x29007821, 0x2104d003
-	.word 0xf968f000, 0x2103bd10, 0xf964f000, 0x2900bd10
-	.word 0x2901d002, 0xbd10d00b, 0x22011c21, 0x4b3031b9
-	.word 0x34b8700a, 0xcb067022, 0xf8e8f7be, 0x2100bd10
-	.word 0xf950f000, 0x2900bd10, 0x2901d002, 0xbd10d008
-	.word 0x21014b28, 0x702134b8, 0xf7becb06, 0xbd10f8d7
-	.word 0xfe56f7aa, 0xd0052800, 0x1c204b23, 0xf7becb06
-	.word 0xbd10f8cd, 0x21001c20, 0xf934f000, 0x2900bd10
-	.word 0x2901d002, 0xbd10d008, 0x21014b1c, 0x702134b8
-	.word 0xf7becb06, 0xbd10f8bb, 0x782134ba, 0xd0032900
-	.word 0xf0002104, 0xbd10f91f, 0xf0002103, 0xbd10f91b
-	.word 0xd0022900, 0xd0082901, 0xf000bd10, 0x4b10f96d
-	.word 0xcb061c20, 0xf8a2f7be, 0x34babd10, 0x29007821
-	.word 0x2104d003, 0xf906f000, 0x2103bd10, 0xf902f000
+.L02050320:
+	adds r1, r1, r1
+	add r1, pc
+	ldrh r1, [r1, #6]
+	lsls r1, r1, #0x10
+	asrs r1, r1, #0x10
+	add pc, r1
+	.short 0x0006 @ case 0 -> .L02050334
+	.short 0x0010 @ case 1 -> .L0205033e
+	.short 0x0018 @ case 2 -> .L02050346
+	.short 0x0020 @ case 3 -> .L0205034e
+.L02050334:
+	ldr r3, data_0205043c @ =0x0209bd2c
+	ldm r3!, {r1, r2}
+	bl Object_SetState
+	pop {r4, pc}
+.L0205033e:
+	movs r1, #7
+	bl func_02050634
+	pop {r4, pc}
+.L02050346:
+	movs r1, #5
+	bl func_02050634
+	pop {r4, pc}
+.L0205034e:
+	movs r1, #6
+	bl func_02050634
+	pop {r4, pc}
+.L02050356:
+	adds r4, #0xba
+	ldrb r1, [r4]
+	cmp r1, #0
+	beq .L02050366
+	movs r1, #4
+	bl func_02050634
+	pop {r4, pc}
+.L02050366:
+	movs r1, #3
+	bl func_02050634
+	pop {r4, pc}
+.L0205036e:
+	cmp r1, #0
+	beq .L02050378
+	cmp r1, #1
+	beq .L0205038e
+	pop {r4, pc}
+.L02050378:
+	adds r1, r4, #0
+	movs r2, #1
+	adds r1, #0xb9
+	ldr r3, data_02050440 @ =0x0209bd24
+	strb r2, [r1]
+	adds r4, #0xb8
+	strb r2, [r4]
+	ldm r3!, {r1, r2}
+	bl Object_SetState
+	pop {r4, pc}
+.L0205038e:
+	movs r1, #0
+	bl func_02050634
+	pop {r4, pc}
+.L02050396:
+	cmp r1, #0
+	beq .L020503a0
+	cmp r1, #1
+	beq .L020503b0
+	pop {r4, pc}
+.L020503a0:
+	ldr r3, data_02050444 @ =0x0209bd1c
+	movs r1, #1
+	adds r4, #0xb8
+	strb r1, [r4]
+	ldm r3!, {r1, r2}
+	bl Object_SetState
+	pop {r4, pc}
+.L020503b0:
+	bl Net_IsConnected
+	cmp r0, #0
+	beq .L020503c4
+	ldr r3, data_02050448 @ =0x0209bcd4
+	adds r0, r4, #0
+	ldm r3!, {r1, r2}
+	bl Object_SetState
+	pop {r4, pc}
+.L020503c4:
+	adds r0, r4, #0
+	movs r1, #0
+	bl func_02050634
+	pop {r4, pc}
+.L020503ce:
+	cmp r1, #0
+	beq .L020503d8
+	cmp r1, #1
+	beq .L020503e8
+	pop {r4, pc}
+.L020503d8:
+	ldr r3, data_0205044c @ =0x0209bd0c
+	movs r1, #1
+	adds r4, #0xb8
+	strb r1, [r4]
+	ldm r3!, {r1, r2}
+	bl Object_SetState
+	pop {r4, pc}
+.L020503e8:
+	adds r4, #0xba
+	ldrb r1, [r4]
+	cmp r1, #0
+	beq .L020503f8
+	movs r1, #4
+	bl func_02050634
+	pop {r4, pc}
+.L020503f8:
+	movs r1, #3
+	bl func_02050634
+	pop {r4, pc}
+.L02050400:
+	cmp r1, #0
+	beq .L0205040a
+	cmp r1, #1
+	beq .L0205041a
+	pop {r4, pc}
+.L0205040a:
+	bl func_020506e8
+	ldr r3, data_02050450 @ =0x0209bd04
+	adds r0, r4, #0
+	ldm r3!, {r1, r2}
+	bl Object_SetState
+	pop {r4, pc}
+.L0205041a:
+	adds r4, #0xba
+	ldrb r1, [r4]
+	cmp r1, #0
+	beq .L0205042a
+	movs r1, #4
+	bl func_02050634
+	pop {r4, pc}
+.L0205042a:
+	movs r1, #3
+	bl func_02050634
 .L02050430:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
-	.word data_0209bd3c, data_0209bd34, data_0209bd2c, data_0209bd24
-	.word data_0209bd1c, data_0209bcd4, data_0209bd0c, data_0209bd04
+data_02050434: @ 0x02050434
+	.word data_0209bd3c
+data_02050438: @ 0x02050438
+	.word data_0209bd34
+data_0205043c: @ 0x0205043c
+	.word data_0209bd2c
+data_02050440: @ 0x02050440
+	.word data_0209bd24
+data_02050444: @ 0x02050444
+	.word data_0209bd1c
+data_02050448: @ 0x02050448
+	.word data_0209bcd4
+data_0205044c: @ 0x0205044c
+	.word data_0209bd0c
+data_02050450: @ 0x02050450
+	.word data_0209bd04
 
 	thumb_func_start func_02050454
 func_02050454: @ 0x02050454
@@ -7495,28 +7799,140 @@ func_020504fc: @ 0x020504fc
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.byte 0x0e, 0x00
-	.word 0x00860086, 0x003e003e, 0x00860070, 0x49350086
-	.word 0xfdd2f7ff, 0xfd98f7aa, 0xd1072800, 0x78004832
-	.word 0xd1032800, 0x1c204931, 0xfdc6f7ff, 0x1c204930
-	.word 0xfdc2f7ff, 0x21001c20, 0xffa2f7ff, 0x4929bd10
-	.word 0xfdbaf7ff, 0x30ba1c20, 0x28007800, 0x4929d003
-	.word 0xf7ff1c20, 0x4928fdb1, 0xf7ff1c20, 0x4924fdad
-	.word 0xf7ff1c20, 0x1c20fda9, 0xf7ff2100, 0xbd10ff89
-	.word 0xf7ff491c, 0x1c20fda1, 0xf8ccf000, 0x21001c20
-	.word 0xff7ef7ff, 0x4918bd10, 0x29007809, 0x491bd003
-	.word 0xf868f000, 0x1c21e019, 0x780931b6, 0xd1032907
-	.word 0xf0004917, 0xe010f85f, 0xd1032902, 0xf0004915
-	.word 0xe00af859, 0x78094914, 0xd0032900, 0xf0004913
-	.word 0xe002f851, 0xf0004912, 0x4912f84d, 0xf7ff1c20
-	.word 0x4911fd73, 0xf7ff1c20, 0x1c20fd6f, 0xf7ff2101
-	.byte 0x4f, 0xff
+	.short 0x000e @ case 0 -> .L02050526
+	.short 0x0086 @ case 1 -> .L0205059e
+	.short 0x0086 @ case 2 -> .L0205059e
+	.short 0x003e @ case 3 -> .L02050556
+	.short 0x003e @ case 4 -> .L02050556
+	.short 0x0070 @ case 5 -> .L02050588
+	.short 0x0086 @ case 6 -> .L0205059e
+	.short 0x0086 @ case 7 -> .L0205059e
+.L02050526:
+	ldr r1, data_020505fc @ =0x00000ce5
+	bl func_020500d0
+	bl Net_IsConnected
+	cmp r0, #0
+	bne .L02050544
+	ldr r0, data_02050600 @ =0x027e0b88
+	ldrb r0, [r0]
+	cmp r0, #0
+	bne .L02050544
+	ldr r1, data_02050604 @ =0x000012ea
+	adds r0, r4, #0
+	bl func_020500d0
+.L02050544:
+	ldr r1, data_02050608 @ =0x00000ce7
+	adds r0, r4, #0
+	bl func_020500d0
+	adds r0, r4, #0
+	movs r1, #0
+	bl func_02050498
+	pop {r4, pc}
+.L02050556:
+	ldr r1, data_020505fc @ =0x00000ce5
+	bl func_020500d0
+	adds r0, r4, #0
+	adds r0, #0xba
+	ldrb r0, [r0]
+	cmp r0, #0
+	beq .L0205056e
+	ldr r1, data_0205060c @ =0x000014cb
+	adds r0, r4, #0
+	bl func_020500d0
+.L0205056e:
+	ldr r1, data_02050610 @ =0x00000ce6
+	adds r0, r4, #0
+	bl func_020500d0
+	ldr r1, data_02050608 @ =0x00000ce7
+	adds r0, r4, #0
+	bl func_020500d0
+	adds r0, r4, #0
+	movs r1, #0
+	bl func_02050498
+	pop {r4, pc}
+.L02050588:
+	ldr r1, data_020505fc @ =0x00000ce5
+	bl func_020500d0
+	adds r0, r4, #0
+	bl func_0205072c
+	adds r0, r4, #0
+	movs r1, #0
+	bl func_02050498
+	pop {r4, pc}
+.L0205059e:
+	ldr r1, data_02050600 @ =0x027e0b88
+	ldrb r1, [r1]
+	cmp r1, #0
+	beq .L020505ae
+	ldr r1, data_02050614 @ =0x00000f86
+	bl func_0205067c
+	b .L020505e2
+.L020505ae:
+	adds r1, r4, #0
+	adds r1, #0xb6
+	ldrb r1, [r1]
+	cmp r1, #7
+	bne .L020505c0
+	ldr r1, data_02050618 @ =0x000014ef
+	bl func_0205067c
+	b .L020505e2
+.L020505c0:
+	cmp r1, #2
+	bne .L020505cc
+	ldr r1, data_0205061c @ =0x00001484
+	bl func_0205067c
+	b .L020505e2
+.L020505cc:
+	ldr r1, data_02050620 @ =0x027e0b70
+	ldrb r1, [r1]
+	cmp r1, #0
+	beq .L020505dc
+	ldr r1, data_02050624 @ =0x00000f83
+	bl func_0205067c
+	b .L020505e2
+.L020505dc:
+	ldr r1, data_02050628 @ =0x00000f85
+	bl func_0205067c
+.L020505e2:
+	ldr r1, data_0205062c @ =0x00000ce8
+	adds r0, r4, #0
+	bl func_020500d0
+	ldr r1, data_02050630 @ =0x00000ce9
+	adds r0, r4, #0
+	bl func_020500d0
+	adds r0, r4, #0
+	movs r1, #1
+	bl func_02050498
 .L020505fa:
 	pop {r4, pc}
-	.word 0x00000ce5, 0x027e0b88, 0x000012ea, 0x00000ce7
-	.word 0x000014cb, 0x00000ce6, 0x00000f86, 0x000014ef
-	.word 0x00001484, 0x027e0b70, 0x00000f83, 0x00000f85
-	.word 0x00000ce8, 0x00000ce9
+data_020505fc: @ 0x020505fc
+	.word 0x00000ce5
+data_02050600: @ 0x02050600
+	.word 0x027e0b88
+data_02050604: @ 0x02050604
+	.word 0x000012ea
+data_02050608: @ 0x02050608
+	.word 0x00000ce7
+data_0205060c: @ 0x0205060c
+	.word 0x000014cb
+data_02050610: @ 0x02050610
+	.word 0x00000ce6
+data_02050614: @ 0x02050614
+	.word 0x00000f86
+data_02050618: @ 0x02050618
+	.word 0x000014ef
+data_0205061c: @ 0x0205061c
+	.word 0x00001484
+data_02050620: @ 0x02050620
+	.word 0x027e0b70
+data_02050624: @ 0x02050624
+	.word 0x00000f83
+data_02050628: @ 0x02050628
+	.word 0x00000f85
+data_0205062c: @ 0x0205062c
+	.word 0x00000ce8
+data_02050630: @ 0x02050630
+	.word 0x00000ce9
 
 	thumb_func_start func_02050634
 func_02050634: @ 0x02050634

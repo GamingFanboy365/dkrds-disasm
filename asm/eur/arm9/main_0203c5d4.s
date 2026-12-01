@@ -19,20 +19,112 @@ func_0203c5d4: @ 0x0203c5d4
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.byte 0x10, 0x00
-	.word 0x00380024, 0x0068004c, 0x009e007a, 0x00bc00b2
-	.word 0x31bc1c21, 0x26066809, 0x01096a49, 0x20021841
-	.word 0xe04f5e0d, 0x31bc1c21, 0x26056809, 0x01096a49
-	.word 0x20041841, 0xe0455e0d, 0x31bc1c21, 0x26046809
-	.word 0x01096a49, 0x20061841, 0xe03b5e0d, 0x58614928
-	.word 0xd0372906, 0x31bc1c21, 0x26026809, 0x01096a49
-	.word 0x20081841, 0xe02d5e0d, 0x31bc1c21, 0x6a496809
-	.word 0x18410109, 0x5e0d200a, 0x1c21e024, 0x680931bc
-	.word 0x6a492614, 0x18410109, 0x5e0d200c, 0x208a2113
-	.word 0x01000209, 0x21015021, 0x50211d00, 0x1c21e012
-	.word 0x680931bc, 0x6a492607, 0x18410109, 0x5e0d200e
-	.word 0x4810e008, 0xf7c71820, 0xe003feab, 0x1820480d
-	.word 0xfea6f7c7
+	.short 0x0010 @ case 0 -> .L0203c608
+	.short 0x0024 @ case 1 -> .L0203c61c
+	.short 0x0038 @ case 2 -> .L0203c630
+	.short 0x004c @ case 3 -> .L0203c644
+	.short 0x0068 @ case 4 -> .L0203c660
+	.short 0x007a @ case 5 -> .L0203c672
+	.short 0x009e @ case 6 -> .L0203c696
+	.short 0x00b2 @ case 7 -> .L0203c6aa
+	.short 0x00bc @ case 8 -> .L0203c6b4
+.L0203c608:
+	adds r1, r4, #0
+	adds r1, #0xbc
+	ldr r1, [r1]
+	movs r6, #6
+	ldr r1, [r1, #0x24]
+	lsls r1, r1, #4
+	adds r1, r0, r1
+	movs r0, #2
+	ldrsh r5, [r1, r0]
+	b .L0203c6bc
+.L0203c61c:
+	adds r1, r4, #0
+	adds r1, #0xbc
+	ldr r1, [r1]
+	movs r6, #5
+	ldr r1, [r1, #0x24]
+	lsls r1, r1, #4
+	adds r1, r0, r1
+	movs r0, #4
+	ldrsh r5, [r1, r0]
+	b .L0203c6bc
+.L0203c630:
+	adds r1, r4, #0
+	adds r1, #0xbc
+	ldr r1, [r1]
+	movs r6, #4
+	ldr r1, [r1, #0x24]
+	lsls r1, r1, #4
+	adds r1, r0, r1
+	movs r0, #6
+	ldrsh r5, [r1, r0]
+	b .L0203c6bc
+.L0203c644:
+	ldr r1, data_0203c6e8 @ =0x0000089c
+	ldr r1, [r4, r1]
+	cmp r1, #6
+	beq .L0203c6bc
+	adds r1, r4, #0
+	adds r1, #0xbc
+	ldr r1, [r1]
+	movs r6, #2
+	ldr r1, [r1, #0x24]
+	lsls r1, r1, #4
+	adds r1, r0, r1
+	movs r0, #8
+	ldrsh r5, [r1, r0]
+	b .L0203c6bc
+.L0203c660:
+	adds r1, r4, #0
+	adds r1, #0xbc
+	ldr r1, [r1]
+	ldr r1, [r1, #0x24]
+	lsls r1, r1, #4
+	adds r1, r0, r1
+	movs r0, #0xa
+	ldrsh r5, [r1, r0]
+	b .L0203c6bc
+.L0203c672:
+	adds r1, r4, #0
+	adds r1, #0xbc
+	ldr r1, [r1]
+	movs r6, #0x14
+	ldr r1, [r1, #0x24]
+	lsls r1, r1, #4
+	adds r1, r0, r1
+	movs r0, #0xc
+	ldrsh r5, [r1, r0]
+	movs r1, #0x13
+	movs r0, #0x8a
+	lsls r1, r1, #8
+	lsls r0, r0, #4
+	str r1, [r4, r0]
+	movs r1, #1
+	adds3 r0, r0, 4
+	str r1, [r4, r0]
+	b .L0203c6bc
+.L0203c696:
+	adds r1, r4, #0
+	adds r1, #0xbc
+	ldr r1, [r1]
+	movs r6, #7
+	ldr r1, [r1, #0x24]
+	lsls r1, r1, #4
+	adds r1, r0, r1
+	movs r0, #0xe
+	ldrsh r5, [r1, r0]
+	b .L0203c6bc
+.L0203c6aa:
+	ldr r0, data_0203c6ec @ =0x00000708
+	adds r0, r4, r0
+	bl func_02004408
+	b .L0203c6bc
+.L0203c6b4:
+	ldr r0, data_0203c6ec @ =0x00000708
+	adds r0, r4, r0
+	bl func_02004408
 .L0203c6bc:
 	ldr r0, data_0203c6e8 @ =0x0000089c
 	str r7, [r4, r0]
@@ -4222,10 +4314,18 @@ func_0203e9c0: @ 0x0203e9c0
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.byte 0x1a, 0x00
-	.word 0x001a001a, 0x001a001a, 0x001a001a, 0x001a001a
-	.word 0x001a001a
-	.byte 0x1a, 0x00
+	.short 0x001a @ case 0 -> .L0203e9f6
+	.short 0x001a @ case 1 -> .L0203e9f6
+	.short 0x001a @ case 2 -> .L0203e9f6
+	.short 0x001a @ case 3 -> .L0203e9f6
+	.short 0x001a @ case 4 -> .L0203e9f6
+	.short 0x001a @ case 5 -> .L0203e9f6
+	.short 0x001a @ case 6 -> .L0203e9f6
+	.short 0x001a @ case 7 -> .L0203e9f6
+	.short 0x001a @ case 8 -> .L0203e9f6
+	.short 0x001a @ case 9 -> .L0203e9f6
+	.short 0x001a @ case 10 -> .L0203e9f6
+	.short 0x001a @ case 11 -> .L0203e9f6
 .L0203e9f2:
 	cmp r0, #0xcc
 	bne .L0203e9fa
@@ -7539,7 +7639,16 @@ func_020401ec: @ 0x020401ec
 	bx lr
 	.byte 0xc0, 0x46
 data_02040200: @ 0x02040200
-	.word 0x00000508, 0x58404901, 0x46c04770, 0x00000508
+	.word 0x00000508
+
+	thumb_func_start func_02040204
+func_02040204: @ 0x02040204
+	ldr r1, data_0204020c @ =0x00000508
+	ldr r0, [r0, r1]
+	bx lr
+	.byte 0xc0, 0x46
+data_0204020c: @ 0x0204020c
+	.word 0x00000508
 
 	thumb_func_start func_02040210
 func_02040210: @ 0x02040210

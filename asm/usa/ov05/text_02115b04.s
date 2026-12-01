@@ -6917,10 +6917,30 @@ ov05_func_02119848: @ 0x02119848
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.word 0x000e000a, 0x00160012, 0x001a001a, 0xe0082442
-	.word 0xe0062441, 0xe0042443, 0xe0022441, 0xe0002445
+	.short 0x000a @ case 0 -> .Lov05_02119870
+	.short 0x000e @ case 1 -> .Lov05_02119874
+	.short 0x0012 @ case 2 -> .Lov05_02119878
+	.short 0x0016 @ case 3 -> .Lov05_0211987c
+	.short 0x001a @ case 4 -> .Lov05_02119880
+	.short 0x001a @ case 5 -> .Lov05_02119880
+.Lov05_02119870:
+	movs r4, #0x42
+	b .Lov05_02119886
+.Lov05_02119874:
+	movs r4, #0x41
+	b .Lov05_02119886
+.Lov05_02119878:
+	movs r4, #0x43
+	b .Lov05_02119886
+.Lov05_0211987c:
+	movs r4, #0x41
+	b .Lov05_02119886
+.Lov05_02119880:
+	movs r4, #0x45
+	b .Lov05_02119886
 .Lov05_02119884:
 	movs r4, #0x40
+.Lov05_02119886:
 	ldr r1, ov05_data_021198d4 @ =0x00000114
 	ldr r0, [r0, r1]
 	movs r1, #0

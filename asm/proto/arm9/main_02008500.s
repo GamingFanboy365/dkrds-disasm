@@ -1905,10 +1905,11 @@ func_02009ec0: @ 0x02009ec0
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	add sp, sp, #0x10
 	bx lr
-	.word data_02031ee4, data_02031ee8, 0xe92d000f
+	.word data_02031ee4, data_02031ee8
 
-	arm_func_start func_0200a7fc
-func_0200a7fc: @ 0x0200a7fc
+	arm_func_start func_0200a7f8
+func_0200a7f8: @ 0x0200a7f8
+	push {r0, r1, r2, r3}
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x2c
 	mov sl, r0

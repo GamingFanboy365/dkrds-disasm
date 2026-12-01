@@ -1667,11 +1667,30 @@ ov05_func_0212eaf8: @ 0x0212eaf8
 	lsls r2, r2, #0x10
 	asrs r2, r2, #0x10
 	add pc, r2
-	.byte 0x26, 0x00
-	.word 0x00100008, 0x00200018, 0x1c012009, 0xe00a390a
-	.word 0x1c012009, 0xe006390b, 0x1c012006, 0xe0023910
-	.word 0x1c012006
-	.byte 0x1a, 0x39
+	.short 0x0026 @ case 0 -> .Lov05_0212eb3a
+	.short 0x0008 @ case 1 -> .Lov05_0212eb1c
+	.short 0x0010 @ case 2 -> .Lov05_0212eb24
+	.short 0x0018 @ case 3 -> .Lov05_0212eb2c
+	.short 0x0020 @ case 4 -> .Lov05_0212eb34
+.Lov05_0212eb1c:
+	movs r0, #9
+	adds r1, r0, #0
+	subs r1, #0xa
+	b .Lov05_0212eb3a
+.Lov05_0212eb24:
+	movs r0, #9
+	adds r1, r0, #0
+	subs r1, #0xb
+	b .Lov05_0212eb3a
+.Lov05_0212eb2c:
+	movs r0, #6
+	adds r1, r0, #0
+	subs r1, #0x10
+	b .Lov05_0212eb3a
+.Lov05_0212eb34:
+	movs r0, #6
+	adds r1, r0, #0
+	subs r1, #0x1a
 .Lov05_0212eb3a:
 	ldr r2, ov05_data_0212eb48 @ =0x00011558
 	subs r1, r1, r2
@@ -2517,7 +2536,16 @@ ov05_func_0212f0f0: @ 0x0212f0f0
 	movs r0, #2
 	pop {r3, r4, r5, pc}
 ov05_data_0212f1b0: @ 0x0212f1b0
-	.word 0x02147318, 0x21004801, 0x47707241, 0x02147318
+	.word 0x02147318
+
+	thumb_func_start ov05_func_0212f1b4
+ov05_func_0212f1b4: @ 0x0212f1b4
+	ldr r0, ov05_data_0212f1bc @ =0x02147318
+	movs r1, #0
+	strb r1, [r0, #9]
+	bx lr
+ov05_data_0212f1bc: @ 0x0212f1bc
+	.word 0x02147318
 
 	thumb_func_start ov05_func_0212f1c0
 ov05_func_0212f1c0: @ 0x0212f1c0

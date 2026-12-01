@@ -96,14 +96,19 @@
 	.thumb_set func_020093a8, 0x020093a9
 	.thumb_set func_020093c8, 0x020093c9
 	.thumb_set func_020093e8, 0x020093e9
+	.thumb_set func_020093fc, 0x020093fd
 	.thumb_set func_02009428, 0x02009429
 	.thumb_set func_02009484, 0x02009485
 	.thumb_set func_02009498, 0x02009499
+	.thumb_set func_020094a8, 0x020094a9
 	.thumb_set func_020094b8, 0x020094b9
 	.thumb_set func_020094d0, 0x020094d1
+	.thumb_set func_02009544, 0x02009545
+	.thumb_set func_02009558, 0x02009559
 	.thumb_set func_0200956c, 0x0200956d
 	.thumb_set func_02009580, 0x02009581
 	.thumb_set func_02009594, 0x02009595
+	.thumb_set func_020095ac, 0x020095ad
 	.thumb_set func_020095c0, 0x020095c1
 	.thumb_set func_020095d4, 0x020095d5
 	.thumb_set func_02009adc, 0x02009add
@@ -138,6 +143,9 @@
 	.thumb_set func_0200ab44, 0x0200ab45
 	.thumb_set func_0200ab50, 0x0200ab51
 	.thumb_set func_0200aefc, 0x0200aefd
+	.thumb_set func_0200b94c, 0x0200b94d
+	.thumb_set func_0200bb30, 0x0200bb31
+	.thumb_set func_0200bcf0, 0x0200bcf1
 	.thumb_set func_0200be74, 0x0200be75
 	.thumb_set func_0200cfb0, 0x0200cfb1
 	.thumb_set func_0200d058, 0x0200d059
@@ -147,6 +155,7 @@
 	.thumb_set func_0200d420, 0x0200d421
 	.thumb_set func_0200d4b4, 0x0200d4b5
 	.thumb_set func_0200d4dc, 0x0200d4dd
+	.thumb_set func_0200d7ec, 0x0200d7ed
 	.thumb_set Asset_Get, 0x0200e09d
 	.thumb_set Asset_GetThunk, 0x0200e0cd
 	.thumb_set ObjectBase_Dtor, 0x0200e545
@@ -180,6 +189,7 @@
 	.set func_0200ff1c, 0x0200ff1c
 	.type func_0200ff1c, %function
 	.thumb_set Math_PointInRect, 0x020105ed
+	.thumb_set func_02010724, 0x02010725
 	.set func_02010b90, 0x02010b90
 	.type func_02010b90, %function
 	.thumb_set ModelInstance_Init, 0x02011c85
@@ -226,9 +236,11 @@
 	.thumb_set func_020148e8, 0x020148e9
 	.thumb_set func_02014970, 0x02014971
 	.thumb_set func_02014abc, 0x02014abd
+	.thumb_set func_02014b88, 0x02014b89
 	.thumb_set func_02014e10, 0x02014e11
 	.thumb_set Sprite_SetCenter, 0x0201537d
 	.thumb_set Sprite_RemoveAndClear, 0x020153d5
+	.thumb_set func_02015474, 0x02015475
 	.thumb_set func_020155e4, 0x020155e5
 	.thumb_set func_02015688, 0x02015689
 	.thumb_set func_02015758, 0x02015759
@@ -255,6 +267,7 @@
 	.thumb_set func_02017384, 0x02017385
 	.thumb_set func_02017434, 0x02017435
 	.thumb_set func_0201747c, 0x0201747d
+	.thumb_set func_020174d0, 0x020174d1
 	.thumb_set func_02017560, 0x02017561
 	.thumb_set func_02017660, 0x02017661
 	.thumb_set func_02017678, 0x02017679
@@ -280,6 +293,10 @@
 	.thumb_set func_02018cfc, 0x02018cfd
 	.thumb_set func_02018ed4, 0x02018ed5
 	.thumb_set func_02018f4c, 0x02018f4d
+	.thumb_set func_02019b20, 0x02019b21
+	.thumb_set func_02019b34, 0x02019b35
+	.thumb_set func_02019b5c, 0x02019b5d
+	.thumb_set func_02019bf0, 0x02019bf1
 	.set Bits_ReadAt, 0x0201a920
 	.type Bits_ReadAt, %function
 	.set Bits_WriteAt, 0x0201a9ec
@@ -296,6 +313,7 @@
 	.thumb_set func_0201c3d8, 0x0201c3d9
 	.thumb_set func_0201cf94, 0x0201cf95
 	.thumb_set func_0201cfdc, 0x0201cfdd
+	.thumb_set func_0201d028, 0x0201d029
 	.thumb_set func_0201d058, 0x0201d059
 	.thumb_set Sound_PlaySE, 0x0201d989
 	.thumb_set func_0201d9d8, 0x0201d9d9
@@ -327,15 +345,21 @@
 	.thumb_set func_0203e824, 0x0203e825
 	.thumb_set func_0203e948, 0x0203e949
 	.thumb_set func_0203e98c, 0x0203e98d
+	.thumb_set func_0203ea74, 0x0203ea75
+	.thumb_set func_0203ea88, 0x0203ea89
 	.thumb_set func_0203ea9c, 0x0203ea9d
 	.thumb_set func_0203ebd0, 0x0203ebd1
+	.thumb_set func_0203ec64, 0x0203ec65
+	.thumb_set func_0203ecbc, 0x0203ecbd
 	.thumb_set func_0203ee4c, 0x0203ee4d
 	.thumb_set Game_RequestScene, 0x0203f621
 	.thumb_set func_0203f8d0, 0x0203f8d1
+	.thumb_set func_0203f920, 0x0203f921
 	.thumb_set func_0203fa0c, 0x0203fa0d
 	.thumb_set func_0203fab0, 0x0203fab1
 	.thumb_set func_0203fad4, 0x0203fad5
 	.thumb_set func_0203fbdc, 0x0203fbdd
+	.thumb_set Progress_GetField22, 0x0203fc4d
 	.thumb_set func_0203fd20, 0x0203fd21
 	.thumb_set func_0203fd58, 0x0203fd59
 	.thumb_set func_0203fda0, 0x0203fda1
@@ -343,11 +367,13 @@
 	.thumb_set func_0203ffe4, 0x0203ffe5
 	.thumb_set func_02040018, 0x02040019
 	.thumb_set func_0204003c, 0x0204003d
+	.thumb_set Progress_IsAllUnlocked, 0x020401c9
 	.thumb_set func_020401d0, 0x020401d1
 	.thumb_set func_02040210, 0x02040211
 	.thumb_set func_02040260, 0x02040261
 	.thumb_set func_02040444, 0x02040445
 	.thumb_set func_020404b0, 0x020404b1
+	.thumb_set func_02040540, 0x02040541
 	.thumb_set func_02040588, 0x02040589
 	.thumb_set func_02040870, 0x02040871
 	.thumb_set func_02040884, 0x02040885
@@ -356,11 +382,15 @@
 	.thumb_set func_02040970, 0x02040971
 	.thumb_set func_02040984, 0x02040985
 	.thumb_set func_0204099c, 0x0204099d
+	.thumb_set func_02040a48, 0x02040a49
 	.thumb_set func_02040a7c, 0x02040a7d
+	.thumb_set func_02040aec, 0x02040aed
 	.thumb_set func_02040c80, 0x02040c81
+	.thumb_set func_02040d54, 0x02040d55
 	.thumb_set Track_FromScene, 0x02040e65
 	.thumb_set func_02040ff8, 0x02040ff9
 	.thumb_set func_02041060, 0x02041061
+	.thumb_set func_02041090, 0x02041091
 	.thumb_set func_020410a4, 0x020410a5
 	.thumb_set func_02041144, 0x02041145
 	.thumb_set func_02041224, 0x02041225
@@ -369,6 +399,12 @@
 	.thumb_set func_02041284, 0x02041285
 	.set func_02041320, 0x02041320
 	.type func_02041320, %function
+	.set func_02041324, 0x02041324
+	.type func_02041324, %function
+	.set func_02041390, 0x02041390
+	.type func_02041390, %function
+	.set func_020413f8, 0x020413f8
+	.type func_020413f8, %function
 	.set func_02041448, 0x02041448
 	.type func_02041448, %function
 	.set func_02041494, 0x02041494
@@ -450,6 +486,8 @@
 	.thumb_set func_02046798, 0x02046799
 	.thumb_set func_0204683c, 0x0204683d
 	.thumb_set func_02046844, 0x02046845
+	.thumb_set func_02046b10, 0x02046b11
+	.thumb_set func_02046bb8, 0x02046bb9
 	.thumb_set func_02046bd8, 0x02046bd9
 	.thumb_set func_02046bec, 0x02046bed
 	.thumb_set func_02046c04, 0x02046c05
@@ -493,6 +531,7 @@
 	.thumb_set func_0205a4ac, 0x0205a4ad
 	.thumb_set func_0205a4b8, 0x0205a4b9
 	.thumb_set func_0205a4cc, 0x0205a4cd
+	.thumb_set func_0205a4d8, 0x0205a4d9
 	.thumb_set func_0205a4e8, 0x0205a4e9
 	.thumb_set func_0205a518, 0x0205a519
 	.thumb_set func_0205a530, 0x0205a531

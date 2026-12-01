@@ -1524,15 +1524,31 @@ func_020593ac: @ 0x020593ac
 	lsls r2, r2, #0x10
 	asrs r2, r2, #0x10
 	add pc, r2
-	.byte 0x08, 0x00
-	.word 0x000c0008, 0x001e0016, 0xe00c6121, 0x038020a5
-	.word 0x61201808, 0x0040e007, 0x61201808
-	.byte 0x03, 0xe0
+	.short 0x0008 @ case 0 -> .L02059438
+	.short 0x0008 @ case 1 -> .L02059438
+	.short 0x000c @ case 2 -> .L0205943c
+	.short 0x0016 @ case 3 -> .L02059446
+	.short 0x001e @ case 4 -> .L0205944e
+.L02059438:
+	str r1, [r4, #0x10]
+	b .L02059456
+.L0205943c:
+	movs r0, #0xa5
+	lsls r0, r0, #0xe
+	adds r0, r1, r0
+	str r0, [r4, #0x10]
+	b .L02059456
+.L02059446:
+	lsls r0, r0, #1
+	adds r0, r1, r0
+	str r0, [r4, #0x10]
+	b .L02059456
 .L0205944e:
 	movs r0, #0x6e
 	lsls r0, r0, #0xe
 	adds r0, r1, r0
 	str r0, [r4, #0x10]
+.L02059456:
 	adds r0, r6, #0
 	adds r1, r4, #0
 	movs r2, #0
@@ -2573,7 +2589,12 @@ func_02059b44: @ 0x02059b44
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.word 0x00240024, 0x00200020, 0x00200020
+	.short 0x0024 @ case 0 -> .L02059b86
+	.short 0x0024 @ case 1 -> .L02059b86
+	.short 0x0020 @ case 2 -> .L02059b82
+	.short 0x0020 @ case 3 -> .L02059b82
+	.short 0x0020 @ case 4 -> .L02059b82
+	.short 0x0020 @ case 5 -> .L02059b82
 .L02059b6c:
 	cmp r0, #0xf
 	beq .L02059b82
@@ -3665,7 +3686,17 @@ func_0205a4cc: @ 0x0205a4cc
 	bx lr
 	.byte 0xc0, 0x46
 data_0205a4d4: @ 0x0205a4d4
-	.word data_0209bc48, 0x21004802, 0x80018041, 0x46c04770
+	.word data_0209bc48
+
+	thumb_func_start func_0205a4d8
+func_0205a4d8: @ 0x0205a4d8
+	ldr r0, data_0205a4e4 @ =0x020d2ee8
+	movs r1, #0
+	strh r1, [r0, #2]
+	strh r1, [r0]
+	bx lr
+	.byte 0xc0, 0x46
+data_0205a4e4: @ 0x0205a4e4
 	.word 0x020d2ee8
 
 	thumb_func_start func_0205a4e8

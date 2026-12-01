@@ -322,9 +322,6 @@ data_02060b98: @ 0x02060b98
 	thumb_func_start func_02060b9c
 func_02060b9c: @ 0x02060b9c
 	push {r0, r1, r2, r3}
-
-	thumb_func_start func_02060b9e
-func_02060b9e: @ 0x02060b9e
 	push {lr}
 	sub sp, #4
 	movs r0, #2

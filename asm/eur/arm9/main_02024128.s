@@ -3891,7 +3891,14 @@ data_02025fc0: @ 0x02025fc0
 data_02025fc4: @ 0x02025fc4
 	.word 0x027e0c48
 data_02025fc8: @ 0x02025fc8
-	.word 0x027e0bb8, 0x680030f0, 0x47706900
+	.word 0x027e0bb8
+
+	thumb_func_start func_02025fcc
+func_02025fcc: @ 0x02025fcc
+	adds r0, #0xf0
+	ldr r0, [r0]
+	ldr r0, [r0, #0x10]
+	bx lr
 
 	thumb_func_start func_02025fd4
 func_02025fd4: @ 0x02025fd4

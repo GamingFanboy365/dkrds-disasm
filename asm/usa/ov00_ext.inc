@@ -144,6 +144,7 @@
 	.thumb_set func_02008cbc, 0x02008cbd
 	.thumb_set func_02008ce4, 0x02008ce5
 	.thumb_set func_02008d40, 0x02008d41
+	.thumb_set func_02008dc0, 0x02008dc1
 	.thumb_set func_020093a8, 0x020093a9
 	.thumb_set func_020093fc, 0x020093fd
 	.thumb_set func_02009428, 0x02009429
@@ -671,8 +672,12 @@
 	.type func_020416b0, %function
 	.set func_020416b8, 0x020416b8
 	.type func_020416b8, %function
+	.set func_020416fc, 0x020416fc
+	.type func_020416fc, %function
 	.set func_02041748, 0x02041748
 	.type func_02041748, %function
+	.set func_0204178c, 0x0204178c
+	.type func_0204178c, %function
 	.thumb_set Scene_Ctor, 0x020417d5
 	.thumb_set Scene_Dtor, 0x020417f1
 	.thumb_set Scene_GetDef, 0x02041849
@@ -686,6 +691,10 @@
 	.thumb_set func_02048168, 0x02048169
 	.thumb_set func_020482b4, 0x020482b5
 	.thumb_set func_02048558, 0x02048559
+	.thumb_set func_0204cc3c, 0x0204cc3d
+	.thumb_set func_0204cc6c, 0x0204cc6d
+	.thumb_set func_0204ccc0, 0x0204ccc1
+	.thumb_set func_0204cd10, 0x0204cd11
 	.thumb_set func_0204cd90, 0x0204cd91
 	.thumb_set func_0204ec24, 0x0204ec25
 	.thumb_set func_0204ec58, 0x0204ec59
@@ -696,6 +705,7 @@
 	.thumb_set func_02050604, 0x02050605
 	.thumb_set func_0205061c, 0x0205061d
 	.thumb_set func_02051acc, 0x02051acd
+	.thumb_set func_02051ccc, 0x02051ccd
 	.thumb_set func_02053b50, 0x02053b51
 	.thumb_set func_02053b94, 0x02053b95
 	.thumb_set func_02054520, 0x02054521

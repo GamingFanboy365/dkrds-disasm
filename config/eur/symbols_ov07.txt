@@ -23,6 +23,7 @@ ov07_func_02106cbc 0x02106cbc thumb
 ov07_func_021070c0 0x021070c0 thumb
 ov07_func_021070e8 0x021070e8 thumb
 ov07_func_021079e4 0x021079e4 thumb
+ov07_func_021079f8 0x021079f8 thumb
 ov07_func_02107a20 0x02107a20 thumb
 ov07_func_02107acc 0x02107acc thumb
 ov07_func_02107e68 0x02107e68 thumb

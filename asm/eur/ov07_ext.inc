@@ -126,6 +126,7 @@
 	.thumb_set Scene_Ctor, 0x02041c8d
 	.thumb_set Scene_Dtor, 0x02041ca9
 	.thumb_set func_02043840, 0x02043841
+	.thumb_set func_02044544, 0x02044545
 	.thumb_set func_020445a4, 0x020445a5
 	.thumb_set func_02044868, 0x02044869
 	.thumb_set Sound_PlayPress, 0x02044889
@@ -164,6 +165,7 @@
 	.thumb_set func_02045d08, 0x02045d09
 	.thumb_set func_02045d50, 0x02045d51
 	.thumb_set func_02045e1c, 0x02045e1d
+	.thumb_set func_02045ee4, 0x02045ee5
 	.thumb_set func_02045f34, 0x02045f35
 	.thumb_set func_02045f70, 0x02045f71
 	.thumb_set func_02045fb0, 0x02045fb1
@@ -214,10 +216,12 @@
 	.thumb_set func_02054a98, 0x02054a99
 	.thumb_set func_02054b0c, 0x02054b0d
 	.thumb_set func_02056e7c, 0x02056e7d
+	.thumb_set func_02056e90, 0x02056e91
 	.thumb_set func_02056ec0, 0x02056ec1
 	.thumb_set func_02056ee4, 0x02056ee5
 	.thumb_set func_02056ef4, 0x02056ef5
 	.thumb_set Hud_Send, 0x02056f01
+	.thumb_set Hud_Create, 0x02056f45
 	.thumb_set func_0205ef3c, 0x0205ef3d
 	.thumb_set func_0205f190, 0x0205f191
 	.thumb_set func_0205f1a4, 0x0205f1a5

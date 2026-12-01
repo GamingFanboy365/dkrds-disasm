@@ -2505,6 +2505,7 @@ ov03_func_020ef504: @ 0x020ef504
 	str r0, [sp]
 	subs r2, #8
 	ldr r2, [r5, r2]
+.Lov03_020ef5fe:
 	subs3 r3, r3, 4
 	ldr r3, [r5, r3]
 	adds r2, r2, r7
@@ -2785,21 +2786,65 @@ ov03_data_020ef880: @ 0x020ef880
 	.word 0x00000003, 0x000000df, 0x00000003, 0x00000000
 	.word 0x00000000
 ov03_data_020ef8b4: @ 0x020ef8b4
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
+	.byte 0x00, 0x00
+.Lov03_020ef8b6:
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	ldr r3, ov03_data_020ef9a0 @ =0x020e5ce1
+	lsls r6, r1, #8
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r7
+	movs r0, r0
+	movs r1, r0
+	movs r0, r0
+	movs r4, r6
+	movs r0, r0
+	movs r1, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	ldr r5, ov03_data_020efc88 @ =0x020e82c5
+	lsls r6, r1, #8
+	ldr r7, ov03_data_020efa1c @ =0x020e56b5
+	lsls r6, r1, #8
+	ldr r5, ov03_data_020efa70 @ =0x020e6aa1
+	lsls r6, r1, #8
+	ldr r5, ov03_data_020efb24 @ =0x020e4e71
+	lsls r6, r1, #8
+	b .Lov03_020ef5fe
+	.byte 0x00, 0x02
+	.word ov03_func_020e4e2c, func_0200e6ac, func_0200e6b0, func_0200e7a4
 	.word 0x00000000, 0x00000000
-ov03_data_020ef8dc: @ 0x020ef8dc
-	.word 0x00000000, 0x00000000, 0x00000000
-ov03_data_020ef8e8: @ 0x020ef8e8
-	.word ov03_func_020e4b2c, 0x00000000, 0x00000000, 0x00000000
-ov03_data_020ef8f8: @ 0x020ef8f8
-	.word 0x00000038, 0x00000001
-ov03_data_020ef900: @ 0x020ef900
-	.word 0x00000034, 0x00000001, 0x00000000, 0x00000000
-ov03_data_020ef910: @ 0x020ef910
-	.word ov03_func_020e4ddc, ov03_func_020e4f40, ov03_func_020e4d54, ov03_func_020e4d80
-	.word func_0200e66c, ov03_func_020e4e2c, func_0200e6ac, func_0200e6b0
-	.word func_0200e7a4, 0x00000000, 0x00000000
 ov03_data_020ef93c: @ 0x020ef93c
 	.word ov03_func_020e5038, ov03_func_020e501c, 0x00000000, 0x00000000
 	.word 0x00000000, ov03_func_020e4e94, ov03_func_020e4f70, ov03_func_020e4e30
@@ -2819,52 +2864,25 @@ ov03_data_020ef990: @ 0x020ef990
 ov03_data_020ef998: @ 0x020ef998
 	.word ov03_func_020e5dc8, 0x00000000
 ov03_data_020ef9a0: @ 0x020ef9a0
-	.word ov03_func_020e5ce0
-	.byte 0x00, 0x00
-.Lov03_020ef9a6:
-	movs r0, r0
-	movs r0, r7
-	movs r0, r0
-	movs r1, r0
-	movs r0, r0
-	movs r4, r6
-	movs r0, r0
-	movs r1, r0
-	movs r0, r0
-	ldrb r1, [r0, r0]
-	lsls r6, r1, #8
-	movs r0, r0
-	movs r0, r0
-	movs r4, r6
-	movs r0, r0
-	movs r1, r0
-	movs r0, r0
-	lsls r2, r0, #4
-	movs r0, r0
-	lsls r3, r0, #4
-	movs r0, r0
-	movs r0, r7
-	movs r0, r0
-	movs r1, r0
-	movs r0, r0
-	movs r0, r0
-	movs r0, r0
-	movs r0, r0
-	movs r0, r0
-	str r5, [r5, r6]
-	lsls r6, r1, #8
-	ldr r1, [r1, r7]
-	lsls r6, r1, #8
-	str r1, [r7, r2]
-	lsls r6, r1, #8
-	str r1, [r6, r4]
-	lsls r6, r1, #8
-	.short 0xe66d @ b #0x20ef6ce
-	.byte 0x00, 0x02
-	.word ov03_func_020e579c, func_0200e6ac, func_0200e6b0, func_0200e7a4
+	.word ov03_func_020e5ce0, 0x00000000
+ov03_data_020ef9a8: @ 0x020ef9a8
+	.word 0x00000038, 0x00000001
+ov03_data_020ef9b0: @ 0x020ef9b0
+	.word 0x00000034, 0x00000001
+ov03_data_020ef9b8: @ 0x020ef9b8
+	.word ov03_func_020e5c00, 0x00000000
+ov03_data_020ef9c0: @ 0x020ef9c0
+	.word 0x00000034, 0x00000001
+ov03_data_020ef9c8: @ 0x020ef9c8
+	.word 0x00000102, 0x00000103, 0x00000038, 0x00000001
 	.word 0x00000000, 0x00000000
+ov03_data_020ef9e0: @ 0x020ef9e0
+	.word ov03_func_020e51ac, ov03_func_020e59c8, ov03_func_020e50b8, ov03_func_020e5130
+	.word func_0200e66c, ov03_func_020e579c, func_0200e6ac, func_0200e6b0
+	.word func_0200e7a4, 0x00000000, 0x00000000
 ov03_data_020efa0c: @ 0x020efa0c
 	.word ov03_func_020e5038, ov03_func_020e501c, ov03_func_020e5a58, ov03_func_020e5a80
+ov03_data_020efa1c: @ 0x020efa1c
 	.word ov03_func_020e56b4, ov03_func_020e4e94, ov03_func_020e4f70, ov03_func_020e5374
 	.word ov03_func_020e4e70, ov03_func_020e4e74, ov03_func_020e59ac
 ov03_data_020efa38: @ 0x020efa38
@@ -2911,6 +2929,7 @@ ov03_data_020efad8: @ 0x020efad8
 ov03_data_020efb04: @ 0x020efb04
 	.word ov03_func_020e5038, ov03_func_020e501c, ov03_func_020e67bc, ov03_func_020e67f0
 	.word ov03_func_020e6488, ov03_func_020e4e94, ov03_func_020e4f70, ov03_func_020e62e0
+ov03_data_020efb24: @ 0x020efb24
 	.word ov03_func_020e4e70, ov03_func_020e4e74, ov03_func_020e66b4
 ov03_data_020efb30: @ 0x020efb30
 	.word 0x00000034, 0x00000001
@@ -2926,31 +2945,70 @@ ov03_data_020efb58: @ 0x020efb58
 	.word ov03_func_020e7994, 0x00000000
 ov03_data_020efb60: @ 0x020efb60
 	.word ov03_func_020e7910, 0x00000000
-ov03_data_020efb68: @ 0x020efb68
-	.word 0x00000038, 0x00000001
-ov03_data_020efb70: @ 0x020efb70
-	.word 0x00000038, 0x00000001
-ov03_data_020efb78: @ 0x020efb78
-	.word ov03_func_020e7aa8, 0x00000000
-ov03_data_020efb80: @ 0x020efb80
-	.word 0x00000038, 0x00000001
-ov03_data_020efb88: @ 0x020efb88
-	.word ov03_func_020e7bd0, 0x00000000
-ov03_data_020efb90: @ 0x020efb90
-	.word ov03_func_020e7b4c, 0x00000000
-ov03_data_020efb98: @ 0x020efb98
-	.word ov03_func_020e788c, 0x00000000
-ov03_data_020efba0: @ 0x020efba0
-	.word ov03_func_020e7b4c, 0x00000000
-ov03_data_020efba8: @ 0x020efba8
-	.word 0x00000034, 0x00000001
-ov03_data_020efbb0: @ 0x020efbb0
-	.word 0x00000108, 0x00000109, 0x00000034, 0x00000001
+
+	thumb_func_start ov03_func_020efb68
+ov03_func_020efb68: @ 0x020efb68
+	movs r0, r7
+	movs r0, r0
+	movs r1, r0
+	movs r0, r0
+	movs r0, r7
+	movs r0, r0
+	movs r1, r0
+	movs r0, r0
+	ldrb r1, [r5, #0xa]
+	lsls r6, r1, #8
+	movs r0, r0
+	movs r0, r0
+	movs r0, r7
+	movs r0, r0
+	movs r1, r0
+.Lov03_020efb86:
+	movs r0, r0
+	ldrb r1, [r2, #0xf]
+	lsls r6, r1, #8
+	movs r0, r0
+	movs r0, r0
+	ldrb r5, [r1, #0xd]
+	lsls r6, r1, #8
+	movs r0, r0
+	movs r0, r0
+	ldrb r5, [r1, #2]
+	lsls r6, r1, #8
+	movs r0, r0
+	movs r0, r0
+	ldrb r5, [r1, #0xd]
+	lsls r6, r1, #8
+	movs r0, r0
+	movs r0, r0
+	movs r4, r6
+	movs r0, r0
+	movs r1, r0
+	movs r0, r0
+	lsls r0, r1, #4
+	movs r0, r0
+	lsls r1, r1, #4
+	movs r0, r0
+	movs r4, r6
+	movs r0, r0
+	movs r1, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	strb r1, [r0, #4]
+	lsls r6, r1, #8
+	strb r5, [r7, #0x17]
+	lsls r6, r1, #8
+	strb r1, [r1, #2]
+	lsls r6, r1, #8
+	strb r1, [r0, #3]
+	lsls r6, r1, #8
+	b .Lov03_020ef8b6
+	.byte 0x00, 0x02
+	.word ov03_func_020e73c4, func_0200e6ac, func_0200e6b0, func_0200e7a4
 	.word 0x00000000, 0x00000000
-ov03_data_020efbc8: @ 0x020efbc8
-	.word ov03_func_020e7100, ov03_func_020e75fc, ov03_func_020e7088, ov03_func_020e70c0
-	.word func_0200e66c, ov03_func_020e73c4, func_0200e6ac, func_0200e6b0
-	.word func_0200e7a4, 0x00000000, 0x00000000
 ov03_data_020efbf4: @ 0x020efbf4
 	.word ov03_func_020e5038, ov03_func_020e501c, ov03_func_020e7854, ov03_func_020e7a20
 	.word ov03_func_020e72e8, ov03_func_020e7368, ov03_func_020e4f70, ov03_func_020e7280
@@ -2992,42 +3050,20 @@ ov03_data_020efc60: @ 0x020efc60
 	lsls r6, r1, #8
 	movs r0, r0
 	movs r0, r0
-	strh r5, [r0, #0x16]
-	lsls r6, r1, #8
-	movs r0, r0
-	movs r0, r0
-	strh r1, [r1, #0x1e]
-	lsls r6, r1, #8
-	movs r0, r0
-	movs r0, r0
-	strh r5, [r3, #0x28]
-	lsls r6, r1, #8
-	movs r0, r0
-	movs r0, r0
-	movs r4, r6
-	movs r0, r0
-	movs r1, r0
-	movs r0, r0
-	lsls r5, r0, #4
-	movs r0, r0
-	lsls r6, r0, #4
-	movs r0, r0
-	movs r0, r0
-	movs r0, r0
-	movs r0, r0
-	movs r0, r0
-	ldrb r1, [r2, #0x14]
-	lsls r6, r1, #8
-	strh r5, [r7, #0xa]
-	lsls r6, r1, #8
-	ldrb r5, [r5, #0x11]
-	lsls r6, r1, #8
-	ldrb r5, [r7, #0x12]
-	lsls r6, r1, #8
-	b .Lov03_020ef9a6
-	.byte 0x00, 0x02
-	.word ov03_func_020e8108, func_0200e6ac, func_0200e6b0, func_0200e7a4
-	.word 0x00000000, 0x00000000
+ov03_data_020efc88: @ 0x020efc88
+	.word ov03_func_020e82c4, 0x00000000
+ov03_data_020efc90: @ 0x020efc90
+	.word ov03_func_020e83c8, 0x00000000
+ov03_data_020efc98: @ 0x020efc98
+	.word ov03_func_020e851c, 0x00000000
+ov03_data_020efca0: @ 0x020efca0
+	.word 0x00000034, 0x00000001
+ov03_data_020efca8: @ 0x020efca8
+	.word 0x00000105, 0x00000106, 0x00000000, 0x00000000
+ov03_data_020efcb8: @ 0x020efcb8
+	.word ov03_func_020e7d10, ov03_func_020e817c, ov03_func_020e7c6c, ov03_func_020e7cbc
+	.word func_0200e66c, ov03_func_020e8108, func_0200e6ac, func_0200e6b0
+	.word func_0200e7a4, 0x00000000, 0x00000000
 ov03_data_020efce4: @ 0x020efce4
 	.word ov03_func_020e5038, ov03_func_020e501c, ov03_func_020e8260, ov03_func_020e8338
 	.word ov03_func_020e7fc0, ov03_func_020e4e94, ov03_func_020e4f70, ov03_func_020e7ec4
@@ -3094,29 +3130,59 @@ ov03_data_020efe44: @ 0x020efe44
 ov03_data_020efe4c: @ 0x020efe4c
 	.word ov03_func_020ea00c, 0x00000000
 ov03_data_020efe54: @ 0x020efe54
-	.word ov03_func_020e9cf8, 0x00000000
-ov03_data_020efe5c: @ 0x020efe5c
-	.word ov03_func_020ea00c, 0x00000000
-ov03_data_020efe64: @ 0x020efe64
-	.word ov03_func_020e9f3c, 0x00000000
-ov03_data_020efe6c: @ 0x020efe6c
-	.word ov03_func_020e9f3c, 0x00000000
-ov03_data_020efe74: @ 0x020efe74
-	.word 0x00000034, 0x00000001
-ov03_data_020efe7c: @ 0x020efe7c
-	.word 0x00000038, 0x00000001
-ov03_data_020efe84: @ 0x020efe84
-	.word 0x000000f7, 0x000000f8, 0x000000f9, 0x00000000
-	.word 0x00000000
-ov03_data_020efe98: @ 0x020efe98
-	.word ov03_func_020ea148, ov03_func_020ea194, ov03_func_020ea210, ov03_func_020ea238
-	.word func_0200e66c, ov03_func_020ea190, func_0200e6ac, func_0200e6b0
-	.word func_0200e7a4, 0x00000000, 0x00000000
+	.word ov03_func_020e9cf8
+	.byte 0x00, 0x00
+.Lov03_020efe5a:
+	movs r0, r0
+	adr r0, .Lov03_020efe94
+	lsls r6, r1, #8
+	movs r0, r0
+	movs r0, r0
+	ldr r7, [sp, #0xf4]
+	lsls r6, r1, #8
+	movs r0, r0
+	movs r0, r0
+	ldr r7, [sp, #0xf4]
+	lsls r6, r1, #8
+	movs r0, r0
+	movs r0, r0
+	movs r4, r6
+	movs r0, r0
+	movs r1, r0
+	movs r0, r0
+	movs r0, r7
+	movs r0, r0
+	movs r1, r0
+	movs r0, r0
+	lsls r7, r6, #3
+	movs r0, r0
+	lsls r0, r7, #3
+	movs r0, r0
+	lsls r1, r7, #3
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+.Lov03_020efe94:
+	movs r0, r0
+	movs r0, r0
+	adr r1, ov03_data_020effc0
+	lsls r6, r1, #8
+	adr r1, .Lov03_020f00f4
+	lsls r6, r1, #8
+	adr r2, ov03_data_020efee8
+	lsls r6, r1, #8
+	adr r2, ov03_data_020eff8c
+	lsls r6, r1, #8
+	b .Lov03_020efb86
+	.byte 0x00, 0x02
+	.word ov03_func_020ea190, func_0200e6ac, func_0200e6b0, func_0200e7a4
+	.word 0x00000000, 0x00000000
 ov03_data_020efec4: @ 0x020efec4
 	.word ov03_func_020ea2c4, ov03_func_020e501c, ov03_func_020ea264, 0x00000000
 	.word 0x00000000
 ov03_data_020efed8: @ 0x020efed8
 	.word ov03_func_020e950c, ov03_func_020e99c8, ov03_func_020e944c, ov03_func_020e94a8
+ov03_data_020efee8: @ 0x020efee8
 	.word func_0200e66c, ov03_func_020e98ec, func_0200e6ac, func_0200e6b0
 	.word func_0200e7a4, 0x00000000, 0x00000000
 ov03_data_020eff04: @ 0x020eff04
@@ -3140,7 +3206,7 @@ ov03_data_020eff60: @ 0x020eff60
 	.byte 0x00, 0x00
 .Lov03_020eff66:
 	movs r0, r0
-	adr r7, ov03_data_020f0070
+	adr r7, .Lov03_020f0070
 	lsls r6, r1, #8
 	movs r0, r0
 	movs r0, r0
@@ -3158,11 +3224,14 @@ ov03_data_020eff60: @ 0x020eff60
 	lsls r6, r1, #8
 	b .Lov03_020efc66
 	.byte 0x00, 0x02
+ov03_data_020eff8c: @ 0x020eff8c
 	.word ov03_func_020ea44c, func_0200e6ac, func_02030400, func_0200e7a4
 	.word 0x00000000, 0x00000000, ov03_func_020ea7e4, ov03_func_020e501c
 	.word ov03_func_020ea748, func_02030200, ov03_func_020ea4ac, 0x00000000
-	.word 0x00000000, ov03_func_020ea870, ov03_func_020ea854, ov03_func_020ea838
-	.word ov03_func_020ea81c, ov03_func_020ea800, 0x00000000, 0x00000000
+	.word 0x00000000
+ov03_data_020effc0: @ 0x020effc0
+	.word ov03_func_020ea870, ov03_func_020ea854, ov03_func_020ea838, ov03_func_020ea81c
+	.word ov03_func_020ea800, 0x00000000, 0x00000000
 ov03_data_020effdc: @ 0x020effdc
 	.word ov03_func_020ea8c8, ov03_func_020eacc8, ov03_func_020ea8a8, ov03_func_020ea8b4
 	.word func_02039684, ov03_func_020eacc0, func_0200e6ac, ov03_func_020ead08
@@ -3172,37 +3241,162 @@ ov03_data_020f0008: @ 0x020f0008
 	.word func_020290a8, ov03_func_020ead2c, ov03_func_020ead18, ov03_func_020ead14
 	.word func_020296d8, func_0202971c, func_0202a390, func_02029048
 	.word func_0203c2a8, func_02036bf4, func_02036d1c, func_02029444
-	.word func_0203ba8c, func_0203bddc, ov03_func_020ead10, ov03_func_020ead0c
-	.word func_0202913c, func_02028fbc, func_02028f70, func_02028f40
-	.word func_02034fec, ov03_func_020ead50
-ov03_data_020f0070: @ 0x020f0070
-	.word ov03_func_020ead48, ov03_func_020ead40, ov03_func_020ead38, func_0202a1bc
-	.word func_02028f28, func_0203b724, func_0203b6d0, func_0203b81c
-	.word func_0203b778, func_0202a33c, func_0203bf30, func_0203a618
-	.word func_02029d9c, func_0203c058, func_0202943c, func_0202a424
-	.word func_020297c8, func_0203a6b8, func_0203a13c, func_0202a1c4
-	.word func_0203a9ac, func_0203a5e0, func_0202a344, func_02029468
-	.word ov03_func_020ea9fc, func_02035f10, func_02028e4c, 0x00000000
-	.word 0x00000000
-ov03_data_020f00e4: @ 0x020f00e4
-	.word ov03_func_020eadb0, ov03_func_020eaef0, ov03_func_020ead90, ov03_func_020ead9c
-	.word func_02039684, func_0202d7dc, func_0200e6ac, ov03_func_020eb010
-	.word func_0200e7a4, 0x00000000, 0x00000000
+	.word func_0203ba8c, func_0203bddc
+	.byte 0x11, 0xad
+.Lov03_020f0052:
+	lsls r6, r1, #8
+	add r5, sp, #0x34
+	lsls r6, r1, #8
+.Lov03_020f0058:
+	str r1, [sp, #0xf4]
+	lsls r2, r0, #8
+	ldrh r5, [r7, #0x3c]
+	lsls r2, r0, #8
+	ldrh r1, [r6, #0x3a]
+	lsls r2, r0, #8
+	ldrh r1, [r0, #0x3a]
+	lsls r2, r0, #8
+	ldr r7, ov03_data_020f0420 @ =0x020ecd45
+	lsls r3, r0, #8
+	add r5, sp, #0x144
+	lsls r6, r1, #8
+.Lov03_020f0070:
+	add r5, sp, #0x124
+.Lov03_020f0072:
+	lsls r6, r1, #8
+	add r5, sp, #0x104
+	lsls r6, r1, #8
+	add r5, sp, #0xe4
+	lsls r6, r1, #8
+	adr r1, .Lov03_020f0374
+	lsls r2, r0, #8
+	ldrh r1, [r5, #0x38]
+	lsls r2, r0, #8
+	.word func_0203b724, func_0203b6d0, func_0203b81c, func_0203b778
+	.word func_0202a33c, func_0203bf30, func_0203a618, func_02029d9c
+	.word func_0203c058, func_0202943c, func_0202a424, func_020297c8
+	.byte 0xb9, 0xa6
+.Lov03_020f00b6:
+	lsls r3, r0, #8
+	adr r1, .Lov03_020f01b0
+	lsls r3, r0, #8
+	adr r1, ov03_data_020f03d4
+	lsls r2, r0, #8
+	add r1, sp, #0x2b4
+	lsls r3, r0, #8
+	adr r5, .Lov03_020f044c
+	lsls r3, r0, #8
+	adr r3, .Lov03_020f01e0
+	lsls r2, r0, #8
+	str r4, [sp, #0x1a4]
+	lsls r2, r0, #8
+	add r1, sp, #0x3f4
+	lsls r6, r1, #8
+	ldrsh r1, [r2, r4]
+.Lov03_020f00d6:
+	lsls r3, r0, #8
+	ldrh r5, [r1, #0x32]
+	lsls r2, r0, #8
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	add r5, sp, #0x2c4
+.Lov03_020f00e6:
+	lsls r6, r1, #8
+	add r6, sp, #0x3c4
+	lsls r6, r1, #8
+	add r5, sp, #0x244
+	lsls r6, r1, #8
+	add r5, sp, #0x274
+	lsls r6, r1, #8
+.Lov03_020f00f4:
+	str r6, [sp, #0x214]
+	lsls r3, r0, #8
+	bvc .Lov03_020f00b6
+	lsls r2, r0, #8
+	b .Lov03_020efe5a
+	.byte 0x00, 0x02, 0x11, 0xb0
+.Lov03_020f0102:
+	lsls r6, r1, #8
+	b .Lov03_020f0052
+	.byte 0x00, 0x02
+	.word 0x00000000, 0x00000000
 ov03_data_020f0110: @ 0x020f0110
-	.word ov03_func_020eb2f8, ov03_func_020e501c, func_0202dbe4, func_0202e210
-	.word func_020395f4, func_0202e230, ov03_func_020ead18, ov03_func_020ead14
-	.word func_0202e11c, func_0202e120, func_0203cc04, func_0202ccec
-	.word func_0203c2a8, func_02036bf4, func_02036d1c, func_0202d990
+	.word ov03_func_020eb2f8
+	.byte 0x1d, 0x50
+.Lov03_020f0116:
+	lsls r6, r1, #8
+	blt .Lov03_020f00e6
+	lsls r2, r0, #8
+	b .Lov03_020f0542
+	.byte 0x02, 0x02
+	.word func_020395f4, func_0202e230
+	.byte 0x19, 0xad
+.Lov03_020f012a:
+	lsls r6, r1, #8
+	add r5, sp, #0x54
+	lsls r6, r1, #8
+	b .Lov03_020f036e
+	.byte 0x02, 0x02
+	.word func_0202e120, func_0203cc04, func_0202ccec, func_0203c2a8
+	.byte 0xf5, 0x6b
+.Lov03_020f0146:
+	lsls r3, r0, #8
+	ldr r5, [r3, #0x50]
+	lsls r3, r0, #8
+	bls .Lov03_020f0072
+	lsls r2, r0, #8
 	.word func_0203ba8c, func_0203bddc, ov03_func_020ead10, ov03_func_020ead0c
 	.word func_0202cd4c, func_0202cab4, func_0202cb34, func_0202cb84
 	.word func_02034fec, ov03_func_020eb2f0, ov03_func_020eb2e8, ov03_func_020eb2e0
 	.word ov03_func_020eb2d8, func_0202d9e8, func_0202ca9c, func_0203b724
-	.word func_0203b6d0, func_0203b81c, func_0203b778, func_0202dbb0
-	.word func_0202dbb8, func_0202d9c0, func_0202cbb4, func_0203c058
-	.word func_0202ce20, func_0202ce30, func_0202d0c4, func_0202d414
-	.word func_0202d388, func_01ffe748, func_0203a9ac, func_0202e0d8
-	.word func_0202e0ac, func_0202ce28, ov03_func_020eae84, func_02035f10
-	.word func_0202cce0, func_0202e124, 0x00000000, 0x00000000
+	.word func_0203b6d0, func_0203b81c
+	.byte 0x79, 0xb7
+.Lov03_020f019a:
+	lsls r3, r0, #8
+	blt .Lov03_020f0102
+	lsls r2, r0, #8
+	blt .Lov03_020f0116
+	lsls r2, r0, #8
+	bls .Lov03_020f012a
+	lsls r2, r0, #8
+	ldm r3!, {r0, r2, r4, r5, r7}
+	lsls r2, r0, #8
+	stm r0!, {r0, r3, r4, r6}
+	lsls r3, r0, #8
+.Lov03_020f01b0:
+	ldm r6!, {r0, r5}
+	lsls r2, r0, #8
+	ldm r6!, {r0, r4, r5}
+	lsls r2, r0, #8
+	beq .Lov03_020f0146
+	lsls r2, r0, #8
+	bmi .Lov03_020f01ea
+	lsls r2, r0, #8
+	blo .Lov03_020f00d6
+	lsls r2, r0, #8
+	b .Lov03_020f0058
+	.byte 0xff, 0x01
+	.word func_0203a9ac, func_0202e0d8
+	.byte 0xad, 0xe0
+.Lov03_020f01d2:
+	lsls r2, r0, #8
+	ldm r6!, {r0, r3, r5}
+	lsls r2, r0, #8
+	add r6, sp, #0x214
+	lsls r6, r1, #8
+	ldrsh r1, [r2, r4]
+	lsls r3, r0, #8
+.Lov03_020f01e0:
+	ldm r4!, {r0, r5, r6, r7}
+	lsls r2, r0, #8
+	b .Lov03_020f0432
+	.byte 0x02, 0x02, 0x00, 0x00
+.Lov03_020f01ea:
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
 	.word ov03_func_020eb314, func_02030d7c, ov03_func_020eb67c, ov03_func_020eb688
 	.word func_02039684
 
@@ -3218,7 +3412,10 @@ ov03_func_020f0204: @ 0x020f0204
 	.word func_02032960, func_02032964, func_0203cc04, func_02030c78
 	.word func_0203c2a8, func_02032624, func_02032648
 ov03_data_020f0258: @ 0x020f0258
-	.word func_020320b0, func_0203ba8c, func_0203bddc, ov03_func_020eb660
+	.word func_020320b0, func_0203ba8c, func_0203bddc
+	.byte 0x61, 0xb6
+.Lov03_020f0266:
+	lsls r6, r1, #8
 	.word ov03_func_020eb65c, func_02030cc8, func_02030974, func_02030a8c
 	.word func_02030ab0, func_02034fec, ov03_func_020eb654, ov03_func_020eb64c
 	.word ov03_func_020eb644, ov03_func_020eb63c, func_02030c44, func_0203095c
@@ -3251,9 +3448,27 @@ ov03_data_020f0330: @ 0x020f0330
 ov03_data_020f0340: @ 0x020f0340
 	.word ov03_func_020eb748, ov03_func_020ec2f4, ov03_func_020eb6cc, ov03_func_020eb708
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word ov03_func_020ec8cc, ov03_func_020ebd08, ov03_func_020ec7e0, ov03_func_020ec8c4
-	.word ov03_func_020ec82c, ov03_func_020ec83c, ov03_func_020ec84c, ov03_func_020ec894
-	.word ov03_func_020ec8a4, ov03_func_020ec8c8, ov03_func_020ec8b4, ov03_func_020ec874
+	.word ov03_func_020ec8cc, ov03_func_020ebd08, ov03_func_020ec7e0
+	.byte 0xc5, 0xc8
+.Lov03_020f036e:
+	lsls r6, r1, #8
+	ldm r0, {r0, r2, r3, r5}
+	lsls r6, r1, #8
+.Lov03_020f0374:
+	ldm r0, {r0, r2, r3, r4, r5}
+	lsls r6, r1, #8
+	ldm r0, {r0, r2, r3, r6}
+	lsls r6, r1, #8
+	ldm r0, {r0, r2, r4, r7}
+	lsls r6, r1, #8
+	ldm r0, {r0, r2, r5, r7}
+	lsls r6, r1, #8
+	ldm r0, {r0, r3, r6, r7}
+	lsls r6, r1, #8
+	ldm r0, {r0, r2, r4, r5, r7}
+	lsls r6, r1, #8
+	ldm r0, {r0, r2, r4, r5, r6}
+	lsls r6, r1, #8
 	.word ov03_func_020eb960
 ov03_data_020f0394: @ 0x020f0394
 	.word ov03_func_020ecb84, 0x00000000
@@ -3264,60 +3479,205 @@ ov03_data_020f03a4: @ 0x020f03a4
 ov03_data_020f03b4: @ 0x020f03b4
 	.word ov03_func_020ec940, ov03_func_020ecb3c, ov03_func_020ec8d8, ov03_func_020ec908
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
+ov03_data_020f03d4: @ 0x020f03d4
 	.word ov03_func_020ecd40, ov03_func_020eacbc, ov03_func_020eccdc, ov03_func_020ecd3c
 	.word ov03_func_020ecce4, ov03_func_020ecd38, ov03_func_020ecd10, ov03_func_020eb2d4
-	.word ov03_func_020ecd34, ov03_func_020ecd24, ov03_func_020ecd2c, ov03_func_020ecd14
-	.word ov03_func_020e2200
-ov03_data_020f0408: @ 0x020f0408
-	.word ov03_func_020ecdb4, 0x00000000, 0x00000000, 0x00000000
-	.word ov03_func_020ecd64, ov03_func_020ecd88, ov03_func_020ecd44, ov03_func_020ecd50
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word ov03_func_020ecdfc, ov03_func_020eacbc, ov03_func_020ecdb8, ov03_func_020ec8c4
-	.word ov03_func_020ecdf8, ov03_func_020ecdc4, ov03_func_020ecdd4, ov03_func_020eb2d4
-	.word ov03_func_020ecdf4, ov03_func_020ecdf0, ov03_func_020ecdec, ov03_func_020ecde4
-	.word ov03_func_020e2200
-ov03_data_020f046c: @ 0x020f046c
-	.word 0x00000040, 0x00000000, 0x00000060, 0x00000000
-	.word 0x00000080, 0x00000000, 0x000000a0, 0x00000000
-	.word 0x000000c0, 0x00000000, 0x00000000, 0x00000000
-ov03_data_020f049c: @ 0x020f049c
-	.word ov03_func_020ecf2c, ov03_func_020ece14, ov03_func_020ece5c, ov03_func_020ecf70
-	.word ov03_func_020ecff4, ov03_func_020ed014, ov03_func_020ed038, ov03_func_020ed03c
-	.word ov03_func_020ed064, ov03_func_020ece00
-ov03_data_020f04c4: @ 0x020f04c4
-	.word ov03_func_020ed238, 0x00000000
-ov03_data_020f04cc: @ 0x020f04cc
-	.word ov03_func_020ed2a4, 0x00000000
-ov03_data_020f04d4: @ 0x020f04d4
-	.word ov03_func_020ed238, 0x00000000, 0x00000000, 0x00000000
-ov03_data_020f04e4: @ 0x020f04e4
-	.word ov03_func_020ed0bc, ov03_func_020ed204, ov03_func_020ed4a8, ov03_func_020ed4e0
-	.word func_0200e66c, ov03_func_020ed200, ov03_func_020ed520, func_0200e6b0
+	.word ov03_func_020ecd34, ov03_func_020ecd24
+	.byte 0x2d, 0xcd
+.Lov03_020f03fe:
+	lsls r6, r1, #8
+	ldm r5!, {r0, r2, r4}
+	lsls r6, r1, #8
+	movs r2, #1
+	lsls r6, r1, #8
+	ldm r5, {r0, r2, r4, r5, r7}
+	lsls r6, r1, #8
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	ldm r5, {r0, r2, r5, r6}
+.Lov03_020f041a:
+	lsls r6, r1, #8
+	ldm r5!, {r0, r3, r7}
+	lsls r6, r1, #8
+ov03_data_020f0420: @ 0x020f0420
+	.word ov03_func_020ecd44, ov03_func_020ecd50, func_0200e66c, func_0200e668
+	.byte 0xad, 0xe6
+.Lov03_020f0432:
+	lsls r0, r0, #8
+	b .Lov03_020f019a
+	.byte 0x00, 0x02
+	.word ov03_func_020ecdfc, ov03_func_020eacbc
+	.byte 0xb9, 0xcd
+.Lov03_020f0442:
+	lsls r6, r1, #8
+	ldm r0, {r0, r2, r6, r7}
+	lsls r6, r1, #8
+	ldm r5, {r0, r3, r4, r5, r6, r7}
+	lsls r6, r1, #8
+.Lov03_020f044c:
+	ldm r5!, {r0, r2, r6, r7}
+	lsls r6, r1, #8
+	ldm r5!, {r0, r2, r4, r6, r7}
+	lsls r6, r1, #8
+	.word ov03_func_020eb2d4, ov03_func_020ecdf4
+	.byte 0xf1, 0xcd
+.Lov03_020f045e:
+	lsls r6, r1, #8
+	ldm r5, {r0, r2, r3, r5, r6, r7}
+.Lov03_020f0462:
+	lsls r6, r1, #8
+	ldm r5, {r0, r2, r5, r6, r7}
+	lsls r6, r1, #8
+	movs r2, #1
+	lsls r6, r1, #8
+	lsls r0, r0, #1
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	lsls r0, r4, #1
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	lsls r0, r0, #2
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	lsls r0, r4, #2
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	lsls r0, r0, #3
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	ldm r7!, {r0, r2, r3, r5}
+	lsls r6, r1, #8
+	ldm r6!, {r0, r2, r4}
+	lsls r6, r1, #8
+	ldm r6, {r0, r2, r3, r4, r6}
+	lsls r6, r1, #8
+	ldm r7!, {r0, r4, r5, r6}
+	lsls r6, r1, #8
+	ldm r7, {r0, r2, r4, r5, r6, r7}
+	lsls r6, r1, #8
+	beq .Lov03_020f04de
+	lsls r6, r1, #8
+	beq .Lov03_020f052a
+.Lov03_020f04b6:
+	lsls r6, r1, #8
+	beq .Lov03_020f0536
+	lsls r6, r1, #8
+	beq .Lov03_020f058a
+	lsls r6, r1, #8
+	ldm r6!, {r0}
+	lsls r6, r1, #8
+	bhs .Lov03_020f053a
+	lsls r6, r1, #8
+	movs r0, r0
+	movs r0, r0
+	bhs .Lov03_020f041a
+	lsls r6, r1, #8
+	movs r0, r0
+	movs r0, r0
+	bhs .Lov03_020f054a
+	lsls r6, r1, #8
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+.Lov03_020f04de:
+	movs r0, r0
+	movs r0, r0
+	movs r0, r0
+	beq .Lov03_020f0462
+	lsls r6, r1, #8
+	bhs .Lov03_020f04f6
+	lsls r6, r1, #8
+	bmi .Lov03_020f0442
+	lsls r6, r1, #8
+	bmi .Lov03_020f04b6
+	lsls r6, r1, #8
+	b .Lov03_020f01d2
+.Lov03_020f04f6:
+	lsls r0, r0, #8
+	bhs .Lov03_020f04fe
+	lsls r6, r1, #8
+
+	thumb_func_start ov03_func_020f04fc
+ov03_func_020f04fc: @ 0x020f04fc
+	bpl .Lov03_020f0542
+.Lov03_020f04fe:
+	lsls r6, r1, #8
+	b .Lov03_020f0266
+	.byte 0x00, 0x02
 	.word func_0200e7a4, 0x00000000, 0x00000000
 ov03_data_020f0510: @ 0x020f0510
-	.word ov03_func_020ed790, ov03_func_020e501c, func_0200f4c8, ov03_func_020ed6d8
-	.word func_0200faa4, func_0200f8a4, ov03_func_020ed198, func_0200f968
-ov03_data_020f0530: @ 0x020f0530
-	.word ov03_func_020edaf4, 0x00000000
-ov03_data_020f0538: @ 0x020f0538
-	.word ov03_func_020edaf4, 0x00000000
-ov03_data_020f0540: @ 0x020f0540
-	.word ov03_func_020edaf4, 0x00000000
-ov03_data_020f0548: @ 0x020f0548
-	.word ov03_func_020edaf4, 0x00000000
-ov03_data_020f0550: @ 0x020f0550
-	.word ov03_func_020edaf4, 0x00000000
-ov03_data_020f0558: @ 0x020f0558
-	.word ov03_func_020edaf4, 0x00000000
-ov03_data_020f0560: @ 0x020f0560
-	.word ov03_func_020edbf4, 0x00000000
+	.word ov03_func_020ed790, ov03_func_020e501c, func_0200f4c8
+	.byte 0xd9, 0xd6
+.Lov03_020f051e:
+	lsls r6, r1, #8
+	.word func_0200faa4
+	.byte 0xa5, 0xf8
+.Lov03_020f0526:
+	lsls r0, r0, #8
+	bne .Lov03_020f045e
+.Lov03_020f052a:
+	lsls r6, r1, #8
+	.byte 0x69, 0xf9
+.Lov03_020f052e:
+	lsls r0, r0, #8
+	bge .Lov03_020f051e
+	lsls r6, r1, #8
+	movs r0, r0
+.Lov03_020f0536:
+	movs r0, r0
+	bge .Lov03_020f0526
+.Lov03_020f053a:
+	lsls r6, r1, #8
+	movs r0, r0
+.Lov03_020f053e:
+	movs r0, r0
+	bge .Lov03_020f052e
+.Lov03_020f0542:
+	lsls r6, r1, #8
+	movs r0, r0
+.Lov03_020f0546:
+	movs r0, r0
+	bge .Lov03_020f0536
+.Lov03_020f054a:
+	lsls r6, r1, #8
+	movs r0, r0
+.Lov03_020f054e:
+	movs r0, r0
+	bge .Lov03_020f053e
+	lsls r6, r1, #8
+	movs r0, r0
+	movs r0, r0
+	bge .Lov03_020f0546
+	lsls r6, r1, #8
+	movs r0, r0
+	movs r0, r0
+	blt .Lov03_020f054e
+	lsls r6, r1, #8
+	movs r0, r0
+	movs r0, r0
 ov03_data_020f0568: @ 0x020f0568
 	.word ov03_func_020ede78, 0x00000000
 ov03_data_020f0570: @ 0x020f0570
 	.word ov03_func_020ede78, 0x00000000, 0x00000000, 0x00000000
 ov03_data_020f0580: @ 0x020f0580
-	.word func_02019380, ov03_func_020edf54, func_02019300, ov03_func_020edf64
-	.word ov03_func_020edf70, 0x00000000, 0x00000000
+	.word func_02019380, ov03_func_020edf54
+	.byte 0x01, 0x93
+.Lov03_020f058a:
+	lsls r1, r0, #8
+	.word ov03_func_020edf64, ov03_func_020edf70, 0x00000000, 0x00000000
 ov03_data_020f059c: @ 0x020f059c
 	.word func_02019380, ov03_func_020edf54, func_02019300, ov03_func_020edf64
 	.word ov03_func_020edf70, 0x00000000, 0x00000000
@@ -3348,7 +3708,12 @@ ov03_data_020f0634: @ 0x020f0634
 	.word 0x00000000, 0x00000000
 ov03_data_020f067c: @ 0x020f067c
 	.word ov03_func_020ee048, func_0200fbc8, ov03_func_020edff4, ov03_func_020ee01c
-	.word func_0200e66c, ov03_func_020ee2bc, func_0200e6ac, func_0200e6b0
+	.word func_0200e66c, ov03_func_020ee2bc, func_0200e6ac
+
+	thumb_func_start ov03_func_020f0698
+ov03_func_020f0698: @ 0x020f0698
+	b .Lov03_020f03fe
+	.byte 0x00, 0x02
 	.word func_0200e7a4, 0x00000000, 0x00000000
 ov03_data_020f06a8: @ 0x020f06a8
 	.word ov03_func_020ee538, ov03_func_020e501c, func_0200f4c8, ov03_func_020ee504

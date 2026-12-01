@@ -278,7 +278,16 @@ ov05_data_0213da24: @ 0x0213da24
 ov05_data_0213da28: @ 0x0213da28
 	.word ov05_data_02147468
 ov05_data_0213da2c: @ 0x0213da2c
-	.word ov05_data_0214745c, 0x4b01300c, 0x46c04718, ov05_func_0213d87c
+	.word ov05_data_0214745c
+
+	thumb_func_start ov05_func_0213da30
+ov05_func_0213da30: @ 0x0213da30
+	adds r0, #0xc
+	ldr r3, ov05_data_0213da38 @ =0x0213d87d
+	bx r3
+	.byte 0xc0, 0x46
+ov05_data_0213da38: @ 0x0213da38
+	.word ov05_func_0213d87c
 
 	thumb_func_start ov05_func_0213da3c
 ov05_func_0213da3c: @ 0x0213da3c

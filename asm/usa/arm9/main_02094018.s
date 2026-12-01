@@ -395,9 +395,6 @@ func_02094318: @ 0x02094318
 	adds r0, #0xa6
 	adds r0, #0xa7
 	adds r0, #0xa8
-
-	thumb_func_start func_02094322
-func_02094322: @ 0x02094322
 	adds r0, #0xa9
 	adds r0, #0xaa
 	adds r0, #0xab
@@ -1906,9 +1903,7 @@ data_020967c4: @ 0x020967c4
 	.word func_0200e7a4, 0x00000000, 0x00000000
 data_020967f0: @ 0x020967f0
 	.word func_02026368, func_0200e7e4, func_02026180, 0x00000000
-	.byte 0x00, 0x00
-data_02096802: @ 0x02096802
-	.byte 0x00, 0x00
+	.word 0x00000000
 data_02096804: @ 0x02096804
 	.word func_0202622c, func_0202627c, func_02026348, func_02026354
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0

@@ -111,8 +111,7 @@ gpiAppendStringToBufferLen 0x021072d4 thumb
 gpiAppendStringToBuffer 0x0210738c thumb
 ov05_func_021073a8 0x021073a8 thumb
 ov05_func_021073cc 0x021073cc thumb
-ov05_func_02107468 0x02107468 thumb
-gpiSendOrBufferChar 0x0210746a thumb
+gpiSendOrBufferChar 0x02107468 thumb
 gpiSendOrBufferStringLen 0x021074f0 thumb
 ov05_func_02107588 0x02107588 thumb
 gpiRecvToBuffer 0x021075a4 thumb
@@ -242,9 +241,7 @@ ov05_func_0210d988 0x0210d988 thumb
 ov05_func_0210da08 0x0210da08 thumb
 ov05_func_0210da28 0x0210da28 thumb
 ov05_func_0210da48 0x0210da48 thumb
-ov05_func_0210da4a 0x0210da4a thumb
 ov05_func_0210da88 0x0210da88 thumb
-ov05_func_0210da8a 0x0210da8a thumb
 ov05_func_0210dacc 0x0210dacc thumb
 ov05_func_0210db04 0x0210db04 thumb
 ov05_func_0210db3c 0x0210db3c thumb
@@ -277,7 +274,6 @@ ov05_func_0210e550 0x0210e550 thumb
 ov05_func_0210e56c 0x0210e56c thumb
 ov05_func_0210e5dc 0x0210e5dc thumb
 ov05_func_0210e618 0x0210e618 thumb
-ov05_func_0210e61a 0x0210e61a thumb
 ov05_func_0210e648 0x0210e648 thumb
 ov05_func_0210e674 0x0210e674 thumb
 ov05_func_0210e6d4 0x0210e6d4 thumb
@@ -439,6 +435,7 @@ ov05_func_02112024 0x02112024 thumb
 ov05_func_02112060 0x02112060 thumb
 ov05_func_0211206c 0x0211206c thumb
 ov05_func_02112170 0x02112170 thumb
+ov05_func_021121bc 0x021121bc thumb
 ov05_func_021121c0 0x021121c0 thumb
 ov05_func_021121d4 0x021121d4 thumb
 ov05_func_021121f8 0x021121f8 thumb
@@ -1027,7 +1024,6 @@ ov05_func_02121b48 0x02121b48 thumb
 ov05_func_02121b80 0x02121b80 thumb
 ov05_func_02121b84 0x02121b84 thumb
 ov05_func_02121bb0 0x02121bb0 thumb
-ov05_func_02121c20 0x02121c20 thumb
 ov05_func_02121c48 0x02121c48 thumb
 ov05_func_02121c80 0x02121c80 thumb
 ov05_func_02121cac 0x02121cac thumb
@@ -1530,9 +1526,11 @@ ov05_func_0212c968 0x0212c968 thumb
 ov05_func_0212ca74 0x0212ca74 thumb
 ov05_func_0212caac 0x0212caac thumb
 ov05_func_0212cadc 0x0212cadc thumb
+ov05_func_0212cb08 0x0212cb08 thumb
 ov05_func_0212cb1c 0x0212cb1c thumb
 ov05_func_0212cc78 0x0212cc78 thumb
 ov05_func_0212cca0 0x0212cca0 thumb
+ov05_func_0212cddc 0x0212cddc thumb
 ov05_func_0212cdfc 0x0212cdfc thumb
 ov05_func_0212ce94 0x0212ce94 thumb
 ov05_func_0212ced8 0x0212ced8 thumb
@@ -1783,6 +1781,7 @@ ov05_func_021322a4 0x021322a4 thumb
 ov05_func_0213236c 0x0213236c thumb
 ov05_func_02132434 0x02132434 thumb
 ov05_func_02132470 0x02132470 thumb
+ov05_func_02132534 0x02132534 thumb
 ov05_func_02132540 0x02132540 thumb
 ov05_func_0213255c 0x0213255c thumb
 ov05_func_021326a0 0x021326a0 thumb
@@ -2054,6 +2053,7 @@ ov05_func_0213d834 0x0213d834 thumb
 ov05_func_0213d87c 0x0213d87c thumb
 ov05_func_0213d968 0x0213d968 thumb
 ov05_func_0213d998 0x0213d998 thumb
+ov05_func_0213da30 0x0213da30 thumb
 ov05_func_0213da3c 0x0213da3c thumb
 ov05_func_0213da5c 0x0213da5c thumb
 ov05_func_0213da88 0x0213da88 thumb

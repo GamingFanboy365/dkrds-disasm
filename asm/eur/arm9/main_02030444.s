@@ -307,8 +307,14 @@ func_02030680: @ 0x02030680
 	lsls r2, r2, #0x10
 	asrs r2, r2, #0x10
 	add pc, r2
-	.word 0x000a000a, 0x000a000a, 0x000a000a
-	.byte 0x01, 0x20
+	.short 0x000a @ case 0 -> .L020306a8
+	.short 0x000a @ case 1 -> .L020306a8
+	.short 0x000a @ case 2 -> .L020306a8
+	.short 0x000a @ case 3 -> .L020306a8
+	.short 0x000a @ case 4 -> .L020306a8
+	.short 0x000a @ case 5 -> .L020306a8
+.L020306a8:
+	movs r0, #1
 .L020306aa:
 	cmp r0, #0
 	beq .L020306de

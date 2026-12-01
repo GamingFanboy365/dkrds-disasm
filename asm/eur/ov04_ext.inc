@@ -43,8 +43,11 @@
 	.thumb_set func_0200ee64, 0x0200ee65
 	.thumb_set Object_Spawn, 0x0200eee1
 	.thumb_set ObjectManager_DeleteAll, 0x0200ef4d
+	.set Math_Clamp, 0x0200feb8
+	.type Math_Clamp, %function
 	.thumb_set func_02011df0, 0x02011df1
 	.thumb_set func_02011e08, 0x02011e09
+	.thumb_set func_02012f20, 0x02012f21
 	.thumb_set Sprite_SetFlags, 0x02012f31
 	.thumb_set Sprite_ClearFlags, 0x02012f65
 	.thumb_set SpriteList_Init, 0x02013edd
@@ -53,6 +56,7 @@
 	.thumb_set SpriteList_RemoveAll, 0x02013f89
 	.thumb_set func_02013fb0, 0x02013fb1
 	.thumb_set SpriteList_AddAt, 0x02014235
+	.thumb_set func_020143f4, 0x020143f5
 	.thumb_set func_02014998, 0x02014999
 	.thumb_set func_020149ac, 0x020149ad
 	.thumb_set func_02014afc, 0x02014afd
@@ -62,6 +66,11 @@
 	.thumb_set func_02014cac, 0x02014cad
 	.thumb_set func_02014d30, 0x02014d31
 	.thumb_set func_02014db4, 0x02014db5
+	.thumb_set Sprite_SetCenter, 0x02015561
+	.thumb_set Font_Get, 0x020157c5
+	.thumb_set WString_Ctor, 0x020159d5
+	.thumb_set WString_Dtor, 0x02015a8d
+	.thumb_set Text_Get, 0x020160d9
 	.thumb_set func_02016aac, 0x02016aad
 	.thumb_set Touch_Init, 0x02017479
 	.thumb_set Touch_Update, 0x020174dd
@@ -94,7 +103,9 @@
 	.thumb_set func_0201b5e4, 0x0201b5e5
 	.thumb_set func_0201b5ec, 0x0201b5ed
 	.thumb_set func_0201d2c0, 0x0201d2c1
+	.thumb_set func_0201d308, 0x0201d309
 	.thumb_set func_0201d33c, 0x0201d33d
+	.thumb_set func_0201d354, 0x0201d355
 	.thumb_set func_0201f170, 0x0201f171
 	.thumb_set func_0201f23c, 0x0201f23d
 	.thumb_set func_0201f360, 0x0201f361
@@ -132,14 +143,20 @@
 	.thumb_set func_020417d4, 0x020417d5
 	.set func_020417d8, 0x020417d8
 	.type func_020417d8, %function
+	.set func_0204194c, 0x0204194c
+	.type func_0204194c, %function
 	.set func_02041970, 0x02041970
 	.type func_02041970, %function
 	.set func_02041a74, 0x02041a74
 	.type func_02041a74, %function
 	.set func_02041b70, 0x02041b70
 	.type func_02041b70, %function
+	.set func_02041bb4, 0x02041bb4
+	.type func_02041bb4, %function
 	.set func_02041c00, 0x02041c00
 	.type func_02041c00, %function
+	.set func_02041c44, 0x02041c44
+	.type func_02041c44, %function
 	.thumb_set Scene_Ctor, 0x02041c8d
 	.thumb_set Scene_Dtor, 0x02041ca9
 	.thumb_set Scene_Find, 0x02041cdd
@@ -163,9 +180,13 @@
 	.type func_020703a0, %function
 	.set MTX_Concat43, 0x0207072c
 	.type MTX_Concat43, %function
+	.thumb_set FX_Div, 0x02070965
+	.set FX_Mul, 0x0207112c
+	.type FX_Mul, %function
 	.thumb_set GX_SetGraphicsMode, 0x020712e5
 	.thumb_set GXS_SetGraphicsMode, 0x02071331
 	.thumb_set func_02071368, 0x02071369
+	.thumb_set G2x_SetBlendAlpha_, 0x020721ad
 	.thumb_set func_02072a40, 0x02072a41
 	.thumb_set func_02074844, 0x02074845
 	.thumb_set OS_KillThread, 0x02074a35

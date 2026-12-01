@@ -132,8 +132,14 @@ func_02030354: @ 0x02030354
 	lsls r2, r2, #0x10
 	asrs r2, r2, #0x10
 	add pc, r2
-	.word 0x000a000a, 0x000a000a, 0x000a000a
-	.byte 0x01, 0x20
+	.short 0x000a @ case 0 -> .L0203037c
+	.short 0x000a @ case 1 -> .L0203037c
+	.short 0x000a @ case 2 -> .L0203037c
+	.short 0x000a @ case 3 -> .L0203037c
+	.short 0x000a @ case 4 -> .L0203037c
+	.short 0x000a @ case 5 -> .L0203037c
+.L0203037c:
+	movs r0, #1
 .L0203037e:
 	cmp r0, #0
 	beq .L020303b2
@@ -8389,5 +8395,4 @@ data_02034298: @ 0x02034298
 data_0203429c: @ 0x0203429c
 	.word 0x0000017e
 data_020342a0: @ 0x020342a0
-	.word 0x0000017f, 0x01126802, 0x6842600a, 0x604a0112
-	.word 0x01006880, 0x47706088
+	.word 0x0000017f

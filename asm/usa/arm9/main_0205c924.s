@@ -2678,7 +2678,13 @@ func_0205dd80: @ 0x0205dd80
 	bl func_0205de60
 .L0205dd8e:
 	pop {r3, pc}
-	.word 0x47184b00, func_02003bc4
+
+	thumb_func_start func_0205dd90
+func_0205dd90: @ 0x0205dd90
+	ldr r3, data_0205dd94 @ =0x02003bc5
+	bx r3
+data_0205dd94: @ 0x0205dd94
+	.word func_02003bc4
 
 	thumb_func_start func_0205dd98
 func_0205dd98: @ 0x0205dd98
@@ -2812,17 +2818,63 @@ func_0205de60: @ 0x0205de60
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.byte 0x72, 0x00
-	.word 0x00720072, 0x001a001a, 0x001a001a, 0x001a001a
-	.word 0x005c0052, 0x005c005c, 0xf0000020, 0xbd38f82d
-	.word 0x6ac04814, 0xffc2f7ff, 0x481268c1, 0x01406b00
-	.word 0xf7ff1808, 0x4d0fff93, 0xac009000, 0xf7ff1c20
-	.word 0x2800ff97, 0x68e8d005, 0xd1f72802, 0xf83ef000
-	.word 0xf7ffbd38, 0xf000ff61, 0xbd38f839, 0xf7e2380a
-	.word 0x2400fd01, 0xf7e21c20, 0x2800fc01, 0xf000d0fa
-	.byte 0x2d, 0xf8
+	.short 0x0072 @ case 0 -> .L0205deea
+	.short 0x0072 @ case 1 -> .L0205deea
+	.short 0x0072 @ case 2 -> .L0205deea
+	.short 0x001a @ case 3 -> .L0205de92
+	.short 0x001a @ case 4 -> .L0205de92
+	.short 0x001a @ case 5 -> .L0205de92
+	.short 0x001a @ case 6 -> .L0205de92
+	.short 0x001a @ case 7 -> .L0205de92
+	.short 0x001a @ case 8 -> .L0205de92
+	.short 0x0052 @ case 9 -> .L0205deca
+	.short 0x005c @ case 10 -> .L0205ded4
+	.short 0x005c @ case 11 -> .L0205ded4
+	.short 0x005c @ case 12 -> .L0205ded4
+	.short 0x0020 @ case 13 -> .L0205de98
+.L0205de92:
+	bl Error_CardRead
+	pop {r3, r4, r5, pc}
+.L0205de98:
+	ldr r0, data_0205deec @ =0x0209e2a0
+	ldr r0, [r0, #0x2c]
+	bl func_0205de24
+	ldr r1, [r0, #0xc]
+	ldr r0, data_0205deec @ =0x0209e2a0
+	ldr r0, [r0, #0x30]
+	lsls r0, r0, #5
+	adds r0, r1, r0
+	bl func_0205ddd4
+	ldr r5, data_0205deec @ =0x0209e2a0
+	str r0, [sp]
+	add r4, sp, #0
+.L0205deb4:
+	adds r0, r4, #0
+	bl func_0205dde8
+	cmp r0, #0
+	beq .L0205deca
+	ldr r0, [r5, #0xc]
+	cmp r0, #2
+	bne .L0205deb4
+	bl Error_SaveCorrupt
+	pop {r3, r4, r5, pc}
+.L0205deca:
+	bl func_0205dd90
+	bl Error_SaveCorrupt
+	pop {r3, r4, r5, pc}
+.L0205ded4:
+	subs r0, #0xa
+	bl func_020408dc
+	movs r4, #0
+.L0205dedc:
+	adds r0, r4, #0
+	bl func_020406e4
+	cmp r0, #0
+	beq .L0205dedc
+	bl Error_SaveCorrupt
 .L0205deea:
 	pop {r3, r4, r5, pc}
+data_0205deec: @ 0x0205deec
 	.word 0x0209e2a0
 
 	thumb_func_start Error_CardRead

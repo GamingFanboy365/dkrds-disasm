@@ -5821,6 +5821,9 @@ ov01_func_020ef940: @ 0x020ef940
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
 	cmp r0, #0
+
+	thumb_func_start ov01_func_020ef954
+ov01_func_020ef954: @ 0x020ef954
 	beq .Lov01_020ef95e
 	bl func_02052bc0
 	cmp r0, #0

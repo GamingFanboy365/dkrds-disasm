@@ -7958,8 +7958,17 @@ func_0201bc1c: @ 0x0201bc1c
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.word 0x000e000a, 0x000e000a, 0x000e000e, 0x47702000
-	.byte 0x01, 0x20
+	.short 0x000a @ case 0 -> .L0201bc38
+	.short 0x000e @ case 1 -> .L0201bc3c
+	.short 0x000a @ case 2 -> .L0201bc38
+	.short 0x000e @ case 3 -> .L0201bc3c
+	.short 0x000e @ case 4 -> .L0201bc3c
+	.short 0x000e @ case 5 -> .L0201bc3c
+.L0201bc38:
+	movs r0, #0
+	bx lr
+.L0201bc3c:
+	movs r0, #1
 .L0201bc3e:
 	bx lr
 

@@ -895,11 +895,42 @@ ov02_func_02101938: @ 0x02101938
 	bl AnimPlayer_PlayId
 	add sp, #8
 	pop {r4, pc}
-	.word 0x00892176, 0x22005c43, 0x1c185442, 0x00004770
+
+	thumb_func_start ov02_func_02101970
+ov02_func_02101970: @ 0x02101970
+	movs r1, #0x76
+	lsls r1, r1, #2
+	ldrb r3, [r0, r1]
+	movs r2, #0
+	strb r2, [r0, r1]
+	adds r0, r3, #0
+	bx lr
+	.byte 0x00, 0x00
 	.word 0x22004903, 0x22015442, 0x54421c49, 0x46c04770
-	.word 0x000001d9, 0x009b2379, 0x2a0054c1, 0x2900d009
-	.word 0x2201d004, 0x1f190312, 0x47705042, 0x1f194a01
-	.word 0x47705042, 0x00000666
+	.word 0x000001d9
+
+	thumb_func_start ov02_func_02101994
+ov02_func_02101994: @ 0x02101994
+	movs r3, #0x79
+	lsls r3, r3, #2
+	strb r1, [r0, r3]
+	cmp r2, #0
+	beq .Lov02_021019b2
+	cmp r1, #0
+	beq .Lov02_021019ac
+	movs r2, #1
+	lsls r2, r2, #0xc
+	subs r1, r3, #4
+	str r2, [r0, r1]
+	bx lr
+.Lov02_021019ac:
+	ldr r2, ov02_data_021019b4 @ =0x00000666
+	subs r1, r3, #4
+	str r2, [r0, r1]
+.Lov02_021019b2:
+	bx lr
+ov02_data_021019b4: @ 0x021019b4
+	.word 0x00000666
 
 	thumb_func_start ov02_func_021019b8
 ov02_func_021019b8: @ 0x021019b8

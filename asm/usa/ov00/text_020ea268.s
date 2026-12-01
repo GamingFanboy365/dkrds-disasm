@@ -5322,6 +5322,9 @@ ov00_func_020ecbbc: @ 0x020ecbbc
 	movs r3, #3
 	str r1, [r0]
 	movs r1, #2
+
+	thumb_func_start ov00_func_020ecbd0
+ov00_func_020ecbd0: @ 0x020ecbd0
 	subs r0, #0x40
 	str r1, [r0]
 	ldr r0, ov00_data_020ecda0 @ =0x04000008

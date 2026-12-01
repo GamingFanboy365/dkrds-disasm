@@ -3134,6 +3134,9 @@ ov01_func_020efb4c: @ 0x020efb4c
 .Lov01_020efb64:
 	movs r1, #1
 	movs r0, #0x28
+
+	thumb_func_start ov01_func_020efb68
+ov01_func_020efb68: @ 0x020efb68
 	lsls r1, r1, #0xc
 	movs r2, #3
 	movs r3, #0
@@ -4363,6 +4366,9 @@ ov01_func_020f0478: @ 0x020f0478
 	adds r2, r1, #0
 	adds r3, r1, #0
 	bl Object_SetScale
+
+	thumb_func_start ov01_func_020f04fc
+ov01_func_020f04fc: @ 0x020f04fc
 	ldr r2, [r4, #0x14]
 	adds r1, r5, #0
 	ldr r2, [r2, #0x14]
@@ -4579,10 +4585,12 @@ ov01_func_020f0664: @ 0x020f0664
 	subs r1, r0, #1
 	ldrb r1, [r5, r1]
 	cmp r1, #0
-	beq .Lov01_020f0698
+	beq ov01_func_020f0698
 .Lov01_020f0696:
 	b .Lov01_020f07f8
-.Lov01_020f0698:
+
+	thumb_func_start ov01_func_020f0698
+ov01_func_020f0698: @ 0x020f0698
 	adds r2, r0, #0
 	movs r1, #0
 	subs r2, #0x33
@@ -5239,6 +5247,9 @@ ov01_func_020f0bbc: @ 0x020f0bbc
 	adds r4, r1, #0
 	movs r1, #0x72
 	adds r5, r0, #0
+
+	thumb_func_start ov01_func_020f0bc4
+ov01_func_020f0bc4: @ 0x020f0bc4
 	lsls r1, r1, #2
 	ldr r0, [r5, r1]
 	cmp r0, #0
@@ -5601,6 +5612,9 @@ ov01_func_020f0df8: @ 0x020f0df8
 	movs r1, #2
 	ldrsh r1, [r5, r1]
 	adds r0, r1, r0
+
+	thumb_func_start ov01_func_020f0e9c
+ov01_func_020f0e9c: @ 0x020f0e9c
 	movs r1, #0x45
 	strh r0, [r5, #2]
 	lsls r1, r1, #2
@@ -5654,6 +5668,9 @@ ov01_func_020f0df8: @ 0x020f0df8
 	lsls r0, r0, #2
 	ldrh r0, [r4, r0]
 	ldr r1, ov01_data_020f0fc4 @ =0x00000333
+
+	thumb_func_start ov01_func_020f0f0c
+ov01_func_020f0f0c: @ 0x020f0f0c
 	blx FX_Mul
 	movs r1, #0x14
 	subs r1, r1, r0

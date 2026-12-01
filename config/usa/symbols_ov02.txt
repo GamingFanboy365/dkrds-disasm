@@ -103,6 +103,7 @@ ov02_func_020e6564 0x020e6564 thumb
 ov02_func_020e67c4 0x020e67c4 thumb
 ov02_func_020e67cc 0x020e67cc thumb
 ov02_func_020e67f8 0x020e67f8 thumb
+ov02_func_020e680c 0x020e680c thumb
 ov02_func_020e6818 0x020e6818 thumb
 TrackSelectScene_Ctor 0x020e68e4 thumb
 ov02_func_020e68f8 0x020e68f8 thumb
@@ -373,6 +374,8 @@ ov02_func_020f0f4c 0x020f0f4c thumb
 ov02_func_020f1100 0x020f1100 thumb
 ov02_func_020f118c 0x020f118c thumb
 ov02_func_020f1298 0x020f1298 thumb
+ov02_func_020f12c8 0x020f12c8 thumb
+ov02_func_020f12e4 0x020f12e4 thumb
 ov02_func_020f12f4 0x020f12f4 thumb
 ov02_func_020f13a8 0x020f13a8 thumb
 ov02_func_020f13fc 0x020f13fc thumb
@@ -641,11 +644,13 @@ ov02_func_020fc640 0x020fc640 thumb
 ov02_func_020fc7c4 0x020fc7c4 thumb
 ov02_func_020fc830 0x020fc830 thumb
 ov02_func_020fc854 0x020fc854 thumb
+ov02_func_020fc8f0 0x020fc8f0 thumb
 ov02_func_020fc95c 0x020fc95c thumb
 ov02_func_020fca70 0x020fca70 thumb
 ov02_func_020fcc4c 0x020fcc4c thumb
 ov02_func_020fccac 0x020fccac thumb
 ov02_func_020fcccc 0x020fcccc thumb
+ov02_func_020fcd14 0x020fcd14 thumb
 ov02_func_020fcd30 0x020fcd30 thumb
 ov02_func_020fcfd8 0x020fcfd8 thumb
 ov02_func_020fcff4 0x020fcff4 thumb
@@ -677,6 +682,8 @@ ov02_func_020fe548 0x020fe548 thumb
 ov02_func_020fe568 0x020fe568 thumb
 ov02_func_020fe5d0 0x020fe5d0 thumb
 ov02_func_020fe5e4 0x020fe5e4 thumb
+ov02_func_020fe61c 0x020fe61c thumb
+ov02_func_020fe640 0x020fe640 thumb
 ov02_func_020fe664 0x020fe664 thumb
 ov02_func_020fe758 0x020fe758 thumb
 ov02_func_020fe7c4 0x020fe7c4 thumb

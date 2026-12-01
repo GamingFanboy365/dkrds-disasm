@@ -389,10 +389,10 @@ class Disasm:
                 and seq[1].ops.endswith(", #6]") and seq[2].mn == "lsls" and seq[3].mn == "asrs"):
             return None
         dbl = self.code.get(a - 10)
-        mm = re.match(r"r0, (r\d), (r\d)$", dbl.ops) if dbl and dbl.mn == "adds" else None
-        if not mm or mm.group(1) != mm.group(2):
+        mm = re.match(r"(r\d), (r\d), (r\d)$", dbl.ops) if dbl and dbl.mn == "adds" else None
+        if not mm or mm.group(2) != mm.group(3):
             return None
-        idx = mm.group(1)
+        idx = mm.group(2)
         n = None
 
         def prev(x):
@@ -421,7 +421,7 @@ class Disasm:
                         break
                     lp = prev(lp.addr)
                 break
-            if p.mn not in ("bhi", "bls", "b", "bl"):
+            if p.mn not in ("bhi", "bls", "b", "bl", "str", "strb", "strh"):
                 break
             p = prev(p.addr)
         if n is None or n > 512:
@@ -465,10 +465,21 @@ class Disasm:
                     if a % 4 == 0:
                         w = self.m.u32(a)
                         if w is not None and (w & 0xFFFF4000) == 0xE92D4000:
-                            cands.append((a, False))
+                            pw = self.m.u32(a - 4) if a - 4 >= s.vaddr else None
+                            if pw == 0xE92D000F and (a - 4) not in self.owner:
+                                cands.append((a - 4, False))  # stmdb sp!, {r0-r3}
+                            else:
+                                cands.append((a, False))
                     hw = struct.unpack("<H", self.m.read(a, 2))[0]
                     if (hw & 0xFF00) == 0xB500:
-                        cands.append((a, True))
+                        # variadic functions start with push {r0-r3} before
+                        # the real prologue; begin the function there
+                        pv = self.m.read(a - 2, 2) if a - 2 >= s.vaddr else None
+                        if pv is not None and struct.unpack("<H", pv)[0] == 0xB40F \
+                                and (a - 2) not in self.owner:
+                            cands.append((a - 2, True))
+                        else:
+                            cands.append((a, True))
                     a += 2
             # data pointers
             for s in self.m.segments:

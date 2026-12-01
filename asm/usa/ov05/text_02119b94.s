@@ -4733,12 +4733,50 @@ ov05_func_0211c018: @ 0x0211c018
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.byte 0x0e, 0x00
-	.word 0x0014000e, 0x001a000e, 0x0020000e, 0x2000004a
-	.word 0xbd00b03b, 0xb03b2001, 0x2002bd00, 0xbd00b03b
-	.word 0xf7f8a800, 0x2801fc9f, 0xf758d001, 0x9808fc0d
-	.word 0xdb072800, 0xdc052803, 0x28019809, 0x2003d102
-	.word 0xbd00b03b, 0xb03b2005, 0x2004bd00
+	.short 0x000e @ case 0 -> .Lov05_0211c042
+	.short 0x000e @ case 1 -> .Lov05_0211c042
+	.short 0x0014 @ case 2 -> .Lov05_0211c048
+	.short 0x000e @ case 3 -> .Lov05_0211c042
+	.short 0x001a @ case 4 -> .Lov05_0211c04e
+	.short 0x000e @ case 5 -> .Lov05_0211c042
+	.short 0x0020 @ case 6 -> .Lov05_0211c054
+	.short 0x004a @ case 7 -> .Lov05_0211c07e
+.Lov05_0211c042:
+	movs r0, #0
+	add sp, #0xec
+	pop {pc}
+.Lov05_0211c048:
+	movs r0, #1
+	add sp, #0xec
+	pop {pc}
+.Lov05_0211c04e:
+	movs r0, #2
+	add sp, #0xec
+	pop {pc}
+.Lov05_0211c054:
+	add r0, sp, #0
+	bl ov05_func_02114998
+	cmp r0, #1
+	beq .Lov05_0211c062
+	bl OS_Terminate
+.Lov05_0211c062:
+	ldr r0, [sp, #0x20]
+	cmp r0, #0
+	blt .Lov05_0211c078
+	cmp r0, #3
+	bgt .Lov05_0211c078
+	ldr r0, [sp, #0x24]
+	cmp r0, #1
+	bne .Lov05_0211c078
+	movs r0, #3
+	add sp, #0xec
+	pop {pc}
+.Lov05_0211c078:
+	movs r0, #5
+	add sp, #0xec
+	pop {pc}
+.Lov05_0211c07e:
+	movs r0, #4
 .Lov05_0211c080:
 	add sp, #0xec
 	pop {pc}

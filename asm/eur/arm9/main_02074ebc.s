@@ -4217,14 +4217,34 @@ func_02077088: @ 0x02077088
 	lsls r4, r4, #0x10
 	asrs r4, r4, #0x10
 	add pc, r4
-	.word 0x001000aa, 0x00100010, 0x00100010
+	.short 0x00aa @ case 0 -> .L02077168
+	.short 0x0010 @ case 1 -> .L020770ce
+	.short 0x0010 @ case 2 -> .L020770ce
+	.short 0x0010 @ case 3 -> .L020770ce
+	.short 0x0010 @ case 4 -> .L020770ce
+	.short 0x0010 @ case 5 -> .L020770ce
 .L020770c8:
 	cmp r1, #0x11
 	beq .L0207712e
 	b .L02077168
-	.byte 0x99, 0x18
-	.word 0x80425a9a, 0x8082884a, 0x80c2888a, 0x810288ca
-	.word 0x81418909, 0x1c406830, 0x20016030, 0x4770bcf0
+.L020770ce:
+	adds r1, r3, r2
+	ldrh r2, [r3, r2]
+	strh r2, [r0, #2]
+	ldrh r2, [r1, #2]
+	strh r2, [r0, #4]
+	ldrh r2, [r1, #4]
+	strh r2, [r0, #6]
+	ldrh r2, [r1, #6]
+	strh r2, [r0, #8]
+	ldrh r1, [r1, #8]
+	strh r1, [r0, #0xa]
+	ldr r0, [r6]
+	adds3 r0, r0, 1
+	str r0, [r6]
+	movs r0, #1
+	pop {r4, r5, r6, r7}
+	bx lr
 .L020770f0:
 	adds r5, r3, r2
 	b .L0207711e

@@ -2218,9 +2218,6 @@ ov05_data_0210a6c4: @ 0x0210a6c4
 	thumb_func_start ov05_func_0210a6c8
 ov05_func_0210a6c8: @ 0x0210a6c8
 	push {r0, r1, r2, r3}
-
-	thumb_func_start ov05_func_0210a6ca
-ov05_func_0210a6ca: @ 0x0210a6ca
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -2258,9 +2255,6 @@ ov05_data_0210a704: @ 0x0210a704
 	thumb_func_start ov05_func_0210a708
 ov05_func_0210a708: @ 0x0210a708
 	push {r0, r1, r2, r3}
-
-	thumb_func_start ov05_func_0210a70a
-ov05_func_0210a70a: @ 0x0210a70a
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -3871,9 +3865,6 @@ ov05_func_0210b25c: @ 0x0210b25c
 	thumb_func_start ov05_func_0210b298
 ov05_func_0210b298: @ 0x0210b298
 	push {r0, r1, r2, r3}
-
-	thumb_func_start ov05_func_0210b29a
-ov05_func_0210b29a: @ 0x0210b29a
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0

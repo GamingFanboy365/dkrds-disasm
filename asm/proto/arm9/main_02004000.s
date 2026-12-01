@@ -2509,9 +2509,6 @@ data_0200614c: @ 0x0200614c
 	arm_func_start func_02006150
 func_02006150: @ 0x02006150
 	push {r0, r1, r2, r3}
-
-	arm_func_start func_02006154
-func_02006154: @ 0x02006154
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	add r1, sp, #8

@@ -6439,19 +6439,68 @@ func_02053c40: @ 0x02053c40
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.word 0x002a002a, 0x002a002a, 0x0032002e, 0x003a003a
-	.word 0x002a002a, 0x002a002a, 0x005e002a, 0x005e005e
-	.word 0x002a005e, 0x005e002a, 0x005e005e, 0xbd102001
-	.word 0xbd102001, 0xf7ec480d, 0xbd10fa93, 0xf7ec480b
-	.word 0x2800f9eb, 0x480adc08, 0x28026800, 0x1c20d004
-	.word 0xf836f000, 0xd0012800, 0xbd102001, 0xbd102000
-	.word 0xf82ef000
-	.byte 0x10, 0xbd
+	.short 0x002a @ case 0 -> .L02053c80
+	.short 0x002a @ case 1 -> .L02053c80
+	.short 0x002a @ case 2 -> .L02053c80
+	.short 0x002a @ case 3 -> .L02053c80
+	.short 0x002e @ case 4 -> .L02053c84
+	.short 0x0032 @ case 5 -> .L02053c88
+	.short 0x003a @ case 6 -> .L02053c90
+	.short 0x003a @ case 7 -> .L02053c90
+	.short 0x002a @ case 8 -> .L02053c80
+	.short 0x002a @ case 9 -> .L02053c80
+	.short 0x002a @ case 10 -> .L02053c80
+	.short 0x002a @ case 11 -> .L02053c80
+	.short 0x002a @ case 12 -> .L02053c80
+	.short 0x005e @ case 13 -> .L02053cb4
+	.short 0x005e @ case 14 -> .L02053cb4
+	.short 0x005e @ case 15 -> .L02053cb4
+	.short 0x005e @ case 16 -> .L02053cb4
+	.short 0x002a @ case 17 -> .L02053c80
+	.short 0x002a @ case 18 -> .L02053c80
+	.short 0x005e @ case 19 -> .L02053cb4
+	.short 0x005e @ case 20 -> .L02053cb4
+	.short 0x005e @ case 21 -> .L02053cb4
+.L02053c80:
+	movs r0, #1
+	pop {r4, pc}
+.L02053c84:
+	movs r0, #1
+	pop {r4, pc}
+.L02053c88:
+	ldr r0, data_02053cc0 @ =0x020d3de8
+	bl func_020401b4
+	pop {r4, pc}
+.L02053c90:
+	ldr r0, data_02053cc0 @ =0x020d3de8
+	bl func_0204006c
+	cmp r0, #0
+	bgt .L02053cac
+	ldr r0, data_02053cc4 @ =0x020d355c
+	ldr r0, [r0]
+	cmp r0, #2
+	beq .L02053cac
+	adds r0, r4, #0
+	bl func_02053d14
+	cmp r0, #0
+	beq .L02053cb0
+.L02053cac:
+	movs r0, #1
+	pop {r4, pc}
+.L02053cb0:
+	movs r0, #0
+	pop {r4, pc}
+.L02053cb4:
+	bl func_02053d14
+	pop {r4, pc}
 .L02053cba:
 	movs r0, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
-	.word 0x020d3de8, 0x020d355c
+data_02053cc0: @ 0x02053cc0
+	.word 0x020d3de8
+data_02053cc4: @ 0x02053cc4
+	.word 0x020d355c
 
 	thumb_func_start func_02053cc8
 func_02053cc8: @ 0x02053cc8

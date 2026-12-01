@@ -322,6 +322,7 @@
 	.thumb_set func_0201e3b8, 0x0201e3b9
 	.thumb_set func_0201e3fc, 0x0201e3fd
 	.thumb_set func_0201e57c, 0x0201e57d
+	.thumb_set func_0201e598, 0x0201e599
 	.thumb_set func_0201e600, 0x0201e601
 	.thumb_set func_0201edb4, 0x0201edb5
 	.thumb_set func_0201edd0, 0x0201edd1
@@ -486,6 +487,7 @@
 	.thumb_set func_02043a14, 0x02043a15
 	.thumb_set func_02043b98, 0x02043b99
 	.thumb_set Sound_PlayPress, 0x02044071
+	.thumb_set Sound_PlaySelect1, 0x02044089
 	.thumb_set Sound_PlayButton3, 0x020440a1
 	.thumb_set func_020440b4, 0x020440b5
 	.thumb_set func_020440c8, 0x020440c9

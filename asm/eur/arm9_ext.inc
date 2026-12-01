@@ -38,18 +38,25 @@
 	.thumb_set sym_020ee720, 0x020ee721
 	.thumb_set sym_020eea04, 0x020eea05
 	.thumb_set sym_020ef940, 0x020ef941
+	.thumb_set sym_020ef954, 0x020ef955
 	.thumb_set sym_020f0148, 0x020f0149
 	.thumb_set sym_020f093c, 0x020f093d
 	.thumb_set sym_020f0bb0, 0x020f0bb1
 	.thumb_set sym_020f0cc4, 0x020f0cc5
 	.thumb_set sym_020f16e4, 0x020f16e5
 	.thumb_set sym_020f2030, 0x020f2031
+	.thumb_set sym_020f2998, 0x020f2999
+	.thumb_set sym_020f3338, 0x020f3339
 	.thumb_set sym_020f34a0, 0x020f34a1
+	.thumb_set sym_020f34d4, 0x020f34d5
 	.thumb_set sym_020f3744, 0x020f3745
 	.thumb_set sym_020f37dc, 0x020f37dd
 	.thumb_set sym_020f395c, 0x020f395d
 	.thumb_set sym_020f39a4, 0x020f39a5
+	.thumb_set sym_020f3a0c, 0x020f3a0d
 	.thumb_set sym_020f3a80, 0x020f3a81
+	.thumb_set sym_020f3ce4, 0x020f3ce5
+	.thumb_set sym_020f3d54, 0x020f3d55
 	.thumb_set sym_020f3d68, 0x020f3d69
 	.thumb_set sym_020f3f44, 0x020f3f45
 	.thumb_set sym_020f3f48, 0x020f3f49
@@ -101,6 +108,8 @@
 	.thumb_set sym_021304b4, 0x021304b5
 	.thumb_set sym_021304e8, 0x021304e9
 	.thumb_set sym_0213053c, 0x0213053d
+	.thumb_set sym_021314a0, 0x021314a1
+	.thumb_set sym_02131564, 0x02131565
 	.thumb_set sym_021315c0, 0x021315c1
 	.thumb_set sym_021315f0, 0x021315f1
 	.thumb_set sym_02131648, 0x02131649
@@ -112,6 +121,7 @@
 	.thumb_set sym_0213236c, 0x0213236d
 	.thumb_set sym_02132434, 0x02132435
 	.thumb_set sym_02132470, 0x02132471
+	.thumb_set sym_02132534, 0x02132535
 	.thumb_set sym_02132540, 0x02132541
 	.thumb_set sym_021384f0, 0x021384f1
 	.thumb_set sym_02138534, 0x02138535

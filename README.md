@@ -21,10 +21,10 @@ byte-for-byte, and the ROMs rebuild to the original SHA-1s.
 
 | Version | Overall | Matching rebuild | Functions named | File formats documented | Bytes decoded as code | Raw-encoded insns |
 |---|---|---|---|---|---|---|
-| USA (AWDE) | **44.1%** `#########-----------` | 100% (10/10 modules) | 9.0% (1074/11881) | 48% | 66.1% (0x124d7a/0x1bb534) | 5 |
-| Europe (AWDP) | **44.1%** `#########-----------` | 100% (10/10 modules) | 8.9% (1065/11908) | 48% | 65.9% (0x126c82/0x1bf4b4) | 3 |
+| USA (AWDE) | **44.1%** `#########-----------` | 100% (10/10 modules) | 9.0% (1074/11889) | 48% | 68.6% (0x13039a/0x1bb534) | 4 |
+| Europe (AWDP) | **44.1%** `#########-----------` | 100% (10/10 modules) | 8.9% (1065/11916) | 48% | 68.4% (0x132254/0x1bf4b4) | 3 |
 | Download Station video demo | **53.3%** `###########---------` | 100% (2/2 modules) | 46.5% (814/1750) | 0% | 8.3% (0x33f4e/0x270ab8) | 1 |
-| May 2004 "TEST CAR" prototype | **36.6%** `#######-------------` | 100% (2/2 modules) | 13.2% (40/302) | 0% | 14.4% (0xd90c/0x5de14) | 3 |
+| May 2004 "TEST CAR" prototype | **36.6%** `#######-------------` | 100% (2/2 modules) | 13.3% (40/301) | 0% | 14.5% (0xd910/0x5de14) | 3 |
 
 Overall = 30% matching rebuild + 50% functions named + 20% file formats documented (`make progress` recomputes this table).
 <!-- progress:end -->

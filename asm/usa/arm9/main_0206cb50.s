@@ -6158,9 +6158,10 @@ GX_SetBankForOBJ: @ 0x0206fed0
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.byte 0x72, 0x00
-	.word 0x0034002c
-	.byte 0x26, 0x00
+	.short 0x0072 @ case 0 -> .L0206ff6e
+	.short 0x002c @ case 1 -> .L0206ff28
+	.short 0x0034 @ case 2 -> .L0206ff30
+	.short 0x0026 @ case 3 -> .L0206ff22
 .L0206ff02:
 	cmp r0, #0x20
 	beq .L0206ff60
@@ -6181,9 +6182,20 @@ GX_SetBankForOBJ: @ 0x0206fed0
 	cmp r0, #0x70
 	beq .L0206ff38
 	b .L0206ff6e
-	.byte 0x16, 0x48
-	.word 0x7001218a, 0x21824815, 0xe01e7001, 0x21824812
-	.word 0xe01a7001
+.L0206ff22:
+	ldr r0, data_0206ff7c @ =0x04000241
+	movs r1, #0x8a
+	strb r1, [r0]
+.L0206ff28:
+	ldr r0, data_0206ff80 @ =0x04000240
+	movs r1, #0x82
+	strb r1, [r0]
+	b .L0206ff6e
+.L0206ff30:
+	ldr r0, data_0206ff7c @ =0x04000241
+	movs r1, #0x82
+	strb r1, [r0]
+	b .L0206ff6e
 .L0206ff38:
 	ldr r0, data_0206ff84 @ =0x04000246
 	movs r1, #0x9a
@@ -6225,7 +6237,11 @@ GX_SetBankForOBJ: @ 0x0206fed0
 	bx r3
 	.byte 0xc0, 0x46
 data_0206ff78: @ 0x0206ff78
-	.word 0x020d8528, 0x04000241, 0x04000240
+	.word 0x020d8528
+data_0206ff7c: @ 0x0206ff7c
+	.word 0x04000241
+data_0206ff80: @ 0x0206ff80
+	.word 0x04000240
 data_0206ff84: @ 0x0206ff84
 	.word 0x04000246
 data_0206ff88: @ 0x0206ff88
@@ -7482,11 +7498,37 @@ func_02070818: @ 0x02070818
 	lsls r2, r2, #0x10
 	asrs r2, r2, #0x10
 	add pc, r2
-	.word 0x000c000c, 0x000c000c, 0x0016000c, 0x02c10030
-	.word 0x05002062, 0x47701808, 0x42112280, 0x0381d004
-	.word 0x05002062, 0x47701808, 0x206202c1, 0x18080500
-	.word 0x20004770
-	.byte 0x70, 0x47
+	.short 0x000c @ case 0 -> .L0207084a
+	.short 0x000c @ case 1 -> .L0207084a
+	.short 0x000c @ case 2 -> .L0207084a
+	.short 0x000c @ case 3 -> .L0207084a
+	.short 0x000c @ case 4 -> .L0207084a
+	.short 0x0016 @ case 5 -> .L02070854
+	.short 0x0030 @ case 6 -> .L0207086e
+.L0207084a:
+	lsls r1, r0, #0xb
+	movs r0, #0x62
+	lsls r0, r0, #0x14
+	adds r0, r1, r0
+	bx lr
+.L02070854:
+	movs r2, #0x80
+	tst r1, r2
+	beq .L02070864
+	lsls r1, r0, #0xe
+	movs r0, #0x62
+	lsls r0, r0, #0x14
+	adds r0, r1, r0
+	bx lr
+.L02070864:
+	lsls r1, r0, #0xb
+	movs r0, #0x62
+	lsls r0, r0, #0x14
+	adds r0, r1, r0
+	bx lr
+.L0207086e:
+	movs r0, #0
+	bx lr
 .L02070872:
 	movs r0, #0
 	bx lr
@@ -7538,11 +7580,37 @@ func_02070900: @ 0x02070900
 	lsls r2, r2, #0x10
 	asrs r2, r2, #0x10
 	add pc, r2
-	.word 0x000c000c, 0x0016000c, 0x00160016, 0x02c10030
-	.word 0x05002062, 0x47701808, 0x42112280, 0x0381d004
-	.word 0x05002062, 0x47701808, 0x206202c1, 0x18080500
-	.word 0x20004770
-	.byte 0x70, 0x47
+	.short 0x000c @ case 0 -> .L02070932
+	.short 0x000c @ case 1 -> .L02070932
+	.short 0x000c @ case 2 -> .L02070932
+	.short 0x0016 @ case 3 -> .L0207093c
+	.short 0x0016 @ case 4 -> .L0207093c
+	.short 0x0016 @ case 5 -> .L0207093c
+	.short 0x0030 @ case 6 -> .L02070956
+.L02070932:
+	lsls r1, r0, #0xb
+	movs r0, #0x62
+	lsls r0, r0, #0x14
+	adds r0, r1, r0
+	bx lr
+.L0207093c:
+	movs r2, #0x80
+	tst r1, r2
+	beq .L0207094c
+	lsls r1, r0, #0xe
+	movs r0, #0x62
+	lsls r0, r0, #0x14
+	adds r0, r1, r0
+	bx lr
+.L0207094c:
+	lsls r1, r0, #0xb
+	movs r0, #0x62
+	lsls r0, r0, #0x14
+	adds r0, r1, r0
+	bx lr
+.L02070956:
+	movs r0, #0
+	bx lr
 .L0207095a:
 	movs r0, #0
 	bx lr

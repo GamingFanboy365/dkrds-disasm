@@ -6100,12 +6100,9 @@ ov05_data_02107460: @ 0x02107460
 ov05_data_02107464: @ 0x02107464
 	.word ov05_data_02142a9c
 
-	thumb_func_start ov05_func_02107468
-ov05_func_02107468: @ 0x02107468
-	push {r0, r1, r2, r3}
-
 	thumb_func_start gpiSendOrBufferChar
-gpiSendOrBufferChar: @ 0x0210746a
+gpiSendOrBufferChar: @ 0x02107468
+	push {r0, r1, r2, r3}
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r4, r1, #0

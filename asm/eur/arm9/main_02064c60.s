@@ -5972,10 +5972,10 @@ func_02067aa0: @ 0x02067aa0
 	.byte 0xc0, 0x46
 data_02067b34: @ 0x02067b34
 	.word 0x00000455
-	.byte 0x0f, 0xb4
 
-	thumb_func_start func_02067b3a
-func_02067b3a: @ 0x02067b3a
+	thumb_func_start func_02067b38
+func_02067b38: @ 0x02067b38
+	push {r0, r1, r2, r3}
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x2c
 	adds r5, r0, #0

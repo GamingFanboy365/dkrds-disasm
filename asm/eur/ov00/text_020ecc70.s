@@ -5763,6 +5763,9 @@ ov00_func_020ef940: @ 0x020ef940
 	adds r0, #0x84
 	ldr r0, [r0]
 	ldr r0, [r0]
+
+	thumb_func_start ov00_func_020ef954
+ov00_func_020ef954: @ 0x020ef954
 	cmp r0, #0x80
 	beq .Lov00_020ef964
 	cmp r0, #0x83

@@ -6348,8 +6348,20 @@ ov00_func_020ebbac: @ 0x020ebbac
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.word 0x0010001a, 0x001a0006, 0xf7272102, 0xb002f9d5
-	.word 0x2101bd10, 0xf9d0f727, 0xbd10b002
+	.short 0x001a @ case 0 -> .Lov00_020ebc94
+	.short 0x0010 @ case 1 -> .Lov00_020ebc8a
+	.short 0x0006 @ case 2 -> .Lov00_020ebc80
+	.short 0x001a @ case 3 -> .Lov00_020ebc94
+.Lov00_020ebc80:
+	movs r1, #2
+	bl func_02013030
+	add sp, #8
+	pop {r4, pc}
+.Lov00_020ebc8a:
+	movs r1, #1
+	bl func_02013030
+	add sp, #8
+	pop {r4, pc}
 .Lov00_020ebc94:
 	movs r1, #0
 	bl func_02013030
@@ -7969,21 +7981,53 @@ ov00_func_020ec83c: @ 0x020ec83c
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.word 0x00580058, 0x00580058, 0x00200058, 0x00580058
-	.word 0x0058002c, 0x00380058, 0x00440058
+	.short 0x0058 @ case 0 -> .Lov00_020ec8aa
+	.short 0x0058 @ case 1 -> .Lov00_020ec8aa
+	.short 0x0058 @ case 2 -> .Lov00_020ec8aa
+	.short 0x0058 @ case 3 -> .Lov00_020ec8aa
+	.short 0x0058 @ case 4 -> .Lov00_020ec8aa
+	.short 0x0020 @ case 5 -> .Lov00_020ec872
+	.short 0x0058 @ case 6 -> .Lov00_020ec8aa
+	.short 0x0058 @ case 7 -> .Lov00_020ec8aa
+	.short 0x002c @ case 8 -> .Lov00_020ec87e
+	.short 0x0058 @ case 9 -> .Lov00_020ec8aa
+	.short 0x0058 @ case 10 -> .Lov00_020ec8aa
+	.short 0x0038 @ case 11 -> .Lov00_020ec88a
+	.short 0x0058 @ case 12 -> .Lov00_020ec8aa
+	.short 0x0044 @ case 13 -> .Lov00_020ec896
 .Lov00_020ec86c:
 	cmp r0, #0x12
 	beq .Lov00_020ec8a2
 	pop {r3, pc}
-	.byte 0x10, 0x1c
-	.word 0x1c1a2100, 0xfae8f000, 0x1c10bd08, 0x1c1a2101
-	.word 0xfae2f000, 0x1c10bd08, 0x1c1a2102, 0xfadcf000
-	.word 0x1c10bd08, 0x1c1a2103, 0xfad6f000
-	.byte 0x08, 0xbd
+.Lov00_020ec872:
+	adds r0, r2, #0
+	movs r1, #0
+	adds r2, r3, #0
+	bl ov00_func_020ece4c
+	pop {r3, pc}
+.Lov00_020ec87e:
+	adds r0, r2, #0
+	movs r1, #1
+	adds r2, r3, #0
+	bl ov00_func_020ece4c
+	pop {r3, pc}
+.Lov00_020ec88a:
+	adds r0, r2, #0
+	movs r1, #2
+	adds r2, r3, #0
+	bl ov00_func_020ece4c
+	pop {r3, pc}
+.Lov00_020ec896:
+	adds r0, r2, #0
+	movs r1, #3
+	adds r2, r3, #0
+	bl ov00_func_020ece4c
+	pop {r3, pc}
 .Lov00_020ec8a2:
 	adds r0, r2, #0
 	adds r1, r3, #0
 	bl ov00_func_020ece8c
+.Lov00_020ec8aa:
 	pop {r3, pc}
 
 	thumb_func_start ov00_func_020ec8ac

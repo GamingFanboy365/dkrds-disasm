@@ -5768,13 +5768,69 @@ ov02_func_020ffbd0: @ 0x020ffbd0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 ov02_data_020ffc68: @ 0x020ffc68
-	.word 0x00000000, 0x2900b418, 0x4814d108, 0x68002100
-	.word 0x428843c9, 0x2000d11f, 0x4770bc18, 0x1c14235c
-	.word 0x435c480f, 0x42815900, 0x4c0ed10a, 0x2000434b
-	.word 0x68a318e4, 0xd00e429a, 0x1d241c40, 0xd3f82805
-	.word 0xd1034291, 0x68004808, 0x4770bc18, 0x1c0a205c
-	.word 0x48064342, 0xbc185680, 0x46c04770, 0x020d356c
-	.word ov02_data_02101f5c, ov02_data_02101f58, 0x020d3548, 0x02101f59
+	.word 0x00000000
+
+	thumb_func_start ov02_func_020ffc6c
+ov02_func_020ffc6c: @ 0x020ffc6c
+	push {r3, r4}
+	cmp r1, #0
+	bne .Lov02_020ffc84
+	ldr r0, ov02_data_020ffcc4 @ =0x020d356c
+	movs r1, #0
+	ldr r0, [r0]
+	mvns r1, r1
+	cmp r0, r1
+	bne .Lov02_020ffcbe
+	movs r0, #0
+	pop {r3, r4}
+	bx lr
+.Lov02_020ffc84:
+	movs r3, #0x5c
+	adds r4, r2, #0
+	ldr r0, ov02_data_020ffcc8 @ =0x02101f5c
+	muls r4, r3, r4
+	ldr r0, [r0, r4]
+	cmp r1, r0
+	bne .Lov02_020ffca8
+	ldr r4, ov02_data_020ffccc @ =0x02101f58
+	muls r3, r1, r3
+	movs r0, #0
+	adds r4, r4, r3
+.Lov02_020ffc9a:
+	ldr r3, [r4, #8]
+	cmp r2, r3
+	beq .Lov02_020ffcbe
+	adds3 r0, r0, 1
+	adds3 r4, r4, 4
+	cmp r0, #5
+	blo .Lov02_020ffc9a
+.Lov02_020ffca8:
+	cmp r1, r2
+	bne .Lov02_020ffcb4
+	ldr r0, ov02_data_020ffcd0 @ =0x020d3548
+	ldr r0, [r0]
+	pop {r3, r4}
+	bx lr
+.Lov02_020ffcb4:
+	movs r0, #0x5c
+	adds r2, r1, #0
+	muls r2, r0, r2
+	ldr r0, ov02_data_020ffcd4 @ =0x02101f59
+	ldrsb r0, [r0, r2]
+.Lov02_020ffcbe:
+	pop {r3, r4}
+	bx lr
+	.byte 0xc0, 0x46
+ov02_data_020ffcc4: @ 0x020ffcc4
+	.word 0x020d356c
+ov02_data_020ffcc8: @ 0x020ffcc8
+	.word ov02_data_02101f5c
+ov02_data_020ffccc: @ 0x020ffccc
+	.word ov02_data_02101f58
+ov02_data_020ffcd0: @ 0x020ffcd0
+	.word 0x020d3548
+ov02_data_020ffcd4: @ 0x020ffcd4
+	.word 0x02101f59
 
 	thumb_func_start ov02_func_020ffcd8
 ov02_func_020ffcd8: @ 0x020ffcd8
@@ -6232,8 +6288,26 @@ ov02_func_02100048: @ 0x02100048
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 ov02_data_0210008c: @ 0x0210008c
-	.word 0x00000558, 0xd0062901, 0xd0042902, 0xd0022904
-	.word 0x2902390f, 0x2001d801, 0x20004770, 0x00004770
+	.word 0x00000558
+
+	thumb_func_start ov02_func_02100090
+ov02_func_02100090: @ 0x02100090
+	cmp r1, #1
+	beq .Lov02_021000a2
+	cmp r1, #2
+	beq .Lov02_021000a2
+	cmp r1, #4
+	beq .Lov02_021000a2
+	subs r1, #0xf
+	cmp r1, #2
+	bhi .Lov02_021000a6
+.Lov02_021000a2:
+	movs r0, #1
+	bx lr
+.Lov02_021000a6:
+	movs r0, #0
+	bx lr
+	.byte 0x00, 0x00
 
 	thumb_func_start ov02_func_021000ac
 ov02_func_021000ac: @ 0x021000ac
@@ -6250,57 +6324,331 @@ ov02_func_021000ac: @ 0x021000ac
 	lsls r2, r2, #0x10
 	asrs r2, r2, #0x10
 	add pc, r2
-	.byte 0x06, 0x00
-	.word 0x013400e2, 0x1d090218, 0x29005c61, 0xf7ffd031
-	.word 0x4991ffb7, 0x5862205c, 0x1c133118, 0x488f4343
-	.word 0x54605cc0, 0x21001c20, 0xff9af7ff, 0x2200498c
-	.word 0x1d085062
-	.asciz "P9\"P`X"
-	.byte 0x28
-	.word 0x2037d111, 0x58200100, 0x30a02140, 0xf7126800
-	.word 0x4885ff0d, 0x68022100, 0x428a43c9, 0x2100d00b
-	.word 0xfa1af741, 0x2037e007, 0x58200100, 0x30a02140
-	.word 0xf7126800, 0xf740ff15, 0x2800fde5, 0x4a79d10c
-	.word 0x38381c10, 0x58a15c20, 0xd10b4281, 0x58a03a44
-	.word 0xfbf8f7ed, 0xd1002800
+	.short 0x0006 @ case 0 -> .Lov02_021000ce
+	.short 0x00e2 @ case 1 -> .Lov02_021001aa
+	.short 0x0134 @ case 2 -> .Lov02_021001fc
+	.short 0x0218 @ case 3 -> .Lov02_021002e0
+.Lov02_021000ce:
+	adds3 r1, r1, 4
+	ldrb r1, [r4, r1]
+	cmp r1, #0
+	beq .Lov02_0210013a
+	bl ov02_func_02100048
+	ldr r1, ov02_data_02100320 @ =0x00000528
+	movs r0, #0x5c
+	ldr r2, [r4, r1]
+	adds r1, #0x18
+	adds r3, r2, #0
+	muls r3, r0, r3
+	ldr r0, ov02_data_02100324 @ =0x02101f58
+	ldrb r0, [r0, r3]
+	strb r0, [r4, r1]
+	adds r0, r4, #0
+	movs r1, #0
+	bl ov02_func_02100028
+	ldr r1, ov02_data_02100328 @ =0x00000578
+	movs r2, #0
+	str r2, [r4, r1]
+	adds r0, r1, #4
+	subs r1, #0x50
+	str r2, [r4, r0]
+	ldr r0, [r4, r1]
+	cmp r0, #0
+	bne .Lov02_0210012a
+	movs r0, #0x37
+	lsls r0, r0, #4
+	ldr r0, [r4, r0]
+	movs r1, #0x40
+	adds r0, #0xa0
+	ldr r0, [r0]
+	bl Sprite_SetFlags
+	ldr r0, ov02_data_0210032c @ =0x020d3608
+	movs r1, #0
+	ldr r2, [r0]
+	mvns r1, r1
+	cmp r2, r1
+	beq .Lov02_0210013a
+	movs r1, #0
+	bl func_0204155c
+	b .Lov02_0210013a
+.Lov02_0210012a:
+	movs r0, #0x37
+	lsls r0, r0, #4
+	ldr r0, [r4, r0]
+	movs r1, #0x40
+	adds r0, #0xa0
+	ldr r0, [r0]
+	bl Sprite_ClearFlags
+.Lov02_0210013a:
+	bl func_02040d08
+	cmp r0, #0
+	bne .Lov02_0210015c
+	ldr r2, ov02_data_02100328 @ =0x00000578
+	adds r0, r2, #0
+	subs r0, #0x38
+	ldrb r0, [r4, r0]
+	ldr r1, [r4, r2]
+	cmp r1, r0
+	bne .Lov02_02100168
+	subs r2, #0x44
+	ldr r0, [r4, r2]
+	bl ov02_func_020ed948
+	cmp r0, #0
+	bne .Lov02_0210015e
 .Lov02_0210015c:
 	b .Lov02_02100318
-	.byte 0xf1, 0x20
-	.word 0x00802101, 0xe0d75021, 0x58201d10, 0xd1162800
-	.word 0xf0001c20, 0x486cfb81, 0x1c495821, 0x58215021
-	.word 0x5c203838, 0xda064281, 0xf0001c20, 0x4866fb75
-	.word 0x1c495821, 0x48665021, 0x50212101, 0x1d10e0bc
-	.word 0x1e415820, 0x50211d10, 0x1d09e0b6, 0x29005c61
-	.word 0x4960d00c, 0x50622200, 0x394c4a5f, 0x68125861
-	.word 0xfd54f7ff, 0x1c201c01, 0xfcbaf7ff, 0x21014859
-	.word 0x4a5a5820, 0xf6fb0309, 0x4956e832, 0x20015060
-	.word 0x03005861, 0xd1034281, 0x210220f1, 0x50210080
-	.word 0x1c204950, 0xf7ff5861, 0xe08dff17, 0x5ca14a50
-	.word 0xd1082900, 0x39201c11, 0x58633a24, 0x428b58a1
-	.word 0xf000d101, 0x494afbc5, 0x28005c60, 0x1c08d17c
-	.word 0x39243820, 0x58605822, 0xd0754282, 0xf0011c20
-	.word 0x2135f933, 0x01094843, 0x68005862, 0xd1074282
-	.word 0x30801c08, 0x1c085822, 0x5820307c, 0xd0164282
-	.word 0x1c204b3d, 0xf745cb06, 0x4931fccd, 0x1d085862
-	.word 0x20005022, 0x506043c0, 0x0100203d, 0x1f005821
-	.word 0x42815820, 0x1c20d050, 0xfee6f7ff, 0x4833e04c
-	.word 0x58223184, 0x50221f00, 0x1c205861, 0xff00f7ff
-	.word 0xd01b2800, 0x21011c20, 0xfb76f745, 0x6801482c
-	.word 0x43c02000, 0xd1094281, 0x2200491d, 0x1d085062
-	.word 0x1c085022, 0x54223025, 0x54623124, 0xf0001c20
-	.word 0x20f1f857, 0x00802100, 0xe0035021, 0x210320f1
-	.word 0x50210080, 0x008020f3, 0x30085821, 0xe01b5021
-	.word 0x5c201d08, 0xd0032800, 0x48122101, 0x50210309
-	.word 0x4a124810, 0x21005820, 0xefa0f6fa, 0x5060490d
-	.word 0x28005860, 0x20f1d103, 0x00802100, 0x49095021
-	.word 0x58611c20, 0xfe88f7ff
+.Lov02_0210015e:
+	movs r0, #0xf1
+	movs r1, #1
+	lsls r0, r0, #2
+	str r1, [r4, r0]
+	b .Lov02_02100318
+.Lov02_02100168:
+	adds r0, r2, #4
+	ldr r0, [r4, r0]
+	cmp r0, #0
+	bne .Lov02_0210019e
+	adds r0, r4, #0
+	bl ov02_func_02100878
+	ldr r0, ov02_data_02100328 @ =0x00000578
+	ldr r1, [r4, r0]
+	adds3 r1, r1, 1
+	str r1, [r4, r0]
+	ldr r1, [r4, r0]
+	subs r0, #0x38
+	ldrb r0, [r4, r0]
+	cmp r1, r0
+	bge .Lov02_02100196
+	adds r0, r4, #0
+	bl ov02_func_02100878
+	ldr r0, ov02_data_02100328 @ =0x00000578
+	ldr r1, [r4, r0]
+	adds3 r1, r1, 1
+	str r1, [r4, r0]
+.Lov02_02100196:
+	ldr r0, ov02_data_02100330 @ =0x0000057c
+	movs r1, #1
+	str r1, [r4, r0]
+	b .Lov02_02100318
+.Lov02_0210019e:
+	adds r0, r2, #4
+	ldr r0, [r4, r0]
+	subs r1, r0, #1
+	adds r0, r2, #4
+	str r1, [r4, r0]
+	b .Lov02_02100318
+.Lov02_021001aa:
+	adds3 r1, r1, 4
+	ldrb r1, [r4, r1]
+	cmp r1, #0
+	beq .Lov02_021001cc
+	ldr r1, ov02_data_02100334 @ =0x00000574
+	movs r2, #0
+	str r2, [r4, r1]
+	ldr r2, ov02_data_02100338 @ =0x020d3544
+	subs r1, #0x4c
+	ldr r1, [r4, r1]
+	ldr r2, [r2]
+	bl ov02_func_020ffc6c
+	adds r1, r0, #0
+	adds r0, r4, #0
+	bl ov02_func_020ffb40
+.Lov02_021001cc:
+	ldr r0, ov02_data_02100334 @ =0x00000574
+	movs r1, #1
+	ldr r0, [r4, r0]
+	ldr r2, ov02_data_0210033c @ =0x00000333
+	lsls r1, r1, #0xc
+	blx Math_StepToward
+	ldr r1, ov02_data_02100334 @ =0x00000574
+	str r0, [r4, r1]
+	movs r0, #1
+	ldr r1, [r4, r1]
+	lsls r0, r0, #0xc
+	cmp r1, r0
+	bne .Lov02_021001f0
+	movs r0, #0xf1
+	movs r1, #2
+	lsls r0, r0, #2
+	str r1, [r4, r0]
+.Lov02_021001f0:
+	ldr r1, ov02_data_02100334 @ =0x00000574
+	adds r0, r4, #0
+	ldr r1, [r4, r1]
+	bl ov02_func_02100028
+	b .Lov02_02100318
+.Lov02_021001fc:
+	ldr r2, ov02_data_02100340 @ =0x0000054c
+	ldrb r1, [r4, r2]
+	cmp r1, #0
+	bne .Lov02_02100216
+	adds r1, r2, #0
+	subs r1, #0x20
+	subs r2, #0x24
+	ldr r3, [r4, r1]
+	ldr r1, [r4, r2]
+	cmp r3, r1
+	bne .Lov02_02100216
+	bl ov02_func_021009a0
+.Lov02_02100216:
+	ldr r1, ov02_data_02100340 @ =0x0000054c
+	ldrb r0, [r4, r1]
+	cmp r0, #0
+	bne .Lov02_02100318
+	adds r0, r1, #0
+	subs r0, #0x20
+	subs r1, #0x24
+	ldr r2, [r4, r0]
+	ldr r0, [r4, r1]
+	cmp r2, r0
+	beq .Lov02_02100318
+	adds r0, r4, #0
+	bl ov02_func_02101498
+	movs r1, #0x35
+	ldr r0, ov02_data_02100344 @ =0x027e0bd8
+	lsls r1, r1, #4
+	ldr r2, [r4, r1]
+	ldr r0, [r0]
+	cmp r2, r0
+	bne .Lov02_02100250
+	adds r0, r1, #0
+	adds r0, #0x80
+	ldr r2, [r4, r0]
+	adds r0, r1, #0
+	adds r0, #0x7c
+	ldr r0, [r4, r0]
+	cmp r2, r0
+	beq .Lov02_0210027e
+.Lov02_02100250:
+	ldr r3, ov02_data_02100348 @ =0x02103fe8
+	adds r0, r4, #0
+	ldm r3!, {r1, r2}
+	bl func_02045bf4
+	ldr r1, ov02_data_02100320 @ =0x00000528
+	ldr r2, [r4, r1]
+	adds r0, r1, #4
+	str r2, [r4, r0]
+	movs r0, #0
+	mvns r0, r0
+	str r0, [r4, r1]
+	movs r0, #0x3d
+	lsls r0, r0, #4
+	ldr r1, [r4, r0]
+	subs3 r0, r0, 4
+	ldr r0, [r4, r0]
+	cmp r1, r0
+	beq .Lov02_02100318
+	adds r0, r4, #0
+	bl ov02_func_02100048
+	b .Lov02_02100318
+.Lov02_0210027e:
+	ldr r0, ov02_data_0210034c @ =0x0000052c
+	adds r1, #0x84
+	ldr r2, [r4, r0]
+	subs3 r0, r0, 4
+	str r2, [r4, r0]
+	ldr r1, [r4, r1]
+	adds r0, r4, #0
+	bl ov02_func_02100090
+	cmp r0, #0
+	beq .Lov02_021002cc
+	adds r0, r4, #0
+	movs r1, #1
+	bl func_02045988
+	ldr r0, ov02_data_02100350 @ =0x020d356c
+	ldr r1, [r0]
+	movs r0, #0
+	mvns r0, r0
+	cmp r1, r0
+	bne .Lov02_021002bc
+	ldr r1, ov02_data_02100320 @ =0x00000528
+	movs r2, #0
+	str r2, [r4, r1]
+	adds r0, r1, #4
+	str r2, [r4, r0]
+	adds r0, r1, #0
+	adds r0, #0x25
+	strb r2, [r4, r0]
+	adds r1, #0x24
+	strb r2, [r4, r1]
+.Lov02_021002bc:
+	adds r0, r4, #0
+	bl ov02_func_02100370
+	movs r0, #0xf1
+	movs r1, #0
+	lsls r0, r0, #2
+	str r1, [r4, r0]
+	b .Lov02_021002d4
+.Lov02_021002cc:
+	movs r0, #0xf1
+	movs r1, #3
+	lsls r0, r0, #2
+	str r1, [r4, r0]
+.Lov02_021002d4:
+	movs r0, #0xf3
+	lsls r0, r0, #2
+	ldr r1, [r4, r0]
+	adds r0, #8
+	str r1, [r4, r0]
+	b .Lov02_02100318
+.Lov02_021002e0:
+	adds r0, r1, #4
+	ldrb r0, [r4, r0]
+	cmp r0, #0
+	beq .Lov02_021002f0
+	movs r1, #1
+	ldr r0, ov02_data_02100334 @ =0x00000574
+	lsls r1, r1, #0xc
+	str r1, [r4, r0]
+.Lov02_021002f0:
+	ldr r0, ov02_data_02100334 @ =0x00000574
+	ldr r2, ov02_data_0210033c @ =0x00000333
+	ldr r0, [r4, r0]
+	movs r1, #0
+	blx Math_StepToward
+	ldr r1, ov02_data_02100334 @ =0x00000574
+	str r0, [r4, r1]
+	ldr r0, [r4, r1]
+	cmp r0, #0
+	bne .Lov02_0210030e
+	movs r0, #0xf1
+	movs r1, #0
+	lsls r0, r0, #2
+	str r1, [r4, r0]
+.Lov02_0210030e:
+	ldr r1, ov02_data_02100334 @ =0x00000574
+	adds r0, r4, #0
+	ldr r1, [r4, r1]
+	bl ov02_func_02100028
 .Lov02_02100318:
 	adds r0, r4, #0
 	bl ov02_func_020ffbac
 	pop {r4, pc}
-	.word 0x00000528, ov02_data_02101f58, 0x00000578, 0x020d3608
-	.word 0x0000057c, 0x00000574, 0x020d3544, 0x00000333
-	.word 0x0000054c, 0x027e0bd8, ov02_data_02103fe8, 0x0000052c
+ov02_data_02100320: @ 0x02100320
+	.word 0x00000528
+ov02_data_02100324: @ 0x02100324
+	.word ov02_data_02101f58
+ov02_data_02100328: @ 0x02100328
+	.word 0x00000578
+ov02_data_0210032c: @ 0x0210032c
+	.word 0x020d3608
+ov02_data_02100330: @ 0x02100330
+	.word 0x0000057c
+ov02_data_02100334: @ 0x02100334
+	.word 0x00000574
+ov02_data_02100338: @ 0x02100338
+	.word 0x020d3544
+ov02_data_0210033c: @ 0x0210033c
+	.word 0x00000333
+ov02_data_02100340: @ 0x02100340
+	.word 0x0000054c
+ov02_data_02100344: @ 0x02100344
+	.word 0x027e0bd8
+ov02_data_02100348: @ 0x02100348
+	.word ov02_data_02103fe8
+ov02_data_0210034c: @ 0x0210034c
+	.word 0x0000052c
+ov02_data_02100350: @ 0x02100350
 	.word 0x020d356c
 
 	thumb_func_start ov02_func_02100354
@@ -6352,77 +6700,443 @@ ov02_func_02100370: @ 0x02100370
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.byte 0xdc, 0x02
-	.word 0x012803ae, 0x03ae000e, 0x008603ae, 0x30480086
-	.word 0x28035820, 0x48bdd105, 0xf73f2102, 0x2800ff0b
-	.word 0x2057d014, 0x58200100, 0xd1042802, 0xf73f48b7
-	.word 0x2800fee5, 0x2057d00a, 0x58200100, 0xd1552801
-	.word 0x210148b2, 0xfef6f73f, 0xd14f2800, 0xa90348b0
-	.word 0xfdc2f715, 0xa90348aa, 0x22055820, 0xf7442301
-	.word 0x48acfe67, 0xf7152100, 0x1c01fe5b, 0x01002052
-	.word 0x22055820, 0xf7442300, 0x2055fe5b, 0x18200100
-	.word 0xfd44f713, 0x3048e1f7, 0x28045820, 0x2101d106
-	.word 0x0309489e, 0xfecef73f, 0xd0282800, 0x01002057
-	.word 0x28035820, 0x4899d105, 0xf73f2104, 0x2800fec3
-	.word 0x2057d01d, 0x58200100, 0xd1172802, 0x21084893
-	.word 0xfeb8f73f, 0xd1112800, 0x21104890, 0xfeb2f73f
-	.word 0xd10b2800, 0x2120488d, 0xfeacf73f, 0xd1052800
-	.word 0x2140488a, 0xfea6f73f, 0xd0002800
+	.short 0x02dc @ case 0 -> .Lov02_02100694
+	.short 0x03ae @ case 1 -> .Lov02_02100766
+	.short 0x0128 @ case 2 -> .Lov02_021004e0
+	.short 0x000e @ case 3 -> .Lov02_021003c6
+	.short 0x03ae @ case 4 -> .Lov02_02100766
+	.short 0x03ae @ case 5 -> .Lov02_02100766
+	.short 0x0086 @ case 6 -> .Lov02_0210043e
+	.short 0x0086 @ case 7 -> .Lov02_0210043e
+.Lov02_021003c6:
+	adds r0, #0x48
+	ldr r0, [r4, r0]
+	cmp r0, #3
+	bne .Lov02_021003da
+	ldr r0, ov02_data_021006c4 @ =0x020d3de8
+	movs r1, #2
+	bl func_020401ec
+	cmp r0, #0
+	beq .Lov02_02100404
+.Lov02_021003da:
+	movs r0, #0x57
+	lsls r0, r0, #4
+	ldr r0, [r4, r0]
+	cmp r0, #2
+	bne .Lov02_021003ee
+	ldr r0, ov02_data_021006c4 @ =0x020d3de8
+	bl func_020401b4
+	cmp r0, #0
+	beq .Lov02_02100404
+.Lov02_021003ee:
+	movs r0, #0x57
+	lsls r0, r0, #4
+	ldr r0, [r4, r0]
+	cmp r0, #1
+	bne .Lov02_021004a4
+	ldr r0, ov02_data_021006c4 @ =0x020d3de8
+	movs r1, #1
+	bl func_020401ec
+	cmp r0, #0
+	bne .Lov02_021004a4
+.Lov02_02100404:
+	ldr r0, ov02_data_021006c8 @ =0x021040b0
+	add r1, sp, #0xc
+	bl Str_ToWStr
+	ldr r0, ov02_data_021006b8 @ =0x0000051c
+	add r1, sp, #0xc
+	ldr r0, [r4, r0]
+	movs r2, #5
+	movs r3, #1
+	bl TextLabel_SetText
+	ldr r0, ov02_data_021006cc @ =0x000014af
+	movs r1, #0
+	bl Text_Get
+	adds r1, r0, #0
+	movs r0, #0x52
+	lsls r0, r0, #4
+	ldr r0, [r4, r0]
+	movs r2, #5
+	movs r3, #0
+	bl TextLabel_SetText
+	movs r0, #0x55
+	lsls r0, r0, #4
+	adds r0, r4, r0
+	bl DeleteAndClear
+	b .Lov02_0210082e
+.Lov02_0210043e:
+	adds r0, #0x48
+	ldr r0, [r4, r0]
+	cmp r0, #4
+	bne .Lov02_02100454
+	movs r1, #1
+	ldr r0, ov02_data_021006c4 @ =0x020d3de8
+	lsls r1, r1, #0xc
+	bl func_020401ec
+	cmp r0, #0
+	beq .Lov02_021004a6
+.Lov02_02100454:
+	movs r0, #0x57
+	lsls r0, r0, #4
+	ldr r0, [r4, r0]
+	cmp r0, #3
+	bne .Lov02_0210046a
+	ldr r0, ov02_data_021006c4 @ =0x020d3de8
+	movs r1, #4
+	bl func_020401ec
+	cmp r0, #0
+	beq .Lov02_021004a6
+.Lov02_0210046a:
+	movs r0, #0x57
+	lsls r0, r0, #4
+	ldr r0, [r4, r0]
+	cmp r0, #2
+	bne .Lov02_021004a4
+	ldr r0, ov02_data_021006c4 @ =0x020d3de8
+	movs r1, #8
+	bl func_020401ec
+	cmp r0, #0
+	bne .Lov02_021004a4
+	ldr r0, ov02_data_021006c4 @ =0x020d3de8
+	movs r1, #0x10
+	bl func_020401ec
+	cmp r0, #0
+	bne .Lov02_021004a4
+	ldr r0, ov02_data_021006c4 @ =0x020d3de8
+	movs r1, #0x20
+	bl func_020401ec
+	cmp r0, #0
+	bne .Lov02_021004a4
+	ldr r0, ov02_data_021006c4 @ =0x020d3de8
+	movs r1, #0x40
+	bl func_020401ec
+	cmp r0, #0
+	beq .Lov02_021004a6
 .Lov02_021004a4:
 	b .Lov02_02100766
-	.byte 0x88, 0x48
-	.word 0xf715a903, 0x4882fd71, 0x5820a903, 0x23012205
-	.word 0xfe16f744, 0x21004883, 0xfe0af715, 0x20521c01
-	.word 0x58200100, 0x23002205, 0xfe0af744, 0x01002055
-	.word 0xf7131820, 0xe1a6fcf3, 0x31481c01, 0x29005861
-	.word 0x4876d122, 0xfdf6f73f, 0xdb0a2801, 0x21004876
-	.word 0xfdeef715, 0x48751c05, 0xf7152100, 0x1c06fde9
-	.word 0x4873e009, 0xf7152100, 0x1c06fde3, 0x21004871
-	.word 0xfddef715, 0x20521c05, 0x58200100, 0x22051c31
-	.word 0xf7442300, 0xe0a6fddd, 0x5c203018, 0x42811e80
-	.word 0x4862d13c, 0xfe3af73f, 0xd1162800, 0xa9034860
-	.word 0xfd22f715, 0x2100485f, 0xf715ad03, 0x1c01fdc1
-	.word 0x01002052, 0x22055820, 0xf7442300, 0x2055fdc1
-	.word 0x18200100, 0xfcaaf713, 0x4854e085, 0xf874f740
-	.word 0xd0092800, 0x21004858, 0xfdaaf715, 0x48571c05
-	.word 0xf7152100, 0xe008fda5, 0x21004855, 0xfda0f715
-	.word 0x48541c05, 0xf7152100, 0x1c01fd9b, 0x01002052
-	.word 0x22055820, 0xf7442300, 0xe064fd9b, 0xd1422903
-	.word 0x48422102, 0xf73f0289, 0x2800fe15, 0x4840d116
-	.word 0xf715a903, 0x483ffce1, 0xad032100, 0xfd80f715
-	.word 0x20521c01, 0x58200100, 0x23002205, 0xfd80f744
-	.word 0x01002055, 0xf7131820, 0xe044fc69, 0x205c4932
-	.word 0x31485862, 0x43431c13
-	.asciz "`X;JA"
-	.byte 0xd0, 0x18
-	.word 0x21005e08, 0xfd64f715, 0x1c05492b, 0x205c5862
-	.word 0x43503148, 0x58614a35, 0x00491810, 0x21005e08
-	.word 0xfd56f715, 0x20521c01, 0x58200100, 0x23002205
-	.word 0xfd56f744, 0x205ce01f, 0x43431c13, 0x0049482a
-	.word 0x5e0818c0, 0xf7152100, 0x491bfd43, 0x58621c05
-	.word 0x3148205c, 0x4a254350, 0x18105861, 0x5e080049
-	.word 0xf7152100, 0x1c01fd35, 0x01002052, 0x22055820
-	.word 0xf7442300, 0x2d00fd35, 0xe0d4d100, 0x1c29480c
-	.word 0x22055820, 0xf7442301, 0xe0ccfd2b, 0x58203048
-	.word 0xf7409002, 0x1c07fc21, 0x21004815, 0xfd18f715
-	.word 0xf7151c05, 0x280afc4f, 0x250ada24, 0x46c0e026
+.Lov02_021004a6:
+	ldr r0, ov02_data_021006c8 @ =0x021040b0
+	add r1, sp, #0xc
+	bl Str_ToWStr
+	ldr r0, ov02_data_021006b8 @ =0x0000051c
+	add r1, sp, #0xc
+	ldr r0, [r4, r0]
+	movs r2, #5
+	movs r3, #1
+	bl TextLabel_SetText
+	ldr r0, ov02_data_021006cc @ =0x000014af
+	movs r1, #0
+	bl Text_Get
+	adds r1, r0, #0
+	movs r0, #0x52
+	lsls r0, r0, #4
+	ldr r0, [r4, r0]
+	movs r2, #5
+	movs r3, #0
+	bl TextLabel_SetText
+	movs r0, #0x55
+	lsls r0, r0, #4
+	adds r0, r4, r0
+	bl DeleteAndClear
+	b .Lov02_0210082e
+.Lov02_021004e0:
+	adds r1, r0, #0
+	adds r1, #0x48
+	ldr r1, [r4, r1]
+	cmp r1, #0
+	bne .Lov02_02100530
+	ldr r0, ov02_data_021006c4 @ =0x020d3de8
+	bl Progress_GetField22
+	cmp r0, #1
+	blt .Lov02_0210050a
+	ldr r0, ov02_data_021006d0 @ =0x00000627
+	movs r1, #0
+	bl Text_Get
+	adds r5, r0, #0
+	ldr r0, ov02_data_021006d4 @ =0x0000145e
+	movs r1, #0
+	bl Text_Get
+	adds r6, r0, #0
+	b .Lov02_0210051e
+.Lov02_0210050a:
+	ldr r0, ov02_data_021006d8 @ =0x00001466
+	movs r1, #0
+	bl Text_Get
+	adds r6, r0, #0
+	ldr r0, ov02_data_021006dc @ =0x00001099
+	movs r1, #0
+	bl Text_Get
+	adds r5, r0, #0
+.Lov02_0210051e:
+	movs r0, #0x52
+	lsls r0, r0, #4
+	ldr r0, [r4, r0]
+	adds r1, r6, #0
+	movs r2, #5
+	movs r3, #0
+	bl TextLabel_SetText
+	b .Lov02_0210067e
+.Lov02_02100530:
+	adds r0, #0x18
+	ldrb r0, [r4, r0]
+	subs3 r0, r0, 2
+	cmp r1, r0
+	bne .Lov02_021005b4
+	ldr r0, ov02_data_021006c4 @ =0x020d3de8
+	bl func_020401b4
+	cmp r0, #0
+	bne .Lov02_02100572
+	ldr r0, ov02_data_021006c8 @ =0x021040b0
+	add r1, sp, #0xc
+	bl Str_ToWStr
+	ldr r0, ov02_data_021006cc @ =0x000014af
+	movs r1, #0
+	add r5, sp, #0xc
+	bl Text_Get
+	adds r1, r0, #0
+	movs r0, #0x52
+	lsls r0, r0, #4
+	ldr r0, [r4, r0]
+	movs r2, #5
+	movs r3, #0
+	bl TextLabel_SetText
+	movs r0, #0x55
+	lsls r0, r0, #4
+	adds r0, r4, r0
+	bl DeleteAndClear
+	b .Lov02_0210067e
+.Lov02_02100572:
+	ldr r0, ov02_data_021006c4 @ =0x020d3de8
+	bl Progress_IsAllUnlocked
+	cmp r0, #0
+	beq .Lov02_02100590
+	ldr r0, ov02_data_021006e0 @ =0x0000156c
+	movs r1, #0
+	bl Text_Get
+	adds r5, r0, #0
+	ldr r0, ov02_data_021006e4 @ =0x00001464
+	movs r1, #0
+	bl Text_Get
+	b .Lov02_021005a2
+.Lov02_02100590:
+	ldr r0, ov02_data_021006e8 @ =0x0000156b
+	movs r1, #0
+	bl Text_Get
+	adds r5, r0, #0
+	ldr r0, ov02_data_021006ec @ =0x00001467
+	movs r1, #0
+	bl Text_Get
+.Lov02_021005a2:
+	adds r1, r0, #0
+	movs r0, #0x52
+	lsls r0, r0, #4
+	ldr r0, [r4, r0]
+	movs r2, #5
+	movs r3, #0
+	bl TextLabel_SetText
+	b .Lov02_0210067e
+.Lov02_021005b4:
+	cmp r1, #3
+	bne .Lov02_0210063e
+	movs r1, #2
+	ldr r0, ov02_data_021006c4 @ =0x020d3de8
+	lsls r1, r1, #0xa
+	bl func_020401ec
+	cmp r0, #0
+	bne .Lov02_021005f4
+	ldr r0, ov02_data_021006c8 @ =0x021040b0
+	add r1, sp, #0xc
+	bl Str_ToWStr
+	ldr r0, ov02_data_021006cc @ =0x000014af
+	movs r1, #0
+	add r5, sp, #0xc
+	bl Text_Get
+	adds r1, r0, #0
+	movs r0, #0x52
+	lsls r0, r0, #4
+	ldr r0, [r4, r0]
+	movs r2, #5
+	movs r3, #0
+	bl TextLabel_SetText
+	movs r0, #0x55
+	lsls r0, r0, #4
+	adds r0, r4, r0
+	bl DeleteAndClear
+	b .Lov02_0210067e
+.Lov02_021005f4:
+	ldr r1, ov02_data_021006c0 @ =0x00000528
+	movs r0, #0x5c
+	ldr r2, [r4, r1]
+	adds r1, #0x48
+	adds r3, r2, #0
+	muls r3, r0, r3
+	ldr r0, [r4, r1]
+	ldr r2, ov02_data_021006f0 @ =0x02101f74
+	lsls r1, r0, #1
+	adds r0, r2, r3
+	ldrsh r0, [r1, r0]
+	movs r1, #0
+	bl Text_Get
+	ldr r1, ov02_data_021006c0 @ =0x00000528
+	adds r5, r0, #0
+	ldr r2, [r4, r1]
+	movs r0, #0x5c
+	adds r1, #0x48
+	muls r0, r2, r0
+	ldr r2, ov02_data_021006f4 @ =0x02101fa8
+	ldr r1, [r4, r1]
+	adds r0, r2, r0
+	lsls r1, r1, #1
+	ldrsh r0, [r1, r0]
+	movs r1, #0
+	bl Text_Get
+	adds r1, r0, #0
+	movs r0, #0x52
+	lsls r0, r0, #4
+	ldr r0, [r4, r0]
+	movs r2, #5
+	movs r3, #0
+	bl TextLabel_SetText
+	b .Lov02_0210067e
+.Lov02_0210063e:
+	movs r0, #0x5c
+	adds r3, r2, #0
+	muls r3, r0, r3
+	ldr r0, ov02_data_021006f0 @ =0x02101f74
+	lsls r1, r1, #1
+	adds r0, r0, r3
+	ldrsh r0, [r1, r0]
+	movs r1, #0
+	bl Text_Get
+	ldr r1, ov02_data_021006c0 @ =0x00000528
+	adds r5, r0, #0
+	ldr r2, [r4, r1]
+	movs r0, #0x5c
+	adds r1, #0x48
+	muls r0, r2, r0
+	ldr r2, ov02_data_021006f4 @ =0x02101fa8
+	ldr r1, [r4, r1]
+	adds r0, r2, r0
+	lsls r1, r1, #1
+	ldrsh r0, [r1, r0]
+	movs r1, #0
+	bl Text_Get
+	adds r1, r0, #0
+	movs r0, #0x52
+	lsls r0, r0, #4
+	ldr r0, [r4, r0]
+	movs r2, #5
+	movs r3, #0
+	bl TextLabel_SetText
+.Lov02_0210067e:
+	cmp r5, #0
+	bne .Lov02_02100684
+	b .Lov02_0210082e
+.Lov02_02100684:
+	ldr r0, ov02_data_021006b8 @ =0x0000051c
+	adds r1, r5, #0
+	ldr r0, [r4, r0]
+	movs r2, #5
+	movs r3, #1
+	bl TextLabel_SetText
+	b .Lov02_0210082e
+.Lov02_02100694:
+	adds r0, #0x48
+	ldr r0, [r4, r0]
+	str r0, [sp, #8]
+	bl func_02040ee0
+	adds r7, r0, #0
+	ldr r0, ov02_data_021006f8 @ =0x00000c6c
+	movs r1, #0
+	bl Text_Get
+	adds r5, r0, #0
+	bl WStr_Len
+	cmp r0, #0xa
+	bge .Lov02_021006fc
+	movs r5, #0xa
+	b .Lov02_02100704
+	.byte 0xc0, 0x46
 ov02_data_021006b8: @ 0x021006b8
 	.word 0x0000051c
 ov02_data_021006bc: @ 0x021006bc
 	.word 0x00000129
 ov02_data_021006c0: @ 0x021006c0
-	.word 0x00000528, 0x020d3de8, ov02_data_021040b0, 0x000014af
-	.word 0x00000627, 0x0000145e, 0x00001466, 0x00001099
-	.word 0x0000156c, 0x00001464, 0x0000156b, 0x00001467
-	.word ov02_data_02101f74, ov02_data_02101fa8, 0x00000c6c, 0xf7151c28
-	.word 0x1c05fc25, 0x00401d28, 0xf71f2112, 0x1c06fabd
-	.word 0xd0092f00, 0x1c319802, 0xf7401c6a, 0x484cfd69
-	.word 0xf7152100, 0xe00afcd9, 0x2100484a, 0xfcd4f715
-	.word 0xf7151c31, 0x4848fbf9, 0xf7152100, 0x1c05fccd
-	.word 0x1c314846, 0x22055820, 0xf7442301, 0x2052fccd
-	.word 0x58200100, 0x22051c29, 0xf7442300, 0x1c30fcc5
-	.word 0xfb50f71f
-	.byte 0x63, 0xe0
+	.word 0x00000528
+ov02_data_021006c4: @ 0x021006c4
+	.word 0x020d3de8
+ov02_data_021006c8: @ 0x021006c8
+	.word ov02_data_021040b0
+ov02_data_021006cc: @ 0x021006cc
+	.word 0x000014af
+ov02_data_021006d0: @ 0x021006d0
+	.word 0x00000627
+ov02_data_021006d4: @ 0x021006d4
+	.word 0x0000145e
+ov02_data_021006d8: @ 0x021006d8
+	.word 0x00001466
+ov02_data_021006dc: @ 0x021006dc
+	.word 0x00001099
+ov02_data_021006e0: @ 0x021006e0
+	.word 0x0000156c
+ov02_data_021006e4: @ 0x021006e4
+	.word 0x00001464
+ov02_data_021006e8: @ 0x021006e8
+	.word 0x0000156b
+ov02_data_021006ec: @ 0x021006ec
+	.word 0x00001467
+ov02_data_021006f0: @ 0x021006f0
+	.word ov02_data_02101f74
+ov02_data_021006f4: @ 0x021006f4
+	.word ov02_data_02101fa8
+ov02_data_021006f8: @ 0x021006f8
+	.word 0x00000c6c
+.Lov02_021006fc:
+	adds r0, r5, #0
+	bl WStr_Len
+	adds r5, r0, #0
+.Lov02_02100704:
+	adds r0, r5, #4
+	lsls r0, r0, #1
+	movs r1, #0x12
+	bl Heap_Alloc
+	adds r6, r0, #0
+	cmp r7, #0
+	beq .Lov02_02100728
+	ldr r0, [sp, #8]
+	adds r1, r6, #0
+	adds r2, r5, #1
+	bl func_020411f0
+	ldr r0, ov02_data_02100850 @ =0x0000145a
+	movs r1, #0
+	bl Text_Get
+	b .Lov02_0210073e
+.Lov02_02100728:
+	ldr r0, ov02_data_02100854 @ =0x00000c6c
+	movs r1, #0
+	bl Text_Get
+	adds r1, r6, #0
+	bl WStr_Copy
+	ldr r0, ov02_data_02100858 @ =0x00001459
+	movs r1, #0
+	bl Text_Get
+.Lov02_0210073e:
+	adds r5, r0, #0
+	ldr r0, ov02_data_0210085c @ =0x0000051c
+	adds r1, r6, #0
+	ldr r0, [r4, r0]
+	movs r2, #5
+	movs r3, #1
+	bl TextLabel_SetText
+	movs r0, #0x52
+	lsls r0, r0, #4
+	ldr r0, [r4, r0]
+	adds r1, r5, #0
+	movs r2, #5
+	movs r3, #0
+	bl TextLabel_SetText
+	adds r0, r6, #0
+	bl Heap_Free
+	b .Lov02_0210082e
 .Lov02_02100766:
 	ldr r1, ov02_data_02100860 @ =0x00000528
 	movs r0, #0x5c
@@ -6534,7 +7248,12 @@ ov02_data_021006c0: @ 0x021006c0
 .Lov02_0210084c:
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
-	.word 0x0000145a, 0x00000c6c, 0x00001459
+ov02_data_02100850: @ 0x02100850
+	.word 0x0000145a
+ov02_data_02100854: @ 0x02100854
+	.word 0x00000c6c
+ov02_data_02100858: @ 0x02100858
+	.word 0x00001459
 ov02_data_0210085c: @ 0x0210085c
 	.word 0x0000051c
 ov02_data_02100860: @ 0x02100860
@@ -6992,113 +7711,847 @@ ov02_func_02100bc0: @ 0x02100bc0
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.word 0x06780012, 0x028600be, 0x03a80390, 0x04f603ce
-	.word 0x0644061e, 0x31251c01, 0x29005c61, 0x3008d107
-	.word 0x49c15820, 0xf7406008, 0x49c0f96d, 0x48bf7008
-	.word 0x28007800, 0x48bed138, 0x28005c20, 0x2008d110
-	.word 0xfae0f75e, 0x29016881, 0x2501d101, 0x2500e000
-	.word 0xfe68f702, 0xd1032d00, 0xf8b4f740, 0xe30c2501
-	.word 0xf7402500, 0x2800f863, 0xf73dd118, 0x48b1ff9d
-	.word 0xf8b0f73f, 0xf864f740, 0x48af1c05, 0xf7402100
-	.word 0x48aefc75, 0x78002100, 0xfb8ef71c, 0x217f48ab
-	.word 0xf76f7840, 0x2100fe79, 0xfae0f71d, 0xd1012d00
-	.word 0xe2ea2501, 0xe2e82500, 0x6800489f, 0xfea6f73f
-	.word 0xf97af740, 0x210048a0, 0xfc58f740, 0xe2dc2500
-	.word 0x58213008, 0x2902489e, 0xd1036001, 0x2101489d
-	.word 0xe0017001, 0x7005489b, 0x01002053, 0x28035820
-	.word 0x1800d81a, 0x88c04478, 0x14000400, 0x00444487
-	.word 0x00be0006, 0x488f0174, 0xf73f2101, 0x2800fa89
-	.word 0x488cd10a, 0xf73f2102, 0x2800fa83, 0x4889d104
-	.word 0xfa62f73f, 0xd0002800, 0xf73ee2af, 0x488af887
-	.word 0x60012100, 0x1e494889, 0x20355021, 0x0100210e
-	.word 0xe2a25021, 0xf87af73e, 0x21004883, 0x48846001
-	.word 0x487c7001, 0xf9dcf73f, 0xd1042800, 0x210e2035
-	.word 0x50210100, 0xf73ee026, 0x4876f94d, 0xf73f2100
-	.word 0x2135fcb5, 0x50600109, 0x38795860, 0xd8192805
-	.word 0x44781800, 0x040088c0, 0x44871400, 0x00200018
-	.word 0x00180018, 0x000a0026, 0x2100486a, 0xfcc6f73f
-	.word 0x60084970, 0x486fe006, 0x60012100, 0x486de002
-	.word 0x60012101, 0x48692100, 0x502143c9, 0x4868e265
-	.word 0x70012100, 0xf73f485f, 0x2800fc65, 0x485ad03b
-	.word 0xf73f6800, 0xf73efe1b, 0xf73ef915, 0x485df82f
-	.word 0x70012101, 0x2100485c, 0x485f6001, 0xf73e7c00
-	.word 0x4854f935, 0xf73f2102, 0x2135fc71, 0x50600109
-	.word 0x38795860, 0xd8192805, 0x44781800, 0x040088c0
-	.word 0x44871400, 0x00200018, 0x00180018, 0x000a0026
-	.word 0x21024848, 0xfc82f73f, 0x6008494e, 0x484de006
-	.word 0x60012100, 0x484be002, 0x60012101, 0x48472100
-	.word 0x502143c9, 0x483fe221, 0xf9cef73f, 0xd0432800
-	.word 0xf8d8f73e, 0xfff2f73d, 0x2101483e, 0x483e7001
-	.word 0x60012100, 0x210e2035, 0x50210100, 0x390f483b
-	.word 0xe20a5021, 0x48332102, 0xf73f0289, 0x2800f9d1
-	.word 0xf73dd02a, 0x2100ffdb, 0x43c94834, 0x20355021
-	.word 0x0100210e, 0xe1f85021, 0x58203008, 0xd81b2803
-	.word 0x44781800, 0x040088c0, 0x44871400, 0x00500006
-	.word 0x00800020, 0x210e2035, 0x50210100, 0x7005482b
-	.word 0x7005482b, 0x70054823, 0x70054825, 0x481de1dd
-	.word 0xf98af73f, 0xd1002800, 0x2035e1d7, 0x0100210e
-	.word 0x48225021, 0x70011c29, 0x70014821, 0x7001481c
-	.word 0x21014818, 0x48197001, 0x50211e89, 0x4811e1c5
-	.word 0xf73f2101, 0x2800f98d, 0x2035d06e, 0x0100210e
-	.word 0x48165021, 0x70021c2a, 0x21014815, 0x48107001
-	.word 0x70021e89, 0x7002480b, 0x5021480c, 0x4805e1ad
-	.word 0x46c0e020
+	.short 0x0012 @ case 0 -> .Lov02_02100bf0
+	.short 0x0678 @ case 1 -> .Lov02_02101256
+	.short 0x00be @ case 2 -> .Lov02_02100c9c
+	.short 0x0286 @ case 3 -> .Lov02_02100e64
+	.short 0x0390 @ case 4 -> .Lov02_02100f6e
+	.short 0x03a8 @ case 5 -> .Lov02_02100f86
+	.short 0x03ce @ case 6 -> .Lov02_02100fac
+	.short 0x04f6 @ case 7 -> .Lov02_021010d4
+	.short 0x061e @ case 8 -> .Lov02_021011fc
+	.short 0x0644 @ case 9 -> .Lov02_02101222
+.Lov02_02100bf0:
+	adds r1, r0, #0
+	adds r1, #0x25
+	ldrb r1, [r4, r1]
+	cmp r1, #0
+	bne .Lov02_02100c0a
+	adds r0, #8
+	ldr r0, [r4, r0]
+	ldr r1, ov02_data_02100f04 @ =0x020d356c
+	str r0, [r1]
+	bl func_02040ee0
+	ldr r1, ov02_data_02100f08 @ =0x021046dc
+	strb r0, [r1]
+.Lov02_02100c0a:
+	ldr r0, ov02_data_02100f08 @ =0x021046dc
+	ldrb r0, [r0]
+	cmp r0, #0
+	bne .Lov02_02100c84
+	ldr r0, ov02_data_02100f0c @ =0x0000054d
+	ldrb r0, [r4, r0]
+	cmp r0, #0
+	bne .Lov02_02100c3c
+	movs r0, #8
+	bl func_0205f1e0
+	ldr r1, [r0, #8]
+	cmp r1, #1
+	bne .Lov02_02100c2a
+	movs r5, #1
+	b .Lov02_02100c2c
+.Lov02_02100c2a:
+	movs r5, #0
+.Lov02_02100c2c:
+	bl func_02003900
+	cmp r5, #0
+	bne .Lov02_02100c3c
+	bl func_02040da0
+	movs r5, #1
+	b .Lov02_02101256
+.Lov02_02100c3c:
+	movs r5, #0
+	bl func_02040d08
+	cmp r0, #0
+	bne .Lov02_02100c78
+	bl func_0203eb84
+	ldr r0, ov02_data_02100f10 @ =0x020d3de8
+	bl func_0203fdb0
+	bl func_02040d1c
+	adds r5, r0, #0
+	ldr r0, ov02_data_02100f14 @ =0x020d3608
+	movs r1, #0
+	bl func_02041548
+	ldr r0, ov02_data_02100f18 @ =0x020d399c
+	movs r1, #0
+	ldrb r0, [r0]
+	bl func_0201d384
+	ldr r0, ov02_data_02100f18 @ =0x020d399c
+	movs r1, #0x7f
+	ldrb r0, [r0, #1]
+	bl FX_Div
+	movs r1, #0
+	bl func_0201e238
+.Lov02_02100c78:
+	cmp r5, #0
+	bne .Lov02_02100c80
+	movs r5, #1
+	b .Lov02_02101256
+.Lov02_02100c80:
+	movs r5, #0
+	b .Lov02_02101256
+.Lov02_02100c84:
+	ldr r0, ov02_data_02100f04 @ =0x020d356c
+	ldr r0, [r0]
+	bl func_020409d8
+	bl func_02040f84
+	ldr r0, ov02_data_02100f14 @ =0x020d3608
+	movs r1, #0
+	bl func_02041548
+	movs r5, #0
+	b .Lov02_02101256
+.Lov02_02100c9c:
+	adds r0, #8
+	ldr r1, [r4, r0]
+	ldr r0, ov02_data_02100f1c @ =0x020d355c
+	cmp r1, #2
+	str r1, [r0]
+	bne .Lov02_02100cb0
+	ldr r0, ov02_data_02100f20 @ =0x027e0b74
+	movs r1, #1
+	strb r1, [r0]
+	b .Lov02_02100cb4
+.Lov02_02100cb0:
+	ldr r0, ov02_data_02100f20 @ =0x027e0b74
+	strb r5, [r0]
+.Lov02_02100cb4:
+	movs r0, #0x53
+	lsls r0, r0, #4
+	ldr r0, [r4, r0]
+	cmp r0, #3
+	bhi .Lov02_02100cf4
+	adds r0, r0, r0
+	add r0, pc
+	ldrh r0, [r0, #6]
+	lsls r0, r0, #0x10
+	asrs r0, r0, #0x10
+	add pc, r0
+	.short 0x0044 @ case 0 -> .Lov02_02100d10
+	.short 0x0006 @ case 1 -> .Lov02_02100cd2
+	.short 0x00be @ case 2 -> .Lov02_02100d8a
+	.short 0x0174 @ case 3 -> .Lov02_02100e40
+.Lov02_02100cd2:
+	ldr r0, ov02_data_02100f10 @ =0x020d3de8
+	movs r1, #1
+	bl func_020401ec
+	cmp r0, #0
+	bne .Lov02_02100cf4
+	ldr r0, ov02_data_02100f10 @ =0x020d3de8
+	movs r1, #2
+	bl func_020401ec
+	cmp r0, #0
+	bne .Lov02_02100cf4
+	ldr r0, ov02_data_02100f10 @ =0x020d3de8
+	bl func_020401b4
+	cmp r0, #0
+	beq .Lov02_02100cf6
+.Lov02_02100cf4:
+	b .Lov02_02101256
+.Lov02_02100cf6:
+	bl func_0203ee08
+	ldr r0, ov02_data_02100f24 @ =0x020d3550
+	movs r1, #0
+	str r1, [r0]
+	ldr r0, ov02_data_02100f28 @ =0x0000052c
+	subs3 r1, r1, 1
+	str r1, [r4, r0]
+	movs r0, #0x35
+	movs r1, #0xe
+	lsls r0, r0, #4
+	str r1, [r4, r0]
+	b .Lov02_02101256
+.Lov02_02100d10:
+	bl func_0203ee08
+	ldr r0, ov02_data_02100f24 @ =0x020d3550
+	movs r1, #0
+	str r1, [r0]
+	ldr r0, ov02_data_02100f2c @ =0x027e0ba0
+	strb r1, [r0]
+	ldr r0, ov02_data_02100f10 @ =0x020d3de8
+	bl Progress_GetField22
+	cmp r0, #0
+	bne .Lov02_02100d32
+	movs r0, #0x35
+	movs r1, #0xe
+	lsls r0, r0, #4
+	str r1, [r4, r0]
+	b .Lov02_02100d80
+.Lov02_02100d32:
+	bl func_0203efd0
+	ldr r0, ov02_data_02100f10 @ =0x020d3de8
+	movs r1, #0
+	bl func_020406a8
+	movs r1, #0x35
+	lsls r1, r1, #4
+	str r0, [r4, r1]
+	ldr r0, [r4, r1]
+	subs r0, #0x79
+	cmp r0, #5
+	bhi .Lov02_02100d80
+	adds r0, r0, r0
+	add r0, pc
+	ldrh r0, [r0, #6]
+	lsls r0, r0, #0x10
+	asrs r0, r0, #0x10
+	add pc, r0
+	.short 0x0018 @ case 0 -> .Lov02_02100d72
+	.short 0x0020 @ case 1 -> .Lov02_02100d7a
+	.short 0x0018 @ case 2 -> .Lov02_02100d72
+	.short 0x0018 @ case 3 -> .Lov02_02100d72
+	.short 0x0026 @ case 4 -> .Lov02_02100d80
+	.short 0x000a @ case 5 -> .Lov02_02100d64
+.Lov02_02100d64:
+	ldr r0, ov02_data_02100f10 @ =0x020d3de8
+	movs r1, #0
+	bl func_020406f8
+	ldr r1, ov02_data_02100f30 @ =0x027e0bdc
+	str r0, [r1]
+	b .Lov02_02100d80
+.Lov02_02100d72:
+	ldr r0, ov02_data_02100f30 @ =0x027e0bdc
+	movs r1, #0
+	str r1, [r0]
+	b .Lov02_02100d80
+.Lov02_02100d7a:
+	ldr r0, ov02_data_02100f30 @ =0x027e0bdc
+	movs r1, #1
+	str r1, [r0]
+.Lov02_02100d80:
+	movs r1, #0
+	ldr r0, ov02_data_02100f28 @ =0x0000052c
+	mvns r1, r1
+	str r1, [r4, r0]
+	b .Lov02_02101256
+.Lov02_02100d8a:
+	ldr r0, ov02_data_02100f2c @ =0x027e0ba0
+	movs r1, #0
+	strb r1, [r0]
+	ldr r0, ov02_data_02100f10 @ =0x020d3de8
+	bl Progress_IsAllUnlocked
+	cmp r0, #0
+	beq .Lov02_02100e12
+	ldr r0, ov02_data_02100f04 @ =0x020d356c
+	ldr r0, [r0]
+	bl func_020409d8
+	bl func_0203efd0
+	bl func_0203ee08
+	ldr r0, ov02_data_02100f20 @ =0x027e0b74
+	movs r1, #1
+	strb r1, [r0]
+	ldr r0, ov02_data_02100f24 @ =0x020d3550
+	movs r1, #0
+	str r1, [r0]
+	ldr r0, ov02_data_02100f34 @ =0x020d3b7c
+	ldrb r0, [r0, #0x10]
+	bl func_0203f028
+	ldr r0, ov02_data_02100f10 @ =0x020d3de8
+	movs r1, #2
+	bl func_020406a8
+	movs r1, #0x35
+	lsls r1, r1, #4
+	str r0, [r4, r1]
+	ldr r0, [r4, r1]
+	subs r0, #0x79
+	cmp r0, #5
+	bhi .Lov02_02100e08
+	adds r0, r0, r0
+	add r0, pc
+	ldrh r0, [r0, #6]
+	lsls r0, r0, #0x10
+	asrs r0, r0, #0x10
+	add pc, r0
+	.short 0x0018 @ case 0 -> .Lov02_02100dfa
+	.short 0x0020 @ case 1 -> .Lov02_02100e02
+	.short 0x0018 @ case 2 -> .Lov02_02100dfa
+	.short 0x0018 @ case 3 -> .Lov02_02100dfa
+	.short 0x0026 @ case 4 -> .Lov02_02100e08
+	.short 0x000a @ case 5 -> .Lov02_02100dec
+.Lov02_02100dec:
+	ldr r0, ov02_data_02100f10 @ =0x020d3de8
+	movs r1, #2
+	bl func_020406f8
+	ldr r1, ov02_data_02100f30 @ =0x027e0bdc
+	str r0, [r1]
+	b .Lov02_02100e08
+.Lov02_02100dfa:
+	ldr r0, ov02_data_02100f30 @ =0x027e0bdc
+	movs r1, #0
+	str r1, [r0]
+	b .Lov02_02100e08
+.Lov02_02100e02:
+	ldr r0, ov02_data_02100f30 @ =0x027e0bdc
+	movs r1, #1
+	str r1, [r0]
+.Lov02_02100e08:
+	movs r1, #0
+	ldr r0, ov02_data_02100f28 @ =0x0000052c
+	mvns r1, r1
+	str r1, [r4, r0]
+	b .Lov02_02101256
+.Lov02_02100e12:
+	ldr r0, ov02_data_02100f10 @ =0x020d3de8
+	bl func_020401b4
+	cmp r0, #0
+	beq .Lov02_02100ea4
+	bl func_0203efd0
+	bl func_0203ee08
+	ldr r0, ov02_data_02100f20 @ =0x027e0b74
+	movs r1, #1
+	strb r1, [r0]
+	ldr r0, ov02_data_02100f24 @ =0x020d3550
+	movs r1, #0
+	str r1, [r0]
+	movs r0, #0x35
+	movs r1, #0xe
+	lsls r0, r0, #4
+	str r1, [r4, r0]
+	ldr r0, ov02_data_02100f28 @ =0x0000052c
+	subs r1, #0xf
+	str r1, [r4, r0]
+	b .Lov02_02101256
+.Lov02_02100e40:
+	movs r1, #2
+	ldr r0, ov02_data_02100f10 @ =0x020d3de8
+	lsls r1, r1, #0xa
+	bl func_020401ec
+	cmp r0, #0
+	beq .Lov02_02100ea4
+	bl func_0203ee08
+	movs r1, #0
+	ldr r0, ov02_data_02100f28 @ =0x0000052c
+	mvns r1, r1
+	str r1, [r4, r0]
+	movs r0, #0x35
+	movs r1, #0xe
+	lsls r0, r0, #4
+	str r1, [r4, r0]
+	b .Lov02_02101256
+.Lov02_02100e64:
+	adds r0, #8
+	ldr r0, [r4, r0]
+	cmp r0, #3
+	bhi .Lov02_02100ea4
+	adds r0, r0, r0
+	add r0, pc
+	ldrh r0, [r0, #6]
+	lsls r0, r0, #0x10
+	asrs r0, r0, #0x10
+	add pc, r0
+	.short 0x0006 @ case 0 -> .Lov02_02100e80
+	.short 0x0050 @ case 1 -> .Lov02_02100eca
+	.short 0x0020 @ case 2 -> .Lov02_02100e9a
+	.short 0x0080 @ case 3 -> .Lov02_02100efa
+.Lov02_02100e80:
+	movs r0, #0x35
+	movs r1, #0xe
+	lsls r0, r0, #4
+	str r1, [r4, r0]
+	ldr r0, ov02_data_02100f38 @ =0x027e0b88
+	strb r5, [r0]
+	ldr r0, ov02_data_02100f3c @ =0x020d352a
+	strb r5, [r0]
+	ldr r0, ov02_data_02100f20 @ =0x027e0b74
+	strb r5, [r0]
+	ldr r0, ov02_data_02100f2c @ =0x027e0ba0
+	strb r5, [r0]
+	b .Lov02_02101256
+.Lov02_02100e9a:
+	ldr r0, ov02_data_02100f10 @ =0x020d3de8
+	bl func_020401b4
+	cmp r0, #0
+	bne .Lov02_02100ea6
+.Lov02_02100ea4:
+	b .Lov02_02101256
+.Lov02_02100ea6:
+	movs r0, #0x35
+	movs r1, #0xe
+	lsls r0, r0, #4
+	str r1, [r4, r0]
+	ldr r0, ov02_data_02100f38 @ =0x027e0b88
+	adds r1, r5, #0
+	strb r1, [r0]
+	ldr r0, ov02_data_02100f3c @ =0x020d352a
+	strb r1, [r0]
+	ldr r0, ov02_data_02100f2c @ =0x027e0ba0
+	strb r1, [r0]
+	ldr r0, ov02_data_02100f20 @ =0x027e0b74
+	movs r1, #1
+	strb r1, [r0]
+	ldr r0, ov02_data_02100f28 @ =0x0000052c
+	subs3 r1, r1, 2
+	str r1, [r4, r0]
+	b .Lov02_02101256
+.Lov02_02100eca:
+	ldr r0, ov02_data_02100f10 @ =0x020d3de8
+	movs r1, #1
+	bl func_020401ec
+	cmp r0, #0
+	beq .Lov02_02100fb4
+	movs r0, #0x35
+	movs r1, #0xe
+	lsls r0, r0, #4
+	str r1, [r4, r0]
+	ldr r0, ov02_data_02100f38 @ =0x027e0b88
+	adds r2, r5, #0
+	strb r2, [r0]
+	ldr r0, ov02_data_02100f3c @ =0x020d352a
+	movs r1, #1
+	strb r1, [r0]
+	ldr r0, ov02_data_02100f2c @ =0x027e0ba0
+	subs3 r1, r1, 2
+	strb r2, [r0]
+	ldr r0, ov02_data_02100f20 @ =0x027e0b74
+	strb r2, [r0]
+	ldr r0, ov02_data_02100f28 @ =0x0000052c
+	str r1, [r4, r0]
+	b .Lov02_02101256
+.Lov02_02100efa:
+	ldr r0, ov02_data_02100f10 @ =0x020d3de8
+	b .Lov02_02100f40
+	.byte 0xc0, 0x46
 ov02_data_02100f00: @ 0x02100f00
-	.word 0x00000528, 0x020d356c, 0x021046dc, 0x0000054d
-	.word 0x020d3de8, 0x020d3608, 0x020d399c, 0x020d355c
-	.word 0x027e0b74, 0x020d3550, 0x0000052c, 0x027e0ba0
-	.word 0x027e0bdc, 0x020d3b7c, 0x027e0b88, 0x020d352a
-	.word 0xf73f2102, 0x2800f953, 0x2035d034, 0x0100210e
-	.word 0x48c45021, 0x70021c2a, 0x210148c3, 0x48c37001
-	.word 0x48c37001, 0x70021e89, 0x502148c2, 0x3008e173
-	.word 0x28025820, 0x48c0d11e, 0x70012101, 0x210d2035
-	.word 0x50210100, 0x3008e167, 0x28005820, 0x2801d001
-	.word 0x48bae161, 0x7005210a, 0x700548b9, 0x700548b4
-	.word 0x700548b0, 0x01002035, 0xe1545021, 0x58203008
-	.word 0xd9002804, 0x1800e14f, 0x88c04478, 0x14000400
-	.word 0x00084487, 0x004a0028, 0x00d800a2, 0x210148ab
-	.word 0x48ab7001, 0x7005210a, 0x01002035, 0x48a95021
-	.word 0x48a06005, 0x48a27005, 0xe1347005, 0x200149a3
-	.word 0x49a37008, 0x700d220a, 0x01092135, 0x49a15062
-	.word 0x600a2202, 0x70084997, 0x70054899, 0x489ee123
-	.word 0xf73f2108, 0x2800f8eb, 0x489bd111, 0xf73f2110
-	.word 0x2800f8e5, 0x4898d10b, 0xf73f2120, 0x2800f8df
-	.word 0x4895d105, 0xf73f2140, 0x2800f8d9, 0x488fd04e
-	.word 0x70012101, 0x20004a8e, 0x22357010, 0x0112230a
-	.word 0x4a8850a3, 0x50a33b0b, 0x60114a8a, 0x70084981
-	.word 0x70084983, 0x4888e0f7, 0xf73f2104, 0x2800f8bf
-	.word 0x4882d034, 0x70012101, 0x1c284981, 0x21357008
-	.word 0x0109220a, 0x497b5062, 0x50623a0b, 0x2204497d
-	.word 0x4974600a, 0x49767008, 0xe0dc7008, 0x487a2101
-	.word 0xf73f0309, 0x2800f8a3, 0x4874d018, 0x70012101
-	.word 0x1c284973, 0x21357008, 0x0109220a, 0x496d5062
-	.word 0x50623a0b, 0x2203496f, 0x4966600a, 0x49687008
-	.word 0xe0c07008, 0x58203008, 0xd9002804, 0x1800e0bb
-	.word 0x88c04478, 0x14000400, 0x00084487, 0x004a0028
-	.word 0x00d800a2, 0x21014861, 0x48617005, 0x48617001
-	.word 0x6005210b, 0x70054857, 0x70054859, 0x01002035
-	.word 0xe0a05021, 0x495a4859, 0x20017005, 0x49597008
-	.word 0x600a2202, 0x220b2135, 0x50620109, 0x7008494d
-	.word 0x7005484f, 0x4854e08f, 0xf73f2108, 0x2800f857
-	.word 0x4851d111, 0xf73f2110, 0x2800f851, 0x484ed10b
-	.word 0xf73f2120, 0x2800f84b, 0x484bd105, 0xf73f2140
-	.word 0x2800f845, 0x4845d077, 0x70012100, 0x48442235
-	.word 0x70032301, 0x0112200b, 0x4a4250a0, 0x6013380c
-	.word 0x70114a38, 0x70114a3a, 0x5060493a, 0x483ee063
-	.word 0xf73f2104, 0x2800f82b, 0x4938d05d, 0x70081c28
-	.word 0x22014937, 0x2135700a, 0x0109220b, 0x49355062
-	.word 0x600a2204, 0x7008492b, 0x7008492d, 0x1f51482d
-	.word 0xe0485021, 0x48302101, 0xf73f0309, 0x2800f80f
-	.word 0x492ad041, 0x70081c28, 0x22014929, 0x2135700a
-	.word 0x0109220b, 0x49275062, 0x600a2203, 0x7008491d
-	.word 0x7008491f, 0x1f11481f, 0xe02c5021, 0x58203008
-	.word 0xd0282800, 0xd0022801, 0xd0052802, 0x203de023
-	.word 0x01002101, 0xe01e5021, 0x2104203d, 0x50210100
-	.word 0x3008e019, 0x28005820, 0x2801d004, 0x2802d007
-	.word 0xe010d00a, 0x210f203d, 0x50210100, 0x203de00b
-	.word 0x01002110, 0xe0065021, 0x2111203d, 0x50210100
-	.word 0x2101480e
-	.byte 0x01, 0x70
+	.word 0x00000528
+ov02_data_02100f04: @ 0x02100f04
+	.word 0x020d356c
+ov02_data_02100f08: @ 0x02100f08
+	.word 0x021046dc
+ov02_data_02100f0c: @ 0x02100f0c
+	.word 0x0000054d
+ov02_data_02100f10: @ 0x02100f10
+	.word 0x020d3de8
+ov02_data_02100f14: @ 0x02100f14
+	.word 0x020d3608
+ov02_data_02100f18: @ 0x02100f18
+	.word 0x020d399c
+ov02_data_02100f1c: @ 0x02100f1c
+	.word 0x020d355c
+ov02_data_02100f20: @ 0x02100f20
+	.word 0x027e0b74
+ov02_data_02100f24: @ 0x02100f24
+	.word 0x020d3550
+ov02_data_02100f28: @ 0x02100f28
+	.word 0x0000052c
+ov02_data_02100f2c: @ 0x02100f2c
+	.word 0x027e0ba0
+ov02_data_02100f30: @ 0x02100f30
+	.word 0x027e0bdc
+ov02_data_02100f34: @ 0x02100f34
+	.word 0x020d3b7c
+ov02_data_02100f38: @ 0x02100f38
+	.word 0x027e0b88
+ov02_data_02100f3c: @ 0x02100f3c
+	.word 0x020d352a
+.Lov02_02100f40:
+	movs r1, #2
+	bl func_020401ec
+	cmp r0, #0
+	beq .Lov02_02100fb4
+	movs r0, #0x35
+	movs r1, #0xe
+	lsls r0, r0, #4
+	str r1, [r4, r0]
+	ldr r0, ov02_data_02101264 @ =0x027e0b88
+	adds r2, r5, #0
+	strb r2, [r0]
+	ldr r0, ov02_data_02101268 @ =0x020d352a
+	movs r1, #1
+	strb r1, [r0]
+	ldr r0, ov02_data_0210126c @ =0x027e0b74
+	strb r1, [r0]
+	ldr r0, ov02_data_02101270 @ =0x027e0ba0
+	subs3 r1, r1, 2
+	strb r2, [r0]
+	ldr r0, ov02_data_02101274 @ =0x0000052c
+	str r1, [r4, r0]
+	b .Lov02_02101256
+.Lov02_02100f6e:
+	adds r0, #8
+	ldr r0, [r4, r0]
+	cmp r0, #2
+	bne .Lov02_02100fb4
+	ldr r0, ov02_data_02101278 @ =0x027e0b9c
+	movs r1, #1
+	strb r1, [r0]
+	movs r0, #0x35
+	movs r1, #0xd
+	lsls r0, r0, #4
+	str r1, [r4, r0]
+	b .Lov02_02101256
+.Lov02_02100f86:
+	adds r0, #8
+	ldr r0, [r4, r0]
+	cmp r0, #0
+	beq .Lov02_02100f92
+	cmp r0, #1
+	b .Lov02_02101256
+.Lov02_02100f92:
+	ldr r0, ov02_data_0210127c @ =0x027e0b80
+	movs r1, #0xa
+	strb r5, [r0]
+	ldr r0, ov02_data_02101280 @ =0x027e0b98
+	strb r5, [r0]
+	ldr r0, ov02_data_02101270 @ =0x027e0ba0
+	strb r5, [r0]
+	ldr r0, ov02_data_02101264 @ =0x027e0b88
+	strb r5, [r0]
+	movs r0, #0x35
+	lsls r0, r0, #4
+	str r1, [r4, r0]
+	b .Lov02_02101256
+.Lov02_02100fac:
+	adds r0, #8
+	ldr r0, [r4, r0]
+	cmp r0, #4
+	bls .Lov02_02100fb6
+.Lov02_02100fb4:
+	b .Lov02_02101256
+.Lov02_02100fb6:
+	adds r0, r0, r0
+	add r0, pc
+	ldrh r0, [r0, #6]
+	lsls r0, r0, #0x10
+	asrs r0, r0, #0x10
+	add pc, r0
+	.short 0x0008 @ case 0 -> .Lov02_02100fcc
+	.short 0x0028 @ case 1 -> .Lov02_02100fec
+	.short 0x004a @ case 2 -> .Lov02_0210100e
+	.short 0x00a2 @ case 3 -> .Lov02_02101066
+	.short 0x00d8 @ case 4 -> .Lov02_0210109c
+.Lov02_02100fcc:
+	ldr r0, ov02_data_0210127c @ =0x027e0b80
+	movs r1, #1
+	strb r1, [r0]
+	ldr r0, ov02_data_02101280 @ =0x027e0b98
+	movs r1, #0xa
+	strb r5, [r0]
+	movs r0, #0x35
+	lsls r0, r0, #4
+	str r1, [r4, r0]
+	ldr r0, ov02_data_02101284 @ =0x020d432c
+	str r5, [r0]
+	ldr r0, ov02_data_02101264 @ =0x027e0b88
+	strb r5, [r0]
+	ldr r0, ov02_data_02101270 @ =0x027e0ba0
+	strb r5, [r0]
+	b .Lov02_02101256
+.Lov02_02100fec:
+	ldr r1, ov02_data_0210127c @ =0x027e0b80
+	movs r0, #1
+	strb r0, [r1]
+	ldr r1, ov02_data_02101280 @ =0x027e0b98
+	movs r2, #0xa
+	strb r5, [r1]
+	movs r1, #0x35
+	lsls r1, r1, #4
+	str r2, [r4, r1]
+	ldr r1, ov02_data_02101284 @ =0x020d432c
+	movs r2, #2
+	str r2, [r1]
+	ldr r1, ov02_data_02101264 @ =0x027e0b88
+	strb r0, [r1]
+	ldr r0, ov02_data_02101270 @ =0x027e0ba0
+	strb r5, [r0]
+	b .Lov02_02101256
+.Lov02_0210100e:
+	ldr r0, ov02_data_02101288 @ =0x020d3de8
+	movs r1, #8
+	bl func_020401ec
+	cmp r0, #0
+	bne .Lov02_0210103e
+	ldr r0, ov02_data_02101288 @ =0x020d3de8
+	movs r1, #0x10
+	bl func_020401ec
+	cmp r0, #0
+	bne .Lov02_0210103e
+	ldr r0, ov02_data_02101288 @ =0x020d3de8
+	movs r1, #0x20
+	bl func_020401ec
+	cmp r0, #0
+	bne .Lov02_0210103e
+	ldr r0, ov02_data_02101288 @ =0x020d3de8
+	movs r1, #0x40
+	bl func_020401ec
+	cmp r0, #0
+	beq .Lov02_021010dc
+.Lov02_0210103e:
+	ldr r0, ov02_data_0210127c @ =0x027e0b80
+	movs r1, #1
+	strb r1, [r0]
+	ldr r2, ov02_data_02101280 @ =0x027e0b98
+	movs r0, #0
+	strb r0, [r2]
+	movs r2, #0x35
+	movs r3, #0xa
+	lsls r2, r2, #4
+	str r3, [r4, r2]
+	ldr r2, ov02_data_02101274 @ =0x0000052c
+	subs r3, #0xb
+	str r3, [r4, r2]
+	ldr r2, ov02_data_02101284 @ =0x020d432c
+	str r1, [r2]
+	ldr r1, ov02_data_02101264 @ =0x027e0b88
+	strb r0, [r1]
+	ldr r1, ov02_data_02101270 @ =0x027e0ba0
+	strb r0, [r1]
+	b .Lov02_02101256
+.Lov02_02101066:
+	ldr r0, ov02_data_02101288 @ =0x020d3de8
+	movs r1, #4
+	bl func_020401ec
+	cmp r0, #0
+	beq .Lov02_021010dc
+	ldr r0, ov02_data_0210127c @ =0x027e0b80
+	movs r1, #1
+	strb r1, [r0]
+	ldr r1, ov02_data_02101280 @ =0x027e0b98
+	adds r0, r5, #0
+	strb r0, [r1]
+	movs r1, #0x35
+	movs r2, #0xa
+	lsls r1, r1, #4
+	str r2, [r4, r1]
+	ldr r1, ov02_data_02101274 @ =0x0000052c
+	subs r2, #0xb
+	str r2, [r4, r1]
+	ldr r1, ov02_data_02101284 @ =0x020d432c
+	movs r2, #4
+	str r2, [r1]
+	ldr r1, ov02_data_02101264 @ =0x027e0b88
+	strb r0, [r1]
+	ldr r1, ov02_data_02101270 @ =0x027e0ba0
+	strb r0, [r1]
+	b .Lov02_02101256
+.Lov02_0210109c:
+	movs r1, #1
+	ldr r0, ov02_data_02101288 @ =0x020d3de8
+	lsls r1, r1, #0xc
+	bl func_020401ec
+	cmp r0, #0
+	beq .Lov02_021010dc
+	ldr r0, ov02_data_0210127c @ =0x027e0b80
+	movs r1, #1
+	strb r1, [r0]
+	ldr r1, ov02_data_02101280 @ =0x027e0b98
+	adds r0, r5, #0
+	strb r0, [r1]
+	movs r1, #0x35
+	movs r2, #0xa
+	lsls r1, r1, #4
+	str r2, [r4, r1]
+	ldr r1, ov02_data_02101274 @ =0x0000052c
+	subs r2, #0xb
+	str r2, [r4, r1]
+	ldr r1, ov02_data_02101284 @ =0x020d432c
+	movs r2, #3
+	str r2, [r1]
+	ldr r1, ov02_data_02101264 @ =0x027e0b88
+	strb r0, [r1]
+	ldr r1, ov02_data_02101270 @ =0x027e0ba0
+	strb r0, [r1]
+	b .Lov02_02101256
+.Lov02_021010d4:
+	adds r0, #8
+	ldr r0, [r4, r0]
+	cmp r0, #4
+	bls .Lov02_021010de
+.Lov02_021010dc:
+	b .Lov02_02101256
+.Lov02_021010de:
+	adds r0, r0, r0
+	add r0, pc
+	ldrh r0, [r0, #6]
+	lsls r0, r0, #0x10
+	asrs r0, r0, #0x10
+	add pc, r0
+	.short 0x0008 @ case 0 -> .Lov02_021010f4
+	.short 0x0028 @ case 1 -> .Lov02_02101114
+	.short 0x004a @ case 2 -> .Lov02_02101136
+	.short 0x00a2 @ case 3 -> .Lov02_0210118e
+	.short 0x00d8 @ case 4 -> .Lov02_021011c4
+.Lov02_021010f4:
+	ldr r0, ov02_data_0210127c @ =0x027e0b80
+	movs r1, #1
+	strb r5, [r0]
+	ldr r0, ov02_data_02101280 @ =0x027e0b98
+	strb r1, [r0]
+	ldr r0, ov02_data_02101284 @ =0x020d432c
+	movs r1, #0xb
+	str r5, [r0]
+	ldr r0, ov02_data_02101264 @ =0x027e0b88
+	strb r5, [r0]
+	ldr r0, ov02_data_02101270 @ =0x027e0ba0
+	strb r5, [r0]
+	movs r0, #0x35
+	lsls r0, r0, #4
+	str r1, [r4, r0]
+	b .Lov02_02101256
+.Lov02_02101114:
+	ldr r0, ov02_data_0210127c @ =0x027e0b80
+	ldr r1, ov02_data_02101280 @ =0x027e0b98
+	strb r5, [r0]
+	movs r0, #1
+	strb r0, [r1]
+	ldr r1, ov02_data_02101284 @ =0x020d432c
+	movs r2, #2
+	str r2, [r1]
+	movs r1, #0x35
+	movs r2, #0xb
+	lsls r1, r1, #4
+	str r2, [r4, r1]
+	ldr r1, ov02_data_02101264 @ =0x027e0b88
+	strb r0, [r1]
+	ldr r0, ov02_data_02101270 @ =0x027e0ba0
+	strb r5, [r0]
+	b .Lov02_02101256
+.Lov02_02101136:
+	ldr r0, ov02_data_02101288 @ =0x020d3de8
+	movs r1, #8
+	bl func_020401ec
+	cmp r0, #0
+	bne .Lov02_02101166
+	ldr r0, ov02_data_02101288 @ =0x020d3de8
+	movs r1, #0x10
+	bl func_020401ec
+	cmp r0, #0
+	bne .Lov02_02101166
+	ldr r0, ov02_data_02101288 @ =0x020d3de8
+	movs r1, #0x20
+	bl func_020401ec
+	cmp r0, #0
+	bne .Lov02_02101166
+	ldr r0, ov02_data_02101288 @ =0x020d3de8
+	movs r1, #0x40
+	bl func_020401ec
+	cmp r0, #0
+	beq .Lov02_02101256
+.Lov02_02101166:
+	ldr r0, ov02_data_0210127c @ =0x027e0b80
+	movs r1, #0
+	strb r1, [r0]
+	movs r2, #0x35
+	ldr r0, ov02_data_02101280 @ =0x027e0b98
+	movs r3, #1
+	strb r3, [r0]
+	movs r0, #0xb
+	lsls r2, r2, #4
+	str r0, [r4, r2]
+	ldr r2, ov02_data_02101284 @ =0x020d432c
+	subs r0, #0xc
+	str r3, [r2]
+	ldr r2, ov02_data_02101264 @ =0x027e0b88
+	strb r1, [r2]
+	ldr r2, ov02_data_02101270 @ =0x027e0ba0
+	strb r1, [r2]
+	ldr r1, ov02_data_02101274 @ =0x0000052c
+	str r0, [r4, r1]
+	b .Lov02_02101256
+.Lov02_0210118e:
+	ldr r0, ov02_data_02101288 @ =0x020d3de8
+	movs r1, #4
+	bl func_020401ec
+	cmp r0, #0
+	beq .Lov02_02101256
+	ldr r1, ov02_data_0210127c @ =0x027e0b80
+	adds r0, r5, #0
+	strb r0, [r1]
+	ldr r1, ov02_data_02101280 @ =0x027e0b98
+	movs r2, #1
+	strb r2, [r1]
+	movs r1, #0x35
+	movs r2, #0xb
+	lsls r1, r1, #4
+	str r2, [r4, r1]
+	ldr r1, ov02_data_02101284 @ =0x020d432c
+	movs r2, #4
+	str r2, [r1]
+	ldr r1, ov02_data_02101264 @ =0x027e0b88
+	strb r0, [r1]
+	ldr r1, ov02_data_02101270 @ =0x027e0ba0
+	strb r0, [r1]
+	ldr r0, ov02_data_02101274 @ =0x0000052c
+	subs r1, r2, #5
+	str r1, [r4, r0]
+	b .Lov02_02101256
+.Lov02_021011c4:
+	movs r1, #1
+	ldr r0, ov02_data_02101288 @ =0x020d3de8
+	lsls r1, r1, #0xc
+	bl func_020401ec
+	cmp r0, #0
+	beq .Lov02_02101256
+	ldr r1, ov02_data_0210127c @ =0x027e0b80
+	adds r0, r5, #0
+	strb r0, [r1]
+	ldr r1, ov02_data_02101280 @ =0x027e0b98
+	movs r2, #1
+	strb r2, [r1]
+	movs r1, #0x35
+	movs r2, #0xb
+	lsls r1, r1, #4
+	str r2, [r4, r1]
+	ldr r1, ov02_data_02101284 @ =0x020d432c
+	movs r2, #3
+	str r2, [r1]
+	ldr r1, ov02_data_02101264 @ =0x027e0b88
+	strb r0, [r1]
+	ldr r1, ov02_data_02101270 @ =0x027e0ba0
+	strb r0, [r1]
+	ldr r0, ov02_data_02101274 @ =0x0000052c
+	subs r1, r2, #4
+	str r1, [r4, r0]
+	b .Lov02_02101256
+.Lov02_021011fc:
+	adds r0, #8
+	ldr r0, [r4, r0]
+	cmp r0, #0
+	beq .Lov02_02101256
+	cmp r0, #1
+	beq .Lov02_0210120e
+	cmp r0, #2
+	beq .Lov02_02101218
+	b .Lov02_02101256
+.Lov02_0210120e:
+	movs r0, #0x3d
+	movs r1, #1
+	lsls r0, r0, #4
+	str r1, [r4, r0]
+	b .Lov02_02101256
+.Lov02_02101218:
+	movs r0, #0x3d
+	movs r1, #4
+	lsls r0, r0, #4
+	str r1, [r4, r0]
+	b .Lov02_02101256
+.Lov02_02101222:
+	adds r0, #8
+	ldr r0, [r4, r0]
+	cmp r0, #0
+	beq .Lov02_02101234
+	cmp r0, #1
+	beq .Lov02_0210123e
+	cmp r0, #2
+	beq .Lov02_02101248
+	b .Lov02_02101256
+.Lov02_02101234:
+	movs r0, #0x3d
+	movs r1, #0xf
+	lsls r0, r0, #4
+	str r1, [r4, r0]
+	b .Lov02_02101256
+.Lov02_0210123e:
+	movs r0, #0x3d
+	movs r1, #0x10
+	lsls r0, r0, #4
+	str r1, [r4, r0]
+	b .Lov02_02101256
+.Lov02_02101248:
+	movs r0, #0x3d
+	movs r1, #0x11
+	lsls r0, r0, #4
+	str r1, [r4, r0]
+	ldr r0, ov02_data_0210128c @ =0x027e0b7c
+	movs r1, #1
+	strb r1, [r0]
 .Lov02_02101256:
 	ldr r1, ov02_data_02101290 @ =0x0000054c
 	ldrb r2, [r4, r1]
@@ -7107,8 +8560,27 @@ ov02_data_02100f00: @ 0x02100f00
 	strb r5, [r4, r1]
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
-	.word 0x027e0b88, 0x020d352a, 0x027e0b74, 0x027e0ba0
-	.word 0x0000052c, 0x027e0b9c, 0x027e0b80, 0x027e0b98
-	.word 0x020d432c, 0x020d3de8, 0x027e0b7c
+ov02_data_02101264: @ 0x02101264
+	.word 0x027e0b88
+ov02_data_02101268: @ 0x02101268
+	.word 0x020d352a
+ov02_data_0210126c: @ 0x0210126c
+	.word 0x027e0b74
+ov02_data_02101270: @ 0x02101270
+	.word 0x027e0ba0
+ov02_data_02101274: @ 0x02101274
+	.word 0x0000052c
+ov02_data_02101278: @ 0x02101278
+	.word 0x027e0b9c
+ov02_data_0210127c: @ 0x0210127c
+	.word 0x027e0b80
+ov02_data_02101280: @ 0x02101280
+	.word 0x027e0b98
+ov02_data_02101284: @ 0x02101284
+	.word 0x020d432c
+ov02_data_02101288: @ 0x02101288
+	.word 0x020d3de8
+ov02_data_0210128c: @ 0x0210128c
+	.word 0x027e0b7c
 ov02_data_02101290: @ 0x02101290
 	.word 0x0000054c

@@ -219,8 +219,6 @@ func_02001000 0x02001000 thumb
 func_0200100c 0x0200100c thumb
 func_02001084 0x02001084 thumb
 func_020010c0 0x020010c0 thumb
-func_02001200 0x02001200 thumb
-func_02001202 0x02001202 thumb
 func_0200161c 0x0200161c thumb
 func_0200173c 0x0200173c thumb
 func_020017c0 0x020017c0 thumb
@@ -294,6 +292,7 @@ func_02004234 0x02004234 thumb
 func_02004308 0x02004308 thumb
 AnimPlayer_Advance 0x020043c0 thumb
 AnimPlayer_IsFinished 0x020043e8 thumb
+func_02004408 0x02004408 thumb
 func_0200442c 0x0200442c thumb
 func_02004464 0x02004464 thumb
 func_02004468 0x02004468 thumb
@@ -651,6 +650,8 @@ func_0200b078 0x0200b078 thumb
 func_0200b0ac 0x0200b0ac thumb
 func_0200b0c0 0x0200b0c0 thumb
 func_0200b0c4 0x0200b0c4 thumb
+func_0200b0d0 0x0200b0d0 thumb
+func_0200b0dc 0x0200b0dc thumb
 func_0200b0e8 0x0200b0e8 thumb
 func_0200b100 0x0200b100 thumb
 func_0200b118 0x0200b118 thumb
@@ -658,6 +659,7 @@ func_0200b11c 0x0200b11c thumb
 func_0200b138 0x0200b138 thumb
 func_0200b160 0x0200b160 thumb
 func_0200b1a8 0x0200b1a8 thumb
+func_0200b1f4 0x0200b1f4 thumb
 func_0200b20c 0x0200b20c thumb
 func_0200b314 0x0200b314 thumb
 func_0200b320 0x0200b320 thumb
@@ -685,6 +687,7 @@ func_0200b998 0x0200b998 thumb
 func_0200b9a8 0x0200b9a8 thumb
 func_0200ba40 0x0200ba40 thumb
 func_0200bad8 0x0200bad8 thumb
+func_0200bae8 0x0200bae8 thumb
 func_0200bafc 0x0200bafc thumb
 func_0200bb08 0x0200bb08 thumb
 func_0200bb18 0x0200bb18 thumb
@@ -695,6 +698,7 @@ func_0200bc48 0x0200bc48 thumb
 func_0200bc74 0x0200bc74 thumb
 func_0200bc80 0x0200bc80 thumb
 func_0200bc94 0x0200bc94 thumb
+func_0200bca8 0x0200bca8 thumb
 func_0200bcbc 0x0200bcbc thumb
 func_0200bcd4 0x0200bcd4 thumb
 func_0200bcec 0x0200bcec thumb
@@ -782,6 +786,7 @@ func_0200d5d0 0x0200d5d0 thumb
 func_0200d620 0x0200d620 thumb
 func_0200d6d0 0x0200d6d0 thumb
 func_0200d780 0x0200d780 thumb
+func_0200d798 0x0200d798 thumb
 func_0200d7ac 0x0200d7ac thumb
 func_0200d81c 0x0200d81c thumb
 func_0200d86c 0x0200d86c thumb
@@ -2077,6 +2082,7 @@ func_02025ab4 0x02025ab4 thumb
 func_02025c60 0x02025c60 thumb
 func_02025cd0 0x02025cd0 thumb
 func_02025dfc 0x02025dfc thumb
+func_02025fcc 0x02025fcc thumb
 func_02025fd4 0x02025fd4 thumb
 func_02025fe0 0x02025fe0 thumb
 func_02025ff4 0x02025ff4 thumb
@@ -2630,6 +2636,7 @@ func_020343e0 0x020343e0 thumb
 func_02034448 0x02034448 thumb
 func_02034490 0x02034490 thumb
 func_020344a8 0x020344a8 thumb
+func_020345d0 0x020345d0 thumb
 func_020345e4 0x020345e4 thumb
 func_02034630 0x02034630 thumb
 func_020347c8 0x020347c8 thumb
@@ -2926,6 +2933,7 @@ func_02040174 0x02040174 thumb
 func_020401b4 0x020401b4 thumb
 func_020401dc 0x020401dc thumb
 func_020401ec 0x020401ec thumb
+func_02040204 0x02040204 thumb
 func_02040210 0x02040210 thumb
 func_0204021c 0x0204021c thumb
 func_02040234 0x02040234 thumb
@@ -3711,6 +3719,7 @@ func_02056300 0x02056300 thumb
 func_0205630c 0x0205630c thumb
 func_02056314 0x02056314 thumb
 func_02056348 0x02056348 thumb
+func_020563ec 0x020563ec thumb
 func_020563fc 0x020563fc thumb
 func_02056444 0x02056444 thumb
 func_02056460 0x02056460 thumb
@@ -3789,6 +3798,7 @@ func_0205728c 0x0205728c thumb
 func_020572a8 0x020572a8 thumb
 func_020572c0 0x020572c0 thumb
 func_02057370 0x02057370 thumb
+func_020573a4 0x020573a4 thumb
 func_020573ac 0x020573ac thumb
 func_020573b4 0x020573b4 thumb
 func_020573d0 0x020573d0 thumb
@@ -3859,9 +3869,11 @@ func_02058ef0 0x02058ef0 thumb
 func_02058f2c 0x02058f2c thumb
 func_02058f5c 0x02058f5c thumb
 func_02058f6c 0x02058f6c thumb
+func_02058f7c 0x02058f7c thumb
 func_02058f90 0x02058f90 thumb
 func_02058f9c 0x02058f9c thumb
 func_02058fb8 0x02058fb8 thumb
+func_02059018 0x02059018 thumb
 func_0205905c 0x0205905c thumb
 func_020590d8 0x020590d8 thumb
 func_02059100 0x02059100 thumb
@@ -3983,6 +3995,7 @@ func_0205b71c 0x0205b71c thumb
 func_0205b788 0x0205b788 thumb
 func_0205b794 0x0205b794 thumb
 func_0205b7a8 0x0205b7a8 thumb
+func_0205b7b4 0x0205b7b4 thumb
 func_0205b7c4 0x0205b7c4 thumb
 func_0205b7f4 0x0205b7f4 thumb
 func_0205b800 0x0205b800 thumb
@@ -4166,6 +4179,7 @@ func_0205f080 0x0205f080 thumb
 func_0205f0e4 0x0205f0e4 thumb
 func_0205f12c 0x0205f12c thumb
 func_0205f13c 0x0205f13c thumb
+func_0205f14c 0x0205f14c thumb
 func_0205f154 0x0205f154 thumb
 func_0205f168 0x0205f168 thumb
 func_0205f17c 0x0205f17c thumb
@@ -4325,7 +4339,6 @@ func_020621d0 0x020621d0 thumb
 func_020621e0 0x020621e0 thumb
 func_0206223c 0x0206223c thumb
 func_0206228c 0x0206228c thumb
-func_0206228e 0x0206228e thumb
 func_020622ac 0x020622ac thumb
 func_020622b4 0x020622b4 thumb
 func_020623b8 0x020623b8 thumb
@@ -4494,7 +4507,7 @@ func_02067a18 0x02067a18 thumb
 func_02067a24 0x02067a24 thumb
 func_02067a68 0x02067a68 thumb
 func_02067aa0 0x02067aa0 thumb
-func_02067b3a 0x02067b3a thumb
+func_02067b38 0x02067b38 thumb
 func_02067d14 0x02067d14 thumb
 func_02067d74 0x02067d74 thumb
 func_02067d8c 0x02067d8c thumb
@@ -5343,7 +5356,6 @@ func_02078fcc 0x02078fcc thumb
 func_02079064 0x02079064 thumb
 func_0207908c 0x0207908c thumb
 func_020790e4 0x020790e4 thumb
-func_020790e6 0x020790e6 thumb
 func_02079228 0x02079228 thumb
 func_02079310 0x02079310 thumb
 func_02079344 0x02079344 thumb
@@ -5419,10 +5431,12 @@ func_0207a9fc 0x0207a9fc thumb
 func_0207aa20 0x0207aa20 thumb
 func_0207aa68 0x0207aa68 thumb
 func_0207aa8c 0x0207aa8c thumb
+func_0207ada8 0x0207ada8 thumb
 func_0207adf0 0x0207adf0 thumb
 func_0207adfc 0x0207adfc arm
 func_0207ae14 0x0207ae14 thumb
 func_0207ae20 0x0207ae20 thumb
+func_0207ae2c 0x0207ae2c thumb
 func_0207ae38 0x0207ae38 thumb
 func_0207ae58 0x0207ae58 thumb
 func_0207aeb8 0x0207aeb8 thumb
@@ -5563,6 +5577,7 @@ func_0207e648 0x0207e648 thumb
 func_0207e6a8 0x0207e6a8 thumb
 func_0207e858 0x0207e858 thumb
 func_0207e950 0x0207e950 thumb
+func_0207e9bc 0x0207e9bc thumb
 func_0207e9c8 0x0207e9c8 thumb
 func_0207e9d8 0x0207e9d8 thumb
 func_0207e9e8 0x0207e9e8 thumb
@@ -5602,6 +5617,7 @@ func_02080684 0x02080684 thumb
 func_020806c8 0x020806c8 thumb
 func_02080728 0x02080728 thumb
 func_020807bc 0x020807bc thumb
+func_02080918 0x02080918 thumb
 func_02080934 0x02080934 thumb
 func_02080950 0x02080950 thumb
 func_0208097c 0x0208097c thumb
@@ -5709,7 +5725,6 @@ func_02082714 0x02082714 thumb
 func_02082928 0x02082928 thumb
 func_02082c60 0x02082c60 thumb
 func_02082d18 0x02082d18 thumb
-func_02082d1a 0x02082d1a thumb
 func_02083200 0x02083200 thumb
 func_020837e0 0x020837e0 thumb
 func_020837fc 0x020837fc thumb
@@ -5717,7 +5732,6 @@ func_02083824 0x02083824 thumb
 func_020838d4 0x020838d4 thumb
 func_02083910 0x02083910 thumb
 func_0208392c 0x0208392c thumb
-func_0208392e 0x0208392e thumb
 func_0208394c 0x0208394c thumb
 func_02083a48 0x02083a48 thumb
 func_02083a70 0x02083a70 thumb
@@ -5728,7 +5742,6 @@ func_020845e2 0x020845e2 thumb
 func_02084604 0x02084604 thumb
 func_0208464c 0x0208464c thumb
 func_02084680 0x02084680 thumb
-func_02084682 0x02084682 thumb
 func_0208469c 0x0208469c thumb
 strlen 0x02084750 thumb
 strcpy 0x02084764 thumb
@@ -5751,19 +5764,13 @@ func_02085b34 0x02085b34 thumb
 func_02085b88 0x02085b88 thumb
 func_02085ba8 0x02085ba8 thumb
 func_02085f3c 0x02085f3c thumb
-func_02085f3e 0x02085f3e thumb
 func_020860ec 0x020860ec thumb
-func_020860ee 0x020860ee thumb
 func_02086304 0x02086304 thumb
-func_02086306 0x02086306 thumb
 func_020865a0 0x020865a0 thumb
 func_02086658 0x02086658 thumb
-func_0208665a 0x0208665a thumb
 func_02086adc 0x02086adc thumb
-func_02086ade 0x02086ade thumb
 func_020871b0 0x020871b0 thumb
 func_020871d8 0x020871d8 thumb
-func_020871da 0x020871da thumb
 func_020871f4 0x020871f4 thumb
 func_02087234 0x02087234 thumb
 wcscpy 0x02087248 thumb

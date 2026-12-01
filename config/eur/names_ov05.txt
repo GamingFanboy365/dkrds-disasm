@@ -25,7 +25,7 @@
 0x02107140 gpiDeleteBuddy
 0x02107270 gpiAppendCharToBuffer
 0x021072d4 gpiAppendStringToBufferLen
-0x0210746a gpiSendOrBufferChar
+0x02107468 gpiSendOrBufferChar
 0x021074f0 gpiSendOrBufferStringLen
 0x021075a4 gpiRecvToBuffer
 0x02107708 gpiSendFromBuffer

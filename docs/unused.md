@@ -221,37 +221,37 @@ annotated as they get named. Counts:
 | version | module | unreferenced / functions |
 |---|---|---|
 | usa | arm7 | 56 / 1119 |
-| usa | arm9 | 340 / 5863 |
-| usa | ov00 | 65 / 517 |
-| usa | ov01 | 89 / 583 |
-| usa | ov02 | 63 / 696 |
-| usa | ov03 | 48 / 536 |
-| usa | ov04 | 19 / 374 |
-| usa | ov05 | 91 / 2092 |
-| usa | ov07 | 14 / 101 |
+| usa | arm9 | 111 / 5869 |
+| usa | ov00 | 70 / 526 |
+| usa | ov01 | 93 / 589 |
+| usa | ov02 | 50 / 703 |
+| usa | ov03 | 89 / 516 |
+| usa | ov04 | 20 / 373 |
+| usa | ov05 | 64 / 2092 |
+| usa | ov07 | 1 / 102 |
 | eur | arm7 | 56 / 1119 |
-| eur | arm9 | 267 / 5880 |
-| eur | ov00 | 52 / 517 |
-| eur | ov01 | 73 / 582 |
-| eur | ov02 | 67 / 701 |
-| eur | ov03 | 60 / 539 |
-| eur | ov04 | 20 / 376 |
-| eur | ov05 | 91 / 2092 |
-| eur | ov07 | 14 / 102 |
+| eur | arm9 | 40 / 5887 |
+| eur | ov00 | 58 / 526 |
+| eur | ov01 | 79 / 589 |
+| eur | ov02 | 57 / 706 |
+| eur | ov03 | 100 / 518 |
+| eur | ov04 | 23 / 376 |
+| eur | ov05 | 64 / 2092 |
+| eur | ov07 | 1 / 103 |
 | demo | arm7 | 10 / 1034 |
 | demo | arm9 | 20 / 716 |
 | proto | arm7 | 0 / 17 |
-| proto | arm9 | 23 / 285 |
+| proto | arm9 | 22 / 284 |
 <!-- unref:end -->
 
-Examples with recognisable strings (USA ARM9):
-
-- `func_0205d8a0` -- "Communications Error / Please power off your DS"
-  error screen.
-- `func_0205def0` -- "Cannot read data. / Turn off power and / reinsert
-  Game Card." error screen.
-- `func_0208161a` -- C runtime float formatting (`INF`/`NAN`), unused
-  printf path.
+Earlier revisions of this list named two error screens ("Communications
+Error", "Cannot read data") and a printf float-formatting path as dead
+code. All three were artefacts of incomplete decoding: the error screens
+are called from switch-statement cases that were not yet decoded, and the
+"float formatting" entry was the second half of a variadic function that
+had been split in two. The current lists are regenerated after each
+decoder fix, so treat them as candidates until a function is checked by
+hand.
 
 ## Prototype-only content
 

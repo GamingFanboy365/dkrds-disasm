@@ -7741,21 +7741,53 @@ ov00_func_020e9ce0: @ 0x020e9ce0
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.word 0x00580058, 0x00580058, 0x00200058, 0x00580058
-	.word 0x0058002c, 0x00380058, 0x00440058
+	.short 0x0058 @ case 0 -> .Lov00_020e9d4e
+	.short 0x0058 @ case 1 -> .Lov00_020e9d4e
+	.short 0x0058 @ case 2 -> .Lov00_020e9d4e
+	.short 0x0058 @ case 3 -> .Lov00_020e9d4e
+	.short 0x0058 @ case 4 -> .Lov00_020e9d4e
+	.short 0x0020 @ case 5 -> .Lov00_020e9d16
+	.short 0x0058 @ case 6 -> .Lov00_020e9d4e
+	.short 0x0058 @ case 7 -> .Lov00_020e9d4e
+	.short 0x002c @ case 8 -> .Lov00_020e9d22
+	.short 0x0058 @ case 9 -> .Lov00_020e9d4e
+	.short 0x0058 @ case 10 -> .Lov00_020e9d4e
+	.short 0x0038 @ case 11 -> .Lov00_020e9d2e
+	.short 0x0058 @ case 12 -> .Lov00_020e9d4e
+	.short 0x0044 @ case 13 -> .Lov00_020e9d3a
 .Lov00_020e9d10:
 	cmp r0, #0x12
 	beq .Lov00_020e9d46
 	pop {r3, pc}
-	.byte 0x10, 0x1c
-	.word 0x1c1a2100, 0xfae8f000, 0x1c10bd08, 0x1c1a2101
-	.word 0xfae2f000, 0x1c10bd08, 0x1c1a2102, 0xfadcf000
-	.word 0x1c10bd08, 0x1c1a2103, 0xfad6f000
-	.byte 0x08, 0xbd
+.Lov00_020e9d16:
+	adds r0, r2, #0
+	movs r1, #0
+	adds r2, r3, #0
+	bl ov00_func_020ea2f0
+	pop {r3, pc}
+.Lov00_020e9d22:
+	adds r0, r2, #0
+	movs r1, #1
+	adds r2, r3, #0
+	bl ov00_func_020ea2f0
+	pop {r3, pc}
+.Lov00_020e9d2e:
+	adds r0, r2, #0
+	movs r1, #2
+	adds r2, r3, #0
+	bl ov00_func_020ea2f0
+	pop {r3, pc}
+.Lov00_020e9d3a:
+	adds r0, r2, #0
+	movs r1, #3
+	adds r2, r3, #0
+	bl ov00_func_020ea2f0
+	pop {r3, pc}
 .Lov00_020e9d46:
 	adds r0, r2, #0
 	adds r1, r3, #0
 	bl ov00_func_020ea330
+.Lov00_020e9d4e:
 	pop {r3, pc}
 
 	thumb_func_start ov00_func_020e9d50
