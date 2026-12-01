@@ -4,6 +4,7 @@
 usage:
   tools/assets.py <ver> list              one line per asset
   tools/assets.py <ver> stats             summary per type code
+  tools/assets.py <ver> classify          sub-format guesses per type
   tools/assets.py <ver> dump <id> <out>   write one decompressed asset
 
 This is a reader for format research; the full asset extractor comes later.
@@ -98,6 +99,37 @@ def huffman(src):
     return bytes(out[:size])
 
 
+def classify(typ, body):
+    """Best-effort sub-format guess for an unpacked asset (see docs/formats.md)."""
+    n = len(body)
+    if typ == 0x9A:
+        return "world"
+    if typ in (0x18, 0x63) and n >= 0x20 and struct.unpack_from("<I", body, 0x1C)[0] == 0x30:
+        return "model?"
+    if typ == 0x2E:
+        return "texture-record?"
+    if typ != 0x00:
+        return f"type{typ:02x}"
+    if n >= 4:
+        w, h = struct.unpack_from("<HH", body, 0)
+        if 0 < w <= 256 and 0 < h <= 256 and n == 4 + w * h * 2:
+            return "tilemap"
+    if n in (32, 64, 96, 128, 192, 256, 384, 512):
+        if all(x < 0x8000 for x in struct.unpack_from(f"<{n // 2}H", body)):
+            return "palette"
+    if n >= 4 and body[:4] == b"\0\0\x01\0":
+        return "sprite-cells"
+    if n >= 4 and body[:4] == b"\0\0\x01\x01":
+        return "sprite-anim"
+    if n >= 4 and body[2:4] == b"\x14\0" and body[0] in (1, 2):
+        return "struct14"
+    if n == 1276:
+        return "track-record"
+    if n >= 0x30 and struct.unpack_from("<III", body, 0) == (0, 1, 1) and struct.unpack_from("<I", body, 0x1C)[0] == 0x30:
+        return "gfx-block"
+    return "other"
+
+
 def decompress(payload, comp):
     if comp == 0:
         return payload
@@ -165,6 +197,18 @@ def main():
         print(f"size mismatches after decompression: {bad}")
         print(f"table covers 0x{a.data_end:x} of 0x{len(a.d):x} bytes "
               f"({len(a.d) - a.data_end} trailing bytes not in the table)")
+    elif cmd == "classify":
+        import collections
+        c = collections.Counter()
+        for i, aid in enumerate(a.ids):
+            flags, typ, usize = a.header(i)
+            if (flags & 0x7FF0) or (flags & 0xF) not in COMP or usize == 0:
+                c[("-", "headerless")] += 1
+                continue
+            _, _, body, _ = a.get(aid)
+            c[(f"0x{typ:02x}", classify(typ, body))] += 1
+        for (t, k), n in sorted(c.items()):
+            print(f"type {t:>4}  {k:16} {n:5}")
     elif cmd == "dump":
         aid = int(sys.argv[3], 0)
         flags, typ, body, usize = a.get(aid)

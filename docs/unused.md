@@ -68,8 +68,13 @@ So an asset that is in no `.lev` manifest **cannot be loaded at all**.
 | listed **only** by unused levels (orphan) | 27 | 27 |
 | in **no** level manifest -- unloadable | **197** | **195** |
 
-USA unloadable assets by type: `0x00` x84, `0x18` x67, `0x17` x42,
-`0x0C` x4.
+USA unloadable assets by kind (`tools/assets.py classify`, see
+`docs/formats.md`): 56 type-`0x18` models in the current format, **11
+type-`0x18` models in an older format** (0x2C-byte header instead of 0x30:
+`0x1044`-`0x1047`, `0x10D0`-`0x10D4`, `0x110D`, `0x110E` -- none of the
+old-format models is used anywhere), 42 type-`0x17` assets, 28 sprite-cell
+sets, 14 sprite animations, 20 palettes, 2 tilemaps, 2 graphics blocks,
+4 type-`0x0C` assets and 18 not yet identified.
 
 Highlights:
 

@@ -119,6 +119,36 @@ Asset types (USA counts; usage from the level manifests):
 | `0x63` | 1 | a single asset loaded by every race, battle, boss and hub level |
 | `0x9A` | 44 | **level world geometry**: exactly one per playable level; the scene record's `+0x10` u16 is this ID (Ancient Lake -> `0x0216`) |
 
+### Inside the asset types (work in progress)
+
+`tools/assets.py <ver> classify` sorts unpacked assets into sub-formats.
+Established so far (USA counts):
+
+Type `0x00` is a family of 2D formats:
+
+| sub-format | count | how it is recognised |
+|---|---|---|
+| palette | 357 | 32..512 bytes of BGR555 colours (bit 15 clear); many start with `0x7C1F` (magenta, the transparent key) |
+| sprite cells | 406 | starts `00 00 01 00`; frame/OAM-like entries with small signed x/y offsets (e.g. -8, -8) |
+| sprite animations | 187 | starts `00 00 01 01`; same structure with more frames |
+| tilemap | 86 | `u16 width, u16 height`, then `width*height` u16 tile entries (e.g. the 8x6 maps) |
+| track record | 72 | always 1,276 bytes; referenced from the race scene records (Ancient Lake uses `0x10C8`, `0x13BD`, `0x13BE`) |
+| "struct14" | 38 | starts `01 00 14 00` / `02 00 14 00`, padded with `0xCC` |
+| graphics block | 47 | header `0, 1, 1, ...` with a data offset of `0x30` and the data size |
+| other | 287 | not identified yet |
+
+Type `0x18` (and the single `0x63`): `u16 1, u16 count` (count 0x0A-0x1A),
+a 0x30-byte header (the word at `+0x1C` is always `0x30`), then
+increasing section offsets -- most likely 3D models. **Eleven type-`0x18`
+assets use an older layout with a 0x2C-byte header** (`0x1044`-`0x1047`,
+`0x10D0`-`0x10D4`, `0x110D`, `0x110E`); every one of them is unused.
+
+Type `0x2E`: fixed header beginning `u32 2, 0`, then size-like fields;
+about 170 per course, so probably texture/material records (unconfirmed).
+
+Type `0x0C`: `u16 1, u16 count`, 8 bytes that look like a hash, then
+`0x00030004 0x00400000 0x00200020` (32x32?).
+
 The table stops before the end of the file: 6,724 trailing bytes in USA
 and 298,768 in EUR belong to no entry (see `docs/unused.md`).
 
