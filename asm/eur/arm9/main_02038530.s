@@ -3959,7 +3959,7 @@ func_0203a628: @ 0x0203a628
 	bl func_02070ae4
 	ldr r0, data_0203a7fc @ =0x00000708
 	adds r0, r4, r0
-	bl func_020043c0
+	bl AnimPlayer_Advance
 	adds r4, #0xb0
 	ldr r0, [r4]
 	adds3 r0, r0, 1
@@ -7894,7 +7894,7 @@ func_0203c43c: @ 0x0203c43c
 	movs r1, #2
 	bl func_02004308
 	adds r0, r4, r5
-	bl func_020043e8
+	bl AnimPlayer_IsFinished
 	cmp r0, #0
 	beq .L0203c5bc
 	adds r0, r4, #0
@@ -7910,7 +7910,7 @@ func_0203c43c: @ 0x0203c43c
 	lsls r2, r1, #8
 	bl func_02004308
 	adds r0, r4, r5
-	bl func_020043e8
+	bl AnimPlayer_IsFinished
 	cmp r0, #0
 	beq .L0203c5bc
 	adds r0, r4, #0
@@ -7926,7 +7926,7 @@ func_0203c43c: @ 0x0203c43c
 	lsls r2, r1, #0xb
 	bl func_02004308
 	adds r0, r4, r5
-	bl func_020043e8
+	bl AnimPlayer_IsFinished
 	cmp r0, #0
 	beq .L0203c5bc
 	adds r0, r4, #0
@@ -7966,7 +7966,7 @@ func_0203c43c: @ 0x0203c43c
 	str r1, [r4, r0]
 .L0203c54e:
 	adds r0, r4, r5
-	bl func_020043e8
+	bl AnimPlayer_IsFinished
 	asrs r0, r0, #1
 	cmp r0, #1
 	bne .L0203c5bc

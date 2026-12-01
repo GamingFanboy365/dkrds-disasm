@@ -104,8 +104,8 @@
 	.thumb_set func_02004040, 0x02004041
 	.thumb_set func_02004100, 0x02004101
 	.thumb_set func_02004114, 0x02004115
-	.thumb_set func_0200421c, 0x0200421d
-	.thumb_set func_020043d0, 0x020043d1
+	.thumb_set AnimPlayer_PlayId, 0x0200421d
+	.thumb_set AnimPlayer_Advance, 0x020043d1
 	.thumb_set func_02004490, 0x02004491
 	.thumb_set func_02004b2c, 0x02004b2d
 	.thumb_set func_02004b4c, 0x02004b4d

@@ -157,3 +157,8 @@
 0x0200465c Segment_Draw           # walks face ranges: range flags -> polygon attributes, face texture = (s16)w0 >> 1
 0x02007580 FaceRange_ComputeBounds
 0x0204197c Character_DeclareAssets # (deps, character, flags): per-character models, animations, sprites
+# skeletal animation player (type 0x2E clips)
+0x02004160 AnimPlayer_Play        # (state, clip, ...): starts a clip on one of 3 blend channels
+0x0200421c AnimPlayer_PlayId      # same, by asset ID
+0x020043d0 AnimPlayer_Advance
+0x020043f8 AnimPlayer_IsFinished

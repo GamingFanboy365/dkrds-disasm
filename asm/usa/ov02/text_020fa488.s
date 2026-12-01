@@ -6465,10 +6465,10 @@ ov02_func_020fe2a4: @ 0x020fe2a4
 	sub sp, #8
 	adds r4, r0, #0
 	adds r0, #0x9c
-	bl func_020043d0
+	bl AnimPlayer_Advance
 	adds r0, r4, #0
 	adds r0, #0x9c
-	bl func_020043f8
+	bl AnimPlayer_IsFinished
 	movs r1, #0x77
 	lsls r1, r1, #2
 	ldr r1, [r4, r1]
@@ -6476,7 +6476,7 @@ ov02_func_020fe2a4: @ 0x020fe2a4
 	beq .Lov02_020fe300
 	adds r0, r4, #0
 	adds r0, #0x9c
-	bl func_020043f8
+	bl AnimPlayer_IsFinished
 	movs r1, #0x77
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -6498,7 +6498,7 @@ ov02_func_020fe2a4: @ 0x020fe2a4
 	movs r2, #0
 	adds r0, #0x9c
 	adds r3, r2, #0
-	bl func_0200421c
+	bl AnimPlayer_PlayId
 .Lov02_020fe2fa:
 	ldr r0, ov02_data_020fe3dc @ =0x000001da
 	movs r1, #0
@@ -6695,7 +6695,7 @@ ov02_func_020fe444: @ 0x020fe444
 	ldrsh r1, [r4, r1]
 	adds r0, #0x9c
 	adds r3, r2, #0
-	bl func_0200421c
+	bl AnimPlayer_PlayId
 	movs r0, #2
 	lsls r0, r0, #0x12
 	str r0, [r5, #0x3c]

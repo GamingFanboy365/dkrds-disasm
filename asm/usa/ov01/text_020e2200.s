@@ -8001,7 +8001,7 @@ ov01_func_020e6034: @ 0x020e6034
 	ldr r1, ov01_data_020e6188 @ =0x00000c2b
 	adds r0, #0x9c
 	adds r3, r2, #0
-	bl func_0200421c
+	bl AnimPlayer_PlayId
 	movs r1, #0x55
 	lsls r1, r1, #2
 	adds r0, r4, #0

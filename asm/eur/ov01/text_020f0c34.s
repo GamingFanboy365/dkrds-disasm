@@ -4537,7 +4537,7 @@ ov01_func_020f2f18: @ 0x020f2f18
 	adds r1, r5, #0
 	adds r3, r2, #0
 	str r2, [sp, #4]
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 	movs r2, #2
 	lsls r2, r2, #0xc
 	adds r1, r4, #0
@@ -4967,7 +4967,7 @@ ov01_func_020f30d8: @ 0x020f30d8
 	bl func_0200e7c0
 	adds r0, r5, #0
 	adds r0, #0x9c
-	bl func_020043c0
+	bl AnimPlayer_Advance
 	movs r0, #0x81
 	lsls r0, r0, #2
 	ldrb r1, [r5, r0]
@@ -6841,7 +6841,7 @@ ov01_func_020f41b8: @ 0x020f41b8
 	adds r0, #0x9c
 	subs r1, #0x43
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 	ldr r0, [r4, #0x14]
 	ldr r1, [r0, #0x14]
 	adds r0, r4, #0
@@ -7129,7 +7129,7 @@ ov01_func_020f43d8: @ 0x020f43d8
 	bl func_0200fa90
 	adds r0, r4, #0
 	adds r0, #0x9c
-	bl func_020043c0
+	bl AnimPlayer_Advance
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0

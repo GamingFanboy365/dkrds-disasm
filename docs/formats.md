@@ -144,9 +144,9 @@ Type `0x00` is a family of 2D formats:
 | sprite animations | 187 | starts `00 00 01 01`; same structure with more frames |
 | tilemap | 86 | `u16 width, u16 height`, then `width*height` u16 tile entries (e.g. the 8x6 maps) |
 | track record | 72 | always 1,276 bytes; referenced from the race scene records (Ancient Lake uses `0x10C8`, `0x13BD`, `0x13BE`) |
-| "struct14" | 38 | starts `01 00 14 00` / `02 00 14 00`, padded with `0xCC` |
+| "struct14" | 38 (+ more in "other") | `u16 n, u16 0x14, u16 a, u16 b, u32 1, u16 0x20, 0xCCCC, ...`, then `n` 8-byte entries; used mostly by story/cutscene levels. Sizes do not follow `a*b` pixels, so these are multi-part image or animation containers (not decoded) |
 | graphics block | 47 | header `0, 1, 1, ...` with a data offset of `0x30` and the data size |
-| other | 287 | not identified yet |
+| other | 287 | not identified yet; many start with a record count followed by `s32` coordinates (per-track paths/placements, used by race and balloon levels) |
 
 Type `0x0C` -- **texture bundle** (confirmed from code and data). Parsed
 by `TextureBundle_Register` (`0x02016900`), which registers every texture
@@ -270,9 +270,18 @@ course loads ~170 of them. Header (all 275 USA clips):
 | `+0x0C`, `+0x14` | skeleton node count (always equal) |
 | `+0x10` | `0x44` |
 | `+0x1C` | frame count |
-| `+0x20`, `+0x24` | offset / size of the keyframe data |
+| `+0x20`, `+0x24` | constants `0x418`, `0x80` in every clip |
+| `+0x28`..`+0x33` | three u16 pairs that vary per clip (e.g. `0x1D0, 0x0F`, `7, 0x14`, `8, 0x0E`) -- quantisation parameters (bit widths / scale) of the keyframe codec |
+| `+0x34` | small count (1-6) |
+| `+0x38`, `+0x3C`, `+0x40` | offsets of the keyframe data sections |
 
-The keyframe encoding itself is not decoded yet.
+At `+0x44` (the offset stored at `+0x10`) every clip starts with the
+**skeleton parent table**: one u16 per node, `0xFFFF` for the root and
+otherwise the index of an earlier node (checked in all 275 clips, USA and
+EUR). The keyframes after it are bit-packed with the per-clip parameters
+above; the codec is not decoded yet. The player is `func_02004160`
+(start a clip on a 3-channel blend state), `func_0200421C` (start by
+asset ID), `func_020043D0` (advance), `func_020043F8` (finished?).
 
 The table stops before the end of the file: 6,724 trailing bytes in USA
 and 298,768 in EUR belong to no entry (see `docs/unused.md`).

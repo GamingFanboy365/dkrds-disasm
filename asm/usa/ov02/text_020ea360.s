@@ -291,7 +291,7 @@ ov02_func_020ea540: @ 0x020ea540
 	ldr r1, ov02_data_020ea5c0 @ =0x000005ef
 	adds r0, #0x9c
 	adds r3, r2, #0
-	bl func_0200421c
+	bl AnimPlayer_PlayId
 	adds r0, r4, #0
 	adds r0, #0x6e
 	ldrb r1, [r0]
@@ -346,7 +346,7 @@ ov02_func_020ea5d0: @ 0x020ea5d0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0x9c
-	bl func_020043d0
+	bl AnimPlayer_Advance
 	movs r0, #0x62
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
@@ -866,11 +866,11 @@ ov02_func_020ea974: @ 0x020ea974
 	adds r0, #0x9c
 	movs r2, #0xa
 	movs r3, #0
-	bl func_0200421c
+	bl AnimPlayer_PlayId
 .Lov02_020ea9ba:
 	adds r0, r5, #0
 	adds r0, #0x9c
-	bl func_020043f8
+	bl AnimPlayer_IsFinished
 	cmp r0, #0
 	bgt .Lov02_020ea9c8
 	b .Lov02_020eaad8
@@ -892,7 +892,7 @@ ov02_func_020ea974: @ 0x020ea974
 .Lov02_020ea9e2:
 	adds r0, r5, #0
 	adds r0, #0x9c
-	bl func_020043f8
+	bl AnimPlayer_IsFinished
 	adds r4, r0, #0
 	movs r0, #0x6a
 	lsls r0, r0, #2
@@ -1010,7 +1010,7 @@ ov02_func_020eaa80: @ 0x020eaa80
 	adds r0, r5, #0
 	adds r0, #0x9c
 	movs r2, #0xf
-	bl func_0200421c
+	bl AnimPlayer_PlayId
 .Lov02_020eaad8:
 	movs r0, #0x65
 	lsls r0, r0, #2
@@ -1057,7 +1057,7 @@ ov02_func_020eaa80: @ 0x020eaa80
 .Lov02_020eab30:
 	adds r0, r5, #0
 	adds r0, #0x9c
-	bl func_020043d0
+	bl AnimPlayer_Advance
 	adds r0, r5, #0
 	ldr r1, ov02_data_020eab84 @ =0x020ea831
 	adds r0, #0x9c
@@ -1153,7 +1153,7 @@ ov02_func_020eabe0: @ 0x020eabe0
 	cmp r1, #2
 	beq .Lov02_020eabf6
 	adds r0, #0x9c
-	bl func_020043f8
+	bl AnimPlayer_IsFinished
 	cmp r0, #1
 	bne .Lov02_020eabfa
 .Lov02_020eabf6:
@@ -1713,7 +1713,7 @@ ov02_func_020eb02c: @ 0x020eb02c
 	ldr r1, ov02_data_020eb09c @ =0x000004bf
 	adds r0, #0x9c
 	adds r3, r2, #0
-	bl func_0200421c
+	bl AnimPlayer_PlayId
 	movs r1, #1
 	lsls r1, r1, #0xc
 	adds r0, r4, #0
@@ -1753,7 +1753,7 @@ ov02_func_020eb0a4: @ 0x020eb0a4
 	bl ov02_func_020eadbc
 	adds r0, r4, #0
 	adds r0, #0x9c
-	bl func_020043d0
+	bl AnimPlayer_Advance
 	movs r0, #0x67
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
@@ -1891,7 +1891,7 @@ ov02_func_020eb164: @ 0x020eb164
 	movs r2, #0
 	adds r0, r4, r0
 	adds r3, r2, #0
-	bl func_02004160
+	bl AnimPlayer_Play
 	add sp, #8
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46

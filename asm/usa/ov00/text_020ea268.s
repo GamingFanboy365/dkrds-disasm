@@ -2101,7 +2101,7 @@ ov00_func_020eb290: @ 0x020eb290
 	ldr r1, ov00_data_020eb340 @ =0x000008e8
 	adds r0, r4, r0
 	adds r3, r2, #0
-	bl func_0200421c
+	bl AnimPlayer_PlayId
 	ldr r0, [r4, #0x14]
 	ldr r1, [r0, #0x18]
 	adds r0, r4, #0
@@ -2227,7 +2227,7 @@ ov00_func_020eb3a0: @ 0x020eb3a0
 	movs r0, #0x41
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	bl func_020043d0
+	bl AnimPlayer_Advance
 	adds r0, r5, #0
 	bl ov00_func_020eb358
 	ldr r0, [r5, #0x24]

@@ -89,10 +89,10 @@
 	.thumb_set func_02004050, 0x02004051
 	.thumb_set func_020040f0, 0x020040f1
 	.thumb_set func_02004104, 0x02004105
-	.thumb_set func_02004150, 0x02004151
-	.thumb_set func_0200420c, 0x0200420d
-	.thumb_set func_020043c0, 0x020043c1
-	.thumb_set func_020043e8, 0x020043e9
+	.thumb_set AnimPlayer_Play, 0x02004151
+	.thumb_set AnimPlayer_PlayId, 0x0200420d
+	.thumb_set AnimPlayer_Advance, 0x020043c1
+	.thumb_set AnimPlayer_IsFinished, 0x020043e9
 	.thumb_set func_020045e0, 0x020045e1
 	.thumb_set func_02004d78, 0x02004d79
 	.thumb_set func_02004d8c, 0x02004d8d

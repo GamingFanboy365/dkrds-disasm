@@ -146,3 +146,8 @@
 0x0200777c Segment_GetUVs
 0x0200778c World_GetVisibility
 0x02041e34 Character_DeclareAssets
+# propagated from usa arm9 by fingerprint
+0x02004150 AnimPlayer_Play
+0x0200420c AnimPlayer_PlayId
+0x020043c0 AnimPlayer_Advance
+0x020043e8 AnimPlayer_IsFinished

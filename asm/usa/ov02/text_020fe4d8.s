@@ -170,7 +170,7 @@ ov02_func_020fe5e4: @ 0x020fe5e4
 	adds r0, r4, #0
 	movs r2, #7
 	movs r3, #0
-	bl func_0200421c
+	bl AnimPlayer_PlayId
 	add sp, #8
 	pop {r4, pc}
 	.word 0x00892176, 0x22005c43, 0x1c185442, 0x00004770

@@ -77,7 +77,7 @@ ov01_func_020f4d1c: @ 0x020f4d1c
 	adds r0, #0x9c
 	subs r1, #0x43
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 .Lov01_020f4d6a:
 	adds r0, r4, #0
 	bl ov01_func_020f4860
@@ -182,7 +182,7 @@ ov01_func_020f4e0c: @ 0x020f4e0c
 	adds r0, #0x9c
 	subs r1, #0x43
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 	b .Lov01_020f4e54
 .Lov01_020f4e3c:
 	movs r0, #3
@@ -195,7 +195,7 @@ ov01_func_020f4e0c: @ 0x020f4e0c
 	ldr r1, ov01_data_020f4f08 @ =0x000004bd
 	adds r0, #0x9c
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 .Lov01_020f4e54:
 	movs r1, #0xc7
 	lsls r1, r1, #2
@@ -305,7 +305,7 @@ ov01_func_020f4f14: @ 0x020f4f14
 	adds r0, #0x9c
 	subs r1, #0x44
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 	ldr r1, ov01_data_020f4f84 @ =0x00000366
 	ldrb r0, [r4, r1]
 	cmp r0, #0
@@ -523,7 +523,7 @@ ov01_func_020f50c0: @ 0x020f50c0
 	adds r0, #0x9c
 	subs r1, #0x41
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 	ldr r0, ov01_data_020f5420 @ =0x000003b2
 	ldrb r1, [r4, r0]
 	cmp r1, #0
@@ -2038,7 +2038,7 @@ ov01_func_020f66c4: @ 0x020f66c4
 	ldr r1, ov01_data_020f6814 @ =0x0000083a
 	adds r0, #0x9c
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 	movs r0, #0xdb
 	movs r1, #0
 	lsls r0, r0, #2
@@ -2130,7 +2130,7 @@ ov01_func_020f66c4: @ 0x020f66c4
 .Lov01_020f67a8:
 	adds r0, r5, #0
 	adds r0, #0x9c
-	bl func_020043e8
+	bl AnimPlayer_IsFinished
 	cmp r0, #1
 	bne .Lov01_020f67cc
 	movs r0, #3
@@ -2143,7 +2143,7 @@ ov01_func_020f66c4: @ 0x020f66c4
 	adds r0, #0x9c
 	subs r1, #0x44
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 .Lov01_020f67cc:
 	movs r1, #0xdb
 	lsls r1, r1, #2
@@ -2359,7 +2359,7 @@ ov01_func_020f6954: @ 0x020f6954
 	adds r0, #0x9c
 	subs r1, #0x41
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 	movs r3, #0
 	str r3, [sp]
 	adds r1, r4, #0
@@ -2445,7 +2445,7 @@ ov01_func_020f6a00: @ 0x020f6a00
 	ldr r1, ov01_data_020f6b50 @ =0x0000083a
 	adds r0, #0x9c
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 	movs r0, #0xdb
 	movs r1, #0
 	lsls r0, r0, #2
@@ -2537,7 +2537,7 @@ ov01_func_020f6a00: @ 0x020f6a00
 .Lov01_020f6ae4:
 	adds r0, r5, #0
 	adds r0, #0x9c
-	bl func_020043e8
+	bl AnimPlayer_IsFinished
 	cmp r0, #1
 	bne .Lov01_020f6b08
 	movs r0, #3
@@ -2550,7 +2550,7 @@ ov01_func_020f6a00: @ 0x020f6a00
 	adds r0, #0x9c
 	subs r1, #0x44
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 .Lov01_020f6b08:
 	movs r1, #0xdb
 	lsls r1, r1, #2
@@ -2640,7 +2640,7 @@ ov01_func_020f6b8c: @ 0x020f6b8c
 	ldr r1, ov01_data_020f6e14 @ =0x0000083a
 	adds r0, #0x9c
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 	movs r0, #0xdb
 	movs r1, #0
 	lsls r0, r0, #2
@@ -2990,7 +2990,7 @@ ov01_func_020f6e54: @ 0x020f6e54
 	adds r0, #0x9c
 	subs r1, #0x44
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 	movs r1, #0xcb
 	lsls r1, r1, #2
 	ldr r2, ov01_data_020f6f94 @ =0x00004840
@@ -3285,7 +3285,7 @@ ov01_func_020f709c: @ 0x020f709c
 	ldr r1, ov01_data_020f7198 @ =0x000005f3
 	adds r0, #0x9c
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 	ldr r3, ov01_data_020f719c @ =0x020f9b2c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -3425,7 +3425,7 @@ ov01_func_020f71d0: @ 0x020f71d0
 	bl func_0200fa90
 	adds r0, r4, #0
 	adds r0, #0x9c
-	bl func_020043c0
+	bl AnimPlayer_Advance
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -3774,7 +3774,7 @@ ov01_func_020f7448: @ 0x020f7448
 	ldr r1, ov01_data_020f7530 @ =0x000005f3
 	adds r0, #0x9c
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 .Lov01_020f7496:
 	adds r0, r5, #0
 	bl ov01_func_020f7294
@@ -3883,7 +3883,7 @@ ov01_func_020f7538: @ 0x020f7538
 	movs r2, #0
 	adds r0, #0x9c
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 	b .Lov01_020f757e
 .Lov01_020f7568:
 	movs r0, #3
@@ -3895,7 +3895,7 @@ ov01_func_020f7538: @ 0x020f7538
 	movs r2, #0
 	adds r0, #0x9c
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 .Lov01_020f757e:
 	movs r1, #0xc9
 	lsls r1, r1, #2
@@ -4008,7 +4008,7 @@ ov01_func_020f7644: @ 0x020f7644
 	ldr r1, ov01_data_020f76c8 @ =0x000005ef
 	adds r0, #0x9c
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 .Lov01_020f7668:
 	adds r0, r4, #0
 	bl ov01_func_020f72d8
@@ -4235,7 +4235,7 @@ ov01_func_020f780c: @ 0x020f780c
 	ldr r1, ov01_data_020f7898 @ =0x000005ef
 	adds r0, #0x9c
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 	movs r0, #0x87
 	movs r3, #0
 	lsls r0, r0, #2
@@ -4542,7 +4542,7 @@ ov01_func_020f7a58: @ 0x020f7a58
 	adds r0, #0x9c
 	adds r3, r2, #0
 	str r2, [sp, #4]
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 	movs r0, #0
 	movs r1, #0xa6
 	mvns r0, r0
@@ -5267,7 +5267,7 @@ ov01_func_020f7fe8: @ 0x020f7fe8
 	str r1, [r5, r0]
 	adds r0, r5, #0
 	adds r0, #0x9c
-	bl func_020043c0
+	bl AnimPlayer_Advance
 	ldr r0, ov01_data_020f8118 @ =0x027e0bbc
 	movs r3, #0x25
 	ldr r0, [r0]
@@ -5527,7 +5527,7 @@ ov01_func_020f81f8: @ 0x020f81f8
 	ldr r1, ov01_data_020f82a8 @ =0x0000052e
 	adds r0, #0x9c
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 	ldr r3, ov01_data_020f82ac @ =0x027e0c10
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
@@ -5811,7 +5811,7 @@ ov01_func_020f8434: @ 0x020f8434
 	ldr r1, ov01_data_020f86d4 @ =0x0000052e
 	adds r0, #0x9c
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 	ldr r0, [r4, #0x40]
 	blx func_01ffc288
 	adds r1, r0, #0
@@ -5910,7 +5910,7 @@ ov01_func_020f8434: @ 0x020f8434
 	bl func_0200e5c8
 	adds r0, r4, #0
 	adds r0, #0x9c
-	bl func_020043c0
+	bl AnimPlayer_Advance
 	movs r1, #0x91
 	lsls r1, r1, #2
 	movs r2, #1
@@ -6185,7 +6185,7 @@ ov01_func_020f8700: @ 0x020f8700
 	ldr r1, ov01_data_020f87e8 @ =0x0000052e
 	adds r0, #0x9c
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 	movs r0, #0
 	adds r1, r5, #0
 	str r0, [r5, #0x3c]

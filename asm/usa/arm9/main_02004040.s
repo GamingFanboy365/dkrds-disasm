@@ -178,8 +178,8 @@ func_02004134: @ 0x02004134
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02004160
-func_02004160: @ 0x02004160
+	thumb_func_start AnimPlayer_Play
+AnimPlayer_Play: @ 0x02004160
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r2, #0
 	adds r5, r0, #0
@@ -277,8 +277,8 @@ func_02004160: @ 0x02004160
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200421c
-func_0200421c: @ 0x0200421c
+	thumb_func_start AnimPlayer_PlayId
+AnimPlayer_PlayId: @ 0x0200421c
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -294,7 +294,7 @@ func_0200421c: @ 0x0200421c
 	adds r3, r6, #0
 	str r0, [sp, #4]
 	adds r0, r5, #0
-	bl func_02004160
+	bl AnimPlayer_Play
 	add sp, #8
 	pop {r4, r5, r6, pc}
 
@@ -511,8 +511,8 @@ func_02004318: @ 0x02004318
 .L020043ce:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_020043d0
-func_020043d0: @ 0x020043d0
+	thumb_func_start AnimPlayer_Advance
+AnimPlayer_Advance: @ 0x020043d0
 	movs r1, #0xab
 	ldrsb r2, [r0, r1]
 	movs r1, #0xaa
@@ -536,8 +536,8 @@ func_020043d0: @ 0x020043d0
 data_020043f4: @ 0x020043f4
 	.word func_02004318
 
-	thumb_func_start func_020043f8
-func_020043f8: @ 0x020043f8
+	thumb_func_start AnimPlayer_IsFinished
+AnimPlayer_IsFinished: @ 0x020043f8
 	movs r1, #0xab
 	ldrsb r2, [r0, r1]
 	movs r1, #0xaa

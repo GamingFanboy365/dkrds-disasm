@@ -279,12 +279,12 @@ func_020040e4 0x020040e4 thumb
 func_02004100 0x02004100 thumb
 func_02004114 0x02004114 thumb
 func_02004134 0x02004134 thumb
-func_02004160 0x02004160 thumb
-func_0200421c 0x0200421c thumb
+AnimPlayer_Play 0x02004160 thumb
+AnimPlayer_PlayId 0x0200421c thumb
 func_02004244 0x02004244 thumb
 func_02004318 0x02004318 thumb
-func_020043d0 0x020043d0 thumb
-func_020043f8 0x020043f8 thumb
+AnimPlayer_Advance 0x020043d0 thumb
+AnimPlayer_IsFinished 0x020043f8 thumb
 func_0200443c 0x0200443c thumb
 func_02004474 0x02004474 thumb
 func_02004478 0x02004478 thumb

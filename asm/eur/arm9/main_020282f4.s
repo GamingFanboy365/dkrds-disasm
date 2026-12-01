@@ -2773,7 +2773,7 @@ func_02029794: @ 0x02029794
 	movs r1, #2
 	bl func_02004308
 	adds r0, r5, r6
-	bl func_020043e8
+	bl AnimPlayer_IsFinished
 	cmp r0, #0
 	beq .L0202980c
 	adds r0, r5, #0

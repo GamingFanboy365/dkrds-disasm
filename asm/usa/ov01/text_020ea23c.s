@@ -4060,7 +4060,7 @@ ov01_func_020ec160: @ 0x020ec160
 	adds r0, #0x9c
 	adds r3, r2, #0
 	str r2, [sp, #4]
-	bl func_0200421c
+	bl AnimPlayer_PlayId
 	adds r0, r4, #0
 	adds r0, #0x9c
 	bl func_02004114
@@ -4234,7 +4234,7 @@ ov01_func_020ec2d4: @ 0x020ec2d4
 .Lov01_020ec32e:
 	adds r0, r4, #0
 	adds r0, #0x9c
-	bl func_020043d0
+	bl AnimPlayer_Advance
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0

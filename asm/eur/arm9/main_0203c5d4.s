@@ -50,7 +50,7 @@ func_0203c5d4: @ 0x0203c5d4
 	adds r0, r4, r0
 	adds r2, r6, #0
 	str r3, [sp, #4]
-	bl func_02004150
+	bl AnimPlayer_Play
 .L0203c6e2:
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}

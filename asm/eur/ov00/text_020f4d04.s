@@ -157,7 +157,7 @@ ov00_func_020f4e14: @ 0x020f4e14
 	ldr r1, ov00_data_020f4e60 @ =0x00000bd7
 	adds r0, #0x9c
 	adds r3, r2, #0
-	bl func_0200420c
+	bl AnimPlayer_PlayId
 	movs r2, #1
 	lsls r2, r2, #0xc
 	adds r0, r4, #0
@@ -226,7 +226,7 @@ ov00_func_020f4eb4: @ 0x020f4eb4
 	bx r3
 	.byte 0xc0, 0x46
 ov00_data_020f4ebc: @ 0x020f4ebc
-	.word func_020043c0
+	.word AnimPlayer_Advance
 
 	thumb_func_start ov00_func_020f4ec0
 ov00_func_020f4ec0: @ 0x020f4ec0
