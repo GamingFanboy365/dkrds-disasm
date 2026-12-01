@@ -231,22 +231,22 @@
 	.thumb_set func_020149ac, 0x020149ad
 	.thumb_set func_02014afc, 0x02014afd
 	.thumb_set func_02014e38, 0x02014e39
-	.thumb_set func_02015560, 0x02015561
+	.thumb_set Sprite_SetCenter, 0x02015561
 	.thumb_set func_020155b8, 0x020155b9
 	.thumb_set func_020155d0, 0x020155d1
 	.thumb_set func_02015830, 0x02015831
 	.thumb_set func_020158d4, 0x020158d5
 	.thumb_set func_020159a4, 0x020159a5
-	.thumb_set func_020159d4, 0x020159d5
-	.thumb_set func_02015a8c, 0x02015a8d
+	.thumb_set WString_Ctor, 0x020159d5
+	.thumb_set WString_Dtor, 0x02015a8d
 	.thumb_set func_02015aa0, 0x02015aa1
-	.thumb_set func_02015f28, 0x02015f29
-	.thumb_set func_02015f4c, 0x02015f4d
-	.thumb_set func_02015f64, 0x02015f65
-	.thumb_set func_02015f90, 0x02015f91
-	.thumb_set func_02015fb4, 0x02015fb5
+	.thumb_set WStr_Copy, 0x02015f29
+	.thumb_set WStr_Len, 0x02015f4d
+	.thumb_set WStr_Cat, 0x02015f65
+	.thumb_set Str_ToWStr, 0x02015f91
+	.thumb_set WStr_FromInt, 0x02015fb5
 	.thumb_set Text_Get, 0x020160d9
-	.thumb_set func_02016138, 0x02016139
+	.thumb_set Time_Format, 0x02016139
 	.thumb_set func_020161cc, 0x020161cd
 	.thumb_set func_0201629c, 0x0201629d
 	.thumb_set func_02016360, 0x02016361

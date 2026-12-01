@@ -6914,7 +6914,7 @@ func_0203bd98: @ 0x0203bd98
 	muls r2, r1, r2
 	adds r0, #0x18
 	adds r1, r3, r2
-	bl func_02015f28
+	bl WStr_Copy
 .L0203bdb2:
 	pop {r3, pc}
 data_0203bdb4: @ 0x0203bdb4

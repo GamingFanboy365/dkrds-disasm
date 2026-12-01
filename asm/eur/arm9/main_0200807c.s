@@ -2768,7 +2768,7 @@ func_02009488: @ 0x02009488
 	bx r3
 	.byte 0xc0, 0x46
 data_02009490: @ 0x02009490
-	.word func_02015f28
+	.word WStr_Copy
 data_02009494: @ 0x02009494
 	.word 0x027e0084
 
@@ -2779,7 +2779,7 @@ func_02009498: @ 0x02009498
 	ldr r0, data_020094a4 @ =0x027e0084
 	bx r3
 data_020094a0: @ 0x020094a0
-	.word func_02015f28
+	.word WStr_Copy
 data_020094a4: @ 0x020094a4
 	.word 0x027e0084
 
@@ -4151,7 +4151,7 @@ func_02009f40: @ 0x02009f40
 data_02009f50: @ 0x02009f50
 	.word 0x020a1ec0
 data_02009f54: @ 0x02009f54
-	.word func_02015f28
+	.word WStr_Copy
 
 	thumb_func_start func_02009f58
 func_02009f58: @ 0x02009f58
@@ -4167,7 +4167,7 @@ func_02009f58: @ 0x02009f58
 	ldr r3, data_02009f7c @ =0x020a1ec0
 	muls r2, r1, r2
 	adds r1, r3, r2
-	bl func_02015f28
+	bl WStr_Copy
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_02009f78: @ 0x02009f78
@@ -4650,13 +4650,13 @@ func_0200a2b8: @ 0x0200a2b8
 	movs r1, #0
 	bl Text_Get
 	adds r1, r4, #0
-	bl func_02015f28
+	bl WStr_Copy
 	b .L0200a33e
 .L0200a332:
 	movs r1, #0
 	bl Text_Get
 	adds r1, r4, #0
-	bl func_02015f28
+	bl WStr_Copy
 .L0200a33e:
 	adds r0, r4, #0
 	pop {r4, pc}
@@ -4928,24 +4928,24 @@ func_0200a354: @ 0x0200a354
 	ldr r0, data_0200a5f0 @ =0x02094e6c
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02015f64
+	bl WStr_Cat
 	ldr r0, data_0200a5f4 @ =0x00000cc9
 	movs r1, #0
 	bl Text_Get
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02015f64
+	bl WStr_Cat
 	ldr r0, data_0200a5f8 @ =0x02094e74
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02015f64
+	bl WStr_Cat
 	adds r0, r5, #0
-	bl func_02015f4c
+	bl WStr_Len
 	adds r1, r0, #0
 	lsls r1, r1, #1
 	ldr r0, [sp, #4]
 	adds r1, r5, r1
-	bl func_02015fb4
+	bl WStr_FromInt
 .L0200a53e:
 	adds r0, r5, #0
 	add sp, #8
@@ -5344,7 +5344,7 @@ func_0200a7d8: @ 0x0200a7d8
 	adds r2, r4, #0
 	bl func_02016010
 	adds r0, r4, #0
-	bl func_02015f4c
+	bl WStr_Len
 	adds r2, r4, #0
 	movs r3, #0xc
 	subs r5, r3, r0
@@ -5510,7 +5510,7 @@ func_0200a89c: @ 0x0200a89c
 	ldr r2, data_0200a954 @ =0x020d453c
 	ldr r0, [sp]
 	adds r1, r2, r1
-	bl func_02015f28
+	bl WStr_Copy
 	cmp r7, #0
 	beq .L0200a93a
 	str r4, [r7]
@@ -5621,7 +5621,7 @@ func_0200a9dc: @ 0x0200a9dc
 	lsls r1, r5, #6
 	adds r0, r4, #0
 	adds r1, r2, r1
-	bl func_02015f28
+	bl WStr_Copy
 	movs r0, #1
 	pop {r3, r4, r5, pc}
 .L0200aa02:
@@ -7740,7 +7740,7 @@ func_0200bb30: @ 0x0200bb30
 data_0200bb40: @ 0x0200bb40
 	.word 0x020a5962
 data_0200bb44: @ 0x0200bb44
-	.word func_02015f28
+	.word WStr_Copy
 
 	thumb_func_start func_0200bb48
 func_0200bb48: @ 0x0200bb48
@@ -7758,7 +7758,7 @@ func_0200bb48: @ 0x0200bb48
 	ldr r3, data_0200bbbc @ =0x020a5962
 	muls r2, r1, r2
 	adds r1, r3, r2
-	bl func_02015f28
+	bl WStr_Copy
 	adds r0, r4, #0
 	ldr r1, [r0]
 	ldr r1, [r1, #0x18]

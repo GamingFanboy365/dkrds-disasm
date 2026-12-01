@@ -353,3 +353,13 @@
 # propagated from usa arm9 by fingerprint
 0x02010418 BSearch32
 0x020160d8 Text_Get
+# propagated from usa arm9 by fingerprint
+0x02015560 Sprite_SetCenter
+0x020159d4 WString_Ctor
+0x02015a8c WString_Dtor
+0x02015f28 WStr_Copy
+0x02015f4c WStr_Len
+0x02015f64 WStr_Cat
+0x02015f90 Str_ToWStr
+0x02015fb4 WStr_FromInt
+0x02016138 Time_Format

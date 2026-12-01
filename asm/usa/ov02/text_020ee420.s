@@ -1003,23 +1003,23 @@ ov02_func_020eefec: @ 0x020eefec
 	bl DeleteAndClear
 	ldr r0, ov02_data_020ef064 @ =0x000007c8
 	adds r0, r6, r0
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 	ldr r0, ov02_data_020ef068 @ =0x000007c4
 	adds r0, r6, r0
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 	movs r0, #0x1f
 	lsls r0, r0, #6
 	adds r0, r6, r0
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 	ldr r0, ov02_data_020ef06c @ =0x000007bc
 	adds r0, r6, r0
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 	ldr r0, ov02_data_020ef070 @ =0x000007b8
 	adds r0, r6, r0
 	bl DeleteAndClear
 	ldr r0, ov02_data_020ef074 @ =0x000007b4
 	adds r0, r6, r0
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 	ldr r0, ov02_data_020ef078 @ =0x000007f8
 	adds r1, r6, r0
 	ldr r0, ov02_data_020ef07c @ =0x027e0bd0
@@ -1236,7 +1236,7 @@ ov02_func_020ef1b8: @ 0x020ef1b8
 	ldr r2, [r2]
 	bl func_0203e2c4
 	add r1, sp, #8
-	bl func_02015ec4
+	bl Time_Format
 	movs r0, #0x61
 	str r0, [sp]
 	movs r0, #1
@@ -1258,7 +1258,7 @@ ov02_func_020ef1b8: @ 0x020ef1b8
 	ldr r2, [r2]
 	bl func_0203e34c
 	add r1, sp, #8
-	bl func_02015ec4
+	bl Time_Format
 	movs r0, #0x7d
 	str r0, [sp]
 	movs r0, #1
@@ -1377,10 +1377,10 @@ ov02_func_020ef1b8: @ 0x020ef1b8
 	beq .Lov02_020ef334
 	subs r0, #0x10
 	adds r0, r4, r0
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 	ldr r0, ov02_data_020ef350 @ =0x000007c8
 	adds r0, r4, r0
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 	ldr r0, ov02_data_020ef358 @ =0x000007f8
 	adds r1, r4, r0
 	subs r0, #0x24
@@ -2046,7 +2046,7 @@ ov02_func_020efc30: @ 0x020efc30
 	adds r4, r0, #0
 	adds r0, #0x10
 	adds r6, r1, #0
-	bl func_02015cd8
+	bl WStr_Len
 	adds r7, r0, #0
 	adds r0, r4, #0
 	adds r0, #0x54
@@ -2085,7 +2085,7 @@ ov02_func_020efc30: @ 0x020efc30
 	adds r0, r4, #0
 	adds r0, #0x28
 	str r5, [r4, #0xc]
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 .Lov02_020efc88:
 	ldr r0, [r4, #8]
 	bl func_020094d0
@@ -2100,13 +2100,13 @@ ov02_func_020efc30: @ 0x020efc30
 	beq .Lov02_020efcae
 	adds r0, r4, #0
 	adds r0, #0x10
-	bl func_02015cd8
+	bl WStr_Len
 	cmp r7, r0
 	beq .Lov02_020efcf8
 .Lov02_020efcae:
 	adds r0, r4, #0
 	adds r0, #0x2c
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 	ldr r0, ov02_data_020effa8 @ =0x027e0bb0
 	adds r1, r4, #0
 	ldr r0, [r0]
@@ -2513,10 +2513,10 @@ ov02_func_020effcc: @ 0x020effcc
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x2c
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 	adds r0, r4, #0
 	adds r0, #0x28
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 	adds r0, r4, #0
 	adds r0, #0x34
 	bl DeleteAndClear
@@ -4017,7 +4017,7 @@ ov02_func_020f0b20: @ 0x020f0b20
 	bl DeleteAndClear
 	adds r4, #0x9c
 	adds r0, r4, #0
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov02_data_020f0b60: @ 0x020f0b60
@@ -4199,7 +4199,7 @@ ov02_func_020f0c70: @ 0x020f0c70
 	adds r6, r0, #0
 	beq .Lov02_020f0cc2
 	adds r1, r7, #0
-	bl func_02015788
+	bl WString_Ctor
 	adds r6, r0, #0
 .Lov02_020f0cc2:
 	adds r0, r6, #0
@@ -4326,7 +4326,7 @@ ov02_func_020f0c70: @ 0x020f0c70
 	cmp r6, #0
 	beq .Lov02_020f0e0e
 	adds r0, r6, #0
-	bl func_02015840
+	bl WString_Dtor
 	adds r0, r6, #0
 	bl operator_delete
 	b .Lov02_020f0e0e
@@ -4972,7 +4972,7 @@ ov02_func_020f12f4: @ 0x020f12f4
 	beq .Lov02_020f1316
 	adds r0, r5, #0
 	adds r0, #0x9c
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 .Lov02_020f1316:
 	adds r0, r5, #0
 	adds r0, #0x9c
@@ -5611,7 +5611,7 @@ ov02_func_020f1890: @ 0x020f1890
 	bl DeleteAndClear
 	adds r0, r4, #0
 	adds r0, #0x9c
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 	ldr r0, [r4, #0x14]
 	bl func_02004ee4
 	ldr r0, [r4, #0x10]
@@ -5647,7 +5647,7 @@ ov02_func_020f18dc: @ 0x020f18dc
 	bl DeleteAndClear
 	adds r0, r5, #0
 	adds r0, #0x9c
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 	ldr r0, [r5, #0x14]
 	bl func_02004ee4
 	ldr r0, [r5, #0x10]
@@ -6769,7 +6769,7 @@ ov02_func_020f214c: @ 0x020f214c
 	str r0, [r5, #4]
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl func_0201537c
+	bl Sprite_SetCenter
 	ldr r0, [r5, #4]
 	movs r1, #0
 	bl func_02012f84
@@ -6815,7 +6815,7 @@ ov02_func_020f21c4: @ 0x020f21c4
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r4, #4
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 	adds r0, r4, #0
 	bl func_02044468
 	adds r0, r4, #0

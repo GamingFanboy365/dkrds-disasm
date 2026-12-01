@@ -3993,7 +3993,7 @@ func_0204a270: @ 0x0204a270
 	bl func_02082210
 	add r0, sp, #0x18
 	add r1, sp, #0x24
-	bl func_02015d1c
+	bl Str_ToWStr
 	add r0, sp, #0x24
 	movs r1, #2
 	bl func_02016028
@@ -7650,7 +7650,7 @@ func_0204c294: @ 0x0204c294
 	str r0, [r1]
 	ldr r0, [r5, #0x10]
 	add r1, sp, #0xc
-	bl func_02015ec4
+	bl Time_Format
 	movs r0, #0x82
 	lsls r0, r0, #0xc
 	str r0, [sp]

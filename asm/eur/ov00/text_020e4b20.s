@@ -8038,7 +8038,7 @@ ov00_func_020e8a20: @ 0x020e8a20
 	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_020159d4
+	bl WString_Ctor
 	adds r4, r0, #0
 .Lov00_020e8a54:
 	adds r0, r4, #0
@@ -8056,11 +8056,11 @@ ov00_func_020e8a20: @ 0x020e8a20
 	movs r1, #0x80
 	movs r2, #0x96
 	str r0, [r6, #0x6c]
-	bl func_02015560
+	bl Sprite_SetCenter
 	cmp r4, #0
 	beq .Lov00_020e8a8a
 	adds r0, r4, #0
-	bl func_02015a8c
+	bl WString_Dtor
 	adds r0, r4, #0
 	bl func_02020150
 .Lov00_020e8a8a:
@@ -8076,7 +8076,7 @@ ov00_func_020e8a20: @ 0x020e8a20
 	movs r1, #0x80
 	movs r2, #0x18
 	str r0, [r6, #0x70]
-	bl func_02015560
+	bl Sprite_SetCenter
 	bl func_02047448
 	cmp r0, #5
 	bhi .Lov00_020e8ae2
@@ -8152,15 +8152,15 @@ ov00_func_020e8a20: @ 0x020e8a20
 	adds r5, r0, #0
 	adds r0, r7, #0
 	add r1, sp, #0
-	bl func_02015f28
+	bl WStr_Copy
 	ldr r0, ov00_data_020e8bc4 @ =0x020faa34
 	add r1, sp, #0
 	movs r2, #0x50
-	bl func_02015f64
+	bl WStr_Cat
 	adds r0, r5, #0
 	add r1, sp, #0
 	movs r2, #0x50
-	bl func_02015f64
+	bl WStr_Cat
 	add r0, sp, #0
 	movs r1, #2
 	movs r4, #0
@@ -8169,15 +8169,15 @@ ov00_func_020e8a20: @ 0x020e8a20
 	ble .Lov00_020e8b70
 	adds r0, r7, #0
 	add r1, sp, #0
-	bl func_02015f28
+	bl WStr_Copy
 	ldr r0, ov00_data_020e8bc8 @ =0x020faa38
 	add r1, sp, #0
 	movs r2, #0x50
-	bl func_02015f64
+	bl WStr_Cat
 	adds r0, r5, #0
 	add r1, sp, #0
 	movs r2, #0x50
-	bl func_02015f64
+	bl WStr_Cat
 	movs r4, #6
 .Lov00_020e8b70:
 	ldr r0, ov00_data_020e8b98 @ =0x027e0bb4
@@ -8190,7 +8190,7 @@ ov00_func_020e8a20: @ 0x020e8a20
 	movs r1, #0x80
 	adds r2, r4, #0
 	str r0, [r6, #0x74]
-	bl func_02015560
+	bl Sprite_SetCenter
 	add sp, #0x50
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46

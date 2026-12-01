@@ -1214,11 +1214,11 @@ func_02040d64: @ 0x02040d64
 	ldr r0, data_02040dc4 @ =0x000001f6
 	adds r5, r7, #4
 	adds r0, r5, r0
-	bl func_02015cd8
+	bl WStr_Len
 	ldr r0, data_02040dc4 @ =0x000001f6
 	adds r1, r6, #0
 	adds r0, r5, r0
-	bl func_02015cb4
+	bl WStr_Copy
 	adds r0, r7, #0
 	bl func_0200365c
 	bl Heap_Free
@@ -1605,7 +1605,7 @@ func_02040ff8: @ 0x02040ff8
 	str r0, [r5]
 	ldr r1, [r5, #4]
 	ldr r2, [r5, #8]
-	bl func_0201537c
+	bl Sprite_SetCenter
 	ldr r0, data_0204105c @ =0x027e0bb0
 	movs r2, #0
 	ldr r0, [r0]
@@ -7527,7 +7527,7 @@ func_02043dfc: @ 0x02043dfc
 	bne .L02043fc0
 	bl func_0204e758
 	ldr r1, data_02044048 @ =0x020d1266
-	bl func_02015cb4
+	bl WStr_Copy
 	bl func_02040884
 .L02043fc0:
 	ldr r0, data_02044034 @ =0x00000534

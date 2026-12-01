@@ -6211,7 +6211,7 @@ ov07_func_0210b794: @ 0x0210b794
 	adds r1, r1, r2
 	ldr r2, [r7, #0x44]
 	adds3 r2, r2, 2
-	bl func_02015560
+	bl Sprite_SetCenter
 	movs r2, #0x50
 	ldrsb r2, [r7, r2]
 	ldr r0, [r7, #0x4c]
@@ -6550,7 +6550,7 @@ ov07_func_0210b794: @ 0x0210b794
 	subs r1, r1, r2
 	ldr r2, [r7, #0x44]
 	adds3 r2, r2, 2
-	bl func_02015560
+	bl Sprite_SetCenter
 	movs r2, #0x50
 	ldrsb r2, [r7, r2]
 	ldr r0, [r7, #0x4c]

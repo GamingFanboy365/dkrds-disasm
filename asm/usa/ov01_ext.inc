@@ -219,10 +219,10 @@
 	.thumb_set func_02014c84, 0x02014c85
 	.thumb_set func_02014d08, 0x02014d09
 	.thumb_set func_02014e10, 0x02014e11
-	.thumb_set func_0201537c, 0x0201537d
+	.thumb_set Sprite_SetCenter, 0x0201537d
 	.thumb_set Sprite_GetAssetData, 0x020154f1
 	.thumb_set func_020155e4, 0x020155e5
-	.thumb_set func_02015d40, 0x02015d41
+	.thumb_set WStr_FromInt, 0x02015d41
 	.thumb_set Text_Get, 0x02015e65
 	.thumb_set func_020162e0, 0x020162e1
 	.thumb_set TextureBundle_Register, 0x02016901

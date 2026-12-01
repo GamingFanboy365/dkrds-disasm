@@ -1556,7 +1556,7 @@ func_02059824: @ 0x02059824
 	adds r1, r2, #0
 	bx r3
 data_02059830: @ 0x02059830
-	.word func_02016138
+	.word Time_Format
 
 	thumb_func_start func_02059834
 func_02059834: @ 0x02059834

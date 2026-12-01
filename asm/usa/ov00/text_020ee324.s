@@ -6431,7 +6431,7 @@ ov00_func_020f19c4: @ 0x020f19c4
 	add r1, sp, #0x24
 	add r0, sp, #0x20
 	adds r1, #2
-	bl func_02015d1c
+	bl Str_ToWStr
 	add r0, sp, #0x24
 	adds r0, #2
 	movs r1, #2
@@ -6475,7 +6475,7 @@ ov00_func_020f19c4: @ 0x020f19c4
 	add r1, sp, #0x24
 	add r0, sp, #0x20
 	adds r1, #2
-	bl func_02015d1c
+	bl Str_ToWStr
 	add r0, sp, #0x24
 	adds r0, #2
 	movs r1, #2

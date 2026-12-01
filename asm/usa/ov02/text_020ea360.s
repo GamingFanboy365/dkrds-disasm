@@ -4567,7 +4567,7 @@ ov02_func_020ed08c: @ 0x020ed08c
 	movs r1, #0x64
 	asrs r3, r3, #1
 	adds r2, r2, r3
-	bl func_0201537c
+	bl Sprite_SetCenter
 	ldr r0, ov02_data_020ed1e4 @ =0x027e0bb0
 	adds r1, r4, #0
 	ldr r0, [r0]
@@ -4706,10 +4706,10 @@ ov02_func_020ed1f8: @ 0x020ed1f8
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0xcc
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 	adds r0, r4, #0
 	adds r0, #0xc8
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 	adds r0, r4, #0
 	adds r0, #0xd4
 	bl DeleteAndClear
@@ -4721,7 +4721,7 @@ ov02_func_020ed1f8: @ 0x020ed1f8
 	bl DeleteAndClear
 	adds r0, r4, #0
 	adds r0, #0xd0
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 	adds r0, r4, #0
 	adds r0, #0xdc
 	bl func_02017384
@@ -4738,10 +4738,10 @@ ov02_func_020ed240: @ 0x020ed240
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0xcc
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 	adds r0, r4, #0
 	adds r0, #0xc8
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 	adds r0, r4, #0
 	adds r0, #0xd4
 	bl DeleteAndClear
@@ -4753,7 +4753,7 @@ ov02_func_020ed240: @ 0x020ed240
 	bl DeleteAndClear
 	adds r0, r4, #0
 	adds r0, #0xd0
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 	adds r0, r4, #0
 	adds r0, #0xdc
 	bl func_02017384
@@ -5724,7 +5724,7 @@ ov02_func_020ee058: @ 0x020ee058
 	bl Text_Get
 	adds r1, r0, #0
 	add r0, sp, #8
-	bl func_02015788
+	bl WString_Ctor
 	add r0, sp, #8
 	movs r1, #0xd8
 	movs r2, #3
@@ -5748,7 +5748,7 @@ ov02_func_020ee058: @ 0x020ee058
 	movs r3, #1
 	bl func_020448d0
 	add r0, sp, #8
-	bl func_02015840
+	bl WString_Dtor
 .Lov02_020ee152:
 	ldr r0, ov02_data_020ee19c @ =0x0000491c
 	movs r1, #2
@@ -6000,7 +6000,7 @@ ov02_func_020ee254: @ 0x020ee254
 	bl Text_Get
 	adds r1, r0, #0
 	add r0, sp, #8
-	bl func_02015788
+	bl WString_Ctor
 	add r0, sp, #8
 	movs r1, #0xd8
 	movs r2, #3
@@ -6065,7 +6065,7 @@ ov02_func_020ee254: @ 0x020ee254
 	str r1, [r4, r0]
 	bl func_0203ea9c
 	add r0, sp, #8
-	bl func_02015840
+	bl WString_Dtor
 	add sp, #0xc
 	pop {r3, r4, pc}
 ov02_data_020ee3d4: @ 0x020ee3d4

@@ -395,3 +395,13 @@
 0x02015e64 Text_Get               # (id, null_if_missing) -> UTF-16 string from the current language's table (assets 0x30A-0x30F)
 0x02010424 BSearch32              # (sorted u32 array, count, key) -> index or -2
 0x02040b3c Save_Deserialize       # checks version 0x30DC8, restores language (first field) and two settings blocks
+0x02015cb4 WStr_Copy              # (src, dst): UTF-16 copy, stops at NUL or control code 0x0C
+0x02015cd8 WStr_Len
+0x02015cf0 WStr_Cat               # (src, dst, dst_bytes): appends if it fits
+0x02015d1c Str_ToWStr             # (ascii src, dst)
+0x02015d40 WStr_FromInt           # (value, dst): decimal, leading '-'
+0x02015ec4 Time_Format            # (frames, char dst[]): "MM:SS:cc" at 60 fps, clamped to 59:59.98
+0x02015788 WString_Ctor           # (this, src): heap copy (tag 0x12)
+0x02015840 WString_Dtor
+0x020153d4 Sprite_RemoveAndClear  # (Sprite **p): vfunc 4 (Sprite_Remove), *p = NULL
+0x0201537c Sprite_SetCenter       # (spr, x, y) in pixels, minus half of width (+0x54) / height (+0x5C); subclass vtable 0x02093AB8

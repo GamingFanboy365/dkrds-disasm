@@ -497,7 +497,7 @@ func_0204cc20: @ 0x0204cc20
 	str r0, [r1]
 	ldr r0, [r5, #0x10]
 	add r1, sp, #0xc
-	bl func_02016138
+	bl Time_Format
 	movs r0, #0x82
 	lsls r0, r0, #0xc
 	str r0, [sp]
@@ -761,28 +761,28 @@ func_0204d03c: @ 0x0204d03c
 	ldr r0, [r0]
 	adds r1, r6, #0
 	adds3 r0, r0, 1
-	bl func_02015fb4
+	bl WStr_FromInt
 	adds r0, r5, #0
 	adds r0, #0x84
 	ldr r0, [r0]
 	adds r1, r7, #0
 	ldr r0, [r0, #8]
-	bl func_02015fb4
+	bl WStr_FromInt
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl func_02015f28
+	bl WStr_Copy
 	adds r0, r6, #0
-	bl func_02015f4c
+	bl WStr_Len
 	lsls r0, r0, #1
 	adds r0, r4, r0
 	str r0, [sp, #8]
 	ldr r0, data_0204d10c @ =0x0209b6c4
 	ldr r1, [sp, #8]
-	bl func_02015f90
+	bl Str_ToWStr
 	ldr r1, [sp, #8]
 	adds r0, r7, #0
 	adds3 r1, r1, 2
-	bl func_02015f28
+	bl WStr_Copy
 	movs r0, #0x22
 	lsls r0, r0, #0xe
 	str r0, [sp]
@@ -3116,7 +3116,7 @@ func_0204e33c: @ 0x0204e33c
 	ldr r0, data_0204e5bc @ =0x020d3de8
 	bl func_0203fe44
 	add r1, sp, #0x1c
-	bl func_02015fb4
+	bl WStr_FromInt
 	movs r0, #0x18
 	str r0, [sp]
 	ldr r0, [r5, #4]
@@ -3140,7 +3140,7 @@ func_0204e33c: @ 0x0204e33c
 	ldr r0, data_0204e5bc @ =0x020d3de8
 	bl func_0203fe04
 	add r1, sp, #0x1c
-	bl func_02015fb4
+	bl WStr_FromInt
 	movs r0, #0xa0
 	str r0, [sp]
 	ldr r0, [r5, #4]
@@ -3557,7 +3557,7 @@ func_0204e6b4: @ 0x0204e6b4
 	adds r4, r0, #0
 	adds r0, r1, #0
 	add r1, sp, #8
-	bl func_02015fb4
+	bl WStr_FromInt
 	ldr r0, [r4, #0x14]
 	cmp r0, #0
 	beq .L0204e6ce
@@ -4140,12 +4140,12 @@ func_0204eb0c: @ 0x0204eb0c
 	lsls r1, r1, #2
 	adds r0, r4, #0
 	adds r1, r5, r1
-	bl func_02015f28
+	bl WStr_Copy
 	adds r0, r4, #0
 	add r1, sp, #8
-	bl func_02015f28
+	bl WStr_Copy
 	add r0, sp, #8
-	bl func_02015f4c
+	bl WStr_Len
 	cmp r0, #0xa
 	bge .L0204eb40
 	movs r3, #0x2d
@@ -4199,7 +4199,7 @@ func_0204eb0c: @ 0x0204eb0c
 	ldr r2, [r5, r2]
 	movs r1, #0x80
 	adds r2, #8
-	bl func_02015560
+	bl Sprite_SetCenter
 	movs r0, #0x59
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
@@ -4471,13 +4471,13 @@ func_0204ed88: @ 0x0204ed88
 	adds3 r0, r0, 4
 	adds r0, r4, r0
 	add r1, sp, #0
-	bl func_02015f28
+	bl WStr_Copy
 	add r0, sp, #0
-	bl func_02015f4c
+	bl WStr_Len
 	cmp r0, #0
 	beq .L0204edca
 	add r0, sp, #0
-	bl func_02015f4c
+	bl WStr_Len
 	subs3 r0, r0, 1
 	movs r2, #0
 	lsls r0, r0, #1
@@ -4606,9 +4606,9 @@ func_0204ee74: @ 0x0204ee74
 	adds3 r0, r0, 4
 	adds r0, r5, r0
 	add r1, sp, #0
-	bl func_02015f28
+	bl WStr_Copy
 	add r0, sp, #0
-	bl func_02015f4c
+	bl WStr_Len
 .L0204ee9a:
 	cmp r0, #0xa
 	bge .L0204eeb6
@@ -7147,7 +7147,7 @@ func_020500d0: @ 0x020500d0
 	ldr r0, [r0]
 	adds r1, r7, #0
 	adds3 r2, r2, 2
-	bl func_02015560
+	bl Sprite_SetCenter
 	adds r0, r5, #0
 	adds r0, #0xb4
 	ldrb r0, [r0]
@@ -7571,7 +7571,7 @@ func_0205067c: @ 0x0205067c
 	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_020159d4
+	bl WString_Ctor
 	adds r4, r0, #0
 .L0205069e:
 	adds r0, r4, #0
@@ -7595,11 +7595,11 @@ func_0205067c: @ 0x0205067c
 	ldr r0, [r5]
 	movs r1, #0x80
 	movs r2, #0x32
-	bl func_02015560
+	bl Sprite_SetCenter
 	cmp r4, #0
 	beq .L020506e0
 	adds r0, r4, #0
-	bl func_02015a8c
+	bl WString_Dtor
 	adds r0, r4, #0
 	bl func_02020150
 .L020506e0:
@@ -7819,7 +7819,7 @@ func_0205072c: @ 0x0205072c
 	bl func_02040588
 	add r1, sp, #0x18
 	adds r1, #2
-	bl func_02015fb4
+	bl WStr_FromInt
 	movs r0, #0x60
 	str r0, [sp]
 	adds r0, r5, #0
@@ -7842,7 +7842,7 @@ func_0205072c: @ 0x0205072c
 	bl func_020405a0
 	add r1, sp, #0x18
 	adds r1, #2
-	bl func_02015fb4
+	bl WStr_FromInt
 	movs r0, #0x6f
 	str r0, [sp]
 	adds r0, r5, #0

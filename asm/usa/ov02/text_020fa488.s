@@ -41,7 +41,7 @@ ov02_func_020fa488: @ 0x020fa488
 	adds3 r1, r1, 4
 	strb r2, [r4, r1]
 	adds r1, r4, #6
-	bl func_02015cb4
+	bl WStr_Copy
 .Lov02_020fa4da:
 	ldr r0, ov02_data_020fa814 @ =0x02100fe4
 	movs r1, #9
@@ -66,7 +66,7 @@ ov02_func_020fa488: @ 0x020fa488
 	adds3 r1, r1, 4
 	strb r2, [r4, r1]
 	adds r1, r4, #6
-	bl func_02015cb4
+	bl WStr_Copy
 .Lov02_020fa510:
 	ldr r0, ov02_data_020fa814 @ =0x02100fe4
 	movs r1, #0xb
@@ -814,7 +814,7 @@ ov02_data_020fa83c: @ 0x020fa83c
 	adds r1, #2
 	adds r0, r0, r4
 	ldr r0, [r0, #0x18]
-	bl func_02015d40
+	bl WStr_FromInt
 	movs r0, #0x18
 	muls r0, r6, r0
 	adds r0, #0x55
@@ -851,7 +851,7 @@ ov02_data_020fa83c: @ 0x020fa83c
 	ldr r0, [r0, #8]
 	adds r0, r0, r4
 	ldr r0, [r0, #0x2c]
-	bl func_02015d40
+	bl WStr_FromInt
 	movs r3, #0xe
 	str r7, [sp]
 	movs r0, #0
@@ -1284,7 +1284,7 @@ ov02_func_020fac28: @ 0x020fac28
 	ldr r0, [r0, #8]
 	adds r0, r0, r4
 	ldr r0, [r0, #0x18]
-	bl func_02015d40
+	bl WStr_FromInt
 	movs r0, #0x18
 	muls r0, r6, r0
 	adds r0, #0x55
@@ -1319,7 +1319,7 @@ ov02_func_020fac28: @ 0x020fac28
 	ldr r0, [r0, #8]
 	adds r0, r0, r4
 	ldr r0, [r0, #0x2c]
-	bl func_02015d40
+	bl WStr_FromInt
 	movs r3, #0xe
 	str r7, [sp]
 	movs r0, #0
@@ -1578,7 +1578,7 @@ ov02_data_020fafc8: @ 0x020fafc8
 	adds r1, #2
 	adds r0, r0, r4
 	ldr r0, [r0, #0x18]
-	bl func_02015d40
+	bl WStr_FromInt
 	movs r0, #0x18
 	muls r0, r6, r0
 	adds r0, #0x55
@@ -1615,7 +1615,7 @@ ov02_data_020fafc8: @ 0x020fafc8
 	ldr r0, [r0, #8]
 	adds r0, r0, r4
 	ldr r0, [r0, #0x2c]
-	bl func_02015d40
+	bl WStr_FromInt
 	movs r3, #0xe
 	str r7, [sp]
 	movs r0, #0
@@ -1882,7 +1882,7 @@ ov02_data_020fb3ac: @ 0x020fb3ac
 	ldr r0, [r0, #8]
 	adds r0, r0, r4
 	ldr r0, [r0, #0x18]
-	bl func_02015d40
+	bl WStr_FromInt
 	movs r0, #0x18
 	muls r0, r6, r0
 	adds r0, #0x55
@@ -1917,7 +1917,7 @@ ov02_data_020fb3ac: @ 0x020fb3ac
 	ldr r0, [r0, #8]
 	adds r0, r0, r4
 	ldr r0, [r0, #0x2c]
-	bl func_02015d40
+	bl WStr_FromInt
 	movs r3, #0xe
 	str r7, [sp]
 	movs r0, #0
@@ -2145,7 +2145,7 @@ ov02_data_020fb3ac: @ 0x020fb3ac
 	adds r1, #2
 	adds r0, r0, r4
 	ldr r0, [r0, #0x18]
-	bl func_02015d40
+	bl WStr_FromInt
 	movs r0, #0x18
 	muls r0, r6, r0
 	adds r0, #0x55
@@ -2182,7 +2182,7 @@ ov02_data_020fb3ac: @ 0x020fb3ac
 	ldr r0, [r0, #8]
 	adds r0, r0, r4
 	ldr r0, [r0, #0x2c]
-	bl func_02015d40
+	bl WStr_FromInt
 	movs r3, #0xe
 	str r7, [sp]
 	movs r0, #0
@@ -2460,7 +2460,7 @@ ov02_data_020fb75c: @ 0x020fb75c
 	ldr r0, [r0, #8]
 	adds r0, r0, r4
 	ldr r0, [r0, #0x18]
-	bl func_02015d40
+	bl WStr_FromInt
 	movs r0, #0x18
 	muls r0, r6, r0
 	adds r0, #0x55
@@ -2495,7 +2495,7 @@ ov02_data_020fb75c: @ 0x020fb75c
 	ldr r0, [r0, #8]
 	adds r0, r0, r4
 	ldr r0, [r0, #0x2c]
-	bl func_02015d40
+	bl WStr_FromInt
 	movs r3, #0xe
 	str r7, [sp]
 	movs r0, #0
@@ -3136,7 +3136,7 @@ ov02_data_020fbb0c: @ 0x020fbb0c
 	adds r1, #2
 	adds r0, r0, r4
 	ldr r0, [r0, #0x18]
-	bl func_02015d40
+	bl WStr_FromInt
 	movs r0, #0x18
 	muls r0, r6, r0
 	adds r0, #0x55
@@ -3173,7 +3173,7 @@ ov02_data_020fbb0c: @ 0x020fbb0c
 	ldr r0, [r0, #8]
 	adds r0, r0, r4
 	ldr r0, [r0, #0x2c]
-	bl func_02015d40
+	bl WStr_FromInt
 	movs r3, #0xe
 	str r7, [sp]
 	movs r0, #0
@@ -3622,7 +3622,7 @@ ov02_data_020fbee0: @ 0x020fbee0
 	adds r2, #0x18
 	adds r1, #0x18
 	strb r3, [r4, r2]
-	bl func_02015cb4
+	bl WStr_Copy
 .Lov02_020fc1fa:
 	ldr r0, ov02_data_020fc254 @ =0x02100fe4
 	movs r1, #7

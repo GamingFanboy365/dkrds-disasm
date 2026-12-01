@@ -551,7 +551,7 @@ ov01_func_020f50c0: @ 0x020f50c0
 	lsls r1, r1, #2
 	str r2, [r4, r1]
 	add r1, sp, #0x14
-	bl func_02015fb4
+	bl WStr_FromInt
 	movs r5, #1
 	b .Lov01_020f53c4
 .Lov01_020f5122:

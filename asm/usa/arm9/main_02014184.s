@@ -242,7 +242,7 @@ func_02014368: @ 0x02014368
 	adds r4, r2, #0
 	adds r6, r3, #0
 	add r1, sp, #0
-	bl func_02015d1c
+	bl Str_ToWStr
 	adds r0, r5, #0
 	add r1, sp, #0
 	adds r2, r4, #0
@@ -263,7 +263,7 @@ func_02014394: @ 0x02014394
 	adds r4, r2, #0
 	adds r6, r3, #0
 	add r1, sp, #0
-	bl func_02015d40
+	bl WStr_FromInt
 	adds r0, r5, #0
 	add r1, sp, #0
 	adds r2, r4, #0
@@ -300,7 +300,7 @@ func_020143d4: @ 0x020143d4
 	add r1, sp, #8
 	adds r4, r2, #0
 	adds r6, r3, #0
-	bl func_02015d1c
+	bl Str_ToWStr
 	ldr r0, data_0201440c @ =0x00000408
 	adds r2, r4, #0
 	add r0, sp
@@ -2056,7 +2056,7 @@ func_02015030: @ 0x02015030
 	ldr r0, data_020150b4 @ =0x020add28
 	add r1, sp, #8
 	ldr r0, [r0]
-	bl func_02015d40
+	bl WStr_FromInt
 	add r1, sp, #8
 	b .L02015040
 .L0201509a:
@@ -2459,8 +2459,8 @@ func_0201532c: @ 0x0201532c
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0201537c
-func_0201537c: @ 0x0201537c
+	thumb_func_start Sprite_SetCenter
+Sprite_SetCenter: @ 0x0201537c
 	push {r3, lr}
 	ldr r3, [r0, #0x54]
 	asrs r3, r3, #1
@@ -2513,8 +2513,8 @@ data_020153cc: @ 0x020153cc
 data_020153d0: @ 0x020153d0
 	.word data_02093af8
 
-	thumb_func_start func_020153d4
-func_020153d4: @ 0x020153d4
+	thumb_func_start Sprite_RemoveAndClear
+Sprite_RemoveAndClear: @ 0x020153d4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4]
@@ -3049,13 +3049,13 @@ func_02015764: @ 0x02015764
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02015788
-func_02015788: @ 0x02015788
+	thumb_func_start WString_Ctor
+WString_Ctor: @ 0x02015788
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl func_02015cd8
+	bl WStr_Len
 	adds3 r0, r0, 1
 	lsls r0, r0, #1
 	movs r1, #0x12
@@ -3063,7 +3063,7 @@ func_02015788: @ 0x02015788
 	str r0, [r5]
 	ldr r1, [r5]
 	adds r0, r4, #0
-	bl func_02015cb4
+	bl WStr_Copy
 	adds r0, r5, #0
 	pop {r3, r4, r5, pc}
 
@@ -3075,7 +3075,7 @@ func_020157ac: @ 0x020157ac
 	adds r0, r1, #0
 	str r1, [sp]
 	str r2, [sp, #4]
-	bl func_02015cd8
+	bl WStr_Len
 	str r0, [sp, #8]
 	adds3 r0, r0, 1
 	lsls r0, r0, #1
@@ -3152,8 +3152,8 @@ func_020157ac: @ 0x020157ac
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02015840
-func_02015840: @ 0x02015840
+	thumb_func_start WString_Dtor
+WString_Dtor: @ 0x02015840
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4]
@@ -3187,7 +3187,7 @@ func_02015854: @ 0x02015854
 	ldr r1, data_02015974 @ =0x00000420
 	ldr r0, [r0]
 	add r1, sp
-	bl func_02015cb4
+	bl WStr_Copy
 	ldr r0, data_02015974 @ =0x00000420
 	add r0, sp
 	str r0, [sp, #0xc]
@@ -3302,11 +3302,11 @@ func_02015854: @ 0x02015854
 	strh r2, [r0, r1]
 	ldr r0, [sp]
 	ldr r0, [r0]
-	bl func_02015cd8
+	bl WStr_Len
 	ldr r1, [sp]
 	add r0, sp, #0x20
 	ldr r1, [r1]
-	bl func_02015cb4
+	bl WStr_Copy
 	add sp, #0x1fc
 	add sp, #0x1fc
 	add sp, #0x1fc
@@ -3377,7 +3377,7 @@ func_02015978: @ 0x02015978
 	lsls r1, r1, #1
 	adds r0, r0, r1
 	ldr r1, [sp, #8]
-	bl func_02015cb4
+	bl WStr_Copy
 .L020159ec:
 	ldr r0, [sp]
 	movs r2, #0
@@ -3406,7 +3406,7 @@ func_02015a10: @ 0x02015a10
 	bx r3
 	.byte 0xc0, 0x46
 data_02015a18: @ 0x02015a18
-	.word func_02015cd8
+	.word WStr_Len
 
 	thumb_func_start func_02015a1c
 func_02015a1c: @ 0x02015a1c
@@ -3439,7 +3439,7 @@ func_02015a40: @ 0x02015a40
 	cmp r5, #0
 	beq .L02015a5a
 	adds r0, r5, #0
-	bl func_02015840
+	bl WString_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .L02015a5a:
@@ -3462,7 +3462,7 @@ func_02015a68: @ 0x02015a68
 	cmp r0, #0
 	beq .L02015a80
 	adds r1, r6, #0
-	bl func_02015788
+	bl WString_Ctor
 .L02015a80:
 	str r0, [r5, #4]
 	adds r0, r4, #0
@@ -3779,8 +3779,8 @@ func_02015c88: @ 0x02015c88
 	subs r0, r2, r0
 	bx lr
 
-	thumb_func_start func_02015cb4
-func_02015cb4: @ 0x02015cb4
+	thumb_func_start WStr_Copy
+WStr_Copy: @ 0x02015cb4
 	push {r3, r4}
 	movs r3, #0
 	adds r2, r1, #0
@@ -3803,8 +3803,8 @@ func_02015cb4: @ 0x02015cb4
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start func_02015cd8
-func_02015cd8: @ 0x02015cd8
+	thumb_func_start WStr_Len
+WStr_Len: @ 0x02015cd8
 	ldrh r1, [r0]
 	movs r2, #0
 	cmp r1, #0
@@ -3820,16 +3820,16 @@ func_02015cd8: @ 0x02015cd8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02015cf0
-func_02015cf0: @ 0x02015cf0
+	thumb_func_start WStr_Cat
+WStr_Cat: @ 0x02015cf0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r1, #0
 	adds r7, r0, #0
 	adds r4, r2, #0
-	bl func_02015cd8
+	bl WStr_Len
 	adds r6, r0, #0
 	adds r0, r5, #0
-	bl func_02015cd8
+	bl WStr_Len
 	adds r1, r0, #0
 	adds r0, r6, r1
 	adds3 r0, r0, 1
@@ -3839,12 +3839,12 @@ func_02015cf0: @ 0x02015cf0
 	lsls r1, r1, #1
 	adds r0, r7, #0
 	adds r1, r5, r1
-	bl func_02015cb4
+	bl WStr_Copy
 .L02015d1a:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02015d1c
-func_02015d1c: @ 0x02015d1c
+	thumb_func_start Str_ToWStr
+Str_ToWStr: @ 0x02015d1c
 	push {r3, r4}
 	movs r3, #0
 	ldrsb r2, [r0, r3]
@@ -3866,8 +3866,8 @@ func_02015d1c: @ 0x02015d1c
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start func_02015d40
-func_02015d40: @ 0x02015d40
+	thumb_func_start WStr_FromInt
+WStr_FromInt: @ 0x02015d40
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	adds r5, r0, #0
@@ -4077,8 +4077,8 @@ data_02015ebc: @ 0x02015ebc
 data_02015ec0: @ 0x02015ec0
 	.word data_02095cf4
 
-	thumb_func_start func_02015ec4
-func_02015ec4: @ 0x02015ec4
+	thumb_func_start Time_Format
+Time_Format: @ 0x02015ec4
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	ldr r0, data_02015f54 @ =0x00034bbf

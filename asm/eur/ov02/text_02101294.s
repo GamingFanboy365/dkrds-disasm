@@ -1156,7 +1156,7 @@ ov02_func_02101b18: @ 0x02101b18
 	str r0, [r5]
 	ldr r0, ov02_data_02101c10 @ =0x0210425c
 	add r1, sp, #8
-	bl func_02015f90
+	bl Str_ToWStr
 	movs r0, #0x12
 	ldrsh r1, [r4, r0]
 	ldrb r0, [r4, #0x15]

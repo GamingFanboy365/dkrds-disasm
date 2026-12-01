@@ -16,7 +16,7 @@ ov07_func_02101380: @ 0x02101380
 .Lov07_02101392:
 	adds r0, r1, #0
 	adds r1, r3, #0
-	bl func_02015d40
+	bl WStr_FromInt
 	pop {r3, pc}
 
 	thumb_func_start ov07_func_0210139c
@@ -2369,11 +2369,11 @@ ov07_data_02102770: @ 0x02102770
 	cmp r1, #0
 	beq .Lov07_021027ee
 	add r1, sp, #0x54
-	bl func_02015cb4
+	bl WStr_Copy
 	ldr r0, ov07_data_02102aec @ =0x02108db8
 	add r1, sp, #0x54
 	movs r2, #0x64
-	bl func_02015cf0
+	bl WStr_Cat
 	ldr r5, ov07_data_02102af0 @ =0x0000109b
 	adds r0, r5, #1
 	str r0, [sp, #0x20]
@@ -2395,27 +2395,27 @@ ov07_data_02102770: @ 0x02102770
 	strh r1, [r0, #0xa]
 	adds r0, r2, #0
 	add r1, sp, #0x54
-	bl func_02015cb4
+	bl WStr_Copy
 	ldr r0, ov07_data_02102af8 @ =0x02108dbc
 	add r1, sp, #0x54
 	movs r2, #0x64
-	bl func_02015cf0
+	bl WStr_Cat
 	add r0, sp, #0x44
 	add r1, sp, #0x54
 	movs r2, #0x64
-	bl func_02015cf0
+	bl WStr_Cat
 	ldr r0, [sp, #0x50]
 	add r1, sp, #0x48
-	bl func_02015d40
+	bl WStr_FromInt
 	add r0, sp, #0x48
 	add r1, sp, #0x54
 	movs r2, #0x64
-	bl func_02015cf0
+	bl WStr_Cat
 	b .Lov07_0210283e
 .Lov07_02102836:
 	adds r0, r2, #0
 	add r1, sp, #0x54
-	bl func_02015cb4
+	bl WStr_Copy
 .Lov07_0210283e:
 	ldr r0, [sp, #0x24]
 	add r1, sp, #0x54
@@ -4395,11 +4395,11 @@ ov07_data_021036a8: @ 0x021036a8
 	cmp r1, #0
 	beq .Lov07_021036f0
 	add r1, sp, #0x44
-	bl func_02015cb4
+	bl WStr_Copy
 	ldr r0, ov07_data_021038ec @ =0x02108db8
 	add r1, sp, #0x44
 	movs r2, #0x64
-	bl func_02015cf0
+	bl WStr_Cat
 	ldr r4, ov07_data_021038f0 @ =0x0000109b
 	adds r0, r4, #1
 	str r0, [sp, #0x14]
@@ -4421,27 +4421,27 @@ ov07_data_021036a8: @ 0x021036a8
 	strh r1, [r0, #0x16]
 	adds r0, r2, #0
 	add r1, sp, #0x44
-	bl func_02015cb4
+	bl WStr_Copy
 	ldr r0, ov07_data_021038f8 @ =0x02108dbc
 	add r1, sp, #0x44
 	movs r2, #0x64
-	bl func_02015cf0
+	bl WStr_Cat
 	add r0, sp, #0x40
 	add r1, sp, #0x44
 	movs r2, #0x64
-	bl func_02015cf0
+	bl WStr_Cat
 	ldr r0, [sp, #0x34]
 	add r1, sp, #0x38
-	bl func_02015d40
+	bl WStr_FromInt
 	add r0, sp, #0x38
 	add r1, sp, #0x44
 	movs r2, #0x64
-	bl func_02015cf0
+	bl WStr_Cat
 	b .Lov07_02103740
 .Lov07_02103738:
 	adds r0, r2, #0
 	add r1, sp, #0x44
-	bl func_02015cb4
+	bl WStr_Copy
 .Lov07_02103740:
 	ldr r0, [sp, #0x10]
 	add r1, sp, #0x44
@@ -6677,7 +6677,7 @@ ov07_func_02104da8: @ 0x02104da8
 	bl Text_Get
 	adds r1, r0, #0
 	add r0, sp, #0xc
-	bl func_02015788
+	bl WString_Ctor
 	add r0, sp, #0xc
 	movs r1, #0xa0
 	movs r2, #2
@@ -6706,7 +6706,7 @@ ov07_func_02104da8: @ 0x02104da8
 	lsls r3, r1, #0xc
 	bl VEC_Set
 	add r0, sp, #0xc
-	bl func_02015840
+	bl WString_Dtor
 .Lov07_021050b6:
 	bl func_020172b4
 	cmp r0, #0

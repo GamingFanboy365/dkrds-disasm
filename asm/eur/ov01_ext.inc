@@ -219,11 +219,11 @@
 	.thumb_set func_02014cac, 0x02014cad
 	.thumb_set func_02014d30, 0x02014d31
 	.thumb_set func_02014e38, 0x02014e39
-	.thumb_set func_02015560, 0x02015561
+	.thumb_set Sprite_SetCenter, 0x02015561
 	.thumb_set Sprite_GetAssetData, 0x0201573d
 	.thumb_set func_020157c4, 0x020157c5
 	.thumb_set func_02015830, 0x02015831
-	.thumb_set func_02015fb4, 0x02015fb5
+	.thumb_set WStr_FromInt, 0x02015fb5
 	.thumb_set Text_Get, 0x020160d9
 	.thumb_set func_0201629c, 0x0201629d
 	.thumb_set func_020165a8, 0x020165a9

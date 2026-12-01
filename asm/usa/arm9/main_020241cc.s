@@ -6583,7 +6583,7 @@ func_02027504: @ 0x02027504
 	ldr r0, [r0]
 	movs r1, #0x80
 	movs r2, #0x60
-	bl func_0201537c
+	bl Sprite_SetCenter
 	adds r0, r4, #0
 	adds r0, #0xbc
 	ldr r0, [r0]
@@ -7179,7 +7179,7 @@ func_020279d8: @ 0x020279d8
 	beq .L020279f0
 	movs r1, #0x73
 	movs r2, #0x64
-	bl func_0201537c
+	bl Sprite_SetCenter
 .L020279f0:
 	pop {r4, pc}
 	.byte 0x00, 0x00

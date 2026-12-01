@@ -2227,7 +2227,7 @@ ov02_data_020e9f94: @ 0x020e9f94
 	bl func_020143f4
 	movs r1, #0x80
 	movs r2, #0x16
-	bl func_02015560
+	bl Sprite_SetCenter
 .Lov02_020ea1aa:
 	ldr r0, [sp, #0x14]
 	cmp r0, #0
@@ -2439,7 +2439,7 @@ ov02_data_020ea368: @ 0x020ea368
 	ldr r2, [r5, r2]
 	bl func_0203e624
 	add r1, sp, #0x34
-	bl func_02016138
+	bl Time_Format
 	ldr r0, [sp, #0x20]
 	add r1, sp, #0x34
 	adds r0, #0x80
@@ -2485,7 +2485,7 @@ ov02_data_020ea368: @ 0x020ea368
 	ldr r2, [r5, r2]
 	bl func_0203e6ac
 	add r1, sp, #0x34
-	bl func_02016138
+	bl Time_Format
 	ldr r0, [sp, #0x20]
 	add r1, sp, #0x34
 	adds r0, #0x90
@@ -2592,7 +2592,7 @@ ov02_data_020ea368: @ 0x020ea368
 	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r6, #0
-	bl func_020159d4
+	bl WString_Ctor
 	adds r6, r0, #0
 .Lov02_020ea4c0:
 	adds r0, r6, #0
@@ -2607,11 +2607,11 @@ ov02_data_020ea368: @ 0x020ea368
 	bl func_020142b0
 	movs r1, #0x80
 	movs r2, #0x94
-	bl func_02015560
+	bl Sprite_SetCenter
 	cmp r6, #0
 	beq .Lov02_020ea4f0
 	adds r0, r6, #0
-	bl func_02015a8c
+	bl WString_Dtor
 	adds r0, r6, #0
 	bl func_02020150
 .Lov02_020ea4f0:
@@ -2662,7 +2662,7 @@ ov02_data_020ea368: @ 0x020ea368
 	bl Text_Get
 	adds r1, r0, #0
 	add r0, sp, #0x30
-	bl func_020159d4
+	bl WString_Ctor
 	add r0, sp, #0x30
 	movs r1, #0xec
 	adds r2, r6, #0
@@ -2680,12 +2680,12 @@ ov02_data_020ea368: @ 0x020ea368
 	ble .Lov02_020ea570
 	movs r1, #0x80
 	movs r2, #0x1a
-	bl func_02015560
+	bl Sprite_SetCenter
 	b .Lov02_020ea578
 .Lov02_020ea570:
 	movs r1, #0x80
 	movs r2, #0x18
-	bl func_02015560
+	bl Sprite_SetCenter
 .Lov02_020ea578:
 	movs r0, #0x76
 	lsls r0, r0, #0xc
@@ -2728,7 +2728,7 @@ ov02_data_020ea368: @ 0x020ea368
 	ldr r0, ov02_data_020ea768 @ =0x000006f8
 	str r4, [r5, r0]
 	add r0, sp, #0x30
-	bl func_02015a8c
+	bl WString_Dtor
 .Lov02_020ea5d8:
 	ldr r0, [sp, #0x18]
 	cmp r0, #0
@@ -2770,18 +2770,18 @@ ov02_data_020ea368: @ 0x020ea368
 	adds r4, r0, #0
 	adds r0, r6, #0
 	add r1, sp, #0x44
-	bl func_02015f28
+	bl WStr_Copy
 	ldr r0, ov02_data_020ea77c @ =0x021030b0
 	add r1, sp, #0x44
 	movs r2, #0xa0
-	bl func_02015f64
+	bl WStr_Cat
 	adds r0, r4, #0
 	add r1, sp, #0x44
 	movs r2, #0xa0
-	bl func_02015f64
+	bl WStr_Cat
 	add r0, sp, #0x2c
 	add r1, sp, #0x44
-	bl func_020159d4
+	bl WString_Ctor
 	add r0, sp, #0x2c
 	movs r1, #0xec
 	movs r2, #2
@@ -2797,9 +2797,9 @@ ov02_data_020ea368: @ 0x020ea368
 	bl func_020143f4
 	movs r1, #0x80
 	movs r2, #0x1b
-	bl func_02015560
+	bl Sprite_SetCenter
 	add r0, sp, #0x2c
-	bl func_02015a8c
+	bl WString_Dtor
 	b .Lov02_020ea698
 .Lov02_020ea678:
 	movs r0, #0xf7
@@ -2814,7 +2814,7 @@ ov02_data_020ea368: @ 0x020ea368
 	bl func_020142b0
 	movs r1, #0x80
 	movs r2, #0x12
-	bl func_02015560
+	bl Sprite_SetCenter
 .Lov02_020ea698:
 	ldr r0, [sp, #0x1c]
 	cmp r0, #0
@@ -4194,20 +4194,20 @@ ov02_func_020eaf18: @ 0x020eaf18
 	movs r1, #0
 	bl Text_Get
 	add r1, sp, #0x34
-	bl func_02015f28
+	bl WStr_Copy
 	ldr r0, ov02_data_020eb2a4 @ =0x021030b4
 	add r1, sp, #0x34
 	movs r2, #0x28
-	bl func_02015f64
+	bl WStr_Cat
 	ldr r0, ov02_data_020eb294 @ =0x000004a8
 	add r1, sp, #0x20
 	ldr r0, [r4, r0]
 	adds3 r0, r0, 1
-	bl func_02015fb4
+	bl WStr_FromInt
 	add r0, sp, #0x20
 	add r1, sp, #0x34
 	movs r2, #0x28
-	bl func_02015f64
+	bl WStr_Cat
 	adds r0, r4, #0
 	adds r0, #0x28
 	add r1, sp, #0x34
@@ -4220,7 +4220,7 @@ ov02_func_020eaf18: @ 0x020eaf18
 	movs r2, #0x18
 	muls r2, r3, r2
 	adds r2, #0x41
-	bl func_02015560
+	bl Sprite_SetCenter
 	b .Lov02_020eb164
 .Lov02_020eb146:
 	ldr r0, ov02_data_020eb2a8 @ =0x000010f9
@@ -4234,7 +4234,7 @@ ov02_func_020eaf18: @ 0x020eaf18
 	bl func_020142b0
 	movs r1, #0x46
 	movs r2, #0x90
-	bl func_02015560
+	bl Sprite_SetCenter
 .Lov02_020eb164:
 	ldr r0, ov02_data_020eb294 @ =0x000004a8
 	ldr r7, [r4, r0]
@@ -4248,7 +4248,7 @@ ov02_func_020eaf18: @ 0x020eaf18
 	adds r0, r0, r1
 	ldr r0, [r2, r0]
 	add r1, sp, #0x24
-	bl func_02016138
+	bl Time_Format
 	adds r0, r4, #0
 	adds r0, #0x28
 	add r1, sp, #0x24
@@ -4269,7 +4269,7 @@ ov02_func_020eaf18: @ 0x020eaf18
 	movs r2, #0x18
 	muls r2, r3, r2
 	adds r2, #0x41
-	bl func_02015560
+	bl Sprite_SetCenter
 	b .Lov02_020eb1e2
 .Lov02_020eb1b2:
 	bl Net_GetLocalPlayerId
@@ -4278,7 +4278,7 @@ ov02_func_020eaf18: @ 0x020eaf18
 	ldr r0, ov02_data_020eb2b4 @ =0x020d38c0
 	ldr r0, [r0, r1]
 	add r1, sp, #0x24
-	bl func_02016138
+	bl Time_Format
 	adds r0, r4, #0
 	adds r0, #0x28
 	add r1, sp, #0x24
@@ -4291,7 +4291,7 @@ ov02_func_020eaf18: @ 0x020eaf18
 	ldr r0, [r4, r1]
 	movs r1, #0xb8
 	movs r2, #0x90
-	bl func_02015560
+	bl Sprite_SetCenter
 .Lov02_020eb1e2:
 	adds r0, r4, #0
 	bl ov02_func_020ebe54
@@ -4359,7 +4359,7 @@ ov02_func_020eaf18: @ 0x020eaf18
 	ldr r0, [r4, r1]
 	movs r1, #0x80
 	movs r2, #0xad
-	bl func_02015560
+	bl Sprite_SetCenter
 	movs r0, #0x67
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -5117,7 +5117,7 @@ ov02_func_020eba18: @ 0x020eba18
 	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r5, #0
-	bl func_020159d4
+	bl WString_Ctor
 	adds r5, r0, #0
 .Lov02_020ebab4:
 	adds r0, r5, #0
@@ -5135,11 +5135,11 @@ ov02_func_020eba18: @ 0x020eba18
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	movs r1, #0x80
-	bl func_02015560
+	bl Sprite_SetCenter
 	cmp r5, #0
 	beq .Lov02_020ebaea
 	adds r0, r5, #0
-	bl func_02015a8c
+	bl WString_Dtor
 	adds r0, r5, #0
 	bl func_02020150
 .Lov02_020ebaea:
@@ -6559,7 +6559,7 @@ ov02_data_020ec530: @ 0x020ec530
 	muls r0, r7, r0
 	adds r0, r1, r0
 	add r1, sp, #0xcc
-	bl func_02015f28
+	bl WStr_Copy
 	add r0, sp, #0xcc
 	movs r1, #2
 	bl func_0201629c
@@ -6570,7 +6570,7 @@ ov02_data_020ec530: @ 0x020ec530
 	movs r2, #0x64
 	bl func_020163cc
 	add r0, sp, #0xcc
-	bl func_02015f4c
+	bl WStr_Len
 	movs r1, #0x2e
 	lsls r3, r0, #1
 	add r2, sp, #0xcc
@@ -6742,7 +6742,7 @@ ov02_data_020ec530: @ 0x020ec530
 	ldr r0, ov02_data_020ec858 @ =0x020d38c0
 	ldr r0, [r0, r1]
 	add r1, sp, #0xbc
-	bl func_02016138
+	bl Time_Format
 	ldr r0, ov02_data_020ec85c @ =0x000004f4
 	ldr r1, [sp, #0x50]
 	adds r0, r4, r0

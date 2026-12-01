@@ -5535,7 +5535,7 @@ ov01_func_020e4d4c: @ 0x020e4d4c
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	add r1, sp, #8
-	bl func_02015d40
+	bl WStr_FromInt
 	ldr r0, [r4, #0x7c]
 	add r1, sp, #8
 	bl func_02051cb4
@@ -6469,7 +6469,7 @@ ov01_func_020e5450: @ 0x020e5450
 	ldr r0, [r0]
 	adds r1, #0x80
 	adds3 r2, r2, 2
-	bl func_0201537c
+	bl Sprite_SetCenter
 	movs r0, #0x80
 	subs r6, r0, r4
 	adds r0, r5, #0
@@ -6491,7 +6491,7 @@ ov01_func_020e5450: @ 0x020e5450
 	ldr r0, [r0]
 	adds r1, r6, #0
 	adds3 r2, r2, 2
-	bl func_0201537c
+	bl Sprite_SetCenter
 	adds r0, r5, #0
 	adds r0, #0xc0
 	ldr r0, [r0]
@@ -6517,7 +6517,7 @@ ov01_func_020e5450: @ 0x020e5450
 	ldr r0, [r0]
 	adds r1, r4, #0
 	adds3 r2, r2, 2
-	bl func_0201537c
+	bl Sprite_SetCenter
 .Lov01_020e5526:
 	adds r0, r5, #0
 	adds r0, #0xc4
@@ -6885,7 +6885,7 @@ ov01_data_020e57b4: @ 0x020e57b4
 	ldr r0, [r0]
 	adds r1, #0x80
 	adds3 r2, r2, 2
-	bl func_0201537c
+	bl Sprite_SetCenter
 	movs r0, #0x80
 	subs r6, r0, r4
 	adds r0, r5, #0
@@ -6907,7 +6907,7 @@ ov01_data_020e57b4: @ 0x020e57b4
 	ldr r0, [r0]
 	adds r1, r6, #0
 	adds3 r2, r2, 2
-	bl func_0201537c
+	bl Sprite_SetCenter
 	adds r0, r5, #0
 	adds r0, #0xc0
 	ldr r0, [r0]
@@ -6933,7 +6933,7 @@ ov01_data_020e57b4: @ 0x020e57b4
 	ldr r0, [r0]
 	adds r1, r4, #0
 	adds3 r2, r2, 2
-	bl func_0201537c
+	bl Sprite_SetCenter
 .Lov01_020e586a:
 	adds r0, r5, #0
 	adds r0, #0xc4

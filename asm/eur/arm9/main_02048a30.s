@@ -4590,7 +4590,7 @@ func_0204abfc: @ 0x0204abfc
 	bl func_02083910
 	add r0, sp, #0x18
 	add r1, sp, #0x24
-	bl func_02015f90
+	bl Str_ToWStr
 	add r0, sp, #0x24
 	movs r1, #2
 	bl func_0201629c

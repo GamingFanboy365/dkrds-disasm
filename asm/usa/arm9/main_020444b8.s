@@ -606,7 +606,7 @@ func_0204491c: @ 0x0204491c
 	adds r4, r2, #0
 	adds r6, r3, #0
 	add r1, sp, #0
-	bl func_02015d1c
+	bl Str_ToWStr
 	adds r0, r5, #0
 	add r1, sp, #0
 	adds r2, r4, #0
@@ -1533,7 +1533,7 @@ func_0204501c: @ 0x0204501c
 	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r6, #0
-	bl func_02015788
+	bl WString_Ctor
 	adds r6, r0, #0
 .L02045080:
 	adds r0, r6, #0
@@ -1605,7 +1605,7 @@ func_0204501c: @ 0x0204501c
 	cmp r6, #0
 	beq .L02045124
 	adds r0, r6, #0
-	bl func_02015840
+	bl WString_Dtor
 	adds r0, r6, #0
 	bl operator_delete
 .L02045124:
@@ -6868,7 +6868,7 @@ func_02047aa4: @ 0x02047aa4
 	movs r1, #0x80
 	movs r2, #0xa0
 	str r0, [r4, #0x54]
-	bl func_0201537c
+	bl Sprite_SetCenter
 .L02047ca8:
 	ldr r0, [r4, #0x58]
 	adds3 r0, r0, 1

@@ -1005,7 +1005,7 @@ func_02001720: @ 0x02001720
 	bl sym_020f0b20
 	ldr r0, data_02001780 @ =0x00004918
 	adds r0, r4, r0
-	bl func_020153d4
+	bl Sprite_RemoveAndClear
 	ldr r0, data_02001784 @ =0x00004914
 	ldr r0, [r4, r0]
 	ldr r1, [r0]

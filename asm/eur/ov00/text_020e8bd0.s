@@ -6310,7 +6310,7 @@ ov00_func_020ebbac: @ 0x020ebbac
 	str r0, [r4, #0x20]
 	movs r1, #0x80
 	movs r2, #0x70
-	bl func_02015560
+	bl Sprite_SetCenter
 	ldr r0, [r4, #0x28]
 	movs r1, #0
 	bl func_02012f80

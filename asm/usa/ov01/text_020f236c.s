@@ -389,7 +389,7 @@ ov01_func_020f2620: @ 0x020f2620
 	lsls r1, r1, #2
 	str r2, [r4, r1]
 	add r1, sp, #0x14
-	bl func_02015d40
+	bl WStr_FromInt
 	movs r5, #1
 	b .Lov01_020f2924
 .Lov01_020f2682:

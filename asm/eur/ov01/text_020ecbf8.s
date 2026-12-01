@@ -5966,14 +5966,14 @@ ov01_func_020ef9fc: @ 0x020ef9fc
 	adds r1, #8
 	ldr r1, [r5, r1]
 	movs r2, #0x4e
-	bl func_02015560
+	bl Sprite_SetCenter
 	movs r1, #0xb9
 	lsls r1, r1, #2
 	ldr r0, [r5, r1]
 	adds3 r1, r1, 4
 	ldr r1, [r5, r1]
 	movs r2, #0x76
-	bl func_02015560
+	bl Sprite_SetCenter
 	movs r0, #0xbd
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]

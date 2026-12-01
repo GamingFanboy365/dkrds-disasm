@@ -5055,7 +5055,7 @@ func_0203ed64: @ 0x0203ed64
 	muls r1, r7, r1
 	ldr r0, data_0203ee44 @ =0x020d1266
 	adds r1, r2, r1
-	bl func_02015cb4
+	bl WStr_Copy
 .L0203edb8:
 	ldr r0, data_0203ee40 @ =0x020d0c04
 	ldr r1, [r0, #0xc]
@@ -5118,7 +5118,7 @@ func_0203ed64: @ 0x0203ed64
 	ldr r2, data_0203ee3c @ =0x020d0ee0
 	muls r1, r7, r1
 	adds r1, r2, r1
-	bl func_02015cb4
+	bl WStr_Copy
 .L0203ee36:
 	add sp, #0x50
 	pop {r3, r4, r5, r6, r7, pc}

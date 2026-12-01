@@ -434,7 +434,7 @@ ov02_func_020fe7c4: @ 0x020fe7c4
 	str r0, [r5]
 	ldr r0, ov02_data_020fe8bc @ =0x02100edc
 	add r1, sp, #8
-	bl func_02015d1c
+	bl Str_ToWStr
 	movs r0, #0x12
 	ldrsh r1, [r4, r0]
 	ldrb r0, [r4, #0x15]

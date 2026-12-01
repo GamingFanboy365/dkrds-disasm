@@ -5067,13 +5067,13 @@ ov02_func_020efe10: @ 0x020efe10
 	ble .Lov02_020efe86
 	adds r0, r6, #0
 	add r1, sp, #8
-	bl func_02015f28
+	bl WStr_Copy
 	add r0, sp, #8
 	movs r1, #2
 	movs r2, #0x69
 	bl func_020163cc
 	add r0, sp, #8
-	bl func_02015f4c
+	bl WStr_Len
 	movs r2, #0x2e
 	lsls r3, r0, #1
 	add r1, sp, #8
@@ -5121,7 +5121,7 @@ ov02_func_020efe10: @ 0x020efe10
 	movs r1, #0x64
 	asrs r3, r3, #1
 	adds r2, r2, r3
-	bl func_02015560
+	bl Sprite_SetCenter
 	ldr r0, ov02_data_020effc4 @ =0x027e0bb4
 	adds r1, r5, #0
 	adds r1, #0xcc

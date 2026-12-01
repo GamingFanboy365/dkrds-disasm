@@ -6130,7 +6130,7 @@ ov00_func_020e9068: @ 0x020e9068
 	movs r1, #0x80
 	movs r2, #0x70
 	str r0, [r4, #0x20]
-	bl func_0201537c
+	bl Sprite_SetCenter
 	ldr r0, [r4, #0x28]
 	movs r1, #0
 	bl func_02012f84

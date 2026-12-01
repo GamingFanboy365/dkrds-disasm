@@ -4645,7 +4645,7 @@ func_02036aa4: @ 0x02036aa4
 	ldr r1, [r4, r2]
 	ldr r0, data_02036b1c @ =0x020d0ee0
 	adds r1, #0x18
-	bl func_02015cb4
+	bl WStr_Copy
 	movs r0, #1
 	pop {r3, r4, r5, pc}
 data_02036b10: @ 0x02036b10

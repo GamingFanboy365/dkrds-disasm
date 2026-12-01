@@ -37,15 +37,15 @@
 	.thumb_set func_02014924, 0x02014925
 	.thumb_set func_020149ac, 0x020149ad
 	.thumb_set func_02014e38, 0x02014e39
-	.thumb_set func_02015560, 0x02015561
+	.thumb_set Sprite_SetCenter, 0x02015561
 	.thumb_set func_020156c0, 0x020156c1
 	.thumb_set func_02015830, 0x02015831
-	.thumb_set func_020159d4, 0x020159d5
-	.thumb_set func_02015a8c, 0x02015a8d
+	.thumb_set WString_Ctor, 0x020159d5
+	.thumb_set WString_Dtor, 0x02015a8d
 	.thumb_set func_02015aa0, 0x02015aa1
-	.thumb_set func_02015f28, 0x02015f29
-	.thumb_set func_02015f64, 0x02015f65
-	.thumb_set func_02015fb4, 0x02015fb5
+	.thumb_set WStr_Copy, 0x02015f29
+	.thumb_set WStr_Cat, 0x02015f65
+	.thumb_set WStr_FromInt, 0x02015fb5
 	.thumb_set Text_Get, 0x020160d9
 	.thumb_set func_0201629c, 0x0201629d
 	.thumb_set func_020175b4, 0x020175b5

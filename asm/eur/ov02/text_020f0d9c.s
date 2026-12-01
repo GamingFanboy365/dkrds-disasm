@@ -173,7 +173,7 @@ ov02_func_020f0de4: @ 0x020f0de4
 	bl Text_Get
 	adds r1, r0, #0
 	add r0, sp, #8
-	bl func_020159d4
+	bl WString_Ctor
 	add r0, sp, #8
 	movs r1, #0xd8
 	adds r2, r4, #0
@@ -197,7 +197,7 @@ ov02_func_020f0de4: @ 0x020f0de4
 	movs r3, #1
 	bl func_020450e8
 	add r0, sp, #8
-	bl func_02015a8c
+	bl WString_Dtor
 .Lov02_020f0f60:
 	ldr r0, ov02_data_020f0fa8 @ =0x0000491c
 	movs r1, #2
@@ -457,7 +457,7 @@ ov02_func_020f1064: @ 0x020f1064
 	bl Text_Get
 	adds r1, r0, #0
 	add r0, sp, #8
-	bl func_020159d4
+	bl WString_Ctor
 	add r0, sp, #8
 	movs r1, #0xd8
 	adds r2, r4, #0
@@ -522,7 +522,7 @@ ov02_func_020f1064: @ 0x020f1064
 	str r1, [r5, r0]
 	bl func_0203ee08
 	add r0, sp, #8
-	bl func_02015a8c
+	bl WString_Dtor
 	add sp, #0xc
 	pop {r4, r5, pc}
 ov02_data_020f11f0: @ 0x020f11f0
@@ -1870,7 +1870,7 @@ ov02_func_020f1fe4: @ 0x020f1fe4
 	ldr r2, [r2]
 	bl func_0203e624
 	add r1, sp, #8
-	bl func_02016138
+	bl Time_Format
 	movs r0, #0x60
 	str r0, [sp]
 	movs r0, #1
@@ -1895,7 +1895,7 @@ ov02_func_020f2030: @ 0x020f2030
 	ldr r2, [r2]
 	bl func_0203e6ac
 	add r1, sp, #8
-	bl func_02016138
+	bl Time_Format
 	movs r0, #0x7d
 	str r0, [sp]
 	movs r0, #1
@@ -2680,7 +2680,7 @@ ov02_func_020f2a60: @ 0x020f2a60
 	adds r4, r0, #0
 	adds r0, #0x10
 	adds r6, r1, #0
-	bl func_02015f4c
+	bl WStr_Len
 	adds r7, r0, #0
 	adds r0, r4, #0
 	adds r0, #0x54
@@ -2734,7 +2734,7 @@ ov02_func_020f2a60: @ 0x020f2a60
 	beq .Lov02_020f2ade
 	adds r0, r4, #0
 	adds r0, #0x10
-	bl func_02015f4c
+	bl WStr_Len
 	cmp r7, r0
 	beq .Lov02_020f2b32
 .Lov02_020f2ade:
@@ -4846,7 +4846,7 @@ ov02_func_020f3ab8: @ 0x020f3ab8
 	adds r6, r0, #0
 	beq .Lov02_020f3b0a
 	adds r1, r7, #0
-	bl func_020159d4
+	bl WString_Ctor
 	adds r6, r0, #0
 .Lov02_020f3b0a:
 	adds r0, r6, #0
@@ -4973,7 +4973,7 @@ ov02_func_020f3ab8: @ 0x020f3ab8
 	cmp r6, #0
 	beq .Lov02_020f3c56
 	adds r0, r6, #0
-	bl func_02015a8c
+	bl WString_Dtor
 	adds r0, r6, #0
 	bl func_02020150
 	b .Lov02_020f3c56
