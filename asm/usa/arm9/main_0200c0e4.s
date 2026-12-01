@@ -4104,8 +4104,8 @@ data_0200e0c4: @ 0x0200e0c4
 data_0200e0c8: @ 0x0200e0c8
 	.word 0x020a2df0
 
-	thumb_func_start func_0200e0cc
-func_0200e0cc: @ 0x0200e0cc
+	thumb_func_start Asset_GetThunk
+Asset_GetThunk: @ 0x0200e0cc
 	ldr r3, data_0200e0d0 @ =0x0200e09d
 	bx r3
 data_0200e0d0: @ 0x0200e0d0
@@ -5830,7 +5830,7 @@ func_0200ecb0: @ 0x0200ecb0
 	sub sp, #4
 	adds r4, r0, #0
 	adds r0, r1, #0
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
 	adds r0, #0x78
@@ -7924,7 +7924,7 @@ func_0200fb70: @ 0x0200fb70
 	movs r0, #0x8e
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	movs r0, #0x22
 	lsls r0, r0, #4
@@ -8004,7 +8004,7 @@ func_0200fc10: @ 0x0200fc10
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	movs r0, #0x22
 	lsls r0, r0, #4
@@ -8319,7 +8319,7 @@ func_0200fe3c: @ 0x0200fe3c
 	adds r0, r5, #0
 	adds r1, r7, #0
 	adds r2, r4, #0
-	blx func_0206f1c0
+	blx MTX_MultVec43
 	adds3 r6, r6, 1
 	adds r4, #0xc
 	adds r5, #0xc
@@ -8381,8 +8381,8 @@ func_0200fe9c: @ 0x0200fe9c
 	pop {r3, r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	arm_func_start func_0200fec4
-func_0200fec4: @ 0x0200fec4
+	arm_func_start Math_Clamp
+Math_Clamp: @ 0x0200fec4
 	cmp r0, r1
 	blt .L0200fed8
 	cmp r0, r2

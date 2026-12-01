@@ -99,7 +99,7 @@ ov00_func_020ea2f0: @ 0x020ea2f0
 	adds r0, r3, r4
 	adds r1, r6, r1
 	adds r2, r0, #0
-	blx func_0206f1c0
+	blx MTX_MultVec43
 	movs r0, #2
 	ldr r1, [r5, r4]
 	lsls r0, r0, #0xa
@@ -128,7 +128,7 @@ ov00_func_020ea330: @ 0x020ea330
 	adds r0, r2, r3
 	adds r1, r2, r1
 	adds r2, r2, r3
-	blx func_0206f1c0
+	blx MTX_MultVec43
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
@@ -265,7 +265,7 @@ ov00_func_020ea430: @ 0x020ea430
 	adds r0, #0xec
 	str r1, [r0]
 	ldr r0, ov00_data_020ea4d4 @ =0x00000e59
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	movs r0, #0x43
 	lsls r0, r0, #2
@@ -1427,7 +1427,7 @@ ov00_func_020ead10: @ 0x020ead10
 	ldr r0, [r0]
 	ldr r2, ov00_data_020eae28 @ =0x00000b33
 	movs r1, #0
-	blx func_0200fec4
+	blx Math_Clamp
 	adds r1, r5, #0
 	adds r1, #0xf4
 	str r0, [r1]
@@ -3686,7 +3686,7 @@ ov00_func_020ebeb0: @ 0x020ebeb0
 	bl VEC_Subtract
 	add r0, sp, #0x10
 	adds r1, r0, #0
-	blx func_0206f578
+	blx VEC_Normalize
 	movs r1, #0x46
 	lsls r1, r1, #2
 	ldr r2, ov00_data_020ec01c @ =0x00000b33
@@ -3702,7 +3702,7 @@ ov00_func_020ebeb0: @ 0x020ebeb0
 	add r1, sp, #0x10
 	adds r2, r4, #0
 	adds r3, r5, #0
-	blx func_0206f7bc
+	blx VEC_MultAdd
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 .Lov00_020ebefc:
@@ -4694,7 +4694,7 @@ ov00_func_020ec654: @ 0x020ec654
 	adds r0, r5, r0
 	adds r1, #0x20
 	add r2, sp, #0x28
-	bl func_0206f3f4
+	bl VEC_Add
 	ldr r0, ov00_data_020ec820 @ =0x027e0bec
 	movs r3, #0x49
 	ldr r0, [r0]
@@ -4747,7 +4747,7 @@ ov00_func_020ec654: @ 0x020ec654
 	lsls r1, r1, #2
 	add r0, sp, #0x1c
 	adds r1, r5, r1
-	blx func_0206f458
+	blx VEC_DotProduct
 	asrs r1, r0, #0x1f
 	eors r0, r1
 	subs r0, r0, r1
@@ -4762,7 +4762,7 @@ ov00_func_020ec654: @ 0x020ec654
 .Lov00_020ec764:
 	add r0, sp, #0x1c
 	add r1, sp, #0x10
-	blx func_0206f458
+	blx VEC_DotProduct
 	ldr r1, ov00_data_020ec82c @ =0x0000099a
 	cmp r0, r1
 	ble .Lov00_020ec77e
@@ -4776,7 +4776,7 @@ ov00_func_020ec654: @ 0x020ec654
 	lsls r0, r0, #2
 	adds r0, r5, r0
 	add r1, sp, #0x1c
-	blx func_0206f458
+	blx VEC_DotProduct
 	asrs r1, r0, #0x1f
 	eors r0, r1
 	subs r0, r0, r1
@@ -4800,7 +4800,7 @@ ov00_func_020ec654: @ 0x020ec654
 	adds r2, r5, r3
 	add r1, sp, #4
 	adds r3, r5, r3
-	blx func_0206f7bc
+	blx VEC_MultAdd
 	movs r1, #0x61
 	ldr r0, [r5, #0x20]
 	lsls r1, r1, #2
@@ -4931,7 +4931,7 @@ ov00_func_020ec844: @ 0x020ec844
 	adds r1, r5, #0
 	adds r1, #0x20
 	adds r2, r1, #0
-	bl func_0206f3f4
+	bl VEC_Add
 .Lov00_020ec8be:
 	movs r0, #0x47
 	lsls r0, r0, #2
@@ -5197,7 +5197,7 @@ ov00_func_020ec98c: @ 0x020ec98c
 	adds r0, #0x84
 	ldr r0, [r0]
 	ldr r0, [r0, #0x18]
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	movs r0, #0xb7
 	lsls r0, r0, #2
@@ -5221,7 +5221,7 @@ ov00_func_020ec98c: @ 0x020ec98c
 	adds r0, #0x84
 	ldr r5, [r0]
 	ldr r0, [r5, #0x10]
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r0, #0x28
@@ -7554,7 +7554,7 @@ ov00_func_020edb50: @ 0x020edb50
 	lsls r0, r0, #5
 	subs r0, r2, r0
 	movs r1, #0
-	blx func_0200fec4
+	blx Math_Clamp
 	adds r1, r0, #0
 	ldr r0, ov00_data_020ede1c @ =0x000007ac
 	bne .Lov00_020edd86

@@ -21,8 +21,8 @@ func_02044868: @ 0x02044868
 data_02044884: @ 0x02044884
 	.word 0x00000538
 
-	thumb_func_start func_02044888
-func_02044888: @ 0x02044888
+	thumb_func_start Sound_PlayPress
+Sound_PlayPress: @ 0x02044888
 	push {r3, lr}
 	movs r1, #1
 	ldr r0, data_0204489c @ =0x0000011d
@@ -7399,7 +7399,7 @@ func_02048304: @ 0x02048304
 	ldr r0, [r0]
 	movs r1, #0
 	lsls r2, r2, #0xc
-	blx func_0200feb8
+	blx Math_Clamp
 	adds r1, r4, #0
 	adds r1, #0xb8
 	str r0, [r1]
@@ -7423,7 +7423,7 @@ func_02048304: @ 0x02048304
 	adds r0, r5, r0
 	movs r1, #0
 	lsls r2, r2, #0xc
-	blx func_0200feb8
+	blx Math_Clamp
 	adds r1, r0, #0
 	adds r0, r4, #0
 	adds r0, #0x9c

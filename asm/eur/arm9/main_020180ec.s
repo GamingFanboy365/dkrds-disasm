@@ -2928,7 +2928,7 @@ func_0201960c: @ 0x0201960c
 	orrs r0, r1
 	beq .L02019682
 	add r0, sp, #0
-	blx func_02070c08
+	blx VEC_Mag
 	adds r1, r0, #0
 	movs r0, #0xa0
 	bl func_02070970
@@ -4420,7 +4420,7 @@ func_02019f4c: @ 0x02019f4c
 	ldr r1, [sp, #4]
 	adds3 r0, r0, 4
 	add r2, sp, #8
-	blx func_0207072c
+	blx MTX_Concat43
 	movs r0, #0x2f
 	bl func_020200bc
 	ldr r1, [sp]
@@ -4944,7 +4944,7 @@ func_0201a234: @ 0x0201a234
 	adds r0, r2, r7
 	adds r1, r2, r1
 	adds r2, r2, r7
-	blx func_0207072c
+	blx MTX_Concat43
 .L0201a428:
 	ldr r0, [sp, #4]
 	ldr r1, [r5]
@@ -4980,7 +4980,7 @@ func_0201a234: @ 0x0201a234
 	adds r1, r5, #0
 	adds r1, #0x20
 	adds r2, r0, #0
-	blx func_0207072c
+	blx MTX_Concat43
 	ldr r3, [r5]
 	movs r2, #0xa
 	ldrsh r3, [r3, r2]
@@ -5008,7 +5008,7 @@ func_0201a234: @ 0x0201a234
 	adds r1, r7, #0
 	adds r0, r2, r6
 	adds r2, r2, r6
-	blx func_0207072c
+	blx MTX_Concat43
 .L0201a4aa:
 	ldr r0, [r5]
 	movs r1, #6
@@ -5023,7 +5023,7 @@ func_0201a234: @ 0x0201a234
 	adds r1, r5, #0
 	adds r1, #0x20
 	adds r2, r0, #0
-	blx func_020708b0
+	blx MTX_MultVec43
 .L0201a4c6:
 	ldr r0, [r5]
 	movs r1, #8

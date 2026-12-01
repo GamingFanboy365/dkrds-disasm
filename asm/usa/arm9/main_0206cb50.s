@@ -4275,8 +4275,8 @@ func_0206eb60: @ 0x0206eb60
 	str r0, [r6, #0x2c]
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0206ec0c
-func_0206ec0c: @ 0x0206ec0c
+	thumb_func_start MTX_Scale43_
+MTX_Scale43_: @ 0x0206ec0c
 	stm r0!, {r1}
 	movs r1, #0
 	str r3, [r0, #0x1c]
@@ -4306,8 +4306,8 @@ func_0206ec24: @ 0x0206ec24
 	str r0, [r4, #0x2c]
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0206ec58
-func_0206ec58: @ 0x0206ec58
+	thumb_func_start MTX_RotX43_
+MTX_RotX43_: @ 0x0206ec58
 	str r1, [r0, #0x14]
 	rsbs r1, r1, #0
 	str r1, [r0, #0x1c]
@@ -4325,8 +4325,8 @@ func_0206ec58: @ 0x0206ec58
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206ec78
-func_0206ec78: @ 0x0206ec78
+	thumb_func_start MTX_RotY43_
+MTX_RotY43_: @ 0x0206ec78
 	str r1, [r0, #0x18]
 	movs r3, #0
 	stm r0!, {r2, r3}
@@ -4342,8 +4342,8 @@ func_0206ec78: @ 0x0206ec78
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206ec94
-func_0206ec94: @ 0x0206ec94
+	thumb_func_start MTX_RotZ43_
+MTX_RotZ43_: @ 0x0206ec94
 	stm r0!, {r2}
 	movs r3, #0
 	stm r0!, {r1, r3}
@@ -4590,8 +4590,8 @@ func_0206ecb0: @ 0x0206ecb0
 	add sp, sp, #0x5c
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_0206f03c
-func_0206f03c: @ 0x0206f03c
+	arm_func_start MTX_Concat43
+MTX_Concat43: @ 0x0206f03c
 	push {r4, r5, r6, r7, r8, sb, sl, fp, ip, lr}
 	ldm r1, {r3, r4, r5, r6, r7, r8, sb, sl, fp}
 	push {sb, sl, fp}
@@ -4690,8 +4690,8 @@ func_0206f03c: @ 0x0206f03c
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, ip, lr}
 	bx lr
 
-	arm_func_start func_0206f1c0
-func_0206f1c0: @ 0x0206f1c0
+	arm_func_start MTX_MultVec43
+MTX_MultVec43: @ 0x0206f1c0
 	push {r4, r5, r6, r7, r8}
 	ldm r0, {r0, r3, r4}
 	ldr r7, [r1, #0x18]
@@ -4971,8 +4971,8 @@ data_0206f3ec: @ 0x0206f3ec
 data_0206f3f0: @ 0x0206f3f0
 	.word 0x040002a8
 
-	thumb_func_start func_0206f3f4
-func_0206f3f4: @ 0x0206f3f4
+	thumb_func_start VEC_Add
+VEC_Add: @ 0x0206f3f4
 	push {r3, r4}
 	ldr r4, [r0]
 	ldr r3, [r1]
@@ -5009,8 +5009,8 @@ VEC_Subtract: @ 0x0206f414
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206f434
-func_0206f434: @ 0x0206f434
+	thumb_func_start VecFx16_Add
+VecFx16_Add: @ 0x0206f434
 	push {r3, r4}
 	movs r3, #0
 	ldrsh r4, [r0, r3]
@@ -5030,8 +5030,8 @@ func_0206f434: @ 0x0206f434
 	pop {r3, r4}
 	bx lr
 
-	arm_func_start func_0206f458
-func_0206f458: @ 0x0206f458
+	arm_func_start VEC_DotProduct
+VEC_DotProduct: @ 0x0206f458
 	push {r4, lr}
 	ldr r3, [r0, #4]
 	ldr r2, [r1, #4]
@@ -5048,8 +5048,8 @@ func_0206f458: @ 0x0206f458
 	orr r0, r0, r1, lsl #20
 	pop {r4, pc}
 
-	arm_func_start func_0206f494
-func_0206f494: @ 0x0206f494
+	arm_func_start VEC_CrossProduct
+VEC_CrossProduct: @ 0x0206f494
 	push {r4, r5, r6, r7, r8, lr}
 	ldm r0, {r5, lr}
 	ldr r6, [r1, #8]
@@ -5084,8 +5084,8 @@ func_0206f494: @ 0x0206f494
 	str r1, [r2, #8]
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_0206f518
-func_0206f518: @ 0x0206f518
+	arm_func_start VEC_Mag
+VEC_Mag: @ 0x0206f518
 	ldr r1, [r0, #4]
 	ldr r2, [r0]
 	smull ip, r3, r1, r1
@@ -5114,8 +5114,8 @@ data_0206f570: @ 0x0206f570
 data_0206f574: @ 0x0206f574
 	.word 0x040002b4
 
-	arm_func_start func_0206f578
-func_0206f578: @ 0x0206f578
+	arm_func_start VEC_Normalize
+VEC_Normalize: @ 0x0206f578
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldr r2, [r0, #4]
 	ldr r3, [r0]
@@ -5192,8 +5192,8 @@ data_0206f688: @ 0x0206f688
 data_0206f68c: @ 0x0206f68c
 	.word 0x040002a0
 
-	arm_func_start func_0206f690
-func_0206f690: @ 0x0206f690
+	arm_func_start VecFx16_Normalize
+VecFx16_Normalize: @ 0x0206f690
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldrsh r5, [r0]
 	ldrsh r2, [r0, #2]
@@ -5275,8 +5275,8 @@ data_0206f7b4: @ 0x0206f7b4
 data_0206f7b8: @ 0x0206f7b8
 	.word 0x040002a0
 
-	arm_func_start func_0206f7bc
-func_0206f7bc: @ 0x0206f7bc
+	arm_func_start VEC_MultAdd
+VEC_MultAdd: @ 0x0206f7bc
 	push {r4, lr}
 	ldr r4, [r1]
 	ldr lr, [r2]
@@ -5301,8 +5301,8 @@ func_0206f7bc: @ 0x0206f7bc
 	str r0, [r3, #8]
 	pop {r4, pc}
 
-	arm_func_start func_0206f818
-func_0206f818: @ 0x0206f818
+	arm_func_start VEC_Distance
+VEC_Distance: @ 0x0206f818
 	push {r4, lr}
 	ldr r3, [r0, #4]
 	ldr r2, [r1, #4]

@@ -2087,7 +2087,7 @@ func_02020f04: @ 0x02020f04
 	adds r1, r4, #0
 	strh r0, [r4, #2]
 	adds r0, r4, #0
-	blx func_02070d80
+	blx VecFx16_Normalize
 	movs r0, #0
 	ldrsh r1, [r4, r0]
 	ldr r0, [sp]
@@ -6036,7 +6036,7 @@ func_02022e08: @ 0x02022e08
 	blx FX_Mul
 	movs r1, #1
 	movs r2, #7
-	blx func_0200feb8
+	blx Math_Clamp
 	adds r1, r7, #0
 	adds r1, #0xf4
 	str r0, [r1]

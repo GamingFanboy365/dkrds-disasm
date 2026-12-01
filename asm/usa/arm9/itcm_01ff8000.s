@@ -248,7 +248,7 @@ Anim_SamplePose: @ 0x01ff821c
 	smlabb r1, r2, r1, r0
 	ldr r0, [sp, #8]
 	mov r2, sb
-	bl func_0206f03c
+	bl MTX_Concat43
 .L01ff83a8:
 	cmp r8, #0
 	beq .L01ff83d0
@@ -304,7 +304,7 @@ Anim_SamplePose: @ 0x01ff821c
 	smlabb r1, r2, r1, r0
 	mov r0, r5
 	mov r2, r4
-	bl func_0206f03c
+	bl MTX_Concat43
 .L01ff8478:
 	cmp r8, #0
 	beq .L01ff84a0
@@ -486,11 +486,11 @@ func_01ff868c: @ 0x01ff868c
 	str r8, [sp]
 	str r3, [sp, #4]
 	str r2, [sp, #8]
-	bl func_0206f458
+	bl VEC_DotProduct
 	mov r8, r0
 	add r0, sp, #0
 	add r1, sp, #0x30
-	bl func_0206f458
+	bl VEC_DotProduct
 	sub r0, r8, r0
 	cmp r0, r4
 	addgt sp, sp, #0x3c
@@ -500,7 +500,7 @@ func_01ff868c: @ 0x01ff868c
 	add r3, sp, #0x24
 	mov r2, r5
 	rsb r0, r0, #0
-	bl func_0206f7bc
+	bl VEC_MultAdd
 	add r2, sp, #0x24
 	mov r0, r7
 	mov r1, r6
@@ -584,7 +584,7 @@ func_01ff8838: @ 0x01ff8838
 	ldr r2, [sp]
 	ldrsh r2, [r2, #6]
 	str r2, [sp, #0x48]
-	bl func_0206f458
+	bl VEC_DotProduct
 	cmp r0, #0
 	addge sp, sp, #0x4c
 	movge r0, #0
@@ -607,11 +607,11 @@ func_01ff8838: @ 0x01ff8838
 	str r4, [sp, #0x1c]
 	str r3, [sp, #0x20]
 	str r2, [sp, #0x24]
-	bl func_0206f458
+	bl VEC_DotProduct
 	str r0, [sp, #0xc]
 	add r1, sp, #0x40
 	mov r0, sl
-	bl func_0206f458
+	bl VEC_DotProduct
 	ldr r1, [sp, #0xc]
 	subs r0, r0, r1
 	addmi sp, sp, #0x4c
@@ -619,7 +619,7 @@ func_01ff8838: @ 0x01ff8838
 	popmi {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	add r1, sp, #0x40
 	add r0, sl, #0xc
-	bl func_0206f458
+	bl VEC_DotProduct
 	ldr r1, [sp, #0xc]
 	ldr r2, [sl, #0x24]
 	sub r0, r0, r1
@@ -683,10 +683,10 @@ func_01ff8838: @ 0x01ff8838
 	add r1, sl, #0x18
 	mov r2, sl
 	add r3, sp, #0x10
-	bl func_0206f7bc
+	bl VEC_MultAdd
 	add r0, sp, #0x10
 	add r1, sp, #0x40
-	bl func_0206f458
+	bl VEC_DotProduct
 	ldr r1, [sp, #0xc]
 	sub r1, r0, r1
 	ldr r0, [sl, #0x24]
@@ -1371,7 +1371,7 @@ func_01ff92fc: @ 0x01ff92fc
 	mov r2, r6
 	mov r3, r6
 	mov r0, #8
-	bl func_0206f7bc
+	bl VEC_MultAdd
 .L01ff93d4:
 	cmp r5, #0
 	beq .L01ff93f4
@@ -4142,23 +4142,23 @@ func_01ffb6b8: @ 0x01ffb6b8
 	add r0, sp, #0
 	mov r1, r5
 	mov r2, r4
-	blx func_0206ec78
+	blx MTX_RotY43_
 	add r0, sp, #0x30
 	mov r1, sl
 	mov r2, sb
-	blx func_0206ec58
+	blx MTX_RotX43_
 	add r0, sp, #0x60
 	mov r1, r7
 	mov r2, r6
-	blx func_0206ec94
+	blx MTX_RotZ43_
 	add r0, sp, #0x60
 	add r1, sp, #0
 	add r2, sp, #0
-	bl func_0206f03c
+	bl MTX_Concat43
 	add r0, sp, #0
 	add r1, sp, #0x30
 	mov r2, r8
-	bl func_0206f03c
+	bl MTX_Concat43
 	add sp, sp, #0x90
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, ip, lr}
 	bx lr
@@ -4369,7 +4369,7 @@ func_01ffbc4c: @ 0x01ffbc4c
 	mov r6, r0
 	mov r5, r1
 	mov r4, r2
-	bl func_0206f458
+	bl VEC_DotProduct
 	add r2, sp, #0
 	mov r1, r6
 	lsl r0, r0, #1

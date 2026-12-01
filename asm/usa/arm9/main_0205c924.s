@@ -3311,7 +3311,7 @@ func_0205e28c: @ 0x0205e28c
 	lsls r1, r1, #0xc
 	bl func_02020958
 	ldr r0, data_0205e2f4 @ =0x00000925
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_02020658

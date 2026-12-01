@@ -1617,18 +1617,18 @@ func_0207179c: @ 0x0207179c
 	str r0, [sp, #0x28]
 	add r0, sp, #0x20
 	adds r1, r0, #0
-	blx func_0206f578
+	blx VEC_Normalize
 	adds r0, r7, #0
 	add r1, sp, #0x20
 	add r2, sp, #0x14
-	blx func_0206f494
+	blx VEC_CrossProduct
 	add r0, sp, #0x14
 	adds r1, r0, #0
-	blx func_0206f578
+	blx VEC_Normalize
 	add r0, sp, #0x20
 	add r1, sp, #0x14
 	add r2, sp, #8
-	blx func_0206f494
+	blx VEC_CrossProduct
 	ldr r0, [sp]
 	cmp r0, #0
 	beq .L02071816
@@ -1657,16 +1657,16 @@ func_0207179c: @ 0x0207179c
 .L02071816:
 	adds r0, r6, #0
 	add r1, sp, #0x14
-	blx func_0206f458
+	blx VEC_DotProduct
 	rsbs r0, r0, #0
 	str r0, [sp, #4]
 	adds r0, r6, #0
 	add r1, sp, #8
-	blx func_0206f458
+	blx VEC_DotProduct
 	rsbs r7, r0, #0
 	adds r0, r6, #0
 	add r1, sp, #0x20
-	blx func_0206f458
+	blx VEC_DotProduct
 	ldr r1, [sp]
 	rsbs r0, r0, #0
 	cmp r1, #0

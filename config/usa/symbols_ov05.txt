@@ -108,7 +108,7 @@ ov05_func_02103dac 0x02103dac thumb
 gpiDeleteBuddy 0x02103dc0 thumb
 gpiAppendCharToBuffer 0x02103ef0 thumb
 gpiAppendStringToBufferLen 0x02103f54 thumb
-ov05_func_0210400c 0x0210400c thumb
+gpiAppendStringToBuffer 0x0210400c thumb
 ov05_func_02104028 0x02104028 thumb
 ov05_func_0210404c 0x0210404c thumb
 ov05_func_021040e8 0x021040e8 thumb

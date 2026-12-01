@@ -96,7 +96,7 @@ ov02_func_020e62cc: @ 0x020e62cc
 	ldr r2, [r2, #4]
 	lsls r1, r1, #2
 	lsls r2, r2, #2
-	blx func_0200fec4
+	blx Math_Clamp
 	str r0, [r5, #0x64]
 	adds r0, r5, #0
 	str r0, [sp, #0xc]
@@ -7307,7 +7307,7 @@ ov02_func_020e9fa0: @ 0x020e9fa0
 	bl func_020440b4
 	b .Lov02_020ea036
 .Lov02_020ea022:
-	bl func_02044070
+	bl Sound_PlayPress
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl ov02_func_020ea0e0
@@ -7350,7 +7350,7 @@ ov02_func_020e9fa0: @ 0x020e9fa0
 	beq .Lov02_020ea092
 	adds r0, r5, #0
 	bl ov02_func_020ea0e0
-	bl func_02044070
+	bl Sound_PlayPress
 	b .Lov02_020ea092
 .Lov02_020ea07c:
 	movs r2, #0x80
@@ -7361,7 +7361,7 @@ ov02_func_020e9fa0: @ 0x020e9fa0
 	beq .Lov02_020ea092
 	adds r0, r5, #0
 	bl ov02_func_020ea0e0
-	bl func_02044070
+	bl Sound_PlayPress
 .Lov02_020ea092:
 	movs r1, #0x6f
 	lsls r1, r1, #4

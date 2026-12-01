@@ -169,8 +169,8 @@
 	.thumb_set func_0200fa90, 0x0200fa91
 	.thumb_set func_0200fa98, 0x0200fa99
 	.thumb_set func_0200faac, 0x0200faad
-	.set func_0200feb8, 0x0200feb8
-	.type func_0200feb8, %function
+	.set Math_Clamp, 0x0200feb8
+	.type Math_Clamp, %function
 	.set func_0200fed4, 0x0200fed4
 	.type func_0200fed4, %function
 	.thumb_set func_020101b4, 0x020101b5
@@ -495,7 +495,7 @@
 	.thumb_set func_02043f04, 0x02043f05
 	.thumb_set func_020441bc, 0x020441bd
 	.thumb_set func_02044340, 0x02044341
-	.thumb_set func_02044888, 0x02044889
+	.thumb_set Sound_PlayPress, 0x02044889
 	.thumb_set func_020448a0, 0x020448a1
 	.thumb_set func_020448b8, 0x020448b9
 	.thumb_set func_020448cc, 0x020448cd
@@ -566,28 +566,28 @@
 	.thumb_set func_0205abe4, 0x0205abe5
 	.thumb_set func_0205ac20, 0x0205ac21
 	.thumb_set func_0205ac40, 0x0205ac41
-	.thumb_set func_020702fc, 0x020702fd
-	.thumb_set func_02070384, 0x02070385
-	.set func_0207072c, 0x0207072c
-	.type func_0207072c, %function
-	.set func_020708b0, 0x020708b0
-	.type func_020708b0, %function
+	.thumb_set MTX_Scale43_, 0x020702fd
+	.thumb_set MTX_RotZ43_, 0x02070385
+	.set MTX_Concat43, 0x0207072c
+	.type MTX_Concat43, %function
+	.set MTX_MultVec43, 0x020708b0
+	.type MTX_MultVec43, %function
 	.thumb_set func_02070964, 0x02070965
 	.thumb_set func_02070a28, 0x02070a29
 	.thumb_set func_02070a50, 0x02070a51
-	.thumb_set func_02070ae4, 0x02070ae5
+	.thumb_set VEC_Add, 0x02070ae5
 	.thumb_set VEC_Subtract, 0x02070b05
-	.thumb_set func_02070b24, 0x02070b25
-	.set func_02070b48, 0x02070b48
-	.type func_02070b48, %function
-	.set func_02070b84, 0x02070b84
-	.type func_02070b84, %function
-	.set func_02070c08, 0x02070c08
-	.type func_02070c08, %function
-	.set func_02070c68, 0x02070c68
-	.type func_02070c68, %function
-	.set func_02070eac, 0x02070eac
-	.type func_02070eac, %function
+	.thumb_set VecFx16_Add, 0x02070b25
+	.set VEC_DotProduct, 0x02070b48
+	.type VEC_DotProduct, %function
+	.set VEC_CrossProduct, 0x02070b84
+	.type VEC_CrossProduct, %function
+	.set VEC_Mag, 0x02070c08
+	.type VEC_Mag, %function
+	.set VEC_Normalize, 0x02070c68
+	.type VEC_Normalize, %function
+	.set VEC_MultAdd, 0x02070eac
+	.type VEC_MultAdd, %function
 	.thumb_set func_02070f84, 0x02070f85
 	.thumb_set func_02071028, 0x02071029
 	.set FX_Mul, 0x0207112c

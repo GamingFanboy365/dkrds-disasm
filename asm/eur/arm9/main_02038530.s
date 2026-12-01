@@ -521,11 +521,11 @@ func_020387b4: @ 0x020387b4
 .L0203893c:
 	add r0, sp, #0x5c
 	adds r1, r0, #0
-	blx func_02070c68
+	blx VEC_Normalize
 .L02038944:
 	add r0, sp, #0x2c
 	add r1, sp, #0x5c
-	blx func_02070b48
+	blx VEC_DotProduct
 	ldr r1, [sp, #0xc]
 	adds r2, r1, #0
 	muls r2, r5, r2
@@ -932,7 +932,7 @@ func_02038bf0: @ 0x02038bf0
 	adds r0, r4, #0
 	adds r0, #0x20
 	add r1, sp, #0x10
-	blx func_02070f08
+	blx VEC_Distance
 	b .L02038c76
 .L02038c74:
 	ldr r0, data_02038d3c @ =0x7fffffff
@@ -2713,7 +2713,7 @@ func_020399d0: @ 0x020399d0
 	adds r4, r0, #0
 	adds r0, #0x20
 	add r2, sp, #0
-	bl func_02070ae4
+	bl VEC_Add
 	ldr r0, data_02039a40 @ =0x000004e4
 	add r1, sp, #0
 	adds r0, r4, r0
@@ -2722,7 +2722,7 @@ func_020399d0: @ 0x020399d0
 	ldr r1, data_02039a44 @ =0x020d3500
 	adds r0, #0x20
 	add r2, sp, #0
-	bl func_02070ae4
+	bl VEC_Add
 	ldr r0, data_02039a40 @ =0x000004e4
 	add r1, sp, #0
 	adds r0, r4, r0
@@ -3290,7 +3290,7 @@ func_0203a254: @ 0x0203a254
 	lsls r0, r0, #0xb
 	adds r2, #0x20
 	add r3, sp, #0xc
-	blx func_02070eac
+	blx VEC_MultAdd
 	movs r0, #2
 	ldr r1, [sp, #0x10]
 	lsls r0, r0, #0xa
@@ -3918,13 +3918,13 @@ func_0203a628: @ 0x0203a628
 	subs r2, #0x70
 	adds r1, #0x20
 	adds r2, r4, r2
-	bl func_02070ae4
+	bl VEC_Add
 	ldr r2, data_0203a7e4 @ =0x00000528
 	adds r0, r4, r2
 	subs r2, #0x7c
 	adds r1, r4, r2
 	adds r2, r4, r2
-	bl func_02070ae4
+	bl VEC_Add
 	ldr r0, data_0203a7ec @ =0x020d350c
 	add r1, sp, #0x34
 	add r2, sp, #0x1c
@@ -3934,13 +3934,13 @@ func_0203a628: @ 0x0203a628
 	add r0, sp, #0x1c
 	adds r1, #0x20
 	adds r2, r4, r2
-	bl func_02070ae4
+	bl VEC_Add
 	movs r2, #0x4f
 	lsls r2, r2, #4
 	adds r1, r4, r2
 	add r0, sp, #0x1c
 	adds r2, r4, r2
-	bl func_02070ae4
+	bl VEC_Add
 	ldr r0, data_0203a7f4 @ =0x020d3500
 	add r1, sp, #0x34
 	add r2, sp, #0x10
@@ -3950,13 +3950,13 @@ func_0203a628: @ 0x0203a628
 	add r0, sp, #0x10
 	adds r1, #0x20
 	adds r2, r4, r2
-	bl func_02070ae4
+	bl VEC_Add
 	movs r2, #0x15
 	lsls r2, r2, #6
 	adds r1, r4, r2
 	add r0, sp, #0x10
 	adds r2, r4, r2
-	bl func_02070ae4
+	bl VEC_Add
 	ldr r0, data_0203a7fc @ =0x00000708
 	adds r0, r4, r0
 	bl AnimPlayer_Advance
@@ -4185,7 +4185,7 @@ func_0203a944: @ 0x0203a944
 	str r0, [r1]
 	add r0, sp, #0x28
 	add r1, sp, #0x34
-	blx func_02070b48
+	blx VEC_DotProduct
 	adds r1, r0, #0
 	adds r0, r4, #0
 	adds r0, #0xf4
@@ -4216,7 +4216,7 @@ func_0203a944: @ 0x0203a944
 	blx func_02070178
 	add r0, sp, #0x40
 	add r1, sp, #0x34
-	blx func_02070b48
+	blx VEC_DotProduct
 	adds r4, #0xec
 	str r0, [r4]
 	add sp, #0x4c
@@ -6421,7 +6421,7 @@ func_0203b9fc: @ 0x0203b9fc
 	add r0, sp, #0xc
 	add r1, sp, #0
 	adds r2, r4, #0
-	bl func_02070ae4
+	bl VEC_Add
 	adds r0, r5, #0
 	adds r1, r5, #0
 	adds r0, #0xc
@@ -6436,7 +6436,7 @@ func_0203b9fc: @ 0x0203b9fc
 	add r0, sp, #0xc
 	add r1, sp, #0
 	adds r2, r6, #0
-	bl func_02070ae4
+	bl VEC_Add
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
 
@@ -6460,7 +6460,7 @@ func_0203ba50: @ 0x0203ba50
 	add r0, sp, #0xc
 	add r1, sp, #0
 	adds r2, r4, #0
-	bl func_02070ae4
+	bl VEC_Add
 	adds r0, r5, #0
 	adds r1, r5, #0
 	adds r0, #0xc
@@ -6475,7 +6475,7 @@ func_0203ba50: @ 0x0203ba50
 	add r0, sp, #0xc
 	add r1, sp, #0
 	adds r2, r6, #0
-	bl func_02070ae4
+	bl VEC_Add
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
 
@@ -6527,7 +6527,7 @@ func_0203baa4: @ 0x0203baa4
 	movs r2, #1
 	ldr r1, data_0203bb40 @ =0xfffff000
 	lsls r2, r2, #0xc
-	blx func_0200feb8
+	blx Math_Clamp
 	adds r5, r0, #0
 	asrs r2, r5, #0x1f
 	adds r1, r5, #0
@@ -7581,12 +7581,12 @@ func_0203c25c: @ 0x0203c25c
 	str r0, [sp, #0x10]
 	ldr r1, [sp]
 	add r0, sp, #8
-	blx func_02070b48
+	blx VEC_DotProduct
 	add r2, sp, #8
 	ldr r1, [sp]
 	rsbs r0, r0, #0
 	adds r3, r2, #0
-	blx func_02070eac
+	blx VEC_MultAdd
 	adds r0, r5, #0
 	adds r0, #0xc1
 	ldrb r0, [r0]
@@ -7599,12 +7599,12 @@ func_0203c25c: @ 0x0203c25c
 	bne .L0203c320
 	ldr r1, [sp]
 	adds r0, r6, #0
-	blx func_02070b48
+	blx VEC_DotProduct
 	ldr r1, [sp]
 	rsbs r0, r0, #0
 	adds r2, r6, #0
 	adds r3, r6, #0
-	blx func_02070eac
+	blx VEC_MultAdd
 	adds r0, r7, #0
 	blx func_01ffbba4
 	cmp r0, #0
@@ -7648,7 +7648,7 @@ func_0203c25c: @ 0x0203c25c
 	ldr r0, [sp, #4]
 	ldr r2, [sp, #0x2c]
 	add r1, sp, #8
-	bl func_02070ae4
+	bl VEC_Add
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46

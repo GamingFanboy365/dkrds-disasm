@@ -175,3 +175,21 @@
 0x02081cb4 __msl_assertion_failed
 0x02084750 strlen
 0x0208c744 __register_global_object
+# propagated from usa arm9 by fingerprint
+0x0200feb8 Math_Clamp
+0x02044888 Sound_PlayPress
+0x020702fc MTX_Scale43_
+0x02070348 MTX_RotX43_
+0x02070368 MTX_RotY43_
+0x02070384 MTX_RotZ43_
+0x0207072c MTX_Concat43
+0x020708b0 MTX_MultVec43
+0x02070ae4 VEC_Add
+0x02070b24 VecFx16_Add
+0x02070b48 VEC_DotProduct
+0x02070b84 VEC_CrossProduct
+0x02070c08 VEC_Mag
+0x02070c68 VEC_Normalize
+0x02070d80 VecFx16_Normalize
+0x02070eac VEC_MultAdd
+0x02070f08 VEC_Distance

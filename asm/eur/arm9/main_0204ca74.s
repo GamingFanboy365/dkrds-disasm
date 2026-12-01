@@ -2389,7 +2389,7 @@ func_0204dd24: @ 0x0204dd24
 	bl func_0204db8c
 	b .L0204de58
 .L0204ddc6:
-	bl func_02044888
+	bl Sound_PlayPress
 	b .L0204de58
 .L0204ddcc:
 	adds3 r5, r5, 1
@@ -2587,7 +2587,7 @@ func_0204dd24: @ 0x0204dd24
 	lsls r2, r2, #0xc
 	ldr r3, [r3, #0xc]
 	blx r3
-	bl func_02044888
+	bl Sound_PlayPress
 	b .L0204df5e
 .L0204df5a:
 	bl func_020448b8
@@ -2831,7 +2831,7 @@ func_0204e0b4: @ 0x0204e0b4
 	subs r0, r0, r2
 	ldr r1, data_0204e174 @ =0xfffff000
 	lsrs r2, r2, #2
-	blx func_0200feb8
+	blx Math_Clamp
 	adds r1, r0, #0
 	adds r0, r4, #0
 	adds r0, #0xcc
@@ -2842,7 +2842,7 @@ func_0204e0b4: @ 0x0204e0b4
 	adds r0, #0xa
 	movs r1, #0xa
 	movs r2, #0x64
-	blx func_0200feb8
+	blx Math_Clamp
 	lsls r0, r0, #0xc
 	movs r1, #0x20
 	blx FX_Mul
@@ -4450,7 +4450,7 @@ func_0204ec28: @ 0x0204ec28
 	adds r0, r4, #0
 	mov r1, ip
 	bl func_0204ee74
-	bl func_02044888
+	bl Sound_PlayPress
 .L0204ed7e:
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
@@ -4511,7 +4511,7 @@ func_0204eddc: @ 0x0204eddc
 .L0204edee:
 	movs r1, #0x20
 	bl func_0204ee74
-	bl func_02044888
+	bl Sound_PlayPress
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
@@ -4839,7 +4839,7 @@ func_0204efdc: @ 0x0204efdc
 	bne .L0204f060
 	movs r4, #0x14
 .L0204f060:
-	bl func_02044888
+	bl Sound_PlayPress
 	b .L0204f2a4
 .L0204f066:
 	adds r0, r5, #0
@@ -4934,7 +4934,7 @@ func_0204efdc: @ 0x0204efdc
 .L0204f100:
 	movs r4, #0x1d
 .L0204f102:
-	bl func_02044888
+	bl Sound_PlayPress
 	b .L0204f2a4
 .L0204f108:
 	adds r0, r5, #0
@@ -4995,7 +4995,7 @@ func_0204efdc: @ 0x0204efdc
 	beq .L0204f16e
 	subs3 r4, r4, 1
 .L0204f16e:
-	bl func_02044888
+	bl Sound_PlayPress
 	b .L0204f2a4
 .L0204f174:
 	adds r0, r5, #0
@@ -5056,7 +5056,7 @@ func_0204efdc: @ 0x0204efdc
 	beq .L0204f1da
 	adds3 r4, r4, 1
 .L0204f1da:
-	bl func_02044888
+	bl Sound_PlayPress
 	b .L0204f2a4
 .L0204f1e0:
 	adds r0, r5, #0
@@ -5109,7 +5109,7 @@ func_0204efdc: @ 0x0204efdc
 	ldrh r1, [r3, r1]
 	adds r0, r5, #0
 	bl func_0204ee74
-	bl func_02044888
+	bl Sound_PlayPress
 	b .L0204f2a4
 .L0204f24c:
 	adds r0, r5, #0

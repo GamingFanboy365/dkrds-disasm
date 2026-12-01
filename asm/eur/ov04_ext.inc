@@ -158,11 +158,11 @@
 	.thumb_set func_02052bc0, 0x02052bc1
 	.set MTX_Identity43_, 0x020701f4
 	.type MTX_Identity43_, %function
-	.thumb_set func_02070368, 0x02070369
+	.thumb_set MTX_RotY43_, 0x02070369
 	.set func_020703a0, 0x020703a0
 	.type func_020703a0, %function
-	.set func_0207072c, 0x0207072c
-	.type func_0207072c, %function
+	.set MTX_Concat43, 0x0207072c
+	.type MTX_Concat43, %function
 	.thumb_set func_020712e4, 0x020712e5
 	.thumb_set func_02071330, 0x02071331
 	.thumb_set func_02071368, 0x02071369

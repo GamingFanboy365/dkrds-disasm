@@ -69,7 +69,7 @@ ov02_func_020ecd08: @ 0x020ecd08
 	bl func_020448cc
 	b .Lov02_020ecd9e
 .Lov02_020ecd8a:
-	bl func_02044888
+	bl Sound_PlayPress
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl ov02_func_020ece48
@@ -112,7 +112,7 @@ ov02_func_020ecd08: @ 0x020ecd08
 	beq .Lov02_020ecdfa
 	adds r0, r5, #0
 	bl ov02_func_020ece48
-	bl func_02044888
+	bl Sound_PlayPress
 	b .Lov02_020ecdfa
 .Lov02_020ecde4:
 	movs r2, #0x80
@@ -123,7 +123,7 @@ ov02_func_020ecd08: @ 0x020ecd08
 	beq .Lov02_020ecdfa
 	adds r0, r5, #0
 	bl ov02_func_020ece48
-	bl func_02044888
+	bl Sound_PlayPress
 .Lov02_020ecdfa:
 	movs r1, #0x6f
 	lsls r1, r1, #4
@@ -1187,7 +1187,7 @@ ov02_func_020ed598: @ 0x020ed598
 	lsls r1, r1, #2
 	adds r1, r4, r1
 	add r2, sp, #0x34
-	blx func_0207072c
+	blx MTX_Concat43
 	add r0, sp, #0x34
 	add r1, sp, #0x28
 	movs r2, #3
@@ -3048,7 +3048,7 @@ ov02_func_020ee3f4: @ 0x020ee3f4
 	lsls r1, r1, #2
 	adds r1, r5, r1
 	adds r2, r0, #0
-	blx func_020708b0
+	blx MTX_MultVec43
 	cmp r6, #3
 	bhi .Lov02_020ee464
 	adds r0, r6, r6
@@ -3682,7 +3682,7 @@ ov02_func_020ee8b0: @ 0x020ee8b0
 	add r0, sp, #0x70
 	add r1, sp, #0x34
 	adds r2, r0, #0
-	bl func_02070ae4
+	bl VEC_Add
 	add r0, sp, #0xb0
 	add r1, sp, #0x64
 	movs r2, #3

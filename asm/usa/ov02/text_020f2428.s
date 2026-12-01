@@ -40,7 +40,7 @@ ov02_func_020f2428: @ 0x020f2428
 .Lov02_020f2472:
 	movs r0, #1
 	str r0, [sp, #0x10]
-	bl func_02044070
+	bl Sound_PlayPress
 .Lov02_020f247a:
 	movs r0, #0x40
 	tst r0, r4
@@ -60,7 +60,7 @@ ov02_func_020f2428: @ 0x020f2428
 .Lov02_020f2498:
 	movs r0, #1
 	str r0, [sp, #0x10]
-	bl func_02044070
+	bl Sound_PlayPress
 .Lov02_020f24a0:
 	ldr r0, ov02_data_020f259c @ =0x00000588
 	ldr r6, [r5, r0]
@@ -90,7 +90,7 @@ ov02_func_020f2428: @ 0x020f2428
 	adds r0, r5, #0
 	ldr r1, [r5, r1]
 	bl ov02_func_020f2604
-	bl func_02044070
+	bl Sound_PlayPress
 .Lov02_020f24e0:
 	ldr r0, ov02_data_020f25a0 @ =0x0000058c
 	ldr r6, [r5, r0]
@@ -120,7 +120,7 @@ ov02_func_020f2428: @ 0x020f2428
 	adds r0, r5, #0
 	ldr r1, [r5, r1]
 	bl ov02_func_020f2604
-	bl func_02044070
+	bl Sound_PlayPress
 .Lov02_020f2520:
 	ldr r0, ov02_data_020f25a4 @ =0x00000614
 	movs r4, #0
@@ -164,7 +164,7 @@ ov02_func_020f2428: @ 0x020f2428
 	bl ov02_func_020f2604
 	movs r0, #1
 	str r0, [sp, #0x10]
-	bl func_02044070
+	bl Sound_PlayPress
 .Lov02_020f257c:
 	ldr r0, ov02_data_020f25a4 @ =0x00000614
 	adds3 r4, r4, 1
@@ -3207,7 +3207,7 @@ ov02_func_020f3cb8: @ 0x020f3cb8
 	lsls r0, r0, #2
 	cmp r1, r0
 	ble .Lov02_020f3d7a
-	bl func_02044070
+	bl Sound_PlayPress
 	ldr r0, ov02_data_020f3e28 @ =0x00001428
 	str r5, [r4, r0]
 .Lov02_020f3d7a:
@@ -3670,7 +3670,7 @@ ov02_func_020f40b8: @ 0x020f40b8
 	ldr r0, [r4, r1]
 	movs r1, #0
 	movs r2, #0x92
-	blx func_0200fec4
+	blx Math_Clamp
 	movs r1, #0xdb
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -4371,7 +4371,7 @@ ov02_func_020f45d4: @ 0x020f45d4
 	adds r0, r1, #0
 	movs r1, #0
 	lsls r2, r2, #0xc
-	blx func_0200fec4
+	blx Math_Clamp
 	ldr r2, ov02_data_020f4610 @ =0x00001424
 	str r0, [r4, r2]
 	ldr r0, ov02_data_020f4614 @ =0x00000574
@@ -5688,7 +5688,7 @@ ov02_func_020f4fc4: @ 0x020f4fc4
 	ldr r2, ov02_data_020f5060 @ =0x00000fff
 	movs r1, #0
 	lsls r0, r0, #4
-	blx func_0200fec4
+	blx Math_Clamp
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl ov02_func_020f45d4
@@ -7497,11 +7497,11 @@ ov02_func_020f5dac: @ 0x020f5dac
 	add r1, sp, #0x54
 	bl VEC_Subtract
 	add r0, sp, #0x3c
-	blx func_0206f518
+	blx VEC_Mag
 	str r0, [sp, #0xc]
 	add r0, sp, #0x3c
 	add r1, sp, #0x30
-	blx func_0206f578
+	blx VEC_Normalize
 	ldr r0, [sp, #0xc]
 	movs r4, #0
 	cmp r6, r0
@@ -7522,7 +7522,7 @@ ov02_func_020f5dac: @ 0x020f5dac
 	add r1, sp, #0x24
 	add r0, sp, #0x54
 	adds r2, r1, #0
-	bl func_0206f3f4
+	bl VEC_Add
 	ldr r0, ov02_data_020f5f5c @ =0x00000d74
 	ldr r1, [r5, r0]
 	movs r0, #0x14

@@ -236,7 +236,7 @@ ov00_func_020e2204: @ 0x020e2204
 	ldr r1, [r0]
 	movs r0, #0x10
 	ldrsh r0, [r1, r0]
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r6, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xd8
@@ -245,7 +245,7 @@ ov00_func_020e2204: @ 0x020e2204
 	ldrsh r0, [r1, r0]
 	cmp r0, #0
 	beq .Lov00_020e2424
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r4, r0, #0
 .Lov00_020e2424:
 	ldr r0, ov00_data_020e2608 @ =0x000008f8
@@ -3632,7 +3632,7 @@ ov00_func_020e3e3c: @ 0x020e3e3c
 	movs r2, #1
 	movs r1, #0
 	lsls r2, r2, #0xc
-	blx func_0200fec4
+	blx Math_Clamp
 	adds r2, r0, #0
 	ldr r0, ov00_data_020e409c @ =0x0000060c
 	ldr r1, [r4]
@@ -3852,7 +3852,7 @@ ov00_data_020e40bc: @ 0x020e40bc
 	subs r0, r4, r0
 	subs r0, r0, r5
 	movs r2, #8
-	blx func_0200fec4
+	blx Math_Clamp
 	bl func_0203d4dc
 	adds r1, r0, #0
 	ldr r0, [sp, #0xc]

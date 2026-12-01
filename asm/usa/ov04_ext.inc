@@ -30,7 +30,7 @@
 	.thumb_set func_02008ed8, 0x02008ed9
 	.thumb_set AssetDeps_Add, 0x0200d921
 	.thumb_set func_0200d9d4, 0x0200d9d5
-	.thumb_set func_0200e0cc, 0x0200e0cd
+	.thumb_set Asset_GetThunk, 0x0200e0cd
 	.thumb_set func_0200e588, 0x0200e589
 	.thumb_set func_0200e854, 0x0200e855
 	.thumb_set func_0200e874, 0x0200e875
@@ -158,11 +158,11 @@
 	.thumb_set func_02051cf0, 0x02051cf1
 	.set MTX_Identity43_, 0x0206eb04
 	.type MTX_Identity43_, %function
-	.thumb_set func_0206ec78, 0x0206ec79
+	.thumb_set MTX_RotY43_, 0x0206ec79
 	.set func_0206ecb0, 0x0206ecb0
 	.type func_0206ecb0, %function
-	.set func_0206f03c, 0x0206f03c
-	.type func_0206f03c, %function
+	.set MTX_Concat43, 0x0206f03c
+	.type MTX_Concat43, %function
 	.thumb_set func_0206fbf4, 0x0206fbf5
 	.thumb_set func_0206fc40, 0x0206fc41
 	.thumb_set func_0206fc78, 0x0206fc79

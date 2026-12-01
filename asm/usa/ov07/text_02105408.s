@@ -1512,7 +1512,7 @@ ov07_func_02106834: @ 0x02106834
 	beq .Lov07_021069ae
 	adds r0, r5, #0
 	bl ov07_func_02106b40
-	bl func_02044070
+	bl Sound_PlayPress
 .Lov07_021069ae:
 	ldr r0, ov07_data_02106b28 @ =0x000004d8
 	ldr r0, [r5, r0]
@@ -3861,7 +3861,7 @@ ov07_func_02107b08: @ 0x02107b08
 	adds r0, r5, #0
 	movs r1, #1
 	bl ov07_func_02107ed4
-	bl func_02044070
+	bl Sound_PlayPress
 .Lov07_02107c30:
 	movs r4, #0
 	adds r6, r5, #0
@@ -3956,7 +3956,7 @@ ov07_func_02107b08: @ 0x02107b08
 	subs r0, r0, r1
 	cmp r0, #6
 	blt .Lov07_02107d0e
-	bl func_02044070
+	bl Sound_PlayPress
 	movs r0, #0x57
 	lsls r0, r0, #4
 	ldrsb r1, [r5, r0]
@@ -4179,7 +4179,7 @@ ov07_func_02107e80: @ 0x02107e80
 	movs r2, #1
 	movs r1, #0
 	lsls r2, r2, #0xc
-	blx func_0200fec4
+	blx Math_Clamp
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 ov07_data_02107ea8: @ 0x02107ea8
@@ -4968,7 +4968,7 @@ ov07_func_021082dc: @ 0x021082dc
 	movs r7, #1
 	b .Lov07_021084a2
 .Lov07_02108480:
-	bl func_02044070
+	bl Sound_PlayPress
 	adds r2, r6, #0
 	adds r0, r4, #0
 	adds r2, #0x52
@@ -5034,7 +5034,7 @@ ov07_func_021082dc: @ 0x021082dc
 	ldr r3, [r3, #0xc]
 	lsls r2, r2, #0xc
 	blx r3
-	bl func_02044070
+	bl Sound_PlayPress
 	b .Lov07_02108564
 .Lov07_02108504:
 	cmp r6, #0
@@ -5048,7 +5048,7 @@ ov07_func_021082dc: @ 0x021082dc
 	subs3 r0, r0, 1
 	cmp r1, r0
 	bge .Lov07_02108564
-	bl func_02044070
+	bl Sound_PlayPress
 	adds r0, r4, #0
 	adds r0, #0x90
 	ldr r0, [r0]

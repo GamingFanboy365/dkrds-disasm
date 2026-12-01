@@ -209,8 +209,8 @@
 	.thumb_set func_0200fb44, 0x0200fb45
 	.thumb_set func_0200fb64, 0x0200fb65
 	.thumb_set func_0200fbbc, 0x0200fbbd
-	.set func_0200feb8, 0x0200feb8
-	.type func_0200feb8, %function
+	.set Math_Clamp, 0x0200feb8
+	.type Math_Clamp, %function
 	.set func_0200fed4, 0x0200fed4
 	.type func_0200fed4, %function
 	.thumb_set func_02010304, 0x02010305
@@ -772,25 +772,25 @@
 	.thumb_set func_0205f0e4, 0x0205f0e5
 	.set MTX_Identity43_, 0x020701f4
 	.type MTX_Identity43_, %function
-	.thumb_set func_020702fc, 0x020702fd
-	.set func_0207072c, 0x0207072c
-	.type func_0207072c, %function
-	.set func_020708b0, 0x020708b0
-	.type func_020708b0, %function
+	.thumb_set MTX_Scale43_, 0x020702fd
+	.set MTX_Concat43, 0x0207072c
+	.type MTX_Concat43, %function
+	.set MTX_MultVec43, 0x020708b0
+	.type MTX_MultVec43, %function
 	.thumb_set func_02070964, 0x02070965
 	.thumb_set func_02070a28, 0x02070a29
 	.thumb_set func_02070a50, 0x02070a51
 	.thumb_set func_02070abc, 0x02070abd
-	.thumb_set func_02070ae4, 0x02070ae5
+	.thumb_set VEC_Add, 0x02070ae5
 	.thumb_set VEC_Subtract, 0x02070b05
-	.set func_02070b48, 0x02070b48
-	.type func_02070b48, %function
-	.set func_02070b84, 0x02070b84
-	.type func_02070b84, %function
-	.set func_02070c68, 0x02070c68
-	.type func_02070c68, %function
-	.set func_02070eac, 0x02070eac
-	.type func_02070eac, %function
+	.set VEC_DotProduct, 0x02070b48
+	.type VEC_DotProduct, %function
+	.set VEC_CrossProduct, 0x02070b84
+	.type VEC_CrossProduct, %function
+	.set VEC_Normalize, 0x02070c68
+	.type VEC_Normalize, %function
+	.set VEC_MultAdd, 0x02070eac
+	.type VEC_MultAdd, %function
 	.thumb_set func_02070f84, 0x02070f85
 	.thumb_set func_02071028, 0x02071029
 	.set FX_Mul, 0x0207112c

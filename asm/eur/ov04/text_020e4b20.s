@@ -1532,7 +1532,7 @@ ov04_func_020e5728: @ 0x020e5728
 	adds r1, r0, #0
 	add r0, sp, #0x10
 	adds r2, r6, #0
-	bl func_02070368
+	bl MTX_RotY43_
 	ldr r2, ov04_data_020e586c @ =0x0000045c
 	add r0, sp, #0x10
 
@@ -1540,7 +1540,7 @@ ov04_func_020e5728: @ 0x020e5728
 ov04_func_020e5848: @ 0x020e5848
 	adds r1, r5, r2
 	adds r2, r5, r2
-	blx func_0207072c
+	blx MTX_Concat43
 	cmp r4, #0
 	beq .Lov04_020e585c
 

@@ -1622,7 +1622,7 @@ ov00_func_020f2e3c: @ 0x020f2e3c
 	add r1, sp, #4
 	adds r0, r4, r2
 	adds r2, r4, r2
-	bl func_0206f3f4
+	bl VEC_Add
 	ldr r1, ov00_data_020f3100 @ =0x00001098
 	ldr r0, [r4, #0x20]
 	ldr r1, [r4, r1]
@@ -2761,7 +2761,7 @@ ov00_func_020f367c: @ 0x020f367c
 	add r1, sp, #4
 	adds r0, r4, r2
 	adds r2, r4, r2
-	bl func_0206f3f4
+	bl VEC_Add
 	ldr r1, ov00_data_020f3954 @ =0x00000d8c
 	ldr r0, [r4, #0x20]
 	ldr r1, [r4, r1]
@@ -3884,7 +3884,7 @@ ov00_func_020f3ed0: @ 0x020f3ed0
 	add r1, sp, #4
 	adds r0, r4, r2
 	adds r2, r4, r2
-	bl func_0206f3f4
+	bl VEC_Add
 	ldr r1, ov00_data_020f418c @ =0x0000093c
 	ldr r0, [r4, #0x20]
 	ldr r1, [r4, r1]
@@ -4794,7 +4794,7 @@ ov00_func_020f45fc: @ 0x020f45fc
 	adds r0, r7, #0
 	bl func_0205a390
 	ldr r0, ov00_data_020f49b8 @ =0x000011ff
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	movs r1, #7
 	lsls r1, r1, #6
 	ldr r2, [sp, #0xec]
@@ -5280,27 +5280,27 @@ ov00_data_020f49c0: @ 0x020f49c0
 	add r0, sp, #0x178
 	add r1, sp, #0x16c
 	add r2, sp, #0x160
-	blx func_0206f494
+	blx VEC_CrossProduct
 	add r0, sp, #0x160
 	adds r1, r0, #0
-	blx func_0206f578
+	blx VEC_Normalize
 	add r0, sp, #0x160
 	add r1, sp, #0x178
 	add r2, sp, #0x16c
-	blx func_0206f494
+	blx VEC_CrossProduct
 	add r0, sp, #0x16c
 	adds r1, r0, #0
-	blx func_0206f578
+	blx VEC_Normalize
 	ldr r0, ov00_data_020f4d14 @ =0xffffeb33
 	add r1, sp, #0x160
 	add r2, sp, #0x190
 	add r3, sp, #0x154
-	blx func_0206f7bc
+	blx VEC_MultAdd
 	add r2, sp, #0x154
 	ldr r0, ov00_data_020f4d18 @ =0x00000333
 	add r1, sp, #0x16c
 	adds r3, r2, #0
-	blx func_0206f7bc
+	blx VEC_MultAdd
 	ldr r0, [sp, #0x28]
 	ldr r1, [sp, #0x18]
 	ldr r2, ov00_data_020f4d1c @ =0x6c078965
@@ -5335,12 +5335,12 @@ ov00_data_020f49c0: @ 0x020f49c0
 	ldr r0, [sp, #0x15c]
 	str r0, [r5, #0x10]
 	ldr r0, ov00_data_020f4d30 @ =0x000014cd
-	blx func_0206f7bc
+	blx VEC_MultAdd
 	add r2, sp, #0x154
 	ldr r0, ov00_data_020f4d18 @ =0x00000333
 	add r1, sp, #0x16c
 	adds r3, r2, #0
-	blx func_0206f7bc
+	blx VEC_MultAdd
 	ldr r2, ov00_data_020f4d1c @ =0x6c078965
 	ldr r3, ov00_data_020f4d20 @ =0x5d588b65
 	adds r0, r7, #0
@@ -5381,7 +5381,7 @@ ov00_data_020f49c0: @ 0x020f49c0
 	ldr r0, [sp, #0x198]
 	str r0, [sp, #0x15c]
 	ldr r0, ov00_data_020f4d18 @ =0x00000333
-	blx func_0206f7bc
+	blx VEC_MultAdd
 	ldr r2, ov00_data_020f4d1c @ =0x6c078965
 	ldr r3, ov00_data_020f4d20 @ =0x5d588b65
 	adds r0, r7, #0
@@ -5859,7 +5859,7 @@ ov00_data_020f4d30: @ 0x020f4d30
 	ldr r0, [sp, #0x3c]
 	adds r1, r1, r2
 	add r2, sp, #0x10c
-	bl func_0206f3f4
+	bl VEC_Add
 	movs r0, #2
 	add r1, sp, #0x10c
 	lsls r0, r0, #0xa
@@ -6613,7 +6613,7 @@ ov00_func_020f555c: @ 0x020f555c
 	movs r2, #1
 	adds r0, r6, #0
 	lsls r2, r2, #0xc
-	bl func_0206ec0c
+	bl MTX_Scale43_
 .Lov00_020f55a2:
 	cmp r5, #0
 	beq .Lov00_020f55b8
@@ -6690,7 +6690,7 @@ ov00_func_020f5608: @ 0x020f5608
 	add r2, sp, #0x1c
 	bl ov00_func_020f555c
 	ldr r0, ov00_data_020f5678 @ =0x00000851
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	ldr r1, [sp]
 	adds r4, r0, #0
 	bl World_GetSegment
@@ -6712,7 +6712,7 @@ ov00_func_020f5608: @ 0x020f5608
 	adds r0, r5, #0
 	add r1, sp, #0x1c
 	adds r2, r5, #0
-	blx func_0206f1c0
+	blx MTX_MultVec43
 	adds r0, r5, #0
 	add r1, sp, #0x10
 	adds r2, r5, #0
@@ -6720,7 +6720,7 @@ ov00_func_020f5608: @ 0x020f5608
 	adds r0, r5, #0
 	add r1, sp, #4
 	adds r2, r5, #0
-	bl func_0206f3f4
+	bl VEC_Add
 	add sp, #0x4c
 	pop {r4, r5, r6, r7, pc}
 ov00_data_020f5678: @ 0x020f5678
@@ -6742,7 +6742,7 @@ ov00_func_020f567c: @ 0x020f567c
 	add r0, sp, #0x3c
 	adds r1, r7, #0
 	add r2, sp, #0xc
-	blx func_0206f03c
+	blx MTX_Concat43
 	ldr r1, [r4, #0x30]
 	ldr r2, [r4, #0x34]
 	ldr r3, [r4, #0x38]
@@ -6754,7 +6754,7 @@ ov00_func_020f567c: @ 0x020f567c
 	add r0, sp, #0xc
 	add r1, sp, #0x3c
 	adds r2, r0, #0
-	blx func_0206f03c
+	blx MTX_Concat43
 	movs r4, #0
 	cmp r6, #0
 	ble .Lov00_020f56f0
@@ -6771,7 +6771,7 @@ ov00_func_020f567c: @ 0x020f567c
 	str r0, [sp, #8]
 	add r0, sp, #0
 	adds r2, r0, #0
-	blx func_0206f1c0
+	blx MTX_MultVec43
 	ldr r0, [sp]
 	adds3 r4, r4, 1
 	strh r0, [r5]
@@ -6830,7 +6830,7 @@ ov00_func_020f5734: @ 0x020f5734
 	sub sp, #0x110
 	str r0, [sp]
 	ldr r0, ov00_data_020f597c @ =0x00000851
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	movs r4, #0
 	str r0, [sp, #0x44]
 	adds r0, r4, #0
@@ -8073,7 +8073,7 @@ ov00_func_020f5eec: @ 0x020f5eec
 	lsls r1, r0, #1
 	ldr r0, ov00_data_020f6198 @ =0x020f9290
 	ldrsh r0, [r0, r1]
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	ldr r0, [sp, #0x10]
 	movs r2, #4

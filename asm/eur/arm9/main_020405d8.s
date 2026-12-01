@@ -2671,7 +2671,7 @@ func_02041848: @ 0x02041848
 	ldr r1, data_020418ac @ =0xfffffe66
 	smlabb r0, r3, r0, r2
 	rsb r2, r1, #0x1000
-	bl func_0200feb8
+	bl Math_Clamp
 	str r0, [r4, #0xc]
 	pop {r4, pc}
 data_020418ac: @ 0x020418ac

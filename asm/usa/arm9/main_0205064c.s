@@ -147,7 +147,7 @@ func_02050720: @ 0x02050720
 	adds r1, r2, #0
 	subs r1, #0x32
 	adds r2, #0x32
-	blx func_0200fec4
+	blx Math_Clamp
 	str r0, [sp, #8]
 	ldr r1, [r5, #0x24]
 	subs r0, r0, r1
@@ -1174,7 +1174,7 @@ func_02050ef8: @ 0x02050ef8
 	bl func_0200e568
 	b .L02051002
 .L02050f4e:
-	bl func_02044070
+	bl Sound_PlayPress
 	ldr r3, data_02051018 @ =0x0209a078
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -5553,7 +5553,7 @@ func_020530b0: @ 0x020530b0
 	movs r1, #0
 	subs3 r0, r0, 1
 	subs3 r2, r2, 1
-	blx func_0200fec4
+	blx Math_Clamp
 	ldr r1, data_0205323c @ =0x0000017d
 	strb r0, [r5, r1]
 	b .L0205316a
@@ -5586,7 +5586,7 @@ func_020530b0: @ 0x020530b0
 	movs r1, #0
 	adds3 r0, r0, 1
 	subs3 r2, r2, 1
-	blx func_0200fec4
+	blx Math_Clamp
 	ldr r1, data_0205323c @ =0x0000017d
 	strb r0, [r5, r1]
 	b .L0205316a
@@ -5619,7 +5619,7 @@ func_020530b0: @ 0x020530b0
 	muls r3, r2, r3
 	subs r3, #0xc0
 	rsbs r1, r3, #0
-	blx func_0200fec4
+	blx Math_Clamp
 	movs r1, #0x5e
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -5703,7 +5703,7 @@ func_020530b0: @ 0x020530b0
 	ldrb r0, [r5, r0]
 	cmp r0, r4
 	beq .L02053238
-	bl func_02044070
+	bl Sound_PlayPress
 .L02053238:
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -7862,7 +7862,7 @@ func_02054258: @ 0x02054258
 	bl VEC_Subtract
 	add r0, sp, #0x40
 	add r1, sp, #0x4c
-	blx func_0206f458
+	blx VEC_DotProduct
 	cmp r0, #0
 	bge .L02054316
 	movs r0, #1

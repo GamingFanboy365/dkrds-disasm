@@ -3174,7 +3174,7 @@ func_0205a008: @ 0x0205a008
 	str r1, [r4, #0x18]
 	bl func_0205a04c
 	ldr r0, data_0205a034 @ =0x00000fb5
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	str r0, [r4, #0x1c]
 	adds r0, r4, #0
 	pop {r4, pc}
@@ -3200,7 +3200,7 @@ func_0205a04c: @ 0x0205a04c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0205a064 @ =0x00000fa1
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r4, #0x20
 	movs r2, #2
 	adds r1, r4, #0
@@ -3752,7 +3752,7 @@ func_0205a558: @ 0x0205a558
 	ldrsh r0, [r4, r0]
 	cmp r0, #0
 	beq .L0205a578
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	str r0, [r5, #4]
 .L0205a578:
 	movs r6, #0
@@ -3781,7 +3781,7 @@ func_0205a558: @ 0x0205a558
 	ldrsh r0, [r4, r0]
 	cmp r0, #0
 	beq .L0205a5b0
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	str r0, [r5, #4]
 .L0205a5b0:
 	movs r0, #0
@@ -3790,7 +3790,7 @@ func_0205a558: @ 0x0205a558
 	ldrsh r0, [r4, r0]
 	cmp r0, #0
 	beq .L0205a5c2
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	str r0, [r5, #8]
 .L0205a5c2:
 	movs r0, #0
@@ -3799,7 +3799,7 @@ func_0205a558: @ 0x0205a558
 	ldrsh r0, [r4, r0]
 	cmp r0, #0
 	beq .L0205a5d4
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	str r0, [r5, #0xc]
 .L0205a5d4:
 	adds3 r6, r6, 1

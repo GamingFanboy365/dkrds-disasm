@@ -3666,7 +3666,7 @@ ov00_func_020e6780: @ 0x020e6780
 	movs r2, #1
 	movs r1, #0
 	lsls r2, r2, #0xc
-	blx func_0200feb8
+	blx Math_Clamp
 	adds r2, r0, #0
 	ldr r0, ov00_data_020e6a04 @ =0x0000060c
 	ldr r1, [r4]
@@ -3886,7 +3886,7 @@ ov00_data_020e6a24: @ 0x020e6a24
 	subs r0, r4, r0
 	subs r0, r0, r5
 	movs r2, #8
-	blx func_0200feb8
+	blx Math_Clamp
 	bl func_0203d808
 	adds r1, r0, #0
 	ldr r0, [sp, #0xc]

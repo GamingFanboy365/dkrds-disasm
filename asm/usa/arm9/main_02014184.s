@@ -559,7 +559,7 @@ func_02014554: @ 0x02014554
 	movs r1, #1
 	strb r1, [r0, r4]
 	adds r0, r2, #0
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	ldr r1, [sp]
 	adds r5, r0, #0
 	cmp r1, #0
@@ -637,7 +637,7 @@ func_020145d8: @ 0x020145d8
 	movs r1, #1
 	strb r1, [r0, r4]
 	adds r0, r5, #0
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	ldr r1, [sp]
 	adds r5, r0, #0
 	cmp r1, #0
@@ -2104,7 +2104,7 @@ func_020150b8: @ 0x020150b8
 	ldrh r4, [r0]
 	ldr r0, [r5, #0x50]
 	ldrh r0, [r0, #0xa]
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	ldr r1, [sp, #0x10]
 	ldrb r1, [r1, #0x12]
 	lsls r1, r1, #3
@@ -2689,7 +2689,7 @@ func_020154f0: @ 0x020154f0
 	movs r0, #0
 	pop {r3, pc}
 .L020154fe:
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	pop {r3, pc}
 
 	thumb_func_start func_02015504

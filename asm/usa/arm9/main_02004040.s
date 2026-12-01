@@ -285,7 +285,7 @@ AnimPlayer_PlayId: @ 0x0200421c
 	adds r0, r1, #0
 	adds r4, r2, #0
 	adds r6, r3, #0
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	ldr r0, [sp, #0x18]
 	adds r2, r4, #0
@@ -1316,10 +1316,10 @@ func_02004b4c: @ 0x02004b4c
 	add r0, sp, #0x14
 	add r1, sp, #0x20
 	add r2, sp, #8
-	blx func_0206f494
+	blx VEC_CrossProduct
 	add r0, sp, #8
 	adds r1, r0, #0
-	blx func_0206f578
+	blx VEC_Normalize
 	ldr r0, [sp, #8]
 	strh r0, [r5, #2]
 	ldr r0, [sp, #0xc]
@@ -5276,7 +5276,7 @@ func_020069f0: @ 0x020069f0
 	adds r0, r4, #0
 	add r1, sp, #0
 	adds r2, r4, #0
-	bl func_0206f3f4
+	bl VEC_Add
 	add sp, #0x24
 	pop {r4, r5, pc}
 
@@ -5670,7 +5670,7 @@ func_02006eb4: @ 0x02006eb4
 	add r0, sp, #4
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_0206ec0c
+	bl MTX_Scale43_
 	ldr r0, [r4, #8]
 	movs r3, #0
 	str r0, [sp]
@@ -7061,7 +7061,7 @@ func_02007850: @ 0x02007850
 	movs r0, #0
 	str r0, [sp, #0xc]
 	add r0, sp, #8
-	blx func_0206f518
+	blx VEC_Mag
 	str r0, [r5, #0x40]
 	ldr r0, [r5]
 	ldr r1, [r0, #0x10]
@@ -7370,7 +7370,7 @@ func_02007a74: @ 0x02007a74
 	adds r0, r5, #0
 	adds r0, #0x14
 	adds r2, r0, #0
-	bl func_0206f3f4
+	bl VEC_Add
 	b .L02007ba4
 .L02007b46:
 	adds r6, r2, #0
@@ -7568,7 +7568,7 @@ func_02007c68: @ 0x02007c68
 	adds r1, r4, #0
 	adds r1, #0x28
 	adds r2, r0, #0
-	bl func_0206f3f4
+	bl VEC_Add
 .L02007cfa:
 	ldr r1, [r4]
 	adds r0, r4, #0
@@ -7714,7 +7714,7 @@ func_02007d74: @ 0x02007d74
 	adds r1, r5, #0
 	adds r1, #0x28
 	adds r2, r0, #0
-	bl func_0206f3f4
+	bl VEC_Add
 .L02007e14:
 	ldr r1, [r5]
 	adds r0, r5, #0
@@ -7841,7 +7841,7 @@ func_02007e94: @ 0x02007e94
 	movs r0, #0
 	str r0, [sp, #8]
 	add r0, sp, #4
-	blx func_0206f518
+	blx VEC_Mag
 	str r0, [r5, #0x44]
 	ldr r0, [r5]
 	ldr r1, [r0, #0x10]
@@ -7958,7 +7958,7 @@ func_02007e94: @ 0x02007e94
 	adds r1, r5, #0
 	adds r1, #0x28
 	adds r2, r0, #0
-	bl func_0206f3f4
+	bl VEC_Add
 .L02007ffa:
 	ldr r1, [r5]
 	adds r0, r5, #0

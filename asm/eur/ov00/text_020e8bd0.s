@@ -1499,13 +1499,13 @@ ov00_func_020e9628: @ 0x020e9628
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	add r1, sp, #0x50
-	blx func_02070c68
+	blx VEC_Normalize
 	add r0, sp, #0x5c
 	add r1, sp, #0x44
-	blx func_02070c68
+	blx VEC_Normalize
 	add r0, sp, #0x50
 	add r1, sp, #0x44
-	blx func_02070b48
+	blx VEC_DotProduct
 	movs r1, #0xf
 	lsls r1, r1, #8
 	cmp r0, r1
@@ -2760,7 +2760,7 @@ ov00_func_020ea074: @ 0x020ea074
 	movs r2, #1
 	movs r1, #0
 	lsls r2, r2, #0xc
-	blx func_0200feb8
+	blx Math_Clamp
 	str r0, [r5, r4]
 .Lov00_020ea094:
 	pop {r3, r4, r5, pc}
@@ -5355,7 +5355,7 @@ ov00_func_020eb454: @ 0x020eb454
 	adds r1, r4, r1
 	adds r2, #0x20
 	add r3, sp, #0
-	blx func_02070eac
+	blx VEC_MultAdd
 	ldr r0, ov00_data_020eb4b8 @ =0x027e0bb8
 	adds r1, r4, #0
 	ldr r0, [r0]
@@ -5830,7 +5830,7 @@ ov00_func_020eb7c8: @ 0x020eb7c8
 	adds r1, r5, #0
 	add r0, sp, #0x14
 	adds r1, #0xf0
-	blx func_02070b48
+	blx VEC_DotProduct
 	ldr r1, ov00_data_020eb8f4 @ =0x00000b33
 	cmp r0, r1
 	ble .Lov00_020eb8e4
@@ -6023,7 +6023,7 @@ ov00_func_020eb918: @ 0x020eb918
 	adds r1, #0xf0
 	adds r2, #0x20
 	add r3, sp, #0x14
-	blx func_02070eac
+	blx VEC_MultAdd
 	movs r0, #0x43
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -6038,7 +6038,7 @@ ov00_func_020eb918: @ 0x020eb918
 	adds r1, #0xf0
 	adds r2, #0x20
 	add r3, sp, #8
-	blx func_02070eac
+	blx VEC_MultAdd
 	movs r2, #6
 	lsls r2, r2, #0xc
 	movs r0, #0x43
@@ -7895,7 +7895,7 @@ ov00_func_020ec760: @ 0x020ec760
 	adds r0, #0xd0
 	adds r1, #0x20
 	add r2, sp, #0
-	bl func_02070ae4
+	bl VEC_Add
 	ldr r0, ov00_data_020ec800 @ =0x027e0bbc
 	adds r1, r4, #0
 	ldr r0, [r0]

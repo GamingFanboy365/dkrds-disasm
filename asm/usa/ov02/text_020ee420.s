@@ -366,7 +366,7 @@ ov02_func_020eeae0: @ 0x020eeae0
 	ldr r1, ov02_data_020eeb28 @ =0x027e0bd0
 	str r2, [r1]
 	bl ov02_func_020eea68
-	bl func_02044070
+	bl Sound_PlayPress
 	pop {r3, r4, r5, pc}
 .Lov02_020eeafe:
 	ldrb r0, [r4, #2]
@@ -823,7 +823,7 @@ ov02_func_020eecd0: @ 0x020eecd0
 	ldr r0, [sp, #8]
 	cmp r0, #0
 	beq .Lov02_020eeea2
-	bl func_02044070
+	bl Sound_PlayPress
 	ldr r0, ov02_data_020eefcc @ =0x027e0bd0
 	str r6, [r0]
 	b .Lov02_020eeea6

@@ -815,7 +815,7 @@ ov01_func_020ee5b8: @ 0x020ee5b8
 .Lov01_020ee928:
 	add r0, sp, #0xc
 	adds r1, r0, #0
-	blx func_0206f578
+	blx VEC_Normalize
 .Lov01_020ee930:
 	ldr r0, [r5, #0x48]
 	ldr r1, [r5, #0x68]
@@ -825,7 +825,7 @@ ov01_func_020ee5b8: @ 0x020ee5b8
 	bl VEC_Subtract
 	add r0, sp, #0
 	add r1, sp, #0xc
-	blx func_0206f458
+	blx VEC_DotProduct
 	cmp r0, #0
 	ble .Lov01_020ee94c
 	movs r6, #1
@@ -3148,7 +3148,7 @@ ov01_func_020efb4c: @ 0x020efb4c
 	subs r0, r0, r2
 	ldr r1, ov01_data_020efbb8 @ =0xfffff000
 	lsls r2, r2, #4
-	blx func_0200fec4
+	blx Math_Clamp
 	adds r1, r0, #0
 	movs r0, #0xa1
 	lsls r0, r0, #2
@@ -3158,7 +3158,7 @@ ov01_func_020efb4c: @ 0x020efb4c
 	asrs r0, r0, #0xc
 	movs r1, #0
 	movs r2, #0x7f
-	blx func_0200fec4
+	blx Math_Clamp
 	lsls r0, r0, #0xc
 	movs r1, #0x20
 	blx FX_Mul
@@ -3924,7 +3924,7 @@ ov01_func_020f0170: @ 0x020f0170
 	adds r0, r4, #0
 	bl func_02020958
 	ldr r0, ov01_data_020f01bc @ =0x00000925
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_02020658
@@ -4102,7 +4102,7 @@ ov01_func_020f0208: @ 0x020f0208
 	str r0, [sp, #8]
 	add r0, sp, #4
 	str r1, [sp, #0xc]
-	blx func_0206f518
+	blx VEC_Mag
 	ldr r1, ov01_data_020f036c @ =0x00001052
 	blx FX_Mul
 	adds r4, r0, #0
@@ -4188,7 +4188,7 @@ ov01_func_020f0374: @ 0x020f0374
 	adds r0, r4, #0
 	adds r0, #0xd4
 	adds r1, r0, #0
-	blx func_0206f578
+	blx VEC_Normalize
 	adds r4, #0xd4
 	ldr r0, ov01_data_020f03b0 @ =0x0000019a
 	adds r1, r4, #0
@@ -4206,7 +4206,7 @@ ov01_func_020f03b4: @ 0x020f03b4
 	adds r0, #0x20
 	adds r1, #0xd4
 	adds r2, r0, #0
-	bl func_0206f3f4
+	bl VEC_Add
 	adds r0, r4, #0
 	adds r4, #0xc8
 	adds r0, #0x20
@@ -4775,7 +4775,7 @@ ov01_func_020f0664: @ 0x020f0664
 	adds r0, r5, r2
 	adds r1, r5, r1
 	adds r2, r5, r2
-	bl func_0206f3f4
+	bl VEC_Add
 	movs r2, #0x1f
 	lsls r2, r2, #4
 	adds r1, r2, #0
@@ -4783,7 +4783,7 @@ ov01_func_020f0664: @ 0x020f0664
 	adds r0, r5, r2
 	adds r1, r5, r1
 	adds r2, r5, r2
-	bl func_0206f3f4
+	bl VEC_Add
 .Lov01_020f0846:
 	movs r1, #0x82
 	lsls r1, r1, #2
@@ -4893,7 +4893,7 @@ ov01_func_020f0908: @ 0x020f0908
 	str r2, [sp, #0x88]
 	adds r1, r4, r1
 	adds r2, r0, #0
-	bl func_0206f3f4
+	bl VEC_Add
 	ldr r1, [sp, #0x80]
 	ldr r2, [sp, #0x84]
 	ldr r3, [sp, #0x88]
@@ -4902,7 +4902,7 @@ ov01_func_020f0908: @ 0x020f0908
 	add r0, sp, #0x50
 	adds r1, r5, #0
 	adds r2, r5, #0
-	blx func_0206f03c
+	blx MTX_Concat43
 	ldr r1, [r5, #0x28]
 	ldr r0, ov01_data_020f09a4 @ =0x0000019a
 	ldr r2, [r5, #0x2c]
@@ -4951,11 +4951,11 @@ ov01_func_020f0908: @ 0x020f0908
 	adds r1, r0, #0
 	add r0, sp, #8
 	adds r2, r6, #0
-	bl func_0206ec94
+	bl MTX_RotZ43_
 	add r0, sp, #8
 	adds r1, r5, #0
 	adds r2, r5, #0
-	blx func_0206f03c
+	blx MTX_Concat43
 
 	thumb_func_start ov01_func_020f09a0
 ov01_func_020f09a0: @ 0x020f09a0
@@ -5280,7 +5280,7 @@ ov01_func_020f0bbc: @ 0x020f0bbc
 	adds r0, r5, r1
 	adds r1, #0xc
 	adds r1, r5, r1
-	blx func_0206f578
+	blx VEC_Normalize
 	movs r2, #0x75
 	movs r0, #2
 	lsls r2, r2, #2
@@ -5352,7 +5352,7 @@ ov01_func_020f0c70: @ 0x020f0c70
 	adds r0, #0x20
 	adds r1, r4, r1
 	add r2, sp, #8
-	bl func_0206f3f4
+	bl VEC_Add
 	movs r3, #0
 	str r3, [sp]
 	ldr r0, ov01_data_020f0d30 @ =0x027e0bf4
@@ -5376,7 +5376,7 @@ ov01_func_020f0c70: @ 0x020f0c70
 	lsls r1, r1, #2
 	adds r1, r4, r1
 	adds r2, r0, #0
-	bl func_0206f3f4
+	bl VEC_Add
 	movs r2, #0x72
 	lsls r2, r2, #2
 	adds r1, r4, r2
@@ -5440,7 +5440,7 @@ ov01_func_020f0d38: @ 0x020f0d38
 	lsls r1, r1, #0xc
 	bl func_02020958
 	ldr r0, ov01_data_020f0da8 @ =0x00000925
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_02020658
@@ -6155,7 +6155,7 @@ ov01_func_020f12a4: @ 0x020f12a4
 	b .Lov01_020f115c
 .Lov01_020f1302:
 	ldr r0, ov01_data_020f1340 @ =0x000010cc
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	movs r1, #0
 	bl TextureBundle_Register
 	ldr r0, ov01_data_020f1344 @ =0x57256359
@@ -6287,13 +6287,13 @@ ov01_func_020f13a0: @ 0x020f13a0
 	adds r0, r5, #0
 	add r1, sp, #8
 	adds r2, r5, #6
-	bl func_0206f434
+	bl VecFx16_Add
 	adds r0, r5, #0
 	adds r5, #0xc
 	adds r0, #0x12
 	add r1, sp, #8
 	adds r2, r5, #0
-	bl func_0206f434
+	bl VecFx16_Add
 	adds r0, r6, #0
 	adds r0, #0x88
 	ldr r0, [r0]

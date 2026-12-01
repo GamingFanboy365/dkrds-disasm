@@ -20,8 +20,8 @@
 	.thumb_set func_0200e588, 0x0200e589
 	.thumb_set func_0200eeec, 0x0200eeed
 	.thumb_set func_0200ef58, 0x0200ef59
-	.set func_0200fec4, 0x0200fec4
-	.type func_0200fec4, %function
+	.set Math_Clamp, 0x0200fec4
+	.type Math_Clamp, %function
 	.thumb_set func_020105ec, 0x020105ed
 	.thumb_set func_02012f34, 0x02012f35
 	.thumb_set func_02012f84, 0x02012f85
@@ -127,7 +127,7 @@
 	.thumb_set func_02043098, 0x02043099
 	.thumb_set func_02043dfc, 0x02043dfd
 	.thumb_set func_02044050, 0x02044051
-	.thumb_set func_02044070, 0x02044071
+	.thumb_set Sound_PlayPress, 0x02044071
 	.thumb_set func_02044088, 0x02044089
 	.thumb_set func_020440a0, 0x020440a1
 	.thumb_set func_020440b4, 0x020440b5

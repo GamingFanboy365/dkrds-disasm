@@ -40,7 +40,7 @@ ov02_func_020e8cd8: @ 0x020e8cd8
 .Lov02_020e8d1e:
 	adds r0, r5, #0
 	bl ov02_func_020e8800
-	bl func_02044888
+	bl Sound_PlayPress
 .Lov02_020e8d28:
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -214,7 +214,7 @@ ov02_func_020e8e4c: @ 0x020e8e4c
 	ldr r2, [r2, #4]
 	lsls r1, r1, #2
 	lsls r2, r2, #2
-	blx func_0200feb8
+	blx Math_Clamp
 	str r0, [r5, #0x64]
 	adds r0, r5, #0
 	str r0, [sp, #0xc]

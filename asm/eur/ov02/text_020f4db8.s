@@ -812,7 +812,7 @@ ov02_func_020f5338: @ 0x020f5338
 .Lov02_020f5388:
 	movs r0, #1
 	str r0, [sp, #0x10]
-	bl func_02044888
+	bl Sound_PlayPress
 .Lov02_020f5390:
 	movs r0, #0x40
 	tst r0, r4
@@ -832,7 +832,7 @@ ov02_func_020f5338: @ 0x020f5338
 .Lov02_020f53ae:
 	movs r0, #1
 	str r0, [sp, #0x10]
-	bl func_02044888
+	bl Sound_PlayPress
 .Lov02_020f53b6:
 	ldr r0, ov02_data_020f54c0 @ =0x00000588
 	ldr r6, [r5, r0]
@@ -862,7 +862,7 @@ ov02_func_020f5338: @ 0x020f5338
 	adds r0, r5, #0
 	ldr r1, [r5, r1]
 	bl ov02_func_020f5524
-	bl func_02044888
+	bl Sound_PlayPress
 .Lov02_020f53f6:
 	ldr r0, ov02_data_020f54c4 @ =0x0000058c
 	ldr r6, [r5, r0]
@@ -892,7 +892,7 @@ ov02_func_020f5338: @ 0x020f5338
 	adds r0, r5, #0
 	ldr r1, [r5, r1]
 	bl ov02_func_020f5524
-	bl func_02044888
+	bl Sound_PlayPress
 .Lov02_020f5436:
 	movs r0, #0x63
 	lsls r0, r0, #4
@@ -944,7 +944,7 @@ ov02_func_020f5338: @ 0x020f5338
 	movs r0, #1
 	str r0, [sp, #0x10]
 .Lov02_020f549a:
-	bl func_02044888
+	bl Sound_PlayPress
 .Lov02_020f549e:
 	movs r0, #0x63
 	lsls r0, r0, #4
@@ -4030,7 +4030,7 @@ ov02_func_020f6c20: @ 0x020f6c20
 	lsls r0, r0, #2
 	cmp r1, r0
 	ble .Lov02_020f6ce2
-	bl func_02044888
+	bl Sound_PlayPress
 	ldr r0, ov02_data_020f6d90 @ =0x00001428
 	str r5, [r4, r0]
 .Lov02_020f6ce2:
@@ -4493,7 +4493,7 @@ ov02_func_020f7020: @ 0x020f7020
 	ldr r0, [r4, r1]
 	movs r1, #0
 	movs r2, #0x92
-	blx func_0200feb8
+	blx Math_Clamp
 	movs r1, #0xdb
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -5194,7 +5194,7 @@ ov02_func_020f753c: @ 0x020f753c
 	adds r0, r1, #0
 	movs r1, #0
 	lsls r2, r2, #0xc
-	blx func_0200feb8
+	blx Math_Clamp
 	ldr r2, ov02_data_020f7578 @ =0x00001424
 	str r0, [r4, r2]
 	ldr r0, ov02_data_020f757c @ =0x00000574
@@ -6521,7 +6521,7 @@ ov02_func_020f7f40: @ 0x020f7f40
 	ldr r2, ov02_data_020f7fdc @ =0x00000fff
 	movs r1, #0
 	lsls r0, r0, #4
-	blx func_0200feb8
+	blx Math_Clamp
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl ov02_func_020f753c
@@ -8333,11 +8333,11 @@ ov02_func_020f8d28: @ 0x020f8d28
 	add r1, sp, #0x54
 	bl VEC_Subtract
 	add r0, sp, #0x3c
-	blx func_02070c08
+	blx VEC_Mag
 	str r0, [sp, #0xc]
 	add r0, sp, #0x3c
 	add r1, sp, #0x30
-	blx func_02070c68
+	blx VEC_Normalize
 	ldr r0, [sp, #0xc]
 	movs r4, #0
 	cmp r6, r0
@@ -8358,7 +8358,7 @@ ov02_func_020f8d28: @ 0x020f8d28
 	add r1, sp, #0x24
 	add r0, sp, #0x54
 	adds r2, r1, #0
-	bl func_02070ae4
+	bl VEC_Add
 	ldr r0, ov02_data_020f8ed8 @ =0x00000d74
 	ldr r1, [r5, r0]
 	movs r0, #0x14

@@ -83,3 +83,4 @@
 0x021110b4 ProcessAdHocData
 # matched against NitroSDK reference objects (see docs/naming.md)
 0x0212c250 CTRDGi_IsTaskAvailable
+0x0210400c gpiAppendStringToBuffer # strlen + gpiAppendStringToBufferLen

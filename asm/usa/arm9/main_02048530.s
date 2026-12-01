@@ -88,7 +88,7 @@ func_02048594: @ 0x02048594
 	adds r1, r4, #0
 	adds r0, #0x10
 	adds r1, #0x1c
-	blx func_0206f818
+	blx VEC_Distance
 	movs r1, #0xd
 	lsls r1, r1, #0xc
 	cmp r0, r1
@@ -105,13 +105,13 @@ func_02048594: @ 0x02048594
 	bl VEC_Subtract
 	add r0, sp, #0
 	adds r1, r0, #0
-	blx func_0206f578
+	blx VEC_Normalize
 	adds r4, #0x10
 	adds r0, r5, #0
 	add r1, sp, #0
 	adds r2, r4, #0
 	adds r3, r4, #0
-	blx func_0206f7bc
+	blx VEC_MultAdd
 .L02048608:
 	add sp, #0xc
 	pop {r4, r5, pc}
@@ -952,7 +952,7 @@ func_02048bc4: @ 0x02048bc4
 	movs r0, #0x50
 	add r1, sp, #0x2c
 	adds r3, r2, #0
-	blx func_0206f7bc
+	blx VEC_MultAdd
 	cmp r5, #0
 	beq .L02048c6c
 	cmp r4, #1
@@ -988,7 +988,7 @@ func_02048bc4: @ 0x02048bc4
 	str r0, [sp, #0x28]
 	add r0, sp, #0x20
 	add r1, sp, #0x2c
-	blx func_0206f458
+	blx VEC_DotProduct
 	adds r1, r0, #0
 	ldr r0, data_02048d20 @ =0x00000ccd
 	blx FX_Mul
@@ -997,7 +997,7 @@ func_02048bc4: @ 0x02048bc4
 	subs r0, r1, r0
 	add r1, sp, #0x2c
 	adds r3, r2, #0
-	blx func_0206f7bc
+	blx VEC_MultAdd
 	ldr r0, [sp, #0x38]
 	add r1, sp, #0x20
 	str r0, [sp, #0x44]
@@ -1007,7 +1007,7 @@ func_02048bc4: @ 0x02048bc4
 	str r0, [sp, #0x4c]
 	add r0, sp, #0x38
 	adds r2, r0, #0
-	bl func_0206f3f4
+	bl VEC_Add
 	ldr r0, [sp, #8]
 	cmp r4, r0
 	ble .L02048cf2
@@ -1378,7 +1378,7 @@ func_02048e34: @ 0x02048e34
 	add r1, sp, #0x7c
 	adds r0, #0xd0
 	adds r2, r1, #0
-	bl func_0206f3f4
+	bl VEC_Add
 	adds r0, r5, #0
 	adds r0, #0xb8
 	ldrb r0, [r0]
@@ -1392,12 +1392,12 @@ func_02048e34: @ 0x02048e34
 	add r1, sp, #0x7c
 	add r0, sp, #0x70
 	adds r2, r1, #0
-	bl func_0206f3f4
+	bl VEC_Add
 	adds r1, r5, #0
 	adds r1, #0xd0
 	add r0, sp, #0x70
 	adds r2, r1, #0
-	bl func_0206f3f4
+	bl VEC_Add
 .L02048fc4:
 	adds r0, r5, #0
 	adds r0, #0xe8
@@ -1519,7 +1519,7 @@ func_02048e34: @ 0x02048e34
 	adds r1, r5, #0
 	adds r1, #0xe8
 	adds r2, r0, #0
-	bl func_0206f3f4
+	bl VEC_Add
 .L020490ba:
 	adds r0, r5, #0
 	adds r0, #0xe8
@@ -3072,7 +3072,7 @@ func_02049c20: @ 0x02049c20
 	ldr r0, [r0, #8]
 	cmp r0, #0
 	beq .L02049d5c
-	bl func_02044070
+	bl Sound_PlayPress
 	adds r0, r5, #0
 	adds r0, #0xdc
 	ldr r0, [r0]
@@ -3120,7 +3120,7 @@ func_02049c20: @ 0x02049c20
 .L02049d5c:
 	b .L02049e84
 .L02049d5e:
-	bl func_02044070
+	bl Sound_PlayPress
 	adds r0, r5, #0
 	adds r0, #0xdc
 	ldr r0, [r0]
@@ -3167,7 +3167,7 @@ func_02049c20: @ 0x02049c20
 	ldr r0, [r0, #8]
 	cmp r0, #0
 	beq .L02049e84
-	bl func_02044070
+	bl Sound_PlayPress
 	adds r0, r5, #0
 	adds r0, #0xe0
 	ldr r0, [r0]
@@ -3216,7 +3216,7 @@ func_02049c20: @ 0x02049c20
 	ldr r0, [r0, #8]
 	cmp r0, #0
 	beq .L02049e84
-	bl func_02044070
+	bl Sound_PlayPress
 	adds r0, r5, #0
 	adds r0, #0xe0
 	ldr r0, [r0]
@@ -3265,7 +3265,7 @@ func_02049c20: @ 0x02049c20
 	ldr r3, [r5, r3]
 	blx r3
 	movs r4, #1
-	bl func_02044070
+	bl Sound_PlayPress
 .L02049e84:
 	adds r0, r4, #0
 	pop {r3, r4, r5, r6, r7, pc}
@@ -3494,7 +3494,7 @@ func_02049e88: @ 0x02049e88
 	adds r0, #0xdc
 	str r1, [r0]
 .L0204a048:
-	bl func_02044070
+	bl Sound_PlayPress
 	b .L0204a05a
 .L0204a04e:
 	adds3 r5, r5, 1
@@ -6462,7 +6462,7 @@ func_0204bac8: @ 0x0204bac8
 	adds r0, r5, #0
 	movs r1, #1
 	bl func_0204c18c
-	bl func_02044070
+	bl Sound_PlayPress
 .L0204bba4:
 	ldr r3, [r5, #0x40]
 	movs r0, #0xc
@@ -6481,7 +6481,7 @@ func_0204bac8: @ 0x0204bac8
 	adds r0, r5, #0
 	mvns r1, r1
 	bl func_0204c18c
-	bl func_02044070
+	bl Sound_PlayPress
 .L0204bbce:
 	adds r0, r5, #0
 	adds r0, #0x84
@@ -6508,7 +6508,7 @@ func_0204bac8: @ 0x0204bac8
 	adds r0, r5, #0
 	mvns r1, r1
 	bl func_0204c640
-	bl func_02044070
+	bl Sound_PlayPress
 .L0204bc08:
 	ldr r3, [r5, #0x48]
 	movs r0, #0xc
@@ -6526,7 +6526,7 @@ func_0204bac8: @ 0x0204bac8
 	adds r0, r5, #0
 	movs r1, #1
 	bl func_0204c640
-	bl func_02044070
+	bl Sound_PlayPress
 .L0204bc30:
 	adds r0, r5, #0
 	adds r0, #0xd8
@@ -6662,7 +6662,7 @@ func_0204bac8: @ 0x0204bac8
 	adds r0, r5, #0
 	movs r1, #1
 	bl func_0204c18c
-	bl func_02044070
+	bl Sound_PlayPress
 .L0204bd5c:
 	adds r0, r5, #0
 	adds r0, #0xe4
@@ -6673,7 +6673,7 @@ func_0204bac8: @ 0x0204bac8
 	adds r0, r5, #0
 	subs r1, #0x11
 	bl func_0204c18c
-	bl func_02044070
+	bl Sound_PlayPress
 .L0204bd74:
 	adds r0, r5, #0
 	adds r0, #0x84
@@ -6692,7 +6692,7 @@ func_0204bac8: @ 0x0204bac8
 	adds r0, r5, #0
 	subs r1, #0x41
 	bl func_0204c640
-	bl func_02044070
+	bl Sound_PlayPress
 .L0204bd9c:
 	adds r0, r5, #0
 	adds r0, #0xe4
@@ -6703,7 +6703,7 @@ func_0204bac8: @ 0x0204bac8
 	adds r0, r5, #0
 	movs r1, #1
 	bl func_0204c640
-	bl func_02044070
+	bl Sound_PlayPress
 .L0204bdb4:
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
@@ -6829,7 +6829,7 @@ func_0204be70: @ 0x0204be70
 	str r0, [r4, #0x28]
 	pop {r4, pc}
 .L0204bea0:
-	bl func_02044070
+	bl Sound_PlayPress
 .L0204bea4:
 	pop {r4, pc}
 	.byte 0x00, 0x00

@@ -659,7 +659,7 @@ ov03_func_020f1128: @ 0x020f1128
 	adds r0, #0x20
 	adds r1, #0xac
 	add r2, sp, #0x10
-	bl func_02070ae4
+	bl VEC_Add
 	ldr r2, ov03_data_020f1280 @ =0x0205ef14
 	add r0, sp, #0x28
 	movs r1, #1
@@ -1351,7 +1351,7 @@ ov03_func_020f16e4: @ 0x020f16e4
 	lsls r1, r1, #2
 	adds r1, r5, r1
 	adds r2, r0, #0
-	bl func_02070ae4
+	bl VEC_Add
 	movs r2, #0x45
 	lsls r2, r2, #2
 	adds r1, r5, r2

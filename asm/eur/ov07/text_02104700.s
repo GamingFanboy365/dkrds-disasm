@@ -2977,7 +2977,7 @@ ov07_func_02105f58: @ 0x02105f58
 .Lov07_02106044:
 	cmp r0, #0xff
 	beq .Lov07_0210606a
-	bl func_02044888
+	bl Sound_PlayPress
 	ldr r0, ov07_data_02106118 @ =0x00000518
 	ldrb r1, [r5, r0]
 	adds3 r0, r0, 1
@@ -3024,7 +3024,7 @@ ov07_func_02105f58: @ 0x02105f58
 	ldr r0, [r1, r0]
 	cmp r0, #0
 	beq .Lov07_02106112
-	bl func_02044888
+	bl Sound_PlayPress
 	ldr r0, ov07_data_02106128 @ =0x00000519
 	movs r1, #1
 	strb r4, [r5, r0]
@@ -3065,7 +3065,7 @@ ov07_func_02105f58: @ 0x02105f58
 	ldr r0, [r1, r0]
 	cmp r0, #0
 	beq .Lov07_02106112
-	bl func_02044888
+	bl Sound_PlayPress
 	ldr r0, ov07_data_02106128 @ =0x00000519
 	movs r1, #1
 	strb r4, [r5, r0]

@@ -189,3 +189,23 @@
 0x02083050 strlen
 0x020741e0 OS_GetTick             # timer 0 (0x04000100) + overflow count, interrupts off
 0x01ffb23c Math_StepToward        # (cur, target, step) without overshooting
+# NitroSDK FX/VEC/MTX, identified by their arithmetic
+0x0206f3f4 VEC_Add
+0x0206f434 VecFx16_Add            # s16 components
+0x0206f458 VEC_DotProduct         # 3 multiply-accumulates, +0x800, >>12
+0x0206f494 VEC_CrossProduct
+0x0206f518 VEC_Mag                # x^2+y^2+z^2 through the hardware square root (0x040002B0)
+0x0206f578 VEC_Normalize          # hardware divider + square root
+0x0206f690 VecFx16_Normalize
+0x0206f7bc VEC_MultAdd            # (fx, a, b, out): fx*a + b
+0x0206f818 VEC_Distance
+0x0206f03c MTX_Concat43
+0x0206f1c0 MTX_MultVec43
+0x0206ec0c MTX_Scale43_
+0x0206ec58 MTX_RotX43_
+0x0206ec78 MTX_RotY43_
+0x0206ec94 MTX_RotZ43_
+# game helpers
+0x0200fec4 Math_Clamp             # (x, lo, hi)
+0x02044070 Sound_PlayPress        # SE 285 SE_press1 (menu button press)
+0x0200e0cc Asset_GetThunk         # tail-calls Asset_Get

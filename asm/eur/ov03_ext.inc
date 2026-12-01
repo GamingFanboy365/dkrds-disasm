@@ -154,8 +154,8 @@
 	.thumb_set func_0200fb44, 0x0200fb45
 	.thumb_set func_0200fb64, 0x0200fb65
 	.thumb_set func_0200fbbc, 0x0200fbbd
-	.set func_0200feb8, 0x0200feb8
-	.type func_0200feb8, %function
+	.set Math_Clamp, 0x0200feb8
+	.type Math_Clamp, %function
 	.set func_0200fed4, 0x0200fed4
 	.type func_0200fed4, %function
 	.thumb_set func_0201067c, 0x0201067d
@@ -539,24 +539,24 @@
 	.type func_02070250, %function
 	.set func_02070314, 0x02070314
 	.type func_02070314, %function
-	.thumb_set func_02070348, 0x02070349
-	.thumb_set func_02070368, 0x02070369
-	.set func_0207072c, 0x0207072c
-	.type func_0207072c, %function
-	.set func_020708b0, 0x020708b0
-	.type func_020708b0, %function
+	.thumb_set MTX_RotX43_, 0x02070349
+	.thumb_set MTX_RotY43_, 0x02070369
+	.set MTX_Concat43, 0x0207072c
+	.type MTX_Concat43, %function
+	.set MTX_MultVec43, 0x020708b0
+	.type MTX_MultVec43, %function
 	.thumb_set func_02070964, 0x02070965
 	.thumb_set func_0207099c, 0x0207099d
 	.thumb_set FX_GetDivResult, 0x020709d9
 	.thumb_set FX_DivAsync, 0x02070a71
-	.thumb_set func_02070ae4, 0x02070ae5
+	.thumb_set VEC_Add, 0x02070ae5
 	.thumb_set VEC_Subtract, 0x02070b05
-	.set func_02070b48, 0x02070b48
-	.type func_02070b48, %function
-	.set func_02070c68, 0x02070c68
-	.type func_02070c68, %function
-	.set func_02070eac, 0x02070eac
-	.type func_02070eac, %function
+	.set VEC_DotProduct, 0x02070b48
+	.type VEC_DotProduct, %function
+	.set VEC_Normalize, 0x02070c68
+	.type VEC_Normalize, %function
+	.set VEC_MultAdd, 0x02070eac
+	.type VEC_MultAdd, %function
 	.thumb_set func_02070f84, 0x02070f85
 	.set FX_Mul, 0x0207112c
 	.type FX_Mul, %function

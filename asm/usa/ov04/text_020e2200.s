@@ -1077,7 +1077,7 @@ ov04_func_020e29f4: @ 0x020e29f4
 	lsls r1, r0, #2
 	ldr r0, [sp, #8]
 	ldr r0, [r0, r1]
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	ldr r3, ov04_data_020e2d20 @ =0x0000045c
 	adds r1, r0, #0
 	ldr r2, [r4, #0x34]
@@ -1456,7 +1456,7 @@ ov04_func_020e2df8: @ 0x020e2df8
 	str r0, [sp, #4]
 .Lov04_020e2e68:
 	ldr r0, [sp, #4]
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	movs r0, #0x5e
 	lsls r0, r0, #2
@@ -1473,7 +1473,7 @@ ov04_func_020e2df8: @ 0x020e2df8
 	adds r6, r0, #0
 	beq .Lov04_020e2eae
 	ldr r0, [sp, #0xc]
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r2, r0, #0
 	movs r0, #0x6e
 	lsls r0, r0, #2
@@ -1535,12 +1535,12 @@ ov04_func_020e2f04: @ 0x020e2f04
 	adds r1, r0, #0
 	add r0, sp, #0x10
 	adds r2, r6, #0
-	bl func_0206ec78
+	bl MTX_RotY43_
 	ldr r2, ov04_data_020e2f3c @ =0x0000045c
 	add r0, sp, #0x10
 	adds r1, r5, r2
 	adds r2, r5, r2
-	blx func_0206f03c
+	blx MTX_Concat43
 	cmp r4, #0
 	beq .Lov04_020e2f2c
 	adds r0, r4, #0

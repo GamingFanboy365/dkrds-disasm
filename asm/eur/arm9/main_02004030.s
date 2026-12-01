@@ -1316,10 +1316,10 @@ func_02004b3c: @ 0x02004b3c
 	add r0, sp, #0x14
 	add r1, sp, #0x20
 	add r2, sp, #8
-	blx func_02070b84
+	blx VEC_CrossProduct
 	add r0, sp, #8
 	adds r1, r0, #0
-	blx func_02070c68
+	blx VEC_Normalize
 	ldr r0, [sp, #8]
 	strh r0, [r5, #2]
 	ldr r0, [sp, #0xc]
@@ -5276,7 +5276,7 @@ func_020069e0: @ 0x020069e0
 	adds r0, r4, #0
 	add r1, sp, #0
 	adds r2, r4, #0
-	bl func_02070ae4
+	bl VEC_Add
 	add sp, #0x24
 	pop {r4, r5, pc}
 
@@ -5670,7 +5670,7 @@ func_02006ea4: @ 0x02006ea4
 	add r0, sp, #4
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_020702fc
+	bl MTX_Scale43_
 	ldr r0, [r4, #8]
 	movs r3, #0
 	str r0, [sp]
@@ -7061,7 +7061,7 @@ func_02007840: @ 0x02007840
 	movs r0, #0
 	str r0, [sp, #0xc]
 	add r0, sp, #8
-	blx func_02070c08
+	blx VEC_Mag
 	str r0, [r5, #0x40]
 	ldr r0, [r5]
 	ldr r1, [r0, #0x10]
@@ -7370,7 +7370,7 @@ func_02007a64: @ 0x02007a64
 	adds r0, r5, #0
 	adds r0, #0x14
 	adds r2, r0, #0
-	bl func_02070ae4
+	bl VEC_Add
 	b .L02007b94
 .L02007b36:
 	adds r6, r2, #0
@@ -7568,7 +7568,7 @@ func_02007c58: @ 0x02007c58
 	adds r1, r4, #0
 	adds r1, #0x28
 	adds r2, r0, #0
-	bl func_02070ae4
+	bl VEC_Add
 .L02007cea:
 	ldr r1, [r4]
 	adds r0, r4, #0
@@ -7714,7 +7714,7 @@ func_02007d64: @ 0x02007d64
 	adds r1, r5, #0
 	adds r1, #0x28
 	adds r2, r0, #0
-	bl func_02070ae4
+	bl VEC_Add
 .L02007e04:
 	ldr r1, [r5]
 	adds r0, r5, #0
@@ -7841,7 +7841,7 @@ func_02007e84: @ 0x02007e84
 	movs r0, #0
 	str r0, [sp, #8]
 	add r0, sp, #4
-	blx func_02070c08
+	blx VEC_Mag
 	str r0, [r5, #0x44]
 	ldr r0, [r5]
 	ldr r1, [r0, #0x10]
@@ -7958,7 +7958,7 @@ func_02007e84: @ 0x02007e84
 	adds r1, r5, #0
 	adds r1, #0x28
 	adds r2, r0, #0
-	bl func_02070ae4
+	bl VEC_Add
 .L02007fea:
 	ldr r1, [r5]
 	adds r0, r5, #0

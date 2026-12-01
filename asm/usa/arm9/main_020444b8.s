@@ -6711,7 +6711,7 @@ func_02047aa4: @ 0x02047aa4
 	ldr r0, [r0]
 	movs r1, #0
 	lsls r2, r2, #0xc
-	blx func_0200fec4
+	blx Math_Clamp
 	adds r1, r4, #0
 	adds r1, #0xb8
 	str r0, [r1]
@@ -6735,7 +6735,7 @@ func_02047aa4: @ 0x02047aa4
 	adds r0, r5, r0
 	movs r1, #0
 	lsls r2, r2, #0xc
-	blx func_0200fec4
+	blx Math_Clamp
 	adds r1, r0, #0
 	adds r0, r4, #0
 	adds r0, #0x9c
@@ -7598,7 +7598,7 @@ func_02048180: @ 0x02048180
 	adds r5, r0, #0
 	ldrh r4, [r5, #0xe]
 	ldr r0, data_020482b0 @ =0x0000061e
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r1, r5, r4
 	adds r1, #8
 	movs r2, #0x20

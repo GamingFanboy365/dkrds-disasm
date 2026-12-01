@@ -148,7 +148,7 @@
 	.thumb_set func_0200d4b4, 0x0200d4b5
 	.thumb_set func_0200d4dc, 0x0200d4dd
 	.thumb_set Asset_Get, 0x0200e09d
-	.thumb_set func_0200e0cc, 0x0200e0cd
+	.thumb_set Asset_GetThunk, 0x0200e0cd
 	.thumb_set func_0200e544, 0x0200e545
 	.thumb_set func_0200e548, 0x0200e549
 	.thumb_set func_0200e568, 0x0200e569
@@ -173,8 +173,8 @@
 	.thumb_set func_0200f444, 0x0200f445
 	.thumb_set func_0200f4a4, 0x0200f4a5
 	.thumb_set func_0200f4c8, 0x0200f4c9
-	.set func_0200fec4, 0x0200fec4
-	.type func_0200fec4, %function
+	.set Math_Clamp, 0x0200fec4
+	.type Math_Clamp, %function
 	.set func_0200fee0, 0x0200fee0
 	.type func_0200fee0, %function
 	.set func_0200ff1c, 0x0200ff1c
@@ -392,7 +392,7 @@
 	.thumb_set Scene_Ctor, 0x020417d5
 	.thumb_set func_020417f0, 0x020417f1
 	.thumb_set func_02043098, 0x02043099
-	.thumb_set func_02044070, 0x02044071
+	.thumb_set Sound_PlayPress, 0x02044071
 	.thumb_set func_02044088, 0x02044089
 	.thumb_set func_020440a0, 0x020440a1
 	.thumb_set func_020440b4, 0x020440b5
@@ -511,17 +511,17 @@
 	.type func_0206ea88, %function
 	.set MTX_Identity43_, 0x0206eb04
 	.type MTX_Identity43_, %function
-	.set func_0206f03c, 0x0206f03c
-	.type func_0206f03c, %function
-	.set func_0206f1c0, 0x0206f1c0
-	.type func_0206f1c0, %function
+	.set MTX_Concat43, 0x0206f03c
+	.type MTX_Concat43, %function
+	.set MTX_MultVec43, 0x0206f1c0
+	.type MTX_MultVec43, %function
 	.thumb_set FX_Div, 0x0206f275
-	.thumb_set func_0206f3f4, 0x0206f3f5
+	.thumb_set VEC_Add, 0x0206f3f5
 	.thumb_set VEC_Subtract, 0x0206f415
-	.set func_0206f518, 0x0206f518
-	.type func_0206f518, %function
-	.set func_0206f578, 0x0206f578
-	.type func_0206f578, %function
+	.set VEC_Mag, 0x0206f518
+	.type VEC_Mag, %function
+	.set VEC_Normalize, 0x0206f578
+	.type VEC_Normalize, %function
 	.thumb_set func_0206f938, 0x0206f939
 	.set FX_Mul, 0x0206fa3c
 	.type FX_Mul, %function

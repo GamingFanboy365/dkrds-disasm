@@ -355,7 +355,7 @@ ov03_func_020ee5ac: @ 0x020ee5ac
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_020ee620 @ =0x000011a2
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	movs r0, #0x51
 	lsls r0, r0, #2
@@ -656,7 +656,7 @@ ov03_func_020ee78c: @ 0x020ee78c
 	adds r0, #0x20
 	adds r1, #0xac
 	add r2, sp, #0x10
-	bl func_0206f3f4
+	bl VEC_Add
 	ldr r2, ov03_data_020ee8e4 @ =0x0205db58
 	add r0, sp, #0x28
 	movs r1, #1
@@ -1348,7 +1348,7 @@ ov03_func_020eecf0: @ 0x020eecf0
 	lsls r1, r1, #2
 	adds r1, r5, r1
 	adds r2, r0, #0
-	bl func_0206f3f4
+	bl VEC_Add
 	movs r2, #0x45
 	lsls r2, r2, #2
 	adds r1, r5, r2
@@ -1927,7 +1927,7 @@ ov03_func_020ef168: @ 0x020ef168
 	adds r0, r4, #0
 	bl func_02020958
 	ldr r0, ov03_data_020ef1fc @ =0x00000bb4
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_02020658

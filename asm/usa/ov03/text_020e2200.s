@@ -192,7 +192,7 @@ ov03_func_020e2204: @ 0x020e2204
 	str r1, [r0]
 	ldr r0, [r4, #0x68]
 	ldr r0, [r0, #0x14]
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	movs r0, #0xb2
 	lsls r0, r0, #2
@@ -214,7 +214,7 @@ ov03_func_020e2204: @ 0x020e2204
 	beq .Lov03_020e2406
 	ldr r5, [r4, #0x68]
 	ldr r0, [r5, #0xc]
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r2, r0, #0
 	ldr r0, ov03_data_020e260c @ =0x00000658
 	ldr r1, ov03_data_020e25a8 @ =0x00000514
@@ -3360,7 +3360,7 @@ ov03_func_020e3a40: @ 0x020e3a40
 	movs r2, #1
 	movs r1, #0
 	lsls r2, r2, #0xc
-	blx func_0200fec4
+	blx Math_Clamp
 	adds r2, r0, #0
 	movs r0, #0x6a
 	lsls r0, r0, #4
@@ -3623,7 +3623,7 @@ ov03_func_020e3cdc: @ 0x020e3cdc
 	movs r2, #1
 	movs r1, #0
 	lsls r2, r2, #0xc
-	blx func_0200fec4
+	blx Math_Clamp
 	adds r2, r0, #0
 	movs r0, #0x6a
 	lsls r0, r0, #4
@@ -4591,7 +4591,7 @@ ov03_data_020e44ac: @ 0x020e44ac
 	ldr r0, [r4, #0x2c]
 	adds r1, r3, #0
 	lsls r2, r2, #1
-	blx func_0200fec4
+	blx Math_Clamp
 	asrs r1, r0, #0x1f
 	str r0, [r4, #0x2c]
 	str r1, [r4, #0x30]
@@ -6662,7 +6662,7 @@ ov03_func_020e5524: @ 0x020e5524
 	adds r0, r3, r4
 	adds r1, r6, r1
 	adds r2, r0, #0
-	blx func_0206f1c0
+	blx MTX_MultVec43
 	ldr r1, [r5, r4]
 	ldr r0, ov03_data_020e5560 @ =0x000004cd
 	subs r0, r1, r0
@@ -6691,7 +6691,7 @@ ov03_func_020e5564: @ 0x020e5564
 	adds r0, r4, r2
 	adds r1, r4, r1
 	adds r2, r4, r2
-	blx func_0206f1c0
+	blx MTX_MultVec43
 	movs r1, #0x96
 	lsls r1, r1, #2
 	movs r0, #2
@@ -7019,7 +7019,7 @@ ov03_func_020e57e4: @ 0x020e57e4
 	lsls r0, r0, #0xa
 	adds r2, r4, r2
 	adds r3, r1, #0
-	blx func_0206f7bc
+	blx VEC_MultAdd
 	movs r1, #0x9b
 	ldr r0, [sp]
 	lsls r1, r1, #2
@@ -7053,7 +7053,7 @@ ov03_func_020e57e4: @ 0x020e57e4
 	lsls r0, r0, #0xa
 	adds r2, r4, r2
 	adds r3, r1, #0
-	blx func_0206f7bc
+	blx VEC_MultAdd
 	movs r0, #0x2b
 	ldr r1, [sp]
 	lsls r0, r0, #4
@@ -7134,7 +7134,7 @@ ov03_func_020e58cc: @ 0x020e58cc
 	lsls r0, r0, #0xa
 	adds r2, r4, r2
 	adds r3, r1, #0
-	blx func_0206f7bc
+	blx VEC_MultAdd
 	movs r1, #0x9e
 	ldr r0, [sp]
 	lsls r1, r1, #2
@@ -7166,7 +7166,7 @@ ov03_func_020e58cc: @ 0x020e58cc
 	lsls r0, r0, #0xa
 	adds r2, r4, r2
 	adds r3, r1, #0
-	blx func_0206f7bc
+	blx VEC_MultAdd
 	movs r0, #0xaf
 	ldr r1, [sp]
 	lsls r0, r0, #2

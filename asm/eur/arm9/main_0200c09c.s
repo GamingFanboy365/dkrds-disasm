@@ -8368,7 +8368,7 @@ func_0200fe30: @ 0x0200fe30
 	adds r0, r5, #0
 	adds r1, r7, #0
 	adds r2, r4, #0
-	blx func_020708b0
+	blx MTX_MultVec43
 	adds3 r6, r6, 1
 	adds r4, #0xc
 	adds r5, #0xc
@@ -8430,8 +8430,8 @@ func_0200fe90: @ 0x0200fe90
 	pop {r3, r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	arm_func_start func_0200feb8
-func_0200feb8: @ 0x0200feb8
+	arm_func_start Math_Clamp
+Math_Clamp: @ 0x0200feb8
 	cmp r0, r1
 	blt .L0200fecc
 	cmp r0, r2

@@ -207,7 +207,7 @@ ov00_func_020f64bc: @ 0x020f64bc
 	bl VEC_Subtract
 	add r0, sp, #0
 	adds r1, r0, #0
-	blx func_0206f578
+	blx VEC_Normalize
 	add r1, sp, #0
 	ldr r0, [r4, #0x2c]
 	adds r2, r1, #0
@@ -216,7 +216,7 @@ ov00_func_020f64bc: @ 0x020f64bc
 	adds r1, #0x1c
 	add r0, sp, #0
 	adds r2, r1, #0
-	bl func_0206f3f4
+	bl VEC_Add
 	ldr r0, [r4, #0x2c]
 	subs r7, r7, r0
 .Lov00_020f656e:

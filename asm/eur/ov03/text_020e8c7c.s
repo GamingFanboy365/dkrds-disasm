@@ -88,7 +88,7 @@ ov03_func_020e8ce4: @ 0x020e8ce4
 	adds r0, r2, r3
 	adds r1, r4, r1
 	adds r2, r2, r3
-	blx func_020708b0
+	blx MTX_MultVec43
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
@@ -464,7 +464,7 @@ ov03_func_020e8fb0: @ 0x020e8fb0
 	rsbs r0, r0, #0
 	str r0, [sp, #0x10]
 	adds r0, r4, #0
-	blx func_02070eac
+	blx VEC_MultAdd
 .Lov03_020e8ff4:
 	ldr r0, [sp, #0x48]
 	adds r1, r7, #0
@@ -1001,7 +1001,7 @@ ov03_func_020e936c: @ 0x020e936c
 	blx func_02010b84
 	add r0, sp, #0x10
 	add r1, sp, #4
-	blx func_02070b48
+	blx VEC_DotProduct
 	cmp r0, #0
 	bge .Lov03_020e9422
 	movs r0, #1
@@ -1571,13 +1571,13 @@ ov03_func_020e9804: @ 0x020e9804
 	adds r1, r0, #0
 	add r0, sp, #8
 	adds r2, r4, #0
-	bl func_02070368
+	bl MTX_RotY43_
 	movs r2, #0x19
 	lsls r2, r2, #4
 	adds r1, r5, r2
 	add r0, sp, #8
 	adds r2, r5, r2
-	blx func_0207072c
+	blx MTX_Concat43
 	adds r0, r5, #0
 	bl ov03_func_020e8ea4
 	adds r0, r5, #0
@@ -2278,7 +2278,7 @@ ov03_func_020e9de4: @ 0x020e9de4
 	str r3, [sp, #0x24]
 	add r1, sp, #0x20
 	adds r3, r2, #0
-	blx func_02070eac
+	blx VEC_MultAdd
 	ldr r1, [sp, #0x30]
 	ldr r0, ov03_data_020e9f3c @ =0x0000119a
 	movs r2, #4
@@ -2370,7 +2370,7 @@ ov03_func_020e9de4: @ 0x020e9de4
 	blx func_02010b84
 	add r0, sp, #0x38
 	add r1, sp, #0x14
-	blx func_02070b48
+	blx VEC_DotProduct
 	cmp r0, #0
 	bge .Lov03_020e9ef8
 	movs r4, #1
@@ -4340,13 +4340,13 @@ ov03_func_020ead64: @ 0x020ead64
 	adds r1, r0, #0
 	add r0, sp, #8
 	adds r2, r4, #0
-	bl func_02070368
+	bl MTX_RotY43_
 	movs r2, #0x19
 	lsls r2, r2, #4
 	adds r1, r5, r2
 	add r0, sp, #8
 	adds r2, r5, r2
-	blx func_0207072c
+	blx MTX_Concat43
 	adds r0, r5, #0
 	bl ov03_func_020e7850
 	movs r1, #0x99
@@ -5235,7 +5235,7 @@ ov03_func_020eb4c0: @ 0x020eb4c0
 	adds r0, r2, r3
 	adds r1, r4, r5
 	adds r2, r2, r3
-	blx func_020708b0
+	blx MTX_MultVec43
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
@@ -6248,13 +6248,13 @@ ov03_func_020ebcbc: @ 0x020ebcbc
 	adds r1, r0, #0
 	add r0, sp, #8
 	adds r2, r4, #0
-	bl func_02070368
+	bl MTX_RotY43_
 	movs r2, #0x19
 	lsls r2, r2, #4
 	adds r1, r5, r2
 	add r0, sp, #8
 	adds r2, r5, r2
-	blx func_0207072c
+	blx MTX_Concat43
 	adds r0, r5, #0
 	bl ov03_func_020e7850
 	movs r1, #0xa
@@ -6860,7 +6860,7 @@ ov03_func_020ec184: @ 0x020ec184
 	adds r0, r2, r3
 	adds r1, r2, r1
 	adds r2, r2, r3
-	blx func_020708b0
+	blx MTX_MultVec43
 	pop {r4, pc}
 	.byte 0x00, 0x00
 

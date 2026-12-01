@@ -2115,7 +2115,7 @@ func_02041390: @ 0x02041390
 	ldr r1, data_020413f4 @ =0xfffffe66
 	smlabb r0, r3, r0, r2
 	rsb r2, r1, #0x1000
-	bl func_0200fec4
+	bl Math_Clamp
 	str r0, [r4, #0xc]
 	pop {r4, pc}
 data_020413f4: @ 0x020413f4
@@ -4486,7 +4486,7 @@ func_020428c8: @ 0x020428c8
 	lsls r1, r1, #0xe
 	bl func_02020958
 	ldr r0, data_02042910 @ =0x000009ee
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_02020658
@@ -5264,14 +5264,14 @@ func_02042ee0: @ 0x02042ee0
 	adds r4, r0, #0
 	movs r0, #0x87
 	lsls r0, r0, #4
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
 	adds r0, #0x78
 	movs r2, #4
 	bl func_02011194
 	ldr r0, data_02042fa0 @ =0x00000997
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
 	adds r0, #0x90
@@ -7620,8 +7620,8 @@ func_02044050: @ 0x02044050
 data_0204406c: @ 0x0204406c
 	.word 0x00000538
 
-	thumb_func_start func_02044070
-func_02044070: @ 0x02044070
+	thumb_func_start Sound_PlayPress
+Sound_PlayPress: @ 0x02044070
 	push {r3, lr}
 	movs r1, #1
 	ldr r0, data_02044084 @ =0x0000011d

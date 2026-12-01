@@ -186,7 +186,7 @@ ov01_func_020e2204: @ 0x020e2204
 	subs r1, #0x11
 	cmp r0, r1
 	beq .Lov01_020e23c4
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	movs r0, #0xbe
 	lsls r0, r0, #2
@@ -215,7 +215,7 @@ ov01_func_020e2204: @ 0x020e2204
 	ldr r5, [r0]
 	movs r0, #0xc
 	ldrsh r0, [r5, r0]
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r0, #0x7c
@@ -5085,7 +5085,7 @@ ov01_func_020e49f0: @ 0x020e49f0
 	cmp r0, #0
 	ble .Lov01_020e4b30
 	ldr r0, ov01_data_020e4b34 @ =0x00000dd4
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	str r0, [r4, #0x78]
 	adds r0, r4, #0
 	ldr r1, [r4, #0x78]
@@ -5149,7 +5149,7 @@ ov01_func_020e49f0: @ 0x020e49f0
 	pop {r3, r4, r5, pc}
 .Lov01_020e4ad2:
 	ldr r0, ov01_data_020e4b34 @ =0x00000dd4
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	str r0, [r4, #0x78]
 	adds r0, r4, #0
 	ldr r1, [r4, #0x78]
@@ -6669,7 +6669,7 @@ ov01_func_020e5450: @ 0x020e5450
 	bl func_0201825c
 	b .Lov01_020e5678
 .Lov01_020e565c:
-	bl func_02044070
+	bl Sound_PlayPress
 	adds r0, r5, #0
 	adds r0, #0xd4
 	ldr r0, [r0]
@@ -6711,7 +6711,7 @@ ov01_func_020e5450: @ 0x020e5450
 	adds r0, r5, #0
 	adds r0, #0xc8
 	str r1, [r0]
-	bl func_02044070
+	bl Sound_PlayPress
 	adds r2, r5, #0
 	adds r2, #0xc8
 	adds r0, r5, #0
@@ -6751,7 +6751,7 @@ ov01_func_020e56b4: @ 0x020e56b4
 	adds r0, r5, #0
 	adds r0, #0xc8
 	str r1, [r0]
-	bl func_02044070
+	bl Sound_PlayPress
 	adds r2, r5, #0
 	adds r2, #0xc8
 	adds r0, r5, #0
@@ -7658,7 +7658,7 @@ ov01_func_020e5da8: @ 0x020e5da8
 	adds r0, r4, #0
 	bl func_02020958
 	ldr r0, ov01_data_020e5e2c @ =0x000008d5
-	bl func_0200e0cc
+	bl Asset_GetThunk
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_02020658
@@ -8166,7 +8166,7 @@ ov01_func_020e61b0: @ 0x020e61b0
 	asrs r0, r0, #0xc
 	movs r1, #0
 	movs r2, #0x7f
-	blx func_0200fec4
+	blx Math_Clamp
 	lsls r0, r0, #0xc
 	movs r1, #0x20
 	blx FX_Mul

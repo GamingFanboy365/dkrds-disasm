@@ -6760,7 +6760,7 @@ ov01_func_020e803c: @ 0x020e803c
 	bl func_02018568
 	b .Lov01_020e806c
 .Lov01_020e8050:
-	bl func_02044888
+	bl Sound_PlayPress
 	adds r0, r5, #0
 	adds r0, #0xd4
 	ldr r0, [r0]
@@ -6802,7 +6802,7 @@ ov01_func_020e803c: @ 0x020e803c
 	adds r0, r5, #0
 	adds r0, #0xc8
 	str r1, [r0]
-	bl func_02044888
+	bl Sound_PlayPress
 	adds r2, r5, #0
 	adds r2, #0xc8
 	adds r0, r5, #0
@@ -6842,7 +6842,7 @@ ov01_func_020e80b8: @ 0x020e80b8
 	adds r0, r5, #0
 	adds r0, #0xc8
 	str r1, [r0]
-	bl func_02044888
+	bl Sound_PlayPress
 	adds r2, r5, #0
 	adds r2, #0xc8
 	adds r0, r5, #0

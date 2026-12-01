@@ -39,7 +39,7 @@ ov01_func_020e8ba4: @ 0x020e8ba4
 	asrs r0, r0, #0xc
 	movs r1, #0
 	movs r2, #0x7f
-	blx func_0200feb8
+	blx Math_Clamp
 	lsls r0, r0, #0xc
 	movs r1, #0x20
 	blx FX_Mul
@@ -631,14 +631,14 @@ ov01_func_020e8f04: @ 0x020e8f04
 	adds r1, r2, #0
 	str r0, [sp, #0x2c]
 	add r0, sp, #0x3c
-	blx func_02070b48
+	blx VEC_DotProduct
 	movs r1, #2
 	lsls r1, r1, #0xa
 	cmp r0, r1
 	bgt .Lov01_020e90aa
 	add r0, sp, #0x24
 	add r1, sp, #0x3c
-	blx func_02070b48
+	blx VEC_DotProduct
 	rsbs r0, r0, #0
 	add r1, sp, #0x3c
 	add r2, sp, #0x18
@@ -647,7 +647,7 @@ ov01_func_020e8f04: @ 0x020e8f04
 	ldr r0, ov01_data_020e9160 @ =0x00001333
 	add r1, sp, #0x18
 	adds r3, r2, #0
-	blx func_02070eac
+	blx VEC_MultAdd
 	movs r0, #0xa5
 	ldr r1, [sp, #0x24]
 	lsls r0, r0, #2
@@ -1082,7 +1082,7 @@ ov01_func_020e934c: @ 0x020e934c
 	bne .Lov01_020e9432
 	add r0, sp, #0x2c
 	adds r1, r0, #0
-	blx func_02070c68
+	blx VEC_Normalize
 	movs r0, #0xa6
 	lsls r0, r0, #2
 	ldr r1, [r5, r0]
@@ -2973,7 +2973,7 @@ ov01_func_020ea214: @ 0x020ea214
 	movs r2, #0x11
 	ldr r0, [r5, r3]
 	lsls r2, r2, #0xc
-	blx func_0200feb8
+	blx Math_Clamp
 	movs r1, #0xcb
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -3004,14 +3004,14 @@ ov01_func_020ea214: @ 0x020ea214
 	ldr r0, [r5, r1]
 	adds r1, r6, #0
 	adds r2, r7, #0
-	blx func_0200feb8
+	blx Math_Clamp
 	movs r1, #0xc9
 	lsls r1, r1, #2
 	str r0, [r5, r1]
 	ldr r0, [sp]
 	adds r1, r6, #0
 	adds r2, r7, #0
-	blx func_0200feb8
+	blx Math_Clamp
 	movs r1, #0xc9
 	lsls r1, r1, #2
 	ldr r1, [r5, r1]
@@ -3042,13 +3042,13 @@ ov01_func_020ea214: @ 0x020ea214
 	adds r1, r0, #0
 	add r0, sp, #8
 	adds r2, r4, #0
-	bl func_02070384
+	bl MTX_RotZ43_
 	movs r2, #0xaa
 	lsls r2, r2, #2
 	adds r1, r5, r2
 	add r0, sp, #8
 	adds r2, r5, r2
-	blx func_0207072c
+	blx MTX_Concat43
 	add sp, #0x38
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -3140,13 +3140,13 @@ ov01_func_020ea35c: @ 0x020ea35c
 	add r0, sp, #0x14
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_020702fc
+	bl MTX_Scale43_
 	movs r1, #0xaa
 	add r0, sp, #0x14
 	lsls r1, r1, #2
 	adds r1, r5, r1
 	adds r2, r0, #0
-	blx func_0207072c
+	blx MTX_Concat43
 	add r0, sp, #0x68
 	bl func_01ffc7c4
 	add r0, sp, #0x68
@@ -3564,7 +3564,7 @@ ov01_func_020ea700: @ 0x020ea700
 	ldr r0, [r0]
 	movs r1, #0
 	subs3 r2, r2, 1
-	blx func_0200feb8
+	blx Math_Clamp
 	adds r1, r5, #0
 	adds r1, #0xac
 	str r0, [r1]
@@ -3741,7 +3741,7 @@ ov01_func_020ea8a0: @ 0x020ea8a0
 	adds r0, r1, r0
 	ldr r2, [r4, r2]
 	movs r1, #0
-	blx func_0200feb8
+	blx Math_Clamp
 	adds r1, r4, #0
 	adds r1, #0xec
 	str r0, [r1]
@@ -3832,7 +3832,7 @@ ov01_func_020ea8a0: @ 0x020ea8a0
 	ldr r0, [r0]
 	ldr r2, [r2, r3]
 	movs r1, #0
-	blx func_0200feb8
+	blx Math_Clamp
 	adds r1, r4, #0
 	adds r1, #0xac
 	str r0, [r1]
@@ -4536,7 +4536,7 @@ ov01_func_020eb0dc: @ 0x020eb0dc
 	subs r0, r0, r2
 	ldr r1, ov01_data_020eb148 @ =0xfffff000
 	lsrs r2, r2, #1
-	blx func_0200feb8
+	blx Math_Clamp
 	adds r1, r0, #0
 	movs r0, #0x9d
 	lsls r0, r0, #2
@@ -4546,7 +4546,7 @@ ov01_func_020eb0dc: @ 0x020eb0dc
 	asrs r0, r0, #0xc
 	movs r1, #0
 	movs r2, #0x7f
-	blx func_0200feb8
+	blx Math_Clamp
 	lsls r0, r0, #0xc
 	movs r1, #0x20
 	blx FX_Mul
@@ -6980,7 +6980,7 @@ ov01_func_020ec370: @ 0x020ec370
 	subs r0, r0, r2
 	ldr r1, ov01_data_020ec3d8 @ =0xfffff000
 	lsrs r2, r2, #1
-	blx func_0200feb8
+	blx Math_Clamp
 	adds r1, r0, #0
 	ldr r0, ov01_data_020ec3d4 @ =0x00000408
 	ldr r0, [r5, r0]
@@ -6989,7 +6989,7 @@ ov01_func_020ec370: @ 0x020ec370
 	asrs r0, r0, #0xc
 	movs r1, #0
 	movs r2, #0x7f
-	blx func_0200feb8
+	blx Math_Clamp
 	lsls r0, r0, #0xc
 	movs r1, #0x20
 	blx FX_Mul
