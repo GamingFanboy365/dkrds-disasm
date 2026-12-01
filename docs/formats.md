@@ -208,6 +208,40 @@ next one starts.
 (`0x1044`-`0x1047`, `0x10D0`-`0x10D4`, `0x110D`, `0x110E`); every one of
 them is unused.
 
+Type `0x9A` -- **level world geometry** (one per course/hub/arena/boss;
+parser `world()` in `tools/assets.py`, `tools/assets.py <ver> worlds`):
+
+```
++0x00 u32 segment count             +0x1C u32 offset of a texture bundle
++0x04 u32 0x38 (segment table)      +0x20 u32 offset of a further section
++0x08 u32 offset of a small table   +0x24 u32 count (usually 0)
++0x0C u32 0xCCCCCCCC (unused field) +0x28 u32 offset (end / extra data)
++0x10 u32 offset of visibility masks +0x2C s32, +0x30 u32: coordinates
++0x14 u32 1                          +0x34 u32 offset (end)
++0x18 u32 texture count
++0x38 u32 segment_offset[count]   (relative to 0x38), then the segments
+```
+
+- **Visibility**: one u32 bitmask per segment (bit *n* set = segment *n*
+  can be seen from here); the test track has all bits set.
+- **Segment** header: `u16 ?, u16 ?, u16 range_count, u16 vertex_count,
+  u16 uv_count, u16 colour_count`, then five u32 block offsets (relative
+  to the segment), `-1`, padding, a bounding box at `+0x3C`
+  (`s32 xmin, ymin, zmin, xmax, ymax, zmax`), then `range_count` 12-byte
+  face-range descriptors at `+0x6C` (`u16 first_face, u16 face_count`,
+  then flags -- the per-range texture/material is probably in here).
+- Blocks: **faces** (20 bytes each), **per-face attributes** (u32 each --
+  likely surface/collision type), **vertices** (`s16 x, y, z`), **UVs**
+  (`s16 u, v`), **colours** (BGR555).
+- **Face**: `u32 w0, u32 w1` (flags), then three words each packing three
+  10-bit indices: `w2` vertices (bits 30-31: a small flag 0/1/2), `w3`
+  UVs, `w4` colours.
+
+Check: all 44 worlds in USA (724 segments, 105,146 triangles) and EUR
+parse with every vertex, UV and colour index in range; the block sizes
+match the counts in every segment (vertices 6 bytes, UVs 4, colours 2,
+faces 20, attributes 4 per face).
+
 Type `0x2E`: fixed header beginning `u32 2, 0`, then counts/sizes
 (e.g. `0x444, 0x1D, 0x44, 0x1D, 0, 0x11, 0x418, 0x80`); about 170 per
 course. Not a texture bundle; still unidentified.

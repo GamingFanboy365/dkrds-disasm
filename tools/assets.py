@@ -6,6 +6,7 @@ usage:
   tools/assets.py <ver> stats             summary per type code
   tools/assets.py <ver> classify          sub-format guesses per type
   tools/assets.py <ver> models            parse every model (counts)
+  tools/assets.py <ver> worlds            parse every level world (counts)
   tools/assets.py <ver> dump <id> <out>   write one decompressed asset
 
 This is a reader for format research; the full asset extractor comes later.
@@ -162,6 +163,45 @@ def model(b):
     return {"nodes": nnodes, "meshes": meshes, "textures": texs, "palettes": pals}
 
 
+def world(b):
+    """Parse a type 0x9A level world (see docs/formats.md).
+
+    Returns dict(segments=[{vertices, uvs, colours, faces, ranges,
+    attributes}], visibility, textures, palettes). Faces are dicts with
+    'v', 'uv', 'c' index triples plus the raw flag words.
+    """
+    nseg = struct.unpack_from("<I", b, 0)[0]
+    vis_off, tex_off = struct.unpack_from("<I", b, 0x10)[0], struct.unpack_from("<I", b, 0x1C)[0]
+    offs = struct.unpack_from(f"<{nseg}I", b, 0x38)
+    segs = []
+    for k in range(nseg):
+        s = 0x38 + offs[k]
+        c = struct.unpack_from("<6H", b, s)
+        o = struct.unpack_from("<5I", b, s + 0x0C)
+        nranges, nv, nuv, ncol = c[2], c[3], c[4], c[5]
+        nf = (o[1] - o[0]) // 20
+        ranges = [struct.unpack_from("<6H", b, s + 0x6C + 12 * i) for i in range(nranges)]
+        faces = []
+        for i in range(nf):
+            w = struct.unpack_from("<5I", b, s + o[0] + 20 * i)
+            tri = lambda x: tuple((x >> sh) & 0x3FF for sh in (0, 10, 20))
+            faces.append({"v": tri(w[2]), "uv": tri(w[3]), "c": tri(w[4]),
+                          "w0": w[0], "w1": w[1], "flag": w[2] >> 30})
+        segs.append({
+            "counts": c,
+            "bbox": struct.unpack_from("<6i", b, s + 0x3C),
+            "ranges": ranges,
+            "faces": faces,
+            "attributes": [struct.unpack_from("<I", b, s + o[1] + 4 * i)[0] for i in range(nf)],
+            "vertices": [struct.unpack_from("<hhh", b, s + o[2] + 6 * i) for i in range(nv)],
+            "uvs": [struct.unpack_from("<hh", b, s + o[3] + 4 * i) for i in range(nuv)],
+            "colours": list(struct.unpack_from(f"<{ncol}H", b, s + o[4])),
+        })
+    vis = list(struct.unpack_from(f"<{nseg}I", b, vis_off))
+    texs, pals, _ = texture_bundle(b, tex_off)
+    return {"segments": segs, "visibility": vis, "textures": texs, "palettes": pals}
+
+
 def classify(typ, body):
     """Best-effort sub-format guess for an unpacked asset (see docs/formats.md)."""
     n = len(body)
@@ -292,6 +332,16 @@ def main():
             print(f"0x{aid:04x} meshes={len(m['meshes'])} nodes={m['nodes']} triangles={nt} "
                   f"vertices={nv} textures={len(m['textures'])}")
         print(f"{n} models, {tri} triangles, {vtx} vertices")
+    elif cmd == "worlds":
+        for i, aid in enumerate(a.ids):
+            flags, typ, usize = a.header(i)
+            if typ != 0x9A:
+                continue
+            w = world(a.get(aid)[2])
+            nf = sum(len(x["faces"]) for x in w["segments"])
+            nv = sum(len(x["vertices"]) for x in w["segments"])
+            print(f"0x{aid:04x} segments={len(w['segments'])} triangles={nf} vertices={nv} "
+                  f"textures={len(w['textures'])}")
     elif cmd == "dump":
         aid = int(sys.argv[3], 0)
         flags, typ, body, usize = a.get(aid)

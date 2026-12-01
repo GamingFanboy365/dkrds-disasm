@@ -83,7 +83,10 @@ main-menu buttons --, `0x0E6C`, `0x0E6D`, `0x0E6E`) hold 37 textures.
 Highlights:
 
 - **`ROBTESTLEVEL` has its own world geometry**, asset `0x051A` (type
-  `0x9A`, 45 KB unpacked), referenced by no other level. Every other
+  `0x9A`, 45 KB unpacked), referenced by no other level. Decoded: 4
+  segments, 1,486 triangles, 970 vertices and **no textures at all** (vertex
+  colours only), with every segment always visible -- a plain test layout
+  rather than a finished track. Every other
   type-`0x9A` asset belongs to a real track, hub, battle arena or boss.
 - **Type `0x17` is dead**: none of its 46 assets is loaded by a live
   level; 4 are listed by `ROBTESTLEVEL`/`ALL_TRACKS_*`, the rest by no
