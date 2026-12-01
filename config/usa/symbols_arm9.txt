@@ -67,7 +67,6 @@ func_01ffb594 0x01ffb594 arm
 func_01ffb5ec 0x01ffb5ec arm
 func_01ffb660 0x01ffb660 arm
 func_01ffb6b8 0x01ffb6b8 arm
-func_01ffb73c 0x01ffb73c thumb
 func_01ffb990 0x01ffb990 arm
 func_01ffbae8 0x01ffbae8 arm
 func_01ffbb10 0x01ffbb10 arm
@@ -77,6 +76,7 @@ func_01ffbbc8 0x01ffbbc8 arm
 func_01ffbc4c 0x01ffbc4c arm
 func_01ffbc9c 0x01ffbc9c arm
 func_01ffbcd8 0x01ffbcd8 arm
+func_01ffbd20 0x01ffbd20 arm
 func_01ffbd78 0x01ffbd78 arm
 func_01ffbdc8 0x01ffbdc8 arm
 func_01ffbe28 0x01ffbe28 arm
@@ -952,6 +952,7 @@ func_0200fe78 0x0200fe78 thumb
 func_0200fe9c 0x0200fe9c thumb
 func_0200fec4 0x0200fec4 arm
 func_0200fee0 0x0200fee0 arm
+func_0200ff38 0x0200ff38 arm
 func_0200ff6c 0x0200ff6c arm
 func_0200ffa8 0x0200ffa8 arm
 func_02010080 0x02010080 arm
@@ -986,6 +987,7 @@ func_02010b90 0x02010b90 arm
 func_02010ba4 0x02010ba4 arm
 func_02010c54 0x02010c54 arm
 func_02010de4 0x02010de4 arm
+func_020110c4 0x020110c4 arm
 func_0201112c 0x0201112c thumb
 func_02011144 0x02011144 thumb
 func_02011164 0x02011164 thumb
@@ -4603,6 +4605,7 @@ func_0206e930 0x0206e930 arm
 func_0206ea88 0x0206ea88 arm
 MTX_Identity43_ 0x0206eb04 arm
 MTX_Copy43To44_ 0x0206eb2c arm
+func_0206eb60 0x0206eb60 arm
 func_0206ec0c 0x0206ec0c thumb
 func_0206ec24 0x0206ec24 arm
 func_0206ec58 0x0206ec58 thumb
@@ -4634,6 +4637,7 @@ func_0206f818 0x0206f818 arm
 func_0206f894 0x0206f894 thumb
 func_0206f938 0x0206f938 thumb
 func_0206fa38 0x0206fa38 thumb
+func_0206fa3c 0x0206fa3c arm
 func_0206fa54 0x0206fa54 arm
 func_0206fa74 0x0206fa74 thumb
 func_0206fb44 0x0206fb44 thumb
@@ -4956,6 +4960,7 @@ func_02074acc 0x02074acc arm
 MIi_CpuClearFast 0x02074ae0 arm
 MIi_CpuCopyFast 0x02074b2c arm
 MI_Copy16B 0x02074b64 arm
+func_02074b80 0x02074b80 arm
 MI_Copy48B 0x02074b9c arm
 MI_Copy64B 0x02074bc0 arm
 MI_CpuFill8 0x02074bec arm

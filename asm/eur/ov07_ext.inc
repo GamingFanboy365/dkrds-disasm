@@ -217,7 +217,8 @@
 	.thumb_set func_0205f190, 0x0205f191
 	.thumb_set func_0205f1a4, 0x0205f1a5
 	.thumb_set func_0205f1e0, 0x0205f1e1
-	.set data_0207112c, 0x0207112c
+	.set func_0207112c, 0x0207112c
+	.type func_0207112c, %function
 	.thumb_set func_020712a8, 0x020712a9
 	.thumb_set func_020712e4, 0x020712e5
 	.thumb_set func_02071330, 0x02071331

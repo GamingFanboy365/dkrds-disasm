@@ -23,12 +23,12 @@ VERSIONS = [("usa", "USA (AWDE)"), ("eur", "Europe (AWDP)"),
 # Data formats found in the filesystems: 1.0 = fully documented,
 # 0.5 = structure known/partially documented, 0 = unknown.
 FORMATS = {
-    "usa": {"*.lev (level asset manifests)": 0.5, "assets.bin": 0.0,
+    "usa": {"*.lev (level asset manifests)": 0.5, "assets.bin (container + types)": 0.5,
             "sound_data.sdat (NitroSDK SDAT)": 0.5, "dwc/utility.bin": 0.0,
-            "2264.bin / 2265.bin": 0.0},
-    "eur": {"*.lev (level asset manifests)": 0.5, "assets.bin": 0.0,
+            "2264.bin / 2265.bin (copies of assets 0x8D8/0x8D9)": 0.5},
+    "eur": {"*.lev (level asset manifests)": 0.5, "assets.bin (container + types)": 0.5,
             "sound_data.sdat (NitroSDK SDAT)": 0.5, "dwc/utility.bin": 0.0,
-            "2264.bin / 2265.bin": 0.0},
+            "2264.bin / 2265.bin (copies of assets 0x8D8/0x8D9)": 0.5},
     "demo": {"embedded video stream": 0.0},
     "proto": {"embedded car/track model data": 0.0},
 }

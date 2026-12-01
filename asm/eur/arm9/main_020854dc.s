@@ -7519,17 +7519,51 @@ _dmul: @ 0x0208938c
 	bic r4, r4, #0x800
 .L020893e0:
 	add ip, r4, ip
-	.word 0xe0845290, 0xe0867390, 0xe0974004, 0xe2a66000
-	.word 0xe0807291, 0xe0974004, 0xe0b00006, 0xe0827391
-	.word 0xe2a21000, 0xe0900007, 0xe2a11000, 0xe1944005
-	.word 0x13800001, 0xe3510000, 0xba000002, 0xe24cc001
-	.word 0xe0900000, 0xe0a11001, 0xe28cc002, 0xe25ccb01
-	.word 0x4a000063, 0x0a000062, 0xe1a06a0c, 0xe3760601
-	.word 0x4a00009f, 0xe1b02a80, 0xe1a005a0, 0xe1800a81
-	.word 0xe0811001, 0xe18e1621, 0xe1811a0c, 0x08bd40f0
-	.word 0x012fff1e, 0xe3120102, 0x08bd40f0, 0x012fff1e
-	.word 0xe1b02082, 0x02102001, 0x08bd40f0, 0x012fff1e
-	.word 0xe2900001, 0xe2a11000, 0xe8bd40f0, 0xe12fff1e
+	umull r5, r4, r0, r2
+	umull r7, r6, r0, r3
+	adds r4, r7, r4
+	adc r6, r6, #0
+	umull r7, r0, r1, r2
+	adds r4, r7, r4
+	adcs r0, r0, r6
+	umull r7, r2, r1, r3
+	adc r1, r2, #0
+	adds r0, r0, r7
+	adc r1, r1, #0
+	orrs r4, r4, r5
+	orrne r0, r0, #1
+	cmp r1, #0
+	blt .L0208942c
+	sub ip, ip, #1
+	adds r0, r0, r0
+	adc r1, r1, r1
+.L0208942c:
+	add ip, ip, #2
+	subs ip, ip, #0x400
+	bmi .L020895c8
+	beq .L020895c8
+	lsl r6, ip, #0x14
+	cmn r6, #0x100000
+	bmi .L020896c8
+	lsls r2, r0, #0x15
+	lsr r0, r0, #0xb
+	orr r0, r0, r1, lsl #21
+	add r1, r1, r1
+	orr r1, lr, r1, lsr #12
+	orr r1, r1, ip, lsl #20
+	popeq {r4, r5, r6, r7, lr}
+	bxeq lr
+	tst r2, #0x80000000
+	popeq {r4, r5, r6, r7, lr}
+	bxeq lr
+	lsls r2, r2, #1
+	andseq r2, r0, #1
+	popeq {r4, r5, r6, r7, lr}
+	bxeq lr
+	adds r0, r0, #1
+	adc r1, r1, #0
+	pop {r4, r5, r6, r7, lr}
+	bx lr
 .L02089494:
 	bics ip, ip, #0x800
 	beq .L020894f0
@@ -7616,16 +7650,48 @@ _dmul: @ 0x0208938c
 	lsl r2, r2, r6
 	sub r4, r4, r6
 	b .L020893e0
-	.word 0xe37c0034, 0x0a000023, 0x4a000038, 0xe1a02001
-	.word 0xe1a03000, 0xe28c4034, 0xe3540020, 0xa1a02003
-	.word 0xa3a03000, 0xa2444020, 0xe2645020, 0xe1a02412
-	.word 0xe1822533, 0xe1b03413, 0x13822001, 0xe26cc00c
-	.word 0xe35c0020, 0xa1a00001, 0xa3a01000, 0xa24cc020
-	.word 0xe26c4020, 0xe1a00c30, 0xe1800411, 0xe18e1c31
-	.word 0xe3520000, 0x08bd40f0, 0x012fff1e, 0xe3120102
-	.word 0x08bd40f0, 0x012fff1e, 0xe1b02082, 0x02102001
-	.word 0x08bd40f0, 0x012fff1e, 0xe2900001, 0xe2a11000
-	.word 0xe8bd40f0, 0xe12fff1e, 0xe1800081, 0xea00000d
+.L020895c8:
+	cmn ip, #0x34
+	beq .L02089660
+	bmi .L020896b8
+	mov r2, r1
+	mov r3, r0
+	add r4, ip, #0x34
+	cmp r4, #0x20
+	movge r2, r3
+	movge r3, #0
+	subge r4, r4, #0x20
+	rsb r5, r4, #0x20
+	lsl r2, r2, r4
+	orr r2, r2, r3, lsr r5
+	lsls r3, r3, r4
+	orrne r2, r2, #1
+	rsb ip, ip, #0xc
+	cmp ip, #0x20
+	movge r0, r1
+	movge r1, #0
+	subge ip, ip, #0x20
+	rsb r4, ip, #0x20
+	lsr r0, r0, ip
+	orr r0, r0, r1, lsl r4
+	orr r1, lr, r1, lsr ip
+	cmp r2, #0
+	popeq {r4, r5, r6, r7, lr}
+	bxeq lr
+	tst r2, #0x80000000
+	popeq {r4, r5, r6, r7, lr}
+	bxeq lr
+	lsls r2, r2, #1
+	andseq r2, r0, #1
+	popeq {r4, r5, r6, r7, lr}
+	bxeq lr
+	adds r0, r0, #1
+	adc r1, r1, #0
+	pop {r4, r5, r6, r7, lr}
+	bx lr
+.L02089660:
+	orr r0, r0, r1, lsl #1
+	b .L020896a0
 .L02089668:
 	ldr r1, data_020896ec @ =0x7ff00000
 	orr r1, lr, r1
@@ -7643,10 +7709,24 @@ _dmul: @ 0x0208938c
 	bic r1, r0, #0x80000000
 	pop {r4, r5, r6, r7, lr}
 	bx lr
-	.word 0xe1b02000, 0xe1a0100e, 0xe3a00000, 0x12800001
-	.word 0xe8bd40f0, 0xe12fff1e, 0xe1a0100e, 0xe3a00000
-	.word 0xe8bd40f0, 0xe12fff1e, 0xe59f101c, 0xe18e1001
-	.word 0xe3a00000, 0xe8bd40f0, 0xe12fff1e
+.L020896a0:
+	movs r2, r0
+	mov r1, lr
+	mov r0, #0
+	addne r0, r0, #1
+	pop {r4, r5, r6, r7, lr}
+	bx lr
+.L020896b8:
+	mov r1, lr
+	mov r0, #0
+	pop {r4, r5, r6, r7, lr}
+	bx lr
+.L020896c8:
+	ldr r1, data_020896ec @ =0x7ff00000
+	orr r1, lr, r1
+	mov r0, #0
+	pop {r4, r5, r6, r7, lr}
+	bx lr
 .L020896dc:
 	mov r1, lr
 	mov r0, #0

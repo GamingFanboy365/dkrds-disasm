@@ -48,6 +48,7 @@ VEC_CrossProduct 0x02005a48 arm
 VEC_DotProduct 0x02005ae4 arm
 VEC_Subtract 0x02005b28 arm
 func_02005b5c 0x02005b5c arm
+func_02005b8c 0x02005b8c arm
 func_02005ba8 0x02005ba8 arm
 func_02005bac 0x02005bac arm
 OSi_IrqTimer3 0x02005c9c arm
@@ -115,9 +116,6 @@ func_02006ec0 0x02006ec0 arm
 func_02006ecc 0x02006ecc arm
 func_02007468 0x02007468 arm
 func_020075d4 0x020075d4 arm
-func_020076b4 0x020076b4 arm
-func_020078b0 0x020078b0 arm
-func_02007b74 0x02007b74 arm
 func_02007cdc 0x02007cdc arm
 func_02008500 0x02008500 arm
 func_0200852c 0x0200852c arm
@@ -211,7 +209,9 @@ func_0200fdc4 0x0200fdc4 arm
 func_0200fe02 0x0200fe02 thumb
 func_0200fec8 0x0200fec8 arm
 func_0200ff3c 0x0200ff3c arm
-func_02010100 0x02010100 thumb
+func_0200ffc0 0x0200ffc0 arm
+func_02010000 0x02010000 arm
+func_02010100 0x02010100 arm
 func_02010494 0x02010494 arm
 func_020105f4 0x020105f4 arm
 func_02010660 0x02010660 arm

@@ -235,7 +235,7 @@ ov02_func_0210143c: @ 0x0210143c
 	lsls r0, r0, #0xc
 	subs r0, r0, r1
 	movs r1, #0x10
-	blx data_0207112c
+	blx func_0207112c
 	rsbs r2, r0, #0
 	ldr r0, ov02_data_02101494 @ =0x04000050
 	movs r1, #1
@@ -706,7 +706,7 @@ ov02_func_02101798: @ 0x02101798
 	bne .Lov02_0210181a
 	ldr r0, [r5, #0x2c]
 	ldr r1, ov02_data_02101828 @ =0x0000059a
-	blx data_0207112c
+	blx func_0207112c
 	adds r1, r0, #0
 	adds r0, r5, #0
 	adds r2, r1, #0

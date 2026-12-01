@@ -65,7 +65,6 @@ arm7 0x03804460 arm7_func_03804460
 arm9 0x01ff9144 func_01ff9144
 arm9 0x01ffa424 func_01ffa424
 arm9 0x01ffa53c func_01ffa53c
-arm9 0x01ffb73c func_01ffb73c
 arm9 0x01ffcda4 func_01ffcda4
 arm9 0x01ffe150 func_01ffe150
 arm9 0x01ffe370 func_01ffe370

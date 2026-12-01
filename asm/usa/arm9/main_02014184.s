@@ -2484,7 +2484,7 @@ func_02015398: @ 0x02015398
 	ldr r0, [r2, #0x54]
 	ldrsh r1, [r2, r1]
 	lsls r0, r0, #0xc
-	.short 0xf05a, 0xeb4a @ blx #0x206fa3c
+	blx func_0206fa3c
 	asrs r0, r0, #0xc
 	pop {r3, pc}
 
@@ -2496,7 +2496,7 @@ func_020153ac: @ 0x020153ac
 	ldr r0, [r2, #0x5c]
 	ldrsh r1, [r2, r1]
 	lsls r0, r0, #0xc
-	.short 0xf05a, 0xeb40 @ blx #0x206fa3c
+	blx func_0206fa3c
 	asrs r0, r0, #0xc
 	pop {r3, pc}
 
@@ -4105,7 +4105,7 @@ func_02015ec4: @ 0x02015ec4
 	movs r1, #1
 	subs r0, r4, r0
 	lsls r1, r1, #0xc
-	.short 0xf059, 0xeda0 @ blx #0x206fa3c
+	blx func_0206fa3c
 	adds r4, r0, #0
 	adds r0, r6, #0
 	movs r1, #0xa

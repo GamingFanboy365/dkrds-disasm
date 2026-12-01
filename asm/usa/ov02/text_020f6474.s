@@ -113,7 +113,7 @@ ov02_func_020f64b8: @ 0x020f64b8
 	blx func_0200fee0
 	adds r1, r0, #0
 	ldr r0, ov02_data_020f659c @ =0x00000ccd
-	blx data_0206fa3c
+	blx func_0206fa3c
 	mov ip, r0
 	ldr r0, ov02_data_020f6590 @ =0x00000d94
 	movs r1, #0xda

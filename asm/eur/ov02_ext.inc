@@ -533,7 +533,8 @@
 	.set func_02070c68, 0x02070c68
 	.type func_02070c68, %function
 	.thumb_set func_02071028, 0x02071029
-	.set data_0207112c, 0x0207112c
+	.set func_0207112c, 0x0207112c
+	.type func_0207112c, %function
 	.thumb_set func_020712a8, 0x020712a9
 	.thumb_set func_020712e4, 0x020712e5
 	.thumb_set func_02071330, 0x02071331
@@ -545,7 +546,8 @@
 	.thumb_set func_02072a40, 0x02072a41
 	.thumb_set func_02072f6c, 0x02072f6d
 	.thumb_set func_02072fa8, 0x02072fa9
-	.set data_0207627c, 0x0207627c
+	.set func_0207627c, 0x0207627c
+	.type func_0207627c, %function
 	.set MI_CpuFill8, 0x020762e8
 	.type MI_CpuFill8, %function
 	.set MI_CpuCopy8, 0x0207637c

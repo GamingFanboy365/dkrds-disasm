@@ -367,14 +367,14 @@ func_02054acc: @ 0x02054acc
 	blx func_0206fa54
 	ldr r1, [sp, #0x14]
 	adds r0, r7, #0
-	.short 0xf01a, 0xef6e @ blx #0x206fa3c
+	blx func_0206fa3c
 	ldr r1, [r5]
 	adds r1, r1, r0
 	ldr r0, [sp, #0x30]
 	str r1, [r0]
 	ldr r1, [sp, #0x18]
 	adds r0, r7, #0
-	.short 0xf01a, 0xef66 @ blx #0x206fa3c
+	blx func_0206fa3c
 	ldr r1, [r5, #8]
 	adds r1, r1, r0
 	ldr r0, [sp, #0x34]
@@ -1102,7 +1102,7 @@ func_02055024: @ 0x02055024
 	adds r0, r1, r0
 	ldr r0, [r0, #0x3c]
 	adds r1, r4, #0
-	.short 0xf01a, 0xeca2 @ blx #0x206fa3c
+	blx func_0206fa3c
 	add sp, #0x30
 	pop {r3, r4, r5, r6, r7, pc}
 
@@ -1966,7 +1966,7 @@ func_020555ec: @ 0x020555ec
 	cmp r0, #0
 	beq .L020557ba
 	ldr r1, [r4, #0x38]
-	.short 0xf01a, 0xe94a @ blx #0x206fa3c
+	blx func_0206fa3c
 	ldr r1, [r4, #0x20]
 	asrs r0, r0, #0xc
 	adds r0, r1, r0
@@ -1980,7 +1980,7 @@ func_020555ec: @ 0x020555ec
 	cmp r0, #0
 	beq .L020557d6
 	ldr r1, [r4, #0x38]
-	.short 0xf01a, 0xe93c @ blx #0x206fa3c
+	blx func_0206fa3c
 	ldr r1, [r4, #0x24]
 	asrs r0, r0, #0xc
 	adds r0, r1, r0
@@ -2001,7 +2001,7 @@ func_020555ec: @ 0x020555ec
 	beq .L0205580a
 	ldr r1, [r4, #0x68]
 	lsls r1, r1, #0xc
-	.short 0xf01a, 0xe926 @ blx #0x206fa3c
+	blx func_0206fa3c
 	asrs r1, r0, #0xc
 	lsrs r0, r1, #0x10
 	lsls r0, r0, #0x10

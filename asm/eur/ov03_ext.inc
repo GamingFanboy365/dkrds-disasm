@@ -532,7 +532,8 @@
 	.thumb_set func_0205abe4, 0x0205abe5
 	.thumb_set func_0205ac40, 0x0205ac41
 	.thumb_set data_0205ac4c, 0x0205ac4d
-	.set data_02070250, 0x02070250
+	.set func_02070250, 0x02070250
+	.type func_02070250, %function
 	.set func_02070314, 0x02070314
 	.type func_02070314, %function
 	.thumb_set func_02070348, 0x02070349
@@ -554,7 +555,8 @@
 	.set func_02070eac, 0x02070eac
 	.type func_02070eac, %function
 	.thumb_set func_02070f84, 0x02070f85
-	.set data_0207112c, 0x0207112c
+	.set func_0207112c, 0x0207112c
+	.type func_0207112c, %function
 	.set func_02071144, 0x02071144
 	.type func_02071144, %function
 	.thumb_set func_020712e4, 0x020712e5

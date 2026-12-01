@@ -1349,7 +1349,7 @@ func_020714c8: @ 0x020714c8
 	ldr r0, [sp, #4]
 	ldr r1, [sp, #0x30]
 	lsls r0, r0, #1
-	.short 0xf7fe, 0xea44 @ blx #0x206fa3c
+	blx func_0206fa3c
 	ldr r1, [sp, #0x10]
 	ldr r2, [sp, #0xc]
 	blx func_0206fa54

@@ -17,14 +17,14 @@ byte-for-byte, and the ROMs rebuild to the original SHA-1s.
 ## Progress
 
 <!-- progress:start -->
-**Project completion: 41.0%** `########------------`
+**Project completion: 43.0%** `#########-----------`
 
 | Version | Overall | Matching rebuild | Functions named | File formats documented | Bytes decoded as code | Raw-encoded insns |
 |---|---|---|---|---|---|---|
-| USA (AWDE) | **37.0%** `#######-------------` | 100% (10/10 modules) | 5.9% (687/11608) | 20% | 63.3% (0x118abc/0x1bb534) | 469 |
-| Europe (AWDP) | **37.0%** `#######-------------` | 100% (10/10 modules) | 5.9% (688/11625) | 20% | 63.2% (0x11a7a4/0x1bf4b4) | 467 |
-| Download Station video demo | **53.5%** `###########---------` | 100% (2/2 modules) | 47.0% (812/1727) | 0% | 7.5% (0x2ed1c/0x270ab8) | 7 |
-| May 2004 "TEST CAR" prototype | **36.7%** `#######-------------` | 100% (2/2 modules) | 13.5% (38/282) | 0% | 12.3% (0xb89e/0x5de14) | 17 |
+| USA (AWDE) | **41.0%** `########------------` | 100% (10/10 modules) | 5.9% (687/11613) | 40% | 63.7% (0x11a8ae/0x1bb534) | 9 |
+| Europe (AWDP) | **41.0%** `########------------` | 100% (10/10 modules) | 5.9% (688/11630) | 40% | 63.6% (0x11c5a2/0x1bf4b4) | 7 |
+| Download Station video demo | **53.5%** `###########---------` | 100% (2/2 modules) | 47.0% (812/1728) | 0% | 7.5% (0x2edc4/0x270ab8) | 7 |
+| May 2004 "TEST CAR" prototype | **36.7%** `#######-------------` | 100% (2/2 modules) | 13.5% (38/282) | 0% | 12.7% (0xbf4e/0x5de14) | 13 |
 
 Overall = 30% matching rebuild + 50% functions named + 20% file formats documented (`make progress` recomputes this table).
 <!-- progress:end -->

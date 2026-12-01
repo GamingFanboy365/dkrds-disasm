@@ -792,6 +792,7 @@ arm7_func_037ff898 0x037ff898 arm
 arm7_func_037ff8d0 0x037ff8d0 arm
 arm7_func_037ff8e8 0x037ff8e8 arm
 arm7_func_037ff940 0x037ff940 arm
+arm7_func_037ff9dc 0x037ff9dc arm
 arm7_func_037ffa4c 0x037ffa4c arm
 arm7_func_037ffaac 0x037ffaac arm
 arm7_func_037ffaf8 0x037ffaf8 arm

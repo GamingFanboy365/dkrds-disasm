@@ -5097,7 +5097,7 @@ ov02_data_020fcca8: @ 0x020fcca8
 ov02_func_020fccac: @ 0x020fccac
 	push {r3, lr}
 	movs r0, #0x10
-	blx data_0206fa3c
+	blx func_0206fa3c
 	adds r3, r0, #0
 	movs r0, #0x10
 	subs r0, r0, r3
@@ -6248,7 +6248,7 @@ ov02_func_020fe0e8: @ 0x020fe0e8
 	lsls r0, r0, #0xc
 	subs r0, r0, r1
 	movs r1, #0x10
-	blx data_0206fa3c
+	blx func_0206fa3c
 	rsbs r2, r0, #0
 	ldr r0, ov02_data_020fe140 @ =0x04000050
 	movs r1, #1
@@ -6719,7 +6719,7 @@ ov02_func_020fe444: @ 0x020fe444
 	bne .Lov02_020fe4c6
 	ldr r0, [r5, #0x2c]
 	ldr r1, ov02_data_020fe4d4 @ =0x0000059a
-	blx data_0206fa3c
+	blx func_0206fa3c
 	adds r1, r0, #0
 	adds r0, r5, #0
 	adds r2, r1, #0

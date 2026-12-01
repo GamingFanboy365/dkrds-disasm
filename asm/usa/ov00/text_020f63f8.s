@@ -157,7 +157,7 @@ ov00_func_020f64bc: @ 0x020f64bc
 	blx func_0200fee0
 	adds r1, r0, #0
 	ldr r0, [r4, #0x34]
-	blx data_0206fa3c
+	blx func_0206fa3c
 	str r0, [r4, #0x28]
 .Lov00_020f64f8:
 	ldr r0, [r4, #0x14]
@@ -228,7 +228,7 @@ ov00_func_020f64bc: @ 0x020f64bc
 	bl func_0206f360
 	adds r1, r0, #0
 	ldr r0, [r4, #0x34]
-	blx data_0206fa3c
+	blx func_0206fa3c
 	str r0, [r4, #0x28]
 	ldr r0, [r4, #0x14]
 	movs r2, #0

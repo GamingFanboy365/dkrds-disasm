@@ -10,8 +10,16 @@ MI_Copy16B: @ 0x02074b64
 	ldm r0!, {r2, r3}
 	stm r1!, {r2, r3}
 	bx lr
-	.word 0xe8b0100c, 0xe8a1100c, 0xe8b0100c, 0xe8a1100c
-	.word 0xe8b0100c, 0xe8a1100c, 0xe12fff1e
+
+	arm_func_start func_02074b80
+func_02074b80: @ 0x02074b80
+	ldm r0!, {r2, r3, ip}
+	stm r1!, {r2, r3, ip}
+	ldm r0!, {r2, r3, ip}
+	stm r1!, {r2, r3, ip}
+	ldm r0!, {r2, r3, ip}
+	stm r1!, {r2, r3, ip}
+	bx lr
 
 	arm_func_start MI_Copy48B
 MI_Copy48B: @ 0x02074b9c

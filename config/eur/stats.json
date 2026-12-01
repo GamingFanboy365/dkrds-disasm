@@ -2,15 +2,15 @@
  "_matching": true,
  "arm7": {
   "bytes": 155644,
-  "code_bytes": 127154,
+  "code_bytes": 127190,
   "functions": 1101,
   "named": 504,
   "raw_insns": 0
  },
  "arm9": {
   "bytes": 692152,
-  "code_bytes": 499828,
-  "functions": 5642,
+  "code_bytes": 507470,
+  "functions": 5647,
   "named": 99,
   "raw_insns": 0
  },

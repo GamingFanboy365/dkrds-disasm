@@ -6,11 +6,26 @@ func_02070eac: @ 0x02070eac
 	push {r4, lr}
 	ldr r4, [r1]
 	ldr lr, [r2]
-	.word 0xe0c4c490, 0xe1a0c62c, 0xe18cca04, 0xe08e400c
-	.word 0xe5834000, 0xe591c004, 0xe5924004, 0xe0ccec90
-	.word 0xe1a0e62e, 0xe18eea0c, 0xe084400e, 0xe5834004
-	.word 0xe5911008, 0xe592c008, 0xe0c12190, 0xe1a00622
-	.word 0xe1800a01, 0xe08c0000, 0xe5830008, 0xe8bd8010
+	smull ip, r4, r0, r4
+	lsr ip, ip, #0xc
+	orr ip, ip, r4, lsl #20
+	add r4, lr, ip
+	str r4, [r3]
+	ldr ip, [r1, #4]
+	ldr r4, [r2, #4]
+	smull lr, ip, r0, ip
+	lsr lr, lr, #0xc
+	orr lr, lr, ip, lsl #20
+	add r4, r4, lr
+	str r4, [r3, #4]
+	ldr r1, [r1, #8]
+	ldr ip, [r2, #8]
+	smull r2, r1, r0, r1
+	lsr r0, r2, #0xc
+	orr r0, r0, r1, lsl #20
+	add r0, ip, r0
+	str r0, [r3, #8]
+	pop {r4, pc}
 
 	arm_func_start func_02070f08
 func_02070f08: @ 0x02070f08
@@ -19,13 +34,35 @@ func_02070f08: @ 0x02070f08
 	ldr r2, [r1, #4]
 	ldr r4, [r0]
 	sub r2, r3, r2
-	.word 0xe0c3c292, 0xe591e000, 0xe5902008, 0xe044400e
-	.word 0xe5910008, 0xe0e3c494, 0xe0420000, 0xe0e3c090
-	.word 0xe1a00103, 0xe59f2034, 0xe3a01001, 0xe1c210b0
-	.word 0xe1a0110c, 0xe5821008, 0xe1800f2c, 0xe582000c
-	.word 0xe1d200b0, 0xe3100902, 0x1afffffc, 0xe59f0010
-	.word 0xe5900000, 0xe2800001, 0xe1a000c0, 0xe8bd8010
-	.word 0x040002b0, 0x040002b4
+	smull ip, r3, r2, r2
+	ldr lr, [r1]
+	ldr r2, [r0, #8]
+	sub r4, r4, lr
+	ldr r0, [r1, #8]
+	smlal ip, r3, r4, r4
+	sub r0, r2, r0
+	smlal ip, r3, r0, r0
+	lsl r0, r3, #2
+	ldr r2, data_02070f7c @ =0x040002b0
+	mov r1, #1
+	strh r1, [r2]
+	lsl r1, ip, #2
+	str r1, [r2, #8]
+	orr r0, r0, ip, lsr #30
+	str r0, [r2, #0xc]
+.L02070f5c:
+	ldrh r0, [r2]
+	tst r0, #0x8000
+	bne .L02070f5c
+	ldr r0, data_02070f80 @ =0x040002b4
+	ldr r0, [r0]
+	add r0, r0, #1
+	asr r0, r0, #1
+	pop {r4, pc}
+data_02070f7c: @ 0x02070f7c
+	.word 0x040002b0
+data_02070f80: @ 0x02070f80
+	.word 0x040002b4
 
 	thumb_func_start func_02070f84
 func_02070f84: @ 0x02070f84
@@ -273,15 +310,23 @@ data_02071124: @ 0x02071124
 func_02071128: @ 0x02071128
 	bx lr
 	.byte 0x00, 0x00
-	.word 0xe0c12190, 0xe2920b02, 0xe2a11000, 0xe1a00620
-	.word 0xe1800a01, 0xe12fff1e
+
+	arm_func_start func_0207112c
+func_0207112c: @ 0x0207112c
+	smull r2, r1, r0, r1
+	adds r0, r2, #0x800
+	adc r1, r1, #0
+	lsr r0, r0, #0xc
+	orr r0, r0, r1, lsl #20
+	bx lr
 
 	arm_func_start func_02071144
 func_02071144: @ 0x02071144
 	push {r3, lr}
 	asr r3, r0, #0x1f
-	.word 0xe08ce091, 0xe02cc391, 0xe02cc092, 0xe29e0102
-	.word 0xe2ac0000, 0xe8bd8008
+	umull lr, ip, r1, r0
+	.word 0xe02cc391, 0xe02cc092, 0xe29e0102, 0xe2ac0000
+	.word 0xe8bd8008
 
 	thumb_func_start func_02071164
 func_02071164: @ 0x02071164
@@ -3378,7 +3423,7 @@ func_02072bb8: @ 0x02072bb8
 	ldr r0, [sp, #4]
 	ldr r1, [sp, #0x30]
 	lsls r0, r0, #1
-	.short 0xf7fe, 0xea44 @ blx #0x207112c
+	blx func_0207112c
 	ldr r1, [sp, #0x10]
 	ldr r2, [sp, #0xc]
 	blx func_02071144

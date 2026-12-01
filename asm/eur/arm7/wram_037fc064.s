@@ -1925,8 +1925,8 @@ OSi_InsertAlarm: @ 0x037fdb90
 	mov r2, #1
 	adds r2, r0, r2
 	adc r0, r1, #0
-	.word 0xe0813295, 0xe0211095, 0xe0211294, 0xe0977003
-	.word 0xe0a66001
+	umull r3, r1, r5, r2
+	.word 0xe0211095, 0xe0211294, 0xe0977003, 0xe0a66001
 .Larm7_037fdc0c:
 	str r7, [r8, #0xc]
 	str r6, [r8, #0x10]

@@ -32,6 +32,7 @@ open lead.
    (Presence: **verified**, see `docs/unused.md`.)
    - `ROBTESTLEVEL` reportedly is the only test map whose track model is
      still in `assets.bin`; its collision mostly treats the road as walls.
+     **Verified**: its world asset `0x051A` is used by no other level.
 2. **Scene/level selector variable**: a 32-bit word at `0x020D0C30` (USA) /
    `0x020D3540` (EUR) appears to hold the next scene ID. Reported values:
    `0x09` main menu, `0x0E` character select, `0x12` track select,
@@ -53,13 +54,18 @@ open lead.
    the hangs), `0xBA` is `LEVEL_WIZPIG2DEFEATEDPART3.lev`.
 3. **assets.bin graphics** (asset IDs inside the big archive):
    - `0x09B2` palette + `0x09B3`/`0x09B4` top/bottom of an unused T.T.
-     picture frame.
-   - `0x0CCD`: early main-menu buttons.
+     picture frame. **Verified unused**: in no manifest, never referenced
+     by code (`docs/unused.md`).
+   - `0x0CCD`: early main-menu buttons. (In no manifest, but the value
+     `0x0CCD` occurs as a constant in code, so direct loading is not yet
+     ruled out.)
    - `0x0817`-`0x081A`: a two-screen forest background tilemap, possibly
-     an early character-select backdrop resembling the N64 one.
+     an early character-select backdrop resembling the N64 one. (In no
+     manifest; the values occur as constants in code -- still to check.)
    - Reaction/emote animations for Drumstick (`0x0C09`-`0x0C0B`), Wizpig
      (`0x14CC`-`0x14CE`) and Taj (`0x14D0`-`0x14D2`): loaded but never
-     shown because CPU opponents never use those characters.
+     shown because CPU opponents never use those characters. **Verified
+     loaded**: all nine are listed by live level manifests.
 4. **Audio** (`sound_data.sdat`):
    - Two Yoshi voice clips at a much higher sample rate than the rest.
    - An unused short jingle.

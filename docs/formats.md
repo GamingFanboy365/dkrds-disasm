@@ -61,12 +61,50 @@ All 148 `.lev` files in USA and EUR parse exactly this way with no
 trailing bytes. Example: `LEVEL_TEXT_MENU.lev` = `01 00 0a 03 00 00`
 (one asset, 0x030A; no objects).
 
-## `game/assets.bin` -- partially known
+## `game/assets.bin` -- container documented
 
-17 MB archive holding nearly all graphics/models. Header starts with a
-`u32` entry count (USA: `0x8C7` = 2247) followed by the sorted `u16`
-asset IDs; the offset/size table follows (to confirm). Needed for the
-asset extractor.
+17 MB (USA) / 17.6 MB (EUR) archive holding nearly all graphics, models
+and level geometry. Read by `func_0200de18` (open: reads the count, then
+the ID list and table in one go, 10 bytes per entry) and
+`func_0200de70(id, dst, max, &size)` (binary-searches the ID list via the
+ITCM helper at `0x01FFB344`, then seeks and reads the stored entry).
+`tools/assets.py` reads it.
+
+```
+u32  count                      USA 2247, EUR 2305
+u16  id[count]                  ascending, sparse (0x0006 .. 0x1511)
+     (pad to 4 bytes)
+struct { u32 offset, size; } entry[count]   absolute offsets, stored back to back
+...  entry data
+```
+
+Each stored entry normally starts with an 8-byte header:
+
+| offset | type | meaning |
+|---|---|---|
+| 0x00 | u16 | flags: bits 0-3 = compression (0 none, 1 Huffman, 2 LZ77, 4 RLE -- the DS BIOS formats, so the payload starts with the usual `0x24/0x28`, `0x10`, `0x30` header); bit 15 = unknown flag |
+| 0x02 | u16 | asset type (below) |
+| 0x04 | u32 | unpacked size including this header, rounded up to 4 |
+
+followed by the (possibly compressed) payload. Exceptions: entries
+`0x08D8` and `0x08D9` have no header -- they are raw 512-byte tile data and
+a 32-byte palette, and are byte-identical to the loose files
+`game/2264.bin` and `game/2265.bin` (2264 = 0x8D8, 2265 = 0x8D9).
+
+Asset types (USA counts; usage from the level manifests):
+
+| type | count | what it is |
+|---|---|---|
+| `0x00` | 1480 | generic (graphics, palettes, tables ...); most assets |
+| `0x0C` | 26 | used by race, battle, boss and hub levels (3-15 each) |
+| `0x17` | 46 | **no live level uses this type**; data padded with `0xCC` bytes (looks like uninitialised memory from a debug-built converter); 4 are listed by `ROBTESTLEVEL` |
+| `0x18` | 374 | used by races, hubs, cutscenes and menus (character/object models?) |
+| `0x2E` | 275 | ~170 per race, battle, boss and hub level (1 for a Balloon Touch Challenge); payload always starts with `u32 2` |
+| `0x63` | 1 | a single asset loaded by every race, battle, boss and hub level |
+| `0x9A` | 44 | **level world geometry**: exactly one per playable level; the scene record's `+0x10` u16 is this ID (Ancient Lake -> `0x0216`) |
+
+The table stops before the end of the file: 6,724 trailing bytes in USA
+and 298,768 in EUR belong to no entry (see `docs/unused.md`).
 
 ## `game/sound_data.sdat` -- standard
 

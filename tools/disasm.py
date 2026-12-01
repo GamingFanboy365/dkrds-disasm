@@ -54,7 +54,8 @@ def is_ptr_range(v, cpu):
 
 
 class Insn:
-    __slots__ = ("addr", "size", "thumb", "mn", "ops", "raw", "target", "pool", "kind", "cs", "adr")
+    __slots__ = ("addr", "size", "thumb", "mn", "ops", "raw", "target", "pool", "kind", "cs", "adr",
+                 "forceraw")
 
     def __init__(self, i, thumb):
         self.addr, self.size, self.thumb = i.address, i.size, thumb
@@ -63,6 +64,40 @@ class Insn:
         self.pool = None     # pc-relative literal address
         self.kind = None     # 'call' / 'jump' / None
         self.adr = None      # address computed by adr / add rX, pc, #imm
+        self.forceraw = False  # emit as .inst (encoding GNU as will not produce)
+
+
+class _FakeCs:
+    """Minimal stand-in for a capstone instruction (hand-decoded encodings)."""
+    def __init__(self, addr, raw, mn, ops):
+        self.address, self.size, self.bytes = addr, 4, raw
+        self.mnemonic, self.op_str = mn, ops
+        self.cc, self.id, self.operands, self.groups = A.ARM_CC_AL, 0, [], []
+
+
+CONDS = ["eq", "ne", "hs", "lo", "mi", "pl", "vs", "vc", "hi", "ls", "ge", "lt", "gt", "le", "", ""]
+REGS = ["r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "sb", "sl", "fp", "ip", "sp", "lr", "pc"]
+
+
+def decode_long_multiply(addr, b):
+    """UMULL/UMLAL/SMULL/SMLAL whose RdHi/RdLo overlap Rm: architecturally
+    'unpredictable' before ARMv6 so capstone rejects it, but MWCC emits it
+    (e.g. the fixed-point multiply helper) and the ARM946E-S runs it."""
+    w = struct.unpack("<I", b)[0]
+    if (w & 0x0F8000F0) != 0x00800090 or (w >> 28) >= 0xE + 1:
+        return None
+    cond = w >> 28
+    if cond == 0xF:
+        return None
+    rdhi, rdlo, rs, rm = (w >> 16) & 15, (w >> 12) & 15, (w >> 8) & 15, w & 15
+    if 15 in (rdhi, rdlo, rs, rm) or rdhi == rdlo:
+        return None
+    mn = ["umull", "umlal", "smull", "smlal"][((w >> 22) & 1) << 1 | ((w >> 21) & 1)]
+    mn += ("s" if w & (1 << 20) else "") + CONDS[cond]
+    c = _FakeCs(addr, b[:4], mn, f"{REGS[rdlo]}, {REGS[rdhi]}, {REGS[rm]}, {REGS[rs]}")
+    ins = Insn(c, False)
+    ins.cs = c
+    return ins   # GNU as accepts these for ARMv5TE with a warning
 
 
 def decode(mod, addr, thumb):
@@ -75,9 +110,9 @@ def decode(mod, addr, thumb):
     try:
         i = next(cs.disasm(b, addr, 1))
     except StopIteration:
-        return None
+        return None if thumb else decode_long_multiply(addr, b)
     if any(g in BAD_GROUPS for g in i.groups):
-        return None
+        return None if thumb else decode_long_multiply(addr, b)
     if thumb and i.size == 4 and i.mnemonic not in ("bl", "blx"):
         return None
     if thumb and i.mnemonic == "nop":
@@ -690,7 +725,7 @@ class Emitter:
         a = ins.addr
         text = f"{ins.mn} {ins.ops}".strip()
         cmt = ""
-        if a in rawset:
+        if a in rawset or ins.forceraw:
             return self.raw_line(ins, text)
         if ins.target is not None:
             t = ins.target

@@ -6183,7 +6183,7 @@ ov02_data_02100024: @ 0x02100024
 ov02_func_02100028: @ 0x02100028
 	push {r3, lr}
 	movs r0, #0x10
-	blx data_0207112c
+	blx func_0207112c
 	adds r3, r0, #0
 	movs r0, #0x10
 	subs r0, r0, r3

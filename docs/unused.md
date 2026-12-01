@@ -52,6 +52,50 @@ Challenge for each of the 20 N64 tracks (`reverse_btc_ancient_lake.lev`
 cannot load. The level files were dropped but the definitions and code
 shipped. Unused scene IDs: `0x00`, `0x02`-`0x08`, `0x0F`, `0x10`, `0x8F`.
 
+## Unused assets in `assets.bin`
+
+`tools/asset_usage.py` classifies all assets by how the game can reach
+them (full per-asset list: `config/<ver>/asset_usage.txt`):
+
+| | USA | EUR |
+|---|---|---|
+| listed by a level that some scene loads | 2023 | 2083 |
+| listed **only** by unused levels (orphan) | 27 | 27 |
+| in no level manifest, ID appears as a constant in code (may be loaded directly; to check) | 120 | 114 |
+| in no level manifest **and** the ID never appears in the code | **77** | **81** |
+
+Highlights:
+
+- **`ROBTESTLEVEL` has its own world geometry**, asset `0x051A` (type
+  `0x9A`, 45 KB unpacked), referenced by no other level. Every other
+  type-`0x9A` asset belongs to a real track, hub, battle arena or boss.
+- **Type `0x17` is dead**: none of its 46 assets is loaded by a live
+  level; 4 are listed by `ROBTESTLEVEL`/`ALL_TRACKS_*`, the rest by no
+  manifest. Their data is padded with `0xCC` bytes, as if written by an
+  older, debug-built converter.
+- Assets only reachable through unused levels: 4 in `wish_race_test`
+  (type `0x18`), 4 in `LEVEL_INTRO_PART2`, 4 in `LEVEL_DL_MINIGAMES`
+  (including the headerless `0x08D8`/`0x08D9`, which also exist as the
+  loose files `game/2264.bin` / `game/2265.bin`), 6 in `ALL_TRACKS_1`, 1
+  in `ARTUROTESTLEVEL`.
+- Confirms an earlier lead: `0x09B2`-`0x09B4` (a T.T. picture frame and its
+  palette) are in no manifest and never referenced by code. By contrast
+  the reaction animations for Drumstick (`0x0C09`-`0x0C0B`), Wizpig
+  (`0x14CC`-`0x14CE`) and Taj (`0x14D0`-`0x14D2`) *are* loaded by level
+  manifests -- they are loaded but never shown.
+
+### Stale data at the end of `assets.bin`
+
+The entry table ends before the file does. USA has 6,724 trailing bytes,
+all of which also occur inside live entries (a leftover copy from an
+earlier, longer build of the archive). EUR has 298,768 trailing bytes;
+about a quarter of them appear nowhere else. Scanning that tail for
+complete asset records finds 79 decodable records, 64 identical to live
+assets and **3 LZ-compressed type-`0x0C` records (unpacked 0x8764,
+0x95AC, 0x93A4 bytes, at file offsets 0x10A7638, 0x10AC888, 0x10B28C4)
+that match no live asset** -- probably older versions of assets that were
+later replaced.
+
 ## Debug / error text in code
 
 - ARM9: `Assertion (%s) failed in "%s", function "%s", line %d` -- the
@@ -87,7 +131,7 @@ annotated as they get named. Counts:
 | version | module | unreferenced / functions |
 |---|---|---|
 | usa | arm7 | 63 / 1101 |
-| usa | arm9 | 353 / 5631 |
+| usa | arm9 | 352 / 5636 |
 | usa | ov00 | 65 / 512 |
 | usa | ov01 | 89 / 577 |
 | usa | ov02 | 63 / 689 |
@@ -96,7 +140,7 @@ annotated as they get named. Counts:
 | usa | ov05 | 91 / 2092 |
 | usa | ov07 | 14 / 101 |
 | eur | arm7 | 63 / 1101 |
-| eur | arm9 | 281 / 5642 |
+| eur | arm9 | 280 / 5647 |
 | eur | ov00 | 52 / 511 |
 | eur | ov01 | 73 / 576 |
 | eur | ov02 | 67 / 690 |
@@ -104,10 +148,10 @@ annotated as they get named. Counts:
 | eur | ov04 | 20 / 373 |
 | eur | ov05 | 91 / 2092 |
 | eur | ov07 | 14 / 102 |
-| demo | arm7 | 27 / 1018 |
+| demo | arm7 | 28 / 1019 |
 | demo | arm9 | 38 / 709 |
 | proto | arm7 | 0 / 17 |
-| proto | arm9 | 53 / 265 |
+| proto | arm9 | 51 / 265 |
 <!-- unref:end -->
 
 Examples with recognisable strings (USA ARM9):

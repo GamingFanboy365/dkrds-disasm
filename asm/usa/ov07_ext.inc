@@ -215,7 +215,8 @@
 	.thumb_set func_0205ddd4, 0x0205ddd5
 	.thumb_set func_0205dde8, 0x0205dde9
 	.thumb_set func_0205de24, 0x0205de25
-	.set data_0206fa3c, 0x0206fa3c
+	.set func_0206fa3c, 0x0206fa3c
+	.type func_0206fa3c, %function
 	.thumb_set func_0206fbb8, 0x0206fbb9
 	.thumb_set func_0206fbf4, 0x0206fbf5
 	.thumb_set func_0206fc40, 0x0206fc41

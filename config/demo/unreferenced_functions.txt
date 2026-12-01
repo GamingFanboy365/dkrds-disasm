@@ -20,6 +20,7 @@ arm7 0x037fe1d0 OS_SetPeriodicVAlarm
 arm7 0x037ff508 arm7_func_037ff508
 arm7 0x037ff58c arm7_func_037ff58c
 arm7 0x037ff940 arm7_func_037ff940
+arm7 0x037ff9dc arm7_func_037ff9dc
 arm7 0x03800010 arm7_func_03800010
 arm7 0x03800020 arm7_func_03800020
 arm7 0x038015b0 arm7_func_038015b0

@@ -2189,17 +2189,34 @@ func_0200a7fc: @ 0x0200a7fc
 	ldr r3, data_0200b1a4 @ =0x66666667
 	ldr r0, data_0200b1a8 @ =0x0000000a
 	b .L0200ac60
-	.word 0xe0c12a93, 0xe1a01141, 0xe1a02faa, 0xe0821001
-	.word 0xe0c21190, 0xe04a1001, 0xe2811030, 0xe20120ff
-	.word 0xe5341001, 0xe1a0c00a, 0xe3c110ff, 0xe1821001
-	.word 0xe2042003, 0xe2622004, 0xe1a02182, 0xe1a01271
-	.word 0xe5841000, 0xe0ca1c93, 0xe1a01fac, 0xe1a0a14a
-	.word 0xe081a00a, 0xe28ee001
+.L0200ac08:
+	smull r2, r1, r3, sl
+	asr r1, r1, #2
+	lsr r2, sl, #0x1f
+	add r1, r2, r1
+	smull r1, r2, r0, r1
+	sub r1, sl, r1
+	add r1, r1, #0x30
+	and r2, r1, #0xff
+	ldr r1, [r4, #-1]!
+	mov ip, sl
+	bic r1, r1, #0xff
+	orr r1, r2, r1
+	and r2, r4, #3
+	rsb r2, r2, #4
+	lsl r2, r2, #3
+	ror r1, r1, r2
+	str r1, [r4]
+	smull r1, sl, r3, ip
+	lsr r1, ip, #0x1f
+	asr sl, sl, #2
+	add sl, r1, sl
+	add lr, lr, #1
 .L0200ac60:
 	cmp sl, #0
-	.inst 0x1affffe7 @ bne #0x200ac08
+	bne .L0200ac08
 	cmp lr, #2
-	.inst 0xbaffffe5 @ blt #0x200ac08
+	blt .L0200ac08
 	sub r2, r4, #1
 	ldr r0, [r2]
 	and r1, fp, #0xff

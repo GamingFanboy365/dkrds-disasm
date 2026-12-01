@@ -2164,7 +2164,7 @@ func_0204d728: @ 0x0204d728
 	blx func_0200fec4
 	lsls r0, r0, #0xc
 	movs r1, #0x20
-	.short 0xf022, 0xe944 @ blx #0x206fa3c
+	blx func_0206fa3c
 	adds r4, #0xcc
 	adds r1, r0, #0
 	ldr r0, [r4]

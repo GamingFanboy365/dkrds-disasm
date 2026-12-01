@@ -9,7 +9,7 @@
  },
  "arm9": {
   "bytes": 383380,
-  "code_bytes": 46562,
+  "code_bytes": 48274,
   "functions": 265,
   "named": 37,
   "raw_insns": 0

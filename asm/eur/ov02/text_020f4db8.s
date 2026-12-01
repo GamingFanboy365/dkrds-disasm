@@ -4147,7 +4147,7 @@ ov02_func_020f6da0: @ 0x020f6da0
 	ldr r0, [r5, r0]
 	blx func_01ffc2c0
 	movs r1, #0xf6
-	blx data_0207112c
+	blx func_0207112c
 	movs r1, #1
 	lsls r1, r1, #0xc
 	adds r6, r0, r1
@@ -8235,7 +8235,7 @@ ov02_func_020f8d28: @ 0x020f8d28
 	movs r1, #2
 	lsls r0, r0, #0xc
 	lsls r1, r1, #0xa
-	blx data_0207112c
+	blx func_0207112c
 	adds r6, r0, #0
 	ldr r0, [sp, #8]
 	ldr r2, ov02_data_020f8edc @ =0x000009e8

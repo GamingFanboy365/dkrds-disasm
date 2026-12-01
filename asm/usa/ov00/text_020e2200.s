@@ -2838,7 +2838,7 @@ ov00_func_020e3840: @ 0x020e3840
 	movs r1, #0x20
 	ldrb r0, [r0, #1]
 	lsls r0, r0, #0xc
-	blx data_0206fa3c
+	blx func_0206fa3c
 	movs r1, #0
 	bl func_0201df0c
 .Lov00_020e38c4:
@@ -3628,7 +3628,7 @@ ov00_func_020e3e3c: @ 0x020e3e3c
 	lsls r0, r0, #0xc
 	subs r0, r1, r0
 	ldr r1, ov00_data_020e4098 @ =0x00000555
-	blx data_0206fa3c
+	blx func_0206fa3c
 	movs r2, #1
 	movs r1, #0
 	lsls r2, r2, #0xc
@@ -3735,26 +3735,26 @@ ov00_func_020e3e3c: @ 0x020e3e3c
 	bl func_0206f274
 	ldr r1, ov00_data_020e40b8 @ =0x0000019a
 	adds r4, r0, #0
-	blx data_0206fa3c
+	blx func_0206fa3c
 	str r0, [sp, #0x24]
 	ldr r1, ov00_data_020e40bc @ =0x000004cd
 	adds r0, r4, #0
-	blx data_0206fa3c
+	blx func_0206fa3c
 	movs r1, #2
 	str r0, [sp, #0x20]
 	adds r0, r4, #0
 	lsls r1, r1, #0xc
-	blx data_0206fa3c
+	blx func_0206fa3c
 	movs r1, #0xb
 	str r0, [sp, #0x1c]
 	adds r0, r4, #0
 	lsls r1, r1, #0xa
-	blx data_0206fa3c
+	blx func_0206fa3c
 	movs r1, #0xe
 	str r0, [sp, #0x18]
 	adds r0, r4, #0
 	lsls r1, r1, #0xa
-	blx data_0206fa3c
+	blx func_0206fa3c
 	str r0, [sp, #0x14]
 	ldr r0, ov00_data_020e40a4 @ =0x020d19f8
 	movs r4, #0

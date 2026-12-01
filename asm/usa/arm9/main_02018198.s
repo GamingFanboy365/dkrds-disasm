@@ -3622,7 +3622,7 @@ func_02019b74: @ 0x02019b74
 	movs r1, #0x3c
 	str r0, [r2, #0x44]
 	adds r0, r7, #0
-	.short 0xf055, 0xef3e @ blx #0x206fa3c
+	blx func_0206fa3c
 	ldr r1, data_02019bd0 @ =0x020d0060
 	str r0, [r1, #4]
 	movs r0, #0
@@ -3914,7 +3914,7 @@ func_02019df0: @ 0x02019df0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x58]
-	.short 0xf055, 0xee22 @ blx #0x206fa3c
+	blx func_0206fa3c
 	str r0, [r4, #0x58]
 	pop {r4, pc}
 	.byte 0x00, 0x00

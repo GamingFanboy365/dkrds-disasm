@@ -965,11 +965,23 @@ _fmul: @ 0x0208a6e8
 	orr r1, r1, #0x80000000
 .L0208a71c:
 	add ip, r3, ip
-	.word 0xe0831190, 0xe1b00003, 0x50800000, 0x524cc001
-	.word 0xe25cc07f, 0x4a00003d, 0xe35c00fe, 0xaa000056
-	.word 0xe21030ff, 0xe1820420, 0xe0800b8c, 0xe3130080
-	.word 0x012fff1e, 0xe1911c83, 0x02103001, 0x12800001
-	.word 0xe12fff1e
+	umull r1, r3, r0, r1
+	movs r0, r3
+	addpl r0, r0, r0
+	subpl ip, ip, #1
+	subs ip, ip, #0x7f
+	bmi .L0208a830
+	cmp ip, #0xfe
+	bge .L0208a89c
+	ands r3, r0, #0xff
+	orr r0, r2, r0, lsr #8
+	add r0, r0, ip, lsl #23
+	tst r3, #0x80
+	bxeq lr
+	orrs r1, r1, r3, lsl #25
+	andseq r3, r0, #1
+	addne r0, r0, #1
+	bx lr
 .L0208a764:
 	cmp r3, #0
 	beq .L0208a7b8
@@ -1028,11 +1040,28 @@ _fmul: @ 0x0208a6e8
 	lsls r1, r1, ip
 	rsb ip, ip, #1
 	b .L0208a71c
-	.word 0xe37c0018, 0x0a00000f, 0x4a00001e, 0xe3510000
-	.word 0x13800001, 0xe1a03000, 0xe1a00420, 0xe26cc000
-	.word 0xe1820c30, 0xe26cc018, 0xe1b01c13, 0x012fff1e
-	.word 0xe3110102, 0x012fff1e, 0xe1b01081, 0x02101001
-	.word 0x12800001, 0xe12fff1e, 0xe1a00080, 0xea000009
+.L0208a830:
+	cmn ip, #0x18
+	beq .L0208a878
+	bmi .L0208a8b8
+	cmp r1, #0
+	orrne r0, r0, #1
+	mov r3, r0
+	lsr r0, r0, #8
+	rsb ip, ip, #0
+	orr r0, r2, r0, lsr ip
+	rsb ip, ip, #0x18
+	lsls r1, r3, ip
+	bxeq lr
+	tst r1, #0x80000000
+	bxeq lr
+	lsls r1, r1, #1
+	andseq r1, r0, #1
+	addne r0, r0, #1
+	bx lr
+.L0208a878:
+	lsl r0, r0, #1
+	b .L0208a8a8
 .L0208a880:
 	mov r0, #0xff000000
 	orr r0, r2, r0, lsr #1
@@ -1043,9 +1072,18 @@ _fmul: @ 0x0208a6e8
 .L0208a894:
 	mvn r0, #0x80000000
 	bx lr
-	.word 0xe3a004ff, 0xe18200a0, 0xe12fff1e, 0xe1b01000
-	.word 0xe1a00002, 0x12800001, 0xe12fff1e, 0xe1a00002
-	.word 0xe12fff1e
+.L0208a89c:
+	mov r0, #0xff000000
+	orr r0, r2, r0, lsr #1
+	bx lr
+.L0208a8a8:
+	movs r1, r0
+	mov r0, r2
+	addne r0, r0, #1
+	bx lr
+.L0208a8b8:
+	mov r0, r2
+	bx lr
 .L0208a8c0:
 	mov r0, r2
 	bx lr
@@ -1392,8 +1430,9 @@ _ull_mod: @ 0x0208ad18
 	arm_func_start _ll_mul
 _ll_mul: @ 0x0208ad54
 	push {r4, r5, lr}
-	.word 0xe0845290, 0xe0244390, 0xe0244192, 0xe1a01004
-	.word 0xe1a00005, 0xe8bd4030, 0xe12fff1e
+	umull r5, r4, r0, r2
+	.word 0xe0244390, 0xe0244192, 0xe1a01004, 0xe1a00005
+	.word 0xe8bd4030, 0xe12fff1e
 
 	arm_func_start _s32_div_f
 _s32_div_f: @ 0x0208ad74

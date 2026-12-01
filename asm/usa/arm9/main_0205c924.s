@@ -3530,13 +3530,13 @@ func_0205e418: @ 0x0205e418
 	adds r6, r4, r0
 	ldrsh r1, [r4, r1]
 	ldr r0, data_0205e480 @ =0x00000fd7
-	.short 0xf011, 0xeaec @ blx #0x206fa3c
+	blx func_0206fa3c
 	ldr r1, [sp]
 	strh r0, [r4, r1]
 	movs r1, #4
 	ldrsh r1, [r6, r1]
 	ldr r0, data_0205e480 @ =0x00000fd7
-	.short 0xf011, 0xeae6 @ blx #0x206fa3c
+	blx func_0206fa3c
 	strh r0, [r6, #4]
 	adds r0, r7, #0
 	adds r1, r5, #0

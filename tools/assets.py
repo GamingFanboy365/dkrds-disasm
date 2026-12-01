@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Read game/assets.bin (format documented in docs/formats.md).
+
+usage:
+  tools/assets.py <ver> list              one line per asset
+  tools/assets.py <ver> stats             summary per type code
+  tools/assets.py <ver> dump <id> <out>   write one decompressed asset
+
+This is a reader for format research; the full asset extractor comes later.
+"""
+import os
+import struct
+import sys
+
+COMP = {0: "raw", 1: "huffman", 2: "lz77", 4: "rle"}
+
+
+def lz77(src):
+    """DS BIOS LZ77 (type 0x10)."""
+    size = struct.unpack_from("<I", src, 0)[0] >> 8
+    out = bytearray()
+    i = 4
+    while len(out) < size:
+        flags = src[i]
+        i += 1
+        for bit in range(8):
+            if len(out) >= size:
+                break
+            if flags & (0x80 >> bit):
+                b1, b2 = src[i], src[i + 1]
+                i += 2
+                n = (b1 >> 4) + 3
+                disp = ((b1 & 0xF) << 8 | b2) + 1
+                for _ in range(n):
+                    out.append(out[-disp])
+            else:
+                out.append(src[i])
+                i += 1
+    return bytes(out[:size])
+
+
+def rle(src):
+    """DS BIOS RLE (type 0x30)."""
+    size = struct.unpack_from("<I", src, 0)[0] >> 8
+    out = bytearray()
+    i = 4
+    while len(out) < size:
+        f = src[i]
+        i += 1
+        if f & 0x80:
+            out += bytes([src[i]]) * ((f & 0x7F) + 3)
+            i += 1
+        else:
+            n = (f & 0x7F) + 1
+            out += src[i:i + n]
+            i += n
+    return bytes(out[:size])
+
+
+def huffman(src):
+    """DS BIOS Huffman (type 0x24 = 4-bit, 0x28 = 8-bit)."""
+    hdr = struct.unpack_from("<I", src, 0)[0]
+    bits = hdr & 0xF
+    size = hdr >> 8
+    tree_size = (src[4] + 1) * 2
+    tree = src[4:4 + tree_size]
+    i = 4 + tree_size
+    out = bytearray()
+    acc = 0
+    nacc = 0
+    node = 1           # offset of root node within tree
+    pos = tree[1]
+    node_off = 1
+    while len(out) < size:
+        word = struct.unpack_from("<I", src, i)[0]
+        i += 4
+        for b in range(31, -1, -1):
+            bit = (word >> b) & 1
+            val = tree[node_off]
+            nxt = (node_off & ~1) + ((val & 0x3F) + 1) * 2
+            if bit:
+                child, is_leaf = nxt + 1, val & 0x40
+            else:
+                child, is_leaf = nxt, val & 0x80
+            if is_leaf:
+                acc |= tree[child] << nacc
+                nacc += bits
+                node_off = 1
+                if nacc == 8:
+                    out.append(acc)
+                    acc = 0
+                    nacc = 0
+                    if len(out) >= size:
+                        break
+            else:
+                node_off = child
+    del node, pos
+    return bytes(out[:size])
+
+
+def decompress(payload, comp):
+    if comp == 0:
+        return payload
+    if comp == 2:
+        return lz77(payload)
+    if comp == 4:
+        return rle(payload)
+    if comp == 1:
+        return huffman(payload)
+    raise ValueError(comp)
+
+
+class Assets:
+    def __init__(self, path):
+        self.d = open(path, "rb").read()
+        d = self.d
+        n = struct.unpack_from("<I", d, 0)[0]
+        self.ids = list(struct.unpack_from(f"<{n}H", d, 4))
+        t = (4 + 2 * n + 3) & ~3
+        self.table_off = t
+        self.entries = [struct.unpack_from("<II", d, t + 8 * i) for i in range(n)]
+        self.by_id = {aid: i for i, aid in enumerate(self.ids)}
+        self.data_end = max(o + s for o, s in self.entries)
+
+    def header(self, i):
+        o, s = self.entries[i]
+        flags, typ, usize = struct.unpack_from("<HHI", self.d, o)
+        return flags, typ, usize
+
+    def get(self, aid):
+        i = self.by_id[aid]
+        o, s = self.entries[i]
+        flags, typ, usize = self.header(i)
+        body = decompress(self.d[o + 8:o + s], flags & 0xF)
+        return flags, typ, body, usize
+
+
+def main():
+    ver, cmd = sys.argv[1], sys.argv[2]
+    a = Assets(f"build/{ver}/extract/files/game/assets.bin")
+    if cmd == "list":
+        for i, aid in enumerate(a.ids):
+            o, s = a.entries[i]
+            flags, typ, usize = a.header(i)
+            print(f"0x{aid:04x} off=0x{o:07x} size=0x{s:06x} flags=0x{flags:04x} "
+                  f"({COMP.get(flags & 0xF, '?')}) type=0x{typ:02x} unpacked=0x{usize:x}")
+    elif cmd == "stats":
+        st = {}
+        bad = 0
+        for i, aid in enumerate(a.ids):
+            flags, typ, body, usize = a.get(aid)
+            if len(body) + 8 != usize:
+                bad += 1
+            k = typ
+            e = st.setdefault(k, [0, 0, {}, aid])
+            e[0] += 1
+            e[1] += usize
+            magic = body[:4]
+            key = magic.decode() if all(32 <= c < 127 for c in magic) else magic.hex()
+            e[2][key] = e[2].get(key, 0) + 1
+        for k in sorted(st):
+            n, tot, mags, eg = st[k]
+            top = sorted(mags.items(), key=lambda x: -x[1])[:4]
+            print(f"type 0x{k:02x}: {n:4} assets, {tot:9} bytes unpacked, e.g. 0x{eg:04x}; first bytes {top}")
+        print(f"size mismatches after decompression: {bad}")
+        print(f"table covers 0x{a.data_end:x} of 0x{len(a.d):x} bytes "
+              f"({len(a.d) - a.data_end} trailing bytes not in the table)")
+    elif cmd == "dump":
+        aid = int(sys.argv[3], 0)
+        flags, typ, body, usize = a.get(aid)
+        os.makedirs(os.path.dirname(sys.argv[4]) or ".", exist_ok=True)
+        open(sys.argv[4], "wb").write(body)
+        print(f"0x{aid:04x}: type 0x{typ:02x}, {len(body)} bytes")
+
+
+if __name__ == "__main__":
+    main()
