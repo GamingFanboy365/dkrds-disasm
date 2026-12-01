@@ -122,8 +122,8 @@ func_02014254: @ 0x02014254
 .L02014272:
 	pop {r4, pc}
 
-	thumb_func_start func_02014274
-func_02014274: @ 0x02014274
+	thumb_func_start SpriteList_AddText
+SpriteList_AddText: @ 0x02014274
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	movs r0, #0xbc
@@ -133,13 +133,13 @@ func_02014274: @ 0x02014274
 	bl operator_new
 	adds r4, r0, #0
 	beq .L0201428e
-	bl func_02014efc
+	bl TextSprite_Ctor
 	adds r4, r0, #0
 .L0201428e:
 	ldr r1, [sp]
 	adds r0, r4, #0
 	adds r2, r5, #0
-	bl func_02015030
+	bl TextSprite_SetText
 	adds r0, r7, #0
 	adds r1, r4, #0
 	bl SpriteList_Link
@@ -195,7 +195,7 @@ func_02014274: @ 0x02014274
 	beq .L02014332
 .L02014318:
 	adds r0, r5, #0
-	bl func_02015578
+	bl Font_Get
 	ldr r1, [r4, #0x18]
 	ldrh r0, [r0, #0xc]
 	ldrb r1, [r1, #3]
@@ -206,7 +206,7 @@ func_02014274: @ 0x02014274
 	b .L0201434a
 .L02014332:
 	adds r0, r5, #0
-	bl func_02015578
+	bl Font_Get
 	ldr r1, [r4, #0x18]
 	ldrh r0, [r0, #0xc]
 	ldrb r1, [r1, #3]
@@ -247,7 +247,7 @@ func_02014368: @ 0x02014368
 	add r1, sp, #0
 	adds r2, r4, #0
 	adds r3, r6, #0
-	bl func_02014274
+	bl SpriteList_AddText
 	add sp, #0x1fc
 	add sp, #0x1fc
 	add sp, #8
@@ -268,7 +268,7 @@ func_02014394: @ 0x02014394
 	add r1, sp, #0
 	adds r2, r4, #0
 	adds r3, r6, #0
-	bl func_02014274
+	bl SpriteList_AddText
 	add sp, #0x14
 	pop {r3, r4, r5, r6, pc}
 	.byte 0x00, 0x00
@@ -278,7 +278,7 @@ func_020143b8: @ 0x020143b8
 	push {r3, r4, r5, lr}
 	adds r5, r3, #0
 	ldr r3, [sp, #0x14]
-	bl func_02014274
+	bl SpriteList_AddText
 	ldr r3, [r0]
 	ldr r2, [sp, #0x10]
 	ldr r3, [r3, #0xc]
@@ -1842,8 +1842,8 @@ func_02014ef0: @ 0x02014ef0
 data_02014ef8: @ 0x02014ef8
 	.word 0x027e00b8
 
-	thumb_func_start func_02014efc
-func_02014efc: @ 0x02014efc
+	thumb_func_start TextSprite_Ctor
+TextSprite_Ctor: @ 0x02014efc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_02012c2c
@@ -2004,8 +2004,8 @@ func_02014ff8: @ 0x02014ff8
 .L0201502e:
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_02015030
-func_02015030: @ 0x02015030
+	thumb_func_start TextSprite_SetText
+TextSprite_SetText: @ 0x02015030
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x28
 	adds r5, r0, #0
@@ -2020,7 +2020,7 @@ func_02015030: @ 0x02015030
 	strh r2, [r0, #0x18]
 	ldr r0, [sp, #4]
 	ldr r2, [sp]
-	bl func_02015a68
+	bl TextLayout_Init
 	ldr r1, data_020150b0 @ =0x02093b94
 	ldr r3, [r5, #0x58]
 	add r4, sp, #0x1c
@@ -2766,8 +2766,8 @@ func_02015570: @ 0x02015570
 	adds r0, r2, r0
 	bx lr
 
-	thumb_func_start func_02015578
-func_02015578: @ 0x02015578
+	thumb_func_start Font_Get
+Font_Get: @ 0x02015578
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x16
 	ldr r0, data_02015584 @ =0x02093dc0
@@ -3179,7 +3179,7 @@ func_02015854: @ 0x02015854
 	adds r0, r2, #0
 	str r1, [sp, #4]
 	str r4, [sp, #0x1c]
-	bl func_02015578
+	bl Font_Get
 	adds r6, r0, #0
 	adds r0, r4, #0
 	str r0, [sp, #0x14]
@@ -3327,7 +3327,7 @@ func_02015978: @ 0x02015978
 	str r1, [sp, #4]
 	str r3, [sp, #8]
 	adds r7, r4, #0
-	bl func_02015578
+	bl Font_Get
 	str r0, [sp, #0xc]
 	adds r6, r4, #0
 .L02015990:
@@ -3451,8 +3451,8 @@ func_02015a40: @ 0x02015a40
 data_02015a64: @ 0x02015a64
 	.word data_02095ce4
 
-	thumb_func_start func_02015a68
-func_02015a68: @ 0x02015a68
+	thumb_func_start TextLayout_Init
+TextLayout_Init: @ 0x02015a68
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #4
@@ -3466,7 +3466,7 @@ func_02015a68: @ 0x02015a68
 .L02015a80:
 	str r0, [r5, #4]
 	adds r0, r4, #0
-	bl func_02015578
+	bl Font_Get
 	str r0, [r5, #0xc]
 	adds r0, r5, #0
 	str r4, [r5, #8]
@@ -4263,7 +4263,7 @@ func_02016028: @ 0x02016028
 	sub sp, #4
 	adds r4, r0, #0
 	adds r0, r1, #0
-	bl func_02015578
+	bl Font_Get
 	adds r1, r0, #0
 	movs r3, #0
 	adds r0, r4, #0
@@ -4280,7 +4280,7 @@ func_02016048: @ 0x02016048
 	sub sp, #4
 	adds r4, r0, #0
 	adds r0, r1, #0
-	bl func_02015578
+	bl Font_Get
 	adds r1, r0, #0
 	movs r2, #0
 	adds r0, r4, #0

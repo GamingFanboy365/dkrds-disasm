@@ -39,7 +39,7 @@ func_0204ca74: @ 0x0204ca74
 	adds r0, r4, #0
 	movs r2, #2
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds r0, r4, #0
 	movs r1, #2
 	adds r0, #0xac
@@ -476,7 +476,7 @@ func_0204cc20: @ 0x0204cc20
 	ldr r0, [r0]
 	movs r2, #0
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	b .L0204cf68
 .L0204ce24:
 	adds r0, r4, #0
@@ -553,7 +553,7 @@ func_0204cc20: @ 0x0204cc20
 	ldr r0, [r0]
 	movs r2, #0
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	movs r0, #0x1e
 	lsls r0, r0, #0xe
 	str r0, [sp]
@@ -583,7 +583,7 @@ func_0204cc20: @ 0x0204cc20
 	ldr r0, [r0]
 	movs r2, #0
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	movs r0, #0x6e
 	lsls r0, r0, #0xc
 	str r0, [sp]
@@ -624,7 +624,7 @@ func_0204cc20: @ 0x0204cc20
 	ldr r0, [r0]
 	movs r2, #0
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 .L0204cf68:
 	adds r0, r4, #0
 	adds r0, #0xb4
@@ -802,7 +802,7 @@ func_0204d03c: @ 0x0204d03c
 	adds r1, r4, #0
 	movs r2, #2
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	ldr r0, [r5, #0x74]
 	movs r3, #1
 	adds r0, #0xac
@@ -1149,7 +1149,7 @@ func_0204d2bc: @ 0x0204d2bc
 	ldr r0, [r5]
 	movs r2, #0
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	add sp, #8
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -1238,7 +1238,7 @@ func_0204d388: @ 0x0204d388
 	adds r1, r0, #0
 	ldr r0, [r5]
 	adds r3, r2, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 .L0204d414:
 	add sp, #8
 	pop {r3, r4, r5, pc}

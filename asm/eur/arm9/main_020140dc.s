@@ -307,7 +307,7 @@ func_020142b0: @ 0x020142b0
 	beq .L0201436e
 .L02014354:
 	adds r0, r5, #0
-	bl func_020157c4
+	bl Font_Get
 	ldr r1, [r4, #0x18]
 	ldrh r0, [r0, #0x10]
 	ldrb r1, [r1, #3]
@@ -318,7 +318,7 @@ func_020142b0: @ 0x020142b0
 	b .L02014386
 .L0201436e:
 	adds r0, r5, #0
-	bl func_020157c4
+	bl Font_Get
 	ldr r1, [r4, #0x18]
 	ldrh r0, [r0, #0x10]
 	ldrb r1, [r1, #3]
@@ -2345,7 +2345,7 @@ func_02015200: @ 0x02015200
 	strh r2, [r0, #0x18]
 	ldr r0, [sp, #4]
 	ldr r2, [sp]
-	bl func_02015cc8
+	bl TextLayout_Init
 	adds r0, r5, #0
 	bl func_0201511c
 	ldr r1, data_02015294 @ =0x02095430
@@ -3159,8 +3159,8 @@ func_020157bc: @ 0x020157bc
 	adds r0, r2, r0
 	bx lr
 
-	thumb_func_start func_020157c4
-func_020157c4: @ 0x020157c4
+	thumb_func_start Font_Get
+Font_Get: @ 0x020157c4
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x16
 	ldr r0, data_020157d0 @ =0x020955f8
@@ -3572,7 +3572,7 @@ func_02015aa0: @ 0x02015aa0
 	adds r0, r2, #0
 	str r1, [sp, #4]
 	str r4, [sp, #0x1c]
-	bl func_020157c4
+	bl Font_Get
 	adds r6, r0, #0
 	adds r0, r4, #0
 	str r0, [sp, #0x14]
@@ -3732,7 +3732,7 @@ func_02015bd8: @ 0x02015bd8
 	str r1, [sp, #4]
 	str r3, [sp, #8]
 	adds r7, r4, #0
-	bl func_020157c4
+	bl Font_Get
 	str r0, [sp, #0xc]
 	adds r6, r4, #0
 .L02015bf0:
@@ -3857,8 +3857,8 @@ func_02015ca0: @ 0x02015ca0
 data_02015cc4: @ 0x02015cc4
 	.word data_020976c0
 
-	thumb_func_start func_02015cc8
-func_02015cc8: @ 0x02015cc8
+	thumb_func_start TextLayout_Init
+TextLayout_Init: @ 0x02015cc8
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #4
@@ -3872,7 +3872,7 @@ func_02015cc8: @ 0x02015cc8
 .L02015ce0:
 	str r0, [r5, #4]
 	adds r0, r4, #0
-	bl func_020157c4
+	bl Font_Get
 	str r0, [r5, #0xc]
 	adds r0, r5, #0
 	str r4, [r5, #8]
@@ -4681,7 +4681,7 @@ func_0201629c: @ 0x0201629c
 	sub sp, #4
 	adds r4, r0, #0
 	adds r0, r1, #0
-	bl func_020157c4
+	bl Font_Get
 	adds r1, r0, #0
 	movs r3, #0
 	adds r0, r4, #0
@@ -4698,7 +4698,7 @@ func_020162bc: @ 0x020162bc
 	sub sp, #4
 	adds r4, r0, #0
 	adds r0, r1, #0
-	bl func_020157c4
+	bl Font_Get
 	adds r1, r0, #0
 	movs r2, #0
 	adds r0, r4, #0
@@ -4864,7 +4864,7 @@ func_020163cc: @ 0x020163cc
 	adds r5, r0, #0
 	adds r0, r1, #0
 	adds r6, r2, #0
-	bl func_020157c4
+	bl Font_Get
 	adds r7, r0, #0
 	ldrh r0, [r5]
 	movs r4, #0

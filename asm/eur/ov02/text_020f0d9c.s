@@ -195,7 +195,7 @@ ov02_func_020f0de4: @ 0x020f0de4
 	ldr r0, [r5, r1]
 	ldr r1, [sp, #8]
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	add r0, sp, #8
 	bl WString_Dtor
 .Lov02_020f0f60:
@@ -483,7 +483,7 @@ ov02_func_020f1064: @ 0x020f1064
 	ldr r0, [r5, r1]
 	ldr r1, [sp, #8]
 	adds r2, r4, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	movs r0, #0x18
 	bl func_02020100
 	cmp r0, #0
@@ -4709,7 +4709,7 @@ ov02_func_020f39a4: @ 0x020f39a4
 	ldr r0, [r5, #0x18]
 	movs r2, #2
 	adds r3, r7, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 .Lov02_020f39fe:
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
@@ -4759,7 +4759,7 @@ ov02_func_020f3a0c: @ 0x020f3a0c
 	ldr r0, [r5, #0x1c]
 	movs r2, #2
 	adds r3, r7, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds r0, r4, #0
 	adds r0, #0xba
 	str r0, [sp]
@@ -4881,7 +4881,7 @@ ov02_func_020f3ab8: @ 0x020f3ab8
 	lsls r0, r3, #2
 	adds r0, r5, r0
 	ldr r0, [r0, #0x24]
-	bl func_020450e8
+	bl TextLabel_SetText
 	ldr r0, [r5, #0x40]
 	lsls r0, r0, #2
 	adds r1, r5, r0
@@ -6425,7 +6425,7 @@ ov02_func_020f4800: @ 0x020f4800
 	ldr r0, [r5]
 	movs r2, #2
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	ldr r0, ov02_data_020f491c @ =0x00000b76
 	movs r3, #0x6e
 	cmp r4, r0

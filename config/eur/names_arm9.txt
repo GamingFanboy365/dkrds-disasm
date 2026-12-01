@@ -439,3 +439,7 @@
 0x02073b00 OS_DisableIrqMask
 0x02077284 PXI_SetFifoRecvCallback
 0x02087248 wcscpy
+# propagated from usa arm9 by fingerprint
+0x020157c4 Font_Get
+0x02015cc8 TextLayout_Init
+0x020450e8 TextLabel_SetText

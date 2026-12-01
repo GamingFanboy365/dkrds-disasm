@@ -1460,7 +1460,7 @@ ov01_data_020f5aa0: @ 0x020f5aa0
 	str r1, [r5, r0]
 .Lov01_020f5b66:
 	movs r0, #2
-	bl func_020157c4
+	bl Font_Get
 	adds r7, r0, #0
 	movs r6, #0
 	adds r4, r5, #0

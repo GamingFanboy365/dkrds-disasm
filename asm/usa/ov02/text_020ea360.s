@@ -4547,7 +4547,7 @@ ov02_func_020ed08c: @ 0x020ed08c
 	ldr r2, ov02_data_020ed1e8 @ =0x00000202
 	adds r1, r6, #0
 	movs r3, #1
-	bl func_02014274
+	bl SpriteList_AddText
 	adds r1, r5, #0
 	adds r1, #0xcc
 	str r0, [r1]
@@ -4807,7 +4807,7 @@ ov02_func_020ed290: @ 0x020ed290
 	ldr r0, [r0]
 	movs r2, #2
 	movs r3, #1
-	bl func_02014274
+	bl SpriteList_AddText
 	adds r1, r5, #0
 	adds r1, #0xd0
 	str r0, [r1]
@@ -5746,7 +5746,7 @@ ov02_func_020ee058: @ 0x020ee058
 	ldr r0, [r5, r1]
 	ldr r1, [sp, #8]
 	movs r3, #1
-	bl func_020448d0
+	bl TextLabel_SetText
 	add r0, sp, #8
 	bl WString_Dtor
 .Lov02_020ee152:
@@ -6026,7 +6026,7 @@ ov02_func_020ee254: @ 0x020ee254
 	ldr r0, [r4, r1]
 	ldr r1, [sp, #8]
 	movs r2, #3
-	bl func_020448d0
+	bl TextLabel_SetText
 	movs r0, #0x18
 	bl operator_new
 	cmp r0, #0

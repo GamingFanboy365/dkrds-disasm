@@ -1127,7 +1127,7 @@ SpriteList_Add 0x020140e0 thumb
 func_02014184 0x02014184 thumb
 SpriteList_AddAt 0x02014238 thumb
 func_02014254 0x02014254 thumb
-func_02014274 0x02014274 thumb
+SpriteList_AddText 0x02014274 thumb
 func_02014368 0x02014368 thumb
 func_02014394 0x02014394 thumb
 func_020143b8 0x020143b8 thumb
@@ -1171,12 +1171,12 @@ func_02014e10 0x02014e10 thumb
 func_02014e1c 0x02014e1c thumb
 func_02014e8c 0x02014e8c thumb
 func_02014ef0 0x02014ef0 thumb
-func_02014efc 0x02014efc thumb
+TextSprite_Ctor 0x02014efc thumb
 func_02014f34 0x02014f34 thumb
 func_02014f7c 0x02014f7c thumb
 func_02014fcc 0x02014fcc thumb
 func_02014ff8 0x02014ff8 thumb
-func_02015030 0x02015030 thumb
+TextSprite_SetText 0x02015030 thumb
 func_020150b8 0x020150b8 thumb
 func_0201517c 0x0201517c thumb
 func_02015294 0x02015294 thumb
@@ -1201,7 +1201,7 @@ func_0201553c 0x0201553c thumb
 func_0201555c 0x0201555c thumb
 func_02015564 0x02015564 thumb
 func_02015570 0x02015570 thumb
-func_02015578 0x02015578 thumb
+Font_Get 0x02015578 thumb
 func_02015588 0x02015588 thumb
 func_020155a8 0x020155a8 thumb
 func_020155e4 0x020155e4 thumb
@@ -1216,7 +1216,7 @@ func_02015978 0x02015978 thumb
 func_02015a10 0x02015a10 thumb
 func_02015a1c 0x02015a1c thumb
 func_02015a40 0x02015a40 thumb
-func_02015a68 0x02015a68 thumb
+TextLayout_Init 0x02015a68 thumb
 func_02015abc 0x02015abc thumb
 func_02015b08 0x02015b08 thumb
 func_02015b1c 0x02015b1c thumb
@@ -3210,7 +3210,7 @@ func_02044760 0x02044760 thumb
 func_020447ac 0x020447ac thumb
 func_020447f4 0x020447f4 thumb
 func_020448a4 0x020448a4 thumb
-func_020448d0 0x020448d0 thumb
+TextLabel_SetText 0x020448d0 thumb
 func_0204491c 0x0204491c thumb
 func_02044948 0x02044948 thumb
 func_020449bc 0x020449bc thumb

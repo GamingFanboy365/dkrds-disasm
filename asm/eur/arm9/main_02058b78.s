@@ -1438,7 +1438,7 @@ func_02059734: @ 0x02059734
 	adds r1, r2, r0
 	movs r0, #4
 	ldrsh r0, [r1, r0]
-	bl func_020157c4
+	bl Font_Get
 	adds r1, r4, #0
 	ldrb r2, [r0, #0x16]
 	adds r1, #0x98

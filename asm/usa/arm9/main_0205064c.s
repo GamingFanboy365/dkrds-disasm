@@ -658,7 +658,7 @@ func_02050a34: @ 0x02050a34
 	ldr r0, [r4, #0x50]
 	movs r2, #2
 	movs r3, #1
-	bl func_020448d0
+	bl TextLabel_SetText
 	ldr r0, [r4, #0x50]
 	movs r1, #0
 	adds r0, #0xb8
@@ -1402,7 +1402,7 @@ func_02051030: @ 0x02051030
 	ldr r0, [r4, #0x48]
 	movs r2, #2
 	movs r3, #1
-	bl func_020448d0
+	bl TextLabel_SetText
 	ldr r0, [r4, #0x48]
 	movs r1, #0
 	adds r0, #0xb8
@@ -3066,7 +3066,7 @@ func_02051d64: @ 0x02051d64
 	bl func_020160ec
 	adds r4, r0, #0
 	movs r0, #2
-	bl func_02015578
+	bl Font_Get
 	adds r1, r0, #0
 	adds r0, r5, #0
 	adds r0, #0x94
@@ -5758,7 +5758,7 @@ func_02053250: @ 0x02053250
 	ldr r0, [r0]
 	ldr r2, data_020535a8 @ =0x00000202
 	movs r3, #1
-	bl func_02014274
+	bl SpriteList_AddText
 	movs r1, #0x57
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -5795,7 +5795,7 @@ func_02053250: @ 0x02053250
 	ldr r2, data_020535a8 @ =0x00000202
 	ldr r0, [r0]
 	movs r3, #1
-	bl func_02014274
+	bl SpriteList_AddText
 	movs r1, #0x16
 	lsls r1, r1, #4
 	str r0, [r5, r1]
@@ -6260,7 +6260,7 @@ func_0205364c: @ 0x0205364c
 	ldr r2, data_02053734 @ =0x00000205
 	ldr r0, [r0]
 	movs r3, #1
-	bl func_02014274
+	bl SpriteList_AddText
 	str r0, [r4, #0x1c]
 	ldr r0, data_02053730 @ =0x027e0bb0
 	ldr r1, [r4, #0x1c]
@@ -6283,7 +6283,7 @@ func_0205364c: @ 0x0205364c
 	movs r2, #5
 	ldr r0, [r0]
 	movs r3, #1
-	bl func_02014274
+	bl SpriteList_AddText
 	str r0, [r4, #0x20]
 	ldr r0, data_02053730 @ =0x027e0bb0
 	ldr r1, [r4, #0x20]
@@ -6774,7 +6774,7 @@ func_02053a5c: @ 0x02053a5c
 	ldr r2, data_02053aec @ =0x00000205
 	ldr r0, [r0]
 	movs r3, #1
-	bl func_02014274
+	bl SpriteList_AddText
 	str r0, [r4, #0x1c]
 	ldr r0, data_02053ae8 @ =0x027e0bb0
 	ldr r1, [r4, #0x1c]
@@ -8437,7 +8437,7 @@ func_020545b8: @ 0x020545b8
 	movs r2, #2
 	ldr r0, [r0]
 	movs r3, #0
-	bl func_02014274
+	bl SpriteList_AddText
 	movs r1, #0x80
 	movs r2, #0x50
 	str r0, [r5, #0x18]
@@ -8471,7 +8471,7 @@ func_020545b8: @ 0x020545b8
 	ldr r0, [r0]
 	ldr r2, data_02054894 @ =0x00000202
 	movs r3, #0
-	bl func_02014274
+	bl SpriteList_AddText
 	movs r1, #0x80
 	movs r2, #0x78
 	str r0, [r5, #0x1c]

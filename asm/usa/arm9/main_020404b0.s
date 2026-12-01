@@ -1601,7 +1601,7 @@ func_02040ff8: @ 0x02040ff8
 	movs r2, #0
 	ldr r0, [r0]
 	adds r3, r4, #0
-	bl func_02014274
+	bl SpriteList_AddText
 	str r0, [r5]
 	ldr r1, [r5, #4]
 	ldr r2, [r5, #8]

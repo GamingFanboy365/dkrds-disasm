@@ -3149,7 +3149,7 @@ ov07_func_02109fdc: @ 0x02109fdc
 	movs r3, #1
 	ldr r0, [r0, r2]
 	movs r2, #5
-	bl func_020450e8
+	bl TextLabel_SetText
 	ldr r1, ov07_data_0210a1f0 @ =0x000004d8
 	ldr r0, [sp, #8]
 	ldr r0, [r0, r1]

@@ -2421,7 +2421,7 @@ ov07_data_02102770: @ 0x02102770
 	add r1, sp, #0x54
 	movs r2, #2
 	movs r3, #1
-	bl func_020448d0
+	bl TextLabel_SetText
 	ldr r0, [sp, #0x24]
 	movs r1, #0
 	movs r3, #1
@@ -4447,7 +4447,7 @@ ov07_data_021036a8: @ 0x021036a8
 	add r1, sp, #0x44
 	movs r2, #2
 	movs r3, #1
-	bl func_020448d0
+	bl TextLabel_SetText
 	ldr r0, [sp, #0x10]
 	movs r1, #0
 	movs r3, #1
@@ -6631,7 +6631,7 @@ ov07_func_02104da8: @ 0x02104da8
 	ldr r0, [r4, r0]
 	movs r2, #5
 	movs r3, #1
-	bl func_020448d0
+	bl TextLabel_SetText
 	movs r0, #0x59
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -6667,7 +6667,7 @@ ov07_func_02104da8: @ 0x02104da8
 	movs r2, #5
 	ldr r0, [r4, r0]
 	movs r3, #1
-	bl func_020448d0
+	bl TextLabel_SetText
 	ldr r0, ov07_data_02105150 @ =0x00000594
 	movs r1, #0
 	ldr r0, [r4, r0]

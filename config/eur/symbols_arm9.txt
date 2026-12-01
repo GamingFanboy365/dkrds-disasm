@@ -1203,7 +1203,7 @@ func_02015788 0x02015788 thumb
 func_020157a8 0x020157a8 thumb
 func_020157b0 0x020157b0 thumb
 func_020157bc 0x020157bc thumb
-func_020157c4 0x020157c4 thumb
+Font_Get 0x020157c4 thumb
 func_020157d4 0x020157d4 thumb
 func_020157f4 0x020157f4 thumb
 func_02015830 0x02015830 thumb
@@ -1218,7 +1218,7 @@ func_02015bd8 0x02015bd8 thumb
 func_02015c78 0x02015c78 thumb
 func_02015c84 0x02015c84 thumb
 func_02015ca0 0x02015ca0 thumb
-func_02015cc8 0x02015cc8 thumb
+TextLayout_Init 0x02015cc8 thumb
 func_02015d1c 0x02015d1c thumb
 func_02015d7c 0x02015d7c thumb
 func_02015d90 0x02015d90 thumb
@@ -3217,7 +3217,7 @@ func_02044f78 0x02044f78 thumb
 func_02044fc4 0x02044fc4 thumb
 func_0204500c 0x0204500c thumb
 func_020450bc 0x020450bc thumb
-func_020450e8 0x020450e8 thumb
+TextLabel_SetText 0x020450e8 thumb
 func_02045134 0x02045134 thumb
 func_02045160 0x02045160 thumb
 func_020451d4 0x020451d4 thumb

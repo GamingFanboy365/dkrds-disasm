@@ -416,7 +416,7 @@
 	.thumb_set func_02044cd0, 0x02044cd1
 	.thumb_set func_02044d70, 0x02044d71
 	.thumb_set func_0204500c, 0x0204500d
-	.thumb_set func_020450e8, 0x020450e9
+	.thumb_set TextLabel_SetText, 0x020450e9
 	.thumb_set func_02045134, 0x02045135
 	.thumb_set func_020451d4, 0x020451d5
 	.thumb_set func_020451ec, 0x020451ed

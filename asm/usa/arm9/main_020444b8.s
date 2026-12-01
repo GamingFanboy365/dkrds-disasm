@@ -558,8 +558,8 @@ func_020448a4: @ 0x020448a4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020448d0
-func_020448d0: @ 0x020448d0
+	thumb_func_start TextLabel_SetText
+TextLabel_SetText: @ 0x020448d0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, data_02044918 @ =0x027e0bb0
@@ -567,7 +567,7 @@ func_020448d0: @ 0x020448d0
 	lsls r5, r5, #8
 	ldr r0, [r0]
 	orrs r2, r5
-	bl func_02014274
+	bl SpriteList_AddText
 	adds r1, r4, #0
 	adds r1, #0xa0
 	str r0, [r1]
@@ -611,7 +611,7 @@ func_0204491c: @ 0x0204491c
 	add r1, sp, #0
 	adds r2, r4, #0
 	adds r3, r6, #0
-	bl func_020448d0
+	bl TextLabel_SetText
 	add sp, #0x1fc
 	add sp, #0x1fc
 	add sp, #8
@@ -1498,7 +1498,7 @@ func_0204501c: @ 0x0204501c
 	movs r0, #4
 	adds r6, r1, #0
 	str r3, [sp, #8]
-	bl func_02015578
+	bl Font_Get
 	str r0, [sp, #0x10]
 	lsls r0, r4, #0xc
 	str r0, [sp]
@@ -1583,7 +1583,7 @@ func_0204501c: @ 0x0204501c
 	ldr r0, [sp, #0x14]
 	ldr r1, [sp, #0xc]
 	movs r2, #4
-	bl func_020448d0
+	bl TextLabel_SetText
 	ldr r0, [sp, #0x14]
 	str r0, [r5, #0x38]
 	ldr r0, [sp, #0x10]
@@ -1599,7 +1599,7 @@ func_0204501c: @ 0x0204501c
 	ldr r1, [r6]
 	ldr r3, [sp, #0x34]
 	movs r2, #4
-	bl func_020448d0
+	bl TextLabel_SetText
 	ldr r0, [sp, #0xc]
 	bl operator_delete_array
 	cmp r6, #0
@@ -2692,7 +2692,7 @@ func_020458fc: @ 0x020458fc
 	ldr r3, [sp, #0x1c]
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl func_020448d0
+	bl TextLabel_SetText
 	movs r1, #0
 	adds r0, r4, #0
 	adds r0, #0xac

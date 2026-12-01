@@ -4042,7 +4042,7 @@ func_0205664c: @ 0x0205664c
 	adds r1, r2, r0
 	movs r0, #4
 	ldrsh r0, [r1, r0]
-	bl func_02015578
+	bl Font_Get
 	adds r5, r0, #0
 	adds r0, r4, #0
 	adds r0, #0x94
@@ -4690,7 +4690,7 @@ func_02056af4: @ 0x02056af4
 	adds r1, r2, r0
 	movs r0, #4
 	ldrsh r0, [r1, r0]
-	bl func_02015578
+	bl Font_Get
 	adds r5, r0, #0
 	adds r0, r4, #0
 	adds r0, #0x94
@@ -4884,7 +4884,7 @@ func_02056ba0: @ 0x02056ba0
 	adds r1, r2, r0
 	movs r0, #4
 	ldrsh r0, [r1, r0]
-	bl func_02015578
+	bl Font_Get
 	adds r4, r0, #0
 	adds r0, r5, #0
 	adds r0, #0x94
@@ -6087,7 +6087,7 @@ func_020575d8: @ 0x020575d8
 	adds r1, r2, r0
 	movs r0, #4
 	ldrsh r0, [r1, r0]
-	bl func_02015578
+	bl Font_Get
 	adds r2, r5, #0
 	adds r2, #0x84
 	ldr r3, [r2]
@@ -7984,7 +7984,7 @@ func_02058464: @ 0x02058464
 	adds r1, r2, r0
 	movs r0, #4
 	ldrsh r0, [r1, r0]
-	bl func_02015578
+	bl Font_Get
 	adds r1, r4, #0
 	ldrb r2, [r0, #0x10]
 	adds r1, #0x98

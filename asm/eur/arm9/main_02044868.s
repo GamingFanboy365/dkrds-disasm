@@ -1205,8 +1205,8 @@ func_020450bc: @ 0x020450bc
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020450e8
-func_020450e8: @ 0x020450e8
+	thumb_func_start TextLabel_SetText
+TextLabel_SetText: @ 0x020450e8
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, data_02045130 @ =0x027e0bb4
@@ -1258,7 +1258,7 @@ func_02045134: @ 0x02045134
 	add r1, sp, #0
 	adds r2, r4, #0
 	adds r3, r6, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	add sp, #0x1fc
 	add sp, #0x1fc
 	add sp, #8
@@ -2178,7 +2178,7 @@ func_02045834: @ 0x02045834
 	movs r6, #3
 .L02045878:
 	adds r0, r6, #0
-	bl func_020157c4
+	bl Font_Get
 	str r0, [sp, #0x14]
 	lsls r0, r7, #0xc
 	str r0, [sp, #0xc]
@@ -2264,7 +2264,7 @@ func_02045834: @ 0x02045834
 	ldr r0, [sp, #0x18]
 	ldr r1, [sp, #0x10]
 	adds r2, r6, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	ldr r0, [sp, #0x18]
 	str r0, [r4, #0x38]
 	ldr r0, [sp, #0x14]
@@ -2280,7 +2280,7 @@ func_02045834: @ 0x02045834
 	ldr r1, [r7]
 	ldr r3, [sp, #0x34]
 	adds r2, r6, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	ldr r0, [sp, #0x10]
 	bl func_02020158
 	cmp r7, #0
@@ -3378,7 +3378,7 @@ func_02046158: @ 0x02046158
 	ldr r3, [sp, #0x1c]
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	movs r1, #0
 	adds r0, r4, #0
 	adds r0, #0xac

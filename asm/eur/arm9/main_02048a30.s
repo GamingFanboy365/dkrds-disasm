@@ -5926,7 +5926,7 @@ func_0204b640: @ 0x0204b640
 	ldr r0, [r5, #0x24]
 	movs r2, #5
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	movs r0, #0xaa
 	lsls r0, r0, #0xc
 	str r0, [sp]
@@ -5955,7 +5955,7 @@ func_0204b640: @ 0x0204b640
 	ldr r0, [r5, #0x20]
 	movs r2, #5
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	movs r0, #0x25
 	lsls r0, r0, #0xe
 	str r0, [sp]
@@ -5984,7 +5984,7 @@ func_0204b640: @ 0x0204b640
 	adds r0, r4, #0
 	movs r2, #5
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds r0, r4, #0
 	adds r0, #0xa0
 	ldr r0, [r0]
@@ -6020,7 +6020,7 @@ func_0204b640: @ 0x0204b640
 	adds r0, r4, #0
 	movs r2, #5
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds r0, r4, #0
 	movs r3, #0x36
 	movs r1, #0
@@ -6055,7 +6055,7 @@ func_0204b640: @ 0x0204b640
 	adds r0, r4, #0
 	movs r2, #5
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds r0, r4, #0
 	movs r3, #0x46
 	movs r1, #0
@@ -6088,7 +6088,7 @@ func_0204b640: @ 0x0204b640
 	adds r0, r4, #0
 	movs r2, #5
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds r0, r4, #0
 	adds r0, #0xa0
 	ldr r0, [r0]
@@ -6170,7 +6170,7 @@ data_0204ba64: @ 0x0204ba64
 	ldr r0, [r5, #0x24]
 	movs r2, #5
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	movs r0, #0xaa
 	lsls r0, r0, #0xc
 	str r0, [sp]
@@ -6199,7 +6199,7 @@ data_0204ba64: @ 0x0204ba64
 	ldr r0, [r5, #0x20]
 	movs r2, #5
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	movs r0, #0xaa
 	lsls r0, r0, #0xc
 	str r0, [sp]
@@ -6221,7 +6221,7 @@ data_0204ba64: @ 0x0204ba64
 	ldr r0, [r5, #0x70]
 	movs r2, #0
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	ldr r0, [r5, #0x70]
 	movs r1, #0x40
 	adds r0, #0xa0
@@ -6289,7 +6289,7 @@ data_0204ba64: @ 0x0204ba64
 	ldr r0, [r5, #0x64]
 	movs r2, #5
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	movs r0, #9
 	lsls r0, r0, #0xe
 	str r0, [sp]
@@ -6308,7 +6308,7 @@ data_0204ba64: @ 0x0204ba64
 	add r1, sp, #8
 	movs r2, #5
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 .L0204bbae:
 	movs r0, #1
 	lsls r0, r0, #0xc

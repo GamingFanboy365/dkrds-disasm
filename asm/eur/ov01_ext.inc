@@ -221,7 +221,7 @@
 	.thumb_set func_02014e38, 0x02014e39
 	.thumb_set Sprite_SetCenter, 0x02015561
 	.thumb_set Sprite_GetAssetData, 0x0201573d
-	.thumb_set func_020157c4, 0x020157c5
+	.thumb_set Font_Get, 0x020157c5
 	.thumb_set func_02015830, 0x02015831
 	.thumb_set WStr_FromInt, 0x02015fb5
 	.thumb_set Text_Get, 0x020160d9

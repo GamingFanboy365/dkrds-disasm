@@ -7998,7 +7998,7 @@ ov00_func_020e6094: @ 0x020e6094
 	ldr r1, [r4]
 	lsls r2, r2, #2
 	movs r3, #0
-	bl func_02014274
+	bl SpriteList_AddText
 	movs r1, #0x80
 	movs r2, #0x96
 	str r0, [r6, #0x6c]
@@ -8018,7 +8018,7 @@ ov00_func_020e6094: @ 0x020e6094
 	movs r2, #4
 	ldr r0, [r0]
 	movs r3, #0
-	bl func_02014274
+	bl SpriteList_AddText
 	movs r1, #0x80
 	movs r2, #0x18
 	str r0, [r6, #0x70]
@@ -8131,7 +8131,7 @@ ov00_func_020e6094: @ 0x020e6094
 	ldr r0, [r0]
 	add r1, sp, #0
 	movs r3, #0
-	bl func_02014274
+	bl SpriteList_AddText
 	adds r4, #0x30
 	movs r1, #0x80
 	adds r2, r4, #0

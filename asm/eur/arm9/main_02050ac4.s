@@ -1837,7 +1837,7 @@ func_020517f8: @ 0x020517f8
 	ldr r0, [r4, #0x50]
 	movs r2, #2
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	ldr r0, [r4, #0x50]
 	movs r1, #0
 	adds r0, #0xb8
@@ -2708,7 +2708,7 @@ func_02051ef0: @ 0x02051ef0
 	ldr r0, [r4, #0x48]
 	movs r2, #2
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	ldr r0, [r4, #0x48]
 	movs r1, #0
 	adds r0, #0xb8
@@ -4379,7 +4379,7 @@ func_02052c34: @ 0x02052c34
 	bl func_02016360
 	adds r4, r0, #0
 	movs r0, #2
-	bl func_020157c4
+	bl Font_Get
 	adds r1, r0, #0
 	adds r0, r5, #0
 	adds r0, #0x94

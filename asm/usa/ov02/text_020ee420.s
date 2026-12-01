@@ -2113,7 +2113,7 @@ ov02_func_020efc30: @ 0x020efc30
 	adds r1, #0x10
 	movs r2, #2
 	adds r3, r6, #0
-	bl func_02014274
+	bl SpriteList_AddText
 	str r0, [r4, #0x2c]
 	ldr r1, [r0, #0x54]
 	lsls r2, r1, #0xc
@@ -4062,7 +4062,7 @@ ov02_func_020f0b68: @ 0x020f0b68
 	ldr r0, [r5, #0x18]
 	movs r2, #2
 	adds r3, r6, #0
-	bl func_020448d0
+	bl TextLabel_SetText
 .Lov02_020f0bb6:
 	add sp, #8
 	pop {r4, r5, r6, pc}
@@ -4112,7 +4112,7 @@ ov02_func_020f0bc4: @ 0x020f0bc4
 	ldr r0, [r5, #0x1c]
 	movs r2, #2
 	adds r3, r7, #0
-	bl func_020448d0
+	bl TextLabel_SetText
 	adds r0, r4, #0
 	adds r0, #0xba
 	str r0, [sp]
@@ -4234,7 +4234,7 @@ ov02_func_020f0c70: @ 0x020f0c70
 	lsls r0, r3, #2
 	adds r0, r5, r0
 	ldr r0, [r0, #0x24]
-	bl func_020448d0
+	bl TextLabel_SetText
 	ldr r0, [r5, #0x40]
 	lsls r0, r0, #2
 	adds r1, r5, r0
@@ -5765,7 +5765,7 @@ ov02_func_020f19a0: @ 0x020f19a0
 	ldr r0, [r5]
 	movs r2, #2
 	movs r3, #1
-	bl func_020448d0
+	bl TextLabel_SetText
 	ldr r0, ov02_data_020f1a98 @ =0x00000b76
 	movs r3, #0x6e
 	cmp r4, r0
@@ -6765,7 +6765,7 @@ ov02_func_020f214c: @ 0x020f214c
 	ldr r0, [r0]
 	movs r2, #2
 	movs r3, #1
-	bl func_02014274
+	bl SpriteList_AddText
 	str r0, [r5, #4]
 	adds r1, r4, #0
 	adds r2, r6, #0
@@ -7082,7 +7082,7 @@ ov02_func_020f2340: @ 0x020f2340
 	ldr r0, [r4, r0]
 	movs r2, #5
 	movs r3, #0
-	bl func_020448d0
+	bl TextLabel_SetText
 	ldr r0, ov02_data_020f23bc @ =0x00000524
 	movs r1, #0
 	strb r1, [r4, r0]

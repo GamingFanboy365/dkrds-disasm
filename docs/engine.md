@@ -39,6 +39,14 @@ Removal is deferred: `Sprite_Remove` only sets flag `0x2000`, and
 updating the rest. Scale and rotation are s16 values at `+0x14`, `+0x16`
 and `+0x0E` (`Sprite_SetAffine`).
 
+Text is drawn as **text sprites** (0xBC bytes, vtable `0x02093AB8`, a
+Sprite subclass; `SpriteList_AddText`). `TextSprite_SetText` copies the
+UTF-16 string (usually from `Text_Get`), lays it out with one of six
+fonts (`Font_Get`, table at `0x02093DC0`), and then chooses the smallest
+entry of a 38-entry size table (`0x02093B94`: each entry gives a pixel
+width/height and the VRAM bytes it needs) that fits the laid-out text,
+so each string only takes the sprite memory it needs.
+
 ## VRAM banks
 
 `Vram_AssignBanks` (`0x02017B90`) maps a use index to the NitroSDK bank

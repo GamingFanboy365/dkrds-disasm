@@ -5606,7 +5606,7 @@ ov01_func_020eccf0: @ 0x020eccf0
 	movs r2, #2
 	ldr r0, [r0]
 	movs r3, #0
-	bl func_02014274
+	bl SpriteList_AddText
 	movs r1, #0x2e
 	lsls r1, r1, #4
 	str r0, [r5, r1]
@@ -5619,7 +5619,7 @@ ov01_func_020eccf0: @ 0x020eccf0
 	movs r2, #2
 	ldr r0, [r0]
 	movs r3, #0
-	bl func_02014274
+	bl SpriteList_AddText
 	movs r1, #0xb9
 	lsls r1, r1, #2
 	movs r2, #0x7f

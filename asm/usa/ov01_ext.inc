@@ -210,7 +210,7 @@
 	.thumb_set func_02013fd0, 0x02013fd1
 	.thumb_set SpriteList_Add, 0x020140e1
 	.thumb_set SpriteList_AddAt, 0x02014239
-	.thumb_set func_02014274, 0x02014275
+	.thumb_set SpriteList_AddText, 0x02014275
 	.thumb_set func_020143b8, 0x020143b9
 	.thumb_set func_02014970, 0x02014971
 	.thumb_set func_02014abc, 0x02014abd

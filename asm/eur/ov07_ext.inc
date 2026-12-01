@@ -137,7 +137,7 @@
 	.thumb_set func_02044b3c, 0x02044b3d
 	.thumb_set func_02044c80, 0x02044c81
 	.thumb_set func_0204500c, 0x0204500d
-	.thumb_set func_020450e8, 0x020450e9
+	.thumb_set TextLabel_SetText, 0x020450e9
 	.thumb_set func_02045160, 0x02045161
 	.thumb_set func_020451d4, 0x020451d5
 	.thumb_set func_020452e8, 0x020452e9

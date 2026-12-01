@@ -1189,7 +1189,7 @@ ov02_func_02101b18: @ 0x02101b18
 	add r1, sp, #8
 	movs r2, #4
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	b .Lov02_02101bfe
 .Lov02_02101bcc:
 	movs r0, #0xa

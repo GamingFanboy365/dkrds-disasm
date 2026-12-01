@@ -216,7 +216,7 @@
 	.thumb_set SpriteList_Add, 0x020140e1
 	.thumb_set func_02014184, 0x02014185
 	.thumb_set SpriteList_AddAt, 0x02014239
-	.thumb_set func_02014274, 0x02014275
+	.thumb_set SpriteList_AddText, 0x02014275
 	.thumb_set func_02014368, 0x02014369
 	.thumb_set func_02014394, 0x02014395
 	.thumb_set func_020143b8, 0x020143b9
@@ -405,7 +405,7 @@
 	.thumb_set func_020444b8, 0x020444b9
 	.thumb_set func_02044558, 0x02044559
 	.thumb_set func_020447f4, 0x020447f5
-	.thumb_set func_020448d0, 0x020448d1
+	.thumb_set TextLabel_SetText, 0x020448d1
 	.thumb_set func_0204491c, 0x0204491d
 	.thumb_set func_020449bc, 0x020449bd
 	.thumb_set func_020449d4, 0x020449d5

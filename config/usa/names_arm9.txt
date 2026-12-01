@@ -496,3 +496,10 @@
 0x01ffc350 Math_Atan2             # FX_Atan2 converted to the game's angle units
 0x02075b88 PXI_SetFifoRecvCallback # (tag, callback); updates the shared enabled-tag mask at 0x027FFF88
 0x02085b48 wcscpy
+# text sprites (0xBC bytes, vtable 0x02093AB8, derived from Sprite)
+0x02014274 SpriteList_AddText     # (list, UTF-16 string, font id, screen | flags)
+0x02014efc TextSprite_Ctor
+0x02015030 TextSprite_SetText     # lays the text out, then picks the smallest OBJ size (38-entry table at 0x02093B94) that fits
+0x02015a68 TextLayout_Init        # (layout, string, font id): heap copy of the string + font
+0x02015578 Font_Get               # (id) -> font from the table at 0x02093DC0
+0x020448d0 TextLabel_SetText      # (label, string, font id, ?): replaces the label's text sprite (+0xA0) at its position (+0xBC/+0xC0)

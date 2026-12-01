@@ -993,7 +993,7 @@ ov02_func_020fd5b4: @ 0x020fd5b4
 	ldr r0, [r5, #0x58]
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	movs r0, #0xf
 	lsls r0, r0, #0xe
 	str r0, [sp]
@@ -1014,7 +1014,7 @@ ov02_func_020fd5b4: @ 0x020fd5b4
 	ldr r0, [r5, #0x64]
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	movs r0, #0xf
 	lsls r0, r0, #0xe
 	str r0, [sp]
@@ -1035,7 +1035,7 @@ ov02_func_020fd5b4: @ 0x020fd5b4
 	ldr r0, [r5, #0x68]
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	movs r0, #0xb5
 	lsls r0, r0, #0xc
 	str r0, [sp]
@@ -1059,7 +1059,7 @@ ov02_func_020fd5b4: @ 0x020fd5b4
 	ldr r0, [r0]
 	movs r2, #2
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds r0, r5, #0
 	adds r0, #0xa8
 	ldr r0, [r0]
@@ -1097,7 +1097,7 @@ ov02_func_020fd5b4: @ 0x020fd5b4
 	ldr r0, [r6, #0x6c]
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds3 r4, r4, 1
 	cmp r4, #5
 	blt .Lov02_020fd7d8
@@ -1297,7 +1297,7 @@ ov02_data_020fd954: @ 0x020fd954
 	ldr r0, [r0, #8]
 	adds r1, #2
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	cmp r7, #0
 	beq .Lov02_020fda22
 	movs r0, #0
@@ -1443,7 +1443,7 @@ ov02_data_020fd954: @ 0x020fd954
 	ldr r0, [r4, #0x30]
 	movs r2, #2
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	ldr r0, [r4, #0x30]
 	ldr r1, [r0]
 	ldr r1, [r1, #0x24]
@@ -1536,7 +1536,7 @@ ov02_data_020fd954: @ 0x020fd954
 	add r1, sp, #0x18
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	b .Lov02_020fdc20
 .Lov02_020fdba4:
 	cmp r6, #0
@@ -1597,7 +1597,7 @@ ov02_data_020fd954: @ 0x020fd954
 	adds r1, #2
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 .Lov02_020fdc20:
 	adds r1, r5, #0
 	adds r1, #0xb8
@@ -1702,7 +1702,7 @@ ov02_data_020fd954: @ 0x020fd954
 	adds r1, #2
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds r0, r5, #0
 	adds r0, #0xb8
 	ldr r0, [r0]
@@ -1757,7 +1757,7 @@ ov02_data_020fdd4c: @ 0x020fdd4c
 	adds r1, #2
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds3 r6, r6, 1
 	cmp r6, #5
 	blt .Lov02_020fdcae
@@ -1880,7 +1880,7 @@ ov02_func_020fddcc: @ 0x020fddcc
 	ldr r0, [r4, #0x30]
 	movs r2, #2
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	ldr r0, [r4, #0x30]
 	ldr r1, [r0]
 	ldr r1, [r1, #0x24]
@@ -2044,7 +2044,7 @@ ov02_func_020fddcc: @ 0x020fddcc
 	adds r1, #2
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	b .Lov02_020fe02e
 .Lov02_020fdfc0:
 	cmp r4, #0
@@ -2098,7 +2098,7 @@ ov02_func_020fddcc: @ 0x020fddcc
 	add r1, sp, #0x1f0
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 .Lov02_020fe02e:
 	adds r1, r5, #0
 	adds r1, #0xb8
@@ -2201,7 +2201,7 @@ ov02_func_020fddcc: @ 0x020fddcc
 	add r1, sp, #0x20c
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds r0, r5, #0
 	adds r0, #0xb8
 	ldr r0, [r0]
@@ -2254,7 +2254,7 @@ ov02_data_020fe154: @ 0x020fe154
 	add r1, sp, #0x20c
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds3 r6, r6, 1
 	cmp r6, #5
 	blt .Lov02_020fe0bc
@@ -2365,7 +2365,7 @@ ov02_data_020fe154: @ 0x020fe154
 	add r1, sp, #0x18c
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	b .Lov02_020fe2da
 .Lov02_020fe25e:
 	cmp r6, #0
@@ -2426,7 +2426,7 @@ ov02_data_020fe154: @ 0x020fe154
 	adds r1, #2
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 .Lov02_020fe2da:
 	adds r1, r5, #0
 	adds r1, #0xb8
@@ -2531,7 +2531,7 @@ ov02_data_020fe154: @ 0x020fe154
 	adds r1, #2
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds r0, r5, #0
 	adds r0, #0xb8
 	ldr r0, [r0]
@@ -2564,7 +2564,7 @@ ov02_data_020fe154: @ 0x020fe154
 	adds r1, #2
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds3 r6, r6, 1
 	cmp r6, #5
 	blt .Lov02_020fe368
@@ -2685,7 +2685,7 @@ ov02_data_020fe154: @ 0x020fe154
 	adds r1, #2
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	b .Lov02_020fe56a
 .Lov02_020fe4fc:
 	cmp r6, #0
@@ -2739,7 +2739,7 @@ ov02_data_020fe154: @ 0x020fe154
 	add r1, sp, #0x15c
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 .Lov02_020fe56a:
 	adds r1, r5, #0
 	adds r1, #0xb8
@@ -2861,7 +2861,7 @@ ov02_data_020fe59c: @ 0x020fe59c
 	add r1, sp, #0x178
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds r0, r5, #0
 	adds r0, #0xb8
 	ldr r0, [r0]
@@ -2892,7 +2892,7 @@ ov02_data_020fe59c: @ 0x020fe59c
 	add r1, sp, #0x178
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds3 r6, r6, 1
 	cmp r6, #5
 	blt .Lov02_020fe61c
@@ -2993,7 +2993,7 @@ ov02_data_020fe59c: @ 0x020fe59c
 	add r1, sp, #0xf8
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	b .Lov02_020fe800
 .Lov02_020fe784:
 	cmp r6, #0
@@ -3054,7 +3054,7 @@ ov02_data_020fe59c: @ 0x020fe59c
 	adds r1, #2
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 .Lov02_020fe800:
 	adds r1, r5, #0
 	adds r1, #0xb8
@@ -3159,7 +3159,7 @@ ov02_data_020fe59c: @ 0x020fe59c
 	adds r1, #2
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds r0, r5, #0
 	adds r0, #0xb8
 	ldr r0, [r0]
@@ -3208,7 +3208,7 @@ ov02_data_020fe920: @ 0x020fe920
 	adds r1, #2
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds3 r6, r6, 1
 	cmp r6, #5
 	blt .Lov02_020fe88e
@@ -3342,7 +3342,7 @@ ov02_data_020fe920: @ 0x020fe920
 	adds r1, #2
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	b .Lov02_020feac8
 .Lov02_020fea5a:
 	cmp r6, #0
@@ -3396,7 +3396,7 @@ ov02_data_020fe920: @ 0x020fe920
 	add r1, sp, #0xc8
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 .Lov02_020feac8:
 	adds r1, r5, #0
 	adds r1, #0xb8
@@ -3499,7 +3499,7 @@ ov02_data_020fe920: @ 0x020fe920
 	add r1, sp, #0xe4
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds r0, r5, #0
 	adds r0, #0xb8
 	ldr r0, [r0]
@@ -3530,7 +3530,7 @@ ov02_data_020fe920: @ 0x020fe920
 	add r1, sp, #0xe4
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds3 r6, r6, 1
 	cmp r6, #5
 	blt .Lov02_020feb56
@@ -3876,7 +3876,7 @@ ov02_data_020fedb0: @ 0x020fedb0
 	ldr r0, [r0, #8]
 	adds r1, #2
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	cmp r7, #0
 	beq .Lov02_020fef20
 	movs r0, #0
@@ -4062,7 +4062,7 @@ ov02_data_020fedb0: @ 0x020fedb0
 	add r1, sp, #0x48
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	b .Lov02_020ff0b0
 .Lov02_020ff034:
 	cmp r4, #0
@@ -4123,7 +4123,7 @@ ov02_data_020fedb0: @ 0x020fedb0
 	adds r1, #2
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 .Lov02_020ff0b0:
 	adds r1, r5, #0
 	adds r1, #0xb8
@@ -4250,7 +4250,7 @@ ov02_data_020ff194: @ 0x020ff194
 	adds r1, #2
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds r0, r5, #0
 	adds r0, #0xb8
 	ldr r0, [r0]
@@ -4283,7 +4283,7 @@ ov02_data_020ff194: @ 0x020ff194
 	adds r1, #2
 	movs r2, #2
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds3 r6, r6, 1
 	cmp r6, #5
 	blt .Lov02_020ff13e
@@ -4413,7 +4413,7 @@ ov02_data_020ff194: @ 0x020ff194
 	ldr r0, [r0]
 	movs r2, #2
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds r0, r5, #0
 	adds r0, #0xa8
 	ldr r0, [r0]
@@ -4552,7 +4552,7 @@ ov02_data_020ff194: @ 0x020ff194
 	ldr r0, [r0]
 	movs r2, #2
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	adds r0, r5, #0
 	adds r0, #0xa8
 	ldr r0, [r0]
@@ -6446,7 +6446,7 @@ ov02_data_021006c0: @ 0x021006c0
 	ldr r0, [r4, r0]
 	movs r2, #5
 	movs r3, #1
-	bl func_020450e8
+	bl TextLabel_SetText
 	ldr r1, ov02_data_02100860 @ =0x00000528
 	movs r0, #0x5c
 	ldr r2, [r4, r1]
@@ -6466,7 +6466,7 @@ ov02_data_021006c0: @ 0x021006c0
 	ldr r0, [r4, r0]
 	movs r2, #5
 	movs r3, #0
-	bl func_020450e8
+	bl TextLabel_SetText
 	movs r0, #0x55
 	lsls r0, r0, #4
 	adds r0, r4, r0

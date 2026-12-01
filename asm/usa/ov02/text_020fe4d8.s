@@ -467,7 +467,7 @@ ov02_func_020fe7c4: @ 0x020fe7c4
 	add r1, sp, #8
 	movs r2, #4
 	movs r3, #0
-	bl func_020448d0
+	bl TextLabel_SetText
 	b .Lov02_020fe8aa
 .Lov02_020fe878:
 	movs r0, #0xa
