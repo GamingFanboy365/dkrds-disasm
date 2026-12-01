@@ -1903,8 +1903,8 @@ data_0206d8ac: @ 0x0206d8ac
 data_0206d8b0: @ 0x0206d8b0
 	.word func_0206d430
 
-	thumb_func_start func_0206d8b4
-func_0206d8b4: @ 0x0206d8b4
+	thumb_func_start NNS_SndArcInit
+NNS_SndArcInit: @ 0x0206d8b4
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r2, #0

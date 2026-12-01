@@ -3285,7 +3285,7 @@ func_0203e32c: @ 0x0203e32c
 	bhi .L0203e348
 	adds r0, r4, #0
 	adds r0, #0x90
-	bl func_02011e48
+	bl ModelInstance_Release
 .L0203e348:
 	adds r0, r4, #0
 	bl func_0200e764
@@ -3311,7 +3311,7 @@ func_0203e35c: @ 0x0203e35c
 	bhi .L0203e378
 	adds r0, r4, #0
 	adds r0, #0x90
-	bl func_02011e48
+	bl ModelInstance_Release
 .L0203e378:
 	adds r0, r4, #0
 	bl func_0200e764

@@ -4886,7 +4886,7 @@ func_02042be0: @ 0x02042be0
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -4907,7 +4907,7 @@ func_02042c08: @ 0x02042c08
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0

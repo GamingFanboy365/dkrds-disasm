@@ -4546,7 +4546,7 @@ ov00_func_020eae54: @ 0x020eae54
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0200e764
 	adds r0, r4, #0
@@ -4567,7 +4567,7 @@ ov00_func_020eae7c: @ 0x020eae7c
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0200e764
 	adds r0, r4, #0
@@ -4681,7 +4681,7 @@ ov00_func_020eaf60: @ 0x020eaf60
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -4705,7 +4705,7 @@ ov00_func_020eaf90: @ 0x020eaf90
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -5161,7 +5161,7 @@ ov00_func_020eb2f4: @ 0x020eb2f4
 	bl func_020117c8
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0205abe4
 	adds r0, r4, #0
@@ -5188,7 +5188,7 @@ ov00_func_020eb32c: @ 0x020eb32c
 	bl func_020117c8
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0205abe4
 	adds r0, r4, #0

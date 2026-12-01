@@ -590,7 +590,7 @@ func_02009f40 0x02009f40 thumb
 func_02009f58 0x02009f58 thumb
 func_02009f80 0x02009f80 thumb
 func_02009fa0 0x02009fa0 thumb
-func_0200a040 0x0200a040 thumb
+WifiSession_BuildMatchFilter 0x0200a040 thumb
 func_0200a124 0x0200a124 thumb
 func_0200a138 0x0200a138 thumb
 func_0200a150 0x0200a150 thumb
@@ -626,7 +626,7 @@ func_0200aa64 0x0200aa64 thumb
 func_0200aaac 0x0200aaac thumb
 func_0200aaf0 0x0200aaf0 thumb
 func_0200aafc 0x0200aafc thumb
-func_0200ab48 0x0200ab48 thumb
+WifiSession_InitDWC 0x0200ab48 thumb
 func_0200ac44 0x0200ac44 thumb
 func_0200ac84 0x0200ac84 thumb
 func_0200ad3c 0x0200ad3c thumb
@@ -1042,7 +1042,7 @@ ModelInstance_InitFromAsset 0x02011ddc thumb
 func_02011df0 0x02011df0 thumb
 func_02011df8 0x02011df8 thumb
 func_02011e08 0x02011e08 thumb
-func_02011e48 0x02011e48 thumb
+ModelInstance_Release 0x02011e48 thumb
 func_02011ec8 0x02011ec8 thumb
 func_02011ed8 0x02011ed8 thumb
 func_02011f20 0x02011f20 thumb
@@ -1675,7 +1675,7 @@ func_0201c6ac 0x0201c6ac thumb
 func_0201c6bc 0x0201c6bc thumb
 func_0201c704 0x0201c704 thumb
 func_0201c71c 0x0201c71c thumb
-func_0201c89c 0x0201c89c thumb
+Sound_Init 0x0201c89c thumb
 func_0201c948 0x0201c948 thumb
 func_0201c954 0x0201c954 thumb
 func_0201cac4 0x0201cac4 thumb
@@ -4754,7 +4754,7 @@ func_0206ed6c 0x0206ed6c thumb
 func_0206ed78 0x0206ed78 thumb
 func_0206ed88 0x0206ed88 thumb
 func_0206ee18 0x0206ee18 thumb
-func_0206efa4 0x0206efa4 thumb
+NNS_SndArcInit 0x0206efa4 thumb
 func_0206f008 0x0206f008 thumb
 func_0206f024 0x0206f024 thumb
 func_0206f05c 0x0206f05c thumb

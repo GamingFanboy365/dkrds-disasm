@@ -2502,7 +2502,7 @@ data_020117d0: @ 0x020117d0
 func_020117d4: @ 0x020117d4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0x13
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -3344,8 +3344,8 @@ func_02011e14: @ 0x02011e14
 	bl func_02016c30
 	pop {r4, pc}
 
-	thumb_func_start func_02011e54
-func_02011e54: @ 0x02011e54
+	thumb_func_start ModelInstance_Release
+ModelInstance_Release: @ 0x02011e54
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, [r5]

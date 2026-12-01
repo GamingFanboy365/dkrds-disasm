@@ -2727,11 +2727,11 @@ ov01_func_020e76f8: @ 0x020e76f8
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xf0
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0x73
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_02059908
 	ldr r0, ov01_data_020e775c @ =0x027e0be4
@@ -2775,11 +2775,11 @@ ov01_func_020e7760: @ 0x020e7760
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xf0
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0x73
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_02059908
 	ldr r0, ov01_data_020e77cc @ =0x027e0be4
@@ -5744,7 +5744,7 @@ ov01_func_020e9088: @ 0x020e9088
 	movs r0, #0x47
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	adds r0, #0xf8
 	bl func_02016d04
@@ -5769,7 +5769,7 @@ ov01_func_020e90bc: @ 0x020e90bc
 	movs r0, #0x47
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	adds r0, #0xf8
 	bl func_02016d04
@@ -6604,7 +6604,7 @@ ov01_func_020e96e8: @ 0x020e96e8
 	bne .Lov01_020e972a
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 .Lov01_020e972a:
 	movs r0, #0x87
 	lsls r0, r0, #2
@@ -6664,7 +6664,7 @@ ov01_func_020e9778: @ 0x020e9778
 	bne .Lov01_020e979a
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 .Lov01_020e979a:
 	movs r0, #0x87
 	lsls r0, r0, #2
@@ -7635,7 +7635,7 @@ ov01_func_020e9f04: @ 0x020e9f04
 	bne .Lov01_020e9f58
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	ldr r0, ov01_data_020e9f60 @ =0x0000040c
 	movs r1, #1
 	strb r1, [r4, r0]
@@ -7657,7 +7657,7 @@ ov01_func_020e9f64: @ 0x020e9f64
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -7678,7 +7678,7 @@ ov01_func_020e9f8c: @ 0x020e9f8c
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0

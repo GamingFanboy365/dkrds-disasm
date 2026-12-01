@@ -928,7 +928,7 @@ ov02_func_020ed3bc: @ 0x020ed3bc
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0200e764
 	adds r0, r4, #0
@@ -949,7 +949,7 @@ ov02_func_020ed3e4: @ 0x020ed3e4
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0200e764
 	adds r0, r4, #0
@@ -1005,7 +1005,7 @@ ov02_func_020ed448: @ 0x020ed448
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0200e764
 	adds r0, r4, #0
@@ -1026,7 +1026,7 @@ ov02_func_020ed470: @ 0x020ed470
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0200e764
 	adds r0, r4, #0
@@ -1145,7 +1145,7 @@ ov02_func_020ed544: @ 0x020ed544
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0200e764
 	adds r0, r4, #0
@@ -1166,7 +1166,7 @@ ov02_func_020ed56c: @ 0x020ed56c
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0200e764
 	adds r0, r4, #0
@@ -1621,7 +1621,7 @@ ov02_func_020ed8f0: @ 0x020ed8f0
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0200e764
 	adds r0, r4, #0
@@ -1642,7 +1642,7 @@ ov02_func_020ed918: @ 0x020ed918
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0200e764
 	adds r0, r4, #0
@@ -1800,7 +1800,7 @@ ov02_func_020eda2c: @ 0x020eda2c
 .Lov02_020eda4e:
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0200e764
 	adds r0, r4, #0
@@ -1831,7 +1831,7 @@ ov02_func_020eda68: @ 0x020eda68
 .Lov02_020eda8a:
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0200e764
 	adds r0, r4, #0
@@ -1865,7 +1865,7 @@ ov02_func_020edaac: @ 0x020edaac
 .Lov02_020edace:
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0200e764
 	adds r0, r4, #0
@@ -2683,7 +2683,7 @@ ov02_func_020ee120: @ 0x020ee120
 	beq .Lov02_020ee158
 	subs r0, #0xde
 	adds r0, r4, r0
-	bl func_02011e48
+	bl ModelInstance_Release
 .Lov02_020ee158:
 	adds r0, r4, #0
 	bl ov02_func_020edaac
@@ -2725,7 +2725,7 @@ ov02_func_020ee170: @ 0x020ee170
 	beq .Lov02_020ee1a8
 	subs r0, #0xde
 	adds r0, r4, r0
-	bl func_02011e48
+	bl ModelInstance_Release
 .Lov02_020ee1a8:
 	adds r0, r4, #0
 	bl ov02_func_020edaac
@@ -2768,7 +2768,7 @@ ov02_func_020ee1c4: @ 0x020ee1c4
 	beq .Lov02_020ee1fc
 	subs r0, #0xde
 	adds r0, r4, r0
-	bl func_02011e48
+	bl ModelInstance_Release
 .Lov02_020ee1fc:
 	adds r0, r4, #0
 	bl ov02_func_020edaac

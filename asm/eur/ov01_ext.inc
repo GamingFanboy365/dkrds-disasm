@@ -187,7 +187,7 @@
 	.thumb_set func_020117c8, 0x020117c9
 	.thumb_set func_020117fc, 0x020117fd
 	.thumb_set ModelInstance_InitFromAsset, 0x02011ddd
-	.thumb_set func_02011e48, 0x02011e49
+	.thumb_set ModelInstance_Release, 0x02011e49
 	.thumb_set func_02011ec8, 0x02011ec9
 	.thumb_set func_02011f68, 0x02011f69
 	.thumb_set func_02011fe4, 0x02011fe5

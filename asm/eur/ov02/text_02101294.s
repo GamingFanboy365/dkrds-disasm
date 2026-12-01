@@ -618,7 +618,7 @@ ov02_func_0210173c: @ 0x0210173c
 	bl ov02_func_02101868
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0200e764
 	adds r0, r4, #0
@@ -640,7 +640,7 @@ ov02_func_02101768: @ 0x02101768
 	bl ov02_func_02101868
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0200e764
 	adds r0, r4, #0

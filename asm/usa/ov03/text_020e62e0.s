@@ -1762,7 +1762,7 @@ ov03_func_020e7088: @ 0x020e7088
 	bl func_02019218
 	adds r0, r4, #0
 	adds r0, #0xb4
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl ov03_func_020e4db0
 	adds r0, r4, #0
@@ -1790,7 +1790,7 @@ ov03_func_020e70c0: @ 0x020e70c0
 	bl func_02019218
 	adds r0, r4, #0
 	adds r0, #0xb4
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl ov03_func_020e4db0
 	adds r0, r4, #0
@@ -3332,7 +3332,7 @@ ov03_func_020e7c74: @ 0x020e7c74
 	bl func_02019218
 	adds r0, r4, #0
 	adds r0, #0xb4
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0x26
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -3372,7 +3372,7 @@ ov03_func_020e7cbc: @ 0x020e7cbc
 	bl func_02019218
 	adds r0, r4, #0
 	adds r0, #0xb4
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0x26
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -4882,7 +4882,7 @@ ov03_func_020e8858: @ 0x020e8858
 	bl func_02019218
 	adds r0, r4, #0
 	adds r0, #0xb4
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0x26
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -4922,7 +4922,7 @@ ov03_func_020e88a8: @ 0x020e88a8
 	bl func_02019218
 	adds r0, r4, #0
 	adds r0, #0xb4
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0x26
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -6415,7 +6415,7 @@ ov03_func_020e944c: @ 0x020e944c
 	bl func_02019218
 	adds r0, r4, #0
 	adds r0, #0xb4
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0xbe
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -6460,7 +6460,7 @@ ov03_func_020e94a8: @ 0x020e94a8
 	bl func_02019218
 	adds r0, r4, #0
 	adds r0, #0xb4
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0xbe
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -8185,7 +8185,7 @@ ov03_func_020ea210: @ 0x020ea210
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -8206,7 +8206,7 @@ ov03_func_020ea238: @ 0x020ea238
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0

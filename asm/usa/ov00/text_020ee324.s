@@ -7084,7 +7084,7 @@ ov00_func_020f20c8: @ 0x020f20c8
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -7105,7 +7105,7 @@ ov00_func_020f20f0: @ 0x020f20f0
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0

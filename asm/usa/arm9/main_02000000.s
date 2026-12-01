@@ -3678,7 +3678,7 @@ func_02003140: @ 0x02003140
 	ldr r0, [sp, #0xc]
 	cmp r0, #0
 	beq .L0200325a
-	bl func_0205df44
+	bl Error_SaveCorrupt
 .L0200325a:
 	ldr r0, data_02003268 @ =0x0209e2a0
 	movs r1, #2

@@ -6116,7 +6116,7 @@ ov03_func_020e50b8: @ 0x020e50b8
 	bl func_02019218
 	adds r0, r6, #0
 	adds r0, #0xb4
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0x37
 	lsls r0, r0, #4
 	ldr r0, [r6, r0]
@@ -6175,7 +6175,7 @@ ov03_func_020e5130: @ 0x020e5130
 	bl func_02019218
 	adds r0, r6, #0
 	adds r0, #0xb4
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0x37
 	lsls r0, r0, #4
 	ldr r0, [r6, r0]
@@ -8070,7 +8070,7 @@ ov03_func_020e6008: @ 0x020e6008
 	bl func_02019218
 	adds r0, r4, #0
 	adds r0, #0xb4
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0xa9
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -8115,7 +8115,7 @@ ov03_func_020e6064: @ 0x020e6064
 	bl func_02019218
 	adds r0, r4, #0
 	adds r0, #0xb4
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0xa9
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]

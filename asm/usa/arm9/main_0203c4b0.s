@@ -3078,7 +3078,7 @@ func_0203dfcc: @ 0x0203dfcc
 	bhi .L0203dfe8
 	adds r0, r4, #0
 	adds r0, #0x90
-	bl func_02011e54
+	bl ModelInstance_Release
 .L0203dfe8:
 	adds r0, r4, #0
 	bl Object_Dtor
@@ -3104,7 +3104,7 @@ func_0203dffc: @ 0x0203dffc
 	bhi .L0203e018
 	adds r0, r4, #0
 	adds r0, #0x90
-	bl func_02011e54
+	bl ModelInstance_Release
 .L0203e018:
 	adds r0, r4, #0
 	bl Object_Dtor
@@ -6195,7 +6195,7 @@ func_0203f6bc: @ 0x0203f6bc
 	ldrb r0, [r0, #3]
 	cmp r0, #0
 	bne .L0203f6ca
-	bl func_0203f6d4
+	bl Error_CardRemoved
 .L0203f6ca:
 	movs r0, #1
 	pop {r3, pc}
@@ -6203,8 +6203,8 @@ func_0203f6bc: @ 0x0203f6bc
 data_0203f6d0: @ 0x0203f6d0
 	.word 0x020d0c04
 
-	thumb_func_start func_0203f6d4
-func_0203f6d4: @ 0x0203f6d4
+	thumb_func_start Error_CardRemoved
+Error_CardRemoved: @ 0x0203f6d4
 	push {r3, lr}
 	bl func_0200e4a8
 	movs r0, #0

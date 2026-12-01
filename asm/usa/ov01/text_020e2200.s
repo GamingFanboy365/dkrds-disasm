@@ -7878,7 +7878,7 @@ ov01_func_020e5f60: @ 0x020e5f60
 	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0x2b
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -7926,7 +7926,7 @@ ov01_func_020e5fc8: @ 0x020e5fc8
 	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0x2b
 	lsls r0, r0, #4
 	adds r0, r4, r0

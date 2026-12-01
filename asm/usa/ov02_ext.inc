@@ -113,7 +113,7 @@
 	.thumb_set func_02009e14, 0x02009e15
 	.thumb_set func_02009e20, 0x02009e21
 	.thumb_set func_02009e2c, 0x02009e2d
-	.thumb_set func_0200a050, 0x0200a051
+	.thumb_set WifiSession_BuildMatchFilter, 0x0200a051
 	.thumb_set func_0200a134, 0x0200a135
 	.thumb_set func_0200a148, 0x0200a149
 	.thumb_set func_0200a160, 0x0200a161
@@ -187,7 +187,7 @@
 	.thumb_set func_02011dfc, 0x02011dfd
 	.thumb_set func_02011e04, 0x02011e05
 	.thumb_set func_02011e14, 0x02011e15
-	.thumb_set func_02011e54, 0x02011e55
+	.thumb_set ModelInstance_Release, 0x02011e55
 	.thumb_set func_02011f30, 0x02011f31
 	.thumb_set func_02011f54, 0x02011f55
 	.thumb_set func_02011f74, 0x02011f75

@@ -363,3 +363,9 @@
 0x02015f90 Str_ToWStr
 0x02015fb4 WStr_FromInt
 0x02016138 Time_Format
+# propagated from usa arm9 by fingerprint
+0x0200a040 WifiSession_BuildMatchFilter
+0x0200ab48 WifiSession_InitDWC
+0x02011e48 ModelInstance_Release
+0x0201c89c Sound_Init
+0x0206efa4 NNS_SndArcInit

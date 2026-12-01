@@ -11,7 +11,7 @@ ov00_func_020ecc70: @ 0x020ecc70
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xe4
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0205abe4
 	adds r0, r4, #0
@@ -36,7 +36,7 @@ ov00_func_020ecca4: @ 0x020ecca4
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xe4
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0205abe4
 	adds r0, r4, #0
@@ -2588,7 +2588,7 @@ ov00_func_020ee068: @ 0x020ee068
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xe0
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl func_0201e600
@@ -2612,7 +2612,7 @@ ov00_func_020ee098: @ 0x020ee098
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xe0
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl func_0201e600

@@ -590,7 +590,7 @@ func_02009f50 0x02009f50 thumb
 func_02009f68 0x02009f68 thumb
 func_02009f90 0x02009f90 thumb
 func_02009fb0 0x02009fb0 thumb
-func_0200a050 0x0200a050 thumb
+WifiSession_BuildMatchFilter 0x0200a050 thumb
 func_0200a134 0x0200a134 thumb
 func_0200a148 0x0200a148 thumb
 func_0200a160 0x0200a160 thumb
@@ -626,7 +626,7 @@ func_0200aab8 0x0200aab8 thumb
 func_0200ab00 0x0200ab00 thumb
 func_0200ab44 0x0200ab44 thumb
 func_0200ab50 0x0200ab50 thumb
-func_0200ab9c 0x0200ab9c thumb
+WifiSession_InitDWC 0x0200ab9c thumb
 func_0200ac98 0x0200ac98 thumb
 func_0200acd8 0x0200acd8 thumb
 func_0200ad90 0x0200ad90 thumb
@@ -1042,7 +1042,7 @@ ModelInstance_InitFromAsset 0x02011de8 thumb
 func_02011dfc 0x02011dfc thumb
 func_02011e04 0x02011e04 thumb
 func_02011e14 0x02011e14 thumb
-func_02011e54 0x02011e54 thumb
+ModelInstance_Release 0x02011e54 thumb
 func_02011ed4 0x02011ed4 thumb
 func_02011ee4 0x02011ee4 thumb
 func_02011f2c 0x02011f2c thumb
@@ -1669,7 +1669,7 @@ func_0201c380 0x0201c380 thumb
 func_0201c390 0x0201c390 thumb
 func_0201c3d8 0x0201c3d8 thumb
 func_0201c3f0 0x0201c3f0 thumb
-func_0201c570 0x0201c570 thumb
+Sound_Init 0x0201c570 thumb
 func_0201c61c 0x0201c61c thumb
 func_0201c628 0x0201c628 thumb
 func_0201c798 0x0201c798 thumb
@@ -2880,7 +2880,7 @@ func_0203f62c 0x0203f62c thumb
 func_0203f658 0x0203f658 thumb
 func_0203f670 0x0203f670 thumb
 func_0203f6bc 0x0203f6bc thumb
-func_0203f6d4 0x0203f6d4 thumb
+Error_CardRemoved 0x0203f6d4 thumb
 func_0203f734 0x0203f734 thumb
 func_0203f7b4 0x0203f7b4 thumb
 func_0203f7d8 0x0203f7d8 thumb
@@ -4129,7 +4129,7 @@ func_0205d874 0x0205d874 thumb
 func_0205d878 0x0205d878 thumb
 func_0205d87c 0x0205d87c thumb
 func_0205d894 0x0205d894 thumb
-func_0205d8a0 0x0205d8a0 thumb
+Error_Communication 0x0205d8a0 thumb
 func_0205d928 0x0205d928 thumb
 func_0205da70 0x0205da70 thumb
 func_0205dab8 0x0205dab8 arm
@@ -4156,8 +4156,8 @@ func_0205de24 0x0205de24 thumb
 func_0205de38 0x0205de38 thumb
 func_0205de4c 0x0205de4c thumb
 func_0205de60 0x0205de60 thumb
-func_0205def0 0x0205def0 thumb
-func_0205df44 0x0205df44 thumb
+Error_CardRead 0x0205def0 thumb
+Error_SaveCorrupt 0x0205df44 thumb
 func_0205e010 0x0205e010 thumb
 func_0205e038 0x0205e038 thumb
 func_0205e068 0x0205e068 thumb
@@ -4733,7 +4733,7 @@ func_0206d67c 0x0206d67c thumb
 func_0206d688 0x0206d688 thumb
 func_0206d698 0x0206d698 thumb
 func_0206d728 0x0206d728 thumb
-func_0206d8b4 0x0206d8b4 thumb
+NNS_SndArcInit 0x0206d8b4 thumb
 func_0206d918 0x0206d918 thumb
 func_0206d934 0x0206d934 thumb
 func_0206d96c 0x0206d96c thumb

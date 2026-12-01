@@ -233,7 +233,7 @@
 	.thumb_set func_020117d4, 0x020117d5
 	.thumb_set func_02011808, 0x02011809
 	.thumb_set ModelInstance_InitFromAsset, 0x02011de9
-	.thumb_set func_02011e54, 0x02011e55
+	.thumb_set ModelInstance_Release, 0x02011e55
 	.thumb_set func_02012014, 0x02012015
 	.thumb_set ModelInstance_DrawAnimated, 0x02012039
 	.thumb_set func_020120c4, 0x020120c5

@@ -5809,7 +5809,7 @@ func_02033034: @ 0x02033034
 	bl func_0201e054
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0200e764
 	adds r0, r4, #0
@@ -5833,7 +5833,7 @@ func_02033064: @ 0x02033064
 	bl func_0201e054
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0200e764
 	adds r0, r4, #0

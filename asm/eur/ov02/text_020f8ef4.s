@@ -5582,7 +5582,7 @@ ov02_func_020fba74: @ 0x020fba74
 	ldrb r1, [r4, #0xc]
 	ldr r0, [r4, #8]
 	ldr r2, [r4, #0x10]
-	bl func_0200a040
+	bl WifiSession_BuildMatchFilter
 	ldr r0, ov02_data_020fbcf8 @ =0x027e0bc0
 	movs r1, #7
 	ldr r0, [r0]

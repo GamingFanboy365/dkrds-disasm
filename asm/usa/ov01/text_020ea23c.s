@@ -164,7 +164,7 @@ ov01_func_020ea330: @ 0x020ea330
 	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_02059908
 	movs r0, #0xf6
@@ -240,7 +240,7 @@ ov01_func_020ea3d8: @ 0x020ea3d8
 	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_02059908
 	movs r0, #0xf6
@@ -3136,7 +3136,7 @@ ov01_func_020eba54: @ 0x020eba54
 	bl func_02019218
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -3164,7 +3164,7 @@ ov01_func_020eba8c: @ 0x020eba8c
 	bl func_02019218
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -3964,7 +3964,7 @@ ov01_func_020ec0d8: @ 0x020ec0d8
 	bl func_0201825c
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -3995,7 +3995,7 @@ ov01_func_020ec118: @ 0x020ec118
 	bl func_0201825c
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -6280,7 +6280,7 @@ ov01_func_020ed2a8: @ 0x020ed2a8
 	bl func_02019218
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0200f6e4
 	adds r0, r4, #0
@@ -6335,7 +6335,7 @@ ov01_func_020ed318: @ 0x020ed318
 	bl func_02019218
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0200f6e4
 	adds r0, r4, #0
@@ -6491,11 +6491,11 @@ ov01_func_020ed484: @ 0x020ed484
 	beq .Lov01_020ed4ac
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02011e54
+	bl ModelInstance_Release
 .Lov01_020ed4ac:
 	adds r0, r4, #0
 	bl Object_Dtor
@@ -6522,11 +6522,11 @@ ov01_func_020ed4c0: @ 0x020ed4c0
 	beq .Lov01_020ed4e8
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02011e54
+	bl ModelInstance_Release
 .Lov01_020ed4e8:
 	adds r0, r4, #0
 	bl Object_Dtor

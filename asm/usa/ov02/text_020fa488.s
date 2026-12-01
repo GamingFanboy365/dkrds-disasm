@@ -6631,7 +6631,7 @@ ov02_func_020fe3e8: @ 0x020fe3e8
 	bl ov02_func_020fe514
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -6653,7 +6653,7 @@ ov02_func_020fe414: @ 0x020fe414
 	bl ov02_func_020fe514
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0

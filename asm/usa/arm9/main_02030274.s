@@ -5634,7 +5634,7 @@ func_02032d08: @ 0x02032d08
 	bl func_0201dd28
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -5658,7 +5658,7 @@ func_02032d38: @ 0x02032d38
 	bl func_0201dd28
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0

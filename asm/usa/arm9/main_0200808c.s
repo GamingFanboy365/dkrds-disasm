@@ -4279,8 +4279,8 @@ data_0200a048: @ 0x0200a048
 data_0200a04c: @ 0x0200a04c
 	.word 0x020a0be0
 
-	thumb_func_start func_0200a050
-func_0200a050: @ 0x0200a050
+	thumb_func_start WifiSession_BuildMatchFilter
+WifiSession_BuildMatchFilter: @ 0x0200a050
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -5850,8 +5850,8 @@ data_0200ab94: @ 0x0200ab94
 data_0200ab98: @ 0x0200ab98
 	.word 0x0209f250
 
-	thumb_func_start func_0200ab9c
-func_0200ab9c: @ 0x0200ab9c
+	thumb_func_start WifiSession_InitDWC
+WifiSession_InitDWC: @ 0x0200ab9c
 	push {lr}
 	sub sp, #0x2c
 	ldr r0, data_0200ac64 @ =0x0209e380

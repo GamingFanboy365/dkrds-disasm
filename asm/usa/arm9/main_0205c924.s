@@ -2080,8 +2080,8 @@ func_0205d894: @ 0x0205d894
 data_0205d89c: @ 0x0205d89c
 	.word 0x020d2eec
 
-	thumb_func_start func_0205d8a0
-func_0205d8a0: @ 0x0205d8a0
+	thumb_func_start Error_Communication
+Error_Communication: @ 0x0205d8a0
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, data_0205d914 @ =0x020d2eec
 	movs r1, #1
@@ -2825,8 +2825,8 @@ func_0205de60: @ 0x0205de60
 	pop {r3, r4, r5, pc}
 	.word 0x0209e2a0
 
-	thumb_func_start func_0205def0
-func_0205def0: @ 0x0205def0
+	thumb_func_start Error_CardRead
+Error_CardRead: @ 0x0205def0
 	push {r3, lr}
 	bl func_0200e4a8
 	movs r0, #0
@@ -2865,8 +2865,8 @@ data_0205df3c: @ 0x0205df3c
 data_0205df40: @ 0x0205df40
 	.word data_0209d644
 
-	thumb_func_start func_0205df44
-func_0205df44: @ 0x0205df44
+	thumb_func_start Error_SaveCorrupt
+Error_SaveCorrupt: @ 0x0205df44
 	push {r3, r4, r5, r6, r7, lr}
 	bl func_0200e4a8
 	movs r0, #0

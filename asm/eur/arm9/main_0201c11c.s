@@ -910,7 +910,7 @@ func_0201c71c: @ 0x0201c71c
 	str r6, [sp, #8]
 	ldr r0, [r1, #0x28]
 	ldr r1, [sp, #0xc]
-	bl func_0201c89c
+	bl Sound_Init
 	ldr r0, data_0201c888 @ =0x020d2a4c
 	ldr r0, [r0, #0x28]
 	bl func_0206f098
@@ -971,7 +971,7 @@ func_0201c71c: @ 0x0201c71c
 	str r6, [sp, #8]
 	ldr r0, [r1, #0x28]
 	ldr r1, [sp, #0xc]
-	bl func_0201c89c
+	bl Sound_Init
 	ldr r0, data_0201c88c @ =0x027e0b84
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -1015,8 +1015,8 @@ data_0201c894: @ 0x0201c894
 data_0201c898: @ 0x0201c898
 	.word 0x00001f48
 
-	thumb_func_start func_0201c89c
-func_0201c89c: @ 0x0201c89c
+	thumb_func_start Sound_Init
+Sound_Init: @ 0x0201c89c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r7, r2, #0
@@ -1028,7 +1028,7 @@ func_0201c89c: @ 0x0201c89c
 	ldr r1, data_0201c93c @ =0x02097924
 	ldr r2, [r2, #0x28]
 	movs r3, #0
-	bl func_0206efa4
+	bl NNS_SndArcInit
 	cmp r7, #0
 	ble .L0201c904
 	movs r4, #0

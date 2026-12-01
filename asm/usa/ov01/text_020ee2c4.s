@@ -2905,7 +2905,7 @@ ov01_func_020ef950: @ 0x020ef950
 .Lov01_020ef988:
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -2951,7 +2951,7 @@ ov01_func_020ef9b0: @ 0x020ef9b0
 .Lov01_020ef9e8:
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -4251,7 +4251,7 @@ ov01_func_020f0400: @ 0x020f0400
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	ldr r0, ov01_data_020f0434 @ =0x027e0be4
 	movs r1, #0x61
 	lsls r1, r1, #2
@@ -4279,7 +4279,7 @@ ov01_func_020f0438: @ 0x020f0438
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	ldr r0, ov01_data_020f0474 @ =0x027e0be4
 	movs r1, #0x61
 	lsls r1, r1, #2
@@ -4978,7 +4978,7 @@ ov01_func_020f09b0: @ 0x020f09b0
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	ldr r0, ov01_data_020f09e4 @ =0x027e0be4
 	movs r1, #0x61
 	lsls r1, r1, #2
@@ -5006,7 +5006,7 @@ ov01_func_020f09e8: @ 0x020f09e8
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	ldr r0, ov01_data_020f0a24 @ =0x027e0be4
 	movs r1, #0x61
 	lsls r1, r1, #2
@@ -6587,7 +6587,7 @@ ov01_func_020f1644: @ 0x020f1644
 	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0xad
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -6635,7 +6635,7 @@ ov01_func_020f16ac: @ 0x020f16ac
 	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0xad
 	lsls r0, r0, #2
 	adds r0, r4, r0

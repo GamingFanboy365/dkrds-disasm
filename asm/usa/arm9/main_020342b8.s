@@ -71,10 +71,10 @@ func_02034304: @ 0x02034304
 	movs r0, #0x69
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02011e54
+	bl ModelInstance_Release
 	ldr r0, data_02034484 @ =0x000006b4
 	adds r0, r4, r0
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r1, #0x62
 	lsls r1, r1, #2
 	ldr r0, data_02034488 @ =0x027e0c48
@@ -267,10 +267,10 @@ func_0203449c: @ 0x0203449c
 	movs r0, #0x69
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02011e54
+	bl ModelInstance_Release
 	ldr r0, data_02034624 @ =0x000006b4
 	adds r0, r4, r0
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r1, #0x62
 	lsls r1, r1, #2
 	ldr r0, data_02034628 @ =0x027e0c48
@@ -466,10 +466,10 @@ func_0203463c: @ 0x0203463c
 	movs r0, #0x69
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02011e54
+	bl ModelInstance_Release
 	ldr r0, data_020347bc @ =0x000006b4
 	adds r0, r4, r0
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r1, #0x62
 	lsls r1, r1, #2
 	ldr r0, data_020347c0 @ =0x027e0c48

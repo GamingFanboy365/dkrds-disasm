@@ -5653,7 +5653,7 @@ func_02006e8c: @ 0x02006e8c
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x28
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02006ea0: @ 0x02006ea0

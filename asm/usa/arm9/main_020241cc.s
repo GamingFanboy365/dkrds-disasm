@@ -3770,7 +3770,7 @@ func_02025f84: @ 0x02025f84
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xe4
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_02059908
 	adds r0, r4, #0
@@ -3795,7 +3795,7 @@ func_02025fb8: @ 0x02025fb8
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xe4
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_02059908
 	adds r0, r4, #0
@@ -5026,7 +5026,7 @@ func_02026940: @ 0x02026940
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_02059908
 	adds r0, r4, #0
@@ -5051,7 +5051,7 @@ func_02026974: @ 0x02026974
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_02059908
 	adds r0, r4, #0

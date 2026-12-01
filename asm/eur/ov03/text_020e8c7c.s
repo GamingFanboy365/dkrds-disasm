@@ -1762,7 +1762,7 @@ ov03_func_020e9a24: @ 0x020e9a24
 	bl func_02019524
 	adds r0, r4, #0
 	adds r0, #0xb4
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl ov03_func_020e774c
 	adds r0, r4, #0
@@ -1790,7 +1790,7 @@ ov03_func_020e9a5c: @ 0x020e9a5c
 	bl func_02019524
 	adds r0, r4, #0
 	adds r0, #0xb4
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl ov03_func_020e774c
 	adds r0, r4, #0
@@ -3331,7 +3331,7 @@ ov03_func_020ea608: @ 0x020ea608
 	bl func_02019524
 	adds r0, r4, #0
 	adds r0, #0xb4
-	bl func_02011e48
+	bl ModelInstance_Release
 	movs r0, #0x26
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -3371,7 +3371,7 @@ ov03_func_020ea658: @ 0x020ea658
 	bl func_02019524
 	adds r0, r4, #0
 	adds r0, #0xb4
-	bl func_02011e48
+	bl ModelInstance_Release
 	movs r0, #0x26
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -4881,7 +4881,7 @@ ov03_func_020eb1f4: @ 0x020eb1f4
 	bl func_02019524
 	adds r0, r4, #0
 	adds r0, #0xb4
-	bl func_02011e48
+	bl ModelInstance_Release
 	movs r0, #0x26
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -4921,7 +4921,7 @@ ov03_func_020eb244: @ 0x020eb244
 	bl func_02019524
 	adds r0, r4, #0
 	adds r0, #0xb4
-	bl func_02011e48
+	bl ModelInstance_Release
 	movs r0, #0x26
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -6420,7 +6420,7 @@ ov03_func_020ebde8: @ 0x020ebde8
 	bl func_02019524
 	adds r0, r4, #0
 	adds r0, #0xb4
-	bl func_02011e48
+	bl ModelInstance_Release
 	movs r0, #0xbe
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -6465,7 +6465,7 @@ ov03_func_020ebe44: @ 0x020ebe44
 	bl func_02019524
 	adds r0, r4, #0
 	adds r0, #0xb4
-	bl func_02011e48
+	bl ModelInstance_Release
 	movs r0, #0xbe
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -8187,7 +8187,7 @@ ov03_func_020ecbac: @ 0x020ecbac
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0200e764
 	adds r0, r4, #0
@@ -8208,7 +8208,7 @@ ov03_func_020ecbd4: @ 0x020ecbd4
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_0200e764
 	adds r0, r4, #0

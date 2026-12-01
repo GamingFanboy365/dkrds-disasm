@@ -2624,7 +2624,7 @@ ov03_func_020f2070: @ 0x020f2070
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xc8
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_020206c8
 	adds r0, r4, #0
@@ -2645,7 +2645,7 @@ ov03_func_020f2098: @ 0x020f2098
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xc8
-	bl func_02011e48
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_020206c8
 	adds r0, r4, #0

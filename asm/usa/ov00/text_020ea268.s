@@ -2413,7 +2413,7 @@ ov00_func_020eb50c: @ 0x020eb50c
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xe0
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl func_0201e2d4
@@ -2437,7 +2437,7 @@ ov00_func_020eb53c: @ 0x020eb53c
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xe0
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl func_0201e2d4

@@ -4982,7 +4982,7 @@ func_0201a56c: @ 0x0201a56c
 	bl World_RemoveBounds
 	adds r0, r4, #0
 	adds r0, #0x28
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0201a58c: @ 0x0201a58c
@@ -5187,7 +5187,7 @@ func_0201a6f8: @ 0x0201a6f8
 	bl World_RemoveBounds
 	adds r0, r4, #0
 	adds r0, #0x2c
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -5215,7 +5215,7 @@ func_0201a72c: @ 0x0201a72c
 	bl World_RemoveBounds
 	adds r0, r4, #0
 	adds r0, #0x2c
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0

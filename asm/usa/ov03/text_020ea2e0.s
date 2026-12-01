@@ -6852,7 +6852,7 @@ ov03_func_020ed4a8: @ 0x020ed4a8
 	movs r0, #0xa2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_02059908
 	movs r0, #0x22
@@ -6879,7 +6879,7 @@ ov03_func_020ed4e0: @ 0x020ed4e0
 	movs r0, #0xa2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02011e54
+	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl func_02059908
 	movs r0, #0x22

@@ -8460,7 +8460,7 @@ ov00_func_020f6374: @ 0x020f6374
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0x61
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -8494,7 +8494,7 @@ ov00_func_020f63b4: @ 0x020f63b4
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011e54
+	bl ModelInstance_Release
 	movs r0, #0x61
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
