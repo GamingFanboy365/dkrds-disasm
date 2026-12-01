@@ -57,5 +57,12 @@ build number as EUR (`0x03027531`).
   `End addr for car image palette %x`, `End addr for track image palette %x`,
   `Intersection not found`, and the SDK exception screen
   (`**** Exception Occurred ****`, register dump).
+- Its data uses an earlier exporter format, not the retail model format
+  (no retail-style model headers anywhere in the binary): two scene graphs
+  rooted at `world_root` nodes (`0x0203225C`, 14 children, and
+  `0x0204E83C`, 23 children -- presumably the car and the track), with
+  64-byte node names, a `-1` parent marker and unit scale, raw palettes
+  stored right before each root and 4-bit pixel data after it, and
+  81-byte material records (`DidBack` ... `carRob_Mat2`).
 - Whether any of its engine code survived into the retail game has not
   been checked yet (open task: compare function bodies against USA).

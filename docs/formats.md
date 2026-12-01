@@ -144,7 +144,7 @@ Type `0x00` is a family of 2D formats:
 | sprite animations | 187 | starts `00 00 01 01`; same structure with more frames |
 | metatile set | 124 | `u32 count`, then `count` x 32 bytes = 4x4 BG tile entries each (palette in bits 12-15, tile number below) |
 | tilemap | 86 | `u16 width, u16 height`, then `width*height` u16 entries -- **indices into a metatile set** (most are 8x6 = one 256x192 screen of 32-pixel blocks; also 48x48, 64x56, 92x99). In all 287 level uses, a metatile set loaded by the same level has enough entries |
-| track record | 72 | always 1,276 bytes; referenced from the race scene records (Ancient Lake uses `0x10C8`, `0x13BD`, `0x13BE`) |
+| track recording | 72 | always 1,276 bytes, three per course; `+0x00` track index (0-23: the 20 N64 tracks + 4 DK Island), `+0x04` 10, `+0x08` 0/1/2 (vehicle?), `+0x0C`/`+0x10` two values with the first always smaller, `+0x14` 3 (laps?), then a compact byte stream padded with zeros. Referenced in threes by the race scene definitions at `+0x1A`/`+0x1C`/`+0x1E` (Ancient Lake: `0x10C8`, `0x13BD`, `0x13BE`). Most likely built-in ghost/recorded runs (unconfirmed) |
 | cutscene set | 57 | `u16 n, u16 0x14, u16, u16, u32 1, ...`; table at `+0x10`: `n` x `(u32 model asset ID, u16, u16)` (the cast), then 52-byte entries `(u32 model asset ID, 3x4 fx32 matrix)` (placed props), then a packed data block (timeline, not decoded). All 234 references point to type-`0x18` models; used mostly by story/cutscene levels |
 | graphics block | 47 | header `0, 1, 1, ...` with a data offset of `0x30` and the data size |
 | 48-byte blocks | 39 | `u32 count`, then `count` x 24 u16 values (small ascending indices); not identified |
