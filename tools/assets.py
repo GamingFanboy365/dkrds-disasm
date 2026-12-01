@@ -280,8 +280,14 @@ def classify(typ, body):
         return "sprite-cells"
     if n >= 4 and body[:4] == b"\0\0\x01\x01":
         return "sprite-anim"
-    if n >= 4 and body[2:4] == b"\x14\0" and body[0] in (1, 2):
-        return "struct14"
+    if n >= 0x20 and body[2:4] == b"\x14\0" and body[1] == 0 and 0 < body[0] < 16:
+        return "cutscene-set"
+    if n >= 4:
+        cnt = struct.unpack_from("<I", body, 0)[0]
+        if cnt and n == 4 + 32 * cnt:
+            return "metatiles"
+        if cnt and n == 4 + 48 * cnt:
+            return "blocks48"
     if n == 1276:
         return "track-record"
     if n >= 0x30 and struct.unpack_from("<III", body, 0) == (0, 1, 1) and struct.unpack_from("<I", body, 0x1C)[0] == 0x30:

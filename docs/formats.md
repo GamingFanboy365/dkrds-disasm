@@ -142,11 +142,13 @@ Type `0x00` is a family of 2D formats:
 | palette | 357 | 32..512 bytes of BGR555 colours (bit 15 clear); many start with `0x7C1F` (magenta, the transparent key) |
 | sprite cells | 406 | starts `00 00 01 00`; frame/OAM-like entries with small signed x/y offsets (e.g. -8, -8) |
 | sprite animations | 187 | starts `00 00 01 01`; same structure with more frames |
-| tilemap | 86 | `u16 width, u16 height`, then `width*height` u16 tile entries (e.g. the 8x6 maps) |
+| metatile set | 124 | `u32 count`, then `count` x 32 bytes = 4x4 BG tile entries each (palette in bits 12-15, tile number below) |
+| tilemap | 86 | `u16 width, u16 height`, then `width*height` u16 entries -- **indices into a metatile set** (most are 8x6 = one 256x192 screen of 32-pixel blocks; also 48x48, 64x56, 92x99). In all 287 level uses, a metatile set loaded by the same level has enough entries |
 | track record | 72 | always 1,276 bytes; referenced from the race scene records (Ancient Lake uses `0x10C8`, `0x13BD`, `0x13BE`) |
-| "struct14" | 38 (+ more in "other") | `u16 n, u16 0x14, u16 a, u16 b, u32 1, u16 0x20, 0xCCCC, ...`, then `n` 8-byte entries; used mostly by story/cutscene levels. Sizes do not follow `a*b` pixels, so these are multi-part image or animation containers (not decoded) |
+| cutscene set | 57 | `u16 n, u16 0x14, u16, u16, u32 1, ...`; table at `+0x10`: `n` x `(u32 model asset ID, u16, u16)` (the cast), then 52-byte entries `(u32 model asset ID, 3x4 fx32 matrix)` (placed props), then a packed data block (timeline, not decoded). All 234 references point to type-`0x18` models; used mostly by story/cutscene levels |
 | graphics block | 47 | header `0, 1, 1, ...` with a data offset of `0x30` and the data size |
-| other | 287 | not identified yet; many start with a record count followed by `s32` coordinates (per-track paths/placements, used by race and balloon levels) |
+| 48-byte blocks | 39 | `u32 count`, then `count` x 24 u16 values (small ascending indices); not identified |
+| other | 104 | not identified yet |
 
 Type `0x0C` -- **texture bundle** (confirmed from code and data). Parsed
 by `TextureBundle_Register` (`0x02016900`), which registers every texture

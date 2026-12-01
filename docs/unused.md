@@ -73,8 +73,9 @@ USA unloadable assets by kind (`tools/assets.py classify`, see
 type-`0x18` models in an older format** (0x2C-byte header instead of 0x30:
 `0x1044`-`0x1047`, `0x10D0`-`0x10D4`, `0x110D`, `0x110E` -- none of the
 old-format models is used anywhere), 42 type-`0x17` assets, 28 sprite-cell
-sets, 14 sprite animations, 20 palettes, 2 tilemaps, 2 graphics blocks,
-4 texture bundles and 18 not yet identified.
+sets, 14 sprite animations, 20 palettes, 2 tilemaps, 1 metatile set,
+1 48-byte block set, 2 graphics blocks, 4 texture bundles and 16 not yet
+identified.
 
 In content terms: the 56 unused current-format models hold 4,696
 triangles and carry 155 embedded textures, and the 4 unused texture bundles (`0x0CCD` -- the early
