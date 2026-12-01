@@ -7016,8 +7016,8 @@ func_020805ac: @ 0x020805ac
 .L020805b2:
 	bx lr
 
-	thumb_func_start func_020805b4
-func_020805b4: @ 0x020805b4
+	thumb_func_start __msl_assertion_failed
+__msl_assertion_failed: @ 0x020805b4
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -7475,7 +7475,7 @@ func_020808d8: @ 0x020808d8
 	adds r5, r0, #0
 	adds r0, r4, #0
 	str r2, [sp]
-	bl func_02083050
+	bl strlen
 	adds r6, r0, #0
 	cmp r5, #0
 	beq .L02080928

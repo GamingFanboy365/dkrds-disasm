@@ -161,7 +161,7 @@ func_020445c0: @ 0x020445c0
 	adds r0, r4, #0
 	bl func_02044438
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 data_020445f0: @ 0x020445f0
@@ -392,7 +392,7 @@ func_02044760: @ 0x02044760
 	adds r0, r4, #0
 	bl func_0204422c
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 data_020447a8: @ 0x020447a8
@@ -824,7 +824,7 @@ func_02044a9c: @ 0x02044a9c
 	adds r0, r4, #0
 	bl func_020447ac
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02044acc: @ 0x02044acc
@@ -1238,7 +1238,7 @@ func_02044da4: @ 0x02044da4
 	adds r0, r4, #0
 	bl func_02041304
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02044e0c: @ 0x02044e0c
@@ -1525,7 +1525,7 @@ func_0204501c: @ 0x0204501c
 	lsls r3, r3, #0xc
 	bl func_02044b88
 	movs r0, #4
-	bl func_0201fdd4
+	bl operator_new
 	adds r6, r0, #0
 	beq .L02045080
 	ldr r0, [sp, #8]
@@ -1607,7 +1607,7 @@ func_0204501c: @ 0x0204501c
 	adds r0, r6, #0
 	bl func_02015840
 	adds r0, r6, #0
-	bl func_0201fe24
+	bl operator_delete
 .L02045124:
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
@@ -2824,7 +2824,7 @@ func_02045a0c: @ 0x02045a0c
 	adds r4, r0, #0
 	bl func_02044e14
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -4021,7 +4021,7 @@ func_020466d8: @ 0x020466d8
 	adds r0, r4, #0
 	bl func_0200e544
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -4299,10 +4299,10 @@ func_02046884: @ 0x02046884
 	str r0, [r4, #0x54]
 	cmp r0, r1
 	bgt .L020468e8
-	bl func_0206f274
+	bl FX_Div
 	adds r1, r0, #0
 	ldr r0, data_02046978 @ =0x0000019a
-	blx func_0206fa3c
+	blx FX_Mul
 	adds r0, #0x14
 	str r0, [r4, #0x50]
 .L020468e8:
@@ -4330,10 +4330,10 @@ func_02046884: @ 0x02046884
 	cmp r0, r2
 	blt .L02046928
 	subs r0, r3, r0
-	bl func_0206f274
+	bl FX_Div
 	adds r1, r0, #0
 	ldr r0, data_02046978 @ =0x0000019a
-	blx func_0206fa3c
+	blx FX_Mul
 	adds r0, #0x14
 	str r0, [r4, #0x50]
 .L02046928:
@@ -4517,7 +4517,7 @@ func_02046a68: @ 0x02046a68
 	adds r4, r0, #0
 	bl sym_020eb608
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -4536,7 +4536,7 @@ func_02046a88: @ 0x02046a88
 	adds r4, r0, #0
 	bl sym_020eb9a4
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -4555,7 +4555,7 @@ func_02046aa8: @ 0x02046aa8
 	adds r4, r0, #0
 	bl sym_020ebc88
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -4842,7 +4842,7 @@ func_02046c60: @ 0x02046c60
 	adds r0, r5, #0
 	bl func_0200d8c0
 	adds r0, r5, #0
-	bl func_0201fe24
+	bl operator_delete
 .L02046c80:
 	ldr r0, data_02046cfc @ =0x027e0b88
 	ldrb r0, [r0]
@@ -4889,7 +4889,7 @@ func_02046c60: @ 0x02046c60
 	adds r0, r4, #0
 	bl func_02041304
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r3, r4, r5, pc}
 data_02046cf8: @ 0x02046cf8
@@ -5472,7 +5472,7 @@ data_02047074: @ 0x02047074
 	beq .L020471b6
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl func_0206f274
+	bl FX_Div
 	adds r1, r4, #0
 	adds r1, #0xb8
 	str r0, [r1]
@@ -5481,7 +5481,7 @@ data_02047074: @ 0x02047074
 	bl func_020096f8
 	adds r1, r0, #0
 	adds r0, r5, #0
-	bl func_0206f274
+	bl FX_Div
 	adds r1, r6, #0
 	blx func_01ffb258
 	adds r1, r4, #0
@@ -6070,7 +6070,7 @@ data_020473e0: @ 0x020473e0
 	beq .L02047662
 .L0204764c:
 	movs r0, #0x1c
-	bl func_0201fdd4
+	bl operator_new
 	cmp r0, #0
 	beq .L0204765a
 	bl sym_020e6f30
@@ -6086,7 +6086,7 @@ data_020473e0: @ 0x020473e0
 	cmp r0, #0
 	beq .L02047684
 	movs r0, #0x1c
-	bl func_0201fdd4
+	bl operator_new
 	cmp r0, #0
 	beq .L0204767c
 	bl sym_020e34b4
@@ -6102,7 +6102,7 @@ data_020473e0: @ 0x020473e0
 	cmp r0, #0
 	beq .L020476a6
 	movs r0, #0x1c
-	bl func_0201fdd4
+	bl operator_new
 	cmp r0, #0
 	beq .L0204769e
 	bl sym_020e318c
@@ -6118,7 +6118,7 @@ data_020473e0: @ 0x020473e0
 	cmp r0, #0
 	beq .L020476c8
 	movs r0, #0x1c
-	bl func_0201fdd4
+	bl operator_new
 	cmp r0, #0
 	beq .L020476c0
 	bl sym_020e4af8
@@ -6133,7 +6133,7 @@ data_020473e0: @ 0x020473e0
 	cmp r0, #0x13
 	bne .L020476e4
 	movs r0, #0x1c
-	bl func_0201fdd4
+	bl operator_new
 	cmp r0, #0
 	beq .L020476de
 	bl func_02045a20
@@ -6410,7 +6410,7 @@ data_02047734: @ 0x02047734
 	beq .L0204793a
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl func_0206f274
+	bl FX_Div
 	adds r1, r4, #0
 	adds r1, #0xb8
 	str r0, [r1]
@@ -6419,7 +6419,7 @@ data_02047734: @ 0x02047734
 	bl func_020096f8
 	adds r1, r0, #0
 	adds r0, r5, #0
-	bl func_0206f274
+	bl FX_Div
 	adds r1, r7, #0
 	blx func_01ffb258
 	adds r1, r4, #0
@@ -6717,7 +6717,7 @@ func_02047aa4: @ 0x02047aa4
 	str r0, [r1]
 	adds r0, r7, #0
 	adds r1, r6, #0
-	bl func_0206f274
+	bl FX_Div
 	adds r5, r0, #0
 	adds r0, r4, #0
 	adds r0, #0x94
@@ -6726,11 +6726,11 @@ func_02047aa4: @ 0x02047aa4
 	ldr r0, data_02047cf4 @ =0x02099958
 	ldrb r0, [r0, r1]
 	adds r1, r6, #0
-	bl func_0206f274
+	bl FX_Div
 	adds r1, r4, #0
 	adds r1, #0xb8
 	ldr r1, [r1]
-	blx func_0206fa3c
+	blx FX_Mul
 	movs r2, #1
 	adds r0, r5, r0
 	movs r1, #0
@@ -6743,7 +6743,7 @@ func_02047aa4: @ 0x02047aa4
 	cmp r0, r1
 	bge .L02047bb0
 	movs r2, #0x29
-	blx func_01ffb23c
+	blx Math_StepToward
 	adds r1, r4, #0
 	adds r1, #0x9c
 	str r0, [r1]
@@ -6753,7 +6753,7 @@ func_02047aa4: @ 0x02047aa4
 	movs r0, #2
 	ldr r1, [r1]
 	lsls r0, r0, #0xe
-	blx func_0206fa3c
+	blx FX_Mul
 	adds r6, r0, #0
 	movs r0, #0x80
 	lsls r7, r0, #5
@@ -7013,7 +7013,7 @@ func_02047d84: @ 0x02047d84
 	adds r0, r5, #0
 	bl func_0200d8c0
 	adds r0, r5, #0
-	bl func_0201fe24
+	bl operator_delete
 .L02047da4:
 	ldr r0, data_02047e1c @ =0x027e0b88
 	ldrb r0, [r0]
@@ -7082,7 +7082,7 @@ func_02047e30: @ 0x02047e30
 	push {r4, lr}
 	movs r0, #0x5f
 	lsls r0, r0, #2
-	bl func_0201fdd4
+	bl operator_new
 	adds r4, r0, #0
 	bne .L02047e40
 	b .L02048108
@@ -7462,7 +7462,7 @@ func_02048144: @ 0x02048144
 func_02048150: @ 0x02048150
 	push {r3, lr}
 	ldr r0, data_02048164 @ =0x00000738
-	bl func_0201fdd4
+	bl operator_new
 	cmp r0, #0
 	beq .L02048160
 	bl sym_020e2204
@@ -7825,7 +7825,7 @@ func_020483fc: @ 0x020483fc
 	ldr r0, [r2, r1]
 	subs r1, #0x2b
 	rsbs r0, r0, #0
-	blx func_0206fa3c
+	blx FX_Mul
 	adds r1, r0, #0
 	movs r0, #0x43
 	lsls r0, r0, #2

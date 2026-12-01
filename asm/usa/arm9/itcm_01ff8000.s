@@ -784,7 +784,7 @@ func_01ff8acc: @ 0x01ff8acc
 	movgt r0, #0
 	popgt {r4, r5, r6, r7, r8, sb, pc}
 	mov r1, r4
-	blx func_0206f380
+	blx FX_DivAsync
 	add r0, r6, #0xc
 	add r1, r8, #2
 	bl func_01ffc214
@@ -1307,7 +1307,7 @@ func_01ff9294: @ 0x01ff9294
 	ldr r3, [r2, #8]
 	add r2, sp, #0x18
 	str r3, [sp, #0x14]
-	blx func_0206f414
+	blx VEC_Subtract
 	add r1, sp, #0
 	mov r0, r4
 	mov r2, r5
@@ -1345,7 +1345,7 @@ func_01ff92fc: @ 0x01ff92fc
 	str lr, [sp, #0x1c]
 	str ip, [sp, #0x24]
 	str r3, [sp, #0x20]
-	blx func_0206f414
+	blx VEC_Subtract
 	add r1, sp, #0x10
 	mov r0, r7
 	mov r2, r4
@@ -1435,7 +1435,7 @@ func_01ff9440: @ 0x01ff9440
 	str r3, [sp, #0x10]
 	ldr r3, [r5, #8]
 	str r3, [sp, #0x14]
-	blx func_0206f414
+	blx VEC_Subtract
 	add r1, sp, #0
 	add r2, sp, #0x24
 	mov r0, r4
@@ -1669,7 +1669,7 @@ func_01ff97ac: @ 0x01ff97ac
 	add r2, sp, #0x18
 	str ip, [sp, #0x14]
 	str r3, [sp, #0x24]
-	blx func_0206f414
+	blx VEC_Subtract
 	ldr r2, [sp, #0x30]
 	add r1, sp, #0
 	mov r0, r4
@@ -3508,7 +3508,7 @@ func_01ffb0e0: @ 0x01ffb0e0
 	sub sp, #0x10
 	adds r0, #0x20
 	add r2, sp, #4
-	bl func_0206f414
+	bl VEC_Subtract
 	movs r2, #0
 	add r0, sp, #4
 	add r1, sp, #0
@@ -3639,8 +3639,8 @@ func_01ffb20c: @ 0x01ffb20c
 	pop {r4, r5}
 	bx lr
 
-	arm_func_start func_01ffb23c
-func_01ffb23c: @ 0x01ffb23c
+	arm_func_start Math_StepToward
+Math_StepToward: @ 0x01ffb23c
 	subs r3, r1, r0
 	addgt r0, r0, r2
 	sublt r0, r0, r2
@@ -4377,7 +4377,7 @@ func_01ffbc4c: @ 0x01ffbc4c
 	add r1, sp, #0
 	mov r0, r5
 	mov r2, r5
-	blx func_0206f414
+	blx VEC_Subtract
 	mov r0, r4
 	mov r1, r5
 	mov r2, r5
@@ -4432,7 +4432,7 @@ func_01ffbd20: @ 0x01ffbd20
 	mov r0, r1
 	add r2, sp, #0
 	mov r1, r3
-	blx func_0206f414
+	blx VEC_Subtract
 	ldr r2, [sp, #8]
 	ldr ip, [sp]
 	smull r1, r0, r2, r2

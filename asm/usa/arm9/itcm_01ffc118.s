@@ -1983,7 +1983,7 @@ func_01ffd84c: @ 0x01ffd84c
 	ldr r3, [r4, #0x10]
 	orr r1, r1, r2, lsl #20
 	lsl r0, r3, #0xc
-	blx func_0206f380
+	blx FX_DivAsync
 	ldr r1, [sp, #0xc8]
 	add r2, sp, #0x28
 	mov r0, #0x40
@@ -2031,7 +2031,7 @@ func_01ffd84c: @ 0x01ffd84c
 	ldr r1, data_01ffdb0c @ =0x00007fff
 	mov r0, sl
 	blx func_02070f00
-	blx func_0206f2e8
+	blx FX_GetDivResult
 	mov r2, r0
 	ldr r0, [sp, #0xcc]
 	add r1, sp, #0x70
@@ -2748,7 +2748,7 @@ func_01ffe370: @ 0x01ffe370
 	add r0, r7, #0x20
 	add r1, r7, #0x14
 	add r2, r7, #0x2c
-	blx func_0206f414
+	blx VEC_Subtract
 	add r3, r7, #0x14
 	mov r0, r5
 	mov r1, r4
@@ -3186,11 +3186,11 @@ func_01ffe748: @ 0x01ffe748
 	mov r0, r6
 	add r1, sp, #0x188
 	add r2, sp, #0x44
-	blx func_0206f414
+	blx VEC_Subtract
 	add r0, r4, #0x1c
 	add r1, r4, #0x10
 	add r2, sp, #0x80
-	blx func_0206f414
+	blx VEC_Subtract
 	str r6, [sp]
 	ldr r0, [r4, #0x28]
 	ldr r1, [r4, #0x2c]
@@ -3295,11 +3295,11 @@ func_01ffe748: @ 0x01ffe748
 	add r0, r0, #0x400
 	add r2, sl, #0x20
 	str r3, [sl, #0x5ac]
-	blx func_0206f414
+	blx VEC_Subtract
 	add r0, sl, #0x20
 	add r1, sp, #0x8c
 	mov r2, r0
-	blx func_0206f414
+	blx VEC_Subtract
 	ldr r0, [sl, #0x20]
 	add r5, sp, #0xd4
 	str r0, [sl, #0x5b0]
@@ -3422,7 +3422,7 @@ func_01ffe748: @ 0x01ffe748
 	add r0, r7, #0xc
 	mov r1, fp
 	add r2, r7, #0x18
-	blx func_0206f414
+	blx VEC_Subtract
 	add r5, r5, #0xc
 	add r6, r6, #6
 	add r7, r7, #0x24
@@ -3594,7 +3594,7 @@ func_01ffe748: @ 0x01ffe748
 	adc r2, r2, r5
 	lsr r1, r1, #0xc
 	orr r1, r1, r2, lsl #20
-	blx func_0206f274
+	blx FX_Div
 .L01ffefd4:
 	mov r1, #0
 	mov r2, #0x1000
@@ -3835,7 +3835,7 @@ func_01ffe748: @ 0x01ffe748
 	mov r0, r7
 	mov r1, r8
 	mov r2, r6
-	blx func_0206f414
+	blx VEC_Subtract
 	mov r0, r6
 	mov r1, r5
 	mov r2, r5

@@ -85,7 +85,7 @@ gpiProcessSearches: @ 0x02109658
 	ldr r1, ov05_data_02109734 @ =0x02140688
 	ldr r2, ov05_data_02109738 @ =0x02140560
 	ldr r3, ov05_data_0210973c @ =0x00000563
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_021096b8:
 	ldr r0, [sp]
 	lsls r1, r4, #2
@@ -336,7 +336,7 @@ strzcpy: @ 0x02109880
 	ldr r1, ov05_data_021098c0 @ =0x02140a1c
 	ldr r2, ov05_data_021098c4 @ =0x021409e0
 	movs r3, #0x2f
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02109898:
 	cmp r4, #0
 	bne .Lov05_021098a8
@@ -344,7 +344,7 @@ strzcpy: @ 0x02109880
 	ldr r1, ov05_data_021098c0 @ =0x02140a1c
 	ldr r2, ov05_data_021098c4 @ =0x021409e0
 	movs r3, #0x30
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_021098a8:
 	adds r0, r5, #0
 	adds r1, r4, #0
@@ -464,7 +464,7 @@ gpiValueForKey: @ 0x02109968
 	ldr r1, ov05_data_02109a00 @ =0x02140a1c
 	ldr r2, ov05_data_02109a04 @ =0x021409e8
 	ldr r3, ov05_data_02109a08 @ =0x0000010d
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02109984:
 	cmp r6, #0
 	bne .Lov05_02109994
@@ -472,7 +472,7 @@ gpiValueForKey: @ 0x02109968
 	ldr r1, ov05_data_02109a00 @ =0x02140a1c
 	ldr r2, ov05_data_02109a04 @ =0x021409e8
 	ldr r3, ov05_data_02109a10 @ =0x0000010e
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02109994:
 	cmp r5, #0
 	bne .Lov05_021099a4
@@ -480,7 +480,7 @@ gpiValueForKey: @ 0x02109968
 	ldr r1, ov05_data_02109a00 @ =0x02140a1c
 	ldr r2, ov05_data_02109a04 @ =0x021409e8
 	ldr r3, ov05_data_02109a18 @ =0x0000010f
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_021099a4:
 	cmp r7, #0
 	bgt .Lov05_021099b6
@@ -489,7 +489,7 @@ gpiValueForKey: @ 0x02109968
 	ldr r1, ov05_data_02109a00 @ =0x02140a1c
 	ldr r2, ov05_data_02109a04 @ =0x021409e8
 	lsls r3, r3, #4
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_021099b6:
 	movs r0, #0
 	ldrsb r4, [r6, r0]
@@ -504,7 +504,7 @@ gpiValueForKey: @ 0x02109968
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov05_021099ce:
 	adds r0, r6, #0
-	bl func_02083050
+	bl strlen
 	ldr r1, [sp, #4]
 	movs r3, #0
 	adds r1, r1, r0
@@ -633,7 +633,7 @@ gpiReadKeyAndValue: @ 0x02109ab0
 	ldr r1, ov05_data_02109bc0 @ =0x02140a1c
 	ldr r2, ov05_data_02109bc4 @ =0x021409f8
 	ldr r3, ov05_data_02109bc8 @ =0x00000199
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02109acc:
 	cmp r6, #0
 	bne .Lov05_02109adc
@@ -641,7 +641,7 @@ gpiReadKeyAndValue: @ 0x02109ab0
 	ldr r1, ov05_data_02109bc0 @ =0x02140a1c
 	ldr r2, ov05_data_02109bc4 @ =0x021409f8
 	ldr r3, ov05_data_02109bd0 @ =0x0000019a
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02109adc:
 	cmp r5, #0
 	bne .Lov05_02109aec
@@ -649,7 +649,7 @@ gpiReadKeyAndValue: @ 0x02109ab0
 	ldr r1, ov05_data_02109bc0 @ =0x02140a1c
 	ldr r2, ov05_data_02109bc4 @ =0x021409f8
 	ldr r3, ov05_data_02109bd8 @ =0x0000019b
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02109aec:
 	ldr r0, [sp]
 	ldr r1, [r0]
@@ -823,7 +823,7 @@ BucketNew: @ 0x02109c10
 	ldr r1, ov05_data_02109c70 @ =0x02140b54
 	ldr r2, ov05_data_02109c74 @ =0x02140b34
 	movs r3, #0x78
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02109c34:
 	adds r0, r4, #0
 	bl ov05_func_02101eb4
@@ -1057,15 +1057,15 @@ BucketConcat: @ 0x02109e00
 	ldr r1, ov05_data_02109e68 @ =0x02140b54
 	ldr r2, ov05_data_02109e6c @ =0x02140b40
 	movs r3, #0xd1
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02109e22:
 	adds r0, r4, #0
 	bl ov05_func_02109f94
 	adds r7, r0, #0
-	bl func_02083050
+	bl strlen
 	adds r5, r0, #0
 	adds r0, r6, #0
-	bl func_02083050
+	bl strlen
 	adds r0, r5, r0
 	adds3 r0, r0, 1
 	blx ov05_func_0212c368
@@ -1279,7 +1279,7 @@ DoFind: @ 0x02109fac
 	ldr r1, ov05_data_02109fe4 @ =0x02140b54
 	ldr r2, ov05_data_02109fe8 @ =0x02140b2c
 	ldr r3, ov05_data_02109fec @ =0x00000153
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02109fcc:
 	str r4, [sp]
 	ldr r0, [r5]
@@ -1529,7 +1529,7 @@ ov05_func_0210a150: @ 0x0210a150
 	pop {r4, r5, r6, pc}
 .Lov05_0210a194:
 	add r0, sp, #0
-	bl func_02083050
+	bl strlen
 	adds r2, r4, r0
 	ldr r0, ov05_data_0210a1cc @ =0x02144290
 	movs r5, #0
@@ -2579,7 +2579,7 @@ gti2GetChallenge: @ 0x0210a94c
 	ldr r1, ov05_data_0210a9f4 @ =0x02140cb4
 	ldr r2, ov05_data_0210a9f8 @ =0x02140c74
 	movs r3, #0x2b
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210a960:
 	bl current_time
 	bl func_02082370
@@ -2669,7 +2669,7 @@ ov05_func_0210a9fc: @ 0x0210a9fc
 	adds r7, r0, #0
 	ldr r0, ov05_data_0210aaa8 @ =0x02140c88
 	adds r5, r1, #0
-	bl func_02083050
+	bl strlen
 	str r0, [sp, #8]
 	adds r0, r5, #0
 	bl ov05_func_0210a8e4
@@ -2816,7 +2816,7 @@ gti2BufferWriteByte: @ 0x0210aafc
 	ldr r1, ov05_data_0210ab28 @ =0x02140d30
 	ldr r2, ov05_data_0210ab2c @ =0x02140ce8
 	movs r3, #0x23
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210ab16:
 	ldr r1, [r5, #8]
 	adds r0, r1, #1
@@ -2846,7 +2846,7 @@ gti2BufferWriteUShort: @ 0x0210ab30
 	ldr r1, ov05_data_0210ab68 @ =0x02140d30
 	ldr r2, ov05_data_0210ab6c @ =0x02140cfc
 	movs r3, #0x2e
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210ab4c:
 	ldr r2, [r5, #8]
 	asrs r1, r4, #8
@@ -2882,7 +2882,7 @@ gti2BufferWriteData: @ 0x0210ab70
 	cmp r4, r0
 	bne .Lov05_0210ab90
 	adds r0, r6, #0
-	bl func_02083050
+	bl strlen
 	adds r4, r0, #0
 .Lov05_0210ab90:
 	ldr r0, [r5, #8]
@@ -2894,7 +2894,7 @@ gti2BufferWriteData: @ 0x0210ab70
 	ldr r1, ov05_data_0210abc0 @ =0x02140d30
 	ldr r2, ov05_data_0210abc4 @ =0x02140cd4
 	movs r3, #0x40
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210aba6:
 	ldr r1, [r5]
 	ldr r0, [r5, #8]
@@ -2934,7 +2934,7 @@ gti2BufferShorten: @ 0x0210abc8
 	ldr r1, ov05_data_0210ac20 @ =0x02140d30
 	ldr r2, ov05_data_0210ac24 @ =0x02140cc0
 	movs r3, #0x4f
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210abee:
 	ldr r0, [r5, #8]
 	subs r0, r0, r4
@@ -2944,7 +2944,7 @@ gti2BufferShorten: @ 0x0210abc8
 	ldr r1, ov05_data_0210ac20 @ =0x02140d30
 	ldr r2, ov05_data_0210ac24 @ =0x02140cc0
 	movs r3, #0x50
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210ac02:
 	ldr r0, [r5]
 	ldr r2, [r5, #8]
@@ -2976,7 +2976,7 @@ gti2SocketErrorCallback: @ 0x0210ac2c
 	ldr r1, ov05_data_0210ac80 @ =0x02140ebc
 	ldr r2, ov05_data_0210ac84 @ =0x02140e44
 	movs r3, #0x1b
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210ac3e:
 	cmp r4, #0
 	bne .Lov05_0210ac46
@@ -3035,7 +3035,7 @@ gti2ConnectAttemptCallback: @ 0x0210ac88
 	ldr r1, ov05_data_0210ad28 @ =0x02140ebc
 	ldr r2, ov05_data_0210ad2c @ =0x02140e78
 	movs r3, #0x3d
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210aca8:
 	cmp r5, #0
 	beq .Lov05_0210acb0
@@ -3124,7 +3124,7 @@ gti2ConnectedCallback: @ 0x0210ad30
 	ldr r1, ov05_data_0210adb0 @ =0x02140ebc
 	ldr r2, ov05_data_0210adb4 @ =0x02140e14
 	movs r3, #0x69
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210ad4a:
 	cmp r5, #0
 	bne .Lov05_0210ad52
@@ -3199,7 +3199,7 @@ gti2ReceivedCallback: @ 0x0210adb8
 	ldr r1, ov05_data_0210ae38 @ =0x02140ebc
 	ldr r2, ov05_data_0210ae3c @ =0x02140dfc
 	movs r3, #0x94
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210add2:
 	cmp r5, #0
 	bne .Lov05_0210adda
@@ -3272,7 +3272,7 @@ gti2ClosedCallback: @ 0x0210ae40
 	ldr r1, ov05_data_0210aeac @ =0x02140ebc
 	ldr r2, ov05_data_0210aeb0 @ =0x02140de8
 	movs r3, #0xba
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210ae56:
 	cmp r5, #0
 	bne .Lov05_0210ae5e
@@ -3335,7 +3335,7 @@ gti2PingCallback: @ 0x0210aeb4
 	ldr r1, ov05_data_0210af20 @ =0x02140ebc
 	ldr r2, ov05_data_0210af24 @ =0x02140dd4
 	movs r3, #0xd9
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210aeca:
 	cmp r5, #0
 	bne .Lov05_0210aed2
@@ -3401,7 +3401,7 @@ gti2SendFilterCallback: @ 0x0210af28
 	ldr r1, ov05_data_0210afc0 @ =0x02140ebc
 	ldr r2, ov05_data_0210afc4 @ =0x02140e2c
 	ldr r3, ov05_data_0210afc8 @ =0x00000101
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210af44:
 	cmp r5, #0
 	bne .Lov05_0210af4e
@@ -3489,7 +3489,7 @@ gti2ReceiveFilterCallback: @ 0x0210afcc
 	ldr r1, ov05_data_0210b064 @ =0x02140ebc
 	ldr r2, ov05_data_0210b068 @ =0x02140e5c
 	ldr r3, ov05_data_0210b06c @ =0x0000012d
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210afe8:
 	cmp r5, #0
 	bne .Lov05_0210aff2
@@ -3578,7 +3578,7 @@ gti2DumpCallback: @ 0x0210b070
 	ldr r1, ov05_data_0210b118 @ =0x02140ebc
 	ldr r2, ov05_data_0210b11c @ =0x02140dc0
 	lsls r3, r3, #4
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210b08e:
 	cmp r5, #0
 	bne .Lov05_0210b098
@@ -3679,7 +3679,7 @@ gti2UnrecognizedMessageCallback: @ 0x0210b120
 	ldr r1, ov05_data_0210b1a8 @ =0x02140ebc
 	ldr r2, ov05_data_0210b1ac @ =0x02140e94
 	ldr r3, ov05_data_0210b1b0 @ =0x00000197
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210b142:
 	cmp r5, #0
 	bne .Lov05_0210b14c
@@ -4498,7 +4498,7 @@ gt2SetConnectionData: @ 0x0210b6e0
 	ldr r1, ov05_data_0210b700 @ =0x02140f20
 	ldr r2, ov05_data_0210b704 @ =0x02140ef0
 	ldr r3, ov05_data_0210b708 @ =0x000001a6
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210b6f6:
 	str r4, [r5, #0x40]
 	pop {r3, r4, r5, pc}
@@ -4521,7 +4521,7 @@ gt2GetConnectionData: @ 0x0210b70c
 	ldr r1, ov05_data_0210b728 @ =0x02140f20
 	ldr r2, ov05_data_0210b72c @ =0x02140f08
 	ldr r3, ov05_data_0210b730 @ =0x000001ad
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210b71e:
 	ldr r0, [r4, #0x40]
 	pop {r4, pc}
@@ -6379,7 +6379,7 @@ gti2EndReliableMessage: @ 0x0210c4b8
 	ldr r1, ov05_data_0210c504 @ =0x02140f64
 	ldr r2, ov05_data_0210c508 @ =0x02140f38
 	ldr r3, ov05_data_0210c50c @ =0x00000475
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210c4d4:
 	ldr r0, [r4, #0x60]
 	subs r1, r5, #1
@@ -7799,7 +7799,7 @@ gt2StringToAddress: @ 0x0210cf24
 	ldr r1, ov05_data_0210d014 @ =0x02140fb8
 	ldr r2, ov05_data_0210d018 @ =0x02140f74
 	movs r3, #0x81
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210cf6c:
 	add r0, sp, #0xc
 	adds r1, r4, #0
@@ -7923,7 +7923,7 @@ ov05_func_0210d024: @ 0x0210d024
 	cmp r1, r0
 	bne .Lov05_0210d04c
 	adds r0, r2, #0
-	bl func_02083050
+	bl strlen
 	adds3 r0, r0, 1
 	str r0, [r4]
 .Lov05_0210d04c:
@@ -8286,7 +8286,7 @@ ov05_func_0210d220: @ 0x0210d220
 	adds r0, #1
 	bl func_02083064
 	ldr r0, ov05_data_0210d3a0 @ =0x021441fc
-	bl func_02083050
+	bl strlen
 	adds r6, r0, #0
 	ldrb r0, [r4, #0xe]
 	adds r6, #0x16

@@ -102,8 +102,8 @@
 	.thumb_set func_0201f888, 0x0201f889
 	.thumb_set func_0201f8b0, 0x0201f8b1
 	.thumb_set func_0201fd00, 0x0201fd01
-	.thumb_set func_0201fdd4, 0x0201fdd5
-	.thumb_set func_0201fe24, 0x0201fe25
+	.thumb_set operator_new, 0x0201fdd5
+	.thumb_set operator_delete, 0x0201fe25
 	.thumb_set func_02034ad8, 0x02034ad9
 	.thumb_set func_02034fc8, 0x02034fc9
 	.thumb_set func_0203ba34, 0x0203ba35
@@ -176,4 +176,4 @@
 	.thumb_set func_020745b4, 0x020745b5
 	.set MI_CpuFill8, 0x02074bec
 	.type MI_CpuFill8, %function
-	.thumb_set func_0208b044, 0x0208b045
+	.thumb_set __register_global_object, 0x0208b045

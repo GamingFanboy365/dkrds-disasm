@@ -3328,7 +3328,7 @@ ov05_func_02117968: @ 0x02117968
 	beq .Lov05_02117a1a
 .Lov05_021179d8:
 	add r0, sp, #0x30
-	bl func_02083050
+	bl strlen
 	adds r2, r0, #0
 	add r0, sp, #0x30
 	adds r1, r4, #4
@@ -3409,7 +3409,7 @@ ov05_func_02117968: @ 0x02117968
 	ldr r0, [sp, #0x14]
 	strb r0, [r7, r1]
 	ldr r0, ov05_data_02117b38 @ =0x021419cc
-	bl func_02083050
+	bl strlen
 	adds r2, r0, #0
 	adds r0, r7, #0
 	ldr r1, ov05_data_02117b38 @ =0x021419cc
@@ -3450,14 +3450,14 @@ ov05_func_02117968: @ 0x02117968
 	ldr r0, [sp, #0x2c]
 	strb r0, [r4, r1]
 	adds r0, r4, #0
-	bl func_02083050
+	bl strlen
 	adds r6, r0, #0
 	adds r0, r7, #0
-	bl func_02083050
+	bl strlen
 	cmp r6, r0
 	bne .Lov05_02117afc
 	adds r0, r7, #0
-	bl func_02083050
+	bl strlen
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r1, r7, #0

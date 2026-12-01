@@ -2663,7 +2663,7 @@ func_02066024: @ 0x02066024
 	adds r0, r4, #0
 	bl func_020676dc
 	adds r0, r6, #0
-	bl func_02083050
+	bl strlen
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r1, r6, #0
@@ -4175,7 +4175,7 @@ func_02066ed0: @ 0x02066ed0
 	adds r4, r2, #0
 	blx OS_DisableInterrupts
 	str r0, [sp, #4]
-	bl func_020741e0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r0, r0, #0x10
 	str r0, [sp, #8]
@@ -4299,7 +4299,7 @@ func_02066f88: @ 0x02066f88
 	adds r1, r7, #0
 	movs r2, #0x30
 	blx MI_CpuCopy8
-	bl func_020741e0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r0, r0, #0x10
 	orrs r0, r1

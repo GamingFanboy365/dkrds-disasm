@@ -1,8 +1,8 @@
 @ addresses outside this module
 	.thumb_set func_01ffb0b0, 0x01ffb0b1
 	.thumb_set func_01ffb108, 0x01ffb109
-	.set func_01ffb23c, 0x01ffb23c
-	.type func_01ffb23c, %function
+	.set Math_StepToward, 0x01ffb23c
+	.type Math_StepToward, %function
 	.set func_01fff76c, 0x01fff76c
 	.type func_01fff76c, %function
 	.thumb_set func_02003268, 0x02003269
@@ -217,8 +217,8 @@
 	.thumb_set func_0205f190, 0x0205f191
 	.thumb_set func_0205f1a4, 0x0205f1a5
 	.thumb_set func_0205f1e0, 0x0205f1e1
-	.set func_0207112c, 0x0207112c
-	.type func_0207112c, %function
+	.set FX_Mul, 0x0207112c
+	.type FX_Mul, %function
 	.thumb_set func_020712a8, 0x020712a9
 	.thumb_set func_020712e4, 0x020712e5
 	.thumb_set func_02071330, 0x02071331
@@ -228,7 +228,7 @@
 	.type MI_CpuFill8, %function
 	.set MI_CpuCopy8, 0x0207637c
 	.type MI_CpuCopy8, %function
-	.thumb_set func_0208c744, 0x0208c745
+	.thumb_set __register_global_object, 0x0208c745
 	.thumb_set sym_020edc74, 0x020edc75
 	.thumb_set sym_020edca0, 0x020edca1
 	.thumb_set sym_020edcc4, 0x020edcc5

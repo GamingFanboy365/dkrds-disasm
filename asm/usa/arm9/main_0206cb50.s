@@ -4467,7 +4467,7 @@ func_0206ecb0: @ 0x0206ecb0
 	lsr r0, r1, #0xc
 	orr r0, r0, r3, lsl #20
 	str r0, [sp, #0x24]
-	blx func_0206f2e8
+	blx FX_GetDivResult
 	smull r2, r1, r0, r5
 	lsr r2, r2, #0xc
 	orr r2, r2, r1, lsl #20
@@ -4741,17 +4741,17 @@ MTX_Identity44_: @ 0x0206f248
 	stm r0!, {r1, r2}
 	bx lr
 
-	thumb_func_start func_0206f274
-func_0206f274: @ 0x0206f274
+	thumb_func_start FX_Div
+FX_Div: @ 0x0206f274
 	push {r3, lr}
-	bl func_0206f380
-	bl func_0206f2e8
+	bl FX_DivAsync
+	bl FX_GetDivResult
 	pop {r3, pc}
 
 	thumb_func_start func_0206f280
 func_0206f280: @ 0x0206f280
 	push {r3, lr}
-	bl func_0206f380
+	bl FX_DivAsync
 	ldr r2, data_0206f298 @ =0x04000280
 	lsrs r0, r2, #0xb
 .L0206f28a:
@@ -4771,7 +4771,7 @@ data_0206f29c: @ 0x0206f29c
 func_0206f2a0: @ 0x0206f2a0
 	push {r3, lr}
 	bl func_0206f314
-	bl func_0206f2e8
+	bl FX_GetDivResult
 	pop {r3, pc}
 
 	thumb_func_start func_0206f2ac
@@ -4811,8 +4811,8 @@ data_0206f2e0: @ 0x0206f2e0
 data_0206f2e4: @ 0x0206f2e4
 	.word 0x040002a0
 
-	thumb_func_start func_0206f2e8
-func_0206f2e8: @ 0x0206f2e8
+	thumb_func_start FX_GetDivResult
+FX_GetDivResult: @ 0x0206f2e8
 	ldr r2, data_0206f30c @ =0x04000280
 	lsrs r0, r2, #0xb
 .L0206f2ec:
@@ -4902,8 +4902,8 @@ data_0206f378: @ 0x0206f378
 data_0206f37c: @ 0x0206f37c
 	.word 0x040002b4
 
-	thumb_func_start func_0206f380
-func_0206f380: @ 0x0206f380
+	thumb_func_start FX_DivAsync
+FX_DivAsync: @ 0x0206f380
 	push {r3, r4}
 	ldr r4, data_0206f3a0 @ =0x04000280
 	movs r2, #1
@@ -4990,8 +4990,8 @@ func_0206f3f4: @ 0x0206f3f4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206f414
-func_0206f414: @ 0x0206f414
+	thumb_func_start VEC_Subtract
+VEC_Subtract: @ 0x0206f414
 	push {r3, r4}
 	ldr r4, [r0]
 	ldr r3, [r1]
@@ -5409,7 +5409,7 @@ func_0206f894: @ 0x0206f894
 	pop {r3, r4, r5, pc}
 .L0206f908:
 	adds r0, r2, #0
-	bl func_0206f274
+	bl FX_Div
 	asrs r0, r0, #5
 	lsls r1, r0, #1
 	ldr r0, data_0206f934 @ =0x02091e00
@@ -5552,7 +5552,7 @@ func_0206f938: @ 0x0206f938
 	cmp r0, #0
 	beq .L0206fa14
 	adds r0, r2, #0
-	bl func_0206f274
+	bl FX_Div
 	asrs r0, r0, #5
 	lsls r1, r0, #1
 	ldr r0, data_0206fa34 @ =0x02091f04
@@ -5563,7 +5563,7 @@ func_0206f938: @ 0x0206f938
 	pop {r4, pc}
 .L0206fa14:
 	adds r0, r2, #0
-	bl func_0206f274
+	bl FX_Div
 	asrs r0, r0, #5
 	lsls r1, r0, #1
 	ldr r0, data_0206fa34 @ =0x02091f04
@@ -5585,8 +5585,8 @@ func_0206fa38: @ 0x0206fa38
 	bx lr
 	.byte 0x00, 0x00
 
-	arm_func_start func_0206fa3c
-func_0206fa3c: @ 0x0206fa3c
+	arm_func_start FX_Mul
+FX_Mul: @ 0x0206fa3c
 	smull r2, r1, r0, r1
 	adds r0, r2, #0x800
 	adc r1, r1, #0

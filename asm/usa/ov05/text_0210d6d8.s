@@ -939,7 +939,7 @@ ov05_func_0210ddac: @ 0x0210ddac
 	adds r6, r1, #0
 	adds r5, r0, #0
 	adds r0, r6, #0
-	bl func_02083050
+	bl strlen
 	adds r4, r0, #1
 	movs r0, #2
 	lsls r0, r0, #0xa
@@ -1339,7 +1339,7 @@ ov05_func_0210e064: @ 0x0210e064
 	bl func_02083064
 	adds r0, r6, #0
 	adds r0, #0x44
-	bl func_02083050
+	bl strlen
 	adds r6, #0x44
 	adds r1, r0, #0
 	adds r0, r6, #0
@@ -1357,7 +1357,7 @@ ov05_func_0210e064: @ 0x0210e064
 	lsls r0, r0, #0xa
 	ldr r0, [r5, r0]
 	adds r0, r5, r0
-	bl func_02083050
+	bl strlen
 	movs r1, #2
 	lsls r1, r1, #0xa
 	ldr r2, [r5, r1]
@@ -3849,7 +3849,7 @@ SBServerGetStringValueA: @ 0x0210f2b8
 	ldr r1, ov05_data_0210f2f8 @ =0x021417ac
 	ldr r2, ov05_data_0210f2fc @ =0x02141788
 	movs r3, #0x97
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210f2d2:
 	cmp r5, #0
 	bne .Lov05_0210f2dc
@@ -4243,7 +4243,7 @@ ov05_func_0210f490: @ 0x0210f490
 	adds r0, r4, #0
 	adds r5, r5, r7
 	subs r6, r6, r7
-	bl func_02083050
+	bl strlen
 	adds3 r0, r0, 1
 	adds r4, r4, r0
 	ldr r0, [sp, #4]
@@ -4670,7 +4670,7 @@ ov05_func_0210f900: @ 0x0210f900
 	ldr r0, ov05_data_0210f9a8 @ =0x0214135c
 	ldr r0, [r0, r1]
 	str r0, [sp, #8]
-	bl func_02083050
+	bl strlen
 	adds r0, r4, r0
 	adds r1, r0, #1
 	movs r0, #1
@@ -5397,7 +5397,7 @@ SBReleaseStr: @ 0x0210fe88
 	ldr r1, ov05_data_0210fecc @ =0x0214186c
 	ldr r2, ov05_data_0210fed0 @ =0x021417d4
 	movs r3, #0xf4
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210feaa:
 	cmp r4, #0
 	beq .Lov05_0210fec2
@@ -5454,7 +5454,7 @@ SBServerListInit: @ 0x0210fef0
 	ldr r1, ov05_data_0210ffc0 @ =0x0214186c
 	ldr r2, ov05_data_0210ffc4 @ =0x02141804
 	lsls r3, r3, #2
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210ff0c:
 	ldr r0, [sp, #0x1c]
 	cmp r0, #0
@@ -5494,7 +5494,7 @@ SBServerListInit: @ 0x0210fef0
 	ldr r1, ov05_data_0210ffc0 @ =0x0214186c
 	ldr r2, ov05_data_0210ffc4 @ =0x02141804
 	ldr r3, ov05_data_0210ffd4 @ =0x00000132
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210ff64:
 	ldr r0, ov05_data_0210ffd8 @ =0x00000494
 	ldr r1, [sp, #0x24]
@@ -5569,14 +5569,14 @@ ov05_func_0210ffe4: @ 0x0210ffe4
 	ldr r0, ov05_data_02110054 @ =0x021417d0
 	ldr r7, [r0]
 	adds r0, r7, #0
-	bl func_02083050
+	bl strlen
 	cmp r4, r0
 	bls .Lov05_0211003a
 	ldr r0, ov05_data_02110054 @ =0x021417d0
 	ldr r4, [r5, #0x7c]
 	ldr r6, [r0]
 	adds r0, r6, #0
-	bl func_02083050
+	bl strlen
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r1, r6, #0
@@ -5584,7 +5584,7 @@ ov05_func_0210ffe4: @ 0x0210ffe4
 	cmp r0, #0
 	bne .Lov05_0211003a
 	adds r0, r7, #0
-	bl func_02083050
+	bl strlen
 	adds r1, r0, #0
 	adds r0, r5, #0
 	adds r1, r4, r1
@@ -5771,7 +5771,7 @@ ov05_func_02110170: @ 0x02110170
 	ldr r6, ov05_data_021101a0 @ =0x0214185c
 .Lov05_0211017e:
 	adds r0, r6, #0
-	bl func_02083050
+	bl strlen
 	adds r4, r0, #1
 	ldr r0, [r5]
 	adds r1, r6, #0
@@ -5998,7 +5998,7 @@ SBServerListConnectAndQuery: @ 0x02110304
 	ldr r1, ov05_data_021104b4 @ =0x0214186c
 	ldr r2, ov05_data_021104b8 @ =0x02141840
 	ldr r3, ov05_data_021104bc @ =0x0000020a
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02110324:
 	cmp r6, #0
 	bne .Lov05_0211032a
@@ -6009,7 +6009,7 @@ SBServerListConnectAndQuery: @ 0x02110304
 	ldr r7, ov05_data_021104c0 @ =0x0214185c
 .Lov05_02110330:
 	adds r0, r6, #0
-	bl func_02083050
+	bl strlen
 	movs r1, #1
 	lsls r1, r1, #8
 	cmp r0, r1
@@ -6020,7 +6020,7 @@ SBServerListConnectAndQuery: @ 0x02110304
 	pop {r4, r5, r6, r7, pc}
 .Lov05_02110346:
 	adds r0, r7, #0
-	bl func_02083050
+	bl strlen
 	movs r1, #1
 	lsls r1, r1, #8
 	cmp r0, r1
@@ -6341,7 +6341,7 @@ ov05_func_021105c0: @ 0x021105c0
 	adds r0, #0x54
 	str r1, [sp]
 	adds r7, r2, #0
-	bl func_02083050
+	bl strlen
 	str r0, [sp, #4]
 	adds r0, r5, #0
 	str r0, [sp, #8]
@@ -6535,7 +6535,7 @@ AllKeysPresent: @ 0x021106b8
 	ldr r1, ov05_data_02110748 @ =0x0214186c
 	ldr r2, ov05_data_0211074c @ =0x021417f4
 	ldr r3, ov05_data_02110750 @ =0x00000317
-	bl func_020805b4
+	bl __msl_assertion_failed
 	movs r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov05_0211072e:
@@ -6766,7 +6766,7 @@ ov05_func_02110798: @ 0x02110798
 	adds r2, r5, #0
 	bl ov05_func_0210f26c
 	adds r0, r5, #0
-	bl func_02083050
+	bl strlen
 	adds3 r0, r0, 1
 	adds r5, r5, r0
 	subs r4, r4, r0
@@ -6806,7 +6806,7 @@ ov05_func_02110798: @ 0x02110798
 .Lov05_02110922:
 	adds r0, r5, #0
 	adds r7, r5, #0
-	bl func_02083050
+	bl strlen
 	adds3 r0, r0, 1
 	adds r5, r5, r0
 	subs r4, r4, r0
@@ -6815,7 +6815,7 @@ ov05_func_02110798: @ 0x02110798
 	adds r2, r5, #0
 	bl ov05_func_0210f26c
 	adds r0, r5, #0
-	bl func_02083050
+	bl strlen
 	adds3 r0, r0, 1
 	adds r5, r5, r0
 	subs r4, r4, r0
@@ -7029,7 +7029,7 @@ ProcessMainListData: @ 0x02110a50
 	ldr r1, ov05_data_02110d1c @ =0x0214186c
 	ldr r2, ov05_data_02110d20 @ =0x0214182c
 	ldr r3, ov05_data_02110d24 @ =0x000004af
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02110cd4:
 	ldr r0, [r4, #0x7c]
 	cmp r0, #0
@@ -7662,7 +7662,7 @@ ProcessAdHocData: @ 0x021110b4
 	ldr r1, ov05_data_021111d8 @ =0x0214186c
 	ldr r2, ov05_data_021111dc @ =0x02141818
 	ldr r3, ov05_data_021111e0 @ =0x000005b4
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_021111a0:
 	adds r0, r4, #0
 	adds r0, #0x80

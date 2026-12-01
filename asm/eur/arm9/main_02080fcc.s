@@ -1812,8 +1812,8 @@ func_02081cac: @ 0x02081cac
 .L02081cb2:
 	bx lr
 
-	thumb_func_start func_02081cb4
-func_02081cb4: @ 0x02081cb4
+	thumb_func_start __msl_assertion_failed
+__msl_assertion_failed: @ 0x02081cb4
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -2271,7 +2271,7 @@ func_02081fd8: @ 0x02081fd8
 	adds r5, r0, #0
 	adds r0, r4, #0
 	str r2, [sp]
-	bl func_02084750
+	bl strlen
 	adds r6, r0, #0
 	cmp r5, #0
 	beq .L02082028
@@ -4803,7 +4803,7 @@ func_02083200: @ 0x02083200
 	cmp r0, #0
 	bne .L0208325c
 	ldr r0, [sp, #0xc]
-	bl func_02084750
+	bl strlen
 	adds r2, r0, #0
 	ldr r0, [sp, #0x34]
 	adds r0, r0, r2
@@ -5148,7 +5148,7 @@ func_02083200: @ 0x02083200
 	b .L020836de
 .L020836a8:
 	ldr r0, [sp, #0x1c]
-	bl func_02084750
+	bl strlen
 	adds r4, r0, #0
 	beq .L020836ce
 	ldr r1, [sp, #0x1c]
@@ -7113,8 +7113,8 @@ data_02084748: @ 0x02084748
 data_0208474c: @ 0x0208474c
 	.word 0x020e4ae8
 
-	thumb_func_start func_02084750
-func_02084750: @ 0x02084750
+	thumb_func_start strlen
+strlen: @ 0x02084750
 	movs r3, #0
 	mvns r3, r3
 	movs r1, #0

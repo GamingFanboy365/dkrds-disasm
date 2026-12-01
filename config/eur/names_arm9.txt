@@ -162,3 +162,16 @@
 # propagated from usa arm9 by fingerprint
 0x01ff8000 Anim_DecodeFrame
 0x01ff821c Anim_SamplePose
+# propagated from usa arm9 by fingerprint
+0x01ffb23c Math_StepToward
+0x01ffe68c Bits_Read
+0x01ffe6b8 Bits_ReadVec3
+0x0200464c Segment_Draw
+0x020709d8 FX_GetDivResult
+0x02070a70 FX_DivAsync
+0x02070b04 VEC_Subtract
+0x0207112c FX_Mul
+0x020758d0 OS_GetTick
+0x02081cb4 __msl_assertion_failed
+0x02084750 strlen
+0x0208c744 __register_global_object

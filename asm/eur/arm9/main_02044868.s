@@ -4988,7 +4988,7 @@ func_020470e0: @ 0x020470e0
 	bl func_02070964
 	adds r1, r0, #0
 	ldr r0, data_020471d4 @ =0x0000019a
-	blx func_0207112c
+	blx FX_Mul
 	adds r0, #0x14
 	str r0, [r4, #0x50]
 .L02047144:
@@ -5019,7 +5019,7 @@ func_020470e0: @ 0x020470e0
 	bl func_02070964
 	adds r1, r0, #0
 	ldr r0, data_020471d4 @ =0x0000019a
-	blx func_0207112c
+	blx FX_Mul
 	adds r0, #0x14
 	str r0, [r4, #0x50]
 .L02047184:
@@ -7418,7 +7418,7 @@ func_02048304: @ 0x02048304
 	adds r1, r4, #0
 	adds r1, #0xb8
 	ldr r1, [r1]
-	blx func_0207112c
+	blx FX_Mul
 	movs r2, #1
 	adds r0, r5, r0
 	movs r1, #0
@@ -7431,7 +7431,7 @@ func_02048304: @ 0x02048304
 	cmp r0, r1
 	bge .L02048410
 	movs r2, #0x29
-	blx func_01ffb23c
+	blx Math_StepToward
 	adds r1, r4, #0
 	adds r1, #0x9c
 	str r0, [r1]
@@ -7441,7 +7441,7 @@ func_02048304: @ 0x02048304
 	movs r0, #2
 	ldr r1, [r1]
 	lsls r0, r0, #0xe
-	blx func_0207112c
+	blx FX_Mul
 	adds r6, r0, #0
 	movs r0, #0x80
 	lsls r7, r0, #5

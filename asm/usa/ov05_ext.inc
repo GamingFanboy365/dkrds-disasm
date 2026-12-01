@@ -199,7 +199,7 @@
 	.set DC_FlushRange, 0x02073b58
 	.type DC_FlushRange, %function
 	.thumb_set func_02074194, 0x02074195
-	.thumb_set func_020741e0, 0x020741e1
+	.thumb_set OS_GetTick, 0x020741e1
 	.thumb_set func_02074318, 0x02074319
 	.thumb_set func_02074324, 0x02074325
 	.thumb_set func_020743f8, 0x020743f9
@@ -307,7 +307,7 @@
 	.thumb_set func_0208030c, 0x0208030d
 	.thumb_set func_020803e0, 0x020803e1
 	.thumb_set func_020805ac, 0x020805ad
-	.thumb_set func_020805b4, 0x020805b5
+	.thumb_set __msl_assertion_failed, 0x020805b5
 	.thumb_set func_02080980, 0x02080981
 	.thumb_set func_0208099c, 0x0208099d
 	.thumb_set func_020809d4, 0x020809d5
@@ -318,7 +318,7 @@
 	.thumb_set func_02082348, 0x02082349
 	.thumb_set func_02082370, 0x02082371
 	.thumb_set func_02082f80, 0x02082f81
-	.thumb_set func_02083050, 0x02083051
+	.thumb_set strlen, 0x02083051
 	.thumb_set func_02083064, 0x02083065
 	.thumb_set func_020830e0, 0x020830e1
 	.thumb_set func_02083118, 0x02083119

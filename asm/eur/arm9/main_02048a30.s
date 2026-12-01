@@ -458,7 +458,7 @@ func_02048d88: @ 0x02048d88
 	ldr r0, [r2, r1]
 	subs r1, #0x2b
 	rsbs r0, r0, #0
-	blx func_0207112c
+	blx FX_Mul
 	adds r1, r0, #0
 	movs r0, #0x43
 	lsls r0, r0, #2
@@ -692,14 +692,14 @@ func_02048f20: @ 0x02048f20
 	blt .L02048f94
 	subs r0, r0, r1
 	ldr r1, data_02048f98 @ =0x00000333
-	blx func_0207112c
+	blx FX_Mul
 	adds r5, r0, #0
 	adds r0, r4, #0
 	adds r1, r4, #0
 	adds r0, #0x1c
 	adds r1, #0x10
 	add r2, sp, #0
-	bl func_02070b04
+	bl VEC_Subtract
 	add r0, sp, #0
 	adds r1, r0, #0
 	blx func_02070c68
@@ -1328,7 +1328,7 @@ func_02049384: @ 0x02049384
 	ldr r0, [r0]
 	lsls r1, r1, #0xc
 	movs r2, #0x66
-	blx func_01ffb23c
+	blx Math_StepToward
 	adds r1, r5, #0
 	adds r1, #0xa8
 	str r0, [r1]
@@ -1465,7 +1465,7 @@ func_02049384: @ 0x02049384
 	ldr r0, [r0]
 	lsls r1, r1, #0xc
 	movs r2, #0x66
-	blx func_01ffb23c
+	blx Math_StepToward
 	adds r5, #0xa8
 	str r0, [r5]
 .L02049540:
@@ -1524,7 +1524,7 @@ func_02049550: @ 0x02049550
 	add r1, sp, #0x44
 	add r2, sp, #0x14
 	adds3 r4, r4, 1
-	bl func_02070b04
+	bl VEC_Subtract
 	add r1, sp, #0x60
 	movs r0, #0xc
 	ldrsh r0, [r1, r0]
@@ -1588,7 +1588,7 @@ func_02049550: @ 0x02049550
 	blx func_02070b48
 	adds r1, r0, #0
 	ldr r0, data_020496ac @ =0x00000ccd
-	blx func_0207112c
+	blx FX_Mul
 	movs r1, #0
 	add r2, sp, #0x20
 	subs r0, r1, r0
@@ -2074,7 +2074,7 @@ func_020497c0: @ 0x020497c0
 	adds r1, r5, #0
 	adds r0, #0x10
 	adds r1, #0xc4
-	bl func_02070b04
+	bl VEC_Subtract
 	b .L02049a46
 .L020499f4:
 	adds r0, r5, #0
@@ -2093,7 +2093,7 @@ func_020497c0: @ 0x020497c0
 	add r0, sp, #0x7c
 	adds r1, #0x10
 	adds r2, #0xe8
-	bl func_02070b04
+	bl VEC_Subtract
 	adds r0, r5, #0
 	adds r0, #0xc0
 	ldr r0, [r0]
@@ -2435,7 +2435,7 @@ func_02049c48: @ 0x02049c48
 	ldr r0, [r0]
 	movs r1, #0x40
 	lsls r0, r0, #0xc
-	blx func_0207112c
+	blx FX_Mul
 	adds r1, r5, #0
 	adds r1, #0x94
 	str r0, [r1]
@@ -2444,7 +2444,7 @@ func_02049c48: @ 0x02049c48
 	ldr r0, [r0]
 	movs r1, #0x40
 	lsls r0, r0, #0xc
-	blx func_0207112c
+	blx FX_Mul
 	adds r1, r5, #0
 	adds r1, #0x98
 	str r0, [r1]

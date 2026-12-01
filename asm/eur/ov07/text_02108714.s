@@ -4371,7 +4371,7 @@ ov07_func_0210b338: @ 0x0210b338
 	subs r0, #0x4c
 	subs r0, r2, r0
 	lsls r0, r0, #0xc
-	blx func_0207112c
+	blx FX_Mul
 	movs r2, #1
 	movs r1, #0
 	lsls r2, r2, #0xc
@@ -4389,7 +4389,7 @@ ov07_func_0210b364: @ 0x0210b364
 	adds r5, r0, #0
 	adds r0, r2, #0
 	lsls r1, r1, #0xe
-	blx func_0207112c
+	blx FX_Mul
 	lsls r1, r4, #2
 	adds r2, r5, r1
 	ldr r1, ov07_data_0210b388 @ =0x00000544
@@ -4981,7 +4981,7 @@ ov07_func_0210b794: @ 0x0210b794
 	ldr r0, [r0]
 	ldr r2, ov07_data_0210bb20 @ =0x00000333
 	movs r1, #0
-	blx func_01ffb23c
+	blx Math_StepToward
 	adds r1, r4, #0
 	adds r1, #0x84
 	str r0, [r1]
@@ -4990,7 +4990,7 @@ ov07_func_0210b794: @ 0x0210b794
 	movs r1, #1
 	ldr r0, [r0]
 	lsls r1, r1, #0x14
-	blx func_0207112c
+	blx FX_Mul
 	asrs r5, r0, #0xc
 	movs r6, #0
 	b .Lov07_0210b85a
@@ -5319,7 +5319,7 @@ ov07_func_0210b794: @ 0x0210b794
 	ldr r0, [r0]
 	ldr r2, ov07_data_0210bb20 @ =0x00000333
 	lsls r1, r1, #0xc
-	blx func_01ffb23c
+	blx Math_StepToward
 	adds r1, r4, #0
 	adds r1, #0x84
 	str r0, [r1]
@@ -5328,7 +5328,7 @@ ov07_func_0210b794: @ 0x0210b794
 	movs r1, #1
 	ldr r0, [r0]
 	lsls r1, r1, #0x14
-	blx func_0207112c
+	blx FX_Mul
 	asrs r5, r0, #0xc
 	movs r6, #0
 	b .Lov07_0210bafa
@@ -5585,7 +5585,7 @@ ov07_func_0210c0c4: @ 0x0210c0c4
 	str r1, [r0, #0xc]
 	ldr r0, ov07_data_0210c0e0 @ =0x0210c3ac
 	ldr r1, ov07_data_0210c0f4 @ =0x021080a5
-	bl func_0208c744
+	bl __register_global_object
 	pop {r3, pc}
 ov07_data_0210c0e0: @ 0x0210c0e0
 	.word 0x0210c3ac
@@ -5612,7 +5612,7 @@ ov07_func_0210c0f8: @ 0x0210c0f8
 	str r1, [r0, #0xc]
 	ldr r0, ov07_data_0210c114 @ =0x0210c3c8
 	ldr r1, ov07_data_0210c128 @ =0x0210a20d
-	bl func_0208c744
+	bl __register_global_object
 	pop {r3, pc}
 ov07_data_0210c114: @ 0x0210c114
 	.word 0x0210c3c8

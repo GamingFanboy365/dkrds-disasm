@@ -3385,7 +3385,7 @@ AssetSet_ReadAll: @ 0x0200dab8
 	str r1, [r2, r0]
 	ldr r1, [sp, #4]
 	adds r0, r4, #0
-	blx func_0207112c
+	blx FX_Mul
 	str r0, [r5, #0x20]
 	ldr r0, [sp]
 	ldr r2, [sp, #8]
@@ -3602,7 +3602,7 @@ AssetSet_Decompress: @ 0x0200dc18
 	ldr r0, [sp, #4]
 	subs r0, r1, r0
 	ldr r1, [sp, #8]
-	blx func_0207112c
+	blx FX_Mul
 	str r0, [r5, #0x20]
 	ldr r0, [sp, #4]
 	subs3 r0, r0, 1
@@ -4896,15 +4896,15 @@ func_0200e5c8: @ 0x0200e5c8
 	beq .L0200e5fc
 	ldr r0, [r4]
 	adds r1, r6, #0
-	blx func_0207112c
+	blx FX_Mul
 	str r0, [r4]
 	ldr r0, [r4, #4]
 	adds r1, r6, #0
-	blx func_0207112c
+	blx FX_Mul
 	str r0, [r4, #4]
 	ldr r0, [r4, #8]
 	adds r1, r6, #0
-	blx func_0207112c
+	blx FX_Mul
 	str r0, [r4, #8]
 .L0200e5fc:
 	movs r0, #1
@@ -4914,15 +4914,15 @@ func_0200e5c8: @ 0x0200e5c8
 	beq .L0200e624
 	ldr r0, [r4, #0xc]
 	adds r1, r6, #0
-	blx func_0207112c
+	blx FX_Mul
 	str r0, [r4, #0xc]
 	ldr r0, [r4, #0x10]
 	adds r1, r6, #0
-	blx func_0207112c
+	blx FX_Mul
 	str r0, [r4, #0x10]
 	ldr r0, [r4, #0x14]
 	adds r1, r6, #0
-	blx func_0207112c
+	blx FX_Mul
 	str r0, [r4, #0x14]
 .L0200e624:
 	movs r0, #1
@@ -4932,15 +4932,15 @@ func_0200e5c8: @ 0x0200e5c8
 	beq .L0200e64c
 	ldr r0, [r4, #0x18]
 	adds r1, r6, #0
-	blx func_0207112c
+	blx FX_Mul
 	str r0, [r4, #0x18]
 	ldr r0, [r4, #0x1c]
 	adds r1, r6, #0
-	blx func_0207112c
+	blx FX_Mul
 	str r0, [r4, #0x1c]
 	ldr r0, [r4, #0x20]
 	adds r1, r6, #0
-	blx func_0207112c
+	blx FX_Mul
 	str r0, [r4, #0x20]
 .L0200e64c:
 	ldr r0, [r5, #0x20]
@@ -7985,7 +7985,7 @@ func_0200fb64: @ 0x0200fb64
 	ldr r0, [r4, r1]
 	adds r1, #0x28
 	ldr r1, [r4, r1]
-	blx func_0207112c
+	blx FX_Mul
 	movs r1, #0x8b
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -7993,7 +7993,7 @@ func_0200fb64: @ 0x0200fb64
 	adds r1, #0x2c
 	ldr r0, [r4, r0]
 	ldr r1, [r4, r1]
-	blx func_0207112c
+	blx FX_Mul
 	movs r1, #0x23
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -8122,7 +8122,7 @@ func_0200fc70: @ 0x0200fc70
 	adds r2, #0xc
 	bx r3
 data_0200fc8c: @ 0x0200fc8c
-	.word func_02070b04
+	.word VEC_Subtract
 
 	thumb_func_start func_0200fc90
 func_0200fc90: @ 0x0200fc90
@@ -8518,7 +8518,7 @@ func_0200ff9c: @ 0x0200ff9c
 	mov r0, #0x1000
 	mov r8, r2
 	mov r4, r3
-	blx func_02070a70
+	blx FX_DivAsync
 	smull r0, r3, r7, r7
 	adds r6, r0, #0x800
 	smull r2, r1, r5, r8

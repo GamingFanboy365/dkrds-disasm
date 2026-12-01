@@ -13,7 +13,7 @@ ov05_func_021054d4: @ 0x021054d4
 	str r7, [sp, #0xc]
 	bl func_0208222c
 	add r0, sp, #0xa4
-	bl func_02083050
+	bl strlen
 	add r2, sp, #0x30
 	adds r1, r0, #0
 	add r0, sp, #0xa4
@@ -223,7 +223,7 @@ gpiCheckConnect: @ 0x02105650
 	ldr r1, ov05_data_021056b4 @ =0x0213fb04
 	ldr r2, ov05_data_021056b8 @ =0x0213f940
 	ldr r3, ov05_data_021056bc @ =0x000002ef
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_0210569c:
 	movs r0, #0x76
 	movs r1, #2
@@ -647,7 +647,7 @@ gpiIntToDate: @ 0x02105994
 	ldr r1, ov05_data_021059f8 @ =0x0213fde4
 	ldr r2, ov05_data_021059fc @ =0x0213fdc0
 	movs r3, #0xb7
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_021059c8:
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -1012,7 +1012,7 @@ gpiProcessGetInfo: @ 0x02105c04
 	ldr r1, ov05_data_02105f64 @ =0x0213fde4
 	ldr r2, ov05_data_02105f68 @ =0x0213fdd0
 	ldr r3, ov05_data_02105f6c @ =0x0000015a
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02105c96:
 	adds r0, r7, #0
 	adds r1, r4, #0
@@ -2278,7 +2278,7 @@ gpiFailedOpCallback: @ 0x02106cf8
 	ldr r1, ov05_data_02106ed4 @ =0x02140140
 	ldr r2, ov05_data_02106ed8 @ =0x02140104
 	movs r3, #0x22
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02106d12:
 	ldr r0, [r5]
 	cmp r0, #0
@@ -2287,7 +2287,7 @@ gpiFailedOpCallback: @ 0x02106cf8
 	ldr r1, ov05_data_02106ed4 @ =0x02140140
 	ldr r2, ov05_data_02106ed8 @ =0x02140104
 	movs r3, #0x23
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02106d24:
 	cmp r4, #0
 	bne .Lov05_02106d34
@@ -2295,7 +2295,7 @@ gpiFailedOpCallback: @ 0x02106cf8
 	ldr r1, ov05_data_02106ed4 @ =0x02140140
 	ldr r2, ov05_data_02106ed8 @ =0x02140104
 	movs r3, #0x24
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02106d34:
 	ldr r1, [r4, #0xc]
 	ldr r0, [r4, #0x10]
@@ -2496,7 +2496,7 @@ gpiFailedOpCallback: @ 0x02106cf8
 	ldr r1, ov05_data_02106ed4 @ =0x02140140
 	ldr r2, ov05_data_02106ed8 @ =0x02140104
 	movs r3, #0x6b
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02106ec8:
 	movs r0, #0
 	add sp, #0x10
@@ -2602,7 +2602,7 @@ gpiDestroyOperation: @ 0x02106f64
 	ldr r1, ov05_data_02106fc8 @ =0x02140140
 	ldr r2, ov05_data_02106fcc @ =0x021400f0
 	movs r3, #0xb6
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02106f8e:
 	ldr r0, [r4, #4]
 	movs r1, #2
@@ -2752,7 +2752,7 @@ gpiProcessOperation: @ 0x02107060
 	ldr r1, ov05_data_021070c8 @ =0x02140140
 	ldr r2, ov05_data_021070cc @ =0x02140118
 	ldr r3, ov05_data_021070d0 @ =0x00000146
-	bl func_020805b4
+	bl __msl_assertion_failed
 	cmp r4, #0
 	beq .Lov05_021070bc
 	str r4, [r6, #0x1c]
@@ -2822,7 +2822,7 @@ gpiProcessPeerInitiatingConnection: @ 0x021070d4
 	ldr r1, ov05_data_021072fc @ =0x0214034c
 	ldr r2, ov05_data_02107300 @ =0x02140288
 	movs r3, #0x9f
-	bl func_020805b4
+	bl __msl_assertion_failed
 	ldr r0, [r4, #0x30]
 	cmp r0, #0
 	ble .Lov05_021072c2
@@ -2874,7 +2874,7 @@ gpiProcessPeerAcceptingConnection: @ 0x02107304
 	ldr r1, ov05_data_0210745c @ =0x0214034c
 	ldr r2, ov05_data_02107460 @ =0x02140264
 	movs r3, #0xc1
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02107320:
 	add r0, sp, #8
 	str r0, [sp]
@@ -2970,7 +2970,7 @@ gpiProcessPeerAcceptingConnection: @ 0x02107304
 	bl func_0208222c
 	add r0, sp, #0x80
 	adds r0, #1
-	bl func_02083050
+	bl strlen
 	adds r1, r0, #0
 	add r0, sp, #0x80
 	adds r0, #1
@@ -3320,7 +3320,7 @@ gpiProcessPeer: @ 0x0210768c
 	ldr r1, ov05_data_021076e4 @ =0x0214034c
 	ldr r2, ov05_data_021076e8 @ =0x02140204
 	ldr r3, ov05_data_021076ec @ =0x000001d9
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_021076a6:
 	ldr r0, [r5]
 	cmp r0, #0x69
@@ -3399,7 +3399,7 @@ gpiRemovePeer: @ 0x0210772c
 	ldr r1, ov05_data_021077c8 @ =0x0214034c
 	ldr r2, ov05_data_021077cc @ =0x021401f4
 	ldr r3, ov05_data_021077d0 @ =0x00000213
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02107742:
 	ldr r0, ov05_data_021077d4 @ =0x00000434
 	ldr r1, [r6, r0]
@@ -3419,7 +3419,7 @@ gpiRemovePeer: @ 0x0210772c
 	ldr r1, ov05_data_021077c8 @ =0x0214034c
 	ldr r2, ov05_data_021077cc @ =0x021401f4
 	ldr r3, ov05_data_021077dc @ =0x00000225
-	bl func_020805b4
+	bl __msl_assertion_failed
 	ldr r1, ov05_data_021077e0 @ =0x021403cc
 	adds r0, r5, #0
 	bl ov05_func_021098cc
@@ -3846,7 +3846,7 @@ gpiPeerAddMessage: @ 0x02107aa0
 	ldr r1, ov05_data_02107b70 @ =0x0214034c
 	ldr r2, ov05_data_02107b74 @ =0x02140214
 	lsls r3, r3, #6
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02107abe:
 	cmp r6, #0
 	bne .Lov05_02107ace
@@ -3854,10 +3854,10 @@ gpiPeerAddMessage: @ 0x02107aa0
 	ldr r1, ov05_data_02107b70 @ =0x0214034c
 	ldr r2, ov05_data_02107b74 @ =0x02140214
 	ldr r3, ov05_data_02107b7c @ =0x00000341
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02107ace:
 	adds r0, r6, #0
-	bl func_02083050
+	bl strlen
 	str r0, [sp]
 	add r1, sp, #4
 	movs r0, #0
@@ -3959,7 +3959,7 @@ gpiPeerStartTransferMessage: @ 0x02107b8c
 	ldr r1, ov05_data_02107bd0 @ =0x0214034c
 	ldr r2, ov05_data_02107bd4 @ =0x02140228
 	ldr r3, ov05_data_02107bd8 @ =0x00000376
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02107bac:
 	ldr r1, ov05_data_02107bdc @ =0x021404a4
 	str r4, [sp]
@@ -4000,7 +4000,7 @@ gpiPeerFinishTransferMessage: @ 0x02107be0
 	ldr r1, ov05_data_02107c60 @ =0x0214034c
 	ldr r2, ov05_data_02107c64 @ =0x02140244
 	ldr r3, ov05_data_02107c68 @ =0x00000389
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02107bfc:
 	cmp r4, #0
 	bne .Lov05_02107c02
@@ -4011,7 +4011,7 @@ gpiPeerFinishTransferMessage: @ 0x02107be0
 	cmp r6, r0
 	bne .Lov05_02107c12
 	adds r0, r4, #0
-	bl func_02083050
+	bl strlen
 	adds r6, r0, #0
 .Lov05_02107c12:
 	ldr r1, ov05_data_02107c70 @ =0x021404bc
@@ -4266,7 +4266,7 @@ gpiProfileListAdd: @ 0x02107dec
 	ldr r1, ov05_data_02107e74 @ =0x0214053c
 	ldr r2, ov05_data_02107e78 @ =0x021404cc
 	ldr r3, ov05_data_02107e7c @ =0x000002b5
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02107e0a:
 	cmp r5, #0
 	bgt .Lov05_02107e14
@@ -4628,7 +4628,7 @@ gpiStartProfileSearch: @ 0x02107fe4
 	ldr r1, ov05_data_0210811c @ =0x02140688
 	ldr r2, ov05_data_02108120 @ =0x02140574
 	movs r3, #0x59
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_021080aa:
 	ldr r1, ov05_data_02108124 @ =0x0000cd74
 	add r0, sp, #0
@@ -5578,7 +5578,7 @@ ov05_data_0210870c: @ 0x0210870c
 	ldr r1, ov05_data_02108abc @ =0x02140688
 	ldr r2, ov05_data_02108ac0 @ =0x0214054c
 	ldr r3, ov05_data_02108ac4 @ =0x00000275
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02108860:
 	adds r1, r4, #0
 	ldr r2, ov05_data_02108ac8 @ =0x02140808
@@ -7223,7 +7223,7 @@ ov05_data_021091fc: @ 0x021091fc
 	ldr r1, ov05_data_021095c8 @ =0x02140688
 	ldr r2, ov05_data_021095cc @ =0x0214054c
 	ldr r3, ov05_data_021095d0 @ =0x00000515
-	bl func_020805b4
+	bl __msl_assertion_failed
 .Lov05_02109584:
 	ldr r0, [sp, #0x44]
 	str r0, [r7, #4]
@@ -7303,4 +7303,4 @@ ov05_data_021095d0: @ 0x021095d0
 	ldr r1, ov05_data_0210964c @ =0x02140688
 	ldr r2, ov05_data_02109650 @ =0x0214054c
 	ldr r3, ov05_data_02109654 @ =0x0000052a
-	bl func_020805b4
+	bl __msl_assertion_failed

@@ -4286,7 +4286,7 @@ func_020036b4: @ 0x020036b4
 	ldr r0, [r4, #0x20]
 	lsls r0, r1
 	ldr r1, [r4, #0x24]
-	bl func_0206f274
+	bl FX_Div
 	asrs r0, r0, #0xc
 	pop {r4, pc}
 	.byte 0xc0, 0x46

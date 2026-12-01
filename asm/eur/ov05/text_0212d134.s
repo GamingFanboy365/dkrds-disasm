@@ -289,13 +289,13 @@ ov05_func_0212d2d8: @ 0x0212d2d8
 	ldr r1, [r0]
 	ldr r0, ov05_data_0212d3b0 @ =0x00000acc
 	strb r2, [r1, r0]
-	bl func_020758d0
+	bl OS_GetTick
 	ldr r0, ov05_data_0212d378 @ =0x0214a44c
 	ldr r1, [r0]
 	ldr r0, ov05_data_0212d3b4 @ =0x0000064c
 	adds r0, r1, r0
 	bl ov05_func_0213e1e0
-	bl func_020758d0
+	bl OS_GetTick
 	bl ov05_func_021297cc
 	ldr r1, ov05_data_0212d378 @ =0x0214a44c
 	ldr r2, [r1]
@@ -345,10 +345,10 @@ ov05_func_0212d3bc: @ 0x0212d3bc
 	adds r7, r0, #0
 	adds r6, r1, #0
 	adds r5, r2, #0
-	bl func_02084750
+	bl strlen
 	adds r4, r0, #0
 	adds r0, r6, #0
-	bl func_02084750
+	bl strlen
 	adds r1, r0, #0
 	cmp r4, r5
 	blt .Lov05_0212d3dc
@@ -5260,7 +5260,7 @@ ov05_func_0212f9bc: @ 0x0212f9bc
 	lsls r1, r1, #0xc
 	bl func_02073ea0
 	adds r0, r4, #0
-	bl func_02084750
+	bl strlen
 	add sp, #0xc
 	pop {r3, r4, pc}
 	.byte 0xc0, 0x46
@@ -5283,7 +5283,7 @@ ov05_func_0212f9e4: @ 0x0212f9e4
 	adds r3, r7, #0
 	bl ov05_func_0212f9bc
 	adds r0, r4, #0
-	bl func_02084750
+	bl strlen
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
@@ -5311,7 +5311,7 @@ ov05_func_0212fa0c: @ 0x0212fa0c
 	movs r7, #1
 .Lov05_0212fa32:
 	adds r0, r6, #0
-	bl func_02084750
+	bl strlen
 	adds r2, r0, #0
 	adds r0, r4, #1
 	adds r1, r6, #0
@@ -5319,7 +5319,7 @@ ov05_func_0212fa0c: @ 0x0212fa0c
 	cmp r0, #0
 	bne .Lov05_0212fa54
 	adds r0, r6, #0
-	bl func_02084750
+	bl strlen
 	adds r0, r0, r4
 	ldrsb r0, [r0, r7]
 	cmp r5, r0
@@ -5362,7 +5362,7 @@ ov05_func_0212fa0c: @ 0x0212fa0c
 	b .Lov05_0212faa4
 .Lov05_0212fa9c:
 	adds r0, r4, #1
-	bl func_02084750
+	bl strlen
 	adds r5, r0, #0
 .Lov05_0212faa4:
 	ldr r0, [sp]
@@ -5409,7 +5409,7 @@ ov05_func_0212fab8: @ 0x0212fab8
 	bne .Lov05_0212fb3e
 	add r0, sp, #0
 	bl func_02075df4
-	bl func_020758d0
+	bl OS_GetTick
 	adds r5, r1, #0
 	ldr r1, [sp]
 	ldr r2, [sp, #4]
@@ -5643,13 +5643,13 @@ ov05_func_0212fba0: @ 0x0212fba0
 	adds r0, r1, r0
 	bl ov05_func_021386e4
 	adds r0, r4, #0
-	bl func_02084750
+	bl strlen
 	movs r1, #1
 	lsls r1, r1, #8
 	cmp r0, r1
 	bhs .Lov05_0212fcde
 	adds r0, r4, #0
-	bl func_02084750
+	bl strlen
 	adds r5, r0, #0
 	b .Lov05_0212fce0
 .Lov05_0212fcde:
@@ -5663,13 +5663,13 @@ ov05_func_0212fba0: @ 0x0212fba0
 	movs r1, #0
 	strb r1, [r0, r5]
 	ldr r0, [sp, #0x20]
-	bl func_02084750
+	bl strlen
 	movs r1, #1
 	lsls r1, r1, #8
 	cmp r0, r1
 	bhs .Lov05_0212fd08
 	ldr r0, [sp, #0x20]
-	bl func_02084750
+	bl strlen
 	adds r4, r0, #0
 	b .Lov05_0212fd0a
 .Lov05_0212fd08:
@@ -7448,7 +7448,7 @@ ov05_func_02130a7c: @ 0x02130a7c
 	cmp r0, #0
 	bne .Lov05_02130b32
 	ldr r0, ov05_data_02130b38 @ =0x02145f80
-	bl func_02084750
+	bl strlen
 	adds r2, r0, #0
 	ldr r1, ov05_data_02130b38 @ =0x02145f80
 	adds r0, r4, #0
@@ -7456,7 +7456,7 @@ ov05_func_02130a7c: @ 0x02130a7c
 	cmp r0, #0
 	bne .Lov05_02130b32
 	ldr r0, ov05_data_02130b38 @ =0x02145f80
-	bl func_02084750
+	bl strlen
 	adds r4, r4, r0
 	adds r0, r4, #0
 	movs r1, #0x76
@@ -7477,7 +7477,7 @@ ov05_func_02130a7c: @ 0x02130a7c
 	adds r0, r6, #1
 	adds r4, r4, r0
 	ldr r0, ov05_data_02130b3c @ =0x02145f88
-	bl func_02084750
+	bl strlen
 	adds r2, r0, #0
 	ldr r1, ov05_data_02130b3c @ =0x02145f88
 	adds r0, r4, #0
@@ -7500,7 +7500,7 @@ ov05_func_02130a7c: @ 0x02130a7c
 	bne .Lov05_02130b32
 .Lov05_02130b20:
 	ldr r0, ov05_data_02130b3c @ =0x02145f88
-	bl func_02084750
+	bl strlen
 	adds r2, r0, #0
 	ldr r1, [r5]
 	adds r0, r7, #0
@@ -7973,7 +7973,7 @@ ov05_func_02130e54: @ 0x02130e54
 	ldr r0, [r0, #0x30]
 	cmp r0, #0
 	beq .Lov05_02130ee2
-	bl func_020758d0
+	bl OS_GetTick
 	ldr r2, ov05_data_02130ee4 @ =0x0214a684
 	ldr r2, [r2, #4]
 	ldr r3, [r2, #0x34]
@@ -8238,7 +8238,7 @@ ov05_func_0213108c: @ 0x0213108c
 	bl func_02084764
 	ldr r0, ov05_data_021310f4 @ =0x0214a684
 	ldr r4, [r0, #4]
-	bl func_020758d0
+	bl OS_GetTick
 	str r0, [r4, #0x34]
 	str r1, [r4, #0x38]
 	movs r3, #1
@@ -8329,7 +8329,7 @@ ov05_func_021310f8: @ 0x021310f8
 	bl func_0205fea0
 	b .Lov05_0213118c
 .Lov05_02131172:
-	bl func_020758d0
+	bl OS_GetTick
 	ldr r2, ov05_data_02131200 @ =0x6c078965
 	ldr r3, ov05_data_02131204 @ =0x5d588b65
 	blx _ll_mul
@@ -8380,7 +8380,7 @@ ov05_func_021310f8: @ 0x021310f8
 	ldr r0, ov05_data_021311fc @ =0x0214a684
 	ldr r0, [r0, #4]
 	str r4, [r0, #0x24]
-	bl func_020758d0
+	bl OS_GetTick
 	ldr r2, ov05_data_021311fc @ =0x0214a684
 	ldr r2, [r2, #4]
 	str r0, [r2, #0x28]

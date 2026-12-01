@@ -176,3 +176,16 @@
 0x01ff821c Anim_SamplePose        # decodes frames N, N+1, interpolates, builds node matrices via the parent table
 0x01ffe68c Bits_Read              # (base, bitpos, n): LSB-first, unsigned
 0x01ffe6b8 Bits_ReadVec3          # (base, bitpos, n, out): three signed n-bit fields
+# runtime / SDK, identified by behaviour
+0x0206fa3c FX_Mul                 # smull, +0x800, >>12 (fx32 multiply)
+0x0206f274 FX_Div                 # FX_DivAsync + FX_GetDivResult (hardware divider)
+0x0206f380 FX_DivAsync
+0x0206f2e8 FX_GetDivResult
+0x0206f414 VEC_Subtract           # (a, b, out) fx32 vectors
+0x0208b044 __register_global_object # (obj, dtor, entry): static-initializer destructor chain
+0x0201fdd4 operator_new           # Heap via 0x0201FA68, alignment 4
+0x0201fe24 operator_delete        # thunk to Heap_Free
+0x020805b4 __msl_assertion_failed # "Assertion (%s) failed in \"%s\", function \"%s\", line %d"
+0x02083050 strlen
+0x020741e0 OS_GetTick             # timer 0 (0x04000100) + overflow count, interrupts off
+0x01ffb23c Math_StepToward        # (cur, target, step) without overshooting

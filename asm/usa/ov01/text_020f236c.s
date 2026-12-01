@@ -297,7 +297,7 @@ ov01_func_020f24f0: @ 0x020f24f0
 	str r0, [sp, #0x1c]
 .Lov01_020f25c2:
 	movs r0, #0x90
-	bl func_0201fdd4
+	bl operator_new
 	adds r1, r0, #0
 	beq .Lov01_020f25ea
 	ldr r1, [sp, #0x24]
@@ -2846,7 +2846,7 @@ ov01_func_020f4570: @ 0x020f4570
 	adds r0, r4, #0
 	bl func_0200fa88
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 ov01_data_020f45cc: @ 0x020f45cc
@@ -3774,7 +3774,7 @@ ov01_func_020f4c1c: @ 0x020f4c1c
 	str r0, [sp, #0x1c]
 .Lov01_020f4cee:
 	movs r0, #0x90
-	bl func_0201fdd4
+	bl operator_new
 	adds r1, r0, #0
 	beq .Lov01_020f4d16
 	ldr r1, [sp, #0x24]
@@ -4102,7 +4102,7 @@ ov01_func_020f4f44: @ 0x020f4f44
 	adds r0, r4, #0
 	bl func_0200fa88
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -4519,7 +4519,7 @@ ov01_func_020f517c: @ 0x020f517c
 	ble .Lov01_020f52ce
 	subs r0, r1, r0
 	movs r1, #0xcd
-	blx func_0206fa3c
+	blx FX_Mul
 	ldr r1, [r4, #0x24]
 	adds r0, r1, r0
 	str r0, [r4, #0x24]
@@ -5417,7 +5417,7 @@ ov01_func_020f5974: @ 0x020f5974
 	blx func_01ffc288
 	adds r1, r0, #0
 	adds r0, r5, #0
-	blx func_0206fa3c
+	blx FX_Mul
 	rsbs r1, r0, #0
 	movs r0, #0x87
 	lsls r0, r0, #2
@@ -5426,7 +5426,7 @@ ov01_func_020f5974: @ 0x020f5974
 	blx func_01ffc2c0
 	adds r1, r0, #0
 	adds r0, r5, #0
-	blx func_0206fa3c
+	blx FX_Mul
 	movs r1, #0x22
 	lsls r1, r1, #4
 	adds r2, r1, #0
@@ -5520,7 +5520,7 @@ ov01_func_020f5974: @ 0x020f5974
 	cmp r0, r2
 	ble .Lov01_020f5a9a
 	ldr r1, ov01_data_020f5c1c @ =0x00000e66
-	blx func_0206fa3c
+	blx FX_Mul
 	movs r1, #0x91
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -5607,7 +5607,7 @@ ov01_func_020f5974: @ 0x020f5974
 	add r0, sp, #0x70
 	adds r1, #0x20
 	add r2, sp, #0x1c
-	bl func_0206f414
+	bl VEC_Subtract
 	movs r2, #0x96
 	lsls r2, r2, #2
 	ldr r1, [r4, r2]
@@ -5748,7 +5748,7 @@ ov01_func_020f5c40: @ 0x020f5c40
 	ldr r4, [r0]
 	movs r0, #0x94
 	adds r4, #0x10
-	bl func_0201fdd4
+	bl operator_new
 	adds r1, r0, #0
 	beq .Lov01_020f5c7c
 	ldr r1, [r4, #8]
@@ -5905,7 +5905,7 @@ ov01_func_020f5d64: @ 0x020f5d64
 	adds r0, r4, #0
 	add r1, sp, #0x18
 	add r2, sp, #0
-	bl func_0206f414
+	bl VEC_Subtract
 	add r0, sp, #0xc
 	adds r1, r0, #0
 	movs r2, #6

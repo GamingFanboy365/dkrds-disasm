@@ -59,7 +59,7 @@ func_01ffb174 0x01ffb174 arm
 func_01ffb1bc 0x01ffb1bc arm
 func_01ffb1e4 0x01ffb1e4 arm
 func_01ffb20c 0x01ffb20c arm
-func_01ffb23c 0x01ffb23c arm
+Math_StepToward 0x01ffb23c arm
 func_01ffb258 0x01ffb258 arm
 func_01ffb294 0x01ffb294 arm
 func_01ffb2d0 0x01ffb2d0 arm
@@ -154,8 +154,8 @@ func_01ffe3c8 0x01ffe3c8 arm
 func_01ffe554 0x01ffe554 arm
 func_01ffe5a8 0x01ffe5a8 arm
 func_01ffe658 0x01ffe658 arm
-func_01ffe68c 0x01ffe68c arm
-func_01ffe6b8 0x01ffe6b8 arm
+Bits_Read 0x01ffe68c arm
+Bits_ReadVec3 0x01ffe6b8 arm
 func_01ffe748 0x01ffe748 arm
 func_01fff5fc 0x01fff5fc thumb
 func_01fff630 0x01fff630 thumb
@@ -308,7 +308,7 @@ func_020045e0 0x020045e0 thumb
 func_020045e8 0x020045e8 thumb
 func_02004608 0x02004608 thumb
 func_02004628 0x02004628 thumb
-func_0200464c 0x0200464c arm
+Segment_Draw 0x0200464c arm
 func_02004acc 0x02004acc thumb
 func_02004af4 0x02004af4 thumb
 func_02004b00 0x02004b00 thumb
@@ -4824,15 +4824,15 @@ func_02070970 0x02070970 thumb
 func_02070990 0x02070990 thumb
 func_0207099c 0x0207099c thumb
 func_020709c0 0x020709c0 thumb
-func_020709d8 0x020709d8 thumb
+FX_GetDivResult 0x020709d8 thumb
 func_02070a04 0x02070a04 thumb
 func_02070a28 0x02070a28 thumb
 func_02070a50 0x02070a50 thumb
-func_02070a70 0x02070a70 thumb
+FX_DivAsync 0x02070a70 thumb
 func_02070a94 0x02070a94 thumb
 func_02070abc 0x02070abc thumb
 func_02070ae4 0x02070ae4 thumb
-func_02070b04 0x02070b04 thumb
+VEC_Subtract 0x02070b04 thumb
 func_02070b24 0x02070b24 thumb
 func_02070b48 0x02070b48 arm
 func_02070b84 0x02070b84 arm
@@ -4844,7 +4844,7 @@ func_02070f08 0x02070f08 arm
 func_02070f84 0x02070f84 thumb
 func_02071028 0x02071028 thumb
 func_02071128 0x02071128 thumb
-func_0207112c 0x0207112c arm
+FX_Mul 0x0207112c arm
 func_02071144 0x02071144 arm
 func_02071164 0x02071164 thumb
 func_02071234 0x02071234 thumb
@@ -5146,7 +5146,7 @@ func_02075824 0x02075824 thumb
 func_02075838 0x02075838 thumb
 func_02075884 0x02075884 thumb
 func_02075890 0x02075890 thumb
-func_020758d0 0x020758d0 thumb
+OS_GetTick 0x020758d0 thumb
 func_02075944 0x02075944 thumb
 func_02075950 0x02075950 thumb
 func_020759b8 0x020759b8 thumb
@@ -5682,7 +5682,7 @@ func_02081bb4 0x02081bb4 thumb
 func_02081c60 0x02081c60 thumb
 func_02081c70 0x02081c70 thumb
 func_02081cac 0x02081cac thumb
-func_02081cb4 0x02081cb4 thumb
+__msl_assertion_failed 0x02081cb4 thumb
 func_02081cd8 0x02081cd8 thumb
 func_02081cdc 0x02081cdc thumb
 func_02081cf4 0x02081cf4 thumb
@@ -5727,7 +5727,7 @@ func_0208464c 0x0208464c thumb
 func_02084680 0x02084680 thumb
 func_02084682 0x02084682 thumb
 func_0208469c 0x0208469c thumb
-func_02084750 0x02084750 thumb
+strlen 0x02084750 thumb
 func_02084764 0x02084764 thumb
 func_020847e0 0x020847e0 thumb
 func_02084818 0x02084818 thumb
@@ -5853,7 +5853,7 @@ func_0208c700 0x0208c700 thumb
 func_0208c724 0x0208c724 thumb
 func_0208c72c 0x0208c72c thumb
 func_0208c734 0x0208c734 thumb
-func_0208c744 0x0208c744 thumb
+__register_global_object 0x0208c744 thumb
 func_0208c75c 0x0208c75c thumb
 func_0208c87c 0x0208c87c thumb
 func_0208c8c4 0x0208c8c4 thumb

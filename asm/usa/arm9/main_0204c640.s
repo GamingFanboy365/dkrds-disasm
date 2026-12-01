@@ -136,11 +136,11 @@ func_0204c6b0: @ 0x0204c6b0
 	lsls r3, r3, #0xc
 	bl func_02044b88
 	adds r0, r6, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r7, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 .L0204c77a:
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
@@ -1285,7 +1285,7 @@ func_0204cf20: @ 0x0204cf20
 	adds r0, r4, #0
 	bl func_0200e544
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0204cfe4: @ 0x0204cfe4
@@ -2170,7 +2170,7 @@ func_0204d728: @ 0x0204d728
 	blx func_0200fec4
 	lsls r0, r0, #0xc
 	movs r1, #0x20
-	blx func_0206fa3c
+	blx FX_Mul
 	adds r4, #0xcc
 	adds r1, r0, #0
 	ldr r0, [r4]
@@ -2314,7 +2314,7 @@ func_0204d8ac: @ 0x0204d8ac
 	adds r0, r4, #0
 	bl func_0200e544
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -3093,7 +3093,7 @@ func_0204de10: @ 0x0204de10
 	adds r0, r6, #0
 	bl func_0200e544
 	adds r0, r6, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r6, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -4324,7 +4324,7 @@ func_0204e7d0: @ 0x0204e7d0
 	adds r0, r4, #0
 	bl func_0200e544
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -5694,7 +5694,7 @@ func_0204f1b8: @ 0x0204f1b8
 	adds r0, r4, #0
 	bl func_0200e544
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -6404,7 +6404,7 @@ func_0204f95c: @ 0x0204f95c
 	adds r5, r0, #0
 	movs r0, #4
 	adds r6, r1, #0
-	bl func_0201fdd4
+	bl operator_new
 	adds r4, r0, #0
 	beq .L0204f97e
 	adds r0, r6, #0
@@ -6442,7 +6442,7 @@ func_0204f95c: @ 0x0204f95c
 	adds r0, r4, #0
 	bl func_02015840
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 .L0204f9c0:
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
@@ -7296,7 +7296,7 @@ func_02050020: @ 0x02050020
 	adds r0, r5, #0
 	bl func_0204dc60
 	adds r0, r5, #0
-	bl func_0201fe24
+	bl operator_delete
 .L020500a6:
 	movs r0, #0x46
 	movs r1, #0

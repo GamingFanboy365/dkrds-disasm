@@ -19,7 +19,7 @@ ov02_func_020ee420: @ 0x020ee420
 	adds r0, r5, #0
 	bl ov02_func_020f1fe8
 	adds r0, r5, #0
-	bl func_0201fe24
+	bl operator_delete
 .Lov02_020ee44c:
 	ldr r0, [r4, #0x14]
 	bl func_02004ee4
@@ -410,7 +410,7 @@ ov02_func_020eeb40: @ 0x020eeb40
 	adds r4, r0, #0
 	bl ov02_func_020f08ec
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1905,7 +1905,7 @@ ov02_func_020efb34: @ 0x020efb34
 	adds r4, r0, #0
 	bl ov02_func_020f08ec
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1924,7 +1924,7 @@ ov02_func_020efb54: @ 0x020efb54
 	adds r4, r0, #0
 	bl ov02_func_020f08ec
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1962,7 +1962,7 @@ ov02_func_020efb98: @ 0x020efb98
 	adds r4, r0, #0
 	bl ov02_func_020f08ec
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -2033,7 +2033,7 @@ ov02_func_020efc14: @ 0x020efc14
 	str r1, [r4]
 	bl ov02_func_020f0000
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2836,7 +2836,7 @@ ov02_func_020f021c: @ 0x020f021c
 	movs r1, #0x22
 	bl func_0200d4dc
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 ov02_data_020f0240: @ 0x020f0240
@@ -2853,7 +2853,7 @@ ov02_func_020f024c: @ 0x020f024c
 	movs r0, #0x58
 	adds r7, r1, #0
 	adds r4, r2, #0
-	bl func_0201fdd4
+	bl operator_new
 	adds r6, r0, #0
 	beq .Lov02_020f0272
 	adds r1, r5, #0
@@ -3692,7 +3692,7 @@ ov02_func_020f08c8: @ 0x020f08c8
 	adds r0, #0x44
 	bl ov02_func_020f01f0
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -3747,7 +3747,7 @@ ov02_func_020f0918: @ 0x020f0918
 	ldr r0, ov02_data_020f099c @ =0x027e0ba8
 	str r1, [r0]
 	movs r0, #0x90
-	bl func_0201fdd4
+	bl operator_new
 	adds r1, r0, #0
 	beq .Lov02_020f095a
 	movs r1, #0
@@ -4195,7 +4195,7 @@ ov02_func_020f0c70: @ 0x020f0c70
 	b .Lov02_020f0dcc
 .Lov02_020f0cb0:
 	movs r0, #4
-	bl func_0201fdd4
+	bl operator_new
 	adds r6, r0, #0
 	beq .Lov02_020f0cc2
 	adds r1, r7, #0
@@ -4328,7 +4328,7 @@ ov02_func_020f0c70: @ 0x020f0c70
 	adds r0, r6, #0
 	bl func_02015840
 	adds r0, r6, #0
-	bl func_0201fe24
+	bl operator_delete
 	b .Lov02_020f0e0e
 .Lov02_020f0dcc:
 	ldr r0, [r5, #0x40]
@@ -5125,7 +5125,7 @@ ov02_func_020f13fc: @ 0x020f13fc
 	cmp r0, #0
 	beq .Lov02_020f1456
 	ldr r0, ov02_data_020f1488 @ =0x00000414
-	bl func_0201fdd4
+	bl operator_new
 	cmp r0, #0
 	beq .Lov02_020f1450
 	ldr r1, ov02_data_020f148c @ =0x02100c0c
@@ -5212,7 +5212,7 @@ ov02_func_020f14c4: @ 0x020f14c4
 	cmp r0, #0
 	bne .Lov02_020f14fe
 	ldr r0, ov02_data_020f1538 @ =0x00000414
-	bl func_0201fdd4
+	bl operator_new
 	adds r2, r0, #0
 	beq .Lov02_020f14f6
 	ldr r0, ov02_data_020f153c @ =0x02100c0c
@@ -5563,7 +5563,7 @@ ov02_data_020f1844: @ 0x020f1844
 ov02_func_020f1848: @ 0x020f1848
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -6298,7 +6298,7 @@ ov02_func_020f1df0: @ 0x020f1df0
 	cmp r0, #4
 	bge .Lov02_020f1e46
 	movs r0, #0x14
-	bl func_0201fdd4
+	bl operator_new
 	cmp r0, #0
 	beq .Lov02_020f1e1c
 	ldr r1, [r5, #0x18]
@@ -6398,7 +6398,7 @@ ov02_func_020f1ea4: @ 0x020f1ea4
 	adds r0, r4, #0
 	bl ov02_func_020f1aa4
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 .Lov02_020f1ed2:
 	movs r0, #0
 	str r0, [r5, #0x1c]
@@ -6829,7 +6829,7 @@ ov02_func_020f21d8: @ 0x020f21d8
 	adds r0, r5, #0
 	bl ov02_func_020f21c4
 	adds r0, r5, #0
-	bl func_0201fe24
+	bl operator_delete
 .Lov02_020f21f0:
 	movs r0, #0
 	str r0, [r4]
@@ -6917,7 +6917,7 @@ ov02_func_020f2264: @ 0x020f2264
 	adds r0, r4, #0
 	bl ov02_func_020f08ec
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 ov02_data_020f2280: @ 0x020f2280
@@ -6932,7 +6932,7 @@ ov02_func_020f2284: @ 0x020f2284
 ov02_func_020f2288: @ 0x020f2288
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 

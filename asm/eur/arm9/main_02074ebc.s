@@ -1244,8 +1244,8 @@ data_020758c8: @ 0x020758c8
 data_020758cc: @ 0x020758cc
 	.word func_02075890
 
-	thumb_func_start func_020758d0
-func_020758d0: @ 0x020758d0
+	thumb_func_start OS_GetTick
+OS_GetTick: @ 0x020758d0
 	push {r4, r5, lr}
 	sub sp, #0xc
 	blx OS_DisableInterrupts
@@ -1317,7 +1317,7 @@ data_0207594c: @ 0x0207594c
 func_02075950: @ 0x02075950
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	bl func_020758d0
+	bl OS_GetTick
 	ldr r3, data_020759a8 @ =0x04000106
 	movs r2, #0
 	strh r2, [r3]
@@ -1443,7 +1443,7 @@ func_02075a1c: @ 0x02075a1c
 	eors r1, r3
 	orrs r0, r1
 	beq .L02075a74
-	bl func_020758d0
+	bl OS_GetTick
 	ldr r6, [r4, #0x24]
 	ldr r7, [r4, #0x28]
 	subs r2, r6, r0
@@ -1556,7 +1556,7 @@ func_02075ae8: @ 0x02075ae8
 	ldr r0, [sp, #0x18]
 	str r7, [r5]
 	str r0, [r5, #4]
-	bl func_020758d0
+	bl OS_GetTick
 	adds r2, r0, #0
 	adds r3, r1, #0
 	adds r0, r5, #0
@@ -1636,7 +1636,7 @@ func_02075b94: @ 0x02075b94
 	ldr r2, [r3, r1]
 	orrs r0, r2
 	str r0, [r3, r1]
-	bl func_020758d0
+	bl OS_GetTick
 	ldr r2, data_02075c34 @ =0x020db24c
 	ldr r5, [r2, #4]
 	cmp r5, #0

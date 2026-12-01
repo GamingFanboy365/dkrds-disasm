@@ -6223,13 +6223,13 @@ func_0205fb08: @ 0x0205fb08
 	adds r6, r4, r0
 	ldrsh r1, [r4, r1]
 	ldr r0, data_0205fb70 @ =0x00000fd7
-	blx func_0207112c
+	blx FX_Mul
 	ldr r1, [sp]
 	strh r0, [r4, r1]
 	movs r1, #4
 	ldrsh r1, [r6, r1]
 	ldr r0, data_0205fb70 @ =0x00000fd7
-	blx func_0207112c
+	blx FX_Mul
 	strh r0, [r6, #4]
 	adds r0, r7, #0
 	adds r1, r5, #0

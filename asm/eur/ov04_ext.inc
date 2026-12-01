@@ -176,4 +176,4 @@
 	.thumb_set func_02075cb0, 0x02075cb1
 	.set MI_CpuFill8, 0x020762e8
 	.type MI_CpuFill8, %function
-	.thumb_set func_0208c744, 0x0208c745
+	.thumb_set __register_global_object, 0x0208c745

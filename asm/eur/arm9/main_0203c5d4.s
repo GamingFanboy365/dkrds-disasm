@@ -221,7 +221,7 @@ func_0203c7dc: @ 0x0203c7dc
 	bl func_02070964
 	adds r1, r0, #0
 	ldr r0, data_0203c860 @ =0x00000ccd
-	blx func_0207112c
+	blx FX_Mul
 .L0203c83c:
 	movs r1, #0
 	ldr r0, data_0203c860 @ =0x00000ccd
@@ -330,7 +330,7 @@ func_0203c864: @ 0x0203c864
 	movs r1, #2
 	adds r0, r6, #0
 	lsls r1, r1, #0xa
-	blx func_0207112c
+	blx FX_Mul
 	movs r1, #0x8a
 	lsls r1, r1, #4
 	str r0, [r5, r1]
@@ -676,12 +676,12 @@ func_0203cb90: @ 0x0203cb90
 	cmp r2, r1
 	ble .L0203cbf8
 	adds r1, #0x33
-	blx func_0207112c
+	blx FX_Mul
 	adds r5, r0, #0
 	ldr r0, data_0203cc04 @ =0x00000578
 	ldr r1, data_0203cc08 @ =0x00000ccd
 	ldr r0, [r4, r0]
-	blx func_0207112c
+	blx FX_Mul
 	ldr r1, data_0203cc04 @ =0x00000578
 	str r0, [r4, r1]
 	movs r0, #0x59
@@ -692,12 +692,12 @@ func_0203cb90: @ 0x0203cb90
 	adds r0, r1, #4
 	ldr r0, [r4, r0]
 	ldr r1, data_0203cc0c @ =0x00000333
-	blx func_0207112c
+	blx FX_Mul
 	adds r5, r0, #0
 	ldr r0, data_0203cc10 @ =0x0000057c
 	ldr r1, data_0203cc08 @ =0x00000ccd
 	ldr r0, [r4, r0]
-	blx func_0207112c
+	blx FX_Mul
 	ldr r1, data_0203cc10 @ =0x0000057c
 	str r0, [r4, r1]
 	movs r0, #0x5a
@@ -773,17 +773,17 @@ func_0203cc14: @ 0x0203cc14
 	str r0, [sp, #0x34]
 	ldr r0, [r4, #0x1c]
 	lsls r1, r1, #0xa
-	blx func_0207112c
+	blx FX_Mul
 	str r0, [sp, #4]
 	movs r1, #2
 	ldr r0, [r4, #0x18]
 	lsls r1, r1, #0xa
-	blx func_0207112c
+	blx FX_Mul
 	str r0, [sp, #8]
 	movs r1, #2
 	ldr r0, [r4, #0x14]
 	lsls r1, r1, #0xa
-	blx func_0207112c
+	blx FX_Mul
 	str r0, [sp, #0x28]
 	ldr r0, [sp, #8]
 	add r1, sp, #0x28
@@ -796,7 +796,7 @@ func_0203cc14: @ 0x0203cc14
 	add r0, sp, #0x34
 	add r1, sp, #0x28
 	add r2, sp, #0x1c
-	bl func_02070b04
+	bl VEC_Subtract
 	ldr r1, [r6, #0x20]
 	ldr r0, [sp, #0x1c]
 	cmp r1, r0
@@ -856,17 +856,17 @@ func_0203cc14: @ 0x0203cc14
 	str r0, [sp, #0x34]
 	ldr r0, [r5, #0x1c]
 	lsls r1, r1, #0xa
-	blx func_0207112c
+	blx FX_Mul
 	adds r4, r0, #0
 	movs r1, #2
 	ldr r0, [r5, #0x18]
 	lsls r1, r1, #0xa
-	blx func_0207112c
+	blx FX_Mul
 	str r0, [sp, #0xc]
 	movs r1, #2
 	ldr r0, [r5, #0x14]
 	lsls r1, r1, #0xa
-	blx func_0207112c
+	blx FX_Mul
 	str r0, [sp, #0x28]
 	ldr r0, [sp, #0xc]
 	add r1, sp, #0x28
@@ -878,7 +878,7 @@ func_0203cc14: @ 0x0203cc14
 	add r0, sp, #0x34
 	add r1, sp, #0x28
 	add r2, sp, #0x1c
-	bl func_02070b04
+	bl VEC_Subtract
 	ldr r1, [r6, #0x20]
 	ldr r0, [sp, #0x1c]
 	cmp r1, r0
@@ -968,7 +968,7 @@ func_0203cd94: @ 0x0203cd94
 	add r0, sp, #0x1c
 	add r1, sp, #0x28
 	add r2, sp, #4
-	bl func_02070b04
+	bl VEC_Subtract
 	add r0, sp, #0x10
 	str r0, [sp]
 	ldr r0, [sp, #0x3c]
@@ -1025,7 +1025,7 @@ func_0203ce4c: @ 0x0203ce4c
 	adds r1, #0x20
 	bl func_0201e5dc
 	ldr r1, data_0203ceb4 @ =0x00000548
-	blx func_0207112c
+	blx FX_Mul
 	ldr r2, data_0203ceb8 @ =0x000007d8
 	adds r1, r0, #0
 	ldr r0, [r4, r2]
@@ -1344,7 +1344,7 @@ func_0203d02c: @ 0x0203d02c
 	ldr r1, [sp]
 	add r0, sp, #0x3c
 	add r2, sp, #0x30
-	bl func_02070b04
+	bl VEC_Subtract
 	add r0, sp, #0x30
 	adds r1, r0, #0
 	blx func_01ffbfdc
@@ -1491,7 +1491,7 @@ func_0203d0f8: @ 0x0203d0f8
 	movs r0, #0x1d
 	ldr r1, [r6]
 	lsls r0, r0, #4
-	blx func_0207112c
+	blx FX_Mul
 	add r1, sp, #0x14
 	adds r2, r1, #0
 	blx func_01ffbb10
@@ -1996,15 +1996,15 @@ func_0203d808: @ 0x0203d808
 	bl func_0203d2b8
 	adds r1, r0, #0
 	adds r0, r5, #0
-	blx func_0207112c
+	blx FX_Mul
 	movs r1, #2
 	adds r5, r0, #0
 	lsls r0, r6, #0xc
 	lsls r1, r1, #8
-	blx func_0207112c
+	blx FX_Mul
 	adds r1, r0, #0
 	adds r0, r4, #0
-	blx func_0207112c
+	blx FX_Mul
 	subs r0, r5, r0
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
@@ -2177,7 +2177,7 @@ func_0203d950: @ 0x0203d950
 	add r0, sp, #0x18
 	add r1, sp, #0xc
 	add r2, sp, #0
-	bl func_02070b04
+	bl VEC_Subtract
 	add r0, sp, #0
 	blx func_01ffbd78
 	adds r5, r0, #0
@@ -2243,7 +2243,7 @@ func_0203d9f4: @ 0x0203d9f4
 	add r0, sp, #0x18
 	add r1, sp, #0xc
 	add r2, sp, #0
-	bl func_02070b04
+	bl VEC_Subtract
 	add r0, sp, #0
 	blx func_01ffbd78
 	adds r4, r0, #0
@@ -2446,7 +2446,7 @@ func_0203db90: @ 0x0203db90
 	add r0, sp, #0xc
 	add r1, sp, #0x18
 	add r2, sp, #0
-	bl func_02070b04
+	bl VEC_Subtract
 	add r0, sp, #0
 	blx func_01ffbd78
 	adds r4, r0, #0
@@ -2511,7 +2511,7 @@ func_0203dc24: @ 0x0203dc24
 	add r0, sp, #0xc
 	add r1, sp, #0x18
 	add r2, sp, #0
-	bl func_02070b04
+	bl VEC_Subtract
 	add r0, sp, #0
 	blx func_01ffbd78
 	ldr r1, [r4]
@@ -2556,12 +2556,12 @@ func_0203dc60: @ 0x0203dc60
 	add r0, sp, #0x24
 	adds r1, #0x20
 	add r2, sp, #0xc
-	bl func_02070b04
+	bl VEC_Subtract
 	adds r5, #0x20
 	add r0, sp, #0x18
 	adds r1, r5, #0
 	add r2, sp, #0
-	bl func_02070b04
+	bl VEC_Subtract
 	add r0, sp, #0xc
 	blx func_01ffbd78
 	adds r4, r0, #0
@@ -2829,7 +2829,7 @@ func_0203de74: @ 0x0203de74
 	lsls r0, r0, #0xc
 	adds r7, r2, #0
 	adds r5, r3, #0
-	bl func_02070a70
+	bl FX_DivAsync
 	ldr r0, [r4, #8]
 	ldr r2, [r4]
 	rsbs r1, r0, #0
@@ -2901,7 +2901,7 @@ func_0203de74: @ 0x0203de74
 	adds r1, #0x2c
 	add r2, sp, #0x1c
 	blx func_020708b0
-	bl func_020709d8
+	bl FX_GetDivResult
 	str r0, [r4, #0x28]
 	adds r4, #0x1c
 	add r1, sp, #0x1c
@@ -2929,7 +2929,7 @@ func_0203df2c: @ 0x0203df2c
 	add r1, sp, #0x4c
 	add r2, sp, #0x40
 	add r0, sl, #0x1c
-	blx func_02070b04
+	blx VEC_Subtract
 	ldr r0, [sb]
 	ldr r1, data_0203e1b4 @ =0x0208f668
 	lsl r0, r0, #0xc
@@ -5760,7 +5760,7 @@ func_0203f3e4: @ 0x0203f3e4
 	movs r1, #0x20
 	ldrb r0, [r0, #0x15]
 	lsls r0, r0, #0xc
-	blx func_0207112c
+	blx FX_Mul
 	movs r1, #0
 	bl func_0201e238
 	ldr r0, data_0203f6dc @ =0x027e0ba8

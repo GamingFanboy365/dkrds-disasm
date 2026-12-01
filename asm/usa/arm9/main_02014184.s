@@ -130,7 +130,7 @@ func_02014274: @ 0x02014274
 	str r1, [sp]
 	adds r5, r2, #0
 	adds r6, r3, #0
-	bl func_0201fdd4
+	bl operator_new
 	adds r4, r0, #0
 	beq .L0201428e
 	bl func_02014efc
@@ -1939,7 +1939,7 @@ func_02014f7c: @ 0x02014f7c
 	adds r0, r4, #0
 	bl func_02012e4c
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2050,7 +2050,7 @@ func_02015030: @ 0x02015030
 	cmp r4, r0
 	bne .L0201509a
 	ldr r0, [r5, #0x48]
-	bl func_0201fe24
+	bl operator_delete
 	movs r0, #0
 	str r0, [r5, #0x48]
 	ldr r0, data_020150b4 @ =0x020add28
@@ -2484,7 +2484,7 @@ func_02015398: @ 0x02015398
 	ldr r0, [r2, #0x54]
 	ldrsh r1, [r2, r1]
 	lsls r0, r0, #0xc
-	blx func_0206fa3c
+	blx FX_Mul
 	asrs r0, r0, #0xc
 	pop {r3, pc}
 
@@ -2496,7 +2496,7 @@ func_020153ac: @ 0x020153ac
 	ldr r0, [r2, #0x5c]
 	ldrsh r1, [r2, r1]
 	lsls r0, r0, #0xc
-	blx func_0206fa3c
+	blx FX_Mul
 	asrs r0, r0, #0xc
 	pop {r3, pc}
 
@@ -3441,7 +3441,7 @@ func_02015a40: @ 0x02015a40
 	adds r0, r5, #0
 	bl func_02015840
 	adds r0, r5, #0
-	bl func_0201fe24
+	bl operator_delete
 .L02015a5a:
 	movs r0, #0
 	str r0, [r4, #4]
@@ -3458,7 +3458,7 @@ func_02015a68: @ 0x02015a68
 	movs r0, #4
 	adds r6, r1, #0
 	adds r4, r2, #0
-	bl func_0201fdd4
+	bl operator_new
 	cmp r0, #0
 	beq .L02015a80
 	adds r1, r6, #0
@@ -4105,7 +4105,7 @@ func_02015ec4: @ 0x02015ec4
 	movs r1, #1
 	subs r0, r4, r0
 	lsls r1, r1, #0xc
-	blx func_0206fa3c
+	blx FX_Mul
 	adds r4, r0, #0
 	adds r0, r6, #0
 	movs r1, #0xa
@@ -7979,7 +7979,7 @@ func_02017948: @ 0x02017948
 	str r0, [r4, #0xc]
 .L0201795e:
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02017968: @ 0x02017968
@@ -8198,7 +8198,7 @@ func_02017abc: @ 0x02017abc
 func_02017adc: @ 0x02017adc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -8399,7 +8399,7 @@ func_02017c30: @ 0x02017c30
 	str r0, [r7, r5]
 .L02017c4a:
 	movs r0, #0x10
-	bl func_0201fdd4
+	bl operator_new
 	adds r4, r0, #0
 	beq .L02017c68
 	ldr r0, data_02017c70 @ =0x020b1654

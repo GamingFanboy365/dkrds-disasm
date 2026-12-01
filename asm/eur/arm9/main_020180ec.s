@@ -2560,17 +2560,17 @@ func_0201934c: @ 0x0201934c
 	add r2, sp, #0x44
 	ldr r6, [r5, #0x3c]
 	ldr r7, [r4, #0x3c]
-	bl func_02070b04
+	bl VEC_Subtract
 	adds r0, r4, #0
 	adds r1, r4, #0
 	adds r0, #0x18
 	adds r1, #0xc
 	add r2, sp, #0x38
-	bl func_02070b04
+	bl VEC_Subtract
 	add r0, sp, #0x38
 	add r1, sp, #0x44
 	add r2, sp, #0x2c
-	bl func_02070b04
+	bl VEC_Subtract
 	ldr r0, [r4, #0xc]
 	add r2, sp, #0x14
 	str r0, [sp, #0x20]
@@ -2602,7 +2602,7 @@ func_0201934c: @ 0x0201934c
 	add r0, sp, #0x38
 	add r1, sp, #0x44
 	add r2, sp, #0x2c
-	bl func_02070b04
+	bl VEC_Subtract
 	add r0, sp, #0x14
 	str r0, [sp]
 	adds r3, r4, #0
@@ -2898,17 +2898,17 @@ func_0201960c: @ 0x0201960c
 	adds r0, #0x18
 	adds r1, #0xc
 	add r2, sp, #0x18
-	bl func_02070b04
+	bl VEC_Subtract
 	adds r0, r5, #0
 	adds r1, r5, #0
 	adds r0, #0x18
 	adds r1, #0xc
 	add r2, sp, #0xc
-	bl func_02070b04
+	bl VEC_Subtract
 	add r0, sp, #0xc
 	add r1, sp, #0x18
 	add r2, sp, #0
-	bl func_02070b04
+	bl VEC_Subtract
 	adds r2, r4, #0
 	adds r0, r5, #0
 	ldr r4, [r4, #0x3c]
@@ -4240,7 +4240,7 @@ func_02019e94: @ 0x02019e94
 	movs r1, #0x3c
 	str r0, [r2, #0x44]
 	adds r0, r7, #0
-	blx func_0207112c
+	blx FX_Mul
 	ldr r1, data_02019ef0 @ =0x020d2980
 	str r0, [r1, #4]
 	movs r0, #0
@@ -4532,7 +4532,7 @@ func_0201a110: @ 0x0201a110
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x58]
-	blx func_0207112c
+	blx FX_Mul
 	str r0, [r4, #0x58]
 	pop {r4, pc}
 	.byte 0x00, 0x00

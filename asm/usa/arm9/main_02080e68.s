@@ -1815,7 +1815,7 @@ func_02081b00: @ 0x02081b00
 	cmp r0, #0
 	bne .L02081b5c
 	ldr r0, [sp, #0xc]
-	bl func_02083050
+	bl strlen
 	adds r2, r0, #0
 	ldr r0, [sp, #0x34]
 	adds r0, r0, r2
@@ -2160,7 +2160,7 @@ func_02081b00: @ 0x02081b00
 	b .L02081fde
 .L02081fa8:
 	ldr r0, [sp, #0x1c]
-	bl func_02083050
+	bl strlen
 	adds r4, r0, #0
 	beq .L02081fce
 	ldr r1, [sp, #0x1c]
@@ -4125,8 +4125,8 @@ data_02083048: @ 0x02083048
 data_0208304c: @ 0x0208304c
 	.word 0x020e21c8
 
-	thumb_func_start func_02083050
-func_02083050: @ 0x02083050
+	thumb_func_start strlen
+strlen: @ 0x02083050
 	movs r3, #0
 	mvns r3, r3
 	movs r1, #0

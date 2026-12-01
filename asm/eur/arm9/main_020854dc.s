@@ -2861,13 +2861,13 @@ data_02086908: @ 0x02086908
 	strb r0, [r5]
 .L02086aac:
 	adds r0, r5, #0
-	bl func_02084750
+	bl strlen
 	lsls r1, r0, #1
 	ldr r0, [sp]
 	subs r0, r0, r1
 	subs r4, r0, #2
 	adds r0, r5, #0
-	bl func_02084750
+	bl strlen
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r1, r5, #0

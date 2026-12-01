@@ -1058,7 +1058,7 @@ func_02065458: @ 0x02065458
 	bl func_020659c0
 	cmp r0, #0
 	bne .L02065508
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r0, r0, #0x10
 	orrs r0, r1
@@ -1306,7 +1306,7 @@ func_0206561c: @ 0x0206561c
 	ldr r0, [r1]
 	cmp r5, r0
 	bne .L02065678
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r2, r0, #0x10
 	orrs r2, r1
@@ -2142,7 +2142,7 @@ func_02065c28: @ 0x02065c28
 	str r1, [r0, #0x14]
 	b .L02065c78
 .L02065c5e:
-	bl func_020758d0
+	bl OS_GetTick
 	ldr r2, data_02065d78 @ =0x020d5a84
 	str r0, [r2]
 	str r1, [r2, #4]
@@ -5457,7 +5457,7 @@ func_02067714: @ 0x02067714
 	adds r0, r4, #0
 	bl func_02068dcc
 	adds r0, r6, #0
-	bl func_02084750
+	bl strlen
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r1, r6, #0
@@ -6969,7 +6969,7 @@ func_020685c0: @ 0x020685c0
 	adds r4, r2, #0
 	blx OS_DisableInterrupts
 	str r0, [sp, #4]
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r0, r0, #0x10
 	str r0, [sp, #8]
@@ -7093,7 +7093,7 @@ func_02068678: @ 0x02068678
 	adds r1, r7, #0
 	movs r2, #0x30
 	blx MI_CpuCopy8
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r0, r0, #0x10
 	orrs r0, r1

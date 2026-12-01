@@ -3136,7 +3136,7 @@ ov05_func_0212a73c: @ 0x0212a73c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	str r0, [sp]
-	bl func_020758d0
+	bl OS_GetTick
 	ldr r2, ov05_data_0212a7f4 @ =0x0214a420
 	ldr r2, [r2]
 	str r2, [sp, #8]
@@ -3703,7 +3703,7 @@ ov05_func_0212ab58: @ 0x0212ab58
 	ldr r1, ov05_data_0212ac30 @ =0x00001370
 	str r4, [r0, r1]
 	ldr r4, [r2]
-	bl func_020758d0
+	bl OS_GetTick
 	ldr r2, ov05_data_0212ac34 @ =0x00001b78
 	str r0, [r4, r2]
 	ldr r0, ov05_data_0212ac38 @ =0x00001b7c

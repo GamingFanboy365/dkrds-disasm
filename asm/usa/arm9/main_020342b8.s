@@ -122,7 +122,7 @@ func_02034304: @ 0x02034304
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L020343b8
-	bl func_0201fe24
+	bl operator_delete
 	movs r0, #0x85
 	movs r1, #0
 	lsls r0, r0, #2
@@ -318,7 +318,7 @@ func_0203449c: @ 0x0203449c
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02034550
-	bl func_0201fe24
+	bl operator_delete
 	movs r0, #0x85
 	movs r1, #0
 	lsls r0, r0, #2
@@ -419,7 +419,7 @@ func_0203449c: @ 0x0203449c
 	adds r0, r4, #0
 	bl func_0200e770
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -517,7 +517,7 @@ func_0203463c: @ 0x0203463c
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L020346f0
-	bl func_0201fe24
+	bl operator_delete
 	movs r0, #0x85
 	movs r1, #0
 	lsls r0, r0, #2
@@ -1360,7 +1360,7 @@ func_02034b18: @ 0x02034b18
 	beq .L02034d7e
 .L02034d62:
 	movs r0, #0x38
-	bl func_0201fdd4
+	bl operator_new
 	cmp r0, #0
 	beq .L02034d70
 	bl sym_020f6498
@@ -4462,7 +4462,7 @@ func_02036990: @ 0x02036990
 	ldrb r1, [r0, #0x15]
 	cmp r1, #0
 	bne .L020369bc
-	bl func_0201fe24
+	bl operator_delete
 	movs r0, #2
 	movs r1, #0
 	lsls r0, r0, #0xa
@@ -4833,7 +4833,7 @@ func_02036bf4: @ 0x02036bf4
 	blx func_01ffc288
 	adds r1, r0, #0
 	adds r0, r6, #0
-	blx func_0206fa3c
+	blx FX_Mul
 	movs r1, #0x56
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -4841,7 +4841,7 @@ func_02036bf4: @ 0x02036bf4
 	blx func_01ffc2c0
 	adds r1, r0, #0
 	adds r0, r6, #0
-	blx func_0206fa3c
+	blx FX_Mul
 	movs r1, #0x16
 	lsls r1, r1, #4
 	str r0, [r5, r1]
@@ -4916,14 +4916,14 @@ func_02036d1c: @ 0x02036d1c
 	str r0, [r4, r2]
 	ldr r0, [r4, r1]
 	ldr r1, data_02036d80 @ =0x00000f5c
-	blx func_0206fa3c
+	blx FX_Mul
 	movs r1, #0x56
 	lsls r1, r1, #2
 	str r0, [r4, r1]
 	adds r1, #8
 	ldr r0, [r4, r1]
 	ldr r1, data_02036d80 @ =0x00000f5c
-	blx func_0206fa3c
+	blx FX_Mul
 	movs r1, #0x16
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -4994,7 +4994,7 @@ func_02036d94: @ 0x02036d94
 	str r1, [r4, r0]
 	movs r0, #1
 	lsls r0, r0, #0xc
-	bl func_0206f274
+	bl FX_Div
 	ldr r1, data_02036dec @ =0x0000083c
 	str r0, [r4, r1]
 .L02036dd4:
@@ -5031,7 +5031,7 @@ func_02036df0: @ 0x02036df0
 	ldr r4, [r5, r0]
 	ldr r1, [r5, r1]
 	movs r0, #0x52
-	blx func_0206fa3c
+	blx FX_Mul
 	movs r1, #0x83
 	lsls r1, r1, #4
 	ldr r2, [r5, r1]
@@ -5814,13 +5814,13 @@ func_020371ac: @ 0x020371ac
 	bl func_0203d934
 	ldr r1, [sp, #0x3c]
 	adds r0, r6, #0
-	bl func_0206f274
+	bl FX_Div
 	movs r1, #1
 	adds r2, r0, #0
 	lsls r1, r1, #0xc
 	ldr r0, data_020374f4 @ =0x000006e1
 	subs r1, r1, r2
-	blx func_0206fa3c
+	blx FX_Mul
 	ldr r1, data_020374f8 @ =0x0000011f
 	adds r0, r0, r1
 	ldr r1, data_020374fc @ =0x00000688
@@ -5841,7 +5841,7 @@ func_020371ac: @ 0x020371ac
 	movs r1, #1
 	ldr r2, data_02037500 @ =0x00000333
 	lsls r1, r1, #0xc
-	blx func_01ffb23c
+	blx Math_StepToward
 	ldr r1, data_02037504 @ =0x00000678
 	str r0, [r4, r1]
 	b .L020374aa
@@ -5850,7 +5850,7 @@ func_020371ac: @ 0x020371ac
 	ldr r2, data_02037508 @ =0x0000019a
 	ldr r0, [r4, r0]
 	movs r1, #0
-	blx func_01ffb23c
+	blx Math_StepToward
 	ldr r1, data_02037504 @ =0x00000678
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
@@ -5888,7 +5888,7 @@ func_020371ac: @ 0x020371ac
 	ldr r0, [r4, r1]
 	ldr r2, data_02037508 @ =0x0000019a
 	movs r1, #0
-	blx func_01ffb23c
+	blx Math_StepToward
 	ldr r1, data_02037504 @ =0x00000678
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
@@ -5906,7 +5906,7 @@ func_020371ac: @ 0x020371ac
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L020374cc
-	blx func_0206fa3c
+	blx FX_Mul
 	ldr r1, data_0203750c @ =0x0000067c
 	adds r1, r4, r1
 	adds r4, #0x20
@@ -6568,7 +6568,7 @@ func_02037a94: @ 0x02037a94
 	lsrs r2, r1, #0xa
 	ldr r1, [sp, #0x14]
 	adds r1, r1, r2
-	bl func_0206f274
+	bl FX_Div
 	lsls r0, r0, #6
 	blx func_01ffc288
 	movs r1, #1
@@ -7198,7 +7198,7 @@ func_02037f58: @ 0x02037f58
 	lsls r2, r2, #0x10
 	ldr r0, [r0]
 	adds r1, r1, r2
-	bl func_0206f274
+	bl FX_Div
 	lsls r0, r0, #6
 	blx func_01ffc288
 	movs r1, #1
@@ -7509,7 +7509,7 @@ func_02038204: @ 0x02038204
 	lsls r2, r2, #0xc
 	ldr r0, [r0]
 	adds r1, r1, r2
-	bl func_0206f274
+	bl FX_Div
 	movs r1, #1
 	lsls r1, r1, #0xc
 	subs r0, r1, r0

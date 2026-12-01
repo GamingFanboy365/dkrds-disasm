@@ -1,8 +1,8 @@
 @ addresses outside this module
 	.thumb_set func_01ffb0b0, 0x01ffb0b1
 	.thumb_set func_01ffb108, 0x01ffb109
-	.set func_01ffb23c, 0x01ffb23c
-	.type func_01ffb23c, %function
+	.set Math_StepToward, 0x01ffb23c
+	.type Math_StepToward, %function
 	.set func_01fff76c, 0x01fff76c
 	.type func_01fff76c, %function
 	.thumb_set func_0200326c, 0x0200326d
@@ -71,9 +71,9 @@
 	.thumb_set func_0201dd28, 0x0201dd29
 	.thumb_set Heap_Alloc, 0x0201f95d
 	.thumb_set Heap_Free, 0x0201fad9
-	.thumb_set func_0201fdd4, 0x0201fdd5
+	.thumb_set operator_new, 0x0201fdd5
 	.thumb_set func_0201fdec, 0x0201fded
-	.thumb_set func_0201fe24, 0x0201fe25
+	.thumb_set operator_delete, 0x0201fe25
 	.thumb_set func_0203e4cc, 0x0203e4cd
 	.thumb_set func_0203eac0, 0x0203eac1
 	.thumb_set func_0203ebd0, 0x0203ebd1
@@ -215,8 +215,8 @@
 	.thumb_set func_0205ddd4, 0x0205ddd5
 	.thumb_set func_0205dde8, 0x0205dde9
 	.thumb_set func_0205de24, 0x0205de25
-	.set func_0206fa3c, 0x0206fa3c
-	.type func_0206fa3c, %function
+	.set FX_Mul, 0x0206fa3c
+	.type FX_Mul, %function
 	.thumb_set func_0206fbb8, 0x0206fbb9
 	.thumb_set func_0206fbf4, 0x0206fbf5
 	.thumb_set func_0206fc40, 0x0206fc41
@@ -226,7 +226,7 @@
 	.type MI_CpuFill8, %function
 	.set MI_CpuCopy8, 0x02074c80
 	.type MI_CpuCopy8, %function
-	.thumb_set func_0208b044, 0x0208b045
+	.thumb_set __register_global_object, 0x0208b045
 	.thumb_set sym_020eaef8, 0x020eaef9
 	.thumb_set sym_020eaf24, 0x020eaf25
 	.thumb_set sym_020eaf48, 0x020eaf49

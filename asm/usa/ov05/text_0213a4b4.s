@@ -1960,7 +1960,7 @@ ov05_func_0213b400: @ 0x0213b400
 	add sp, #0x2c
 	pop {r4, r5, r6, r7, pc}
 ov05_data_0213b504: @ 0x0213b504
-	.word func_020741e0
+	.word OS_GetTick
 ov05_data_0213b508: @ 0x0213b508
 	.word 0x000009bf
 ov05_data_0213b50c: @ 0x0213b50c
@@ -2187,7 +2187,7 @@ ov05_func_0213b580: @ 0x0213b580
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 ov05_data_0213b6b4: @ 0x0213b6b4
-	.word func_020741e0
+	.word OS_GetTick
 ov05_data_0213b6b8: @ 0x0213b6b8
 	.word 0x000009bf
 ov05_data_0213b6bc: @ 0x0213b6bc

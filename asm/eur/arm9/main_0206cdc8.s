@@ -7309,7 +7309,7 @@ func_020703a0: @ 0x020703a0
 	lsr r0, r1, #0xc
 	orr r0, r0, r3, lsl #20
 	str r0, [sp, #0x24]
-	blx func_020709d8
+	blx FX_GetDivResult
 	smull r2, r1, r0, r5
 	lsr r2, r2, #0xc
 	orr r2, r2, r1, lsl #20
@@ -7586,14 +7586,14 @@ MTX_Identity44_: @ 0x02070938
 	thumb_func_start func_02070964
 func_02070964: @ 0x02070964
 	push {r3, lr}
-	bl func_02070a70
-	bl func_020709d8
+	bl FX_DivAsync
+	bl FX_GetDivResult
 	pop {r3, pc}
 
 	thumb_func_start func_02070970
 func_02070970: @ 0x02070970
 	push {r3, lr}
-	bl func_02070a70
+	bl FX_DivAsync
 	ldr r2, data_02070988 @ =0x04000280
 	lsrs r0, r2, #0xb
 .L0207097a:
@@ -7613,7 +7613,7 @@ data_0207098c: @ 0x0207098c
 func_02070990: @ 0x02070990
 	push {r3, lr}
 	bl func_02070a04
-	bl func_020709d8
+	bl FX_GetDivResult
 	pop {r3, pc}
 
 	thumb_func_start func_0207099c
@@ -7653,8 +7653,8 @@ data_020709d0: @ 0x020709d0
 data_020709d4: @ 0x020709d4
 	.word 0x040002a0
 
-	thumb_func_start func_020709d8
-func_020709d8: @ 0x020709d8
+	thumb_func_start FX_GetDivResult
+FX_GetDivResult: @ 0x020709d8
 	ldr r2, data_020709fc @ =0x04000280
 	lsrs r0, r2, #0xb
 .L020709dc:
@@ -7744,8 +7744,8 @@ data_02070a68: @ 0x02070a68
 data_02070a6c: @ 0x02070a6c
 	.word 0x040002b4
 
-	thumb_func_start func_02070a70
-func_02070a70: @ 0x02070a70
+	thumb_func_start FX_DivAsync
+FX_DivAsync: @ 0x02070a70
 	push {r3, r4}
 	ldr r4, data_02070a90 @ =0x04000280
 	movs r2, #1
@@ -7832,8 +7832,8 @@ func_02070ae4: @ 0x02070ae4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02070b04
-func_02070b04: @ 0x02070b04
+	thumb_func_start VEC_Subtract
+VEC_Subtract: @ 0x02070b04
 	push {r3, r4}
 	ldr r4, [r0]
 	ldr r3, [r1]

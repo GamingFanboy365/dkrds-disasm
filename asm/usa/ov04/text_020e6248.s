@@ -365,7 +365,7 @@ ov04_func_020e6ab8: @ 0x020e6ab8
 	push {r3, r4, r5, lr}
 	movs r0, #0x53
 	lsls r0, r0, #4
-	bl func_0201fdd4
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e6b52
 	bl ov04_func_020e2200
@@ -480,7 +480,7 @@ ov04_func_020e6b98: @ 0x020e6b98
 	adds r4, r0, #0
 	bl ov04_func_020e2814
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -497,7 +497,7 @@ ov04_func_020e6bac: @ 0x020e6bac
 ov04_func_020e6bb8: @ 0x020e6bb8
 	push {r4, lr}
 	ldr r0, ov04_data_020e6c10 @ =0x000004b4
-	bl func_0201fdd4
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e6c0a
 	bl ov04_func_020e2200
@@ -585,7 +585,7 @@ ov04_func_020e6c5c: @ 0x020e6c5c
 	adds r4, r0, #0
 	bl ov04_func_020e2814
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -602,7 +602,7 @@ ov04_func_020e6c70: @ 0x020e6c70
 ov04_func_020e6c7c: @ 0x020e6c7c
 	push {r4, lr}
 	ldr r0, ov04_data_020e6cc0 @ =0x000004b4
-	bl func_0201fdd4
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e6cba
 	bl ov04_func_020e2200
@@ -675,7 +675,7 @@ ov04_func_020e6d04: @ 0x020e6d04
 	adds r4, r0, #0
 	bl ov04_func_020e2814
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -692,7 +692,7 @@ ov04_func_020e6d18: @ 0x020e6d18
 ov04_func_020e6d24: @ 0x020e6d24
 	push {r4, lr}
 	ldr r0, ov04_data_020e6d7c @ =0x000004b4
-	bl func_0201fdd4
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e6d76
 	bl ov04_func_020e2200
@@ -780,7 +780,7 @@ ov04_func_020e6dc8: @ 0x020e6dc8
 	adds r4, r0, #0
 	bl ov04_func_020e2814
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -797,7 +797,7 @@ ov04_func_020e6ddc: @ 0x020e6ddc
 ov04_func_020e6de8: @ 0x020e6de8
 	push {r4, lr}
 	ldr r0, ov04_data_020e6e48 @ =0x000004b4
-	bl func_0201fdd4
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e6e44
 	bl ov04_func_020e2200
@@ -888,7 +888,7 @@ ov04_func_020e6e94: @ 0x020e6e94
 	adds r4, r0, #0
 	bl ov04_func_020e2814
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -905,7 +905,7 @@ ov04_func_020e6ea8: @ 0x020e6ea8
 ov04_func_020e6eb4: @ 0x020e6eb4
 	push {r4, lr}
 	ldr r0, ov04_data_020e6ef8 @ =0x000004b4
-	bl func_0201fdd4
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e6ef2
 	bl ov04_func_020e2200
@@ -979,7 +979,7 @@ ov04_func_020e6f38: @ 0x020e6f38
 	adds r4, r0, #0
 	bl ov04_func_020e2814
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -996,7 +996,7 @@ ov04_func_020e6f4c: @ 0x020e6f4c
 ov04_func_020e6f58: @ 0x020e6f58
 	push {r4, lr}
 	ldr r0, ov04_data_020e6f9c @ =0x000004b4
-	bl func_0201fdd4
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e6f96
 	bl ov04_func_020e2200
@@ -1067,7 +1067,7 @@ ov04_func_020e6fdc: @ 0x020e6fdc
 	adds r4, r0, #0
 	bl ov04_func_020e2814
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1084,7 +1084,7 @@ ov04_func_020e6ff0: @ 0x020e6ff0
 ov04_func_020e6ffc: @ 0x020e6ffc
 	push {r4, lr}
 	ldr r0, ov04_data_020e7040 @ =0x000004b4
-	bl func_0201fdd4
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e703a
 	bl ov04_func_020e2200
@@ -1155,7 +1155,7 @@ ov04_func_020e7080: @ 0x020e7080
 	adds r4, r0, #0
 	bl ov04_func_020e2814
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1172,7 +1172,7 @@ ov04_func_020e7094: @ 0x020e7094
 ov04_func_020e70a0: @ 0x020e70a0
 	push {r4, lr}
 	ldr r0, ov04_data_020e70e4 @ =0x000004b4
-	bl func_0201fdd4
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e70de
 	bl ov04_func_020e2200
@@ -1255,7 +1255,7 @@ ov04_func_020e713c: @ 0x020e713c
 	adds r4, r0, #0
 	bl ov04_func_020e2814
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1272,7 +1272,7 @@ ov04_func_020e7150: @ 0x020e7150
 ov04_func_020e715c: @ 0x020e715c
 	push {r4, lr}
 	ldr r0, ov04_data_020e71a0 @ =0x000004b4
-	bl func_0201fdd4
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e719c
 	bl ov04_func_020e2200
@@ -1341,7 +1341,7 @@ ov04_func_020e71dc: @ 0x020e71dc
 	adds r4, r0, #0
 	bl ov04_func_020e2814
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1358,7 +1358,7 @@ ov04_func_020e71f0: @ 0x020e71f0
 ov04_func_020e71fc: @ 0x020e71fc
 	push {r4, lr}
 	ldr r0, ov04_data_020e7240 @ =0x000004b4
-	bl func_0201fdd4
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e723c
 	bl ov04_func_020e2200
@@ -1427,7 +1427,7 @@ ov04_func_020e727c: @ 0x020e727c
 	adds r4, r0, #0
 	bl ov04_func_020e2814
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1444,7 +1444,7 @@ ov04_func_020e7290: @ 0x020e7290
 ov04_func_020e729c: @ 0x020e729c
 	push {r4, lr}
 	ldr r0, ov04_data_020e72e0 @ =0x000004b4
-	bl func_0201fdd4
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e72dc
 	bl ov04_func_020e2200
@@ -1638,7 +1638,7 @@ ov04_func_020e73fc: @ 0x020e73fc
 	adds r4, r0, #0
 	bl ov04_func_020e2814
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1655,7 +1655,7 @@ ov04_func_020e7410: @ 0x020e7410
 ov04_func_020e741c: @ 0x020e741c
 	push {r4, lr}
 	ldr r0, ov04_data_020e747c @ =0x000004b4
-	bl func_0201fdd4
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e7476
 	bl ov04_func_020e2200
@@ -2035,7 +2035,7 @@ ov04_func_020e78e0: @ 0x020e78e0
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e78fc @ =0x020e9b0c
 	ldr r1, ov04_data_020e7910 @ =0x020e35cd
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e78fc: @ 0x020e78fc
 	.word 0x020e9b0c
@@ -2062,7 +2062,7 @@ ov04_func_020e7914: @ 0x020e7914
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7930 @ =0x020e9b28
 	ldr r1, ov04_data_020e7944 @ =0x020e3cb1
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7930: @ 0x020e7930
 	.word 0x020e9b28
@@ -2089,7 +2089,7 @@ ov04_func_020e7948: @ 0x020e7948
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7964 @ =0x020e9b44
 	ldr r1, ov04_data_020e7978 @ =0x020e3d85
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7964: @ 0x020e7964
 	.word 0x020e9b44
@@ -2116,7 +2116,7 @@ ov04_func_020e797c: @ 0x020e797c
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7998 @ =0x020e9b60
 	ldr r1, ov04_data_020e79ac @ =0x020e4001
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7998: @ 0x020e7998
 	.word 0x020e9b60
@@ -2143,7 +2143,7 @@ ov04_func_020e79b0: @ 0x020e79b0
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e79cc @ =0x020e9b7c
 	ldr r1, ov04_data_020e79e0 @ =0x020e4115
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e79cc: @ 0x020e79cc
 	.word 0x020e9b7c
@@ -2170,7 +2170,7 @@ ov04_func_020e79e4: @ 0x020e79e4
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7a00 @ =0x020e9b98
 	ldr r1, ov04_data_020e7a14 @ =0x020e41f1
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7a00: @ 0x020e7a00
 	.word 0x020e9b98
@@ -2197,7 +2197,7 @@ ov04_func_020e7a18: @ 0x020e7a18
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7a34 @ =0x020e9bb4
 	ldr r1, ov04_data_020e7a48 @ =0x020e42b9
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7a34: @ 0x020e7a34
 	.word 0x020e9bb4
@@ -2224,7 +2224,7 @@ ov04_func_020e7a4c: @ 0x020e7a4c
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7a68 @ =0x020e9bd0
 	ldr r1, ov04_data_020e7a7c @ =0x020e4375
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7a68: @ 0x020e7a68
 	.word 0x020e9bd0
@@ -2251,7 +2251,7 @@ ov04_func_020e7a80: @ 0x020e7a80
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7a9c @ =0x020e9bec
 	ldr r1, ov04_data_020e7ab0 @ =0x020e4431
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7a9c: @ 0x020e7a9c
 	.word 0x020e9bec
@@ -2278,7 +2278,7 @@ ov04_func_020e7ab4: @ 0x020e7ab4
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7ad0 @ =0x020e9c08
 	ldr r1, ov04_data_020e7ae4 @ =0x020e44ed
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7ad0: @ 0x020e7ad0
 	.word 0x020e9c08
@@ -2305,7 +2305,7 @@ ov04_func_020e7ae8: @ 0x020e7ae8
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7b04 @ =0x020e9c24
 	ldr r1, ov04_data_020e7b18 @ =0x020e4589
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7b04: @ 0x020e7b04
 	.word 0x020e9c24
@@ -2332,7 +2332,7 @@ ov04_func_020e7b1c: @ 0x020e7b1c
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7b38 @ =0x020e9c40
 	ldr r1, ov04_data_020e7b4c @ =0x020e4629
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7b38: @ 0x020e7b38
 	.word 0x020e9c40
@@ -2359,7 +2359,7 @@ ov04_func_020e7b50: @ 0x020e7b50
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7b6c @ =0x020e9c5c
 	ldr r1, ov04_data_020e7b80 @ =0x020e4709
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7b6c: @ 0x020e7b6c
 	.word 0x020e9c5c
@@ -2386,7 +2386,7 @@ ov04_func_020e7b84: @ 0x020e7b84
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7ba0 @ =0x020e9c78
 	ldr r1, ov04_data_020e7bb4 @ =0x020e4811
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7ba0: @ 0x020e7ba0
 	.word 0x020e9c78
@@ -2413,7 +2413,7 @@ ov04_func_020e7bb8: @ 0x020e7bb8
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7bd4 @ =0x020e9c94
 	ldr r1, ov04_data_020e7be8 @ =0x020e4941
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7bd4: @ 0x020e7bd4
 	.word 0x020e9c94
@@ -2440,7 +2440,7 @@ ov04_func_020e7bec: @ 0x020e7bec
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7c08 @ =0x020e9cb0
 	ldr r1, ov04_data_020e7c1c @ =0x020e4a85
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7c08: @ 0x020e7c08
 	.word 0x020e9cb0
@@ -2467,7 +2467,7 @@ ov04_func_020e7c20: @ 0x020e7c20
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7c3c @ =0x020e9ccc
 	ldr r1, ov04_data_020e7c50 @ =0x020e4b8d
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7c3c: @ 0x020e7c3c
 	.word 0x020e9ccc
@@ -2494,7 +2494,7 @@ ov04_func_020e7c54: @ 0x020e7c54
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7c70 @ =0x020e9ce8
 	ldr r1, ov04_data_020e7c84 @ =0x020e4cbd
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7c70: @ 0x020e7c70
 	.word 0x020e9ce8
@@ -2521,7 +2521,7 @@ ov04_func_020e7c88: @ 0x020e7c88
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7ca4 @ =0x020e9d04
 	ldr r1, ov04_data_020e7cb8 @ =0x020e4e05
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7ca4: @ 0x020e7ca4
 	.word 0x020e9d04
@@ -2548,7 +2548,7 @@ ov04_func_020e7cbc: @ 0x020e7cbc
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7cd8 @ =0x020e9d20
 	ldr r1, ov04_data_020e7cec @ =0x020e4f11
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7cd8: @ 0x020e7cd8
 	.word 0x020e9d20
@@ -2575,7 +2575,7 @@ ov04_func_020e7cf0: @ 0x020e7cf0
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7d0c @ =0x020e9d3c
 	ldr r1, ov04_data_020e7d20 @ =0x020e5041
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7d0c: @ 0x020e7d0c
 	.word 0x020e9d3c
@@ -2602,7 +2602,7 @@ ov04_func_020e7d24: @ 0x020e7d24
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7d40 @ =0x020e9d58
 	ldr r1, ov04_data_020e7d54 @ =0x020e5189
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7d40: @ 0x020e7d40
 	.word 0x020e9d58
@@ -2629,7 +2629,7 @@ ov04_func_020e7d58: @ 0x020e7d58
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7d74 @ =0x020e9d74
 	ldr r1, ov04_data_020e7d88 @ =0x020e528d
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7d74: @ 0x020e7d74
 	.word 0x020e9d74
@@ -2656,7 +2656,7 @@ ov04_func_020e7d8c: @ 0x020e7d8c
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7da8 @ =0x020e9d90
 	ldr r1, ov04_data_020e7dbc @ =0x020e53bd
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7da8: @ 0x020e7da8
 	.word 0x020e9d90
@@ -2683,7 +2683,7 @@ ov04_func_020e7dc0: @ 0x020e7dc0
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7ddc @ =0x020e9dac
 	ldr r1, ov04_data_020e7df0 @ =0x020e54d1
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7ddc: @ 0x020e7ddc
 	.word 0x020e9dac
@@ -2710,7 +2710,7 @@ ov04_func_020e7df4: @ 0x020e7df4
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7e10 @ =0x020e9dc8
 	ldr r1, ov04_data_020e7e24 @ =0x020e5585
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7e10: @ 0x020e7e10
 	.word 0x020e9dc8
@@ -2737,7 +2737,7 @@ ov04_func_020e7e28: @ 0x020e7e28
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7e44 @ =0x020e9de4
 	ldr r1, ov04_data_020e7e58 @ =0x020e5639
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7e44: @ 0x020e7e44
 	.word 0x020e9de4
@@ -2764,7 +2764,7 @@ ov04_func_020e7e5c: @ 0x020e7e5c
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7e78 @ =0x020e9e00
 	ldr r1, ov04_data_020e7e8c @ =0x020e56ed
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7e78: @ 0x020e7e78
 	.word 0x020e9e00
@@ -2791,7 +2791,7 @@ ov04_func_020e7e90: @ 0x020e7e90
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7eac @ =0x020e9e1c
 	ldr r1, ov04_data_020e7ec0 @ =0x020e57a1
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7eac: @ 0x020e7eac
 	.word 0x020e9e1c
@@ -2818,7 +2818,7 @@ ov04_func_020e7ec4: @ 0x020e7ec4
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7ee0 @ =0x020e9e38
 	ldr r1, ov04_data_020e7ef4 @ =0x020e5855
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7ee0: @ 0x020e7ee0
 	.word 0x020e9e38
@@ -2845,7 +2845,7 @@ ov04_func_020e7ef8: @ 0x020e7ef8
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7f14 @ =0x020e9e54
 	ldr r1, ov04_data_020e7f28 @ =0x020e5909
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7f14: @ 0x020e7f14
 	.word 0x020e9e54
@@ -2872,7 +2872,7 @@ ov04_func_020e7f2c: @ 0x020e7f2c
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7f48 @ =0x020e9e70
 	ldr r1, ov04_data_020e7f5c @ =0x020e59bd
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7f48: @ 0x020e7f48
 	.word 0x020e9e70
@@ -2899,7 +2899,7 @@ ov04_func_020e7f60: @ 0x020e7f60
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7f7c @ =0x020e9e8c
 	ldr r1, ov04_data_020e7f90 @ =0x020e5a89
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7f7c: @ 0x020e7f7c
 	.word 0x020e9e8c
@@ -2926,7 +2926,7 @@ ov04_func_020e7f94: @ 0x020e7f94
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7fb0 @ =0x020e9ea8
 	ldr r1, ov04_data_020e7fc4 @ =0x020e5cbd
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7fb0: @ 0x020e7fb0
 	.word 0x020e9ea8
@@ -2953,7 +2953,7 @@ ov04_func_020e7fc8: @ 0x020e7fc8
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e7fe4 @ =0x020e9ec4
 	ldr r1, ov04_data_020e7ff8 @ =0x020e5d8d
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e7fe4: @ 0x020e7fe4
 	.word 0x020e9ec4
@@ -2980,7 +2980,7 @@ ov04_func_020e7ffc: @ 0x020e7ffc
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e8018 @ =0x020e9ee0
 	ldr r1, ov04_data_020e802c @ =0x020e5e59
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e8018: @ 0x020e8018
 	.word 0x020e9ee0
@@ -3007,7 +3007,7 @@ ov04_func_020e8030: @ 0x020e8030
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e804c @ =0x020e9efc
 	ldr r1, ov04_data_020e8060 @ =0x020e5f21
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e804c: @ 0x020e804c
 	.word 0x020e9efc
@@ -3034,7 +3034,7 @@ ov04_func_020e8064: @ 0x020e8064
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e8080 @ =0x020e9f18
 	ldr r1, ov04_data_020e8094 @ =0x020e600d
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e8080: @ 0x020e8080
 	.word 0x020e9f18
@@ -3061,7 +3061,7 @@ ov04_func_020e8098: @ 0x020e8098
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e80b4 @ =0x020e9f34
 	ldr r1, ov04_data_020e80c8 @ =0x020e6111
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e80b4: @ 0x020e80b4
 	.word 0x020e9f34
@@ -3088,7 +3088,7 @@ ov04_func_020e80cc: @ 0x020e80cc
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e80e8 @ =0x020e9f50
 	ldr r1, ov04_data_020e80fc @ =0x020e6aad
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e80e8: @ 0x020e80e8
 	.word 0x020e9f50
@@ -3115,7 +3115,7 @@ ov04_func_020e8100: @ 0x020e8100
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e811c @ =0x020e9f6c
 	ldr r1, ov04_data_020e8130 @ =0x020e6bad
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e811c: @ 0x020e811c
 	.word 0x020e9f6c
@@ -3142,7 +3142,7 @@ ov04_func_020e8134: @ 0x020e8134
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e8150 @ =0x020e9f88
 	ldr r1, ov04_data_020e8164 @ =0x020e6c71
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e8150: @ 0x020e8150
 	.word 0x020e9f88
@@ -3169,7 +3169,7 @@ ov04_func_020e8168: @ 0x020e8168
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e8184 @ =0x020e9fa4
 	ldr r1, ov04_data_020e8198 @ =0x020e6d19
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e8184: @ 0x020e8184
 	.word 0x020e9fa4
@@ -3196,7 +3196,7 @@ ov04_func_020e819c: @ 0x020e819c
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e81b8 @ =0x020e9fc0
 	ldr r1, ov04_data_020e81cc @ =0x020e6ddd
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e81b8: @ 0x020e81b8
 	.word 0x020e9fc0
@@ -3223,7 +3223,7 @@ ov04_func_020e81d0: @ 0x020e81d0
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e81ec @ =0x020e9fdc
 	ldr r1, ov04_data_020e8200 @ =0x020e6ea9
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e81ec: @ 0x020e81ec
 	.word 0x020e9fdc
@@ -3250,7 +3250,7 @@ ov04_func_020e8204: @ 0x020e8204
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e8220 @ =0x020e9ff8
 	ldr r1, ov04_data_020e8234 @ =0x020e6f4d
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e8220: @ 0x020e8220
 	.word 0x020e9ff8
@@ -3277,7 +3277,7 @@ ov04_func_020e8238: @ 0x020e8238
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e8254 @ =0x020ea014
 	ldr r1, ov04_data_020e8268 @ =0x020e6ff1
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e8254: @ 0x020e8254
 	.word 0x020ea014
@@ -3304,7 +3304,7 @@ ov04_func_020e826c: @ 0x020e826c
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e8288 @ =0x020ea030
 	ldr r1, ov04_data_020e829c @ =0x020e7095
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e8288: @ 0x020e8288
 	.word 0x020ea030
@@ -3331,7 +3331,7 @@ ov04_func_020e82a0: @ 0x020e82a0
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e82bc @ =0x020ea04c
 	ldr r1, ov04_data_020e82d0 @ =0x020e7151
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e82bc: @ 0x020e82bc
 	.word 0x020ea04c
@@ -3358,7 +3358,7 @@ ov04_func_020e82d4: @ 0x020e82d4
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e82f0 @ =0x020ea068
 	ldr r1, ov04_data_020e8304 @ =0x020e71f1
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e82f0: @ 0x020e82f0
 	.word 0x020ea068
@@ -3385,7 +3385,7 @@ ov04_func_020e8308: @ 0x020e8308
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e8324 @ =0x020ea084
 	ldr r1, ov04_data_020e8338 @ =0x020e7291
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e8324: @ 0x020e8324
 	.word 0x020ea084
@@ -3412,7 +3412,7 @@ ov04_func_020e833c: @ 0x020e833c
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020e8358 @ =0x020ea0a0
 	ldr r1, ov04_data_020e836c @ =0x020e7411
-	bl func_0208b044
+	bl __register_global_object
 	pop {r3, pc}
 ov04_data_020e8358: @ 0x020e8358
 	.word 0x020ea0a0

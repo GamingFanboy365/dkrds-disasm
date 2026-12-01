@@ -782,7 +782,7 @@ ov02_func_020f942c: @ 0x020f942c
 	blx func_0200fed4
 	adds r1, r0, #0
 	ldr r0, ov02_data_020f9518 @ =0x00000ccd
-	blx func_0207112c
+	blx FX_Mul
 	mov ip, r0
 	ldr r0, ov02_data_020f950c @ =0x00000d94
 	movs r1, #0xda

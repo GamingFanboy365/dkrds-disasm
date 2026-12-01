@@ -13,8 +13,8 @@
 	.type func_01ffb174, %function
 	.set func_01ffb20c, 0x01ffb20c
 	.type func_01ffb20c, %function
-	.set func_01ffb23c, 0x01ffb23c
-	.type func_01ffb23c, %function
+	.set Math_StepToward, 0x01ffb23c
+	.type Math_StepToward, %function
 	.set func_01ffb258, 0x01ffb258
 	.type func_01ffb258, %function
 	.set func_01ffb294, 0x01ffb294
@@ -531,14 +531,14 @@
 	.type func_020708b0, %function
 	.thumb_set func_02070964, 0x02070965
 	.thumb_set func_02070ae4, 0x02070ae5
-	.thumb_set func_02070b04, 0x02070b05
+	.thumb_set VEC_Subtract, 0x02070b05
 	.set func_02070c08, 0x02070c08
 	.type func_02070c08, %function
 	.set func_02070c68, 0x02070c68
 	.type func_02070c68, %function
 	.thumb_set func_02071028, 0x02071029
-	.set func_0207112c, 0x0207112c
-	.type func_0207112c, %function
+	.set FX_Mul, 0x0207112c
+	.type FX_Mul, %function
 	.thumb_set func_020712a8, 0x020712a9
 	.thumb_set func_020712e4, 0x020712e5
 	.thumb_set func_02071330, 0x02071331
@@ -563,7 +563,7 @@
 	.type _ll_mul, %function
 	.thumb_set func_0208c5f0, 0x0208c5f1
 	.thumb_set func_0208c6c0, 0x0208c6c1
-	.thumb_set func_0208c744, 0x0208c745
+	.thumb_set __register_global_object, 0x0208c745
 	.thumb_set sym_0211ef58, 0x0211ef59
 	.thumb_set sym_0212f768, 0x0212f769
 	.thumb_set sym_0212f9b0, 0x0212f9b1

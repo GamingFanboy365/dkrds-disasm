@@ -6251,7 +6251,7 @@ ov05_data_02118010: @ 0x02118010
 ov05_func_02118014: @ 0x02118014
 	push {lr}
 	sub sp, #4
-	bl func_020758d0
+	bl OS_GetTick
 	lsrs r2, r0, #0x1a
 	lsls r1, r1, #6
 	orrs r1, r2

@@ -2818,7 +2818,7 @@ func_0201557c: @ 0x0201557c
 	ldr r0, [r2, #0x54]
 	ldrsh r1, [r2, r1]
 	lsls r0, r0, #0xc
-	blx func_0207112c
+	blx FX_Mul
 	asrs r0, r0, #0xc
 	pop {r3, pc}
 
@@ -2830,7 +2830,7 @@ func_02015590: @ 0x02015590
 	ldr r0, [r2, #0x5c]
 	ldrsh r1, [r2, r1]
 	lsls r0, r0, #0xc
-	blx func_0207112c
+	blx FX_Mul
 	asrs r0, r0, #0xc
 	pop {r3, pc}
 
@@ -4523,7 +4523,7 @@ func_02016138: @ 0x02016138
 	movs r1, #1
 	subs r0, r4, r0
 	lsls r1, r1, #0xc
-	blx func_0207112c
+	blx FX_Mul
 	adds r4, r0, #0
 	adds r0, r6, #0
 	movs r1, #0xa

@@ -311,8 +311,8 @@ func_02071128: @ 0x02071128
 	bx lr
 	.byte 0x00, 0x00
 
-	arm_func_start func_0207112c
-func_0207112c: @ 0x0207112c
+	arm_func_start FX_Mul
+FX_Mul: @ 0x0207112c
 	smull r2, r1, r0, r1
 	adds r0, r2, #0x800
 	adc r1, r1, #0
@@ -3867,7 +3867,7 @@ func_02072bb8: @ 0x02072bb8
 	str r1, [r5, #0x34]
 	str r1, [r5, #0x3c]
 .L02072c22:
-	bl func_020709d8
+	bl FX_GetDivResult
 	adds r3, r0, #0
 	movs r1, #1
 	ldr r2, data_02072cd0 @ =0x04000290
@@ -3929,7 +3929,7 @@ func_02072bb8: @ 0x02072bb8
 	ldr r0, [sp, #4]
 	ldr r1, [sp, #0x30]
 	lsls r0, r0, #1
-	blx func_0207112c
+	blx FX_Mul
 	ldr r1, [sp, #0x10]
 	ldr r2, [sp, #0xc]
 	blx func_02071144

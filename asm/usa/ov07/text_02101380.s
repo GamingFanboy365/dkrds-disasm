@@ -75,7 +75,7 @@ ov07_func_021013e0: @ 0x021013e0
 	adds r0, r4, #0
 	bl func_02044e14
 	adds r0, r4, #0
-	bl func_0201fe24
+	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -6274,7 +6274,7 @@ ov07_func_02104d08: @ 0x02104d08
 ov07_func_02104d14: @ 0x02104d14
 	push {r4, lr}
 	ldr r0, ov07_data_02104d48 @ =0x000005cc
-	bl func_0201fdd4
+	bl operator_new
 	adds r4, r0, #0
 	beq .Lov07_02104d42
 	bl func_020455c0
@@ -6735,7 +6735,7 @@ ov07_func_02104da8: @ 0x02104da8
 	bl Sound_PlaySE
 	movs r0, #0x46
 	lsls r0, r0, #2
-	bl func_0201fdd4
+	bl operator_new
 	cmp r0, #0
 	beq .Lov07_02105108
 	movs r3, #0xda
@@ -6857,7 +6857,7 @@ ov07_data_0210515c: @ 0x0210515c
 	adds r0, r5, #0
 	bl func_0204b388
 	adds r0, r5, #0
-	bl func_0201fe24
+	bl operator_delete
 .Lov07_021051f8:
 	ldr r0, ov07_data_02105270 @ =0x000005a8
 	movs r1, #0

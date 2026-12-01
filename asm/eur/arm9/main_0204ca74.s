@@ -2845,7 +2845,7 @@ func_0204e0b4: @ 0x0204e0b4
 	blx func_0200feb8
 	lsls r0, r0, #0xc
 	movs r1, #0x20
-	blx func_0207112c
+	blx FX_Mul
 	adds r4, #0xcc
 	adds r1, r0, #0
 	ldr r0, [r4]

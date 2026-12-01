@@ -4147,7 +4147,7 @@ ov02_func_020f6da0: @ 0x020f6da0
 	ldr r0, [r5, r0]
 	blx func_01ffc2c0
 	movs r1, #0xf6
-	blx func_0207112c
+	blx FX_Mul
 	movs r1, #1
 	lsls r1, r1, #0xc
 	adds r6, r0, r1
@@ -4214,7 +4214,7 @@ ov02_func_020f6da0: @ 0x020f6da0
 	ldr r0, [r5, r0]
 	lsls r1, r1, #0xc
 	movs r2, #0x7b
-	blx func_01ffb23c
+	blx Math_StepToward
 	ldr r1, ov02_data_020f6ff4 @ =0x00000568
 	str r0, [r5, r1]
 .Lov02_020f6e44:
@@ -4386,7 +4386,7 @@ ov02_func_020f6da0: @ 0x020f6da0
 	ldr r0, [r5, r0]
 	lsls r1, r1, #0xc
 	movs r2, #0x7b
-	blx func_01ffb23c
+	blx Math_StepToward
 	ldr r1, ov02_data_020f7010 @ =0x00000564
 	str r0, [r5, r1]
 .Lov02_020f6f7a:
@@ -4402,7 +4402,7 @@ ov02_func_020f6da0: @ 0x020f6da0
 	ldr r0, [r5, r0]
 	lsls r1, r1, #0xc
 	movs r2, #0x7b
-	blx func_01ffb23c
+	blx Math_StepToward
 	ldr r1, ov02_data_020f7014 @ =0x0000056c
 	str r0, [r5, r1]
 .Lov02_020f6f9a:
@@ -4505,7 +4505,7 @@ ov02_func_020f7020: @ 0x020f7020
 	ldr r0, [r4, r0]
 	ldr r1, [r4, r1]
 	lsls r2, r2, #0xc
-	blx func_01ffb23c
+	blx Math_StepToward
 	ldr r1, ov02_data_020f7070 @ =0x00000db4
 	str r0, [r4, r1]
 	pop {r4, pc}
@@ -8235,7 +8235,7 @@ ov02_func_020f8d28: @ 0x020f8d28
 	movs r1, #2
 	lsls r0, r0, #0xc
 	lsls r1, r1, #0xa
-	blx func_0207112c
+	blx FX_Mul
 	adds r6, r0, #0
 	ldr r0, [sp, #8]
 	ldr r2, ov02_data_020f8edc @ =0x000009e8
@@ -8331,7 +8331,7 @@ ov02_func_020f8d28: @ 0x020f8d28
 	str r0, [sp, #0x50]
 	add r0, sp, #0x48
 	add r1, sp, #0x54
-	bl func_02070b04
+	bl VEC_Subtract
 	add r0, sp, #0x3c
 	blx func_02070c08
 	str r0, [sp, #0xc]

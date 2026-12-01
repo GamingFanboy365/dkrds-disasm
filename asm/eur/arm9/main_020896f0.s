@@ -3405,8 +3405,8 @@ func_0208c734: @ 0x0208c734
 data_0208c740: @ 0x0208c740
 	.word data_020a0f04
 
-	thumb_func_start func_0208c744
-func_0208c744: @ 0x0208c744
+	thumb_func_start __register_global_object
+__register_global_object: @ 0x0208c744
 	push {r3, r4}
 	ldr r3, data_0208c758 @ =0x020e4b04
 	ldr r4, [r3]
@@ -3830,7 +3830,7 @@ data_0208caf0: @ 0x0208caf0
 	.word func_02081b70, 0x00000019, 0x00100080, func_02081b88
 	.word 0x0000002d, 0x00100180, func_02081bb4, 0x000000ad
 	.word 0x00200380, func_02081c60, 0x00000011, 0x00100080
-	.word func_02081c70, 0x0000003d, 0x00300f80, func_02081cb4
+	.word func_02081c70, 0x0000003d, 0x00300f80, __msl_assertion_failed
 	.word 0x00000025, 0x00300780, func_02081cf4, 0x0000004f
 	.word 0x00200780, func_02081d44, 0x000001b1, 0x00600f80
 	.word func_02081ef4, 0x0000008b, 0x00100180, func_02081f80
@@ -3945,7 +3945,7 @@ func_0208cf38: @ 0x0208cf38
 	ldr r0, data_0208cf4c @ =0x020b0364
 	ldr r1, data_0208cf50 @ =0x0200f24d
 	ldr r2, data_0208cf54 @ =0x020b0358
-	bl func_0208c744
+	bl __register_global_object
 	pop {r3, pc}
 data_0208cf4c: @ 0x0208cf4c
 	.word 0x020b0364
@@ -3965,7 +3965,7 @@ func_0208cf58: @ 0x0208cf58
 	str r1, [r0, #0x34]
 	ldr r0, data_0208cfa8 @ =0x020b0700
 	ldr r1, data_0208cfb8 @ =0x02017381
-	bl func_0208c744
+	bl __register_global_object
 	movs r0, #0
 	str r0, [sp]
 	ldr r0, data_0208cfbc @ =0x020b2188
@@ -3981,7 +3981,7 @@ func_0208cf58: @ 0x0208cf58
 	str r1, [r0, #0x20]
 	ldr r0, data_0208cfc8 @ =0x020b066c
 	ldr r1, data_0208cfd8 @ =0x0201739d
-	bl func_0208c744
+	bl __register_global_object
 	movs r0, #0
 	str r0, [sp]
 	ldr r0, data_0208cfdc @ =0x020b0a18
@@ -4048,7 +4048,7 @@ data_0208d00c: @ 0x0208d00c
 data_0208d010: @ 0x0208d010
 	.word 0x020b3f50
 data_0208d014: @ 0x0208d014
-	.word func_0208c744
+	.word __register_global_object
 data_0208d018: @ 0x0208d018
 	.word 0x020b3f1c
 data_0208d01c: @ 0x0208d01c
@@ -4064,7 +4064,7 @@ func_0208d024: @ 0x0208d024
 	ldr r0, data_0208d0bc @ =0x027e0c28
 	ldr r1, data_0208d0c0 @ =0x0203fcf5
 	ldr r2, data_0208d0c4 @ =0x027e0bf8
-	bl func_0208c744
+	bl __register_global_object
 	movs r0, #0
 	str r0, [sp]
 	ldr r0, data_0208d0c8 @ =0x020d362c
@@ -4115,7 +4115,7 @@ func_0208d024: @ 0x0208d024
 	ldr r0, data_0208d0ec @ =0x020d3584
 	ldr r1, data_0208d0f0 @ =0x0204147d
 	ldr r2, data_0208d0f4 @ =0x020d3578
-	bl func_0208c744
+	bl __register_global_object
 	movs r0, #0
 	str r0, [sp]
 	ldr r0, data_0208d0f8 @ =0x020d3ba8
@@ -4175,7 +4175,7 @@ func_0208d100: @ 0x0208d100
 data_0208d114: @ 0x0208d114
 	.word 0x020d4d90
 data_0208d118: @ 0x0208d118
-	.word func_0208c744
+	.word __register_global_object
 data_0208d11c: @ 0x0208d11c
 	.word 0x020d4d90
 data_0208d120: @ 0x0208d120
@@ -4195,7 +4195,7 @@ func_0208d128: @ 0x0208d128
 	str r1, [r0, #0x10]
 	ldr r0, data_0208d144 @ =0x020d4dc8
 	ldr r1, data_0208d158 @ =0x02048711
-	bl func_0208c744
+	bl __register_global_object
 	pop {r3, pc}
 data_0208d144: @ 0x0208d144
 	.word 0x020d4dc8
@@ -4222,7 +4222,7 @@ func_0208d15c: @ 0x0208d15c
 	str r1, [r0, #0x68]
 	ldr r0, data_0208d1f0 @ =0x020d4e98
 	ldr r1, data_0208d204 @ =0x02048a31
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d208 @ =0x020d4ec8
 	ldr r1, data_0208d20c @ =0x0208e768
 	bl Scene_Ctor
@@ -4232,7 +4232,7 @@ func_0208d15c: @ 0x0208d15c
 	str r1, [r0, #0x18]
 	ldr r0, data_0208d208 @ =0x020d4ec8
 	ldr r1, data_0208d204 @ =0x02048a31
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d218 @ =0x020d4e78
 	ldr r1, data_0208d21c @ =0x0208e78c
 	bl Scene_Ctor
@@ -4242,7 +4242,7 @@ func_0208d15c: @ 0x0208d15c
 	str r1, [r0, #0x48]
 	ldr r0, data_0208d218 @ =0x020d4e78
 	ldr r1, data_0208d204 @ =0x02048a31
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d224 @ =0x020d4ea8
 	ldr r1, data_0208d228 @ =0x0208e744
 	bl Scene_Ctor
@@ -4252,7 +4252,7 @@ func_0208d15c: @ 0x0208d15c
 	str r1, [r0, #0x78]
 	ldr r0, data_0208d224 @ =0x020d4ea8
 	ldr r1, data_0208d204 @ =0x02048a31
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d230 @ =0x020d4e88
 	ldr r1, data_0208d234 @ =0x0208e7b0
 	bl Scene_Ctor
@@ -4262,7 +4262,7 @@ func_0208d15c: @ 0x0208d15c
 	str r1, [r0, #0x58]
 	ldr r0, data_0208d230 @ =0x020d4e88
 	ldr r1, data_0208d204 @ =0x02048a31
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d23c @ =0x020d4eb8
 	ldr r1, data_0208d240 @ =0x0208e7d4
 	bl Scene_Ctor
@@ -4272,7 +4272,7 @@ func_0208d15c: @ 0x0208d15c
 	str r1, [r0, #8]
 	ldr r0, data_0208d23c @ =0x020d4eb8
 	ldr r1, data_0208d204 @ =0x02048a31
-	bl func_0208c744
+	bl __register_global_object
 	pop {r3, pc}
 data_0208d1f0: @ 0x0208d1f0
 	.word 0x020d4e98
@@ -4338,7 +4338,7 @@ func_0208d248: @ 0x0208d248
 	ldr r1, data_0208d288 @ =0x0204fd41
 	ldr r2, data_0208d28c @ =0x020d4ee8
 	movs r0, #0
-	bl func_0208c744
+	bl __register_global_object
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_0208d274: @ 0x0208d274
@@ -4368,7 +4368,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x44]
 	ldr r0, data_0208d650 @ =0x020d56ac
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d668 @ =0x0209c1c4
 	ldr r1, data_0208d66c @ =0x0208ec28
 	bl Scene_Ctor
@@ -4378,7 +4378,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x18]
 	ldr r0, data_0208d668 @ =0x0209c1c4
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d678 @ =0x020d56ec
 	ldr r1, data_0208d67c @ =0x0208ec70
 	bl Scene_Ctor
@@ -4388,7 +4388,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #4]
 	ldr r0, data_0208d678 @ =0x020d56ec
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d688 @ =0x020d55dc
 	ldr r1, data_0208d68c @ =0x0208ecb8
 	bl Scene_Ctor
@@ -4398,7 +4398,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x74]
 	ldr r0, data_0208d688 @ =0x020d55dc
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d698 @ =0x020d54bc
 	ldr r1, data_0208d69c @ =0x0208ed00
 	bl Scene_Ctor
@@ -4408,7 +4408,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x54]
 	ldr r0, data_0208d698 @ =0x020d54bc
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d6a8 @ =0x020d551c
 	ldr r1, data_0208d6ac @ =0x0208ed48
 	bl Scene_Ctor
@@ -4418,7 +4418,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x34]
 	ldr r0, data_0208d6a8 @ =0x020d551c
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d6b8 @ =0x020d54ec
 	ldr r1, data_0208d6bc @ =0x0208ed90
 	bl Scene_Ctor
@@ -4428,7 +4428,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #4]
 	ldr r0, data_0208d6b8 @ =0x020d54ec
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d6c4 @ =0x020d569c
 	ldr r1, data_0208d6c8 @ =0x0208edb4
 	bl Scene_Ctor
@@ -4438,7 +4438,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x34]
 	ldr r0, data_0208d6c4 @ =0x020d569c
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d6d0 @ =0x020d553c
 	ldr r1, data_0208d6d4 @ =0x0208edfc
 	bl Scene_Ctor
@@ -4448,7 +4448,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x54]
 	ldr r0, data_0208d6d0 @ =0x020d553c
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d6dc @ =0x020d545c
 	ldr r1, data_0208d6e0 @ =0x0208ee68
 	bl Scene_Ctor
@@ -4458,7 +4458,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x74]
 	ldr r0, data_0208d6dc @ =0x020d545c
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d6ec @ =0x020d557c
 	ldr r1, data_0208d6f0 @ =0x0208eeb0
 	bl Scene_Ctor
@@ -4468,7 +4468,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x14]
 	ldr r0, data_0208d6ec @ =0x020d557c
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d6f8 @ =0x020d55bc
 	ldr r1, data_0208d6fc @ =0x0208eef8
 	bl Scene_Ctor
@@ -4478,7 +4478,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x54]
 	ldr r0, data_0208d6f8 @ =0x020d55bc
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d704 @ =0x020d567c
 	ldr r1, data_0208d708 @ =0x0208ef64
 	bl Scene_Ctor
@@ -4488,7 +4488,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x14]
 	ldr r0, data_0208d704 @ =0x020d567c
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d710 @ =0x020d55ec
 	ldr r1, data_0208d714 @ =0x0208efac
 	bl Scene_Ctor
@@ -4498,7 +4498,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #4]
 	ldr r0, data_0208d710 @ =0x020d55ec
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d720 @ =0x020d559c
 	ldr r1, data_0208d724 @ =0x0208f018
 	bl Scene_Ctor
@@ -4508,7 +4508,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x34]
 	ldr r0, data_0208d720 @ =0x020d559c
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d72c @ =0x020d55ac
 	ldr r1, data_0208d730 @ =0x0208f060
 	bl Scene_Ctor
@@ -4518,7 +4518,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x44]
 	ldr r0, data_0208d72c @ =0x020d55ac
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d738 @ =0x020d568c
 	ldr r1, data_0208d73c @ =0x0208f084
 	bl Scene_Ctor
@@ -4528,7 +4528,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x24]
 	ldr r0, data_0208d738 @ =0x020d568c
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d744 @ =0x020d56fc
 	ldr r1, data_0208d748 @ =0x0208f0cc
 	bl Scene_Ctor
@@ -4538,7 +4538,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x14]
 	ldr r0, data_0208d744 @ =0x020d56fc
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d750 @ =0x020d54dc
 	ldr r1, data_0208d754 @ =0x0208f0f0
 	bl Scene_Ctor
@@ -4548,7 +4548,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x74]
 	ldr r0, data_0208d750 @ =0x020d54dc
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d75c @ =0x020d547c
 	ldr r1, data_0208d760 @ =0x0208f114
 	bl Scene_Ctor
@@ -4558,7 +4558,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x14]
 	ldr r0, data_0208d75c @ =0x020d547c
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d768 @ =0x020d571c
 	ldr r1, data_0208d76c @ =0x0208f15c
 	bl Scene_Ctor
@@ -4568,7 +4568,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x34]
 	ldr r0, data_0208d768 @ =0x020d571c
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d774 @ =0x0209c1d4
 	ldr r1, data_0208d778 @ =0x0208f1a4
 	bl Scene_Ctor
@@ -4578,7 +4578,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x28]
 	ldr r0, data_0208d774 @ =0x0209c1d4
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d780 @ =0x020d572c
 	ldr r1, data_0208d784 @ =0x0208f1c8
 	bl Scene_Ctor
@@ -4588,7 +4588,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x44]
 	ldr r0, data_0208d780 @ =0x020d572c
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d78c @ =0x020d53cc
 	ldr r1, data_0208d790 @ =0x0208eac0
 	bl Scene_Ctor
@@ -4598,7 +4598,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x64]
 	ldr r0, data_0208d78c @ =0x020d53cc
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d79c @ =0x020d53ec
 	ldr r1, data_0208d7a0 @ =0x0208eae4
 	bl Scene_Ctor
@@ -4608,7 +4608,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #4]
 	ldr r0, data_0208d79c @ =0x020d53ec
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d7a8 @ =0x020d540c
 	ldr r1, data_0208d7ac @ =0x0208eb08
 	bl Scene_Ctor
@@ -4618,7 +4618,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x24]
 	ldr r0, data_0208d7a8 @ =0x020d540c
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d7b4 @ =0x020d542c
 	ldr r1, data_0208d7b8 @ =0x0208eb2c
 	bl Scene_Ctor
@@ -4628,7 +4628,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x44]
 	ldr r0, data_0208d7b4 @ =0x020d542c
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d7c0 @ =0x020d566c
 	ldr r1, data_0208d7c4 @ =0x0208eb74
 	bl Scene_Ctor
@@ -4638,7 +4638,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #4]
 	ldr r0, data_0208d7c0 @ =0x020d566c
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d7cc @ =0x020d544c
 	ldr r1, data_0208d7d0 @ =0x0208ebbc
 	bl Scene_Ctor
@@ -4648,7 +4648,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x64]
 	ldr r0, data_0208d7cc @ =0x020d544c
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d7d8 @ =0x020d56cc
 	ldr r1, data_0208d7dc @ =0x0208ebe0
 	bl Scene_Ctor
@@ -4658,7 +4658,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x64]
 	ldr r0, data_0208d7d8 @ =0x020d56cc
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d7e4 @ =0x020d562c
 	ldr r1, data_0208d7e8 @ =0x0208ec4c
 	bl Scene_Ctor
@@ -4668,7 +4668,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x44]
 	ldr r0, data_0208d7e4 @ =0x020d562c
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d7f0 @ =0x020d558c
 	ldr r1, data_0208d7f4 @ =0x0208ec94
 	bl Scene_Ctor
@@ -4678,7 +4678,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x24]
 	ldr r0, data_0208d7f0 @ =0x020d558c
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d7fc @ =0x020d54cc
 	ldr r1, data_0208d800 @ =0x0208ed24
 	bl Scene_Ctor
@@ -4688,7 +4688,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x64]
 	ldr r0, data_0208d7fc @ =0x020d54cc
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d808 @ =0x020d54fc
 	ldr r1, data_0208d80c @ =0x0208ed6c
 	bl Scene_Ctor
@@ -4698,7 +4698,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x14]
 	ldr r0, data_0208d808 @ =0x020d54fc
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d814 @ =0x020d552c
 	ldr r1, data_0208d818 @ =0x0208edd8
 	bl Scene_Ctor
@@ -4708,7 +4708,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x44]
 	ldr r0, data_0208d814 @ =0x020d552c
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d820 @ =0x020d554c
 	ldr r1, data_0208d824 @ =0x0208ee44
 	bl Scene_Ctor
@@ -4718,7 +4718,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x64]
 	ldr r0, data_0208d820 @ =0x020d554c
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d82c @ =0x020d541c
 	ldr r1, data_0208d830 @ =0x0208eed4
 	bl Scene_Ctor
@@ -4728,7 +4728,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x34]
 	ldr r0, data_0208d82c @ =0x020d541c
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d838 @ =0x020d55cc
 	ldr r1, data_0208d83c @ =0x0208ef40
 	bl Scene_Ctor
@@ -4738,7 +4738,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x64]
 	ldr r0, data_0208d838 @ =0x020d55cc
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d844 @ =0x020d55fc
 	ldr r1, data_0208d848 @ =0x0208efd0
 	bl Scene_Ctor
@@ -4748,7 +4748,7 @@ func_0208d290: @ 0x0208d290
 	str r1, [r0, #0x14]
 	ldr r0, data_0208d844 @ =0x020d55fc
 	ldr r1, data_0208d664 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208d850 @ =0x020d563c
 	ldr r1, data_0208d854 @ =0x0208f03c
 	bl Scene_Ctor
@@ -5022,7 +5022,7 @@ data_0208d854: @ 0x0208d854
 data_0208d858: @ 0x0208d858
 	.word 0x020d52f8
 .L0208d85c:
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208da2c @ =0x020d56bc
 	ldr r1, data_0208da30 @ =0x0208ea78
 	bl Scene_Ctor
@@ -5032,7 +5032,7 @@ data_0208d858: @ 0x0208d858
 	str r1, [r0, #0x54]
 	ldr r0, data_0208da2c @ =0x020d56bc
 	ldr r1, data_0208da40 @ =0x02054b35
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208da44 @ =0x020d570c
 	ldr r1, data_0208da48 @ =0x0208ea90
 	bl Scene_Ctor
@@ -5042,7 +5042,7 @@ data_0208d858: @ 0x0208d858
 	str r1, [r0, #0x24]
 	ldr r0, data_0208da44 @ =0x020d570c
 	ldr r1, data_0208da40 @ =0x02054b35
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208da54 @ =0x020d53ac
 	ldr r1, data_0208da58 @ =0x0208eaa8
 	bl Scene_Ctor
@@ -5052,7 +5052,7 @@ data_0208d858: @ 0x0208d858
 	str r1, [r0, #0x44]
 	ldr r0, data_0208da54 @ =0x020d53ac
 	ldr r1, data_0208da40 @ =0x02054b35
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208da64 @ =0x020d53fc
 	ldr r1, data_0208da68 @ =0x0208ea18
 	bl Scene_Ctor
@@ -5062,7 +5062,7 @@ data_0208d858: @ 0x0208d858
 	str r1, [r0, #0x14]
 	ldr r0, data_0208da64 @ =0x020d53fc
 	ldr r1, data_0208da40 @ =0x02054b35
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208da74 @ =0x020d565c
 	ldr r1, data_0208da78 @ =0x0208ea30
 	bl Scene_Ctor
@@ -5072,7 +5072,7 @@ data_0208d858: @ 0x0208d858
 	str r1, [r0, #0x74]
 	ldr r0, data_0208da74 @ =0x020d565c
 	ldr r1, data_0208da40 @ =0x02054b35
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208da84 @ =0x020d548c
 	ldr r1, data_0208da88 @ =0x0208ea48
 	bl Scene_Ctor
@@ -5082,7 +5082,7 @@ data_0208d858: @ 0x0208d858
 	str r1, [r0, #0x24]
 	ldr r0, data_0208da84 @ =0x020d548c
 	ldr r1, data_0208da40 @ =0x02054b35
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208da94 @ =0x020d556c
 	ldr r1, data_0208da98 @ =0x0208ea60
 	bl Scene_Ctor
@@ -5092,7 +5092,7 @@ data_0208d858: @ 0x0208d858
 	str r1, [r0, #4]
 	ldr r0, data_0208da94 @ =0x020d556c
 	ldr r1, data_0208da40 @ =0x02054b35
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208daa4 @ =0x020d546c
 	ldr r1, data_0208daa8 @ =0x0208ee20
 	bl Scene_Ctor
@@ -5102,7 +5102,7 @@ data_0208d858: @ 0x0208d858
 	str r1, [r0, #4]
 	ldr r0, data_0208daa4 @ =0x020d546c
 	ldr r1, data_0208dab4 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208dab8 @ =0x020d560c
 	ldr r1, data_0208dabc @ =0x0208ef88
 	bl Scene_Ctor
@@ -5112,7 +5112,7 @@ data_0208d858: @ 0x0208d858
 	str r1, [r0, #0x24]
 	ldr r0, data_0208dab8 @ =0x020d560c
 	ldr r1, data_0208dab4 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208dac4 @ =0x020d56dc
 	ldr r1, data_0208dac8 @ =0x0208f0a8
 	bl Scene_Ctor
@@ -5122,7 +5122,7 @@ data_0208d858: @ 0x0208d858
 	str r1, [r0, #0x74]
 	ldr r0, data_0208dac4 @ =0x020d56dc
 	ldr r1, data_0208dab4 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208dad0 @ =0x020d53bc
 	ldr r1, data_0208dad4 @ =0x0208f180
 	bl Scene_Ctor
@@ -5132,7 +5132,7 @@ data_0208d858: @ 0x0208d858
 	str r1, [r0, #0x54]
 	ldr r0, data_0208dad0 @ =0x020d53bc
 	ldr r1, data_0208dab4 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208dadc @ =0x020d543c
 	ldr r1, data_0208dae0 @ =0x0208eb50
 	bl Scene_Ctor
@@ -5142,7 +5142,7 @@ data_0208d858: @ 0x0208d858
 	str r1, [r0, #0x54]
 	ldr r0, data_0208dadc @ =0x020d543c
 	ldr r1, data_0208dab4 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208dae8 @ =0x020d550c
 	ldr r1, data_0208daec @ =0x0208ecdc
 	bl Scene_Ctor
@@ -5152,7 +5152,7 @@ data_0208d858: @ 0x0208d858
 	str r1, [r0, #0x24]
 	ldr r0, data_0208dae8 @ =0x020d550c
 	ldr r1, data_0208dab4 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208daf8 @ =0x020d561c
 	ldr r1, data_0208dafc @ =0x0208ef1c
 	bl Scene_Ctor
@@ -5162,7 +5162,7 @@ data_0208d858: @ 0x0208d858
 	str r1, [r0, #0x34]
 	ldr r0, data_0208daf8 @ =0x020d561c
 	ldr r1, data_0208dab4 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208db04 @ =0x020d53dc
 	ldr r1, data_0208db08 @ =0x0208f138
 	bl Scene_Ctor
@@ -5172,7 +5172,7 @@ data_0208d858: @ 0x0208d858
 	str r1, [r0, #0x74]
 	ldr r0, data_0208db04 @ =0x020d53dc
 	ldr r1, data_0208dab4 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208db10 @ =0x020d555c
 	ldr r1, data_0208db14 @ =0x0208eb98
 	bl Scene_Ctor
@@ -5182,7 +5182,7 @@ data_0208d858: @ 0x0208d858
 	str r1, [r0, #0x74]
 	ldr r0, data_0208db10 @ =0x020d555c
 	ldr r1, data_0208dab4 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208db1c @ =0x020d564c
 	ldr r1, data_0208db20 @ =0x0208ee8c
 	bl Scene_Ctor
@@ -5192,7 +5192,7 @@ data_0208d858: @ 0x0208d858
 	str r1, [r0, #0x64]
 	ldr r0, data_0208db1c @ =0x020d564c
 	ldr r1, data_0208dab4 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208db28 @ =0x020d549c
 	ldr r1, data_0208db2c @ =0x0208f1ec
 	bl Scene_Ctor
@@ -5202,7 +5202,7 @@ data_0208d858: @ 0x0208d858
 	str r1, [r0, #0x34]
 	ldr r0, data_0208db28 @ =0x020d549c
 	ldr r1, data_0208dab4 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	ldr r0, data_0208db34 @ =0x020d54ac
 	ldr r1, data_0208db38 @ =0x0208eff4
 	bl Scene_Ctor
@@ -5212,7 +5212,7 @@ data_0208d858: @ 0x0208d858
 	str r1, [r0, #0x44]
 	ldr r0, data_0208db34 @ =0x020d54ac
 	ldr r1, data_0208dab4 @ =0x02054b29
-	bl func_0208c744
+	bl __register_global_object
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_0208da2c: @ 0x0208da2c

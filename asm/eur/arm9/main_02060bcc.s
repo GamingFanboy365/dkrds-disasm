@@ -4225,7 +4225,7 @@ func_02062994: @ 0x02062994
 	subs r1, r1, r0
 	bl func_02063554
 	movs r7, #0
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r0, r0, #0x10
 	str r0, [sp, #8]
@@ -4353,7 +4353,7 @@ func_02062994: @ 0x02062994
 	beq .L02062b3c
 	cmp r7, #0
 	bne .L02062b3c
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r2, r0, #0x10
 	orrs r2, r1
@@ -4579,7 +4579,7 @@ func_02062ccc: @ 0x02062ccc
 	movs r1, #0xf
 	muls r0, r1, r0
 	str r0, [sp, #8]
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r0, r0, #0x10
 	str r0, [sp, #4]
@@ -4868,7 +4868,7 @@ func_02062ccc: @ 0x02062ccc
 	beq .L02062f04
 	cmp r7, #0
 	bne .L02062f04
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r2, r0, #0x10
 	orrs r2, r1
@@ -5291,7 +5291,7 @@ func_020631ac: @ 0x020631ac
 	beq .L02063230
 	b .L020633f0
 .L02063230:
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r5, r0, #0x10
 	orrs r5, r1
@@ -5536,7 +5536,7 @@ func_02063454: @ 0x02063454
 	ldr r0, data_020634c8 @ =0x020d5a64
 	ldr r0, [r0]
 	bl func_02065578
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r5, r0, #0x10
 	orrs r5, r1
@@ -5562,7 +5562,7 @@ func_02063454: @ 0x02063454
 	blx r0
 	cmp r0, #0
 	beq .L020634bc
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r0, r0, #0x10
 	orrs r0, r1
@@ -5803,7 +5803,7 @@ func_0206364c: @ 0x0206364c
 	str r0, [sp, #0x18]
 	str r0, [r5, #0x34]
 	movs r4, r0
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r0, r0, #0x10
 	str r0, [sp, #0x20]
@@ -5821,7 +5821,7 @@ func_0206364c: @ 0x0206364c
 	ldr r2, [sp, #0x10]
 	ldr r3, [sp, #0x14]
 	bl func_020637a0
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r6, r0, #0x10
 	orrs r6, r1
@@ -5838,7 +5838,7 @@ func_0206364c: @ 0x0206364c
 	ldr r0, [r5, #0x30]
 	cmp r1, r0
 	beq .L020636c6
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r0, r0, #0x10
 	orrs r0, r1
@@ -5861,7 +5861,7 @@ func_0206364c: @ 0x0206364c
 	ldr r0, [sp, #0x24]
 	cmp r0, #0
 	beq .L020636e8
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r0, r0, #0x10
 	str r0, [sp, #0x20]
@@ -5881,7 +5881,7 @@ func_0206364c: @ 0x0206364c
 	bne .L0206373a
 	cmp r4, #0
 	bne .L0206373c
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r6, r0, #0x10
 	orrs r6, r1
@@ -5896,7 +5896,7 @@ func_0206364c: @ 0x0206364c
 	blx r0
 	cmp r0, #0
 	beq .L02063730
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r0, r0, #0x10
 	orrs r0, r1
@@ -5947,7 +5947,7 @@ func_0206364c: @ 0x0206364c
 	ldrb r0, [r5, #8]
 	cmp r0, #4
 	bne .L02063792
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r2, r0, #0x10
 	orrs r2, r1
@@ -6296,7 +6296,7 @@ func_020639dc: @ 0x020639dc
 	adds r0, r5, #0
 	bl func_02065fc8
 .L020639f6:
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r4, r0, #0x10
 	orrs r4, r1
@@ -6312,7 +6312,7 @@ func_020639dc: @ 0x020639dc
 	ldrb r0, [r5, #8]
 	cmp r0, #0
 	beq .L02063a26
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r0, r0, #0x10
 	orrs r0, r1
@@ -6465,7 +6465,7 @@ func_02063b0c: @ 0x02063b0c
 	str r7, [r5, #0x28]
 	movs r0, #2
 	strb r0, [r5, #8]
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r0, r0, #0x10
 	orrs r0, r1
@@ -7082,7 +7082,7 @@ func_02063ed0: @ 0x02063ed0
 	strh r7, [r5, #6]
 	movs r0, #0
 	strh r0, [r5, #8]
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r0, r0, #0x10
 	orrs r0, r1
@@ -7960,7 +7960,7 @@ func_0206475c: @ 0x0206475c
 	adds r4, r2, #0
 	movs r0, #3
 	strb r0, [r4, #8]
-	bl func_020758d0
+	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r0, r0, #0x10
 	orrs r0, r1
