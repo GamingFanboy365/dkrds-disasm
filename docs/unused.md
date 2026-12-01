@@ -152,11 +152,17 @@ French, German, Italian, Spanish and **Japanese**.
     racers plus Taj and Wizpig, and the full set of Nintendo Wi-Fi
     Connection messages (connection errors, ID erased, service ended,
     disconnect prompts).
-  - The track names are not translations of the English names but
-    different names entirely, e.g. Ancient Lake = `サンシャインレイク`
-    ("Sunshine Lake"), Frosty Village = `クリスマスむら` ("Christmas
-    Village"), Boulder Canyon = `リバーパレス` ("River Palace"), Smokey
-    Castle = `バナナンキャッスル`.
+  - The track and arena names are the **official Japanese names from the
+    N64 original** (e.g. Ancient Lake = `サンシャインレイク` "Sunshine
+    Lake", Frosty Village = `クリスマスむら` "Christmas Village", Boulder
+    Canyon = `リバーパレス` "River Palace", Smokey Castle =
+    `バナナンキャッスル`). Checked against the Japanese N64 cartridge, which
+    stores each level's Japanese name after its English, German and
+    French names as 2-byte font codes (`0x80 XX`): all 24 names (20
+    tracks, 4 arenas) have the same length as the DS strings and map
+    onto them with one consistent code-to-character table (70 distinct
+    characters, no conflicts). So whoever prepared the DS table copied
+    the names from the Japanese N64 release rather than translating anew.
   - A handful of strings read like literal machine translations: "Game
     Settings" is `可聴周波選択` ("audio frequency selection"), "INVERT
     Y-AXIS" is `Pictochat の調査` ("investigation of Pictochat"), and
