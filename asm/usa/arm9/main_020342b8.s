@@ -2417,7 +2417,7 @@ func_020354c0: @ 0x020354c0
 	beq .L0203558c
 	movs r0, #0x15
 	movs r1, #0
-	bl func_02055d98
+	bl Hud_Send
 	b .L02035596
 .L0203558c:
 	movs r0, #0x15
@@ -2899,7 +2899,7 @@ func_020357dc: @ 0x020357dc
 	beq .L02035960
 	movs r0, #0x15
 	movs r1, #0
-	bl func_02055d98
+	bl Hud_Send
 	b .L0203596a
 .L02035960:
 	movs r0, #0x15
@@ -3418,7 +3418,7 @@ func_02035cd0: @ 0x02035cd0
 	ldr r3, [r4, r3]
 	movs r0, #0x1b
 	movs r2, #7
-	bl func_02055db8
+	bl Hud_SendEx
 	pop {r3, r4, r5, r6, r7, pc}
 .L02035e4e:
 	movs r0, #0x35
@@ -3864,7 +3864,7 @@ data_0203627c: @ 0x0203627c
 	movs r0, #0x1b
 	movs r2, #7
 	movs r3, #0
-	bl func_02055db8
+	bl Hud_SendEx
 .L020362c0:
 	ldr r4, [r4, #0x10]
 	bl Net_GetLocalPlayerId
@@ -3997,7 +3997,7 @@ func_02036370: @ 0x02036370
 	movs r0, #0x1b
 	movs r2, #7
 	movs r3, #0
-	bl func_02055db8
+	bl Hud_SendEx
 .L020363d8:
 	bl Net_IsConnected
 	cmp r0, #0
@@ -4554,11 +4554,11 @@ func_02036a2c: @ 0x02036a2c
 	movs r0, #0x15
 	movs r1, #0
 	adds r2, r6, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r0, #0x15
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 .L02036a66:
 	pop {r4, r5, r6, pc}
 data_02036a68: @ 0x02036a68

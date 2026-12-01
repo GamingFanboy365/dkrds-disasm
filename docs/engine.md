@@ -46,3 +46,15 @@ setters: 0 texture, 1 texture palette, 2 BG, 3 sub BG, 4 OBJ, 5 sub OBJ,
 6 LCDC, 7 OBJ extended palette, 8 sub OBJ extended palette. The sprite
 VRAM pools 4 and 5 use the same indices, so they are presumably the main
 and sub OBJ banks (not yet confirmed).
+
+## HUD elements
+
+A manager object (global `0x020D2EC8`) owns the race/menu overlay
+elements. Overlays create them by ID with a screen position
+(`Hud_Create(id, x, y, ...)`; e.g. `0x80, 0x60` is the centre of the
+256x192 screen) and talk to them by ID afterwards:
+`Hud_Send(id, msg, value)` -- message 3 shows an element and restarts
+its timer, 4 hides it, anything else goes to the element's own handler.
+The manager embeds a factory object per element class (twelve vtables at
+`0x0209B848`-`0x0209B8CC`, each with a single create method); all
+element classes derive from `HudElement_Ctor` (`0x02055468`).

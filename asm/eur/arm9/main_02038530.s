@@ -3170,7 +3170,7 @@ func_0203a0fc: @ 0x0203a0fc
 	movs r0, #0x28
 	movs r2, #5
 	adds r3, r5, #0
-	bl func_02056f20
+	bl Hud_SendEx
 .L0203a182:
 	adds r0, r4, #0
 	bl func_0203a404
@@ -3416,7 +3416,7 @@ func_0203a2a8: @ 0x0203a2a8
 	ldr r3, [r5, r3]
 	movs r0, #0x28
 	movs r2, #5
-	bl func_02056f20
+	bl Hud_SendEx
 	ldr r4, [r5, #0x10]
 	bl Net_GetLocalPlayerId
 	cmp r4, r0
@@ -3450,7 +3450,7 @@ func_0203a2a8: @ 0x0203a2a8
 	ldr r1, [r5, #0x10]
 	movs r0, #0x28
 	movs r3, #1
-	bl func_02056f20
+	bl Hud_SendEx
 	movs r4, #0
 .L0203a3d4:
 	adds r0, r5, #0

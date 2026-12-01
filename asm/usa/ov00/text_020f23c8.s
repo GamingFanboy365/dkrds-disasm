@@ -277,7 +277,7 @@ ov00_func_020f25e0: @ 0x020f25e0
 	movs r1, #1
 	movs r0, #0x1d
 	adds r2, r1, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r0, #0x97
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]

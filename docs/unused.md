@@ -169,6 +169,11 @@ French, German, Italian, Spanish and **Japanese**.
     Taj's first line and the "unlocking Adventure 2 also unlocks mirror
     mode" message are stilted word-for-word renderings.
 
+Also checked: neither Banjo nor Conker (the N64 racers who became
+Microsoft-owned characters after Rare's 2002 sale and were replaced by
+Tiny Kong and Dixie Kong) is mentioned anywhere in either DS build --
+not in any text table, unpacked asset or code module.
+
 ## Debug / error text in code
 
 - ARM9: `Assertion (%s) failed in "%s", function "%s", line %d` -- the

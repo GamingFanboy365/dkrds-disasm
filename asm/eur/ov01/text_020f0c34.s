@@ -378,7 +378,7 @@ ov01_func_020f0ebc: @ 0x020f0ebc
 	movs r1, #0x80
 	movs r2, #0x60
 	movs r3, #0
-	bl func_02056f44
+	bl Hud_Create
 	bl func_02056a68
 	movs r1, #1
 	str r1, [sp]
@@ -391,7 +391,7 @@ ov01_func_020f0ebc: @ 0x020f0ebc
 	movs r1, #0x80
 	movs r2, #0x60
 	movs r3, #0
-	bl func_02056f44
+	bl Hud_Create
 	ldr r0, ov01_data_020f0fa8 @ =0x00000fbf
 	movs r1, #0
 	bl Text_Get
@@ -2272,7 +2272,7 @@ ov01_func_020f1de0: @ 0x020f1de0
 	movs r0, #0x2d
 	movs r1, #0xea
 	movs r2, #0x19
-	bl func_02056f44
+	bl Hud_Create
 	movs r0, #3
 	str r0, [sp]
 	movs r0, #1
@@ -2284,7 +2284,7 @@ ov01_func_020f1de0: @ 0x020f1de0
 	movs r0, #0x2c
 	movs r1, #0x17
 	movs r2, #0x19
-	bl func_02056f44
+	bl Hud_Create
 	ldr r1, ov01_data_020f1e30 @ =0x020d3ba8
 	ldr r2, ov01_data_020f1e34 @ =0x0208e28a
 	ldr r1, [r1, #0x24]

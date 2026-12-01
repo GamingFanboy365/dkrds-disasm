@@ -234,7 +234,7 @@ ov01_func_020ee44c: @ 0x020ee44c
 	movs r1, #0x80
 	movs r2, #0x60
 	movs r3, #0
-	bl func_02055ddc
+	bl Hud_Create
 	movs r0, #1
 	str r0, [sp]
 	movs r0, #3
@@ -246,7 +246,7 @@ ov01_func_020ee44c: @ 0x020ee44c
 	movs r1, #0x80
 	movs r2, #0x60
 	movs r3, #0
-	bl func_02055ddc
+	bl Hud_Create
 	movs r0, #1
 	str r0, [sp]
 	movs r0, #0x17
@@ -312,15 +312,15 @@ ov01_func_020ee51c: @ 0x020ee51c
 	movs r0, #8
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r0, #0xd
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r0, #9
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
@@ -330,19 +330,19 @@ ov01_func_020ee540: @ 0x020ee540
 	movs r0, #8
 	movs r1, #4
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r0, #0xd
 	movs r1, #4
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r0, #9
 	movs r1, #4
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r0, #0x17
 	movs r1, #4
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	pop {r3, pc}
 
 	thumb_func_start ov01_func_020ee56c
@@ -463,7 +463,7 @@ ov01_func_020ee5b8: @ 0x020ee5b8
 	strh r2, [r0]
 	movs r0, #0xc
 	movs r1, #4
-	bl func_02055d98
+	bl Hud_Send
 .Lov01_020ee660:
 	adds r0, r5, #0
 	adds r0, #0xec
@@ -501,7 +501,7 @@ ov01_func_020ee5b8: @ 0x020ee5b8
 	movs r0, #0x14
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	b .Lov01_020ee7c2
 .Lov01_020ee6b2:
 	lsls r0, r2, #1
@@ -519,11 +519,11 @@ ov01_func_020ee5b8: @ 0x020ee5b8
 	movs r0, #0x11
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r0, #0x17
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	b .Lov01_020ee7c2
 .Lov01_020ee6de:
 	adds r0, r5, #0
@@ -637,7 +637,7 @@ ov01_func_020ee5b8: @ 0x020ee5b8
 	movs r0, #0xc
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 .Lov01_020ee7c2:
 	adds r0, r5, #0
 	adds r0, #0xf4
@@ -659,7 +659,7 @@ ov01_func_020ee5b8: @ 0x020ee5b8
 	movs r0, #0xc
 	movs r1, #4
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 .Lov01_020ee7ee:
 	adds r1, r5, #0
 	adds r1, #0xec
@@ -729,7 +729,7 @@ ov01_func_020ee5b8: @ 0x020ee5b8
 	movs r0, #8
 	movs r1, #0
 	adds r2, r4, #1
-	bl func_02055d98
+	bl Hud_Send
 	adds r0, r5, #0
 	adds r0, #0xf8
 	strh r4, [r0]
@@ -840,7 +840,7 @@ ov01_func_020ee5b8: @ 0x020ee5b8
 	movs r0, #0xd
 	movs r1, #0
 	movs r2, #1
-	bl func_02055d98
+	bl Hud_Send
 	adds r0, r5, #0
 	movs r1, #1
 	adds r0, #0xfa
@@ -857,7 +857,7 @@ ov01_func_020ee5b8: @ 0x020ee5b8
 	movs r0, #0xd
 	movs r1, #0
 	movs r2, #2
-	bl func_02055d98
+	bl Hud_Send
 	adds r0, r5, #0
 	movs r1, #2
 	adds r0, #0xfa
@@ -1444,7 +1444,7 @@ ov01_func_020eee0c: @ 0x020eee0c
 	movs r0, #0xa
 	movs r1, #0
 	lsls r2, r2, #4
-	bl func_02055d98
+	bl Hud_Send
 	pop {r3, pc}
 
 	thumb_func_start ov01_func_020eee2c
@@ -1456,7 +1456,7 @@ ov01_func_020eee2c: @ 0x020eee2c
 	bx r3
 	.byte 0xc0, 0x46
 ov01_data_020eee38: @ 0x020eee38
-	.word func_02055d98
+	.word Hud_Send
 
 	thumb_func_start ov01_func_020eee3c
 ov01_func_020eee3c: @ 0x020eee3c
@@ -1465,7 +1465,7 @@ ov01_func_020eee3c: @ 0x020eee3c
 	movs r0, #0xa
 	movs r1, #4
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	adds r0, r4, #0
 	adds r0, #0xdc
 	ldr r0, [r0]
@@ -1548,7 +1548,7 @@ ov01_func_020eee84: @ 0x020eee84
 	movs r0, #0xa
 	movs r1, #0
 	lsls r2, r2, #1
-	bl func_02055d98
+	bl Hud_Send
 	ldr r0, [sp, #8]
 	movs r1, #7
 	adds r0, #0xb0
@@ -2117,7 +2117,7 @@ ov01_func_020ef340: @ 0x020ef340
 	movs r0, #0x21
 	movs r1, #0xea
 	movs r2, #0x19
-	bl func_02055ddc
+	bl Hud_Create
 	movs r0, #3
 	str r0, [sp]
 	movs r0, #1
@@ -2129,7 +2129,7 @@ ov01_func_020ef340: @ 0x020ef340
 	movs r0, #0x20
 	movs r1, #0x17
 	movs r2, #0x19
-	bl func_02055ddc
+	bl Hud_Create
 	ldr r1, ov01_data_020ef390 @ =0x020d127c
 	ldr r2, ov01_data_020ef394 @ =0x0208cb2a
 	ldr r1, [r1, #0x24]
@@ -2154,22 +2154,22 @@ ov01_func_020ef39c: @ 0x020ef39c
 	movs r1, #0
 	movs r0, #0x21
 	adds r2, r1, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r1, #0
 	movs r0, #0x20
 	adds r2, r1, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r0, #0x21
 
 	thumb_func_start ov01_func_020ef3b4
 ov01_func_020ef3b4: @ 0x020ef3b4
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r0, #0x20
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	pop {r3, pc}
 
 	thumb_func_start ov01_func_020ef3c8
@@ -2179,11 +2179,11 @@ ov01_func_020ef3c8: @ 0x020ef3c8
 	movs r0, #0x21
 	movs r1, #4
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r0, #0x20
 	movs r1, #4
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	adds r0, r4, #0
 	adds r0, #0xc0
 	ldr r0, [r0]
@@ -2361,7 +2361,7 @@ ov01_func_020ef4f4: @ 0x020ef4f4
 	strh r1, [r0]
 	movs r0, #0x20
 	adds r1, r5, #0
-	bl func_02055d98
+	bl Hud_Send
 	adds r0, r4, #0
 	adds r0, #0xb8
 	ldrh r0, [r0]
@@ -2409,7 +2409,7 @@ ov01_func_020ef4f4: @ 0x020ef4f4
 	strh r1, [r0]
 	movs r0, #0x21
 	adds r1, r5, #0
-	bl func_02055d98
+	bl Hud_Send
 	adds r0, r4, #0
 	adds r0, #0xba
 	ldrh r0, [r0]

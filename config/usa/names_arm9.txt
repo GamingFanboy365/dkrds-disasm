@@ -415,3 +415,16 @@
 0x0200ab9c WifiSession_InitDWC    # DWC game name "dkracingds", secret key
 0x0200a050 WifiSession_BuildMatchFilter # "game_mtype = 'DKR'"
 0x02011e54 ModelInstance_Release  # releases texture references, frees the instance buffers
+# batch: HUD element manager (global 0x020D2EC8; created with screen x/y, e.g. 0x80,0x60 = screen centre)
+0x02055d98 Hud_Send               # (id, msg, value): 3 = show, 4 = hide, else element vfunc 8
+0x02055db8 Hud_SendEx             # (id, msg, a, b)
+0x02055bf0 HudManager_Send
+0x02055bc4 HudManager_Find        # element list at +0x2C4, id at element +0x10
+0x020558e0 HudElement_Message
+0x02055904 HudElement_Show
+0x02055918 HudElement_Hide
+0x02055ddc Hud_Create             # (id, x, y, ...)
+0x02055e10 Hud_CreateEx
+0x02055ae8 HudManager_Create
+0x02055468 HudElement_Ctor        # vtable 0x0209A7D0
+0x02055aa0 HudManager_Dtor

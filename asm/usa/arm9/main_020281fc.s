@@ -6976,11 +6976,11 @@ func_0202b680: @ 0x0202b680
 	adds r2, r0, #0
 	movs r0, #0xb
 	movs r1, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r0, #0xb
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	ldr r3, data_0202b724 @ =0x02096e54
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}

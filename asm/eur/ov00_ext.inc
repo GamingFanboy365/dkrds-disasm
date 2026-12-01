@@ -727,9 +727,9 @@
 	.thumb_set func_02056ee4, 0x02056ee5
 	.thumb_set func_02056ef4, 0x02056ef5
 	.thumb_set func_02056f00, 0x02056f01
-	.thumb_set func_02056f20, 0x02056f21
-	.thumb_set func_02056f44, 0x02056f45
-	.thumb_set func_02056f78, 0x02056f79
+	.thumb_set Hud_SendEx, 0x02056f21
+	.thumb_set Hud_Create, 0x02056f45
+	.thumb_set Hud_CreateEx, 0x02056f79
 	.thumb_set func_02056fd0, 0x02056fd1
 	.thumb_set func_0205700c, 0x0205700d
 	.thumb_set func_02057040, 0x02057041

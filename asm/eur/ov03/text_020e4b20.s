@@ -2636,7 +2636,7 @@ ov03_func_020e5f20: @ 0x020e5f20
 	movs r1, #0x80
 	movs r2, #0x60
 	movs r3, #0
-	bl func_02056f44
+	bl Hud_Create
 .Lov03_020e5f78:
 	movs r0, #0x80
 	tst r0, r4
@@ -2653,7 +2653,7 @@ ov03_func_020e5f20: @ 0x020e5f20
 	movs r1, #0x80
 	movs r2, #0x60
 	movs r3, #0
-	bl func_02056f44
+	bl Hud_Create
 .Lov03_020e5f9c:
 	movs r0, #1
 	tst r0, r4
@@ -2669,7 +2669,7 @@ ov03_func_020e5f20: @ 0x020e5f20
 	movs r0, #0x12
 	movs r1, #0x1a
 	movs r2, #0xa6
-	bl func_02056f44
+	bl Hud_Create
 	movs r1, #1
 	bl func_02056558
 .Lov03_020e5fc2:
@@ -2713,7 +2713,7 @@ ov03_func_020e5f20: @ 0x020e5f20
 	movs r1, #0xa
 	movs r2, #0x32
 	movs r3, #0
-	bl func_02056f44
+	bl Hud_Create
 	ldr r1, ov03_data_020e602c @ =0x020f227c
 	bl func_02058638
 .Lov03_020e601c:

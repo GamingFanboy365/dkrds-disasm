@@ -720,10 +720,10 @@
 	.thumb_set func_02055d58, 0x02055d59
 	.thumb_set func_02055d7c, 0x02055d7d
 	.thumb_set func_02055d8c, 0x02055d8d
-	.thumb_set func_02055d98, 0x02055d99
-	.thumb_set func_02055db8, 0x02055db9
-	.thumb_set func_02055ddc, 0x02055ddd
-	.thumb_set func_02055e10, 0x02055e11
+	.thumb_set Hud_Send, 0x02055d99
+	.thumb_set Hud_SendEx, 0x02055db9
+	.thumb_set Hud_Create, 0x02055ddd
+	.thumb_set Hud_CreateEx, 0x02055e11
 	.thumb_set func_02055e68, 0x02055e69
 	.thumb_set func_02055ea4, 0x02055ea5
 	.thumb_set func_02055ed8, 0x02055ed9

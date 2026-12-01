@@ -1460,7 +1460,7 @@ func_02024bbc: @ 0x02024bbc
 	subs r1, #0x2f
 	movs r2, #0x8a
 	movs r3, #0x60
-	bl func_02056f78
+	bl Hud_CreateEx
 	adds r4, r0, #0
 	movs r0, #0x2e
 	movs r1, #3

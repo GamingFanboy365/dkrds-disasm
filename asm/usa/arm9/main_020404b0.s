@@ -5175,13 +5175,13 @@ func_02042e04: @ 0x02042e04
 	movs r0, #0x1f
 	movs r1, #0
 	adds r2, r5, #0
-	bl func_02055d98
+	bl Hud_Send
 	cmp r5, #1
 	bne .L02042e54
 	movs r0, #0x1f
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 .L02042e54:
 	movs r1, #1
 	movs r0, #0x23

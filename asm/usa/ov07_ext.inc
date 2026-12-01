@@ -215,7 +215,7 @@
 	.thumb_set func_02055d58, 0x02055d59
 	.thumb_set func_02055d7c, 0x02055d7d
 	.thumb_set func_02055d8c, 0x02055d8d
-	.thumb_set func_02055d98, 0x02055d99
+	.thumb_set Hud_Send, 0x02055d99
 	.thumb_set func_0205db80, 0x0205db81
 	.thumb_set func_0205ddd4, 0x0205ddd5
 	.thumb_set func_0205dde8, 0x0205dde9

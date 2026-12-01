@@ -1808,7 +1808,7 @@ ov00_func_020e308c: @ 0x020e308c
 	adds r1, r4, #0
 	adds r2, r7, #0
 	movs r3, #0
-	bl func_02055db8
+	bl Hud_SendEx
 .Lov00_020e30ac:
 	adds3 r4, r4, 1
 	adds3 r5, r5, 4
@@ -1828,7 +1828,7 @@ ov00_func_020e308c: @ 0x020e308c
 	adds r1, r4, #0
 	adds r2, r7, #0
 	movs r3, #0
-	bl func_02055db8
+	bl Hud_SendEx
 .Lov00_020e30d4:
 	adds3 r4, r4, 1
 	adds3 r5, r5, 4
@@ -1869,7 +1869,7 @@ ov00_func_020e3104: @ 0x020e3104
 	adds r1, r4, #0
 	adds r2, r7, #0
 	movs r3, #0
-	bl func_02055db8
+	bl Hud_SendEx
 .Lov00_020e3120:
 	adds3 r4, r4, 1
 	adds3 r5, r5, 4
@@ -4035,7 +4035,7 @@ ov00_data_020e40bc: @ 0x020e40bc
 	movs r0, #0x1a
 	movs r1, #0
 	orrs r2, r3
-	bl func_02055d98
+	bl Hud_Send
 	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov00_data_020e43e0 @ =0x027e0c28
@@ -4107,7 +4107,7 @@ ov00_data_020e40bc: @ 0x020e40bc
 	movs r0, #0x1a
 	movs r1, #0
 	orrs r2, r3
-	bl func_02055d98
+	bl Hud_Send
 .Lov00_020e42ce:
 	bl func_02059964
 	movs r1, #0x56
@@ -4399,7 +4399,7 @@ ov00_func_020e4484: @ 0x020e4484
 	movs r0, #0x1b
 	movs r2, #0xa
 	adds r3, r4, #0
-	bl func_02055db8
+	bl Hud_SendEx
 	movs r0, #0x71
 	ldr r1, [sp, #4]
 	lsls r0, r0, #4
@@ -4415,12 +4415,12 @@ ov00_func_020e4484: @ 0x020e4484
 	ldr r1, [sp, #0xc]
 	movs r0, #0x1b
 	adds r3, r5, #1
-	bl func_02055db8
+	bl Hud_SendEx
 	movs r0, #0x1b
 	adds r1, r4, #0
 	movs r2, #8
 	adds r3, r7, #1
-	bl func_02055db8
+	bl Hud_SendEx
 	ldr r0, [sp, #8]
 	ldr r1, [r0]
 	movs r0, #0x8c
@@ -4682,7 +4682,7 @@ ov00_func_020e4618: @ 0x020e4618
 	movs r0, #0xb
 	movs r1, #0x40
 	movs r2, #0xa2
-	bl func_02055ddc
+	bl Hud_Create
 	movs r1, #1
 	bl func_020554d8
 	movs r0, #1
@@ -4724,7 +4724,7 @@ ov00_func_020e4618: @ 0x020e4618
 	movs r1, #0x80
 	movs r2, #0x60
 	movs r3, #0
-	bl func_02055ddc
+	bl Hud_Create
 	movs r1, #1
 	bl func_020554d8
 	movs r0, #1
@@ -4738,7 +4738,7 @@ ov00_func_020e4618: @ 0x020e4618
 	movs r1, #0x80
 	movs r2, #0x60
 	movs r3, #0
-	bl func_02055ddc
+	bl Hud_Create
 	movs r1, #1
 	bl func_020554d8
 	movs r0, #2
@@ -4752,7 +4752,7 @@ ov00_func_020e4618: @ 0x020e4618
 	movs r0, #0xe
 	movs r1, #0x1c
 	movs r2, #0xa4
-	bl func_02055ddc
+	bl Hud_Create
 	adds r4, r0, #0
 	movs r1, #1
 	bl func_020554d8
@@ -4777,7 +4777,7 @@ ov00_func_020e4618: @ 0x020e4618
 	movs r0, #0x10
 	movs r1, #0xb
 	movs r2, #0xb3
-	bl func_02055ddc
+	bl Hud_Create
 	adds r4, r0, #0
 	movs r1, #1
 	bl func_020554d8
@@ -4805,7 +4805,7 @@ ov00_func_020e4618: @ 0x020e4618
 	movs r0, #0x16
 	movs r1, #0xa
 	movs r3, #0
-	bl func_02055ddc
+	bl Hud_Create
 	movs r1, #1
 	adds r4, r0, #0
 	bl func_020554d8
@@ -4823,7 +4823,7 @@ ov00_func_020e4618: @ 0x020e4618
 	movs r0, #0x13
 	movs r1, #0xa
 	movs r2, #0x14
-	bl func_02055ddc
+	bl Hud_Create
 	movs r1, #1
 	adds r4, r0, #0
 	bl func_020554d8
@@ -4852,7 +4852,7 @@ ov00_func_020e4618: @ 0x020e4618
 	movs r0, #0x1a
 	movs r2, #0xa6
 	movs r3, #0
-	bl func_02055ddc
+	bl Hud_Create
 	movs r1, #1
 	bl func_020554d8
 .Lov00_020e48aa:
@@ -4916,7 +4916,7 @@ ov00_func_020e4618: @ 0x020e4618
 	adds r1, r4, #0
 	movs r2, #0
 	lsrs r3, r3, #0x10
-	bl func_02055e10
+	bl Hud_CreateEx
 	ldr r1, [sp, #0x18]
 	adds r6, r0, #0
 	bl func_02057d88
@@ -5144,7 +5144,7 @@ ov00_func_020e4a90: @ 0x020e4a90
 	movs r0, #0x14
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	b .Lov00_020e4b24
 .Lov00_020e4aec:
 	movs r1, #1
@@ -5158,11 +5158,11 @@ ov00_func_020e4a90: @ 0x020e4a90
 	movs r0, #0x11
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r0, #0x17
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	b .Lov00_020e4b24
 .Lov00_020e4b16:
 	movs r1, #1
@@ -5176,7 +5176,7 @@ ov00_func_020e4a90: @ 0x020e4a90
 	movs r0, #8
 	ldr r2, [r5, r2]
 	movs r1, #0
-	bl func_02055d98
+	bl Hud_Send
 .Lov00_020e4b30:
 	movs r2, #0x73
 	lsls r2, r2, #4
@@ -5199,11 +5199,11 @@ ov00_func_020e4a90: @ 0x020e4a90
 	ldr r2, [r5, r2]
 	movs r0, #0xb
 	movs r1, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r0, #0xb
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 .Lov00_020e4b68:
 	ldr r0, ov00_data_020e4df0 @ =0x020d0c05
 	ldrb r0, [r0]
@@ -5230,7 +5230,7 @@ ov00_func_020e4a90: @ 0x020e4a90
 	ldr r2, [r5, r2]
 	movs r0, #0xf
 	movs r1, #0
-	bl func_02055d98
+	bl Hud_Send
 .Lov00_020e4b9e:
 	ldr r0, ov00_data_020e4df4 @ =0x00000748
 	ldr r1, [r5, r0]
@@ -5290,7 +5290,7 @@ ov00_func_020e4a90: @ 0x020e4a90
 	lsls r3, r3, #2
 	adds r2, r2, r3
 	ldr r2, [r2, #0x7c]
-	bl func_02055d98
+	bl Hud_Send
 	b .Lov00_020e4c5a
 .Lov00_020e4c1a:
 	bl Net_IsConnected
@@ -5311,7 +5311,7 @@ ov00_func_020e4a90: @ 0x020e4a90
 	ldr r2, [r2]
 	movs r0, #0xa
 	movs r1, #0
-	bl func_02055d98
+	bl Hud_Send
 	b .Lov00_020e4c5a
 .Lov00_020e4c46:
 	movs r0, #2
@@ -5321,7 +5321,7 @@ ov00_func_020e4a90: @ 0x020e4a90
 	adds r2, r0, #0
 	movs r0, #0xa
 	movs r1, #0
-	bl func_02055d98
+	bl Hud_Send
 .Lov00_020e4c5a:
 	movs r0, #0x73
 	lsls r0, r0, #4
@@ -5339,7 +5339,7 @@ ov00_func_020e4a90: @ 0x020e4a90
 	str r2, [r5, r0]
 	movs r0, #0xe
 	movs r1, #0
-	bl func_02055d98
+	bl Hud_Send
 .Lov00_020e4c80:
 	movs r0, #0x73
 	lsls r0, r0, #4
@@ -5366,13 +5366,13 @@ ov00_func_020e4a90: @ 0x020e4a90
 	movs r0, #0x10
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	b .Lov00_020e4cc2
 .Lov00_020e4cb8:
 	movs r0, #0x10
 	movs r1, #4
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 .Lov00_020e4cc2:
 	ldr r2, ov00_data_020e4df8 @ =0x00000738
 	ldr r1, ov00_data_020e4de4 @ =0x027e0c28
@@ -5410,7 +5410,7 @@ ov00_func_020e4a90: @ 0x020e4a90
 	ldrsh r2, [r5, r2]
 	movs r0, #0xd
 	adds3 r2, r2, 1
-	bl func_02055d98
+	bl Hud_Send
 	b .Lov00_020e4d4c
 .Lov00_020e4d0e:
 	bl Net_IsConnected
@@ -5445,7 +5445,7 @@ ov00_func_020e4d20: @ 0x020e4d20
 	ldrsh r2, [r5, r2]
 	movs r1, #0
 	adds3 r2, r2, 1
-	bl func_02055d98
+	bl Hud_Send
 .Lov00_020e4d4c:
 	movs r2, #0x73
 	lsls r2, r2, #4
@@ -5497,7 +5497,7 @@ ov00_func_020e4d20: @ 0x020e4d20
 	str r1, [r5, r0]
 	movs r0, #0xc
 	movs r1, #3
-	bl func_02055d98
+	bl Hud_Send
 	ldr r0, ov00_data_020e4e04 @ =0x00000754
 	movs r1, #1
 	strb r1, [r5, r0]
@@ -5510,7 +5510,7 @@ ov00_func_020e4d20: @ 0x020e4d20
 	movs r0, #0xc
 	movs r1, #4
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	ldr r0, ov00_data_020e4e04 @ =0x00000754
 	movs r1, #0
 	strb r1, [r5, r0]
@@ -5560,11 +5560,11 @@ ov00_data_020e4e0c: @ 0x020e4e0c
 	movs r0, #0x12
 	movs r1, #3
 	movs r2, #0x1e
-	bl func_02055d98
+	bl Hud_Send
 	movs r0, #0x12
 	movs r1, #0
 	movs r2, #0x1e
-	bl func_02055d98
+	bl Hud_Send
 	b .Lov00_020e4e80
 .Lov00_020e4e3e:
 	subs r0, r3, #4
@@ -5581,7 +5581,7 @@ ov00_data_020e4e0c: @ 0x020e4e0c
 	movs r0, #0x12
 	movs r1, #4
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	b .Lov00_020e4e80
 .Lov00_020e4e5e:
 	movs r1, #0x3c
@@ -5599,7 +5599,7 @@ ov00_data_020e4e0c: @ 0x020e4e0c
 	movs r0, #0x12
 	movs r1, #0
 	subs r2, r2, r4
-	bl func_02055d98
+	bl Hud_Send
 .Lov00_020e4e80:
 	ldr r0, ov00_data_020e4ec8 @ =0x027e0bac
 	ldr r1, [r0]
@@ -5626,7 +5626,7 @@ ov00_data_020e4e0c: @ 0x020e4e0c
 	movs r0, #0x16
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 .Lov00_020e4eba:
 	bl func_0204ed20
 .Lov00_020e4ebe:
@@ -7296,7 +7296,7 @@ ov00_func_020e5838: @ 0x020e5838
 	movs r0, #0x13
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r0, #0
 	mvns r0, r0
 	str r0, [r4, #0x78]
@@ -7316,7 +7316,7 @@ ov00_func_020e5838: @ 0x020e5838
 	movs r0, #0x13
 	movs r1, #4
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r0, #4
 	str r0, [r4, #8]
 	b ov00_func_020e6070
@@ -7456,19 +7456,19 @@ ov00_data_020e5ba4: @ 0x020e5ba4
 	movs r0, #8
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r0, #0xa
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r0, #0xd
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r0, #9
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	ldr r0, ov00_data_020e5f64 @ =0x020d0c05
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -7476,7 +7476,7 @@ ov00_data_020e5ba4: @ 0x020e5ba4
 	movs r0, #0xf
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 .Lov00_020e5ca2:
 	movs r1, #1
 	movs r0, #0x63

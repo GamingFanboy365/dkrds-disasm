@@ -369,3 +369,15 @@
 0x02011e48 ModelInstance_Release
 0x0201c89c Sound_Init
 0x0206efa4 NNS_SndArcInit
+# propagated from usa arm9 by fingerprint
+0x02056490 HudElement_Ctor
+0x02056908 HudElement_Message
+0x0205692c HudElement_Show
+0x02056940 HudElement_Hide
+0x02056c08 HudManager_Dtor
+0x02056c50 HudManager_Create
+0x02056d2c HudManager_Find
+0x02056d58 HudManager_Send
+0x02056f20 Hud_SendEx
+0x02056f44 Hud_Create
+0x02056f78 Hud_CreateEx

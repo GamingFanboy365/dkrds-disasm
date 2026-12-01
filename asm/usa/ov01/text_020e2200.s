@@ -1040,7 +1040,7 @@ ov01_func_020e2abc: @ 0x020e2abc
 	movs r0, #0x1f
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 .Lov01_020e2ada:
 	pop {r3, pc}
 ov01_data_020e2adc: @ 0x020e2adc
@@ -1233,7 +1233,7 @@ ov01_func_020e2c28: @ 0x020e2c28
 	movs r1, #0xd2
 	movs r2, #0xa0
 	movs r3, #1
-	bl func_02055ddc
+	bl Hud_Create
 	adds r1, r4, #0
 	bl func_02056994
 	movs r3, #1
@@ -1247,7 +1247,7 @@ ov01_func_020e2c28: @ 0x020e2c28
 	movs r0, #0xb
 	movs r1, #0xf
 	movs r2, #0xa0
-	bl func_02055ddc
+	bl Hud_Create
 	adds r4, r0, #0
 	ldr r0, ov01_data_020e2c94 @ =0x020d14bc
 	bl func_0203f9b4

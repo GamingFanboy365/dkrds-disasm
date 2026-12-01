@@ -970,12 +970,12 @@ func_02024890: @ 0x02024890
 	subs r1, #0x23
 	movs r2, #0x8a
 	movs r3, #0x60
-	bl func_02055e10
+	bl Hud_CreateEx
 	adds r4, r0, #0
 	movs r0, #0x22
 	movs r1, #3
 	movs r2, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r1, #0x4d
 	lsls r1, r1, #2
 	ldr r1, [r5, r1]
@@ -1283,7 +1283,7 @@ func_02024ba0: @ 0x02024ba0
 	movs r0, #0x22
 	movs r1, #0
 	subs r2, r3, r2
-	bl func_02055d98
+	bl Hud_Send
 	movs r1, #0x12
 	lsls r1, r1, #4
 	ldr r0, [r4, r1]
@@ -1330,7 +1330,7 @@ func_02024c44: @ 0x02024c44
 	movs r0, #0x22
 	movs r1, #0
 	subs r2, r3, r2
-	bl func_02055d98
+	bl Hud_Send
 	adds r3, r4, #0
 	adds r3, #0x20
 	ldm r3!, {r0, r1}
@@ -1824,7 +1824,7 @@ func_02025008: @ 0x02025008
 	movs r0, #0x22
 	adds r1, r6, #0
 	subs r2, r4, r2
-	bl func_02055d98
+	bl Hud_Send
 	movs r6, #1
 .L02025066:
 	cmp r6, #0

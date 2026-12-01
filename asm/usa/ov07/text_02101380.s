@@ -5208,7 +5208,7 @@ ov07_data_02103c24: @ 0x02103c24
 	adds r2, r0, #0
 	movs r0, #0xb
 	movs r1, #0
-	bl func_02055d98
+	bl Hud_Send
 	bl func_02040884
 	pop {r4, pc}
 	.byte 0xc0, 0x46

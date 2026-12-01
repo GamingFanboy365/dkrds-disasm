@@ -1309,7 +1309,7 @@ func_02055478: @ 0x02055478
 	movs r0, #0x28
 	adds r1, r5, #0
 	movs r2, #5
-	bl func_02056f20
+	bl Hud_SendEx
 	ldr r0, [r6, r4]
 	bl func_0203ae50
 .L02055524:
@@ -3375,8 +3375,8 @@ func_02056460: @ 0x02056460
 data_0205648c: @ 0x0205648c
 	.word 0xfffffff8
 
-	thumb_func_start func_02056490
-func_02056490: @ 0x02056490
+	thumb_func_start HudElement_Ctor
+HudElement_Ctor: @ 0x02056490
 	movs r1, #0
 	str r1, [r0, #8]
 	ldr r2, data_020564e8 @ =0x0209c5ac
@@ -3975,8 +3975,8 @@ func_020568bc: @ 0x020568bc
 .L02056906:
 	pop {r4, pc}
 
-	thumb_func_start func_02056908
-func_02056908: @ 0x02056908
+	thumb_func_start HudElement_Message
+HudElement_Message: @ 0x02056908
 	push {r3, lr}
 	cmp r1, #3
 	beq .L02056914
@@ -3984,10 +3984,10 @@ func_02056908: @ 0x02056908
 	beq .L0205691a
 	b .L02056920
 .L02056914:
-	bl func_0205692c
+	bl HudElement_Show
 	pop {r3, pc}
 .L0205691a:
-	bl func_02056940
+	bl HudElement_Hide
 	pop {r3, pc}
 .L02056920:
 	ldr r3, [r0]
@@ -4000,8 +4000,8 @@ func_02056928: @ 0x02056928
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205692c
-func_0205692c: @ 0x0205692c
+	thumb_func_start HudElement_Show
+HudElement_Show: @ 0x0205692c
 	adds r1, r0, #0
 	movs r2, #1
 	adds r1, #0x54
@@ -4013,8 +4013,8 @@ func_0205692c: @ 0x0205692c
 	str r1, [r0, #0x50]
 	bx lr
 
-	thumb_func_start func_02056940
-func_02056940: @ 0x02056940
+	thumb_func_start HudElement_Hide
+HudElement_Hide: @ 0x02056940
 	adds r1, r0, #0
 	movs r2, #0
 	adds r1, #0x40
@@ -4331,8 +4331,8 @@ data_02056c00: @ 0x02056c00
 data_02056c04: @ 0x02056c04
 	.word 0x020d57f4
 
-	thumb_func_start func_02056c08
-func_02056c08: @ 0x02056c08
+	thumb_func_start HudManager_Dtor
+HudManager_Dtor: @ 0x02056c08
 	push {r4, lr}
 	ldr r1, data_02056c38 @ =0x020d57f4
 	movs r2, #0
@@ -4369,8 +4369,8 @@ func_02056c3c: @ 0x02056c3c
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start func_02056c50
-func_02056c50: @ 0x02056c50
+	thumb_func_start HudManager_Create
+HudManager_Create: @ 0x02056c50
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -4425,7 +4425,7 @@ func_02056c50: @ 0x02056c50
 func_02056cbc: @ 0x02056cbc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
-	bl func_02056d2c
+	bl HudManager_Find
 	adds r4, r0, #0
 	beq .L02056ce0
 	movs r0, #0xb1
@@ -4487,8 +4487,8 @@ func_02056d00: @ 0x02056d00
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02056d2c
-func_02056d2c: @ 0x02056d2c
+	thumb_func_start HudManager_Find
+HudManager_Find: @ 0x02056d2c
 	push {r3, r4}
 	movs r3, #0xb1
 	lsls r3, r3, #2
@@ -4516,16 +4516,16 @@ func_02056d2c: @ 0x02056d2c
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start func_02056d58
-func_02056d58: @ 0x02056d58
+	thumb_func_start HudManager_Send
+HudManager_Send: @ 0x02056d58
 	push {r4, lr}
 	adds r4, r3, #0
-	bl func_02056d2c
+	bl HudManager_Find
 	cmp r0, #0
 	beq .L02056d6c
 	ldr r2, [sp, #8]
 	adds r1, r4, #0
-	bl func_02056908
+	bl HudElement_Message
 .L02056d6c:
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -4534,7 +4534,7 @@ func_02056d58: @ 0x02056d58
 func_02056d70: @ 0x02056d70
 	push {r4, lr}
 	adds r4, r3, #0
-	bl func_02056d2c
+	bl HudManager_Find
 	cmp r0, #0
 	beq .L02056d8a
 	ldr r2, data_02056d8c @ =0xfffffff8
@@ -4716,7 +4716,7 @@ func_02056ec0: @ 0x02056ec0
 	beq .L02056ede
 	beq .L02056ed8
 	adds r0, r4, #0
-	bl func_02056c08
+	bl HudManager_Dtor
 	adds r0, r4, #0
 	bl func_02020150
 .L02056ed8:
@@ -4760,14 +4760,14 @@ func_02056f00: @ 0x02056f00
 	ldr r0, [r0]
 	adds r1, r4, #0
 	mvns r2, r2
-	bl func_02056d58
+	bl HudManager_Send
 	add sp, #4
 	pop {r3, r4, pc}
 data_02056f1c: @ 0x02056f1c
 	.word 0x020d57f4
 
-	thumb_func_start func_02056f20
-func_02056f20: @ 0x02056f20
+	thumb_func_start Hud_SendEx
+Hud_SendEx: @ 0x02056f20
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -4779,15 +4779,15 @@ func_02056f20: @ 0x02056f20
 	adds r1, r6, #0
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl func_02056d58
+	bl HudManager_Send
 	add sp, #4
 	pop {r3, r4, r5, r6, pc}
 	.byte 0xc0, 0x46
 data_02056f40: @ 0x02056f40
 	.word 0x020d57f4
 
-	thumb_func_start func_02056f44
-func_02056f44: @ 0x02056f44
+	thumb_func_start Hud_Create
+Hud_Create: @ 0x02056f44
 	push {r3, r4, r5, lr}
 	sub sp, #0x18
 	str r2, [sp]
@@ -4808,14 +4808,14 @@ func_02056f44: @ 0x02056f44
 	mvns r2, r2
 	ldr r0, [r0]
 	adds r3, r4, #0
-	bl func_02056c50
+	bl HudManager_Create
 	add sp, #0x18
 	pop {r3, r4, r5, pc}
 data_02056f74: @ 0x02056f74
 	.word 0x020d57f4
 
-	thumb_func_start func_02056f78
-func_02056f78: @ 0x02056f78
+	thumb_func_start Hud_CreateEx
+Hud_CreateEx: @ 0x02056f78
 	push {r4, r5, r6, lr}
 	sub sp, #0x18
 	adds r6, r0, #0
@@ -4837,7 +4837,7 @@ func_02056f78: @ 0x02056f78
 	ldr r0, data_02056fac @ =0x020d57f4
 	adds r3, r4, #0
 	ldr r0, [r0]
-	bl func_02056c50
+	bl HudManager_Create
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
@@ -4888,7 +4888,7 @@ func_02056fd0: @ 0x02056fd0
 	str r1, [sp, #0x14]
 	adds r1, r5, #0
 	mvns r2, r2
-	bl func_02056c50
+	bl HudManager_Create
 	add sp, #0x18
 	pop {r3, r4, r5, pc}
 data_02057008: @ 0x02057008
@@ -4938,7 +4938,7 @@ func_02057040: @ 0x02057040
 data_02057050: @ 0x02057050
 	.word 0x020d57f4
 data_02057054: @ 0x02057054
-	.word func_02056d2c
+	.word HudManager_Find
 
 	thumb_func_start func_02057058
 func_02057058: @ 0x02057058
@@ -5088,7 +5088,7 @@ func_02057140: @ 0x02057140
 	bl func_02020100
 	adds r4, r0, #0
 	beq .L02057154
-	bl func_02056490
+	bl HudElement_Ctor
 	ldr r0, data_02057158 @ =0x0209e1d0
 	str r0, [r4]
 .L02057154:
@@ -5104,7 +5104,7 @@ func_0205715c: @ 0x0205715c
 	bl func_02020100
 	adds r4, r0, #0
 	beq .L02057170
-	bl func_02056490
+	bl HudElement_Ctor
 	ldr r0, data_02057174 @ =0x0209e448
 	str r0, [r4]
 .L02057170:
@@ -5120,7 +5120,7 @@ func_02057178: @ 0x02057178
 	bl func_02020100
 	adds r4, r0, #0
 	beq .L02057194
-	bl func_02056490
+	bl HudElement_Ctor
 	ldr r0, data_02057198 @ =0x0209e3bc
 	str r0, [r4]
 	adds r0, r4, #0
@@ -5139,7 +5139,7 @@ func_0205719c: @ 0x0205719c
 	bl func_02020100
 	adds r4, r0, #0
 	beq .L020571b0
-	bl func_02056490
+	bl HudElement_Ctor
 	ldr r0, data_020571b4 @ =0x0209e4a8
 	str r0, [r4]
 .L020571b0:
@@ -5155,7 +5155,7 @@ func_020571b8: @ 0x020571b8
 	bl func_02020100
 	adds r4, r0, #0
 	beq .L020571cc
-	bl func_02056490
+	bl HudElement_Ctor
 	ldr r0, data_020571d0 @ =0x0209e414
 	str r0, [r4]
 .L020571cc:
@@ -5171,7 +5171,7 @@ func_020571d4: @ 0x020571d4
 	bl func_02020100
 	adds r4, r0, #0
 	beq .L020571e8
-	bl func_02056490
+	bl HudElement_Ctor
 	ldr r0, data_020571ec @ =0x0209e320
 	str r0, [r4]
 .L020571e8:
@@ -5199,7 +5199,7 @@ func_02057204: @ 0x02057204
 	bl func_02020100
 	adds r4, r0, #0
 	beq .L02057218
-	bl func_02056490
+	bl HudElement_Ctor
 	ldr r0, data_0205721c @ =0x0209e2f0
 	str r0, [r4]
 .L02057218:
@@ -5215,7 +5215,7 @@ func_02057220: @ 0x02057220
 	bl func_02020100
 	adds r4, r0, #0
 	beq .L02057234
-	bl func_02056490
+	bl HudElement_Ctor
 	ldr r0, data_02057238 @ =0x0209e350
 	str r0, [r4]
 .L02057234:
@@ -5231,7 +5231,7 @@ func_0205723c: @ 0x0205723c
 	bl func_02020100
 	adds r4, r0, #0
 	beq .L02057250
-	bl func_02056490
+	bl HudElement_Ctor
 	ldr r0, data_02057254 @ =0x0209e478
 	str r0, [r4]
 .L02057250:
@@ -5247,7 +5247,7 @@ func_02057258: @ 0x02057258
 	bl func_02020100
 	adds r4, r0, #0
 	beq .L0205726c
-	bl func_02056490
+	bl HudElement_Ctor
 	ldr r0, data_02057270 @ =0x0209e284
 	str r0, [r4]
 .L0205726c:
@@ -5627,7 +5627,7 @@ func_020574b0: @ 0x020574b0
 	cmp r1, r0
 	beq .L020575cc
 	adds r0, r4, #0
-	bl func_02056940
+	bl HudElement_Hide
 	adds r0, r4, #0
 	movs r1, #1
 	adds r0, #0x58
@@ -5635,7 +5635,7 @@ func_020574b0: @ 0x020574b0
 	b .L020575d2
 .L020575cc:
 	adds r0, r4, #0
-	bl func_0205692c
+	bl HudElement_Show
 .L020575d2:
 	adds r4, #0xc0
 	str r5, [r4]
@@ -6434,7 +6434,7 @@ func_02057b68: @ 0x02057b68
 func_02057b90: @ 0x02057b90
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02056490
+	bl HudElement_Ctor
 	ldr r0, data_02057bb4 @ =0x0209e2b8
 	movs r1, #0
 	str r0, [r4]

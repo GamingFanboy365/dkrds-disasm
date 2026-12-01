@@ -503,8 +503,8 @@
 	.thumb_set func_02055d28, 0x02055d29
 	.thumb_set func_02055d58, 0x02055d59
 	.thumb_set func_02055d7c, 0x02055d7d
-	.thumb_set func_02055d98, 0x02055d99
-	.thumb_set func_02055ddc, 0x02055ddd
+	.thumb_set Hud_Send, 0x02055d99
+	.thumb_set Hud_Create, 0x02055ddd
 	.thumb_set func_02055e48, 0x02055e49
 	.thumb_set func_02055e68, 0x02055e69
 	.thumb_set func_02055ea4, 0x02055ea5

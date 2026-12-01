@@ -1872,7 +1872,7 @@ func_02059a58: @ 0x02059a58
 	adds r1, r0, #0
 	adds r1, #0x90
 	str r2, [r1]
-	bl func_02056940
+	bl HudElement_Hide
 .L02059a78:
 	pop {r3, pc}
 	.byte 0xc0, 0x46

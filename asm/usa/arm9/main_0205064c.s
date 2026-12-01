@@ -4326,7 +4326,7 @@ func_020526cc: @ 0x020526cc
 	adds r2, r0, #0
 	movs r0, #0xb
 	movs r1, #0
-	bl func_02055d98
+	bl Hud_Send
 	movs r1, #0x6a
 	ldr r0, data_020527c8 @ =0x0000059e
 	lsls r1, r1, #2
@@ -5130,7 +5130,7 @@ func_02052db8: @ 0x02052db8
 	adds r2, r0, #0
 	movs r0, #0xb
 	movs r1, #0
-	bl func_02055d98
+	bl Hud_Send
 .L02052df0:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -8125,7 +8125,7 @@ func_02054458: @ 0x02054458
 	movs r0, #0x1c
 	adds r1, r5, #0
 	movs r2, #5
-	bl func_02055db8
+	bl Hud_SendEx
 	ldr r0, [r6, r4]
 	bl func_0203ab24
 .L02054504:

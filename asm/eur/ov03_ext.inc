@@ -510,7 +510,7 @@
 	.thumb_set func_02056ec0, 0x02056ec1
 	.thumb_set func_02056ee4, 0x02056ee5
 	.thumb_set func_02056f00, 0x02056f01
-	.thumb_set func_02056f44, 0x02056f45
+	.thumb_set Hud_Create, 0x02056f45
 	.thumb_set func_02056fb0, 0x02056fb1
 	.thumb_set func_02056fd0, 0x02056fd1
 	.thumb_set func_0205700c, 0x0205700d

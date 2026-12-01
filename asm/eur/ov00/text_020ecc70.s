@@ -1441,7 +1441,7 @@ ov00_func_020ed744: @ 0x020ed744
 	adds r1, r2, #0
 	movs r0, #0x28
 	movs r2, #6
-	bl func_02056f20
+	bl Hud_SendEx
 .Lov00_020ed770:
 	adds r0, r5, #0
 	adds r0, #0xec
@@ -2030,7 +2030,7 @@ ov00_func_020edba0: @ 0x020edba0
 	ldr r1, [r1]
 	movs r0, #0x28
 	movs r2, #6
-	bl func_02056f20
+	bl Hud_SendEx
 	adds r0, r4, #0
 	adds r1, r4, #0
 	adds r0, #0xa8
@@ -2168,7 +2168,7 @@ ov00_func_020edcc0: @ 0x020edcc0
 	ldr r1, [r1]
 	movs r0, #0x28
 	movs r2, #6
-	bl func_02056f20
+	bl Hud_SendEx
 	adds r0, r4, #0
 	adds r0, #0xec
 	ldr r1, [r0]
@@ -2180,7 +2180,7 @@ ov00_func_020edcc0: @ 0x020edcc0
 	ldr r3, [r5, r3]
 	movs r0, #0x28
 	movs r2, #5
-	bl func_02056f20
+	bl Hud_SendEx
 	adds r0, r4, #0
 	adds r0, #0xd0
 	ldr r1, [r0]
@@ -3248,7 +3248,7 @@ ov00_func_020ee434: @ 0x020ee434
 	adds r1, r4, #0
 	movs r2, #5
 	adds r3, r7, #0
-	bl func_02056f20
+	bl Hud_SendEx
 .Lov00_020ee598:
 	adds r0, r5, #0
 	adds r0, #0xf0
@@ -4178,7 +4178,7 @@ ov00_func_020eeb90: @ 0x020eeb90
 	movs r0, #0x28
 	movs r2, #5
 	subs3 r3, r3, 1
-	bl func_02056f20
+	bl Hud_SendEx
 .Lov00_020eecd0:
 	adds r0, r4, #1
 	movs r1, #0x70
@@ -7742,7 +7742,7 @@ ov00_func_020f0770: @ 0x020f0770
 	adds r1, r6, #0
 	movs r2, #8
 	adds3 r3, r3, 1
-	bl func_02056f20
+	bl Hud_SendEx
 .Lov00_020f08e4:
 	adds3 r6, r6, 1
 	adds3 r4, r4, 4
@@ -7766,7 +7766,7 @@ ov00_func_020f0770: @ 0x020f0770
 	movs r1, #0x70
 	movs r2, #0x60
 	str r3, [sp, #0xc]
-	bl func_02056f44
+	bl Hud_Create
 	movs r0, #0x11
 	movs r1, #0
 	adds r2, r4, #1
@@ -7804,7 +7804,7 @@ ov00_func_020f093c: @ 0x020f093c
 	movs r1, #0x70
 	movs r2, #0x60
 	str r3, [sp, #0xc]
-	bl func_02056f44
+	bl Hud_Create
 	movs r0, #0x11
 	movs r1, #0
 	adds r2, r4, #1
