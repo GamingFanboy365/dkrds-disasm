@@ -127,3 +127,6 @@
 0x02011ff8 PlayerName_FlatToString
 0x0207627c MI_Copy36B
 0x0208a1c8 _fls
+# propagated from usa arm9 by fingerprint
+0x02016858 Texture_Register
+0x02016ad4 Palette_Register

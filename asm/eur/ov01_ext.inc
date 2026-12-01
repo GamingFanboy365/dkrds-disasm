@@ -227,7 +227,7 @@
 	.thumb_set func_0201629c, 0x0201629d
 	.thumb_set func_020165a8, 0x020165a9
 	.thumb_set func_0201698c, 0x0201698d
-	.thumb_set func_02016ad4, 0x02016ad5
+	.thumb_set Palette_Register, 0x02016ad5
 	.thumb_set func_02016bc8, 0x02016bc9
 	.thumb_set func_02016ca8, 0x02016ca9
 	.thumb_set func_02016ccc, 0x02016ccd

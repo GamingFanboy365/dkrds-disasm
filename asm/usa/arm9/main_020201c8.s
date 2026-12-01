@@ -662,7 +662,7 @@ func_02020658: @ 0x02020658
 	cmp r0, #0
 	beq .L0202067a
 	movs r1, #0
-	bl func_02016900
+	bl TextureBundle_Register
 .L0202067a:
 	adds r0, r4, #0
 	bl func_02012bf8

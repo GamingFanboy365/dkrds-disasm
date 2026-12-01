@@ -1126,7 +1126,7 @@ func_0202cab4: @ 0x0202cab4
 	ldr r0, data_0202cb28 @ =0x00000dcd
 	bl Asset_Get
 	movs r1, #0
-	bl func_02016900
+	bl TextureBundle_Register
 	ldr r0, data_0202cb2c @ =0x5f2020ae
 	movs r1, #0
 	bl func_02016a78

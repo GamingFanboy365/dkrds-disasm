@@ -6157,7 +6157,7 @@ ov01_func_020f12a4: @ 0x020f12a4
 	ldr r0, ov01_data_020f1340 @ =0x000010cc
 	bl func_0200e0cc
 	movs r1, #0
-	bl func_02016900
+	bl TextureBundle_Register
 	ldr r0, ov01_data_020f1344 @ =0x57256359
 	movs r1, #0
 	bl func_02016a78

@@ -1750,7 +1750,7 @@ func_02011194: @ 0x02011194
 	cmp r0, #0
 	beq .L02011246
 	movs r1, #0
-	bl func_02016900
+	bl TextureBundle_Register
 .L02011246:
 	ldrh r0, [r7, #0xc]
 	movs r4, #0
@@ -1766,7 +1766,7 @@ func_02011194: @ 0x02011194
 	bl func_02012c0c
 	ldr r0, [sp, #0xc]
 	movs r1, #0
-	bl func_02016900
+	bl TextureBundle_Register
 	movs r1, #0
 	ldr r0, [sp, #8]
 	ldr r2, [sp, #0xc]
@@ -3147,7 +3147,7 @@ func_02011c84: @ 0x02011c84
 	cmp r0, #0
 	beq .L02011cde
 	adds r1, r5, #0
-	bl func_02016900
+	bl TextureBundle_Register
 .L02011cde:
 	ldr r0, [sp, #8]
 	bl func_02012bf8
@@ -3599,7 +3599,7 @@ PlayerName_FlatToString: @ 0x02012004
 	bx r3
 	.byte 0xc0, 0x46
 data_02012010: @ 0x02012010
-	.word func_02016900
+	.word TextureBundle_Register
 
 	thumb_func_start func_02012014
 func_02012014: @ 0x02012014

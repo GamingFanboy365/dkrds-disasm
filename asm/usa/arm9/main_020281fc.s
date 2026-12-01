@@ -1870,7 +1870,7 @@ func_02028fbc: @ 0x02028fbc
 	ldr r0, data_0202903c @ =0x000007b1
 	bl Asset_Get
 	movs r1, #0
-	bl func_02016900
+	bl TextureBundle_Register
 	movs r1, #0
 	ldr r0, data_02029040 @ =0xb9cfdb6f
 	mvns r1, r1

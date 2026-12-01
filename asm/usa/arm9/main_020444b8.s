@@ -7494,7 +7494,7 @@ func_02048180: @ 0x02048180
 	cmp r0, #0
 	beq .L02048194
 	movs r1, #0
-	bl func_02016900
+	bl TextureBundle_Register
 .L02048194:
 	movs r1, #0
 	ldr r0, data_02048294 @ =0xd2f4379c

@@ -673,7 +673,7 @@ func_020044d0: @ 0x020044d0
 	bl func_020077ac
 	movs r1, #0
 	adds r4, r0, #0
-	bl func_02016900
+	bl TextureBundle_Register
 	ldr r1, [r5, #4]
 	adds r0, r4, #0
 	adds r1, #8

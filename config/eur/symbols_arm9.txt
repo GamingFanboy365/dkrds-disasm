@@ -1255,7 +1255,7 @@ func_0201678c 0x0201678c thumb
 func_020167e0 0x020167e0 thumb
 func_02016810 0x02016810 thumb
 func_0201682c 0x0201682c thumb
-func_02016858 0x02016858 thumb
+Texture_Register 0x02016858 thumb
 func_02016904 0x02016904 thumb
 func_02016958 0x02016958 thumb
 func_0201698c 0x0201698c thumb
@@ -1264,7 +1264,7 @@ func_02016a18 0x02016a18 thumb
 func_02016a60 0x02016a60 thumb
 func_02016a7c 0x02016a7c thumb
 func_02016aac 0x02016aac thumb
-func_02016ad4 0x02016ad4 thumb
+Palette_Register 0x02016ad4 thumb
 func_02016b78 0x02016b78 thumb
 func_02016bc8 0x02016bc8 thumb
 func_02016c38 0x02016c38 thumb

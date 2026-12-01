@@ -131,3 +131,7 @@
 0x02012004 PlayerName_FlatToString
 0x02074b80 MI_Copy36B
 0x02088ac8 _fls
+# 3D textures (texture bundles: type 0x0C assets and section 2 of models)
+0x02016900 TextureBundle_Register # (bundle, flags): registers every texture + palette
+0x02016590 Texture_Register       # into the hash table at 0x020ADDE0 (max 0x10E = 270 textures)
+0x0201680c Palette_Register

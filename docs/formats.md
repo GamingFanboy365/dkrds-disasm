@@ -148,17 +148,47 @@ Type `0x00` is a family of 2D formats:
 | graphics block | 47 | header `0, 1, 1, ...` with a data offset of `0x30` and the data size |
 | other | 287 | not identified yet |
 
-Type `0x18` (and the single `0x63`): `u16 1, u16 count` (count 0x0A-0x1A),
-a 0x30-byte header (the word at `+0x1C` is always `0x30`), then
-increasing section offsets -- most likely 3D models. **Eleven type-`0x18`
-assets use an older layout with a 0x2C-byte header** (`0x1044`-`0x1047`,
-`0x10D0`-`0x10D4`, `0x110D`, `0x110E`); every one of them is unused.
+Type `0x0C` -- **texture bundle** (confirmed from code and data). Parsed
+by `TextureBundle_Register` (`0x02016900`), which registers every texture
+(`Texture_Register`, a hash table at `0x020ADDE0` with room for 270) and
+palette (`Palette_Register`); code then selects textures by name hash
+(e.g. `0xB9CFDB6F` in asset `0x07B1`). Layout (`tools/assets.py`,
+`texture_bundle()`):
 
-Type `0x2E`: fixed header beginning `u32 2, 0`, then size-like fields;
-about 170 per course, so probably texture/material records (unconfirmed).
+```
+u16 ntex, u16 npal
+ntex x { u32 name_hash; u32 palette_hash; u16 format; u16 flags;
+         u16 unknown; u16 size16; u16 width; u16 height; }
+       followed by size16*16 bytes of texels unless flags & 0x4000, 4-aligned
+npal x { u32 hash; u16 size; u16 unknown; } followed by size bytes of
+       colours (BGR555, bit 15 unused), 4-aligned
+```
 
-Type `0x0C`: `u16 1, u16 count`, 8 bytes that look like a hash, then
-`0x00030004 0x00400000 0x00200020` (32x32?).
+`format` is the DS hardware texture format (1 A3I5, 2 4-colour,
+3 16-colour, 4 256-colour, 5 4x4-compressed, 6 A5I3, 7 direct). Check:
+all 26 USA bundles (377 textures, 48 palettes) parse to their exact size,
+every texel block is exactly `width*height*bpp/8`, and palette sizes are
+exactly what the formats need (512 bytes for 256 colours, 64 for A3I5's
+32, 32 for 16 colours, 16 for A5I3's 8). Texture name hashes never occur
+inside other assets, so bundles hold textures that code asks for by name.
+
+Type `0x18` (and the single `0x63`) -- **3D models**. Header:
+`u16 1, u16 count`, ..., `+0x1C = 0x30` (header size), then section
+offsets at `+0x20`, `+0x24`, `+0x28`, `+0x2C`:
+
+| section | content |
+|---|---|
+| `0x30` .. `[+0x20]` | geometry (starts with two u16 counts and a u32 size) |
+| `[+0x20]` .. `[+0x24]` | **an embedded texture bundle** (same layout as type `0x0C`) -- 354 of 364 models parse exactly; 6 of the rest use format-0 ("no texture") placeholders and 4 have a few spare bytes |
+| `[+0x24]` .. | a table that starts with the model's texture name hashes, then further sections (still unknown) |
+
+**Eleven type-`0x18` assets use an older layout with a 0x2C-byte header**
+(`0x1044`-`0x1047`, `0x10D0`-`0x10D4`, `0x110D`, `0x110E`); every one of
+them is unused.
+
+Type `0x2E`: fixed header beginning `u32 2, 0`, then counts/sizes
+(e.g. `0x444, 0x1D, 0x44, 0x1D, 0, 0x11, 0x418, 0x80`); about 170 per
+course. Not a texture bundle; still unidentified.
 
 The table stops before the end of the file: 6,724 trailing bytes in USA
 and 298,768 in EUR belong to no entry (see `docs/unused.md`).

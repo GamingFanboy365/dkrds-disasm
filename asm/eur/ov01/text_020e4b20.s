@@ -5238,7 +5238,7 @@ ov01_func_020e7494: @ 0x020e7494
 	adds r0, r4, #0
 	bl func_02016ccc
 	movs r1, #0
-	bl func_02016ad4
+	bl Palette_Register
 	ldr r0, ov01_data_020e74f4 @ =0x4ac690d0
 	movs r1, #0
 	adds r2, r5, #0

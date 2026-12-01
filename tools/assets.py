@@ -99,15 +99,54 @@ def huffman(src):
     return bytes(out[:size])
 
 
+TEX_BPP = {1: 8, 2: 2, 3: 4, 4: 8, 5: 2, 6: 8, 7: 16}   # DS GX texture formats
+TEX_FMT = {0: "none", 1: "a3i5", 2: "4-colour", 3: "16-colour", 4: "256-colour",
+           5: "4x4-compressed", 6: "a5i3", 7: "direct"}
+
+
+def texture_bundle(b, p=0):
+    """Parse a texture bundle (type 0x0C assets; also section 2 of models).
+
+    u16 ntex, u16 npal
+    ntex x { u32 name_hash, u32 palette_hash, u16 format, u16 flags,
+             u16 ?, u16 size16, u16 width, u16 height }
+             + size16*16 bytes of texel data unless flags & 0x4000, 4-aligned
+    npal x { u32 hash, u16 size, u16 ? } + size bytes of BGR555, 4-aligned
+    Returns (textures, palettes, end_offset).
+    """
+    ntex, npal = struct.unpack_from("<HH", b, p)
+    p += 4
+    texs, pals = [], []
+    for _ in range(ntex):
+        h, ph, fmt, fl, x, sz, w, hgt = struct.unpack_from("<IIHHHHHH", b, p)
+        p += 0x14
+        data = b""
+        if not fl & 0x4000:
+            data = b[p:p + sz * 16]
+            p += sz * 16
+        p = (p + 3) & ~3
+        texs.append({"hash": h, "palette": ph, "format": fmt, "flags": fl, "width": w,
+                     "height": hgt, "data": data})
+    for _ in range(npal):
+        h, sz, x = struct.unpack_from("<IHH", b, p)
+        pals.append({"hash": h, "data": b[p + 8:p + 8 + sz]})
+        p = (p + 8 + sz + 3) & ~3
+    return texs, pals, p
+
+
 def classify(typ, body):
     """Best-effort sub-format guess for an unpacked asset (see docs/formats.md)."""
     n = len(body)
     if typ == 0x9A:
         return "world"
     if typ in (0x18, 0x63) and n >= 0x20 and struct.unpack_from("<I", body, 0x1C)[0] == 0x30:
-        return "model?"
+        return "model"
+    if typ in (0x18, 0x63) and n >= 0x20 and struct.unpack_from("<I", body, 0x18)[0] == 0x2C:
+        return "model-old"
+    if typ == 0x0C:
+        return "texture-bundle"
     if typ == 0x2E:
-        return "texture-record?"
+        return "type2e"
     if typ != 0x00:
         return f"type{typ:02x}"
     if n >= 4:

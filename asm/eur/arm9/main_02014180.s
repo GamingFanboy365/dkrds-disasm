@@ -4843,7 +4843,7 @@ func_02016420: @ 0x02016420
 	strh r1, [r0, #4]
 	strh r1, [r0, #2]
 	ldr r0, data_0201646c @ =0x0208df3c
-	bl func_02016858
+	bl Texture_Register
 	movs r1, #0xff
 	ldr r0, data_02016470 @ =0x020b07cc
 	mvns r1, r1
@@ -5428,8 +5428,8 @@ func_0201682c: @ 0x0201682c
 data_02016854: @ 0x02016854
 	.word 0x0000ffff
 
-	thumb_func_start func_02016858
-func_02016858: @ 0x02016858
+	thumb_func_start Texture_Register
+Texture_Register: @ 0x02016858
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldrh r2, [r7, #0xa]
@@ -5762,8 +5762,8 @@ func_02016aac: @ 0x02016aac
 	add sp, #0x40
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02016ad4
-func_02016ad4: @ 0x02016ad4
+	thumb_func_start Palette_Register
+Palette_Register: @ 0x02016ad4
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldrh r2, [r7, #6]
@@ -5910,7 +5910,7 @@ func_02016bc8: @ 0x02016bc8
 	adds r5, r4, #0
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl func_02016858
+	bl Texture_Register
 	movs r0, #1
 	ldrh r1, [r5, #0xa]
 	lsls r0, r0, #0xe
@@ -5939,7 +5939,7 @@ func_02016bc8: @ 0x02016bc8
 .L02016c18:
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl func_02016ad4
+	bl Palette_Register
 	ldrh r0, [r4, #4]
 	adds r0, #8
 	adds r0, r4, r0

@@ -74,7 +74,11 @@ type-`0x18` models in an older format** (0x2C-byte header instead of 0x30:
 `0x1044`-`0x1047`, `0x10D0`-`0x10D4`, `0x110D`, `0x110E` -- none of the
 old-format models is used anywhere), 42 type-`0x17` assets, 28 sprite-cell
 sets, 14 sprite animations, 20 palettes, 2 tilemaps, 2 graphics blocks,
-4 type-`0x0C` assets and 18 not yet identified.
+4 texture bundles and 18 not yet identified.
+
+In content terms: the 56 unused current-format models carry 155 embedded
+textures, and the 4 unused texture bundles (`0x0CCD` -- the early
+main-menu buttons --, `0x0E6C`, `0x0E6D`, `0x0E6E`) hold 37 textures.
 
 Highlights:
 
