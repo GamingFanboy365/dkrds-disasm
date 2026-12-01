@@ -1,5 +1,5 @@
 ov03_func_020e4b20 0x020e4b20 thumb
-ov03_func_020e4b24 0x020e4b24 thumb
+BossScene_Ctor 0x020e4b24 thumb
 ov03_func_020e523c 0x020e523c thumb
 ov03_func_020e5258 0x020e5258 thumb
 ov03_func_020e5284 0x020e5284 thumb
@@ -7,7 +7,7 @@ ov03_func_020e52e4 0x020e52e4 thumb
 ov03_func_020e5318 0x020e5318 thumb
 ov03_func_020e5334 0x020e5334 thumb
 ov03_func_020e5358 0x020e5358 thumb
-ov03_func_020e5370 0x020e5370 thumb
+BossScene_Update 0x020e5370 thumb
 ov03_func_020e55b0 0x020e55b0 thumb
 ov03_func_020e5630 0x020e5630 thumb
 ov03_func_020e56c0 0x020e56c0 thumb
@@ -22,7 +22,7 @@ ov03_func_020e5b64 0x020e5b64 thumb
 ov03_func_020e5bec 0x020e5bec thumb
 ov03_func_020e5c04 0x020e5c04 thumb
 ov03_func_020e5c14 0x020e5c14 thumb
-ov03_func_020e5c1c 0x020e5c1c thumb
+BossScene_OnVBlank 0x020e5c1c thumb
 ov03_func_020e5c40 0x020e5c40 thumb
 ov03_func_020e5dd4 0x020e5dd4 thumb
 ov03_func_020e5e00 0x020e5e00 thumb
@@ -34,8 +34,8 @@ ov03_func_020e62cc 0x020e62cc thumb
 ov03_func_020e6364 0x020e6364 thumb
 ov03_func_020e6390 0x020e6390 thumb
 ov03_func_020e662c 0x020e662c thumb
-ov03_func_020e6778 0x020e6778 thumb
-ov03_func_020e68f0 0x020e68f0 thumb
+BossScene_Dtor 0x020e6778 thumb
+BossScene_DeletingDtor 0x020e68f0 thumb
 ov03_func_020e6a70 0x020e6a70 thumb
 ov03_func_020e6a84 0x020e6a84 thumb
 ov03_func_020e6ad0 0x020e6ad0 thumb

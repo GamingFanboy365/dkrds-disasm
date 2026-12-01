@@ -5809,8 +5809,8 @@ func_02047484: @ 0x02047484
 	movs r0, #0xf
 	bx lr
 
-	thumb_func_start GameScene_DeletingDtor
-GameScene_DeletingDtor: @ 0x020474bc
+	thumb_func_start RootScene_DeletingDtor
+RootScene_DeletingDtor: @ 0x020474bc
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, data_02047554 @ =0x0209b54c
@@ -5881,8 +5881,8 @@ data_02047558: @ 0x02047558
 data_0204755c: @ 0x0204755c
 	.word 0x027e0b70
 
-	thumb_func_start GameScene_OnVBlank
-GameScene_OnVBlank: @ 0x02047560
+	thumb_func_start RootScene_OnVBlank
+RootScene_OnVBlank: @ 0x02047560
 	push {r4, lr}
 	adds r4, r0, #0
 	blx SceneBase_OnVBlank
@@ -5897,8 +5897,8 @@ GameScene_OnVBlank: @ 0x02047560
 data_02047578: @ 0x02047578
 	.word 0x020daf28
 
-	thumb_func_start GameScene_Update
-GameScene_Update: @ 0x0204757c
+	thumb_func_start RootScene_Update
+RootScene_Update: @ 0x0204757c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x130
 	adds r4, r0, #0
@@ -8051,8 +8051,8 @@ func_02048668: @ 0x02048668
 data_0204866c: @ 0x0204866c
 	.word func_0200dfa8
 
-	thumb_func_start GameScene_Dtor
-GameScene_Dtor: @ 0x02048670
+	thumb_func_start RootScene_Dtor
+RootScene_Dtor: @ 0x02048670
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, data_02048704 @ =0x0209b54c
@@ -8130,8 +8130,8 @@ func_02048710: @ 0x02048710
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_0204871c
-func_0204871c: @ 0x0204871c
+	thumb_func_start RootScene_Create
+RootScene_Create: @ 0x0204871c
 	push {r4, lr}
 	movs r0, #0x5f
 	lsls r0, r0, #2

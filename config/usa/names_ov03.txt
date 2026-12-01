@@ -1,0 +1,7 @@
+# <address> <name>
+# gameplay scene classes (scene table -> creator -> class)
+0x020e3e28 BossScene_Dtor        # vtable 0x020EF85C: boss races 0x84-0x89 (created from ARM9)
+0x020e3fa0 BossScene_DeletingDtor
+0x020e2a50 BossScene_Update
+0x020e32fc BossScene_OnVBlank
+0x020e2204 BossScene_Ctor

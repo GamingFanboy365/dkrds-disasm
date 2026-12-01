@@ -1,0 +1,6 @@
+# propagated from usa ov03 by fingerprint
+0x020e4b24 BossScene_Ctor
+0x020e5370 BossScene_Update
+0x020e5c1c BossScene_OnVBlank
+0x020e6778 BossScene_Dtor
+0x020e68f0 BossScene_DeletingDtor

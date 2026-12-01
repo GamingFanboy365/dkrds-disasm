@@ -5,8 +5,22 @@
 0x020f36a8 FrontEndPage_Ctor
 0x020f3a80 FrontEndPage_SetTextById
 0x020f3ab8 FrontEndPage_SetText
-0x020f5ad0 FrontEnd_CreatePage
-0x020f74ec FrontEnd_SetState
+0x020f5ad0 MultiplayerMenuScene_CreatePage
+0x020f74ec TrackEditorScene_SetState
 # propagated from usa ov02 by fingerprint
 0x020f43dc FrontEndPage_SetTransition
 0x020f43f8 FrontEndPage_StartTransition
+# propagated from usa ov02 by fingerprint
+0x020e4b2c EsrbScene_Create
+0x020e4cf0 EsrbScene_Dtor
+0x020e4d14 EsrbScene_DeletingDtor
+0x020f5738 MultiplayerMenuScene_Ctor
+0x020f584c MultiplayerMenuScene_Dtor
+0x020f5894 MultiplayerMenuScene_DeletingDtor
+0x020f5c0c MultiplayerMenuScene_Create
+0x020f5c48 TrackEditorScene_Ctor
+0x020f9e1c TrackEditorScene_Create
+0x020ffcd8 FrontEndScene_Ctor
+0x021014f8 FrontEndScene_Dtor
+0x02101510 FrontEndScene_DeletingDtor
+0x0210153c FrontEndScene_Create

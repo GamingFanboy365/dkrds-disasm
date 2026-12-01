@@ -1,0 +1,12 @@
+# propagated from usa ov00 by fingerprint
+0x020e4b20 RaceScene_Ctor
+0x020e623c RaceScene_OnVBlank
+0x020e6264 RaceScene_Dtor
+0x020e646c RaceScene_DeletingDtor
+0x020f0cd4 AltRaceScene_OnVBlank
+0x020f2c3c AltRaceScene_Create
+0x020f345c BalloonChallengeScene_Update
+0x020f3f60 BalloonChallengeScene_OnVBlank
+0x020f3f84 BalloonChallengeScene_Dtor
+0x020f4118 BalloonChallengeScene_DeletingDtor
+0x020f4aec BalloonChallengeScene_Create

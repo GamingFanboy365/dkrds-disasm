@@ -1,0 +1,5 @@
+# propagated from usa ov01 by fingerprint
+0x020e4b20 HubScene_Ctor
+0x020e55d8 HubScene_OnVBlank
+0x020e55f8 HubScene_Dtor
+0x020e5710 HubScene_DeletingDtor

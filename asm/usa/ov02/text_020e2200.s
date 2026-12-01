@@ -9,8 +9,8 @@ ov02_func_020e2200: @ 0x020e2200
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov02_func_020e220c
-ov02_func_020e220c: @ 0x020e220c
+	thumb_func_start EsrbScene_Create
+EsrbScene_Create: @ 0x020e220c
 	push {r4, lr}
 	ldr r0, ov02_data_020e2238 @ =0x00000404
 	bl operator_new
@@ -222,8 +222,8 @@ ov02_data_020e23c8: @ 0x020e23c8
 ov02_data_020e23cc: @ 0x020e23cc
 	.word 0x04001000
 
-	thumb_func_start ov02_func_020e23d0
-ov02_func_020e23d0: @ 0x020e23d0
+	thumb_func_start EsrbScene_Dtor
+EsrbScene_Dtor: @ 0x020e23d0
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x3e
@@ -240,8 +240,8 @@ ov02_func_020e23d0: @ 0x020e23d0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov02_func_020e23f4
-ov02_func_020e23f4: @ 0x020e23f4
+	thumb_func_start EsrbScene_DeletingDtor
+EsrbScene_DeletingDtor: @ 0x020e23f4
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x3e

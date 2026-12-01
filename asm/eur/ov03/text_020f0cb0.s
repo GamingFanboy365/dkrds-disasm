@@ -2771,8 +2771,8 @@ ov03_data_020f21e0: @ 0x020f21e0
 ov03_data_020f21f0: @ 0x020f21f0
 	.word ov03_func_020e73f4, 0x00000000, 0x00000000
 ov03_data_020f21fc: @ 0x020f21fc
-	.word ov03_func_020e6778, ov03_func_020e68f0, SceneBase_Start, ov03_func_020e5370
-	.word SceneBase_Shutdown, ov03_func_020e5c1c, SceneBase_OnVCount, SceneBase_OnHBlank
+	.word BossScene_Dtor, BossScene_DeletingDtor, SceneBase_Start, BossScene_Update
+	.word SceneBase_Shutdown, BossScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 ov03_data_020f221c: @ 0x020f221c
 	.word 0x000000e3
 ov03_data_020f2220: @ 0x020f2220

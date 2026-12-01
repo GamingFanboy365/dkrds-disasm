@@ -10643,7 +10643,7 @@ data_0209b49e: @ 0x0209b49e
 	.byte 0x2e, 0x00
 	.word 0x002e002e, 0x00000000, 0x00000000, 0x00000000
 data_0209b4b0: @ 0x0209b4b0
-	.word func_0204871c
+	.word RootScene_Create
 data_0209b4b4: @ 0x0209b4b4
 	.word 0x00000001, 0x00000000, 0x0000ffff
 data_0209b4c0: @ 0x0209b4c0
@@ -10668,14 +10668,14 @@ data_0209b524: @ 0x0209b524
 	.word 0x00440020, 0x00540041, 0x0053004f, 0x00000000
 	.word 0x00000000, 0x00000000
 data_0209b54c: @ 0x0209b54c
-	.word GameScene_Dtor, GameScene_DeletingDtor, SceneBase_Start, GameScene_Update
-	.word SceneBase_Shutdown, GameScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
+	.word RootScene_Dtor, RootScene_DeletingDtor, SceneBase_Start, RootScene_Update
+	.word SceneBase_Shutdown, RootScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 data_0209b56c: @ 0x0209b56c
 	.asciz "/game"
 	.byte 0, 0
 	.word 0x00000000, 0x00000000
 data_0209b57c: @ 0x0209b57c
-	.word func_02048a3c
+	.word BossScene_Create
 data_0209b580: @ 0x0209b580
 	.word 0x08050200, 0x15120e0b, 0x25211d19, 0x35312d29
 	.word 0x40403e39, 0x40404040, 0x40404040, 0x40404040

@@ -12,8 +12,8 @@ ov00_data_020f0ccc: @ 0x020f0ccc
 ov00_data_020f0cd0: @ 0x020f0cd0
 	.word ov00_func_020f0b98
 
-	thumb_func_start ov00_func_020f0cd4
-ov00_func_020f0cd4: @ 0x020f0cd4
+	thumb_func_start AltRaceScene_OnVBlank
+AltRaceScene_OnVBlank: @ 0x020f0cd4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #0x14]
@@ -4081,8 +4081,8 @@ ov00_func_020f2c30: @ 0x020f2c30
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov00_func_020f2c3c
-ov00_func_020f2c3c: @ 0x020f2c3c
+	thumb_func_start AltRaceScene_Create
+AltRaceScene_Create: @ 0x020f2c3c
 	push {r3, lr}
 	ldr r0, ov00_data_020f2c50 @ =0x000007b8
 	bl operator_new
@@ -5059,8 +5059,8 @@ ov00_data_020f3454: @ 0x020f3454
 ov00_data_020f3458: @ 0x020f3458
 	.word 0x000006e4
 
-	thumb_func_start ov00_func_020f345c
-ov00_func_020f345c: @ 0x020f345c
+	thumb_func_start BalloonChallengeScene_Update
+BalloonChallengeScene_Update: @ 0x020f345c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x70
 	adds r4, r0, #0
@@ -6447,8 +6447,8 @@ ov00_data_020f3f58: @ 0x020f3f58
 ov00_data_020f3f5c: @ 0x020f3f5c
 	.word ov00_func_020f3f2c
 
-	thumb_func_start ov00_func_020f3f60
-ov00_func_020f3f60: @ 0x020f3f60
+	thumb_func_start BalloonChallengeScene_OnVBlank
+BalloonChallengeScene_OnVBlank: @ 0x020f3f60
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f3f80 @ =0x00000528
@@ -6467,8 +6467,8 @@ ov00_func_020f3f60: @ 0x020f3f60
 ov00_data_020f3f80: @ 0x020f3f80
 	.word 0x00000528
 
-	thumb_func_start ov00_func_020f3f84
-ov00_func_020f3f84: @ 0x020f3f84
+	thumb_func_start BalloonChallengeScene_Dtor
+BalloonChallengeScene_Dtor: @ 0x020f3f84
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f40e0 @ =0x020fb5c0
@@ -6647,8 +6647,8 @@ ov00_data_020f4110: @ 0x020f4110
 ov00_data_020f4114: @ 0x020f4114
 	.word 0x00000528
 
-	thumb_func_start ov00_func_020f4118
-ov00_func_020f4118: @ 0x020f4118
+	thumb_func_start BalloonChallengeScene_DeletingDtor
+BalloonChallengeScene_DeletingDtor: @ 0x020f4118
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f427c @ =0x020fb5c0
@@ -7905,8 +7905,8 @@ ov00_func_020f4ae0: @ 0x020f4ae0
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov00_func_020f4aec
-ov00_func_020f4aec: @ 0x020f4aec
+	thumb_func_start BalloonChallengeScene_Create
+BalloonChallengeScene_Create: @ 0x020f4aec
 	push {r3, lr}
 	ldr r0, ov00_data_020f4b00 @ =0x00000724
 	bl operator_new

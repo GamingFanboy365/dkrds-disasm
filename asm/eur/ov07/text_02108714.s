@@ -2216,8 +2216,8 @@ ov07_func_021098a4: @ 0x021098a4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov07_func_021098a8
-ov07_func_021098a8: @ 0x021098a8
+	thumb_func_start CharacterSelectScene_Ctor
+CharacterSelectScene_Ctor: @ 0x021098a8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl MenuScene_Ctor
@@ -2257,8 +2257,8 @@ ov07_data_021098f4: @ 0x021098f4
 ov07_data_021098f8: @ 0x021098f8
 	.word 0x00000464
 
-	thumb_func_start ov07_func_021098fc
-ov07_func_021098fc: @ 0x021098fc
+	thumb_func_start CharacterSelectScene_Dtor
+CharacterSelectScene_Dtor: @ 0x021098fc
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldr r0, ov07_data_0210997c @ =0x0210c2e4
@@ -2330,8 +2330,8 @@ ov07_data_0210998c: @ 0x0210998c
 ov07_data_02109990: @ 0x02109990
 	.word 0x0000049c
 
-	thumb_func_start ov07_func_02109994
-ov07_func_02109994: @ 0x02109994
+	thumb_func_start CharacterSelectScene_DeletingDtor
+CharacterSelectScene_DeletingDtor: @ 0x02109994
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldr r0, ov07_data_02109a18 @ =0x0210c2e4
@@ -3396,15 +3396,15 @@ ov07_func_0210a20c: @ 0x0210a20c
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov07_func_0210a218
-ov07_func_0210a218: @ 0x0210a218
+	thumb_func_start CharacterSelectScene_Create
+CharacterSelectScene_Create: @ 0x0210a218
 	push {r3, lr}
 	movs r0, #0x57
 	lsls r0, r0, #4
 	bl operator_new
 	cmp r0, #0
 	beq .Lov07_0210a22a
-	bl ov07_func_021098a8
+	bl CharacterSelectScene_Ctor
 .Lov07_0210a22a:
 	pop {r3, pc}
 
@@ -6869,7 +6869,7 @@ ov07_data_0210c204: @ 0x0210c204
 	.word 0x00000011, ov07_data_0210c264, 0x00000001, 0x00000000
 	.word 0x00000000
 ov07_data_0210c218: @ 0x0210c218
-	.word ov07_func_0210471c, ov07_func_02104760, MenuScene_Start, MenuScene_Update
+	.word WishesScene_Dtor, WishesScene_DeletingDtor, MenuScene_Start, MenuScene_Update
 	.word MenuScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov07_func_02104c18, ov07_func_021047bc, ov07_func_02107fb4, ov07_func_0210802c
 	.word ov07_func_0210808c, ov07_func_021047ac, ov07_func_02108044, ov07_func_02107f30
@@ -6900,9 +6900,9 @@ ov07_data_0210c2c4: @ 0x0210c2c4
 	.word 0x0000000e, ov07_data_0210c324, 0x0000004f, 0x00000000
 	.word 0x00000000
 ov07_data_0210c2d8: @ 0x0210c2d8
-	.word ov07_func_0210a218, 0x00000000, 0x00000000
+	.word CharacterSelectScene_Create, 0x00000000, 0x00000000
 ov07_data_0210c2e4: @ 0x0210c2e4
-	.word ov07_func_021098fc, ov07_func_02109994, MenuScene_Start, ov07_func_02109cd0
+	.word CharacterSelectScene_Dtor, CharacterSelectScene_DeletingDtor, MenuScene_Start, ov07_func_02109cd0
 	.word MenuScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov07_func_02109b74, ov07_func_02109a30, func_02045c34, func_02045cc4
 	.word func_02045d00, ov07_func_02109cac, func_02045d08, func_02045d50

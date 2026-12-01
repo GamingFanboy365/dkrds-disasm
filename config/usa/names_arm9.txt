@@ -540,7 +540,11 @@
 0x02041320 SceneBase_OnVCount     # empty
 0x01fff76c SceneBase_OnHBlank     # per-scanline effect (VCOUNT) when active
 0x02044f84 MenuScene_OnVBlank
-0x02047d84 GameScene_Dtor         # 3D gameplay scene (ARM9), vtable 0x020999AC
-0x02046c60 GameScene_DeletingDtor
-0x02046d20 GameScene_Update
-0x02046d04 GameScene_OnVBlank
+0x02047d84 RootScene_Dtor         # scene 0x01 (boot/root scene, no level), vtable 0x020999AC
+0x02046c60 RootScene_DeletingDtor
+0x02046d20 RootScene_Update
+0x02046d04 RootScene_OnVBlank
+0x02053b38 RaceScene_Create       # ARM9 scene objects for races: operator_new(0x938) + RaceScene_Ctor (overlay 0)
+0x02053b24 HubScene_Create        # operator_new(0x6A0) + HubScene_Ctor (overlay 1)
+0x02048150 BossScene_Create       # operator_new(0x738) + BossScene_Ctor (overlay 3)
+0x02047e30 RootScene_Create

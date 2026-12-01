@@ -1,5 +1,5 @@
-ov01_func_020e2200 0x020e2200 thumb
-ov01_func_020e2844 0x020e2844 thumb
+HubScene_Ctor 0x020e2200 thumb
+HubScene_Update 0x020e2844 thumb
 ov01_func_020e2a98 0x020e2a98 thumb
 ov01_func_020e2abc 0x020e2abc thumb
 ov01_func_020e2ae4 0x020e2ae4 thumb
@@ -8,9 +8,9 @@ ov01_func_020e2be4 0x020e2be4 thumb
 ov01_func_020e2c00 0x020e2c00 thumb
 ov01_func_020e2c08 0x020e2c08 thumb
 ov01_func_020e2c28 0x020e2c28 thumb
-ov01_func_020e2c98 0x020e2c98 thumb
-ov01_func_020e2cb8 0x020e2cb8 thumb
-ov01_func_020e2dd0 0x020e2dd0 thumb
+HubScene_OnVBlank 0x020e2c98 thumb
+HubScene_Dtor 0x020e2cb8 thumb
+HubScene_DeletingDtor 0x020e2dd0 thumb
 ov01_func_020e2ef0 0x020e2ef0 thumb
 ov01_func_020e2f1c 0x020e2f1c thumb
 ov01_func_020e3068 0x020e3068 thumb

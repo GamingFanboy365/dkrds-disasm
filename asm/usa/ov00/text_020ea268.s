@@ -5035,8 +5035,8 @@ ov00_data_020ec984: @ 0x020ec984
 ov00_data_020ec988: @ 0x020ec988
 	.word ov00_func_020ec290
 
-	thumb_func_start ov00_func_020ec98c
-ov00_func_020ec98c: @ 0x020ec98c
+	thumb_func_start AltRaceScene_Ctor
+AltRaceScene_Ctor: @ 0x020ec98c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -5967,8 +5967,8 @@ ov00_data_020ed124: @ 0x020ed124
 ov00_data_020ed128: @ 0x020ed128
 	.word 0x0000061c
 
-	thumb_func_start ov00_func_020ed12c
-ov00_func_020ed12c: @ 0x020ed12c
+	thumb_func_start AltRaceScene_Update
+AltRaceScene_Update: @ 0x020ed12c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x70
 	adds r5, r0, #0
@@ -7939,8 +7939,8 @@ ov00_data_020ee060: @ 0x020ee060
 ov00_data_020ee064: @ 0x020ee064
 	.word ov00_func_020edf2c
 
-	thumb_func_start ov00_func_020ee068
-ov00_func_020ee068: @ 0x020ee068
+	thumb_func_start AltRaceScene_OnVBlank
+AltRaceScene_OnVBlank: @ 0x020ee068
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #0x14]

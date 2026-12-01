@@ -1,0 +1,19 @@
+# <address> <name>
+# gameplay scene classes (scene table -> creator -> class)
+0x020e38fc RaceScene_Dtor        # vtable 0x020F7D00: races 0x15-0x28, 0x3D-0x50, Wish Races 0x8B-0x8E, DK Island 0xC0-0xC3/0xC8-0xCB (created from ARM9)
+0x020e3b04 RaceScene_DeletingDtor
+0x020e2b28 RaceScene_Update
+0x020e38d4 RaceScene_OnVBlank
+0x020eec34 AltRaceScene_Dtor        # vtable 0x020F84FC: scenes 0x51-0x64 (third race variant), battles 0x80-0x83, DK Island 0xC4-0xC7
+0x020eede8 AltRaceScene_DeletingDtor
+0x020ed12c AltRaceScene_Update
+0x020ee068 AltRaceScene_OnVBlank
+0x020f12d8 BalloonChallengeScene_Dtor        # vtable 0x020F88A8: Balloon Touch Challenges 0x29-0x3C and the cut reverse ones 0x65-0x78
+0x020f146c BalloonChallengeScene_DeletingDtor
+0x020f07b0 BalloonChallengeScene_Update
+0x020f12b4 BalloonChallengeScene_OnVBlank
+0x020e2200 RaceScene_Ctor
+0x020ec98c AltRaceScene_Ctor
+0x020effc0 BalloonChallengeScene_Ctor
+0x020effa8 AltRaceScene_Create
+0x020f1df4 BalloonChallengeScene_Create

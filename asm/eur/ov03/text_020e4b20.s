@@ -6,8 +6,8 @@ ov03_func_020e4b20: @ 0x020e4b20
 	str r1, [r0, #0x48]
 	bx lr
 
-	thumb_func_start ov03_func_020e4b24
-ov03_func_020e4b24: @ 0x020e4b24
+	thumb_func_start BossScene_Ctor
+BossScene_Ctor: @ 0x020e4b24
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -1035,8 +1035,8 @@ ov03_func_020e5358: @ 0x020e5358
 .Lov03_020e536e:
 	pop {r4, pc}
 
-	thumb_func_start ov03_func_020e5370
-ov03_func_020e5370: @ 0x020e5370
+	thumb_func_start BossScene_Update
+BossScene_Update: @ 0x020e5370
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x70
 	adds r4, r0, #0
@@ -2184,8 +2184,8 @@ ov03_func_020e5c14: @ 0x020e5c14
 	str r1, [r0, r2]
 	bx lr
 
-	thumb_func_start ov03_func_020e5c1c
-ov03_func_020e5c1c: @ 0x020e5c1c
+	thumb_func_start BossScene_OnVBlank
+BossScene_OnVBlank: @ 0x020e5c1c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_020e5c3c @ =0x00000514
@@ -3657,8 +3657,8 @@ ov03_data_020e6770: @ 0x020e6770
 ov03_data_020e6774: @ 0x020e6774
 	.word 0x00000694
 
-	thumb_func_start ov03_func_020e6778
-ov03_func_020e6778: @ 0x020e6778
+	thumb_func_start BossScene_Dtor
+BossScene_Dtor: @ 0x020e6778
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_020e68bc @ =0x020f21fc
@@ -3824,8 +3824,8 @@ ov03_data_020e68e8: @ 0x020e68e8
 ov03_data_020e68ec: @ 0x020e68ec
 	.word 0x00000514
 
-	thumb_func_start ov03_func_020e68f0
-ov03_func_020e68f0: @ 0x020e68f0
+	thumb_func_start BossScene_DeletingDtor
+BossScene_DeletingDtor: @ 0x020e68f0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_020e6a3c @ =0x020f21fc

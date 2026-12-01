@@ -19,8 +19,8 @@ ov07_func_02101380: @ 0x02101380
 	bl WStr_FromInt
 	pop {r3, pc}
 
-	thumb_func_start ov07_func_0210139c
-ov07_func_0210139c: @ 0x0210139c
+	thumb_func_start WishesScene_Dtor
+WishesScene_Dtor: @ 0x0210139c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov07_data_021013d4 @ =0x02108d58
@@ -51,8 +51,8 @@ ov07_data_021013d8: @ 0x021013d8
 ov07_data_021013dc: @ 0x021013dc
 	.word 0x00000408
 
-	thumb_func_start ov07_func_021013e0
-ov07_func_021013e0: @ 0x021013e0
+	thumb_func_start WishesScene_DeletingDtor
+WishesScene_DeletingDtor: @ 0x021013e0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov07_data_02101420 @ =0x02108d58
@@ -7704,8 +7704,8 @@ ov07_func_02104d08: @ 0x02104d08
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov07_func_02104d14
-ov07_func_02104d14: @ 0x02104d14
+	thumb_func_start WishesScene_Create
+WishesScene_Create: @ 0x02104d14
 	push {r4, lr}
 	ldr r0, ov07_data_02104d48 @ =0x000005cc
 	bl operator_new

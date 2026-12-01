@@ -1,4 +1,4 @@
-ov00_func_020e4b20 0x020e4b20 thumb
+RaceScene_Ctor 0x020e4b20 thumb
 ov00_func_020e5448 0x020e5448 thumb
 ov00_func_020e5820 0x020e5820 thumb
 ov00_func_020e5848 0x020e5848 thumb
@@ -16,9 +16,9 @@ ov00_func_020e5c10 0x020e5c10 thumb
 ov00_func_020e5c80 0x020e5c80 thumb
 ov00_func_020e5f20 0x020e5f20 thumb
 ov00_func_020e61a8 0x020e61a8 thumb
-ov00_func_020e623c 0x020e623c thumb
-ov00_func_020e6264 0x020e6264 thumb
-ov00_func_020e646c 0x020e646c thumb
+RaceScene_OnVBlank 0x020e623c thumb
+RaceScene_Dtor 0x020e6264 thumb
+RaceScene_DeletingDtor 0x020e646c thumb
 ov00_func_020e6678 0x020e6678 thumb
 ov00_func_020e66a4 0x020e66a4 thumb
 ov00_func_020e66c8 0x020e66c8 thumb
@@ -281,7 +281,7 @@ ov00_func_020f0b98 0x020f0b98 thumb
 ov00_func_020f0bb0 0x020f0bb0 thumb
 ov00_func_020f0bbc 0x020f0bbc thumb
 ov00_func_020f0cc4 0x020f0cc4 thumb
-ov00_func_020f0cd4 0x020f0cd4 thumb
+AltRaceScene_OnVBlank 0x020f0cd4 thumb
 ov00_func_020f0d00 0x020f0d00 thumb
 ov00_func_020f0f90 0x020f0f90 thumb
 ov00_func_020f1060 0x020f1060 thumb
@@ -317,12 +317,12 @@ ov00_func_020f2544 0x020f2544 thumb
 ov00_func_020f259c 0x020f259c thumb
 ov00_func_020f2620 0x020f2620 thumb
 ov00_func_020f2c30 0x020f2c30 thumb
-ov00_func_020f2c3c 0x020f2c3c thumb
+AltRaceScene_Create 0x020f2c3c thumb
 ov00_func_020f2c54 0x020f2c54 thumb
 ov00_func_020f305c 0x020f305c thumb
 ov00_func_020f3408 0x020f3408 thumb
 ov00_func_020f341c 0x020f341c thumb
-ov00_func_020f345c 0x020f345c thumb
+BalloonChallengeScene_Update 0x020f345c thumb
 ov00_func_020f36e0 0x020f36e0 thumb
 ov00_func_020f37d8 0x020f37d8 thumb
 ov00_func_020f384c 0x020f384c thumb
@@ -333,9 +333,9 @@ ov00_func_020f3f2c 0x020f3f2c thumb
 ov00_func_020f3f44 0x020f3f44 thumb
 ov00_func_020f3f48 0x020f3f48 thumb
 ov00_func_020f3f50 0x020f3f50 thumb
-ov00_func_020f3f60 0x020f3f60 thumb
-ov00_func_020f3f84 0x020f3f84 thumb
-ov00_func_020f4118 0x020f4118 thumb
+BalloonChallengeScene_OnVBlank 0x020f3f60 thumb
+BalloonChallengeScene_Dtor 0x020f3f84 thumb
+BalloonChallengeScene_DeletingDtor 0x020f4118 thumb
 ov00_func_020f42b4 0x020f42b4 thumb
 ov00_func_020f42f4 0x020f42f4 thumb
 ov00_func_020f4360 0x020f4360 thumb
@@ -345,7 +345,7 @@ ov00_func_020f45d4 0x020f45d4 thumb
 ov00_func_020f45fc 0x020f45fc thumb
 ov00_func_020f4674 0x020f4674 thumb
 ov00_func_020f4ae0 0x020f4ae0 thumb
-ov00_func_020f4aec 0x020f4aec thumb
+BalloonChallengeScene_Create 0x020f4aec thumb
 ov00_func_020f4b04 0x020f4b04 thumb
 ov00_func_020f4b30 0x020f4b30 thumb
 ov00_func_020f4b3c 0x020f4b3c thumb

@@ -2,10 +2,26 @@
 0x020e68e4 TrackSelectScene_Ctor  # scene 0x12
 0x020ea3f4 ResultsScene_Ctor      # scene 0x13
 # front-end menu framework
-0x020f2bac FrontEnd_CreatePage    # switch: operator_new(page size 0x4920-0x59B8) + page constructor
-0x020f4584 FrontEnd_SetState      # (fe, state member-function pointer): previous state kept at +0xDC4, new at +0xDCC, entered flag +0xDD4
+0x020f2bac MultiplayerMenuScene_CreatePage    # switch: operator_new(page size 0x4920-0x59B8) + page constructor
+0x020f4584 TrackEditorScene_SetState      # (scene, state member-function pointer): previous state kept at +0xDC4, new at +0xDCC, entered flag +0xDD4
 0x020f086c FrontEndPage_Ctor      # base page, vtable 0x02100258
 0x020f0c38 FrontEndPage_SetTextById # (page, text id or -1, a, b) -> Text_Get + FrontEndPage_SetText
 0x020f0c70 FrontEndPage_SetText   # double-buffered: alternates between two text objects (+0x24/+0x28, index +0x40)
 0x020f157c FrontEndPage_SetTransition # (page, type, arg): resets the transition timers, then FrontEndPage_StartTransition
 0x020f1598 FrontEndPage_StartTransition # switch on type (+0x4918): screen fades via Fader_*, etc.
+# menu scene classes (scene table -> creator -> class)
+0x020e23d0 EsrbScene_Dtor        # vtable 0x020FF368: scene 0xCC ESRB_SCREEN
+0x020e23f4 EsrbScene_DeletingDtor
+0x020e220c EsrbScene_Create
+0x020f2928 MultiplayerMenuScene_Dtor        # vtable 0x021003B8: scenes 0x0A lobby, 0x0B/0x0C single-card play, 0x0D Wi-Fi, 0x14 multiplayer track select
+0x020f2970 MultiplayerMenuScene_DeletingDtor
+0x020f2814 MultiplayerMenuScene_Ctor
+0x020f2ce8 MultiplayerMenuScene_Create
+0x020f2f40 TrackEditorScene_Dtor        # vtable 0x021006D4: scene 0x8A LEVEL_FE_TRACK_EDITOR
+0x020f2fec TrackEditorScene_DeletingDtor
+0x020f2d24 TrackEditorScene_Ctor
+0x020f6ea0 TrackEditorScene_Create
+0x020fe1a4 FrontEndScene_Dtor        # vtable 0x02100CD0: scene 0x09 Front_end_car (main menu)
+0x020fe1bc FrontEndScene_DeletingDtor
+0x020fc95c FrontEndScene_Ctor
+0x020fe1e8 FrontEndScene_Create

@@ -33,6 +33,9 @@ while its overlay is loaded:
 | ov04 | cutscenes `0x90`-`0xBF`, unlock scenes `0xCD`-`0xD0` |
 | ov07 | character select `0x0E`, wishes `0x11` |
 
+Which class runs each scene (race, hub, boss, cutscene, menu ...) and
+which overlay holds it is listed in [`engine.md`](engine.md#startup-and-interrupts).
+
 ### `SceneDef` layout
 
 Common header:

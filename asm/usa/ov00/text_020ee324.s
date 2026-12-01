@@ -1208,8 +1208,8 @@ ov00_data_020eec2c: @ 0x020eec2c
 ov00_data_020eec30: @ 0x020eec30
 	.word 0x027e0bbc
 
-	thumb_func_start ov00_func_020eec34
-ov00_func_020eec34: @ 0x020eec34
+	thumb_func_start AltRaceScene_Dtor
+AltRaceScene_Dtor: @ 0x020eec34
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020eed9c @ =0x020f84fc
@@ -1397,8 +1397,8 @@ ov00_data_020eede0: @ 0x020eede0
 ov00_data_020eede4: @ 0x020eede4
 	.word 0x00000528
 
-	thumb_func_start ov00_func_020eede8
-ov00_func_020eede8: @ 0x020eede8
+	thumb_func_start AltRaceScene_DeletingDtor
+AltRaceScene_DeletingDtor: @ 0x020eede8
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020eef58 @ =0x020f84fc
@@ -3713,22 +3713,22 @@ ov00_func_020eff9c: @ 0x020eff9c
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov00_func_020effa8
-ov00_func_020effa8: @ 0x020effa8
+	thumb_func_start AltRaceScene_Create
+AltRaceScene_Create: @ 0x020effa8
 	push {r3, lr}
 	ldr r0, ov00_data_020effbc @ =0x000007b4
 	bl operator_new
 	cmp r0, #0
 	beq .Lov00_020effb8
-	bl ov00_func_020ec98c
+	bl AltRaceScene_Ctor
 .Lov00_020effb8:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 ov00_data_020effbc: @ 0x020effbc
 	.word 0x000007b4
 
-	thumb_func_start ov00_func_020effc0
-ov00_func_020effc0: @ 0x020effc0
+	thumb_func_start BalloonChallengeScene_Ctor
+BalloonChallengeScene_Ctor: @ 0x020effc0
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -4680,8 +4680,8 @@ ov00_data_020f07a8: @ 0x020f07a8
 ov00_data_020f07ac: @ 0x020f07ac
 	.word 0x000006e4
 
-	thumb_func_start ov00_func_020f07b0
-ov00_func_020f07b0: @ 0x020f07b0
+	thumb_func_start BalloonChallengeScene_Update
+BalloonChallengeScene_Update: @ 0x020f07b0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x70
 	adds r4, r0, #0
@@ -6065,8 +6065,8 @@ ov00_data_020f12ac: @ 0x020f12ac
 ov00_data_020f12b0: @ 0x020f12b0
 	.word ov00_func_020f1280
 
-	thumb_func_start ov00_func_020f12b4
-ov00_func_020f12b4: @ 0x020f12b4
+	thumb_func_start BalloonChallengeScene_OnVBlank
+BalloonChallengeScene_OnVBlank: @ 0x020f12b4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f12d4 @ =0x00000528
@@ -6085,8 +6085,8 @@ ov00_func_020f12b4: @ 0x020f12b4
 ov00_data_020f12d4: @ 0x020f12d4
 	.word 0x00000528
 
-	thumb_func_start ov00_func_020f12d8
-ov00_func_020f12d8: @ 0x020f12d8
+	thumb_func_start BalloonChallengeScene_Dtor
+BalloonChallengeScene_Dtor: @ 0x020f12d8
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f1434 @ =0x020f88a8
@@ -6265,8 +6265,8 @@ ov00_data_020f1464: @ 0x020f1464
 ov00_data_020f1468: @ 0x020f1468
 	.word 0x00000528
 
-	thumb_func_start ov00_func_020f146c
-ov00_func_020f146c: @ 0x020f146c
+	thumb_func_start BalloonChallengeScene_DeletingDtor
+BalloonChallengeScene_DeletingDtor: @ 0x020f146c
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f15d0 @ =0x020f88a8
@@ -7480,14 +7480,14 @@ ov00_func_020f1de8: @ 0x020f1de8
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov00_func_020f1df4
-ov00_func_020f1df4: @ 0x020f1df4
+	thumb_func_start BalloonChallengeScene_Create
+BalloonChallengeScene_Create: @ 0x020f1df4
 	push {r3, lr}
 	ldr r0, ov00_data_020f1e08 @ =0x00000724
 	bl operator_new
 	cmp r0, #0
 	beq .Lov00_020f1e04
-	bl ov00_func_020effc0
+	bl BalloonChallengeScene_Ctor
 .Lov00_020f1e04:
 	pop {r3, pc}
 	.byte 0xc0, 0x46

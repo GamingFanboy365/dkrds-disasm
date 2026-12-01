@@ -5832,8 +5832,8 @@ ov02_data_020ffcd0: @ 0x020ffcd0
 ov02_data_020ffcd4: @ 0x020ffcd4
 	.word 0x02101f59
 
-	thumb_func_start ov02_func_020ffcd8
-ov02_func_020ffcd8: @ 0x020ffcd8
+	thumb_func_start FrontEndScene_Ctor
+FrontEndScene_Ctor: @ 0x020ffcd8
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	bl func_02045e1c

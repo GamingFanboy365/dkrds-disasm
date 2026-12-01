@@ -4746,8 +4746,8 @@ ov02_data_020fc954: @ 0x020fc954
 ov02_data_020fc958: @ 0x020fc958
 	.word 0x020febdd
 
-	thumb_func_start ov02_func_020fc95c
-ov02_func_020fc95c: @ 0x020fc95c
+	thumb_func_start FrontEndScene_Ctor
+FrontEndScene_Ctor: @ 0x020fc95c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	bl func_020455c0
@@ -7827,8 +7827,8 @@ ov02_func_020fe16c: @ 0x020fe16c
 ov02_data_020fe1a0: @ 0x020fe1a0
 	.word 0x00000129
 
-	thumb_func_start ov02_func_020fe1a4
-ov02_func_020fe1a4: @ 0x020fe1a4
+	thumb_func_start FrontEndScene_Dtor
+FrontEndScene_Dtor: @ 0x020fe1a4
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0xfb
@@ -7840,8 +7840,8 @@ ov02_func_020fe1a4: @ 0x020fe1a4
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov02_func_020fe1bc
-ov02_func_020fe1bc: @ 0x020fe1bc
+	thumb_func_start FrontEndScene_DeletingDtor
+FrontEndScene_DeletingDtor: @ 0x020fe1bc
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0xfb
@@ -7864,14 +7864,14 @@ ov02_func_020fe1dc: @ 0x020fe1dc
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov02_func_020fe1e8
-ov02_func_020fe1e8: @ 0x020fe1e8
+	thumb_func_start FrontEndScene_Create
+FrontEndScene_Create: @ 0x020fe1e8
 	push {r3, lr}
 	ldr r0, ov02_data_020fe1fc @ =0x0000106c
 	bl operator_new
 	cmp r0, #0
 	beq .Lov02_020fe1f8
-	bl ov02_func_020fc95c
+	bl FrontEndScene_Ctor
 .Lov02_020fe1f8:
 	pop {r3, pc}
 	.byte 0xc0, 0x46

@@ -1,6 +1,6 @@
 ov07_func_02101380 0x02101380 thumb
-ov07_func_0210139c 0x0210139c thumb
-ov07_func_021013e0 0x021013e0 thumb
+WishesScene_Dtor 0x0210139c thumb
+WishesScene_DeletingDtor 0x021013e0 thumb
 ov07_func_0210142c 0x0210142c thumb
 ov07_func_0210143c 0x0210143c thumb
 ov07_func_02101898 0x02101898 thumb
@@ -35,7 +35,7 @@ ov07_func_02104cc0 0x02104cc0 thumb
 ov07_func_02104cd8 0x02104cd8 thumb
 ov07_func_02104cf0 0x02104cf0 thumb
 ov07_func_02104d08 0x02104d08 thumb
-ov07_func_02104d14 0x02104d14 thumb
+WishesScene_Create 0x02104d14 thumb
 ov07_func_02104d58 0x02104d58 thumb
 ov07_func_02104da8 0x02104da8 thumb
 ov07_func_02105278 0x02105278 thumb
@@ -59,9 +59,9 @@ ov07_func_021062e4 0x021062e4 thumb
 ov07_func_0210632c 0x0210632c thumb
 ov07_func_02106368 0x02106368 thumb
 ov07_func_02106408 0x02106408 thumb
-ov07_func_0210640c 0x0210640c thumb
-ov07_func_02106460 0x02106460 thumb
-ov07_func_021064f8 0x021064f8 thumb
+CharacterSelectScene_Ctor 0x0210640c thumb
+CharacterSelectScene_Dtor 0x02106460 thumb
+CharacterSelectScene_DeletingDtor 0x021064f8 thumb
 ov07_func_02106594 0x02106594 thumb
 ov07_func_02106680 0x02106680 thumb
 ov07_func_021066d8 0x021066d8 thumb
@@ -69,7 +69,7 @@ ov07_func_02106810 0x02106810 thumb
 ov07_func_02106834 0x02106834 thumb
 ov07_func_02106b40 0x02106b40 thumb
 ov07_func_02106d70 0x02106d70 thumb
-ov07_func_02106d7c 0x02106d7c thumb
+CharacterSelectScene_Create 0x02106d7c thumb
 ov07_func_02106d90 0x02106d90 thumb
 ov07_func_02106e40 0x02106e40 thumb
 ov07_func_02106ef4 0x02106ef4 thumb

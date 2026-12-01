@@ -1282,8 +1282,8 @@ ov02_data_020f5730: @ 0x020f5730
 ov02_data_020f5734: @ 0x020f5734
 	.word ov02_data_021036cc
 
-	thumb_func_start ov02_func_020f5738
-ov02_func_020f5738: @ 0x020f5738
+	thumb_func_start MultiplayerMenuScene_Ctor
+MultiplayerMenuScene_Ctor: @ 0x020f5738
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl MenuScene_Ctor
@@ -1387,7 +1387,7 @@ ov02_func_020f5738: @ 0x020f5738
 	str r1, [r5, r0]
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl FrontEnd_CreatePage
+	bl MultiplayerMenuScene_CreatePage
 	movs r1, #0xff
 	lsls r1, r1, #2
 	adds r0, r5, #0
@@ -1427,8 +1427,8 @@ ov02_data_020f5844: @ 0x020f5844
 ov02_data_020f5848: @ 0x020f5848
 	.word 0x027e0bbc
 
-	thumb_func_start ov02_func_020f584c
-ov02_func_020f584c: @ 0x020f584c
+	thumb_func_start MultiplayerMenuScene_Dtor
+MultiplayerMenuScene_Dtor: @ 0x020f584c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020f5890 @ =0x021037a8
@@ -1460,8 +1460,8 @@ ov02_func_020f584c: @ 0x020f584c
 ov02_data_020f5890: @ 0x020f5890
 	.word ov02_data_021037a8
 
-	thumb_func_start ov02_func_020f5894
-ov02_func_020f5894: @ 0x020f5894
+	thumb_func_start MultiplayerMenuScene_DeletingDtor
+MultiplayerMenuScene_DeletingDtor: @ 0x020f5894
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020f58e0 @ =0x021037a8
@@ -1585,7 +1585,7 @@ ov02_func_020f5940: @ 0x020f5940
 	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl FrontEnd_CreatePage
+	bl MultiplayerMenuScene_CreatePage
 	movs r1, #0x1f
 	adds r2, r1, #0
 	ldr r0, ov02_data_020f5a28 @ =0x04001050
@@ -1735,8 +1735,8 @@ ov02_func_020f5ab4: @ 0x020f5ab4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start FrontEnd_CreatePage
-FrontEnd_CreatePage: @ 0x020f5ad0
+	thumb_func_start MultiplayerMenuScene_CreatePage
+MultiplayerMenuScene_CreatePage: @ 0x020f5ad0
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
 	adds r4, r0, #0
@@ -1897,14 +1897,14 @@ ov02_func_020f5c00: @ 0x020f5c00
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov02_func_020f5c0c
-ov02_func_020f5c0c: @ 0x020f5c0c
+	thumb_func_start MultiplayerMenuScene_Create
+MultiplayerMenuScene_Create: @ 0x020f5c0c
 	push {r3, lr}
 	ldr r0, ov02_data_020f5c20 @ =0x000004ac
 	bl operator_new
 	cmp r0, #0
 	beq .Lov02_020f5c1c
-	bl ov02_func_020f5738
+	bl MultiplayerMenuScene_Ctor
 .Lov02_020f5c1c:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -1929,8 +1929,8 @@ ov02_func_020f5c24: @ 0x020f5c24
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov02_func_020f5c48
-ov02_func_020f5c48: @ 0x020f5c48
+	thumb_func_start TrackEditorScene_Ctor
+TrackEditorScene_Ctor: @ 0x020f5c48
 	push {r4, lr}
 	adds r4, r0, #0
 	bl MenuScene_Ctor
@@ -2599,13 +2599,13 @@ ov02_func_020f5fb8: @ 0x020f5fb8
 	ldr r3, ov02_data_020f62fc @ =0x021038d4
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 	b .Lov02_020f61f4
 .Lov02_020f61ea:
 	ldr r3, ov02_data_020f6300 @ =0x021038b4
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 .Lov02_020f61f4:
 	ldr r3, ov02_data_020f6304 @ =0x0210387c
 	adds r0, r5, #0
@@ -3928,7 +3928,7 @@ ov02_func_020f6c00: @ 0x020f6c00
 	movs r2, #1
 	strb r2, [r0, r1]
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 .Lov02_020f6c16:
 	pop {r3, pc}
 ov02_data_020f6c18: @ 0x020f6c18
@@ -4103,7 +4103,7 @@ ov02_func_020f6c20: @ 0x020f6c20
 	ldr r3, ov02_data_020f6d9c @ =0x02103994
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 .Lov02_020f6d76:
 	bl Sound_PlayButton3
 .Lov02_020f6d7a:
@@ -4697,7 +4697,7 @@ ov02_func_020f7134: @ 0x020f7134
 	ldr r3, ov02_data_020f7204 @ =0x0210398c
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov02_020f71ce:
 	adds r0, r5, #0
@@ -4894,7 +4894,7 @@ ov02_func_020f7208: @ 0x020f7208
 	ldr r3, ov02_data_020f7374 @ =0x02103984
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 	bl func_020448cc
 	movs r1, #2
 	ldr r0, ov02_data_020f7378 @ =0x00000564
@@ -4943,7 +4943,7 @@ ov02_func_020f737c: @ 0x020f737c
 	ldr r3, ov02_data_020f73b0 @ =0x0210397c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 	pop {r4, pc}
 .Lov02_020f7398:
 	bl func_020448cc
@@ -5134,8 +5134,8 @@ ov02_data_020f74e4: @ 0x020f74e4
 ov02_data_020f74e8: @ 0x020f74e8
 	.word 0x00001481
 
-	thumb_func_start FrontEnd_SetState
-FrontEnd_SetState: @ 0x020f74ec
+	thumb_func_start TrackEditorScene_SetState
+TrackEditorScene_SetState: @ 0x020f74ec
 	push {r0, r1, r2, r3}
 	push {r3, r4}
 	ldr r2, ov02_data_020f7518 @ =0x00000dcc
@@ -5541,7 +5541,7 @@ ov02_func_020f76f4: @ 0x020f76f4
 	ldr r3, ov02_data_020f789c @ =0x02103924
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 	ldr r0, ov02_data_020f78a0 @ =0x00000dfa
 	movs r1, #1
 	strb r1, [r4, r0]
@@ -5554,7 +5554,7 @@ ov02_func_020f76f4: @ 0x020f76f4
 	ldr r3, ov02_data_020f78a4 @ =0x0210391c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 	pop {r3, r4, r5, pc}
 .Lov02_020f7818:
 	ldr r0, ov02_data_020f78a8 @ =0x00000df8
@@ -5598,7 +5598,7 @@ ov02_func_020f76f4: @ 0x020f76f4
 	ldr r3, ov02_data_020f78ac @ =0x02103914
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 .Lov02_020f7872:
 	pop {r3, r4, r5, pc}
 ov02_data_020f7874: @ 0x020f7874
@@ -5714,7 +5714,7 @@ ov02_func_020f78b0: @ 0x020f78b0
 	ldr r3, ov02_data_020f79bc @ =0x0210390c
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 	b .Lov02_020f7992
 .Lov02_020f796e:
 	bl func_0205b788
@@ -5731,7 +5731,7 @@ ov02_func_020f78b0: @ 0x020f78b0
 	ldr r3, ov02_data_020f79c0 @ =0x02103904
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 .Lov02_020f7992:
 	ldr r0, ov02_data_020f79c4 @ =0x00000dd8
 	ldr r1, [r5, r0]
@@ -5938,14 +5938,14 @@ ov02_func_020f79cc: @ 0x020f79cc
 	adds r0, r5, #0
 	adds r3, r5, r1
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 	bl func_020448cc
 	b .Lov02_020f7b42
 .Lov02_020f7b34:
 	ldr r3, ov02_data_020f7b7c @ =0x021038fc
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 	bl func_020448e0
 .Lov02_020f7b42:
 	movs r1, #0xf1
@@ -7101,7 +7101,7 @@ ov02_data_020f844c: @ 0x020f844c
 	adds r0, r5, #0
 	adds r3, r5, r1
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 	b .Lov02_020f8496
 .Lov02_020f8490:
 	adds r0, r5, #0
@@ -7392,7 +7392,7 @@ ov02_func_020f84ac: @ 0x020f84ac
 	adds r0, r5, #0
 	adds r3, r5, r1
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 .Lov02_020f86f0:
 	add sp, #0xc
 	pop {r3, r4, r5, r6, pc}
@@ -7589,7 +7589,7 @@ ov02_func_020f8724: @ 0x020f8724
 	adds r0, r5, #0
 	adds r3, r5, r1
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 .Lov02_020f888e:
 	add sp, #0xc
 	pop {r4, r5, pc}
@@ -7681,7 +7681,7 @@ ov02_func_020f88c0: @ 0x020f88c0
 	ldr r3, ov02_data_020f89a8 @ =0x021038ec
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 	b .Lov02_020f8982
 .Lov02_020f8948:
 	ldr r0, ov02_data_020f89ac @ =0x000010b4
@@ -7691,7 +7691,7 @@ ov02_func_020f88c0: @ 0x020f88c0
 	ldr r3, ov02_data_020f89b0 @ =0x021038e4
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 	b .Lov02_020f8982
 .Lov02_020f895c:
 	ldr r0, ov02_data_020f89b4 @ =0x0000142c
@@ -7711,7 +7711,7 @@ ov02_func_020f88c0: @ 0x020f88c0
 	ldr r3, ov02_data_020f89b8 @ =0x021038dc
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 .Lov02_020f8982:
 	ldr r1, [sp, #4]
 	ldr r0, ov02_data_020f89a4 @ =0x00000dfc

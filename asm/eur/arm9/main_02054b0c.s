@@ -34,8 +34,8 @@ func_02054b34: @ 0x02054b34
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_02054b40
-func_02054b40: @ 0x02054b40
+	thumb_func_start HubScene_Create
+HubScene_Create: @ 0x02054b40
 	push {r3, lr}
 	movs r0, #0x6a
 	lsls r0, r0, #4
@@ -46,8 +46,8 @@ func_02054b40: @ 0x02054b40
 .L02054b52:
 	pop {r3, pc}
 
-	thumb_func_start func_02054b54
-func_02054b54: @ 0x02054b54
+	thumb_func_start RaceScene_Create
+RaceScene_Create: @ 0x02054b54
 	push {r3, lr}
 	ldr r0, data_02054b68 @ =0x00000938
 	bl operator_new

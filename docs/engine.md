@@ -142,19 +142,36 @@ a base class (`CutsceneScene_*`, vtable `0x020E8468`) whose destructor
 handler, deletes the scene's objects and stops its worker thread; A,
 START or a tap advances/skips (`CutsceneScene_UpdateInput`).
 
-Running-scene classes found by their vtables (USA):
+Running-scene classes (USA), matched to scenes through the scene table:
+each scene object's vtable slot 0 is a creator (`<Class>_Create`) that
+allocates the running scene and calls its constructor.
 
-| vtable | module | class |
-|---|---|---|
-| `0x02098BC0` | ARM9 | `SceneBase` |
-| `0x0209910C` | ARM9 | `MenuScene` (+ one ARM9 subclass at `0x02099154`) |
-| `0x020999AC` | ARM9 | `GameScene` -- 3D gameplay (races, hubs, bosses) |
-| `0x020F7D00`, `0x020F84FC`, `0x020F88A8` | ov00 | three gameplay scene classes (challenges/battles) |
-| `0x020F5F94` | ov01 | one scene class |
-| `0x020FF368` ... `0x02100CD0` | ov02 | six `MenuScene` subclasses (front end) |
-| `0x020EF85C` | ov03 | one scene class |
-| `0x020E8468` + 52 subclasses | ov04 | `CutsceneScene` and one class per cutscene |
-| `0x02108D58`, `0x02108E24` | ov07 | two `MenuScene` subclasses (character select, wishes) |
+| vtable | module | class | scenes |
+|---|---|---|---|
+| `0x02098BC0` | ARM9 | `SceneBase` | -- |
+| `0x020999AC` | ARM9 | `RootScene` | `0x01` (boot/root, no level) |
+| `0x0209910C` | ARM9 | `MenuScene` | base of all menu scenes |
+| `0x02099154` | ARM9 | `MenuScene` subclass | base of `FrontEndScene` and `WishesScene` |
+| `0x020F7D00` | ov00 | `RaceScene` | races `0x15`-`0x28`, `0x3D`-`0x50`, Wish Races `0x8B`-`0x8E`, DK Island `0xC0`-`0xC3`, `0xC8`-`0xCB` |
+| `0x020F84FC` | ov00 | `AltRaceScene` | `0x51`-`0x64`, battles `0x80`-`0x83`, DK Island `0xC4`-`0xC7` |
+| `0x020F88A8` | ov00 | `BalloonChallengeScene` | `0x29`-`0x3C` and the cut reverse challenges `0x65`-`0x78` |
+| `0x020F5F94` | ov01 | `HubScene` | hubs `0x79`-`0x7F` |
+| `0x020EF85C` | ov03 | `BossScene` | boss races `0x84`-`0x89` |
+| `0x020FF368` | ov02 | `EsrbScene` | `0xCC` |
+| `0x021003B8` | ov02 | `MultiplayerMenuScene` | `0x0A`-`0x0D`, `0x14` |
+| `0x021006D4` | ov02 | `TrackEditorScene` | `0x8A` |
+| `0x02100CD0` | ov02 | `FrontEndScene` | `0x09` (main menu) |
+| `0x020FF4D0`, `0x020FFC6C` | ov02 | menu scenes | probably track select `0x12` / results `0x13` |
+| `0x020E8468` + 52 subclasses | ov04 | `CutsceneScene`, `Cut<Name>` | every cutscene `0x90`-`0xBF`, `0xCD`-`0xD0` |
+| `0x02108E24` | ov07 | `CharacterSelectScene` | `0x0E` |
+| `0x02108D58` | ov07 | `WishesScene` | `0x11` |
+
+The race, hub and boss scenes are defined in ARM9 but their classes live
+in overlays 0, 1 and 3 (the ARM9 creators call the overlay constructor),
+so the scene table also tells which overlay each gameplay scene needs.
+`AltRaceScene` covers a second set of the 20 tracks plus the battle
+arenas and one DK Island variant; which game mode that is (e.g.
+multiplayer or time trial) is not settled yet.
 
 Scene changes go through `Game_RequestScene(id)`; `Game_ChangeScene`
 applies the request (memory/asset reset, then the new scene's first

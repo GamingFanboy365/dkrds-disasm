@@ -44,7 +44,7 @@ ov02_func_020f8ef4: @ 0x020f8ef4
 	ldr r3, ov02_data_020f9190 @ =0x021038ac
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 	ldr r0, ov02_data_020f9194 @ =0x00000d84
 	ldr r1, [r4, r0]
 	cmp r1, #0
@@ -399,7 +399,7 @@ ov02_func_020f91ec: @ 0x020f91ec
 	bne .Lov02_020f9206
 	ldr r3, ov02_data_020f920c @ =0x0210389c
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 	ldr r0, ov02_data_020f9208 @ =0x00001421
 	movs r1, #1
 	strb r1, [r4, r0]
@@ -1636,7 +1636,7 @@ ov02_func_020f9adc: @ 0x020f9adc
 	ldr r3, ov02_data_020f9b6c @ =0x0210386c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 	add sp, #0x10
 	pop {r4, pc}
 .Lov02_020f9b4c:
@@ -1828,7 +1828,7 @@ ov02_func_020f9c8c: @ 0x020f9c8c
 	ldr r3, ov02_data_020f9d40 @ =0x02103934
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl FrontEnd_SetState
+	bl TrackEditorScene_SetState
 	b .Lov02_020f9d32
 .Lov02_020f9cb6:
 	cmp r2, #0xfd
@@ -2011,14 +2011,14 @@ ov02_func_020f9e10: @ 0x020f9e10
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov02_func_020f9e1c
-ov02_func_020f9e1c: @ 0x020f9e1c
+	thumb_func_start TrackEditorScene_Create
+TrackEditorScene_Create: @ 0x020f9e1c
 	push {r3, lr}
 	ldr r0, ov02_data_020f9e30 @ =0x00001484
 	bl operator_new
 	cmp r0, #0
 	beq .Lov02_020f9e2c
-	bl ov02_func_020f5c48
+	bl TrackEditorScene_Ctor
 .Lov02_020f9e2c:
 	pop {r3, pc}
 	.byte 0xc0, 0x46

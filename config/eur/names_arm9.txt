@@ -536,7 +536,12 @@
 0x020417d4 SceneBase_Shutdown
 0x020417d8 SceneBase_OnVCount
 0x0204579c MenuScene_OnVBlank
-0x020474bc GameScene_DeletingDtor
-0x02047560 GameScene_OnVBlank
-0x0204757c GameScene_Update
-0x02048670 GameScene_Dtor
+0x020474bc RootScene_DeletingDtor
+0x02047560 RootScene_OnVBlank
+0x0204757c RootScene_Update
+0x02048670 RootScene_Dtor
+# propagated from usa arm9 by fingerprint
+0x0204871c RootScene_Create
+0x02048a3c BossScene_Create
+0x02054b40 HubScene_Create
+0x02054b54 RaceScene_Create

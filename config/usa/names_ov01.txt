@@ -1,0 +1,7 @@
+# <address> <name>
+# gameplay scene classes (scene table -> creator -> class)
+0x020e2cb8 HubScene_Dtor        # vtable 0x020F5F94: hubs 0x79-0x7F (created from ARM9)
+0x020e2dd0 HubScene_DeletingDtor
+0x020e2844 HubScene_Update
+0x020e2c98 HubScene_OnVBlank
+0x020e2200 HubScene_Ctor

@@ -1,0 +1,7 @@
+# propagated from usa ov07 by fingerprint
+0x0210471c WishesScene_Dtor
+0x02104760 WishesScene_DeletingDtor
+0x021098a8 CharacterSelectScene_Ctor
+0x021098fc CharacterSelectScene_Dtor
+0x02109994 CharacterSelectScene_DeletingDtor
+0x0210a218 CharacterSelectScene_Create

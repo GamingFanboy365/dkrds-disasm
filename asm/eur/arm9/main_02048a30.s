@@ -9,8 +9,8 @@ func_02048a30: @ 0x02048a30
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_02048a3c
-func_02048a3c: @ 0x02048a3c
+	thumb_func_start BossScene_Create
+BossScene_Create: @ 0x02048a3c
 	push {r3, lr}
 	ldr r0, data_02048a50 @ =0x00000738
 	bl operator_new
