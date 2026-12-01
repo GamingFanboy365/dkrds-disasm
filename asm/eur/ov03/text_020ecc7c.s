@@ -2800,11 +2800,11 @@ ov03_func_020ee068: @ 0x020ee068
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x90
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x9c
 	movs r1, #1
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x9c
 	bl func_02013ee8
@@ -2828,11 +2828,11 @@ ov03_func_020ee0a4: @ 0x020ee0a4
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x90
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x9c
 	movs r1, #1
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x9c
 	bl func_02013ee8
@@ -3193,7 +3193,7 @@ ov03_func_020ee384: @ 0x020ee384
 	ldr r0, [r4, #0x6c]
 	adds r2, r1, #0
 	movs r3, #0
-	bl func_02012fb0
+	bl Sprite_SetAffine
 .Lov03_020ee396:
 	add sp, #8
 	pop {r4, pc}
@@ -3950,7 +3950,7 @@ ov03_func_020ee894: @ 0x020ee894
 	adds r1, r7, #0
 	adds r2, r7, #0
 	movs r3, #0
-	bl func_02012fb0
+	bl Sprite_SetAffine
 	movs r1, #0x36
 	lsls r1, r1, #4
 	ldr r2, [r5, r1]
@@ -3978,7 +3978,7 @@ ov03_func_020ee894: @ 0x020ee894
 	ldr r0, [r5, #0x6c]
 	adds r2, r1, #0
 	movs r3, #0
-	bl func_02012fb0
+	bl Sprite_SetAffine
 .Lov03_020ee93a:
 	pop {r3, r4, r5, r6, r7, pc}
 ov03_data_020ee93c: @ 0x020ee93c
@@ -4509,10 +4509,10 @@ ov03_func_020eec90: @ 0x020eec90
 	ldr r0, [r4, #0x64]
 	lsls r1, r1, #0xc
 	movs r3, #0
-	bl func_02012fb0
+	bl Sprite_SetAffine
 	adds r0, r4, #0
 	adds r0, #0x90
-	bl func_02013ef8
+	bl SpriteList_Update
 	adds r0, r4, #0
 	bl ov03_func_020ee9c4
 	pop {r4, pc}
@@ -5229,7 +5229,7 @@ ov03_func_020ef274: @ 0x020ef274
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x54
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x84
 	bl func_02004d8c
@@ -5252,7 +5252,7 @@ ov03_func_020ef2a4: @ 0x020ef2a4
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x54
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x84
 	bl func_02004d8c

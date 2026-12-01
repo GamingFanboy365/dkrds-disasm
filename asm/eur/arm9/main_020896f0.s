@@ -7644,11 +7644,11 @@ data_020952f0: @ 0x020952f0
 	.word func_0200fb44, func_0200f898, 0x00000000, func_0200f95c
 	.word 0x00000000, 0x00000000
 data_02095318: @ 0x02095318
-	.word func_02012d08, func_02012da4, func_02013ec0, func_020132a0
-	.word func_02013eb4, 0x00000000, 0x00000000
+	.word func_02012d08, Sprite_DeletingDtor, func_02013ec0, Sprite_SetPosition
+	.word Sprite_Remove, 0x00000000, 0x00000000
 data_02095334: @ 0x02095334
 	.word func_02014f64, func_02014fe8, func_020154ac, func_020151a0
-	.word func_02013eb4, func_0201529c, func_02015478, func_020154c4
+	.word Sprite_Remove, func_0201529c, func_02015478, func_020154c4
 	.word func_02015510, 0x00000000, 0x00000000
 data_02095360: @ 0x02095360
 	.word func_0201568c, func_02015670, func_02015654, func_02015638

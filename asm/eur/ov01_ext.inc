@@ -198,15 +198,15 @@
 	.thumb_set func_02012f20, 0x02012f21
 	.thumb_set Sprite_SetFlags, 0x02012f31
 	.thumb_set func_02012f80, 0x02012f81
-	.thumb_set func_02012fb0, 0x02012fb1
+	.thumb_set Sprite_SetAffine, 0x02012fb1
 	.thumb_set func_0201319c, 0x0201319d
 	.thumb_set func_0201323c, 0x0201323d
 	.thumb_set func_02013548, 0x02013549
-	.thumb_set func_02013edc, 0x02013edd
+	.thumb_set SpriteList_Init, 0x02013edd
 	.thumb_set func_02013ee8, 0x02013ee9
-	.thumb_set func_02013ef8, 0x02013ef9
+	.thumb_set SpriteList_Update, 0x02013ef9
 	.thumb_set func_02013f48, 0x02013f49
-	.thumb_set func_02013f88, 0x02013f89
+	.thumb_set SpriteList_RemoveAll, 0x02013f89
 	.thumb_set func_02013fcc, 0x02013fcd
 	.thumb_set SpriteList_Add, 0x020140dd
 	.thumb_set func_02014234, 0x02014235
@@ -244,7 +244,7 @@
 	.thumb_set func_02017620, 0x02017621
 	.thumb_set func_02017df8, 0x02017df9
 	.thumb_set func_02017e74, 0x02017e75
-	.thumb_set func_02017e9c, 0x02017e9d
+	.thumb_set Vram_AssignBanks, 0x02017e9d
 	.thumb_set func_02017f3c, 0x02017f3d
 	.thumb_set func_02018538, 0x02018539
 	.thumb_set func_02018568, 0x02018569
@@ -595,7 +595,7 @@
 	.set FX_Mul32x64c, 0x02071144
 	.type FX_Mul32x64c, %function
 	.thumb_set func_020712e4, 0x020712e5
-	.thumb_set func_02071330, 0x02071331
+	.thumb_set GXS_SetGraphicsMode, 0x02071331
 	.thumb_set G2x_SetBlendAlpha_, 0x020721ad
 	.thumb_set G2x_SetBlendBrightness_, 0x020721c9
 	.thumb_set G2x_ChangeBlendBrightness_, 0x02072219

@@ -2280,7 +2280,7 @@ data_0201519c: @ 0x0201519c
 func_020151a0: @ 0x020151a0
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
-	bl func_020132a0
+	bl Sprite_SetPosition
 	ldr r0, [r5, #0x50]
 	ldr r1, [r5, #0x34]
 	ldr r0, [r0, #8]
@@ -8799,8 +8799,8 @@ func_02017e74: @ 0x02017e74
 data_02017e98: @ 0x02017e98
 	.word 0x020b3f74
 
-	thumb_func_start func_02017e9c
-func_02017e9c: @ 0x02017e9c
+	thumb_func_start Vram_AssignBanks
+Vram_AssignBanks: @ 0x02017e9c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -8823,39 +8823,39 @@ func_02017e9c: @ 0x02017e9c
 	.short 0x0050 @ case 8 -> .L02017f04
 .L02017ec4:
 	adds r0, r4, #0
-	bl func_02071790
+	bl GX_SetBankForTex
 	b .L02017f0a
 .L02017ecc:
 	adds r0, r4, #0
-	bl func_020718a0
+	bl GX_SetBankForTexPltt
 	b .L02017f0a
 .L02017ed4:
 	adds r0, r4, #0
-	bl func_0207145c
+	bl GX_SetBankForBG
 	b .L02017f0a
 .L02017edc:
 	adds r0, r4, #0
-	bl func_02071a4c
+	bl GX_SetBankForSubBG
 	b .L02017f0a
 .L02017ee4:
 	adds r0, r4, #0
-	bl func_020715c0
+	bl GX_SetBankForOBJ
 	b .L02017f0a
 .L02017eec:
 	adds r0, r4, #0
-	bl func_02071aac
+	bl GX_SetBankForSubOBJ
 	b .L02017f0a
 .L02017ef4:
 	adds r0, r4, #0
-	bl func_02071a38
+	bl GX_SetBankForLCDC
 	b .L02017f0a
 .L02017efc:
 	adds r0, r4, #0
-	bl func_02071724
+	bl GX_SetBankForOBJExtPltt
 	b .L02017f0a
 .L02017f04:
 	adds r0, r4, #0
-	bl func_02071b44
+	bl GX_SetBankForSubOBJExtPltt
 .L02017f0a:
 	ldr r0, data_02017f30 @ =0x020b3f70
 	lsls r5, r5, #3
@@ -8942,38 +8942,38 @@ func_02017f80: @ 0x02017f80
 .L02017f9c:
 	movs r0, #0
 	movs r1, #0xe
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #0
 	movs r1, #7
 	bl func_02017f3c
 	movs r0, #4
 	movs r1, #0x20
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
 	bl func_02017f3c
 	movs r0, #1
 	movs r1, #0x10
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #1
 	movs r1, #4
 	bl func_02017f3c
 	movs r0, #7
 	movs r1, #0x40
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #7
 	movs r1, #9
 	bl func_02017f3c
 	movs r0, #3
 	movs r1, #0x80
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #3
 	movs r1, #5
 	bl func_02017f3c
 	movs r0, #5
 	adds r1, r0, #0
 	adds r1, #0xfb
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
 	bl func_02017f3c
@@ -8981,32 +8981,32 @@ func_02017f80: @ 0x02017f80
 .L02018000:
 	movs r0, #0
 	movs r1, #3
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #0
 	movs r1, #0xa
 	bl func_02017f3c
 	movs r0, #4
 	movs r1, #0x10
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
 	bl func_02017f3c
 	movs r0, #1
 	movs r1, #0x20
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #1
 	movs r1, #4
 	bl func_02017f3c
 	movs r0, #7
 	movs r1, #0x40
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #7
 	movs r1, #9
 	bl func_02017f3c
 	movs r0, #5
 	adds r1, r0, #0
 	adds r1, #0xfb
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
 	bl func_02017f3c
@@ -9014,50 +9014,50 @@ func_02017f80: @ 0x02017f80
 .L02018054:
 	movs r0, #0
 	movs r1, #1
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #0
 	movs r1, #0xa
 	bl func_02017f3c
 	movs r0, #2
 	adds r1, r0, #0
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #2
 	movs r1, #5
 	bl func_02017f3c
 	movs r0, #3
 	movs r1, #4
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #3
 	movs r1, #5
 	bl func_02017f3c
 	movs r0, #4
 	movs r1, #0x10
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
 	bl func_02017f3c
 	movs r0, #5
 	movs r1, #8
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
 	bl func_02017f3c
 	movs r0, #1
 	movs r1, #0x20
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #1
 	movs r1, #4
 	bl func_02017f3c
 	movs r0, #7
 	movs r1, #0x40
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #7
 	movs r1, #9
 	bl func_02017f3c
 	movs r0, #8
 	adds r1, r0, #0
 	adds r1, #0xf8
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #8
 	movs r1, #9
 	bl func_02017f3c

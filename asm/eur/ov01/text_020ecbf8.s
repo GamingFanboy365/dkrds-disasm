@@ -188,7 +188,7 @@ ov01_func_020ecd24: @ 0x020ecd24
 	lsls r0, r0, #6
 	adds r0, r4, r0
 	movs r1, #1
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	movs r0, #0xf6
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -264,7 +264,7 @@ ov01_func_020ecdcc: @ 0x020ecdcc
 	lsls r0, r0, #6
 	adds r0, r4, r0
 	movs r1, #1
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	movs r0, #0xf6
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -934,7 +934,7 @@ ov01_func_020ed0d8: @ 0x020ed0d8
 	movs r0, #5
 	lsls r0, r0, #6
 	adds r0, r5, r0
-	bl func_02013ef8
+	bl SpriteList_Update
 	add sp, #0x24
 	pop {r4, r5, r6, r7, pc}
 ov01_data_020ed3a8: @ 0x020ed3a8
@@ -1106,7 +1106,7 @@ ov01_func_020ed3cc: @ 0x020ed3cc
 	movs r0, #5
 	lsls r0, r0, #6
 	adds r0, r4, r0
-	bl func_02013ef8
+	bl SpriteList_Update
 	add sp, #0x20
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -1477,7 +1477,7 @@ ov01_func_020ed710: @ 0x020ed710
 	movs r0, #5
 	lsls r0, r0, #6
 	adds r0, r5, r0
-	bl func_02013ef8
+	bl SpriteList_Update
 	add sp, #0x24
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -1534,7 +1534,7 @@ ov01_func_020ed83c: @ 0x020ed83c
 	subs r0, #0xe8
 	adds r0, r4, r0
 	movs r1, #1
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	movs r0, #0x4b
 	movs r2, #0
 	lsls r0, r0, #2

@@ -196,7 +196,7 @@ ov02_func_020e4c70: @ 0x020e4c70
 	orrs r0, r1
 	str r0, [r2]
 	movs r0, #5
-	bl func_02071330
+	bl GXS_SetGraphicsMode
 	ldr r2, ov02_data_020e4cec @ =0x04001000
 	ldr r0, ov02_data_020e4ce4 @ =0xffffe0ff
 	ldr r1, [r2]
@@ -5179,7 +5179,7 @@ ov02_func_020e7a34: @ 0x020e7a34
 	orrs r0, r1
 	str r0, [r2]
 	movs r0, #0
-	bl func_02071330
+	bl GXS_SetGraphicsMode
 	ldr r2, ov02_data_020e7a94 @ =0x04001000
 	ldr r0, ov02_data_020e7a90 @ =0xffffe0ff
 	ldr r1, [r2]
@@ -7384,7 +7384,7 @@ ov02_func_020e8800: @ 0x020e8800
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl func_02012fb0
+	bl Sprite_SetAffine
 	adds r0, r7, #0
 	adds r0, #0xa8
 	movs r1, #1
@@ -7492,7 +7492,7 @@ ov02_data_020e8b70: @ 0x020e8b70
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl func_02012fb0
+	bl Sprite_SetAffine
 	adds r0, r5, r6
 	adds r0, #0xac
 	movs r1, #1

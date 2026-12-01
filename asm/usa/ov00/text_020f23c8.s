@@ -8422,7 +8422,7 @@ ov00_func_020f6278: @ 0x020f6278
 	ldr r0, [r5, r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl func_02012fb4
+	bl Sprite_SetAffine
 	cmp r4, #1
 	bne .Lov00_020f6362
 	movs r0, #0x61

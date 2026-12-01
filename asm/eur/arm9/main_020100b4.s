@@ -4877,7 +4877,7 @@ func_02012c28: @ 0x02012c28
 	adds r0, r4, #0
 	adds r2, r1, #0
 	strh r3, [r4, #0x2e]
-	bl func_02012fb0
+	bl Sprite_SetAffine
 	movs r0, #0x80
 	strb r0, [r4, #0x1f]
 	bl func_02014e38
@@ -4933,7 +4933,7 @@ func_02012c98: @ 0x02012c98
 	adds r0, r4, #0
 	adds r2, r1, #0
 	strh r3, [r4, #0x2e]
-	bl func_02012fb0
+	bl Sprite_SetAffine
 	movs r0, #0x80
 	strb r0, [r4, #0x1f]
 	bl func_02014e38
@@ -5040,8 +5040,8 @@ func_02012d08: @ 0x02012d08
 data_02012da0: @ 0x02012da0
 	.word data_02095318
 
-	thumb_func_start func_02012da4
-func_02012da4: @ 0x02012da4
+	thumb_func_start Sprite_DeletingDtor
+Sprite_DeletingDtor: @ 0x02012da4
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, data_02012e44 @ =0x02095318
@@ -5336,8 +5336,8 @@ func_02012fa0: @ 0x02012fa0
 	ldrb r0, [r0]
 	pop {r3, pc}
 
-	thumb_func_start func_02012fb0
-func_02012fb0: @ 0x02012fb0
+	thumb_func_start Sprite_SetAffine
+Sprite_SetAffine: @ 0x02012fb0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #0x14
@@ -5474,8 +5474,8 @@ func_0201303c: @ 0x0201303c
 .L0201309a:
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0201309c
-func_0201309c: @ 0x0201309c
+	thumb_func_start Sprite_IsRemoved
+Sprite_IsRemoved: @ 0x0201309c
 	ldr r1, [r0, #0x3c]
 	movs r0, #2
 	lsls r0, r0, #0xc
@@ -5758,15 +5758,15 @@ func_0201323c: @ 0x0201323c
 .L0201329e:
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_020132a0
-func_020132a0: @ 0x020132a0
+	thumb_func_start Sprite_SetPosition
+Sprite_SetPosition: @ 0x020132a0
 	str r1, [r0, #0x30]
 	str r2, [r0, #0x34]
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020132a8
-func_020132a8: @ 0x020132a8
+	thumb_func_start Sprite_Update
+Sprite_Update: @ 0x020132a8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	adds r5, r0, #0
@@ -6146,7 +6146,7 @@ func_02013548: @ 0x02013548
 	adds r0, r5, #0
 	bl Sprite_SetFlags
 	adds r0, r5, #0
-	bl func_020132a8
+	bl Sprite_Update
 	adds r0, r5, #0
 	ldr r3, [r0]
 	ldr r1, [sp, #0x14]
@@ -6203,12 +6203,12 @@ func_020135a8: @ 0x020135a8
 	ldr r1, [sp, #8]
 	ldr r2, [sp, #0x38]
 	adds r0, r5, #0
-	bl func_02012fb0
+	bl Sprite_SetAffine
 	ldr r1, [sp, #0x40]
 	adds r0, r5, #0
 	bl Sprite_SetFlags
 	adds r0, r5, #0
-	bl func_020132a8
+	bl Sprite_Update
 	adds r0, r5, #0
 	ldr r3, [r0]
 	ldr r1, [sp, #0x20]
@@ -7403,8 +7403,8 @@ func_02013e78: @ 0x02013e78
 	bl func_02014c80
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_02013eb4
-func_02013eb4: @ 0x02013eb4
+	thumb_func_start Sprite_Remove
+Sprite_Remove: @ 0x02013eb4
 	ldr r3, data_02013ebc @ =0x02012f31
 	movs r1, #2
 	lsls r1, r1, #0xc
@@ -7433,8 +7433,8 @@ func_02013ec4: @ 0x02013ec4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02013edc
-func_02013edc: @ 0x02013edc
+	thumb_func_start SpriteList_Init
+SpriteList_Init: @ 0x02013edc
 	movs r1, #0
 	str r1, [r0]
 	str r1, [r0, #4]
@@ -7455,8 +7455,8 @@ func_02013ef4: @ 0x02013ef4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02013ef8
-func_02013ef8: @ 0x02013ef8
+	thumb_func_start SpriteList_Update
+SpriteList_Update: @ 0x02013ef8
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r4, [r6]
@@ -7464,14 +7464,14 @@ func_02013ef8: @ 0x02013ef8
 	beq .L02013f46
 .L02013f02:
 	adds r0, r4, #0
-	bl func_0201309c
+	bl Sprite_IsRemoved
 	cmp r0, #0
 	bne .L02013f12
 	adds r0, r4, #0
-	bl func_020132a8
+	bl Sprite_Update
 .L02013f12:
 	adds r0, r4, #0
-	bl func_0201309c
+	bl Sprite_IsRemoved
 	cmp r0, #0
 	bne .L02013f26
 	adds r0, r4, #0
@@ -7509,7 +7509,7 @@ func_02013f48: @ 0x02013f48
 	beq .L02013f86
 .L02013f52:
 	adds r0, r4, #0
-	bl func_0201309c
+	bl Sprite_IsRemoved
 	cmp r0, #0
 	bne .L02013f66
 	adds r0, r4, #0
@@ -7538,8 +7538,8 @@ func_02013f48: @ 0x02013f48
 .L02013f86:
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_02013f88
-func_02013f88: @ 0x02013f88
+	thumb_func_start SpriteList_RemoveAll
+SpriteList_RemoveAll: @ 0x02013f88
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r4, [r5]
@@ -7558,7 +7558,7 @@ func_02013f88: @ 0x02013f88
 	cmp r6, #0
 	beq .L02013fac
 	adds r0, r5, #0
-	bl func_02013ef8
+	bl SpriteList_Update
 .L02013fac:
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00

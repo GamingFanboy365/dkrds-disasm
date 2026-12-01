@@ -835,9 +835,9 @@ ov02_func_020f9520: @ 0x020f9520
 	sub sp, #0x18
 	adds r5, r0, #0
 	movs r0, #0
-	bl func_02071a4c
+	bl GX_SetBankForSubBG
 	movs r0, #4
-	bl func_02071a38
+	bl GX_SetBankForLCDC
 	ldr r0, ov02_data_020f967c @ =0x0000141c
 	movs r6, #0
 	ldr r0, [r5, r0]
@@ -984,9 +984,9 @@ ov02_func_020f9520: @ 0x020f9520
 	adds r0, r5, #0
 	bl ov02_func_020f7074
 	movs r0, #0
-	bl func_02071a38
+	bl GX_SetBankForLCDC
 	movs r0, #4
-	bl func_02071a4c
+	bl GX_SetBankForSubBG
 	movs r0, #0xf6
 	lsls r0, r0, #2
 	adds r0, r5, r0
@@ -1712,7 +1712,7 @@ ov02_func_020f9b70: @ 0x020f9b70
 	ldr r0, [r5, r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl func_02012fb0
+	bl Sprite_SetAffine
 .Lov02_020f9bd0:
 	add r0, sp, #4
 	str r0, [sp]

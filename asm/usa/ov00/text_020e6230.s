@@ -2804,7 +2804,7 @@ ov00_func_020e76b4: @ 0x020e76b4
 	ldr r1, [r1]
 	movs r3, #0
 	adds r2, r1, #0
-	bl func_02012fb4
+	bl Sprite_SetAffine
 .Lov00_020e7732:
 	movs r6, #0
 	adds r4, r5, #0
@@ -2853,7 +2853,7 @@ ov00_func_020e76b4: @ 0x020e76b4
 	blx r1
 	adds r5, #0xf8
 	adds r0, r5, #0
-	bl func_02013efc
+	bl SpriteList_Update
 .Lov00_020e7792:
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}

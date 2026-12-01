@@ -1590,7 +1590,7 @@ ov00_func_020f18b4: @ 0x020f18b4
 	ldr r0, ov00_data_020f1a28 @ =0x000005c8
 	movs r1, #1
 	adds r0, r4, r0
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	bl func_02056e7c
 	cmp r0, #0
 	beq .Lov00_020f18f2
@@ -1779,7 +1779,7 @@ ov00_func_020f1a68: @ 0x020f1a68
 	ldr r0, ov00_data_020f1be0 @ =0x000005c8
 	movs r1, #1
 	adds r0, r4, r0
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	bl func_02056e7c
 	cmp r0, #0
 	beq .Lov00_020f1aa6
@@ -3315,7 +3315,7 @@ ov00_func_020f2c54: @ 0x020f2c54
 	bl func_02019008
 	ldr r0, ov00_data_020f2fc0 @ =0x000005c8
 	adds r0, r5, r0
-	bl func_02013edc
+	bl SpriteList_Init
 	ldr r1, ov00_data_020f2fc4 @ =0x000005d8
 	movs r2, #0
 	str r2, [r5, r1]
@@ -3364,38 +3364,38 @@ ov00_func_020f2c54: @ 0x020f2c54
 	bl func_02017df8
 	movs r0, #2
 	movs r1, #1
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #2
 	movs r1, #5
 	bl func_02017f3c
 	movs r0, #4
 	movs r1, #0x20
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
 	bl func_02017f3c
 	movs r0, #3
 	movs r1, #4
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #3
 	movs r1, #5
 	bl func_02017f3c
 	movs r0, #5
 	adds r1, r0, #0
 	adds r1, #0xfb
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
 	bl func_02017f3c
 	movs r0, #0
 	movs r1, #0xa
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #0
 	movs r1, #8
 	bl func_02017f3c
 	movs r0, #1
 	movs r1, #0x10
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #1
 	movs r1, #4
 	bl func_02017f3c
@@ -3577,7 +3577,7 @@ ov00_func_020f2c54: @ 0x020f2c54
 	bics r1, r2
 	strh r1, [r0, #2]
 	movs r0, #0
-	bl func_02071330
+	bl GXS_SetGraphicsMode
 	ldr r0, ov00_data_020f303c @ =0x00000668
 	movs r1, #0x56
 	adds r0, r5, r0
@@ -4498,7 +4498,7 @@ ov00_func_020f34a0: @ 0x020f34a0
 	b .Lov00_020f367e
 .Lov00_020f3678:
 	adds r0, r4, r0
-	bl func_02013ef8
+	bl SpriteList_Update
 .Lov00_020f367e:
 	ldr r0, ov00_data_020f36dc @ =0x020d3584
 	movs r1, #0
@@ -5776,7 +5776,7 @@ ov00_func_020f3fd4: @ 0x020f3fd4
 	ldr r0, ov00_data_020f4104 @ =0x000005c8
 	movs r1, #1
 	adds r0, r4, r0
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	bl func_02014afc
 	bl func_02017e74
 	movs r0, #0
@@ -5956,7 +5956,7 @@ ov00_func_020f4118: @ 0x020f4118
 	ldr r0, ov00_data_020f42a0 @ =0x000005c8
 	movs r1, #1
 	adds r0, r4, r0
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	bl func_02014afc
 	bl func_02017e74
 	movs r0, #0
@@ -6819,13 +6819,13 @@ ov00_func_020f4674: @ 0x020f4674
 	ldr r0, [r4, #0xc]
 	adds r2, r1, #0
 	movs r3, #0
-	bl func_02012fb0
+	bl Sprite_SetAffine
 	movs r1, #2
 	lsls r1, r1, #0xa
 	ldr r0, [r4, #0x14]
 	adds r2, r1, #0
 	movs r3, #0
-	bl func_02012fb0
+	bl Sprite_SetAffine
 .Lov00_020f489c:
 	ldr r2, ov00_data_020f4a9c @ =0x020fb5e0
 	add r0, sp, #0x20

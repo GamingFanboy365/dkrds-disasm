@@ -4201,7 +4201,7 @@ ov05_func_0212f0e0: @ 0x0212f0e0
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_0212f130 @ =0x000001f3
-	bl func_02071a38
+	bl GX_SetBankForLCDC
 	movs r0, #0
 	ldr r1, ov05_data_0212f134 @ =0x06800000
 	ldr r2, ov05_data_0212f138 @ =0x00040000
@@ -4264,40 +4264,40 @@ ov05_func_0212f15c: @ 0x0212f15c
 	bl ov05_func_0212f0e0
 	ldr r0, ov05_data_0212f208 @ =0x0214a498
 	ldr r0, [r0]
-	bl func_0207145c
+	bl GX_SetBankForBG
 	ldr r0, ov05_data_0212f208 @ =0x0214a498
 	ldr r0, [r0, #4]
-	bl func_020715c0
+	bl GX_SetBankForOBJ
 	ldr r0, ov05_data_0212f208 @ =0x0214a498
 	ldr r0, [r0, #8]
-	bl func_02071684
+	bl GX_SetBankForBGExtPltt
 	ldr r0, ov05_data_0212f208 @ =0x0214a498
 	ldr r0, [r0, #0xc]
-	bl func_02071724
+	bl GX_SetBankForOBJExtPltt
 	ldr r0, ov05_data_0212f208 @ =0x0214a498
 	ldr r0, [r0, #0x10]
-	bl func_02071790
+	bl GX_SetBankForTex
 	ldr r0, ov05_data_0212f208 @ =0x0214a498
 	ldr r0, [r0, #0x14]
-	bl func_020718a0
+	bl GX_SetBankForTexPltt
 	ldr r0, ov05_data_0212f208 @ =0x0214a498
 	ldr r0, [r0, #0x18]
-	bl func_0207191c
+	bl GX_SetBankForClearImage
 	ldr r0, ov05_data_0212f208 @ =0x0214a498
 	ldr r0, [r0, #0x1c]
-	bl func_02071a4c
+	bl GX_SetBankForSubBG
 	ldr r0, ov05_data_0212f208 @ =0x0214a498
 	ldr r0, [r0, #0x20]
-	bl func_02071aac
+	bl GX_SetBankForSubOBJ
 	ldr r0, ov05_data_0212f208 @ =0x0214a498
 	ldr r0, [r0, #0x24]
-	bl func_02071af4
+	bl GX_SetBankForSubBGExtPltt
 	ldr r0, ov05_data_0212f208 @ =0x0214a498
 	ldr r0, [r0, #0x28]
-	bl func_02071b44
+	bl GX_SetBankForSubOBJExtPltt
 	ldr r0, ov05_data_0212f208 @ =0x0214a498
 	ldr r0, [r0, #0x30]
-	bl func_02071a38
+	bl GX_SetBankForLCDC
 	movs r0, #0
 	ldr r1, ov05_data_0212f20c @ =0x04000050
 	strh r0, [r1]
@@ -4390,7 +4390,7 @@ ov05_func_0212f234: @ 0x0212f234
 	ldr r1, ov05_data_0212f2b0 @ =0x0214a498
 	str r0, [r1, #0x30]
 	ldr r0, [r1, #0x2c]
-	bl func_020719dc
+	bl GX_SetBankForARM7
 	bl ov05_func_0212f0e0
 	add sp, #4
 	pop {pc}

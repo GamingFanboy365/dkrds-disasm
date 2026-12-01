@@ -5858,8 +5858,8 @@ data_0206fc38: @ 0x0206fc38
 data_0206fc3c: @ 0x0206fc3c
 	.word 0xfff0fff0
 
-	thumb_func_start func_0206fc40
-func_0206fc40: @ 0x0206fc40
+	thumb_func_start GXS_SetGraphicsMode
+GXS_SetGraphicsMode: @ 0x0206fc40
 	ldr r2, data_0206fc50 @ =0x04001000
 	movs r1, #7
 	ldr r3, [r2]
@@ -5946,8 +5946,8 @@ data_0206fcd0: @ 0x0206fcd0
 data_0206fcd4: @ 0x0206fcd4
 	.word 0x04000240
 
-	thumb_func_start func_0206fcd8
-func_0206fcd8: @ 0x0206fcd8
+	thumb_func_start GX_VRAMCNT_SetLCDC_
+GX_VRAMCNT_SetLCDC_: @ 0x0206fcd8
 	movs r1, #1
 	tst r1, r0
 	beq .L0206fce4
@@ -6032,8 +6032,8 @@ data_0206fd64: @ 0x0206fd64
 data_0206fd68: @ 0x0206fd68
 	.word 0x04000249
 
-	thumb_func_start func_0206fd6c
-func_0206fd6c: @ 0x0206fd6c
+	thumb_func_start GX_SetBankForBG
+GX_SetBankForBG: @ 0x0206fd6c
 	ldr r1, data_0206feac @ =0x020d8528
 	ldrh r3, [r1]
 	ldrh r2, [r1, #2]
@@ -6133,10 +6133,10 @@ data_0206fec4: @ 0x0206fec4
 data_0206fec8: @ 0x0206fec8
 	.word 0x04000244
 data_0206fecc: @ 0x0206fecc
-	.word func_0206fcd8
+	.word GX_VRAMCNT_SetLCDC_
 
-	thumb_func_start func_0206fed0
-func_0206fed0: @ 0x0206fed0
+	thumb_func_start GX_SetBankForOBJ
+GX_SetBankForOBJ: @ 0x0206fed0
 	ldr r1, data_0206ff78 @ =0x020d8528
 	ldrh r3, [r1]
 	ldrh r2, [r1, #4]
@@ -6233,10 +6233,10 @@ data_0206ff88: @ 0x0206ff88
 data_0206ff8c: @ 0x0206ff8c
 	.word 0x04000244
 data_0206ff90: @ 0x0206ff90
-	.word func_0206fcd8
+	.word GX_VRAMCNT_SetLCDC_
 
-	thumb_func_start func_0206ff94
-func_0206ff94: @ 0x0206ff94
+	thumb_func_start GX_SetBankForBGExtPltt
+GX_SetBankForBGExtPltt: @ 0x0206ff94
 	ldr r1, data_0207001c @ =0x020d8528
 	ldrh r3, [r1]
 	ldrh r2, [r1, #0xe]
@@ -6325,10 +6325,10 @@ data_02070028: @ 0x02070028
 data_0207002c: @ 0x0207002c
 	.word 0xbfffffff
 data_02070030: @ 0x02070030
-	.word func_0206fcd8
+	.word GX_VRAMCNT_SetLCDC_
 
-	thumb_func_start func_02070034
-func_02070034: @ 0x02070034
+	thumb_func_start GX_SetBankForOBJExtPltt
+GX_SetBankForOBJExtPltt: @ 0x02070034
 	ldr r1, data_0207008c @ =0x020d8528
 	ldrh r3, [r1]
 	ldrh r2, [r1, #0x10]
@@ -6386,10 +6386,10 @@ data_02070094: @ 0x02070094
 data_02070098: @ 0x02070098
 	.word 0x7fffffff
 data_0207009c: @ 0x0207009c
-	.word func_0206fcd8
+	.word GX_VRAMCNT_SetLCDC_
 
-	thumb_func_start func_020700a0
-func_020700a0: @ 0x020700a0
+	thumb_func_start GX_SetBankForTex
+GX_SetBankForTex: @ 0x020700a0
 	ldr r1, data_0207018c @ =0x020d8528
 	ldrh r3, [r1]
 	ldrh r2, [r1, #8]
@@ -6542,10 +6542,10 @@ data_020701a4: @ 0x020701a4
 data_020701a8: @ 0x020701a8
 	.word 0x04000242
 data_020701ac: @ 0x020701ac
-	.word func_0206fcd8
+	.word GX_VRAMCNT_SetLCDC_
 
-	thumb_func_start func_020701b0
-func_020701b0: @ 0x020701b0
+	thumb_func_start GX_SetBankForTexPltt
+GX_SetBankForTexPltt: @ 0x020701b0
 	ldr r1, data_02070218 @ =0x020d8528
 	ldrh r3, [r1]
 	ldrh r2, [r1, #0xa]
@@ -6617,10 +6617,10 @@ data_02070220: @ 0x02070220
 data_02070224: @ 0x02070224
 	.word 0x04000244
 data_02070228: @ 0x02070228
-	.word func_0206fcd8
+	.word GX_VRAMCNT_SetLCDC_
 
-	thumb_func_start func_0207022c
-func_0207022c: @ 0x0207022c
+	thumb_func_start GX_SetBankForClearImage
+GX_SetBankForClearImage: @ 0x0207022c
 	ldr r1, data_020702cc @ =0x020d8528
 	ldrh r3, [r1]
 	ldrh r2, [r1, #0xc]
@@ -6724,10 +6724,10 @@ data_020702e0: @ 0x020702e0
 data_020702e4: @ 0x020702e4
 	.word 0xffffbfff
 data_020702e8: @ 0x020702e8
-	.word func_0206fcd8
+	.word GX_VRAMCNT_SetLCDC_
 
-	thumb_func_start func_020702ec
-func_020702ec: @ 0x020702ec
+	thumb_func_start GX_SetBankForARM7
+GX_SetBankForARM7: @ 0x020702ec
 	ldr r1, data_02070338 @ =0x020d8528
 	ldrh r3, [r1]
 	ldrh r2, [r1, #6]
@@ -6777,10 +6777,10 @@ data_0207033c: @ 0x0207033c
 data_02070340: @ 0x02070340
 	.word 0x04000242
 data_02070344: @ 0x02070344
-	.word func_0206fcd8
+	.word GX_VRAMCNT_SetLCDC_
 
-	thumb_func_start func_02070348
-func_02070348: @ 0x02070348
+	thumb_func_start GX_SetBankForLCDC
+GX_SetBankForLCDC: @ 0x02070348
 	ldr r1, data_02070354 @ =0x020d8528
 	ldr r3, data_02070358 @ =0x0206fcd9
 	ldrh r2, [r1]
@@ -6790,10 +6790,10 @@ func_02070348: @ 0x02070348
 data_02070354: @ 0x02070354
 	.word 0x020d8528
 data_02070358: @ 0x02070358
-	.word func_0206fcd8
+	.word GX_VRAMCNT_SetLCDC_
 
-	thumb_func_start func_0207035c
-func_0207035c: @ 0x0207035c
+	thumb_func_start GX_SetBankForSubBG
+GX_SetBankForSubBG: @ 0x0207035c
 	ldr r1, data_020703a8 @ =0x020d8528
 	ldrh r3, [r1]
 	ldrh r2, [r1, #0x12]
@@ -6846,10 +6846,10 @@ data_020703b0: @ 0x020703b0
 data_020703b4: @ 0x020703b4
 	.word 0x04000248
 data_020703b8: @ 0x020703b8
-	.word func_0206fcd8
+	.word GX_VRAMCNT_SetLCDC_
 
-	thumb_func_start func_020703bc
-func_020703bc: @ 0x020703bc
+	thumb_func_start GX_SetBankForSubOBJ
+GX_SetBankForSubOBJ: @ 0x020703bc
 	ldr r1, data_020703f4 @ =0x020d8528
 	ldrh r3, [r1]
 	ldrh r2, [r1, #0x14]
@@ -6888,10 +6888,10 @@ data_020703f8: @ 0x020703f8
 data_020703fc: @ 0x020703fc
 	.word 0x04000249
 data_02070400: @ 0x02070400
-	.word func_0206fcd8
+	.word GX_VRAMCNT_SetLCDC_
 
-	thumb_func_start func_02070404
-func_02070404: @ 0x02070404
+	thumb_func_start GX_SetBankForSubBGExtPltt
+GX_SetBankForSubBGExtPltt: @ 0x02070404
 	ldr r1, data_02070440 @ =0x020d8528
 	ldrh r3, [r1]
 	ldrh r2, [r1, #0x16]
@@ -6933,10 +6933,10 @@ data_02070448: @ 0x02070448
 data_0207044c: @ 0x0207044c
 	.word 0xbfffffff
 data_02070450: @ 0x02070450
-	.word func_0206fcd8
+	.word GX_VRAMCNT_SetLCDC_
 
-	thumb_func_start func_02070454
-func_02070454: @ 0x02070454
+	thumb_func_start GX_SetBankForSubOBJExtPltt
+GX_SetBankForSubOBJExtPltt: @ 0x02070454
 	ldr r1, data_02070494 @ =0x020d8528
 	ldrh r3, [r1]
 	ldrh r2, [r1, #0x18]
@@ -6980,10 +6980,10 @@ data_0207049c: @ 0x0207049c
 data_020704a0: @ 0x020704a0
 	.word 0x7fffffff
 data_020704a4: @ 0x020704a4
-	.word func_0206fcd8
+	.word GX_VRAMCNT_SetLCDC_
 
-	thumb_func_start func_020704a8
-func_020704a8: @ 0x020704a8
+	thumb_func_start GX_ResetBankFor_
+GX_ResetBankFor_: @ 0x020704a8
 	push {r4, lr}
 	ldrh r4, [r0]
 	movs r1, #0
@@ -6993,15 +6993,15 @@ func_020704a8: @ 0x020704a8
 	orrs r1, r4
 	strh r1, [r0]
 	adds r0, r4, #0
-	bl func_0206fcd8
+	bl GX_VRAMCNT_SetLCDC_
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_020704c4: @ 0x020704c4
 	.word 0x020d8528
 
-	thumb_func_start func_020704c8
-func_020704c8: @ 0x020704c8
+	thumb_func_start GX_ResetBankForOBJExtPltt
+GX_ResetBankForOBJExtPltt: @ 0x020704c8
 	movs r2, #1
 	lsls r2, r2, #0x1a
 	ldr r1, [r2]
@@ -7015,29 +7015,29 @@ func_020704c8: @ 0x020704c8
 data_020704dc: @ 0x020704dc
 	.word 0x7fffffff
 data_020704e0: @ 0x020704e0
-	.word func_020704a8
+	.word GX_ResetBankFor_
 data_020704e4: @ 0x020704e4
 	.word 0x020d8538
 
-	thumb_func_start func_020704e8
-func_020704e8: @ 0x020704e8
+	thumb_func_start GX_ResetBankForTex
+GX_ResetBankForTex: @ 0x020704e8
 	ldr r3, data_020704f0 @ =0x020704a9
 	ldr r0, data_020704f4 @ =0x020d8530
 	bx r3
 	.byte 0xc0, 0x46
 data_020704f0: @ 0x020704f0
-	.word func_020704a8
+	.word GX_ResetBankFor_
 data_020704f4: @ 0x020704f4
 	.word 0x020d8530
 
-	thumb_func_start func_020704f8
-func_020704f8: @ 0x020704f8
+	thumb_func_start GX_ResetBankForTexPltt
+GX_ResetBankForTexPltt: @ 0x020704f8
 	ldr r3, data_02070500 @ =0x020704a9
 	ldr r0, data_02070504 @ =0x020d8532
 	bx r3
 	.byte 0xc0, 0x46
 data_02070500: @ 0x02070500
-	.word func_020704a8
+	.word GX_ResetBankFor_
 data_02070504: @ 0x02070504
 	.word 0x020d8532
 
@@ -7048,7 +7048,7 @@ func_02070508: @ 0x02070508
 	bx r3
 	.byte 0xc0, 0x46
 data_02070510: @ 0x02070510
-	.word func_020704a8
+	.word GX_ResetBankFor_
 data_02070514: @ 0x02070514
 	.word 0x020d853a
 
@@ -7059,7 +7059,7 @@ func_02070518: @ 0x02070518
 	bx r3
 	.byte 0xc0, 0x46
 data_02070520: @ 0x02070520
-	.word func_020704a8
+	.word GX_ResetBankFor_
 data_02070524: @ 0x02070524
 	.word 0x020d853c
 
@@ -7078,7 +7078,7 @@ data_02070538: @ 0x02070538
 data_0207053c: @ 0x0207053c
 	.word 0x7fffffff
 data_02070540: @ 0x02070540
-	.word func_020704a8
+	.word GX_ResetBankFor_
 data_02070544: @ 0x02070544
 	.word 0x020d8540
 

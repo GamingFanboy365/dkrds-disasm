@@ -117,23 +117,23 @@ func_0201814c: @ 0x0201814c
 func_0201819c: @ 0x0201819c
 	push {r3, lr}
 	movs r0, #0
-	bl func_02071790
+	bl GX_SetBankForTex
 	movs r0, #0
-	bl func_020718a0
+	bl GX_SetBankForTexPltt
 	movs r0, #0
-	bl func_0207145c
+	bl GX_SetBankForBG
 	movs r0, #0
-	bl func_02071a4c
+	bl GX_SetBankForSubBG
 	movs r0, #0
-	bl func_020715c0
+	bl GX_SetBankForOBJ
 	movs r0, #0
-	bl func_02071aac
+	bl GX_SetBankForSubOBJ
 	movs r0, #0
-	bl func_02071724
+	bl GX_SetBankForOBJExtPltt
 	movs r0, #0
-	bl func_02071b44
+	bl GX_SetBankForSubOBJExtPltt
 	ldr r0, data_020181d8 @ =0x000001ff
-	bl func_02071a38
+	bl GX_SetBankForLCDC
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_020181d8: @ 0x020181d8
@@ -2051,7 +2051,7 @@ func_02018f0c: @ 0x02018f0c
 	str r0, [r2]
 	bl func_02071c08
 	movs r0, #4
-	bl func_02071a4c
+	bl GX_SetBankForSubBG
 	ldr r2, data_02018fb4 @ =0x0400100e
 	movs r0, #0x43
 	ldrh r1, [r2]
@@ -2072,7 +2072,7 @@ func_02018f0c: @ 0x02018f0c
 	strh r0, [r2]
 	bl func_02071bf8
 	movs r0, #8
-	bl func_02071aac
+	bl GX_SetBankForSubOBJ
 	movs r0, #1
 	lsls r0, r0, #0x1a
 	ldr r1, [r0]

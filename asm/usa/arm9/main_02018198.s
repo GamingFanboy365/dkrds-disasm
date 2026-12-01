@@ -1490,7 +1490,7 @@ func_02018c00: @ 0x02018c00
 	str r0, [r2]
 	bl func_02070518
 	movs r0, #4
-	bl func_0207035c
+	bl GX_SetBankForSubBG
 	ldr r2, data_02018ca8 @ =0x0400100e
 	movs r0, #0x43
 	ldrh r1, [r2]
@@ -1511,7 +1511,7 @@ func_02018c00: @ 0x02018c00
 	strh r0, [r2]
 	bl func_02070508
 	movs r0, #8
-	bl func_020703bc
+	bl GX_SetBankForSubOBJ
 	movs r0, #1
 	lsls r0, r0, #0x1a
 	ldr r1, [r0]

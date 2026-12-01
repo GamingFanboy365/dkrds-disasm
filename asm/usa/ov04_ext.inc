@@ -47,10 +47,10 @@
 	.thumb_set func_02011e14, 0x02011e15
 	.thumb_set Sprite_SetFlags, 0x02012f35
 	.thumb_set Sprite_ClearFlags, 0x02012f69
-	.thumb_set func_02013ee0, 0x02013ee1
-	.thumb_set func_02013eec, 0x02013eed
-	.thumb_set func_02013efc, 0x02013efd
-	.thumb_set func_02013f8c, 0x02013f8d
+	.thumb_set SpriteList_Init, 0x02013ee1
+	.thumb_set SpriteList_Dtor, 0x02013eed
+	.thumb_set SpriteList_Update, 0x02013efd
+	.thumb_set SpriteList_RemoveAll, 0x02013f8d
 	.thumb_set func_02013fb4, 0x02013fb5
 	.thumb_set SpriteList_AddAt, 0x02014239
 	.thumb_set func_0201495c, 0x0201495d
@@ -68,7 +68,7 @@
 	.thumb_set func_020172b4, 0x020172b5
 	.thumb_set func_02017aec, 0x02017aed
 	.thumb_set func_02017b68, 0x02017b69
-	.thumb_set func_02017b90, 0x02017b91
+	.thumb_set Vram_AssignBanks, 0x02017b91
 	.thumb_set func_02017c30, 0x02017c31
 	.thumb_set func_02017c74, 0x02017c75
 	.thumb_set func_0201822c, 0x0201822d
@@ -164,7 +164,7 @@
 	.set MTX_Concat43, 0x0206f03c
 	.type MTX_Concat43, %function
 	.thumb_set func_0206fbf4, 0x0206fbf5
-	.thumb_set func_0206fc40, 0x0206fc41
+	.thumb_set GXS_SetGraphicsMode, 0x0206fc41
 	.thumb_set func_0206fc78, 0x0206fc79
 	.thumb_set func_02071350, 0x02071351
 	.thumb_set func_02073154, 0x02073155

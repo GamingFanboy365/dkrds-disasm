@@ -2457,7 +2457,7 @@ data_02071e10: @ 0x02071e10
 	thumb_func_start func_02071e14
 func_02071e14: @ 0x02071e14
 	push {r3, lr}
-	bl func_020704c8
+	bl GX_ResetBankForOBJExtPltt
 	ldr r1, data_02071e38 @ =0x020d8544
 	cmp r0, #0
 	str r0, [r1, #8]
@@ -2532,7 +2532,7 @@ func_02071e88: @ 0x02071e88
 .L02071e9a:
 	ldr r0, data_02071eb0 @ =0x020d8544
 	ldr r0, [r0, #8]
-	bl func_02070034
+	bl GX_SetBankForOBJExtPltt
 	ldr r0, data_02071eb0 @ =0x020d8544
 	movs r1, #0
 	str r1, [r0, #8]
@@ -2600,7 +2600,7 @@ func_02071f04: @ 0x02071f04
 .L02071f16:
 	ldr r0, data_02071f2c @ =0x020d8544
 	ldr r0, [r0, #0x18]
-	bl func_02070454
+	bl GX_SetBankForSubOBJExtPltt
 	ldr r0, data_02071f2c @ =0x020d8544
 	movs r1, #0
 	str r1, [r0, #0x18]
@@ -2614,7 +2614,7 @@ data_02071f2c: @ 0x02071f2c
 	thumb_func_start func_02071f30
 func_02071f30: @ 0x02071f30
 	push {r3, lr}
-	bl func_020704e8
+	bl GX_ResetBankForTex
 	ldr r2, data_02071f58 @ =0x020d8560
 	movs r1, #6
 	str r0, [r2, #0x14]
@@ -2755,7 +2755,7 @@ func_02072028: @ 0x02072028
 .L0207203a:
 	ldr r0, data_02072054 @ =0x020d8560
 	ldr r0, [r0, #0x14]
-	bl func_020700a0
+	bl GX_SetBankForTex
 	ldr r0, data_02072054 @ =0x020d8560
 	movs r1, #0
 	str r1, [r0, #0x1c]
@@ -2771,7 +2771,7 @@ data_02072054: @ 0x02072054
 	thumb_func_start func_02072058
 func_02072058: @ 0x02072058
 	push {r3, lr}
-	bl func_020704f8
+	bl GX_ResetBankForTexPltt
 	ldr r1, data_02072070 @ =0x020d8560
 	str r0, [r1, #0xc]
 	asrs r0, r0, #4
@@ -2835,7 +2835,7 @@ func_020720bc: @ 0x020720bc
 .L020720ce:
 	ldr r0, data_020720e4 @ =0x020d8560
 	ldr r0, [r0, #0xc]
-	bl func_020701b0
+	bl GX_SetBankForTexPltt
 	ldr r0, data_020720e4 @ =0x020d8560
 	movs r1, #0
 	str r1, [r0, #0xc]

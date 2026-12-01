@@ -5083,7 +5083,7 @@ ov00_func_020ec98c: @ 0x020ec98c
 	bl func_02018cfc
 	ldr r0, ov00_data_020ecd28 @ =0x000005c8
 	adds r0, r4, r0
-	bl func_02013ee0
+	bl SpriteList_Init
 	ldr r0, ov00_data_020ecd2c @ =0x000005d4
 	adds r0, r4, r0
 	bl func_02004d88
@@ -5335,7 +5335,7 @@ ov00_func_020ecbbc: @ 0x020ecbbc
 	orrs r1, r2
 	strh r1, [r0, #6]
 	movs r0, #0
-	bl func_0206fc40
+	bl GXS_SetGraphicsMode
 	ldr r0, ov00_data_020ecda4 @ =0x04001000
 	ldr r1, ov00_data_020ecd88 @ =0xffffe0ff
 	ldr r2, [r0]
@@ -6257,7 +6257,7 @@ ov00_func_020ed12c: @ 0x020ed12c
 	b .Lov00_020ed35e
 .Lov00_020ed358:
 	adds r0, r5, r0
-	bl func_02013efc
+	bl SpriteList_Update
 .Lov00_020ed35e:
 	movs r0, #4
 	bl func_0203f8bc

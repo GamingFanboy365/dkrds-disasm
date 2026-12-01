@@ -3822,9 +3822,9 @@ ov05_func_0211ec24: @ 0x0211ec24
 	movs r0, #0
 	bl func_02071258
 	movs r0, #1
-	bl func_0207145c
+	bl GX_SetBankForBG
 	movs r0, #2
-	bl func_020715c0
+	bl GX_SetBankForOBJ
 	movs r0, #1
 	movs r1, #0
 	adds r2, r1, #0
@@ -3879,11 +3879,11 @@ ov05_func_0211ec24: @ 0x0211ec24
 	movs r2, #0x10
 	bl G2x_SetBlendBrightness_
 	movs r0, #0x80
-	bl func_02071a4c
+	bl GX_SetBankForSubBG
 	ldr r0, ov05_data_0211edfc @ =0x00000100
-	bl func_02071aac
+	bl GX_SetBankForSubOBJ
 	movs r0, #0
-	bl func_02071330
+	bl GXS_SetGraphicsMode
 	ldr r2, ov05_data_0211ee00 @ =0x04001000
 	ldr r1, [r2]
 	ldr r0, ov05_data_0211edc4 @ =0xffffe0ff

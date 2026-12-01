@@ -115,21 +115,21 @@
 	.thumb_set func_0206fb8c, 0x0206fb8d
 	.thumb_set func_0206fbb8, 0x0206fbb9
 	.thumb_set func_0206fbf4, 0x0206fbf5
-	.thumb_set func_0206fc40, 0x0206fc41
+	.thumb_set GXS_SetGraphicsMode, 0x0206fc41
 	.thumb_set func_0206fc54, 0x0206fc55
-	.thumb_set func_0206fd6c, 0x0206fd6d
-	.thumb_set func_0206fed0, 0x0206fed1
-	.thumb_set func_0206ff94, 0x0206ff95
-	.thumb_set func_02070034, 0x02070035
-	.thumb_set func_020700a0, 0x020700a1
-	.thumb_set func_020701b0, 0x020701b1
-	.thumb_set func_0207022c, 0x0207022d
-	.thumb_set func_020702ec, 0x020702ed
-	.thumb_set func_02070348, 0x02070349
-	.thumb_set func_0207035c, 0x0207035d
-	.thumb_set func_020703bc, 0x020703bd
-	.thumb_set func_02070404, 0x02070405
-	.thumb_set func_02070454, 0x02070455
+	.thumb_set GX_SetBankForBG, 0x0206fd6d
+	.thumb_set GX_SetBankForOBJ, 0x0206fed1
+	.thumb_set GX_SetBankForBGExtPltt, 0x0206ff95
+	.thumb_set GX_SetBankForOBJExtPltt, 0x02070035
+	.thumb_set GX_SetBankForTex, 0x020700a1
+	.thumb_set GX_SetBankForTexPltt, 0x020701b1
+	.thumb_set GX_SetBankForClearImage, 0x0207022d
+	.thumb_set GX_SetBankForARM7, 0x020702ed
+	.thumb_set GX_SetBankForLCDC, 0x02070349
+	.thumb_set GX_SetBankForSubBG, 0x0207035d
+	.thumb_set GX_SetBankForSubOBJ, 0x020703bd
+	.thumb_set GX_SetBankForSubBGExtPltt, 0x02070405
+	.thumb_set GX_SetBankForSubOBJExtPltt, 0x02070455
 	.thumb_set func_020705f4, 0x020705f5
 	.thumb_set func_02070604, 0x02070605
 	.thumb_set func_02070614, 0x02070615

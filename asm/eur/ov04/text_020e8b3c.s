@@ -35,7 +35,7 @@ ov04_func_020e8b3c: @ 0x020e8b3c
 	lsls r0, r0, #4
 	adds r0, r4, r0
 	movs r1, #1
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	movs r0, #0x52
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -389,7 +389,7 @@ ov04_func_020e93d0: @ 0x020e93d0
 	lsls r0, r0, #4
 	adds r0, r4, r0
 	movs r1, #1
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	movs r0, #0x52
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -425,7 +425,7 @@ ov04_func_020e9438: @ 0x020e9438
 	movs r0, #0x52
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02013edc
+	bl SpriteList_Init
 	adds r0, r4, #0
 	movs r1, #0
 	blx func_02041b70

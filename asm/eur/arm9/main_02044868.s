@@ -1642,7 +1642,7 @@ func_020453f4: @ 0x020453f4
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x28
-	bl func_02013edc
+	bl SpriteList_Init
 	adds r0, r4, #0
 	adds r0, #0x3c
 	bl func_0200ed14
@@ -1798,7 +1798,7 @@ func_02045538: @ 0x02045538
 	adds r4, #0x28
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
@@ -1945,32 +1945,32 @@ func_02045698: @ 0x02045698
 	bl func_02017df8
 	movs r0, #0
 	movs r1, #2
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #0
 	movs r1, #0xa
 	bl func_02017f3c
 	movs r0, #4
 	movs r1, #1
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
 	bl func_02017f3c
 	movs r0, #1
 	movs r1, #0x20
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #1
 	movs r1, #4
 	bl func_02017f3c
 	movs r0, #7
 	movs r1, #0x40
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #7
 	movs r1, #9
 	bl func_02017f3c
 	movs r0, #5
 	adds r1, r0, #0
 	adds r1, #0xfb
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
 	bl func_02017f3c
@@ -2028,7 +2028,7 @@ func_02045698: @ 0x02045698
 	ldr r0, data_02045794 @ =0x04000580
 	str r1, [r0]
 	movs r0, #5
-	bl func_02071330
+	bl GXS_SetGraphicsMode
 	ldr r2, data_02045798 @ =0x04001000
 	ldr r0, data_02045784 @ =0xffffe0ff
 	ldr r1, [r2]
@@ -2539,7 +2539,7 @@ func_02045ac0: @ 0x02045ac0
 	bl func_02013fb0
 	adds r0, r4, #0
 	adds r0, #0x28
-	bl func_02013ef8
+	bl SpriteList_Update
 	bl func_02014b3c
 	bl func_02014b8c
 	bl func_02014998
@@ -2547,7 +2547,7 @@ func_02045ac0: @ 0x02045ac0
 .L02045b6c:
 	adds r0, r4, #0
 	adds r0, #0x28
-	bl func_02013ef8
+	bl SpriteList_Update
 	bl func_02014b3c
 	bl func_02014b8c
 .L02045b7c:
@@ -5546,7 +5546,7 @@ func_020474bc: @ 0x020474bc
 	adds r0, r4, #0
 	adds r0, #0x28
 	movs r1, #1
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x5c
 	bl func_02004ed4
@@ -7463,12 +7463,12 @@ func_02048304: @ 0x02048304
 	adds r1, r7, #0
 	adds r2, r7, #0
 	lsrs r3, r3, #0x10
-	bl func_02012fb0
+	bl Sprite_SetAffine
 	ldr r0, [r4, #0x40]
 	adds r1, r7, #0
 	adds r2, r7, #0
 	movs r3, #0
-	bl func_02012fb0
+	bl Sprite_SetAffine
 	movs r0, #0x80
 	lsls r6, r0, #0xc
 	ldr r0, [r4, #0x40]
@@ -7620,7 +7620,7 @@ func_02048304: @ 0x02048304
 .L02048580:
 	adds r0, r4, #0
 	adds r0, #0x28
-	bl func_02013ef8
+	bl SpriteList_Update
 	bl func_02014b3c
 	bl func_02014b8c
 	adds r0, r4, #0
@@ -7788,7 +7788,7 @@ func_02048670: @ 0x02048670
 	adds r0, r4, #0
 	adds r0, #0x28
 	movs r1, #1
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x5c
 	bl func_02004ed4
@@ -7849,7 +7849,7 @@ func_0204871c: @ 0x0204871c
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x28
-	bl func_02013edc
+	bl SpriteList_Init
 	adds r0, r4, #0
 	adds r0, #0x5c
 	bl func_02004d78
@@ -8012,7 +8012,7 @@ func_0204871c: @ 0x0204871c
 	orrs r0, r1
 	str r0, [r2]
 	movs r0, #5
-	bl func_02071330
+	bl GXS_SetGraphicsMode
 	ldr r0, data_02048a1c @ =0x04001000
 	ldr r1, data_02048a14 @ =0xffffe0ff
 	ldr r2, [r0]
@@ -8048,41 +8048,41 @@ func_0204871c: @ 0x0204871c
 	str r0, [r4, #0x34]
 	bl func_02017df8
 	movs r0, #7
-	bl func_02071a38
+	bl GX_SetBankForLCDC
 	movs r0, #4
 	movs r1, #0x20
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
 	bl func_02017f3c
 	movs r0, #5
 	movs r1, #8
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
 	bl func_02017f3c
 	movs r0, #2
 	movs r1, #0x10
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #2
 	movs r1, #5
 	bl func_02017f3c
 	movs r0, #3
 	movs r1, #0x80
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #3
 	movs r1, #5
 	bl func_02017f3c
 	movs r0, #7
 	movs r1, #0x40
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #7
 	movs r1, #9
 	bl func_02017f3c
 	movs r0, #8
 	adds r1, r0, #0
 	adds r1, #0xf8
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #8
 	movs r1, #9
 	bl func_02017f3c

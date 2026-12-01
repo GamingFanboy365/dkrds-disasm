@@ -801,7 +801,7 @@ ov02_func_020f2a1c: @ 0x020f2a1c
 	adds r0, r4, #0
 	adds r0, #0x28
 	movs r1, #1
-	bl func_02013f8c
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl ov02_func_020f2bac
@@ -859,7 +859,7 @@ ov02_func_020f2a1c: @ 0x020f2a1c
 	adds r4, #0x28
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_02013f8c
+	bl SpriteList_RemoveAll
 	bl func_02017b68
 	adds r0, r5, #0
 	bl func_0203f620
@@ -1236,44 +1236,44 @@ ov02_func_020f2dc4: @ 0x020f2dc4
 	bl func_02017aec
 	movs r0, #0
 	movs r1, #1
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #0
 	movs r1, #0xa
 	bl func_02017c30
 	movs r0, #1
 	movs r1, #0x40
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #1
 	movs r1, #0xa
 	bl func_02017c30
 	movs r0, #2
 	adds r1, r0, #0
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #2
 	movs r1, #0xe
 	bl func_02017c30
 	movs r0, #4
 	movs r1, #0x10
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
 	bl func_02017c30
 	movs r0, #3
 	movs r1, #4
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #3
 	movs r1, #0xe
 	bl func_02017c30
 	movs r0, #5
 	movs r1, #8
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
 	bl func_02017c30
 	movs r0, #8
 	adds r1, r0, #0
 	adds r1, #0xf8
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #8
 	movs r1, #9
 	bl func_02017c30
@@ -1343,7 +1343,7 @@ ov02_func_020f2dc4: @ 0x020f2dc4
 	orrs r0, r3
 	strh r0, [r1]
 	movs r0, #5
-	bl func_0206fc40
+	bl GXS_SetGraphicsMode
 	ldr r0, ov02_data_020f2f38 @ =0x0400100c
 	movs r1, #0x43
 	ldrh r2, [r0]
@@ -3591,7 +3591,7 @@ ov02_func_020f3e38: @ 0x020f3e38
 	ldr r1, [r5, r1]
 	movs r3, #0
 	adds r2, r1, #0
-	bl func_02012fb4
+	bl Sprite_SetAffine
 .Lov02_020f4046:
 	movs r1, #0x16
 	lsls r1, r1, #6
@@ -3602,7 +3602,7 @@ ov02_func_020f3e38: @ 0x020f3e38
 	ldr r1, [r5, r1]
 	movs r3, #0
 	adds r2, r1, #0
-	bl func_02012fb4
+	bl Sprite_SetAffine
 .Lov02_020f405c:
 	ldr r1, ov02_data_020f40b4 @ =0x00000584
 	ldr r0, [r5, r1]
@@ -3612,7 +3612,7 @@ ov02_func_020f3e38: @ 0x020f3e38
 	ldr r1, [r5, r1]
 	movs r3, #0
 	adds r2, r1, #0
-	bl func_02012fb4
+	bl Sprite_SetAffine
 .Lov02_020f4070:
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}

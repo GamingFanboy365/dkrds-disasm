@@ -2804,17 +2804,17 @@ ov03_func_020eb6cc: @ 0x020eb6cc
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x90
-	bl func_02013f8c
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x9c
 	movs r1, #1
-	bl func_02013f8c
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x9c
-	bl func_02013eec
+	bl SpriteList_Dtor
 	adds r0, r4, #0
 	adds r0, #0x90
-	bl func_02013eec
+	bl SpriteList_Dtor
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
@@ -2832,17 +2832,17 @@ ov03_func_020eb708: @ 0x020eb708
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x90
-	bl func_02013f8c
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x9c
 	movs r1, #1
-	bl func_02013f8c
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x9c
-	bl func_02013eec
+	bl SpriteList_Dtor
 	adds r0, r4, #0
 	adds r0, #0x90
-	bl func_02013eec
+	bl SpriteList_Dtor
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
@@ -3197,7 +3197,7 @@ ov03_func_020eb9a4: @ 0x020eb9a4
 	ldr r0, [r4, #0x6c]
 	adds r2, r1, #0
 	movs r3, #0
-	bl func_02012fb4
+	bl Sprite_SetAffine
 .Lov03_020eb9fa:
 	add sp, #8
 	pop {r4, pc}
@@ -3954,7 +3954,7 @@ ov03_func_020ebef8: @ 0x020ebef8
 	adds r1, r7, #0
 	adds r2, r7, #0
 	movs r3, #0
-	bl func_02012fb4
+	bl Sprite_SetAffine
 	movs r1, #0x36
 	lsls r1, r1, #4
 	ldr r2, [r5, r1]
@@ -3982,7 +3982,7 @@ ov03_func_020ebef8: @ 0x020ebef8
 	ldr r0, [r5, #0x6c]
 	adds r2, r1, #0
 	movs r3, #0
-	bl func_02012fb4
+	bl Sprite_SetAffine
 .Lov03_020ebf9e:
 	pop {r3, r4, r5, r6, r7, pc}
 ov03_data_020ebfa0: @ 0x020ebfa0
@@ -4510,10 +4510,10 @@ ov03_func_020ec2f4: @ 0x020ec2f4
 	ldr r0, [r4, #0x64]
 	lsls r1, r1, #0xc
 	movs r3, #0
-	bl func_02012fb4
+	bl Sprite_SetAffine
 	adds r0, r4, #0
 	adds r0, #0x90
-	bl func_02013efc
+	bl SpriteList_Update
 	adds r0, r4, #0
 	bl ov03_func_020ec028
 	pop {r4, pc}
@@ -5230,13 +5230,13 @@ ov03_func_020ec8d8: @ 0x020ec8d8
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x54
-	bl func_02013f8c
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x84
 	bl func_02004d9c
 	adds r0, r4, #0
 	adds r0, #0x54
-	bl func_02013eec
+	bl SpriteList_Dtor
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
@@ -5253,13 +5253,13 @@ ov03_func_020ec908: @ 0x020ec908
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x54
-	bl func_02013f8c
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x84
 	bl func_02004d9c
 	adds r0, r4, #0
 	adds r0, #0x54
-	bl func_02013eec
+	bl SpriteList_Dtor
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0

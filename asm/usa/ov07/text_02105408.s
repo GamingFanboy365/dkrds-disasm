@@ -2363,44 +2363,44 @@ ov07_func_021066d8: @ 0x021066d8
 	bl func_02017aec
 	movs r0, #0
 	movs r1, #3
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #0
 	movs r1, #0xa
 	bl func_02017c30
 	movs r0, #3
 	movs r1, #4
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #3
 	movs r1, #5
 	bl func_02017c30
 	movs r0, #2
 	movs r1, #8
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #2
 	movs r1, #5
 	bl func_02017c30
 	movs r0, #1
 	movs r1, #0x10
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #1
 	movs r1, #4
 	bl func_02017c30
 	movs r0, #7
 	movs r1, #0x20
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #7
 	movs r1, #9
 	bl func_02017c30
 	movs r0, #4
 	movs r1, #0x40
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
 	bl func_02017c30
 	movs r0, #5
 	adds r1, r0, #0
 	adds r1, #0xfb
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
 	bl func_02017c30
@@ -2466,7 +2466,7 @@ ov07_func_021066d8: @ 0x021066d8
 	orrs r0, r2
 	str r0, [r3]
 	movs r0, #0
-	bl func_0206fc40
+	bl GXS_SetGraphicsMode
 	ldr r2, ov07_data_0210680c @ =0x04001000
 	ldr r0, ov07_data_02106808 @ =0xffffe0ff
 	ldr r1, [r2]
@@ -3450,7 +3450,7 @@ ov07_func_02106f58: @ 0x02106f58
 	adds r2, r1, #0
 	movs r3, #0
 	adds r4, r0, #0
-	bl func_02012fb4
+	bl Sprite_SetAffine
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -5810,7 +5810,7 @@ ov07_func_02107fe8: @ 0x02107fe8
 	adds r1, r4, #0
 	adds r2, r4, #0
 	movs r3, #0
-	bl func_02012fb4
+	bl Sprite_SetAffine
 	adds r0, r5, #0
 	adds r0, #0xa4
 	ldr r0, [r0]
@@ -5835,7 +5835,7 @@ ov07_func_02107fe8: @ 0x02107fe8
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl func_02012fb4
+	bl Sprite_SetAffine
 	adds r0, r5, #0
 	movs r2, #0
 	adds r0, #0x88

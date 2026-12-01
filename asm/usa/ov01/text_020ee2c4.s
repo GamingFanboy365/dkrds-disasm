@@ -2798,10 +2798,10 @@ ov01_func_020ef8a8: @ 0x020ef8a8
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_02013f8c
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_02013eec
+	bl SpriteList_Dtor
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
@@ -2818,10 +2818,10 @@ ov01_func_020ef8d0: @ 0x020ef8d0
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_02013f8c
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_02013eec
+	bl SpriteList_Dtor
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
@@ -2872,7 +2872,7 @@ ov01_func_020ef928: @ 0x020ef928
 .Lov01_020ef946:
 	adds r4, #0x48
 	adds r0, r4, #0
-	bl func_02013efc
+	bl SpriteList_Update
 	pop {r4, pc}
 
 	thumb_func_start ov01_func_020ef950

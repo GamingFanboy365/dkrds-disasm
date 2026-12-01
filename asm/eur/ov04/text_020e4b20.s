@@ -14,7 +14,7 @@ ov04_func_020e4b24: @ 0x020e4b24
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x3c
-	bl func_02013edc
+	bl SpriteList_Init
 	movs r0, #0x42
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -68,38 +68,38 @@ ov04_func_020e4b24: @ 0x020e4b24
 .Lov04_020e4bae:
 	movs r0, #0
 	movs r1, #0xf
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #0
 	movs r1, #8
 	bl func_02017f3c
 	movs r0, #2
 	movs r1, #0x40
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #2
 	movs r1, #0xa
 	bl func_02017f3c
 	movs r0, #4
 	movs r1, #0x20
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
 	bl func_02017f3c
 	movs r0, #5
 	adds r1, r0, #0
 	adds r1, #0xfb
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
 	bl func_02017f3c
 	movs r0, #1
 	movs r1, #0x10
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #1
 	movs r1, #4
 	bl func_02017f3c
 	movs r0, #3
 	movs r1, #0x80
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #3
 	movs r1, #0xa
 	bl func_02017f3c
@@ -155,7 +155,7 @@ ov04_func_020e4b24: @ 0x020e4b24
 	orrs r1, r3
 	strh r1, [r0]
 	movs r0, #5
-	bl func_02071330
+	bl GXS_SetGraphicsMode
 	ldr r2, ov04_data_020e4e24 @ =0x04001000
 	ldr r0, ov04_data_020e4e20 @ =0xffffe0ff
 	ldr r1, [r2]
@@ -565,7 +565,7 @@ ov04_func_020e4f2c: @ 0x020e4f2c
 	adds r0, r4, #0
 	adds r0, #0x3c
 	movs r1, #1
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	movs r0, #0x42
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -683,7 +683,7 @@ ov04_func_020e5034: @ 0x020e5034
 	adds r0, r4, #0
 	adds r0, #0x3c
 	movs r1, #1
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	movs r0, #0x42
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -804,7 +804,7 @@ ov04_func_020e5144: @ 0x020e5144
 	adds r0, r4, #0
 	adds r0, #0x3c
 	movs r1, #1
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	movs r0, #0x42
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -934,7 +934,7 @@ ov04_func_020e524c: @ 0x020e524c
 .Lov04_020e52f4:
 	adds r0, r5, #0
 	adds r0, #0x3c
-	bl func_02013ef8
+	bl SpriteList_Update
 	bl func_02014b3c
 	bl func_02014b8c
 	bl func_02014bc8
@@ -1574,7 +1574,7 @@ ov04_func_020e5870: @ 0x020e5870
 	orrs r0, r1
 	str r0, [r2]
 	movs r0, #5
-	bl func_02071330
+	bl GXS_SetGraphicsMode
 	ldr r0, ov04_data_020e58d4 @ =0x04001000
 	ldr r1, ov04_data_020e58d8 @ =0xffcfffef
 	ldr r2, [r0]

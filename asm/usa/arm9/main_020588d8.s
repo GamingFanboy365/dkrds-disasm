@@ -428,7 +428,7 @@ func_02058b64: @ 0x02058b64
 	adds r0, r4, #0
 	bl func_020597a0
 	adds r0, r4, #0
-	bl func_02013efc
+	bl SpriteList_Update
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
@@ -1918,7 +1918,7 @@ func_02059700: @ 0x02059700
 	bl func_02059a20
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_02013f8c
+	bl SpriteList_RemoveAll
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
@@ -2034,7 +2034,7 @@ func_020597cc: @ 0x020597cc
 	movs r1, #1
 	bx r3
 data_020597e8: @ 0x020597e8
-	.word func_02013f8c
+	.word SpriteList_RemoveAll
 
 	thumb_func_start func_020597ec
 func_020597ec: @ 0x020597ec
@@ -6861,7 +6861,7 @@ func_0205be44: @ 0x0205be44
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_02013ee0
+	bl SpriteList_Init
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0205be5c: @ 0x0205be5c

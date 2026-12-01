@@ -405,8 +405,8 @@ func_02014474: @ 0x02014474
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020144a0
-func_020144a0: @ 0x020144a0
+	thumb_func_start SpriteList_Unlink
+SpriteList_Unlink: @ 0x020144a0
 	ldr r3, [r0, #4]
 	ldr r2, [r0]
 	cmp r2, r3
@@ -446,8 +446,8 @@ func_020144a0: @ 0x020144a0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020144e4
-func_020144e4: @ 0x020144e4
+	thumb_func_start SpriteList_UnlinkAll
+SpriteList_UnlinkAll: @ 0x020144e4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4]
@@ -455,7 +455,7 @@ func_020144e4: @ 0x020144e4
 	beq .L020144fa
 .L020144ee:
 	adds r0, r4, #0
-	bl func_020144a0
+	bl SpriteList_Unlink
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .L020144ee
@@ -1980,7 +1980,7 @@ func_02014ff8: @ 0x02014ff8
 	adds r3, r4, #0
 	adds r3, #0xa0
 	ldr r5, [r3]
-	bl func_020132a4
+	bl Sprite_SetPosition
 	cmp r5, #0
 	beq .L0201502e
 	adds r1, r4, #0
@@ -8295,8 +8295,8 @@ func_02017b68: @ 0x02017b68
 data_02017b8c: @ 0x02017b8c
 	.word 0x020b1654
 
-	thumb_func_start func_02017b90
-func_02017b90: @ 0x02017b90
+	thumb_func_start Vram_AssignBanks
+Vram_AssignBanks: @ 0x02017b90
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -8319,39 +8319,39 @@ func_02017b90: @ 0x02017b90
 	.short 0x0050 @ case 8 -> .L02017bf8
 .L02017bb8:
 	adds r0, r4, #0
-	bl func_020700a0
+	bl GX_SetBankForTex
 	b .L02017bfe
 .L02017bc0:
 	adds r0, r4, #0
-	bl func_020701b0
+	bl GX_SetBankForTexPltt
 	b .L02017bfe
 .L02017bc8:
 	adds r0, r4, #0
-	bl func_0206fd6c
+	bl GX_SetBankForBG
 	b .L02017bfe
 .L02017bd0:
 	adds r0, r4, #0
-	bl func_0207035c
+	bl GX_SetBankForSubBG
 	b .L02017bfe
 .L02017bd8:
 	adds r0, r4, #0
-	bl func_0206fed0
+	bl GX_SetBankForOBJ
 	b .L02017bfe
 .L02017be0:
 	adds r0, r4, #0
-	bl func_020703bc
+	bl GX_SetBankForSubOBJ
 	b .L02017bfe
 .L02017be8:
 	adds r0, r4, #0
-	bl func_02070348
+	bl GX_SetBankForLCDC
 	b .L02017bfe
 .L02017bf0:
 	adds r0, r4, #0
-	bl func_02070034
+	bl GX_SetBankForOBJExtPltt
 	b .L02017bfe
 .L02017bf8:
 	adds r0, r4, #0
-	bl func_02070454
+	bl GX_SetBankForSubOBJExtPltt
 .L02017bfe:
 	ldr r0, data_02017c24 @ =0x020b1650
 	lsls r5, r5, #3
@@ -8438,38 +8438,38 @@ func_02017c74: @ 0x02017c74
 .L02017c90:
 	movs r0, #0
 	movs r1, #0xe
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #0
 	movs r1, #7
 	bl func_02017c30
 	movs r0, #4
 	movs r1, #0x20
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
 	bl func_02017c30
 	movs r0, #1
 	movs r1, #0x10
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #1
 	movs r1, #4
 	bl func_02017c30
 	movs r0, #7
 	movs r1, #0x40
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #7
 	movs r1, #9
 	bl func_02017c30
 	movs r0, #3
 	movs r1, #0x80
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #3
 	movs r1, #5
 	bl func_02017c30
 	movs r0, #5
 	adds r1, r0, #0
 	adds r1, #0xfb
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
 	bl func_02017c30
@@ -8477,32 +8477,32 @@ func_02017c74: @ 0x02017c74
 .L02017cf4:
 	movs r0, #0
 	movs r1, #3
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #0
 	movs r1, #0xa
 	bl func_02017c30
 	movs r0, #4
 	movs r1, #0x10
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
 	bl func_02017c30
 	movs r0, #1
 	movs r1, #0x20
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #1
 	movs r1, #4
 	bl func_02017c30
 	movs r0, #7
 	movs r1, #0x40
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #7
 	movs r1, #9
 	bl func_02017c30
 	movs r0, #5
 	adds r1, r0, #0
 	adds r1, #0xfb
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
 	bl func_02017c30
@@ -8510,50 +8510,50 @@ func_02017c74: @ 0x02017c74
 .L02017d48:
 	movs r0, #0
 	movs r1, #1
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #0
 	movs r1, #0xa
 	bl func_02017c30
 	movs r0, #2
 	adds r1, r0, #0
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #2
 	movs r1, #5
 	bl func_02017c30
 	movs r0, #3
 	movs r1, #4
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #3
 	movs r1, #5
 	bl func_02017c30
 	movs r0, #4
 	movs r1, #0x10
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
 	bl func_02017c30
 	movs r0, #5
 	movs r1, #8
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
 	bl func_02017c30
 	movs r0, #1
 	movs r1, #0x20
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #1
 	movs r1, #4
 	bl func_02017c30
 	movs r0, #7
 	movs r1, #0x40
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #7
 	movs r1, #9
 	bl func_02017c30
 	movs r0, #8
 	adds r1, r0, #0
 	adds r1, #0xf8
-	bl func_02017b90
+	bl Vram_AssignBanks
 	movs r0, #8
 	movs r1, #9
 	bl func_02017c30
@@ -8689,23 +8689,23 @@ func_02017e40: @ 0x02017e40
 func_02017e90: @ 0x02017e90
 	push {r3, lr}
 	movs r0, #0
-	bl func_020700a0
+	bl GX_SetBankForTex
 	movs r0, #0
-	bl func_020701b0
+	bl GX_SetBankForTexPltt
 	movs r0, #0
-	bl func_0206fd6c
+	bl GX_SetBankForBG
 	movs r0, #0
-	bl func_0207035c
+	bl GX_SetBankForSubBG
 	movs r0, #0
-	bl func_0206fed0
+	bl GX_SetBankForOBJ
 	movs r0, #0
-	bl func_020703bc
+	bl GX_SetBankForSubOBJ
 	movs r0, #0
-	bl func_02070034
+	bl GX_SetBankForOBJExtPltt
 	movs r0, #0
-	bl func_02070454
+	bl GX_SetBankForSubOBJExtPltt
 	ldr r0, data_02017ecc @ =0x000001ff
-	bl func_02070348
+	bl GX_SetBankForLCDC
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_02017ecc: @ 0x02017ecc

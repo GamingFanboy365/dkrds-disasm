@@ -54,7 +54,7 @@ func_02058b78: @ 0x02058b78
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl func_02012fb0
+	bl Sprite_SetAffine
 	ldr r0, data_02058cf8 @ =0x020d57f8
 	ldr r0, [r0, #0xc]
 	cmp r0, #0
@@ -287,7 +287,7 @@ func_02058d04: @ 0x02058d04
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl func_02012fb0
+	bl Sprite_SetAffine
 	adds r0, r4, #0
 	adds r0, #0xb0
 	ldr r0, [r0]
@@ -1848,7 +1848,7 @@ func_02059954: @ 0x02059954
 	ldrh r3, [r5]
 	ldr r0, [r0]
 	adds r2, r1, #0
-	bl func_02012fb0
+	bl Sprite_SetAffine
 .L02059a4e:
 	add sp, #8
 	pop {r3, r4, r5, pc}
@@ -1892,7 +1892,7 @@ func_02059a84: @ 0x02059a84
 func_02059a8c: @ 0x02059a8c
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	bl func_02013edc
+	bl SpriteList_Init
 	adds r0, r4, #0
 	adds r0, #0x84
 	bl func_02004d78
@@ -2456,7 +2456,7 @@ func_02059e34: @ 0x02059e34
 	adds r0, r4, #0
 	bl func_0205aa7c
 	adds r0, r4, #0
-	bl func_02013ef8
+	bl SpriteList_Update
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
@@ -3951,7 +3951,7 @@ func_0205a9dc: @ 0x0205a9dc
 	bl func_0205acfc
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
@@ -4067,7 +4067,7 @@ func_0205aaa8: @ 0x0205aaa8
 	movs r1, #1
 	bx r3
 data_0205aac4: @ 0x0205aac4
-	.word func_02013f88
+	.word SpriteList_RemoveAll
 
 	thumb_func_start func_0205aac8
 func_0205aac8: @ 0x0205aac8

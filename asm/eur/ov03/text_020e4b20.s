@@ -36,7 +36,7 @@ ov03_func_020e4b24: @ 0x020e4b24
 	bl func_02019008
 	ldr r0, ov03_data_020e4ecc @ =0x000005b4
 	adds r0, r4, r0
-	bl func_02013edc
+	bl SpriteList_Init
 	ldr r1, ov03_data_020e4ed0 @ =0x000005e4
 	movs r2, #0
 	str r2, [r4, r1]
@@ -91,44 +91,44 @@ ov03_func_020e4b24: @ 0x020e4b24
 	bl func_02017df8
 	movs r0, #0
 	movs r1, #7
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #0
 	movs r1, #7
 	bl func_02017f3c
 	movs r0, #4
 	movs r1, #0x20
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
 	bl func_02017f3c
 	movs r0, #1
 	movs r1, #0x10
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #1
 	movs r1, #4
 	bl func_02017f3c
 	movs r0, #7
 	movs r1, #0x40
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #7
 	movs r1, #9
 	bl func_02017f3c
 	movs r0, #8
 	adds r1, r0, #0
 	adds r1, #0xf8
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #8
 	movs r1, #9
 	bl func_02017f3c
 	movs r0, #3
 	movs r1, #0x80
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #3
 	movs r1, #5
 	bl func_02017f3c
 	movs r0, #5
 	movs r1, #8
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
 	bl func_02017f3c
@@ -327,7 +327,7 @@ ov03_func_020e4b24: @ 0x020e4b24
 	orrs r1, r2
 	strh r1, [r0, #6]
 	movs r0, #0
-	bl func_02071330
+	bl GXS_SetGraphicsMode
 	ldr r0, ov03_data_020e4f5c @ =0x04001000
 	ldr r1, ov03_data_020e4f40 @ =0xffffe0ff
 	ldr r2, [r0]
@@ -1257,7 +1257,7 @@ ov03_func_020e5548: @ 0x020e5548
 	b .Lov03_020e5566
 .Lov03_020e5560:
 	adds r0, r4, r0
-	bl func_02013ef8
+	bl SpriteList_Update
 .Lov03_020e5566:
 	movs r0, #0x51
 	lsls r0, r0, #4
@@ -3749,7 +3749,7 @@ ov03_func_020e6780: @ 0x020e6780
 	ldr r0, ov03_data_020e68d0 @ =0x000005b4
 	movs r1, #1
 	adds r0, r4, r0
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	ldr r0, ov03_data_020e68d4 @ =0x00000728
 	ldr r0, [r4, r0]
 	cmp r0, #0
@@ -3916,7 +3916,7 @@ ov03_func_020e68f0: @ 0x020e68f0
 	ldr r0, ov03_data_020e6a50 @ =0x000005b4
 	movs r1, #1
 	adds r0, r4, r0
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	ldr r0, ov03_data_020e6a54 @ =0x00000728
 	ldr r0, [r4, r0]
 	cmp r0, #0

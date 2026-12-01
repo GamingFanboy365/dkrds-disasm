@@ -202,14 +202,14 @@
 	.thumb_set Sprite_ClearFlags, 0x02012f69
 	.thumb_set func_02012f84, 0x02012f85
 	.thumb_set func_02012fa4, 0x02012fa5
-	.thumb_set func_02012fb4, 0x02012fb5
+	.thumb_set Sprite_SetAffine, 0x02012fb5
 	.thumb_set func_02013034, 0x02013035
 	.thumb_set func_020131a0, 0x020131a1
 	.thumb_set func_02013208, 0x02013209
 	.thumb_set func_0201354c, 0x0201354d
 	.thumb_set func_020135ac, 0x020135ad
 	.thumb_set DeleteAndClear, 0x02013ec9
-	.thumb_set func_02013f8c, 0x02013f8d
+	.thumb_set SpriteList_RemoveAll, 0x02013f8d
 	.thumb_set func_02013fd0, 0x02013fd1
 	.thumb_set func_02014060, 0x02014061
 	.thumb_set func_020140a0, 0x020140a1
@@ -260,7 +260,7 @@
 	.thumb_set func_02017678, 0x02017679
 	.thumb_set func_02017aec, 0x02017aed
 	.thumb_set func_02017b68, 0x02017b69
-	.thumb_set func_02017b90, 0x02017b91
+	.thumb_set Vram_AssignBanks, 0x02017b91
 	.thumb_set func_02017c30, 0x02017c31
 	.thumb_set func_02017c74, 0x02017c75
 	.thumb_set func_02017f54, 0x02017f55
@@ -527,9 +527,9 @@
 	.type FX_Mul, %function
 	.thumb_set func_0206fbb8, 0x0206fbb9
 	.thumb_set func_0206fbf4, 0x0206fbf5
-	.thumb_set func_0206fc40, 0x0206fc41
-	.thumb_set func_02070348, 0x02070349
-	.thumb_set func_0207035c, 0x0207035d
+	.thumb_set GXS_SetGraphicsMode, 0x0206fc41
+	.thumb_set GX_SetBankForLCDC, 0x02070349
+	.thumb_set GX_SetBankForSubBG, 0x0207035d
 	.thumb_set G2x_SetBlendAlpha_, 0x02070abd
 	.thumb_set G2x_SetBlendBrightness_, 0x02070ad9
 	.thumb_set func_02070af4, 0x02070af5

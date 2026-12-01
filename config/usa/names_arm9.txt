@@ -357,3 +357,37 @@
 0x0201442c SpriteList_Link
 0x020154f0 Sprite_GetAssetData    # Asset_Get unless id == -1
 0x02017dcc VramPool_Alloc         # (pool, size) via the pool's allocator vtable
+0x02012d0c Sprite_Dtor
+0x02012da8 Sprite_DeletingDtor
+0x020132a4 Sprite_SetPosition     # vfunc 3: fx32 x, y at +0x30 / +0x34 (ctor puts 0xBDE31000 = off screen)
+0x02013eb8 Sprite_Remove          # vfunc 4: flag 0x2000, freed by SpriteList_Update
+0x020130a0 Sprite_IsRemoved
+0x02012fb4 Sprite_SetAffine       # (spr, scale x, scale y, angle): s16 at +0x14 / +0x16 / +0x0E
+0x020132ac Sprite_Update
+0x02013ee0 SpriteList_Init
+0x02013eec SpriteList_Dtor
+0x02013efc SpriteList_Update      # updates live sprites, unlinks and deletes removed ones
+0x02013f8c SpriteList_RemoveAll   # (list, flush now)
+0x020144a0 SpriteList_Unlink
+0x020144e4 SpriteList_UnlinkAll
+# NitroSDK VRAM bank control (state at 0x020D8528: lcdc, bg, obj, arm7, tex, texPltt, clrImg, bgExtPltt, objExtPltt, sub_bg, sub_obj, sub_bgExtPltt, sub_objExtPltt)
+0x0206fcd8 GX_VRAMCNT_SetLCDC_
+0x0206fd6c GX_SetBankForBG
+0x0206fed0 GX_SetBankForOBJ
+0x0206ff94 GX_SetBankForBGExtPltt
+0x02070034 GX_SetBankForOBJExtPltt
+0x020700a0 GX_SetBankForTex
+0x020701b0 GX_SetBankForTexPltt
+0x0207022c GX_SetBankForClearImage
+0x020702ec GX_SetBankForARM7
+0x02070348 GX_SetBankForLCDC
+0x0207035c GX_SetBankForSubBG
+0x020703bc GX_SetBankForSubOBJ
+0x02070404 GX_SetBankForSubBGExtPltt
+0x02070454 GX_SetBankForSubOBJExtPltt
+0x020704a8 GX_ResetBankFor_       # (state field *)
+0x020704c8 GX_ResetBankForOBJExtPltt
+0x020704e8 GX_ResetBankForTex
+0x020704f8 GX_ResetBankForTexPltt
+0x0206fc40 GXS_SetGraphicsMode
+0x02017b90 Vram_AssignBanks       # (use 0-8: tex, texPltt, BG, subBG, OBJ, subOBJ, LCDC, OBJExtPltt, subOBJExtPltt; banks)

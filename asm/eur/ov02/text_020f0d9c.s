@@ -1949,7 +1949,7 @@ ov02_func_020f2030: @ 0x020f2030
 	ldr r0, [r0, r1]
 	ldr r1, ov02_data_020f2188 @ =0x00000666
 	adds r2, r1, #0
-	bl func_02012fb0
+	bl Sprite_SetAffine
 	ldr r0, ov02_data_020f2170 @ =0x027e0bdc
 	ldr r0, [r0]
 	lsls r0, r0, #3
@@ -1990,7 +1990,7 @@ ov02_func_020f2030: @ 0x020f2030
 	ldr r0, [r0, r1]
 	ldr r1, ov02_data_020f2188 @ =0x00000666
 	adds r2, r1, #0
-	bl func_02012fb0
+	bl Sprite_SetAffine
 	ldr r0, ov02_data_020f2170 @ =0x027e0bdc
 	ldr r0, [r0]
 	lsls r0, r0, #3
@@ -5201,37 +5201,37 @@ ov02_func_020f3d94: @ 0x020f3d94
 	bne .Lov02_020f3e1c
 	movs r0, #0
 	movs r1, #1
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #0
 	movs r1, #5
 	bl func_02017f3c
 	movs r0, #2
 	adds r1, r0, #0
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #2
 	movs r1, #5
 	bl func_02017f3c
 	movs r0, #3
 	movs r1, #4
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #3
 	movs r1, #5
 	bl func_02017f3c
 	movs r0, #5
 	movs r1, #8
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
 	bl func_02017f3c
 	movs r0, #1
 	movs r1, #0x60
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #1
 	movs r1, #4
 	bl func_02017f3c
 	movs r0, #4
 	movs r1, #0x10
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
 	bl func_02017f3c
@@ -5246,38 +5246,38 @@ ov02_func_020f3d94: @ 0x020f3d94
 	beq .Lov02_020f3e8e
 	movs r0, #0
 	movs r1, #3
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #0
 	movs r1, #5
 	bl func_02017f3c
 	movs r0, #3
 	movs r1, #4
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #3
 	movs r1, #5
 	bl func_02017f3c
 	movs r0, #2
 	movs r1, #8
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #2
 	movs r1, #5
 	bl func_02017f3c
 	movs r0, #1
 	movs r1, #0x10
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #1
 	movs r1, #4
 	bl func_02017f3c
 	movs r0, #4
 	movs r1, #0x20
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
 	bl func_02017f3c
 	movs r0, #5
 	adds r1, r0, #0
 	adds r1, #0xfb
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
 	bl func_02017f3c
@@ -5290,32 +5290,32 @@ ov02_func_020f3d94: @ 0x020f3d94
 .Lov02_020f3e8e:
 	movs r0, #2
 	movs r1, #1
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #2
 	movs r1, #5
 	bl func_02017f3c
 	movs r0, #4
 	movs r1, #2
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
 	bl func_02017f3c
 	movs r0, #3
 	movs r1, #4
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #3
 	movs r1, #5
 	bl func_02017f3c
 	movs r0, #5
 	movs r1, #8
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
 	bl func_02017f3c
 	movs r0, #8
 	adds r1, r0, #0
 	adds r1, #0xf8
-	bl func_02017e9c
+	bl Vram_AssignBanks
 	movs r0, #8
 	movs r1, #9
 	bl func_02017f3c
@@ -5346,7 +5346,7 @@ ov02_func_020f3d94: @ 0x020f3d94
 	orrs r1, r2
 	strh r1, [r0]
 	movs r0, #0
-	bl func_02071330
+	bl GXS_SetGraphicsMode
 	ldr r2, ov02_data_020f3f44 @ =0x04001000
 	ldr r0, ov02_data_020f3f40 @ =0xffffe0ff
 	ldr r1, [r2]
@@ -6282,7 +6282,7 @@ ov02_func_020f46f0: @ 0x020f46f0
 	ldr r0, ov02_data_020f4738 @ =0x027e0bb4
 	movs r1, #1
 	ldr r0, [r0]
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov02_data_020f4734: @ 0x020f4734
@@ -6318,7 +6318,7 @@ ov02_func_020f473c: @ 0x020f473c
 	ldr r0, ov02_data_020f47f4 @ =0x027e0bb4
 	movs r1, #1
 	ldr r0, [r0]
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	adds r0, r5, #0
 	movs r1, #0
 	movs r2, #1

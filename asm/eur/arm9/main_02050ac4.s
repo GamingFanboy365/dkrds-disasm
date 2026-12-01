@@ -1138,7 +1138,7 @@ func_020513b4: @ 0x020513b4
 	str r0, [r5]
 	adds r0, r5, #0
 	adds r0, #0x48
-	bl func_02013edc
+	bl SpriteList_Init
 	adds r0, r5, #0
 	adds r0, #0x61
 	strb r4, [r0]
@@ -1156,7 +1156,7 @@ func_020513d8: @ 0x020513d8
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x48
 	bl func_02013ee8
@@ -1176,7 +1176,7 @@ func_02051400: @ 0x02051400
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x48
 	bl func_02013ee8
@@ -1353,7 +1353,7 @@ func_020514ac: @ 0x020514ac
 	str r0, [r5, #0x5c]
 	adds r5, #0x48
 	adds r0, r5, #0
-	bl func_02013ef8
+	bl SpriteList_Update
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 
@@ -3570,7 +3570,7 @@ func_02052698: @ 0x02052698
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_02013edc
+	bl SpriteList_Init
 	movs r1, #0
 	str r1, [r4, #0x58]
 	adds r0, r4, #0
@@ -3718,7 +3718,7 @@ func_02052798: @ 0x02052798
 	adds r0, r4, #0
 	adds r0, #0x48
 	movs r1, #1
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x48
 	bl func_02013ee8
@@ -3764,7 +3764,7 @@ func_020527f8: @ 0x020527f8
 	adds r0, r4, #0
 	adds r0, #0x48
 	movs r1, #1
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x48
 	bl func_02013ee8
@@ -3811,7 +3811,7 @@ func_0205285c: @ 0x0205285c
 	adds r0, r4, #0
 	adds r0, #0x48
 	movs r1, #1
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x48
 	bl func_02013ee8
@@ -3914,7 +3914,7 @@ func_020528ec: @ 0x020528ec
 	beq .L02052964
 	adds r4, #0x48
 	adds r0, r4, #0
-	bl func_02013ef8
+	bl SpriteList_Update
 .L02052964:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -4879,7 +4879,7 @@ func_02053070: @ 0x02053070
 	adds r0, r4, #0
 	adds r0, #0x48
 	movs r1, #1
-	bl func_02013f88
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0x9c

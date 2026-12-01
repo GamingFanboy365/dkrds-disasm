@@ -786,7 +786,7 @@ func_0205d130: @ 0x0205d130
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_02013edc
+	bl SpriteList_Init
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0205d148: @ 0x0205d148
@@ -2876,7 +2876,7 @@ func_0205e0b4: @ 0x0205e0b4
 	adds r1, #0x1e
 	adds r0, r4, r0
 	strh r2, [r4, r1]
-	bl func_02013edc
+	bl SpriteList_Init
 	ldr r0, data_0205e154 @ =0x02043bb1
 	ldr r3, data_0205e158 @ =0x02043b89
 	str r0, [sp]
@@ -3096,7 +3096,7 @@ func_0205e290: @ 0x0205e290
 	adds r1, #0x3c
 	strh r2, [r4, r0]
 	adds r0, r4, r1
-	bl func_02013edc
+	bl SpriteList_Init
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -3604,10 +3604,10 @@ func_0205e68c: @ 0x0205e68c
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x90
-	bl func_02013edc
+	bl SpriteList_Init
 	adds r0, r4, #0
 	adds r0, #0x9c
-	bl func_02013edc
+	bl SpriteList_Init
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0205e6b8: @ 0x0205e6b8
@@ -3650,7 +3650,7 @@ func_0205e6e4: @ 0x0205e6e4
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x54
-	bl func_02013edc
+	bl SpriteList_Init
 	adds r0, r4, #0
 	adds r0, #0x84
 	bl func_02004d78

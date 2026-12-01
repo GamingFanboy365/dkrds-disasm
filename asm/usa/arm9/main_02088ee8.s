@@ -6551,11 +6551,11 @@ data_02093a74: @ 0x02093a74
 	.word func_0200fb50, func_0200f8a4, 0x00000000, func_0200f968
 	.word 0x00000000, 0x00000000
 data_02093a9c: @ 0x02093a9c
-	.word func_02012d0c, func_02012da8, func_02013ec4, func_020132a4
-	.word func_02013eb8, 0x00000000, 0x00000000
+	.word Sprite_Dtor, Sprite_DeletingDtor, func_02013ec4, Sprite_SetPosition
+	.word Sprite_Remove, 0x00000000, 0x00000000
 data_02093ab8: @ 0x02093ab8
 	.word func_02014f34, func_02014f7c, func_020152c8, func_02014ff8
-	.word func_02013eb8, func_020150b8, func_02015294, func_020152e0
+	.word Sprite_Remove, func_020150b8, func_02015294, func_020152e0
 	.word func_0201532c, 0x00000000, 0x00000000
 data_02093ae4: @ 0x02093ae4
 	.word func_02015440, func_02015424, func_02015408, func_020153ec

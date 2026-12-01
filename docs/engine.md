@@ -30,3 +30,18 @@ matching the two subtypes in [`formats.md`](formats.md). `+0x28` selects
 the screen (1 = sub screen); character VRAM comes from pool 4 or 5
 (`VramPool_Alloc`). Flag changes (`Sprite_SetFlags` / `Sprite_ClearFlags`,
 flags at `+0x3C`) set bit `0x4000` so the sprite is re-uploaded.
+
+Sprite methods (vtable `0x02093A9C`): destructor, deleting destructor, an
+empty hook, `Sprite_SetPosition` (fx32 x/y at `+0x30`/`+0x34`; new
+sprites start at the off-screen value `0xBDE31000`) and `Sprite_Remove`.
+Removal is deferred: `Sprite_Remove` only sets flag `0x2000`, and
+`SpriteList_Update` later unlinks and deletes flagged sprites while
+updating the rest. Scale and rotation are s16 values at `+0x14`, `+0x16`
+and `+0x0E` (`Sprite_SetAffine`).
+
+## VRAM banks
+
+`Vram_AssignBanks` (`0x02017B90`) maps a use index to the NitroSDK bank
+setters: 0 texture, 1 texture palette, 2 BG, 3 sub BG, 4 OBJ, 5 sub OBJ,
+6 LCDC, 7 OBJ extended palette, 8 sub OBJ extended palette. The sprite
+VRAM pools 4 and 5 are the main and sub OBJ banks.

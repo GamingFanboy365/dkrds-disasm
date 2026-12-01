@@ -4720,7 +4720,7 @@ func_0200e49c: @ 0x0200e49c
 	orrs r0, r1
 	str r0, [r2]
 	movs r0, #0xf
-	bl func_02071a38
+	bl GX_SetBankForLCDC
 	movs r1, #0
 	movs r0, #2
 	adds r2, r1, #0

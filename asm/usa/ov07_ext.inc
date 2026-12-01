@@ -25,7 +25,7 @@
 	.thumb_set Math_PointInRect, 0x020105ed
 	.thumb_set Sprite_SetFlags, 0x02012f35
 	.thumb_set func_02012f84, 0x02012f85
-	.thumb_set func_02012fb4, 0x02012fb5
+	.thumb_set Sprite_SetAffine, 0x02012fb5
 	.thumb_set func_02013240, 0x02013241
 	.thumb_set func_0201354c, 0x0201354d
 	.thumb_set DeleteAndClear, 0x02013ec9
@@ -52,7 +52,7 @@
 	.thumb_set func_020172b4, 0x020172b5
 	.thumb_set func_02017aec, 0x02017aed
 	.thumb_set func_02017b68, 0x02017b69
-	.thumb_set func_02017b90, 0x02017b91
+	.thumb_set Vram_AssignBanks, 0x02017b91
 	.thumb_set func_02017c30, 0x02017c31
 	.thumb_set func_0201822c, 0x0201822d
 	.thumb_set func_0201825c, 0x0201825d
@@ -224,7 +224,7 @@
 	.type FX_Mul, %function
 	.thumb_set func_0206fbb8, 0x0206fbb9
 	.thumb_set func_0206fbf4, 0x0206fbf5
-	.thumb_set func_0206fc40, 0x0206fc41
+	.thumb_set GXS_SetGraphicsMode, 0x0206fc41
 	.thumb_set G2x_SetBlendAlpha_, 0x02070abd
 	.thumb_set func_02071350, 0x02071351
 	.set MI_CpuFill8, 0x02074bec

@@ -6262,7 +6262,7 @@ func_020272c4: @ 0x020272c4
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_02013ee0
+	bl SpriteList_Init
 	adds r0, r4, #0
 	adds r0, #0x9c
 	bl func_02004d88
@@ -6300,7 +6300,7 @@ func_02027310: @ 0x02027310
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_02013f8c
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0xdc
 	ldr r0, [r0]
@@ -6314,7 +6314,7 @@ func_02027310: @ 0x02027310
 	bl func_02004d9c
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_02013eec
+	bl SpriteList_Dtor
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
@@ -6333,7 +6333,7 @@ func_02027358: @ 0x02027358
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_02013f8c
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0xdc
 	ldr r0, [r0]
@@ -6347,7 +6347,7 @@ func_02027358: @ 0x02027358
 	bl func_02004d9c
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_02013eec
+	bl SpriteList_Dtor
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
@@ -6369,7 +6369,7 @@ func_020273a8: @ 0x020273a8
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_02013f8c
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0xdc
 	ldr r0, [r0]
@@ -6383,7 +6383,7 @@ func_020273a8: @ 0x020273a8
 	bl func_02004d9c
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_02013eec
+	bl SpriteList_Dtor
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
@@ -6399,7 +6399,7 @@ func_020273f0: @ 0x020273f0
 	adds r4, r0, #0
 	adds r0, #0x48
 	movs r1, #1
-	bl func_02013f8c
+	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xbc
@@ -6491,13 +6491,13 @@ func_02027490: @ 0x02027490
 	bne .L020274a6
 	adds r4, #0x48
 	adds r0, r4, #0
-	bl func_02013efc
+	bl SpriteList_Update
 	pop {r4, pc}
 .L020274a6:
 	adds r4, #0x48
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_02013f8c
+	bl SpriteList_RemoveAll
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
@@ -7306,7 +7306,7 @@ func_02027a40: @ 0x02027a40
 	ldr r0, [r0]
 	ldr r3, data_02027ba4 @ =0x0000f1b8
 	adds r2, r1, #0
-	bl func_02012fb4
+	bl Sprite_SetAffine
 	adds r0, r4, #0
 	adds r0, #0xec
 	movs r1, #1
@@ -7314,7 +7314,7 @@ func_02027a40: @ 0x02027a40
 	ldr r0, [r0]
 	ldr r3, data_02027ba8 @ =0x000071c0
 	adds r2, r1, #0
-	bl func_02012fb4
+	bl Sprite_SetAffine
 	adds r1, r4, #0
 	adds r1, #0xe8
 	adds r0, r4, #0
