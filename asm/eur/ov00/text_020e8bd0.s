@@ -1927,7 +1927,7 @@ ov00_func_020e99c0: @ 0x020e99c0
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r7, #0
-	bl func_02041e34
+	bl Character_DeclareAssets
 	b .Lov00_020e9a2a
 .Lov00_020e9a16:
 	cmp r6, r4
@@ -1940,7 +1940,7 @@ ov00_func_020e99c0: @ 0x020e99c0
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #7
-	bl func_02041e34
+	bl Character_DeclareAssets
 .Lov00_020e9a2a:
 	adds3 r4, r4, 1
 	cmp r4, #0xd

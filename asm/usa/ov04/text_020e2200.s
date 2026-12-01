@@ -1990,14 +1990,14 @@ ov04_func_020e31a0: @ 0x020e31a0
 	adds r1, r4, #0
 	adds r2, r6, #0
 	movs r3, #0
-	bl func_0204197c
+	bl Character_DeclareAssets
 	b .Lov04_020e3282
 .Lov04_020e3276:
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #7
 	movs r3, #0
-	bl func_0204197c
+	bl Character_DeclareAssets
 .Lov04_020e3282:
 	adds3 r4, r4, 1
 	cmp r4, #0xd

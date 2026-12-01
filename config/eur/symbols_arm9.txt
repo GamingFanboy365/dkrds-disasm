@@ -291,7 +291,7 @@ func_02004468 0x02004468 thumb
 func_02004480 0x02004480 thumb
 func_02004488 0x02004488 thumb
 func_020044b8 0x020044b8 thumb
-func_020044c0 0x020044c0 thumb
+World_Init 0x020044c0 thumb
 func_02004574 0x02004574 thumb
 func_020045a8 0x020045a8 thumb
 func_020045b4 0x020045b4 thumb
@@ -409,14 +409,14 @@ func_020074d8 0x020074d8 thumb
 func_020074dc 0x020074dc thumb
 func_02007518 0x02007518 thumb
 func_0200752c 0x0200752c thumb
-func_02007570 0x02007570 thumb
+FaceRange_ComputeBounds 0x02007570 thumb
 func_020076b4 0x020076b4 thumb
 func_02007760 0x02007760 thumb
-func_02007764 0x02007764 thumb
-func_02007770 0x02007770 thumb
-func_0200777c 0x0200777c thumb
+World_GetSegment 0x02007764 thumb
+Segment_GetFace 0x02007770 thumb
+Segment_GetUVs 0x0200777c thumb
 func_02007784 0x02007784 thumb
-func_0200778c 0x0200778c thumb
+World_GetVisibility 0x0200778c thumb
 func_0200779c 0x0200779c thumb
 func_020077a4 0x020077a4 thumb
 func_020077b0 0x020077b0 thumb
@@ -3081,7 +3081,7 @@ List_Remove 0x02041d48 thumb
 func_02041d8c 0x02041d8c thumb
 func_02041d98 0x02041d98 thumb
 func_02041db0 0x02041db0 thumb
-func_02041e34 0x02041e34 thumb
+Character_DeclareAssets 0x02041e34 thumb
 func_02042bf2 0x02042bf2 thumb
 func_02042c08 0x02042c08 thumb
 func_02042d18 0x02042d18 thumb

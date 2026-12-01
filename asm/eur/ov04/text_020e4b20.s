@@ -2003,14 +2003,14 @@ ov04_func_020e5ae4: @ 0x020e5ae4
 	adds r1, r4, #0
 	adds r2, r6, #0
 	movs r3, #0
-	bl func_02041e34
+	bl Character_DeclareAssets
 	b .Lov04_020e5bc6
 .Lov04_020e5bba:
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #7
 	movs r3, #0
-	bl func_02041e34
+	bl Character_DeclareAssets
 .Lov04_020e5bc6:
 	adds3 r4, r4, 1
 	cmp r4, #0xd

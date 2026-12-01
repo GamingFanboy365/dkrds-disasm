@@ -120,10 +120,10 @@
 	.thumb_set func_02006f98, 0x02006f99
 	.thumb_set func_020070fc, 0x020070fd
 	.thumb_set func_02007170, 0x02007171
-	.thumb_set func_02007774, 0x02007775
-	.thumb_set func_0200778c, 0x0200778d
-	.thumb_set func_02007794, 0x02007795
-	.thumb_set func_020077ac, 0x020077ad
+	.thumb_set World_GetSegment, 0x02007775
+	.thumb_set Segment_GetUVs, 0x0200778d
+	.thumb_set Segment_GetColours, 0x02007795
+	.thumb_set World_GetTextureBundle, 0x020077ad
 	.thumb_set func_020077c0, 0x020077c1
 	.thumb_set func_020077cc, 0x020077cd
 	.thumb_set func_020077e8, 0x020077e9
@@ -666,7 +666,7 @@
 	.thumb_set Scene_Ctor, 0x020417d5
 	.thumb_set func_020417f0, 0x020417f1
 	.thumb_set Scene_GetDef, 0x02041849
-	.thumb_set func_0204197c, 0x0204197d
+	.thumb_set Character_DeclareAssets, 0x0204197d
 	.thumb_set func_02042750, 0x02042751
 	.thumb_set func_02042860, 0x02042861
 	.thumb_set func_020428c4, 0x020428c5

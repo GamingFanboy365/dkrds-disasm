@@ -185,7 +185,9 @@ def world(b):
         for i in range(nf):
             w = struct.unpack_from("<5I", b, s + o[0] + 20 * i)
             tri = lambda x: tuple((x >> sh) & 0x3FF for sh in (0, 10, 20))
-            faces.append({"v": tri(w[2]), "uv": tri(w[3]), "c": tri(w[4]),
+            tex = struct.unpack("<h", struct.pack("<H", w[0] & 0xFFFF))[0] >> 1
+            faces.append({"texture": None if tex < 0 else tex,
+                          "v": tri(w[2]), "uv": tri(w[3]), "c": tri(w[4]),
                           "w0": w[0], "w1": w[1], "flag": w[2] >> 30})
         segs.append({
             "counts": c,
@@ -214,7 +216,7 @@ def classify(typ, body):
     if typ == 0x0C:
         return "texture-bundle"
     if typ == 0x2E:
-        return "type2e"
+        return "animation"
     if typ != 0x00:
         return f"type{typ:02x}"
     if n >= 4:

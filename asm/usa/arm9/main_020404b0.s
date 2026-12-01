@@ -2675,8 +2675,8 @@ func_020418f8: @ 0x020418f8
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204197c
-func_0204197c: @ 0x0204197c
+	thumb_func_start Character_DeclareAssets
+Character_DeclareAssets: @ 0x0204197c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r2, #0
 	movs r2, #1

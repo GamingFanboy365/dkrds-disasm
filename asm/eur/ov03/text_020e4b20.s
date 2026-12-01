@@ -5445,14 +5445,14 @@ ov03_func_020e74c8: @ 0x020e74c8
 	adds r1, r4, #0
 	adds r2, r6, #0
 	adds r3, r7, #0
-	bl func_02041e34
+	bl Character_DeclareAssets
 	b .Lov03_020e7516
 .Lov03_020e750a:
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #7
 	movs r3, #0
-	bl func_02041e34
+	bl Character_DeclareAssets
 .Lov03_020e7516:
 	adds3 r4, r4, 1
 	cmp r4, #0xd

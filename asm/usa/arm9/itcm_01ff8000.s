@@ -1508,7 +1508,7 @@ func_01ff9fdc: @ 0x01ff9fdc
 	ldr r0, [sp, #4]
 	ldr r0, [r0]
 	mov r1, r6
-	blx func_02007774
+	blx World_GetSegment
 	mov r1, sl
 	mov r2, sl
 	mov r3, sb
@@ -1655,7 +1655,7 @@ func_01ffa128: @ 0x01ffa128
 	ldrsh r6, [sl], #2
 	ldr r0, [fp]
 	mov r1, r6
-	blx func_02007774
+	blx World_GetSegment
 	ldr r1, [sp, #8]
 	ldr r3, [sp, #4]
 	mov r2, r7
@@ -1698,7 +1698,7 @@ func_01ffa2d0: @ 0x01ffa2d0
 	ldrsh r1, [r4, r1]
 	ldr r0, [r4, #0x2c]
 	add r2, sp, #0
-	blx func_0200465c
+	blx Segment_Draw
 	movs r0, #0x24
 	ldrsh r0, [r4, r0]
 	add r1, sp, #0

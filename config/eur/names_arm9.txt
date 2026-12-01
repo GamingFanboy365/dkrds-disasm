@@ -138,3 +138,11 @@
 0x02012bfc Model_GetEntry28
 0x02012c08 Model_GetEntry2C
 0x02016d84 Texture_Find
+# propagated from usa arm9 by fingerprint
+0x020044c0 World_Init
+0x02007570 FaceRange_ComputeBounds
+0x02007764 World_GetSegment
+0x02007770 Segment_GetFace
+0x0200777c Segment_GetUVs
+0x0200778c World_GetVisibility
+0x02041e34 Character_DeclareAssets

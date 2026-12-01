@@ -145,3 +145,15 @@
 0x02012be8 Mesh_GetVertices       # mesh record + [+4]
 0x02011c84 ModelInstance_Init     # registers the model's textures, resolves texture hashes
 0x02016a78 Texture_Find           # (name hash, ...) lookup in the registered-texture table
+# level worlds (type 0x9A, see docs/formats.md)
+0x02007770 World_GetSegmentCount
+0x02007774 World_GetSegment       # (world, i) -> segment via the offset table at +0x38
+0x0200779c World_GetVisibility    # (world, i) -> visibility mask of segment i
+0x020077ac World_GetTextureBundle # world + [+0x1C]
+0x02007780 Segment_GetFace        # (segment, i) -> 20-byte face
+0x0200778c Segment_GetUVs         # segment + [+0x18]
+0x02007794 Segment_GetColours     # segment + [+0x1C]
+0x020044d0 World_Init             # registers the world's texture bundle, allocates per-segment data
+0x0200465c Segment_Draw           # walks face ranges: range flags -> polygon attributes, face texture = (s16)w0 >> 1
+0x02007580 FaceRange_ComputeBounds
+0x0204197c Character_DeclareAssets # (deps, character, flags): per-character models, animations, sprites

@@ -5438,7 +5438,7 @@ ov00_func_020f72f4: @ 0x020f72f4
 	str r0, [sp, #0x68]
 	ldr r0, [sp, #0xac]
 	movs r1, #0
-	bl func_02007764
+	bl World_GetSegment
 	adds r4, r0, #0
 	adds r0, r5, #0
 	bl ov00_func_020f7f84
@@ -5488,7 +5488,7 @@ ov00_func_020f72f4: @ 0x020f72f4
 .Lov00_020f763e:
 	ldr r0, [sp, #0xac]
 	ldr r1, [r6]
-	bl func_02007764
+	bl World_GetSegment
 	adds r1, r0, #0
 	ldr r0, [sp, #0xac]
 	add r2, sp, #0x1c0
@@ -5704,11 +5704,11 @@ ov00_data_020f76b8: @ 0x020f76b8
 .Lov00_020f77e4:
 	ldr r0, [sp, #0xac]
 	adds r1, r4, #0
-	bl func_02007764
+	bl World_GetSegment
 	str r0, [sp, #0xb0]
 	ldr r0, [sp, #0xac]
 	adds r1, r4, #1
-	bl func_02007764
+	bl World_GetSegment
 	str r0, [sp, #0xb4]
 	ldr r0, ov00_data_020f79fc @ =0x00000734
 	lsls r1, r4, #4
@@ -5938,11 +5938,11 @@ ov00_data_020f76b8: @ 0x020f76b8
 	adds r4, r1, r0
 	ldr r0, [sp, #0xac]
 	movs r1, #0
-	bl func_02007764
+	bl World_GetSegment
 	str r0, [sp, #0xcc]
 	ldr r0, [sp, #0xac]
 	movs r1, #1
-	bl func_02007764
+	bl World_GetSegment
 	str r0, [sp, #0xd0]
 	ldr r0, ov00_data_020f7a08 @ =0x000006ec
 	b .Lov00_020f7a2c
@@ -6125,15 +6125,15 @@ ov00_data_020f7a28: @ 0x020f7a28
 	str r0, [sp, #0xdc]
 	ldr r0, [sp, #0xac]
 	ldr r1, [sp, #0x5c]
-	bl func_02007764
+	bl World_GetSegment
 	str r0, [sp, #0xe0]
 	ldr r0, [sp, #0xac]
 	adds r1, r4, #0
-	bl func_02007764
+	bl World_GetSegment
 	adds r4, r0, #0
 	ldr r0, [sp, #0xac]
 	adds r1, r5, #0
-	bl func_02007764
+	bl World_GetSegment
 	ldr r0, [sp, #0xac]
 	ldr r1, [sp, #0xe0]
 	add r2, sp, #0x130
@@ -7173,7 +7173,7 @@ ov00_func_020f8300: @ 0x020f8300
 	bl func_0200e078
 	ldr r1, [sp]
 	adds r4, r0, #0
-	bl func_02007764
+	bl World_GetSegment
 	adds r7, r0, #0
 	adds r0, r4, #0
 	adds r1, r6, #0
@@ -7438,7 +7438,7 @@ ov00_func_020f842c: @ 0x020f842c
 	bl ov00_func_020f8254
 	ldr r0, [sp, #0x44]
 	ldr r1, [sp, #0x8c]
-	bl func_02007764
+	bl World_GetSegment
 	adds r1, r0, #0
 	adds r1, #0x6e
 	ldrh r2, [r1]
@@ -7548,7 +7548,7 @@ ov00_func_020f842c: @ 0x020f842c
 	ldr r1, [sp, #0x88]
 	adds r5, r0, r4
 	ldr r0, [sp, #0x44]
-	bl func_02007764
+	bl World_GetSegment
 	ldr r1, [sp, #0x14]
 	ldr r1, [r1]
 	adds r2, r1, r4
@@ -7747,7 +7747,7 @@ ov00_data_020f8684: @ 0x020f8684
 	bl ov00_func_020f8254
 	ldr r0, [sp, #0x44]
 	ldr r1, [sp, #0x84]
-	bl func_02007764
+	bl World_GetSegment
 	adds r5, r0, #0
 	adds r0, #0x6e
 	ldrh r1, [r0]
@@ -7815,7 +7815,7 @@ ov00_func_020f87f4: @ 0x020f87f4
 	add r3, sp, #0x90
 	bl ov00_func_020f83ec
 	adds r0, r5, #0
-	bl func_0200777c
+	bl Segment_GetUVs
 	ldr r1, [sp, #0x40]
 	ldr r2, [sp, #0x20]
 	adds r1, r1, r7
@@ -7868,7 +7868,7 @@ ov00_func_020f87f4: @ 0x020f87f4
 .Lov00_020f88a2:
 	ldr r0, [sp, #0x40]
 	ldr r1, [sp, #0x18]
-	bl func_02007764
+	bl World_GetSegment
 	adds r4, r0, #0
 	ldr r1, [r4, #0xc]
 	adds r7, r4, r1

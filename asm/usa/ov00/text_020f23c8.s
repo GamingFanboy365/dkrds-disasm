@@ -4958,7 +4958,7 @@ ov00_func_020f45fc: @ 0x020f45fc
 	str r0, [sp, #0x68]
 	ldr r0, [sp, #0xac]
 	movs r1, #0
-	bl func_02007774
+	bl World_GetSegment
 	adds r4, r0, #0
 	adds r0, r5, #0
 	bl ov00_func_020f528c
@@ -5008,7 +5008,7 @@ ov00_func_020f45fc: @ 0x020f45fc
 .Lov00_020f4946:
 	ldr r0, [sp, #0xac]
 	ldr r1, [r6]
-	bl func_02007774
+	bl World_GetSegment
 	adds r1, r0, #0
 	ldr r0, [sp, #0xac]
 	add r2, sp, #0x1c0
@@ -5224,11 +5224,11 @@ ov00_data_020f49c0: @ 0x020f49c0
 .Lov00_020f4aec:
 	ldr r0, [sp, #0xac]
 	adds r1, r4, #0
-	bl func_02007774
+	bl World_GetSegment
 	str r0, [sp, #0xb0]
 	ldr r0, [sp, #0xac]
 	adds r1, r4, #1
-	bl func_02007774
+	bl World_GetSegment
 	str r0, [sp, #0xb4]
 	ldr r0, ov00_data_020f4d04 @ =0x00000734
 	lsls r1, r4, #4
@@ -5458,11 +5458,11 @@ ov00_data_020f49c0: @ 0x020f49c0
 	adds r4, r1, r0
 	ldr r0, [sp, #0xac]
 	movs r1, #0
-	bl func_02007774
+	bl World_GetSegment
 	str r0, [sp, #0xcc]
 	ldr r0, [sp, #0xac]
 	movs r1, #1
-	bl func_02007774
+	bl World_GetSegment
 	str r0, [sp, #0xd0]
 	ldr r0, ov00_data_020f4d10 @ =0x000006ec
 	b .Lov00_020f4d34
@@ -5645,15 +5645,15 @@ ov00_data_020f4d30: @ 0x020f4d30
 	str r0, [sp, #0xdc]
 	ldr r0, [sp, #0xac]
 	ldr r1, [sp, #0x5c]
-	bl func_02007774
+	bl World_GetSegment
 	str r0, [sp, #0xe0]
 	ldr r0, [sp, #0xac]
 	adds r1, r4, #0
-	bl func_02007774
+	bl World_GetSegment
 	adds r4, r0, #0
 	ldr r0, [sp, #0xac]
 	adds r1, r5, #0
-	bl func_02007774
+	bl World_GetSegment
 	ldr r0, [sp, #0xac]
 	ldr r1, [sp, #0xe0]
 	add r2, sp, #0x130
@@ -6693,7 +6693,7 @@ ov00_func_020f5608: @ 0x020f5608
 	bl func_0200e0cc
 	ldr r1, [sp]
 	adds r4, r0, #0
-	bl func_02007774
+	bl World_GetSegment
 	adds r7, r0, #0
 	adds r0, r4, #0
 	adds r1, r6, #0
@@ -6958,7 +6958,7 @@ ov00_func_020f5734: @ 0x020f5734
 	bl ov00_func_020f555c
 	ldr r0, [sp, #0x44]
 	ldr r1, [sp, #0x8c]
-	bl func_02007774
+	bl World_GetSegment
 	adds r1, r0, #0
 	adds r1, #0x6e
 	ldrh r2, [r1]
@@ -7068,7 +7068,7 @@ ov00_func_020f5734: @ 0x020f5734
 	ldr r1, [sp, #0x88]
 	adds r5, r0, r4
 	ldr r0, [sp, #0x44]
-	bl func_02007774
+	bl World_GetSegment
 	ldr r1, [sp, #0x14]
 	ldr r1, [r1]
 	adds r2, r1, r4
@@ -7267,7 +7267,7 @@ ov00_data_020f598c: @ 0x020f598c
 	bl ov00_func_020f555c
 	ldr r0, [sp, #0x44]
 	ldr r1, [sp, #0x84]
-	bl func_02007774
+	bl World_GetSegment
 	adds r5, r0, #0
 	adds r0, #0x6e
 	ldrh r1, [r0]
@@ -7332,7 +7332,7 @@ ov00_data_020f598c: @ 0x020f598c
 	add r3, sp, #0x90
 	bl ov00_func_020f56f4
 	adds r0, r5, #0
-	bl func_0200778c
+	bl Segment_GetUVs
 	ldr r1, [sp, #0x40]
 	ldr r2, [sp, #0x20]
 	adds r1, r1, r7
@@ -7343,7 +7343,7 @@ ov00_data_020f598c: @ 0x020f598c
 	ldr r0, [sp, #0x70]
 	bics r4, r0
 	adds r0, r5, #0
-	bl func_02007794
+	bl Segment_GetColours
 	ldr r1, [sp, #0x40]
 	ldr r2, [sp, #0x1c]
 	adds r1, r1, r4
@@ -7359,7 +7359,7 @@ ov00_data_020f598c: @ 0x020f598c
 	cmp r0, #0x1b
 	blt .Lov00_020f5a9c
 	ldr r0, [sp, #0x44]
-	bl func_020077ac
+	bl World_GetTextureBundle
 	adds r6, r0, #0
 	bl func_02016a04
 	adds r5, r0, #0
@@ -7385,7 +7385,7 @@ ov00_data_020f598c: @ 0x020f598c
 .Lov00_020f5baa:
 	ldr r0, [sp, #0x40]
 	ldr r1, [sp, #0x18]
-	bl func_02007774
+	bl World_GetSegment
 	adds r4, r0, #0
 	ldr r1, [r4, #0xc]
 	adds r7, r4, r1

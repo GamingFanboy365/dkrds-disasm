@@ -655,8 +655,8 @@ func_020044b8: @ 0x020044b8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020044c0
-func_020044c0: @ 0x020044c0
+	thumb_func_start World_Init
+World_Init: @ 0x020044c0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -715,7 +715,7 @@ func_020044c0: @ 0x020044c0
 .L02004538:
 	ldr r0, [r5]
 	adds r1, r4, #0
-	bl func_02007764
+	bl World_GetSegment
 	adds r6, r0, #0
 	movs r0, #0
 	ldr r1, [r6, #0x20]
@@ -795,7 +795,7 @@ func_020045b4: @ 0x020045b4
 	movs r0, #1
 	pop {r4, pc}
 .L020045c8:
-	bl func_0200778c
+	bl World_GetVisibility
 	movs r1, #0x1f
 	movs r2, #1
 	ands r1, r4
@@ -847,7 +847,7 @@ func_02004608: @ 0x02004608
 	pop {r4, pc}
 .L0200461e:
 	ldr r0, [r4]
-	bl func_0200778c
+	bl World_GetVisibility
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
@@ -856,7 +856,7 @@ func_02004628: @ 0x02004628
 	push {r4, lr}
 	ldr r0, [r0]
 	adds r4, r2, #0
-	bl func_02007764
+	bl World_GetSegment
 	ldr r3, [r0, #0x44]
 	ldr r2, [r0, #0x40]
 	ldr r1, [r0, #0x3c]
@@ -878,7 +878,7 @@ func_0200464c: @ 0x0200464c
 	str r0, [sp, #0x14]
 	ldr r0, [r0]
 	mov r5, r2
-	blx func_02007764
+	blx World_GetSegment
 	ldr r2, [r0, #0x14]
 	mov r1, r0
 	add r1, r1, r2
@@ -887,7 +887,7 @@ func_0200464c: @ 0x0200464c
 	blx func_02007784
 	mov r7, r0
 	ldr r0, [sp, #0x4c]
-	blx func_0200777c
+	blx Segment_GetUVs
 	mov r8, r0
 	mov r0, r5
 	blx func_02072528
@@ -1001,7 +1001,7 @@ func_0200464c: @ 0x0200464c
 	ldr r1, [sp, #0x44]
 	ldr r0, [sp, #0x4c]
 	ldrh r1, [r1]
-	blx func_02007770
+	blx Segment_GetFace
 	mov sb, r0
 	ldr r0, [sp, #0x44]
 	mov sl, #0
@@ -1160,7 +1160,7 @@ func_02004acc: @ 0x02004acc
 func_02004af4: @ 0x02004af4
 	push {r3, lr}
 	ldr r0, [r0]
-	bl func_02007764
+	bl World_GetSegment
 	ldr r0, [r0, #0x20]
 	pop {r3, pc}
 
@@ -5386,7 +5386,7 @@ func_02006aa4: @ 0x02006aa4
 	ldrsh r6, [sl], #2
 	ldr r0, [fp]
 	mov r1, r6
-	blx func_02007764
+	blx World_GetSegment
 	ldr r1, [sp, #0xc]
 	ldr r3, [sp, #0x10]
 	str r1, [sp]
@@ -5491,7 +5491,7 @@ func_02006cc4: @ 0x02006cc4
 	ldrsh r7, [sl], #2
 	ldr r0, [fp]
 	mov r1, r7
-	blx func_02007764
+	blx World_GetSegment
 	ldr r1, [sp, #8]
 	ldr r3, [sp, #0xc]
 	str r1, [sp]
@@ -5693,7 +5693,7 @@ func_02006f30: @ 0x02006f30
 	adds r1, r2, #0
 	adds r6, r3, #0
 	str r4, [r5, #0x14]
-	bl func_020044c0
+	bl World_Init
 	adds r0, r5, #0
 	bl func_020045a8
 	strh r0, [r5, #8]
@@ -5833,7 +5833,7 @@ func_02007024: @ 0x02007024
 .L0200704c:
 	ldr r0, [r5]
 	adds r1, r4, #0
-	bl func_02007764
+	bl World_GetSegment
 	ldr r1, [r0]
 	movs r0, #0x80
 	tst r0, r1
@@ -6203,7 +6203,7 @@ func_020072fc: @ 0x020072fc
 	ldr r0, [r5, #0x2c]
 	ldrsh r1, [r5, r1]
 	ldr r0, [r0]
-	bl func_02007764
+	bl World_GetSegment
 	movs r1, #0
 	adds r7, r0, #0
 	str r1, [r5, #0x34]
@@ -6447,7 +6447,7 @@ func_020074dc: @ 0x020074dc
 	strh r2, [r5, #0xc]
 	ldr r0, [r1]
 	adds r1, r3, #0
-	bl func_02007764
+	bl World_GetSegment
 	adds r4, r0, #0
 	adds r0, r5, #0
 	adds r1, r4, #0
@@ -6464,7 +6464,7 @@ func_020074dc: @ 0x020074dc
 	bl func_02007518
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02007570
+	bl FaceRange_ComputeBounds
 .L02007514:
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
@@ -6493,7 +6493,7 @@ func_0200752c: @ 0x0200752c
 	adds r1, r4, r1
 	adds r1, #0x6c
 	ldrh r1, [r1]
-	bl func_02007770
+	bl Segment_GetFace
 	ldr r2, [r0, #8]
 	ldr r0, data_0200756c @ =0x000003ff
 	ldr r1, [r4, #0x14]
@@ -6516,8 +6516,8 @@ func_0200752c: @ 0x0200752c
 data_0200756c: @ 0x0200756c
 	.word 0x000003ff
 
-	thumb_func_start func_02007570
-func_02007570: @ 0x02007570
+	thumb_func_start FaceRange_ComputeBounds
+FaceRange_ComputeBounds: @ 0x02007570
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x40
 	str r0, [sp]
@@ -6539,7 +6539,7 @@ func_02007570: @ 0x02007570
 	adds r1, r1, r2
 	adds r1, #0x6c
 	ldrh r1, [r1]
-	bl func_02007770
+	bl Segment_GetFace
 	adds r6, r0, #0
 	ldr r0, [sp, #4]
 	ldr r1, [r0, #0x14]
@@ -6765,8 +6765,8 @@ func_02007760: @ 0x02007760
 	ldr r0, [r0]
 	bx lr
 
-	thumb_func_start func_02007764
-func_02007764: @ 0x02007764
+	thumb_func_start World_GetSegment
+World_GetSegment: @ 0x02007764
 	ldr r2, [r0, #4]
 	adds r2, r0, r2
 	lsls r0, r1, #2
@@ -6774,8 +6774,8 @@ func_02007764: @ 0x02007764
 	adds r0, r2, r0
 	bx lr
 
-	thumb_func_start func_02007770
-func_02007770: @ 0x02007770
+	thumb_func_start Segment_GetFace
+Segment_GetFace: @ 0x02007770
 	ldr r2, [r0, #0xc]
 	adds r2, r0, r2
 	movs r0, #0x14
@@ -6783,8 +6783,8 @@ func_02007770: @ 0x02007770
 	adds r0, r2, r0
 	bx lr
 
-	thumb_func_start func_0200777c
-func_0200777c: @ 0x0200777c
+	thumb_func_start Segment_GetUVs
+Segment_GetUVs: @ 0x0200777c
 	ldr r1, [r0, #0x18]
 	adds r0, r0, r1
 	bx lr
@@ -6797,8 +6797,8 @@ func_02007784: @ 0x02007784
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200778c
-func_0200778c: @ 0x0200778c
+	thumb_func_start World_GetVisibility
+World_GetVisibility: @ 0x0200778c
 	ldr r2, [r0, #0x10]
 	adds r2, r0, r2
 	ldr r0, [r0, #0x14]

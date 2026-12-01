@@ -228,23 +228,51 @@ parser `world()` in `tools/assets.py`, `tools/assets.py <ver> worlds`):
   u16 uv_count, u16 colour_count`, then five u32 block offsets (relative
   to the segment), `-1`, padding, a bounding box at `+0x3C`
   (`s32 xmin, ymin, zmin, xmax, ymax, zmax`), then `range_count` 12-byte
-  face-range descriptors at `+0x6C` (`u16 first_face, u16 face_count`,
-  then flags -- the per-range texture/material is probably in here).
-- Blocks: **faces** (20 bytes each), **per-face attributes** (u32 each --
-  likely surface/collision type), **vertices** (`s16 x, y, z`), **UVs**
-  (`s16 u, v`), **colours** (BGR555).
-- **Face**: `u32 w0, u32 w1` (flags), then three words each packing three
-  10-bit indices: `w2` vertices (bits 30-31: a small flag 0/1/2), `w3`
-  UVs, `w4` colours.
+  **face ranges** at `+0x6C`: `u16 first_face, u16 face_count, u32 flags,
+  ...`. `Segment_Draw` (`0x0200465C`) masks the flags with `0x0030020B`:
+  bit 0 normal opaque, bit 1 translucent (alpha 30), `0x200` another
+  polygon mode, bits 20-21 a polygon parameter offset, and **bit 3 = range
+  not drawn** (698 ranges / 6,021 faces in USA: invisible walls and other
+  collision-only geometry).
+- Blocks: **faces** (20 bytes each), **per-face occupancy masks** (u32
+  each), **vertices** (`s16 x, y, z`), **UVs** (`s16 u, v`, scaled by the
+  texture size when drawn), **colours** (BGR555).
+- **Face**: `w0` low half = texture: `(s16)w0 >> 1` indexes the world's
+  texture bundle, `-1` = untextured (bit 0 is a separate flag); `w1` flags;
+  then three words each packing three 10-bit indices: `w2` vertices (bits
+  30-31: a small flag 0/1/2), `w3` UVs, `w4` colours.
+- **Occupancy mask** (one u32 per face): four 8-bit masks, each a single
+  run of set bits marking which cells of the segment's box the face
+  overlaps -- byte 0 along y (8 cells), byte 1 along z (8), bytes 2-3 along
+  x (16). Correlation of each byte's lowest set bit with the face's
+  minimum coordinate on that axis is 0.97-0.99. Used for fast collision /
+  culling lookups.
 
 Check: all 44 worlds in USA (724 segments, 105,146 triangles) and EUR
-parse with every vertex, UV and colour index in range; the block sizes
-match the counts in every segment (vertices 6 bytes, UVs 4, colours 2,
-faces 20, attributes 4 per face).
+parse with every vertex, UV and colour index in range and every face's
+texture index valid or untextured (7,071 untextured faces in USA); the
+block sizes match the counts in every segment (vertices 6 bytes, UVs 4,
+colours 2, faces 20, occupancy masks 4 per face); every occupancy byte is
+a single run of bits.
 
-Type `0x2E`: fixed header beginning `u32 2, 0`, then counts/sizes
-(e.g. `0x444, 0x1D, 0x44, 0x1D, 0, 0x11, 0x418, 0x80`); about 170 per
-course. Not a texture bundle; still unidentified.
+Type `0x2E` -- **skeletal animation clips** (one clip per asset). Every
+character declares its clips in `Character_DeclareAssets`
+(`0x0204197C`), next to its model; the node count at `+0x0C` of every one
+of that character's clips equals the skeleton node count of its model
+(e.g. 7, 11, 14, 18, 21 ... for the 12 racers), which is why each
+course loads ~170 of them. Header (all 275 USA clips):
+
+| offset | value |
+|---|---|
+| `+0x00` | `2` |
+| `+0x04` | `0` |
+| `+0x08` | length: `(frames - 1) / 60` s in 20.12 fixed point (`0x444` for 17 frames) |
+| `+0x0C`, `+0x14` | skeleton node count (always equal) |
+| `+0x10` | `0x44` |
+| `+0x1C` | frame count |
+| `+0x20`, `+0x24` | offset / size of the keyframe data |
+
+The keyframe encoding itself is not decoded yet.
 
 The table stops before the end of the file: 6,724 trailing bytes in USA
 and 298,768 in EUR belong to no entry (see `docs/unused.md`).

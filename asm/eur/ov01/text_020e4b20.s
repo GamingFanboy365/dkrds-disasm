@@ -2364,7 +2364,7 @@ ov01_func_020e5e24: @ 0x020e5e24
 	adds r1, r5, #0
 	adds r2, r6, #0
 	adds r3, r7, #0
-	bl func_02041e34
+	bl Character_DeclareAssets
 .Lov01_020e5e46:
 	adds3 r5, r5, 1
 	cmp r5, #0xd

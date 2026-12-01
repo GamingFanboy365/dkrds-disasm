@@ -477,7 +477,7 @@
 	.set func_02041748, 0x02041748
 	.type func_02041748, %function
 	.thumb_set Scene_GetDef, 0x02041849
-	.thumb_set func_0204197c, 0x0204197d
+	.thumb_set Character_DeclareAssets, 0x0204197d
 	.thumb_set func_02042750, 0x02042751
 	.thumb_set func_020428c4, 0x020428c5
 	.thumb_set func_02048168, 0x02048169
