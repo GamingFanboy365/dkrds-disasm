@@ -602,8 +602,8 @@ func_0205cd98: @ 0x0205cd98
 data_0205cda8: @ 0x0205cda8
 	.word 0x020f6754
 
-	thumb_func_start func_0205cdac
-func_0205cdac: @ 0x0205cdac
+	thumb_func_start KeyPickup_Ctor
+KeyPickup_Ctor: @ 0x0205cdac
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0200ebcc

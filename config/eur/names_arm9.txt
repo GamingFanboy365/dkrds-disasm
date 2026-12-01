@@ -202,3 +202,12 @@
 0x0200eee0 Object_Spawn
 0x0200ef10 ObjectManager_Add
 0x0205b8bc Object_CreateByType
+# propagated from usa arm9 by fingerprint
+0x0205cb28 HomingMissile_Ctor
+# object classes mapped from USA by factory type
+0x0205ca88 OilSlick_Ctor  # [0x145]
+0x0205cab0 OilSlickB_Ctor  # [0x146]
+0x0205ca60 Mine_Ctor  # [0x147]
+0x0205cb00 MineB_Ctor  # [0x149]
+0x0205cad8 BubbleTrap_Ctor  # [0x148]
+0x0205e098 KeyPickup_Ctor  # [0x60]

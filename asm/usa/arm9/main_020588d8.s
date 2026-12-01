@@ -4273,7 +4273,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aa7e
-	bl func_0205b784
+	bl Mine_Ctor
 	pop {r3, pc}
 .L0205a992:
 	movs r0, #0xd1
@@ -4281,7 +4281,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aa7e
-	bl func_0205b7ac
+	bl OilSlick_Ctor
 	pop {r3, pc}
 .L0205a9a4:
 	subs r1, #0x5a
@@ -4289,7 +4289,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aa7e
-	bl func_0205b7d4
+	bl OilSlickB_Ctor
 	pop {r3, pc}
 .L0205a9b6:
 	subs r1, #0x3e
@@ -4297,7 +4297,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aa7e
-	bl func_0205b7fc
+	bl BubbleTrap_Ctor
 	pop {r3, pc}
 .L0205a9c8:
 	subs r1, #0x46
@@ -4305,7 +4305,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aa7e
-	bl func_0205b824
+	bl MineB_Ctor
 	pop {r3, pc}
 .L0205a9da:
 	movs r0, #0xe8
@@ -4320,7 +4320,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aa7e
-	bl func_0205b84c
+	bl HomingMissile_Ctor
 	pop {r3, pc}
 .L0205a9fc:
 	adds r1, #0x1e
@@ -5247,7 +5247,7 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b2ca
-	bl func_0205cdac
+	bl KeyPickup_Ctor
 	pop {r3, pc}
 .L0205b20e:
 	ldr r0, data_0205b4a8 @ =0x0000041c
@@ -5925,8 +5925,8 @@ data_0205b77c: @ 0x0205b77c
 data_0205b780: @ 0x0205b780
 	.word data_020963ac
 
-	thumb_func_start func_0205b784
-func_0205b784: @ 0x0205b784
+	thumb_func_start Mine_Ctor
+Mine_Ctor: @ 0x0205b784
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0202bbd4
@@ -5947,8 +5947,8 @@ data_0205b7a4: @ 0x0205b7a4
 data_0205b7a8: @ 0x0205b7a8
 	.word data_020972ec
 
-	thumb_func_start func_0205b7ac
-func_0205b7ac: @ 0x0205b7ac
+	thumb_func_start OilSlick_Ctor
+OilSlick_Ctor: @ 0x0205b7ac
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0202bbd4
@@ -5969,8 +5969,8 @@ data_0205b7cc: @ 0x0205b7cc
 data_0205b7d0: @ 0x0205b7d0
 	.word data_020974ec
 
-	thumb_func_start func_0205b7d4
-func_0205b7d4: @ 0x0205b7d4
+	thumb_func_start OilSlickB_Ctor
+OilSlickB_Ctor: @ 0x0205b7d4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0202bbd4
@@ -5991,8 +5991,8 @@ data_0205b7f4: @ 0x0205b7f4
 data_0205b7f8: @ 0x0205b7f8
 	.word data_02097484
 
-	thumb_func_start func_0205b7fc
-func_0205b7fc: @ 0x0205b7fc
+	thumb_func_start BubbleTrap_Ctor
+BubbleTrap_Ctor: @ 0x0205b7fc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0202bbd4
@@ -6013,8 +6013,8 @@ data_0205b81c: @ 0x0205b81c
 data_0205b820: @ 0x0205b820
 	.word data_02096cdc
 
-	thumb_func_start func_0205b824
-func_0205b824: @ 0x0205b824
+	thumb_func_start MineB_Ctor
+MineB_Ctor: @ 0x0205b824
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0202bbd4
@@ -6035,8 +6035,8 @@ data_0205b844: @ 0x0205b844
 data_0205b848: @ 0x0205b848
 	.word data_02097864
 
-	thumb_func_start func_0205b84c
-func_0205b84c: @ 0x0205b84c
+	thumb_func_start HomingMissile_Ctor
+HomingMissile_Ctor: @ 0x0205b84c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0200e500

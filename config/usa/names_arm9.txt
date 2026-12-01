@@ -218,3 +218,11 @@
 0x01ffb0b0 Object_SetPosition     # +0x20 x, y, z
 0x01ffb100 Object_SetScale        # +0x2C
 0x01ffb108 Object_SetRotation     # +0x38
+# object classes named from the sound effects their methods play (tools/objects.py; type in brackets)
+0x0205b7ac OilSlick_Ctor          # [0x145] SE_oil_spill
+0x0205b7d4 OilSlickB_Ctor         # [0x146] SE_oil_spill_02
+0x0205b784 Mine_Ctor              # [0x147] SE_lay_mine
+0x0205b824 MineB_Ctor             # [0x149] SE_lay_mine
+0x0205b7fc BubbleTrap_Ctor        # [0x148] SE_bubbles
+0x0205b84c HomingMissile_Ctor     # [0x14C] SE_homing_missile_02
+0x0205cdac KeyPickup_Ctor         # [0x060] SE_key_01

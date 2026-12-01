@@ -3999,12 +3999,12 @@ func_0205c9f0 0x0205c9f0 thumb
 func_0205ca0c 0x0205ca0c thumb
 func_0205ca28 0x0205ca28 thumb
 func_0205ca44 0x0205ca44 thumb
-func_0205ca60 0x0205ca60 thumb
-func_0205ca88 0x0205ca88 thumb
-func_0205cab0 0x0205cab0 thumb
-func_0205cad8 0x0205cad8 thumb
-func_0205cb00 0x0205cb00 thumb
-func_0205cb28 0x0205cb28 thumb
+Mine_Ctor 0x0205ca60 thumb
+OilSlick_Ctor 0x0205ca88 thumb
+OilSlickB_Ctor 0x0205cab0 thumb
+BubbleTrap_Ctor 0x0205cad8 thumb
+MineB_Ctor 0x0205cb00 thumb
+HomingMissile_Ctor 0x0205cb28 thumb
 func_0205cb44 0x0205cb44 thumb
 func_0205cb60 0x0205cb60 thumb
 func_0205cb7c 0x0205cb7c thumb
@@ -4098,7 +4098,7 @@ func_0205dff0 0x0205dff0 thumb
 func_0205e00c 0x0205e00c thumb
 func_0205e068 0x0205e068 thumb
 func_0205e084 0x0205e084 thumb
-func_0205e098 0x0205e098 thumb
+KeyPickup_Ctor 0x0205e098 thumb
 func_0205e0b4 0x0205e0b4 thumb
 func_0205e15c 0x0205e15c thumb
 func_0205e178 0x0205e178 thumb
