@@ -1,6 +1,9 @@
-func_01ff8000 0x01ff8000 arm
-func_01ff821c 0x01ff821c arm
+Anim_DecodeFrame 0x01ff8000 arm
+Anim_SamplePose 0x01ff821c arm
 func_01ff84d0 0x01ff84d0 arm
+func_01ff84fc 0x01ff84fc arm
+func_01ff8600 0x01ff8600 arm
+func_01ff868c 0x01ff868c arm
 func_01ff8838 0x01ff8838 arm
 func_01ff8acc 0x01ff8acc arm
 func_01ff8be0 0x01ff8be0 arm
@@ -20,6 +23,7 @@ func_01ff9810 0x01ff9810 arm
 func_01ff988c 0x01ff988c arm
 func_01ff9910 0x01ff9910 arm
 func_01ff998c 0x01ff998c arm
+func_01ff9a6c 0x01ff9a6c arm
 func_01ff9bac 0x01ff9bac arm
 func_01ff9bec 0x01ff9bec arm
 func_01ff9c54 0x01ff9c54 arm
@@ -126,7 +130,8 @@ func_01ffcb78 0x01ffcb78 thumb
 func_01ffcbe4 0x01ffcbe4 thumb
 func_01ffcc40 0x01ffcc40 arm
 func_01ffcd44 0x01ffcd44 arm
-func_01ffcda4 0x01ffcda4 arm
+func_01ffcd74 0x01ffcd74 arm
+func_01ffcd94 0x01ffcd94 arm
 func_01ffce08 0x01ffce08 arm
 func_01ffce18 0x01ffce18 arm
 func_01ffce34 0x01ffce34 arm
@@ -140,13 +145,17 @@ func_01ffd794 0x01ffd794 arm
 func_01ffd838 0x01ffd838 arm
 func_01ffd84c 0x01ffd84c arm
 func_01ffdb14 0x01ffdb14 arm
+func_01ffdc68 0x01ffdc68 arm
 func_01ffe150 0x01ffe150 arm
 func_01ffe1e0 0x01ffe1e0 arm
 func_01ffe338 0x01ffe338 arm
 func_01ffe370 0x01ffe370 arm
 func_01ffe3c8 0x01ffe3c8 arm
+func_01ffe554 0x01ffe554 arm
 func_01ffe5a8 0x01ffe5a8 arm
 func_01ffe658 0x01ffe658 arm
+Bits_Read 0x01ffe68c arm
+Bits_ReadVec3 0x01ffe6b8 arm
 func_01ffe748 0x01ffe748 arm
 func_01fff5fc 0x01fff5fc thumb
 func_01fff630 0x01fff630 thumb
@@ -300,7 +309,6 @@ func_020045f8 0x020045f8 thumb
 func_02004618 0x02004618 thumb
 func_02004638 0x02004638 thumb
 Segment_Draw 0x0200465c arm
-func_02004a54 0x02004a54 thumb
 func_02004adc 0x02004adc thumb
 func_02004b04 0x02004b04 thumb
 func_02004b10 0x02004b10 thumb
@@ -976,6 +984,7 @@ func_0200ff38 0x0200ff38 arm
 func_0200ff6c 0x0200ff6c arm
 func_0200ffa8 0x0200ffa8 arm
 func_02010080 0x02010080 arm
+func_020100c0 0x020100c0 arm
 func_02010118 0x02010118 thumb
 func_020101c0 0x020101c0 thumb
 func_02010234 0x02010234 thumb
@@ -1791,6 +1800,7 @@ func_0201f1dc 0x0201f1dc thumb
 func_0201f1e8 0x0201f1e8 thumb
 func_0201f200 0x0201f200 arm
 func_0201f28c 0x0201f28c thumb
+func_0201f31c 0x0201f31c arm
 func_0201f374 0x0201f374 arm
 func_0201f478 0x0201f478 arm
 func_0201f4cc 0x0201f4cc thumb
@@ -3941,6 +3951,9 @@ func_0205a008 0x0205a008 thumb
 func_0205a038 0x0205a038 thumb
 func_0205a04c 0x0205a04c thumb
 func_0205a068 0x0205a068 thumb
+func_0205a09c 0x0205a09c thumb
+func_0205a0dc 0x0205a0dc arm
+func_0205a268 0x0205a268 arm
 func_0205a360 0x0205a360 thumb
 func_0205a390 0x0205a390 thumb
 func_0205a3b4 0x0205a3b4 thumb
@@ -5771,6 +5784,7 @@ _deq 0x02088954 arm
 _dneq 0x020889e0 arm
 _fgr 0x02088a6c arm
 _fls 0x02088ac8 arm
+func_02088b30 0x02088b30 arm
 _f2d 0x02088ee8 arm
 _ffix 0x02088f6c arm
 func_02088fa0 0x02088fa0 arm

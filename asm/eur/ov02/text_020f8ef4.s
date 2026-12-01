@@ -852,7 +852,7 @@ ov02_func_020f9520: @ 0x020f9520
 	ldr r0, [r5, r0]
 	ldr r1, [r4, r1]
 	ldr r2, [r4, r2]
-	blx data_0205b544
+	blx func_0205b544
 	ldr r0, [r5, r7]
 	adds3 r6, r6, 1
 	adds r4, #8
@@ -957,7 +957,7 @@ ov02_func_020f9520: @ 0x020f9520
 	ldr r1, [r7, r1]
 	ldr r2, [r7, r2]
 	asrs r3, r3, #1
-	blx data_0205b3b8
+	blx func_0205b3b8
 	movs r0, #0x43
 	lsls r0, r0, #6
 	adds r2, r4, r0
@@ -1985,7 +1985,7 @@ ov02_func_020f9d58: @ 0x020f9d58
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
 	asrs r3, r3, #1
-	blx data_0205b3b8
+	blx func_0205b3b8
 	ldrb r0, [r7]
 	adds3 r6, r6, 1
 	adds3 r4, r4, 4

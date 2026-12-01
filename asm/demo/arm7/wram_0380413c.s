@@ -473,21 +473,54 @@ SPIi_SetEntry: @ 0x038046a8
 	ldr r2, arm7_data_0380476c @ =0x0380a650
 	ldr r3, [r2, #0x48c]
 	mov r1, #0x18
-	.word 0xe00c0193, 0xe59f308c, 0xe783500c, 0xe592348c
-	.word 0xe0050193, 0xe59f3080, 0xe7834005, 0xe28d3018
-	.word 0xe3c33003, 0xe2836004, 0xe3a0e000, 0xe1ddc1b8
-	.word 0xea000006, 0xe2866004, 0xe5165004, 0xe592448c
-	.word 0xe0232194, 0xe083310e, 0xe5835314, 0xe28ee001
-	.word 0xe15e000c, 0xbafffff6, 0xe59f1034, 0xe591448c
-	.word 0xe2842001, 0xe202200f, 0xe581248c, 0xebffe75b
-	.word 0xe59f0028, 0xe59f201c, 0xe3a01018, 0xe0212194
-	.word 0xe3a02000, 0xebffe182
+	mul ip, r3, r1
+	ldr r3, arm7_data_03804770 @ =0x0380a95c
+	str r5, [r3, ip]
+	ldr r3, [r2, #0x48c]
+	mul r5, r3, r1
+	ldr r3, arm7_data_03804774 @ =0x0380a960
+	str r4, [r3, r5]
+	add r3, sp, #0x18
+	bic r3, r3, #3
+	add r6, r3, #4
+	mov lr, #0
+	ldrh ip, [sp, #0x18]
+	b .Larm7_03804728
+.Larm7_0380470c:
+	add r6, r6, #4
+	ldr r5, [r6, #-4]
+	ldr r4, [r2, #0x48c]
+	mla r3, r4, r1, r2
+	add r3, r3, lr, lsl #2
+	str r5, [r3, #0x314]
+	add lr, lr, #1
+.Larm7_03804728:
+	cmp lr, ip
+	blt .Larm7_0380470c
+	ldr r1, arm7_data_0380476c @ =0x0380a650
+	ldr r4, [r1, #0x48c]
+	add r2, r4, #1
+	and r2, r2, #0xf
+	str r2, [r1, #0x48c]
+	bl OS_RestoreInterrupts
+	ldr r0, arm7_data_03804778 @ =0x0380a8fc
+	ldr r2, arm7_data_03804770 @ =0x0380a95c
+	mov r1, #0x18
+	mla r1, r4, r1, r2
+	mov r2, #0
+	bl arm7_func_037fcd6c
 .Larm7_03804760:
 	pop {r4, r5, r6, lr}
 	add sp, sp, #0x10
 	bx lr
 arm7_data_0380476c: @ 0x0380476c
-	.word 0x0380a650, 0x0380a95c, 0x0380a960, 0x0380a8fc
+	.word 0x0380a650
+arm7_data_03804770: @ 0x03804770
+	.word 0x0380a95c
+arm7_data_03804774: @ 0x03804774
+	.word 0x0380a960
+arm7_data_03804778: @ 0x03804778
+	.word 0x0380a8fc
 
 	arm_func_start SPIi_ReleaseException
 SPIi_ReleaseException: @ 0x0380477c
@@ -705,12 +738,28 @@ SPI_Init: @ 0x03804998
 	ldr r7, arm7_data_03804aa8 @ =0x0380a95c
 	mov r6, r8
 	mov r5, #0x18
-	.word 0xe0207598, 0xe1a01006, 0xe1a02005, 0xebffe76b
-	.word 0xe2888001, 0xe3580010, 0xbafffff8, 0xe3a02000
-	.word 0xe59f003c, 0xe580248c, 0xe5802494, 0xe5802490
-	.word 0xe3a00c02, 0xe58d0000, 0xe58d4004, 0xe59f0034
-	.word 0xe59f1034, 0xe59f3020, 0xebffdf02, 0xe59f0024
-	.word 0xebffde70
+.Larm7_03804a34:
+	mla r0, r8, r5, r7
+	mov r1, r6
+	mov r2, r5
+	bl MI_CpuFill8
+	add r8, r8, #1
+	cmp r8, #0x10
+	blt .Larm7_03804a34
+	mov r2, #0
+	ldr r0, arm7_data_03804a98 @ =0x0380a650
+	str r2, [r0, #0x48c]
+	str r2, [r0, #0x494]
+	str r2, [r0, #0x490]
+	mov r0, #0x200
+	str r0, [sp]
+	str r4, [sp, #4]
+	ldr r0, arm7_data_03804aac @ =0x0380a658
+	ldr r1, arm7_data_03804ab0 @ =0x03804614
+	ldr r3, arm7_data_03804aa0 @ =0x0380a8fc
+	bl arm7_func_037fc68c
+	ldr r0, arm7_data_03804aac @ =0x0380a658
+	bl arm7_func_037fc44c
 .Larm7_03804a88:
 	add sp, sp, #8
 	pop {r4, r5, r6, r7, r8, lr}
@@ -726,7 +775,11 @@ arm7_data_03804aa0: @ 0x03804aa0
 arm7_data_03804aa4: @ 0x03804aa4
 	.word 0x0380a91c
 arm7_data_03804aa8: @ 0x03804aa8
-	.word 0x0380a95c, 0x0380a658, arm7_func_03804614
+	.word 0x0380a95c
+arm7_data_03804aac: @ 0x03804aac
+	.word 0x0380a658
+arm7_data_03804ab0: @ 0x03804ab0
+	.word arm7_func_03804614
 
 	arm_func_start arm7_func_03804ab4
 arm7_func_03804ab4: @ 0x03804ab4
@@ -875,14 +928,27 @@ TP_ExecuteProcess: @ 0x03804b74
 	mov r5, #0xa
 	ldr r4, arm7_data_03804da0 @ =0x03804afc
 	b .Larm7_03804cf0
-	.word 0xe0000899, 0xeb000bda, 0xe59a100c, 0xe0810000
-	.word 0xe1a01008, 0xeb000bd6, 0xe0872089, 0xe1c21cbc
-	.word 0xe58d9000, 0xe3a00028, 0xe0206099, 0xe1d21cfc
-	.word 0xe1a02005, 0xe1a03004, 0xebffe538, 0xe2899001
+.Larm7_03804cb0:
+	mul r0, sb, r8
+	bl arm7_func_03807c24
+	ldr r1, [sl, #0xc]
+	add r0, r1, r0
+	mov r1, r8
+	bl arm7_func_03807c24
+	add r2, r7, sb, lsl #1
+	strh r1, [r2, #0xcc]
+	str sb, [sp]
+	mov r0, #0x28
+	mla r0, sb, r0, r6
+	ldrsh r1, [r2, #0xcc]
+	mov r2, r5
+	mov r3, r4
+	bl OS_SetPeriodicVAlarm
+	add sb, sb, #1
 .Larm7_03804cf0:
 	ldr r1, [sl, #8]
 	cmp sb, r1
-	.inst 0x3affffec @ blo #0x3804cb0
+	blo .Larm7_03804cb0
 	ldr r0, [sl, #4]
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
@@ -1163,22 +1229,64 @@ TP_Init: @ 0x0380505c
 	ldr r6, arm7_data_03805154 @ =0x0380ab20
 	ldr r5, arm7_data_03805158 @ =0x54505641
 	mov r4, #0x28
-	.word 0xe0286497, 0xe1a00008, 0xebffe490, 0xe1a00008
-	.word 0xe1a01005, 0xebffe41f, 0xe2877001, 0xe3570004
-	.word 0xbafffff6, 0xe59f1080, 0xe1d100b0, 0xe2100080
-	.word 0x1afffffc, 0xe59f0074, 0xe1c100b0, 0xe3a01084
-	.word 0xe59f006c, 0xe1c010b0, 0xe59f105c, 0xe1d100b0
-	.word 0xe2100080, 0x1afffffc, 0xe3a01000, 0xe59f0050
-	.word 0xe1c010b0, 0xe59f1040, 0xe1d100b0, 0xe2100080
-	.word 0x1afffffc, 0xe59f003c, 0xe1c100b0, 0xe3a01000
-	.word 0xe59f002c, 0xe1c010b0, 0xe59f101c, 0xe1d100b0
-	.word 0xe2100080, 0x1afffffc, 0xe8bd41f0, 0xe12fff1e
+.Larm7_038050b0:
+	mla r8, r7, r4, r6
+	mov r0, r8
+	bl OS_CreateVAlarm
+	mov r0, r8
+	mov r1, r5
+	bl OS_SetVAlarmTag
+	add r7, r7, #1
+	cmp r7, #4
+	blt .Larm7_038050b0
+	ldr r1, arm7_data_0380515c @ =0x040001c0
+.Larm7_038050d8:
+	ldrh r0, [r1]
+	ands r0, r0, #0x80
+	bne .Larm7_038050d8
+	ldr r0, arm7_data_03805160 @ =0x00008a01
+	strh r0, [r1]
+	mov r1, #0x84
+	ldr r0, arm7_data_03805164 @ =0x040001c2
+	strh r1, [r0]
+	ldr r1, arm7_data_0380515c @ =0x040001c0
+.Larm7_038050fc:
+	ldrh r0, [r1]
+	ands r0, r0, #0x80
+	bne .Larm7_038050fc
+	mov r1, #0
+	ldr r0, arm7_data_03805164 @ =0x040001c2
+	strh r1, [r0]
+	ldr r1, arm7_data_0380515c @ =0x040001c0
+.Larm7_03805118:
+	ldrh r0, [r1]
+	ands r0, r0, #0x80
+	bne .Larm7_03805118
+	ldr r0, arm7_data_03805168 @ =0x00008201
+	strh r0, [r1]
+	mov r1, #0
+	ldr r0, arm7_data_03805164 @ =0x040001c2
+	strh r1, [r0]
+	ldr r1, arm7_data_0380515c @ =0x040001c0
+.Larm7_0380513c:
+	ldrh r0, [r1]
+	ands r0, r0, #0x80
+	bne .Larm7_0380513c
+	pop {r4, r5, r6, r7, r8, lr}
+	bx lr
 arm7_data_03805150: @ 0x03805150
 	.word 0x0380aaf4
 arm7_data_03805154: @ 0x03805154
 	.word 0x0380ab20
 arm7_data_03805158: @ 0x03805158
-	.word 0x54505641, 0x040001c0, 0x00008a01, 0x040001c2
+	.word 0x54505641
+arm7_data_0380515c: @ 0x0380515c
+	.word 0x040001c0
+arm7_data_03805160: @ 0x03805160
+	.word 0x00008a01
+arm7_data_03805164: @ 0x03805164
+	.word 0x040001c2
+arm7_data_03805168: @ 0x03805168
 	.word 0x00008201
 
 	arm_func_start TP_ExecSampling
@@ -2357,16 +2465,45 @@ PM_SelfBlinkProc: @ 0x03806040
 	ldr r6, arm7_data_03806160 @ =0x0380830c
 	sub r1, r3, #4
 	mov r0, #0xc
-	.word 0xe0050091, 0xe0864005, 0xe59f00a0, 0xe5900000
-	.word 0xe1d410ba, 0xeb0006d5, 0xe7965005, 0xe594e004
-	.word 0xe3a03000, 0xe3a02102, 0xe1a0c033, 0xe2601020
-	.word 0xe18cc112, 0xe2401020, 0xe18cc132, 0xe00e0032
-	.word 0xe005100c, 0xe1500003, 0x01510003, 0x13a03001
-	.word 0x03a03002, 0xe59f0054, 0xe5901000, 0xe281c001
-	.word 0xe580c000, 0xe1d420b8, 0xe1d410ba, 0xe0010192
-	.word 0xe15c0001, 0x23a01000, 0x25801000, 0xe59f0024
-	.word 0xe5900000, 0xe1530000, 0x0a000003, 0xe3a00003
-	.word 0xe3a01066, 0xe3a02001, 0xebfff955
+	mul r5, r1, r0
+	add r4, r6, r5
+	ldr r0, arm7_data_03806164 @ =0x0380ac04
+	ldr r0, [r0]
+	ldrh r1, [r4, #0xa]
+	bl arm7_func_03807c24
+	ldr r5, [r6, r5]
+	ldr lr, [r4, #4]
+	mov r3, #0
+	mov r2, #0x80000000
+	lsr ip, r3, r0
+	rsb r1, r0, #0x20
+	orr ip, ip, r2, lsl r1
+	sub r1, r0, #0x20
+	orr ip, ip, r2, lsr r1
+	and r0, lr, r2, lsr r0
+	and r1, r5, ip
+	cmp r0, r3
+	cmpeq r1, r3
+	movne r3, #1
+	moveq r3, #2
+	ldr r0, arm7_data_03806164 @ =0x0380ac04
+	ldr r1, [r0]
+	add ip, r1, #1
+	str ip, [r0]
+	ldrh r2, [r4, #8]
+	ldrh r1, [r4, #0xa]
+	mul r1, r2, r1
+	cmp ip, r1
+	movhs r1, #0
+	strhs r1, [r0]
+	ldr r0, arm7_data_0380615c @ =0x03808308
+	ldr r0, [r0]
+	cmp r3, r0
+	beq .Larm7_03806150
+	mov r0, #3
+	mov r1, #0x66
+	mov r2, #1
+	bl SPIi_SetEntry
 .Larm7_03806150:
 	pop {r4, r5, r6, lr}
 	bx lr
@@ -2375,7 +2512,9 @@ arm7_data_03806158: @ 0x03806158
 arm7_data_0380615c: @ 0x0380615c
 	.word arm7_data_03808308
 arm7_data_03806160: @ 0x03806160
-	.word arm7_data_0380830c, 0x0380ac04
+	.word arm7_data_0380830c
+arm7_data_03806164: @ 0x03806164
+	.word 0x0380ac04
 
 	arm_func_start arm7_func_03806168
 arm7_func_03806168: @ 0x03806168
@@ -4533,11 +4672,15 @@ WMSP_GetAllowedChannel: @ 0x038080a0
 	bl _s32_div_f
 	lsl r0, r1, #1
 	sub r0, r0, #1
-	.word 0xe0288097, 0xe1a00814, 0xe0160000, 0x1a000002
-	.word 0xe2877001
+	mla r8, r7, r0, r8
+	lsl r0, r4, r8
+	ands r0, r6, r0
+	bne .Larm7_03808174
+	add r7, r7, #1
 .Larm7_0380816c:
 	cmp r7, r5
 	blt .Larm7_03808144
+.Larm7_03808174:
 	sub r0, sl, r8
 	cmp r0, #5
 	blt .Larm7_0380818c

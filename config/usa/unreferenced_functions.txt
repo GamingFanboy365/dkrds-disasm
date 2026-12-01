@@ -1,19 +1,12 @@
 # module address name -- functions with no static reference (dead-code candidates)
-arm7 0x027e01d8 WMSP_SetThreadPriorityHigh
 arm7 0x027e091c arm7_func_027e091c
 arm7 0x027e0950 arm7_func_027e0950
 arm7 0x027e0c18 arm7_func_027e0c18
 arm7 0x027e0da0 arm7_func_027e0da0
 arm7 0x027e0dd4 arm7_func_027e0dd4
-arm7 0x027e1728 arm7_func_027e1728
 arm7 0x027e1c2c arm7_func_027e1c2c
 arm7 0x027e1c78 arm7_func_027e1c78
 arm7 0x027e1ddc arm7_func_027e1ddc
-arm7 0x027e67a4 WMSP_SetVAlarm
-arm7 0x027e6b70 arm7_func_027e6b70
-arm7 0x027e7dc8 WMSP_InitSendQueue
-arm7 0x027f1630 TxPsPollFrame
-arm7 0x037fd610 arm7_func_037fd610
 arm7 0x037fde4a arm7_func_037fde4a
 arm7 0x037fee2c arm7_func_037fee2c
 arm7 0x037fee84 arm7_func_037fee84
@@ -62,12 +55,6 @@ arm7 0x03803a74 arm7_func_03803a74
 arm7 0x03803f14 arm7_func_03803f14
 arm7 0x0380410c arm7_func_0380410c
 arm7 0x03804460 arm7_func_03804460
-arm9 0x01ff9144 func_01ff9144
-arm9 0x01ffa424 func_01ffa424
-arm9 0x01ffa53c func_01ffa53c
-arm9 0x01ffcda4 func_01ffcda4
-arm9 0x01ffe150 func_01ffe150
-arm9 0x01ffe370 func_01ffe370
 arm9 0x02000066 SVC_CpuSetFast
 arm9 0x0200011e SVC_Halt
 arm9 0x02000176 SVC_WaitIntr
@@ -87,7 +74,6 @@ arm9 0x02001202 func_02001202
 arm9 0x0200207e func_0200207e
 arm9 0x020020fe func_020020fe
 arm9 0x02003e44 func_02003e44
-arm9 0x02004a54 func_02004a54
 arm9 0x02008dc0 func_02008dc0
 arm9 0x02009544 func_02009544
 arm9 0x02009558 func_02009558
@@ -113,7 +99,6 @@ arm9 0x0200c528 func_0200c528
 arm9 0x0200c694 func_0200c694
 arm9 0x0200c850 func_0200c850
 arm9 0x0200c8ec func_0200c8ec
-arm9 0x02010294 func_02010294
 arm9 0x02010724 func_02010724
 arm9 0x020174d0 func_020174d0
 arm9 0x02017580 func_02017580
@@ -202,12 +187,9 @@ arm9 0x020356c0 func_020356c0
 arm9 0x020357dc func_020357dc
 arm9 0x020359bc func_020359bc
 arm9 0x02035a9c func_02035a9c
-arm9 0x02036df0 func_02036df0
 arm9 0x02037590 func_02037590
 arm9 0x02037a14 func_02037a14
 arm9 0x020395f8 func_020395f8
-arm9 0x0203a8b8 func_0203a8b8
-arm9 0x0203a92c func_0203a92c
 arm9 0x0203d540 func_0203d540
 arm9 0x02040540 func_02040540
 arm9 0x02040a48 func_02040a48
@@ -388,7 +370,6 @@ arm9 0x02066214 func_02066214
 arm9 0x020663b0 func_020663b0
 arm9 0x0206644a func_0206644a
 arm9 0x0206a428 func_0206a428
-arm9 0x02070f78 func_02070f78
 arm9 0x020779ea func_020779ea
 arm9 0x02079818 func_02079818
 arm9 0x0207ad60 func_0207ad60

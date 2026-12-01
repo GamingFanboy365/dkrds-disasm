@@ -162,8 +162,8 @@ annotated as they get named. Counts:
 <!-- unref:start -->
 | version | module | unreferenced / functions |
 |---|---|---|
-| usa | arm7 | 63 / 1101 |
-| usa | arm9 | 352 / 5846 |
+| usa | arm7 | 56 / 1119 |
+| usa | arm9 | 340 / 5860 |
 | usa | ov00 | 65 / 512 |
 | usa | ov01 | 89 / 577 |
 | usa | ov02 | 63 / 689 |
@@ -171,8 +171,8 @@ annotated as they get named. Counts:
 | usa | ov04 | 19 / 372 |
 | usa | ov05 | 91 / 2092 |
 | usa | ov07 | 14 / 101 |
-| eur | arm7 | 63 / 1101 |
-| eur | arm9 | 280 / 5864 |
+| eur | arm7 | 56 / 1119 |
+| eur | arm9 | 267 / 5877 |
 | eur | ov00 | 52 / 511 |
 | eur | ov01 | 73 / 576 |
 | eur | ov02 | 67 / 690 |
@@ -180,10 +180,10 @@ annotated as they get named. Counts:
 | eur | ov04 | 20 / 373 |
 | eur | ov05 | 91 / 2092 |
 | eur | ov07 | 14 / 102 |
-| demo | arm7 | 28 / 1019 |
-| demo | arm9 | 38 / 709 |
+| demo | arm7 | 10 / 1034 |
+| demo | arm9 | 20 / 716 |
 | proto | arm7 | 0 / 17 |
-| proto | arm9 | 51 / 265 |
+| proto | arm9 | 23 / 285 |
 <!-- unref:end -->
 
 Examples with recognisable strings (USA ARM9):

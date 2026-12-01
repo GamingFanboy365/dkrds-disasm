@@ -1518,9 +1518,17 @@ _ll_sdiv: @ 0x03804d78
 	blt .Larm7_03804f00
 	pop {r4, r5, r6, r7, fp, ip, lr}
 	bx lr
-arm7_data_03804f28: @ 0x03804f28
-	.word 0xe92d4030, 0xe0845290, 0xe0244390, 0xe0244192
-	.word 0xe1a01004, 0xe1a00005, 0xe8bd4030, 0xe12fff1e
+
+	arm_func_start arm7_func_03804f28
+arm7_func_03804f28: @ 0x03804f28
+	push {r4, r5, lr}
+	umull r5, r4, r0, r2
+	mla r4, r0, r3, r4
+	mla r4, r2, r1, r4
+	mov r1, r4
+	mov r0, r5
+	pop {r4, r5, lr}
+	bx lr
 
 	arm_func_start _ll_shl
 _ll_shl: @ 0x03804f48
@@ -1839,11 +1847,15 @@ WMSP_GetAllowedChannel: @ 0x03805640
 	bl _s32_div_f
 	lsl r0, r1, #1
 	sub r0, r0, #1
-	.word 0xe0288097, 0xe1a00814, 0xe0160000, 0x1a000002
-	.word 0xe2877001
+	mla r8, r7, r0, r8
+	lsl r0, r4, r8
+	ands r0, r6, r0
+	bne .Larm7_03805714
+	add r7, r7, #1
 .Larm7_0380570c:
 	cmp r7, r5
 	blt .Larm7_038056e4
+.Larm7_03805714:
 	sub r0, sl, r8
 	cmp r0, #5
 	blt .Larm7_0380572c

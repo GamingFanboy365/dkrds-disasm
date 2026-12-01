@@ -1265,7 +1265,7 @@ ov00_func_020e5548: @ 0x020e5548
 	bl func_02019b34
 	ldr r0, ov00_data_020e57b4 @ =0x027e0bec
 	ldr r0, [r0]
-	blx data_01ffdc68
+	blx func_01ffdc68
 	add r0, sp, #0x40
 	str r0, [sp]
 	ldr r0, ov00_data_020e57b8 @ =0x027e0bf0

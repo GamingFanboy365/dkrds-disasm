@@ -498,8 +498,10 @@
 	.thumb_set func_0205b2e4, 0x0205b2e5
 	.thumb_set func_0205b314, 0x0205b315
 	.thumb_set func_0205b344, 0x0205b345
-	.set data_0205b3b8, 0x0205b3b8
-	.set data_0205b544, 0x0205b544
+	.set func_0205b3b8, 0x0205b3b8
+	.type func_0205b3b8, %function
+	.set func_0205b544, 0x0205b544
+	.type func_0205b544, %function
 	.thumb_set func_0205b63c, 0x0205b63d
 	.thumb_set func_0205b71c, 0x0205b71d
 	.thumb_set func_0205b788, 0x0205b789

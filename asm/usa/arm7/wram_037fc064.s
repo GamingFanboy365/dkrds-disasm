@@ -142,17 +142,54 @@ arm7_func_037fc1ec: @ 0x037fc1ec
 	ldr ip, [pc]
 	bx ip
 	.word arm7_func_037fc3ac
-arm7_data_037fc20c: @ 0x037fc20c
-	.word 0xe92d4030, 0xe24dd034, 0xe1a05000, 0xe28d0008
-	.word 0xeb0006a7, 0xe59f007c, 0xe5900000, 0xe5900000
-	.word 0xe58d0004, 0xeb000879, 0xe1a04000, 0xe28d0008
-	.word 0xe59d1004, 0xe5810094, 0xe28d1004, 0xe58d1000
-	.word 0xe3a02000, 0xe59f1050, 0xe083c195, 0xe0233295
-	.word 0xe0233192, 0xe1a02323, 0xe1a0132c, 0xe1811d03
-	.word 0xe59f3038, 0xeb000629, 0xe3a05000, 0xea000001
-	.word 0xe1a00005, 0xeb000075, 0xe59d0004, 0xe3500000
-	.word 0x1afffffa, 0xe1a00004, 0xeb000865, 0xe28dd034
-	.word 0xe8bd4030, 0xe12fff1e, 0x038059cc, 0x000082ea
+
+	arm_func_start arm7_func_037fc20c
+arm7_func_037fc20c: @ 0x037fc20c
+	push {r4, r5, lr}
+	sub sp, sp, #0x34
+	mov r5, r0
+	add r0, sp, #8
+	bl OS_CreateAlarm
+	ldr r0, arm7_data_037fc2a4 @ =0x038059cc
+	ldr r0, [r0]
+	ldr r0, [r0]
+	str r0, [sp, #4]
+	bl OS_DisableInterrupts
+	mov r4, r0
+	add r0, sp, #8
+	ldr r1, [sp, #4]
+	str r0, [r1, #0x94]
+	add r1, sp, #4
+	str r1, [sp]
+	mov r2, #0
+	ldr r1, arm7_data_037fc2a8 @ =0x000082ea
+	umull ip, r3, r5, r1
+	mla r3, r5, r2, r3
+	mla r3, r2, r1, r3
+	lsr r2, r3, #6
+	lsr r1, ip, #6
+	orr r1, r1, r3, lsl #26
+	ldr r3, arm7_data_037fc2ac @ =0x037fc1ec
+	bl OS_SetAlarm
+	mov r5, #0
+	b .Larm7_037fc284
+.Larm7_037fc27c:
+	mov r0, r5
+	bl arm7_func_037fc45c
+.Larm7_037fc284:
+	ldr r0, [sp, #4]
+	cmp r0, #0
+	bne .Larm7_037fc27c
+	mov r0, r4
+	bl OS_RestoreInterrupts
+	add sp, sp, #0x34
+	pop {r4, r5, lr}
+	bx lr
+arm7_data_037fc2a4: @ 0x037fc2a4
+	.word 0x038059cc
+arm7_data_037fc2a8: @ 0x037fc2a8
+	.word 0x000082ea
+arm7_data_037fc2ac: @ 0x037fc2ac
 	.word arm7_func_037fc1ec
 
 	arm_func_start arm7_func_037fc2b0
@@ -1325,34 +1362,126 @@ arm7_func_037fd0a4: @ 0x037fd0a4
 	bx lr
 arm7_data_037fd144: @ 0x037fd144
 	.word 0x03805b2c
-arm7_data_037fd148: @ 0x037fd148
-	.word 0xe92d41f0, 0xe1a08000, 0xe1a07001, 0xe3a06000
-	.word 0xe1a05006, 0xe3e04000, 0xeb0004ad, 0xe59f1188
-	.word 0xe791c108, 0xe1a01004, 0xe1570001, 0x059c7000
-	.word 0xe59c2010, 0xe3520000, 0x0a000057, 0xe3570000
-	.word 0xba000055, 0xe59c1004, 0xe1570001, 0xaa000052
-	.word 0xe3a0100c, 0xe0010197, 0xe0823001, 0xe7922001
-	.word 0xe3520000, 0xba00004c, 0xe5931008, 0xe3510000
-	.word 0x0a00001c, 0xe5917000, 0xe3570000, 0x1a000046
-	.word 0xea000018, 0xe59c7008, 0xe1570001, 0x8a000042
-	.word 0xe59c700c, 0xe1510007, 0x2a00003f, 0xe211701f
-	.word 0x1a00003d, 0xe591e004, 0xe35e0000, 0x0a000002
-	.word 0xe59e7000, 0xe1570001, 0x1a000037, 0xe5917008
-	.word 0xe3570040, 0x3a000034, 0xe217101f, 0x1a000032
-	.word 0xe0866007, 0xe3560000, 0xda00002f, 0xe1560002
-	.word 0xca00002d, 0xe1a0100e, 0xe3510000, 0x1affffe4
-	.word 0xe5931004, 0xe3510000, 0x0a000023, 0xe5913000
-	.word 0xe3530000, 0x1a000024, 0xea00001f, 0xe59c3008
-	.word 0xe1530001, 0x8a000020, 0xe59c300c, 0xe1510003
-	.word 0x2a00001d, 0xe211301f, 0x1a00001b, 0xe591e004
-	.word 0xe35e0000, 0x0a000002, 0xe59e3000, 0xe1530001
-	.word 0x1a000015, 0xe5917008, 0xe3570040, 0x3a000012
-	.word 0xe217301f, 0x1a000010, 0xe35e0000, 0x0a000002
-	.word 0xe0811007, 0xe151000e, 0x2a00000b, 0xe0866007
-	.word 0xe2471020, 0xe0855001, 0xe3560000, 0xda000006
-	.word 0xe1560002, 0xca000004, 0xe1a0100e, 0xe3510000
-	.word 0x1affffdd, 0xe1560002, 0x01a04005, 0xeb000451
-	.word 0xe1a00004, 0xe8bd41f0, 0xe12fff1e, 0x03805b30
+
+	arm_func_start arm7_func_037fd148
+arm7_func_037fd148: @ 0x037fd148
+	push {r4, r5, r6, r7, r8, lr}
+	mov r8, r0
+	mov r7, r1
+	mov r6, #0
+	mov r5, r6
+	mvn r4, #0
+	bl OS_DisableInterrupts
+	ldr r1, arm7_data_037fd2f4 @ =0x03805b30
+	ldr ip, [r1, r8, lsl #2]
+	mov r1, r4
+	cmp r7, r1
+	ldreq r7, [ip]
+	ldr r2, [ip, #0x10]
+	cmp r2, #0
+	beq .Larm7_037fd2e4
+	cmp r7, #0
+	blt .Larm7_037fd2e4
+	ldr r1, [ip, #4]
+	cmp r7, r1
+	bge .Larm7_037fd2e4
+	mov r1, #0xc
+	mul r1, r7, r1
+	add r3, r2, r1
+	ldr r2, [r2, r1]
+	cmp r2, #0
+	blt .Larm7_037fd2e4
+	ldr r1, [r3, #8]
+	cmp r1, #0
+	beq .Larm7_037fd230
+	ldr r7, [r1]
+	cmp r7, #0
+	bne .Larm7_037fd2e4
+	b .Larm7_037fd230
+.Larm7_037fd1cc:
+	ldr r7, [ip, #8]
+	cmp r7, r1
+	bhi .Larm7_037fd2e4
+	ldr r7, [ip, #0xc]
+	cmp r1, r7
+	bhs .Larm7_037fd2e4
+	ands r7, r1, #0x1f
+	bne .Larm7_037fd2e4
+	ldr lr, [r1, #4]
+	cmp lr, #0
+	beq .Larm7_037fd204
+	ldr r7, [lr]
+	cmp r7, r1
+	bne .Larm7_037fd2e4
+.Larm7_037fd204:
+	ldr r7, [r1, #8]
+	cmp r7, #0x40
+	blo .Larm7_037fd2e4
+	ands r1, r7, #0x1f
+	bne .Larm7_037fd2e4
+	add r6, r6, r7
+	cmp r6, #0
+	ble .Larm7_037fd2e4
+	cmp r6, r2
+	bgt .Larm7_037fd2e4
+	mov r1, lr
+.Larm7_037fd230:
+	cmp r1, #0
+	bne .Larm7_037fd1cc
+	ldr r1, [r3, #4]
+	cmp r1, #0
+	beq .Larm7_037fd2d4
+	ldr r3, [r1]
+	cmp r3, #0
+	bne .Larm7_037fd2e4
+	b .Larm7_037fd2d4
+.Larm7_037fd254:
+	ldr r3, [ip, #8]
+	cmp r3, r1
+	bhi .Larm7_037fd2e4
+	ldr r3, [ip, #0xc]
+	cmp r1, r3
+	bhs .Larm7_037fd2e4
+	ands r3, r1, #0x1f
+	bne .Larm7_037fd2e4
+	ldr lr, [r1, #4]
+	cmp lr, #0
+	beq .Larm7_037fd28c
+	ldr r3, [lr]
+	cmp r3, r1
+	bne .Larm7_037fd2e4
+.Larm7_037fd28c:
+	ldr r7, [r1, #8]
+	cmp r7, #0x40
+	blo .Larm7_037fd2e4
+	ands r3, r7, #0x1f
+	bne .Larm7_037fd2e4
+	cmp lr, #0
+	beq .Larm7_037fd2b4
+	add r1, r1, r7
+	cmp r1, lr
+	bhs .Larm7_037fd2e4
+.Larm7_037fd2b4:
+	add r6, r6, r7
+	sub r1, r7, #0x20
+	add r5, r5, r1
+	cmp r6, #0
+	ble .Larm7_037fd2e4
+	cmp r6, r2
+	bgt .Larm7_037fd2e4
+	mov r1, lr
+.Larm7_037fd2d4:
+	cmp r1, #0
+	bne .Larm7_037fd254
+	cmp r6, r2
+	moveq r4, r5
+.Larm7_037fd2e4:
+	bl OS_RestoreInterrupts
+	mov r0, r4
+	pop {r4, r5, r6, r7, r8, lr}
+	bx lr
+arm7_data_037fd2f4: @ 0x037fd2f4
+	.word 0x03805b30
 
 	arm_func_start arm7_func_037fd2f8
 arm7_func_037fd2f8: @ 0x037fd2f8
@@ -1373,33 +1502,84 @@ arm7_func_037fd2f8: @ 0x037fd2f8
 	b .Larm7_037fd380
 .Larm7_037fd334:
 	ldr r3, [r7, #0x10]
-	.word 0xe0020194, 0xe083c002, 0xe7932002, 0xe3520000
-	.word 0xaa00000b, 0xe0451006, 0xe58c1000, 0xe3a02000
-	.word 0xe5862000, 0xe5862004, 0xe59c1000, 0xe5861008
-	.word 0xe58c6004, 0xe58c2008, 0xeb00042e, 0xe1a00004
-	.word 0xea000004, 0xe2844001
+	mul r2, r4, r1
+	add ip, r3, r2
+	ldr r2, [r3, r2]
+	cmp r2, #0
+	bge .Larm7_037fd37c
+	sub r1, r5, r6
+	str r1, [ip]
+	mov r2, #0
+	str r2, [r6]
+	str r2, [r6, #4]
+	ldr r1, [ip]
+	str r1, [r6, #8]
+	str r6, [ip, #4]
+	str r2, [ip, #8]
+	bl OS_RestoreInterrupts
+	mov r0, r4
+	b .Larm7_037fd390
+.Larm7_037fd37c:
+	add r4, r4, #1
 .Larm7_037fd380:
 	cmp r4, lr
 	blt .Larm7_037fd334
 	bl OS_RestoreInterrupts
 	mvn r0, #0
+.Larm7_037fd390:
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
 	bx lr
 arm7_data_037fd39c: @ 0x037fd39c
 	.word 0x03805b30
-arm7_data_037fd3a0: @ 0x037fd3a0
-	.word 0xe92d41f0, 0xe1a07000, 0xe1a05001, 0xe1a04002
-	.word 0xe1a06003, 0xeb000418, 0xe59f1084, 0xe7815107
-	.word 0xe3a0200c, 0xe0010296, 0xe2853014, 0xe5853010
-	.word 0xe5856004, 0xe3a08000, 0xe3e0e000, 0xe1a0c008
-	.word 0xea000007, 0xe5956010, 0xe0030298, 0xe0867003
-	.word 0xe786e003, 0xe587c008, 0xe5973008, 0xe5873004
-	.word 0xe2888001, 0xe5953004, 0xe1580003, 0xbafffff4
-	.word 0xe3e02000, 0xe5852000, 0xe5952010, 0xe0821001
-	.word 0xe281101f, 0xe3c1101f, 0xe5851008, 0xe3c4101f
-	.word 0xe585100c, 0xeb0003fd, 0xe5950008, 0xe8bd41f0
-	.word 0xe12fff1e, 0x03805b30
+
+	arm_func_start arm7_func_037fd3a0
+arm7_func_037fd3a0: @ 0x037fd3a0
+	push {r4, r5, r6, r7, r8, lr}
+	mov r7, r0
+	mov r5, r1
+	mov r4, r2
+	mov r6, r3
+	bl OS_DisableInterrupts
+	ldr r1, arm7_data_037fd444 @ =0x03805b30
+	str r5, [r1, r7, lsl #2]
+	mov r2, #0xc
+	mul r1, r6, r2
+	add r3, r5, #0x14
+	str r3, [r5, #0x10]
+	str r6, [r5, #4]
+	mov r8, #0
+	mvn lr, #0
+	mov ip, r8
+	b .Larm7_037fd404
+.Larm7_037fd3e4:
+	ldr r6, [r5, #0x10]
+	mul r3, r8, r2
+	add r7, r6, r3
+	str lr, [r6, r3]
+	str ip, [r7, #8]
+	ldr r3, [r7, #8]
+	str r3, [r7, #4]
+	add r8, r8, #1
+.Larm7_037fd404:
+	ldr r3, [r5, #4]
+	cmp r8, r3
+	blt .Larm7_037fd3e4
+	mvn r2, #0
+	str r2, [r5]
+	ldr r2, [r5, #0x10]
+	add r1, r2, r1
+	add r1, r1, #0x1f
+	bic r1, r1, #0x1f
+	str r1, [r5, #8]
+	bic r1, r4, #0x1f
+	str r1, [r5, #0xc]
+	bl OS_RestoreInterrupts
+	ldr r0, [r5, #8]
+	pop {r4, r5, r6, r7, r8, lr}
+	bx lr
+arm7_data_037fd444: @ 0x037fd444
+	.word 0x03805b30
 
 	arm_func_start arm7_func_037fd448
 arm7_func_037fd448: @ 0x037fd448
@@ -1436,10 +1616,20 @@ arm7_func_037fd484: @ 0x037fd484
 	sub r6, r6, #0x20
 	ldr r1, [r0, #0x10]
 	mov r0, #0xc
-	.word 0xe0271094, 0xe5970008, 0xe1a01006, 0xeb00007d
-	.word 0xe5870008, 0xe5970004, 0xe1a01006, 0xeb00004c
-	.word 0xe5870004, 0xe1a00005, 0xeb0003d1, 0xe28dd004
-	.word 0xe8bd40f0, 0xe12fff1e
+	mla r7, r4, r0, r1
+	ldr r0, [r7, #8]
+	mov r1, r6
+	bl arm7_func_037fd6c4
+	str r0, [r7, #8]
+	ldr r0, [r7, #4]
+	mov r1, r6
+	bl arm7_func_037fd610
+	str r0, [r7, #4]
+	mov r0, r5
+	bl OS_RestoreInterrupts
+	add sp, sp, #4
+	pop {r4, r5, r6, r7, lr}
+	bx lr
 arm7_data_037fd4f4: @ 0x037fd4f4
 	.word 0x03805b30
 
@@ -1464,18 +1654,60 @@ arm7_func_037fd4f8: @ 0x037fd4f8
 	ldrlt r5, [r1]
 	ldr r1, [r1, #0x10]
 	mov r0, #0xc
-	.word 0xe0261095, 0xe2870020, 0xe280001f, 0xe3c0701f
-	.word 0xe5960004, 0xe1a05000, 0xea000003, 0xe5951008
-	.word 0xe1570001, 0xda000002, 0xe5955004, 0xe3550000
-	.word 0x1afffff9, 0xe3550000, 0x1a000003, 0xe1a00004
-	.word 0xeb0003aa, 0xe3a00000, 0xea00001c, 0xe5951008
-	.word 0xe0411007, 0xe3510040, 0x2a000003, 0xe1a01005
-	.word 0xeb000047, 0xe5860004, 0xea00000d, 0xe5857008
-	.word 0xe0852007, 0xe5821008, 0xe5950000, 0xe7850007
-	.word 0xe5950004, 0xe5820004, 0xe5920004, 0xe3500000
-	.word 0x15802000, 0xe5920000, 0xe3500000, 0x15802004
-	.word 0x05862004, 0xe5960008, 0xe1a01005, 0xeb00003e
-	.word 0xe5860008, 0xe1a00004, 0xeb00038c, 0xe2850020
+	mla r6, r5, r0, r1
+	add r0, r7, #0x20
+	add r0, r0, #0x1f
+	bic r7, r0, #0x1f
+	ldr r0, [r6, #4]
+	mov r5, r0
+	b .Larm7_037fd56c
+.Larm7_037fd55c:
+	ldr r1, [r5, #8]
+	cmp r7, r1
+	ble .Larm7_037fd574
+	ldr r5, [r5, #4]
+.Larm7_037fd56c:
+	cmp r5, #0
+	bne .Larm7_037fd55c
+.Larm7_037fd574:
+	cmp r5, #0
+	bne .Larm7_037fd58c
+	mov r0, r4
+	bl OS_RestoreInterrupts
+	mov r0, #0
+	b .Larm7_037fd600
+.Larm7_037fd58c:
+	ldr r1, [r5, #8]
+	sub r1, r1, r7
+	cmp r1, #0x40
+	bhs .Larm7_037fd5ac
+	mov r1, r5
+	bl arm7_func_037fd6c4
+	str r0, [r6, #4]
+	b .Larm7_037fd5e4
+.Larm7_037fd5ac:
+	str r7, [r5, #8]
+	add r2, r5, r7
+	str r1, [r2, #8]
+	ldr r0, [r5]
+	str r0, [r5, r7]
+	ldr r0, [r5, #4]
+	str r0, [r2, #4]
+	ldr r0, [r2, #4]
+	cmp r0, #0
+	strne r2, [r0]
+	ldr r0, [r2]
+	cmp r0, #0
+	strne r2, [r0, #4]
+	streq r2, [r6, #4]
+.Larm7_037fd5e4:
+	ldr r0, [r6, #8]
+	mov r1, r5
+	bl arm7_func_037fd6ec
+	str r0, [r6, #8]
+	mov r0, r4
+	bl OS_RestoreInterrupts
+	add r0, r5, #0x20
 .Larm7_037fd600:
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
@@ -1536,11 +1768,29 @@ arm7_func_037fd610: @ 0x037fd610
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
-	.word 0xe5913004, 0xe3530000, 0x15912000, 0x15832000
-	.word 0xe5912000, 0xe3520000, 0x05910004, 0x15911004
-	.word 0x15821004, 0xe12fff1e, 0xe5810004, 0xe3a02000
-	.word 0xe5812000, 0xe3500000, 0x15801000, 0xe1a00001
-	.word 0xe12fff1e
+
+	arm_func_start arm7_func_037fd6c4
+arm7_func_037fd6c4: @ 0x037fd6c4
+	ldr r3, [r1, #4]
+	cmp r3, #0
+	ldrne r2, [r1]
+	strne r2, [r3]
+	ldr r2, [r1]
+	cmp r2, #0
+	ldreq r0, [r1, #4]
+	ldrne r1, [r1, #4]
+	strne r1, [r2, #4]
+	bx lr
+
+	arm_func_start arm7_func_037fd6ec
+arm7_func_037fd6ec: @ 0x037fd6ec
+	str r0, [r1, #4]
+	mov r2, #0
+	str r2, [r1]
+	cmp r0, #0
+	strne r1, [r0]
+	mov r0, r1
+	bx lr
 
 	arm_func_start arm7_func_037fd708
 arm7_func_037fd708: @ 0x037fd708
@@ -1926,7 +2176,10 @@ OSi_InsertAlarm: @ 0x037fdb90
 	adds r2, r0, r2
 	adc r0, r1, #0
 	umull r3, r1, r5, r2
-	.word 0xe0211095, 0xe0211294, 0xe0977003, 0xe0a66001
+	mla r1, r5, r0, r1
+	mla r1, r4, r2, r1
+	adds r7, r7, r3
+	adc r6, r6, r1
 .Larm7_037fdc0c:
 	str r7, [r8, #0xc]
 	str r6, [r8, #0x10]
@@ -4401,7 +4654,7 @@ arm7_data_037ff2f0: @ 0x037ff2f0
 arm7_func_037ff2f4: @ 0x037ff2f4
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_data_03804f28
+	.word 0xe51ff004, arm7_func_03804f28
 
 	thumb_func_start arm7_func_037ff300
 arm7_func_037ff300: @ 0x037ff300
@@ -4767,7 +5020,7 @@ arm7_func_037ff524: @ 0x037ff524
 arm7_func_037ff598: @ 0x037ff598
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_data_03804f28
+	.word 0xe51ff004, arm7_func_03804f28
 
 	thumb_func_start arm7_func_037ff5a4
 arm7_func_037ff5a4: @ 0x037ff5a4

@@ -6328,7 +6328,7 @@ ov00_func_020ed12c: @ 0x020ed12c
 	strb r0, [r5, #0x14]
 	ldr r0, ov00_data_020ed454 @ =0x027e0be4
 	ldr r0, [r0]
-	blx data_01ffdc68
+	blx func_01ffdc68
 	bl func_0201b2cc
 	ldr r0, [r5, #0x10]
 	cmp r0, r7

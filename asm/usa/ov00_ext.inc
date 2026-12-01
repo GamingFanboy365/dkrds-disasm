@@ -7,7 +7,8 @@
 	.type func_01ff9430, %function
 	.set func_01ff9440, 0x01ff9440
 	.type func_01ff9440, %function
-	.set data_01ff9a6c, 0x01ff9a6c
+	.set func_01ff9a6c, 0x01ff9a6c
+	.type func_01ff9a6c, %function
 	.set func_01ff9dc0, 0x01ff9dc0
 	.type func_01ff9dc0, %function
 	.thumb_set func_01ffb060, 0x01ffb061
@@ -82,7 +83,8 @@
 	.type func_01ffd838, %function
 	.set func_01ffdb14, 0x01ffdb14
 	.type func_01ffdb14, %function
-	.set data_01ffdc68, 0x01ffdc68
+	.set func_01ffdc68, 0x01ffdc68
+	.type func_01ffdc68, %function
 	.set func_01ffe748, 0x01ffe748
 	.type func_01ffe748, %function
 	.thumb_set func_01fff5fc, 0x01fff5fd
@@ -755,7 +757,8 @@
 	.thumb_set func_02059fa8, 0x02059fa9
 	.thumb_set func_0205a008, 0x0205a009
 	.thumb_set func_0205a068, 0x0205a069
-	.set data_0205a0dc, 0x0205a0dc
+	.set func_0205a0dc, 0x0205a0dc
+	.type func_0205a0dc, %function
 	.thumb_set func_0205a360, 0x0205a361
 	.thumb_set func_0205a390, 0x0205a391
 	.thumb_set func_0205a558, 0x0205a559

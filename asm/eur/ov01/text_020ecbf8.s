@@ -7375,7 +7375,7 @@ ov01_func_020f053c: @ 0x020f053c
 	str r0, [r4, #0x70]
 	blx func_0208a6a0
 	ldr r1, ov01_data_020f06fc @ =0x45800000
-	blx data_0208a230
+	blx func_0208a230
 	blx _ffix
 	adds r2, r0, #0
 	ldr r0, ov01_data_020f0700 @ =0x04000050
@@ -7384,7 +7384,7 @@ ov01_func_020f053c: @ 0x020f053c
 	ldr r0, [r4, #0x70]
 	blx func_0208a6a0
 	ldr r1, ov01_data_020f06fc @ =0x45800000
-	blx data_0208a230
+	blx func_0208a230
 	blx _ffix
 	adds r2, r0, #0
 	ldr r0, ov01_data_020f0704 @ =0x04001050
@@ -7469,7 +7469,7 @@ ov01_func_020f053c: @ 0x020f053c
 	ldr r0, [r4, #0x70]
 	blx func_0208a6a0
 	ldr r1, ov01_data_020f06fc @ =0x45800000
-	blx data_0208a230
+	blx func_0208a230
 	blx _ffix
 	adds r1, r0, #0
 	ldr r0, ov01_data_020f0700 @ =0x04000050
@@ -7477,7 +7477,7 @@ ov01_func_020f053c: @ 0x020f053c
 	ldr r0, [r4, #0x70]
 	blx func_0208a6a0
 	ldr r1, ov01_data_020f06fc @ =0x45800000
-	blx data_0208a230
+	blx func_0208a230
 	blx _ffix
 	adds r1, r0, #0
 	ldr r0, ov01_data_020f0704 @ =0x04001050

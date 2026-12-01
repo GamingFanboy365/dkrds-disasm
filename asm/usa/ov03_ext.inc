@@ -69,7 +69,8 @@
 	.type func_01ffd838, %function
 	.set func_01ffdb14, 0x01ffdb14
 	.type func_01ffdb14, %function
-	.set data_01ffdc68, 0x01ffdc68
+	.set func_01ffdc68, 0x01ffdc68
+	.type func_01ffdc68, %function
 	.set func_01ffe748, 0x01ffe748
 	.type func_01ffe748, %function
 	.set func_01fff718, 0x01fff718

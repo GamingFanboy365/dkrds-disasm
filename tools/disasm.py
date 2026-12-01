@@ -84,6 +84,17 @@ def decode_long_multiply(addr, b):
     'unpredictable' before ARMv6 so capstone rejects it, but MWCC emits it
     (e.g. the fixed-point multiply helper) and the ARM946E-S runs it."""
     w = struct.unpack("<I", b)[0]
+    if (w & 0x0FC000F0) == 0x00000090 and (w >> 28) != 0xF:
+        # MUL/MLA whose Rd overlaps Rm (also 'unpredictable' before ARMv6)
+        rd, rn, rs, rm = (w >> 16) & 15, (w >> 12) & 15, (w >> 8) & 15, w & 15
+        if 15 in (rd, rs, rm) or (w & (1 << 21) and rn == 15):
+            return None
+        mn = ("mla" if w & (1 << 21) else "mul") + ("s" if w & (1 << 20) else "") + CONDS[w >> 28]
+        ops = f"{REGS[rd]}, {REGS[rm]}, {REGS[rs]}" + (f", {REGS[rn]}" if w & (1 << 21) else "")
+        c = _FakeCs(addr, b[:4], mn, ops)
+        ins = Insn(c, False)
+        ins.cs = c
+        return ins
     if (w & 0x0F8000F0) != 0x00800090 or (w >> 28) >= 0xE + 1:
         return None
     cond = w >> 28

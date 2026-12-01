@@ -1129,7 +1129,7 @@ ov03_func_020e2a50: @ 0x020e2a50
 	bl ov03_func_020e2964
 	ldr r0, ov03_data_020e2c70 @ =0x027e0be4
 	ldr r0, [r0]
-	blx data_01ffdc68
+	blx func_01ffdc68
 	ldr r0, ov03_data_020e2c64 @ =0x0000067c
 	ldr r0, [r4, r0]
 	cmp r0, #0

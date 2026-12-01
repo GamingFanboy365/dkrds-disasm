@@ -57,7 +57,7 @@ data_020040ac: @ 0x020040ac
 data_020040b0: @ 0x020040b0
 	.word func_02005bac
 data_020040b4: @ 0x020040b4
-	.word data_0200e810
+	.word func_0200e810
 data_020040b8: @ 0x020040b8
 	.word 0xffff0000
 
@@ -914,8 +914,19 @@ data_02004d78: @ 0x02004d78
 data_02004d7c: @ 0x02004d7c
 	.word 0x04000248
 data_02004d80: @ 0x02004d80
-	.word 0x04000249, 0xe59f100c, 0xe3a02017, 0xe59fc008
-	.word 0xe5812000, 0xe12fff1c, 0x04000400, GX_SendFifo48B
+	.word 0x04000249
+
+	arm_func_start func_02004d84
+func_02004d84: @ 0x02004d84
+	ldr r1, data_02004d98 @ =0x04000400
+	mov r2, #0x17
+	ldr ip, data_02004d9c @ =0x02005754
+	str r2, [r1]
+	bx ip
+data_02004d98: @ 0x02004d98
+	.word 0x04000400
+data_02004d9c: @ 0x02004d9c
+	.word GX_SendFifo48B
 
 	arm_func_start G3X_GetMtxStackLevelPJ
 G3X_GetMtxStackLevelPJ: @ 0x02004da0
@@ -1624,13 +1635,41 @@ func_020056d4: @ 0x020056d4
 	sub sp, sp, #4
 	bl func_02004544
 	mov r1, #6
-	.word 0xe00c0190, 0xe59f3048, 0xe59f2048, 0xe59f1048
-	.word 0xe19350bc, 0xe19240bc, 0xe191e0bc, 0xe59fc03c
-	.word 0xe59f303c, 0xe1a05605, 0xe59f2038, 0xe1a04604
-	.word 0xe59f1034, 0xe1a0e60e, 0xe58c0000, 0xe5835000
-	.word 0xe5824000, 0xe581e000, 0xe28dd004, 0xe8bd4030
-	.word 0xe12fff1e, data_02012fb8, data_02012fba, data_02012fbc
-	.word 0x020619e0, 0x020619d4, 0x020619e4, 0x020619e8
+	mul ip, r0, r1
+	ldr r3, data_02005738 @ =0x02012fb8
+	ldr r2, data_0200573c @ =0x02012fba
+	ldr r1, data_02005740 @ =0x02012fbc
+	ldrh r5, [r3, ip]
+	ldrh r4, [r2, ip]
+	ldrh lr, [r1, ip]
+	ldr ip, data_02005744 @ =0x020619e0
+	ldr r3, data_02005748 @ =0x020619d4
+	lsl r5, r5, #0xc
+	ldr r2, data_0200574c @ =0x020619e4
+	lsl r4, r4, #0xc
+	ldr r1, data_02005750 @ =0x020619e8
+	lsl lr, lr, #0xc
+	str r0, [ip]
+	str r5, [r3]
+	str r4, [r2]
+	str lr, [r1]
+	add sp, sp, #4
+	pop {r4, r5, lr}
+	bx lr
+data_02005738: @ 0x02005738
+	.word data_02012fb8
+data_0200573c: @ 0x0200573c
+	.word data_02012fba
+data_02005740: @ 0x02005740
+	.word data_02012fbc
+data_02005744: @ 0x02005744
+	.word 0x020619e0
+data_02005748: @ 0x02005748
+	.word 0x020619d4
+data_0200574c: @ 0x0200574c
+	.word 0x020619e4
+data_02005750: @ 0x02005750
+	.word 0x020619e8
 
 	arm_func_start GX_SendFifo48B
 GX_SendFifo48B: @ 0x02005754
@@ -1835,14 +1874,38 @@ VEC_Normalize: @ 0x02005908
 	ldr r6, [r7]
 	asr r4, ip, #0x1f
 	umull r3, r2, r6, ip
-	.word 0xe0222496, 0xe5978004, 0xe1a04fc5, 0xe0867593
-	.word 0xe3a0e000, 0xe0222c98, 0xe0266493, 0xe0266592
-	.word 0xe097400e, 0xe2a64a01, 0xe1a046c4, 0xe5814000
-	.word 0xe5905004, 0xe08c6593, 0xe1a04fc5, 0xe02cc493
-	.word 0xe02cc592, 0xe096400e, 0xe2ac4a01, 0xe1a046c4
-	.word 0xe5814004, 0xe590c008, 0xe0845c93, 0xe1a00fcc
-	.word 0xe095500e, 0xe0244093, 0xe0244c92, 0xe2a40a01
-	.word 0xe1a006c0, 0xe5810008, 0xe8bd41f0, 0xe12fff1e
+	mla r2, r6, r4, r2
+	ldr r8, [r7, #4]
+	asr r4, r5, #0x1f
+	umull r7, r6, r3, r5
+	mov lr, #0
+	mla r2, r8, ip, r2
+	mla r6, r3, r4, r6
+	mla r6, r2, r5, r6
+	adds r4, r7, lr
+	adc r4, r6, #0x1000
+	asr r4, r4, #0xd
+	str r4, [r1]
+	ldr r5, [r0, #4]
+	umull r6, ip, r3, r5
+	asr r4, r5, #0x1f
+	mla ip, r3, r4, ip
+	mla ip, r2, r5, ip
+	adds r4, r6, lr
+	adc r4, ip, #0x1000
+	asr r4, r4, #0xd
+	str r4, [r1, #4]
+	ldr ip, [r0, #8]
+	umull r5, r4, r3, ip
+	asr r0, ip, #0x1f
+	adds r5, r5, lr
+	mla r4, r3, r0, r4
+	mla r4, r2, ip, r4
+	adc r0, r4, #0x1000
+	asr r0, r0, #0xd
+	str r0, [r1, #8]
+	pop {r4, r5, r6, r7, r8, lr}
+	bx lr
 data_02005a2c: @ 0x02005a2c
 	.word 0x04000280
 data_02005a30: @ 0x02005a30
@@ -1942,8 +2005,14 @@ func_02005b5c: @ 0x02005b5c
 	sub sp, sp, #4
 	asr r3, r0, #0x1f
 	umull lr, ip, r1, r0
-	.word 0xe02cc391, 0xe3a01102, 0xe02cc092, 0xe09e0001
-	.word 0xe2ac0000, 0xe28dd004, 0xe8bd4000, 0xe12fff1e
+	mla ip, r1, r3, ip
+	mov r1, #0x80000000
+	mla ip, r2, r0, ip
+	adds r0, lr, r1
+	adc r0, ip, #0
+	add sp, sp, #4
+	ldm sp!, {lr}
+	bx lr
 
 	arm_func_start func_02005b8c
 func_02005b8c: @ 0x02005b8c
@@ -2034,7 +2103,7 @@ OSi_IrqTimer3: @ 0x02005c9c
 	mov r0, #7
 	bx ip
 data_02005ca8: @ 0x02005ca8
-	.word data_02005d1c
+	.word func_02005d1c
 
 	arm_func_start OSi_IrqTimer2
 OSi_IrqTimer2: @ 0x02005cac
@@ -2042,7 +2111,7 @@ OSi_IrqTimer2: @ 0x02005cac
 	mov r0, #6
 	bx ip
 data_02005cb8: @ 0x02005cb8
-	.word data_02005d1c
+	.word func_02005d1c
 
 	arm_func_start OSi_IrqTimer1
 OSi_IrqTimer1: @ 0x02005cbc
@@ -2050,7 +2119,7 @@ OSi_IrqTimer1: @ 0x02005cbc
 	mov r0, #5
 	bx ip
 data_02005cc8: @ 0x02005cc8
-	.word data_02005d1c
+	.word func_02005d1c
 
 	arm_func_start OSi_IrqTimer0
 OSi_IrqTimer0: @ 0x02005ccc
@@ -2058,7 +2127,7 @@ OSi_IrqTimer0: @ 0x02005ccc
 	mov r0, #4
 	bx ip
 data_02005cd8: @ 0x02005cd8
-	.word data_02005d1c
+	.word func_02005d1c
 
 	arm_func_start OSi_IrqDma3
 OSi_IrqDma3: @ 0x02005cdc
@@ -2066,7 +2135,7 @@ OSi_IrqDma3: @ 0x02005cdc
 	mov r0, #3
 	bx ip
 data_02005ce8: @ 0x02005ce8
-	.word data_02005d1c
+	.word func_02005d1c
 
 	arm_func_start OSi_IrqDma2
 OSi_IrqDma2: @ 0x02005cec
@@ -2074,7 +2143,7 @@ OSi_IrqDma2: @ 0x02005cec
 	mov r0, #2
 	bx ip
 data_02005cf8: @ 0x02005cf8
-	.word data_02005d1c
+	.word func_02005d1c
 
 	arm_func_start OSi_IrqDma1
 OSi_IrqDma1: @ 0x02005cfc
@@ -2082,7 +2151,7 @@ OSi_IrqDma1: @ 0x02005cfc
 	mov r0, #1
 	bx ip
 data_02005d08: @ 0x02005d08
-	.word data_02005d1c
+	.word func_02005d1c
 
 	arm_func_start OSi_IrqDma0
 OSi_IrqDma0: @ 0x02005d0c
@@ -2090,18 +2159,54 @@ OSi_IrqDma0: @ 0x02005d0c
 	mov r0, #0
 	bx ip
 data_02005d18: @ 0x02005d18
-	.word data_02005d1c
-data_02005d1c: @ 0x02005d1c
-	.word 0xe92d4030, 0xe24dd004, 0xe3a0100c, 0xe0040190
-	.word 0xe59f2068, 0xe59f3068, 0xe1a00080, 0xe19330b0
-	.word 0xe7921004, 0xe3a00000, 0xe3a05001, 0xe7820004
-	.word 0xe3510000, 0x159f004c, 0xe1a05315, 0x17900004
-	.word 0x112fff31, 0xe59f2040, 0xe59f0040, 0xe5921000
-	.word 0xe1811005, 0xe5821000, 0xe7900004, 0xe3500000
-	.word 0x059f202c, 0x01e00005, 0x05921000, 0x00010000
-	.word 0x05820000, 0xe28dd004, 0xe8bd4030, 0xe12fff1e
-	.word 0x020619ec, data_02031b3c, 0x020619f4, 0x02383ff8
-	.word 0x020619f0, 0x04000210
+	.word func_02005d1c
+
+	arm_func_start func_02005d1c
+func_02005d1c: @ 0x02005d1c
+	push {r4, r5, lr}
+	sub sp, sp, #4
+	mov r1, #0xc
+	mul r4, r0, r1
+	ldr r2, data_02005d9c @ =0x020619ec
+	ldr r3, data_02005da0 @ =0x02031b3c
+	lsl r0, r0, #1
+	ldrh r3, [r3, r0]
+	ldr r1, [r2, r4]
+	mov r0, #0
+	mov r5, #1
+	str r0, [r2, r4]
+	cmp r1, #0
+	ldrne r0, data_02005da4 @ =0x020619f4
+	lsl r5, r5, r3
+	ldrne r0, [r0, r4]
+	blxne r1
+	ldr r2, data_02005da8 @ =0x02383ff8
+	ldr r0, data_02005dac @ =0x020619f0
+	ldr r1, [r2]
+	orr r1, r1, r5
+	str r1, [r2]
+	ldr r0, [r0, r4]
+	cmp r0, #0
+	ldreq r2, data_02005db0 @ =0x04000210
+	mvneq r0, r5
+	ldreq r1, [r2]
+	andeq r0, r1, r0
+	streq r0, [r2]
+	add sp, sp, #4
+	pop {r4, r5, lr}
+	bx lr
+data_02005d9c: @ 0x02005d9c
+	.word 0x020619ec
+data_02005da0: @ 0x02005da0
+	.word data_02031b3c
+data_02005da4: @ 0x02005da4
+	.word 0x020619f4
+data_02005da8: @ 0x02005da8
+	.word 0x02383ff8
+data_02005dac: @ 0x02005dac
+	.word 0x020619f0
+data_02005db0: @ 0x02005db0
+	.word 0x04000210
 
 	arm_func_start func_02005db4
 func_02005db4: @ 0x02005db4
@@ -2112,11 +2217,30 @@ func_02005db8: @ 0x02005db8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r3, #0xc
-	.word 0xe00e0390, 0xe59f3038, 0xe59fc038, 0xe783100e
-	.word 0xe59f3034, 0xe78c200e, 0xe5931000, 0xe2800008
-	.word 0xe3a0c001, 0xe181201c, 0xe001101c, 0xe59f001c
-	.word 0xe5832000, 0xe780100e, 0xe28dd004, 0xe8bd4000
-	.word 0xe12fff1e, 0x020619ec, 0x020619f4, 0x04000210
+	mul lr, r0, r3
+	ldr r3, data_02005e08 @ =0x020619ec
+	ldr ip, data_02005e0c @ =0x020619f4
+	str r1, [r3, lr]
+	ldr r3, data_02005e10 @ =0x04000210
+	str r2, [ip, lr]
+	ldr r1, [r3]
+	add r0, r0, #8
+	mov ip, #1
+	orr r2, r1, ip, lsl r0
+	and r1, r1, ip, lsl r0
+	ldr r0, data_02005e14 @ =0x020619f0
+	str r2, [r3]
+	str r1, [r0, lr]
+	add sp, sp, #4
+	ldm sp!, {lr}
+	bx lr
+data_02005e08: @ 0x02005e08
+	.word 0x020619ec
+data_02005e0c: @ 0x02005e0c
+	.word 0x020619f4
+data_02005e10: @ 0x02005e10
+	.word 0x04000210
+data_02005e14: @ 0x02005e14
 	.word 0x020619f0
 
 	arm_func_start func_02005e18
@@ -2138,16 +2262,26 @@ func_02005e18: @ 0x02005e18
 	cmp r3, #0xb
 	bgt .L02005e78
 	sub r5, r3, #8
-	.word 0xe0090c95, 0xe2836001, 0xe0252c96, 0xe7821009
-	.word 0xe0826009, 0xe5868008, 0xe5857004, 0xea00000b
+	mul sb, r5, ip
+	add r6, r3, #1
+	mla r5, r6, ip, r2
+	str r1, [r2, sb]
+	add r6, r2, sb
+	str r8, [r6, #8]
+	str r7, [r5, #4]
+	b .L02005ea8
 .L02005e78:
 	cmp r3, #3
 	blt .L02005ea4
 	cmp r3, #6
 	bgt .L02005ea4
 	add r5, r3, #1
-	.word 0xe0060c95, 0xe7821006, 0xe0825006, 0xe5854008
-	.word 0xe5857004, 0xea000000
+	mul r6, r5, ip
+	str r1, [r2, r6]
+	add r5, r2, r6
+	str r4, [r5, #8]
+	str r7, [r5, #4]
+	b .L02005ea8
 .L02005ea4:
 	str r1, [lr, r3, lsl #2]
 .L02005ea8:

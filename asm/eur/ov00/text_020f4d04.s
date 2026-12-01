@@ -5173,7 +5173,7 @@ ov00_func_020f72f4: @ 0x020f72f4
 	ldr r2, [r5, #4]
 	adds r0, r7, #0
 	asrs r3, r3, #1
-	blx data_0205b3b8
+	blx func_0205b3b8
 	ldr r0, ov00_data_020f76ac @ =0x000006ec
 	adds3 r6, r6, 1
 	add r0, sp
@@ -7894,7 +7894,7 @@ ov00_func_020f87f4: @ 0x020f87f4
 	adds r0, r4, #0
 	adds r1, r7, #0
 	adds r2, r4, r2
-	blx data_01ff9a6c
+	blx func_01ff9a6c
 	str r0, [r5]
 	ldr r1, [sp, #0x54]
 	adds3 r6, r6, 1

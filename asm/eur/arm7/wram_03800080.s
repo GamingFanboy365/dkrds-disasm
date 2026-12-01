@@ -3828,7 +3828,7 @@ arm7_data_0380228c: @ 0x0380228c
 arm7_func_03802290: @ 0x03802290
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_data_037fc20c
+	.word 0xe51ff004, arm7_func_037fc20c
 
 	thumb_func_start arm7_func_0380229c
 arm7_func_0380229c: @ 0x0380229c

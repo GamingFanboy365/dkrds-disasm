@@ -8539,9 +8539,28 @@ func_02010080: @ 0x02010080
 .L020100b8:
 	mov r0, #2
 	pop {r4, r5, r6, r7, r8, sb, sl, pc}
-	.word 0xe92d0060, 0xe2623a01, 0xe1822803, 0xe3a0301f
-	.word 0xe1833803, 0xe1801801, 0xe0030521, 0xe1650280
-	.word 0xe10552e0, 0xe1a05625, 0xe00302a1, 0xe1660280
-	.word 0xe10662e0, 0xe1a06626, 0xe0030001, 0xe1610280
-	.word 0xe10112e0, 0xe1a00621, 0xe1800286, 0xe1800505
-	.word 0xe8bd0060, 0xe12fff1e
+
+	arm_func_start func_020100c0
+func_020100c0: @ 0x020100c0
+	push {r5, r6}
+	rsb r3, r2, #0x1000
+	orr r2, r2, r3, lsl #16
+	mov r3, #0x1f
+	orr r3, r3, r3, lsl #16
+	orr r1, r0, r1, lsl #16
+	and r0, r3, r1, lsr #10
+	smulbb r5, r0, r2
+	smlatt r5, r0, r2, r5
+	lsr r5, r5, #0xc
+	and r0, r3, r1, lsr #5
+	smulbb r6, r0, r2
+	smlatt r6, r0, r2, r6
+	lsr r6, r6, #0xc
+	and r0, r3, r1
+	smulbb r1, r0, r2
+	smlatt r1, r0, r2, r1
+	lsr r0, r1, #0xc
+	orr r0, r0, r6, lsl #5
+	orr r0, r0, r5, lsl #10
+	pop {r5, r6}
+	bx lr

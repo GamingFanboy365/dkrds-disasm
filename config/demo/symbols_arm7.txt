@@ -109,6 +109,7 @@ arm7_func_027e4ac4 0x027e4ac4 arm
 WMSP_IndicateDisconnectionFromMyself 0x027e4b10 arm
 WMSP_DisconnectCore 0x027e4bdc arm
 WMSP_Disconnect 0x027e51dc arm
+arm7_func_027e5234 0x027e5234 arm
 WMSP_SetMPData 0x027e54f8 arm
 arm7_func_027e5640 0x027e5640 arm
 WMSP_EndMP 0x027e567c arm
@@ -149,7 +150,8 @@ arm7_func_027e6844 0x027e6844 arm
 WMSP_KickNextMP_Child 0x027e6880 arm
 arm7_func_027e68b0 0x027e68b0 arm
 WMSP_VAlarmSetMPData 0x027e68ec arm
-arm7_func_027e6b4c 0x027e6b4c arm
+arm7_func_027e6a94 0x027e6a94 arm
+arm7_func_027e6b48 0x027e6b48 arm
 WMSP_CleanSendQueue 0x027e6de4 arm
 WMSP_FlushSendQueue 0x027e6ff4 arm
 WMSP_PutSendQueue 0x027e7338 arm
@@ -203,6 +205,7 @@ DMA_Write 0x027e9568 arm
 DMA_WriteCore 0x027e957c arm
 DMA_Read 0x027e9598 arm
 ClearTimeOut 0x027e961c arm
+arm7_func_027e9640 0x027e9640 arm
 SetupTimeOut 0x027e96d0 arm
 WIntervalTimer 0x027e9748 arm
 ClearPeriodicTimeOut 0x027e97c8 arm
@@ -230,6 +233,7 @@ WSetMacAdrs3 0x027ea13c arm
 arm7_func_027ea188 0x027ea188 arm
 WSetMacAdrs1 0x027ea1bc arm
 WClearKSID 0x027ea1d8 arm
+arm7_func_027ea204 0x027ea204 arm
 WClearAids 0x027ea228 arm
 WSetAids 0x027ea284 arm
 WSetGameInfo 0x027ea2c8 arm
@@ -295,6 +299,7 @@ CAM_GetLastSeqCtrl 0x027ec310 arm
 CAM_GetAuthSeed 0x027ec32c arm
 CAM_GetMacAdrs 0x027ec348 arm
 CAM_GetPowerMgtMode 0x027ec364 arm
+arm7_func_027ec384 0x027ec384 arm
 CAM_GetStaState 0x027ec3a4 arm
 CAM_ReleaseAID 0x027ec3c0 arm
 CAM_AllocateAID 0x027ec434 arm
@@ -422,6 +427,7 @@ IssueMaDataConfirm 0x027efc30 arm
 MA_ClrDataReqCmd 0x027efc68 arm
 MA_TestDataReqCmd 0x027efcb4 arm
 MA_MpReqCmd 0x027efd18 arm
+arm7_func_027f0210 0x027f0210 arm
 MA_DataReqCmd 0x027f03b4 arm
 arm7_func_027f0598 0x027f0598 arm
 arm7_func_027f06bc 0x027f06bc arm
@@ -443,6 +449,7 @@ arm7_func_027f10f0 0x027f10f0 arm
 UpdateGameInfoElement 0x027f1120 arm
 MakeBeaconFrame 0x027f122c arm
 StopBeaconFrame 0x027f1598 arm
+arm7_func_027f15c0 0x027f15c0 arm
 TxPsPollFrame 0x027f160c arm
 SetManCtrlFrame 0x027f16a8 arm
 TxManCtrlFrame 0x027f171c arm
@@ -462,6 +469,7 @@ arm7_func_027f1f08 0x027f1f08 arm
 arm7_func_027f2424 0x027f2424 arm
 CopyTxFrmToMacBuf 0x027f25bc arm
 TxqPri 0x027f2728 arm
+arm7_func_027f2978 0x027f2978 arm
 arm7_func_027f29f0 0x027f29f0 arm
 arm7_func_027f2c30 0x027f2c30 arm
 DefragTask 0x027f2e80 arm
@@ -592,6 +600,7 @@ MacBugTxMp 0x037fa9d4 arm
 AdjustRingPointer 0x037faa40 arm
 arm7_func_037faa68 0x037faa68 arm
 WlIntrTxBeaconTask 0x037faab4 arm
+arm7_func_037fab08 0x037fab08 arm
 WlIntrRxEndTask 0x037fad10 arm
 WlIntrMpEndTask 0x037fb0e8 arm
 SetParentTbttTxqTask 0x037fb1d4 arm
@@ -599,6 +608,7 @@ arm7_func_037fb298 0x037fb298 arm
 InitTxCtrl 0x037fb30c arm
 InitRxCtrl 0x037fb6b8 arm
 WaitLoop_Rxpe 0x037fb82c arm
+arm7_func_037fb858 0x037fb858 arm
 WaitLoop_ClrAid 0x037fb8e4 arm
 WaitLoop_BbpAccess 0x037fb96c arm
 arm7_func_037fb9a0 0x037fb9a0 arm
@@ -613,6 +623,7 @@ arm7_func_037fbbe4 0x037fbbe4 arm
 arm7_func_037fbbf4 0x037fbbf4 arm
 arm7_func_037fbc04 0x037fbc04 arm
 arm7_func_037fbc14 0x037fbc14 arm
+arm7_func_037fbc24 0x037fbc24 arm
 arm7_func_037fbcb8 0x037fbcb8 arm
 arm7_func_037fbcbc 0x037fbcbc arm
 arm7_func_037fbcf0 0x037fbcf0 arm
@@ -689,6 +700,8 @@ arm7_func_037fd4d0 0x037fd4d0 arm
 arm7_func_037fd50c 0x037fd50c arm
 arm7_func_037fd580 0x037fd580 arm
 arm7_func_037fd698 0x037fd698 arm
+arm7_func_037fd74c 0x037fd74c arm
+arm7_func_037fd774 0x037fd774 arm
 arm7_func_037fd790 0x037fd790 arm
 arm7_func_037fd7ac 0x037fd7ac arm
 arm7_func_037fd85c 0x037fd85c arm
@@ -734,6 +747,7 @@ arm7_func_037fe5e8 0x037fe5e8 arm
 arm7_func_037fe5f8 0x037fe5f8 arm
 arm7_func_037fe638 0x037fe638 arm
 arm7_func_037fe654 0x037fe654 arm
+arm7_func_037fe6d8 0x037fe6d8 arm
 MIi_CpuClear16 0x037fe748 arm
 MIi_CpuCopy16 0x037fe760 arm
 arm7_func_037fe77c 0x037fe77c arm
@@ -785,6 +799,7 @@ arm7_func_037ff75c 0x037ff75c arm
 arm7_func_037ff760 0x037ff760 arm
 arm7_func_037ff764 0x037ff764 arm
 arm7_func_037ff780 0x037ff780 arm
+arm7_func_037ff7ac 0x037ff7ac arm
 arm7_func_037ff7c0 0x037ff7c0 arm
 arm7_func_037ff818 0x037ff818 arm
 arm7_func_037ff850 0x037ff850 arm
@@ -808,15 +823,13 @@ arm7_func_037ffdd0 0x037ffdd0 arm
 arm7_func_037ffec8 0x037ffec8 arm
 arm7_func_037fff90 0x037fff90 arm
 arm7_func_037fffa4 0x037fffa4 arm
-arm7_func_03800010 0x03800010 arm
-arm7_func_03800020 0x03800020 arm
-arm7_func_03800040 0x03800040 arm
 arm7_func_038000dc 0x038000dc arm
 arm7_func_038000ec 0x038000ec arm
 arm7_func_038000f8 0x038000f8 arm
 arm7_func_03800114 0x03800114 arm
 arm7_func_0380011c 0x0380011c arm
 arm7_func_03800138 0x03800138 arm
+arm7_func_0380015c 0x0380015c arm
 arm7_func_03800210 0x03800210 arm
 arm7_func_0380025c 0x0380025c arm
 arm7_func_038002b0 0x038002b0 arm
@@ -824,6 +837,7 @@ arm7_func_038002ec 0x038002ec arm
 arm7_func_03800604 0x03800604 arm
 arm7_func_038007f0 0x038007f0 arm
 arm7_func_03800850 0x03800850 arm
+arm7_func_038008d0 0x038008d0 arm
 arm7_func_03800914 0x03800914 arm
 arm7_func_03800958 0x03800958 arm
 arm7_func_038009d8 0x038009d8 arm
@@ -838,6 +852,7 @@ arm7_func_03801870 0x03801870 arm
 arm7_func_0380189c 0x0380189c arm
 arm7_func_0380195c 0x0380195c arm
 arm7_func_03801998 0x03801998 arm
+arm7_func_03801a08 0x03801a08 arm
 arm7_func_03801ab8 0x03801ab8 arm
 arm7_func_03801acc 0x03801acc arm
 arm7_func_03801bc0 0x03801bc0 arm

@@ -255,33 +255,45 @@ block sizes match the counts in every segment (vertices 6 bytes, UVs 4,
 colours 2, faces 20, occupancy masks 4 per face); every occupancy byte is
 a single run of bits.
 
-Type `0x2E` -- **skeletal animation clips** (one clip per asset). Every
-character declares its clips in `Character_DeclareAssets`
-(`0x0204197C`), next to its model; the node count at `+0x0C` of every one
-of that character's clips equals the skeleton node count of its model
-(e.g. 7, 11, 14, 18, 21 ... for the 12 racers), which is why each
-course loads ~170 of them. Header (all 275 USA clips):
+Type `0x2E` -- **skeletal animation clips** (one clip per asset; decoder
+`animation()` in `tools/assets.py`). Every character declares its clips in
+`Character_DeclareAssets` (`0x0204197C`), next to its model; the node
+count of every one of a character's clips equals the skeleton node count
+of its model, which is why each course loads ~170 of them.
 
-| offset | value |
+| offset | meaning |
 |---|---|
-| `+0x00` | `2` |
-| `+0x04` | `0` |
-| `+0x08` | length: `(frames - 1) / 60` s in 20.12 fixed point (`0x444` for 17 frames) |
+| `+0x00` | u16 mode: low 3 bits = codec (all clips use 2), bit 15 = no scale track |
+| `+0x08` | length: `(frames - 1) / 60` s in 20.12 fixed point |
 | `+0x0C`, `+0x14` | skeleton node count (always equal) |
-| `+0x10` | `0x44` |
+| `+0x10` | offset of the parent table (`0x44`): u16 per node, `0xFFFF` = root |
 | `+0x1C` | frame count |
-| `+0x20`, `+0x24` | constants `0x418`, `0x80` in every clip |
-| `+0x28`..`+0x33` | three u16 pairs that vary per clip (e.g. `0x1D0, 0x0F`, `7, 0x14`, `8, 0x0E`) -- quantisation parameters (bit widths / scale) of the keyframe codec |
-| `+0x34` | small count (1-6) |
-| `+0x38`, `+0x3C`, `+0x40` | offsets of the keyframe data sections |
+| `+0x20` | `0x418` = size of one decoded frame buffer (4 + 29 nodes x 36 bytes; 29 is the engine's maximum) |
+| `+0x24` | offset of the frame bitstream |
+| `+0x28` | u16 bits per frame (= nodes x (ia + ib + ic)) |
+| `+0x2A`, `+0x2C` | codebook A: component width, index width |
+| `+0x2E`, `+0x30` | codebook B: component width, index width |
+| `+0x32`, `+0x34` | codebook C: component width, index width |
+| `+0x38`, `+0x3C`, `+0x40` | offsets of codebooks A, B, C -- **relative to the bitstream** |
 
-At `+0x44` (the offset stored at `+0x10`) every clip starts with the
-**skeleton parent table**: one u16 per node, `0xFFFF` for the root and
-otherwise the index of an earlier node (checked in all 275 clips, USA and
-EUR). The keyframes after it are bit-packed with the per-clip parameters
-above; the codec is not decoded yet. The player is `func_02004160`
-(start a clip on a 3-channel blend state), `func_0200421C` (start by
-asset ID), `func_020043D0` (advance), `func_020043F8` (finished?).
+Codec 2 (`Anim_DecodeFrame`, ITCM `0x01FF8000`): frame *f* starts at bit
+`f * bits_per_frame` of the stream (bits are read LSB-first from 32-bit
+little-endian words, `Bits_Read`). For each node: read an `ia`-bit index
+into codebook A, an `ib`-bit index into B and (unless bit 15 of the mode
+is set) an `ic`-bit index into C; each codebook entry is three signed
+fields of the codebook's component width (`Bits_ReadVec3`). C index 0 means
+identity. The decoded node record is 36 bytes: A at `+0x00`, B at `+0x0C`,
+C at `+0x18`. `Anim_SamplePose` (`0x01FF821C`) decodes frames *N* and
+*N+1*, interpolates, builds each node's matrix from (C, B, A) and
+multiplies it by its parent's matrix. By how they are used: **C = scale**
+(identity `0x1000` = 1.0), **B = translation** (interpolated per
+component), **A = rotation** (interpolated with the same vector routine as
+the scale).
+
+Check: all 275 clips in USA and EUR decode; bits per frame always equals
+`nodes x (ia + ib + ic)`, the stream ends exactly where codebook A starts,
+codebook C ends exactly at the end of the clip, and every index read from
+every frame lies inside its codebook.
 
 The table stops before the end of the file: 6,724 trailing bytes in USA
 and 298,768 in EUR belong to no entry (see `docs/unused.md`).

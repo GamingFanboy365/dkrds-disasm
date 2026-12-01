@@ -222,9 +222,16 @@ WMSP_SetMPParameterCore: @ 0x027e8570
 	mov r1, #0
 	ldr r0, arm7_data_027e8874 @ =0x000082ea
 	umull r3, r2, r8, r0
-	.word 0xe0222198, 0xe0222091, 0xe1a00322, 0xe1a01323
-	.word 0xe1811d02, 0xe1a02520, 0xe1a01521, 0xe1811b00
-	.word 0xe5841048, 0xe584204c
+	mla r2, r8, r1, r2
+	mla r2, r1, r0, r2
+	lsr r0, r2, #6
+	lsr r1, r3, #6
+	orr r1, r1, r2, lsl #26
+	lsr r2, r0, #0xa
+	lsr r1, r1, #0xa
+	orr r1, r1, r0, lsl #22
+	str r1, [r4, #0x48]
+	str r2, [r4, #0x4c]
 .Larm7_027e8754:
 	ands r0, r5, #0x40
 	beq .Larm7_027e87a8
@@ -237,9 +244,16 @@ WMSP_SetMPParameterCore: @ 0x027e8570
 	mov r1, #0
 	ldr r0, arm7_data_027e8874 @ =0x000082ea
 	umull r3, r2, r8, r0
-	.word 0xe0222198, 0xe0222091, 0xe1a00322, 0xe1a01323
-	.word 0xe1811d02, 0xe1a02520, 0xe1a01521, 0xe1811b00
-	.word 0xe5841050, 0xe5842054
+	mla r2, r8, r1, r2
+	mla r2, r1, r0, r2
+	lsr r0, r2, #6
+	lsr r1, r3, #6
+	orr r1, r1, r2, lsl #26
+	lsr r2, r0, #0xa
+	lsr r1, r1, #0xa
+	orr r1, r1, r0, lsl #22
+	str r1, [r4, #0x50]
+	str r2, [r4, #0x54]
 .Larm7_027e87a8:
 	ands r0, r5, #0x80
 	beq .Larm7_027e87dc
@@ -1206,7 +1220,10 @@ RND_rand: @ 0x027e944c
 	ldrh r1, [r3, #4]
 	add r0, r0, #0x500
 	ldrh r0, [r0, #0xf0]
-	.word 0xe0202091, 0xe1c300b4, 0xe1d300b4, 0xe12fff1e
+	mla r0, r1, r0, r2
+	strh r0, [r3, #4]
+	ldrh r0, [r3, #4]
+	bx lr
 arm7_data_027e9478: @ 0x027e9478
 	.word 0x0380fff4
 
@@ -1371,15 +1388,48 @@ arm7_data_027e9658: @ 0x027e9658
 arm7_data_027e965c: @ 0x027e965c
 	.word 0x00000634
 arm7_data_027e9660: @ 0x027e9660
-	.word OS_CancelAlarm, 0xe92d4030, 0xe24dd004, 0xe1a05000
-	.word 0xe1a04001, 0xe59f006c, 0xe5901000, 0xe59f0068
-	.word 0xe0810000, 0xeb4050e1, 0xe3a03000, 0xe59f005c
-	.word 0xe082c095, 0xe0222395, 0xe0222093, 0xe1a01322
-	.word 0xe1a0032c, 0xe1800d02, 0xe3a02ffa, 0xeb406d9b
-	.word 0xe1a03000, 0xe1a02001, 0xe3a00000, 0xe58d0000
-	.word 0xe59f0020, 0xe5901000, 0xe59f001c, 0xe0810000
-	.word 0xe1a01003, 0xe1a03004, 0xeb40510f, 0xe28dd004
-	.word 0xe8bd4030, 0xe12fff1e, 0x0380fff4, 0x00000634
+	.word OS_CancelAlarm
+
+	arm_func_start arm7_func_027e9664
+arm7_func_027e9664: @ 0x027e9664
+	push {r4, r5, lr}
+	sub sp, sp, #4
+	mov r5, r0
+	mov r4, r1
+	ldr r0, arm7_data_027e96e8 @ =0x0380fff4
+	ldr r1, [r0]
+	ldr r0, arm7_data_027e96ec @ =0x00000634
+	add r0, r1, r0
+	bl OS_CancelAlarm
+	mov r3, #0
+	ldr r0, arm7_data_027e96f0 @ =0x000082ea
+	umull ip, r2, r5, r0
+	mla r2, r5, r3, r2
+	mla r2, r3, r0, r2
+	lsr r1, r2, #6
+	lsr r0, ip, #6
+	orr r0, r0, r2, lsl #26
+	mov r2, #0x3e8
+	bl arm7_func_03804d20
+	mov r3, r0
+	mov r2, r1
+	mov r0, #0
+	str r0, [sp]
+	ldr r0, arm7_data_027e96e8 @ =0x0380fff4
+	ldr r1, [r0]
+	ldr r0, arm7_data_027e96ec @ =0x00000634
+	add r0, r1, r0
+	mov r1, r3
+	mov r3, r4
+	bl OS_SetAlarm
+	add sp, sp, #4
+	pop {r4, r5, lr}
+	bx lr
+arm7_data_027e96e8: @ 0x027e96e8
+	.word 0x0380fff4
+arm7_data_027e96ec: @ 0x027e96ec
+	.word 0x00000634
+arm7_data_027e96f0: @ 0x027e96f0
 	.word 0x000082ea
 
 	arm_func_start SetupTimeOut
@@ -1401,9 +1451,16 @@ SetupTimeOut: @ 0x027e96f4
 	add r0, r1, r0
 	ldr r1, arm7_data_027e9768 @ =0x000082ea
 	umull ip, r3, r5, r1
-	.word 0xe0233295, 0xe0233192, 0xe1a02323, 0xe1a0132c
-	.word 0xe1811d03, 0xe1a03004, 0xeb4050f1, 0xe28dd004
-	.word 0xe8bd4030, 0xe12fff1e
+	mla r3, r5, r2, r3
+	mla r3, r2, r1, r3
+	lsr r2, r3, #6
+	lsr r1, ip, #6
+	orr r1, r1, r3, lsl #26
+	mov r3, r4
+	bl OS_SetAlarm
+	add sp, sp, #4
+	pop {r4, r5, lr}
+	bx lr
 arm7_data_027e9760: @ 0x027e9760
 	.word 0x0380fff4
 arm7_data_027e9764: @ 0x027e9764
@@ -1478,12 +1535,27 @@ SetupPeriodicTimeOut: @ 0x027e9810
 	mov r1, #0
 	ldr r0, arm7_data_027e989c @ =0x000082ea
 	umull r3, r2, r5, r0
-	.word 0xe0222195, 0xe0222091, 0xe1a06323, 0xe1866d02
-	.word 0xeb404fb3, 0xe3a05000, 0xe096c000, 0xe2a12000
-	.word 0xe58d4004, 0xe58d5008, 0xe1a03006, 0xe58d5000
-	.word 0xe59f001c, 0xe5901000, 0xe59f0018, 0xe0810000
-	.word 0xe1a0100c, 0xeb405085, 0xe28dd010, 0xe8bd4070
-	.word 0xe12fff1e
+	mla r2, r5, r1, r2
+	mla r2, r1, r0, r2
+	lsr r6, r3, #6
+	orr r6, r6, r2, lsl #26
+	bl arm7_func_037fd724
+	mov r5, #0
+	adds ip, r6, r0
+	adc r2, r1, #0
+	str r4, [sp, #4]
+	str r5, [sp, #8]
+	mov r3, r6
+	str r5, [sp]
+	ldr r0, arm7_data_027e9894 @ =0x0380fff4
+	ldr r1, [r0]
+	ldr r0, arm7_data_027e9898 @ =0x00000608
+	add r0, r1, r0
+	mov r1, ip
+	bl OS_SetPeriodicAlarm
+	add sp, sp, #0x10
+	pop {r4, r5, r6, lr}
+	bx lr
 arm7_data_027e9894: @ 0x027e9894
 	.word 0x0380fff4
 arm7_data_027e9898: @ 0x027e9898
@@ -1499,12 +1571,15 @@ arm7_func_027e98a0: @ 0x027e98a0
 arm7_data_027e98ac: @ 0x027e98ac
 	.word arm7_func_027e98cc
 arm7_data_027e98b0: @ 0x027e98b0
-	.word arm7_data_037fb7b8
+	.word arm7_func_037fb7b8
 
 	arm_func_start WWait
 WWait: @ 0x027e98b4
 	mov r1, #0x3e8
-	.word 0xe0010190, 0xe1a00001, 0xe59fc000, 0xe12fff1c
+	mul r1, r0, r1
+	mov r0, r1
+	ldr ip, [pc]
+	bx ip
 	.word arm7_func_027e98a0
 
 	arm_func_start arm7_func_027e98cc
@@ -2221,9 +2296,21 @@ WClearKSID: @ 0x027ea1fc
 	ldm sp!, {lr}
 	bx lr
 arm7_data_027ea224: @ 0x027ea224
-	.word 0x04808094, 0xe59f0014, 0xe5900000, 0xe2800c03
-	.word 0xe1d01abe, 0xe59f0008, 0xe1c010b0, 0xe12fff1e
-	.word 0x0380fff4, 0x04808028
+	.word 0x04808094
+
+	arm_func_start arm7_func_027ea228
+arm7_func_027ea228: @ 0x027ea228
+	ldr r0, arm7_data_027ea244 @ =0x0380fff4
+	ldr r0, [r0]
+	add r0, r0, #0x300
+	ldrh r1, [r0, #0xae]
+	ldr r0, arm7_data_027ea248 @ =0x04808028
+	strh r1, [r0]
+	bx lr
+arm7_data_027ea244: @ 0x027ea244
+	.word 0x0380fff4
+arm7_data_027ea248: @ 0x027ea248
+	.word 0x04808028
 
 	arm_func_start WClearAids
 WClearAids: @ 0x027ea24c
@@ -2412,10 +2499,17 @@ WSetFrameLifeTime: @ 0x027ea468
 	strheq r0, [r5, #0x8c]
 	beq .Larm7_027ea4bc
 	ldrh r0, [r5, #0x6e]
-	.word 0xe0000096, 0xe3a01064, 0xeb406b36, 0xe3500801
-	.word 0x83a00005, 0x8a000002, 0xe1c461bc, 0xe1c508bc
+	mul r0, r6, r0
+	mov r1, #0x64
+	bl arm7_func_03805184
+	cmp r0, #0x10000
+	movhi r0, #5
+	bhi .Larm7_027ea4c0
+	strh r6, [r4, #0x1c]
+	strh r0, [r5, #0x8c]
 .Larm7_027ea4bc:
 	mov r0, #0
+.Larm7_027ea4c0:
 	pop {r4, r5, r6, lr}
 	bx lr
 arm7_data_027ea4c8: @ 0x027ea4c8
@@ -2685,18 +2779,23 @@ WSetChannel: @ 0x027ea768
 	str r0, [sp]
 	sub r4, sl, #1
 	mov r0, #6
-	.word 0xe0050094, 0xe28500f2, 0xe3a01003, 0xe28d2000
-	.word 0xe1a0e00f, 0xe12fff19, 0xe59d0000, 0xebfffd06
-	.word 0xe28500f5, 0xe3a01003, 0xe28d2000, 0xe1a0e00f
-	.word 0xe12fff19, 0xe59d0000, 0xebfffcff, 0xe3a00000
-	.word 0xe58d0000, 0xe59f0198, 0xe5900000, 0xe5901604
-	.word 0xe2110801, 0x0a00000f, 0xe2110902, 0x1a000051
-	.word 0xe2840f55, 0xe3a01001, 0xe28d2000, 0xe1a0e00f
-	.word 0xe12fff19, 0xe59f0168, 0xe5900000, 0xe5901604
-	.word 0xe59d0000, 0xe200001f, 0xe1810500, 0xe58d0000
-	.word 0xebfffce9, 0xea000043, 0xe59f0148, 0xe0840000
-	.word 0xe3a01001, 0xe28d2000, 0xe1a0e00f, 0xe12fff19
-	.word 0xe3a0001e, 0xe59d1000, 0xebfffce9, 0xea000039
+	mul r5, r4, r0
+	add r0, r5, #0xf2
+	mov r1, #3
+	add r2, sp, #0
+	mov lr, pc
+	bx sb
+	.word 0xe59d0000, 0xebfffd06, 0xe28500f5, 0xe3a01003
+	.word 0xe28d2000, 0xe1a0e00f, 0xe12fff19, 0xe59d0000
+	.word 0xebfffcff, 0xe3a00000, 0xe58d0000, 0xe59f0198
+	.word 0xe5900000, 0xe5901604, 0xe2110801, 0x0a00000f
+	.word 0xe2110902, 0x1a000051, 0xe2840f55, 0xe3a01001
+	.word 0xe28d2000, 0xe1a0e00f, 0xe12fff19, 0xe59f0168
+	.word 0xe5900000, 0xe5901604, 0xe59d0000, 0xe200001f
+	.word 0xe1810500, 0xe58d0000, 0xebfffce9, 0xea000043
+	.word 0xe59f0148, 0xe0840000, 0xe3a01001, 0xe28d2000
+	.word 0xe1a0e00f, 0xe12fff19, 0xe3a0001e, 0xe59d1000
+	.word 0xebfffce9, 0xea000039
 .Larm7_027ea8d4:
 	ldrh r0, [r0, #0xfc]
 	add r7, r0, #0xcf
@@ -4268,19 +4367,54 @@ arm7_func_027ebd14: @ 0x027ebd14
 	ldr r2, [r0]
 	ldr r1, [r2, #0x31c]
 	mov r0, #0x1c
-	.word 0xe0000096, 0xe0814000, 0xe19100b0, 0xe3500000
-	.word 0x02820c05, 0x01d012bc, 0x02811001, 0x01c012bc
-	.word 0xe3a00000, 0xe1a01004, 0xe3a0201a, 0xeb404a5c
-	.word 0xe59f0078, 0xe5900000, 0xe2800c05, 0xe1d023b4
-	.word 0xe3a01001, 0xe1e01611, 0xe0021001, 0xe1c013b4
-	.word 0xe1a00806, 0xe1a00820, 0xe3a01000, 0xeb000217
-	.word 0xe1a00006, 0xeb0001fc, 0xe2840004, 0xe1a01005
-	.word 0xebfff90e, 0xe59f0038, 0xe1c401b4, 0xe59f002c
-	.word 0xe5900000, 0xe2800c03, 0xe1d00ab6, 0xe1c401b0
-	.word 0xe1d401ba, 0xe1c401b8, 0xe1a00806, 0xe1a00820
-	.word 0xe3a01020, 0xeb000224, 0xe8bd4070, 0xe12fff1e
+	mul r0, r6, r0
+	add r4, r1, r0
+	ldrh r0, [r1, r0]
+	cmp r0, #0
+	addeq r0, r2, #0x500
+	ldrheq r1, [r0, #0x2c]
+	addeq r1, r1, #1
+	strheq r1, [r0, #0x2c]
+	mov r0, #0
+	mov r1, r4
+	mov r2, #0x1a
+	bl MIi_CpuClear16
+	ldr r0, arm7_data_027ebde0 @ =0x0380fff4
+	ldr r0, [r0]
+	add r0, r0, #0x500
+	ldrh r2, [r0, #0x34]
+	mov r1, #1
+	mvn r1, r1, lsl r6
+	and r1, r2, r1
+	strh r1, [r0, #0x34]
+	lsl r0, r6, #0x10
+	lsr r0, r0, #0x10
+	mov r1, #0
+	bl CAM_SetPowerMgtMode
+	mov r0, r6
+	bl CAM_SetAwake
+	add r0, r4, #4
+	mov r1, r5
+	bl WSetMacAdrs1
+	ldr r0, arm7_data_027ebde4 @ =0x0000ffff
+	strh r0, [r4, #0x14]
+	ldr r0, arm7_data_027ebde0 @ =0x0380fff4
+	ldr r0, [r0]
+	add r0, r0, #0x300
+	ldrh r0, [r0, #0xa6]
+	strh r0, [r4, #0x10]
+	ldrh r0, [r4, #0x1a]
+	strh r0, [r4, #0x18]
+	lsl r0, r6, #0x10
+	lsr r0, r0, #0x10
+	mov r1, #0x20
+	bl CAM_SetStaState
+	pop {r4, r5, r6, lr}
+	bx lr
 arm7_data_027ebde0: @ 0x027ebde0
-	.word 0x0380fff4, 0x0000ffff
+	.word 0x0380fff4
+arm7_data_027ebde4: @ 0x027ebde4
+	.word 0x0000ffff
 
 	arm_func_start InitCAM
 InitCAM: @ 0x027ebde8
@@ -4299,7 +4433,10 @@ InitCAM: @ 0x027ebde8
 	b .Larm7_027ebe30
 .Larm7_027ebe1c:
 	mov r0, r8
-	.word 0xe021569a, 0xe1a02007, 0xeb404a29, 0xe28aa001
+	mla r1, sl, r6, r5
+	mov r2, r7
+	bl MIi_CpuClear16
+	add sl, sl, #1
 .Larm7_027ebe30:
 	cmp sl, sb
 	blo .Larm7_027ebe1c
@@ -4334,15 +4471,44 @@ InitializeCAM: @ 0x027ebe74
 	mov r0, #0
 	mov r1, r5
 	mov r2, #0x1c
-	.word 0xe0020294, 0xeb404a0b, 0xe3a00000, 0xe59f105c
-	.word 0xe5912000, 0xe59f1058, 0xe0821001, 0xe3a02010
-	.word 0xeb404a04, 0xe59f204c, 0xe1c521ba, 0xe3a03001
-	.word 0xe3a0001c, 0xea000002, 0xe0215093, 0xe1c121ba
-	.word 0xe2833001, 0xe1530004, 0x3afffffa, 0xe3a00000
-	.word 0xe59f1024, 0xebffff87, 0xe3a00000, 0xe3a01040
-	.word 0xeb0001da, 0xe28dd004, 0xe8bd4030, 0xe12fff1e
+	mul r2, r4, r2
+	bl MIi_CpuClear16
+	mov r0, #0
+	ldr r1, arm7_data_027ebf0c @ =0x0380fff4
+	ldr r2, [r1]
+	ldr r1, arm7_data_027ebf10 @ =0x0000052c
+	add r1, r2, r1
+	mov r2, #0x10
+	bl MIi_CpuClear16
+	ldr r2, arm7_data_027ebf14 @ =0x0000ffff
+	strh r2, [r5, #0x1a]
+	mov r3, #1
+	mov r0, #0x1c
+	b .Larm7_027ebee0
+.Larm7_027ebed4:
+	mla r1, r3, r0, r5
+	strh r2, [r1, #0x1a]
+	add r3, r3, #1
+.Larm7_027ebee0:
+	cmp r3, r4
+	blo .Larm7_027ebed4
+	mov r0, #0
+	ldr r1, arm7_data_027ebf18 @ =0x027f7f14
+	bl arm7_func_027ebd14
+	mov r0, #0
+	mov r1, #0x40
+	bl CAM_SetStaState
+	add sp, sp, #4
+	pop {r4, r5, lr}
+	bx lr
 arm7_data_027ebf0c: @ 0x027ebf0c
-	.word 0x0380fff4, 0x0000052c, 0x0000ffff, arm7_data_027f7f14
+	.word 0x0380fff4
+arm7_data_027ebf10: @ 0x027ebf10
+	.word 0x0000052c
+arm7_data_027ebf14: @ 0x027ebf14
+	.word 0x0000ffff
+arm7_data_027ebf18: @ 0x027ebf18
+	.word arm7_data_027f7f14
 
 	arm_func_start CAM_Delete
 CAM_Delete: @ 0x027ebf1c
@@ -4354,9 +4520,15 @@ CAM_Delete: @ 0x027ebf1c
 	ldr r0, [r2]
 	ldr r1, [r0, #0x31c]
 	mov r0, #0x1c
-	.word 0xe0000094, 0xe18130b0, 0xe5920000, 0xe2800c05
-	.word 0xe1d012bc, 0xe2411001, 0xe1c012bc, 0xe8bd4010
-	.word 0xe12fff1e
+	mul r0, r4, r0
+	strh r3, [r1, r0]
+	ldr r0, [r2]
+	add r0, r0, #0x500
+	ldrh r1, [r0, #0x2c]
+	sub r1, r1, #1
+	strh r1, [r0, #0x2c]
+	pop {r4, lr}
+	bx lr
 arm7_data_027ebf60: @ 0x027ebf60
 	.word 0x0380fff4
 
@@ -4610,7 +4782,8 @@ CAM_GetTbl: @ 0x027ec2b8
 	ldr r1, [r1]
 	ldr r2, [r1, #0x31c]
 	mov r1, #0x1c
-	.word 0xe0202091, 0xe12fff1e
+	mla r0, r1, r0, r2
+	bx lr
 arm7_data_027ec2d0: @ 0x027ec2d0
 	.word 0x0380fff4
 
@@ -4687,8 +4860,18 @@ CAM_GetPowerMgtMode: @ 0x027ec388
 	and r0, r0, #1
 	bx lr
 arm7_data_027ec3a4: @ 0x027ec3a4
-	.word 0x0380fff4, 0xe59f1014, 0xe5911000, 0xe2811c05
-	.word 0xe1d113b0, 0xe1a00051, 0xe2000001, 0xe12fff1e
+	.word 0x0380fff4
+
+	arm_func_start arm7_func_027ec3a8
+arm7_func_027ec3a8: @ 0x027ec3a8
+	ldr r1, arm7_data_027ec3c4 @ =0x0380fff4
+	ldr r1, [r1]
+	add r1, r1, #0x500
+	ldrh r1, [r1, #0x30]
+	asr r0, r1, r0
+	and r0, r0, #1
+	bx lr
+arm7_data_027ec3c4: @ 0x027ec3c4
 	.word 0x0380fff4
 
 	arm_func_start CAM_GetStaState

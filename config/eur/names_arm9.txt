@@ -159,3 +159,6 @@
 0x02004030 AnimPlayer_Init
 0x0201202c ModelInstance_DrawAnimated
 0x0201dcb4 Sound_PlaySE
+# propagated from usa arm9 by fingerprint
+0x01ff8000 Anim_DecodeFrame
+0x01ff821c Anim_SamplePose

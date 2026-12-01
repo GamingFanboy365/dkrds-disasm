@@ -3984,7 +3984,7 @@ ov00_func_020f07b0: @ 0x020f07b0
 	bl func_0200ed68
 	ldr r0, ov00_data_020f0a0c @ =0x027e0be4
 	ldr r0, [r0]
-	blx data_01ffdc68
+	blx func_01ffdc68
 	movs r0, #0xbe
 	lsls r0, r0, #2
 	adds r0, r4, r0

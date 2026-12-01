@@ -2843,7 +2843,7 @@ func_0207a170: @ 0x0207a170
 data_0207a270: @ 0x0207a270
 	.word 0x020da760
 data_0207a274: @ 0x0207a274
-	.word func_01ff8000
+	.word Anim_DecodeFrame
 data_0207a278: @ 0x0207a278
 	.word 0x000001ff
 data_0207a27c: @ 0x0207a27c

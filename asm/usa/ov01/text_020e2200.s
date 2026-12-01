@@ -877,7 +877,7 @@ ov01_func_020e2844: @ 0x020e2844
 	bl func_02019828
 	ldr r0, ov01_data_020e2a80 @ =0x027e0be4
 	ldr r0, [r0]
-	blx data_01ffdc68
+	blx func_01ffdc68
 	add r0, sp, #0x40
 	str r0, [sp]
 	ldr r0, ov01_data_020e2a84 @ =0x027e0ba8

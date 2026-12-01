@@ -1,5 +1,7 @@
 func_01ff8000 0x01ff8000 arm
 func_01ff8058 0x01ff8058 arm
+func_01ff81b4 0x01ff81b4 arm
+func_01ff8214 0x01ff8214 arm
 func_01ff8290 0x01ff8290 arm
 func_01ff83fc 0x01ff83fc arm
 func_01ff842c 0x01ff842c arm
@@ -355,6 +357,7 @@ func_01ffd3dc 0x01ffd3dc arm
 func_01ffd644 0x01ffd644 arm
 func_01ffdc70 0x01ffdc70 arm
 func_01ffe1d0 0x01ffe1d0 arm
+func_01ffe1f8 0x01ffe1f8 arm
 func_01ffe414 0x01ffe414 arm
 func_01ffe584 0x01ffe584 arm
 func_01ffe5c8 0x01ffe5c8 arm
@@ -399,6 +402,7 @@ func_02000f24 0x02000f24 arm
 func_02000f48 0x02000f48 arm
 func_020010d0 0x020010d0 arm
 func_02001100 0x02001100 arm
+func_02001140 0x02001140 arm
 func_02001160 0x02001160 arm
 func_02001184 0x02001184 arm
 func_020011f8 0x020011f8 arm
@@ -430,6 +434,7 @@ OSi_IrqDma3 0x02001fb0 arm
 OSi_IrqDma2 0x02001fc0 arm
 OSi_IrqDma1 0x02001fd0 arm
 OSi_IrqDma0 0x02001fe0 arm
+func_02001ff0 0x02001ff0 arm
 func_0200208c 0x0200208c arm
 OS_SetIrqStackChecker 0x02002090 arm
 OS_ResetRequestIrqMask 0x020020c4 arm
@@ -499,9 +504,11 @@ OS_InitArena 0x020033d8 arm
 func_020034f0 0x020034f0 arm
 func_02003590 0x02003590 arm
 func_0200364c 0x0200364c arm
-func_020036b2 0x020036b2 thumb
+func_02003688 0x02003688 arm
 OS_AllocFromHeap 0x020036fc arm
 DLInsert 0x02003828 arm
+func_020038f0 0x020038f0 arm
+func_02003918 0x02003918 arm
 OS_EnableProtectionUnit 0x02003934 arm
 OS_DisableProtectionUnit 0x02003944 arm
 OS_SetDPermissionsForProtectionRegion 0x02003954 arm

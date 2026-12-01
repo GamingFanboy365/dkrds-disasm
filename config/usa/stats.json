@@ -2,16 +2,16 @@
  "_matching": true,
  "arm7": {
   "bytes": 155644,
-  "code_bytes": 127190,
-  "functions": 1101,
+  "code_bytes": 138546,
+  "functions": 1119,
   "named": 504,
   "raw_insns": 0
  },
  "arm9": {
   "bytes": 680600,
-  "code_bytes": 511186,
-  "functions": 5846,
-  "named": 160,
+  "code_bytes": 526022,
+  "functions": 5860,
+  "named": 164,
   "raw_insns": 0
  },
  "ov00": {

@@ -127,20 +127,70 @@ data_01ff81a8: @ 0x01ff81a8
 data_01ff81ac: @ 0x01ff81ac
 	.word CP_SaveContext
 data_01ff81b0: @ 0x01ff81b0
-	.word CPi_RestoreContext, 0xe92d4010, 0xe3a0c00c, 0xe0040c90
-	.word 0xe284c301, 0xe59fe040, 0xe58c10b0, 0xe084400e
-	.word 0xe5842004, 0xe5843008, 0xe59e1000, 0xe3500000
-	.word 0xe59e0000, 0x03a01000, 0x05841000, 0x05841004
-	.word 0x059f0018, 0xe59f1010, 0x05840008, 0xe5910000
-	.word 0xe5910000, 0xe8bd4010, 0xe12fff1e, 0x040000b0
-	.word 0x81400001, 0xe92d40f0, 0xe24dd004, 0xe1a07000
-	.word 0xe1a06001, 0xe1a05002, 0xe1a04003, 0xeb003009
-	.word 0xe3a0100c, 0xe0030197, 0xe2831301, 0xe59f203c
-	.word 0xe58160b0, 0xe0833002, 0xe5835004, 0xe5834008
-	.word 0xe5921000, 0xe3570000, 0xe5921000, 0x03a02000
-	.word 0x05832000, 0x059f1018, 0x05832004, 0x05831008
-	.word 0xeb002ffd, 0xe28dd004, 0xe8bd40f0, 0xe12fff1e
-	.word 0x040000b0, 0x81400001, 0x00000000, 0x00000000
+	.word CPi_RestoreContext
+
+	arm_func_start func_01ff81b4
+func_01ff81b4: @ 0x01ff81b4
+	push {r4, lr}
+	mov ip, #0xc
+	mul r4, r0, ip
+	add ip, r4, #0x4000000
+	ldr lr, data_01ff820c @ =0x040000b0
+	str r1, [ip, #0xb0]
+	add r4, r4, lr
+	str r2, [r4, #4]
+	str r3, [r4, #8]
+	ldr r1, [lr]
+	cmp r0, #0
+	ldr r0, [lr]
+	moveq r1, #0
+	streq r1, [r4]
+	streq r1, [r4, #4]
+	ldreq r0, data_01ff8210 @ =0x81400001
+	ldr r1, data_01ff820c @ =0x040000b0
+	streq r0, [r4, #8]
+	ldr r0, [r1]
+	ldr r0, [r1]
+	pop {r4, lr}
+	bx lr
+data_01ff820c: @ 0x01ff820c
+	.word 0x040000b0
+data_01ff8210: @ 0x01ff8210
+	.word 0x81400001
+
+	arm_func_start func_01ff8214
+func_01ff8214: @ 0x01ff8214
+	push {r4, r5, r6, r7, lr}
+	sub sp, sp, #4
+	mov r7, r0
+	mov r6, r1
+	mov r5, r2
+	mov r4, r3
+	bl OS_DisableInterrupts
+	mov r1, #0xc
+	mul r3, r7, r1
+	add r1, r3, #0x4000000
+	ldr r2, data_01ff8280 @ =0x040000b0
+	str r6, [r1, #0xb0]
+	add r3, r3, r2
+	str r5, [r3, #4]
+	str r4, [r3, #8]
+	ldr r1, [r2]
+	cmp r7, #0
+	ldr r1, [r2]
+	moveq r2, #0
+	streq r2, [r3]
+	ldreq r1, data_01ff8284 @ =0x81400001
+	streq r2, [r3, #4]
+	streq r1, [r3, #8]
+	bl OS_RestoreInterrupts
+	add sp, sp, #4
+	pop {r4, r5, r6, r7, lr}
+	bx lr
+data_01ff8280: @ 0x01ff8280
+	.word 0x040000b0
+data_01ff8284: @ 0x01ff8284
+	.word 0x81400001, 0x00000000, 0x00000000
 
 	arm_func_start func_01ff8290
 func_01ff8290: @ 0x01ff8290

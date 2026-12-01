@@ -1040,6 +1040,7 @@ func_02009918: @ 0x02009918
 	mov r8, r0
 	mvn sb, #0
 	mov r6, #0x4c
+.L0200993c:
 	ldr r1, [r0, #4]
 	lsl r1, r1, #0x16
 	lsrs r1, r1, #0x1d
@@ -1049,11 +1050,24 @@ func_02009918: @ 0x02009918
 	movne r5, sb
 .L02009958:
 	cmp r4, #3
-	.word 0xb0000694, 0xb0880000, 0xa1a00007, 0xb2844001
-	.word 0xe3500000, 0x1afffff1, 0xe1a00005, 0xe28dd004
-	.word 0xe8bd43f0, 0xe12fff1e
+	mullt r0, r4, r6
+	addlt r0, r8, r0
+	movge r0, r7
+	addlt r4, r4, #1
+	cmp r0, #0
+	bne .L0200993c
+	mov r0, r5
+	add sp, sp, #4
+	pop {r4, r5, r6, r7, r8, sb, lr}
+	bx lr
 data_02009984: @ 0x02009984
-	.word data_02031c30, 0xe3500000, 0xb2600000, 0xe12fff1e
+	.word data_02031c30
+
+	arm_func_start func_02009988
+func_02009988: @ 0x02009988
+	cmp r0, #0
+	rsblt r0, r0, #0
+	bx lr
 
 	arm_func_start func_02009994
 func_02009994: @ 0x02009994
@@ -3981,7 +3995,10 @@ func_0200c270: @ 0x0200c270
 	ldr r3, [sp, #8]
 	sub r2, r2, #0x30
 	mov r0, #0xa
-	.word 0xe0202093, 0xe58d0008, 0xe5be2001, 0xe20220ff
+	mla r0, r3, r0, r2
+	str r0, [sp, #8]
+	ldr r2, [lr, #1]!
+	and r2, r2, #0xff
 .L0200c5a0:
 	cmp r2, #0
 	blt .L0200c5b0
@@ -4065,7 +4082,10 @@ func_0200c270: @ 0x0200c270
 	ldr r1, [sp, #0xc]
 	sub r2, r2, #0x30
 	mov r0, #0xa
-	.word 0xe0202091, 0xe58d000c, 0xe5be2001, 0xe20220ff
+	mla r0, r1, r0, r2
+	str r0, [sp, #0xc]
+	ldr r2, [lr, #1]!
+	and r2, r2, #0xff
 .L0200c6dc:
 	cmp r2, #0
 	blt .L0200c6ec

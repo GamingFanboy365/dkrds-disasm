@@ -325,8 +325,11 @@ func_02071144: @ 0x02071144
 	push {r3, lr}
 	asr r3, r0, #0x1f
 	umull lr, ip, r1, r0
-	.word 0xe02cc391, 0xe02cc092, 0xe29e0102, 0xe2ac0000
-	.word 0xe8bd8008
+	mla ip, r1, r3, ip
+	mla ip, r2, r0, ip
+	adds r0, lr, #0x80000000
+	adc r0, ip, #0
+	pop {r3, pc}
 
 	thumb_func_start func_02071164
 func_02071164: @ 0x02071164

@@ -171,3 +171,8 @@
 0x02012038 ModelInstance_DrawAnimated # <= 29 skeleton nodes: ITCM fast path 0x01FFC508
 # sound
 0x0201d988 Sound_PlaySE           # (se, ...) default volume 0x40, pitch 0x1000
+# skeletal animation decoding (ITCM)
+0x01ff8000 Anim_DecodeFrame       # (clip, frame, out): mode 2 = per-node codebook indices
+0x01ff821c Anim_SamplePose        # decodes frames N, N+1, interpolates, builds node matrices via the parent table
+0x01ffe68c Bits_Read              # (base, bitpos, n): LSB-first, unsigned
+0x01ffe6b8 Bits_ReadVec3          # (base, bitpos, n, out): three signed n-bit fields

@@ -427,13 +427,37 @@ MI_StopDma: @ 0x020045c4
 	mov r4, r0
 	bl OS_DisableInterrupts
 	mov r1, #6
-	.word 0xe0010194, 0xe2811005, 0xe1a01081, 0xe2811301
-	.word 0xe1d12bb0, 0xe3540000, 0xe3c22c3a, 0xe1c12bb0
-	.word 0xe1d12bb0, 0xe3c22902, 0xe1c12bb0, 0xe1d12bb0
-	.word 0xe1d11bb0, 0x1a000009, 0xe3a0100c, 0xe00c0194
-	.word 0xe59f1024, 0xe28c2301, 0xe3a03000, 0xe58230b0
-	.word 0xe08c2001, 0xe59f1014, 0xe5823004, 0xe5821008
-	.word 0xebffff0c, 0xe8bd4010, 0xe12fff1e, 0x040000b0
+	mul r1, r4, r1
+	add r1, r1, #5
+	lsl r1, r1, #1
+	add r1, r1, #0x4000000
+	ldrh r2, [r1, #0xb0]
+	cmp r4, #0
+	bic r2, r2, #0x3a00
+	strh r2, [r1, #0xb0]
+	ldrh r2, [r1, #0xb0]
+	bic r2, r2, #0x8000
+	strh r2, [r1, #0xb0]
+	ldrh r2, [r1, #0xb0]
+	ldrh r1, [r1, #0xb0]
+	bne .L02004634
+	mov r1, #0xc
+	mul ip, r4, r1
+	ldr r1, data_02004640 @ =0x040000b0
+	add r2, ip, #0x4000000
+	mov r3, #0
+	str r3, [r2, #0xb0]
+	add r2, ip, r1
+	ldr r1, data_02004644 @ =0x81400001
+	str r3, [r2, #4]
+	str r1, [r2, #8]
+.L02004634:
+	bl OS_RestoreInterrupts
+	pop {r4, lr}
+	bx lr
+data_02004640: @ 0x02004640
+	.word 0x040000b0
+data_02004644: @ 0x02004644
 	.word 0x81400001
 
 	arm_func_start MI_DmaCopy16
@@ -449,11 +473,28 @@ MI_DmaCopy16: @ 0x02004648
 	mov r3, #0
 	bl MIi_CheckDma0SourceAddress
 	mov r0, #3
-	.word 0xe0010098, 0xe59f003c, 0xe2811002, 0xe0804101
-	.word 0xe5940000, 0xe2100102, 0x1afffffc, 0xe1a030a5
-	.word 0xe1a00008, 0xe1a01007, 0xe1a02006, 0xe3833102
-	.word 0xebffceda, 0xe5940000, 0xe2100102, 0x1afffffc
-	.word 0xe8bd41f0, 0xe12fff1e, 0x040000b0
+	mul r1, r8, r0
+	ldr r0, data_020046bc @ =0x040000b0
+	add r1, r1, #2
+	add r4, r0, r1, lsl #2
+.L02004684:
+	ldr r0, [r4]
+	ands r0, r0, #0x80000000
+	bne .L02004684
+	lsr r3, r5, #1
+	mov r0, r8
+	mov r1, r7
+	mov r2, r6
+	orr r3, r3, #0x80000000
+	bl func_01ff8214
+.L020046a8:
+	ldr r0, [r4]
+	ands r0, r0, #0x80000000
+	bne .L020046a8
+	pop {r4, r5, r6, r7, r8, lr}
+	bx lr
+data_020046bc: @ 0x020046bc
+	.word 0x040000b0
 
 	arm_func_start MI_DmaCopy32
 MI_DmaCopy32: @ 0x020046c0
@@ -469,11 +510,28 @@ MI_DmaCopy32: @ 0x020046c0
 	popeq {r4, r5, r6, r7, r8, lr}
 	bxeq lr
 	mov r0, #3
-	.word 0xe0010098, 0xe59f003c, 0xe2811002, 0xe0804101
-	.word 0xe5940000, 0xe2100102, 0x1afffffc, 0xe1a03125
-	.word 0xe1a00008, 0xe1a01007, 0xe1a02006, 0xe3833321
-	.word 0xebffcebb, 0xe5940000, 0xe2100102, 0x1afffffc
-	.word 0xe8bd41f0, 0xe12fff1e, 0x040000b0
+	mul r1, r8, r0
+	ldr r0, data_02004738 @ =0x040000b0
+	add r1, r1, #2
+	add r4, r0, r1, lsl #2
+.L02004700:
+	ldr r0, [r4]
+	ands r0, r0, #0x80000000
+	bne .L02004700
+	lsr r3, r5, #2
+	mov r0, r8
+	mov r1, r7
+	mov r2, r6
+	orr r3, r3, #0x84000000
+	bl func_01ff8214
+.L02004724:
+	ldr r0, [r4]
+	ands r0, r0, #0x80000000
+	bne .L02004724
+	pop {r4, r5, r6, r7, r8, lr}
+	bx lr
+data_02004738: @ 0x02004738
+	.word 0x040000b0
 
 	arm_func_start MI_DmaFill32
 MI_DmaFill32: @ 0x0200473c
@@ -485,13 +543,38 @@ MI_DmaFill32: @ 0x0200473c
 	popeq {r4, r5, r6, r7, r8, lr}
 	bxeq lr
 	mov r0, #3
-	.word 0xe0010098, 0xe59f005c, 0xe2811002, 0xe0805101
-	.word 0xe5950000, 0xe2100102, 0x1afffffc, 0xebfffeb6
-	.word 0xe59f1044, 0xe1a02108, 0xe1a03124, 0xe1a04000
-	.word 0xe282c301, 0xe1a00008, 0xe1a02007, 0xe0811108
-	.word 0xe3833485, 0xe58c60e0, 0xebffce82, 0xe1a00004
-	.word 0xebfffeae, 0xe5950000, 0xe2100102, 0x1afffffc
-	.word 0xe8bd41f0, 0xe12fff1e, 0x040000b0, 0x040000e0
+	mul r1, r8, r0
+	ldr r0, data_020047c4 @ =0x040000b0
+	add r1, r1, #2
+	add r5, r0, r1, lsl #2
+.L0200476c:
+	ldr r0, [r5]
+	ands r0, r0, #0x80000000
+	bne .L0200476c
+	bl OS_DisableInterrupts
+	ldr r1, data_020047c8 @ =0x040000e0
+	lsl r2, r8, #2
+	lsr r3, r4, #2
+	mov r4, r0
+	add ip, r2, #0x4000000
+	mov r0, r8
+	mov r2, r7
+	add r1, r1, r8, lsl #2
+	orr r3, r3, #0x85000000
+	str r6, [ip, #0xe0]
+	bl func_01ff81b4
+	mov r0, r4
+	bl OS_RestoreInterrupts
+.L020047b0:
+	ldr r0, [r5]
+	ands r0, r0, #0x80000000
+	bne .L020047b0
+	pop {r4, r5, r6, r7, r8, lr}
+	bx lr
+data_020047c4: @ 0x020047c4
+	.word 0x040000b0
+data_020047c8: @ 0x020047c8
+	.word 0x040000e0
 
 	arm_func_start func_020047cc
 func_020047cc: @ 0x020047cc
@@ -1348,25 +1431,81 @@ SND_CommandInit: @ 0x02005290
 	str r3, [r0]
 	mov r1, r3
 	mov r0, #0x18
+.L020052b4:
 	add r4, r4, #1
-	.word 0xe0221094, 0xe35400ff, 0xe4832018, 0xbafffffa
-	.word 0xe59f70a8, 0xe3a0a000, 0xe59f50a4, 0xe59f40a4
-	.word 0xe59fe0a4, 0xe59fc0a4, 0xe59f30a4, 0xe59f10a4
-	.word 0xe59f90a4, 0xe59f60a4, 0xe59f20a4, 0xe3a08001
-	.word 0xe59f00a0, 0xe59fb0a0, 0xe5869000, 0xe587a7e8
-	.word 0xe585a000, 0xe584a000, 0xe58ea000, 0xe58ca000
-	.word 0xe583a000, 0xe5828000, 0xe581a000, 0xe58b0000
-	.word 0xeb000056, 0xe1a00008, 0xebffff62, 0xe3500000
-	.word 0x028dd004, 0x08bd4ff0, 0x012fff1e, 0xe3a0201d
-	.word 0xe1a0100b, 0xe5802004, 0xe5911000, 0xe5801008
-	.word 0xebffff46, 0xe1a00008, 0xebfffed4, 0xe28dd004
-	.word 0xe8bd4ff0, 0xe12fff1e
+	mla r2, r4, r0, r1
+	cmp r4, #0xff
+	str r2, [r3], #0x18
+	blt .L020052b4
+	ldr r7, data_02005378 @ =0x022420a0
+	mov sl, #0
+	ldr r5, data_0200537c @ =0x02240de0
+	ldr r4, data_02005380 @ =0x02240de4
+	ldr lr, data_02005384 @ =0x02240df4
+	ldr ip, data_02005388 @ =0x02240dec
+	ldr r3, data_0200538c @ =0x02240df0
+	ldr r1, data_02005390 @ =0x02240ddc
+	ldr sb, data_02005394 @ =0x02242888
+	ldr r6, data_02005398 @ =0x02240de8
+	ldr r2, data_0200539c @ =0x02240df8
+	mov r8, #1
+	ldr r0, data_020053a0 @ =0x02240e20
+	ldr fp, data_020053a4 @ =0x02242900
+	str sb, [r6]
+	str sl, [r7, #0x7e8]
+	str sl, [r5]
+	str sl, [r4]
+	str sl, [lr]
+	str sl, [ip]
+	str sl, [r3]
+	str r8, [r2]
+	str sl, [r1]
+	str r0, [fp]
+	bl SNDi_InitSharedWork
+	mov r0, r8
+	bl SND_AllocCommand
+	cmp r0, #0
+	addeq sp, sp, #4
+	popeq {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+	bxeq lr
+	mov r2, #0x1d
+	mov r1, fp
+	str r2, [r0, #4]
+	ldr r1, [r1]
+	str r1, [r0, #8]
+	bl SND_PushCommand
+	mov r0, r8
+	bl SND_FlushCommand
+	add sp, sp, #4
+	pop {r4, r5, r6, r7, r8, sb, sl, fp, lr}
+	bx lr
 data_02005370: @ 0x02005370
 	.word 0x022410a0
 data_02005374: @ 0x02005374
-	.word 0x02240dd8, 0x022420a0, 0x02240de0, 0x02240de4
-	.word 0x02240df4, 0x02240dec, 0x02240df0, 0x02240ddc
-	.word 0x02242888, 0x02240de8, 0x02240df8, 0x02240e20
+	.word 0x02240dd8
+data_02005378: @ 0x02005378
+	.word 0x022420a0
+data_0200537c: @ 0x0200537c
+	.word 0x02240de0
+data_02005380: @ 0x02005380
+	.word 0x02240de4
+data_02005384: @ 0x02005384
+	.word 0x02240df4
+data_02005388: @ 0x02005388
+	.word 0x02240dec
+data_0200538c: @ 0x0200538c
+	.word 0x02240df0
+data_02005390: @ 0x02005390
+	.word 0x02240ddc
+data_02005394: @ 0x02005394
+	.word 0x02242888
+data_02005398: @ 0x02005398
+	.word 0x02240de8
+data_0200539c: @ 0x0200539c
+	.word 0x02240df8
+data_020053a0: @ 0x020053a0
+	.word 0x02240e20
+data_020053a4: @ 0x020053a4
 	.word 0x02242900
 
 	arm_func_start SNDi_CallAlarmHandler
@@ -1376,27 +1515,52 @@ SNDi_CallAlarmHandler: @ 0x020053a8
 	ldr r3, data_02005404 @ =0x022428a0
 	and r2, r0, #0xff
 	mov r1, #0xc
-	.word 0xe0233192, 0xe1a01440, 0xe5d30008, 0xe20110ff
-	.word 0xe1510000, 0x128dd004, 0x18bd4000, 0x112fff1e
-	.word 0xe5931000, 0xe3510000, 0x028dd004, 0x08bd4000
-	.word 0x012fff1e, 0xe5930004, 0xe12fff31, 0xe28dd004
-	.word 0xe8bd4000, 0xe12fff1e
+	mla r3, r2, r1, r3
+	asr r1, r0, #8
+	ldrb r0, [r3, #8]
+	and r1, r1, #0xff
+	cmp r1, r0
+	addne sp, sp, #4
+	ldmne sp!, {lr}
+	bxne lr
+	ldr r1, [r3]
+	cmp r1, #0
+	addeq sp, sp, #4
+	ldmeq sp!, {lr}
+	bxeq lr
+	ldr r0, [r3, #4]
+	blx r1
+	add sp, sp, #4
+	ldm sp!, {lr}
+	bx lr
 data_02005404: @ 0x02005404
 	.word 0x022428a0
 
 	arm_func_start SNDi_SetAlarmHandler
 SNDi_SetAlarmHandler: @ 0x02005408
 	mov r3, #0xc
-	.word 0xe0030390, 0xe59f001c, 0xe7801003, 0xe0801003
-	.word 0xe5812004, 0xe5d10008, 0xe2800001, 0xe5c10008
-	.word 0xe5d10008, 0xe12fff1e, 0x022428a0
+	mul r3, r0, r3
+	ldr r0, data_02005434 @ =0x022428a0
+	str r1, [r0, r3]
+	add r1, r0, r3
+	str r2, [r1, #4]
+	ldrb r0, [r1, #8]
+	add r0, r0, #1
+	strb r0, [r1, #8]
+	ldrb r0, [r1, #8]
+	bx lr
+data_02005434: @ 0x02005434
+	.word 0x022428a0
 
 	arm_func_start SNDi_IncAlarmId
 SNDi_IncAlarmId: @ 0x02005438
 	ldr r2, data_02005454 @ =0x022428a0
 	mov r1, #0xc
-	.word 0xe0212190, 0xe5d10008, 0xe2800001, 0xe5c10008
-	.word 0xe12fff1e
+	mla r1, r0, r1, r2
+	ldrb r0, [r1, #8]
+	add r0, r0, #1
+	strb r0, [r1, #8]
+	bx lr
 data_02005454: @ 0x02005454
 	.word 0x022428a0
 
@@ -3930,7 +4094,7 @@ func_0200746c: @ 0x0200746c
 	sub r1, r0, #1
 	bx ip
 data_02007480: @ 0x02007480
-	.word data_02003688
+	.word func_02003688
 
 	arm_func_start _ll_mod
 _ll_mod: @ 0x02007484
@@ -4612,13 +4776,33 @@ func_02007f04: @ 0x02007f04
 	ldr r2, [r4, #0x104]
 	ldr r0, data_02007f98 @ =0x000014f4
 	ldr ip, [r4, #0x34]
-	.word 0xe0030092, 0xe59420b4, 0xe782c003, 0xe59420b4
-	.word 0xe5943104, 0xe0222093, 0xe5821004, 0xe59420b4
-	.word 0xe5941104, 0xe0202091, 0xebffda8f, 0xe5941034
-	.word 0xe0810000, 0xe5840034, 0xe5940104, 0xe2800001
-	.word 0xe5840104, 0xe5941104, 0xe5940020, 0xe1510000
-	.word 0x03a00000, 0x05840104, 0xe5941100, 0xe3a00001
-	.word 0xe2811001, 0xe5841100, 0xe8bd8010
+	mul r3, r2, r0
+	ldr r2, [r4, #0xb4]
+	str ip, [r2, r3]
+	ldr r2, [r4, #0xb4]
+	ldr r3, [r4, #0x104]
+	mla r2, r3, r0, r2
+	str r1, [r2, #4]
+	ldr r2, [r4, #0xb4]
+	ldr r1, [r4, #0x104]
+	mla r0, r1, r0, r2
+	bl func_01ffe998
+	ldr r1, [r4, #0x34]
+	add r0, r1, r0
+	str r0, [r4, #0x34]
+	ldr r0, [r4, #0x104]
+	add r0, r0, #1
+	str r0, [r4, #0x104]
+	ldr r1, [r4, #0x104]
+	ldr r0, [r4, #0x20]
+	cmp r1, r0
+	moveq r0, #0
+	streq r0, [r4, #0x104]
+	ldr r1, [r4, #0x100]
+	mov r0, #1
+	add r1, r1, #1
+	str r1, [r4, #0x100]
+	pop {r4, pc}
 data_02007f98: @ 0x02007f98
 	.word 0x000014f4
 

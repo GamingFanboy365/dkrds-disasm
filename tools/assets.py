@@ -204,6 +204,56 @@ def world(b):
     return {"segments": segs, "visibility": vis, "textures": texs, "palettes": pals}
 
 
+def _bits(b, pos, n, signed=False):
+    """LSB-first bit read from little-endian 32-bit words (as the ITCM
+    readers at 0x01FFE68C / 0x01FFE6B8 do)."""
+    word = int.from_bytes(b[(pos >> 5) * 4:(pos >> 5) * 4 + 8].ljust(8, b"\0"), "little")
+    v = (word >> (pos & 31)) & ((1 << n) - 1)
+    if signed and n and v >> (n - 1):
+        v -= 1 << n
+    return v
+
+
+def animation(b):
+    """Decode a type 0x2E skeletal animation clip (mode 2: per-node indices
+    into three vector codebooks; see docs/formats.md).
+
+    Returns dict(nodes, frames, parents, poses) where poses[f][n] =
+    (rotation(3), translation(3), scale(3)) as raw integers (scale 0x1000
+    = 1.0).
+    """
+    mode = struct.unpack_from("<H", b, 0)[0]
+    noscale = bool(mode & 0x8000)
+    nodes, poff = struct.unpack_from("<II", b, 0x0C)
+    frames = struct.unpack_from("<I", b, 0x1C)[0]
+    stream = struct.unpack_from("<I", b, 0x24)[0]
+    bpf, wa, ia, wb, ib, wc, ic = struct.unpack_from("<7H", b, 0x28)
+    ta, tb, tc = struct.unpack_from("<III", b, 0x38)
+    parents = [p if p != 0xFFFF else None for p in struct.unpack_from(f"<{nodes}H", b, poff)]
+    if mode & 7 != 2:
+        raise ValueError(f"unsupported animation mode {mode & 7}")
+    sb = b[stream:]          # codebook offsets are relative to the stream
+    ta, tb, tc = stream + ta, stream + tb, stream + tc
+    poses = []
+    for f in range(frames):
+        pos = f * bpf
+        frame = []
+        for _ in range(nodes):
+            i = _bits(sb, pos, ia); pos += ia
+            rot = tuple(_bits(b[ta:], i * 3 * wa + k * wa, wa, True) for k in range(3))
+            j = _bits(sb, pos, ib); pos += ib
+            tr = tuple(_bits(b[tb:], j * 3 * wb + k * wb, wb, True) for k in range(3))
+            if noscale:
+                sc = (0x1000,) * 3
+            else:
+                m = _bits(sb, pos, ic); pos += ic
+                sc = (0x1000,) * 3 if m == 0 else tuple(
+                    _bits(b[tc:], m * 3 * wc + k * wc, wc, True) for k in range(3))
+            frame.append((rot, tr, sc))
+        poses.append(frame)
+    return {"nodes": nodes, "frames": frames, "parents": parents, "poses": poses}
+
+
 def classify(typ, body):
     """Best-effort sub-format guess for an unpacked asset (see docs/formats.md)."""
     n = len(body)

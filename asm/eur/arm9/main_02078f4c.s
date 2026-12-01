@@ -5258,7 +5258,7 @@ func_0207b86c: @ 0x0207b86c
 data_0207b96c: @ 0x0207b96c
 	.word 0x020dd080
 data_0207b970: @ 0x0207b970
-	.word func_01ff8000
+	.word Anim_DecodeFrame
 data_0207b974: @ 0x0207b974
 	.word 0x000001ff
 data_0207b978: @ 0x0207b978
