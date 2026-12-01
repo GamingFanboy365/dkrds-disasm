@@ -464,7 +464,7 @@ func_02048d88: @ 0x02048d88
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	ldr r2, data_02048eb0 @ =0x00000333
-	blx func_01ffb20c
+	blx Math_LerpToward
 	movs r1, #0x43
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -475,7 +475,7 @@ func_02048d88: @ 0x02048d88
 	ldr r0, [r4, r0]
 	ldr r2, data_02048eb0 @ =0x00000333
 	movs r1, #0
-	blx func_01ffb20c
+	blx Math_LerpToward
 	movs r1, #0x43
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -506,7 +506,7 @@ func_02048d88: @ 0x02048d88
 	ldr r0, [r0]
 	rsbs r1, r1, #0
 	adds r2, #0x8e
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	adds r1, r4, #0
 	adds r1, #0x94
 	str r0, [r1]
@@ -542,7 +542,7 @@ func_02048d88: @ 0x02048d88
 	bne .L02048e60
 	movs r2, #0x11
 	lsls r2, r2, #4
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	adds r1, r4, #0
 	adds r1, #0x90
 	str r0, [r1]
@@ -1442,7 +1442,7 @@ func_02049384: @ 0x02049384
 	ldr r0, [r5, r2]
 	lsls r1, r2, #4
 	adds r2, #0x9a
-	blx func_01ffb20c
+	blx Math_LerpToward
 	movs r1, #1
 	lsls r1, r1, #8
 	str r0, [r5, r1]
@@ -1742,7 +1742,7 @@ func_02049700: @ 0x02049700
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	ldr r2, data_020497b0 @ =0x0000023d
-	blx func_01ffb20c
+	blx Math_LerpToward
 	movs r1, #0x41
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -1757,7 +1757,7 @@ func_02049700: @ 0x02049700
 	ldr r0, [r4, r2]
 	ldr r1, data_020497b4 @ =0x00032a8f
 	adds r2, #0x6d
-	blx func_01ffb20c
+	blx Math_LerpToward
 	movs r1, #0x41
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -1768,7 +1768,7 @@ func_02049700: @ 0x02049700
 	ldr r0, [r4, r0]
 	ldr r1, data_020497b8 @ =0x0002aa8f
 	movs r2, #0x7b
-	blx func_01ffb20c
+	blx Math_LerpToward
 	movs r1, #0x41
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -1998,7 +1998,7 @@ func_020497c0: @ 0x020497c0
 .L02049950:
 	adds r0, r5, #0
 	adds r0, #0xe8
-	blx func_01ffbeec
+	blx VEC_Zero
 	adds r0, r5, #0
 	adds r0, #0xbb
 	ldrb r0, [r0]
@@ -5436,7 +5436,7 @@ func_0204b440: @ 0x0204b440
 func_0204b468: @ 0x0204b468
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e4f4
+	bl ObjectBase_Ctor
 	ldr r0, data_0204b490 @ =0x0209b6a4
 	str r0, [r4]
 	adds r0, r4, #0

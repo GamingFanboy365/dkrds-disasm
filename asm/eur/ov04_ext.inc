@@ -1,10 +1,10 @@
 @ addresses outside this module
 	.set func_01ff92fc, 0x01ff92fc
 	.type func_01ff92fc, %function
-	.set func_01ffc288, 0x01ffc288
-	.type func_01ffc288, %function
-	.set func_01ffc2c0, 0x01ffc2c0
-	.type func_01ffc2c0, %function
+	.set Math_Sin, 0x01ffc288
+	.type Math_Sin, %function
+	.set Math_Cos, 0x01ffc2c0
+	.type Math_Cos, %function
 	.set func_01ffce08, 0x01ffce08
 	.type func_01ffce08, %function
 	.thumb_set func_01fff5fc, 0x01fff5fd
@@ -42,7 +42,7 @@
 	.thumb_set func_0200ed5c, 0x0200ed5d
 	.thumb_set func_0200ee64, 0x0200ee65
 	.thumb_set Object_Spawn, 0x0200eee1
-	.thumb_set func_0200ef4c, 0x0200ef4d
+	.thumb_set ObjectManager_DeleteAll, 0x0200ef4d
 	.thumb_set func_02011df0, 0x02011df1
 	.thumb_set func_02011e08, 0x02011e09
 	.thumb_set func_02012f30, 0x02012f31

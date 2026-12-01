@@ -296,7 +296,7 @@ func_02050c00: @ 0x02050c00
 	movs r0, #1
 	tst r0, r1
 	beq .L02050d3a
-	bl func_020448a0
+	bl Sound_PlaySelect1
 	adds r1, r4, #0
 	adds r1, #0xb5
 	ldrb r1, [r1]
@@ -336,7 +336,7 @@ func_02050c00: @ 0x02050c00
 	ldrb r0, [r0]
 	cmp r0, r5
 	bne .L02050d8e
-	bl func_020448a0
+	bl Sound_PlaySelect1
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl func_020502a0
@@ -573,7 +573,7 @@ func_02050e94: @ 0x02050e94
 	ldr r0, data_02050f94 @ =0x027e0ba4
 	movs r1, #0xee
 	ldr r0, [r0]
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	beq .L02050f7e
 	ldr r5, data_02050f94 @ =0x027e0ba4
@@ -943,7 +943,7 @@ func_02050f9c: @ 0x02050f9c
 	ldr r0, data_02051294 @ =0x027e0ba4
 	movs r1, #0xee
 	ldr r0, [r0]
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	beq .L02051268
 	ldr r5, data_02051294 @ =0x027e0ba4
@@ -1133,7 +1133,7 @@ func_020513b4: @ 0x020513b4
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl func_0200e4f4
+	bl ObjectBase_Ctor
 	ldr r0, data_020513d4 @ =0x0209bdbc
 	str r0, [r5]
 	adds r0, r5, #0
@@ -1362,7 +1362,7 @@ func_0205157c: @ 0x0205157c
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
-	bl func_0200e4f4
+	bl ObjectBase_Ctor
 	ldr r0, data_020515f0 @ =0x0209beac
 	ldr r3, data_020515f4 @ =0x0204398d
 	str r0, [r4]
@@ -2489,7 +2489,7 @@ func_02051d30: @ 0x02051d30
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02051e38
-	bl func_020448a0
+	bl Sound_PlaySelect1
 	adds r1, r4, #0
 	ldr r3, data_02051edc @ =0x0209be44
 	adds r1, #0xfe
@@ -2514,7 +2514,7 @@ func_02051d30: @ 0x02051d30
 	ldr r0, data_02051ee8 @ =0x0000ffff
 	cmp r1, r0
 	beq .L02051e72
-	bl func_020448a0
+	bl Sound_PlaySelect1
 	ldr r3, data_02051eec @ =0x0209be3c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -2535,7 +2535,7 @@ func_02051d30: @ 0x02051d30
 	bl func_020448cc
 	b .L02051eba
 .L02051e82:
-	bl func_020448a0
+	bl Sound_PlaySelect1
 	adds r0, r4, #0
 	movs r1, #1
 	bl func_02051ab4
@@ -3565,7 +3565,7 @@ func_02052698: @ 0x02052698
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
-	bl func_0200e4f4
+	bl ObjectBase_Ctor
 	ldr r0, data_0205278c @ =0x0209bf90
 	str r0, [r4]
 	adds r0, r4, #0
@@ -5372,7 +5372,7 @@ func_02053424: @ 0x02053424
 	movs r1, #0xf
 	movs r2, #1
 	movs r3, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	cmp r0, #0
 	beq .L02053448
 	movs r0, #1
@@ -5386,7 +5386,7 @@ func_02053424: @ 0x02053424
 	adds r0, r4, #1
 	movs r2, #3
 	adds r3, r1, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	adds r1, r5, #0
 	adds r1, #0x58
 	ldrh r2, [r1]
@@ -5402,7 +5402,7 @@ func_02053424: @ 0x02053424
 	adds r0, r4, #1
 	movs r2, #3
 	adds r3, r1, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	adds r1, r5, #0
 	adds r1, #0x58
 	ldrh r2, [r1]
@@ -6608,7 +6608,7 @@ func_02053d70: @ 0x02053d70
 	str r1, [r4, r0]
 	pop {r4, pc}
 .L02053df8:
-	bl func_020448a0
+	bl Sound_PlaySelect1
 	ldr r3, data_02053e18 @ =0x0209bfe8
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -7906,7 +7906,7 @@ func_020546bc: @ 0x020546bc
 	bne .L02054816
 	movs r0, #1
 	str r0, [r4, #0x2c]
-	bl func_020448a0
+	bl Sound_PlaySelect1
 	adds r0, r4, #0
 	bl func_02054b0c
 	b .L0205481c
@@ -7943,7 +7943,7 @@ func_020546bc: @ 0x020546bc
 	bne .L02054868
 	movs r0, #2
 	str r0, [r4, #0x2c]
-	bl func_020448a0
+	bl Sound_PlaySelect1
 	adds r0, r4, #0
 	bl func_02054b0c
 	b .L020548a8
@@ -7966,7 +7966,7 @@ func_020546bc: @ 0x020546bc
 	movs r0, #2
 .L02054886:
 	str r0, [r4, #0x2c]
-	bl func_020448a0
+	bl Sound_PlaySelect1
 	adds r0, r4, #0
 	bl func_02054b0c
 	b .L020548a8

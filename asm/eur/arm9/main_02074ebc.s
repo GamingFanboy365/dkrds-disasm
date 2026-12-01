@@ -1459,7 +1459,7 @@ func_02075a1c: @ 0x02075a1c
 	str r2, [sp, #4]
 	ldr r2, [sp]
 	ldr r3, [sp, #4]
-	blx func_0208ad0c
+	blx _ll_udiv
 	adds r2, r0, #0
 	adds r3, r1, #0
 	movs r5, #0

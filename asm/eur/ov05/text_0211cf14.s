@@ -6443,7 +6443,7 @@ ov05_func_02120104: @ 0x02120104
 	adds r1, r6, #0
 	movs r2, #0xa
 	movs r3, #0
-	blx func_0208ad0c
+	blx _ll_udiv
 	adds r5, r0, #0
 	adds r6, r1, #0
 	movs r4, #0
@@ -6464,7 +6464,7 @@ ov05_func_02120104: @ 0x02120104
 	adds r1, r6, #0
 	ldr r2, ov05_data_02120224 @ =0x00002710
 	ldr r3, [sp, #0x18]
-	blx func_0208ad0c
+	blx _ll_udiv
 	adds r5, r0, #0
 	adds r6, r1, #0
 	adds3 r4, r4, 1

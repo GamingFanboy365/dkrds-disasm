@@ -1123,7 +1123,7 @@ ov01_func_020e5464: @ 0x020e5464
 	adds r0, r4, #0
 	adds r0, #0x44
 	movs r1, #0xec
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	beq .Lov01_020e54a6
 	movs r1, #0
@@ -1319,10 +1319,10 @@ ov01_func_020e55f8: @ 0x020e55f8
 .Lov01_020e5626:
 	adds r0, r4, #0
 	adds r0, #0x44
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0xa4
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	ldr r0, ov01_data_020e5700 @ =0x00000694
 	ldr r5, [r4, r0]
 	cmp r5, #0
@@ -1435,10 +1435,10 @@ ov01_func_020e5710: @ 0x020e5710
 .Lov01_020e573e:
 	adds r0, r4, #0
 	adds r0, #0x44
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0xa4
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	ldr r0, ov01_data_020e5820 @ =0x00000694
 	ldr r5, [r4, r0]
 	cmp r5, #0
@@ -3219,7 +3219,7 @@ ov01_data_020e6578: @ 0x020e6578
 ov01_func_020e657c: @ 0x020e657c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6b0
+	bl Object_Ctor
 	ldr r0, ov01_data_020e65dc @ =0x020f8b50
 	str r0, [r4]
 	ldr r0, ov01_data_020e65e0 @ =0x020f8b7c
@@ -6120,7 +6120,7 @@ ov01_func_020e7b14: @ 0x020e7b14
 	adds r4, #0x44
 	adds r0, r4, #0
 	movs r1, #0xec
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	movs r1, #0
 	bl func_02050038
 	ldr r0, ov01_data_020e7c38 @ =0x020d3534
@@ -6279,7 +6279,7 @@ ov01_func_020e7c64: @ 0x020e7c64
 	ldr r5, [r0]
 	adds r5, #0x44
 	adds r0, r5, #0
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	movs r1, #0
 	bl func_02050038
 	ldr r0, ov01_data_020e7cec @ =0x027e0be8
@@ -6342,7 +6342,7 @@ ov01_data_020e7cf8: @ 0x020e7cf8
 ov01_func_020e7cfc: @ 0x020e7cfc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e4f4
+	bl ObjectBase_Ctor
 	ldr r0, ov01_data_020e7d60 @ =0x020f8bb0
 	movs r1, #0
 	str r0, [r4]
@@ -7963,7 +7963,7 @@ ov01_func_020e8954: @ 0x020e8954
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl func_02011e48
@@ -8011,7 +8011,7 @@ ov01_func_020e89bc: @ 0x020e89bc
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl func_02011e48

@@ -845,7 +845,7 @@ func_020489f8: @ 0x020489f8
 	ldr r0, [r5, r2]
 	lsls r1, r2, #4
 	adds r2, #0x9a
-	blx func_01ffb20c
+	blx Math_LerpToward
 	movs r1, #1
 	lsls r1, r1, #8
 	str r0, [r5, r1]
@@ -1145,7 +1145,7 @@ func_02048d74: @ 0x02048d74
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	ldr r2, data_02048e24 @ =0x0000023d
-	blx func_01ffb20c
+	blx Math_LerpToward
 	movs r1, #0x41
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -1160,7 +1160,7 @@ func_02048d74: @ 0x02048d74
 	ldr r0, [r4, r2]
 	ldr r1, data_02048e28 @ =0x00032a8f
 	adds r2, #0x6d
-	blx func_01ffb20c
+	blx Math_LerpToward
 	movs r1, #0x41
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -1171,7 +1171,7 @@ func_02048d74: @ 0x02048d74
 	ldr r0, [r4, r0]
 	ldr r1, data_02048e2c @ =0x0002aa8f
 	movs r2, #0x7b
-	blx func_01ffb20c
+	blx Math_LerpToward
 	movs r1, #0x41
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -1401,7 +1401,7 @@ func_02048e34: @ 0x02048e34
 .L02048fc4:
 	adds r0, r5, #0
 	adds r0, #0xe8
-	blx func_01ffbeec
+	blx VEC_Zero
 	adds r0, r5, #0
 	adds r0, #0xbb
 	ldrb r0, [r0]
@@ -4839,7 +4839,7 @@ func_0204aab4: @ 0x0204aab4
 func_0204aadc: @ 0x0204aadc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e500
+	bl ObjectBase_Ctor
 	ldr r0, data_0204ab04 @ =0x02099b04
 	str r0, [r4]
 	adds r0, r4, #0
@@ -4872,7 +4872,7 @@ func_0204ab08: @ 0x0204ab08
 	adds r0, #0x48
 	bl func_02013eec
 	adds r0, r4, #0
-	bl func_0200e544
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0204ab2c: @ 0x0204ab2c
@@ -4892,7 +4892,7 @@ func_0204ab30: @ 0x0204ab30
 	adds r0, #0x48
 	bl func_02013eec
 	adds r0, r4, #0
-	bl func_0200e544
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0

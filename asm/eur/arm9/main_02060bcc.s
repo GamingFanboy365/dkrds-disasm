@@ -5681,7 +5681,7 @@ func_02063554: @ 0x02063554
 	ldr r0, [r5, #0x5c]
 	adds r1, r0, r4
 	subs r2, r2, r4
-	bl func_0208209c
+	bl memmove
 	ldr r0, [r5, #0x60]
 	subs r0, r0, r4
 	str r0, [r5, #0x60]
@@ -6128,7 +6128,7 @@ func_02063890: @ 0x02063890
 	adds r1, r0, r5
 	subs r2, r2, r5
 	str r2, [r4, #0x44]
-	bl func_0208209c
+	bl memmove
 .L020638c4:
 	adds r0, r7, #0
 	blx OS_RestoreInterrupts

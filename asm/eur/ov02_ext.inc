@@ -11,8 +11,8 @@
 	.type func_01ffb160, %function
 	.set func_01ffb174, 0x01ffb174
 	.type func_01ffb174, %function
-	.set func_01ffb20c, 0x01ffb20c
-	.type func_01ffb20c, %function
+	.set Math_LerpToward, 0x01ffb20c
+	.type Math_LerpToward, %function
 	.set Math_StepToward, 0x01ffb23c
 	.type Math_StepToward, %function
 	.set Math_DivHW, 0x01ffb258
@@ -29,12 +29,12 @@
 	.type VEC_DistanceSq, %function
 	.set func_01ffbe28, 0x01ffbe28
 	.type func_01ffbe28, %function
-	.set func_01ffbeec, 0x01ffbeec
-	.type func_01ffbeec, %function
-	.set func_01ffc288, 0x01ffc288
-	.type func_01ffc288, %function
-	.set func_01ffc2c0, 0x01ffc2c0
-	.type func_01ffc2c0, %function
+	.set VEC_Zero, 0x01ffbeec
+	.type VEC_Zero, %function
+	.set Math_Sin, 0x01ffc288
+	.type Math_Sin, %function
+	.set Math_Cos, 0x01ffc2c0
+	.type Math_Cos, %function
 	.thumb_set GeomBuffer_BeginDL, 0x01ffc7c5
 	.thumb_set GeomBuffer_EndDL, 0x01ffc7fd
 	.thumb_set func_01ffc83c, 0x01ffc83d
@@ -167,8 +167,8 @@
 	.thumb_set func_0200e964, 0x0200e965
 	.thumb_set func_0200e9a4, 0x0200e9a5
 	.thumb_set Object_Spawn, 0x0200eee1
-	.thumb_set func_0200ef4c, 0x0200ef4d
-	.thumb_set func_0200ef8c, 0x0200ef8d
+	.thumb_set ObjectManager_DeleteAll, 0x0200ef4d
+	.thumb_set ObjectManager_FindByHandle, 0x0200ef8d
 	.thumb_set func_0200efac, 0x0200efad
 	.thumb_set func_0200efd8, 0x0200efd9
 	.thumb_set func_0200f2b8, 0x0200f2b9
@@ -290,8 +290,8 @@
 	.thumb_set func_02019258, 0x02019259
 	.thumb_set func_02019de8, 0x02019de9
 	.thumb_set func_02019e54, 0x02019e55
-	.set func_0201ac40, 0x0201ac40
-	.type func_0201ac40, %function
+	.set Bits_ReadAt, 0x0201ac40
+	.type Bits_ReadAt, %function
 	.set Bits_WriteAt, 0x0201ad0c
 	.type Bits_WriteAt, %function
 	.set func_0201ad6c, 0x0201ad6c
@@ -404,7 +404,7 @@
 	.thumb_set func_02041ca8, 0x02041ca9
 	.thumb_set func_02043840, 0x02043841
 	.thumb_set Sound_PlayPress, 0x02044889
-	.thumb_set func_020448a0, 0x020448a1
+	.thumb_set Sound_PlaySelect1, 0x020448a1
 	.thumb_set Sound_PlayButton3, 0x020448b9
 	.thumb_set func_020448cc, 0x020448cd
 	.thumb_set func_020448e0, 0x020448e1

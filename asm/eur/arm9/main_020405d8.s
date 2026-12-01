@@ -5438,7 +5438,7 @@ func_020430f8: @ 0x020430f8
 	bne .L02043112
 	adds r0, r5, #0
 	adds r0, #0xcc
-	blx func_01ffbeec
+	blx VEC_Zero
 	b .L0204312a
 .L02043112:
 	adds r0, r5, #0
@@ -5697,7 +5697,7 @@ func_020432d4: @ 0x020432d4
 	ldr r0, [r0, #0x38]
 	subs r1, r1, r0
 	ldr r0, [r4, #0x3c]
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	str r0, [r4, #0x3c]
 	movs r0, #0x65
 	lsls r0, r0, #2
@@ -5931,7 +5931,7 @@ func_02043460: @ 0x02043460
 	ldr r0, [r0]
 	adds r0, r1, r0
 	str r0, [r4, #0x3c]
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	movs r0, #0xe
 	lsls r0, r0, #0xa
@@ -5942,7 +5942,7 @@ func_02043460: @ 0x02043460
 	adds r0, r1, r0
 	str r0, [r4, #0x20]
 	ldr r0, [r4, #0x3c]
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r1, r0, #0
 	movs r0, #0xe
 	lsls r0, r0, #0xa
@@ -6078,7 +6078,7 @@ func_020435ac: @ 0x020435ac
 	ldr r0, data_0204362c @ =0x027e0ba4
 	movs r1, #0x73
 	ldr r0, [r0]
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	beq .L02043620
 	movs r1, #0xfd

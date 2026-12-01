@@ -1223,10 +1223,10 @@ ov00_func_020eec34: @ 0x020eec34
 	bl ov00_func_020ed0f4
 	adds r0, r4, #0
 	adds r0, #0x4c
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x88
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	ldr r0, ov00_data_020eeda4 @ =0x000005c8
 	movs r1, #1
 	adds r0, r4, r0
@@ -1347,10 +1347,10 @@ ov00_func_020eec34: @ 0x020eec34
 	bl ov00_func_020e6e34
 	adds r0, r4, #0
 	adds r0, #0x88
-	bl func_0200ed30
+	bl ObjectManager_Dtor
 	adds r0, r4, #0
 	adds r0, #0x4c
-	bl func_0200ed30
+	bl ObjectManager_Dtor
 	adds r0, r4, #0
 	adds r0, #0x28
 	bl func_0201ef10
@@ -1412,10 +1412,10 @@ ov00_func_020eede8: @ 0x020eede8
 	bl ov00_func_020ed0f4
 	adds r0, r4, #0
 	adds r0, #0x4c
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x88
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	ldr r0, ov00_data_020eef60 @ =0x000005c8
 	movs r1, #1
 	adds r0, r4, r0
@@ -1536,10 +1536,10 @@ ov00_func_020eede8: @ 0x020eede8
 	bl ov00_func_020e6e34
 	adds r0, r4, #0
 	adds r0, #0x88
-	bl func_0200ed30
+	bl ObjectManager_Dtor
 	adds r0, r4, #0
 	adds r0, #0x4c
-	bl func_0200ed30
+	bl ObjectManager_Dtor
 	adds r0, r4, #0
 	adds r0, #0x28
 	bl func_0201ef10
@@ -1790,19 +1790,19 @@ ov00_func_020ef10c: @ 0x020ef10c
 	adds r0, r7, #1
 	movs r2, #2
 	movs r3, #0
-	blx func_0201a920
+	blx Bits_ReadAt
 	str r0, [sp, #0xc]
 	ldr r1, [sp, #4]
 	adds r0, r7, #1
 	movs r2, #2
 	movs r3, #0
-	blx func_0201a920
+	blx Bits_ReadAt
 	str r0, [sp, #0x10]
 	ldr r1, [sp, #0x14]
 	adds r0, r7, #1
 	movs r2, #2
 	movs r3, #0
-	blx func_0201a920
+	blx Bits_ReadAt
 	ldr r2, [r5]
 	ldr r1, [sp, #0xc]
 	adds r2, #0x8c
@@ -1871,7 +1871,7 @@ ov00_func_020ef1cc: @ 0x020ef1cc
 	adds r0, r4, #1
 	movs r2, #3
 	adds r3, r1, #0
-	blx func_0201a920
+	blx Bits_ReadAt
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x16
 	ldr r0, ov00_data_020ef22c @ =0x027e0c28
@@ -1888,13 +1888,13 @@ ov00_func_020ef1cc: @ 0x020ef1cc
 	movs r1, #8
 	movs r2, #0x20
 	movs r3, #0
-	blx func_0201a920
+	blx Bits_ReadAt
 	movs r1, #0
 	adds r6, r0, #0
 	adds r0, r4, #1
 	movs r2, #3
 	adds r3, r1, #0
-	blx func_0201a920
+	blx Bits_ReadAt
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	adds r0, r5, #0
@@ -2024,13 +2024,13 @@ ov00_func_020ef308: @ 0x020ef308
 	adds r0, r4, #1
 	adds r2, r1, #0
 	movs r3, #0
-	blx func_0201a920
+	blx Bits_ReadAt
 	movs r1, #0
 	adds r6, r0, #0
 	adds r0, r4, #1
 	movs r2, #0x20
 	adds r3, r1, #0
-	blx func_0201a920
+	blx Bits_ReadAt
 	adds r1, r0, #0
 	adds r0, r5, #0
 	adds r2, r6, #0
@@ -2041,7 +2041,7 @@ ov00_func_020ef308: @ 0x020ef308
 	adds r0, r4, #1
 	movs r2, #0x20
 	adds r3, r1, #0
-	blx func_0201a920
+	blx Bits_ReadAt
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl ov00_func_020ef394
@@ -2067,7 +2067,7 @@ ov00_func_020ef364: @ 0x020ef364
 	adds r0, r4, #1
 	movs r2, #0x20
 	adds r3, r1, #0
-	blx func_0201a920
+	blx Bits_ReadAt
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl ov00_func_020ef394
@@ -2291,7 +2291,7 @@ ov00_func_020ef48c: @ 0x020ef48c
 	ldr r0, ov00_data_020ef6c0 @ =0x027e0bb4
 	movs r1, #0x74
 	ldr r0, [r0]
-	bl func_0200ef98
+	bl ObjectManager_FindByHandle
 	adds r1, r0, #0
 	bne .Lov00_020ef51e
 	b .Lov00_020ef652
@@ -3510,7 +3510,7 @@ ov00_func_020f03b0: @ 0x020f03b0
 	adds r0, r4, #0
 	adds r0, #0x64
 	movs r1, #0x56
-	bl func_0200ef98
+	bl ObjectManager_FindByHandle
 	movs r2, #0
 	ldr r1, ov00_data_020f0718 @ =0x000006cc
 	cmp r0, #0
@@ -3536,7 +3536,7 @@ ov00_func_020f03b0: @ 0x020f03b0
 	adds r0, r4, #0
 	adds r0, #0x64
 	movs r1, #0x58
-	bl func_0200ef98
+	bl ObjectManager_FindByHandle
 	movs r1, #0x6d
 	movs r2, #0
 	lsls r1, r1, #4
@@ -4419,7 +4419,7 @@ ov00_func_020f0ba0: @ 0x020f0ba0
 	adds r0, r5, #0
 	adds r0, #0x64
 	movs r1, #0x56
-	bl func_0200ef98
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	beq .Lov00_020f0c06
 	adds r4, r5, #0
@@ -4436,7 +4436,7 @@ ov00_func_020f0ba0: @ 0x020f0ba0
 	adds r0, r5, #0
 	adds r0, #0x64
 	movs r1, #0x58
-	bl func_0200ef98
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	beq .Lov00_020f0c2a
 	adds r4, r5, #0
@@ -4500,7 +4500,7 @@ ov00_func_020f0c54: @ 0x020f0c54
 	adds r0, r5, #0
 	adds r0, #0x64
 	movs r1, #0x58
-	bl func_0200ef98
+	bl ObjectManager_FindByHandle
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f0f60 @ =0x00000000
 	ldr r1, ov00_data_020f0f64 @ =0x000006d8
@@ -4529,7 +4529,7 @@ ov00_func_020f0c54: @ 0x020f0c54
 	adds r0, r5, #0
 	adds r0, #0x64
 	movs r1, #0x56
-	bl func_0200ef98
+	bl ObjectManager_FindByHandle
 	movs r6, #0
 	cmp r0, #0
 	beq .Lov00_020f0ce4
@@ -4932,7 +4932,7 @@ ov00_func_020f0f9c: @ 0x020f0f9c
 	adds r0, r5, #0
 	adds r0, #0x64
 	movs r1, #0x58
-	bl func_0200ef98
+	bl ObjectManager_FindByHandle
 	adds r4, r0, #0
 	ldr r1, ov00_data_020f11d8 @ =0x00000000
 	ldr r0, ov00_data_020f11dc @ =0x000006d8
@@ -4960,7 +4960,7 @@ ov00_func_020f0f9c: @ 0x020f0f9c
 	adds r0, r5, #0
 	adds r0, #0x64
 	movs r1, #0x56
-	bl func_0200ef98
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	beq .Lov00_020f1046
 	adds r4, r5, #0
@@ -4981,7 +4981,7 @@ ov00_func_020f0f9c: @ 0x020f0f9c
 	adds r0, r5, #0
 	adds r0, #0x64
 	movs r1, #0x56
-	bl func_0200ef98
+	bl ObjectManager_FindByHandle
 	movs r7, #0
 	cmp r0, #0
 	beq .Lov00_020f1078
@@ -5395,10 +5395,10 @@ ov00_func_020f12d8: @ 0x020f12d8
 .Lov00_020f138c:
 	adds r0, r4, #0
 	adds r0, #0x64
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x2c
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	ldr r0, ov00_data_020f1458 @ =0x000005c8
 	movs r1, #1
 	adds r0, r4, r0
@@ -5450,10 +5450,10 @@ ov00_func_020f12d8: @ 0x020f12d8
 	bl ov00_func_020e6e34
 	adds r0, r4, #0
 	adds r0, #0x64
-	bl func_0200ed30
+	bl ObjectManager_Dtor
 	adds r0, r4, #0
 	adds r0, #0x2c
-	bl func_0200ed30
+	bl ObjectManager_Dtor
 	adds r0, r4, #0
 	bl func_02041304
 	adds r0, r4, #0
@@ -5575,10 +5575,10 @@ ov00_func_020f146c: @ 0x020f146c
 .Lov00_020f1520:
 	adds r0, r4, #0
 	adds r0, #0x64
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x2c
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	ldr r0, ov00_data_020f15f4 @ =0x000005c8
 	movs r1, #1
 	adds r0, r4, r0
@@ -5630,10 +5630,10 @@ ov00_func_020f146c: @ 0x020f146c
 	bl ov00_func_020e6e34
 	adds r0, r4, #0
 	adds r0, #0x64
-	bl func_0200ed30
+	bl ObjectManager_Dtor
 	adds r0, r4, #0
 	adds r0, #0x2c
-	bl func_0200ed30
+	bl ObjectManager_Dtor
 	adds r0, r4, #0
 	bl func_02041304
 	adds r0, r4, #0
@@ -7086,7 +7086,7 @@ ov00_func_020f20c8: @ 0x020f20c8
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -7107,7 +7107,7 @@ ov00_func_020f20f0: @ 0x020f20f0
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0

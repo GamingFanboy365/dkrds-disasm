@@ -11,8 +11,8 @@
 	.type func_01ffb160, %function
 	.set func_01ffb174, 0x01ffb174
 	.type func_01ffb174, %function
-	.set func_01ffb20c, 0x01ffb20c
-	.type func_01ffb20c, %function
+	.set Math_LerpToward, 0x01ffb20c
+	.type Math_LerpToward, %function
 	.set Math_StepToward, 0x01ffb23c
 	.type Math_StepToward, %function
 	.set Math_DivHW, 0x01ffb258
@@ -29,12 +29,12 @@
 	.type VEC_DistanceSq, %function
 	.set func_01ffbe28, 0x01ffbe28
 	.type func_01ffbe28, %function
-	.set func_01ffbeec, 0x01ffbeec
-	.type func_01ffbeec, %function
-	.set func_01ffc288, 0x01ffc288
-	.type func_01ffc288, %function
-	.set func_01ffc2c0, 0x01ffc2c0
-	.type func_01ffc2c0, %function
+	.set VEC_Zero, 0x01ffbeec
+	.type VEC_Zero, %function
+	.set Math_Sin, 0x01ffc288
+	.type Math_Sin, %function
+	.set Math_Cos, 0x01ffc2c0
+	.type Math_Cos, %function
 	.thumb_set GeomBuffer_BeginDL, 0x01ffc7c5
 	.thumb_set GeomBuffer_EndDL, 0x01ffc7fd
 	.thumb_set func_01ffc83c, 0x01ffc83d
@@ -149,7 +149,7 @@
 	.thumb_set func_0200d4dc, 0x0200d4dd
 	.thumb_set Asset_Get, 0x0200e09d
 	.thumb_set Asset_GetThunk, 0x0200e0cd
-	.thumb_set func_0200e544, 0x0200e545
+	.thumb_set ObjectBase_Dtor, 0x0200e545
 	.thumb_set Object_StateJustEntered, 0x0200e549
 	.thumb_set Object_SetState, 0x0200e569
 	.thumb_set Object_Destroy, 0x0200e589
@@ -157,15 +157,15 @@
 	.thumb_set func_0200e66c, 0x0200e66d
 	.thumb_set func_0200e6ac, 0x0200e6ad
 	.thumb_set func_0200e6b0, 0x0200e6b1
-	.thumb_set Object_Ctor, 0x0200e771
+	.thumb_set Object_Dtor, 0x0200e771
 	.thumb_set func_0200e7a4, 0x0200e7a5
 	.thumb_set Object_SetBounds, 0x0200e7cd
 	.thumb_set func_0200e8a0, 0x0200e8a1
 	.thumb_set func_0200e970, 0x0200e971
 	.thumb_set func_0200e9b0, 0x0200e9b1
 	.thumb_set Object_Spawn, 0x0200eeed
-	.thumb_set func_0200ef58, 0x0200ef59
-	.thumb_set func_0200ef98, 0x0200ef99
+	.thumb_set ObjectManager_DeleteAll, 0x0200ef59
+	.thumb_set ObjectManager_FindByHandle, 0x0200ef99
 	.thumb_set func_0200efb8, 0x0200efb9
 	.thumb_set func_0200efe4, 0x0200efe5
 	.thumb_set func_0200f2c4, 0x0200f2c5
@@ -280,8 +280,8 @@
 	.thumb_set func_02018cfc, 0x02018cfd
 	.thumb_set func_02018ed4, 0x02018ed5
 	.thumb_set func_02018f4c, 0x02018f4d
-	.set func_0201a920, 0x0201a920
-	.type func_0201a920, %function
+	.set Bits_ReadAt, 0x0201a920
+	.type Bits_ReadAt, %function
 	.set Bits_WriteAt, 0x0201a9ec
 	.type Bits_WriteAt, %function
 	.set func_0201aa4c, 0x0201aa4c
@@ -393,7 +393,7 @@
 	.thumb_set Scene_Dtor, 0x020417f1
 	.thumb_set func_02043098, 0x02043099
 	.thumb_set Sound_PlayPress, 0x02044071
-	.thumb_set func_02044088, 0x02044089
+	.thumb_set Sound_PlaySelect1, 0x02044089
 	.thumb_set Sound_PlayButton3, 0x020440a1
 	.thumb_set func_020440b4, 0x020440b5
 	.thumb_set func_020440c8, 0x020440c9

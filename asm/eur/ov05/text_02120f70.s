@@ -6039,7 +6039,7 @@ ov05_func_02123e6c: @ 0x02123e6c
 	adds r0, #8
 	ldr r1, ov05_data_02123f54 @ =0x0214572c
 	movs r2, #3
-	bl func_02082118
+	bl memcmp
 	cmp r0, #0
 	beq .Lov05_02123ed6
 	movs r0, #3

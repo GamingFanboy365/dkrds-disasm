@@ -105,7 +105,7 @@ func_0207cff0: @ 0x0207cff0
 	adds r0, r4, #0
 	add r1, sp, #4
 	movs r2, #0x1c
-	blx func_01ffc250
+	blx Mem_Copy32
 	add r0, sp, #0
 	movs r1, #0x20
 	bl func_0207c0cc

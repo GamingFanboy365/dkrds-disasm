@@ -1561,13 +1561,13 @@ ov03_func_020e6e68: @ 0x020e6e68
 	subs r1, #0xc
 	ldr r0, [r5, r1]
 	rsbs r0, r0, #0
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r4, r0, #0
 	movs r0, #0xb1
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
 	rsbs r0, r0, #0
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	add r0, sp, #8
 	adds r2, r4, #0
@@ -4331,13 +4331,13 @@ ov03_func_020e83c8: @ 0x020e83c8
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
 	rsbs r0, r0, #0
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r4, r0, #0
 	movs r0, #0x99
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
 	rsbs r0, r0, #0
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	add r0, sp, #8
 	adds r2, r4, #0
@@ -6233,13 +6233,13 @@ ov03_func_020e9280: @ 0x020e9280
 	subs r1, #8
 	ldr r0, [r5, r1]
 	rsbs r0, r0, #0
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r4, r0, #0
 	movs r0, #0xa
 	lsls r0, r0, #6
 	ldr r0, [r5, r0]
 	rsbs r0, r0, #0
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	add r0, sp, #8
 	adds r2, r4, #0
@@ -8187,7 +8187,7 @@ ov03_func_020ea210: @ 0x020ea210
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -8208,7 +8208,7 @@ ov03_func_020ea238: @ 0x020ea238
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0

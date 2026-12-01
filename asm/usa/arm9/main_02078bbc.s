@@ -5794,7 +5794,7 @@ func_0207b764: @ 0x0207b764
 	movs r2, #0x1c
 	str r0, [sp, #0x18]
 	ldr r0, [sp, #0x54]
-	blx func_01ffc250
+	blx Mem_Copy32
 	add r0, sp, #8
 	movs r1, #0x30
 	bl func_0207a9d0
@@ -5909,7 +5909,7 @@ func_0207b8f4: @ 0x0207b8f4
 	adds r0, r4, #0
 	add r1, sp, #4
 	movs r2, #0x1c
-	blx func_01ffc250
+	blx Mem_Copy32
 	add r0, sp, #0
 	movs r1, #0x20
 	bl func_0207a9d0

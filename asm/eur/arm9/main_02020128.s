@@ -706,7 +706,7 @@ data_020205e8: @ 0x020205e8
 func_020205ec: @ 0x020205ec
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6b0
+	bl Object_Ctor
 	ldr r0, data_02020670 @ =0x02097a48
 	adds r1, r4, #0
 	str r0, [r4]
@@ -4432,7 +4432,7 @@ func_020220d8: @ 0x020220d8
 	subs r1, #0x30
 	str r2, [r5, r0]
 	ldr r0, [r5, r1]
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	movs r0, #0xae
 	lsls r0, r0, #2
@@ -4616,13 +4616,13 @@ func_02022284: @ 0x02022284
 	strh r1, [r0, r6]
 .L0202235c:
 	ldr r0, [r5, #0x3c]
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	movs r0, #0x29
 	blx FX_Mul
 	adds r7, r0, #0
 	ldr r0, [r5, #0x3c]
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r1, r0, #0
 	movs r0, #0x29
 	blx FX_Mul
@@ -5837,13 +5837,13 @@ func_02022c84: @ 0x02022c84
 	bl func_02020cb8
 .L02022cc4:
 	ldr r0, [r5, #0x3c]
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	movs r0, #0x3d
 	blx FX_Mul
 	adds r6, r0, #0
 	ldr r0, [r5, #0x3c]
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r1, r0, #0
 	movs r0, #0x3d
 	blx FX_Mul

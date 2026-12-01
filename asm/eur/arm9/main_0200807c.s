@@ -23,19 +23,19 @@ func_0200807c: @ 0x0200807c
 	ldr r0, [r4, #0x40]
 	ldr r1, [r1, #0x10]
 	ldr r2, [r4, #0x24]
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r4, #0x40]
 	ldr r1, [r4]
 	ldr r0, [r4, #0x44]
 	ldr r1, [r1, #0x14]
 	ldr r2, [r4, #0x24]
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r4, #0x44]
 	ldr r1, [r4]
 	ldr r0, [r4, #0x48]
 	ldr r1, [r1, #0x18]
 	ldr r2, [r4, #0x24]
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r4, #0x48]
 	ldr r0, [r4, #0x40]
 	str r0, [r4, #0x28]
@@ -73,19 +73,19 @@ func_0200807c: @ 0x0200807c
 	ldr r0, [r4, #0x4c]
 	ldr r1, [r1, #0x1c]
 	ldr r2, [r4, #0x24]
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r4, #0x4c]
 	ldr r1, [r4]
 	ldr r0, [r4, #0x50]
 	ldr r1, [r1, #0x20]
 	ldr r2, [r4, #0x24]
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r4, #0x50]
 	ldr r1, [r4]
 	ldr r0, [r4, #0x54]
 	ldr r1, [r1, #0x24]
 	ldr r2, [r4, #0x24]
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r4, #0x54]
 	ldr r0, [r4, #0x4c]
 	str r0, [r4, #0x34]
@@ -173,19 +173,19 @@ func_0200818c: @ 0x0200818c
 	ldr r0, [r4, #0x40]
 	ldr r1, [r1, #0x10]
 	ldr r2, [r4, #0x20]
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r4, #0x40]
 	ldr r1, [r4]
 	ldr r0, [r4, #0x44]
 	ldr r1, [r1, #0x14]
 	ldr r2, [r4, #0x20]
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r4, #0x44]
 	ldr r1, [r4]
 	ldr r0, [r4, #0x48]
 	ldr r1, [r1, #0x18]
 	ldr r2, [r4, #0x20]
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r4, #0x48]
 	ldr r0, [r4, #0x40]
 	str r0, [r4, #0x28]
@@ -223,19 +223,19 @@ func_0200818c: @ 0x0200818c
 	ldr r0, [r4, #0x4c]
 	ldr r1, [r1, #0x1c]
 	ldr r2, [r4, #0x20]
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r4, #0x4c]
 	ldr r1, [r4]
 	ldr r0, [r4, #0x50]
 	ldr r1, [r1, #0x20]
 	ldr r2, [r4, #0x20]
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r4, #0x50]
 	ldr r1, [r4]
 	ldr r0, [r4, #0x54]
 	ldr r1, [r1, #0x24]
 	ldr r2, [r4, #0x20]
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r4, #0x54]
 	ldr r0, [r4, #0x4c]
 	str r0, [r4, #0x34]
@@ -1037,7 +1037,7 @@ func_02008770: @ 0x02008770
 	ands r1, r2
 	movs r2, #1
 	lsls r2, r2, #0xa
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	adds r1, r4, #0
 	movs r2, #0x42
 	adds r1, #0x94
@@ -1054,7 +1054,7 @@ func_02008770: @ 0x02008770
 	ldr r0, [r0]
 	ldr r2, data_02008918 @ =0x0000059a
 	movs r1, #0
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	adds r1, r4, #0
 	adds r1, #0x90
 	str r0, [r1]
@@ -1071,7 +1071,7 @@ func_02008770: @ 0x02008770
 	ldr r1, [r1, r2]
 	ldr r0, [r0]
 	ldr r2, data_0200891c @ =0x00000548
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	adds r1, r4, #0
 	adds r1, #0x90
 	str r0, [r1]
@@ -1097,7 +1097,7 @@ func_02008770: @ 0x02008770
 	cmp r5, r3
 	blt .L020088b2
 	adds r2, #0x92
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	adds r1, r4, #0
 	adds r1, #0x90
 	str r0, [r1]
@@ -1112,7 +1112,7 @@ func_02008770: @ 0x02008770
 	adds r0, #0x90
 	ldr r0, [r0]
 	movs r2, #0xa4
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	adds r1, r4, #0
 	adds r1, #0x90
 	str r0, [r1]
@@ -1136,7 +1136,7 @@ func_02008770: @ 0x02008770
 	adds r1, r0, #0
 	ldr r2, data_0200892c @ =0x0000019a
 	adds r0, r5, #0
-	blx func_01ffb20c
+	blx Math_LerpToward
 	adds r1, r4, #0
 	adds r1, #0x98
 	str r0, [r1]
@@ -2208,7 +2208,7 @@ func_02009070: @ 0x02009070
 	ldr r0, [r0]
 	ands r1, r3
 	adds r2, #0x92
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	adds r1, r5, #0
 	adds r1, #0x94
 	str r0, [r1]
@@ -2303,7 +2303,7 @@ func_02009070: @ 0x02009070
 	adds r2, r0, #0
 	ldr r1, [r5, r1]
 	adds r0, r6, #0
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	ldr r1, data_02009268 @ =0x000fffff
 	adds r4, r0, #0
 	ands r4, r1
@@ -2313,7 +2313,7 @@ func_02009070: @ 0x02009070
 	ldr r0, [r0]
 	ldr r2, data_0200926c @ =0x0000019a
 	adds r1, r4, #0
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	ldr r1, data_02009268 @ =0x000fffff
 	ands r1, r0
 	adds r0, r5, #0
@@ -2339,7 +2339,7 @@ func_02009070: @ 0x02009070
 	adds r1, r0, #0
 	ldr r2, data_0200926c @ =0x0000019a
 	adds r0, r4, #0
-	blx func_01ffb20c
+	blx Math_LerpToward
 	adds r1, r5, #0
 	movs r2, #0x42
 	adds r1, #0x98
@@ -2356,7 +2356,7 @@ func_02009070: @ 0x02009070
 	ldr r0, [r0]
 	ldr r2, data_02009274 @ =0x0000059a
 	movs r1, #0
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	adds r1, r5, #0
 	adds r1, #0x90
 	str r0, [r1]
@@ -2373,7 +2373,7 @@ func_02009070: @ 0x02009070
 	ldr r1, [r1, r2]
 	ldr r0, [r0]
 	ldr r2, data_02009278 @ =0x00000548
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	adds r1, r5, #0
 	adds r1, #0x90
 	str r0, [r1]
@@ -2399,7 +2399,7 @@ func_02009070: @ 0x02009070
 	cmp r4, r3
 	blt .L0200925a
 	adds r2, #0x92
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	adds r1, r5, #0
 	adds r1, #0x90
 	str r0, [r1]
@@ -2414,7 +2414,7 @@ func_02009070: @ 0x02009070
 	adds r0, #0x90
 	ldr r0, [r0]
 	movs r2, #0xa4
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	adds r1, r5, #0
 	adds r1, #0x90
 	str r0, [r1]

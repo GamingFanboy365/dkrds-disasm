@@ -968,7 +968,7 @@ ov03_func_020e29c4: @ 0x020e29c4
 .Lov03_020e29d0:
 	ldr r0, [r6]
 	ldr r1, [r5]
-	bl func_0200ef98
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	beq .Lov03_020e29e4
 	ldr r1, [sp]
@@ -1027,7 +1027,7 @@ ov03_func_020e2a38: @ 0x020e2a38
 	adds r4, r1, #0
 	adds r0, #0x28
 	movs r1, #0xec
-	bl func_0200ef98
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	beq .Lov03_020e2a4e
 	adds r1, r4, #0
@@ -1165,7 +1165,7 @@ ov03_func_020e2a50: @ 0x020e2a50
 	ldr r0, ov03_data_020e2c7c @ =0x027e0bb4
 	ldr r1, [r1, #0x28]
 	ldr r0, [r0]
-	bl func_0200ef98
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	beq .Lov03_020e2b96
 	ldr r1, [r0]
@@ -2111,7 +2111,7 @@ ov03_func_020e3244: @ 0x020e3244
 	adds r4, #0x28
 	adds r0, r4, #0
 	movs r1, #0xec
-	bl func_0200ef98
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	beq .Lov03_020e32be
 	movs r1, #0
@@ -3700,10 +3700,10 @@ ov03_func_020e3e3c: @ 0x020e3e3c
 	bl func_0201825c
 	adds r0, r4, #0
 	adds r0, #0x28
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x74
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	ldr r0, ov03_data_020e3f7c @ =0x027e0ba8
 	ldr r0, [r0]
 	bl func_0200780c
@@ -3719,7 +3719,7 @@ ov03_func_020e3e3c: @ 0x020e3e3c
 .Lov03_020e3ea6:
 	adds r0, r4, #0
 	adds r0, #0x74
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	ldr r0, ov03_data_020e3f80 @ =0x000005b4
 	movs r1, #1
 	adds r0, r4, r0
@@ -3790,10 +3790,10 @@ ov03_func_020e3e3c: @ 0x020e3e3c
 	bl ov03_func_020e49fc
 	adds r0, r4, #0
 	adds r0, #0x74
-	bl func_0200ed30
+	bl ObjectManager_Dtor
 	adds r0, r4, #0
 	adds r0, #0x28
-	bl func_0200ed30
+	bl ObjectManager_Dtor
 	adds r0, r4, #0
 	bl func_02041304
 	adds r0, r4, #0
@@ -3867,10 +3867,10 @@ ov03_func_020e3fa0: @ 0x020e3fa0
 	bl func_0201825c
 	adds r0, r4, #0
 	adds r0, #0x28
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x74
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	ldr r0, ov03_data_020e40fc @ =0x027e0ba8
 	ldr r0, [r0]
 	bl func_0200780c
@@ -3886,7 +3886,7 @@ ov03_func_020e3fa0: @ 0x020e3fa0
 .Lov03_020e401e:
 	adds r0, r4, #0
 	adds r0, #0x74
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	ldr r0, ov03_data_020e4100 @ =0x000005b4
 	movs r1, #1
 	adds r0, r4, r0
@@ -3957,10 +3957,10 @@ ov03_func_020e3fa0: @ 0x020e3fa0
 	bl ov03_func_020e49fc
 	adds r0, r4, #0
 	adds r0, #0x74
-	bl func_0200ed30
+	bl ObjectManager_Dtor
 	adds r0, r4, #0
 	adds r0, #0x28
-	bl func_0200ed30
+	bl ObjectManager_Dtor
 	adds r0, r4, #0
 	bl func_02041304
 	adds r0, r4, #0
@@ -4333,7 +4333,7 @@ ov03_func_020e4180: @ 0x020e4180
 	ldr r0, ov03_data_020e4480 @ =0x027e0bb4
 	ldr r1, [r4, #0x28]
 	ldr r0, [r0]
-	bl func_0200ef98
+	bl ObjectManager_FindByHandle
 	str r0, [sp, #8]
 	cmp r6, #0
 	beq .Lov03_020e43bc
@@ -4791,7 +4791,7 @@ ov03_func_020e45d8: @ 0x020e45d8
 	ldr r0, ov03_data_020e481c @ =0x027e0bb4
 	ldr r1, [r4, #0x28]
 	ldr r0, [r0]
-	bl func_0200ef98
+	bl ObjectManager_FindByHandle
 	bl Object_Destroy
 	movs r0, #0
 	ldrsh r0, [r4, r0]
@@ -4835,7 +4835,7 @@ ov03_func_020e45d8: @ 0x020e45d8
 	adds r0, r5, #0
 	adds r0, #0x28
 	movs r1, #0xec
-	bl func_0200ef98
+	bl ObjectManager_FindByHandle
 	ldr r2, ov03_data_020e4818 @ =0x00000333
 	movs r1, #0
 	movs r3, #1
@@ -5581,7 +5581,7 @@ ov03_data_020e4d1c: @ 0x020e4d1c
 ov03_func_020e4d20: @ 0x020e4d20
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, ov03_data_020e4d4c @ =0x020ef910
 	str r0, [r4]
 	ldr r0, ov03_data_020e4d50 @ =0x020ef93c
@@ -5617,7 +5617,7 @@ ov03_func_020e4d54: @ 0x020e4d54
 	adds r0, #0x7c
 	bl func_0201e2d4
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -5639,7 +5639,7 @@ ov03_func_020e4d80: @ 0x020e4d80
 	adds r0, #0x7c
 	bl func_0201e2d4
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -5662,7 +5662,7 @@ ov03_func_020e4db0: @ 0x020e4db0
 	adds r0, #0x7c
 	bl func_0201e2d4
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46

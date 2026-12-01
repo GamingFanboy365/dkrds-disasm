@@ -43,16 +43,16 @@
 	.type func_01ffbd78, %function
 	.set func_01ffbe28, 0x01ffbe28
 	.type func_01ffbe28, %function
-	.set func_01ffbeec, 0x01ffbeec
-	.type func_01ffbeec, %function
+	.set VEC_Zero, 0x01ffbeec
+	.type VEC_Zero, %function
 	.set func_01ffbf28, 0x01ffbf28
 	.type func_01ffbf28, %function
 	.set func_01ffc118, 0x01ffc118
 	.type func_01ffc118, %function
-	.set func_01ffc288, 0x01ffc288
-	.type func_01ffc288, %function
-	.set func_01ffc2c0, 0x01ffc2c0
-	.type func_01ffc2c0, %function
+	.set Math_Sin, 0x01ffc288
+	.type Math_Sin, %function
+	.set Math_Cos, 0x01ffc2c0
+	.type Math_Cos, %function
 	.set Math_SinCos, 0x01ffc2f8
 	.type Math_SinCos, %function
 	.set func_01ffc350, 0x01ffc350
@@ -115,8 +115,8 @@
 	.thumb_set func_0200d94c, 0x0200d94d
 	.thumb_set func_0200d9d4, 0x0200d9d5
 	.thumb_set Asset_GetThunk, 0x0200e0cd
-	.thumb_set func_0200e500, 0x0200e501
-	.thumb_set func_0200e544, 0x0200e545
+	.thumb_set ObjectBase_Ctor, 0x0200e501
+	.thumb_set ObjectBase_Dtor, 0x0200e545
 	.thumb_set Object_StateJustEntered, 0x0200e549
 	.thumb_set Object_SetState, 0x0200e569
 	.thumb_set Object_Destroy, 0x0200e589
@@ -127,8 +127,8 @@
 	.thumb_set func_0200e68c, 0x0200e68d
 	.thumb_set func_0200e6ac, 0x0200e6ad
 	.thumb_set func_0200e6b0, 0x0200e6b1
-	.thumb_set func_0200e6bc, 0x0200e6bd
-	.thumb_set Object_Ctor, 0x0200e771
+	.thumb_set Object_Ctor, 0x0200e6bd
+	.thumb_set Object_Dtor, 0x0200e771
 	.thumb_set func_0200e7a4, 0x0200e7a5
 	.thumb_set Object_SetBounds, 0x0200e7cd
 	.thumb_set func_0200e854, 0x0200e855
@@ -143,13 +143,13 @@
 	.thumb_set func_0200ec2c, 0x0200ec2d
 	.thumb_set func_0200ecb0, 0x0200ecb1
 	.thumb_set func_0200ed20, 0x0200ed21
-	.thumb_set func_0200ed30, 0x0200ed31
+	.thumb_set ObjectManager_Dtor, 0x0200ed31
 	.thumb_set Object_NewHandle, 0x0200ed55
 	.thumb_set func_0200ed68, 0x0200ed69
 	.thumb_set func_0200ee70, 0x0200ee71
 	.thumb_set Object_Spawn, 0x0200eeed
-	.thumb_set func_0200ef58, 0x0200ef59
-	.thumb_set func_0200ef98, 0x0200ef99
+	.thumb_set ObjectManager_DeleteAll, 0x0200ef59
+	.thumb_set ObjectManager_FindByHandle, 0x0200ef99
 	.thumb_set func_0200efb8, 0x0200efb9
 	.thumb_set func_0200efe4, 0x0200efe5
 	.thumb_set func_0200f010, 0x0200f011
@@ -595,12 +595,12 @@
 	.thumb_set func_02071100, 0x02071101
 	.thumb_set func_02071350, 0x02071351
 	.thumb_set func_020745b4, 0x020745b5
-	.set func_02088b30, 0x02088b30
-	.type func_02088b30, %function
+	.set _fdiv, 0x02088b30
+	.type _fdiv, %function
 	.set _ffix, 0x02088f6c
 	.type _ffix, %function
-	.set func_02088fa0, 0x02088fa0
-	.type func_02088fa0, %function
+	.set _fflt, 0x02088fa0
+	.type _fflt, %function
 	.set _ll_mul, 0x02089654
 	.type _ll_mul, %function
 	.thumb_set func_0208aef0, 0x0208aef1

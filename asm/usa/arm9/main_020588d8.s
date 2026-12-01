@@ -3068,7 +3068,7 @@ func_02059f34: @ 0x02059f34
 	adds3 r0, r0, 4
 	movs r2, #3
 	movs r3, #0
-	blx func_0201a920
+	blx Bits_ReadAt
 	stm r5!, {r0}
 	ldr r0, [sp, #8]
 	adds3 r4, r4, 3
@@ -3137,7 +3137,7 @@ func_02059fa8: @ 0x02059fa8
 	str r0, [r5, #4]
 	adds r0, r7, #4
 	movs r3, #0
-	blx func_0201a920
+	blx Bits_ReadAt
 	adds r1, r0, #0
 	add r0, sp, #0xc
 	add r2, sp, #4
@@ -5702,7 +5702,7 @@ func_0205b5d8: @ 0x0205b5d8
 func_0205b5dc: @ 0x0205b5dc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e500
+	bl ObjectBase_Ctor
 	ldr r0, data_0205b62c @ =0x020f6a90
 	movs r1, #0
 	str r0, [r4]
@@ -5750,7 +5750,7 @@ data_0205b634: @ 0x0205b634
 func_0205b638: @ 0x0205b638
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e500
+	bl ObjectBase_Ctor
 	ldr r0, data_0205b688 @ =0x020f6a90
 	movs r1, #0
 	str r0, [r4]
@@ -5798,7 +5798,7 @@ data_0205b690: @ 0x0205b690
 func_0205b694: @ 0x0205b694
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e500
+	bl ObjectBase_Ctor
 	ldr r0, data_0205b6ec @ =0x020f6a90
 	movs r1, #0
 	str r0, [r4]
@@ -6039,7 +6039,7 @@ data_0205b848: @ 0x0205b848
 HomingMissile_Ctor: @ 0x0205b84c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e500
+	bl ObjectBase_Ctor
 	ldr r0, data_0205b864 @ =0x02096744
 	str r0, [r4]
 	adds r0, r4, #0
@@ -6234,7 +6234,7 @@ data_0205b99c: @ 0x0205b99c
 func_0205b9a0: @ 0x0205b9a0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205b9f0 @ =0x02097528
 	str r0, [r4, #0x78]
 	adds r0, r4, #0
@@ -6295,7 +6295,7 @@ data_0205ba14: @ 0x0205ba14
 func_0205ba18: @ 0x0205ba18
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205ba2c @ =0x020f8dd0
 	str r0, [r4]
 	ldr r0, data_0205ba30 @ =0x020f8dfc
@@ -6379,7 +6379,7 @@ data_0205baa8: @ 0x0205baa8
 func_0205baac: @ 0x0205baac
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205bad4 @ =0x0209394c
 	str r0, [r4]
 	ldr r0, data_0205bad8 @ =0x02093978
@@ -6424,7 +6424,7 @@ data_0205bafc: @ 0x0205bafc
 func_0205bb00: @ 0x0205bb00
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205bb28 @ =0x0209394c
 	str r0, [r4]
 	ldr r0, data_0205bb2c @ =0x02093978
@@ -6453,7 +6453,7 @@ data_0205bb34: @ 0x0205bb34
 func_0205bb38: @ 0x0205bb38
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e500
+	bl ObjectBase_Ctor
 	ldr r0, data_0205bb84 @ =0x02099c7c
 	movs r1, #0
 	str r0, [r4]
@@ -6493,7 +6493,7 @@ data_0205bb88: @ 0x0205bb88
 func_0205bb8c: @ 0x0205bb8c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e500
+	bl ObjectBase_Ctor
 	ldr r0, data_0205bb9c @ =0x020ffcd4
 	str r0, [r4]
 	adds r0, r4, #0
@@ -6505,7 +6505,7 @@ data_0205bb9c: @ 0x0205bb9c
 func_0205bba0: @ 0x0205bba0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e500
+	bl ObjectBase_Ctor
 	ldr r0, data_0205bbb8 @ =0x02099288
 	str r0, [r4]
 	adds r0, r4, #0
@@ -6552,7 +6552,7 @@ data_0205bbf0: @ 0x0205bbf0
 func_0205bbf4: @ 0x0205bbf4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e500
+	bl ObjectBase_Ctor
 	ldr r0, data_0205bc30 @ =0x0209a250
 	movs r1, #0
 	str r0, [r4]
@@ -6856,7 +6856,7 @@ data_0205be40: @ 0x0205be40
 func_0205be44: @ 0x0205be44
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e500
+	bl ObjectBase_Ctor
 	ldr r0, data_0205be5c @ =0x020f6c0c
 	str r0, [r4]
 	adds r0, r4, #0
@@ -6871,7 +6871,7 @@ data_0205be5c: @ 0x0205be5c
 func_0205be60: @ 0x0205be60
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205bea8 @ =0x0209394c
 	str r0, [r4]
 	ldr r0, data_0205beac @ =0x02093978
@@ -7002,7 +7002,7 @@ data_0205bf60: @ 0x0205bf60
 func_0205bf64: @ 0x0205bf64
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205bf80 @ =0x0209394c
 	str r0, [r4]
 	ldr r0, data_0205bf84 @ =0x02093978
@@ -7026,7 +7026,7 @@ data_0205bf8c: @ 0x0205bf8c
 func_0205bf90: @ 0x0205bf90
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205bfa4 @ =0x020f92e4
 	str r0, [r4]
 	ldr r0, data_0205bfa8 @ =0x020f9310
@@ -7042,7 +7042,7 @@ data_0205bfa8: @ 0x0205bfa8
 func_0205bfac: @ 0x0205bfac
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205bfc8 @ =0x0209394c
 	str r0, [r4]
 	ldr r0, data_0205bfcc @ =0x02093978
@@ -7066,7 +7066,7 @@ data_0205bfd4: @ 0x0205bfd4
 func_0205bfd8: @ 0x0205bfd8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205bff4 @ =0x0209394c
 	str r0, [r4]
 	ldr r0, data_0205bff8 @ =0x02093978
@@ -7090,7 +7090,7 @@ data_0205c000: @ 0x0205c000
 func_0205c004: @ 0x0205c004
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205c020 @ =0x0209394c
 	str r0, [r4]
 	ldr r0, data_0205c024 @ =0x02093978
@@ -7114,7 +7114,7 @@ data_0205c02c: @ 0x0205c02c
 func_0205c030: @ 0x0205c030
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e500
+	bl ObjectBase_Ctor
 	ldr r0, data_0205c04c @ =0x0209a1dc
 	str r0, [r4]
 	adds r0, r4, #0
@@ -7200,7 +7200,7 @@ data_0205c0d4: @ 0x0205c0d4
 func_0205c0d8: @ 0x0205c0d8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205c11c @ =0x02097528
 	str r0, [r4, #0x78]
 	adds r0, r4, #0
@@ -7346,7 +7346,7 @@ data_0205c1f8: @ 0x0205c1f8
 func_0205c1fc: @ 0x0205c1fc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205c23c @ =0x0209394c
 	str r0, [r4]
 	ldr r0, data_0205c240 @ =0x02093978
@@ -7393,7 +7393,7 @@ data_0205c254: @ 0x0205c254
 func_0205c258: @ 0x0205c258
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205c298 @ =0x0209394c
 	str r0, [r4]
 	ldr r0, data_0205c29c @ =0x02093978
@@ -7440,7 +7440,7 @@ data_0205c2b0: @ 0x0205c2b0
 func_0205c2b4: @ 0x0205c2b4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205c2d0 @ =0x02097280
 	str r0, [r4]
 	ldr r0, data_0205c2d4 @ =0x020972ac
@@ -7464,7 +7464,7 @@ data_0205c2dc: @ 0x0205c2dc
 func_0205c2e0: @ 0x0205c2e0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205c2f4 @ =0x02097280
 	str r0, [r4]
 	ldr r0, data_0205c2f8 @ =0x020972ac
@@ -7641,7 +7641,7 @@ data_0205c434: @ 0x0205c434
 func_0205c438: @ 0x0205c438
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205c474 @ =0x02098174
 	str r0, [r4]
 	ldr r0, data_0205c478 @ =0x020981a0
@@ -7722,7 +7722,7 @@ data_0205c4d4: @ 0x0205c4d4
 func_0205c4d8: @ 0x0205c4d8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205c4f4 @ =0x0209394c
 	str r0, [r4]
 	ldr r0, data_0205c4f8 @ =0x02093978
@@ -7746,7 +7746,7 @@ data_0205c500: @ 0x0205c500
 func_0205c504: @ 0x0205c504
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205c540 @ =0x020f7dcc
 	str r0, [r4]
 	ldr r0, data_0205c544 @ =0x020f7df8
@@ -7787,7 +7787,7 @@ data_0205c550: @ 0x0205c550
 func_0205c554: @ 0x0205c554
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205c594 @ =0x0209394c
 	str r0, [r4]
 	ldr r0, data_0205c598 @ =0x02093978
@@ -7952,7 +7952,7 @@ data_0205c698: @ 0x0205c698
 func_0205c69c: @ 0x0205c69c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205c6c4 @ =0x0209394c
 	str r0, [r4]
 	ldr r0, data_0205c6c8 @ =0x02093978
@@ -8109,7 +8109,7 @@ data_0205c7b8: @ 0x0205c7b8
 func_0205c7bc: @ 0x0205c7bc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205c7fc @ =0x020f8324
 	str r0, [r4]
 	ldr r0, data_0205c800 @ =0x020f8350
@@ -8151,7 +8151,7 @@ data_0205c80c: @ 0x0205c80c
 func_0205c810: @ 0x0205c810
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205c890 @ =0x020f81f4
 	str r0, [r5]
 	ldr r0, data_0205c894 @ =0x020f8220
@@ -8224,7 +8224,7 @@ data_0205c8a0: @ 0x0205c8a0
 func_0205c8a4: @ 0x0205c8a4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205c8c0 @ =0x0209394c
 	str r0, [r4]
 	ldr r0, data_0205c8c4 @ =0x02093978
@@ -8248,7 +8248,7 @@ data_0205c8cc: @ 0x0205c8cc
 func_0205c8d0: @ 0x0205c8d0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0205c910 @ =0x020967c4
 	str r0, [r4]
 	ldr r0, data_0205c914 @ =0x020967f0

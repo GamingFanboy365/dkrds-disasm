@@ -2469,10 +2469,10 @@ func_0206df6c: @ 0x0206df6c
 	movs r1, #0x7f
 	ldr r2, [r4, #4]
 	asrs r3, r2, #0x1f
-	blx func_0208ad0c
+	blx _ll_udiv
 	asrs r3, r5, #0x1f
 	adds r2, r5, #0
-	blx func_0208ad0c
+	blx _ll_udiv
 	adds r2, r0, #0
 	movs r0, #0
 	movs r3, #0x10
@@ -2576,10 +2576,10 @@ func_0206e00c: @ 0x0206e00c
 	movs r1, #0x7f
 	ldr r2, [sp, #0x40]
 	asrs r3, r2, #0x1f
-	blx func_0208ad0c
+	blx _ll_udiv
 	ldr r2, [sp, #0x48]
 	asrs r3, r2, #0x1f
-	blx func_0208ad0c
+	blx _ll_udiv
 	adds r2, r0, #0
 	movs r0, #0
 	movs r3, #0x10
@@ -4468,7 +4468,7 @@ func_0206ed88: @ 0x0206ed88
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x30
-	blx func_01ffc250
+	blx Mem_Copy32
 	ldr r0, [r5, #0x18]
 	cmp r0, #0
 	bne .L0206eda4

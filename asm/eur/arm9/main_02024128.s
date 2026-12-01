@@ -22,7 +22,7 @@ data_02024140: @ 0x02024140
 func_02024144: @ 0x02024144
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6b0
+	bl Object_Ctor
 	ldr r0, data_02024188 @ =0x02097f50
 	str r0, [r4]
 	ldr r0, data_0202418c @ =0x02097f7c
@@ -629,14 +629,14 @@ func_020245dc: @ 0x020245dc
 	mvns r0, r0
 	str r0, [r4, #0x48]
 	ldr r0, [r4, #0x3c]
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	movs r0, #1
 	lsls r0, r0, #0xc
 	blx FX_Mul
 	str r0, [r4, #0x4c]
 	ldr r0, [r4, #0x3c]
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r1, r0, #0
 	movs r0, #1
 	lsls r0, r0, #0xc
@@ -1019,12 +1019,12 @@ func_020248b4: @ 0x020248b4
 	blx VEC_DistanceSq
 	bl func_02070a28
 	ldr r0, [r5, #0x3c]
-	blx func_01ffc288
+	blx Math_Sin
 	str r0, [sp, #0x48]
 	movs r0, #0
 	str r0, [sp, #0x4c]
 	ldr r0, [r5, #0x3c]
-	blx func_01ffc2c0
+	blx Math_Cos
 	str r0, [sp, #0x50]
 	movs r0, #3
 	lsls r0, r0, #8
@@ -3166,7 +3166,7 @@ func_02025a14: @ 0x02025a14
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0xb8
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0xb8
 	bl func_0200ed24
@@ -3186,7 +3186,7 @@ func_02025a3c: @ 0x02025a3c
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0xb8
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0xb8
 	bl func_0200ed24
@@ -3393,7 +3393,7 @@ func_02025ab4: @ 0x02025ab4
 	adds r0, r5, #0
 	ldr r1, data_02025c5c @ =0x0000014b
 	adds r0, #0xb8
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	bne .L02025c46
 	adds r0, r5, #0
@@ -4067,13 +4067,13 @@ func_020260b4: @ 0x020260b4
 	str r2, [r4, r0]
 	ldr r0, [r4, r1]
 	rsbs r0, r0, #0
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r5, r0, #0
 	movs r0, #0x52
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	rsbs r0, r0, #0
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	add r0, sp, #0x10
 	adds r2, r5, #0
@@ -6747,7 +6747,7 @@ data_020275ec: @ 0x020275ec
 func_020275f0: @ 0x020275f0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e4f4
+	bl ObjectBase_Ctor
 	ldr r0, data_02027634 @ =0x020983d0
 	str r0, [r4]
 	adds r0, r4, #0
@@ -7265,7 +7265,7 @@ func_02027994: @ 0x02027994
 	ldr r0, [r0]
 	ldr r2, data_02027a28 @ =0x000004cd
 	adds r1, r4, r1
-	blx func_01ffb20c
+	blx Math_LerpToward
 	adds r1, r5, #0
 	adds r1, #0xe0
 	str r0, [r1]

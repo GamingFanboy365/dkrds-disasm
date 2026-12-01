@@ -248,7 +248,7 @@
 # batch: object state machine, heap entry points, SDK mutex
 0x0200e568 Object_SetState        # (obj, state): state = 8-byte member-function pointer at +0x18; sets "entered" flag (bit 1 at +0x44)
 0x0200e548 Object_StateJustEntered # test-and-clear bit 1 at +0x44; called first thing in state handlers
-0x0200e770 Object_Ctor            # base vtables at +0 / +0x48, registers the +0x48 bounds with the world
+0x0200e770 Object_Dtor            # resets vtables, unlinks the +0x48 bounds from the world, then ObjectBase_Dtor
 0x0200e7cc Object_SetBounds       # (obj, center, w, h, d)
 0x02018eac Bounds_SetCentered     # (box, center, w, h, d): min = center - size/2
 0x0201fa68 Heap_AllocEx           # (size, align, tag, flags) under the heap mutex
@@ -266,3 +266,46 @@
 0x01ffcb78 GeomBuffer_QueueDL     # (addr, words): appends a 6-byte entry to the back buffer's submit list
 0x01ffc2f8 Math_SinCos            # (angle, &sin, &cos): table lookup with linear interpolation on the low 8 bits
 0x020105ec Math_PointInRect       # (x, y, cx, cy, half_w, half_h), strict bounds
+# batch: MSL string/memory (Thumb build) and FP runtime, by behaviour + library order
+0x02080980 memcpy
+0x0208099c memmove
+0x020809d4 memset                 # wraps __fill_mem
+0x020809e0 memchr
+0x020809fc __memrchr
+0x02080a18 memcmp
+0x02080a50 __fill_mem
+0x02083064 strcpy
+0x020830e0 strncpy
+0x02083118 strcat
+0x02083140 strcmp
+0x02083200 strncmp
+0x02083228 strchr
+0x02083254 strstr
+0x02087768 _dadd
+0x02087c10 _dflt
+0x02087c50 _dfltu
+0x020881a4 _dsub
+0x02088558 _fadd
+0x02088b30 _fdiv
+0x02088fa0 _fflt
+0x020891d4 _fsub
+0x0208960c _ll_udiv
+0x0200e6bc Object_Ctor            # ObjectBase_Ctor, vtables at +0 / +0x48, links the +0x48 bounds into the world (layer 3)
+0x0200e500 ObjectBase_Ctor        # vtable 0x02093840, handle/type cleared, null state
+0x0200e544 ObjectBase_Dtor        # empty
+0x0200e5ac Object_SetIdentity     # (obj, handle +0x0C, type +0x10, priority +0x46)
+0x02018758 World_AddBounds        # (world, box, layer): inserts sorted by layer (+0x27)
+0x0201879c World_RemoveBounds
+0x020188ac DList_Remove           # (list {head, tail}, node {.., prev +4, next +8})
+0x0200ef80 ObjectManager_Remove   # clears the per-type slot (types < 8), unlinks
+0x0200ef58 ObjectManager_DeleteAll
+0x0200ed30 ObjectManager_Dtor
+0x0200ef98 ObjectManager_FindByHandle
+0x01ffbeec VEC_Zero
+0x01ffb20c Math_LerpToward        # (a, b, t): a + (b - a) * t, snaps to b when it stalls or overshoots
+0x01ffb12c Math_LerpAngle         # (a, b, t) on 20-bit wrapping angles, shortest way round
+0x01ffc288 Math_Sin               # interpolated sine table at 0x0208DE00
+0x01ffc2c0 Math_Cos
+0x01ffc250 Mem_Copy32             # (src, dst, bytes): unrolled word copy
+0x02044088 Sound_PlaySelect1      # SE 286 SE_select1
+0x0201a920 Bits_ReadAt            # (buf, bitpos, nbits) -> value, LSB-first

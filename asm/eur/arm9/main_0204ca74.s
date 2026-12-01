@@ -1708,7 +1708,7 @@ data_0204d76c: @ 0x0204d76c
 func_0204d770: @ 0x0204d770
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e4f4
+	bl ObjectBase_Ctor
 	ldr r0, data_0204d7e0 @ =0x0209b718
 	str r0, [r4]
 	adds r0, r4, #0
@@ -2909,7 +2909,7 @@ func_0204e178: @ 0x0204e178
 func_0204e1b8: @ 0x0204e1b8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e4f4
+	bl ObjectBase_Ctor
 	ldr r0, data_0204e1d8 @ =0x0209b7b8
 	str r0, [r4]
 	adds r0, r4, #0
@@ -2927,7 +2927,7 @@ data_0204e1d8: @ 0x0204e1d8
 func_0204e1dc: @ 0x0204e1dc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e4f4
+	bl ObjectBase_Ctor
 	ldr r0, data_0204e1fc @ =0x0209b7b8
 	str r0, [r4]
 	adds r0, r4, #0
@@ -5355,7 +5355,7 @@ func_0204f3e4: @ 0x0204f3e4
 func_0204f408: @ 0x0204f408
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e4f4
+	bl ObjectBase_Ctor
 	ldr r0, data_0204f428 @ =0x0209bc30
 	str r0, [r4]
 	adds r0, r4, #0
@@ -6009,7 +6009,7 @@ func_0204f8a8: @ 0x0204f8a8
 	ldr r1, data_0204f8d4 @ =0x020d4ef4
 	ldr r0, [r0]
 	movs r2, #4
-	bl func_02018a64
+	bl World_AddBounds
 	ldr r1, data_0204f8d8 @ =0x020d4f04
 	movs r0, #8
 	ldrb r2, [r1, #0x16]
@@ -6045,7 +6045,7 @@ func_0204f8dc: @ 0x0204f8dc
 	ldr r0, data_0204f908 @ =0x027e0bbc
 	ldr r1, data_0204f90c @ =0x020d4ef4
 	ldr r0, [r0]
-	bl func_02018aa8
+	bl World_RemoveBounds
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 data_0204f904: @ 0x0204f904
@@ -6651,7 +6651,7 @@ func_0204fd58: @ 0x0204fd58
 func_0204fd60: @ 0x0204fd60
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e4f4
+	bl ObjectBase_Ctor
 	ldr r0, data_0204fdf0 @ =0x0209bd90
 	movs r1, #0
 	str r0, [r4]
@@ -7614,21 +7614,21 @@ func_020506e8: @ 0x020506e8
 	ldr r0, data_02050720 @ =0x027e0ba4
 	ldr r1, data_02050724 @ =0x0000010e
 	ldr r0, [r0]
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	bne .L02050704
 	ldr r0, data_02050720 @ =0x027e0ba4
 	movs r1, #0x11
 	ldr r0, [r0]
 	lsls r1, r1, #4
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 .L02050704:
 	cmp r0, #0
 	bne .L02050712
 	ldr r0, data_02050720 @ =0x027e0ba4
 	ldr r1, data_02050728 @ =0x0000010f
 	ldr r0, [r0]
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 .L02050712:
 	cmp r0, #0
 	beq .L0205071c

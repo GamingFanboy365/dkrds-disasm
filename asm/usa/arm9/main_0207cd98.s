@@ -5997,7 +5997,7 @@ func_0207fdd4: @ 0x0207fdd4
 	ldr r0, data_0207ff1c @ =0xffff0020
 	ldr r1, data_0207ff20 @ =0x020e1644
 	movs r2, #0x9c
-	blx func_01ffc250
+	blx Mem_Copy32
 	blx DC_FlushAll
 	movs r0, #2
 	ldr r1, data_0207ff0c @ =0x020e1640
@@ -7219,7 +7219,7 @@ func_02080644: @ 0x02080644
 	beq .L02080730
 	adds r0, r6, #0
 	movs r1, #0xa
-	bl func_020809fc
+	bl __memrchr
 	adds r7, r0, #0
 	beq .L02080730
 	adds r0, r7, #1
@@ -7231,7 +7231,7 @@ func_02080644: @ 0x02080644
 	beq .L0208075a
 	ldr r0, [r5, #0x24]
 	adds r1, r6, #0
-	bl func_02080980
+	bl memcpy
 	ldr r1, [sp, #0x18]
 	ldr r0, [sp, #0x10]
 	adds r6, r6, r1
@@ -7555,7 +7555,7 @@ func_02080930: @ 0x02080930
 	add r1, sp, #4
 	adds r0, r0, r4
 	adds r2, r6, #0
-	bl func_020830e0
+	bl strncpy
 	adds r4, r4, r6
 	cmp r4, r7
 	bls .L0208094a
@@ -7564,8 +7564,8 @@ func_02080930: @ 0x02080930
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02080980
-func_02080980: @ 0x02080980
+	thumb_func_start memcpy
+memcpy: @ 0x02080980
 	push {r4, r5}
 	adds r5, r0, #0
 	cmp r2, #0
@@ -7583,8 +7583,8 @@ func_02080980: @ 0x02080980
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0208099c
-func_0208099c: @ 0x0208099c
+	thumb_func_start memmove
+memmove: @ 0x0208099c
 	push {r4, r5}
 	cmp r1, r0
 	blo .L020809ba
@@ -7618,18 +7618,36 @@ func_0208099c: @ 0x0208099c
 	pop {r4, r5}
 	bx lr
 
-	thumb_func_start func_020809d4
-func_020809d4: @ 0x020809d4
+	thumb_func_start memset
+memset: @ 0x020809d4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02080a50
+	bl __fill_mem
 	adds r0, r4, #0
 	pop {r4, pc}
-	.word 0x0e0b0609, 0xd0072a00, 0x1c407801, 0xd1014299
-	.word 0x47701e40, 0xd1f71e52, 0x47702000
 
-	thumb_func_start func_020809fc
-func_020809fc: @ 0x020809fc
+	thumb_func_start memchr
+memchr: @ 0x020809e0
+	lsls r1, r1, #0x18
+	lsrs r3, r1, #0x18
+	cmp r2, #0
+	beq .L020809f8
+.L020809e8:
+	ldrb r1, [r0]
+	adds3 r0, r0, 1
+	cmp r1, r3
+	bne .L020809f4
+	subs3 r0, r0, 1
+	bx lr
+.L020809f4:
+	subs3 r2, r2, 1
+	bne .L020809e8
+.L020809f8:
+	movs r0, #0
+	bx lr
+
+	thumb_func_start __memrchr
+__memrchr: @ 0x020809fc
 	lsls r1, r1, #0x18
 	lsrs r3, r1, #0x18
 	adds r0, r0, r2
@@ -7648,8 +7666,8 @@ func_020809fc: @ 0x020809fc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02080a18
-func_02080a18: @ 0x02080a18
+	thumb_func_start memcmp
+memcmp: @ 0x02080a18
 	push {r3, r4}
 	cmp r2, #0
 	beq .L02080a48
@@ -7683,8 +7701,8 @@ func_02080a18: @ 0x02080a18
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02080a50
-func_02080a50: @ 0x02080a50
+	thumb_func_start __fill_mem
+__fill_mem: @ 0x02080a50
 	push {r4, r5}
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18

@@ -35,8 +35,8 @@ Sound_PlayPress: @ 0x02044888
 data_0204489c: @ 0x0204489c
 	.word 0x0000011d
 
-	thumb_func_start func_020448a0
-func_020448a0: @ 0x020448a0
+	thumb_func_start Sound_PlaySelect1
+Sound_PlaySelect1: @ 0x020448a0
 	push {r3, lr}
 	movs r1, #1
 	ldr r0, data_020448b4 @ =0x0000011e
@@ -207,7 +207,7 @@ func_020449a4: @ 0x020449a4
 func_020449b0: @ 0x020449b0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e4f4
+	bl ObjectBase_Ctor
 	ldr r0, data_020449ec @ =0x0209abd0
 	str r0, [r4]
 	adds r0, r4, #0
@@ -1794,7 +1794,7 @@ func_02045538: @ 0x02045538
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x3c
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	adds r4, #0x28
 	adds r0, r4, #0
 	movs r1, #1

@@ -1561,13 +1561,13 @@ ov03_func_020e9804: @ 0x020e9804
 	subs r1, #0xc
 	ldr r0, [r5, r1]
 	rsbs r0, r0, #0
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r4, r0, #0
 	movs r0, #0xb1
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
 	rsbs r0, r0, #0
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	add r0, sp, #8
 	adds r2, r4, #0
@@ -4330,13 +4330,13 @@ ov03_func_020ead64: @ 0x020ead64
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
 	rsbs r0, r0, #0
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r4, r0, #0
 	movs r0, #0x99
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
 	rsbs r0, r0, #0
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	add r0, sp, #8
 	adds r2, r4, #0
@@ -6235,13 +6235,13 @@ ov03_func_020ebc1c: @ 0x020ebc1c
 	subs r1, #8
 	ldr r0, [r5, r1]
 	rsbs r0, r0, #0
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r4, r0, #0
 	movs r0, #0xa
 	lsls r0, r0, #6
 	ldr r0, [r5, r0]
 	rsbs r0, r0, #0
-	blx func_01ffc288
+	blx Math_Sin
 
 	thumb_func_start ov03_func_020ebcbc
 ov03_func_020ebcbc: @ 0x020ebcbc

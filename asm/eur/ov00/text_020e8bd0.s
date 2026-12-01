@@ -3234,7 +3234,7 @@ ov00_func_020ea3a8: @ 0x020ea3a8
 	ldr r0, ov00_data_020ea4d8 @ =0x027e0ba4
 	movs r1, #0xda
 	ldr r0, [r0]
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	beq .Lov00_020ea45e
 	bl ov00_func_020ea81c
@@ -3389,7 +3389,7 @@ ov00_func_020ea4e4: @ 0x020ea4e4
 	movs r1, #1
 	lsls r1, r1, #0x14
 	blx FX_Mul
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r4, #0
 	adds r1, #0xdc
 	ldr r1, [r1]
@@ -3470,12 +3470,12 @@ ov00_func_020ea5e4: @ 0x020ea5e4
 	adds r0, r5, #0
 	adds r0, #0xe4
 	ldr r0, [r0]
-	blx func_01ffc288
+	blx Math_Sin
 	adds r4, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xe4
 	ldr r0, [r0]
-	blx func_01ffc2c0
+	blx Math_Cos
 	str r4, [sp]
 	str r0, [sp, #4]
 	adds r0, r5, #0
@@ -3556,7 +3556,7 @@ ov00_data_020ea6a4: @ 0x020ea6a4
 ov00_func_020ea6a8: @ 0x020ea6a8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6b0
+	bl Object_Ctor
 	ldr r0, ov00_data_020ea6cc @ =0x020fab0c
 	str r0, [r4]
 	ldr r0, ov00_data_020ea6d0 @ =0x020fab38
@@ -3956,7 +3956,7 @@ ov00_func_020ea9c4: @ 0x020ea9c4
 	movs r1, #0xa
 	movs r2, #1
 	movs r3, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	cmp r0, #0
 	beq .Lov00_020ea9da
 	movs r0, #1
@@ -5547,7 +5547,7 @@ ov00_func_020eb5d4: @ 0x020eb5d4
 	str r0, [r4, r1]
 	adds r0, r4, #0
 	adds r0, #0xfc
-	blx func_01ffbeec
+	blx VEC_Zero
 	movs r1, #0x43
 	lsls r1, r1, #2
 	ldr r0, [r4, r1]

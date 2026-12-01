@@ -4701,8 +4701,8 @@ data_0200e4f8: @ 0x0200e4f8
 data_0200e4fc: @ 0x0200e4fc
 	.word 0xffff1fff
 
-	thumb_func_start func_0200e500
-func_0200e500: @ 0x0200e500
+	thumb_func_start ObjectBase_Ctor
+ObjectBase_Ctor: @ 0x0200e500
 	movs r3, #0
 	str r3, [r0, #8]
 	ldr r1, data_0200e52c @ =0x02093840
@@ -4743,8 +4743,8 @@ func_0200e538: @ 0x0200e538
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_0200e544
-func_0200e544: @ 0x0200e544
+	thumb_func_start ObjectBase_Dtor
+ObjectBase_Dtor: @ 0x0200e544
 	bx lr
 	.byte 0x00, 0x00
 
@@ -4809,8 +4809,8 @@ func_0200e598: @ 0x0200e598
 	bl func_0205d87c
 	pop {r3, pc}
 
-	thumb_func_start func_0200e5ac
-func_0200e5ac: @ 0x0200e5ac
+	thumb_func_start Object_SetIdentity
+Object_SetIdentity: @ 0x0200e5ac
 	str r1, [r0, #0xc]
 	str r2, [r0, #0x10]
 	adds r0, #0x46
@@ -4825,7 +4825,7 @@ func_0200e5b8: @ 0x0200e5b8
 	movs r1, #0
 	ldrsh r1, [r4, r1]
 	adds r5, r0, #0
-	bl func_0200e5ac
+	bl Object_SetIdentity
 	str r4, [r5, #0x14]
 	movs r0, #4
 	ldrsh r0, [r4, r0]
@@ -4968,11 +4968,11 @@ func_0200e6b8: @ 0x0200e6b8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200e6bc
-func_0200e6bc: @ 0x0200e6bc
+	thumb_func_start Object_Ctor
+Object_Ctor: @ 0x0200e6bc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e500
+	bl ObjectBase_Ctor
 	movs r1, #0
 	str r1, [r4, #0x50]
 	str r1, [r4, #0x4c]
@@ -4994,7 +4994,7 @@ func_0200e6bc: @ 0x0200e6bc
 	ldr r0, data_0200e700 @ =0x027e0bec
 	movs r2, #3
 	ldr r0, [r0]
-	bl func_02018758
+	bl World_AddBounds
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0200e6f4: @ 0x0200e6f4
@@ -5021,9 +5021,9 @@ func_0200e704: @ 0x0200e704
 .L0200e718:
 	ldr r0, data_0200e734 @ =0x027e0bec
 	ldr r0, [r0]
-	bl func_0201879c
+	bl World_RemoveBounds
 	adds r0, r4, #0
-	bl func_0200e544
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -5049,9 +5049,9 @@ func_0200e738: @ 0x0200e738
 .L0200e74c:
 	ldr r0, data_0200e76c @ =0x027e0bec
 	ldr r0, [r0]
-	bl func_0201879c
+	bl World_RemoveBounds
 	adds r0, r4, #0
-	bl func_0200e544
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -5063,8 +5063,8 @@ data_0200e768: @ 0x0200e768
 data_0200e76c: @ 0x0200e76c
 	.word 0x027e0bec
 
-	thumb_func_start Object_Ctor
-Object_Ctor: @ 0x0200e770
+	thumb_func_start Object_Dtor
+Object_Dtor: @ 0x0200e770
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0200e798 @ =0x02093878
@@ -5078,9 +5078,9 @@ Object_Ctor: @ 0x0200e770
 .L0200e784:
 	ldr r0, data_0200e7a0 @ =0x027e0bec
 	ldr r0, [r0]
-	bl func_0201879c
+	bl World_RemoveBounds
 	adds r0, r4, #0
-	bl func_0200e544
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -5701,7 +5701,7 @@ func_0200ebb4: @ 0x0200ebb4
 func_0200ebcc: @ 0x0200ebcc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0200ebf4 @ =0x020938b4
 	movs r1, #0
 	str r0, [r4]
@@ -5727,7 +5727,7 @@ data_0200ebf8: @ 0x0200ebf8
 func_0200ebfc: @ 0x0200ebfc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -5735,7 +5735,7 @@ func_0200ebfc: @ 0x0200ebfc
 func_0200ec08: @ 0x0200ec08
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -5746,7 +5746,7 @@ func_0200ec08: @ 0x0200ec08
 func_0200ec1c: @ 0x0200ec1c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -5894,11 +5894,11 @@ func_0200ed20: @ 0x0200ed20
 	strb r2, [r1]
 	bx lr
 
-	thumb_func_start func_0200ed30
-func_0200ed30: @ 0x0200ed30
+	thumb_func_start ObjectManager_Dtor
+ObjectManager_Dtor: @ 0x0200ed30
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	bl func_0200f108
 	adds r0, r4, #0
@@ -5982,7 +5982,7 @@ func_0200ed68: @ 0x0200ed68
 .L0200edc2:
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl func_0200ef80
+	bl ObjectManager_Remove
 	cmp r4, #0
 	beq .L0200ede6
 	adds r0, r4, #0
@@ -6022,7 +6022,7 @@ ObjectManager_SpawnInternal: @ 0x0200edf4
 	ldr r2, [sp, #0x20]
 	adds r1, r6, #0
 	adds r3, r7, #0
-	bl func_0200e5ac
+	bl Object_SetIdentity
 	ldr r1, [sp]
 	ldr r2, [sp, #0x18]
 	ldr r3, [sp, #0x1c]
@@ -6187,8 +6187,8 @@ ObjectManager_Add: @ 0x0200ef1c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200ef58
-func_0200ef58: @ 0x0200ef58
+	thumb_func_start ObjectManager_DeleteAll
+ObjectManager_DeleteAll: @ 0x0200ef58
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r5, [r4]
@@ -6197,7 +6197,7 @@ func_0200ef58: @ 0x0200ef58
 .L0200ef62:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl func_0200ef80
+	bl ObjectManager_Remove
 	cmp r5, #0
 	beq .L0200ef76
 	adds r0, r5, #0
@@ -6212,8 +6212,8 @@ func_0200ef58: @ 0x0200ef58
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200ef80
-func_0200ef80: @ 0x0200ef80
+	thumb_func_start ObjectManager_Remove
+ObjectManager_Remove: @ 0x0200ef80
 	ldr r2, [r1, #0x10]
 	cmp r2, #8
 	bhs .L0200ef8e
@@ -6228,8 +6228,8 @@ func_0200ef80: @ 0x0200ef80
 data_0200ef94: @ 0x0200ef94
 	.word func_0200f0c4
 
-	thumb_func_start func_0200ef98
-func_0200ef98: @ 0x0200ef98
+	thumb_func_start ObjectManager_FindByHandle
+ObjectManager_FindByHandle: @ 0x0200ef98
 	str r1, [r0, #0x10]
 	ldr r3, [r0]
 	str r3, [r0, #0xc]
@@ -6743,7 +6743,7 @@ func_0200f2b8: @ 0x0200f2b8
 func_0200f2c4: @ 0x0200f2c4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0200f2e8 @ =0x0209394c
 	movs r1, #3
 	str r0, [r4]
@@ -6946,7 +6946,7 @@ func_0200f444: @ 0x0200f444
 func_0200f468: @ 0x0200f468
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -6954,7 +6954,7 @@ func_0200f468: @ 0x0200f468
 func_0200f474: @ 0x0200f474
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -7062,7 +7062,7 @@ func_0200f4c8: @ 0x0200f4c8
 func_0200f544: @ 0x0200f544
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -7070,7 +7070,7 @@ func_0200f544: @ 0x0200f544
 func_0200f550: @ 0x0200f550
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -7121,7 +7121,7 @@ func_0200f598: @ 0x0200f598
 func_0200f5a4: @ 0x0200f5a4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_0200f620 @ =0x0209394c
 	str r0, [r4]
 	ldr r0, data_0200f624 @ =0x02093978
@@ -7222,7 +7222,7 @@ func_0200f638: @ 0x0200f638
 	ldr r2, [r2, #0x48]
 	blx r2
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -7266,7 +7266,7 @@ func_0200f68c: @ 0x0200f68c
 	ldr r2, [r2, #0x48]
 	blx r2
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -7311,7 +7311,7 @@ func_0200f6e4: @ 0x0200f6e4
 	ldr r2, [r2, #0x48]
 	blx r2
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46

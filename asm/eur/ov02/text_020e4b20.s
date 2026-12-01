@@ -3488,7 +3488,7 @@ ov02_func_020e6b38: @ 0x020e6b38
 	beq .Lov02_020e6cd2
 .Lov02_020e6cb6:
 	movs r6, #2
-	bl func_020448a0
+	bl Sound_PlaySelect1
 	adds r0, r5, #0
 	bl ov02_func_020e6fcc
 	ldr r0, ov02_data_020e6ed0 @ =0x0000056c
@@ -3525,7 +3525,7 @@ ov02_func_020e6b38: @ 0x020e6b38
 	cmp r0, r4
 	bne .Lov02_020e6d0c
 	movs r6, #3
-	bl func_020448a0
+	bl Sound_PlaySelect1
 	b .Lov02_020e6f94
 .Lov02_020e6d0c:
 	adds r0, r5, #0

@@ -1626,7 +1626,7 @@ func_0206d698: @ 0x0206d698
 	adds r0, r4, #0
 	adds r1, r5, #0
 	movs r2, #0x30
-	blx func_01ffc250
+	blx Mem_Copy32
 	ldr r0, [r5, #0x18]
 	cmp r0, #0
 	bne .L0206d6b4

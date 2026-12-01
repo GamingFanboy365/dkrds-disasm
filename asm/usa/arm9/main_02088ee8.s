@@ -60,8 +60,8 @@ _ffix: @ 0x02088f6c
 	add r0, r0, #0x80000000
 	bx lr
 
-	arm_func_start func_02088fa0
-func_02088fa0: @ 0x02088fa0
+	arm_func_start _fflt
+_fflt: @ 0x02088fa0
 	ands r2, r0, #0x80000000
 	rsbmi r0, r0, #0
 	cmp r0, #0
@@ -222,8 +222,8 @@ _fmul: @ 0x02088fe8
 	bx lr
 	.word 0xe0200001, 0xe0201001, 0xe0200001
 
-	arm_func_start func_020891d4
-func_020891d4: @ 0x020891d4
+	arm_func_start _fsub
+_fsub: @ 0x020891d4
 	eors r2, r0, r1
 	eormi r1, r1, #0x80000000
 	bmi .L02088564
@@ -534,8 +534,8 @@ _ll_sdiv: @ 0x0208945c
 	pop {r4, r5, r6, r7, fp, ip, lr}
 	bx lr
 
-	arm_func_start func_0208960c
-func_0208960c: @ 0x0208960c
+	arm_func_start _ll_udiv
+_ll_udiv: @ 0x0208960c
 	push {r4, r5, r6, r7, fp, ip, lr}
 	mov r4, #0
 	b .L02089620
@@ -2793,7 +2793,7 @@ data_0208b3f0: @ 0x0208b3f0
 	.word func_020807f4, 0x0000008b, 0x00100180, func_02080880
 	.word 0x00000011, 0x00100080, func_020808c8, 0x00000011
 	.word 0x00100080, func_020808d8, 0x00000057, 0x00300f80
-	.word func_02080930, 0x00000051, 0x00400f80, func_020809d4
+	.word func_02080930, 0x00000051, 0x00400f80, memset
 	.word 0x0000000d, 0x00100180, func_02080e68, 0x000001ad
 	.word 0x00900fa0, func_02081014, 0x00000215, 0x00a00fa0
 	.word func_02081228, 0x00000338, data_0208b2ec, func_02081618

@@ -5101,7 +5101,7 @@ func_0205b210: @ 0x0205b210
 	adds3 r0, r0, 4
 	movs r2, #3
 	movs r3, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	stm r5!, {r0}
 	ldr r0, [sp, #8]
 	adds3 r4, r4, 3
@@ -5170,7 +5170,7 @@ func_0205b284: @ 0x0205b284
 	str r0, [r5, #4]
 	adds r0, r7, #4
 	movs r3, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	adds r1, r0, #0
 	add r0, sp, #0xc
 	add r2, sp, #4
@@ -7735,7 +7735,7 @@ func_0205c8b4: @ 0x0205c8b4
 func_0205c8b8: @ 0x0205c8b8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e4f4
+	bl ObjectBase_Ctor
 	ldr r0, data_0205c908 @ =0x020f9550
 	movs r1, #0
 	str r0, [r4]
@@ -7783,7 +7783,7 @@ data_0205c910: @ 0x0205c910
 func_0205c914: @ 0x0205c914
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e4f4
+	bl ObjectBase_Ctor
 	ldr r0, data_0205c964 @ =0x020f9550
 	movs r1, #0
 	str r0, [r4]
@@ -7831,7 +7831,7 @@ data_0205c96c: @ 0x0205c96c
 func_0205c970: @ 0x0205c970
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e4f4
+	bl ObjectBase_Ctor
 	ldr r0, data_0205c9c8 @ =0x020f9550
 	movs r1, #0
 	str r0, [r4]
@@ -8072,7 +8072,7 @@ data_0205cb24: @ 0x0205cb24
 HomingMissile_Ctor: @ 0x0205cb28
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e4f4
+	bl ObjectBase_Ctor
 	ldr r0, data_0205cb40 @ =0x02098120
 	str r0, [r4]
 	adds r0, r4, #0

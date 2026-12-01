@@ -192,7 +192,7 @@ ov01_func_020ecd24: @ 0x020ecd24
 	movs r0, #0xf6
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl func_02011e48
@@ -268,7 +268,7 @@ ov01_func_020ecdcc: @ 0x020ecdcc
 	movs r0, #0xf6
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl func_02011e48
@@ -402,7 +402,7 @@ ov01_func_020eced8: @ 0x020eced8
 	ldr r4, [r0]
 	adds r4, #0x34
 	ldr r0, [r4, #4]
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	ldr r0, ov01_data_020ed0c4 @ =0xffffb000
 	blx FX_Mul
@@ -410,7 +410,7 @@ ov01_func_020eced8: @ 0x020eced8
 	movs r0, #0
 	str r0, [sp, #0x1c]
 	ldr r0, [r4, #4]
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r1, r0, #0
 	ldr r0, ov01_data_020ed0c4 @ =0xffffb000
 	blx FX_Mul
@@ -2903,10 +2903,10 @@ ov01_func_020ee298: @ 0x020ee298
 	movs r0, #0
 	str r0, [r5, #0x4c]
 	adds r0, r4, #0
-	blx func_01ffc288
+	blx Math_Sin
 	str r0, [r5, #0x48]
 	adds r0, r4, #0
-	blx func_01ffc2c0
+	blx Math_Cos
 	str r0, [r5, #0x50]
 	pop {r3, r4, r5, pc}
 
@@ -6692,7 +6692,7 @@ ov01_func_020eff98: @ 0x020eff98
 	movs r1, #0xec
 	ldr r0, [r0]
 	adds r0, #0x44
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	movs r1, #0
 	bl func_02050038
 	movs r0, #1
@@ -6970,7 +6970,7 @@ ov01_func_020f0228: @ 0x020f0228
 	ldr r0, ov01_data_020f025c @ =0x027e0ba4
 	movs r1, #0x5d
 	ldr r0, [r0]
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	str r0, [r4, #0x6c]
 	ldr r0, ov01_data_020f0260 @ =0x027e0c48
 	movs r1, #0
@@ -7379,18 +7379,18 @@ ov01_func_020f053c: @ 0x020f053c
 	beq .Lov01_020f05fa
 	ldr r0, ov01_data_020f06f8 @ =0xffff1000
 	str r0, [r4, #0x70]
-	blx func_0208a6a0
+	blx _fflt
 	ldr r1, ov01_data_020f06fc @ =0x45800000
-	blx func_0208a230
+	blx _fdiv
 	blx _ffix
 	adds r2, r0, #0
 	ldr r0, ov01_data_020f0700 @ =0x04000050
 	movs r1, #0x1f
 	bl func_020721c8
 	ldr r0, [r4, #0x70]
-	blx func_0208a6a0
+	blx _fflt
 	ldr r1, ov01_data_020f06fc @ =0x45800000
-	blx func_0208a230
+	blx _fdiv
 	blx _ffix
 	adds r2, r0, #0
 	ldr r0, ov01_data_020f0704 @ =0x04001050
@@ -7473,17 +7473,17 @@ ov01_func_020f053c: @ 0x020f053c
 	str r0, [r4, #0x70]
 .Lov01_020f060e:
 	ldr r0, [r4, #0x70]
-	blx func_0208a6a0
+	blx _fflt
 	ldr r1, ov01_data_020f06fc @ =0x45800000
-	blx func_0208a230
+	blx _fdiv
 	blx _ffix
 	adds r1, r0, #0
 	ldr r0, ov01_data_020f0700 @ =0x04000050
 	bl func_02072218
 	ldr r0, [r4, #0x70]
-	blx func_0208a6a0
+	blx _fflt
 	ldr r1, ov01_data_020f06fc @ =0x45800000
-	blx func_0208a230
+	blx _fdiv
 	blx _ffix
 	adds r1, r0, #0
 	ldr r0, ov01_data_020f0704 @ =0x04001050
@@ -8134,7 +8134,7 @@ ov01_func_020f09f0: @ 0x020f09f0
 	ldr r0, ov01_data_020f0c28 @ =0x027e0ba4
 	movs r1, #0x73
 	ldr r0, [r0]
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	ldr r3, [r4, #0x68]
 	adds r5, r0, #0
 	cmp r3, #0

@@ -393,7 +393,7 @@ ov07_func_021089e4: @ 0x021089e4
 	bl Sound_PlayButton3
 	pop {r3, pc}
 .Lov07_021089f8:
-	bl func_020448a0
+	bl Sound_PlaySelect1
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 ov07_data_02108a00: @ 0x02108a00
@@ -3687,7 +3687,7 @@ ov07_func_0210a43c: @ 0x0210a43c
 	bl Sound_PlayButton3
 	pop {r3, pc}
 .Lov07_0210a450:
-	bl func_020448a0
+	bl Sound_PlaySelect1
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 ov07_data_0210a458: @ 0x0210a458
@@ -6489,7 +6489,7 @@ ov07_func_0210b794: @ 0x0210b794
 .Lov07_0210ba1c:
 	cmp r7, #0
 	beq .Lov07_0210ba32
-	bl func_020448a0
+	bl Sound_PlaySelect1
 	adds r0, r4, #0
 	bl ov07_func_0210bb30
 	ldr r0, ov07_data_0210bb2c @ =0x027e0c28

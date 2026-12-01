@@ -1147,7 +1147,7 @@ func_02044d20: @ 0x02044d20
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x3c
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	adds r4, #0x28
 	adds r0, r4, #0
 	movs r1, #1
@@ -1186,7 +1186,7 @@ func_02044d38: @ 0x02044d38
 	bl func_020459bc
 	adds r0, r4, #0
 	adds r0, #0x3c
-	bl func_0200ed30
+	bl ObjectManager_Dtor
 	adds r0, r4, #0
 	adds r0, #0x28
 	bl func_02013eec
@@ -1231,7 +1231,7 @@ func_02044da4: @ 0x02044da4
 	bl func_020459bc
 	adds r0, r4, #0
 	adds r0, #0x3c
-	bl func_0200ed30
+	bl ObjectManager_Dtor
 	adds r0, r4, #0
 	adds r0, #0x28
 	bl func_02013eec
@@ -1277,7 +1277,7 @@ func_02044e14: @ 0x02044e14
 	bl func_020459bc
 	adds r0, r4, #0
 	adds r0, #0x3c
-	bl func_0200ed30
+	bl ObjectManager_Dtor
 	adds r0, r4, #0
 	adds r0, #0x28
 	bl func_02013eec
@@ -3998,7 +3998,7 @@ func_020466ac: @ 0x020466ac
 	adds r0, #0x58
 	bl func_0201e2d4
 	adds r0, r4, #0
-	bl func_0200e544
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_020466d4: @ 0x020466d4
@@ -4019,7 +4019,7 @@ func_020466d8: @ 0x020466d8
 	adds r0, #0x58
 	bl func_0201e2d4
 	adds r0, r4, #0
-	bl func_0200e544
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -7831,7 +7831,7 @@ func_020483fc: @ 0x020483fc
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	ldr r2, data_02048524 @ =0x00000333
-	blx func_01ffb20c
+	blx Math_LerpToward
 	movs r1, #0x43
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -7842,7 +7842,7 @@ func_020483fc: @ 0x020483fc
 	ldr r0, [r4, r0]
 	ldr r2, data_02048524 @ =0x00000333
 	movs r1, #0
-	blx func_01ffb20c
+	blx Math_LerpToward
 	movs r1, #0x43
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -7873,7 +7873,7 @@ func_020483fc: @ 0x020483fc
 	ldr r0, [r0]
 	rsbs r1, r1, #0
 	adds r2, #0x8e
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	adds r1, r4, #0
 	adds r1, #0x94
 	str r0, [r1]
@@ -7909,7 +7909,7 @@ func_020483fc: @ 0x020483fc
 	bne .L020484d4
 	movs r2, #0x11
 	lsls r2, r2, #4
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	adds r1, r4, #0
 	adds r1, #0x90
 	str r0, [r1]

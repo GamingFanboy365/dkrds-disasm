@@ -220,17 +220,17 @@ Anim_SamplePose: @ 0x01ff821c
 	ldr r0, [r6, #0xc]
 	ldr r1, [r5, #0xc]
 	mov r2, r7
-	bl func_01ffb12c
+	bl Math_LerpAngle
 	str r0, [sp, #0x2c]
 	ldr r0, [r6, #0x10]
 	ldr r1, [r5, #0x10]
 	mov r2, r7
-	bl func_01ffb12c
+	bl Math_LerpAngle
 	str r0, [sp, #0x30]
 	ldr r0, [r6, #0x14]
 	ldr r1, [r5, #0x14]
 	mov r2, r7
-	bl func_01ffb12c
+	bl Math_LerpAngle
 	str r0, [sp, #0x34]
 	mov r0, #0
 	str r0, [sp]
@@ -1468,7 +1468,7 @@ func_01ff94cc: @ 0x01ff94cc
 	str r7, [sp, #0x64]
 	str r1, [sp, #0x68]
 	str r4, [sp, #0x78]
-	bl func_01ffbeec
+	bl VEC_Zero
 	mov r0, #0
 	strh r0, [sl, #6]
 	add r3, sp, #0x7c
@@ -3549,8 +3549,8 @@ Object_GetMatrix: @ 0x01ffb110
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	arm_func_start func_01ffb12c
-func_01ffb12c: @ 0x01ffb12c
+	arm_func_start Math_LerpAngle
+Math_LerpAngle: @ 0x01ffb12c
 	mvn r3, #0
 	and r0, r0, r3, lsr #12
 	and r1, r1, r3, lsr #12
@@ -3624,8 +3624,8 @@ data_01ffb204: @ 0x01ffb204
 data_01ffb208: @ 0x01ffb208
 	.word func_01ffb160
 
-	arm_func_start func_01ffb20c
-func_01ffb20c: @ 0x01ffb20c
+	arm_func_start Math_LerpToward
+Math_LerpToward: @ 0x01ffb20c
 	push {r4, r5}
 	sub r3, r1, r0
 	smull r4, r5, r3, r2
@@ -4556,8 +4556,8 @@ func_01ffbedc: @ 0x01ffbedc
 	str r1, [r0, #8]
 	bx lr
 
-	arm_func_start func_01ffbeec
-func_01ffbeec: @ 0x01ffbeec
+	arm_func_start VEC_Zero
+VEC_Zero: @ 0x01ffbeec
 	mov r1, #0
 	str r1, [r0]
 	str r1, [r0, #4]

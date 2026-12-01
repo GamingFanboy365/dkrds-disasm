@@ -239,7 +239,7 @@ ov02_func_020ea4f8: @ 0x020ea4f8
 	ldr r0, [r4, #0x20]
 	ldr r2, ov02_data_020ea51c @ =0x00000333
 	subs3 r1, r1, 1
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r4, #0x20]
 	movs r2, #0x32
 	ldr r0, [r4, #0x48]
@@ -256,7 +256,7 @@ ov02_data_020ea51c: @ 0x020ea51c
 ov02_func_020ea520: @ 0x020ea520
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e544
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -264,7 +264,7 @@ ov02_func_020ea520: @ 0x020ea520
 ov02_func_020ea52c: @ 0x020ea52c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e544
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -418,7 +418,7 @@ ov02_func_020ea654: @ 0x020ea654
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -439,7 +439,7 @@ ov02_func_020ea67c: @ 0x020ea67c
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -495,7 +495,7 @@ ov02_func_020ea6e0: @ 0x020ea6e0
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -516,7 +516,7 @@ ov02_func_020ea708: @ 0x020ea708
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -635,7 +635,7 @@ ov02_func_020ea7dc: @ 0x020ea7dc
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -656,7 +656,7 @@ ov02_func_020ea804: @ 0x020ea804
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -1111,7 +1111,7 @@ ov02_func_020eab88: @ 0x020eab88
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -1132,7 +1132,7 @@ ov02_func_020eabb0: @ 0x020eabb0
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -1290,7 +1290,7 @@ ov02_func_020eacc4: @ 0x020eacc4
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 ov02_data_020eacf8: @ 0x020eacf8
@@ -1321,7 +1321,7 @@ ov02_func_020ead00: @ 0x020ead00
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -1355,7 +1355,7 @@ ov02_func_020ead44: @ 0x020ead44
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 
 	thumb_func_start ov02_func_020ead74
 ov02_func_020ead74: @ 0x020ead74
@@ -4388,13 +4388,13 @@ ov02_func_020ecf78: @ 0x020ecf78
 	movs r1, #3
 	movs r2, #5
 	movs r3, #0
-	blx func_0201a920
+	blx Bits_ReadAt
 	movs r1, #0
 	adds r6, r0, #0
 	adds r0, r4, #1
 	movs r2, #3
 	adds r3, r1, #0
-	blx func_0201a920
+	blx Bits_ReadAt
 	ldr r1, ov02_data_020ecfdc @ =0x00004948
 	adds r3, r0, #0
 	adds r2, r5, r1
@@ -4409,13 +4409,13 @@ ov02_func_020ecf78: @ 0x020ecf78
 	movs r1, #3
 	movs r2, #5
 	movs r3, #0
-	blx func_0201a920
+	blx Bits_ReadAt
 	movs r1, #0
 	adds r6, r0, #0
 	adds r0, r4, #1
 	movs r2, #3
 	adds r3, r1, #0
-	blx func_0201a920
+	blx Bits_ReadAt
 	ldr r1, ov02_data_020ecfe0 @ =0x00005948
 	lsls r2, r0, #2
 	adds r3, r5, r1

@@ -1583,7 +1583,7 @@ ov02_func_020f5940: @ 0x020f5940
 	str r1, [r4, r0]
 	ldr r0, ov02_data_020f5a24 @ =0x027e0ba4
 	ldr r0, [r0]
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x28
 	movs r1, #1
@@ -1641,7 +1641,7 @@ ov02_func_020f5940: @ 0x020f5940
 	str r1, [r4, r0]
 	ldr r0, ov02_data_020f5a24 @ =0x027e0ba4
 	ldr r0, [r0]
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	adds r4, #0x28
 	adds r0, r4, #0
 	movs r1, #1
@@ -4150,7 +4150,7 @@ ov02_func_020f6da0: @ 0x020f6da0
 	movs r0, #0x57
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
-	blx func_01ffc2c0
+	blx Math_Cos
 	movs r1, #0xf6
 	blx FX_Mul
 	movs r1, #1
@@ -4947,7 +4947,7 @@ ov02_func_020f737c: @ 0x020f737c
 	bl ov02_func_020f73b8
 	cmp r0, #0
 	beq .Lov02_020f7398
-	bl func_020448a0
+	bl Sound_PlaySelect1
 	ldr r3, ov02_data_020f73b0 @ =0x0210397c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -6943,7 +6943,7 @@ ov02_func_020f80ac: @ 0x020f80ac
 	cmp r0, #0
 	beq .Lov02_020f8340
 	movs r6, #1
-	bl func_020448a0
+	bl Sound_PlaySelect1
 .Lov02_020f8340:
 	movs r0, #0x5a
 	lsls r0, r0, #4
@@ -6969,7 +6969,7 @@ ov02_func_020f80ac: @ 0x020f80ac
 	cmp r0, #0
 	beq .Lov02_020f8378
 	movs r7, #1
-	bl func_020448a0
+	bl Sound_PlaySelect1
 	b .Lov02_020f837a
 .Lov02_020f8378:
 	movs r4, #1
@@ -6981,7 +6981,7 @@ ov02_func_020f80ac: @ 0x020f80ac
 	tst r1, r0
 	beq .Lov02_020f838c
 	adds r6, r0, #0
-	bl func_020448a0
+	bl Sound_PlaySelect1
 .Lov02_020f838c:
 	cmp r6, #0
 	beq .Lov02_020f8396
@@ -7311,7 +7311,7 @@ ov02_func_020f84ac: @ 0x020f84ac
 	cmp r0, #0
 	beq .Lov02_020f863e
 	movs r6, #1
-	bl func_020448a0
+	bl Sound_PlaySelect1
 .Lov02_020f863e:
 	movs r0, #0x5a
 	lsls r0, r0, #4
@@ -7348,7 +7348,7 @@ ov02_func_020f84ac: @ 0x020f84ac
 	tst r1, r0
 	beq .Lov02_020f8688
 	adds r6, r0, #0
-	bl func_020448a0
+	bl Sound_PlaySelect1
 .Lov02_020f8688:
 	cmp r6, #0
 	beq .Lov02_020f8696
@@ -7592,7 +7592,7 @@ ov02_func_020f87f4: @ 0x020f87f4
 	movs r1, #0
 	str r1, [r5, r0]
 .Lov02_020f8876:
-	bl func_020448a0
+	bl Sound_PlaySelect1
 	adds r0, r5, #0
 	movs r1, #1
 	bl ov02_func_020f6ba0

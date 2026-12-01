@@ -2106,7 +2106,7 @@ func_02065a74: @ 0x02065a74
 	adds r0, r0, r6
 	add r1, sp, #0
 	adds r2, r7, #0
-	bl func_02080a18
+	bl memcmp
 	cmp r0, #0
 	beq .L02065bd8
 	movs r1, #9
@@ -2193,7 +2193,7 @@ func_02065c38: @ 0x02065c38
 	adds r0, r4, #0
 	add r1, sp, #0
 	movs r2, #0x10
-	bl func_02080a18
+	bl memcmp
 	cmp r0, #0
 	beq .L02065c82
 	movs r1, #9
@@ -2224,7 +2224,7 @@ func_02065c38: @ 0x02065c38
 	adds r0, r4, #0
 	add r1, sp, #0
 	movs r2, #0x14
-	bl func_02080a18
+	bl memcmp
 	cmp r0, #0
 	beq .L02065cc6
 	movs r1, #9
@@ -3125,7 +3125,7 @@ func_020663b0: @ 0x020663b0
 	adds r0, #0x74
 	adds r1, r4, #0
 	movs r2, #0x20
-	bl func_02080a18
+	bl memcmp
 	cmp r0, #0
 	bne .L020663f4
 	movs r1, #1
@@ -3748,7 +3748,7 @@ func_02066790: @ 0x02066790
 	adds r0, r6, r0
 	adds r1, r4, r1
 	subs r1, r1, r2
-	bl func_02080a18
+	bl memcmp
 	cmp r0, #0
 	beq .L020668a2
 .L0206689e:
@@ -3993,7 +3993,7 @@ func_02066d7c: @ 0x02066d7c
 	ldr r0, [r4]
 	ldr r0, [r0]
 	adds r1, r7, #0
-	bl func_02083140
+	bl strcmp
 	cmp r0, #0
 	bne .L02066dae
 	lsls r1, r5, #2
@@ -4143,7 +4143,7 @@ func_02066e80: @ 0x02066e80
 	adds r1, r6, #0
 	adds r1, #0x74
 	adds r2, r7, #0
-	bl func_02080a18
+	bl memcmp
 	cmp r0, #0
 	bne .L02066eb4
 	movs r0, #0
@@ -4355,7 +4355,7 @@ func_02067004: @ 0x02067004
 	adds r1, r6, #0
 	adds r1, #0x74
 	adds r2, r7, #0
-	bl func_02080a18
+	bl memcmp
 	cmp r0, #0
 	bne .L0206705a
 	adds r4, #0x20
@@ -6474,7 +6474,7 @@ func_02068000: @ 0x02068000
 	adds r0, r5, #0
 	adds r1, r5, r7
 	ldr r2, [sp, #4]
-	bl func_0208099c
+	bl memmove
 	lsls r0, r4, #1
 	adds r0, r5, r0
 	subs r0, r0, r7
@@ -6883,7 +6883,7 @@ func_020682b0: @ 0x020682b0
 	adds3 r0, r0, 2
 	ldr r1, [sp, #0x1c]
 	ldr r2, [sp, #0x20]
-	bl func_0208099c
+	bl memmove
 	ldr r0, [sp, #0x24]
 	subs3 r0, r0, 6
 	ldrh r0, [r0]
@@ -6913,7 +6913,7 @@ func_020682b0: @ 0x020682b0
 	adcs r1, r2
 	ldr r2, [sp, #0x14]
 	ldr r3, [sp, #0x18]
-	blx func_0208960c
+	blx _ll_udiv
 	adds r4, r0, #0
 	ldr r0, data_0206845c @ =0x0000ffff
 	cmp r4, r0

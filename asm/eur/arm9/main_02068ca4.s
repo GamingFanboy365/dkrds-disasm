@@ -1408,7 +1408,7 @@ func_020696f0: @ 0x020696f0
 	adds r0, r5, #0
 	adds r1, r5, r7
 	ldr r2, [sp, #4]
-	bl func_0208209c
+	bl memmove
 	lsls r0, r4, #1
 	adds r0, r5, r0
 	subs r0, r0, r7
@@ -1817,7 +1817,7 @@ func_020699a0: @ 0x020699a0
 	adds3 r0, r0, 2
 	ldr r1, [sp, #0x1c]
 	ldr r2, [sp, #0x20]
-	bl func_0208209c
+	bl memmove
 	ldr r0, [sp, #0x24]
 	subs3 r0, r0, 6
 	ldrh r0, [r0]
@@ -1847,7 +1847,7 @@ func_020699a0: @ 0x020699a0
 	adcs r1, r2
 	ldr r2, [sp, #0x14]
 	ldr r3, [sp, #0x18]
-	blx func_0208ad0c
+	blx _ll_udiv
 	adds r4, r0, #0
 	ldr r0, data_02069b4c @ =0x0000ffff
 	cmp r4, r0

@@ -2399,7 +2399,7 @@ ov01_func_020f40cc: @ 0x020f40cc
 	adds r2, #0x84
 	str r0, [r5, r2]
 	adds r0, r7, #0
-	blx func_01ffbeec
+	blx VEC_Zero
 	ldr r0, ov01_data_020f4374 @ =0x027e0bc8
 	ldr r0, [r0]
 	bl ov01_func_020e3308
@@ -2792,7 +2792,7 @@ ov01_func_020f4508: @ 0x020f4508
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl func_02011e54
@@ -2803,7 +2803,7 @@ ov01_func_020f4508: @ 0x020f4508
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ed30
+	bl ObjectManager_Dtor
 	adds r0, r4, #0
 	bl func_0200fa88
 	adds r0, r4, #0
@@ -2840,7 +2840,7 @@ ov01_func_020f4570: @ 0x020f4570
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl func_02011e54
@@ -2851,7 +2851,7 @@ ov01_func_020f4570: @ 0x020f4570
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ed30
+	bl ObjectManager_Dtor
 	adds r0, r4, #0
 	bl func_0200fa88
 	adds r0, r4, #0
@@ -4206,7 +4206,7 @@ ov01_func_020f4f98: @ 0x020f4f98
 	movs r0, #0x2e
 	lsls r0, r0, #4
 	adds r0, r5, r0
-	blx func_01ffbeec
+	blx VEC_Zero
 	b .Lov01_020f5062
 .Lov01_020f504e:
 	movs r1, #0x2e
@@ -5423,7 +5423,7 @@ ov01_func_020f5974: @ 0x020f5974
 	adds r3, r2, #0
 	bl AnimPlayer_PlayId
 	ldr r0, [r4, #0x40]
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	adds r0, r5, #0
 	blx FX_Mul
@@ -5432,7 +5432,7 @@ ov01_func_020f5974: @ 0x020f5974
 	lsls r0, r0, #2
 	str r1, [r4, r0]
 	ldr r0, [r4, #0x40]
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r1, r0, #0
 	adds r0, r5, #0
 	blx FX_Mul

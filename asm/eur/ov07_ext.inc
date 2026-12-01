@@ -19,7 +19,7 @@
 	.thumb_set func_02005360, 0x02005361
 	.thumb_set Object_Destroy, 0x0200e57d
 	.thumb_set Object_Spawn, 0x0200eee1
-	.thumb_set func_0200ef4c, 0x0200ef4d
+	.thumb_set ObjectManager_DeleteAll, 0x0200ef4d
 	.set Math_Clamp, 0x0200feb8
 	.type Math_Clamp, %function
 	.thumb_set Math_PointInRect, 0x020105e1
@@ -129,7 +129,7 @@
 	.thumb_set func_020445a4, 0x020445a5
 	.thumb_set func_02044868, 0x02044869
 	.thumb_set Sound_PlayPress, 0x02044889
-	.thumb_set func_020448a0, 0x020448a1
+	.thumb_set Sound_PlaySelect1, 0x020448a1
 	.thumb_set Sound_PlayButton3, 0x020448b9
 	.thumb_set func_020448cc, 0x020448cd
 	.thumb_set func_020448e0, 0x020448e1

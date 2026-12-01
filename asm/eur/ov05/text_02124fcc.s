@@ -5500,7 +5500,7 @@ ov05_func_02127ed8: @ 0x02127ed8
 	ldr r0, ov05_data_02127f40 @ =0x02141f54
 	add r1, sp, #4
 	movs r2, #0xc
-	blx func_01ffc250
+	blx Mem_Copy32
 	movs r0, #0
 	add r1, sp, #0
 	bl ov05_func_0211eb78

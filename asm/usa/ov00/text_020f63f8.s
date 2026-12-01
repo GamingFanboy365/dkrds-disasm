@@ -10,7 +10,7 @@ ov00_func_020f63f8: @ 0x020f63f8
 ov00_func_020f63fc: @ 0x020f63fc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -18,7 +18,7 @@ ov00_func_020f63fc: @ 0x020f63fc
 ov00_func_020f6408: @ 0x020f6408
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0

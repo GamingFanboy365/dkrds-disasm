@@ -1342,13 +1342,13 @@ func_02002024: @ 0x02002024
 	movs r1, #3
 	movs r2, #5
 	movs r3, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	movs r1, #0
 	adds r6, r0, #0
 	adds r0, r4, #1
 	movs r2, #3
 	adds r3, r1, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	ldr r1, data_02002088 @ =0x00004928
 	adds r3, r0, #0
 	adds r2, r5, r1
@@ -1363,13 +1363,13 @@ func_02002024: @ 0x02002024
 	movs r1, #3
 	movs r2, #5
 	movs r3, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	movs r1, #0
 	adds r6, r0, #0
 	adds r0, r4, #1
 	movs r2, #3
 	adds r3, r1, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	ldr r1, data_0200208c @ =0x00005928
 	lsls r2, r0, #2
 	adds r3, r5, r1

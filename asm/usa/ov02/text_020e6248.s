@@ -3090,7 +3090,7 @@ ov02_func_020e7d10: @ 0x020e7d10
 	bl func_02013f8c
 	ldr r0, ov02_data_020e7e10 @ =0x027e0bb4
 	ldr r0, [r0]
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	bl ov02_func_020e7eec
 	ldr r2, ov02_data_020e7e14 @ =0x00000624
@@ -4325,7 +4325,7 @@ ov02_func_020e86b8: @ 0x020e86b8
 	movs r1, #5
 	lsls r1, r1, #8
 	adds r6, r4, r1
-	blx func_01ffc288
+	blx Math_Sin
 	ldr r1, ov02_data_020e8a40 @ =0x0000019a
 	blx FX_Mul
 	adds r1, r0, #0
@@ -4359,7 +4359,7 @@ ov02_func_020e86b8: @ 0x020e86b8
 	beq .Lov02_020e8780
 	cmp r0, #0xa
 	beq .Lov02_020e8780
-	bl func_02044088
+	bl Sound_PlaySelect1
 .Lov02_020e8780:
 	bl func_01ffb060
 	cmp r0, #0
@@ -5053,7 +5053,7 @@ ov02_func_020e8ee4: @ 0x020e8ee4
 	beq .Lov02_020e8f3e
 	cmp r0, #0xa
 	beq .Lov02_020e8f3e
-	bl func_02044088
+	bl Sound_PlaySelect1
 .Lov02_020e8f3e:
 	ldr r0, ov02_data_020e90c8 @ =0x00000621
 	ldrb r1, [r4, r0]
@@ -5684,7 +5684,7 @@ ov02_func_020e93c4: @ 0x020e93c4
 	movs r0, #2
 	lsls r0, r0, #0x12
 	blx FX_Mul
-	blx func_01ffc288
+	blx Math_Sin
 	ldr r1, ov02_data_020e9460 @ =0x00000b33
 	blx FX_Mul
 	adds r1, r0, #0

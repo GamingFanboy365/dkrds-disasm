@@ -1505,7 +1505,7 @@ ov03_func_020ed74c: @ 0x020ed74c
 	movs r0, #0x91
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	blx func_01ffbeec
+	blx VEC_Zero
 	adds r0, r4, #0
 	bl ov03_func_020ed78c
 	ldr r2, ov03_data_020ed788 @ =0x0000091c
@@ -5415,7 +5415,7 @@ ov03_func_020ef39c: @ 0x020ef39c
 	ldrsh r0, [r4, r0]
 	movs r2, #1
 	lsls r2, r2, #0xa
-	blx func_01ffb20c
+	blx Math_LerpToward
 	adds r1, r4, #0
 	adds r1, #0x78
 	strh r0, [r1]
@@ -6695,13 +6695,13 @@ ov03_func_020efcd0: @ 0x020efcd0
 	str r2, [r4, r0]
 	ldr r0, [r4, r1]
 	rsbs r0, r0, #0
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r5, r0, #0
 	movs r0, #0xbb
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	rsbs r0, r0, #0
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	add r0, sp, #0x10
 	adds r2, r5, #0

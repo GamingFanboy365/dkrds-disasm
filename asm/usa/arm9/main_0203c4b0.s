@@ -8,7 +8,7 @@ func_0203c4b0: @ 0x0203c4b0
 	adds r4, r1, #0
 	adds r5, r0, #0
 	adds r0, r4, #0
-	blx func_01ffbeec
+	blx VEC_Zero
 	adds r0, r5, #0
 	adds r0, #0xc2
 	ldrb r0, [r0]
@@ -1211,7 +1211,7 @@ func_0203cdcc: @ 0x0203cdcc
 	str r0, [sp, #0xc]
 	adds r0, r1, #0
 	str r1, [sp, #4]
-	blx func_01ffbeec
+	blx VEC_Zero
 	movs r0, #1
 	movs r1, #0
 	add r2, sp, #0x20
@@ -1840,7 +1840,7 @@ data_0203d53c: @ 0x0203d53c
 func_0203d540: @ 0x0203d540
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e500
+	bl ObjectBase_Ctor
 	ldr r0, data_0203d558 @ =0x02098134
 	str r0, [r4]
 	movs r0, #0
@@ -1860,7 +1860,7 @@ func_0203d55c: @ 0x0203d55c
 	str r1, [r4]
 	bl func_0203d600
 	adds r0, r4, #0
-	bl func_0200e544
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -1875,7 +1875,7 @@ func_0203d578: @ 0x0203d578
 	str r1, [r4]
 	bl func_0203d600
 	adds r0, r4, #0
-	bl func_0200e544
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -2497,7 +2497,7 @@ func_0203da30: @ 0x0203da30
 .L0203da50:
 	ldr r1, [r5]
 	adds r0, r6, #0
-	bl func_0200ef98
+	bl ObjectManager_FindByHandle
 	adds r7, r0, #0
 	beq .L0203da72
 	ldr r0, [sp]
@@ -3081,7 +3081,7 @@ func_0203dfcc: @ 0x0203dfcc
 	bl func_02011e54
 .L0203dfe8:
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -3107,7 +3107,7 @@ func_0203dffc: @ 0x0203dffc
 	bl func_02011e54
 .L0203e018:
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -6258,7 +6258,7 @@ func_0203f734: @ 0x0203f734
 	cmp r0, #0
 	beq .L0203f794
 	movs r1, #0xec
-	bl func_0200ef98
+	bl ObjectManager_FindByHandle
 	adds r4, r0, #0
 	beq .L0203f794
 	ldr r5, data_0203f7a8 @ =0x020986a4
@@ -6399,7 +6399,7 @@ func_0203f800: @ 0x0203f800
 	pop {r3, r4, r5, pc}
 .L0203f850:
 	adds r0, r5, #0
-	blx func_01ffbeec
+	blx VEC_Zero
 	movs r0, #0
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46

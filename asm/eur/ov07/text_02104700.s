@@ -2972,7 +2972,7 @@ ov07_func_02105f58: @ 0x02105f58
 	bl func_020448cc
 	b .Lov07_0210606a
 .Lov07_0210603e:
-	bl func_020448a0
+	bl Sound_PlaySelect1
 	b .Lov07_0210606a
 .Lov07_02106044:
 	cmp r0, #0xff
@@ -6127,7 +6127,7 @@ ov07_func_02107f30: @ 0x02107f30
 	bl func_02056ec0
 	ldr r0, ov07_data_02107fb0 @ =0x027e0ba4
 	ldr r0, [r0]
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x38
 	bl func_020461d0

@@ -751,7 +751,7 @@ ov02_func_020ed260: @ 0x020ed260
 	ldr r0, [r4, #0x20]
 	ldr r2, ov02_data_020ed284 @ =0x00000333
 	subs3 r1, r1, 1
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r4, #0x20]
 	movs r2, #0x32
 	ldr r0, [r4, #0x48]
@@ -4906,13 +4906,13 @@ ov02_func_020efcfc: @ 0x020efcfc
 	movs r1, #3
 	movs r2, #5
 	movs r3, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	movs r1, #0
 	adds r6, r0, #0
 	adds r0, r4, #1
 	movs r2, #3
 	adds r3, r1, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	ldr r1, ov02_data_020efd60 @ =0x00004948
 	adds r3, r0, #0
 	adds r2, r5, r1
@@ -4927,13 +4927,13 @@ ov02_func_020efcfc: @ 0x020efcfc
 	movs r1, #3
 	movs r2, #5
 	movs r3, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	movs r1, #0
 	adds r6, r0, #0
 	adds r0, r4, #1
 	movs r2, #3
 	adds r3, r1, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	ldr r1, ov02_data_020efd64 @ =0x00005948
 	lsls r2, r0, #2
 	adds r3, r5, r1

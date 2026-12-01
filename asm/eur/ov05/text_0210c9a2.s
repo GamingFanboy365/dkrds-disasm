@@ -267,7 +267,7 @@ ov05_func_0210cb68: @ 0x0210cb68
 	ldr r1, ov05_data_0210cbf4 @ =0x02143d18
 	adds r0, r6, #0
 	movs r2, #4
-	bl func_02084900
+	bl strncmp
 	cmp r0, #0
 	beq .Lov05_0210cbac
 	ldr r2, ov05_data_0210cbf8 @ =0x02143d20
@@ -349,7 +349,7 @@ strzcpy: @ 0x0210cc00
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl func_020847e0
+	bl strncpy
 	adds r0, r5, r6
 	movs r1, #0
 	subs3 r0, r0, 1
@@ -382,7 +382,7 @@ ov05_func_0210cc54: @ 0x0210cc54
 	adds r0, r5, #0
 	movs r2, #7
 	ldr r4, [r6]
-	bl func_02084900
+	bl strncmp
 	cmp r0, #0
 	bne .Lov05_0210cccc
 	ldr r1, ov05_data_0210ccd8 @ =0x02143dc0
@@ -412,7 +412,7 @@ ov05_func_0210cc54: @ 0x0210cc54
 	beq .Lov05_0210ccc6
 	ldr r1, ov05_data_0210cce4 @ =0x02143dd4
 	adds r0, r5, #0
-	bl func_02084954
+	bl strstr
 	cmp r0, #0
 	beq .Lov05_0210ccb2
 	movs r0, #1
@@ -495,7 +495,7 @@ gpiValueForKey: @ 0x0210cce8
 	ldrsb r4, [r6, r0]
 	ldr r0, [sp]
 	adds r1, r6, #0
-	bl func_02084954
+	bl strstr
 	str r0, [sp, #4]
 	cmp r0, #0
 	bne .Lov05_0210cd4e
@@ -903,7 +903,7 @@ ov05_func_0210d014: @ 0x0210d014
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
 	ldm r3, {r2, r3}
-	blx func_02088e68
+	blx _dadd
 	bl ov05_func_0210d290
 	adds r1, r0, #0
 	adds r0, r4, #0
@@ -947,7 +947,7 @@ ov05_func_0210d074: @ 0x0210d074
 	adds r0, r2, #0
 	ldr r2, [r5]
 	ldr r3, [r5, #4]
-	blx func_020898a4
+	blx _dsub
 	bl ov05_func_0210d290
 	adds r1, r0, #0
 	adds r0, r4, #0
@@ -1071,10 +1071,10 @@ BucketConcat: @ 0x0210d180
 	blx ov05_func_0212f6e8
 	adds r5, r0, #0
 	adds r1, r7, #0
-	bl func_02084764
+	bl strcpy
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl func_02084818
+	bl strcat
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl ov05_func_0210d2c8
@@ -1126,7 +1126,7 @@ ov05_func_0210d1f0: @ 0x0210d1f0
 	adds r6, r0, #1
 	str r6, [r4, #8]
 	adds r0, r6, #0
-	blx func_02089310
+	blx _dflt
 	ldr r2, [r7]
 	ldr r3, [r7, #4]
 	blx _dmul
@@ -1134,11 +1134,11 @@ ov05_func_0210d1f0: @ 0x0210d1f0
 	adds r3, r1, #0
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
-	blx func_02088e68
+	blx _dadd
 	adds r7, r0, #0
 	adds r5, r1, #0
 	adds r0, r6, #0
-	blx func_02089310
+	blx _dflt
 	adds r2, r0, #0
 	adds r3, r1, #0
 	adds r0, r7, #0
@@ -1437,7 +1437,7 @@ ov05_func_0210d3d0: @ 0x0210d3d0
 	ldr r0, [r4, #0xc]
 	subs r2, r2, r5
 	adds r1, r0, r5
-	bl func_0208209c
+	bl memmove
 	ldr r0, [r4]
 	subs r0, r0, r5
 .Lov05_0210d478:
@@ -1515,13 +1515,13 @@ ov05_func_0210d4d0: @ 0x0210d4d0
 	eors r0, r3
 	str r0, [r2, #0x24]
 	add r0, sp, #0
-	bl func_02084818
+	bl strcat
 	ldr r1, ov05_data_0210d550 @ =0x02143f6c
 	add r0, sp, #0
-	bl func_02084818
+	bl strcat
 	adds r0, r4, #0
 	add r1, sp, #0
-	bl func_02084954
+	bl strstr
 	adds r4, r0, #0
 	bne .Lov05_0210d514
 	add sp, #0x100
@@ -1824,7 +1824,7 @@ ov05_func_0210d6f4: @ 0x0210d6f4
 	adds r4, r0, #0
 	ldr r1, ov05_data_0210d78c @ =0x02143fa4
 	adds r0, r5, #0
-	bl func_02084954
+	bl strstr
 	cmp r0, #0
 	bne .Lov05_0210d764
 	movs r4, #0
@@ -1914,7 +1914,7 @@ ov05_func_0210d800: @ 0x0210d800
 	strb r1, [r5, r4]
 	ldr r1, ov05_data_0210d880 @ =0x02143fb4
 	movs r2, #8
-	bl func_02084900
+	bl strncmp
 	cmp r0, #0
 	bne .Lov05_0210d820
 	adds r0, r5, #0
@@ -1925,7 +1925,7 @@ ov05_func_0210d800: @ 0x0210d800
 	ldr r1, ov05_data_0210d884 @ =0x02143fc0
 	adds r0, r5, #0
 	movs r2, #9
-	bl func_02084900
+	bl strncmp
 	cmp r0, #0
 	bne .Lov05_0210d838
 	adds r0, r5, #0
@@ -1936,7 +1936,7 @@ ov05_func_0210d800: @ 0x0210d800
 	ldr r1, ov05_data_0210d884 @ =0x02143fc0
 	adds r0, r5, #0
 	movs r2, #9
-	bl func_02084900
+	bl strncmp
 	cmp r0, #0
 	bne .Lov05_0210d850
 	adds r0, r5, #0
@@ -1947,7 +1947,7 @@ ov05_func_0210d800: @ 0x0210d800
 	ldr r1, ov05_data_0210d888 @ =0x02143fcc
 	adds r0, r5, #0
 	movs r2, #8
-	bl func_02084900
+	bl strncmp
 	cmp r0, #0
 	bne .Lov05_0210d868
 	adds r0, r5, #0
@@ -1958,7 +1958,7 @@ ov05_func_0210d800: @ 0x0210d800
 	ldr r1, ov05_data_0210d88c @ =0x02143fd8
 	adds r0, r5, #0
 	movs r2, #8
-	bl func_02084900
+	bl strncmp
 	cmp r0, #0
 	bne .Lov05_0210d87e
 	adds r0, r5, #0
@@ -2901,7 +2901,7 @@ gti2BufferWriteData: @ 0x0210def0
 	adds r2, r4, #0
 	adds r0, r1, r0
 	adds r1, r6, #0
-	bl func_02082080
+	bl memcpy
 	ldr r0, [r5, #8]
 	adds r0, r0, r4
 	str r0, [r5, #8]
@@ -2952,7 +2952,7 @@ gti2BufferShorten: @ 0x0210df48
 	subs r2, r2, r4
 	adds r1, r0, r6
 	subs r2, r2, r6
-	bl func_0208209c
+	bl memmove
 	ldr r0, [r5, #8]
 	subs r0, r0, r6
 	str r0, [r5, #8]
@@ -3803,7 +3803,7 @@ ov05_func_0210e56c: @ 0x0210e56c
 .Lov05_0210e59a:
 	ldr r1, [sp, #0x34]
 	ldr r2, [sp, #0x38]
-	bl func_02082080
+	bl memcpy
 	ldr r0, [sp, #0x38]
 	str r0, [r5, #0x3c]
 .Lov05_0210e5a6:
@@ -5731,7 +5731,7 @@ ov05_func_0210f358: @ 0x0210f358
 	ldr r1, ov05_data_0210f3b0 @ =0x021442d0
 	adds r0, r4, #0
 	movs r2, #4
-	bl func_02082118
+	bl memcmp
 	cmp r0, #0
 	beq .Lov05_0210f382
 	movs r0, #1
@@ -5881,7 +5881,7 @@ ov05_func_0210f444: @ 0x0210f444
 	ldr r1, ov05_data_0210f5e8 @ =0x021442d8
 	adds r0, r5, #0
 	movs r2, #2
-	bl func_02082118
+	bl memcmp
 	cmp r0, #0
 	bne .Lov05_0210f49a
 	movs r6, #1
@@ -5998,7 +5998,7 @@ ov05_func_0210f444: @ 0x0210f444
 	ldr r1, ov05_data_0210f5e8 @ =0x021442d8
 	adds r0, r5, #2
 	movs r2, #2
-	bl func_02082118
+	bl memcmp
 	cmp r0, #0
 	bne .Lov05_0210f576
 	adds3 r5, r5, 2
@@ -6738,7 +6738,7 @@ ov05_func_0210fad4: @ 0x0210fad4
 	ldr r1, ov05_data_0210fb6c @ =0x021442d8
 	adds r0, r7, #0
 	movs r2, #2
-	bl func_02082118
+	bl memcmp
 	cmp r0, #0
 	beq .Lov05_0210fb0a
 .Lov05_0210faf0:
@@ -7094,7 +7094,7 @@ ov05_func_0210fd28: @ 0x0210fd28
 .Lov05_0210fd6c:
 	movs r1, #0
 	movs r2, #0x44
-	bl func_020820d4
+	bl memset
 	movs r0, #0
 	mvns r0, r0
 	str r0, [r4]
@@ -7283,7 +7283,7 @@ ov05_func_0210fec8: @ 0x0210fec8
 	beq .Lov05_0210ffba
 	movs r1, #0
 	movs r2, #0xa0
-	bl func_020820d4
+	bl memset
 	ldr r0, [sp]
 	str r4, [r0]
 	ldr r0, [sp]
@@ -7778,7 +7778,7 @@ gt2StringToAddress: @ 0x021102a4
 	b .Lov05_02110378
 .Lov05_021102be:
 	movs r1, #0x3a
-	bl func_02084928
+	bl strchr
 	adds r7, r0, #0
 	bne .Lov05_021102cc
 	movs r5, #0
@@ -7804,7 +7804,7 @@ gt2StringToAddress: @ 0x021102a4
 	add r0, sp, #0xc
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl func_02082080
+	bl memcpy
 	movs r0, #0
 	add r4, sp, #0xc
 	strb r0, [r4, r5]
@@ -8089,7 +8089,7 @@ ov05_func_021104ec: @ 0x021104ec
 	push {r3, lr}
 	ldr r1, ov05_data_02110504 @ =0x0214434c
 	movs r2, #6
-	bl func_02082118
+	bl memcmp
 	cmp r0, #0
 	bne .Lov05_021104fe
 	movs r0, #1
@@ -8284,7 +8284,7 @@ ov05_func_021105a0: @ 0x021105a0
 	add r0, sp, #0x20
 	ldr r1, ov05_data_02110720 @ =0x0214757c
 	adds r0, #1
-	bl func_02084764
+	bl strcpy
 	ldr r0, ov05_data_02110720 @ =0x0214757c
 	bl strlen
 	adds r6, r0, #0

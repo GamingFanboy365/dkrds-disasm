@@ -171,7 +171,7 @@ annotated as they get named. Counts:
 | version | module | unreferenced / functions |
 |---|---|---|
 | usa | arm7 | 56 / 1119 |
-| usa | arm9 | 340 / 5862 |
+| usa | arm9 | 340 / 5863 |
 | usa | ov00 | 65 / 517 |
 | usa | ov01 | 89 / 583 |
 | usa | ov02 | 63 / 696 |
@@ -180,7 +180,7 @@ annotated as they get named. Counts:
 | usa | ov05 | 91 / 2092 |
 | usa | ov07 | 14 / 101 |
 | eur | arm7 | 56 / 1119 |
-| eur | arm9 | 267 / 5879 |
+| eur | arm9 | 267 / 5880 |
 | eur | ov00 | 52 / 517 |
 | eur | ov01 | 73 / 582 |
 | eur | ov02 | 67 / 701 |

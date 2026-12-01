@@ -18,16 +18,16 @@
 	.thumb_set func_01ffb0cc, 0x01ffb0cd
 	.thumb_set Object_SetScale, 0x01ffb101
 	.thumb_set Object_GetMatrix, 0x01ffb111
-	.set func_01ffb12c, 0x01ffb12c
-	.type func_01ffb12c, %function
+	.set Math_LerpAngle, 0x01ffb12c
+	.type Math_LerpAngle, %function
 	.set func_01ffb160, 0x01ffb160
 	.type func_01ffb160, %function
 	.set func_01ffb174, 0x01ffb174
 	.type func_01ffb174, %function
 	.set func_01ffb1bc, 0x01ffb1bc
 	.type func_01ffb1bc, %function
-	.set func_01ffb20c, 0x01ffb20c
-	.type func_01ffb20c, %function
+	.set Math_LerpToward, 0x01ffb20c
+	.type Math_LerpToward, %function
 	.set Math_StepToward, 0x01ffb23c
 	.type Math_StepToward, %function
 	.set Math_DivHW, 0x01ffb258
@@ -52,14 +52,14 @@
 	.type func_01ffbd78, %function
 	.set func_01ffbedc, 0x01ffbedc
 	.type func_01ffbedc, %function
-	.set func_01ffbeec, 0x01ffbeec
-	.type func_01ffbeec, %function
+	.set VEC_Zero, 0x01ffbeec
+	.type VEC_Zero, %function
 	.set func_01ffbf00, 0x01ffbf00
 	.type func_01ffbf00, %function
-	.set func_01ffc288, 0x01ffc288
-	.type func_01ffc288, %function
-	.set func_01ffc2c0, 0x01ffc2c0
-	.type func_01ffc2c0, %function
+	.set Math_Sin, 0x01ffc288
+	.type Math_Sin, %function
+	.set Math_Cos, 0x01ffc2c0
+	.type Math_Cos, %function
 	.set Math_SinCos, 0x01ffc2f8
 	.type Math_SinCos, %function
 	.set func_01ffc350, 0x01ffc350
@@ -162,8 +162,8 @@
 	.thumb_set Asset_Get, 0x0200e09d
 	.thumb_set Asset_GetThunk, 0x0200e0cd
 	.thumb_set func_0200e2f0, 0x0200e2f1
-	.thumb_set func_0200e500, 0x0200e501
-	.thumb_set func_0200e544, 0x0200e545
+	.thumb_set ObjectBase_Ctor, 0x0200e501
+	.thumb_set ObjectBase_Dtor, 0x0200e545
 	.thumb_set Object_StateJustEntered, 0x0200e549
 	.thumb_set Object_SetState, 0x0200e569
 	.thumb_set Object_Destroy, 0x0200e589
@@ -173,8 +173,8 @@
 	.thumb_set func_0200e670, 0x0200e671
 	.thumb_set func_0200e6ac, 0x0200e6ad
 	.thumb_set func_0200e6b0, 0x0200e6b1
-	.thumb_set func_0200e6bc, 0x0200e6bd
-	.thumb_set Object_Ctor, 0x0200e771
+	.thumb_set Object_Ctor, 0x0200e6bd
+	.thumb_set Object_Dtor, 0x0200e771
 	.thumb_set func_0200e7a4, 0x0200e7a5
 	.thumb_set Object_SetBounds, 0x0200e7cd
 	.thumb_set func_0200e854, 0x0200e855
@@ -190,14 +190,14 @@
 	.thumb_set func_0200ec2c, 0x0200ec2d
 	.thumb_set func_0200ecb0, 0x0200ecb1
 	.thumb_set func_0200ed20, 0x0200ed21
-	.thumb_set func_0200ed30, 0x0200ed31
+	.thumb_set ObjectManager_Dtor, 0x0200ed31
 	.thumb_set Object_NewHandle, 0x0200ed55
 	.thumb_set func_0200ed68, 0x0200ed69
 	.thumb_set ObjectManager_SpawnInternal, 0x0200edf5
 	.thumb_set func_0200ee70, 0x0200ee71
 	.thumb_set Object_Spawn, 0x0200eeed
-	.thumb_set func_0200ef58, 0x0200ef59
-	.thumb_set func_0200ef98, 0x0200ef99
+	.thumb_set ObjectManager_DeleteAll, 0x0200ef59
+	.thumb_set ObjectManager_FindByHandle, 0x0200ef99
 	.thumb_set func_0200efb8, 0x0200efb9
 	.thumb_set func_0200efe4, 0x0200efe5
 	.thumb_set func_0200f4a4, 0x0200f4a5
@@ -324,8 +324,8 @@
 	.thumb_set func_02019b20, 0x02019b21
 	.thumb_set func_02019b34, 0x02019b35
 	.thumb_set func_02019b48, 0x02019b49
-	.set func_0201a920, 0x0201a920
-	.type func_0201a920, %function
+	.set Bits_ReadAt, 0x0201a920
+	.type Bits_ReadAt, %function
 	.set Bits_WriteAt, 0x0201a9ec
 	.type Bits_WriteAt, %function
 	.set func_0201aa4c, 0x0201aa4c

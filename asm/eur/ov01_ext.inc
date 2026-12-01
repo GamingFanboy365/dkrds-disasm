@@ -43,16 +43,16 @@
 	.type func_01ffbd78, %function
 	.set func_01ffbe28, 0x01ffbe28
 	.type func_01ffbe28, %function
-	.set func_01ffbeec, 0x01ffbeec
-	.type func_01ffbeec, %function
+	.set VEC_Zero, 0x01ffbeec
+	.type VEC_Zero, %function
 	.set func_01ffbf28, 0x01ffbf28
 	.type func_01ffbf28, %function
 	.set func_01ffc118, 0x01ffc118
 	.type func_01ffc118, %function
-	.set func_01ffc288, 0x01ffc288
-	.type func_01ffc288, %function
-	.set func_01ffc2c0, 0x01ffc2c0
-	.type func_01ffc2c0, %function
+	.set Math_Sin, 0x01ffc288
+	.type Math_Sin, %function
+	.set Math_Cos, 0x01ffc2c0
+	.type Math_Cos, %function
 	.set Math_SinCos, 0x01ffc2f8
 	.type Math_SinCos, %function
 	.set func_01ffc350, 0x01ffc350
@@ -115,7 +115,7 @@
 	.thumb_set func_0200d8f8, 0x0200d8f9
 	.thumb_set func_0200d980, 0x0200d981
 	.thumb_set func_0200e078, 0x0200e079
-	.thumb_set func_0200e4f4, 0x0200e4f5
+	.thumb_set ObjectBase_Ctor, 0x0200e4f5
 	.thumb_set func_0200e538, 0x0200e539
 	.thumb_set Object_StateJustEntered, 0x0200e53d
 	.thumb_set Object_SetState, 0x0200e55d
@@ -127,7 +127,7 @@
 	.thumb_set func_0200e680, 0x0200e681
 	.thumb_set func_0200e6a0, 0x0200e6a1
 	.thumb_set func_0200e6a4, 0x0200e6a5
-	.thumb_set func_0200e6b0, 0x0200e6b1
+	.thumb_set Object_Ctor, 0x0200e6b1
 	.thumb_set func_0200e764, 0x0200e765
 	.thumb_set func_0200e798, 0x0200e799
 	.thumb_set Object_SetBounds, 0x0200e7c1
@@ -148,8 +148,8 @@
 	.thumb_set func_0200ed5c, 0x0200ed5d
 	.thumb_set func_0200ee64, 0x0200ee65
 	.thumb_set Object_Spawn, 0x0200eee1
-	.thumb_set func_0200ef4c, 0x0200ef4d
-	.thumb_set func_0200ef8c, 0x0200ef8d
+	.thumb_set ObjectManager_DeleteAll, 0x0200ef4d
+	.thumb_set ObjectManager_FindByHandle, 0x0200ef8d
 	.thumb_set func_0200efac, 0x0200efad
 	.thumb_set func_0200efd8, 0x0200efd9
 	.thumb_set func_0200f004, 0x0200f005
@@ -496,7 +496,7 @@
 	.thumb_set func_020441bc, 0x020441bd
 	.thumb_set func_02044340, 0x02044341
 	.thumb_set Sound_PlayPress, 0x02044889
-	.thumb_set func_020448a0, 0x020448a1
+	.thumb_set Sound_PlaySelect1, 0x020448a1
 	.thumb_set Sound_PlayButton3, 0x020448b9
 	.thumb_set func_020448cc, 0x020448cd
 	.thumb_set func_020448e0, 0x020448e1
@@ -611,12 +611,12 @@
 	.thumb_set func_020727f0, 0x020727f1
 	.thumb_set func_02072a40, 0x02072a41
 	.thumb_set func_02075cb0, 0x02075cb1
-	.set func_0208a230, 0x0208a230
-	.type func_0208a230, %function
+	.set _fdiv, 0x0208a230
+	.type _fdiv, %function
 	.set _ffix, 0x0208a66c
 	.type _ffix, %function
-	.set func_0208a6a0, 0x0208a6a0
-	.type func_0208a6a0, %function
+	.set _fflt, 0x0208a6a0
+	.type _fflt, %function
 	.set _ll_mul, 0x0208ad54
 	.type _ll_mul, %function
 	.thumb_set func_0208c5f0, 0x0208c5f1

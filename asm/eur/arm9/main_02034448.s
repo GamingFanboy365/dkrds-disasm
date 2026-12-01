@@ -871,7 +871,7 @@ data_02034afc: @ 0x02034afc
 func_02034b00: @ 0x02034b00
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r0, #0
-	bl func_0200e6b0
+	bl Object_Ctor
 	ldr r0, data_02034db8 @ =0x02099730
 	str r0, [r4]
 	ldr r0, data_02034dbc @ =0x0209975c
@@ -1019,7 +1019,7 @@ func_02034b00: @ 0x02034b00
 	subs r2, #0x90
 	str r5, [r4, r0]
 	adds r0, r4, r2
-	blx func_01ffbeec
+	blx VEC_Zero
 	movs r0, #0x7d
 	movs r3, #0x72
 	adds r1, r5, #0
@@ -1041,7 +1041,7 @@ func_02034b00: @ 0x02034b00
 	adds r2, #0x18
 	adds r0, r4, r0
 	str r1, [r4, r2]
-	blx func_01ffbeec
+	blx VEC_Zero
 	movs r0, #0x81
 	movs r1, #0
 	lsls r0, r0, #4
@@ -4447,7 +4447,7 @@ func_02036810: @ 0x02036810
 	adds r0, r5, #1
 	adds r2, r1, #0
 	movs r3, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	cmp r0, #4
 	bhi .L02036b08
 	adds r0, r0, r0
@@ -5061,7 +5061,7 @@ func_02036f20: @ 0x02036f20
 	ldr r0, data_02037038 @ =0x000019a0
 	subs r6, r1, r0
 	adds r0, r4, #0
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	adds r0, r6, #0
 	blx FX_Mul
@@ -5069,7 +5069,7 @@ func_02036f20: @ 0x02036f20
 	lsls r1, r1, #2
 	str r0, [r5, r1]
 	adds r0, r4, #0
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r1, r0, #0
 	adds r0, r6, #0
 	blx FX_Mul
@@ -6801,7 +6801,7 @@ func_02037dc0: @ 0x02037dc0
 	adds r1, r1, r2
 	bl func_02070964
 	lsls r0, r0, #6
-	blx func_01ffc288
+	blx Math_Sin
 	movs r1, #1
 	lsls r1, r1, #0xc
 	subs r5, r1, r0
@@ -7431,7 +7431,7 @@ func_02038284: @ 0x02038284
 	adds r1, r1, r2
 	bl func_02070964
 	lsls r0, r0, #6
-	blx func_01ffc288
+	blx Math_Sin
 	movs r1, #1
 	lsls r1, r1, #0xc
 	subs r6, r1, r0

@@ -24,8 +24,8 @@
 	.type func_01ffb174, %function
 	.set func_01ffb1e4, 0x01ffb1e4
 	.type func_01ffb1e4, %function
-	.set func_01ffb20c, 0x01ffb20c
-	.type func_01ffb20c, %function
+	.set Math_LerpToward, 0x01ffb20c
+	.type Math_LerpToward, %function
 	.set Math_StepToward, 0x01ffb23c
 	.type Math_StepToward, %function
 	.set Math_DivHW, 0x01ffb258
@@ -40,14 +40,14 @@
 	.type func_01ffbbc8, %function
 	.set func_01ffbd78, 0x01ffbd78
 	.type func_01ffbd78, %function
-	.set func_01ffbeec, 0x01ffbeec
-	.type func_01ffbeec, %function
+	.set VEC_Zero, 0x01ffbeec
+	.type VEC_Zero, %function
 	.set func_01ffbf94, 0x01ffbf94
 	.type func_01ffbf94, %function
-	.set func_01ffc288, 0x01ffc288
-	.type func_01ffc288, %function
-	.set func_01ffc2c0, 0x01ffc2c0
-	.type func_01ffc2c0, %function
+	.set Math_Sin, 0x01ffc288
+	.type Math_Sin, %function
+	.set Math_Cos, 0x01ffc2c0
+	.type Math_Cos, %function
 	.set Math_SinCos, 0x01ffc2f8
 	.type Math_SinCos, %function
 	.set func_01ffc350, 0x01ffc350
@@ -119,7 +119,7 @@
 	.thumb_set func_0200e680, 0x0200e681
 	.thumb_set func_0200e6a0, 0x0200e6a1
 	.thumb_set func_0200e6a4, 0x0200e6a5
-	.thumb_set func_0200e6b0, 0x0200e6b1
+	.thumb_set Object_Ctor, 0x0200e6b1
 	.thumb_set func_0200e764, 0x0200e765
 	.thumb_set func_0200e798, 0x0200e799
 	.thumb_set Object_SetBounds, 0x0200e7c1
@@ -139,8 +139,8 @@
 	.thumb_set func_0200ed5c, 0x0200ed5d
 	.thumb_set func_0200ee64, 0x0200ee65
 	.thumb_set Object_Spawn, 0x0200eee1
-	.thumb_set func_0200ef4c, 0x0200ef4d
-	.thumb_set func_0200ef8c, 0x0200ef8d
+	.thumb_set ObjectManager_DeleteAll, 0x0200ef4d
+	.thumb_set ObjectManager_FindByHandle, 0x0200ef8d
 	.thumb_set func_0200f4bc, 0x0200f4bd
 	.thumb_set func_0200f72c, 0x0200f72d
 	.thumb_set func_0200f804, 0x0200f805

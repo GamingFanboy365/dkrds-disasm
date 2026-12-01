@@ -221,7 +221,7 @@ func_02034304: @ 0x02034304
 	adds r0, r4, r0
 	bl func_0203ac3c
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0203447c: @ 0x0203447c
@@ -417,7 +417,7 @@ func_0203449c: @ 0x0203449c
 	adds r0, r4, r0
 	bl func_0203ac3c
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -616,7 +616,7 @@ func_0203463c: @ 0x0203463c
 	adds r0, r4, r0
 	bl func_0203ac3c
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_020347b4: @ 0x020347b4
@@ -640,7 +640,7 @@ data_020347d0: @ 0x020347d0
 func_020347d4: @ 0x020347d4
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_02034a8c @ =0x02097d54
 	str r0, [r4]
 	ldr r0, data_02034a90 @ =0x02097d80
@@ -788,7 +788,7 @@ func_020347d4: @ 0x020347d4
 	subs r2, #0x90
 	str r5, [r4, r0]
 	adds r0, r4, r2
-	blx func_01ffbeec
+	blx VEC_Zero
 	movs r0, #0x7d
 	movs r3, #0x72
 	adds r1, r5, #0
@@ -810,7 +810,7 @@ func_020347d4: @ 0x020347d4
 	adds r2, #0x18
 	adds r0, r4, r0
 	str r1, [r4, r2]
-	blx func_01ffbeec
+	blx VEC_Zero
 	movs r0, #0x81
 	movs r1, #0
 	lsls r0, r0, #4
@@ -4216,7 +4216,7 @@ func_020364e4: @ 0x020364e4
 	adds r0, r5, #1
 	adds r2, r1, #0
 	movs r3, #0
-	blx func_0201a920
+	blx Bits_ReadAt
 	cmp r0, #4
 	bhi .L020367dc
 	adds r0, r0, r0
@@ -4830,7 +4830,7 @@ func_02036bf4: @ 0x02036bf4
 	ldr r0, data_02036d0c @ =0x000019a0
 	subs r6, r1, r0
 	adds r0, r4, #0
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	adds r0, r6, #0
 	blx FX_Mul
@@ -4838,7 +4838,7 @@ func_02036bf4: @ 0x02036bf4
 	lsls r1, r1, #2
 	str r0, [r5, r1]
 	adds r0, r4, #0
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r1, r0, #0
 	adds r0, r6, #0
 	blx FX_Mul
@@ -6570,7 +6570,7 @@ func_02037a94: @ 0x02037a94
 	adds r1, r1, r2
 	bl FX_Div
 	lsls r0, r0, #6
-	blx func_01ffc288
+	blx Math_Sin
 	movs r1, #1
 	lsls r1, r1, #0xc
 	subs r5, r1, r0
@@ -7200,7 +7200,7 @@ func_02037f58: @ 0x02037f58
 	adds r1, r1, r2
 	bl FX_Div
 	lsls r0, r0, #6
-	blx func_01ffc288
+	blx Math_Sin
 	movs r1, #1
 	lsls r1, r1, #0xc
 	subs r6, r1, r0
@@ -7514,7 +7514,7 @@ func_02038204: @ 0x02038204
 	lsls r1, r1, #0xc
 	subs r0, r1, r0
 	lsls r0, r0, #6
-	blx func_01ffc2c0
+	blx Math_Cos
 	movs r3, #0x6d
 	movs r1, #1
 	lsls r3, r3, #2

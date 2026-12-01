@@ -16,3 +16,4 @@
 0x0200062c thumb
 0x02000698 thumb
 0x02000778 thumb
+0x020809e0 thumb   # memchr (MSL, unreferenced)

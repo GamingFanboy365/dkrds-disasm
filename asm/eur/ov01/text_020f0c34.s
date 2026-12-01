@@ -1164,7 +1164,7 @@ ov01_func_020f1524: @ 0x020f1524
 	ldr r0, ov01_data_020f177c @ =0x027e0ba4
 	movs r1, #0x73
 	ldr r0, [r0]
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	ldr r6, [r5, #0x48]
 	movs r3, #1
 	ldr r1, [r6, #0x20]
@@ -1356,7 +1356,7 @@ ov01_func_020f1524: @ 0x020f1524
 	ldr r0, ov01_data_020f177c @ =0x027e0ba4
 	movs r1, #0x73
 	ldr r0, [r0]
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	adds r4, r0, #0
 	ldr r0, [r4, #0x24]
 
@@ -1464,7 +1464,7 @@ ov01_func_020f17ac: @ 0x020f17ac
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0xb0
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0xb0
 	bl func_0200ed24
@@ -1484,7 +1484,7 @@ ov01_func_020f17d4: @ 0x020f17d4
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0xb0
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0xb0
 	bl func_0200ed24
@@ -1560,7 +1560,7 @@ ov01_func_020f1860: @ 0x020f1860
 	ldr r0, ov01_data_020f18a8 @ =0x027e0ba4
 	movs r1, #0x5b
 	ldr r0, [r0]
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	ldr r7, ov01_data_020f18a8 @ =0x027e0ba4
 	adds r4, r0, #0
 	movs r6, #0
@@ -2025,7 +2025,7 @@ ov01_func_020f1ab4: @ 0x020f1ab4
 	ldr r0, ov01_data_020f1cc0 @ =0x027e0ba4
 	movs r1, #0x73
 	ldr r0, [r0]
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	adds r4, r0, #0
 	ldr r0, [r4, #0x24]
 	movs r1, #0x5c
@@ -2858,7 +2858,7 @@ ov01_func_020f2114: @ 0x020f2114
 	ldr r0, ov01_data_020f2318 @ =0x027e0ba4
 	movs r1, #0x73
 	ldr r0, [r0]
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	ldr r5, [r5, #0x48]
 	movs r3, #1
 	ldr r1, [r5, #0x20]
@@ -3046,7 +3046,7 @@ ov01_func_020f23f0: @ 0x020f23f0
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	movs r0, #0x9b
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -3092,7 +3092,7 @@ ov01_func_020f2450: @ 0x020f2450
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	movs r0, #0x9b
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -4295,7 +4295,7 @@ ov01_func_020f2ca8: @ 0x020f2ca8
 	adds r1, r2, r1
 	adds r0, r0, r1
 	str r0, [sp]
-	blx func_01ffc288
+	blx Math_Sin
 	muls r0, r4, r0
 	asrs r1, r0, #0xc
 	adds r0, r5, #0
@@ -4303,7 +4303,7 @@ ov01_func_020f2ca8: @ 0x020f2ca8
 	ldr r0, [r0]
 	strh r1, [r0, r6]
 	ldr r0, [sp]
-	blx func_01ffc2c0
+	blx Math_Cos
 	muls r0, r4, r0
 	adds r5, #0x90
 	asrs r1, r0, #0xc
@@ -5093,10 +5093,10 @@ ov01_func_020f3380: @ 0x020f3380
 	muls r1, r0, r1
 	asrs r4, r1, #8
 	adds r0, r4, #0
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r6, r0, #0
 	adds r0, r4, #0
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	add r0, sp, #8
 	adds r2, r6, #0
@@ -5842,7 +5842,7 @@ ov01_func_020f39a4: @ 0x020f39a4
 	movs r1, #0x29
 	strh r1, [r5, #2]
 	ldr r0, [r4, r0]
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	movs r0, #0x29
 	blx FX_Mul
@@ -5851,7 +5851,7 @@ ov01_func_020f39a4: @ 0x020f39a4
 	movs r0, #0x46
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r1, r0, #0
 	movs r0, #0x29
 	blx FX_Mul
@@ -6391,7 +6391,7 @@ ov01_func_020f3e40: @ 0x020f3e40
 	adds r0, r6, #0
 	adds r0, #0x84
 	ldr r0, [r0]
-	blx func_01ffc288
+	blx Math_Sin
 	movs r1, #0x8f
 	blx FX_Mul
 	str r0, [sp]
@@ -6738,7 +6738,7 @@ ov01_func_020f40e4: @ 0x020f40e4
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl func_02011e48
@@ -6786,7 +6786,7 @@ ov01_func_020f414c: @ 0x020f414c
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl func_02011e48
@@ -7405,7 +7405,7 @@ ov01_func_020f43d8: @ 0x020f43d8
 	movs r0, #0x56
 	lsls r0, r0, #2
 	adds r0, r2, r0
-	blx func_01ffbeec
+	blx VEC_Zero
 	b .Lov01_020f4654
 .Lov01_020f464a:
 	movs r0, #0x57
@@ -8136,7 +8136,7 @@ ov01_func_020f4b78: @ 0x020f4b78
 	ldr r0, ov01_data_020f4c04 @ =0x027e0ba4
 	movs r1, #0x5d
 	ldr r0, [r0]
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	adds r3, r0, #0
 	movs r1, #2
 	ldr r2, [r3, #0x20]

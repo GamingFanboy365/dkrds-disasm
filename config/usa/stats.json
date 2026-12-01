@@ -9,9 +9,9 @@
  },
  "arm9": {
   "bytes": 680600,
-  "code_bytes": 529340,
-  "functions": 5862,
-  "named": 247,
+  "code_bytes": 529368,
+  "functions": 5863,
+  "named": 289,
   "raw_insns": 0
  },
  "ov00": {

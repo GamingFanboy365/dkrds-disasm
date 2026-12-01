@@ -8209,7 +8209,7 @@ func_0207ce60: @ 0x0207ce60
 	movs r2, #0x1c
 	str r0, [sp, #0x18]
 	ldr r0, [sp, #0x54]
-	blx func_01ffc250
+	blx Mem_Copy32
 	add r0, sp, #8
 	movs r1, #0x30
 	bl func_0207c0cc

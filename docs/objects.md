@@ -28,14 +28,17 @@ level), so it cannot be used to declare object classes unused.
 
 ## Base object layout (partial)
 
-From `Object_Ctor` (`0x0200E770` USA) and its helpers:
+From `Object_Ctor` (`0x0200E6BC` USA), `Object_Dtor` (`0x0200E770`) and their helpers:
 
 | offset | meaning |
 |---|---|
 | `+0x00` | primary vtable |
+| `+0x0C` | handle (`Object_NewHandle`: counter \| (kind + 1) << 28) |
+| `+0x10` | factory type; the manager keeps a direct pointer for types below 8 |
 | `+0x18` | current state: an 8-byte C++ member-function pointer (function, adjustment) |
 | `+0x20` / `+0x2C` / `+0x38` | position / scale / rotation (read by `Object_GetMatrix`) |
 | `+0x44` | flags: bit 0 = deletion requested (`Object_Destroy`), bit 1 = state just changed |
+| `+0x46` | update priority: `ObjectManager_Add` keeps the list sorted by it |
 | `+0x48` | secondary base: bounding box (vtable, then min corner at `+0x54` and size at `+0x60`), registered with the world |
 
 Objects are state machines. `Object_SetState(obj, &Class::State)` stores

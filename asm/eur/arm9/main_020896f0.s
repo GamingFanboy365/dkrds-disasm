@@ -122,8 +122,8 @@ data_02089888: @ 0x02089888
 	.word 0x020e4ae4, 0xe0211003, 0xe0213003, 0xe0211003
 	.word 0xe0200002, 0xe0202002, 0xe0200002
 
-	arm_func_start func_020898a4
-func_020898a4: @ 0x020898a4
+	arm_func_start _dsub
+_dsub: @ 0x020898a4
 	push {r4, lr}
 	eors ip, r1, r3
 	eormi r3, r3, #0x80000000
@@ -389,8 +389,8 @@ func_020898a4: @ 0x020898a4
 data_02089c54: @ 0x02089c54
 	.word 0x7ff00000
 
-	arm_func_start func_02089c58
-func_02089c58: @ 0x02089c58
+	arm_func_start _fadd
+_fadd: @ 0x02089c58
 	eors r2, r0, r1
 	eormi r1, r1, #0x80000000
 	bmi .L0208a8e0
@@ -831,8 +831,8 @@ _fls: @ 0x0208a1c8
 	bx lr
 	.word 0xe0200001, 0xe0201001, 0xe0200001
 
-	arm_func_start func_0208a230
-func_0208a230: @ 0x0208a230
+	arm_func_start _fdiv
+_fdiv: @ 0x0208a230
 	stmdb sp!, {lr}
 	mov ip, #0xff
 	ands r3, ip, r0, lsr #23
@@ -1103,8 +1103,8 @@ _ffix: @ 0x0208a66c
 	add r0, r0, #0x80000000
 	bx lr
 
-	arm_func_start func_0208a6a0
-func_0208a6a0: @ 0x0208a6a0
+	arm_func_start _fflt
+_fflt: @ 0x0208a6a0
 	ands r2, r0, #0x80000000
 	rsbmi r0, r0, #0
 	cmp r0, #0
@@ -1265,8 +1265,8 @@ _fmul: @ 0x0208a6e8
 	bx lr
 	.word 0xe0200001, 0xe0201001, 0xe0200001
 
-	arm_func_start func_0208a8d4
-func_0208a8d4: @ 0x0208a8d4
+	arm_func_start _fsub
+_fsub: @ 0x0208a8d4
 	eors r2, r0, r1
 	eormi r1, r1, #0x80000000
 	bmi .L02089c64
@@ -1577,8 +1577,8 @@ _ll_sdiv: @ 0x0208ab5c
 	pop {r4, r5, r6, r7, fp, ip, lr}
 	bx lr
 
-	arm_func_start func_0208ad0c
-func_0208ad0c: @ 0x0208ad0c
+	arm_func_start _ll_udiv
+_ll_udiv: @ 0x0208ad0c
 	push {r4, r5, r6, r7, fp, ip, lr}
 	mov r4, #0
 	b .L0208ad20
@@ -3836,7 +3836,7 @@ data_0208caf0: @ 0x0208caf0
 	.word func_02081ef4, 0x0000008b, 0x00100180, func_02081f80
 	.word 0x00000011, 0x00100080, func_02081fc8, 0x00000011
 	.word 0x00100080, func_02081fd8, 0x00000057, 0x00300f80
-	.word func_02082030, 0x00000051, 0x00400f80, func_020820d4
+	.word func_02082030, 0x00000051, 0x00400f80, memset
 	.word 0x0000000d, 0x00100180, func_02082568, 0x000001ad
 	.word 0x00900fa0, func_02082714, 0x00000215, 0x00a00fa0
 	.word func_02082928, 0x00000338, data_0208c9ec, func_02082d18

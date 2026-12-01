@@ -157,7 +157,7 @@ data_020202bc: @ 0x020202bc
 func_020202c0: @ 0x020202c0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_02020344 @ =0x0209606c
 	adds r1, r4, #0
 	str r0, [r4]
@@ -237,7 +237,7 @@ func_02020350: @ 0x02020350
 	str r1, [r4, #0x48]
 	bl func_02020638
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -256,7 +256,7 @@ func_02020374: @ 0x02020374
 	str r1, [r4, #0x48]
 	bl func_02020638
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -276,7 +276,7 @@ func_0202039c: @ 0x0202039c
 	str r1, [r4, #0x48]
 	bl func_02020638
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -3000,7 +3000,7 @@ func_02021770: @ 0x02021770
 	adds r0, #0xcc
 	bl func_0201e2d4
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0202179c: @ 0x0202179c
@@ -3025,7 +3025,7 @@ func_020217a4: @ 0x020217a4
 	adds r0, #0xcc
 	bl func_0201e2d4
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -3883,7 +3883,7 @@ func_02021dac: @ 0x02021dac
 	subs r1, #0x30
 	str r2, [r5, r0]
 	ldr r0, [r5, r1]
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	movs r0, #0xae
 	lsls r0, r0, #2
@@ -4067,13 +4067,13 @@ func_02021f58: @ 0x02021f58
 	strh r1, [r0, r6]
 .L02022030:
 	ldr r0, [r5, #0x3c]
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	movs r0, #0x29
 	blx FX_Mul
 	adds r7, r0, #0
 	ldr r0, [r5, #0x3c]
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r1, r0, #0
 	movs r0, #0x29
 	blx FX_Mul
@@ -5288,13 +5288,13 @@ func_02022958: @ 0x02022958
 	bl func_0202098c
 .L02022998:
 	ldr r0, [r5, #0x3c]
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	movs r0, #0x3d
 	blx FX_Mul
 	adds r6, r0, #0
 	ldr r0, [r5, #0x3c]
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r1, r0, #0
 	movs r0, #0x3d
 	blx FX_Mul
@@ -5988,7 +5988,7 @@ func_02022f14: @ 0x02022f14
 func_02022f18: @ 0x02022f18
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e544
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -5996,7 +5996,7 @@ func_02022f18: @ 0x02022f18
 func_02022f24: @ 0x02022f24
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e544
+	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -6999,7 +6999,7 @@ data_02023720: @ 0x02023720
 func_02023724: @ 0x02023724
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -7007,7 +7007,7 @@ func_02023724: @ 0x02023724
 func_02023730: @ 0x02023730
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -7864,7 +7864,7 @@ func_02023d9c: @ 0x02023d9c
 	adds r0, r4, #0
 	bl func_02059908
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02023dc0: @ 0x02023dc0
@@ -7886,7 +7886,7 @@ func_02023dc8: @ 0x02023dc8
 	adds r0, r4, #0
 	bl func_02059908
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -7918,7 +7918,7 @@ data_02023e14: @ 0x02023e14
 func_02023e18: @ 0x02023e18
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_02023e5c @ =0x02096574
 	str r0, [r4]
 	ldr r0, data_02023e60 @ =0x020965a0
@@ -7971,7 +7971,7 @@ func_02023e70: @ 0x02023e70
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -7992,7 +7992,7 @@ func_02023e98: @ 0x02023e98
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0

@@ -1860,7 +1860,7 @@ func_0207196c: @ 0x0207196c
 	adds r0, r5, #0
 	adds r1, r4, r1
 	adds r2, r3, #0
-	blx func_01ffc250
+	blx Mem_Copy32
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 data_020719a4: @ 0x020719a4
@@ -1890,7 +1890,7 @@ func_020719a8: @ 0x020719a8
 	adds r0, r5, #0
 	adds r1, r4, r1
 	adds r2, r3, #0
-	blx func_01ffc250
+	blx Mem_Copy32
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 data_020719dc: @ 0x020719dc
@@ -1922,7 +1922,7 @@ func_020719e4: @ 0x020719e4
 	adds r1, r2, r4
 	adds r0, r5, #0
 	adds r2, r3, #0
-	blx func_01ffc250
+	blx Mem_Copy32
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 data_02071a18: @ 0x02071a18
@@ -1952,7 +1952,7 @@ func_02071a1c: @ 0x02071a1c
 	adds r1, r2, r4
 	adds r0, r5, #0
 	adds r2, r3, #0
-	blx func_01ffc250
+	blx Mem_Copy32
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 data_02071a50: @ 0x02071a50
@@ -2231,7 +2231,7 @@ func_02071c34: @ 0x02071c34
 	adds r1, r2, r5
 	adds r0, r6, #0
 	adds r2, r4, #0
-	blx func_01ffc250
+	blx Mem_Copy32
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
 data_02071c6c: @ 0x02071c6c
@@ -2262,7 +2262,7 @@ func_02071c70: @ 0x02071c70
 	adds r1, r2, r5
 	adds r0, r6, #0
 	adds r2, r4, #0
-	blx func_01ffc250
+	blx Mem_Copy32
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
 data_02071ca8: @ 0x02071ca8
@@ -2293,7 +2293,7 @@ func_02071cac: @ 0x02071cac
 	adds r1, r2, r5
 	adds r0, r6, #0
 	adds r2, r4, #0
-	blx func_01ffc250
+	blx Mem_Copy32
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
 data_02071ce4: @ 0x02071ce4
@@ -2324,7 +2324,7 @@ func_02071ce8: @ 0x02071ce8
 	adds r1, r2, r5
 	adds r0, r6, #0
 	adds r2, r4, #0
-	blx func_01ffc250
+	blx Mem_Copy32
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
 data_02071d20: @ 0x02071d20
@@ -2355,7 +2355,7 @@ func_02071d24: @ 0x02071d24
 	adds r1, r2, r5
 	adds r0, r6, #0
 	adds r2, r4, #0
-	blx func_01ffc250
+	blx Mem_Copy32
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
 data_02071d5c: @ 0x02071d5c
@@ -2386,7 +2386,7 @@ func_02071d60: @ 0x02071d60
 	adds r1, r2, r5
 	adds r0, r6, #0
 	adds r2, r4, #0
-	blx func_01ffc250
+	blx Mem_Copy32
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
 data_02071d98: @ 0x02071d98
@@ -2417,7 +2417,7 @@ func_02071d9c: @ 0x02071d9c
 	adds r1, r2, r5
 	adds r0, r6, #0
 	adds r2, r4, #0
-	blx func_01ffc250
+	blx Mem_Copy32
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
 data_02071dd4: @ 0x02071dd4
@@ -2448,7 +2448,7 @@ func_02071dd8: @ 0x02071dd8
 	adds r1, r2, r5
 	adds r0, r6, #0
 	adds r2, r4, #0
-	blx func_01ffc250
+	blx Mem_Copy32
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
 data_02071e10: @ 0x02071e10
@@ -2510,7 +2510,7 @@ func_02071e44: @ 0x02071e44
 	pop {r3, r4, r5, r6, r7, pc}
 .L02071e74:
 	adds r1, r3, r4
-	blx func_01ffc250
+	blx Mem_Copy32
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -2579,7 +2579,7 @@ func_02071ec4: @ 0x02071ec4
 .L02071ef0:
 	ldr r1, data_02071f00 @ =0x068a0000
 	adds r1, r4, r1
-	blx func_01ffc250
+	blx Mem_Copy32
 	add sp, #8
 	pop {r4, r5, r6, pc}
 data_02071efc: @ 0x02071efc
@@ -2690,7 +2690,7 @@ func_02071f68: @ 0x02071f68
 	adds r1, r2, r3
 	adds r0, r5, #0
 	adds r2, r4, #0
-	blx func_01ffc250
+	blx Mem_Copy32
 .L02071fc4:
 	ldr r0, data_02072024 @ =0x0209da2c
 	movs r1, #0
@@ -2711,7 +2711,7 @@ func_02071f68: @ 0x02071f68
 	adds r0, r5, r4
 	adds r1, r7, #0
 	subs r2, r6, r4
-	blx func_01ffc250
+	blx Mem_Copy32
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 .L02071ff2:
@@ -2733,7 +2733,7 @@ func_02071f68: @ 0x02071f68
 	adds r1, r2, #0
 	adds r0, r5, #0
 	adds r2, r6, #0
-	blx func_01ffc250
+	blx Mem_Copy32
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -2813,7 +2813,7 @@ func_02072078: @ 0x02072078
 	pop {r3, r4, r5, r6, r7, pc}
 .L020720a8:
 	adds r1, r3, r4
-	blx func_01ffc250
+	blx Mem_Copy32
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -4564,7 +4564,7 @@ func_020727cc: @ 0x020727cc
 	adds r1, r6, #0
 	movs r2, #0xa
 	movs r3, #0
-	blx func_0208960c
+	blx _ll_udiv
 	movs r2, #0xa
 	movs r3, #0
 	str r0, [sp, #0x28]
@@ -7421,7 +7421,7 @@ func_0207432c: @ 0x0207432c
 	str r2, [sp, #4]
 	ldr r2, [sp]
 	ldr r3, [sp, #4]
-	blx func_0208960c
+	blx _ll_udiv
 	adds r2, r0, #0
 	adds r3, r1, #0
 	movs r5, #0

@@ -7390,10 +7390,10 @@ func_0206c87c: @ 0x0206c87c
 	movs r1, #0x7f
 	ldr r2, [r4, #4]
 	asrs r3, r2, #0x1f
-	blx func_0208960c
+	blx _ll_udiv
 	asrs r3, r5, #0x1f
 	adds r2, r5, #0
-	blx func_0208960c
+	blx _ll_udiv
 	adds r2, r0, #0
 	movs r0, #0
 	movs r3, #0x10
@@ -7497,10 +7497,10 @@ func_0206c91c: @ 0x0206c91c
 	movs r1, #0x7f
 	ldr r2, [sp, #0x40]
 	asrs r3, r2, #0x1f
-	blx func_0208960c
+	blx _ll_udiv
 	ldr r2, [sp, #0x48]
 	asrs r3, r2, #0x1f
-	blx func_0208960c
+	blx _ll_udiv
 	adds r2, r0, #0
 	movs r0, #0
 	movs r3, #0x10

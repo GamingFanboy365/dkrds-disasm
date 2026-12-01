@@ -420,11 +420,11 @@ ov05_func_0210d9c8: @ 0x0210d9c8
 	bl func_02082370
 	adds r0, r5, #4
 	adds r1, r7, #0
-	bl func_02083064
+	bl strcpy
 	adds r0, r5, #0
 	ldr r1, [sp, #0x58]
 	adds r0, #0x44
-	bl func_02083064
+	bl strcpy
 	adds r0, r5, #0
 	adds r0, #0xc0
 	str r4, [r0]
@@ -954,7 +954,7 @@ ov05_func_0210ddac: @ 0x0210ddac
 	adds r0, r5, r1
 	adds r1, r6, #0
 	adds r2, r4, #0
-	bl func_02080980
+	bl memcpy
 	movs r0, #2
 	lsls r0, r0, #0xa
 	ldr r1, [r5, r0]
@@ -1039,7 +1039,7 @@ ov05_func_0210de2c: @ 0x0210de2c
 	bne .Lov05_0210de8a
 	ldr r1, ov05_data_0210de94 @ =0x02141184
 	adds r0, r6, #0
-	bl func_02083140
+	bl strcmp
 	cmp r0, #0
 	beq .Lov05_0210de8a
 	adds r0, r6, #0
@@ -1336,7 +1336,7 @@ ov05_func_0210e064: @ 0x0210e064
 	bne .Lov05_0210e0c4
 	add r0, sp, #0
 	adds r1, r2, #0
-	bl func_02083064
+	bl strcpy
 	adds r0, r6, #0
 	adds r0, #0x44
 	bl strlen
@@ -2274,7 +2274,7 @@ ov05_func_0210e648: @ 0x0210e648
 	adds r2, r7, #0
 	adds r0, r1, r0
 	adds r1, r6, #0
-	bl func_02080980
+	bl memcpy
 	ldr r0, ov05_data_0210e868 @ =0x00000810
 	add r0, sp
 	ldr r1, [r0, #4]
@@ -3387,7 +3387,7 @@ ov05_func_0210ef84: @ 0x0210ef84
 	adds r5, r0, #0
 	ldr r1, ov05_data_0210efe8 @ =0x02141770
 	adds r0, r7, #0
-	bl func_02083254
+	bl strstr
 	cmp r0, #0
 	beq .Lov05_0210ef9c
 	movs r6, #1
@@ -3884,7 +3884,7 @@ ov05_func_0210f300: @ 0x0210f300
 	ldr r1, ov05_data_0210f350 @ =0x021417b8
 	adds r0, r4, #0
 	adds r6, r2, #0
-	bl func_02083140
+	bl strcmp
 	cmp r0, #0
 	bne .Lov05_0210f31c
 	adds r0, r5, #0
@@ -4027,7 +4027,7 @@ ov05_func_0210f3d0: @ 0x0210f3d0
 .Lov05_0210f3e4:
 	ldr r1, [r5]
 	adds r0, r6, #0
-	bl func_02083140
+	bl strcmp
 	cmp r0, #0
 	bne .Lov05_0210f3f6
 	add sp, #8
@@ -4946,7 +4946,7 @@ ov05_func_0210fb04: @ 0x0210fb04
 	adds r3, r1, #0
 	adds r0, r6, #0
 	adds r1, r5, #0
-	blx func_020881a4
+	blx _dsub
 	adds r4, r0, #0
 	ldr r0, ov05_data_0210fb8c @ =0x02144a6c
 	adds r5, r1, #0
@@ -4959,7 +4959,7 @@ ov05_func_0210fb04: @ 0x0210fb04
 	adds r1, r0, #0
 	adds r2, r4, #0
 	adds r3, r5, #0
-	blx func_020881a4
+	blx _dsub
 	adds r4, r0, #0
 	adds r5, r1, #0
 .Lov05_0210fb5c:
@@ -5014,7 +5014,7 @@ ov05_func_0210fb98: @ 0x0210fb98
 	bl SBServerGetStringValueA
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_02083140
+	bl strcmp
 	ldr r1, ov05_data_0210fbd8 @ =0x02144a6c
 	ldr r2, [r1]
 	ldr r1, ov05_data_0210fbe4 @ =0x0000049c
@@ -5473,15 +5473,15 @@ SBServerListInit: @ 0x0210fef0
 	adds r0, r5, #0
 	adds r0, #0xc
 	adds r1, r4, #0
-	bl func_02083064
+	bl strcpy
 	adds r0, r5, #0
 	adds r0, #0x30
 	adds r1, r6, #0
-	bl func_02083064
+	bl strcpy
 	adds r0, r5, #0
 	adds r0, #0x54
 	adds r1, r7, #0
-	bl func_02083064
+	bl strcpy
 	ldr r2, [sp, #0x20]
 	ldr r0, ov05_data_0210ffcc @ =0x00000488
 	movs r1, #0
@@ -5580,7 +5580,7 @@ ov05_func_0210ffe4: @ 0x0210ffe4
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl func_02083200
+	bl strncmp
 	cmp r0, #0
 	bne .Lov05_0211003a
 	adds r0, r7, #0
@@ -5669,7 +5669,7 @@ ov05_func_021100a0: @ 0x021100a0
 	add r0, sp, #8
 	cmp r1, #0
 	beq .Lov05_021100c0
-	bl func_02083064
+	bl strcpy
 	b .Lov05_021100ca
 .Lov05_021100c0:
 	adds r2, r4, #0
@@ -5776,7 +5776,7 @@ ov05_func_02110170: @ 0x02110170
 	ldr r0, [r5]
 	adds r1, r6, #0
 	adds r2, r4, #0
-	bl func_02080980
+	bl memcpy
 	ldr r0, [r7]
 	adds r0, r0, r4
 	str r0, [r7]
@@ -5833,7 +5833,7 @@ ov05_func_021101e4: @ 0x021101e4
 	ldr r0, [r5]
 	adds r6, r3, #0
 	adds r4, r2, #0
-	bl func_02080980
+	bl memcpy
 	ldr r0, [r6]
 	adds r0, r0, r4
 	str r0, [r6]
@@ -6901,7 +6901,7 @@ ov05_func_02110978: @ 0x02110978
 	ldr r1, ov05_data_02110a40 @ =0x021418e0
 	adds r0, r5, #1
 	movs r2, #4
-	bl func_02080a18
+	bl memcmp
 	cmp r0, #0
 	bne .Lov05_021109f0
 	movs r0, #0
@@ -7042,7 +7042,7 @@ ProcessMainListData: @ 0x02110a50
 	beq .Lov05_02110cec
 	adds r1, r5, #0
 	adds r2, r7, #0
-	bl func_0208099c
+	bl memmove
 .Lov05_02110cec:
 	adds r4, #0x80
 	str r7, [r4]
@@ -7674,7 +7674,7 @@ ProcessAdHocData: @ 0x021110b4
 	beq .Lov05_021111b8
 	ldrh r1, [r6]
 	adds r1, r0, r1
-	bl func_0208099c
+	bl memmove
 .Lov05_021111b8:
 	cmp r5, #0
 	bne .Lov05_021111c6

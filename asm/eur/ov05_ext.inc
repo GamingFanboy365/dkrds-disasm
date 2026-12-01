@@ -1,6 +1,6 @@
 @ addresses outside this module
-	.set func_01ffc250, 0x01ffc250
-	.type func_01ffc250, %function
+	.set Mem_Copy32, 0x01ffc250
+	.type Mem_Copy32, %function
 	.set OS_EnableInterrupts, 0x01fffa54
 	.type OS_EnableInterrupts, %function
 	.set OS_DisableInterrupts, 0x01fffa68
@@ -308,10 +308,10 @@
 	.thumb_set func_02081ae0, 0x02081ae1
 	.thumb_set func_02081cac, 0x02081cad
 	.thumb_set __msl_assertion_failed, 0x02081cb5
-	.thumb_set func_02082080, 0x02082081
-	.thumb_set func_0208209c, 0x0208209d
-	.thumb_set func_020820d4, 0x020820d5
-	.thumb_set func_02082118, 0x02082119
+	.thumb_set memcpy, 0x02082081
+	.thumb_set memmove, 0x0208209d
+	.thumb_set memset, 0x020820d5
+	.thumb_set memcmp, 0x02082119
 	.thumb_set func_02083910, 0x02083911
 	.thumb_set func_0208392c, 0x0208392d
 	.thumb_set func_0208394c, 0x0208394d
@@ -319,13 +319,13 @@
 	.thumb_set func_02083a70, 0x02083a71
 	.thumb_set func_02084680, 0x02084681
 	.thumb_set strlen, 0x02084751
-	.thumb_set func_02084764, 0x02084765
-	.thumb_set func_020847e0, 0x020847e1
-	.thumb_set func_02084818, 0x02084819
-	.thumb_set func_02084840, 0x02084841
-	.thumb_set func_02084900, 0x02084901
-	.thumb_set func_02084928, 0x02084929
-	.thumb_set func_02084954, 0x02084955
+	.thumb_set strcpy, 0x02084765
+	.thumb_set strncpy, 0x020847e1
+	.thumb_set strcat, 0x02084819
+	.thumb_set strcmp, 0x02084841
+	.thumb_set strncmp, 0x02084901
+	.thumb_set strchr, 0x02084929
+	.thumb_set strstr, 0x02084955
 	.thumb_set func_02085568, 0x02085569
 	.thumb_set func_02085a50, 0x02085a51
 	.thumb_set strtol, 0x02085aad
@@ -333,22 +333,22 @@
 	.thumb_set func_020871d8, 0x020871d9
 	.thumb_set func_02087234, 0x02087235
 	.thumb_set func_02088e60, 0x02088e61
-	.set func_02088e68, 0x02088e68
-	.type func_02088e68, %function
+	.set _dadd, 0x02088e68
+	.type _dadd, %function
 	.set _d2f, 0x02089180
 	.type _d2f, %function
-	.set func_02089310, 0x02089310
-	.type func_02089310, %function
+	.set _dflt, 0x02089310
+	.type _dflt, %function
 	.set _dmul, 0x0208938c
 	.type _dmul, %function
-	.set func_020898a4, 0x020898a4
-	.type func_020898a4, %function
+	.set _dsub, 0x020898a4
+	.type _dsub, %function
 	.set _fgr, 0x0208a16c
 	.type _fgr, %function
 	.set _fls, 0x0208a1c8
 	.type _fls, %function
-	.set func_0208ad0c, 0x0208ad0c
-	.type func_0208ad0c, %function
+	.set _ll_udiv, 0x0208ad0c
+	.type _ll_udiv, %function
 	.set _ull_mod, 0x0208ad18
 	.type _ull_mod, %function
 	.set _ll_mul, 0x0208ad54

@@ -927,7 +927,7 @@ ov00_func_020f540c: @ 0x020f540c
 ov00_func_020f5424: @ 0x020f5424
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e4f4
+	bl ObjectBase_Ctor
 	ldr r0, ov00_data_020f5454 @ =0x020fbbd0
 	str r0, [r4]
 	adds r0, r4, #0
@@ -1480,12 +1480,12 @@ ov00_func_020f5804: @ 0x020f5804
 	muls r1, r0, r1
 	asrs r5, r1, #8
 	adds r0, r5, #0
-	blx func_01ffc288
+	blx Math_Sin
 	movs r1, #0x93
 	lsls r1, r1, #2
 	str r0, [r4, r1]
 	adds r0, r5, #0
-	blx func_01ffc2c0
+	blx Math_Cos
 	movs r1, #0x25
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -2107,39 +2107,39 @@ ov00_func_020f5b34: @ 0x020f5b34
 	ldr r0, [r4, #0x20]
 	ldr r1, [r4, r1]
 	ldr r2, ov00_data_020f5dfc @ =0x00000333
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r4, #0x20]
 	ldr r1, ov00_data_020f5e00 @ =0x0000109c
 	ldr r0, [r4, #0x24]
 	ldr r1, [r4, r1]
 	ldr r2, ov00_data_020f5dfc @ =0x00000333
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r4, #0x24]
 	ldr r1, ov00_data_020f5e04 @ =0x000010a0
 	ldr r0, [r4, #0x28]
 	ldr r1, [r4, r1]
 	ldr r2, ov00_data_020f5dfc @ =0x00000333
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r4, #0x28]
 	ldr r0, ov00_data_020f5e08 @ =0x000010a4
 	ldr r1, [r4, #0x38]
 	ldr r0, [r4, r0]
 	ldr r2, ov00_data_020f5dfc @ =0x00000333
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	ldr r1, ov00_data_020f5e08 @ =0x000010a4
 	ldr r2, ov00_data_020f5dfc @ =0x00000333
 	str r0, [r4, r1]
 	adds r0, r1, #4
 	ldr r0, [r4, r0]
 	ldr r1, [r4, #0x3c]
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	ldr r1, ov00_data_020f5e0c @ =0x000010a8
 	ldr r2, ov00_data_020f5dfc @ =0x00000333
 	str r0, [r4, r1]
 	adds r0, r1, #4
 	ldr r0, [r4, r0]
 	ldr r1, [r4, #0x40]
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	ldr r2, ov00_data_020f5e10 @ =0x000010ac
 	adds r1, r4, #0
 	str r0, [r4, r2]
@@ -3246,40 +3246,40 @@ ov00_func_020f6374: @ 0x020f6374
 	ldr r0, [r4, #0x20]
 	ldr r1, [r4, r1]
 	ldr r2, ov00_data_020f6650 @ =0x00000333
-	blx func_01ffb20c
+	blx Math_LerpToward
 	movs r1, #0xd9
 	str r0, [r4, #0x20]
 	lsls r1, r1, #4
 	ldr r0, [r4, #0x24]
 	ldr r1, [r4, r1]
 	ldr r2, ov00_data_020f6650 @ =0x00000333
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r4, #0x24]
 	ldr r1, ov00_data_020f6654 @ =0x00000d94
 	ldr r0, [r4, #0x28]
 	ldr r1, [r4, r1]
 	ldr r2, ov00_data_020f6650 @ =0x00000333
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r4, #0x28]
 	ldr r0, ov00_data_020f6658 @ =0x00000d98
 	ldr r1, [r4, #0x38]
 	ldr r0, [r4, r0]
 	ldr r2, ov00_data_020f6650 @ =0x00000333
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	ldr r1, ov00_data_020f6658 @ =0x00000d98
 	ldr r2, ov00_data_020f6650 @ =0x00000333
 	str r0, [r4, r1]
 	adds r0, r1, #4
 	ldr r0, [r4, r0]
 	ldr r1, [r4, #0x3c]
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	ldr r1, ov00_data_020f665c @ =0x00000d9c
 	ldr r2, ov00_data_020f6660 @ =0x00000666
 	str r0, [r4, r1]
 	adds r0, r1, #4
 	ldr r0, [r4, r0]
 	ldr r1, [r4, #0x40]
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	movs r2, #0xda
 	lsls r2, r2, #4
 	str r0, [r4, r2]
@@ -4369,40 +4369,40 @@ ov00_func_020f6bc8: @ 0x020f6bc8
 	ldr r0, [r4, #0x20]
 	ldr r1, [r4, r1]
 	ldr r2, ov00_data_020f6e88 @ =0x00000333
-	blx func_01ffb20c
+	blx Math_LerpToward
 	movs r1, #0x25
 	str r0, [r4, #0x20]
 	lsls r1, r1, #6
 	ldr r0, [r4, #0x24]
 	ldr r1, [r4, r1]
 	ldr r2, ov00_data_020f6e88 @ =0x00000333
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r4, #0x24]
 	ldr r1, ov00_data_020f6e8c @ =0x00000944
 	ldr r0, [r4, #0x28]
 	ldr r1, [r4, r1]
 	ldr r2, ov00_data_020f6e88 @ =0x00000333
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r4, #0x28]
 	ldr r0, ov00_data_020f6e90 @ =0x00000948
 	ldr r1, [r4, #0x38]
 	ldr r0, [r4, r0]
 	ldr r2, ov00_data_020f6e88 @ =0x00000333
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	ldr r1, ov00_data_020f6e90 @ =0x00000948
 	ldr r2, ov00_data_020f6e88 @ =0x00000333
 	str r0, [r4, r1]
 	adds r0, r1, #4
 	ldr r0, [r4, r0]
 	ldr r1, [r4, #0x3c]
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	ldr r1, ov00_data_020f6e94 @ =0x0000094c
 	ldr r2, ov00_data_020f6e88 @ =0x00000333
 	str r0, [r4, r1]
 	adds r0, r1, #4
 	ldr r0, [r4, r0]
 	ldr r1, [r4, #0x40]
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	movs r2, #0x95
 	lsls r2, r2, #4
 	str r0, [r4, r2]
@@ -7985,7 +7985,7 @@ ov00_func_020f891c: @ 0x020f891c
 	adds3 r0, r0, 4
 	movs r2, #3
 	movs r3, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	cmp r0, #6
 	ble .Lov00_020f8994
 	add sp, #0x170
@@ -8450,7 +8450,7 @@ ov00_func_020f8be4: @ 0x020f8be4
 	lsls r7, r0, #0x14
 	orrs r7, r1
 	adds r0, r7, #0
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	movs r0, #2
 	lsls r0, r0, #0xe
@@ -8464,7 +8464,7 @@ ov00_func_020f8be4: @ 0x020f8be4
 	ldr r0, [r0, #0x24]
 	str r0, [sp, #0x14]
 	adds r0, r7, #0
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r1, r0, #0
 	movs r0, #2
 	lsls r0, r0, #0xe
@@ -8530,7 +8530,7 @@ ov00_func_020f8be4: @ 0x020f8be4
 	orrs r6, r1
 	adds r0, r6, #0
 	str r3, [r4, #4]
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	movs r0, #5
 	ldr r2, [sp, #0xc]
@@ -8567,7 +8567,7 @@ ov00_func_020f8be4: @ 0x020f8be4
 	adds r0, r0, r1
 	str r0, [sp, #0x14]
 	adds r0, r6, #0
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r1, r0, #0
 	movs r0, #5
 	ldr r2, [sp, #0xc]

@@ -1420,8 +1420,8 @@ func_02018a60: @ 0x02018a60
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02018a64
-func_02018a64: @ 0x02018a64
+	thumb_func_start World_AddBounds
+World_AddBounds: @ 0x02018a64
 	push {r4, lr}
 	adds r4, r1, #0
 	adds r1, #0x27
@@ -1459,8 +1459,8 @@ func_02018a64: @ 0x02018a64
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02018aa8
-func_02018aa8: @ 0x02018aa8
+	thumb_func_start World_RemoveBounds
+World_RemoveBounds: @ 0x02018aa8
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	movs r1, #0x24
@@ -4874,17 +4874,17 @@ func_0201a234: @ 0x0201a234
 	ldr r0, [r4, #0xc]
 	ldr r1, [r6, #0xc]
 	ldr r2, [sp, #0xc]
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	str r0, [sp, #0x58]
 	ldr r0, [r4, #0x10]
 	ldr r1, [r6, #0x10]
 	ldr r2, [sp, #0xc]
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	str r0, [sp, #0x5c]
 	ldr r0, [r4, #0x14]
 	ldr r1, [r6, #0x14]
 	ldr r2, [sp, #0xc]
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	str r0, [sp, #0x60]
 	ldr r1, [r5]
 	movs r0, #0xa
@@ -5473,7 +5473,7 @@ func_0201a7c4: @ 0x0201a7c4
 	adds r0, #0x90
 	ldr r0, [r0]
 	movs r2, #0
-	bl func_02018a64
+	bl World_AddBounds
 	adds r0, r4, #0
 	adds r0, #0x28
 	bl func_02011df0
@@ -5522,7 +5522,7 @@ func_0201a828: @ 0x0201a828
 	adds r0, #0x90
 	ldr r0, [r0]
 	movs r2, #0
-	bl func_02018a64
+	bl World_AddBounds
 	adds r0, r4, #0
 	adds r0, #0x28
 	bl func_02011df0
@@ -5553,7 +5553,7 @@ func_0201a88c: @ 0x0201a88c
 	ldr r0, [r4, #0x50]
 	adds r0, #0x90
 	ldr r0, [r0]
-	bl func_02018aa8
+	bl World_RemoveBounds
 	adds r0, r4, #0
 	adds r0, #0x28
 	bl func_02011e48
@@ -5730,7 +5730,7 @@ func_0201a9ac: @ 0x0201a9ac
 	movs r2, #0
 	adds r0, #0x90
 	ldr r0, [r0]
-	bl func_02018a64
+	bl World_AddBounds
 	adds r0, r4, #0
 	pop {r4, r5, r6, pc}
 data_0201aa08: @ 0x0201aa08
@@ -5758,7 +5758,7 @@ func_0201aa18: @ 0x0201aa18
 	ldr r0, [r4, #0x50]
 	adds r0, #0x90
 	ldr r0, [r0]
-	bl func_02018aa8
+	bl World_RemoveBounds
 	adds r0, r4, #0
 	adds r0, #0x2c
 	bl func_02011e48
@@ -5786,7 +5786,7 @@ func_0201aa4c: @ 0x0201aa4c
 	ldr r0, [r4, #0x50]
 	adds r0, #0x90
 	ldr r0, [r0]
-	bl func_02018aa8
+	bl World_RemoveBounds
 	adds r0, r4, #0
 	adds r0, #0x2c
 	bl func_02011e48
@@ -6013,8 +6013,8 @@ func_0201aba0: @ 0x0201aba0
 	pop {r4, r5, r6, r7, r8, sb}
 	bx lr
 
-	arm_func_start func_0201ac40
-func_0201ac40: @ 0x0201ac40
+	arm_func_start Bits_ReadAt
+Bits_ReadAt: @ 0x0201ac40
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	add r6, r0, r1, lsr #3
 	mov r8, r2

@@ -1806,7 +1806,7 @@ func_020558fc: @ 0x020558fc
 	adds r0, r4, #1
 	movs r2, #3
 	adds r3, r1, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_02055ab8
@@ -1821,7 +1821,7 @@ func_02055918: @ 0x02055918
 	adds r0, r4, #1
 	movs r2, #3
 	adds r3, r1, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_02055ab8
@@ -1836,7 +1836,7 @@ func_02055934: @ 0x02055934
 	adds r0, r4, #1
 	movs r2, #3
 	adds r3, r1, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_02055ab8
@@ -1851,7 +1851,7 @@ func_02055950: @ 0x02055950
 	movs r1, #3
 	movs r2, #0xc
 	movs r3, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_02055ab8
@@ -1866,7 +1866,7 @@ func_0205596c: @ 0x0205596c
 	adds r0, r4, #1
 	movs r2, #0xa
 	adds r3, r1, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_02055ab8
@@ -1881,7 +1881,7 @@ func_02055988: @ 0x02055988
 	adds r0, r4, #1
 	movs r2, #0xa
 	adds r3, r1, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_02055ab8
@@ -1896,7 +1896,7 @@ func_020559a4: @ 0x020559a4
 	adds r0, r4, #1
 	movs r2, #3
 	adds r3, r1, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_02055ab8
@@ -1911,7 +1911,7 @@ func_020559c0: @ 0x020559c0
 	adds r0, r4, #1
 	movs r2, #3
 	adds r3, r1, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	adds r0, r4, #0
@@ -1969,7 +1969,7 @@ func_020559dc: @ 0x020559dc
 	adds r0, r5, #1
 	movs r2, #0x20
 	adds r3, r1, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	str r6, [sp]
 	str r4, [sp, #4]
 	str r0, [sp, #8]
@@ -2056,7 +2056,7 @@ func_02055ad8: @ 0x02055ad8
 	adds r0, r4, #1
 	movs r2, #3
 	adds r3, r1, #0
-	blx func_0201ac40
+	blx Bits_ReadAt
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_02055ab8
@@ -2228,14 +2228,14 @@ func_02055bc4: @ 0x02055bc4
 	ldr r0, [sp, #4]
 	ldr r0, [r0, #0x14]
 	rsbs r0, r0, #0
-	blx func_01ffc288
+	blx Math_Sin
 	str r0, [sp, #0x30]
 	movs r0, #0
 	str r0, [sp, #0x34]
 	ldr r0, [sp, #4]
 	ldr r0, [r0, #0x14]
 	rsbs r0, r0, #0
-	blx func_01ffc2c0
+	blx Math_Cos
 	rsbs r0, r0, #0
 	str r0, [sp, #0x38]
 	ldr r0, [sp, #4]

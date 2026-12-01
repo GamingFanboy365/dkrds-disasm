@@ -504,7 +504,7 @@ ov04_func_020e25fc: @ 0x020e25fc
 	movs r0, #5
 	lsls r0, r0, #6
 	adds r0, r4, r0
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x48
 	bl func_020733fc
@@ -587,7 +587,7 @@ ov04_func_020e25fc: @ 0x020e25fc
 	movs r0, #5
 	lsls r0, r0, #6
 	adds r0, r4, r0
-	bl func_0200ed30
+	bl ObjectManager_Dtor
 	movs r0, #0x49
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -622,7 +622,7 @@ ov04_func_020e2704: @ 0x020e2704
 	movs r0, #5
 	lsls r0, r0, #6
 	adds r0, r4, r0
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x48
 	bl func_020733fc
@@ -705,7 +705,7 @@ ov04_func_020e2704: @ 0x020e2704
 	movs r0, #5
 	lsls r0, r0, #6
 	adds r0, r4, r0
-	bl func_0200ed30
+	bl ObjectManager_Dtor
 	movs r0, #0x49
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -743,7 +743,7 @@ ov04_func_020e2814: @ 0x020e2814
 	movs r0, #5
 	lsls r0, r0, #6
 	adds r0, r4, r0
-	bl func_0200ef58
+	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
 	adds r0, #0x48
 	bl func_020733fc
@@ -826,7 +826,7 @@ ov04_func_020e2814: @ 0x020e2814
 	movs r0, #5
 	lsls r0, r0, #6
 	adds r0, r4, r0
-	bl func_0200ed30
+	bl ObjectManager_Dtor
 	movs r0, #0x49
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -1524,14 +1524,14 @@ ov04_func_020e2df8: @ 0x020e2df8
 ov04_func_020e2ef8: @ 0x020e2ef8
 	movs r0, #2
 	lsls r0, r0, #0x12
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r6, r0, #0
 	movs r0, #2
 
 	thumb_func_start ov04_func_020e2f04
 ov04_func_020e2f04: @ 0x020e2f04
 	lsls r0, r0, #0x12
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r0, #0
 	add r0, sp, #0x10
 	adds r2, r6, #0

@@ -94,8 +94,8 @@ func_01ffc214: @ 0x01ffc214
 	orr r0, r0, r1, lsl #20
 	pop {r4, pc}
 
-	arm_func_start func_01ffc250
-func_01ffc250: @ 0x01ffc250
+	arm_func_start Mem_Copy32
+Mem_Copy32: @ 0x01ffc250
 	subs r2, r2, #0x10
 	bpl .L01ffc264
 	cmn r2, #0x10
@@ -110,10 +110,10 @@ func_01ffc250: @ 0x01ffc250
 	str r3, [r1], #4
 	ldr r3, [r0], #4
 	str r3, [r1], #4
-	b func_01ffc250
+	b Mem_Copy32
 
-	arm_func_start func_01ffc288
-func_01ffc288: @ 0x01ffc288
+	arm_func_start Math_Sin
+Math_Sin: @ 0x01ffc288
 	bic r1, r0, #0xc0
 	lsl r1, r1, #0xc
 	ldr r3, data_01ffc2bc @ =0x0208f668
@@ -130,8 +130,8 @@ func_01ffc288: @ 0x01ffc288
 data_01ffc2bc: @ 0x01ffc2bc
 	.word data_0208f668
 
-	arm_func_start func_01ffc2c0
-func_01ffc2c0: @ 0x01ffc2c0
+	arm_func_start Math_Cos
+Math_Cos: @ 0x01ffc2c0
 	bic r1, r0, #0xc0
 	lsl r1, r1, #0xc
 	ldr r3, data_01ffc2f4 @ =0x0208f668
@@ -3051,7 +3051,7 @@ func_01ffe748: @ 0x01ffe748
 	str r2, [sp, #0x19c]
 	bl func_01ffb450
 	add r0, sp, #0xc8
-	bl func_01ffbeec
+	bl VEC_Zero
 	add r8, sp, #0x104
 	add r0, sl, #0x1cc
 	mov r4, r8
@@ -3093,7 +3093,7 @@ func_01ffe748: @ 0x01ffe748
 	bl func_02070178
 	b .L01ffe85c
 .L01ffe858:
-	bl func_01ffbeec
+	bl VEC_Zero
 .L01ffe85c:
 	ldr r1, [sl, #0x5a4]
 	add r0, sl, #0x1a4
@@ -3247,7 +3247,7 @@ func_01ffe748: @ 0x01ffe748
 	str r1, [sp, #0x180]
 	ldr r1, [sp, #0x20]
 	str r1, [sp, #0x184]
-	bl func_01ffbeec
+	bl VEC_Zero
 .L01ffeab4:
 	cmp r7, #0
 	beq .L01ffeb04
@@ -3818,9 +3818,9 @@ func_01ffe748: @ 0x01ffe748
 	blx func_0203abe4
 	add r0, sl, #0x3ec
 	add r0, r0, #0x400
-	bl func_01ffbeec
+	bl VEC_Zero
 	add r0, sp, #0x98
-	bl func_01ffbeec
+	bl VEC_Zero
 	add r7, sp, #0xd4
 	add r8, sp, #0x104
 	mov sb, #0

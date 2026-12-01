@@ -809,7 +809,7 @@ ov00_data_020e4f6c: @ 0x020e4f6c
 	ldr r1, [sp, #8]
 	ldr r0, [r7]
 	ldr r1, [r1]
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	adds r4, r0, #0
 	beq .Lov00_020e5214
 .Lov00_020e51e2:
@@ -1328,7 +1328,7 @@ ov00_func_020e5548: @ 0x020e5548
 	ldr r0, ov00_data_020e57c0 @ =0x027e0ba4
 	ldr r1, [r1, #0x10]
 	ldr r0, [r0]
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	beq .Lov00_020e562a
 	ldr r1, [r0]
@@ -1407,7 +1407,7 @@ ov00_func_020e5548: @ 0x020e5548
 	ldr r0, ov00_data_020e57c0 @ =0x027e0ba4
 	ldr r1, [r1, #0x10]
 	ldr r0, [r0]
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	beq .Lov00_020e56d4
 	ldr r1, [r0]
@@ -2992,11 +2992,11 @@ ov00_func_020e6264: @ 0x020e6264
 .Lov00_020e6300:
 	adds r0, r4, #0
 	adds r0, #0x28
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	movs r0, #0xe2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	ldr r0, ov00_data_020e644c @ =0x027e0bf0
 	ldr r0, [r0]
 	bl func_020077fc
@@ -3230,11 +3230,11 @@ ov00_func_020e646c: @ 0x020e646c
 .Lov00_020e6508:
 	adds r0, r4, #0
 	adds r0, #0x28
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	movs r0, #0xe2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ef4c
+	bl ObjectManager_DeleteAll
 	ldr r0, ov00_data_020e6658 @ =0x027e0bf0
 	ldr r0, [r0]
 	bl func_020077fc
@@ -6734,7 +6734,7 @@ ov00_func_020e8024: @ 0x020e8024
 	adds r4, r1, #0
 	adds r0, #0x28
 	movs r1, #0xec
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	beq .Lov00_020e803a
 	adds r1, r4, #0
@@ -6818,7 +6818,7 @@ ov00_func_020e80b8: @ 0x020e80b8
 	movs r1, #0xec
 	bx r3
 ov00_data_020e80c0: @ 0x020e80c0
-	.word func_0200ef8c
+	.word ObjectManager_FindByHandle
 
 	thumb_func_start ov00_func_020e80c4
 ov00_func_020e80c4: @ 0x020e80c4
@@ -7410,7 +7410,7 @@ ov00_data_020e852c: @ 0x020e852c
 .Lov00_020e8530:
 	ldr r1, [r4, #0x10]
 	ldr r0, [r0]
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	adds r6, r0, #0
 	cmp r5, #0
 	beq .Lov00_020e854a
@@ -7830,7 +7830,7 @@ ov00_data_020e852c: @ 0x020e852c
 	ldr r0, ov00_data_020e8934 @ =0x027e0ba4
 	ldr r1, [r4, #0x10]
 	ldr r0, [r0]
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	bl Object_Destroy
 	movs r0, #0
 	ldrsh r0, [r4, r0]
@@ -7930,7 +7930,7 @@ ov00_data_020e8938: @ 0x020e8938
 	ldr r0, ov00_data_020e8a10 @ =0x027e0ba4
 	ldr r1, ov00_data_020e8a14 @ =0x0000015e
 	ldr r0, [r0]
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	beq .Lov00_020e898e
 	bl ov00_func_020f8f70
@@ -7959,7 +7959,7 @@ ov00_data_020e8938: @ 0x020e8938
 	ldr r0, [sp, #8]
 	movs r1, #0xec
 	adds r0, #0x28
-	bl func_0200ef8c
+	bl ObjectManager_FindByHandle
 	ldr r2, ov00_data_020e8a18 @ =0x00000333
 	movs r1, #0
 	movs r3, #1

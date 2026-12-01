@@ -140,7 +140,7 @@ func_02038530: @ 0x02038530
 	lsls r1, r1, #0xc
 	subs r0, r1, r0
 	lsls r0, r0, #6
-	blx func_01ffc2c0
+	blx Math_Cos
 	movs r3, #0x6d
 	movs r1, #1
 	lsls r3, r3, #2
@@ -493,7 +493,7 @@ func_020387b4: @ 0x020387b4
 	ldr r0, [r0]
 	bl func_02070964
 	lsls r0, r0, #6
-	blx func_01ffc288
+	blx Math_Sin
 	movs r1, #1
 	lsls r1, r1, #0xc
 	subs r5, r1, r0
@@ -1092,7 +1092,7 @@ func_02038d78: @ 0x02038d78
 	movs r2, #0x52
 	adds r1, r4, #0
 	lsls r2, r2, #2
-	blx func_01ffb20c
+	blx Math_LerpToward
 	adds r1, r5, #0
 	adds r1, #0xc4
 	str r0, [r1]
@@ -1751,7 +1751,7 @@ func_020391e8: @ 0x020391e8
 	pop {r4, r5, pc}
 .L02039290:
 	add r0, sp, #0
-	blx func_01ffbeec
+	blx VEC_Zero
 	movs r2, #9
 	lsls r2, r2, #6
 	movs r3, #0x49
@@ -1793,7 +1793,7 @@ func_020391e8: @ 0x020391e8
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
 	ldr r2, [r2, #0x18]
-	blx func_01ffb20c
+	blx Math_LerpToward
 	movs r1, #0x82
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -3274,12 +3274,12 @@ func_0203a254: @ 0x0203a254
 	adds r5, r0, #0
 	ldr r0, [r5, #0x3c]
 	adds r4, r1, #0
-	blx func_01ffc288
+	blx Math_Sin
 	str r0, [sp]
 	ldr r0, data_0203a2a4 @ =0x000004cd
 	str r0, [sp, #4]
 	ldr r0, [r5, #0x3c]
-	blx func_01ffc2c0
+	blx Math_Cos
 	str r0, [sp, #8]
 	movs r0, #0x85
 	lsls r0, r0, #2
@@ -6543,7 +6543,7 @@ func_0203baa4: @ 0x0203baa4
 	adds r1, r0, #0
 	ldr r0, [sp]
 	adds r2, r7, #0
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r6, r4]
 	movs r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
@@ -6606,7 +6606,7 @@ func_0203bb48: @ 0x0203bb48
 	movs r1, #0x40
 	blx FX_Mul
 	lsls r0, r0, #6
-	blx func_01ffc2c0
+	blx Math_Cos
 	ldr r1, [sp, #4]
 	muls r1, r0, r1
 	asrs r1, r1, #0xc
@@ -6617,7 +6617,7 @@ func_0203bb48: @ 0x0203bb48
 	movs r1, #0x40
 	blx FX_Mul
 	lsls r0, r0, #6
-	blx func_01ffc2c0
+	blx Math_Cos
 	ldr r1, [sp, #4]
 	muls r1, r0, r1
 	asrs r1, r1, #0xc
@@ -6665,7 +6665,7 @@ func_0203bb48: @ 0x0203bb48
 	ldr r0, [r7]
 	movs r1, #0
 	lsls r2, r2, #0xa
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r7]
 	b .L0203bc1e
 .L0203bc0e:

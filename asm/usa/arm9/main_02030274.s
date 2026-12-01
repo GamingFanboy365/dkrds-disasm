@@ -216,7 +216,7 @@ func_02030400: @ 0x02030400
 	adds r0, r4, #1
 	movs r2, #3
 	adds r3, r1, #0
-	blx func_0201a920
+	blx Bits_ReadAt
 	lsls r1, r0, #2
 	ldr r0, data_02030448 @ =0x027e0c28
 	ldr r0, [r0, r1]
@@ -226,7 +226,7 @@ func_02030400: @ 0x02030400
 	adds r0, r4, #1
 	movs r2, #3
 	adds r3, r1, #0
-	blx func_0201a920
+	blx Bits_ReadAt
 	adds r1, r0, #0
 	adds r0, r5, #0
 	ldr r2, [r0]
@@ -578,10 +578,10 @@ func_02030560: @ 0x02030560
 	subs r0, #0x1e
 	adds r0, r5, r0
 	strb r1, [r5, r2]
-	blx func_01ffbeec
+	blx VEC_Zero
 	ldr r0, data_020306e0 @ =0x00000d2c
 	adds r0, r5, r0
-	blx func_01ffbeec
+	blx VEC_Zero
 	adds r0, r5, #0
 	pop {r3, r4, r5, r6, r7, pc}
 data_020306c8: @ 0x020306c8
@@ -772,10 +772,10 @@ func_020306e4: @ 0x020306e4
 	subs r0, #0x1e
 	adds r0, r5, r0
 	strb r1, [r5, r2]
-	blx func_01ffbeec
+	blx VEC_Zero
 	ldr r0, data_02030864 @ =0x00000d2c
 	adds r0, r5, r0
-	blx func_01ffbeec
+	blx VEC_Zero
 	adds r0, r5, #0
 	pop {r3, r4, r5, r6, r7, pc}
 data_0203084c: @ 0x0203084c
@@ -1485,19 +1485,19 @@ func_02030db0: @ 0x02030db0
 	str r0, [sp, #0x10]
 .L02030dcc:
 	add r0, sp, #0xc0
-	blx func_01ffbeec
+	blx VEC_Zero
 	add r0, sp, #0xcc
-	blx func_01ffbeec
+	blx VEC_Zero
 	add r0, sp, #0xb4
-	blx func_01ffbeec
+	blx VEC_Zero
 	add r0, sp, #0xe4
-	blx func_01ffbeec
+	blx VEC_Zero
 	add r0, sp, #0xd8
-	blx func_01ffbeec
+	blx VEC_Zero
 	add r0, sp, #0x90
-	blx func_01ffbeec
+	blx VEC_Zero
 	add r0, sp, #0x9c
-	blx func_01ffbeec
+	blx VEC_Zero
 	movs r1, #0x56
 	lsls r1, r1, #2
 	ldr r0, [r5, r1]
@@ -1754,7 +1754,7 @@ func_02030db0: @ 0x02030db0
 	lsls r0, r0, #6
 	ldr r0, [r5, r0]
 	ldr r2, data_02031198 @ =0x00000333
-	blx func_01ffb20c
+	blx Math_LerpToward
 	movs r1, #0x32
 	lsls r1, r1, #6
 	str r0, [r5, r1]
@@ -1856,7 +1856,7 @@ func_02030db0: @ 0x02030db0
 	ldr r0, [r5, r2]
 	rsbs r1, r1, #0
 	adds r2, #0x88
-	blx func_01ffb12c
+	blx Math_LerpAngle
 	movs r1, #0x59
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -2400,10 +2400,10 @@ data_020311b8: @ 0x020311b8
 	ldr r0, [r5, r0]
 	blx func_01ffc350
 	adds r7, r0, #0
-	blx func_01ffc2c0
+	blx Math_Cos
 	adds r6, r0, #0
 	adds r0, r7, #0
-	blx func_01ffc288
+	blx Math_Sin
 	movs r0, #0xef
 	muls r0, r6, r0
 	asrs r0, r0, #0xc
@@ -4339,7 +4339,7 @@ func_020321a0: @ 0x020321a0
 	ldr r0, [r6]
 	movs r1, #0
 	lsls r2, r2, #0xa
-	blx func_01ffb20c
+	blx Math_LerpToward
 	str r0, [r6]
 .L02032374:
 	ldr r0, [sp, #0x14]
@@ -4360,7 +4360,7 @@ func_020321a0: @ 0x020321a0
 	ldr r0, [r4]
 	adds r1, r6, #0
 	adds r2, r7, #0
-	blx func_01ffb20c
+	blx Math_LerpToward
 	adds3 r5, r5, 1
 	stm r4!, {r0}
 	cmp r5, #4
@@ -4833,18 +4833,18 @@ func_02032674: @ 0x02032674
 	cmp r0, #0
 	beq .L0203275e
 	lsls r0, r0, #0xc
-	blx func_02088fa0
+	blx _fflt
 	adds r1, r0, #0
 	movs r0, #0x3f
 	lsls r0, r0, #0x18
-	blx func_02088558
+	blx _fadd
 	b .L0203276c
 .L0203275e:
 	lsls r0, r0, #0xc
-	blx func_02088fa0
+	blx _fflt
 	movs r1, #0x3f
 	lsls r1, r1, #0x18
-	blx func_020891d4
+	blx _fsub
 .L0203276c:
 	blx _ffix
 	movs r1, #0x10
@@ -5263,12 +5263,12 @@ func_02032968: @ 0x02032968
 	ldr r0, [r5, r1]
 	adds3 r1, r1, 4
 	ldr r1, [r5, r1]
-	blx func_01ffb20c
+	blx Math_LerpToward
 	ldr r1, data_02032bc8 @ =0x00000cd4
 	str r0, [r5, r1]
 	subs r1, #0x40
 	ldr r0, [r5, r1]
-	blx func_01ffc288
+	blx Math_Sin
 	ldr r1, data_02032bc8 @ =0x00000cd4
 	ldr r1, [r5, r1]
 	blx FX_Mul
@@ -5282,7 +5282,7 @@ func_02032968: @ 0x02032968
 	ldr r0, data_02032bd0 @ =0x000007cc
 	ldr r2, data_02032bd4 @ =0x000004cd
 	ldr r0, [r5, r0]
-	blx func_01ffb20c
+	blx Math_LerpToward
 	ldr r1, data_02032bd0 @ =0x000007cc
 	str r0, [r5, r1]
 	ldr r1, [r5, r1]
@@ -5377,12 +5377,12 @@ func_02032968: @ 0x02032968
 	ldr r0, [r5, r0]
 	ldr r1, [r5, r1]
 	asrs r4, r6, #0x1f
-	blx func_01ffb20c
+	blx Math_LerpToward
 	ldr r1, data_02032be8 @ =0x00000ce8
 	str r0, [r5, r1]
 	subs r0, r1, #4
 	ldr r0, [r5, r0]
-	blx func_01ffc288
+	blx Math_Sin
 	adds r1, r6, #0
 	adds r7, r0, #0
 	ldr r0, data_02032be8 @ =0x00000ce8
@@ -5406,7 +5406,7 @@ func_02032968: @ 0x02032968
 	subs r0, #0x49
 	ldr r0, [r5, r0]
 	ldr r2, data_02032bd4 @ =0x000004cd
-	blx func_01ffb20c
+	blx Math_LerpToward
 	ldr r1, data_02032bec @ =0x00000cf4
 	str r0, [r5, r1]
 	pop {r3, r4, r5, r6, r7, pc}
@@ -5578,7 +5578,7 @@ data_02032cac: @ 0x02032cac
 func_02032cb0: @ 0x02032cb0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e6bc
+	bl Object_Ctor
 	ldr r0, data_02032cf8 @ =0x02097758
 	adds r1, r4, #0
 	str r0, [r4]
@@ -5636,7 +5636,7 @@ func_02032d08: @ 0x02032d08
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02032d30: @ 0x02032d30
@@ -5660,7 +5660,7 @@ func_02032d38: @ 0x02032d38
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl Object_Ctor
+	bl Object_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -7107,12 +7107,12 @@ func_020338ac: @ 0x020338ac
 	adds r4, r1, #0
 	adds r5, r0, #0
 	adds r0, r4, #0
-	blx func_01ffc288
+	blx Math_Sin
 	movs r1, #0x93
 	lsls r1, r1, #2
 	str r0, [r5, r1]
 	adds r0, r4, #0
-	blx func_01ffc2c0
+	blx Math_Cos
 	movs r1, #0x25
 	lsls r1, r1, #4
 	str r0, [r5, r1]
@@ -8140,7 +8140,7 @@ func_020340b4: @ 0x020340b4
 	beq .L02034100
 	ldr r0, data_02034118 @ =0x00000814
 	adds r0, r4, r0
-	blx func_01ffbeec
+	blx VEC_Zero
 	movs r0, #0x81
 	movs r1, #0
 	lsls r0, r0, #4
