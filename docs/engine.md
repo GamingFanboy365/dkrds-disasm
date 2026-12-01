@@ -43,7 +43,7 @@ and `+0x0E` (`Sprite_SetAffine`).
 
 `Vram_AssignBanks` (`0x02017B90`) maps a use index to the NitroSDK bank
 setters: 0 texture, 1 texture palette, 2 BG, 3 sub BG, 4 OBJ, 5 sub OBJ,
-6 LCDC, 7 OBJ extended palette, 8 sub OBJ extended palette. The sprite
+6 LCDC, 7 OBJ extended palette, 8 sub OBJ extended palette. The
 VRAM allocator pools use the same indices: textures free their image
 data to pool 0 and their palette to pool 1 (`Texture_FreeVram`), and
 sprites allocate from 4/5 (main/sub OBJ).
