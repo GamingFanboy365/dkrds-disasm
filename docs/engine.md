@@ -44,4 +44,5 @@ and `+0x0E` (`Sprite_SetAffine`).
 `Vram_AssignBanks` (`0x02017B90`) maps a use index to the NitroSDK bank
 setters: 0 texture, 1 texture palette, 2 BG, 3 sub BG, 4 OBJ, 5 sub OBJ,
 6 LCDC, 7 OBJ extended palette, 8 sub OBJ extended palette. The sprite
-VRAM pools 4 and 5 are the main and sub OBJ banks.
+VRAM pools 4 and 5 use the same indices, so they are presumably the main
+and sub OBJ banks (not yet confirmed).
