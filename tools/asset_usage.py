@@ -6,9 +6,12 @@ usage: tools/asset_usage.py <ver>
   live      listed in the manifest of a level that some scene loads
             (config/<ver>/scenes.json, from tools/scenes.py) or ALWAYS_LOADED
   orphan    listed only in manifests no scene loads (test/debug levels)
-  code      in no manifest, but the ID appears as a constant somewhere in
-            the code, so it may be loaded directly (needs checking)
-  unused    in no manifest and the ID never appears in the code
+  unused    in no manifest at all. The only reader of assets.bin is
+            AssetSet_ReadAll, whose ID list always comes from a .lev file
+            (AssetSet_AddManifest), so these can never be loaded.
+
+The last column flags 'id-in-code' when the ID value also occurs as a
+constant in the code (almost always a coincidental small number).
 
 Writes config/<ver>/asset_usage.txt (one line per asset) and prints a summary.
 """
@@ -83,20 +86,19 @@ def main():
             st = "live"
         elif aid in users:
             st = "orphan"
-        elif consts[aid]:
-            st = "code"
         else:
             st = "unused"
-        rows.append((aid, "-" if headerless else f"0x{t:02x}", s, st, users.get(aid, [])))
+        note = "id-in-code" if st == "unused" and consts[aid] else ""
+        rows.append((aid, "-" if headerless else f"0x{t:02x}", s, st, users.get(aid, []), note))
     os.makedirs(f"config/{ver}", exist_ok=True)
     with open(f"config/{ver}/asset_usage.txt", "w") as f:
-        f.write("# id type stored_size status levels  (see tools/asset_usage.py)\n")
-        for aid, t, s, st, u in rows:
-            f.write(f"0x{aid:04x} {t:>4} 0x{s:06x} {st:6} {','.join(u)}\n")
+        f.write("# id type stored_size status levels note  (see tools/asset_usage.py)\n")
+        for aid, t, s, st, u, note in rows:
+            f.write(f"0x{aid:04x} {t:>4} 0x{s:06x} {st:6} {','.join(u) or '-'} {note}\n")
     c = collections.Counter(r[3] for r in rows)
-    print(f"{ver}: {len(rows)} assets: " + ", ".join(f"{k} {c[k]}" for k in ("live", "orphan", "code", "unused")))
+    print(f"{ver}: {len(rows)} assets: " + ", ".join(f"{k} {c[k]}" for k in ("live", "orphan", "unused")))
     bt = collections.defaultdict(collections.Counter)
-    for aid, t, s, st, u in rows:
+    for aid, t, s, st, u, note in rows:
         bt[t][st] += 1
     for t in sorted(bt):
         print(f"  type {t:>4}: " + ", ".join(f"{k} {v}" for k, v in sorted(bt[t].items())))

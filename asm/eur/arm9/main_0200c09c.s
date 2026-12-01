@@ -3308,7 +3308,7 @@ func_0200da78: @ 0x0200da78
 	str r0, [r5, #0x28]
 	bl func_020787e4
 	ldr r0, data_0200dab4 @ =0x02095080
-	bl func_02078640
+	bl FS_ChangeDir
 	adds r0, r6, #0
 	movs r1, #0
 	bl func_0200df2c
@@ -3321,8 +3321,8 @@ func_0200da78: @ 0x0200da78
 data_0200dab4: @ 0x0200dab4
 	.word data_02095080
 
-	thumb_func_start func_0200dab8
-func_0200dab8: @ 0x0200dab8
+	thumb_func_start AssetSet_ReadAll
+AssetSet_ReadAll: @ 0x0200dab8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x30
 	adds r5, r0, #0
@@ -3346,7 +3346,7 @@ func_0200dab8: @ 0x0200dab8
 	lsls r0, r0, #0xc
 	bl func_02070964
 	str r0, [sp, #4]
-	bl func_0200ddc4
+	bl AssetArchive_Open
 	movs r0, #3
 	adds r4, r6, #0
 	str r0, [sp, #0x18]
@@ -3393,7 +3393,7 @@ func_0200dab8: @ 0x0200dab8
 	asrs r0, r0, #0x10
 	adds r1, r7, #0
 	add r3, sp, #0x20
-	bl func_0200de1c
+	bl AssetArchive_Read
 	ldr r0, [sp, #0x20]
 	adds r1, r0, #3
 	ldr r0, [sp, #0x14]
@@ -3443,7 +3443,7 @@ func_0200dab8: @ 0x0200dab8
 	ldrh r0, [r5]
 	cmp r4, r0
 	blt .L0200daf8
-	bl func_0200de74
+	bl AssetArchive_Close
 	ldr r0, [sp, #0xc]
 	strh r6, [r5, #2]
 	str r0, [r5, #0x18]
@@ -3485,7 +3485,7 @@ func_0200dab8: @ 0x0200dab8
 	adds r2, r6, #0
 	bl func_02073e70
 	add r0, sp, #0x24
-	bl func_0200df00
+	bl File_GetSize
 	adds r7, r7, r0
 .L0200dc00:
 	adds3 r4, r4, 1
@@ -3502,8 +3502,8 @@ func_0200dab8: @ 0x0200dab8
 data_0200dc14: @ 0x0200dc14
 	.word data_02095088
 
-	thumb_func_start func_0200dc18
-func_0200dc18: @ 0x0200dc18
+	thumb_func_start AssetSet_Decompress
+AssetSet_Decompress: @ 0x0200dc18
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -3572,7 +3572,7 @@ func_0200dc18: @ 0x0200dc18
 	beq .L0200dca4
 	ldr r0, [r5, #8]
 	adds r1, r4, #0
-	blx func_02076548
+	blx MI_UncompressHuffman
 	b .L0200dcbe
 .L0200dca4:
 	movs r1, #4
@@ -3580,7 +3580,7 @@ func_0200dc18: @ 0x0200dc18
 	beq .L0200dcbe
 	ldr r0, [r5, #8]
 	adds r1, r4, #0
-	blx func_02076620
+	blx MI_UncompressRL8
 	b .L0200dcbe
 .L0200dcb4:
 	ldr r0, [r5, #8]
@@ -3729,14 +3729,14 @@ func_0200ddb0: @ 0x0200ddb0
 	bl func_020200e0
 	pop {r3, pc}
 
-	thumb_func_start func_0200ddc4
-func_0200ddc4: @ 0x0200ddc4
+	thumb_func_start AssetArchive_Open
+AssetArchive_Open: @ 0x0200ddc4
 	push {r4, lr}
 	ldr r0, data_0200de0c @ =0x020a5a8c
-	bl func_02078338
+	bl FS_InitFile
 	ldr r0, data_0200de0c @ =0x020a5a8c
 	ldr r1, data_0200de10 @ =0x02095094
-	bl func_0207850c
+	bl FS_OpenFile
 	cmp r0, #0
 	beq .L0200de0a
 	ldr r0, data_0200de0c @ =0x020a5a8c
@@ -3772,8 +3772,8 @@ data_0200de14: @ 0x0200de14
 data_0200de18: @ 0x0200de18
 	.word 0x020a5a8c
 
-	thumb_func_start func_0200de1c
-func_0200de1c: @ 0x0200de1c
+	thumb_func_start AssetArchive_Read
+AssetArchive_Read: @ 0x0200de1c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r1, #0
 	ldr r1, data_0200de6c @ =0x020a5a8c
@@ -3803,7 +3803,7 @@ func_0200de1c: @ 0x0200de1c
 .L0200de52:
 	ldr r0, data_0200de70 @ =0x020a5a8c
 	movs r2, #0
-	bl func_02078604
+	bl FS_SeekFile
 	ldr r0, data_0200de70 @ =0x020a5a8c
 	adds r1, r7, #0
 	adds r2, r4, #0
@@ -3818,11 +3818,11 @@ data_0200de6c: @ 0x0200de6c
 data_0200de70: @ 0x0200de70
 	.word 0x020a5a8c
 
-	thumb_func_start func_0200de74
-func_0200de74: @ 0x0200de74
+	thumb_func_start AssetArchive_Close
+AssetArchive_Close: @ 0x0200de74
 	push {r3, lr}
 	ldr r0, data_0200de8c @ =0x020a5a8c
-	bl func_02078538
+	bl FS_CloseFile
 	ldr r0, data_0200de90 @ =0x020a5a8c
 	ldr r0, [r0, #0x4c]
 	bl func_0201fe04
@@ -3844,8 +3844,8 @@ func_0200de94: @ 0x0200de94
 data_0200de9c: @ 0x0200de9c
 	.word func_02078320
 
-	thumb_func_start func_0200dea0
-func_0200dea0: @ 0x0200dea0
+	thumb_func_start File_Read
+File_Read: @ 0x0200dea0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x48
 	adds r4, r0, #0
@@ -3853,10 +3853,10 @@ func_0200dea0: @ 0x0200dea0
 	adds r7, r1, #0
 	adds r6, r2, #0
 	adds r5, r3, #0
-	bl func_02078338
+	bl FS_InitFile
 	add r0, sp, #0
 	adds r1, r4, #0
-	bl func_0207850c
+	bl FS_OpenFile
 	cmp r0, #0
 	beq .L0200def8
 	ldr r1, [sp, #0x28]
@@ -3875,12 +3875,12 @@ func_0200dea0: @ 0x0200dea0
 	cmp r4, r0
 	add r0, sp, #0
 	beq .L0200dee8
-	bl func_02078538
+	bl FS_CloseFile
 	add sp, #0x48
 	movs r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 .L0200dee8:
-	bl func_02078538
+	bl FS_CloseFile
 	add sp, #0x48
 	movs r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
@@ -3894,24 +3894,24 @@ func_0200dea0: @ 0x0200dea0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200df00
-func_0200df00: @ 0x0200df00
+	thumb_func_start File_GetSize
+File_GetSize: @ 0x0200df00
 	push {r3, r4, r5, lr}
 	sub sp, #0x48
 	adds r5, r0, #0
 	add r0, sp, #0
 	movs r4, #0
-	bl func_02078338
+	bl FS_InitFile
 	add r0, sp, #0
 	adds r1, r5, #0
-	bl func_0207850c
+	bl FS_OpenFile
 	cmp r0, #0
 	beq .L0200df26
 	ldr r1, [sp, #0x28]
 	ldr r0, [sp, #0x24]
 	subs r4, r1, r0
 	add r0, sp, #0
-	bl func_02078538
+	bl FS_CloseFile
 .L0200df26:
 	adds r0, r4, #0
 	add sp, #0x48
@@ -3922,7 +3922,7 @@ func_0200df2c: @ 0x0200df2c
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
-	bl func_0200df00
+	bl File_GetSize
 	adds r5, r0, #0
 	cmp r4, #0
 	beq .L0200df3e
@@ -3940,7 +3940,7 @@ func_0200df2c: @ 0x0200df2c
 	adds r1, r4, #0
 	adds r2, r5, #0
 	movs r3, #0
-	bl func_0200dea0
+	bl File_Read
 	cmp r0, #0
 	beq .L0200df62
 	adds r0, r4, #0
@@ -3951,8 +3951,8 @@ func_0200df2c: @ 0x0200df2c
 	movs r0, #0
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_0200df6c
-func_0200df6c: @ 0x0200df6c
+	thumb_func_start Assets_LoadAlwaysLoaded
+Assets_LoadAlwaysLoaded: @ 0x0200df6c
 	push {r3, lr}
 	movs r2, #0x2a
 	ldr r0, data_0200df9c @ =0x020a5b10
@@ -3965,9 +3965,9 @@ func_0200df6c: @ 0x0200df6c
 	movs r2, #0
 	bl func_0200da78
 	ldr r0, data_0200df9c @ =0x020a5b10
-	bl func_0200dab8
+	bl AssetSet_ReadAll
 	ldr r0, data_0200df9c @ =0x020a5b10
-	bl func_0200dc18
+	bl AssetSet_Decompress
 	ldr r0, data_0200df9c @ =0x020a5b10
 	movs r1, #0
 	bl func_0200dcf4
@@ -3986,7 +3986,7 @@ func_0200dfa8: @ 0x0200dfa8
 	bx r3
 	.byte 0xc0, 0x46
 data_0200dfb0: @ 0x0200dfb0
-	.word func_0200dc18
+	.word AssetSet_Decompress
 data_0200dfb4: @ 0x0200dfb4
 	.word 0x020a5ae0
 
@@ -4026,7 +4026,7 @@ func_0200dfe8: @ 0x0200dfe8
 	bx r3
 	.byte 0xc0, 0x46
 data_0200dff0: @ 0x0200dff0
-	.word func_0200dab8
+	.word AssetSet_ReadAll
 data_0200dff4: @ 0x0200dff4
 	.word 0x020a5ae0
 

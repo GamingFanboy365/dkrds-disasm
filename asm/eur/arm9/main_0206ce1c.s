@@ -4118,7 +4118,7 @@ func_0206eb6c: @ 0x0206eb6c
 	ldr r1, [r1]
 	adds r1, r1, r3
 	movs r2, #0
-	bl func_02078604
+	bl FS_SeekFile
 	cmp r0, #0
 	bne .L0206ebb8
 	movs r0, #0
@@ -4508,7 +4508,7 @@ func_0206ee18: @ 0x0206ee18
 	adds r0, #0x34
 	movs r1, #0
 	adds r2, r1, #0
-	bl func_02078604
+	bl FS_SeekFile
 	cmp r0, #0
 	bne .L0206ee3a
 	movs r0, #0
@@ -4559,7 +4559,7 @@ func_0206ee18: @ 0x0206ee18
 	adds r0, #0x34
 	ldr r1, [r5, #0x18]
 	movs r2, #0
-	bl func_02078604
+	bl FS_SeekFile
 	cmp r0, #0
 	bne .L0206ee9e
 	movs r0, #0
@@ -4609,7 +4609,7 @@ func_0206ee18: @ 0x0206ee18
 	adds r0, #0x34
 	ldr r1, [r5, #0x20]
 	movs r2, #0
-	bl func_02078604
+	bl FS_SeekFile
 	cmp r0, #0
 	bne .L0206ef02
 	movs r0, #0
@@ -4663,7 +4663,7 @@ func_0206ee18: @ 0x0206ee18
 	adds r0, #0x34
 	ldr r1, [r5, #0x10]
 	movs r2, #0
-	bl func_02078604
+	bl FS_SeekFile
 	cmp r0, #0
 	bne .L0206ef6e
 	movs r0, #0
@@ -4723,7 +4723,7 @@ func_0206efa4: @ 0x0206efa4
 	beq .L0206effc
 	adds r0, r5, #0
 	adds r0, #0x34
-	bl func_02078338
+	bl FS_InitFile
 	adds r0, r5, #0
 	adds r0, #0x34
 	adds r3, r5, #0

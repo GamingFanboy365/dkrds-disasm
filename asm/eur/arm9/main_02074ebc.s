@@ -2676,8 +2676,8 @@ MI_UncompressLZ8: @ 0x020764b4
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start func_02076548
-func_02076548: @ 0x02076548
+	arm_func_start MI_UncompressHuffman
+MI_UncompressHuffman: @ 0x02076548
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	add r2, r0, #4
@@ -2737,8 +2737,8 @@ func_02076548: @ 0x02076548
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	bx lr
 
-	arm_func_start func_02076620
-func_02076620: @ 0x02076620
+	arm_func_start MI_UncompressRL8
+MI_UncompressRL8: @ 0x02076620
 	push {r4, r5, r7}
 	ldm r0!, {r3}
 	lsr r7, r3, #8
@@ -5354,7 +5354,7 @@ func_020778c0: @ 0x020778c0
 	adds r0, #0x30
 	str r0, [sp, #0x10]
 	add r0, sp, #0x18
-	bl func_02078338
+	bl FS_InitFile
 	ldr r0, [r4, #8]
 	str r0, [sp, #0x20]
 	ldr r1, [r4, #0xc]
@@ -5974,7 +5974,7 @@ func_02077c08: @ 0x02077c08
 	tst r0, r1
 	beq .L02077d42
 	add r0, sp, #4
-	bl func_02078338
+	bl FS_InitFile
 	str r5, [sp, #0xc]
 	ldr r2, [r5, #0x54]
 	add r0, sp, #4
@@ -6495,7 +6495,7 @@ func_020780d4: @ 0x020780d4
 	adds r4, #0x1f
 	bics r4, r0
 	add r0, sp, #4
-	bl func_02078338
+	bl FS_InitFile
 	movs r0, #0
 	ldr r2, [r5, #0x2c]
 	mvns r0, r0
@@ -6519,7 +6519,7 @@ func_020780d4: @ 0x020780d4
 	blx MI_CpuFill8
 .L0207812a:
 	add r0, sp, #4
-	bl func_02078538
+	bl FS_CloseFile
 .L02078130:
 	str r4, [r5, #0x2c]
 	ldr r0, [r5, #0x30]
@@ -6547,7 +6547,7 @@ func_020780d4: @ 0x020780d4
 	blx MI_CpuFill8
 .L02078166:
 	add r0, sp, #4
-	bl func_02078538
+	bl FS_CloseFile
 .L0207816c:
 	str r4, [r5, #0x34]
 	ldr r0, data_02078184 @ =0x02077bf9
@@ -6813,8 +6813,8 @@ func_02078320: @ 0x02078320
 data_02078334: @ 0x02078334
 	.word 0x020dce98
 
-	thumb_func_start func_02078338
-func_02078338: @ 0x02078338
+	thumb_func_start FS_InitFile
+FS_InitFile: @ 0x02078338
 	movs r2, #0
 	str r2, [r0]
 	str r2, [r0, #4]
@@ -6996,7 +6996,7 @@ func_0207846c: @ 0x0207846c
 	adds r5, r0, #0
 	adds r4, r1, #0
 	add r0, sp, #0
-	bl func_02078338
+	bl FS_InitFile
 	add r0, sp, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
@@ -7078,8 +7078,8 @@ func_020784c4: @ 0x020784c4
 	add sp, #0x10
 	bx r3
 
-	thumb_func_start func_0207850c
-func_0207850c: @ 0x0207850c
+	thumb_func_start FS_OpenFile
+FS_OpenFile: @ 0x0207850c
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7102,8 +7102,8 @@ func_0207850c: @ 0x0207850c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02078538
-func_02078538: @ 0x02078538
+	thumb_func_start FS_CloseFile
+FS_CloseFile: @ 0x02078538
 	push {r4, lr}
 	movs r1, #8
 	adds r4, r0, #0
@@ -7218,8 +7218,8 @@ func_020785f8: @ 0x020785f8
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02078604
-func_02078604: @ 0x02078604
+	thumb_func_start FS_SeekFile
+FS_SeekFile: @ 0x02078604
 	cmp r2, #0
 	beq .L02078612
 	cmp r2, #1
@@ -7258,13 +7258,13 @@ func_02078604: @ 0x02078604
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02078640
-func_02078640: @ 0x02078640
+	thumb_func_start FS_ChangeDir
+FS_ChangeDir: @ 0x02078640
 	push {r3, r4, lr}
 	sub sp, #0x54
 	adds r4, r0, #0
 	add r0, sp, #0xc
-	bl func_02078338
+	bl FS_InitFile
 	add r0, sp, #0xc
 	adds r1, r4, #0
 	movs r2, #0
@@ -7572,7 +7572,7 @@ func_0207884c: @ 0x0207884c
 	pop {r4, r5, r6, r7, pc}
 .L02078870:
 	add r0, sp, #0x14
-	bl func_02078338
+	bl FS_InitFile
 	movs r0, #0
 	ldr r2, [sp, #8]
 	mvns r0, r0
@@ -7595,12 +7595,12 @@ func_0207884c: @ 0x0207884c
 	cmp r0, #0x20
 	add r0, sp, #0x14
 	beq .L020788ae
-	bl func_02078538
+	bl FS_CloseFile
 	add sp, #0x5c
 	movs r0, #0
 	pop {r4, r5, r6, r7, pc}
 .L020788ae:
-	bl func_02078538
+	bl FS_CloseFile
 	add r0, sp, #0xc
 	adds r1, r5, #0
 	str r7, [r5, #0x20]
@@ -7622,7 +7622,7 @@ func_0207884c: @ 0x0207884c
 	subs r0, r1, r0
 	str r0, [r5, #0x28]
 	add r0, sp, #0x14
-	bl func_02078538
+	bl FS_CloseFile
 	movs r0, #1
 	add sp, #0x5c
 	pop {r4, r5, r6, r7, pc}
@@ -7656,7 +7656,7 @@ func_020788e8: @ 0x020788e8
 	blx MI_CpuCopy8
 	add r0, sp, #0x18
 	str r4, [r5, #0x20]
-	bl func_02078338
+	bl FS_InitFile
 	add r0, sp, #0x10
 	adds r1, r5, #0
 	bl func_02078834
@@ -7677,7 +7677,7 @@ func_020788e8: @ 0x020788e8
 	subs r0, r1, r0
 	str r0, [r5, #0x28]
 	add r0, sp, #0x18
-	bl func_02078538
+	bl FS_CloseFile
 	add sp, #0x60
 	movs r0, #1
 	pop {r3, r4, r5, pc}
@@ -7715,7 +7715,7 @@ func_02078988: @ 0x02078988
 	sub sp, #0x50
 	adds r4, r0, #0
 	add r0, sp, #8
-	bl func_02078338
+	bl FS_InitFile
 	add r0, sp, #0
 	adds r1, r4, #0
 	bl func_02078834
@@ -7741,12 +7741,12 @@ func_02078988: @ 0x02078988
 	cmp r5, r0
 	add r0, sp, #8
 	beq .L020789d8
-	bl func_02078538
+	bl FS_CloseFile
 	add sp, #0x50
 	movs r0, #0
 	pop {r3, r4, r5, pc}
 .L020789d8:
-	bl func_02078538
+	bl FS_CloseFile
 	movs r0, #1
 	add sp, #0x50
 	pop {r3, r4, r5, pc}

@@ -489,7 +489,7 @@ func_020203f8: @ 0x020203f8
 	bl func_02020638
 	adds r0, r4, #0
 	movs r1, #0x1f
-	bl func_0201f95c
+	bl Heap_Alloc
 	adds r1, r5, #0
 	adds r1, #0x84
 	str r0, [r1]
@@ -634,7 +634,7 @@ func_02020638: @ 0x02020638
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0202064e
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0
 	adds r4, #0x84
 	str r0, [r4]
@@ -2714,7 +2714,7 @@ func_0202157c: @ 0x0202157c
 	ldr r0, [r4, #0x18]
 	cmp r0, #0
 	beq .L02021590
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0
 	str r0, [r4, #0x18]
 	strh r0, [r4, #0x1c]

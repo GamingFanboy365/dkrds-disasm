@@ -6683,7 +6683,7 @@ data_02047c3c: @ 0x02047c3c
 	str r0, [r1]
 .L02047f42:
 	ldr r0, data_02047f94 @ =0x0209b56c
-	bl func_02078640
+	bl FS_ChangeDir
 	movs r3, #0
 	adds r0, r4, #0
 	str r3, [sp]

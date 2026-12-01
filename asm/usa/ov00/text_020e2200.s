@@ -3009,7 +3009,7 @@ ov00_func_020e38fc: @ 0x020e38fc
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .Lov00_020e3a1a
-	bl func_0201fad8
+	bl Heap_Free
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xd0
@@ -3247,7 +3247,7 @@ ov00_func_020e3b04: @ 0x020e3b04
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .Lov00_020e3c22
-	bl func_0201fad8
+	bl Heap_Free
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xd0
@@ -6420,7 +6420,7 @@ ov00_data_020e53b4: @ 0x020e53b4
 	beq .Lov00_020e5504
 	ldr r0, ov00_data_020e5520 @ =0x000004fc
 	movs r1, #0x33
-	bl func_0201f95c
+	bl Heap_Alloc
 	adds r1, r6, #0
 	adds r1, #0xd0
 	str r0, [r1]

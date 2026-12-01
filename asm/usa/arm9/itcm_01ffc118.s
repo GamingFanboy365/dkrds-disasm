@@ -1052,7 +1052,7 @@ func_01ffcbe4: @ 0x01ffcbe4
 	ldr r0, [r6, r4]
 	cmp r0, #0
 	beq .L01ffcbfe
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0
 	str r0, [r6, r4]
 .L01ffcbfe:

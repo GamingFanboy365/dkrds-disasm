@@ -2517,10 +2517,10 @@ func_0205dc48: @ 0x0205dc48
 	adds r1, r4, #0
 	blx MIi_CpuCopyFast
 	adds r0, r6, #0
-	bl func_0201fad8
+	bl Heap_Free
 	adds r0, r5, #0
 	bl func_0200365c
-	bl func_0201fad8
+	bl Heap_Free
 	adds r0, r6, #0
 	bl func_0201c1a0
 	add sp, #0xc
@@ -2538,7 +2538,7 @@ func_0205dc48: @ 0x0205dc48
 	adds r1, r4, #0
 	blx MIi_CpuCopyFast
 	ldr r0, [sp, #8]
-	bl func_0201fad8
+	bl Heap_Free
 	ldr r0, [sp, #4]
 	add sp, #0xc
 	pop {r3, r4, r5, r6, pc}

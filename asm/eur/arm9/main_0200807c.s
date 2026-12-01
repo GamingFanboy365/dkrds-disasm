@@ -6865,10 +6865,10 @@ func_0200b4d4: @ 0x0200b4d4
 	b .L0200b500
 .L0200b4e6:
 	add r0, sp, #0
-	bl func_02078338
+	bl FS_InitFile
 	ldr r1, [r6]
 	add r0, sp, #0
-	bl func_0207850c
+	bl FS_OpenFile
 	cmp r0, #0
 	bne .L0200b4fe
 	add sp, #0x48
@@ -6916,7 +6916,7 @@ func_0200b4d4: @ 0x0200b4d4
 	add r0, sp, #0
 	cmp r4, r0
 	bne .L0200b558
-	bl func_02078538
+	bl FS_CloseFile
 .L0200b558:
 	adds r0, r5, #0
 	add sp, #0x48

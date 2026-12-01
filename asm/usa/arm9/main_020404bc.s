@@ -145,7 +145,7 @@ func_02040598: @ 0x02040598
 	strb r0, [r1, #1]
 	adds r0, r4, #0
 	bl func_0200365c
-	bl func_0201fad8
+	bl Heap_Free
 	adds r0, r5, #0
 	bl func_02003910
 	movs r0, #1
@@ -321,7 +321,7 @@ func_020406e4: @ 0x020406e4
 	ldr r1, data_02040864 @ =0x020d2418
 	str r0, [r1, #0x2c]
 	ldr r0, [r1, #0xc]
-	bl func_0201fad8
+	bl Heap_Free
 	ldr r0, data_02040864 @ =0x020d2418
 	movs r2, #0
 	str r2, [r0, #0xc]
@@ -407,7 +407,7 @@ func_020406e4: @ 0x020406e4
 .L020407e0:
 	ldr r0, data_02040864 @ =0x020d2418
 	ldr r0, [r0, #0x2c]
-	bl func_0201fad8
+	bl Heap_Free
 	ldr r0, data_02040864 @ =0x020d2418
 	ldrb r1, [r0, #2]
 	cmp r1, #0
@@ -1116,7 +1116,7 @@ func_02040cbc: @ 0x02040cbc
 	adds3 r1, r1, 1
 	str r1, [sp, #4]
 	bl func_0200365c
-	bl func_0201fad8
+	bl Heap_Free
 .L02040d24:
 	ldr r0, [sp, #8]
 	adds3 r4, r4, 1
@@ -1189,7 +1189,7 @@ func_02040d64: @ 0x02040d64
 	bl func_02015cb4
 	adds r0, r7, #0
 	bl func_0200365c
-	bl func_0201fad8
+	bl Heap_Free
 	b .L02040db8
 .L02040db0:
 	adds3 r1, r1, 1

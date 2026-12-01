@@ -3078,7 +3078,7 @@ func_02009694: @ 0x02009694
 	bl func_02009a5c
 	ldr r0, data_020096d8 @ =0x0209e2d4
 	ldr r0, [r0]
-	bl func_0201fad8
+	bl Heap_Free
 .L020096c0:
 	adds r0, r4, #0
 	ldr r1, [r0]
@@ -3668,7 +3668,7 @@ func_02009adc: @ 0x02009adc
 	orrs r0, r2
 	str r0, [r1, #0x40]
 	adds r0, r4, #0
-	bl func_0201fad8
+	bl Heap_Free
 	pop {r4, pc}
 data_02009b00: @ 0x02009b00
 	.word 0x020a0be0
@@ -5995,7 +5995,7 @@ func_0200adb8: @ 0x0200adb8
 	bx r3
 	.byte 0xc0, 0x46
 data_0200adc0: @ 0x0200adc0
-	.word func_0201fad8
+	.word Heap_Free
 
 	thumb_func_start func_0200adc4
 func_0200adc4: @ 0x0200adc4
@@ -6890,10 +6890,10 @@ func_0200b51c: @ 0x0200b51c
 	b .L0200b548
 .L0200b52e:
 	add r0, sp, #0
-	bl func_02076c3c
+	bl FS_InitFile
 	ldr r1, [r6]
 	add r0, sp, #0
-	bl func_02076e10
+	bl FS_OpenFile
 	cmp r0, #0
 	bne .L0200b546
 	add sp, #0x48
@@ -6907,7 +6907,7 @@ func_0200b51c: @ 0x0200b51c
 	adds r7, r0, #0
 	beq .L0200b596
 	movs r1, #0x27
-	bl func_0201f95c
+	bl Heap_Alloc
 	ldr r1, data_0200b5a8 @ =0x020a0c6c
 	adds r2, r0, #0
 	ldr r0, [r1, #4]
@@ -6936,12 +6936,12 @@ func_0200b51c: @ 0x0200b51c
 	ldr r1, [r0, #4]
 	ldr r0, data_0200b5ac @ =0x0000c044
 	ldr r0, [r1, r0]
-	bl func_0201fad8
+	bl Heap_Free
 .L0200b596:
 	add r0, sp, #0
 	cmp r4, r0
 	bne .L0200b5a0
-	bl func_02076e3c
+	bl FS_CloseFile
 .L0200b5a0:
 	adds r0, r5, #0
 	add sp, #0x48

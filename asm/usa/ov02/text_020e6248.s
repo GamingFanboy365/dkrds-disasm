@@ -7461,7 +7461,7 @@ ov02_func_020ea13c: @ 0x020ea13c
 	adds r4, r0, #0
 	movs r0, #0x24
 	movs r1, #0x29
-	bl func_0201f95c
+	bl Heap_Alloc
 	ldr r1, ov02_data_020ea178 @ =0x0000072c
 	movs r2, #0x24
 	str r0, [r4, r1]

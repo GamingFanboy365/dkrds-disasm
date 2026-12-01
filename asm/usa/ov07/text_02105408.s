@@ -2068,7 +2068,7 @@ ov07_func_02106d90: @ 0x02106d90
 	bl func_0204d6a4
 	adds r0, r4, #0
 	bl func_0200365c
-	bl func_0201fad8
+	bl Heap_Free
 .Lov07_02106df8:
 	movs r0, #0x16
 	lsls r0, r0, #6
@@ -2084,7 +2084,7 @@ ov07_func_02106d90: @ 0x02106d90
 	movs r0, #0x16
 	lsls r0, r0, #6
 	ldr r0, [r5, r0]
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0x16
 	movs r1, #0
 	lsls r0, r0, #6
@@ -2149,7 +2149,7 @@ ov07_func_02106e40: @ 0x02106e40
 	movs r0, #2
 	lsls r0, r0, #0xa
 	movs r1, #0
-	bl func_0201f95c
+	bl Heap_Alloc
 	movs r1, #0x16
 	lsls r1, r1, #6
 	str r0, [r5, r1]
@@ -2225,7 +2225,7 @@ ov07_func_02106f10: @ 0x02106f10
 	add r3, sp, #8
 	bl func_0201b198
 	adds r0, r4, #0
-	bl func_0201fad8
+	bl Heap_Free
 	movs r3, #0
 	str r3, [sp]
 	movs r0, #1
@@ -2634,7 +2634,7 @@ ov07_func_021070b0: @ 0x021070b0
 	bl func_0201b198
 	adds r0, r6, #0
 	bl func_0200365c
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0xac
 	movs r1, #0x2e
 	bl func_0201fdec
@@ -3008,7 +3008,7 @@ ov07_data_02107424: @ 0x02107424
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov07_02107592
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0x16
 	movs r1, #0
 	lsls r0, r0, #6
@@ -3274,7 +3274,7 @@ ov07_data_0210776c: @ 0x0210776c
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov07_02107792
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0x16
 	movs r1, #0
 	lsls r0, r0, #6

@@ -239,11 +239,11 @@
 	.thumb_set func_020782a8, 0x020782a9
 	.thumb_set func_020782bc, 0x020782bd
 	.thumb_set func_02078320, 0x02078321
-	.thumb_set func_02078338, 0x02078339
-	.thumb_set func_0207850c, 0x0207850d
-	.thumb_set func_02078538, 0x02078539
+	.thumb_set FS_InitFile, 0x02078339
+	.thumb_set FS_OpenFile, 0x0207850d
+	.thumb_set FS_CloseFile, 0x02078539
 	.thumb_set func_020785f8, 0x020785f9
-	.thumb_set func_02078640, 0x02078641
+	.thumb_set FS_ChangeDir, 0x02078641
 	.thumb_set func_02078f4c, 0x02078f4d
 	.thumb_set func_02078fcc, 0x02078fcd
 	.thumb_set func_02079064, 0x02079065

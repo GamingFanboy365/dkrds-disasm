@@ -2745,7 +2745,7 @@ ov01_func_020e76f8: @ 0x020e76f8
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov01_020e7738
-	bl func_0201fad8
+	bl Heap_Free
 .Lov01_020e7738:
 	movs r0, #0x33
 	lsls r0, r0, #4
@@ -2793,7 +2793,7 @@ ov01_func_020e7760: @ 0x020e7760
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov01_020e77a0
-	bl func_0201fad8
+	bl Heap_Free
 .Lov01_020e77a0:
 	movs r0, #0x33
 	lsls r0, r0, #4
@@ -3139,7 +3139,7 @@ ov01_func_020e7a6c: @ 0x020e7a6c
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .Lov01_020e7a94
-	bl func_0201fad8
+	bl Heap_Free
 .Lov01_020e7a94:
 	ldrh r0, [r4, #4]
 	movs r1, #4

@@ -1450,7 +1450,7 @@ ov02_func_020e2dd4: @ 0x020e2dd4
 	ldr r0, ov02_data_020e2e68 @ =0x00000624
 	ldr r0, [r4, r0]
 	ldr r0, [r0, #4]
-	bl func_0201fad8
+	bl Heap_Free
 .Lov02_020e2e32:
 	adds r0, r4, #0
 	bl ov02_func_020fd84c
@@ -3989,11 +3989,11 @@ ov02_func_020e4580: @ 0x020e4580
 .Lov02_020e45c4:
 	movs r0, #0x16
 	movs r1, #0x15
-	bl func_0201f95c
+	bl Heap_Alloc
 	str r0, [sp, #8]
 	movs r0, #0x28
 	movs r1, #0x15
-	bl func_0201f95c
+	bl Heap_Alloc
 	adds r7, r0, #0
 
 	thumb_func_start ov02_func_020e45d8
@@ -4125,9 +4125,9 @@ ov02_func_020e45d8: @ 0x020e45d8
 	lsls r0, r0, #6
 	str r6, [r5, r0]
 	ldr r0, [sp, #8]
-	bl func_0201fad8
+	bl Heap_Free
 	adds r0, r7, #0
-	bl func_0201fad8
+	bl Heap_Free
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .Lov02_020e46fa:
@@ -4772,11 +4772,11 @@ ov02_data_020e4c3c: @ 0x020e4c3c
 	movs r1, #0x15
 	str r5, [r4, r0]
 	movs r0, #0x16
-	bl func_0201f95c
+	bl Heap_Alloc
 	adds r6, r0, #0
 	movs r0, #0x28
 	movs r1, #0x15
-	bl func_0201f95c
+	bl Heap_Alloc
 	adds r7, r0, #0
 	movs r0, #0x73
 	lsls r0, r0, #0xc
@@ -4866,12 +4866,12 @@ ov02_data_020e4c3c: @ 0x020e4c3c
 	ldr r0, ov02_data_020e4d4c @ =0x00001038
 	str r5, [r4, r0]
 	adds r0, r6, #0
-	bl func_0201fad8
+	bl Heap_Free
 	adds r0, r7, #0
 
 	thumb_func_start ov02_func_020e4d20
 ov02_func_020e4d20: @ 0x020e4d20
-	bl func_0201fad8
+	bl Heap_Free
 	ldr r0, ov02_data_020e4d50 @ =0x00001048
 	ldr r1, [r4, r0]
 	adds r0, #8
@@ -5561,7 +5561,7 @@ ov02_func_020e5238: @ 0x020e5238
 .Lov02_020e525c:
 	ldr r0, [sp]
 	movs r1, #0x2e
-	bl func_0201f95c
+	bl Heap_Alloc
 	adds r5, r0, #0
 	ldr r2, [sp]
 	adds r0, r4, #0
@@ -5569,7 +5569,7 @@ ov02_func_020e5238: @ 0x020e5238
 	blx MI_CpuCopy8
 	adds r0, r4, #0
 	bl func_0200365c
-	bl func_0201fad8
+	bl Heap_Free
 	adds r0, r5, #0
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00

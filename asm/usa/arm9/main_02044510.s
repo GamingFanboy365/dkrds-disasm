@@ -4679,7 +4679,7 @@ func_02046c60: @ 0x02046c60
 	bl func_0200933c
 .L02046c94:
 	ldr r0, [r4, #0x34]
-	bl func_0201fad8
+	bl Heap_Free
 	adds r0, r4, #0
 	adds r0, #0x28
 	movs r1, #1
@@ -5966,7 +5966,7 @@ data_020473e0: @ 0x020473e0
 	str r0, [r1]
 .L020476e4:
 	ldr r0, data_02047734 @ =0x020999cc
-	bl func_02076f44
+	bl FS_ChangeDir
 	movs r3, #0
 	adds r0, r4, #0
 	str r3, [sp]
@@ -6850,7 +6850,7 @@ func_02047d84: @ 0x02047d84
 	bl func_0200933c
 .L02047db8:
 	ldr r0, [r4, #0x34]
-	bl func_0201fad8
+	bl Heap_Free
 	adds r0, r4, #0
 	adds r0, #0x28
 	movs r1, #1
@@ -7110,7 +7110,7 @@ func_02047e30: @ 0x02047e30
 	movs r0, #6
 	lsls r0, r0, #0xa
 	movs r1, #0x2e
-	bl func_0201f95c
+	bl Heap_Alloc
 	str r0, [r4, #0x34]
 	bl func_02017aec
 	movs r0, #7

@@ -758,7 +758,7 @@ ov02_data_020fa83c: @ 0x020fa83c
 	movs r0, #0x22
 	lsls r0, r0, #4
 	movs r1, #0
-	bl func_0201f95c
+	bl Heap_Alloc
 	adds r4, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xb4
@@ -785,7 +785,7 @@ ov02_data_020fa83c: @ 0x020fa83c
 	adds r0, #0xb4
 	ldr r0, [r0]
 	bl func_0200365c
-	bl func_0201fad8
+	bl Heap_Free
 	b .Lov02_020fab0a
 .Lov02_020faaf2:
 	movs r0, #0x2f
@@ -1229,7 +1229,7 @@ ov02_func_020fac28: @ 0x020fac28
 	movs r0, #0x22
 	lsls r0, r0, #4
 	movs r1, #0
-	bl func_0201f95c
+	bl Heap_Alloc
 	adds r4, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xb4
@@ -1256,7 +1256,7 @@ ov02_func_020fac28: @ 0x020fac28
 	adds r0, #0xb4
 	ldr r0, [r0]
 	bl func_0200365c
-	bl func_0201fad8
+	bl Heap_Free
 	b .Lov02_020faeda
 .Lov02_020faec2:
 	movs r0, #0x2f
@@ -1522,7 +1522,7 @@ ov02_data_020fafc8: @ 0x020fafc8
 	movs r0, #0x22
 	lsls r0, r0, #4
 	movs r1, #0
-	bl func_0201f95c
+	bl Heap_Alloc
 	adds r4, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xb4
@@ -1549,7 +1549,7 @@ ov02_data_020fafc8: @ 0x020fafc8
 	adds r0, #0xb4
 	ldr r0, [r0]
 	bl func_0200365c
-	bl func_0201fad8
+	bl Heap_Free
 	b .Lov02_020fb13e
 .Lov02_020fb126:
 	movs r0, #0x2f
@@ -1808,7 +1808,7 @@ ov02_data_020fafc8: @ 0x020fafc8
 	movs r0, #0x22
 	lsls r0, r0, #4
 	movs r1, #0
-	bl func_0201f95c
+	bl Heap_Alloc
 	adds r4, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xb4
@@ -1835,7 +1835,7 @@ ov02_data_020fafc8: @ 0x020fafc8
 	adds r0, #0xb4
 	ldr r0, [r0]
 	bl func_0200365c
-	bl func_0201fad8
+	bl Heap_Free
 	b .Lov02_020fb3b8
 .Lov02_020fb37c:
 	movs r0, #0x2f
@@ -2089,7 +2089,7 @@ ov02_data_020fb3ac: @ 0x020fb3ac
 	movs r0, #0x22
 	lsls r0, r0, #4
 	movs r1, #0
-	bl func_0201f95c
+	bl Heap_Alloc
 	adds r4, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xb4
@@ -2116,7 +2116,7 @@ ov02_data_020fb3ac: @ 0x020fb3ac
 	adds r0, #0xb4
 	ldr r0, [r0]
 	bl func_0200365c
-	bl func_0201fad8
+	bl Heap_Free
 	b .Lov02_020fb5e2
 .Lov02_020fb5ca:
 	movs r0, #0x2f
@@ -2405,7 +2405,7 @@ ov02_data_020fb75c: @ 0x020fb75c
 	movs r0, #0x22
 	lsls r0, r0, #4
 	movs r1, #0
-	bl func_0201f95c
+	bl Heap_Alloc
 	adds r4, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xb4
@@ -2432,7 +2432,7 @@ ov02_data_020fb75c: @ 0x020fb75c
 	adds r0, #0xb4
 	ldr r0, [r0]
 	bl func_0200365c
-	bl func_0201fad8
+	bl Heap_Free
 	b .Lov02_020fb872
 .Lov02_020fb85a:
 	movs r0, #0x2f
@@ -3080,7 +3080,7 @@ ov02_data_020fbb0c: @ 0x020fbb0c
 	movs r0, #0x22
 	lsls r0, r0, #4
 	movs r1, #0
-	bl func_0201f95c
+	bl Heap_Alloc
 	adds r4, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xb4
@@ -3107,7 +3107,7 @@ ov02_data_020fbb0c: @ 0x020fbb0c
 	adds r0, #0xb4
 	ldr r0, [r0]
 	bl func_0200365c
-	bl func_0201fad8
+	bl Heap_Free
 	b .Lov02_020fbde6
 .Lov02_020fbdce:
 	movs r0, #0x2f
@@ -3795,7 +3795,7 @@ ov02_func_020fc2b0: @ 0x020fc2b0
 	movs r1, #0
 	strb r1, [r0]
 	adds r0, r7, #0
-	bl func_0201fad8
+	bl Heap_Free
 	blx OS_EnableInterrupts
 	ldr r1, ov02_data_020fc394 @ =0x04000208
 	ldrh r0, [r1]

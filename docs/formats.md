@@ -78,6 +78,22 @@ struct { u32 offset, size; } entry[count]   absolute offsets, stored back to bac
 ...  entry data
 ```
 
+How the game loads assets (USA addresses; names in
+`config/usa/names_arm9.txt`): an *asset set* is filled from a `.lev`
+manifest by `AssetSet_AddManifest`, then `AssetSet_ReadAll` reads every
+listed entry through `AssetArchive_Read` and `AssetSet_Decompress`
+unpacks them in place (`flags & 2` LZ77, `& 1` Huffman, `& 4` RLE, else
+plain copy). `ALWAYS_LOADED.lev` goes into a permanent set at
+`0x020A2DF0`; level manifests go into a second set at `0x020A2DC0`. There
+is no other reader of `assets.bin`, so assets missing from every manifest
+are never loaded.
+
+Separately, game object classes declare what they need by calling
+`AssetDeps_Add(deps, id, list)` -- list 0 takes asset IDs, list 1 object
+type IDs -- 496 calls in USA, mirroring the two lists of a `.lev` file
+(the manifests were most likely generated from these declarations). At
+load time the set skips IDs already present in its parent's lists.
+
 Each stored entry normally starts with an 8-byte header:
 
 | offset | type | meaning |

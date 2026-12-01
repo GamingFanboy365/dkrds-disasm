@@ -55,14 +55,21 @@ shipped. Unused scene IDs: `0x00`, `0x02`-`0x08`, `0x0F`, `0x10`, `0x8F`.
 ## Unused assets in `assets.bin`
 
 `tools/asset_usage.py` classifies all assets by how the game can reach
-them (full per-asset list: `config/<ver>/asset_usage.txt`):
+them (full per-asset list: `config/<ver>/asset_usage.txt`).
+
+How loading works: the only function that reads `assets.bin` entries is
+`AssetSet_ReadAll` (`0x0200DB0C` USA), and the only way an asset set gets
+its ID list is `AssetSet_AddManifest`, which loads a `.lev` file by name.
+So an asset that is in no `.lev` manifest **cannot be loaded at all**.
 
 | | USA | EUR |
 |---|---|---|
 | listed by a level that some scene loads | 2023 | 2083 |
 | listed **only** by unused levels (orphan) | 27 | 27 |
-| in no level manifest, ID appears as a constant in code (may be loaded directly; to check) | 120 | 114 |
-| in no level manifest **and** the ID never appears in the code | **77** | **81** |
+| in **no** level manifest -- unloadable | **197** | **195** |
+
+USA unloadable assets by type: `0x00` x84, `0x18` x67, `0x17` x42,
+`0x0C` x4.
 
 Highlights:
 
@@ -78,11 +85,19 @@ Highlights:
   (including the headerless `0x08D8`/`0x08D9`, which also exist as the
   loose files `game/2264.bin` / `game/2265.bin`), 6 in `ALL_TRACKS_1`, 1
   in `ARTUROTESTLEVEL`.
-- Confirms an earlier lead: `0x09B2`-`0x09B4` (a T.T. picture frame and its
-  palette) are in no manifest and never referenced by code. By contrast
+- Confirms earlier leads: `0x09B2`-`0x09B4` (a T.T. picture frame and its
+  palette), `0x0817`-`0x081A` (a two-screen forest background) and
+  `0x0CCD` (early main-menu buttons) are in no manifest, so they are never
+  loaded. By contrast
   the reaction animations for Drumstick (`0x0C09`-`0x0C0B`), Wizpig
   (`0x14CC`-`0x14CE`) and Taj (`0x14D0`-`0x14D2`) *are* loaded by level
   manifests -- they are loaded but never shown.
+
+- Code declares 341 asset dependencies (`AssetDeps_Add`, list 0); all but
+  one are in some live manifest. The exception, `0x143A` (a 512-byte,
+  256-colour palette next to `0x143B`, a graphic used by the track select
+  and results screens), is declared by `func_02045A34` but no manifest
+  includes it, so it is never loaded.
 
 ### Stale data at the end of `assets.bin`
 

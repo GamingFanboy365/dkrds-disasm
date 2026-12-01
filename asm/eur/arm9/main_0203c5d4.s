@@ -5532,7 +5532,7 @@ func_0203f3e4: @ 0x0203f3e4
 	b .L0203f4f2
 .L0203f4d6:
 	bl func_0200de94
-	bl func_0200df6c
+	bl Assets_LoadAlwaysLoaded
 	ldr r1, data_0203f6d4 @ =0x00000005
 	movs r0, #0
 	bl func_02078b80

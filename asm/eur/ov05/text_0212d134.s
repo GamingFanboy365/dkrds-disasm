@@ -409,10 +409,10 @@ ov05_func_0212d428: @ 0x0212d428
 	ldr r0, [r0]
 	bl ov05_func_0212dc00
 	add r0, sp, #4
-	bl func_02078338
+	bl FS_InitFile
 	add r0, sp, #4
 	adds r1, r6, #0
-	bl func_0207850c
+	bl FS_OpenFile
 	cmp r0, #0
 	bne .Lov05_0212d454
 	bl func_02075f78
@@ -445,7 +445,7 @@ ov05_func_0212d428: @ 0x0212d428
 	adds r2, r4, #0
 	bl func_020785f8
 	add r0, sp, #4
-	bl func_02078538
+	bl FS_CloseFile
 	cmp r6, #0
 	ble .Lov05_0212d49a
 	ldr r0, [sp]
@@ -560,7 +560,7 @@ ov05_func_0212d550: @ 0x0212d550
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_0212d5a4 @ =0x02145eac
-	bl func_02078640
+	bl FS_ChangeDir
 	ldr r0, ov05_data_0212d5a8 @ =0x0214a450
 	ldr r0, [r0]
 	adds r0, #0x88
@@ -607,10 +607,10 @@ ov05_func_0212d5ac: @ 0x0212d5ac
 	ldr r1, ov05_data_0212d6a4 @ =0x0214a450
 	str r0, [r1]
 	add r0, sp, #0x20
-	bl func_02078338
+	bl FS_InitFile
 	add r0, sp, #0x20
 	ldr r1, ov05_data_0212d6a8 @ =0x02145eb4
-	bl func_0207850c
+	bl FS_OpenFile
 	cmp r0, #0
 	bne .Lov05_0212d5d2
 	bl func_02075f78
@@ -630,7 +630,7 @@ ov05_func_0212d5ac: @ 0x0212d5ac
 	movs r2, #8
 	bl func_020785f8
 	add r0, sp, #0x20
-	bl func_02078538
+	bl FS_CloseFile
 	ldr r0, ov05_data_0212d6a4 @ =0x0214a450
 	ldr r0, [r0]
 	adds r0, #0x88
@@ -703,7 +703,7 @@ ov05_func_0212d5ac: @ 0x0212d5ac
 	ldr r2, ov05_data_0212d6ac @ =0x02142120
 	bl func_02073e70
 	add r0, sp, #0x68
-	bl func_02078640
+	bl FS_ChangeDir
 	add sp, #0xe8
 	pop {r4, pc}
 ov05_data_0212d6a4: @ 0x0212d6a4

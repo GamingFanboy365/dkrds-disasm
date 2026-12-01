@@ -4932,7 +4932,7 @@ ov00_func_020f45fc: @ 0x020f45fc
 	adds r0, r0, r1
 	adds r0, r2, r0
 	movs r1, #0x29
-	bl func_0201f95c
+	bl Heap_Alloc
 	str r0, [sp, #0x70]
 	movs r0, #0
 	str r0, [sp, #0x6c]
@@ -6001,17 +6001,17 @@ ov00_func_020f5144: @ 0x020f5144
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4]
-	bl func_0201fad8
+	bl Heap_Free
 	ldr r0, [r4, #4]
-	bl func_0201fad8
+	bl Heap_Free
 	ldr r0, [r4, #0xc]
-	bl func_0201fad8
+	bl Heap_Free
 	ldr r0, [r4, #0x48]
-	bl func_0201fad8
+	bl Heap_Free
 	ldr r0, [r4, #0x44]
-	bl func_0201fad8
+	bl Heap_Free
 	ldr r0, [r4, #0x4c]
-	bl func_0201fad8
+	bl Heap_Free
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
@@ -6836,7 +6836,7 @@ ov00_func_020f5734: @ 0x020f5734
 	adds r0, r4, #0
 	bl func_0201fd0c
 	movs r1, #0x29
-	bl func_0201f95c
+	bl Heap_Alloc
 	str r0, [sp, #0x40]
 	ldr r0, [sp]
 	adds r4, #0x38

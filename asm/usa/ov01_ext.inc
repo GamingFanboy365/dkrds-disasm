@@ -331,7 +331,7 @@
 	.thumb_set func_0201f034, 0x0201f035
 	.thumb_set func_0201f058, 0x0201f059
 	.thumb_set func_0201f96c, 0x0201f96d
-	.thumb_set func_0201fad8, 0x0201fad9
+	.thumb_set Heap_Free, 0x0201fad9
 	.thumb_set func_0201fd00, 0x0201fd01
 	.thumb_set func_0201fd90, 0x0201fd91
 	.thumb_set func_0201fdd4, 0x0201fdd5

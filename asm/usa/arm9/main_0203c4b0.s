@@ -5347,7 +5347,7 @@ func_0203f078: @ 0x0203f078
 	b .L0203f186
 .L0203f16a:
 	bl func_0200dee8
-	bl func_0200dfc0
+	bl Assets_LoadAlwaysLoaded
 	ldr r1, data_0203f368 @ =0x00000005
 	movs r0, #0
 	bl func_02077484
@@ -7346,7 +7346,7 @@ func_02040454: @ 0x02040454
 	strb r0, [r1, #6]
 	adds r0, r4, #0
 	bl func_0200365c
-	bl func_0201fad8
+	bl Heap_Free
 .L0204049c:
 	adds r0, r5, #0
 	bl func_02003910

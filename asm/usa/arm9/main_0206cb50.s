@@ -1321,7 +1321,7 @@ func_0206d47c: @ 0x0206d47c
 	ldr r1, [r1]
 	adds r1, r1, r3
 	movs r2, #0
-	bl func_02076f08
+	bl FS_SeekFile
 	cmp r0, #0
 	bne .L0206d4c8
 	movs r0, #0
@@ -1334,7 +1334,7 @@ func_0206d47c: @ 0x0206d47c
 	adds r0, r4, #0
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl func_02076efc
+	bl FS_ReadFile
 	pop {r4, r5, r6}
 	pop {r3}
 	bx r3
@@ -1711,7 +1711,7 @@ func_0206d728: @ 0x0206d728
 	adds r0, #0x34
 	movs r1, #0
 	adds r2, r1, #0
-	bl func_02076f08
+	bl FS_SeekFile
 	cmp r0, #0
 	bne .L0206d74a
 	movs r0, #0
@@ -1724,7 +1724,7 @@ func_0206d728: @ 0x0206d728
 	adds r0, #0x34
 	adds r1, r5, #0
 	movs r2, #0x30
-	bl func_02076efc
+	bl FS_ReadFile
 	cmp r0, #0x30
 	beq .L0206d764
 	movs r0, #0
@@ -1762,7 +1762,7 @@ func_0206d728: @ 0x0206d728
 	adds r0, #0x34
 	ldr r1, [r5, #0x18]
 	movs r2, #0
-	bl func_02076f08
+	bl FS_SeekFile
 	cmp r0, #0
 	bne .L0206d7ae
 	movs r0, #0
@@ -1777,7 +1777,7 @@ func_0206d728: @ 0x0206d728
 	adds r1, #0x8c
 	ldr r1, [r1]
 	ldr r2, [r5, #0x1c]
-	bl func_02076efc
+	bl FS_ReadFile
 	ldr r1, [r5, #0x1c]
 	cmp r0, r1
 	beq .L0206d7ce
@@ -1812,7 +1812,7 @@ func_0206d728: @ 0x0206d728
 	adds r0, #0x34
 	ldr r1, [r5, #0x20]
 	movs r2, #0
-	bl func_02076f08
+	bl FS_SeekFile
 	cmp r0, #0
 	bne .L0206d812
 	movs r0, #0
@@ -1827,7 +1827,7 @@ func_0206d728: @ 0x0206d728
 	adds r1, #0x84
 	ldr r1, [r1]
 	ldr r2, [r5, #0x24]
-	bl func_02076efc
+	bl FS_ReadFile
 	ldr r1, [r5, #0x24]
 	cmp r0, r1
 	beq .L0206d832
@@ -1866,7 +1866,7 @@ func_0206d728: @ 0x0206d728
 	adds r0, #0x34
 	ldr r1, [r5, #0x10]
 	movs r2, #0
-	bl func_02076f08
+	bl FS_SeekFile
 	cmp r0, #0
 	bne .L0206d87e
 	movs r0, #0
@@ -1881,7 +1881,7 @@ func_0206d728: @ 0x0206d728
 	adds r1, #0x88
 	ldr r1, [r1]
 	ldr r2, [r5, #0x14]
-	bl func_02076efc
+	bl FS_ReadFile
 	ldr r1, [r5, #0x14]
 	cmp r0, r1
 	beq .L0206d89e
@@ -1926,7 +1926,7 @@ func_0206d8b4: @ 0x0206d8b4
 	beq .L0206d90c
 	adds r0, r5, #0
 	adds r0, #0x34
-	bl func_02076c3c
+	bl FS_InitFile
 	adds r0, r5, #0
 	adds r0, #0x34
 	adds r3, r5, #0

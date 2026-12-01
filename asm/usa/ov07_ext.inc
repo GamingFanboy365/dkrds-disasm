@@ -69,8 +69,8 @@
 	.thumb_set func_0201d988, 0x0201d989
 	.thumb_set func_0201dcc8, 0x0201dcc9
 	.thumb_set func_0201dd28, 0x0201dd29
-	.thumb_set func_0201f95c, 0x0201f95d
-	.thumb_set func_0201fad8, 0x0201fad9
+	.thumb_set Heap_Alloc, 0x0201f95d
+	.thumb_set Heap_Free, 0x0201fad9
 	.thumb_set func_0201fdd4, 0x0201fdd5
 	.thumb_set func_0201fdec, 0x0201fded
 	.thumb_set func_0201fe24, 0x0201fe25

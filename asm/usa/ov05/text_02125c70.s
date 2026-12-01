@@ -5433,10 +5433,10 @@ ov05_func_021286a8: @ 0x021286a8
 	b .Lov05_021286d4
 .Lov05_021286ba:
 	add r0, sp, #0
-	bl func_02076c3c
+	bl FS_InitFile
 	add r0, sp, #0
 	ldr r1, [r6]
-	bl func_02076e10
+	bl FS_OpenFile
 	cmp r0, #0
 	bne .Lov05_021286d2
 	movs r0, r4
@@ -5477,7 +5477,7 @@ ov05_func_021286a8: @ 0x021286a8
 	add r0, sp, #0
 	cmp r5, r0
 	bne .Lov05_0212871c
-	bl func_02076e3c
+	bl FS_CloseFile
 .Lov05_0212871c:
 	adds r0, r4, #0
 	add sp, #0x48

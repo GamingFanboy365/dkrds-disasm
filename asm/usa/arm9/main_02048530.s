@@ -1779,7 +1779,7 @@ func_02049220: @ 0x02049220
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L020492ae
-	bl func_0201fad8
+	bl Heap_Free
 	adds r0, r5, #0
 	movs r1, #0
 	adds r0, #0xec
@@ -3858,7 +3858,7 @@ func_0204a270: @ 0x0204a270
 	str r0, [sp, #0x10]
 	ldr r0, [sp, #0x20]
 	movs r1, #0x2e
-	bl func_0201f95c
+	bl Heap_Alloc
 	str r0, [sp, #0x14]
 	ldr r0, [sp, #0x10]
 	ldr r1, [sp, #0x14]
@@ -3866,7 +3866,7 @@ func_0204a270: @ 0x0204a270
 	blx MI_CpuCopy8
 	ldr r0, [sp, #0x10]
 	bl func_0200365c
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0x46
 	movs r3, #0x47
 	lsls r0, r0, #2
@@ -4194,7 +4194,7 @@ func_0204a5ac: @ 0x0204a5ac
 	adds r4, r1, #0
 	cmp r0, #0
 	beq .L0204a5cc
-	bl func_0201fad8
+	bl Heap_Free
 	adds r0, r5, #0
 	movs r1, #0
 	adds r0, #0xec
@@ -4207,7 +4207,7 @@ func_0204a5ac: @ 0x0204a5ac
 	beq .L0204a5f8
 	lsls r0, r0, #1
 	movs r1, #0x2e
-	bl func_0201f95c
+	bl Heap_Alloc
 	adds r1, r5, #0
 	adds r1, #0xec
 	str r0, [r1]
@@ -6019,7 +6019,7 @@ func_0204b534: @ 0x0204b534
 	cmp r0, #0
 	beq .L0204b550
 	bl func_0200365c
-	bl func_0201fad8
+	bl Heap_Free
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xf4
@@ -7342,7 +7342,7 @@ func_0204c294: @ 0x0204c294
 	adds r0, #0xf8
 	ldr r0, [r0]
 	movs r1, #0x15
-	bl func_0201f95c
+	bl Heap_Alloc
 	adds r5, r0, #0
 	adds r0, r4, #0
 	adds r2, r4, #0

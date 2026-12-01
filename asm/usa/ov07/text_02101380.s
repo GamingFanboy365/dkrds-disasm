@@ -6462,7 +6462,7 @@ ov07_func_02104da8: @ 0x02104da8
 	movs r0, #2
 	bl func_0205db80
 	movs r1, #0x14
-	bl func_0201f95c
+	bl Heap_Alloc
 	adds r5, r0, #0
 	ldr r0, ov07_data_0210512c @ =0x000005bc
 	adds r1, r5, #0
@@ -6471,7 +6471,7 @@ ov07_func_02104da8: @ 0x02104da8
 	blx MI_CpuCopy8
 	ldr r0, ov07_data_0210512c @ =0x000005bc
 	ldr r0, [r4, r0]
-	bl func_0201fad8
+	bl Heap_Free
 	ldr r0, ov07_data_0210512c @ =0x000005bc
 	movs r1, #0
 	str r1, [r4, r0]
@@ -6931,7 +6931,7 @@ ov07_func_02105278: @ 0x02105278
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov07_0210528e
-	bl func_0201fad8
+	bl Heap_Free
 	ldr r0, ov07_data_02105290 @ =0x000005bc
 	movs r1, #0
 	str r1, [r4, r0]
@@ -6988,7 +6988,7 @@ ov07_func_02105294: @ 0x02105294
 	bl func_0204d664
 	adds r0, r4, #0
 	bl func_0200365c
-	bl func_0201fad8
+	bl Heap_Free
 .Lov07_02105302:
 	movs r0, #0x16
 	lsls r0, r0, #6
@@ -7007,7 +7007,7 @@ ov07_func_02105294: @ 0x02105294
 	movs r0, #0x16
 	lsls r0, r0, #6
 	ldr r0, [r5, r0]
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0x16
 	movs r1, #0
 	lsls r0, r0, #6

@@ -3492,7 +3492,7 @@ ov02_func_020ebdf0: @ 0x020ebdf0
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .Lov02_020ebe70
-	bl func_0201fad8
+	bl Heap_Free
 	ldr r0, ov02_data_020ebeac @ =0x0000596c
 	movs r1, #0
 	str r1, [r5, r0]

@@ -100,3 +100,28 @@
 0x02089674 _s32_div_f
 0x02089888 _u32_div_not_0_f
 0x02089a7c _ddiv
+# asset archive / asset sets (see docs/formats.md, assets.bin)
+0x0200da44 AssetSet_Init          # (set, buffer, size, flags)
+0x0200dacc AssetSet_AddManifest   # (set, "name.lev", parent): loads the .lev ID list
+0x0200db0c AssetSet_ReadAll       # reads every manifest entry from assets.bin
+0x0200dc6c AssetSet_Decompress    # per entry: flags&2 LZ77, &1 Huffman, &4 RLE, else copy
+0x0200de18 AssetArchive_Open      # opens assets.bin, reads count + ID list + table
+0x0200de70 AssetArchive_Read      # (id, dst, max, &size) -> raw stored entry
+0x0200dec8 AssetArchive_Close
+0x0200def4 File_Read              # (path, dst, max, &size)
+0x0200df54 File_GetSize
+0x0200df80 File_LoadAlloc         # (path, &size) -> heap buffer
+0x0200dfc0 Assets_LoadAlwaysLoaded # ALWAYS_LOADED.lev into the global set at 0x020A2DF0
+0x0201f95c Heap_Alloc             # (size, tag)
+0x0201fad8 Heap_Free
+# NitroSDK, identified by use (file system / decompression)
+0x02076c3c FS_InitFile
+0x02076e10 FS_OpenFile
+0x02076e3c FS_CloseFile
+0x02076efc FS_ReadFile
+0x02076f08 FS_SeekFile
+0x02076f44 FS_ChangeDir           # called with "/game"
+0x02074e4c MI_UncompressHuffman
+0x02074f24 MI_UncompressRL8
+0x0200d8e4 AssetDeps_Contains     # (deps, id, list) -> nonzero if id already declared
+0x0200d920 AssetDeps_Add          # (deps, id, list): list 0 = asset ID, list 1 = object type ID

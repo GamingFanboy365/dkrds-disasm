@@ -5615,7 +5615,7 @@ ov02_func_020f4f7c: @ 0x020f4f7c
 	adds r5, r0, #0
 	bl func_02012f34
 	adds r0, r4, #0
-	bl func_0201fad8
+	bl Heap_Free
 	adds r0, r5, #0
 	add sp, #0x2c
 	pop {r4, r5, pc}
@@ -5798,7 +5798,7 @@ ov02_func_020f5068: @ 0x020f5068
 .Lov02_020f5116:
 	adds r0, r4, #0
 	bl func_0200365c
-	bl func_0201fad8
+	bl Heap_Free
 	add sp, #0x2c
 	pop {r4, r5, pc}
 ov02_data_020f5124: @ 0x020f5124
@@ -6160,7 +6160,7 @@ ov02_func_020f5130: @ 0x020f5130
 	bl ov02_func_020f69dc
 	movs r0, #0x24
 	movs r1, #0x29
-	bl func_0201f95c
+	bl Heap_Alloc
 	ldr r1, ov02_data_020f54cc @ =0x0000143c
 	movs r2, #0x24
 	str r0, [r5, r1]

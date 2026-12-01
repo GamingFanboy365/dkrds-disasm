@@ -287,7 +287,7 @@ func_02050870: @ 0x02050870
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L0205088e
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0x42
 	movs r1, #0
 	lsls r0, r0, #2
@@ -298,7 +298,7 @@ func_02050870: @ 0x02050870
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L020508a4
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0x43
 	movs r1, #0
 	lsls r0, r0, #2
@@ -361,7 +361,7 @@ func_02050904: @ 0x02050904
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02050922
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0x42
 	movs r1, #0
 	lsls r0, r0, #2
@@ -372,7 +372,7 @@ func_02050904: @ 0x02050904
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02050938
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0x43
 	movs r1, #0
 	lsls r0, r0, #2
@@ -1205,7 +1205,7 @@ func_02050ef8: @ 0x02050ef8
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02050fec
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0x42
 	movs r1, #0
 	lsls r0, r0, #2
@@ -1216,7 +1216,7 @@ func_02050ef8: @ 0x02050ef8
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02051002
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0x43
 	movs r1, #0
 	lsls r0, r0, #2
@@ -1260,7 +1260,7 @@ func_02051030: @ 0x02051030
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02051054
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0x42
 	movs r1, #0
 	lsls r0, r0, #2
@@ -1271,7 +1271,7 @@ func_02051030: @ 0x02051030
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L0205106a
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0x43
 	movs r1, #0
 	lsls r0, r0, #2
@@ -1543,7 +1543,7 @@ func_020511f4: @ 0x020511f4
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L020512a8
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0x42
 	movs r1, #0
 	lsls r0, r0, #2
@@ -1669,7 +1669,7 @@ func_02051378: @ 0x02051378
 	str r0, [r5, r1]
 	adds r0, r4, #0
 	bl func_0200365c
-	bl func_0201fad8
+	bl Heap_Free
 	pop {r3, r4, r5, pc}
 data_020513a8: @ 0x020513a8
 	.word 0x020d19c8, 0xb082b430, 0x69c06982, 0x90012301
@@ -1963,7 +1963,7 @@ func_02051630: @ 0x02051630
 	ldr r0, [r5, r1]
 	cmp r0, #0
 	beq .L020516ba
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0x42
 	movs r1, #0
 	lsls r0, r0, #2
@@ -1974,7 +1974,7 @@ func_02051630: @ 0x02051630
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .L020516d0
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0x43
 	movs r1, #0
 	lsls r0, r0, #2
@@ -2091,7 +2091,7 @@ func_02051790: @ 0x02051790
 	bl func_0201c1a0
 	movs r1, #0x11
 	adds r6, r0, #0
-	bl func_0201f95c
+	bl Heap_Alloc
 	adds r4, r0, #0
 	movs r0, #0x43
 	lsls r0, r0, #2
@@ -3607,12 +3607,12 @@ func_0205232c: @ 0x0205232c
 	ble .L02052386
 	lsls r0, r0, #2
 	movs r1, #0x1c
-	bl func_0201f95c
+	bl Heap_Alloc
 	str r0, [r5, #0x4c]
 	ldr r0, [r5, #0x48]
 	movs r1, #0x1c
 	lsls r0, r0, #2
-	bl func_0201f95c
+	bl Heap_Alloc
 	str r0, [r5, #0x50]
 	ldr r0, [r5, #0x48]
 	movs r4, #0
@@ -3908,12 +3908,12 @@ func_0205258c: @ 0x0205258c
 	ldr r0, [r4, #0x4c]
 	cmp r0, #0
 	beq .L0205259e
-	bl func_0201fad8
+	bl Heap_Free
 .L0205259e:
 	ldr r0, [r4, #0x50]
 	cmp r0, #0
 	beq .L020525a8
-	bl func_0201fad8
+	bl Heap_Free
 .L020525a8:
 	adds r0, r4, #0
 	bl func_0200e544
@@ -3932,12 +3932,12 @@ func_020525b8: @ 0x020525b8
 	ldr r0, [r4, #0x4c]
 	cmp r0, #0
 	beq .L020525ca
-	bl func_0201fad8
+	bl Heap_Free
 .L020525ca:
 	ldr r0, [r4, #0x50]
 	cmp r0, #0
 	beq .L020525d4
-	bl func_0201fad8
+	bl Heap_Free
 .L020525d4:
 	adds r0, r4, #0
 	bl func_0200e544

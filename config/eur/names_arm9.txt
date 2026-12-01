@@ -101,3 +101,22 @@
 0x0208ad74 _s32_div_f
 0x0208af88 _u32_div_not_0_f
 0x0208b17c _ddiv
+# propagated from usa arm9 by fingerprint
+0x0200dab8 AssetSet_ReadAll
+0x0200dc18 AssetSet_Decompress
+0x0200ddc4 AssetArchive_Open
+0x0200de1c AssetArchive_Read
+0x0200de74 AssetArchive_Close
+0x0200dea0 File_Read
+0x0200df00 File_GetSize
+0x0200df6c Assets_LoadAlwaysLoaded
+0x02076548 MI_UncompressHuffman
+0x02076620 MI_UncompressRL8
+0x02078338 FS_InitFile
+0x0207850c FS_OpenFile
+0x02078538 FS_CloseFile
+0x02078604 FS_SeekFile
+0x02078640 FS_ChangeDir
+# propagated from usa arm9 by fingerprint
+0x0200d890 AssetDeps_Contains
+0x0200d8cc AssetDeps_Add

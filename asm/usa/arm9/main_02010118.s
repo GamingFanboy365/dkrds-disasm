@@ -3119,7 +3119,7 @@ func_02011c84: @ 0x02011c84
 	beq .L02011cbc
 	lsls r0, r4, #2
 	movs r1, #0xa
-	bl func_0201f95c
+	bl Heap_Alloc
 	movs r2, #0
 	str r0, [r5, #0x14]
 	cmp r4, #0
@@ -3140,7 +3140,7 @@ func_02011c84: @ 0x02011c84
 	adds3 r0, r0, 1
 	str r0, [sp, #0x14]
 	lsls r0, r0, #3
-	bl func_0201f95c
+	bl Heap_Alloc
 	str r0, [r5, #0x18]
 	ldr r0, [sp, #8]
 	bl func_02012bf0
@@ -3384,18 +3384,18 @@ func_02011e54: @ 0x02011e54
 	ldr r0, [r5, #0x14]
 	cmp r0, #0
 	beq .L02011eac
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0
 	str r0, [r5, #0x14]
 .L02011eac:
 	ldr r0, [r5, #0x18]
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0
 	str r0, [r5, #0x18]
 	ldr r0, [r5, #0x1c]
 	cmp r0, #0
 	beq .L02011ec4
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0
 	str r0, [r5, #0x1c]
 .L02011ec4:
@@ -4801,7 +4801,7 @@ func_02012d0c: @ 0x02012d0c
 	tst r0, r1
 	beq .L02012da0
 	ldr r0, [r4, #0x18]
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0
 	str r0, [r4, #0x18]
 .L02012da0:
@@ -4885,7 +4885,7 @@ func_02012da8: @ 0x02012da8
 	tst r0, r1
 	beq .L02012e3c
 	ldr r0, [r4, #0x18]
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0
 	str r0, [r4, #0x18]
 .L02012e3c:
@@ -4972,7 +4972,7 @@ func_02012e4c: @ 0x02012e4c
 	tst r0, r1
 	beq .L02012ee0
 	ldr r0, [r4, #0x18]
-	bl func_0201fad8
+	bl Heap_Free
 	movs r0, #0
 	str r0, [r4, #0x18]
 .L02012ee0:

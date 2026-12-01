@@ -56,12 +56,11 @@ open lead.
    - `0x09B2` palette + `0x09B3`/`0x09B4` top/bottom of an unused T.T.
      picture frame. **Verified unused**: in no manifest, never referenced
      by code (`docs/unused.md`).
-   - `0x0CCD`: early main-menu buttons. (In no manifest, but the value
-     `0x0CCD` occurs as a constant in code, so direct loading is not yet
-     ruled out.)
+   - `0x0CCD`: early main-menu buttons. **Verified unused** (in no
+     manifest, and assets can only be loaded through manifests).
    - `0x0817`-`0x081A`: a two-screen forest background tilemap, possibly
-     an early character-select backdrop resembling the N64 one. (In no
-     manifest; the values occur as constants in code -- still to check.)
+     an early character-select backdrop resembling the N64 one.
+     **Verified unused** (in no manifest).
    - Reaction/emote animations for Drumstick (`0x0C09`-`0x0C0B`), Wizpig
      (`0x14CC`-`0x14CE`) and Taj (`0x14D0`-`0x14D2`): loaded but never
      shown because CPU opponents never use those characters. **Verified
