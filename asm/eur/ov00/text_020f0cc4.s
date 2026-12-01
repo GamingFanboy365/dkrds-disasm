@@ -4177,38 +4177,38 @@ ov00_func_020f2c54: @ 0x020f2c54
 	bl Vram_AssignBanks
 	movs r0, #2
 	movs r1, #5
-	bl func_02017f3c
+	bl VramPool_Init
 	movs r0, #4
 	movs r1, #0x20
 	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
-	bl func_02017f3c
+	bl VramPool_Init
 	movs r0, #3
 	movs r1, #4
 	bl Vram_AssignBanks
 	movs r0, #3
 	movs r1, #5
-	bl func_02017f3c
+	bl VramPool_Init
 	movs r0, #5
 	adds r1, r0, #0
 	adds r1, #0xfb
 	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
-	bl func_02017f3c
+	bl VramPool_Init
 	movs r0, #0
 	movs r1, #0xa
 	bl Vram_AssignBanks
 	movs r0, #0
 	movs r1, #8
-	bl func_02017f3c
+	bl VramPool_Init
 	movs r0, #1
 	movs r1, #0x10
 	bl Vram_AssignBanks
 	movs r0, #1
 	movs r1, #4
-	bl func_02017f3c
+	bl VramPool_Init
 	movs r0, #0
 	bl func_020149ac
 	adds r1, r5, #0

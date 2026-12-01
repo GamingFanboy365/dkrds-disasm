@@ -68,38 +68,38 @@ ov04_func_020e2200: @ 0x020e2200
 	bl Vram_AssignBanks
 	movs r0, #0
 	movs r1, #8
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #2
 	movs r1, #0x40
 	bl Vram_AssignBanks
 	movs r0, #2
 	movs r1, #0xa
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #4
 	movs r1, #0x20
 	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #5
 	adds r1, r0, #0
 	adds r1, #0xfb
 	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #1
 	movs r1, #0x10
 	bl Vram_AssignBanks
 	movs r0, #1
 	movs r1, #4
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #3
 	movs r1, #0x80
 	bl Vram_AssignBanks
 	movs r0, #3
 	movs r1, #0xa
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #0
 	bl func_02014970
 .Lov04_020e22f6:

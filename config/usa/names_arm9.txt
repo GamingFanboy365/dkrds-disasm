@@ -514,3 +514,6 @@
 0x0204178c Fader_FadeOutMain      # (fader, to white): 0 -> +-16
 0x020416b8 Fader_FadeInSub
 0x020416fc Fader_FadeOutSub
+0x02017c30 VramPool_Init          # (pool, granularity): replaces the pool's allocator with one over its assigned banks
+0x02017e40 Vram_BanksSizeKB       # (bank mask) -> total size in KB (A-D 128, E 64, ...)
+0x020178f8 VramAllocator_Ctor     # (alloc, size KB, granularity), vtable 0x02095D90

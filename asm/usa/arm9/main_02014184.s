@@ -7922,8 +7922,8 @@ func_020178d0: @ 0x020178d0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020178f8
-func_020178f8: @ 0x020178f8
+	thumb_func_start VramAllocator_Ctor
+VramAllocator_Ctor: @ 0x020178f8
 	push {r4, lr}
 	ldr r3, data_02017924 @ =0x02095d90
 	adds r4, r0, #0
@@ -8381,8 +8381,8 @@ data_02017c28: @ 0x02017c28
 data_02017c2c: @ 0x02017c2c
 	.word 0x020b1658
 
-	thumb_func_start func_02017c30
-func_02017c30: @ 0x02017c30
+	thumb_func_start VramPool_Init
+VramPool_Init: @ 0x02017c30
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r7, data_02017c6c @ =0x020b1658
 	lsls r5, r0, #3
@@ -8404,11 +8404,11 @@ func_02017c30: @ 0x02017c30
 	beq .L02017c68
 	ldr r0, data_02017c70 @ =0x020b1654
 	ldr r0, [r0, r5]
-	bl func_02017e40
+	bl Vram_BanksSizeKB
 	adds r1, r0, #0
 	adds r0, r4, #0
 	adds r2, r6, #0
-	bl func_020178f8
+	bl VramAllocator_Ctor
 	adds r4, r0, #0
 .L02017c68:
 	str r4, [r7, r5]
@@ -8441,38 +8441,38 @@ func_02017c74: @ 0x02017c74
 	bl Vram_AssignBanks
 	movs r0, #0
 	movs r1, #7
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #4
 	movs r1, #0x20
 	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #1
 	movs r1, #0x10
 	bl Vram_AssignBanks
 	movs r0, #1
 	movs r1, #4
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #7
 	movs r1, #0x40
 	bl Vram_AssignBanks
 	movs r0, #7
 	movs r1, #9
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #3
 	movs r1, #0x80
 	bl Vram_AssignBanks
 	movs r0, #3
 	movs r1, #5
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #5
 	adds r1, r0, #0
 	adds r1, #0xfb
 	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
-	bl func_02017c30
+	bl VramPool_Init
 	pop {r3, pc}
 .L02017cf4:
 	movs r0, #0
@@ -8480,32 +8480,32 @@ func_02017c74: @ 0x02017c74
 	bl Vram_AssignBanks
 	movs r0, #0
 	movs r1, #0xa
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #4
 	movs r1, #0x10
 	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #1
 	movs r1, #0x20
 	bl Vram_AssignBanks
 	movs r0, #1
 	movs r1, #4
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #7
 	movs r1, #0x40
 	bl Vram_AssignBanks
 	movs r0, #7
 	movs r1, #9
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #5
 	adds r1, r0, #0
 	adds r1, #0xfb
 	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
-	bl func_02017c30
+	bl VramPool_Init
 	pop {r3, pc}
 .L02017d48:
 	movs r0, #0
@@ -8513,50 +8513,50 @@ func_02017c74: @ 0x02017c74
 	bl Vram_AssignBanks
 	movs r0, #0
 	movs r1, #0xa
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #2
 	adds r1, r0, #0
 	bl Vram_AssignBanks
 	movs r0, #2
 	movs r1, #5
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #3
 	movs r1, #4
 	bl Vram_AssignBanks
 	movs r0, #3
 	movs r1, #5
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #4
 	movs r1, #0x10
 	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #5
 	movs r1, #8
 	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #1
 	movs r1, #0x20
 	bl Vram_AssignBanks
 	movs r0, #1
 	movs r1, #4
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #7
 	movs r1, #0x40
 	bl Vram_AssignBanks
 	movs r0, #7
 	movs r1, #9
-	bl func_02017c30
+	bl VramPool_Init
 	movs r0, #8
 	adds r1, r0, #0
 	adds r1, #0xf8
 	bl Vram_AssignBanks
 	movs r0, #8
 	movs r1, #9
-	bl func_02017c30
+	bl VramPool_Init
 .L02017dca:
 	pop {r3, pc}
 
@@ -8625,7 +8625,7 @@ func_02017e1c: @ 0x02017e1c
 .L02017e2c:
 	ldr r0, data_02017e3c @ =0x020b1654
 	ldr r0, [r0, r1]
-	bl func_02017e40
+	bl Vram_BanksSizeKB
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_02017e38: @ 0x02017e38
@@ -8633,8 +8633,8 @@ data_02017e38: @ 0x02017e38
 data_02017e3c: @ 0x02017e3c
 	.word 0x020b1654
 
-	thumb_func_start func_02017e40
-func_02017e40: @ 0x02017e40
+	thumb_func_start Vram_BanksSizeKB
+Vram_BanksSizeKB: @ 0x02017e40
 	movs r2, #1
 	movs r1, #0
 	tst r2, r0

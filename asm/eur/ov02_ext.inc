@@ -279,7 +279,7 @@
 	.thumb_set func_02017df8, 0x02017df9
 	.thumb_set func_02017e74, 0x02017e75
 	.thumb_set Vram_AssignBanks, 0x02017e9d
-	.thumb_set func_02017f3c, 0x02017f3d
+	.thumb_set VramPool_Init, 0x02017f3d
 	.thumb_set func_02017f80, 0x02017f81
 	.thumb_set func_02018260, 0x02018261
 	.thumb_set func_02018280, 0x02018281

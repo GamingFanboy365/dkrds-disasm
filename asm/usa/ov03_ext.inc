@@ -215,7 +215,7 @@
 	.thumb_set func_02017aec, 0x02017aed
 	.thumb_set func_02017b68, 0x02017b69
 	.thumb_set Vram_AssignBanks, 0x02017b91
-	.thumb_set func_02017c30, 0x02017c31
+	.thumb_set VramPool_Init, 0x02017c31
 	.thumb_set Input_AddHandler, 0x0201822d
 	.thumb_set Input_RemoveHandler, 0x0201825d
 	.thumb_set Input_Read, 0x0201829d

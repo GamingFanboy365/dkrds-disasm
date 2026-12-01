@@ -53,7 +53,7 @@ func_02018128: @ 0x02018128
 .L02018138:
 	ldr r0, data_02018148 @ =0x020b3f74
 	ldr r0, [r0, r1]
-	bl func_0201814c
+	bl Vram_BanksSizeKB
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_02018144: @ 0x02018144
@@ -61,8 +61,8 @@ data_02018144: @ 0x02018144
 data_02018148: @ 0x02018148
 	.word 0x020b3f74
 
-	thumb_func_start func_0201814c
-func_0201814c: @ 0x0201814c
+	thumb_func_start Vram_BanksSizeKB
+Vram_BanksSizeKB: @ 0x0201814c
 	movs r2, #1
 	movs r1, #0
 	tst r2, r0

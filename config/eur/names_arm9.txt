@@ -508,3 +508,7 @@
 0x02041bb4 Fader_FadeOutSub
 0x02041c00 Fader_FadeInMain
 0x02041c44 Fader_FadeOutMain
+# propagated from usa arm9 by fingerprint
+0x02017c04 VramAllocator_Ctor
+0x02017f3c VramPool_Init
+0x0201814c Vram_BanksSizeKB

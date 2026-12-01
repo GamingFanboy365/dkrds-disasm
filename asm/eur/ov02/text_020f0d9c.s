@@ -6196,37 +6196,37 @@ ov02_func_020f3d94: @ 0x020f3d94
 	bl Vram_AssignBanks
 	movs r0, #0
 	movs r1, #5
-	bl func_02017f3c
+	bl VramPool_Init
 	movs r0, #2
 	adds r1, r0, #0
 	bl Vram_AssignBanks
 	movs r0, #2
 	movs r1, #5
-	bl func_02017f3c
+	bl VramPool_Init
 	movs r0, #3
 	movs r1, #4
 	bl Vram_AssignBanks
 	movs r0, #3
 	movs r1, #5
-	bl func_02017f3c
+	bl VramPool_Init
 	movs r0, #5
 	movs r1, #8
 	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
-	bl func_02017f3c
+	bl VramPool_Init
 	movs r0, #1
 	movs r1, #0x60
 	bl Vram_AssignBanks
 	movs r0, #1
 	movs r1, #4
-	bl func_02017f3c
+	bl VramPool_Init
 	movs r0, #4
 	movs r1, #0x10
 	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
-	bl func_02017f3c
+	bl VramPool_Init
 	ldr r2, ov02_data_020f3f38 @ =0x04000304
 	ldrh r1, [r2]
 	lsrs r0, r2, #0xb
@@ -6241,38 +6241,38 @@ ov02_func_020f3d94: @ 0x020f3d94
 	bl Vram_AssignBanks
 	movs r0, #0
 	movs r1, #5
-	bl func_02017f3c
+	bl VramPool_Init
 	movs r0, #3
 	movs r1, #4
 	bl Vram_AssignBanks
 	movs r0, #3
 	movs r1, #5
-	bl func_02017f3c
+	bl VramPool_Init
 	movs r0, #2
 	movs r1, #8
 	bl Vram_AssignBanks
 	movs r0, #2
 	movs r1, #5
-	bl func_02017f3c
+	bl VramPool_Init
 	movs r0, #1
 	movs r1, #0x10
 	bl Vram_AssignBanks
 	movs r0, #1
 	movs r1, #4
-	bl func_02017f3c
+	bl VramPool_Init
 	movs r0, #4
 	movs r1, #0x20
 	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
-	bl func_02017f3c
+	bl VramPool_Init
 	movs r0, #5
 	adds r1, r0, #0
 	adds r1, #0xfb
 	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
-	bl func_02017f3c
+	bl VramPool_Init
 	ldr r2, ov02_data_020f3f38 @ =0x04000304
 	ldr r0, ov02_data_020f3f3c @ =0xffff7fff
 	ldrh r1, [r2]
@@ -6285,32 +6285,32 @@ ov02_func_020f3d94: @ 0x020f3d94
 	bl Vram_AssignBanks
 	movs r0, #2
 	movs r1, #5
-	bl func_02017f3c
+	bl VramPool_Init
 	movs r0, #4
 	movs r1, #2
 	bl Vram_AssignBanks
 	movs r0, #4
 	adds r1, r0, #0
-	bl func_02017f3c
+	bl VramPool_Init
 	movs r0, #3
 	movs r1, #4
 	bl Vram_AssignBanks
 	movs r0, #3
 	movs r1, #5
-	bl func_02017f3c
+	bl VramPool_Init
 	movs r0, #5
 	movs r1, #8
 	bl Vram_AssignBanks
 	movs r0, #5
 	movs r1, #4
-	bl func_02017f3c
+	bl VramPool_Init
 	movs r0, #8
 	adds r1, r0, #0
 	adds r1, #0xf8
 	bl Vram_AssignBanks
 	movs r0, #8
 	movs r1, #9
-	bl func_02017f3c
+	bl VramPool_Init
 	ldr r2, ov02_data_020f3f38 @ =0x04000304
 	ldrh r1, [r2]
 	lsrs r0, r2, #0xb

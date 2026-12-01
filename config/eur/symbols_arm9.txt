@@ -1367,7 +1367,7 @@ func_02017b68 0x02017b68 thumb
 func_02017b80 0x02017b80 thumb
 func_02017bc4 0x02017bc4 thumb
 func_02017bdc 0x02017bdc thumb
-func_02017c04 0x02017c04 thumb
+VramAllocator_Ctor 0x02017c04 thumb
 func_02017c34 0x02017c34 thumb
 func_02017c54 0x02017c54 thumb
 func_02017c78 0x02017c78 thumb
@@ -1384,14 +1384,14 @@ func_02017df8 0x02017df8 thumb
 func_02017e20 0x02017e20 thumb
 func_02017e74 0x02017e74 thumb
 Vram_AssignBanks 0x02017e9c thumb
-func_02017f3c 0x02017f3c thumb
+VramPool_Init 0x02017f3c thumb
 func_02017f80 0x02017f80 thumb
 VramPool_Alloc 0x020180d8 thumb
 func_020180ec 0x020180ec thumb
 VramPool_Free 0x02018100 thumb
 func_02018114 0x02018114 thumb
 func_02018128 0x02018128 thumb
-func_0201814c 0x0201814c thumb
+Vram_BanksSizeKB 0x0201814c thumb
 func_0201819c 0x0201819c thumb
 func_020181dc 0x020181dc thumb
 func_0201822c 0x0201822c thumb
