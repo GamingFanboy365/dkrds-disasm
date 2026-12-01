@@ -6425,7 +6425,13 @@ func_0205fc70: @ 0x0205fc70
 	movs r0, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
-	.word 0x47184b00, func_0205fc64
+
+	thumb_func_start func_0205fc98
+func_0205fc98: @ 0x0205fc98
+	ldr r3, data_0205fc9c @ =0x0205fc65
+	bx r3
+data_0205fc9c: @ 0x0205fc9c
+	.word func_0205fc64
 
 	thumb_func_start func_0205fca0
 func_0205fca0: @ 0x0205fca0
@@ -6831,7 +6837,13 @@ func_0205ff84: @ 0x0205ff84
 	movs r0, #0
 	pop {r3, pc}
 	.byte 0x00, 0x00
-	.word 0x47184b00, func_0205ff84
+
+	thumb_func_start func_0205ff98
+func_0205ff98: @ 0x0205ff98
+	ldr r3, data_0205ff9c @ =0x0205ff85
+	bx r3
+data_0205ff9c: @ 0x0205ff9c
+	.word func_0205ff84
 
 	thumb_func_start func_0205ffa0
 func_0205ffa0: @ 0x0205ffa0
@@ -7134,7 +7146,15 @@ func_020601ac: @ 0x020601ac
 	movs r1, #3
 	bl func_0205fcb0
 	pop {r3, r4, r5, pc}
-	.word 0x1c081c03, 0x4b016a59, 0x46c04718
+
+	thumb_func_start func_020601cc
+func_020601cc: @ 0x020601cc
+	adds r3, r0, #0
+	adds r0, r1, #0
+	ldr r1, [r3, #0x24]
+	ldr r3, data_020601d8 @ =0x0205fde9
+	bx r3
+	.byte 0xc0, 0x46
 data_020601d8: @ 0x020601d8
 	.word func_0205fde8
 

@@ -6832,7 +6832,17 @@ func_02027700: @ 0x02027700
 	pop {r4, r5, r6, r7}
 	bx lr
 data_02027734: @ 0x02027734
-	.word data_0208ca06, 0x49024b01, 0x46c04718, func_02027700
+	.word data_0208ca06
+
+	thumb_func_start func_02027738
+func_02027738: @ 0x02027738
+	ldr r3, data_02027740 @ =0x02027701
+	ldr r1, data_02027744 @ =0x0208c9e0
+	bx r3
+	.byte 0xc0, 0x46
+data_02027740: @ 0x02027740
+	.word func_02027700
+data_02027744: @ 0x02027744
 	.word data_0208c9e0
 
 	thumb_func_start func_02027748

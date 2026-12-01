@@ -1157,7 +1157,7 @@ func_02030ca0: @ 0x02030ca0
 	ldr r2, [r2, #0x5c]
 	blx r2
 	ldr r0, data_02030d98 @ =0x00000df3
-	bl func_0200e048
+	bl Asset_Get
 	movs r1, #0
 	bl func_02016bc8
 	ldr r0, data_02030d9c @ =0x4bd6a849

@@ -1016,6 +1016,19 @@ def main():
                 extra.append((t, th))
         dis[m.name] = analyse(m, extra + load_seeds(ver, m.name), raw=load_raw(ver, m.name),
                               names=load_names(ver, m.name), data_ranges=load_data_ranges(ver, m.name))
+    # second pass: functions in the ARM9 static module that only overlays call
+    if "arm9" in dis:
+        md = dis["arm9"]
+        back = []
+        for name, d in dis.items():
+            if name in ("arm9", "arm7"):
+                continue
+            for t, th, kind, src in d.ext_refs:
+                if md.in_mod(t) and t not in md.code and not md.forced(t) and md.trial(t, th):
+                    back.append((t, th))
+        for t, th in back:
+            md.funcs.setdefault(t, th)
+        md.run(back)
     em = Emitter(ver, mods, dis, {})
     em.mods_by_name = {m.name: m for m in mods}
     stats = {}

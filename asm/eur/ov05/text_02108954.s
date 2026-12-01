@@ -845,7 +845,7 @@ gpiProcessGetInfo: @ 0x02108f84
 	ldr r1, ov05_data_021092d4 @ =0x02143198
 	adds r0, r6, #0
 	movs r2, #4
-	bl data_02084900
+	bl func_02084900
 	cmp r0, #0
 	beq .Lov05_02108fd2
 	ldr r2, ov05_data_021092d8 @ =0x021431a0
@@ -2779,7 +2779,7 @@ gpiProcessPeerAcceptingConnection: @ 0x0210a684
 .Lov05_0210a6cc:
 	ldr r0, [r4, #0x18]
 	ldr r1, ov05_data_0210a7e8 @ =0x02143668
-	bl data_02084954
+	bl func_02084954
 	cmp r0, #0
 	beq .Lov05_0210a7d0
 	movs r1, #0
@@ -2788,7 +2788,7 @@ gpiProcessPeerAcceptingConnection: @ 0x0210a684
 	ldr r1, ov05_data_0210a7ec @ =0x02143648
 	adds r0, r7, #0
 	movs r2, #6
-	bl data_02084900
+	bl func_02084900
 	cmp r0, #0
 	bne .Lov05_0210a7c2
 	add r2, sp, #0x70
@@ -4047,7 +4047,7 @@ ov05_func_0210b09c: @ 0x0210b09c
 	ldr r1, ov05_data_0210b15c @ =0x02143860
 	adds r0, r6, #0
 	movs r2, #5
-	bl data_02084900
+	bl func_02084900
 	cmp r0, #0
 	beq .Lov05_0210b0e0
 	ldr r2, ov05_data_0210b160 @ =0x02143868
@@ -5512,7 +5512,7 @@ ov05_data_0210ba8c: @ 0x0210ba8c
 .Lov05_0210bc52:
 	ldr r0, [r4, #8]
 	ldr r1, ov05_data_0210be50 @ =0x02143b94
-	bl data_02084954
+	bl func_02084954
 	cmp r0, #0
 	bne .Lov05_0210bc62
 .Lov05_0210bc5e:
@@ -6006,7 +6006,7 @@ ov05_data_0210be84: @ 0x0210be84
 	str r0, [r5]
 	adds r0, r5, #4
 	adds r1, #0x5c
-	bl data_02084764
+	bl func_02084764
 	movs r0, #0
 	str r0, [r5, #0x38]
 	str r0, [r5, #0x3c]

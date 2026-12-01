@@ -267,7 +267,7 @@ ov05_func_0210cb68: @ 0x0210cb68
 	ldr r1, ov05_data_0210cbf4 @ =0x02143d18
 	adds r0, r6, #0
 	movs r2, #4
-	bl data_02084900
+	bl func_02084900
 	cmp r0, #0
 	beq .Lov05_0210cbac
 	ldr r2, ov05_data_0210cbf8 @ =0x02143d20
@@ -382,7 +382,7 @@ ov05_func_0210cc54: @ 0x0210cc54
 	adds r0, r5, #0
 	movs r2, #7
 	ldr r4, [r6]
-	bl data_02084900
+	bl func_02084900
 	cmp r0, #0
 	bne .Lov05_0210cccc
 	ldr r1, ov05_data_0210ccd8 @ =0x02143dc0
@@ -412,7 +412,7 @@ ov05_func_0210cc54: @ 0x0210cc54
 	beq .Lov05_0210ccc6
 	ldr r1, ov05_data_0210cce4 @ =0x02143dd4
 	adds r0, r5, #0
-	bl data_02084954
+	bl func_02084954
 	cmp r0, #0
 	beq .Lov05_0210ccb2
 	movs r0, #1
@@ -495,7 +495,7 @@ gpiValueForKey: @ 0x0210cce8
 	ldrsb r4, [r6, r0]
 	ldr r0, [sp]
 	adds r1, r6, #0
-	bl data_02084954
+	bl func_02084954
 	str r0, [sp, #4]
 	cmp r0, #0
 	bne .Lov05_0210cd4e
@@ -1071,10 +1071,10 @@ BucketConcat: @ 0x0210d180
 	blx ov05_func_0212f6e8
 	adds r5, r0, #0
 	adds r1, r7, #0
-	bl data_02084764
+	bl func_02084764
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl data_02084818
+	bl func_02084818
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl ov05_func_0210d2c8
@@ -1515,13 +1515,13 @@ ov05_func_0210d4d0: @ 0x0210d4d0
 	eors r0, r3
 	str r0, [r2, #0x24]
 	add r0, sp, #0
-	bl data_02084818
+	bl func_02084818
 	ldr r1, ov05_data_0210d550 @ =0x02143f6c
 	add r0, sp, #0
-	bl data_02084818
+	bl func_02084818
 	adds r0, r4, #0
 	add r1, sp, #0
-	bl data_02084954
+	bl func_02084954
 	adds r4, r0, #0
 	bne .Lov05_0210d514
 	add sp, #0x100
@@ -1824,7 +1824,7 @@ ov05_func_0210d6f4: @ 0x0210d6f4
 	adds r4, r0, #0
 	ldr r1, ov05_data_0210d78c @ =0x02143fa4
 	adds r0, r5, #0
-	bl data_02084954
+	bl func_02084954
 	cmp r0, #0
 	bne .Lov05_0210d764
 	movs r4, #0
@@ -1914,7 +1914,7 @@ ov05_func_0210d800: @ 0x0210d800
 	strb r1, [r5, r4]
 	ldr r1, ov05_data_0210d880 @ =0x02143fb4
 	movs r2, #8
-	bl data_02084900
+	bl func_02084900
 	cmp r0, #0
 	bne .Lov05_0210d820
 	adds r0, r5, #0
@@ -1925,7 +1925,7 @@ ov05_func_0210d800: @ 0x0210d800
 	ldr r1, ov05_data_0210d884 @ =0x02143fc0
 	adds r0, r5, #0
 	movs r2, #9
-	bl data_02084900
+	bl func_02084900
 	cmp r0, #0
 	bne .Lov05_0210d838
 	adds r0, r5, #0
@@ -1936,7 +1936,7 @@ ov05_func_0210d800: @ 0x0210d800
 	ldr r1, ov05_data_0210d884 @ =0x02143fc0
 	adds r0, r5, #0
 	movs r2, #9
-	bl data_02084900
+	bl func_02084900
 	cmp r0, #0
 	bne .Lov05_0210d850
 	adds r0, r5, #0
@@ -1947,7 +1947,7 @@ ov05_func_0210d800: @ 0x0210d800
 	ldr r1, ov05_data_0210d888 @ =0x02143fcc
 	adds r0, r5, #0
 	movs r2, #8
-	bl data_02084900
+	bl func_02084900
 	cmp r0, #0
 	bne .Lov05_0210d868
 	adds r0, r5, #0
@@ -1958,7 +1958,7 @@ ov05_func_0210d800: @ 0x0210d800
 	ldr r1, ov05_data_0210d88c @ =0x02143fd8
 	adds r0, r5, #0
 	movs r2, #8
-	bl data_02084900
+	bl func_02084900
 	cmp r0, #0
 	bne .Lov05_0210d87e
 	adds r0, r5, #0
@@ -2582,8 +2582,8 @@ gti2GetChallenge: @ 0x0210dccc
 	bl func_02081cb4
 .Lov05_0210dce0:
 	bl current_time
-	bl data_02083a70
-	bl data_02083a48
+	bl func_02083a70
+	bl func_02083a48
 	movs r1, #0x5d
 	blx _s32_div_f
 	ldr r0, [sp]
@@ -2626,7 +2626,7 @@ gti2GetChallenge: @ 0x0210dccc
 	eors r0, r1
 	adds r5, r0, #0
 	eors r5, r7
-	bl data_02083a48
+	bl func_02083a48
 	movs r1, #0x5d
 	blx _s32_div_f
 	adds r1, #0x21
@@ -2685,7 +2685,7 @@ ov05_func_0210dd7c: @ 0x0210dd7c
 	cmp r4, #0xd
 	bne .Lov05_0210ddb6
 .Lov05_0210dda6:
-	bl data_02083a48
+	bl func_02083a48
 	movs r1, #0x5d
 	blx _s32_div_f
 	adds r1, #0x21
@@ -7720,7 +7720,7 @@ ov05_func_02110230: @ 0x02110230
 	str r0, [sp]
 	cmp r5, #0
 	beq .Lov05_02110266
-	bl data_0206228c
+	bl func_0206228c
 	adds r2, r0, #0
 	ldr r1, ov05_data_02110298 @ =0x02144308
 	adds r0, r4, #0
@@ -7728,7 +7728,7 @@ ov05_func_02110230: @ 0x02110230
 	bl func_0208392c
 	b .Lov05_0211028a
 .Lov05_02110266:
-	bl data_0206228c
+	bl func_0206228c
 	adds r2, r0, #0
 	ldr r1, ov05_data_0211029c @ =0x02144310
 	adds r0, r4, #0
@@ -8284,7 +8284,7 @@ ov05_func_021105a0: @ 0x021105a0
 	add r0, sp, #0x20
 	ldr r1, ov05_data_02110720 @ =0x0214757c
 	adds r0, #1
-	bl data_02084764
+	bl func_02084764
 	ldr r0, ov05_data_02110720 @ =0x0214757c
 	bl func_02084750
 	adds r6, r0, #0

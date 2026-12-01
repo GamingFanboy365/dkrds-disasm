@@ -3589,7 +3589,17 @@ func_02011fe4: @ 0x02011fe4
 	adds r1, r5, #0
 	bl func_02016a60
 	pop {r3, r4, r5, pc}
-	.word 0x1c024b02, 0x1c111c08, 0x46c04718, func_02016bc8
+
+	thumb_func_start PlayerName_FlatToString
+PlayerName_FlatToString: @ 0x02011ff8
+	ldr r3, data_02012004 @ =0x02016bc9
+	adds r2, r0, #0
+	adds r0, r1, #0
+	adds r1, r2, #0
+	bx r3
+	.byte 0xc0, 0x46
+data_02012004: @ 0x02012004
+	.word func_02016bc8
 
 	thumb_func_start func_02012008
 func_02012008: @ 0x02012008

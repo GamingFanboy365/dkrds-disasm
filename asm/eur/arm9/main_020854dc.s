@@ -7117,7 +7117,14 @@ func_02088e14: @ 0x02088e14
 	pop {r3, r4}
 	bx lr
 data_02088e5c: @ 0x02088e5c
-	.word data_0209443c, 0x47184b00, func_02088e14
+	.word data_0209443c
+
+	thumb_func_start func_02088e60
+func_02088e60: @ 0x02088e60
+	ldr r3, data_02088e64 @ =0x02088e15
+	bx r3
+data_02088e64: @ 0x02088e64
+	.word func_02088e14
 
 	arm_func_start func_02088e68
 func_02088e68: @ 0x02088e68

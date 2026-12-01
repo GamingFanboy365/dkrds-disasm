@@ -3840,7 +3840,7 @@ ov05_func_0211b8a4: @ 0x0211b8a4
 	str r1, [r2]
 	ldr r0, ov05_data_0211ba4c @ =0x0400006c
 	movs r1, #0
-	bl data_0206fc54
+	bl func_0206fc54
 	ldr r1, ov05_data_0211ba40 @ =0x04000000
 	ldr r2, [r1]
 	ldr r0, ov05_data_0211ba50 @ =0xffcfffef
@@ -3895,7 +3895,7 @@ ov05_func_0211b8a4: @ 0x0211b8a4
 	str r1, [r2]
 	ldr r0, ov05_data_0211ba84 @ =0x0400106c
 	movs r1, #0
-	bl data_0206fc54
+	bl func_0206fc54
 	ldr r1, ov05_data_0211ba80 @ =0x04001000
 	ldr r3, [r1]
 	ldr r0, ov05_data_0211ba50 @ =0xffcfffef
@@ -6623,7 +6623,7 @@ ov05_func_0211cf64: @ 0x0211cf64
 	ldrb r0, [r0]
 	adds3 r0, r0, 2
 	movs r1, #3
-	bl data_0206f3cc
+	bl func_0206f3cc
 	ldr r1, ov05_data_0211cfb0 @ =0x02146fcc
 	strb r0, [r1]
 	b .Lov05_0211cf8c
@@ -6632,7 +6632,7 @@ ov05_func_0211cf64: @ 0x0211cf64
 	ldrb r0, [r0]
 	adds3 r0, r0, 1
 	movs r1, #3
-	bl data_0206f3cc
+	bl func_0206f3cc
 	ldr r1, ov05_data_0211cfb0 @ =0x02146fcc
 	strb r0, [r1]
 .Lov05_0211cf8c:

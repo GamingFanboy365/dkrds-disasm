@@ -1213,7 +1213,14 @@ func_01ffcda4: @ 0x01ffcda4
 	bl func_01ffc5f4
 	pop {r4, r5, r6, lr}
 	bx lr
-	.word 0xe59f1004, 0xe5c10000, 0xe12fff1e, 0x027e0b54
+
+	arm_func_start func_01ffce08
+func_01ffce08: @ 0x01ffce08
+	ldr r1, data_01ffce14 @ =0x027e0b54
+	strb r0, [r1]
+	bx lr
+data_01ffce14: @ 0x01ffce14
+	.word 0x027e0b54
 
 	arm_func_start func_01ffce18
 func_01ffce18: @ 0x01ffce18
@@ -1235,7 +1242,14 @@ func_01ffce34: @ 0x01ffce34
 	moveq r0, #2
 	bx lr
 data_01ffce4c: @ 0x01ffce4c
-	.word 0x027e0b54, 0xe59f1004, 0xe5c10000, 0xe12fff1e
+	.word 0x027e0b54
+
+	arm_func_start func_01ffce50
+func_01ffce50: @ 0x01ffce50
+	ldr r1, data_01ffce5c @ =0x027e0004
+	strb r0, [r1]
+	bx lr
+data_01ffce5c: @ 0x01ffce5c
 	.word data_027e0004
 
 	arm_func_start func_01ffce60

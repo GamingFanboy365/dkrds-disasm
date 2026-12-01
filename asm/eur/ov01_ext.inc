@@ -87,7 +87,7 @@
 	.type func_02003ed8, %function
 	.thumb_set func_02004030, 0x02004031
 	.thumb_set func_02004050, 0x02004051
-	.thumb_set data_020040f0, 0x020040f1
+	.thumb_set func_020040f0, 0x020040f1
 	.thumb_set func_02004104, 0x02004105
 	.thumb_set func_02004150, 0x02004151
 	.thumb_set func_0200420c, 0x0200420d
@@ -110,7 +110,7 @@
 	.thumb_set func_02008ec8, 0x02008ec9
 	.thumb_set func_02008f30, 0x02008f31
 	.thumb_set func_02008fb4, 0x02008fb5
-	.thumb_set func_0200d8cc, 0x0200d8cd
+	.thumb_set AssetDeps_Add, 0x0200d8cd
 	.thumb_set func_0200d8f8, 0x0200d8f9
 	.thumb_set func_0200d980, 0x0200d981
 	.thumb_set func_0200e078, 0x0200e079
@@ -190,7 +190,7 @@
 	.thumb_set func_02011ec8, 0x02011ec9
 	.thumb_set func_02011f68, 0x02011f69
 	.thumb_set func_02011fe4, 0x02011fe5
-	.thumb_set data_02011ff8, 0x02011ff9
+	.thumb_set PlayerName_FlatToString, 0x02011ff9
 	.thumb_set func_02012008, 0x02012009
 	.thumb_set func_0201202c, 0x0201202d
 	.thumb_set func_020120b8, 0x020120b9
@@ -274,10 +274,10 @@
 	.thumb_set func_020197f0, 0x020197f1
 	.thumb_set func_02019840, 0x02019841
 	.thumb_set func_02019890, 0x02019891
-	.thumb_set data_02019924, 0x02019925
+	.thumb_set func_02019924, 0x02019925
 	.thumb_set func_0201993c, 0x0201993d
 	.thumb_set func_0201995c, 0x0201995d
-	.thumb_set data_02019980, 0x02019981
+	.thumb_set func_02019980, 0x02019981
 	.thumb_set func_02019990, 0x02019991
 	.thumb_set func_020199dc, 0x020199dd
 	.thumb_set func_020199f4, 0x020199f5
@@ -286,7 +286,7 @@
 	.thumb_set func_02019b34, 0x02019b35
 	.thumb_set func_02019b6c, 0x02019b6d
 	.thumb_set func_02019bb8, 0x02019bb9
-	.thumb_set data_02019be4, 0x02019be5
+	.thumb_set func_02019be4, 0x02019be5
 	.thumb_set func_0201b5e4, 0x0201b5e5
 	.thumb_set func_0201b5ec, 0x0201b5ed
 	.thumb_set func_0201bbac, 0x0201bbad
@@ -300,9 +300,9 @@
 	.thumb_set func_0201d308, 0x0201d309
 	.thumb_set func_0201d33c, 0x0201d33d
 	.thumb_set func_0201d354, 0x0201d355
-	.thumb_set data_0201d370, 0x0201d371
+	.thumb_set func_0201d370, 0x0201d371
 	.thumb_set func_0201d38c, 0x0201d38d
-	.thumb_set data_0201d404, 0x0201d405
+	.thumb_set func_0201d404, 0x0201d405
 	.thumb_set func_0201d4a4, 0x0201d4a5
 	.thumb_set func_0201da58, 0x0201da59
 	.thumb_set func_0201daa4, 0x0201daa5
@@ -316,7 +316,7 @@
 	.thumb_set func_0201e19c, 0x0201e19d
 	.thumb_set func_0201e1f0, 0x0201e1f1
 	.thumb_set func_0201e238, 0x0201e239
-	.thumb_set data_0201e280, 0x0201e281
+	.thumb_set func_0201e280, 0x0201e281
 	.thumb_set func_0201e28c, 0x0201e28d
 	.thumb_set func_0201e5a4, 0x0201e5a5
 	.thumb_set func_0201e5dc, 0x0201e5dd
@@ -326,8 +326,8 @@
 	.thumb_set func_0201e68c, 0x0201e68d
 	.thumb_set func_0201e6e4, 0x0201e6e5
 	.thumb_set func_0201e728, 0x0201e729
-	.thumb_set data_0201e8a8, 0x0201e8a9
-	.thumb_set data_0201e92c, 0x0201e92d
+	.thumb_set func_0201e8a8, 0x0201e8a9
+	.thumb_set func_0201e92c, 0x0201e92d
 	.thumb_set func_0201f0e0, 0x0201f0e1
 	.thumb_set func_0201f0fc, 0x0201f0fd
 	.thumb_set func_0201f118, 0x0201f119
@@ -389,7 +389,7 @@
 	.thumb_set func_02036c90, 0x02036c91
 	.thumb_set func_020399d0, 0x020399d1
 	.thumb_set func_02039a60, 0x02039a61
-	.thumb_set data_0203c36c, 0x0203c36d
+	.thumb_set func_0203c36c, 0x0203c36d
 	.thumb_set func_0203e948, 0x0203e949
 	.thumb_set func_0203e958, 0x0203e959
 	.thumb_set func_0203e9b0, 0x0203e9b1
@@ -397,56 +397,56 @@
 	.thumb_set func_0203ee2c, 0x0203ee2d
 	.thumb_set func_0203ee54, 0x0203ee55
 	.thumb_set func_0203f978, 0x0203f979
-	.thumb_set data_0203f984, 0x0203f985
+	.thumb_set func_0203f984, 0x0203f985
 	.thumb_set func_0203f990, 0x0203f991
 	.thumb_set func_0203fc68, 0x0203fc69
 	.thumb_set func_0203fd14, 0x0203fd15
 	.thumb_set func_0203fd38, 0x0203fd39
 	.thumb_set func_0203fe04, 0x0203fe05
 	.thumb_set func_0203fe44, 0x0203fe45
-	.thumb_set data_0203fe48, 0x0203fe49
+	.thumb_set func_0203fe48, 0x0203fe49
 	.thumb_set func_0203fe70, 0x0203fe71
 	.thumb_set func_0203ff18, 0x0203ff19
-	.thumb_set data_0203ff40, 0x0203ff41
+	.thumb_set func_0203ff40, 0x0203ff41
 	.thumb_set func_0203ff64, 0x0203ff65
 	.thumb_set func_0204006c, 0x0204006d
-	.thumb_set data_02040094, 0x02040095
-	.thumb_set data_020400c0, 0x020400c1
+	.thumb_set func_02040094, 0x02040095
+	.thumb_set func_020400c0, 0x020400c1
 	.thumb_set func_020400dc, 0x020400dd
-	.thumb_set data_020400fc, 0x020400fd
+	.thumb_set func_020400fc, 0x020400fd
 	.thumb_set func_0204011c, 0x0204011d
 	.thumb_set func_02040148, 0x02040149
 	.thumb_set func_02040174, 0x02040175
 	.thumb_set func_020401dc, 0x020401dd
 	.thumb_set func_020401ec, 0x020401ed
-	.thumb_set data_0204021c, 0x0204021d
-	.thumb_set data_0204024c, 0x0204024d
-	.thumb_set data_02040278, 0x02040279
-	.thumb_set data_020402dc, 0x020402dd
+	.thumb_set func_0204021c, 0x0204021d
+	.thumb_set func_0204024c, 0x0204024d
+	.thumb_set func_02040278, 0x02040279
+	.thumb_set func_020402dc, 0x020402dd
 	.thumb_set func_0204032c, 0x0204032d
-	.thumb_set data_020403ac, 0x020403ad
+	.thumb_set func_020403ac, 0x020403ad
 	.thumb_set func_02040444, 0x02040445
-	.thumb_set data_020405f0, 0x020405f1
-	.thumb_set data_02040610, 0x02040611
-	.thumb_set data_02040668, 0x02040669
-	.thumb_set data_020406d8, 0x020406d9
-	.thumb_set data_020406f8, 0x020406f9
-	.thumb_set data_02040818, 0x02040819
-	.thumb_set data_02040840, 0x02040841
+	.thumb_set func_020405f0, 0x020405f1
+	.thumb_set func_02040610, 0x02040611
+	.thumb_set func_02040668, 0x02040669
+	.thumb_set func_020406d8, 0x020406d9
+	.thumb_set func_020406f8, 0x020406f9
+	.thumb_set func_02040818, 0x02040819
+	.thumb_set func_02040840, 0x02040841
 	.thumb_set func_02040d08, 0x02040d09
 	.thumb_set func_02040d1c, 0x02040d1d
 	.thumb_set func_02040d58, 0x02040d59
 	.thumb_set func_02040da0, 0x02040da1
 	.thumb_set func_020412cc, 0x020412cd
 	.thumb_set func_02041300, 0x02041301
-	.thumb_set data_0204133c, 0x0204133d
-	.thumb_set data_02041364, 0x02041365
+	.thumb_set func_0204133c, 0x0204133d
+	.thumb_set func_02041364, 0x02041365
 	.thumb_set func_020413a4, 0x020413a5
 	.thumb_set func_020413d0, 0x020413d1
 	.thumb_set func_020413dc, 0x020413dd
 	.thumb_set func_0204140c, 0x0204140d
-	.thumb_set data_02041430, 0x02041431
-	.thumb_set data_02041440, 0x02041441
+	.thumb_set func_02041430, 0x02041431
+	.thumb_set func_02041440, 0x02041441
 	.thumb_set func_02041494, 0x02041495
 	.thumb_set func_02041548, 0x02041549
 	.thumb_set func_0204155c, 0x0204155d
@@ -481,8 +481,8 @@
 	.thumb_set func_02041e34, 0x02041e35
 	.thumb_set func_02042d7c, 0x02042d7d
 	.thumb_set func_020430f8, 0x020430f9
-	.thumb_set data_0204335c, 0x0204335d
-	.thumb_set data_0204337c, 0x0204337d
+	.thumb_set func_0204335c, 0x0204335d
+	.thumb_set func_0204337c, 0x0204337d
 	.thumb_set func_02043bb0, 0x02043bb1
 	.thumb_set func_02043bcc, 0x02043bcd
 	.thumb_set func_02043c84, 0x02043c85
@@ -501,10 +501,10 @@
 	.thumb_set func_020448e0, 0x020448e1
 	.thumb_set func_0204736c, 0x0204736d
 	.thumb_set func_020473a8, 0x020473a9
-	.thumb_set data_02047414, 0x02047415
-	.thumb_set data_0204746c, 0x0204746d
-	.thumb_set data_02047478, 0x02047479
-	.thumb_set data_02047484, 0x02047485
+	.thumb_set func_02047414, 0x02047415
+	.thumb_set func_0204746c, 0x0204746d
+	.thumb_set func_02047478, 0x02047479
+	.thumb_set func_02047484, 0x02047485
 	.thumb_set func_02048a54, 0x02048a55
 	.thumb_set func_02048c40, 0x02048c41
 	.thumb_set func_0204b608, 0x0204b609
@@ -519,25 +519,25 @@
 	.thumb_set func_0204f528, 0x0204f529
 	.thumb_set func_02050038, 0x02050039
 	.thumb_set func_02051390, 0x02051391
-	.thumb_set data_020513a8, 0x020513a9
+	.thumb_set func_020513a8, 0x020513a9
 	.thumb_set func_0205296c, 0x0205296d
 	.thumb_set func_02052998, 0x02052999
 	.thumb_set func_020529a8, 0x020529a9
-	.thumb_set data_02052b84, 0x02052b85
+	.thumb_set func_02052b84, 0x02052b85
 	.thumb_set func_02052b9c, 0x02052b9d
 	.thumb_set func_02052bac, 0x02052bad
-	.thumb_set data_02052bc0, 0x02052bc1
-	.thumb_set data_02053058, 0x02053059
+	.thumb_set func_02052bc0, 0x02052bc1
+	.thumb_set func_02053058, 0x02053059
 	.thumb_set func_02053134, 0x02053135
-	.thumb_set data_0205316c, 0x0205316d
-	.thumb_set data_02055bac, 0x02055bad
+	.thumb_set func_0205316c, 0x0205316d
+	.thumb_set func_02055bac, 0x02055bad
 	.thumb_set func_02055bb8, 0x02055bb9
 	.thumb_set func_02056598, 0x02056599
-	.thumb_set data_020569ac, 0x020569ad
-	.thumb_set data_020569f8, 0x020569f9
-	.thumb_set data_02056a30, 0x02056a31
-	.thumb_set data_02056a68, 0x02056a69
-	.thumb_set data_02056aa0, 0x02056aa1
+	.thumb_set func_020569ac, 0x020569ad
+	.thumb_set func_020569f8, 0x020569f9
+	.thumb_set func_02056a30, 0x02056a31
+	.thumb_set func_02056a68, 0x02056a69
+	.thumb_set func_02056aa0, 0x02056aa1
 	.thumb_set func_02056e90, 0x02056e91
 	.thumb_set func_02056ec0, 0x02056ec1
 	.thumb_set func_02056ee4, 0x02056ee5
@@ -548,7 +548,7 @@
 	.thumb_set func_02057028, 0x02057029
 	.thumb_set func_0205772c, 0x0205772d
 	.thumb_set func_02057afc, 0x02057afd
-	.thumb_set data_02058638, 0x02058639
+	.thumb_set func_02058638, 0x02058639
 	.thumb_set func_02059a8c, 0x02059a8d
 	.thumb_set func_02059b6c, 0x02059b6d
 	.thumb_set func_02059ba8, 0x02059ba9
@@ -559,7 +559,7 @@
 	.thumb_set func_0205a904, 0x0205a905
 	.thumb_set func_0205a96c, 0x0205a96d
 	.thumb_set func_0205aaa8, 0x0205aaa9
-	.thumb_set data_0205ab30, 0x0205ab31
+	.thumb_set func_0205ab30, 0x0205ab31
 	.thumb_set func_0205ab38, 0x0205ab39
 	.thumb_set func_0205abb0, 0x0205abb1
 	.thumb_set func_0205abe4, 0x0205abe5
@@ -576,7 +576,7 @@
 	.thumb_set func_02070a50, 0x02070a51
 	.thumb_set func_02070ae4, 0x02070ae5
 	.thumb_set func_02070b04, 0x02070b05
-	.thumb_set data_02070b24, 0x02070b25
+	.thumb_set func_02070b24, 0x02070b25
 	.set func_02070b48, 0x02070b48
 	.type func_02070b48, %function
 	.set func_02070b84, 0x02070b84
@@ -597,7 +597,7 @@
 	.thumb_set func_02071330, 0x02071331
 	.thumb_set func_020721ac, 0x020721ad
 	.thumb_set func_020721c8, 0x020721c9
-	.thumb_set data_02072218, 0x02072219
+	.thumb_set func_02072218, 0x02072219
 	.thumb_set func_02072510, 0x02072511
 	.thumb_set func_02072528, 0x02072529
 	.thumb_set func_0207253c, 0x0207253d

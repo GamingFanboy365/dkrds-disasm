@@ -131,6 +131,11 @@ later replaced.
 - Prototype: SDK exception screen (`**** Exception Occurred ****` plus a
   register dump) and `End addr for car image %x`-style memory prints.
 
+- Asset loader overflow report: when a level's asset set does not fit,
+  `AssetSet_ReadAll` breaks into the debugger and measures the remaining
+  assets as loose `"<id>.bin"` files (see `docs/formats.md`). Only
+  `2264.bin`/`2265.bin` of those loose files shipped.
+
 ## Overlay 6
 
 Overlay 6 contains no code: 277,536 bytes of zeros with a single `0x01` at
@@ -151,7 +156,7 @@ annotated as they get named. Counts:
 | version | module | unreferenced / functions |
 |---|---|---|
 | usa | arm7 | 63 / 1101 |
-| usa | arm9 | 352 / 5636 |
+| usa | arm9 | 352 / 5846 |
 | usa | ov00 | 65 / 512 |
 | usa | ov01 | 89 / 577 |
 | usa | ov02 | 63 / 689 |
@@ -160,7 +165,7 @@ annotated as they get named. Counts:
 | usa | ov05 | 91 / 2092 |
 | usa | ov07 | 14 / 101 |
 | eur | arm7 | 63 / 1101 |
-| eur | arm9 | 280 / 5647 |
+| eur | arm9 | 280 / 5864 |
 | eur | ov00 | 52 / 511 |
 | eur | ov01 | 73 / 576 |
 | eur | ov02 | 67 / 690 |

@@ -41,7 +41,7 @@ ov02_func_02101294: @ 0x02101294
 	ldr r5, ov02_data_0210139c @ =0x02104010
 	ldr r3, [r3]
 	ldm r5!, {r1, r2}
-	bl data_02045ee4
+	bl func_02045ee4
 	b .Lov02_0210137e
 .Lov02_021012e0:
 	bl ov02_func_020e4d3c
@@ -56,7 +56,7 @@ ov02_func_02101294: @ 0x02101294
 	ldr r5, ov02_data_021013a0 @ =0x02104000
 	adds r0, r4, #0
 	ldm r5!, {r1, r2}
-	bl data_02045ee4
+	bl func_02045ee4
 	b .Lov02_0210137e
 .Lov02_02101300:
 	bl ov02_func_020f51a8
@@ -71,7 +71,7 @@ ov02_func_02101294: @ 0x02101294
 	ldr r5, ov02_data_021013a4 @ =0x02103fa8
 	adds r0, r4, #0
 	ldm r5!, {r1, r2}
-	bl data_02045ee4
+	bl func_02045ee4
 	b .Lov02_0210137e
 .Lov02_02101320:
 	bl ov02_func_020e587c
@@ -86,7 +86,7 @@ ov02_func_02101294: @ 0x02101294
 	ldr r5, ov02_data_021013a8 @ =0x02103fc0
 	adds r0, r4, #0
 	ldm r5!, {r1, r2}
-	bl data_02045ee4
+	bl func_02045ee4
 	b .Lov02_0210137e
 .Lov02_02101340:
 	bl ov02_func_020e67e8
@@ -101,7 +101,7 @@ ov02_func_02101294: @ 0x02101294
 	ldr r5, ov02_data_021013ac @ =0x02103fb0
 	adds r0, r4, #0
 	ldm r5!, {r1, r2}
-	bl data_02045ee4
+	bl func_02045ee4
 	b .Lov02_0210137e
 .Lov02_02101360:
 	bl ov02_func_020e5af4
@@ -116,7 +116,7 @@ ov02_func_02101294: @ 0x02101294
 	ldr r5, ov02_data_021013b0 @ =0x02103fd0
 	adds r0, r4, #0
 	ldm r5!, {r1, r2}
-	bl data_02045ee4
+	bl func_02045ee4
 .Lov02_0210137e:
 	movs r0, #0xf3
 	lsls r0, r0, #2
@@ -473,7 +473,7 @@ ov02_func_021015f8: @ 0x021015f8
 	beq .Lov02_0210164e
 	adds r1, #0x20
 	ldr r0, [r4, r1]
-	bl data_02043840
+	bl func_02043840
 	adds r2, r0, #0
 	movs r0, #4
 	str r0, [sp]
@@ -660,7 +660,7 @@ ov02_func_02101798: @ 0x02101798
 	movs r0, #0x7f
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
-	bl data_02043840
+	bl func_02043840
 	adds r4, r0, #0
 	movs r0, #0
 	ldrsh r0, [r4, r0]
@@ -827,7 +827,7 @@ ov02_func_021018bc: @ 0x021018bc
 	adds r0, r4, r0
 	subs3 r2, r2, 4
 	adds3 r3, r3, 4
-	bl data_02017984
+	bl func_02017984
 	movs r0, #0x73
 	lsls r0, r0, #2
 	ldr r2, [r4, #0xc]
@@ -873,7 +873,7 @@ ov02_func_02101938: @ 0x02101938
 	movs r0, #0x7f
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl data_02043840
+	bl func_02043840
 	adds r2, r0, #0
 	ldrb r0, [r2, #0x1c]
 	cmp r0, #0

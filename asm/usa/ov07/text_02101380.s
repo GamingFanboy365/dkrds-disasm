@@ -25,7 +25,7 @@ ov07_func_0210139c: @ 0x0210139c
 	adds r4, r0, #0
 	ldr r0, ov07_data_021013d4 @ =0x02108d58
 	str r0, [r4]
-	bl data_02055d14
+	bl func_02055d14
 	cmp r0, #0
 	beq .Lov07_021013b0
 	bl func_02055d58
@@ -57,7 +57,7 @@ ov07_func_021013e0: @ 0x021013e0
 	adds r4, r0, #0
 	ldr r0, ov07_data_02101420 @ =0x02108d58
 	str r0, [r4]
-	bl data_02055d14
+	bl func_02055d14
 	cmp r0, #0
 	beq .Lov07_021013f4
 	bl func_02055d58
@@ -961,7 +961,7 @@ ov07_func_02101c4c: @ 0x02101c4c
 	ldr r0, ov07_data_02101de0 @ =0x020d0c64
 	movs r1, #0x55
 	movs r2, #0xa
-	bl data_02041060
+	bl func_02041060
 	ldr r0, ov07_data_02101de0 @ =0x020d0c64
 	movs r1, #1
 	bl func_02040ff8
@@ -1110,7 +1110,7 @@ ov07_func_02101ee6: @ 0x02101ee6
 	bne .Lov07_02101efe
 	ldr r0, ov07_data_02102184 @ =0x020d14bc
 	movs r1, #1
-	bl data_02040118
+	bl func_02040118
 	cmp r0, #0
 	beq .Lov07_02101f62
 .Lov07_02101efe:
@@ -1122,7 +1122,7 @@ ov07_func_02101ee6: @ 0x02101ee6
 	bne .Lov07_02101f16
 	ldr r0, ov07_data_02102184 @ =0x020d14bc
 	movs r1, #1
-	bl data_02040130
+	bl func_02040130
 	cmp r0, #0
 	beq .Lov07_02101f62
 .Lov07_02101f16:
@@ -1134,7 +1134,7 @@ ov07_func_02101ee6: @ 0x02101ee6
 	bne .Lov07_02101f2e
 	ldr r0, ov07_data_02102184 @ =0x020d14bc
 	movs r1, #1
-	bl data_02040148
+	bl func_02040148
 	cmp r0, #0
 	beq .Lov07_02101f62
 .Lov07_02101f2e:
@@ -1290,7 +1290,7 @@ ov07_func_02101ee6: @ 0x02101ee6
 .Lov07_02102052:
 	ldr r0, ov07_data_02102184 @ =0x020d14bc
 	movs r1, #1
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x19
 	add r0, sp, #0x50
@@ -1337,7 +1337,7 @@ ov07_func_02101ee6: @ 0x02101ee6
 .Lov07_021020a4:
 	ldr r0, ov07_data_02102184 @ =0x020d14bc
 	movs r1, #2
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x50
@@ -1356,7 +1356,7 @@ ov07_func_02101ee6: @ 0x02101ee6
 .Lov07_021020c6:
 	ldr r0, ov07_data_02102184 @ =0x020d14bc
 	movs r1, #4
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -1375,7 +1375,7 @@ ov07_func_02101ee6: @ 0x02101ee6
 .Lov07_021020e8:
 	ldr r0, ov07_data_02102184 @ =0x020d14bc
 	movs r1, #8
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -1407,7 +1407,7 @@ ov07_func_02101ee6: @ 0x02101ee6
 .Lov07_02102120:
 	ldr r0, ov07_data_02102184 @ =0x020d14bc
 	movs r1, #0x10
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x46
 	add r0, sp, #0x50
@@ -1426,7 +1426,7 @@ ov07_func_02101ee6: @ 0x02101ee6
 .Lov07_02102142:
 	ldr r0, ov07_data_02102184 @ =0x020d14bc
 	movs r1, #0x20
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x8c
 	add r0, sp, #0x50
@@ -1471,7 +1471,7 @@ ov07_data_02102194: @ 0x02102194
 	.word 0x020d1070
 .Lov07_02102198:
 	movs r1, #0x40
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x8c
 	add r0, sp, #0x50
@@ -1503,7 +1503,7 @@ ov07_data_02102194: @ 0x02102194
 .Lov07_021021ce:
 	ldr r0, ov07_data_0210247c @ =0x020d14bc
 	movs r1, #0x80
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x50
@@ -1523,7 +1523,7 @@ ov07_data_02102194: @ 0x02102194
 	movs r1, #1
 	ldr r0, ov07_data_0210247c @ =0x020d14bc
 	lsls r1, r1, #8
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -1543,7 +1543,7 @@ ov07_data_02102194: @ 0x02102194
 	movs r1, #2
 	ldr r0, ov07_data_0210247c @ =0x020d14bc
 	lsls r1, r1, #8
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -1576,7 +1576,7 @@ ov07_data_02102194: @ 0x02102194
 	movs r1, #1
 	ldr r0, ov07_data_0210247c @ =0x020d14bc
 	lsls r1, r1, #0xa
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x50
@@ -1596,7 +1596,7 @@ ov07_data_02102194: @ 0x02102194
 	movs r1, #2
 	ldr r0, ov07_data_0210247c @ =0x020d14bc
 	lsls r1, r1, #0xa
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -1616,7 +1616,7 @@ ov07_data_02102194: @ 0x02102194
 	movs r1, #1
 	ldr r0, ov07_data_0210247c @ =0x020d14bc
 	lsls r1, r1, #0xc
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -1662,7 +1662,7 @@ ov07_data_02102194: @ 0x02102194
 .Lov07_021022e6:
 	ldr r0, ov07_data_0210247c @ =0x020d14bc
 	movs r1, #1
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x19
 	add r0, sp, #0x50
@@ -1706,7 +1706,7 @@ ov07_data_02102194: @ 0x02102194
 .Lov07_02102334:
 	ldr r0, ov07_data_0210247c @ =0x020d14bc
 	movs r1, #2
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x50
@@ -1725,7 +1725,7 @@ ov07_data_02102194: @ 0x02102194
 .Lov07_02102356:
 	ldr r0, ov07_data_0210247c @ =0x020d14bc
 	movs r1, #4
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -1744,7 +1744,7 @@ ov07_data_02102194: @ 0x02102194
 .Lov07_02102378:
 	ldr r0, ov07_data_0210247c @ =0x020d14bc
 	movs r1, #8
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -1776,7 +1776,7 @@ ov07_data_02102194: @ 0x02102194
 .Lov07_021023b0:
 	ldr r0, ov07_data_0210247c @ =0x020d14bc
 	movs r1, #0x10
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x50
@@ -1795,7 +1795,7 @@ ov07_data_02102194: @ 0x02102194
 .Lov07_021023d2:
 	ldr r0, ov07_data_0210247c @ =0x020d14bc
 	movs r1, #0x20
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -1814,7 +1814,7 @@ ov07_data_02102194: @ 0x02102194
 .Lov07_021023f4:
 	ldr r0, ov07_data_0210247c @ =0x020d14bc
 	movs r1, #0x40
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -1846,7 +1846,7 @@ ov07_data_02102194: @ 0x02102194
 .Lov07_0210242c:
 	ldr r0, ov07_data_0210247c @ =0x020d14bc
 	movs r1, #0x80
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x50
@@ -1866,7 +1866,7 @@ ov07_data_02102194: @ 0x02102194
 	movs r1, #1
 	ldr r0, ov07_data_0210247c @ =0x020d14bc
 	lsls r1, r1, #8
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -1894,7 +1894,7 @@ ov07_data_02102480: @ 0x02102480
 	.word 0x020d10f0
 .Lov07_02102484:
 	lsls r1, r1, #8
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -1927,7 +1927,7 @@ ov07_data_02102480: @ 0x02102480
 	movs r1, #1
 	ldr r0, ov07_data_0210276c @ =0x020d14bc
 	lsls r1, r1, #0xa
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x50
@@ -1947,7 +1947,7 @@ ov07_data_02102480: @ 0x02102480
 	movs r1, #2
 	ldr r0, ov07_data_0210276c @ =0x020d14bc
 	lsls r1, r1, #0xa
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -1967,7 +1967,7 @@ ov07_data_02102480: @ 0x02102480
 	movs r1, #1
 	ldr r0, ov07_data_0210276c @ =0x020d14bc
 	lsls r1, r1, #0xc
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -2013,7 +2013,7 @@ ov07_data_02102480: @ 0x02102480
 .Lov07_02102552:
 	ldr r0, ov07_data_0210276c @ =0x020d14bc
 	movs r1, #1
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x19
 	add r0, sp, #0x50
@@ -2057,7 +2057,7 @@ ov07_data_02102480: @ 0x02102480
 .Lov07_021025a0:
 	ldr r0, ov07_data_0210276c @ =0x020d14bc
 	movs r1, #2
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x50
@@ -2076,7 +2076,7 @@ ov07_data_02102480: @ 0x02102480
 .Lov07_021025c2:
 	ldr r0, ov07_data_0210276c @ =0x020d14bc
 	movs r1, #4
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -2095,7 +2095,7 @@ ov07_data_02102480: @ 0x02102480
 .Lov07_021025e4:
 	ldr r0, ov07_data_0210276c @ =0x020d14bc
 	movs r1, #8
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -2127,7 +2127,7 @@ ov07_data_02102480: @ 0x02102480
 .Lov07_0210261c:
 	ldr r0, ov07_data_0210276c @ =0x020d14bc
 	movs r1, #0x10
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x50
@@ -2146,7 +2146,7 @@ ov07_data_02102480: @ 0x02102480
 .Lov07_0210263e:
 	ldr r0, ov07_data_0210276c @ =0x020d14bc
 	movs r1, #0x20
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -2165,7 +2165,7 @@ ov07_data_02102480: @ 0x02102480
 .Lov07_02102660:
 	ldr r0, ov07_data_0210276c @ =0x020d14bc
 	movs r1, #0x40
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -2197,7 +2197,7 @@ ov07_data_02102480: @ 0x02102480
 .Lov07_02102698:
 	ldr r0, ov07_data_0210276c @ =0x020d14bc
 	movs r1, #0x80
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x50
@@ -2217,7 +2217,7 @@ ov07_data_02102480: @ 0x02102480
 	movs r1, #1
 	ldr r0, ov07_data_0210276c @ =0x020d14bc
 	lsls r1, r1, #8
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -2237,7 +2237,7 @@ ov07_data_02102480: @ 0x02102480
 	movs r1, #2
 	ldr r0, ov07_data_0210276c @ =0x020d14bc
 	lsls r1, r1, #8
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -2270,7 +2270,7 @@ ov07_data_02102480: @ 0x02102480
 	movs r1, #1
 	ldr r0, ov07_data_0210276c @ =0x020d14bc
 	lsls r1, r1, #0xa
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x50
@@ -2290,7 +2290,7 @@ ov07_data_02102480: @ 0x02102480
 	movs r1, #2
 	ldr r0, ov07_data_0210276c @ =0x020d14bc
 	lsls r1, r1, #0xa
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -2319,7 +2319,7 @@ ov07_data_02102770: @ 0x02102770
 	.word 0x020d1170
 .Lov07_02102774:
 	lsls r1, r1, #0xc
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x50
@@ -3142,7 +3142,7 @@ ov07_func_02102df0: @ 0x02102df0
 	bne .Lov07_02102e08
 	ldr r0, ov07_data_021030a4 @ =0x020d14bc
 	movs r1, #1
-	bl data_02040118
+	bl func_02040118
 	cmp r0, #0
 	beq .Lov07_02102e6c
 .Lov07_02102e08:
@@ -3154,7 +3154,7 @@ ov07_func_02102df0: @ 0x02102df0
 	bne .Lov07_02102e20
 	ldr r0, ov07_data_021030a4 @ =0x020d14bc
 	movs r1, #1
-	bl data_02040130
+	bl func_02040130
 	cmp r0, #0
 	beq .Lov07_02102e6c
 .Lov07_02102e20:
@@ -3166,7 +3166,7 @@ ov07_func_02102df0: @ 0x02102df0
 	bne .Lov07_02102e38
 	ldr r0, ov07_data_021030a4 @ =0x020d14bc
 	movs r1, #1
-	bl data_02040148
+	bl func_02040148
 	cmp r0, #0
 	beq .Lov07_02102e6c
 .Lov07_02102e38:
@@ -3323,7 +3323,7 @@ ov07_func_02102df0: @ 0x02102df0
 .Lov07_02102f5e:
 	ldr r0, ov07_data_021030a4 @ =0x020d14bc
 	movs r1, #1
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x19
 	add r0, sp, #0x34
@@ -3370,7 +3370,7 @@ ov07_func_02102df0: @ 0x02102df0
 .Lov07_02102fb0:
 	ldr r0, ov07_data_021030a4 @ =0x020d14bc
 	movs r1, #2
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x34
@@ -3389,7 +3389,7 @@ ov07_func_02102df0: @ 0x02102df0
 .Lov07_02102fd2:
 	ldr r0, ov07_data_021030a4 @ =0x020d14bc
 	movs r1, #4
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -3408,7 +3408,7 @@ ov07_func_02102df0: @ 0x02102df0
 .Lov07_02102ff4:
 	ldr r0, ov07_data_021030a4 @ =0x020d14bc
 	movs r1, #8
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -3440,7 +3440,7 @@ ov07_func_02102df0: @ 0x02102df0
 .Lov07_0210302c:
 	ldr r0, ov07_data_021030a4 @ =0x020d14bc
 	movs r1, #0x10
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x46
 	add r0, sp, #0x34
@@ -3459,7 +3459,7 @@ ov07_func_02102df0: @ 0x02102df0
 .Lov07_0210304e:
 	ldr r0, ov07_data_021030a4 @ =0x020d14bc
 	movs r1, #0x20
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x8c
 	add r0, sp, #0x34
@@ -3478,7 +3478,7 @@ ov07_func_02102df0: @ 0x02102df0
 .Lov07_02103070:
 	ldr r0, ov07_data_021030a4 @ =0x020d14bc
 	movs r1, #0x40
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x8c
 	add r0, sp, #0x34
@@ -3526,7 +3526,7 @@ ov07_data_021030b4: @ 0x021030b4
 .Lov07_021030c8:
 	ldr r0, ov07_data_02103398 @ =0x020d14bc
 	movs r1, #0x80
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x34
@@ -3546,7 +3546,7 @@ ov07_data_021030b4: @ 0x021030b4
 	movs r1, #1
 	ldr r0, ov07_data_02103398 @ =0x020d14bc
 	lsls r1, r1, #8
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -3566,7 +3566,7 @@ ov07_data_021030b4: @ 0x021030b4
 	movs r1, #2
 	ldr r0, ov07_data_02103398 @ =0x020d14bc
 	lsls r1, r1, #8
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -3599,7 +3599,7 @@ ov07_data_021030b4: @ 0x021030b4
 	movs r1, #1
 	ldr r0, ov07_data_02103398 @ =0x020d14bc
 	lsls r1, r1, #0xa
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x34
@@ -3619,7 +3619,7 @@ ov07_data_021030b4: @ 0x021030b4
 	movs r1, #2
 	ldr r0, ov07_data_02103398 @ =0x020d14bc
 	lsls r1, r1, #0xa
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -3639,7 +3639,7 @@ ov07_data_021030b4: @ 0x021030b4
 	movs r1, #1
 	ldr r0, ov07_data_02103398 @ =0x020d14bc
 	lsls r1, r1, #0xc
-	bl data_02040118
+	bl func_02040118
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -3685,7 +3685,7 @@ ov07_data_021030b4: @ 0x021030b4
 .Lov07_021031e0:
 	ldr r0, ov07_data_02103398 @ =0x020d14bc
 	movs r1, #1
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x19
 	add r0, sp, #0x34
@@ -3729,7 +3729,7 @@ ov07_data_021030b4: @ 0x021030b4
 .Lov07_0210322e:
 	ldr r0, ov07_data_02103398 @ =0x020d14bc
 	movs r1, #2
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x34
@@ -3748,7 +3748,7 @@ ov07_data_021030b4: @ 0x021030b4
 .Lov07_02103250:
 	ldr r0, ov07_data_02103398 @ =0x020d14bc
 	movs r1, #4
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -3767,7 +3767,7 @@ ov07_data_021030b4: @ 0x021030b4
 .Lov07_02103272:
 	ldr r0, ov07_data_02103398 @ =0x020d14bc
 	movs r1, #8
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -3799,7 +3799,7 @@ ov07_data_021030b4: @ 0x021030b4
 .Lov07_021032aa:
 	ldr r0, ov07_data_02103398 @ =0x020d14bc
 	movs r1, #0x10
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x34
@@ -3818,7 +3818,7 @@ ov07_data_021030b4: @ 0x021030b4
 .Lov07_021032cc:
 	ldr r0, ov07_data_02103398 @ =0x020d14bc
 	movs r1, #0x20
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -3837,7 +3837,7 @@ ov07_data_021030b4: @ 0x021030b4
 .Lov07_021032ee:
 	ldr r0, ov07_data_02103398 @ =0x020d14bc
 	movs r1, #0x40
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -3869,7 +3869,7 @@ ov07_data_021030b4: @ 0x021030b4
 .Lov07_02103326:
 	ldr r0, ov07_data_02103398 @ =0x020d14bc
 	movs r1, #0x80
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x34
@@ -3889,7 +3889,7 @@ ov07_data_021030b4: @ 0x021030b4
 	movs r1, #1
 	ldr r0, ov07_data_02103398 @ =0x020d14bc
 	lsls r1, r1, #8
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -3909,7 +3909,7 @@ ov07_data_021030b4: @ 0x021030b4
 	movs r1, #2
 	ldr r0, ov07_data_02103398 @ =0x020d14bc
 	lsls r1, r1, #8
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -3949,7 +3949,7 @@ ov07_data_021033a0: @ 0x021033a0
 	movs r1, #1
 	ldr r0, ov07_data_02103698 @ =0x020d14bc
 	lsls r1, r1, #0xa
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x34
@@ -3969,7 +3969,7 @@ ov07_data_021033a0: @ 0x021033a0
 	movs r1, #2
 	ldr r0, ov07_data_02103698 @ =0x020d14bc
 	lsls r1, r1, #0xa
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -3989,7 +3989,7 @@ ov07_data_021033a0: @ 0x021033a0
 	movs r1, #1
 	ldr r0, ov07_data_02103698 @ =0x020d14bc
 	lsls r1, r1, #0xc
-	bl data_02040130
+	bl func_02040130
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -4035,7 +4035,7 @@ ov07_data_021033a0: @ 0x021033a0
 .Lov07_0210344c:
 	ldr r0, ov07_data_02103698 @ =0x020d14bc
 	movs r1, #1
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x19
 	add r0, sp, #0x34
@@ -4079,7 +4079,7 @@ ov07_data_021033a0: @ 0x021033a0
 .Lov07_0210349a:
 	ldr r0, ov07_data_02103698 @ =0x020d14bc
 	movs r1, #2
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x34
@@ -4098,7 +4098,7 @@ ov07_data_021033a0: @ 0x021033a0
 .Lov07_021034bc:
 	ldr r0, ov07_data_02103698 @ =0x020d14bc
 	movs r1, #4
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -4117,7 +4117,7 @@ ov07_data_021033a0: @ 0x021033a0
 .Lov07_021034de:
 	ldr r0, ov07_data_02103698 @ =0x020d14bc
 	movs r1, #8
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -4149,7 +4149,7 @@ ov07_data_021033a0: @ 0x021033a0
 .Lov07_02103516:
 	ldr r0, ov07_data_02103698 @ =0x020d14bc
 	movs r1, #0x10
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x34
@@ -4168,7 +4168,7 @@ ov07_data_021033a0: @ 0x021033a0
 .Lov07_02103538:
 	ldr r0, ov07_data_02103698 @ =0x020d14bc
 	movs r1, #0x20
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -4187,7 +4187,7 @@ ov07_data_021033a0: @ 0x021033a0
 .Lov07_0210355a:
 	ldr r0, ov07_data_02103698 @ =0x020d14bc
 	movs r1, #0x40
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -4219,7 +4219,7 @@ ov07_data_021033a0: @ 0x021033a0
 .Lov07_02103592:
 	ldr r0, ov07_data_02103698 @ =0x020d14bc
 	movs r1, #0x80
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x34
@@ -4239,7 +4239,7 @@ ov07_data_021033a0: @ 0x021033a0
 	movs r1, #1
 	ldr r0, ov07_data_02103698 @ =0x020d14bc
 	lsls r1, r1, #8
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -4259,7 +4259,7 @@ ov07_data_021033a0: @ 0x021033a0
 	movs r1, #2
 	ldr r0, ov07_data_02103698 @ =0x020d14bc
 	lsls r1, r1, #8
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -4292,7 +4292,7 @@ ov07_data_021033a0: @ 0x021033a0
 	movs r1, #1
 	ldr r0, ov07_data_02103698 @ =0x020d14bc
 	lsls r1, r1, #0xa
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x32
 	add r0, sp, #0x34
@@ -4312,7 +4312,7 @@ ov07_data_021033a0: @ 0x021033a0
 	movs r1, #2
 	ldr r0, ov07_data_02103698 @ =0x020d14bc
 	lsls r1, r1, #0xa
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -4332,7 +4332,7 @@ ov07_data_021033a0: @ 0x021033a0
 	movs r1, #1
 	ldr r0, ov07_data_02103698 @ =0x020d14bc
 	lsls r1, r1, #0xc
-	bl data_02040148
+	bl func_02040148
 	strb r0, [r7]
 	movs r1, #0x64
 	add r0, sp, #0x34
@@ -4734,7 +4734,7 @@ ov07_func_02103920: @ 0x02103920
 	bne .Lov07_0210398e
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	movs r1, #1
-	bl data_02040110
+	bl func_02040110
 	ldr r0, ov07_data_02103c1c @ =0x020d1070
 	movs r1, #1
 	str r1, [r0, #0x14]
@@ -4753,7 +4753,7 @@ ov07_func_02103920: @ 0x02103920
 .Lov07_02103990:
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	movs r1, #2
-	bl data_02040110
+	bl func_02040110
 	ldr r0, ov07_data_02103c1c @ =0x020d1070
 	movs r1, #2
 	str r1, [r0, #0x14]
@@ -4761,7 +4761,7 @@ ov07_func_02103920: @ 0x02103920
 .Lov07_021039a0:
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	movs r1, #4
-	bl data_02040110
+	bl func_02040110
 	ldr r0, ov07_data_02103c1c @ =0x020d1070
 	movs r1, #3
 	str r1, [r0, #0x14]
@@ -4769,7 +4769,7 @@ ov07_func_02103920: @ 0x02103920
 .Lov07_021039b0:
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	movs r1, #8
-	bl data_02040110
+	bl func_02040110
 	ldr r0, ov07_data_02103c1c @ =0x020d1070
 	movs r1, #4
 	str r1, [r0, #0x14]
@@ -4787,7 +4787,7 @@ ov07_func_02103920: @ 0x02103920
 .Lov07_021039d2:
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	movs r1, #0x10
-	bl data_02040110
+	bl func_02040110
 	ldr r0, ov07_data_02103c1c @ =0x020d1070
 	movs r1, #5
 	str r1, [r0, #0x14]
@@ -4795,7 +4795,7 @@ ov07_func_02103920: @ 0x02103920
 .Lov07_021039e2:
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	movs r1, #0x20
-	bl data_02040110
+	bl func_02040110
 	ldr r0, ov07_data_02103c1c @ =0x020d1070
 	movs r1, #6
 	str r1, [r0, #0x14]
@@ -4803,7 +4803,7 @@ ov07_func_02103920: @ 0x02103920
 .Lov07_021039f2:
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	movs r1, #0x40
-	bl data_02040110
+	bl func_02040110
 	ldr r0, ov07_data_02103c1c @ =0x020d1070
 	movs r1, #7
 	str r1, [r0, #0x14]
@@ -4821,7 +4821,7 @@ ov07_func_02103920: @ 0x02103920
 .Lov07_02103a14:
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	movs r1, #0x80
-	bl data_02040110
+	bl func_02040110
 	ldr r0, ov07_data_02103c1c @ =0x020d1070
 	movs r1, #8
 	str r1, [r0, #0x14]
@@ -4830,7 +4830,7 @@ ov07_func_02103920: @ 0x02103920
 	movs r1, #1
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	lsls r1, r1, #8
-	bl data_02040110
+	bl func_02040110
 	ldr r0, ov07_data_02103c1c @ =0x020d1070
 	movs r1, #9
 	str r1, [r0, #0x14]
@@ -4839,7 +4839,7 @@ ov07_func_02103920: @ 0x02103920
 	movs r1, #2
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	lsls r1, r1, #8
-	bl data_02040110
+	bl func_02040110
 	ldr r0, ov07_data_02103c1c @ =0x020d1070
 	movs r1, #0xa
 	str r1, [r0, #0x14]
@@ -4858,7 +4858,7 @@ ov07_func_02103920: @ 0x02103920
 	movs r1, #1
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	lsls r1, r1, #0xa
-	bl data_02040110
+	bl func_02040110
 	ldr r0, ov07_data_02103c1c @ =0x020d1070
 	movs r1, #0xb
 	str r1, [r0, #0x14]
@@ -4867,7 +4867,7 @@ ov07_func_02103920: @ 0x02103920
 	movs r1, #2
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	lsls r1, r1, #0xa
-	bl data_02040110
+	bl func_02040110
 	ldr r0, ov07_data_02103c1c @ =0x020d1070
 	movs r1, #0xc
 	str r1, [r0, #0x14]
@@ -4876,7 +4876,7 @@ ov07_func_02103920: @ 0x02103920
 	movs r1, #1
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	lsls r1, r1, #0xc
-	bl data_02040110
+	bl func_02040110
 	ldr r0, ov07_data_02103c1c @ =0x020d1070
 	movs r1, #0xd
 	str r1, [r0, #0x14]
@@ -4888,7 +4888,7 @@ ov07_func_02103920: @ 0x02103920
 	bne .Lov07_02103ab8
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	movs r1, #1
-	bl data_02040128
+	bl func_02040128
 	ldr r0, ov07_data_02103c20 @ =0x020d10f0
 	movs r1, #1
 	str r1, [r0, #0x34]
@@ -4907,7 +4907,7 @@ ov07_func_02103920: @ 0x02103920
 .Lov07_02103aba:
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	movs r1, #2
-	bl data_02040128
+	bl func_02040128
 	ldr r0, ov07_data_02103c20 @ =0x020d10f0
 	movs r1, #2
 	str r1, [r0, #0x34]
@@ -4915,7 +4915,7 @@ ov07_func_02103920: @ 0x02103920
 .Lov07_02103aca:
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	movs r1, #4
-	bl data_02040128
+	bl func_02040128
 	ldr r0, ov07_data_02103c20 @ =0x020d10f0
 	movs r1, #3
 	str r1, [r0, #0x34]
@@ -4923,7 +4923,7 @@ ov07_func_02103920: @ 0x02103920
 .Lov07_02103ada:
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	movs r1, #8
-	bl data_02040128
+	bl func_02040128
 	ldr r0, ov07_data_02103c20 @ =0x020d10f0
 	movs r1, #4
 	str r1, [r0, #0x34]
@@ -4941,7 +4941,7 @@ ov07_func_02103920: @ 0x02103920
 .Lov07_02103afc:
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	movs r1, #0x10
-	bl data_02040128
+	bl func_02040128
 	ldr r0, ov07_data_02103c20 @ =0x020d10f0
 	movs r1, #5
 	str r1, [r0, #0x34]
@@ -4949,7 +4949,7 @@ ov07_func_02103920: @ 0x02103920
 .Lov07_02103b0c:
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	movs r1, #0x20
-	bl data_02040128
+	bl func_02040128
 	ldr r0, ov07_data_02103c20 @ =0x020d10f0
 	movs r1, #6
 	str r1, [r0, #0x34]
@@ -4957,7 +4957,7 @@ ov07_func_02103920: @ 0x02103920
 .Lov07_02103b1c:
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	movs r1, #0x40
-	bl data_02040128
+	bl func_02040128
 	ldr r0, ov07_data_02103c20 @ =0x020d10f0
 	movs r1, #7
 	str r1, [r0, #0x34]
@@ -4975,7 +4975,7 @@ ov07_func_02103920: @ 0x02103920
 .Lov07_02103b3e:
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	movs r1, #0x80
-	bl data_02040128
+	bl func_02040128
 	ldr r0, ov07_data_02103c20 @ =0x020d10f0
 	movs r1, #8
 	str r1, [r0, #0x34]
@@ -4984,7 +4984,7 @@ ov07_func_02103920: @ 0x02103920
 	movs r1, #1
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	lsls r1, r1, #8
-	bl data_02040128
+	bl func_02040128
 	ldr r0, ov07_data_02103c20 @ =0x020d10f0
 	movs r1, #9
 	str r1, [r0, #0x34]
@@ -4993,7 +4993,7 @@ ov07_func_02103920: @ 0x02103920
 	movs r1, #2
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	lsls r1, r1, #8
-	bl data_02040128
+	bl func_02040128
 	ldr r0, ov07_data_02103c20 @ =0x020d10f0
 	movs r1, #0xa
 	str r1, [r0, #0x34]
@@ -5012,7 +5012,7 @@ ov07_func_02103920: @ 0x02103920
 	movs r1, #1
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	lsls r1, r1, #0xa
-	bl data_02040128
+	bl func_02040128
 	ldr r0, ov07_data_02103c20 @ =0x020d10f0
 	movs r1, #0xb
 	str r1, [r0, #0x34]
@@ -5021,7 +5021,7 @@ ov07_func_02103920: @ 0x02103920
 	movs r1, #2
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	lsls r1, r1, #0xa
-	bl data_02040128
+	bl func_02040128
 	ldr r0, ov07_data_02103c20 @ =0x020d10f0
 	movs r1, #0xc
 	str r1, [r0, #0x34]
@@ -5030,7 +5030,7 @@ ov07_func_02103920: @ 0x02103920
 	movs r1, #1
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	lsls r1, r1, #0xc
-	bl data_02040128
+	bl func_02040128
 	ldr r0, ov07_data_02103c20 @ =0x020d10f0
 	movs r1, #0xd
 	str r1, [r0, #0x34]
@@ -5042,7 +5042,7 @@ ov07_func_02103920: @ 0x02103920
 	bne .Lov07_02103be2
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	movs r1, #1
-	bl data_02040140
+	bl func_02040140
 	ldr r0, ov07_data_02103c24 @ =0x020d1170
 	movs r1, #1
 	str r1, [r0, #0x54]
@@ -5061,7 +5061,7 @@ ov07_func_02103920: @ 0x02103920
 .Lov07_02103be4:
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	movs r1, #2
-	bl data_02040140
+	bl func_02040140
 	ldr r0, ov07_data_02103c24 @ =0x020d1170
 	movs r1, #2
 	str r1, [r0, #0x54]
@@ -5069,7 +5069,7 @@ ov07_func_02103920: @ 0x02103920
 .Lov07_02103bf4:
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	movs r1, #4
-	bl data_02040140
+	bl func_02040140
 	ldr r0, ov07_data_02103c24 @ =0x020d1170
 	movs r1, #3
 	str r1, [r0, #0x54]
@@ -5077,7 +5077,7 @@ ov07_func_02103920: @ 0x02103920
 .Lov07_02103c04:
 	ldr r0, ov07_data_02103c18 @ =0x020d14bc
 	movs r1, #8
-	bl data_02040140
+	bl func_02040140
 	ldr r0, ov07_data_02103c24 @ =0x020d1170
 	movs r1, #4
 	str r1, [r0, #0x54]
@@ -5105,7 +5105,7 @@ ov07_data_02103c24: @ 0x02103c24
 .Lov07_02103c3a:
 	ldr r0, ov07_data_02103d18 @ =0x020d14bc
 	movs r1, #0x10
-	bl data_02040140
+	bl func_02040140
 	ldr r0, ov07_data_02103d1c @ =0x020d1170
 	movs r1, #5
 	str r1, [r0, #0x54]
@@ -5113,7 +5113,7 @@ ov07_data_02103c24: @ 0x02103c24
 .Lov07_02103c4a:
 	ldr r0, ov07_data_02103d18 @ =0x020d14bc
 	movs r1, #0x20
-	bl data_02040140
+	bl func_02040140
 	ldr r0, ov07_data_02103d1c @ =0x020d1170
 	movs r1, #6
 	str r1, [r0, #0x54]
@@ -5121,7 +5121,7 @@ ov07_data_02103c24: @ 0x02103c24
 .Lov07_02103c5a:
 	ldr r0, ov07_data_02103d18 @ =0x020d14bc
 	movs r1, #0x40
-	bl data_02040140
+	bl func_02040140
 	ldr r0, ov07_data_02103d1c @ =0x020d1170
 	movs r1, #7
 	str r1, [r0, #0x54]
@@ -5139,7 +5139,7 @@ ov07_data_02103c24: @ 0x02103c24
 .Lov07_02103c7c:
 	ldr r0, ov07_data_02103d18 @ =0x020d14bc
 	movs r1, #0x80
-	bl data_02040140
+	bl func_02040140
 	ldr r0, ov07_data_02103d1c @ =0x020d1170
 	movs r1, #8
 	str r1, [r0, #0x54]
@@ -5148,7 +5148,7 @@ ov07_data_02103c24: @ 0x02103c24
 	movs r1, #1
 	ldr r0, ov07_data_02103d18 @ =0x020d14bc
 	lsls r1, r1, #8
-	bl data_02040140
+	bl func_02040140
 	ldr r0, ov07_data_02103d1c @ =0x020d1170
 	movs r1, #9
 	str r1, [r0, #0x54]
@@ -5157,7 +5157,7 @@ ov07_data_02103c24: @ 0x02103c24
 	movs r1, #2
 	ldr r0, ov07_data_02103d18 @ =0x020d14bc
 	lsls r1, r1, #8
-	bl data_02040140
+	bl func_02040140
 	ldr r0, ov07_data_02103d1c @ =0x020d1170
 	movs r1, #0xa
 	str r1, [r0, #0x54]
@@ -5176,7 +5176,7 @@ ov07_data_02103c24: @ 0x02103c24
 	movs r1, #1
 	ldr r0, ov07_data_02103d18 @ =0x020d14bc
 	lsls r1, r1, #0xa
-	bl data_02040140
+	bl func_02040140
 	ldr r0, ov07_data_02103d1c @ =0x020d1170
 	movs r1, #0xb
 	str r1, [r0, #0x54]
@@ -5185,7 +5185,7 @@ ov07_data_02103c24: @ 0x02103c24
 	movs r1, #2
 	ldr r0, ov07_data_02103d18 @ =0x020d14bc
 	lsls r1, r1, #0xa
-	bl data_02040140
+	bl func_02040140
 	ldr r0, ov07_data_02103d1c @ =0x020d1170
 	movs r1, #0xc
 	str r1, [r0, #0x54]
@@ -5194,7 +5194,7 @@ ov07_data_02103c24: @ 0x02103c24
 	movs r1, #1
 	ldr r0, ov07_data_02103d18 @ =0x020d14bc
 	lsls r1, r1, #0xc
-	bl data_02040140
+	bl func_02040140
 	ldr r0, ov07_data_02103d1c @ =0x020d1170
 	movs r1, #0xd
 	str r1, [r0, #0x54]
@@ -6380,22 +6380,22 @@ ov07_func_02104da8: @ 0x02104da8
 	ldr r1, [r0, r1]
 	cmp r1, #0
 	bne .Lov07_02104e3e
-	bl data_020509f0
+	bl func_020509f0
 	cmp r0, #0
 	bne .Lov07_02104e3e
 	ldr r0, ov07_data_02105124 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl data_020513ac
+	bl func_020513ac
 	cmp r0, #0
 	bne .Lov07_02104e32
 	ldr r0, ov07_data_02105124 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl data_020513f0
+	bl func_020513f0
 	cmp r0, #0
 	bne .Lov07_02104e32
 	ldr r0, ov07_data_02105124 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl data_02051434
+	bl func_02051434
 	cmp r0, #0
 	bne .Lov07_02104e32
 	ldr r1, [sp, #0x14]
@@ -6841,7 +6841,7 @@ ov07_data_0210515c: @ 0x0210515c
 	beq .Lov07_02105220
 	ldr r0, ov07_data_02105270 @ =0x000005a8
 	ldr r0, [r4, r0]
-	bl data_0204bab8
+	bl func_0204bab8
 	cmp r0, #0
 	bne .Lov07_02105220
 	movs r1, #1
@@ -6974,7 +6974,7 @@ ov07_func_02105294: @ 0x02105294
 	cmp r1, r0
 	beq .Lov07_02105302
 	movs r0, #1
-	bl data_02040984
+	bl func_02040984
 	adds r4, r0, #0
 	adds r2, r4, #0
 	adds r2, #0xc
@@ -7048,7 +7048,7 @@ ov07_func_02105350: @ 0x02105350
 	ldr r0, ov07_data_021053f8 @ =0x0000059c
 	movs r4, #1
 	ldr r0, [r5, r0]
-	bl data_0204d1f8
+	bl func_0204d1f8
 .Lov07_0210537c:
 	ldr r0, ov07_data_021053fc @ =0x00000578
 	ldr r1, [r5, r0]

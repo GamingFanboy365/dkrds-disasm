@@ -3149,7 +3149,7 @@ ov02_func_020ebb34: @ 0x020ebb34
 	lsls r0, r0, #2
 	adds r0, r5, r0
 	add r1, sp, #0x40
-	blx func_02074b80
+	blx MI_Copy36B
 	movs r0, #0
 	str r0, [sp, #0x34]
 	movs r0, #0x29
@@ -4934,7 +4934,7 @@ ov02_func_020ed3c4: @ 0x020ed3c4
 	adds r5, r0, #0
 	adds r4, r1, #0
 	bl ov02_func_020f0908
-	bl data_0203ea9c
+	bl func_0203ea9c
 	bl func_020093c8
 	cmp r0, #0
 	beq .Lov02_020ed3e6
@@ -5999,7 +5999,7 @@ ov02_func_020ee254: @ 0x020ee254
 	movs r1, #0
 	adds3 r0, r0, 4
 	str r1, [r4, r0]
-	bl data_0203ea9c
+	bl func_0203ea9c
 	add r0, sp, #8
 	bl func_02015840
 	add sp, #0xc

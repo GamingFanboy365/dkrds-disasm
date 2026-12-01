@@ -417,14 +417,14 @@ ov05_func_02110d48: @ 0x02110d48
 	adds r5, r0, #0
 .Lov05_02110d68:
 	bl current_time
-	bl data_02083a70
+	bl func_02083a70
 	adds r0, r5, #4
 	adds r1, r7, #0
-	bl data_02084764
+	bl func_02084764
 	adds r0, r5, #0
 	ldr r1, [sp, #0x58]
 	adds r0, #0x44
-	bl data_02084764
+	bl func_02084764
 	adds r0, r5, #0
 	adds r0, #0xc0
 	str r4, [r0]
@@ -501,7 +501,7 @@ ov05_func_02110d48: @ 0x02110d48
 	str r4, [r0]
 	movs r6, #0xff
 .Lov05_02110e18:
-	bl data_02083a48
+	bl func_02083a48
 	adds r1, r6, #0
 	blx _s32_div_f
 	adds r0, r5, r4
@@ -1336,7 +1336,7 @@ ov05_func_021113e4: @ 0x021113e4
 	bne .Lov05_02111444
 	add r0, sp, #0
 	adds r1, r2, #0
-	bl data_02084764
+	bl func_02084764
 	adds r0, r6, #0
 	adds r0, #0x44
 	bl func_02084750
@@ -2486,7 +2486,7 @@ ov05_func_02111c44: @ 0x02111c44
 	adds r1, r7, #0
 	bl ov05_func_0211112c
 	ldr r0, [r5]
-	bl data_0206228c
+	bl func_0206228c
 	adds r1, r0, #0
 	add r0, sp, #0x28
 	bl ov05_func_0211112c
@@ -3387,7 +3387,7 @@ ov05_func_02112304: @ 0x02112304
 	adds r5, r0, #0
 	ldr r1, ov05_data_02112368 @ =0x02144af0
 	adds r0, r7, #0
-	bl data_02084954
+	bl func_02084954
 	cmp r0, #0
 	beq .Lov05_0211231c
 	movs r6, #1
@@ -3718,7 +3718,7 @@ ov05_func_02112558: @ 0x02112558
 	ldr r1, [r1]
 	bx r3
 ov05_data_02112560: @ 0x02112560
-	.word 0x02088e61
+	.word func_02088e60
 
 	thumb_func_start ov05_func_02112564
 ov05_func_02112564: @ 0x02112564
@@ -4340,7 +4340,7 @@ ov05_func_02112998: @ 0x02112998
 	ldr r1, [r1]
 	bx r3
 ov05_data_021129a0: @ 0x021129a0
-	.word 0x02088e61
+	.word func_02088e60
 
 	thumb_func_start ov05_func_021129a4
 ov05_func_021129a4: @ 0x021129a4
@@ -4976,7 +4976,7 @@ ov05_func_02112e84: @ 0x02112e84
 	adds r1, r5, #0
 	blx _d2f
 	movs r1, #0
-	blx data_0208a1c8
+	blx _fls
 	bhs .Lov05_02112f04
 	movs r0, #1
 	b .Lov05_02112f06
@@ -5055,7 +5055,7 @@ ov05_func_02112f68: @ 0x02112f68
 	bl SBServerGetStringValueA
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl data_02088e60
+	bl func_02088e60
 	ldr r1, ov05_data_02112fa8 @ =0x02147dec
 	ldr r2, [r1]
 	ldr r1, ov05_data_02112fb4 @ =0x0000049c
@@ -5473,15 +5473,15 @@ SBServerListInit: @ 0x02113270
 	adds r0, r5, #0
 	adds r0, #0xc
 	adds r1, r4, #0
-	bl data_02084764
+	bl func_02084764
 	adds r0, r5, #0
 	adds r0, #0x30
 	adds r1, r6, #0
-	bl data_02084764
+	bl func_02084764
 	adds r0, r5, #0
 	adds r0, #0x54
 	adds r1, r7, #0
-	bl data_02084764
+	bl func_02084764
 	ldr r2, [sp, #0x20]
 	ldr r0, ov05_data_0211334c @ =0x00000488
 	movs r1, #0
@@ -5533,7 +5533,7 @@ SBServerListInit: @ 0x02113270
 	movs r1, #0
 	str r1, [r5, r0]
 	bl current_time
-	bl data_02083a70
+	bl func_02083a70
 	bl ov05_func_0210522c
 .Lov05_0211333a:
 	pop {r3, r4, r5, r6, r7, pc}
@@ -5580,7 +5580,7 @@ ov05_func_02113364: @ 0x02113364
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl data_02084900
+	bl func_02084900
 	cmp r0, #0
 	bne .Lov05_021133ba
 	adds r0, r7, #0
@@ -5669,7 +5669,7 @@ ov05_func_02113420: @ 0x02113420
 	add r0, sp, #8
 	cmp r1, #0
 	beq .Lov05_02113440
-	bl data_02084764
+	bl func_02084764
 	b .Lov05_0211344a
 .Lov05_02113440:
 	adds r2, r4, #0
@@ -5846,7 +5846,7 @@ ov05_func_02113564: @ 0x02113564
 ov05_func_02113580: @ 0x02113580
 	push {r3, r4, r5, r6, r7, lr}
 	str r0, [sp]
-	bl data_02083a48
+	bl func_02083a48
 	movs r1, #0x5d
 	blx _s32_div_f
 	ldr r0, [sp]
@@ -5891,7 +5891,7 @@ ov05_func_02113580: @ 0x02113580
 	eors r0, r1
 	adds r5, r0, #0
 	eors r5, r7
-	bl data_02083a48
+	bl func_02083a48
 	movs r1, #0x5d
 	blx _s32_div_f
 	adds r0, r4, #0
@@ -8286,7 +8286,7 @@ ov05_func_021149a4: @ 0x021149a4
 	ldr r3, ov05_data_021149a8 @ =0x02062631
 	bx r3
 ov05_data_021149a8: @ 0x021149a8
-	.word 0x02062631
+	.word func_02062630
 
 	thumb_func_start ov05_func_021149ac
 ov05_func_021149ac: @ 0x021149ac
@@ -8295,7 +8295,7 @@ ov05_func_021149ac: @ 0x021149ac
 	bx r3
 	.byte 0xc0, 0x46
 ov05_data_021149b4: @ 0x021149b4
-	.word 0x02062795
+	.word func_02062794
 
 	thumb_func_start ov05_func_021149b8
 ov05_func_021149b8: @ 0x021149b8

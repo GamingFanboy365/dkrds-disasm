@@ -11,8 +11,8 @@ MI_Copy16B: @ 0x02074b64
 	stm r1!, {r2, r3}
 	bx lr
 
-	arm_func_start func_02074b80
-func_02074b80: @ 0x02074b80
+	arm_func_start MI_Copy36B
+MI_Copy36B: @ 0x02074b80
 	ldm r0!, {r2, r3, ip}
 	stm r1!, {r2, r3, ip}
 	ldm r0!, {r2, r3, ip}
@@ -7461,7 +7461,16 @@ func_0207847c: @ 0x0207847c
 data_020784d4: @ 0x020784d4
 	.word 0x03000200
 data_020784d8: @ 0x020784d8
-	.word 0x020da5f0, 0x8a004801, 0x46c04770, 0x020da5f0
+	.word 0x020da5f0
+
+	thumb_func_start func_020784dc
+func_020784dc: @ 0x020784dc
+	ldr r0, data_020784e4 @ =0x020da5f0
+	ldrh r0, [r0, #0x10]
+	bx lr
+	.byte 0xc0, 0x46
+data_020784e4: @ 0x020784e4
+	.word 0x020da5f0
 
 	thumb_func_start func_020784e8
 func_020784e8: @ 0x020784e8
@@ -7773,7 +7782,16 @@ func_02078714: @ 0x02078714
 	bx lr
 	.byte 0xc0, 0x46
 data_02078720: @ 0x02078720
-	.word 0x020da5f0, 0x8f094901, 0x47704008, 0x020da5f0
+	.word 0x020da5f0
+
+	thumb_func_start func_02078724
+func_02078724: @ 0x02078724
+	ldr r1, data_0207872c @ =0x020da5f0
+	ldrh r1, [r1, #0x38]
+	ands r0, r1
+	bx lr
+data_0207872c: @ 0x0207872c
+	.word 0x020da5f0
 
 	thumb_func_start func_02078730
 func_02078730: @ 0x02078730
@@ -8187,7 +8205,7 @@ func_02078960: @ 0x02078960
 	movs r0, #0
 	pop {r4, r5, r6, pc}
 data_02078a14: @ 0x02078a14
-	.word data_02004100
+	.word 0x02004100
 data_02078a18: @ 0x02078a18
 	.word 0x01060000
 

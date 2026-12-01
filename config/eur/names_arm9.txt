@@ -120,3 +120,10 @@
 # propagated from usa arm9 by fingerprint
 0x0200d890 AssetDeps_Contains
 0x0200d8cc AssetDeps_Add
+# propagated from usa arm9 by fingerprint
+0x0200dd54 AssetSet_Find
+0x0200e048 Asset_Get
+# matched against reference objects (conv)
+0x02011ff8 PlayerName_FlatToString
+0x0207627c MI_Copy36B
+0x0208a1c8 _fls

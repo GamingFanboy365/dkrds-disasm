@@ -1432,7 +1432,16 @@ func_02079b78: @ 0x02079b78
 data_02079bd0: @ 0x02079bd0
 	.word 0x03000200
 data_02079bd4: @ 0x02079bd4
-	.word 0x020dcf10, 0x8a004801, 0x46c04770, 0x020dcf10
+	.word 0x020dcf10
+
+	thumb_func_start func_02079bd8
+func_02079bd8: @ 0x02079bd8
+	ldr r0, data_02079be0 @ =0x020dcf10
+	ldrh r0, [r0, #0x10]
+	bx lr
+	.byte 0xc0, 0x46
+data_02079be0: @ 0x02079be0
+	.word 0x020dcf10
 
 	thumb_func_start func_02079be4
 func_02079be4: @ 0x02079be4
@@ -1744,7 +1753,16 @@ func_02079e10: @ 0x02079e10
 	bx lr
 	.byte 0xc0, 0x46
 data_02079e1c: @ 0x02079e1c
-	.word 0x020dcf10, 0x8f094901, 0x47704008, 0x020dcf10
+	.word 0x020dcf10
+
+	thumb_func_start func_02079e20
+func_02079e20: @ 0x02079e20
+	ldr r1, data_02079e28 @ =0x020dcf10
+	ldrh r1, [r1, #0x38]
+	ands r0, r1
+	bx lr
+data_02079e28: @ 0x02079e28
+	.word 0x020dcf10
 
 	thumb_func_start func_02079e2c
 func_02079e2c: @ 0x02079e2c
@@ -7254,19 +7272,120 @@ func_0207c810: @ 0x0207c810
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_0207c854: @ 0x0207c854
-	.word 0x027ffc3c, 0xb0a1b4f8, 0x8f881c02, 0xa8002800
-	.word 0x2100d00c, 0xac007001, 0xcc032310, 0x1e5bc203
-	.word 0x6820d1fb, 0x6010b021, 0x4770bcf8, 0x70038fcb
-	.word 0x2b007803, 0xac00d10a, 0xcc032310, 0x1e5bc203
-	.word 0x6820d1fb, 0x6010b021, 0x4770bcf8, 0xd9012b10
-	.word 0x70032310, 0x1c0b8808, 0x00402600, 0x06003840
-	.word 0xa8000e05, 0x33407801, 0x29001c34, 0xaf00dd23
-	.word 0x71397819, 0x71797859, 0x60b91c99, 0x1c897979
-	.word 0x0e090609, 0x06361876, 0x42ae0e36, 0x2100d90d
-	.word 0x7001a800, 0x2310ac00, 0xc203cc03, 0xd1fb1e5b
-	.word 0xb0216820, 0xbcf86010, 0x185b4770, 0x1c647801
-	.word 0x428c3708, 0xac00dbdc, 0xcc032310, 0x1e5bc203
-	.word 0x6820d1fb, 0xb0216010, 0x4770bcf8
+	.word 0x027ffc3c
+
+	thumb_func_start func_0207c858
+func_0207c858: @ 0x0207c858
+	push {r3, r4, r5, r6, r7}
+	sub sp, #0x84
+	adds r2, r0, #0
+	ldrh r0, [r1, #0x3c]
+	cmp r0, #0
+	add r0, sp, #0
+	beq .L0207c880
+	movs r1, #0
+	strb r1, [r0]
+	add r4, sp, #0
+	movs r3, #0x10
+.L0207c86e:
+	ldm r4!, {r0, r1}
+	stm r2!, {r0, r1}
+	subs3 r3, r3, 1
+	bne .L0207c86e
+	ldr r0, [r4]
+	add sp, #0x84
+	str r0, [r2]
+	pop {r3, r4, r5, r6, r7}
+	bx lr
+.L0207c880:
+	ldrh r3, [r1, #0x3e]
+	strb r3, [r0]
+	ldrb r3, [r0]
+	cmp r3, #0
+	bne .L0207c8a0
+	add r4, sp, #0
+	movs r3, #0x10
+.L0207c88e:
+	ldm r4!, {r0, r1}
+	stm r2!, {r0, r1}
+	subs3 r3, r3, 1
+	bne .L0207c88e
+	ldr r0, [r4]
+	add sp, #0x84
+	str r0, [r2]
+	pop {r3, r4, r5, r6, r7}
+	bx lr
+.L0207c8a0:
+	cmp r3, #0x10
+	bls .L0207c8a8
+	movs r3, #0x10
+	strb r3, [r0]
+.L0207c8a8:
+	ldrh r0, [r1]
+	adds r3, r1, #0
+	movs r6, #0
+	lsls r0, r0, #1
+	subs r0, #0x40
+	lsls r0, r0, #0x18
+	lsrs r5, r0, #0x18
+	add r0, sp, #0
+	ldrb r1, [r0]
+	adds r3, #0x40
+	adds r4, r6, #0
+	cmp r1, #0
+	ble .L0207c90a
+	add r7, sp, #0
+.L0207c8c4:
+	ldrb r1, [r3]
+	strb r1, [r7, #4]
+	ldrb r1, [r3, #1]
+	strb r1, [r7, #5]
+	adds r1, r3, #2
+	str r1, [r7, #8]
+	ldrb r1, [r7, #5]
+	adds3 r1, r1, 2
+	lsls r1, r1, #0x18
+	lsrs r1, r1, #0x18
+	adds r6, r6, r1
+	lsls r6, r6, #0x18
+	lsrs r6, r6, #0x18
+	cmp r6, r5
+	bls .L0207c8fe
+	movs r1, #0
+	add r0, sp, #0
+	strb r1, [r0]
+	add r4, sp, #0
+	movs r3, #0x10
+.L0207c8ec:
+	ldm r4!, {r0, r1}
+	stm r2!, {r0, r1}
+	subs3 r3, r3, 1
+	bne .L0207c8ec
+	ldr r0, [r4]
+	add sp, #0x84
+	str r0, [r2]
+	pop {r3, r4, r5, r6, r7}
+	bx lr
+.L0207c8fe:
+	adds r3, r3, r1
+	ldrb r1, [r0]
+	adds3 r4, r4, 1
+	adds r7, #8
+	cmp r4, r1
+	blt .L0207c8c4
+.L0207c90a:
+	add r4, sp, #0
+	movs r3, #0x10
+.L0207c90e:
+	ldm r4!, {r0, r1}
+	stm r2!, {r0, r1}
+	subs3 r3, r3, 1
+	bne .L0207c90e
+	ldr r0, [r4]
+	str r0, [r2]
+	add sp, #0x84
+	pop {r3, r4, r5, r6, r7}
+	bx lr
 
 	thumb_func_start func_0207c920
 func_0207c920: @ 0x0207c920
@@ -7605,7 +7724,15 @@ func_0207cb5c: @ 0x0207cb5c
 	movs r0, #2
 .L0207cb96:
 	pop {r3, r4, r5, pc}
-	.word 0x21014b01, 0x46c04718, func_0207cb5c
+
+	thumb_func_start func_0207cb98
+func_0207cb98: @ 0x0207cb98
+	ldr r3, data_0207cba0 @ =0x0207cb5d
+	movs r1, #1
+	bx r3
+	.byte 0xc0, 0x46
+data_0207cba0: @ 0x0207cba0
+	.word func_0207cb5c
 
 	thumb_func_start func_0207cba4
 func_0207cba4: @ 0x0207cba4

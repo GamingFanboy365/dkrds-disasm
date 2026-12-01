@@ -86,7 +86,18 @@ unpacks them in place (`flags & 2` LZ77, `& 1` Huffman, `& 4` RLE, else
 plain copy). `ALWAYS_LOADED.lev` goes into a permanent set at
 `0x020A2DF0`; level manifests go into a second set at `0x020A2DC0`. There
 is no other reader of `assets.bin`, so assets missing from every manifest
-are never loaded.
+are never loaded. Game code fetches loaded assets with
+`Asset_Get(id)` (`0x0200E09C`), which searches the level set, then the
+ALWAYS_LOADED set (`AssetSet_Find`, returning a pointer just past the
+8-byte header), then a small separate keyed cache.
+
+If a set's buffer overflows while loading, `AssetSet_ReadAll` stops in the
+hardware debugger (`mov r8, r8; mov r8, r8; bkpt #0`), then formats
+`"%d.bin"` for every remaining manifest ID, adds up `File_GetSize` of those
+loose files and breaks again -- a developer report of how much memory the
+level would need. So during development every asset also existed as a
+loose file named by its decimal ID; `game/2264.bin` and `game/2265.bin`
+are the two that remained in the shipped filesystem.
 
 Separately, game object classes declare what they need by calling
 `AssetDeps_Add(deps, id, list)` -- list 0 takes asset IDs, list 1 object

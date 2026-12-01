@@ -462,7 +462,7 @@ ov02_func_020f67c8: @ 0x020f67c8
 	subs r1, r2, #1
 	lsls r1, r1, #3
 	adds r1, r0, r1
-	blx data_01ffbb80
+	blx func_01ffbb80
 	cmp r0, #0
 	beq .Lov02_020f67e8
 	movs r0, #1
@@ -490,7 +490,7 @@ ov02_func_020f67f4: @ 0x020f67f4
 	subs r1, r3, #1
 	lsls r1, r1, #3
 	adds r1, r2, r1
-	bl data_02059eac
+	bl func_02059eac
 	cmp r0, #0
 	beq .Lov02_020f683e
 	ldr r1, ov02_data_020f6840 @ =0x000010b4
@@ -565,7 +565,7 @@ ov02_func_020f6850: @ 0x020f6850
 	ldr r0, [sp, #4]
 	bl func_02059af8
 	adds r4, r0, #0
-	bl data_02059b44
+	bl func_02059b44
 	cmp r0, #0
 	beq .Lov02_020f68c0
 	cmp r7, #0
@@ -635,7 +635,7 @@ ov02_func_020f68d0: @ 0x020f68d0
 .Lov02_020f6924:
 	ldr r1, [sp]
 	adds r0, r6, #0
-	blx data_01ffbb80
+	blx func_01ffbb80
 	cmp r0, #0
 	beq .Lov02_020f696c
 	cmp r4, #0
@@ -953,7 +953,7 @@ ov02_func_020f6b60: @ 0x020f6b60
 	ldr r0, ov02_data_020f6bec @ =0x00000dfc
 	add r1, sp, #8
 	adds r0, r4, r0
-	blx data_01ffbb80
+	blx func_01ffbb80
 	cmp r0, #0
 	bne .Lov02_020f6be4
 	ldr r0, [sp, #8]
@@ -1060,7 +1060,7 @@ ov02_func_020f6bf4: @ 0x020f6bf4
 	ldr r0, [r5, r0]
 	ldr r2, [r5, r2]
 	add r3, sp, #8
-	bl data_0205a068
+	bl func_0205a068
 	ldr r1, [sp, #8]
 	ldr r0, [sp, #4]
 	adds r1, #8
@@ -1151,7 +1151,7 @@ ov02_func_020f6d04: @ 0x020f6d04
 	bx r3
 	.byte 0xc0, 0x46
 ov02_data_020f6d0c: @ 0x020f6d0c
-	.word 0x0205a4cd
+	.word func_0205a4cc
 
 	thumb_func_start ov02_func_020f6d10
 ov02_func_020f6d10: @ 0x020f6d10
@@ -1300,7 +1300,7 @@ ov02_func_020f6ddc: @ 0x020f6ddc
 	movs r1, #0x1f
 	ldr r0, [sp, #0x18]
 	lsls r1, r1, #0xa
-	bl data_0205a038
+	bl func_0205a038
 	adds r0, r7, #0
 	add r1, sp, #0x2c8
 	bl func_02059f34
@@ -1882,11 +1882,11 @@ ov02_func_020f727c: @ 0x020f727c
 	movs r0, #0x42
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
-	bl data_02044284
+	bl func_02044284
 	adds r6, r0, #0
 	ldr r0, ov02_data_020f74ac @ =0x00000424
 	ldr r0, [r5, r0]
-	bl data_02044284
+	bl func_02044284
 	adds r4, r0, #0
 	cmp r6, #0
 	bne .Lov02_020f72ca
@@ -2355,7 +2355,7 @@ ov02_func_020f7610: @ 0x020f7610
 	movs r0, #0
 	strb r0, [r4, #4]
 .Lov02_020f764c:
-	bl data_02009e2c
+	bl func_02009e2c
 	cmp r0, #0
 	beq .Lov02_020f765a
 	ldr r0, [r4, #8]
@@ -2663,7 +2663,7 @@ ov02_func_020f7820: @ 0x020f7820
 	adds r2, r1, #0
 	movs r3, #0
 	bl ov02_func_020f0c38
-	bl data_02009b74
+	bl func_02009b74
 	cmp r0, #3
 	bne .Lov02_020f78e2
 	movs r2, #1
@@ -3050,7 +3050,7 @@ ov02_func_020f7ba4: @ 0x020f7ba4
 	ldr r0, [r0]
 	adds r0, #0xa1
 	strb r1, [r0]
-	bl data_02009e14
+	bl func_02009e14
 	movs r0, #1
 	strb r0, [r4, #4]
 	add r0, sp, #0
@@ -3086,7 +3086,7 @@ ov02_func_020f7bf8: @ 0x020f7bf8
 	movs r0, #0
 	strb r0, [r4, #4]
 .Lov02_020f7c28:
-	bl data_02009e2c
+	bl func_02009e2c
 	cmp r0, #0
 	beq .Lov02_020f7cec
 	ldr r0, ov02_data_020f7cfc @ =0x020d0c40
@@ -3228,7 +3228,7 @@ ov02_func_020f7d28: @ 0x020f7d28
 	mvns r1, r1
 	movs r2, #1
 	bl ov02_func_020f18dc
-	bl data_02009e20
+	bl func_02009e20
 	movs r0, #1
 	strb r0, [r4, #4]
 	movs r0, #0
@@ -3262,7 +3262,7 @@ ov02_func_020f7d60: @ 0x020f7d60
 	movs r0, #0
 	strb r0, [r6, #4]
 .Lov02_020f7d90:
-	bl data_02009e2c
+	bl func_02009e2c
 	cmp r0, #0
 	bne .Lov02_020f7dfc
 	ldr r0, ov02_data_020f7e08 @ =0x02100fe4
@@ -4669,7 +4669,7 @@ ov02_data_020f891c: @ 0x020f891c
 .Lov02_020f8920:
 	ldr r0, [r0]
 	ldr r0, [r0, #0x1c]
-	bl data_02044284
+	bl func_02044284
 	cmp r0, #0
 	bne .Lov02_020f893e
 	ldr r0, ov02_data_020f8990 @ =0x02100fe4
@@ -4888,7 +4888,7 @@ ov02_func_020f8a98: @ 0x020f8a98
 	ldr r0, [r4, #0x18]
 	cmp r0, #0
 	bne .Lov02_020f8b2c
-	bl data_0200a134
+	bl func_0200a134
 	cmp r0, #0
 	bne .Lov02_020f8b2c
 	ldr r0, ov02_data_020f8d14 @ =0x02100fe4
@@ -4935,7 +4935,7 @@ ov02_func_020f8a98: @ 0x020f8a98
 	str r0, [r4, #0x14]
 	cmp r0, #0xf0
 	bgt .Lov02_020f8b52
-	bl data_0200a148
+	bl func_0200a148
 	cmp r0, #0
 	beq .Lov02_020f8b5e
 .Lov02_020f8b52:
@@ -5093,7 +5093,7 @@ ov02_func_020f8a98: @ 0x020f8a98
 	bl ov02_func_020f0f20
 	cmp r0, #0
 	beq .Lov02_020f8cf2
-	bl data_0200a134
+	bl func_0200a134
 	cmp r0, #0
 	beq .Lov02_020f8ca6
 	bl func_0200a160
@@ -5134,7 +5134,7 @@ ov02_func_020f8a98: @ 0x020f8a98
 	cmp r0, #0
 	bne .Lov02_020f8ce4
 .Lov02_020f8cf2:
-	bl data_0200a134
+	bl func_0200a134
 	cmp r0, #0
 	bne .Lov02_020f8d10
 	bl func_02009388
@@ -5906,7 +5906,7 @@ ov02_func_020f8ff0: @ 0x020f8ff0
 	ldr r0, ov02_data_020f9350 @ =0x02100fe4
 	ldr r0, [r0]
 	ldr r0, [r0, #0x1c]
-	bl data_02044284
+	bl func_02044284
 	cmp r0, #0
 	bne .Lov02_020f9388
 	ldr r0, ov02_data_020f9350 @ =0x02100fe4
@@ -6224,7 +6224,7 @@ ov02_func_020f95b8: @ 0x020f95b8
 	sub sp, #0x10
 	adds r5, r0, #0
 	adds r7, r1, #0
-	bl data_0200a81c
+	bl func_0200a81c
 	movs r3, #0
 	movs r2, #0
 	eors r1, r3
@@ -6293,7 +6293,7 @@ ov02_func_020f95b8: @ 0x020f95b8
 	movs r2, #2
 	movs r3, #1
 	bl func_020448d0
-	bl data_0200a81c
+	bl func_0200a81c
 	adds r3, r0, #0
 	adds r0, r5, #0
 	adds r2, r1, #0

@@ -7084,7 +7084,17 @@ func_02027a2c: @ 0x02027a2c
 	pop {r4, r5, r6, r7}
 	bx lr
 data_02027a60: @ 0x02027a60
-	.word data_0208e166, 0x49024b01, 0x46c04718, func_02027a2c
+	.word data_0208e166
+
+	thumb_func_start func_02027a64
+func_02027a64: @ 0x02027a64
+	ldr r3, data_02027a6c @ =0x02027a2d
+	ldr r1, data_02027a70 @ =0x0208e140
+	bx r3
+	.byte 0xc0, 0x46
+data_02027a6c: @ 0x02027a6c
+	.word func_02027a2c
+data_02027a70: @ 0x02027a70
 	.word data_0208e140
 
 	thumb_func_start func_02027a74

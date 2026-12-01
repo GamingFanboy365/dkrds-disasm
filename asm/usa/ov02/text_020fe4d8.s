@@ -105,7 +105,7 @@ ov02_func_020fe568: @ 0x020fe568
 	adds r0, r4, r0
 	subs3 r2, r2, 4
 	adds3 r3, r3, 4
-	bl data_02017678
+	bl func_02017678
 	movs r0, #0x73
 	lsls r0, r0, #2
 	ldr r2, [r4, #0xc]
@@ -151,7 +151,7 @@ ov02_func_020fe5e4: @ 0x020fe5e4
 	movs r0, #0x7f
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl data_02043098
+	bl func_02043098
 	adds r2, r0, #0
 	ldrb r0, [r2, #0x1c]
 	cmp r0, #0

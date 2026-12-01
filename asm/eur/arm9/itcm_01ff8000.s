@@ -2489,9 +2489,22 @@ func_01ffb1bc: @ 0x01ffb1bc
 data_01ffb1dc: @ 0x01ffb1dc
 	.word data_0208f668
 data_01ffb1e0: @ 0x01ffb1e0
-	.word func_01ffb160, 0xe1a02982, 0xe1a02822, 0xe1a03242
-	.word 0xe59f200c, 0xe1a03103, 0xe59fc008, 0xe19220f3
-	.word 0xe12fff1c, data_0208f668, func_01ffb160
+	.word func_01ffb160
+
+	arm_func_start func_01ffb1e4
+func_01ffb1e4: @ 0x01ffb1e4
+	lsl r2, r2, #0x13
+	lsr r2, r2, #0x10
+	asr r3, r2, #4
+	ldr r2, data_01ffb204 @ =0x0208f668
+	lsl r3, r3, #2
+	ldr ip, data_01ffb208 @ =0x01ffb160
+	ldrsh r2, [r2, r3]
+	bx ip
+data_01ffb204: @ 0x01ffb204
+	.word data_0208f668
+data_01ffb208: @ 0x01ffb208
+	.word func_01ffb160
 
 	arm_func_start func_01ffb20c
 func_01ffb20c: @ 0x01ffb20c
@@ -3170,9 +3183,18 @@ func_01ffbb50: @ 0x01ffbb50
 	moveq r0, #1
 	movne r0, #0
 	bx lr
-	.word 0xe5903000, 0xe5912000, 0xe1530002, 0x05902004
-	.word 0x05910004, 0x01520000, 0x03a00001, 0x13a00000
-	.word 0xe12fff1e
+
+	arm_func_start func_01ffbb80
+func_01ffbb80: @ 0x01ffbb80
+	ldr r3, [r0]
+	ldr r2, [r1]
+	cmp r3, r2
+	ldreq r2, [r0, #4]
+	ldreq r0, [r1, #4]
+	cmpeq r2, r0
+	moveq r0, #1
+	movne r0, #0
+	bx lr
 
 	arm_func_start func_01ffbba4
 func_01ffbba4: @ 0x01ffbba4

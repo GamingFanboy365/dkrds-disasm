@@ -271,7 +271,7 @@ ov02_func_020f4f14: @ 0x020f4f14
 	bne .Lov02_020f4fbe
 .Lov02_020f4fae:
 	ldr r0, [r4, #8]
-	bl data_02044a9c
+	bl func_02044a9c
 	cmp r0, #0
 	beq .Lov02_020f4fc8
 	ldrb r0, [r4, #0x13]
@@ -297,7 +297,7 @@ ov02_func_020f4f14: @ 0x020f4f14
 	bne .Lov02_020f4fee
 .Lov02_020f4fde:
 	ldr r0, [r4, #0xc]
-	bl data_02044a9c
+	bl func_02044a9c
 	cmp r0, #0
 	beq .Lov02_020f4ff6
 	ldrb r0, [r4, #0x14]
@@ -473,7 +473,7 @@ ov02_func_020f5110: @ 0x020f5110
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4]
-	bl data_02044a9c
+	bl func_02044a9c
 	cmp r0, #0
 	bne .Lov02_020f512e
 	ldrb r0, [r4, #8]
@@ -2870,7 +2870,7 @@ ov02_func_020f6320: @ 0x020f6320
 	movs r0, #0x4b
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl data_02017670
+	bl func_02017670
 	cmp r0, #0
 	beq .Lov02_020f6406
 	movs r0, #0x4b
@@ -2928,7 +2928,7 @@ ov02_func_020f6320: @ 0x020f6320
 .Lov02_020f646c:
 	ldr r0, ov02_data_020f6664 @ =0x000004d4
 	adds r0, r4, r0
-	bl data_02017670
+	bl func_02017670
 	cmp r0, #0
 	beq .Lov02_020f6480
 	ldr r0, ov02_data_020f6664 @ =0x000004d4
@@ -3032,7 +3032,7 @@ ov02_func_020f6320: @ 0x020f6320
 	movs r0, #0x15
 	lsls r0, r0, #6
 	adds r0, r4, r0
-	bl data_02017670
+	bl func_02017670
 	cmp r0, #0
 	beq .Lov02_020f654c
 	movs r0, #0x15
@@ -3112,7 +3112,7 @@ ov02_func_020f6320: @ 0x020f6320
 	ldr r0, ov02_data_020f669c @ =0x000004f8
 	beq .Lov02_020f660c
 	adds r0, r4, r0
-	bl data_02017670
+	bl func_02017670
 	cmp r0, #0
 	bne .Lov02_020f661e
 	movs r0, #0x7f
@@ -3131,7 +3131,7 @@ ov02_func_020f6320: @ 0x020f6320
 	b .Lov02_020f661e
 .Lov02_020f660c:
 	adds r0, r4, r0
-	bl data_02017670
+	bl func_02017670
 	cmp r0, #0
 	beq .Lov02_020f661e
 	ldr r0, ov02_data_020f669c @ =0x000004f8
@@ -3140,7 +3140,7 @@ ov02_func_020f6320: @ 0x020f6320
 .Lov02_020f661e:
 	ldr r0, ov02_data_020f66a0 @ =0x0000051c
 	adds r0, r4, r0
-	bl data_02017670
+	bl func_02017670
 	cmp r0, #0
 	bne .Lov02_020f6648
 	movs r0, #0x1e
@@ -3508,12 +3508,12 @@ ov02_func_020f66a4: @ 0x020f66a4
 .Lov02_020f68da:
 	cmp r5, #0
 	bne .Lov02_020f68fc
-	bl data_0205b788
+	bl func_0205b788
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
 	beq .Lov02_020f68fc
-	bl data_0205b788
+	bl func_0205b788
 	bl func_020094c0
 	cmp r0, #0
 	bne .Lov02_020f68fa
@@ -3770,7 +3770,7 @@ ov02_func_020f6aa0: @ 0x020f6aa0
 	ldrb r0, [r5, r0]
 	cmp r0, #0
 	beq .Lov02_020f6af2
-	bl data_0205b7f4
+	bl func_0205b7f4
 	cmp r0, #0
 	bne .Lov02_020f6aec
 	ldr r0, ov02_data_020f6b90 @ =0x02101e10
@@ -3894,7 +3894,7 @@ ov02_func_020f6ba0: @ 0x020f6ba0
 	ldr r0, ov02_data_020f6bdc @ =0x04001050
 	adds r2, r1, #0
 	movs r3, #4
-	bl data_020721e4
+	bl func_020721e4
 	movs r1, #1
 	ldr r0, ov02_data_020f6be0 @ =0x00001482
 	strb r1, [r4, r0]
@@ -4010,7 +4010,7 @@ ov02_func_020f6c20: @ 0x020f6c20
 	movs r1, #6
 	movs r2, #0x41
 	movs r3, #0x7f
-	blx data_0200ff10
+	blx func_0200ff10
 	subs r0, #0x41
 	movs r1, #0x3e
 	bl func_02070964
@@ -5364,7 +5364,7 @@ ov02_func_020f768c: @ 0x020f768c
 	ldr r0, [r0, r1]
 	cmp r0, #0
 	beq .Lov02_020f769c
-	bl data_02052bc0
+	bl func_02052bc0
 	pop {r3, pc}
 .Lov02_020f769c:
 	movs r0, #0
@@ -5434,7 +5434,7 @@ ov02_func_020f76f4: @ 0x020f76f4
 	cmp r0, #0
 	beq .Lov02_020f774c
 	bl func_01ffb07c
-	bl data_0205b794
+	bl func_0205b794
 	ldr r1, ov02_data_020f787c @ =0x00001444
 	strb r0, [r4, r1]
 	ldrb r0, [r4, r1]
@@ -5470,7 +5470,7 @@ ov02_func_020f76f4: @ 0x020f76f4
 	beq .Lov02_020f7788
 	ldr r0, ov02_data_020f7888 @ =0x0000051c
 	adds r0, r4, r0
-	bl data_02017670
+	bl func_02017670
 	cmp r0, #0
 	bne .Lov02_020f77a4
 	movs r0, #0x1e
@@ -5655,28 +5655,28 @@ ov02_func_020f78b0: @ 0x020f78b0
 	bne .Lov02_020f78e0
 	movs r0, #0
 	mvns r0, r0
-	bl data_0205b7a8
+	bl func_0205b7a8
 	b .Lov02_020f7918
 .Lov02_020f78e0:
-	bl data_0205b788
+	bl func_0205b788
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
 	bne .Lov02_020f78f6
 	bl func_02009418
-	bl data_0205b7a8
+	bl func_0205b7a8
 	b .Lov02_020f7918
 .Lov02_020f78f6:
 	movs r4, #0
 	movs r6, #7
 .Lov02_020f78fa:
-	bl data_0205b788
+	bl func_0205b788
 	adds3 r0, r0, 1
 	adds r1, r4, #0
 	adds r2, r6, #0
 	blx func_0200fed4
-	bl data_0205b7a8
-	bl data_0205b788
+	bl func_0205b7a8
+	bl func_0205b788
 	bl func_020094c0
 	cmp r0, #0
 	beq .Lov02_020f78fa
@@ -5699,7 +5699,7 @@ ov02_func_020f78b0: @ 0x020f78b0
 	bl func_0200d3cc
 	cmp r0, #0
 	beq .Lov02_020f7992
-	bl data_0205b788
+	bl func_0205b788
 	movs r1, #0x28
 	add r2, sp, #0
 	strb r1, [r2]
@@ -5720,7 +5720,7 @@ ov02_func_020f78b0: @ 0x020f78b0
 	bl ov02_func_020f74ec
 	b .Lov02_020f7992
 .Lov02_020f796e:
-	bl data_0205b788
+	bl func_0205b788
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -5825,7 +5825,7 @@ ov02_func_020f79cc: @ 0x020f79cc
 	ldr r1, ov02_data_020f7b68 @ =0x00001474
 	str r0, [r5, r1]
 	ldr r0, [r5, r1]
-	bl data_0204b080
+	bl func_0204b080
 	cmp r0, #0
 	bne .Lov02_020f7a52
 	movs r0, #0x52
@@ -5897,7 +5897,7 @@ ov02_func_020f79cc: @ 0x020f79cc
 	str r1, [r5, r0]
 	ldr r0, ov02_data_020f7b68 @ =0x00001474
 	ldr r0, [r5, r0]
-	bl data_0204aef8
+	bl func_0204aef8
 	cmp r6, #0
 	beq .Lov02_020f7ade
 	movs r0, #0x52
@@ -5911,7 +5911,7 @@ ov02_func_020f79cc: @ 0x020f79cc
 	bne .Lov02_020f7afc
 	ldr r0, ov02_data_020f7b68 @ =0x00001474
 	ldr r0, [r5, r0]
-	bl data_0204b098
+	bl func_0204b098
 	cmp r0, #0
 	beq .Lov02_020f7afc
 	movs r4, #1
@@ -6345,7 +6345,7 @@ ov02_func_020f7cb4: @ 0x020f7cb4
 	b .Lov02_020f7e92
 .Lov02_020f7e60:
 	ldr r0, ov02_data_020f7ee8 @ =0x020d3de8
-	bl data_020406a8
+	bl func_020406a8
 	cmp r0, #0x7a
 	beq .Lov02_020f7e74
 	cmp r0, #0x7b
@@ -7665,7 +7665,7 @@ ov02_func_020f88c0: @ 0x020f88c0
 	ldr r0, ov02_data_020f89a4 @ =0x00000dfc
 	add r1, sp, #4
 	adds r0, r4, r0
-	blx data_01ffbb80
+	blx func_01ffbb80
 	cmp r0, #0
 	bne .Lov02_020f898e
 	adds r0, r4, #0
@@ -7990,7 +7990,7 @@ ov02_func_020f8b64: @ 0x020f8b64
 	cmp r0, #0
 	beq .Lov02_020f8ba0
 	bl func_01ffb07c
-	bl data_0205b794
+	bl func_0205b794
 	cmp r0, #0
 	beq .Lov02_020f8bac
 .Lov02_020f8ba0:
@@ -8104,7 +8104,7 @@ ov02_func_020f8c5c: @ 0x020f8c5c
 	cmp r0, #0
 	beq .Lov02_020f8c86
 	bl func_01ffb07c
-	bl data_0205b794
+	bl func_0205b794
 	cmp r0, #0
 	beq .Lov02_020f8c92
 .Lov02_020f8c86:

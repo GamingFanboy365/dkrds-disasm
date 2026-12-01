@@ -4039,7 +4039,7 @@ func_02015e64: @ 0x02015e64
 	lsls r1, r0, #2
 	ldr r0, data_02015ebc @ =0x02095d00
 	ldr r0, [r0, r1]
-	bl func_0200e09c
+	bl Asset_Get
 	adds r4, r0, #0
 	beq .L02015eb0
 	ldr r1, [r4]
@@ -5651,11 +5651,49 @@ func_020169e0: @ 0x020169e0
 .L02016a00:
 	bx lr
 	.byte 0x00, 0x00
-	.word 0x8804b430, 0x88431d01, 0x2c001e62, 0x2403d00a
-	.word 0x012d89cd, 0x19493514, 0x1c151cc9, 0x1e5243a1
-	.word 0xd1f52d00, 0x1e5b1c1a, 0xd0092a00, 0x888c2203
-	.word 0x19093408, 0x1c1c1cc9, 0x1e5b4391, 0xd1f62c00
-	.word 0xbc301a08, 0x00004770
+
+	thumb_func_start func_02016a04
+func_02016a04: @ 0x02016a04
+	push {r4, r5}
+	ldrh r4, [r0]
+	adds r1, r0, #4
+	ldrh r3, [r0, #2]
+	subs r2, r4, #1
+	cmp r4, #0
+	beq .L02016a28
+	movs r4, #3
+.L02016a14:
+	ldrh r5, [r1, #0xe]
+	lsls r5, r5, #4
+	adds r5, #0x14
+	adds r1, r1, r5
+	adds3 r1, r1, 3
+	adds r5, r2, #0
+	bics r1, r4
+	subs3 r2, r2, 1
+	cmp r5, #0
+	bne .L02016a14
+.L02016a28:
+	adds r2, r3, #0
+	subs3 r3, r3, 1
+	cmp r2, #0
+	beq .L02016a44
+	movs r2, #3
+.L02016a32:
+	ldrh r4, [r1, #4]
+	adds r4, #8
+	adds r1, r1, r4
+	adds3 r1, r1, 3
+	adds r4, r3, #0
+	bics r1, r2
+	subs3 r3, r3, 1
+	cmp r4, #0
+	bne .L02016a32
+.L02016a44:
+	subs r0, r1, r0
+	pop {r4, r5}
+	bx lr
+	.byte 0x00, 0x00
 
 	thumb_func_start func_02016a4c
 func_02016a4c: @ 0x02016a4c
@@ -7013,7 +7051,17 @@ func_02017354: @ 0x02017354
 data_0201735c: @ 0x0201735c
 	.word func_02017840
 data_02017360: @ 0x02017360
-	.word 0x020b1610, 0x1c014b01, 0x47184801, func_0201785c
+	.word 0x020b1610
+
+	thumb_func_start func_02017364
+func_02017364: @ 0x02017364
+	ldr r3, data_0201736c @ =0x0201785d
+	adds r1, r0, #0
+	ldr r0, data_02017370 @ =0x020b1610
+	bx r3
+data_0201736c: @ 0x0201736c
+	.word func_0201785c
+data_02017370: @ 0x02017370
 	.word 0x020b1610
 
 	thumb_func_start func_02017374
@@ -7473,7 +7521,16 @@ func_02017660: @ 0x02017660
 data_02017670: @ 0x02017670
 	.word 0x02095d80
 data_02017674: @ 0x02017674
-	.word 0x02095d70, 0x610260c1, 0x61439900, 0x47706181
+	.word 0x02095d70
+
+	thumb_func_start func_02017678
+func_02017678: @ 0x02017678
+	str r1, [r0, #0xc]
+	str r2, [r0, #0x10]
+	ldr r1, [sp]
+	str r3, [r0, #0x14]
+	str r1, [r0, #0x18]
+	bx lr
 
 	thumb_func_start func_02017684
 func_02017684: @ 0x02017684

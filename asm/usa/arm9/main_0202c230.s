@@ -1124,7 +1124,7 @@ func_0202cab4: @ 0x0202cab4
 	ldr r2, [r2, #0x5c]
 	blx r2
 	ldr r0, data_0202cb28 @ =0x00000dcd
-	bl func_0200e09c
+	bl Asset_Get
 	movs r1, #0
 	bl func_02016900
 	ldr r0, data_0202cb2c @ =0x5f2020ae

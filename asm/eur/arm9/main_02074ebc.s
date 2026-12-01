@@ -2455,8 +2455,8 @@ MI_Copy16B: @ 0x02076260
 	stm r1!, {r2, r3}
 	bx lr
 
-	arm_func_start func_0207627c
-func_0207627c: @ 0x0207627c
+	arm_func_start MI_Copy36B
+MI_Copy36B: @ 0x0207627c
 	ldm r0!, {r2, r3, ip}
 	stm r1!, {r2, r3, ip}
 	ldm r0!, {r2, r3, ip}

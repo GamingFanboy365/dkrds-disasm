@@ -982,7 +982,7 @@ func_02030974: @ 0x02030974
 	ldr r2, [r2, #0x5c]
 	blx r2
 	ldr r0, data_02030a6c @ =0x00000df3
-	bl func_0200e09c
+	bl Asset_Get
 	movs r1, #0
 	bl func_02016900
 	ldr r0, data_02030a70 @ =0x4bd6a849

@@ -2438,7 +2438,7 @@ ov02_data_020ea368: @ 0x020ea368
 	ldr r1, ov02_data_020ea6dc @ =0x00000638
 	str r0, [r5, r1]
 	ldr r0, ov02_data_020ea6e0 @ =0x00001223
-	bl func_0200e048
+	bl Asset_Get
 	cmp r0, #0
 	beq .Lov02_020ea3c8
 	ldr r0, [sp, #0x20]
@@ -2484,7 +2484,7 @@ ov02_data_020ea368: @ 0x020ea368
 	ldr r1, ov02_data_020ea6fc @ =0x00000634
 	str r0, [r5, r1]
 	ldr r0, ov02_data_020ea700 @ =0x00001224
-	bl func_0200e048
+	bl Asset_Get
 	cmp r0, #0
 	beq .Lov02_020ea432
 	ldr r0, [sp, #0x20]
@@ -4004,7 +4004,7 @@ ov02_func_020eaf18: @ 0x020eaf18
 	ldr r0, ov02_data_020eb290 @ =0x020d3de8
 	ldr r1, [r1]
 	ldr r2, [r2]
-	bl data_0204047c
+	bl func_0204047c
 	cmp r0, #0
 	bne .Lov02_020eafcc
 .Lov02_020eafbe:
@@ -6320,7 +6320,7 @@ ov02_func_020ec29c: @ 0x020ec29c
 	bne .Lov02_020ec400
 .Lov02_020ec3f6:
 	ldr r0, [sp, #0xb8]
-	bl func_0200e048
+	bl Asset_Get
 	cmp r0, #0
 	bne .Lov02_020ec40e
 .Lov02_020ec400:
@@ -6353,7 +6353,7 @@ ov02_func_020ec29c: @ 0x020ec29c
 	add r2, sp, #0xb4
 	ldr r0, [r0, r1]
 	add r1, sp, #0xb8
-	bl data_0203f1b8
+	bl func_0203f1b8
 .Lov02_020ec43a:
 	movs r0, #0x24
 	muls r0, r7, r0
@@ -6930,7 +6930,7 @@ ov02_func_020ec884: @ 0x020ec884
 	mvns r5, r5
 	b .Lov02_020ec8a4
 .Lov02_020ec89e:
-	bl data_02047484
+	bl func_02047484
 	adds r5, r0, #0
 .Lov02_020ec8a4:
 	ldr r0, ov02_data_020eca20 @ =0x0000067a
@@ -6952,10 +6952,10 @@ ov02_func_020ec884: @ 0x020ec884
 	b .Lov02_020ec91c
 .Lov02_020ec8c8:
 	bl func_02047448
-	bl data_02047484
+	bl func_02047484
 	adds r5, r0, #0
 	ldr r0, ov02_data_020eca2c @ =0x020d3de8
-	bl data_0203ff40
+	bl func_0203ff40
 	adds r7, r6, #0
 	ands r0, r5
 	ands r7, r5
@@ -6963,18 +6963,18 @@ ov02_func_020ec884: @ 0x020ec884
 	bls .Lov02_020ec91c
 	ldr r0, ov02_data_020eca2c @ =0x020d3de8
 	adds r1, r7, #0
-	bl data_0203fe9c
+	bl func_0203fe9c
 	bl func_02047460
 	ldr r1, ov02_data_020eca30 @ =0x020d355c
 	adds r2, r0, #0
 	ldr r0, ov02_data_020eca2c @ =0x020d3de8
 	ldr r1, [r1]
-	bl data_02040668
+	bl func_02040668
 	ldr r0, ov02_data_020eca34 @ =0x00088888
 	tst r0, r7
 	beq .Lov02_020ec912
 	ldr r0, ov02_data_020eca2c @ =0x020d3de8
-	bl data_0203ff40
+	bl func_0203ff40
 	ldr r1, ov02_data_020eca34 @ =0x00088888
 	ands r0, r1
 	bl func_02081980

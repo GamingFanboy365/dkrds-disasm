@@ -1147,7 +1147,7 @@ ov05_func_0213e238: @ 0x0213e238
 	ldr r0, ov05_data_0213e2c4 @ =0x00000200
 	adds r0, r5, r0
 	ldr r1, ov05_data_0213e2c8 @ =0x0000a001
-	bl data_02081a0c
+	bl func_02081a0c
 	movs r7, #0
 	ldr r6, ov05_data_0213e2cc @ =0x00000100
 .Lov05_0213e254:
@@ -1486,7 +1486,7 @@ ov05_func_0213e4c4: @ 0x0213e4c4
 	ldr r0, ov05_data_0213e6ec @ =0x00000500
 	adds r0, r5, r0
 	ldr r1, ov05_data_0213e6f0 @ =0x0000a001
-	bl data_02081a0c
+	bl func_02081a0c
 	adds r0, r5, #0
 	bl ov05_func_0213e1e0
 	cmp r0, #0

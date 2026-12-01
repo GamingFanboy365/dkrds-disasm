@@ -3124,8 +3124,27 @@ func_0206aa28: @ 0x0206aa28
 	add sp, #4
 	pop {r4}
 	bx lr
-	.word 0x47184b00, func_02077850, 0x47184b00, func_020778d0
-	.word 0x47184b00, func_02077968
+
+	thumb_func_start func_0206aa4c
+func_0206aa4c: @ 0x0206aa4c
+	ldr r3, data_0206aa50 @ =0x02077851
+	bx r3
+data_0206aa50: @ 0x0206aa50
+	.word func_02077850
+
+	thumb_func_start func_0206aa54
+func_0206aa54: @ 0x0206aa54
+	ldr r3, data_0206aa58 @ =0x020778d1
+	bx r3
+data_0206aa58: @ 0x0206aa58
+	.word func_020778d0
+
+	thumb_func_start func_0206aa5c
+func_0206aa5c: @ 0x0206aa5c
+	ldr r3, data_0206aa60 @ =0x02077969
+	bx r3
+data_0206aa60: @ 0x0206aa60
+	.word func_02077968
 
 	thumb_func_start func_0206aa64
 func_0206aa64: @ 0x0206aa64
@@ -3487,7 +3506,13 @@ func_0206acb8: @ 0x0206acb8
 	pop {r3}
 	bx r3
 	.byte 0x00, 0x00
-	.word 0x47184b00, func_0206aba4
+
+	thumb_func_start func_0206ace4
+func_0206ace4: @ 0x0206ace4
+	ldr r3, data_0206ace8 @ =0x0206aba5
+	bx r3
+data_0206ace8: @ 0x0206ace8
+	.word func_0206aba4
 
 	thumb_func_start func_0206acec
 func_0206acec: @ 0x0206acec
@@ -4895,12 +4920,52 @@ data_0206b6cc: @ 0x0206b6cc
 data_0206b6d0: @ 0x0206b6d0
 	.word 0xfffffc00
 data_0206b6d4: @ 0x0206b6d4
-	.word 0xffffdfff, 0x08c5b4f0, 0x220408cc, 0x40131c03
-	.word 0x1c0e089b, 0x08b24016, 0x26021c07, 0x087f4037
-	.word 0x40302601, 0x1c0f183e, 0x40072002, 0x2001087f
-	.word 0x18794001, 0x1c282700, 0x18384360, 0x19df0077
-	.word 0x1904437c, 0x18100048, 0x19644345, 0x188818f3
-	.word 0x18e04343, 0x4770bcf0
+	.word 0xffffdfff
+
+	thumb_func_start func_0206b6d8
+func_0206b6d8: @ 0x0206b6d8
+	push {r4, r5, r6, r7}
+	lsrs r5, r0, #3
+	lsrs r4, r1, #3
+	movs r2, #4
+	adds r3, r0, #0
+	ands r3, r2
+	lsrs r3, r3, #2
+	adds r6, r1, #0
+	ands r6, r2
+	lsrs r2, r6, #2
+	adds r7, r0, #0
+	movs r6, #2
+	ands r7, r6
+	lsrs r7, r7, #1
+	movs r6, #1
+	ands r0, r6
+	adds r6, r7, r0
+	adds r7, r1, #0
+	movs r0, #2
+	ands r7, r0
+	lsrs r7, r7, #1
+	movs r0, #1
+	ands r1, r0
+	adds r1, r7, r1
+	movs r7, #0
+	adds r0, r5, #0
+	muls r0, r4, r0
+	adds r0, r7, r0
+	lsls r7, r6, #1
+	adds r7, r3, r7
+	muls r4, r7, r4
+	adds r4, r0, r4
+	lsls r0, r1, #1
+	adds r0, r2, r0
+	muls r5, r0, r5
+	adds r4, r4, r5
+	adds r3, r6, r3
+	adds r0, r1, r2
+	muls r3, r0, r3
+	adds r0, r4, r3
+	pop {r4, r5, r6, r7}
+	bx lr
 
 	thumb_func_start func_0206b72c
 func_0206b72c: @ 0x0206b72c

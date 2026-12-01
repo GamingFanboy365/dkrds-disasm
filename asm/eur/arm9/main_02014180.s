@@ -4379,7 +4379,7 @@ func_020160d8: @ 0x020160d8
 	lsls r1, r0, #2
 	ldr r0, data_02016130 @ =0x020976dc
 	ldr r0, [r0, r1]
-	bl func_0200e048
+	bl Asset_Get
 	adds r4, r0, #0
 	beq .L02016124
 	ldr r1, [r4]
@@ -6077,11 +6077,49 @@ func_02016ccc: @ 0x02016ccc
 .L02016d0c:
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
-	.word 0x8804b430, 0x88431d01, 0x2c001e62, 0x2403d00a
-	.word 0x012d89cd, 0x19493514, 0x1c151cc9, 0x1e5243a1
-	.word 0xd1f52d00, 0x1e5b1c1a, 0xd0092a00, 0x888c2203
-	.word 0x19093408, 0x1c1c1cc9, 0x1e5b4391, 0xd1f62c00
-	.word 0xbc301a08, 0x00004770
+
+	thumb_func_start func_02016d10
+func_02016d10: @ 0x02016d10
+	push {r4, r5}
+	ldrh r4, [r0]
+	adds r1, r0, #4
+	ldrh r3, [r0, #2]
+	subs r2, r4, #1
+	cmp r4, #0
+	beq .L02016d34
+	movs r4, #3
+.L02016d20:
+	ldrh r5, [r1, #0xe]
+	lsls r5, r5, #4
+	adds r5, #0x14
+	adds r1, r1, r5
+	adds3 r1, r1, 3
+	adds r5, r2, #0
+	bics r1, r4
+	subs3 r2, r2, 1
+	cmp r5, #0
+	bne .L02016d20
+.L02016d34:
+	adds r2, r3, #0
+	subs3 r3, r3, 1
+	cmp r2, #0
+	beq .L02016d50
+	movs r2, #3
+.L02016d3e:
+	ldrh r4, [r1, #4]
+	adds r4, #8
+	adds r1, r1, r4
+	adds3 r1, r1, 3
+	adds r4, r3, #0
+	bics r1, r2
+	subs3 r3, r3, 1
+	cmp r4, #0
+	bne .L02016d3e
+.L02016d50:
+	subs r0, r1, r0
+	pop {r4, r5}
+	bx lr
+	.byte 0x00, 0x00
 
 	thumb_func_start func_02016d58
 func_02016d58: @ 0x02016d58
@@ -7439,7 +7477,17 @@ func_02017660: @ 0x02017660
 data_02017668: @ 0x02017668
 	.word func_02017b4c
 data_0201766c: @ 0x0201766c
-	.word 0x020b3f30, 0x1c014b01, 0x47184801, func_02017b68
+	.word 0x020b3f30
+
+	thumb_func_start func_02017670
+func_02017670: @ 0x02017670
+	ldr r3, data_02017678 @ =0x02017b69
+	adds r1, r0, #0
+	ldr r0, data_0201767c @ =0x020b3f30
+	bx r3
+data_02017678: @ 0x02017678
+	.word func_02017b68
+data_0201767c: @ 0x0201767c
 	.word 0x020b3f30
 
 	thumb_func_start func_02017680
@@ -7899,7 +7947,16 @@ func_0201796c: @ 0x0201796c
 data_0201797c: @ 0x0201797c
 	.word data_0209775c
 data_02017980: @ 0x02017980
-	.word data_0209774c, 0x610260c1, 0x61439900, 0x47706181
+	.word data_0209774c
+
+	thumb_func_start func_02017984
+func_02017984: @ 0x02017984
+	str r1, [r0, #0xc]
+	str r2, [r0, #0x10]
+	ldr r1, [sp]
+	str r3, [r0, #0x14]
+	str r1, [r0, #0x18]
+	bx lr
 
 	thumb_func_start func_02017990
 func_02017990: @ 0x02017990

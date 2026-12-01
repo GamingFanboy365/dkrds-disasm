@@ -2259,7 +2259,7 @@ ov02_data_020e7424: @ 0x020e7424
 	ldr r1, ov02_data_020e77dc @ =0x00000638
 	str r0, [r5, r1]
 	ldr r0, ov02_data_020e77e0 @ =0x00001223
-	bl func_0200e09c
+	bl Asset_Get
 	cmp r0, #0
 	beq .Lov02_020e7724
 	ldr r0, [sp, #0x20]
@@ -2305,7 +2305,7 @@ ov02_data_020e7424: @ 0x020e7424
 	ldr r1, ov02_data_020e77ec @ =0x00000634
 	str r0, [r5, r1]
 	ldr r0, ov02_data_020e77f0 @ =0x00001224
-	bl func_0200e09c
+	bl Asset_Get
 	cmp r0, #0
 	beq .Lov02_020e780e
 	ldr r0, [sp, #0x20]
@@ -3824,7 +3824,7 @@ ov02_func_020e8298: @ 0x020e8298
 	ldr r0, ov02_data_020e8608 @ =0x020d14bc
 	ldr r1, [r1]
 	ldr r2, [r2]
-	bl data_0203ffe4
+	bl func_0203ffe4
 	cmp r0, #0
 	bne .Lov02_020e834c
 .Lov02_020e833e:
@@ -4792,7 +4792,7 @@ ov02_data_020e8a60: @ 0x020e8a60
 	ldr r0, ov02_data_020e8d88 @ =0x020d0c64
 	movs r1, #0x55
 	movs r2, #0xa
-	bl data_02041060
+	bl func_02041060
 	ldr r0, ov02_data_020e8d88 @ =0x020d0c64
 	movs r1, #0
 	bl func_02040ff8
@@ -6157,7 +6157,7 @@ ov02_func_020e9778: @ 0x020e9778
 	bne .Lov02_020e97a0
 .Lov02_020e9796:
 	ldr r0, [sp, #0xa8]
-	bl func_0200e09c
+	bl Asset_Get
 	cmp r0, #0
 	bne .Lov02_020e97ae
 .Lov02_020e97a0:
@@ -6190,7 +6190,7 @@ ov02_func_020e9778: @ 0x020e9778
 	add r2, sp, #0xa4
 	ldr r0, [r0, r1]
 	add r1, sp, #0xa8
-	bl data_0203ee4c
+	bl func_0203ee4c
 .Lov02_020e97da:
 	movs r0, #0x24
 	muls r0, r7, r0
@@ -6677,7 +6677,7 @@ ov02_func_020e9b6c: @ 0x020e9b6c
 	mvns r5, r5
 	b .Lov02_020e9b8c
 .Lov02_020e9b86:
-	bl data_02046c28
+	bl func_02046c28
 	adds r5, r0, #0
 .Lov02_020e9b8c:
 	ldr r0, ov02_data_020e9d08 @ =0x0000067a
@@ -6699,10 +6699,10 @@ ov02_func_020e9b6c: @ 0x020e9b6c
 	b .Lov02_020e9c04
 .Lov02_020e9bb0:
 	bl func_02046bec
-	bl data_02046c28
+	bl func_02046c28
 	adds r5, r0, #0
 	ldr r0, ov02_data_020e9d14 @ =0x020d14bc
-	bl data_0203fab0
+	bl func_0203fab0
 	adds r7, r6, #0
 	ands r0, r5
 	ands r7, r5
@@ -6710,18 +6710,18 @@ ov02_func_020e9b6c: @ 0x020e9b6c
 	bls .Lov02_020e9c04
 	ldr r0, ov02_data_020e9d14 @ =0x020d14bc
 	adds r1, r7, #0
-	bl data_0203fa0c
+	bl func_0203fa0c
 	bl func_02046c04
 	ldr r1, ov02_data_020e9d18 @ =0x020d0c2c
 	adds r2, r0, #0
 	ldr r0, ov02_data_020e9d14 @ =0x020d14bc
 	ldr r1, [r1]
-	bl data_020401d0
+	bl func_020401d0
 	ldr r0, ov02_data_020e9d1c @ =0x00088888
 	tst r0, r7
 	beq .Lov02_020e9bfa
 	ldr r0, ov02_data_020e9d14 @ =0x020d14bc
-	bl data_0203fab0
+	bl func_0203fab0
 	ldr r1, ov02_data_020e9d1c @ =0x00088888
 	ands r0, r1
 	bl func_02080280

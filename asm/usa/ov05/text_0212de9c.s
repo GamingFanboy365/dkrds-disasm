@@ -16,7 +16,7 @@ ov05_func_0212de9c: @ 0x0212de9c
 	ldr r0, [r0, #4]
 	adds r1, #2
 	adds r0, #0x48
-	bl data_02083064
+	bl func_02083064
 	ldr r0, ov05_data_0212dfe0 @ =0x02147304
 	ldr r1, [r0, #4]
 	movs r0, #0x52
@@ -24,7 +24,7 @@ ov05_func_0212de9c: @ 0x0212de9c
 	adds r0, r1, r0
 	add r1, sp, #0x380
 	adds r1, #3
-	bl data_02083064
+	bl func_02083064
 	bl ov05_func_02135fa8
 	ldr r1, ov05_data_0212dfe0 @ =0x02147304
 	movs r0, #0
@@ -133,7 +133,7 @@ ov05_func_0212de9c: @ 0x0212de9c
 	ldr r2, [r1, #4]
 	ldr r1, ov05_data_0212dff0 @ =0x00000251
 	adds r1, r2, r1
-	bl data_02083064
+	bl func_02083064
 	ldr r0, ov05_data_0212dff4 @ =0x0212c298
 	ldr r1, ov05_data_0212dfe0 @ =0x02147304
 	str r0, [sp, #0x40]
@@ -384,7 +384,7 @@ ov05_func_0212e130: @ 0x0212e130
 	beq .Lov05_0212e1b6
 	adds r0, r6, #0
 	add r1, sp, #0x10c
-	bl data_02083064
+	bl func_02083064
 .Lov05_0212e1b6:
 	ldr r0, [sp, #8]
 	add sp, #0x1fc
@@ -476,7 +476,7 @@ ov05_func_0212e240: @ 0x0212e240
 	ble .Lov05_0212e26a
 .Lov05_0212e256:
 	adds r0, r5, #0
-	bl data_0205e8a8
+	bl func_0205e8a8
 	cmp r0, #0
 	beq .Lov05_0212e262
 	adds3 r4, r4, 1
@@ -1329,7 +1329,7 @@ ov05_func_0212e778: @ 0x0212e778
 	muls r1, r2, r1
 	adds r1, r6, r1
 	add r2, sp, #0x20
-	bl data_0205eadc
+	bl func_0205eadc
 	ldr r0, ov05_data_0212e8e4 @ =0x02147310
 	movs r1, #0
 	ldr r2, [r0]
@@ -1520,11 +1520,11 @@ ov05_func_0212e9a8: @ 0x0212e9a8
 	cmp r7, r0
 	bne .Lov05_0212ea38
 	ldr r0, [sp, #0xc]
-	bl data_0205e5a8
+	bl func_0205e5a8
 	cmp r0, #2
 	bne .Lov05_0212ea16
 	adds r0, r5, #0
-	bl data_0205e5a8
+	bl func_0205e5a8
 	cmp r0, #3
 	bne .Lov05_0212ea16
 	adds r0, r6, #0
@@ -1703,7 +1703,7 @@ ov05_func_0212eb4c: @ 0x0212eb4c
 	ldr r1, [r0, #0x18]
 	ldr r0, [sp, #4]
 	adds r0, r1, r0
-	bl data_0205e5a8
+	bl func_0205e5a8
 	cmp r0, #0
 	beq .Lov05_0212ec5c
 	ldr r0, ov05_data_0212ec9c @ =0x02147310
@@ -1838,7 +1838,7 @@ ov05_func_0212eb4c: @ 0x0212eb4c
 	ldr r1, [r1, #0x18]
 	muls r0, r7, r0
 	adds r0, r1, r0
-	bl data_0205e5a8
+	bl func_0205e5a8
 	cmp r0, #0
 	bne .Lov05_0212ec96
 .Lov05_0212ec86:
@@ -1885,7 +1885,7 @@ ov05_func_0212eca4: @ 0x0212eca4
 .Lov05_0212ecce:
 	ldr r0, [r0, #0x18]
 	adds r0, r0, r4
-	bl data_0205e5a8
+	bl func_0205e5a8
 	cmp r0, #1
 	bne .Lov05_0212ed10
 	bl ov05_func_0212db74
@@ -1893,7 +1893,7 @@ ov05_func_0212eca4: @ 0x0212eca4
 	add r2, sp, #0x10
 	ldr r1, [r1, #0x18]
 	adds r1, r1, r4
-	bl data_0205eadc
+	bl func_0205eadc
 	ldr r1, [sp, #0xc]
 	add r0, sp, #0x10
 	bl func_02083140
@@ -1914,13 +1914,13 @@ ov05_func_0212eca4: @ 0x0212eca4
 	ldr r0, [r6]
 	ldr r0, [r0, #0x18]
 	adds r0, r0, r4
-	bl data_0205e5a8
+	bl func_0205e5a8
 	cmp r0, #3
 	beq .Lov05_0212ed2c
 	ldr r0, [r6]
 	ldr r0, [r0, #0x18]
 	adds r0, r0, r4
-	bl data_0205e5a8
+	bl func_0205e5a8
 	cmp r0, #2
 	bne .Lov05_0212ed4c
 .Lov05_0212ed2c:
@@ -1993,7 +1993,7 @@ ov05_func_0212ed80: @ 0x0212ed80
 .Lov05_0212edac:
 	ldr r0, [r0, #0x18]
 	adds r0, r0, r5
-	bl data_0205e5a8
+	bl func_0205e5a8
 	cmp r0, #1
 	bne .Lov05_0212edf0
 	bl ov05_func_0212db74
@@ -2001,7 +2001,7 @@ ov05_func_0212ed80: @ 0x0212ed80
 	add r2, sp, #0x10
 	ldr r1, [r1, #0x18]
 	adds r1, r1, r5
-	bl data_0205eadc
+	bl func_0205eadc
 	ldr r1, [sp, #0xc]
 	add r0, sp, #0x10
 	bl func_02083140
@@ -2023,13 +2023,13 @@ ov05_func_0212ed80: @ 0x0212ed80
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	adds r0, r0, r5
-	bl data_0205e5a8
+	bl func_0205e5a8
 	cmp r0, #3
 	beq .Lov05_0212ee0c
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	adds r0, r0, r5
-	bl data_0205e5a8
+	bl func_0205e5a8
 	cmp r0, #2
 	bne .Lov05_0212ee4e
 .Lov05_0212ee0c:
@@ -2258,7 +2258,7 @@ ov05_func_0212ef24: @ 0x0212ef24
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov05_0212efba:
 	adds r1, r6, #0
-	bl data_02083064
+	bl func_02083064
 	ldr r0, ov05_data_0212efe8 @ =0x02147330
 	ldr r1, ov05_data_0212efd8 @ =0x0214732c
 	str r7, [r0, r4]
@@ -2360,7 +2360,7 @@ ov05_func_0212efec: @ 0x0212efec
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov05_0212f084:
 	adds r1, r6, #0
-	bl data_02083064
+	bl func_02083064
 	ldr r0, ov05_data_0212f0b0 @ =0x02147330
 	ldr r1, ov05_data_0212f0a0 @ =0x0214732c
 	str r7, [r0, r4]

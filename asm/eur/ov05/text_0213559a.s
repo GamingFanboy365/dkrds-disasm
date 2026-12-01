@@ -794,7 +794,7 @@ ov05_func_02135b10: @ 0x02135b10
 	movs r0, #0xc
 	muls r0, r1, r0
 	adds r0, r2, r0
-	bl data_0205ff98
+	bl func_0205ff98
 	cmp r0, #0
 	beq .Lov05_02135b64
 	adds r4, r7, #0
@@ -5101,7 +5101,7 @@ ov05_func_0213800c: @ 0x0213800c
 	ldr r1, ov05_data_0213809c @ =0x021460d8
 	add r0, sp, #0xc
 	movs r2, #4
-	bl data_02084900
+	bl func_02084900
 	cmp r0, #0
 	bne .Lov05_02138098
 	ldr r0, [sp, #0x10]

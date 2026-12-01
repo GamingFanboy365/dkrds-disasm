@@ -3015,8 +3015,8 @@ func_0200d86c: @ 0x0200d86c
 data_0200d88c: @ 0x0200d88c
 	.word data_0209507c
 
-	thumb_func_start func_0200d890
-func_0200d890: @ 0x0200d890
+	thumb_func_start AssetDeps_Contains
+AssetDeps_Contains: @ 0x0200d890
 	push {r4, lr}
 	adds r3, r1, #0
 	movs r1, #0
@@ -3049,8 +3049,8 @@ func_0200d890: @ 0x0200d890
 	movs r0, #0
 	pop {r4, pc}
 
-	thumb_func_start func_0200d8cc
-func_0200d8cc: @ 0x0200d8cc
+	thumb_func_start AssetDeps_Add
+AssetDeps_Add: @ 0x0200d8cc
 	cmp r2, #0
 	bne .L0200d8e4
 	ldr r3, [r0, #4]
@@ -3364,7 +3364,7 @@ AssetSet_ReadAll: @ 0x0200dab8
 	beq .L0200db14
 	ldr r1, [sp]
 	movs r2, #0
-	bl func_0200d890
+	bl AssetDeps_Contains
 	cmp r0, #0
 	beq .L0200db9e
 .L0200db14:
@@ -3476,7 +3476,7 @@ AssetSet_ReadAll: @ 0x0200dab8
 	beq .L0200dbee
 	adds r1, r6, #0
 	movs r2, #0
-	bl func_0200d890
+	bl AssetDeps_Contains
 	cmp r0, #0
 	beq .L0200dc00
 .L0200dbee:
@@ -3665,8 +3665,8 @@ func_0200dd50: @ 0x0200dd50
 	ldr r0, [r0, #0x20]
 	bx lr
 
-	thumb_func_start func_0200dd54
-func_0200dd54: @ 0x0200dd54
+	thumb_func_start AssetSet_Find
+AssetSet_Find: @ 0x0200dd54
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x2c
@@ -4077,18 +4077,18 @@ func_0200e02c: @ 0x0200e02c
 data_0200e044: @ 0x0200e044
 	.word 0x020a5ae0
 
-	thumb_func_start func_0200e048
-func_0200e048: @ 0x0200e048
+	thumb_func_start Asset_Get
+Asset_Get: @ 0x0200e048
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0200e070 @ =0x020a5ae0
 	adds r1, r4, #0
-	bl func_0200dd54
+	bl AssetSet_Find
 	cmp r0, #0
 	bne .L0200e06c
 	ldr r0, data_0200e074 @ =0x020a5b10
 	adds r1, r4, #0
-	bl func_0200dd54
+	bl AssetSet_Find
 	cmp r0, #0
 	bne .L0200e06c
 	lsls r0, r4, #0x10
@@ -4107,7 +4107,7 @@ func_0200e078: @ 0x0200e078
 	ldr r3, data_0200e07c @ =0x0200e049
 	bx r3
 data_0200e07c: @ 0x0200e07c
-	.word func_0200e048
+	.word Asset_Get
 
 	thumb_func_start func_0200e080
 func_0200e080: @ 0x0200e080
@@ -7704,7 +7704,13 @@ func_0200f95c: @ 0x0200f95c
 	strb r4, [r5, r0]
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
-	.word 0x00922286, 0x47705081
+
+	thumb_func_start func_0200f9b4
+func_0200f9b4: @ 0x0200f9b4
+	movs r2, #0x86
+	lsls r2, r2, #2
+	str r1, [r0, r2]
+	bx lr
 
 	thumb_func_start func_0200f9bc
 func_0200f9bc: @ 0x0200f9bc
@@ -8455,8 +8461,16 @@ func_0200fed4: @ 0x0200fed4
 	cmp r0, r2
 	bgt .L0200ff00
 	bx lr
-	.word 0xe082c001, 0xe150000c, 0xb1a00002, 0xe0431001
-	.word 0xe1500001, 0xc1a00003, 0xe12fff1e
+
+	arm_func_start func_0200ff10
+func_0200ff10: @ 0x0200ff10
+	add ip, r2, r1
+	cmp r0, ip
+	movlt r0, r2
+	sub r1, r3, r1
+	cmp r0, r1
+	movgt r0, r3
+	bx lr
 
 	arm_func_start func_0200ff2c
 func_0200ff2c: @ 0x0200ff2c

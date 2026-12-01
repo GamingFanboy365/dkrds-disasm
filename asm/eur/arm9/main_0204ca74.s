@@ -2223,7 +2223,13 @@ func_0204db58: @ 0x0204db58
 	bl func_02043d60
 	pop {r4, pc}
 	.byte 0x00, 0x00
-	.word 0x30482101, 0x47707001
+
+	thumb_func_start func_0204db84
+func_0204db84: @ 0x0204db84
+	movs r1, #1
+	adds r0, #0x48
+	strb r1, [r0]
+	bx lr
 
 	thumb_func_start func_0204db8c
 func_0204db8c: @ 0x0204db8c
@@ -5564,7 +5570,7 @@ func_0204f56c: @ 0x0204f56c
 	strb r3, [r5, #6]
 	beq .L0204f59c
 	adds r0, r4, #0
-	bl func_0200e048
+	bl Asset_Get
 	cmp r0, #0
 	beq .L0204f59c
 	strh r4, [r5, #0x10]

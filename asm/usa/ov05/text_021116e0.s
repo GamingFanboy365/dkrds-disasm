@@ -31,7 +31,7 @@ ov05_func_021116e0: @ 0x021116e0
 ov05_func_02111708: @ 0x02111708
 	push {lr}
 	sub sp, #4
-	bl data_02060bbc
+	bl func_02060bbc
 	cmp r0, #0
 	bge .Lov05_0211171e
 	movs r0, #0
@@ -6048,7 +6048,7 @@ ov05_func_02114aa8: @ 0x02114aa8
 	pop {r3}
 	bx r3
 .Lov05_02114b22:
-	bl data_02073148
+	bl func_02073148
 	cmp r0, #1
 	beq .Lov05_02114b3a
 	movs r0, #8

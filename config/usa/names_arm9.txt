@@ -125,3 +125,9 @@
 0x02074f24 MI_UncompressRL8
 0x0200d8e4 AssetDeps_Contains     # (deps, id, list) -> nonzero if id already declared
 0x0200d920 AssetDeps_Add          # (deps, id, list): list 0 = asset ID, list 1 = object type ID
+0x0200dda8 AssetSet_Find          # (set, id) -> pointer to the asset data after its 8-byte header, or NULL
+0x0200e09c Asset_Get              # (id): level set, then ALWAYS_LOADED set, then a small keyed cache
+# matched against reference objects (conv)
+0x02012004 PlayerName_FlatToString
+0x02074b80 MI_Copy36B
+0x02088ac8 _fls

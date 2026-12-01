@@ -1868,7 +1868,7 @@ func_02028fbc: @ 0x02028fbc
 	ldr r2, [r2, #0x5c]
 	blx r2
 	ldr r0, data_0202903c @ =0x000007b1
-	bl func_0200e09c
+	bl Asset_Get
 	movs r1, #0
 	bl func_02016900
 	movs r1, #0
@@ -7966,10 +7966,41 @@ data_0202be54: @ 0x0202be54
 data_0202be58: @ 0x0202be58
 	.word 0x027e0bf4
 data_0202be5c: @ 0x0202be5c
-	.word 0x027e0bec, 0x48034b02, 0x22802100, 0x46c04718
-	.word MI_CpuFill8, 0x020d0b4c, 0x21004a06, 0x28006810
-	.word 0x6850d002, 0x60501c40, 0x32081c49, 0xdbf52910
-	.word 0x46c04770, 0x020d0b4c
+	.word 0x027e0bec
+
+	thumb_func_start func_0202be60
+func_0202be60: @ 0x0202be60
+	ldr r3, data_0202be6c @ =0x02074bec
+	ldr r0, data_0202be70 @ =0x020d0b4c
+	movs r1, #0
+	movs r2, #0x80
+	bx r3
+	.byte 0xc0, 0x46
+data_0202be6c: @ 0x0202be6c
+	.word MI_CpuFill8
+data_0202be70: @ 0x0202be70
+	.word 0x020d0b4c
+
+	thumb_func_start func_0202be74
+func_0202be74: @ 0x0202be74
+	ldr r2, data_0202be90 @ =0x020d0b4c
+	movs r1, #0
+.L0202be78:
+	ldr r0, [r2]
+	cmp r0, #0
+	beq .L0202be84
+	ldr r0, [r2, #4]
+	adds3 r0, r0, 1
+	str r0, [r2, #4]
+.L0202be84:
+	adds3 r1, r1, 1
+	adds r2, #8
+	cmp r1, #0x10
+	blt .L0202be78
+	bx lr
+	.byte 0xc0, 0x46
+data_0202be90: @ 0x0202be90
+	.word 0x020d0b4c
 
 	thumb_func_start func_0202be94
 func_0202be94: @ 0x0202be94

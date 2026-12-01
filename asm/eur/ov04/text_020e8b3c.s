@@ -1278,7 +1278,7 @@ ov04_func_020e9a7c: @ 0x020e9a7c
 	ldr r1, ov04_data_020e9ab0 @ =0x027e0bd8
 	ldr r0, ov04_data_020e9ab4 @ =0x020d3de8
 	ldr r1, [r1]
-	bl data_020407b8
+	bl func_020407b8
 	cmp r0, #0
 	beq .Lov04_020e9aa4
 	ldr r0, ov04_data_020e9ab8 @ =0x020d3528
@@ -1670,7 +1670,7 @@ ov04_func_020e9d4c: @ 0x020e9d4c
 	ldr r1, ov04_data_020e9d74 @ =0x020d355c
 	ldr r0, ov04_data_020e9d78 @ =0x020d3de8
 	ldr r1, [r1]
-	bl data_020406a8
+	bl func_020406a8
 	bl func_0203f990
 .Lov04_020e9d6e:
 	pop {r3, pc}

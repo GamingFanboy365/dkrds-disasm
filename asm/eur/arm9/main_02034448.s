@@ -4599,7 +4599,15 @@ func_02036c14: @ 0x02036c14
 	ldr r3, [r3, #0x3c]
 	blx r3
 	pop {r4, pc}
-	.word 0x21004b01, 0x46c04718, func_02036ba0
+
+	thumb_func_start func_02036c3c
+func_02036c3c: @ 0x02036c3c
+	ldr r3, data_02036c44 @ =0x02036ba1
+	movs r1, #0
+	bx r3
+	.byte 0xc0, 0x46
+data_02036c44: @ 0x02036c44
+	.word func_02036ba0
 
 	thumb_func_start func_02036c48
 func_02036c48: @ 0x02036c48
@@ -4655,7 +4663,17 @@ func_02036c90: @ 0x02036c90
 	movs r1, #6
 	bl func_02034e04
 	pop {r3, r4, r5, pc}
-	.word 0x01922222, 0x21015081, 0x50813208, 0x00004770
+
+	thumb_func_start func_02036cac
+func_02036cac: @ 0x02036cac
+	movs r2, #0x22
+	lsls r2, r2, #6
+	str r1, [r0, r2]
+	movs r1, #1
+	adds r2, #8
+	str r1, [r0, r2]
+	bx lr
+	.byte 0x00, 0x00
 
 	thumb_func_start func_02036cbc
 func_02036cbc: @ 0x02036cbc
