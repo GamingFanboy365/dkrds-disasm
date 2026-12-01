@@ -2868,7 +2868,7 @@ func_0208b808: @ 0x0208b808
 	bx r3
 	.byte 0xc0, 0x46
 data_0208b810: @ 0x0208b810
-	.word func_02009b8c
+	.word WifiSession_Ctor
 data_0208b814: @ 0x0208b814
 	.word 0x0209e360
 

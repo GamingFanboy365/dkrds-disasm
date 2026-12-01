@@ -2458,7 +2458,7 @@ func_0200546c: @ 0x0200546c
 	movs r0, #2
 	muls r1, r2, r1
 	lsls r1, r1, #1
-	bl func_02017dcc
+	bl VramPool_Alloc
 	asrs r1, r0, #0xa
 	lsrs r1, r1, #0x15
 	adds r1, r0, r1
@@ -2475,7 +2475,7 @@ func_0200546c: @ 0x0200546c
 	movs r0, #3
 	muls r1, r2, r1
 	lsls r1, r1, #1
-	bl func_02017dcc
+	bl VramPool_Alloc
 	asrs r1, r0, #0xa
 	lsrs r1, r1, #0x15
 	adds r1, r0, r1

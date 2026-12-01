@@ -155,7 +155,7 @@ ov07_func_021054fc: @ 0x021054fc
 	movs r1, #1
 	lsls r1, r1, #0x16
 	adds r4, r0, #0
-	bl func_02012f34
+	bl Sprite_SetFlags
 	adds r0, r4, #0
 	add sp, #8
 	pop {r4, pc}
@@ -173,7 +173,7 @@ ov07_func_0210552c: @ 0x0210552c
 	ldr r0, [r0]
 	ldr r2, ov07_data_02105548 @ =0x0000061e
 	movs r3, #1
-	bl func_020140e0
+	bl SpriteList_Add
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 ov07_data_02105540: @ 0x02105540
@@ -1344,7 +1344,7 @@ ov07_data_02105dac: @ 0x02105dac
 	lsls r1, r1, #4
 	ldr r0, [r0]
 	adds r2, r1, #1
-	bl func_02014238
+	bl SpriteList_AddAt
 	movs r1, #0x17
 	lsls r1, r1, #6
 	str r0, [r4, r1]
@@ -2245,7 +2245,7 @@ ov07_func_02106594: @ 0x02106594
 	ldr r0, ov07_data_02106670 @ =0x027e0bb0
 	subs r2, r1, #2
 	ldr r0, [r0]
-	bl func_02014238
+	bl SpriteList_AddAt
 	movs r1, #0x4f
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -2980,7 +2980,7 @@ ov07_func_02106b40: @ 0x02106b40
 	ldr r0, [r0]
 	subs r2, r1, #3
 	movs r3, #0
-	bl func_02014238
+	bl SpriteList_AddAt
 	ldr r1, ov07_data_02106d5c @ =0x000004f4
 	str r0, [r5, r1]
 	bl func_02014e10
@@ -3051,7 +3051,7 @@ ov07_func_02106b40: @ 0x02106b40
 	ldr r0, [r0]
 	subs r2, r1, #3
 	movs r3, #0
-	bl func_02014238
+	bl SpriteList_AddAt
 	ldr r1, ov07_data_02106d68 @ =0x00000508
 	str r0, [r4, r1]
 	bl func_02014e10
@@ -3122,7 +3122,7 @@ ov07_func_02106b40: @ 0x02106b40
 	ldr r0, [r0]
 	subs r2, r1, #3
 	movs r3, #0
-	bl func_02014238
+	bl SpriteList_AddAt
 	ldr r1, ov07_data_02106d6c @ =0x0000051c
 	str r0, [r4, r1]
 	bl func_02014e10
@@ -3427,7 +3427,7 @@ ov07_func_02106f10: @ 0x02106f10
 	movs r1, #1
 	lsls r1, r1, #0x16
 	adds r4, r0, #0
-	bl func_02012f34
+	bl Sprite_SetFlags
 	adds r0, r4, #0
 	add sp, #0xc
 	pop {r3, r4, pc}
@@ -3444,7 +3444,7 @@ ov07_func_02106f58: @ 0x02106f58
 	ldr r0, [r0]
 	ldr r2, ov07_data_02106f84 @ =0x0000061e
 	movs r3, #1
-	bl func_020140e0
+	bl SpriteList_Add
 	movs r1, #2
 	lsls r1, r1, #0xc
 	adds r2, r1, #0
@@ -4307,7 +4307,7 @@ ov07_data_02107424: @ 0x02107424
 	lsls r1, r1, #4
 	ldr r0, [r0]
 	adds r2, r1, #1
-	bl func_02014238
+	bl SpriteList_AddAt
 	movs r1, #0x17
 	lsls r1, r1, #6
 	str r0, [r4, r1]
@@ -4702,7 +4702,7 @@ ov07_func_02107948: @ 0x02107948
 	ldr r0, [r0]
 	subs r2, r1, #4
 	movs r3, #0x6c
-	bl func_02014238
+	bl SpriteList_AddAt
 	ldr r1, ov07_data_02107ad0 @ =0x00000544
 	movs r3, #0x80
 	str r0, [r4, r1]
@@ -4714,7 +4714,7 @@ ov07_func_02107948: @ 0x02107948
 	ldr r0, ov07_data_02107ac8 @ =0x027e0bb0
 	subs r2, r1, #3
 	ldr r0, [r0]
-	bl func_02014238
+	bl SpriteList_AddAt
 	ldr r1, ov07_data_02107ad8 @ =0x00000548
 	movs r3, #0x94
 	str r0, [r4, r1]
@@ -4727,7 +4727,7 @@ ov07_func_02107948: @ 0x02107948
 	ldr r1, ov07_data_02107acc @ =0x00000b3d
 	ldr r0, [r0]
 	subs r2, r1, #2
-	bl func_02014238
+	bl SpriteList_AddAt
 	ldr r1, ov07_data_02107adc @ =0x0000054c
 	str r0, [r4, r1]
 	adds r0, r1, #0
@@ -4771,7 +4771,7 @@ ov07_func_02107948: @ 0x02107948
 	lsls r1, r1, #6
 	ldr r0, [r0]
 	subs r2, r1, #4
-	bl func_02014238
+	bl SpriteList_AddAt
 	movs r2, #0x55
 	lsls r2, r2, #4
 	str r0, [r4, r2]
@@ -4792,7 +4792,7 @@ ov07_func_02107948: @ 0x02107948
 	lsls r1, r1, #6
 	ldr r0, [r0]
 	subs r2, r1, #4
-	bl func_02014238
+	bl SpriteList_AddAt
 	ldr r2, ov07_data_02107af0 @ =0x00000554
 	movs r1, #2
 	str r0, [r4, r2]
@@ -4813,7 +4813,7 @@ ov07_func_02107948: @ 0x02107948
 	lsls r1, r1, #6
 	ldr r0, [r0]
 	subs r2, r1, #4
-	bl func_02014238
+	bl SpriteList_AddAt
 	ldr r1, ov07_data_02107af4 @ =0x00000558
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
@@ -4846,7 +4846,7 @@ ov07_func_02107948: @ 0x02107948
 	ldr r0, [r0]
 	subs r2, r1, #3
 	movs r3, #0xbb
-	bl func_02014238
+	bl SpriteList_AddAt
 	ldr r1, ov07_data_02107afc @ =0x00000568
 	movs r3, #0x45
 	str r0, [r4, r1]
@@ -4859,7 +4859,7 @@ ov07_func_02107948: @ 0x02107948
 	ldr r1, ov07_data_02107b00 @ =0x00000b3e
 	ldr r0, [r0]
 	subs r2, r1, #2
-	bl func_02014238
+	bl SpriteList_AddAt
 	ldr r1, ov07_data_02107b04 @ =0x0000056c
 	movs r2, #0
 	str r0, [r4, r1]
@@ -5688,7 +5688,7 @@ ov07_func_02107fe8: @ 0x02107fe8
 	ldr r2, ov07_data_02108254 @ =0x000009c7
 	ldr r0, [r0]
 	adds r1, r7, #0
-	bl func_02014238
+	bl SpriteList_AddAt
 	adds r1, r5, #0
 	adds r1, #0x94
 	ldr r2, [r1]
@@ -5803,7 +5803,7 @@ ov07_func_02107fe8: @ 0x02107fe8
 	movs r1, #1
 	ldr r0, [r0]
 	lsls r1, r1, #0x16
-	bl func_02012f34
+	bl Sprite_SetFlags
 	adds r0, r5, #0
 	adds r0, #0x98
 	ldr r0, [r0]
@@ -5824,7 +5824,7 @@ ov07_func_02107fe8: @ 0x02107fe8
 	ldr r0, [r0]
 	ldr r3, [r3]
 	subs r2, r1, #2
-	bl func_02014238
+	bl SpriteList_AddAt
 	adds r1, r5, #0
 	adds r1, #0x9c
 	str r0, [r1]
@@ -6063,7 +6063,7 @@ ov07_func_021082dc: @ 0x021082dc
 	str r3, [r4, #0x38]
 	ldr r0, [r0]
 	subs r2, r1, #2
-	bl func_020140e0
+	bl SpriteList_Add
 	adds r1, r4, #0
 	adds r1, #0x8c
 	str r0, [r1]

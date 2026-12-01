@@ -339,3 +339,21 @@
 0x01ffb0b8 Object_GetPositionXYZ  # (obj, &x, &y, &z)
 0x01ffb160 Math_Lerp              # (a, b, t): a + (b - a) * t
 0x01ffb174 VEC_Lerp               # (a, b, out, t)
+# batch: network session interface (global at 0x027E0080; NULL in single player)
+0x02009308 Net_SetSession
+0x02009314 Net_GetSession
+0x01ffb060 Net_IsConnected        # session && session->vfunc 0x10
+0x01ffb07c Net_GetLocalPlayerId   # connected ? session->vfunc 0x20 : 0; compared with each racer's owner id
+0x01ffb09c Net_GetLocalPlayerIdUnchecked
+0x02009b8c WifiSession_Ctor       # vtable 0x020934F8; methods build the 'game_mtype = DKR' matchmaking filter
+# batch: 2D sprites (0x44-byte nodes, vtable 0x02093A9C)
+0x02012c9c Sprite_Ctor
+0x02012ee8 Sprite_SetAsset        # (spr, id): +0x2C id, +0x18 data; data byte 3 = 1 (animation set) sets flag 0x20
+0x02012f34 Sprite_SetFlags        # flags at +0x3C; any change sets 0x4000 (dirty)
+0x02012f68 Sprite_ClearFlags
+0x02012f54 Sprite_SetScreen       # +0x28, 1 = sub screen
+0x020140e0 SpriteList_Add         # (list, asset id, ?, screen): new sprite + VRAM from pool 4/5
+0x02014238 SpriteList_AddAt       # SpriteList_Add, then position (x, y) in pixels
+0x0201442c SpriteList_Link
+0x020154f0 Sprite_GetAssetData    # Asset_Get unless id == -1
+0x02017dcc VramPool_Alloc         # (pool, size) via the pool's allocator vtable

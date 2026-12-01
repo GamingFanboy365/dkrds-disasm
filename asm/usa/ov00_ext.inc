@@ -11,9 +11,9 @@
 	.type func_01ff9a6c, %function
 	.set func_01ff9dc0, 0x01ff9dc0
 	.type func_01ff9dc0, %function
-	.thumb_set func_01ffb060, 0x01ffb061
-	.thumb_set func_01ffb07c, 0x01ffb07d
-	.thumb_set func_01ffb09c, 0x01ffb09d
+	.thumb_set Net_IsConnected, 0x01ffb061
+	.thumb_set Net_GetLocalPlayerId, 0x01ffb07d
+	.thumb_set Net_GetLocalPlayerIdUnchecked, 0x01ffb09d
 	.thumb_set Object_SetPosition, 0x01ffb0b1
 	.thumb_set func_01ffb0cc, 0x01ffb0cd
 	.thumb_set Object_SetScale, 0x01ffb101
@@ -238,8 +238,8 @@
 	.thumb_set ModelInstance_DrawAnimated, 0x02012039
 	.thumb_set func_020120c4, 0x020120c5
 	.thumb_set func_02012f24, 0x02012f25
-	.thumb_set func_02012f34, 0x02012f35
-	.thumb_set func_02012f68, 0x02012f69
+	.thumb_set Sprite_SetFlags, 0x02012f35
+	.thumb_set Sprite_ClearFlags, 0x02012f69
 	.thumb_set func_02012f84, 0x02012f85
 	.thumb_set func_02012fb4, 0x02012fb5
 	.thumb_set func_02012fe8, 0x02012fe9
@@ -253,7 +253,7 @@
 	.thumb_set func_02013f4c, 0x02013f4d
 	.thumb_set func_02013f8c, 0x02013f8d
 	.thumb_set func_02013fd0, 0x02013fd1
-	.thumb_set func_02014238, 0x02014239
+	.thumb_set SpriteList_AddAt, 0x02014239
 	.thumb_set func_02014274, 0x02014275
 	.thumb_set func_020143b8, 0x020143b9
 	.thumb_set func_02014970, 0x02014971

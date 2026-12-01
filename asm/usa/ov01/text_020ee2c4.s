@@ -2846,7 +2846,7 @@ ov01_func_020ef900: @ 0x020ef900
 	ldr r3, [r4, #0x20]
 	adds r0, #0x48
 	movs r1, #7
-	bl func_02014238
+	bl SpriteList_AddAt
 	str r0, [r4, #0x54]
 	add sp, #8
 	pop {r4, pc}

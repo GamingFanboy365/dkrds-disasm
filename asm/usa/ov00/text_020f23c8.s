@@ -154,7 +154,7 @@ ov00_func_020f24c4: @ 0x020f24c4
 	ldr r3, [sp, #0x14]
 	ldr r0, [r0]
 	adds r2, r1, #1
-	bl func_02014238
+	bl SpriteList_AddAt
 	movs r2, #0x97
 	lsls r2, r2, #2
 	str r0, [r4, r2]
@@ -565,7 +565,7 @@ ov00_func_020f27c8: @ 0x020f27c8
 	ldr r3, [r4, #0x74]
 	ldr r0, [r0]
 	adds r2, r1, #1
-	bl func_02014238
+	bl SpriteList_AddAt
 	str r0, [r4, #0x6c]
 	add sp, #8
 	pop {r4, pc}
@@ -4855,7 +4855,7 @@ ov00_func_020f45fc: @ 0x020f45fc
 	movs r0, #0x14
 	str r0, [sp, #0x24]
 .Lov00_020f480c:
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov00_020f4826
 	bl func_02009484
@@ -4879,7 +4879,7 @@ ov00_func_020f45fc: @ 0x020f45fc
 	movs r1, #1
 	blx Math_Wrap
 	str r0, [sp, #0x90]
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov00_020f4858
 	ldr r0, ov00_data_020f49bc @ =0x020d19ec
@@ -8328,7 +8328,7 @@ ov00_func_020f6278: @ 0x020f6278
 	ldr r3, [sp, #8]
 	ldr r0, [r0]
 	adds r2, r1, #1
-	bl func_02014238
+	bl SpriteList_AddAt
 	movs r1, #0x61
 	lsls r1, r1, #2
 	str r0, [r5, r1]

@@ -2509,8 +2509,8 @@ func_020092f4: @ 0x020092f4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02009308
-func_02009308: @ 0x02009308
+	thumb_func_start Net_SetSession
+Net_SetSession: @ 0x02009308
 	ldr r1, data_02009310 @ =0x027e0080
 	str r0, [r1]
 	bx lr
@@ -2518,8 +2518,8 @@ func_02009308: @ 0x02009308
 data_02009310: @ 0x02009310
 	.word 0x027e0080
 
-	thumb_func_start func_02009314
-func_02009314: @ 0x02009314
+	thumb_func_start Net_GetSession
+Net_GetSession: @ 0x02009314
 	ldr r0, data_0200931c @ =0x027e0080
 	ldr r0, [r0]
 	bx lr
@@ -2597,7 +2597,7 @@ data_02009384: @ 0x02009384
 	thumb_func_start func_02009388
 func_02009388: @ 0x02009388
 	push {r3, lr}
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L0200939e
 	ldr r0, data_020093a4 @ =0x027e0080
@@ -2616,7 +2616,7 @@ data_020093a4: @ 0x020093a4
 	thumb_func_start func_020093a8
 func_020093a8: @ 0x020093a8
 	push {r3, lr}
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L020093be
 	ldr r0, data_020093c4 @ =0x027e0080
@@ -2635,7 +2635,7 @@ data_020093c4: @ 0x020093c4
 	thumb_func_start func_020093c8
 func_020093c8: @ 0x020093c8
 	push {r3, lr}
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L020093de
 	ldr r0, data_020093e4 @ =0x027e0080
@@ -2967,7 +2967,7 @@ data_020095d0: @ 0x020095d0
 	thumb_func_start func_020095d4
 func_020095d4: @ 0x020095d4
 	push {r3, lr}
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L020095ea
 	ldr r0, data_020095f0 @ =0x027e0080
@@ -2986,11 +2986,11 @@ data_020095f0: @ 0x020095f0
 	thumb_func_start func_020095f4
 func_020095f4: @ 0x020095f4
 	push {r3, lr}
-	bl func_02009314
+	bl Net_GetSession
 	ldr r1, data_0200965c @ =0x0209e354
 	str r0, [r1]
 	ldr r0, data_02009660 @ =0x0209e2d8
-	bl func_02009308
+	bl Net_SetSession
 	movs r0, #1
 	bl func_02009a5c
 	movs r1, #0
@@ -3080,7 +3080,7 @@ func_02009694: @ 0x02009694
 	bl func_0207ae2c
 	ldr r0, data_020096dc @ =0x0209e354
 	ldr r0, [r0]
-	bl func_02009308
+	bl Net_SetSession
 	movs r0, #0
 	bl func_02009a5c
 	ldr r0, data_020096d8 @ =0x0209e2d4
@@ -3693,7 +3693,7 @@ func_02009b04: @ 0x02009b04
 	ldr r1, data_02009b68 @ =0x0200adb9
 	blx sym_0212c284
 	ldr r0, data_02009b6c @ =0x0209e360
-	bl func_02009308
+	bl Net_SetSession
 	movs r7, #1
 	movs r5, #0
 	movs r6, #7
@@ -3754,8 +3754,8 @@ func_02009b80: @ 0x02009b80
 data_02009b88: @ 0x02009b88
 	.word 0x020a0be0
 
-	thumb_func_start func_02009b8c
-func_02009b8c: @ 0x02009b8c
+	thumb_func_start WifiSession_Ctor
+WifiSession_Ctor: @ 0x02009b8c
 	ldr r1, data_02009b98 @ =0x020934f8
 	movs r2, #0
 	str r1, [r0]
@@ -3797,7 +3797,7 @@ func_02009ba4: @ 0x02009ba4
 	movs r0, #0
 	bl func_0201fcc4
 	movs r0, #0
-	bl func_02009308
+	bl Net_SetSession
 	movs r0, #0
 	bl func_0200add0
 	pop {r3, r4, r5, r6, r7, pc}
@@ -6033,7 +6033,7 @@ func_0200acd8: @ 0x0200acd8
 	ldr r0, [r0, #0x38]
 	adds r1, #2
 	bl func_02009458
-	bl func_01ffb09c
+	bl Net_GetLocalPlayerIdUnchecked
 	movs r1, #2
 	add r2, sp, #0
 	strb r1, [r2]
@@ -6572,7 +6572,7 @@ func_0200b0cc: @ 0x0200b0cc
 	ldr r0, data_0200b0f8 @ =0x02093630
 	strb r4, [r0, #0x18]
 	ldr r0, data_0200b0fc @ =0x020a0c6c
-	bl func_02009308
+	bl Net_SetSession
 	movs r0, #1
 	bl func_0200b924
 	pop {r4, pc}
@@ -7457,7 +7457,7 @@ func_0200b94c: @ 0x0200b94c
 	cmp r0, #0
 	bne .L0200b95c
 	ldr r0, data_0200b984 @ =0x020a0c80
-	bl func_02009308
+	bl Net_SetSession
 .L0200b95c:
 	ldr r0, data_0200b988 @ =0x020a0ca0
 	ldr r2, data_0200b98c @ =0x000020cc

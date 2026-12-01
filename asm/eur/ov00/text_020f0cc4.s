@@ -232,7 +232,7 @@ ov00_func_020f0d00: @ 0x020f0d00
 	subs3 r0, r0, 1
 	cmp r1, r0
 	bne .Lov00_020f0ea8
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r4, r0
 	bne .Lov00_020f0ebc
 .Lov00_020f0ea8:
@@ -290,7 +290,7 @@ ov00_func_020f0d00: @ 0x020f0d00
 	cmp r4, #8
 	blt .Lov00_020f0e56
 	bl func_0204f8a8
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov00_020f0f50
 	ldr r5, ov00_data_020f0f78 @ =0x027e0c48
@@ -301,7 +301,7 @@ ov00_func_020f0d00: @ 0x020f0d00
 	ldr r0, [r5]
 	cmp r0, #0
 	beq .Lov00_020f0f46
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r4, r0
 	beq .Lov00_020f0f46
 	adds r0, r4, #0
@@ -517,7 +517,7 @@ ov00_data_020f10cc: @ 0x020f10cc
 ov00_func_020f10d0: @ 0x020f10d0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	str r0, [sp, #4]
 	cmp r0, #8
 	bne .Lov00_020f10e0
@@ -619,7 +619,7 @@ ov00_func_020f10d0: @ 0x020f10d0
 	cmp r0, #0
 	beq .Lov00_020f11e4
 	ldr r6, [r0, #0x10]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r6, r0
 	bne .Lov00_020f11b4
 	ldr r0, [r5]
@@ -957,14 +957,14 @@ ov00_func_020f1380: @ 0x020f1380
 	str r0, [r5, #0x2c]
 	movs r0, #3
 	str r0, [r5, #0x28]
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov00_020f142c
 	adds r0, r4, #0
 	bl func_020094c0
 	cmp r0, #0
 	beq .Lov00_020f142c
-	bl func_01ffb09c
+	bl Net_GetLocalPlayerIdUnchecked
 	cmp r4, r0
 	bne .Lov00_020f1428
 	movs r0, #1
@@ -980,7 +980,7 @@ ov00_func_020f1380: @ 0x020f1380
 	ldr r0, [r5, #0x2c]
 	cmp r0, #0
 	beq .Lov00_020f1532
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov00_020f147a
 	ldr r1, ov00_data_020f1584 @ =0x000007ac
@@ -1129,7 +1129,7 @@ ov00_func_020f1380: @ 0x020f1380
 	bge .Lov00_020f155a
 	b .Lov00_020f13fa
 .Lov00_020f155a:
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	movs r1, #0x48
 	muls r1, r0, r1
 	ldr r0, ov00_data_020f1594 @ =0x020d3bd4
@@ -1227,7 +1227,7 @@ ov00_func_020f15c4: @ 0x020f15c4
 	ldr r0, [r5, r0]
 	cmp r0, #0x28
 	bgt .Lov00_020f1668
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	bl Object_NewHandle
 	adds r6, r0, #0
 	adds r0, r5, #0
@@ -1456,7 +1456,7 @@ ov00_func_020f1704: @ 0x020f1704
 	str r0, [r5, r1]
 	cmp r4, #8
 	ble .Lov00_020f17de
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	movs r1, #0x79
 	lsls r1, r1, #4
 	str r0, [r5, r1]
@@ -1490,7 +1490,7 @@ ov00_func_020f1704: @ 0x020f1704
 	ldr r0, [sp, #0xc]
 	cmp r1, r0
 	beq .Lov00_020f188a
-	bl func_01ffb09c
+	bl Net_GetLocalPlayerIdUnchecked
 	movs r1, #0x25
 	add r2, sp, #0x10
 	strb r1, [r2, #3]
@@ -1519,7 +1519,7 @@ ov00_func_020f1704: @ 0x020f1704
 	movs r0, #0x79
 	lsls r0, r0, #4
 	ldr r4, [r5, r0]
-	bl func_01ffb09c
+	bl Net_GetLocalPlayerIdUnchecked
 	movs r1, #0x25
 	add r2, sp, #0x10
 	strb r1, [r2]
@@ -1970,7 +1970,7 @@ ov00_func_020f1c20: @ 0x020f1c20
 	ldr r1, ov00_data_020f1d78 @ =0x00000748
 	ldr r1, [r2, r1]
 	bl ov00_func_020f9320
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r4, r0
 	bne .Lov00_020f1c62
 	movs r1, #1
@@ -2005,7 +2005,7 @@ ov00_func_020f1c20: @ 0x020f1c20
 	movs r2, #5
 	adds r3, r6, #0
 	bl func_02056f20
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r4, r0
 	bne .Lov00_020f1cb0
 	movs r1, #0
@@ -2029,7 +2029,7 @@ ov00_func_020f1c20: @ 0x020f1c20
 	ldrb r0, [r5, r0]
 	cmp r0, #0
 	bne .Lov00_020f1d6c
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f1d70 @ =0x027e0c48
 	lsls r1, r4, #2
@@ -4075,7 +4075,7 @@ ov00_func_020f305c: @ 0x020f305c
 	blt .Lov00_020f3310
 	ldr r0, [r4, r1]
 	movs r1, #4
-	bl func_02012f30
+	bl Sprite_SetFlags
 .Lov00_020f3310:
 	ldr r0, [r4, #0x28]
 	movs r1, #0xa
@@ -4112,7 +4112,7 @@ ov00_func_020f305c: @ 0x020f305c
 	blt .Lov00_020f335e
 	ldr r0, [r4, r1]
 	movs r1, #4
-	bl func_02012f30
+	bl Sprite_SetFlags
 .Lov00_020f335e:
 	movs r0, #0xa7
 	str r0, [sp]
@@ -4131,7 +4131,7 @@ ov00_func_020f305c: @ 0x020f305c
 	bne .Lov00_020f3386
 	ldr r0, [r4, r1]
 	movs r1, #4
-	bl func_02012f30
+	bl Sprite_SetFlags
 .Lov00_020f3386:
 	ldr r0, ov00_data_020f3404 @ =0x00000719
 	movs r1, #1
@@ -7359,7 +7359,7 @@ ov00_func_020f4c88: @ 0x020f4c88
 	subs r0, r1, #4
 	ldr r0, [r4, r0]
 	movs r1, #0x40
-	bl func_02012f64
+	bl Sprite_ClearFlags
 	movs r2, #0x99
 	lsls r2, r2, #2
 	ldr r0, [r4, r2]
@@ -7378,7 +7378,7 @@ ov00_func_020f4c88: @ 0x020f4c88
 	subs r0, r1, #4
 	ldr r0, [r4, r0]
 	movs r1, #0x40
-	bl func_02012f30
+	bl Sprite_SetFlags
 .Lov00_020f4ce4:
 	movs r0, #0x99
 	lsls r0, r0, #2

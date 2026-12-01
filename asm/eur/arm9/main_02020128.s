@@ -6467,7 +6467,7 @@ func_020231c0: @ 0x020231c0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	bne .L02023236
 	ldr r1, [r5, #0x14]

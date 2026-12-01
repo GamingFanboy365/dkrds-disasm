@@ -881,7 +881,7 @@ func_02058f40: @ 0x02058f40
 	str r1, [sp, #4]
 	ldr r1, [r4, #8]
 	ldr r2, [r4, #0xc]
-	bl func_02014238
+	bl SpriteList_AddAt
 	movs r1, #2
 	str r0, [r4, #4]
 	bl func_02012f84

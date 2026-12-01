@@ -5792,7 +5792,7 @@ func_0205f7dc: @ 0x0205f7dc
 	ble .L0205f860
 	subs r0, #0x14
 	ldr r4, [r5, r0]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, data_0205f868 @ =0x027e0c48
 	cmp r4, #0

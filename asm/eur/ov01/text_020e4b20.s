@@ -648,7 +648,7 @@ ov01_data_020e4f34: @ 0x020e4f34
 	bl func_02040094
 	cmp r0, #0
 	beq .Lov01_020e50cc
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	bl Object_NewHandle
 	adds r2, r0, #0
 	ldr r0, ov01_data_020e5148 @ =0x027e0ba4

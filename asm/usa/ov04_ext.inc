@@ -45,14 +45,14 @@
 	.thumb_set ObjectManager_DeleteAll, 0x0200ef59
 	.thumb_set func_02011dfc, 0x02011dfd
 	.thumb_set func_02011e14, 0x02011e15
-	.thumb_set func_02012f34, 0x02012f35
-	.thumb_set func_02012f68, 0x02012f69
+	.thumb_set Sprite_SetFlags, 0x02012f35
+	.thumb_set Sprite_ClearFlags, 0x02012f69
 	.thumb_set func_02013ee0, 0x02013ee1
 	.thumb_set func_02013eec, 0x02013eed
 	.thumb_set func_02013efc, 0x02013efd
 	.thumb_set func_02013f8c, 0x02013f8d
 	.thumb_set func_02013fb4, 0x02013fb5
-	.thumb_set func_02014238, 0x02014239
+	.thumb_set SpriteList_AddAt, 0x02014239
 	.thumb_set func_0201495c, 0x0201495d
 	.thumb_set func_02014970, 0x02014971
 	.thumb_set func_02014abc, 0x02014abd

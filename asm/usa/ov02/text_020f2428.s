@@ -1403,7 +1403,7 @@ ov02_func_020f2f40: @ 0x020f2f40
 	adds r4, r0, #0
 	ldr r0, ov02_data_020f2fcc @ =0x021006d4
 	str r0, [r4]
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f2f74
 	ldr r0, ov02_data_020f2fd0 @ =0x027e0bbc
@@ -1483,7 +1483,7 @@ ov02_func_020f2fec: @ 0x020f2fec
 	adds r4, r0, #0
 	ldr r0, ov02_data_020f307c @ =0x021006d4
 	str r0, [r4]
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f3020
 	ldr r0, ov02_data_020f3080 @ =0x027e0bbc
@@ -1598,7 +1598,7 @@ ov02_func_020f309c: @ 0x020f309c
 	subs r1, #0x48
 	bics r2, r0
 	strb r2, [r5, r1]
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	bne .Lov02_020f3130
 	ldr r0, ov02_data_020f339c @ =0x020d14bc
@@ -1717,7 +1717,7 @@ ov02_func_020f309c: @ 0x020f309c
 	adds r0, r5, #0
 	lsls r1, r1, #0xa
 	bl ov02_func_020f45d4
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	bne .Lov02_020f322e
 	ldr r0, ov02_data_020f33a4 @ =0x00001434
@@ -1792,7 +1792,7 @@ ov02_func_020f309c: @ 0x020f309c
 .Lov02_020f327c:
 	ldr r1, ov02_data_020f33c8 @ =0x00001438
 	str r0, [r5, r1]
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f32b2
 	ldr r0, ov02_data_020f33cc @ =0x027e0bbc
@@ -1814,7 +1814,7 @@ ov02_func_020f309c: @ 0x020f309c
 	adds r3, r5, #0
 	bl func_0200d4b4
 .Lov02_020f32b2:
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f32ce
 	ldr r1, ov02_data_020f33dc @ =0x00000546
@@ -1864,10 +1864,10 @@ ov02_func_020f309c: @ 0x020f309c
 	str r4, [r2, #4]
 	str r1, [r0]
 .Lov02_020f331e:
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f3336
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f3366
 	ldr r0, ov02_data_020f33f8 @ =0x027e0b98
@@ -2033,7 +2033,7 @@ ov02_func_020f3404: @ 0x020f3404
 	ldr r0, [r0]
 	adds r2, r1, #3
 	movs r3, #1
-	bl func_020140e0
+	bl SpriteList_Add
 	movs r1, #0x16
 	lsls r1, r1, #6
 	str r0, [r5, r1]
@@ -2057,7 +2057,7 @@ ov02_func_020f3404: @ 0x020f3404
 	lsls r0, r0, #6
 	ldr r0, [r5, r0]
 	movs r1, #4
-	bl func_02012f34
+	bl Sprite_SetFlags
 	movs r0, #0x89
 	str r0, [sp]
 	movs r0, #0x4b
@@ -2110,7 +2110,7 @@ ov02_func_020f3404: @ 0x020f3404
 	ldr r0, [r0]
 	adds r2, r1, #3
 	movs r3, #1
-	bl func_020140e0
+	bl SpriteList_Add
 	ldr r1, ov02_data_020f370c @ =0x0000057c
 	movs r2, #0x97
 	str r0, [r5, r1]
@@ -2131,7 +2131,7 @@ ov02_func_020f3404: @ 0x020f3404
 	ldr r0, ov02_data_020f370c @ =0x0000057c
 	movs r1, #4
 	ldr r0, [r5, r0]
-	bl func_02012f34
+	bl Sprite_SetFlags
 	movs r0, #0x4d
 	str r0, [sp]
 	ldr r0, ov02_data_020f3714 @ =0x000004d4
@@ -2179,7 +2179,7 @@ ov02_func_020f3404: @ 0x020f3404
 	ldr r0, [r0]
 	adds r2, r1, #1
 	movs r3, #1
-	bl func_020140e0
+	bl SpriteList_Add
 	ldr r1, ov02_data_020f3718 @ =0x00000584
 	movs r2, #0x97
 	str r0, [r5, r1]
@@ -2200,7 +2200,7 @@ ov02_func_020f3404: @ 0x020f3404
 	ldr r0, ov02_data_020f3718 @ =0x00000584
 	movs r1, #4
 	ldr r0, [r5, r0]
-	bl func_02012f34
+	bl Sprite_SetFlags
 	movs r0, #0xae
 	str r0, [sp]
 	movs r0, #0x15
@@ -2251,7 +2251,7 @@ ov02_func_020f3404: @ 0x020f3404
 	ldr r0, [r0]
 	adds r2, r1, #3
 	movs r3, #1
-	bl func_020140e0
+	bl SpriteList_Add
 	ldr r1, ov02_data_020f3720 @ =0x00000578
 	movs r2, #0x98
 	str r0, [r5, r1]
@@ -2272,13 +2272,13 @@ ov02_func_020f3404: @ 0x020f3404
 	ldr r0, ov02_data_020f3720 @ =0x00000578
 	movs r1, #4
 	ldr r0, [r5, r0]
-	bl func_02012f34
+	bl Sprite_SetFlags
 	ldr r0, ov02_data_020f3704 @ =0x027e0bb0
 	ldr r1, ov02_data_020f3728 @ =0x00000f9c
 	ldr r0, [r0]
 	adds r2, r1, #1
 	movs r3, #1
-	bl func_020140e0
+	bl SpriteList_Add
 	ldr r1, ov02_data_020f372c @ =0x00000574
 	movs r2, #0x97
 	str r0, [r5, r1]
@@ -2290,7 +2290,7 @@ ov02_func_020f3404: @ 0x020f3404
 	ldr r0, ov02_data_020f372c @ =0x00000574
 	movs r1, #4
 	ldr r0, [r5, r0]
-	bl func_02012f34
+	bl Sprite_SetFlags
 	ldr r1, ov02_data_020f3730 @ =0x00001424
 	adds r0, r5, #0
 	ldr r1, [r5, r1]
@@ -2654,7 +2654,7 @@ ov02_func_020f373c: @ 0x020f373c
 	bl ov02_func_020f3c7c
 	adds r0, r4, #0
 	bl ov02_func_020f4628
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f39d0
 	bl func_02009350
@@ -2847,7 +2847,7 @@ ov02_data_020f3aa8: @ 0x020f3aa8
 ov02_func_020f3aac: @ 0x020f3aac
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f3b16
 	ldr r0, ov02_data_020f3b18 @ =0x00000594
@@ -2863,7 +2863,7 @@ ov02_func_020f3aac: @ 0x020f3aac
 	ldr r0, [r0]
 	adds r2, r1, #3
 	movs r3, #0
-	bl func_020140e0
+	bl SpriteList_Add
 	b .Lov02_020f3ae6
 .Lov02_020f3ad8:
 	ldr r0, ov02_data_020f3b20 @ =0x027e0bb0
@@ -2871,7 +2871,7 @@ ov02_func_020f3aac: @ 0x020f3aac
 	ldr r0, [r0]
 	subs r2, r1, #2
 	movs r3, #0
-	bl func_020140e0
+	bl SpriteList_Add
 .Lov02_020f3ae6:
 	ldr r1, ov02_data_020f3b18 @ =0x00000594
 	movs r2, #0xb6
@@ -2922,7 +2922,7 @@ ov02_data_020f3b34: @ 0x020f3b34
 ov02_func_020f3b38: @ 0x020f3b38
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f3c1e
 	ldr r0, ov02_data_020f3c20 @ =0x00001421
@@ -3024,13 +3024,13 @@ ov02_func_020f3b38: @ 0x020f3b38
 	adds r0, r1, #4
 	ldr r0, [r5, r0]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	pop {r4, r5, r6, pc}
 .Lov02_020f3c14:
 	ldr r0, ov02_data_020f3c30 @ =0x0000144c
 	movs r1, #0x40
 	ldr r0, [r5, r0]
-	bl func_02012f68
+	bl Sprite_ClearFlags
 .Lov02_020f3c1e:
 	pop {r4, r5, r6, pc}
 ov02_data_020f3c20: @ 0x020f3c20
@@ -4597,10 +4597,10 @@ ov02_func_020f4778: @ 0x020f4778
 	ldr r0, ov02_data_020f48fc @ =0x00001454
 	movs r1, #1
 	strb r1, [r4, r0]
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f47d0
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	bl func_0205a4b8
 	ldr r1, ov02_data_020f4900 @ =0x00001444
 	strb r0, [r4, r1]
@@ -5181,7 +5181,7 @@ ov02_func_020f4c04: @ 0x020f4c04
 	ldrb r0, [r5, r1]
 	cmp r0, #0
 	beq .Lov02_020f4c64
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f4c64
 	bl func_020093a8
@@ -5225,7 +5225,7 @@ ov02_func_020f4c04: @ 0x020f4c04
 	bl func_0200933c
 	b .Lov02_020f4cbe
 .Lov02_020f4ca0:
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f4cb8
 	ldr r0, ov02_data_020f4d2c @ =0x027e0b9c
@@ -5374,7 +5374,7 @@ ov02_func_020f4d38: @ 0x020f4d38
 	str r1, [r0]
 	ldr r0, ov02_data_020f4f44 @ =0x020d127c
 	strb r1, [r0, #0x1c]
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f4e64
 	ldr r0, ov02_data_020f4f48 @ =0x00001444
@@ -5448,7 +5448,7 @@ ov02_func_020f4d38: @ 0x020f4d38
 	movs r2, #0x16
 	bl func_0200d2ec
 .Lov02_020f4e64:
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	bne .Lov02_020f4e88
 	ldr r0, ov02_data_020f4f44 @ =0x020d127c
@@ -5467,7 +5467,7 @@ ov02_func_020f4d38: @ 0x020f4d38
 	cmp r1, #8
 	blo .Lov02_020f4e7e
 .Lov02_020f4e88:
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f4e9a
 	bl func_0205a4e8
@@ -5613,7 +5613,7 @@ ov02_func_020f4f7c: @ 0x020f4f7c
 	movs r1, #1
 	lsls r1, r1, #0x16
 	adds r5, r0, #0
-	bl func_02012f34
+	bl Sprite_SetFlags
 	adds r0, r4, #0
 	bl Heap_Free
 	adds r0, r5, #0
@@ -5725,7 +5725,7 @@ ov02_func_020f5068: @ 0x020f5068
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl ov02_func_020f4fc4
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f5116
 	ldr r0, ov02_data_020f5124 @ =0x00001444
@@ -6937,7 +6937,7 @@ ov02_func_020f5a54: @ 0x020f5a54
 	beq .Lov02_020f5aa8
 	movs r1, #0
 	strb r1, [r4, r0]
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f5a82
 	ldr r0, ov02_data_020f5b88 @ =0x00001444
@@ -7028,7 +7028,7 @@ ov02_func_020f5a54: @ 0x020f5a54
 	ldr r1, [r0]
 	ldr r0, ov02_data_020f5ba8 @ =0x00001470
 	str r1, [r4, r0]
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f5b56
 	ldr r0, ov02_data_020f5bac @ =0x00001454
@@ -7053,7 +7053,7 @@ ov02_func_020f5a54: @ 0x020f5a54
 	adds r0, r4, #0
 	bl ov02_func_020f6adc
 .Lov02_020f5b56:
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f5b7e
 	ldr r0, ov02_data_020f5ba4 @ =0x027e0bac
@@ -7137,7 +7137,7 @@ ov02_func_020f5be8: @ 0x020f5be8
 	ldrb r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov02_020f5c44
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f5c06
 	adds r0, r4, #0
@@ -7150,10 +7150,10 @@ ov02_func_020f5be8: @ 0x020f5be8
 	lsls r0, r0, #0x1f
 	lsrs r0, r0, #0x1f
 	bne .Lov02_020f5c3a
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f5c24
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	bl func_0205a4b8
 	cmp r0, #0
 	beq .Lov02_020f5c30
@@ -7264,10 +7264,10 @@ ov02_func_020f5ce0: @ 0x020f5ce0
 	lsls r0, r0, #0x1f
 	lsrs r0, r0, #0x1f
 	bne .Lov02_020f5d20
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020f5d0a
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	bl func_0205a4b8
 	cmp r0, #0
 	beq .Lov02_020f5d16
@@ -7417,7 +7417,7 @@ ov02_func_020f5dac: @ 0x020f5dac
 	adds r1, r2, #0
 	ldr r0, [r0]
 	subs r2, #0x53
-	bl func_020140e0
+	bl SpriteList_Add
 	ldr r1, ov02_data_020f5f5c @ =0x00000d74
 	movs r7, #0x14
 	ldr r1, [r5, r1]
@@ -7574,7 +7574,7 @@ ov02_func_020f5dac: @ 0x020f5dac
 	ldr r1, ov02_data_020f5f74 @ =0x0000137a
 	ldr r0, [r0]
 	adds r2, r1, #1
-	bl func_02014238
+	bl SpriteList_AddAt
 	movs r1, #0xd9
 	lsls r1, r1, #4
 	str r0, [r5, r1]
@@ -7861,7 +7861,7 @@ ov02_func_020f5f78: @ 0x020f5f78
 	lsrs r1, r1, #0x1f
 	beq .Lov02_020f618a
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 .Lov02_020f618a:
 	ldr r0, ov02_data_020f624c @ =0x00000d74
 	adds3 r6, r6, 1
@@ -7887,7 +7887,7 @@ ov02_func_020f5f78: @ 0x020f5f78
 	lsrs r1, r1, #0x1f
 	beq .Lov02_020f61fc
 	movs r1, #0x40
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	ldr r0, ov02_data_020f6258 @ =0x000005a8
 	ldr r1, [r5, r0]
 	movs r0, #0xda

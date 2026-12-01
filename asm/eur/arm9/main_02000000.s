@@ -957,7 +957,7 @@ func_0200161c: @ 0x0200161c
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	movs r1, #0x40
-	bl func_02012f30
+	bl Sprite_SetFlags
 	movs r0, #1
 	lsls r0, r0, #0x1a
 	movs r1, #0x1f

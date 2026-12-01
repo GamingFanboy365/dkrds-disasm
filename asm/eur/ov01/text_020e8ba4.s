@@ -102,20 +102,20 @@ ov01_func_020e8c38: @ 0x020e8c38
 	ldr r0, ov01_data_020e8d64 @ =0x00002fff
 	subs r1, #0x4a
 	strh r0, [r4, r1]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov01_data_020e8d68 @ =0x027e0c48
 	ldr r0, [r0, r1]
 	cmp r0, #0
 	beq .Lov01_020e8c98
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov01_data_020e8d68 @ =0x027e0c48
 	ldr r0, [r0, r1]
 	ldr r1, [r0]
 	ldr r1, [r1, #0x44]
 	blx r1
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov01_data_020e8d68 @ =0x027e0c48
 	movs r2, #1
@@ -1745,7 +1745,7 @@ ov01_func_020e98a8: @ 0x020e98a8
 	bl func_02020100
 	adds r6, r0, #0
 	beq .Lov01_020e9914
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	adds r3, r0, #0
 	adds r1, r4, #0
 	ldr r2, ov01_data_020e9954 @ =0x027e0bc8
@@ -1847,7 +1847,7 @@ ov01_func_020e9968: @ 0x020e9968
 	ldr r1, [r0]
 	ldr r0, ov01_data_020e9a9c @ =0x0000069d
 	strb r2, [r1, r0]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov01_data_020e9aa0 @ =0x027e0c48
 	movs r2, #0
@@ -4323,14 +4323,14 @@ ov01_func_020eaf40: @ 0x020eaf40
 	ldr r1, ov01_data_020eafac @ =0x00002fff
 	ldr r0, ov01_data_020eafb0 @ =0x00000262
 	strh r1, [r4, r0]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov01_data_020eafb4 @ =0x027e0c48
 	ldr r0, [r0, r1]
 	ldr r1, [r0]
 	ldr r1, [r1, #0x44]
 	blx r1
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov01_data_020eafb4 @ =0x027e0c48
 	movs r2, #1
@@ -5253,7 +5253,7 @@ ov01_func_020eb610: @ 0x020eb610
 	ldr r1, [r0]
 	ldr r0, ov01_data_020eb6b0 @ =0x0000069d
 	strb r2, [r1, r0]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r2, r0, #2
 	ldr r0, ov01_data_020eb6b4 @ =0x027e0c48
 	movs r1, #0

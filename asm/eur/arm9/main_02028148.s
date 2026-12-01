@@ -1364,7 +1364,7 @@ func_02028b44: @ 0x02028b44
 .L02028b60:
 	adds r0, r4, r2
 	blx r1
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, data_02028b94 @ =0x027e0c48
 	ldr r0, [r0, r1]
@@ -1502,13 +1502,13 @@ func_02028c04: @ 0x02028c04
 .L02028c66:
 	cmp r7, #0
 	beq .L02028d24
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L02028d1c
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r4, r0
 	bne .L02028d24
-	bl func_01ffb09c
+	bl Net_GetLocalPlayerIdUnchecked
 	adds r6, r0, #0
 	bl func_02009418
 	cmp r6, r0
@@ -1610,7 +1610,7 @@ func_02028d3c: @ 0x02028d3c
 	cmp r2, #0x10
 	bne .L02028e00
 	movs r6, #0
-	bl func_01ffb09c
+	bl Net_GetLocalPlayerIdUnchecked
 	adds r7, r0, #0
 	bl func_02009418
 	cmp r7, r0
@@ -1651,7 +1651,7 @@ func_02028d3c: @ 0x02028d3c
 	adds r0, r5, #0
 	lsrs r1, r1, #0x10
 	bl func_02028b98
-	bl func_01ffb09c
+	bl Net_GetLocalPlayerIdUnchecked
 	adds r6, r0, #0
 	bl func_02009418
 	cmp r6, r0
@@ -2652,7 +2652,7 @@ func_02029558: @ 0x02029558
 	sub sp, #0x40
 	adds r5, r0, #0
 	ldr r4, [r5, #0x10]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r4, r0
 	beq .L0202956a
 	b .L0202972a
@@ -3311,7 +3311,7 @@ func_02029a48: @ 0x02029a48
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r5, [r4, #0x10]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r5, r0
 	bne .L02029a5a
 	movs r3, #2
@@ -3412,7 +3412,7 @@ func_02029af4: @ 0x02029af4
 	cmp r0, #0
 	beq .L02029b84
 	ldr r6, [r5, #0x10]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r6, r0
 	bne .L02029b1e
 	ldr r0, data_02029e1c @ =0x020fc060
@@ -7255,7 +7255,7 @@ func_0202b858: @ 0x0202b858
 	cmp r0, #0x68
 	bne .L0202b87c
 	bne .L0202b8da
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r4, r0
 	bne .L0202b8da
 	ldr r0, data_0202b8dc @ =0x027e0c48

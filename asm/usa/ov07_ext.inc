@@ -23,16 +23,16 @@
 	.set Math_Clamp, 0x0200fec4
 	.type Math_Clamp, %function
 	.thumb_set Math_PointInRect, 0x020105ed
-	.thumb_set func_02012f34, 0x02012f35
+	.thumb_set Sprite_SetFlags, 0x02012f35
 	.thumb_set func_02012f84, 0x02012f85
 	.thumb_set func_02012fb4, 0x02012fb5
 	.thumb_set func_02013240, 0x02013241
 	.thumb_set func_0201354c, 0x0201354d
 	.thumb_set DeleteAndClear, 0x02013ec9
 	.thumb_set func_02013fd0, 0x02013fd1
-	.thumb_set func_020140e0, 0x020140e1
+	.thumb_set SpriteList_Add, 0x020140e1
 	.thumb_set func_02014184, 0x02014185
-	.thumb_set func_02014238, 0x02014239
+	.thumb_set SpriteList_AddAt, 0x02014239
 	.thumb_set func_020143b8, 0x020143b9
 	.thumb_set func_020148e8, 0x020148e9
 	.thumb_set func_02014970, 0x02014971

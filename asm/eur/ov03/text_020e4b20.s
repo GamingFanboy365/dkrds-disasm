@@ -772,7 +772,7 @@ ov03_data_020e4f6c: @ 0x020e4f6c
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl ov03_func_020e5e60
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	adds r1, r0, #0
 	ldr r0, ov03_data_020e5228 @ =0x027e0bd0
 	lsls r2, r1, #2
@@ -991,7 +991,7 @@ ov03_data_020e5314: @ 0x020e5314
 ov03_func_020e5318: @ 0x020e5318
 	push {r4, lr}
 	adds r4, r1, #0
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020e5330 @ =0x027e0c48
 	ldr r0, [r0, r1]
@@ -1442,7 +1442,7 @@ ov03_func_020e56c0: @ 0x020e56c0
 	bl ov03_func_020e662c
 	adds r0, r4, #0
 	bl ov03_func_020e6390
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020e5710 @ =0x027e0c48
 	ldr r0, [r0, r1]
@@ -2222,7 +2222,7 @@ ov03_func_020e5c40: @ 0x020e5c40
 	sub sp, #0x14
 	adds r6, r0, #0
 	str r1, [sp, #8]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	adds r7, r0, #0
 	movs r4, #0
 	ldr r0, ov03_data_020e5d94 @ =0x00000728
@@ -2732,7 +2732,7 @@ ov03_data_020e602c: @ 0x020e602c
 ov03_func_020e6030: @ 0x020e6030
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020e627c @ =0x027e0c48
 	ldr r4, [r0, r1]
@@ -3166,7 +3166,7 @@ ov03_data_020e638c: @ 0x020e638c
 ov03_func_020e6390: @ 0x020e6390
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020e6604 @ =0x027e0c48
 	ldr r4, [r0, r1]
@@ -4203,7 +4203,7 @@ ov03_func_020e6ad0: @ 0x020e6ad0
 	bl func_02020100
 	adds r5, r0, #0
 	beq .Lov03_020e6be0
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020e6ddc @ =0x027e0c48
 	ldr r3, ov03_data_020e6de0 @ =0x000001c3
@@ -4408,7 +4408,7 @@ ov03_func_020e6ad0: @ 0x020e6ad0
 	bl func_02014234
 	movs r1, #4
 	str r0, [r4, #0xc]
-	bl func_02012f30
+	bl Sprite_SetFlags
 	ldr r0, ov03_data_020e6e00 @ =0x00000728
 	ldr r0, [r5, r0]
 	cmp r0, #0
@@ -4497,7 +4497,7 @@ ov03_data_020e6e04: @ 0x020e6e04
 	bl func_02014234
 	str r0, [r4, #0xc]
 	movs r1, #4
-	bl func_02012f30
+	bl Sprite_SetFlags
 	ldr r1, [r5, #0x64]
 	movs r0, #2
 	tst r0, r1
@@ -4576,7 +4576,7 @@ ov03_data_020e6e04: @ 0x020e6e04
 	ldr r0, [r4, #0x24]
 	cmp r0, #0
 	beq .Lov03_020e6ec6
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020e7154 @ =0x027e0c48
 	ldr r0, [r0, r1]
@@ -4623,7 +4623,7 @@ ov03_data_020e6e04: @ 0x020e6e04
 	asrs r1, r0, #0x1f
 	str r0, [r4, #0x2c]
 	str r1, [r4, #0x30]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020e7154 @ =0x027e0c48
 	ldr r3, [r4, #0x2c]
@@ -4671,7 +4671,7 @@ ov03_func_020e6f40: @ 0x020e6f40
 	cmp r0, #2
 	bne .Lov03_020e6fd6
 	movs r6, #0
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	ldr r0, ov03_data_020e7158 @ =0x00000728
 	ldr r0, [r5, r0]
 	ldr r1, [r0]
@@ -4991,7 +4991,7 @@ ov03_func_020e71a4: @ 0x020e71a4
 	adds r0, r5, #0
 	movs r1, #0x10
 	bl ov03_func_020e5e60
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	adds r2, r0, #0
 	lsls r3, r2, #2
 	ldr r2, ov03_data_020e72f4 @ =0x027e0c48
@@ -5008,7 +5008,7 @@ ov03_func_020e71a4: @ 0x020e71a4
 	lsls r1, r1, #0xc
 	adds r3, r2, #0
 	bl Sound_PlaySE
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020e72f4 @ =0x027e0c48
 	movs r2, #4
@@ -5071,7 +5071,7 @@ ov03_func_020e71a4: @ 0x020e71a4
 	bl func_02014234
 	movs r1, #4
 	str r0, [r4, #0xc]
-	bl func_02012f30
+	bl Sprite_SetFlags
 .Lov03_020e7288:
 	ldr r1, [r5, #0x64]
 	adds r0, r4, #0
@@ -5403,7 +5403,7 @@ ov03_data_020e74a4: @ 0x020e74a4
 ov03_func_020e74a8: @ 0x020e74a8
 	push {r4, lr}
 	adds r4, r1, #0
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	movs r1, #0x48
 	muls r1, r0, r1
 	ldr r0, ov03_data_020e74c4 @ =0x020d3bcc
@@ -7057,7 +7057,7 @@ ov03_func_020e8138: @ 0x020e8138
 	lsls r0, r0, #0xc
 	cmp r1, r0
 	ble .Lov03_020e8176
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020e8178 @ =0x027e0c48
 	ldr r3, [r0, r1]

@@ -1857,7 +1857,7 @@ ov02_func_020eb164: @ 0x020eb164
 	ldr r0, ov02_data_020eb1dc @ =0x0000027a
 	strb r1, [r4, r0]
 	bne .Lov02_020eb186
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	movs r1, #0x1c
 	muls r1, r0, r1
 	ldr r0, ov02_data_020eb1e0 @ =0x020d0fa8
@@ -3403,7 +3403,7 @@ ov02_func_020ebce8: @ 0x020ebce8
 	ldr r0, [r5, r0]
 	adds r0, #0xa0
 	ldr r0, [r0]
-	bl func_02012f34
+	bl Sprite_SetFlags
 	ldr r0, ov02_data_020ebdec @ =0x00004918
 	movs r1, #0
 	str r1, [r5, r0]
@@ -3923,7 +3923,7 @@ ov02_func_020ecbe8: @ 0x020ecbe8
 	ldr r0, [r5, r0]
 	adds r0, #0xa0
 	ldr r0, [r0]
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	ldr r2, ov02_data_020ecca8 @ =0x00004934
 	movs r1, #1
 	ldr r0, [r5, r2]
@@ -3978,7 +3978,7 @@ ov02_func_020ecbe8: @ 0x020ecbe8
 .Lov02_020ecc9c:
 	adds r0, r4, #0
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 ov02_data_020ecca8: @ 0x020ecca8
@@ -4596,7 +4596,7 @@ ov02_func_020ed08c: @ 0x020ed08c
 	ldrsh r2, [r3, r2]
 	ldr r0, [r0]
 	movs r3, #1
-	bl func_020140e0
+	bl SpriteList_Add
 	adds r1, r5, #0
 	adds r1, #0xd8
 	str r0, [r1]
@@ -4627,7 +4627,7 @@ ov02_func_020ed08c: @ 0x020ed08c
 	ldr r0, ov02_data_020ed1e4 @ =0x027e0bb0
 	adds r2, r1, #1
 	ldr r0, [r0]
-	bl func_02014238
+	bl SpriteList_AddAt
 	adds r1, r5, #0
 	adds r1, #0xd4
 	str r0, [r1]
@@ -4654,7 +4654,7 @@ ov02_func_020ed08c: @ 0x020ed08c
 	adds r0, #0xd4
 	ldr r0, [r0]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	subs r0, r4, #1
 	lsls r2, r0, #5
 	adds r0, r2, #0
@@ -4849,13 +4849,13 @@ ov02_func_020ed290: @ 0x020ed290
 	adds r5, #0xd4
 	ldr r0, [r5]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	b .Lov02_020ed340
 .Lov02_020ed336:
 	adds r5, #0xd4
 	ldr r0, [r5]
 	movs r1, #0x40
-	bl func_02012f68
+	bl Sprite_ClearFlags
 .Lov02_020ed340:
 	add sp, #8
 	pop {r4, r5, r6, pc}
@@ -5645,7 +5645,7 @@ ov02_func_020ee058: @ 0x020ee058
 	ldrsh r1, [r6, r1]
 	ldr r0, [r0]
 	movs r3, #1
-	bl func_020140e0
+	bl SpriteList_Add
 	ldr r1, ov02_data_020ee19c @ =0x0000491c
 	str r0, [r5, r1]
 	adds r1, #0x14
@@ -5665,7 +5665,7 @@ ov02_func_020ee058: @ 0x020ee058
 	ldrsh r1, [r6, r1]
 	ldr r0, [r0]
 	movs r3, #1
-	bl func_020140e0
+	bl SpriteList_Add
 	ldr r1, ov02_data_020ee190 @ =0x00004920
 	str r0, [r5, r1]
 	b .Lov02_020ee152
@@ -5686,7 +5686,7 @@ ov02_func_020ee058: @ 0x020ee058
 	ldrsh r1, [r6, r1]
 	ldr r0, [r0]
 	movs r3, #1
-	bl func_020140e0
+	bl SpriteList_Add
 	ldr r1, ov02_data_020ee19c @ =0x0000491c
 	str r0, [r5, r1]
 	adds r1, #0x14
@@ -5706,7 +5706,7 @@ ov02_func_020ee058: @ 0x020ee058
 	ldrsh r1, [r6, r1]
 	ldr r0, [r0]
 	movs r3, #1
-	bl func_020140e0
+	bl SpriteList_Add
 	ldr r1, ov02_data_020ee190 @ =0x00004920
 	str r0, [r5, r1]
 	adds r1, #0x10

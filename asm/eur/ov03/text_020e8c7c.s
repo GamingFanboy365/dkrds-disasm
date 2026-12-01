@@ -924,7 +924,7 @@ ov03_func_020e936c: @ 0x020e936c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r5, r0, #0
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020e9434 @ =0x027e0c48
 	add r2, sp, #0x14
@@ -2294,7 +2294,7 @@ ov03_func_020e9de4: @ 0x020e9de4
 	lsls r1, r1, #2
 	bl Object_Spawn
 	str r0, [sp, #8]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020e9f44 @ =0x027e0c48
 	add r2, sp, #0x3c

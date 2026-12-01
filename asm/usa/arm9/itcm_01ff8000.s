@@ -3419,8 +3419,8 @@ data_01ffb058: @ 0x01ffb058
 data_01ffb05c: @ 0x01ffb05c
 	.word 0x00007fff
 
-	thumb_func_start func_01ffb060
-func_01ffb060: @ 0x01ffb060
+	thumb_func_start Net_IsConnected
+Net_IsConnected: @ 0x01ffb060
 	push {r3, lr}
 	ldr r0, data_01ffb078 @ =0x027e0080
 	ldr r0, [r0]
@@ -3437,10 +3437,10 @@ func_01ffb060: @ 0x01ffb060
 data_01ffb078: @ 0x01ffb078
 	.word 0x027e0080
 
-	thumb_func_start func_01ffb07c
-func_01ffb07c: @ 0x01ffb07c
+	thumb_func_start Net_GetLocalPlayerId
+Net_GetLocalPlayerId: @ 0x01ffb07c
 	push {r3, lr}
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L01ffb092
 	ldr r0, data_01ffb098 @ =0x027e0080
@@ -3456,8 +3456,8 @@ func_01ffb07c: @ 0x01ffb07c
 data_01ffb098: @ 0x01ffb098
 	.word 0x027e0080
 
-	thumb_func_start func_01ffb09c
-func_01ffb09c: @ 0x01ffb09c
+	thumb_func_start Net_GetLocalPlayerIdUnchecked
+Net_GetLocalPlayerIdUnchecked: @ 0x01ffb09c
 	push {r3, lr}
 	ldr r0, data_01ffb0ac @ =0x027e0080
 	ldr r0, [r0]

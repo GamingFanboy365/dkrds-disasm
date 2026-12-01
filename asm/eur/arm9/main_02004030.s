@@ -2458,7 +2458,7 @@ func_0200545c: @ 0x0200545c
 	movs r0, #2
 	muls r1, r2, r1
 	lsls r1, r1, #1
-	bl func_020180d8
+	bl VramPool_Alloc
 	asrs r1, r0, #0xa
 	lsrs r1, r1, #0x15
 	adds r1, r0, r1
@@ -2475,7 +2475,7 @@ func_0200545c: @ 0x0200545c
 	movs r0, #3
 	muls r1, r2, r1
 	lsls r1, r1, #1
-	bl func_020180d8
+	bl VramPool_Alloc
 	asrs r1, r0, #0xa
 	lsrs r1, r1, #0x15
 	adds r1, r0, r1

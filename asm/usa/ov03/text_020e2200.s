@@ -772,7 +772,7 @@ ov03_data_020e264c: @ 0x020e264c
 	adds r0, r4, #0
 	adds r1, r5, #0
 	bl ov03_func_020e3540
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	adds r1, r0, #0
 	ldr r0, ov03_data_020e2908 @ =0x027e0bd8
 	lsls r2, r1, #2
@@ -991,7 +991,7 @@ ov03_data_020e29f4: @ 0x020e29f4
 ov03_func_020e29f8: @ 0x020e29f8
 	push {r4, lr}
 	adds r4, r1, #0
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020e2a10 @ =0x027e0c28
 	ldr r0, [r0, r1]
@@ -1442,7 +1442,7 @@ ov03_func_020e2da0: @ 0x020e2da0
 	bl ov03_func_020e3cdc
 	adds r0, r4, #0
 	bl ov03_func_020e3a40
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020e2df0 @ =0x027e0c28
 	ldr r0, [r0, r1]
@@ -2214,7 +2214,7 @@ ov03_func_020e3320: @ 0x020e3320
 	sub sp, #0x14
 	adds r6, r0, #0
 	str r1, [sp, #8]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	adds r7, r0, #0
 	movs r4, #0
 	ldr r0, ov03_data_020e3474 @ =0x00000728
@@ -2706,7 +2706,7 @@ ov03_data_020e36e4: @ 0x020e36e4
 ov03_func_020e36e8: @ 0x020e36e8
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020e392c @ =0x027e0c28
 	ldr r4, [r0, r1]
@@ -3141,7 +3141,7 @@ ov03_data_020e3a3c: @ 0x020e3a3c
 ov03_func_020e3a40: @ 0x020e3a40
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020e3cb4 @ =0x027e0c28
 	ldr r4, [r0, r1]
@@ -4177,7 +4177,7 @@ ov03_func_020e4180: @ 0x020e4180
 	bl operator_new
 	adds r5, r0, #0
 	beq .Lov03_020e4290
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020e4484 @ =0x027e0c28
 	ldr r3, ov03_data_020e4488 @ =0x000001c3
@@ -4379,10 +4379,10 @@ ov03_func_020e4180: @ 0x020e4180
 	adds r2, r1, #0
 	adds r2, #0xb
 	movs r3, #0x78
-	bl func_02014238
+	bl SpriteList_AddAt
 	movs r1, #4
 	str r0, [r4, #0xc]
-	bl func_02012f34
+	bl Sprite_SetFlags
 	ldr r0, ov03_data_020e44a8 @ =0x00000728
 	ldr r0, [r5, r0]
 	cmp r0, #0
@@ -4468,10 +4468,10 @@ ov03_data_020e44ac: @ 0x020e44ac
 	adds r2, r1, #0
 	adds r2, #0xb
 	movs r3, #0x78
-	bl func_02014238
+	bl SpriteList_AddAt
 	str r0, [r4, #0xc]
 	movs r1, #4
-	bl func_02012f34
+	bl Sprite_SetFlags
 	ldr r1, [r5, #0x64]
 	movs r0, #2
 	tst r0, r1
@@ -4550,7 +4550,7 @@ ov03_data_020e44ac: @ 0x020e44ac
 	ldr r0, [r4, #0x24]
 	cmp r0, #0
 	beq .Lov03_020e4572
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020e4800 @ =0x027e0c28
 	ldr r0, [r0, r1]
@@ -4597,7 +4597,7 @@ ov03_data_020e44ac: @ 0x020e44ac
 	asrs r1, r0, #0x1f
 	str r0, [r4, #0x2c]
 	str r1, [r4, #0x30]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020e4800 @ =0x027e0c28
 	ldr r3, [r4, #0x2c]
@@ -4645,7 +4645,7 @@ ov03_func_020e45d8: @ 0x020e45d8
 	cmp r0, #2
 	bne .Lov03_020e4682
 	movs r6, #0
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	ldr r0, ov03_data_020e4804 @ =0x00000728
 	ldr r0, [r5, r0]
 	ldr r1, [r0]
@@ -4965,7 +4965,7 @@ ov03_func_020e4850: @ 0x020e4850
 	adds r0, r5, #0
 	movs r1, #0x10
 	bl ov03_func_020e3540
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	adds r2, r0, #0
 	lsls r3, r2, #2
 	ldr r2, ov03_data_020e4970 @ =0x027e0c28
@@ -4982,7 +4982,7 @@ ov03_func_020e4850: @ 0x020e4850
 	lsls r1, r1, #0xc
 	adds r3, r2, #0
 	bl Sound_PlaySE
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020e4970 @ =0x027e0c28
 	movs r2, #4
@@ -5012,10 +5012,10 @@ ov03_func_020e4850: @ 0x020e4850
 	ldr r0, [r0]
 	adds r2, r1, #1
 	movs r3, #0x78
-	bl func_02014238
+	bl SpriteList_AddAt
 	movs r1, #4
 	str r0, [r4, #0xc]
-	bl func_02012f34
+	bl Sprite_SetFlags
 .Lov03_020e4904:
 	ldr r1, [r5, #0x64]
 	adds r0, r4, #0
@@ -5335,7 +5335,7 @@ ov03_data_020e4b08: @ 0x020e4b08
 ov03_func_020e4b0c: @ 0x020e4b0c
 	push {r4, lr}
 	adds r4, r1, #0
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	movs r1, #0x48
 	muls r1, r0, r1
 	ldr r0, ov03_data_020e4b28 @ =0x020d12a0
@@ -6983,7 +6983,7 @@ ov03_func_020e579c: @ 0x020e579c
 	lsls r0, r0, #0xc
 	cmp r1, r0
 	ble .Lov03_020e57da
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020e57dc @ =0x027e0c28
 	ldr r3, [r0, r1]

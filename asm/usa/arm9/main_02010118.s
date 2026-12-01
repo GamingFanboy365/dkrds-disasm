@@ -4825,7 +4825,7 @@ func_02012c2c: @ 0x02012c2c
 	str r2, [r4, #4]
 	str r1, [r4]
 	subs r1, r2, #1
-	bl func_02012ee8
+	bl Sprite_SetAsset
 	movs r0, #3
 	lsls r0, r0, #0xe
 	movs r1, #0
@@ -4871,8 +4871,8 @@ data_02012c94: @ 0x02012c94
 data_02012c98: @ 0x02012c98
 	.word 0xbde31000
 
-	thumb_func_start func_02012c9c
-func_02012c9c: @ 0x02012c9c
+	thumb_func_start Sprite_Ctor
+Sprite_Ctor: @ 0x02012c9c
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r2, #0
@@ -4881,7 +4881,7 @@ func_02012c9c: @ 0x02012c9c
 	str r2, [r4, #4]
 	str r1, [r4]
 	subs r1, r2, #1
-	bl func_02012ee8
+	bl Sprite_SetAsset
 	movs r0, #3
 	lsls r0, r0, #0xe
 	movs r1, #0
@@ -5182,14 +5182,14 @@ func_02012e4c: @ 0x02012e4c
 data_02012ee4: @ 0x02012ee4
 	.word data_02093a9c
 
-	thumb_func_start func_02012ee8
-func_02012ee8: @ 0x02012ee8
+	thumb_func_start Sprite_SetAsset
+Sprite_SetAsset: @ 0x02012ee8
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	strh r4, [r5, #0x2c]
 	adds r0, r4, #0
-	bl func_020154f0
+	bl Sprite_GetAssetData
 	str r0, [r5, #0x18]
 	movs r0, #0
 	mvns r0, r0
@@ -5201,12 +5201,12 @@ func_02012ee8: @ 0x02012ee8
 	beq .L02012f12
 	adds r0, r5, #0
 	movs r1, #0x20
-	bl func_02012f34
+	bl Sprite_SetFlags
 	pop {r3, r4, r5, pc}
 .L02012f12:
 	adds r0, r5, #0
 	movs r1, #0x20
-	bl func_02012f68
+	bl Sprite_ClearFlags
 .L02012f1a:
 	pop {r3, r4, r5, pc}
 
@@ -5228,8 +5228,8 @@ func_02012f24: @ 0x02012f24
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02012f34
-func_02012f34: @ 0x02012f34
+	thumb_func_start Sprite_SetFlags
+Sprite_SetFlags: @ 0x02012f34
 	ldr r3, [r0, #0x3c]
 	adds r2, r0, #0
 	orrs r1, r3
@@ -5248,8 +5248,8 @@ func_02012f34: @ 0x02012f34
 .L02012f52:
 	bx lr
 
-	thumb_func_start func_02012f54
-func_02012f54: @ 0x02012f54
+	thumb_func_start Sprite_SetScreen
+Sprite_SetScreen: @ 0x02012f54
 	push {r3, lr}
 	ldr r2, [r0, #0x28]
 	cmp r2, r1
@@ -5257,12 +5257,12 @@ func_02012f54: @ 0x02012f54
 	str r1, [r0, #0x28]
 	movs r1, #1
 	lsls r1, r1, #0xe
-	bl func_02012f34
+	bl Sprite_SetFlags
 .L02012f66:
 	pop {r3, pc}
 
-	thumb_func_start func_02012f68
-func_02012f68: @ 0x02012f68
+	thumb_func_start Sprite_ClearFlags
+Sprite_ClearFlags: @ 0x02012f68
 	push {r3, lr}
 	ldr r2, [r0, #0x3c]
 	mvns r1, r1
@@ -5274,7 +5274,7 @@ func_02012f68: @ 0x02012f68
 	beq .L02012f82
 	movs r1, #1
 	lsls r1, r1, #0xe
-	bl func_02012f34
+	bl Sprite_SetFlags
 .L02012f82:
 	pop {r3, pc}
 
@@ -5290,7 +5290,7 @@ func_02012f84: @ 0x02012f84
 	beq .L02012fa0
 	movs r1, #1
 	lsls r1, r1, #0xe
-	bl func_02012f34
+	bl Sprite_SetFlags
 	adds r5, #0x20
 	strb r4, [r5]
 .L02012fa0:
@@ -5329,7 +5329,7 @@ func_02012fb4: @ 0x02012fb4
 	movs r1, #1
 	adds r0, r5, #0
 	lsls r1, r1, #0xe
-	bl func_02012f34
+	bl Sprite_SetFlags
 	strh r4, [r5, #0x14]
 	strh r6, [r5, #0x16]
 	strh r7, [r5, #0xe]
@@ -5355,7 +5355,7 @@ func_02012fe8: @ 0x02012fe8
 	movs r1, #3
 	adds r0, r5, #0
 	lsls r1, r1, #0xe
-	bl func_02012f34
+	bl Sprite_SetFlags
 	adds r0, r5, #0
 	adds r1, r6, #0
 	strb r4, [r5, #0x1d]
@@ -5376,7 +5376,7 @@ func_02013018: @ 0x02013018
 	beq .L02013032
 	movs r1, #3
 	lsls r1, r1, #0xe
-	bl func_02012f34
+	bl Sprite_SetFlags
 	str r4, [r5, #0x40]
 .L02013032:
 	pop {r3, r4, r5, pc}
@@ -5440,7 +5440,7 @@ func_02013040: @ 0x02013040
 	movs r1, #1
 	adds r0, r5, #0
 	lsls r1, r1, #0xe
-	bl func_02012f34
+	bl Sprite_SetFlags
 	strb r4, [r5, #0x1c]
 .L0201309e:
 	pop {r3, r4, r5, pc}
@@ -5639,7 +5639,7 @@ func_020131a0: @ 0x020131a0
 	movs r1, #3
 	adds r0, r5, #0
 	lsls r1, r1, #0xe
-	bl func_02012f34
+	bl Sprite_SetFlags
 .L02013204:
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
@@ -5664,13 +5664,13 @@ func_02013208: @ 0x02013208
 	movs r1, #2
 	adds r0, r5, #0
 	lsls r1, r1, #0x14
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	pop {r3, r4, r5, pc}
 .L02013234:
 	movs r1, #2
 	adds r0, r5, #0
 	lsls r1, r1, #0x14
-	bl func_02012f34
+	bl Sprite_SetFlags
 	pop {r3, r4, r5, pc}
 
 	thumb_func_start func_02013240
@@ -5725,7 +5725,7 @@ func_02013240: @ 0x02013240
 	movs r1, #3
 	adds r0, r5, #0
 	lsls r1, r1, #0xe
-	bl func_02012f34
+	bl Sprite_SetFlags
 .L020132a2:
 	pop {r4, r5, r6, pc}
 
@@ -5765,7 +5765,7 @@ func_020132ac: @ 0x020132ac
 	movs r1, #1
 	adds r0, r5, #0
 	lsls r1, r1, #0xe
-	bl func_02012f34
+	bl Sprite_SetFlags
 .L020132e4:
 	ldr r3, [r5, #0x3c]
 	ldr r0, data_02013540 @ =0x00200040
@@ -5882,7 +5882,7 @@ func_020132ac: @ 0x020132ac
 	movs r1, #3
 	adds r0, r5, #0
 	lsls r1, r1, #0x12
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	adds r0, r5, #0
 	add r1, sp, #0x1c
 	add r2, sp, #0x18
@@ -5904,11 +5904,11 @@ func_020132ac: @ 0x020132ac
 	bgt .L0201340e
 	adds r0, r5, #0
 	lsls r1, r1, #7
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	movs r1, #1
 	adds r0, r5, #0
 	lsls r1, r1, #0x12
-	bl func_02012f34
+	bl Sprite_SetFlags
 	adds r0, r5, #0
 	add r1, sp, #0x1c
 	add r2, sp, #0x18
@@ -5919,7 +5919,7 @@ func_020132ac: @ 0x020132ac
 	movs r1, #3
 	adds r0, r5, #0
 	lsls r1, r1, #0x12
-	bl func_02012f34
+	bl Sprite_SetFlags
 	adds r0, r5, #0
 	add r1, sp, #0x1c
 	add r2, sp, #0x18
@@ -6035,7 +6035,7 @@ func_020132ac: @ 0x020132ac
 	movs r1, #0xb
 	adds r0, r5, #0
 	lsls r1, r1, #0xe
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	add sp, #0x20
 	pop {r3, r4, r5, r6, r7, pc}
 .L020134f4:
@@ -6115,7 +6115,7 @@ func_0201354c: @ 0x0201354c
 	blx r3
 	ldr r1, [sp, #8]
 	adds r0, r5, #0
-	bl func_02012f34
+	bl Sprite_SetFlags
 	adds r0, r5, #0
 	bl func_020132ac
 	adds r0, r5, #0
@@ -6177,7 +6177,7 @@ func_020135ac: @ 0x020135ac
 	bl func_02012fb4
 	ldr r1, [sp, #0x40]
 	adds r0, r5, #0
-	bl func_02012f34
+	bl Sprite_SetFlags
 	adds r0, r5, #0
 	bl func_020132ac
 	adds r0, r5, #0
@@ -7381,7 +7381,7 @@ func_02013eb8: @ 0x02013eb8
 	lsls r1, r1, #0xc
 	bx r3
 data_02013ec0: @ 0x02013ec0
-	.word func_02012f34
+	.word Sprite_SetFlags
 
 	thumb_func_start func_02013ec4
 func_02013ec4: @ 0x02013ec4
@@ -7545,7 +7545,7 @@ func_02013fb4: @ 0x02013fb4
 .L02013fc0:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02012f34
+	bl Sprite_SetFlags
 	ldr r5, [r5, #8]
 	cmp r5, #0
 	bne .L02013fc0
@@ -7567,7 +7567,7 @@ func_02013fd0: @ 0x02013fd0
 	movs r1, #1
 	adds r0, r6, #0
 	lsls r1, r1, #0xe
-	bl func_02012f34
+	bl Sprite_SetFlags
 	adds r0, r6, #0
 	adds r0, #0x20
 	strb r7, [r0]
@@ -7654,14 +7654,14 @@ func_02014060: @ 0x02014060
 	bne .L02014098
 	adds r0, r4, #0
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	b .L02014098
 .L0201408c:
 	cmp r5, #1
 	bne .L02014098
 	adds r0, r4, #0
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 .L02014098:
 	ldr r4, [r4, #8]
 	cmp r4, #0
@@ -7693,14 +7693,14 @@ func_020140a0: @ 0x020140a0
 	bne .L020140d8
 	adds r0, r4, #0
 	movs r1, #0x40
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	b .L020140d8
 .L020140cc:
 	cmp r5, #1
 	bne .L020140d8
 	adds r0, r4, #0
 	movs r1, #0x40
-	bl func_02012f68
+	bl Sprite_ClearFlags
 .L020140d8:
 	ldr r4, [r4, #8]
 	cmp r4, #0
@@ -7708,8 +7708,8 @@ func_020140a0: @ 0x020140a0
 .L020140de:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_020140e0
-func_020140e0: @ 0x020140e0
+	thumb_func_start SpriteList_Add
+SpriteList_Add: @ 0x020140e0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	str r1, [sp]
@@ -7720,18 +7720,18 @@ func_020140e0: @ 0x020140e0
 	bl operator_new_tagged
 	adds r4, r0, #0
 	beq .L020140fc
-	bl func_02012c9c
+	bl Sprite_Ctor
 	adds r4, r0, #0
 .L020140fc:
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl func_0201442c
+	bl SpriteList_Link
 	ldr r1, [sp]
 	adds r0, r4, #0
-	bl func_02012ee8
+	bl Sprite_SetAsset
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl func_02012f54
+	bl Sprite_SetScreen
 	cmp r6, #0
 	beq .L02014120
 	bl func_02014b88
@@ -7742,14 +7742,14 @@ func_020140e0: @ 0x020140e0
 	bl func_020130b8
 	adds r1, r0, #0
 	movs r0, #4
-	bl func_02017dcc
+	bl VramPool_Alloc
 	b .L0201413e
 .L02014130:
 	adds r0, r4, #0
 	bl func_020130b8
 	adds r1, r0, #0
 	movs r0, #5
-	bl func_02017dcc
+	bl VramPool_Alloc
 .L0201413e:
 	str r0, [r4, #0x10]
 	movs r0, #0

@@ -312,3 +312,14 @@
 0x02074c98 OS_Sleep
 0x020772f4 PXI_SendWordByFifo
 0x0208af80 _u32_div_f
+# propagated from usa arm9 by fingerprint
+0x01ffb060 Net_IsConnected
+0x01ffb07c Net_GetLocalPlayerId
+0x01ffb09c Net_GetLocalPlayerIdUnchecked
+0x02012ee4 Sprite_SetAsset
+0x02012f30 Sprite_SetFlags
+0x02012f50 Sprite_SetScreen
+0x02012f64 Sprite_ClearFlags
+0x020140dc SpriteList_Add
+0x0201573c Sprite_GetAssetData
+0x020180d8 VramPool_Alloc

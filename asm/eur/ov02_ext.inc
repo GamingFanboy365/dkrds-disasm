@@ -1,7 +1,7 @@
 @ addresses outside this module
-	.thumb_set func_01ffb060, 0x01ffb061
-	.thumb_set func_01ffb07c, 0x01ffb07d
-	.thumb_set func_01ffb09c, 0x01ffb09d
+	.thumb_set Net_IsConnected, 0x01ffb061
+	.thumb_set Net_GetLocalPlayerId, 0x01ffb07d
+	.thumb_set Net_GetLocalPlayerIdUnchecked, 0x01ffb09d
 	.thumb_set Object_SetPosition, 0x01ffb0b1
 	.thumb_set Object_GetPositionXYZ, 0x01ffb0b9
 	.thumb_set Object_SetScale, 0x01ffb101
@@ -201,8 +201,8 @@
 	.thumb_set func_020120b8, 0x020120b9
 	.thumb_set func_02012108, 0x02012109
 	.thumb_set func_0201213c, 0x0201213d
-	.thumb_set func_02012f30, 0x02012f31
-	.thumb_set func_02012f64, 0x02012f65
+	.thumb_set Sprite_SetFlags, 0x02012f31
+	.thumb_set Sprite_ClearFlags, 0x02012f65
 	.thumb_set func_02012f80, 0x02012f81
 	.thumb_set func_02012fa0, 0x02012fa1
 	.thumb_set func_02012fb0, 0x02012fb1
@@ -216,7 +216,7 @@
 	.thumb_set func_02013fcc, 0x02013fcd
 	.thumb_set func_0201405c, 0x0201405d
 	.thumb_set func_0201409c, 0x0201409d
-	.thumb_set func_020140dc, 0x020140dd
+	.thumb_set SpriteList_Add, 0x020140dd
 	.thumb_set func_02014180, 0x02014181
 	.thumb_set func_02014234, 0x02014235
 	.thumb_set func_02014250, 0x02014251

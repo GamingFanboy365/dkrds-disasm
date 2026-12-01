@@ -513,7 +513,7 @@ ov03_func_020ee6ec: @ 0x020ee6ec
 	adds r4, r0, #0
 	ldr r0, [r1, #0x20]
 	ldr r5, [r0, #0x2c]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r5, r0
 	bne .Lov03_020ee754
 	ldr r0, ov03_data_020ee758 @ =0x027e0c28
@@ -524,14 +524,14 @@ ov03_func_020ee6ec: @ 0x020ee6ec
 	movs r0, #0x40
 	orrs r0, r2
 	str r0, [r3, r1]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020ee758 @ =0x027e0c28
 	ldr r0, [r0, r1]
 	ldr r0, [r0, #0xc]
 	cmp r0, #0xff
 	bne .Lov03_020ee732
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020ee758 @ =0x027e0c28
 	ldr r0, [r0, r1]
@@ -1804,7 +1804,7 @@ ov03_func_020ef090: @ 0x020ef090
 	ldr r0, [r0]
 	cmp r0, #2
 	bne .Lov03_020ef0f8
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020ef100 @ =0x027e0c28
 	movs r2, #0xa2

@@ -3515,7 +3515,7 @@ func_01ffe748: @ 0x01ffe748
 	mov fp, #1
 .L01ffeea0:
 	ldr r7, [sl, #0x10]
-	blx func_01ffb07c
+	blx Net_GetLocalPlayerId
 	cmp r0, r7
 	moveq r0, fp
 	movne r0, #0

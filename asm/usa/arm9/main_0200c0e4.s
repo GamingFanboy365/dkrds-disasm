@@ -641,7 +641,7 @@ func_0200c694: @ 0x0200c694
 .L0200c70c:
 	cmp r2, #0
 	beq .L0200c732
-	bl func_01ffb09c
+	bl Net_GetLocalPlayerIdUnchecked
 	movs r1, #1
 	add r2, sp, #8
 	strb r1, [r2]
@@ -915,7 +915,7 @@ func_0200c8ec: @ 0x0200c8ec
 	cmp r0, #1
 	bne .L0200c954
 	movs r0, #0
-	bl func_02009308
+	bl Net_SetSession
 .L0200c954:
 	movs r0, #0
 	bl func_0200c9f0
@@ -1048,7 +1048,7 @@ data_0200ca20: @ 0x0200ca20
 func_0200ca24: @ 0x0200ca24
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L0200ca6a
 	ldrh r0, [r4, #2]
@@ -1956,7 +1956,7 @@ data_0200d0b0: @ 0x0200d0b0
 func_0200d0b4: @ 0x0200d0b4
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L0200d16a
 	ldr r1, data_0200d16c @ =0x00004520
@@ -2060,7 +2060,7 @@ func_0200d184: @ 0x0200d184
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	bne .L0200d194
 	b .L0200d2c4
@@ -2202,7 +2202,7 @@ func_0200d184: @ 0x0200d184
 	ldrb r0, [r5, r0]
 	cmp r0, #0
 	beq .L0200d2c4
-	bl func_01ffb09c
+	bl Net_GetLocalPlayerIdUnchecked
 	ldr r1, data_0200d2e8 @ =0x00004530
 	lsls r0, r0, #2
 	ldr r1, [r5, r1]
@@ -2240,7 +2240,7 @@ func_0200d2ec: @ 0x0200d2ec
 	adds r6, r1, #0
 	adds r7, r2, #0
 	str r3, [sp, #4]
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L0200d33e
 	ldrb r0, [r6]
@@ -2310,7 +2310,7 @@ func_0200d36c: @ 0x0200d36c
 	ldr r0, data_0200d40c @ =0x0000452c
 	movs r1, #1
 	strb r1, [r5, r0]
-	bl func_01ffb09c
+	bl Net_GetLocalPlayerIdUnchecked
 	ldr r1, data_0200d410 @ =0x0000452e
 	movs r2, #1
 	ldrh r3, [r5, r1]
@@ -2323,7 +2323,7 @@ func_0200d36c: @ 0x0200d36c
 	beq .L0200d3ca
 	ldr r0, data_0200d414 @ =0x00004534
 	ldr r4, [r5, r0]
-	bl func_01ffb09c
+	bl Net_GetLocalPlayerIdUnchecked
 	movs r1, #6
 	add r2, sp, #0
 	strb r1, [r2, #3]
@@ -2357,7 +2357,7 @@ func_0200d36c: @ 0x0200d36c
 	beq .L0200d406
 	ldr r0, data_0200d414 @ =0x00004534
 	ldr r4, [r5, r0]
-	bl func_01ffb09c
+	bl Net_GetLocalPlayerIdUnchecked
 	movs r1, #6
 	add r2, sp, #0
 	strb r1, [r2]
@@ -2435,7 +2435,7 @@ func_0200d420: @ 0x0200d420
 	beq .L0200d4a6
 	bl func_020093e8
 	adds r4, r0, #0
-	bl func_01ffb09c
+	bl Net_GetLocalPlayerIdUnchecked
 	movs r1, #1
 	adds r2, r1, #0
 	lsls r2, r0
@@ -6136,7 +6136,7 @@ Object_Spawn: @ 0x0200eeec
 	adds r4, r1, #0
 	adds r6, r2, #0
 	adds r7, r3, #0
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	bl Object_NewHandle
 	ldr r1, [sp, #0x20]
 	adds r2, r6, #0
@@ -7630,7 +7630,7 @@ func_0200f968: @ 0x0200f968
 	cmp r0, #0
 	beq .L0200f9b6
 	movs r1, #0x40
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	b .L0200f9b6
 .L0200f994:
 	movs r0, #0x1e
@@ -7648,7 +7648,7 @@ func_0200f968: @ 0x0200f968
 	cmp r0, #0
 	beq .L0200f9b6
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 .L0200f9b6:
 	movs r0, #0x1e
 	lsls r0, r0, #4
@@ -7680,7 +7680,7 @@ func_0200f9c8: @ 0x0200f9c8
 	ldr r0, [r0]
 	ldr r3, [r4, r3]
 	adds r2, r1, #1
-	bl func_02014238
+	bl SpriteList_AddAt
 	movs r1, #0x61
 	lsls r1, r1, #2
 	str r0, [r4, r1]

@@ -648,7 +648,7 @@ ov01_data_020e2614: @ 0x020e2614
 	bl func_0203fc04
 	cmp r0, #0
 	beq .Lov01_020e27ac
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	bl Object_NewHandle
 	adds r2, r0, #0
 	ldr r0, ov01_data_020e2828 @ =0x027e0bb4
@@ -6537,7 +6537,7 @@ ov01_func_020e5450: @ 0x020e5450
 	adds r0, #0x7c
 	subs r2, r1, #2
 	str r3, [sp, #4]
-	bl func_02014238
+	bl SpriteList_AddAt
 	adds r1, r5, #0
 	adds r1, #0xd4
 	str r0, [r1]
@@ -7261,7 +7261,7 @@ ov01_func_020e5aac: @ 0x020e5aac
 	adds r0, #0x7c
 	subs r2, r1, #6
 	str r3, [sp, #4]
-	bl func_02014238
+	bl SpriteList_AddAt
 	adds r1, r4, #0
 	adds r1, #0x90
 	str r0, [r1]
@@ -7294,7 +7294,7 @@ ov01_func_020e5aac: @ 0x020e5aac
 	adds r0, #0x7c
 	subs r2, r1, #6
 	str r3, [sp, #4]
-	bl func_02014238
+	bl SpriteList_AddAt
 	adds r1, r4, #0
 	adds r1, #0xa0
 	str r0, [r1]
@@ -7329,7 +7329,7 @@ ov01_func_020e5aac: @ 0x020e5aac
 	adds r0, #0x7c
 	subs r2, r1, #6
 	str r3, [sp, #4]
-	bl func_02014238
+	bl SpriteList_AddAt
 	adds r1, r4, #0
 	adds r1, #0x90
 	str r0, [r1]
@@ -7362,7 +7362,7 @@ ov01_func_020e5aac: @ 0x020e5aac
 	adds r0, #0x7c
 	subs r2, r1, #6
 	str r3, [sp, #4]
-	bl func_02014238
+	bl SpriteList_AddAt
 	adds r1, r4, #0
 	adds r1, #0xa0
 	str r0, [r1]
@@ -7398,7 +7398,7 @@ ov01_func_020e5aac: @ 0x020e5aac
 	adds r0, #0x7c
 	subs r2, r1, #6
 	str r3, [sp, #4]
-	bl func_02014238
+	bl SpriteList_AddAt
 	adds r1, r4, #0
 	adds r1, #0xb0
 	str r0, [r1]

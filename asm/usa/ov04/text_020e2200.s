@@ -325,12 +325,12 @@ ov04_func_020e2204: @ 0x020e2204
 	ldr r0, [r0]
 	adds r2, r1, #1
 	movs r3, #0xe6
-	bl func_02014238
+	bl SpriteList_AddAt
 	ldr r1, ov04_data_020e254c @ =0x0000048c
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	bl func_0201716c
 	adds r0, r4, #0
 	add sp, #8
@@ -1346,13 +1346,13 @@ ov04_data_020e2d30: @ 0x020e2d30
 	ldr r0, ov04_data_020e2de8 @ =0x0000048c
 	movs r1, #0x40
 	ldr r0, [r4, r0]
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	b .Lov04_020e2db0
 .Lov04_020e2da6:
 	ldr r0, ov04_data_020e2de8 @ =0x0000048c
 	movs r1, #0x40
 	ldr r0, [r4, r0]
-	bl func_02012f34
+	bl Sprite_SetFlags
 .Lov04_020e2db0:
 	movs r1, #0x4a
 	lsls r1, r1, #4

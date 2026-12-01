@@ -2597,7 +2597,7 @@ data_02009374: @ 0x02009374
 	thumb_func_start func_02009378
 func_02009378: @ 0x02009378
 	push {r3, lr}
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L0200938e
 	ldr r0, data_02009394 @ =0x027e0080
@@ -2616,7 +2616,7 @@ data_02009394: @ 0x02009394
 	thumb_func_start func_02009398
 func_02009398: @ 0x02009398
 	push {r3, lr}
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L020093ae
 	ldr r0, data_020093b4 @ =0x027e0080
@@ -2635,7 +2635,7 @@ data_020093b4: @ 0x020093b4
 	thumb_func_start func_020093b8
 func_020093b8: @ 0x020093b8
 	push {r3, lr}
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L020093ce
 	ldr r0, data_020093d4 @ =0x027e0080
@@ -2967,7 +2967,7 @@ data_020095c0: @ 0x020095c0
 	thumb_func_start func_020095c4
 func_020095c4: @ 0x020095c4
 	push {r3, lr}
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L020095da
 	ldr r0, data_020095e0 @ =0x027e0080
@@ -6000,7 +6000,7 @@ func_0200ac84: @ 0x0200ac84
 	ldr r0, [r0, #0x38]
 	adds r1, #2
 	bl func_02009448
-	bl func_01ffb09c
+	bl Net_GetLocalPlayerIdUnchecked
 	movs r1, #2
 	add r2, sp, #0
 	strb r1, [r2]

@@ -7,7 +7,7 @@
 	.type func_01ff97ac, %function
 	.set func_01ff9dc0, 0x01ff9dc0
 	.type func_01ff9dc0, %function
-	.thumb_set func_01ffb07c, 0x01ffb07d
+	.thumb_set Net_GetLocalPlayerId, 0x01ffb07d
 	.thumb_set Object_SetPosition, 0x01ffb0b1
 	.thumb_set func_01ffb0e0, 0x01ffb0e1
 	.thumb_set Object_SetScale, 0x01ffb101
@@ -196,7 +196,7 @@
 	.thumb_set ModelInstance_DrawAnimated, 0x0201202d
 	.thumb_set func_020120b8, 0x020120b9
 	.thumb_set func_02012f20, 0x02012f21
-	.thumb_set func_02012f30, 0x02012f31
+	.thumb_set Sprite_SetFlags, 0x02012f31
 	.thumb_set func_02012f80, 0x02012f81
 	.thumb_set func_02012fb0, 0x02012fb1
 	.thumb_set func_0201319c, 0x0201319d
@@ -208,7 +208,7 @@
 	.thumb_set func_02013f48, 0x02013f49
 	.thumb_set func_02013f88, 0x02013f89
 	.thumb_set func_02013fcc, 0x02013fcd
-	.thumb_set func_020140dc, 0x020140dd
+	.thumb_set SpriteList_Add, 0x020140dd
 	.thumb_set func_02014234, 0x02014235
 	.thumb_set func_020142b0, 0x020142b1
 	.thumb_set func_020143f4, 0x020143f5
@@ -220,7 +220,7 @@
 	.thumb_set func_02014d30, 0x02014d31
 	.thumb_set func_02014e38, 0x02014e39
 	.thumb_set func_02015560, 0x02015561
-	.thumb_set func_0201573c, 0x0201573d
+	.thumb_set Sprite_GetAssetData, 0x0201573d
 	.thumb_set func_020157c4, 0x020157c5
 	.thumb_set func_02015830, 0x02015831
 	.thumb_set func_02015fb4, 0x02015fb5

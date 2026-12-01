@@ -2299,7 +2299,7 @@ func_0204155c: @ 0x0204155c
 	bl func_02040508
 	b .L020415ec
 .L020415d4:
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	adds r3, r0, #0
 	movs r1, #0x48
 	adds r2, r3, #0
@@ -6660,7 +6660,7 @@ func_02043a0c: @ 0x02043a0c
 	movs r1, #1
 	ldr r0, [r5]
 	lsls r1, r1, #0x16
-	bl func_02012f30
+	bl Sprite_SetFlags
 	add sp, #8
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
@@ -6704,7 +6704,7 @@ func_02043a7c: @ 0x02043a7c
 	movs r1, #3
 	ldr r0, [r4]
 	lsls r1, r1, #0xe
-	bl func_02012f30
+	bl Sprite_SetFlags
 	movs r0, #0
 	adds r4, #0x3c
 	strb r0, [r4]
@@ -8257,7 +8257,7 @@ func_020445a4: @ 0x020445a4
 	ldr r0, [r0]
 	subs r2, r1, #4
 	movs r3, #1
-	bl func_020140dc
+	bl SpriteList_Add
 	ldr r1, data_0204484c @ =0x00000538
 	str r0, [r5, r1]
 	bl func_02014e38

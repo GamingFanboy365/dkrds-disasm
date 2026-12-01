@@ -1928,7 +1928,7 @@ func_020492bc: @ 0x020492bc
 	ldr r0, data_02049660 @ =0x027e0bb0
 	subs r2, r1, #2
 	ldr r0, [r0]
-	bl func_02014238
+	bl SpriteList_AddAt
 	str r0, [r5, #0x58]
 	adds r0, r5, #0
 	adds r0, #0xa4
@@ -1945,7 +1945,7 @@ func_020492bc: @ 0x020492bc
 	ldr r0, [r0]
 	subs r2, #0x31
 	movs r3, #0xd
-	bl func_02014238
+	bl SpriteList_AddAt
 	str r0, [r5, #0x5c]
 	adds r0, r5, #0
 	adds r0, #0xa4
@@ -1960,7 +1960,7 @@ func_020492bc: @ 0x020492bc
 	ldr r2, data_0204966c @ =0x000011f5
 	ldr r0, [r0]
 	movs r3, #0xf3
-	bl func_02014238
+	bl SpriteList_AddAt
 	str r0, [r5, #0x60]
 	movs r0, #0x20
 	str r0, [sp]
@@ -1971,7 +1971,7 @@ func_020492bc: @ 0x020492bc
 	ldr r0, [r0]
 	ldr r2, data_0204966c @ =0x000011f5
 	movs r3, #0x80
-	bl func_02014238
+	bl SpriteList_AddAt
 	str r0, [r5, #0x64]
 	movs r0, #0xb3
 	str r0, [sp]
@@ -1982,7 +1982,7 @@ func_020492bc: @ 0x020492bc
 	ldr r0, [r0]
 	ldr r2, data_0204966c @ =0x000011f5
 	movs r3, #0x80
-	bl func_02014238
+	bl SpriteList_AddAt
 	movs r1, #3
 	str r0, [r5, #0x68]
 	lsls r1, r1, #0xa
@@ -2010,16 +2010,16 @@ func_020492bc: @ 0x020492bc
 	bl func_02012fb4
 	ldr r0, [r5, #0x5c]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	ldr r0, [r5, #0x60]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	ldr r0, [r5, #0x64]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	ldr r0, [r5, #0x68]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	movs r3, #0x1f
 	mvns r3, r3
 	ldr r1, data_02049678 @ =0x00000886
@@ -2029,7 +2029,7 @@ func_020492bc: @ 0x020492bc
 	ldr r0, data_02049660 @ =0x027e0bb0
 	adds r2, r1, #1
 	ldr r0, [r0]
-	bl func_02014238
+	bl SpriteList_AddAt
 	movs r3, #0x1f
 	str r0, [r5, #0x70]
 	mvns r3, r3
@@ -2040,7 +2040,7 @@ func_020492bc: @ 0x020492bc
 	ldr r0, data_02049660 @ =0x027e0bb0
 	adds r2, r1, #2
 	ldr r0, [r0]
-	bl func_02014238
+	bl SpriteList_AddAt
 	str r0, [r5, #0x74]
 	adds r0, r5, #0
 	movs r1, #0
@@ -2492,20 +2492,20 @@ func_02049698: @ 0x02049698
 	cmp r0, #0
 	beq .L02049824
 	movs r1, #0x40
-	bl func_02012f68
+	bl Sprite_ClearFlags
 .L02049824:
 	ldr r0, [r4, #0x64]
 	movs r1, #0x40
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	ldr r0, [r4, #0x68]
 	movs r1, #0x40
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	ldr r0, [r4, #0x5c]
 	movs r1, #0x40
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	ldr r0, [r4, #0x60]
 	movs r1, #0x40
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	adds r0, r4, #0
 	ldr r1, [r0]
 	ldr r1, [r1, #4]
@@ -2516,7 +2516,7 @@ func_02049698: @ 0x02049698
 	bne .L0204985c
 	ldr r0, [r4, #0x64]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 .L0204985c:
 	adds r0, r4, #0
 	ldr r1, [r0]
@@ -2528,7 +2528,7 @@ func_02049698: @ 0x02049698
 	bne .L02049874
 	ldr r0, [r4, #0x68]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 .L02049874:
 	movs r0, #0x45
 	lsls r0, r0, #2
@@ -2543,10 +2543,10 @@ func_02049698: @ 0x02049698
 	bne .L0204989a
 	ldr r0, [r4, #0x5c]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	ldr r0, [r4, #0x60]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 .L0204989a:
 	adds r0, r4, #0
 	adds r0, #0xd8
@@ -2577,16 +2577,16 @@ func_02049698: @ 0x02049698
 .L020498ca:
 	ldr r0, [r4, #0x5c]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	ldr r0, [r4, #0x60]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	ldr r0, [r4, #0x64]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	ldr r0, [r4, #0x68]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	movs r0, #1
 	movs r1, #0
 	lsls r0, r0, #8
@@ -2671,7 +2671,7 @@ data_0204996c: @ 0x0204996c
 	cmp r0, #0
 	beq .L020499d2
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 .L020499d2:
 	ldr r0, [r4, #0x78]
 	cmp r0, #0
@@ -2766,16 +2766,16 @@ data_0204996c: @ 0x0204996c
 .L02049a7a:
 	ldr r0, [r4, #0x5c]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	ldr r0, [r4, #0x60]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	ldr r0, [r4, #0x64]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	ldr r0, [r4, #0x68]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	movs r0, #1
 	movs r1, #0
 	lsls r0, r0, #8
@@ -2859,7 +2859,7 @@ data_0204996c: @ 0x0204996c
 	cmp r0, #0
 	beq .L02049b78
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 .L02049b78:
 	ldr r0, [r4, #0x78]
 	cmp r0, #0
@@ -3687,7 +3687,7 @@ func_0204a068: @ 0x0204a068
 	ldr r0, [r0]
 	ldr r3, [r3]
 	adds r2, r1, #3
-	bl func_02014238
+	bl SpriteList_AddAt
 	adds r1, r5, #0
 	adds r1, #0xb8
 	str r0, [r1]
@@ -4961,7 +4961,7 @@ func_0204aba0: @ 0x0204aba0
 	adds r0, #0x48
 	subs r2, r1, #1
 	movs r3, #0xf2
-	bl func_02014238
+	bl SpriteList_AddAt
 	str r0, [r4, #0x54]
 	b .L0204abdc
 .L0204abd0:
@@ -5281,7 +5281,7 @@ func_0204acb4: @ 0x0204acb4
 	adds r0, #0xa0
 	ldr r0, [r0]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	adds r0, r4, #0
 	adds r0, #0xa0
 	ldr r6, [r0]
@@ -5392,7 +5392,7 @@ func_0204acb4: @ 0x0204acb4
 	adds r0, #0xa0
 	ldr r0, [r0]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	movs r0, #0xaa
 	movs r3, #0xa
 	str r4, [r5, #0x4c]
@@ -5496,7 +5496,7 @@ func_0204acb4: @ 0x0204acb4
 	adds r0, #0xa0
 	ldr r0, [r0]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	str r4, [r5, #0x50]
 	b .L0204b170
 .L0204b054:
@@ -5650,7 +5650,7 @@ data_0204b0d8: @ 0x0204b0d8
 	movs r4, #0
 	b .L0204b1b6
 .L0204b198:
-	bl func_01ffb09c
+	bl Net_GetLocalPlayerIdUnchecked
 	cmp r4, r0
 	beq .L0204b1b4
 	adds r0, r4, #0
@@ -5747,7 +5747,7 @@ data_0204b0d8: @ 0x0204b0d8
 	adds r0, #0xa0
 	ldr r0, [r0]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	adds r0, r4, #0
 	adds r0, #0xa0
 	ldr r6, [r0]
@@ -5788,7 +5788,7 @@ data_0204b0d8: @ 0x0204b0d8
 	adds r0, #0xa0
 	ldr r0, [r0]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	adds r0, r4, #0
 	adds r0, #0xa0
 	ldr r6, [r0]
@@ -6189,12 +6189,12 @@ func_0204b534: @ 0x0204b534
 	movs r1, #0x40
 	adds r0, #0xa0
 	ldr r0, [r0]
-	bl func_02012f34
+	bl Sprite_SetFlags
 	ldr r0, [r4, #0x38]
 	movs r1, #0x40
 	adds r0, #0xa0
 	ldr r0, [r0]
-	bl func_02012f34
+	bl Sprite_SetFlags
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
@@ -6788,12 +6788,12 @@ func_0204be08: @ 0x0204be08
 	movs r1, #0x40
 	adds r0, #0xa0
 	ldr r0, [r0]
-	bl func_02012f34
+	bl Sprite_SetFlags
 	ldr r0, [r4, #0x24]
 	movs r1, #0x40
 	adds r0, #0xa0
 	ldr r0, [r0]
-	bl func_02012f34
+	bl Sprite_SetFlags
 .L0204be4c:
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -6893,7 +6893,7 @@ func_0204beb8: @ 0x0204beb8
 	movs r1, #0x40
 	adds r0, #0xa0
 	ldr r0, [r0]
-	bl func_02012f34
+	bl Sprite_SetFlags
 .L0204befe:
 	movs r6, #0
 	b .L0204bf14
@@ -6904,7 +6904,7 @@ func_0204beb8: @ 0x0204beb8
 	movs r1, #0x40
 	adds r0, #0xa0
 	ldr r0, [r0]
-	bl func_02012f34
+	bl Sprite_SetFlags
 	adds3 r6, r6, 1
 .L0204bf14:
 	cmp r6, #4
@@ -6917,7 +6917,7 @@ func_0204beb8: @ 0x0204beb8
 	adds r0, #0xa0
 	ldr r0, [r0]
 	movs r1, #0x40
-	bl func_02012f68
+	bl Sprite_ClearFlags
 .L0204bf2a:
 	movs r6, #0
 	b .L0204bf40
@@ -6928,7 +6928,7 @@ func_0204beb8: @ 0x0204beb8
 	movs r1, #0x40
 	adds r0, #0xa0
 	ldr r0, [r0]
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	adds3 r6, r6, 1
 .L0204bf40:
 	cmp r6, #4
@@ -6943,33 +6943,33 @@ func_0204beb8: @ 0x0204beb8
 	adds r0, #0xa0
 	ldr r0, [r0]
 	movs r1, #0x40
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	ldr r0, [r5, #0x54]
 	movs r1, #0x40
 	adds r0, #0xa0
 	ldr r0, [r0]
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	ldr r0, [r5, #0x58]
 	movs r1, #0x40
 	adds r0, #0xa0
 	ldr r0, [r0]
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	b .L0204bf96
 .L0204bf74:
 	adds r0, #0xa0
 	ldr r0, [r0]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	ldr r0, [r5, #0x54]
 	movs r1, #0x40
 	adds r0, #0xa0
 	ldr r0, [r0]
-	bl func_02012f34
+	bl Sprite_SetFlags
 	ldr r0, [r5, #0x58]
 	movs r1, #0x40
 	adds r0, #0xa0
 	ldr r0, [r0]
-	bl func_02012f34
+	bl Sprite_SetFlags
 .L0204bf96:
 	adds r0, r5, #0
 	adds r0, #0x5c
@@ -7066,13 +7066,13 @@ func_0204beb8: @ 0x0204beb8
 	adds r0, #0xa0
 	ldr r0, [r0]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	b .L0204c04e
 .L0204c044:
 	adds r0, #0xa0
 	ldr r0, [r0]
 	movs r1, #0x40
-	bl func_02012f68
+	bl Sprite_ClearFlags
 .L0204c04e:
 	ldr r0, [sp]
 	cmp r0, #0
@@ -7081,13 +7081,13 @@ func_0204beb8: @ 0x0204beb8
 	adds r0, #0xa0
 	ldr r0, [r0]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	b .L0204c06c
 .L0204c062:
 	adds r0, #0xa0
 	ldr r0, [r0]
 	movs r1, #0x40
-	bl func_02012f68
+	bl Sprite_ClearFlags
 .L0204c06c:
 	ldr r0, [r5, #0x50]
 	cmp r0, #0
@@ -7097,13 +7097,13 @@ func_0204beb8: @ 0x0204beb8
 	adds r0, #0xa0
 	ldr r0, [r0]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	b .L0204c08c
 .L0204c082:
 	adds r0, #0xa0
 	ldr r0, [r0]
 	movs r1, #0x40
-	bl func_02012f68
+	bl Sprite_ClearFlags
 .L0204c08c:
 	adds r0, r5, #0
 	adds r0, #0x84
@@ -7131,23 +7131,23 @@ func_0204beb8: @ 0x0204beb8
 	adds r0, #0xa0
 	ldr r0, [r0]
 	movs r1, #0x40
-	bl func_02012f34
+	bl Sprite_SetFlags
 	ldr r0, [r5, #0x48]
 	movs r1, #0x40
 	adds r0, #0xa0
 	ldr r0, [r0]
-	bl func_02012f34
+	bl Sprite_SetFlags
 	b .L0204c0e0
 .L0204c0ca:
 	adds r0, #0xa0
 	ldr r0, [r0]
 	movs r1, #0x40
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	ldr r0, [r5, #0x48]
 	movs r1, #0x40
 	adds r0, #0xa0
 	ldr r0, [r0]
-	bl func_02012f68
+	bl Sprite_ClearFlags
 .L0204c0e0:
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
@@ -7410,12 +7410,12 @@ func_0204c294: @ 0x0204c294
 	movs r1, #0x40
 	adds r0, #0xa0
 	ldr r0, [r0]
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	ldr r0, [r4, #0x38]
 	movs r1, #0x40
 	adds r0, #0xa0
 	ldr r0, [r0]
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	ldr r1, [r4, #0x7c]
 	movs r0, #0xc
 	adds r2, r1, #0
@@ -7480,7 +7480,7 @@ func_0204c294: @ 0x0204c294
 	movs r1, #1
 	ldr r0, [r0]
 	lsls r1, r1, #0x16
-	bl func_02012f34
+	bl Sprite_SetFlags
 	b .L0204c5dc
 .L0204c368:
 	movs r0, #0
@@ -7510,14 +7510,14 @@ func_0204c294: @ 0x0204c294
 	movs r1, #1
 	ldr r0, [r0]
 	lsls r1, r1, #0x16
-	bl func_02012f34
+	bl Sprite_SetFlags
 	b .L0204c5dc
 .L0204c3a8:
 	ldr r0, [r4, #0x38]
 	movs r1, #0x40
 	adds r0, #0xa0
 	ldr r0, [r0]
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	adds r0, r4, #0
 	adds r0, #0xf4
 	adds r1, r4, #0
@@ -7546,7 +7546,7 @@ func_0204c294: @ 0x0204c294
 	movs r1, #1
 	ldr r0, [r0]
 	lsls r1, r1, #0x16
-	bl func_02012f34
+	bl Sprite_SetFlags
 	b .L0204c5dc
 .L0204c3f6:
 	movs r0, #0x59
@@ -7558,7 +7558,7 @@ func_0204c294: @ 0x0204c294
 	ldr r0, [r0]
 	adds r2, r1, #2
 	movs r3, #0x7f
-	bl func_02014238
+	bl SpriteList_AddAt
 	adds r1, r4, #0
 	adds r1, #0xb4
 	str r0, [r1]
@@ -7644,7 +7644,7 @@ func_0204c294: @ 0x0204c294
 	ldr r0, [r0]
 	adds r2, r1, #1
 	movs r3, #0x7f
-	bl func_02014238
+	bl SpriteList_AddAt
 	adds r1, r4, #0
 	adds r1, #0xb4
 	str r0, [r1]

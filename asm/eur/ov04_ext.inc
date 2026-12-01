@@ -45,8 +45,8 @@
 	.thumb_set ObjectManager_DeleteAll, 0x0200ef4d
 	.thumb_set func_02011df0, 0x02011df1
 	.thumb_set func_02011e08, 0x02011e09
-	.thumb_set func_02012f30, 0x02012f31
-	.thumb_set func_02012f64, 0x02012f65
+	.thumb_set Sprite_SetFlags, 0x02012f31
+	.thumb_set Sprite_ClearFlags, 0x02012f65
 	.thumb_set func_02013edc, 0x02013edd
 	.thumb_set func_02013ee8, 0x02013ee9
 	.thumb_set func_02013ef8, 0x02013ef9

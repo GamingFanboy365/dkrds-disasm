@@ -69,7 +69,7 @@ func_02050ac4: @ 0x02050ac4
 	adds r4, r0, #0
 	movs r0, #0
 	bl func_02014924
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L02050b96
 	ldr r0, data_02050bf4 @ =0x00000983
@@ -195,7 +195,7 @@ func_02050c00: @ 0x02050c00
 	bl Object_SetState
 	b .L02050da6
 .L02050c5c:
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L02050c70
 	ldr r3, data_02050db8 @ =0x0209bd14
@@ -665,27 +665,27 @@ func_02050f9c: @ 0x02050f9c
 	bl func_0203e9b0
 	cmp r0, #0
 	bne .L02051056
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, data_0205127c @ =0x027e0c48
 	ldr r0, [r0, r1]
 	ldr r1, [r0]
 	ldr r1, [r1, #0x44]
 	blx r1
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, data_0205127c @ =0x027e0c48
 	ldr r0, [r0, r1]
 	movs r1, #0
 	bl func_02036ba0
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, data_0205127c @ =0x027e0c48
 	ldr r0, [r0, r1]
 	movs r1, #1
 	bl func_02034e04
 .L02051056:
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L0205106a
 	ldr r3, data_02051280 @ =0x0209bcb4
@@ -1011,7 +1011,7 @@ func_0205129c: @ 0x0205129c
 	bl func_02009378
 	b .L020512e8
 .L020512da:
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	bne .L020512e6
 	movs r0, #1
@@ -5259,7 +5259,7 @@ func_0205331c: @ 0x0205331c
 	adds r0, #0x54
 	strb r1, [r0]
 .L02053364:
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L020533d6
 	adds r0, r5, #0
@@ -5271,7 +5271,7 @@ func_0205331c: @ 0x0205331c
 	cmp r4, r0
 	beq .L020533ca
 	ldr r6, [r5, #0x10]
-	bl func_01ffb09c
+	bl Net_GetLocalPlayerIdUnchecked
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
 	movs r0, #0x14
@@ -7264,7 +7264,7 @@ func_02054160: @ 0x02054160
 	ldr r0, [r0]
 	subs r2, r1, #2
 	movs r3, #1
-	bl func_020140dc
+	bl SpriteList_Add
 	movs r1, #0x5a
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -7273,14 +7273,14 @@ func_02054160: @ 0x02054160
 	ldr r0, [r0]
 	subs r2, r1, #2
 	movs r3, #1
-	bl func_020140dc
+	bl SpriteList_Add
 	movs r1, #0x5b
 	lsls r1, r1, #2
 	str r0, [r5, r1]
 	subs r0, r1, #4
 	ldr r0, [r5, r0]
 	movs r1, #1
-	bl func_02012f30
+	bl Sprite_SetFlags
 	movs r0, #0x5a
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]

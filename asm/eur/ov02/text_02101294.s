@@ -1273,15 +1273,15 @@ ov02_func_02101c28: @ 0x02101c28
 	ldr r0, [sp, #8]
 	movs r1, #1
 	ldr r0, [r0, #8]
-	bl func_02012f30
+	bl Sprite_SetFlags
 	ldr r0, [sp, #8]
 	movs r1, #2
 	ldr r0, [r0, #0xc]
-	bl func_02012f30
+	bl Sprite_SetFlags
 	ldr r0, [sp, #8]
 	movs r1, #3
 	ldr r0, [r0, #0x10]
-	bl func_02012f30
+	bl Sprite_SetFlags
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 ov02_data_02101c84: @ 0x02101c84
@@ -1319,7 +1319,7 @@ ov02_func_02101cac: @ 0x02101cac
 .Lov02_02101cb4:
 	ldr r0, [r5, #4]
 	adds r1, r6, #0
-	bl func_02012f30
+	bl Sprite_SetFlags
 	adds3 r4, r4, 1
 	adds3 r5, r5, 4
 	cmp r4, #4
@@ -1336,7 +1336,7 @@ ov02_func_02101cc8: @ 0x02101cc8
 .Lov02_02101cd0:
 	ldr r0, [r5, #4]
 	adds r1, r6, #0
-	bl func_02012f64
+	bl Sprite_ClearFlags
 	adds3 r4, r4, 1
 	adds3 r5, r5, 4
 	cmp r4, #4

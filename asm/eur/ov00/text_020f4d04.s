@@ -5335,7 +5335,7 @@ ov00_func_020f72f4: @ 0x020f72f4
 	movs r0, #0x14
 	str r0, [sp, #0x24]
 .Lov00_020f7504:
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov00_020f751e
 	bl func_02009474
@@ -5359,7 +5359,7 @@ ov00_func_020f72f4: @ 0x020f72f4
 	movs r1, #1
 	blx Math_Wrap
 	str r0, [sp, #0x90]
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov00_020f7550
 	ldr r0, ov00_data_020f76b4 @ =0x020d4314

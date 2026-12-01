@@ -13,18 +13,18 @@ func_02014184: @ 0x02014184
 	bl operator_new_tagged
 	adds r4, r0, #0
 	beq .L020141a0
-	bl func_02012c9c
+	bl Sprite_Ctor
 	adds r4, r0, #0
 .L020141a0:
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl func_0201442c
+	bl SpriteList_Link
 	ldr r1, [sp]
 	adds r0, r4, #0
 	bl func_02012f1c
 	ldr r1, [sp, #0x1c]
 	adds r0, r4, #0
-	bl func_02012f54
+	bl Sprite_SetScreen
 	adds r0, r4, #0
 	ldr r3, [r0]
 	ldr r2, [sp, #0x18]
@@ -43,14 +43,14 @@ func_02014184: @ 0x02014184
 	bl func_020130b8
 	adds r1, r0, #0
 	movs r0, #4
-	bl func_02017dcc
+	bl VramPool_Alloc
 	b .L020141f2
 .L020141e4:
 	adds r0, r4, #0
 	bl func_020130b8
 	adds r1, r0, #0
 	movs r0, #5
-	bl func_02017dcc
+	bl VramPool_Alloc
 .L020141f2:
 	str r0, [r4, #0x10]
 	movs r0, #0
@@ -87,12 +87,12 @@ func_02014184: @ 0x02014184
 	adds r0, r4, #0
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02014238
-func_02014238: @ 0x02014238
+	thumb_func_start SpriteList_AddAt
+SpriteList_AddAt: @ 0x02014238
 	push {r3, r4, r5, lr}
 	adds r5, r3, #0
 	ldr r3, [sp, #0x14]
-	bl func_020140e0
+	bl SpriteList_Add
 	ldr r3, [r0]
 	ldr r2, [sp, #0x10]
 	ldr r3, [r3, #0xc]
@@ -117,7 +117,7 @@ func_02014254: @ 0x02014254
 	bne .L02014272
 	ldr r2, [r4, #0x10]
 	ldr r3, [r3, #0x28]
-	bl func_020140e0
+	bl SpriteList_Add
 	str r0, [r4]
 .L02014272:
 	pop {r4, pc}
@@ -142,10 +142,10 @@ func_02014274: @ 0x02014274
 	bl func_02015030
 	adds r0, r7, #0
 	adds r1, r4, #0
-	bl func_0201442c
+	bl SpriteList_Link
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl func_02012f54
+	bl Sprite_SetScreen
 	cmp r6, #0
 	beq .L020142b4
 	bl func_02014b88
@@ -156,14 +156,14 @@ func_02014274: @ 0x02014274
 	bl func_020130b8
 	adds r1, r0, #0
 	movs r0, #4
-	bl func_02017dcc
+	bl VramPool_Alloc
 	b .L020142d2
 .L020142c4:
 	adds r0, r4, #0
 	bl func_020130b8
 	adds r1, r0, #0
 	movs r0, #5
-	bl func_02017dcc
+	bl VramPool_Alloc
 .L020142d2:
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
@@ -218,7 +218,7 @@ func_02014274: @ 0x02014274
 	movs r1, #2
 	adds r0, r4, #0
 	lsls r1, r1, #0xe
-	bl func_02012f68
+	bl Sprite_ClearFlags
 	movs r0, #2
 	lsls r0, r0, #0xa
 	tst r0, r5
@@ -336,8 +336,8 @@ func_02014410: @ 0x02014410
 	adds r0, r4, #0
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0201442c
-func_0201442c: @ 0x0201442c
+	thumb_func_start SpriteList_Link
+SpriteList_Link: @ 0x0201442c
 	ldr r2, [r0]
 	cmp r2, #0
 	beq .L0201443a
@@ -360,13 +360,13 @@ func_02014448: @ 0x02014448
 	push {r3, lr}
 	cmp r2, #0
 	bne .L02014454
-	bl func_0201442c
+	bl SpriteList_Link
 	pop {r3, pc}
 .L02014454:
 	ldr r3, [r2, #4]
 	cmp r3, #0
 	bne .L02014460
-	bl func_0201442c
+	bl SpriteList_Link
 	pop {r3, pc}
 .L02014460:
 	str r1, [r3, #8]
@@ -385,7 +385,7 @@ func_02014474: @ 0x02014474
 	push {r3, lr}
 	cmp r2, #0
 	bne .L02014480
-	bl func_0201442c
+	bl SpriteList_Link
 	pop {r3, pc}
 .L02014480:
 	ldr r3, [r2, #8]
@@ -2063,7 +2063,7 @@ func_02015030: @ 0x02015030
 	movs r1, #2
 	ldrsh r1, [r4, r1]
 	adds r0, r5, #0
-	bl func_02012ee8
+	bl Sprite_SetAsset
 	adds r5, #0x9c
 	str r4, [r5]
 	add sp, #0x28
@@ -2679,8 +2679,8 @@ func_02015474: @ 0x02015474
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_020154f0
-func_020154f0: @ 0x020154f0
+	thumb_func_start Sprite_GetAssetData
+Sprite_GetAssetData: @ 0x020154f0
 	push {r3, lr}
 	movs r1, #0
 	mvns r1, r1
@@ -4714,7 +4714,7 @@ func_02016308: @ 0x02016308
 	movs r0, #0
 	ldrh r1, [r1, #0xe]
 	lsls r1, r1, #4
-	bl func_02017dcc
+	bl VramPool_Alloc
 	asrs r0, r0, #4
 	strh r0, [r4, #0x14]
 	movs r0, #0
@@ -4938,7 +4938,7 @@ func_020164c4: @ 0x020164c4
 	ldr r1, [r4, #0xc]
 	movs r0, #1
 	ldrh r1, [r1, #4]
-	bl func_02017dcc
+	bl VramPool_Alloc
 	asrs r0, r0, #4
 	strh r0, [r4, #0x10]
 	movs r0, #0
@@ -6013,7 +6013,7 @@ func_02016c30: @ 0x02016c30
 	ldrh r1, [r5, #0xe]
 	movs r0, #0
 	lsls r1, r1, #4
-	bl func_02017dcc
+	bl VramPool_Alloc
 	asrs r0, r0, #4
 	strh r0, [r4, #2]
 .L02016ca2:
@@ -6038,7 +6038,7 @@ func_02016c30: @ 0x02016c30
 	bne .L02016cd6
 	ldrh r1, [r5, #4]
 	movs r0, #1
-	bl func_02017dcc
+	bl VramPool_Alloc
 	asrs r0, r0, #4
 	strh r0, [r4, #4]
 .L02016cd6:
@@ -8560,8 +8560,8 @@ func_02017c74: @ 0x02017c74
 .L02017dca:
 	pop {r3, pc}
 
-	thumb_func_start func_02017dcc
-func_02017dcc: @ 0x02017dcc
+	thumb_func_start VramPool_Alloc
+VramPool_Alloc: @ 0x02017dcc
 	push {r3, lr}
 	lsls r2, r0, #3
 	ldr r0, data_02017ddc @ =0x020b1658

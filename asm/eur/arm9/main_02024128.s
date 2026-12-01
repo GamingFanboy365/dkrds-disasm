@@ -829,7 +829,7 @@ func_02024770: @ 0x02024770
 	push {r4, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	bne .L02024784
 	adds r0, r4, #0
@@ -846,7 +846,7 @@ func_02024770: @ 0x02024770
 	ldr r0, [r4, r0]
 	adds r0, r1, r0
 	str r0, [r4, #0x3c]
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L0202480e
 	movs r0, #0x31
@@ -1372,7 +1372,7 @@ func_02024bbc: @ 0x02024bbc
 	ldrb r6, [r6]
 	str r6, [sp, #0x10]
 	bl func_0202ecdc
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	movs r1, #0x47
 	lsls r1, r1, #2
 	ldr r1, [r5, r1]
@@ -1738,7 +1738,7 @@ func_02024ecc: @ 0x02024ecc
 	ldr r1, data_02024f60 @ =0x00000666
 	cmp r0, r1
 	bge .L02024f10
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	movs r1, #0x56
 	lsls r1, r1, #2
 	ldr r1, [r4, r1]
@@ -2104,7 +2104,7 @@ func_02025164: @ 0x02025164
 	ldr r3, [r6, #0x20]
 	ldr r0, [r0]
 	bl Object_Spawn
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, data_020252a8 @ =0x027e0c48
 	ldr r1, [r0, r1]
@@ -2114,7 +2114,7 @@ func_02025164: @ 0x02025164
 	blx VEC_DistanceSq
 	adds r5, r0, #0
 	movs r4, #0
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	movs r1, #0x47
 	lsls r1, r1, #2
 	ldr r1, [r6, r1]
@@ -2135,7 +2135,7 @@ func_02025164: @ 0x02025164
 	movs r1, #0x72
 	blx FX_Mul
 	adds r5, r0, #0
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	movs r1, #0x47
 	lsls r1, r1, #2
 	ldr r1, [r6, r1]
@@ -2226,7 +2226,7 @@ func_020252c8: @ 0x020252c8
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02025322
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L02025312
 	movs r0, #0x17
@@ -2300,7 +2300,7 @@ func_02025334: @ 0x02025334
 	lsls r1, r1, #2
 	str r0, [r5, r1]
 	movs r6, #0
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	movs r3, #0x47
 	lsls r3, r3, #2
 	ldr r1, [r5, r3]
@@ -2319,7 +2319,7 @@ func_02025334: @ 0x02025334
 .L02025392:
 	cmp r6, #0
 	bne .L020253a6
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	movs r1, #0x56
 	lsls r1, r1, #2
 	ldr r1, [r5, r1]
@@ -3055,7 +3055,7 @@ func_02025934: @ 0x02025934
 	sub sp, #8
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	movs r1, #0x47
 	lsls r1, r1, #2
 	ldr r2, [r5, r1]
@@ -5243,7 +5243,7 @@ func_020269fc: @ 0x020269fc
 	bl func_0203e958
 	cmp r0, #0
 	beq .L02026adc
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, data_02026b64 @ =0x027e0c48
 	ldr r4, [r0, r1]
@@ -7078,7 +7078,7 @@ func_02027830: @ 0x02027830
 	adds r0, #0xbc
 	ldr r0, [r0]
 	movs r1, #0x40
-	bl func_02012f30
+	bl Sprite_SetFlags
 	adds r1, r4, #0
 	adds r1, #0xbc
 	adds r0, r4, #0
@@ -7103,7 +7103,7 @@ func_02027830: @ 0x02027830
 	adds r0, #0xbc
 	ldr r0, [r0]
 	movs r1, #0x40
-	bl func_02012f30
+	bl Sprite_SetFlags
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xd9
@@ -7114,7 +7114,7 @@ func_02027830: @ 0x02027830
 	adds r0, #0xbc
 	ldr r0, [r0]
 	movs r1, #0x40
-	bl func_02012f64
+	bl Sprite_ClearFlags
 	adds r0, r4, #0
 	movs r1, #1
 	adds r0, #0xd9
@@ -7171,7 +7171,7 @@ func_0202790c: @ 0x0202790c
 	bl func_02013030
 	ldr r0, [r5, #0x54]
 	movs r1, #0x40
-	bl func_02012f30
+	bl Sprite_SetFlags
 	ldr r0, [r5, #0x54]
 	movs r1, #2
 	bl func_02012f80
@@ -7202,11 +7202,11 @@ func_0202795c: @ 0x0202795c
 	ldr r0, [r5, #0x54]
 	ble .L0202797e
 	movs r1, #0x40
-	bl func_02012f64
+	bl Sprite_ClearFlags
 	b .L02027984
 .L0202797e:
 	movs r1, #0x40
-	bl func_02012f30
+	bl Sprite_SetFlags
 .L02027984:
 	adds3 r6, r6, 1
 	adds3 r4, r4, 2
@@ -7480,12 +7480,12 @@ func_02027ae0: @ 0x02027ae0
 	adds r0, #0xec
 	ldr r0, [r0]
 	movs r1, #2
-	bl func_02012f30
+	bl Sprite_SetFlags
 	adds r0, r5, #0
 	adds r0, #0xf0
 	ldr r0, [r0]
 	movs r1, #2
-	bl func_02012f30
+	bl Sprite_SetFlags
 	adds r1, r5, #0
 	adds r1, #0xec
 	adds r0, r5, #0

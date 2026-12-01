@@ -1454,7 +1454,7 @@ func_02039018: @ 0x02039018
 	ldr r1, [r1, #0x38]
 	blx r1
 	ldr r6, [r4, #0x10]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r6, r0
 	beq .L02039060
 	b .L0203916c
@@ -1672,7 +1672,7 @@ func_020391e8: @ 0x020391e8
 	cmp r0, #0
 	beq .L020392ee
 	ldr r5, [r4, #0x10]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r5, r0
 	bne .L02039208
 	movs r0, #0x29
@@ -1888,7 +1888,7 @@ func_02039300: @ 0x02039300
 	lsls r0, r0, #2
 	str r1, [r5, r0]
 	ldr r4, [r5, #0x10]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r0, r4
 	bne .L020393aa
 	movs r0, #8
@@ -1942,7 +1942,7 @@ func_02039300: @ 0x02039300
 	lsls r0, r0, #2
 	str r1, [r5, r0]
 	ldr r4, [r5, #0x10]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r0, r4
 	bne .L02039416
 	movs r0, #8
@@ -2003,7 +2003,7 @@ func_02039300: @ 0x02039300
 	str r1, [r5, r0]
 	ldr r4, [r5, #0x10]
 	movs r6, #3
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r0, r4
 	bne .L02039496
 	movs r0, #8
@@ -2087,7 +2087,7 @@ func_02039300: @ 0x02039300
 	str r1, [r5, r0]
 	ldr r4, [r5, #0x10]
 	movs r6, #3
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r0, r4
 	bne .L02039546
 	movs r0, #8
@@ -2220,14 +2220,14 @@ data_02039620: @ 0x02039620
 	movs r0, #0x3e
 	tst r0, r1
 	beq .L020396d8
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	adds r6, r0, #0
 	movs r0, #0xa3
 	lsls r0, r0, #2
 	ldr r4, [r5, r0]
 	cmp r4, r5
 	beq .L02039688
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	bne .L02039688
 	cmp r4, #0
@@ -2448,7 +2448,7 @@ func_02039798: @ 0x02039798
 	adds r0, r4, #0
 	bl func_0203ae50
 	ldr r5, [r4, #0x10]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r5, r0
 	bne .L02039806
 	movs r1, #0x62
@@ -2504,7 +2504,7 @@ func_02039820: @ 0x02039820
 	cmp r0, #0
 	beq .L02039906
 	ldr r5, [r4, #0x10]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r0, r5
 	bne .L02039866
 	movs r0, #1
@@ -2671,7 +2671,7 @@ func_02039924: @ 0x02039924
 	bl Sound_PlaySE
 .L02039990:
 	ldr r4, [r4, #0x10]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r4, r0
 	bne .L020399a2
 	ldr r0, data_020399ac @ =0x000004cd
@@ -3115,7 +3115,7 @@ func_0203a0fc: @ 0x0203a0fc
 	sub sp, #0x1c
 	adds r4, r0, #0
 	ldr r5, [r4, #0x10]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r5, r0
 	beq .L0203a10e
 	b .L0203a240
@@ -3194,7 +3194,7 @@ func_0203a0fc: @ 0x0203a0fc
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	bl sym_020ed5dc
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L0203a240
 	movs r0, #0x82
@@ -3320,7 +3320,7 @@ func_0203a2a8: @ 0x0203a2a8
 	cmp r0, #1
 	bhi .L0203a2d4
 	ldr r4, [r5, #0x10]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r4, r0
 	bne .L0203a2d4
 	ldr r0, data_0203a3f8 @ =0x027e0bac
@@ -3355,10 +3355,10 @@ func_0203a2a8: @ 0x0203a2a8
 	pop {r3, r4, r5, r6, pc}
 .L0203a2fc:
 	ldr r4, [r5, #0x10]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r4, r0
 	bne .L0203a36e
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L0203a36e
 	ldr r0, data_0203a3f8 @ =0x027e0bac
@@ -3418,7 +3418,7 @@ func_0203a2a8: @ 0x0203a2a8
 	movs r2, #5
 	bl func_02056f20
 	ldr r4, [r5, #0x10]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r4, r0
 	bne .L0203a3b4
 	movs r2, #0x22
@@ -3495,7 +3495,7 @@ func_0203a404: @ 0x0203a404
 	str r1, [r4, r0]
 .L0203a422:
 	ldr r5, [r4, #0x10]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r0, r5
 	bne .L0203a430
 	movs r0, #1
@@ -3607,7 +3607,7 @@ func_0203a4e0: @ 0x0203a4e0
 	str r0, [sp, #0x14]
 	str r3, [sp, #0xc]
 	ldr r7, [sp, #0x30]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	ldr r1, [sp, #0x14]
 	cmp r0, r1
 	bne .L0203a50e
@@ -4857,11 +4857,11 @@ func_0203ae50: @ 0x0203ae50
 	bl func_0205ac04
 	adds r0, r4, #0
 	bl func_0205abe4
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L0203aeae
 	ldr r5, [r4, #0x10]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r5, r0
 	beq .L0203aeae
 	adds r0, r4, #0
@@ -7684,7 +7684,7 @@ func_0203c350: @ 0x0203c350
 func_0203c358: @ 0x0203c358
 	push {r4, lr}
 	ldr r4, [r0, #0x10]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r0, r4
 	bne .L0203c368
 	movs r0, #1

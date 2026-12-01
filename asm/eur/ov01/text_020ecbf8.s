@@ -804,7 +804,7 @@ ov01_func_020ed0d8: @ 0x020ed0d8
 	adds r0, r5, #0
 	bl ov01_func_020ed93c
 	ldr r0, ov01_data_020ed3bc @ =0x000009f4
-	bl func_0201573c
+	bl Sprite_GetAssetData
 	adds r7, r0, #0
 	adds r7, #0xc
 	ldrh r0, [r7, #4]
@@ -5677,7 +5677,7 @@ ov01_func_020ef6e4: @ 0x020ef6e4
 	ldr r0, [r0]
 	subs r2, r1, #2
 	movs r3, #0
-	bl func_020140dc
+	bl SpriteList_Add
 	movs r1, #0xb6
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -5686,7 +5686,7 @@ ov01_func_020ef6e4: @ 0x020ef6e4
 	ldr r0, [r0]
 	subs r2, r1, #2
 	movs r3, #0
-	bl func_020140dc
+	bl SpriteList_Add
 	movs r1, #0xb7
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -5724,13 +5724,13 @@ ov01_func_020ef6e4: @ 0x020ef6e4
 	ldr r0, [r0]
 	subs r2, r1, #2
 	movs r3, #0
-	bl func_020140dc
+	bl SpriteList_Add
 	movs r1, #0xbb
 	lsls r1, r1, #2
 	str r0, [r5, r1]
 	ldr r0, [r5, r1]
 	movs r1, #1
-	bl func_02012f30
+	bl Sprite_SetFlags
 	movs r0, #0xbb
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
@@ -5741,7 +5741,7 @@ ov01_func_020ef6e4: @ 0x020ef6e4
 	ldr r0, [r0]
 	subs r2, r1, #2
 	movs r3, #0
-	bl func_020140dc
+	bl SpriteList_Add
 	movs r1, #0x2f
 	lsls r1, r1, #4
 	str r0, [r5, r1]
@@ -7511,7 +7511,7 @@ ov01_func_020f053c: @ 0x020f053c
 	bl func_02014234
 	movs r1, #4
 	str r0, [r4, #0x64]
-	bl func_02012f30
+	bl Sprite_SetFlags
 	movs r1, #1
 	movs r0, #0x64
 	lsls r1, r1, #0xc
@@ -7539,7 +7539,7 @@ ov01_func_020f053c: @ 0x020f053c
 	bl func_02014234
 	movs r1, #4
 	str r0, [r4, #0x64]
-	bl func_02012f30
+	bl Sprite_SetFlags
 	movs r1, #1
 	movs r0, #0x63
 	lsls r1, r1, #0xc
@@ -8088,7 +8088,7 @@ ov01_func_020f09f0: @ 0x020f09f0
 	bl func_02014234
 	movs r1, #4
 	str r0, [r4, #0x64]
-	bl func_02012f30
+	bl Sprite_SetFlags
 	bl func_020513a8
 	cmp r0, #0
 	beq .Lov01_020f0aea

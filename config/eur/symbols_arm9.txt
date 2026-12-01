@@ -43,9 +43,9 @@ func_01ffa424 0x01ffa424 arm
 func_01ffa53c 0x01ffa53c arm
 func_01ffa63c 0x01ffa63c arm
 func_01ffa748 0x01ffa748 arm
-func_01ffb060 0x01ffb060 thumb
-func_01ffb07c 0x01ffb07c thumb
-func_01ffb09c 0x01ffb09c thumb
+Net_IsConnected 0x01ffb060 thumb
+Net_GetLocalPlayerId 0x01ffb07c thumb
+Net_GetLocalPlayerIdUnchecked 0x01ffb09c thumb
 Object_SetPosition 0x01ffb0b0 thumb
 Object_GetPositionXYZ 0x01ffb0b8 thumb
 func_01ffb0cc 0x01ffb0cc thumb
@@ -1082,12 +1082,12 @@ func_02012c98 0x02012c98 thumb
 func_02012d08 0x02012d08 thumb
 func_02012da4 0x02012da4 thumb
 func_02012e48 0x02012e48 thumb
-func_02012ee4 0x02012ee4 thumb
+Sprite_SetAsset 0x02012ee4 thumb
 func_02012f18 0x02012f18 thumb
 func_02012f20 0x02012f20 thumb
-func_02012f30 0x02012f30 thumb
-func_02012f50 0x02012f50 thumb
-func_02012f64 0x02012f64 thumb
+Sprite_SetFlags 0x02012f30 thumb
+Sprite_SetScreen 0x02012f50 thumb
+Sprite_ClearFlags 0x02012f64 thumb
 func_02012f80 0x02012f80 thumb
 func_02012fa0 0x02012fa0 thumb
 func_02012fb0 0x02012fb0 thumb
@@ -1123,7 +1123,7 @@ func_02013fb0 0x02013fb0 thumb
 func_02013fcc 0x02013fcc thumb
 func_0201405c 0x0201405c thumb
 func_0201409c 0x0201409c thumb
-func_020140dc 0x020140dc thumb
+SpriteList_Add 0x020140dc thumb
 func_02014180 0x02014180 thumb
 func_02014234 0x02014234 thumb
 func_02014250 0x02014250 thumb
@@ -1197,7 +1197,7 @@ func_0201568c 0x0201568c thumb
 func_020156a8 0x020156a8 thumb
 func_020156b4 0x020156b4 thumb
 func_020156c0 0x020156c0 thumb
-func_0201573c 0x0201573c thumb
+Sprite_GetAssetData 0x0201573c thumb
 func_02015750 0x02015750 thumb
 func_02015788 0x02015788 thumb
 func_020157a8 0x020157a8 thumb
@@ -1381,7 +1381,7 @@ func_02017e74 0x02017e74 thumb
 func_02017e9c 0x02017e9c thumb
 func_02017f3c 0x02017f3c thumb
 func_02017f80 0x02017f80 thumb
-func_020180d8 0x020180d8 thumb
+VramPool_Alloc 0x020180d8 thumb
 func_020180ec 0x020180ec thumb
 func_02018100 0x02018100 thumb
 func_02018114 0x02018114 thumb

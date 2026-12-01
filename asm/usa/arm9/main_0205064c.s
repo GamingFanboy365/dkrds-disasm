@@ -74,7 +74,7 @@ func_020506a4: @ 0x020506a4
 	adds r0, r5, #0
 	ldr r3, [r5, #0x20]
 	adds r0, #0x48
-	bl func_02014238
+	bl SpriteList_AddAt
 	str r0, [r5, #0x54]
 	bl func_02014e10
 	adds r3, r0, #0
@@ -92,7 +92,7 @@ func_020506a4: @ 0x020506a4
 	ldr r3, [r5, #0x20]
 	adds r0, #0x48
 	adds r2, r4, #0
-	bl func_02014238
+	bl SpriteList_AddAt
 	str r0, [r5, #0x58]
 	movs r0, #0
 	str r0, [r5, #0x5c]
@@ -761,7 +761,7 @@ func_02050bec: @ 0x02050bec
 	ldrsh r2, [r4, r2]
 	ldr r0, [r0]
 	ldr r3, [r4, #4]
-	bl func_02014238
+	bl SpriteList_AddAt
 	str r0, [r5, #0x54]
 	adds3 r6, r6, 1
 	adds r4, #0xc
@@ -3916,7 +3916,7 @@ func_02052414: @ 0x02052414
 	adds r0, #0x54
 	strb r1, [r0]
 .L0205245c:
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L020524ce
 	adds r0, r5, #0
@@ -3928,7 +3928,7 @@ func_02052414: @ 0x02052414
 	cmp r4, r0
 	beq .L020524c2
 	ldr r6, [r5, #0x10]
-	bl func_01ffb09c
+	bl Net_GetLocalPlayerIdUnchecked
 	lsls r0, r0, #0x10
 	lsrs r2, r0, #0x10
 	movs r0, #0x14
@@ -4276,7 +4276,7 @@ func_020526cc: @ 0x020526cc
 	ldrsh r2, [r4, r2]
 	ldr r0, [r0]
 	ldr r3, data_020527b4 @ =0x0000010e
-	bl func_02014238
+	bl SpriteList_AddAt
 	movs r1, #0x13
 	lsls r1, r1, #4
 	str r0, [r6, r1]
@@ -4294,7 +4294,7 @@ func_020526cc: @ 0x020526cc
 	ldr r0, [r0]
 	adds r2, r1, #1
 	adds r3, #0x3c
-	bl func_02014238
+	bl SpriteList_AddAt
 	movs r1, #0x51
 	lsls r1, r1, #2
 	str r0, [r7, r1]
@@ -4633,7 +4633,7 @@ func_02052988: @ 0x02052988
 	adds r2, r1, #2
 	ldr r0, [r0]
 	movs r3, #0xd
-	bl func_02014238
+	bl SpriteList_AddAt
 	movs r1, #0x52
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -4647,7 +4647,7 @@ func_02052988: @ 0x02052988
 	adds r2, r1, #0
 	ldr r0, [r0]
 	adds r2, #0x50
-	bl func_02014238
+	bl SpriteList_AddAt
 	movs r1, #0x59
 	movs r3, #0x65
 	lsls r1, r1, #2
@@ -5857,7 +5857,7 @@ func_02053250: @ 0x02053250
 	ldr r2, data_020535b8 @ =0x000009c7
 	ldr r0, [r0]
 	movs r3, #0x46
-	bl func_02014238
+	bl SpriteList_AddAt
 	movs r1, #0x55
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -5907,7 +5907,7 @@ func_02053250: @ 0x02053250
 	ldr r2, data_020535b8 @ =0x000009c7
 	ldr r0, [r0]
 	movs r3, #0xba
-	bl func_02014238
+	bl SpriteList_AddAt
 	movs r1, #0x56
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -5916,7 +5916,7 @@ func_02053250: @ 0x02053250
 	ldr r0, [r0]
 	subs r2, r1, #2
 	movs r3, #1
-	bl func_020140e0
+	bl SpriteList_Add
 	movs r1, #0x5a
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -5925,14 +5925,14 @@ func_02053250: @ 0x02053250
 	ldr r0, [r0]
 	subs r2, r1, #2
 	movs r3, #1
-	bl func_020140e0
+	bl SpriteList_Add
 	movs r1, #0x5b
 	lsls r1, r1, #2
 	str r0, [r5, r1]
 	subs r0, r1, #4
 	ldr r0, [r5, r0]
 	movs r1, #1
-	bl func_02012f34
+	bl Sprite_SetFlags
 	movs r0, #0x5a
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
@@ -6311,7 +6311,7 @@ func_0205364c: @ 0x0205364c
 	ldr r0, [r0]
 	lsls r2, r2, #2
 	movs r3, #0x80
-	bl func_02014238
+	bl SpriteList_AddAt
 	str r0, [r4, #0x14]
 	ldr r0, data_0205373c @ =0x027e0c48
 	adds r1, r4, #0
@@ -7296,7 +7296,7 @@ func_02053e20: @ 0x02053e20
 	beq .L02053ec0
 	ldr r0, data_02054164 @ =0x000008ac
 	ldr r4, [r1, r0]
-	bl func_01ffb09c
+	bl Net_GetLocalPlayerIdUnchecked
 	cmp r0, r4
 	beq .L02053ec2
 .L02053ec0:
@@ -7317,7 +7317,7 @@ func_02053e20: @ 0x02053e20
 	ldr r0, data_02054164 @ =0x000008ac
 	ldr r0, [r1, r0]
 	str r0, [sp, #0x10]
-	bl func_01ffb09c
+	bl Net_GetLocalPlayerIdUnchecked
 	ldr r1, [sp, #0x10]
 	cmp r0, r1
 	beq .L02053f22
@@ -7675,7 +7675,7 @@ data_0205417c: @ 0x0205417c
 	bl func_01fff5fc
 	cmp r0, #0
 	beq .L020541e2
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	ldr r1, [sp, #0x1c]
 	cmp r1, r0
 	beq .L0205422e
@@ -7723,7 +7723,7 @@ data_0205417c: @ 0x0205417c
 	cmp r0, #0
 	beq .L0205422e
 .L020541fa:
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	ldr r1, [sp, #0x1c]
 	cmp r1, r0
 	beq .L0205422e
@@ -7785,7 +7785,7 @@ func_02054258: @ 0x02054258
 	beq .L0205427a
 	ldr r0, data_02054438 @ =0x000008ac
 	ldr r4, [r1, r0]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r4, r0
 	beq .L0205427c
 .L0205427a:
@@ -7806,7 +7806,7 @@ func_02054258: @ 0x02054258
 	beq .L020542a0
 	ldr r0, data_02054438 @ =0x000008ac
 	ldr r4, [r1, r0]
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	cmp r4, r0
 	bne .L020542a2
 .L020542a0:
@@ -8071,7 +8071,7 @@ func_02054458: @ 0x02054458
 	ldr r0, [r6, r4]
 	movs r1, #0
 	bl func_02036874
-	bl func_01ffb07c
+	bl Net_GetLocalPlayerId
 	ldr r2, [r6, r4]
 	ldr r1, data_02054514 @ =0x000008ac
 	str r0, [r2, r1]
@@ -8201,7 +8201,7 @@ data_02054588: @ 0x02054588
 func_0205458c: @ 0x0205458c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L020545a6
 	movs r0, #5
@@ -8232,7 +8232,7 @@ func_020545b8: @ 0x020545b8
 	bne .L020545c6
 	b .L0205484a
 .L020545c6:
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L020545d8
 	bl func_02009350
@@ -8240,7 +8240,7 @@ func_020545b8: @ 0x020545b8
 	bne .L020545d8
 	movs r4, #1
 .L020545d8:
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L020545e8
 	adds r0, r5, #0
@@ -8260,7 +8260,7 @@ func_020545b8: @ 0x020545b8
 	adds r0, #0xc
 	adds r2, r1, #3
 	movs r3, #0
-	bl func_020140e0
+	bl SpriteList_Add
 	b .L02054614
 .L02054606:
 	ldr r1, data_02054854 @ =0x00000832
@@ -8268,7 +8268,7 @@ func_020545b8: @ 0x020545b8
 	adds r0, #0xc
 	subs r2, r1, #2
 	movs r3, #0
-	bl func_020140e0
+	bl SpriteList_Add
 .L02054614:
 	str r0, [r5, #8]
 	adds r0, r5, #0
@@ -8515,7 +8515,7 @@ func_020545b8: @ 0x020545b8
 .L0205481e:
 	bl func_0200933c
 .L02054822:
-	bl func_01ffb060
+	bl Net_IsConnected
 	cmp r0, #0
 	beq .L02054832
 	cmp r4, #0
