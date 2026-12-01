@@ -5647,7 +5647,7 @@ ov01_func_020eb938: @ 0x020eb938
 	adds r0, r4, #0
 	adds r0, #0xf8
 	movs r2, #0
-	bl func_02016e94
+	bl Texture_Init
 	ldr r0, ov01_data_020eb9f0 @ =0x00000475
 	bl func_0200e078
 	adds r1, r0, #0
@@ -5812,7 +5812,7 @@ ov01_func_020eba7c: @ 0x020eba7c
 	bl ModelInstance_Release
 	adds r0, r4, #0
 	adds r0, #0xf8
-	bl func_02017010
+	bl Texture_FreeVram
 	adds r0, r4, #0
 	bl func_0200ec10
 	adds r0, r4, #0
@@ -5837,7 +5837,7 @@ ov01_func_020ebab0: @ 0x020ebab0
 	bl ModelInstance_Release
 	adds r0, r4, #0
 	adds r0, #0xf8
-	bl func_02017010
+	bl Texture_FreeVram
 	adds r0, r4, #0
 	bl func_0200ec10
 	adds r0, r4, #0

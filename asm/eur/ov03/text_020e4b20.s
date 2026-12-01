@@ -548,7 +548,7 @@ ov03_data_020e4f6c: @ 0x020e4f6c
 	bl ov03_func_020e5a00
 	adds r1, r0, #0
 	ldr r0, ov03_data_020e51f0 @ =0x020d3de8
-	bl func_0204011c
+	bl Progress_HasFlags
 	cmp r0, #0
 	beq .Lov03_020e4fda
 	movs r0, #1
@@ -1658,7 +1658,7 @@ ov03_func_020e5854: @ 0x020e5854
 	adds r4, r0, #0
 	ldr r0, ov03_data_020e5934 @ =0x020d3de8
 	adds r1, r4, #0
-	bl func_0204011c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov03_020e5886
 	movs r1, #1
@@ -2055,7 +2055,7 @@ ov03_func_020e5ad0: @ 0x020e5ad0
 ov03_data_020e5b18: @ 0x020e5b18
 	.word 0x027e0bd8
 ov03_data_020e5b1c: @ 0x020e5b1c
-	.word func_0204011c
+	.word Progress_HasFlags
 ov03_data_020e5b20: @ 0x020e5b20
 	.word 0x020d3de8
 

@@ -271,7 +271,7 @@ ov00_func_020ea430: @ 0x020ea430
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r2, #0
-	bl func_02016b88
+	bl Texture_Init
 	adds r1, r4, #0
 	ldr r3, ov00_data_020ea4d8 @ =0x00001666
 	adds r0, r4, #0
@@ -583,7 +583,7 @@ ov00_func_020ea6ac: @ 0x020ea6ac
 	movs r0, #0x43
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02016d04
+	bl Texture_FreeVram
 	adds r0, r4, #0
 	bl func_0200ec1c
 	adds r0, r4, #0
@@ -614,7 +614,7 @@ ov00_func_020ea6ec: @ 0x020ea6ec
 	movs r0, #0x43
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02016d04
+	bl Texture_FreeVram
 	adds r0, r4, #0
 	bl func_0200ec1c
 	adds r0, r4, #0

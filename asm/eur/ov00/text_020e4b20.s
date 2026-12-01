@@ -2770,7 +2770,7 @@ ov00_func_020e5f20: @ 0x020e5f20
 	adds r1, r5, #0
 	bl func_020402b8
 	ldr r0, ov00_data_020e6190 @ =0x020d3de8
-	bl func_0203fde0
+	bl Progress_AddBalloon
 	movs r6, #1
 	adds r4, r6, #0
 	b .Lov00_020e616a
@@ -7581,7 +7581,7 @@ ov00_data_020e852c: @ 0x020e852c
 	str r0, [r4, #0x14]
 	ldr r0, ov00_data_020e890c @ =0x020d3de8
 	str r1, [r4, #0x18]
-	bl func_0203fe04
+	bl Progress_GetBalloons
 	movs r1, #0x2f
 	bl func_02070964
 	str r0, [sp, #0x18]

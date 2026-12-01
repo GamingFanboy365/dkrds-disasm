@@ -5474,7 +5474,7 @@ ov00_func_020f3d68: @ 0x020f3d68
 	ldr r1, [sp]
 	bl func_02040308
 	ldr r0, ov00_data_020f3ea4 @ =0x020d3de8
-	bl func_0203fde0
+	bl Progress_AddBalloon
 	ldr r0, ov00_data_020f3ea0 @ =0x000006a8
 	movs r1, #0x92
 	movs r4, #1
@@ -5519,7 +5519,7 @@ ov00_func_020f3d68: @ 0x020f3d68
 	movs r1, #2
 	ldr r0, ov00_data_020f3ea4 @ =0x020d3de8
 	lsls r1, r1, #0x10
-	bl func_0204011c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov00_020f3e68
 	movs r1, #2
@@ -6147,7 +6147,7 @@ ov00_func_020f4360: @ 0x020f4360
 	bne .Lov00_020f4380
 	ldr r0, ov00_data_020f438c @ =0x020d3de8
 	lsls r1, r1, #0x10
-	bl func_0204011c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov00_020f4380
 	movs r0, #1

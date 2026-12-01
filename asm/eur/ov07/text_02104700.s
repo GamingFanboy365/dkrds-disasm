@@ -104,7 +104,7 @@ ov07_func_021047bc: @ 0x021047bc
 	adds r4, r0, #0
 	bl func_02045c08
 	ldr r0, ov07_data_02104af8 @ =0x020d3de8
-	bl func_020400dc
+	bl Progress_GetField22
 	cmp r0, #4
 	bge .Lov07_021047ea
 	movs r1, #0xf3

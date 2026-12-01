@@ -1993,7 +1993,7 @@ func_02035318: @ 0x02035318
 	adds r0, #0x14
 	str r1, [r5, r0]
 	ldr r0, data_020353d4 @ =0x020d3de8
-	bl func_0203fe04
+	bl Progress_GetBalloons
 	ldr r2, data_020353d8 @ =0x00199999
 	asrs r1, r0, #0x1f
 	movs r3, #0

@@ -1762,7 +1762,7 @@ func_02034fec: @ 0x02034fec
 	adds r0, #0x14
 	str r1, [r5, r0]
 	ldr r0, data_020350a8 @ =0x020d14bc
-	bl func_0203f974
+	bl Progress_GetBalloons
 	ldr r2, data_020350ac @ =0x00199999
 	asrs r1, r0, #0x1f
 	movs r3, #0

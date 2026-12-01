@@ -243,9 +243,9 @@
 	.thumb_set Text_Get, 0x02015e65
 	.thumb_set Time_Format, 0x02015ec5
 	.thumb_set func_02015f58, 0x02015f59
-	.thumb_set func_02016b88, 0x02016b89
+	.thumb_set Texture_Init, 0x02016b89
 	.thumb_set func_02016c30, 0x02016c31
-	.thumb_set func_02016d04, 0x02016d05
+	.thumb_set Texture_FreeVram, 0x02016d05
 	.thumb_set Touch_Update, 0x020171d1
 	.thumb_set Touch_IsDown, 0x020172a9
 	.thumb_set Touch_JustTouched, 0x020172b5

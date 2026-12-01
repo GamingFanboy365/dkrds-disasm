@@ -404,3 +404,14 @@
 0x0207997c TP_SetCalibrateParam
 0x02079a2c TP_RequestSamplingAsync
 0x02079abc TP_WaitCalibratedResult
+# propagated from usa arm9 by fingerprint
+0x02016e94 Texture_Init
+0x02017010 Texture_FreeVram
+0x02018100 VramPool_Free
+0x0203fdd4 Progress_Clear
+0x0203fde0 Progress_AddBalloon
+0x0203fe04 Progress_GetBalloons
+0x020400dc Progress_GetField22
+0x0204011c Progress_HasFlags
+0x02040658 Progress_SetAllUnlocked
+0x02040660 Progress_IsAllUnlocked

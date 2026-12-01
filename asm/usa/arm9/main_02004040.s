@@ -2562,7 +2562,7 @@ func_02005530: @ 0x02005530
 	muls r2, r3, r2
 	movs r0, #2
 	lsls r2, r2, #1
-	bl func_02017df4
+	bl VramPool_Free
 	movs r0, #0x6b
 	lsls r0, r0, #2
 	ldr r2, [r4, r0]
@@ -2573,7 +2573,7 @@ func_02005530: @ 0x02005530
 	lsls r1, r1, #0xe
 	movs r0, #2
 	adds r1, r3, r1
-	bl func_02017df4
+	bl VramPool_Free
 	pop {r4, pc}
 .L02005570:
 	movs r2, #0x57
@@ -2585,7 +2585,7 @@ func_02005530: @ 0x02005530
 	muls r2, r3, r2
 	movs r0, #3
 	lsls r2, r2, #1
-	bl func_02017df4
+	bl VramPool_Free
 	movs r0, #0x6b
 	lsls r0, r0, #2
 	ldr r2, [r4, r0]
@@ -2596,7 +2596,7 @@ func_02005530: @ 0x02005530
 	lsls r1, r1, #0xe
 	movs r0, #3
 	adds r1, r3, r1
-	bl func_02017df4
+	bl VramPool_Free
 .L0200559e:
 	pop {r4, pc}
 

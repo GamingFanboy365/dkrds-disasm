@@ -3247,7 +3247,7 @@ ModelInstance_Init: @ 0x02011c84
 	ldr r1, [sp, #0x20]
 	adds r0, r0, r4
 	movs r2, #0
-	bl func_02016b88
+	bl Texture_Init
 	adds r0, r5, #0
 	adds r1, r7, #0
 	movs r2, #0
@@ -4981,7 +4981,7 @@ Sprite_Dtor: @ 0x02012d0c
 	adds r2, r0, #0
 	movs r0, #4
 	adds r1, r5, #0
-	bl func_02017df4
+	bl VramPool_Free
 	b .L02012d86
 .L02012d74:
 	ldr r5, [r4, #0x10]
@@ -4990,7 +4990,7 @@ Sprite_Dtor: @ 0x02012d0c
 	adds r2, r0, #0
 	movs r0, #5
 	adds r1, r5, #0
-	bl func_02017df4
+	bl VramPool_Free
 .L02012d86:
 	movs r0, #0
 	mvns r0, r0
@@ -5065,7 +5065,7 @@ Sprite_DeletingDtor: @ 0x02012da8
 	adds r2, r0, #0
 	movs r0, #4
 	adds r1, r5, #0
-	bl func_02017df4
+	bl VramPool_Free
 	b .L02012e22
 .L02012e10:
 	ldr r5, [r4, #0x10]
@@ -5074,7 +5074,7 @@ Sprite_DeletingDtor: @ 0x02012da8
 	adds r2, r0, #0
 	movs r0, #5
 	adds r1, r5, #0
-	bl func_02017df4
+	bl VramPool_Free
 .L02012e22:
 	movs r0, #0
 	mvns r0, r0
@@ -5152,7 +5152,7 @@ func_02012e4c: @ 0x02012e4c
 	adds r2, r0, #0
 	movs r0, #4
 	adds r1, r5, #0
-	bl func_02017df4
+	bl VramPool_Free
 	b .L02012ec6
 .L02012eb4:
 	ldr r5, [r4, #0x10]
@@ -5161,7 +5161,7 @@ func_02012e4c: @ 0x02012e4c
 	adds r2, r0, #0
 	movs r0, #5
 	adds r1, r5, #0
-	bl func_02017df4
+	bl VramPool_Free
 .L02012ec6:
 	movs r0, #0
 	mvns r0, r0

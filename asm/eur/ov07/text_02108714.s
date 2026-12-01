@@ -234,7 +234,7 @@ ov07_func_021088a4: @ 0x021088a4
 	b .Lov07_02108904
 .Lov07_021088e0:
 	ldr r0, ov07_data_02108934 @ =0x020d3de8
-	bl func_020400dc
+	bl Progress_GetField22
 	cmp r0, #4
 	bge .Lov07_021088ee
 	ldr r5, ov07_data_02108938 @ =0x00001221
@@ -609,7 +609,7 @@ ov07_func_02108b30: @ 0x02108b30
 	beq .Lov07_02108bec
 	bl Sound_PlayButton3
 	ldr r0, ov07_data_02108e9c @ =0x020d3de8
-	bl func_020400dc
+	bl Progress_GetField22
 	cmp r0, #4
 	bge .Lov07_02108bbc
 	movs r0, #0xfa
@@ -667,11 +667,11 @@ ov07_func_02108b30: @ 0x02108b30
 	subs r1, #0x18
 	str r0, [r4, r1]
 	ldr r0, ov07_data_02108e9c @ =0x020d3de8
-	bl func_020400dc
+	bl Progress_GetField22
 	cmp r0, #4
 	bge .Lov07_02108c8a
 	ldr r0, ov07_data_02108e9c @ =0x020d3de8
-	bl func_020400dc
+	bl Progress_GetField22
 	cmp r0, #4
 	bge .Lov07_02108c78
 	ldr r1, ov07_data_02108ea8 @ =0x00000584
@@ -1261,7 +1261,7 @@ ov07_data_02108ebc: @ 0x02108ebc
 	mvns r1, r1
 	str r1, [r4, r0]
 	ldr r0, ov07_data_02109224 @ =0x020d3de8
-	bl func_020400dc
+	bl Progress_GetField22
 	cmp r0, #4
 	bge .Lov07_02109124
 	ldr r0, ov07_data_02109224 @ =0x020d3de8
@@ -1574,7 +1574,7 @@ ov07_data_0210922c: @ 0x0210922c
 	movs r1, #0
 	str r1, [r4, r0]
 	ldr r0, ov07_data_021095d4 @ =0x020d3de8
-	bl func_020400dc
+	bl Progress_GetField22
 	cmp r0, #4
 	bge .Lov07_021093be
 	ldr r0, ov07_data_021095d8 @ =0x00000584
@@ -2753,7 +2753,7 @@ ov07_func_02109cd0: @ 0x02109cd0
 	cmp r0, #0
 	bne .Lov07_02109d34
 	ldr r0, ov07_data_02109fb4 @ =0x020d3de8
-	bl func_020400dc
+	bl Progress_GetField22
 	cmp r0, #0
 	bne .Lov07_02109d46
 .Lov07_02109d34:
@@ -2762,7 +2762,7 @@ ov07_func_02109cd0: @ 0x02109cd0
 	cmp r0, #2
 	bne .Lov07_02109d50
 	ldr r0, ov07_data_02109fb4 @ =0x020d3de8
-	bl func_02040660
+	bl Progress_IsAllUnlocked
 	cmp r0, #0
 	beq .Lov07_02109d50
 .Lov07_02109d46:
@@ -2982,7 +2982,7 @@ ov07_func_02109cd0: @ 0x02109cd0
 	cmp r0, #0
 	bne .Lov07_02109f0a
 	ldr r0, ov07_data_02109fb4 @ =0x020d3de8
-	bl func_020400dc
+	bl Progress_GetField22
 	cmp r0, #0
 	bne .Lov07_02109f0a
 .Lov07_02109efc:
@@ -3011,13 +3011,13 @@ ov07_func_02109cd0: @ 0x02109cd0
 	ldr r0, ov07_data_02109fd4 @ =0x020d3b7c
 	strb r1, [r0, #0x10]
 	ldr r0, ov07_data_02109fb4 @ =0x020d3de8
-	bl func_02040660
+	bl Progress_IsAllUnlocked
 	cmp r0, #0
 	bne .Lov07_02109f42
 	ldr r0, ov07_data_02109fb4 @ =0x020d3de8
-	bl func_0203fdd4
+	bl Progress_Clear
 	ldr r0, ov07_data_02109fb4 @ =0x020d3de8
-	bl func_02040658
+	bl Progress_SetAllUnlocked
 .Lov07_02109f42:
 	ldr r0, ov07_data_02109fb0 @ =0x020d355c
 	ldr r0, [r0]
@@ -3038,7 +3038,7 @@ ov07_func_02109cd0: @ 0x02109cd0
 	b .Lov07_02109f7e
 .Lov07_02109f62:
 	ldr r0, ov07_data_02109fb4 @ =0x020d3de8
-	bl func_020400dc
+	bl Progress_GetField22
 	cmp r0, #0
 	bne .Lov07_02109f76
 	movs r0, #0x35

@@ -276,9 +276,9 @@
 	.thumb_set func_020165a8, 0x020165a9
 	.thumb_set func_02016d10, 0x02016d11
 	.thumb_set Texture_Find, 0x02016d85
-	.thumb_set func_02016e94, 0x02016e95
+	.thumb_set Texture_Init, 0x02016e95
 	.thumb_set func_02016f3c, 0x02016f3d
-	.thumb_set func_02017010, 0x02017011
+	.thumb_set Texture_FreeVram, 0x02017011
 	.thumb_set Touch_Init, 0x02017479
 	.thumb_set Touch_RequestSample, 0x020174c9
 	.thumb_set Touch_Update, 0x020174dd
@@ -604,8 +604,8 @@
 	.thumb_set func_0203f990, 0x0203f991
 	.thumb_set func_0203fd38, 0x0203fd39
 	.thumb_set func_0203fd4c, 0x0203fd4d
-	.thumb_set func_0203fde0, 0x0203fde1
-	.thumb_set func_0203fe04, 0x0203fe05
+	.thumb_set Progress_AddBalloon, 0x0203fde1
+	.thumb_set Progress_GetBalloons, 0x0203fe05
 	.thumb_set func_0203fe24, 0x0203fe25
 	.thumb_set func_0203fe44, 0x0203fe45
 	.thumb_set func_0203fe48, 0x0203fe49
@@ -614,7 +614,7 @@
 	.thumb_set func_0204006c, 0x0204006d
 	.thumb_set func_02040094, 0x02040095
 	.thumb_set func_020400fc, 0x020400fd
-	.thumb_set func_0204011c, 0x0204011d
+	.thumb_set Progress_HasFlags, 0x0204011d
 	.thumb_set func_020401dc, 0x020401dd
 	.thumb_set func_020402b8, 0x020402b9
 	.thumb_set func_020402dc, 0x020402dd

@@ -113,10 +113,10 @@
 	.thumb_set func_0203f978, 0x0203f979
 	.thumb_set func_0203f984, 0x0203f985
 	.thumb_set func_0203f990, 0x0203f991
-	.thumb_set func_0203fe04, 0x0203fe05
+	.thumb_set Progress_GetBalloons, 0x0203fe05
 	.thumb_set func_020400c0, 0x020400c1
 	.thumb_set func_020400fc, 0x020400fd
-	.thumb_set func_0204011c, 0x0204011d
+	.thumb_set Progress_HasFlags, 0x0204011d
 	.thumb_set func_020406a8, 0x020406a9
 	.thumb_set func_020407b8, 0x020407b9
 	.thumb_set func_020407f8, 0x020407f9

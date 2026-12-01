@@ -6013,7 +6013,7 @@ func_02022e08: @ 0x02022e08
 	adds r0, r7, #0
 	adds r0, #0xe0
 	movs r2, #0
-	bl func_02016e94
+	bl Texture_Init
 	adds r0, r7, #0
 	adds r0, #0xe0
 	add r1, sp, #0x10
@@ -6271,7 +6271,7 @@ func_02023030: @ 0x02023030
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xe0
-	bl func_02017010
+	bl Texture_FreeVram
 	adds r0, r4, #0
 	bl func_020206c8
 	adds r0, r4, #0
@@ -6292,7 +6292,7 @@ func_02023058: @ 0x02023058
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xe0
-	bl func_02017010
+	bl Texture_FreeVram
 	adds r0, r4, #0
 	bl func_020206c8
 	adds r0, r4, #0

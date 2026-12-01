@@ -6146,13 +6146,13 @@ func_0203f704: @ 0x0203f704
 	movs r1, #0x55
 	ldr r0, data_0203f938 @ =0x020d3de8
 	lsls r1, r1, #6
-	bl func_0204011c
+	bl Progress_HasFlags
 	cmp r0, #0
 	beq .L0203f868
 	movs r1, #1
 	ldr r0, data_0203f938 @ =0x020d3de8
 	lsls r1, r1, #0x10
-	bl func_0204011c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .L0203f868
 	ldr r0, data_0203f934 @ =0x020d3528
@@ -6692,7 +6692,7 @@ func_0203fc68: @ 0x0203fc68
 	cmp r0, #0
 	bne .L0203fc84
 	ldr r0, data_0203fc8c @ =0x020d3de8
-	bl func_02040660
+	bl Progress_IsAllUnlocked
 	cmp r0, #0
 	bne .L0203fc84
 .L0203fc80:
@@ -6882,7 +6882,7 @@ func_0203fdb0: @ 0x0203fdb0
 	movs r2, #0xf0
 	blx MI_CpuFill8
 	adds r0, r4, #0
-	bl func_0203fdd4
+	bl Progress_Clear
 	movs r1, #0
 	adds r0, r1, #0
 .L0203fdc8:
@@ -6893,8 +6893,8 @@ func_0203fdb0: @ 0x0203fdb0
 	blt .L0203fdc8
 	pop {r4, pc}
 
-	thumb_func_start func_0203fdd4
-func_0203fdd4: @ 0x0203fdd4
+	thumb_func_start Progress_Clear
+Progress_Clear: @ 0x0203fdd4
 	ldr r3, data_0203fddc @ =0x020762e8
 	movs r1, #0
 	movs r2, #0x28
@@ -6902,8 +6902,8 @@ func_0203fdd4: @ 0x0203fdd4
 data_0203fddc: @ 0x0203fddc
 	.word MI_CpuFill8
 
-	thumb_func_start func_0203fde0
-func_0203fde0: @ 0x0203fde0
+	thumb_func_start Progress_AddBalloon
+Progress_AddBalloon: @ 0x0203fde0
 	ldr r1, data_0203fe00 @ =0x020d355c
 	ldr r1, [r1]
 	cmp r1, #0
@@ -6925,8 +6925,8 @@ func_0203fde0: @ 0x0203fde0
 data_0203fe00: @ 0x0203fe00
 	.word 0x020d355c
 
-	thumb_func_start func_0203fe04
-func_0203fe04: @ 0x0203fe04
+	thumb_func_start Progress_GetBalloons
+Progress_GetBalloons: @ 0x0203fe04
 	ldr r1, data_0203fe20 @ =0x020d355c
 	ldr r1, [r1]
 	cmp r1, #0
@@ -7183,25 +7183,25 @@ func_0203ff64: @ 0x0203ff64
 .L0203ffa0:
 	ldr r0, data_02040040 @ =0x020d3de8
 	movs r1, #0x40
-	bl func_0204011c
+	bl Progress_HasFlags
 	pop {r4, pc}
 .L0203ffaa:
 	movs r1, #1
 	ldr r0, data_02040040 @ =0x020d3de8
 	lsls r1, r1, #0xa
-	bl func_0204011c
+	bl Progress_HasFlags
 	pop {r4, pc}
 .L0203ffb6:
 	movs r1, #1
 	ldr r0, data_02040040 @ =0x020d3de8
 	lsls r1, r1, #8
-	bl func_0204011c
+	bl Progress_HasFlags
 	pop {r4, pc}
 .L0203ffc2:
 	movs r1, #1
 	ldr r0, data_02040040 @ =0x020d3de8
 	lsls r1, r1, #0xc
-	bl func_0204011c
+	bl Progress_HasFlags
 	pop {r4, pc}
 .L0203ffce:
 	ldr r0, data_02040040 @ =0x020d3de8
@@ -7356,8 +7356,8 @@ func_020400c0: @ 0x020400c0
 data_020400d8: @ 0x020400d8
 	.word 0x020d355c
 
-	thumb_func_start func_020400dc
-func_020400dc: @ 0x020400dc
+	thumb_func_start Progress_GetField22
+Progress_GetField22: @ 0x020400dc
 	ldr r1, data_020400f8 @ =0x020d355c
 	ldr r1, [r1]
 	cmp r1, #0
@@ -7397,8 +7397,8 @@ func_020400fc: @ 0x020400fc
 data_02040118: @ 0x02040118
 	.word 0x020d355c
 
-	thumb_func_start func_0204011c
-func_0204011c: @ 0x0204011c
+	thumb_func_start Progress_HasFlags
+Progress_HasFlags: @ 0x0204011c
 	ldr r2, data_02040144 @ =0x020d355c
 	ldr r2, [r2]
 	cmp r2, #0
@@ -7496,7 +7496,7 @@ func_020401b4: @ 0x020401b4
 	movs r1, #1
 	ldr r0, data_020401d4 @ =0x020d3de8
 	lsls r1, r1, #0xe
-	bl func_0204011c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .L020401cc
 	ldr r0, data_020401d8 @ =0x020d3e48

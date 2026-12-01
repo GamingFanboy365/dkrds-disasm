@@ -196,10 +196,10 @@
 	.thumb_set Text_Get, 0x02015e65
 	.thumb_set func_020162e0, 0x020162e1
 	.thumb_set Texture_Find, 0x02016a79
-	.thumb_set func_02016b88, 0x02016b89
+	.thumb_set Texture_Init, 0x02016b89
 	.thumb_set func_02016c30, 0x02016c31
 	.thumb_set func_02016cfc, 0x02016cfd
-	.thumb_set func_02016d04, 0x02016d05
+	.thumb_set Texture_FreeVram, 0x02016d05
 	.thumb_set Touch_Init, 0x0201716d
 	.thumb_set Touch_Update, 0x020171d1
 	.thumb_set Touch_IsDown, 0x020172a9
@@ -437,7 +437,7 @@
 	.thumb_set func_0203f8bc, 0x0203f8bd
 	.thumb_set func_0203f994, 0x0203f995
 	.thumb_set func_0203fc6c, 0x0203fc6d
-	.thumb_set func_0203fc8c, 0x0203fc8d
+	.thumb_set Progress_HasFlags, 0x0203fc8d
 	.thumb_set func_0203fcb8, 0x0203fcb9
 	.thumb_set func_0203fce4, 0x0203fce5
 	.thumb_set func_0203fd48, 0x0203fd49

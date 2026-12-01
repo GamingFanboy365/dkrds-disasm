@@ -5165,12 +5165,12 @@ func_02042e04: @ 0x02042e04
 	ldr r0, [r0]
 	bl Object_Spawn
 	ldr r0, data_02042e88 @ =0x020d14bc
-	bl func_0203f950
+	bl Progress_AddBalloon
 	ldr r0, data_02042e88 @ =0x020d14bc
 	bl func_0204019c
 	bl func_0203f7d8
 	ldr r0, data_02042e88 @ =0x020d14bc
-	bl func_0203f974
+	bl Progress_GetBalloons
 	adds r5, r0, #0
 	movs r0, #0x1f
 	movs r1, #0
@@ -5276,7 +5276,7 @@ func_02042ee0: @ 0x02042ee0
 	adds r0, r4, #0
 	adds r0, #0x90
 	movs r2, #0
-	bl func_02016b88
+	bl Texture_Init
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0x9c
@@ -5385,7 +5385,7 @@ func_02042fd0: @ 0x02042fd0
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x90
-	bl func_02016d04
+	bl Texture_FreeVram
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -5406,7 +5406,7 @@ func_02042ff8: @ 0x02042ff8
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x90
-	bl func_02016d04
+	bl Texture_FreeVram
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -7276,7 +7276,7 @@ func_02043d9c: @ 0x02043d9c
 	sub sp, #8
 	adds r4, r0, #0
 	ldr r0, data_02043de8 @ =0x020d14bc
-	bl func_0203fc4c
+	bl Progress_GetField22
 	cmp r0, #4
 	blt .L02043db4
 	adds r0, r4, #0
@@ -7325,7 +7325,7 @@ func_02043dfc: @ 0x02043dfc
 	adds r5, r0, #0
 	bl sym_02104730
 	ldr r0, data_02044030 @ =0x020d14bc
-	bl func_0203fc4c
+	bl Progress_GetField22
 	cmp r0, #4
 	blt .L02043e14
 	bl func_02055d7c
@@ -7347,7 +7347,7 @@ func_02043dfc: @ 0x02043dfc
 	cmp r0, #0
 	beq .L02043e5c
 	ldr r0, data_02044030 @ =0x020d14bc
-	bl func_0203fc4c
+	bl Progress_GetField22
 	cmp r0, #4
 	bge .L02043e48
 	bl func_020440b4
@@ -7547,7 +7547,7 @@ func_02043dfc: @ 0x02043dfc
 	cmp r0, #0
 	bne .L0204402a
 	ldr r0, data_02044030 @ =0x020d14bc
-	bl func_0203fc4c
+	bl Progress_GetField22
 	cmp r0, #4
 	bge .L02044010
 	adds r0, r5, #0

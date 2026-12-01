@@ -7289,7 +7289,7 @@ ov03_func_020f01a0: @ 0x020f01a0
 	movs r0, #0x9b
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02017010
+	bl Texture_FreeVram
 	adds r0, r4, #0
 	bl func_0200fb38
 	adds r0, r4, #0
@@ -7319,7 +7319,7 @@ ov03_func_020f01dc: @ 0x020f01dc
 	movs r0, #0x9b
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02017010
+	bl Texture_FreeVram
 	adds r0, r4, #0
 	bl func_0200fb38
 	adds r0, r4, #0
@@ -7355,7 +7355,7 @@ ov03_func_020f021c: @ 0x020f021c
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r2, #0
-	bl func_02016e94
+	bl Texture_Init
 	movs r1, #0x9a
 	movs r2, #2
 	movs r0, #0

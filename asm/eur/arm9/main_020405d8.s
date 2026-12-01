@@ -86,15 +86,15 @@ func_02040634: @ 0x02040634
 data_02040654: @ 0x02040654
 	.word 0x020d355c
 
-	thumb_func_start func_02040658
-func_02040658: @ 0x02040658
+	thumb_func_start Progress_SetAllUnlocked
+Progress_SetAllUnlocked: @ 0x02040658
 	movs r1, #1
 	adds r0, #0x64
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start func_02040660
-func_02040660: @ 0x02040660
+	thumb_func_start Progress_IsAllUnlocked
+Progress_IsAllUnlocked: @ 0x02040660
 	adds r0, #0x64
 	ldrb r0, [r0]
 	bx lr
@@ -439,7 +439,7 @@ func_02040870: @ 0x02040870
 .L02040888:
 	ldr r1, [r5]
 	adds r0, r7, #0
-	bl func_0204011c
+	bl Progress_HasFlags
 	cmp r0, #0
 	beq .L02040896
 	adds3 r4, r4, 1
@@ -6051,12 +6051,12 @@ func_020435ac: @ 0x020435ac
 	ldr r0, [r0]
 	bl Object_Spawn
 	ldr r0, data_02043630 @ =0x020d3de8
-	bl func_0203fde0
+	bl Progress_AddBalloon
 	ldr r0, data_02043630 @ =0x020d3de8
 	bl func_02040634
 	bl func_0203fc68
 	ldr r0, data_02043630 @ =0x020d3de8
-	bl func_0203fe04
+	bl Progress_GetBalloons
 	adds r5, r0, #0
 	movs r0, #0x2b
 	movs r1, #0
@@ -6162,7 +6162,7 @@ func_02043688: @ 0x02043688
 	adds r0, r4, #0
 	adds r0, #0x90
 	movs r2, #0
-	bl func_02016e94
+	bl Texture_Init
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0x9c
@@ -6271,7 +6271,7 @@ func_02043778: @ 0x02043778
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x90
-	bl func_02017010
+	bl Texture_FreeVram
 	adds r0, r4, #0
 	bl func_0200e764
 	adds r0, r4, #0
@@ -6292,7 +6292,7 @@ func_020437a0: @ 0x020437a0
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x90
-	bl func_02017010
+	bl Texture_FreeVram
 	adds r0, r4, #0
 	bl func_0200e764
 	adds r0, r4, #0
@@ -8162,7 +8162,7 @@ func_02044544: @ 0x02044544
 	sub sp, #8
 	adds r4, r0, #0
 	ldr r0, data_02044590 @ =0x020d3de8
-	bl func_020400dc
+	bl Progress_GetField22
 	cmp r0, #4
 	blt .L0204455c
 	adds r0, r4, #0
@@ -8211,7 +8211,7 @@ func_020445a4: @ 0x020445a4
 	adds r5, r0, #0
 	bl sym_02107acc
 	ldr r0, data_02044844 @ =0x020d3de8
-	bl func_020400dc
+	bl Progress_GetField22
 	cmp r0, #4
 	blt .L020445bc
 	bl func_02056ee4
@@ -8233,7 +8233,7 @@ func_020445a4: @ 0x020445a4
 	cmp r0, #0
 	beq .L02044604
 	ldr r0, data_02044844 @ =0x020d3de8
-	bl func_020400dc
+	bl Progress_GetField22
 	cmp r0, #4
 	bge .L020445f0
 	bl func_020448cc
@@ -8486,7 +8486,7 @@ func_020445a4: @ 0x020445a4
 	cmp r0, #0
 	bne .L02044840
 	ldr r0, data_02044844 @ =0x020d3de8
-	bl func_020400dc
+	bl Progress_GetField22
 	cmp r0, #4
 	bge .L02044826
 	adds r0, r5, #0

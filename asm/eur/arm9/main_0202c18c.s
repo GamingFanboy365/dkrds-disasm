@@ -1553,7 +1553,7 @@ func_0202cd04: @ 0x0202cd04
 	movs r0, #0x8b
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02017010
+	bl Texture_FreeVram
 	adds r0, r4, #0
 	bl func_02034968
 	adds r0, r4, #0
@@ -1584,7 +1584,7 @@ func_0202cd44: @ 0x0202cd44
 	movs r0, #0x8b
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02017010
+	bl Texture_FreeVram
 	adds r0, r4, #0
 	bl func_02034968
 	adds r0, r4, #0
@@ -1616,7 +1616,7 @@ func_0202cd88: @ 0x0202cd88
 	movs r0, #0x8b
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02017010
+	bl Texture_FreeVram
 	adds r0, r4, #0
 	bl func_02034968
 	adds r0, r4, #0
@@ -3366,7 +3366,7 @@ func_0202db10: @ 0x0202db10
 	lsls r0, r0, #4
 	adds r0, r6, r0
 	adds r2, r5, #0
-	bl func_02016e94
+	bl Texture_Init
 	pop {r4, r5, r6, pc}
 data_0202db68: @ 0x0202db68
 	.word 0x00000d62
@@ -4767,7 +4767,7 @@ func_0202e5a0: @ 0x0202e5a0
 	adds r0, r4, #0
 	adds r0, #0x94
 	movs r2, #0
-	bl func_02016e94
+	bl Texture_Init
 	adds r0, r4, #0
 	movs r1, #1
 	adds r0, #0x90
@@ -4799,7 +4799,7 @@ func_0202e5a0: @ 0x0202e5a0
 	adds r0, r4, #0
 	adds r0, #0x94
 	movs r2, #0
-	bl func_02016e94
+	bl Texture_Init
 	adds r0, r4, #0
 	movs r1, #1
 	adds r0, #0x90
@@ -5019,7 +5019,7 @@ func_0202e808: @ 0x0202e808
 	beq .L0202e826
 	adds r0, r4, #0
 	adds r0, #0x94
-	bl func_02017010
+	bl Texture_FreeVram
 .L0202e826:
 	adds r0, r4, #0
 	bl func_0200e764
@@ -5045,7 +5045,7 @@ func_0202e838: @ 0x0202e838
 	beq .L0202e856
 	adds r0, r4, #0
 	adds r0, #0x94
-	bl func_02017010
+	bl Texture_FreeVram
 .L0202e856:
 	adds r0, r4, #0
 	bl func_0200e764
@@ -5074,7 +5074,7 @@ func_0202e870: @ 0x0202e870
 	beq .L0202e88e
 	adds r0, r4, #0
 	adds r0, #0x94
-	bl func_02017010
+	bl Texture_FreeVram
 .L0202e88e:
 	adds r0, r4, #0
 	bl func_0200e764

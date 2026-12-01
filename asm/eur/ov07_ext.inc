@@ -80,11 +80,11 @@
 	.thumb_set func_0203f008, 0x0203f009
 	.thumb_set func_0203f028, 0x0203f029
 	.thumb_set func_0203f990, 0x0203f991
-	.thumb_set func_0203fdd4, 0x0203fdd5
+	.thumb_set Progress_Clear, 0x0203fdd5
 	.thumb_set func_0203fe38, 0x0203fe39
 	.thumb_set func_0203fe44, 0x0203fe45
 	.thumb_set func_020400c0, 0x020400c1
-	.thumb_set func_020400dc, 0x020400dd
+	.thumb_set Progress_GetField22, 0x020400dd
 	.thumb_set func_020401ec, 0x020401ed
 	.thumb_set func_020405a8, 0x020405a9
 	.thumb_set func_020405b0, 0x020405b1
@@ -92,8 +92,8 @@
 	.thumb_set func_020405c8, 0x020405c9
 	.thumb_set func_020405d8, 0x020405d9
 	.thumb_set func_020405e0, 0x020405e1
-	.thumb_set func_02040658, 0x02040659
-	.thumb_set func_02040660, 0x02040661
+	.thumb_set Progress_SetAllUnlocked, 0x02040659
+	.thumb_set Progress_IsAllUnlocked, 0x02040661
 	.thumb_set func_02040d08, 0x02040d09
 	.thumb_set func_02040d1c, 0x02040d1d
 	.thumb_set func_02040d58, 0x02040d59

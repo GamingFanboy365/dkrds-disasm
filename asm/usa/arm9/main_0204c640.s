@@ -2463,7 +2463,7 @@ func_0204d9b0: @ 0x0204d9b0
 	bl SpriteList_AddAt
 	str r0, [r5, #0x10]
 	ldr r0, data_0204dc30 @ =0x020d14bc
-	bl func_0203f974
+	bl Progress_GetBalloons
 	add r1, sp, #0x1c
 	bl WStr_FromInt
 	movs r0, #0xa0

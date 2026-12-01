@@ -2311,7 +2311,7 @@ ov04_func_020e3528: @ 0x020e3528
 	cmp r0, #0x9c
 	ble .Lov04_020e3584
 	ldr r0, ov04_data_020e3594 @ =0x020d14bc
-	bl func_0203f974
+	bl Progress_GetBalloons
 	ldr r1, ov04_data_020e3598 @ =0x000004b8
 	ldr r2, [r4, r1]
 	cmp r2, r0
@@ -2427,7 +2427,7 @@ ov04_func_020e35d8: @ 0x020e35d8
 	str r1, [r4, r0]
 .Lov04_020e3652:
 	ldr r0, ov04_data_020e36cc @ =0x020d14bc
-	bl func_0203f974
+	bl Progress_GetBalloons
 	subs r1, r0, #1
 	ldr r0, ov04_data_020e36d0 @ =0x000004b8
 	str r1, [r4, r0]
@@ -2453,7 +2453,7 @@ ov04_func_020e35d8: @ 0x020e35d8
 	movs r1, #2
 	ldr r0, ov04_data_020e36cc @ =0x020d14bc
 	lsls r1, r1, #0x12
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	ldr r0, ov04_data_020e36d4 @ =0x00000499
 	beq .Lov04_020e369e
@@ -4274,7 +4274,7 @@ ov04_func_020e4714: @ 0x020e4714
 	blx func_020416b8
 	ldr r0, ov04_data_020e47a8 @ =0x020d14bc
 	movs r1, #0x20
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov04_020e4758
 	ldr r1, ov04_data_020e47ac @ =0x020e7510
@@ -4303,7 +4303,7 @@ ov04_func_020e4714: @ 0x020e4714
 	strb r1, [r4, r0]
 	ldr r0, ov04_data_020e47a8 @ =0x020d14bc
 	movs r1, #0x20
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	ldr r1, ov04_data_020e47c0 @ =0x00000499
 	movs r2, #0
 	strb r0, [r4, r1]
@@ -4494,7 +4494,7 @@ ov04_func_020e48cc: @ 0x020e48cc
 	str r1, [r0]
 	ldr r0, ov04_data_020e4918 @ =0x020d14bc
 	movs r1, #0x40
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	beq .Lov04_020e4906
 	ldr r0, ov04_data_020e491c @ =0x020d19f4
@@ -4568,7 +4568,7 @@ ov04_func_020e494c: @ 0x020e494c
 	blx func_020416b8
 	ldr r0, ov04_data_020e49e4 @ =0x020d14bc
 	movs r1, #0x40
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov04_020e4990
 	ldr r1, ov04_data_020e49e8 @ =0x020e752e
@@ -4735,7 +4735,7 @@ ov04_func_020e4a90: @ 0x020e4a90
 	blx func_020416b8
 	ldr r0, ov04_data_020e4b24 @ =0x020d14bc
 	movs r1, #0x80
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov04_020e4ad4
 	ldr r1, ov04_data_020e4b28 @ =0x020e754a
@@ -4767,7 +4767,7 @@ ov04_func_020e4a90: @ 0x020e4a90
 ov04_func_020e4af8: @ 0x020e4af8
 	ldr r0, ov04_data_020e4b24 @ =0x020d14bc
 	movs r1, #0x80
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	ldr r1, ov04_data_020e4b3c @ =0x00000499
 	movs r2, #0
 	strb r0, [r4, r1]
@@ -4960,7 +4960,7 @@ ov04_func_020e4c48: @ 0x020e4c48
 	movs r1, #1
 	ldr r0, ov04_data_020e4c94 @ =0x020d14bc
 	lsls r1, r1, #8
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	beq .Lov04_020e4c84
 	ldr r0, ov04_data_020e4c98 @ =0x020d19f4
@@ -5034,7 +5034,7 @@ ov04_func_020e4cc8: @ 0x020e4cc8
 	movs r1, #1
 	ldr r0, ov04_data_020e4d64 @ =0x020d14bc
 	lsls r1, r1, #8
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov04_020e4d0e
 	ldr r1, ov04_data_020e4d68 @ =0x020e7562
@@ -5206,7 +5206,7 @@ ov04_func_020e4e10: @ 0x020e4e10
 	movs r1, #2
 	ldr r0, ov04_data_020e4ea8 @ =0x020d14bc
 	lsls r1, r1, #8
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov04_020e4e56
 	ldr r1, ov04_data_020e4eac @ =0x020e7570
@@ -5235,7 +5235,7 @@ ov04_func_020e4e10: @ 0x020e4e10
 	strb r1, [r4, r0]
 	ldr r0, ov04_data_020e4ea8 @ =0x020d14bc
 	lsls r1, r1, #9
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	ldr r1, ov04_data_020e4ec0 @ =0x00000499
 	movs r2, #0
 	strb r0, [r4, r1]
@@ -5431,7 +5431,7 @@ ov04_func_020e4fcc: @ 0x020e4fcc
 	str r1, [r0]
 	ldr r0, ov04_data_020e5018 @ =0x020d14bc
 	lsls r1, r1, #0xa
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	beq .Lov04_020e5006
 	ldr r0, ov04_data_020e501c @ =0x020d19f4
@@ -5506,7 +5506,7 @@ ov04_func_020e504c: @ 0x020e504c
 	movs r1, #1
 	ldr r0, ov04_data_020e50e8 @ =0x020d14bc
 	lsls r1, r1, #0xa
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov04_020e5092
 	ldr r1, ov04_data_020e50ec @ =0x020e7596
@@ -5675,7 +5675,7 @@ ov04_func_020e5194: @ 0x020e5194
 	movs r1, #2
 	ldr r0, ov04_data_020e5224 @ =0x020d14bc
 	lsls r1, r1, #0xa
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov04_020e51da
 	ldr r1, ov04_data_020e5228 @ =0x020e75a6
@@ -5704,7 +5704,7 @@ ov04_func_020e5194: @ 0x020e5194
 	strb r1, [r4, r0]
 	ldr r0, ov04_data_020e5224 @ =0x020d14bc
 	lsls r1, r1, #0xb
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	ldr r1, ov04_data_020e523c @ =0x00000499
 	strb r0, [r4, r1]
 	movs r0, #0
@@ -5897,7 +5897,7 @@ ov04_func_020e5348: @ 0x020e5348
 	movs r1, #1
 	ldr r0, ov04_data_020e5394 @ =0x020d14bc
 	lsls r1, r1, #0xc
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	beq .Lov04_020e5384
 	ldr r0, ov04_data_020e5398 @ =0x020d19f4
@@ -5971,7 +5971,7 @@ ov04_func_020e53c8: @ 0x020e53c8
 	movs r1, #1
 	ldr r0, ov04_data_020e5464 @ =0x020d14bc
 	lsls r1, r1, #0xc
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov04_020e540e
 	ldr r1, ov04_data_020e5468 @ =0x020e75c2
@@ -6890,7 +6890,7 @@ ov04_func_020e5a94: @ 0x020e5a94
 	movs r1, #1
 	ldr r0, ov04_data_020e5b08 @ =0x020d14bc
 	lsls r1, r1, #0xe
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov04_020e5ad2
 	ldr r1, ov04_data_020e5b0c @ =0x020e7610
@@ -7228,7 +7228,7 @@ ov04_func_020e5d98: @ 0x020e5d98
 	movs r1, #1
 	ldr r0, ov04_data_020e5e08 @ =0x020d14bc
 	lsls r1, r1, #0xe
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov04_020e5dd6
 	ldr r1, ov04_data_020e5e0c @ =0x020e7680
@@ -7441,7 +7441,7 @@ ov04_func_020e5f2c: @ 0x020e5f2c
 	movs r1, #1
 	ldr r0, ov04_data_020e5fa4 @ =0x020d14bc
 	lsls r1, r1, #0xe
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov04_020e5f6a
 	ldr r1, ov04_data_020e5fa8 @ =0x020e7690
@@ -7740,7 +7740,7 @@ ov04_func_020e611c: @ 0x020e611c
 	movs r1, #2
 	ldr r0, ov04_data_020e61dc @ =0x020d14bc
 	lsls r1, r1, #0x14
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	ldr r0, ov04_data_020e61e0 @ =0x00000499
 	beq .Lov04_020e61ae

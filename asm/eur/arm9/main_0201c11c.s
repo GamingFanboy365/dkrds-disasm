@@ -7288,7 +7288,7 @@ func_0201f81c: @ 0x0201f81c
 	adds r1, r0, #0
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_02016e94
+	bl Texture_Init
 	movs r0, #0
 	strb r0, [r4, #0xc]
 	strb r0, [r4, #0xe]

@@ -556,7 +556,7 @@ ov01_func_020f50c0: @ 0x020f50c0
 	b .Lov01_020f53c4
 .Lov01_020f5122:
 	ldr r0, ov01_data_020f542c @ =0x020d3de8
-	bl func_020400dc
+	bl Progress_GetField22
 	cmp r0, #4
 	bhi .Lov01_020f51ec
 	adds r0, r0, r0
@@ -656,7 +656,7 @@ ov01_func_020f50c0: @ 0x020f50c0
 .Lov01_020f5230:
 	ldr r0, ov01_data_020f542c @ =0x020d3de8
 	movs r1, #4
-	bl func_0204011c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov01_020f5254
 	movs r1, #0xda
@@ -674,11 +674,11 @@ ov01_func_020f50c0: @ 0x020f50c0
 .Lov01_020f5254:
 	ldr r0, ov01_data_020f542c @ =0x020d3de8
 	movs r1, #0x10
-	bl func_0204011c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov01_020f5282
 	ldr r0, ov01_data_020f542c @ =0x020d3de8
-	bl func_0203fe04
+	bl Progress_GetBalloons
 	cmp r0, #4
 	blt .Lov01_020f5282
 	movs r1, #0xda
@@ -696,11 +696,11 @@ ov01_func_020f50c0: @ 0x020f50c0
 .Lov01_020f5282:
 	ldr r0, ov01_data_020f542c @ =0x020d3de8
 	movs r1, #8
-	bl func_0204011c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov01_020f52ae
 	ldr r0, ov01_data_020f542c @ =0x020d3de8
-	bl func_0203fe04
+	bl Progress_GetBalloons
 	cmp r0, #6
 	blt .Lov01_020f52ae
 	movs r1, #0xda
@@ -717,11 +717,11 @@ ov01_func_020f50c0: @ 0x020f50c0
 .Lov01_020f52ae:
 	ldr r0, ov01_data_020f542c @ =0x020d3de8
 	movs r1, #1
-	bl func_0204011c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov01_020f52dc
 	ldr r0, ov01_data_020f542c @ =0x020d3de8
-	bl func_0203fe04
+	bl Progress_GetBalloons
 	cmp r0, #0x18
 	blt .Lov01_020f52dc
 	movs r1, #0xda
@@ -739,11 +739,11 @@ ov01_func_020f50c0: @ 0x020f50c0
 .Lov01_020f52dc:
 	ldr r0, ov01_data_020f542c @ =0x020d3de8
 	movs r1, #2
-	bl func_0204011c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov01_020f530a
 	ldr r0, ov01_data_020f542c @ =0x020d3de8
-	bl func_0203fe04
+	bl Progress_GetBalloons
 	cmp r0, #0x1c
 	blt .Lov01_020f530a
 	movs r1, #0xda

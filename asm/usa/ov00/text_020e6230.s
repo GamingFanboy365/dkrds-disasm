@@ -3935,7 +3935,7 @@ ov00_func_020e7fdc: @ 0x020e7fdc
 	adds r0, r4, #0
 	adds r0, #0xa4
 	movs r2, #0
-	bl func_02016b88
+	bl Texture_Init
 	ldr r0, ov00_data_020e808c @ =0x00000454
 	bl Asset_GetThunk
 	adds r1, r0, #0
@@ -4121,7 +4121,7 @@ ov00_func_020e8160: @ 0x020e8160
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xa4
-	bl func_02016d04
+	bl Texture_FreeVram
 	adds r0, r4, #0
 	adds r0, #0xb4
 	bl func_0201e2d4
@@ -4145,7 +4145,7 @@ ov00_func_020e8190: @ 0x020e8190
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xa4
-	bl func_02016d04
+	bl Texture_FreeVram
 	adds r0, r4, #0
 	adds r0, #0xb4
 	bl func_0201e2d4

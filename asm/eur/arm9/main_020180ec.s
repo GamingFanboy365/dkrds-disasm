@@ -14,8 +14,8 @@ func_020180ec: @ 0x020180ec
 data_020180fc: @ 0x020180fc
 	.word 0x020b3f78
 
-	thumb_func_start func_02018100
-func_02018100: @ 0x02018100
+	thumb_func_start VramPool_Free
+VramPool_Free: @ 0x02018100
 	push {r3, lr}
 	lsls r3, r0, #3
 	ldr r0, data_02018110 @ =0x020b3f78

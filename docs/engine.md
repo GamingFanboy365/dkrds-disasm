@@ -44,8 +44,9 @@ and `+0x0E` (`Sprite_SetAffine`).
 `Vram_AssignBanks` (`0x02017B90`) maps a use index to the NitroSDK bank
 setters: 0 texture, 1 texture palette, 2 BG, 3 sub BG, 4 OBJ, 5 sub OBJ,
 6 LCDC, 7 OBJ extended palette, 8 sub OBJ extended palette. The sprite
-VRAM pools 4 and 5 use the same indices, so they are presumably the main
-and sub OBJ banks (not yet confirmed).
+VRAM allocator pools use the same indices: textures free their image
+data to pool 0 and their palette to pool 1 (`Texture_FreeVram`), and
+sprites allocate from 4/5 (main/sub OBJ).
 
 ## HUD elements
 
@@ -83,3 +84,14 @@ kind, bits 4-7 the slot, and bits 2-3 = 1 mark an indirect handle that
 goes through a 20-entry reference table (`0x020D072C`). `Sound_Stop` and
 `Sound_IsPlaying` take such handles; an object typically keeps its handle
 and clears it once `Sound_IsPlaying` returns 0.
+
+## Progress record
+
+The adventure progress lives in a record at `0x020D14BC` (cleared 0x28
+bytes at a time by `Progress_Clear`): unlock flags at `+0x04`
+(`Progress_HasFlags`), the golden balloon count at `+0x23`
+(`Progress_GetBalloons` / `Progress_AddBalloon`) and an "everything
+unlocked" byte at `+0x64`. While the game mode at `0x020D0C2C` is 0, that
+byte overrides the getters: every flag test passes and the balloon count
+reads 47 (all of them). Overlay 7 sets it (after clearing the record) when
+the mode is 2. What modes 0 and 2 are is not identified yet.

@@ -251,9 +251,9 @@
 	.thumb_set func_0201629c, 0x0201629d
 	.thumb_set func_02016360, 0x02016361
 	.thumb_set func_020163cc, 0x020163cd
-	.thumb_set func_02016e94, 0x02016e95
+	.thumb_set Texture_Init, 0x02016e95
 	.thumb_set func_02016f3c, 0x02016f3d
-	.thumb_set func_02017010, 0x02017011
+	.thumb_set Texture_FreeVram, 0x02017011
 	.thumb_set Touch_Update, 0x020174dd
 	.thumb_set Touch_IsDown, 0x020175b5
 	.thumb_set Touch_JustTouched, 0x020175c1

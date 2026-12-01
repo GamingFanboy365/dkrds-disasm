@@ -3138,7 +3138,7 @@ func_0204e33c: @ 0x0204e33c
 	bl func_02014234
 	str r0, [r5, #0x10]
 	ldr r0, data_0204e5bc @ =0x020d3de8
-	bl func_0203fe04
+	bl Progress_GetBalloons
 	add r1, sp, #0x1c
 	bl WStr_FromInt
 	movs r0, #0xa0

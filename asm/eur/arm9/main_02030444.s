@@ -979,13 +979,13 @@ func_02030b94: @ 0x02030b94
 	movs r0, #0x8b
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02017010
+	bl Texture_FreeVram
 	ldr r0, data_02030bdc @ =0x000008bc
 	adds r0, r4, r0
-	bl func_02017010
+	bl Texture_FreeVram
 	ldr r0, data_02030be0 @ =0x000008c8
 	adds r0, r4, r0
-	bl func_02017010
+	bl Texture_FreeVram
 	movs r0, #0xd1
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -1018,13 +1018,13 @@ func_02030be4: @ 0x02030be4
 	movs r0, #0x8b
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02017010
+	bl Texture_FreeVram
 	ldr r0, data_02030c30 @ =0x000008bc
 	adds r0, r4, r0
-	bl func_02017010
+	bl Texture_FreeVram
 	ldr r0, data_02030c34 @ =0x000008c8
 	adds r0, r4, r0
-	bl func_02017010
+	bl Texture_FreeVram
 	movs r0, #0xd1
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -1058,13 +1058,13 @@ func_02030c38: @ 0x02030c38
 	movs r0, #0x8b
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02017010
+	bl Texture_FreeVram
 	ldr r0, data_02030c80 @ =0x000008bc
 	adds r0, r4, r0
-	bl func_02017010
+	bl Texture_FreeVram
 	ldr r0, data_02030c84 @ =0x000008c8
 	adds r0, r4, r0
-	bl func_02017010
+	bl Texture_FreeVram
 	movs r0, #0xd1
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -1188,21 +1188,21 @@ func_02030ca0: @ 0x02030ca0
 	lsls r0, r0, #4
 	adds r0, r5, r0
 	adds r2, r4, #0
-	bl func_02016e94
+	bl Texture_Init
 	ldr r0, data_02030dac @ =0x00000501
 	bl func_0200e078
 	adds r1, r0, #0
 	ldr r0, data_02030db0 @ =0x000008bc
 	movs r2, #0
 	adds r0, r5, r0
-	bl func_02016e94
+	bl Texture_Init
 	ldr r0, data_02030dac @ =0x00000501
 	bl func_0200e078
 	adds r1, r0, #0
 	ldr r0, data_02030db4 @ =0x000008c8
 	movs r2, #0
 	adds r0, r5, r0
-	bl func_02016e94
+	bl Texture_Init
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 data_02030d8c: @ 0x02030d8c

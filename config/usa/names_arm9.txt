@@ -455,3 +455,14 @@
 0x02017314 Touch_GetPos           # (&x, &y) -> nonzero while touching
 0x020172a8 Touch_IsDown
 0x020172b4 Touch_JustTouched
+# progress record (global 0x020D14BC); +0x64 "everything unlocked" overrides the getters while the mode at 0x020D0C2C is 0
+0x0203fc8c Progress_HasFlags      # (prog, mask): (flags +4 & mask) == mask
+0x0203f974 Progress_GetBalloons   # +0x23; 47 (all) when +0x64 is set
+0x0203f950 Progress_AddBalloon
+0x0203fc4c Progress_GetField22    # 4 when +0x64 is set
+0x0203f944 Progress_Clear         # zeroes 0x28 bytes
+0x020401c0 Progress_SetAllUnlocked
+0x020401c8 Progress_IsAllUnlocked
+0x02017df4 VramPool_Free          # (pool, offset, size)
+0x02016d04 Texture_FreeVram       # texture data from pool 0 (+0x02), palette from pool 1 (+0x04)
+0x02016b88 Texture_Init           # (slot, data, flag)

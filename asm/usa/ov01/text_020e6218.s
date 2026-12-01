@@ -5582,7 +5582,7 @@ ov01_func_020e8f44: @ 0x020e8f44
 	adds r0, r4, #0
 	adds r0, #0xf8
 	movs r2, #0
-	bl func_02016b88
+	bl Texture_Init
 	ldr r0, ov01_data_020e8ffc @ =0x00000475
 	bl Asset_GetThunk
 	adds r1, r0, #0
@@ -5747,7 +5747,7 @@ ov01_func_020e9088: @ 0x020e9088
 	bl ModelInstance_Release
 	adds r0, r4, #0
 	adds r0, #0xf8
-	bl func_02016d04
+	bl Texture_FreeVram
 	adds r0, r4, #0
 	bl func_0200ec1c
 	adds r0, r4, #0
@@ -5772,7 +5772,7 @@ ov01_func_020e90bc: @ 0x020e90bc
 	bl ModelInstance_Release
 	adds r0, r4, #0
 	adds r0, #0xf8
-	bl func_02016d04
+	bl Texture_FreeVram
 	adds r0, r4, #0
 	bl func_0200ec1c
 	adds r0, r4, #0

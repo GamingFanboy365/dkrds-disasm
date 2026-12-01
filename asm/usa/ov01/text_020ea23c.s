@@ -2702,13 +2702,13 @@ ov01_func_020eb680: @ 0x020eb680
 	movs r1, #2
 	ldr r0, ov01_data_020eb76c @ =0x020d14bc
 	lsls r1, r1, #0xc
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	beq .Lov01_020eb768
 	movs r1, #2
 	ldr r0, ov01_data_020eb76c @ =0x020d14bc
 	lsls r1, r1, #0xe
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov01_020eb768
 	movs r0, #0xc3

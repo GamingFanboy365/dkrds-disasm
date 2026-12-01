@@ -5168,11 +5168,11 @@ func_02052e04: @ 0x02052e04
 	movs r1, #2
 	ldr r0, data_02052e5c @ =0x020d14bc
 	lsls r1, r1, #0xc
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .L02052e42
 	ldr r0, data_02052e5c @ =0x020d14bc
-	bl func_020401c8
+	bl Progress_IsAllUnlocked
 	cmp r0, #0
 	beq .L02052e46
 .L02052e42:

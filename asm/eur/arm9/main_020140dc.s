@@ -5218,7 +5218,7 @@ func_020165d0: @ 0x020165d0
 	movs r0, #0
 	lsls r1, r1, #4
 	lsls r2, r2, #4
-	bl func_02018100
+	bl VramPool_Free
 	ldr r0, data_020166a8 @ =0x0000ffff
 	strh r0, [r4, #0x14]
 .L02016666:
@@ -5299,7 +5299,7 @@ func_020166ac: @ 0x020166ac
 	movs r0, #0
 	lsls r1, r1, #4
 	lsls r2, r2, #4
-	bl func_02018100
+	bl VramPool_Free
 	movs r1, #0x18
 	ldrsb r0, [r4, r1]
 	subs r1, #0x19
@@ -5497,7 +5497,7 @@ func_0201682c: @ 0x0201682c
 	ldrh r2, [r2, #4]
 	movs r0, #1
 	lsls r1, r1, #4
-	bl func_02018100
+	bl VramPool_Free
 	ldr r0, data_02016854 @ =0x0000ffff
 	strh r0, [r4, #0x10]
 .L02016850:
@@ -6371,8 +6371,8 @@ func_02016e58: @ 0x02016e58
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start func_02016e94
-func_02016e94: @ 0x02016e94
+	thumb_func_start Texture_Init
+Texture_Init: @ 0x02016e94
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -6574,8 +6574,8 @@ func_02017008: @ 0x02017008
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02017010
-func_02017010: @ 0x02017010
+	thumb_func_start Texture_FreeVram
+Texture_FreeVram: @ 0x02017010
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #2
@@ -6589,7 +6589,7 @@ func_02017010: @ 0x02017010
 	movs r0, #0
 	lsls r1, r1, #4
 	lsls r2, r2, #4
-	bl func_02018100
+	bl VramPool_Free
 	movs r0, #0
 	mvns r0, r0
 	strh r0, [r5, #2]
@@ -6602,7 +6602,7 @@ func_02017010: @ 0x02017010
 	ldrh r2, [r4, #4]
 	movs r0, #1
 	lsls r1, r1, #4
-	bl func_02018100
+	bl VramPool_Free
 	movs r0, #0
 	mvns r0, r0
 	strh r0, [r5, #4]

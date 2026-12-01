@@ -5103,7 +5103,7 @@ ov00_func_020f1100: @ 0x020f1100
 	ldr r1, [sp]
 	bl func_0203fe70
 	ldr r0, ov00_data_020f11f8 @ =0x020d14bc
-	bl func_0203f950
+	bl Progress_AddBalloon
 	ldr r0, ov00_data_020f11f4 @ =0x000006a8
 	movs r1, #0x92
 	movs r4, #1
@@ -5151,7 +5151,7 @@ ov00_func_020f118c: @ 0x020f118c
 	movs r1, #2
 	ldr r0, ov00_data_020f11f8 @ =0x020d14bc
 	lsls r1, r1, #0x10
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov00_020f11bc
 	movs r1, #2
@@ -5773,7 +5773,7 @@ ov00_func_020f16b4: @ 0x020f16b4
 	bne .Lov00_020f16d4
 	ldr r0, ov00_data_020f16e0 @ =0x020d14bc
 	lsls r1, r1, #0x10
-	bl func_0203fc8c
+	bl Progress_HasFlags
 	cmp r0, #0
 	bne .Lov00_020f16d4
 	movs r0, #1
@@ -7335,7 +7335,7 @@ ov00_func_020f229c: @ 0x020f229c
 	movs r0, #0x99
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02016d04
+	bl Texture_FreeVram
 	adds r0, r4, #0
 	bl func_0200fb44
 	adds r0, r4, #0
@@ -7365,7 +7365,7 @@ ov00_func_020f22d4: @ 0x020f22d4
 	movs r0, #0x99
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02016d04
+	bl Texture_FreeVram
 	adds r0, r4, #0
 	bl func_0200fb44
 	adds r0, r4, #0
@@ -7412,7 +7412,7 @@ ov00_func_020f2314: @ 0x020f2314
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r2, #0
-	bl func_02016b88
+	bl Texture_Init
 	movs r0, #0x66
 	lsls r0, r0, #2
 	ldr r2, [r4, #0xc]
