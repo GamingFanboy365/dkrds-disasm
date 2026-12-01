@@ -496,3 +496,8 @@
 0x020785f8 FS_ReadFile
 0x0207bd98 CARD_SetPulledOutCallback
 0x0208b6c0 _fp_init
+# propagated from usa arm9 by fingerprint
+0x02074a34 OS_KillThread
+0x02074a4c OS_KillThreadWithPriority
+0x02074aec OS_IsThreadTerminated
+0x02074c94 OS_GetThreadPriority

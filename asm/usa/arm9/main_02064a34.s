@@ -4071,7 +4071,7 @@ func_02066e0c: @ 0x02066e0c
 	ldr r0, data_02066e48 @ =0x020d8608
 	ldr r5, [r0, #4]
 	adds r0, r5, #0
-	bl func_020735a4
+	bl OS_GetThreadPriority
 	adds r4, r0, #0
 	adds r0, r5, #0
 	ldr r1, data_02066e44 @ =0x0209d800

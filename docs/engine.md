@@ -117,6 +117,14 @@ and VCount handlers forward to methods `+0x14`, `+0x1C` and `+0x18` of the
 current scene object (`0x027E0BC8`), so each scene can run its own
 per-frame interrupt work.
 
+A running scene object's vtable starts with its destructor and deleting
+destructor; slots `+0x14`, `+0x18` and `+0x1C` are the VBlank, VCount and
+HBlank hooks above (empty in the base class). Cutscenes (overlay 4) share
+a base class (`CutsceneScene_*`, vtable `0x020E8468`) whose destructor
+(`CutsceneScene_BaseDtor`, called by every cutscene) removes the input
+handler, deletes the scene's objects and stops its worker thread; A,
+START or a tap advances/skips (`CutsceneScene_UpdateInput`).
+
 Scene changes go through `Game_RequestScene(id)`; `Game_ChangeScene`
 applies the request (memory/asset reset, then the new scene's first
 method).

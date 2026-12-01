@@ -5050,11 +5050,11 @@ func_02073244 0x02073244 thumb
 func_02073280 0x02073280 thumb
 func_020732a8 0x020732a8 thumb
 func_020732ec 0x020732ec thumb
-func_02073344 0x02073344 thumb
-func_0207335c 0x0207335c thumb
+OS_KillThread 0x02073344 thumb
+OS_KillThreadWithPriority 0x0207335c thumb
 func_020733cc 0x020733cc thumb
 func_020733dc 0x020733dc thumb
-func_020733fc 0x020733fc thumb
+OS_IsThreadTerminated 0x020733fc thumb
 OS_SleepThread 0x0207340c thumb
 OS_WakeupThread 0x02073440 thumb
 OS_WakeupThreadDirect 0x02073488 thumb
@@ -5062,7 +5062,7 @@ func_020734a4 0x020734a4 thumb
 func_020734bc 0x020734bc thumb
 func_020734d0 0x020734d0 thumb
 func_0207353c 0x0207353c thumb
-func_020735a4 0x020735a4 thumb
+OS_GetThreadPriority 0x020735a4 thumb
 OS_Sleep 0x020735a8 thumb
 func_02073618 0x02073618 thumb
 func_02073630 0x02073630 thumb

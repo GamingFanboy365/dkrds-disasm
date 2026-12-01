@@ -11,7 +11,7 @@
   "bytes": 692152,
   "code_bytes": 531528,
   "functions": 5880,
-  "named": 461,
+  "named": 465,
   "raw_insns": 0
  },
  "ov00": {
@@ -46,7 +46,7 @@
   "bytes": 31136,
   "code_bytes": 16838,
   "functions": 376,
-  "named": 0,
+  "named": 5,
   "raw_insns": 0
  },
  "ov05": {

@@ -6241,7 +6241,7 @@ data_02047734: @ 0x02047734
 	str r0, [r1]
 	adds r0, r4, #0
 	adds r0, #0xbc
-	bl func_020733fc
+	bl OS_IsThreadTerminated
 	cmp r0, #0
 	bne .L020477ba
 	b func_02047aa4
@@ -6478,7 +6478,7 @@ data_02047734: @ 0x02047734
 .L02047994:
 	adds r0, r4, #0
 	adds r0, #0xbc
-	bl func_020733fc
+	bl OS_IsThreadTerminated
 	cmp r0, #0
 	beq .L020479b8
 	adds r0, r4, #0
@@ -6889,7 +6889,7 @@ func_02047aa4: @ 0x02047aa4
 .L02047ccc:
 	adds r4, #0xbc
 	adds r0, r4, #0
-	bl func_020733fc
+	bl OS_IsThreadTerminated
 	cmp r0, #0
 	bne .L02047ce4
 	bl func_020734d0

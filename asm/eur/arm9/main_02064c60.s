@@ -1466,7 +1466,7 @@ func_02065774: @ 0x02065774
 	cmp r1, #0
 	beq .L0206579c
 	ldr r0, [r0]
-	bl func_02074aec
+	bl OS_IsThreadTerminated
 	cmp r0, #0
 	bne .L0206579c
 	ldr r0, data_020657a4 @ =0x020d5a68
@@ -2088,7 +2088,7 @@ func_02065be8: @ 0x02065be8
 	blx OS_DisableInterrupts
 	adds r5, r0, #0
 	ldr r0, data_02065c20 @ =0x020d5c00
-	bl func_02074aec
+	bl OS_IsThreadTerminated
 	adds r4, r0, #0
 	cmp r4, #0
 	bne .L02065c10
@@ -6865,7 +6865,7 @@ func_020684fc: @ 0x020684fc
 	ldr r0, data_02068538 @ =0x020daf28
 	ldr r5, [r0, #4]
 	adds r0, r5, #0
-	bl func_02074c94
+	bl OS_GetThreadPriority
 	adds r4, r0, #0
 	adds r0, r5, #0
 	ldr r1, data_02068534 @ =0x020a0538

@@ -11,7 +11,7 @@ ov04_func_020e6248: @ 0x020e6248
 	ldr r1, ov04_data_020e6574 @ =0x020e76a4
 	movs r2, #1
 	adds r3, r4, r3
-	bl ov04_func_020e29f4
+	bl CutsceneScene_UpdateInput
 	cmp r0, #0
 	beq .Lov04_020e6292
 	ldr r0, ov04_data_020e6578 @ =0x020d19f0
@@ -344,7 +344,7 @@ ov04_func_020e6a50: @ 0x020e6a50
 	adds r0, r4, r0
 	bl SpriteList_Dtor
 	adds r0, r4, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 ov04_data_020e6aa4: @ 0x020e6aa4
@@ -450,7 +450,7 @@ ov04_func_020e6b60: @ 0x020e6b60
 	ldr r1, ov04_data_020e6b84 @ =0x020e7874
 	movs r2, #1
 	adds r3, r0, r3
-	bl ov04_func_020e29f4
+	bl CutsceneScene_UpdateInput
 	cmp r0, #0
 	beq .Lov04_020e6b80
 	ldr r0, ov04_data_020e6b88 @ =0x027e0bd0
@@ -470,7 +470,7 @@ ov04_data_020e6b88: @ 0x020e6b88
 ov04_func_020e6b8c: @ 0x020e6b8c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -478,7 +478,7 @@ ov04_func_020e6b8c: @ 0x020e6b8c
 ov04_func_020e6b98: @ 0x020e6b98
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -505,7 +505,7 @@ ov04_func_020e6bb8: @ 0x020e6bb8
 	movs r1, #0x5a
 	str r0, [r4]
 	adds r0, r4, #0
-	bl ov04_func_020e2f40
+	bl CutsceneScene_SetupSubScreen
 	ldr r0, ov04_data_020e6c18 @ =0x020d19e4
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -555,7 +555,7 @@ ov04_func_020e6c24: @ 0x020e6c24
 	ldr r1, ov04_data_020e6c48 @ =0x020e7880
 	movs r2, #2
 	adds r3, r0, r3
-	bl ov04_func_020e29f4
+	bl CutsceneScene_UpdateInput
 	cmp r0, #0
 	beq .Lov04_020e6c44
 	ldr r0, ov04_data_020e6c4c @ =0x027e0bd0
@@ -575,7 +575,7 @@ ov04_data_020e6c4c: @ 0x020e6c4c
 ov04_func_020e6c50: @ 0x020e6c50
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -583,7 +583,7 @@ ov04_func_020e6c50: @ 0x020e6c50
 ov04_func_020e6c5c: @ 0x020e6c5c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -610,7 +610,7 @@ ov04_func_020e6c7c: @ 0x020e6c7c
 	movs r1, #0x5a
 	str r0, [r4]
 	adds r0, r4, #0
-	bl ov04_func_020e2f40
+	bl CutsceneScene_SetupSubScreen
 	adds r0, r4, #0
 	movs r1, #0
 	blx func_020416b8
@@ -645,7 +645,7 @@ ov04_func_020e6ccc: @ 0x020e6ccc
 	ldr r1, ov04_data_020e6cf0 @ =0x020e788c
 	movs r2, #1
 	adds r3, r0, r3
-	bl ov04_func_020e29f4
+	bl CutsceneScene_UpdateInput
 	cmp r0, #0
 	beq .Lov04_020e6cec
 	ldr r0, ov04_data_020e6cf4 @ =0x027e0bd0
@@ -665,7 +665,7 @@ ov04_data_020e6cf4: @ 0x020e6cf4
 ov04_func_020e6cf8: @ 0x020e6cf8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -673,7 +673,7 @@ ov04_func_020e6cf8: @ 0x020e6cf8
 ov04_func_020e6d04: @ 0x020e6d04
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -700,7 +700,7 @@ ov04_func_020e6d24: @ 0x020e6d24
 	movs r1, #0x5a
 	str r0, [r4]
 	adds r0, r4, #0
-	bl ov04_func_020e2f40
+	bl CutsceneScene_SetupSubScreen
 	ldr r0, ov04_data_020e6d84 @ =0x020d19e4
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -750,7 +750,7 @@ ov04_func_020e6d90: @ 0x020e6d90
 	ldr r1, ov04_data_020e6db4 @ =0x020e789c
 	movs r2, #1
 	adds r3, r0, r3
-	bl ov04_func_020e29f4
+	bl CutsceneScene_UpdateInput
 	cmp r0, #0
 	beq .Lov04_020e6db0
 	ldr r0, ov04_data_020e6db8 @ =0x027e0bd0
@@ -770,7 +770,7 @@ ov04_data_020e6db8: @ 0x020e6db8
 ov04_func_020e6dbc: @ 0x020e6dbc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -778,7 +778,7 @@ ov04_func_020e6dbc: @ 0x020e6dbc
 ov04_func_020e6dc8: @ 0x020e6dc8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -805,7 +805,7 @@ ov04_func_020e6de8: @ 0x020e6de8
 	movs r1, #0x5a
 	str r0, [r4]
 	adds r0, r4, #0
-	bl ov04_func_020e2f40
+	bl CutsceneScene_SetupSubScreen
 	adds r0, r4, #0
 	movs r1, #0x88
 	bl ov04_func_020e2df8
@@ -860,7 +860,7 @@ ov04_func_020e6e60: @ 0x020e6e60
 	ldr r1, ov04_data_020e6e80 @ =0x020e78a4
 	movs r2, #1
 	adds r3, r0, r3
-	bl ov04_func_020e29f4
+	bl CutsceneScene_UpdateInput
 	cmp r0, #0
 	beq .Lov04_020e6e7c
 	ldr r0, ov04_data_020e6e84 @ =0x020d19fc
@@ -878,7 +878,7 @@ ov04_data_020e6e84: @ 0x020e6e84
 ov04_func_020e6e88: @ 0x020e6e88
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -886,7 +886,7 @@ ov04_func_020e6e88: @ 0x020e6e88
 ov04_func_020e6e94: @ 0x020e6e94
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -913,7 +913,7 @@ ov04_func_020e6eb4: @ 0x020e6eb4
 	movs r1, #0x5a
 	str r0, [r4]
 	adds r0, r4, #0
-	bl ov04_func_020e2f40
+	bl CutsceneScene_SetupSubScreen
 	ldr r1, ov04_data_020e6f00 @ =0x020e78a0
 	adds r0, r4, #0
 	movs r2, #1
@@ -948,7 +948,7 @@ ov04_func_020e6f04: @ 0x020e6f04
 	ldr r1, ov04_data_020e6f24 @ =0x020e78ac
 	movs r2, #1
 	adds r3, r0, r3
-	bl ov04_func_020e29f4
+	bl CutsceneScene_UpdateInput
 	cmp r0, #0
 	beq .Lov04_020e6f20
 	ldr r0, ov04_data_020e6f28 @ =0x020d19fc
@@ -969,7 +969,7 @@ ov04_func_020e6f2c: @ 0x020e6f2c
 
 	thumb_func_start ov04_func_020e6f30
 ov04_func_020e6f30: @ 0x020e6f30
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -977,7 +977,7 @@ ov04_func_020e6f30: @ 0x020e6f30
 ov04_func_020e6f38: @ 0x020e6f38
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -1004,7 +1004,7 @@ ov04_func_020e6f58: @ 0x020e6f58
 	movs r1, #0x5a
 	str r0, [r4]
 	adds r0, r4, #0
-	bl ov04_func_020e2f40
+	bl CutsceneScene_SetupSubScreen
 	ldr r1, ov04_data_020e6fa4 @ =0x020e78a8
 	adds r0, r4, #0
 	movs r2, #1
@@ -1039,7 +1039,7 @@ ov04_func_020e6fa8: @ 0x020e6fa8
 	ldr r1, ov04_data_020e6fc8 @ =0x020e78b4
 	movs r2, #1
 	adds r3, r0, r3
-	bl ov04_func_020e29f4
+	bl CutsceneScene_UpdateInput
 	cmp r0, #0
 	beq .Lov04_020e6fc4
 	ldr r0, ov04_data_020e6fcc @ =0x020d19fc
@@ -1057,7 +1057,7 @@ ov04_data_020e6fcc: @ 0x020e6fcc
 ov04_func_020e6fd0: @ 0x020e6fd0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1065,7 +1065,7 @@ ov04_func_020e6fd0: @ 0x020e6fd0
 ov04_func_020e6fdc: @ 0x020e6fdc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -1092,7 +1092,7 @@ ov04_func_020e6ffc: @ 0x020e6ffc
 	movs r1, #0x5a
 	str r0, [r4]
 	adds r0, r4, #0
-	bl ov04_func_020e2f40
+	bl CutsceneScene_SetupSubScreen
 	ldr r1, ov04_data_020e7048 @ =0x020e78b0
 	adds r0, r4, #0
 	movs r2, #1
@@ -1127,7 +1127,7 @@ ov04_func_020e704c: @ 0x020e704c
 	ldr r1, ov04_data_020e706c @ =0x020e78bc
 	movs r2, #1
 	adds r3, r0, r3
-	bl ov04_func_020e29f4
+	bl CutsceneScene_UpdateInput
 	cmp r0, #0
 	beq .Lov04_020e7068
 	ldr r0, ov04_data_020e7070 @ =0x020d19fc
@@ -1145,7 +1145,7 @@ ov04_data_020e7070: @ 0x020e7070
 ov04_func_020e7074: @ 0x020e7074
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1153,7 +1153,7 @@ ov04_func_020e7074: @ 0x020e7074
 ov04_func_020e7080: @ 0x020e7080
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -1180,7 +1180,7 @@ ov04_func_020e70a0: @ 0x020e70a0
 	movs r1, #0x5a
 	str r0, [r4]
 	adds r0, r4, #0
-	bl ov04_func_020e2f40
+	bl CutsceneScene_SetupSubScreen
 	ldr r1, ov04_data_020e70ec @ =0x020e78b8
 	adds r0, r4, #0
 	movs r2, #1
@@ -1215,7 +1215,7 @@ ov04_func_020e70f0: @ 0x020e70f0
 	ldr r1, ov04_data_020e7120 @ =0x020e78c4
 	movs r2, #1
 	adds r3, r0, r3
-	bl ov04_func_020e29f4
+	bl CutsceneScene_UpdateInput
 	cmp r0, #0
 	beq .Lov04_020e711e
 	ldr r1, ov04_data_020e7124 @ =0x027e0bcc
@@ -1245,7 +1245,7 @@ ov04_data_020e712c: @ 0x020e712c
 ov04_func_020e7130: @ 0x020e7130
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1253,7 +1253,7 @@ ov04_func_020e7130: @ 0x020e7130
 ov04_func_020e713c: @ 0x020e713c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -1280,7 +1280,7 @@ ov04_func_020e715c: @ 0x020e715c
 	movs r1, #0x5a
 	str r0, [r4]
 	adds r0, r4, #0
-	bl ov04_func_020e2f40
+	bl CutsceneScene_SetupSubScreen
 	ldr r1, ov04_data_020e71a8 @ =0x020e78c0
 	adds r0, r4, #0
 	movs r2, #1
@@ -1317,7 +1317,7 @@ ov04_func_020e71b0: @ 0x020e71b0
 	ldr r1, ov04_data_020e71cc @ =0x020e78cc
 	movs r2, #1
 	adds r3, r0, r3
-	bl ov04_func_020e29f4
+	bl CutsceneScene_UpdateInput
 	cmp r0, #0
 	beq .Lov04_020e71ca
 	movs r0, #0x7e
@@ -1331,7 +1331,7 @@ ov04_data_020e71cc: @ 0x020e71cc
 ov04_func_020e71d0: @ 0x020e71d0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1339,7 +1339,7 @@ ov04_func_020e71d0: @ 0x020e71d0
 ov04_func_020e71dc: @ 0x020e71dc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -1366,7 +1366,7 @@ ov04_func_020e71fc: @ 0x020e71fc
 	movs r1, #0x5a
 	str r0, [r4]
 	adds r0, r4, #0
-	bl ov04_func_020e2f40
+	bl CutsceneScene_SetupSubScreen
 	ldr r1, ov04_data_020e7248 @ =0x020e78c8
 	adds r0, r4, #0
 	movs r2, #1
@@ -1403,7 +1403,7 @@ ov04_func_020e7250: @ 0x020e7250
 	ldr r1, ov04_data_020e726c @ =0x020e78d4
 	movs r2, #1
 	adds r3, r0, r3
-	bl ov04_func_020e29f4
+	bl CutsceneScene_UpdateInput
 	cmp r0, #0
 	beq .Lov04_020e726a
 	movs r0, #0x7e
@@ -1417,7 +1417,7 @@ ov04_data_020e726c: @ 0x020e726c
 ov04_func_020e7270: @ 0x020e7270
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1425,7 +1425,7 @@ ov04_func_020e7270: @ 0x020e7270
 ov04_func_020e727c: @ 0x020e727c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -1452,7 +1452,7 @@ ov04_func_020e729c: @ 0x020e729c
 	movs r1, #0x5a
 	str r0, [r4]
 	adds r0, r4, #0
-	bl ov04_func_020e2f40
+	bl CutsceneScene_SetupSubScreen
 	ldr r1, ov04_data_020e72e8 @ =0x020e78d0
 	adds r0, r4, #0
 	movs r2, #1
@@ -1607,7 +1607,7 @@ ov04_func_020e73c0: @ 0x020e73c0
 	ldr r1, ov04_data_020e73e4 @ =0x020e78dc
 	movs r2, #1
 	adds r3, r0, r3
-	bl ov04_func_020e29f4
+	bl CutsceneScene_UpdateInput
 	cmp r0, #0
 	beq .Lov04_020e73e2
 	ldr r1, ov04_data_020e73e8 @ =0x020d0c2c
@@ -1628,7 +1628,7 @@ ov04_data_020e73ec: @ 0x020e73ec
 ov04_func_020e73f0: @ 0x020e73f0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1636,7 +1636,7 @@ ov04_func_020e73f0: @ 0x020e73f0
 ov04_func_020e73fc: @ 0x020e73fc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov04_func_020e2814
+	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -1663,7 +1663,7 @@ ov04_func_020e741c: @ 0x020e741c
 	movs r1, #0x5a
 	str r0, [r4]
 	adds r0, r4, #0
-	bl ov04_func_020e2f40
+	bl CutsceneScene_SetupSubScreen
 	ldr r0, ov04_data_020e7484 @ =0x020d0c2c
 	ldr r0, [r0]
 	cmp r0, #0
@@ -3442,7 +3442,7 @@ ov04_data_020e836c: @ 0x020e836c
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000
 ov04_data_020e8468: @ 0x020e8468
-	.word ov04_func_020e25fc, ov04_func_020e2704, func_02041318, ov04_func_020e291c
+	.word CutsceneScene_Dtor, CutsceneScene_DeletingDtor, func_02041318, ov04_func_020e291c
 	.word func_0204131c, ov04_func_020e30bc, func_02041320, func_01fff76c
 	.word 0x00000000, ov04_func_020e2df0, ov04_func_020e2df4, ov04_func_020e2dec
 	.word 0x00000000, 0x00000000

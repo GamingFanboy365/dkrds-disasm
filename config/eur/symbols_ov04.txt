@@ -3,11 +3,11 @@ ov04_func_020e4b24 0x020e4b24 thumb
 ov04_func_020e4e70 0x020e4e70 thumb
 ov04_func_020e4e94 0x020e4e94 thumb
 ov04_func_020e4eb4 0x020e4eb4 thumb
-ov04_func_020e4f2c 0x020e4f2c thumb
-ov04_func_020e5034 0x020e5034 thumb
-ov04_func_020e5144 0x020e5144 thumb
+CutsceneScene_Dtor 0x020e4f2c thumb
+CutsceneScene_DeletingDtor 0x020e5034 thumb
+CutsceneScene_BaseDtor 0x020e5144 thumb
 ov04_func_020e524c 0x020e524c thumb
-ov04_func_020e5324 0x020e5324 thumb
+CutsceneScene_UpdateInput 0x020e5324 thumb
 ov04_func_020e5548 0x020e5548 thumb
 ov04_func_020e571c 0x020e571c thumb
 ov04_func_020e5720 0x020e5720 thumb
@@ -15,7 +15,7 @@ ov04_func_020e5724 0x020e5724 thumb
 ov04_func_020e5728 0x020e5728 thumb
 ov04_func_020e5848 0x020e5848 thumb
 ov04_func_020e5854 0x020e5854 thumb
-ov04_func_020e5870 0x020e5870 thumb
+CutsceneScene_SetupSubScreen 0x020e5870 thumb
 ov04_func_020e58e4 0x020e58e4 thumb
 ov04_func_020e5904 0x020e5904 thumb
 ov04_func_020e5924 0x020e5924 thumb

@@ -5915,7 +5915,7 @@ ov05_func_021149f0: @ 0x021149f0
 	ldr r0, ov05_data_02114a94 @ =0x000001f4
 	bl OS_Sleep
 	ldr r0, ov05_data_02114a98 @ =0x02145b28
-	bl func_020733fc
+	bl OS_IsThreadTerminated
 	cmp r0, #0
 	bne .Lov05_02114a40
 	ldr r4, ov05_data_02114a98 @ =0x02145b28
@@ -5925,7 +5925,7 @@ ov05_func_021149f0: @ 0x021149f0
 	adds r0, r4, #0
 	bl func_020733dc
 	adds r0, r4, #0
-	bl func_020733fc
+	bl OS_IsThreadTerminated
 	cmp r0, #0
 	beq .Lov05_02114a2a
 .Lov05_02114a40:

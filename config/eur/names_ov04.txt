@@ -1,0 +1,6 @@
+# propagated from usa ov04 by fingerprint
+0x020e4f2c CutsceneScene_Dtor
+0x020e5034 CutsceneScene_DeletingDtor
+0x020e5144 CutsceneScene_BaseDtor
+0x020e5324 CutsceneScene_UpdateInput
+0x020e5870 CutsceneScene_SetupSubScreen

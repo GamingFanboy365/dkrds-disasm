@@ -168,8 +168,8 @@
 	.thumb_set func_02071368, 0x02071369
 	.thumb_set func_02072a40, 0x02072a41
 	.thumb_set func_02074844, 0x02074845
-	.thumb_set func_02074a34, 0x02074a35
-	.thumb_set func_02074aec, 0x02074aed
+	.thumb_set OS_KillThread, 0x02074a35
+	.thumb_set OS_IsThreadTerminated, 0x02074aed
 	.thumb_set OS_SleepThread, 0x02074afd
 	.thumb_set OS_WakeupThreadDirect, 0x02074b79
 	.thumb_set func_02074bac, 0x02074bad

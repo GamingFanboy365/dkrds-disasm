@@ -182,9 +182,9 @@
 	.thumb_set func_02074838, 0x02074839
 	.thumb_set func_02074844, 0x02074845
 	.thumb_set func_02074acc, 0x02074acd
-	.thumb_set func_02074aec, 0x02074aed
+	.thumb_set OS_IsThreadTerminated, 0x02074aed
 	.thumb_set OS_WakeupThreadDirect, 0x02074b79
-	.thumb_set func_02074c94, 0x02074c95
+	.thumb_set OS_GetThreadPriority, 0x02074c95
 	.thumb_set OS_Sleep, 0x02074c99
 	.thumb_set func_02074ea8, 0x02074ea9
 	.thumb_set func_02074ebc, 0x02074ebd

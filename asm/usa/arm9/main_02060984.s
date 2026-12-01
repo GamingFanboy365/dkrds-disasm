@@ -7273,7 +7273,7 @@ func_02064084: @ 0x02064084
 	cmp r1, #0
 	beq .L020640ac
 	ldr r0, [r0]
-	bl func_020733fc
+	bl OS_IsThreadTerminated
 	cmp r0, #0
 	bne .L020640ac
 	ldr r0, data_020640b4 @ =0x020d313c
@@ -7895,7 +7895,7 @@ func_020644f8: @ 0x020644f8
 	blx OS_DisableInterrupts
 	adds r5, r0, #0
 	ldr r0, data_02064530 @ =0x020d32d4
-	bl func_020733fc
+	bl OS_IsThreadTerminated
 	adds r4, r0, #0
 	cmp r4, #0
 	bne .L02064520

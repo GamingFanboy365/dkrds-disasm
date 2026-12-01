@@ -4938,7 +4938,7 @@ func_0207f67c: @ 0x0207f67c
 	adds r7, r0, #0
 	adds r0, r5, #0
 	ldr r6, [r4, #0xc]
-	bl func_020735a4
+	bl OS_GetThreadPriority
 	adds r1, r5, #0
 	adds r1, #0xc0
 	ldr r1, [r1]
@@ -5095,7 +5095,7 @@ func_0207f7d4: @ 0x0207f7d4
 	cmp r4, #0x1f
 	bls .L0207f830
 	adds r0, r6, #0
-	bl func_020735a4
+	bl OS_GetThreadPriority
 	cmp r4, #0x20
 	bne .L0207f816
 	cmp r0, #0

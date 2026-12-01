@@ -7459,7 +7459,7 @@ ov05_func_021391a4: @ 0x021391a4
 .Lov05_02139220:
 	ldr r0, ov05_data_02139264 @ =0x020daf28
 	ldr r0, [r0, #4]
-	bl func_02074c94
+	bl OS_GetThreadPriority
 	adds r2, r0, #0
 	ldr r0, ov05_data_02139244 @ =0x0214ae0c
 	ldr r1, [r0]
@@ -7706,7 +7706,7 @@ ov05_func_021393cc: @ 0x021393cc
 	beq .Lov05_021393fc
 	ldr r0, ov05_data_02139434 @ =0x00001318
 	adds r0, r1, r0
-	bl func_02074aec
+	bl OS_IsThreadTerminated
 	cmp r0, #0
 	beq .Lov05_02139420
 .Lov05_021393fc:

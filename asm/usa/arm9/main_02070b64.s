@@ -5385,21 +5385,21 @@ func_020732ec: @ 0x020732ec
 data_02073340: @ 0x02073340
 	.word 0x020d85e4
 
-	thumb_func_start func_02073344
-func_02073344: @ 0x02073344
+	thumb_func_start OS_KillThread
+OS_KillThread: @ 0x02073344
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl func_020735a4
+	bl OS_GetThreadPriority
 	adds r2, r0, #0
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0207335c
+	bl OS_KillThreadWithPriority
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207335c
-func_0207335c: @ 0x0207335c
+	thumb_func_start OS_KillThreadWithPriority
+OS_KillThreadWithPriority: @ 0x0207335c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -5478,8 +5478,8 @@ func_020733dc: @ 0x020733dc
 	blx OS_RestoreInterrupts
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_020733fc
-func_020733fc: @ 0x020733fc
+	thumb_func_start OS_IsThreadTerminated
+OS_IsThreadTerminated: @ 0x020733fc
 	ldr r0, [r0, #0x64]
 	cmp r0, #2
 	bne .L02073406
@@ -5715,8 +5715,8 @@ data_0207359c: @ 0x0207359c
 data_020735a0: @ 0x020735a0
 	.word 0x020d8618
 
-	thumb_func_start func_020735a4
-func_020735a4: @ 0x020735a4
+	thumb_func_start OS_GetThreadPriority
+OS_GetThreadPriority: @ 0x020735a4
 	ldr r0, [r0, #0x70]
 	bx lr
 

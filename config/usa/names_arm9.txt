@@ -503,3 +503,7 @@
 0x02015a68 TextLayout_Init        # (layout, string, font id): heap copy of the string + font
 0x02015578 Font_Get               # (id) -> font from the table at 0x02093DC0
 0x020448d0 TextLabel_SetText      # (label, string, font id, ?): replaces the label's text sprite (+0xA0) at its position (+0xBC/+0xC0)
+0x020733fc OS_IsThreadTerminated
+0x02073344 OS_KillThread          # (thread, arg) = OS_KillThreadWithPriority(thread, arg, OS_GetThreadPriority(thread))
+0x0207335c OS_KillThreadWithPriority
+0x020735a4 OS_GetThreadPriority

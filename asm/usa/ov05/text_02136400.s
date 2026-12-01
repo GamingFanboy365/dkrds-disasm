@@ -1896,7 +1896,7 @@ ov05_func_02137268: @ 0x02137268
 	beq .Lov05_021372b0
 	ldr r0, ov05_data_021372e8 @ =0x00001b34
 	adds r0, r5, r0
-	bl func_020733fc
+	bl OS_IsThreadTerminated
 	cmp r0, #0
 	beq .Lov05_021372cc
 .Lov05_021372b0:
@@ -2225,7 +2225,7 @@ ov05_func_021374d2: @ 0x021374d2
 .Lov05_0213752e:
 	ldr r0, ov05_data_02137800 @ =0x020d8608
 	ldr r0, [r0, #4]
-	bl func_020735a4
+	bl OS_GetThreadPriority
 	adds r1, r0, #0
 	ldr r0, [r4]
 	subs3 r1, r1, 1
@@ -2422,7 +2422,7 @@ ov05_func_021374d2: @ 0x021374d2
 .Lov05_021376d8:
 	ldr r0, ov05_data_02137800 @ =0x020d8608
 	ldr r0, [r0, #4]
-	bl func_020735a4
+	bl OS_GetThreadPriority
 	adds r1, r0, #0
 	ldr r0, ov05_data_021377e8 @ =0x02147ab4
 	ldr r0, [r0]
@@ -2785,7 +2785,7 @@ ov05_data_02137850: @ 0x02137850
 .Lov05_021379d8:
 	ldr r0, ov05_data_02137bb4 @ =0x020d8608
 	ldr r0, [r0, #4]
-	bl func_020735a4
+	bl OS_GetThreadPriority
 	adds r1, r0, #0
 	ldr r0, [r4]
 	subs3 r1, r1, 1
@@ -3215,7 +3215,7 @@ ov05_data_02137bd8: @ 0x02137bd8
 .Lov05_02137d78:
 	ldr r0, ov05_data_02137eb8 @ =0x020d8608
 	ldr r0, [r0, #4]
-	bl func_020735a4
+	bl OS_GetThreadPriority
 	adds r1, r0, #0
 	ldr r0, [r4]
 	subs3 r1, r1, 1
@@ -3403,7 +3403,7 @@ ov05_func_02137ee4: @ 0x02137ee4
 	beq .Lov05_02137f00
 	ldr r0, ov05_data_02137f30 @ =0x0000111c
 	adds r0, r1, r0
-	bl func_020733fc
+	bl OS_IsThreadTerminated
 	cmp r0, #0
 	beq .Lov05_02137f24
 .Lov05_02137f00:
