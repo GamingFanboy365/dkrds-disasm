@@ -353,7 +353,7 @@ ov02_func_020f0684 0x020f0684 thumb
 ov02_func_020f0698 0x020f0698 thumb
 ov02_func_020f06ac 0x020f06ac thumb
 ov02_func_020f06cc 0x020f06cc thumb
-ov02_func_020f086c 0x020f086c thumb
+FrontEndPage_Ctor 0x020f086c thumb
 ov02_func_020f08ac 0x020f08ac thumb
 ov02_func_020f08c8 0x020f08c8 thumb
 ov02_func_020f08ec 0x020f08ec thumb
@@ -363,8 +363,8 @@ ov02_func_020f09a0 0x020f09a0 thumb
 ov02_func_020f0b20 0x020f0b20 thumb
 ov02_func_020f0b68 0x020f0b68 thumb
 ov02_func_020f0bc4 0x020f0bc4 thumb
-ov02_func_020f0c38 0x020f0c38 thumb
-ov02_func_020f0c70 0x020f0c70 thumb
+FrontEndPage_SetTextById 0x020f0c38 thumb
+FrontEndPage_SetText 0x020f0c70 thumb
 ov02_func_020f0e9c 0x020f0e9c thumb
 ov02_func_020f0f0c 0x020f0f0c thumb
 ov02_func_020f0f20 0x020f0f20 thumb
@@ -440,7 +440,7 @@ ov02_func_020f29c0 0x020f29c0 thumb
 ov02_func_020f2a1c 0x020f2a1c thumb
 ov02_func_020f2b0c 0x020f2b0c thumb
 ov02_func_020f2b90 0x020f2b90 thumb
-ov02_func_020f2bac 0x020f2bac thumb
+FrontEnd_CreatePage 0x020f2bac thumb
 ov02_func_020f2cdc 0x020f2cdc thumb
 ov02_func_020f2ce8 0x020f2ce8 thumb
 ov02_func_020f2d00 0x020f2d00 thumb
@@ -466,7 +466,7 @@ ov02_func_020f41cc 0x020f41cc thumb
 ov02_func_020f42a0 0x020f42a0 thumb
 ov02_func_020f4414 0x020f4414 thumb
 ov02_func_020f4450 0x020f4450 thumb
-ov02_func_020f4584 0x020f4584 thumb
+FrontEnd_SetState 0x020f4584 thumb
 ov02_func_020f45b4 0x020f45b4 thumb
 ov02_func_020f45d0 0x020f45d0 thumb
 ov02_func_020f45d4 0x020f45d4 thumb

@@ -3294,7 +3294,7 @@ ov02_data_020fbee0: @ 0x020fbee0
 	subs r1, r3, #1
 	ldr r0, [r0]
 	adds r2, r1, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, [r5, #0x58]
 	movs r1, #0x40
 	adds r0, #0xa0
@@ -3428,7 +3428,7 @@ ov02_data_020fbee0: @ 0x020fbee0
 	ldr r0, [r0]
 	subs3 r2, r2, 2
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, [r5, #0x58]
 	movs r1, #0x40
 	adds r0, #0xa0
@@ -3574,7 +3574,7 @@ ov02_data_020fbee0: @ 0x020fbee0
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020fc270 @ =0x00000434
 	bl operator_new
 	adds r4, r0, #0
@@ -3643,7 +3643,7 @@ ov02_data_020fbee0: @ 0x020fbee0
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	bl func_02009e2c
 	cmp r0, #0
 	beq .Lov02_020fc23e

@@ -1,3 +1,9 @@
 # <address> <name>
 0x020e9464 TrackSelectScene_Ctor  # scene 0x12
 0x020ed15c ResultsScene_Ctor      # scene 0x13
+# propagated from usa ov02 by fingerprint
+0x020f36a8 FrontEndPage_Ctor
+0x020f3a80 FrontEndPage_SetTextById
+0x020f3ab8 FrontEndPage_SetText
+0x020f5ad0 FrontEnd_CreatePage
+0x020f74ec FrontEnd_SetState

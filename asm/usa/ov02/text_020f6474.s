@@ -982,7 +982,7 @@ ov02_func_020f6b60: @ 0x020f6b60
 	ldr r3, ov02_data_020f6bf0 @ =0x0210047c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl ov02_func_020f4584
+	bl FrontEnd_SetState
 	add sp, #0x10
 	pop {r4, pc}
 .Lov02_020f6bd0:
@@ -1174,7 +1174,7 @@ ov02_func_020f6d10: @ 0x020f6d10
 	ldr r3, ov02_data_020f6dc4 @ =0x02100544
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl ov02_func_020f4584
+	bl FrontEnd_SetState
 	b .Lov02_020f6db6
 .Lov02_020f6d3a:
 	cmp r2, #0xfd
@@ -1518,7 +1518,7 @@ ov02_func_020f6fb4: @ 0x020f6fb4
 	adds r1, r4, #6
 	mvns r2, r2
 	movs r3, #0
-	bl ov02_func_020f0c70
+	bl FrontEndPage_SetText
 	movs r0, #0
 	strb r0, [r4, #4]
 .Lov02_020f6fd2:
@@ -1535,7 +1535,7 @@ ov02_func_020f6fb4: @ 0x020f6fb4
 	adds r2, r1, #0
 	ldr r0, [r0]
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	bl Sound_PlaySelect1
 	ldr r0, ov02_data_020f7008 @ =0x02100fe4
 	ldr r2, ov02_data_020f7010 @ =0x00000408
@@ -1875,7 +1875,7 @@ ov02_func_020f727c: @ 0x020f727c
 	adds r1, #0x18
 	mvns r2, r2
 	movs r3, #0
-	bl ov02_func_020f0c70
+	bl FrontEndPage_SetText
 	movs r0, #0
 	strb r0, [r5, #4]
 .Lov02_020f729e:
@@ -1926,7 +1926,7 @@ ov02_func_020f727c: @ 0x020f727c
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020f74a8 @ =0x02100fe4
 	ldr r2, ov02_data_020f74b8 @ =0x00000418
 	ldr r0, [r0]
@@ -1984,7 +1984,7 @@ ov02_func_020f727c: @ 0x020f727c
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020f74a8 @ =0x02100fe4
 	ldr r2, ov02_data_020f74b4 @ =0x0000041c
 	ldr r0, [r0]
@@ -2204,7 +2204,7 @@ ov02_func_020f7508: @ 0x020f7508
 	ldr r1, ov02_data_020f7570 @ =0x00000cc7
 	mvns r2, r2
 	movs r3, #1
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	bl func_02040870
 	cmp r0, #0
 	bne .Lov02_020f7532
@@ -2231,7 +2231,7 @@ ov02_func_020f7508: @ 0x020f7508
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020f756c @ =0x02100fe4
 	ldr r2, [r4, #8]
 	ldr r0, [r0]
@@ -2338,7 +2338,7 @@ ov02_func_020f7610: @ 0x020f7610
 	adds r1, #0xc
 	mvns r2, r2
 	movs r3, #0
-	bl ov02_func_020f0c70
+	bl FrontEndPage_SetText
 	ldr r0, [r4, #8]
 	cmp r0, #7
 	bne .Lov02_020f7648
@@ -2350,7 +2350,7 @@ ov02_func_020f7610: @ 0x020f7610
 	ldr r0, [r0]
 	ldr r1, ov02_data_020f76c8 @ =0x00001255
 	subs3 r2, r2, 2
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 .Lov02_020f7648:
 	movs r0, #0
 	strb r0, [r4, #4]
@@ -2399,7 +2399,7 @@ ov02_func_020f7610: @ 0x020f7610
 	adds r2, r1, #0
 	ldr r0, [r0]
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	bl Sound_PlaySelect1
 	ldr r0, ov02_data_020f76c4 @ =0x02100fe4
 	ldr r2, ov02_data_020f76d8 @ =0x0000040c
@@ -2629,7 +2629,7 @@ ov02_func_020f7820: @ 0x020f7820
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020f7b30 @ =0x02100fe4
 	movs r1, #3
 	ldr r0, [r0]
@@ -2662,7 +2662,7 @@ ov02_func_020f7820: @ 0x020f7820
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	bl func_02009b74
 	cmp r0, #3
 	bne .Lov02_020f78e2
@@ -2676,7 +2676,7 @@ ov02_func_020f7820: @ 0x020f7820
 	ldr r0, [r0]
 	movs r2, #0xf0
 	movs r3, #0
-	bl ov02_func_020f0c70
+	bl FrontEndPage_SetText
 	ldr r0, ov02_data_020f7b30 @ =0x02100fe4
 	ldr r1, [r0]
 	ldr r0, ov02_data_020f7b38 @ =0x00004924
@@ -2926,7 +2926,7 @@ ov02_func_020f7820: @ 0x020f7820
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020f7b30 @ =0x02100fe4
 	ldr r2, ov02_data_020f7b74 @ =0x021010cc
 	ldr r0, [r0]
@@ -2941,7 +2941,7 @@ ov02_func_020f7820: @ 0x020f7820
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	movs r0, #0x1e
 	bl func_0201cfdc
 	ldr r2, ov02_data_020f7b78 @ =0x0210102c
@@ -3082,7 +3082,7 @@ ov02_func_020f7bf8: @ 0x020f7bf8
 	add r1, sp, #0
 	mvns r2, r2
 	movs r3, #1
-	bl ov02_func_020f0c70
+	bl FrontEndPage_SetText
 	movs r0, #0
 	strb r0, [r4, #4]
 .Lov02_020f7c28:
@@ -3096,7 +3096,7 @@ ov02_func_020f7bf8: @ 0x020f7bf8
 	subs r1, r3, #1
 	ldr r0, [r0]
 	adds r2, r1, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	bl sym_0212c630
 	cmp r0, #2
 	bne .Lov02_020f7c88
@@ -3258,7 +3258,7 @@ ov02_func_020f7d60: @ 0x020f7d60
 	add r1, sp, #0
 	mvns r2, r2
 	movs r3, #1
-	bl ov02_func_020f0c70
+	bl FrontEndPage_SetText
 	movs r0, #0
 	strb r0, [r6, #4]
 .Lov02_020f7d90:
@@ -3271,7 +3271,7 @@ ov02_func_020f7d60: @ 0x020f7d60
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020f7e08 @ =0x02100fe4
 	movs r2, #1
 	ldr r0, [r0]
@@ -3480,7 +3480,7 @@ ov02_func_020f7f30: @ 0x020f7f30
 	ldr r0, [r0]
 	movs r2, #0x78
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	b .Lov02_020f7f6a
 .Lov02_020f7f58:
 	cmp r0, #4
@@ -3490,7 +3490,7 @@ ov02_func_020f7f30: @ 0x020f7f30
 	ldr r0, [r0]
 	movs r2, #0x78
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 .Lov02_020f7f6a:
 	ldr r0, ov02_data_020f8118 @ =0x020d0c40
 	movs r1, #0
@@ -3578,7 +3578,7 @@ ov02_func_020f7f30: @ 0x020f7f30
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r1, ov02_data_020f8130 @ =0x021010dc
 	ldr r0, ov02_data_020f8134 @ =0x02101064
 	str r1, [r0, #0x24]
@@ -3638,7 +3638,7 @@ ov02_func_020f7f30: @ 0x020f7f30
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020f811c @ =0x02100fe4
 	ldr r2, ov02_data_020f8148 @ =0x02101120
 	ldr r0, [r0]
@@ -3653,7 +3653,7 @@ ov02_func_020f7f30: @ 0x020f7f30
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020f811c @ =0x02100fe4
 	ldr r2, ov02_data_020f814c @ =0x02101160
 	ldr r0, [r0]
@@ -3668,7 +3668,7 @@ ov02_func_020f7f30: @ 0x020f7f30
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020f811c @ =0x02100fe4
 	movs r1, #3
 	ldr r0, [r0]
@@ -3683,7 +3683,7 @@ ov02_func_020f7f30: @ 0x020f7f30
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020f811c @ =0x02100fe4
 	ldr r2, ov02_data_020f8150 @ =0x02101290
 	ldr r0, [r0]
@@ -4246,7 +4246,7 @@ ov02_func_020f8598: @ 0x020f8598
 	ldr r1, ov02_data_020f88fc @ =0x00001127
 	mvns r2, r2
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	movs r0, #0
 	strb r0, [r5, #4]
 .Lov02_020f85b8:
@@ -4637,7 +4637,7 @@ ov02_func_020f8598: @ 0x020f8598
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020f88f8 @ =0x02100fe4
 	ldr r2, [r5, #0x30]
 	ldr r0, [r0]
@@ -4702,7 +4702,7 @@ ov02_data_020f891c: @ 0x020f891c
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r2, [r5, #0x10]
 	ldr r1, ov02_data_020f8994 @ =0x020feae0
 	ldr r0, [r5, #0x18]
@@ -4863,7 +4863,7 @@ ov02_func_020f8a98: @ 0x020f8a98
 	ldr r0, [r0]
 	subs3 r2, r2, 1
 	movs r3, #1
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldrb r1, [r4, #0xc]
 	ldr r0, [r4, #8]
 	ldr r2, [r4, #0x10]
@@ -4914,7 +4914,7 @@ ov02_func_020f8a98: @ 0x020f8a98
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	movs r0, #1
 	str r0, [r4, #0x18]
 	movs r0, #0
@@ -5044,7 +5044,7 @@ ov02_func_020f8a98: @ 0x020f8a98
 	ldr r1, ov02_data_020f8d44 @ =0x00000cc7
 	mvns r2, r2
 	movs r3, #1
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	movs r0, #4
 	str r0, [r4, #0x18]
 .Lov02_020f8c36:
@@ -5060,7 +5060,7 @@ ov02_func_020f8a98: @ 0x020f8a98
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	bl func_020093c8
 	cmp r0, #0
 	bne .Lov02_020f8c64
@@ -5113,7 +5113,7 @@ ov02_func_020f8a98: @ 0x020f8a98
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020f8d14 @ =0x02100fe4
 	ldr r2, ov02_data_020f8d48 @ =0x021010a4
 	ldr r0, [r0]
@@ -5515,7 +5515,7 @@ ov02_func_020f8ff0: @ 0x020f8ff0
 	ldr r1, ov02_data_020f9354 @ =0x00001127
 	mvns r2, r2
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	movs r0, #0
 	strb r0, [r5, #4]
 .Lov02_020f9010:
@@ -5896,7 +5896,7 @@ ov02_func_020f8ff0: @ 0x020f8ff0
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020f9350 @ =0x02100fe4
 	ldr r2, [r5, #0x30]
 	ldr r0, [r0]
@@ -5973,7 +5973,7 @@ ov02_data_020f9374: @ 0x020f9374
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020f93ec @ =0x02100fe4
 	movs r1, #3
 	ldr r0, [r0]
@@ -6122,7 +6122,7 @@ ov02_func_020f94c4: @ 0x020f94c4
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020f9584 @ =0x02100fe4
 	ldr r2, [r4, #0xc]
 	ldr r0, [r0]
@@ -6151,7 +6151,7 @@ ov02_func_020f94c4: @ 0x020f94c4
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020f9584 @ =0x02100fe4
 	ldr r2, ov02_data_020f958c @ =0x021011a0
 	ldr r0, [r0]
@@ -6166,7 +6166,7 @@ ov02_func_020f94c4: @ 0x020f94c4
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020f9584 @ =0x02100fe4
 	ldr r2, ov02_data_020f9590 @ =0x021011fc
 	ldr r0, [r0]
@@ -6181,7 +6181,7 @@ ov02_func_020f94c4: @ 0x020f94c4
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020f9584 @ =0x02100fe4
 	ldr r2, ov02_data_020f9594 @ =0x02101290
 	ldr r0, [r0]
@@ -6382,7 +6382,7 @@ ov02_func_020f96fc: @ 0x020f96fc
 	ldr r1, ov02_data_020f974c @ =0x000011b5
 	mvns r2, r2
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	movs r0, #0
 	strb r0, [r4, #4]
 .Lov02_020f971a:
@@ -6403,7 +6403,7 @@ ov02_func_020f96fc: @ 0x020f96fc
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 .Lov02_020f9746:
 	pop {r4, pc}
 ov02_data_020f9748: @ 0x020f9748
@@ -6576,7 +6576,7 @@ ov02_func_020f9888: @ 0x020f9888
 	ldr r1, ov02_data_020f9bb4 @ =0x00000f6a
 	mvns r2, r2
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020f9bb8 @ =0x027e0bb0
 	ldr r1, ov02_data_020f9bbc @ =0x00001152
 	ldr r0, [r0]
@@ -6895,7 +6895,7 @@ ov02_func_020f9888: @ 0x020f9888
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	movs r0, #0
 	str r0, [sp, #0x10]
 	str r0, [sp, #0x14]
@@ -7026,7 +7026,7 @@ ov02_data_020f9bfc: @ 0x020f9bfc
 	movs r2, #0x78
 	ldr r0, [r0]
 	movs r3, #0
-	bl ov02_func_020f0c70
+	bl FrontEndPage_SetText
 	bl func_020440b4
 	adds r0, r5, #0
 	movs r1, #0
@@ -7082,7 +7082,7 @@ ov02_data_020f9bfc: @ 0x020f9bfc
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020f9d2c @ =0x02100fe4
 	ldr r2, [r5, #8]
 	ldr r0, [r0]
@@ -7440,7 +7440,7 @@ ov02_func_020f9f54: @ 0x020f9f54
 	ldr r1, ov02_data_020fa0ec @ =0x000014fa
 	mvns r2, r2
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	movs r0, #0
 	strb r0, [r5, #4]
 .Lov02_020f9f72:
@@ -7575,7 +7575,7 @@ ov02_func_020f9f54: @ 0x020f9f54
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, [r5, #8]
 	cmp r0, #0
 	beq .Lov02_020fa09e
@@ -7609,7 +7609,7 @@ ov02_func_020f9f54: @ 0x020f9f54
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020fa0e8 @ =0x02100fe4
 	ldr r2, ov02_data_020fa114 @ =0x021010dc
 	ldr r0, [r0]
@@ -7753,7 +7753,7 @@ ov02_func_020fa1c8: @ 0x020fa1c8
 	ldr r1, ov02_data_020fa390 @ =0x00000f6d
 	mvns r2, r2
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	movs r0, #0
 	strb r0, [r5, #4]
 .Lov02_020fa1ec:
@@ -7938,7 +7938,7 @@ ov02_func_020fa1c8: @ 0x020fa1c8
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f0c38
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020fa38c @ =0x02100fe4
 	ldr r2, ov02_data_020fa3c0 @ =0x021011fc
 	ldr r0, [r0]

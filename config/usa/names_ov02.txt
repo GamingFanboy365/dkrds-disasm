@@ -1,3 +1,9 @@
 # <address> <name>
 0x020e68e4 TrackSelectScene_Ctor  # scene 0x12
 0x020ea3f4 ResultsScene_Ctor      # scene 0x13
+# front-end menu framework
+0x020f2bac FrontEnd_CreatePage    # switch: operator_new(page size 0x4920-0x59B8) + page constructor
+0x020f4584 FrontEnd_SetState      # (fe, state member-function pointer): previous state kept at +0xDC4, new at +0xDCC, entered flag +0xDD4
+0x020f086c FrontEndPage_Ctor      # base page, vtable 0x02100258
+0x020f0c38 FrontEndPage_SetTextById # (page, text id or -1, a, b) -> Text_Get + FrontEndPage_SetText
+0x020f0c70 FrontEndPage_SetText   # double-buffered: alternates between two text objects (+0x24/+0x28, index +0x40)

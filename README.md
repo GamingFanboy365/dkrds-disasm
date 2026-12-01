@@ -21,8 +21,8 @@ byte-for-byte, and the ROMs rebuild to the original SHA-1s.
 
 | Version | Overall | Matching rebuild | Functions named | File formats documented | Bytes decoded as code | Raw-encoded insns |
 |---|---|---|---|---|---|---|
-| USA (AWDE) | **44.1%** `#########-----------` | 100% (10/10 modules) | 9.0% (1069/11881) | 48% | 66.1% (0x124d7a/0x1bb534) | 5 |
-| Europe (AWDP) | **44.1%** `#########-----------` | 100% (10/10 modules) | 8.9% (1060/11908) | 48% | 65.9% (0x126c82/0x1bf4b4) | 3 |
+| USA (AWDE) | **44.1%** `#########-----------` | 100% (10/10 modules) | 9.0% (1074/11881) | 48% | 66.1% (0x124d7a/0x1bb534) | 5 |
+| Europe (AWDP) | **44.1%** `#########-----------` | 100% (10/10 modules) | 8.9% (1065/11908) | 48% | 65.9% (0x126c82/0x1bf4b4) | 3 |
 | Download Station video demo | **53.3%** `###########---------` | 100% (2/2 modules) | 46.5% (814/1750) | 0% | 8.3% (0x33f4e/0x270ab8) | 1 |
 | May 2004 "TEST CAR" prototype | **36.6%** `#######-------------` | 100% (2/2 modules) | 13.2% (40/302) | 0% | 14.4% (0xd90c/0x5de14) | 3 |
 

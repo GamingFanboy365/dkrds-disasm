@@ -95,7 +95,7 @@ ov02_func_020fcfd0: @ 0x020fcfd0
 	ldr r1, ov02_data_020fd1bc @ =0x000014fa
 	mvns r2, r2
 	movs r3, #0
-	bl ov02_func_020f3a80
+	bl FrontEndPage_SetTextById
 	movs r0, #0
 	strb r0, [r5, #4]
 .Lov02_020fcfee:
@@ -270,7 +270,7 @@ ov02_func_020fcfd0: @ 0x020fcfd0
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f3a80
+	bl FrontEndPage_SetTextById
 	ldr r0, [r5, #8]
 	cmp r0, #0
 	beq .Lov02_020fd16e
@@ -304,7 +304,7 @@ ov02_func_020fcfd0: @ 0x020fcfd0
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f3a80
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020fd1b8 @ =0x02104364
 	ldr r2, ov02_data_020fd1e8 @ =0x0210445c
 	ldr r0, [r0]
@@ -450,7 +450,7 @@ ov02_func_020fd29c: @ 0x020fd29c
 	ldr r1, ov02_data_020fd4b8 @ =0x00000f6d
 	mvns r2, r2
 	movs r3, #0
-	bl ov02_func_020f3a80
+	bl FrontEndPage_SetTextById
 	movs r0, #0
 	strb r0, [r5, #4]
 .Lov02_020fd2c0:
@@ -675,7 +675,7 @@ ov02_func_020fd29c: @ 0x020fd29c
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f3a80
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020fd4b4 @ =0x02104364
 	ldr r2, ov02_data_020fd4ec @ =0x0210457c
 	ldr r0, [r0]
@@ -4363,7 +4363,7 @@ ov02_data_020ff194: @ 0x020ff194
 	subs r1, r3, #1
 	ldr r0, [r0]
 	adds r2, r1, #0
-	bl ov02_func_020f3a80
+	bl FrontEndPage_SetTextById
 	ldr r0, [r5, #0x58]
 	movs r1, #0x40
 	adds r0, #0xa0
@@ -4502,7 +4502,7 @@ ov02_data_020ff194: @ 0x020ff194
 	ldr r0, [r0]
 	subs3 r2, r2, 2
 	movs r3, #0
-	bl ov02_func_020f3a80
+	bl FrontEndPage_SetTextById
 	ldr r0, [r5, #0x58]
 	movs r1, #0x40
 	adds r0, #0xa0
@@ -4653,7 +4653,7 @@ ov02_data_020ff194: @ 0x020ff194
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f3a80
+	bl FrontEndPage_SetTextById
 	ldr r0, ov02_data_020ff54c @ =0x00000434
 	bl operator_new
 	adds r4, r0, #0
@@ -4747,7 +4747,7 @@ ov02_data_020ff554: @ 0x020ff554
 	ldr r0, [r0]
 	adds r2, r1, #0
 	movs r3, #0
-	bl ov02_func_020f3a80
+	bl FrontEndPage_SetTextById
 	bl func_02009e1c
 	cmp r0, #0
 	beq .Lov02_020ff5de
