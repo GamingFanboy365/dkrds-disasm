@@ -350,7 +350,7 @@ arm7_data_038045a0: @ 0x038045a0
 arm7_data_038045a4: @ 0x038045a4
 	.word arm7_data_03805500
 arm7_data_038045a8: @ 0x038045a8
-	.word arm7_data_03805830, arm7_func_037fb988
+	.word arm7_data_03805830, OS_IrqHandler_ThreadSwitch
 
 	thumb_func_start arm7_func_038045b0
 arm7_func_038045b0: @ 0x038045b0
@@ -1356,7 +1356,7 @@ arm7_func_03804d08: @ 0x03804d08
 arm7_func_03804d14: @ 0x03804d14
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fdce0
+	.word 0xe51ff004, OS_InitAlarm
 
 	arm_func_start arm7_func_03804d20
 arm7_func_03804d20: @ 0x03804d20
@@ -1364,8 +1364,8 @@ arm7_func_03804d20: @ 0x03804d20
 	mov r4, #0
 	b .Larm7_03804d34
 
-	arm_func_start arm7_func_03804d2c
-arm7_func_03804d2c: @ 0x03804d2c
+	arm_func_start _ull_mod
+_ull_mod: @ 0x03804d2c
 	push {r4, r5, r6, r7, fp, ip, lr}
 	mov r4, #1
 .Larm7_03804d34:
@@ -1377,22 +1377,22 @@ arm7_func_03804d2c: @ 0x03804d2c
 	orrs r5, r1, r3
 	bne .Larm7_03804dec
 	mov r1, r2
-	bl arm7_func_0380518c
+	bl _u32_div_not_0_f
 	cmp r4, #0
 	movne r0, r1
 	mov r1, #0
 	pop {r4, r5, r6, r7, fp, ip, lr}
 	bx lr
 
-	arm_func_start arm7_func_03804d68
-arm7_func_03804d68: @ 0x03804d68
+	arm_func_start _ll_mod
+_ll_mod: @ 0x03804d68
 	push {r4, r5, r6, r7, fp, ip, lr}
 	mov r4, r1
 	orr r4, r4, #1
 	b .Larm7_03804d88
 
-	arm_func_start arm7_func_03804d78
-arm7_func_03804d78: @ 0x03804d78
+	arm_func_start _ll_sdiv
+_ll_sdiv: @ 0x03804d78
 	push {r4, r5, r6, r7, fp, ip, lr}
 	eor r4, r1, r3
 	asr r4, r4, #1
@@ -1410,7 +1410,7 @@ arm7_func_03804d78: @ 0x03804d78
 	orrs r6, r5, r6
 	bne .Larm7_03804dcc
 	mov r1, r2
-	bl arm7_func_03804f78
+	bl _s32_div_f
 	ands r4, r4, #1
 	movne r0, r1
 	asr r1, r0, #0x1f
@@ -1522,8 +1522,8 @@ arm7_data_03804f28: @ 0x03804f28
 	.word 0xe92d4030, 0xe0845290, 0xe0244390, 0xe0244192
 	.word 0xe1a01004, 0xe1a00005, 0xe8bd4030, 0xe12fff1e
 
-	arm_func_start arm7_func_03804f48
-arm7_func_03804f48: @ 0x03804f48
+	arm_func_start _ll_shl
+_ll_shl: @ 0x03804f48
 	ands r2, r2, #0x3f
 	bxeq lr
 	subs r3, r2, #0x20
@@ -1538,8 +1538,8 @@ arm7_func_03804f48: @ 0x03804f48
 	mov r0, #0
 	bx lr
 
-	arm_func_start arm7_func_03804f78
-arm7_func_03804f78: @ 0x03804f78
+	arm_func_start _s32_div_f
+_s32_div_f: @ 0x03804f78
 	eor ip, r0, r1
 	and ip, ip, #0x80000000
 	cmp r0, #0
@@ -1605,8 +1605,8 @@ arm7_func_03805184: @ 0x03805184
 	cmp r1, #0
 	bxeq lr
 
-	arm_func_start arm7_func_0380518c
-arm7_func_0380518c: @ 0x0380518c
+	arm_func_start _u32_div_not_0_f
+_u32_div_not_0_f: @ 0x0380518c
 	cmp r0, r1
 	movlo r1, r0
 	movlo r0, #0
@@ -1772,8 +1772,8 @@ arm7_data_0380561c: @ 0x0380561c
 arm7_data_03805620: @ 0x03805620
 	.word 0x027ffe00
 
-	arm_func_start arm7_func_03805624
-arm7_func_03805624: @ 0x03805624
+	arm_func_start OSi_DoResetSystem
+OSi_DoResetSystem: @ 0x03805624
 	mov r1, #0
 	ldr r0, arm7_data_03805638 @ =0x04000208
 	strh r1, [r0]
@@ -1784,8 +1784,8 @@ arm7_data_03805638: @ 0x03805638
 arm7_data_0380563c: @ 0x0380563c
 	.word arm7_func_038055b0
 
-	arm_func_start arm7_func_03805640
-arm7_func_03805640: @ 0x03805640
+	arm_func_start WMSP_GetAllowedChannel
+WMSP_GetAllowedChannel: @ 0x03805640
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	ldr r1, arm7_data_03805768 @ =0x00001fff
@@ -1827,7 +1827,7 @@ arm7_func_03805640: @ 0x03805640
 	blt .Larm7_0380575c
 	add r0, sl, sb
 	mov r1, #2
-	bl arm7_func_03804f78
+	bl _s32_div_f
 	mov r8, r0
 	mov r7, #0
 	mov fp, #2
@@ -1836,7 +1836,7 @@ arm7_func_03805640: @ 0x03805640
 .Larm7_038056e4:
 	mov r0, r7
 	mov r1, fp
-	bl arm7_func_03804f78
+	bl _s32_div_f
 	lsl r0, r1, #1
 	sub r0, r0, #1
 	.word 0xe0288097, 0xe1a00814, 0xe0160000, 0x1a000002
@@ -1871,8 +1871,8 @@ arm7_func_03805640: @ 0x03805640
 arm7_data_03805768: @ 0x03805768
 	.word 0x00001fff
 
-	arm_func_start arm7_func_0380576c
-arm7_func_0380576c: @ 0x0380576c
+	arm_func_start WMSP_GetBuffer4Callback2Wm9
+WMSP_GetBuffer4Callback2Wm9: @ 0x0380576c
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_038057bc @ =0x027f9a18
@@ -1902,8 +1902,8 @@ arm7_data_038057c0: @ 0x038057c0
 arm7_data_038057c4: @ 0x038057c4
 	.word 0x027f94f0
 
-	arm_func_start arm7_func_038057c8
-arm7_func_038057c8: @ 0x038057c8
+	arm_func_start WMSP_ReturnResult2Wm9
+WMSP_ReturnResult2Wm9: @ 0x038057c8
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r7, r0

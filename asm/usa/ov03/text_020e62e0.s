@@ -101,7 +101,7 @@ ov03_func_020e6388: @ 0x020e6388
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_02089654
+	blx _ll_mul
 	ldr r2, ov03_data_020e6450 @ =0x027e0c10
 	ldr r5, [r2, #0x10]
 	ldr r3, [r2, #0x14]
@@ -136,7 +136,7 @@ ov03_func_020e6388: @ 0x020e6388
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_02089654
+	blx _ll_mul
 	ldr r2, ov03_data_020e6450 @ =0x027e0c10
 	ldr r5, [r2, #0x10]
 	ldr r3, [r2, #0x14]
@@ -256,7 +256,7 @@ ov03_func_020e64b8: @ 0x020e64b8
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_02089654
+	blx _ll_mul
 	ldr r2, ov03_data_020e6500 @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r5, [r2, #0x14]
@@ -840,7 +840,7 @@ ov03_func_020e67f0: @ 0x020e67f0
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_02089654
+	blx _ll_mul
 	ldr r2, ov03_data_020e69bc @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r5, [r2, #0x14]
@@ -871,7 +871,7 @@ ov03_func_020e67f0: @ 0x020e67f0
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_02089654
+	blx _ll_mul
 	ldr r2, ov03_data_020e69bc @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r5, [r2, #0x14]
@@ -944,14 +944,14 @@ ov03_func_020e69d0: @ 0x020e69d0
 	asrs r1, r0, #0x1f
 	adds r2, r0, #0
 	adds r3, r1, #0
-	blx func_02089654
+	blx _ll_mul
 	adds r6, r0, #0
 	ldr r0, [sp]
 	adds r4, r1, #0
 	adds r1, r7, #0
 	adds r2, r0, #0
 	adds r3, r7, #0
-	blx func_02089654
+	blx _ll_mul
 	movs r3, #2
 	movs r2, #0
 	lsls r3, r3, #0xa
@@ -974,7 +974,7 @@ ov03_func_020e69d0: @ 0x020e69d0
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_02089654
+	blx _ll_mul
 	ldr r2, ov03_data_020e6a9c @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r4, [r2, #0x14]
@@ -1100,7 +1100,7 @@ ov03_func_020e6aa0: @ 0x020e6aa0
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_02089654
+	blx _ll_mul
 	ldr r7, ov03_data_020e6be4 @ =0x027e0c10
 	adds r3, r0, #0
 	ldr r0, [r7, #0x10]
@@ -1113,7 +1113,7 @@ ov03_func_020e6aa0: @ 0x020e6aa0
 	movs r1, #0
 	movs r2, #0xa
 	movs r3, #0
-	blx func_02089654
+	blx _ll_mul
 	adds r3, r6, r1
 	ldr r2, [r5, #0x3c]
 	ldr r0, [sp, #8]
@@ -2082,7 +2082,7 @@ ov03_func_020e7318: @ 0x020e7318
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_02089654
+	blx _ll_mul
 	ldr r2, ov03_data_020e7360 @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r5, [r2, #0x14]
@@ -2312,14 +2312,14 @@ ov03_func_020e7448: @ 0x020e7448
 	asrs r1, r0, #0x1f
 	adds r2, r0, #0
 	adds r3, r1, #0
-	blx func_02089654
+	blx _ll_mul
 	adds r6, r0, #0
 	ldr r0, [sp, #0xc]
 	adds r4, r1, #0
 	adds r1, r7, #0
 	adds r2, r0, #0
 	adds r3, r7, #0
-	blx func_02089654
+	blx _ll_mul
 	movs r3, #2
 	movs r2, #0
 	lsls r3, r3, #0xa
@@ -2342,7 +2342,7 @@ ov03_func_020e7448: @ 0x020e7448
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_02089654
+	blx _ll_mul
 	ldr r2, ov03_data_020e75ac @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r4, [r2, #0x14]
@@ -3784,7 +3784,7 @@ ov03_func_020e8018: @ 0x020e8018
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_02089654
+	blx _ll_mul
 	ldr r2, ov03_data_020e8060 @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r5, [r2, #0x14]
@@ -5367,7 +5367,7 @@ ov03_func_020e8c54: @ 0x020e8c54
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_02089654
+	blx _ll_mul
 	ldr r2, ov03_data_020e8cac @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r5, [r2, #0x14]
@@ -5379,7 +5379,7 @@ ov03_func_020e8c54: @ 0x020e8c54
 	adds r0, r5, #0
 	movs r2, #3
 	movs r3, #0
-	blx func_02089654
+	blx _ll_mul
 	ldr r0, ov03_data_020e8cb0 @ =0x020efd70
 	lsls r1, r1, #2
 	ldr r0, [r0, r1]
@@ -5413,7 +5413,7 @@ ov03_func_020e8cb4: @ 0x020e8cb4
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_02089654
+	blx _ll_mul
 	ldr r2, ov03_data_020e8cfc @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r5, [r2, #0x14]
@@ -6755,7 +6755,7 @@ ov03_func_020e9738: @ 0x020e9738
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_02089654
+	blx _ll_mul
 	ldr r2, ov03_data_020e9790 @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r5, [r2, #0x14]
@@ -6770,7 +6770,7 @@ ov03_func_020e9738: @ 0x020e9738
 
 	thumb_func_start ov03_func_020e9768
 ov03_func_020e9768: @ 0x020e9768
-	blx func_02089654
+	blx _ll_mul
 	ldr r0, ov03_data_020e9794 @ =0x020efe84
 	lsls r1, r1, #2
 	ldr r0, [r0, r1]
@@ -6806,7 +6806,7 @@ ov03_func_020e9798: @ 0x020e9798
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_02089654
+	blx _ll_mul
 	ldr r2, ov03_data_020e97e0 @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r5, [r2, #0x14]

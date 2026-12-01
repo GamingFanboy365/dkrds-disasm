@@ -1588,7 +1588,7 @@ func_02004da8: @ 0x02004da8
 	ldr r0, [sp]
 	movs r1, #2
 	ldr r0, [r0, #4]
-	blx func_02073b3c
+	blx DC_StoreRange
 	ldr r0, [sp, #4]
 	cmp r0, #0
 	bne .L02004e7e
@@ -2466,7 +2466,7 @@ func_020054c0: @ 0x020054c0
 	subs r0, r1, r0
 	str r0, [r4, #0x2c]
 	ldr r1, [r4, #0x40]
-	blx func_02089674
+	blx _s32_div_f
 	movs r1, #0x6a
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -2708,7 +2708,7 @@ func_020057d4: @ 0x020057d4
 	adds r0, r2, r0
 	ldr r1, [r4, r1]
 	asrs r0, r0, #5
-	blx func_02089674
+	blx _s32_div_f
 	movs r2, #0x62
 	lsls r2, r2, #2
 	adds r0, r2, #0
@@ -2724,7 +2724,7 @@ func_020057d4: @ 0x020057d4
 	subs r2, #0x1c
 	ldr r1, [r4, r2]
 	asrs r0, r0, #5
-	blx func_02089674
+	blx _s32_div_f
 	movs r2, #0x63
 	lsls r2, r2, #2
 	adds r0, r2, #0
@@ -2737,7 +2737,7 @@ func_020057d4: @ 0x020057d4
 	adds r0, r1, r0
 	ldr r1, [r4, r2]
 	asrs r0, r0, #5
-	blx func_02089674
+	blx _s32_div_f
 	movs r2, #0x19
 	lsls r2, r2, #4
 	adds r0, r2, #0
@@ -2751,7 +2751,7 @@ func_020057d4: @ 0x020057d4
 	adds r0, r1, r0
 	ldr r1, [r4, r2]
 	asrs r0, r0, #5
-	blx func_02089674
+	blx _s32_div_f
 	movs r2, #0x65
 	lsls r2, r2, #2
 	adds r0, r2, #0
@@ -3893,7 +3893,7 @@ func_02006040: @ 0x02006040
 	subs r0, r1, r0
 	str r0, [r4, #0x2c]
 	ldr r1, [r4, #0x40]
-	blx func_02089674
+	blx _s32_div_f
 	movs r1, #0x6a
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -3917,7 +3917,7 @@ func_020060a4: @ 0x020060a4
 	adds r0, r1, r0
 	asrs r0, r0, #3
 	movs r1, #0x21
-	blx func_02089674
+	blx _s32_div_f
 	movs r0, #0xad
 	lsls r0, r0, #2
 	str r1, [r4, r0]
@@ -3930,7 +3930,7 @@ func_020060a4: @ 0x020060a4
 	asrs r0, r0, #3
 	adds r0, #0x20
 	movs r1, #0x21
-	blx func_02089674
+	blx _s32_div_f
 	movs r0, #0xae
 	lsls r0, r0, #2
 	str r1, [r4, r0]
@@ -3942,7 +3942,7 @@ func_020060a4: @ 0x020060a4
 	adds r0, r1, r0
 	asrs r0, r0, #3
 	movs r1, #0x19
-	blx func_02089674
+	blx _s32_div_f
 	movs r0, #0xaf
 	lsls r0, r0, #2
 	str r1, [r4, r0]
@@ -3955,7 +3955,7 @@ func_020060a4: @ 0x020060a4
 	asrs r0, r0, #3
 	adds r0, #0x18
 	movs r1, #0x19
-	blx func_02089674
+	blx _s32_div_f
 	movs r0, #0xb
 	lsls r0, r0, #6
 	str r1, [r4, r0]
@@ -5077,7 +5077,7 @@ func_020068fc: @ 0x020068fc
 	subs r0, r1, #4
 	ldr r0, [r4, r0]
 	adds r1, r5, #0
-	blx func_02073b3c
+	blx DC_StoreRange
 	ldr r0, [r4, #0x50]
 	cmp r0, #0
 	beq .L02006934
@@ -6688,7 +6688,7 @@ func_020076c4: @ 0x020076c4
 	asrs r1, r5, #0x1f
 	adds r0, r5, #0
 	movs r3, #0
-	blx func_02089654
+	blx _ll_mul
 	movs r2, #2
 	movs r3, #0
 	lsls r2, r2, #0xa
@@ -6701,7 +6701,7 @@ func_020076c4: @ 0x020076c4
 	ldr r2, data_0200776c @ =0x00035555
 	asrs r1, r6, #0x1f
 	adds r0, r6, #0
-	blx func_02089654
+	blx _ll_mul
 	movs r2, #2
 	movs r3, #0
 	lsls r2, r2, #0xa
@@ -6724,7 +6724,7 @@ func_020076c4: @ 0x020076c4
 	adds r2, r3, r2
 	asrs r1, r0, #0x1f
 	asrs r3, r2, #0x1f
-	blx func_02089654
+	blx _ll_mul
 	movs r2, #2
 	movs r3, #0
 	lsls r2, r2, #0xa

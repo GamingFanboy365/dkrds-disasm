@@ -42,7 +42,7 @@ _start: @ 0x02380000
 	str r3, [r1], #4
 	cmp r1, r2
 	bmi .Larm7_02380080
-	bl arm7_func_02380100
+	bl do_autoload
 	ldr r0, arm7_data_023800ec @ =0x02380198
 	ldr r1, [r0, #0xc]
 	ldr r2, [r0, #0x10]
@@ -51,7 +51,7 @@ _start: @ 0x02380000
 	cmp r1, r2
 	strlo r0, [r1], #4
 	blo .Larm7_023800a4
-	bl arm7_func_0238015c
+	bl detect_main_memory_size
 	ldr r1, arm7_data_023800f0 @ =0x0380fffc
 	ldr r0, arm7_data_023800f4 @ =0x037fb934
 	str r0, [r1]
@@ -79,14 +79,14 @@ arm7_data_023800ec: @ 0x023800ec
 arm7_data_023800f0: @ 0x023800f0
 	.word 0x0380fffc
 arm7_data_023800f4: @ 0x023800f4
-	.word arm7_func_037fb934
+	.word OS_IrqHandler
 arm7_data_023800f8: @ 0x023800f8
 	.word arm7_func_037f83a0
 arm7_data_023800fc: @ 0x023800fc
 	.word 0xffff0000
 
-	arm_func_start arm7_func_02380100
-arm7_func_02380100: @ 0x02380100
+	arm_func_start do_autoload
+do_autoload: @ 0x02380100
 	ldr r0, arm7_data_02380154 @ =0x02380198
 	ldr r1, [r0]
 	ldr r2, [r0, #4]
@@ -117,8 +117,8 @@ arm7_data_02380154: @ 0x02380154
 .Larm7_02380158:
 	bx lr
 
-	arm_func_start arm7_func_0238015c
-arm7_func_0238015c: @ 0x0238015c
+	arm_func_start detect_main_memory_size
+detect_main_memory_size: @ 0x0238015c
 	mov r0, #1
 	mov r1, #0
 	ldr r2, arm7_data_02380194 @ =0x027ffffa

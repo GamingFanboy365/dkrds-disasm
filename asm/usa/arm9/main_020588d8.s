@@ -1088,7 +1088,7 @@ func_02059090: @ 0x02059090
 	ldr r0, [r6, r4]
 	ldr r3, data_02059238 @ =0x000028be
 	asrs r1, r0, #0x1f
-	blx func_02089654
+	blx _ll_mul
 	ldr r0, data_0205923c @ =0x00000800
 	ldr r2, data_02059234 @ =0x60db9391
 	adcs r1, r0
@@ -1109,7 +1109,7 @@ func_02059090: @ 0x02059090
 	adds r7, r0, r4
 	ldr r0, [r6, r4]
 	asrs r1, r0, #0x1f
-	blx func_02089654
+	blx _ll_mul
 	ldr r0, data_0205923c @ =0x00000800
 	ldr r2, data_02059234 @ =0x60db9391
 	adcs r1, r0
@@ -1126,7 +1126,7 @@ func_02059090: @ 0x02059090
 	ldr r0, [sp, #0x24]
 	subs r0, r1, r0
 	asrs r1, r0, #0x1f
-	blx func_02089654
+	blx _ll_mul
 	ldr r0, data_0205923c @ =0x00000800
 	adcs r1, r0
 	lsls r0, r1, #4
@@ -2564,21 +2564,21 @@ func_02059bd4: @ 0x02059bd4
 	str r2, [sp, #0x2c]
 	adds r2, r0, #0
 	adds r3, r1, #0
-	blx func_02089654
+	blx _ll_mul
 	str r0, [sp, #0x30]
 	str r1, [sp, #0xc]
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
 	adds r2, r0, #0
 	adds r3, r1, #0
-	blx func_02089654
+	blx _ll_mul
 	str r0, [sp, #0x34]
 	adds r7, r1, #0
 	ldr r0, [sp, #0x20]
 	ldr r1, [sp, #0x2c]
 	adds r2, r0, #0
 	adds r3, r1, #0
-	blx func_02089654
+	blx _ll_mul
 	mov ip, r0
 	adds r3, r1, #0
 	movs r0, #2
@@ -2923,7 +2923,7 @@ func_0205a008: @ 0x0205a008
 	.byte 0xc0, 0x46
 data_0205a034: @ 0x0205a034
 	.word 0x00000fb5, 0x32201c02, 0x1c111c08, 0x4b012202
-	.word 0x47180212, func_02074a98
+	.word 0x47180212, MIi_CpuClear16
 
 	thumb_func_start func_0205a04c
 func_0205a04c: @ 0x0205a04c
@@ -2935,7 +2935,7 @@ func_0205a04c: @ 0x0205a04c
 	movs r2, #2
 	adds r1, r4, #0
 	lsls r2, r2, #8
-	blx func_02074ab0
+	blx MIi_CpuCopy16
 	pop {r4, pc}
 data_0205a064: @ 0x0205a064
 	.word 0x00000fa1, 0x0109b418, 0x00916019, 0x18519c02
@@ -2999,7 +2999,7 @@ func_0205a360: @ 0x0205a360
 	movs r0, #0
 	muls r2, r3, r2
 	lsls r2, r2, #1
-	blx func_02074ae0
+	blx MIi_CpuClearFast
 	pop {r3, pc}
 .L0205a37a:
 	lsls r0, r1, #0x10
@@ -3009,7 +3009,7 @@ func_0205a360: @ 0x0205a360
 	ldr r2, [r2, #8]
 	muls r2, r3, r2
 	lsls r2, r2, #1
-	blx func_02074ae0
+	blx MIi_CpuClearFast
 	pop {r3, pc}
 	.byte 0x00, 0x00
 

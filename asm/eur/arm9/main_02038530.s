@@ -24,7 +24,7 @@ func_02038530: @ 0x02038530
 	ldr r1, [r4, r1]
 	ldr r2, [r4, r2]
 	ldr r3, [r4, r3]
-	blx func_0208ad54
+	blx _ll_mul
 	movs r2, #0x6f
 	lsls r2, r2, #2
 	adds r3, r2, #4
@@ -43,7 +43,7 @@ func_02038530: @ 0x02038530
 	movs r1, #0
 	movs r2, #0x28
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r0, #2
 	adds r1, #0xf
 	lsls r0, r0, #8
@@ -64,7 +64,7 @@ func_02038530: @ 0x02038530
 	lsls r2, r2, #0xc
 	asrs r1, r0, #0x1f
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	lsrs r0, r0, #0xc
 	lsls r1, r1, #0x14
 	str r0, [sp, #0xc]
@@ -76,7 +76,7 @@ func_02038530: @ 0x02038530
 	asrs r1, r0, #0x1f
 	adds r2, r0, #0
 	adds r3, r1, #0
-	blx func_0208ad54
+	blx _ll_mul
 	str r0, [sp, #0x10]
 	movs r0, #0
 	ldr r6, data_020387a8 @ =0x027e0c48
@@ -99,14 +99,14 @@ func_02038530: @ 0x02038530
 	asrs r1, r0, #0x1f
 	adds r2, r0, #0
 	adds r3, r1, #0
-	blx func_0208ad54
+	blx _ll_mul
 	str r0, [sp, #0x20]
 	ldr r0, [sp, #0x1c]
 	adds r5, r1, #0
 	adds r1, r7, #0
 	adds r2, r0, #0
 	adds r3, r7, #0
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r2, [sp, #0x20]
 	adds r2, r2, r0
 	ldr r0, [sp, #0x10]
@@ -154,7 +154,7 @@ func_02038530: @ 0x02038530
 	ldr r1, [r4, r1]
 	ldr r2, [r4, r2]
 	ldr r3, [r4, r3]
-	blx func_0208ad54
+	blx _ll_mul
 	movs r2, #0x6f
 	lsls r2, r2, #2
 	adds r5, r0, #0
@@ -176,7 +176,7 @@ func_02038530: @ 0x02038530
 	movs r1, #0
 	lsls r2, r2, #2
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r0, #0xc8
 	adds r2, r7, #0
 	muls r2, r0, r2
@@ -231,7 +231,7 @@ func_02038530: @ 0x02038530
 	ldr r1, [r4, r1]
 	ldr r2, [r4, r2]
 	ldr r3, [r4, r3]
-	blx func_0208ad54
+	blx _ll_mul
 	movs r2, #0x6f
 	lsls r2, r2, #2
 	adds r6, r2, #4
@@ -264,7 +264,7 @@ func_02038530: @ 0x02038530
 	adds r0, r7, #0
 	movs r3, #0
 	adds r2, r5, #0
-	blx func_0208ad54
+	blx _ll_mul
 .L02038748:
 	movs r2, #0x81
 	lsls r2, r2, #2
@@ -278,7 +278,7 @@ func_02038530: @ 0x02038530
 	ldr r0, [r4, r0]
 	adds r2, r6, #0
 	adds r3, r7, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r2, #0x6f
 	lsls r2, r2, #2
 	adds r3, r2, #4
@@ -346,7 +346,7 @@ func_020387b4: @ 0x020387b4
 	ldr r1, [r4, r1]
 	ldr r2, [r4, r2]
 	ldr r3, [r4, r3]
-	blx func_0208ad54
+	blx _ll_mul
 	movs r2, #0x6f
 	lsls r2, r2, #2
 	adds r3, r2, #4
@@ -365,7 +365,7 @@ func_020387b4: @ 0x020387b4
 	movs r1, #0
 	movs r2, #0x28
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r0, #2
 	adds r1, #0xf
 	lsls r0, r0, #8
@@ -424,7 +424,7 @@ func_020387b4: @ 0x020387b4
 	adds r2, r0, #0
 	adds r3, r1, #0
 	str r0, [sp, #0x14]
-	blx func_0208ad54
+	blx _ll_mul
 	str r0, [sp, #0x18]
 	movs r0, #0
 	str r0, [sp, #0x10]
@@ -458,14 +458,14 @@ func_020387b4: @ 0x020387b4
 	asrs r1, r0, #0x1f
 	adds r2, r0, #0
 	adds r3, r1, #0
-	blx func_0208ad54
+	blx _ll_mul
 	str r0, [sp, #0x24]
 	ldr r0, [sp, #0x20]
 	adds r5, r1, #0
 	adds r1, r7, #0
 	adds r2, r0, #0
 	adds r3, r7, #0
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r2, [sp, #0x24]
 	adds r2, r2, r0
 	ldr r0, [sp, #0x18]
@@ -504,7 +504,7 @@ func_020387b4: @ 0x020387b4
 	adds r2, r0, #0
 	ldr r1, [sp, #0x28]
 	add r0, sp, #0x38
-	bl func_0206ffec
+	bl MTX_RotY33_
 	ldr r0, data_02038a70 @ =0xfffff000
 	add r1, sp, #0x38
 	add r2, sp, #0x2c
@@ -582,7 +582,7 @@ func_020387b4: @ 0x020387b4
 	ldr r1, [r4, r1]
 	ldr r2, [r4, r2]
 	ldr r3, [r4, r3]
-	blx func_0208ad54
+	blx _ll_mul
 	movs r2, #0x6f
 	lsls r2, r2, #2
 	adds r6, r2, #4
@@ -615,7 +615,7 @@ func_020387b4: @ 0x020387b4
 	adds r0, r7, #0
 	movs r3, #0
 	adds r2, r5, #0
-	blx func_0208ad54
+	blx _ll_mul
 .L02038a00:
 	movs r2, #0x81
 	lsls r2, r2, #2
@@ -629,7 +629,7 @@ func_020387b4: @ 0x020387b4
 	ldr r0, [r4, r0]
 	adds r2, r6, #0
 	adds r3, r7, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r2, #0x6f
 	lsls r2, r2, #2
 	adds r3, r2, #4
@@ -823,7 +823,7 @@ func_02038a7c: @ 0x02038a7c
 	adds r0, r4, r1
 	movs r1, #0
 	movs r2, #0xc
-	blx func_020762e8
+	blx MI_CpuFill8
 .L02038b96:
 	adds r0, r4, #0
 	ldr r1, [r0]
@@ -975,7 +975,7 @@ func_02038bf0: @ 0x02038bf0
 	ldr r2, data_02038d44 @ =0x00000d9a
 	asrs r1, r0, #0x1f
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r2, #2
 	movs r3, #0
 	lsls r2, r2, #0xa
@@ -994,7 +994,7 @@ func_02038bf0: @ 0x02038bf0
 	ldr r2, data_02038d44 @ =0x00000d9a
 	asrs r1, r0, #0x1f
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r2, #2
 	movs r3, #0
 	lsls r2, r2, #0xa
@@ -1010,7 +1010,7 @@ func_02038bf0: @ 0x02038bf0
 	ldr r0, [r4, r0]
 	ldr r2, data_02038d44 @ =0x00000d9a
 	asrs r1, r0, #0x1f
-	blx func_0208ad54
+	blx _ll_mul
 	movs r3, #2
 	movs r2, #0
 	lsls r3, r3, #0xa
@@ -3779,7 +3779,7 @@ func_0203a628: @ 0x0203a628
 	adds r0, r4, r0
 	movs r1, #0
 	movs r2, #0xc
-	blx func_020762e8
+	blx MI_CpuFill8
 	adds r0, r4, #0
 	bl func_02039820
 	ldr r1, [r4, #0x20]
@@ -5772,7 +5772,7 @@ func_0203b38c: @ 0x0203b38c
 	str r2, [sp, #0x14]
 	adds r2, r3, #0
 	ldr r3, [sp, #0x14]
-	blx func_0208ad54
+	blx _ll_mul
 	adds r3, r0, #0
 	ldr r0, data_0203b5f8 @ =0x027e0c10
 	ldr r2, data_0203b5f8 @ =0x027e0c10
@@ -5788,7 +5788,7 @@ func_0203b38c: @ 0x0203b38c
 	adds r0, r2, #0
 	movs r1, #0
 	movs r2, #5
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r0, [sp, #0x10]
 	adds3 r1, r1, 2
 	ldr r2, data_0203b5f8 @ =0x027e0c10
@@ -5800,7 +5800,7 @@ func_0203b38c: @ 0x0203b38c
 	mov ip, r2
 	adds r2, r3, #0
 	mov r3, ip
-	blx func_0208ad54
+	blx _ll_mul
 	adds r3, r0, #0
 	ldr r0, data_0203b5f8 @ =0x027e0c10
 	adds r2, r1, #0
@@ -5817,7 +5817,7 @@ func_0203b38c: @ 0x0203b38c
 	movs r1, #0
 	movs r3, #0
 	adds r2, r7, #0
-	blx func_0208ad54
+	blx _ll_mul
 	adds r0, r1, #0
 .L0203b584:
 	ldr r1, [sp, #8]
@@ -6011,7 +6011,7 @@ func_0203b5fc: @ 0x0203b5fc
 	str r2, [sp, #0x18]
 	adds r2, r3, #0
 	ldr r3, [sp, #0x18]
-	blx func_0208ad54
+	blx _ll_mul
 	adds r3, r0, #0
 	ldr r0, data_0203b804 @ =0x027e0c10
 	ldr r2, data_0203b804 @ =0x027e0c10
@@ -6027,7 +6027,7 @@ func_0203b5fc: @ 0x0203b5fc
 	adds r0, r2, #0
 	movs r1, #0
 	movs r2, #5
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r0, [sp, #0x14]
 	adds3 r1, r1, 2
 	ldr r2, data_0203b804 @ =0x027e0c10
@@ -6039,7 +6039,7 @@ func_0203b5fc: @ 0x0203b5fc
 	mov ip, r2
 	adds r2, r3, #0
 	mov r3, ip
-	blx func_0208ad54
+	blx _ll_mul
 	adds r3, r0, #0
 	ldr r0, data_0203b804 @ =0x027e0c10
 	adds r2, r1, #0
@@ -6057,7 +6057,7 @@ func_0203b5fc: @ 0x0203b5fc
 	ldr r2, [sp, #0xc]
 	movs r1, #0
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	adds r0, r1, #0
 .L0203b756:
 	ldr r1, [sp, #8]
@@ -6114,7 +6114,7 @@ func_0203b5fc: @ 0x0203b5fc
 	adds r2, r0, #0
 	ldr r1, [sp, #0x1c]
 	add r0, sp, #0x24
-	bl func_0206ffec
+	bl MTX_RotY33_
 	movs r0, #1
 	lsls r0, r0, #0xc
 	add r1, sp, #0x24
@@ -6215,7 +6215,7 @@ func_0203b808: @ 0x0203b808
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r6, data_0203b9f4 @ =0x027e0c10
 	adds r2, r0, #0
 	ldr r0, [r6, #0x10]
@@ -6233,7 +6233,7 @@ func_0203b808: @ 0x0203b808
 	adds r0, r3, #0
 	movs r1, #0
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	adds r3, r1, #0
 .L0203b8b0:
 	movs r0, #0x43
@@ -6244,7 +6244,7 @@ func_0203b808: @ 0x0203b808
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r6, data_0203b9f4 @ =0x027e0c10
 	adds r2, r0, #0
 	adds r3, r1, #0
@@ -6268,7 +6268,7 @@ func_0203b808: @ 0x0203b808
 	beq .L0203b8f8
 	movs r1, #0
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	adds r0, r1, #0
 .L0203b8f8:
 	adds r1, r6, r0
@@ -6279,7 +6279,7 @@ func_0203b808: @ 0x0203b808
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r6, data_0203b9f4 @ =0x027e0c10
 	adds r3, r0, #0
 	ldr r0, [r6, #0x10]
@@ -6293,7 +6293,7 @@ func_0203b808: @ 0x0203b808
 	movs r1, #0
 	lsls r2, r2, #0x10
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r0, #3
 	lsls r2, r4, #2
 	lsls r0, r0, #0x10

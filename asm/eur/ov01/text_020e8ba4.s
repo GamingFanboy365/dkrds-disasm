@@ -2949,7 +2949,7 @@ ov01_func_020ea214: @ 0x020ea214
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r3, ov01_data_020ea354 @ =0x027e0c10
 	ldr r6, [r3, #0x10]
 	ldr r2, [r3, #0x14]
@@ -3361,7 +3361,7 @@ ov01_func_020ea590: @ 0x020ea590
 	asrs r1, r0, #0x1f
 	adds r2, r0, #0
 	adds r3, r1, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r2, #2
 	movs r3, #0
 	lsls r2, r2, #0xa
@@ -4205,7 +4205,7 @@ ov01_func_020eae78: @ 0x020eae78
 	asrs r1, r0, #0x1f
 	adds r2, r0, #0
 	adds r3, r1, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r2, #2
 	movs r3, #0
 	lsls r2, r2, #0xa
@@ -4221,7 +4221,7 @@ ov01_func_020eae78: @ 0x020eae78
 	adds r0, r4, #0
 	adds r2, r4, #0
 	adds r3, r1, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r2, #2
 	movs r3, #0
 	lsls r2, r2, #0xa
@@ -5442,7 +5442,7 @@ ov01_func_020eb7bc: @ 0x020eb7bc
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_0208ad54
+	blx _ll_mul
 	adds r3, r0, #0
 	ldr r0, ov01_data_020eb83c @ =0x027e0c10
 	ldr r2, ov01_data_020eb83c @ =0x027e0c10
@@ -5458,7 +5458,7 @@ ov01_func_020eb7bc: @ 0x020eb7bc
 	adds r0, r2, #0
 	movs r1, #0
 	movs r2, #3
-	blx func_0208ad54
+	blx _ll_mul
 	cmp r1, #1
 	bne .Lov01_020eb808
 	movs r1, #0
@@ -6411,7 +6411,7 @@ ov01_func_020ebeac: @ 0x020ebeac
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r2, ov01_data_020ebf70 @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r5, [r2, #0x14]
@@ -6423,7 +6423,7 @@ ov01_func_020ebeac: @ 0x020ebeac
 	adds r0, r5, #0
 	movs r2, #0xa
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r0, #0x11
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -7451,7 +7451,7 @@ ov01_func_020ec6f8: @ 0x020ec6f8
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r6, ov01_data_020ec7d0 @ =0x027e0c10
 	ldr r2, [r6, #0x10]
 	ldr r3, [r6, #0x14]
@@ -7465,7 +7465,7 @@ ov01_func_020ec6f8: @ 0x020ec6f8
 	orrs r4, r0
 	ldr r0, [r6, #8]
 	ldr r1, [r6, #0xc]
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r2, [r6, #0x10]
 	ldr r3, [r6, #0x14]
 	adds r2, r2, r0
@@ -7478,7 +7478,7 @@ ov01_func_020ec6f8: @ 0x020ec6f8
 	orrs r7, r0
 	ldr r0, [r6, #8]
 	ldr r1, [r6, #0xc]
-	blx func_0208ad54
+	blx _ll_mul
 	adds r3, r6, #0
 	adds r2, r0, #0
 	ldr r0, [r3, #0x10]

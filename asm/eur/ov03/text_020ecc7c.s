@@ -971,7 +971,7 @@ ov03_func_020ed398: @ 0x020ed398
 	adds r0, r5, r0
 	movs r1, #0
 	movs r2, #0xc
-	blx func_020762e8
+	blx MI_CpuFill8
 	movs r2, #6
 	lsls r2, r2, #6
 	ldr r0, [r5, r2]
@@ -1090,21 +1090,21 @@ ov03_func_020ed398: @ 0x020ed398
 	asrs r1, r0, #0x1f
 	adds r2, r0, #0
 	adds r3, r1, #0
-	blx func_0208ad54
+	blx _ll_mul
 	str r0, [sp, #8]
 	ldr r0, [sp, #4]
 	adds r6, r1, #0
 	adds r1, r4, #0
 	adds r2, r0, #0
 	adds r3, r4, #0
-	blx func_0208ad54
+	blx _ll_mul
 	str r0, [sp, #0xc]
 	ldr r0, [sp]
 	adds r4, r1, #0
 	adds r1, r7, #0
 	adds r2, r0, #0
 	adds r3, r7, #0
-	blx func_0208ad54
+	blx _ll_mul
 	adds r3, r1, #0
 	movs r7, #2
 	adds r2, r0, #0
@@ -1523,7 +1523,7 @@ ov03_func_020ed74c: @ 0x020ed74c
 	str r1, [r4, r2]
 	adds r0, r4, r3
 	movs r2, #0xc
-	blx func_020762e8
+	blx MI_CpuFill8
 	pop {r4, pc}
 ov03_data_020ed788: @ 0x020ed788
 	.word 0x0000091c
@@ -1614,7 +1614,7 @@ ov03_func_020ed820: @ 0x020ed820
 	adds r0, r4, r0
 	movs r1, #0
 	movs r2, #0xc
-	blx func_020762e8
+	blx MI_CpuFill8
 	movs r2, #6
 	lsls r2, r2, #6
 	ldr r0, [r4, r2]
@@ -1933,21 +1933,21 @@ ov03_func_020ed9b0: @ 0x020ed9b0
 	asrs r1, r0, #0x1f
 	adds r2, r0, #0
 	adds r3, r1, #0
-	blx func_0208ad54
+	blx _ll_mul
 	str r0, [sp, #8]
 	ldr r0, [sp, #4]
 	adds r6, r1, #0
 	adds r1, r4, #0
 	adds r2, r0, #0
 	adds r3, r4, #0
-	blx func_0208ad54
+	blx _ll_mul
 	str r0, [sp, #0xc]
 	ldr r0, [sp]
 	adds r4, r1, #0
 	adds r1, r7, #0
 	adds r2, r0, #0
 	adds r3, r7, #0
-	blx func_0208ad54
+	blx _ll_mul
 	adds r3, r1, #0
 	movs r7, #2
 	adds r2, r0, #0
@@ -2363,7 +2363,7 @@ ov03_func_020edd78: @ 0x020edd78
 	adds r0, r5, r0
 	movs r1, #0
 	movs r2, #0xc
-	blx func_020762e8
+	blx MI_CpuFill8
 	movs r2, #6
 	lsls r2, r2, #6
 	ldr r1, [r5, r2]
@@ -7734,7 +7734,7 @@ ov03_func_020f0490: @ 0x020f0490
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r2, ov03_data_020f0588 @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r5, [r2, #0x14]

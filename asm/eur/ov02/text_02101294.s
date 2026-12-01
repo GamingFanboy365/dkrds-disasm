@@ -580,7 +580,7 @@ ov02_func_021015f8: @ 0x021015f8
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r2, ov02_data_02101738 @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r5, [r2, #0x14]
@@ -592,7 +592,7 @@ ov02_func_021015f8: @ 0x021015f8
 	adds r0, r5, #0
 	movs r2, #0x6e
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r0, #0x7a
 	rsbs r1, r1, #0
 	lsls r0, r0, #2

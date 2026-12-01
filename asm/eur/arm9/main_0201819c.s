@@ -1006,7 +1006,7 @@ func_02018838: @ 0x02018838
 	adds r4, r1, #0
 	ldr r3, data_0201886c @ =0x5d588b65
 	movs r1, #0
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r0, data_02018870 @ =0x00000000
 	adcs r1, r0
 	lsrs r2, r1, #1
@@ -1267,7 +1267,7 @@ func_02018a0c: @ 0x02018a0c
 	strh r1, [r0]
 	adds r0, r4, #0
 	adds r0, #0x14
-	blx func_020701f4
+	blx MTX_Identity43_
 	movs r0, #0
 	adds r1, r0, #0
 	adds r2, r0, #0
@@ -1686,7 +1686,7 @@ func_02018d2c: @ 0x02018d2c
 	adds r4, r0, #0
 	adds r0, #0x14
 	add r1, sp, #0x40
-	blx func_0207021c
+	blx MTX_Copy43To44_
 	adds r1, r4, #0
 	add r0, sp, #0x40
 	adds r1, #0x68
@@ -3066,7 +3066,7 @@ func_020197f0: @ 0x020197f0
 	adds r0, r3, #0
 	adds r2, r3, #0
 	adds r3, r1, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r2, #2
 	movs r3, #0
 	lsls r2, r2, #0xa
@@ -3123,14 +3123,14 @@ func_0201984c: @ 0x0201984c
 	asrs r4, r7, #0x1f
 	adds r2, r0, #0
 	adds r3, r1, #0
-	blx func_0208ad54
+	blx _ll_mul
 	adds r6, r0, #0
 	adds r5, r1, #0
 	adds r0, r7, #0
 	adds r1, r4, #0
 	adds r2, r7, #0
 	adds r3, r4, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r4, #2
 	movs r7, #0
 	lsls r4, r4, #0xa
@@ -3568,7 +3568,7 @@ func_02019b6c: @ 0x02019b6c
 	adds r0, r3, #0
 	adds r2, r3, #0
 	adds r3, r1, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r2, #2
 	movs r3, #0
 	lsls r2, r2, #0xa
@@ -4161,7 +4161,7 @@ func_02019f4c: @ 0x02019f4c
 	adds r4, r1, #0
 	adds r7, r2, #0
 	adds r6, r3, #0
-	blx func_020701f4
+	blx MTX_Identity43_
 	cmp r6, #0
 	beq .L02019f84
 	adds r3, r5, #0
@@ -4920,7 +4920,7 @@ func_0201a544: @ 0x0201a544
 	bne .L0201a580
 	adds r1, r4, #0
 	lsls r2, r2, #2
-	blx func_0207637c
+	blx MI_CpuCopy8
 	pop {r3, r4, r5, r6, r7, pc}
 .L0201a580:
 	cmp r2, #2
@@ -5070,11 +5070,11 @@ func_0201a670: @ 0x0201a670
 	str r2, [sp, #4]
 	bl func_0201ab70
 	ldr r1, [r4, #0x7c]
-	.short 0xf7e5, 0xfe36 @ bl #0x20002f2
+	bl SVC_UncompressLZ8
 	ldr r1, [sp, #4]
 	ldr r0, [r4, #0x7c]
 	ldr r1, [r1, #4]
-	.short 0xf7e6, 0xf813 @ bl #0x20006b6
+	bl SVC_UncompressRL8
 	ldr r2, [r4, #0x74]
 	ldr r0, [r4]
 	movs r1, #6
@@ -5402,7 +5402,7 @@ func_0201a8b0: @ 0x0201a8b0
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r2, data_0201a930 @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r5, [r2, #0x14]
@@ -5414,7 +5414,7 @@ func_0201a8b0: @ 0x0201a8b0
 	adds r0, r5, #0
 	movs r2, #0x6e
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	rsbs r0, r1, #0
 	str r0, [r4, #0x54]
 .L0201a928:
@@ -5438,7 +5438,7 @@ func_0201a934: @ 0x0201a934
 	ldr r0, [sp]
 	str r0, [r5, #0x44]
 	add r0, sp, #0x18
-	blx func_020701f4
+	blx MTX_Identity43_
 	add r0, sp, #4
 	bl func_01ffc7c4
 	adds r0, r5, #0
@@ -6627,7 +6627,7 @@ func_0201b080: @ 0x0201b080
 	adds r1, r1, r2
 	adds r0, r5, #0
 	movs r2, #0x20
-	blx func_020761ac
+	blx MIi_CpuCopy16
 	adds3 r7, r7, 1
 	adds r6, #0x10
 	adds r5, #0x24
@@ -6827,7 +6827,7 @@ func_0201b364: @ 0x0201b364
 	ldr r1, [sp, #0x118]
 	add r0, sp, #0x5c
 	movs r2, #0x20
-	blx func_020761ac
+	blx MIi_CpuCopy16
 .L0201b4a2:
 	ldr r0, [sp, #0x2c]
 	cmp r0, #0
@@ -6939,7 +6939,7 @@ func_0201b528: @ 0x0201b528
 	ldrh r2, [r5, #0xe]
 	ldr r0, [sp]
 	adds r1, #0x14
-	blx func_0207637c
+	blx MI_CpuCopy8
 	ldrh r0, [r5, #0xe]
 	movs r1, #0x20
 	adds r0, r5, r0
@@ -8222,7 +8222,7 @@ func_0201be44: @ 0x0201be44
 	strb r0, [r4, #0xd]
 	ldr r2, [r5, #8]
 	adds r0, r6, #0
-	blx func_02076228
+	blx MIi_CpuCopyFast
 	cmp r7, #0
 	beq .L0201be94
 	adds r0, r5, #0
@@ -8260,7 +8260,7 @@ func_0201beac: @ 0x0201beac
 	ldr r0, [r1, #0x1c]
 	ldr r1, [r1, #0x24]
 	ldr r1, [r1, #8]
-	blx func_02075210
+	blx DC_InvalidateRange
 	ldr r0, data_0201bf08 @ =0x020d29cc
 	movs r2, #0
 	ldr r1, [r0, #8]
@@ -8551,13 +8551,13 @@ func_0201bfdc: @ 0x0201bfdc
 	adds r0, r4, #0
 	adds r1, r7, #0
 	adds r2, r6, #0
-	blx func_02076228
+	blx MIi_CpuCopyFast
 	b .L0201c100
 .L0201c0f6:
 	ldr r0, [sp, #0x1c]
 	adds r1, r7, #0
 	adds r2, r6, #0
-	blx func_02076228
+	blx MIi_CpuCopyFast
 .L0201c100:
 	ldr r0, [sp, #8]
 	adds r1, r7, #0
@@ -8727,13 +8727,13 @@ func_0201c11c: @ 0x0201c11c
 	adds r0, r5, #0
 	adds r1, r7, #0
 	adds r2, r4, #0
-	blx func_02076228
+	blx MIi_CpuCopyFast
 	b .L0201c24c
 .L0201c242:
 	adds r0, r6, #0
 	adds r1, r7, #0
 	adds r2, r4, #0
-	blx func_02076228
+	blx MIi_CpuCopyFast
 .L0201c24c:
 	ldr r0, [sp, #8]
 	adds r1, r7, #0

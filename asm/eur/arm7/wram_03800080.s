@@ -2321,7 +2321,7 @@ arm7_data_03801580: @ 0x03801580
 arm7_func_03801584: @ 0x03801584
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fda10
+	.word 0xe51ff004, OS_CancelAlarm
 
 	thumb_func_start arm7_func_03801590
 arm7_func_03801590: @ 0x03801590
@@ -2402,7 +2402,7 @@ arm7_data_03801620: @ 0x03801620
 arm7_func_03801624: @ 0x03801624
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fdb1c
+	.word 0xe51ff004, OS_SetAlarm
 
 	thumb_func_start arm7_func_03801630
 arm7_func_03801630: @ 0x03801630
@@ -4674,7 +4674,7 @@ arm7_func_03802940: @ 0x03802940
 	add sp, #4
 	pop {r3}
 	bx r3
-	.word 0x46c04778, 0xe51ff004, arm7_func_027f5f2c
+	.word 0x46c04778, 0xe51ff004, NVRAM_AnalyzeCommand
 
 	thumb_func_start arm7_func_03802998
 arm7_func_03802998: @ 0x03802998
@@ -4703,7 +4703,7 @@ arm7_func_03802998: @ 0x03802998
 	.word 0x000f001b, 0xf0000015, 0xe7e8f9d1, 0xfaa0f001
 	.word 0xf000e7e5, 0xe7e2fde1, 0xf804f000, 0x46c0e7df
 arm7_data_038029e4: @ 0x038029e4
-	.word 0x03807e9c, 0x46c04778, 0xe51ff004, arm7_func_027f5c20
+	.word 0x03807e9c, 0x46c04778, 0xe51ff004, NVRAM_ExecuteProcess
 
 	thumb_func_start arm7_func_038029f4
 arm7_func_038029f4: @ 0x038029f4
@@ -5104,7 +5104,7 @@ arm7_data_03802cdc: @ 0x03802cdc
 arm7_func_03802ce0: @ 0x03802ce0
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_027f60dc
+	.word 0xe51ff004, NVRAM_Init
 
 	thumb_func_start arm7_func_03802cec
 arm7_func_03802cec: @ 0x03802cec
@@ -5362,13 +5362,13 @@ arm7_func_03802ed4: @ 0x03802ed4
 arm7_func_03802ee0: @ 0x03802ee0
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fe148
+	.word 0xe51ff004, OS_SetPeriodicVAlarm
 
 	thumb_func_start arm7_func_03802eec
 arm7_func_03802eec: @ 0x03802eec
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fdff0
+	.word 0xe51ff004, OS_CancelVAlarms
 
 	thumb_func_start arm7_func_03802ef8
 arm7_func_03802ef8: @ 0x03802ef8
@@ -5637,19 +5637,19 @@ arm7_func_03803178: @ 0x03803178
 arm7_func_03803184: @ 0x03803184
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fe3a0
+	.word 0xe51ff004, OS_InitVAlarm
 
 	thumb_func_start arm7_func_03803190
 arm7_func_03803190: @ 0x03803190
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fe278
+	.word 0xe51ff004, OS_CreateVAlarm
 
 	thumb_func_start arm7_func_0380319c
 arm7_func_0380319c: @ 0x0380319c
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fe0c0
+	.word 0xe51ff004, OS_SetVAlarmTag
 
 	thumb_func_start arm7_func_038031a8
 arm7_func_038031a8: @ 0x038031a8
@@ -6989,7 +6989,7 @@ arm7_data_03803d40: @ 0x03803d40
 arm7_func_03803d44: @ 0x03803d44
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_027e0724
+	.word 0xe51ff004, WMSP_Init
 
 	thumb_func_start arm7_func_03803d50
 arm7_func_03803d50: @ 0x03803d50

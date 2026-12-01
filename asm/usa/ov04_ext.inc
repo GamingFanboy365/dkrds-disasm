@@ -155,8 +155,8 @@
 	.thumb_set func_02051c94, 0x02051c95
 	.thumb_set func_02051ccc, 0x02051ccd
 	.thumb_set data_02051cf0, 0x02051cf1
-	.set func_0206eb04, 0x0206eb04
-	.type func_0206eb04, %function
+	.set MTX_Identity43_, 0x0206eb04
+	.type MTX_Identity43_, %function
 	.thumb_set func_0206ec78, 0x0206ec79
 	.set func_0206ecb0, 0x0206ecb0
 	.type func_0206ecb0, %function
@@ -173,6 +173,6 @@
 	.thumb_set func_02073488, 0x02073489
 	.thumb_set func_020734bc, 0x020734bd
 	.thumb_set func_020745b4, 0x020745b5
-	.set func_02074bec, 0x02074bec
-	.type func_02074bec, %function
+	.set MI_CpuFill8, 0x02074bec
+	.type MI_CpuFill8, %function
 	.thumb_set func_0208b044, 0x0208b045

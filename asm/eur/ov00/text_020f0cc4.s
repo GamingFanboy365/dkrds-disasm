@@ -1200,7 +1200,7 @@ ov00_func_020f15c4: @ 0x020f15c4
 	ldr r0, [r7, #8]
 	ldr r2, [r7]
 	ldr r3, [r7, #4]
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r2, [r7, #0x10]
 	ldr r4, [r7, #0x14]
 	adds r0, r2, r0
@@ -1213,7 +1213,7 @@ ov00_func_020f15c4: @ 0x020f15c4
 	adds r0, r4, #0
 	adds r2, r6, #0
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	adds r4, r1, #0
 .Lov00_020f15fe:
 	ldr r0, ov00_data_020f1674 @ =0x00000798
@@ -3353,7 +3353,7 @@ ov00_func_020f2c54: @ 0x020f2c54
 	str r1, [r0]
 	ldr r0, ov00_data_020f2fe0 @ =0x027e0c48
 	movs r2, #0x20
-	blx func_020762e8
+	blx MI_CpuFill8
 	ldr r0, [r5, #0x28]
 	ldr r1, [r0]
 	ldr r0, ov00_data_020f2fe4 @ =0x020d3550

@@ -4,14 +4,14 @@
   "bytes": 155644,
   "code_bytes": 127154,
   "functions": 1101,
-  "named": 1,
+  "named": 504,
   "raw_insns": 0
  },
  "arm9": {
   "bytes": 680600,
-  "code_bytes": 497780,
-  "functions": 5614,
-  "named": 9,
+  "code_bytes": 497854,
+  "functions": 5631,
+  "named": 98,
   "raw_insns": 0
  },
  "ov00": {
@@ -53,7 +53,7 @@
   "bytes": 273888,
   "code_bytes": 201044,
   "functions": 2092,
-  "named": 0,
+  "named": 83,
   "raw_insns": 0
  },
  "ov06": {

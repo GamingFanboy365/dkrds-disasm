@@ -4626,7 +4626,7 @@ data_0209db18: @ 0x0209db18
 	.word 0x6fa87e4f, 0xfe2ce6e0, 0xa3014314, 0x4e0811a1
 	.word 0xf7537e82, 0xbd3af235, 0x2ad7d2bb, 0xeb86d391
 data_0209dc18: @ 0x0209dc18
-	.word func_02077d54
+	.word DGTi_hash2_arm4_small
 data_0209dc1c: @ 0x0209dc1c
 	.word 0x00000014, 0x00000040, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000

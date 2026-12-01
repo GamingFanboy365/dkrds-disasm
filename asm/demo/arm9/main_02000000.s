@@ -1014,25 +1014,100 @@ func_0200002c: @ 0x0200002c
 	movs r0, r0
 	movs r0, r0
 	movs r0, r0
+
+	thumb_func_start SVC_SoftReset
+SVC_SoftReset: @ 0x02000800
 	svc #0
 	bx lr
 
-	thumb_func_start func_02000804
-func_02000804: @ 0x02000804
+	thumb_func_start SVC_WaitByLoop
+SVC_WaitByLoop: @ 0x02000804
 	svc #3
 	bx lr
-	.word 0xdf042200, 0x22004770, 0x4770df05, 0x4770df06
-	.word 0x4770df09, 0x1c08df09
-	.byte 0x70, 0x47
 
-	thumb_func_start func_02000822
-func_02000822: @ 0x02000822
+	thumb_func_start SVC_WaitIntr
+SVC_WaitIntr: @ 0x02000808
+	movs r2, #0
+	svc #4
+	bx lr
+
+	thumb_func_start SVC_WaitVBlankIntr
+SVC_WaitVBlankIntr: @ 0x0200080e
+	movs r2, #0
+	svc #5
+	bx lr
+
+	thumb_func_start SVC_Halt
+SVC_Halt: @ 0x02000814
+	svc #6
+	bx lr
+
+	thumb_func_start SVC_Div
+SVC_Div: @ 0x02000818
+	svc #9
+	bx lr
+
+	thumb_func_start SVC_DivRem
+SVC_DivRem: @ 0x0200081c
+	svc #9
+	adds r0, r1, #0
+	bx lr
+
+	thumb_func_start SVC_CpuSet
+SVC_CpuSet: @ 0x02000822
 	svc #0xb
 	bx lr
-	.byte 0x0c, 0xdf
-	.word 0xdf0d4770, 0xdf0e4770, 0xdf0f4770, 0xdf104770
-	.word 0xdf114770, 0xdf124770, 0xdf134770, 0xdf144770
-	.word 0xdf154770, 0x00004770
+
+	thumb_func_start SVC_CpuSetFast
+SVC_CpuSetFast: @ 0x02000826
+	svc #0xc
+	bx lr
+
+	thumb_func_start SVC_Sqrt
+SVC_Sqrt: @ 0x0200082a
+	svc #0xd
+	bx lr
+
+	thumb_func_start SVC_GetCRC16
+SVC_GetCRC16: @ 0x0200082e
+	svc #0xe
+	bx lr
+
+	thumb_func_start IsMmemExpanded
+IsMmemExpanded: @ 0x02000832
+	svc #0xf
+	bx lr
+
+	thumb_func_start SVC_UnpackBits
+SVC_UnpackBits: @ 0x02000836
+	svc #0x10
+	bx lr
+
+	thumb_func_start SVC_UncompressLZ8
+SVC_UncompressLZ8: @ 0x0200083a
+	svc #0x11
+	bx lr
+
+	thumb_func_start SVC_UncompressLZ16FromDevice
+SVC_UncompressLZ16FromDevice: @ 0x0200083e
+	svc #0x12
+	bx lr
+
+	thumb_func_start SVC_UncompressHuffmanFromDevice
+SVC_UncompressHuffmanFromDevice: @ 0x02000842
+	svc #0x13
+	bx lr
+
+	thumb_func_start SVC_UncompressRL8
+SVC_UncompressRL8: @ 0x02000846
+	svc #0x14
+	bx lr
+
+	thumb_func_start SVC_UncompressRL16FromDevice
+SVC_UncompressRL16FromDevice: @ 0x0200084a
+	svc #0x15
+	bx lr
+	.byte 0x00, 0x00
 
 	arm_func_start _start
 _start: @ 0x02000850
@@ -1042,7 +1117,7 @@ _start: @ 0x02000850
 	ldrh r0, [ip, #6]
 	cmp r0, #0
 	bne .L02000858
-	bl func_02000ac8
+	bl init_cp15
 	mov r0, #0x13
 	msr cpsr_c, r0
 	ldr r0, data_02000968 @ =0x027e0000
@@ -1075,8 +1150,8 @@ _start: @ 0x02000850
 	bl func_0200098c
 	ldr r1, data_02000978 @ =0x02000bb8
 	ldr r0, [r1, #0x14]
-	bl func_020009a0
-	bl func_02000a4c
+	bl MIi_UncompressBackward
+	bl do_autoload
 	ldr r0, data_02000978 @ =0x02000bb8
 	ldr r1, [r0, #0xc]
 	ldr r2, [r0, #0x10]
@@ -1137,8 +1212,8 @@ func_0200098c: @ 0x0200098c
 	blt .L02000990
 	bx lr
 
-	arm_func_start func_020009a0
-func_020009a0: @ 0x020009a0
+	arm_func_start MIi_UncompressBackward
+MIi_UncompressBackward: @ 0x020009a0
 	cmp r0, #0
 	beq .L02000a48
 	push {r4, r5, r6, r7}
@@ -1191,8 +1266,8 @@ func_020009a0: @ 0x020009a0
 .L02000a48:
 	bx lr
 
-	arm_func_start func_02000a4c
-func_02000a4c: @ 0x02000a4c
+	arm_func_start do_autoload
+do_autoload: @ 0x02000a4c
 	ldr r0, data_02000ac0 @ =0x02000bb8
 	ldr r1, [r0]
 	ldr r2, [r0, #4]
@@ -1232,8 +1307,8 @@ data_02000ac0: @ 0x02000ac0
 .L02000ac4:
 	bx lr
 
-	arm_func_start func_02000ac8
-func_02000ac8: @ 0x02000ac8
+	arm_func_start init_cp15
+init_cp15: @ 0x02000ac8
 	mrc p15, #0, r0, c1, c0, #0
 	ldr r1, data_02000b80 @ =0x000f9005
 	bic r0, r0, r1
@@ -1323,13 +1398,13 @@ data_02000bdc: @ 0x02000bdc
 func_02000bf0: @ 0x02000bf0
 	push {r4, r5, r6, r7, r8, lr}
 	bl func_0200309c
-	bl func_02003cc0
-	bl func_020040e0
+	bl OS_InitTick
+	bl OS_InitAlarm
 	mov r0, #0
-	bl func_02003330
+	bl OS_GetArenaLo
 	mov r4, r0
 	mov r0, #0
-	bl func_02003344
+	bl OS_GetArenaHi
 	mov r1, r4
 	mov r5, r0
 	mov r0, #0
@@ -1339,7 +1414,7 @@ func_02000bf0: @ 0x02000bf0
 	mov r4, r0
 	mov r0, #0
 	mov r1, r4
-	bl func_020030ec
+	bl OS_SetArenaLo
 	add r0, r4, #0x1f
 	bic r1, r0, #0x1f
 	add r0, r5, #0x1f
@@ -1352,7 +1427,7 @@ func_02000bf0: @ 0x02000bf0
 	bl func_0200364c
 	mov r1, r4
 	mov r0, #0
-	bl func_020030ec
+	bl OS_SetArenaLo
 	bl func_020018ac
 	bl func_02001834
 	ldr r3, data_02000ed8 @ =0x04001000
@@ -1361,37 +1436,37 @@ func_02000bf0: @ 0x02000bf0
 	ldr r1, data_02000edc @ =0x02001100
 	bic r2, r2, #0x10000
 	str r2, [r3]
-	bl func_020021f8
+	bl OS_SetIrqFunction
 	mov r0, #1
-	bl func_02002140
+	bl OS_EnableIrqMask
 	ldr r2, data_02000ee0 @ =0x04000208
 	mov r0, #1
 	ldrh r1, [r2]
 	strh r0, [r2]
-	bl func_0200187c
+	bl GX_VBlankIntr
 	ldr r0, data_02000ee4 @ =0x000001ff
 	bl func_02001d30
 	mov r0, #0
 	mov r1, #0x6800000
 	mov r2, #0xa4000
-	bl func_020047f8
+	bl MIi_CpuClearFast
 	bl func_02001ab0
 	mov r0, #0xc0
 	mov r1, #0x7000000
 	mov r2, #0x400
-	bl func_020047f8
+	bl MIi_CpuClearFast
 	mov r0, #0
 	mov r1, #0x5000000
 	mov r2, #0x400
-	bl func_020047f8
+	bl MIi_CpuClearFast
 	ldr r1, data_02000ee8 @ =0x07000400
 	mov r0, #0xc0
 	mov r2, #0x400
-	bl func_020047f8
+	bl MIi_CpuClearFast
 	ldr r1, data_02000eec @ =0x05000400
 	mov r0, #0
 	mov r2, #0x400
-	bl func_020047f8
+	bl MIi_CpuClearFast
 	mov r0, #3
 	bl func_02001d30
 	mov r1, #0
@@ -1445,7 +1520,7 @@ func_02000bf0: @ 0x02000bf0
 	add r5, r5, #8
 	blt .L02000d80
 	mov r1, #0x400
-	bl func_02003078
+	bl DC_FlushRange
 	ldr r0, data_02000ef4 @ =0x022405b0
 	mov r1, #0
 	mov r2, #0x400
@@ -1457,7 +1532,7 @@ func_02000bf0: @ 0x02000bf0
 	mov r0, #4
 	bl func_02001c84
 	mov r0, #5
-	bl func_02001758
+	bl GXS_SetGraphicsMode
 	ldr r2, data_02000efc @ =0x0400100c
 	ldrh r0, [r2]
 	sub r1, r2, #0xc
@@ -1475,13 +1550,13 @@ func_02000bf0: @ 0x02000bf0
 	bic r0, r0, #0x1f00
 	orr r0, r0, #0x400
 	str r0, [r1]
-	bl func_020042d4
+	bl OS_WaitVBlankIntr
 	bl func_020017e8
 	ldr r1, data_02000ed8 @ =0x04001000
 	ldr r0, [r1]
 	orr r0, r0, #0x10000
 	str r0, [r1]
-	bl func_02004c5c
+	bl SND_Init
 	ldr r7, data_02000f00 @ =0x04000130
 	ldr r6, data_02000f04 @ =0x027fffa8
 	ldr r8, data_02000f08 @ =0x00002fff
@@ -1604,15 +1679,15 @@ func_02000f48: @ 0x02000f48
 	ldr r0, [r1, #0x40]
 	ldr r1, [r1, #0x4c]
 	lsl r1, r1, #8
-	bl func_0200305c
+	bl DC_StoreRange
 	ldr r1, data_020010c4 @ =0x02240560
 	ldr r0, [r1, #0x44]
 	ldr r1, [r1, #0x4c]
 	lsl r1, r1, #8
-	bl func_0200305c
+	bl DC_StoreRange
 	mov r0, #3
 	mov r1, #0
-	bl func_02004b48
+	bl SND_LockChannel
 	mov r0, #0
 	str r0, [sp]
 	ldr r2, data_020010c4 @ =0x02240560
@@ -1628,7 +1703,7 @@ func_02000f48: @ 0x02000f48
 	str r0, [sp, #0x14]
 	ldr r2, [r2, #0x40]
 	mov r3, r1
-	bl func_02004ac4
+	bl SND_SetupChannelPcm
 	mov ip, #0
 	str ip, [sp]
 	ldr r1, data_020010c4 @ =0x02240560
@@ -1645,20 +1720,20 @@ func_02000f48: @ 0x02000f48
 	ldr r2, [r1, #0x44]
 	mov r1, r0
 	mov r3, r0
-	bl func_02004ac4
+	bl SND_SetupChannelPcm
 	ldr r3, data_020010cc @ =0x02000f24
 	mov r0, #0
 	mov r1, r5
 	mov r2, r5
 	str r0, [sp]
-	bl func_02004b74
+	bl SND_SetupAlarm
 	mov r1, #0
 	mov r3, r1
 	mov r0, #3
 	mov r2, #1
-	bl func_02004c28
+	bl SND_StartTimer
 	mov r0, #1
-	bl func_02004eb8
+	bl SND_FlushCommand
 	add sp, sp, #0x18
 	pop {r3, r4, r5, pc}
 data_020010c4: @ 0x020010c4
@@ -1675,12 +1750,12 @@ func_020010d0: @ 0x020010d0
 	mov r3, r1
 	mov r0, #3
 	mov r2, #1
-	bl func_02004bb8
+	bl SND_StopTimer
 	mov r0, #3
 	mov r1, #0
-	bl func_02004b1c
+	bl SND_UnlockChannel
 	mov r0, #1
-	bl func_02004eb8
+	bl SND_FlushCommand
 	pop {r3, pc}
 
 	arm_func_start func_02001100
@@ -1715,7 +1790,7 @@ func_02001160: @ 0x02001160
 	cmp r0, #0
 	moveq r0, #0x6600000
 	popeq {r3, pc}
-	bl func_02001e08
+	bl G2S_GetBG2ScrPtr
 	pop {r3, pc}
 data_02001180: @ 0x02001180
 	.word 0x02240560
@@ -1849,8 +1924,8 @@ func_0200120c: @ 0x0200120c
 	str r0, [r1, #0x450]
 	ldr r0, data_0200173c @ =0x02240564
 	str r2, [r1, #0x454]
-	bl func_020040d0
-	bl func_02003b88
+	bl OS_CreateAlarm
+	bl OS_GetTick
 	mov r4, r0
 	mov r0, r7
 	mov r6, r1
@@ -1859,7 +1934,7 @@ func_0200120c: @ 0x0200120c
 	ldr r0, data_02001740 @ =0x42400000
 	mov r1, #0xf
 	mov r3, #0
-	bl func_02007494
+	bl _ll_sdiv
 	ldr sb, data_02001744 @ =0x000082ea
 	mov r3, r8
 	.word 0xe08ab990, 0xe02aa390, 0xe02aa991, 0xe1a0032b
@@ -1938,8 +2013,8 @@ data_02001744: @ 0x02001744
 	.word 0x000082ea, func_020011f8, 0x04000130, 0x027fffa8
 	.word 0x00002fff
 
-	arm_func_start func_02001758
-func_02001758: @ 0x02001758
+	arm_func_start GXS_SetGraphicsMode
+GXS_SetGraphicsMode: @ 0x02001758
 	ldr r2, data_02001770 @ =0x04001000
 	ldr r1, [r2]
 	bic r1, r1, #7
@@ -2031,8 +2106,8 @@ data_02001874: @ 0x02001874
 data_02001878: @ 0x02001878
 	.word 0x022409bc
 
-	arm_func_start func_0200187c
-func_0200187c: @ 0x0200187c
+	arm_func_start GX_VBlankIntr
+GX_VBlankIntr: @ 0x0200187c
 	ldr r2, data_020018a8 @ =0x04000004
 	cmp r0, #0
 	ldrh r0, [r2]
@@ -2070,7 +2145,7 @@ func_020018ac: @ 0x020018ac
 	bne .L02001920
 	mvn r4, #2
 .L020018fc:
-	bl func_020022ac
+	bl OS_GetLockID
 	mov r6, r0
 	cmp r6, r4
 	bne .L02001910
@@ -2093,7 +2168,7 @@ func_020018ac: @ 0x020018ac
 	beq .L02001978
 	ldr r1, data_02001a04 @ =0x04000008
 	mov r3, #0x60
-	bl func_0200473c
+	bl MI_DmaFill32
 	ldr r1, data_02001a08 @ =0x0400006c
 	mov r2, #0
 	ldr r0, data_02001a00 @ =0x02008d84
@@ -2101,7 +2176,7 @@ func_020018ac: @ 0x020018ac
 	ldr r0, [r0]
 	ldr r1, data_02001a0c @ =0x04001000
 	mov r3, #0x70
-	bl func_0200473c
+	bl MI_DmaFill32
 	b .L020019a0
 .L02001978:
 	ldr r1, data_02001a04 @ =0x04000008
@@ -2265,7 +2340,7 @@ func_02001ac4: @ 0x02001ac4
 	lsl r0, r4, #0x10
 	ldrh r1, [r1]
 	lsr r0, r0, #0x10
-	bl func_02004468
+	bl OSi_UnlockVram
 	mov r0, r4
 	pop {r4, lr}
 	bx lr
@@ -2321,7 +2396,7 @@ func_02001bd0: @ 0x02001bd0
 	mov r0, r4
 	orr r2, r2, r4
 	strh r2, [r1]
-	bl func_02001d50
+	bl GX_VRAMCNT_SetLCDC_
 	mov r0, r4
 	pop {r4, lr}
 	bx lr
@@ -2356,7 +2431,7 @@ func_02001c08: @ 0x02001c08
 .L02001c60:
 	ldr r0, data_02001c78 @ =0x022409c0
 	ldrh r0, [r0]
-	bl func_02001d50
+	bl GX_VRAMCNT_SetLCDC_
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -2407,7 +2482,7 @@ func_02001c84: @ 0x02001c84
 .L02001d08:
 	ldr r0, data_02001d20 @ =0x022409c0
 	ldrh r0, [r0]
-	bl func_02001d50
+	bl GX_VRAMCNT_SetLCDC_
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -2431,10 +2506,10 @@ func_02001d30: @ 0x02001d30
 data_02001d48: @ 0x02001d48
 	.word 0x022409c0
 data_02001d4c: @ 0x02001d4c
-	.word func_02001d50
+	.word GX_VRAMCNT_SetLCDC_
 
-	arm_func_start func_02001d50
-func_02001d50: @ 0x02001d50
+	arm_func_start GX_VRAMCNT_SetLCDC_
+GX_VRAMCNT_SetLCDC_: @ 0x02001d50
 	ands r1, r0, #1
 	ldrne r1, data_02001de4 @ =0x04000240
 	movne r2, #0x80
@@ -2491,8 +2566,8 @@ data_02001e00: @ 0x02001e00
 data_02001e04: @ 0x02001e04
 	.word 0x04000249
 
-	arm_func_start func_02001e08
-func_02001e08: @ 0x02001e08
+	arm_func_start G2S_GetBG2ScrPtr
+G2S_GetBG2ScrPtr: @ 0x02001e08
 	ldr r1, data_02001e80 @ =0x04001000
 	ldr r0, data_02001e84 @ =0x0400100c
 	ldr r1, [r1]
@@ -2532,7 +2607,7 @@ func_02001e88: @ 0x02001e88
 	ldr r2, data_02001eec @ =0x07000400
 	mov r1, r4
 	add r2, lr, r2
-	bl func_020046c0
+	bl MI_DmaCopy32
 	pop {r4, lr}
 	bx lr
 .L02001ecc:
@@ -2540,7 +2615,7 @@ func_02001e88: @ 0x02001e88
 	mov r0, r4
 	mov r2, r3
 	add r1, lr, r1
-	bl func_020047e0
+	bl MIi_CpuCopy32
 	pop {r4, lr}
 	bx lr
 data_02001ee8: @ 0x02001ee8
@@ -2553,7 +2628,7 @@ func_02001ef0: @ 0x02001ef0
 	push {r4, r5, r6, lr}
 	mov r5, r0
 	mov r4, r1
-	bl func_02004258
+	bl OS_DisableInterrupts
 	cmp r5, #0
 	beq .L02001f20
 	ldr r1, data_02001f64 @ =0x027e0000
@@ -2563,7 +2638,7 @@ func_02001ef0: @ 0x02001ef0
 	and r2, r3, r2
 	str r2, [r1, #0xff8]
 .L02001f20:
-	bl func_0200426c
+	bl OS_RestoreInterrupts
 	ldr r1, data_02001f64 @ =0x027e0000
 	add r0, r1, #0x3000
 	ldr r0, [r0, #0xff8]
@@ -2575,7 +2650,7 @@ func_02001ef0: @ 0x02001ef0
 	ldr r5, data_02001f6c @ =0x027e1040
 .L02001f48:
 	mov r0, r5
-	bl func_020027b0
+	bl OS_SleepThread
 	ldr r0, [r6]
 	ands r0, r4, r0
 	beq .L02001f48
@@ -2588,64 +2663,64 @@ data_02001f68: @ 0x02001f68
 data_02001f6c: @ 0x02001f6c
 	.word 0x027e1040
 
-	arm_func_start func_02001f70
-func_02001f70: @ 0x02001f70
+	arm_func_start OSi_IrqTimer3
+OSi_IrqTimer3: @ 0x02001f70
 	ldr ip, data_02001f7c @ =0x02001ff0
 	mov r0, #7
 	bx ip
 data_02001f7c: @ 0x02001f7c
 	.word data_02001ff0
 
-	arm_func_start func_02001f80
-func_02001f80: @ 0x02001f80
+	arm_func_start OSi_IrqTimer2
+OSi_IrqTimer2: @ 0x02001f80
 	ldr ip, data_02001f8c @ =0x02001ff0
 	mov r0, #6
 	bx ip
 data_02001f8c: @ 0x02001f8c
 	.word data_02001ff0
 
-	arm_func_start func_02001f90
-func_02001f90: @ 0x02001f90
+	arm_func_start OSi_IrqTimer1
+OSi_IrqTimer1: @ 0x02001f90
 	ldr ip, data_02001f9c @ =0x02001ff0
 	mov r0, #5
 	bx ip
 data_02001f9c: @ 0x02001f9c
 	.word data_02001ff0
 
-	arm_func_start func_02001fa0
-func_02001fa0: @ 0x02001fa0
+	arm_func_start OSi_IrqTimer0
+OSi_IrqTimer0: @ 0x02001fa0
 	ldr ip, data_02001fac @ =0x02001ff0
 	mov r0, #4
 	bx ip
 data_02001fac: @ 0x02001fac
 	.word data_02001ff0
 
-	arm_func_start func_02001fb0
-func_02001fb0: @ 0x02001fb0
+	arm_func_start OSi_IrqDma3
+OSi_IrqDma3: @ 0x02001fb0
 	ldr ip, data_02001fbc @ =0x02001ff0
 	mov r0, #3
 	bx ip
 data_02001fbc: @ 0x02001fbc
 	.word data_02001ff0
 
-	arm_func_start func_02001fc0
-func_02001fc0: @ 0x02001fc0
+	arm_func_start OSi_IrqDma2
+OSi_IrqDma2: @ 0x02001fc0
 	ldr ip, data_02001fcc @ =0x02001ff0
 	mov r0, #2
 	bx ip
 data_02001fcc: @ 0x02001fcc
 	.word data_02001ff0
 
-	arm_func_start func_02001fd0
-func_02001fd0: @ 0x02001fd0
+	arm_func_start OSi_IrqDma1
+OSi_IrqDma1: @ 0x02001fd0
 	ldr ip, data_02001fdc @ =0x02001ff0
 	mov r0, #1
 	bx ip
 data_02001fdc: @ 0x02001fdc
 	.word data_02001ff0
 
-	arm_func_start func_02001fe0
-func_02001fe0: @ 0x02001fe0
+	arm_func_start OSi_IrqDma0
+OSi_IrqDma0: @ 0x02001fe0
 	ldr ip, data_02001fec @ =0x02001ff0
 	mov r0, #0
 	bx ip
@@ -2667,8 +2742,8 @@ data_02001ff0: @ 0x02001ff0
 func_0200208c: @ 0x0200208c
 	bx lr
 
-	arm_func_start func_02002090
-func_02002090: @ 0x02002090
+	arm_func_start OS_SetIrqStackChecker
+OS_SetIrqStackChecker: @ 0x02002090
 	ldr ip, data_020020b4 @ =0x027e0000
 	ldr r3, data_020020b8 @ =0xfddb597d
 	add r0, ip, #0x3000
@@ -2687,8 +2762,8 @@ data_020020bc: @ 0x020020bc
 data_020020c0: @ 0x020020c0
 	.word 0x00000400
 
-	arm_func_start func_020020c4
-func_020020c4: @ 0x020020c4
+	arm_func_start OS_ResetRequestIrqMask
+OS_ResetRequestIrqMask: @ 0x020020c4
 	ldr ip, data_020020f0 @ =0x04000208
 	mov r1, #0
 	ldrh r3, [ip]
@@ -2705,8 +2780,8 @@ data_020020f0: @ 0x020020f0
 data_020020f4: @ 0x020020f4
 	.word 0x04000214
 
-	arm_func_start func_020020f8
-func_020020f8: @ 0x020020f8
+	arm_func_start OS_DisableIrqMask
+OS_DisableIrqMask: @ 0x020020f8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr lr, data_02002138 @ =0x04000208
@@ -2728,8 +2803,8 @@ data_02002138: @ 0x02002138
 data_0200213c: @ 0x0200213c
 	.word 0x04000210
 
-	arm_func_start func_02002140
-func_02002140: @ 0x02002140
+	arm_func_start OS_EnableIrqMask
+OS_EnableIrqMask: @ 0x02002140
 	ldr ip, data_02002170 @ =0x04000208
 	mov r1, #0
 	ldrh r3, [ip]
@@ -2747,8 +2822,8 @@ data_02002170: @ 0x02002170
 data_02002174: @ 0x02002174
 	.word 0x04000210
 
-	arm_func_start func_02002178
-func_02002178: @ 0x02002178
+	arm_func_start OS_SetIrqMask
+OS_SetIrqMask: @ 0x02002178
 	ldr ip, data_020021a4 @ =0x04000208
 	mov r1, #0
 	ldrh r3, [ip]
@@ -2765,8 +2840,8 @@ data_020021a4: @ 0x020021a4
 data_020021a8: @ 0x020021a8
 	.word 0x04000210
 
-	arm_func_start func_020021ac
-func_020021ac: @ 0x020021ac
+	arm_func_start OSi_EnterTimerCallback
+OSi_EnterTimerCallback: @ 0x020021ac
 	push {r4, lr}
 	mov r3, #0xc
 	.word 0xe0040390, 0xe59fc02c, 0xe2800003, 0xe3a03001
@@ -2775,8 +2850,8 @@ func_020021ac: @ 0x020021ac
 	.word 0xe8bd4010, 0xe12fff1e, 0x02240a0c, 0x02240a14
 	.word 0x02240a10
 
-	arm_func_start func_020021f8
-func_020021f8: @ 0x020021f8
+	arm_func_start OS_SetIrqFunction
+OS_SetIrqFunction: @ 0x020021f8
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, #0
 	ldr lr, data_02002280 @ =0x027e0000
@@ -2818,8 +2893,8 @@ data_02002280: @ 0x02002280
 data_02002284: @ 0x02002284
 	.word 0x022409dc
 
-	arm_func_start func_02002288
-func_02002288: @ 0x02002288
+	arm_func_start vct_finish_ssp
+vct_finish_ssp: @ 0x02002288
 	ldr r0, data_0200229c @ =0x027e1040
 	mov r1, #0
 	str r1, [r0, #4]
@@ -2834,8 +2909,8 @@ func_020022a0: @ 0x020022a0
 	bx r1
 	.word func_0200235c
 
-	arm_func_start func_020022ac
-func_020022ac: @ 0x020022ac
+	arm_func_start OS_GetLockID
+OS_GetLockID: @ 0x020022ac
 	ldr r3, data_020022fc @ =0x027fffb0
 	ldr r1, [r3]
 	clz r2, r1
@@ -2867,8 +2942,8 @@ func_02002304: @ 0x02002304
 	ldrh r0, [r0, #4]
 	bx lr
 
-	arm_func_start func_0200230c
-func_0200230c: @ 0x0200230c
+	arm_func_start OSi_FreeCartridgeBus
+OSi_FreeCartridgeBus: @ 0x0200230c
 	ldr r1, data_02002320 @ =0x04000204
 	ldrh r0, [r1]
 	orr r0, r0, #0x80
@@ -2877,8 +2952,8 @@ func_0200230c: @ 0x0200230c
 data_02002320: @ 0x02002320
 	.word 0x04000204
 
-	arm_func_start func_02002324
-func_02002324: @ 0x02002324
+	arm_func_start OSi_AllocateCartridgeBus
+OSi_AllocateCartridgeBus: @ 0x02002324
 	ldr r1, data_02002338 @ =0x04000204
 	ldrh r0, [r1]
 	bic r0, r0, #0x80
@@ -2895,11 +2970,11 @@ func_0200233c: @ 0x0200233c
 	mov r3, #1
 	bx ip
 data_02002350: @ 0x02002350
-	.word func_0200237c
+	.word OSi_DoTryLockByWord
 data_02002354: @ 0x02002354
 	.word 0x027fffe8
 data_02002358: @ 0x02002358
-	.word func_02002324
+	.word OSi_AllocateCartridgeBus
 
 	arm_func_start func_0200235c
 func_0200235c: @ 0x0200235c
@@ -2913,10 +2988,10 @@ data_02002370: @ 0x02002370
 data_02002374: @ 0x02002374
 	.word 0x027fffe8
 data_02002378: @ 0x02002378
-	.word func_0200230c
+	.word OSi_FreeCartridgeBus
 
-	arm_func_start func_0200237c
-func_0200237c: @ 0x0200237c
+	arm_func_start OSi_DoTryLockByWord
+OSi_DoTryLockByWord: @ 0x0200237c
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #4
 	movs r6, r3
@@ -2924,11 +2999,11 @@ func_0200237c: @ 0x0200237c
 	mov r8, r1
 	mov r7, r2
 	beq .L020023a4
-	bl func_02004284
+	bl OS_DisableInterrupts_IrqAndFiq
 	mov r5, r0
 	b .L020023ac
 .L020023a4:
-	bl func_02004258
+	bl OS_DisableInterrupts
 	mov r5, r0
 .L020023ac:
 	mov r0, sb
@@ -2945,11 +3020,11 @@ func_0200237c: @ 0x0200237c
 	cmp r6, #0
 	beq .L020023e4
 	mov r0, r5
-	bl func_02004298
+	bl OS_RestoreInterrupts_IrqAndFiq
 	b .L020023ec
 .L020023e4:
 	mov r0, r5
-	bl func_0200426c
+	bl OS_RestoreInterrupts
 .L020023ec:
 	mov r0, r4
 	add sp, sp, #4
@@ -2979,11 +3054,11 @@ func_0200240c: @ 0x0200240c
 	bxne lr
 	cmp r5, #0
 	beq .L0200244c
-	bl func_02004284
+	bl OS_DisableInterrupts_IrqAndFiq
 	mov r4, r0
 	b .L02002454
 .L0200244c:
-	bl func_02004258
+	bl OS_DisableInterrupts
 	mov r4, r0
 .L02002454:
 	mov r0, #0
@@ -2997,11 +3072,11 @@ func_0200240c: @ 0x0200240c
 	cmp r5, #0
 	beq .L02002484
 	mov r0, r4
-	bl func_02004298
+	bl OS_RestoreInterrupts_IrqAndFiq
 	b .L0200248c
 .L02002484:
 	mov r0, r4
-	bl func_0200426c
+	bl OS_RestoreInterrupts
 .L0200248c:
 	mov r0, #0
 	add sp, sp, #4
@@ -3023,26 +3098,26 @@ func_020024ac: @ 0x020024ac
 	mov r7, r1
 	mov r6, r2
 	mov r5, r3
-	bl func_0200237c
+	bl OSi_DoTryLockByWord
 	cmp r0, #0
 	pople {r4, r5, r6, r7, r8, lr}
 	bxle lr
 	mov r4, #0x400
 .L020024d4:
 	mov r0, r4
-	blx func_02000804
+	blx SVC_WaitByLoop
 	mov r0, r8
 	mov r1, r7
 	mov r2, r6
 	mov r3, r5
-	bl func_0200237c
+	bl OSi_DoTryLockByWord
 	cmp r0, #0
 	bgt .L020024d4
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
 
-	arm_func_start func_02002500
-func_02002500: @ 0x02002500
+	arm_func_start OS_InitLock
+OS_InitLock: @ 0x02002500
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r0, data_020025d8 @ =0x02240a3c
@@ -3065,7 +3140,7 @@ func_02002500: @ 0x02002500
 	mov r4, #0x400
 .L02002550:
 	mov r0, r4
-	blx func_02000804
+	blx SVC_WaitByLoop
 	ldrh r0, [r5, #6]
 	cmp r0, #0
 	bne .L02002550
@@ -3117,10 +3192,10 @@ func_020025f0: @ 0x020025f0
 	str r1, [r0, #0xb4]
 	bx lr
 
-	arm_func_start func_020025f8
-func_020025f8: @ 0x020025f8
+	arm_func_start OS_EnableScheduler
+OS_EnableScheduler: @ 0x020025f8
 	push {r4, lr}
-	bl func_02004258
+	bl OS_DisableInterrupts
 	ldr r1, data_0200262c @ =0x02240a44
 	mov r4, #0
 	ldr r3, [r1]
@@ -3128,17 +3203,17 @@ func_020025f8: @ 0x020025f8
 	subne r2, r3, #1
 	movne r4, r3
 	strne r2, [r1]
-	bl func_0200426c
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	pop {r4, lr}
 	bx lr
 data_0200262c: @ 0x0200262c
 	.word 0x02240a44
 
-	arm_func_start func_02002630
-func_02002630: @ 0x02002630
+	arm_func_start OS_DisableScheduler
+OS_DisableScheduler: @ 0x02002630
 	push {r4, lr}
-	bl func_02004258
+	bl OS_DisableInterrupts
 	ldr r2, data_02002664 @ =0x02240a44
 	mvn r1, #0
 	ldr r3, [r2]
@@ -3146,7 +3221,7 @@ func_02002630: @ 0x02002630
 	addlo r1, r3, #1
 	movlo r4, r3
 	strlo r1, [r2]
-	bl func_0200426c
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	pop {r4, lr}
 	bx lr
@@ -3157,21 +3232,21 @@ data_02002664: @ 0x02002664
 func_02002668: @ 0x02002668
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl func_02004244
+	bl OS_EnableInterrupts
 .L02002674:
-	bl func_02004524
+	bl OS_Halt
 	b .L02002674
 
-	arm_func_start func_0200267c
-func_0200267c: @ 0x0200267c
+	arm_func_start OS_SetSwitchThreadCallback
+OS_SetSwitchThreadCallback: @ 0x0200267c
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
-	bl func_02004258
+	bl OS_DisableInterrupts
 	ldr r1, data_020026ac @ =0x02240a58
 	ldr r4, [r1, #0xc]
 	str r5, [r1, #0xc]
-	bl func_0200426c
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	add sp, sp, #4
 	pop {r4, r5, lr}
@@ -3179,19 +3254,19 @@ func_0200267c: @ 0x0200267c
 data_020026ac: @ 0x020026ac
 	.word 0x02240a58
 
-	arm_func_start func_020026b0
-func_020026b0: @ 0x020026b0
+	arm_func_start OS_RescheduleThread
+OS_RescheduleThread: @ 0x020026b0
 	push {r4, lr}
-	bl func_02004258
+	bl OS_DisableInterrupts
 	mov r4, r0
-	bl func_02002ba8
+	bl OSi_RescheduleThread
 	mov r0, r4
-	bl func_0200426c
+	bl OS_RestoreInterrupts
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start func_020026d0
-func_020026d0: @ 0x020026d0
+	arm_func_start OS_SelectThread
+OS_SelectThread: @ 0x020026d0
 	ldr r0, data_020026f8 @ =0x02240a58
 	ldr r0, [r0, #8]
 	b .L020026e0
@@ -3207,28 +3282,28 @@ func_020026d0: @ 0x020026d0
 data_020026f8: @ 0x020026f8
 	.word 0x02240a58
 
-	arm_func_start func_020026fc
-func_020026fc: @ 0x020026fc
+	arm_func_start OS_WakeupThreadDirect
+OS_WakeupThreadDirect: @ 0x020026fc
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
-	bl func_02004258
+	bl OS_DisableInterrupts
 	mov r1, #1
 	mov r4, r0
 	str r1, [r5, #0x64]
-	bl func_02002ba8
+	bl OSi_RescheduleThread
 	mov r0, r4
-	bl func_0200426c
+	bl OS_RestoreInterrupts
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
 
-	arm_func_start func_02002730
-func_02002730: @ 0x02002730
+	arm_func_start OS_WakeupThread
+OS_WakeupThread: @ 0x02002730
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r5, r0
-	bl func_02004258
+	bl OS_DisableInterrupts
 	ldr r1, [r5]
 	mov r4, r0
 	cmp r1, #0
@@ -3239,7 +3314,7 @@ func_02002730: @ 0x02002730
 	mov r6, #0
 .L02002760:
 	mov r0, r5
-	bl func_02002dc8
+	bl OSi_RemoveLinkFromQueue
 	str r7, [r0, #0x64]
 	str r6, [r0, #0x78]
 	str r6, [r0, #0x80]
@@ -3253,19 +3328,19 @@ func_02002730: @ 0x02002730
 	str r0, [r5, #4]
 	ldr r0, [r5, #4]
 	str r0, [r5]
-	bl func_02002ba8
+	bl OSi_RescheduleThread
 .L0200279c:
 	mov r0, r4
-	bl func_0200426c
+	bl OS_RestoreInterrupts
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
 	bx lr
 
-	arm_func_start func_020027b0
-func_020027b0: @ 0x020027b0
+	arm_func_start OS_SleepThread
+OS_SleepThread: @ 0x020027b0
 	push {r4, r5, r6, lr}
 	mov r6, r0
-	bl func_02004258
+	bl OS_DisableInterrupts
 	ldr r1, data_02002800 @ =0x02240a50
 	mov r5, r0
 	ldr r0, [r1]
@@ -3275,49 +3350,49 @@ func_020027b0: @ 0x020027b0
 	mov r0, r6
 	mov r1, r4
 	str r6, [r4, #0x78]
-	bl func_02002dfc
+	bl OSi_InsertLinkToQueue
 .L020027e4:
 	mov r0, #0
 	str r0, [r4, #0x64]
-	bl func_02002ba8
+	bl OSi_RescheduleThread
 	mov r0, r5
-	bl func_0200426c
+	bl OS_RestoreInterrupts
 	pop {r4, r5, r6, lr}
 	bx lr
 data_02002800: @ 0x02002800
 	.word 0x02240a50
 
-	arm_func_start func_02002804
-func_02002804: @ 0x02002804
+	arm_func_start OSi_ExitThread_Destroy
+OSi_ExitThread_Destroy: @ 0x02002804
 	push {r4, lr}
 	ldr r0, data_02002860 @ =0x02240a50
 	ldr r0, [r0]
 	ldr r4, [r0]
-	bl func_02002630
+	bl OS_DisableScheduler
 	mov r0, r4
-	bl func_02002fa8
+	bl OSi_UnlockAllMutex
 	ldr r0, [r4, #0x78]
 	cmp r0, #0
 	beq .L02002834
 	mov r1, r4
-	bl func_02002d74
+	bl OSi_RemoveSpecifiedLinkFromQueue
 .L02002834:
 	mov r0, r4
-	bl func_02002c94
+	bl OSi_RemoveThreadFromList
 	mov r1, #2
 	add r0, r4, #0x9c
 	str r1, [r4, #0x64]
-	bl func_02002730
-	bl func_020025f8
-	bl func_020026b0
+	bl OS_WakeupThread
+	bl OS_EnableScheduler
+	bl OS_RescheduleThread
 	bl func_02004530
 	pop {r4, lr}
 	bx lr
 data_02002860: @ 0x02002860
 	.word 0x02240a50
 
-	arm_func_start func_02002864
-func_02002864: @ 0x02002864
+	arm_func_start OSi_ExitThread_Destroy2
+OSi_ExitThread_Destroy2: @ 0x02002864
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, data_020028a4 @ =0x02240a50
@@ -3329,17 +3404,17 @@ func_02002864: @ 0x02002864
 	mov r1, #0
 	str r1, [r3, #0xb4]
 	blx r2
-	bl func_02004258
+	bl OS_DisableInterrupts
 .L02002894:
-	bl func_02002804
+	bl OSi_ExitThread_Destroy
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
 data_020028a4: @ 0x020028a4
 	.word 0x02240a50
 
-	arm_func_start func_020028a8
-func_020028a8: @ 0x020028a8
+	arm_func_start OSi_ExitThread_ArgSpecified
+OSi_ExitThread_ArgSpecified: @ 0x020028a8
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r2, data_02002910 @ =0x02240a40
@@ -3349,7 +3424,7 @@ func_020028a8: @ 0x020028a8
 	cmp r2, #0
 	beq .L020028fc
 	ldr r1, data_02002914 @ =0x02002864
-	bl func_02002e8c
+	bl OS_InitContext
 	str r4, [r5, #4]
 	ldr r1, [r5]
 	mov r0, r5
@@ -3357,46 +3432,46 @@ func_020028a8: @ 0x020028a8
 	str r1, [r5]
 	mov r1, #1
 	str r1, [r5, #0x64]
-	bl func_02002f44
+	bl OS_LoadContext
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
 .L020028fc:
 	mov r0, r4
-	bl func_02002864
+	bl OSi_ExitThread_Destroy2
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
 data_02002910: @ 0x02002910
 	.word 0x02240a40
 data_02002914: @ 0x02002914
-	.word func_02002864
+	.word OSi_ExitThread_Destroy2
 
-	arm_func_start func_02002918
-func_02002918: @ 0x02002918
+	arm_func_start OS_ExitThread
+OS_ExitThread: @ 0x02002918
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl func_02004258
+	bl OS_DisableInterrupts
 	ldr r0, data_02002940 @ =0x02240a58
 	mov r1, #0
 	ldr r0, [r0, #4]
-	bl func_020028a8
+	bl OSi_ExitThread_ArgSpecified
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
 data_02002940: @ 0x02002940
 	.word 0x02240a58
 
-	arm_func_start func_02002944
-func_02002944: @ 0x02002944
+	arm_func_start OS_CreateThread
+OS_CreateThread: @ 0x02002944
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r5, r1
 	mov r7, r2
 	mov r6, r3
-	bl func_02004258
+	bl OS_DisableInterrupts
 	mov r4, r0
-	bl func_02002e74
+	bl OSi_GetUnusedThreadId
 	ldr r2, [sp, #0x1c]
 	mov r1, #0
 	str r2, [r8, #0x70]
@@ -3404,7 +3479,7 @@ func_02002944: @ 0x02002944
 	str r1, [r8, #0x64]
 	str r1, [r8, #0x74]
 	mov r0, r8
-	bl func_02002cdc
+	bl OSi_InsertThreadToList
 	mov r1, r5
 	str r6, [r8, #0x94]
 	ldr r0, [sp, #0x18]
@@ -3423,7 +3498,7 @@ func_02002944: @ 0x02002944
 	str ip, [r8, #0xa0]
 	ldr r3, [r8, #0xa0]
 	str r3, [r8, #0x9c]
-	bl func_02002e8c
+	bl OS_InitContext
 	str r7, [r8, #4]
 	add r1, r5, #4
 	ldr r2, data_02002a48 @ =0x02002918
@@ -3449,7 +3524,7 @@ func_02002944: @ 0x02002944
 	mov r0, r4
 	mov r1, #0
 	str r1, [r8, #0xb0]
-	bl func_0200426c
+	bl OS_RestoreInterrupts
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
 data_02002a40: @ 0x02002a40
@@ -3457,10 +3532,10 @@ data_02002a40: @ 0x02002a40
 data_02002a44: @ 0x02002a44
 	.word 0x7bf9dd5b
 data_02002a48: @ 0x02002a48
-	.word func_02002918
+	.word OS_ExitThread
 
-	arm_func_start func_02002a4c
-func_02002a4c: @ 0x02002a4c
+	arm_func_start OS_InitThread
+OS_InitThread: @ 0x02002a4c
 	push {r4, r5, r6, lr}
 	sub sp, sp, #8
 	ldr r3, data_02002b6c @ =0x02240a54
@@ -3515,7 +3590,7 @@ func_02002a4c: @ 0x02002a4c
 	strh r0, [r1]
 	strh r0, [r1, #2]
 	str r1, [r3]
-	bl func_0200267c
+	bl OS_SetSwitchThreadCallback
 	mov r2, #0xc8
 	str r2, [sp]
 	mov ip, #0x1f
@@ -3524,7 +3599,7 @@ func_02002a4c: @ 0x02002a4c
 	ldr r3, data_02002ba4 @ =0x02240cb0
 	mov r2, #0
 	str ip, [sp, #4]
-	bl func_02002944
+	bl OS_CreateThread
 	ldr r0, data_02002b9c @ =0x02240a68
 	mov r2, #0x20
 	mov r1, #1
@@ -3564,8 +3639,8 @@ data_02002ba0: @ 0x02002ba0
 data_02002ba4: @ 0x02002ba4
 	.word 0x02240cb0
 
-	arm_func_start func_02002ba8
-func_02002ba8: @ 0x02002ba8
+	arm_func_start OSi_RescheduleThread
+OSi_RescheduleThread: @ 0x02002ba8
 	push {r4, r5, r6, lr}
 	ldr r0, data_02002c84 @ =0x02240a44
 	ldr r0, [r0]
@@ -3576,7 +3651,7 @@ func_02002ba8: @ 0x02002ba8
 	ldrh r0, [r4, #2]
 	cmp r0, #0
 	bne .L02002bdc
-	bl func_020042bc
+	bl OS_GetProcMode
 	cmp r0, #0x12
 	bne .L02002bec
 .L02002bdc:
@@ -3588,7 +3663,7 @@ func_02002ba8: @ 0x02002ba8
 	ldr r0, data_02002c8c @ =0x02240a50
 	ldr r0, [r0]
 	ldr r6, [r0]
-	bl func_020026d0
+	bl OS_SelectThread
 	mov r5, r0
 	cmp r6, r5
 	popeq {r4, r5, r6, lr}
@@ -3600,7 +3675,7 @@ func_02002ba8: @ 0x02002ba8
 	cmp r0, #2
 	beq .L02002c38
 	mov r0, r6
-	bl func_02002ef8
+	bl OS_SaveContext
 	cmp r0, #0
 	popne {r4, r5, r6, lr}
 	bxne lr
@@ -3623,7 +3698,7 @@ func_02002ba8: @ 0x02002ba8
 	ldr r1, data_02002c88 @ =0x02240a58
 	mov r0, r5
 	str r5, [r1, #4]
-	bl func_02002f44
+	bl OS_LoadContext
 	pop {r4, r5, r6, lr}
 	bx lr
 data_02002c84: @ 0x02002c84
@@ -3635,8 +3710,8 @@ data_02002c8c: @ 0x02002c8c
 data_02002c90: @ 0x02002c90
 	.word 0x02240a4c
 
-	arm_func_start func_02002c94
-func_02002c94: @ 0x02002c94
+	arm_func_start OSi_RemoveThreadFromList
+OSi_RemoveThreadFromList: @ 0x02002c94
 	ldr r1, data_02002cd8 @ =0x02240a58
 	mov r2, #0
 	ldr r1, [r1, #8]
@@ -3660,8 +3735,8 @@ func_02002c94: @ 0x02002c94
 data_02002cd8: @ 0x02002cd8
 	.word 0x02240a58
 
-	arm_func_start func_02002cdc
-func_02002cdc: @ 0x02002cdc
+	arm_func_start OSi_InsertThreadToList
+OSi_InsertThreadToList: @ 0x02002cdc
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, data_02002d40 @ =0x02240a58
@@ -3693,8 +3768,8 @@ func_02002cdc: @ 0x02002cdc
 data_02002d40: @ 0x02002d40
 	.word 0x02240a58
 
-	arm_func_start func_02002d44
-func_02002d44: @ 0x02002d44
+	arm_func_start OSi_RemoveMutexLinkFromQueue
+OSi_RemoveMutexLinkFromQueue: @ 0x02002d44
 	ldr r2, [r0]
 	cmp r2, #0
 	beq .L02002d6c
@@ -3709,8 +3784,8 @@ func_02002d44: @ 0x02002d44
 	mov r0, r2
 	bx lr
 
-	arm_func_start func_02002d74
-func_02002d74: @ 0x02002d74
+	arm_func_start OSi_RemoveSpecifiedLinkFromQueue
+OSi_RemoveSpecifiedLinkFromQueue: @ 0x02002d74
 	ldr r2, [r0]
 	mov ip, r2
 	cmp r2, #0
@@ -3736,8 +3811,8 @@ func_02002d74: @ 0x02002d74
 	mov r0, ip
 	bx lr
 
-	arm_func_start func_02002dc8
-func_02002dc8: @ 0x02002dc8
+	arm_func_start OSi_RemoveLinkFromQueue
+OSi_RemoveLinkFromQueue: @ 0x02002dc8
 	ldr r2, [r0]
 	cmp r2, #0
 	beq .L02002df4
@@ -3753,8 +3828,8 @@ func_02002dc8: @ 0x02002dc8
 	mov r0, r2
 	bx lr
 
-	arm_func_start func_02002dfc
-func_02002dfc: @ 0x02002dfc
+	arm_func_start OSi_InsertLinkToQueue
+OSi_InsertLinkToQueue: @ 0x02002dfc
 	ldr ip, [r0]
 	b .L02002e10
 .L02002e04:
@@ -3790,8 +3865,8 @@ func_02002dfc: @ 0x02002dfc
 	str r1, [ip, #0x7c]
 	bx lr
 
-	arm_func_start func_02002e74
-func_02002e74: @ 0x02002e74
+	arm_func_start OSi_GetUnusedThreadId
+OSi_GetUnusedThreadId: @ 0x02002e74
 	ldr r1, data_02002e88 @ =0x02240a48
 	ldr r0, [r1]
 	add r0, r0, #1
@@ -3800,8 +3875,8 @@ func_02002e74: @ 0x02002e74
 data_02002e88: @ 0x02002e88
 	.word 0x02240a48
 
-	arm_func_start func_02002e8c
-func_02002e8c: @ 0x02002e8c
+	arm_func_start OS_InitContext
+OS_InitContext: @ 0x02002e8c
 	add r1, r1, #4
 	str r1, [r0, #0x40]
 	str r2, [r0, #0x44]
@@ -3830,8 +3905,8 @@ func_02002e8c: @ 0x02002e8c
 	str r1, [r0, #0x3c]
 	bx lr
 
-	arm_func_start func_02002ef8
-func_02002ef8: @ 0x02002ef8
+	arm_func_start OS_SaveContext
+OS_SaveContext: @ 0x02002ef8
 	push {r0, lr}
 	add r0, r0, #0x48
 	ldr r1, data_02002f40 @ =0x020058c0
@@ -3851,10 +3926,10 @@ func_02002ef8: @ 0x02002ef8
 	mov r0, #0
 	bx lr
 data_02002f40: @ 0x02002f40
-	.word func_020058c0
+	.word CP_SaveContext
 
-	arm_func_start func_02002f44
-func_02002f44: @ 0x02002f44
+	arm_func_start OS_LoadContext
+OS_LoadContext: @ 0x02002f44
 	push {r0, lr}
 	add r0, r0, #0x48
 	ldr r1, data_02002f84 @ =0x02005900
@@ -3872,7 +3947,7 @@ func_02002f44: @ 0x02002f44
 	mov r0, r0
 	subs pc, lr, #4
 data_02002f84: @ 0x02002f84
-	.word func_02005900
+	.word CPi_RestoreContext
 
 	arm_func_start func_02002f88
 func_02002f88: @ 0x02002f88
@@ -3890,8 +3965,8 @@ func_02002fa0: @ 0x02002fa0
 	mov r0, #0
 	bx lr
 
-	arm_func_start func_02002fa8
-func_02002fa8: @ 0x02002fa8
+	arm_func_start OSi_UnlockAllMutex
+OSi_UnlockAllMutex: @ 0x02002fa8
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	ldr r0, [r6, #0x88]
@@ -3902,18 +3977,18 @@ func_02002fa8: @ 0x02002fa8
 	mov r4, #0
 .L02002fc8:
 	mov r0, r5
-	bl func_02002d44
+	bl OSi_RemoveMutexLinkFromQueue
 	str r4, [r0, #0xc]
 	str r4, [r0, #8]
-	bl func_02002730
+	bl OS_WakeupThread
 	ldr r0, [r6, #0x88]
 	cmp r0, #0
 	bne .L02002fc8
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start func_02002ff0
-func_02002ff0: @ 0x02002ff0
+	arm_func_start OS_InitMutex
+OS_InitMutex: @ 0x02002ff0
 	mov r2, #0
 	str r2, [r0, #4]
 	ldr r1, [r0, #4]
@@ -3922,8 +3997,8 @@ func_02002ff0: @ 0x02002ff0
 	str r2, [r0, #0xc]
 	bx lr
 
-	arm_func_start func_0200300c
-func_0200300c: @ 0x0200300c
+	arm_func_start DC_FlushAll
+DC_FlushAll: @ 0x0200300c
 	mov ip, #0
 	mov r1, #0
 .L02003014:
@@ -3940,8 +4015,8 @@ func_0200300c: @ 0x0200300c
 	bne .L02003014
 	bx lr
 
-	arm_func_start func_02003040
-func_02003040: @ 0x02003040
+	arm_func_start DC_InvalidateRange
+DC_InvalidateRange: @ 0x02003040
 	add r1, r1, r0
 	bic r0, r0, #0x1f
 .L02003048:
@@ -3951,8 +4026,8 @@ func_02003040: @ 0x02003040
 	blt .L02003048
 	bx lr
 
-	arm_func_start func_0200305c
-func_0200305c: @ 0x0200305c
+	arm_func_start DC_StoreRange
+DC_StoreRange: @ 0x0200305c
 	add r1, r1, r0
 	bic r0, r0, #0x1f
 .L02003064:
@@ -3962,8 +4037,8 @@ func_0200305c: @ 0x0200305c
 	blt .L02003064
 	bx lr
 
-	arm_func_start func_02003078
-func_02003078: @ 0x02003078
+	arm_func_start DC_FlushRange
+DC_FlushRange: @ 0x02003078
 	mov ip, #0
 	add r1, r1, r0
 	bic r0, r0, #0x1f
@@ -3979,43 +4054,43 @@ func_02003078: @ 0x02003078
 func_0200309c: @ 0x0200309c
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl func_020033d8
+	bl OS_InitArena
 	bl func_0200553c
-	bl func_02002500
-	bl func_02003358
-	bl func_02002288
-	bl func_02002090
-	bl func_02003afc
-	bl func_02004a48
-	bl func_020041d4
-	bl func_020044f0
-	bl func_02002a4c
-	bl func_020043f8
-	bl func_02007104
-	bl func_02006574
-	bl func_020062a8
+	bl OS_InitLock
+	bl OS_InitArenaEx
+	bl vct_finish_ssp
+	bl OS_SetIrqStackChecker
+	bl OS_InitException
+	bl MI_Init
+	bl OS_InitVAlarm
+	bl OSi_InitVramExclusive
+	bl OS_InitThread
+	bl OS_InitReset
+	bl CTRDG_Init
+	bl CARD_Init
+	bl PM_Init
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start func_020030ec
-func_020030ec: @ 0x020030ec
+	arm_func_start OS_SetArenaLo
+OS_SetArenaLo: @ 0x020030ec
 	lsl r0, r0, #2
 	add r0, r0, #0x2700000
 	add r0, r0, #0xff000
 	str r1, [r0, #0xda0]
 	bx lr
 
-	arm_func_start func_02003100
-func_02003100: @ 0x02003100
+	arm_func_start OS_SetArenaHi
+OS_SetArenaHi: @ 0x02003100
 	lsl r0, r0, #2
 	add r0, r0, #0x2700000
 	add r0, r0, #0xff000
 	str r1, [r0, #0xdc4]
 	bx lr
 
-	arm_func_start func_02003114
-func_02003114: @ 0x02003114
+	arm_func_start OS_GetInitArenaLo
+OS_GetInitArenaLo: @ 0x02003114
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	cmp r0, #6
@@ -4189,36 +4264,36 @@ data_02003328: @ 0x02003328
 data_0200332c: @ 0x0200332c
 	.word 0x037f8000
 
-	arm_func_start func_02003330
-func_02003330: @ 0x02003330
+	arm_func_start OS_GetArenaLo
+OS_GetArenaLo: @ 0x02003330
 	lsl r0, r0, #2
 	add r0, r0, #0x2700000
 	add r0, r0, #0xff000
 	ldr r0, [r0, #0xda0]
 	bx lr
 
-	arm_func_start func_02003344
-func_02003344: @ 0x02003344
+	arm_func_start OS_GetArenaHi
+OS_GetArenaHi: @ 0x02003344
 	lsl r0, r0, #2
 	add r0, r0, #0x2700000
 	add r0, r0, #0xff000
 	ldr r0, [r0, #0xdc4]
 	bx lr
 
-	arm_func_start func_02003358
-func_02003358: @ 0x02003358
+	arm_func_start OS_InitArenaEx
+OS_InitArenaEx: @ 0x02003358
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #2
 	bl func_02003200
 	mov r1, r0
 	mov r0, #2
-	bl func_02003100
+	bl OS_SetArenaHi
 	mov r0, #2
-	bl func_02003114
+	bl OS_GetInitArenaLo
 	mov r1, r0
 	mov r0, #2
-	bl func_020030ec
+	bl OS_SetArenaLo
 	ldr r0, data_020033cc @ =0x02240cb4
 	ldr r0, [r0]
 	cmp r0, #0
@@ -4244,8 +4319,8 @@ data_020033d0: @ 0x020033d0
 data_020033d4: @ 0x020033d4
 	.word 0x023e0021
 
-	arm_func_start func_020033d8
-func_020033d8: @ 0x020033d8
+	arm_func_start OS_InitArena
+OS_InitArena: @ 0x020033d8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, data_020034ec @ =0x02240cb0
@@ -4260,58 +4335,58 @@ func_020033d8: @ 0x020033d8
 	bl func_02003200
 	mov r1, r0
 	mov r0, #0
-	bl func_02003100
+	bl OS_SetArenaHi
 	mov r0, #0
-	bl func_02003114
+	bl OS_GetInitArenaLo
 	mov r1, r0
 	mov r0, #0
-	bl func_020030ec
+	bl OS_SetArenaLo
 	mov r0, #2
 	mov r1, #0
-	bl func_020030ec
+	bl OS_SetArenaLo
 	mov r0, #2
 	mov r1, #0
-	bl func_02003100
+	bl OS_SetArenaHi
 	mov r0, #3
 	bl func_02003200
 	mov r1, r0
 	mov r0, #3
-	bl func_02003100
+	bl OS_SetArenaHi
 	mov r0, #3
-	bl func_02003114
+	bl OS_GetInitArenaLo
 	mov r1, r0
 	mov r0, #3
-	bl func_020030ec
+	bl OS_SetArenaLo
 	mov r0, #4
 	bl func_02003200
 	mov r1, r0
 	mov r0, #4
-	bl func_02003100
+	bl OS_SetArenaHi
 	mov r0, #4
-	bl func_02003114
+	bl OS_GetInitArenaLo
 	mov r1, r0
 	mov r0, #4
-	bl func_020030ec
+	bl OS_SetArenaLo
 	mov r0, #5
 	bl func_02003200
 	mov r1, r0
 	mov r0, #5
-	bl func_02003100
+	bl OS_SetArenaHi
 	mov r0, #5
-	bl func_02003114
+	bl OS_GetInitArenaLo
 	mov r1, r0
 	mov r0, #5
-	bl func_020030ec
+	bl OS_SetArenaLo
 	mov r0, #6
 	bl func_02003200
 	mov r1, r0
 	mov r0, #6
-	bl func_02003100
+	bl OS_SetArenaHi
 	mov r0, #6
-	bl func_02003114
+	bl OS_GetInitArenaLo
 	mov r1, r0
 	mov r0, #6
-	bl func_020030ec
+	bl OS_SetArenaLo
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -4324,7 +4399,7 @@ func_020034f0: @ 0x020034f0
 	mov r4, r0
 	mov r6, r1
 	mov r5, r2
-	bl func_02004258
+	bl OS_DisableInterrupts
 	ldr r2, data_0200358c @ =0x02240cb8
 	add r1, r6, #0x1f
 	ldr r2, [r2, r4, lsl #2]
@@ -4348,7 +4423,7 @@ func_020034f0: @ 0x020034f0
 	str r1, [r6, #8]
 	str r6, [ip, #4]
 	str r2, [ip, #8]
-	bl func_0200426c
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	pop {r4, r5, r6, lr}
 	bx lr
@@ -4358,7 +4433,7 @@ func_020034f0: @ 0x020034f0
 	add ip, ip, #0xc
 	blt .L0200352c
 .L0200357c:
-	bl func_0200426c
+	bl OS_RestoreInterrupts
 	mvn r0, #0
 	pop {r4, r5, r6, lr}
 	bx lr
@@ -4373,7 +4448,7 @@ func_02003590: @ 0x02003590
 	mov r6, r1
 	mov r5, r2
 	mov r4, r3
-	bl func_02004258
+	bl OS_DisableInterrupts
 	ldr r2, data_02003648 @ =0x02240cb8
 	mov r1, #0xc
 	str r6, [r2, r7, lsl #2]
@@ -4398,12 +4473,12 @@ func_0200364c: @ 0x0200364c
 	sub sp, sp, #4
 	mov r4, r0
 	mov r5, r1
-	bl func_02004258
+	bl OS_DisableInterrupts
 	ldr r1, data_02003684 @ =0x02240cb8
 	ldr r1, [r1, r4, lsl #2]
 	ldr r4, [r1]
 	str r5, [r1]
-	bl func_0200426c
+	bl OS_RestoreInterrupts
 	mov r0, r4
 	add sp, sp, #4
 	pop {r4, r5, lr}
@@ -4427,20 +4502,20 @@ func_020036b2: @ 0x020036b2
 	.word 0xeb0002df, 0xe28dd004, 0xe8bd40f0, 0xe12fff1e
 	.word 0x02240cb8
 
-	arm_func_start func_020036fc
-func_020036fc: @ 0x020036fc
+	arm_func_start OS_AllocFromHeap
+OS_AllocFromHeap: @ 0x020036fc
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r6, r0
 	mov r5, r1
 	mov r7, r2
-	bl func_02004258
+	bl OS_DisableInterrupts
 	ldr r1, data_02003824 @ =0x02240cb8
 	mov r4, r0
 	ldr r1, [r1, r6, lsl #2]
 	cmp r1, #0
 	bne .L0200373c
-	bl func_0200426c
+	bl OS_RestoreInterrupts
 	add sp, sp, #4
 	mov r0, #0
 	pop {r4, r5, r6, r7, lr}
@@ -4467,8 +4542,8 @@ func_020036fc: @ 0x020036fc
 data_02003824: @ 0x02003824
 	.word 0x02240cb8
 
-	arm_func_start func_02003828
-func_02003828: @ 0x02003828
+	arm_func_start DLInsert
+DLInsert: @ 0x02003828
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov ip, r0
@@ -4529,22 +4604,22 @@ func_02003828: @ 0x02003828
 	.word 0xe5812000, 0xe3500000, 0x15801000, 0xe1a00001
 	.word 0xe12fff1e
 
-	arm_func_start func_02003934
-func_02003934: @ 0x02003934
+	arm_func_start OS_EnableProtectionUnit
+OS_EnableProtectionUnit: @ 0x02003934
 	mrc p15, #0, r0, c1, c0, #0
 	orr r0, r0, #1
 	mcr p15, #0, r0, c1, c0, #0
 	bx lr
 
-	arm_func_start func_02003944
-func_02003944: @ 0x02003944
+	arm_func_start OS_DisableProtectionUnit
+OS_DisableProtectionUnit: @ 0x02003944
 	mrc p15, #0, r0, c1, c0, #0
 	bic r0, r0, #1
 	mcr p15, #0, r0, c1, c0, #0
 	bx lr
 
-	arm_func_start func_02003954
-func_02003954: @ 0x02003954
+	arm_func_start OS_SetDPermissionsForProtectionRegion
+OS_SetDPermissionsForProtectionRegion: @ 0x02003954
 	mrc p15, #0, r2, c5, c0, #2
 	bic r2, r2, r0
 	orr r2, r2, r1
@@ -4561,8 +4636,8 @@ func_02003970: @ 0x02003970
 	mcr p15, #0, r0, c6, c2, #0
 	bx lr
 
-	arm_func_start func_02003978
-func_02003978: @ 0x02003978
+	arm_func_start OSi_ExceptionHandler
+OSi_ExceptionHandler: @ 0x02003978
 	ldr ip, data_020039e4 @ =0x02240ce4
 	ldr ip, [ip]
 	cmp ip, #0
@@ -4576,12 +4651,12 @@ func_02003978: @ 0x02003978
 	and r1, r1, #0x1f
 	teq r1, #0x17
 	bne .L020039b4
-	bl func_020039ec
+	bl OSi_GetAndDisplayContext
 	b .L020039c0
 .L020039b4:
 	teq r1, #0x1b
 	bne .L020039c0
-	bl func_020039ec
+	bl OSi_GetAndDisplayContext
 .L020039c0:
 	ldr ip, data_020039e4 @ =0x02240ce4
 	ldr ip, [ip]
@@ -4597,16 +4672,16 @@ data_020039e4: @ 0x020039e4
 data_020039e8: @ 0x020039e8
 	.word data_02000000
 
-	arm_func_start func_020039ec
-func_020039ec: @ 0x020039ec
+	arm_func_start OSi_GetAndDisplayContext
+OSi_GetAndDisplayContext: @ 0x020039ec
 	push {r0, lr}
-	bl func_02003a00
-	bl func_02003a90
+	bl OSi_SetExContext
+	bl OSi_DisplayExContext
 	pop {r0, lr}
 	bx lr
 
-	arm_func_start func_02003a00
-func_02003a00: @ 0x02003a00
+	arm_func_start OSi_SetExContext
+OSi_SetExContext: @ 0x02003a00
 	ldr r1, data_02003a8c @ =0x02240ce8
 	mrs r2, apsr
 	str r2, [r1, #0x74]
@@ -4645,8 +4720,8 @@ func_02003a00: @ 0x02003a00
 data_02003a8c: @ 0x02003a8c
 	.word 0x02240ce8
 
-	arm_func_start func_02003a90
-func_02003a90: @ 0x02003a90
+	arm_func_start OSi_DisplayExContext
+OSi_DisplayExContext: @ 0x02003a90
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, data_02003aec @ =0x02240cdc
@@ -4659,14 +4734,14 @@ func_02003a90: @ 0x02003a90
 	ldr r1, data_02003af0 @ =0x0000009f
 	msr cpsr_fsxc, r1
 	mov sp, r0
-	bl func_02003934
+	bl OS_EnableProtectionUnit
 	ldr r1, data_02003af4 @ =0x02240ce0
 	ldr r0, data_02003aec @ =0x02240cdc
 	ldr r1, [r1]
 	ldr r2, [r0]
 	ldr r0, data_02003af8 @ =0x02240ce8
 	blx r2
-	bl func_02003944
+	bl OS_DisableProtectionUnit
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -4679,8 +4754,8 @@ data_02003af4: @ 0x02003af4
 data_02003af8: @ 0x02003af8
 	.word 0x02240ce8
 
-	arm_func_start func_02003afc
-func_02003afc: @ 0x02003afc
+	arm_func_start OS_InitException
+OS_InitException: @ 0x02003afc
 	ldr r0, data_02003b58 @ =0x027ffd9c
 	ldr r1, [r0]
 	cmp r1, #0x2600000
@@ -4711,14 +4786,14 @@ data_02003b58: @ 0x02003b58
 data_02003b5c: @ 0x02003b5c
 	.word 0x02240ce4
 data_02003b60: @ 0x02003b60
-	.word func_02003978
+	.word OSi_ExceptionHandler
 data_02003b64: @ 0x02003b64
 	.word 0x027e3000
 data_02003b68: @ 0x02003b68
 	.word 0x02240cdc
 
-	arm_func_start func_02003b6c
-func_02003b6c: @ 0x02003b6c
+	arm_func_start OSi_SetTimerReserved
+OSi_SetTimerReserved: @ 0x02003b6c
 	ldr r1, data_02003b84 @ =0x02240d68
 	mov r2, #1
 	ldrh r3, [r1]
@@ -4728,11 +4803,11 @@ func_02003b6c: @ 0x02003b6c
 data_02003b84: @ 0x02003b84
 	.word 0x02240d68
 
-	arm_func_start func_02003b88
-func_02003b88: @ 0x02003b88
+	arm_func_start OS_GetTick
+OS_GetTick: @ 0x02003b88
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
-	bl func_02004258
+	bl OS_DisableInterrupts
 	ldr r1, data_02003c28 @ =0x04000100
 	ldr r3, data_02003c2c @ =0x02240d74
 	ldrh ip, [r1]
@@ -4760,7 +4835,7 @@ func_02003b88: @ 0x02003b88
 	str r3, [sp, #4]
 	str r1, [sp, #8]
 .L02003bfc:
-	bl func_0200426c
+	bl OS_RestoreInterrupts
 	ldr r2, [sp, #4]
 	ldr r1, [sp, #8]
 	ldrh r0, [sp]
@@ -4780,8 +4855,8 @@ data_02003c30: @ 0x02003c30
 data_02003c34: @ 0x02003c34
 	.word 0x04000214
 
-	arm_func_start func_02003c38
-func_02003c38: @ 0x02003c38
+	arm_func_start OSi_CountUpTick
+OSi_CountUpTick: @ 0x02003c38
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r2, data_02003cac @ =0x02240d74
@@ -4808,7 +4883,7 @@ func_02003c38: @ 0x02003c38
 	mov r0, #0
 	ldr r1, data_02003cbc @ =0x02003c38
 	mov r2, r0
-	bl func_020021ac
+	bl OSi_EnterTimerCallback
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -4821,10 +4896,10 @@ data_02003cb4: @ 0x02003cb4
 data_02003cb8: @ 0x02003cb8
 	.word 0x04000100
 data_02003cbc: @ 0x02003cbc
-	.word func_02003c38
+	.word OSi_CountUpTick
 
-	arm_func_start func_02003cc0
-func_02003cc0: @ 0x02003cc0
+	arm_func_start OS_InitTick
+OS_InitTick: @ 0x02003cc0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, data_02003d44 @ =0x02240d6c
@@ -4836,7 +4911,7 @@ func_02003cc0: @ 0x02003cc0
 	mov r2, #1
 	mov r0, #0
 	strh r2, [r1]
-	bl func_02003b6c
+	bl OSi_SetTimerReserved
 	ldr r0, data_02003d48 @ =0x02240d74
 	mov r2, #0
 	str r2, [r0]
@@ -4849,9 +4924,9 @@ func_02003cc0: @ 0x02003cc0
 	mov r2, #0xc1
 	mov r0, #8
 	strh r2, [r3]
-	bl func_020021f8
+	bl OS_SetIrqFunction
 	mov r0, #8
-	bl func_02002140
+	bl OS_EnableIrqMask
 	ldr r0, data_02003d58 @ =0x02240d70
 	mov r1, #0
 	str r1, [r0]
@@ -4867,32 +4942,32 @@ data_02003d4c: @ 0x02003d4c
 data_02003d50: @ 0x02003d50
 	.word 0x04000100
 data_02003d54: @ 0x02003d54
-	.word func_02003c38
+	.word OSi_CountUpTick
 data_02003d58: @ 0x02003d58
 	.word 0x02240d70
 
-	arm_func_start func_02003d5c
-func_02003d5c: @ 0x02003d5c
+	arm_func_start OSi_AlarmHandler
+OSi_AlarmHandler: @ 0x02003d5c
 	push {r0, lr}
-	bl func_02003d6c
+	bl OSi_ArrangeTimer
 	pop {r0, lr}
 	bx lr
 
-	arm_func_start func_02003d6c
-func_02003d6c: @ 0x02003d6c
+	arm_func_start OSi_ArrangeTimer
+OSi_ArrangeTimer: @ 0x02003d6c
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r1, data_02003e78 @ =0x04000106
 	mov r2, #0
 	mov r0, #0x10
 	strh r2, [r1]
-	bl func_020020f8
+	bl OS_DisableIrqMask
 	ldr r0, data_02003e7c @ =0x027e0000
 	add r0, r0, #0x3000
 	ldr r1, [r0, #0xff8]
 	orr r1, r1, #0x10
 	str r1, [r0, #0xff8]
-	bl func_02003b88
+	bl OS_GetTick
 	ldr r2, data_02003e80 @ =0x02240d80
 	ldr r4, [r2]
 	cmp r4, #0
@@ -4905,7 +4980,7 @@ func_02003d6c: @ 0x02003d6c
 	cmpeq r0, ip
 	bhs .L02003de0
 	mov r0, r4
-	bl func_02004138
+	bl OSi_SetTimer
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
@@ -4938,7 +5013,7 @@ func_02003d6c: @ 0x02003d6c
 	mov r0, r4
 	mov r2, r1
 	str r5, [r4]
-	bl func_02003f90
+	bl OSi_InsertAlarm
 .L02003e50:
 	ldr r0, data_02003e80 @ =0x02240d80
 	ldr r0, [r0]
@@ -4946,7 +5021,7 @@ func_02003d6c: @ 0x02003d6c
 	addeq sp, sp, #4
 	popeq {r4, r5, lr}
 	bxeq lr
-	bl func_02004138
+	bl OSi_SetTimer
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
@@ -4957,17 +5032,17 @@ data_02003e7c: @ 0x02003e7c
 data_02003e80: @ 0x02003e80
 	.word 0x02240d80
 
-	arm_func_start func_02003e84
-func_02003e84: @ 0x02003e84
+	arm_func_start OS_CancelAlarm
+OS_CancelAlarm: @ 0x02003e84
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
-	bl func_02004258
+	bl OS_DisableInterrupts
 	ldr r1, [r5]
 	mov r4, r0
 	cmp r1, #0
 	bne .L02003eb4
-	bl func_0200426c
+	bl OS_RestoreInterrupts
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
@@ -4987,14 +5062,14 @@ func_02003e84: @ 0x02003e84
 	cmp r0, #0
 	str r0, [r1]
 	beq .L02003ef4
-	bl func_02004138
+	bl OSi_SetTimer
 .L02003ef4:
 	mov r1, #0
 	str r1, [r5]
 	str r1, [r5, #0x1c]
 	mov r0, r4
 	str r1, [r5, #0x20]
-	bl func_0200426c
+	bl OS_RestoreInterrupts
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
@@ -5016,7 +5091,7 @@ func_02003f1c: @ 0x02003f1c
 .L02003f44:
 	bl func_02004530
 .L02003f48:
-	bl func_02004258
+	bl OS_DisableInterrupts
 	str r6, [r4, #0x1c]
 	str r5, [r4, #0x20]
 	str r8, [r4, #0x24]
@@ -5029,14 +5104,14 @@ func_02003f1c: @ 0x02003f1c
 	mov r0, r4
 	mov r2, r1
 	str r3, [r4, #4]
-	bl func_02003f90
+	bl OSi_InsertAlarm
 	mov r0, r5
-	bl func_0200426c
+	bl OS_RestoreInterrupts
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
 
-	arm_func_start func_02003f90
-func_02003f90: @ 0x02003f90
+	arm_func_start OSi_InsertAlarm
+OSi_InsertAlarm: @ 0x02003f90
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	ldr r4, [r8, #0x1c]
@@ -5047,7 +5122,7 @@ func_02003f90: @ 0x02003f90
 	mov r6, r2
 	cmpeq r4, r0
 	beq .L0200400c
-	bl func_02003b88
+	bl OS_GetTick
 	ldr r6, [r8, #0x28]
 	ldr r7, [r8, #0x24]
 	cmp r6, r1
@@ -5093,7 +5168,7 @@ func_02003f90: @ 0x02003f90
 	ldr r1, data_020040cc @ =0x02240d80
 	mov r0, r8
 	str r8, [r1]
-	bl func_02004138
+	bl OSi_SetTimer
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
 .L02004080:
@@ -5114,7 +5189,7 @@ func_02003f90: @ 0x02003f90
 	mov r0, r8
 	str r8, [r1, #4]
 	str r8, [r1]
-	bl func_02004138
+	bl OSi_SetTimer
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
 data_020040cc: @ 0x020040cc

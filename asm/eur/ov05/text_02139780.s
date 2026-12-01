@@ -9,7 +9,7 @@ ov05_func_02139780: @ 0x02139780
 	adds r4, r1, #0
 	movs r1, #0
 	movs r2, #0x94
-	blx func_020762e8
+	blx MI_CpuFill8
 	ldr r3, [r4]
 	ldr r5, [r4, #4]
 	movs r2, #0
@@ -50,7 +50,7 @@ ov05_func_02139780: @ 0x02139780
 	adds r1, r7, #0
 	adds r1, #0x15
 	movs r2, #4
-	blx func_0207637c
+	blx MI_CpuCopy8
 	ldr r0, ov05_data_02139940 @ =0x027ffe10
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -61,7 +61,7 @@ ov05_func_02139780: @ 0x02139780
 	adds r1, r7, #0
 	adds r1, #0x1a
 	movs r2, #2
-	blx func_0207637c
+	blx MI_CpuCopy8
 	movs r0, #0x30
 	strb r0, [r7, #0x1d]
 	add r0, sp, #0x18
@@ -102,7 +102,7 @@ ov05_func_02139780: @ 0x02139780
 	adds r1, r7, #0
 	adds r1, #0x7e
 	movs r2, #0x14
-	blx func_0207637c
+	blx MI_CpuCopy8
 	add r3, sp, #0x3c
 	ldrb r0, [r3, #3]
 	str r0, [sp]
@@ -141,16 +141,16 @@ ov05_func_02139780: @ 0x02139780
 	ldr r2, ov05_data_0213994c @ =0x02146314
 	ldr r3, [sp, #0x20]
 	bl func_02073ea0
-	blx func_01fffa68
+	blx OS_DisableInterrupts
 	str r0, [sp, #0x14]
 	bl func_0206bf0c
 	adds r6, r0, #0
 	movs r1, #6
-	blx func_02075210
+	blx DC_InvalidateRange
 	cmp r6, #0
 	bne .Lov05_021398c8
 	ldr r0, [sp, #0x14]
-	blx func_01fffa7c
+	blx OS_RestoreInterrupts
 	movs r0, #0
 	add sp, #0x8c
 	pop {r4, r5, r6, r7, pc}
@@ -178,11 +178,11 @@ ov05_func_02139780: @ 0x02139780
 	bl func_0206beb8
 	adds r4, r0, #0
 	movs r1, #0x20
-	blx func_02075210
+	blx DC_InvalidateRange
 	cmp r4, #0
 	bne .Lov05_02139910
 	ldr r0, [sp, #0x14]
-	blx func_01fffa7c
+	blx OS_RestoreInterrupts
 	movs r0, #0
 	add sp, #0x8c
 	pop {r4, r5, r6, r7, pc}
@@ -195,9 +195,9 @@ ov05_func_02139780: @ 0x02139780
 	adds r7, #0x4e
 	adds r1, r7, #0
 	movs r2, #0x20
-	blx func_0207637c
+	blx MI_CpuCopy8
 	ldr r0, [sp, #0x14]
-	blx func_01fffa7c
+	blx OS_RestoreInterrupts
 	movs r0, #1
 	add sp, #0x8c
 	pop {r4, r5, r6, r7, pc}
@@ -386,7 +386,7 @@ ov05_func_02139a64: @ 0x02139a64
 	movs r1, #0
 	str r1, [sp, #0x20]
 	ldr r2, ov05_data_02139c18 @ =0x00000100
-	blx func_020762e8
+	blx MI_CpuFill8
 	ldr r1, ov05_data_02139c1c @ =0x00001a04
 	ldr r0, [sp]
 	ldr r4, [r0, r1]
@@ -887,7 +887,7 @@ ov05_func_02139e18: @ 0x02139e18
 	ldr r0, [r5]
 	adds r1, r4, #0
 	ldr r2, [r5, #0xc]
-	blx func_0207637c
+	blx MI_CpuCopy8
 	ldr r0, ov05_data_02139e8c @ =0x02146474
 	ldr r1, [r5]
 	movs r2, #0
@@ -938,7 +938,7 @@ ov05_func_02139e90: @ 0x02139e90
 	adds r0, r4, #0
 	movs r1, #0
 	movs r2, #0x10
-	blx func_020762e8
+	blx MI_CpuFill8
 	pop {r4, pc}
 ov05_data_02139eb0: @ 0x02139eb0
 	.word 0x00001014
@@ -1340,7 +1340,7 @@ ov05_func_0213a15c: @ 0x0213a15c
 	adds r0, r5, #0
 	movs r1, #0
 	ldr r2, ov05_data_0213a1e0 @ =0x00001c10
-	blx func_020762e8
+	blx MI_CpuFill8
 .Lov05_0213a1ba:
 	add sp, #4
 	pop {r4, r5, pc}
@@ -1406,7 +1406,7 @@ ov05_func_0213a1e4: @ 0x0213a1e4
 	adds r0, r4, #0
 	movs r1, #0
 	ldr r2, ov05_data_0213a3f8 @ =0x00000830
-	blx func_020762e8
+	blx MI_CpuFill8
 	ldr r1, ov05_data_0213a3fc @ =0x02139efd
 	ldr r0, ov05_data_0213a400 @ =0x00000810
 	str r1, [r4, r0]
@@ -1508,7 +1508,7 @@ ov05_func_0213a1e4: @ 0x0213a1e4
 	adds r4, r2, #0
 .Lov05_0213a310:
 	adds r2, r4, #0
-	blx func_0207637c
+	blx MI_CpuCopy8
 	ldr r0, [r6, #4]
 	adds r0, r0, r4
 	str r0, [r6, #4]
@@ -1741,7 +1741,7 @@ ov05_func_0213a4e8: @ 0x0213a4e8
 	adds r0, r4, r0
 	movs r1, #0
 	movs r2, #0x64
-	blx func_020762e8
+	blx MI_CpuFill8
 	ldr r1, ov05_data_0213a524 @ =0x00000b68
 	ldr r0, ov05_data_0213a528 @ =0x00001170
 	str r1, [r4, r0]
@@ -1996,7 +1996,7 @@ ov05_func_0213a6e0: @ 0x0213a6e0
 	ldr r4, [r6, #0xc]
 	movs r1, #0
 	ldr r2, ov05_data_0213a794 @ =0x00001c10
-	blx func_020762e8
+	blx MI_CpuFill8
 	movs r0, #0
 	mvns r1, r0
 	ldr r0, ov05_data_0213a798 @ =0x00001a2c
@@ -3630,7 +3630,7 @@ ov05_func_0213b3f0: @ 0x0213b3f0
 .Lov05_0213b41a:
 	movs r1, #0
 	ldr r2, ov05_data_0213b480 @ =0x000011f4
-	blx func_020762e8
+	blx MI_CpuFill8
 	ldr r3, ov05_data_0213b484 @ =0xfffe7961
 	ldr r1, ov05_data_0213b478 @ =0x0214ae28
 	ldr r2, [r1]
@@ -3928,12 +3928,12 @@ ov05_func_0213b628: @ 0x0213b628
 	cmp r1, #0
 	bne .Lov05_0213b66a
 	movs r1, #8
-	blx func_0208ad74
+	blx _s32_div_f
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .Lov05_0213b66a:
 	movs r1, #8
-	blx func_0208ad74
+	blx _s32_div_f
 	str r0, [sp, #4]
 	cmp r6, r0
 	bhs .Lov05_0213b67e
@@ -4092,7 +4092,7 @@ ov05_func_0213b73c: @ 0x0213b73c
 	lsls r0, r5, #3
 	str r0, [sp, #8]
 	movs r1, #6
-	blx func_0208ad74
+	blx _s32_div_f
 	cmp r1, #0
 	beq .Lov05_0213b798
 	movs r7, #1
@@ -4102,7 +4102,7 @@ ov05_func_0213b73c: @ 0x0213b73c
 .Lov05_0213b79a:
 	ldr r0, [sp, #8]
 	movs r1, #6
-	blx func_0208ad74
+	blx _s32_div_f
 	adds r7, r0, r7
 	cmp r5, #3
 	blt .Lov05_0213b7aa
@@ -4111,11 +4111,11 @@ ov05_func_0213b73c: @ 0x0213b73c
 	add r0, sp, #0xc
 	movs r1, #0
 	movs r2, #3
-	blx func_020762e8
+	blx MI_CpuFill8
 	adds r0, r6, #0
 	add r1, sp, #0xc
 	adds r2, r5, #0
-	blx func_0207637c
+	blx MI_CpuCopy8
 	ldr r0, ov05_data_0213b840 @ =0x021467fc
 	ldr r0, [r0]
 	add r1, sp, #0xc
@@ -4722,13 +4722,13 @@ ov05_func_0213bbe4: @ 0x0213bbe4
 .Lov05_0213bbfa:
 	cmp r5, #7
 	bhs .Lov05_0213bc16
-	blx func_01fffa68
+	blx OS_DisableInterrupts
 	adds r4, r0, #0
 	bl ov05_func_0213d2b4
 	adds r5, r0, #0
 	bl ov05_func_0213b95c
 	adds r0, r4, #0
-	blx func_01fffa7c
+	blx OS_RestoreInterrupts
 	b .Lov05_0213bc44
 .Lov05_0213bc16:
 	cmp r5, #9
@@ -5965,7 +5965,7 @@ ov05_func_0213c594: @ 0x0213c594
 	adds r0, r5, r0
 	movs r1, #0
 	movs r2, #0x52
-	blx func_020762e8
+	blx MI_CpuFill8
 	adds r0, r5, #0
 	ldr r1, ov05_data_0213c664 @ =0x00000d0d
 	ldrb r1, [r5, r1]
@@ -6679,7 +6679,7 @@ ov05_func_0213ca88: @ 0x0213ca88
 	ldr r0, ov05_data_0213cb28 @ =0x02147444
 	adds r1, r4, #4
 	movs r2, #8
-	blx func_0207637c
+	blx MI_CpuCopy8
 	movs r0, #8
 	strb r0, [r4, #3]
 	movs r0, #6
@@ -6701,7 +6701,7 @@ ov05_func_0213ca88: @ 0x0213ca88
 	ldr r0, ov05_data_0213cb2c @ =0x02142160
 	adds r1, r4, #4
 	movs r2, #8
-	blx func_0207637c
+	blx MI_CpuCopy8
 	movs r0, #8
 	strb r0, [r4, #3]
 	movs r0, #9
@@ -6723,7 +6723,7 @@ ov05_func_0213ca88: @ 0x0213ca88
 	ldr r0, ov05_data_0213cb30 @ =0x02142170
 	adds r1, r4, #4
 	movs r2, #0xb
-	blx func_0207637c
+	blx MI_CpuCopy8
 	movs r0, #0xb
 	strb r0, [r4, #3]
 	movs r0, #0xa
@@ -6770,7 +6770,7 @@ ov05_func_0213cb34: @ 0x0213cb34
 	ldr r0, ov05_data_0213cb7c @ =0x02142168
 	adds r1, r4, #4
 	movs r2, #8
-	blx func_0207637c
+	blx MI_CpuCopy8
 	movs r0, #8
 	strb r0, [r4, #3]
 	strb r0, [r4, #1]
@@ -7999,7 +7999,7 @@ ov05_func_0213d484: @ 0x0213d484
 	ldr r0, ov05_data_0213d504 @ =0x021421b0
 	adds r1, r4, #0
 	movs r2, #0x58
-	blx func_0207637c
+	blx MI_CpuCopy8
 	ldr r0, [r5]
 	str r0, [r4, #4]
 	ldr r0, [r5, #4]
@@ -8461,7 +8461,7 @@ ov05_func_0213d748: @ 0x0213d748
 	muls r0, r1, r0
 	str r0, [sp, #8]
 	movs r1, #4
-	blx func_0208ad74
+	blx _s32_div_f
 	add r5, sp, #0x20
 	movs r2, #2
 .Lov05_0213d81a:

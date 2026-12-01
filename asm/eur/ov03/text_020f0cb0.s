@@ -2179,7 +2179,7 @@ ov03_func_020f1cac: @ 0x020f1cac
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r2, ov03_data_020f1dc8 @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r6, [r2, #0x14]
@@ -2191,7 +2191,7 @@ ov03_func_020f1cac: @ 0x020f1cac
 	adds r0, r6, #0
 	movs r2, #5
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	cmp r1, #0
 	bne .Lov03_020f1d2e
 	movs r4, #0
@@ -2412,7 +2412,7 @@ ov03_func_020f1ea0: @ 0x020f1ea0
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r7, ov03_data_020f1fcc @ =0x027e0c10
 	ldr r2, [r7, #0x10]
 	ldr r3, [r7, #0x14]
@@ -2426,7 +2426,7 @@ ov03_func_020f1ea0: @ 0x020f1ea0
 	orrs r6, r0
 	ldr r0, [r7, #8]
 	ldr r1, [r7, #0xc]
-	blx func_0208ad54
+	blx _ll_mul
 	adds r2, r0, #0
 	adds r3, r1, #0
 	ldr r0, [r7, #0x10]
@@ -2459,7 +2459,7 @@ ov03_func_020f1ea0: @ 0x020f1ea0
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_0208ad54
+	blx _ll_mul
 	adds r2, r7, #0
 	ldr r3, [r2, #0x10]
 	ldr r6, [r2, #0x14]
@@ -2471,7 +2471,7 @@ ov03_func_020f1ea0: @ 0x020f1ea0
 	adds r0, r6, #0
 	movs r2, #0xe
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	lsls r0, r1, #0x18
 	lsrs r2, r0, #0x18
 	lsls r0, r2, #5

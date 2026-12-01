@@ -561,9 +561,9 @@
 	.thumb_set func_02071330, 0x02071331
 	.thumb_set func_02072a40, 0x02072a41
 	.thumb_set func_02075cb0, 0x02075cb1
-	.set func_020762e8, 0x020762e8
-	.type func_020762e8, %function
-	.set func_0208ad54, 0x0208ad54
-	.type func_0208ad54, %function
+	.set MI_CpuFill8, 0x020762e8
+	.type MI_CpuFill8, %function
+	.set _ll_mul, 0x0208ad54
+	.type _ll_mul, %function
 	.thumb_set func_0208c5f0, 0x0208c5f1
 	.thumb_set func_0208c6c0, 0x0208c6c1

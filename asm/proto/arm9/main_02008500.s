@@ -340,8 +340,8 @@ func_02008db0: @ 0x02008db0
 	mov r4, #0
 	b .L02008dc4
 
-	arm_func_start func_02008dbc
-func_02008dbc: @ 0x02008dbc
+	arm_func_start _ull_mod
+_ull_mod: @ 0x02008dbc
 	push {r4, r5, r6, r7, fp, ip, lr}
 	mov r4, #1
 .L02008dc4:
@@ -353,22 +353,22 @@ func_02008dbc: @ 0x02008dbc
 	orrs r5, r1, r3
 	bne .L02008e7c
 	mov r1, r2
-	bl func_020091cc
+	bl _u32_div_not_0_f
 	cmp r4, #0
 	movne r0, r1
 	mov r1, #0
 	pop {r4, r5, r6, r7, fp, ip, lr}
 	bx lr
 
-	arm_func_start func_02008df8
-func_02008df8: @ 0x02008df8
+	arm_func_start _ll_mod
+_ll_mod: @ 0x02008df8
 	push {r4, r5, r6, r7, fp, ip, lr}
 	mov r4, r1
 	orr r4, r4, #1
 	b .L02008e18
 
-	arm_func_start func_02008e08
-func_02008e08: @ 0x02008e08
+	arm_func_start _ll_sdiv
+_ll_sdiv: @ 0x02008e08
 	push {r4, r5, r6, r7, fp, ip, lr}
 	eor r4, r1, r3
 	asr r4, r4, #1
@@ -386,7 +386,7 @@ func_02008e08: @ 0x02008e08
 	orrs r6, r5, r6
 	bne .L02008e5c
 	mov r1, r2
-	bl func_02008fb8
+	bl _s32_div_f
 	ands r4, r4, #1
 	movne r0, r1
 	asr r1, r0, #0x1f
@@ -495,8 +495,8 @@ func_02008e08: @ 0x02008e08
 	pop {r4, r5, r6, r7, fp, ip, lr}
 	bx lr
 
-	arm_func_start func_02008fb8
-func_02008fb8: @ 0x02008fb8
+	arm_func_start _s32_div_f
+_s32_div_f: @ 0x02008fb8
 	eor ip, r0, r1
 	and ip, ip, #0x80000000
 	cmp r0, #0
@@ -562,8 +562,8 @@ func_020091c4: @ 0x020091c4
 	cmp r1, #0
 	bxeq lr
 
-	arm_func_start func_020091cc
-func_020091cc: @ 0x020091cc
+	arm_func_start _u32_div_not_0_f
+_u32_div_not_0_f: @ 0x020091cc
 	cmp r0, r1
 	movlo r1, r0
 	movlo r0, #0
@@ -3304,7 +3304,7 @@ func_0200ba78: @ 0x0200ba78
 	mov r1, sb
 	mov r2, r8
 	mov r3, fp
-	bl func_02008dbc
+	bl _ull_mod
 	mov r4, r0
 	mov r0, sl
 	mov r1, sb

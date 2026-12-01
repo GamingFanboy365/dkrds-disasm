@@ -4245,14 +4245,14 @@ ov02_func_020e7284: @ 0x020e7284
 	asrs r1, r0, #0x1f
 	adds r2, r0, #0
 	adds r3, r1, #0
-	blx func_0208ad54
+	blx _ll_mul
 	str r0, [sp, #0x1c]
 	ldr r0, [sp, #0x18]
 	adds r6, r1, #0
 	adds r1, r7, #0
 	adds r2, r0, #0
 	adds r3, r7, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r2, #2
 	ldr r3, [sp, #0x1c]
 	lsls r2, r2, #0xa
@@ -5592,7 +5592,7 @@ ov02_func_020e7d5c: @ 0x020e7d5c
 	ldr r2, [sp]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	blx func_0207637c
+	blx MI_CpuCopy8
 	adds r0, r4, #0
 	bl func_0200364c
 	bl func_0201fe04

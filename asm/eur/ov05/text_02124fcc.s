@@ -386,7 +386,7 @@ ov05_func_021254bc: @ 0x021254bc
 	movs r1, #0x91
 	muls r0, r1, r0
 	movs r1, #0x37
-	blx func_0208ad74
+	blx _s32_div_f
 	ldr r1, ov05_data_02125654 @ =0x0214a3b0
 	strh r0, [r1]
 	bl ov05_func_021251c4
@@ -407,7 +407,7 @@ ov05_func_021254bc: @ 0x021254bc
 	movs r1, #0x91
 	muls r0, r1, r0
 	movs r1, #0x37
-	blx func_0208ad74
+	blx _s32_div_f
 	ldr r1, ov05_data_02125654 @ =0x0214a3b0
 	strh r0, [r1]
 	movs r0, #0x13
@@ -1295,7 +1295,7 @@ ov05_func_02125c0c: @ 0x02125c0c
 	movs r1, #0x37
 	muls r0, r1, r0
 	movs r1, #0x91
-	blx func_0208ad74
+	blx _s32_div_f
 	str r0, [sp]
 	movs r0, #2
 	movs r1, #0x55
@@ -5338,12 +5338,12 @@ ov05_func_02127d94: @ 0x02127d94
 	adds r1, r4, #0
 	adds r1, #0xf0
 	movs r2, #0xe
-	blx func_0207637c
+	blx MI_CpuCopy8
 	bl ov05_func_0213dac8
 	ldr r1, ov05_data_02127dfc @ =0x000001f0
 	adds r1, r4, r1
 	movs r2, #0xe
-	blx func_0207637c
+	blx MI_CpuCopy8
 	bl ov05_func_0211bb88
 	movs r0, #0
 	bl ov05_func_0212e054
@@ -7171,14 +7171,14 @@ ov05_func_02128be4: @ 0x02128be4
 	movs r0, #0
 	add r1, sp, #0
 	movs r2, #0x16
-	blx func_02076194
+	blx MIi_CpuClear16
 	add r0, sp, #0x18
 	adds r0, #2
 	add r1, sp, #0
 	add r2, sp, #0
 	ldrh r2, [r2, #0x2e]
 	lsls r2, r2, #1
-	blx func_020761ac
+	blx MIi_CpuCopy16
 	add r0, sp, #0
 	movs r1, #0x28
 	bl ov05_func_0211c178
@@ -7227,7 +7227,7 @@ ov05_func_02128c70: @ 0x02128c70
 	ldr r0, [r0]
 	ldr r1, ov05_data_02128c90 @ =0x05000000
 	ldr r2, ov05_data_02128c94 @ =0x00000200
-	blx func_020761ac
+	blx MIi_CpuCopy16
 	movs r0, #1
 	adds r1, r4, #0
 	bl ov05_func_0212f304
@@ -7266,7 +7266,7 @@ ov05_func_02128cb8: @ 0x02128cb8
 	ldr r0, [r1]
 	ldr r1, [r1, #4]
 	movs r2, #0x20
-	blx func_020761ac
+	blx MIi_CpuCopy16
 	movs r0, #1
 	adds r1, r4, #0
 	bl ov05_func_0212f304
@@ -7313,7 +7313,7 @@ ov05_func_02128d08: @ 0x02128d08
 	beq .Lov05_02128d38
 	adds r0, r1, #4
 	ldr r1, ov05_data_02128d44 @ =0x00000600
-	blx func_02075248
+	blx DC_FlushRange
 	ldr r0, ov05_data_02128d3c @ =0x0214a3fc
 	ldr r0, [r0]
 	adds3 r0, r0, 4
@@ -7355,7 +7355,7 @@ ov05_func_02128d48: @ 0x02128d48
 	adds r0, r6, #0
 	adds r1, r5, #0
 	ldr r2, [sp]
-	blx func_020761ac
+	blx MIi_CpuCopy16
 	adds3 r4, r4, 1
 	adds r6, #0x40
 	adds r5, #0x40
@@ -7410,7 +7410,7 @@ ov05_func_02128db4: @ 0x02128db4
 	adds r0, r4, #0
 	adds3 r1, r1, 4
 	ldr r2, ov05_data_02128dec @ =0x00000600
-	blx func_02076228
+	blx MIi_CpuCopyFast
 	movs r0, #1
 	ldr r1, ov05_data_02128df0 @ =0x02128d09
 	movs r2, #0

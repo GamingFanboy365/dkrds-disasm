@@ -1,0 +1,57 @@
+# Naming functions
+
+Names live in `config/<ver>/names_<module>.txt` (`<address> <name>` per
+line, `#` comments say where each block came from). `tools/regen.sh <ver>`
+applies them. Several tools fill these files automatically; each only adds
+names for addresses that are still unnamed and never reuses a name.
+
+## 1. Byte signatures against reference objects (`tools/sigmatch.py`)
+
+NitroSDK and the Nintendo Wi-Fi libraries are shared by every DS game of
+the period, so a function compiled from the same SDK version is
+byte-identical apart from addresses. `sigmatch.py` takes named functions
+from reference object files, masks every relocated word and every
+branch/call offset, and accepts a name only when the reference function
+matches exactly one function here and that function matches no other
+reference name. Placeholder names in the reference (`sub_...`, `FUN_...`,
+`MOD13_...`, names ending in an address) are ignored.
+
+Reference objects used so far come from the public Pokemon Diamond/Pearl
+disassembly (same NitroSDK 3.2 generation): its ARM7 assembly, its BIOS
+syscall listing, its current `arm9/asm` + overlay assembly, and the SDK
+assembly files it had before they were decompiled (recovered from its git
+history). Only the resulting *names* are stored in this repository. To
+reproduce: export those `.s` files, strip `;` comments, drop `.include`
+lines, prepend macros defining `arm_func_start`/`thumb_func_start`/
+`non_word_aligned_thumb_func_start`, assemble each with
+`arm-none-eabi-as -march=armv5te -mthumb-interwork`, then run
+
+    tools/sigmatch.py <ver> <module> path/to/*.o --write
+
+## 2. Stubs located by exact bytes (`tools/stubmatch.py`)
+
+For tiny position-independent functions that the game never calls (and
+the disassembler therefore never reaches), e.g. the BIOS-call wrappers that
+retail ROMs scatter across the scrambled secure area
+(`0x02000000-0x02000800`). Found stubs are also added as code entry points
+in `config/<ver>/code_<module>.txt`.
+
+## 3. Assert strings (`tools/assertnames.py`)
+
+GameSpy/DWC code keeps its asserts: each check loads the expression, the
+source file name and `__FUNCTION__`. The identifier loaded right after a
+`*.c` string is the enclosing function's name. Accepted only when a
+function yields exactly one such identifier and no other function yields
+the same one. Generic words are denied (`time`).
+
+## 4. Cross-version propagation (`tools/propagate.py`)
+
+Copies names between versions (e.g. USA -> EUR, USA -> demo) when a
+function's fingerprint (bytes up to the next function, branch offsets and
+pointer-like words masked) is unique on both sides.
+
+## 5. By hand
+
+Game code (scene system, constructors, ...) is named by reading the
+disassembly; see `docs/scenes.md` for the first batch. Add lines to the
+names file with a short comment explaining the evidence.

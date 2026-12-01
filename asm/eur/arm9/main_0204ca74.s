@@ -300,7 +300,7 @@ func_0204cc20: @ 0x0204cc20
 	ldr r0, [r0]
 	ldr r2, [r2]
 	adds r1, r5, #0
-	blx func_0207637c
+	blx MI_CpuCopy8
 	movs r0, #0x59
 	str r0, [sp]
 	movs r0, #1
@@ -2048,7 +2048,7 @@ func_0204d978: @ 0x0204d978
 	adds r0, #0x98
 	ldr r0, [r0]
 	movs r1, #0
-	blx func_020762e8
+	blx MI_CpuFill8
 	adds r0, r4, #0
 	movs r1, #1
 	adds r0, #0x47
@@ -2728,7 +2728,7 @@ func_0204e030: @ 0x0204e030
 	ldr r1, [r1]
 	ldr r2, [sp]
 	adds r0, r6, #0
-	blx func_0207637c
+	blx MI_CpuCopy8
 .L0204e064:
 	adds r0, r5, #0
 	bl func_0204e06c
@@ -3385,7 +3385,7 @@ func_0204e33c: @ 0x0204e33c
 	adds r0, #0x68
 	movs r1, #0
 	movs r2, #0x18
-	blx func_020762e8
+	blx MI_CpuFill8
 	adds r0, r5, #0
 	movs r1, #1
 	adds r0, #0x88
@@ -6516,7 +6516,7 @@ func_0204fc48: @ 0x0204fc48
 	cmp r0, #0
 	beq .L0204fd2a
 	add r0, sp, #0x54
-	blx func_020701f4
+	blx MTX_Identity43_
 	movs r1, #2
 	lsls r1, r1, #0xc
 	movs r0, #5
@@ -6698,12 +6698,12 @@ func_0204fd60: @ 0x0204fd60
 	adds r0, r4, #0
 	adds r0, #0xc8
 	movs r2, #0xa
-	blx func_020762e8
+	blx MI_CpuFill8
 	adds r0, r4, #0
 	adds r0, #0xf0
 	movs r1, #0
 	movs r2, #0xa
-	blx func_020762e8
+	blx MI_CpuFill8
 	ldr r0, data_0204fdf8 @ =0x020d50dc
 	str r4, [r0, #4]
 	adds r0, r4, #0

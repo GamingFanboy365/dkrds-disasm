@@ -6468,7 +6468,7 @@ ov07_func_02104da8: @ 0x02104da8
 	adds r1, r5, #0
 	ldr r0, [r4, r0]
 	adds r2, r6, #0
-	blx func_02074c80
+	blx MI_CpuCopy8
 	ldr r0, ov07_data_0210512c @ =0x000005bc
 	ldr r0, [r4, r0]
 	bl func_0201fad8

@@ -93,7 +93,7 @@ func_0201123c: @ 0x0201123c
 	arm_func_start func_02011240
 func_02011240: @ 0x02011240
 	push {r4, lr}
-	bl func_02006e54
+	bl OS_DisableInterrupts
 	ldr r1, data_020112e8 @ =0x020622f0
 	mov r4, r0
 	ldrh r0, [r1]
@@ -133,7 +133,7 @@ func_02011240: @ 0x02011240
 	strhne r1, [r0]
 .L020112d8:
 	mov r0, r4
-	bl func_02006e68
+	bl OS_RestoreInterrupts
 	pop {r4, lr}
 	bx lr
 data_020112e8: @ 0x020112e8

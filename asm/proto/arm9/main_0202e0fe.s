@@ -1004,9 +1004,9 @@ data_02031b38: @ 0x02031b38
 data_02031b3c: @ 0x02031b3c
 	.word 0x00090008, 0x000b000a, 0x00040003, 0x00060005
 data_02031b4c: @ 0x02031b4c
-	.word func_02005db4, func_02005db4, func_02005db4, func_02005ccc
-	.word func_02005cbc, func_02005cac, func_02005c9c, func_02005db4
-	.word func_02005d0c, func_02005cfc, func_02005cec, func_02005cdc
+	.word func_02005db4, func_02005db4, func_02005db4, OSi_IrqTimer0
+	.word OSi_IrqTimer1, OSi_IrqTimer2, OSi_IrqTimer3, func_02005db4
+	.word OSi_IrqDma0, OSi_IrqDma1, OSi_IrqDma2, OSi_IrqDma3
 	.word func_02005db4, func_02005db4, func_02005db4, func_02005db4
 	.word func_02005db4, func_02005db4, func_02005db4, func_02005db4
 	.word func_02005db4, func_02005db4

@@ -766,7 +766,7 @@ ov02_data_020fa83c: @ 0x020fa83c
 	ldr r0, [r0]
 	adds r1, r4, #0
 	lsls r2, r2, #4
-	blx func_02074c80
+	blx MI_CpuCopy8
 	movs r0, #0x2f
 	str r0, [sp]
 	movs r0, #0
@@ -1237,7 +1237,7 @@ ov02_func_020fac28: @ 0x020fac28
 	ldr r0, [r0]
 	adds r1, r4, #0
 	lsls r2, r2, #4
-	blx func_02074c80
+	blx MI_CpuCopy8
 	movs r0, #0x2f
 	str r0, [sp]
 	movs r0, #0
@@ -1530,7 +1530,7 @@ ov02_data_020fafc8: @ 0x020fafc8
 	ldr r0, [r0]
 	adds r1, r4, #0
 	lsls r2, r2, #4
-	blx func_02074c80
+	blx MI_CpuCopy8
 	movs r0, #0x2f
 	str r0, [sp]
 	movs r0, #0
@@ -1816,7 +1816,7 @@ ov02_data_020fafc8: @ 0x020fafc8
 	ldr r0, [r0]
 	adds r1, r4, #0
 	lsls r2, r2, #4
-	blx func_02074c80
+	blx MI_CpuCopy8
 	movs r0, #0x2f
 	str r0, [sp]
 	movs r0, #0
@@ -2097,7 +2097,7 @@ ov02_data_020fb3ac: @ 0x020fb3ac
 	ldr r0, [r0]
 	adds r1, r4, #0
 	lsls r2, r2, #4
-	blx func_02074c80
+	blx MI_CpuCopy8
 	movs r0, #0x2f
 	str r0, [sp]
 	movs r0, #0
@@ -2413,7 +2413,7 @@ ov02_data_020fb75c: @ 0x020fb75c
 	ldr r0, [r0]
 	adds r1, r4, #0
 	lsls r2, r2, #4
-	blx func_02074c80
+	blx MI_CpuCopy8
 	movs r0, #0x2f
 	str r0, [sp]
 	movs r0, #0
@@ -3088,7 +3088,7 @@ ov02_data_020fbb0c: @ 0x020fbb0c
 	ldr r0, [r0]
 	adds r1, r4, #0
 	lsls r2, r2, #4
-	blx func_02074c80
+	blx MI_CpuCopy8
 	movs r0, #0x2f
 	str r0, [sp]
 	movs r0, #0
@@ -3796,7 +3796,7 @@ ov02_func_020fc2b0: @ 0x020fc2b0
 	strb r1, [r0]
 	adds r0, r7, #0
 	bl func_0201fad8
-	blx func_01fffa54
+	blx OS_EnableInterrupts
 	ldr r1, ov02_data_020fc394 @ =0x04000208
 	ldrh r0, [r1]
 	movs r0, #1
@@ -4635,14 +4635,14 @@ ov02_func_020fc854: @ 0x020fc854
 	asrs r1, r0, #0x1f
 	adds r2, r0, #0
 	adds r3, r1, #0
-	blx func_02089654
+	blx _ll_mul
 	str r0, [sp, #0xc]
 	ldr r0, [sp, #8]
 	adds r6, r1, #0
 	adds r1, r7, #0
 	adds r2, r0, #0
 	adds r3, r7, #0
-	blx func_02089654
+	blx _ll_mul
 	movs r2, #2
 	ldr r3, [sp, #0xc]
 	lsls r2, r2, #0xa
@@ -6593,7 +6593,7 @@ ov02_func_020fe2a4: @ 0x020fe2a4
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_02089654
+	blx _ll_mul
 	ldr r2, ov02_data_020fe3e4 @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r5, [r2, #0x14]
@@ -6605,7 +6605,7 @@ ov02_func_020fe2a4: @ 0x020fe2a4
 	adds r0, r5, #0
 	movs r2, #0x6e
 	movs r3, #0
-	blx func_02089654
+	blx _ll_mul
 	movs r0, #0x7a
 	rsbs r1, r1, #0
 	lsls r0, r0, #2

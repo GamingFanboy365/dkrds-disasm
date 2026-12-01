@@ -7771,7 +7771,7 @@ func_0205843c: @ 0x0205843c
 	adds r0, r4, #0
 	adds r0, #0x84
 	movs r2, #0x14
-	blx func_02074bec
+	blx MI_CpuFill8
 	adds r0, r4, #0
 	movs r1, #0
 	bl func_02058554

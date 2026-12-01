@@ -3383,7 +3383,7 @@ func_0205265c: @ 0x0205265c
 	ldr r0, [r5, r0]
 	adds r1, r4, #0
 	adds r2, r6, #0
-	blx func_0207637c
+	blx MI_CpuCopy8
 	adds r0, r4, #0
 	pop {r4, r5, r6, pc}
 .L02052694:
@@ -4962,7 +4962,7 @@ func_02053234: @ 0x02053234
 	adds r0, r4, #0
 	adds r2, r4, #0
 	adds r3, r1, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r2, #2
 	movs r3, #0
 	lsls r2, r2, #0xa
@@ -5265,14 +5265,14 @@ func_020534f0: @ 0x020534f0
 	asrs r1, r0, #0x1f
 	adds r2, r0, #0
 	adds r3, r1, #0
-	blx func_0208ad54
+	blx _ll_mul
 	adds r6, r0, #0
 	ldr r0, [sp]
 	adds r4, r1, #0
 	adds r1, r7, #0
 	adds r2, r0, #0
 	adds r3, r7, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r2, #2
 	movs r7, #0
 	lsls r2, r2, #0xa

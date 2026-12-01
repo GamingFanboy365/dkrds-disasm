@@ -1,5 +1,5 @@
 # module address name -- functions with no static reference (dead-code candidates)
-arm7 0x027e01d8 arm7_func_027e01d8
+arm7 0x027e01d8 WMSP_SetThreadPriorityHigh
 arm7 0x027e091c arm7_func_027e091c
 arm7 0x027e0950 arm7_func_027e0950
 arm7 0x027e0c18 arm7_func_027e0c18
@@ -9,10 +9,10 @@ arm7 0x027e1728 arm7_func_027e1728
 arm7 0x027e1c2c arm7_func_027e1c2c
 arm7 0x027e1c78 arm7_func_027e1c78
 arm7 0x027e1ddc arm7_func_027e1ddc
-arm7 0x027e67a4 arm7_func_027e67a4
+arm7 0x027e67a4 WMSP_SetVAlarm
 arm7 0x027e6b70 arm7_func_027e6b70
-arm7 0x027e7dc8 arm7_func_027e7dc8
-arm7 0x027f1630 arm7_func_027f1630
+arm7 0x027e7dc8 WMSP_InitSendQueue
+arm7 0x027f1630 TxPsPollFrame
 arm7 0x037fd610 arm7_func_037fd610
 arm7 0x037fde4a arm7_func_037fde4a
 arm7 0x037fee2c arm7_func_037fee2c
@@ -62,8 +62,6 @@ arm7 0x03803a74 arm7_func_03803a74
 arm7 0x03803f14 arm7_func_03803f14
 arm7 0x0380410c arm7_func_0380410c
 arm7 0x03804460 arm7_func_03804460
-arm7 0x03804d2c arm7_func_03804d2c
-arm7 0x03804d68 arm7_func_03804d68
 arm9 0x01ff9144 func_01ff9144
 arm9 0x01ffa424 func_01ffa424
 arm9 0x01ffa53c func_01ffa53c
@@ -71,6 +69,19 @@ arm9 0x01ffb73c func_01ffb73c
 arm9 0x01ffcda4 func_01ffcda4
 arm9 0x01ffe150 func_01ffe150
 arm9 0x01ffe370 func_01ffe370
+arm9 0x020000c6 SVC_WaitIntr
+arm9 0x0200014e SVC_GetCRC16
+arm9 0x020001ac SVC_Halt
+arm9 0x020001fa SVC_WaitVBlankIntr
+arm9 0x02000278 SVC_SoftReset
+arm9 0x02000370 SVC_Div
+arm9 0x020003ea SVC_DivRem
+arm9 0x02000454 SVC_CpuSetFast
+arm9 0x020004b8 SVC_UncompressHuffmanFromDevice
+arm9 0x02000528 SVC_UncompressLZ16FromDevice
+arm9 0x020005de IsMmemExpanded
+arm9 0x02000654 SVC_UnpackBits
+arm9 0x02000716 SVC_Sqrt
 arm9 0x02000800 _start
 arm9 0x02001200 func_02001200
 arm9 0x02001202 func_02001202
@@ -330,7 +341,7 @@ arm9 0x02086306 func_02086306
 arm9 0x0208665a func_0208665a
 arm9 0x02086ade func_02086ade
 arm9 0x020871da func_020871da
-arm9 0x0208ab4c func_0208ab4c
+arm9 0x0208ab4c _ll_mod
 arm9 0x0209b68c func_0209b68c
 ov00 0x020e4b20 ov00_func_020e4b20
 ov00 0x020e4b24 ov00_func_020e4b24
@@ -604,11 +615,9 @@ ov04 0x020e9c7c ov04_func_020e9c7c
 ov04 0x020e9cc0 ov04_func_020e9cc0
 ov04 0x020e9d08 ov04_func_020e9d08
 ov04 0x020ebbac ov04_func_020ebbac
-ov05 0x0210746a ov05_func_0210746a
 ov05 0x02107acc ov05_func_02107acc
 ov05 0x0210851c ov05_func_0210851c
 ov05 0x02108954 ov05_func_02108954
-ov05 0x02108f84 ov05_func_02108f84
 ov05 0x0210958c ov05_func_0210958c
 ov05 0x021095bc ov05_func_021095bc
 ov05 0x021095ec ov05_func_021095ec

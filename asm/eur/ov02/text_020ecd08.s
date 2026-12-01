@@ -229,7 +229,7 @@ ov02_func_020ecea4: @ 0x020ecea4
 	str r0, [r4, r1]
 	ldr r0, ov02_data_020ecee4 @ =0x020d4358
 	ldr r1, [r4, r1]
-	blx func_0207637c
+	blx MI_CpuCopy8
 	movs r0, #0
 	str r0, [sp]
 	ldr r1, ov02_data_020ecee0 @ =0x0000072c
@@ -891,7 +891,7 @@ ov02_func_020ed338: @ 0x020ed338
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r2, ov02_data_020ed3b8 @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r5, [r2, #0x14]
@@ -903,7 +903,7 @@ ov02_func_020ed338: @ 0x020ed338
 	adds r0, r5, #0
 	movs r2, #0x6e
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r0, #0x62
 	rsbs r1, r1, #0
 	lsls r0, r0, #2
@@ -1313,7 +1313,7 @@ ov02_func_020ed650: @ 0x020ed650
 	movs r0, #0x1b
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	blx func_020701f4
+	blx MTX_Identity43_
 	add sp, #8
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -1418,7 +1418,7 @@ ov02_func_020ed6dc: @ 0x020ed6dc
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r6, ov02_data_020ed8d4 @ =0x027e0c10
 	adds r3, r0, #0
 	ldr r0, [r6, #0x10]
@@ -1431,7 +1431,7 @@ ov02_func_020ed6dc: @ 0x020ed6dc
 	movs r1, #0
 	movs r2, #0x64
 	adds r3, r7, #0
-	blx func_0208ad54
+	blx _ll_mul
 	cmp r1, #0x3c
 	bhi .Lov02_020ed7a0
 .Lov02_020ed790:
@@ -1449,7 +1449,7 @@ ov02_func_020ed6dc: @ 0x020ed6dc
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r2, ov02_data_020ed8d4 @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r4, [r2, #0x14]
@@ -1461,7 +1461,7 @@ ov02_func_020ed6dc: @ 0x020ed6dc
 	adds r0, r4, #0
 	movs r2, #0x64
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	cmp r1, #0x1e
 	bls .Lov02_020ed7d6
 	movs r0, #0x6a
@@ -1475,7 +1475,7 @@ ov02_func_020ed6dc: @ 0x020ed6dc
 	ldr r0, [r1, #8]
 	ldr r1, [r1, #0xc]
 	adds r3, r4, #0
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r2, ov02_data_020ed8d4 @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r4, [r2, #0x14]
@@ -1487,7 +1487,7 @@ ov02_func_020ed6dc: @ 0x020ed6dc
 	adds r0, r4, #0
 	movs r2, #5
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r0, #0x6a
 	lsls r0, r0, #2
 	ldr r2, [r5, r0]
@@ -1546,7 +1546,7 @@ ov02_func_020ed6dc: @ 0x020ed6dc
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r2, ov02_data_020ed8d4 @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r4, [r2, #0x14]
@@ -1558,7 +1558,7 @@ ov02_func_020ed6dc: @ 0x020ed6dc
 	adds r0, r4, #0
 	movs r2, #0x6e
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r0, #0x65
 	rsbs r1, r1, #0
 	lsls r0, r0, #2
@@ -2308,7 +2308,7 @@ ov02_func_020ede20: @ 0x020ede20
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r2, ov02_data_020edea8 @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r5, [r2, #0x14]
@@ -2320,7 +2320,7 @@ ov02_func_020ede20: @ 0x020ede20
 	adds r0, r5, #0
 	movs r2, #0x6e
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r0, #0x67
 	rsbs r1, r1, #0
 	lsls r0, r0, #2
@@ -2790,7 +2790,7 @@ ov02_func_020ee214: @ 0x020ee214
 	movs r0, #3
 	lsls r0, r0, #8
 	adds r0, r4, r0
-	blx func_020701f4
+	blx MTX_Identity43_
 	movs r0, #0x9f
 	movs r1, #0
 	lsls r0, r0, #2
@@ -4916,7 +4916,7 @@ ov02_func_020efcfc: @ 0x020efcfc
 	adds r1, r2, r1
 	adds r0, r4, #2
 	movs r2, #0x10
-	blx func_0207637c
+	blx MI_CpuCopy8
 	adds r0, r4, #1
 	movs r1, #3
 	movs r2, #5

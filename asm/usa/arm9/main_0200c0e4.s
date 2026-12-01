@@ -1129,7 +1129,7 @@ func_0200caa8: @ 0x0200caa8
 	adds r6, r3, #0
 	adds r1, r5, #0
 	adds r4, r2, #0
-	blx func_02074c80
+	blx MI_CpuCopy8
 	strh r6, [r5, #0x1e]
 	adds r0, r5, #0
 	strh r4, [r5, #0x1c]
@@ -1173,7 +1173,7 @@ func_0200cae8: @ 0x0200cae8
 	ldr r2, data_0200cb18 @ =0x000021b0
 	adds r0, r6, #0
 	movs r1, #0
-	blx func_02074bec
+	blx MI_CpuFill8
 	ldr r0, data_0200cb18 @ =0x000021b0
 	movs r1, #0
 	str r1, [r6, r0]
@@ -1418,7 +1418,7 @@ func_0200cc90: @ 0x0200cc90
 	ldr r0, [r4]
 	movs r1, #0
 	lsls r2, r2, #6
-	blx func_02074bec
+	blx MI_CpuFill8
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -1712,7 +1712,7 @@ func_0200cdb4: @ 0x0200cdb4
 	adds r0, r5, #0
 	adds r1, r1, r2
 	ldrh r2, [r5, #0x1c]
-	blx func_02074c80
+	blx MI_CpuCopy8
 	movs r2, #0x82
 	ldr r0, [r6]
 	lsls r2, r2, #2
@@ -1847,7 +1847,7 @@ func_0200cfb0: @ 0x0200cfb0
 	adds r0, r4, r0
 	movs r1, #0
 	lsls r2, r2, #2
-	blx func_02074bec
+	blx MI_CpuFill8
 	ldr r1, data_0200d03c @ =0x000044f4
 	movs r3, #0
 	movs r2, #2
@@ -2533,7 +2533,7 @@ func_0200d4f8: @ 0x0200d4f8
 	ldr r1, [r4, #0xc]
 	ldr r2, [r4]
 	ldr r3, [r4, #4]
-	blx func_02089654
+	blx _ll_mul
 	adds r2, r0, #0
 	adds r3, r1, #0
 	ldr r0, [r4, #0x10]
@@ -2569,7 +2569,7 @@ func_0200d4f8: @ 0x0200d4f8
 	ldr r1, [r4, #0xc]
 	ldr r2, [r4]
 	ldr r3, [r4, #4]
-	blx func_02089654
+	blx _ll_mul
 	adds r2, r0, #0
 	adds r3, r1, #0
 	ldr r0, [r4, #0x10]
@@ -3555,7 +3555,7 @@ func_0200dc6c: @ 0x0200dc6c
 	ldr r1, [r5, #8]
 	adds r0, r7, #0
 	subs r4, r4, r6
-	blx func_02074b2c
+	blx MIi_CpuCopyFast
 	subs r7, #8
 	ldrh r0, [r7]
 	movs r1, #7
@@ -3566,7 +3566,7 @@ func_0200dc6c: @ 0x0200dc6c
 	beq .L0200dce8
 	ldr r0, [r5, #8]
 	adds r1, r4, #0
-	blx func_02074db8
+	blx MI_UncompressLZ8
 	b .L0200dd12
 .L0200dce8:
 	movs r1, #1
@@ -3588,7 +3588,7 @@ func_0200dc6c: @ 0x0200dc6c
 	ldr r0, [r5, #8]
 	adds r1, r4, #0
 	adds r2, r6, #0
-	blx func_02074b2c
+	blx MIi_CpuCopyFast
 .L0200dd12:
 	ldrh r2, [r5]
 	ldr r1, [r5, #4]
@@ -3648,8 +3648,8 @@ func_0200dd48: @ 0x0200dd48
 	str r0, [r4, #4]
 	str r5, [r4, #0x14]
 .L0200dd88:
-	blx func_02073ac0
-	blx func_02073b7c
+	blx DC_StoreAll
+	blx DC_WaitWriteBufferEmpty
 .L0200dd90:
 	adds r0, r4, #0
 	adds r0, #0x2c
@@ -4657,12 +4657,12 @@ func_0200e488: @ 0x0200e488
 data_0200e4a0: @ 0x0200e4a0
 	.word 0x020ad62c
 data_0200e4a4: @ 0x0200e4a4
-	.word func_02074a98
+	.word MIi_CpuClear16
 
 	thumb_func_start func_0200e4a8
 func_0200e4a8: @ 0x0200e4a8
 	push {r3, lr}
-	blx func_01fffa68
+	blx OS_DisableInterrupts
 	bl func_0206fa74
 	bl func_0206fbb8
 	ldr r2, data_0200e4f0 @ =0x04001000

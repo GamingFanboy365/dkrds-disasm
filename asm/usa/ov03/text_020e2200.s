@@ -76,7 +76,7 @@ ov03_func_020e2204: @ 0x020e2204
 	movs r2, #8
 	str r1, [r0]
 	ldr r0, ov03_data_020e25c8 @ =0x027e0c28
-	blx func_02074bec
+	blx MI_CpuFill8
 	ldr r0, ov03_data_020e25cc @ =0x027e0bcc
 	ldr r0, [r0]
 	bl Scene_GetDef
@@ -4576,7 +4576,7 @@ ov03_data_020e44ac: @ 0x020e44ac
 	ldr r1, [r4, #0x30]
 	movs r2, #0xcd
 	movs r3, #0
-	blx func_02089654
+	blx _ll_mul
 	movs r2, #2
 	movs r3, #0
 	lsls r2, r2, #0xa
@@ -6876,7 +6876,7 @@ ov03_func_020e56e4: @ 0x020e56e4
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_02089654
+	blx _ll_mul
 	ldr r2, ov03_data_020e572c @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r5, [r2, #0x14]

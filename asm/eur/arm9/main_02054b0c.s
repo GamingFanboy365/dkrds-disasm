@@ -642,7 +642,7 @@ func_02054e40: @ 0x02054e40
 	subs r4, r2, r0
 	ldr r0, [r3, #8]
 	ldm r3, {r2, r3}
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r2, data_02055190 @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r6, [r2, #0x14]
@@ -654,7 +654,7 @@ func_02054e40: @ 0x02054e40
 	adds r0, r6, #0
 	movs r2, #0x96
 	movs r3, #0
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r0, [sp, #8]
 	ldr r0, [r0]
 	adds r0, #0x94
@@ -776,7 +776,7 @@ func_02054e40: @ 0x02054e40
 	adds r0, #1
 	movs r1, #0
 	movs r2, #0xe
-	blx func_020762e8
+	blx MI_CpuFill8
 	add r0, sp, #0x24
 	ldr r2, [sp, #0x1c]
 	adds r0, #1

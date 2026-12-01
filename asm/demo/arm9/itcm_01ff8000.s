@@ -125,9 +125,9 @@ data_01ff81a4: @ 0x01ff81a4
 data_01ff81a8: @ 0x01ff81a8
 	.word 0x02240a58
 data_01ff81ac: @ 0x01ff81ac
-	.word func_020058c0
+	.word CP_SaveContext
 data_01ff81b0: @ 0x01ff81b0
-	.word func_02005900, 0xe92d4010, 0xe3a0c00c, 0xe0040c90
+	.word CPi_RestoreContext, 0xe92d4010, 0xe3a0c00c, 0xe0040c90
 	.word 0xe284c301, 0xe59fe040, 0xe58c10b0, 0xe084400e
 	.word 0xe5842004, 0xe5843008, 0xe59e1000, 0xe3500000
 	.word 0xe59e0000, 0x03a01000, 0x05841000, 0x05841004

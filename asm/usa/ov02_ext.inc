@@ -44,8 +44,8 @@
 	.type func_01ffce70, %function
 	.set func_01fff76c, 0x01fff76c
 	.type func_01fff76c, %function
-	.set func_01fffa54, 0x01fffa54
-	.type func_01fffa54, %function
+	.set OS_EnableInterrupts, 0x01fffa54
+	.type OS_EnableInterrupts, %function
 	.thumb_set func_0200100c, 0x0200100d
 	.thumb_set func_02001084, 0x02001085
 	.thumb_set func_020010bc, 0x020010bd
@@ -505,8 +505,8 @@
 	.thumb_set func_0206d688, 0x0206d689
 	.set func_0206ea88, 0x0206ea88
 	.type func_0206ea88, %function
-	.set func_0206eb04, 0x0206eb04
-	.type func_0206eb04, %function
+	.set MTX_Identity43_, 0x0206eb04
+	.type MTX_Identity43_, %function
 	.set func_0206f03c, 0x0206f03c
 	.type func_0206f03c, %function
 	.set func_0206f1c0, 0x0206f1c0
@@ -532,15 +532,15 @@
 	.thumb_set func_0207187c, 0x0207187d
 	.thumb_set func_020718b8, 0x020718b9
 	.set data_02074b80, 0x02074b80
-	.set func_02074bec, 0x02074bec
-	.type func_02074bec, %function
-	.set func_02074c80, 0x02074c80
-	.type func_02074c80, %function
+	.set MI_CpuFill8, 0x02074bec
+	.type MI_CpuFill8, %function
+	.set MI_CpuCopy8, 0x02074c80
+	.type MI_CpuCopy8, %function
 	.thumb_set func_02078e4c, 0x02078e4d
 	.thumb_set func_0207c5cc, 0x0207c5cd
 	.thumb_set func_02080280, 0x02080281
-	.set func_02089654, 0x02089654
-	.type func_02089654, %function
+	.set _ll_mul, 0x02089654
+	.type _ll_mul, %function
 	.thumb_set func_0208aef0, 0x0208aef1
 	.thumb_set func_0208afc0, 0x0208afc1
 	.thumb_set func_0208b044, 0x0208b045

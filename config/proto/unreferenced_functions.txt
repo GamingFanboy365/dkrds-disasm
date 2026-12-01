@@ -13,8 +13,8 @@ arm9 0x02008588 func_02008588
 arm9 0x02008c5c func_02008c5c
 arm9 0x02008c94 func_02008c94
 arm9 0x02008cd0 func_02008cd0
-arm9 0x02008df8 func_02008df8
-arm9 0x02008e08 func_02008e08
+arm9 0x02008df8 _ll_mod
+arm9 0x02008e08 _ll_sdiv
 arm9 0x0200941c func_0200941c
 arm9 0x02009bac func_02009bac
 arm9 0x0200a7fc func_0200a7fc

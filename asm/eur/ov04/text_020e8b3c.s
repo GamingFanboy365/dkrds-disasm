@@ -483,7 +483,7 @@ ov04_func_020e9438: @ 0x020e9438
 	str r3, [r4, r2]
 	adds r0, r4, r0
 	movs r2, #0x38
-	blx func_020762e8
+	blx MI_CpuFill8
 .Lov04_020e94d2:
 	adds r0, r4, #0
 	pop {r3, r4, r5, pc}

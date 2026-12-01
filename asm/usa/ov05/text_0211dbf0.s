@@ -874,12 +874,12 @@ ov05_func_0211e278: @ 0x0211e278
 	movs r0, #0
 	add r1, sp, #0x10
 	movs r2, #0x16
-	blx func_02074a98
+	blx MIi_CpuClear16
 	adds r0, r5, #2
 	add r1, sp, #0x10
 	ldrb r2, [r5, #1]
 	lsls r2, r2, #1
-	blx func_02074ab0
+	blx MIi_CpuCopy16
 	ldr r3, ov05_data_0211e2f0 @ =0x0213e814
 	ldrh r2, [r3, #2]
 	ldrh r1, [r3]
@@ -2599,7 +2599,7 @@ ov05_func_0211f04c: @ 0x0211f04c
 	add r0, sp, #0xc
 	movs r1, #0
 	movs r2, #0x22
-	blx func_02074bec
+	blx MI_CpuFill8
 	cmp r5, #0x10
 	bgt .Lov05_0211f092
 	adds r3, r5, #0
@@ -2640,7 +2640,7 @@ ov05_func_0211f04c: @ 0x0211f04c
 	add r0, sp, #0xc
 	movs r1, #0
 	movs r2, #0x22
-	blx func_02074bec
+	blx MI_CpuFill8
 	subs r5, #0x10
 	movs r0, #0
 	cmp r5, #0
@@ -5529,7 +5529,7 @@ ov05_func_02120724: @ 0x02120724
 .Lov05_0212074a:
 	add r1, sp, #0
 	movs r2, #3
-	blx func_02074c80
+	blx MI_CpuCopy8
 	movs r3, #0
 	add r0, sp, #0
 	strb r3, [r0, #3]
@@ -5626,7 +5626,7 @@ ov05_func_02120788: @ 0x02120788
 	muls r0, r2, r0
 	adds r0, r1, r0
 	movs r1, #0
-	blx func_02074bec
+	blx MI_CpuFill8
 	ldr r0, ov05_data_0212097c @ =0x0214701c
 	ldr r1, [r0]
 	ldrb r0, [r1, #0x14]
@@ -6047,7 +6047,7 @@ ov05_func_02120aec: @ 0x02120aec
 	adds r0, r4, #0
 	movs r1, #0
 	movs r2, #0xc
-	blx func_02074bec
+	blx MI_CpuFill8
 	movs r1, #0
 	ldr r0, ov05_data_02120bd0 @ =0x0214701c
 	ldr r0, [r0]
@@ -7492,7 +7492,7 @@ ov05_func_021215e4: @ 0x021215e4
 	movs r1, #0x37
 	muls r0, r1, r0
 	movs r1, #0x91
-	blx func_02089674
+	blx _s32_div_f
 	bl ov05_func_02125e18
 	bl ov05_func_02125e08
 	bl ov05_func_02121470
@@ -7555,7 +7555,7 @@ ov05_func_02121648: @ 0x02121648
 	movs r1, #0x37
 	muls r0, r1, r0
 	movs r1, #0x91
-	blx func_02089674
+	blx _s32_div_f
 	bl ov05_func_02125e18
 	bl ov05_func_02125e08
 	bl ov05_func_02121470
@@ -8057,7 +8057,7 @@ ov05_func_02121a58: @ 0x02121a58
 	add r0, sp, #0xc
 	movs r1, #0
 	movs r2, #0x22
-	blx func_02074bec
+	blx MI_CpuFill8
 	adds r0, r5, #0
 	movs r1, #0x20
 	bl ov05_func_0212bd1c
@@ -8113,7 +8113,7 @@ ov05_func_02121a58: @ 0x02121a58
 	add r0, sp, #0xc
 	movs r1, #0
 	movs r2, #0x22
-	blx func_02074bec
+	blx MI_CpuFill8
 	subs r4, #0x10
 	movs r0, #0
 	cmp r4, #0

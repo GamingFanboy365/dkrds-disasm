@@ -86,26 +86,26 @@ annotated as they get named. Counts:
 <!-- unref:start -->
 | version | module | unreferenced / functions |
 |---|---|---|
-| usa | arm7 | 65 / 1101 |
-| usa | arm9 | 340 / 5614 |
+| usa | arm7 | 63 / 1101 |
+| usa | arm9 | 353 / 5631 |
 | usa | ov00 | 65 / 512 |
 | usa | ov01 | 89 / 577 |
 | usa | ov02 | 63 / 689 |
 | usa | ov03 | 48 / 533 |
 | usa | ov04 | 19 / 372 |
-| usa | ov05 | 93 / 2092 |
+| usa | ov05 | 91 / 2092 |
 | usa | ov07 | 14 / 101 |
-| eur | arm7 | 65 / 1101 |
-| eur | arm9 | 268 / 5625 |
+| eur | arm7 | 63 / 1101 |
+| eur | arm9 | 281 / 5642 |
 | eur | ov00 | 52 / 511 |
 | eur | ov01 | 73 / 576 |
 | eur | ov02 | 67 / 690 |
 | eur | ov03 | 60 / 538 |
 | eur | ov04 | 20 / 373 |
-| eur | ov05 | 93 / 2092 |
+| eur | ov05 | 91 / 2092 |
 | eur | ov07 | 14 / 102 |
-| demo | arm7 | 30 / 1018 |
-| demo | arm9 | 23 / 693 |
+| demo | arm7 | 27 / 1018 |
+| demo | arm9 | 38 / 709 |
 | proto | arm7 | 0 / 17 |
 | proto | arm9 | 53 / 265 |
 <!-- unref:end -->

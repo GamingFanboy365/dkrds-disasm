@@ -1,0 +1,18 @@
+# extra code entry points: <address> arm|thumb
+0x020000c6 thumb
+0x0200014e thumb
+0x020001ac thumb
+0x020001fa thumb
+0x02000278 thumb
+0x020002f2 thumb
+0x02000370 thumb
+0x020003ea thumb
+0x02000454 thumb
+0x020004b8 thumb
+0x02000528 thumb
+0x0200057c thumb
+0x020005de thumb
+0x02000654 thumb
+0x020006b6 thumb
+0x02000716 thumb
+0x02000784 thumb

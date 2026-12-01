@@ -290,7 +290,7 @@ ov04_func_020e2204: @ 0x020e2204
 	str r1, [r4, r0]
 	subs r0, #0x34
 	adds r0, r4, r0
-	blx func_0206eb04
+	blx MTX_Identity43_
 	ldr r1, ov04_data_020e253c @ =0x00000498
 	movs r0, #0
 	strb r0, [r4, r1]

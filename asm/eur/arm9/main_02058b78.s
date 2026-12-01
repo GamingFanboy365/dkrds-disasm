@@ -1334,7 +1334,7 @@ func_0205970c: @ 0x0205970c
 	adds r0, r4, #0
 	adds r0, #0x84
 	movs r2, #0x14
-	blx func_020762e8
+	blx MI_CpuFill8
 	adds r0, r4, #0
 	movs r1, #0
 	bl func_02059824
@@ -3040,7 +3040,7 @@ func_0205a360: @ 0x0205a360
 	ldr r0, [r6, r4]
 	ldr r3, data_0205a508 @ =0x000028be
 	asrs r1, r0, #0x1f
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r0, data_0205a50c @ =0x00000800
 	ldr r2, data_0205a504 @ =0x60db9391
 	adcs r1, r0
@@ -3061,7 +3061,7 @@ func_0205a360: @ 0x0205a360
 	adds r7, r0, r4
 	ldr r0, [r6, r4]
 	asrs r1, r0, #0x1f
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r0, data_0205a50c @ =0x00000800
 	ldr r2, data_0205a504 @ =0x60db9391
 	adcs r1, r0
@@ -3078,7 +3078,7 @@ func_0205a360: @ 0x0205a360
 	ldr r0, [sp, #0x24]
 	subs r0, r1, r0
 	asrs r1, r0, #0x1f
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r0, data_0205a50c @ =0x00000800
 	adcs r1, r0
 	lsls r0, r1, #4
@@ -4540,21 +4540,21 @@ func_0205aeb0: @ 0x0205aeb0
 	str r2, [sp, #0x2c]
 	adds r2, r0, #0
 	adds r3, r1, #0
-	blx func_0208ad54
+	blx _ll_mul
 	str r0, [sp, #0x30]
 	str r1, [sp, #0xc]
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x28]
 	adds r2, r0, #0
 	adds r3, r1, #0
-	blx func_0208ad54
+	blx _ll_mul
 	str r0, [sp, #0x34]
 	adds r7, r1, #0
 	ldr r0, [sp, #0x20]
 	ldr r1, [sp, #0x2c]
 	adds r2, r0, #0
 	adds r3, r1, #0
-	blx func_0208ad54
+	blx _ll_mul
 	mov ip, r0
 	adds r3, r1, #0
 	movs r0, #2
@@ -4899,7 +4899,7 @@ func_0205b2e4: @ 0x0205b2e4
 	.byte 0xc0, 0x46
 data_0205b310: @ 0x0205b310
 	.word 0x00000fb5, 0x32201c02, 0x1c111c08, 0x4b012202
-	.word 0x47180212, func_02076194
+	.word 0x47180212, MIi_CpuClear16
 
 	thumb_func_start func_0205b328
 func_0205b328: @ 0x0205b328
@@ -4911,7 +4911,7 @@ func_0205b328: @ 0x0205b328
 	movs r2, #2
 	adds r1, r4, #0
 	lsls r2, r2, #8
-	blx func_020761ac
+	blx MIi_CpuCopy16
 	pop {r4, pc}
 data_0205b340: @ 0x0205b340
 	.word 0x00000fa1, 0x0109b418, 0x00916019, 0x18519c02
@@ -4975,7 +4975,7 @@ func_0205b63c: @ 0x0205b63c
 	movs r0, #0
 	muls r2, r3, r2
 	lsls r2, r2, #1
-	blx func_020761dc
+	blx MIi_CpuClearFast
 	pop {r3, pc}
 .L0205b656:
 	lsls r0, r1, #0x10
@@ -4985,7 +4985,7 @@ func_0205b63c: @ 0x0205b63c
 	ldr r2, [r2, #8]
 	muls r2, r3, r2
 	lsls r2, r2, #1
-	blx func_020761dc
+	blx MIi_CpuClearFast
 	pop {r3, pc}
 	.byte 0x00, 0x00
 

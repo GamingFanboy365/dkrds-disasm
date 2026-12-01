@@ -434,7 +434,7 @@ ov07_func_02108a18: @ 0x02108a18
 	str r0, [r4, r2]
 	add r0, sp, #8
 	movs r2, #6
-	blx func_020762e8
+	blx MI_CpuFill8
 	add r0, sp, #8
 	add r1, sp, #0x10
 	bl func_02041128
@@ -2505,7 +2505,7 @@ ov07_func_0210a45c: @ 0x0210a45c
 	str r1, [r4, r2]
 	add r0, sp, #4
 	movs r2, #6
-	blx func_020762e8
+	blx MI_CpuFill8
 	add r0, sp, #4
 	add r1, sp, #0xc
 	bl data_02041138
@@ -4580,7 +4580,7 @@ ov07_func_0210b4a0: @ 0x0210b4a0
 	adds r0, #0x3c
 	movs r1, #0
 	movs r2, #0x60
-	blx func_020762e8
+	blx MI_CpuFill8
 	adds r0, r5, #0
 	movs r1, #0
 	adds r0, #0x94

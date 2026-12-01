@@ -1,13 +1,13 @@
 @ addresses outside this module
 	.set func_01ffc250, 0x01ffc250
 	.type func_01ffc250, %function
-	.set func_01fffa54, 0x01fffa54
-	.type func_01fffa54, %function
-	.set func_01fffa68, 0x01fffa68
-	.type func_01fffa68, %function
-	.set func_01fffa7c, 0x01fffa7c
-	.type func_01fffa7c, %function
-	.thumb_set data_020002be, 0x020002bf
+	.set OS_EnableInterrupts, 0x01fffa54
+	.type OS_EnableInterrupts, %function
+	.set OS_DisableInterrupts, 0x01fffa68
+	.type OS_DisableInterrupts, %function
+	.set OS_RestoreInterrupts, 0x01fffa7c
+	.type OS_RestoreInterrupts, %function
+	.thumb_set SVC_WaitByLoop, 0x020002bf
 	.thumb_set func_0205e554, 0x0205e555
 	.thumb_set func_0205e580, 0x0205e581
 	.thumb_set data_0205e5a8, 0x0205e5a9
@@ -173,10 +173,10 @@
 	.thumb_set func_020723ec, 0x020723ed
 	.thumb_set func_02072410, 0x02072411
 	.thumb_set func_02072434, 0x02072435
-	.set func_02072680, 0x02072680
-	.type func_02072680, %function
-	.set func_020726d8, 0x020726d8
-	.type func_020726d8, %function
+	.set OS_GetLockID, 0x02072680
+	.type OS_GetLockID, %function
+	.set OS_ReleaseLockID, 0x020726d8
+	.type OS_ReleaseLockID, %function
 	.thumb_set func_02072780, 0x02072781
 	.thumb_set func_020727b0, 0x020727b1
 	.thumb_set data_02073148, 0x02073149
@@ -192,12 +192,12 @@
 	.thumb_set func_02073954, 0x02073955
 	.thumb_set func_02073960, 0x02073961
 	.thumb_set func_020739b4, 0x020739b5
-	.set func_02073b20, 0x02073b20
-	.type func_02073b20, %function
-	.set func_02073b3c, 0x02073b3c
-	.type func_02073b3c, %function
-	.set func_02073b58, 0x02073b58
-	.type func_02073b58, %function
+	.set DC_InvalidateRange, 0x02073b20
+	.type DC_InvalidateRange, %function
+	.set DC_StoreRange, 0x02073b3c
+	.type DC_StoreRange, %function
+	.set DC_FlushRange, 0x02073b58
+	.type DC_FlushRange, %function
 	.thumb_set func_02074194, 0x02074195
 	.thumb_set func_020741e0, 0x020741e1
 	.thumb_set func_02074318, 0x02074319
@@ -211,22 +211,22 @@
 	.thumb_set func_0207470c, 0x0207470d
 	.thumb_set func_020747dc, 0x020747dd
 	.thumb_set func_0207487c, 0x0207487d
-	.set func_02074a98, 0x02074a98
-	.type func_02074a98, %function
-	.set func_02074ab0, 0x02074ab0
-	.type func_02074ab0, %function
+	.set MIi_CpuClear16, 0x02074a98
+	.type MIi_CpuClear16, %function
+	.set MIi_CpuCopy16, 0x02074ab0
+	.type MIi_CpuCopy16, %function
 	.set func_02074acc, 0x02074acc
 	.type func_02074acc, %function
-	.set func_02074ae0, 0x02074ae0
-	.type func_02074ae0, %function
-	.set func_02074b2c, 0x02074b2c
-	.type func_02074b2c, %function
-	.set func_02074bec, 0x02074bec
-	.type func_02074bec, %function
-	.set func_02074c80, 0x02074c80
-	.type func_02074c80, %function
-	.set func_02074db8, 0x02074db8
-	.type func_02074db8, %function
+	.set MIi_CpuClearFast, 0x02074ae0
+	.type MIi_CpuClearFast, %function
+	.set MIi_CpuCopyFast, 0x02074b2c
+	.type MIi_CpuCopyFast, %function
+	.set MI_CpuFill8, 0x02074bec
+	.type MI_CpuFill8, %function
+	.set MI_CpuCopy8, 0x02074c80
+	.type MI_CpuCopy8, %function
+	.set MI_UncompressLZ8, 0x02074db8
+	.type MI_UncompressLZ8, %function
 	.thumb_set func_02075b88, 0x02075b89
 	.thumb_set func_02075bd4, 0x02075bd5
 	.thumb_set func_02076828, 0x02076829
@@ -335,26 +335,26 @@
 	.thumb_set data_02087760, 0x02087761
 	.set func_02087768, 0x02087768
 	.type func_02087768, %function
-	.set func_02087a80, 0x02087a80
-	.type func_02087a80, %function
+	.set _d2f, 0x02087a80
+	.type _d2f, %function
 	.set func_02087c10, 0x02087c10
 	.type func_02087c10, %function
-	.set func_02087c8c, 0x02087c8c
-	.type func_02087c8c, %function
+	.set _dmul, 0x02087c8c
+	.type _dmul, %function
 	.set func_020881a4, 0x020881a4
 	.type func_020881a4, %function
-	.set func_02088a6c, 0x02088a6c
-	.type func_02088a6c, %function
+	.set _fgr, 0x02088a6c
+	.type _fgr, %function
 	.set data_02088ac8, 0x02088ac8
 	.set func_0208960c, 0x0208960c
 	.type func_0208960c, %function
-	.set func_02089618, 0x02089618
-	.type func_02089618, %function
-	.set func_02089654, 0x02089654
-	.type func_02089654, %function
-	.set func_02089674, 0x02089674
-	.type func_02089674, %function
+	.set _ull_mod, 0x02089618
+	.type _ull_mod, %function
+	.set _ll_mul, 0x02089654
+	.type _ll_mul, %function
+	.set _s32_div_f, 0x02089674
+	.type _s32_div_f, %function
 	.set func_02089880, 0x02089880
 	.type func_02089880, %function
-	.set func_02089a7c, 0x02089a7c
-	.type func_02089a7c, %function
+	.set _ddiv, 0x02089a7c
+	.type _ddiv, %function

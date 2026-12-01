@@ -7745,7 +7745,7 @@ ov01_func_020e5e70: @ 0x020e5e70
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_02089654
+	blx _ll_mul
 	ldr r2, ov01_data_020e5ec8 @ =0x027e0c10
 	ldr r3, [r2, #0x10]
 	ldr r6, [r2, #0x14]
@@ -7795,7 +7795,7 @@ ov01_func_020e5ecc: @ 0x020e5ecc
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
-	blx func_02089654
+	blx _ll_mul
 	ldr r3, ov01_data_020e5f20 @ =0x027e0c10
 	ldr r6, [r3, #0x10]
 	ldr r2, [r3, #0x14]

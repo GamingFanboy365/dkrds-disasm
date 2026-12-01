@@ -17,14 +17,14 @@ byte-for-byte, and the ROMs rebuild to the original SHA-1s.
 ## Progress
 
 <!-- progress:start -->
-**Project completion: 32.1%** `######--------------`
+**Project completion: 41.0%** `########------------`
 
 | Version | Overall | Matching rebuild | Functions named | File formats documented | Bytes decoded as code | Raw-encoded insns |
 |---|---|---|---|---|---|---|
-| USA (AWDE) | **34.1%** `#######-------------` | 100% (10/10 modules) | 0.1% (12/11591) | 20% | 63.3% (0x118a72/0x1bb534) | 480 |
-| Europe (AWDP) | **34.1%** `#######-------------` | 100% (10/10 modules) | 0.1% (12/11608) | 20% | 63.1% (0x11a75a/0x1bf4b4) | 478 |
-| Download Station video demo | **30.1%** `######--------------` | 100% (2/2 modules) | 0.1% (2/1711) | 0% | 7.5% (0x2ecda/0x270ab8) | 7 |
-| May 2004 "TEST CAR" prototype | **30.4%** `######--------------` | 100% (2/2 modules) | 0.7% (2/282) | 0% | 12.3% (0xb89e/0x5de14) | 17 |
+| USA (AWDE) | **37.0%** `#######-------------` | 100% (10/10 modules) | 5.9% (687/11608) | 20% | 63.3% (0x118abc/0x1bb534) | 469 |
+| Europe (AWDP) | **37.0%** `#######-------------` | 100% (10/10 modules) | 5.9% (688/11625) | 20% | 63.2% (0x11a7a4/0x1bf4b4) | 467 |
+| Download Station video demo | **53.5%** `###########---------` | 100% (2/2 modules) | 47.0% (812/1727) | 0% | 7.5% (0x2ed1c/0x270ab8) | 7 |
+| May 2004 "TEST CAR" prototype | **36.7%** `#######-------------` | 100% (2/2 modules) | 13.5% (38/282) | 0% | 12.3% (0xb89e/0x5de14) | 17 |
 
 Overall = 30% matching rebuild + 50% functions named + 20% file formats documented (`make progress` recomputes this table).
 <!-- progress:end -->
@@ -97,15 +97,21 @@ Symbols are named after their address: `func_02001234`, `data_...`,
 | `tools/regen.sh <ver>` | disasm + verify loop until everything matches |
 | `tools/unref_funcs.py <ver>` | list functions nothing refers to (dead-code candidates) |
 | `tools/unref_files.py <ver>` | list filesystem files whose names never appear in code |
+| `tools/scenes.py <ver>` | recover the scene table (docs/scenes.md) |
+| `tools/sigmatch.py`, `stubmatch.py`, `assertnames.py`, `propagate.py` | automatic function naming (docs/naming.md) |
 | `tools/progress.py` | update the progress table above |
 
 To name a function, add `<address> <name>` to
-`config/<ver>/names_<module>.txt` and run `tools/regen.sh <ver>`.
+`config/<ver>/names_<module>.txt` and run `tools/regen.sh <ver>`. The
+automatic naming tools (SDK signature matching, BIOS stubs, assert
+strings, cross-version propagation) are described in
+[`docs/naming.md`](docs/naming.md).
 
 ## Roadmap
 
-1. Name SDK / DWC / GameSpy library functions (assert strings give many
-   source file and function names).
+1. Name SDK / DWC / GameSpy library functions -- in progress: ARM7 SDK,
+   BIOS wrappers, ARM9 OS/MI/cache/matrix functions and the GameSpy
+   functions that keep asserts are done (see docs/naming.md).
 2. Name game functions; map the scene table and level loader.
 3. Document `assets.bin` and the remaining formats.
 4. Asset extractor (once the formats above are understood).

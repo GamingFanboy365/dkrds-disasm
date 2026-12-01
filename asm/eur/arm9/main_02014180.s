@@ -221,7 +221,7 @@ func_020142b0: @ 0x020142b0
 	adds r0, r4, #0
 	adds r0, #0xa8
 	ldr r0, [r0]
-	blx func_0207522c
+	blx DC_StoreRange
 	cmp r6, #0
 	beq .L02014354
 	bl func_02014bc8
@@ -1248,7 +1248,7 @@ func_020149ac: @ 0x020149ac
 	movs r1, #1
 	ldr r0, [sp, #4]
 	lsls r1, r1, #0xa
-	blx func_02075248
+	blx DC_FlushRange
 	movs r2, #1
 	ldr r0, [sp, #4]
 	movs r1, #0
@@ -1546,7 +1546,7 @@ func_02014cac: @ 0x02014cac
 	movs r1, #1
 	adds r0, r4, #0
 	lsls r1, r1, #0xa
-	blx func_0207522c
+	blx DC_StoreRange
 	movs r2, #1
 	adds r0, r4, #0
 	movs r1, #0
@@ -1617,7 +1617,7 @@ func_02014d30: @ 0x02014d30
 	movs r1, #1
 	adds r0, r4, #0
 	lsls r1, r1, #0xa
-	blx func_0207522c
+	blx DC_StoreRange
 	movs r2, #1
 	adds r0, r4, #0
 	movs r1, #0
@@ -1688,7 +1688,7 @@ func_02014db4: @ 0x02014db4
 	movs r1, #1
 	adds r0, r4, #0
 	lsls r1, r1, #0xa
-	blx func_0207522c
+	blx DC_StoreRange
 	movs r2, #1
 	adds r0, r4, #0
 	movs r1, #0
@@ -2192,7 +2192,7 @@ func_0201511c: @ 0x0201511c
 	ldr r0, [r0]
 	movs r1, #0
 	muls r2, r3, r2
-	blx func_020762e8
+	blx MI_CpuFill8
 .L0201519a:
 	pop {r3, r4, r5, pc}
 data_0201519c: @ 0x0201519c
@@ -2582,7 +2582,7 @@ func_02015360: @ 0x02015360
 	str r0, [sp]
 	ldr r0, [r0]
 	subs r1, r1, r0
-	blx func_0207522c
+	blx DC_StoreRange
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
@@ -3182,7 +3182,7 @@ func_02015830: @ 0x02015830
 	blt .L02015856
 	adds r0, r5, #0
 	movs r1, #0xc0
-	blx func_0207522c
+	blx DC_StoreRange
 	b .L020158ba
 .L0201587a:
 	movs r0, #0x60
@@ -3216,9 +3216,9 @@ func_02015830: @ 0x02015830
 	blt .L02015888
 	adds r0, r5, #0
 	movs r1, #0x60
-	blx func_0207522c
+	blx DC_StoreRange
 .L020158ba:
-	blx func_0207526c
+	blx DC_WaitWriteBufferEmpty
 	ldr r0, [sp]
 	adds r1, r5, #0
 	movs r2, #3
@@ -4284,7 +4284,7 @@ func_02016010: @ 0x02016010
 	adds r2, r4, #0
 	adds r3, r6, #0
 	str r1, [r5, #4]
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r2, [sp, #0x10]
 	adds r5, #8
 	adds3 r2, r2, 1
@@ -4327,7 +4327,7 @@ func_02016010: @ 0x02016010
 	ldr r3, [r6, #4]
 	asrs r1, r0, #0x1f
 	str r0, [sp, #0xc]
-	blx func_0208ad54
+	blx _ll_mul
 	ldr r2, [sp]
 	subs r0, r2, r0
 	str r0, [sp]
@@ -4852,7 +4852,7 @@ func_02016420: @ 0x02016420
 	movs r4, #0
 .L02016450:
 	adds r0, r5, #0
-	blx func_02070938
+	blx MTX_Identity44_
 	adds3 r4, r4, 1
 	adds r5, #0x40
 	cmp r4, #8
@@ -5750,7 +5750,7 @@ func_02016aac: @ 0x02016aac
 	add r0, sp, #0
 	adds r7, r1, #0
 	adds r4, r3, #0
-	blx func_02070938
+	blx MTX_Identity44_
 	lsls r0, r5, #4
 	str r0, [sp, #0x30]
 	lsls r0, r4, #4
@@ -8608,29 +8608,29 @@ func_02017e20: @ 0x02017e20
 	movs r0, #0
 	lsls r1, r1, #0x16
 	lsls r2, r2, #0xe
-	blx func_020761dc
+	blx MIi_CpuClearFast
 	movs r1, #7
 	movs r2, #1
 	movs r0, #0xc0
 	lsls r1, r1, #0x18
 	lsls r2, r2, #0xa
-	blx func_020761dc
+	blx MIi_CpuClearFast
 	movs r1, #5
 	movs r2, #1
 	movs r0, #0
 	lsls r1, r1, #0x18
 	lsls r2, r2, #0xa
-	blx func_020761dc
+	blx MIi_CpuClearFast
 	movs r2, #1
 	ldr r1, data_02017e6c @ =0x07000400
 	movs r0, #0xc0
 	lsls r2, r2, #0xa
-	blx func_020761dc
+	blx MIi_CpuClearFast
 	movs r2, #1
 	ldr r1, data_02017e70 @ =0x05000400
 	movs r0, #0
 	lsls r2, r2, #0xa
-	blx func_020761dc
+	blx MIi_CpuClearFast
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_02017e6c: @ 0x02017e6c

@@ -851,7 +851,7 @@ ov00_func_020ee958: @ 0x020ee958
 	ldr r1, [r7, #0xc]
 	ldr r2, [r7]
 	ldr r3, [r7, #4]
-	blx func_02089654
+	blx _ll_mul
 	ldr r2, [r7, #0x10]
 	ldr r4, [r7, #0x14]
 	adds r0, r2, r0
@@ -864,7 +864,7 @@ ov00_func_020ee958: @ 0x020ee958
 	adds r0, r4, #0
 	adds r2, r6, #0
 	movs r3, #0
-	blx func_02089654
+	blx _ll_mul
 	adds r4, r1, #0
 .Lov00_020ee994:
 	ldr r0, ov00_data_020eea08 @ =0x00000794

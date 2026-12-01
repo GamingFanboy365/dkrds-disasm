@@ -223,10 +223,10 @@
 	.thumb_set func_02071330, 0x02071331
 	.thumb_set func_020721ac, 0x020721ad
 	.thumb_set func_02072a40, 0x02072a41
-	.set func_020762e8, 0x020762e8
-	.type func_020762e8, %function
-	.set func_0207637c, 0x0207637c
-	.type func_0207637c, %function
+	.set MI_CpuFill8, 0x020762e8
+	.type MI_CpuFill8, %function
+	.set MI_CpuCopy8, 0x0207637c
+	.type MI_CpuCopy8, %function
 	.thumb_set func_0208c744, 0x0208c745
 	.thumb_set sym_020edc74, 0x020edc75
 	.thumb_set sym_020edca0, 0x020edca1

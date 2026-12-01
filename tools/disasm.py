@@ -237,7 +237,8 @@ class Disasm:
                     if ins.mn == "blx":
                         tthumb = not thumb
                     if self.in_mod(ins.target):
-                        if ins.kind == "call" and self.noisy(ins.target):
+                        if ins.kind == "call" and self.noisy(ins.target) \
+                                and not self.short_stub(ins.target, tthumb):
                             pass  # real code does not call into compressed data
                         else:
                             if ins.kind == "call":
@@ -304,6 +305,22 @@ class Disasm:
                         seeds.append((ins.addr + 4, False))
                     return seeds
         return None
+
+    def short_stub(self, a, thumb, limit=6):
+        """A tiny leaf stub (e.g. a BIOS-call wrapper hidden among the secure
+        area's filler): up to `limit` plain instructions ending in bx lr."""
+        for _ in range(limit):
+            if self.forced(a):
+                return False
+            ins = decode(self.m, a, thumb)
+            if ins is None or ins.target is not None or ins.pool is not None:
+                return False
+            if ins.mn == "bx" and ins.ops == "lr":
+                return True
+            if is_terminator(ins):
+                return False
+            a += ins.size
+        return False
 
     def thumb_switch(self, ins):
         """MWCC Thumb jump table:
@@ -920,6 +937,18 @@ def load_data_ranges(ver, name):
     return out
 
 
+def load_seeds(ver, name):
+    """config/<ver>/code_<module>.txt: '<hex address> arm|thumb' extra entry points."""
+    p = f"config/{ver}/code_{name}.txt"
+    out = []
+    if os.path.exists(p):
+        for ln in open(p):
+            ln = ln.split("#", 1)[0].split()
+            if len(ln) >= 2:
+                out.append((int(ln[0], 16), ln[1] == "thumb"))
+    return out
+
+
 def load_raw(ver, name):
     p = f"config/{ver}/raw_{name}.txt"
     if not os.path.exists(p):
@@ -936,7 +965,8 @@ def main():
     ext_seeds = {}
     for m in mods:
         if m.name in ("arm9", "arm7"):
-            d = analyse(m, raw=load_raw(ver, m.name), names=load_names(ver, m.name), data_ranges=load_data_ranges(ver, m.name))
+            d = analyse(m, load_seeds(ver, m.name), raw=load_raw(ver, m.name), names=load_names(ver, m.name),
+                        data_ranges=load_data_ranges(ver, m.name))
             dis[m.name] = d
             for t, th, kind, src in d.ext_refs:
                 ext_seeds.setdefault(t, th)
@@ -949,7 +979,8 @@ def main():
         for t, th in ext_seeds.items():
             if d0.in_mod(t) and d0.trial(t, th):
                 extra.append((t, th))
-        dis[m.name] = analyse(m, extra, raw=load_raw(ver, m.name), names=load_names(ver, m.name), data_ranges=load_data_ranges(ver, m.name))
+        dis[m.name] = analyse(m, extra + load_seeds(ver, m.name), raw=load_raw(ver, m.name),
+                              names=load_names(ver, m.name), data_ranges=load_data_ranges(ver, m.name))
     em = Emitter(ver, mods, dis, {})
     em.mods_by_name = {m.name: m for m in mods}
     stats = {}

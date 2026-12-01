@@ -280,8 +280,8 @@ func_0200d1a4: @ 0x0200d1a4
 	mov r0, r2
 	bx lr
 
-	arm_func_start func_0200d1c0
-func_0200d1c0: @ 0x0200d1c0
+	arm_func_start copysign
+copysign: @ 0x0200d1c0
 	push {r0, r1, r2, r3}
 	ldr r1, [sp, #4]
 	ldr r0, [sp, #0xc]
@@ -482,7 +482,7 @@ func_0200d2d0: @ 0x0200d2d0
 	ldr r3, [sp, #0x1c]
 	ldr r0, data_0200d5a0 @ =0x8800759c
 	ldr r1, data_0200d5a4 @ =0x7e37e43c
-	bl func_0200d1c0
+	bl copysign
 	mov r2, r0
 	mov r3, r1
 	ldr r0, data_0200d5a0 @ =0x8800759c
@@ -515,7 +515,7 @@ func_0200d2d0: @ 0x0200d2d0
 	ldr r3, [sp, #0x1c]
 	ldr r0, data_0200d5a0 @ =0x8800759c
 	ldr r1, data_0200d5a4 @ =0x7e37e43c
-	bl func_0200d1c0
+	bl copysign
 	mov r2, r0
 	mov r3, r1
 	ldr r0, data_0200d5a0 @ =0x8800759c
@@ -530,7 +530,7 @@ func_0200d2d0: @ 0x0200d2d0
 	ldr r3, [sp, #0x1c]
 	ldr r0, data_0200d590 @ =0xc2f8f359
 	ldr r1, data_0200d594 @ =0x01a56e1f
-	bl func_0200d1c0
+	bl copysign
 	mov r2, r0
 	mov r3, r1
 	ldr r0, data_0200d590 @ =0xc2f8f359
@@ -1493,7 +1493,7 @@ func_0200e1e8: @ 0x0200e1e8
 	mov r1, r8
 	mov r2, r4
 	mov r3, r6
-	bl func_02008dbc
+	bl _ull_mod
 	add r1, sl, r7
 	add r3, r1, #5
 	and r2, r0, #0xff
@@ -2130,13 +2130,13 @@ func_0200f0d8: @ 0x0200f0d8
 	ldr r0, [r5]
 	lsl r4, r2, #4
 	sub r0, r1, r0, lsl #4
-	bl func_0200f338
+	bl abs
 	cmp r0, r4
 	bge .L0200f120
 	ldr r1, [r6, #8]
 	ldr r0, [r5, #8]
 	sub r0, r1, r0, lsl #4
-	bl func_0200f338
+	bl abs
 	cmp r0, r4
 	movlt r0, #1
 	poplt {r4, r5, r6, lr}
@@ -2182,25 +2182,25 @@ func_0200f12c: @ 0x0200f12c
 	add r2, sp, #0x48
 	lsl r3, r3, #4
 	str r3, [sp, #0x74]
-	bl func_02005b28
+	bl VEC_Subtract
 	add r0, sp, #0x48
 	add r1, sp, #0x3c
-	bl func_02005908
+	bl VEC_Normalize
 	add r0, sp, #0x60
 	add r1, sp, #0x54
 	add r2, sp, #0
-	bl func_02005b28
+	bl VEC_Subtract
 	add r0, sp, #0x6c
 	add r1, sp, #0x54
 	add r2, sp, #0xc
-	bl func_02005b28
+	bl VEC_Subtract
 	add r0, sp, #0x3c
 	add r1, sp, #0xc
 	add r2, sp, #0x18
-	bl func_02005a48
+	bl VEC_CrossProduct
 	add r0, sp, #0
 	add r1, sp, #0x18
-	bl func_02005ae4
+	bl VEC_DotProduct
 	mvn r1, #7
 	cmp r0, r1
 	ble .L0200f22c
@@ -2218,10 +2218,10 @@ func_0200f12c: @ 0x0200f12c
 	add r1, sp, #0x54
 	add r2, sp, #0x24
 	mov r0, r4
-	bl func_02005b28
+	bl VEC_Subtract
 	add r0, sp, #0x24
 	add r1, sp, #0x18
-	bl func_02005ae4
+	bl VEC_DotProduct
 	.word 0xe0c01097, 0xe1a05621, 0xe1a06fc7, 0xe1955a00
 	.word 0x4a000001, 0xe3550a01, 0xda000006, 0xe3a00000
 	.word 0xe5880000, 0xe5880004, 0xe28dd078, 0xe5880008
@@ -2238,8 +2238,8 @@ func_0200f12c: @ 0x0200f12c
 	.word 0x55884004, 0x55880008, 0x53a00001, 0xe28dd078
 	.word 0xe8bd41f0, 0xe12fff1e
 
-	arm_func_start func_0200f338
-func_0200f338: @ 0x0200f338
+	arm_func_start abs
+abs: @ 0x0200f338
 	cmp r0, #0
 	rsblt r0, r0, #0
 	bx lr
@@ -2362,7 +2362,7 @@ func_0200f454: @ 0x0200f454
 	ldr r2, data_0200f514 @ =0x00007fff
 	mov r1, #0x1f
 	mov r3, #0x3f
-	bl func_02004e64
+	bl G3X_SetClearColor
 	add sp, sp, #0x14
 	pop {r4, r5, lr}
 	bx lr
@@ -2886,7 +2886,7 @@ func_02010494: @ 0x02010494
 	sub sp, sp, #0xc
 	bl func_02005084
 	bl func_02004df8
-	bl func_02004f40
+	bl G3X_InitMtxStack
 	mov r0, #1
 	bl func_020046a4
 	mov r0, #8
@@ -2939,7 +2939,7 @@ func_02010494: @ 0x02010494
 	strh r0, [r5]
 	str r4, [lr]
 	str r0, [sp]
-	bl func_02004e64
+	bl G3X_SetClearColor
 	ldr r2, data_020105e0 @ =0xbfff0000
 	ldr r1, data_020105e4 @ =0x04000580
 	mov r0, #0x190000

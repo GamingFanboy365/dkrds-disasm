@@ -7,18 +7,237 @@ data_02000000: @ 0x02000000
 	.word 0x7eb7f39d, 0x58c35e92, 0x426431e0, 0xf7104f2a
 	.word 0xb80438e9, 0x9a280e83, 0xc244131b, 0x0982bbed
 	.word 0xb686095f, 0x90a9195e, 0xda00e838, 0x1447f3e7
-	.word 0xff87390b, 0xdf0cb8b2, 0xe55c4770, 0x41d35aad
-	.word 0x71e6a1bc, 0x53c9ab73, 0x4c6aaaa2, 0x09bf95a3
-	.word 0xfb88b967, 0xaf2957ea, 0xd96e9306, 0xe5a7dbed
-	.word 0x3db7ae7e, 0x2c84edd3, 0x5b293a32, 0x1a9fe62c
-	.word 0x153f81df, 0x61c5bdb7, 0xc39f32d9, 0x813f56f0
-	.word 0xfdecb74f, 0x8bca2f11, 0xb350b55d, 0x41da89ae
-	.word 0xbea0cde4, 0x3015ade9, 0xdf0b03d7, 0x2b7a4770
+	.word 0xff87390b
+	.byte 0xb2, 0xb8
+
+	thumb_func_start SVC_CpuSetFast
+SVC_CpuSetFast: @ 0x02000066
+	svc #0xc
+	bx lr
+	.byte 0x5c, 0xe5
+	.word 0x41d35aad, 0x71e6a1bc, 0x53c9ab73, 0x4c6aaaa2
+	.word 0x09bf95a3, 0xfb88b967, 0xaf2957ea, 0xd96e9306
+	.word 0xe5a7dbed, 0x3db7ae7e, 0x2c84edd3, 0x5b293a32
+	.word 0x1a9fe62c, 0x153f81df, 0x61c5bdb7, 0xc39f32d9
+	.word 0x813f56f0, 0xfdecb74f, 0x8bca2f11, 0xb350b55d
+	.word 0x41da89ae, 0xbea0cde4, 0x3015ade9
+	.byte 0xd7, 0x03
+
+	thumb_func_start SVC_CpuSet
+SVC_CpuSet: @ 0x020000ca
+	svc #0xb
+	bx lr
+	.byte 0x7a, 0x2b
 	.word 0xff3120fd, 0xa3a0f352, 0x81b11364, 0x7921ec1f
 	.word 0x6094c7e2, 0x5d455043, 0x538096d5, 0xf7dbf6d1
 	.word 0xf4ef5d77, 0xb694fe7e, 0xd2c7a24e, 0x82951cb5
 data_02000100: @ 0x02000100
-	.incbin "build/usa/extract/arm9.bin", 0x100, 0x700
+	.word 0x55306247, 0xb1ad1427, 0x37ffbc67, 0x863d1a89
+	.word 0x25d856e8, 0x86efd621, 0xb4227bbb
+	.byte 0xb0, 0x86
+
+	thumb_func_start SVC_Halt
+SVC_Halt: @ 0x0200011e
+	svc #6
+	bx lr
+	.byte 0xd3, 0xbd
+	.word 0x9a4af3ae, 0x3d59c904, 0xd99ad34b, 0xec79112f
+	.word 0x723e7df4, 0x268b8742, 0x9bbbd6df, 0xb3243026
+	.word 0x52a0bf2f, 0x59ee0ce7, 0xd625294b, 0x371c08db
+	.word 0xd356f9a3, 0x557f6bb6, 0x36ae75da, 0xb9cc5119
+	.word 0x33ea6030, 0xc6722da6, 0x027a9036, 0xe7784f64
+	.byte 0x95, 0xc5
+
+	thumb_func_start SVC_WaitIntr
+SVC_WaitIntr: @ 0x02000176
+	movs r2, #0
+	svc #4
+	bx lr
+	.word 0x23f12a27, 0x32ce969c, 0x9f16a23c, 0x4af70069
+	.word 0xaa29891b, 0xa71197d5, 0x7c29631c, 0x521b5dab
+	.word 0x4e7a344e, 0x1fd23f6f, 0xbcf942d7, 0x63a892e0
+	.word 0x666db12a, 0x9a720144, 0xfa4d9ed9, 0x3729725d
+	.word 0x32fb56a5, 0xc3d79304, 0x72413406, 0x66b3533e
+	.word 0x64d06639
+	.byte 0xbd, 0x6a
+
+	thumb_func_start SVC_Sqrt
+SVC_Sqrt: @ 0x020001d2
+	svc #0xd
+	bx lr
+	.byte 0x1d, 0x9d
+	.word 0x33a5ebf7, 0x9b171581, 0xb657c6a7, 0x4edd00c4
+	.word 0x97c45cbc, 0x3786538b, 0xe40c9d7a, 0xedd31cc3
+	.word 0xe394cf04, 0x2d40a545, 0xa206f8fd, 0xfb71403c
+	.word 0x7d13a94a, 0xd6c18c5e, 0x656c4ebe, 0x7488d1f0
+	.word 0xeae6d69e, 0x2ef4f0de, 0x7fb98c6f, 0x39b5aa51
+	.word 0xe507169b, 0xecdf64c0, 0xf62212a6, 0x0b9025f6
+	.word 0x195ea387, 0xdc65b45e, 0x19bbe280, 0xdccf5bf4
+	.word 0xb86c1122, 0x3c20d7da
+	.byte 0x65, 0xdc
+
+	thumb_func_start SVC_UncompressLZ16FromDevice
+SVC_UncompressLZ16FromDevice: @ 0x02000252
+	svc #0x12
+	bx lr
+	.byte 0xc0, 0x66
+	.word 0xf52a5d6d, 0x21daec1f, 0xdb705c46, 0xbfd82e57
+	.word 0x8c8a3061, 0x9ccc9080, 0xe34f444d, 0x06a95f36
+	.word 0x9ca065d9, 0x33689881, 0x0f1d1bb8, 0x48af267d
+	.word 0xbc1e5e8b, 0xdcc6ac27, 0x546a0b7f, 0x33b84ef0
+	.word 0x0860ff4e, 0xb304ebbd, 0x7ff721d7, 0x72901795
+	.word 0xe7e41e95, 0x42810072, 0xe9c1bb79, 0x98b131c0
+	.word 0xd6300245
+	.byte 0xba, 0x2c
+
+	thumb_func_start SVC_WaitByLoop
+SVC_WaitByLoop: @ 0x020002be
+	svc #3
+	bx lr
+	.byte 0xf5, 0x3b
+	.word 0xb4c10f5c, 0x83193a2a, 0x990fbc7c, 0xee795e96
+	.word 0x3cdd01fc, 0x2dcbf685, 0x53912c54, 0xf8d69489
+	.word 0x3f97ae4e, 0xe0553f59, 0x6715b44d, 0x369bcf25
+	.word 0xe96d57fe, 0xfda7c63c, 0xfe5def45, 0x13d02973
+	.word 0x506b29cb, 0x8a323837, 0x572c232e, 0x8dea7e36
+	.word 0xc416855a, 0xf6f57ce8, 0xc1068763, 0x00bc67e4
+	.word 0x8e9b7c56, 0x9e567b38, 0xc86fc299, 0x35f6957b
+
+	thumb_func_start SVC_Div
+SVC_Div: @ 0x02000334
+	svc #9
+	bx lr
+	.word 0xd3099631, 0x23903dbd, 0x8daca029, 0x93d27611
+	.word 0xf3b3116a, 0xa82fc5a1, 0xd04dc1c3, 0x0f58c160
+	.word 0xb850d04b, 0x09363f55, 0x77e9eab8, 0x98d22869
+	.word 0xe391e0d2, 0x3dd16a82, 0x64b2deb9, 0x42be1232
+	.word 0xdd0fea3d, 0xf40f7485, 0x270211dc, 0x33f448f3
+	.word 0xe3be9216, 0x22e4edbf, 0x0ed5e0e3, 0xba9e8aa9
+	.word 0x4331fcc4
+	.byte 0x83, 0xfb
+
+	thumb_func_start SVC_UncompressRL8
+SVC_UncompressRL8: @ 0x0200039e
+	svc #0x14
+	bx lr
+	.byte 0x2b, 0xe5
+	.word 0xec557e21, 0xbb734049, 0x607a1750, 0x1e6b8420
+	.word 0x13be530f, 0x14353fd0, 0xb026865b, 0x2b609b96
+	.word 0x3cd90260, 0x254f481b, 0x5b391737, 0xd73ba5ad
+	.word 0x2ecd8dc4, 0xdbb21053, 0x34f13460, 0xfa5bad7a
+	.word 0xebef0555, 0x228a6fbd, 0x5e6dd8d2
+
+	thumb_func_start SVC_DivRem
+SVC_DivRem: @ 0x020003f0
+	svc #9
+	adds r0, r1, #0
+	bx lr
+	.byte 0xe0, 0x03
+	.word 0x54bfb38d, 0xd318df9e, 0x34682f19, 0xc84708b5
+	.word 0x3db94333, 0xd86517c6, 0xab115ffc, 0xbc2ae27b
+	.word 0xf6dd040c, 0x789844af, 0x141de80e, 0x86280037
+	.word 0xb48c7909, 0xd5822582, 0x9ef21cfc, 0xbb9b1d6c
+	.word 0x810d89bd, 0x4dc2845e, 0xc3b5bbc0, 0x80c34160
+	.word 0x77160022, 0xa8c53013, 0x3d9ef38a, 0x6d86dba8
+	.word 0xd701d015, 0xd9c743bf, 0x0092b46b, 0x995a00b9
+	.word 0xfa7f3fa1, 0xd0d6a704
+
+	thumb_func_start SVC_UncompressHuffmanFromDevice
+SVC_UncompressHuffmanFromDevice: @ 0x02000470
+	svc #0x13
+	bx lr
+	.word 0x5d8e3fce, 0x64eded01, 0xfa39bf6f, 0xf6cc5c1f
+	.word 0x9a1c55db, 0xf6e5f75d, 0x0aa41235, 0x6f615d8d
+	.word 0xca7162b1, 0x08e3b637, 0xf22048ed, 0x3fc046e7
+	.word 0xd0e8fff1, 0x8666d334, 0xdaba6e3e, 0xac2dd333
+	.word 0xc04f60db, 0x235a4127, 0x31b947d6, 0x272687cf
+	.word 0x1698f7ae, 0xf93a7a8b, 0x3737f944, 0xa6457388
+	.word 0xbb65b5ef, 0xccf4dfa3, 0xa1505080, 0x057d511d
+	.byte 0xc2, 0x76
+
+	thumb_func_start SVC_UnpackBits
+SVC_UnpackBits: @ 0x020004e6
+	svc #0x10
+	bx lr
+	.byte 0xdd, 0xab
+	.word 0xbb93fff5, 0xa4819f88, 0x8d18bf37, 0xb739b9f0
+	.word 0xf25e21db, 0x60002597, 0xf0e1e87c, 0xdaa40401
+	.word 0x5b1a4416, 0xeca4e10b, 0xf4fe6d22, 0x8dfe32e8
+	.word 0xc68abec3, 0x8080a97f, 0xba65967c, 0x5d4e49c4
+	.word 0xfa810984, 0x77c34c6a, 0x15fea033, 0x17b78c13
+	.word 0x673994b0, 0xc9e2b494, 0xd42f2f02, 0x13a60485
+	.byte 0xfa, 0xab
+
+	thumb_func_start SVC_GetCRC16
+SVC_GetCRC16: @ 0x0200054e
+	svc #0xe
+	bx lr
+	.byte 0xa4, 0xc5
+	.word 0x0826d37d, 0x654e7861, 0x493dd317, 0xedebbdd9
+	.word 0x4a2dfa83, 0x004efae7, 0xf69860b5, 0x9b960f92
+	.word 0x08c86743, 0x53846160, 0x5a736f93, 0x677a532f
+	.word 0x225cde1d, 0xf582faa0, 0x98f732fe, 0x32af8d51
+	.word 0xf292bffb, 0xf107321e, 0x56516698, 0x2148b218
+	.word 0x108ca889, 0x95126371, 0x55229ba5, 0x34aa65f8
+	.word 0xb7628a00, 0x4d3bb79a, 0x06b0ca68, 0x1c5ba767
+
+	thumb_func_start IsMmemExpanded
+IsMmemExpanded: @ 0x020005c4
+	svc #0xf
+	bx lr
+	.word 0xcc156696, 0x1dc7cc70, 0x33d1836f, 0x4c663255
+	.word 0xbf09dc80, 0x6bb0efa0, 0x357d116e, 0xadc4494a
+	.word 0x2441eedd, 0x081746e2, 0xc81d88e1, 0x23d7ba25
+	.word 0xe235832d, 0xb487223a, 0x270be929, 0xa8f538ea
+	.word 0x5ed37c4b, 0x6ed573cf, 0x7525b9db, 0x0792da59
+	.word 0xa35d25f4, 0x92eef79b, 0xdf09a6c6, 0x356092ef
+	.word 0xba9b8ac6
+
+	thumb_func_start SVC_SoftReset
+SVC_SoftReset: @ 0x0200062c
+	svc #0
+	bx lr
+	.word 0xb076cdd2, 0xecd17e95, 0x0d77b3ec, 0xf595e481
+	.word 0x604c9a18, 0xcf7f8e2d, 0x6363e87f, 0x20f01b93
+	.word 0xa21a6f56, 0xdd4c656e, 0x382473cd, 0x899f2f15
+	.word 0xf6fd90df, 0xefcc023a, 0x50f0b991, 0xdd45c5bd
+	.word 0x8c858ca9, 0xa331a889, 0xe350af5d, 0x0391ae7b
+	.word 0x49e550a8, 0x3936b6f1, 0x2dbd8884, 0x057c6134
+	.word 0x7a0bed29, 0x60c6d52a
+
+	thumb_func_start SVC_UncompressLZ8
+SVC_UncompressLZ8: @ 0x02000698
+	svc #0x11
+	bx lr
+	.word 0xff7a291b, 0xf9e82a2f, 0x0e3985b5, 0x48b3a3d6
+	.word 0x4c7eeda1, 0xb49e7b20, 0x6582fce4, 0xd4aa9cc7
+	.word 0x2754aba8, 0xf889054b, 0x6573091b, 0x2e3f7a31
+	.word 0xcf713fbd, 0x9095a9d4, 0x650184e3, 0xc0fee750
+	.word 0x7befa37d, 0xbb50d847, 0x3c84d8da, 0x01bd69c6
+	.word 0x54e4676e, 0x6c67f921, 0xa2ce29af, 0x20f1af20
+	.word 0x90f44bc0, 0xa90906d7, 0xb35b3148, 0xdf154f4f
+	.word 0x33e74770, 0x498fa060, 0x913153dd, 0xafe3cd20
+	.word 0x1f89a1b1, 0xe965ff7e, 0x2aa763ce, 0x7d113fb4
+	.word 0x61352b5d, 0xeb2e69f0, 0xa78ae3e2, 0xb7f64cbc
+	.word 0xcaf01166, 0xc67d1aa5, 0x80339b5c, 0x34760362
+	.word 0x17ace4a0, 0xb9493855, 0x1d122b70, 0x38e45cec
+	.word 0x6ece2e8f, 0x36a96dfa, 0x970e1234, 0x75560827
+	.word 0xda21bc57, 0xd329c8fb, 0x388722ff
+
+	thumb_func_start SVC_WaitVBlankIntr
+SVC_WaitVBlankIntr: @ 0x02000778
+	movs r2, #0
+	svc #5
+	bx lr
+	.byte 0xb0, 0x79
+	.word 0xe4182f40, 0x81d39fff, 0xc9fbd718, 0x59dd8c6f
+	.word 0xe88862c5, 0xd0af672e, 0x6839eaff, 0x705d5d9c
+	.word 0x43d0b118, 0x36b197db, 0x2304c039, 0xf8364598
+	.word 0xe06e5692, 0xfd3c4497, 0x40a16858, 0x2bc056cb
+	.word 0x0795ab58, 0x85641933, 0x1a43c14e, 0xb1fea9a5
+	.word 0xdb4b34ea, 0x4762eb5a, 0x6380a752, 0x5873ee79
+	.word 0x87ab97f7, 0xadc3aa3b, 0x07033e85, 0xc8c8d3c1
+	.word 0x7ba6f63c, 0xc4e5fdb4, 0x29f1efc8, 0x0000b866
 
 	arm_func_start _start
 _start: @ 0x02000800
@@ -28,7 +247,7 @@ _start: @ 0x02000800
 	ldrh r0, [ip, #6]
 	cmp r0, #0
 	bne .L02000808
-	bl func_02000a78
+	bl init_cp15
 	mov r0, #0x13
 	msr cpsr_c, r0
 	ldr r0, data_02000918 @ =0x027e0000
@@ -61,8 +280,8 @@ _start: @ 0x02000800
 	bl func_0200093c
 	ldr r1, data_02000928 @ =0x02000b64
 	ldr r0, [r1, #0x14]
-	bl func_02000950
-	bl func_020009fc
+	bl MIi_UncompressBackward
+	bl do_autoload
 	ldr r0, data_02000928 @ =0x02000b64
 	ldr r1, [r0, #0xc]
 	ldr r2, [r0, #0x10]
@@ -123,8 +342,8 @@ func_0200093c: @ 0x0200093c
 	blt .L02000940
 	bx lr
 
-	arm_func_start func_02000950
-func_02000950: @ 0x02000950
+	arm_func_start MIi_UncompressBackward
+MIi_UncompressBackward: @ 0x02000950
 	cmp r0, #0
 	beq .L020009f8
 	push {r4, r5, r6, r7}
@@ -177,8 +396,8 @@ func_02000950: @ 0x02000950
 .L020009f8:
 	bx lr
 
-	arm_func_start func_020009fc
-func_020009fc: @ 0x020009fc
+	arm_func_start do_autoload
+do_autoload: @ 0x020009fc
 	ldr r0, data_02000a70 @ =0x02000b64
 	ldr r1, [r0]
 	ldr r2, [r0, #4]
@@ -218,8 +437,8 @@ data_02000a70: @ 0x02000a70
 .L02000a74:
 	bx lr
 
-	arm_func_start func_02000a78
-func_02000a78: @ 0x02000a78
+	arm_func_start init_cp15
+init_cp15: @ 0x02000a78
 	mrc p15, #0, r0, c1, c0, #0
 	ldr r1, data_02000b30 @ =0x000f9005
 	bic r0, r0, r1
@@ -1138,7 +1357,7 @@ func_02002004: @ 0x02002004
 	adds r1, r2, r1
 	adds r0, r4, #2
 	movs r2, #0x10
-	blx func_02074c80
+	blx MI_CpuCopy8
 	adds r0, r4, #1
 	movs r1, #3
 	movs r2, #5
@@ -3180,7 +3399,7 @@ func_02003008: @ 0x02003008
 	movs r1, #2
 	movs r5, #0
 	str r1, [r0, #0xc]
-	blx func_02072680
+	blx OS_GetLockID
 	adds r4, r0, #0
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
@@ -3294,7 +3513,7 @@ func_02003008: @ 0x02003008
 	bl func_02079ae0
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
-	blx func_020726d8
+	blx OS_ReleaseLockID
 	cmp r5, #0
 	beq .L02003118
 	adds r0, r5, #0
@@ -3331,7 +3550,7 @@ func_02003140: @ 0x02003140
 	str r1, [r0, #0xc]
 	movs r0, #0
 	str r0, [sp, #0xc]
-	blx func_02072680
+	blx OS_GetLockID
 	movs r0, #1
 	str r0, [sp, #8]
 .L02003156:
@@ -3414,7 +3633,7 @@ func_02003140: @ 0x02003140
 	movs r0, #0
 	mvns r0, r0
 	str r0, [sp, #0x10]
-	blx func_02072680
+	blx OS_GetLockID
 	adds r5, r0, #0
 	lsls r0, r5, #0x10
 	lsrs r0, r0, #0x10
@@ -3430,7 +3649,7 @@ func_02003140: @ 0x02003140
 	bl func_02079ae0
 	lsls r0, r5, #0x10
 	lsrs r0, r0, #0x10
-	blx func_020726d8
+	blx OS_ReleaseLockID
 	cmp r6, #0
 	bne .L0200322e
 	bl func_02003b54
@@ -3507,7 +3726,7 @@ func_0200327c: @ 0x0200327c
 	ldr r0, data_020032e8 @ =0x0209e2a0
 	movs r1, #2
 	str r1, [r0, #0xc]
-	blx func_02072680
+	blx OS_GetLockID
 	ldr r0, data_020032e8 @ =0x0209e2a0
 	str r7, [r5, #0x10]
 	ldr r0, [r0, #0x28]
@@ -3809,7 +4028,7 @@ func_020034d8: @ 0x020034d8
 	mvns r0, r0
 	cmp r1, r0
 	bne .L020034f6
-	blx func_02072680
+	blx OS_GetLockID
 	str r0, [r4, #0x38]
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
@@ -4023,7 +4242,7 @@ func_02003660: @ 0x02003660
 	movs r1, #2
 	adds r5, r2, #0
 	str r1, [r0, #0xc]
-	blx func_02072680
+	blx OS_GetLockID
 	adds r4, r0, #0
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
@@ -4043,7 +4262,7 @@ func_02003660: @ 0x02003660
 	bl func_02079ae0
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
-	blx func_020726d8
+	blx OS_ReleaseLockID
 	ldr r0, data_020036b0 @ =0x0209e2a0
 	ldr r0, [r0, #0xc]
 	cmp r0, #2
@@ -4095,12 +4314,12 @@ func_020036d8: @ 0x020036d8
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #0x18
-	blx func_02074c80
+	blx MI_CpuCopy8
 	adds r1, r4, #0
 	adds r0, r6, #0
 	adds r1, #0x18
 	adds r2, r7, #0
-	blx func_02074c80
+	blx MI_CpuCopy8
 	adds r0, r4, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -4473,7 +4692,7 @@ func_0200398c: @ 0x0200398c
 	ldr r0, [r4, #0x38]
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	blx func_020726d8
+	blx OS_ReleaseLockID
 .L020039ae:
 	ldr r0, [r4]
 	cmp r0, #0
@@ -4779,7 +4998,7 @@ func_02003bc4: @ 0x02003bc4
 	ldr r0, data_02003c54 @ =0x0209e2a0
 	movs r1, #2
 	str r1, [r0, #0xc]
-	blx func_02072680
+	blx OS_GetLockID
 	adds r4, r0, #0
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
@@ -4830,7 +5049,7 @@ func_02003bc4: @ 0x02003bc4
 	bl func_02079ae0
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
-	blx func_020726d8
+	blx OS_ReleaseLockID
 	ldr r0, data_02003c54 @ =0x0209e2a0
 	ldr r0, [r0, #0xc]
 	cmp r0, #2

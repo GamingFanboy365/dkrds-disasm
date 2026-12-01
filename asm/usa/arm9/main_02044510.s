@@ -7425,7 +7425,7 @@ func_02048180: @ 0x02048180
 	adds r1, r5, r4
 	adds r1, #8
 	movs r2, #0x20
-	blx func_02074ab0
+	blx MIi_CpuCopy16
 	movs r1, #0
 	ldr r0, data_020482ac @ =0x802db846
 	mvns r1, r1

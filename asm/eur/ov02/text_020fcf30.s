@@ -1629,7 +1629,7 @@ ov02_data_020fd954: @ 0x020fd954
 	ldr r0, [r0]
 	adds r1, r4, #0
 	lsls r2, r2, #4
-	blx func_0207637c
+	blx MI_CpuCopy8
 	movs r0, #0x2f
 	str r0, [sp]
 	movs r0, #0
@@ -2130,7 +2130,7 @@ ov02_func_020fddcc: @ 0x020fddcc
 	ldr r0, [r0]
 	adds r1, r4, #0
 	lsls r2, r2, #4
-	blx func_0207637c
+	blx MI_CpuCopy8
 	movs r0, #0x2f
 	str r0, [sp]
 	movs r0, #0
@@ -2458,7 +2458,7 @@ ov02_data_020fe154: @ 0x020fe154
 	ldr r0, [r0]
 	adds r1, r4, #0
 	lsls r2, r2, #4
-	blx func_0207637c
+	blx MI_CpuCopy8
 	movs r0, #0x2f
 	str r0, [sp]
 	movs r0, #0
@@ -2790,7 +2790,7 @@ ov02_data_020fe59c: @ 0x020fe59c
 	ldr r0, [r0]
 	adds r1, r4, #0
 	lsls r2, r2, #4
-	blx func_0207637c
+	blx MI_CpuCopy8
 	movs r0, #0x2f
 	str r0, [sp]
 	movs r0, #0
@@ -3086,7 +3086,7 @@ ov02_data_020fe59c: @ 0x020fe59c
 	ldr r0, [r0]
 	adds r1, r4, #0
 	lsls r2, r2, #4
-	blx func_0207637c
+	blx MI_CpuCopy8
 	movs r0, #0x2f
 	str r0, [sp]
 	movs r0, #0
@@ -3428,7 +3428,7 @@ ov02_data_020fe920: @ 0x020fe920
 	ldr r0, [r0]
 	adds r1, r4, #0
 	lsls r2, r2, #4
-	blx func_0207637c
+	blx MI_CpuCopy8
 	movs r0, #0x2f
 	str r0, [sp]
 	movs r0, #0
@@ -4155,7 +4155,7 @@ ov02_data_020fedb0: @ 0x020fedb0
 	ldr r0, [r0]
 	adds r1, r4, #0
 	lsls r2, r2, #4
-	blx func_0207637c
+	blx MI_CpuCopy8
 	movs r0, #0x2f
 	str r0, [sp]
 	movs r0, #0
@@ -4882,7 +4882,7 @@ ov02_func_020ff62c: @ 0x020ff62c
 	strb r1, [r0]
 	adds r0, r7, #0
 	bl func_0201fe04
-	blx func_01fffa54
+	blx OS_EnableInterrupts
 	ldr r1, ov02_data_020ff710 @ =0x04000208
 	ldrh r0, [r1]
 	movs r0, #1
@@ -5721,14 +5721,14 @@ ov02_func_020ffbd0: @ 0x020ffbd0
 	asrs r1, r0, #0x1f
 	adds r2, r0, #0
 	adds r3, r1, #0
-	blx func_0208ad54
+	blx _ll_mul
 	str r0, [sp, #0xc]
 	ldr r0, [sp, #8]
 	adds r6, r1, #0
 	adds r1, r7, #0
 	adds r2, r0, #0
 	adds r3, r7, #0
-	blx func_0208ad54
+	blx _ll_mul
 	movs r2, #2
 	ldr r3, [sp, #0xc]
 	lsls r2, r2, #0xa

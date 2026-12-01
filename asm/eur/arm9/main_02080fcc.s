@@ -5,7 +5,7 @@
 func_02080fcc: @ 0x02080fcc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
-	blx func_01fffa68
+	blx OS_DisableInterrupts
 	adds r4, r0, #0
 	bl func_02080ea4
 	cmp r0, #0
@@ -22,7 +22,7 @@ func_02080fde: @ 0x02080fde
 	bl func_02080ed4
 .L02080fee:
 	adds r0, r4, #0
-	blx func_01fffa7c
+	blx OS_RestoreInterrupts
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 data_02080ff8: @ 0x02080ff8
@@ -35,7 +35,7 @@ func_02080ffc: @ 0x02080ffc
 	ldr r0, data_02081014 @ =0x020e3f24
 	str r1, [r0, #8]
 	movs r0, #0x1e
-	blx func_0208ad74
+	blx _s32_div_f
 	ldr r1, data_02081014 @ =0x020e3f24
 	str r0, [r1, #0xc]
 	movs r0, #0x1e
@@ -57,7 +57,7 @@ func_02081018: @ 0x02081018
 data_02081028: @ 0x02081028
 	.word 0x020e3f24
 data_0208102c: @ 0x0208102c
-	.word func_020762e8
+	.word MI_CpuFill8
 
 	thumb_func_start func_02081030
 func_02081030: @ 0x02081030
@@ -71,7 +71,7 @@ func_02081030: @ 0x02081030
 	adds r0, r1, r0
 	movs r1, #0
 	movs r2, #0x1e
-	blx func_020762e8
+	blx MI_CpuFill8
 	ldr r0, data_0208105c @ =0x020e3f24
 	movs r2, #0
 	ldr r1, [r0, #4]
@@ -151,7 +151,7 @@ func_020810b4: @ 0x020810b4
 	ldr r2, [r2, #8]
 	adds r0, r5, #2
 	adds r1, r4, #3
-	blx func_0207637c
+	blx MI_CpuCopy8
 	adds r0, r4, #0
 	adds r1, r6, #0
 	bl func_02081158
@@ -186,7 +186,7 @@ func_020810b4: @ 0x020810b4
 	adds r0, r6, #0
 	ldr r2, [r2, #8]
 	adds r1, r4, #4
-	blx func_0207637c
+	blx MI_CpuCopy8
 	ldr r0, data_02081154 @ =0x020e3f24
 	ldr r0, [r0, #8]
 	adds r6, r6, r0
@@ -226,7 +226,7 @@ func_02081158: @ 0x02081158
 	muls r1, r2, r1
 	adds3 r0, r0, 3
 	adds r1, r3, r1
-	blx func_0207637c
+	blx MI_CpuCopy8
 	ldr r0, data_020811b4 @ =0x020e3f24
 	movs r3, #1
 	ldr r1, [r0, #4]
@@ -298,8 +298,8 @@ func_020811f8: @ 0x020811f8
 	ldr r1, data_02081214 @ =0x020e3f3c
 	ldr r2, data_02081218 @ =0x05000001
 	add r0, sp, #0
-	.short 0xf77f, 0xfabe @ bl #0x2000784
-	blx func_02073d70
+	bl SVC_CpuSet
+	blx OS_GetLockID
 	ldr r1, data_0208121c @ =0x020e3f38
 	strh r0, [r1, #6]
 	pop {r3, pc}
@@ -533,7 +533,7 @@ func_020813a0: @ 0x020813a0
 	adds r4, r1, #0
 	movs r6, #0x40
 .L020813aa:
-	blx func_01fffa68
+	blx OS_DisableInterrupts
 	str r0, [r4, #4]
 	adds r0, r7, #0
 	bl func_02073d6c
@@ -545,9 +545,9 @@ func_020813a0: @ 0x020813a0
 	cmp r0, #0
 	beq .L020813d4
 	ldr r0, [r4, #4]
-	blx func_01fffa7c
+	blx OS_RestoreInterrupts
 	movs r0, #1
-	.short 0xf77f, 0xf8d5 @ bl #0x200057c
+	bl SVC_WaitByLoop
 	b .L020813aa
 .L020813d4:
 	pop {r3, r4, r5, r6, r7, pc}
@@ -565,7 +565,7 @@ func_020813dc: @ 0x020813dc
 	bl func_02073ce0
 .L020813ea:
 	ldr r0, [r4, #4]
-	blx func_01fffa7c
+	blx OS_RestoreInterrupts
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
@@ -584,7 +584,7 @@ func_020813f4: @ 0x020813f4
 	movs r7, #0
 .L0208140c:
 	adds r0, r4, #0
-	.short 0xf77f, 0xf8b5 @ bl #0x200057c
+	bl SVC_WaitByLoop
 	adds r0, r6, #0
 	adds r1, r5, #0
 	adds r2, r7, #0
@@ -599,7 +599,7 @@ func_020813f4: @ 0x020813f4
 func_02081424: @ 0x02081424
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
-	blx func_01fffa68
+	blx OS_DisableInterrupts
 	adds r4, r0, #0
 	ldr r0, data_02081458 @ =0x020e3f38
 	str r5, [r0]
@@ -616,10 +616,10 @@ func_02081424: @ 0x02081424
 	movs r0, #0xf
 	lsls r1, r1, #0xc
 	lsls r0, r0, #0xc
-	blx func_02075634
+	blx OS_SetDPermissionsForProtectionRegion
 .L0208144e:
 	adds r0, r4, #0
-	blx func_01fffa7c
+	blx OS_RestoreInterrupts
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 data_02081458: @ 0x02081458
@@ -722,7 +722,7 @@ func_020814d4: @ 0x020814d4
 	ldr r0, data_0208160c @ =0x020e3f60
 	movs r1, #0x40
 	adds r0, #0x80
-	blx func_02075210
+	blx DC_InvalidateRange
 	ldr r2, data_0208160c @ =0x020e3f60
 	ldr r1, data_02081610 @ =0x08000080
 	movs r0, #1
@@ -794,7 +794,7 @@ func_020814d4: @ 0x020814d4
 	ldr r1, data_02081620 @ =0x020e3f64
 	movs r2, #0x9c
 	blx func_01ffc250
-	blx func_020751dc
+	blx DC_FlushAll
 	movs r0, #2
 	ldr r1, data_0208160c @ =0x020e3f60
 	lsls r0, r0, #0x18
@@ -809,7 +809,7 @@ func_020814d4: @ 0x020814d4
 	b .L020815dc
 .L020815d6:
 	adds r0, r5, #0
-	.short 0xf77e, 0xffd0 @ bl #0x200057c
+	bl SVC_WaitByLoop
 .L020815dc:
 	ldrh r0, [r4]
 	cmp r0, #1
@@ -955,7 +955,7 @@ func_020816b0: @ 0x020816b0
 	ldr r1, data_020816fc @ =0x020e4140
 	movs r0, #0
 	movs r2, #0x4c
-	blx func_020761dc
+	blx MIi_CpuClearFast
 	ldr r0, data_02081700 @ =0x02081809
 	bl func_02081678
 	ldr r1, data_02081704 @ =0x02081841
@@ -1138,7 +1138,7 @@ func_02081820: @ 0x02081820
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x4c
-	blx func_02075248
+	blx DC_FlushRange
 	ldr r0, [r4, #0x3c]
 	cmp r0, #1
 	bne .L02081838
@@ -1162,7 +1162,7 @@ func_02081848: @ 0x02081848
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
-	blx func_01fffa68
+	blx OS_DisableInterrupts
 	adds r4, r0, #0
 	ldr r0, data_0208189c @ =0x020e418c
 	ldr r1, [r0]
@@ -1192,7 +1192,7 @@ func_02081848: @ 0x02081848
 	bl func_02074b78
 .L02081890:
 	adds r0, r4, #0
-	blx func_01fffa7c
+	blx OS_RestoreInterrupts
 	add sp, #8
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -1212,7 +1212,7 @@ func_020818ac: @ 0x020818ac
 	movs r2, #0x24
 	bx r3
 data_020818b4: @ 0x020818b4
-	.word func_020762e8
+	.word MI_CpuFill8
 
 	thumb_func_start func_020818b8
 func_020818b8: @ 0x020818b8
@@ -1224,8 +1224,8 @@ func_020818b8: @ 0x020818b8
 	add r0, sp, #0
 	movs r1, #0
 	movs r2, #0x24
-	blx func_020762e8
-	blx func_01fffa68
+	blx MI_CpuFill8
+	blx OS_DisableInterrupts
 	adds r7, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xc0
@@ -1254,7 +1254,7 @@ func_020818b8: @ 0x020818b8
 	ldr r0, [r6]
 	str r0, [r3]
 	adds r0, r7, #0
-	blx func_01fffa7c
+	blx OS_RestoreInterrupts
 	ldr r1, [sp]
 	cmp r1, #0
 	beq .L02081912
@@ -1262,7 +1262,7 @@ func_020818b8: @ 0x020818b8
 	blx r1
 	str r0, [sp, #8]
 .L02081912:
-	blx func_01fffa68
+	blx OS_DisableInterrupts
 	adds r6, r0, #0
 	ldr r2, [sp, #4]
 	movs r0, #0
@@ -1282,7 +1282,7 @@ func_020818b8: @ 0x020818b8
 	movs r0, #0
 	str r0, [r1]
 	adds r0, r6, #0
-	blx func_01fffa7c
+	blx OS_RestoreInterrupts
 	b .L020818c0
 .L02081940:
 	bl func_0207491c
@@ -1737,7 +1737,7 @@ func_02081c60: @ 0x02081c60
 data_02081c68: @ 0x02081c68
 	.word data_020a0af8
 data_02081c6c: @ 0x02081c6c
-	.word func_0208a5e8
+	.word _f2d
 
 	thumb_func_start func_02081c70
 func_02081c70: @ 0x02081c70
@@ -3330,7 +3330,7 @@ func_02082714: @ 0x02082714
 	ldr r3, [sp, #0x24]
 	adds r0, r6, #0
 	adds r1, r7, #0
-	blx func_0208ad18
+	blx _ull_mod
 	adds r5, r0, #0
 	ldr r2, [sp, #0x20]
 	ldr r3, [sp, #0x24]
@@ -3538,7 +3538,7 @@ func_02082928: @ 0x02082928
 	movs r0, #0
 	adds r3, r1, #0
 	adds r1, r0, #0
-	blx func_0208a054
+	blx _deq
 	bne .L020829a8
 	ldr r2, data_02082c38 @ =0x020a0d20
 	subs r0, r4, #6
@@ -4126,7 +4126,7 @@ func_02082d1a: @ 0x02082d1a
 	adds r0, r4, #0
 	adds r1, r7, #0
 	adds r3, r2, #0
-	blx func_02089fb8
+	blx _dls
 	bhs .L02082e0e
 	ldr r0, [sp]
 	subs3 r0, r0, 5
@@ -4456,12 +4456,12 @@ func_02082d1a: @ 0x02082d1a
 	adds r0, r4, #0
 	movs r1, #0xa
 	subs3 r5, r5, 1
-	blx func_0208ad74
+	blx _s32_div_f
 	adds r1, #0x30
 	strb r1, [r5]
 	adds r0, r4, #0
 	movs r1, #0xa
-	blx func_0208ad74
+	blx _s32_div_f
 	adds r4, r0, #0
 	adds3 r7, r7, 1
 .L0208300c:
@@ -6460,7 +6460,7 @@ data_020840d0: @ 0x020840d0
 	beq .L020841d8
 	ldr r0, data_02084498 @ =0x020a0af8
 	ldr r0, [r0]
-	blx func_0208a5e8
+	blx _f2d
 	adds r2, r0, #0
 	b .L0208420a
 .L020841d8:
@@ -6485,7 +6485,7 @@ data_020840d0: @ 0x020840d0
 	str r0, [sp, #0x38]
 	ldr r0, data_02084498 @ =0x020a0af8
 	ldr r0, [r0]
-	blx func_0208a5e8
+	blx _f2d
 	adds r2, r0, #0
 	b .L0208420a
 .L02084208:
@@ -6504,7 +6504,7 @@ data_020840d0: @ 0x020840d0
 	b .L02084234
 .L02084220:
 	adds r0, r2, #0
-	blx func_02089180
+	blx _d2f
 	str r0, [r4]
 	b .L02084234
 .L0208422a:
@@ -7489,12 +7489,12 @@ func_02084a1a: @ 0x02084a1a
 	movs r0, #0
 	ldr r1, [r1]
 	blx func_0208a8d4
-	blx func_0208a5e8
+	blx _f2d
 	b .L02084bb6
 .L02084bae:
 	ldr r0, data_02084cb0 @ =0x020a0af4
 	ldr r0, [r0]
-	blx func_0208a5e8
+	blx _f2d
 .L02084bb6:
 	ldr r2, [sp, #0x3c]
 	adds r3, r2, r7
@@ -8286,14 +8286,14 @@ data_0208531c: @ 0x0208531c
 	adds r1, r0, #0
 	adds r2, r5, #0
 	adds r3, r4, #0
-	blx func_0208a0e0
+	blx _dneq
 	beq .L0208535a
 	movs r3, #1
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #0
 	lsls r3, r3, #0x14
-	blx func_02089fb8
+	blx _dls
 	bhs .L0208535a
 	ldr r0, [sp, #0xf8]
 	movs r1, #1
@@ -8305,7 +8305,7 @@ data_0208531c: @ 0x0208531c
 	adds r0, r5, #0
 	adds r1, r4, #0
 	mvns r2, r2
-	blx func_02089e7c
+	blx _dgr
 	bls .L02085376
 	ldr r0, [sp, #0xf8]
 	movs r1, #1
