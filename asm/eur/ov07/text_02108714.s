@@ -5242,7 +5242,7 @@ ov07_func_0210afc0: @ 0x0210afc0
 	ldr r1, [sp, #0xc]
 	movs r2, #0xbb
 	movs r3, #0xaa
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .Lov07_0210b0c6
 	movs r0, #1
@@ -5256,7 +5256,7 @@ ov07_func_0210afc0: @ 0x0210afc0
 	ldr r1, [sp, #0xc]
 	movs r2, #0x45
 	movs r3, #0xaa
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .Lov07_0210b0e8
 	adds r0, r5, #0
@@ -5279,7 +5279,7 @@ ov07_func_0210afc0: @ 0x0210afc0
 	ldr r1, [sp, #0xc]
 	asrs r2, r2, #0xc
 	asrs r3, r3, #0xc
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .Lov07_0210b112
 	movs r0, #0x57
@@ -5340,7 +5340,7 @@ ov07_func_0210afc0: @ 0x0210afc0
 	ldr r1, [sp, #0xc]
 	asrs r2, r2, #0xc
 	asrs r3, r3, #0xc
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .Lov07_0210b1c6
 	movs r0, #0x57
@@ -6358,7 +6358,7 @@ ov07_func_0210b794: @ 0x0210b794
 	ldr r0, [sp, #8]
 	ldr r2, [r6, #0x40]
 	ldr r3, [r6, #0x44]
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .Lov07_0210b960
 	adds r0, r4, #0

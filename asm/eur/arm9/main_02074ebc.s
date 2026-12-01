@@ -216,8 +216,8 @@ func_02075044: @ 0x02075044
 	str r1, [r0, #0xc]
 	bx lr
 
-	thumb_func_start func_02075050
-func_02075050: @ 0x02075050
+	thumb_func_start OS_LockMutex
+OS_LockMutex: @ 0x02075050
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	blx OS_DisableInterrupts
@@ -261,8 +261,8 @@ func_02075050: @ 0x02075050
 data_020750a0: @ 0x020750a0
 	.word 0x020daf28
 
-	thumb_func_start func_020750a4
-func_020750a4: @ 0x020750a4
+	thumb_func_start OS_UnlockMutex
+OS_UnlockMutex: @ 0x020750a4
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	blx OS_DisableInterrupts
@@ -3242,7 +3242,7 @@ func_020769ac: @ 0x020769ac
 	bx r3
 	.byte 0xc0, 0x46
 data_020769b4: @ 0x020769b4
-	.word func_02075050
+	.word OS_LockMutex
 data_020769b8: @ 0x020769b8
 	.word 0x020db28c
 
@@ -3253,7 +3253,7 @@ func_020769bc: @ 0x020769bc
 	bx r3
 	.byte 0xc0, 0x46
 data_020769c4: @ 0x020769c4
-	.word func_020750a4
+	.word OS_UnlockMutex
 data_020769c8: @ 0x020769c8
 	.word 0x020db28c
 

@@ -1725,7 +1725,7 @@ ov01_func_020e3068: @ 0x020e3068
 .Lov01_020e3080:
 	movs r0, #0x30
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r7, r0, #0
 	beq .Lov01_020e3092
 	bl func_02019630
@@ -1741,7 +1741,7 @@ ov01_func_020e3068: @ 0x020e3068
 .Lov01_020e30a2:
 	movs r0, #0x30
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r7, r0, #0
 	beq .Lov01_020e30b4
 	bl func_02019630
@@ -1756,7 +1756,7 @@ ov01_func_020e3068: @ 0x020e3068
 .Lov01_020e30c2:
 	movs r0, #0x28
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r7, r0, #0
 	beq .Lov01_020e30d4
 	bl func_0201946c
@@ -1771,7 +1771,7 @@ ov01_func_020e3068: @ 0x020e3068
 	bl func_020194e4
 	movs r0, #0x18
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r6, r0, #0
 	beq .Lov01_020e30f6
 	bl ov01_func_020e5044
@@ -1866,7 +1866,7 @@ ov01_func_020e318c: @ 0x020e318c
 	bge .Lov01_020e31d8
 	movs r0, #0x34
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r4, r0, #0
 	beq .Lov01_020e31b4
 	bl ov01_func_020e5cb4
@@ -2867,7 +2867,7 @@ ov01_func_020e3990: @ 0x020e3990
 	str r0, [r5, #0x30]
 	add r0, sp, #4
 	movs r6, #0
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	movs r1, #1
 	ldr r0, [r5, #0x2c]
 	lsls r1, r1, #0xc
@@ -2915,7 +2915,7 @@ ov01_func_020e3990: @ 0x020e3990
 	str r7, [r5]
 .Lov01_020e3a2a:
 	add r0, sp, #4
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 .Lov01_020e3a30:
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
@@ -3074,7 +3074,7 @@ ov01_func_020e3a9c: @ 0x020e3a9c
 	adds r0, r5, #0
 	adds r1, #0x20
 	lsls r2, r2, #0xc
-	bl func_0200e7cc
+	bl Object_SetBounds
 	ldr r0, [r5, #0x14]
 	ldr r0, [r0, #0x18]
 	str r0, [r5, #0x3c]
@@ -3153,7 +3153,7 @@ ov01_func_020e3bc0: @ 0x020e3bc0
 	adds r0, r4, r0
 	bl func_020117d4
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 ov01_data_020e3be0: @ 0x020e3be0
@@ -3174,7 +3174,7 @@ ov01_func_020e3be8: @ 0x020e3be8
 	adds r0, r4, r0
 	bl func_020117d4
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -3267,7 +3267,7 @@ ov01_func_020e3c9c: @ 0x020e3c9c
 	adds r0, #0x84
 	bl func_020117d4
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -3288,7 +3288,7 @@ ov01_func_020e3cc4: @ 0x020e3cc4
 	adds r0, #0x84
 	bl func_020117d4
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -4145,7 +4145,7 @@ ov01_data_020e417c: @ 0x020e417c
 	adds r1, #0x20
 	lsls r3, r3, #0x10
 	str r2, [sp]
-	bl func_0200e7cc
+	bl Object_SetBounds
 	b .Lov01_020e4328
 .Lov01_020e4314:
 	movs r2, #6
@@ -4156,7 +4156,7 @@ ov01_data_020e417c: @ 0x020e417c
 	adds r1, #0x20
 	lsls r3, r3, #0xc
 	str r2, [sp]
-	bl func_0200e7cc
+	bl Object_SetBounds
 .Lov01_020e4328:
 	adds r0, r4, #0
 	adds r1, r6, #0
@@ -4533,7 +4533,7 @@ ov01_func_020e45d8: @ 0x020e45d8
 	bne .Lov01_020e4620
 	movs r0, #0x30
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	str r0, [sp, #0xc]
 	cmp r0, #0
 	beq .Lov01_020e45ee
@@ -4550,7 +4550,7 @@ ov01_func_020e45d8: @ 0x020e45d8
 .Lov01_020e45fe:
 	movs r0, #0x30
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	str r0, [sp, #0xc]
 	cmp r0, #0
 	beq .Lov01_020e4612
@@ -4566,7 +4566,7 @@ ov01_func_020e45d8: @ 0x020e45d8
 .Lov01_020e4620:
 	movs r0, #0x28
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	str r0, [sp, #0xc]
 	cmp r0, #0
 	beq .Lov01_020e4634
@@ -4587,7 +4587,7 @@ ov01_func_020e45d8: @ 0x020e45d8
 .Lov01_020e464e:
 	movs r0, #0x18
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	str r0, [sp, #8]
 	cmp r0, #0
 	beq .Lov01_020e4662
@@ -4675,7 +4675,7 @@ ov01_func_020e45d8: @ 0x020e45d8
 .Lov01_020e46fa:
 	movs r0, #0x28
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	str r0, [sp, #4]
 	cmp r0, #0
 	beq .Lov01_020e470e
@@ -4684,7 +4684,7 @@ ov01_func_020e45d8: @ 0x020e45d8
 .Lov01_020e470e:
 	movs r0, #0x18
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r6, r0, #0
 	beq .Lov01_020e4722
 	bl ov01_func_020e5028
@@ -4701,7 +4701,7 @@ ov01_func_020e45d8: @ 0x020e45d8
 .Lov01_020e4732:
 	movs r0, #0x28
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	str r0, [sp, #4]
 	cmp r0, #0
 	beq .Lov01_020e4746
@@ -4710,7 +4710,7 @@ ov01_func_020e45d8: @ 0x020e45d8
 .Lov01_020e4746:
 	movs r0, #0x18
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r6, r0, #0
 	beq .Lov01_020e4832
 	bl ov01_func_020e5044
@@ -4738,7 +4738,7 @@ ov01_func_020e45d8: @ 0x020e45d8
 	beq .Lov01_020e4832
 	movs r0, #0x28
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	str r0, [sp, #4]
 	cmp r0, #0
 	beq .Lov01_020e4798
@@ -4747,7 +4747,7 @@ ov01_func_020e45d8: @ 0x020e45d8
 .Lov01_020e4798:
 	movs r0, #0x18
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r6, r0, #0
 	beq .Lov01_020e47ac
 	bl ov01_func_020e5028
@@ -4761,7 +4761,7 @@ ov01_func_020e45d8: @ 0x020e45d8
 .Lov01_020e47b4:
 	movs r0, #0x28
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	str r0, [sp, #4]
 	cmp r0, #0
 	beq .Lov01_020e47c8
@@ -4770,7 +4770,7 @@ ov01_func_020e45d8: @ 0x020e45d8
 .Lov01_020e47c8:
 	movs r0, #0x18
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r6, r0, #0
 	beq .Lov01_020e4832
 	bl ov01_func_020e5044
@@ -4786,7 +4786,7 @@ ov01_func_020e45d8: @ 0x020e45d8
 	bne .Lov01_020e480c
 	movs r0, #0x30
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	str r0, [sp, #4]
 	cmp r0, #0
 	beq .Lov01_020e47fe
@@ -4802,7 +4802,7 @@ ov01_func_020e45d8: @ 0x020e45d8
 .Lov01_020e480c:
 	movs r0, #0x28
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	str r0, [sp, #4]
 	cmp r0, #0
 	beq .Lov01_020e4820
@@ -4811,7 +4811,7 @@ ov01_func_020e45d8: @ 0x020e45d8
 .Lov01_020e4820:
 	movs r0, #0x18
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r6, r0, #0
 	beq .Lov01_020e4832
 	bl ov01_func_020e5044
@@ -4902,7 +4902,7 @@ ov01_data_020e48b8: @ 0x020e48b8
 	beq .Lov01_020e49dc
 	movs r0, #4
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r1, r0, #0
 	beq .Lov01_020e48f2
 	ldr r0, ov01_data_020e49e4 @ =0x020f6064
@@ -4915,7 +4915,7 @@ ov01_data_020e48b8: @ 0x020e48b8
 .Lov01_020e48fc:
 	movs r0, #4
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r1, r0, #0
 	beq .Lov01_020e490c
 	ldr r0, ov01_data_020e49e4 @ =0x020f6064
@@ -4959,7 +4959,7 @@ ov01_data_020e48b8: @ 0x020e48b8
 	ble .Lov01_020e49dc
 	movs r0, #8
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r1, r0, #0
 	beq .Lov01_020e4960
 	ldr r0, ov01_data_020e49e8 @ =0x020f6058
@@ -4973,7 +4973,7 @@ ov01_data_020e48b8: @ 0x020e48b8
 	bl func_0201942c
 	movs r0, #8
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r1, r0, #0
 	beq .Lov01_020e497e
 	ldr r0, ov01_data_020e49e8 @ =0x020f6058
@@ -5005,7 +5005,7 @@ ov01_data_020e48b8: @ 0x020e48b8
 .Lov01_020e49b0:
 	movs r0, #4
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r1, r0, #0
 	beq .Lov01_020e49c0
 	ldr r0, ov01_data_020e49e4 @ =0x020f6064
@@ -5015,7 +5015,7 @@ ov01_data_020e48b8: @ 0x020e48b8
 	bl func_0201942c
 	movs r0, #4
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r1, r0, #0
 	beq .Lov01_020e49d6
 	ldr r0, ov01_data_020e49e4 @ =0x020f6064
@@ -5346,7 +5346,7 @@ ov01_func_020e4c78: @ 0x020e4c78
 	adds r4, r0, #0
 	add r0, sp, #0
 	adds r5, r1, #0
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	movs r2, #0x83
 	adds r0, r4, #0
 	adds r5, #0xc
@@ -5357,7 +5357,7 @@ ov01_func_020e4c78: @ 0x020e4c78
 	add r3, sp, #0
 	bl ModelInstance_DrawAnimated
 	add r0, sp, #0
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	movs r0, #0x6c
 	ldrsh r1, [r4, r0]
 	subs r0, #0x6d
@@ -5982,7 +5982,7 @@ ov01_func_020e50cc: @ 0x020e50cc
 	bne .Lov01_020e50ec
 	movs r0, #0x20
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	cmp r0, #0
 	beq .Lov01_020e50ea
 	movs r1, #0
@@ -6133,7 +6133,7 @@ ov01_func_020e5120: @ 0x020e5120
 	ldr r6, [r0]
 	movs r0, #0x94
 	adds r6, #0x28
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r1, r0, #0
 	beq .Lov01_020e5224
 	ldr r1, [r6, #8]
@@ -6628,7 +6628,7 @@ ov01_func_020e5450: @ 0x020e5450
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x10]
 	ldr r3, [sp, #0xc]
-	bl func_020105ec
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .Lov01_020e567e
 	adds r0, r5, #0
@@ -7124,7 +7124,7 @@ ov01_func_020e58b0: @ 0x020e58b0
 	ldr r5, [r0]
 	movs r0, #0x94
 	adds r5, #0x28
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r1, r0, #0
 	beq .Lov01_020e59f0
 	ldr r1, [r5, #8]
@@ -7190,7 +7190,7 @@ ov01_func_020e5a44: @ 0x020e5a44
 	bne .Lov01_020e5a6a
 	movs r0, #0x20
 	movs r1, #0x1c
-	bl func_0201fdec
+	bl operator_new_tagged
 	cmp r0, #0
 	beq .Lov01_020e5a64
 	movs r1, #0
@@ -7506,7 +7506,7 @@ ov01_func_020e5cb4: @ 0x020e5cb4
 	movs r1, #0x1c
 	str r0, [r5]
 	movs r0, #0x14
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r4, r0, #0
 	beq .Lov01_020e5cd4
 	bl func_020193a4
@@ -7669,7 +7669,7 @@ ov01_func_020e5da8: @ 0x020e5da8
 	adds r1, #0x20
 	adds r3, r2, #0
 	str r2, [sp]
-	bl func_0200e7cc
+	bl Object_SetBounds
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xc8
@@ -7968,7 +7968,7 @@ ov01_func_020e6034: @ 0x020e6034
 	adds r1, #0x20
 	adds r3, r2, #0
 	str r2, [sp]
-	bl func_0200e7cc
+	bl Object_SetBounds
 	adds r0, r4, #0
 	bl func_0200fa94
 	movs r0, #1
@@ -8079,7 +8079,7 @@ ov01_func_020e6034: @ 0x020e6034
 	strb r1, [r4, r0]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_0200e568
+	bl Object_SetState
 	add sp, #8
 	pop {r4, pc}
 .Lov01_020e6152:
@@ -8104,7 +8104,7 @@ ov01_func_020e6034: @ 0x020e6034
 	ldr r3, ov01_data_020e61ac @ =0x020f628c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 	add sp, #8
 	pop {r4, pc}
 ov01_data_020e6188: @ 0x020e6188

@@ -610,7 +610,7 @@ ov02_func_020e90e4: @ 0x020e90e4
 	ldr r1, [sp, #8]
 	ldr r2, [r2]
 	ldr r3, [r3]
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	bne .Lov02_020e91c2
 	adds3 r6, r6, 1

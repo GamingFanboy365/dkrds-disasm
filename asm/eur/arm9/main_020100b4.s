@@ -543,8 +543,8 @@ func_02010580: @ 0x02010580
 	addge r0, r0, #1
 	bx lr
 
-	thumb_func_start func_020105e0
-func_020105e0: @ 0x020105e0
+	thumb_func_start Math_PointInRect
+Math_PointInRect: @ 0x020105e0
 	push {r4, r5}
 	ldr r4, [sp, #8]
 	subs r5, r2, r4

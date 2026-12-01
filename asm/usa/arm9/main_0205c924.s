@@ -2977,7 +2977,7 @@ func_0205e010: @ 0x0205e010
 	adds r0, r4, r0
 	bl func_020117d4
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0205e030: @ 0x0205e030
@@ -2998,7 +2998,7 @@ func_0205e038: @ 0x0205e038
 	adds r0, r4, r0
 	bl func_020117d4
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -3065,7 +3065,7 @@ func_0205e068: @ 0x0205e068
 	adds r0, r4, #0
 	lsls r3, r3, #0xc
 	str r2, [sp]
-	bl func_0200e7cc
+	bl Object_SetBounds
 	movs r1, #0x55
 	lsls r1, r1, #2
 	adds r0, r4, #0
@@ -3323,7 +3323,7 @@ func_0205e28c: @ 0x0205e28c
 	adds r1, #0x20
 	lsls r3, r3, #0xc
 	str r2, [sp]
-	bl func_0200e7cc
+	bl Object_SetBounds
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xec
@@ -5468,7 +5468,7 @@ func_0205f268: @ 0x0205f268
 	ldr r6, [r4, #0x64]
 	adds r0, r6, #0
 	adds r0, #0xe0
-	bl func_02073960
+	bl OS_LockMutex
 	ldrh r0, [r5, #0x10]
 	movs r1, #0
 	adds r2, r1, #0
@@ -5495,7 +5495,7 @@ func_0205f268: @ 0x0205f268
 	strh r1, [r4]
 	adds r6, #0xe0
 	adds r0, r6, #0
-	bl func_020739b4
+	bl OS_UnlockMutex
 	movs r0, #0
 	add sp, #8
 	pop {r4, r5, r6}
@@ -5805,7 +5805,7 @@ func_0205f4dc: @ 0x0205f4dc
 	ldr r6, [r4, #0x64]
 	adds r0, r6, #0
 	adds r0, #0xe0
-	bl func_02073960
+	bl OS_LockMutex
 	ldrh r0, [r5, #0x10]
 	ldrh r1, [r5, #0x12]
 	ldr r2, [r5, #0x14]
@@ -5826,7 +5826,7 @@ func_0205f4dc: @ 0x0205f4dc
 .L0205f514:
 	adds r6, #0xe0
 	adds r0, r6, #0
-	bl func_020739b4
+	bl OS_UnlockMutex
 	cmp r7, #0
 	beq .L0205f538
 	movs r0, #0x70
@@ -6940,7 +6940,7 @@ func_0205fc44: @ 0x0205fc44
 .L0205fd22:
 	adds r0, r4, #0
 	adds r0, #0xe0
-	bl func_02073960
+	bl OS_LockMutex
 .L0205fd2a:
 	ldr r0, [sp, #0x28]
 	str r0, [sp]
@@ -6955,7 +6955,7 @@ func_0205fc44: @ 0x0205fc44
 	adds r5, r0, #0
 	adds r4, #0xe0
 	adds r0, r4, #0
-	bl func_020739b4
+	bl OS_UnlockMutex
 	adds r0, r5, #0
 	add sp, #0x14
 	pop {r4, r5, r6, r7}
@@ -7652,7 +7652,7 @@ func_02060194: @ 0x02060194
 .L0206023e:
 	adds r0, r4, #0
 	adds r0, #0xe0
-	bl func_02073960
+	bl OS_LockMutex
 	movs r1, #1
 .L02060248:
 	ldr r0, [sp, #0x20]
@@ -7666,7 +7666,7 @@ func_02060194: @ 0x02060194
 	adds r5, r0, #0
 	adds r4, #0xe0
 	adds r0, r4, #0
-	bl func_020739b4
+	bl OS_UnlockMutex
 	adds r0, r5, #0
 	add sp, #0xc
 	pop {r4, r5, r6, r7}

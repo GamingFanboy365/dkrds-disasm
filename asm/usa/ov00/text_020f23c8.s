@@ -67,7 +67,7 @@ ov00_func_020f23c8: @ 0x020f23c8
 	bl func_01ffc8fc
 .Lov00_020f244e:
 	add r0, sp, #0x5c
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	movs r2, #0x99
 	lsls r2, r2, #2
 	adds r0, r5, r2
@@ -92,7 +92,7 @@ ov00_func_020f23c8: @ 0x020f23c8
 	adds r2, #0x20
 	blx func_01ffce70
 	add r0, sp, #0x5c
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	bl func_01ffc8c4
@@ -230,21 +230,21 @@ ov00_func_020f24c4: @ 0x020f24c4
 	ldr r3, ov00_data_020f25d4 @ =0x020f8e34
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 	add sp, #0x2c
 	pop {r3, r4, pc}
 .Lov00_020f25a4:
 	ldr r3, ov00_data_020f25d8 @ =0x020f8e24
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 	add sp, #0x2c
 	pop {r3, r4, pc}
 .Lov00_020f25b2:
 	ldr r3, ov00_data_020f25dc @ =0x020f8e1c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 	add sp, #0x2c
 	pop {r3, r4, pc}
 ov00_data_020f25c0: @ 0x020f25c0
@@ -327,7 +327,7 @@ ov00_func_020f261c: @ 0x020f261c
 	strb r1, [r4, r0]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_0200e568
+	bl Object_SetState
 	movs r0, #0x85
 	lsls r0, r0, #2
 	ldr r1, [r4, #0x24]
@@ -367,7 +367,7 @@ ov00_func_020f2688: @ 0x020f2688
 	ldr r3, ov00_data_020f26b0 @ =0x020f8e3c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 .Lov00_020f26ae:
 	pop {r4, pc}
 ov00_data_020f26b0: @ 0x020f26b0
@@ -401,7 +401,7 @@ ov00_func_020f26b4: @ 0x020f26b4
 	bne .Lov00_020f26e8
 	ldr r3, ov00_data_020f26f4 @ =0x020f8e44
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 .Lov00_020f26e8:
 	add sp, #8
 	pop {r3, r4, r5, pc}
@@ -890,7 +890,7 @@ ov00_func_020f2964: @ 0x020f2964
 	ldr r3, ov00_data_020f2ae0 @ =0x020f8ee8
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 	pop {r4, pc}
 ov00_data_020f2ac8: @ 0x020f2ac8
 	.word 0x00000ccd, 0x0000099a
@@ -933,7 +933,7 @@ ov00_func_020f2ae4: @ 0x020f2ae4
 ov00_func_020f2b0c: @ 0x020f2b0c
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	bl func_0200e548
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .Lov00_020f2b4a
 	movs r0, #0
@@ -976,7 +976,7 @@ ov00_func_020f2b0c: @ 0x020f2b0c
 	ldr r3, ov00_data_020f2bb4 @ =0x020f8ee0
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 	b .Lov00_020f2b82
 .Lov00_020f2b70:
 	subs r0, #0x30
@@ -1191,7 +1191,7 @@ ov00_func_020f2cdc: @ 0x020f2cdc
 	ldr r3, ov00_data_020f2d1c @ =0x020f8ed8
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 	movs r1, #0xe
 	lsls r1, r1, #6
 	adds r0, r1, #0
@@ -4645,12 +4645,12 @@ ov00_func_020f45fc: @ 0x020f45fc
 .Lov00_020f464e:
 	ldr r0, ov00_data_020f49a8 @ =0x0000ccc0
 	movs r1, #0x29
-	bl func_0201fe14
+	bl operator_new_array_tagged
 	str r0, [sp, #0xa8]
 	movs r0, #0x22
 	lsls r0, r0, #4
 	movs r1, #0x29
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r7, r0, #0
 	beq .Lov00_020f467e
 	movs r2, #0xa8
@@ -4826,7 +4826,7 @@ ov00_func_020f45fc: @ 0x020f45fc
 	adds r0, r7, #0
 	bl operator_delete
 	ldr r0, [sp, #0xa8]
-	bl func_0201fe2c
+	bl operator_delete_array
 	ldr r0, ov00_data_020f49a4 @ =0x00000734
 	add r0, sp
 	bl ov00_func_020f5734
@@ -8179,7 +8179,7 @@ ov00_func_020f5eec: @ 0x020f5eec
 	adds r3, r2, #0
 	str r2, [sp]
 	str r1, [sp, #4]
-	bl func_0200e7cc
+	bl Object_SetBounds
 	add sp, #0x40
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -8200,7 +8200,7 @@ ov00_func_020f61a0: @ 0x020f61a0
 	adds r7, r0, #0
 	add r0, sp, #0xc
 	str r1, [sp, #8]
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	movs r0, #0x15
 	lsls r0, r0, #4
 	ldr r0, [r7, r0]
@@ -8232,7 +8232,7 @@ ov00_func_020f61a0: @ 0x020f61a0
 	blt .Lov00_020f61c2
 .Lov00_020f61e8:
 	add r0, sp, #0xc
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	add sp, #0x20
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
@@ -8289,7 +8289,7 @@ ov00_func_020f61f4: @ 0x020f61f4
 	adds r1, r4, #0
 	lsls r2, r2, #0xe
 	lsls r3, r3, #0xc
-	bl func_0200e7cc
+	bl Object_SetBounds
 	add sp, #4
 	pop {r3, r4, pc}
 	.byte 0xc0, 0x46
@@ -8475,7 +8475,7 @@ ov00_func_020f6374: @ 0x020f6374
 	str r1, [r4, r0]
 .Lov00_020f63a0:
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -8509,7 +8509,7 @@ ov00_func_020f63b4: @ 0x020f63b4
 	str r1, [r4, r0]
 .Lov00_020f63e0:
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0

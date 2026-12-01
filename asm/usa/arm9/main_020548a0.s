@@ -710,7 +710,7 @@ func_02054de4: @ 0x02054de4
 	ldr r1, [r4, #4]
 	movs r0, #0xc
 	muls r0, r1, r0
-	bl func_0201fdfc
+	bl operator_new_array
 	str r0, [sp, #0xc]
 	ldr r0, [r4, #4]
 	movs r7, #0
@@ -843,7 +843,7 @@ func_02054de4: @ 0x02054de4
 	blt .L02054e3a
 .L02054efe:
 	ldr r0, [sp, #0xc]
-	bl func_0201fe2c
+	bl operator_delete_array
 	add sp, #0x34
 	pop {r4, r5, r6, r7, pc}
 

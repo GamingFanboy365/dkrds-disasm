@@ -3813,15 +3813,15 @@ func_01ffb450: @ 0x01ffb450
 	sub sp, sp, #0xc
 	ldr r0, [sb, #8]
 	add r1, sp, #8
-	bl func_01ffc2f8
+	bl Math_SinCos
 	mov r6, r0
 	ldr r0, [sb, #4]
 	add r1, sp, #4
-	bl func_01ffc2f8
+	bl Math_SinCos
 	mov r4, r0
 	ldr r0, [sb]
 	add r1, sp, #0
-	bl func_01ffc2f8
+	bl Math_SinCos
 	pop {r3, r5, r7}
 	mov r2, r0
 	smull sl, fp, r3, r7
@@ -3987,15 +3987,15 @@ func_01ffb6b8: @ 0x01ffb6b8
 	sub sp, sp, #0xc
 	ldr r0, [sb, #8]
 	add r1, sp, #8
-	bl func_01ffc2f8
+	bl Math_SinCos
 	mov r6, r0
 	ldr r0, [sb, #4]
 	add r1, sp, #4
-	bl func_01ffc2f8
+	bl Math_SinCos
 	mov r4, r0
 	ldr r0, [sb]
 	add r1, sp, #0
-	bl func_01ffc2f8
+	bl Math_SinCos
 	mov r2, r0
 	pop {r3, r5, r7}
 	cmp sl, #0

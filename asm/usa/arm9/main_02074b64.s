@@ -798,7 +798,7 @@ func_020752b0: @ 0x020752b0
 	bx r3
 	.byte 0xc0, 0x46
 data_020752b8: @ 0x020752b8
-	.word func_02073960
+	.word OS_LockMutex
 data_020752bc: @ 0x020752bc
 	.word 0x020d896c
 
@@ -809,7 +809,7 @@ func_020752c0: @ 0x020752c0
 	bx r3
 	.byte 0xc0, 0x46
 data_020752c8: @ 0x020752c8
-	.word func_020739b4
+	.word OS_UnlockMutex
 data_020752cc: @ 0x020752cc
 	.word 0x020d896c
 

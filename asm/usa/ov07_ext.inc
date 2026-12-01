@@ -22,7 +22,7 @@
 	.thumb_set func_0200ef58, 0x0200ef59
 	.set Math_Clamp, 0x0200fec4
 	.type Math_Clamp, %function
-	.thumb_set func_020105ec, 0x020105ed
+	.thumb_set Math_PointInRect, 0x020105ed
 	.thumb_set func_02012f34, 0x02012f35
 	.thumb_set func_02012f84, 0x02012f85
 	.thumb_set func_02012fb4, 0x02012fb5
@@ -72,7 +72,7 @@
 	.thumb_set Heap_Alloc, 0x0201f95d
 	.thumb_set Heap_Free, 0x0201fad9
 	.thumb_set operator_new, 0x0201fdd5
-	.thumb_set func_0201fdec, 0x0201fded
+	.thumb_set operator_new_tagged, 0x0201fded
 	.thumb_set operator_delete, 0x0201fe25
 	.thumb_set func_0203e4cc, 0x0203e4cd
 	.thumb_set func_0203eac0, 0x0203eac1

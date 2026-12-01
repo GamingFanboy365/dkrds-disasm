@@ -13,7 +13,7 @@ ov00_func_020f8e98: @ 0x020f8e98
 	adds r7, r0, #0
 	add r0, sp, #0xc
 	str r1, [sp, #8]
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	movs r0, #0x15
 	lsls r0, r0, #4
 	ldr r0, [r7, r0]
@@ -45,7 +45,7 @@ ov00_func_020f8e98: @ 0x020f8e98
 	blt .Lov00_020f8eba
 .Lov00_020f8ee0:
 	add r0, sp, #0xc
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	add sp, #0x20
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
@@ -102,7 +102,7 @@ ov00_func_020f8eec: @ 0x020f8eec
 	adds r1, r4, #0
 	lsls r2, r2, #0xe
 	lsls r3, r3, #0xc
-	bl func_0200e7c0
+	bl Object_SetBounds
 	add sp, #4
 	pop {r3, r4, pc}
 	.byte 0xc0, 0x46

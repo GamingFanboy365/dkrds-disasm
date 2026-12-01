@@ -3840,7 +3840,7 @@ ov00_func_020f305c: @ 0x020f305c
 	lsls r0, r0, #0x12
 	subs r0, r0, r1
 	add r1, sp, #0xc
-	blx func_01ffc2f8
+	blx Math_SinCos
 	adds r7, r0, #0
 	ldr r0, [r5, #0x18]
 	asrs r6, r0, #1
@@ -7218,7 +7218,7 @@ ov00_func_020f4b50: @ 0x020f4b50
 	ldr r3, ov00_data_020f4bc0 @ =0x020fba84
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	pop {r3, r4, r5, pc}
 ov00_data_020f4bac: @ 0x020f4bac
 	.word 0x00005333
@@ -7273,7 +7273,7 @@ ov00_func_020f4bc4: @ 0x020f4bc4
 	ldr r3, ov00_data_020f4c50 @ =0x020fba7c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	movs r3, #0x81
 	lsls r3, r3, #2
 	ldr r0, [r4, r3]

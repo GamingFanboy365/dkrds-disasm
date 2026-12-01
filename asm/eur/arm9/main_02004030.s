@@ -1190,13 +1190,13 @@ func_02004acc: @ 0x02004acc
 	adds r4, r1, #0
 	add r0, sp, #0
 	adds r1, r3, #0
-	bl func_020737d8
+	bl G3_BeginMakeDL
 	adds r0, r5, #0
 	adds r1, r4, #0
 	add r2, sp, #0
 	blx Segment_Draw
 	add r0, sp, #0
-	blx func_020737e8
+	blx G3_EndMakeDL
 	add sp, #0x14
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
@@ -5679,7 +5679,7 @@ func_02006ea4: @ 0x02006ea4
 	adds r1, r0, #0
 	bl func_02010a5c
 	add r0, sp, #0x34
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	adds r0, r5, #0
 	adds r4, #0xc
 	adds r0, #0x28
@@ -5688,7 +5688,7 @@ func_02006ea4: @ 0x02006ea4
 	add r3, sp, #0x34
 	bl ModelInstance_DrawAnimated
 	add r0, sp, #0x34
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	movs r0, #0x24
 	ldrsh r1, [r5, r0]
 	subs r0, #0x25
@@ -6360,7 +6360,7 @@ func_020073e4: @ 0x020073e4
 	adds r7, r1, #0
 	bl func_01ffa2d0
 	add r0, sp, #4
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	ldr r0, [r5, #0x34]
 	movs r6, #0
 	cmp r0, #0
@@ -6383,7 +6383,7 @@ func_020073e4: @ 0x020073e4
 	blt .L02007400
 .L0200741e:
 	add r0, sp, #4
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 

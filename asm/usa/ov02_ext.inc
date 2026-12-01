@@ -35,8 +35,8 @@
 	.type func_01ffc288, %function
 	.set func_01ffc2c0, 0x01ffc2c0
 	.type func_01ffc2c0, %function
-	.thumb_set func_01ffc7c4, 0x01ffc7c5
-	.thumb_set func_01ffc7fc, 0x01ffc7fd
+	.thumb_set GeomBuffer_BeginDL, 0x01ffc7c5
+	.thumb_set GeomBuffer_EndDL, 0x01ffc7fd
 	.thumb_set func_01ffc83c, 0x01ffc83d
 	.thumb_set func_01ffc8b4, 0x01ffc8b5
 	.thumb_set func_01ffc8c4, 0x01ffc8c5
@@ -150,16 +150,16 @@
 	.thumb_set Asset_Get, 0x0200e09d
 	.thumb_set Asset_GetThunk, 0x0200e0cd
 	.thumb_set func_0200e544, 0x0200e545
-	.thumb_set func_0200e548, 0x0200e549
-	.thumb_set func_0200e568, 0x0200e569
+	.thumb_set Object_StateJustEntered, 0x0200e549
+	.thumb_set Object_SetState, 0x0200e569
 	.thumb_set Object_Destroy, 0x0200e589
 	.thumb_set func_0200e668, 0x0200e669
 	.thumb_set func_0200e66c, 0x0200e66d
 	.thumb_set func_0200e6ac, 0x0200e6ad
 	.thumb_set func_0200e6b0, 0x0200e6b1
-	.thumb_set func_0200e770, 0x0200e771
+	.thumb_set Object_Ctor, 0x0200e771
 	.thumb_set func_0200e7a4, 0x0200e7a5
-	.thumb_set func_0200e7cc, 0x0200e7cd
+	.thumb_set Object_SetBounds, 0x0200e7cd
 	.thumb_set func_0200e8a0, 0x0200e8a1
 	.thumb_set func_0200e970, 0x0200e971
 	.thumb_set func_0200e9b0, 0x0200e9b1
@@ -179,7 +179,7 @@
 	.type Math_Wrap, %function
 	.set func_0200ff1c, 0x0200ff1c
 	.type func_0200ff1c, %function
-	.thumb_set func_020105ec, 0x020105ed
+	.thumb_set Math_PointInRect, 0x020105ed
 	.set func_02010b90, 0x02010b90
 	.type func_02010b90, %function
 	.thumb_set ModelInstance_Init, 0x02011c85
@@ -307,10 +307,10 @@
 	.thumb_set func_0201f96c, 0x0201f96d
 	.thumb_set Heap_Free, 0x0201fad9
 	.thumb_set operator_new, 0x0201fdd5
-	.thumb_set func_0201fdec, 0x0201fded
-	.thumb_set func_0201fe14, 0x0201fe15
+	.thumb_set operator_new_tagged, 0x0201fded
+	.thumb_set operator_new_array_tagged, 0x0201fe15
 	.thumb_set operator_delete, 0x0201fe25
-	.thumb_set func_0201fe2c, 0x0201fe2d
+	.thumb_set operator_delete_array, 0x0201fe2d
 	.thumb_set func_020227e4, 0x020227e5
 	.thumb_set func_0203cf64, 0x0203cf65
 	.thumb_set func_0203db14, 0x0203db15

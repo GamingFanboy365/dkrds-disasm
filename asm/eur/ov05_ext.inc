@@ -190,8 +190,8 @@
 	.thumb_set func_02074ebc, 0x02074ebd
 	.thumb_set func_02074f1c, 0x02074f1d
 	.thumb_set func_02075044, 0x02075045
-	.thumb_set func_02075050, 0x02075051
-	.thumb_set func_020750a4, 0x020750a5
+	.thumb_set OS_LockMutex, 0x02075051
+	.thumb_set OS_UnlockMutex, 0x020750a5
 	.set DC_InvalidateRange, 0x02075210
 	.type DC_InvalidateRange, %function
 	.set DC_StoreRange, 0x0207522c

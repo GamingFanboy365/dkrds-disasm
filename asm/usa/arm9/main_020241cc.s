@@ -28,7 +28,7 @@ func_020241cc: @ 0x020241cc
 	ldr r3, data_02024214 @ =0x0209652c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 .L02024206:
 	add sp, #0x4c
 	pop {r3, r4, pc}
@@ -80,7 +80,7 @@ func_0202422c: @ 0x0202422c
 	ldr r3, data_02024270 @ =0x02096524
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 	add sp, #8
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -289,7 +289,7 @@ func_020243a8: @ 0x020243a8
 	adds r1, #0x20
 	lsls r3, r3, #0xc
 	str r2, [sp]
-	bl func_0200e7cc
+	bl Object_SetBounds
 	ldr r3, data_0202443c @ =0x027e0c10
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
@@ -749,7 +749,7 @@ func_0202478c: @ 0x0202478c
 	adds r0, r4, r0
 	bl func_020117d4
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_020247b0: @ 0x020247b0
@@ -771,7 +771,7 @@ func_020247b8: @ 0x020247b8
 	adds r0, r4, r0
 	bl func_020117d4
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -827,7 +827,7 @@ func_02024808: @ 0x02024808
 	ldr r3, data_0202488c @ =0x02096620
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 	movs r0, #0x4e
 	lsls r0, r0, #2
 	movs r2, #0
@@ -1271,7 +1271,7 @@ func_02024ba0: @ 0x02024ba0
 	ldr r3, data_02024c40 @ =0x02096618
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 .L02024be4:
 	adds r0, r4, #0
 	bl func_0202ecb8
@@ -1415,7 +1415,7 @@ func_02024d0c: @ 0x02024d0c
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
-	bl func_0200e548
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .L02024dba
 	ldr r1, data_02024e08 @ =0x00000191
@@ -1553,7 +1553,7 @@ data_02024e2c: @ 0x02024e2c
 data_02024e30: @ 0x02024e30
 	.word 0x02096658
 data_02024e34: @ 0x02024e34
-	.word func_0200e568
+	.word Object_SetState
 
 	thumb_func_start func_02024e38
 func_02024e38: @ 0x02024e38
@@ -1706,7 +1706,7 @@ func_02024e38: @ 0x02024e38
 	ldr r3, data_02024f98 @ =0x02096650
 	adds r0, r6, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 data_02024f7c: @ 0x02024f7c
@@ -1767,7 +1767,7 @@ func_02024f9c: @ 0x02024f9c
 	ldr r3, data_02025004 @ =0x02096648
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 	add sp, #0xc
 	movs r0, #1
 	pop {r4, r5, pc}
@@ -2211,7 +2211,7 @@ func_02025308: @ 0x02025308
 	adds r1, #0x20
 	adds r3, r2, #0
 	str r2, [sp]
-	bl func_0200e7cc
+	bl Object_SetBounds
 	adds r0, r5, #0
 	movs r1, #0
 	adds r0, #0xc8
@@ -2283,7 +2283,7 @@ func_020253d4: @ 0x020253d4
 	lsls r1, r1, #0xc
 	blx FX_Mul
 	add r1, sp, #4
-	blx func_01ffc2f8
+	blx Math_SinCos
 	adds r1, r0, #0
 	movs r0, #0x7b
 	lsls r0, r0, #2
@@ -2385,7 +2385,7 @@ func_020254a0: @ 0x020254a0
 	ldr r3, data_020254d4 @ =0x02096628
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 	pop {r4, pc}
 .L020254ca:
 	bl func_0202eacc
@@ -2476,7 +2476,7 @@ func_02025534: @ 0x02025534
 	ldr r3, data_02025578 @ =0x0209672c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_02025570: @ 0x02025570
@@ -2622,7 +2622,7 @@ func_02025608: @ 0x02025608
 	ldr r3, data_020256a8 @ =0x02096734
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 	add sp, #8
 	pop {r3, r4, r5, pc}
 data_02025698: @ 0x02025698
@@ -3736,7 +3736,7 @@ func_02025d88: @ 0x02025d88
 	ldr r3, [r4, r3]
 	adds r0, r4, #0
 	adds r1, #0x20
-	bl func_0200e7cc
+	bl Object_SetBounds
 	movs r1, #0x17
 	ldr r0, [r4, #0x20]
 	lsls r1, r1, #4
@@ -3777,7 +3777,7 @@ func_02025f84: @ 0x02025f84
 	adds r0, #0x7c
 	bl func_0201e2d4
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02025fb0: @ 0x02025fb0
@@ -3802,7 +3802,7 @@ func_02025fb8: @ 0x02025fb8
 	adds r0, #0x7c
 	bl func_0201e2d4
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -3962,7 +3962,7 @@ func_02026078: @ 0x02026078
 	ldr r3, [r4, r3]
 	adds r0, r4, #0
 	adds r1, #0x20
-	bl func_0200e7cc
+	bl Object_SetBounds
 	movs r1, #0x67
 	lsls r1, r1, #2
 	ldr r0, data_02026140 @ =0x00000666
@@ -4023,7 +4023,7 @@ func_02026180: @ 0x02026180
 	adds r5, r0, #0
 	add r0, sp, #0x38
 	adds r4, r1, #0
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	movs r0, #0x4e
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
@@ -4060,7 +4060,7 @@ func_02026180: @ 0x02026180
 	add r3, sp, #0x38
 	bl ModelInstance_DrawAnimated
 	add r0, sp, #0x38
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	movs r0, #0x6c
 	ldrsh r1, [r5, r0]
 	subs r0, #0x6d
@@ -4119,7 +4119,7 @@ func_0202622c: @ 0x0202622c
 	adds r1, #0x20
 	adds r3, r2, #0
 	str r2, [sp]
-	bl func_0200e7cc
+	bl Object_SetBounds
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xc8
@@ -4555,7 +4555,7 @@ func_02026560: @ 0x02026560
 	ldr r3, data_02026628 @ =0x0209689c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 	movs r1, #0x45
 	lsls r1, r1, #2
 	movs r3, #2
@@ -4631,7 +4631,7 @@ func_02026638: @ 0x02026638
 	adds r1, #0x20
 	lsls r3, r3, #0xc
 	str r2, [sp]
-	bl func_0200e7cc
+	bl Object_SetBounds
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
@@ -4664,7 +4664,7 @@ func_02026654: @ 0x02026654
 	ldr r3, data_020266c8 @ =0x02096894
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 	pop {r4, pc}
 .L02026688:
 	adds r3, r4, #0
@@ -4695,7 +4695,7 @@ func_02026654: @ 0x02026654
 	str r0, [r4, r1]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_0200e568
+	bl Object_SetState
 .L020266c6:
 	pop {r4, pc}
 data_020266c8: @ 0x020266c8
@@ -4708,7 +4708,7 @@ func_020266d0: @ 0x020266d0
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x44
 	adds r5, r0, #0
-	bl func_0200e548
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .L020266e6
 	movs r0, #0x42
@@ -4732,7 +4732,7 @@ func_020266d0: @ 0x020266d0
 	ldr r3, data_02026830 @ =0x02096884
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 .L0202670c:
 	movs r1, #0x42
 	lsls r1, r1, #2
@@ -4962,7 +4962,7 @@ func_0202689c: @ 0x0202689c
 	bne .L020268e0
 	ldr r3, data_020268ec @ =0x02096874
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 .L020268e0:
 	add sp, #8
 	pop {r3, r4, r5, pc}
@@ -5033,7 +5033,7 @@ func_02026940: @ 0x02026940
 	adds r0, #0xcc
 	bl func_0201e2d4
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0202696c: @ 0x0202696c
@@ -5058,7 +5058,7 @@ func_02026974: @ 0x02026974
 	adds r0, #0xcc
 	bl func_0201e2d4
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -5078,7 +5078,7 @@ func_020269b0: @ 0x020269b0
 	adds r5, r0, #0
 	add r0, sp, #0x38
 	adds r4, r1, #0
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	movs r0, #0x41
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
@@ -5113,7 +5113,7 @@ func_020269b0: @ 0x020269b0
 	add r3, sp, #0x38
 	bl ModelInstance_DrawAnimated
 	add r0, sp, #0x38
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	movs r0, #0x6c
 	ldrsh r1, [r5, r0]
 	subs r0, #0x6d
@@ -5207,7 +5207,7 @@ func_02026a78: @ 0x02026a78
 	adds r1, #0x20
 	adds r3, r2, #0
 	str r2, [sp]
-	bl func_0200e7cc
+	bl Object_SetBounds
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xc8
@@ -5351,7 +5351,7 @@ func_02026bc8: @ 0x02026bc8
 	adds r1, #0x20
 	adds r3, r2, #0
 	str r2, [sp]
-	bl func_0200e7cc
+	bl Object_SetBounds
 	adds r1, r4, #0
 	movs r0, #0
 	adds r1, #0xc8
@@ -5441,7 +5441,7 @@ func_02026c70: @ 0x02026c70
 	adds r1, r4, #0
 	adds r3, r2, #0
 	str r2, [sp]
-	bl func_0200e7cc
+	bl Object_SetBounds
 .L02026c98:
 	add sp, #4
 	pop {r3, r4, pc}
@@ -5753,7 +5753,7 @@ func_02026ee8: @ 0x02026ee8
 	cmp r0, #0
 	beq .L02026f48
 	add r0, sp, #0x18
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	adds r0, r5, #0
 	adds r0, #0xe8
 	ldr r0, [r0]
@@ -5788,7 +5788,7 @@ func_02026ee8: @ 0x02026ee8
 	adds r0, r4, #0
 	bl func_02026f4c
 	add r0, sp, #0x18
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 .L02026f48:
 	add sp, #0x2c
 	pop {r4, r5, pc}
@@ -7884,7 +7884,7 @@ func_02027f1c: @ 0x02027f1c
 	adds r1, r4, #0
 	lsls r3, r3, #0xc
 	str r2, [sp]
-	bl func_0200e7cc
+	bl Object_SetBounds
 	add sp, #4
 	pop {r3, r4, pc}
 	.byte 0x00, 0x00

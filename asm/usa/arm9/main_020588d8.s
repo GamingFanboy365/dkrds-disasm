@@ -1479,7 +1479,7 @@ func_020593ac: @ 0x020593ac
 	bne .L02059460
 	movs r0, #0x3c
 	movs r1, #0x1b
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r4, r0, #0
 	beq .L020593e2
 	movs r0, #0
@@ -1557,7 +1557,7 @@ func_02059468: @ 0x02059468
 	bne .L020594d2
 	movs r0, #0x3c
 	movs r1, #0x1b
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r4, r0, #0
 	beq .L02059490
 	movs r0, #0
@@ -1947,7 +1947,7 @@ func_0205972c: @ 0x0205972c
 .L02059750:
 	movs r0, #0x18
 	movs r1, #0x1b
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r4, r0, #0
 	beq .L02059760
 	movs r0, #0

@@ -48,7 +48,7 @@ ov02_func_020ecd08: @ 0x020ecd08
 	ldr r2, [r4, #0x14]
 	ldr r3, [r4, #0x18]
 	adds r0, r6, #0
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .Lov02_020ecd98
 	movs r0, #0x6f
@@ -1057,7 +1057,7 @@ ov02_func_020ed49c: @ 0x020ed49c
 	adds r1, #0x20
 	adds r3, r2, #0
 	str r2, [sp]
-	bl func_0200e7c0
+	bl Object_SetBounds
 	ldr r1, ov02_data_020ed4ec @ =0x000001c3
 	adds r0, r4, #0
 	adds r2, r1, #0
@@ -1686,7 +1686,7 @@ ov02_func_020ed968: @ 0x020ed968
 	adds r5, r0, #0
 	add r0, sp, #0
 	adds r4, r1, #0
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	movs r2, #0x61
 	lsls r2, r2, #2
 	adds r0, r5, #0
@@ -1712,7 +1712,7 @@ ov02_func_020ed968: @ 0x020ed968
 	adds r2, r5, r2
 	bl ModelInstance_DrawAnimated
 	add r0, sp, #0
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	movs r0, #0x6c
 	ldrsh r1, [r5, r0]
 	subs r0, #0x6d
@@ -1901,7 +1901,7 @@ ov02_func_020edae8: @ 0x020edae8
 	strb r3, [r0, r1]
 	ldr r3, ov02_data_020edb20 @ =0x0210327c
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov02_data_020edb20: @ 0x020edb20
@@ -1937,7 +1937,7 @@ ov02_func_020edb24: @ 0x020edb24
 	adds r1, #0x20
 	adds r3, r2, #0
 	str r2, [sp]
-	bl func_0200e7c0
+	bl Object_SetBounds
 	ldr r1, ov02_data_020edb74 @ =0x00000191
 	ldrb r0, [r4, r1]
 	cmp r0, #0
@@ -2082,7 +2082,7 @@ ov02_data_020edc6c: @ 0x020edc6c
 ov02_data_020edc70: @ 0x020edc70
 	.word 0x027e0ba4, 0x6a022900, 0x2102d003, 0x1a520489
 	.word 0x2102e002, 0x18520489, 0x00892165, 0x50424b02
-	.word 0x4b02cb06, 0x46c04718, 0x0210326c, func_0200e55c
+	.word 0x4b02cb06, 0x46c04718, 0x0210326c, Object_SetState
 
 	thumb_func_start ov02_func_020edca0
 ov02_func_020edca0: @ 0x020edca0
@@ -2105,7 +2105,7 @@ ov02_func_020edca0: @ 0x020edca0
 .Lov02_020edcc2:
 	pop {r4, pc}
 	.word 0x00892165, 0x4b025841, 0xcb066201, 0x47184b01
-	.word 0x02103264, func_0200e55c
+	.word 0x02103264, Object_SetState
 
 	thumb_func_start ov02_func_020edcdc
 ov02_func_020edcdc: @ 0x020edcdc
@@ -2132,7 +2132,7 @@ ov02_func_020edcdc: @ 0x020edcdc
 	ldr r3, ov02_data_020edd14 @ =0x0210325c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 .Lov02_020edd12:
 	pop {r4, pc}
 ov02_data_020edd14: @ 0x020edd14
@@ -2147,7 +2147,7 @@ ov02_func_020edd18: @ 0x020edd18
 ov02_func_020edd1c: @ 0x020edd1c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e53c
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .Lov02_020edd36
 	movs r0, #0x62
@@ -2194,7 +2194,7 @@ ov02_func_020edd1c: @ 0x020edd1c
 	ldr r3, ov02_data_020edd8c @ =0x02103284
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 .Lov02_020edd88:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2205,7 +2205,7 @@ ov02_data_020edd8c: @ 0x020edd8c
 ov02_func_020edd90: @ 0x020edd90
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e53c
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .Lov02_020edda4
 	movs r0, #0x66
@@ -2514,7 +2514,7 @@ ov02_func_020edfd8: @ 0x020edfd8
 	cmp r0, #0
 	beq .Lov02_020ee06c
 	add r0, sp, #8
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	movs r3, #0x67
 	add r0, sp, #8
 	lsls r3, r3, #2
@@ -2531,7 +2531,7 @@ ov02_func_020edfd8: @ 0x020edfd8
 	adds r3, r5, r3
 	bl func_020120b8
 	add r0, sp, #8
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	movs r1, #0x9e
 	lsls r1, r1, #2
 	movs r0, #0
@@ -3001,13 +3001,13 @@ ov02_func_020ee3cc: @ 0x020ee3cc
 	adds r4, r1, #0
 	bl ov02_func_020edfd8
 	add r0, sp, #0
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	adds r0, r5, #0
 	adds r1, r4, #0
 	add r2, sp, #0
 	bl ov02_func_020ee3f4
 	add r0, sp, #0
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	add sp, #0x14
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
@@ -3208,13 +3208,13 @@ ov02_func_020ee568: @ 0x020ee568
 	adds r4, r1, #0
 	bl ov02_func_020edfd8
 	add r0, sp, #0
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	adds r0, r5, #0
 	adds r1, r4, #0
 	add r2, sp, #0
 	bl ov02_func_020ee620
 	add r0, sp, #0
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	add sp, #0x14
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
@@ -3523,7 +3523,7 @@ ov02_func_020ee7dc: @ 0x020ee7dc
 	adds r4, r1, #0
 	bl ov02_func_020edfd8
 	add r0, sp, #0
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	adds r0, r5, #0
 	adds r1, r4, #0
 	add r2, sp, #0
@@ -3533,7 +3533,7 @@ ov02_func_020ee7dc: @ 0x020ee7dc
 	add r2, sp, #0
 	bl ov02_func_020ee80c
 	add r0, sp, #0
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	add sp, #0x14
 	pop {r4, r5, pc}
 

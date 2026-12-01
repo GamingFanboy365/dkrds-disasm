@@ -1539,7 +1539,7 @@ func_0204501c: @ 0x0204501c
 	adds r0, r6, #0
 	bl func_02015a10
 	lsls r0, r0, #1
-	bl func_0201fdfc
+	bl operator_new_array
 	str r0, [sp, #0xc]
 	ldr r3, [sp, #0xc]
 	adds r0, r6, #0
@@ -1601,7 +1601,7 @@ func_0204501c: @ 0x0204501c
 	movs r2, #4
 	bl func_020448d0
 	ldr r0, [sp, #0xc]
-	bl func_0201fe2c
+	bl operator_delete_array
 	cmp r6, #0
 	beq .L02045124
 	adds r0, r6, #0
@@ -4037,7 +4037,7 @@ func_0204670c: @ 0x0204670c
 data_02046714: @ 0x02046714
 	.word data_02099240
 data_02046718: @ 0x02046718
-	.word func_0200e568
+	.word Object_SetState
 
 	thumb_func_start func_0204671c
 func_0204671c: @ 0x0204671c
@@ -4083,7 +4083,7 @@ func_02046728: @ 0x02046728
 	ldr r3, data_02046788 @ =0x020991f8
 	str r0, [r4, #0x48]
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 	ldr r0, [r4, #0x48]
 	movs r1, #0
 	bl sym_020eaf24
@@ -4231,7 +4231,7 @@ func_0204684c: @ 0x0204684c
 	beq .L02046868
 	ldr r3, data_0204686c @ =0x02099208
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 	movs r0, #0
 	adds r4, #0xbd
 	strb r0, [r4]
@@ -4245,7 +4245,7 @@ data_0204686c: @ 0x0204686c
 func_02046870: @ 0x02046870
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e548
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .L02046882
 	adds r0, r4, #0
@@ -4258,7 +4258,7 @@ func_02046884: @ 0x02046884
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
-	bl func_0200e548
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .L020468b8
 	ldr r0, data_02046974 @ =0x020d1a00
@@ -4312,7 +4312,7 @@ func_02046884: @ 0x02046884
 	ldr r3, data_0204697c @ =0x020991b8
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 	b .L02046942
 .L020468fa:
 	ldr r1, [r4, #0x54]
@@ -4348,7 +4348,7 @@ func_02046884: @ 0x02046884
 	ldr r3, data_02046980 @ =0x020991e8
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 .L02046942:
 	adds r0, r4, #0
 	adds r0, #0x8c
@@ -4387,7 +4387,7 @@ func_02046984: @ 0x02046984
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
-	bl func_0200e548
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .L020469b6
 	movs r1, #0
@@ -4439,7 +4439,7 @@ func_02046984: @ 0x02046984
 	ldr r3, data_02046a30 @ =0x020991d8
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 	b .L02046a0a
 .L020469f4:
 	ldr r1, [r4, #0x54]
@@ -4451,7 +4451,7 @@ func_02046984: @ 0x02046984
 	ldr r3, data_02046a34 @ =0x020991f0
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e568
+	bl Object_SetState
 .L02046a0a:
 	adds r0, r4, #0
 	adds r0, #0x8c

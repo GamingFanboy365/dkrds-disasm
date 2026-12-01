@@ -1249,7 +1249,7 @@ func_02040dc8: @ 0x02040dc8
 .L02040dd6:
 	lsls r0, r0, #2
 	movs r1, #0x10
-	bl func_0201fe14
+	bl operator_new_array_tagged
 	ldr r2, [r4, #8]
 	movs r1, #0
 	adds r7, r0, #0
@@ -1279,7 +1279,7 @@ func_02040dc8: @ 0x02040dc8
 	blx func_020104fc
 	adds r4, r0, #0
 	adds r0, r7, #0
-	bl func_0201fe2c
+	bl operator_delete_array
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
@@ -4497,7 +4497,7 @@ func_020428c8: @ 0x020428c8
 	adds r1, #0x20
 	adds r3, r2, #0
 	str r2, [sp]
-	bl func_0200e7cc
+	bl Object_SetBounds
 	movs r0, #0
 	adds r4, #0xc8
 	strb r0, [r4]
@@ -4524,7 +4524,7 @@ func_02042914: @ 0x02042914
 	adds r1, #0x20
 	adds r3, r2, #0
 	str r2, [sp]
-	bl func_0200e7cc
+	bl Object_SetBounds
 	adds r0, r4, #0
 	adds r0, #0xba
 	ldrh r0, [r0]
@@ -4888,7 +4888,7 @@ func_02042be0: @ 0x02042be0
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -4909,7 +4909,7 @@ func_02042c08: @ 0x02042c08
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -5103,7 +5103,7 @@ func_02042d94: @ 0x02042d94
 	adds r4, r0, #0
 	add r0, sp, #0x14
 	adds r5, r1, #0
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	adds r0, r4, #0
 	adds r3, r4, #0
 	adds r0, #0x78
@@ -5138,7 +5138,7 @@ func_02042d94: @ 0x02042d94
 	adds r3, r4, #0
 	blx func_01ffdb14
 	add r0, sp, #0x14
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	add sp, #0x1fc
 	add sp, #0x20
 	pop {r4, r5, pc}
@@ -5235,7 +5235,7 @@ func_02042e8c: @ 0x02042e8c
 	adds r0, r4, #0
 	lsls r3, r5, #1
 	str r2, [sp]
-	bl func_0200e7cc
+	bl Object_SetBounds
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
@@ -5324,7 +5324,7 @@ func_02042ee0: @ 0x02042ee0
 	str r2, [sp]
 	ldr r3, [r3]
 	add r1, sp, #4
-	bl func_0200e7cc
+	bl Object_SetBounds
 	movs r0, #3
 	str r0, [sp]
 	ldr r2, data_02042fa4 @ =0x027e0ba8
@@ -5387,7 +5387,7 @@ func_02042fd0: @ 0x02042fd0
 	adds r0, #0x90
 	bl func_02016d04
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -5408,7 +5408,7 @@ func_02042ff8: @ 0x02042ff8
 	adds r0, #0x90
 	bl func_02016d04
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -5430,7 +5430,7 @@ func_02043024: @ 0x02043024
 	cmp r1, r0
 	beq .L02043076
 	add r0, sp, #0x30
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	movs r2, #0x9c
 	adds r0, r5, #0
 	ldrsh r2, [r5, r2]
@@ -5456,7 +5456,7 @@ func_02043024: @ 0x02043024
 	adds r2, #0x20
 	blx func_01ffce70
 	add r0, sp, #0x30
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 .L02043076:
 	add sp, #0x44
 	pop {r4, r5, pc}
@@ -6035,7 +6035,7 @@ func_02043424: @ 0x02043424
 	lsls r0, r7, #6
 	adds r0, #8
 	movs r1, #0x2e
-	bl func_0201fe14
+	bl operator_new_array_tagged
 	cmp r0, #0
 	beq .L0204349e
 	ldr r1, data_020434d8 @ =0x020431e5

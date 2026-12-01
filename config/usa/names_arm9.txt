@@ -245,3 +245,24 @@
 0x02011de8 ModelInstance_InitFromAsset # (instance, asset id)
 0x0201aa8c BitWriter_Write        # (writer {base, bitpos}, value, nbits)
 0x0201a9ec Bits_WriteAt
+# batch: object state machine, heap entry points, SDK mutex
+0x0200e568 Object_SetState        # (obj, state): state = 8-byte member-function pointer at +0x18; sets "entered" flag (bit 1 at +0x44)
+0x0200e548 Object_StateJustEntered # test-and-clear bit 1 at +0x44; called first thing in state handlers
+0x0200e770 Object_Ctor            # base vtables at +0 / +0x48, registers the +0x48 bounds with the world
+0x0200e7cc Object_SetBounds       # (obj, center, w, h, d)
+0x02018eac Bounds_SetCentered     # (box, center, w, h, d): min = center - size/2
+0x0201fa68 Heap_AllocEx           # (size, align, tag, flags) under the heap mutex
+0x0201f978 Heap_AllocLocked
+0x0201fdec operator_new_tagged    # (size, tag): operator new overload
+0x0201fdfc operator_new_array
+0x0201fe14 operator_new_array_tagged
+0x0201fe2c operator_delete_array
+0x02073960 OS_LockMutex
+0x020739b4 OS_UnlockMutex
+0x020720e8 G3_BeginMakeDL         # GXDLInfo init (curr_cmd, curr_param, bottom, length)
+0x020720f8 G3_EndMakeDL           # pads the last command, returns the list size
+0x01ffc7c4 GeomBuffer_BeginDL     # G3_BeginMakeDL into the back buffer (0xF208-byte double buffer, 0xF000 usable)
+0x01ffc7fc GeomBuffer_EndDL       # G3_EndMakeDL, queues the list, advances the buffer offset
+0x01ffcb78 GeomBuffer_QueueDL     # (addr, words): appends a 6-byte entry to the back buffer's submit list
+0x01ffc2f8 Math_SinCos            # (angle, &sin, &cos): table lookup with linear interpolation on the low 8 bits
+0x020105ec Math_PointInRect       # (x, y, cx, cy, half_w, half_h), strict bounds

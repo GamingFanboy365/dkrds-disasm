@@ -6601,7 +6601,7 @@ ov05_func_021357e0: @ 0x021357e0
 	ldr r1, [r0]
 	ldr r0, ov05_data_02135808 @ =0x000013d8
 	adds r0, r1, r0
-	bl func_02073960
+	bl OS_LockMutex
 	ldr r1, ov05_data_02135804 @ =0x02147a8c
 	ldr r2, [r1]
 	ldr r0, ov05_data_0213580c @ =0x00001004
@@ -6609,7 +6609,7 @@ ov05_func_021357e0: @ 0x021357e0
 	ldr r1, [r1]
 	ldr r0, ov05_data_02135808 @ =0x000013d8
 	adds r0, r1, r0
-	bl func_020739b4
+	bl OS_UnlockMutex
 	pop {r4, pc}
 ov05_data_02135804: @ 0x02135804
 	.word 0x02147a8c
@@ -7294,7 +7294,7 @@ ov05_func_02135c3c: @ 0x02135c3c
 .Lov05_02135d48:
 	ldr r0, [r4]
 	adds r0, r0, r7
-	bl func_02073960
+	bl OS_LockMutex
 	ldr r0, [r4]
 	ldr r1, ov05_data_02135e1c @ =0x000013f0
 	ldr r1, [r0, r1]
@@ -7306,14 +7306,14 @@ ov05_func_02135c3c: @ 0x02135c3c
 	ldr r1, [r4]
 	ldr r0, ov05_data_02135df8 @ =0x000013d8
 	adds r0, r1, r0
-	bl func_020739b4
+	bl OS_UnlockMutex
 	movs r0, #0x14
 	bl ov05_func_021357e0
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 .Lov05_02135d74:
 	adds r0, r0, r7
-	bl func_020739b4
+	bl OS_UnlockMutex
 	ldr r0, ov05_data_02135e18 @ =0x00001388
 	bl func_020735a8
 	bl OS_GetTick
@@ -7342,7 +7342,7 @@ ov05_func_02135c3c: @ 0x02135c3c
 	bl ov05_func_02136ddc
 	ldr r0, [r4]
 	adds r0, r0, r7
-	bl func_02073960
+	bl OS_LockMutex
 	ldr r0, [sp, #4]
 	bl ov05_func_02135e24
 	ldr r2, [r4]
@@ -7359,12 +7359,12 @@ ov05_func_02135c3c: @ 0x02135c3c
 	ldr r1, [r4]
 	ldr r0, ov05_data_02135df8 @ =0x000013d8
 	adds r0, r1, r0
-	bl func_020739b4
+	bl OS_UnlockMutex
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 .Lov05_02135de6:
 	adds r0, r2, r7
-	bl func_020739b4
+	bl OS_UnlockMutex
 	b .Lov05_02135c4e
 	.byte 0x05, 0xb0
 	.word 0x46c0bdf0
@@ -7557,14 +7557,14 @@ ov05_func_02135f48: @ 0x02135f48
 .Lov05_02135f56:
 	ldr r0, ov05_data_02135f78 @ =0x000013d8
 	adds r0, r1, r0
-	bl func_02073960
+	bl OS_LockMutex
 	ldr r0, ov05_data_02135f74 @ =0x02147a8c
 	ldr r1, [r0]
 	ldr r0, ov05_data_02135f7c @ =0x00001004
 	ldr r4, [r1, r0]
 	ldr r0, ov05_data_02135f78 @ =0x000013d8
 	adds r0, r1, r0
-	bl func_020739b4
+	bl OS_UnlockMutex
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -7642,7 +7642,7 @@ ov05_func_02135fe4: @ 0x02135fe4
 	beq .Lov05_02136030
 	ldr r0, ov05_data_02136038 @ =0x000013d8
 	adds r0, r1, r0
-	bl func_02073960
+	bl OS_LockMutex
 	movs r3, #1
 	ldr r1, ov05_data_02136034 @ =0x02147a8c
 	ldr r2, [r1]
@@ -7651,7 +7651,7 @@ ov05_func_02135fe4: @ 0x02135fe4
 	ldr r1, [r1]
 	ldr r0, ov05_data_02136038 @ =0x000013d8
 	adds r0, r1, r0
-	bl func_020739b4
+	bl OS_UnlockMutex
 	ldr r0, ov05_data_02136034 @ =0x02147a8c
 	ldr r1, [r0]
 	ldr r0, ov05_data_02136040 @ =0x00001314

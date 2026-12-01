@@ -1697,7 +1697,7 @@ func_02081bb4: @ 0x02081bb4
 	b .L02081c00
 .L02081bea:
 	ldr r0, data_02081c48 @ =0x020e470c
-	bl func_02075050
+	bl OS_LockMutex
 	ldr r0, data_02081c4c @ =0x020daf28
 	ldr r0, [r0, #4]
 	ldr r1, [r0, #0x6c]
@@ -1729,7 +1729,7 @@ func_02081bb4: @ 0x02081bb4
 	str r1, [r0]
 	bne .L02081c2c
 	ldr r0, data_02081c48 @ =0x020e470c
-	bl func_020750a4
+	bl OS_UnlockMutex
 .L02081c2c:
 	ldr r0, data_02081c58 @ =0x020e45b4
 	ldr r0, [r0]
@@ -5400,7 +5400,7 @@ func_02083824: @ 0x02083824
 	b .L0208388c
 .L02083876:
 	ldr r0, data_020838c0 @ =0x020e4754
-	bl func_02075050
+	bl OS_LockMutex
 	ldr r0, data_020838c4 @ =0x020daf28
 	ldr r0, [r0, #4]
 	ldr r1, [r0, #0x6c]
@@ -5425,7 +5425,7 @@ func_02083824: @ 0x02083824
 	str r1, [r0, #0xc]
 	bne .L020838b0
 	ldr r0, data_020838c0 @ =0x020e4754
-	bl func_020750a4
+	bl OS_UnlockMutex
 .L020838b0:
 	adds r0, r4, #0
 	pop {r4}
@@ -7055,7 +7055,7 @@ func_0208469c: @ 0x0208469c
 	b .L020846f8
 .L020846e2:
 	ldr r0, data_0208473c @ =0x020e47b4
-	bl func_02075050
+	bl OS_LockMutex
 	ldr r0, data_02084740 @ =0x020daf28
 	ldr r0, [r0, #4]
 	ldr r1, [r0, #0x6c]
@@ -7080,7 +7080,7 @@ func_0208469c: @ 0x0208469c
 	str r1, [r0, #0x1c]
 	bne .L02084718
 	ldr r0, data_0208473c @ =0x020e47b4
-	bl func_020750a4
+	bl OS_UnlockMutex
 .L02084718:
 	cmp r4, #1
 	beq .L02084724

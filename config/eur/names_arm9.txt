@@ -227,3 +227,19 @@
 0x02075f78 OS_Terminate
 0x02085aac strtol
 0x02085b28 atoi
+# propagated from usa arm9 by fingerprint
+0x01ffc2f8 Math_SinCos
+0x01ffc7c4 GeomBuffer_BeginDL
+0x01ffc7fc GeomBuffer_EndDL
+0x01ffcb78 GeomBuffer_QueueDL
+0x0200e53c Object_StateJustEntered
+0x0200e55c Object_SetState
+0x0200e7c0 Object_SetBounds
+0x020105e0 Math_PointInRect
+0x020191b8 Bounds_SetCentered
+0x0201fca4 Heap_AllocLocked
+0x0201fd94 Heap_AllocEx
+0x020737d8 G3_BeginMakeDL
+0x020737e8 G3_EndMakeDL
+0x02075050 OS_LockMutex
+0x020750a4 OS_UnlockMutex

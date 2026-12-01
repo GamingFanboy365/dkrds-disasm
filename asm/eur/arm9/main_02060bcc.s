@@ -11,7 +11,7 @@ func_02060bcc: @ 0x02060bcc
 	ldr r6, [r4, #0x64]
 	adds r0, r6, #0
 	adds r0, #0xe0
-	bl func_02075050
+	bl OS_LockMutex
 	ldrh r0, [r5, #0x10]
 	ldrh r1, [r5, #0x12]
 	ldr r2, [r5, #0x14]
@@ -32,7 +32,7 @@ func_02060bcc: @ 0x02060bcc
 .L02060c04:
 	adds r6, #0xe0
 	adds r0, r6, #0
-	bl func_020750a4
+	bl OS_UnlockMutex
 	cmp r7, #0
 	beq .L02060c28
 	movs r0, #0x70
@@ -1146,7 +1146,7 @@ func_02061334: @ 0x02061334
 .L02061412:
 	adds r0, r4, #0
 	adds r0, #0xe0
-	bl func_02075050
+	bl OS_LockMutex
 .L0206141a:
 	ldr r0, [sp, #0x28]
 	str r0, [sp]
@@ -1161,7 +1161,7 @@ func_02061334: @ 0x02061334
 	adds r5, r0, #0
 	adds r4, #0xe0
 	adds r0, r4, #0
-	bl func_020750a4
+	bl OS_UnlockMutex
 	adds r0, r5, #0
 	add sp, #0x14
 	pop {r4, r5, r6, r7}
@@ -1858,7 +1858,7 @@ func_02061884: @ 0x02061884
 .L0206192e:
 	adds r0, r4, #0
 	adds r0, #0xe0
-	bl func_02075050
+	bl OS_LockMutex
 	movs r1, #1
 .L02061938:
 	ldr r0, [sp, #0x20]
@@ -1872,7 +1872,7 @@ func_02061884: @ 0x02061884
 	adds r5, r0, #0
 	adds r4, #0xe0
 	adds r0, r4, #0
-	bl func_020750a4
+	bl OS_UnlockMutex
 	adds r0, r5, #0
 	add sp, #0xc
 	pop {r4, r5, r6, r7}

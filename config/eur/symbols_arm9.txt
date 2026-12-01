@@ -101,7 +101,7 @@ func_01ffc214 0x01ffc214 arm
 func_01ffc250 0x01ffc250 arm
 func_01ffc288 0x01ffc288 arm
 func_01ffc2c0 0x01ffc2c0 arm
-func_01ffc2f8 0x01ffc2f8 arm
+Math_SinCos 0x01ffc2f8 arm
 func_01ffc350 0x01ffc350 arm
 func_01ffc380 0x01ffc380 arm
 func_01ffc3e4 0x01ffc3e4 arm
@@ -113,8 +113,8 @@ func_01ffc674 0x01ffc674 arm
 func_01ffc698 0x01ffc698 arm
 func_01ffc6bc 0x01ffc6bc arm
 func_01ffc6e8 0x01ffc6e8 thumb
-func_01ffc7c4 0x01ffc7c4 thumb
-func_01ffc7fc 0x01ffc7fc thumb
+GeomBuffer_BeginDL 0x01ffc7c4 thumb
+GeomBuffer_EndDL 0x01ffc7fc thumb
 func_01ffc83c 0x01ffc83c thumb
 func_01ffc8b4 0x01ffc8b4 thumb
 func_01ffc8c4 0x01ffc8c4 thumb
@@ -126,7 +126,7 @@ func_01ffc9c0 0x01ffc9c0 arm
 func_01ffca70 0x01ffca70 thumb
 func_01ffcae8 0x01ffcae8 thumb
 func_01ffcb64 0x01ffcb64 thumb
-func_01ffcb78 0x01ffcb78 thumb
+GeomBuffer_QueueDL 0x01ffcb78 thumb
 func_01ffcbe4 0x01ffcbe4 thumb
 func_01ffcc40 0x01ffcc40 arm
 func_01ffcd44 0x01ffcd44 arm
@@ -835,8 +835,8 @@ func_0200e4f4 0x0200e4f4 thumb
 func_0200e528 0x0200e528 thumb
 func_0200e52c 0x0200e52c thumb
 func_0200e538 0x0200e538 thumb
-func_0200e53c 0x0200e53c thumb
-func_0200e55c 0x0200e55c thumb
+Object_StateJustEntered 0x0200e53c thumb
+Object_SetState 0x0200e55c thumb
 Object_Destroy 0x0200e57c thumb
 func_0200e58c 0x0200e58c thumb
 func_0200e5a0 0x0200e5a0 thumb
@@ -855,7 +855,7 @@ func_0200e6f8 0x0200e6f8 thumb
 func_0200e72c 0x0200e72c thumb
 func_0200e764 0x0200e764 thumb
 func_0200e798 0x0200e798 thumb
-func_0200e7c0 0x0200e7c0 thumb
+Object_SetBounds 0x0200e7c0 thumb
 func_0200e7d8 0x0200e7d8 thumb
 func_0200e7f4 0x0200e7f4 thumb
 func_0200e808 0x0200e808 thumb
@@ -997,7 +997,7 @@ func_0201045c 0x0201045c arm
 func_020104f0 0x020104f0 arm
 func_02010544 0x02010544 arm
 func_02010580 0x02010580 arm
-func_020105e0 0x020105e0 thumb
+Math_PointInRect 0x020105e0 thumb
 func_0201060c 0x0201060c thumb
 func_0201064c 0x0201064c thumb
 func_0201067c 0x0201067c thumb
@@ -1468,7 +1468,7 @@ func_0201904c 0x0201904c thumb
 func_0201909c 0x0201909c thumb
 func_020190d4 0x020190d4 thumb
 func_020191a8 0x020191a8 thumb
-func_020191b8 0x020191b8 thumb
+Bounds_SetCentered 0x020191b8 thumb
 func_020191e0 0x020191e0 thumb
 func_02019204 0x02019204 thumb
 func_02019258 0x02019258 thumb
@@ -1825,8 +1825,8 @@ func_0201fbec 0x0201fbec thumb
 func_0201fc6c 0x0201fc6c thumb
 func_0201fc88 0x0201fc88 thumb
 func_0201fc98 0x0201fc98 thumb
-func_0201fca4 0x0201fca4 thumb
-func_0201fd94 0x0201fd94 thumb
+Heap_AllocLocked 0x0201fca4 thumb
+Heap_AllocEx 0x0201fd94 thumb
 func_0201fdc0 0x0201fdc0 thumb
 func_0201fe04 0x0201fe04 thumb
 func_0201fe20 0x0201fe20 thumb
@@ -5008,8 +5008,8 @@ func_02073718 0x02073718 thumb
 func_02073748 0x02073748 thumb
 func_02073768 0x02073768 thumb
 func_020737ac 0x020737ac thumb
-func_020737d8 0x020737d8 thumb
-func_020737e8 0x020737e8 arm
+G3_BeginMakeDL 0x020737d8 thumb
+G3_EndMakeDL 0x020737e8 arm
 func_02073894 0x02073894 arm
 func_02073908 0x02073908 thumb
 func_0207390c 0x0207390c thumb
@@ -5102,8 +5102,8 @@ func_02074f1c 0x02074f1c thumb
 func_02074f8c 0x02074f8c thumb
 func_02074ff4 0x02074ff4 thumb
 func_02075044 0x02075044 thumb
-func_02075050 0x02075050 thumb
-func_020750a4 0x020750a4 thumb
+OS_LockMutex 0x02075050 thumb
+OS_UnlockMutex 0x020750a4 thumb
 func_020750dc 0x020750dc thumb
 func_02075108 0x02075108 thumb
 func_0207514c 0x0207514c thumb

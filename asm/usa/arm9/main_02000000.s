@@ -4464,7 +4464,7 @@ func_020037d8: @ 0x020037d8
 	ldr r0, [sp]
 	movs r1, #8
 	lsls r0, r0, #5
-	bl func_0201fe14
+	bl operator_new_array_tagged
 	str r0, [r5, #0xc]
 	ldr r0, [sp]
 	movs r6, #0
@@ -5313,7 +5313,7 @@ func_02003df8: @ 0x02003df8
 .L02003e06:
 	lsls r0, r0, #2
 	movs r1, #0x10
-	bl func_0201fe14
+	bl operator_new_array_tagged
 	adds r5, r0, #0
 	ldr r1, [r4, #8]
 	movs r0, #0
@@ -5337,7 +5337,7 @@ func_02003df8: @ 0x02003df8
 	blx func_020104fc
 	adds r4, r0, #0
 	adds r0, r5, #0
-	bl func_0201fe2c
+	bl operator_delete_array
 	adds r0, r4, #0
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00

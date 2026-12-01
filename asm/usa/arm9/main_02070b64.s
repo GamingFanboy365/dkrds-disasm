@@ -2846,8 +2846,8 @@ data_020720e0: @ 0x020720e0
 data_020720e4: @ 0x020720e4
 	.word 0x020d8560
 
-	thumb_func_start func_020720e8
-func_020720e8: @ 0x020720e8
+	thumb_func_start G3_BeginMakeDL
+G3_BeginMakeDL: @ 0x020720e8
 	str r2, [r0, #0xc]
 	str r1, [r0, #8]
 	str r1, [r0]
@@ -2857,8 +2857,8 @@ func_020720e8: @ 0x020720e8
 	str r1, [r0, #0x10]
 	bx lr
 
-	arm_func_start func_020720f8
-func_020720f8: @ 0x020720f8
+	arm_func_start G3_EndMakeDL
+G3_EndMakeDL: @ 0x020720f8
 	ldr r3, [r0]
 	ldr r2, [r0, #8]
 	cmp r2, r3
@@ -6178,8 +6178,8 @@ func_02073954: @ 0x02073954
 	str r1, [r0, #0xc]
 	bx lr
 
-	thumb_func_start func_02073960
-func_02073960: @ 0x02073960
+	thumb_func_start OS_LockMutex
+OS_LockMutex: @ 0x02073960
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	blx OS_DisableInterrupts
@@ -6223,8 +6223,8 @@ func_02073960: @ 0x02073960
 data_020739b0: @ 0x020739b0
 	.word 0x020d8608
 
-	thumb_func_start func_020739b4
-func_020739b4: @ 0x020739b4
+	thumb_func_start OS_UnlockMutex
+OS_UnlockMutex: @ 0x020739b4
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	blx OS_DisableInterrupts

@@ -6633,7 +6633,7 @@ ov02_func_020fe3e8: @ 0x020fe3e8
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -6655,7 +6655,7 @@ ov02_func_020fe414: @ 0x020fe414
 	adds r0, #0x78
 	bl func_02011e54
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0

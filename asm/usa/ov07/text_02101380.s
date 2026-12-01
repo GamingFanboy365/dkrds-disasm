@@ -2917,7 +2917,7 @@ ov07_func_02102bcc: @ 0x02102bcc
 	ldr r1, [sp, #0xc]
 	asrs r2, r2, #0xc
 	asrs r3, r3, #0xc
-	bl func_020105ec
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .Lov07_02102c62
 	ldr r0, ov07_data_02102d8c @ =0x00000518
@@ -6724,7 +6724,7 @@ ov07_func_02104da8: @ 0x02104da8
 	ldr r1, [sp, #0x10]
 	asrs r2, r2, #0xc
 	asrs r3, r3, #0xc
-	bl func_020105ec
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .Lov07_0210511c
 	movs r1, #1
@@ -6801,7 +6801,7 @@ ov07_data_0210515c: @ 0x0210515c
 	ldr r1, [sp, #0x10]
 	asrs r2, r2, #0xc
 	asrs r3, r3, #0xc
-	bl func_020105ec
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .Lov07_02105188
 	bl Sound_PlayButton3

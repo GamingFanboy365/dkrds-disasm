@@ -48,12 +48,12 @@
 	.type func_01ffc288, %function
 	.set func_01ffc2c0, 0x01ffc2c0
 	.type func_01ffc2c0, %function
-	.set func_01ffc2f8, 0x01ffc2f8
-	.type func_01ffc2f8, %function
+	.set Math_SinCos, 0x01ffc2f8
+	.type Math_SinCos, %function
 	.set func_01ffc350, 0x01ffc350
 	.type func_01ffc350, %function
-	.thumb_set func_01ffc7c4, 0x01ffc7c5
-	.thumb_set func_01ffc7fc, 0x01ffc7fd
+	.thumb_set GeomBuffer_BeginDL, 0x01ffc7c5
+	.thumb_set GeomBuffer_EndDL, 0x01ffc7fd
 	.thumb_set func_01ffc83c, 0x01ffc83d
 	.thumb_set func_01ffc8c4, 0x01ffc8c5
 	.thumb_set func_01ffc8fc, 0x01ffc8fd
@@ -110,8 +110,8 @@
 	.thumb_set func_0200d980, 0x0200d981
 	.thumb_set func_0200e078, 0x0200e079
 	.thumb_set func_0200e538, 0x0200e539
-	.thumb_set func_0200e53c, 0x0200e53d
-	.thumb_set func_0200e55c, 0x0200e55d
+	.thumb_set Object_StateJustEntered, 0x0200e53d
+	.thumb_set Object_SetState, 0x0200e55d
 	.thumb_set Object_Destroy, 0x0200e57d
 	.thumb_set func_0200e65c, 0x0200e65d
 	.thumb_set func_0200e660, 0x0200e661
@@ -122,7 +122,7 @@
 	.thumb_set func_0200e6b0, 0x0200e6b1
 	.thumb_set func_0200e764, 0x0200e765
 	.thumb_set func_0200e798, 0x0200e799
-	.thumb_set func_0200e7c0, 0x0200e7c1
+	.thumb_set Object_SetBounds, 0x0200e7c1
 	.thumb_set func_0200e848, 0x0200e849
 	.thumb_set func_0200e868, 0x0200e869
 	.thumb_set func_0200e894, 0x0200e895

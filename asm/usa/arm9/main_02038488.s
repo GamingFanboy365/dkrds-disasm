@@ -179,7 +179,7 @@ func_02038488: @ 0x02038488
 	str r0, [sp, #0x28]
 	ldr r0, [r4, #0x3c]
 	add r1, sp, #0x28
-	blx func_01ffc2f8
+	blx Math_SinCos
 	adds r2, r0, #0
 	ldr r1, [sp, #0x28]
 	add r0, sp, #0x38
@@ -915,7 +915,7 @@ func_02038a4c: @ 0x02038a4c
 	str r0, [sp, #0xc]
 	rsbs r0, r4, #0
 	add r1, sp, #4
-	blx func_01ffc2f8
+	blx Math_SinCos
 	adds r3, r0, #0
 	add r0, sp, #8
 	ldr r2, [sp, #4]
@@ -3571,7 +3571,7 @@ func_0203a2fc: @ 0x0203a2fc
 	ldr r3, [sp, #8]
 	adds r0, r4, #0
 	adds r1, #0x20
-	bl func_0200e7cc
+	bl Object_SetBounds
 	movs r0, #0x5a
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
@@ -3842,7 +3842,7 @@ func_0203a618: @ 0x0203a618
 	ldr r0, [r4, r0]
 	add r1, sp, #0
 	rsbs r0, r0, #0
-	blx func_01ffc2f8
+	blx Math_SinCos
 	ldr r1, data_0203a6b0 @ =0x00000598
 	adds r3, r0, #0
 	ldr r2, [sp]
@@ -3881,7 +3881,7 @@ func_0203a618: @ 0x0203a618
 	lsls r0, r0, #0x12
 	subs r0, r0, r1
 	add r1, sp, #0
-	blx func_01ffc2f8
+	blx Math_SinCos
 	ldr r1, data_0203a6b0 @ =0x00000598
 	adds r3, r0, #0
 	ldr r2, [sp]
@@ -4308,7 +4308,7 @@ func_0203a9ac: @ 0x0203a9ac
 	adds r0, r2, #0
 	add r1, sp, #0
 	adds r4, r3, #0
-	blx func_01ffc2f8
+	blx Math_SinCos
 	adds r3, r0, #0
 	ldr r2, [sp]
 	adds r0, r5, #0
@@ -4320,7 +4320,7 @@ func_0203a9ac: @ 0x0203a9ac
 	str r0, [r4]
 	rsbs r0, r0, #0
 	add r1, sp, #0
-	blx func_01ffc2f8
+	blx Math_SinCos
 	adds r3, r0, #0
 	add r0, sp, #4
 	ldr r2, [sp]
@@ -5348,7 +5348,7 @@ func_0203b060: @ 0x0203b060
 .L0203b126:
 	lsls r0, r0, #6
 	add r1, sp, #0x18
-	blx func_01ffc2f8
+	blx Math_SinCos
 	cmp r5, #0xd
 	beq .L0203b13c
 	cmp r5, #0xe
@@ -5616,7 +5616,7 @@ func_0203b2d0: @ 0x0203b2d0
 .L0203b32e:
 	lsls r0, r0, #6
 	add r1, sp, #0x20
-	blx func_01ffc2f8
+	blx Math_SinCos
 	subs r4, #0xe
 	str r0, [sp, #4]
 	cmp r4, #3
@@ -5789,7 +5789,7 @@ func_0203b2d0: @ 0x0203b2d0
 	muls r0, r1, r0
 	asrs r0, r0, #0xc
 	add r1, sp, #0x1c
-	blx func_01ffc2f8
+	blx Math_SinCos
 	adds r2, r0, #0
 	ldr r1, [sp, #0x1c]
 	add r0, sp, #0x24
@@ -5808,7 +5808,7 @@ func_0203b2d0: @ 0x0203b2d0
 	lsls r0, r0, #2
 	ldr r0, [r1, r0]
 	add r1, sp, #0x1c
-	blx func_01ffc2f8
+	blx Math_SinCos
 	adds r3, r0, #0
 	ldr r2, [sp, #0x1c]
 	add r0, sp, #0x24

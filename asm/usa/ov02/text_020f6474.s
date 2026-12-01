@@ -1273,12 +1273,12 @@ ov02_func_020f6ddc: @ 0x020f6ddc
 	ldr r0, ov02_data_020f6e8c @ =0x0000dc80
 	movs r1, #0x29
 	str r2, [sp, #0x14]
-	bl func_0201fe14
+	bl operator_new_array_tagged
 	str r0, [sp, #0x1c]
 	movs r0, #0x22
 	lsls r0, r0, #4
 	movs r1, #0x29
-	bl func_0201fdec
+	bl operator_new_tagged
 	str r0, [sp, #0x18]
 	cmp r0, #0
 	beq .Lov02_020f6e1c
@@ -1338,7 +1338,7 @@ ov02_func_020f6ddc: @ 0x020f6ddc
 	ldr r0, [sp, #0x18]
 	bl operator_delete
 	ldr r0, [sp, #0x1c]
-	bl func_0201fe2c
+	bl operator_delete_array
 	adds r0, r4, #0
 	add sp, #0x1fc
 	add sp, #0x1fc

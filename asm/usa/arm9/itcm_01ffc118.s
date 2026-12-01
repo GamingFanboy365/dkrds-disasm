@@ -148,8 +148,8 @@ func_01ffc2c0: @ 0x01ffc2c0
 data_01ffc2f4: @ 0x01ffc2f4
 	.word data_0208de00
 
-	arm_func_start func_01ffc2f8
-func_01ffc2f8: @ 0x01ffc2f8
+	arm_func_start Math_SinCos
+Math_SinCos: @ 0x01ffc2f8
 	push {r4, r5}
 	bic r3, r0, #0xc0
 	lsl r3, r3, #0xc
@@ -555,8 +555,8 @@ data_01ffc7bc: @ 0x01ffc7bc
 data_01ffc7c0: @ 0x01ffc7c0
 	.word 0x020ae800
 
-	thumb_func_start func_01ffc7c4
-func_01ffc7c4: @ 0x01ffc7c4
+	thumb_func_start GeomBuffer_BeginDL
+GeomBuffer_BeginDL: @ 0x01ffc7c4
 	push {r4, lr}
 	ldr r1, data_01ffc7ec @ =0x027e0b48
 	ldrb r2, [r1, #4]
@@ -573,7 +573,7 @@ func_01ffc7c4: @ 0x01ffc7c4
 	subs r2, r2, r3
 	adds r1, r1, r4
 	adds r1, r1, r3
-	bl func_020720e8
+	bl G3_BeginMakeDL
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_01ffc7ec: @ 0x01ffc7ec
@@ -585,8 +585,8 @@ data_01ffc7f4: @ 0x01ffc7f4
 data_01ffc7f8: @ 0x01ffc7f8
 	.word 0x020b169c
 
-	thumb_func_start func_01ffc7fc
-func_01ffc7fc: @ 0x01ffc7fc
+	thumb_func_start GeomBuffer_EndDL
+GeomBuffer_EndDL: @ 0x01ffc7fc
 	push {r3, r4, r5, lr}
 	ldr r2, data_01ffc830 @ =0x027e0b48
 	ldr r1, data_01ffc834 @ =0x020b169c
@@ -596,14 +596,14 @@ func_01ffc7fc: @ 0x01ffc7fc
 	ldr r2, data_01ffc838 @ =0x0000f208
 	muls r2, r3, r2
 	adds r5, r1, r2
-	blx func_020720f8
+	blx G3_EndMakeDL
 	adds r4, r0, #0
 	movs r0, #0xf2
 	lsls r0, r0, #8
 	ldr r0, [r5, r0]
 	asrs r1, r4, #2
 	adds r0, r5, r0
-	bl func_01ffcb78
+	bl GeomBuffer_QueueDL
 	movs r0, #0xf2
 	lsls r0, r0, #8
 	ldr r1, [r5, r0]
@@ -640,7 +640,7 @@ func_01ffc83c: @ 0x01ffc83c
 	ldr r3, [r3, #0x68]
 	movs r1, #0x20
 	movs r2, #0x16
-	bl func_0201fa68
+	bl Heap_AllocEx
 	ldr r1, data_01ffc8a8 @ =0x020cfaac
 	str r0, [r1, r4]
 	adds r0, r1, #0
@@ -657,7 +657,7 @@ func_01ffc83c: @ 0x01ffc83c
 	ldr r0, [sp]
 	ldr r1, [r1, r4]
 	adds r2, r7, #0
-	bl func_020720e8
+	bl G3_BeginMakeDL
 	pop {r3, r4, r5, r6, r7, pc}
 .L01ffc88e:
 	movs r0, #0
@@ -705,7 +705,7 @@ func_01ffc8c4: @ 0x01ffc8c4
 	adds r5, r4, r3
 	ldrh r1, [r5, #8]
 	ldr r0, [r4, r3]
-	bl func_01ffcb78
+	bl GeomBuffer_QueueDL
 	pop {r3, r4, r5, pc}
 data_01ffc8e0: @ 0x01ffc8e0
 	.word 0x020cfaac
@@ -731,7 +731,7 @@ func_01ffc8fc: @ 0x01ffc8fc
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
-	blx func_020720f8
+	blx G3_EndMakeDL
 	lsrs r2, r0, #2
 	movs r0, #0xc
 	adds r1, r4, #0
@@ -997,8 +997,8 @@ func_01ffcb64: @ 0x01ffcb64
 data_01ffcb74: @ 0x01ffcb74
 	.word 0x027e0b48
 
-	thumb_func_start func_01ffcb78
-func_01ffcb78: @ 0x01ffcb78
+	thumb_func_start GeomBuffer_QueueDL
+GeomBuffer_QueueDL: @ 0x01ffcb78
 	push {r4, r5, r6, r7}
 	ldr r3, data_01ffcbdc @ =0x027e0b48
 	adds r4, r1, #0
@@ -1923,7 +1923,7 @@ func_01ffd794: @ 0x01ffd794
 	moveq r0, #0
 	mov r5, r2
 	mov r4, r3
-	bl func_01ffc2f8
+	bl Math_SinCos
 	mov r2, r0
 	ldr r1, [sp, #0x10]
 	add r0, sp, #0x14

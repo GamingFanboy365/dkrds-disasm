@@ -22,7 +22,7 @@
 	.thumb_set func_0200ef4c, 0x0200ef4d
 	.set Math_Clamp, 0x0200feb8
 	.type Math_Clamp, %function
-	.thumb_set func_020105e0, 0x020105e1
+	.thumb_set Math_PointInRect, 0x020105e1
 	.thumb_set func_02012f30, 0x02012f31
 	.thumb_set func_02012f80, 0x02012f81
 	.thumb_set func_02012fb0, 0x02012fb1

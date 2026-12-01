@@ -4017,13 +4017,13 @@ ov05_func_0211b25c: @ 0x0211b25c
 	cmp r2, #0
 	ble .Lov05_0211b27c
 	ldr r0, ov05_data_0211b284 @ =0x02148e2c
-	bl func_02075050
+	bl OS_LockMutex
 	adds r0, r4, #0
 	ldr r1, ov05_data_0211b288 @ =0x02148d7c
 	ldr r1, [r1]
 	blx r1
 	ldr r0, ov05_data_0211b284 @ =0x02148e2c
-	bl func_020750a4
+	bl OS_UnlockMutex
 .Lov05_0211b27c:
 	pop {r4}
 	pop {r3}
@@ -4041,14 +4041,14 @@ ov05_func_0211b28c: @ 0x0211b28c
 	cmp r4, #0
 	ble .Lov05_0211b2b2
 	ldr r0, ov05_data_0211b2bc @ =0x02148e2c
-	bl func_02075050
+	bl OS_LockMutex
 	adds r0, r4, #0
 	ldr r1, ov05_data_0211b2c0 @ =0x02148d74
 	ldr r1, [r1]
 	blx r1
 	adds r4, r0, #0
 	ldr r0, ov05_data_0211b2bc @ =0x02148e2c
-	bl func_020750a4
+	bl OS_UnlockMutex
 	adds r0, r4, #0
 	pop {r4}
 	pop {r3}

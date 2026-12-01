@@ -5426,8 +5426,8 @@ data_020737d0: @ 0x020737d0
 data_020737d4: @ 0x020737d4
 	.word 0x020dae80
 
-	thumb_func_start func_020737d8
-func_020737d8: @ 0x020737d8
+	thumb_func_start G3_BeginMakeDL
+G3_BeginMakeDL: @ 0x020737d8
 	str r2, [r0, #0xc]
 	str r1, [r0, #8]
 	str r1, [r0]
@@ -5437,8 +5437,8 @@ func_020737d8: @ 0x020737d8
 	str r1, [r0, #0x10]
 	bx lr
 
-	arm_func_start func_020737e8
-func_020737e8: @ 0x020737e8
+	arm_func_start G3_EndMakeDL
+G3_EndMakeDL: @ 0x020737e8
 	ldr r3, [r0]
 	ldr r2, [r0, #8]
 	cmp r2, r3

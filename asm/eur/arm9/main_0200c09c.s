@@ -4214,7 +4214,7 @@ func_0200e108: @ 0x0200e108
 	ldr r0, [r3, #0x1c]
 	ldr r3, [r3]
 	movs r2, #0x39
-	bl func_0201fd94
+	bl Heap_AllocEx
 	pop {r3, pc}
 .L0200e13a:
 	ldr r0, data_0200e150 @ =0x020a5b40
@@ -4796,8 +4796,8 @@ func_0200e538: @ 0x0200e538
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200e53c
-func_0200e53c: @ 0x0200e53c
+	thumb_func_start Object_StateJustEntered
+Object_StateJustEntered: @ 0x0200e53c
 	adds r1, r0, #0
 	adds r1, #0x44
 	ldrb r2, [r1]
@@ -4815,8 +4815,8 @@ func_0200e53c: @ 0x0200e53c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200e55c
-func_0200e55c: @ 0x0200e55c
+	thumb_func_start Object_SetState
+Object_SetState: @ 0x0200e55c
 	push {r0, r1, r2, r3}
 	adds r1, r0, #0
 	adds r1, #0x44
@@ -5162,8 +5162,8 @@ func_0200e798: @ 0x0200e798
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200e7c0
-func_0200e7c0: @ 0x0200e7c0
+	thumb_func_start Object_SetBounds
+Object_SetBounds: @ 0x0200e7c0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	movs r5, #0
@@ -5173,7 +5173,7 @@ func_0200e7c0: @ 0x0200e7c0
 	ldr r4, [sp, #0x10]
 	adds r0, #0x48
 	str r4, [sp]
-	bl func_020191b8
+	bl Bounds_SetCentered
 	pop {r3, r4, r5, pc}
 
 	thumb_func_start func_0200e7d8
@@ -5812,7 +5812,7 @@ func_0200ec20: @ 0x0200ec20
 	add r0, sp, #0xc
 	str r1, [sp, #8]
 	movs r6, #0
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	movs r1, #1
 	ldr r0, [r5, #0x2c]
 	lsls r1, r1, #0xc
@@ -5868,7 +5868,7 @@ func_0200ec20: @ 0x0200ec20
 	str r7, [r5]
 .L0200ec98:
 	add r0, sp, #0xc
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	add sp, #0x20
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
@@ -5911,7 +5911,7 @@ func_0200eca4: @ 0x0200eca4
 	adds r4, #0x88
 	ldr r3, [r4]
 	adds r1, #0x90
-	bl func_0200e7c0
+	bl Object_SetBounds
 	add sp, #4
 	pop {r3, r4, pc}
 
@@ -6904,7 +6904,7 @@ func_0200f2ec: @ 0x0200f2ec
 	ldr r0, [sp, #0x38]
 	str r0, [r4, #8]
 	add r0, sp, #0xdc
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	add r0, sp, #0xdc
 	movs r1, #2
 	bl func_0207227c
@@ -6922,14 +6922,14 @@ func_0200f2ec: @ 0x0200f2ec
 	add r1, sp, #0x3c
 	bl func_020722d4
 	add r0, sp, #0xdc
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	adds r0, r5, #0
 	ldr r2, [r0]
 	adds r1, r4, #0
 	ldr r2, [r2, #0x3c]
 	blx r2
 	add r0, sp, #0xdc
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	add r0, sp, #0xdc
 	movs r1, #0
 	bl func_0207227c
@@ -6943,7 +6943,7 @@ func_0200f2ec: @ 0x0200f2ec
 	movs r1, #1
 	bl func_020722a4
 	add r0, sp, #0xdc
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	adds r3, r4, #0
 	add r6, sp, #0x7c
 	adds r3, #0xc
@@ -7057,7 +7057,7 @@ func_0200f4bc: @ 0x0200f4bc
 	adds r6, r1, #0
 	adds r7, r3, #0
 	ldr r4, [sp, #0x34]
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	adds r0, r5, #0
 	bl func_02011ec8
 	cmp r0, #0
@@ -7082,7 +7082,7 @@ func_0200f4bc: @ 0x0200f4bc
 	bl ModelInstance_DrawAnimated
 .L0200f4fe:
 	add r0, sp, #8
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	movs r0, #0
 	ldrsh r1, [r4, r0]
 	subs3 r0, r0, 1
@@ -7202,7 +7202,7 @@ func_0200f598: @ 0x0200f598
 	str r1, [r4, r0]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_0200e55c
+	bl Object_SetState
 	movs r0, #1
 	movs r2, #0x7d
 	lsls r2, r2, #2
@@ -7391,7 +7391,7 @@ func_0200f72c: @ 0x0200f72c
 	ldr r3, [r4, r3]
 	adds r0, r4, #0
 	adds r1, #0x20
-	bl func_0200e7c0
+	bl Object_SetBounds
 	movs r0, #0x66
 	lsls r0, r0, #2
 	ldr r2, [r4, #0xc]
@@ -7472,7 +7472,7 @@ func_0200f7a0: @ 0x0200f7a0
 	ldr r3, [r4, r3]
 	adds r0, r4, #0
 	adds r1, #0x20
-	bl func_0200e7c0
+	bl Object_SetBounds
 .L0200f7f8:
 	adds r0, r4, #0
 	bl func_0200fa10
@@ -7618,7 +7618,7 @@ func_0200f898: @ 0x0200f898
 	lsls r1, r1, #2
 	ldr r0, [r5, r0]
 	ldr r1, [r5, r1]
-	bl func_020105e0
+	bl Math_PointInRect
 	movs r1, #0x83
 	lsls r1, r1, #2
 	ldr r1, [r5, r1]
@@ -8027,7 +8027,7 @@ func_0200fbc4: @ 0x0200fbc4
 	cmp r0, #0
 	beq .L0200fc00
 	add r0, sp, #8
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	movs r1, #0x93
 	lsls r1, r1, #2
 	ldr r0, [r5, r1]
@@ -8043,7 +8043,7 @@ func_0200fbc4: @ 0x0200fbc4
 	adds r3, r5, #0
 	bl func_020112bc
 	add r0, sp, #8
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 .L0200fc00:
 	add sp, #0x1c
 	pop {r4, r5, pc}
@@ -8085,7 +8085,7 @@ func_0200fc04: @ 0x0200fc04
 	ldr r3, [r4, r3]
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_0200e7c0
+	bl Object_SetBounds
 	pop {r3, r4, r5, pc}
 
 	thumb_func_start func_0200fc54

@@ -4723,7 +4723,7 @@ func_02046f68: @ 0x02046f68
 data_02046f70: @ 0x02046f70
 	.word data_0209ad94
 data_02046f74: @ 0x02046f74
-	.word func_0200e55c
+	.word Object_SetState
 
 	thumb_func_start func_02046f78
 func_02046f78: @ 0x02046f78
@@ -4769,7 +4769,7 @@ func_02046f84: @ 0x02046f84
 	ldr r3, data_02046fe4 @ =0x0209ad4c
 	str r0, [r4, #0x48]
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	ldr r0, [r4, #0x48]
 	movs r1, #0
 	bl sym_020edca0
@@ -4917,7 +4917,7 @@ func_020470a8: @ 0x020470a8
 	beq .L020470c4
 	ldr r3, data_020470c8 @ =0x0209ad5c
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	movs r0, #0
 	adds r4, #0xbd
 	strb r0, [r4]
@@ -4931,7 +4931,7 @@ data_020470c8: @ 0x020470c8
 func_020470cc: @ 0x020470cc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e53c
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .L020470de
 	adds r0, r4, #0
@@ -4944,7 +4944,7 @@ func_020470e0: @ 0x020470e0
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
-	bl func_0200e53c
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .L02047114
 	ldr r0, data_020471d0 @ =0x020d432c
@@ -4998,7 +4998,7 @@ func_020470e0: @ 0x020470e0
 	ldr r3, data_020471d8 @ =0x0209ad0c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	b .L0204719e
 .L02047156:
 	ldr r1, [r4, #0x54]
@@ -5034,7 +5034,7 @@ func_020470e0: @ 0x020470e0
 	ldr r3, data_020471dc @ =0x0209ad3c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 .L0204719e:
 	adds r0, r4, #0
 	adds r0, #0x8c
@@ -5073,7 +5073,7 @@ func_020471e0: @ 0x020471e0
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
-	bl func_0200e53c
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .L02047212
 	movs r1, #0
@@ -5125,7 +5125,7 @@ func_020471e0: @ 0x020471e0
 	ldr r3, data_0204728c @ =0x0209ad2c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	b .L02047266
 .L02047250:
 	ldr r1, [r4, #0x54]
@@ -5137,7 +5137,7 @@ func_020471e0: @ 0x020471e0
 	ldr r3, data_02047290 @ =0x0209ad44
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 .L02047266:
 	adds r0, r4, #0
 	adds r0, #0x8c

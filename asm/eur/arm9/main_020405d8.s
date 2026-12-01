@@ -5383,7 +5383,7 @@ func_02043070: @ 0x02043070
 	adds r1, #0x20
 	adds r3, r2, #0
 	str r2, [sp]
-	bl func_0200e7c0
+	bl Object_SetBounds
 	movs r0, #0
 	adds r4, #0xc8
 	strb r0, [r4]
@@ -5410,7 +5410,7 @@ func_020430bc: @ 0x020430bc
 	adds r1, #0x20
 	adds r3, r2, #0
 	str r2, [sp]
-	bl func_0200e7c0
+	bl Object_SetBounds
 	adds r0, r4, #0
 	adds r0, #0xba
 	ldrh r0, [r0]
@@ -5989,7 +5989,7 @@ func_0204353c: @ 0x0204353c
 	adds r4, r0, #0
 	add r0, sp, #0x14
 	adds r5, r1, #0
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	adds r0, r4, #0
 	adds r3, r4, #0
 	adds r0, #0x78
@@ -6024,7 +6024,7 @@ func_0204353c: @ 0x0204353c
 	adds r3, r4, #0
 	blx func_01ffdb14
 	add r0, sp, #0x14
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	add sp, #0x1fc
 	add sp, #0x20
 	pop {r4, r5, pc}
@@ -6121,7 +6121,7 @@ func_02043634: @ 0x02043634
 	adds r0, r4, #0
 	lsls r3, r5, #1
 	str r2, [sp]
-	bl func_0200e7c0
+	bl Object_SetBounds
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
@@ -6210,7 +6210,7 @@ func_02043688: @ 0x02043688
 	str r2, [sp]
 	ldr r3, [r3]
 	add r1, sp, #4
-	bl func_0200e7c0
+	bl Object_SetBounds
 	movs r0, #3
 	str r0, [sp]
 	ldr r2, data_0204374c @ =0x027e0bf0
@@ -6316,7 +6316,7 @@ func_020437cc: @ 0x020437cc
 	cmp r1, r0
 	beq .L0204381e
 	add r0, sp, #0x30
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	movs r2, #0x9c
 	adds r0, r5, #0
 	ldrsh r2, [r5, r2]
@@ -6342,7 +6342,7 @@ func_020437cc: @ 0x020437cc
 	adds r2, #0x20
 	blx func_01ffce70
 	add r0, sp, #0x30
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 .L0204381e:
 	add sp, #0x44
 	pop {r4, r5, pc}

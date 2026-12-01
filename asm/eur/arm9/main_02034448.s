@@ -6808,7 +6808,7 @@ func_02037dc0: @ 0x02037dc0
 	str r0, [sp, #0x28]
 	ldr r0, [r4, #0x3c]
 	add r1, sp, #0x28
-	blx func_01ffc2f8
+	blx Math_SinCos
 	adds r2, r0, #0
 	ldr r1, [sp, #0x28]
 	add r0, sp, #0x38
@@ -7441,7 +7441,7 @@ func_02038284: @ 0x02038284
 	ldr r0, [r4, r0]
 	add r1, sp, #0x30
 	rsbs r0, r0, #0
-	blx func_01ffc2f8
+	blx Math_SinCos
 	adds r2, r0, #0
 	ldr r1, [sp, #0x30]
 	add r0, sp, #0x4c
@@ -7455,7 +7455,7 @@ func_02038284: @ 0x02038284
 	ldr r0, [r5, r0]
 	add r1, sp, #0x30
 	rsbs r0, r0, #0
-	blx func_01ffc2f8
+	blx Math_SinCos
 	adds r2, r0, #0
 	ldr r1, [sp, #0x30]
 	add r0, sp, #0x4c

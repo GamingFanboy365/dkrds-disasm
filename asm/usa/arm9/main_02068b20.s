@@ -2672,13 +2672,13 @@ func_0206a680: @ 0x0206a680
 	bx r3
 .L0206a6aa:
 	ldr r0, data_0206a790 @ =0x020d4abc
-	bl func_02073960
+	bl OS_LockMutex
 	bl func_0206983c
 	adds r4, r0, #0
 	cmp r4, #0
 	bne .L0206a6d2
 	ldr r0, data_0206a790 @ =0x020d4abc
-	bl func_020739b4
+	bl OS_UnlockMutex
 	adds r0, r5, #0
 	blx OS_RestoreInterrupts
 	movs r0, #0
@@ -2698,7 +2698,7 @@ func_0206a680: @ 0x0206a680
 	bne .L0206a6fa
 .L0206a6e2:
 	ldr r0, data_0206a790 @ =0x020d4abc
-	bl func_020739b4
+	bl OS_UnlockMutex
 	adds r0, r5, #0
 	blx OS_RestoreInterrupts
 	movs r0, #3
@@ -2733,7 +2733,7 @@ func_0206a680: @ 0x0206a680
 	.byte 0x13, 0x00
 .L0206a73a:
 	ldr r0, data_0206a790 @ =0x020d4abc
-	bl func_020739b4
+	bl OS_UnlockMutex
 	adds r0, r5, #0
 	blx OS_RestoreInterrupts
 	movs r0, #4

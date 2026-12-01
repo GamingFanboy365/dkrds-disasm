@@ -943,7 +943,7 @@ func_0201c71c: @ 0x0201c71c
 	adds r0, #0x20
 	movs r1, #0x20
 	movs r2, #0x11
-	bl func_0201fd94
+	bl Heap_AllocEx
 	ldr r1, data_0201c888 @ =0x020d2a4c
 	adds r4, r0, #0
 	ldr r2, [sp, #0x24]
@@ -1315,7 +1315,7 @@ func_0201cac4: @ 0x0201cac4
 	ldr r3, [r3]
 	movs r1, #0x20
 	movs r2, #0x11
-	bl func_0201fd94
+	bl Heap_AllocEx
 	ldr r1, data_0201cb0c @ =0x020d2a4c
 	str r0, [r1, #0x20]
 	ldr r1, [r1, #0x24]
@@ -7774,11 +7774,11 @@ func_0201fc6c: @ 0x0201fc6c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0201fc84 @ =0x020d3428
-	bl func_02075050
+	bl OS_LockMutex
 	adds r0, r4, #0
 	bl func_02020518
 	ldr r0, data_0201fc84 @ =0x020d3428
-	bl func_020750a4
+	bl OS_UnlockMutex
 	pop {r4, pc}
 data_0201fc84: @ 0x0201fc84
 	.word 0x020d3428
@@ -7789,7 +7789,7 @@ func_0201fc88: @ 0x0201fc88
 	adds r2, r1, #0
 	movs r1, #4
 	movs r3, #0
-	bl func_0201fd94
+	bl Heap_AllocEx
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
@@ -7797,12 +7797,12 @@ func_0201fc88: @ 0x0201fc88
 func_0201fc98: @ 0x0201fc98
 	push {r3, lr}
 	movs r3, #0
-	bl func_0201fd94
+	bl Heap_AllocEx
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0201fca4
-func_0201fca4: @ 0x0201fca4
+	thumb_func_start Heap_AllocLocked
+Heap_AllocLocked: @ 0x0201fca4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x6c
 	adds r5, r0, #0
@@ -7915,23 +7915,23 @@ data_0201fd8c: @ 0x0201fd8c
 data_0201fd90: @ 0x0201fd90
 	.word data_02097a30
 
-	thumb_func_start func_0201fd94
-func_0201fd94: @ 0x0201fd94
+	thumb_func_start Heap_AllocEx
+Heap_AllocEx: @ 0x0201fd94
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, data_0201fdbc @ =0x020d3428
 	adds r4, r1, #0
 	adds r6, r2, #0
 	adds r7, r3, #0
-	bl func_02075050
+	bl OS_LockMutex
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
 	adds r3, r7, #0
-	bl func_0201fca4
+	bl Heap_AllocLocked
 	adds r4, r0, #0
 	ldr r0, data_0201fdbc @ =0x020d3428
-	bl func_020750a4
+	bl OS_UnlockMutex
 	adds r0, r4, #0
 	pop {r3, r4, r5, r6, r7, pc}
 data_0201fdbc: @ 0x0201fdbc
@@ -7947,7 +7947,7 @@ func_0201fdc0: @ 0x0201fdc0
 	str r1, [sp]
 	str r2, [sp, #4]
 	adds r5, r3, #0
-	bl func_02075050
+	bl OS_LockMutex
 	movs r4, #0
 	cmp r6, #0
 	bls .L0201fdf4
@@ -7966,7 +7966,7 @@ func_0201fdc0: @ 0x0201fdc0
 	blo .L0201fdda
 .L0201fdf4:
 	ldr r0, data_0201fe00 @ =0x020d3428
-	bl func_020750a4
+	bl OS_UnlockMutex
 	ldr r0, [sp, #8]
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
@@ -7978,11 +7978,11 @@ func_0201fe04: @ 0x0201fe04
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0201fe1c @ =0x020d3428
-	bl func_02075050
+	bl OS_LockMutex
 	adds r0, r4, #0
 	bl func_020204f4
 	ldr r0, data_0201fe1c @ =0x020d3428
-	bl func_020750a4
+	bl OS_UnlockMutex
 	pop {r4, pc}
 data_0201fe1c: @ 0x0201fe1c
 	.word 0x020d3428
@@ -7994,7 +7994,7 @@ func_0201fe20: @ 0x0201fe20
 	ldr r0, data_0201fe90 @ =0x020d3428
 	adds r4, r1, #0
 	adds r6, r2, #0
-	bl func_02075050
+	bl OS_LockMutex
 	adds r0, r5, #0
 	subs r0, #8
 	ldr r0, [r0]
@@ -8040,7 +8040,7 @@ func_0201fe20: @ 0x0201fe20
 	bl func_020204f4
 .L0201fe86:
 	ldr r0, data_0201fe90 @ =0x020d3428
-	bl func_020750a4
+	bl OS_UnlockMutex
 	adds r0, r6, #0
 	pop {r4, r5, r6, pc}
 data_0201fe90: @ 0x0201fe90
@@ -8052,7 +8052,7 @@ func_0201fe94: @ 0x0201fe94
 	adds r5, r0, #0
 	ldr r0, data_0201ff40 @ =0x020d3428
 	adds r4, r1, #0
-	bl func_02075050
+	bl OS_LockMutex
 	ldr r0, data_0201ff44 @ =0x020d3410
 	adds r4, #0x28
 	ldr r3, [r0, #0xc]
@@ -8134,7 +8134,7 @@ func_0201fe94: @ 0x0201fe94
 	adds r4, r0, #0
 	bl func_020205a8
 	ldr r0, data_0201ff40 @ =0x020d3428
-	bl func_020750a4
+	bl OS_UnlockMutex
 	adds r0, r4, #0
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
@@ -8150,7 +8150,7 @@ func_0201ff4c: @ 0x0201ff4c
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, data_0201ffc8 @ =0x020d3428
-	bl func_02075050
+	bl OS_LockMutex
 	ldr r0, data_0201ffcc @ =0x020d3410
 	movs r1, #0
 	ldr r5, [r0, #0xc]
@@ -8178,7 +8178,7 @@ func_0201ff4c: @ 0x0201ff4c
 	cmp r1, #0
 	bne .L0201ff8c
 	ldr r0, data_0201ffc8 @ =0x020d3428
-	bl func_020750a4
+	bl OS_UnlockMutex
 	movs r0, #0
 	pop {r3, r4, r5, pc}
 .L0201ff8c:
@@ -8207,7 +8207,7 @@ func_0201ff4c: @ 0x0201ff4c
 	adds r0, r4, #0
 	bl func_020205c8
 	ldr r0, data_0201ffc8 @ =0x020d3428
-	bl func_020750a4
+	bl OS_UnlockMutex
 	movs r0, #1
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -8291,13 +8291,13 @@ func_02020038: @ 0x02020038
 	movs r0, #0
 	str r0, [sp]
 	ldr r0, data_02020060 @ =0x020d3428
-	bl func_02075050
+	bl OS_LockMutex
 	ldr r1, data_02020064 @ =0x02020495
 	adds r0, r4, #0
 	add r2, sp, #0
 	bl func_02020458
 	ldr r0, data_02020060 @ =0x020d3428
-	bl func_020750a4
+	bl OS_UnlockMutex
 	ldr r0, [sp]
 	add sp, #4
 	pop {r3, r4, pc}
@@ -8318,7 +8318,7 @@ func_02020068: @ 0x02020068
 	adds r4, r1, #0
 	adds r6, r2, #0
 	str r3, [sp]
-	bl func_02075050
+	bl OS_LockMutex
 	ldr r0, [sp, #0x20]
 	ldr r1, data_020200b8 @ =0x02020495
 	add r2, sp, #4
@@ -8332,11 +8332,11 @@ func_02020068: @ 0x02020068
 	subs r0, r0, r1
 	ldr r3, [sp, #0x20]
 	adds r1, r4, #0
-	bl func_0201fca4
+	bl Heap_AllocLocked
 	adds r7, r0, #0
 .L020200a0:
 	ldr r0, data_020200b4 @ =0x020d3428
-	bl func_020750a4
+	bl OS_UnlockMutex
 	cmp r5, #0
 	beq .L020200ae
 	ldr r0, [sp, #4]
@@ -8360,14 +8360,14 @@ func_020200c0: @ 0x020200c0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020200dc @ =0x020d3428
-	bl func_02075050
+	bl OS_LockMutex
 	subs r1, r4, #2
 	ldrh r2, [r1]
 	movs r0, #2
 	orrs r0, r2
 	strh r0, [r1]
 	ldr r0, data_020200dc @ =0x020d3428
-	bl func_020750a4
+	bl OS_UnlockMutex
 	pop {r4, pc}
 data_020200dc: @ 0x020200dc
 	.word 0x020d3428
@@ -8377,14 +8377,14 @@ func_020200e0: @ 0x020200e0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020200fc @ =0x020d3428
-	bl func_02075050
+	bl OS_LockMutex
 	subs r1, r4, #2
 	ldrh r2, [r1]
 	movs r0, #2
 	bics r2, r0
 	ldr r0, data_020200fc @ =0x020d3428
 	strh r2, [r1]
-	bl func_020750a4
+	bl OS_UnlockMutex
 	pop {r4, pc}
 data_020200fc: @ 0x020200fc
 	.word 0x020d3428
@@ -8398,7 +8398,7 @@ func_02020100: @ 0x02020100
 	str r3, [r1]
 	movs r1, #4
 	movs r3, #0
-	bl func_0201fd94
+	bl Heap_AllocEx
 	pop {r3, pc}
 data_02020114: @ 0x02020114
 	.word data_020979bc
@@ -8409,6 +8409,6 @@ func_02020118: @ 0x02020118
 	adds r2, r1, #0
 	movs r1, #4
 	movs r3, #0
-	bl func_0201fd94
+	bl Heap_AllocEx
 	pop {r3, pc}
 	.byte 0x00, 0x00

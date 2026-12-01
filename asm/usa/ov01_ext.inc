@@ -53,16 +53,16 @@
 	.type func_01ffc288, %function
 	.set func_01ffc2c0, 0x01ffc2c0
 	.type func_01ffc2c0, %function
-	.set func_01ffc2f8, 0x01ffc2f8
-	.type func_01ffc2f8, %function
+	.set Math_SinCos, 0x01ffc2f8
+	.type Math_SinCos, %function
 	.set func_01ffc350, 0x01ffc350
 	.type func_01ffc350, %function
 	.set func_01ffc5f4, 0x01ffc5f4
 	.type func_01ffc5f4, %function
 	.set func_01ffc6bc, 0x01ffc6bc
 	.type func_01ffc6bc, %function
-	.thumb_set func_01ffc7c4, 0x01ffc7c5
-	.thumb_set func_01ffc7fc, 0x01ffc7fd
+	.thumb_set GeomBuffer_BeginDL, 0x01ffc7c5
+	.thumb_set GeomBuffer_EndDL, 0x01ffc7fd
 	.thumb_set func_01ffc83c, 0x01ffc83d
 	.thumb_set func_01ffc8c4, 0x01ffc8c5
 	.thumb_set func_01ffc8fc, 0x01ffc8fd
@@ -117,8 +117,8 @@
 	.thumb_set Asset_GetThunk, 0x0200e0cd
 	.thumb_set func_0200e500, 0x0200e501
 	.thumb_set func_0200e544, 0x0200e545
-	.thumb_set func_0200e548, 0x0200e549
-	.thumb_set func_0200e568, 0x0200e569
+	.thumb_set Object_StateJustEntered, 0x0200e549
+	.thumb_set Object_SetState, 0x0200e569
 	.thumb_set Object_Destroy, 0x0200e589
 	.thumb_set func_0200e5d4, 0x0200e5d5
 	.thumb_set func_0200e668, 0x0200e669
@@ -128,9 +128,9 @@
 	.thumb_set func_0200e6ac, 0x0200e6ad
 	.thumb_set func_0200e6b0, 0x0200e6b1
 	.thumb_set func_0200e6bc, 0x0200e6bd
-	.thumb_set func_0200e770, 0x0200e771
+	.thumb_set Object_Ctor, 0x0200e771
 	.thumb_set func_0200e7a4, 0x0200e7a5
-	.thumb_set func_0200e7cc, 0x0200e7cd
+	.thumb_set Object_SetBounds, 0x0200e7cd
 	.thumb_set func_0200e854, 0x0200e855
 	.thumb_set func_0200e874, 0x0200e875
 	.thumb_set func_0200e8a0, 0x0200e8a1
@@ -174,7 +174,7 @@
 	.set Math_Wrap, 0x0200fee0
 	.type Math_Wrap, %function
 	.thumb_set func_020101c0, 0x020101c1
-	.thumb_set func_020105ec, 0x020105ed
+	.thumb_set Math_PointInRect, 0x020105ed
 	.thumb_set func_02010688, 0x02010689
 	.thumb_set func_02010a50, 0x02010a51
 	.set func_02010b90, 0x02010b90
@@ -336,10 +336,10 @@
 	.thumb_set func_0201fd00, 0x0201fd01
 	.thumb_set func_0201fd90, 0x0201fd91
 	.thumb_set operator_new, 0x0201fdd5
-	.thumb_set func_0201fdec, 0x0201fded
-	.thumb_set func_0201fdfc, 0x0201fdfd
+	.thumb_set operator_new_tagged, 0x0201fded
+	.thumb_set operator_new_array, 0x0201fdfd
 	.thumb_set operator_delete, 0x0201fe25
-	.thumb_set func_0201fe2c, 0x0201fe2d
+	.thumb_set operator_delete_array, 0x0201fe2d
 	.thumb_set func_0202039c, 0x0202039d
 	.thumb_set func_020203c0, 0x020203c1
 	.thumb_set func_020203e8, 0x020203e9

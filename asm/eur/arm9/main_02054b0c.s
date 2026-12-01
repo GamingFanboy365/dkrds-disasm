@@ -1034,7 +1034,7 @@ func_02055278: @ 0x02055278
 	add r1, sp, #0x4c
 	ldr r0, [r0]
 	ldr r0, [r0, #0x3c]
-	blx func_01ffc2f8
+	blx Math_SinCos
 	str r0, [sp, #0x54]
 	ldr r0, [sp, #0x10]
 	ldr r1, [sp, #0x14]

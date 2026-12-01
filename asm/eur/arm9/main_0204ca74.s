@@ -2190,7 +2190,7 @@ func_0204db0c: @ 0x0204db0c
 	ldr r3, data_0204db54 @ =0x0209b6c8
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_0204db50: @ 0x0204db50
@@ -2329,7 +2329,7 @@ func_0204dd24: @ 0x0204dd24
 	ldr r1, [sp, #0xc]
 	movs r2, #0x18
 	movs r3, #0xa8
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .L0204dd5e
 	adds r0, r4, #0
@@ -2350,7 +2350,7 @@ func_0204dd24: @ 0x0204dd24
 	ldr r1, [sp, #0xc]
 	ldr r2, [r6, r2]
 	ldr r3, [r3, #4]
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .L0204ddcc
 	adds r0, r4, #0
@@ -2414,7 +2414,7 @@ func_0204dd24: @ 0x0204dd24
 	ldr r1, [sp, #0xc]
 	ldr r2, [r6, r2]
 	ldr r3, [r3, #4]
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .L0204de02
 	adds r0, r4, #0
@@ -2434,7 +2434,7 @@ func_0204dd24: @ 0x0204dd24
 	ldr r1, [sp, #0xc]
 	movs r2, #0xec
 	movs r3, #0xa8
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .L0204de28
 	adds r0, r4, #0
@@ -2455,7 +2455,7 @@ func_0204dd24: @ 0x0204dd24
 	ldr r1, [sp, #0xc]
 	ldr r2, [r6, r2]
 	ldr r3, [r3, #4]
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .L0204de52
 	adds r0, r4, #0
@@ -3839,7 +3839,7 @@ func_0204e858: @ 0x0204e858
 	str r2, [r4, r1]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_0200e55c
+	bl Object_SetState
 	add sp, #8
 	pop {r4, pc}
 data_0204e8d8: @ 0x0204e8d8
@@ -4581,7 +4581,7 @@ func_0204ee50: @ 0x0204ee50
 	adds r1, #0x56
 	strh r2, [r1]
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 .L0204ee6a:
 	pop {r3, pc}
 data_0204ee6c: @ 0x0204ee6c
@@ -4636,7 +4636,7 @@ func_0204eec0: @ 0x0204eec0
 	ldr r1, data_0204efc4 @ =0x027e0be0
 	adds r5, r0, #0
 	ldr r4, [r1]
-	bl func_0200e53c
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .L0204ef94
 	movs r0, #0x67
@@ -4746,7 +4746,7 @@ func_0204eec0: @ 0x0204eec0
 	ldr r3, data_0204efd8 @ =0x0209b7e0
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 .L0204efbe:
 	add sp, #0xc
 	pop {r4, r5, pc}
@@ -5181,7 +5181,7 @@ func_0204f2bc: @ 0x0204f2bc
 	ldrb r1, [r6, r1]
 	cmp r1, #0
 	bne .L0204f2f4
-	bl func_0200e53c
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .L0204f2de
 	adds r0, r4, #0
@@ -5432,7 +5432,7 @@ func_0204f484: @ 0x0204f484
 	ldr r3, data_0204f4b4 @ =0x0209bc20
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	add sp, #8
 	pop {r4, pc}
 data_0204f4b0: @ 0x0204f4b0
@@ -5486,7 +5486,7 @@ func_0204f4e4: @ 0x0204f4e4
 	ldr r3, data_0204f520 @ =0x0209bc18
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	pop {r4, pc}
 .L0204f50e:
 	ands r1, r2
@@ -5741,7 +5741,7 @@ func_0204f684: @ 0x0204f684
 	ldr r1, [r4, #0x20]
 	movs r2, #0x80
 	movs r3, #0x60
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	bne .L0204f6e0
 	movs r0, #0
@@ -6541,7 +6541,7 @@ func_0204fc48: @ 0x0204fc48
 	adds r3, #0x40
 	bl func_02072cd8
 	add r0, sp, #0x84
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	add r0, sp, #0x84
 	movs r1, #2
 	bl func_0207227c
@@ -6609,7 +6609,7 @@ func_0204fc48: @ 0x0204fc48
 	movs r1, #1
 	bl func_020722a4
 	add r0, sp, #0x84
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 .L0204fd2a:
 	add sp, #0x98
 	pop {r4, r5, r6, pc}
@@ -6871,7 +6871,7 @@ func_0204fe84: @ 0x0204fe84
 	ldr r3, data_0204ff34 @ =0x0209bd64
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	pop {r4, pc}
 data_0204ff28: @ 0x0204ff28
 	.word 0x027e0c28
@@ -7029,7 +7029,7 @@ func_02050038: @ 0x02050038
 	adds r4, #0x56
 	strh r1, [r4]
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	pop {r4, pc}
 .L02050050:
 	movs r0, #0
@@ -7043,7 +7043,7 @@ func_02050038: @ 0x02050038
 	strh r1, [r0]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_0200e55c
+	bl Object_SetState
 	adds r0, r4, #0
 	adds r0, #0x88
 	ldr r0, [r0]
@@ -8036,7 +8036,7 @@ func_020509b8: @ 0x020509b8
 	ldr r3, data_02050ab4 @ =0x0209bcbc
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	movs r1, #1
 	ldr r0, data_02050ab8 @ =0x0000011e
 	lsls r1, r1, #0xc

@@ -39,7 +39,7 @@ ov03_func_020ecc7c: @ 0x020ecc7c
 	str r1, [r0]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_0200e55c
+	bl Object_SetState
 	pop {r4, pc}
 ov03_data_020eccd4: @ 0x020eccd4
 	.word 0x027e0bf0
@@ -300,7 +300,7 @@ ov03_func_020ece88: @ 0x020ece88
 	ldr r3, ov03_data_020eced0 @ =0x020f28f8
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	add sp, #8
 	pop {r4, pc}
 ov03_data_020ecec8: @ 0x020ecec8
@@ -381,7 +381,7 @@ ov03_func_020ecef0: @ 0x020ecef0
 	str r7, [r5, r1]
 	ldm r3!, {r1, r2}
 	adds r0, r5, #0
-	bl func_0200e55c
+	bl Object_SetState
 .Lov03_020ecf60:
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
@@ -465,7 +465,7 @@ ov03_func_020ecf7c: @ 0x020ecf7c
 	str r0, [r5, #0x24]
 	ldm r3!, {r1, r2}
 	adds r0, r5, #0
-	bl func_0200e55c
+	bl Object_SetState
 	b .Lov03_020ed090
 .Lov03_020ed006:
 	ldr r0, ov03_data_020ed0cc @ =0x027e0bbc
@@ -507,7 +507,7 @@ ov03_func_020ecf7c: @ 0x020ecf7c
 	ldr r3, ov03_data_020ed0d4 @ =0x020f28d0
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	b .Lov03_020ed090
 .Lov03_020ed05e:
 	lsrs r0, r1, #3
@@ -543,7 +543,7 @@ ov03_func_020ecf7c: @ 0x020ecf7c
 	adds r0, r5, #0
 	adds r1, #0x20
 	lsls r3, r3, #0xc
-	bl func_0200e7c0
+	bl Object_SetBounds
 	adds r0, r5, #0
 	ldr r1, [r5, #0x20]
 	adds r0, #0xc4
@@ -587,7 +587,7 @@ ov03_func_020ed0e4: @ 0x020ed0e4
 	adds r5, r0, #0
 	add r0, sp, #0x38
 	adds r4, r1, #0
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	adds r0, r5, #0
 	adds r0, #0xa8
 	ldr r0, [r0]
@@ -613,7 +613,7 @@ ov03_func_020ed0e4: @ 0x020ed0e4
 	adds r3, #0x20
 	blx func_01ffdb14
 	add r0, sp, #0x38
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	adds r0, r5, #0
 	adds r0, #0xf6
 	ldrb r0, [r0]
@@ -3081,7 +3081,7 @@ ov03_func_020ee0e4: @ 0x020ee0e4
 	str r0, [r4, r2]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_0200e55c
+	bl Object_SetState
 	add sp, #8
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -4529,7 +4529,7 @@ ov03_func_020eed48: @ 0x020eed48
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
-	bl func_0200e53c
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .Lov03_020eed60
 	ldr r0, ov03_data_020eee80 @ =0x027e0bac
@@ -4637,7 +4637,7 @@ ov03_func_020eed48: @ 0x020eed48
 	ldr r3, ov03_data_020eee88 @ =0x020f2cc0
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	movs r0, #0xee
 	movs r1, #0
 	lsls r0, r0, #2
@@ -4657,7 +4657,7 @@ ov03_func_020eed48: @ 0x020eed48
 	ldr r3, ov03_data_020eee8c @ =0x020f2ca0
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	add sp, #8
 	pop {r4, pc}
 .Lov03_020eee60:
@@ -4672,7 +4672,7 @@ ov03_func_020eed48: @ 0x020eed48
 	ldr r3, ov03_data_020eee94 @ =0x020f2c98
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 .Lov03_020eee7c:
 	add sp, #8
 	pop {r4, pc}
@@ -4694,7 +4694,7 @@ ov03_func_020eee98: @ 0x020eee98
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
-	bl func_0200e53c
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .Lov03_020eeeaa
 	movs r5, #1
@@ -4790,7 +4790,7 @@ ov03_func_020eee98: @ 0x020eee98
 	ldr r3, ov03_data_020eef78 @ =0x020f2cb0
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 .Lov03_020eef66:
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
@@ -4813,7 +4813,7 @@ ov03_func_020eef7c: @ 0x020eef7c
 	add r1, sp, #4
 	bl func_02017620
 	adds r0, r5, #0
-	bl func_0200e53c
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .Lov03_020eefaa
 	movs r1, #0xd
@@ -4929,7 +4929,7 @@ ov03_func_020eef7c: @ 0x020eef7c
 	ldr r3, ov03_data_020ef088 @ =0x020f2cc8
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 ov03_data_020ef078: @ 0x020ef078
@@ -4952,7 +4952,7 @@ ov03_func_020ef08c: @ 0x020ef08c
 	add r1, sp, #0xc
 	bl func_02017620
 	adds r0, r5, #0
-	bl func_0200e53c
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .Lov03_020ef0b8
 	movs r1, #0x37
@@ -5038,14 +5038,14 @@ ov03_func_020ef08c: @ 0x020ef08c
 	str r0, [r5, r1]
 	ldm r3!, {r1, r2}
 	adds r0, r5, #0
-	bl func_0200e55c
+	bl Object_SetState
 	add sp, #0x1c
 	pop {r4, r5, pc}
 .Lov03_020ef15a:
 	ldr r3, ov03_data_020ef178 @ =0x020f2cd0
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 .Lov03_020ef164:
 	add sp, #0x1c
 	pop {r4, r5, pc}
@@ -5331,7 +5331,7 @@ ov03_func_020ef2dc: @ 0x020ef2dc
 	strb r1, [r0]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_0200e55c
+	bl Object_SetState
 	add sp, #8
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -5569,7 +5569,7 @@ ov03_func_020ef4d8: @ 0x020ef4d8
 ov03_func_020ef520: @ 0x020ef520
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e53c
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .Lov03_020ef530
 	movs r0, #0
@@ -5604,7 +5604,7 @@ ov03_func_020ef520: @ 0x020ef520
 	ldr r3, ov03_data_020ef574 @ =0x020f2d3c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 .Lov03_020ef572:
 	pop {r4, pc}
 ov03_data_020ef574: @ 0x020ef574
@@ -5732,7 +5732,7 @@ ov03_func_020ef578: @ 0x020ef578
 	ldr r3, ov03_data_020ef674 @ =0x020f2d34
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 .Lov03_020ef670:
 	add sp, #8
 	pop {r4, pc}
@@ -5862,7 +5862,7 @@ ov03_func_020ef700: @ 0x020ef700
 ov03_data_020ef71c: @ 0x020ef71c
 	.word ov03_data_020f2da8
 ov03_data_020ef720: @ 0x020ef720
-	.word func_0200e55c
+	.word Object_SetState
 
 	thumb_func_start ov03_func_020ef724
 ov03_func_020ef724: @ 0x020ef724
@@ -6432,7 +6432,7 @@ ov03_func_020efa58: @ 0x020efa58
 	ldr r3, ov03_data_020efb30 @ =0x020f2e74
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	add sp, #4
 	pop {r3, r4, pc}
 ov03_data_020efb1c: @ 0x020efb1c
@@ -6542,7 +6542,7 @@ ov03_func_020efbd4: @ 0x020efbd4
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
-	bl func_0200e53c
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .Lov03_020efc24
 	movs r0, #0xd3
@@ -6574,7 +6574,7 @@ ov03_func_020efbd4: @ 0x020efbd4
 	ldr r3, [r4, r3]
 	adds r0, r4, #0
 	adds r1, #0x20
-	bl func_0200e7c0
+	bl Object_SetBounds
 .Lov03_020efc24:
 	movs r0, #0x87
 	lsls r0, r0, #2
@@ -6584,7 +6584,7 @@ ov03_func_020efbd4: @ 0x020efbd4
 	ldr r3, ov03_data_020efc3c @ =0x020f2e6c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 .Lov03_020efc38:
 	add sp, #4
 	pop {r3, r4, pc}
@@ -6596,7 +6596,7 @@ ov03_func_020efc40: @ 0x020efc40
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
-	bl func_0200e53c
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .Lov03_020efc58
 	adds r0, r4, #0
@@ -6656,7 +6656,7 @@ ov03_func_020efc40: @ 0x020efc40
 	ldr r3, [r4, r3]
 	adds r0, r4, #0
 	adds r1, #0x20
-	bl func_0200e7c0
+	bl Object_SetBounds
 	add sp, #8
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -6822,7 +6822,7 @@ ov03_func_020efcd0: @ 0x020efcd0
 	ldr r3, ov03_data_020efe40 @ =0x020f2e64
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 .Lov03_020efe26:
 	add sp, #0x40
 	pop {r3, r4, r5, pc}
@@ -7136,7 +7136,7 @@ ov03_func_020f0074: @ 0x020f0074
 	cmp r0, #0
 	beq .Lov03_020f0120
 	add r0, sp, #0x38
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	movs r0, #0xb7
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
@@ -7173,7 +7173,7 @@ ov03_func_020f0074: @ 0x020f0074
 	add r3, sp, #0x38
 	bl ModelInstance_DrawAnimated
 	add r0, sp, #0x38
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	movs r0, #0x6c
 	ldrsh r1, [r5, r0]
 	subs r0, #0x6d
@@ -7473,7 +7473,7 @@ ov03_func_020f021c: @ 0x020f021c
 	ldr r3, ov03_data_020f0360 @ =0x020f2ed0
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	pop {r3, r4, r5, pc}
 ov03_data_020f0344: @ 0x020f0344
 	.word 0x000002a5
@@ -7529,7 +7529,7 @@ ov03_func_020f0370: @ 0x020f0370
 	strb r0, [r4, r1]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_0200e55c
+	bl Object_SetState
 .Lov03_020f03ae:
 	pop {r3, r4, r5, pc}
 ov03_data_020f03b0: @ 0x020f03b0
@@ -7644,7 +7644,7 @@ ov03_func_020f0424: @ 0x020f0424
 	ldr r3, ov03_data_020f048c @ =0x020f2f08
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 .Lov03_020f0480:
 	add sp, #8
 	pop {r4, r5, r6, pc}
@@ -7659,7 +7659,7 @@ ov03_data_020f048c: @ 0x020f048c
 ov03_func_020f0490: @ 0x020f0490
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	bl func_0200e53c
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .Lov03_020f0560
 	adds r0, r4, #0
@@ -7777,7 +7777,7 @@ ov03_func_020f0490: @ 0x020f0490
 	ldr r3, ov03_data_020f058c @ =0x020f2f00
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 .Lov03_020f0584:
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -7791,7 +7791,7 @@ ov03_func_020f0590: @ 0x020f0590
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x44
 	adds r5, r0, #0
-	bl func_0200e53c
+	bl Object_StateJustEntered
 	cmp r0, #0
 	bne .Lov03_020f05a0
 	b .Lov03_020f06ba
@@ -7811,7 +7811,7 @@ ov03_func_020f0590: @ 0x020f0590
 	ldr r3, ov03_data_020f0800 @ =0x020f2ef8
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	add sp, #0x44
 	pop {r3, r4, r5, r6, pc}
 .Lov03_020f05ca:
@@ -8039,7 +8039,7 @@ ov03_func_020f0590: @ 0x020f0590
 	ldr r3, ov03_data_020f080c @ =0x020f2ef0
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	b .Lov03_020f07ba
 .Lov03_020f07a2:
 	movs r0, #0xa5
@@ -8052,7 +8052,7 @@ ov03_func_020f0590: @ 0x020f0590
 	ldr r3, ov03_data_020f0810 @ =0x020f2ee8
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 .Lov03_020f07ba:
 	ldr r0, [r5, #0x20]
 	movs r3, #0x8b
@@ -8072,7 +8072,7 @@ ov03_func_020f0590: @ 0x020f0590
 	ldr r3, [r5, r3]
 	adds r0, r5, #0
 	add r1, sp, #8
-	bl func_0200e7c0
+	bl Object_SetBounds
 	movs r1, #0xb1
 	ldr r0, [r5, #0x20]
 	lsls r1, r1, #2
@@ -8103,7 +8103,7 @@ ov03_data_020f0810: @ 0x020f0810
 ov03_func_020f0814: @ 0x020f0814
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e53c
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .Lov03_020f0828
 	movs r0, #0x9e
@@ -8129,7 +8129,7 @@ ov03_func_020f0814: @ 0x020f0814
 	ldr r3, ov03_data_020f0858 @ =0x020f2ee0
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 .Lov03_020f0850:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -8151,7 +8151,7 @@ ov03_func_020f085c: @ 0x020f085c
 	cmp r0, #0
 	beq .Lov03_020f08e2
 	add r0, sp, #0x38
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	movs r2, #0x9b
 	lsls r2, r2, #2
 	adds r0, r5, r2
@@ -8200,7 +8200,7 @@ ov03_func_020f085c: @ 0x020f085c
 	adds r3, r5, #0
 	blx func_01ffdb14
 	add r0, sp, #0x38
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 .Lov03_020f08e2:
 	add sp, #0x1fc
 	add sp, #0x20
@@ -8490,7 +8490,7 @@ ov03_func_020f09e4: @ 0x020f09e4
 	strb r1, [r4, r0]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_0200e55c
+	bl Object_SetState
 	add sp, #0x14
 	pop {r4, r5, pc}
 ov03_data_020f0b14: @ 0x020f0b14
@@ -8661,7 +8661,7 @@ ov03_func_020f0c30: @ 0x020f0c30
 	ldr r3, ov03_data_020f0c54 @ =0x020f2fac
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 .Lov03_020f0c52:
 	pop {r4, pc}
 ov03_data_020f0c54: @ 0x020f0c54
@@ -8676,7 +8676,7 @@ ov03_func_020f0c58: @ 0x020f0c58
 	bne .Lov03_020f0c6a
 	ldr r3, ov03_data_020f0c6c @ =0x020f2fd4
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 .Lov03_020f0c6a:
 	pop {r3, pc}
 ov03_data_020f0c6c: @ 0x020f0c6c
@@ -8686,7 +8686,7 @@ ov03_data_020f0c6c: @ 0x020f0c6c
 ov03_func_020f0c70: @ 0x020f0c70
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200e53c
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .Lov03_020f0c86
 	adds r0, r4, #0
@@ -8708,7 +8708,7 @@ ov03_func_020f0c70: @ 0x020f0c70
 	ldr r3, ov03_data_020f0cac @ =0x020f2fcc
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 .Lov03_020f0ca4:
 	pop {r4, pc}
 	.byte 0xc0, 0x46

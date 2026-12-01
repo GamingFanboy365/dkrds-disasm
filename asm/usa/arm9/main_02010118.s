@@ -518,8 +518,8 @@ func_0201058c: @ 0x0201058c
 	addge r0, r0, #1
 	bx lr
 
-	thumb_func_start func_020105ec
-func_020105ec: @ 0x020105ec
+	thumb_func_start Math_PointInRect
+Math_PointInRect: @ 0x020105ec
 	push {r4, r5}
 	ldr r4, [sp, #8]
 	subs r5, r2, r4
@@ -2101,7 +2101,7 @@ func_020113e8: @ 0x020113e8
 	movs r0, #0x14
 	muls r0, r1, r0
 	movs r1, #0xa
-	bl func_0201fe14
+	bl operator_new_array_tagged
 	movs r1, #0x13
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -2110,7 +2110,7 @@ func_020113e8: @ 0x020113e8
 	movs r0, #6
 	muls r0, r1, r0
 	movs r1, #0xa
-	bl func_0201fe14
+	bl operator_new_array_tagged
 	movs r1, #0x4d
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -2118,7 +2118,7 @@ func_020113e8: @ 0x020113e8
 	ldrsh r0, [r4, r1]
 	movs r1, #0xa
 	lsls r0, r0, #4
-	bl func_0201fe14
+	bl operator_new_array_tagged
 	movs r1, #0x4e
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -2126,13 +2126,13 @@ func_020113e8: @ 0x020113e8
 	ldrsh r1, [r4, r1]
 	movs r0, #0xc
 	muls r0, r1, r0
-	bl func_0201fdfc
+	bl operator_new_array
 	str r0, [sp, #0x18]
 	ldr r0, data_020117a4 @ =0x0000012e
 	ldrsh r1, [r4, r0]
 	movs r0, #6
 	muls r0, r1, r0
-	bl func_0201fdfc
+	bl operator_new_array
 	movs r1, #0x4b
 	movs r2, #0
 	lsls r1, r1, #2
@@ -3192,7 +3192,7 @@ ModelInstance_Init: @ 0x02011c84
 	beq .L02011dba
 	lsls r0, r4, #4
 	movs r1, #0xa
-	bl func_0201fe14
+	bl operator_new_array_tagged
 	cmp r0, #0
 	beq .L02011d4c
 	movs r3, #0
@@ -3402,7 +3402,7 @@ func_02011e54: @ 0x02011e54
 	ldr r0, [r5, #0x20]
 	cmp r0, #0
 	beq .L02011ed2
-	bl func_0201fe2c
+	bl operator_delete_array
 	movs r0, #0
 	str r0, [r5, #0x20]
 .L02011ed2:
@@ -7717,7 +7717,7 @@ func_020140e0: @ 0x020140e0
 	movs r1, #0xb
 	adds r5, r2, #0
 	adds r6, r3, #0
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r4, r0, #0
 	beq .L020140fc
 	bl func_02012c9c

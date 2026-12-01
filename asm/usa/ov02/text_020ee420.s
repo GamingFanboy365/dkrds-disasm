@@ -676,7 +676,7 @@ ov02_func_020eecd0: @ 0x020eecd0
 	movs r2, #0x80
 	movs r3, #0xad
 	movs r7, #0
-	bl func_020105ec
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .Lov02_020eeda2
 	bl func_02044088
@@ -1118,7 +1118,7 @@ ov02_func_020ef0dc: @ 0x020ef0dc
 	adds r1, r2, #0
 	ldr r2, [r4, #4]
 	adds3 r3, r3, 4
-	bl func_020105ec
+	bl Math_PointInRect
 	add sp, #8
 	pop {r3, r4, r5, pc}
 .Lov02_020ef106:
@@ -1128,7 +1128,7 @@ ov02_func_020ef0dc: @ 0x020ef0dc
 	adds r1, r2, #0
 	ldr r2, [r4, #4]
 	ldr r3, [r4, #8]
-	bl func_020105ec
+	bl Math_PointInRect
 	add sp, #8
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46

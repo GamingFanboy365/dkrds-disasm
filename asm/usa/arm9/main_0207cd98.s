@@ -6901,7 +6901,7 @@ func_020804b4: @ 0x020804b4
 	b .L02080500
 .L020804ea:
 	ldr r0, data_02080548 @ =0x020e1dec
-	bl func_02073960
+	bl OS_LockMutex
 	ldr r0, data_0208054c @ =0x020d8608
 	ldr r0, [r0, #4]
 	ldr r1, [r0, #0x6c]
@@ -6933,7 +6933,7 @@ func_020804b4: @ 0x020804b4
 	str r1, [r0]
 	bne .L0208052c
 	ldr r0, data_02080548 @ =0x020e1dec
-	bl func_020739b4
+	bl OS_UnlockMutex
 .L0208052c:
 	ldr r0, data_02080558 @ =0x020e1c94
 	ldr r0, [r0]

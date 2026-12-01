@@ -10,7 +10,7 @@ func_02014184: @ 0x02014184
 	movs r1, #0xb
 	adds r5, r2, #0
 	adds r6, r3, #0
-	bl func_0201fdec
+	bl operator_new_tagged
 	adds r4, r0, #0
 	beq .L020141a0
 	bl func_02012c9c
@@ -7935,7 +7935,7 @@ func_020178f8: @ 0x020178f8
 	adds r0, r4, #0
 	bl func_02017998
 	lsls r0, r0, #2
-	bl func_0201fdfc
+	bl operator_new_array
 	str r0, [r4, #0xc]
 	adds r0, r4, #0
 	ldr r1, [r0]
@@ -7955,7 +7955,7 @@ func_02017928: @ 0x02017928
 	ldr r0, [r4, #0xc]
 	cmp r0, #0
 	beq .L0201793e
-	bl func_0201fe2c
+	bl operator_delete_array
 	movs r0, #0
 	str r0, [r4, #0xc]
 .L0201793e:
@@ -7974,7 +7974,7 @@ func_02017948: @ 0x02017948
 	ldr r0, [r4, #0xc]
 	cmp r0, #0
 	beq .L0201795e
-	bl func_0201fe2c
+	bl operator_delete_array
 	movs r0, #0
 	str r0, [r4, #0xc]
 .L0201795e:

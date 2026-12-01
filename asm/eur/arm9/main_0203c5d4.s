@@ -1317,7 +1317,7 @@ func_0203d02c: @ 0x0203d02c
 	ldr r0, [r0, r1]
 	add r1, sp, #8
 	rsbs r0, r0, #0
-	blx func_01ffc2f8
+	blx Math_SinCos
 	adds r2, r0, #0
 	ldr r1, [sp, #8]
 	add r0, sp, #0xc
@@ -3185,7 +3185,7 @@ func_0203e1bc: @ 0x0203e1bc
 	adds r1, #0x20
 	adds r3, r2, #0
 	str r2, [sp]
-	bl func_0200e7c0
+	bl Object_SetBounds
 	movs r0, #0
 	mvns r0, r0
 	cmp r6, r0
@@ -3334,7 +3334,7 @@ func_0203e390: @ 0x0203e390
 	cmp r0, #0x88
 	beq .L0203e3f2
 	add r0, sp, #0x34
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	adds r1, r5, #0
 	adds r0, r5, #0
 	adds r1, #0xb4
@@ -3369,7 +3369,7 @@ func_0203e390: @ 0x0203e390
 	str r0, [r5, r1]
 .L0203e3ec:
 	add r0, sp, #0x34
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 .L0203e3f2:
 	movs r0, #0x6c
 	ldrsh r1, [r5, r0]

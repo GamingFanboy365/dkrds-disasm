@@ -2079,7 +2079,7 @@ func_0208add0: @ 0x0208add0
 	adds r0, r0, r1
 	str r2, [r7]
 	str r3, [r7, #4]
-	bl func_0201fdfc
+	bl operator_new_array
 	str r0, [r7, #8]
 	cmp r0, #0
 	bne .L0208adf8
@@ -2332,7 +2332,7 @@ func_0208b000: @ 0x0208b000
 	bl func_0208af5c
 .L0208b01a:
 	subs r0, r4, r5
-	bl func_0201fe2c
+	bl operator_delete_array
 .L0208b020:
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00

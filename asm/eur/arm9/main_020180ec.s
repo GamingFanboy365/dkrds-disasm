@@ -1728,7 +1728,7 @@ func_02018ca4: @ 0x02018ca4
 	ldr r0, [r4, #0x5c]
 	add r1, sp, #0x10
 	asrs r0, r0, #1
-	blx func_01ffc2f8
+	blx Math_SinCos
 	adds r1, r0, #0
 	movs r0, #0xaf
 	lsls r0, r0, #0xe
@@ -1912,7 +1912,7 @@ func_02018dc0: @ 0x02018dc0
 	movs r0, #1
 	bl func_01ffc918
 	add r0, sp, #4
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	add r0, sp, #4
 	bl func_020164fc
 	add r0, sp, #4
@@ -1936,11 +1936,11 @@ func_02018dc0: @ 0x02018dc0
 	movs r1, #3
 	bl func_0207239c
 	add r0, sp, #4
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	movs r0, #2
 	bl func_01ffc918
 	add r0, sp, #4
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	add r0, sp, #4
 	movs r1, #2
 	bl func_0207227c
@@ -1958,7 +1958,7 @@ func_02018dc0: @ 0x02018dc0
 	movs r1, #2
 	bl func_0207227c
 	add r0, sp, #4
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	adds r0, r5, #0
 	movs r1, #1
 	adds r0, #0x55
@@ -2007,13 +2007,13 @@ func_02018dc0: @ 0x02018dc0
 	movs r0, #3
 	bl func_01ffc918
 	add r0, sp, #4
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	add r0, sp, #4
 	movs r1, #0
 	movs r2, #1
 	bl func_020723d4
 	add r0, sp, #4
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	bl func_01ffcb64
 .L02018f02:
 	add sp, #0x18
@@ -2190,7 +2190,7 @@ func_0201904c: @ 0x0201904c
 	ldr r0, [r4, #0x5c]
 	add r1, sp, #0x10
 	asrs r0, r0, #1
-	blx func_01ffc2f8
+	blx Math_SinCos
 	adds r1, r0, #0
 	movs r0, #0x96
 	lsls r0, r0, #0xe
@@ -2301,7 +2301,7 @@ func_020190d4: @ 0x020190d4
 	movs r0, #1
 	bl func_01ffc918
 	add r0, sp, #8
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	add r0, sp, #8
 	bl func_020164fc
 	add r0, sp, #8
@@ -2325,7 +2325,7 @@ func_020190d4: @ 0x020190d4
 	movs r1, #3
 	bl func_0207239c
 	add r0, sp, #8
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	ldr r2, [sp, #4]
 	adds r0, r5, #0
 	adds r1, r4, #0
@@ -2333,13 +2333,13 @@ func_020190d4: @ 0x020190d4
 	adds r0, r4, #0
 	bl func_0201fbdc
 	add r0, sp, #8
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	add r0, sp, #8
 	movs r1, #0
 	movs r2, #1
 	bl func_020723d4
 	add r0, sp, #8
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	bl func_01ffcb64
 .L0201919e:
 	add sp, #0x1c
@@ -2359,8 +2359,8 @@ func_020191a8: @ 0x020191a8
 .L020191b6:
 	pop {r3, pc}
 
-	thumb_func_start func_020191b8
-func_020191b8: @ 0x020191b8
+	thumb_func_start Bounds_SetCentered
+Bounds_SetCentered: @ 0x020191b8
 	push {r4, r5}
 	ldr r5, [r1]
 	asrs r4, r2, #1
@@ -5642,7 +5642,7 @@ func_0201a934: @ 0x0201a934
 	add r0, sp, #0x18
 	blx MTX_Identity43_
 	add r0, sp, #4
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	adds r0, r5, #0
 	adds r4, #0xc
 	adds r0, #0x28
@@ -5651,7 +5651,7 @@ func_0201a934: @ 0x0201a934
 	add r3, sp, #4
 	bl ModelInstance_DrawAnimated
 	add r0, sp, #4
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	movs r0, #0x24
 	ldrsh r1, [r5, r0]
 	subs r0, #0x25
@@ -5811,7 +5811,7 @@ func_0201aa88: @ 0x0201aa88
 	adds r5, r0, #0
 	add r0, sp, #0
 	adds r4, r1, #0
-	bl func_01ffc7c4
+	bl GeomBuffer_BeginDL
 	adds r3, r5, #0
 	adds r3, #0x84
 	adds r0, r5, #0
@@ -5840,7 +5840,7 @@ func_0201aa88: @ 0x0201aa88
 	adds r0, #0x84
 	str r1, [r0]
 	add r0, sp, #0
-	bl func_01ffc7fc
+	bl GeomBuffer_EndDL
 	movs r0, #0x28
 	ldrsh r1, [r5, r0]
 	subs r0, #0x29

@@ -25,3 +25,20 @@ whether code spawns that type by a constant) to
 The second list in each `.lev` manifest is **not** this type space (120
 types listed by levels have no factory class, and 64 classes appear in no
 level), so it cannot be used to declare object classes unused.
+
+## Base object layout (partial)
+
+From `Object_Ctor` (`0x0200E770` USA) and its helpers:
+
+| offset | meaning |
+|---|---|
+| `+0x00` | primary vtable |
+| `+0x18` | current state: an 8-byte C++ member-function pointer (function, adjustment) |
+| `+0x20` / `+0x2C` / `+0x38` | position / scale / rotation (read by `Object_GetMatrix`) |
+| `+0x44` | flags: bit 0 = deletion requested (`Object_Destroy`), bit 1 = state just changed |
+| `+0x48` | secondary base: bounding box (vtable, then min corner at `+0x54` and size at `+0x60`), registered with the world |
+
+Objects are state machines. `Object_SetState(obj, &Class::State)` stores
+the handler and sets bit 1; each handler starts with
+`Object_StateJustEntered(obj)`, which tests and clears that bit, so the
+handler can run its one-time setup on the first frame.

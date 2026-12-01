@@ -221,7 +221,7 @@ func_02034304: @ 0x02034304
 	adds r0, r4, r0
 	bl func_0203ac3c
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0203447c: @ 0x0203447c
@@ -417,7 +417,7 @@ func_0203449c: @ 0x0203449c
 	adds r0, r4, r0
 	bl func_0203ac3c
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -616,7 +616,7 @@ func_0203463c: @ 0x0203463c
 	adds r0, r4, r0
 	bl func_0203ac3c
 	adds r0, r4, #0
-	bl func_0200e770
+	bl Object_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_020347b4: @ 0x020347b4
@@ -6577,7 +6577,7 @@ func_02037a94: @ 0x02037a94
 	str r0, [sp, #0x28]
 	ldr r0, [r4, #0x3c]
 	add r1, sp, #0x28
-	blx func_01ffc2f8
+	blx Math_SinCos
 	adds r2, r0, #0
 	ldr r1, [sp, #0x28]
 	add r0, sp, #0x38
@@ -7210,7 +7210,7 @@ func_02037f58: @ 0x02037f58
 	ldr r0, [r4, r0]
 	add r1, sp, #0x30
 	rsbs r0, r0, #0
-	blx func_01ffc2f8
+	blx Math_SinCos
 	adds r2, r0, #0
 	ldr r1, [sp, #0x30]
 	add r0, sp, #0x4c
@@ -7224,7 +7224,7 @@ func_02037f58: @ 0x02037f58
 	ldr r0, [r5, r0]
 	add r1, sp, #0x30
 	rsbs r0, r0, #0
-	blx func_01ffc2f8
+	blx Math_SinCos
 	adds r2, r0, #0
 	ldr r1, [sp, #0x30]
 	add r0, sp, #0x4c

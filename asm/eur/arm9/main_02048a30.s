@@ -1947,7 +1947,7 @@ func_020497c0: @ 0x020497c0
 	adds r0, #0x94
 	ldr r0, [r0]
 	add r1, sp, #0
-	blx func_01ffc2f8
+	blx Math_SinCos
 	adds r2, r0, #0
 	ldr r1, [sp]
 	add r0, sp, #0x4c
@@ -1956,7 +1956,7 @@ func_020497c0: @ 0x020497c0
 	adds r0, #0x90
 	ldr r0, [r0]
 	add r1, sp, #0
-	blx func_01ffc2f8
+	blx Math_SinCos
 	adds r2, r0, #0
 	ldr r1, [sp]
 	add r0, sp, #0x28
@@ -3895,7 +3895,7 @@ func_0204a814: @ 0x0204a814
 	ldr r1, [sp, #0xc]
 	asrs r2, r2, #0xc
 	asrs r3, r3, #0xc
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .L0204a85a
 	adds r0, r4, #0
@@ -3917,7 +3917,7 @@ func_0204a814: @ 0x0204a814
 	ldr r1, [sp, #0xc]
 	asrs r2, r2, #0xc
 	asrs r3, r3, #0xc
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .L0204a888
 	adds r0, r4, #0
@@ -3939,7 +3939,7 @@ func_0204a814: @ 0x0204a814
 	ldr r1, [sp, #0xc]
 	asrs r2, r2, #0xc
 	asrs r3, r3, #0xc
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .L0204a8b6
 	adds r0, r4, #0
@@ -3961,7 +3961,7 @@ func_0204a814: @ 0x0204a814
 	ldr r1, [sp, #0xc]
 	asrs r2, r2, #0xc
 	asrs r3, r3, #0xc
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .L0204a8e4
 	adds r0, r4, #0
@@ -4022,7 +4022,7 @@ func_0204a814: @ 0x0204a814
 	adds r6, r3, r6
 	ldr r3, [sp, #0x14]
 	adds r3, r3, r6
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .L0204a9da
 	adds r0, r4, #0
@@ -5509,7 +5509,7 @@ func_0204b4ec: @ 0x0204b4ec
 data_0204b4f8: @ 0x0204b4f8
 	.word 0x0209b694
 data_0204b4fc: @ 0x0204b4fc
-	.word func_0200e55c
+	.word Object_SetState
 
 	thumb_func_start func_0204b500
 func_0204b500: @ 0x0204b500
@@ -5542,7 +5542,7 @@ func_0204b52c: @ 0x0204b52c
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
-	bl func_0200e53c
+	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .L0204b568
 	ldr r0, [r4, #0x54]
@@ -5585,7 +5585,7 @@ func_0204b52c: @ 0x0204b52c
 	ldr r3, data_0204b5ac @ =0x0209b68c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl func_0200e55c
+	bl Object_SetState
 	add sp, #8
 	pop {r4, pc}
 .L0204b590:
@@ -5640,7 +5640,7 @@ func_0204b5b0: @ 0x0204b5b0
 	strb r1, [r0]
 	ldm r3!, {r1, r2}
 	adds r0, r4, #0
-	bl func_0200e55c
+	bl Object_SetState
 .L0204b5fa:
 	add sp, #8
 	pop {r4, pc}
@@ -7003,7 +7003,7 @@ func_0204c454: @ 0x0204c454
 	adds r1, r6, #0
 	asrs r2, r2, #0xc
 	asrs r3, r3, #0xc
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	bne .L0204c4b2
 	adds r0, r5, #0
@@ -7034,7 +7034,7 @@ func_0204c454: @ 0x0204c454
 	adds r1, r6, #0
 	asrs r2, r2, #0xc
 	asrs r3, r3, #0xc
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	bne .L0204c4ea
 	b .L0204c740
@@ -7063,7 +7063,7 @@ func_0204c454: @ 0x0204c454
 	adds r1, r6, #0
 	asrs r2, r2, #0xc
 	asrs r3, r3, #0xc
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .L0204c530
 	adds r0, r5, #0
@@ -7081,7 +7081,7 @@ func_0204c454: @ 0x0204c454
 	adds r1, r6, #0
 	asrs r2, r2, #0xc
 	asrs r3, r3, #0xc
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .L0204c55a
 	movs r1, #0
@@ -7108,7 +7108,7 @@ func_0204c454: @ 0x0204c454
 	adds r1, r6, #0
 	asrs r2, r2, #0xc
 	asrs r3, r3, #0xc
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .L0204c594
 	movs r1, #0
@@ -7127,7 +7127,7 @@ func_0204c454: @ 0x0204c454
 	adds r1, r6, #0
 	asrs r2, r2, #0xc
 	asrs r3, r3, #0xc
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .L0204c5bc
 	adds r0, r5, #0
@@ -7159,7 +7159,7 @@ func_0204c454: @ 0x0204c454
 	adds r1, r6, #0
 	asrs r2, r2, #0xc
 	asrs r3, r3, #0xc
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .L0204c5fe
 	adds r0, r5, #0
@@ -7182,7 +7182,7 @@ func_0204c454: @ 0x0204c454
 	adds r1, r6, #0
 	asrs r2, r2, #0xc
 	asrs r3, r3, #0xc
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .L0204c632
 	adds r0, r5, #0
@@ -7205,7 +7205,7 @@ func_0204c454: @ 0x0204c454
 	adds r1, r6, #0
 	asrs r2, r2, #0xc
 	asrs r3, r3, #0xc
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .L0204c740
 	adds r0, r5, #0
@@ -7225,7 +7225,7 @@ func_0204c454: @ 0x0204c454
 	adds r1, r6, #0
 	asrs r2, r2, #0xc
 	asrs r3, r3, #0xc
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .L0204c694
 	adds r0, r5, #0
@@ -7245,7 +7245,7 @@ func_0204c454: @ 0x0204c454
 	adds r1, r6, #0
 	asrs r2, r2, #0xc
 	asrs r3, r3, #0xc
-	bl func_020105e0
+	bl Math_PointInRect
 	cmp r0, #0
 	beq .L0204c740
 	adds r0, r5, #0

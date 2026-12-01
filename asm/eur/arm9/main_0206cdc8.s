@@ -6517,14 +6517,14 @@ func_0206fce4: @ 0x0206fce4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0206fd48 @ =0x020da860
-	bl func_02075050
+	bl OS_LockMutex
 	ldr r0, data_0206fd4c @ =0x020da388
 	ldr r1, [r0]
 	cmp r1, #0
 	beq .L0206fcfe
 	ldr r0, data_0206fd50 @ =0x000004c8
 	adds r0, r1, r0
-	bl func_02075050
+	bl OS_LockMutex
 .L0206fcfe:
 	ldr r0, data_0206fd54 @ =0x00000110
 	ldr r0, [r4, r0]
@@ -6549,14 +6549,14 @@ func_0206fce4: @ 0x0206fce4
 	adds r0, r4, #0
 	bl func_0206fc8c
 	ldr r0, data_0206fd48 @ =0x020da860
-	bl func_020750a4
+	bl OS_UnlockMutex
 	ldr r0, data_0206fd4c @ =0x020da388
 	ldr r1, [r0]
 	cmp r1, #0
 	beq .L0206fd40
 	ldr r0, data_0206fd50 @ =0x000004c8
 	adds r0, r1, r0
-	bl func_020750a4
+	bl OS_UnlockMutex
 .L0206fd40:
 	pop {r4}
 	pop {r3}
