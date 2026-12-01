@@ -5221,14 +5221,69 @@ func_0205b0fc: @ 0x0205b0fc
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.word 0x005c0046, 0x001a0030, 0x0012000a, 0x1e806850
-	.word 0x47706050, 0x1c806850, 0x47706050, 0x1c496851
-	.word 0x68416051, 0x42082001, 0x6810d023, 0x60101c40
-	.word 0x68514770, 0x60511c49, 0x20016841, 0xd1184208
-	.word 0x1e406810, 0x47706010, 0x1e496851, 0x68416051
-	.word 0x42082001, 0x6810d10d, 0x60101e40, 0x68514770
-	.word 0x60511e49, 0x20016841, 0xd0024208, 0x1c406810
-	.byte 0x10, 0x60
+	.short 0x0046 @ case 0 -> .L0205b15c
+	.short 0x005c @ case 1 -> .L0205b172
+	.short 0x0030 @ case 2 -> .L0205b146
+	.short 0x001a @ case 3 -> .L0205b130
+	.short 0x000a @ case 4 -> .L0205b120
+	.short 0x0012 @ case 5 -> .L0205b128
+.L0205b120:
+	ldr r0, [r2, #4]
+	subs3 r0, r0, 2
+	str r0, [r2, #4]
+	bx lr
+.L0205b128:
+	ldr r0, [r2, #4]
+	adds3 r0, r0, 2
+	str r0, [r2, #4]
+	bx lr
+.L0205b130:
+	ldr r1, [r2, #4]
+	adds3 r1, r1, 1
+	str r1, [r2, #4]
+	ldr r1, [r0, #4]
+	movs r0, #1
+	tst r0, r1
+	beq .L0205b186
+	ldr r0, [r2]
+	adds3 r0, r0, 1
+	str r0, [r2]
+	bx lr
+.L0205b146:
+	ldr r1, [r2, #4]
+	adds3 r1, r1, 1
+	str r1, [r2, #4]
+	ldr r1, [r0, #4]
+	movs r0, #1
+	tst r0, r1
+	bne .L0205b186
+	ldr r0, [r2]
+	subs3 r0, r0, 1
+	str r0, [r2]
+	bx lr
+.L0205b15c:
+	ldr r1, [r2, #4]
+	subs3 r1, r1, 1
+	str r1, [r2, #4]
+	ldr r1, [r0, #4]
+	movs r0, #1
+	tst r0, r1
+	bne .L0205b186
+	ldr r0, [r2]
+	subs3 r0, r0, 1
+	str r0, [r2]
+	bx lr
+.L0205b172:
+	ldr r1, [r2, #4]
+	subs3 r1, r1, 1
+	str r1, [r2, #4]
+	ldr r1, [r0, #4]
+	movs r0, #1
+	tst r0, r1
+	beq .L0205b186
+	ldr r0, [r2]
+	adds3 r0, r0, 1
+	str r0, [r2]
 .L0205b186:
 	bx lr
 

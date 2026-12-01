@@ -5,9 +5,6 @@
 ov00_func_020e4b20: @ 0x020e4b20
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
-
-	thumb_func_start ov00_func_020e4b24
-ov00_func_020e4b24: @ 0x020e4b24
 	adds r5, r0, #0
 	bl func_0204175c
 	ldr r0, ov00_data_020e4ebc @ =0x020faa00
@@ -1236,9 +1233,6 @@ ov00_func_020e5448: @ 0x020e5448
 	adds r0, r4, r0
 	adds r1, r4, r1
 	bl func_0200e964
-
-	thumb_func_start ov00_func_020e5548
-ov00_func_020e5548: @ 0x020e5548
 	ldr r0, ov00_data_020e57ac @ =0x000008f8
 	adds r0, r4, r0
 	bl func_0200e9a4
@@ -1950,9 +1944,6 @@ ov00_func_020e5aa4: @ 0x020e5aa4
 .Lov00_020e5acc:
 	ldr r0, ov00_data_020e5be0 @ =0x020d355c
 	ldr r0, [r0]
-
-	thumb_func_start ov00_func_020e5ad0
-ov00_func_020e5ad0: @ 0x020e5ad0
 	cmp r0, #3
 	bne .Lov00_020e5adc
 	ldr r0, ov00_data_020e5bdc @ =0x020d4328
@@ -2131,9 +2122,6 @@ ov00_data_020e5c0c: @ 0x020e5c0c
 ov00_func_020e5c10: @ 0x020e5c10
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-
-	thumb_func_start ov00_func_020e5c14
-ov00_func_020e5c14: @ 0x020e5c14
 	movs r0, #0x81
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -2365,9 +2353,6 @@ ov00_func_020e5c80: @ 0x020e5c80
 	lsls r7, r7, #2
 .Lov00_020e5dfa:
 	ldr r0, [r4]
-
-	thumb_func_start ov00_func_020e5dfc
-ov00_func_020e5dfc: @ 0x020e5dfc
 	cmp r0, #0
 	beq .Lov00_020e5e16
 	adds r1, r0, #0
@@ -3280,9 +3265,6 @@ ov00_func_020e646c: @ 0x020e646c
 	adds r0, #0xd0
 	ldr r0, [r0]
 	cmp r0, #0
-
-	thumb_func_start ov00_func_020e657c
-ov00_func_020e657c: @ 0x020e657c
 	beq .Lov00_020e658a
 	bl Heap_Free
 	adds r0, r4, #0
@@ -3505,9 +3487,6 @@ ov00_func_020e66c8: @ 0x020e66c8
 	lsls r7, r2, #2
 	adds r0, r0, r7
 	ldr r0, [r0, #0x7c]
-
-	thumb_func_start ov00_func_020e6750
-ov00_func_020e6750: @ 0x020e6750
 	str r0, [sp, #0x34]
 	movs r0, #2
 	lsls r0, r0, #0xa
@@ -3532,9 +3511,6 @@ ov00_func_020e6750: @ 0x020e6750
 .Lov00_020e677c:
 	movs r1, #0x73
 	lsls r1, r1, #4
-
-	thumb_func_start ov00_func_020e6780
-ov00_func_020e6780: @ 0x020e6780
 	ldr r2, [r6, r1]
 	ldr r0, [sp, #0x38]
 	cmp r0, r2
@@ -5205,9 +5181,6 @@ ov00_func_020e7414: @ 0x020e7414
 	movs r2, #0
 	bl Hud_Send
 	movs r0, #0x23
-
-	thumb_func_start ov00_func_020e7494
-ov00_func_020e7494: @ 0x020e7494
 	movs r1, #3
 	movs r2, #0
 	bl Hud_Send
@@ -5479,9 +5452,6 @@ ov00_func_020e7494: @ 0x020e7494
 	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov00_data_020e7764 @ =0x027e0c48
-
-	thumb_func_start ov00_func_020e76bc
-ov00_func_020e76bc: @ 0x020e76bc
 	ldr r1, [r0, r1]
 	movs r0, #0x8c
 	ldrsb r1, [r1, r0]
@@ -6299,9 +6269,6 @@ ov00_func_020e79fc: @ 0x020e79fc
 	adds r0, r7, #0
 	ldr r1, [r1]
 	cmp r1, #0
-
-	thumb_func_start ov00_func_020e7cfc
-ov00_func_020e7cfc: @ 0x020e7cfc
 	bne .Lov00_020e7d40
 	adds r0, r6, #0
 	adds r0, #0xd8

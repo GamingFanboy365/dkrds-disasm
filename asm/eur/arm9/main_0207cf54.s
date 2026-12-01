@@ -5184,10 +5184,36 @@ func_0207f5b4: @ 0x0207f5b4
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	add pc, r0
-	.word 0x000c000c, 0x001c0016, 0x002e0028, 0xf000ffec
-	.word 0x2800f817, 0xbdf8d1eb, 0xf84cf000, 0x1c28e7e7
-	.word 0x1c3a1c31, 0xf864f000, 0xf000bdf8, 0xe7def8e3
-	.word 0x1c311c28, 0xf0001c3a, 0xbdf8f8ef
+	.short 0x000c @ case 0 -> .L0207f5de
+	.short 0x000c @ case 1 -> .L0207f5de
+	.short 0x0016 @ case 2 -> .L0207f5e8
+	.short 0x001c @ case 3 -> .L0207f5ee
+	.short 0x0028 @ case 4 -> .L0207f5fa
+	.short 0x002e @ case 5 -> .L0207f600
+	.short 0xffec @ case 6 -> .L0207f5be
+.L0207f5de:
+	bl func_0207f610
+	cmp r0, #0
+	bne .L0207f5be
+	pop {r3, r4, r5, r6, r7, pc}
+.L0207f5e8:
+	bl func_0207f684
+	b .L0207f5be
+.L0207f5ee:
+	adds r0, r5, #0
+	adds r1, r6, #0
+	adds r2, r7, #0
+	bl func_0207f6c0
+	pop {r3, r4, r5, r6, r7, pc}
+.L0207f5fa:
+	bl func_0207f7c4
+	b .L0207f5be
+.L0207f600:
+	adds r0, r5, #0
+	adds r1, r6, #0
+	adds r2, r7, #0
+	bl func_0207f7e8
+	pop {r3, r4, r5, r6, r7, pc}
 data_0207f60c: @ 0x0207f60c
 	.word 0x020de460
 
@@ -5249,10 +5275,43 @@ data_0207f678: @ 0x0207f678
 data_0207f67c: @ 0x0207f67c
 	.word 0x000004b4
 data_0207f680: @ 0x0207f680
-	.word 0x020de460, 0x79104a0b, 0xd1122802, 0x480b490a
-	.word 0x5c1869cb, 0xd1032800, 0x72102009, 0xe005620b
-	.word 0x72102004, 0x01002022, 0x62081818, 0x21034801
-	.word 0x47707101, 0x020de460, 0x020de440, 0x000004b2
+	.word 0x020de460
+
+	thumb_func_start func_0207f684
+func_0207f684: @ 0x0207f684
+	ldr r2, data_0207f6b4 @ =0x020de460
+	ldrb r0, [r2, #4]
+	cmp r0, #2
+	bne .L0207f6b2
+	ldr r1, data_0207f6b8 @ =0x020de440
+	ldr r0, data_0207f6bc @ =0x000004b2
+	ldr r3, [r1, #0x1c]
+	ldrb r0, [r3, r0]
+	cmp r0, #0
+	bne .L0207f6a0
+	movs r0, #9
+	strb r0, [r2, #8]
+	str r3, [r1, #0x20]
+	b .L0207f6ac
+.L0207f6a0:
+	movs r0, #4
+	strb r0, [r2, #8]
+	movs r0, #0x22
+	lsls r0, r0, #4
+	adds r0, r3, r0
+	str r0, [r1, #0x20]
+.L0207f6ac:
+	ldr r0, data_0207f6b4 @ =0x020de460
+	movs r1, #3
+	strb r1, [r0, #4]
+.L0207f6b2:
+	bx lr
+data_0207f6b4: @ 0x0207f6b4
+	.word 0x020de460
+data_0207f6b8: @ 0x0207f6b8
+	.word 0x020de440
+data_0207f6bc: @ 0x0207f6bc
+	.word 0x000004b2
 
 	thumb_func_start func_0207f6c0
 func_0207f6c0: @ 0x0207f6c0

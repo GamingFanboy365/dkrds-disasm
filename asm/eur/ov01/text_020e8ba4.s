@@ -2230,9 +2230,6 @@ ov01_func_020e9c80: @ 0x020e9c80
 	movs r2, #0xa4
 	blx Math_StepToward
 	adds r1, r4, #0
-
-	thumb_func_start ov01_func_020e9cc0
-ov01_func_020e9cc0: @ 0x020e9cc0
 	adds r1, #0x84
 	str r0, [r1]
 	adds r0, r4, #0
@@ -2265,9 +2262,6 @@ ov01_func_020e9cc0: @ 0x020e9cc0
 	lsls r1, r1, #0x12
 	bl func_020400fc
 	bl func_02040d1c
-
-	thumb_func_start ov01_func_020e9d08
-ov01_func_020e9d08: @ 0x020e9d08
 	adds r0, r4, #0
 	bl Object_Destroy
 .Lov01_020e9d0e:
@@ -3490,16 +3484,20 @@ ov01_func_020ea67c: @ 0x020ea67c
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.word 0x00080008, 0x001a0008
-
-	thumb_func_start ov01_func_020ea6a8
-ov01_func_020ea6a8: @ 0x020ea6a8
-	movs r2, r2
+	.short 0x0008 @ case 0 -> .Lov01_020ea6aa
+	.short 0x0008 @ case 1 -> .Lov01_020ea6aa
+	.short 0x0008 @ case 2 -> .Lov01_020ea6aa
+	.short 0x001a @ case 3 -> .Lov01_020ea6bc
+	.short 0x0012 @ case 4 -> .Lov01_020ea6b4
+.Lov01_020ea6aa:
 	ldr r3, ov01_data_020ea6f8 @ =0x020f8df4
 	ldm r3!, {r1, r2}
 	bl Object_SetState
 	b .Lov01_020ea6bc
-	.word 0xcb064b11, 0xff50f723
+.Lov01_020ea6b4:
+	ldr r3, ov01_data_020ea6fc @ =0x020f8e04
+	ldm r3!, {r1, r2}
+	bl Object_SetState
 .Lov01_020ea6bc:
 	ldr r0, ov01_data_020ea6f4 @ =0x020f8df0
 	ldr r0, [r0]
@@ -3531,7 +3529,9 @@ ov01_func_020ea6a8: @ 0x020ea6a8
 ov01_data_020ea6f4: @ 0x020ea6f4
 	.word ov01_data_020f8df0
 ov01_data_020ea6f8: @ 0x020ea6f8
-	.word ov01_data_020f8df4, ov01_data_020f8e04
+	.word ov01_data_020f8df4
+ov01_data_020ea6fc: @ 0x020ea6fc
+	.word ov01_data_020f8e04
 
 	thumb_func_start ov01_func_020ea700
 ov01_func_020ea700: @ 0x020ea700
@@ -5922,9 +5922,6 @@ ov01_func_020eb908: @ 0x020eb908
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
-
-	thumb_func_start ov01_func_020eb918
-ov01_func_020eb918: @ 0x020eb918
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
@@ -6256,9 +6253,6 @@ ov01_func_020ebaec: @ 0x020ebaec
 	add r3, sp, #0x38
 	bl ModelInstance_DrawAnimated
 	add r0, sp, #0x38
-
-	thumb_func_start ov01_func_020ebbac
-ov01_func_020ebbac: @ 0x020ebbac
 	bl GeomBuffer_EndDL
 	movs r0, #0x6c
 	adds r1, r0, #0
@@ -6396,9 +6390,6 @@ ov01_func_020ebc18: @ 0x020ebc18
 .Lov01_020ebcb8:
 	movs r0, #0xf0
 	movs r1, #0x45
-
-	thumb_func_start ov01_func_020ebcbc
-ov01_func_020ebcbc: @ 0x020ebcbc
 	ldrsh r0, [r5, r0]
 	lsls r1, r1, #2
 	ldr r2, [r5, r1]
@@ -7152,9 +7143,6 @@ ov01_func_020ec1c4: @ 0x020ec1c4
 	bl func_02040174
 	cmp r0, #0
 	beq .Lov01_020ec292
-
-	thumb_func_start ov01_func_020ec284
-ov01_func_020ec284: @ 0x020ec284
 	ldr r3, ov01_data_020ec2c8 @ =0x020f9070
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -8112,8 +8100,23 @@ ov01_data_020ec9fc: @ 0x020ec9fc
 ov01_func_020eca00: @ 0x020eca00
 	bx lr
 	.byte 0x00, 0x00
-	.word 0x4a04b404, 0xbc041810, 0x4a034694, 0x4662b404
-	.word 0x46c0bd00, 0xffffffb8, ov01_func_020ec498
+
+	thumb_func_start ov01_func_020eca04
+ov01_func_020eca04: @ 0x020eca04
+	push {r2}
+	ldr r2, ov01_data_020eca18 @ =0xffffffb8
+	adds r0, r2, r0
+	pop {r2}
+	mov ip, r2
+	ldr r2, ov01_data_020eca1c @ =0x020ec499
+	push {r2}
+	mov r2, ip
+	pop {pc}
+	.byte 0xc0, 0x46
+ov01_data_020eca18: @ 0x020eca18
+	.word 0xffffffb8
+ov01_data_020eca1c: @ 0x020eca1c
+	.word ov01_func_020ec498
 
 	thumb_func_start ov01_func_020eca20
 ov01_func_020eca20: @ 0x020eca20

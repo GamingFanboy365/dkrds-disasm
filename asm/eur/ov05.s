@@ -6,8 +6,8 @@
 
 	.section .text, "ax"
 	.include "asm/eur/ov05/text_02104700.s"
-	.include "asm/eur/ov05/text_02108954.s"
-	.include "asm/eur/ov05/text_0210c9a2.s"
+	.include "asm/eur/ov05/text_021089d0.s"
+	.include "asm/eur/ov05/text_0210c9d8.s"
 	.include "asm/eur/ov05/text_02110a58.s"
 	.include "asm/eur/ov05/text_02114a60.s"
 	.include "asm/eur/ov05/text_02118e84.s"

@@ -5602,6 +5602,7 @@ func_0207f580 0x0207f580 thumb
 func_0207f5a0 0x0207f5a0 thumb
 func_0207f5b4 0x0207f5b4 thumb
 func_0207f610 0x0207f610 thumb
+func_0207f684 0x0207f684 thumb
 func_0207f6c0 0x0207f6c0 thumb
 func_0207f7c4 0x0207f7c4 thumb
 func_0207f7e8 0x0207f7e8 thumb
@@ -5762,6 +5763,7 @@ strtol 0x02085aac thumb
 atoi 0x02085b28 thumb
 func_02085b34 0x02085b34 thumb
 func_02085b88 0x02085b88 thumb
+func_02085b94 0x02085b94 thumb
 func_02085ba8 0x02085ba8 thumb
 func_02085f3c 0x02085f3c thumb
 func_020860ec 0x020860ec thumb

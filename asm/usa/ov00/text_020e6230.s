@@ -2231,9 +2231,6 @@ ov00_func_020e72b8: @ 0x020e72b8
 	ldr r0, [r0]
 	cmp r0, #0
 	bls .Lov00_020e730c
-
-	thumb_func_start ov00_func_020e72f0
-ov00_func_020e72f0: @ 0x020e72f0
 	adds r5, r7, #0
 	movs r6, #0
 .Lov00_020e72f4:
@@ -2274,9 +2271,6 @@ ov00_func_020e7318: @ 0x020e7318
 	movs r0, #1
 	str r0, [sp, #4]
 	adds r0, r5, #0
-
-	thumb_func_start ov00_func_020e7334
-ov00_func_020e7334: @ 0x020e7334
 	adds r0, #0xf8
 	subs r2, r1, #1
 	bl SpriteList_AddAt
@@ -2310,9 +2304,6 @@ ov00_func_020e7334: @ 0x020e7334
 	adds r1, #0xd0
 	str r0, [r1]
 	movs r0, #0xa0
-
-	thumb_func_start ov00_func_020e737c
-ov00_func_020e737c: @ 0x020e737c
 	str r0, [sp]
 	movs r0, #1
 	movs r1, #0x8f

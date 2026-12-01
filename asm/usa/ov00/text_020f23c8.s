@@ -772,9 +772,17 @@ ov00_func_020f2964: @ 0x020f2964
 	lsls r2, r2, #0x10
 	asrs r2, r2, #0x10
 	add pc, r2
-	.word 0x007600aa, 0x00c400c4, 0x00c400c4, 0x0044005e
-	.word 0x00aa00c4
-	.byte 0xaa, 0x00
+	.short 0x00aa @ case 0 -> .Lov00_020f2a48
+	.short 0x0076 @ case 1 -> .Lov00_020f2a14
+	.short 0x00c4 @ case 2 -> .Lov00_020f2a62
+	.short 0x00c4 @ case 3 -> .Lov00_020f2a62
+	.short 0x00c4 @ case 4 -> .Lov00_020f2a62
+	.short 0x00c4 @ case 5 -> .Lov00_020f2a62
+	.short 0x005e @ case 6 -> .Lov00_020f29fc
+	.short 0x0044 @ case 7 -> .Lov00_020f29e2
+	.short 0x00c4 @ case 8 -> .Lov00_020f2a62
+	.short 0x00aa @ case 9 -> .Lov00_020f2a48
+	.short 0x00aa @ case 10 -> .Lov00_020f2a48
 .Lov00_020f29b2:
 	cmp r1, #0x3f
 	beq .Lov00_020f29e2
@@ -817,9 +825,30 @@ ov00_func_020f2964: @ 0x020f2964
 	lsls r1, r1, #4
 	str r0, [r4, r1]
 	b .Lov00_020f2a62
-	.word 0x02892102, 0x38ec5021, 0x49315820, 0xe818f77d
-	.word 0x01092132, 0xe0265060, 0x5021492e, 0x210238ec
-	.word 0x02895820, 0xe80cf77d, 0x01092132, 0xe01a5060
+.Lov00_020f29fc:
+	movs r1, #2
+	lsls r1, r1, #0xa
+	str r1, [r4, r0]
+	subs r0, #0xec
+	ldr r0, [r4, r0]
+	ldr r1, ov00_data_020f2acc @ =0x0000099a
+	blx FX_Mul
+	movs r1, #0x32
+	lsls r1, r1, #4
+	str r0, [r4, r1]
+	b .Lov00_020f2a62
+.Lov00_020f2a14:
+	ldr r1, ov00_data_020f2ad0 @ =0x00000b33
+	str r1, [r4, r0]
+	subs r0, #0xec
+	movs r1, #2
+	ldr r0, [r4, r0]
+	lsls r1, r1, #0xa
+	blx FX_Mul
+	movs r1, #0x32
+	lsls r1, r1, #4
+	str r0, [r4, r1]
+	b .Lov00_020f2a62
 .Lov00_020f2a2c:
 	movs r1, #1
 	movs r0, #0xc7
@@ -893,7 +922,9 @@ ov00_func_020f2964: @ 0x020f2964
 	bl Object_SetState
 	pop {r4, pc}
 ov00_data_020f2ac8: @ 0x020f2ac8
-	.word 0x00000ccd, 0x0000099a
+	.word 0x00000ccd
+ov00_data_020f2acc: @ 0x020f2acc
+	.word 0x0000099a
 ov00_data_020f2ad0: @ 0x020f2ad0
 	.word 0x00000b33
 ov00_data_020f2ad4: @ 0x020f2ad4
@@ -7589,9 +7620,6 @@ ov00_func_020f5d2c: @ 0x020f5d2c
 	bhi .Lov00_020f5d8c
 	adds r0, r0, r0
 	add r0, pc
-
-	thumb_func_start ov00_func_020f5d34
-ov00_func_020f5d34: @ 0x020f5d34
 	ldrh r0, [r0, #6]
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10

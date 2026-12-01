@@ -5,9 +5,6 @@
 ov01_func_020e2200: @ 0x020e2200
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
-
-	thumb_func_start ov01_func_020e2204
-ov01_func_020e2204: @ 0x020e2204
 	adds r4, r0, #0
 	bl func_020412a4
 	ldr r0, ov01_data_020e25a0 @ =0x020f5f94
@@ -1535,17 +1532,11 @@ ov01_func_020e2ef0: @ 0x020e2ef0
 	adds r5, r0, #0
 	movs r0, #0xbe
 	lsls r0, r0, #2
-
-	thumb_func_start ov01_func_020e2ef8
-ov01_func_020e2ef8: @ 0x020e2ef8
 	adds r4, r1, #0
 	adds r0, r5, r0
 	movs r1, #0xc1
 	bl func_0200ea3c
 	cmp r0, #0
-
-	thumb_func_start ov01_func_020e2f04
-ov01_func_020e2f04: @ 0x020e2f04
 	beq .Lov01_020e2f1a
 	movs r6, #0xbe
 	lsls r6, r6, #2
@@ -1866,9 +1857,6 @@ ov01_func_020e3158: @ 0x020e3158
 	beq .Lov01_020e3194
 	cmp r4, #0x7e
 	beq .Lov01_020e3194
-
-	thumb_func_start ov01_func_020e318c
-ov01_func_020e318c: @ 0x020e318c
 	cmp r4, #0x7d
 	beq .Lov01_020e3194
 	cmp r4, #0x88
@@ -2009,9 +1997,6 @@ ov01_func_020e322c: @ 0x020e322c
 	b .Lov01_020e32b8
 .Lov01_020e32a2:
 	ldr r0, ov01_data_020e32fc @ =0x020d127c
-
-	thumb_func_start ov01_func_020e32a4
-ov01_func_020e32a4: @ 0x020e32a4
 	movs r1, #0xf9
 	strh r1, [r0]
 	ldr r0, ov01_data_020e3300 @ =0x020d0cdc
@@ -2020,9 +2005,6 @@ ov01_func_020e32a4: @ 0x020e32a4
 	b .Lov01_020e32b8
 .Lov01_020e32b2:
 	ldr r0, ov01_data_020e32fc @ =0x020d127c
-
-	thumb_func_start ov01_func_020e32b4
-ov01_func_020e32b4: @ 0x020e32b4
 	movs r1, #0xf7
 	strh r1, [r0]
 .Lov01_020e32b8:
@@ -2046,19 +2028,14 @@ ov01_func_020e32b4: @ 0x020e32b4
 	bl func_0203c040
 	ldr r0, ov01_data_020e32fc @ =0x020d127c
 	ldr r0, [r0, #0x2c]
-
-	thumb_func_start ov01_func_020e32e4
-ov01_func_020e32e4: @ 0x020e32e4
 	cmp r0, #1
-	bne ov01_func_020e32f4
+	bne .Lov01_020e32f4
 	movs r0, #0xce
 	lsls r0, r0, #2
 	adds r0, r5, r0
 	adds r1, r4, #0
 	bl func_020197c4
-
-	thumb_func_start ov01_func_020e32f4
-ov01_func_020e32f4: @ 0x020e32f4
+.Lov01_020e32f4:
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
 ov01_data_020e32f8: @ 0x020e32f8
@@ -2455,9 +2432,6 @@ ov01_func_020e34dc: @ 0x020e34dc
 	adds r0, r4, #0
 	movs r2, #0
 	bl AssetDeps_Add
-
-	thumb_func_start ov01_func_020e35b8
-ov01_func_020e35b8: @ 0x020e35b8
 	b .Lov01_020e3636
 .Lov01_020e35ba:
 	ldr r1, ov01_data_020e3794 @ =0x00000717
@@ -3558,9 +3532,6 @@ ov01_func_020e3df4: @ 0x020e3df4
 	lsls r0, r0, #2
 	str r6, [r4, r0]
 	ldr r0, ov01_data_020e4134 @ =0x027e0bc0
-
-	thumb_func_start ov01_func_020e3e0c
-ov01_func_020e3e0c: @ 0x020e3e0c
 	movs r7, #0
 	ldr r0, [r0]
 	bl func_0200ea8c
@@ -3583,9 +3554,6 @@ ov01_func_020e3e0c: @ 0x020e3e0c
 	movs r1, #0
 	ldrsh r1, [r0, r1]
 	cmp r1, #0x65
-
-	thumb_func_start ov01_func_020e3e3c
-ov01_func_020e3e3c: @ 0x020e3e3c
 	beq .Lov01_020e3e44
 	cmp r1, #0x66
 	beq .Lov01_020e3e48
@@ -4635,9 +4603,6 @@ ov01_func_020e4588: @ 0x020e4588
 	cmp r0, #0x7a
 	beq .Lov01_020e45fe
 	cmp r0, #0x7b
-
-	thumb_func_start ov01_func_020e45d8
-ov01_func_020e45d8: @ 0x020e45d8
 	bne .Lov01_020e4620
 	movs r0, #0x30
 	movs r1, #0x1c
@@ -5272,9 +5237,6 @@ ov01_func_020e49f0: @ 0x020e49f0
 	movs r0, #0x97
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
-
-	thumb_func_start ov01_func_020e4af8
-ov01_func_020e4af8: @ 0x020e4af8
 	movs r0, #0xa
 	muls r0, r3, r0
 	subs r5, r1, r0
@@ -5564,9 +5526,6 @@ ov01_func_020e4d14: @ 0x020e4d14
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
 	cmp r1, #3
-
-	thumb_func_start ov01_func_020e4d20
-ov01_func_020e4d20: @ 0x020e4d20
 	beq .Lov01_020e4d4a
 	cmp r1, #1
 	beq .Lov01_020e4d42
@@ -5805,9 +5764,6 @@ ov01_func_020e4ec8: @ 0x020e4ec8
 ov01_func_020e4ecc: @ 0x020e4ecc
 	push {r4, lr}
 	adds r4, r0, #0
-
-	thumb_func_start ov01_func_020e4ed0
-ov01_func_020e4ed0: @ 0x020e4ed0
 	bl func_02019408
 	adds r0, r4, #0
 	pop {r4, pc}
@@ -6853,9 +6809,6 @@ ov01_func_020e5450: @ 0x020e5450
 	adds r2, r5, #0
 	adds r2, #0xc8
 	adds r0, r5, #0
-
-	thumb_func_start ov01_func_020e56b4
-ov01_func_020e56b4: @ 0x020e56b4
 	ldr r2, [r2]
 	adds r0, #0xd4
 	ldr r0, [r0]
@@ -6918,9 +6871,6 @@ ov01_func_020e56b4: @ 0x020e56b4
 	movs r1, #2
 	adds r0, #0x8c
 	str r1, [r0]
-
-	thumb_func_start ov01_func_020e5730
-ov01_func_020e5730: @ 0x020e5730
 	ldr r0, ov01_data_020e57b0 @ =0x027e0bc8
 	ldr r1, ov01_data_020e57b4 @ =0x0000019a
 	ldr r0, [r0]

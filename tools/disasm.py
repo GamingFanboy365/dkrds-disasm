@@ -400,12 +400,24 @@ class Disasm:
             return self.code.get(st) if st is not None else None
 
         p = prev(a - 10)
-        for _ in range(5):
+        lo = 0
+        for _ in range(12):
             if p is None:
                 break
+            # range switches: cmp rS, #hi ; bgt ; adds rI, rS, #0 ; subs rI, #lo ; bmi
+            ms = re.match(rf"{idx}, #(0x[0-9a-f]+|\d+)$", p.ops) if p.mn == "subs" else None
+            if ms:
+                lo += int(ms.group(1), 0)
+                p = prev(p.addr)
+                continue
+            ma = re.match(rf"{idx}, (r\d), #0$", p.ops) if p.mn == "adds" else None
+            if ma:
+                idx = ma.group(1)
+                p = prev(p.addr)
+                continue
             mm = re.match(rf"{idx}, #(0x[0-9a-f]+|\d+)$", p.ops) if p.mn == "cmp" else None
             if mm:
-                n = int(mm.group(1), 0) + 1
+                n = int(mm.group(1), 0) + 1 - lo
                 break
             mr = re.match(rf"{idx}, (r\d+)$", p.ops) if p.mn == "cmp" else None
             if mr:
@@ -421,8 +433,9 @@ class Disasm:
                         break
                     lp = prev(lp.addr)
                 break
-            if p.mn not in ("bhi", "bls", "b", "bl", "str", "strb", "strh"):
-                break
+            if p.mn in ("bx", "pop") or (p.ops.split(",")[0] == idx
+                                          and not p.mn.startswith(("str", "cmp", "tst", "push"))):
+                break  # left the block, or the index register is overwritten
             p = prev(p.addr)
         if n is None or n > 512:
             return None
@@ -438,7 +451,8 @@ class Disasm:
                 return None
             off = struct.unpack("<h", raw)[0]
             t = base + 12 + off
-            if not self.in_mod(t) or t < tab_end or t > tab_end + 0x2000 or t & 1:
+            if not self.in_mod(t) or tab - 0x2000 > t or (tab <= t < tab_end) \
+                    or t > tab_end + 0x2000 or t & 1:
                 return None
             seeds.append((t, True))
         for k in range(2 * n):
@@ -521,7 +535,7 @@ class Disasm:
         return f".L{self.m.prefix}{a:08x}"
 
 
-def analyse(mod, extra_seeds=(), raw=(), names=None, data_ranges=()):
+def analyse(mod, extra_seeds=(), raw=(), names=None, data_ranges=(), late_seeds=()):
     d = Disasm(mod, raw)
     d.names = names or {}
     d.data_ranges = list(data_ranges)
@@ -530,7 +544,31 @@ def analyse(mod, extra_seeds=(), raw=(), names=None, data_ranges=()):
         d.funcs.setdefault(a, t)
     d.run(seeds)
     d.sweep()
-    # pool words that ended up being decoded code? (already dropped)
+    # calls from other modules into this address range (overlays share
+    # addresses, so they may belong to a different overlay): only take the
+    # ones that still land on undecoded bytes after the module's own analysis
+    late = [(a, t) for a, t in late_seeds
+            if d.in_mod(a) and a not in d.owner and a not in d.pool and d.trial(a, t)]
+    if late:
+        for a, t in late:
+            d.funcs.setdefault(a, t)
+        d.run(late)
+        d.sweep()
+    # Thumb jump tables first reached from a spurious entry point in the
+    # middle of their function could not see the bounds check then; retry
+    # them now that everything around them is decoded.
+    for _ in range(4):
+        more = []
+        for a, ins in list(d.code.items()):
+            if ins.thumb and ins.mn == "add" and re.match(r"pc, r\d$", ins.ops) \
+                    and (a + 2) not in d.thumb_tables:
+                sw = d.thumb_switch(ins)
+                if sw:
+                    more.extend(sw)
+        if not more:
+            break
+        d.run(more)
+        d.sweep()
     return d
 
 
@@ -1054,8 +1092,9 @@ def main():
         for t, th in ext_seeds.items():
             if d0.in_mod(t) and d0.trial(t, th):
                 extra.append((t, th))
-        dis[m.name] = analyse(m, extra + load_seeds(ver, m.name), raw=load_raw(ver, m.name),
-                              names=load_names(ver, m.name), data_ranges=load_data_ranges(ver, m.name))
+        dis[m.name] = analyse(m, load_seeds(ver, m.name), raw=load_raw(ver, m.name),
+                              names=load_names(ver, m.name), data_ranges=load_data_ranges(ver, m.name),
+                              late_seeds=extra)
     # second pass: functions in the ARM9 static module that only overlays call
     if "arm9" in dis:
         md = dis["arm9"]

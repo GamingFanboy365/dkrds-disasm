@@ -197,12 +197,10 @@ ov02_func_020f4f14: @ 0x020f4f14
 	ldr r0, [r4]
 	beq .Lov02_020f4f38
 	cmp r0, #0
-	ble ov02_func_020f4f34
+	ble .Lov02_020f4f34
 	movs r0, #1
 	b .Lov02_020f4f42
-
-	thumb_func_start ov02_func_020f4f34
-ov02_func_020f4f34: @ 0x020f4f34
+.Lov02_020f4f34:
 	movs r0, #0
 	b .Lov02_020f4f42
 .Lov02_020f4f38:
@@ -889,9 +887,6 @@ ov02_func_020f5338: @ 0x020f5338
 	beq .Lov02_020f5436
 .Lov02_020f5422:
 	adds r0, r5, #0
-
-	thumb_func_start ov02_func_020f5424
-ov02_func_020f5424: @ 0x020f5424
 	bl ov02_func_020f54cc
 	ldr r1, ov02_data_020f54bc @ =0x00000628
 	adds r0, r5, #0
@@ -1647,9 +1642,6 @@ ov02_func_020f5940: @ 0x020f5940
 	movs r1, #1
 	bl SpriteList_RemoveAll
 	bl func_02017e74
-
-	thumb_func_start ov02_func_020f5a18
-ov02_func_020f5a18: @ 0x020f5a18
 	adds r0, r5, #0
 	bl func_0203f990
 .Lov02_020f5a1e:
@@ -7521,9 +7513,6 @@ ov02_func_020f8724: @ 0x020f8724
 	movs r4, #0
 	bl func_02045a0c
 	cmp r0, #0
-
-	thumb_func_start ov02_func_020f87f4
-ov02_func_020f87f4: @ 0x020f87f4
 	beq .Lov02_020f87fa
 	movs r2, #1
 	b .Lov02_020f87fc

@@ -918,7 +918,7 @@ func_0200c710: @ 0x0200c710
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	add pc, r0
-	.byte 0x42, 0x00
+	.short 0x0042 @ case 0 -> .L0200c7a6
 	.word 0x00420042, 0x00420042, 0x00420042, 0x00420018
 	.byte 0x3e, 0x00
 .L0200c776:
@@ -5664,7 +5664,6 @@ func_0200e9a4: @ 0x0200e9a4
 	bne .L0200e9b4
 .L0200e9dc:
 	pop {r3, r4, r5, r6, r7, pc}
-data_0200e9de: @ 0x0200e9de
 	.byte 0x00, 0x00
 
 	thumb_func_start func_0200e9e0

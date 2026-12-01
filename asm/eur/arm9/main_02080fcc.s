@@ -2900,8 +2900,13 @@ func_020821c4: @ 0x020821c4
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	add pc, r0
-	.word 0x017000ac, 0x01700170, 0x008000e6
-	.byte 0xdc, 0x00
+	.short 0x00ac @ case 0 -> .L0208248a
+	.short 0x0170 @ case 1 -> .L0208254e
+	.short 0x0170 @ case 2 -> .L0208254e
+	.short 0x0170 @ case 3 -> .L0208254e
+	.short 0x00e6 @ case 4 -> .L020824c4
+	.short 0x0080 @ case 5 -> .L0208245e
+	.short 0x00dc @ case 6 -> .L020824ba
 .L020823ea:
 	cmp r1, #0x58
 	beq .L02082438
@@ -4999,8 +5004,13 @@ func_02083200: @ 0x02083200
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	add pc, r0
-	.word 0x03f2028e, 0x03f203f2, 0x02320232
-	.byte 0x32, 0x02
+	.short 0x028e @ case 0 -> .L02083544
+	.short 0x03f2 @ case 1 -> .L020836a8
+	.short 0x03f2 @ case 2 -> .L020836a8
+	.short 0x03f2 @ case 3 -> .L020836a8
+	.short 0x0232 @ case 4 -> .L020834e8
+	.short 0x0232 @ case 5 -> .L020834e8
+	.short 0x0232 @ case 6 -> .L020834e8
 .L020832c2:
 	cmp r1, #0x25
 	bne .L020832c8
@@ -5025,9 +5035,24 @@ func_02083200: @ 0x02083200
 	lsls r2, r2, #0x10
 	asrs r2, r2, #0x10
 	add pc, r2
-	.word 0x01fe0036, 0x01fe01fe, 0x003603be, 0x03be03be
-	.word 0x03be03be, 0x011a0338, 0x03be03be, 0x02b803be
-	.word 0x011a03be
+	.short 0x0036 @ case 0 -> .L02083320
+	.short 0x01fe @ case 1 -> .L020834e8
+	.short 0x01fe @ case 2 -> .L020834e8
+	.short 0x01fe @ case 3 -> .L020834e8
+	.short 0x03be @ case 4 -> .L020836a8
+	.short 0x0036 @ case 5 -> .L02083320
+	.short 0x03be @ case 6 -> .L020836a8
+	.short 0x03be @ case 7 -> .L020836a8
+	.short 0x03be @ case 8 -> .L020836a8
+	.short 0x03be @ case 9 -> .L020836a8
+	.short 0x0338 @ case 10 -> .L02083622
+	.short 0x011a @ case 11 -> .L02083404
+	.short 0x03be @ case 12 -> .L020836a8
+	.short 0x03be @ case 13 -> .L020836a8
+	.short 0x03be @ case 14 -> .L020836a8
+	.short 0x02b8 @ case 15 -> .L020835a2
+	.short 0x03be @ case 16 -> .L020836a8
+	.short 0x011a @ case 17 -> .L02083404
 .L0208330c:
 	cmp r1, #0x63
 	bne .L02083312
@@ -5042,21 +5067,131 @@ func_02083200: @ 0x02083200
 .L0208331c:
 	cmp r1, #0xff
 	b .L020836a8
-	.word 0x28037a00, 0x999bd106, 0x919b1d09, 0x68091f09
-	.word 0xe031910c, 0xd10a2804, 0x32089a9b, 0x929b1c11
-	.word 0x68093908, 0x1f11910a, 0x910b6809, 0x2806e024
-	.word 0x9a9bd10a, 0x1c113208, 0x3908929b, 0x910a6809
-	.word 0x68091f11, 0xe017910b, 0xd1062807, 0x1d09999b
-	.word 0x1f09919b, 0x910c6809, 0x2808e00e, 0x999bd106
-	.word 0x919b1d09, 0x68091f09, 0xe005910c, 0x1d09999b
-	.word 0x1f09919b, 0x910c6809, 0xd1032802, 0x0409990c
-	.word 0x910c1409, 0xd1032801, 0x0609990c, 0x910c1609
-	.word 0xd0012804, 0xd1102806, 0x1f24466c, 0x1c22ab0f
-	.word 0xc203cb03, 0xc203cb03, 0x980a6823, 0xaa93990b
-	.word 0xf9a0f7ff, 0xd00f1c05, 0x466ce00f, 0xab0f3c08
-	.word 0xcb031c22, 0xcb03c203, 0x980cc203, 0xcc0ca993
-	.word 0xf8baf7ff, 0xd1001c05, 0xa892e156, 0x1b403003
-	.word 0xe16c9006
+.L02083320:
+	ldrb r0, [r0, #8]
+	cmp r0, #3
+	bne .L02083334
+	ldr r1, [sp, #0x26c]
+	adds3 r1, r1, 4
+	str r1, [sp, #0x26c]
+	subs3 r1, r1, 4
+	ldr r1, [r1]
+	str r1, [sp, #0x30]
+	b .L02083398
+.L02083334:
+	cmp r0, #4
+	bne .L0208334e
+	ldr r2, [sp, #0x26c]
+	adds r2, #8
+	adds r1, r2, #0
+	str r2, [sp, #0x26c]
+	subs r1, #8
+	ldr r1, [r1]
+	str r1, [sp, #0x28]
+	subs r1, r2, #4
+	ldr r1, [r1]
+	str r1, [sp, #0x2c]
+	b .L02083398
+.L0208334e:
+	cmp r0, #6
+	bne .L02083368
+	ldr r2, [sp, #0x26c]
+	adds r2, #8
+	adds r1, r2, #0
+	str r2, [sp, #0x26c]
+	subs r1, #8
+	ldr r1, [r1]
+	str r1, [sp, #0x28]
+	subs r1, r2, #4
+	ldr r1, [r1]
+	str r1, [sp, #0x2c]
+	b .L02083398
+.L02083368:
+	cmp r0, #7
+	bne .L0208337a
+	ldr r1, [sp, #0x26c]
+	adds3 r1, r1, 4
+	str r1, [sp, #0x26c]
+	subs3 r1, r1, 4
+	ldr r1, [r1]
+	str r1, [sp, #0x30]
+	b .L02083398
+.L0208337a:
+	cmp r0, #8
+	bne .L0208338c
+	ldr r1, [sp, #0x26c]
+	adds3 r1, r1, 4
+	str r1, [sp, #0x26c]
+	subs3 r1, r1, 4
+	ldr r1, [r1]
+	str r1, [sp, #0x30]
+	b .L02083398
+.L0208338c:
+	ldr r1, [sp, #0x26c]
+	adds3 r1, r1, 4
+	str r1, [sp, #0x26c]
+	subs3 r1, r1, 4
+	ldr r1, [r1]
+	str r1, [sp, #0x30]
+.L02083398:
+	cmp r0, #2
+	bne .L020833a4
+	ldr r1, [sp, #0x30]
+	lsls r1, r1, #0x10
+	asrs r1, r1, #0x10
+	str r1, [sp, #0x30]
+.L020833a4:
+	cmp r0, #1
+	bne .L020833b0
+	ldr r1, [sp, #0x30]
+	lsls r1, r1, #0x18
+	asrs r1, r1, #0x18
+	str r1, [sp, #0x30]
+.L020833b0:
+	cmp r0, #4
+	beq .L020833b8
+	cmp r0, #6
+	bne .L020833da
+.L020833b8:
+	mov r4, sp
+	subs3 r4, r4, 4
+	add r3, sp, #0x3c
+	adds r2, r4, #0
+	ldm r3!, {r0, r1}
+	stm r2!, {r0, r1}
+	ldm r3!, {r0, r1}
+	stm r2!, {r0, r1}
+	ldr r3, [r4]
+	ldr r0, [sp, #0x28]
+	ldr r1, [sp, #0x2c]
+	add r2, sp, #0x24c
+	bl func_02082714
+	adds r5, r0, #0
+	beq .L020833f8
+	b .L020833fa
+.L020833da:
+	mov r4, sp
+	subs r4, #8
+	add r3, sp, #0x3c
+	adds r2, r4, #0
+	ldm r3!, {r0, r1}
+	stm r2!, {r0, r1}
+	ldm r3!, {r0, r1}
+	stm r2!, {r0, r1}
+	ldr r0, [sp, #0x30]
+	add r1, sp, #0x24c
+	ldm r4!, {r2, r3}
+	bl func_02082568
+	adds r5, r0, #0
+	bne .L020833fa
+.L020833f8:
+	b .L020836a8
+.L020833fa:
+	add r0, sp, #0x248
+	adds r0, #3
+	subs r0, r0, r5
+	str r0, [sp, #0x18]
+	b .L020836de
 .L02083404:
 	add r0, sp, #0x38
 	ldrb r0, [r0, #8]
@@ -5181,12 +5316,54 @@ func_02083200: @ 0x02083200
 	subs r0, r0, r5
 	str r0, [sp, #0x18]
 	b .L020836de
-	.word 0x7a00a80e, 0xd10a2809, 0x3108999b, 0x919b1c08
-	.word 0x68003808, 0x1f089008, 0x90096800, 0x999be009
-	.word 0x1c083108, 0x3808919b, 0x90086800, 0x68001f08
-	.word 0x466c9009, 0xab0f1f24, 0xcb031c22, 0xcb03c203
-	.word 0x6823c203, 0x99099808, 0xf7ffaa93, 0x1c05fbf1
-	.word 0xa892d02d, 0x1b403003, 0xe0cc9006
+.L020834e8:
+	add r0, sp, #0x38
+	ldrb r0, [r0, #8]
+	cmp r0, #9
+	bne .L02083506
+	ldr r1, [sp, #0x26c]
+	adds r1, #8
+	adds r0, r1, #0
+	str r1, [sp, #0x26c]
+	subs r0, #8
+	ldr r0, [r0]
+	str r0, [sp, #0x20]
+	subs r0, r1, #4
+	ldr r0, [r0]
+	str r0, [sp, #0x24]
+	b .L0208351a
+.L02083506:
+	ldr r1, [sp, #0x26c]
+	adds r1, #8
+	adds r0, r1, #0
+	str r1, [sp, #0x26c]
+	subs r0, #8
+	ldr r0, [r0]
+	str r0, [sp, #0x20]
+	subs r0, r1, #4
+	ldr r0, [r0]
+	str r0, [sp, #0x24]
+.L0208351a:
+	mov r4, sp
+	subs3 r4, r4, 4
+	add r3, sp, #0x3c
+	adds r2, r4, #0
+	ldm r3!, {r0, r1}
+	stm r2!, {r0, r1}
+	ldm r3!, {r0, r1}
+	stm r2!, {r0, r1}
+	ldr r3, [r4]
+	ldr r0, [sp, #0x20]
+	ldr r1, [sp, #0x24]
+	add r2, sp, #0x24c
+	bl func_02082d18
+	adds r5, r0, #0
+	beq .L02083596
+	add r0, sp, #0x248
+	adds r0, #3
+	subs r0, r0, r5
+	str r0, [sp, #0x18]
+	b .L020836de
 .L02083544:
 	add r0, sp, #0x38
 	ldrb r0, [r0, #8]
@@ -5238,21 +5415,132 @@ func_02083200: @ 0x02083200
 	subs r0, r0, r5
 	str r0, [sp, #0x18]
 	b .L020836de
-	.byte 0x00, 0x7a
-	.word 0xd1102805, 0x1d00989b, 0x1f00909b, 0x29006801
-	.word 0x4988d100, 0xa8132202, 0xf7fe0212, 0x2800fd37
-	.word 0xad13db70, 0x989be004, 0x909b1d00, 0x68051f00
-	.word 0xd1002d00, 0xa90e4d80, 0x280079c8, 0x7828d00b
-	.word 0x90061c6d, 0x28007988, 0x9912d077, 0x42889806
-	.word 0x9106dd73, 0x7988e071, 0xd00b2800, 0x21009812
-	.word 0x9a069006, 0xf7fe1c28, 0x2800fd69, 0x1b40d065
-	.word 0xe0629006, 0xf0011c28, 0x9006f899, 0x999be05d
-	.word 0x919b1d09, 0x1f097a00, 0x28086809, 0xe0c4d900
-	.word 0x44781800, 0x040088c0, 0x44871400, 0x017c0010
-	.word 0x001c0016, 0x017c0038, 0x002c0022, 0x980d0032
-	.word 0xe0b26008, 0x8008980d, 0x980de0af, 0xe0ac6008
-	.word 0x17c2980d, 0x604a6008, 0x980de0a7, 0xe0a46008
-	.word 0x6008980d, 0x980de0a1, 0x600817c2, 0xe09c604a
+.L020835a2:
+	ldrb r0, [r0, #8]
+	cmp r0, #5
+	bne .L020835ca
+	ldr r0, [sp, #0x26c]
+	adds3 r0, r0, 4
+	str r0, [sp, #0x26c]
+	subs3 r0, r0, 4
+	ldr r1, [r0]
+	cmp r1, #0
+	bne .L020835b8
+	ldr r1, data_020837d8 @ =0x020a0d58
+.L020835b8:
+	movs r2, #2
+	add r0, sp, #0x4c
+	lsls r2, r2, #8
+	bl func_02082030
+	cmp r0, #0
+	blt .L020836a8
+	add r5, sp, #0x4c
+	b .L020835d4
+.L020835ca:
+	ldr r0, [sp, #0x26c]
+	adds3 r0, r0, 4
+	str r0, [sp, #0x26c]
+	subs3 r0, r0, 4
+	ldr r5, [r0]
+.L020835d4:
+	cmp r5, #0
+	bne .L020835da
+	ldr r5, data_020837dc @ =0x020a0d5c
+.L020835da:
+	add r1, sp, #0x38
+	ldrb r0, [r1, #7]
+	cmp r0, #0
+	beq .L020835fa
+	ldrb r0, [r5]
+	adds3 r5, r5, 1
+	str r0, [sp, #0x18]
+	ldrb r0, [r1, #6]
+	cmp r0, #0
+	beq .L020836de
+	ldr r1, [sp, #0x48]
+	ldr r0, [sp, #0x18]
+	cmp r0, r1
+	ble .L020836de
+	str r1, [sp, #0x18]
+	b .L020836de
+.L020835fa:
+	ldrb r0, [r1, #6]
+	cmp r0, #0
+	beq .L02083618
+	ldr r0, [sp, #0x48]
+	movs r1, #0
+	str r0, [sp, #0x18]
+	ldr r2, [sp, #0x18]
+	adds r0, r5, #0
+	bl memchr
+	cmp r0, #0
+	beq .L020836de
+	subs r0, r0, r5
+	str r0, [sp, #0x18]
+	b .L020836de
+.L02083618:
+	adds r0, r5, #0
+	bl strlen
+	str r0, [sp, #0x18]
+	b .L020836de
+.L02083622:
+	ldr r1, [sp, #0x26c]
+	adds3 r1, r1, 4
+	str r1, [sp, #0x26c]
+	ldrb r0, [r0, #8]
+	subs3 r1, r1, 4
+	ldr r1, [r1]
+	cmp r0, #8
+	bls .L02083634
+	b .L020837be
+.L02083634:
+	adds r0, r0, r0
+	add r0, pc
+	ldrh r0, [r0, #6]
+	lsls r0, r0, #0x10
+	asrs r0, r0, #0x10
+	add pc, r0
+	.short 0x0010 @ case 0 -> .L02083652
+	.short 0x017c @ case 1 -> .L020837be
+	.short 0x0016 @ case 2 -> .L02083658
+	.short 0x001c @ case 3 -> .L0208365e
+	.short 0x0038 @ case 4 -> .L0208367a
+	.short 0x017c @ case 5 -> .L020837be
+	.short 0x0022 @ case 6 -> .L02083664
+	.short 0x002c @ case 7 -> .L0208366e
+	.short 0x0032 @ case 8 -> .L02083674
+.L02083652:
+	ldr r0, [sp, #0x34]
+	str r0, [r1]
+	b .L020837be
+.L02083658:
+	ldr r0, [sp, #0x34]
+	strh r0, [r1]
+	b .L020837be
+.L0208365e:
+	ldr r0, [sp, #0x34]
+	str r0, [r1]
+	b .L020837be
+.L02083664:
+	ldr r0, [sp, #0x34]
+	asrs r2, r0, #0x1f
+	str r0, [r1]
+	str r2, [r1, #4]
+	b .L020837be
+.L0208366e:
+	ldr r0, [sp, #0x34]
+	str r0, [r1]
+	b .L020837be
+.L02083674:
+	ldr r0, [sp, #0x34]
+	str r0, [r1]
+	b .L020837be
+.L0208367a:
+	ldr r0, [sp, #0x34]
+	asrs r2, r0, #0x1f
+	str r0, [r1]
+	str r2, [r1, #4]
+	b .L020837be
 .L02083684:
 	ldr r0, [sp, #0x26c]
 	add r5, sp, #0x4c
@@ -5426,6 +5714,7 @@ func_02083200: @ 0x02083200
 	ldr r0, [sp, #0x34]
 	adds r0, r0, r4
 	str r0, [sp, #0x34]
+.L020837be:
 	ldr r0, [sp, #0xc]
 	movs r1, #0
 	ldrsb r0, [r0, r1]
@@ -5440,7 +5729,10 @@ func_02083200: @ 0x02083200
 	pop {r3}
 	add sp, #0x10
 	bx r3
-	.word data_020a0d58, data_020a0d5c
+data_020837d8: @ 0x020837d8
+	.word data_020a0d58
+data_020837dc: @ 0x020837dc
+	.word data_020a0d5c
 
 	thumb_func_start func_020837e0
 func_020837e0: @ 0x020837e0
@@ -6015,8 +6307,13 @@ func_02083a7c: @ 0x02083a7c
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	add pc, r0
-	.byte 0x68, 0x00
-	.word 0x01ba01ba, 0x006801ba, 0x00680068
+	.short 0x0068 @ case 0 -> .L02083c44
+	.short 0x01ba @ case 1 -> .L02083d96
+	.short 0x01ba @ case 2 -> .L02083d96
+	.short 0x01ba @ case 3 -> .L02083d96
+	.short 0x0068 @ case 4 -> .L02083c44
+	.short 0x0068 @ case 5 -> .L02083c44
+	.short 0x0068 @ case 6 -> .L02083c44
 .L02083be8:
 	cmp r3, #0x58
 	beq .L02083c36
@@ -6486,8 +6783,13 @@ func_02083dde: @ 0x02083dde
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.word 0x06c002a4, 0x06c006c0, 0x02a402a4
-	.byte 0xa4, 0x02
+	.short 0x02a4 @ case 0 -> .L020841c6
+	.short 0x06c0 @ case 1 -> func_020845e2
+	.short 0x06c0 @ case 2 -> func_020845e2
+	.short 0x06c0 @ case 3 -> func_020845e2
+	.short 0x02a4 @ case 4 -> .L020841c6
+	.short 0x02a4 @ case 5 -> .L020841c6
+	.short 0x02a4 @ case 6 -> .L020841c6
 .L02083f2e:
 	cmp r0, #0x25
 	bne .L02083f34
@@ -6512,9 +6814,28 @@ func_02083dde: @ 0x02083dde
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.word 0x003602f2, 0x02700270, 0x068c0270, 0x068c003a
-	.word 0x068c068c, 0x0642068c, 0x068c015e, 0x068c068c
-	.word 0x068c045c, 0x068c0162, 0x0166068c
+	.short 0x02f2 @ case 0 -> .L02084248
+	.short 0x0036 @ case 1 -> .L02083f8c
+	.short 0x0270 @ case 2 -> .L020841c6
+	.short 0x0270 @ case 3 -> .L020841c6
+	.short 0x0270 @ case 4 -> .L020841c6
+	.short 0x068c @ case 5 -> func_020845e2
+	.short 0x003a @ case 6 -> .L02083f90
+	.short 0x068c @ case 7 -> func_020845e2
+	.short 0x068c @ case 8 -> func_020845e2
+	.short 0x068c @ case 9 -> func_020845e2
+	.short 0x068c @ case 10 -> func_020845e2
+	.short 0x0642 @ case 11 -> .L02084598
+	.short 0x015e @ case 12 -> .L020840b4
+	.short 0x068c @ case 13 -> func_020845e2
+	.short 0x068c @ case 14 -> func_020845e2
+	.short 0x068c @ case 15 -> func_020845e2
+	.short 0x045c @ case 16 -> .L020843b2
+	.short 0x068c @ case 17 -> func_020845e2
+	.short 0x0162 @ case 18 -> .L020840b8
+	.short 0x068c @ case 19 -> func_020845e2
+	.short 0x068c @ case 20 -> func_020845e2
+	.short 0x0166 @ case 21 -> .L020840bc
 .L02083f80:
 	cmp r0, #0x61
 	bne .L02083f86
@@ -6524,27 +6845,185 @@ func_02083dde: @ 0x02083dde
 .L02083f88:
 	cmp r0, #0xff
 	b func_020845e2
-	.word 0xe000200a, 0x990e2000, 0xd0042900, 0x90082000
-	.word 0x900a9009, 0xa915e04f, 0x29077c89, 0x2904d001
-	.word 0xa918d10d, 0xa9179100, 0xa9169101, 0x991a9102
-	.word 0x1c331c2a, 0xfbfef001, 0x91079010, 0xa918e00b
-	.word 0xa9179100, 0xa9169101, 0x991a9102, 0x1c331c2a
-	.word 0xfacaf001, 0x98189012, 0xd10a2800, 0x28009828
-	.word 0xe2f8d100, 0x900e2001, 0x90082000, 0x900a9009
-	.word 0x183fe021, 0x7c80a815, 0xd0012807, 0xd1112804
-	.word 0x28009817, 0x9810d009, 0x1a082100, 0x9009910a
-	.word 0x9807990a, 0x910a4181, 0x9810e00d, 0x98079009
-	.word 0xe008900a, 0x28009817, 0x9812d003, 0x90084240
-	.word 0x9812e001, 0x2c009008, 0xa815d032, 0x28077c80
-	.word 0x1800d828, 0x88c04478, 0x14000400, 0x000e4487
-	.word 0x001a0014, 0x00260020, 0x00360030, 0x9808003c
-	.word 0xe0176020, 0x70209808, 0x9808e014, 0xe0118020
-	.word 0x60209808, 0x9809e00e, 0x980a6020, 0xe0096060
-	.word 0x60209808, 0x9808e006, 0xe0036020, 0x60209809
-	.word 0x6060980a, 0x2800980e, 0x9814d102, 0x90141c40
-	.word 0x1c409813, 0xe28f9013, 0xe0022008, 0xe000200a
+.L02083f8c:
+	movs r0, #0xa
+	b .L02083f92
+.L02083f90:
+	movs r0, #0
+.L02083f92:
+	ldr r1, [sp, #0x38]
+	cmp r1, #0
+	beq .L02083fa2
+	movs r0, #0
+	str r0, [sp, #0x20]
+	str r0, [sp, #0x24]
+	str r0, [sp, #0x28]
+	b .L02084042
+.L02083fa2:
+	add r1, sp, #0x54
+	ldrb r1, [r1, #0x12]
+	cmp r1, #7
+	beq .L02083fae
+	cmp r1, #4
+	bne .L02083fca
+.L02083fae:
+	add r1, sp, #0x60
+	str r1, [sp]
+	add r1, sp, #0x5c
+	str r1, [sp, #4]
+	add r1, sp, #0x58
+	str r1, [sp, #8]
+	ldr r1, [sp, #0x68]
+	adds r2, r5, #0
+	adds r3, r6, #0
+	bl func_020857c0
+	str r0, [sp, #0x40]
+	str r1, [sp, #0x1c]
+	b .L02083fe2
+.L02083fca:
+	add r1, sp, #0x60
+	str r1, [sp]
+	add r1, sp, #0x5c
+	str r1, [sp, #4]
+	add r1, sp, #0x58
+	str r1, [sp, #8]
+	ldr r1, [sp, #0x68]
+	adds r2, r5, #0
+	adds r3, r6, #0
+	bl func_02085574
+	str r0, [sp, #0x48]
+.L02083fe2:
+	ldr r0, [sp, #0x60]
+	cmp r0, #0
+	bne .L02083ffe
+	ldr r0, [sp, #0xa0]
+	cmp r0, #0
+	bne .L02083ff0
+	b func_020845e2
+.L02083ff0:
+	movs r0, #1
+	str r0, [sp, #0x38]
+	movs r0, #0
+	str r0, [sp, #0x20]
+	str r0, [sp, #0x24]
+	str r0, [sp, #0x28]
+	b .L02084042
+.L02083ffe:
+	adds r7, r7, r0
+	add r0, sp, #0x54
+	ldrb r0, [r0, #0x12]
+	cmp r0, #7
+	beq .L0208400c
+	cmp r0, #4
+	bne .L02084030
+.L0208400c:
+	ldr r0, [sp, #0x5c]
+	cmp r0, #0
+	beq .L02084026
+	ldr r0, [sp, #0x40]
+	movs r1, #0
+	subs r0, r1, r0
+	str r1, [sp, #0x28]
+	str r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	ldr r0, [sp, #0x1c]
+	sbcs r1, r0
+	str r1, [sp, #0x28]
+	b .L02084042
+.L02084026:
+	ldr r0, [sp, #0x40]
+	str r0, [sp, #0x24]
+	ldr r0, [sp, #0x1c]
+	str r0, [sp, #0x28]
+	b .L02084042
+.L02084030:
+	ldr r0, [sp, #0x5c]
+	cmp r0, #0
+	beq .L0208403e
+	ldr r0, [sp, #0x48]
+	rsbs r0, r0, #0
+	str r0, [sp, #0x20]
+	b .L02084042
+.L0208403e:
+	ldr r0, [sp, #0x48]
+	str r0, [sp, #0x20]
+.L02084042:
+	cmp r4, #0
+	beq .L020840ac
+	add r0, sp, #0x54
+	ldrb r0, [r0, #0x12]
+	cmp r0, #7
+	bhi .L020840a0
+	adds r0, r0, r0
+	add r0, pc
+	ldrh r0, [r0, #6]
+	lsls r0, r0, #0x10
+	asrs r0, r0, #0x10
+	add pc, r0
+	.short 0x000e @ case 0 -> .L0208406a
+	.short 0x0014 @ case 1 -> .L02084070
+	.short 0x001a @ case 2 -> .L02084076
+	.short 0x0020 @ case 3 -> .L0208407c
+	.short 0x0026 @ case 4 -> .L02084082
+	.short 0x0030 @ case 5 -> .L0208408c
+	.short 0x0036 @ case 6 -> .L02084092
+	.short 0x003c @ case 7 -> .L02084098
+.L0208406a:
+	ldr r0, [sp, #0x20]
+	str r0, [r4]
+	b .L020840a0
+.L02084070:
+	ldr r0, [sp, #0x20]
+	strb r0, [r4]
+	b .L020840a0
+.L02084076:
+	ldr r0, [sp, #0x20]
+	strh r0, [r4]
+	b .L020840a0
+.L0208407c:
+	ldr r0, [sp, #0x20]
+	str r0, [r4]
+	b .L020840a0
+.L02084082:
+	ldr r0, [sp, #0x24]
+	str r0, [r4]
+	ldr r0, [sp, #0x28]
+	str r0, [r4, #4]
+	b .L020840a0
+.L0208408c:
+	ldr r0, [sp, #0x20]
+	str r0, [r4]
+	b .L020840a0
+.L02084092:
+	ldr r0, [sp, #0x20]
+	str r0, [r4]
+	b .L020840a0
+.L02084098:
+	ldr r0, [sp, #0x24]
+	str r0, [r4]
+	ldr r0, [sp, #0x28]
+	str r0, [r4, #4]
+.L020840a0:
+	ldr r0, [sp, #0x38]
+	cmp r0, #0
+	bne .L020840ac
+	ldr r0, [sp, #0x50]
+	adds3 r0, r0, 1
+	str r0, [sp, #0x50]
+.L020840ac:
+	ldr r0, [sp, #0x4c]
+	adds3 r0, r0, 1
+	str r0, [sp, #0x4c]
+	b .L020845d4
+.L020840b4:
+	movs r0, #8
+	b .L020840be
+.L020840b8:
+	movs r0, #0xa
+	b .L020840be
 .L020840bc:
 	movs r0, #0x10
+.L020840be:
 	ldr r1, [sp, #0x38]
 	cmp r1, #0
 	beq .L020840d4
@@ -6764,24 +7243,166 @@ data_020840d0: @ 0x020840d0
 	adds3 r0, r0, 1
 	str r0, [sp, #0x4c]
 	b .L020845d4
-	.word 0x28007c50, 0x2001d101, 0x2c00901a, 0x9828d063
-	.word 0xd0072800, 0x90052001, 0x1d009804, 0x1f009004
-	.word 0x900f6800, 0x2100980e, 0x28009118, 0x980fd004
-	.word 0xd0462800, 0xe1a97021, 0xe012940d, 0xa815990b
-	.word 0x7c807001, 0x280aa915, 0x1c20d104, 0xf7fd2201
-	.word 0xe002fe73, 0x56082000, 0x98187020, 0x1c411c64
-	.word 0x9a1a9118, 0x901a1e50, 0xd0162a00, 0x28009828
-	.word 0x980fd00a, 0xd9024288, 0x90052001, 0x2000e001
-	.word 0x98059005, 0xd0082800, 0x1c302100, 0x47a81c0a
-	.word 0x43c92100, 0x4288900b, 0x980bd1d0, 0x7008a915
-	.word 0x29009918, 0x9828d005, 0xd00f2800, 0x28009805
-	.word 0x9828d10c, 0xd0522800, 0x900e2001, 0x2800980f
-	.word 0xe163d100, 0x2100980d, 0xe15f7001, 0x187f9814
-	.word 0x90141c40, 0x2000e01c, 0xac159018, 0x980be004
-	.word 0x98187020, 0x90181c40, 0x1e48991a, 0x2900901a
-	.word 0x2100d008, 0x1c0a1c30, 0x210047a8, 0x900b43c9
-	.word 0xd1ec4288, 0xa915980b, 0x98187008, 0xd0262800
-	.word 0x1c409813, 0xe1399013
+.L02084248:
+	ldrb r0, [r2, #0x11]
+	cmp r0, #0
+	bne .L02084252
+	movs r0, #1
+	str r0, [sp, #0x68]
+.L02084252:
+	cmp r4, #0
+	beq .L0208431e
+	ldr r0, [sp, #0xa0]
+	cmp r0, #0
+	beq .L0208426c
+	movs r0, #1
+	str r0, [sp, #0x14]
+	ldr r0, [sp, #0x10]
+	adds3 r0, r0, 4
+	str r0, [sp, #0x10]
+	subs3 r0, r0, 4
+	ldr r0, [r0]
+	str r0, [sp, #0x3c]
+.L0208426c:
+	ldr r0, [sp, #0x38]
+	movs r1, #0
+	str r1, [sp, #0x60]
+	cmp r0, #0
+	beq .L02084280
+	ldr r0, [sp, #0x3c]
+	cmp r0, #0
+	beq .L0208430a
+	strb r1, [r4]
+	b .L020845d4
+.L02084280:
+	str r4, [sp, #0x34]
+	b .L020842aa
+.L02084284:
+	ldr r1, [sp, #0x2c]
+	add r0, sp, #0x54
+	strb r1, [r0]
+	ldrb r0, [r0, #0x12]
+	add r1, sp, #0x54
+	cmp r0, #0xa
+	bne .L0208429c
+	adds r0, r4, #0
+	movs r2, #1
+	bl func_02081f80
+	b .L020842a2
+.L0208429c:
+	movs r0, #0
+	ldrsb r0, [r1, r0]
+	strb r0, [r4]
+.L020842a2:
+	ldr r0, [sp, #0x60]
+	adds3 r4, r4, 1
+	adds r1, r0, #1
+	str r1, [sp, #0x60]
+.L020842aa:
+	ldr r2, [sp, #0x68]
+	subs r0, r2, #1
+	str r0, [sp, #0x68]
+	cmp r2, #0
+	beq .L020842e2
+	ldr r0, [sp, #0xa0]
+	cmp r0, #0
+	beq .L020842d0
+	ldr r0, [sp, #0x3c]
+	cmp r0, r1
+	bls .L020842c6
+	movs r0, #1
+	str r0, [sp, #0x14]
+	b .L020842ca
+.L020842c6:
+	movs r0, #0
+	str r0, [sp, #0x14]
+.L020842ca:
+	ldr r0, [sp, #0x14]
+	cmp r0, #0
+	beq .L020842e2
+.L020842d0:
+	movs r1, #0
+	adds r0, r6, #0
+	adds r2, r1, #0
+	blx r5
+	movs r1, #0
+	mvns r1, r1
+	str r0, [sp, #0x2c]
+	cmp r0, r1
+	bne .L02084284
+.L020842e2:
+	ldr r0, [sp, #0x2c]
+	add r1, sp, #0x54
+	strb r0, [r1]
+	ldr r1, [sp, #0x60]
+	cmp r1, #0
+	beq .L020842fa
+	ldr r0, [sp, #0xa0]
+	cmp r0, #0
+	beq .L02084314
+	ldr r0, [sp, #0x14]
+	cmp r0, #0
+	bne .L02084314
+.L020842fa:
+	ldr r0, [sp, #0xa0]
+	cmp r0, #0
+	beq .L020843a6
+	movs r0, #1
+	str r0, [sp, #0x38]
+	ldr r0, [sp, #0x3c]
+	cmp r0, #0
+	bne .L0208430c
+.L0208430a:
+	b .L020845d4
+.L0208430c:
+	ldr r0, [sp, #0x34]
+	movs r1, #0
+	strb r1, [r0]
+	b .L020845d4
+.L02084314:
+	ldr r0, [sp, #0x50]
+	adds r7, r7, r1
+	adds3 r0, r0, 1
+	str r0, [sp, #0x50]
+	b .L02084358
+.L0208431e:
+	movs r0, #0
+	str r0, [sp, #0x60]
+	add r4, sp, #0x54
+	b .L02084330
+.L02084326:
+	ldr r0, [sp, #0x2c]
+	strb r0, [r4]
+	ldr r0, [sp, #0x60]
+	adds3 r0, r0, 1
+	str r0, [sp, #0x60]
+.L02084330:
+	ldr r1, [sp, #0x68]
+	subs r0, r1, #1
+	str r0, [sp, #0x68]
+	cmp r1, #0
+	beq .L0208434c
+	movs r1, #0
+	adds r0, r6, #0
+	adds r2, r1, #0
+	blx r5
+	movs r1, #0
+	mvns r1, r1
+	str r0, [sp, #0x2c]
+	cmp r0, r1
+	bne .L02084326
+.L0208434c:
+	ldr r0, [sp, #0x2c]
+	add r1, sp, #0x54
+	strb r0, [r1]
+	ldr r0, [sp, #0x60]
+	cmp r0, #0
+	beq .L020843a6
+.L02084358:
+	ldr r0, [sp, #0x4c]
+	adds3 r0, r0, 1
+	str r0, [sp, #0x4c]
+	b .L020845d4
 .L02084360:
 	ldr r0, [sp, #0x38]
 	cmp r0, #0
@@ -6823,6 +7444,7 @@ data_020840d0: @ 0x020840d0
 	ldr r0, [sp, #0xa0]
 	cmp r0, #0
 	bne .L020843a8
+.L020843a6:
 	b func_020845e2
 .L020843a8:
 	movs r0, #1
@@ -6831,12 +7453,49 @@ data_020840d0: @ 0x020840d0
 .L020843ae:
 	adds3 r7, r7, 1
 	b .L020845d4
-	.byte 0x0e, 0x98
-	.word 0xd1212800, 0x1c302100, 0x47a81c0a, 0x7008a915
-	.word 0x2100e006, 0x1c0a1c30, 0x47a81c7f, 0x7008a915
-	.word 0x2000a915, 0x29005609, 0x2980db01, 0x2000db01
-	.word 0x482de005, 0x5a82004a, func_02002000, 0x28004010
-	.word 0x1c30d1e7, 0x47a82201
+.L020843b2:
+	ldr r0, [sp, #0x38]
+	cmp r0, #0
+	bne .L020843fc
+	movs r1, #0
+	adds r0, r6, #0
+	adds r2, r1, #0
+	blx r5
+	add r1, sp, #0x54
+	strb r0, [r1]
+	b .L020843d4
+.L020843c6:
+	movs r1, #0
+	adds r0, r6, #0
+	adds r2, r1, #0
+	adds3 r7, r7, 1
+	blx r5
+	add r1, sp, #0x54
+	strb r0, [r1]
+.L020843d4:
+	add r1, sp, #0x54
+	movs r0, #0
+	ldrsb r1, [r1, r0]
+	cmp r1, #0
+	blt .L020843e2
+	cmp r1, #0x80
+	blt .L020843e6
+.L020843e2:
+	movs r0, #0
+	b .L020843f2
+.L020843e6:
+	ldr r0, data_0208449c @ =0x0209453c
+	lsls r2, r1, #1
+	ldrh r2, [r0, r2]
+	movs r0, #1
+	lsls r0, r0, #8
+	ands r0, r2
+.L020843f2:
+	cmp r0, #0
+	bne .L020843c6
+	adds r0, r6, #0
+	movs r2, #1
+	blx r5
 .L020843fc:
 	cmp r4, #0
 	bne .L02084402
@@ -7067,10 +7726,42 @@ data_0208449c: @ 0x0208449c
 	adds3 r0, r0, 1
 	str r0, [sp, #0x4c]
 	b .L020845d4
-	.word 0xd01b2c00, 0x28077c90, 0x1800d818, 0x88c04478
-	.word 0x14000400, 0x000e4487, 0x0012001a, 0x00240016
-	.word 0x00240024, 0x6027001e, 0x8027e008, 0x6027e006
-	.word 0x7027e004, 0x17f8e002, 0x60606027
+.L02084598:
+	cmp r4, #0
+	beq .L020845d4
+	ldrb r0, [r2, #0x12]
+	cmp r0, #7
+	bhi .L020845d4
+	adds r0, r0, r0
+	add r0, pc
+	ldrh r0, [r0, #6]
+	lsls r0, r0, #0x10
+	asrs r0, r0, #0x10
+	add pc, r0
+	.short 0x000e @ case 0 -> .L020845be
+	.short 0x001a @ case 1 -> .L020845ca
+	.short 0x0012 @ case 2 -> .L020845c2
+	.short 0x0016 @ case 3 -> .L020845c6
+	.short 0x0024 @ case 4 -> .L020845d4
+	.short 0x0024 @ case 5 -> .L020845d4
+	.short 0x0024 @ case 6 -> .L020845d4
+	.short 0x001e @ case 7 -> .L020845ce
+.L020845be:
+	str r7, [r4]
+	b .L020845d4
+.L020845c2:
+	strh r7, [r4]
+	b .L020845d4
+.L020845c6:
+	str r7, [r4]
+	b .L020845d4
+.L020845ca:
+	strb r7, [r4]
+	b .L020845d4
+.L020845ce:
+	asrs r0, r7, #0x1f
+	str r7, [r4]
+	str r0, [r4, #4]
 .L020845d4:
 	ldr r0, [sp, #0xc]
 	movs r1, #0
@@ -7741,7 +8432,7 @@ func_02084a1a: @ 0x02084a1a
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	add pc, r0
-	.byte 0xca, 0x07
+	.short 0x07ca @ case 0 -> .L0208520e
 	.word 0x02b0005e, 0x031607ca, 0x07ca07ca, 0x032c07ca
 .L02084a54:
 	cmp r7, #0x10
@@ -8300,7 +8991,7 @@ data_02084cb0: @ 0x02084cb0
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	add pc, r0
-	.byte 0xc6, 0x02
+	.short 0x02c6 @ case 0 -> .L0208520e
 	.word 0x00600032, 0x007802c6, 0x02c602c6, 0x014002c6
 .L02084f58:
 	ldr r0, [sp, #0x40]

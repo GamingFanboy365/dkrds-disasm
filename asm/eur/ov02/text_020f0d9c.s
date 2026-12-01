@@ -1164,9 +1164,6 @@ ov02_data_020f1644: @ 0x020f1644
 	adds r0, r4, #0
 	bl ov02_func_020f41f0
 	cmp r0, #0
-
-	thumb_func_start ov02_func_020f16e4
-ov02_func_020f16e4: @ 0x020f16e4
 	beq .Lov02_020f16f0
 	ldr r0, ov02_data_020f185c @ =0x00004908
 	movs r1, #6
@@ -2359,9 +2356,6 @@ ov02_func_020f1fe4: @ 0x020f1fe4
 	ldr r2, ov02_data_020f2170 @ =0x027e0bdc
 	ldrb r1, [r1]
 	ldrb r3, [r3]
-
-	thumb_func_start ov02_func_020f2030
-ov02_func_020f2030: @ 0x020f2030
 	ldr r0, ov02_data_020f2174 @ =0x020d3f00
 	ldr r2, [r2]
 	bl func_0203e6ac
@@ -6373,9 +6367,6 @@ ov02_func_020f3f48: @ 0x020f3f48
 	adds r5, r0, #0
 	adds r6, r1, #0
 	movs r0, #2
-
-	thumb_func_start ov02_func_020f3f50
-ov02_func_020f3f50: @ 0x020f3f50
 	tst r0, r6
 	beq .Lov02_020f3f58
 	movs r4, #8
@@ -7918,9 +7909,6 @@ ov02_func_020f4ad0: @ 0x020f4ad0
 	ldr r1, [r5, #0x14]
 	movs r2, #0
 	lsls r1, r1, #2
-
-	thumb_func_start ov02_func_020f4b04
-ov02_func_020f4b04: @ 0x020f4b04
 	adds r1, r5, r1
 	ldr r1, [r1, #0x1c]
 	ldr r0, [r5, #0x44]

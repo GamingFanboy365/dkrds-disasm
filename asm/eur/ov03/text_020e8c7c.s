@@ -1643,9 +1643,6 @@ ov03_func_020e992c: @ 0x020e992c
 	adds r0, r1, #0
 	subs r0, #0x84
 	ldr r2, [r4, r0]
-
-	thumb_func_start ov03_func_020e9964
-ov03_func_020e9964: @ 0x020e9964
 	movs r0, #1
 	bics r2, r0
 	adds r0, r1, #0
@@ -2030,7 +2027,7 @@ ov03_func_020e9c5c: @ 0x020e9c5c
 	beq .Lov03_020e9c74
 	cmp r0, #2
 	beq .Lov03_020e9c78
-	b ov03_func_020e9c7c
+	b .Lov03_020e9c7c
 .Lov03_020e9c70:
 	ldr r0, ov03_data_020e9c80 @ =0x00000b33
 	bx lr
@@ -2040,9 +2037,7 @@ ov03_func_020e9c5c: @ 0x020e9c5c
 .Lov03_020e9c78:
 	ldr r0, ov03_data_020e9c80 @ =0x00000b33
 	bx lr
-
-	thumb_func_start ov03_func_020e9c7c
-ov03_func_020e9c7c: @ 0x020e9c7c
+.Lov03_020e9c7c:
 	movs r0, #0
 	bx lr
 ov03_data_020e9c80: @ 0x020e9c80
@@ -2082,9 +2077,6 @@ ov03_func_020e9cb4: @ 0x020e9cb4
 	bl ov03_func_020e78b0
 	ldr r3, ov03_data_020e9cfc @ =0x027e0c10
 	ldr r0, [r3, #8]
-
-	thumb_func_start ov03_func_020e9cc0
-ov03_func_020e9cc0: @ 0x020e9cc0
 	ldr r1, [r3, #0xc]
 	ldm r3, {r2, r3}
 	blx _ll_mul
@@ -2122,9 +2114,6 @@ ov03_data_020e9d00: @ 0x020e9d00
 ov03_func_020e9d04: @ 0x020e9d04
 	push {r3, r4, lr}
 	sub sp, #4
-
-	thumb_func_start ov03_func_020e9d08
-ov03_func_020e9d08: @ 0x020e9d08
 	adds r4, r0, #0
 	movs r0, #0x21
 	lsls r0, r0, #4
@@ -2450,7 +2439,17 @@ ov03_func_020e9f4c: @ 0x020e9f4c
 	add sp, #0x10
 	pop {r3, pc}
 	.byte 0x00, 0x00
-	.word 0xcb064b01, 0x47184b01, 0x020f2538, Object_SetState
+
+	thumb_func_start ov03_func_020e9f88
+ov03_func_020e9f88: @ 0x020e9f88
+	ldr r3, ov03_data_020e9f90 @ =0x020f2538
+	ldm r3!, {r1, r2}
+	ldr r3, ov03_data_020e9f94 @ =0x0200e55d
+	bx r3
+ov03_data_020e9f90: @ 0x020e9f90
+	.word 0x020f2538
+ov03_data_020e9f94: @ 0x020e9f94
+	.word Object_SetState
 
 	thumb_func_start ov03_func_020e9f98
 ov03_func_020e9f98: @ 0x020e9f98
@@ -3385,6 +3384,9 @@ ov03_data_020ea6a4: @ 0x020ea6a4
 	.word ov03_data_020f2684
 ov03_data_020ea6a8: @ 0x020ea6a8
 	.word 0x027e0bec
+
+	thumb_func_start ov03_func_020ea6ac
+ov03_func_020ea6ac: @ 0x020ea6ac
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	movs r1, #0xce
@@ -5764,9 +5766,6 @@ ov03_func_020eb828: @ 0x020eb828
 	bl AnimPlayer_Advance
 .Lov03_020eb916:
 	movs r3, #0x76
-
-	thumb_func_start ov03_func_020eb918
-ov03_func_020eb918: @ 0x020eb918
 	lsls r3, r3, #2
 	ldr r0, [r4, r3]
 	adds r2, r3, #0
@@ -6097,9 +6096,6 @@ ov03_func_020ebb08: @ 0x020ebb08
 	movs r1, #6
 	ldr r2, [r4, r2]
 	movs r0, #0
-
-	thumb_func_start ov03_func_020ebbac
-ov03_func_020ebbac: @ 0x020ebbac
 	lsls r1, r1, #0xa
 	blx func_01ffb1e4
 	ldr r1, [r4, #0x24]
@@ -6229,9 +6225,6 @@ ov03_func_020ebc1c: @ 0x020ebc1c
 	ldr r0, [r5, r0]
 	rsbs r0, r0, #0
 	blx Math_Sin
-
-	thumb_func_start ov03_func_020ebcbc
-ov03_func_020ebcbc: @ 0x020ebcbc
 	adds r1, r0, #0
 	add r0, sp, #8
 	adds r2, r4, #0
@@ -6967,14 +6960,12 @@ ov03_func_020ec288: @ 0x020ec288
 	ldr r1, [r1, #0x20]
 	ldr r1, [r1, #0x30]
 	cmp r1, #7
-	beq ov03_func_020ec29c
+	beq .Lov03_020ec29c
 	cmp r1, #0x15
 	beq .Lov03_020ec2d0
 	add sp, #8
 	pop {r3, r4, r5, pc}
-
-	thumb_func_start ov03_func_020ec29c
-ov03_func_020ec29c: @ 0x020ec29c
+.Lov03_020ec29c:
 	ldr r2, [r0, #0x18]
 	ldr r4, [r0, #0x1c]
 	movs r3, #1
@@ -7074,7 +7065,17 @@ ov03_func_020ec330: @ 0x020ec330
 	str r2, [r5, r1]
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
-	.word 0xcb064b01, 0x47184b01, 0x020f27f4, Object_SetState
+
+	thumb_func_start ov03_func_020ec354
+ov03_func_020ec354: @ 0x020ec354
+	ldr r3, ov03_data_020ec35c @ =0x020f27f4
+	ldm r3!, {r1, r2}
+	ldr r3, ov03_data_020ec360 @ =0x0200e55d
+	bx r3
+ov03_data_020ec35c: @ 0x020ec35c
+	.word 0x020f27f4
+ov03_data_020ec360: @ 0x020ec360
+	.word Object_SetState
 
 	thumb_func_start ov03_func_020ec364
 ov03_func_020ec364: @ 0x020ec364

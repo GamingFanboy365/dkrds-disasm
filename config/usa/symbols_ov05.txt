@@ -121,7 +121,6 @@ ov05_func_02104540 0x02104540 thumb
 gpiCallErrorCallback 0x02104574 thumb
 ov05_func_02104618 0x02104618 thumb
 gpiCallCallback 0x0210468c thumb
-ov05_func_02104730 0x02104730 thumb
 ov05_func_021047b4 0x021047b4 thumb
 ov05_func_0210486c 0x0210486c thumb
 gpiStartConnect 0x02104898 thumb
@@ -129,7 +128,6 @@ ov05_func_02104af8 0x02104af8 thumb
 ov05_func_02104c7c 0x02104c7c thumb
 ov05_func_02104f94 0x02104f94 thumb
 ov05_func_0210519c 0x0210519c thumb
-ov05_func_021054d4 0x021054d4 thumb
 gpiCheckConnect 0x02105650 thumb
 ov05_func_021056c0 0x021056c0 thumb
 ov05_func_02105738 0x02105738 thumb

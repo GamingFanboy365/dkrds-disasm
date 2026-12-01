@@ -465,7 +465,7 @@ ov01_func_020f2620: @ 0x020f2620
 	.short 0x000a @ case 1 -> .Lov01_020f2712
 	.short 0x0012 @ case 2 -> .Lov01_020f271a
 	.short 0x001c @ case 3 -> .Lov01_020f2724
-	.short 0x0024 @ case 4 -> ov01_func_020f272c
+	.short 0x0024 @ case 4 -> .Lov01_020f272c
 	.short 0x002c @ case 5 -> .Lov01_020f2734
 .Lov01_020f2712:
 	ldr r1, ov01_data_020f2998 @ =0x0000058a
@@ -483,9 +483,7 @@ ov01_func_020f2620: @ 0x020f2620
 	subs r0, #0x48
 	str r1, [r4, r0]
 	b .Lov01_020f273a
-
-	thumb_func_start ov01_func_020f272c
-ov01_func_020f272c: @ 0x020f272c
+.Lov01_020f272c:
 	ldr r1, ov01_data_020f29a0 @ =0x0000058d
 	subs r0, #0x48
 	str r1, [r4, r0]
@@ -1264,9 +1262,6 @@ ov01_func_020f2cf0: @ 0x020f2cf0
 	str r0, [r5, r1]
 	adds r0, r1, #4
 	strb r2, [r5, r0]
-
-	thumb_func_start ov01_func_020f2d20
-ov01_func_020f2d20: @ 0x020f2d20
 	adds r0, r1, #0
 	subs3 r2, r2, 2
 	adds r0, #0x3c

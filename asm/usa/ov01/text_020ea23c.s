@@ -766,9 +766,6 @@ ov01_func_020ea6e4: @ 0x020ea6e4
 	movs r1, #0xef
 	movs r2, #1
 	str r3, [sp, #4]
-
-	thumb_func_start ov01_func_020ea88c
-ov01_func_020ea88c: @ 0x020ea88c
 	bl Object_Spawn
 	movs r1, #0x41
 	lsls r1, r1, #4
@@ -1008,9 +1005,6 @@ ov01_func_020ea9d8: @ 0x020ea9d8
 	bl ov01_func_020eb614
 	cmp r0, #0
 	beq .Lov01_020eaa9e
-
-	thumb_func_start ov01_func_020eaa80
-ov01_func_020eaa80: @ 0x020eaa80
 	add r0, sp, #0x14
 	add r1, sp, #0x10
 	bl func_020172c0
@@ -1377,9 +1371,6 @@ ov01_func_020eab34: @ 0x020eab34
 	movs r3, #0
 	lsls r0, r0, #2
 	str r3, [r5, r0]
-
-	thumb_func_start ov01_func_020ead74
-ov01_func_020ead74: @ 0x020ead74
 	movs r0, #0xca
 	lsls r1, r1, #0xc
 	movs r2, #3
@@ -1582,9 +1573,6 @@ ov01_func_020eae48: @ 0x020eae48
 	adds r4, #0x9c
 	adds r1, r4, #0
 	bl Object_GetMatrix
-
-	thumb_func_start ov01_func_020eaf24
-ov01_func_020eaf24: @ 0x020eaf24
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov01_data_020eaf28: @ 0x020eaf28
@@ -2520,9 +2508,6 @@ ov01_func_020eb5c8: @ 0x020eb5c8
 	ldrh r0, [r5, r7]
 	adds3 r6, r6, 1
 	adds r4, #8
-
-	thumb_func_start ov01_func_020eb608
-ov01_func_020eb608: @ 0x020eb608
 	cmp r6, r0
 	blt .Lov01_020eb5ea
 .Lov01_020eb60c:
@@ -3022,9 +3007,6 @@ ov01_data_020eb99c: @ 0x020eb99c
 ov01_func_020eb9a0: @ 0x020eb9a0
 	push {r3, lr}
 	adds r3, r0, #0
-
-	thumb_func_start ov01_func_020eb9a4
-ov01_func_020eb9a4: @ 0x020eb9a4
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r1, r3, #0
@@ -3395,9 +3377,6 @@ ov01_func_020ebbb0: @ 0x020ebbb0
 	bl Object_Spawn
 	movs r1, #1
 	lsls r1, r1, #0xc
-
-	thumb_func_start ov01_func_020ebc88
-ov01_func_020ebc88: @ 0x020ebc88
 	adds r5, r0, #0
 	bl func_02020958
 	ldr r6, ov01_data_020ebce4 @ =0x020f5ec4
@@ -5359,9 +5338,6 @@ ov01_func_020ecb18: @ 0x020ecb18
 	strb r1, [r4, r0]
 	adds r0, #0x4f
 	strb r1, [r4, r0]
-
-	thumb_func_start ov01_func_020ecbbc
-ov01_func_020ecbbc: @ 0x020ecbbc
 	adds r0, r4, #0
 	ldr r2, [r0]
 	movs r1, #0
@@ -6871,9 +6847,6 @@ ov01_func_020ed700: @ 0x020ed700
 	add r1, sp, #0
 	movs r0, #0
 	ldrsh r3, [r1, r0]
-
-	thumb_func_start ov01_func_020ed7ac
-ov01_func_020ed7ac: @ 0x020ed7ac
 	ldrsh r0, [r2, r4]
 	eors r0, r3
 	bmi .Lov01_020ed7c8
@@ -7850,9 +7823,6 @@ ov01_func_020edda0: @ 0x020edda0
 	cmp r0, r1
 	blt .Lov01_020edf54
 	ldr r0, [r5, #0x4c]
-
-	thumb_func_start ov01_func_020edf44
-ov01_func_020edf44: @ 0x020edf44
 	cmp r0, #4
 	bne .Lov01_020edf4e
 	ldr r0, [r5, #0x74]
@@ -8000,9 +7970,6 @@ ov01_func_020edfc8: @ 0x020edfc8
 	movs r2, #0
 	bl Hud_Send
 	ldr r0, [r5, #0x64]
-
-	thumb_func_start ov01_func_020ee058
-ov01_func_020ee058: @ 0x020ee058
 	cmp r0, #0
 	beq .Lov01_020ee062
 	ldr r1, [r0]

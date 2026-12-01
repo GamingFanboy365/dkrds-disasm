@@ -2294,9 +2294,6 @@ ov00_func_020e9cec: @ 0x020e9cec
 	adds r0, #0xc8
 	ldr r0, [r0]
 	ldr r1, [r0]
-
-	thumb_func_start ov00_func_020e9d08
-ov00_func_020e9d08: @ 0x020e9d08
 	ldr r1, [r1, #0x10]
 	blx r1
 	adds r0, r5, #0

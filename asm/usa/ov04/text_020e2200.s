@@ -5,9 +5,6 @@
 ov04_func_020e2200: @ 0x020e2200
 	push {r3, r4, r5, lr}
 	sub sp, #8
-
-	thumb_func_start ov04_func_020e2204
-ov04_func_020e2204: @ 0x020e2204
 	adds r4, r0, #0
 	bl func_020412a4
 	ldr r0, ov04_data_020e24e8 @ =0x020e8468
@@ -1589,17 +1586,11 @@ ov04_func_020e2df8: @ 0x020e2df8
 	adds r0, r5, r1
 	adds r1, r5, r1
 	blx func_0206ecb0
-
-	thumb_func_start ov04_func_020e2ef8
-ov04_func_020e2ef8: @ 0x020e2ef8
 	movs r0, #2
 	lsls r0, r0, #0x12
 	blx Math_Cos
 	adds r6, r0, #0
 	movs r0, #2
-
-	thumb_func_start ov04_func_020e2f04
-ov04_func_020e2f04: @ 0x020e2f04
 	lsls r0, r0, #0x12
 	blx Math_Sin
 	adds r1, r0, #0
@@ -2092,9 +2083,6 @@ ov04_func_020e31a0: @ 0x020e31a0
 	bl AssetDeps_Add
 	ldr r1, ov04_data_020e33e4 @ =0x000005df
 	adds r0, r5, #0
-
-	thumb_func_start ov04_func_020e32b4
-ov04_func_020e32b4: @ 0x020e32b4
 	movs r2, #0
 	bl AssetDeps_Add
 	ldr r1, ov04_data_020e33e8 @ =0x000005de
@@ -2114,9 +2102,6 @@ ov04_func_020e32b4: @ 0x020e32b4
 	movs r2, #0
 	bl AssetDeps_Add
 	ldr r1, ov04_data_020e33f8 @ =0x000004ad
-
-	thumb_func_start ov04_func_020e32e4
-ov04_func_020e32e4: @ 0x020e32e4
 	adds r0, r5, #0
 	movs r2, #0
 	bl AssetDeps_Add
@@ -2287,35 +2272,82 @@ ov04_func_020e344c: @ 0x020e344c
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	add pc, r0
-	.byte 0x6e, 0x00
-	.word 0x00820082, 0x00820082, 0x00820082, 0x00820082
-	.word 0x00820082, 0x0082006e, 0x00820082, 0x00820082
-	.word 0x00820082, 0x00820082, 0x00660066, 0x006e0066
-	.word 0x006e006e, 0x006e006e, 0x006a006e, 0x006a006a
-	.word 0x00820082, 0x00820082, 0x00820082, 0x00820082
-	.word 0x006a0072
-
-	thumb_func_start ov04_func_020e34b4
-ov04_func_020e34b4: @ 0x020e34b4
-	lsls r2, r5, #1
-	lsls r2, r5, #1
-	lsls r2, r0, #2
-	lsls r2, r0, #2
-	lsls r2, r0, #2
-	lsls r2, r5, #1
-	lsls r2, r5, #1
-	lsls r2, r5, #1
-	lsls r2, r6, #1
+	.short 0x006e @ case 0 -> .Lov04_020e34ce
+	.short 0x0082 @ case 1 -> .Lov04_020e34e2
+	.short 0x0082 @ case 2 -> .Lov04_020e34e2
+	.short 0x0082 @ case 3 -> .Lov04_020e34e2
+	.short 0x0082 @ case 4 -> .Lov04_020e34e2
+	.short 0x0082 @ case 5 -> .Lov04_020e34e2
+	.short 0x0082 @ case 6 -> .Lov04_020e34e2
+	.short 0x0082 @ case 7 -> .Lov04_020e34e2
+	.short 0x0082 @ case 8 -> .Lov04_020e34e2
+	.short 0x0082 @ case 9 -> .Lov04_020e34e2
+	.short 0x0082 @ case 10 -> .Lov04_020e34e2
+	.short 0x006e @ case 11 -> .Lov04_020e34ce
+	.short 0x0082 @ case 12 -> .Lov04_020e34e2
+	.short 0x0082 @ case 13 -> .Lov04_020e34e2
+	.short 0x0082 @ case 14 -> .Lov04_020e34e2
+	.short 0x0082 @ case 15 -> .Lov04_020e34e2
+	.short 0x0082 @ case 16 -> .Lov04_020e34e2
+	.short 0x0082 @ case 17 -> .Lov04_020e34e2
+	.short 0x0082 @ case 18 -> .Lov04_020e34e2
+	.short 0x0082 @ case 19 -> .Lov04_020e34e2
+	.short 0x0082 @ case 20 -> .Lov04_020e34e2
+	.short 0x0066 @ case 21 -> .Lov04_020e34c6
+	.short 0x0066 @ case 22 -> .Lov04_020e34c6
+	.short 0x0066 @ case 23 -> .Lov04_020e34c6
+	.short 0x006e @ case 24 -> .Lov04_020e34ce
+	.short 0x006e @ case 25 -> .Lov04_020e34ce
+	.short 0x006e @ case 26 -> .Lov04_020e34ce
+	.short 0x006e @ case 27 -> .Lov04_020e34ce
+	.short 0x006e @ case 28 -> .Lov04_020e34ce
+	.short 0x006e @ case 29 -> .Lov04_020e34ce
+	.short 0x006a @ case 30 -> .Lov04_020e34ca
+	.short 0x006a @ case 31 -> .Lov04_020e34ca
+	.short 0x006a @ case 32 -> .Lov04_020e34ca
+	.short 0x0082 @ case 33 -> .Lov04_020e34e2
+	.short 0x0082 @ case 34 -> .Lov04_020e34e2
+	.short 0x0082 @ case 35 -> .Lov04_020e34e2
+	.short 0x0082 @ case 36 -> .Lov04_020e34e2
+	.short 0x0082 @ case 37 -> .Lov04_020e34e2
+	.short 0x0082 @ case 38 -> .Lov04_020e34e2
+	.short 0x0082 @ case 39 -> .Lov04_020e34e2
+	.short 0x0082 @ case 40 -> .Lov04_020e34e2
+	.short 0x0072 @ case 41 -> .Lov04_020e34d2
+	.short 0x006a @ case 42 -> .Lov04_020e34ca
+	.short 0x006a @ case 43 -> .Lov04_020e34ca
+	.short 0x006a @ case 44 -> .Lov04_020e34ca
+	.short 0x0082 @ case 45 -> .Lov04_020e34e2
+	.short 0x0082 @ case 46 -> .Lov04_020e34e2
+	.short 0x0082 @ case 47 -> .Lov04_020e34e2
+	.short 0x006a @ case 48 -> .Lov04_020e34ca
+	.short 0x006a @ case 49 -> .Lov04_020e34ca
+	.short 0x006a @ case 50 -> .Lov04_020e34ca
+	.short 0x0072 @ case 51 -> .Lov04_020e34d2
+.Lov04_020e34c6:
 	movs r0, #0
 	bx lr
-	.byte 0x02, 0x20
-	.word 0x20014770, 0x48054770, 0x28036800, 0x2001d101
-	.word 0x20004770
-	.byte 0x70, 0x47
+.Lov04_020e34ca:
+	movs r0, #2
+	bx lr
+.Lov04_020e34ce:
+	movs r0, #1
+	bx lr
+.Lov04_020e34d2:
+	ldr r0, ov04_data_020e34e8 @ =0x020d0c24
+	ldr r0, [r0]
+	cmp r0, #3
+	bne .Lov04_020e34de
+	movs r0, #1
+	bx lr
+.Lov04_020e34de:
+	movs r0, #0
+	bx lr
 .Lov04_020e34e2:
 	ldr r0, ov04_data_020e34ec @ =0x027e0bd0
 	ldr r0, [r0]
 	bx lr
+ov04_data_020e34e8: @ 0x020e34e8
 	.word 0x020d0c24
 ov04_data_020e34ec: @ 0x020e34ec
 	.word 0x027e0bd0
@@ -3257,9 +3289,6 @@ ov04_func_020e3c0c: @ 0x020e3c0c
 .Lov04_020e3c30:
 	ldr r0, ov04_data_020e3c60 @ =0x000004d4
 	ldr r0, [r4, r0]
-
-	thumb_func_start ov04_func_020e3c34
-ov04_func_020e3c34: @ 0x020e3c34
 	cmp r0, #0
 	beq .Lov04_020e3c44
 	ldr r3, [r0]
@@ -5273,9 +5302,6 @@ ov04_func_020e4a90: @ 0x020e4a90
 	ldr r0, ov04_data_020e4b38 @ =0x00000498
 	movs r1, #1
 	strb r1, [r4, r0]
-
-	thumb_func_start ov04_func_020e4af8
-ov04_func_020e4af8: @ 0x020e4af8
 	ldr r0, ov04_data_020e4b24 @ =0x020d14bc
 	movs r1, #0x80
 	bl Progress_HasFlags
@@ -5562,9 +5588,6 @@ ov04_func_020e4cc8: @ 0x020e4cc8
 	adds r0, r4, #0
 	movs r2, #2
 	bl ov04_func_020e2fd4
-
-	thumb_func_start ov04_func_020e4d20
-ov04_func_020e4d20: @ 0x020e4d20
 	b .Lov04_020e4d2c
 .Lov04_020e4d22:
 	ldr r1, ov04_data_020e4d74 @ =0x020e7560
@@ -5790,9 +5813,6 @@ ov04_func_020e4ec4: @ 0x020e4ec4
 	ldr r1, ov04_data_020e4ee8 @ =0x020e7590
 	movs r2, #1
 	adds r3, r0, r3
-
-	thumb_func_start ov04_func_020e4ed0
-ov04_func_020e4ed0: @ 0x020e4ed0
 	bl CutsceneScene_UpdateInput
 	cmp r0, #0
 	beq .Lov04_020e4ee4
@@ -6354,9 +6374,6 @@ ov04_func_020e5298: @ 0x020e5298
 	movs r0, #0
 .Lov04_020e5306:
 	ldr r1, ov04_data_020e5344 @ =0x00000499
-
-	thumb_func_start ov04_func_020e5308
-ov04_func_020e5308: @ 0x020e5308
 	movs r3, #0
 	strb r0, [r4, r1]
 	ldr r0, ov04_data_020e5340 @ =0x020d19e4
@@ -6850,9 +6867,6 @@ ov04_func_020e569c: @ 0x020e569c
 	beq .Lov04_020e56be
 	ldr r1, ov04_data_020e56c4 @ =0x020d0c2c
 	ldr r0, ov04_data_020e56c8 @ =0x020d14bc
-
-	thumb_func_start ov04_func_020e56b4
-ov04_func_020e56b4: @ 0x020e56b4
 	ldr r1, [r1]
 	bl func_02040210
 	bl Game_RequestScene
@@ -6917,9 +6931,6 @@ ov04_func_020e56f8: @ 0x020e56f8
 	strb r1, [r4, r0]
 	movs r1, #0
 	adds r0, #0x18
-
-	thumb_func_start ov04_func_020e5730
-ov04_func_020e5730: @ 0x020e5730
 	str r1, [r4, r0]
 	adds r0, r4, #0
 	ldr r1, [r0]

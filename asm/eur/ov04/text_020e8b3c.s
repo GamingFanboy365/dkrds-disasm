@@ -1875,9 +1875,6 @@ ov04_func_020e995c: @ 0x020e995c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl CutsceneScene_BaseDtor
-
-	thumb_func_start ov04_func_020e9964
-ov04_func_020e9964: @ 0x020e9964
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -3370,9 +3367,6 @@ ov04_func_020ea698: @ 0x020ea698
 	ldr r1, ov04_data_020ea6bc @ =0x020eb6b8
 	ldr r0, ov04_data_020ea6c0 @ =0x020ec6d4
 	ldr r2, ov04_data_020ea6c4 @ =0x020ec6d4
-
-	thumb_func_start ov04_func_020ea6a8
-ov04_func_020ea6a8: @ 0x020ea6a8
 	str r1, [r0, #0xc]
 	ldr r0, ov04_data_020ea6b4 @ =0x020ec6e0
 	ldr r1, ov04_data_020ea6c8 @ =0x020e7855

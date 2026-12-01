@@ -6958,9 +6958,6 @@ gpiCallCallback: @ 0x02107a0c
 	b .Lov05_02107b12
 .Lov05_02107aca:
 	cmp r0, #8
-
-	thumb_func_start ov05_func_02107acc
-ov05_func_02107acc: @ 0x02107acc
 	bne .Lov05_02107ae0
 	ldr r4, [r7, #8]
 	ldr r0, [r4, #8]
@@ -8756,3 +8753,63 @@ ov05_data_021088cc: @ 0x021088cc
 	lsls r0, r0, #2
 	str r1, [r4, r0]
 	ldr r0, [sp, #0x10]
+	ldr r1, [r0, #0xc]
+	ldr r0, [r0, #0x10]
+	str r1, [sp, #0x14]
+	str r0, [sp, #0x18]
+	cmp r1, #0
+	beq .Lov05_021089b2
+	movs r0, #0x20
+	blx ov05_func_0212f6e8
+	adds r6, r0, #0
+	bne .Lov05_0210897a
+	ldr r1, ov05_data_021089cc @ =0x02142ee4
+	adds r0, r5, #0
+	bl ov05_func_0210cf80
+	add sp, #0x1fc
+	add sp, #0xa8
+	movs r0, #1
+	pop {r4, r5, r6, r7, pc}
+.Lov05_0210897a:
+	movs r1, #0
+	movs r2, #0x20
+	bl memset
+	movs r0, #0x1a
+	lsls r0, r0, #4
+	ldr r0, [r4, r0]
+	add r1, sp, #0x1c
+	str r0, [r6, #4]
+	movs r0, #0
+	str r0, [r6]
+	adds r0, r6, #0
+	adds r0, #8
+	movs r2, #0x15
+	bl strzcpy
+	ldr r0, [sp, #0x10]
+	add r3, sp, #0x14
+	ldm r3!, {r1, r2}
+	str r0, [sp]
+	movs r0, #0
+	str r0, [sp, #4]
+	adds r0, r5, #0
+	adds r3, r6, #0
+	bl ov05_func_02107998
+	cmp r0, #0
+	bne .Lov05_021089bc
+.Lov05_021089b2:
+	ldr r1, [sp, #0x10]
+	adds r0, r5, #0
+	bl ov05_func_0210a350
+.Lov05_021089ba:
+	movs r0, #0
+.Lov05_021089bc:
+	add sp, #0x1fc
+	add sp, #0xa8
+	pop {r4, r5, r6, r7, pc}
+	.byte 0xc0, 0x46
+ov05_data_021089c4: @ 0x021089c4
+	.word ov05_data_02143074
+ov05_data_021089c8: @ 0x021089c8
+	.word ov05_data_021430c8
+ov05_data_021089cc: @ 0x021089cc
+	.word ov05_data_02142ee4

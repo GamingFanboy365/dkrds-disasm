@@ -12,9 +12,6 @@ ov03_func_020f0cb0: @ 0x020f0cb0
 	adds r0, r4, #0
 	ldr r2, [r0]
 	movs r1, #1
-
-	thumb_func_start ov03_func_020f0cc4
-ov03_func_020f0cc4: @ 0x020f0cc4
 	ldr r2, [r2, #0x48]
 	blx r2
 	movs r0, #0xb7
@@ -1343,9 +1340,6 @@ ov03_func_020f168c: @ 0x020f168c
 	adds r3, r4, #0
 	bl Object_SetScale
 	adds r0, r5, #0
-
-	thumb_func_start ov03_func_020f16e4
-ov03_func_020f16e4: @ 0x020f16e4
 	movs r1, #0x45
 	adds r0, #0x20
 	lsls r1, r1, #2
@@ -2578,9 +2572,6 @@ ov03_func_020f1fd4: @ 0x020f1fd4
 	adds r0, #0xb4
 	ldr r0, [r0]
 	ldrb r0, [r0, r4]
-
-	thumb_func_start ov03_func_020f2030
-ov03_func_020f2030: @ 0x020f2030
 	cmp r0, #1
 	bne .Lov03_020f2060
 	adds r0, r5, #0

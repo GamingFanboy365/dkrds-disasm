@@ -304,9 +304,6 @@ ov01_func_020f4f14: @ 0x020f4f14
 	str r1, [sp, #4]
 	adds r0, #0x9c
 	subs r1, #0x44
-
-	thumb_func_start ov01_func_020f4f34
-ov01_func_020f4f34: @ 0x020f4f34
 	adds r3, r2, #0
 	bl AnimPlayer_PlayId
 	ldr r1, ov01_data_020f4f84 @ =0x00000366
@@ -1710,14 +1707,12 @@ ov01_func_020f5794: @ 0x020f5794
 	b .Lov01_020f5a22
 .Lov01_020f5a0c:
 	cmp r0, #0x6e
-	ble ov01_func_020f5a18
+	ble .Lov01_020f5a18
 	cmp r0, #0x82
-	bge ov01_func_020f5a18
+	bge .Lov01_020f5a18
 	movs r6, #2
 	b .Lov01_020f5a22
-
-	thumb_func_start ov01_func_020f5a18
-ov01_func_020f5a18: @ 0x020f5a18
+.Lov01_020f5a18:
 	cmp r0, #0x96
 	ble .Lov01_020f5a22
 	cmp r0, #0xaa

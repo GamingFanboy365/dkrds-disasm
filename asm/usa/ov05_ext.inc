@@ -229,6 +229,7 @@
 	.type MI_UncompressLZ8, %function
 	.thumb_set PXI_SetFifoRecvCallback, 0x02075b89
 	.thumb_set func_02075bd4, 0x02075bd5
+	.thumb_set PXI_SendWordByFifo, 0x02075bf9
 	.thumb_set func_02076828, 0x02076829
 	.thumb_set func_0207686c, 0x0207686d
 	.thumb_set func_020768d0, 0x020768d1

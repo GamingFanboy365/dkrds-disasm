@@ -5,9 +5,6 @@
 ov02_func_020e2200: @ 0x020e2200
 	push {r4, lr}
 	adds r4, r0, #0
-
-	thumb_func_start ov02_func_020e2204
-ov02_func_020e2204: @ 0x020e2204
 	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
@@ -1238,9 +1235,6 @@ ov02_func_020e29c0: @ 0x020e29c0
 	asrs r3, r3, #0xc
 	bl Math_PointInRect
 	cmp r0, #0
-
-	thumb_func_start ov02_func_020e2c08
-ov02_func_020e2c08: @ 0x020e2c08
 	beq .Lov02_020e2c5a
 	ldr r0, ov02_data_020e2c80 @ =0x020ff3b8
 	movs r1, #0x2c
@@ -1630,18 +1624,12 @@ ov02_func_020e2e90: @ 0x020e2e90
 	ldrh r0, [r4, #0x34]
 	strh r0, [r5, #0x38]
 	ldrh r0, [r4, #0x36]
-
-	thumb_func_start ov02_func_020e2ef8
-ov02_func_020e2ef8: @ 0x020e2ef8
 	strh r0, [r5, #0x3a]
 	ldrh r0, [r4, #0x38]
 	strh r0, [r5, #0x3c]
 	ldrh r0, [r4, #0x3a]
 	strh r0, [r5, #0x3e]
 	adds r0, r5, #0
-
-	thumb_func_start ov02_func_020e2f04
-ov02_func_020e2f04: @ 0x020e2f04
 	ldrh r1, [r4, #0x3c]
 	adds r0, #0x40
 	strh r1, [r0]
@@ -1960,9 +1948,6 @@ ov02_func_020e30a0: @ 0x020e30a0
 	adds r0, r4, #0
 	bl ov02_func_020e3830
 	ldr r0, ov02_data_020e33d0 @ =0x00000648
-
-	thumb_func_start ov02_func_020e318c
-ov02_func_020e318c: @ 0x020e318c
 	movs r1, #1
 	str r1, [r4, r0]
 	movs r0, #0xda
@@ -2106,9 +2091,6 @@ ov02_func_020e318c: @ 0x020e318c
 	movs r1, #0x1b
 	lsls r1, r1, #6
 	str r0, [r4, r1]
-
-	thumb_func_start ov02_func_020e32a4
-ov02_func_020e32a4: @ 0x020e32a4
 	b .Lov02_020e330a
 .Lov02_020e32a6:
 	movs r1, #0x65
@@ -2141,9 +2123,6 @@ ov02_func_020e32a4: @ 0x020e32a4
 	strb r1, [r4, r0]
 	adds r0, #0x54
 	ldr r0, [r4, r0]
-
-	thumb_func_start ov02_func_020e32e4
-ov02_func_020e32e4: @ 0x020e32e4
 	bl Sound_IsPlaying
 	cmp r0, #0
 	beq .Lov02_020e32f6
@@ -2368,9 +2347,6 @@ ov02_data_020e33e4: @ 0x020e33e4
 	bl func_02009374
 	bl Sound_PlayButton3
 	adds r0, r4, #0
-
-	thumb_func_start ov02_func_020e34b4
-ov02_func_020e34b4: @ 0x020e34b4
 	movs r1, #1
 	bl ov02_func_020e3094
 	add sp, #0x40
@@ -2495,9 +2471,6 @@ ov02_func_020e34b4: @ 0x020e34b4
 	movs r1, #4
 	add sp, #0x40
 	str r1, [r4, r0]
-
-	thumb_func_start ov02_func_020e35b8
-ov02_func_020e35b8: @ 0x020e35b8
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov02_020e35ba:
 	bl func_02009388
@@ -3576,9 +3549,6 @@ ov02_func_020e3dc4: @ 0x020e3dc4
 	str r1, [r4, r0]
 	movs r0, #0xda
 	lsls r1, r1, #0x13
-
-	thumb_func_start ov02_func_020e3e3c
-ov02_func_020e3e3c: @ 0x020e3e3c
 	lsls r0, r0, #2
 	str r1, [r4, r0]
 	movs r1, #0
@@ -4531,9 +4501,6 @@ ov02_func_020e4580: @ 0x020e4580
 	movs r1, #0x15
 	bl Heap_Alloc
 	adds r7, r0, #0
-
-	thumb_func_start ov02_func_020e45d8
-ov02_func_020e45d8: @ 0x020e45d8
 	movs r0, #3
 	lsls r0, r0, #0x10
 	str r0, [sp]
@@ -5152,9 +5119,6 @@ ov02_func_020e4850: @ 0x020e4850
 	movs r0, #0
 	str r0, [sp, #4]
 	adds r0, r4, #0
-
-	thumb_func_start ov02_func_020e4af8
-ov02_func_020e4af8: @ 0x020e4af8
 	ldr r1, ov02_data_020e4c2c @ =0x00000129
 	adds r0, #0x3c
 	movs r2, #4
@@ -5404,9 +5368,6 @@ ov02_data_020e4c3c: @ 0x020e4c3c
 	adds r0, r6, #0
 	bl Heap_Free
 	adds r0, r7, #0
-
-	thumb_func_start ov02_func_020e4d20
-ov02_func_020e4d20: @ 0x020e4d20
 	bl Heap_Free
 	ldr r0, ov02_data_020e4d50 @ =0x00001048
 	ldr r1, [r4, r0]
@@ -5625,9 +5586,6 @@ ov02_func_020e4eb4: @ 0x020e4eb4
 	bl func_02004ee4
 	ldr r0, ov02_data_020e4f08 @ =0x00000784
 	adds r0, r4, r0
-
-	thumb_func_start ov02_func_020e4ed0
-ov02_func_020e4ed0: @ 0x020e4ed0
 	bl func_02004ee4
 	ldr r0, ov02_data_020e4f04 @ =0x00000768
 	ldr r3, ov02_data_020e4f0c @ =0x02004d9d
@@ -6184,9 +6142,6 @@ ov02_func_020e5290: @ 0x020e5290
 	b .Lov02_020e5310
 .Lov02_020e5306:
 	lsls r1, r4, #3
-
-	thumb_func_start ov02_func_020e5308
-ov02_func_020e5308: @ 0x020e5308
 	movs r0, #0
 	adds r2, r5, r1
 	str r0, [r5, r1]
@@ -6721,9 +6676,6 @@ ov02_func_020e5700: @ 0x020e5700
 	ldr r1, [r4, r1]
 	adds r0, r4, #0
 	ldr r2, [r1, #0x5c]
-
-	thumb_func_start ov02_func_020e5730
-ov02_func_020e5730: @ 0x020e5730
 	lsls r1, r2, #2
 	adds r1, r2, r1
 	lsls r1, r1, #8

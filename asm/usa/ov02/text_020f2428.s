@@ -1145,9 +1145,6 @@ ov02_func_020f2d00: @ 0x020f2d00
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_02059af8
-
-	thumb_func_start ov02_func_020f2d20
-ov02_func_020f2d20: @ 0x020f2d20
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 

@@ -706,9 +706,6 @@ ov02_func_020ed1f0: @ 0x020ed1f0
 	bl func_02014e38
 	adds r3, r0, #0
 	ldr r0, ov02_data_020ed248 @ =0x027e0bb4
-
-	thumb_func_start ov02_func_020ed228
-ov02_func_020ed228: @ 0x020ed228
 	adds r1, r4, #0
 	ldr r0, [r0]
 	movs r2, #0x50
@@ -1210,9 +1207,6 @@ ov02_func_020ed598: @ 0x020ed598
 	ldr r0, [r4, r3]
 	movs r1, #1
 	adds r0, #0xca
-
-	thumb_func_start ov02_func_020ed5dc
-ov02_func_020ed5dc: @ 0x020ed5dc
 	strb r1, [r0]
 	ldr r3, [r4, r3]
 	adds r0, r4, #0
@@ -1374,9 +1368,6 @@ ov02_func_020ed6dc: @ 0x020ed6dc
 	beq .Lov02_020ed722
 	movs r0, #2
 	str r0, [sp]
-
-	thumb_func_start ov02_func_020ed710
-ov02_func_020ed710: @ 0x020ed710
 	ldr r0, ov02_data_020ed8c8 @ =0x00003666
 	ldr r1, ov02_data_020ed8cc @ =0x00000601
 	str r0, [sp, #4]
@@ -7779,9 +7770,6 @@ ov02_data_020f0780: @ 0x020f0780
 	bl Sprite_SetFlags
 .Lov02_020f093a:
 	ldr r0, ov02_data_020f0a90 @ =0x00004918
-
-	thumb_func_start ov02_func_020f093c
-ov02_func_020f093c: @ 0x020f093c
 	ldr r0, [r4, r0]
 	adds r0, r0, r5
 	adds r0, #0xe4
@@ -8096,9 +8084,6 @@ ov02_data_020f0ac4: @ 0x020f0ac4
 	ands r1, r3
 	lsrs r3, r1, #8
 	ldr r5, [r2]
-
-	thumb_func_start ov02_func_020f0bb0
-ov02_func_020f0bb0: @ 0x020f0bb0
 	ldr r1, ov02_data_020f0dc0 @ =0xffffe0ff
 	ands r1, r5
 	movs r5, #2
@@ -8238,9 +8223,6 @@ ov02_func_020f0bb0: @ 0x020f0bb0
 	ldrb r2, [r1, #2]
 	movs r0, #0x40
 	orrs r0, r2
-
-	thumb_func_start ov02_func_020f0cc4
-ov02_func_020f0cc4: @ 0x020f0cc4
 	strb r0, [r1, #2]
 	strb r3, [r1, #3]
 	movs r0, #0

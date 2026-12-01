@@ -5,9 +5,6 @@
 ov04_func_020e4b20: @ 0x020e4b20
 	push {r3, r4, r5, lr}
 	sub sp, #8
-
-	thumb_func_start ov04_func_020e4b24
-ov04_func_020e4b24: @ 0x020e4b24
 	adds r4, r0, #0
 	bl func_0204175c
 	ldr r0, ov04_data_020e4e08 @ =0x020eae28
@@ -1229,9 +1226,6 @@ CutsceneScene_UpdateInput: @ 0x020e5324
 	subs3 r2, r2, 1
 	adds3 r0, r0, 4
 	str r2, [r4, r0]
-
-	thumb_func_start ov04_func_020e5548
-ov04_func_020e5548: @ 0x020e5548
 	cmp r1, #0
 	bgt .Lov04_020e560a
 	ldr r0, ov04_data_020e5660 @ =0x00000111
@@ -1615,17 +1609,11 @@ ov04_func_020e5728: @ 0x020e5728
 	bl MTX_RotY43_
 	ldr r2, ov04_data_020e586c @ =0x0000045c
 	add r0, sp, #0x10
-
-	thumb_func_start ov04_func_020e5848
-ov04_func_020e5848: @ 0x020e5848
 	adds r1, r5, r2
 	adds r2, r5, r2
 	blx MTX_Concat43
 	cmp r4, #0
 	beq .Lov04_020e585c
-
-	thumb_func_start ov04_func_020e5854
-ov04_func_020e5854: @ 0x020e5854
 	adds r0, r4, #0
 	ldr r1, [r0]
 	ldr r1, [r1, #0xc]
@@ -2113,9 +2101,6 @@ ov04_func_020e5ae4: @ 0x020e5ae4
 	adds r0, r5, #0
 	movs r2, #0
 	bl AssetDeps_Add
-
-	thumb_func_start ov04_func_020e5bf4
-ov04_func_020e5bf4: @ 0x020e5bf4
 	ldr r1, ov04_data_020e5d28 @ =0x000005df
 	adds r0, r5, #0
 	movs r2, #0
@@ -2123,18 +2108,12 @@ ov04_func_020e5bf4: @ 0x020e5bf4
 	ldr r1, ov04_data_020e5d2c @ =0x000005de
 	adds r0, r5, #0
 	movs r2, #0
-
-	thumb_func_start ov04_func_020e5c04
-ov04_func_020e5c04: @ 0x020e5c04
 	bl AssetDeps_Add
 	ldr r1, ov04_data_020e5d30 @ =0x000005e1
 	adds r0, r5, #0
 	movs r2, #0
 	bl AssetDeps_Add
 	ldr r1, ov04_data_020e5d34 @ =0x000004ab
-
-	thumb_func_start ov04_func_020e5c14
-ov04_func_020e5c14: @ 0x020e5c14
 	adds r0, r5, #0
 	movs r2, #0
 	bl AssetDeps_Add
@@ -2313,33 +2292,82 @@ ov04_func_020e5d90: @ 0x020e5d90
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	add pc, r0
-	.byte 0x6e, 0x00
-	.word 0x00820082, 0x00820082, 0x00820082, 0x00820082
-	.word 0x00820082, 0x0082006e, 0x00820082, 0x00820082
-	.word 0x00820082, 0x00820082, 0x00660066, 0x006e0066
-	.word 0x006e006e, 0x006e006e, 0x006a006e, 0x006a006a
-	.word 0x00820082, 0x00820082, 0x00820082, 0x00820082
-	.word 0x006a0072, 0x006a006a
-
-	thumb_func_start ov04_func_020e5dfc
-ov04_func_020e5dfc: @ 0x020e5dfc
-	lsls r2, r0, #2
-	lsls r2, r0, #2
-	lsls r2, r0, #2
-	lsls r2, r5, #1
-	lsls r2, r5, #1
-	lsls r2, r5, #1
-	lsls r2, r6, #1
+	.short 0x006e @ case 0 -> .Lov04_020e5e12
+	.short 0x0082 @ case 1 -> .Lov04_020e5e26
+	.short 0x0082 @ case 2 -> .Lov04_020e5e26
+	.short 0x0082 @ case 3 -> .Lov04_020e5e26
+	.short 0x0082 @ case 4 -> .Lov04_020e5e26
+	.short 0x0082 @ case 5 -> .Lov04_020e5e26
+	.short 0x0082 @ case 6 -> .Lov04_020e5e26
+	.short 0x0082 @ case 7 -> .Lov04_020e5e26
+	.short 0x0082 @ case 8 -> .Lov04_020e5e26
+	.short 0x0082 @ case 9 -> .Lov04_020e5e26
+	.short 0x0082 @ case 10 -> .Lov04_020e5e26
+	.short 0x006e @ case 11 -> .Lov04_020e5e12
+	.short 0x0082 @ case 12 -> .Lov04_020e5e26
+	.short 0x0082 @ case 13 -> .Lov04_020e5e26
+	.short 0x0082 @ case 14 -> .Lov04_020e5e26
+	.short 0x0082 @ case 15 -> .Lov04_020e5e26
+	.short 0x0082 @ case 16 -> .Lov04_020e5e26
+	.short 0x0082 @ case 17 -> .Lov04_020e5e26
+	.short 0x0082 @ case 18 -> .Lov04_020e5e26
+	.short 0x0082 @ case 19 -> .Lov04_020e5e26
+	.short 0x0082 @ case 20 -> .Lov04_020e5e26
+	.short 0x0066 @ case 21 -> .Lov04_020e5e0a
+	.short 0x0066 @ case 22 -> .Lov04_020e5e0a
+	.short 0x0066 @ case 23 -> .Lov04_020e5e0a
+	.short 0x006e @ case 24 -> .Lov04_020e5e12
+	.short 0x006e @ case 25 -> .Lov04_020e5e12
+	.short 0x006e @ case 26 -> .Lov04_020e5e12
+	.short 0x006e @ case 27 -> .Lov04_020e5e12
+	.short 0x006e @ case 28 -> .Lov04_020e5e12
+	.short 0x006e @ case 29 -> .Lov04_020e5e12
+	.short 0x006a @ case 30 -> .Lov04_020e5e0e
+	.short 0x006a @ case 31 -> .Lov04_020e5e0e
+	.short 0x006a @ case 32 -> .Lov04_020e5e0e
+	.short 0x0082 @ case 33 -> .Lov04_020e5e26
+	.short 0x0082 @ case 34 -> .Lov04_020e5e26
+	.short 0x0082 @ case 35 -> .Lov04_020e5e26
+	.short 0x0082 @ case 36 -> .Lov04_020e5e26
+	.short 0x0082 @ case 37 -> .Lov04_020e5e26
+	.short 0x0082 @ case 38 -> .Lov04_020e5e26
+	.short 0x0082 @ case 39 -> .Lov04_020e5e26
+	.short 0x0082 @ case 40 -> .Lov04_020e5e26
+	.short 0x0072 @ case 41 -> .Lov04_020e5e16
+	.short 0x006a @ case 42 -> .Lov04_020e5e0e
+	.short 0x006a @ case 43 -> .Lov04_020e5e0e
+	.short 0x006a @ case 44 -> .Lov04_020e5e0e
+	.short 0x0082 @ case 45 -> .Lov04_020e5e26
+	.short 0x0082 @ case 46 -> .Lov04_020e5e26
+	.short 0x0082 @ case 47 -> .Lov04_020e5e26
+	.short 0x006a @ case 48 -> .Lov04_020e5e0e
+	.short 0x006a @ case 49 -> .Lov04_020e5e0e
+	.short 0x006a @ case 50 -> .Lov04_020e5e0e
+	.short 0x0072 @ case 51 -> .Lov04_020e5e16
+.Lov04_020e5e0a:
 	movs r0, #0
 	bx lr
-	.byte 0x02, 0x20
-	.word 0x20014770, 0x48054770, 0x28036800, 0x2001d101
-	.word 0x20004770
-	.byte 0x70, 0x47
+.Lov04_020e5e0e:
+	movs r0, #2
+	bx lr
+.Lov04_020e5e12:
+	movs r0, #1
+	bx lr
+.Lov04_020e5e16:
+	ldr r0, ov04_data_020e5e2c @ =0x020d3534
+	ldr r0, [r0]
+	cmp r0, #3
+	bne .Lov04_020e5e22
+	movs r0, #1
+	bx lr
+.Lov04_020e5e22:
+	movs r0, #0
+	bx lr
 .Lov04_020e5e26:
 	ldr r0, ov04_data_020e5e30 @ =0x027e0bdc
 	ldr r0, [r0]
 	bx lr
+ov04_data_020e5e2c: @ 0x020e5e2c
 	.word 0x020d3534
 ov04_data_020e5e30: @ 0x020e5e30
 	.word 0x027e0bdc
@@ -2467,9 +2495,6 @@ ov04_func_020e5f10: @ 0x020e5f10
 ov04_func_020e5f1c: @ 0x020e5f1c
 	push {r3, r4, r5, lr}
 	ldr r0, ov04_data_020e6000 @ =0x000004bc
-
-	thumb_func_start ov04_func_020e5f20
-ov04_func_020e5f20: @ 0x020e5f20
 	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e5ffc
@@ -3286,9 +3311,6 @@ ov04_func_020e6550: @ 0x020e6550
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov04_020e6588
-
-	thumb_func_start ov04_func_020e657c
-ov04_func_020e657c: @ 0x020e657c
 	ldr r3, [r0]
 	movs r2, #6
 	ldr r1, ov04_data_020e65a0 @ =0x001fe000
@@ -4641,9 +4663,6 @@ ov04_func_020e6f2c: @ 0x020e6f2c
 	bl CutsceneScene_UpdateInput
 	cmp r0, #0
 	beq .Lov04_020e6f46
-
-	thumb_func_start ov04_func_020e6f40
-ov04_func_020e6f40: @ 0x020e6f40
 	movs r0, #0x7e
 	bl func_0203f990
 .Lov04_020e6f46:
@@ -5349,9 +5368,6 @@ ov04_func_020e7484: @ 0x020e7484
 	movs r2, #1
 	adds r3, r0, r3
 	bl CutsceneScene_UpdateInput
-
-	thumb_func_start ov04_func_020e7494
-ov04_func_020e7494: @ 0x020e7494
 	cmp r0, #0
 	beq .Lov04_020e74a4
 	ldr r0, ov04_data_020e74ac @ =0x027e0bdc
@@ -5856,9 +5872,6 @@ ov04_func_020e7840: @ 0x020e7840
 ov04_func_020e7854: @ 0x020e7854
 	push {r4, lr}
 	adds r4, r0, #0
-
-	thumb_func_start ov04_func_020e7858
-ov04_func_020e7858: @ 0x020e7858
 	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
@@ -6473,9 +6486,6 @@ ov04_func_020e7cec: @ 0x020e7cec
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
-
-	thumb_func_start ov04_func_020e7cfc
-ov04_func_020e7cfc: @ 0x020e7cfc
 	pop {r4, pc}
 	.byte 0x00, 0x00
 

@@ -3704,20 +3704,66 @@ func_02021bd4: @ 0x02021bd4
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.byte 0x36, 0x00
-	.word 0x00cc00cc, 0x00cc00cc, 0x00cc00cc, 0x00ae0018
-	.byte 0x8e, 0x00
+	.short 0x0036 @ case 0 -> .L02021c36
+	.short 0x00cc @ case 1 -> .L02021ccc
+	.short 0x00cc @ case 2 -> .L02021ccc
+	.short 0x00cc @ case 3 -> .L02021ccc
+	.short 0x00cc @ case 4 -> .L02021ccc
+	.short 0x00cc @ case 5 -> .L02021ccc
+	.short 0x00cc @ case 6 -> .L02021ccc
+	.short 0x0018 @ case 7 -> .L02021c18
+	.short 0x00ae @ case 8 -> .L02021cae
+	.short 0x008e @ case 9 -> .L02021c8e
 .L02021c12:
 	cmp r0, #0xb6
 	beq .L02021c6e
 	b .L02021ccc
-	.word 0x493e1c20, 0x800130f0, 0x493d1c20, 0x800130f2
-	.word 0x21022041, 0x4d3b0080, 0x50214e3b, 0x483be04a
-	.word 0xf01c6800, 0x2800fe8d, 0x4839d005, 0x28036800
-	.word 0x4d38d101, 0x253de001, 0x1c20012d, 0x30f04936
-	.word 0x1c208001, 0x30f2492e, 0x20418001, 0x00802101
-	.word 0x50214e2d
-	.byte 0x2e, 0xe0
+.L02021c18:
+	adds r0, r4, #0
+	ldr r1, data_02021d14 @ =0x0000074d
+	adds r0, #0xf0
+	strh r1, [r0]
+	adds r0, r4, #0
+	ldr r1, data_02021d18 @ =0x00000b9c
+	adds r0, #0xf2
+	strh r1, [r0]
+	movs r0, #0x41
+	movs r1, #2
+	lsls r0, r0, #2
+	ldr r5, data_02021d1c @ =0x000003cd
+	ldr r6, data_02021d20 @ =0x000004cd
+	str r1, [r4, r0]
+	b .L02021ccc
+.L02021c36:
+	ldr r0, data_02021d24 @ =0x027e0bd8
+	ldr r0, [r0]
+	bl func_0203e958
+	cmp r0, #0
+	beq .L02021c4e
+	ldr r0, data_02021d28 @ =0x020d3534
+	ldr r0, [r0]
+	cmp r0, #3
+	bne .L02021c4e
+	ldr r5, data_02021d2c @ =0x0000140b
+	b .L02021c52
+.L02021c4e:
+	movs r5, #0x3d
+	lsls r5, r5, #4
+.L02021c52:
+	adds r0, r4, #0
+	ldr r1, data_02021d30 @ =0x00000754
+	adds r0, #0xf0
+	strh r1, [r0]
+	adds r0, r4, #0
+	ldr r1, data_02021d18 @ =0x00000b9c
+	adds r0, #0xf2
+	strh r1, [r0]
+	movs r0, #0x41
+	movs r1, #1
+	lsls r0, r0, #2
+	ldr r6, data_02021d20 @ =0x000004cd
+	str r1, [r4, r0]
+	b .L02021ccc
 .L02021c6e:
 	adds r0, r4, #0
 	ldr r1, data_02021d34 @ =0x00000751
@@ -3735,11 +3781,39 @@ func_02021bd4: @ 0x02021bd4
 	adds r6, #0xff
 	str r1, [r4, r0]
 	b .L02021ccc
-	.byte 0x20, 0x1c
-	.word 0x30f0492a, 0x1c208001, 0x491f4d29, 0x800130f2
-	.word 0x1c2e2041, 0x00802104, 0x502136fe, 0x1c20e00e
-	.word 0x30f04924, 0x1c208001, 0x49174d23, 0x800130f2
-	.word 0x1c082105, 0x30ff1c2e, 0x5021369b
+.L02021c8e:
+	adds r0, r4, #0
+	ldr r1, data_02021d3c @ =0x00000757
+	adds r0, #0xf0
+	strh r1, [r0]
+	adds r0, r4, #0
+	ldr r5, data_02021d40 @ =0x000003cf
+	ldr r1, data_02021d18 @ =0x00000b9c
+	adds r0, #0xf2
+	strh r1, [r0]
+	movs r0, #0x41
+	adds r6, r5, #0
+	movs r1, #4
+	lsls r0, r0, #2
+	adds r6, #0xfe
+	str r1, [r4, r0]
+	b .L02021ccc
+.L02021cae:
+	adds r0, r4, #0
+	ldr r1, data_02021d44 @ =0x00000753
+	adds r0, #0xf0
+	strh r1, [r0]
+	adds r0, r4, #0
+	ldr r5, data_02021d48 @ =0x00000432
+	ldr r1, data_02021d18 @ =0x00000b9c
+	adds r0, #0xf2
+	strh r1, [r0]
+	movs r1, #5
+	adds r0, r1, #0
+	adds r6, r5, #0
+	adds r0, #0xff
+	adds r6, #0x9b
+	str r1, [r4, r0]
 .L02021ccc:
 	adds r0, r4, #0
 	adds r1, r5, #0
@@ -3773,16 +3847,33 @@ func_02021bd4: @ 0x02021bd4
 	bl Object_SetState
 	add sp, #4
 	pop {r3, r4, r5, r6, pc}
+data_02021d14: @ 0x02021d14
 	.word 0x0000074d
 data_02021d18: @ 0x02021d18
-	.word 0x00000b9c, 0x000003cd
+	.word 0x00000b9c
+data_02021d1c: @ 0x02021d1c
+	.word 0x000003cd
 data_02021d20: @ 0x02021d20
-	.word 0x000004cd, 0x027e0bd8, 0x020d3534, 0x0000140b
+	.word 0x000004cd
+data_02021d24: @ 0x02021d24
+	.word 0x027e0bd8
+data_02021d28: @ 0x02021d28
+	.word 0x020d3534
+data_02021d2c: @ 0x02021d2c
+	.word 0x0000140b
+data_02021d30: @ 0x02021d30
 	.word 0x00000754
 data_02021d34: @ 0x02021d34
 	.word 0x00000751
 data_02021d38: @ 0x02021d38
-	.word 0x000003ce, 0x00000757, 0x000003cf, 0x00000753
+	.word 0x000003ce
+data_02021d3c: @ 0x02021d3c
+	.word 0x00000757
+data_02021d40: @ 0x02021d40
+	.word 0x000003cf
+data_02021d44: @ 0x02021d44
+	.word 0x00000753
+data_02021d48: @ 0x02021d48
 	.word 0x00000432
 data_02021d4c: @ 0x02021d4c
 	.word data_02097af8

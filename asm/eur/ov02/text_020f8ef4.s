@@ -482,9 +482,6 @@ ov02_func_020f9210: @ 0x020f9210
 	ldr r6, [r6, #0x34]
 	movs r2, #1
 	ldr r7, ov02_data_020f93dc @ =0x02103894
-
-	thumb_func_start ov02_func_020f929c
-ov02_func_020f929c: @ 0x020f929c
 	cmp r0, r6
 	bne .Lov02_020f92b2
 	ldr r1, [r1, #4]
@@ -521,9 +518,6 @@ ov02_func_020f929c: @ 0x020f929c
 	adds r6, r4, #0
 	muls r6, r0, r6
 	ldr r1, [sp, #8]
-
-	thumb_func_start ov02_func_020f92d8
-ov02_func_020f92d8: @ 0x020f92d8
 	add r0, sp, #0x10
 	adds r1, r1, r6
 	blx VEC_DistanceSq
@@ -540,9 +534,6 @@ ov02_func_020f92d8: @ 0x020f92d8
 	lsrs r0, r0, #0x1f
 	beq .Lov02_020f92c4
 	movs r1, #0
-
-	thumb_func_start ov02_func_020f92f8
-ov02_func_020f92f8: @ 0x020f92f8
 	ldr r0, [sp, #0xc]
 	mvns r1, r1
 	cmp r0, r1

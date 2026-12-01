@@ -9,50 +9,50 @@
  },
  "arm9": {
   "bytes": 680600,
-  "code_bytes": 545106,
-  "functions": 5869,
+  "code_bytes": 549152,
+  "functions": 5871,
   "named": 474,
   "raw_insns": 0
  },
  "ov00": {
   "bytes": 94528,
-  "code_bytes": 76994,
-  "functions": 526,
+  "code_bytes": 77058,
+  "functions": 489,
   "named": 0,
   "raw_insns": 0
  },
  "ov01": {
   "bytes": 85920,
-  "code_bytes": 73926,
-  "functions": 589,
+  "code_bytes": 73934,
+  "functions": 536,
   "named": 0,
   "raw_insns": 0
  },
  "ov02": {
   "bytes": 126176,
   "code_bytes": 105526,
-  "functions": 703,
+  "functions": 664,
   "named": 7,
   "raw_insns": 0
  },
  "ov03": {
   "bytes": 59008,
-  "code_bytes": 50426,
-  "functions": 516,
+  "code_bytes": 50852,
+  "functions": 511,
   "named": 0,
   "raw_insns": 0
  },
  "ov04": {
   "bytes": 30976,
-  "code_bytes": 19660,
-  "functions": 373,
+  "code_bytes": 19666,
+  "functions": 359,
   "named": 5,
   "raw_insns": 0
  },
  "ov05": {
   "bytes": 273888,
-  "code_bytes": 208838,
-  "functions": 2092,
+  "code_bytes": 209318,
+  "functions": 2090,
   "named": 84,
   "raw_insns": 0
  },

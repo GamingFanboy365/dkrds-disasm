@@ -921,7 +921,7 @@ func_0200c760: @ 0x0200c760
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	add pc, r0
-	.byte 0x42, 0x00
+	.short 0x0042 @ case 0 -> .L0200c7f6
 	.word 0x00420042, 0x00420042, 0x00420042, 0x00420018
 	.byte 0x3e, 0x00
 .L0200c7c6:

@@ -2080,7 +2080,13 @@ ov01_func_020e71b0: @ 0x020e71b0
 	bl Object_Destroy
 .Lov01_020e720a:
 	pop {r4, pc}
-	.word 0x47184b00, Object_Destroy
+
+	thumb_func_start ov01_func_020e720c
+ov01_func_020e720c: @ 0x020e720c
+	ldr r3, ov01_data_020e7210 @ =0x0200e589
+	bx r3
+ov01_data_020e7210: @ 0x020e7210
+	.word Object_Destroy
 
 	thumb_func_start ov01_func_020e7214
 ov01_func_020e7214: @ 0x020e7214
@@ -2191,9 +2197,6 @@ ov01_func_020e728c: @ 0x020e728c
 	asrs r0, r0, #1
 	subs r0, r1, r0
 	str r0, [sp]
-
-	thumb_func_start ov01_func_020e72f0
-ov01_func_020e72f0: @ 0x020e72f0
 	ldr r0, [r4, #0x28]
 	movs r1, #0x60
 	str r0, [sp, #4]
@@ -2226,9 +2229,6 @@ ov01_data_020e732c: @ 0x020e732c
 ov01_func_020e7330: @ 0x020e7330
 	adds r1, r0, #0
 	ldr r2, [r0, #0x24]
-
-	thumb_func_start ov01_func_020e7334
-ov01_func_020e7334: @ 0x020e7334
 	adds r1, #0xb0
 	str r2, [r1]
 	movs r1, #1
@@ -3393,16 +3393,14 @@ ov01_func_020e7c14: @ 0x020e7c14
 	movs r7, #1
 .Lov01_020e7c64:
 	cmp r6, #1
-	bne ov01_func_020e7c74
+	bne .Lov01_020e7c74
 	movs r0, #5
 	ldr r1, [r5, #0x3c]
 	lsls r0, r0, #0xc
 	subs r0, r1, r0
 	str r0, [r5, #0x3c]
 	b .Lov01_020e7c82
-
-	thumb_func_start ov01_func_020e7c74
-ov01_func_020e7c74: @ 0x020e7c74
+.Lov01_020e7c74:
 	cmp r6, #2
 	bne .Lov01_020e7c82
 	movs r0, #5
@@ -5841,9 +5839,6 @@ ov01_func_020e8ea4: @ 0x020e8ea4
 	ldr r2, [sp]
 	adds r0, #0x54
 	bl func_02043a14
-
-	thumb_func_start ov01_func_020e8ee4
-ov01_func_020e8ee4: @ 0x020e8ee4
 	bl Touch_IsDown
 	cmp r0, #0
 	beq .Lov01_020e8ef0
@@ -6963,9 +6958,6 @@ ov01_func_020e9758: @ 0x020e9758
 	ldr r0, ov01_data_020e97c4 @ =0x020f6630
 	lsls r1, r1, #2
 	str r0, [r4, #0x48]
-
-	thumb_func_start ov01_func_020e9768
-ov01_func_020e9768: @ 0x020e9768
 	ldr r0, ov01_data_020e97c8 @ =0x027e0c48
 	adds r1, r4, r1
 	bl Input_HasHandler
@@ -6973,9 +6965,6 @@ ov01_func_020e9768: @ 0x020e9768
 	beq .Lov01_020e9780
 	movs r1, #0xf7
 	lsls r1, r1, #2
-
-	thumb_func_start ov01_func_020e9778
-ov01_func_020e9778: @ 0x020e9778
 	ldr r0, ov01_data_020e97c8 @ =0x027e0c48
 	adds r1, r4, r1
 	bl Input_RemoveHandler
@@ -8054,7 +8043,12 @@ ov01_func_020e9fb8: @ 0x020e9fb8
 	pop {r3, r4, pc}
 	.byte 0xc0, 0x46
 ov01_data_020ea008: @ 0x020ea008
-	.word 0x000008a4, 0x00004770
+	.word 0x000008a4
+
+	thumb_func_start ov01_func_020ea00c
+ov01_func_020ea00c: @ 0x020ea00c
+	bx lr
+	.byte 0x00, 0x00
 
 	thumb_func_start ov01_func_020ea010
 ov01_func_020ea010: @ 0x020ea010

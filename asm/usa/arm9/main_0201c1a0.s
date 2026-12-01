@@ -1567,11 +1567,35 @@ func_0201ccdc: @ 0x0201ccdc
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
 	add pc, r1
-	.byte 0x8a, 0x00
-	.word 0xff92008a, 0x008a008a, 0xff92008a, 0x008a008a
-	.word 0x008a008a, 0x008a008a, 0xff92008a, 0xff92ff92
-	.word 0xff92ff92, 0xff92ff92, 0xff92ff92, 0xff92ff92
-	.word 0x008eff92, 0x0092ff92
+	.short 0x008a @ case 0 -> .L0201ce0a
+	.short 0x008a @ case 1 -> .L0201ce0a
+	.short 0xff92 @ case 2 -> .L0201cd12
+	.short 0x008a @ case 3 -> .L0201ce0a
+	.short 0x008a @ case 4 -> .L0201ce0a
+	.short 0x008a @ case 5 -> .L0201ce0a
+	.short 0xff92 @ case 6 -> .L0201cd12
+	.short 0x008a @ case 7 -> .L0201ce0a
+	.short 0x008a @ case 8 -> .L0201ce0a
+	.short 0x008a @ case 9 -> .L0201ce0a
+	.short 0x008a @ case 10 -> .L0201ce0a
+	.short 0x008a @ case 11 -> .L0201ce0a
+	.short 0x008a @ case 12 -> .L0201ce0a
+	.short 0x008a @ case 13 -> .L0201ce0a
+	.short 0xff92 @ case 14 -> .L0201cd12
+	.short 0xff92 @ case 15 -> .L0201cd12
+	.short 0xff92 @ case 16 -> .L0201cd12
+	.short 0xff92 @ case 17 -> .L0201cd12
+	.short 0xff92 @ case 18 -> .L0201cd12
+	.short 0xff92 @ case 19 -> .L0201cd12
+	.short 0xff92 @ case 20 -> .L0201cd12
+	.short 0xff92 @ case 21 -> .L0201cd12
+	.short 0xff92 @ case 22 -> .L0201cd12
+	.short 0xff92 @ case 23 -> .L0201cd12
+	.short 0xff92 @ case 24 -> .L0201cd12
+	.short 0xff92 @ case 25 -> .L0201cd12
+	.short 0x008e @ case 26 -> .L0201ce0e
+	.short 0xff92 @ case 27 -> .L0201cd12
+	.short 0x0092 @ case 28 -> .L0201ce12
 .L0201cdb8:
 	cmp r0, #0xfc
 	b .L0201cd12
@@ -1620,7 +1644,9 @@ func_0201ccdc: @ 0x0201ccdc
 .L0201ce0a:
 	adds3 r4, r4, 1
 	b .L0201cd12
-	.byte 0xa4, 0x1c, 0x7f, 0xe7
+.L0201ce0e:
+	adds3 r4, r4, 2
+	b .L0201cd12
 .L0201ce12:
 	adds3 r4, r4, 2
 	b .L0201cd12

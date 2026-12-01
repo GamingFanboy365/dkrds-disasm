@@ -1,5 +1,4 @@
 ov04_func_020e2200 0x020e2200 thumb
-ov04_func_020e2204 0x020e2204 thumb
 ov04_func_020e2550 0x020e2550 thumb
 ov04_func_020e2564 0x020e2564 thumb
 ov04_func_020e2584 0x020e2584 thumb
@@ -12,8 +11,6 @@ ov04_func_020e2dec 0x020e2dec thumb
 ov04_func_020e2df0 0x020e2df0 thumb
 ov04_func_020e2df4 0x020e2df4 thumb
 ov04_func_020e2df8 0x020e2df8 thumb
-ov04_func_020e2ef8 0x020e2ef8 thumb
-ov04_func_020e2f04 0x020e2f04 thumb
 CutsceneScene_SetupSubScreen 0x020e2f40 thumb
 ov04_func_020e2fb4 0x020e2fb4 thumb
 ov04_func_020e2fd4 0x020e2fd4 thumb
@@ -26,10 +23,7 @@ ov04_func_020e3130 0x020e3130 thumb
 ov04_func_020e3148 0x020e3148 thumb
 ov04_func_020e318c 0x020e318c thumb
 ov04_func_020e31a0 0x020e31a0 thumb
-ov04_func_020e32b4 0x020e32b4 thumb
-ov04_func_020e32e4 0x020e32e4 thumb
 ov04_func_020e344c 0x020e344c thumb
-ov04_func_020e34b4 0x020e34b4 thumb
 ov04_func_020e34f0 0x020e34f0 thumb
 ov04_func_020e3528 0x020e3528 thumb
 ov04_func_020e359c 0x020e359c thumb
@@ -38,7 +32,6 @@ ov04_func_020e35d8 0x020e35d8 thumb
 ov04_func_020e36d8 0x020e36d8 thumb
 ov04_func_020e3724 0x020e3724 thumb
 ov04_func_020e3c0c 0x020e3c0c thumb
-ov04_func_020e3c34 0x020e3c34 thumb
 ov04_func_020e3c68 0x020e3c68 thumb
 ov04_func_020e3cb0 0x020e3cb0 thumb
 ov04_func_020e3cbc 0x020e3cbc thumb
@@ -123,7 +116,6 @@ ov04_func_020e4a64 0x020e4a64 thumb
 ov04_func_020e4a70 0x020e4a70 thumb
 ov04_func_020e4a84 0x020e4a84 thumb
 ov04_func_020e4a90 0x020e4a90 thumb
-ov04_func_020e4af8 0x020e4af8 thumb
 ov04_func_020e4b40 0x020e4b40 thumb
 ov04_func_020e4b6c 0x020e4b6c thumb
 ov04_func_020e4b78 0x020e4b78 thumb
@@ -134,14 +126,12 @@ ov04_func_020e4c9c 0x020e4c9c thumb
 ov04_func_020e4ca8 0x020e4ca8 thumb
 ov04_func_020e4cbc 0x020e4cbc thumb
 ov04_func_020e4cc8 0x020e4cc8 thumb
-ov04_func_020e4d20 0x020e4d20 thumb
 ov04_func_020e4d80 0x020e4d80 thumb
 ov04_func_020e4de4 0x020e4de4 thumb
 ov04_func_020e4df0 0x020e4df0 thumb
 ov04_func_020e4e04 0x020e4e04 thumb
 ov04_func_020e4e10 0x020e4e10 thumb
 ov04_func_020e4ec4 0x020e4ec4 thumb
-ov04_func_020e4ed0 0x020e4ed0 thumb
 ov04_func_020e4ef0 0x020e4ef0 thumb
 ov04_func_020e4efc 0x020e4efc thumb
 ov04_func_020e4f10 0x020e4f10 thumb
@@ -161,7 +151,6 @@ ov04_func_020e526c 0x020e526c thumb
 ov04_func_020e5278 0x020e5278 thumb
 ov04_func_020e528c 0x020e528c thumb
 ov04_func_020e5298 0x020e5298 thumb
-ov04_func_020e5308 0x020e5308 thumb
 ov04_func_020e5348 0x020e5348 thumb
 ov04_func_020e539c 0x020e539c thumb
 ov04_func_020e53a8 0x020e53a8 thumb
@@ -183,12 +172,10 @@ ov04_func_020e5624 0x020e5624 thumb
 ov04_func_020e5638 0x020e5638 thumb
 ov04_func_020e5644 0x020e5644 thumb
 ov04_func_020e569c 0x020e569c thumb
-ov04_func_020e56b4 0x020e56b4 thumb
 ov04_func_020e56cc 0x020e56cc thumb
 ov04_func_020e56d8 0x020e56d8 thumb
 ov04_func_020e56ec 0x020e56ec thumb
 ov04_func_020e56f8 0x020e56f8 thumb
-ov04_func_020e5730 0x020e5730 thumb
 ov04_func_020e5750 0x020e5750 thumb
 ov04_func_020e5780 0x020e5780 thumb
 ov04_func_020e578c 0x020e578c thumb
@@ -279,7 +266,6 @@ ov04_func_020e6ea8 0x020e6ea8 thumb
 ov04_func_020e6eb4 0x020e6eb4 thumb
 ov04_func_020e6f04 0x020e6f04 thumb
 ov04_func_020e6f2c 0x020e6f2c thumb
-ov04_func_020e6f30 0x020e6f30 thumb
 ov04_func_020e6f38 0x020e6f38 thumb
 ov04_func_020e6f4c 0x020e6f4c thumb
 ov04_func_020e6f58 0x020e6f58 thumb

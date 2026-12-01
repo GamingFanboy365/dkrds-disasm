@@ -6610,7 +6610,7 @@ ov05_func_0211957c: @ 0x0211957c
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	add pc, r0
-	.byte 0x22, 0x00
+	.short 0x0022 @ case 0 -> .Lov05_0211963e
 	.word 0x004a002a, 0x003a0032
 	.byte 0x42, 0x00
 .Lov05_02119626:
@@ -6628,6 +6628,7 @@ ov05_func_0211957c: @ 0x0211957c
 .Lov05_0211963a:
 	cmp r2, #0x31
 	bne .Lov05_02119666
+.Lov05_0211963e:
 	movs r2, #0x31
 	ldr r0, ov05_data_02119814 @ =0x00000121
 	strb r2, [r1, r0]
@@ -6678,7 +6679,7 @@ ov05_func_0211957c: @ 0x0211957c
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	add pc, r0
-	.byte 0x68, 0x00
+	.short 0x0068 @ case 0 -> .Lov05_02119700
 	.word 0x00680068, 0x00680068, 0x00400068, 0x00680048
 	.word 0x00580050
 	.byte 0x60, 0x00
@@ -6757,7 +6758,9 @@ ov05_func_0211957c: @ 0x0211957c
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	add pc, r0
-	.word 0x002a0022, 0x0032004a, 0x0042003a
+	.short 0x0022 @ case 0 -> .Lov05_02119754
+	.byte 0x2a, 0x00
+	.word 0x0032004a, 0x0042003a
 .Lov05_0211973c:
 	cmp r2, #0x24
 	beq .Lov05_0211975c
@@ -6773,6 +6776,7 @@ ov05_func_0211957c: @ 0x0211957c
 .Lov05_02119750:
 	cmp r2, #0x31
 	bne .Lov05_0211977c
+.Lov05_02119754:
 	movs r2, #0
 	ldr r0, ov05_data_02119814 @ =0x00000121
 	strb r2, [r1, r0]
@@ -6823,8 +6827,10 @@ ov05_func_0211957c: @ 0x0211957c
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	add pc, r0
-	.word 0x00820082, 0x00820082, 0x00820082, 0x00480040
-	.word 0x00500082, 0x00720058
+	.short 0x0082 @ case 0 -> .Lov05_02119830
+	.byte 0x82, 0x00
+	.word 0x00820082, 0x00820082, 0x00480040, 0x00500082
+	.word 0x00720058
 .Lov05_021197c4:
 	cmp r2, #0x22
 	beq .Lov05_02119820

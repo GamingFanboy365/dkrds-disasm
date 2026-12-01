@@ -5,9 +5,6 @@
 ov01_func_020e4b20: @ 0x020e4b20
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
-
-	thumb_func_start ov01_func_020e4b24
-ov01_func_020e4b24: @ 0x020e4b24
 	adds r4, r0, #0
 	bl func_0204175c
 	ldr r0, ov01_data_020e4ec0 @ =0x020f8a54
@@ -1559,9 +1556,6 @@ ov01_func_020e5830: @ 0x020e5830
 	cmp r0, #0
 	beq .Lov01_020e585a
 	movs r6, #0xbe
-
-	thumb_func_start ov01_func_020e5848
-ov01_func_020e5848: @ 0x020e5848
 	lsls r6, r6, #2
 .Lov01_020e584a:
 	ldr r1, [r0, #0x14]
@@ -1882,9 +1876,6 @@ ov01_func_020e5a98: @ 0x020e5a98
 	beq .Lov01_020e5ad4
 	cmp r4, #0x7d
 	beq .Lov01_020e5ad4
-
-	thumb_func_start ov01_func_020e5ad0
-ov01_func_020e5ad0: @ 0x020e5ad0
 	cmp r4, #0x88
 	bne .Lov01_020e5b50
 .Lov01_020e5ad4:
@@ -2040,9 +2031,6 @@ ov01_func_020e5b6c: @ 0x020e5b6c
 	ldr r1, ov01_data_020e5c44 @ =0x020d3ba8
 	movs r0, #1
 	str r0, [r1, #0x2c]
-
-	thumb_func_start ov01_func_020e5c04
-ov01_func_020e5c04: @ 0x020e5c04
 	adds r0, r5, #0
 	movs r2, #0
 	adds r0, #0xa4
@@ -2050,9 +2038,6 @@ ov01_func_020e5c04: @ 0x020e5c04
 	bl func_0200ee64
 	ldr r1, ov01_data_020e5c4c @ =0x027e0c48
 	adds r4, r0, #0
-
-	thumb_func_start ov01_func_020e5c14
-ov01_func_020e5c14: @ 0x020e5c14
 	str r4, [r1]
 	ldr r1, [r0]
 	ldr r1, [r1, #0x50]
@@ -2482,9 +2467,6 @@ ov01_func_020e5e24: @ 0x020e5e24
 	adds r0, r4, #0
 	movs r2, #0
 	bl AssetDeps_Add
-
-	thumb_func_start ov01_func_020e5f20
-ov01_func_020e5f20: @ 0x020e5f20
 	ldr r1, ov01_data_020e60d8 @ =0x0000071c
 	adds r0, r4, #0
 	movs r2, #0
@@ -3569,9 +3551,6 @@ ov01_func_020e673c: @ 0x020e673c
 	movs r0, #0x97
 	mvns r6, r6
 	lsls r0, r0, #2
-
-	thumb_func_start ov01_func_020e6750
-ov01_func_020e6750: @ 0x020e6750
 	str r6, [r4, r0]
 	ldr r0, ov01_data_020e6a7c @ =0x027e0bc8
 	movs r7, #0
@@ -3594,9 +3573,6 @@ ov01_func_020e6750: @ 0x020e6750
 	adds r1, r5, #0
 	bl func_0201f118
 	movs r1, #0
-
-	thumb_func_start ov01_func_020e6780
-ov01_func_020e6780: @ 0x020e6780
 	ldrsh r1, [r0, r1]
 	cmp r1, #0x65
 	beq .Lov01_020e678c
@@ -4663,9 +4639,6 @@ ov01_func_020e6ed0: @ 0x020e6ed0
 	ldr r0, [sp, #0xc]
 	lsls r1, r1, #0xa
 	lsls r2, r2, #0xe
-
-	thumb_func_start ov01_func_020e6f40
-ov01_func_020e6f40: @ 0x020e6f40
 	bl func_0201995c
 	b .Lov01_020e6f7c
 .Lov01_020e6f46:
@@ -5327,15 +5300,26 @@ ov01_func_020e7338: @ 0x020e7338
 	bhi .Lov01_020e74b4
 	adds r0, r0, r0
 	add r0, pc
-
-	thumb_func_start ov01_func_020e7494
-ov01_func_020e7494: @ 0x020e7494
 	ldrh r0, [r0, #6]
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	add pc, r0
-	.word 0x00080016, 0x0010000c, 0x21010014, 0x2102e004
-	.word 0x2103e002, 0x2104e000
+	.short 0x0016 @ case 0 -> .Lov01_020e74b4
+	.short 0x0008 @ case 1 -> .Lov01_020e74a6
+	.short 0x000c @ case 2 -> .Lov01_020e74aa
+	.short 0x0010 @ case 3 -> .Lov01_020e74ae
+	.short 0x0014 @ case 4 -> .Lov01_020e74b2
+.Lov01_020e74a6:
+	movs r1, #1
+	b .Lov01_020e74b4
+.Lov01_020e74aa:
+	movs r1, #2
+	b .Lov01_020e74b4
+.Lov01_020e74ae:
+	movs r1, #3
+	b .Lov01_020e74b4
+.Lov01_020e74b2:
+	movs r1, #4
 .Lov01_020e74b4:
 	cmp r1, #0
 	beq .Lov01_020e74d8
@@ -5602,9 +5586,6 @@ ov01_func_020e7690: @ 0x020e7690
 	bl Sound_PlaySE
 	movs r1, #0x99
 	lsls r1, r1, #2
-
-	thumb_func_start ov01_func_020e76bc
-ov01_func_020e76bc: @ 0x020e76bc
 	str r0, [r4, r1]
 .Lov01_020e76be:
 	movs r0, #0x8f
@@ -5831,9 +5812,6 @@ ov01_func_020e7850: @ 0x020e7850
 	adds r1, r0, #0
 	ldr r0, ov01_data_020e7864 @ =0x027e0ba4
 	ldr r1, [r1, #0x10]
-
-	thumb_func_start ov01_func_020e7858
-ov01_func_020e7858: @ 0x020e7858
 	ldr r0, [r0]
 	bl func_0200efac
 	bl ov01_func_020e7690
@@ -6885,9 +6863,6 @@ ov01_func_020e7e44: @ 0x020e7e44
 	ldr r0, [r0]
 	ldr r1, [r0]
 	ldr r1, [r1, #0x10]
-
-	thumb_func_start ov01_func_020e803c
-ov01_func_020e803c: @ 0x020e803c
 	blx r1
 	adds r1, r5, #0
 	adds r1, #0xd4
@@ -6952,9 +6927,6 @@ ov01_func_020e803c: @ 0x020e803c
 	adds r2, #0x98
 	ldr r3, [r0]
 	ldr r2, [r2]
-
-	thumb_func_start ov01_func_020e80b8
-ov01_func_020e80b8: @ 0x020e80b8
 	movs r1, #0xf
 	ldr r3, [r3, #0xc]
 	lsls r1, r1, #0x10

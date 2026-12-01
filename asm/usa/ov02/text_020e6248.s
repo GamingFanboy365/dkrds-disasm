@@ -1687,9 +1687,6 @@ ov02_data_020e6de0: @ 0x020e6de0
 .Lov02_020e6f2c:
 	ldr r3, [sp, #0x10]
 	cmp r3, #0
-
-	thumb_func_start ov02_func_020e6f30
-ov02_func_020e6f30: @ 0x020e6f30
 	beq .Lov02_020e6f42
 	ldr r3, ov02_data_020e6fd4 @ =0x020d0cbc
 	ldr r0, [r3, r0]
@@ -2158,9 +2155,6 @@ ov02_func_020e7064: @ 0x020e7064
 	movs r0, #0x4b
 	movs r1, #0xe
 	lsls r0, r0, #4
-
-	thumb_func_start ov02_func_020e72f0
-ov02_func_020e72f0: @ 0x020e72f0
 	str r1, [r5, r0]
 	ldr r0, ov02_data_020e73f0 @ =0x00000621
 	movs r6, #1
@@ -2194,9 +2188,6 @@ ov02_func_020e72f0: @ 0x020e72f0
 	bl ov02_func_020e9d48
 	movs r0, #0x4b
 	movs r1, #0x10
-
-	thumb_func_start ov02_func_020e7334
-ov02_func_020e7334: @ 0x020e7334
 	lsls r0, r0, #4
 	str r1, [r5, r0]
 	bl func_02046bd8
@@ -2233,9 +2224,6 @@ ov02_func_020e7334: @ 0x020e7334
 .Lov02_020e7378:
 	movs r2, #1
 	str r2, [sp, #0x18]
-
-	thumb_func_start ov02_func_020e737c
-ov02_func_020e737c: @ 0x020e737c
 	subs r1, #0xb4
 	movs r7, #0xea
 	ldr r2, [sp, #0x18]
@@ -3366,9 +3354,6 @@ ov02_func_020e7c64: @ 0x020e7c64
 	ldr r1, [r1]
 	ldr r4, ov02_data_020e7cfc @ =0x020ff6e4
 	movs r2, #0x2c
-
-	thumb_func_start ov02_func_020e7c74
-ov02_func_020e7c74: @ 0x020e7c74
 	b .Lov02_020e7c84
 .Lov02_020e7c76:
 	adds r3, r0, #0
@@ -5732,9 +5717,6 @@ ov02_func_020e8d8c: @ 0x020e8d8c
 	strb r1, [r4, r0]
 .Lov02_020e8ee2:
 	adds r0, r4, #0
-
-	thumb_func_start ov02_func_020e8ee4
-ov02_func_020e8ee4: @ 0x020e8ee4
 	add r1, sp, #4
 	add r2, sp, #0
 	bl func_02045188
@@ -6860,9 +6842,6 @@ ov02_func_020e9540: @ 0x020e9540
 	cmp r0, #0
 	beq .Lov02_020e9786
 	ldr r0, ov02_data_020e98b8 @ =0x020d0c9c
-
-	thumb_func_start ov02_func_020e9768
-ov02_func_020e9768: @ 0x020e9768
 	lsls r1, r7, #2
 	ldr r1, [r0, r1]
 	movs r0, #0
@@ -6870,9 +6849,6 @@ ov02_func_020e9768: @ 0x020e9768
 	cmp r1, r0
 	bne .Lov02_020e977c
 	bl Net_GetLocalPlayerId
-
-	thumb_func_start ov02_func_020e9778
-ov02_func_020e9778: @ 0x020e9778
 	cmp r7, r0
 	bne .Lov02_020e97a0
 .Lov02_020e977c:

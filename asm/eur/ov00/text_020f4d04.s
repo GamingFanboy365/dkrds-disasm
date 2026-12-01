@@ -1252,9 +1252,17 @@ ov00_func_020f565c: @ 0x020f565c
 	lsls r2, r2, #0x10
 	asrs r2, r2, #0x10
 	add pc, r2
-	.word 0x007600aa, 0x00c400c4, 0x00c400c4, 0x0044005e
-	.word 0x00aa00c4
-	.byte 0xaa, 0x00
+	.short 0x00aa @ case 0 -> .Lov00_020f5740
+	.short 0x0076 @ case 1 -> .Lov00_020f570c
+	.short 0x00c4 @ case 2 -> .Lov00_020f575a
+	.short 0x00c4 @ case 3 -> .Lov00_020f575a
+	.short 0x00c4 @ case 4 -> .Lov00_020f575a
+	.short 0x00c4 @ case 5 -> .Lov00_020f575a
+	.short 0x005e @ case 6 -> .Lov00_020f56f4
+	.short 0x0044 @ case 7 -> .Lov00_020f56da
+	.short 0x00c4 @ case 8 -> .Lov00_020f575a
+	.short 0x00aa @ case 9 -> .Lov00_020f5740
+	.short 0x00aa @ case 10 -> .Lov00_020f5740
 .Lov00_020f56aa:
 	cmp r1, #0x3f
 	beq .Lov00_020f56da
@@ -1297,9 +1305,30 @@ ov00_func_020f565c: @ 0x020f565c
 	lsls r1, r1, #4
 	str r0, [r4, r1]
 	b .Lov00_020f575a
-	.word 0x02892102, 0x38ec5021, 0x49315820, 0xed14f77b
-	.word 0x01092132, 0xe0265060, 0x5021492e, 0x210238ec
-	.word 0x02895820, 0xed08f77b, 0x01092132, 0xe01a5060
+.Lov00_020f56f4:
+	movs r1, #2
+	lsls r1, r1, #0xa
+	str r1, [r4, r0]
+	subs r0, #0xec
+	ldr r0, [r4, r0]
+	ldr r1, ov00_data_020f57c4 @ =0x0000099a
+	blx FX_Mul
+	movs r1, #0x32
+	lsls r1, r1, #4
+	str r0, [r4, r1]
+	b .Lov00_020f575a
+.Lov00_020f570c:
+	ldr r1, ov00_data_020f57c8 @ =0x00000b33
+	str r1, [r4, r0]
+	subs r0, #0xec
+	movs r1, #2
+	ldr r0, [r4, r0]
+	lsls r1, r1, #0xa
+	blx FX_Mul
+	movs r1, #0x32
+	lsls r1, r1, #4
+	str r0, [r4, r1]
+	b .Lov00_020f575a
 .Lov00_020f5724:
 	movs r1, #1
 	movs r0, #0xc7
@@ -1373,7 +1402,9 @@ ov00_func_020f565c: @ 0x020f565c
 	bl Object_SetState
 	pop {r4, pc}
 ov00_data_020f57c0: @ 0x020f57c0
-	.word 0x00000ccd, 0x0000099a
+	.word 0x00000ccd
+ov00_data_020f57c4: @ 0x020f57c4
+	.word 0x0000099a
 ov00_data_020f57c8: @ 0x020f57c8
 	.word 0x00000b33
 ov00_data_020f57cc: @ 0x020f57cc
@@ -7785,9 +7816,6 @@ ov00_data_020f8684: @ 0x020f8684
 	adds r4, r0, #3
 	ldr r0, [sp, #0x78]
 	ldr r1, [sp, #0x40]
-
-	thumb_func_start ov00_func_020f87f4
-ov00_func_020f87f4: @ 0x020f87f4
 	bics r4, r0
 	ldr r0, [r5, #0x14]
 	ldr r2, [sp, #0x24]

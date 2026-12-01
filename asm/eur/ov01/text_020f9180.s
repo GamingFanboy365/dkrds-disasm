@@ -11,9 +11,6 @@ ov01_func_020f9180: @ 0x020f9180
 	movs r0, r0
 	movs r0, r0
 	movs r0, r0
-
-	thumb_func_start ov01_func_020f9190
-ov01_func_020f9190: @ 0x020f9190
 	ldm r2, {r0, r2, r3, r4, r5}
 	lsls r6, r1, #8
 	ldm r3!, {r0, r4}

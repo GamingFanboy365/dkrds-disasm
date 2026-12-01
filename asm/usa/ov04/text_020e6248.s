@@ -1710,9 +1710,6 @@ ov04_data_020e6f28: @ 0x020e6f28
 ov04_func_020e6f2c: @ 0x020e6f2c
 	push {r4, lr}
 	adds r4, r0, #0
-
-	thumb_func_start ov04_func_020e6f30
-ov04_func_020e6f30: @ 0x020e6f30
 	bl CutsceneScene_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}

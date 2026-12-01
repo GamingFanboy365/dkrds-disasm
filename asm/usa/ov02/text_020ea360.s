@@ -709,9 +709,6 @@ ov02_func_020ea830: @ 0x020ea830
 	movs r3, #0x6b
 	lsls r3, r3, #2
 	ldr r3, [r4, r3]
-
-	thumb_func_start ov02_func_020ea88c
-ov02_func_020ea88c: @ 0x020ea88c
 	adds r0, r4, #0
 	adds r0, #0x78
 	movs r1, #1
@@ -969,9 +966,6 @@ ov02_func_020ea974: @ 0x020ea974
 	blx _ll_mul
 	ldr r2, ov02_data_020eab6c @ =0x027e0c10
 	ldr r3, [r2, #0x10]
-
-	thumb_func_start ov02_func_020eaa80
-ov02_func_020eaa80: @ 0x020eaa80
 	ldr r4, [r2, #0x14]
 	adds r0, r3, r0
 	adcs r4, r1
@@ -1356,9 +1350,6 @@ ov02_func_020ead44: @ 0x020ead44
 	bl ModelInstance_Release
 	adds r0, r4, #0
 	bl Object_Dtor
-
-	thumb_func_start ov02_func_020ead74
-ov02_func_020ead74: @ 0x020ead74
 	adds r0, r4, #0
 	pop {r4, pc}
 ov02_data_020ead78: @ 0x020ead78
@@ -6745,9 +6736,6 @@ ov02_func_020ed624: @ 0x020ed624
 	beq .Lov02_020ed7be
 	bl ov02_func_020e5700
 	ldr r0, ov02_data_020ed97c @ =0x00004918
-
-	thumb_func_start ov02_func_020ed7ac
-ov02_func_020ed7ac: @ 0x020ed7ac
 	ldr r0, [r4, r0]
 	adds r1, r0, #0
 	adds r1, #0xd0
@@ -7717,9 +7705,6 @@ ov02_data_020edd24: @ 0x020edd24
 	bne ov02_func_020edfa0
 	ldr r0, ov02_data_020edfc4 @ =0x027e0bbc
 	movs r1, #0
-
-	thumb_func_start ov02_func_020edf44
-ov02_func_020edf44: @ 0x020edf44
 	ldr r0, [r0]
 	bl func_0200d420
 	cmp r0, #0
@@ -7856,9 +7841,6 @@ ov02_func_020edfe4: @ 0x020edfe4
 	adds r2, r0, #0
 	ldr r0, ov02_data_020ee198 @ =0x027e0bb0
 	movs r1, #0x22
-
-	thumb_func_start ov02_func_020ee058
-ov02_func_020ee058: @ 0x020ee058
 	movs r3, #0x26
 	ldrsh r2, [r2, r3]
 	ldrsh r1, [r6, r1]
