@@ -269,12 +269,12 @@ ov02_func_02101498: @ 0x02101498
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov02_021014b4
-	bl func_0201dff4
+	bl Sound_IsPlaying
 	cmp r0, #0
 	beq .Lov02_021014b4
 	ldr r0, ov02_data_021014bc @ =0x0000053c
 	ldr r0, [r4, r0]
-	bl func_0201e054
+	bl Sound_Stop
 .Lov02_021014b4:
 	ldr r0, ov02_data_021014bc @ =0x0000053c
 	movs r1, #0

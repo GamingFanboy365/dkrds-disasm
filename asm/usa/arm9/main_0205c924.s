@@ -3231,13 +3231,13 @@ func_0205e18c: @ 0x0205e18c
 	movs r0, #0xc3
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_0201dcc8
+	bl Sound_IsPlaying
 	cmp r0, #0
 	beq .L0205e22c
 	movs r0, #0xc3
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_0201dd28
+	bl Sound_Stop
 	movs r0, #0xc3
 	movs r1, #0
 	lsls r0, r0, #2

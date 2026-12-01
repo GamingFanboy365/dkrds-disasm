@@ -2399,7 +2399,7 @@ func_02049c48: @ 0x02049c48
 	ldr r0, data_02049fe4 @ =0x027e0c28
 	adds r1, r5, #4
 	movs r2, #7
-	bl func_02018538
+	bl Input_AddHandler
 	ldrh r0, [r4, #0x34]
 	str r0, [r5, #0x7c]
 	adds r0, r5, #0
@@ -2884,7 +2884,7 @@ func_0204a024: @ 0x0204a024
 	ldr r0, data_0204a2f8 @ =0x027e0c28
 	adds r1, r4, #4
 	str r2, [sp, #4]
-	bl func_020185a8
+	bl Input_Read
 	movs r0, #0
 	str r0, [sp, #8]
 	adds r0, r4, #0
@@ -3567,7 +3567,7 @@ func_0204a5ac: @ 0x0204a5ac
 	adds r0, r5, #0
 	adds r0, #0x18
 	movs r2, #2
-	bl func_020186dc
+	bl KeyRepeat_Update
 	str r0, [sp]
 	ldrh r1, [r5, #0xe]
 	movs r0, #0x10
@@ -3581,7 +3581,7 @@ func_0204a5ac: @ 0x0204a5ac
 	adds r0, r5, #0
 	adds r0, #0x28
 	movs r2, #2
-	bl func_020186dc
+	bl KeyRepeat_Update
 	adds r7, r0, #0
 	ldrh r1, [r5, #0xe]
 	movs r0, #0x40
@@ -3595,7 +3595,7 @@ func_0204a5ac: @ 0x0204a5ac
 	adds r0, r5, #0
 	adds r0, #0x38
 	movs r2, #2
-	bl func_020186dc
+	bl KeyRepeat_Update
 	adds r6, r0, #0
 	ldrh r1, [r5, #0xe]
 	movs r0, #0x80
@@ -3609,7 +3609,7 @@ func_0204a5ac: @ 0x0204a5ac
 	adds r0, r5, #0
 	adds r0, #0x48
 	movs r2, #2
-	bl func_020186dc
+	bl KeyRepeat_Update
 	adds r1, r0, #0
 	ldrh r0, [r5, #0xc]
 	movs r3, #2
@@ -6405,7 +6405,7 @@ data_0204ba64: @ 0x0204ba64
 	ldr r0, data_0204bd10 @ =0x027e0c28
 	adds r1, #0xdc
 	movs r2, #7
-	bl func_02018538
+	bl Input_AddHandler
 	adds r0, r5, #0
 	adds r0, #0xd8
 	ldr r0, [r0]

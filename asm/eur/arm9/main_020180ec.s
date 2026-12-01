@@ -608,8 +608,8 @@ func_020184ec: @ 0x020184ec
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020184f0
-func_020184f0: @ 0x020184f0
+	thumb_func_start Input_Init
+Input_Init: @ 0x020184f0
 	movs r2, #0
 	str r2, [r0, #4]
 	str r2, [r0]
@@ -625,8 +625,8 @@ func_020184f0: @ 0x020184f0
 data_02018508: @ 0x02018508
 	.word 0x00002fff
 
-	thumb_func_start func_0201850c
-func_0201850c: @ 0x0201850c
+	thumb_func_start Input_Update
+Input_Update: @ 0x0201850c
 	ldr r2, data_0201852c @ =0x04000130
 	ldrh r1, [r0, #0xa]
 	ldrh r3, [r2]
@@ -650,8 +650,8 @@ data_02018530: @ 0x02018530
 data_02018534: @ 0x02018534
 	.word 0x00002fff
 
-	thumb_func_start func_02018538
-func_02018538: @ 0x02018538
+	thumb_func_start Input_AddHandler
+Input_AddHandler: @ 0x02018538
 	push {r4, lr}
 	ldr r3, [r0, #0x14]
 	strh r2, [r1, #0xc]
@@ -712,13 +712,13 @@ func_02018580: @ 0x02018580
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl func_02018538
+	bl Input_AddHandler
 .L020185a4:
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020185a8
-func_020185a8: @ 0x020185a8
+	thumb_func_start Input_Read
+Input_Read: @ 0x020185a8
 	push {r4, r5}
 	ldr r2, [r0, #0x14]
 	ldrh r3, [r1, #0xe]
@@ -913,8 +913,8 @@ func_020186d0: @ 0x020186d0
 	str r2, [r0, #0xc]
 	bx lr
 
-	thumb_func_start func_020186dc
-func_020186dc: @ 0x020186dc
+	thumb_func_start KeyRepeat_Update
+KeyRepeat_Update: @ 0x020186dc
 	cmp r1, #0
 	bne .L020186e8
 	movs r2, #0
@@ -7612,8 +7612,8 @@ data_0201b8ac: @ 0x0201b8ac
 data_0201b8b0: @ 0x0201b8b0
 	.word 0x0000ffff
 
-	thumb_func_start func_0201b8b4
-func_0201b8b4: @ 0x0201b8b4
+	thumb_func_start SeSlot_IsActive
+SeSlot_IsActive: @ 0x0201b8b4
 	movs r1, #0x24
 	muls r1, r0, r1
 	ldr r0, data_0201b8c8 @ =0x020d2a88

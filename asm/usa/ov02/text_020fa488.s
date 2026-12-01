@@ -6282,12 +6282,12 @@ ov02_func_020fe144: @ 0x020fe144
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov02_020fe160
-	bl func_0201dcc8
+	bl Sound_IsPlaying
 	cmp r0, #0
 	beq .Lov02_020fe160
 	ldr r0, ov02_data_020fe168 @ =0x0000053c
 	ldr r0, [r4, r0]
-	bl func_0201dd28
+	bl Sound_Stop
 .Lov02_020fe160:
 	ldr r0, ov02_data_020fe168 @ =0x0000053c
 	movs r1, #0

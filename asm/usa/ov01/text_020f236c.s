@@ -2788,7 +2788,7 @@ ov01_func_020f4508: @ 0x020f4508
 	lsls r1, r1, #2
 	ldr r0, ov01_data_020f456c @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_0201825c
+	bl Input_RemoveHandler
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -2836,7 +2836,7 @@ ov01_func_020f4570: @ 0x020f4570
 	lsls r1, r1, #2
 	ldr r0, ov01_data_020f45d8 @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_0201825c
+	bl Input_RemoveHandler
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -2911,7 +2911,7 @@ ov01_func_020f45dc: @ 0x020f45dc
 	ldr r0, ov01_data_020f46e4 @ =0x027e0c48
 	adds r1, r4, r1
 	movs r2, #0xb
-	bl func_0201822c
+	bl Input_AddHandler
 	movs r1, #2
 	lsls r1, r1, #8
 	adds r0, r1, #0
@@ -3030,7 +3030,7 @@ ov01_func_020f4710: @ 0x020f4710
 	str r2, [r4, r0]
 	ldr r0, ov01_data_020f4764 @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_0201829c
+	bl Input_Read
 	adds r0, r4, #0
 	bl func_0200fa9c
 	adds r0, r4, #0

@@ -71,9 +71,9 @@
 	.thumb_set Vram_AssignBanks, 0x02017b91
 	.thumb_set func_02017c30, 0x02017c31
 	.thumb_set func_02017c74, 0x02017c75
-	.thumb_set func_0201822c, 0x0201822d
-	.thumb_set func_0201825c, 0x0201825d
-	.thumb_set func_0201829c, 0x0201829d
+	.thumb_set Input_AddHandler, 0x0201822d
+	.thumb_set Input_RemoveHandler, 0x0201825d
+	.thumb_set Input_Read, 0x0201829d
 	.thumb_set func_02018510, 0x02018511
 	.thumb_set func_02018924, 0x02018925
 	.thumb_set func_02018a10, 0x02018a11

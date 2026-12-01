@@ -875,7 +875,7 @@ func_0203cb20: @ 0x0203cb20
 	str r2, [r4, r0]
 	pop {r3, r4, r5, pc}
 .L0203cb76:
-	bl func_0201dd28
+	bl Sound_Stop
 	ldr r0, data_0203cb8c @ =0x000007d8
 	movs r1, #0
 	str r1, [r4, r0]
@@ -5589,7 +5589,7 @@ func_0203f078: @ 0x0203f078
 	ldr r7, data_0203f388 @ =0x027e0bbc
 .L0203f1f4:
 	ldr r0, data_0203f38c @ =0x027e0c48
-	bl func_02018200
+	bl Input_Update
 	ldr r0, data_0203f38c @ =0x027e0c48
 	ldrh r1, [r0, #0xa]
 	movs r0, #0xc3

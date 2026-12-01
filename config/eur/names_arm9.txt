@@ -381,3 +381,14 @@
 0x02056f20 Hud_SendEx
 0x02056f44 Hud_Create
 0x02056f78 Hud_CreateEx
+# propagated from usa arm9 by fingerprint
+0x020184f0 Input_Init
+0x0201850c Input_Update
+0x02018538 Input_AddHandler
+0x020185a8 Input_Read
+0x020186dc KeyRepeat_Update
+0x0201b8b4 SeSlot_IsActive
+0x0201d6d0 SoundRef_Find
+0x0201d758 SoundRef_Clear
+0x0201dff4 Sound_IsPlaying
+0x0201e054 Sound_Stop

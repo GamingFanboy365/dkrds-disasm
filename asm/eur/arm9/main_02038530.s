@@ -2170,7 +2170,7 @@ func_02039300: @ 0x02039300
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .L020395d6
-	bl func_0201e054
+	bl Sound_Stop
 .L020395d6:
 	lsls r0, r4, #0x10
 	asrs r0, r0, #0x10
@@ -3486,7 +3486,7 @@ func_0203a404: @ 0x0203a404
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L0203a422
-	bl func_0201dff4
+	bl Sound_IsPlaying
 	cmp r0, #0
 	bne .L0203a466
 	movs r0, #0x87
@@ -4104,7 +4104,7 @@ func_0203a848: @ 0x0203a848
 	bne .L0203a8fa
 	subs3 r0, r0, 4
 	ldr r0, [r4, r0]
-	bl func_0201e054
+	bl Sound_Stop
 	ldr r0, data_0203a900 @ =0x00000894
 	movs r1, #0
 	str r1, [r4, r0]
@@ -5013,7 +5013,7 @@ func_0203af80: @ 0x0203af80
 .L0203afb4:
 	adds r0, r1, #0
 	adds r1, r5, #0
-	bl func_020185a8
+	bl Input_Read
 	blx func_01ffce18
 	cmp r0, #0
 	beq .L0203afd8

@@ -991,7 +991,7 @@ func_02030b94: @ 0x02030b94
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02030bc8
-	bl func_0201e054
+	bl Sound_Stop
 .L02030bc8:
 	adds r0, r4, #0
 	bl func_02034968
@@ -1030,7 +1030,7 @@ func_02030be4: @ 0x02030be4
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02030c18
-	bl func_0201e054
+	bl Sound_Stop
 .L02030c18:
 	adds r0, r4, #0
 	bl func_02034968
@@ -1070,7 +1070,7 @@ func_02030c38: @ 0x02030c38
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02030c6c
-	bl func_0201e054
+	bl Sound_Stop
 .L02030c6c:
 	adds r0, r4, #0
 	bl func_02034968
@@ -3640,7 +3640,7 @@ func_02031f74: @ 0x02031f74
 	movs r0, #0xd1
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
-	bl func_0201dff4
+	bl Sound_IsPlaying
 	cmp r0, #0
 	bne .L0203201e
 	movs r0, #0xd1
@@ -3768,7 +3768,7 @@ func_02031f74: @ 0x02031f74
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .L0203212a
-	bl func_0201e054
+	bl Sound_Stop
 	movs r0, #0xd1
 	movs r1, #0
 	lsls r0, r0, #4
@@ -5806,7 +5806,7 @@ func_02033034: @ 0x02033034
 	adds r0, r4, #0
 	adds r0, #0xdc
 	ldr r0, [r0]
-	bl func_0201e054
+	bl Sound_Stop
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl ModelInstance_Release
@@ -5830,7 +5830,7 @@ func_02033064: @ 0x02033064
 	adds r0, r4, #0
 	adds r0, #0xdc
 	ldr r0, [r0]
-	bl func_0201e054
+	bl Sound_Stop
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl ModelInstance_Release
@@ -5880,7 +5880,7 @@ func_020330ac: @ 0x020330ac
 	adds r0, r4, #0
 	adds r0, #0xdc
 	ldr r0, [r0]
-	bl func_0201dff4
+	bl Sound_IsPlaying
 	cmp r0, #0
 	beq .L02033100
 	ldr r2, data_02033104 @ =0x027e0bf0
@@ -6317,7 +6317,7 @@ func_020333e4: @ 0x020333e4
 	adds r4, #0xdc
 	strb r1, [r0]
 	ldr r0, [r4]
-	bl func_0201e054
+	bl Sound_Stop
 .L0203342a:
 	pop {r4, pc}
 
@@ -7516,7 +7516,7 @@ func_02033d10: @ 0x02033d10
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02033db8
-	bl func_0201dff4
+	bl Sound_IsPlaying
 	cmp r0, #0
 	bne .L02033dcc
 .L02033db8:
@@ -7631,14 +7631,14 @@ func_02033d10: @ 0x02033d10
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02033eac
-	bl func_0201dff4
+	bl Sound_IsPlaying
 	cmp r0, #0
 	bne .L02033eb6
 .L02033eac:
 	movs r0, #0xaf
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_0201e054
+	bl Sound_Stop
 .L02033eb6:
 	adds r0, r4, #0
 	movs r1, #0

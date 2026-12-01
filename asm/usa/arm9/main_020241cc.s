@@ -2804,7 +2804,7 @@ func_02025788: @ 0x02025788
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .L02025804
-	bl func_0201dd28
+	bl Sound_Stop
 	movs r0, #1
 	movs r1, #0
 	lsls r0, r0, #8
@@ -2894,7 +2894,7 @@ func_02025788: @ 0x02025788
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .L020258b8
-	bl func_0201dd28
+	bl Sound_Stop
 	movs r0, #1
 	movs r1, #0
 	lsls r0, r0, #8
@@ -3656,7 +3656,7 @@ func_02025d88: @ 0x02025d88
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02025ef6
-	bl func_0201dd28
+	bl Sound_Stop
 	movs r0, #0x6a
 	movs r1, #0
 	lsls r0, r0, #2
@@ -3870,7 +3870,7 @@ func_02025ffc: @ 0x02025ffc
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L0202606a
-	bl func_0201dd28
+	bl Sound_Stop
 	movs r0, #0x6a
 	movs r1, #0
 	lsls r0, r0, #2
@@ -4331,7 +4331,7 @@ func_020263e0: @ 0x020263e0
 	ldr r0, [r4, #0x4c]
 	cmp r0, #0
 	beq .L020263f2
-	bl func_0201dd28
+	bl Sound_Stop
 .L020263f2:
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
@@ -4349,7 +4349,7 @@ func_02026400: @ 0x02026400
 	ldr r0, [r4, #0x4c]
 	cmp r0, #0
 	beq .L02026412
-	bl func_0201dd28
+	bl Sound_Stop
 .L02026412:
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
@@ -4367,7 +4367,7 @@ func_02026428: @ 0x02026428
 	sub sp, #0x10
 	adds r5, r0, #0
 	ldr r0, [r5, #0x4c]
-	bl func_0201dcc8
+	bl Sound_IsPlaying
 	cmp r0, #0
 	bne .L0202643c
 	movs r0, #0
@@ -4501,7 +4501,7 @@ func_02026428: @ 0x02026428
 	cmp r1, r0
 	ldr r0, [r5, #0x4c]
 	bge .L0202654c
-	bl func_0201dd28
+	bl Sound_Stop
 	movs r0, #0
 	add sp, #0x10
 	str r0, [r5, #0x4c]
@@ -6304,11 +6304,11 @@ func_02027310: @ 0x02027310
 	adds r0, r4, #0
 	adds r0, #0xdc
 	ldr r0, [r0]
-	bl func_0201dd28
+	bl Sound_Stop
 	adds r1, r4, #0
 	ldr r0, data_02027354 @ =0x027e0c48
 	adds r1, #0xc4
-	bl func_0201825c
+	bl Input_RemoveHandler
 	adds r0, r4, #0
 	adds r0, #0x9c
 	bl func_02004d9c
@@ -6337,11 +6337,11 @@ func_02027358: @ 0x02027358
 	adds r0, r4, #0
 	adds r0, #0xdc
 	ldr r0, [r0]
-	bl func_0201dd28
+	bl Sound_Stop
 	adds r1, r4, #0
 	ldr r0, data_020273a4 @ =0x027e0c48
 	adds r1, #0xc4
-	bl func_0201825c
+	bl Input_RemoveHandler
 	adds r0, r4, #0
 	adds r0, #0x9c
 	bl func_02004d9c
@@ -6373,11 +6373,11 @@ func_020273a8: @ 0x020273a8
 	adds r0, r4, #0
 	adds r0, #0xdc
 	ldr r0, [r0]
-	bl func_0201dd28
+	bl Sound_Stop
 	adds r1, r4, #0
 	ldr r0, data_020273ec @ =0x027e0c48
 	adds r1, #0xc4
-	bl func_0201825c
+	bl Input_RemoveHandler
 	adds r0, r4, #0
 	adds r0, #0x9c
 	bl func_02004d9c
@@ -6430,7 +6430,7 @@ func_02027414: @ 0x02027414
 	ldr r0, data_02027474 @ =0x027e0c48
 	adds r1, #0xc4
 	movs r2, #8
-	bl func_0201822c
+	bl Input_AddHandler
 	adds r0, r4, #0
 	ldr r1, data_02027478 @ =0x00002fff
 	adds r0, #0xd2
@@ -6478,7 +6478,7 @@ func_0202747c: @ 0x0202747c
 	bx r3
 	.byte 0xc0, 0x46
 data_02027488: @ 0x02027488
-	.word func_0201829c
+	.word Input_Read
 data_0202748c: @ 0x0202748c
 	.word 0x027e0c48
 

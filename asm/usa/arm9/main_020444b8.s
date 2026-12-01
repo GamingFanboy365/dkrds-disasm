@@ -1090,7 +1090,7 @@ func_02044bdc: @ 0x02044bdc
 	ldr r0, data_02044d08 @ =0x027e0c48
 	adds r1, r4, r1
 	movs r2, #7
-	bl func_0201822c
+	bl Input_AddHandler
 	ldr r1, data_02044ce8 @ =0x00002fff
 	ldr r0, data_02044d0c @ =0x000002e2
 	movs r2, #0x1e
@@ -1165,7 +1165,7 @@ func_02044d38: @ 0x02044d38
 	lsls r1, r1, #2
 	ldr r0, data_02044da0 @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_0201825c
+	bl Input_RemoveHandler
 	bl func_02017190
 	bl func_02014abc
 	bl func_02017b68
@@ -1210,7 +1210,7 @@ func_02044da4: @ 0x02044da4
 	lsls r1, r1, #2
 	ldr r0, data_02044e10 @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_0201825c
+	bl Input_RemoveHandler
 	bl func_02017190
 	bl func_02014abc
 	bl func_02017b68
@@ -1256,7 +1256,7 @@ func_02044e14: @ 0x02044e14
 	lsls r1, r1, #2
 	ldr r0, data_02044e7c @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_0201825c
+	bl Input_RemoveHandler
 	bl func_02017190
 	bl func_02014abc
 	bl func_02017b68
@@ -1821,7 +1821,7 @@ func_02045264: @ 0x02045264
 	lsls r1, r1, #2
 	ldr r0, data_0204538c @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_0201829c
+	bl Input_Read
 	movs r0, #0xd5
 	lsls r0, r0, #2
 	adds r3, r4, r0

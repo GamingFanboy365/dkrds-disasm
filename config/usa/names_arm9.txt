@@ -428,3 +428,17 @@
 0x02055ae8 HudManager_Create
 0x02055468 HudElement_Ctor        # vtable 0x0209A7D0
 0x02055aa0 HudManager_Dtor
+# sound handles: low 2 bits = channel kind (0 sequence slot, 1 second kind), bits 4-7 = slot; bits 2-3 = 1 means an indirect reference (20-entry table at 0x020D072C)
+0x0201dd28 Sound_Stop             # (handle)
+0x0201dcc8 Sound_IsPlaying        # (handle)
+0x0201d3a4 SoundRef_Find          # (handle) -> entry of the 20 x 0x30 reference table
+0x0201d42c SoundRef_Clear
+0x0201b594 SeSlot_IsActive        # (slot): 0x24-byte slots at 0x020D015C
+# input (global 0x027E0C48)
+0x020181e4 Input_Init
+0x02018200 Input_Update           # KEYINPUT | X/Y from ARM7 (0x027FFFA8), mask 0x2FFF; +0x0A held, +0x08 newly pressed
+0x0201822c Input_AddHandler       # (input, handler, priority): list at +0x14 sorted by priority (+0x0C)
+0x0201825c Input_RemoveHandler
+0x02018268 Input_HasHandler
+0x0201829c Input_Read             # (input, handler): pressed/held minus keys claimed (+0x0E mask) by higher-priority handlers
+0x020183d0 KeyRepeat_Update       # (state, held, dt) -> fire? ; initial delay +0x08, repeat interval +0x0C

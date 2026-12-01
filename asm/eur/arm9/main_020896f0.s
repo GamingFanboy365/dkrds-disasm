@@ -4060,7 +4060,7 @@ data_0208d020: @ 0x0208d020
 func_0208d024: @ 0x0208d024
 	push {r3, r4, r5, lr}
 	ldr r0, data_0208d0bc @ =0x027e0c28
-	bl func_020184f0
+	bl Input_Init
 	ldr r0, data_0208d0bc @ =0x027e0c28
 	ldr r1, data_0208d0c0 @ =0x0203fcf5
 	ldr r2, data_0208d0c4 @ =0x027e0bf8
@@ -5515,7 +5515,7 @@ data_0208e0ec: @ 0x0208e0ec
 	.word 0x00000023, 0x00000023, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000
 data_0208e128: @ 0x0208e128
-	.word func_0201b818, func_0201b9c0, func_0201b8b4, func_0201ba14
+	.word func_0201b818, func_0201b9c0, SeSlot_IsActive, func_0201ba14
 	.word func_0201b818, func_0201b9c0
 data_0208e140: @ 0x0208e140
 	.word 0x07000600, 0x0e000c00, 0x11801000, 0x14801300

@@ -2619,12 +2619,12 @@ ov07_func_02106834: @ 0x02106834
 	bge .Lov07_0210692c
 	ldr r0, ov07_data_02106b24 @ =0x00000568
 	ldr r0, [r5, r0]
-	bl func_0201dcc8
+	bl Sound_IsPlaying
 	cmp r0, #0
 	beq .Lov07_0210691a
 	ldr r0, ov07_data_02106b24 @ =0x00000568
 	ldr r0, [r5, r0]
-	bl func_0201dd28
+	bl Sound_Stop
 .Lov07_0210691a:
 	movs r1, #1
 	movs r0, #0x1b
@@ -5878,12 +5878,12 @@ ov07_func_02108260: @ 0x02108260
 	adds r5, r0, #0
 	ldr r0, ov07_data_021082d8 @ =0x027e0c48
 	adds r1, r5, #0
-	bl func_02018268
+	bl Input_HasHandler
 	cmp r0, #0
 	beq .Lov07_02108278
 	ldr r0, ov07_data_021082d8 @ =0x027e0c48
 	adds r1, r5, #0
-	bl func_0201825c
+	bl Input_RemoveHandler
 .Lov07_02108278:
 	adds r0, r5, #0
 	adds r0, #0x8c
@@ -6092,12 +6092,12 @@ ov07_func_021082dc: @ 0x021082dc
 	ldr r0, ov07_data_02108674 @ =0x027e0c48
 	adds r1, r4, #0
 	movs r2, #7
-	bl func_0201822c
+	bl Input_AddHandler
 	b .Lov07_0210865e
 .Lov07_02108406:
 	ldr r0, ov07_data_02108674 @ =0x027e0c48
 	adds r1, r4, #0
-	bl func_0201829c
+	bl Input_Read
 	ldrh r1, [r4, #0xa]
 	movs r0, #0x40
 	tst r0, r1
@@ -6110,7 +6110,7 @@ ov07_func_021082dc: @ 0x021082dc
 	adds r0, r4, #0
 	adds r0, #0x14
 	movs r2, #2
-	bl func_020183d0
+	bl KeyRepeat_Update
 	adds r5, r0, #0
 	ldrh r1, [r4, #0xa]
 	movs r0, #0x80
@@ -6124,7 +6124,7 @@ ov07_func_021082dc: @ 0x021082dc
 	adds r0, r4, #0
 	adds r0, #0x24
 	movs r2, #2
-	bl func_020183d0
+	bl KeyRepeat_Update
 	adds r6, r0, #0
 	movs r7, #0
 	bl func_020172b4
@@ -6282,7 +6282,7 @@ ov07_func_021082dc: @ 0x021082dc
 	bl ov07_func_02108678
 	ldr r0, ov07_data_02108674 @ =0x027e0c48
 	adds r1, r4, #0
-	bl func_0201825c
+	bl Input_RemoveHandler
 .Lov07_0210857a:
 	adds r0, r4, #0
 	adds r0, #0x8c

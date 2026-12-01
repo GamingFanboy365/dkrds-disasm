@@ -5863,7 +5863,7 @@ ov01_func_020e5008: @ 0x020e5008
 	push {r3, lr}
 	ldr r0, ov01_data_020e5024 @ =0x020f71a4
 	ldr r0, [r0]
-	bl func_0201dcc8
+	bl Sound_IsPlaying
 	cmp r0, #0
 	bne .Lov01_020e501e
 	ldr r1, ov01_data_020e5024 @ =0x020f71a4
@@ -6368,7 +6368,7 @@ ov01_func_020e53e8: @ 0x020e53e8
 	ldr r0, ov01_data_020e5444 @ =0x027e0c48
 	adds r1, #0x48
 	movs r2, #4
-	bl func_0201822c
+	bl Input_AddHandler
 	adds r1, r4, #0
 	movs r0, #0
 	adds r1, #0x88
@@ -6565,7 +6565,7 @@ ov01_func_020e5450: @ 0x020e5450
 	adds r1, r5, #0
 	ldr r0, ov01_data_020e57ac @ =0x027e0c48
 	adds r1, #0x48
-	bl func_0201829c
+	bl Input_Read
 	adds r0, r5, #0
 	adds r0, #0x52
 	ldrh r1, [r0]
@@ -6580,7 +6580,7 @@ ov01_func_020e5450: @ 0x020e5450
 	adds r0, r5, #0
 	adds r0, #0x5c
 	movs r2, #2
-	bl func_020183d0
+	bl KeyRepeat_Update
 	adds r6, r0, #0
 	adds r0, r5, #0
 	adds r0, #0x52
@@ -6596,7 +6596,7 @@ ov01_func_020e5450: @ 0x020e5450
 	adds r0, r5, #0
 	adds r0, #0x6c
 	movs r2, #2
-	bl func_020183d0
+	bl KeyRepeat_Update
 	adds r4, r0, #0
 	bl func_020172b4
 	cmp r0, #0
@@ -6666,7 +6666,7 @@ ov01_func_020e5450: @ 0x020e5450
 	str r0, [r1]
 	ldr r0, ov01_data_020e57ac @ =0x027e0c48
 	ldr r1, [sp, #8]
-	bl func_0201825c
+	bl Input_RemoveHandler
 	b .Lov01_020e5678
 .Lov01_020e565c:
 	bl Sound_PlayPress
@@ -6812,7 +6812,7 @@ ov01_func_020e5730: @ 0x020e5730
 	adds r1, r5, #0
 	ldr r0, ov01_data_020e57ac @ =0x027e0c48
 	adds r1, #0x48
-	bl func_0201825c
+	bl Input_RemoveHandler
 .Lov01_020e5774:
 	adds r0, r5, #0
 	adds r0, #0xd4
@@ -7871,7 +7871,7 @@ ov01_func_020e5f60: @ 0x020e5f60
 	lsls r1, r1, #2
 	ldr r0, ov01_data_020e5fc4 @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_0201825c
+	bl Input_RemoveHandler
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -7919,7 +7919,7 @@ ov01_func_020e5fc8: @ 0x020e5fc8
 	lsls r1, r1, #2
 	ldr r0, ov01_data_020e6030 @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_0201825c
+	bl Input_RemoveHandler
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -8042,7 +8042,7 @@ ov01_func_020e6034: @ 0x020e6034
 	ldr r0, ov01_data_020e6194 @ =0x027e0c48
 	adds r1, r4, r1
 	movs r2, #9
-	bl func_0201822c
+	bl Input_AddHandler
 	ldr r0, ov01_data_020e6198 @ =0x00000262
 	movs r1, #0
 	adds r2, r0, #0
@@ -8143,7 +8143,7 @@ ov01_func_020e61b0: @ 0x020e61b0
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .Lov01_020e61d2
-	bl func_0201dcc8
+	bl Sound_IsPlaying
 	cmp r0, #0
 	bne .Lov01_020e61e6
 .Lov01_020e61d2:

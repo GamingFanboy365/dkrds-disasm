@@ -1737,7 +1737,7 @@ func_020453f4: @ 0x020453f4
 	ldr r0, data_02045520 @ =0x027e0c28
 	adds r1, r4, r1
 	movs r2, #7
-	bl func_02018538
+	bl Input_AddHandler
 	ldr r1, data_02045500 @ =0x00002fff
 	ldr r0, data_02045524 @ =0x000002e2
 	movs r2, #0x1e
@@ -2507,7 +2507,7 @@ func_02045ac0: @ 0x02045ac0
 	lsls r1, r1, #2
 	ldr r0, data_02045be8 @ =0x027e0c28
 	adds r1, r4, r1
-	bl func_020185a8
+	bl Input_Read
 	movs r0, #0xd5
 	lsls r0, r0, #2
 	adds r3, r4, r0

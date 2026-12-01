@@ -419,7 +419,7 @@ func_0202c45c: @ 0x0202c45c
 	movs r0, #0x57
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_0201e054
+	bl Sound_Stop
 	movs r0, #0x57
 	movs r1, #0
 	lsls r0, r0, #2
@@ -1545,11 +1545,11 @@ func_0202cd04: @ 0x0202cd04
 	str r0, [r4, #0x48]
 	ldr r0, data_0202cd40 @ =0x000008dc
 	ldr r0, [r4, r0]
-	bl func_0201e054
+	bl Sound_Stop
 	movs r0, #0x8e
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_0201e054
+	bl Sound_Stop
 	movs r0, #0x8b
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -1576,11 +1576,11 @@ func_0202cd44: @ 0x0202cd44
 	str r0, [r4, #0x48]
 	ldr r0, data_0202cd84 @ =0x000008dc
 	ldr r0, [r4, r0]
-	bl func_0201e054
+	bl Sound_Stop
 	movs r0, #0x8e
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_0201e054
+	bl Sound_Stop
 	movs r0, #0x8b
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -1608,11 +1608,11 @@ func_0202cd88: @ 0x0202cd88
 	str r0, [r4, #0x48]
 	ldr r0, data_0202cdc4 @ =0x000008dc
 	ldr r0, [r4, r0]
-	bl func_0201e054
+	bl Sound_Stop
 	movs r0, #0x8e
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_0201e054
+	bl Sound_Stop
 	movs r0, #0x8b
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -2507,7 +2507,7 @@ func_0202d3f0: @ 0x0202d3f0
 	movs r0, #0x8e
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
-	bl func_0201dff4
+	bl Sound_IsPlaying
 	cmp r0, #0
 	bne .L0202d4c2
 	movs r0, #0x8e
@@ -2517,7 +2517,7 @@ func_0202d3f0: @ 0x0202d3f0
 .L0202d4c2:
 	ldr r0, data_0202d688 @ =0x000008dc
 	ldr r0, [r5, r0]
-	bl func_0201dff4
+	bl Sound_IsPlaying
 	cmp r0, #0
 	bne .L0202d4d4
 	ldr r0, data_0202d688 @ =0x000008dc
@@ -2709,14 +2709,14 @@ func_0202d3f0: @ 0x0202d3f0
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .L0202d650
-	bl func_0201e054
+	bl Sound_Stop
 .L0202d650:
 	movs r0, #0x8e
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .L0202d65e
-	bl func_0201e054
+	bl Sound_Stop
 .L0202d65e:
 	ldr r0, data_0202d688 @ =0x000008dc
 	movs r1, #0
@@ -5615,7 +5615,7 @@ func_0202ec90: @ 0x0202ec90
 	movs r0, #5
 	lsls r0, r0, #6
 	ldr r0, [r4, r0]
-	bl func_0201e054
+	bl Sound_Stop
 	movs r0, #5
 	movs r1, #0
 	lsls r0, r0, #6

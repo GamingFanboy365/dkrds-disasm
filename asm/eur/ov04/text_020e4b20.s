@@ -315,7 +315,7 @@ ov04_func_020e4b24: @ 0x020e4b24
 	ldr r0, ov04_data_020e4e64 @ =0x027e0c28
 	adds r1, r4, r1
 	movs r2, #3
-	bl func_02018538
+	bl Input_AddHandler
 	movs r0, #0xaf
 	str r0, [sp]
 	movs r0, #1
@@ -967,7 +967,7 @@ ov04_func_020e5324: @ 0x020e5324
 	lsls r1, r1, #2
 	ldr r0, ov04_data_020e563c @ =0x027e0c28
 	adds r1, r4, r1
-	bl func_020185a8
+	bl Input_Read
 	movs r0, #0x79
 	lsls r0, r0, #2
 	ldrh r1, [r4, r0]

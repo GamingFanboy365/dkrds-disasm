@@ -1774,13 +1774,13 @@ ov03_func_020f199c: @ 0x020f199c
 .Lov03_020f19fe:
 	adds r0, #0x89
 	ldr r0, [r4, r0]
-	bl func_0201dff4
+	bl Sound_IsPlaying
 	cmp r0, #0
 	beq .Lov03_020f1a1c
 	movs r0, #0x73
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_0201e054
+	bl Sound_Stop
 	movs r0, #0x73
 	movs r1, #0
 	lsls r0, r0, #2
@@ -2372,13 +2372,13 @@ ov03_func_020f1e5c: @ 0x020f1e5c
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov03_020f1e9e
-	bl func_0201dff4
+	bl Sound_IsPlaying
 	cmp r0, #0
 	beq .Lov03_020f1e9e
 	movs r0, #0x53
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_0201e054
+	bl Sound_Stop
 	movs r0, #0x53
 	movs r1, #0
 	lsls r0, r0, #2

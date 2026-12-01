@@ -277,10 +277,10 @@
 	.thumb_set func_020184a4, 0x020184a5
 	.thumb_set func_020184bc, 0x020184bd
 	.thumb_set func_020184e8, 0x020184e9
-	.thumb_set func_02018538, 0x02018539
+	.thumb_set Input_AddHandler, 0x02018539
 	.thumb_set func_02018568, 0x02018569
 	.thumb_set func_02018580, 0x02018581
-	.thumb_set func_020185a8, 0x020185a9
+	.thumb_set Input_Read, 0x020185a9
 	.thumb_set func_02018c30, 0x02018c31
 	.thumb_set func_02018c44, 0x02018c45
 	.thumb_set func_02018d1c, 0x02018d1d
@@ -309,8 +309,8 @@
 	.thumb_set func_0201d384, 0x0201d385
 	.thumb_set Sound_PlaySE, 0x0201dcb5
 	.thumb_set func_0201dd04, 0x0201dd05
-	.thumb_set func_0201dff4, 0x0201dff5
-	.thumb_set func_0201e054, 0x0201e055
+	.thumb_set Sound_IsPlaying, 0x0201dff5
+	.thumb_set Sound_Stop, 0x0201e055
 	.thumb_set func_0201e0c8, 0x0201e0c9
 	.thumb_set func_0201e238, 0x0201e239
 	.thumb_set func_0201fc88, 0x0201fc89

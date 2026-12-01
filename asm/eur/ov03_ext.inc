@@ -217,9 +217,9 @@
 	.thumb_set func_02017e74, 0x02017e75
 	.thumb_set Vram_AssignBanks, 0x02017e9d
 	.thumb_set func_02017f3c, 0x02017f3d
-	.thumb_set func_02018538, 0x02018539
+	.thumb_set Input_AddHandler, 0x02018539
 	.thumb_set func_02018568, 0x02018569
-	.thumb_set func_020185a8, 0x020185a9
+	.thumb_set Input_Read, 0x020185a9
 	.thumb_set func_0201881c, 0x0201881d
 	.thumb_set func_020189b0, 0x020189b1
 	.thumb_set func_02018fc8, 0x02018fc9
@@ -251,8 +251,8 @@
 	.thumb_set func_0201daa4, 0x0201daa5
 	.thumb_set Sound_PlaySE, 0x0201dcb5
 	.thumb_set func_0201dd04, 0x0201dd05
-	.thumb_set func_0201dff4, 0x0201dff5
-	.thumb_set func_0201e054, 0x0201e055
+	.thumb_set Sound_IsPlaying, 0x0201dff5
+	.thumb_set Sound_Stop, 0x0201e055
 	.thumb_set func_0201e0b4, 0x0201e0b5
 	.thumb_set func_0201e0c8, 0x0201e0c9
 	.thumb_set func_0201e19c, 0x0201e19d

@@ -409,7 +409,7 @@ ov00_func_020e2204: @ 0x020e2204
 	ldr r0, ov00_data_020e2644 @ =0x027e0c48
 	adds r1, r5, r1
 	movs r2, #0xb
-	bl func_0201822c
+	bl Input_AddHandler
 	bl func_0201716c
 	movs r0, #0
 	ldr r2, ov00_data_020e2648 @ =0x000008d8
@@ -1155,7 +1155,7 @@ ov00_func_020e2b28: @ 0x020e2b28
 	ldr r1, ov00_data_020e2e68 @ =0x000008e4
 	ldr r0, ov00_data_020e2e6c @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_0201829c
+	bl Input_Read
 	movs r0, #0
 	adds r1, r0, #0
 	bl func_020171d0
@@ -2923,7 +2923,7 @@ ov00_func_020e38fc: @ 0x020e38fc
 	ldr r1, ov00_data_020e3ad4 @ =0x000008e4
 	ldr r0, ov00_data_020e3ad8 @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_0201825c
+	bl Input_RemoveHandler
 	movs r0, #0x81
 	lsls r0, r0, #4
 	ldr r5, [r4, r0]
@@ -3161,7 +3161,7 @@ ov00_func_020e3b04: @ 0x020e3b04
 	ldr r1, ov00_data_020e3ce0 @ =0x000008e4
 	ldr r0, ov00_data_020e3ce4 @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_0201825c
+	bl Input_RemoveHandler
 	movs r0, #0x81
 	lsls r0, r0, #4
 	ldr r5, [r4, r0]
@@ -6798,7 +6798,7 @@ ov00_func_020e573c: @ 0x020e573c
 	ldr r0, ov00_data_020e57a4 @ =0x027e0c48
 	adds r1, #0x58
 	movs r2, #6
-	bl func_0201822c
+	bl Input_AddHandler
 	movs r0, #1
 	str r0, [r4, #8]
 	movs r1, #0
@@ -6838,13 +6838,13 @@ ov00_func_020e57a8: @ 0x020e57a8
 	adds r1, r4, #0
 	ldr r0, ov00_data_020e5830 @ =0x027e0c48
 	adds r1, #0x58
-	bl func_02018268
+	bl Input_HasHandler
 	cmp r0, #0
 	beq .Lov00_020e57c4
 	adds r1, r4, #0
 	ldr r0, ov00_data_020e5830 @ =0x027e0c48
 	adds r1, #0x58
-	bl func_0201825c
+	bl Input_RemoveHandler
 .Lov00_020e57c4:
 	movs r0, #6
 	str r0, [r4, #8]
@@ -7060,7 +7060,7 @@ ov00_func_020e5838: @ 0x020e5838
 	adds r1, r4, #0
 	ldr r0, ov00_data_020e5b90 @ =0x027e0c48
 	adds r1, #0x58
-	bl func_0201829c
+	bl Input_Read
 	adds r0, r4, #0
 	adds r0, #0x60
 	ldrh r0, [r0]
@@ -7510,7 +7510,7 @@ ov00_data_020e5ba4: @ 0x020e5ba4
 	adds r1, r4, #0
 	ldr r0, ov00_data_020e5f78 @ =0x027e0c48
 	adds r1, #0x58
-	bl func_0201825c
+	bl Input_RemoveHandler
 	ldr r0, [r4, #0x14]
 	ldr r1, [r4, #0x18]
 	ldr r2, ov00_data_020e5f7c @ =0x0000019a

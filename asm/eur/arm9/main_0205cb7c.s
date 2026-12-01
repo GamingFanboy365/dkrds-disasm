@@ -5924,13 +5924,13 @@ func_0205f87c: @ 0x0205f87c
 	movs r0, #0xc3
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_0201dff4
+	bl Sound_IsPlaying
 	cmp r0, #0
 	beq .L0205f91c
 	movs r0, #0xc3
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_0201e054
+	bl Sound_Stop
 	movs r0, #0xc3
 	movs r1, #0
 	lsls r0, r0, #2

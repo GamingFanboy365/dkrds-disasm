@@ -58,3 +58,23 @@ its timer, 4 hides it, anything else goes to the element's own handler.
 The manager embeds a factory object per element class (twelve vtables at
 `0x0209B848`-`0x0209B8CC`, each with a single create method); all
 element classes derive from `HudElement_Ctor` (`0x02055468`).
+
+## Input
+
+`Input_Update` (`0x02018200`) reads the buttons from `KEYINPUT` plus X/Y
+(passed up by the ARM7 at `0x027FFFA8`), keeping "held" at `+0x0A` and
+"newly pressed" at `+0x08` of the global input object (`0x027E0C48`).
+Menus and gameplay register **handlers** with a priority
+(`Input_AddHandler`); each handler has a mask of the keys it claims
+(`+0x0E`). `Input_Read(input, handler)` returns the keys minus those
+claimed by higher-priority handlers, so a pop-up can take the A button
+away from the screen beneath it. `KeyRepeat_Update` is the auto-repeat
+timer (initial delay, then repeat interval) used for held directions.
+
+## Sound handles
+
+`Sound_PlaySE` returns a handle: the low two bits select the channel
+kind, bits 4-7 the slot, and bits 2-3 = 1 mark an indirect handle that
+goes through a 20-entry reference table (`0x020D072C`). `Sound_Stop` and
+`Sound_IsPlaying` take such handles; an object typically keeps its handle
+and clears it once `Sound_IsPlaying` returns 0.

@@ -857,10 +857,10 @@ ov02_func_020e27d0: @ 0x020e27d0
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov02_020e290a
-	bl func_0201dd28
+	bl Sound_Stop
 	ldr r0, ov02_data_020e2928 @ =0x000005d8
 	ldr r0, [r4, r0]
-	bl func_0201dd28
+	bl Sound_Stop
 	ldr r0, ov02_data_020e2924 @ =0x000005d4
 	movs r1, #0
 	str r1, [r4, r0]
@@ -934,11 +934,11 @@ ov02_func_020e292c: @ 0x020e292c
 	ldr r0, [r0, r1]
 	cmp r0, #0
 	beq .Lov02_020e29a6
-	bl func_0201dd28
+	bl Sound_Stop
 	ldr r1, ov02_data_020e29bc @ =0x000005d8
 	ldr r0, [sp]
 	ldr r0, [r0, r1]
-	bl func_0201dd28
+	bl Sound_Stop
 	ldr r1, ov02_data_020e29b8 @ =0x000005d4
 	ldr r0, [sp]
 	movs r2, #0
@@ -1446,7 +1446,7 @@ ov02_func_020e2dd4: @ 0x020e2dd4
 	cmp r0, #0
 	beq .Lov02_020e2e32
 	ldr r0, [r1, #8]
-	bl func_0201dd28
+	bl Sound_Stop
 	ldr r0, ov02_data_020e2e68 @ =0x00000624
 	ldr r0, [r4, r0]
 	ldr r0, [r0, #4]
@@ -1972,13 +1972,13 @@ ov02_func_020e32a4: @ 0x020e32a4
 
 	thumb_func_start ov02_func_020e32e4
 ov02_func_020e32e4: @ 0x020e32e4
-	bl func_0201dcc8
+	bl Sound_IsPlaying
 	cmp r0, #0
 	beq .Lov02_020e32f6
 	movs r0, #0x1b
 	lsls r0, r0, #6
 	ldr r0, [r4, r0]
-	bl func_0201dd28
+	bl Sound_Stop
 .Lov02_020e32f6:
 	movs r1, #1
 	ldr r0, ov02_data_020e33e0 @ =0x0000011d
@@ -2023,13 +2023,13 @@ ov02_func_020e32e4: @ 0x020e32e4
 	strb r1, [r4, r0]
 	adds r0, #0x54
 	ldr r0, [r4, r0]
-	bl func_0201dcc8
+	bl Sound_IsPlaying
 	cmp r0, #0
 	beq .Lov02_020e3360
 	movs r0, #0x1b
 	lsls r0, r0, #6
 	ldr r0, [r4, r0]
-	bl func_0201dd28
+	bl Sound_Stop
 .Lov02_020e3360:
 	movs r1, #1
 	ldr r0, ov02_data_020e33e0 @ =0x0000011d
@@ -3413,13 +3413,13 @@ ov02_func_020e4048: @ 0x020e4048
 	movs r0, #0x1b
 	lsls r0, r0, #6
 	ldr r0, [r5, r0]
-	bl func_0201dcc8
+	bl Sound_IsPlaying
 	cmp r0, #0
 	beq .Lov02_020e4144
 	movs r0, #0x1b
 	lsls r0, r0, #6
 	ldr r0, [r5, r0]
-	bl func_0201dd28
+	bl Sound_Stop
 .Lov02_020e4144:
 	movs r1, #1
 	movs r0, #0x1b
@@ -3457,13 +3457,13 @@ ov02_func_020e4048: @ 0x020e4048
 	beq .Lov02_020e41b8
 	subs r0, r3, #5
 	ldr r0, [r5, r0]
-	bl func_0201dcc8
+	bl Sound_IsPlaying
 	cmp r0, #0
 	beq .Lov02_020e41a2
 	movs r0, #0x1b
 	lsls r0, r0, #6
 	ldr r0, [r5, r0]
-	bl func_0201dd28
+	bl Sound_Stop
 .Lov02_020e41a2:
 	movs r1, #1
 	movs r0, #0x1b

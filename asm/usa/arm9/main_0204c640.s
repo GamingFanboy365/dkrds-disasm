@@ -819,7 +819,7 @@ func_0204cc3c: @ 0x0204cc3c
 	ldr r0, data_0204cc68 @ =0x027e0c48
 	adds r1, r5, #0
 	movs r2, #8
-	bl func_0201822c
+	bl Input_AddHandler
 	movs r0, #0x61
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
@@ -838,7 +838,7 @@ func_0204cc6c: @ 0x0204cc6c
 	adds r4, r1, #0
 	ldr r0, data_0204ccbc @ =0x027e0c48
 	adds r1, r5, #0
-	bl func_0201829c
+	bl Input_Read
 	movs r0, #0x61
 	ldr r1, [r5, #0x14]
 	lsls r0, r0, #2
@@ -890,7 +890,7 @@ func_0204ccc0: @ 0x0204ccc0
 	strb r1, [r0]
 	ldr r0, data_0204cd0c @ =0x027e0c48
 	adds r1, r4, #0
-	bl func_0201825c
+	bl Input_RemoveHandler
 .L0204ccda:
 	ldr r1, [r4, #0x1c]
 	cmp r1, #0
@@ -913,7 +913,7 @@ func_0204ccc0: @ 0x0204ccc0
 	strb r1, [r0]
 	ldr r0, data_0204cd0c @ =0x027e0c48
 	adds r1, r4, #0
-	bl func_0201825c
+	bl Input_RemoveHandler
 .L0204cd08:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -936,7 +936,7 @@ func_0204cd10: @ 0x0204cd10
 	bne .L0204cd68
 	ldr r0, data_0204cd8c @ =0x027e0c48
 	adds r1, r5, #0
-	bl func_0201829c
+	bl Input_Read
 	movs r1, #0x61
 	ldr r2, [r5, #0x14]
 	lsls r1, r1, #2
@@ -956,12 +956,12 @@ func_0204cd10: @ 0x0204cd10
 	strb r1, [r0]
 	ldr r0, data_0204cd8c @ =0x027e0c48
 	adds r1, r5, #0
-	bl func_02018268
+	bl Input_HasHandler
 	cmp r0, #0
 	beq .L0204cd68
 	ldr r0, data_0204cd8c @ =0x027e0c48
 	adds r1, r5, #0
-	bl func_0201825c
+	bl Input_RemoveHandler
 .L0204cd68:
 	cmp r4, #3
 	bne .L0204cd88
@@ -971,12 +971,12 @@ func_0204cd10: @ 0x0204cd10
 	strb r1, [r0]
 	ldr r0, data_0204cd8c @ =0x027e0c48
 	adds r1, r5, #0
-	bl func_02018268
+	bl Input_HasHandler
 	cmp r0, #0
 	beq .L0204cd88
 	ldr r0, data_0204cd8c @ =0x027e0c48
 	adds r1, r5, #0
-	bl func_0201825c
+	bl Input_RemoveHandler
 .L0204cd88:
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -989,12 +989,12 @@ func_0204cd90: @ 0x0204cd90
 	adds r4, r0, #0
 	ldr r0, data_0204cdac @ =0x027e0c48
 	adds r1, r4, #0
-	bl func_02018268
+	bl Input_HasHandler
 	cmp r0, #0
 	beq .L0204cda8
 	ldr r0, data_0204cdac @ =0x027e0c48
 	adds r1, r4, #0
-	bl func_0201825c
+	bl Input_RemoveHandler
 .L0204cda8:
 	adds r0, r4, #0
 	pop {r4, pc}
@@ -2136,7 +2136,7 @@ func_0204d728: @ 0x0204d728
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0204d76e
-	bl func_0201dcc8
+	bl Sound_IsPlaying
 	cmp r0, #0
 	bne .L0204d782
 .L0204d76e:
@@ -2182,13 +2182,13 @@ func_0204d728: @ 0x0204d728
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0204d7e2
-	bl func_0201dcc8
+	bl Sound_IsPlaying
 	cmp r0, #0
 	beq .L0204d7e2
 	adds r0, r4, #0
 	adds r0, #0xcc
 	ldr r0, [r0]
-	bl func_0201dd28
+	bl Sound_Stop
 	movs r0, #0
 	adds r4, #0xcc
 	str r0, [r4]
@@ -2991,7 +2991,7 @@ func_0204dd5c: @ 0x0204dd5c
 	adds r1, r6, #0
 	ldr r0, data_0204de0c @ =0x027e0c48
 	adds r1, #0x48
-	bl func_0201825c
+	bl Input_RemoveHandler
 	adds r0, r6, #0
 	bl ObjectBase_Dtor
 	adds r0, r6, #0
@@ -3089,7 +3089,7 @@ func_0204de10: @ 0x0204de10
 	adds r1, r6, #0
 	ldr r0, data_0204dec8 @ =0x027e0c48
 	adds r1, #0x48
-	bl func_0201825c
+	bl Input_RemoveHandler
 	adds r0, r6, #0
 	bl ObjectBase_Dtor
 	adds r0, r6, #0
@@ -3114,7 +3114,7 @@ func_0204decc: @ 0x0204decc
 	ldr r0, data_0204df4c @ =0x027e0c48
 	adds r1, #0x48
 	movs r2, #4
-	bl func_0201822c
+	bl Input_AddHandler
 	adds r0, r4, #0
 	ldr r1, data_0204df50 @ =0x00002ffd
 	adds r0, #0x56
@@ -3854,7 +3854,7 @@ func_0204e474: @ 0x0204e474
 	adds r1, r5, #0
 	ldr r0, data_0204e638 @ =0x027e0c48
 	adds r1, #0x48
-	bl func_0201829c
+	bl Input_Read
 	movs r0, #0x7a
 	lsls r0, r0, #2
 	ldr r4, [r5, r0]
@@ -3872,7 +3872,7 @@ func_0204e474: @ 0x0204e474
 	adds r0, r5, #0
 	adds r0, #0x5c
 	movs r2, #2
-	bl func_020183d0
+	bl KeyRepeat_Update
 	cmp r0, #0
 	beq .L0204e4ee
 	cmp r4, #9
@@ -3923,7 +3923,7 @@ func_0204e474: @ 0x0204e474
 	adds r0, r5, #0
 	adds r0, #0x6c
 	movs r2, #2
-	bl func_020183d0
+	bl KeyRepeat_Update
 	cmp r0, #0
 	beq .L0204e564
 	cmp r4, #9
@@ -3992,7 +3992,7 @@ func_0204e474: @ 0x0204e474
 	adds r0, r5, #0
 	adds r0, #0x7c
 	movs r2, #2
-	bl func_020183d0
+	bl KeyRepeat_Update
 	cmp r0, #0
 	beq .L0204e5a0
 	cmp r4, #0
@@ -4024,7 +4024,7 @@ func_0204e474: @ 0x0204e474
 	adds r0, r5, #0
 	adds r0, #0x8c
 	movs r2, #2
-	bl func_020183d0
+	bl KeyRepeat_Update
 	cmp r0, #0
 	beq .L0204e5dc
 	cmp r4, #9
@@ -5653,7 +5653,7 @@ func_0204f178: @ 0x0204f178
 	adds r1, r4, #0
 	ldr r0, data_0204f1b0 @ =0x027e0c48
 	adds r1, #0x48
-	bl func_0201825c
+	bl Input_RemoveHandler
 	ldr r0, data_0204f1b4 @ =0x020d27b0
 	movs r1, #0
 	str r1, [r0, #4]
@@ -5684,7 +5684,7 @@ func_0204f1b8: @ 0x0204f1b8
 	adds r1, r4, #0
 	ldr r0, data_0204f1f8 @ =0x027e0c48
 	adds r1, #0x48
-	bl func_0201825c
+	bl Input_RemoveHandler
 	ldr r0, data_0204f1fc @ =0x020d27b0
 	movs r1, #0
 	str r1, [r0, #4]
@@ -5713,7 +5713,7 @@ func_0204f200: @ 0x0204f200
 	ldr r0, data_0204f2a4 @ =0x027e0c48
 	adds r1, #0x48
 	movs r2, #5
-	bl func_0201822c
+	bl Input_AddHandler
 	adds r0, r4, #0
 	movs r1, #8
 	adds r0, #0x56
@@ -5808,7 +5808,7 @@ func_0204f2b4: @ 0x0204f2b4
 	adds r1, r4, #0
 	ldr r0, data_0204f388 @ =0x027e0c48
 	adds r1, #0x48
-	bl func_0201829c
+	bl Input_Read
 	adds r0, r4, #0
 	adds r0, #0xb7
 	ldrb r1, [r0]
@@ -7104,7 +7104,7 @@ func_0204fe64: @ 0x0204fe64
 	adds r0, r4, #0
 	adds r0, #0x5c
 	movs r2, #2
-	bl func_020183d0
+	bl KeyRepeat_Update
 	cmp r0, #0
 	beq .L0204ff3a
 	adds r0, r4, #0
@@ -7135,7 +7135,7 @@ func_0204fe64: @ 0x0204fe64
 	adds r0, r4, #0
 	adds r0, #0x6c
 	movs r2, #2
-	bl func_020183d0
+	bl KeyRepeat_Update
 	cmp r0, #0
 	beq .L0204ff80
 	adds r0, r4, #0

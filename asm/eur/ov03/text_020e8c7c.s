@@ -205,13 +205,13 @@ ov03_func_020e8df8: @ 0x020e8df8
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov03_020e8e20
-	bl func_0201dff4
+	bl Sound_IsPlaying
 	cmp r0, #0
 	beq .Lov03_020e8e20
 	movs r0, #0x85
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_0201e054
+	bl Sound_Stop
 	movs r0, #0x85
 	movs r1, #0
 	lsls r0, r0, #2
@@ -8139,7 +8139,7 @@ ov03_func_020ecb30: @ 0x020ecb30
 	adds r0, r4, #0
 	adds r0, #0xd8
 	ldr r0, [r0]
-	bl func_0201e054
+	bl Sound_Stop
 	adds r0, r4, #0
 	bl Object_Destroy
 .Lov03_020ecb66:

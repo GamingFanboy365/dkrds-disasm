@@ -79,14 +79,14 @@ func_02034304: @ 0x02034304
 	lsls r1, r1, #2
 	ldr r0, data_02034488 @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_02018268
+	bl Input_HasHandler
 	cmp r0, #0
 	beq .L0203435e
 	movs r1, #0x62
 	lsls r1, r1, #2
 	ldr r0, data_02034488 @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_0201825c
+	bl Input_RemoveHandler
 .L0203435e:
 	ldr r0, data_0203448c @ =0x027e0be4
 	movs r1, #0x4a
@@ -112,7 +112,7 @@ func_02034304: @ 0x02034304
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L020343a2
-	bl func_0201dd28
+	bl Sound_Stop
 	ldr r0, data_02034498 @ =0x000007d8
 	movs r1, #0
 	str r1, [r4, r0]
@@ -275,14 +275,14 @@ func_0203449c: @ 0x0203449c
 	lsls r1, r1, #2
 	ldr r0, data_02034628 @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_02018268
+	bl Input_HasHandler
 	cmp r0, #0
 	beq .L020344f6
 	movs r1, #0x62
 	lsls r1, r1, #2
 	ldr r0, data_02034628 @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_0201825c
+	bl Input_RemoveHandler
 .L020344f6:
 	ldr r0, data_0203462c @ =0x027e0be4
 	movs r1, #0x4a
@@ -308,7 +308,7 @@ func_0203449c: @ 0x0203449c
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L0203453a
-	bl func_0201dd28
+	bl Sound_Stop
 	ldr r0, data_02034638 @ =0x000007d8
 	movs r1, #0
 	str r1, [r4, r0]
@@ -474,14 +474,14 @@ func_0203463c: @ 0x0203463c
 	lsls r1, r1, #2
 	ldr r0, data_020347c0 @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_02018268
+	bl Input_HasHandler
 	cmp r0, #0
 	beq .L02034696
 	movs r1, #0x62
 	lsls r1, r1, #2
 	ldr r0, data_020347c0 @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_0201825c
+	bl Input_RemoveHandler
 .L02034696:
 	ldr r0, data_020347c4 @ =0x027e0be4
 	movs r1, #0x4a
@@ -507,7 +507,7 @@ func_0203463c: @ 0x0203463c
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L020346da
-	bl func_0201dd28
+	bl Sound_Stop
 	ldr r0, data_020347d0 @ =0x000007d8
 	movs r1, #0
 	str r1, [r4, r0]
@@ -1438,7 +1438,7 @@ func_02034b18: @ 0x02034b18
 	ldr r0, data_02034ec0 @ =0x027e0c48
 	adds r1, r4, r1
 	movs r2, #0xb
-	bl func_0201822c
+	bl Input_AddHandler
 	ldr r1, data_02034ec4 @ =0x00002fff
 	ldr r0, data_02034ec8 @ =0x00000196
 	strh r1, [r4, r0]

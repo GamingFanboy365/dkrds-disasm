@@ -3273,7 +3273,7 @@ func_01ffe748: @ 0x01ffe748
 	ldr r0, [sl, #0x7d8]
 	cmp r0, #0
 	beq .L01ffeb1c
-	blx func_0201dd28
+	blx Sound_Stop
 	mov r0, #0
 	str r0, [sl, #0x7d8]
 .L01ffeb1c:

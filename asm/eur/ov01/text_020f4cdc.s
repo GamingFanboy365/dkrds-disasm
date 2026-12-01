@@ -3324,7 +3324,7 @@ ov01_func_020f709c: @ 0x020f709c
 	ldr r0, ov01_data_020f71a4 @ =0x027e0c28
 	adds r1, r4, r1
 	movs r2, #0xb
-	bl func_02018538
+	bl Input_AddHandler
 	movs r1, #2
 	lsls r1, r1, #8
 	adds r0, r1, #0
@@ -3443,7 +3443,7 @@ ov01_func_020f71d0: @ 0x020f71d0
 	str r2, [r4, r0]
 	ldr r0, ov01_data_020f7224 @ =0x027e0c28
 	adds r1, r4, r1
-	bl func_020185a8
+	bl Input_Read
 	adds r0, r4, #0
 	bl func_0200fa90
 	adds r0, r4, #0

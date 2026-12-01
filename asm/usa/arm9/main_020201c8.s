@@ -7810,7 +7810,7 @@ func_02023d10: @ 0x02023d10
 	strh r0, [r4, r1]
 	pop {r3, r4, pc}
 .L02023d5a:
-	bl func_0201dcc8
+	bl Sound_IsPlaying
 	cmp r0, #0
 	bne .L02023d6a
 	movs r0, #0x72

@@ -409,7 +409,7 @@ ov00_func_020e4b24: @ 0x020e4b24
 	ldr r0, ov00_data_020e4f64 @ =0x027e0c28
 	adds r1, r5, r1
 	movs r2, #0xb
-	bl func_02018538
+	bl Input_AddHandler
 	bl func_02017478
 	movs r0, #0
 	ldr r2, ov00_data_020e4f68 @ =0x000008d8
@@ -1155,7 +1155,7 @@ ov00_func_020e5448: @ 0x020e5448
 	ldr r1, ov00_data_020e5794 @ =0x000008e4
 	ldr r0, ov00_data_020e5798 @ =0x027e0c28
 	adds r1, r4, r1
-	bl func_020185a8
+	bl Input_Read
 	movs r0, #0
 	adds r1, r0, #0
 	bl func_020174dc
@@ -6844,7 +6844,7 @@ ov00_func_020e80c4: @ 0x020e80c4
 	ldr r0, ov00_data_020e812c @ =0x027e0c28
 	adds r1, #0x58
 	movs r2, #6
-	bl func_02018538
+	bl Input_AddHandler
 	movs r0, #1
 	str r0, [r4, #8]
 	movs r1, #0
@@ -7106,7 +7106,7 @@ ov00_func_020e81c0: @ 0x020e81c0
 	adds r1, r4, #0
 	ldr r0, ov00_data_020e8518 @ =0x027e0c28
 	adds r1, #0x58
-	bl func_020185a8
+	bl Input_Read
 	adds r0, r4, #0
 	adds r0, #0x60
 	ldrh r0, [r0]

@@ -47,8 +47,8 @@ func_020181e0: @ 0x020181e0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020181e4
-func_020181e4: @ 0x020181e4
+	thumb_func_start Input_Init
+Input_Init: @ 0x020181e4
 	movs r2, #0
 	str r2, [r0, #4]
 	str r2, [r0]
@@ -64,8 +64,8 @@ func_020181e4: @ 0x020181e4
 data_020181fc: @ 0x020181fc
 	.word 0x00002fff
 
-	thumb_func_start func_02018200
-func_02018200: @ 0x02018200
+	thumb_func_start Input_Update
+Input_Update: @ 0x02018200
 	ldr r2, data_02018220 @ =0x04000130
 	ldrh r1, [r0, #0xa]
 	ldrh r3, [r2]
@@ -89,8 +89,8 @@ data_02018224: @ 0x02018224
 data_02018228: @ 0x02018228
 	.word 0x00002fff
 
-	thumb_func_start func_0201822c
-func_0201822c: @ 0x0201822c
+	thumb_func_start Input_AddHandler
+Input_AddHandler: @ 0x0201822c
 	push {r4, lr}
 	ldr r3, [r0, #0x14]
 	strh r2, [r1, #0xc]
@@ -117,8 +117,8 @@ func_0201822c: @ 0x0201822c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0201825c
-func_0201825c: @ 0x0201825c
+	thumb_func_start Input_RemoveHandler
+Input_RemoveHandler: @ 0x0201825c
 	ldr r3, data_02018264 @ =0x0201833d
 	adds r0, #0x14
 	bx r3
@@ -126,8 +126,8 @@ func_0201825c: @ 0x0201825c
 data_02018264: @ 0x02018264
 	.word func_0201833c
 
-	thumb_func_start func_02018268
-func_02018268: @ 0x02018268
+	thumb_func_start Input_HasHandler
+Input_HasHandler: @ 0x02018268
 	ldr r3, data_02018270 @ =0x02018325
 	adds r0, #0x14
 	bx r3
@@ -147,17 +147,17 @@ func_02018274: @ 0x02018274
 	beq .L02018298
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0201825c
+	bl Input_RemoveHandler
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl func_0201822c
+	bl Input_AddHandler
 .L02018298:
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0201829c
-func_0201829c: @ 0x0201829c
+	thumb_func_start Input_Read
+Input_Read: @ 0x0201829c
 	push {r4, r5}
 	ldr r2, [r0, #0x14]
 	ldrh r3, [r1, #0xe]
@@ -352,8 +352,8 @@ func_020183c4: @ 0x020183c4
 	str r2, [r0, #0xc]
 	bx lr
 
-	thumb_func_start func_020183d0
-func_020183d0: @ 0x020183d0
+	thumb_func_start KeyRepeat_Update
+KeyRepeat_Update: @ 0x020183d0
 	cmp r1, #0
 	bne .L020183dc
 	movs r2, #0
@@ -7038,8 +7038,8 @@ data_0201b58c: @ 0x0201b58c
 data_0201b590: @ 0x0201b590
 	.word 0x0000ffff
 
-	thumb_func_start func_0201b594
-func_0201b594: @ 0x0201b594
+	thumb_func_start SeSlot_IsActive
+SeSlot_IsActive: @ 0x0201b594
 	movs r1, #0x24
 	muls r1, r0, r1
 	ldr r0, data_0201b5a8 @ =0x020d0168

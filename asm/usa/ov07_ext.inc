@@ -54,12 +54,12 @@
 	.thumb_set func_02017b68, 0x02017b69
 	.thumb_set Vram_AssignBanks, 0x02017b91
 	.thumb_set func_02017c30, 0x02017c31
-	.thumb_set func_0201822c, 0x0201822d
-	.thumb_set func_0201825c, 0x0201825d
-	.thumb_set func_02018268, 0x02018269
-	.thumb_set func_0201829c, 0x0201829d
+	.thumb_set Input_AddHandler, 0x0201822d
+	.thumb_set Input_RemoveHandler, 0x0201825d
+	.thumb_set Input_HasHandler, 0x02018269
+	.thumb_set Input_Read, 0x0201829d
 	.thumb_set func_020183b4, 0x020183b5
-	.thumb_set func_020183d0, 0x020183d1
+	.thumb_set KeyRepeat_Update, 0x020183d1
 	.thumb_set func_02018cbc, 0x02018cbd
 	.thumb_set func_02018cfc, 0x02018cfd
 	.thumb_set func_0201b198, 0x0201b199
@@ -67,8 +67,8 @@
 	.thumb_set func_0201cfdc, 0x0201cfdd
 	.thumb_set func_0201d028, 0x0201d029
 	.thumb_set Sound_PlaySE, 0x0201d989
-	.thumb_set func_0201dcc8, 0x0201dcc9
-	.thumb_set func_0201dd28, 0x0201dd29
+	.thumb_set Sound_IsPlaying, 0x0201dcc9
+	.thumb_set Sound_Stop, 0x0201dd29
 	.thumb_set Heap_Alloc, 0x0201f95d
 	.thumb_set Heap_Free, 0x0201fad9
 	.thumb_set operator_new, 0x0201fdd5

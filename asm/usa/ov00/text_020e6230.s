@@ -36,7 +36,7 @@ ov00_func_020e6230: @ 0x020e6230
 	bne .Lov00_020e6278
 .Lov00_020e626e:
 	ldr r0, [r4, #0x28]
-	bl func_0201dd28
+	bl Sound_Stop
 	str r7, [r4, #0x28]
 	b .Lov00_020e628a
 .Lov00_020e6278:
@@ -73,7 +73,7 @@ ov00_func_020e6230: @ 0x020e6230
 	bne .Lov00_020e62c6
 .Lov00_020e62b6:
 	ldr r0, [r5, #0x48]
-	bl func_0201dd28
+	bl Sound_Stop
 	movs r0, #0
 	mvns r0, r0
 	add sp, #0x24
@@ -266,7 +266,7 @@ ov00_func_020e6420: @ 0x020e6420
 	ldr r0, ov00_data_020e6484 @ =0x027e0c48
 	adds r1, #0x18
 	movs r2, #6
-	bl func_0201822c
+	bl Input_AddHandler
 	adds r0, r5, #0
 	movs r1, #0
 	adds r0, #0x30
@@ -305,7 +305,7 @@ ov00_func_020e6488: @ 0x020e6488
 	adds r1, r4, #0
 	ldr r0, ov00_data_020e64c8 @ =0x027e0c48
 	adds r1, #0x18
-	bl func_0201825c
+	bl Input_RemoveHandler
 	ldr r1, [r4, #0x14]
 	cmp r1, #0
 	beq .Lov00_020e64a8
@@ -318,7 +318,7 @@ ov00_func_020e6488: @ 0x020e6488
 	ldr r0, [r4, #0x38]
 	cmp r0, #0
 	beq .Lov00_020e64b6
-	bl func_0201dd28
+	bl Sound_Stop
 	movs r0, #0
 	str r0, [r4, #0x38]
 .Lov00_020e64b6:
@@ -360,7 +360,7 @@ ov00_func_020e64d0: @ 0x020e64d0
 	adds r1, r5, #0
 	ldr r0, ov00_data_020e680c @ =0x027e0c48
 	adds r1, #0x18
-	bl func_0201829c
+	bl Input_Read
 	ldr r0, ov00_data_020e6810 @ =0x000008cc
 	movs r1, #0
 	ldr r2, [r7, r0]
@@ -563,7 +563,7 @@ ov00_func_020e64d0: @ 0x020e64d0
 	ldr r0, [r5, #0x38]
 	cmp r0, #0
 	beq .Lov00_020e66dc
-	bl func_0201dcc8
+	bl Sound_IsPlaying
 	cmp r0, #0
 	beq .Lov00_020e66dc
 	ldr r0, [r5, #0x3c]
@@ -585,7 +585,7 @@ ov00_func_020e64d0: @ 0x020e64d0
 	bge .Lov00_020e66dc
 .Lov00_020e66d2:
 	ldr r0, [r5, #0x38]
-	bl func_0201dd28
+	bl Sound_Stop
 	movs r0, #0
 	str r0, [r5, #0x38]
 .Lov00_020e66dc:
@@ -793,7 +793,7 @@ ov00_data_020e6834: @ 0x020e6834
 	ldr r0, [r5, #0x38]
 	cmp r0, #0
 	beq .Lov00_020e687a
-	bl func_0201dd28
+	bl Sound_Stop
 	movs r0, #0
 	str r0, [r5, #0x38]
 .Lov00_020e687a:
@@ -3628,7 +3628,7 @@ ov00_func_020e7d1c: @ 0x020e7d1c
 	mvns r1, r1
 	cmp r0, r1
 	beq .Lov00_020e7da0
-	bl func_0201dd28
+	bl Sound_Stop
 	movs r1, #0
 	movs r0, #9
 	mvns r1, r1
@@ -4291,7 +4291,7 @@ ov00_func_020e8270: @ 0x020e8270
 	movs r0, #0x69
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
-	bl func_0201dd28
+	bl Sound_Stop
 	movs r0, #0x69
 	movs r1, #0
 	lsls r0, r0, #2
@@ -5690,7 +5690,7 @@ ov00_func_020e8d50: @ 0x020e8d50
 	str r1, [r4, r0]
 	adds r0, #0x10
 	ldr r0, [r4, r0]
-	bl func_0201dd28
+	bl Sound_Stop
 .Lov00_020e8d8e:
 	pop {r4, pc}
 ov00_data_020e8d90: @ 0x020e8d90

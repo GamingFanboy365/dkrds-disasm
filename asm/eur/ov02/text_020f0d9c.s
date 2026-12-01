@@ -1357,12 +1357,12 @@ ov02_func_020f1afc: @ 0x020f1afc
 	strb r1, [r0]
 	ldr r0, ov02_data_020f1dec @ =0x000007dc
 	ldr r0, [r5, r0]
-	bl func_0201dff4
+	bl Sound_IsPlaying
 	cmp r0, #0
 	beq .Lov02_020f1c10
 	ldr r0, ov02_data_020f1dec @ =0x000007dc
 	ldr r0, [r5, r0]
-	bl func_0201e054
+	bl Sound_Stop
 .Lov02_020f1c10:
 	ldr r0, ov02_data_020f1de8 @ =0x027e0ba0
 	ldrb r0, [r0]
@@ -6728,7 +6728,7 @@ ov02_func_020f4a80: @ 0x020f4a80
 	ldr r0, ov02_data_020f4ab0 @ =0x027e0c28
 	adds r1, #0x2c
 	movs r2, #7
-	bl func_02018538
+	bl Input_AddHandler
 	adds r0, r4, #0
 	pop {r4, pc}
 ov02_data_020f4aac: @ 0x020f4aac
@@ -6763,7 +6763,7 @@ ov02_func_020f4ad0: @ 0x020f4ad0
 	adds r1, r5, #0
 	ldr r0, ov02_data_020f4cec @ =0x027e0c28
 	adds r1, #0x2c
-	bl func_020185a8
+	bl Input_Read
 	ldr r1, [r5, #0x18]
 	cmp r1, #1
 	ble .Lov02_020f4b22

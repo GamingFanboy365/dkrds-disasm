@@ -16,7 +16,7 @@ ov01_func_020e8ba4: @ 0x020e8ba4
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .Lov01_020e8bc6
-	bl func_0201dff4
+	bl Sound_IsPlaying
 	cmp r0, #0
 	bne .Lov01_020e8bda
 .Lov01_020e8bc6:
@@ -61,13 +61,13 @@ ov01_func_020e8c0c: @ 0x020e8c0c
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov01_020e8c34
-	bl func_0201dff4
+	bl Sound_IsPlaying
 	cmp r0, #0
 	beq .Lov01_020e8c34
 	movs r0, #0x9e
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_0201e054
+	bl Sound_Stop
 	movs r0, #0x9e
 	movs r1, #0
 	lsls r0, r0, #2
@@ -260,7 +260,7 @@ ov01_func_020e8d84: @ 0x020e8d84
 	lsls r1, r1, #2
 	ldr r0, ov01_data_020e8ed8 @ =0x027e0c28
 	adds r1, r4, r1
-	bl func_020185a8
+	bl Input_Read
 	adds r0, r4, #0
 	bl func_0200fa90
 	movs r3, #0x9f
@@ -4257,7 +4257,7 @@ ov01_func_020eae78: @ 0x020eae78
 	ldr r0, ov01_data_020eaf20 @ =0x027e0c28
 	adds r1, r5, r1
 	movs r2, #9
-	bl func_02018538
+	bl Input_AddHandler
 	ldr r0, ov01_data_020eaf24 @ =0x00000262
 	movs r1, #0
 	strh r1, [r5, r0]
@@ -4371,7 +4371,7 @@ ov01_func_020eafbc: @ 0x020eafbc
 	lsls r1, r1, #2
 	ldr r0, ov01_data_020eafe0 @ =0x027e0c28
 	adds r1, r4, r1
-	bl func_020185a8
+	bl Input_Read
 	adds r0, r4, #0
 	bl func_0200f7a0
 	movs r0, #0x87
@@ -4526,7 +4526,7 @@ ov01_func_020eb0dc: @ 0x020eb0dc
 	adds r4, r1, #0
 	cmp r0, #0
 	beq .Lov01_020eb0f4
-	bl func_0201dff4
+	bl Sound_IsPlaying
 	cmp r0, #0
 	bne .Lov01_020eb108
 .Lov01_020eb0f4:
@@ -4579,13 +4579,13 @@ ov01_func_020eb14c: @ 0x020eb14c
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov01_020eb174
-	bl func_0201dff4
+	bl Sound_IsPlaying
 	cmp r0, #0
 	beq .Lov01_020eb174
 	movs r0, #0x9d
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_0201e054
+	bl Sound_Stop
 	movs r0, #0x9d
 	movs r1, #0
 	lsls r0, r0, #2
@@ -6831,7 +6831,7 @@ ov01_func_020ec1c4: @ 0x020ec1c4
 	ldr r0, ov01_data_020ec2bc @ =0x027e0c28
 	adds r1, r4, r1
 	movs r2, #9
-	bl func_02018538
+	bl Input_AddHandler
 	ldr r0, ov01_data_020ec2c0 @ =0x000003ea
 	movs r1, #0
 	strh r1, [r4, r0]
@@ -6971,7 +6971,7 @@ ov01_func_020ec370: @ 0x020ec370
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .Lov01_020ec386
-	bl func_0201dff4
+	bl Sound_IsPlaying
 	cmp r0, #0
 	bne .Lov01_020ec398
 .Lov01_020ec386:
@@ -7022,12 +7022,12 @@ ov01_func_020ec3dc: @ 0x020ec3dc
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov01_020ec402
-	bl func_0201dff4
+	bl Sound_IsPlaying
 	cmp r0, #0
 	beq .Lov01_020ec402
 	ldr r0, ov01_data_020ec408 @ =0x00000408
 	ldr r0, [r4, r0]
-	bl func_0201e054
+	bl Sound_Stop
 	ldr r0, ov01_data_020ec408 @ =0x00000408
 	movs r1, #0
 	str r1, [r4, r0]
@@ -7286,7 +7286,7 @@ ov01_func_020ec584: @ 0x020ec584
 	lsls r1, r1, #2
 	ldr r0, ov01_data_020ec6e4 @ =0x027e0c28
 	adds r1, r4, r1
-	bl func_020185a8
+	bl Input_Read
 	movs r0, #0xfe
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
@@ -7445,7 +7445,7 @@ ov01_func_020ec6f8: @ 0x020ec6f8
 	adds3 r0, r0, 4
 	ldr r4, [r5, #0x14]
 	ldr r0, [r5, r0]
-	bl func_0201e054
+	bl Sound_Stop
 	ldr r1, [r4, #8]
 	ldr r2, [r4, #0xc]
 	ldr r3, [r4, #0x10]
@@ -7865,7 +7865,7 @@ ov01_func_020eca3c: @ 0x020eca3c
 	ldr r0, ov01_data_020ecb04 @ =0x027e0c28
 	adds r1, r4, r1
 	movs r2, #9
-	bl func_02018538
+	bl Input_AddHandler
 	ldr r0, ov01_data_020ecb08 @ =0x00000126
 	movs r1, #0
 	strh r1, [r4, r0]
@@ -7930,7 +7930,7 @@ ov01_func_020ecb10: @ 0x020ecb10
 	lsls r1, r1, #2
 	ldr r0, ov01_data_020ecbe4 @ =0x027e0c28
 	adds r1, r4, r1
-	bl func_020185a8
+	bl Input_Read
 	movs r0, #0xf6
 	lsls r0, r0, #2
 	adds r0, r4, r0

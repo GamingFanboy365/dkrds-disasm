@@ -2948,8 +2948,8 @@ func_0201d6b4: @ 0x0201d6b4
 data_0201d6cc: @ 0x0201d6cc
 	.word 0x020d304c
 
-	thumb_func_start func_0201d6d0
-func_0201d6d0: @ 0x0201d6d0
+	thumb_func_start SoundRef_Find
+SoundRef_Find: @ 0x0201d6d0
 	ldr r3, data_0201d6f0 @ =0x020d304c
 	movs r2, #0
 .L0201d6d4:
@@ -3035,8 +3035,8 @@ func_0201d740: @ 0x0201d740
 data_0201d754: @ 0x0201d754
 	.word 0x020d304c
 
-	thumb_func_start func_0201d758
-func_0201d758: @ 0x0201d758
+	thumb_func_start SoundRef_Clear
+SoundRef_Clear: @ 0x0201d758
 	movs r1, #0
 	str r1, [r0, #0x18]
 	str r1, [r0, #0x1c]
@@ -3524,7 +3524,7 @@ func_0201daa4: @ 0x0201daa4
 	cmp r1, #1
 	bne .L0201db1c
 	bl func_0201d6f4
-	bl func_0201d758
+	bl SoundRef_Clear
 .L0201db1c:
 	movs r0, #0
 	str r0, [r5]
@@ -4150,7 +4150,7 @@ func_0201de68: @ 0x0201de68
 	cmp r5, #0
 	bne .L0201dfdc
 	adds r0, r4, #0
-	bl func_0201d758
+	bl SoundRef_Clear
 .L0201dfdc:
 	add sp, #0x38
 	ldr r0, [r4, #0x18]
@@ -4166,8 +4166,8 @@ data_0201dfec: @ 0x0201dfec
 data_0201dff0: @ 0x0201dff0
 	.word 0x020d2f1c
 
-	thumb_func_start func_0201dff4
-func_0201dff4: @ 0x0201dff4
+	thumb_func_start Sound_IsPlaying
+Sound_IsPlaying: @ 0x0201dff4
 	push {r3, r4, r5, lr}
 	cmp r0, #0
 	bne .L0201dffe
@@ -4179,7 +4179,7 @@ func_0201dff4: @ 0x0201dff4
 	lsrs r1, r1, #2
 	cmp r1, #1
 	bne .L0201e016
-	bl func_0201d6d0
+	bl SoundRef_Find
 	cmp r0, #0
 	bne .L0201e014
 	movs r0, #0
@@ -4207,7 +4207,7 @@ func_0201dff4: @ 0x0201dff4
 	b .L0201e04a
 .L0201e03a:
 	adds r0, r1, #0
-	bl func_0201b8b4
+	bl SeSlot_IsActive
 	pop {r3, r4, r5, pc}
 .L0201e042:
 	adds r0, r1, #0
@@ -4220,8 +4220,8 @@ func_0201dff4: @ 0x0201dff4
 data_0201e050: @ 0x0201e050
 	.word 0x020d2f4c
 
-	thumb_func_start func_0201e054
-func_0201e054: @ 0x0201e054
+	thumb_func_start Sound_Stop
+Sound_Stop: @ 0x0201e054
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	beq .L0201e0ac
@@ -4230,11 +4230,11 @@ func_0201e054: @ 0x0201e054
 	lsrs r1, r1, #2
 	cmp r1, #1
 	bne .L0201e076
-	bl func_0201d6d0
+	bl SoundRef_Find
 	cmp r0, #0
 	beq .L0201e074
 	ldr r5, [r0, #0x1c]
-	bl func_0201d758
+	bl SoundRef_Clear
 	b .L0201e076
 .L0201e074:
 	movs r5, #0
@@ -4293,7 +4293,7 @@ func_0201e0c8: @ 0x0201e0c8
 	ands r1, r5
 	lsrs r1, r1, #2
 	beq .L0201e0e6
-	bl func_0201d6d0
+	bl SoundRef_Find
 	cmp r0, #0
 	beq .L0201e13e
 	str r7, [r0, #0x20]
@@ -4407,7 +4407,7 @@ func_0201e19c: @ 0x0201e19c
 	ands r2, r6
 	lsrs r2, r2, #2
 	beq .L0201e1b6
-	bl func_0201d6d0
+	bl SoundRef_Find
 	str r7, [r0, #0x24]
 	pop {r3, r4, r5, r6, r7, pc}
 .L0201e1b6:
@@ -4455,7 +4455,7 @@ func_0201e1f0: @ 0x0201e1f0
 	adds r2, r5, #0
 	cmp r1, #1
 	bne .L0201e20c
-	bl func_0201d6d0
+	bl SoundRef_Find
 	ldr r2, [r0, #0x1c]
 .L0201e20c:
 	movs r0, #0xf0
@@ -4625,7 +4625,7 @@ func_0201e330: @ 0x0201e330
 	adds r4, r1, #0
 	cmp r0, #0
 	beq .L0201e34c
-	bl func_0201d6d0
+	bl SoundRef_Find
 	cmp r0, #0
 	beq .L0201e34c
 	ldr r1, [r4]

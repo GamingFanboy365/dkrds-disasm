@@ -315,7 +315,7 @@ ov04_func_020e2204: @ 0x020e2204
 	ldr r0, ov04_data_020e2544 @ =0x027e0c48
 	adds r1, r4, r1
 	movs r2, #3
-	bl func_0201822c
+	bl Input_AddHandler
 	movs r0, #0xaf
 	str r0, [sp]
 	movs r0, #1
@@ -500,7 +500,7 @@ ov04_func_020e25fc: @ 0x020e25fc
 	lsls r1, r1, #2
 	ldr r0, ov04_data_020e2700 @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_0201825c
+	bl Input_RemoveHandler
 	movs r0, #5
 	lsls r0, r0, #6
 	adds r0, r4, r0
@@ -618,7 +618,7 @@ ov04_func_020e2704: @ 0x020e2704
 	lsls r1, r1, #2
 	ldr r0, ov04_data_020e2810 @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_0201825c
+	bl Input_RemoveHandler
 	movs r0, #5
 	lsls r0, r0, #6
 	adds r0, r4, r0
@@ -739,7 +739,7 @@ ov04_func_020e2814: @ 0x020e2814
 	lsls r1, r1, #2
 	ldr r0, ov04_data_020e2918 @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_0201825c
+	bl Input_RemoveHandler
 	movs r0, #5
 	lsls r0, r0, #6
 	adds r0, r4, r0
@@ -957,7 +957,7 @@ ov04_func_020e29f4: @ 0x020e29f4
 	lsls r1, r1, #2
 	ldr r0, ov04_data_020e2d0c @ =0x027e0c48
 	adds r1, r4, r1
-	bl func_0201829c
+	bl Input_Read
 	movs r0, #0x79
 	lsls r0, r0, #2
 	ldrh r1, [r4, r0]

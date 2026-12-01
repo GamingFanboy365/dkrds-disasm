@@ -8359,7 +8359,7 @@ func_0202403c: @ 0x0202403c
 	strh r0, [r4, r1]
 	pop {r3, r4, pc}
 .L02024086:
-	bl func_0201dff4
+	bl Sound_IsPlaying
 	cmp r0, #0
 	bne .L02024096
 	movs r0, #0x72
