@@ -157,7 +157,7 @@ func_02050c00: @ 0x02050c00
 	movs r0, #8
 	tst r0, r1
 	beq .L02050c20
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r3, data_02050db0 @ =0x0209bcdc
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -167,7 +167,7 @@ func_02050c00: @ 0x02050c00
 	movs r0, #2
 	tst r0, r1
 	beq .L02050c98
-	bl func_020448b8
+	bl Sound_PlayButton3
 	adds r0, r4, #0
 	adds r0, #0xb6
 	ldrb r0, [r0]
@@ -1469,21 +1469,21 @@ func_020515fc: @ 0x020515fc
 	ldr r0, [r4, #0x48]
 	cmp r0, #0
 	beq .L02051660
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x48]
 .L02051660:
 	ldr r0, [r4, #0x50]
 	cmp r0, #0
 	beq .L0205166e
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x50]
 .L0205166e:
 	ldr r0, [r4, #0x54]
 	cmp r0, #0
 	beq .L0205167c
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x54]
 .L0205167c:
@@ -1549,21 +1549,21 @@ func_0205169c: @ 0x0205169c
 	ldr r0, [r4, #0x48]
 	cmp r0, #0
 	beq .L02051700
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x48]
 .L02051700:
 	ldr r0, [r4, #0x50]
 	cmp r0, #0
 	beq .L0205170e
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x50]
 .L0205170e:
 	ldr r0, [r4, #0x54]
 	cmp r0, #0
 	beq .L0205171c
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x54]
 .L0205171c:
@@ -1620,7 +1620,7 @@ func_0205175c: @ 0x0205175c
 	ldrb r0, [r0]
 	bl func_0201d384
 	adds r0, r4, #0
-	bl func_0200e57c
+	bl Object_Destroy
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 data_02051794: @ 0x02051794
@@ -1722,7 +1722,7 @@ func_020517f8: @ 0x020517f8
 	ldr r0, [r4, #0x48]
 	cmp r0, #0
 	beq .L0205183e
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x48]
 .L0205183e:
@@ -1847,7 +1847,7 @@ func_020517f8: @ 0x020517f8
 .L02051920:
 	cmp r0, #0
 	beq .L0205192c
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x50]
 .L0205192c:
@@ -1876,7 +1876,7 @@ func_020517f8: @ 0x020517f8
 	ldr r0, [r4, #0x48]
 	cmp r0, #0
 	beq .L02051962
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x48]
 .L02051962:
@@ -1915,7 +1915,7 @@ func_02051990: @ 0x02051990
 	ldr r3, data_020519ac @ =0x0209be6c
 	ldm r3!, {r1, r2}
 	bl func_0200e55c
-	bl func_020448b8
+	bl Sound_PlayButton3
 .L020519a8:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -2326,7 +2326,7 @@ func_02051cc0: @ 0x02051cc0
 .L02051cd6:
 	cmp r0, #0
 	beq .L02051ce2
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x54]
 .L02051ce2:
@@ -2522,7 +2522,7 @@ func_02051d30: @ 0x02051d30
 	ldr r0, [r4, #0x48]
 	cmp r0, #0
 	beq .L02051eba
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x48]
 	b .L02051eba
@@ -2685,7 +2685,7 @@ func_02051ef0: @ 0x02051ef0
 	ldr r0, [r4, #0x48]
 	cmp r0, #0
 	beq .L02051fc4
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x48]
 .L02051fc4:
@@ -3260,7 +3260,7 @@ func_020523d4: @ 0x020523d4
 	ldr r0, [r6, #0x54]
 	cmp r0, #0
 	beq .L02052440
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r6, #0x54]
 .L02052440:
@@ -4390,11 +4390,11 @@ func_02052c34: @ 0x02052c34
 	ldrb r1, [r1, #0x17]
 	subs r0, r2, r0
 	subs r0, #0x10
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r7, r0, #0
 	adds r0, r4, #0
 	adds r1, r7, #0
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r1, r0, #1
 	adds r0, r5, #0
 	adds r0, #0xc3
@@ -5285,19 +5285,19 @@ func_0205331c: @ 0x0205331c
 	adds r0, #1
 	movs r1, #0
 	movs r3, #3
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	add r0, sp, #0
 	adds r0, #1
 	movs r1, #3
 	adds r2, r6, #0
 	movs r3, #0xc
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	add r0, sp, #0
 	adds r0, #1
 	movs r1, #0xf
 	adds r2, r4, #0
 	movs r3, #1
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	ldr r0, data_02053414 @ =0x027e0bc0
 	ldr r3, data_02053418 @ =0x0000ffff
 	ldr r0, [r0]
@@ -5857,7 +5857,7 @@ func_020537a4: @ 0x020537a4
 .L020537de:
 	cmp r3, #0
 	bne .L020537f0
-	bl func_020448b8
+	bl Sound_PlayButton3
 	adds r0, r4, #0
 	bl func_02053870
 	add sp, #0x10
@@ -6678,7 +6678,7 @@ func_02053e1c: @ 0x02053e1c
 	ldr r0, [r6, #0x7c]
 	cmp r0, #0
 	beq .L02053e82
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r6, #0x7c]
 .L02053e82:
@@ -7413,7 +7413,7 @@ func_02054160: @ 0x02054160
 .L02054436:
 	cmp r6, #0
 	beq .L02054444
-	bl func_020448b8
+	bl Sound_PlayButton3
 	adds r0, r5, #0
 	bl func_020537a4
 .L02054444:
@@ -7976,7 +7976,7 @@ func_020546bc: @ 0x020546bc
 	tst r1, r0
 	beq .L020548a8
 	str r0, [r4, #0x2c]
-	bl func_020448b8
+	bl Sound_PlayButton3
 	adds r0, r4, #0
 	bl func_02054b0c
 .L020548a8:
@@ -8145,7 +8145,7 @@ func_020549e8: @ 0x020549e8
 	bl func_02054b0c
 	movs r0, #2
 	str r0, [r4, #0x2c]
-	bl func_020448b8
+	bl Sound_PlayButton3
 	pop {r4, pc}
 	.byte 0x00, 0x00
 

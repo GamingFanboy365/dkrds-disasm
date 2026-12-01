@@ -31,7 +31,7 @@
 	.thumb_set AssetDeps_Add, 0x0200d921
 	.thumb_set func_0200d9d4, 0x0200d9d5
 	.thumb_set Asset_GetThunk, 0x0200e0cd
-	.thumb_set func_0200e588, 0x0200e589
+	.thumb_set Object_Destroy, 0x0200e589
 	.thumb_set func_0200e854, 0x0200e855
 	.thumb_set func_0200e874, 0x0200e875
 	.thumb_set func_0200e8a0, 0x0200e8a1
@@ -141,7 +141,7 @@
 	.set func_02041748, 0x02041748
 	.type func_02041748, %function
 	.thumb_set Scene_Ctor, 0x020417d5
-	.thumb_set func_020417f0, 0x020417f1
+	.thumb_set Scene_Dtor, 0x020417f1
 	.thumb_set Scene_Find, 0x02041825
 	.thumb_set Scene_GetDef, 0x02041849
 	.thumb_set Character_DeclareAssets, 0x0204197d

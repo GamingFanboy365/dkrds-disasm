@@ -5394,7 +5394,7 @@ func_02077340: @ 0x02077340
 	movs r1, #0
 	adds r2, r6, #0
 	blx MI_CpuFill8
-	bl func_0207487c
+	bl OS_Terminate
 	pop {r3, r4, r5, r6, r7, pc}
 .L02077396:
 	ldr r0, [r5, #0x1c]
@@ -7026,7 +7026,7 @@ func_02078050: @ 0x02078050
 	.word 0x8f548713, 0x402343eb, 0x68538753, 0xd0072b00
 	.word 0x0e090609, 0x47982200, 0xbdf8b002
 .L020781b0:
-	bl func_0207487c
+	bl OS_Terminate
 .L020781b4:
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}

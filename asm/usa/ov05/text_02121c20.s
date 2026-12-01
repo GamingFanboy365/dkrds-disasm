@@ -5541,7 +5541,7 @@ ov05_func_02124b58: @ 0x02124b58
 	bl ov05_func_021388f4
 	cmp r0, #0
 	bne .Lov05_02124b9c
-	bl func_0207487c
+	bl OS_Terminate
 .Lov05_02124b9c:
 	ldr r0, [sp]
 	cmp r0, #0

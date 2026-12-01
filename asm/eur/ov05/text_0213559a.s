@@ -6778,7 +6778,7 @@ ov05_func_02138ca0: @ 0x02138ca0
 	ldr r0, [r1, r0]
 	ldr r1, ov05_data_02138e28 @ =0x02146198
 	bl ov05_func_02139a20
-	bl func_02085b28
+	bl atoi
 	ldr r1, ov05_data_02138e24 @ =0x020e4ae4
 	ldr r1, [r1]
 	cmp r1, #0x22
@@ -6830,7 +6830,7 @@ ov05_func_02138ca0: @ 0x02138ca0
 	adds r0, r1, r0
 	add r1, sp, #0
 	movs r2, #0xa
-	bl func_02085aac
+	bl strtol
 	adds r4, r0, #0
 	ldr r0, ov05_data_02138e18 @ =0x0214ae0c
 	ldr r5, [r0]

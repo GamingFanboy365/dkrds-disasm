@@ -2320,7 +2320,7 @@ func_02059db8: @ 0x02059db8
 	asrs r1, r2, #0x13
 	adds r0, r4, #0
 	movs r2, #0
-	blx func_0200fed4
+	blx Math_Wrap
 	movs r1, #1
 	lsls r1, r1, #0xc
 	adds r4, r0, r1
@@ -2329,7 +2329,7 @@ func_02059db8: @ 0x02059db8
 	adds r0, r4, #0
 	movs r1, #0
 	lsrs r2, r2, #0x13
-	blx func_0200fed4
+	blx Math_Wrap
 .L02059df2:
 	ldr r1, data_02059e00 @ =0x0ffff000
 	adds r0, r4, #0
@@ -4698,12 +4698,12 @@ func_0205aeb0: @ 0x0205aeb0
 	adds r0, r7, #0
 	adds r0, #9
 	movs r1, #0x10
-	blx func_01ffb258
+	blx Math_DivHW
 	str r0, [sp, #0x18]
 	ldr r0, [sp]
 	movs r1, #0xa
 	adds3 r0, r0, 6
-	blx func_01ffb258
+	blx Math_DivHW
 	lsls r5, r0, #1
 	adds r0, r7, #0
 	adds r0, #9
@@ -5121,7 +5121,7 @@ func_0205b210: @ 0x0205b210
 	ldr r2, [sp, #4]
 	subs r0, r4, #1
 	movs r1, #0
-	blx func_0200fed4
+	blx Math_Wrap
 	lsls r1, r0, #2
 	ldr r0, [sp, #0xc]
 	ldr r0, [r0, r1]
@@ -5713,7 +5713,7 @@ func_0205b7c4: @ 0x0205b7c4
 	adds r0, r2, #1
 	movs r1, #0
 	movs r2, #3
-	blx func_0200fed4
+	blx Math_Wrap
 	ldr r1, data_0205b7ec @ =0x020d5814
 	strh r0, [r1, #2]
 	movs r0, #0

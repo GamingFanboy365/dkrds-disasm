@@ -12,21 +12,21 @@
 	.thumb_set func_01ffb0e0, 0x01ffb0e1
 	.thumb_set Object_SetScale, 0x01ffb101
 	.thumb_set Object_SetRotation, 0x01ffb109
-	.thumb_set func_01ffb110, 0x01ffb111
+	.thumb_set Object_GetMatrix, 0x01ffb111
 	.set func_01ffb160, 0x01ffb160
 	.type func_01ffb160, %function
 	.set func_01ffb174, 0x01ffb174
 	.type func_01ffb174, %function
 	.set Math_StepToward, 0x01ffb23c
 	.type Math_StepToward, %function
-	.set func_01ffb258, 0x01ffb258
-	.type func_01ffb258, %function
+	.set Math_DivHW, 0x01ffb258
+	.type Math_DivHW, %function
 	.set func_01ffb294, 0x01ffb294
 	.type func_01ffb294, %function
 	.set func_01ffb6b8, 0x01ffb6b8
 	.type func_01ffb6b8, %function
-	.set func_01ffbb10, 0x01ffbb10
-	.type func_01ffbb10, %function
+	.set VEC_Scale, 0x01ffbb10
+	.type VEC_Scale, %function
 	.set func_01ffbb50, 0x01ffbb50
 	.type func_01ffbb50, %function
 	.set func_01ffbba4, 0x01ffbba4
@@ -35,8 +35,8 @@
 	.type func_01ffbbc8, %function
 	.set func_01ffbc4c, 0x01ffbc4c
 	.type func_01ffbc4c, %function
-	.set func_01ffbc9c, 0x01ffbc9c
-	.type func_01ffbc9c, %function
+	.set VEC_DistanceSq, 0x01ffbc9c
+	.type VEC_DistanceSq, %function
 	.set func_01ffbd20, 0x01ffbd20
 	.type func_01ffbd20, %function
 	.set func_01ffbd78, 0x01ffbd78
@@ -119,7 +119,7 @@
 	.thumb_set func_0200e538, 0x0200e539
 	.thumb_set func_0200e53c, 0x0200e53d
 	.thumb_set func_0200e55c, 0x0200e55d
-	.thumb_set func_0200e57c, 0x0200e57d
+	.thumb_set Object_Destroy, 0x0200e57d
 	.thumb_set func_0200e5c8, 0x0200e5c9
 	.thumb_set func_0200e65c, 0x0200e65d
 	.thumb_set func_0200e660, 0x0200e661
@@ -171,8 +171,8 @@
 	.thumb_set func_0200faac, 0x0200faad
 	.set Math_Clamp, 0x0200feb8
 	.type Math_Clamp, %function
-	.set func_0200fed4, 0x0200fed4
-	.type func_0200fed4, %function
+	.set Math_Wrap, 0x0200fed4
+	.type Math_Wrap, %function
 	.thumb_set func_020101b4, 0x020101b5
 	.thumb_set func_020105e0, 0x020105e1
 	.thumb_set func_0201067c, 0x0201067d
@@ -186,7 +186,7 @@
 	.thumb_set func_020113dc, 0x020113dd
 	.thumb_set func_020117c8, 0x020117c9
 	.thumb_set func_020117fc, 0x020117fd
-	.thumb_set func_02011ddc, 0x02011ddd
+	.thumb_set ModelInstance_InitFromAsset, 0x02011ddd
 	.thumb_set func_02011e48, 0x02011e49
 	.thumb_set func_02011ec8, 0x02011ec9
 	.thumb_set func_02011f68, 0x02011f69
@@ -497,7 +497,7 @@
 	.thumb_set func_02044340, 0x02044341
 	.thumb_set Sound_PlayPress, 0x02044889
 	.thumb_set func_020448a0, 0x020448a1
-	.thumb_set func_020448b8, 0x020448b9
+	.thumb_set Sound_PlayButton3, 0x020448b9
 	.thumb_set func_020448cc, 0x020448cd
 	.thumb_set func_020448e0, 0x020448e1
 	.thumb_set func_0204736c, 0x0204736d

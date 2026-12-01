@@ -997,7 +997,7 @@ func_0207974c: @ 0x0207974c
 	.word 0x8f548713, 0x402343eb, 0x68538753, 0xd0072b00
 	.word 0x0e090609, 0x47982200, 0xbdf8b002
 .L020798ac:
-	bl func_02075f78
+	bl OS_Terminate
 .L020798b0:
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
@@ -3952,7 +3952,7 @@ func_0207afac: @ 0x0207afac
 	ldr r0, [sp]
 	cmp r1, r0
 	beq .L0207afec
-	bl func_02075f78
+	bl OS_Terminate
 	b .L0207afec
 .L0207afd0:
 	adds r4, r5, #0
@@ -4000,13 +4000,13 @@ func_0207b008: @ 0x0207b008
 	cmp r0, #0
 	bne .L0207b028
 .L0207b022:
-	bl func_02075f78
+	bl OS_Terminate
 	b .L0207b04c
 .L0207b028:
 	ldr r0, [r4, #0x18]
 	cmp r0, r6
 	beq .L0207b032
-	bl func_02075f78
+	bl OS_Terminate
 .L0207b032:
 	ldr r0, [r4, #0xc]
 	subs3 r0, r0, 1
@@ -4142,7 +4142,7 @@ func_0207b128: @ 0x0207b128
 	bl func_0207b11c
 	cmp r0, #0
 	bne .L0207b136
-	bl func_02075f78
+	bl OS_Terminate
 .L0207b136:
 	pop {r3, pc}
 
@@ -4822,7 +4822,7 @@ func_0207b600: @ 0x0207b600
 	ldr r0, [sp]
 	cmp r0, #0
 	bne .L0207b618
-	bl func_02075f78
+	bl OS_Terminate
 .L0207b618:
 	bl func_0207b128
 	blx OS_DisableInterrupts
@@ -5813,7 +5813,7 @@ func_0207bd64: @ 0x0207bd64
 	bl func_0207bdb0
 	pop {r3, pc}
 .L0207bd8c:
-	bl func_02075f78
+	bl OS_Terminate
 .L0207bd90:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -5869,7 +5869,7 @@ func_0207bdb0: @ 0x0207bdb0
 	adds r1, r0, #0
 	bl func_0207be38
 .L0207bdea:
-	bl func_02075f78
+	bl OS_Terminate
 	pop {r3, r4, r5, pc}
 data_0207bdf0: @ 0x0207bdf0
 	.word 0x027fffa8
@@ -6417,7 +6417,7 @@ func_0207c1b8: @ 0x0207c1b8
 	ldrh r0, [r5, #2]
 	cmp r0, #0x13
 	bne .L0207c204
-	bl func_02075f78
+	bl OS_Terminate
 .L0207c204:
 	adds r0, r4, #0
 	adds r0, #0xc8

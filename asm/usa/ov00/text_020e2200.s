@@ -4876,7 +4876,7 @@ ov00_func_020e4618: @ 0x020e4618
 	movs r0, #0xc0
 	subs r0, r0, r1
 	adds r1, r2, #1
-	blx func_01ffb258
+	blx Math_DivHW
 	str r0, [sp, #0x2c]
 	ldr r0, ov00_data_020e4998 @ =0x027e0c28
 	movs r4, #0
@@ -5549,7 +5549,7 @@ ov00_data_020e4e0c: @ 0x020e4e0c
 	ldr r0, [r0]
 	subs r0, r0, r1
 	movs r1, #0x3c
-	blx func_01ffb258
+	blx Math_DivHW
 	ldr r3, ov00_data_020e4ec0 @ =0x000008c8
 	movs r1, #0
 	ldr r2, [r5, r3]
@@ -5585,7 +5585,7 @@ ov00_data_020e4e0c: @ 0x020e4e0c
 	b .Lov00_020e4e80
 .Lov00_020e4e5e:
 	movs r1, #0x3c
-	blx func_01ffb258
+	blx Math_DivHW
 	cmp r4, r0
 	bne .Lov00_020e4e74
 	ldr r0, ov00_data_020e4ec0 @ =0x000008c8
@@ -7785,7 +7785,7 @@ ov00_data_020e5ba4: @ 0x020e5ba4
 	ldr r1, [r4, #0x10]
 	ldr r0, [r0]
 	bl func_0200ef98
-	bl func_0200e588
+	bl Object_Destroy
 	movs r0, #0
 	ldrsh r0, [r4, r0]
 	adds3 r0, r0, 1

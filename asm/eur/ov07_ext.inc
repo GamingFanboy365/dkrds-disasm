@@ -17,7 +17,7 @@
 	.thumb_set func_02004f1c, 0x02004f1d
 	.thumb_set func_02004f38, 0x02004f39
 	.thumb_set func_02005360, 0x02005361
-	.thumb_set func_0200e57c, 0x0200e57d
+	.thumb_set Object_Destroy, 0x0200e57d
 	.thumb_set Object_Spawn, 0x0200eee1
 	.thumb_set func_0200ef4c, 0x0200ef4d
 	.set Math_Clamp, 0x0200feb8
@@ -130,7 +130,7 @@
 	.thumb_set func_02044868, 0x02044869
 	.thumb_set Sound_PlayPress, 0x02044889
 	.thumb_set func_020448a0, 0x020448a1
-	.thumb_set func_020448b8, 0x020448b9
+	.thumb_set Sound_PlayButton3, 0x020448b9
 	.thumb_set func_020448cc, 0x020448cd
 	.thumb_set func_020448e0, 0x020448e1
 	.thumb_set func_020448f4, 0x020448f5
@@ -143,7 +143,7 @@
 	.thumb_set func_020452e8, 0x020452e9
 	.thumb_set func_02045318, 0x02045319
 	.thumb_set func_02045348, 0x02045349
-	.thumb_set func_020453a0, 0x020453a1
+	.thumb_set VEC_Set, 0x020453a1
 	.thumb_set func_020453f4, 0x020453f5
 	.thumb_set func_0204552c, 0x0204552d
 	.thumb_set func_02045538, 0x02045539

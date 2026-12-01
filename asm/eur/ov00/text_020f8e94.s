@@ -84,7 +84,7 @@ ov00_func_020f8eec: @ 0x020f8eec
 .Lov00_020f8f1e:
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011ddc
+	bl ModelInstance_InitFromAsset
 	ldr r0, [r4, #0x14]
 	movs r1, #0x55
 	ldr r0, [r0, #0x14]
@@ -92,7 +92,7 @@ ov00_func_020f8eec: @ 0x020f8eec
 	str r0, [r4, #0x3c]
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	ldr r0, ov00_data_020f8f68 @ =0x0001151f
 	movs r2, #5
 	str r0, [sp]
@@ -208,7 +208,7 @@ ov00_func_020f8f70: @ 0x020f8f70
 	movs r2, #2
 	movs r1, #0
 	lsls r2, r2, #0x12
-	blx func_0200fed4
+	blx Math_Wrap
 	movs r1, #2
 	lsls r1, r1, #0x10
 	cmp r0, r1
@@ -475,7 +475,7 @@ ov00_func_020f91b4: @ 0x020f91b4
 	adds r1, r4, #0
 	adds r0, #0x20
 	adds r1, #0x1c
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	adds r5, r0, #0
 	bl func_02070a28
 	ldr r0, [r4, #0x30]
@@ -485,7 +485,7 @@ ov00_func_020f91b4: @ 0x020f91b4
 	ldr r2, [r4, #0x2c]
 	movs r1, #0
 	adds r7, r0, #0
-	blx func_0200fed4
+	blx Math_Wrap
 	adds r1, r0, #0
 	ldr r0, [r4, #0x34]
 	blx FX_Mul
@@ -542,7 +542,7 @@ ov00_func_020f91b4: @ 0x020f91b4
 	add r1, sp, #0
 	ldr r0, [r4, #0x2c]
 	adds r2, r1, #0
-	blx func_01ffbb10
+	blx VEC_Scale
 	adds r1, r4, #0
 	adds r1, #0x1c
 	add r0, sp, #0

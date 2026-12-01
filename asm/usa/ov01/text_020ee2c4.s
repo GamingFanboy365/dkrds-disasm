@@ -396,7 +396,7 @@ ov01_func_020ee5b8: @ 0x020ee5b8
 	ldr r0, [r5, #0x48]
 	adds r1, #0x20
 	adds r0, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	adds r1, r5, #0
 	adds r1, #0xf0
 	ldr r1, [r1]
@@ -538,7 +538,7 @@ ov01_func_020ee5b8: @ 0x020ee5b8
 	ldr r0, [r5, #0x48]
 	adds r1, #0x20
 	adds r0, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	adds r1, r5, #0
 	adds r1, #0xe8
 	ldr r1, [r1]
@@ -552,7 +552,7 @@ ov01_func_020ee5b8: @ 0x020ee5b8
 	ldr r1, [r1]
 	adds r0, #0x20
 	adds r1, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	adds r1, r5, #0
 	adds r1, #0xec
 	ldr r1, [r1]
@@ -667,7 +667,7 @@ ov01_func_020ee5b8: @ 0x020ee5b8
 	ldr r1, [r1]
 	adds r0, #0x20
 	adds r1, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	adds r1, r5, #0
 	adds r1, #0xec
 	ldr r1, [r1]
@@ -681,7 +681,7 @@ ov01_func_020ee5b8: @ 0x020ee5b8
 	ldr r1, [r1]
 	adds r0, #0x20
 	adds r1, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	adds r1, r5, #0
 	adds r1, #0xf0
 	ldr r1, [r1]
@@ -695,7 +695,7 @@ ov01_func_020ee5b8: @ 0x020ee5b8
 	ldr r1, [r1]
 	adds r0, #0x20
 	adds r1, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	adds r1, r5, #0
 	adds r1, #0xe8
 	ldr r1, [r1]
@@ -719,7 +719,7 @@ ov01_func_020ee5b8: @ 0x020ee5b8
 	adds r0, #0xfc
 	ldrh r1, [r1]
 	ldr r0, [r0]
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r4, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xf8
@@ -1041,7 +1041,7 @@ ov01_func_020eea84: @ 0x020eea84
 	ldr r0, [r0]
 	bl Object_Spawn
 	ldr r0, [r5, #0x68]
-	bl func_0200e588
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r5, #0x68]
 	adds r0, r5, #0
@@ -1233,7 +1233,7 @@ ov01_func_020eea84: @ 0x020eea84
 	movs r1, #1
 	bl ov01_func_020f2178
 	ldr r0, [r5, #0x68]
-	bl func_0200e588
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r5, #0x68]
 	b .Lov01_020eecd4
@@ -1353,7 +1353,7 @@ ov01_func_020eed60: @ 0x020eed60
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .Lov01_020eed7e
-	bl func_0200e588
+	bl Object_Destroy
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xdc
@@ -1377,7 +1377,7 @@ ov01_func_020eed8c: @ 0x020eed8c
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .Lov01_020eedaa
-	bl func_0200e588
+	bl Object_Destroy
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xdc
@@ -1613,7 +1613,7 @@ ov01_func_020eee84: @ 0x020eee84
 	ldr r1, [r1]
 	adds r0, #0x20
 	adds r1, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	cmp r0, r7
 	bge .Lov01_020eef74
 	adds r7, r0, #0
@@ -2062,7 +2062,7 @@ ov01_func_020ef2e0: @ 0x020ef2e0
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .Lov01_020ef2fe
-	bl func_0200e588
+	bl Object_Destroy
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xc0
@@ -2086,7 +2086,7 @@ ov01_func_020ef30c: @ 0x020ef30c
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .Lov01_020ef32a
-	bl func_0200e588
+	bl Object_Destroy
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xc0
@@ -2339,7 +2339,7 @@ ov01_func_020ef4f4: @ 0x020ef4f4
 	adds r0, #0x20
 	adds r1, #0x20
 	movs r5, #0
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	ldr r1, ov01_data_020ef648 @ =0x00001ccd
 	cmp r0, r1
 	bge .Lov01_020ef55e
@@ -2386,7 +2386,7 @@ ov01_func_020ef4f4: @ 0x020ef4f4
 	ldr r1, [r1]
 	adds r0, #0x20
 	adds r1, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	movs r1, #1
 	lsls r1, r1, #0xc
 	cmp r0, r1
@@ -2483,7 +2483,7 @@ ov01_func_020ef4f4: @ 0x020ef4f4
 	adds r0, r4, #0
 	adds r0, #0xb4
 	ldr r0, [r0]
-	bl func_0200e588
+	bl Object_Destroy
 	adds r0, r4, #0
 	ldr r3, ov01_data_020ef660 @ =0x020f6a18
 	movs r1, #0
@@ -2540,7 +2540,7 @@ ov01_func_020ef674: @ 0x020ef674
 	ldr r0, [r0]
 	bl Object_Spawn
 	ldr r0, [r5, #0x68]
-	bl func_0200e588
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r5, #0x68]
 .Lov01_020ef6a0:
@@ -2868,7 +2868,7 @@ ov01_func_020ef928: @ 0x020ef928
 	cmp r0, #0
 	beq .Lov01_020ef946
 	adds r0, r4, #0
-	bl func_0200e588
+	bl Object_Destroy
 .Lov01_020ef946:
 	adds r4, #0x48
 	adds r0, r4, #0
@@ -2897,7 +2897,7 @@ ov01_func_020ef950: @ 0x020ef950
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov01_020ef988
-	bl func_0200e588
+	bl Object_Destroy
 	movs r0, #0x9b
 	movs r1, #0
 	lsls r0, r0, #2
@@ -2943,7 +2943,7 @@ ov01_func_020ef9b0: @ 0x020ef9b0
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov01_020ef9e8
-	bl func_0200e588
+	bl Object_Destroy
 	movs r0, #0x9b
 	movs r1, #0
 	lsls r0, r0, #2
@@ -2984,7 +2984,7 @@ ov01_func_020efa18: @ 0x020efa18
 	adds r0, r4, #0
 	ldr r1, ov01_data_020efac4 @ =0x000008ad
 	adds r0, #0x78
-	bl func_02011de8
+	bl ModelInstance_InitFromAsset
 	ldr r0, [r4, #0x14]
 	ldr r1, [r0, #0x18]
 	adds r0, r4, #0
@@ -3009,7 +3009,7 @@ ov01_func_020efa18: @ 0x020efa18
 	lsls r1, r1, #2
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	movs r1, #0x95
 	lsls r1, r1, #2
 	ldr r0, ov01_data_020efac8 @ =0x027e0c48
@@ -3113,7 +3113,7 @@ ov01_func_020efb18: @ 0x020efb18
 	lsls r1, r1, #2
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	pop {r4, pc}
 ov01_data_020efb48: @ 0x020efb48
 	.word 0x027e0c48
@@ -3363,7 +3363,7 @@ ov01_func_020efccc: @ 0x020efccc
 	movs r0, #0x9b
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_0200e588
+	bl Object_Destroy
 	movs r0, #0x9b
 	ldr r3, ov01_data_020efd54 @ =0x020f6be4
 	movs r1, #0
@@ -3896,7 +3896,7 @@ ov01_func_020f0104: @ 0x020f0104
 	movs r0, #0x9a
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_0200e588
+	bl Object_Destroy
 	ldr r3, ov01_data_020f016c @ =0x020f6bac
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -4193,7 +4193,7 @@ ov01_func_020f0374: @ 0x020f0374
 	ldr r0, ov01_data_020f03b0 @ =0x0000019a
 	adds r1, r4, #0
 	adds r2, r4, #0
-	blx func_01ffbb10
+	blx VEC_Scale
 	pop {r4, pc}
 ov01_data_020f03b0: @ 0x020f03b0
 	.word 0x0000019a
@@ -4211,7 +4211,7 @@ ov01_func_020f03b4: @ 0x020f03b4
 	adds r4, #0xc8
 	adds r0, #0x20
 	adds r1, r4, #0
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	movs r1, #1
 	lsls r1, r1, #0x10
 	cmp r0, r1
@@ -4318,7 +4318,7 @@ ov01_func_020f0478: @ 0x020f0478
 	adds r0, r4, #0
 	ldr r1, ov01_data_020f05b4 @ =0x000008a7
 	adds r0, #0x78
-	bl func_02011de8
+	bl ModelInstance_InitFromAsset
 	ldr r0, [r4, #0x14]
 	ldr r1, [r0, #0x14]
 	adds r0, r4, #0
@@ -4337,7 +4337,7 @@ ov01_func_020f0478: @ 0x020f0478
 	adds r0, r4, #0
 	ldr r1, ov01_data_020f05bc @ =0x000008aa
 	adds r0, #0x78
-	bl func_02011de8
+	bl ModelInstance_InitFromAsset
 	ldr r0, [r4, #0x14]
 	ldr r1, [r0, #0x14]
 	adds r0, r4, #0
@@ -4356,7 +4356,7 @@ ov01_func_020f0478: @ 0x020f0478
 	adds r0, r4, #0
 	ldr r1, ov01_data_020f05c4 @ =0x000008b2
 	adds r0, #0x78
-	bl func_02011de8
+	bl ModelInstance_InitFromAsset
 	ldr r0, [r4, #0x14]
 	ldr r1, [r0, #0x18]
 	adds r0, r4, #0
@@ -4395,7 +4395,7 @@ ov01_func_020f0478: @ 0x020f0478
 	lsls r1, r1, #2
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	ldr r3, ov01_data_020f05cc @ =0x020f6cd0
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -4845,7 +4845,7 @@ ov01_func_020f0664: @ 0x020f0664
 	lsls r1, r1, #2
 	adds r0, r5, #0
 	adds r1, r5, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 ov01_data_020f08c4: @ 0x020f08c4
@@ -5044,7 +5044,7 @@ ov01_func_020f0a28: @ 0x020f0a28
 	adds r0, r4, #0
 	ldr r1, ov01_data_020f0b74 @ =0x000008a6
 	adds r0, #0x78
-	bl func_02011de8
+	bl ModelInstance_InitFromAsset
 	ldr r0, [r4, #0x14]
 	ldr r1, [r0, #0x18]
 	adds r0, r4, #0
@@ -5062,7 +5062,7 @@ ov01_func_020f0a28: @ 0x020f0a28
 	adds r0, r4, #0
 	ldr r1, ov01_data_020f0b78 @ =0x000008b1
 	adds r0, #0x78
-	bl func_02011de8
+	bl ModelInstance_InitFromAsset
 	ldr r0, [r4, #0x14]
 	ldr r1, [r0, #0x14]
 	adds r0, r4, #0
@@ -5081,7 +5081,7 @@ ov01_func_020f0a28: @ 0x020f0a28
 	movs r1, #0x8b
 	adds r0, #0x78
 	lsls r1, r1, #4
-	bl func_02011de8
+	bl ModelInstance_InitFromAsset
 	ldr r0, [r4, #0x14]
 	ldr r1, [r0, #0x14]
 	adds r0, r4, #0
@@ -5125,7 +5125,7 @@ ov01_func_020f0a28: @ 0x020f0a28
 	lsls r1, r1, #2
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	adds r0, r4, #0
 	bl ov01_func_020f0c4c
 	movs r1, #0x1e
@@ -5287,7 +5287,7 @@ ov01_func_020f0bbc: @ 0x020f0bbc
 	adds r1, r5, r2
 	lsls r0, r0, #0xc
 	adds r2, r5, r2
-	blx func_01ffbb10
+	blx VEC_Scale
 	ldr r3, ov01_data_020f0c48 @ =0x020f6ce0
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
@@ -5382,7 +5382,7 @@ ov01_func_020f0c70: @ 0x020f0c70
 	adds r1, r4, r2
 	ldr r0, ov01_data_020f0d34 @ =0x00000e66
 	adds r2, r4, r2
-	blx func_01ffbb10
+	blx VEC_Scale
 	movs r0, #0x72
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -5418,7 +5418,7 @@ ov01_func_020f0c70: @ 0x020f0c70
 	lsls r1, r1, #2
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	add sp, #0x20
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -5518,7 +5518,7 @@ ov01_func_020f0dac: @ 0x020f0dac
 	pop {r4, pc}
 .Lov01_020f0dee:
 	adds r0, r4, #0
-	bl func_0200e588
+	bl Object_Destroy
 .Lov01_020f0df4:
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -6241,7 +6241,7 @@ ov01_func_020f13a0: @ 0x020f13a0
 	ldr r0, [r0]
 	adds r1, #0x20
 	adds r0, #0x28
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	movs r1, #0x51
 	lsls r1, r1, #0xc
 	cmp r0, r1
@@ -6329,7 +6329,7 @@ ov01_func_020f1450: @ 0x020f1450
 	adds r0, r1, #0
 	ldr r1, [sp, #0x14]
 	adds r1, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	movs r1, #0x19
 	lsls r1, r1, #0xe
 	cmp r0, r1
@@ -6673,7 +6673,7 @@ ov01_func_020f1718: @ 0x020f1718
 	adds r0, r4, #0
 	ldr r1, ov01_data_020f18c4 @ =0x0000032a
 	adds r0, #0x78
-	bl func_02011de8
+	bl ModelInstance_InitFromAsset
 	adds r0, r4, #0
 	adds r0, #0x9c
 	bl AnimPlayer_Init
@@ -7587,7 +7587,7 @@ ov01_func_020f1e0c: @ 0x020f1e0c
 	ldr r0, [r5, r0]
 	adds r2, r4, r2
 	adds r7, r6, #0
-	blx func_0200fee0
+	blx Math_Wrap
 	movs r1, #3
 	lsls r1, r1, #0xc
 	adds r1, r4, r1
@@ -8060,7 +8060,7 @@ ov01_func_020f2178: @ 0x020f2178
 	lsls r1, r1, #2
 	adds r0, r5, #0
 	adds r1, r5, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 .Lov01_020f21b4:
 	movs r1, #0x95
 	lsls r1, r1, #2
@@ -8251,7 +8251,7 @@ ov01_func_020f227c: @ 0x020f227c
 	adds r0, r4, #0
 	adds r0, #0x20
 	adds r1, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	movs r1, #0x51
 	lsls r1, r1, #8
 	cmp r0, r1

@@ -25,7 +25,7 @@ func_0203c4b0: @ 0x0203c4b0
 	add r1, sp, #0
 	lsls r0, r0, #4
 	adds r2, r1, #0
-	blx func_01ffbb10
+	blx VEC_Scale
 	movs r1, #0x4e
 	ldr r3, [r5, #0x24]
 	lsls r1, r1, #6
@@ -1319,7 +1319,7 @@ func_0203cdcc: @ 0x0203cdcc
 	blx FX_Mul
 	add r1, sp, #0x14
 	adds r2, r1, #0
-	blx func_01ffbb10
+	blx VEC_Scale
 	ldr r0, [sp, #4]
 	add r1, sp, #0x14
 	adds r2, r0, #0
@@ -1349,7 +1349,7 @@ func_0203cdcc: @ 0x0203cdcc
 	bl FX_Div
 	ldr r1, [sp, #4]
 	adds r2, r1, #0
-	blx func_01ffbb10
+	blx VEC_Scale
 .L0203cef6:
 	add sp, #0x1b0
 	pop {r3, r4, r5, r6, r7, pc}
@@ -2143,7 +2143,7 @@ func_0203d758: @ 0x0203d758
 	adds r1, r5, #0
 	adds r0, #0x20
 	adds r1, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	adds r7, r0, #0
 	ldr r0, [r6, #0x10]
 	cmp r7, r0
@@ -2209,7 +2209,7 @@ func_0203d7dc: @ 0x0203d7dc
 	adds r1, r6, #0
 	adds r0, #0x20
 	adds r1, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	adds r7, r0, #0
 	ldr r0, [r4, #0x10]
 	cmp r7, r0
@@ -2642,7 +2642,7 @@ func_0203db14: @ 0x0203db14
 	adds r2, r4, #0
 	adds r3, #0xc
 	str r5, [sp]
-	blx func_01ffb990
+	blx Mtx_FromSRT
 	adds r0, r4, #0
 	adds r0, #0x5c
 	adds r1, r7, #0
@@ -2699,7 +2699,7 @@ func_0203db14: @ 0x0203db14
 	adds r4, #0x1c
 	add r1, sp, #0x1c
 	adds r2, r4, #0
-	blx func_01ffbb10
+	blx VEC_Scale
 	add sp, #0xb4
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
@@ -2718,7 +2718,7 @@ func_0203dbcc: @ 0x0203dbcc
 	add r1, sp, #0x4c
 	ldr r0, [sl, #0x28]
 	mov r2, r1
-	bl func_01ffbb10
+	bl VEC_Scale
 	add r1, sp, #0x4c
 	add r2, sp, #0x40
 	add r0, sl, #0x1c
@@ -2860,7 +2860,7 @@ func_0203dbcc: @ 0x0203dbcc
 	add r1, sp, #4
 	add r2, sp, #0x58
 	str r8, [sp]
-	bl func_01ffb990
+	bl Mtx_FromSRT
 	add r0, sp, #0x10
 	add r1, sl, #0x5c
 	add r2, sb, #0x1c
@@ -2966,12 +2966,12 @@ func_0203de5c: @ 0x0203de5c
 .L0203df0c:
 	adds r0, r5, #0
 	adds r0, #0x90
-	bl func_02011de8
+	bl ModelInstance_InitFromAsset
 .L0203df14:
 	adds r1, r5, #0
 	adds r0, r5, #0
 	adds r1, #0xb4
-	bl func_01ffb110
+	bl Object_GetMatrix
 	ldr r2, data_0203dfb8 @ =0x0000199a
 	adds r1, r5, #0
 	adds r0, r5, #0
@@ -3131,7 +3131,7 @@ func_0203e030: @ 0x0203e030
 	adds r1, r5, #0
 	adds r0, r5, #0
 	adds r1, #0xb4
-	bl func_01ffb110
+	bl Object_GetMatrix
 	movs r3, #0x4a
 	lsls r3, r3, #2
 	adds r0, r5, #0

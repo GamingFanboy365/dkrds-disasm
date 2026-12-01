@@ -782,43 +782,43 @@ func_02054e40: @ 0x02054e40
 	adds r0, #1
 	movs r1, #0
 	movs r3, #3
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	add r0, sp, #0x24
 	movs r1, #3
 	ldr r2, [sp, #0x18]
 	adds r0, #1
 	adds r3, r1, #0
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	add r0, sp, #0x24
 	ldr r2, [sp, #0x14]
 	adds r0, #1
 	movs r1, #6
 	movs r3, #0x1a
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	add r0, sp, #0x24
 	ldr r2, [r4, #0x7c]
 	adds r0, #1
 	movs r1, #0x20
 	movs r3, #0x1a
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	add r0, sp, #0x24
 	ldr r2, [r6, #4]
 	adds r0, #1
 	movs r1, #0x3a
 	movs r3, #0x1a
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	add r0, sp, #0x24
 	ldr r2, [r6, #8]
 	adds r0, #1
 	movs r1, #0x54
 	movs r3, #0x1a
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	add r0, sp, #0x24
 	adds r0, #1
 	movs r1, #0x55
 	adds r2, r7, #0
 	movs r3, #2
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	ldr r0, data_02055198 @ =0x027e0bc0
 	ldr r3, data_0205519c @ =0x0000ffff
 	b .L020551a0
@@ -1018,7 +1018,7 @@ func_02055278: @ 0x02055278
 	ldr r1, [r1]
 	adds r0, #0x20
 	adds r1, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	str r0, [sp, #0x20]
 	ldr r0, [sp, #0x28]
 	cmp r0, #0
@@ -2395,7 +2395,7 @@ func_02055bc4: @ 0x02055bc4
 	str r2, [sp, #0x1c]
 	add r0, sp, #0x24
 	add r1, sp, #0x18
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	ldr r1, [r5]
 	adds r1, r1, r6
 	str r0, [r1, #0x3c]
@@ -2706,7 +2706,7 @@ func_02055f88: @ 0x02055f88
 	ldr r0, [sp]
 	adds r1, r1, r6
 	adds r1, #0x10
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	ldr r1, [sp, #8]
 	cmp r0, r1
 	bge .L02055fee

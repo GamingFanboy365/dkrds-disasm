@@ -358,7 +358,7 @@ ov03_func_020e4b24: @ 0x020e4b24
 	ldr r0, ov03_data_020e4f60 @ =0x020d399c
 	movs r1, #2
 	ldrb r0, [r0]
-	blx func_01ffb258
+	blx Math_DivHW
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	ldr r2, [r4, #0x68]
@@ -3754,7 +3754,7 @@ ov03_func_020e6780: @ 0x020e6780
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov03_020e681a
-	bl func_0200e57c
+	bl Object_Destroy
 	ldr r0, ov03_data_020e68d4 @ =0x00000728
 	movs r1, #0
 	str r1, [r4, r0]
@@ -3921,7 +3921,7 @@ ov03_func_020e68f0: @ 0x020e68f0
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov03_020e6992
-	bl func_0200e57c
+	bl Object_Destroy
 	ldr r0, ov03_data_020e6a54 @ =0x00000728
 	movs r1, #0
 	str r1, [r4, r0]
@@ -4818,7 +4818,7 @@ ov03_func_020e6f40: @ 0x020e6f40
 	ldr r1, [r4, #0x28]
 	ldr r0, [r0]
 	bl func_0200ef8c
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	ldrsh r0, [r4, r0]
 	adds3 r0, r0, 1
@@ -6193,7 +6193,7 @@ ov03_func_020e7a54: @ 0x020e7a54
 	ldr r0, [r6, r0]
 	cmp r0, #0
 	beq .Lov03_020e7ab4
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x37
 	movs r1, #0
 	lsls r0, r0, #4
@@ -6252,7 +6252,7 @@ ov03_func_020e7acc: @ 0x020e7acc
 	ldr r0, [r6, r0]
 	cmp r0, #0
 	beq .Lov03_020e7b2c
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x37
 	movs r1, #0
 	lsls r0, r0, #4
@@ -6278,7 +6278,7 @@ ov03_func_020e7b48: @ 0x020e7b48
 	ldr r1, ov03_data_020e7cec @ =0x00000335
 	adds r4, r0, #0
 	adds r0, #0xb4
-	bl func_02011ddc
+	bl ModelInstance_InitFromAsset
 	adds r0, r4, #0
 	adds r0, #0xd8
 	bl AnimPlayer_Init
@@ -6374,7 +6374,7 @@ ov03_func_020e7b48: @ 0x020e7b48
 	lsls r1, r1, #4
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	movs r0, #0xde
 	movs r1, #0
 	lsls r0, r0, #2
@@ -8150,7 +8150,7 @@ ov03_func_020e89a4: @ 0x020e89a4
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov03_020e89ea
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0xa9
 	movs r1, #0
 	lsls r0, r0, #2
@@ -8195,7 +8195,7 @@ ov03_func_020e8a00: @ 0x020e8a00
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov03_020e8a46
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0xa9
 	movs r1, #0
 	lsls r0, r0, #2
@@ -8222,7 +8222,7 @@ ov03_func_020e8a64: @ 0x020e8a64
 	ldr r1, ov03_data_020e8c4c @ =0x00000337
 	adds r4, r0, #0
 	adds r0, #0xb4
-	bl func_02011ddc
+	bl ModelInstance_InitFromAsset
 	adds r0, r4, #0
 	adds r0, #0xd8
 	bl AnimPlayer_Init
@@ -8364,7 +8364,7 @@ ov03_func_020e8a64: @ 0x020e8a64
 	subs r1, #0xf8
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	movs r0, #0x2d
 	movs r1, #0
 	lsls r0, r0, #4

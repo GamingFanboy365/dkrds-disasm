@@ -454,7 +454,7 @@ ov07_func_021047bc: @ 0x021047bc
 	ldrb r1, [r0, r1]
 	cmp r1, #0
 	beq .Lov07_02104a8a
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r6]
 	movs r0, #0x4e
@@ -1216,7 +1216,7 @@ ov07_func_02105266: @ 0x02105266
 	adds r0, #0xac
 	adds r2, r1, #0
 	lsls r3, r3, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, ov07_data_021054f8 @ =0x0000050c
 	add r5, sp, #0x40
 	ldr r0, [r4, r0]
@@ -2433,7 +2433,7 @@ ov07_data_02105af0: @ 0x02105af0
 	adds r0, #0xc8
 	adds r2, r1, #0
 	lsls r3, r3, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	cmp r5, #0
 	beq .Lov07_02105bf6
 	ldr r0, [sp, #0x28]
@@ -2815,7 +2815,7 @@ ov07_data_02105e58: @ 0x02105e58
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov07_02105f10
-	bl func_0200e57c
+	bl Object_Destroy
 	ldr r0, ov07_data_02105f4c @ =0x000004cc
 	movs r1, #0
 	str r1, [r4, r0]
@@ -2825,7 +2825,7 @@ ov07_data_02105e58: @ 0x02105e58
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov07_02105f26
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x4d
 	movs r1, #0
 	lsls r0, r0, #4
@@ -2835,7 +2835,7 @@ ov07_data_02105e58: @ 0x02105e58
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov07_02105f38
-	bl func_0200e57c
+	bl Object_Destroy
 	ldr r0, ov07_data_02105f50 @ =0x000004d4
 	movs r1, #0
 	str r1, [r4, r0]
@@ -2870,7 +2870,7 @@ ov07_func_02105f58: @ 0x02105f58
 	bl func_02045a0c
 	cmp r0, #0
 	beq .Lov07_02105fa6
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r0, ov07_data_0210611c @ =0x0000050c
 	movs r2, #0x30
 	ldr r1, [r5, r0]
@@ -3256,7 +3256,7 @@ ov07_func_0210617c: @ 0x0210617c
 	adds r0, #0xac
 	adds r2, r1, #0
 	lsls r3, r3, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, ov07_data_02106424 @ =0x0000050c
 	add r4, sp, #0x30
 	ldr r0, [r6, r0]
@@ -4468,7 +4468,7 @@ ov07_data_02106a34: @ 0x02106a34
 	adds r0, #0xc8
 	adds r2, r1, #0
 	lsls r3, r3, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, [sp, #0x14]
 	cmp r0, #0
 	beq .Lov07_02106b08
@@ -5792,7 +5792,7 @@ ov07_func_02107acc: @ 0x02107acc
 	ldrb r1, [r0, r1]
 	cmp r1, #0
 	beq .Lov07_02107d18
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r6]
 	movs r0, #0x4e
@@ -6443,7 +6443,7 @@ ov07_func_02108150: @ 0x02108150
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov07_02108200
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x37
 	movs r1, #0
 	lsls r0, r0, #4
@@ -6692,7 +6692,7 @@ ov07_func_02108150: @ 0x02108150
 	adds r0, #0xac
 	adds r2, r1, #0
 	lsls r3, r3, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, ov07_data_021084c8 @ =0x0000081f
 	movs r1, #0
 	bl func_020160d8
@@ -6728,7 +6728,7 @@ ov07_func_02108150: @ 0x02108150
 	adds r0, #0xac
 	adds r2, r1, #0
 	lsls r3, r3, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	movs r0, #0x82
 	lsls r0, r0, #4
 	movs r1, #0
@@ -6805,7 +6805,7 @@ ov07_data_021084d4: @ 0x021084d4
 	movs r1, #2
 	adds r0, #0xac
 	lsls r3, r1, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	add r0, sp, #0xc
 	bl func_02015a8c
 .Lov07_021084f4:
@@ -6871,7 +6871,7 @@ ov07_data_021084d4: @ 0x021084d4
 	bl func_020105e0
 	cmp r0, #0
 	beq .Lov07_02108584
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r0, ov07_data_02108668 @ =0x000005b4
 	movs r1, #0
 	str r1, [r4, r0]
@@ -6882,13 +6882,13 @@ ov07_data_021084d4: @ 0x021084d4
 	beq .Lov07_0210865a
 	subs r0, #0x24
 	ldr r0, [r4, r0]
-	bl func_0200e57c
+	bl Object_Destroy
 	ldr r0, ov07_data_02108664 @ =0x00000594
 	ldr r0, [r4, r0]
-	bl func_0200e57c
+	bl Object_Destroy
 	ldr r0, ov07_data_0210866c @ =0x00000598
 	ldr r0, [r4, r0]
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r1, #0x59
 	lsls r1, r1, #4
 	movs r2, #0
@@ -6939,7 +6939,7 @@ ov07_data_021084d4: @ 0x021084d4
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov07_0210861c
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x37
 	movs r1, #0
 	lsls r0, r0, #4

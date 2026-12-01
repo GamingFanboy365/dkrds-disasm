@@ -535,7 +535,7 @@ ov05_func_021293b4: @ 0x021293b4
 	add sp, #4
 	pop {pc}
 .Lov05_021293ee:
-	bl func_02075f78
+	bl OS_Terminate
 .Lov05_021293f2:
 	add sp, #4
 	pop {pc}
@@ -844,7 +844,7 @@ ov05_func_021295e8: @ 0x021295e8
 	blt .Lov05_02129614
 .Lov05_02129624:
 	adds r0, r7, #0
-	bl func_02085b28
+	bl atoi
 	ldr r1, [sp, #4]
 	strb r0, [r1, r5]
 	adds3 r6, r6, 3
@@ -3559,7 +3559,7 @@ ov05_func_0212aa0c: @ 0x0212aa0c
 	add sp, #4
 	pop {pc}
 .Lov05_0212aa64:
-	bl func_02075f78
+	bl OS_Terminate
 .Lov05_0212aa68:
 	add sp, #4
 	pop {pc}
@@ -5039,7 +5039,7 @@ ov05_func_0212b54c: @ 0x0212b54c
 	.word 0x2801db0c, 0x2802d004, 0xbd70d002, 0xd1052809
 	.word 0xf7ff2007, 0xbd70ff0b
 .Lov05_0212b72c:
-	bl func_02075f78
+	bl OS_Terminate
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
 	.word 0x0214a428, 0x0001b144, 0x0001b140
@@ -5511,7 +5511,7 @@ ov05_func_0212bab0: @ 0x0212bab0
 	bl ov05_func_0212ba28
 	cmp r0, #0
 	bne .Lov05_0212bae0
-	bl func_02075f78
+	bl OS_Terminate
 .Lov05_0212bae0:
 	add sp, #4
 	pop {r4, r5, pc}
@@ -5582,7 +5582,7 @@ ov05_func_0212bae4: @ 0x0212bae4
 	bl func_02080524
 	cmp r0, #0
 	beq .Lov05_0212bb6c
-	bl func_02075f78
+	bl OS_Terminate
 .Lov05_0212bb6c:
 	ldr r0, ov05_data_0212bb90 @ =0x00000100
 	movs r1, #1
@@ -5641,7 +5641,7 @@ ov05_func_0212bbcc: @ 0x0212bbcc
 	ldr r0, [r0, #0x40]
 	cmp r0, #1
 	beq .Lov05_0212bbde
-	bl func_02075f78
+	bl OS_Terminate
 .Lov05_0212bbde:
 	movs r0, #3
 	bl ov05_func_0212c81c
@@ -5884,7 +5884,7 @@ ov05_func_0212bd90: @ 0x0212bd90
 	ldr r0, [r0, #0x40]
 	cmp r0, #1
 	beq .Lov05_0212bda8
-	bl func_02075f78
+	bl OS_Terminate
 .Lov05_0212bda8:
 	ldr r1, ov05_data_0212be60 @ =0x00000180
 	ldr r2, ov05_data_0212be5c @ =0x0214a448
@@ -6068,7 +6068,7 @@ ov05_func_0212befc: @ 0x0212befc
 	bne .Lov05_0212bf10
 	movs r0, #9
 	bl ov05_func_0212c81c
-	bl func_02075f78
+	bl OS_Terminate
 .Lov05_0212bf10:
 	add sp, #4
 	pop {pc}
@@ -6214,7 +6214,7 @@ ov05_func_0212c004: @ 0x0212c004
 	ldr r0, [r0, #0x40]
 	cmp r0, #7
 	beq .Lov05_0212c016
-	bl func_02075f78
+	bl OS_Terminate
 .Lov05_0212c016:
 	movs r0, #1
 	bl ov05_func_0212c81c
@@ -8124,7 +8124,7 @@ ov05_func_0212cdfc: @ 0x0212cdfc
 	add sp, #4
 	pop {pc}
 .Lov05_0212ce6e:
-	bl func_02075f78
+	bl OS_Terminate
 .Lov05_0212ce72:
 	add sp, #4
 	pop {pc}

@@ -6942,7 +6942,7 @@ func_0206c4b8: @ 0x0206c4b8
 	movs r6, #1
 	b .L0206c558
 .L0206c554:
-	bl func_0207487c
+	bl OS_Terminate
 .L0206c558:
 	adds r0, r5, #0
 	bl func_0206c424

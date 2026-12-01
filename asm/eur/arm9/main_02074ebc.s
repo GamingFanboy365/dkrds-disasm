@@ -1546,7 +1546,7 @@ func_02075ae8: @ 0x02075ae8
 	cmp r0, #0
 	beq .L02075b00
 .L02075afc:
-	bl func_02075f78
+	bl OS_Terminate
 .L02075b00:
 	blx OS_DisableInterrupts
 	str r0, [sp]
@@ -1818,7 +1818,7 @@ func_02075d18: @ 0x02075d18
 	strh r1, [r0]
 	pop {r3, pc}
 .L02075d40:
-	blx func_02075f78
+	blx OS_Terminate
 	pop {r3, pc}
 data_02075d48: @ 0x02075d48
 	.word 0x020db26c
@@ -1846,7 +1846,7 @@ func_02075d78: @ 0x02075d78
 	ldrh r0, [r1]
 	cmp r0, #2
 	bne .L02075d94
-	blx func_02075f78
+	blx OS_Terminate
 .L02075d94:
 	bl OS_GetLockID
 	lsl r0, r0, #0x10
@@ -2082,8 +2082,8 @@ data_02075f70: @ 0x02075f70
 data_02075f74: @ 0x02075f74
 	.word 0x027fffa8
 
-	thumb_func_start func_02075f78
-func_02075f78: @ 0x02075f78
+	thumb_func_start OS_Terminate
+OS_Terminate: @ 0x02075f78
 	push {r3, lr}
 .L02075f7a:
 	blx OS_DisableInterrupts
@@ -7838,7 +7838,7 @@ func_02078a3c: @ 0x02078a3c
 	movs r1, #0
 	adds r2, r6, #0
 	blx MI_CpuFill8
-	bl func_02075f78
+	bl OS_Terminate
 	pop {r3, r4, r5, r6, r7, pc}
 .L02078a92:
 	ldr r0, [r5, #0x1c]

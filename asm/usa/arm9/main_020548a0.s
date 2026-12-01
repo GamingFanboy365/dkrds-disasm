@@ -630,7 +630,7 @@ func_02054b9c: @ 0x02054b9c
 	str r2, [sp, #0x1c]
 	add r0, sp, #0x24
 	add r1, sp, #0x18
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	ldr r1, [r5]
 	adds r1, r1, r6
 	str r0, [r1, #0x3c]
@@ -941,7 +941,7 @@ func_02054f60: @ 0x02054f60
 	ldr r0, [sp]
 	adds r1, r1, r6
 	adds r1, #0x10
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	ldr r1, [sp, #8]
 	cmp r0, r1
 	bge .L02054fc6

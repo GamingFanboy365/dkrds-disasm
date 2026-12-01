@@ -4412,7 +4412,7 @@ func_0205eb8c: @ 0x0205eb8c
 	cmp r0, #0
 	bne .L0205ec76
 .L0205ec8a:
-	bl func_02075f78
+	bl OS_Terminate
 	pop {r3, r4, r5, r6, r7, pc}
 data_0205ec90: @ 0x0205ec90
 	.word 0x020d5818
@@ -5763,7 +5763,7 @@ func_0205f758: @ 0x0205f758
 	lsls r1, r1, #2
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 data_0205f7d8: @ 0x0205f7d8
@@ -6070,7 +6070,7 @@ func_0205f9e8: @ 0x0205f9e8
 	pop {r4, pc}
 .L0205fa1a:
 	adds r0, r4, #0
-	bl func_0200e57c
+	bl Object_Destroy
 .L0205fa20:
 	pop {r4, pc}
 	.byte 0x00, 0x00

@@ -833,7 +833,7 @@ func_02038a7c: @ 0x02038a7c
 	ldr r1, data_02038bec @ =0x000006d8
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	adds r0, r4, #0
 	bl func_020367d4
 	adds r0, r4, #0
@@ -3221,7 +3221,7 @@ func_0203a0fc: @ 0x0203a0fc
 	add r0, sp, #0
 	adds r1, r4, #0
 	movs r2, #0x20
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, [r6, #0x20]
 	add r0, sp, #0
 	movs r2, #9
@@ -3240,15 +3240,15 @@ func_0203a0fc: @ 0x0203a0fc
 	add r0, sp, #0
 	movs r1, #0
 	movs r2, #8
-	blx func_0201adac
+	blx BitWriter_Write
 	add r0, sp, #0
 	movs r1, #0
 	movs r2, #0xc
-	blx func_0201adac
+	blx BitWriter_Write
 	add r0, sp, #0
 	movs r1, #0
 	movs r2, #0x20
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r0, data_0203a24c @ =0x027e0bc0
 	ldr r3, data_0203a250 @ =0x0000ffff
 	ldr r0, [r0]
@@ -3386,19 +3386,19 @@ func_0203a2a8: @ 0x0203a2a8
 	adds r0, #1
 	movs r1, #0
 	movs r3, #3
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	add r0, sp, #0
 	adds r0, #1
 	movs r1, #3
 	adds r2, r6, #0
 	movs r3, #5
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	add r0, sp, #0
 	adds r0, #1
 	movs r1, #8
 	adds r2, r4, #0
 	movs r3, #0x20
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	ldr r0, data_0203a3fc @ =0x027e0bc0
 	ldr r3, data_0203a400 @ =0x0000ffff
 	ldr r0, [r0]
@@ -4013,7 +4013,7 @@ func_0203a804: @ 0x0203a804
 	bl func_02070964
 	asrs r1, r0, #1
 	adds r0, r4, #0
-	blx func_01ffb258
+	blx Math_DivHW
 	ldr r1, data_0203a844 @ =0x00001333
 	blx FX_Mul
 	pop {r3, r4, r5, pc}
@@ -7034,7 +7034,7 @@ func_0203bdb8: @ 0x0203bdb8
 	add r0, sp, #0xc
 	adds r1, r7, #0
 	movs r2, #3
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, [sp, #0x34]
 	add r0, sp, #0xc
 	movs r2, #9
@@ -7054,21 +7054,21 @@ func_0203bdb8: @ 0x0203bdb8
 	add r0, sp, #0xc
 	asrs r1, r1, #0xa
 	movs r2, #0xa
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, [sp, #0x4c]
 	add r0, sp, #0xc
 	asrs r1, r1, #0xa
 	movs r2, #0xa
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, [sp, #0x54]
 	add r0, sp, #0xc
 	asrs r1, r1, #0xa
 	movs r2, #0xa
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, [sp, #0x58]
 	add r0, sp, #0xc
 	movs r2, #4
-	blx func_0201adac
+	blx BitWriter_Write
 	add r1, sp, #0x54
 	ldrb r1, [r1, #8]
 	movs r0, #0
@@ -7163,7 +7163,7 @@ func_0203bdb8: @ 0x0203bdb8
 	orrs r1, r0
 	add r0, sp, #0xc
 	movs r2, #9
-	blx func_0201adac
+	blx BitWriter_Write
 	add r1, sp, #0x24
 	movs r2, #0xf
 	b .L0203c0ae
@@ -7189,7 +7189,7 @@ func_0203bdb8: @ 0x0203bdb8
 	add r0, sp, #4
 	adds r1, r7, #0
 	movs r2, #3
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, [sp, #0x34]
 	add r0, sp, #4
 	movs r2, #9
@@ -7223,7 +7223,7 @@ func_0203bdb8: @ 0x0203bdb8
 	ldr r1, [sp, #0x58]
 	add r0, sp, #4
 	movs r2, #4
-	blx func_0201adac
+	blx BitWriter_Write
 	add r1, sp, #0x54
 	ldrb r1, [r1, #8]
 	movs r0, #0
@@ -7318,7 +7318,7 @@ func_0203bdb8: @ 0x0203bdb8
 	orrs r1, r0
 	add r0, sp, #4
 	movs r2, #9
-	blx func_0201adac
+	blx BitWriter_Write
 	add r1, sp, #0x14
 	movs r2, #0x10
 .L0203c0ae:
@@ -7437,12 +7437,12 @@ func_0203c108: @ 0x0203c108
 	add r0, sp, #0
 	adds r1, r6, #0
 	movs r2, #3
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, [sp, #0x28]
 	add r0, sp, #0
 	asrs r1, r1, #0xa
 	movs r2, #0xa
-	blx func_0201adac
+	blx BitWriter_Write
 	add r1, sp, #0x2c
 	ldrb r1, [r1, #8]
 	movs r0, #0
@@ -7526,7 +7526,7 @@ func_0203c108: @ 0x0203c108
 	orrs r1, r0
 	add r0, sp, #0
 	movs r2, #8
-	blx func_0201adac
+	blx BitWriter_Write
 	cmp r4, #0
 	add r1, sp, #8
 	bne .L0203c242

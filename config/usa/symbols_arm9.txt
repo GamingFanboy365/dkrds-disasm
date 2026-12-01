@@ -52,7 +52,7 @@ func_01ffb0cc 0x01ffb0cc thumb
 func_01ffb0e0 0x01ffb0e0 thumb
 Object_SetScale 0x01ffb100 thumb
 Object_SetRotation 0x01ffb108 thumb
-func_01ffb110 0x01ffb110 thumb
+Object_GetMatrix 0x01ffb110 thumb
 func_01ffb12c 0x01ffb12c arm
 func_01ffb160 0x01ffb160 arm
 func_01ffb174 0x01ffb174 arm
@@ -60,7 +60,7 @@ func_01ffb1bc 0x01ffb1bc arm
 func_01ffb1e4 0x01ffb1e4 arm
 func_01ffb20c 0x01ffb20c arm
 Math_StepToward 0x01ffb23c arm
-func_01ffb258 0x01ffb258 arm
+Math_DivHW 0x01ffb258 arm
 func_01ffb294 0x01ffb294 arm
 func_01ffb2d0 0x01ffb2d0 arm
 func_01ffb32c 0x01ffb32c arm
@@ -72,15 +72,15 @@ func_01ffb594 0x01ffb594 arm
 func_01ffb5ec 0x01ffb5ec arm
 func_01ffb660 0x01ffb660 arm
 func_01ffb6b8 0x01ffb6b8 arm
-func_01ffb990 0x01ffb990 arm
+Mtx_FromSRT 0x01ffb990 arm
 func_01ffbae8 0x01ffbae8 arm
-func_01ffbb10 0x01ffbb10 arm
+VEC_Scale 0x01ffbb10 arm
 func_01ffbb50 0x01ffbb50 arm
 func_01ffbb80 0x01ffbb80 arm
 func_01ffbba4 0x01ffbba4 arm
 func_01ffbbc8 0x01ffbbc8 arm
 func_01ffbc4c 0x01ffbc4c arm
-func_01ffbc9c 0x01ffbc9c arm
+VEC_DistanceSq 0x01ffbc9c arm
 func_01ffbcd8 0x01ffbcd8 arm
 func_01ffbd20 0x01ffbd20 arm
 func_01ffbd78 0x01ffbd78 arm
@@ -837,7 +837,7 @@ func_0200e538 0x0200e538 thumb
 func_0200e544 0x0200e544 thumb
 func_0200e548 0x0200e548 thumb
 func_0200e568 0x0200e568 thumb
-func_0200e588 0x0200e588 thumb
+Object_Destroy 0x0200e588 thumb
 func_0200e598 0x0200e598 thumb
 func_0200e5ac 0x0200e5ac thumb
 func_0200e5b8 0x0200e5b8 thumb
@@ -978,7 +978,7 @@ func_0200fe5c 0x0200fe5c thumb
 func_0200fe78 0x0200fe78 thumb
 func_0200fe9c 0x0200fe9c thumb
 Math_Clamp 0x0200fec4 arm
-func_0200fee0 0x0200fee0 arm
+Math_Wrap 0x0200fee0 arm
 func_0200ff1c 0x0200ff1c arm
 func_0200ff38 0x0200ff38 arm
 func_0200ff6c 0x0200ff6c arm
@@ -1038,7 +1038,7 @@ func_02011808 0x02011808 thumb
 func_02011904 0x02011904 thumb
 func_02011a70 0x02011a70 thumb
 ModelInstance_Init 0x02011c84 thumb
-func_02011de8 0x02011de8 thumb
+ModelInstance_InitFromAsset 0x02011de8 thumb
 func_02011dfc 0x02011dfc thumb
 func_02011e04 0x02011e04 thumb
 func_02011e14 0x02011e14 thumb
@@ -1112,7 +1112,7 @@ func_02013dc4 0x02013dc4 thumb
 func_02013e7c 0x02013e7c thumb
 func_02013eb8 0x02013eb8 thumb
 func_02013ec4 0x02013ec4 thumb
-func_02013ec8 0x02013ec8 thumb
+DeleteAndClear 0x02013ec8 thumb
 func_02013ee0 0x02013ee0 thumb
 func_02013eec 0x02013eec thumb
 func_02013ef8 0x02013ef8 thumb
@@ -1584,11 +1584,11 @@ func_0201a870 0x0201a870 arm
 func_0201a880 0x0201a880 arm
 func_0201a920 0x0201a920 arm
 func_0201a994 0x0201a994 arm
-func_0201a9ec 0x0201a9ec arm
+Bits_WriteAt 0x0201a9ec arm
 func_0201aa4c 0x0201aa4c arm
 func_0201aa5c 0x0201aa5c arm
 func_0201aa64 0x0201aa64 arm
-func_0201aa8c 0x0201aa8c arm
+BitWriter_Write 0x0201aa8c arm
 func_0201aaac 0x0201aaac arm
 func_0201aac0 0x0201aac0 arm
 func_0201ab34 0x0201ab34 arm
@@ -3072,7 +3072,7 @@ func_020416fc 0x020416fc arm
 func_02041748 0x02041748 arm
 func_0204178c 0x0204178c arm
 Scene_Ctor 0x020417d4 thumb
-func_020417f0 0x020417f0 thumb
+Scene_Dtor 0x020417f0 thumb
 SceneList_Register 0x02041804 thumb
 SceneList_Unregister 0x02041814 thumb
 Scene_Find 0x02041824 thumb
@@ -3164,7 +3164,7 @@ func_02043dfc 0x02043dfc thumb
 func_02044050 0x02044050 thumb
 Sound_PlayPress 0x02044070 thumb
 func_02044088 0x02044088 thumb
-func_020440a0 0x020440a0 thumb
+Sound_PlayButton3 0x020440a0 thumb
 func_020440b4 0x020440b4 thumb
 func_020440c8 0x020440c8 thumb
 func_020440dc 0x020440dc thumb
@@ -3224,7 +3224,7 @@ func_02044ad0 0x02044ad0 thumb
 func_02044ae4 0x02044ae4 thumb
 func_02044b00 0x02044b00 thumb
 func_02044b30 0x02044b30 thumb
-func_02044b88 0x02044b88 thumb
+VEC_Set 0x02044b88 thumb
 func_02044b90 0x02044b90 thumb
 func_02044b98 0x02044b98 thumb
 func_02044b9c 0x02044b9c thumb
@@ -3265,7 +3265,7 @@ func_0204578c 0x0204578c thumb
 func_020457b8 0x020457b8 thumb
 func_02045888 0x02045888 thumb
 func_020458fc 0x020458fc thumb
-func_02045974 0x02045974 thumb
+Object_ReleaseHandle 0x02045974 thumb
 func_02045988 0x02045988 thumb
 func_020459bc 0x020459bc thumb
 func_020459d4 0x020459d4 thumb
@@ -5155,7 +5155,7 @@ func_0207475c 0x0207475c arm
 func_02074764 0x02074764 thumb
 func_02074784 0x02074784 thumb
 func_020747dc 0x020747dc thumb
-func_0207487c 0x0207487c thumb
+OS_Terminate 0x0207487c thumb
 OS_Halt 0x02074888 arm
 func_02074894 0x02074894 thumb
 func_020748a0 0x020748a0 thumb
@@ -5722,8 +5722,8 @@ func_02083e68 0x02083e68 thumb
 func_02083e74 0x02083e74 thumb
 func_020840c0 0x020840c0 thumb
 func_02084350 0x02084350 thumb
-func_020843ac 0x020843ac thumb
-func_02084428 0x02084428 thumb
+strtol 0x020843ac thumb
+atoi 0x02084428 thumb
 func_02084434 0x02084434 thumb
 func_02084488 0x02084488 thumb
 func_020844a8 0x020844a8 thumb

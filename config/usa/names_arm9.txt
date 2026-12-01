@@ -226,3 +226,22 @@
 0x0205b7fc BubbleTrap_Ctor        # [0x148] SE_bubbles
 0x0205b84c HomingMissile_Ctor     # [0x14C] SE_homing_missile_02
 0x0205cdac KeyPickup_Ctor         # [0x060] SE_key_01
+# batch: most-called helpers (behaviour-identified)
+0x01ffbb10 VEC_Scale              # (fx, v, out): each component * fx
+0x01ffbc9c VEC_DistanceSq
+0x01ffb110 Object_GetMatrix       # from scale (+0x2C), rotation (+0x38), position (+0x20)
+0x01ffb990 Mtx_FromSRT
+0x01ffb258 Math_DivHW             # integer divide on the hardware divider
+0x0200fee0 Math_Wrap              # (x, lo, hi): wrap into [lo, hi]
+0x0207487c OS_Terminate           # interrupts off + halt forever
+0x02084428 atoi                   # strtol(s, NULL, 10)
+0x020843ac strtol
+0x02044b88 VEC_Set
+0x020440a0 Sound_PlayButton3      # SE 6 SE_gen_but_03
+0x02013ec8 DeleteAndClear         # (T **p): virtual destructor, *p = NULL
+0x02045974 Object_ReleaseHandle   # (Object **p): Object_Destroy, *p = NULL
+0x0200e588 Object_Destroy         # sets flag bit 0 at +0x44 (deletion request)
+0x020417f0 Scene_Dtor
+0x02011de8 ModelInstance_InitFromAsset # (instance, asset id)
+0x0201aa8c BitWriter_Write        # (writer {base, bitpos}, value, nbits)
+0x0201a9ec Bits_WriteAt

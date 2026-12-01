@@ -364,7 +364,7 @@ func_02034630: @ 0x02034630
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L020346fa
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x8f
 	movs r1, #0
 	lsls r0, r0, #2
@@ -375,7 +375,7 @@ func_02034630: @ 0x02034630
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02034710
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #9
 	movs r1, #0
 	lsls r0, r0, #6
@@ -386,7 +386,7 @@ func_02034630: @ 0x02034630
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02034726
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x92
 	movs r1, #0
 	lsls r0, r0, #2
@@ -397,7 +397,7 @@ func_02034630: @ 0x02034630
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L0203473c
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x93
 	movs r1, #0
 	lsls r0, r0, #2
@@ -408,7 +408,7 @@ func_02034630: @ 0x02034630
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02034752
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x25
 	movs r1, #0
 	lsls r0, r0, #4
@@ -419,7 +419,7 @@ func_02034630: @ 0x02034630
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02034768
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x95
 	movs r1, #0
 	lsls r0, r0, #2
@@ -430,7 +430,7 @@ func_02034630: @ 0x02034630
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L0203477e
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x96
 	movs r1, #0
 	lsls r0, r0, #2
@@ -441,7 +441,7 @@ func_02034630: @ 0x02034630
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02034794
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x97
 	movs r1, #0
 	lsls r0, r0, #2
@@ -560,7 +560,7 @@ func_020347c8: @ 0x020347c8
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02034892
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x8f
 	movs r1, #0
 	lsls r0, r0, #2
@@ -571,7 +571,7 @@ func_020347c8: @ 0x020347c8
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L020348a8
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #9
 	movs r1, #0
 	lsls r0, r0, #6
@@ -582,7 +582,7 @@ func_020347c8: @ 0x020347c8
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L020348be
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x92
 	movs r1, #0
 	lsls r0, r0, #2
@@ -593,7 +593,7 @@ func_020347c8: @ 0x020347c8
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L020348d4
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x93
 	movs r1, #0
 	lsls r0, r0, #2
@@ -604,7 +604,7 @@ func_020347c8: @ 0x020347c8
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L020348ea
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x25
 	movs r1, #0
 	lsls r0, r0, #4
@@ -615,7 +615,7 @@ func_020347c8: @ 0x020347c8
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02034900
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x95
 	movs r1, #0
 	lsls r0, r0, #2
@@ -626,7 +626,7 @@ func_020347c8: @ 0x020347c8
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02034916
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x96
 	movs r1, #0
 	lsls r0, r0, #2
@@ -637,7 +637,7 @@ func_020347c8: @ 0x020347c8
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L0203492c
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x97
 	movs r1, #0
 	lsls r0, r0, #2
@@ -759,7 +759,7 @@ func_02034968: @ 0x02034968
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02034a32
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x8f
 	movs r1, #0
 	lsls r0, r0, #2
@@ -770,7 +770,7 @@ func_02034968: @ 0x02034968
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02034a48
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #9
 	movs r1, #0
 	lsls r0, r0, #6
@@ -781,7 +781,7 @@ func_02034968: @ 0x02034968
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02034a5e
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x92
 	movs r1, #0
 	lsls r0, r0, #2
@@ -792,7 +792,7 @@ func_02034968: @ 0x02034968
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02034a74
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x93
 	movs r1, #0
 	lsls r0, r0, #2
@@ -803,7 +803,7 @@ func_02034968: @ 0x02034968
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02034a8a
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x25
 	movs r1, #0
 	lsls r0, r0, #4
@@ -814,7 +814,7 @@ func_02034968: @ 0x02034968
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02034aa0
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x95
 	movs r1, #0
 	lsls r0, r0, #2
@@ -825,7 +825,7 @@ func_02034968: @ 0x02034968
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02034ab6
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x96
 	movs r1, #0
 	lsls r0, r0, #2
@@ -836,7 +836,7 @@ func_02034968: @ 0x02034968
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02034acc
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x97
 	movs r1, #0
 	lsls r0, r0, #2
@@ -1910,14 +1910,14 @@ func_020352f4: @ 0x020352f4
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L0203530e
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x82
 	movs r1, #0
 	lsls r0, r0, #2
 	str r1, [r4, r0]
 .L0203530e:
 	adds r0, r4, #0
-	bl func_0200e57c
+	bl Object_Destroy
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
@@ -3806,7 +3806,7 @@ func_0203623c: @ 0x0203623c
 	add r0, sp, #0x2c
 	adds r1, r4, #0
 	movs r2, #0x20
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, [r6, #0x20]
 	add r0, sp, #0x2c
 	movs r2, #9
@@ -3825,15 +3825,15 @@ func_0203623c: @ 0x0203623c
 	add r0, sp, #0x2c
 	movs r1, #0
 	movs r2, #8
-	blx func_0201adac
+	blx BitWriter_Write
 	add r0, sp, #0x2c
 	movs r1, #0
 	movs r2, #0xc
-	blx func_0201adac
+	blx BitWriter_Write
 	add r0, sp, #0x2c
 	movs r1, #0
 	movs r2, #0x20
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r0, data_02036588 @ =0x027e0bc0
 	add r1, sp, #0x44
 	ldr r0, [r0]
@@ -3955,15 +3955,15 @@ func_0203623c: @ 0x0203623c
 	add r0, sp, #0x24
 	adds r1, r5, #0
 	movs r2, #3
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, [sp, #8]
 	add r0, sp, #0x24
 	movs r2, #3
-	blx func_0201adac
+	blx BitWriter_Write
 	add r0, sp, #0x24
 	adds r1, r7, #0
 	movs r2, #2
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, [r4, #0x20]
 	add r0, sp, #0x24
 	movs r2, #9
@@ -3983,21 +3983,21 @@ func_0203623c: @ 0x0203623c
 	add r0, sp, #0x24
 	asrs r1, r1, #8
 	movs r2, #0xc
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, [r4, #0x38]
 	add r0, sp, #0x24
 	asrs r1, r1, #8
 	movs r2, #0xc
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, [r4, #0x40]
 	add r0, sp, #0x24
 	asrs r1, r1, #8
 	movs r2, #0xc
-	blx func_0201adac
+	blx BitWriter_Write
 	add r0, sp, #0x24
 	adds r1, r6, #0
 	movs r2, #0x20
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r0, data_02036588 @ =0x027e0bc0
 	ldr r3, data_0203658c @ =0x0000ffff
 	ldr r0, [r0]
@@ -4030,15 +4030,15 @@ func_0203623c: @ 0x0203623c
 	add r0, sp, #0x1c
 	adds r1, r5, #0
 	movs r2, #3
-	blx func_0201adac
+	blx BitWriter_Write
 	add r0, sp, #0x1c
 	adds r1, r7, #0
 	movs r2, #3
-	blx func_0201adac
+	blx BitWriter_Write
 	add r0, sp, #0x1c
 	adds r1, r6, #0
 	movs r2, #2
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r0, data_02036588 @ =0x027e0bc0
 	add r1, sp, #0x10
 	ldr r0, [r0]
@@ -4135,15 +4135,15 @@ data_020365a8: @ 0x020365a8
 	add r0, sp, #0x14
 	adds r1, r5, #0
 	movs r2, #3
-	blx func_0201adac
+	blx BitWriter_Write
 	add r0, sp, #0x14
 	movs r1, #0
 	movs r2, #3
-	blx func_0201adac
+	blx BitWriter_Write
 	add r0, sp, #0x14
 	movs r1, #0
 	movs r2, #2
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r0, data_02036690 @ =0x027e0bc0
 	ldr r3, data_02036694 @ =0x0000ffff
 	ldr r0, [r0]
@@ -4255,15 +4255,15 @@ func_0203669c: @ 0x0203669c
 	add r0, sp, #4
 	adds r1, r4, #0
 	movs r2, #3
-	blx func_0201adac
+	blx BitWriter_Write
 	add r0, sp, #4
 	movs r1, #0
 	movs r2, #3
-	blx func_0201adac
+	blx BitWriter_Write
 	movs r1, #2
 	add r0, sp, #4
 	adds r2, r1, #0
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r0, data_02036770 @ =0x027e0bc0
 	ldr r3, data_02036774 @ =0x0000ffff
 	ldr r0, [r0]
@@ -5308,7 +5308,7 @@ func_0203711c: @ 0x0203711c
 	adds r1, r5, r2
 	ldr r0, data_0203720c @ =0x00000f33
 	adds r2, r5, r2
-	blx func_01ffbb10
+	blx VEC_Scale
 	movs r0, #0x83
 	lsls r0, r0, #4
 	ldr r1, [r5, r0]
@@ -5330,7 +5330,7 @@ func_0203711c: @ 0x0203711c
 	ldr r0, [r5, r0]
 	ldr r1, data_02037210 @ =0xfff80000
 	lsls r2, r2, #7
-	blx func_0200fed4
+	blx Math_Wrap
 	ldr r1, data_02037214 @ =0x00000838
 	str r0, [r5, r1]
 .L020371ce:
@@ -5730,7 +5730,7 @@ func_020373f8: @ 0x020373f8
 	movs r0, #0x9b
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x9b
 	movs r1, #0
 	lsls r0, r0, #2
@@ -5900,13 +5900,13 @@ func_020374d8: @ 0x020374d8
 	adds r0, #1
 	movs r1, #0
 	movs r3, #3
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	add r0, sp, #0
 	movs r1, #3
 	adds r0, #1
 	adds r2, r7, #0
 	adds r3, r1, #0
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	subs r2, r6, #5
 	add r0, sp, #0
 	lsls r2, r2, #0x18
@@ -5914,7 +5914,7 @@ func_020374d8: @ 0x020374d8
 	movs r1, #6
 	lsrs r2, r2, #0x18
 	movs r3, #2
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	ldr r0, data_0203780c @ =0x027e0bc0
 	ldr r3, data_02037810 @ =0x0000ffff
 	ldr r0, [r0]

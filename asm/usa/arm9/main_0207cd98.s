@@ -273,7 +273,7 @@ func_0207cf4c: @ 0x0207cf4c
 	ldr r0, [r4, #0xc]
 	cmp r0, #2
 	beq .L0207cfa2
-	bl func_0207487c
+	bl OS_Terminate
 .L0207cfa2:
 	add sp, #0x4c
 	pop {r3, r4, r5, r6, pc}
@@ -443,7 +443,7 @@ func_0207cfa8: @ 0x0207cfa8
 	blt .L0207d0c2
 	cmp r5, #0
 	bne .L0207d0e6
-	bl func_0207487c
+	bl OS_Terminate
 .L0207d0e6:
 	movs r0, #2
 	str r0, [r4]
@@ -1540,7 +1540,7 @@ func_0207d944: @ 0x0207d944
 	str r1, [r5, #0xc]
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207d98a:
-	bl func_0207487c
+	bl OS_Terminate
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207d990:
 	adds r7, r0, #0
@@ -1595,7 +1595,7 @@ func_0207d944: @ 0x0207d944
 .L0207d9ea:
 	cmp r2, #1
 	bne .L0207d9f2
-	bl func_0207487c
+	bl OS_Terminate
 .L0207d9f2:
 	ldr r0, [r7, #4]
 	str r0, [r5, #8]
@@ -3472,7 +3472,7 @@ data_0207e728: @ 0x0207e728
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 .L0207e7ea:
-	bl func_0207487c
+	bl OS_Terminate
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 .L0207e7f2:
@@ -3717,7 +3717,7 @@ data_0207eb9c: @ 0x0207eb9c
 	cmp r0, #0x17
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207eda2:
-	bl func_0207487c
+	bl OS_Terminate
 	add sp, #0x28
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207edaa:
@@ -4377,7 +4377,7 @@ func_0207f2d4: @ 0x0207f2d4
 	ldr r0, [r1, r0]
 	cmp r0, #0
 	beq .L0207f2ec
-	bl func_0207487c
+	bl OS_Terminate
 .L0207f2ec:
 	bl func_0207f284
 	adds r0, r4, #0
@@ -4399,7 +4399,7 @@ func_0207f300: @ 0x0207f300
 	ldr r0, [r1, r0]
 	cmp r0, #0
 	bne .L0207f318
-	bl func_0207487c
+	bl OS_Terminate
 .L0207f318:
 	bl func_0207f284
 	adds r0, r4, #0
@@ -4813,7 +4813,7 @@ func_0207f5d8: @ 0x0207f5d8
 .L0207f5f0:
 	cmp r4, r5
 	blo .L0207f5f8
-	bl func_0207487c
+	bl OS_Terminate
 .L0207f5f8:
 	ldr r0, [r4, #0xc]
 	cmp r0, #0
@@ -5084,13 +5084,13 @@ func_0207f7d4: @ 0x0207f7d4
 	bl func_0207f7a4
 	cmp r0, #0
 	bne .L0207f7f0
-	bl func_0207487c
+	bl OS_Terminate
 .L0207f7f0:
 	ldr r0, [r5, #4]
 	lsls r0, r0, #0x1f
 	lsrs r0, r0, #0x1f
 	beq .L0207f7fc
-	bl func_0207487c
+	bl OS_Terminate
 .L0207f7fc:
 	cmp r4, #0x1f
 	bls .L0207f830
@@ -6064,7 +6064,7 @@ func_0207ff24: @ 0x0207ff24
 	strh r1, [r0]
 	pop {r3, pc}
 .L0207ff36:
-	bl func_0207487c
+	bl OS_Terminate
 	pop {r3, pc}
 data_0207ff3c: @ 0x0207ff3c
 	.word 0x020e161c
@@ -6095,7 +6095,7 @@ func_0207ff40: @ 0x0207ff40
 	str r1, [r0, #0xc]
 	pop {r3, pc}
 .L0207ff6c:
-	bl func_0207487c
+	bl OS_Terminate
 .L0207ff70:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -6116,7 +6116,7 @@ func_0207ff84: @ 0x0207ff84
 	push {r3, lr}
 	movs r0, #2
 	bl func_0207fcf4
-	bl func_0207487c
+	bl OS_Terminate
 	pop {r3, pc}
 	.byte 0x00, 0x00
 

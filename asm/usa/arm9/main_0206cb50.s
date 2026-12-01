@@ -5635,7 +5635,7 @@ func_0206fa74: @ 0x0206fa74
 	adds r5, r0, #0
 	cmp r5, r6
 	bne .L0206fab2
-	bl func_0207487c
+	bl OS_Terminate
 .L0206fab2:
 	strh r5, [r4, #2]
 	ldrh r0, [r4, #2]

@@ -710,7 +710,7 @@ func_020010c0: @ 0x020010c0
 	ldr r0, [r4, r0]
 	cmp r0, #0xc
 	beq .L02001102
-	bl func_020448b8
+	bl Sound_PlayButton3
 	adds r0, r4, #0
 	movs r1, #0xc
 	bl func_02001000
@@ -1098,7 +1098,7 @@ func_020017c0: @ 0x020017c0
 	bl sym_020f3d68
 	cmp r0, #0
 	beq .L02001816
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r0, data_02001adc @ =0x0000490c
 	movs r1, #8
 	str r1, [r4, r0]

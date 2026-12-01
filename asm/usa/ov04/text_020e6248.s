@@ -356,7 +356,7 @@ ov04_data_020e6aa8: @ 0x020e6aa8
 ov04_func_020e6aac: @ 0x020e6aac
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020417f0
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -489,7 +489,7 @@ ov04_func_020e6b98: @ 0x020e6b98
 ov04_func_020e6bac: @ 0x020e6bac
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020417f0
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -594,7 +594,7 @@ ov04_func_020e6c5c: @ 0x020e6c5c
 ov04_func_020e6c70: @ 0x020e6c70
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020417f0
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -684,7 +684,7 @@ ov04_func_020e6d04: @ 0x020e6d04
 ov04_func_020e6d18: @ 0x020e6d18
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020417f0
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -789,7 +789,7 @@ ov04_func_020e6dc8: @ 0x020e6dc8
 ov04_func_020e6ddc: @ 0x020e6ddc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020417f0
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -897,7 +897,7 @@ ov04_func_020e6e94: @ 0x020e6e94
 ov04_func_020e6ea8: @ 0x020e6ea8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020417f0
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -988,7 +988,7 @@ ov04_func_020e6f38: @ 0x020e6f38
 ov04_func_020e6f4c: @ 0x020e6f4c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020417f0
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1076,7 +1076,7 @@ ov04_func_020e6fdc: @ 0x020e6fdc
 ov04_func_020e6ff0: @ 0x020e6ff0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020417f0
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1164,7 +1164,7 @@ ov04_func_020e7080: @ 0x020e7080
 ov04_func_020e7094: @ 0x020e7094
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020417f0
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1264,7 +1264,7 @@ ov04_func_020e713c: @ 0x020e713c
 ov04_func_020e7150: @ 0x020e7150
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020417f0
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1350,7 +1350,7 @@ ov04_func_020e71dc: @ 0x020e71dc
 ov04_func_020e71f0: @ 0x020e71f0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020417f0
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1436,7 +1436,7 @@ ov04_func_020e727c: @ 0x020e727c
 ov04_func_020e7290: @ 0x020e7290
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020417f0
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1647,7 +1647,7 @@ ov04_func_020e73fc: @ 0x020e73fc
 ov04_func_020e7410: @ 0x020e7410
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020417f0
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 

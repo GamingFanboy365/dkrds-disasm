@@ -4163,7 +4163,7 @@ func_02015f58: @ 0x02015f58
 	movs r1, #0xe1
 	adds r0, r5, #0
 	lsls r1, r1, #4
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r6, r0, #0
 	movs r0, #0xe1
 	lsls r0, r0, #4

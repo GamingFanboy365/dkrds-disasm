@@ -183,7 +183,7 @@ ov00_func_020f0d00: @ 0x020f0d00
 	movs r0, #0xc0
 	subs r0, r0, r1
 	adds r1, r2, #1
-	blx func_01ffb258
+	blx Math_DivHW
 	str r0, [sp, #0x24]
 	ldr r0, ov00_data_020f0f78 @ =0x027e0c48
 	movs r4, #0
@@ -1250,13 +1250,13 @@ ov00_func_020f15c4: @ 0x020f15c4
 	adds r0, #1
 	movs r1, #0
 	adds r2, r4, #0
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	add r0, sp, #4
 	movs r1, #0x20
 	adds r0, #1
 	adds r2, r6, #0
 	adds r3, r1, #0
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	ldr r0, ov00_data_020f167c @ =0x027e0bc0
 	ldr r3, ov00_data_020f1680 @ =0x0000ffff
 	ldr r0, [r0]
@@ -1449,7 +1449,7 @@ ov00_func_020f1704: @ 0x020f1704
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
 	movs r2, #7
-	blx func_0200fed4
+	blx Math_Wrap
 	movs r1, #0x79
 	lsls r1, r1, #4
 	adds3 r4, r4, 1
@@ -2065,25 +2065,25 @@ ov00_func_020f1c20: @ 0x020f1c20
 	add r0, sp, #8
 	lsrs r1, r1, #0x18
 	movs r2, #2
-	blx func_0201adac
+	blx BitWriter_Write
 	lsls r1, r6, #0x18
 	add r0, sp, #8
 	lsrs r1, r1, #0x18
 	movs r2, #4
-	blx func_0201adac
+	blx BitWriter_Write
 	lsls r1, r7, #0x18
 	add r0, sp, #8
 	lsrs r1, r1, #0x18
 	movs r2, #2
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, [sp]
 	add r0, sp, #8
 	movs r2, #0x20
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, [sp, #4]
 	add r0, sp, #8
 	movs r2, #0x20
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r0, ov00_data_020f1d80 @ =0x027e0bc0
 	ldr r3, ov00_data_020f1d84 @ =0x0000ffff
 	ldr r0, [r0]
@@ -2511,7 +2511,7 @@ ov00_func_020f2030: @ 0x020f2030
 	ldr r0, [r0, #0x1c]
 	cmp r0, #0
 	beq .Lov00_020f2090
-	bl func_0200e57c
+	bl Object_Destroy
 	ldr r0, ov00_data_020f2094 @ =0x00000618
 	movs r1, #0
 	ldr r0, [r4, r0]
@@ -3089,7 +3089,7 @@ ov00_func_020f259c: @ 0x020f259c
 	ldr r0, [r4, #0x1c]
 	cmp r0, #0
 	beq .Lov00_020f25ce
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x1c]
 .Lov00_020f25ce:
@@ -4044,7 +4044,7 @@ ov00_func_020f305c: @ 0x020f305c
 	movs r1, #0xa
 	ldrh r0, [r0, #0x18]
 	subs3 r0, r0, 1
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r3, r0, #0
 	lsls r2, r3, #5
 	lsls r1, r3, #2
@@ -4081,7 +4081,7 @@ ov00_func_020f305c: @ 0x020f305c
 	movs r1, #0xa
 	ldrh r0, [r0, #0x1a]
 	subs3 r0, r0, 1
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r3, r0, #0
 	lsls r2, r3, #5
 	lsls r1, r3, #2
@@ -6260,7 +6260,7 @@ ov00_func_020f43a8: @ 0x020f43a8
 	bne .Lov00_020f4444
 	b .Lov00_020f4590
 .Lov00_020f4444:
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r5, #0x10]
 	movs r0, #2
@@ -7329,7 +7329,7 @@ ov00_func_020f4c68: @ 0x020f4c68
 	cmp r0, #0
 	bne .Lov00_020f4c86
 	adds r0, r4, #0
-	bl func_0200e57c
+	bl Object_Destroy
 .Lov00_020f4c86:
 	pop {r4, pc}
 

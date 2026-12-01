@@ -645,7 +645,7 @@ ov00_func_020e8e70: @ 0x020e8e70
 	movs r1, #0
 	adds r0, r0, r6
 	movs r2, #7
-	blx func_0200fed4
+	blx Math_Wrap
 	str r0, [r5, #0x2c]
 	lsls r1, r0, #2
 	ldr r0, ov00_data_020e91c4 @ =0x027e0c48
@@ -3183,7 +3183,7 @@ ov00_func_020ea3a8: @ 0x020ea3a8
 	adds r0, r1, #0
 	adds r0, #0xc
 	adds r1, #0x18
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	asrs r1, r0, #0x1f
 	eors r0, r1
 	subs r0, r0, r1
@@ -3730,7 +3730,7 @@ ov00_func_020ea750: @ 0x020ea750
 	adds r0, r4, #0
 	adds r4, #0x88
 	adds r1, r4, #0
-	bl func_01ffb110
+	bl Object_GetMatrix
 	add sp, #4
 	pop {r3, r4, pc}
 	.byte 0xc0, 0x46
@@ -3772,11 +3772,11 @@ ov00_func_020ea81c: @ 0x020ea81c
 	add r0, sp, #0
 	adds r1, r4, #0
 	movs r2, #0xa
-	blx func_0201adac
+	blx BitWriter_Write
 	movs r1, #1
 	add r0, sp, #0
 	adds r2, r1, #0
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r0, ov00_data_020ea884 @ =0x027e0bc0
 	ldr r3, ov00_data_020ea888 @ =0x0000ffff
 	ldr r0, [r0]
@@ -3827,11 +3827,11 @@ ov00_func_020ea88c: @ 0x020ea88c
 	add r0, sp, #0
 	adds r1, r4, #0
 	movs r2, #0xa
-	blx func_0201adac
+	blx BitWriter_Write
 	add r0, sp, #0
 	movs r1, #0
 	movs r2, #1
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r0, ov00_data_020ea8f4 @ =0x027e0bc0
 	ldr r3, ov00_data_020ea8f8 @ =0x0000ffff
 	ldr r0, [r0]
@@ -4144,7 +4144,7 @@ ov00_func_020eab30: @ 0x020eab30
 	ldrh r0, [r0]
 	adds r4, r1, #0
 	movs r1, #5
-	blx func_01ffb258
+	blx Math_DivHW
 	movs r1, #4
 	blx func_01ffb294
 	adds r6, r0, #0
@@ -4256,7 +4256,7 @@ ov00_func_020eac14: @ 0x020eac14
 	adds r5, r0, #0
 	adds r0, #0x78
 	lsls r1, r1, #2
-	bl func_02011ddc
+	bl ModelInstance_InitFromAsset
 	movs r2, #0xa
 	lsls r2, r2, #0xc
 	adds r1, r5, #0
@@ -4461,7 +4461,7 @@ ov00_func_020eaca4: @ 0x020eaca4
 	lsls r1, r1, #2
 	adds r0, r5, #0
 	adds r1, r5, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	movs r2, #0xa
 	adds r0, r5, #0
 	adds r5, #0x20
@@ -4603,7 +4603,7 @@ ov00_func_020eaec4: @ 0x020eaec4
 	ldr r1, ov00_data_020eaf2c @ =0x000003aa
 	adds r4, r0, #0
 	adds r0, #0x78
-	bl func_02011ddc
+	bl ModelInstance_InitFromAsset
 	adds r0, r4, #0
 	adds r0, #0x9c
 	bl AnimPlayer_Init
@@ -4786,7 +4786,7 @@ ov00_func_020eb02c: @ 0x020eb02c
 	adds r0, r4, #0
 	ldr r1, ov00_data_020eb0e0 @ =0x000003aa
 	adds r0, #0x78
-	bl func_02011ddc
+	bl ModelInstance_InitFromAsset
 	movs r0, #0x19
 	lsls r0, r0, #4
 	ldr r1, ov00_data_020eb0e4 @ =0x0000121d
@@ -4855,7 +4855,7 @@ ov00_func_020eb02c: @ 0x020eb02c
 	lsls r1, r1, #2
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	add sp, #8
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -4948,7 +4948,7 @@ ov00_func_020eb140: @ 0x020eb140
 	lsls r1, r1, #2
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	add sp, #4
 	pop {r3, r4, pc}
 	.byte 0xc0, 0x46
@@ -5005,7 +5005,7 @@ ov00_func_020eb1b0: @ 0x020eb1b0
 	lsls r1, r1, #2
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	add sp, #4
 	pop {r3, r4, pc}
 ov00_data_020eb1f4: @ 0x020eb1f4
@@ -5447,7 +5447,7 @@ ov00_func_020eb4c8: @ 0x020eb4c8
 	add r0, sp, #8
 	adds r1, r5, #0
 	movs r2, #0x20
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, [r4, #0x20]
 	add r0, sp, #8
 	movs r2, #9
@@ -5498,7 +5498,7 @@ ov00_func_020eb4c8: @ 0x020eb4c8
 	adds r0, r4, #0
 	bl func_0205abe4
 	adds r0, r4, #0
-	bl func_0200e57c
+	bl Object_Destroy
 	add sp, #0x24
 	pop {r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -5623,7 +5623,7 @@ ov00_func_020eb6a0: @ 0x020eb6a0
 	lsls r0, r0, #0xa
 	adds r1, #0xf0
 	add r2, sp, #0
-	blx func_01ffbb10
+	blx VEC_Scale
 	movs r2, #0x43
 	lsls r2, r2, #2
 	ldr r0, [r4, r2]
@@ -5750,11 +5750,11 @@ ov00_func_020eb784: @ 0x020eb784
 	cmp r0, #0
 	bne .Lov00_020eb7c2
 	adds r0, r4, #0
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x43
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x43
 	movs r1, #0
 	lsls r0, r0, #2
@@ -5888,13 +5888,13 @@ ov00_func_020eb7c8: @ 0x020eb7c8
 	adds r0, #1
 	movs r1, #0
 	adds r2, r4, #0
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	add r0, sp, #0
 	movs r1, #3
 	adds r0, #1
 	adds r2, r4, #0
 	adds r3, r1, #0
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	ldr r0, ov00_data_020eb900 @ =0x027e0bc0
 	ldr r3, ov00_data_020eb904 @ =0x0000ffff
 	ldr r0, [r0]
@@ -6077,7 +6077,7 @@ ov00_func_020eba0c: @ 0x020eba0c
 	cmp r1, #0
 	beq .Lov00_020eba3a
 	add r1, sp, #0x14
-	bl func_01ffb110
+	bl Object_GetMatrix
 	b .Lov00_020eba44
 .Lov00_020eba3a:
 	adds r1, r5, #0
@@ -6198,13 +6198,13 @@ ov00_func_020eba9c: @ 0x020eba9c
 	adds r0, #1
 	movs r1, #0
 	movs r3, #3
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	add r0, sp, #0
 	movs r1, #3
 	adds r0, #1
 	movs r2, #0
 	adds r3, r1, #0
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	ldr r0, ov00_data_020ebb94 @ =0x027e0bc0
 	ldr r3, ov00_data_020ebb98 @ =0x0000ffff
 	ldr r0, [r0]
@@ -6809,13 +6809,13 @@ ov00_func_020ebf54: @ 0x020ebf54
 	adds r0, #1
 	movs r1, #0
 	movs r3, #3
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	add r0, sp, #0
 	movs r1, #3
 	adds r0, #1
 	adds r2, r6, #0
 	adds r3, r1, #0
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	ldr r0, ov00_data_020ec04c @ =0x027e0bc0
 	ldr r3, ov00_data_020ec050 @ =0x0000ffff
 	ldr r0, [r0]
@@ -7098,13 +7098,13 @@ ov00_func_020ec1c8: @ 0x020ec1c8
 	adds r0, #1
 	movs r1, #0
 	movs r3, #3
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	add r0, sp, #0
 	movs r1, #3
 	adds r0, #1
 	movs r2, #4
 	adds r3, r1, #0
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	ldr r0, ov00_data_020ec268 @ =0x027e0bc0
 	ldr r3, ov00_data_020ec26c @ =0x0000ffff
 	ldr r0, [r0]
@@ -7506,7 +7506,7 @@ ov00_func_020ec418: @ 0x020ec418
 	movs r2, #0
 	lsls r1, r1, #2
 	strb r2, [r0, r1]
-	bl func_0200e57c
+	bl Object_Destroy
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov00_020ec4f2:
@@ -7535,7 +7535,7 @@ ov00_func_020ec418: @ 0x020ec418
 	lsls r2, r2, #2
 	adds r1, r0, #0
 	adds r1, r1, r2
-	bl func_01ffb110
+	bl Object_GetMatrix
 	ldr r0, [sp, #4]
 	movs r2, #0xa
 	lsls r2, r2, #0xc
@@ -7914,7 +7914,7 @@ ov00_func_020ec760: @ 0x020ec760
 	beq .Lov00_020ec7f8
 .Lov00_020ec7f2:
 	adds r0, r4, #0
-	bl func_0200e57c
+	bl Object_Destroy
 .Lov00_020ec7f8:
 	add sp, #0xc
 	pop {r3, r4, pc}
@@ -7993,7 +7993,7 @@ ov00_func_020ec8ac: @ 0x020ec8ac
 	ldr r1, ov00_data_020eca88 @ =0x0000033a
 	adds r5, r0, #0
 	adds r0, #0xe4
-	bl func_02011ddc
+	bl ModelInstance_InitFromAsset
 	movs r0, #0x42
 	lsls r0, r0, #2
 	adds r0, r5, r0
@@ -8420,7 +8420,7 @@ ov00_func_020ecab4: @ 0x020ecab4
 	adds r0, r1, r0
 	movs r1, #0
 	lsls r2, r2, #0x14
-	blx func_0200fed4
+	blx Math_Wrap
 	str r0, [r4, #0x3c]
 .Lov00_020ecc30:
 	movs r0, #0x42

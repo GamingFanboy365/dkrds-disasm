@@ -902,13 +902,13 @@ ov00_func_020ee958: @ 0x020ee958
 	adds r0, #1
 	movs r1, #0
 	adds r2, r4, #0
-	blx func_0201a9ec
+	blx Bits_WriteAt
 	add r0, sp, #4
 	movs r1, #0x20
 	adds r0, #1
 	adds r2, r6, #0
 	adds r3, r1, #0
-	blx func_0201a9ec
+	blx Bits_WriteAt
 	ldr r0, ov00_data_020eea0c @ =0x027e0bbc
 	ldr r3, ov00_data_020eea10 @ =0x0000ffff
 	ldr r0, [r0]
@@ -1093,7 +1093,7 @@ ov00_func_020eea94: @ 0x020eea94
 	ldr r0, ov00_data_020eec2c @ =0x0000078c
 	movs r2, #7
 	ldr r0, [r5, r0]
-	blx func_0200fee0
+	blx Math_Wrap
 	ldr r1, ov00_data_020eec2c @ =0x0000078c
 	adds3 r4, r4, 1
 	str r0, [r5, r1]
@@ -1707,25 +1707,25 @@ ov00_func_020eefa4: @ 0x020eefa4
 	add r0, sp, #8
 	lsrs r1, r1, #0x18
 	movs r2, #2
-	blx func_0201aa8c
+	blx BitWriter_Write
 	lsls r1, r6, #0x18
 	add r0, sp, #8
 	lsrs r1, r1, #0x18
 	movs r2, #4
-	blx func_0201aa8c
+	blx BitWriter_Write
 	lsls r1, r7, #0x18
 	add r0, sp, #8
 	lsrs r1, r1, #0x18
 	movs r2, #2
-	blx func_0201aa8c
+	blx BitWriter_Write
 	ldr r1, [sp]
 	add r0, sp, #8
 	movs r2, #0x20
-	blx func_0201aa8c
+	blx BitWriter_Write
 	ldr r1, [sp, #4]
 	add r0, sp, #8
 	movs r2, #0x20
-	blx func_0201aa8c
+	blx BitWriter_Write
 	ldr r0, ov00_data_020ef104 @ =0x027e0bbc
 	ldr r3, ov00_data_020ef108 @ =0x0000ffff
 	ldr r0, [r0]
@@ -2153,7 +2153,7 @@ ov00_func_020ef3b4: @ 0x020ef3b4
 	ldr r0, [r0, #0x1c]
 	cmp r0, #0
 	beq .Lov00_020ef414
-	bl func_0200e588
+	bl Object_Destroy
 	ldr r0, ov00_data_020ef418 @ =0x00000618
 	movs r1, #0
 	ldr r0, [r4, r0]
@@ -2731,7 +2731,7 @@ ov00_func_020ef920: @ 0x020ef920
 	ldr r0, [r4, #0x1c]
 	cmp r0, #0
 	beq .Lov00_020ef952
-	bl func_0200e588
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x1c]
 .Lov00_020ef952:
@@ -2911,7 +2911,7 @@ ov00_func_020ef9a4: @ 0x020ef9a4
 ov00_func_020eff9c: @ 0x020eff9c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020417f0
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -3677,7 +3677,7 @@ ov00_func_020f03b0: @ 0x020f03b0
 	movs r1, #0xa
 	ldrh r0, [r0, #0x18]
 	subs3 r0, r0, 1
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r3, r0, #0
 	lsls r2, r3, #5
 	lsls r1, r3, #2
@@ -3716,7 +3716,7 @@ ov00_func_020f0664: @ 0x020f0664
 	movs r1, #0xa
 	ldrh r0, [r0, #0x1a]
 	subs3 r0, r0, 1
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r3, r0, #0
 	lsls r2, r3, #5
 	lsls r1, r3, #2
@@ -5886,7 +5886,7 @@ ov00_func_020f16fc: @ 0x020f16fc
 	bne .Lov00_020f1798
 	b .Lov00_020f18e0
 .Lov00_020f1798:
-	bl func_0200e588
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r5, #0x10]
 	movs r0, #2
@@ -6698,7 +6698,7 @@ ov00_data_020f1de4: @ 0x020f1de4
 ov00_func_020f1de8: @ 0x020f1de8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020417f0
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -6912,7 +6912,7 @@ ov00_func_020f1f70: @ 0x020f1f70
 	cmp r0, #0
 	bne .Lov00_020f1f8e
 	adds r0, r4, #0
-	bl func_0200e588
+	bl Object_Destroy
 .Lov00_020f1f8e:
 	pop {r4, pc}
 
@@ -7124,7 +7124,7 @@ ov00_func_020f211c: @ 0x020f211c
 	ldr r1, ov00_data_020f2160 @ =0x000006a6
 	adds r4, r0, #0
 	adds r0, #0x78
-	bl func_02011de8
+	bl ModelInstance_InitFromAsset
 	adds r0, r4, #0
 	adds r0, #0x9c
 	bl AnimPlayer_Init

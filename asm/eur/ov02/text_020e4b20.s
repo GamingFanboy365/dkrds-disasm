@@ -345,7 +345,7 @@ ov02_func_020e4dbc: @ 0x020e4dbc
 	adds r0, #0xa4
 	movs r2, #0
 	lsls r3, r1, #0xb
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, ov02_data_020e4e50 @ =0x00000588
 	ldr r1, ov02_data_020e4e54 @ =0x00001226
 	str r5, [r4, r0]
@@ -372,7 +372,7 @@ ov02_func_020e4dbc: @ 0x020e4dbc
 	adds r0, #0xa4
 	movs r2, #0
 	lsls r3, r1, #0xb
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, ov02_data_020e4e58 @ =0x0000058c
 	ldr r1, ov02_data_020e4e54 @ =0x00001226
 	str r5, [r4, r0]
@@ -451,7 +451,7 @@ ov02_func_020e4eac: @ 0x020e4eac
 	ldr r0, [r7, r0]
 	cmp r0, #0
 	beq .Lov02_020e4ed0
-	bl func_0200e57c
+	bl Object_Destroy
 	lsls r0, r5, #2
 	adds r1, r4, r0
 	ldr r0, ov02_data_020e4f3c @ =0x000005ac
@@ -487,7 +487,7 @@ ov02_func_020e4eac: @ 0x020e4eac
 	adds r0, #0xac
 	movs r2, #0
 	lsls r3, r1, #0xa
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, ov02_data_020e4f40 @ =0x000005a4
 	movs r1, #0
 	ldr r0, [r4, r0]
@@ -774,7 +774,7 @@ ov02_func_020e52cc: @ 0x020e52cc
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .Lov02_020e52fc
-	bl func_0200e57c
+	bl Object_Destroy
 	ldr r0, ov02_data_020e5354 @ =0x000005ac
 	movs r1, #0
 	str r1, [r5, r0]
@@ -849,7 +849,7 @@ ov02_func_020e5360: @ 0x020e5360
 	tst r0, r1
 	beq .Lov02_020e539a
 .Lov02_020e5386:
-	bl func_020448b8
+	bl Sound_PlayButton3
 	adds r0, r4, #0
 	bl ov02_func_02100ba0
 	bl func_02040d1c
@@ -1425,7 +1425,7 @@ ov02_func_020e58b0: @ 0x020e58b0
 	bl func_0204c444
 	cmp r0, #0
 	bne .Lov02_020e594e
-	bl func_020448b8
+	bl Sound_PlayButton3
 	movs r0, #0x19
 	lsls r0, r0, #6
 	ldr r1, [r4, r0]
@@ -1457,7 +1457,7 @@ ov02_func_020e58b0: @ 0x020e58b0
 	bl func_0204c444
 	cmp r0, #0
 	bne .Lov02_020e594e
-	bl func_020448b8
+	bl Sound_PlayButton3
 	movs r0, #0x19
 	lsls r0, r0, #6
 	ldr r0, [r4, r0]
@@ -1771,7 +1771,7 @@ ov02_func_020e5b84: @ 0x020e5b84
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov02_020e5bb0
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x1a
 	movs r1, #0
 	lsls r0, r0, #6
@@ -2150,7 +2150,7 @@ ov02_func_020e5f20: @ 0x020e5f20
 	b .Lov02_020e62c2
 .Lov02_020e5f8c:
 	bl func_02009364
-	bl func_020448b8
+	bl Sound_PlayButton3
 	adds r0, r4, #0
 	movs r1, #1
 	bl ov02_func_020e5b7c
@@ -2324,7 +2324,7 @@ ov02_func_020e6318: @ 0x020e6318
 	movs r2, #0
 	adds r0, #0xac
 	lsls r3, r1, #0xa
-	bl func_020453a0
+	bl VEC_Set
 	movs r0, #0x1e
 	lsls r0, r0, #0xe
 	str r0, [sp]
@@ -2359,7 +2359,7 @@ ov02_func_020e6318: @ 0x020e6318
 	adds r0, #0xac
 	movs r2, #0
 	lsls r3, r3, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	add sp, #8
 	pop {r4, pc}
 .Lov02_020e63fa:
@@ -2399,7 +2399,7 @@ ov02_func_020e6318: @ 0x020e6318
 	adds r0, #0xac
 	movs r2, #0
 	lsls r3, r1, #0xa
-	bl func_020453a0
+	bl VEC_Set
 	add sp, #8
 	pop {r4, pc}
 .Lov02_020e6452:
@@ -2439,7 +2439,7 @@ ov02_func_020e6318: @ 0x020e6318
 	adds r0, #0xac
 	movs r2, #0
 	lsls r3, r1, #0xa
-	bl func_020453a0
+	bl VEC_Set
 .Lov02_020e64a6:
 	add sp, #8
 	pop {r4, pc}
@@ -2847,7 +2847,7 @@ ov02_func_020e6780: @ 0x020e6780
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov02_020e67b4
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x1a
 	movs r1, #0
 	lsls r0, r0, #6
@@ -3356,7 +3356,7 @@ ov02_func_020e6b38: @ 0x020e6b38
 	movs r2, #3
 	adds r0, r0, r1
 	movs r1, #0
-	blx func_0200fed4
+	blx Math_Wrap
 	str r0, [sp, #4]
 	ldr r1, [sp, #4]
 	adds r0, r5, #0
@@ -3372,7 +3372,7 @@ ov02_func_020e6b38: @ 0x020e6b38
 	bl func_02045a0c
 	cmp r0, #0
 	beq .Lov02_020e6be6
-	bl func_020448b8
+	bl Sound_PlayButton3
 	adds r0, r5, #0
 	bl ov02_func_02100ba0
 	adds r0, r5, #0
@@ -3569,7 +3569,7 @@ ov02_func_020e6b38: @ 0x020e6b38
 	bl func_02045a0c
 	cmp r0, #0
 	beq .Lov02_020e6d6c
-	bl func_020448b8
+	bl Sound_PlayButton3
 	movs r6, #1
 	b .Lov02_020e6f94
 .Lov02_020e6d6c:
@@ -3626,7 +3626,7 @@ ov02_func_020e6b38: @ 0x020e6b38
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .Lov02_020e6e84
-	bl func_0200e57c
+	bl Object_Destroy
 	ldr r0, ov02_data_020e6f00 @ =0x0000051c
 	movs r1, #0
 	str r1, [r5, r0]
@@ -3699,7 +3699,7 @@ ov02_func_020e6b38: @ 0x020e6b38
 	bl func_02045a0c
 	cmp r0, #0
 	beq .Lov02_020e6e78
-	bl func_020448b8
+	bl Sound_PlayButton3
 	movs r6, #1
 	b .Lov02_020e6f94
 .Lov02_020e6e78:
@@ -3897,7 +3897,7 @@ ov02_func_020e6fcc: @ 0x020e6fcc
 	movs r2, #0
 	adds r0, #0xac
 	subs r3, #0x5c
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, ov02_data_020e7058 @ =0x00001050
 	movs r1, #0xda
 	lsls r1, r1, #2
@@ -3910,7 +3910,7 @@ ov02_func_020e6fcc: @ 0x020e6fcc
 	movs r2, #0
 	adds r0, #0xac
 	subs r3, #0x50
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, ov02_data_020e705c @ =0x00001054
 	movs r1, #0xda
 	lsls r1, r1, #2
@@ -3923,7 +3923,7 @@ ov02_func_020e6fcc: @ 0x020e6fcc
 	movs r2, #0
 	adds r0, #0xac
 	subs r3, #0x54
-	bl func_020453a0
+	bl VEC_Set
 	pop {r4, pc}
 .Lov02_020e7030:
 	adds r1, #0x14
@@ -3940,7 +3940,7 @@ ov02_func_020e6fcc: @ 0x020e6fcc
 	movs r2, #0
 	adds r0, #0xac
 	subs r3, #0x70
-	bl func_020453a0
+	bl VEC_Set
 .Lov02_020e7052:
 	pop {r4, pc}
 ov02_data_020e7054: @ 0x020e7054
@@ -4448,7 +4448,7 @@ ov02_func_020e7334: @ 0x020e7334
 	adds r0, r5, #0
 	movs r2, #0
 	lsls r3, r1, #0xa
-	bl func_020453a0
+	bl VEC_Set
 	adds3 r6, r6, 1
 	adds3 r7, r7, 4
 	cmp r6, #3
@@ -4506,7 +4506,7 @@ ov02_func_020e7494: @ 0x020e7494
 	adds r0, r5, #0
 	movs r2, #0
 	lsls r3, r1, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	b .Lov02_020e784c
 .Lov02_020e74ea:
 	movs r3, #0xa
@@ -4530,7 +4530,7 @@ ov02_func_020e7494: @ 0x020e7494
 	adds r0, #0xac
 	movs r2, #0
 	lsls r3, r1, #0xa
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, ov02_data_020e7738 @ =0x0000081f
 	movs r1, #0
 	bl func_020160d8
@@ -4567,7 +4567,7 @@ ov02_func_020e7494: @ 0x020e7494
 	movs r1, #3
 	movs r2, #0
 	lsls r3, r3, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	movs r0, #0x82
 	lsls r0, r0, #4
 	movs r1, #0
@@ -4603,7 +4603,7 @@ ov02_func_020e7494: @ 0x020e7494
 	adds r0, #0xac
 	movs r2, #0
 	lsls r3, r1, #0xb
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, ov02_data_020e7730 @ =0x020d3570
 	ldr r0, [r0]
 	cmp r0, #2
@@ -4659,7 +4659,7 @@ ov02_func_020e7494: @ 0x020e7494
 	adds r0, #0xac
 	movs r2, #0
 	lsls r3, r1, #0xa
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, ov02_data_020e7738 @ =0x0000081f
 	movs r1, #0
 	bl func_020160d8
@@ -4696,7 +4696,7 @@ ov02_func_020e7494: @ 0x020e7494
 	movs r1, #3
 	movs r2, #0
 	lsls r3, r3, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	movs r0, #0x82
 	lsls r0, r0, #4
 	movs r1, #0
@@ -4735,7 +4735,7 @@ ov02_func_020e76bc: @ 0x020e76bc
 	adds r0, #0xac
 	movs r2, #0
 	lsls r3, r1, #0xb
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, ov02_data_020e7740 @ =0x0000136d
 	b .Lov02_020e7744
 ov02_data_020e76e4: @ 0x020e76e4
@@ -4829,7 +4829,7 @@ ov02_data_020e7740: @ 0x020e7740
 	adds r0, #0xac
 	movs r2, #0
 	lsls r3, r1, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	movs r1, #0x57
 	lsls r1, r1, #4
 	ldr r0, ov02_data_020e7864 @ =0x000008da
@@ -4883,7 +4883,7 @@ ov02_data_020e7740: @ 0x020e7740
 	adds r0, #0xac
 	movs r2, #0
 	lsls r3, r1, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	adds r0, r5, #0
 	adds r1, r7, #0
 	movs r2, #5
@@ -6056,7 +6056,7 @@ ov02_func_020e80b8: @ 0x020e80b8
 	adds r0, #0xac
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_020453a0
+	bl VEC_Set
 	movs r0, #0x21
 	movs r3, #0x3a
 	str r4, [r5, #0x10]
@@ -6090,7 +6090,7 @@ ov02_func_020e80b8: @ 0x020e80b8
 	adds r0, #0xac
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_020453a0
+	bl VEC_Set
 	str r4, [r5, #0x14]
 	movs r1, #0
 	ldr r0, ov02_data_020e81d8 @ =0x027e0b74
@@ -6127,7 +6127,7 @@ ov02_func_020e80b8: @ 0x020e80b8
 	adds r0, #0xac
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_020453a0
+	bl VEC_Set
 	adds r0, r4, #0
 	str r4, [r5, #0x30]
 	bl func_020451d4
@@ -6335,7 +6335,7 @@ ov02_func_020e829c: @ 0x020e829c
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .Lov02_020e8348
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0xde
 	movs r1, #0
 	lsls r0, r0, #2
@@ -7113,7 +7113,7 @@ ov02_func_020e8800: @ 0x020e8800
 	adds r0, #0xac
 	adds r2, r1, #0
 	lsls r3, r3, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	adds r6, r5, #0
 	movs r4, #0
 	adds r6, #0x18
@@ -7562,14 +7562,14 @@ ov02_data_020e8b70: @ 0x020e8b70
 	adds r0, #0xac
 	adds r2, r1, #0
 	lsls r3, r3, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, [sp, #0x20]
 	movs r1, #0
 	movs r3, #2
 	adds r0, #0xac
 	adds r2, r1, #0
 	lsls r3, r3, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, [sp, #0x24]
 	str r0, [r7, #0x18]
 	ldr r0, [sp, #0x20]

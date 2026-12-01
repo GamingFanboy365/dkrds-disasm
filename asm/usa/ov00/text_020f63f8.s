@@ -144,7 +144,7 @@ ov00_func_020f64bc: @ 0x020f64bc
 	adds r1, r4, #0
 	adds r0, #0x20
 	adds r1, #0x1c
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	adds r5, r0, #0
 	bl func_0206f338
 	ldr r0, [r4, #0x30]
@@ -154,7 +154,7 @@ ov00_func_020f64bc: @ 0x020f64bc
 	ldr r2, [r4, #0x2c]
 	movs r1, #0
 	adds r7, r0, #0
-	blx func_0200fee0
+	blx Math_Wrap
 	adds r1, r0, #0
 	ldr r0, [r4, #0x34]
 	blx FX_Mul
@@ -211,7 +211,7 @@ ov00_func_020f64bc: @ 0x020f64bc
 	add r1, sp, #0
 	ldr r0, [r4, #0x2c]
 	adds r2, r1, #0
-	blx func_01ffbb10
+	blx VEC_Scale
 	adds r1, r4, #0
 	adds r1, #0x1c
 	add r0, sp, #0

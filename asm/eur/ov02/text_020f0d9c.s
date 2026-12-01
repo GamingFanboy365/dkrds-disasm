@@ -660,7 +660,7 @@ ov02_func_020f12d4: @ 0x020f12d4
 	bl ov02_func_020f3d68
 	cmp r0, #0
 	beq .Lov02_020f1350
-	bl func_020448b8
+	bl Sound_PlayButton3
 	bl func_02009398
 	cmp r0, #0
 	beq .Lov02_020f1346
@@ -840,7 +840,7 @@ ov02_func_020f16e4: @ 0x020f16e4
 	ldr r0, [r4, r0]
 	cmp r0, #1
 	bne .Lov02_020f1706
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r0, ov02_data_020f185c @ =0x00004908
 	movs r1, #2
 	add sp, #0x1c
@@ -1281,7 +1281,7 @@ ov02_func_020f1afc: @ 0x020f1afc
 	tst r0, r1
 	beq .Lov02_020f1b7a
 .Lov02_020f1b64:
-	bl func_020448b8
+	bl Sound_PlayButton3
 	adds r0, r5, #0
 	movs r1, #0
 	blx func_02041bb4
@@ -1438,7 +1438,7 @@ ov02_func_020f1afc: @ 0x020f1afc
 	adds r0, r6, r7
 	movs r1, #0
 	movs r2, #2
-	blx func_0200fed4
+	blx Math_Wrap
 	adds r6, r0, #0
 	ldr r0, ov02_data_020f1dfc @ =0x020d352c
 	adds r1, r6, #0
@@ -2239,7 +2239,7 @@ ov02_func_020f22bc: @ 0x020f22bc
 	ldr r0, [r1, r0]
 	cmp r0, #0
 	beq .Lov02_020f230e
-	bl func_0200e57c
+	bl Object_Destroy
 	ldr r0, ov02_data_020f232c @ =0x00004908
 	adds r2, r5, r6
 	movs r1, #0
@@ -2294,7 +2294,7 @@ ov02_func_020f233c: @ 0x020f233c
 	bl ov02_func_020f3d68
 	cmp r0, #0
 	beq .Lov02_020f2374
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r0, ov02_data_020f264c @ =0x00004994
 	movs r1, #5
 	str r1, [r4, r0]
@@ -2429,23 +2429,23 @@ ov02_func_020f2874: @ 0x020f2874
 	strb r0, [r5]
 	adds r0, r5, #1
 	movs r1, #0
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	adds r0, r5, #1
 	movs r1, #3
 	adds r2, r4, #0
 	movs r3, #4
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	adds r0, r5, #1
 	movs r1, #7
 	adds r2, r6, #0
 	movs r3, #1
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	add r2, sp, #0
 	ldrb r2, [r2, #0x10]
 	adds r0, r5, #1
 	movs r1, #8
 	movs r3, #1
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	adds r0, r5, #0
 	pop {r4, r5, r6, pc}
 
@@ -3330,7 +3330,7 @@ ov02_func_020f2f60: @ 0x020f2f60
 	cmp r0, #0
 	beq .Lov02_020f2f7e
 	beq .Lov02_020f2f78
-	bl func_0200e57c
+	bl Object_Destroy
 .Lov02_020f2f78:
 	movs r0, #0
 	mvns r0, r0
@@ -3563,11 +3563,11 @@ ov02_func_020f30c0: @ 0x020f30c0
 	add r0, sp, #4
 	lsrs r1, r1, #0x18
 	movs r2, #3
-	blx func_0201adac
+	blx BitWriter_Write
 	add r0, sp, #4
 	adds r1, r4, #0
 	movs r2, #3
-	blx func_0201adac
+	blx BitWriter_Write
 	movs r0, #0x14
 	adds r4, r5, #0
 	muls r4, r0, r4
@@ -3575,96 +3575,96 @@ ov02_func_020f30c0: @ 0x020f30c0
 	add r0, sp, #4
 	ldrsh r1, [r1, r4]
 	movs r2, #0xd
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, ov02_data_020f32e0 @ =0x020d362e
 	add r0, sp, #4
 	ldrsh r1, [r1, r4]
 	movs r2, #0xd
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, ov02_data_020f32e4 @ =0x020d3630
 	add r0, sp, #4
 	ldrsh r1, [r1, r4]
 	movs r2, #0xd
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, ov02_data_020f32e8 @ =0x020d3634
 	add r0, sp, #4
 	ldr r1, [r1, r4]
 	movs r2, #4
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, ov02_data_020f32ec @ =0x020d363c
 	add r0, sp, #4
 	ldr r1, [r1, r4]
 	movs r2, #2
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, ov02_data_020f32f0 @ =0x020d3638
 	add r0, sp, #4
 	ldr r1, [r1, r4]
 	movs r2, #2
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, ov02_data_020f32f4 @ =0x020d36cc
 	add r0, sp, #4
 	ldrsh r1, [r1, r4]
 	movs r2, #0xd
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, ov02_data_020f32f8 @ =0x020d36ce
 	add r0, sp, #4
 	ldrsh r1, [r1, r4]
 	movs r2, #0xd
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, ov02_data_020f32fc @ =0x020d36d0
 	add r0, sp, #4
 	ldrsh r1, [r1, r4]
 	movs r2, #0xd
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, ov02_data_020f3300 @ =0x020d36d4
 	add r0, sp, #4
 	ldr r1, [r1, r4]
 	movs r2, #4
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, ov02_data_020f3304 @ =0x020d36dc
 	add r0, sp, #4
 	ldr r1, [r1, r4]
 	movs r2, #2
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, ov02_data_020f3308 @ =0x020d36d8
 	add r0, sp, #4
 	ldr r1, [r1, r4]
 	movs r2, #2
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, ov02_data_020f330c @ =0x020d376c
 	add r0, sp, #4
 	ldrsh r1, [r1, r4]
 	movs r2, #0xd
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, ov02_data_020f3310 @ =0x020d376e
 	add r0, sp, #4
 	ldrsh r1, [r1, r4]
 	movs r2, #0xd
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, ov02_data_020f3314 @ =0x020d3770
 	add r0, sp, #4
 	ldrsh r1, [r1, r4]
 	movs r2, #0xd
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, ov02_data_020f3318 @ =0x020d3774
 	add r0, sp, #4
 	ldr r1, [r1, r4]
 	movs r2, #4
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, ov02_data_020f331c @ =0x020d377c
 	add r0, sp, #4
 	ldr r1, [r1, r4]
 	movs r2, #2
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, ov02_data_020f3320 @ =0x020d3778
 	add r0, sp, #4
 	ldr r1, [r1, r4]
 	movs r2, #2
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, [sp]
 	add r0, sp, #4
 	movs r2, #4
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r0, ov02_data_020f3324 @ =0x027e0bc0
 	add r1, sp, #0x20
 	ldr r0, [r0]
@@ -5149,7 +5149,7 @@ ov02_func_020f3d54: @ 0x020f3d54
 	ldr r0, [r4, #0x20]
 	cmp r0, #0
 	beq .Lov02_020f3d66
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x20]
 .Lov02_020f3d66:
@@ -5610,7 +5610,7 @@ ov02_func_020f413c: @ 0x020f413c
 	adds r0, #0x94
 	ldr r0, [r0]
 	movs r1, #0x1e
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r4, r0, #0
 	adds r0, r5, #0
 	adds r0, #0x98

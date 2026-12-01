@@ -553,7 +553,7 @@ ov01_data_020e2614: @ 0x020e2614
 	movs r0, #1
 	lsls r0, r0, #0x14
 	adds r1, r7, #0
-	blx func_01ffb258
+	blx Math_DivHW
 	movs r6, #0
 	str r0, [sp, #8]
 	cmp r7, #0
@@ -3088,7 +3088,7 @@ ov01_func_020e3a9c: @ 0x020e3a9c
 	lsls r1, r1, #2
 	adds r0, r5, #0
 	adds r1, r5, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	pop {r3, r4, r5, pc}
 ov01_data_020e3b68: @ 0x020e3b68
 	.word 0x020d14bc
@@ -5122,7 +5122,7 @@ ov01_func_020e49f0: @ 0x020e49f0
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	movs r1, #0xa
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r3, r0, #0
 	movs r0, #0x97
 	lsls r0, r0, #2
@@ -5159,7 +5159,7 @@ ov01_func_020e49f0: @ 0x020e49f0
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	movs r1, #0xa
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r3, r0, #0
 	movs r0, #0x97
 	lsls r0, r0, #2
@@ -5336,7 +5336,7 @@ ov01_func_020e4b44: @ 0x020e4b44
 	lsls r1, r1, #2
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	pop {r4, pc}
 
 	thumb_func_start ov01_func_020e4c78
@@ -5572,7 +5572,7 @@ ov01_func_020e4e28: @ 0x020e4e28
 	ldr r0, [r4, #0x7c]
 	cmp r0, #0
 	beq .Lov01_020e4e3a
-	bl func_0200e588
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x7c]
 .Lov01_020e4e3a:
@@ -6953,7 +6953,7 @@ ov01_data_020e57b4: @ 0x020e57b4
 	ldr r0, [r0]
 	bl func_0203c040
 	adds r0, r5, #0
-	bl func_0200e588
+	bl Object_Destroy
 .Lov01_020e5896:
 	adds r5, #0x7c
 	adds r0, r5, #0
@@ -7603,7 +7603,7 @@ ov01_func_020e5d74: @ 0x020e5d74
 	ldr r0, [r4, #0x2c]
 	cmp r0, #0
 	beq .Lov01_020e5d86
-	bl func_0200e588
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x2c]
 .Lov01_020e5d86:
@@ -7647,7 +7647,7 @@ ov01_func_020e5da8: @ 0x020e5da8
 	adds r2, r0, #0
 	bne .Lov01_020e5dd6
 	adds r0, r4, #0
-	bl func_0200e588
+	bl Object_Destroy
 	add sp, #4
 	pop {r3, r4, pc}
 .Lov01_020e5dd6:
@@ -7723,7 +7723,7 @@ ov01_func_020e5e34: @ 0x020e5e34
 	cmp r0, #0x19
 	ble .Lov01_020e5e6e
 	adds r0, r4, #0
-	bl func_0200e588
+	bl Object_Destroy
 .Lov01_020e5e6e:
 	pop {r4, pc}
 
@@ -7988,7 +7988,7 @@ ov01_func_020e6034: @ 0x020e6034
 	adds r0, r4, #0
 	adds r0, #0x78
 	adds r1, #0x2a
-	bl func_02011de8
+	bl ModelInstance_InitFromAsset
 	adds r0, r4, #0
 	adds r0, #0x9c
 	bl AnimPlayer_Init
@@ -8006,7 +8006,7 @@ ov01_func_020e6034: @ 0x020e6034
 	lsls r1, r1, #2
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	movs r1, #0xc3
 	ldr r3, ov01_data_020e618c @ =0x00000ccd
 	lsls r1, r1, #2

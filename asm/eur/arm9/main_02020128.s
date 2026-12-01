@@ -3383,7 +3383,7 @@ func_0202196c: @ 0x0202196c
 	ldr r1, data_020219d4 @ =0x000003bf
 	adds r4, r0, #0
 	adds r0, #0x78
-	bl func_02011ddc
+	bl ModelInstance_InitFromAsset
 	adds r0, r4, #0
 	bl func_02021a5c
 	ldr r0, data_020219d8 @ =0x3df99785
@@ -3480,7 +3480,7 @@ func_02021a04: @ 0x02021a04
 	str r0, [r5, #0x3c]
 	adds r0, r5, #0
 	adds r1, #0x9c
-	bl func_01ffb110
+	bl Object_GetMatrix
 	str r4, [r5, #0x3c]
 	adds r0, r5, #0
 	bl func_020219ec
@@ -4246,7 +4246,7 @@ func_02022044: @ 0x02022044
 	adds r0, r4, #0
 	ldr r1, data_020220c8 @ =0x00000bb5
 	adds r0, #0xc8
-	bl func_02011ddc
+	bl ModelInstance_InitFromAsset
 	movs r2, #0x13
 	lsls r2, r2, #4
 	movs r0, #0
@@ -4379,7 +4379,7 @@ func_020220d8: @ 0x020220d8
 	movs r1, #0
 	adds3 r0, r0, 1
 	subs3 r2, r2, 1
-	blx func_0200fed4
+	blx Math_Wrap
 	strh r0, [r5, r7]
 	subs3 r4, r4, 1
 .L0202218a:
@@ -4417,7 +4417,7 @@ func_020220d8: @ 0x020220d8
 	adds r0, r2, r0
 	movs r2, #3
 	lsls r2, r2, #0x12
-	blx func_0200fed4
+	blx Math_Wrap
 	movs r1, #0x53
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -4443,7 +4443,7 @@ func_020220d8: @ 0x020220d8
 	str r0, [r5, #0x34]
 	adds r0, r5, #0
 	adds r1, #0xec
-	bl func_01ffb110
+	bl Object_GetMatrix
 	adds r0, r5, #0
 	movs r2, #0x13
 	adds r0, #0xec
@@ -4721,7 +4721,7 @@ func_020223c8: @ 0x020223c8
 	adds r0, r4, #1
 	movs r1, #0
 	subs3 r2, r2, 1
-	blx func_0200fed4
+	blx Math_Wrap
 	movs r1, #0x4f
 	lsls r1, r1, #2
 	strh r0, [r5, r1]
@@ -5079,7 +5079,7 @@ func_02022664: @ 0x02022664
 	movs r1, #0
 	adds3 r0, r0, 1
 	subs3 r2, r2, 1
-	blx func_0200fed4
+	blx Math_Wrap
 	adds r1, r5, #0
 	adds r1, #0xf0
 	strh r0, [r1]
@@ -5105,7 +5105,7 @@ func_02022664: @ 0x02022664
 	movs r1, #0
 	adds3 r0, r0, 1
 	subs3 r2, r2, 1
-	blx func_0200fed4
+	blx Math_Wrap
 	adds r1, r5, #0
 	adds r1, #0xf0
 	strh r0, [r1]
@@ -5320,7 +5320,7 @@ func_02022840: @ 0x02022840
 	adds r0, r4, #1
 	movs r1, #0
 	subs3 r2, r2, 1
-	blx func_0200fed4
+	blx Math_Wrap
 	adds r5, #0xf0
 	strh r0, [r5]
 	pop {r3, r4, r5, r6, r7, pc}
@@ -6255,7 +6255,7 @@ func_02022f98: @ 0x02022f98
 	cmp r0, #0
 	bne .L0202302a
 	adds r0, r4, #0
-	bl func_0200e57c
+	bl Object_Destroy
 .L0202302a:
 	pop {r4, pc}
 data_0202302c: @ 0x0202302c
@@ -6913,7 +6913,7 @@ func_0202342c: @ 0x0202342c
 	adds r0, r5, #0
 	adds r0, #0x20
 	adds r1, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	ldr r1, [r5, #0x78]
 	ldr r1, [r1, #0x50]
 	cmp r0, r1
@@ -7056,7 +7056,7 @@ func_020235c8: @ 0x020235c8
 	lsls r2, r2, #0xc
 	subs r0, r1, r0
 	movs r1, #0
-	blx func_0200fed4
+	blx Math_Wrap
 	asrs r1, r0, #0x1f
 	eors r0, r1
 	subs r1, r0, r1
@@ -7197,7 +7197,7 @@ func_02023754: @ 0x02023754
 	adds r1, r4, #0
 	adds r0, r4, #0
 	adds r1, #0x94
-	bl func_01ffb110
+	bl Object_GetMatrix
 	ldr r2, data_02023794 @ =0x0000099a
 	adds r0, r4, #0
 	adds r4, #0x20
@@ -7916,7 +7916,7 @@ func_02023c70: @ 0x02023c70
 	movs r1, #0
 	adds3 r0, r0, 1
 	subs3 r2, r2, 1
-	blx func_0200fed4
+	blx Math_Wrap
 	adds r1, r5, #0
 	adds r1, #0xe4
 	strh r0, [r1]
@@ -7942,7 +7942,7 @@ func_02023c70: @ 0x02023c70
 	movs r1, #0
 	adds3 r0, r0, 1
 	subs3 r2, r2, 1
-	blx func_0200fed4
+	blx Math_Wrap
 	adds r1, r5, #0
 	adds r1, #0xe4
 	strh r0, [r1]
@@ -8250,12 +8250,12 @@ func_02023f64: @ 0x02023f64
 	adds r0, r5, #0
 	adds r0, #0x78
 	adds r1, r7, #0
-	bl func_02011ddc
+	bl ModelInstance_InitFromAsset
 	movs r1, #0x55
 	lsls r1, r1, #2
 	adds r0, r5, #0
 	adds r1, r5, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	adds r1, r5, #0
 	adds r0, r5, #0
 	adds r1, #0x20
@@ -8387,7 +8387,7 @@ func_020240a0: @ 0x020240a0
 	movs r1, #0x55
 	lsls r1, r1, #2
 	adds r1, r0, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 .L020240bc:
 	pop {r3, pc}
 	.byte 0x00, 0x00

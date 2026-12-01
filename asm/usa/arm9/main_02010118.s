@@ -213,7 +213,7 @@ func_02010294: @ 0x02010294
 	bl func_02010234
 	ldr r1, [sp]
 	adds r0, r6, #0
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	ldr r1, [sp, #0xc]
 	cmp r0, r1
 	bge .L020102d2
@@ -1632,7 +1632,7 @@ func_02011164: @ 0x02011164
 	ldr r3, data_02011170 @ =0x0201aa8c
 	bx r3
 data_02011170: @ 0x02011170
-	.word func_0201aa8c
+	.word BitWriter_Write
 
 	thumb_func_start func_02011174
 func_02011174: @ 0x02011174
@@ -1988,7 +1988,7 @@ func_020113e8: @ 0x020113e8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	adds r4, r0, #0
-	bl func_02011de8
+	bl ModelInstance_InitFromAsset
 	movs r2, #0x4b
 	movs r0, #0
 	lsls r2, r2, #2
@@ -2561,7 +2561,7 @@ func_02011808: @ 0x02011808
 	adds r1, r6, #0
 	adds r2, r7, #0
 	mov r3, ip
-	blx func_01ffb990
+	blx Mtx_FromSRT
 	adds r0, r4, #0
 	adds r1, r4, #0
 	adds r0, #0x28
@@ -3279,8 +3279,8 @@ ModelInstance_Init: @ 0x02011c84
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02011de8
-func_02011de8: @ 0x02011de8
+	thumb_func_start ModelInstance_InitFromAsset
+ModelInstance_InitFromAsset: @ 0x02011de8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -5656,7 +5656,7 @@ func_02013208: @ 0x02013208
 	ldrh r0, [r5, #0x2e]
 	movs r1, #0
 	subs3 r2, r2, 1
-	blx func_0200fee0
+	blx Math_Wrap
 	strh r0, [r5, #0x2e]
 	ldrh r0, [r5, #0x2e]
 	cmp r0, r4
@@ -7388,8 +7388,8 @@ func_02013ec4: @ 0x02013ec4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02013ec8
-func_02013ec8: @ 0x02013ec8
+	thumb_func_start DeleteAndClear
+DeleteAndClear: @ 0x02013ec8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4]

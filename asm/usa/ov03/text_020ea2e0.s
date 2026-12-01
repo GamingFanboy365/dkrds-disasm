@@ -517,7 +517,7 @@ ov03_func_020ea5e0: @ 0x020ea5e0
 	rsbs r0, r0, #0
 	add r1, sp, #0x1c
 	add r2, sp, #4
-	blx func_01ffbb10
+	blx VEC_Scale
 	movs r3, #1
 	lsls r3, r3, #8
 	adds r2, r5, r3
@@ -577,7 +577,7 @@ ov03_func_020ea740: @ 0x020ea740
 	ldr r3, ov03_data_020ea744 @ =0x0200e589
 	bx r3
 ov03_data_020ea744: @ 0x020ea744
-	.word func_0200e588
+	.word Object_Destroy
 
 	thumb_func_start ov03_func_020ea748
 ov03_func_020ea748: @ 0x020ea748
@@ -6368,7 +6368,7 @@ ov03_func_020ed0bc: @ 0x020ed0bc
 	adds r2, #0x78
 	str r3, [r4, r0]
 	adds r0, r4, r2
-	bl func_02011de8
+	bl ModelInstance_InitFromAsset
 	movs r1, #1
 	movs r0, #0xd
 	lsls r1, r1, #0xc
@@ -6725,7 +6725,7 @@ ov03_func_020ed334: @ 0x020ed334
 	ldr r0, ov03_data_020ed490 @ =0x027e0ba4
 	movs r1, #3
 	ldr r0, [r0]
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r2, r0, #0
 	movs r1, #7
 	adds r0, r5, #0
@@ -7899,7 +7899,7 @@ ov03_func_020edbf4: @ 0x020edbf4
 	adds r0, r6, #0
 	add r1, sp, #0x14
 	adds r2, r5, r2
-	blx func_01ffbb10
+	blx VEC_Scale
 	movs r0, #0x19
 	lsls r0, r0, #0xc
 	cmp r4, r0

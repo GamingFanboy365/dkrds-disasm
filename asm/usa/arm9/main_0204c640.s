@@ -10,7 +10,7 @@ func_0204c640: @ 0x0204c640
 	ldr r0, [r5, #0x74]
 	cmp r0, #0
 	beq .L0204c658
-	bl func_0200e588
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r5, #0x74]
 .L0204c658:
@@ -28,7 +28,7 @@ func_0204c640: @ 0x0204c640
 	movs r1, #0
 	adds r0, r0, r4
 	subs3 r2, r2, 1
-	blx func_0200fee0
+	blx Math_Wrap
 	adds r1, r5, #0
 	adds r1, #0x8c
 	str r0, [r1]
@@ -62,7 +62,7 @@ func_0204c6b0: @ 0x0204c6b0
 	ldr r0, [r5, #0x74]
 	cmp r0, #0
 	beq .L0204c6c4
-	bl func_0200e588
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r5, #0x74]
 .L0204c6c4:
@@ -134,7 +134,7 @@ func_0204c6b0: @ 0x0204c6b0
 	movs r1, #3
 	movs r2, #0
 	lsls r3, r3, #0xc
-	bl func_02044b88
+	bl VEC_Set
 	adds r0, r6, #0
 	bl operator_delete
 	adds r0, r7, #0
@@ -397,7 +397,7 @@ func_0204c930: @ 0x0204c930
 	adds r4, r1, #0
 	cmp r0, #0
 	beq .L0204c94c
-	bl func_0200e588
+	bl Object_Destroy
 	adds r0, r5, #0
 	movs r1, #0
 	adds r0, #0xfc
@@ -503,7 +503,7 @@ func_0204c9fc: @ 0x0204c9fc
 	adds r4, r1, #0
 	cmp r0, #0
 	beq .L0204ca18
-	bl func_0200e588
+	bl Object_Destroy
 	adds r0, r5, #0
 	movs r1, #0
 	adds r0, #0xfc
@@ -1915,7 +1915,7 @@ func_0204d398: @ 0x0204d398
 	bl Sound_PlayPress
 	b .L0204d5d2
 .L0204d5ce:
-	bl func_020440a0
+	bl Sound_PlayButton3
 .L0204d5d2:
 	adds r4, #0xc8
 	strb r5, [r4]
@@ -3602,7 +3602,7 @@ func_0204e25c: @ 0x0204e25c
 	strh r2, [r1, r0]
 	adds r0, r4, #0
 	bl func_0204e098
-	bl func_020440a0
+	bl Sound_PlayButton3
 	add sp, #0x3c
 	pop {r3, r4, pc}
 .L0204e29e:
@@ -7023,7 +7023,7 @@ func_0204fe64: @ 0x0204fe64
 	movs r0, #8
 	tst r0, r1
 	beq .L0204fe84
-	bl func_020440a0
+	bl Sound_PlayButton3
 	ldr r3, data_02050014 @ =0x02099f10
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -7033,7 +7033,7 @@ func_0204fe64: @ 0x0204fe64
 	movs r0, #2
 	tst r0, r1
 	beq .L0204fefc
-	bl func_020440a0
+	bl Sound_PlayButton3
 	adds r0, r4, #0
 	adds r0, #0xb6
 	ldrb r0, [r0]

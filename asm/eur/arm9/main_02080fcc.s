@@ -860,7 +860,7 @@ func_02081624: @ 0x02081624
 	strh r1, [r0]
 	pop {r3, pc}
 .L02081636:
-	bl func_02075f78
+	bl OS_Terminate
 	pop {r3, pc}
 data_0208163c: @ 0x0208163c
 	.word 0x020e3f3c
@@ -891,7 +891,7 @@ func_02081640: @ 0x02081640
 	str r1, [r0, #0xc]
 	pop {r3, pc}
 .L0208166c:
-	bl func_02075f78
+	bl OS_Terminate
 .L02081670:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -912,7 +912,7 @@ func_02081684: @ 0x02081684
 	push {r3, lr}
 	movs r0, #2
 	bl func_020813f4
-	bl func_02075f78
+	bl OS_Terminate
 	pop {r3, pc}
 	.byte 0x00, 0x00
 

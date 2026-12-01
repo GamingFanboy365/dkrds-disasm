@@ -454,7 +454,7 @@ ov07_func_0210143c: @ 0x0210143c
 	ldrb r1, [r0, r1]
 	cmp r1, #0
 	beq .Lov07_0210170a
-	bl func_0200e588
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r6]
 	movs r0, #0x4e
@@ -985,7 +985,7 @@ ov07_func_02101de4: @ 0x02101de4
 .Lov07_02101df4:
 	lsls r6, r4, #2
 	adds r0, r7, r6
-	bl func_02045974
+	bl Object_ReleaseHandle
 	ldr r0, [sp]
 	adds r0, r0, r6
 	bl func_02044ad0
@@ -994,10 +994,10 @@ ov07_func_02101de4: @ 0x02101de4
 	blt .Lov07_02101df4
 	ldr r0, ov07_data_02101e20 @ =0x00000528
 	adds r0, r5, r0
-	bl func_02013ec8
+	bl DeleteAndClear
 	ldr r0, ov07_data_02101e24 @ =0x0000052c
 	adds r0, r5, r0
-	bl func_02013ec8
+	bl DeleteAndClear
 	pop {r3, r4, r5, r6, r7, pc}
 ov07_data_02101e1c: @ 0x02101e1c
 	.word 0x000004f8
@@ -1019,7 +1019,7 @@ ov07_func_02101e28: @ 0x02101e28
 .Lov07_02101e38:
 	lsls r6, r4, #2
 	adds r0, r7, r6
-	bl func_02045974
+	bl Object_ReleaseHandle
 	ldr r0, [sp]
 	adds r0, r0, r6
 	bl func_02044ad0
@@ -1028,10 +1028,10 @@ ov07_func_02101e28: @ 0x02101e28
 	blt .Lov07_02101e38
 	ldr r0, ov07_data_02101e64 @ =0x00000528
 	adds r0, r5, r0
-	bl func_02013ec8
+	bl DeleteAndClear
 	ldr r0, ov07_data_02101e68 @ =0x0000052c
 	adds r0, r5, r0
-	bl func_02013ec8
+	bl DeleteAndClear
 	pop {r3, r4, r5, r6, r7, pc}
 ov07_data_02101e60: @ 0x02101e60
 	.word 0x000004f8
@@ -1057,7 +1057,7 @@ ov07_func_02101e6c: @ 0x02101e6c
 .Lov07_02101e84:
 	lsls r6, r5, #2
 	adds r0, r7, r6
-	bl func_02045974
+	bl Object_ReleaseHandle
 	ldr r0, [sp, #0x2c]
 	adds r0, r0, r6
 	bl func_02044ad0
@@ -1066,10 +1066,10 @@ ov07_func_02101e6c: @ 0x02101e6c
 	blt .Lov07_02101e84
 	ldr r0, ov07_data_02102170 @ =0x00000528
 	adds r0, r4, r0
-	bl func_02013ec8
+	bl DeleteAndClear
 	ldr r0, ov07_data_02102174 @ =0x0000052c
 	adds r0, r4, r0
-	bl func_02013ec8
+	bl DeleteAndClear
 	ldr r1, ov07_data_02102178 @ =0x0000050c
 	movs r0, #0x30
 	ldr r2, [r4, r1]
@@ -1216,7 +1216,7 @@ ov07_func_02101ee6: @ 0x02101ee6
 	adds r0, #0xac
 	adds r2, r1, #0
 	lsls r3, r3, #0xc
-	bl func_02044b88
+	bl VEC_Set
 	ldr r0, ov07_data_02102178 @ =0x0000050c
 	add r5, sp, #0x3c
 	ldr r0, [r4, r0]
@@ -2428,7 +2428,7 @@ ov07_data_02102770: @ 0x02102770
 	adds r0, #0xc8
 	adds r2, r1, #0
 	lsls r3, r3, #0xc
-	bl func_02044b88
+	bl VEC_Set
 	cmp r5, #0
 	beq .Lov07_0210286a
 	ldr r0, [sp, #0x24]
@@ -2807,7 +2807,7 @@ ov07_data_02102b1c: @ 0x02102b1c
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov07_02102b84
-	bl func_0200e588
+	bl Object_Destroy
 	ldr r0, ov07_data_02102bc0 @ =0x000004cc
 	movs r1, #0
 	str r1, [r4, r0]
@@ -2817,7 +2817,7 @@ ov07_data_02102b1c: @ 0x02102b1c
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov07_02102b9a
-	bl func_0200e588
+	bl Object_Destroy
 	movs r0, #0x4d
 	movs r1, #0
 	lsls r0, r0, #4
@@ -2827,7 +2827,7 @@ ov07_data_02102b1c: @ 0x02102b1c
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov07_02102bac
-	bl func_0200e588
+	bl Object_Destroy
 	ldr r0, ov07_data_02102bc4 @ =0x000004d4
 	movs r1, #0
 	str r1, [r4, r0]
@@ -2862,7 +2862,7 @@ ov07_func_02102bcc: @ 0x02102bcc
 	bl func_020451b0
 	cmp r0, #0
 	beq .Lov07_02102c1a
-	bl func_020440a0
+	bl Sound_PlayButton3
 	ldr r0, ov07_data_02102d90 @ =0x0000050c
 	movs r2, #0x30
 	ldr r1, [r5, r0]
@@ -3248,7 +3248,7 @@ ov07_func_02102df0: @ 0x02102df0
 	adds r0, #0xac
 	adds r2, r1, #0
 	lsls r3, r3, #0xc
-	bl func_02044b88
+	bl VEC_Set
 	ldr r0, ov07_data_02103098 @ =0x0000050c
 	add r4, sp, #0x2c
 	ldr r0, [r6, r0]
@@ -4454,7 +4454,7 @@ ov07_data_021036a8: @ 0x021036a8
 	adds r0, #0xc8
 	adds r2, r1, #0
 	lsls r3, r3, #0xc
-	bl func_02044b88
+	bl VEC_Set
 	cmp r4, #0
 	beq .Lov07_0210376c
 	ldr r0, [sp, #0x10]
@@ -5777,7 +5777,7 @@ ov07_func_02104730: @ 0x02104730
 	ldrb r1, [r0, r1]
 	cmp r1, #0
 	beq .Lov07_0210497c
-	bl func_0200e588
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r6]
 	movs r0, #0x4e
@@ -6115,10 +6115,10 @@ ov07_func_02104b94: @ 0x02104b94
 	bl func_0200ef58
 	adds r0, r4, #0
 	adds r0, #0x38
-	bl func_02045974
+	bl Object_ReleaseHandle
 	adds r0, r4, #0
 	adds r0, #0x34
-	bl func_02045974
+	bl Object_ReleaseHandle
 	movs r0, #0x37
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -6266,7 +6266,7 @@ ov07_func_02104cf0: @ 0x02104cf0
 ov07_func_02104d08: @ 0x02104d08
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020417f0
+	bl Scene_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -6422,7 +6422,7 @@ ov07_func_02104da8: @ 0x02104da8
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov07_02104e56
-	bl func_0200e588
+	bl Object_Destroy
 	movs r0, #0x37
 	movs r1, #0
 	lsls r0, r0, #4
@@ -6621,7 +6621,7 @@ ov07_func_02104da8: @ 0x02104da8
 	adds r0, #0xac
 	adds r2, r1, #0
 	lsls r3, r3, #0xc
-	bl func_02044b88
+	bl VEC_Set
 	ldr r0, ov07_data_0210514c @ =0x0000081f
 	movs r1, #0
 	bl func_02015e64
@@ -6657,7 +6657,7 @@ ov07_func_02104da8: @ 0x02104da8
 	adds r0, #0xac
 	adds r2, r1, #0
 	lsls r3, r3, #0xc
-	bl func_02044b88
+	bl VEC_Set
 	movs r0, #0x82
 	lsls r0, r0, #4
 	movs r1, #0
@@ -6704,7 +6704,7 @@ ov07_func_02104da8: @ 0x02104da8
 	movs r1, #2
 	adds r0, #0xac
 	lsls r3, r1, #0xc
-	bl func_02044b88
+	bl VEC_Set
 	add r0, sp, #0xc
 	bl func_02015840
 .Lov07_021050b6:
@@ -6804,7 +6804,7 @@ ov07_data_0210515c: @ 0x0210515c
 	bl func_020105ec
 	cmp r0, #0
 	beq .Lov07_02105188
-	bl func_020440a0
+	bl Sound_PlayButton3
 	ldr r0, ov07_data_02105264 @ =0x000005b4
 	movs r1, #0
 	str r1, [r4, r0]
@@ -6815,13 +6815,13 @@ ov07_data_0210515c: @ 0x0210515c
 	beq .Lov07_0210525e
 	subs r0, #0x24
 	ldr r0, [r4, r0]
-	bl func_0200e588
+	bl Object_Destroy
 	ldr r0, ov07_data_02105268 @ =0x00000594
 	ldr r0, [r4, r0]
-	bl func_0200e588
+	bl Object_Destroy
 	ldr r0, ov07_data_0210526c @ =0x00000598
 	ldr r0, [r4, r0]
-	bl func_0200e588
+	bl Object_Destroy
 	movs r1, #0x59
 	lsls r1, r1, #4
 	movs r2, #0
@@ -6872,7 +6872,7 @@ ov07_data_0210515c: @ 0x0210515c
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov07_02105220
-	bl func_0200e588
+	bl Object_Destroy
 	movs r0, #0x37
 	movs r1, #0
 	lsls r0, r0, #4
@@ -7044,7 +7044,7 @@ ov07_func_02105350: @ 0x02105350
 	bl func_020451b0
 	cmp r0, #0
 	beq .Lov07_0210537c
-	bl func_020440a0
+	bl Sound_PlayButton3
 	ldr r0, ov07_data_021053f8 @ =0x0000059c
 	movs r4, #1
 	ldr r0, [r5, r0]

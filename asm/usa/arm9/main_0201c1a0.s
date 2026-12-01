@@ -61,7 +61,7 @@ func_0201c1a8: @ 0x0201c1a8
 	ldrb r1, [r5]
 	add r0, sp, #8
 	adds r2, r6, #0
-	blx func_0201aa8c
+	blx BitWriter_Write
 	adds3 r7, r7, 1
 	adds3 r5, r5, 1
 	cmp r7, r4
@@ -97,7 +97,7 @@ func_0201c1a8: @ 0x0201c1a8
 	ldrh r1, [r5]
 	add r0, sp, #8
 	adds r2, r6, #0
-	blx func_0201aa8c
+	blx BitWriter_Write
 	adds3 r7, r7, 1
 	adds3 r5, r5, 2
 	cmp r7, r4
@@ -2624,7 +2624,7 @@ func_0201d4dc: @ 0x0201d4dc
 	bl VEC_Subtract
 	ldr r1, data_0201d53c @ =0x020d0614
 	add r0, sp, #8
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	cmp r0, #0
 	ble .L0201d532
 	ldr r0, data_0201d538 @ =0x02095fc0
@@ -2806,7 +2806,7 @@ func_0201d638: @ 0x0201d638
 	adds r0, r5, #0
 	adds r0, #0xc
 	str r3, [sp, #4]
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	movs r4, #0
 	adds r1, r5, #0
 	str r4, [sp, #8]
@@ -3553,7 +3553,7 @@ func_0201db3c: @ 0x0201db3c
 	adds r0, r4, #0
 	ldr r1, data_0201dcc4 @ =0x020d05fc
 	adds r0, #0xc
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	adds r1, r4, #0
 	adds r1, #0x2f
 	ldrb r2, [r1]
@@ -4447,7 +4447,7 @@ func_0201e278: @ 0x0201e278
 	adds r7, r0, #0
 	adds r0, r5, #0
 	adds r1, r6, #0
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	cmp r0, r4
 	ble .L0201e29c
 	movs r0, #0
@@ -6217,16 +6217,16 @@ func_0201efa8: @ 0x0201efa8
 	ldr r0, [r4, #0x20]
 	adds r5, r1, #0
 	movs r1, #2
-	blx func_01ffb258
+	blx Math_DivHW
 	ldr r0, [r4, #0x24]
 	movs r1, #2
-	blx func_01ffb258
+	blx Math_DivHW
 	ldr r1, [r4, #8]
 	subs r7, r1, r0
 	adds r6, r1, r0
 	ldr r0, [r5, #0x48]
 	movs r1, #2
-	blx func_01ffb258
+	blx Math_DivHW
 	str r0, [sp]
 	movs r1, #1
 	ldr r0, [r5, #0x30]
@@ -6250,13 +6250,13 @@ func_0201efa8: @ 0x0201efa8
 .L0201eff4:
 	ldr r0, [r4, #0x28]
 	movs r1, #2
-	blx func_01ffb258
+	blx Math_DivHW
 	ldr r1, [r4, #0x10]
 	subs r6, r1, r0
 	adds r4, r1, r0
 	ldr r0, [r5, #0x50]
 	movs r1, #2
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r7, r0, #0
 	movs r1, #1
 	ldr r0, [r5, #0x38]

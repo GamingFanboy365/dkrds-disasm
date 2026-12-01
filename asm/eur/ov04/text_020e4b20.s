@@ -1667,7 +1667,7 @@ ov04_func_020e5924: @ 0x020e5924
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .Lov04_020e593e
-	bl func_0200e57c
+	bl Object_Destroy
 	ldr r0, ov04_data_020e59bc @ =0x000004a4
 	movs r1, #0
 	str r1, [r5, r0]

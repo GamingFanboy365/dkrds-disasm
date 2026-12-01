@@ -17,7 +17,7 @@
 	.thumb_set func_01ffb0e0, 0x01ffb0e1
 	.thumb_set Object_SetScale, 0x01ffb101
 	.thumb_set Object_SetRotation, 0x01ffb109
-	.thumb_set func_01ffb110, 0x01ffb111
+	.thumb_set Object_GetMatrix, 0x01ffb111
 	.set func_01ffb160, 0x01ffb160
 	.type func_01ffb160, %function
 	.set func_01ffb174, 0x01ffb174
@@ -28,14 +28,14 @@
 	.type func_01ffb20c, %function
 	.set Math_StepToward, 0x01ffb23c
 	.type Math_StepToward, %function
-	.set func_01ffb258, 0x01ffb258
-	.type func_01ffb258, %function
+	.set Math_DivHW, 0x01ffb258
+	.type Math_DivHW, %function
 	.set func_01ffb294, 0x01ffb294
 	.type func_01ffb294, %function
 	.set func_01ffb6b8, 0x01ffb6b8
 	.type func_01ffb6b8, %function
-	.set func_01ffbb10, 0x01ffbb10
-	.type func_01ffbb10, %function
+	.set VEC_Scale, 0x01ffbb10
+	.type VEC_Scale, %function
 	.set func_01ffbbc8, 0x01ffbbc8
 	.type func_01ffbbc8, %function
 	.set func_01ffbd78, 0x01ffbd78
@@ -112,7 +112,7 @@
 	.thumb_set func_0200e538, 0x0200e539
 	.thumb_set func_0200e53c, 0x0200e53d
 	.thumb_set func_0200e55c, 0x0200e55d
-	.thumb_set func_0200e57c, 0x0200e57d
+	.thumb_set Object_Destroy, 0x0200e57d
 	.thumb_set func_0200e65c, 0x0200e65d
 	.thumb_set func_0200e660, 0x0200e661
 	.thumb_set func_0200e664, 0x0200e665
@@ -156,8 +156,8 @@
 	.thumb_set func_0200fbbc, 0x0200fbbd
 	.set Math_Clamp, 0x0200feb8
 	.type Math_Clamp, %function
-	.set func_0200fed4, 0x0200fed4
-	.type func_0200fed4, %function
+	.set Math_Wrap, 0x0200fed4
+	.type Math_Wrap, %function
 	.thumb_set func_0201067c, 0x0201067d
 	.thumb_set func_0201098c, 0x0201098d
 	.set func_02010b84, 0x02010b84
@@ -165,7 +165,7 @@
 	.thumb_set func_02011138, 0x02011139
 	.thumb_set func_02011288, 0x02011289
 	.thumb_set func_02011300, 0x02011301
-	.thumb_set func_02011ddc, 0x02011ddd
+	.thumb_set ModelInstance_InitFromAsset, 0x02011ddd
 	.thumb_set func_02011e48, 0x02011e49
 	.thumb_set func_02011f34, 0x02011f35
 	.thumb_set func_02011f40, 0x02011f41

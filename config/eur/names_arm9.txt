@@ -211,3 +211,19 @@
 0x0205cb00 MineB_Ctor  # [0x149]
 0x0205cad8 BubbleTrap_Ctor  # [0x148]
 0x0205e098 KeyPickup_Ctor  # [0x60]
+# propagated from usa arm9 by fingerprint
+0x01ffb110 Object_GetMatrix
+0x01ffb258 Math_DivHW
+0x01ffb990 Mtx_FromSRT
+0x01ffbb10 VEC_Scale
+0x01ffbc9c VEC_DistanceSq
+0x0200e57c Object_Destroy
+0x0200fed4 Math_Wrap
+0x02011ddc ModelInstance_InitFromAsset
+0x0201ad0c Bits_WriteAt
+0x0201adac BitWriter_Write
+0x020448b8 Sound_PlayButton3
+0x020453a0 VEC_Set
+0x02075f78 OS_Terminate
+0x02085aac strtol
+0x02085b28 atoi

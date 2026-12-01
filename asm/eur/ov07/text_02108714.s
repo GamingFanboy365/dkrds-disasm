@@ -105,7 +105,7 @@ ov07_func_021087d0: @ 0x021087d0
 	bl func_02045a0c
 	cmp r0, #0
 	beq .Lov07_021087fc
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r0, ov07_data_02108878 @ =0x0000059c
 	movs r4, #1
 	ldr r0, [r5, r0]
@@ -189,7 +189,7 @@ ov07_func_02108888: @ 0x02108888
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov07_0210889e
-	bl func_0200e57c
+	bl Object_Destroy
 	ldr r0, ov07_data_021088a0 @ =0x0000059c
 	movs r1, #0
 	str r1, [r4, r0]
@@ -390,7 +390,7 @@ ov07_func_021089e4: @ 0x021089e4
 	bne .Lov07_021089f8
 	cmp r2, #0
 	beq .Lov07_021089f8
-	bl func_020448b8
+	bl Sound_PlayButton3
 	pop {r3, pc}
 .Lov07_021089f8:
 	bl func_020448a0
@@ -607,7 +607,7 @@ ov07_func_02108b30: @ 0x02108b30
 	bl func_0204b0bc
 	cmp r0, #0
 	beq .Lov07_02108bec
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r0, ov07_data_02108e9c @ =0x020d3de8
 	bl func_020400dc
 	cmp r0, #4
@@ -876,7 +876,7 @@ ov07_func_02108b30: @ 0x02108b30
 	cmp r1, #1
 	bne .Lov07_02108dd4
 	bl ov07_func_0210bb60
-	bl func_020448b8
+	bl Sound_PlayButton3
 .Lov07_02108dd4:
 	ldr r0, ov07_data_02108eb8 @ =0x000005ac
 	ldr r1, [sp, #0x14]
@@ -1071,7 +1071,7 @@ ov07_data_02108ebc: @ 0x02108ebc
 	cmp r1, #1
 	bne .Lov07_02108f6c
 	bl func_02054b0c
-	bl func_020448b8
+	bl Sound_PlayButton3
 .Lov07_02108f6c:
 	movs r0, #0x5b
 	lsls r0, r0, #4
@@ -1161,7 +1161,7 @@ ov07_data_02108ebc: @ 0x02108ebc
 	cmp r1, #1
 	bne .Lov07_0210902c
 	bl func_02054b0c
-	bl func_020448b8
+	bl Sound_PlayButton3
 .Lov07_0210902c:
 	movs r0, #0x5b
 	lsls r0, r0, #4
@@ -1327,7 +1327,7 @@ ov07_data_02108ebc: @ 0x02108ebc
 	cmp r1, #1
 	bne .Lov07_02109198
 	bl func_02054b0c
-	bl func_020448b8
+	bl Sound_PlayButton3
 .Lov07_02109198:
 	movs r0, #0x5b
 	lsls r0, r0, #4
@@ -1653,7 +1653,7 @@ ov07_data_0210922c: @ 0x0210922c
 	cmp r1, #1
 	bne .Lov07_02109442
 	bl func_02054b0c
-	bl func_020448b8
+	bl Sound_PlayButton3
 .Lov07_02109442:
 	movs r0, #0x5b
 	lsls r0, r0, #4
@@ -1755,7 +1755,7 @@ ov07_data_0210922c: @ 0x0210922c
 	bl func_0204c444
 	cmp r0, #0
 	bne .Lov07_02109574
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r0, ov07_data_021095ec @ =0x000005a8
 	ldr r5, [r4, r0]
 	cmp r5, #0
@@ -1809,7 +1809,7 @@ ov07_data_0210922c: @ 0x0210922c
 	bl func_020448cc
 	b .Lov07_02109588
 .Lov07_0210957a:
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r0, ov07_data_021095ec @ =0x000005a8
 	movs r1, #0
 	ldr r0, [r4, r0]
@@ -2165,7 +2165,7 @@ ov07_func_02109804: @ 0x02109804
 	ldrb r1, [r0, r1]
 	cmp r1, #0
 	beq .Lov07_02109862
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0x3d
 	movs r1, #5
 	lsls r0, r0, #4
@@ -2274,7 +2274,7 @@ ov07_func_021098fc: @ 0x021098fc
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov07_02109922
-	bl func_0200e57c
+	bl Object_Destroy
 	ldr r0, ov07_data_02109980 @ =0x00000468
 	movs r1, #0
 	str r1, [r4, r0]
@@ -2290,7 +2290,7 @@ ov07_func_021098fc: @ 0x021098fc
 	ldr r0, [r7, r0]
 	cmp r0, #0
 	beq .Lov07_02109944
-	bl func_0200e57c
+	bl Object_Destroy
 	ldr r0, ov07_data_02109984 @ =0x00000564
 	movs r1, #0
 	str r1, [r7, r0]
@@ -2347,7 +2347,7 @@ ov07_func_02109994: @ 0x02109994
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov07_021099ba
-	bl func_0200e57c
+	bl Object_Destroy
 	ldr r0, ov07_data_02109a1c @ =0x00000468
 	movs r1, #0
 	str r1, [r4, r0]
@@ -2363,7 +2363,7 @@ ov07_func_02109994: @ 0x02109994
 	ldr r0, [r7, r0]
 	cmp r0, #0
 	beq .Lov07_021099dc
-	bl func_0200e57c
+	bl Object_Destroy
 	ldr r0, ov07_data_02109a20 @ =0x00000564
 	movs r1, #0
 	str r1, [r7, r0]
@@ -2744,7 +2744,7 @@ ov07_func_02109cd0: @ 0x02109cd0
 	tst r0, r1
 	beq .Lov07_02109d62
 .Lov07_02109d18:
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r0, ov07_data_02109fac @ =0x00000464
 	movs r1, #1
 	strb r1, [r5, r0]
@@ -3110,7 +3110,7 @@ ov07_func_02109fdc: @ 0x02109fdc
 	ldr r0, [r0, r1]
 	cmp r0, #0
 	beq .Lov07_02109ff6
-	bl func_0200e57c
+	bl Object_Destroy
 	ldr r1, ov07_data_0210a1ec @ =0x00000564
 	ldr r0, [sp, #8]
 	movs r2, #0
@@ -3506,7 +3506,7 @@ ov07_func_0210a2dc: @ 0x0210a2dc
 	bl func_02045a0c
 	cmp r0, #0
 	beq .Lov07_0210a308
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r0, ov07_data_0210a380 @ =0x0000059c
 	movs r4, #1
 	ldr r0, [r5, r0]
@@ -3588,7 +3588,7 @@ ov07_func_0210a390: @ 0x0210a390
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov07_0210a3a6
-	bl func_0200e57c
+	bl Object_Destroy
 	ldr r0, ov07_data_0210a3a8 @ =0x0000059c
 	movs r1, #0
 	str r1, [r4, r0]
@@ -3684,7 +3684,7 @@ ov07_func_0210a43c: @ 0x0210a43c
 	bne .Lov07_0210a450
 	cmp r2, #0
 	beq .Lov07_0210a450
-	bl func_020448b8
+	bl Sound_PlayButton3
 	pop {r3, pc}
 .Lov07_0210a450:
 	bl func_020448a0
@@ -3874,7 +3874,7 @@ ov07_func_0210a54c: @ 0x0210a54c
 	ldr r0, ov07_data_0210a8a0 @ =0x000005a4
 	ldr r0, [r4, r0]
 	bl func_0204aef8
-	bl func_020448b8
+	bl Sound_PlayButton3
 .Lov07_0210a5ce:
 	ldr r0, ov07_data_0210a8a0 @ =0x000005a4
 	ldr r1, [sp, #0x14]
@@ -4045,7 +4045,7 @@ ov07_func_0210a54c: @ 0x0210a54c
 	cmp r1, #1
 	bne .Lov07_0210a72c
 	bl ov07_func_0210bb60
-	bl func_020448b8
+	bl Sound_PlayButton3
 .Lov07_0210a72c:
 	ldr r0, ov07_data_0210a8b4 @ =0x000005ac
 	ldr r1, [sp, #0x14]
@@ -4190,7 +4190,7 @@ ov07_func_0210a54c: @ 0x0210a54c
 	cmp r1, #1
 	bne .Lov07_0210a858
 	bl func_02054b0c
-	bl func_020448b8
+	bl Sound_PlayButton3
 .Lov07_0210a858:
 	movs r0, #0x5b
 	lsls r0, r0, #4
@@ -4355,7 +4355,7 @@ ov07_data_0210a8c0: @ 0x0210a8c0
 	cmp r1, #1
 	bne .Lov07_0210a9b4
 	bl func_02054b0c
-	bl func_020448b8
+	bl Sound_PlayButton3
 .Lov07_0210a9b4:
 	movs r0, #0x5b
 	lsls r0, r0, #4
@@ -4610,7 +4610,7 @@ ov07_data_0210a8c0: @ 0x0210a8c0
 	cmp r1, #1
 	bne .Lov07_0210abc4
 	bl func_02054b0c
-	bl func_020448b8
+	bl Sound_PlayButton3
 .Lov07_0210abc4:
 	movs r0, #0x5b
 	lsls r0, r0, #4
@@ -4731,7 +4731,7 @@ ov07_data_0210ac24: @ 0x0210ac24
 	bl func_0204c444
 	cmp r0, #0
 	bne .Lov07_0210acfe
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r0, ov07_data_0210ad18 @ =0x000005a8
 	ldr r5, [r4, r0]
 	cmp r5, #0
@@ -5230,7 +5230,7 @@ ov07_func_0210afc0: @ 0x0210afc0
 	bl ov07_func_0210b38c
 	movs r0, #1
 	str r0, [sp, #8]
-	bl func_020448b8
+	bl Sound_PlayButton3
 .Lov07_0210b0a0:
 	bl func_020175c0
 	cmp r0, #0

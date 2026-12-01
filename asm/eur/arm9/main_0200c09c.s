@@ -4834,8 +4834,8 @@ func_0200e55c: @ 0x0200e55c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200e57c
-func_0200e57c: @ 0x0200e57c
+	thumb_func_start Object_Destroy
+Object_Destroy: @ 0x0200e57c
 	adds r1, r0, #0
 	adds r1, #0x44
 	ldrb r2, [r1]
@@ -5210,7 +5210,7 @@ func_0200e808: @ 0x0200e808
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #8]
 	pop {r4, pc}
@@ -6400,7 +6400,7 @@ func_0200f008: @ 0x0200f008
 	bne .L0200f05a
 	ldr r0, [sp, #8]
 	ldr r1, [sp, #0xc]
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	ldr r1, [sp, #0x28]
 	cmp r0, r1
 	bgt .L0200f05a
@@ -6874,7 +6874,7 @@ func_0200f2ec: @ 0x0200f2ec
 	adds r1, r5, #0
 	adds r0, r5, r0
 	adds r1, #0x2c
-	blx func_01ffb990
+	blx Mtx_FromSRT
 	ldr r2, [sp, #8]
 	ldr r0, [r4, #0x3c]
 	add r1, sp, #0x3c
@@ -7494,7 +7494,7 @@ func_0200f804: @ 0x0200f804
 	adds r0, #0x28
 	adds r1, #0x20
 	ldr r7, [sp]
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	adds r1, r0, #0
 	movs r0, #0x1f
 	lsls r0, r0, #4
@@ -8441,8 +8441,8 @@ Math_Clamp: @ 0x0200feb8
 	mov r0, r1
 	bx lr
 
-	arm_func_start func_0200fed4
-func_0200fed4: @ 0x0200fed4
+	arm_func_start Math_Wrap
+Math_Wrap: @ 0x0200fed4
 	sub r3, r2, r1
 	adds r3, r3, #1
 	moveq r0, r1

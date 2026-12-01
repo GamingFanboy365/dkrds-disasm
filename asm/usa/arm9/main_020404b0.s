@@ -1695,7 +1695,7 @@ func_020410a4: @ 0x020410a4
 	ldr r0, [r5, #0x20]
 	subs r0, r0, r1
 	movs r1, #0x3c
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r4, r0, #0
 	cmp r6, #6
 	bhi .L02041134
@@ -2446,8 +2446,8 @@ Scene_Ctor: @ 0x020417d4
 data_020417ec: @ 0x020417ec
 	.word data_02098be8
 
-	thumb_func_start func_020417f0
-func_020417f0: @ 0x020417f0
+	thumb_func_start Scene_Dtor
+Scene_Dtor: @ 0x020417f0
 	push {r4, lr}
 	ldr r1, data_02041800 @ =0x02098be8
 	adds r4, r0, #0
@@ -4536,7 +4536,7 @@ func_02042914: @ 0x02042914
 	cmp r0, #0
 	beq .L0204294c
 	adds r0, r4, #0
-	bl func_0200e588
+	bl Object_Destroy
 .L0204294c:
 	add sp, #4
 	pop {r3, r4, pc}
@@ -4753,7 +4753,7 @@ func_02042ad4: @ 0x02042ad4
 	adds r0, r4, #0
 	ldr r1, data_02042b24 @ =0x000014d6
 	adds r0, #0x78
-	bl func_02011de8
+	bl ModelInstance_InitFromAsset
 	ldr r1, data_02042b28 @ =0x000004cd
 	adds r0, r4, #0
 	adds r2, r1, #0
@@ -4837,7 +4837,7 @@ func_02042b2c: @ 0x02042b2c
 	cmp r0, #0
 	bne .L02042ba4
 	adds r0, r4, #0
-	bl func_0200e588
+	bl Object_Destroy
 .L02042ba4:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -5017,7 +5017,7 @@ func_02042cb8: @ 0x02042cb8
 	str r0, [r3]
 	adds r0, r6, #0
 	str r7, [sp, #4]
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	movs r1, #1
 	lsls r1, r1, #0xc
 	cmp r0, r1
@@ -5201,7 +5201,7 @@ func_02042e04: @ 0x02042e04
 	strb r2, [r0, r1]
 .L02042e78:
 	adds r0, r4, #0
-	bl func_0200e588
+	bl Object_Destroy
 	add sp, #8
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -5370,7 +5370,7 @@ func_02042fac: @ 0x02042fac
 	subs r2, #0x9d
 	adds r1, #0x9c
 	strh r2, [r1]
-	bl func_0200e588
+	bl Object_Destroy
 .L02042fcc:
 	pop {r3, pc}
 	.byte 0x00, 0x00
@@ -5711,11 +5711,11 @@ func_0204320c: @ 0x0204320c
 	bl func_0204323c
 	ldr r0, [r4, #0x14]
 	ldr r1, [r4, #0x1c]
-	blx func_01ffb258
+	blx Math_DivHW
 	str r0, [r4, #0x24]
 	ldr r0, [r4, #0x18]
 	ldr r1, [r4, #0x20]
-	blx func_01ffb258
+	blx Math_DivHW
 	str r0, [r4, #0x28]
 	add sp, #0x14
 	pop {r4, r5, pc}
@@ -5842,7 +5842,7 @@ func_02043300: @ 0x02043300
 .L02043318:
 	adds r0, r1, #0
 	ldr r1, [r5, #0x24]
-	blx func_01ffb258
+	blx Math_DivHW
 	str r0, [sp, #4]
 .L02043322:
 	ldr r0, [r5, #0x38]
@@ -5854,7 +5854,7 @@ func_02043300: @ 0x02043300
 .L0204332e:
 	ldr r1, [r5, #0x28]
 	adds r0, r4, #0
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r7, r0, #0
 .L02043338:
 	ldr r1, [sp, #4]
@@ -6005,11 +6005,11 @@ func_02043424: @ 0x02043424
 	str r0, [r5, #0x20]
 	ldr r0, [r5, #0x14]
 	ldr r1, [r5, #0x1c]
-	blx func_01ffb258
+	blx Math_DivHW
 	str r0, [r5, #0x24]
 	ldr r0, [r5, #0x18]
 	ldr r1, [r5, #0x20]
-	blx func_01ffb258
+	blx Math_DivHW
 	str r0, [r5, #0x28]
 	ldr r0, [r5, #0x24]
 	bl func_020431bc
@@ -6019,11 +6019,11 @@ func_02043424: @ 0x02043424
 	str r0, [sp, #0x1c]
 	ldr r1, [r5, #0x24]
 	movs r0, #0x40
-	blx func_01ffb258
+	blx Math_DivHW
 	str r0, [sp, #0x18]
 	ldr r1, [r5, #0x28]
 	movs r0, #0x40
-	blx func_01ffb258
+	blx Math_DivHW
 	str r0, [sp, #0x14]
 	asrs r0, r4, #6
 	str r0, [r5, #0xc]
@@ -7353,7 +7353,7 @@ func_02043dfc: @ 0x02043dfc
 	bl func_020440b4
 	b .L02043e5c
 .L02043e48:
-	bl func_020440a0
+	bl Sound_PlayButton3
 	ldr r0, data_02044034 @ =0x00000534
 	ldr r0, [r5, r0]
 	bl func_0204e2ec
@@ -7534,7 +7534,7 @@ func_02043dfc: @ 0x02043dfc
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .L02043fd2
-	bl func_0200e588
+	bl Object_Destroy
 	ldr r0, data_02044034 @ =0x00000534
 	movs r1, #0
 	str r1, [r5, r0]
@@ -7648,8 +7648,8 @@ func_02044088: @ 0x02044088
 data_0204409c: @ 0x0204409c
 	.word 0x0000011e
 
-	thumb_func_start func_020440a0
-func_020440a0: @ 0x020440a0
+	thumb_func_start Sound_PlayButton3
+Sound_PlayButton3: @ 0x020440a0
 	push {r3, lr}
 	movs r1, #1
 	movs r0, #6
@@ -8207,7 +8207,7 @@ func_02044468: @ 0x02044468
 	ldr r0, [r4]
 	cmp r0, #0
 	beq .L0204447a
-	bl func_0200e588
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4]
 .L0204447a:

@@ -9,7 +9,7 @@ func_0204ca74: @ 0x0204ca74
 	ldr r0, [r5, #0x78]
 	cmp r0, #0
 	beq .L0204ca88
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r5, #0x78]
 .L0204ca88:
@@ -45,7 +45,7 @@ func_0204ca74: @ 0x0204ca74
 	adds r0, #0xac
 	movs r2, #0
 	lsls r3, r1, #0xb
-	bl func_020453a0
+	bl VEC_Set
 	str r4, [r5, #0x78]
 	add sp, #8
 	pop {r3, r4, r5, pc}
@@ -99,7 +99,7 @@ func_0204cb18: @ 0x0204cb18
 	movs r1, #0
 	adds r0, r0, r4
 	movs r2, #5
-	blx func_0200fed4
+	blx Math_Wrap
 	str r0, [r5, #0x7c]
 	adds r0, r5, #0
 	adds r0, #0xd8
@@ -685,7 +685,7 @@ func_0204cfcc: @ 0x0204cfcc
 	ldr r0, [r5, #0x74]
 	cmp r0, #0
 	beq .L0204cfe4
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r5, #0x74]
 .L0204cfe4:
@@ -703,7 +703,7 @@ func_0204cfcc: @ 0x0204cfcc
 	movs r1, #0
 	adds r0, r0, r4
 	subs3 r2, r2, 1
-	blx func_0200fed4
+	blx Math_Wrap
 	adds r1, r5, #0
 	adds r1, #0x8c
 	str r0, [r1]
@@ -737,7 +737,7 @@ func_0204d03c: @ 0x0204d03c
 	ldr r0, [r5, #0x74]
 	cmp r0, #0
 	beq .L0204d050
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r5, #0x74]
 .L0204d050:
@@ -809,7 +809,7 @@ func_0204d03c: @ 0x0204d03c
 	movs r1, #3
 	movs r2, #0
 	lsls r3, r3, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	adds r0, r6, #0
 	bl func_02020150
 	adds r0, r7, #0
@@ -1072,7 +1072,7 @@ func_0204d2bc: @ 0x0204d2bc
 	adds r4, r1, #0
 	cmp r0, #0
 	beq .L0204d2d8
-	bl func_0200e57c
+	bl Object_Destroy
 	adds r0, r5, #0
 	movs r1, #0
 	adds r0, #0xfc
@@ -1178,7 +1178,7 @@ func_0204d388: @ 0x0204d388
 	adds r4, r1, #0
 	cmp r0, #0
 	beq .L0204d3a4
-	bl func_0200e57c
+	bl Object_Destroy
 	adds r0, r5, #0
 	movs r1, #0
 	adds r0, #0xfc
@@ -2590,7 +2590,7 @@ func_0204dd24: @ 0x0204dd24
 	bl Sound_PlayPress
 	b .L0204df5e
 .L0204df5a:
-	bl func_020448b8
+	bl Sound_PlayButton3
 .L0204df5e:
 	adds r4, #0xc8
 	strb r5, [r4]
@@ -4485,7 +4485,7 @@ func_0204ed88: @ 0x0204ed88
 	strh r2, [r1, r0]
 	adds r0, r4, #0
 	bl func_0204eb0c
-	bl func_020448b8
+	bl Sound_PlayButton3
 	add sp, #0x3c
 	pop {r3, r4, pc}
 .L0204edca:

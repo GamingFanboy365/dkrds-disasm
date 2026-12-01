@@ -393,7 +393,7 @@ ov05_func_0210cc54: @ 0x0210cc54
 	cmp r0, #0
 	beq .Lov05_0210cc88
 	add r0, sp, #0
-	bl func_02085b28
+	bl atoi
 	ldr r1, ov05_data_0210ccdc @ =0x00000418
 	str r0, [r4, r1]
 .Lov05_0210cc88:
@@ -1689,12 +1689,12 @@ ov05_func_0210d624: @ 0x0210d624
 	ldr r1, ov05_data_0210d684 @ =0x02143f70
 	adds r5, r0, #0
 	bl ov05_func_0210d558
-	bl func_02085b28
+	bl atoi
 	adds r4, r0, #0
 	ldr r1, ov05_data_0210d688 @ =0x02143f78
 	adds r0, r5, #0
 	bl ov05_func_0210d558
-	bl func_02085b28
+	bl atoi
 	adds r7, r0, #0
 	ldr r1, ov05_data_0210d68c @ =0x02143f7c
 	adds r0, r5, #0
@@ -1743,12 +1743,12 @@ ov05_func_0210d694: @ 0x0210d694
 	ldr r1, ov05_data_0210d6e8 @ =0x02143f84
 	adds r5, r0, #0
 	bl ov05_func_0210d558
-	bl func_02085b28
+	bl atoi
 	adds r4, r0, #0
 	ldr r1, ov05_data_0210d6ec @ =0x02143f78
 	adds r0, r5, #0
 	bl ov05_func_0210d558
-	bl func_02085b28
+	bl atoi
 	adds r1, r0, #0
 	movs r0, #3
 	movs r2, #0
@@ -1791,22 +1791,22 @@ ov05_func_0210d6f4: @ 0x0210d6f4
 	ldr r1, ov05_data_0210d778 @ =0x02143f8c
 	adds r5, r0, #0
 	bl ov05_func_0210d558
-	bl func_02085b28
+	bl atoi
 	str r0, [sp, #4]
 	ldr r1, ov05_data_0210d77c @ =0x02143f78
 	adds r0, r5, #0
 	bl ov05_func_0210d558
-	bl func_02085b28
+	bl atoi
 	adds r4, r0, #0
 	ldr r1, ov05_data_0210d780 @ =0x02143f94
 	adds r0, r5, #0
 	bl ov05_func_0210d558
-	bl func_02085b28
+	bl atoi
 	adds r6, r0, #0
 	ldr r1, ov05_data_0210d784 @ =0x02143f98
 	adds r0, r5, #0
 	bl ov05_func_0210d558
-	bl func_02085b28
+	bl atoi
 	adds r7, r0, #0
 	movs r0, #1
 	adds r1, r4, #0
@@ -1820,7 +1820,7 @@ ov05_func_0210d6f4: @ 0x0210d6f4
 	ldr r1, ov05_data_0210d788 @ =0x02143f9c
 	adds r0, r5, #0
 	bl ov05_func_0210d558
-	bl func_02085b28
+	bl atoi
 	adds r4, r0, #0
 	ldr r1, ov05_data_0210d78c @ =0x02143fa4
 	adds r0, r5, #0
@@ -1863,22 +1863,22 @@ ov05_func_0210d794: @ 0x0210d794
 	ldr r1, ov05_data_0210d7f0 @ =0x02143fac
 	adds r4, r0, #0
 	bl ov05_func_0210d558
-	bl func_02085b28
+	bl atoi
 	adds r5, r0, #0
 	ldr r1, ov05_data_0210d7f4 @ =0x02143f94
 	adds r0, r4, #0
 	bl ov05_func_0210d558
-	bl func_02085b28
+	bl atoi
 	adds r6, r0, #0
 	ldr r1, ov05_data_0210d7f8 @ =0x02143f78
 	adds r0, r4, #0
 	bl ov05_func_0210d558
-	bl func_02085b28
+	bl atoi
 	adds r7, r0, #0
 	ldr r1, ov05_data_0210d7fc @ =0x02143f98
 	adds r0, r4, #0
 	bl ov05_func_0210d558
-	bl func_02085b28
+	bl atoi
 	adds r4, r0, #0
 	movs r0, #2
 	adds r1, r7, #0
@@ -7843,7 +7843,7 @@ gt2StringToAddress: @ 0x021102a4
 	bne .Lov05_0211030e
 .Lov05_02110332:
 	adds r0, r7, #1
-	bl func_02085b28
+	bl atoi
 	cmp r0, #0
 	blt .Lov05_02110342
 	ldr r1, ov05_data_021103a0 @ =0x0000ffff

@@ -5549,7 +5549,7 @@ ov05_func_02123aa4: @ 0x02123aa4
 	blt .Lov05_02123adc
 .Lov05_02123aec:
 	add r0, sp, #0
-	bl func_02085b28
+	bl atoi
 	cmp r0, r4
 	blt .Lov05_02123afc
 	movs r0, #1

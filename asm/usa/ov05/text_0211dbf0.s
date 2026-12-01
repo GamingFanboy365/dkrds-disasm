@@ -5546,7 +5546,7 @@ ov05_func_02120724: @ 0x02120724
 	blt .Lov05_0212075c
 .Lov05_0212076c:
 	add r0, sp, #0
-	bl func_02084428
+	bl atoi
 	cmp r0, r4
 	blt .Lov05_0212077c
 	movs r0, #1

@@ -1487,12 +1487,12 @@ func_02004cb8: @ 0x02004cb8
 	add r1, sp, #0x18
 	lsls r0, r0, #0x12
 	adds r2, r1, #0
-	blx func_01ffbb10
+	blx VEC_Scale
 	movs r0, #1
 	add r1, sp, #0xc
 	lsls r0, r0, #0x12
 	adds r2, r1, #0
-	blx func_01ffbb10
+	blx VEC_Scale
 	ldr r0, [sp, #0x18]
 	str r0, [r5, #0x54]
 	ldr r0, [sp, #0x1c]
@@ -5638,7 +5638,7 @@ func_02006e5c: @ 0x02006e5c
 	strb r2, [r0]
 	adds r0, r4, #0
 	adds r0, #0x28
-	bl func_02011ddc
+	bl ModelInstance_InitFromAsset
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -6691,7 +6691,7 @@ FaceRange_ComputeBounds: @ 0x02007570
 	ldr r0, [sp, #0x34]
 	subs r0, r1, r0
 	movs r1, #0x4d
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r1, r0, #1
 	ldr r0, [sp]
 	strh r1, [r0]
@@ -6699,7 +6699,7 @@ FaceRange_ComputeBounds: @ 0x02007570
 	ldr r0, [sp, #0x3c]
 	subs r0, r1, r0
 	movs r1, #0x4d
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r1, r0, #1
 	ldr r0, [sp]
 	strh r1, [r0, #2]

@@ -210,7 +210,7 @@
 	.thumb_set func_020746f8, 0x020746f9
 	.thumb_set func_0207470c, 0x0207470d
 	.thumb_set func_020747dc, 0x020747dd
-	.thumb_set func_0207487c, 0x0207487d
+	.thumb_set OS_Terminate, 0x0207487d
 	.set MIi_CpuClear16, 0x02074a98
 	.type MIi_CpuClear16, %function
 	.set MIi_CpuCopy16, 0x02074ab0
@@ -328,8 +328,8 @@
 	.thumb_set func_02083254, 0x02083255
 	.thumb_set func_02083e68, 0x02083e69
 	.thumb_set func_02084350, 0x02084351
-	.thumb_set func_020843ac, 0x020843ad
-	.thumb_set func_02084428, 0x02084429
+	.thumb_set strtol, 0x020843ad
+	.thumb_set atoi, 0x02084429
 	.thumb_set func_02085ad8, 0x02085ad9
 	.thumb_set func_02085b34, 0x02085b35
 	.thumb_set func_02087760, 0x02087761

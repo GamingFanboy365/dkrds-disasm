@@ -238,7 +238,7 @@ Anim_SamplePose: @ 0x01ff821c
 	add r1, sp, #0x38
 	add r2, sp, #0x2c
 	add r3, sp, #0x20
-	bl func_01ffb990
+	bl Mtx_FromSRT
 	ldrsh r2, [fp]
 	ldr r0, [sp, #0x18]
 	cmp r2, r0
@@ -294,7 +294,7 @@ Anim_SamplePose: @ 0x01ff821c
 	add r1, r7, #0x18
 	add r2, r7, #0xc
 	mov r3, r7
-	bl func_01ffb990
+	bl Mtx_FromSRT
 	ldrsh r2, [r6]
 	ldr r0, [sp, #0x1c]
 	cmp r2, r0
@@ -1895,11 +1895,11 @@ func_01ff9a6c: @ 0x01ff9a6c
 	add r1, sp, #0x3c
 	mov r0, #0x40000
 	mov r2, r1
-	bl func_01ffbb10
+	bl VEC_Scale
 	add r1, sp, #0x30
 	mov r0, #0x40000
 	mov r2, r1
-	bl func_01ffbb10
+	bl VEC_Scale
 	ldr r0, [sp, #0x3c]
 	ldr r1, [sp, #0x30]
 	ldr r2, [r4, #0x54]
@@ -2942,11 +2942,11 @@ func_01ffa748: @ 0x01ffa748
 	str r0, [sp, #0x4c]
 	ldr r0, [r6, #0x10]
 	mov r1, #0x4d
-	bl func_01ffb258
+	bl Math_DivHW
 	mov r7, r0
 	ldr r0, [r6, #0x18]
 	mov r1, #0x4d
-	bl func_01ffb258
+	bl Math_DivHW
 	add r1, r7, #0x10000
 	str r1, [sp]
 	add r0, r0, #0x10000
@@ -3533,8 +3533,8 @@ Object_SetRotation: @ 0x01ffb108
 	str r3, [r0, #0x40]
 	bx lr
 
-	thumb_func_start func_01ffb110
-func_01ffb110: @ 0x01ffb110
+	thumb_func_start Object_GetMatrix
+Object_GetMatrix: @ 0x01ffb110
 	push {r3, lr}
 	adds r3, r0, #0
 	movs r0, #3
@@ -3545,7 +3545,7 @@ func_01ffb110: @ 0x01ffb110
 	adds r1, #0x2c
 	adds r2, #0x38
 	adds r3, #0x20
-	blx func_01ffb990
+	blx Mtx_FromSRT
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
@@ -3649,8 +3649,8 @@ Math_StepToward: @ 0x01ffb23c
 	movmi r0, r1
 	bx lr
 
-	arm_func_start func_01ffb258
-func_01ffb258: @ 0x01ffb258
+	arm_func_start Math_DivHW
+Math_DivHW: @ 0x01ffb258
 	ldr r2, data_01ffb28c @ =0x04000280
 	mov r3, #0
 	strh r3, [r2]
@@ -4163,8 +4163,8 @@ func_01ffb6b8: @ 0x01ffb6b8
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, ip, lr}
 	bx lr
 
-	arm_func_start func_01ffb990
-func_01ffb990: @ 0x01ffb990
+	arm_func_start Mtx_FromSRT
+Mtx_FromSRT: @ 0x01ffb990
 	push {r4, r5, r6, lr}
 	mov r5, r1
 	mov r1, r2
@@ -4268,8 +4268,8 @@ func_01ffbae8: @ 0x01ffbae8
 	bl func_02010ba4
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_01ffbb10
-func_01ffbb10: @ 0x01ffbb10
+	arm_func_start VEC_Scale
+VEC_Scale: @ 0x01ffbb10
 	ldr r3, [r1]
 	smull ip, r3, r0, r3
 	lsr ip, ip, #0xc
@@ -4373,7 +4373,7 @@ func_01ffbc4c: @ 0x01ffbc4c
 	add r2, sp, #0
 	mov r1, r6
 	lsl r0, r0, #1
-	bl func_01ffbb10
+	bl VEC_Scale
 	add r1, sp, #0
 	mov r0, r5
 	mov r2, r5
@@ -4381,12 +4381,12 @@ func_01ffbc4c: @ 0x01ffbc4c
 	mov r0, r4
 	mov r1, r5
 	mov r2, r5
-	bl func_01ffbb10
+	bl VEC_Scale
 	add sp, sp, #0xc
 	pop {r3, r4, r5, r6, pc}
 
-	arm_func_start func_01ffbc9c
-func_01ffbc9c: @ 0x01ffbc9c
+	arm_func_start VEC_DistanceSq
+VEC_DistanceSq: @ 0x01ffbc9c
 	push {r4, r5}
 	ldm r0, {r2, r4}
 	ldm r1, {r3, r5}

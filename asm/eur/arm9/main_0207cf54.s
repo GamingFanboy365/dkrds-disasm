@@ -2971,7 +2971,7 @@ func_0207e6a8: @ 0x0207e6a8
 	blt .L0207e7c2
 	cmp r5, #0
 	bne .L0207e7e6
-	bl func_02075f78
+	bl OS_Terminate
 .L0207e7e6:
 	movs r0, #2
 	str r0, [r4]
@@ -4068,7 +4068,7 @@ func_0207f044: @ 0x0207f044
 	str r1, [r5, #0xc]
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207f08a:
-	bl func_02075f78
+	bl OS_Terminate
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207f090:
 	adds r7, r0, #0
@@ -4123,7 +4123,7 @@ func_0207f044: @ 0x0207f044
 .L0207f0ea:
 	cmp r2, #1
 	bne .L0207f0f2
-	bl func_02075f78
+	bl OS_Terminate
 .L0207f0f2:
 	ldr r0, [r7, #4]
 	str r0, [r5, #8]
@@ -6000,7 +6000,7 @@ data_0207fe28: @ 0x0207fe28
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 .L0207feea:
-	bl func_02075f78
+	bl OS_Terminate
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 .L0207fef2:
@@ -6245,7 +6245,7 @@ data_0208029c: @ 0x0208029c
 	cmp r0, #0x17
 	pop {r3, r4, r5, r6, r7, pc}
 .L020804a2:
-	bl func_02075f78
+	bl OS_Terminate
 	add sp, #0x28
 	pop {r3, r4, r5, r6, r7, pc}
 .L020804aa:
@@ -6905,7 +6905,7 @@ func_020809d4: @ 0x020809d4
 	ldr r0, [r1, r0]
 	cmp r0, #0
 	beq .L020809ec
-	bl func_02075f78
+	bl OS_Terminate
 .L020809ec:
 	bl func_02080984
 	adds r0, r4, #0
@@ -6927,7 +6927,7 @@ func_02080a00: @ 0x02080a00
 	ldr r0, [r1, r0]
 	cmp r0, #0
 	bne .L02080a18
-	bl func_02075f78
+	bl OS_Terminate
 .L02080a18:
 	bl func_02080984
 	adds r0, r4, #0
@@ -7341,7 +7341,7 @@ func_02080cd8: @ 0x02080cd8
 .L02080cf0:
 	cmp r4, r5
 	blo .L02080cf8
-	bl func_02075f78
+	bl OS_Terminate
 .L02080cf8:
 	ldr r0, [r4, #0xc]
 	cmp r0, #0
@@ -7612,13 +7612,13 @@ func_02080ed4: @ 0x02080ed4
 	bl func_02080ea4
 	cmp r0, #0
 	bne .L02080ef0
-	bl func_02075f78
+	bl OS_Terminate
 .L02080ef0:
 	ldr r0, [r5, #4]
 	lsls r0, r0, #0x1f
 	lsrs r0, r0, #0x1f
 	beq .L02080efc
-	bl func_02075f78
+	bl OS_Terminate
 .L02080efc:
 	cmp r4, #0x1f
 	bls .L02080f30

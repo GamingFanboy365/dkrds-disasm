@@ -31,7 +31,7 @@
 	.thumb_set AssetDeps_Add, 0x0200d8cd
 	.thumb_set func_0200d980, 0x0200d981
 	.thumb_set func_0200e078, 0x0200e079
-	.thumb_set func_0200e57c, 0x0200e57d
+	.thumb_set Object_Destroy, 0x0200e57d
 	.thumb_set func_0200e848, 0x0200e849
 	.thumb_set func_0200e868, 0x0200e869
 	.thumb_set func_0200e894, 0x0200e895

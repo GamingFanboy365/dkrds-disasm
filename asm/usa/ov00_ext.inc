@@ -17,7 +17,7 @@
 	.thumb_set Object_SetPosition, 0x01ffb0b1
 	.thumb_set func_01ffb0cc, 0x01ffb0cd
 	.thumb_set Object_SetScale, 0x01ffb101
-	.thumb_set func_01ffb110, 0x01ffb111
+	.thumb_set Object_GetMatrix, 0x01ffb111
 	.set func_01ffb12c, 0x01ffb12c
 	.type func_01ffb12c, %function
 	.set func_01ffb160, 0x01ffb160
@@ -30,22 +30,22 @@
 	.type func_01ffb20c, %function
 	.set Math_StepToward, 0x01ffb23c
 	.type Math_StepToward, %function
-	.set func_01ffb258, 0x01ffb258
-	.type func_01ffb258, %function
+	.set Math_DivHW, 0x01ffb258
+	.type Math_DivHW, %function
 	.set func_01ffb294, 0x01ffb294
 	.type func_01ffb294, %function
-	.set func_01ffb990, 0x01ffb990
-	.type func_01ffb990, %function
-	.set func_01ffbb10, 0x01ffbb10
-	.type func_01ffbb10, %function
+	.set Mtx_FromSRT, 0x01ffb990
+	.type Mtx_FromSRT, %function
+	.set VEC_Scale, 0x01ffbb10
+	.type VEC_Scale, %function
 	.set func_01ffbba4, 0x01ffbba4
 	.type func_01ffbba4, %function
 	.set func_01ffbbc8, 0x01ffbbc8
 	.type func_01ffbbc8, %function
 	.set func_01ffbc4c, 0x01ffbc4c
 	.type func_01ffbc4c, %function
-	.set func_01ffbc9c, 0x01ffbc9c
-	.type func_01ffbc9c, %function
+	.set VEC_DistanceSq, 0x01ffbc9c
+	.type VEC_DistanceSq, %function
 	.set func_01ffbd20, 0x01ffbd20
 	.type func_01ffbd20, %function
 	.set func_01ffbd78, 0x01ffbd78
@@ -166,7 +166,7 @@
 	.thumb_set func_0200e544, 0x0200e545
 	.thumb_set func_0200e548, 0x0200e549
 	.thumb_set func_0200e568, 0x0200e569
-	.thumb_set func_0200e588, 0x0200e589
+	.thumb_set Object_Destroy, 0x0200e589
 	.thumb_set func_0200e5d4, 0x0200e5d5
 	.thumb_set func_0200e668, 0x0200e669
 	.thumb_set func_0200e66c, 0x0200e66d
@@ -214,8 +214,8 @@
 	.thumb_set func_0200fbc8, 0x0200fbc9
 	.set Math_Clamp, 0x0200fec4
 	.type Math_Clamp, %function
-	.set func_0200fee0, 0x0200fee0
-	.type func_0200fee0, %function
+	.set Math_Wrap, 0x0200fee0
+	.type Math_Wrap, %function
 	.thumb_set func_02010310, 0x02010311
 	.thumb_set func_02010688, 0x02010689
 	.thumb_set func_02010998, 0x02010999
@@ -232,7 +232,7 @@
 	.thumb_set func_020113e8, 0x020113e9
 	.thumb_set func_020117d4, 0x020117d5
 	.thumb_set func_02011808, 0x02011809
-	.thumb_set func_02011de8, 0x02011de9
+	.thumb_set ModelInstance_InitFromAsset, 0x02011de9
 	.thumb_set func_02011e54, 0x02011e55
 	.thumb_set func_02012014, 0x02012015
 	.thumb_set ModelInstance_DrawAnimated, 0x02012039
@@ -326,16 +326,16 @@
 	.thumb_set func_02019b48, 0x02019b49
 	.set func_0201a920, 0x0201a920
 	.type func_0201a920, %function
-	.set func_0201a9ec, 0x0201a9ec
-	.type func_0201a9ec, %function
+	.set Bits_WriteAt, 0x0201a9ec
+	.type Bits_WriteAt, %function
 	.set func_0201aa4c, 0x0201aa4c
 	.type func_0201aa4c, %function
 	.set func_0201aa5c, 0x0201aa5c
 	.type func_0201aa5c, %function
 	.set func_0201aa64, 0x0201aa64
 	.type func_0201aa64, %function
-	.set func_0201aa8c, 0x0201aa8c
-	.type func_0201aa8c, %function
+	.set BitWriter_Write, 0x0201aa8c
+	.type BitWriter_Write, %function
 	.thumb_set func_0201b2c4, 0x0201b2c5
 	.thumb_set func_0201b2cc, 0x0201b2cd
 	.thumb_set func_0201cf48, 0x0201cf49
@@ -674,7 +674,7 @@
 	.set func_02041748, 0x02041748
 	.type func_02041748, %function
 	.thumb_set Scene_Ctor, 0x020417d5
-	.thumb_set func_020417f0, 0x020417f1
+	.thumb_set Scene_Dtor, 0x020417f1
 	.thumb_set Scene_GetDef, 0x02041849
 	.thumb_set Character_DeclareAssets, 0x0204197d
 	.thumb_set func_02042750, 0x02042751

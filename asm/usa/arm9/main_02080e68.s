@@ -6383,8 +6383,8 @@ data_020843a4: @ 0x020843a4
 data_020843a8: @ 0x020843a8
 	.word 0x020e21c4
 
-	thumb_func_start func_020843ac
-func_020843ac: @ 0x020843ac
+	thumb_func_start strtol
+strtol: @ 0x020843ac
 	push {r3, r4, r5, lr}
 	sub sp, #0x20
 	adds r5, r0, #0
@@ -6454,14 +6454,14 @@ data_02084420: @ 0x02084420
 data_02084424: @ 0x02084424
 	.word 0x020e21c4
 
-	thumb_func_start func_02084428
-func_02084428: @ 0x02084428
+	thumb_func_start atoi
+atoi: @ 0x02084428
 	ldr r3, data_02084430 @ =0x020843ad
 	movs r1, #0
 	movs r2, #0xa
 	bx r3
 data_02084430: @ 0x02084430
-	.word func_020843ac
+	.word strtol
 
 	thumb_func_start func_02084434
 func_02084434: @ 0x02084434

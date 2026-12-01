@@ -1149,7 +1149,7 @@ data_02018874: @ 0x02018874
 func_02018878: @ 0x02018878
 	push {r3, r4, r5, lr}
 	adds r4, r2, #0
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	ldr r2, data_020188cc @ =0x020d2964
 	ldr r1, data_020188d0 @ =0x0208dfa8
 	ldr r2, [r2]
@@ -1233,7 +1233,7 @@ func_020188dc: @ 0x020188dc
 	thumb_func_start func_02018918
 func_02018918: @ 0x02018918
 	push {r4, lr}
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	ldr r1, data_02018954 @ =0x020d2964
 	ldr r3, data_02018958 @ =0x0208dfd8
 	ldr r4, [r1, #4]
@@ -1275,7 +1275,7 @@ data_02018960: @ 0x02018960
 	thumb_func_start func_02018964
 func_02018964: @ 0x02018964
 	push {r4, lr}
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	ldr r1, data_020189a0 @ =0x020d2964
 	ldr r3, data_020189a4 @ =0x0208df78
 	ldr r4, [r1, #0x10]
@@ -1318,7 +1318,7 @@ data_020189ac: @ 0x020189ac
 func_020189b0: @ 0x020189b0
 	push {r4, lr}
 	adds r4, r3, #0
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	movs r2, #4
 	cmp r0, r4
 	bge .L020189de
@@ -4452,7 +4452,7 @@ func_02019f4c: @ 0x02019f4c
 	ldrsh r2, [r2, r0]
 	subs r0, r1, #1
 	adds r0, r2, r0
-	blx func_01ffb258
+	blx Math_DivHW
 	str r0, [r5, #0x74]
 	movs r6, #0
 	adds r4, r5, #0
@@ -4690,7 +4690,7 @@ func_0201a218: @ 0x0201a218
 	ldrsh r1, [r1, r2]
 	bx r3
 data_0201a230: @ 0x0201a230
-	.word func_01ffb258
+	.word Math_DivHW
 
 	thumb_func_start func_0201a234
 func_0201a234: @ 0x0201a234
@@ -4723,20 +4723,20 @@ func_0201a234: @ 0x0201a234
 	ldr r0, [sp, #0x18]
 	movs r1, #0
 	subs3 r2, r2, 1
-	blx func_0200fed4
+	blx Math_Wrap
 	str r0, [sp, #0x18]
 .L0201a274:
 	ldr r2, [r5]
 	movs r1, #0xc
 	ldrsh r1, [r2, r1]
 	adds r0, r7, #0
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r4, r0, #0
 	ldr r2, [r5]
 	movs r1, #0xc
 	ldrsh r1, [r2, r1]
 	ldr r0, [sp, #0x18]
-	blx func_01ffb258
+	blx Math_DivHW
 	ldr r1, [r5, #0x74]
 	cmp r0, r1
 	blt .L0201a296
@@ -4931,7 +4931,7 @@ func_0201a234: @ 0x0201a234
 	adds r0, r0, r7
 	add r2, sp, #0x58
 	add r3, sp, #0x4c
-	blx func_01ffb990
+	blx Mtx_FromSRT
 	ldr r1, [sp, #4]
 	movs r0, #0
 	ldrsh r3, [r1, r0]
@@ -5459,7 +5459,7 @@ func_0201a7c4: @ 0x0201a7c4
 	adds r0, #0x28
 	adds r1, r3, #0
 	str r2, [r4, #0x4c]
-	bl func_02011ddc
+	bl ModelInstance_InitFromAsset
 	bl func_02014bc8
 	cmp r0, #0
 	bne .L0201a7f0
@@ -5508,7 +5508,7 @@ func_0201a828: @ 0x0201a828
 	adds r0, #0x28
 	adds r1, r3, #0
 	str r2, [r4, #0x4c]
-	bl func_02011ddc
+	bl ModelInstance_InitFromAsset
 	bl func_02014bc8
 	cmp r0, #0
 	bne .L0201a854
@@ -5712,7 +5712,7 @@ func_0201a9ac: @ 0x0201a9ac
 	adds r0, r4, #0
 	adds r0, #0x2c
 	adds r1, r2, #0
-	bl func_02011ddc
+	bl ModelInstance_InitFromAsset
 	bl func_02014bc8
 	cmp r0, #0
 	bne .L0201a9f0
@@ -6074,8 +6074,8 @@ func_0201acb4: @ 0x0201acb4
 	mov r0, r8
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_0201ad0c
-func_0201ad0c: @ 0x0201ad0c
+	arm_func_start Bits_WriteAt
+Bits_WriteAt: @ 0x0201ad0c
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	add r0, r0, r1, lsr #3
 	mov ip, r3
@@ -6126,8 +6126,8 @@ func_0201ad84: @ 0x0201ad84
 	tst r0, #3
 	.word 0x0aff8e2b, 0xeaffffa4
 
-	arm_func_start func_0201adac
-func_0201adac: @ 0x0201adac
+	arm_func_start BitWriter_Write
+BitWriter_Write: @ 0x0201adac
 	mov r3, r2
 	mov r2, r1
 	ldr r1, [r0, #4]
@@ -6135,7 +6135,7 @@ func_0201adac: @ 0x0201adac
 	str r1, [r0, #4]
 	ldr r0, [r0]
 	sub r1, r1, r3
-	b func_0201ad0c
+	b Bits_WriteAt
 
 	arm_func_start func_0201adcc
 func_0201adcc: @ 0x0201adcc

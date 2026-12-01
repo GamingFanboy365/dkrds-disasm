@@ -1157,7 +1157,7 @@ ov05_func_0213e238: @ 0x0213e238
 	bl ov05_func_0213dc40
 	cmp r0, #0
 	bne .Lov05_0213e26c
-	bl func_02075f78
+	bl OS_Terminate
 	movs r0, #0
 	add sp, #4
 	pop {r4, r5, r6, r7, pc}

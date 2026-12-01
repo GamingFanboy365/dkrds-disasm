@@ -17,7 +17,7 @@
 	.thumb_set func_02004f2c, 0x02004f2d
 	.thumb_set func_02004f48, 0x02004f49
 	.thumb_set func_02005370, 0x02005371
-	.thumb_set func_0200e588, 0x0200e589
+	.thumb_set Object_Destroy, 0x0200e589
 	.thumb_set Object_Spawn, 0x0200eeed
 	.thumb_set func_0200ef58, 0x0200ef59
 	.set Math_Clamp, 0x0200fec4
@@ -28,7 +28,7 @@
 	.thumb_set func_02012fb4, 0x02012fb5
 	.thumb_set func_02013240, 0x02013241
 	.thumb_set func_0201354c, 0x0201354d
-	.thumb_set func_02013ec8, 0x02013ec9
+	.thumb_set DeleteAndClear, 0x02013ec9
 	.thumb_set func_02013fd0, 0x02013fd1
 	.thumb_set func_020140e0, 0x020140e1
 	.thumb_set func_02014184, 0x02014185
@@ -124,13 +124,13 @@
 	.set func_020416fc, 0x020416fc
 	.type func_020416fc, %function
 	.thumb_set Scene_Ctor, 0x020417d5
-	.thumb_set func_020417f0, 0x020417f1
+	.thumb_set Scene_Dtor, 0x020417f1
 	.thumb_set func_02043098, 0x02043099
 	.thumb_set func_02043dfc, 0x02043dfd
 	.thumb_set func_02044050, 0x02044051
 	.thumb_set Sound_PlayPress, 0x02044071
 	.thumb_set func_02044088, 0x02044089
-	.thumb_set func_020440a0, 0x020440a1
+	.thumb_set Sound_PlayButton3, 0x020440a1
 	.thumb_set func_020440b4, 0x020440b5
 	.thumb_set func_020440c8, 0x020440c9
 	.thumb_set func_020440dc, 0x020440dd
@@ -143,7 +143,7 @@
 	.thumb_set func_02044ad0, 0x02044ad1
 	.thumb_set func_02044b00, 0x02044b01
 	.thumb_set func_02044b30, 0x02044b31
-	.thumb_set func_02044b88, 0x02044b89
+	.thumb_set VEC_Set, 0x02044b89
 	.thumb_set func_02044bdc, 0x02044bdd
 	.thumb_set func_02044d14, 0x02044d15
 	.thumb_set func_02044d20, 0x02044d21
@@ -170,7 +170,7 @@
 	.thumb_set func_0204578c, 0x0204578d
 	.thumb_set func_020457b8, 0x020457b9
 	.thumb_set func_020458fc, 0x020458fd
-	.thumb_set func_02045974, 0x02045975
+	.thumb_set Object_ReleaseHandle, 0x02045975
 	.thumb_set func_0204910c, 0x0204910d
 	.thumb_set func_020491ec, 0x020491ed
 	.thumb_set func_02049220, 0x02049221

@@ -2109,7 +2109,7 @@ func_020497c0: @ 0x020497c0
 	adds r1, #0xe8
 	ldr r0, [r5, r0]
 	adds r2, r1, #0
-	blx func_01ffbb10
+	blx VEC_Scale
 .L02049a38:
 	adds r0, r5, #0
 	adds r0, #0x10
@@ -2479,7 +2479,7 @@ func_02049c48: @ 0x02049c48
 	muls r3, r1, r3
 	subs r0, r0, r3
 	subs3 r1, r1, 1
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r1, r5, #0
 	adds r1, #0x84
 	str r0, [r1]
@@ -2500,7 +2500,7 @@ func_02049c48: @ 0x02049c48
 	muls r2, r1, r2
 	subs r0, r6, r2
 	subs3 r1, r1, 1
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r1, r5, #0
 	adds r1, #0x88
 	str r0, [r1]
@@ -4075,7 +4075,7 @@ func_0204a814: @ 0x0204a814
 	b .L0204a9d4
 .L0204a9b2:
 	adds r0, r5, #0
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r1, r4, #0
 	adds r1, #0xe0
 	str r0, [r1]
@@ -5246,7 +5246,7 @@ func_0204b278: @ 0x0204b278
 	ldr r2, [r5, #0x7c]
 	ldr r1, [r1]
 	muls r1, r2, r1
-	blx func_01ffb258
+	blx Math_DivHW
 	b .L0204b336
 .L0204b322:
 	adds r1, r5, #0
@@ -5257,7 +5257,7 @@ func_0204b278: @ 0x0204b278
 	muls r1, r0, r1
 	subs r0, r1, #1
 	adds r0, r2, r0
-	blx func_01ffb258
+	blx Math_DivHW
 .L0204b336:
 	movs r1, #0x45
 	lsls r1, r1, #2
@@ -5760,7 +5760,7 @@ func_0204b640: @ 0x0204b640
 	adds r0, #0xa4
 	movs r2, #0
 	lsls r3, r1, #0xa
-	bl func_020453a0
+	bl VEC_Set
 	ldr r1, data_0204ba30 @ =0x00001226
 	adds r0, r4, #0
 	adds r2, r1, #0
@@ -5789,7 +5789,7 @@ func_0204b640: @ 0x0204b640
 	movs r1, #3
 	movs r2, #0
 	lsls r3, r3, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	ldr r1, data_0204ba34 @ =0x0000144b
 	ldr r2, data_0204ba38 @ =0x000011f5
 	adds r0, r4, #0
@@ -5815,7 +5815,7 @@ func_0204b640: @ 0x0204b640
 	adds r0, #0xa4
 	movs r2, #0
 	lsls r3, r1, #0xb
-	bl func_020453a0
+	bl VEC_Set
 	ldr r1, data_0204ba3c @ =0x0000144c
 	ldr r2, data_0204ba38 @ =0x000011f5
 	adds r0, r4, #0
@@ -5841,7 +5841,7 @@ func_0204b640: @ 0x0204b640
 	adds r0, #0xa4
 	movs r2, #0
 	lsls r3, r1, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	ldr r1, data_0204ba40 @ =0x0000144d
 	ldr r2, data_0204ba38 @ =0x000011f5
 	adds r0, r4, #0
@@ -5868,7 +5868,7 @@ func_0204b640: @ 0x0204b640
 	adds r0, #0xa4
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_020453a0
+	bl VEC_Set
 	ldr r1, data_0204ba44 @ =0x000010f1
 	adds r0, r4, #0
 	adds r2, r1, #3
@@ -5918,7 +5918,7 @@ func_0204b640: @ 0x0204b640
 	adds r0, #0xac
 	movs r2, #0
 	lsls r3, r1, #0xb
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, data_0204ba50 @ =0x000011eb
 	movs r1, #0
 	bl func_020160d8
@@ -5947,7 +5947,7 @@ func_0204b640: @ 0x0204b640
 	adds r0, #0xac
 	movs r2, #0
 	lsls r3, r1, #0xb
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, data_0204ba54 @ =0x000011ec
 	movs r1, #0
 	bl func_020160d8
@@ -5976,7 +5976,7 @@ func_0204b640: @ 0x0204b640
 	adds r0, #0xac
 	adds r2, r1, #0
 	lsls r3, r3, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, data_0204ba58 @ =0x0000081e
 	movs r1, #0
 	bl func_020160d8
@@ -6012,7 +6012,7 @@ func_0204b640: @ 0x0204b640
 	adds r0, #0xac
 	adds r2, r1, #0
 	lsls r3, r3, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, data_0204ba5c @ =0x0000081f
 	movs r1, #0
 	bl func_020160d8
@@ -6046,7 +6046,7 @@ func_0204b640: @ 0x0204b640
 	adds r0, #0xac
 	adds r2, r1, #0
 	lsls r3, r3, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	movs r0, #0x82
 	lsls r0, r0, #4
 	movs r1, #0
@@ -6080,7 +6080,7 @@ func_0204b640: @ 0x0204b640
 	adds r0, #0xac
 	movs r2, #0
 	lsls r3, r1, #0xc
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, data_0204ba60 @ =0x00001452
 	movs r1, #0
 	bl func_020160d8
@@ -6121,7 +6121,7 @@ func_0204b640: @ 0x0204b640
 	adds r0, #0xac
 	movs r2, #0
 	lsls r3, r1, #0xb
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, data_0204ba64 @ =0x000011e9
 	b .L0204ba68
 	.byte 0xc0, 0x46
@@ -6191,7 +6191,7 @@ data_0204ba64: @ 0x0204ba64
 	adds r0, #0xac
 	movs r2, #0
 	lsls r3, r1, #0xb
-	bl func_020453a0
+	bl VEC_Set
 	ldr r0, data_0204bcf0 @ =0x000011ea
 	movs r1, #0
 	bl func_020160d8
@@ -6334,7 +6334,7 @@ data_0204ba64: @ 0x0204ba64
 	adds r0, #0xa4
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_020453a0
+	bl VEC_Set
 	ldr r1, data_0204bd00 @ =0x000010f8
 	adds r0, r4, #0
 	subs r2, r1, #3
@@ -6375,7 +6375,7 @@ data_0204ba64: @ 0x0204ba64
 	adds r0, #0xa4
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_020453a0
+	bl VEC_Set
 	ldr r1, data_0204bd08 @ =0x000010f7
 	adds r0, r4, #0
 	subs r2, r1, #2
@@ -6508,14 +6508,14 @@ func_0204bd14: @ 0x0204bd14
 	ldr r0, [r4, #0x64]
 	cmp r0, #0
 	beq .L0204bd60
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x64]
 .L0204bd60:
 	ldr r0, [r4, #0x60]
 	cmp r0, #0
 	beq .L0204bd6e
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x60]
 .L0204bd6e:
@@ -6524,7 +6524,7 @@ func_0204bd14: @ 0x0204bd14
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0204bd84
-	bl func_0200e57c
+	bl Object_Destroy
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xfc
@@ -6533,133 +6533,133 @@ func_0204bd14: @ 0x0204bd14
 	ldr r0, [r4, #0x30]
 	cmp r0, #0
 	beq .L0204bd92
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x30]
 .L0204bd92:
 	ldr r0, [r4, #0x20]
 	cmp r0, #0
 	beq .L0204bda0
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x20]
 .L0204bda0:
 	ldr r0, [r4, #0x24]
 	cmp r0, #0
 	beq .L0204bdae
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x24]
 .L0204bdae:
 	ldr r0, [r4, #0x18]
 	cmp r0, #0
 	beq .L0204bdbc
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x18]
 .L0204bdbc:
 	ldr r0, [r4, #0x1c]
 	cmp r0, #0
 	beq .L0204bdca
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x1c]
 .L0204bdca:
 	ldr r0, [r4, #0x50]
 	cmp r0, #0
 	beq .L0204bdd8
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x50]
 .L0204bdd8:
 	ldr r0, [r4, #0x3c]
 	cmp r0, #0
 	beq .L0204bde6
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x3c]
 .L0204bde6:
 	ldr r0, [r4, #0x40]
 	cmp r0, #0
 	beq .L0204bdf4
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x40]
 .L0204bdf4:
 	ldr r0, [r4, #0x44]
 	cmp r0, #0
 	beq .L0204be02
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x44]
 .L0204be02:
 	ldr r0, [r4, #0x48]
 	cmp r0, #0
 	beq .L0204be10
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x48]
 .L0204be10:
 	ldr r0, [r4, #0x4c]
 	cmp r0, #0
 	beq .L0204be1e
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x4c]
 .L0204be1e:
 	ldr r0, [r4, #0x54]
 	cmp r0, #0
 	beq .L0204be2c
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x54]
 .L0204be2c:
 	ldr r0, [r4, #0x58]
 	cmp r0, #0
 	beq .L0204be3a
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x58]
 .L0204be3a:
 	ldr r0, [r4, #0x78]
 	cmp r0, #0
 	beq .L0204be48
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x78]
 .L0204be48:
 	ldr r0, [r4, #0x34]
 	cmp r0, #0
 	beq .L0204be56
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x34]
 .L0204be56:
 	ldr r0, [r4, #0x38]
 	cmp r0, #0
 	beq .L0204be64
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x38]
 .L0204be64:
 	ldr r0, [r4, #0x68]
 	cmp r0, #0
 	beq .L0204be72
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x68]
 .L0204be72:
 	ldr r0, [r4, #0x70]
 	cmp r0, #0
 	beq .L0204be80
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x70]
 .L0204be80:
 	ldr r0, [r4, #0x74]
 	cmp r0, #0
 	beq .L0204be8e
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x74]
 .L0204be8e:
@@ -6721,7 +6721,7 @@ func_0204bec0: @ 0x0204bec0
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0204bf0a
-	bl func_0200e57c
+	bl Object_Destroy
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xc8
@@ -6732,7 +6732,7 @@ func_0204bec0: @ 0x0204bec0
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0204bf20
-	bl func_0200e57c
+	bl Object_Destroy
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xbc
@@ -6743,7 +6743,7 @@ func_0204bec0: @ 0x0204bec0
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0204bf36
-	bl func_0200e57c
+	bl Object_Destroy
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xc4
@@ -6754,7 +6754,7 @@ func_0204bec0: @ 0x0204bec0
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0204bf4c
-	bl func_0200e57c
+	bl Object_Destroy
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xc0
@@ -6765,7 +6765,7 @@ func_0204bec0: @ 0x0204bec0
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0204bf62
-	bl func_0200e57c
+	bl Object_Destroy
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xb8
@@ -6776,7 +6776,7 @@ func_0204bec0: @ 0x0204bec0
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0204bf78
-	bl func_0200e57c
+	bl Object_Destroy
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xcc
@@ -6831,7 +6831,7 @@ func_0204bf94: @ 0x0204bf94
 	ldr r0, [r4, #0x68]
 	cmp r0, #0
 	beq .L0204bfdc
-	bl func_0200e57c
+	bl Object_Destroy
 	movs r0, #0
 	str r0, [r4, #0x68]
 .L0204bfdc:

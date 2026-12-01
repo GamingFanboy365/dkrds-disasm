@@ -361,7 +361,7 @@ func_02071164: @ 0x02071164
 	adds r5, r0, #0
 	cmp r5, r6
 	bne .L020711a2
-	bl func_02075f78
+	bl OS_Terminate
 .L020711a2:
 	strh r5, [r4, #2]
 	ldrh r0, [r4, #2]
@@ -7921,7 +7921,7 @@ func_02074998: @ 0x02074998
 	bl func_02074b30
 	bl func_02074d6c
 	bl func_02074bac
-	bl func_02075f78
+	bl OS_Terminate
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_020749d8: @ 0x020749d8

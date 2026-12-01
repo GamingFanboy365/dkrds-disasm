@@ -292,7 +292,7 @@ ov00_func_020f25e0: @ 0x020f25e0
 	str r1, [r4, r0]
 .Lov00_020f2614:
 	adds r0, r4, #0
-	bl func_0200e588
+	bl Object_Destroy
 	pop {r4, pc}
 
 	thumb_func_start ov00_func_020f261c
@@ -1030,7 +1030,7 @@ ov00_func_020f2bbc: @ 0x020f2bbc
 	adds r1, #0x20
 	adds r4, r7, #0
 	adds r6, r7, #0
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	asrs r1, r0, #0xc
 	movs r0, #0xe1
 	lsls r0, r0, #2
@@ -1453,7 +1453,7 @@ ov00_func_020f2e3c: @ 0x020f2e3c
 	adds r1, r4, #0
 	adds r0, r4, r0
 	adds r1, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	movs r1, #1
 	lsls r1, r1, #0xe
 	cmp r0, r1
@@ -1672,7 +1672,7 @@ ov00_func_020f2e3c: @ 0x020f2e3c
 	adds r1, #0x2c
 	adds r2, r4, r2
 	adds r3, #0x20
-	blx func_01ffb990
+	blx Mtx_FromSRT
 	adds r0, r4, #0
 	bl func_020364a8
 	adds r0, r4, #0
@@ -2583,7 +2583,7 @@ ov00_func_020f367c: @ 0x020f367c
 	adds r1, r4, #0
 	adds r0, r4, r0
 	adds r1, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	movs r1, #1
 	lsls r1, r1, #0xe
 	cmp r0, r1
@@ -2813,7 +2813,7 @@ ov00_func_020f367c: @ 0x020f367c
 	adds r1, #0x2c
 	adds r2, r4, r2
 	adds r3, #0x20
-	blx func_01ffb990
+	blx Mtx_FromSRT
 	adds r0, r4, #0
 	bl func_020364a8
 	adds r0, r4, #0
@@ -3720,7 +3720,7 @@ ov00_func_020f3ed0: @ 0x020f3ed0
 	adds r1, r4, #0
 	adds r0, r4, r0
 	adds r1, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	movs r1, #1
 	lsls r1, r1, #0xe
 	cmp r0, r1
@@ -3936,7 +3936,7 @@ ov00_func_020f3ed0: @ 0x020f3ed0
 	adds r1, #0x2c
 	adds r2, r4, r2
 	adds r3, #0x20
-	blx func_01ffb990
+	blx Mtx_FromSRT
 	adds r0, r4, #0
 	bl func_020364a8
 	adds r0, r4, #0
@@ -4841,14 +4841,14 @@ ov00_func_020f45fc: @ 0x020f45fc
 	adds r4, r0, #0
 	muls r4, r1, r4
 	movs r1, #2
-	blx func_01ffb258
+	blx Math_DivHW
 	cmp r0, #0x14
 	bge .Lov00_020f4808
 	ldr r0, ov00_data_020f49b4 @ =0x000006ec
 	movs r1, #2
 	add r0, sp
 	ldr r0, [r0, #0x48]
-	blx func_01ffb258
+	blx Math_DivHW
 	str r0, [sp, #0x24]
 	b .Lov00_020f480c
 .Lov00_020f4808:
@@ -4873,11 +4873,11 @@ ov00_func_020f45fc: @ 0x020f45fc
 	movs r0, #0x55
 	subs r0, r0, r1
 	movs r1, #0x1e
-	blx func_01ffb258
+	blx Math_DivHW
 	movs r2, #5
 	subs r0, r2, r0
 	movs r1, #1
-	blx func_0200fee0
+	blx Math_Wrap
 	str r0, [sp, #0x90]
 	bl func_01ffb060
 	cmp r0, #0
@@ -5071,7 +5071,7 @@ ov00_data_020f49c0: @ 0x020f49c0
 	ldr r1, [sp, #0x24]
 	add r0, sp
 	ldr r0, [r0, #0x48]
-	blx func_01ffb258
+	blx Math_DivHW
 	str r0, [sp, #0x20]
 	cmp r0, #1
 	bgt .Lov00_020f49d8
@@ -5191,7 +5191,7 @@ ov00_data_020f49c0: @ 0x020f49c0
 	add r0, sp
 	ldr r0, [r0, #0x48]
 	subs3 r0, r0, 2
-	blx func_01ffb258
+	blx Math_DivHW
 	str r0, [sp, #0x1c]
 	cmp r0, #1
 	bgt .Lov00_020f4ac2
@@ -5532,11 +5532,11 @@ ov00_data_020f4d30: @ 0x020f4d30
 	bl ov00_func_020f5608
 	add r0, sp, #0x1f4
 	add r1, sp, #0x20c
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	adds r5, r0, #0
 	add r0, sp, #0x200
 	add r1, sp, #0x20c
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	cmp r5, r0
 	ble .Lov00_020f4db0
 	ldr r0, [sp, #0x200]
@@ -5714,11 +5714,11 @@ ov00_data_020f4d30: @ 0x020f4d30
 	bl ov00_func_020f5608
 	add r0, sp, #0x1f4
 	add r1, sp, #0x224
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	adds r4, r0, #0
 	add r0, sp, #0x20c
 	add r1, sp, #0x224
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	cmp r4, r0
 	bge .Lov00_020f4f40
 	ldr r3, [sp, #0x1f4]
@@ -5736,11 +5736,11 @@ ov00_data_020f4d30: @ 0x020f4d30
 .Lov00_020f4f40:
 	add r0, sp, #0x218
 	add r1, sp, #0x23c
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	adds r4, r0, #0
 	add r0, sp, #0x230
 	add r1, sp, #0x23c
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	cmp r4, r0
 	bge .Lov00_020f4f6e
 	ldr r3, [sp, #0x218]
@@ -5864,7 +5864,7 @@ ov00_data_020f4d30: @ 0x020f4d30
 	add r1, sp, #0x10c
 	lsls r0, r0, #0xa
 	adds r2, r1, #0
-	blx func_01ffbb10
+	blx VEC_Scale
 	movs r0, #0x24
 	adds r3, r5, #0
 	muls r3, r0, r3
@@ -6480,7 +6480,7 @@ ov00_func_020f5384: @ 0x020f5384
 	adds r0, r6, #1
 	adds r1, r7, #0
 	subs3 r2, r2, 1
-	blx func_0200fee0
+	blx Math_Wrap
 	lsls r0, r0, #4
 	adds r0, r5, r0
 	ldr r1, [r0, #0xc]
@@ -6507,7 +6507,7 @@ ov00_func_020f5384: @ 0x020f5384
 	subs r0, r6, #1
 	adds r1, r7, #0
 	subs3 r2, r2, 1
-	blx func_0200fee0
+	blx Math_Wrap
 	lsls r0, r0, #4
 	adds r0, r5, r0
 	ldr r1, [r4, #0xc]
@@ -8271,7 +8271,7 @@ ov00_func_020f61f4: @ 0x020f61f4
 .Lov00_020f6226:
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011de8
+	bl ModelInstance_InitFromAsset
 	ldr r0, [r4, #0x14]
 	movs r1, #0x55
 	ldr r0, [r0, #0x14]
@@ -8279,7 +8279,7 @@ ov00_func_020f61f4: @ 0x020f61f4
 	str r0, [r4, #0x3c]
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	ldr r0, ov00_data_020f6270 @ =0x0001151f
 	movs r2, #5
 	str r0, [sp]
@@ -8395,7 +8395,7 @@ ov00_func_020f6278: @ 0x020f6278
 	movs r2, #2
 	movs r1, #0
 	lsls r2, r2, #0x12
-	blx func_0200fee0
+	blx Math_Wrap
 	movs r1, #2
 	lsls r1, r1, #0x10
 	cmp r0, r1

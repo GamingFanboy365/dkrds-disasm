@@ -576,7 +576,7 @@ ov02_func_020e90e4: @ 0x020e90e4
 	bl func_02045a0c
 	cmp r0, #0
 	beq .Lov02_020e9188
-	bl func_020448b8
+	bl Sound_PlayButton3
 	adds r0, r5, #0
 	movs r1, #1
 	adds r0, #0xd0
@@ -792,7 +792,7 @@ ov02_func_020e90e4: @ 0x020e90e4
 	bl func_01ffb060
 	cmp r0, #0
 	bne .Lov02_020e9332
-	bl func_020448b8
+	bl Sound_PlayButton3
 	adds r0, r5, #0
 	movs r1, #1
 	adds r0, #0xd0
@@ -5346,7 +5346,7 @@ ov02_func_020ebbac: @ 0x020ebbac
 	ldr r0, ov02_data_020ebd30 @ =0x000006bc
 	movs r1, #0
 	strb r1, [r4, r0]
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r3, ov02_data_020ebd64 @ =0x02102fb4
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -5716,7 +5716,7 @@ ov02_func_020ebf34: @ 0x020ebf34
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
 	movs r1, #0x1e
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r4, r0, #0
 	ldr r0, ov02_data_020ebfdc @ =0x00000724
 	ldr r1, [r5, r0]

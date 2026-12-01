@@ -462,7 +462,7 @@ ov02_func_020f9210: @ 0x020f9210
 	ldr r1, ov02_data_020f93d4 @ =0x000005a8
 	add r0, sp, #0x10
 	adds r1, r5, r1
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	movs r1, #0x19
 	lsls r1, r1, #0xe
 	cmp r0, r1
@@ -526,7 +526,7 @@ ov02_func_020f929c: @ 0x020f929c
 ov02_func_020f92d8: @ 0x020f92d8
 	add r0, sp, #0x10
 	adds r1, r1, r6
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	movs r1, #0x19
 	lsls r1, r1, #0xe
 	cmp r0, r1
@@ -687,7 +687,7 @@ ov02_func_020f93f0: @ 0x020f93f0
 	movs r1, #0
 	adds r0, #0x19
 	lsls r2, r2, #0xc
-	blx func_0200fed4
+	blx Math_Wrap
 	ldr r1, ov02_data_020f9428 @ =0x00000dac
 	str r0, [r4, r1]
 	subs r1, #0x1c
@@ -739,12 +739,12 @@ ov02_func_020f942c: @ 0x020f942c
 	ble .Lov02_020f946e
 	asrs r0, r0, #0xc
 	movs r1, #0x14
-	blx func_01ffb258
+	blx Math_DivHW
 	b .Lov02_020f9476
 .Lov02_020f946e:
 	asrs r0, r1, #0xc
 	movs r1, #0x14
-	blx func_01ffb258
+	blx Math_DivHW
 .Lov02_020f9476:
 	adds r7, r0, #0
 	cmp r7, #2
@@ -771,7 +771,7 @@ ov02_func_020f942c: @ 0x020f942c
 	movs r0, #1
 	lsls r0, r0, #0xc
 	adds r1, r7, #0
-	blx func_01ffb258
+	blx Math_DivHW
 	ldr r1, ov02_data_020f9514 @ =0x00000dac
 	movs r2, #1
 	ldr r1, [r4, r1]
@@ -779,7 +779,7 @@ ov02_func_020f942c: @ 0x020f942c
 	adds r0, r1, r0
 	movs r1, #0
 	lsls r2, r2, #0xc
-	blx func_0200fed4
+	blx Math_Wrap
 	adds r1, r0, #0
 	ldr r0, ov02_data_020f9518 @ =0x00000ccd
 	blx FX_Mul
@@ -913,14 +913,14 @@ ov02_func_020f9520: @ 0x020f9520
 	ldr r2, [r5, r2]
 	movs r1, #0
 	subs3 r2, r2, 2
-	blx func_0200fed4
+	blx Math_Wrap
 	ldr r2, ov02_data_020f9690 @ =0x000010b4
 	str r0, [sp, #0x14]
 	ldr r2, [r5, r2]
 	subs r0, r6, #2
 	movs r1, #0
 	subs3 r2, r2, 2
-	blx func_0200fed4
+	blx Math_Wrap
 	lsls r1, r0, #3
 	ldr r0, [sp, #0x10]
 	adds r0, r0, r1
@@ -1200,14 +1200,14 @@ ov02_func_020f97cc: @ 0x020f97cc
 	ldr r2, [r5, r2]
 	movs r1, #0
 	subs3 r2, r2, 2
-	blx func_0200fed4
+	blx Math_Wrap
 	ldr r2, ov02_data_020f9844 @ =0x000010b4
 	str r0, [sp]
 	ldr r2, [r5, r2]
 	subs r0, r6, #1
 	movs r1, #0
 	subs3 r2, r2, 2
-	blx func_0200fed4
+	blx Math_Wrap
 	adds r1, r0, #0
 	ldr r0, ov02_data_020f9848 @ =0x00000e04
 	lsls r6, r6, #3
@@ -1475,12 +1475,12 @@ ov02_func_020f9958: @ 0x020f9958
 	ldr r2, [sp, #4]
 	adds r0, r4, r0
 	movs r1, #0
-	blx func_0200fed4
+	blx Math_Wrap
 	adds r7, r0, #0
 	ldr r2, [sp, #4]
 	adds r0, r7, #1
 	movs r1, #0
-	blx func_0200fed4
+	blx Math_Wrap
 	adds r1, r0, #0
 	cmp r4, #0
 	bne .Lov02_020f9a16
@@ -1505,7 +1505,7 @@ ov02_func_020f9958: @ 0x020f9958
 	adds r0, r5, #4
 	adds r1, r6, #0
 	movs r3, #3
-	blx func_0201ad0c
+	blx Bits_WriteAt
 	ldr r0, [sp, #8]
 	adds3 r4, r4, 1
 	adds3 r6, r6, 3
@@ -2640,7 +2640,7 @@ ov02_func_020fa1f8: @ 0x020fa1f8
 	ldr r1, [r1, #4]
 	blx r1
 .Lov02_020fa2da:
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r0, ov02_data_020fa424 @ =0x02104364
 	movs r1, #0
 	mvns r1, r1
@@ -3285,7 +3285,7 @@ ov02_func_020fa79c: @ 0x020fa79c
 	ldr r0, ov02_data_020faab0 @ =0x027e0b9c
 	movs r1, #0
 	strb r1, [r0]
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r0, ov02_data_020faaac @ =0x02104364
 	movs r1, #0
 	mvns r1, r1
@@ -3672,7 +3672,7 @@ ov02_func_020faaf8: @ 0x020faaf8
 	ldr r4, ov02_data_020fab18 @ =0x027e0ba4
 	b .Lov02_020fab12
 .Lov02_020fab08:
-	bl func_0200e57c
+	bl Object_Destroy
 	ldr r0, [r4]
 	bl func_0200efd8
 .Lov02_020fab12:
@@ -4232,7 +4232,7 @@ ov02_func_020faea8: @ 0x020faea8
 	add r1, sp, #0
 	lsls r2, r2, #0xa
 	bl func_0200a2b8
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r0, ov02_data_020fb094 @ =0x02104364
 	movs r1, #0
 	mvns r1, r1
@@ -4999,7 +4999,7 @@ ov02_func_020fb544: @ 0x020fb544
 	movs r2, #2
 	adds r0, r0, r1
 	movs r1, #0
-	blx func_0200fed4
+	blx Math_Wrap
 	str r0, [r5, #0x10]
 	ldr r4, ov02_data_020fb87c @ =0x02101e34
 	movs r6, #3
@@ -5158,7 +5158,7 @@ ov02_func_020fb544: @ 0x020fb544
 	movs r2, #4
 	adds r0, r0, r1
 	movs r1, #0
-	blx func_0200fed4
+	blx Math_Wrap
 	str r0, [r5, #0x18]
 	cmp r0, #1
 	beq .Lov02_020fb740
@@ -5367,7 +5367,7 @@ ov02_data_020fb89c: @ 0x020fb89c
 	bl ov02_func_020f3d68
 	cmp r0, #0
 	beq .Lov02_020fb8fa
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r0, ov02_data_020fb96c @ =0x02104364
 	movs r1, #0
 	mvns r1, r1
@@ -5834,7 +5834,7 @@ ov02_func_020fba74: @ 0x020fba74
 	ldr r0, [r0]
 	movs r1, #7
 	bl ov02_func_020f43dc
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r0, ov02_data_020fbd28 @ =0x027e0ba4
 	ldr r1, ov02_data_020fbd2c @ =0x0000012d
 	ldr r0, [r0]
@@ -5842,7 +5842,7 @@ ov02_func_020fba74: @ 0x020fba74
 	ldr r5, ov02_data_020fbd28 @ =0x027e0ba4
 	b .Lov02_020fbcca
 .Lov02_020fbcc0:
-	bl func_0200e57c
+	bl Object_Destroy
 	ldr r0, [r5]
 	bl func_0200efd8
 .Lov02_020fbcca:
@@ -6309,7 +6309,7 @@ ov02_func_020fbfe8: @ 0x020fbfe8
 	movs r2, #2
 	adds r0, r0, r1
 	movs r1, #0
-	blx func_0200fed4
+	blx Math_Wrap
 	str r0, [r5, #0x10]
 	ldr r4, ov02_data_020fc350 @ =0x02101e34
 	movs r6, #3
@@ -6460,7 +6460,7 @@ ov02_func_020fbfe8: @ 0x020fbfe8
 	movs r2, #4
 	adds r0, r0, r1
 	movs r1, #0
-	blx func_0200fed4
+	blx Math_Wrap
 	str r0, [r5, #0x18]
 	cmp r0, #1
 	beq .Lov02_020fc1d8
@@ -6643,7 +6643,7 @@ ov02_func_020fbfe8: @ 0x020fbfe8
 	bl ov02_func_020f3d68
 	cmp r0, #0
 	beq .Lov02_020fc38e
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r0, ov02_data_020fc348 @ =0x02104364
 	b .Lov02_020fc374
 ov02_data_020fc348: @ 0x020fc348
@@ -6869,7 +6869,7 @@ ov02_func_020fc4e8: @ 0x020fc4e8
 	bl ov02_func_020f3d68
 	cmp r0, #0
 	beq .Lov02_020fc524
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r0, ov02_data_020fc5a8 @ =0x02104364
 	movs r1, #0
 	mvns r1, r1
@@ -7065,7 +7065,7 @@ ov02_func_020fc5dc: @ 0x020fc5dc
 	str r0, [sp, #8]
 	adds r0, r4, #0
 	movs r1, #6
-	blx func_01ffb258
+	blx Math_DivHW
 	movs r1, #0x18
 	muls r1, r0, r1
 	adds r1, #0x6d
@@ -7145,7 +7145,7 @@ ov02_func_020fc720: @ 0x020fc720
 	bl ov02_func_020f3d68
 	cmp r0, #0
 	beq .Lov02_020fc76a
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r0, ov02_data_020fc76c @ =0x02104364
 	ldr r2, [r4, #8]
 	ldr r0, [r0]
@@ -7829,7 +7829,7 @@ ov02_data_020fcc20: @ 0x020fcc20
 	bl ov02_func_020f3d68
 	cmp r0, #0
 	beq .Lov02_020fccc8
-	bl func_020448b8
+	bl Sound_PlayButton3
 	ldr r0, ov02_data_020fcd50 @ =0x02104364
 	movs r1, #0
 	mvns r1, r1
@@ -7870,7 +7870,7 @@ ov02_data_020fcc20: @ 0x020fcc20
 	str r0, [sp, #0x24]
 	adds r0, r4, #0
 	movs r1, #6
-	blx func_01ffb258
+	blx Math_DivHW
 	movs r1, #0x18
 	muls r1, r0, r1
 	adds r1, #0x1c

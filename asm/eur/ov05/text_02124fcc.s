@@ -5523,7 +5523,7 @@ ov05_func_02127ed8: @ 0x02127ed8
 	bl ov05_func_0213bc74
 	cmp r0, #0
 	bne .Lov05_02127f1c
-	bl func_02075f78
+	bl OS_Terminate
 .Lov05_02127f1c:
 	ldr r0, [sp]
 	cmp r0, #0

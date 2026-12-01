@@ -415,7 +415,7 @@ ov05_func_0212a0a8: @ 0x0212a0a8
 	bl FS_OpenFile
 	cmp r0, #0
 	bne .Lov05_0212a0d4
-	bl func_0207487c
+	bl OS_Terminate
 .Lov05_0212a0d4:
 	ldr r1, [sp, #0x2c]
 	ldr r0, [sp, #0x28]
@@ -613,7 +613,7 @@ ov05_func_0212a22c: @ 0x0212a22c
 	bl FS_OpenFile
 	cmp r0, #0
 	bne .Lov05_0212a252
-	bl func_0207487c
+	bl OS_Terminate
 .Lov05_0212a252:
 	blx OS_GetLockID
 	ldr r1, ov05_data_0212a324 @ =0x021470d0
@@ -643,7 +643,7 @@ ov05_func_0212a22c: @ 0x0212a22c
 	bl func_0207686c
 	cmp r0, #0
 	bne .Lov05_0212a29a
-	bl func_0207487c
+	bl OS_Terminate
 .Lov05_0212a29a:
 	ldr r0, ov05_data_0212a324 @ =0x021470d0
 	ldr r0, [r0]
@@ -668,7 +668,7 @@ ov05_func_0212a22c: @ 0x0212a22c
 	bl func_02076920
 	cmp r0, #0
 	bne .Lov05_0212a2d0
-	bl func_0207487c
+	bl OS_Terminate
 .Lov05_0212a2d0:
 	ldr r0, ov05_data_0212a324 @ =0x021470d0
 	ldr r0, [r0]
@@ -1142,7 +1142,7 @@ ov05_func_0212a5b0: @ 0x0212a5b0
 	adds r0, r1, r0
 	cmp r4, r0
 	bne .Lov05_0212a696
-	bl func_0207487c
+	bl OS_Terminate
 	b .Lov05_0212a696
 .Lov05_0212a63c:
 	ldr r0, ov05_data_0212a6ac @ =0x021470d4
@@ -1190,7 +1190,7 @@ ov05_func_0212a5b0: @ 0x0212a5b0
 	adds r0, r1, r0
 	cmp r4, r0
 	bne .Lov05_0212a696
-	bl func_0207487c
+	bl OS_Terminate
 .Lov05_0212a696:
 	ldr r0, [sp, #8]
 	bl func_020723ec
@@ -1486,7 +1486,7 @@ ov05_func_0212a8b4: @ 0x0212a8b4
 	ldrb r0, [r5, #2]
 	cmp r6, r0
 	bne .Lov05_0212a8da
-	bl func_0207487c
+	bl OS_Terminate
 .Lov05_0212a8da:
 	ldrb r0, [r5, #3]
 	lsls r0, r0, #2
@@ -2851,7 +2851,7 @@ ov05_func_0212b38c: @ 0x0212b38c
 	adds r4, r0, #0
 	cmp r4, #0
 	bne .Lov05_0212b3b0
-	bl func_0207487c
+	bl OS_Terminate
 .Lov05_0212b3b0:
 	adds r0, r6, #0
 	bl func_020723ec
@@ -2892,7 +2892,7 @@ ov05_func_0212b3dc: @ 0x0212b3dc
 	str r0, [r1]
 	cmp r0, #0
 	bne .Lov05_0212b3fe
-	bl func_0207487c
+	bl OS_Terminate
 .Lov05_0212b3fe:
 	pop {r4, pc}
 ov05_data_0212b400: @ 0x0212b400
@@ -3521,7 +3521,7 @@ ov05_func_0212b840: @ 0x0212b840
 	bl func_02078208
 	cmp r0, #0
 	bne .Lov05_0212b85e
-	bl func_0207487c
+	bl OS_Terminate
 .Lov05_0212b85e:
 	add r0, sp, #0
 	bl func_02078280
@@ -3537,7 +3537,7 @@ ov05_func_0212b840: @ 0x0212b840
 	bl func_02078724
 	cmp r0, #0
 	beq .Lov05_0212b886
-	bl func_0207487c
+	bl OS_Terminate
 .Lov05_0212b886:
 	bl ov05_func_0212b80c
 	add sp, #0xc
@@ -4006,7 +4006,7 @@ ov05_func_0212bb6c: @ 0x0212bb6c
 	adds r0, r1, r0
 	cmp r5, r0
 	bne .Lov05_0212bc54
-	bl func_0207487c
+	bl OS_Terminate
 	b .Lov05_0212bc54
 .Lov05_0212bc00:
 	ldr r0, ov05_data_0212bc6c @ =0x02147114
@@ -4051,7 +4051,7 @@ ov05_func_0212bb6c: @ 0x0212bb6c
 	adds r0, r1, r0
 	cmp r5, r0
 	bne .Lov05_0212bc54
-	bl func_0207487c
+	bl OS_Terminate
 .Lov05_0212bc54:
 	ldr r0, [sp, #4]
 	ldrh r1, [r0, #8]

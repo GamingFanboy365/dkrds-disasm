@@ -2834,7 +2834,7 @@ func_02021640: @ 0x02021640
 	ldr r1, data_020216a8 @ =0x000003bf
 	adds r4, r0, #0
 	adds r0, #0x78
-	bl func_02011de8
+	bl ModelInstance_InitFromAsset
 	adds r0, r4, #0
 	bl func_02021730
 	ldr r0, data_020216ac @ =0x3df99785
@@ -2931,7 +2931,7 @@ func_020216d8: @ 0x020216d8
 	str r0, [r5, #0x3c]
 	adds r0, r5, #0
 	adds r1, #0x9c
-	bl func_01ffb110
+	bl Object_GetMatrix
 	str r4, [r5, #0x3c]
 	adds r0, r5, #0
 	bl func_020216c0
@@ -3697,7 +3697,7 @@ func_02021d18: @ 0x02021d18
 	adds r0, r4, #0
 	ldr r1, data_02021d9c @ =0x00000bb5
 	adds r0, #0xc8
-	bl func_02011de8
+	bl ModelInstance_InitFromAsset
 	movs r2, #0x13
 	lsls r2, r2, #4
 	movs r0, #0
@@ -3830,7 +3830,7 @@ func_02021dac: @ 0x02021dac
 	movs r1, #0
 	adds3 r0, r0, 1
 	subs3 r2, r2, 1
-	blx func_0200fee0
+	blx Math_Wrap
 	strh r0, [r5, r7]
 	subs3 r4, r4, 1
 .L02021e5e:
@@ -3868,7 +3868,7 @@ func_02021dac: @ 0x02021dac
 	adds r0, r2, r0
 	movs r2, #3
 	lsls r2, r2, #0x12
-	blx func_0200fee0
+	blx Math_Wrap
 	movs r1, #0x53
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -3894,7 +3894,7 @@ func_02021dac: @ 0x02021dac
 	str r0, [r5, #0x34]
 	adds r0, r5, #0
 	adds r1, #0xec
-	bl func_01ffb110
+	bl Object_GetMatrix
 	adds r0, r5, #0
 	movs r2, #0x13
 	adds r0, #0xec
@@ -4172,7 +4172,7 @@ func_0202209c: @ 0x0202209c
 	adds r0, r4, #1
 	movs r1, #0
 	subs3 r2, r2, 1
-	blx func_0200fee0
+	blx Math_Wrap
 	movs r1, #0x4f
 	lsls r1, r1, #2
 	strh r0, [r5, r1]
@@ -4530,7 +4530,7 @@ func_02022338: @ 0x02022338
 	movs r1, #0
 	adds3 r0, r0, 1
 	subs3 r2, r2, 1
-	blx func_0200fee0
+	blx Math_Wrap
 	adds r1, r5, #0
 	adds r1, #0xf0
 	strh r0, [r1]
@@ -4556,7 +4556,7 @@ func_02022338: @ 0x02022338
 	movs r1, #0
 	adds3 r0, r0, 1
 	subs3 r2, r2, 1
-	blx func_0200fee0
+	blx Math_Wrap
 	adds r1, r5, #0
 	adds r1, #0xf0
 	strh r0, [r1]
@@ -4771,7 +4771,7 @@ func_02022514: @ 0x02022514
 	adds r0, r4, #1
 	movs r1, #0
 	subs3 r2, r2, 1
-	blx func_0200fee0
+	blx Math_Wrap
 	adds r5, #0xf0
 	strh r0, [r5]
 	pop {r3, r4, r5, r6, r7, pc}
@@ -5706,7 +5706,7 @@ func_02022c6c: @ 0x02022c6c
 	cmp r0, #0
 	bne .L02022cfe
 	adds r0, r4, #0
-	bl func_0200e588
+	bl Object_Destroy
 .L02022cfe:
 	pop {r4, pc}
 data_02022d00: @ 0x02022d00
@@ -6364,7 +6364,7 @@ func_02023100: @ 0x02023100
 	adds r0, r5, #0
 	adds r0, #0x20
 	adds r1, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	ldr r1, [r5, #0x78]
 	ldr r1, [r1, #0x50]
 	cmp r0, r1
@@ -6507,7 +6507,7 @@ func_0202329c: @ 0x0202329c
 	lsls r2, r2, #0xc
 	subs r0, r1, r0
 	movs r1, #0
-	blx func_0200fee0
+	blx Math_Wrap
 	asrs r1, r0, #0x1f
 	eors r0, r1
 	subs r1, r0, r1
@@ -6648,7 +6648,7 @@ func_02023428: @ 0x02023428
 	adds r1, r4, #0
 	adds r0, r4, #0
 	adds r1, #0x94
-	bl func_01ffb110
+	bl Object_GetMatrix
 	ldr r2, data_02023468 @ =0x0000099a
 	adds r0, r4, #0
 	adds r4, #0x20
@@ -7367,7 +7367,7 @@ func_02023944: @ 0x02023944
 	movs r1, #0
 	adds3 r0, r0, 1
 	subs3 r2, r2, 1
-	blx func_0200fee0
+	blx Math_Wrap
 	adds r1, r5, #0
 	adds r1, #0xe4
 	strh r0, [r1]
@@ -7393,7 +7393,7 @@ func_02023944: @ 0x02023944
 	movs r1, #0
 	adds3 r0, r0, 1
 	subs3 r2, r2, 1
-	blx func_0200fee0
+	blx Math_Wrap
 	adds r1, r5, #0
 	adds r1, #0xe4
 	strh r0, [r1]
@@ -7701,12 +7701,12 @@ func_02023c38: @ 0x02023c38
 	adds r0, r5, #0
 	adds r0, #0x78
 	adds r1, r7, #0
-	bl func_02011de8
+	bl ModelInstance_InitFromAsset
 	movs r1, #0x55
 	lsls r1, r1, #2
 	adds r0, r5, #0
 	adds r1, r5, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	adds r1, r5, #0
 	adds r0, r5, #0
 	adds r1, #0x20
@@ -7838,7 +7838,7 @@ func_02023d74: @ 0x02023d74
 	movs r1, #0x55
 	lsls r1, r1, #2
 	adds r1, r0, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 .L02023d90:
 	pop {r3, pc}
 	.byte 0x00, 0x00
@@ -8008,7 +8008,7 @@ func_02023ec4: @ 0x02023ec4
 	ldr r1, data_02023f04 @ =0x00000991
 	adds r4, r0, #0
 	adds r0, #0x78
-	bl func_02011de8
+	bl ModelInstance_InitFromAsset
 	ldr r0, data_02023f08 @ =0x000008d5
 	bl Asset_GetThunk
 	adds r1, r0, #0
@@ -8153,7 +8153,7 @@ func_02023fc4: @ 0x02023fc4
 	adds r0, r4, #0
 	bl func_02024218
 	adds r0, r4, #0
-	bl func_0200e588
+	bl Object_Destroy
 	add sp, #8
 	pop {r4, pc}
 data_02023ff0: @ 0x02023ff0

@@ -112,7 +112,7 @@ func_020241f0: @ 0x020241f0
 	ldr r1, data_02024230 @ =0x00000991
 	adds r4, r0, #0
 	adds r0, #0x78
-	bl func_02011ddc
+	bl ModelInstance_InitFromAsset
 	ldr r0, data_02024234 @ =0x000008d5
 	bl func_0200e078
 	adds r1, r0, #0
@@ -257,7 +257,7 @@ func_020242f0: @ 0x020242f0
 	adds r0, r4, #0
 	bl func_02024544
 	adds r0, r4, #0
-	bl func_0200e57c
+	bl Object_Destroy
 	add sp, #8
 	pop {r4, pc}
 data_0202431c: @ 0x0202431c
@@ -881,11 +881,11 @@ func_02024770: @ 0x02024770
 	ldr r1, [r4, #0x10]
 	add r0, sp, #0
 	movs r2, #0xa
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r1, [r4, #0x3c]
 	add r0, sp, #0
 	movs r2, #0x14
-	blx func_0201adac
+	blx BitWriter_Write
 	ldr r0, data_02024878 @ =0x027e0bc0
 	ldr r3, data_0202487c @ =0x0000ffff
 	ldr r0, [r0]
@@ -926,7 +926,7 @@ func_02024770: @ 0x02024770
 	lsls r1, r1, #2
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_01ffb110
+	bl Object_GetMatrix
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r1, r4, #0
@@ -1016,7 +1016,7 @@ func_020248b4: @ 0x020248b4
 	adds r1, r5, #0
 	adds r0, #0x20
 	adds r1, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	bl func_02070a28
 	ldr r0, [r5, #0x3c]
 	blx func_01ffc288
@@ -1040,7 +1040,7 @@ func_020248b4: @ 0x020248b4
 	blx VEC_DotProduct
 	add r1, sp, #0x48
 	add r2, sp, #0x3c
-	blx func_01ffbb10
+	blx VEC_Scale
 	bl func_02070a50
 	adds r7, r0, #0
 	movs r0, #0xc5
@@ -1060,7 +1060,7 @@ func_020248b4: @ 0x020248b4
 	blx FX_Mul
 	add r1, sp, #0x48
 	add r2, sp, #0x30
-	blx func_01ffbb10
+	blx VEC_Scale
 	ldr r0, [sp, #0x50]
 	adds r1, r4, #0
 	str r0, [sp, #0x24]
@@ -1969,7 +1969,7 @@ func_02025038: @ 0x02025038
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L020250d0
-	bl func_0200e57c
+	bl Object_Destroy
 .L020250d0:
 	movs r0, #0x2e
 	adds r1, r0, #0
@@ -2012,7 +2012,7 @@ func_02025038: @ 0x02025038
 	pop {r4, pc}
 .L02025128:
 	adds r0, r4, #0
-	bl func_0200e57c
+	bl Object_Destroy
 .L0202512e:
 	add sp, #8
 	pop {r4, pc}
@@ -2060,7 +2060,7 @@ func_02025164: @ 0x02025164
 	beq .L020251ba
 	adds r0, r7, #0
 	adds r1, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	movs r1, #9
 	lsls r1, r1, #0xe
 	cmp r0, r1
@@ -2111,7 +2111,7 @@ func_02025164: @ 0x02025164
 	adds r0, r6, #0
 	adds r0, #0x20
 	adds r1, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	adds r5, r0, #0
 	movs r4, #0
 	bl func_01ffb07c
@@ -2750,7 +2750,7 @@ func_020256d4: @ 0x020256d4
 	cmp r0, #0
 	bne .L020256fc
 	adds r0, r4, #0
-	bl func_0200e57c
+	bl Object_Destroy
 .L020256fc:
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -3397,7 +3397,7 @@ func_02025ab4: @ 0x02025ab4
 	cmp r0, #0
 	bne .L02025c46
 	adds r0, r5, #0
-	bl func_0200e57c
+	bl Object_Destroy
 	b .L02025c46
 .L02025bfa:
 	movs r0, #0
@@ -3722,7 +3722,7 @@ func_02025dfc: @ 0x02025dfc
 	ldr r1, [sp]
 	adds r0, #0x20
 	adds r1, #0x20
-	blx func_01ffbc9c
+	blx VEC_DistanceSq
 	str r0, [sp, #0x14]
 	ldr r0, [sp]
 	adds r0, #0xf8
@@ -3919,7 +3919,7 @@ func_02025ff4: @ 0x02025ff4
 	ldr r1, data_0202609c @ =0x0000036b
 	adds r4, r0, #0
 	adds r0, #0xe4
-	bl func_02011ddc
+	bl ModelInstance_InitFromAsset
 	movs r1, #1
 	movs r0, #0x67
 	lsls r1, r1, #0xc
@@ -4096,7 +4096,7 @@ func_020260b4: @ 0x020260b4
 	ldr r0, data_0202629c @ =0x027e0ba8
 	movs r1, #3
 	ldr r0, [r0]
-	blx func_01ffb258
+	blx Math_DivHW
 	adds r2, r0, #0
 	movs r1, #7
 	adds r0, r5, #0
@@ -4642,7 +4642,7 @@ func_020265a8: @ 0x020265a8
 	cmp r0, #0x28
 	ble .L020265d0
 	adds r0, r4, #0
-	bl func_0200e57c
+	bl Object_Destroy
 .L020265d0:
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -5015,7 +5015,7 @@ func_0202688c: @ 0x0202688c
 	ldr r1, data_02026948 @ =0x000003bd
 	adds r4, r0, #0
 	adds r0, #0x78
-	bl func_02011ddc
+	bl ModelInstance_InitFromAsset
 	adds r0, r4, #0
 	bl func_02026c1c
 	ldr r0, data_0202694c @ =0x3df99785
@@ -5294,7 +5294,7 @@ func_020269fc: @ 0x020269fc
 	bl func_02070964
 	add r1, sp, #8
 	add r2, sp, #0x38
-	blx func_01ffbb10
+	blx VEC_Scale
 	movs r6, #1
 .L02026adc:
 	cmp r6, #0
@@ -5675,7 +5675,7 @@ func_02026da4: @ 0x02026da4
 	adds r2, r0, #0
 	bne .L02026dd2
 	adds r0, r4, #0
-	bl func_0200e57c
+	bl Object_Destroy
 	add sp, #4
 	pop {r3, r4, pc}
 .L02026dd2:
@@ -5745,7 +5745,7 @@ func_02026e24: @ 0x02026e24
 	cmp r0, #0x28
 	ble .L02026e5e
 	adds r0, r4, #0
-	bl func_0200e57c
+	bl Object_Destroy
 .L02026e5e:
 	pop {r4, pc}
 
@@ -5988,7 +5988,7 @@ func_02026fc8: @ 0x02026fc8
 	adds r1, r6, #0
 	adds3 r0, r0, 1
 	subs3 r2, r2, 1
-	blx func_0200fed4
+	blx Math_Wrap
 	adds r1, r5, #0
 	adds r1, #0xf2
 	strh r0, [r1]
@@ -6047,7 +6047,7 @@ func_02027064: @ 0x02027064
 	adds r1, r2, r6
 	ldr r0, [r0]
 	adds r2, r2, r6
-	blx func_01ffbb10
+	blx VEC_Scale
 .L020270a6:
 	adds r0, r5, #0
 	adds r0, #0xdc
@@ -6220,7 +6220,7 @@ func_020271cc: @ 0x020271cc
 	adds r0, r4, #1
 	movs r1, #0
 	subs3 r2, r2, 1
-	blx func_0200fed4
+	blx Math_Wrap
 	adds r5, #0xf2
 	strh r0, [r5]
 	pop {r4, r5, r6, pc}
@@ -6561,7 +6561,7 @@ func_02027470: @ 0x02027470
 	movs r1, #0
 	movs r2, #0x13
 	subs3 r0, r0, 1
-	blx func_0200fed4
+	blx Math_Wrap
 	movs r1, #0x14
 	adds r4, #0x10
 	muls r1, r0, r1
@@ -6581,7 +6581,7 @@ func_0202748c: @ 0x0202748c
 	movs r1, #0
 	subs r0, r2, r0
 	movs r2, #0x13
-	blx func_0200fed4
+	blx Math_Wrap
 	subs3 r0, r0, 1
 	str r0, [sp, #0x24]
 	ldr r0, [sp, #0x14]

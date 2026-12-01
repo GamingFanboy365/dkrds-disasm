@@ -3918,7 +3918,7 @@ ov05_func_02112680: @ 0x02112680
 	adds r0, r6, #0
 	pop {r4, r5, r6, pc}
 .Lov05_021126ca:
-	bl func_02085b28
+	bl atoi
 	pop {r4, r5, r6, pc}
 ov05_data_021126d0: @ 0x021126d0
 	.word ov05_data_02144b38

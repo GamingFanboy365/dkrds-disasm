@@ -457,7 +457,7 @@ func_01ffc6e8: @ 0x01ffc6e8
 	ldrsh r0, [r2, r1]
 	ldr r2, data_01ffc7b4 @ =0x0000015d
 	subs r0, r3, r0
-	blx func_0200fed4
+	blx Math_Wrap
 	str r0, [sp, #4]
 	bl func_02073620
 	bl func_02073748
@@ -1987,7 +1987,7 @@ func_01ffd84c: @ 0x01ffd84c
 	ldr r1, [sp, #0xc8]
 	add r2, sp, #0x28
 	mov r0, #0x40
-	bl func_01ffbb10
+	bl VEC_Scale
 	mov r0, sl
 	mov r1, #2
 	blx func_02072510
@@ -3569,7 +3569,7 @@ func_01ffe748: @ 0x01ffe748
 	blt .L01ffef48
 	cmp r1, #0
 	beq .L01fff020
-	bl func_01ffb258
+	bl Math_DivHW
 	mov r8, #0
 	ldr r6, data_01fff5d4 @ =0x027e0bdc
 	mov sb, r0
