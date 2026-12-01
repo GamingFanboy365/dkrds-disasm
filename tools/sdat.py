@@ -2,7 +2,8 @@
 """List the contents of game/sound_data.sdat (NitroSDK sound archive).
 
 usage: tools/sdat.py <ver> [kind]
-  kind: seq | seqarc | bank | wavearc | player | group | strm (default: summary)
+  kind: seq | seqarc | bank | wavearc | player | group | strm | unused
+        (default: summary)
 
 Uses the SYMB (names), INFO and FAT blocks. Format: standard NitroSDK SDAT.
 """
@@ -61,6 +62,34 @@ class Sdat:
                 "size": self.files[fid][1] if fid < len(self.files) else None}
 
 
+def bank_samples(s, bank):
+    """(wave archive, sample) pairs used by bank `bank` (all instrument kinds)."""
+    o = s.info_recs["bank"][bank]
+    fid, _unk, *wars = struct.unpack_from("<HH4H", s.d, o)
+    off, size = s.files[fid]
+    b = s.d[off:off + size]
+    n = struct.unpack_from("<I", b, 0x38)[0]
+    refs = set()
+    for i in range(n):
+        typ, ioff, _ = struct.unpack_from("<BHB", b, 0x3C + 4 * i)
+        if typ == 1:
+            swav, swar = struct.unpack_from("<HH", b, ioff)
+            refs.add((wars[swar], swav))
+        elif typ == 16:
+            lo, hi = b[ioff], b[ioff + 1]
+            for k in range(hi - lo + 1):
+                t2, swav, swar = struct.unpack_from("<HHH", b, ioff + 2 + 12 * k)
+                if t2 == 1:
+                    refs.add((wars[swar], swav))
+        elif typ == 17:
+            nr = sum(1 for x in b[ioff:ioff + 8] if x)
+            for k in range(nr):
+                t2, swav, swar = struct.unpack_from("<HHH", b, ioff + 8 + 12 * k)
+                if t2 == 1:
+                    refs.add((wars[swar], swav))
+    return refs
+
+
 def main():
     s = Sdat(f"build/{sys.argv[1]}/extract/files/game/sound_data.sdat")
     kind = sys.argv[2] if len(sys.argv) > 2 else None
@@ -78,6 +107,28 @@ def main():
             print(f"{i:4} {nm}: {len(s.seqarc_names[i])} entries")
             for j, sub in enumerate(s.seqarc_names[i]):
                 print(f"       {j:4} {sub}")
+    elif kind == "unused":
+        used_banks = {s.seq(i)["bank"] for i in range(len(s.names["seq"]))}
+        o = s.info_recs["seqarc"][0]
+        fid = struct.unpack_from("<H", s.d, o)[0]
+        off, _ = s.files[fid]
+        for i in range(struct.unpack_from("<I", s.d, off + 0x1C)[0]):
+            used_banks.add(struct.unpack_from("<H", s.d, off + 0x20 + 12 * i + 4)[0])
+        dead = [b for b in range(len(s.names["bank"])) if b not in used_banks]
+        print("banks used by no sequence / sound effect:", [s.names["bank"][b] for b in dead])
+        live = set()
+        for b in used_banks:
+            live |= bank_samples(s, b)
+        anyref = set()
+        for b in range(len(s.names["bank"])):
+            anyref |= bank_samples(s, b)
+        for wi, nm in enumerate(s.names["wavearc"]):
+            fid = struct.unpack_from("<H", s.d, s.info_recs["wavearc"][wi])[0]
+            off, _ = s.files[fid]
+            n = struct.unpack_from("<I", s.d, off + 0x38)[0]
+            none = [i for i in range(n) if (wi, i) not in anyref]
+            only_dead = [i for i in range(n) if (wi, i) in anyref and (wi, i) not in live]
+            print(f"{nm}: {n} samples; in no bank: {none}; only in unused banks: {only_dead}")
     else:
         for i, nm in enumerate(s.names[kind]):
             print(f"{i:4} {nm}")

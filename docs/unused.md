@@ -143,6 +143,13 @@ later replaced.
   assets as loose `"<id>.bin"` files (see `docs/formats.md`). Only
   `2264.bin`/`2265.bin` of those loose files shipped.
 
+## Unused sound data
+
+See [`sound.md`](sound.md#unused-sound-data): two instrument banks for
+removed boss tunes (`BANK_BOSS_DEFEAT`, `BANK_BOSS_WIN`) plus two other
+unreferenced banks, and 23 music samples that no reachable instrument
+uses.
+
 ## Overlay 6
 
 Overlay 6 contains no code: 277,536 bytes of zeros with a single `0x01` at

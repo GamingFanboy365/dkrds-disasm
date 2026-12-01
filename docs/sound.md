@@ -33,6 +33,48 @@ has its original name. List it with `tools/sdat.py <ver> [seq|seqarc|bank|wavear
   Yoshi clips, if present, are unnamed waves inside `WAVE_SE`/`WAVE_BGM`
   (not checked yet).
 
+## Unused sound data
+
+Checked by following the archive's own references (`tools/sdat.py`;
+banks parsed instrument by instrument: single samples, drum sets and
+key splits):
+
+- **Banks used by nothing** (no sequence and no sound effect names them):
+  `BANK_BGM` (110 samples), `BANK_GENERIC` (289), **`BANK_BOSS_DEFEAT`**
+  (32) and **`BANK_BOSS_WIN`** (41). Banks are numbered in step with the
+  tunes (`TUNE_BOSS_INFO` uses bank 14, `TUNE_BOSS_LOSE` bank 15), but there
+  is no `TUNE_BOSS_DEFEAT` or `TUNE_BOSS_WIN` sequence: those two tunes
+  were removed and their instrument banks were left in the archive.
+- **14 samples in `WAVE_BGM` belong to no instrument of any bank**:
+  `37`-`42` (~0.15 s each, ~22 kHz), `140`, `141` (~22 kHz),
+  `371`-`373` (32 kHz) and `576`-`578` (11 kHz, 1.8-2.7 s).
+- **9 more `WAVE_BGM` samples are only reachable through the unused
+  banks**: `221`, `260`, `293`, `315`, `721`-`725` (6 via `BANK_BGM`, 2 via
+  `BANK_GENERIC`, 1 via `BANK_BOSS_WIN` / `BANK_GENERIC`).
+  (`tools/sdat.py <ver> unused` reproduces all of this.)
+- Every sample of `WAVE_SE` is used by some bank.
+
+The same holds for EUR. Which of the unused samples are the Yoshi clips or
+the jingle mentioned in the research leads still needs listening -- this
+repository does not export audio.
+
+## Which scene plays which tune
+
+Scene definitions (`docs/scenes.md`) carry their music: cutscene and menu
+scenes have the sequence number at `+0x08` (e.g. `LEVEL_STORY` -> 85
+`TUNE_FMV01_STORY`, `LEVEL_RESULTS` -> 78 `TUNE_RESULTS`,
+`Character_Select` -> 79 `TUNE_PLAYER_SELECT_EX`), and race scenes the
+LITE / FINISH / REPLAY trio at `+0x08`, `+0x0C`, `+0x0E` (Ancient Lake:
+18, 19, 20). The credits scene (`LEVEL_credits`) uses 10
+`TUNE_JUNGLE_ONE`, the N64 Jungle Falls music.
+
+112 of the 126 sequences are selected this way. The other 14 are
+`TUNE_BIG_DOOR`, `TUNE_BOSS_TALK`, `TUNE_CONGA_PARTY2`, `TUNE_CONGA_1`,
+`TUNE_END_SEQUENCE`, `TUNE_TAJ_LITE`, `TUNE_DOOR_CLSD`, `TUNE_BATTLE_END`,
+`TUNE_FMV03_TAJ_TALK`, `TUNE_BEACH_02a`, `TUNE_WIZPIG_START`,
+`TUNE_WIZPIG_FINISH`, `TUNE_BOSS_FINISH`, `TUNE_WIZPIG_START2` -- mostly
+jingles that code probably starts directly; not yet proven used or unused.
+
 ## Sequences
 
 | # | name | bank | bytes |

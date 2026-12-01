@@ -22,6 +22,8 @@ open lead.
 - A release for Asian markets was reportedly planned but never happened.
 - Several tracks got new music (Jungle Falls, Snowball Valley, Windmill
   Plains); the old Jungle Falls theme is reused for the credits.
+  **Verified**: the credits scene selects `TUNE_JUNGLE_ONE` (see
+  `docs/sound.md`).
 
 ## Leads on unused / debug content
 

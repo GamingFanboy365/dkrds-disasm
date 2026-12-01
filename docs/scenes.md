@@ -44,14 +44,14 @@ Common header:
 
 The rest depends on the class. Observed so far:
 
-- **Cutscenes (ov04)**: `+0x08` a small number (`0x54`-`0x65`, purpose
-  unknown), `+0x0C`/`+0x10` zero, `+0x14` onwards Thumb function pointers
+- **Cutscenes (ov04)**: `+0x08` the music sequence (`TUNE_*` number, see
+  `docs/sound.md`), `+0x0C`/`+0x10` zero, `+0x14` onwards Thumb function pointers
   (the scene's callbacks, e.g. `0x020E3C69` for the intro).
 - **Front-end scenes (ov02/ov07)**: `+0x08` a small number, later words
   point to data in the overlay; some (`0x0B`, `0x0D`, `0x14`) chain to a
   second scene ID + level (e.g. `0x0D` Wi-Fi menu -> `0x0A` lobby).
-- **ARM9 races** (36 bytes): `+0x08`/`+0x0C` three consecutive IDs (e.g.
-  `0x12`, `0x13`, `0x14` for Ancient Lake), `+0x10` u16 = the track's world
+- **ARM9 races** (36 bytes): `+0x08`, `+0x0C`, `+0x0E` the LITE / FINISH /
+  REPLAY music sequences (e.g. 18, 19, 20 for Ancient Lake), `+0x10` u16 = the track's world
   geometry asset (type `0x9A` in `assets.bin`, `0x0216` for Ancient Lake),
   `+0x12` u16 and `+0x14` another u16 pair, `+0x20` a pointer shared by related scenes. `0x15`-`0x28` and
   `0x3D`-`0x50` share the first six words and differ at `+0x18`/`+0x1C`
