@@ -351,8 +351,8 @@ ov02_func_020f14b8 0x020f14b8 thumb
 ov02_func_020f14c4 0x020f14c4 thumb
 ov02_func_020f1544 0x020f1544 thumb
 ov02_func_020f1560 0x020f1560 thumb
-ov02_func_020f157c 0x020f157c thumb
-ov02_func_020f1598 0x020f1598 thumb
+FrontEndPage_SetTransition 0x020f157c thumb
+FrontEndPage_StartTransition 0x020f1598 thumb
 ov02_func_020f165c 0x020f165c thumb
 ov02_func_020f16b8 0x020f16b8 thumb
 ov02_func_020f1758 0x020f1758 thumb

@@ -2612,7 +2612,7 @@ ov03_func_020eb56c: @ 0x020eb56c
 	ldr r0, [r0]
 	strh r1, [r0, #0x1e]
 	movs r1, #1
-	blx func_02041748
+	blx Fader_FadeInMain
 	pop {r4, pc}
 .Lov03_020eb5c4:
 	cmp r1, #0x87

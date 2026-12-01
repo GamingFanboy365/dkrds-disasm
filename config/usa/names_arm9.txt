@@ -507,3 +507,10 @@
 0x02073344 OS_KillThread          # (thread, arg) = OS_KillThreadWithPriority(thread, arg, OS_GetThreadPriority(thread))
 0x0207335c OS_KillThreadWithPriority
 0x020735a4 OS_GetThreadPriority
+# screen fader: per-screen brightness (0 = main, 1 = sub), -16 black .. 16 white
+0x020415bc Fader_SetBrightness    # (fader, screen, brightness, all layers): BLDCNT/BLDY now
+0x02041448 Fader_SetTarget        # (fader, screen, brightness, ?): fade towards it
+0x02041748 Fader_FadeInMain       # (fader, from white): +-16 -> 0
+0x0204178c Fader_FadeOutMain      # (fader, to white): 0 -> +-16
+0x020416b8 Fader_FadeInSub
+0x020416fc Fader_FadeOutSub

@@ -5882,7 +5882,7 @@ func_0205f7dc: @ 0x0205f7dc
 	ldr r0, [r0]
 	strh r1, [r0, #0x1e]
 	movs r1, #1
-	blx func_02041c00
+	blx Fader_FadeInMain
 	movs r0, #0x31
 	movs r1, #0
 	lsls r0, r0, #4

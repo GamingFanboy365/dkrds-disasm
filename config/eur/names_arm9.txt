@@ -501,3 +501,10 @@
 0x02074a4c OS_KillThreadWithPriority
 0x02074aec OS_IsThreadTerminated
 0x02074c94 OS_GetThreadPriority
+# propagated from usa arm9 by fingerprint
+0x02041900 Fader_SetTarget
+0x02041a74 Fader_SetBrightness
+0x02041b70 Fader_FadeInSub
+0x02041bb4 Fader_FadeOutSub
+0x02041c00 Fader_FadeInMain
+0x02041c44 Fader_FadeOutMain

@@ -2147,8 +2147,8 @@ func_0204140c: @ 0x0204140c
 	blx func_0201f650
 	pop {r4, pc}
 
-	arm_func_start func_02041448
-func_02041448: @ 0x02041448
+	arm_func_start Fader_SetTarget
+Fader_SetTarget: @ 0x02041448
 	push {r4, lr}
 	lsl ip, r2, #0xc
 	asr r2, ip, #0x1f
@@ -2250,16 +2250,16 @@ func_0204158c: @ 0x0204158c
 	mov r2, r1
 	mov r3, #1
 	mov r4, r0
-	bl func_020415bc
+	bl Fader_SetBrightness
 	mov r1, #1
 	mov r0, r4
 	mov r3, r1
 	mov r2, #0
-	bl func_020415bc
+	bl Fader_SetBrightness
 	pop {r4, pc}
 
-	arm_func_start func_020415bc
-func_020415bc: @ 0x020415bc
+	arm_func_start Fader_SetBrightness
+Fader_SetBrightness: @ 0x020415bc
 	push {r4, r5, r6, lr}
 	mov r4, r1
 	mov r1, #0xf
@@ -2341,8 +2341,8 @@ func_020416b0: @ 0x020416b0
 	strh r1, [r0, #0x1e]
 	bx lr
 
-	arm_func_start func_020416b8
-func_020416b8: @ 0x020416b8
+	arm_func_start Fader_FadeInSub
+Fader_FadeInSub: @ 0x020416b8
 	push {r4, lr}
 	cmp r1, #0
 	mov r1, #1
@@ -2350,44 +2350,44 @@ func_020416b8: @ 0x020416b8
 	mov r3, r1
 	beq .L020416dc
 	mov r2, #0x10
-	bl func_020415bc
+	bl Fader_SetBrightness
 	b .L020416e4
 .L020416dc:
 	sub r2, r1, #0x11
-	bl func_020415bc
+	bl Fader_SetBrightness
 .L020416e4:
 	mov r1, #1
 	mov r0, r4
 	mov r3, r1
 	mov r2, #0
-	bl func_02041448
+	bl Fader_SetTarget
 	pop {r4, pc}
 
-	arm_func_start func_020416fc
-func_020416fc: @ 0x020416fc
+	arm_func_start Fader_FadeOutSub
+Fader_FadeOutSub: @ 0x020416fc
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	mov r1, #1
 	mov r3, r1
 	mov r2, #0
 	mov r5, r0
-	bl func_020415bc
+	bl Fader_SetBrightness
 	cmp r4, #0
 	mov r1, #1
 	mov r0, r5
 	beq .L02041738
 	mov r3, r1
 	mov r2, #0x10
-	bl func_02041448
+	bl Fader_SetTarget
 	pop {r3, r4, r5, pc}
 .L02041738:
 	mov r3, r1
 	sub r2, r1, #0x11
-	bl func_02041448
+	bl Fader_SetTarget
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_02041748
-func_02041748: @ 0x02041748
+	arm_func_start Fader_FadeInMain
+Fader_FadeInMain: @ 0x02041748
 	push {r4, lr}
 	cmp r1, #0
 	mov r4, r0
@@ -2395,39 +2395,39 @@ func_02041748: @ 0x02041748
 	mov r3, #1
 	beq .L0204176c
 	mov r2, #0x10
-	bl func_020415bc
+	bl Fader_SetBrightness
 	b .L02041774
 .L0204176c:
 	sub r2, r1, #0x10
-	bl func_020415bc
+	bl Fader_SetBrightness
 .L02041774:
 	mov r1, #0
 	mov r0, r4
 	mov r2, r1
 	mov r3, #1
-	bl func_02041448
+	bl Fader_SetTarget
 	pop {r4, pc}
 
-	arm_func_start func_0204178c
-func_0204178c: @ 0x0204178c
+	arm_func_start Fader_FadeOutMain
+Fader_FadeOutMain: @ 0x0204178c
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	mov r1, #0
 	mov r2, r1
 	mov r3, #1
 	mov r5, r0
-	bl func_020415bc
+	bl Fader_SetBrightness
 	cmp r4, #0
 	mov r1, #0
 	mov r0, r5
 	mov r3, #1
 	beq .L020417c8
 	mov r2, #0x10
-	bl func_02041448
+	bl Fader_SetTarget
 	pop {r3, r4, r5, pc}
 .L020417c8:
 	sub r2, r1, #0x10
-	bl func_02041448
+	bl Fader_SetTarget
 	pop {r3, r4, r5, pc}
 
 	thumb_func_start Scene_Ctor

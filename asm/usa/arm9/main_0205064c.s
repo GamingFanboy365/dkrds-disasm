@@ -1007,7 +1007,7 @@ func_02050d20: @ 0x02050d20
 .L02050dfc:
 	adds r0, r5, #0
 	movs r1, #0
-	blx func_020416b8
+	blx Fader_FadeInSub
 .L02050e04:
 	adds r0, r5, #0
 	blx func_020414b8
@@ -1841,7 +1841,7 @@ func_02051478: @ 0x02051478
 	beq .L02051490
 	adds r0, r4, #0
 	movs r1, #0
-	blx func_020416fc
+	blx Fader_FadeOutSub
 .L02051490:
 	adds r0, r6, #0
 	movs r1, #1
@@ -1921,7 +1921,7 @@ func_0205151c: @ 0x0205151c
 	beq .L02051534
 	adds r0, r4, #0
 	movs r1, #0
-	blx func_020416fc
+	blx Fader_FadeOutSub
 .L02051534:
 	adds r0, r4, #0
 	blx func_020414b8
@@ -1995,7 +1995,7 @@ func_020515b8: @ 0x020515b8
 	beq .L020515d0
 	adds r0, r5, #0
 	movs r1, #0
-	blx func_020416b8
+	blx Fader_FadeInSub
 .L020515d0:
 	adds r0, r5, #0
 	blx func_020414b8
@@ -2025,7 +2025,7 @@ func_020515f4: @ 0x020515f4
 	beq .L0205160c
 	adds r0, r5, #0
 	movs r1, #0
-	blx func_020416fc
+	blx Fader_FadeOutSub
 .L0205160c:
 	adds r0, r5, #0
 	blx func_020414b8
@@ -5530,7 +5530,7 @@ func_02053054: @ 0x02053054
 	movs r1, #0
 	strb r1, [r5, r0]
 	adds r0, r4, #0
-	blx func_020416b8
+	blx Fader_FadeInSub
 .L02053082:
 	adds r0, r4, #0
 	blx func_020414b8
@@ -6207,7 +6207,7 @@ func_020535c4: @ 0x020535c4
 	beq .L020535dc
 	adds r0, r4, #0
 	movs r1, #0
-	blx func_020416fc
+	blx Fader_FadeOutSub
 .L020535dc:
 	adds r0, r4, #0
 	blx func_020414b8

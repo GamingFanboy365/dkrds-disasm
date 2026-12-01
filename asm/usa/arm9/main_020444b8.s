@@ -1976,10 +1976,10 @@ func_020453d8: @ 0x020453d8
 	cmp r1, #0
 	beq .L02045402
 	movs r1, #0
-	blx func_020416b8
+	blx Fader_FadeInSub
 	adds r0, r4, #0
 	movs r1, #0
-	blx func_02041748
+	blx Fader_FadeInMain
 	add sp, #4
 	pop {r3, r4, pc}
 .L02045402:
@@ -2135,10 +2135,10 @@ func_020454f4: @ 0x020454f4
 	beq .L02045528
 	adds r0, r4, #0
 	movs r1, #0
-	blx func_020416fc
+	blx Fader_FadeOutSub
 	adds r0, r4, #0
 	movs r1, #0
-	blx func_0204178c
+	blx Fader_FadeOutMain
 	add sp, #4
 	pop {r3, r4, pc}
 .L02045528:
@@ -2395,7 +2395,7 @@ func_020456d8: @ 0x020456d8
 	adds3 r1, r1, 4
 	str r2, [r4, r1]
 	movs r1, #0
-	blx func_020416b8
+	blx Fader_FadeInSub
 .L020456f4:
 	adds r0, r4, #0
 	blx func_020414b8
@@ -2491,7 +2491,7 @@ func_0204578c: @ 0x0204578c
 	cmp r1, #0
 	beq .L020457a0
 	movs r1, #0
-	blx func_020416fc
+	blx Fader_FadeOutSub
 .L020457a0:
 	adds r0, r4, #0
 	blx func_020414b8
@@ -6815,10 +6815,10 @@ data_02047734: @ 0x02047734
 .L020479e6:
 	adds r0, r4, #0
 	movs r1, #0
-	blx func_0204178c
+	blx Fader_FadeOutMain
 	adds r0, r4, #0
 	movs r1, #0
-	blx func_020416fc
+	blx Fader_FadeOutSub
 	ldr r0, data_02047a64 @ =0x027e0b80
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -7399,10 +7399,10 @@ func_02047e30: @ 0x02047e30
 	movs r1, #0
 	strb r1, [r0]
 	adds r0, r4, #0
-	blx func_02041748
+	blx Fader_FadeInMain
 	adds r0, r4, #0
 	movs r1, #0
-	blx func_020416b8
+	blx Fader_FadeInSub
 	movs r1, #0xf
 	movs r0, #0
 	lsls r1, r1, #0xc

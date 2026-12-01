@@ -147,16 +147,16 @@
 	.type func_0204194c, %function
 	.set func_02041970, 0x02041970
 	.type func_02041970, %function
-	.set func_02041a74, 0x02041a74
-	.type func_02041a74, %function
-	.set func_02041b70, 0x02041b70
-	.type func_02041b70, %function
-	.set func_02041bb4, 0x02041bb4
-	.type func_02041bb4, %function
-	.set func_02041c00, 0x02041c00
-	.type func_02041c00, %function
-	.set func_02041c44, 0x02041c44
-	.type func_02041c44, %function
+	.set Fader_SetBrightness, 0x02041a74
+	.type Fader_SetBrightness, %function
+	.set Fader_FadeInSub, 0x02041b70
+	.type Fader_FadeInSub, %function
+	.set Fader_FadeOutSub, 0x02041bb4
+	.type Fader_FadeOutSub, %function
+	.set Fader_FadeInMain, 0x02041c00
+	.type Fader_FadeInMain, %function
+	.set Fader_FadeOutMain, 0x02041c44
+	.type Fader_FadeOutMain, %function
 	.thumb_set Scene_Ctor, 0x02041c8d
 	.thumb_set Scene_Dtor, 0x02041ca9
 	.thumb_set Scene_Find, 0x02041cdd

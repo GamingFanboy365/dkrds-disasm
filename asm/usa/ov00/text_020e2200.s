@@ -105,10 +105,10 @@ ov00_func_020e2200: @ 0x020e2200
 .Lov00_020e22e4:
 	adds r0, r5, #0
 	movs r1, #0
-	blx func_02041748
+	blx Fader_FadeInMain
 	adds r0, r5, #0
 	movs r1, #0
-	blx func_020416b8
+	blx Fader_FadeInSub
 	bl func_02017aec
 	movs r0, #0
 	movs r1, #0xf
@@ -1619,7 +1619,7 @@ ov00_func_020e2f0c: @ 0x020e2f0c
 	adds r0, r4, #0
 	movs r2, #0
 	adds r3, r1, #0
-	blx func_02041448
+	blx Fader_SetTarget
 	ldr r0, ov00_data_020e2f94 @ =0x000008d4
 	movs r1, #1
 	str r1, [r4, r0]
@@ -1633,7 +1633,7 @@ ov00_func_020e2f0c: @ 0x020e2f0c
 	adds r0, r4, #0
 	subs r2, #0x11
 	adds r3, r1, #0
-	blx func_02041448
+	blx Fader_SetTarget
 	ldr r0, ov00_data_020e2f94 @ =0x000008d4
 	movs r1, #2
 	str r1, [r4, r0]
@@ -1701,7 +1701,7 @@ ov00_func_020e2fa0: @ 0x020e2fa0
 	movs r1, #0
 	strh r0, [r4, #0x1e]
 	adds r0, r4, #0
-	blx func_020416b8
+	blx Fader_FadeInSub
 	pop {r4, pc}
 .Lov00_020e2fee:
 	cmp r0, #0
@@ -6956,7 +6956,7 @@ ov00_func_020e5838: @ 0x020e5838
 	ldr r0, [sp, #8]
 	subs r2, #0x11
 	adds r3, r1, #0
-	blx func_020415bc
+	blx Fader_SetBrightness
 	movs r0, #0x7b
 	bl func_0201fd90
 	movs r3, #0
@@ -6972,7 +6972,7 @@ ov00_func_020e5838: @ 0x020e5838
 	ldr r0, [sp, #8]
 	subs r2, #9
 	adds r3, r1, #0
-	blx func_02041448
+	blx Fader_SetTarget
 	ldr r0, ov00_data_020e5b74 @ =0x027e0b90
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -7699,7 +7699,7 @@ ov00_data_020e5ba4: @ 0x020e5ba4
 	adds r2, r1, #0
 	ldr r0, [sp, #8]
 	subs r2, #0x11
-	blx func_02041448
+	blx Fader_SetTarget
 	movs r0, #0
 	strh r0, [r4]
 .Lov00_020e5eb2:
@@ -7881,7 +7881,7 @@ ov00_data_020e5fac: @ 0x020e5fac
 	ldr r0, [sp, #8]
 	subs r2, #0xb
 	movs r3, #0
-	blx func_02041448
+	blx Fader_SetTarget
 	ldr r0, [sp, #8]
 	movs r1, #0xec
 	adds r0, #0x28
@@ -7898,7 +7898,7 @@ ov00_data_020e5fac: @ 0x020e5fac
 	ldr r0, [sp, #8]
 	movs r2, #0
 	adds r3, r1, #0
-	blx func_02041448
+	blx Fader_SetTarget
 .Lov00_020e604a:
 	ldr r1, ov00_data_020e6090 @ =0x000008d4
 	ldr r0, [sp, #8]

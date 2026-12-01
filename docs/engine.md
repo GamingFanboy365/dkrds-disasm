@@ -47,6 +47,15 @@ entry of a 38-entry size table (`0x02093B94`: each entry gives a pixel
 width/height and the VRAM bytes it needs) that fits the laid-out text,
 so each string only takes the sprite memory it needs.
 
+## Screen fades
+
+A fader object keeps a brightness per screen (0 = top/main, 1 =
+bottom/sub) from -16 (black) to 16 (white) and moves it towards a target
+each frame, writing the hardware blend registers (`BLDCNT`/`BLDY`).
+`Fader_FadeInMain/Sub(fader, white)` start at +-16 and fade to 0;
+`Fader_FadeOutMain/Sub` do the reverse. Front-end pages pick a
+transition style by number (`FrontEndPage_SetTransition`, overlay 2).
+
 ## VRAM banks
 
 `Vram_AssignBanks` (`0x02017B90`) maps a use index to the NitroSDK bank

@@ -1476,7 +1476,7 @@ ov02_func_020f6f50: @ 0x020f6f50
 	ldr r0, ov02_data_020f6fa4 @ =0x02100fe4
 	movs r2, #0
 	ldr r0, [r0]
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	movs r1, #1
 	ldr r0, ov02_data_020f6fb0 @ =0x0000040c
 	strb r1, [r4, #4]
@@ -1530,7 +1530,7 @@ ov02_func_020f6fb4: @ 0x020f6fb4
 	ldr r0, [r0]
 	ldr r2, [r4, r2]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 .Lov02_020f7004:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -1686,7 +1686,7 @@ ov02_func_020f710c: @ 0x020f710c
 	ldr r0, ov02_data_020f7258 @ =0x02100fe4
 	movs r2, #0
 	ldr r0, [r0]
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	ldr r0, ov02_data_020f7258 @ =0x02100fe4
 	movs r1, #1
 	ldr r0, [r0]
@@ -1920,7 +1920,7 @@ ov02_func_020f727c: @ 0x020f727c
 	ldr r0, [r0]
 	ldr r2, [r5, r2]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	b .Lov02_020f7380
 .Lov02_020f7312:
 	cmp r4, #0
@@ -1978,7 +1978,7 @@ ov02_func_020f727c: @ 0x020f727c
 	ldr r0, [r0]
 	ldr r2, [r5, r2]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 .Lov02_020f7380:
 	ldr r0, ov02_data_020f74bc @ =0x027e0c48
 	ldrh r1, [r0, #8]
@@ -2161,7 +2161,7 @@ ov02_func_020f74cc: @ 0x020f74cc
 	ldr r0, ov02_data_020f7504 @ =0x02100fe4
 	movs r2, #0
 	ldr r0, [r0]
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	ldr r0, ov02_data_020f7504 @ =0x02100fe4
 	movs r1, #0
 	ldr r0, [r0]
@@ -2204,7 +2204,7 @@ ov02_func_020f7508: @ 0x020f7508
 	ldr r2, [r4, #8]
 	ldr r0, [r0]
 	movs r1, #0xa
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	pop {r4, pc}
 .Lov02_020f7540:
 	movs r0, #0
@@ -2224,7 +2224,7 @@ ov02_func_020f7508: @ 0x020f7508
 	ldr r2, [r4, #8]
 	ldr r0, [r0]
 	movs r1, #0xa
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 .Lov02_020f7568:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2267,7 +2267,7 @@ ov02_func_020f759c: @ 0x020f759c
 	ldr r0, ov02_data_020f7600 @ =0x02100fe4
 	movs r2, #0
 	ldr r0, [r0]
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	ldr r0, ov02_data_020f7600 @ =0x02100fe4
 	movs r1, #0
 	ldr r0, [r0]
@@ -2394,7 +2394,7 @@ ov02_func_020f7610: @ 0x020f7610
 	ldr r0, [r0]
 	ldr r2, [r4, r2]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 .Lov02_020f76be:
 	add sp, #4
 	pop {r3, r4, pc}
@@ -2430,7 +2430,7 @@ ov02_func_020f76ec: @ 0x020f76ec
 	movs r1, #0xa
 	ldr r0, [r0]
 	movs r2, #0
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	movs r0, #0
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -2449,7 +2449,7 @@ ov02_func_020f7704: @ 0x020f7704
 	ldr r2, ov02_data_020f7724 @ =0x021010dc
 	ldr r0, [r0]
 	movs r1, #8
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	pop {r3, pc}
 ov02_data_020f7720: @ 0x020f7720
 	.word 0x02100fe4
@@ -2485,7 +2485,7 @@ ov02_func_020f7740: @ 0x020f7740
 	movs r1, #4
 	ldr r0, [r0]
 	movs r2, #0
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	movs r0, #0
 	str r0, [r4, #8]
 	b .Lov02_020f7776
@@ -2497,7 +2497,7 @@ ov02_func_020f7740: @ 0x020f7740
 	ldr r0, ov02_data_020f77fc @ =0x02100fe4
 	movs r2, #0
 	ldr r0, [r0]
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 .Lov02_020f7776:
 	ldr r0, ov02_data_020f77fc @ =0x02100fe4
 	movs r1, #3
@@ -2718,7 +2718,7 @@ ov02_func_020f7820: @ 0x020f7820
 	movs r1, #7
 	ldr r0, [r0]
 	adds r2, r4, #0
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	b .Lov02_020f7b1e
 .Lov02_020f7948:
 	bl func_0200a760
@@ -2859,7 +2859,7 @@ ov02_func_020f7820: @ 0x020f7820
 	ldr r2, [sp, #4]
 	ldr r0, [r0]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	b .Lov02_020f7b1e
 .Lov02_020f7a76:
 	ldr r1, ov02_data_020f7b40 @ =0x00000808
@@ -2904,7 +2904,7 @@ ov02_func_020f7820: @ 0x020f7820
 	movs r1, #7
 	ldr r0, [r0]
 	adds r2, r4, #0
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	b .Lov02_020f7b1e
 .Lov02_020f7ad4:
 	bl Sound_PlaySelect1
@@ -2919,7 +2919,7 @@ ov02_func_020f7820: @ 0x020f7820
 	ldr r2, ov02_data_020f7b74 @ =0x021010cc
 	ldr r0, [r0]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	b .Lov02_020f7b1e
 .Lov02_020f7af6:
 	bl Sound_PlaySelect1
@@ -2937,7 +2937,7 @@ ov02_func_020f7820: @ 0x020f7820
 	str r2, [r5, #8]
 	ldr r0, [r0]
 	movs r1, #5
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 .Lov02_020f7b1e:
 	add sp, #0x1fc
 	add sp, #0x1fc
@@ -3021,7 +3021,7 @@ ov02_func_020f7ba4: @ 0x020f7ba4
 	ldr r0, ov02_data_020f7bf4 @ =0x02100fe4
 	movs r2, #0
 	ldr r0, [r0]
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	ldr r0, ov02_data_020f7bf4 @ =0x02100fe4
 	movs r1, #0
 	ldr r0, [r0]
@@ -3114,7 +3114,7 @@ ov02_func_020f7bf8: @ 0x020f7bf8
 	movs r1, #0xa
 	ldr r0, [r0]
 	adds r2, r4, #0
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	b .Lov02_020f7cec
 .Lov02_020f7c88:
 	ldr r0, [r4, #8]
@@ -3154,7 +3154,7 @@ ov02_func_020f7bf8: @ 0x020f7bf8
 	movs r1, #0xa
 	ldr r0, [r0]
 	adds r2, r5, #0
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	b .Lov02_020f7cec
 .Lov02_020f7cdc:
 	bl func_02040908
@@ -3162,7 +3162,7 @@ ov02_func_020f7bf8: @ 0x020f7bf8
 	ldr r2, ov02_data_020f7d1c @ =0x021010a4
 	ldr r0, [r0]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 .Lov02_020f7cec:
 	add sp, #0x1fc
 	add sp, #0x1fc
@@ -3209,7 +3209,7 @@ ov02_func_020f7d28: @ 0x020f7d28
 	ldr r0, ov02_data_020f7d5c @ =0x02100fe4
 	movs r2, #0
 	ldr r0, [r0]
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	ldr r0, ov02_data_020f7d5c @ =0x02100fe4
 	movs r1, #0
 	ldr r0, [r0]
@@ -3298,7 +3298,7 @@ ov02_func_020f7d60: @ 0x020f7d60
 	movs r1, #0xa
 	ldr r0, [r0]
 	adds r2, r5, #0
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 .Lov02_020f7dfc:
 	add sp, #0x1fc
 	add sp, #0x1fc
@@ -3344,7 +3344,7 @@ ov02_func_020f7e34: @ 0x020f7e34
 	ldr r0, ov02_data_020f7f08 @ =0x02100fe4
 	movs r2, #0
 	ldr r0, [r0]
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	ldr r0, ov02_data_020f7f08 @ =0x02100fe4
 	movs r1, #4
 	ldr r0, [r0]
@@ -3597,7 +3597,7 @@ ov02_func_020f7f30: @ 0x020f7f30
 	movs r1, #7
 	ldr r0, [r0]
 	adds r2, r4, #0
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	b .Lov02_020f8110
 .Lov02_020f8064:
 	ldr r0, ov02_data_020f811c @ =0x02100fe4
@@ -3631,7 +3631,7 @@ ov02_func_020f7f30: @ 0x020f7f30
 	ldr r2, ov02_data_020f8148 @ =0x02101120
 	ldr r0, [r0]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	b .Lov02_020f8110
 .Lov02_020f80ac:
 	bl Sound_PlaySelect1
@@ -3646,7 +3646,7 @@ ov02_func_020f7f30: @ 0x020f7f30
 	ldr r2, ov02_data_020f814c @ =0x02101160
 	ldr r0, [r0]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	b .Lov02_020f8110
 .Lov02_020f80ce:
 	bl Sound_PlaySelect1
@@ -3676,7 +3676,7 @@ ov02_func_020f7f30: @ 0x020f7f30
 	ldr r2, ov02_data_020f8150 @ =0x02101290
 	ldr r0, [r0]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 .Lov02_020f8110:
 	add sp, #0x1fc
 	add sp, #0x1fc
@@ -3777,7 +3777,7 @@ ov02_func_020f81c0: @ 0x020f81c0
 	ldr r0, ov02_data_020f8380 @ =0x02100fe4
 	movs r2, #0
 	ldr r0, [r0]
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	ldr r0, ov02_data_020f8380 @ =0x02100fe4
 	movs r1, #0xc
 	ldr r0, [r0]
@@ -4005,7 +4005,7 @@ ov02_func_020f83ac: @ 0x020f83ac
 	ldr r0, ov02_data_020f856c @ =0x02100fe4
 	movs r2, #0
 	ldr r0, [r0]
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	ldr r0, ov02_data_020f856c @ =0x02100fe4
 	movs r1, #0xc
 	ldr r0, [r0]
@@ -4630,7 +4630,7 @@ ov02_func_020f8598: @ 0x020f8598
 	ldr r2, [r5, #0x30]
 	ldr r0, [r0]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 .Lov02_020f88f4:
 	ldr r0, ov02_data_020f88f8 @ =0x02100fe4
 	b .Lov02_020f8920
@@ -4705,7 +4705,7 @@ ov02_data_020f891c: @ 0x020f891c
 	ldr r2, ov02_data_020f89a0 @ =0x02101104
 	ldr r0, [r0]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 .Lov02_020f898a:
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
@@ -4784,7 +4784,7 @@ ov02_func_020f8a10: @ 0x020f8a10
 	ldr r0, ov02_data_020f8a80 @ =0x02100fe4
 	movs r2, #0
 	ldr r0, [r0]
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	ldr r0, ov02_data_020f8a80 @ =0x02100fe4
 	movs r1, #6
 	ldr r0, [r0]
@@ -5106,7 +5106,7 @@ ov02_func_020f8a98: @ 0x020f8a98
 	ldr r2, ov02_data_020f8d48 @ =0x021010a4
 	ldr r0, [r0]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	bl Sound_PlayButton3
 	ldr r0, ov02_data_020f8d4c @ =0x027e0bb4
 	ldr r1, ov02_data_020f8d50 @ =0x0000012d
@@ -5274,7 +5274,7 @@ ov02_func_020f8df4: @ 0x020f8df4
 	ldr r0, ov02_data_020f8fc4 @ =0x02100fe4
 	movs r2, #0
 	ldr r0, [r0]
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	ldr r0, ov02_data_020f8fc4 @ =0x02100fe4
 	movs r1, #0xc
 	ldr r0, [r0]
@@ -5889,7 +5889,7 @@ ov02_func_020f8ff0: @ 0x020f8ff0
 	ldr r2, [r5, #0x30]
 	ldr r0, [r0]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 .Lov02_020f933c:
 	ldr r0, ov02_data_020f9350 @ =0x02100fe4
 	ldr r0, [r0]
@@ -6009,7 +6009,7 @@ ov02_func_020f9408: @ 0x020f9408
 	ldr r0, ov02_data_020f94a8 @ =0x02100fe4
 	movs r2, #0
 	ldr r0, [r0]
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	ldr r0, ov02_data_020f94a8 @ =0x02100fe4
 	movs r1, #3
 	ldr r0, [r0]
@@ -6115,7 +6115,7 @@ ov02_func_020f94c4: @ 0x020f94c4
 	ldr r2, [r4, #0xc]
 	ldr r0, [r0]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	pop {r4, pc}
 .Lov02_020f9500:
 	ldr r0, ov02_data_020f9584 @ =0x02100fe4
@@ -6144,7 +6144,7 @@ ov02_func_020f94c4: @ 0x020f94c4
 	ldr r2, ov02_data_020f958c @ =0x021011a0
 	ldr r0, [r0]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	pop {r4, pc}
 .Lov02_020f953e:
 	bl Sound_PlaySelect1
@@ -6159,7 +6159,7 @@ ov02_func_020f94c4: @ 0x020f94c4
 	ldr r2, ov02_data_020f9590 @ =0x021011fc
 	ldr r0, [r0]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	pop {r4, pc}
 .Lov02_020f9560:
 	bl Sound_PlaySelect1
@@ -6174,7 +6174,7 @@ ov02_func_020f94c4: @ 0x020f94c4
 	ldr r2, ov02_data_020f9594 @ =0x02101290
 	ldr r0, [r0]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov02_data_020f9584: @ 0x020f9584
@@ -6241,7 +6241,7 @@ ov02_func_020f95b8: @ 0x020f95b8
 	movs r1, #9
 	ldr r0, [r0]
 	adds r2, r4, #0
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	movs r0, #1
 	b .Lov02_020f96d6
 .Lov02_020f9608:
@@ -6252,7 +6252,7 @@ ov02_func_020f95b8: @ 0x020f95b8
 	ldr r0, ov02_data_020f96e8 @ =0x02100fe4
 	movs r2, #0
 	ldr r0, [r0]
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	ldr r0, ov02_data_020f96e8 @ =0x02100fe4
 	movs r1, #0xb
 	ldr r0, [r0]
@@ -6384,7 +6384,7 @@ ov02_func_020f96fc: @ 0x020f96fc
 	ldr r2, [r4, #8]
 	ldr r0, [r0]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	ldr r0, ov02_data_020f9748 @ =0x02100fe4
 	movs r1, #0
 	mvns r1, r1
@@ -6447,7 +6447,7 @@ ov02_func_020f9798: @ 0x020f9798
 	ldr r0, ov02_data_020f986c @ =0x02100fe4
 	movs r2, #0
 	ldr r0, [r0]
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	ldr r0, ov02_data_020f986c @ =0x02100fe4
 	movs r1, #7
 	ldr r0, [r0]
@@ -6947,7 +6947,7 @@ ov02_func_020f9888: @ 0x020f9888
 	ldr r0, ov02_data_020f9bb0 @ =0x02100fe4
 	movs r1, #7
 	ldr r0, [r0]
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	bl Sound_PlaySelect1
 	b .Lov02_020f9c2e
 .Lov02_020f9b9e:
@@ -7075,7 +7075,7 @@ ov02_data_020f9bfc: @ 0x020f9bfc
 	ldr r2, [r5, #8]
 	ldr r0, [r0]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 .Lov02_020f9ca4:
 	adds r0, r5, #0
 	adds r0, #0x6c
@@ -7368,7 +7368,7 @@ ov02_func_020f9ed8: @ 0x020f9ed8
 	ldr r0, ov02_data_020f9f44 @ =0x02100fe4
 	movs r2, #0
 	ldr r0, [r0]
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	ldr r0, ov02_data_020f9f44 @ =0x02100fe4
 	movs r1, #8
 	ldr r0, [r0]
@@ -7583,7 +7583,7 @@ ov02_func_020f9f54: @ 0x020f9f54
 	ldr r0, ov02_data_020fa0e8 @ =0x02100fe4
 	movs r1, #7
 	ldr r0, [r0]
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 .Lov02_020fa0ba:
 	ldr r0, ov02_data_020fa0e8 @ =0x02100fe4
 	ldr r0, [r0]
@@ -7602,7 +7602,7 @@ ov02_func_020f9f54: @ 0x020f9f54
 	ldr r2, ov02_data_020fa114 @ =0x021010dc
 	ldr r0, [r0]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 .Lov02_020fa0e6:
 	pop {r3, r4, r5, r6, r7, pc}
 ov02_data_020fa0e8: @ 0x020fa0e8
@@ -7910,7 +7910,7 @@ ov02_func_020fa1c8: @ 0x020fa1c8
 	movs r1, #0xa
 	ldr r0, [r0]
 	adds r2, r6, #0
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 .Lov02_020fa352:
 	ldr r0, ov02_data_020fa38c @ =0x02100fe4
 	ldr r0, [r0]
@@ -7931,7 +7931,7 @@ ov02_func_020fa1c8: @ 0x020fa1c8
 	ldr r2, ov02_data_020fa3c0 @ =0x021011fc
 	ldr r0, [r0]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 .Lov02_020fa384:
 	add sp, #0x1fc
 	add sp, #0x1fc

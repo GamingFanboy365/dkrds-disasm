@@ -2003,7 +2003,7 @@ func_02025038: @ 0x02025038
 	adds r2, r1, #0
 	ldr r0, [r0]
 	adds r3, r1, #0
-	blx func_02041900
+	blx Fader_SetTarget
 	movs r0, #0x19
 	movs r1, #0
 	lsls r0, r0, #4
@@ -2168,7 +2168,7 @@ func_02025164: @ 0x02025164
 	ldr r0, [r0]
 	ldr r2, [r6, r2]
 	adds r3, r1, #0
-	blx func_02041900
+	blx Fader_SetTarget
 	movs r0, #0x19
 	movs r1, #1
 	lsls r0, r0, #4
@@ -7028,7 +7028,7 @@ func_020277e0: @ 0x020277e0
 	ldr r0, [r0]
 	movs r2, #0
 	adds r3, r1, #0
-	blx func_02041900
+	blx Fader_SetTarget
 	pop {r3, pc}
 data_02027824: @ 0x02027824
 	.word 0x027e0be0

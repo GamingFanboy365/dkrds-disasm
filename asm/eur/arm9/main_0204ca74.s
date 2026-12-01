@@ -4850,7 +4850,7 @@ func_0204eec0: @ 0x0204eec0
 .L0204ef8c:
 	adds r0, r4, #0
 	movs r1, #0
-	blx func_02041b70
+	blx Fader_FadeInSub
 .L0204ef94:
 	movs r0, #0x67
 	lsls r0, r0, #2
@@ -5309,7 +5309,7 @@ func_0204f2bc: @ 0x0204f2bc
 	beq .L0204f2de
 	adds r0, r4, #0
 	movs r1, #0
-	blx func_02041bb4
+	blx Fader_FadeOutSub
 .L0204f2de:
 	movs r0, #0x61
 	lsls r0, r0, #2

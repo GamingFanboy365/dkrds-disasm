@@ -1565,12 +1565,12 @@ ov02_func_020f309c: @ 0x020f309c
 	strh r0, [r5, #0x1e]
 	adds r0, r5, #0
 	movs r1, #0
-	blx func_020416b8
+	blx Fader_FadeInSub
 	movs r0, #0xcd
 	strh r0, [r5, #0x1e]
 	adds r0, r5, #0
 	movs r1, #0
-	blx func_02041748
+	blx Fader_FadeInMain
 	movs r1, #0xf1
 	lsls r1, r1, #2
 	ldr r0, ov02_data_020f3394 @ =0x027e0c48
@@ -5160,12 +5160,12 @@ ov02_func_020f4c04: @ 0x020f4c04
 	strh r0, [r5, #0x1e]
 	adds r0, r5, #0
 	movs r1, #0
-	blx func_020416fc
+	blx Fader_FadeOutSub
 	movs r0, #0xcd
 	strh r0, [r5, #0x1e]
 	adds r0, r5, #0
 	movs r1, #0
-	blx func_0204178c
+	blx Fader_FadeOutMain
 	ldr r1, ov02_data_020f4d18 @ =0x00000dd4
 	movs r2, #0
 	strb r2, [r5, r1]
@@ -5326,24 +5326,24 @@ ov02_func_020f4d38: @ 0x020f4d38
 	adds r0, r4, #0
 	adds r2, r5, #0
 	adds r3, r1, #0
-	blx func_020415bc
+	blx Fader_SetBrightness
 	movs r1, #1
 	adds r2, r1, #0
 	adds r0, r4, #0
 	subs r2, #0x11
 	adds r3, r1, #0
-	blx func_02041448
+	blx Fader_SetTarget
 	movs r1, #0
 	adds r0, r4, #0
 	adds r2, r1, #0
 	movs r3, #1
-	blx func_020415bc
+	blx Fader_SetBrightness
 	movs r1, #0
 	adds r2, r1, #0
 	adds r0, r4, #0
 	subs r2, #0x10
 	movs r3, #1
-	blx func_02041448
+	blx Fader_SetTarget
 	ldr r0, ov02_data_020f4f34 @ =0x00000dd4
 	movs r1, #0
 	strb r1, [r4, r0]

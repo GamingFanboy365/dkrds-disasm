@@ -1885,7 +1885,7 @@ ov07_func_021062e4: @ 0x021062e4
 	ldr r1, ov07_data_02106328 @ =0x0000019a
 	strh r1, [r4, #0x1e]
 	movs r1, #0
-	blx func_020416fc
+	blx Fader_FadeOutSub
 .Lov07_021062fc:
 	bl func_02055d8c
 	cmp r0, #0
@@ -4669,7 +4669,7 @@ ov07_func_0210790c: @ 0x0210790c
 	beq .Lov07_02107926
 	adds r0, r4, #0
 	movs r1, #0
-	blx func_020416fc
+	blx Fader_FadeOutSub
 .Lov07_02107926:
 	adds r0, r4, #0
 	blx func_020414b8

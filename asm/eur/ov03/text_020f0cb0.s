@@ -1830,7 +1830,7 @@ ov03_func_020f1a2c: @ 0x020f1a2c
 	ldr r0, [r0]
 	strh r1, [r0, #0x1e]
 	movs r1, #1
-	blx func_02041c00
+	blx Fader_FadeInMain
 	movs r0, #0x73
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]

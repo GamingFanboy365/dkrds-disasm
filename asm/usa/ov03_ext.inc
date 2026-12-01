@@ -434,20 +434,20 @@
 	.type func_02041390, %function
 	.set func_020413f8, 0x020413f8
 	.type func_020413f8, %function
-	.set func_02041448, 0x02041448
-	.type func_02041448, %function
+	.set Fader_SetTarget, 0x02041448
+	.type Fader_SetTarget, %function
 	.set func_02041494, 0x02041494
 	.type func_02041494, %function
 	.set func_020414b8, 0x020414b8
 	.type func_020414b8, %function
-	.set func_020415bc, 0x020415bc
-	.type func_020415bc, %function
+	.set Fader_SetBrightness, 0x020415bc
+	.type Fader_SetBrightness, %function
 	.set func_020416b0, 0x020416b0
 	.type func_020416b0, %function
-	.set func_020416b8, 0x020416b8
-	.type func_020416b8, %function
-	.set func_02041748, 0x02041748
-	.type func_02041748, %function
+	.set Fader_FadeInSub, 0x020416b8
+	.type Fader_FadeInSub, %function
+	.set Fader_FadeInMain, 0x02041748
+	.type Fader_FadeInMain, %function
 	.thumb_set Scene_GetDef, 0x02041849
 	.thumb_set Character_DeclareAssets, 0x0204197d
 	.thumb_set func_02042750, 0x02042751

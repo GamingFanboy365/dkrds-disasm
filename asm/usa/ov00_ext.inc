@@ -658,26 +658,26 @@
 	.type func_02041390, %function
 	.set func_020413f8, 0x020413f8
 	.type func_020413f8, %function
-	.set func_02041448, 0x02041448
-	.type func_02041448, %function
+	.set Fader_SetTarget, 0x02041448
+	.type Fader_SetTarget, %function
 	.set func_02041494, 0x02041494
 	.type func_02041494, %function
 	.set func_020414b8, 0x020414b8
 	.type func_020414b8, %function
-	.set func_020415bc, 0x020415bc
-	.type func_020415bc, %function
+	.set Fader_SetBrightness, 0x020415bc
+	.type Fader_SetBrightness, %function
 	.set func_02041648, 0x02041648
 	.type func_02041648, %function
 	.set func_020416b0, 0x020416b0
 	.type func_020416b0, %function
-	.set func_020416b8, 0x020416b8
-	.type func_020416b8, %function
-	.set func_020416fc, 0x020416fc
-	.type func_020416fc, %function
-	.set func_02041748, 0x02041748
-	.type func_02041748, %function
-	.set func_0204178c, 0x0204178c
-	.type func_0204178c, %function
+	.set Fader_FadeInSub, 0x020416b8
+	.type Fader_FadeInSub, %function
+	.set Fader_FadeOutSub, 0x020416fc
+	.type Fader_FadeOutSub, %function
+	.set Fader_FadeInMain, 0x02041748
+	.type Fader_FadeInMain, %function
+	.set Fader_FadeOutMain, 0x0204178c
+	.type Fader_FadeOutMain, %function
 	.thumb_set Scene_Ctor, 0x020417d5
 	.thumb_set Scene_Dtor, 0x020417f1
 	.thumb_set Scene_GetDef, 0x02041849

@@ -3928,7 +3928,7 @@ func_0204e35c: @ 0x0204e35c
 .L0204e426:
 	adds r0, r4, #0
 	movs r1, #0
-	blx func_020416b8
+	blx Fader_FadeInSub
 .L0204e42e:
 	movs r0, #0x76
 	lsls r0, r0, #2
@@ -4229,7 +4229,7 @@ func_0204e63c: @ 0x0204e63c
 	beq .L0204e65e
 	adds r0, r4, #0
 	movs r1, #0
-	blx func_020416fc
+	blx Fader_FadeOutSub
 .L0204e65e:
 	movs r0, #0x73
 	lsls r0, r0, #2
@@ -7301,7 +7301,7 @@ func_0204fd28: @ 0x0204fd28
 	movs r1, #0
 	ldr r0, [r0]
 	adds r3, r1, #0
-	blx func_020415bc
+	blx Fader_SetBrightness
 	ldr r0, data_0204fe54 @ =0x027e0bc8
 	movs r1, #1
 	ldr r0, [r0]
@@ -7311,7 +7311,7 @@ func_0204fd28: @ 0x0204fd28
 	movs r1, #1
 	ldr r0, [r0]
 	movs r3, #0
-	blx func_020415bc
+	blx Fader_SetBrightness
 	adds r0, r5, #0
 	adds r0, #0x8c
 	ldrb r0, [r0]
@@ -7790,7 +7790,7 @@ func_020500c0: @ 0x020500c0
 	ldr r0, [r0]
 	subs r2, #0xa
 	adds r3, r1, #0
-	blx func_02041448
+	blx Fader_SetTarget
 	b .L0205015a
 .L02050150:
 	ldr r0, data_020501b8 @ =0x027e0bc8
@@ -7809,7 +7809,7 @@ func_020500c0: @ 0x020500c0
 	ldr r0, [r0]
 	subs r2, #0xb
 	movs r3, #0
-	blx func_02041448
+	blx Fader_SetTarget
 	b .L02050180
 .L02050176:
 	ldr r0, data_020501b8 @ =0x027e0bc8
@@ -7866,14 +7866,14 @@ func_020501c8: @ 0x020501c8
 	ldrsh r2, [r4, r2]
 	ldr r0, [r0]
 	adds r3, r1, #0
-	blx func_02041448
+	blx Fader_SetTarget
 	ldr r0, data_020504e4 @ =0x027e0bc8
 	movs r2, #0xbe
 	ldrsh r2, [r4, r2]
 	ldr r0, [r0]
 	movs r1, #1
 	movs r3, #0
-	blx func_02041448
+	blx Fader_SetTarget
 .L020501f6:
 	ldr r0, data_020504e4 @ =0x027e0bc8
 	ldr r0, [r0]
@@ -7903,14 +7903,14 @@ func_020501c8: @ 0x020501c8
 	ldr r0, [r0]
 	movs r1, #0
 	movs r3, #1
-	blx func_02041448
+	blx Fader_SetTarget
 	ldr r0, data_020504e4 @ =0x027e0bc8
 	movs r2, #0xc2
 	movs r1, #1
 	ldrsh r2, [r4, r2]
 	ldr r0, [r0]
 	adds r3, r1, #0
-	blx func_02041448
+	blx Fader_SetTarget
 	b .L0205046c
 .L02050248:
 	ldr r0, data_020504e8 @ =0x027e0bcc

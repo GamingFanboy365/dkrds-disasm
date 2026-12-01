@@ -119,10 +119,10 @@
 	.type func_02041970, %function
 	.set func_02041b68, 0x02041b68
 	.type func_02041b68, %function
-	.set func_02041b70, 0x02041b70
-	.type func_02041b70, %function
-	.set func_02041bb4, 0x02041bb4
-	.type func_02041bb4, %function
+	.set Fader_FadeInSub, 0x02041b70
+	.type Fader_FadeInSub, %function
+	.set Fader_FadeOutSub, 0x02041bb4
+	.type Fader_FadeOutSub, %function
 	.thumb_set Scene_Ctor, 0x02041c8d
 	.thumb_set Scene_Dtor, 0x02041ca9
 	.thumb_set func_02043840, 0x02043841

@@ -47,7 +47,7 @@ ov02_func_020fa488: @ 0x020fa488
 	movs r1, #9
 	ldr r0, [r0]
 	adds r2, r4, #0
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	b .Lov02_020fa51c
 .Lov02_020fa4e8:
 	movs r0, #0x41
@@ -72,7 +72,7 @@ ov02_func_020fa488: @ 0x020fa488
 	movs r1, #0xb
 	ldr r0, [r0]
 	adds r2, r4, #0
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 .Lov02_020fa51c:
 	movs r0, #0
 	b .Lov02_020fac24
@@ -133,7 +133,7 @@ ov02_func_020fa488: @ 0x020fa488
 	ldr r0, ov02_data_020fa814 @ =0x02100fe4
 	movs r2, #0
 	ldr r0, [r0]
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	ldr r0, ov02_data_020fa814 @ =0x02100fe4
 	movs r1, #9
 	ldr r0, [r0]
@@ -3628,7 +3628,7 @@ ov02_data_020fbee0: @ 0x020fbee0
 	movs r1, #7
 	ldr r0, [r0]
 	adds r2, r4, #0
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	b .Lov02_020fc24a
 .Lov02_020fc208:
 	ldr r0, ov02_data_020fc254 @ =0x02100fe4
@@ -3651,14 +3651,14 @@ ov02_data_020fbee0: @ 0x020fbee0
 	ldr r2, ov02_data_020fc28c @ =0x021010a4
 	ldr r0, [r0]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	b .Lov02_020fc24a
 .Lov02_020fc23e:
 	ldr r0, ov02_data_020fc254 @ =0x02100fe4
 	ldr r2, ov02_data_020fc290 @ =0x021010cc
 	ldr r0, [r0]
 	movs r1, #7
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 .Lov02_020fc24a:
 	add sp, #0x15c
 	pop {r4, r5, r6, r7, pc}
@@ -3711,7 +3711,7 @@ ov02_func_020fc298: @ 0x020fc298
 	movs r1, #0xa
 	ldr r0, [r0]
 	movs r2, #0
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	movs r0, #1
 	pop {r3, pc}
 ov02_data_020fc2ac: @ 0x020fc2ac
@@ -3822,7 +3822,7 @@ ov02_func_020fc2b0: @ 0x020fc2b0
 	ldr r2, [r6, #8]
 	ldr r0, [r0]
 	movs r1, #0xa
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 ov02_data_020fc384: @ 0x020fc384
@@ -3906,7 +3906,7 @@ ov02_func_020fc400: @ 0x020fc400
 	movs r1, #0xa
 	ldr r0, [r0]
 	movs r2, #0
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	ldr r0, [r5, #0xc]
 	bl func_0200a9ac
 	ldr r1, [r5, #0xc]
@@ -3971,7 +3971,7 @@ ov02_func_020fc464: @ 0x020fc464
 	ldr r2, [r4, #8]
 	ldr r0, [r0]
 	movs r1, #9
-	bl ov02_func_020f157c
+	bl FrontEndPage_SetTransition
 	movs r0, #0
 	str r0, [r4, #8]
 .Lov02_020fc498:

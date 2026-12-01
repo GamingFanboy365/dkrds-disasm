@@ -6264,7 +6264,7 @@ ov00_func_020e9220: @ 0x020e9220
 	ldrsh r2, [r4, r2]
 	ldr r0, [r0]
 	adds r3, r1, #0
-	blx func_020415bc
+	blx Fader_SetBrightness
 	movs r0, #0x5e
 	ldrsh r3, [r4, r0]
 	movs r0, #0

@@ -7,3 +7,5 @@
 0x020f086c FrontEndPage_Ctor      # base page, vtable 0x02100258
 0x020f0c38 FrontEndPage_SetTextById # (page, text id or -1, a, b) -> Text_Get + FrontEndPage_SetText
 0x020f0c70 FrontEndPage_SetText   # double-buffered: alternates between two text objects (+0x24/+0x28, index +0x40)
+0x020f157c FrontEndPage_SetTransition # (page, type, arg): resets the transition timers, then FrontEndPage_StartTransition
+0x020f1598 FrontEndPage_StartTransition # switch on type (+0x4918): screen fades via Fader_*, etc.

@@ -1752,7 +1752,7 @@ ov02_func_020f1afc: @ 0x020f1afc
 	bl Sound_PlayButton3
 	adds r0, r5, #0
 	movs r1, #0
-	blx func_02041bb4
+	blx Fader_FadeOutSub
 	movs r0, #0xf1
 	movs r1, #3
 	lsls r0, r0, #2
@@ -6896,7 +6896,7 @@ ov02_func_020f4324: @ 0x020f4324
 .Lov02_020f4356:
 	adds r0, r4, #0
 	movs r1, #0xa
-	bl ov02_func_020f43dc
+	bl FrontEndPage_SetTransition
 .Lov02_020f435e:
 	adds r0, r4, #0
 	bl ov02_func_020f4518
@@ -6946,7 +6946,7 @@ ov02_func_020f43a4: @ 0x020f43a4
 	str r5, [r0, r4]
 	adds3 r3, r3, 4
 	str r2, [r0, r3]
-	bl ov02_func_020f43f8
+	bl FrontEndPage_StartTransition
 	pop {r3, r4, r5, pc}
 ov02_data_020f43bc: @ 0x020f43bc
 	.word 0x0000490c
@@ -6961,14 +6961,14 @@ ov02_func_020f43c0: @ 0x020f43c0
 	str r5, [r0, r3]
 	adds r4, #8
 	str r2, [r0, r4]
-	bl ov02_func_020f43f8
+	bl FrontEndPage_StartTransition
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 ov02_data_020f43d8: @ 0x020f43d8
 	.word 0x0000490c
 
-	thumb_func_start ov02_func_020f43dc
-ov02_func_020f43dc: @ 0x020f43dc
+	thumb_func_start FrontEndPage_SetTransition
+FrontEndPage_SetTransition: @ 0x020f43dc
 	push {r3, r4, r5, lr}
 	ldr r4, ov02_data_020f43f4 @ =0x00004914
 	movs r5, #0
@@ -6977,14 +6977,14 @@ ov02_func_020f43dc: @ 0x020f43dc
 	str r5, [r0, r3]
 	subs r4, #8
 	str r2, [r0, r4]
-	bl ov02_func_020f43f8
+	bl FrontEndPage_StartTransition
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 ov02_data_020f43f4: @ 0x020f43f4
 	.word 0x00004914
 
-	thumb_func_start ov02_func_020f43f8
-ov02_func_020f43f8: @ 0x020f43f8
+	thumb_func_start FrontEndPage_StartTransition
+FrontEndPage_StartTransition: @ 0x020f43f8
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7042,12 +7042,12 @@ ov02_func_020f43f8: @ 0x020f43f8
 	movs r1, #0xcd
 	strh r1, [r0, #0x1e]
 	movs r1, #0
-	blx func_02041c44
+	blx Fader_FadeOutMain
 	ldr r0, [r4, #0xc]
 	movs r1, #0xcd
 	strh r1, [r0, #0x1e]
 	movs r1, #0
-	blx func_02041bb4
+	blx Fader_FadeOutSub
 	add sp, #4
 	pop {r3, r4, pc}
 .Lov02_020f447e:
@@ -7055,12 +7055,12 @@ ov02_func_020f43f8: @ 0x020f43f8
 	movs r1, #0xcd
 	strh r1, [r0, #0x1e]
 	movs r1, #1
-	blx func_02041c00
+	blx Fader_FadeInMain
 	ldr r0, [r4, #0xc]
 	movs r1, #0xcd
 	strh r1, [r0, #0x1e]
 	movs r1, #1
-	blx func_02041b70
+	blx Fader_FadeInSub
 	add sp, #4
 	pop {r3, r4, pc}
 .Lov02_020f449a:
@@ -7068,12 +7068,12 @@ ov02_func_020f43f8: @ 0x020f43f8
 	movs r1, #0xcd
 	strh r1, [r0, #0x1e]
 	movs r1, #1
-	blx func_02041c44
+	blx Fader_FadeOutMain
 	ldr r0, [r4, #0xc]
 	movs r1, #0xcd
 	strh r1, [r0, #0x1e]
 	movs r1, #1
-	blx func_02041bb4
+	blx Fader_FadeOutSub
 .Lov02_020f44b2:
 	add sp, #4
 	pop {r3, r4, pc}
@@ -7189,12 +7189,12 @@ ov02_func_020f4518: @ 0x020f4518
 	movs r1, #0xcd
 	strh r1, [r0, #0x1e]
 	movs r1, #0
-	blx func_02041c00
+	blx Fader_FadeInMain
 	ldr r0, [r4, #0xc]
 	movs r1, #0xcd
 	strh r1, [r0, #0x1e]
 	movs r1, #0
-	blx func_02041b70
+	blx Fader_FadeInSub
 	ldr r0, ov02_data_020f45b4 @ =0x00004920
 	movs r1, #0
 	strb r1, [r4, r0]

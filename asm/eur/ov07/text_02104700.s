@@ -7884,7 +7884,7 @@ ov07_func_02108150: @ 0x02108150
 	ldr r0, ov07_data_021084a8 @ =0x027e0be0
 	movs r1, #0
 	ldr r0, [r0]
-	blx func_02041b70
+	blx Fader_FadeInSub
 	ldr r0, ov07_data_021084a4 @ =0x000005b8
 	ldr r0, [r4, r0]
 	bl func_0205265c

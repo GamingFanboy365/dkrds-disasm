@@ -7,3 +7,6 @@
 0x020f3ab8 FrontEndPage_SetText
 0x020f5ad0 FrontEnd_CreatePage
 0x020f74ec FrontEnd_SetState
+# propagated from usa ov02 by fingerprint
+0x020f43dc FrontEndPage_SetTransition
+0x020f43f8 FrontEndPage_StartTransition
