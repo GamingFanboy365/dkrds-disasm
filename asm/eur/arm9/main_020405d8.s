@@ -2139,7 +2139,7 @@ func_02041494: @ 0x02041494
 	bne .L020414d8
 	ldr r0, data_020414f4 @ =0x00000cc7
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	ldr r0, data_020414f8 @ =0x027e0bb4
 	movs r2, #0
@@ -2184,7 +2184,7 @@ func_020414fc: @ 0x020414fc
 	ldr r0, data_0204151c @ =0x00000cc7
 	movs r1, #0
 	adds r4, r2, #0
-	bl func_020160d8
+	bl Text_Get
 	movs r1, #0
 	bl func_0201629c
 	asrs r0, r0, #1

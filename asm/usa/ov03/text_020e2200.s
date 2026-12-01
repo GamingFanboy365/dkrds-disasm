@@ -2558,7 +2558,7 @@ ov03_func_020e35b8: @ 0x020e35b8
 	adds r5, r0, #0
 	ldr r0, ov03_data_020e36dc @ =0x00000fbf
 	movs r1, #0
-	bl func_02015e64
+	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r5, #0
 	bl func_020574d0

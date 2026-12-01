@@ -4443,8 +4443,8 @@ data_020160d0: @ 0x020160d0
 data_020160d4: @ 0x020160d4
 	.word 0x040002a0
 
-	thumb_func_start func_020160d8
-func_020160d8: @ 0x020160d8
+	thumb_func_start Text_Get
+Text_Get: @ 0x020160d8
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r7, r1, #0
@@ -4465,7 +4465,7 @@ func_020160d8: @ 0x020160d8
 	lsls r2, r1, #2
 	adds r6, r0, r2
 	adds r2, r5, #0
-	blx func_02010418
+	blx BSearch32
 	cmp r0, #0
 	bge .L02016118
 	cmp r7, #0

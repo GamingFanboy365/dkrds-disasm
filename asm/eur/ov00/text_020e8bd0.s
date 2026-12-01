@@ -6298,7 +6298,7 @@ ov00_func_020ebbac: @ 0x020ebbac
 	str r0, [r4, #0x24]
 	ldr r0, ov00_data_020ebcb4 @ =0x000014a9
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	movs r3, #0
 	adds r1, r0, #0
 	str r3, [sp]

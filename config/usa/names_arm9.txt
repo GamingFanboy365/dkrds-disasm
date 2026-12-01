@@ -391,3 +391,7 @@
 0x020704f8 GX_ResetBankForTexPltt
 0x0206fc40 GXS_SetGraphicsMode
 0x02017b90 Vram_AssignBanks       # (use 0-8: tex, texPltt, BG, subBG, OBJ, subOBJ, LCDC, OBJExtPltt, subOBJExtPltt; banks)
+# batch: text
+0x02015e64 Text_Get               # (id, null_if_missing) -> UTF-16 string from the current language's table (assets 0x30A-0x30F)
+0x02010424 BSearch32              # (sorted u32 array, count, key) -> index or -2
+0x02040b3c Save_Deserialize       # checks version 0x30DC8, restores language (first field) and two settings blocks

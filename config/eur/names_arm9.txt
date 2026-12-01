@@ -350,3 +350,6 @@
 0x02071af4 GX_SetBankForSubBGExtPltt
 0x02071b44 GX_SetBankForSubOBJExtPltt
 0x02071b98 GX_ResetBankFor_
+# propagated from usa arm9 by fingerprint
+0x02010418 BSearch32
+0x020160d8 Text_Get

@@ -3029,7 +3029,7 @@ AssetDeps_Contains: @ 0x0200d890
 	beq .L0200d8c0
 	ldr r1, [r4, #0xc]
 	adds r2, r3, #0
-	blx func_02010418
+	blx BSearch32
 	adds r1, r0, #0
 	b .L0200d8c0
 .L0200d8b0:
@@ -3038,7 +3038,7 @@ AssetDeps_Contains: @ 0x0200d890
 	beq .L0200d8c0
 	ldr r1, [r4, #0x10]
 	adds r2, r3, #0
-	blx func_02010418
+	blx BSearch32
 	adds r1, r0, #0
 .L0200d8c0:
 	cmp r1, #0
@@ -4306,7 +4306,7 @@ func_0200e1bc: @ 0x0200e1bc
 	ldr r0, [r0, #4]
 	adds r2, r7, #0
 	adds r0, #0x3c
-	blx func_02010418
+	blx BSearch32
 	cmp r0, #0
 	blt .L0200e1f0
 	ldr r1, data_0200e258 @ =0x020b0340
@@ -4416,7 +4416,7 @@ func_0200e29c: @ 0x0200e29c
 	beq .L0200e2c0
 	ldr r0, [r0, #4]
 	movs r1, #0xf
-	blx func_02010418
+	blx BSearch32
 	cmp r0, #0
 	blt .L0200e2c0
 	ldr r1, data_0200e2c4 @ =0x020b0340

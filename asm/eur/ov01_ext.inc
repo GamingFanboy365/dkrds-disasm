@@ -224,7 +224,7 @@
 	.thumb_set func_020157c4, 0x020157c5
 	.thumb_set func_02015830, 0x02015831
 	.thumb_set func_02015fb4, 0x02015fb5
-	.thumb_set func_020160d8, 0x020160d9
+	.thumb_set Text_Get, 0x020160d9
 	.thumb_set func_0201629c, 0x0201629d
 	.thumb_set func_020165a8, 0x020165a9
 	.thumb_set func_0201698c, 0x0201698d

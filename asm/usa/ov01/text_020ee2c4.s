@@ -289,7 +289,7 @@ ov01_func_020ee44c: @ 0x020ee44c
 	adds r4, r0, #0
 	ldr r0, ov01_data_020ee518 @ =0x00000fbf
 	movs r1, #0
-	bl func_02015e64
+	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_020574d0

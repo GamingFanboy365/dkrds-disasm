@@ -942,7 +942,7 @@ func_0200161c: @ 0x0200161c
 	bl func_0200d304
 	ldr r0, data_0200172c @ =0x000010d5
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	movs r0, #0xc
 	str r0, [sp]

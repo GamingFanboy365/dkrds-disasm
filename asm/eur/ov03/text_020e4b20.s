@@ -2513,7 +2513,7 @@ ov03_func_020e5e60: @ 0x020e5e60
 	str r0, [r5, #0x64]
 	ldr r0, ov03_data_020e6020 @ =0x00000fbf
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	movs r1, #2
 	bl func_0201629c
 	adds r6, r0, #0
@@ -2552,7 +2552,7 @@ ov03_func_020e5e60: @ 0x020e5e60
 	adds r7, r0, #0
 	ldr r0, ov03_data_020e6020 @ =0x00000fbf
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r7, #0
 	bl func_02058638

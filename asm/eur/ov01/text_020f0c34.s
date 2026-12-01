@@ -394,7 +394,7 @@ ov01_func_020f0ebc: @ 0x020f0ebc
 	bl func_02056f44
 	ldr r0, ov01_data_020f0fa8 @ =0x00000fbf
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	movs r1, #2
 	bl func_0201629c
 	adds r5, r0, #0
@@ -424,7 +424,7 @@ ov01_func_020f0ebc: @ 0x020f0ebc
 	adds r4, r0, #0
 	ldr r0, ov01_data_020f0fa8 @ =0x00000fbf
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_02058638

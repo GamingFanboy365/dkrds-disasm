@@ -46,7 +46,7 @@
 	.thumb_set func_02015cb4, 0x02015cb5
 	.thumb_set func_02015cf0, 0x02015cf1
 	.thumb_set func_02015d40, 0x02015d41
-	.thumb_set func_02015e64, 0x02015e65
+	.thumb_set Text_Get, 0x02015e65
 	.thumb_set func_02016028, 0x02016029
 	.thumb_set func_020172a8, 0x020172a9
 	.thumb_set func_020172b4, 0x020172b5

@@ -403,8 +403,8 @@ func_020103f8: @ 0x020103f8
 	sub r0, r4, r0
 	pop {r4, pc}
 
-	arm_func_start func_02010418
-func_02010418: @ 0x02010418
+	arm_func_start BSearch32
+BSearch32: @ 0x02010418
 	push {r4, r5}
 	mov r4, r0
 	mov r3, #0

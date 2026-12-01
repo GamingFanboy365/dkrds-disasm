@@ -626,7 +626,7 @@ ov02_func_020fd29c: @ 0x020fd29c
 .Lov02_020fd428:
 	ldr r0, ov02_data_020fd4dc @ =0x00000cc5
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	add r1, sp, #4
 	bl func_02015f28
 	bl Sound_PlaySelect1
@@ -841,7 +841,7 @@ ov02_func_020fd5b4: @ 0x020fd5b4
 	beq .Lov02_020fd606
 	ldr r0, ov02_data_020fd920 @ =0x00001145
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	ldr r1, ov02_data_020fd924 @ =0x02103d28
 	movs r2, #0
 	str r1, [r4]
@@ -866,7 +866,7 @@ ov02_func_020fd5b4: @ 0x020fd5b4
 	beq .Lov02_020fd63c
 	ldr r0, ov02_data_020fd920 @ =0x00001145
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	ldr r1, ov02_data_020fd924 @ =0x02103d28
 	movs r2, #0
 	str r1, [r4]
@@ -988,7 +988,7 @@ ov02_func_020fd5b4: @ 0x020fd5b4
 	str r0, [r5, #0x58]
 	ldr r0, ov02_data_020fd940 @ =0x00000f63
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	ldr r0, [r5, #0x58]
 	movs r2, #2
@@ -1009,7 +1009,7 @@ ov02_func_020fd5b4: @ 0x020fd5b4
 	str r0, [r5, #0x64]
 	ldr r0, ov02_data_020fd944 @ =0x0000113a
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	ldr r0, [r5, #0x64]
 	movs r2, #2
@@ -1030,7 +1030,7 @@ ov02_func_020fd5b4: @ 0x020fd5b4
 	str r0, [r5, #0x68]
 	ldr r0, ov02_data_020fd948 @ =0x0000113b
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	ldr r0, [r5, #0x68]
 	movs r2, #2
@@ -1052,7 +1052,7 @@ ov02_func_020fd5b4: @ 0x020fd5b4
 	str r0, [r1]
 	ldr r0, ov02_data_020fd94c @ =0x0000113c
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xa8
@@ -1092,7 +1092,7 @@ ov02_func_020fd5b4: @ 0x020fd5b4
 	lsls r1, r4, #1
 	ldrsh r0, [r0, r1]
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	ldr r0, [r6, #0x6c]
 	movs r2, #2
@@ -1438,7 +1438,7 @@ ov02_data_020fd954: @ 0x020fd954
 	ldr r0, ov02_data_020fdd38 @ =0x02101e5a
 	ldrsh r0, [r0, r1]
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	ldr r0, [r4, #0x30]
 	movs r2, #2
@@ -1875,7 +1875,7 @@ ov02_func_020fddcc: @ 0x020fddcc
 	ldr r0, ov02_data_020fe140 @ =0x02101e5a
 	ldrsh r0, [r0, r1]
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	ldr r0, [r4, #0x30]
 	movs r2, #2
@@ -4406,7 +4406,7 @@ ov02_data_020ff194: @ 0x020ff194
 	str r0, [r1]
 	ldr r0, ov02_data_020ff53c @ =0x0000113c
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xa8
@@ -4545,7 +4545,7 @@ ov02_data_020ff194: @ 0x020ff194
 	str r0, [r1]
 	ldr r0, ov02_data_020ff548 @ =0x00000f8a
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xa8
@@ -4710,7 +4710,7 @@ ov02_data_020ff554: @ 0x020ff554
 .Lov02_020ff570:
 	ldr r0, ov02_data_020ff5f4 @ =0x0000117b
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	ldr r1, ov02_data_020ff5f8 @ =0x02103be8
 	ldr r2, ov02_data_020ff5fc @ =0x00000418
 	str r1, [r4]
@@ -6436,7 +6436,7 @@ ov02_data_021006c0: @ 0x021006c0
 	adds r0, r2, r3
 	ldrsh r0, [r1, r0]
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	ldr r0, ov02_data_0210085c @ =0x0000051c
 	movs r3, #0
@@ -6459,7 +6459,7 @@ ov02_data_021006c0: @ 0x021006c0
 	adds r0, r2, r3
 	ldrsh r0, [r1, r0]
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	movs r0, #0x52
 	lsls r0, r0, #4

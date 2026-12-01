@@ -5113,7 +5113,7 @@ func_0203ed64: @ 0x0203ed64
 	ldr r0, [r0, r1]
 	bl func_0203e4cc
 	movs r1, #0
-	bl func_02015e64
+	bl Text_Get
 	movs r1, #0x16
 	ldr r2, data_0203ee3c @ =0x020d0ee0
 	muls r1, r7, r1
@@ -8364,7 +8364,7 @@ func_02040454: @ 0x02040454
 	add r2, sp, #0
 	bl func_0205de4c
 	adds r4, r0, #0
-	bl func_02040b3c
+	bl Save_Deserialize
 	ldr r1, data_020404ac @ =0x020d2418
 	strb r0, [r1, #6]
 	adds r0, r4, #0

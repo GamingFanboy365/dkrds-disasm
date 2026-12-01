@@ -271,7 +271,7 @@
 	.thumb_set func_02015f28, 0x02015f29
 	.thumb_set func_02015f64, 0x02015f65
 	.thumb_set func_02015f90, 0x02015f91
-	.thumb_set func_020160d8, 0x020160d9
+	.thumb_set Text_Get, 0x020160d9
 	.thumb_set func_0201629c, 0x0201629d
 	.thumb_set func_020165a8, 0x020165a9
 	.thumb_set func_02016d10, 0x02016d11

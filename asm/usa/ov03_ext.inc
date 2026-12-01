@@ -193,7 +193,7 @@
 	.thumb_set func_02014b4c, 0x02014b4d
 	.thumb_set func_02014c84, 0x02014c85
 	.thumb_set func_02014d08, 0x02014d09
-	.thumb_set func_02015e64, 0x02015e65
+	.thumb_set Text_Get, 0x02015e65
 	.thumb_set func_020162e0, 0x020162e1
 	.thumb_set Texture_Find, 0x02016a79
 	.thumb_set func_02016b88, 0x02016b89

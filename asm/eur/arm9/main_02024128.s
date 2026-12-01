@@ -7055,7 +7055,7 @@ func_02027830: @ 0x02027830
 	movs r0, #0xc2
 	ldrsh r0, [r4, r0]
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	movs r3, #0
 	adds r1, r0, #0
 	str r3, [sp]

@@ -5326,7 +5326,7 @@ func_0203f0d0: @ 0x0203f0d0
 	ldr r0, [r0, r1]
 	bl func_0203e82c
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	movs r1, #0x16
 	ldr r2, data_0203f1a8 @ =0x020d380c
 	muls r1, r7, r1

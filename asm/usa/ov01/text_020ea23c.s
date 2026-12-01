@@ -5600,7 +5600,7 @@ ov01_func_020eccf0: @ 0x020eccf0
 	str r0, [r5, r1]
 	ldr r0, ov01_data_020ecf9c @ =0x0000081f
 	movs r1, #0
-	bl func_02015e64
+	bl Text_Get
 	adds r1, r0, #0
 	ldr r0, ov01_data_020ecf94 @ =0x027e0bb0
 	movs r2, #2
@@ -5613,7 +5613,7 @@ ov01_func_020eccf0: @ 0x020eccf0
 	movs r0, #0x82
 	lsls r0, r0, #4
 	movs r1, #0
-	bl func_02015e64
+	bl Text_Get
 	adds r1, r0, #0
 	ldr r0, ov01_data_020ecf94 @ =0x027e0bb0
 	movs r2, #2

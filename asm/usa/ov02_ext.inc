@@ -240,7 +240,7 @@
 	.thumb_set func_02015cf0, 0x02015cf1
 	.thumb_set func_02015d1c, 0x02015d1d
 	.thumb_set func_02015d40, 0x02015d41
-	.thumb_set func_02015e64, 0x02015e65
+	.thumb_set Text_Get, 0x02015e65
 	.thumb_set func_02015ec4, 0x02015ec5
 	.thumb_set func_02015f58, 0x02015f59
 	.thumb_set func_02016b88, 0x02016b89

@@ -373,7 +373,7 @@ ov02_func_020ecf94: @ 0x020ecf94
 .Lov02_020ecfbc:
 	adds r0, r5, #0
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	movs r3, #0
 	adds r1, r0, #0
 	str r3, [sp]

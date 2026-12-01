@@ -5721,7 +5721,7 @@ ov02_func_020ee058: @ 0x020ee058
 	ldr r1, [r5, #0xc]
 	ldrsh r0, [r1, r0]
 	movs r1, #0
-	bl func_02015e64
+	bl Text_Get
 	adds r1, r0, #0
 	add r0, sp, #8
 	bl func_02015788
@@ -5997,7 +5997,7 @@ ov02_func_020ee254: @ 0x020ee254
 	ldr r0, ov02_data_020ee408 @ =0x000004a8
 	ldrsh r0, [r1, r0]
 	movs r1, #0
-	bl func_02015e64
+	bl Text_Get
 	adds r1, r0, #0
 	add r0, sp, #8
 	bl func_02015788

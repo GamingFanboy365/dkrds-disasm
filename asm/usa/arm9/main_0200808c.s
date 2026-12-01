@@ -4649,7 +4649,7 @@ func_0200a2c8: @ 0x0200a2c8
 	b .L0200a37e
 .L0200a336:
 	movs r1, #0
-	bl func_02015e64
+	bl Text_Get
 	adds r1, r4, #0
 	bl func_02015cb4
 	ldr r0, data_0200a394 @ =0x020d0c48
@@ -4670,14 +4670,14 @@ func_0200a2c8: @ 0x0200a2c8
 	ldr r0, data_0200a3a4 @ =0x00000c9a
 .L0200a362:
 	movs r1, #0
-	bl func_02015e64
+	bl Text_Get
 	adds r1, r4, #0
 	adds r2, r5, #0
 	bl func_02015cf0
 	b .L0200a37e
 .L0200a372:
 	movs r1, #0
-	bl func_02015e64
+	bl Text_Get
 	adds r1, r4, #0
 	bl func_02015cb4
 .L0200a37e:
@@ -4964,7 +4964,7 @@ func_0200a3a8: @ 0x0200a3a8
 	bl func_02015cf0
 	ldr r0, data_0200a648 @ =0x00000cc9
 	movs r1, #0
-	bl func_02015e64
+	bl Text_Get
 	adds r1, r5, #0
 	adds r2, r4, #0
 	bl func_02015cf0

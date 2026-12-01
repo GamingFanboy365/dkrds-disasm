@@ -34,7 +34,7 @@ func_0204ca74: @ 0x0204ca74
 	ldr r0, data_0204cae4 @ =0x0208e904
 	movs r1, #0
 	ldrsh r0, [r0, r2]
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r4, #0
 	movs r2, #2
@@ -469,7 +469,7 @@ func_0204cc20: @ 0x0204cc20
 	bl func_02044b3c
 	adds r0, r5, #0
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r4, #0
 	adds r0, #0xcc
@@ -546,7 +546,7 @@ func_0204cc20: @ 0x0204cc20
 	ldr r0, [r5]
 	bl func_020412c0
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r4, #0
 	adds r0, #0xbc
@@ -576,7 +576,7 @@ func_0204cc20: @ 0x0204cc20
 	ldr r0, [r5, #4]
 	bl func_0203e82c
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r4, #0
 	adds r0, #0xb8
@@ -617,7 +617,7 @@ func_0204cc20: @ 0x0204cc20
 	ldr r0, data_0204cfc8 @ =0x000005c1
 .L0204cf52:
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r4, #0
 	adds r0, #0xc0
@@ -1143,7 +1143,7 @@ func_0204d2bc: @ 0x0204d2bc
 	str r1, [r5, r2]
 .L0204d352:
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r5, #0xfc
 	adds r1, r0, #0
 	ldr r0, [r5]
@@ -1232,7 +1232,7 @@ func_0204d388: @ 0x0204d388
 	str r2, [r5, r1]
 .L0204d400:
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	movs r2, #0
 	adds r5, #0xfc
 	adds r1, r0, #0
@@ -3910,7 +3910,7 @@ func_0204e910: @ 0x0204e910
 	movs r0, #0
 	ldrsh r0, [r5, r0]
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	ldr r0, [r5, #8]
 	movs r2, #2
@@ -7101,7 +7101,7 @@ func_020500d0: @ 0x020500d0
 	adds r5, r0, #0
 	adds r0, r1, #0
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r3, r5, #0
 	adds r3, #0x90
 	ldr r4, [r3]
@@ -7568,7 +7568,7 @@ func_0205067c: @ 0x0205067c
 	beq .L0205069e
 	adds r0, r6, #0
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_020159d4
@@ -7665,7 +7665,7 @@ func_0205072c: @ 0x0205072c
 	movs r0, #0
 	ldrsh r0, [r4, r0]
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r5, #0
 	str r6, [sp]
@@ -7865,7 +7865,7 @@ func_0205072c: @ 0x0205072c
 	bl func_02040520
 	bl func_0203e82c
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	movs r0, #0x7e
 	str r0, [sp]
@@ -7892,7 +7892,7 @@ func_0205072c: @ 0x0205072c
 .L0205094e:
 	bl func_0202888c
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 .L0205095a:
 	movs r0, #0x8d

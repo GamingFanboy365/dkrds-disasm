@@ -4553,7 +4553,7 @@ func_0204abfc: @ 0x0204abfc
 	cmp r0, r1
 	beq .L0204ad58
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	movs r3, #0xa
 	adds r1, r0, #0
 	str r3, [sp]
@@ -5921,7 +5921,7 @@ func_0204b640: @ 0x0204b640
 	bl VEC_Set
 	ldr r0, data_0204ba50 @ =0x000011eb
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	ldr r0, [r5, #0x24]
 	movs r2, #5
@@ -5950,7 +5950,7 @@ func_0204b640: @ 0x0204b640
 	bl VEC_Set
 	ldr r0, data_0204ba54 @ =0x000011ec
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	ldr r0, [r5, #0x20]
 	movs r2, #5
@@ -5979,7 +5979,7 @@ func_0204b640: @ 0x0204b640
 	bl VEC_Set
 	ldr r0, data_0204ba58 @ =0x0000081e
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r4, #0
 	movs r2, #5
@@ -6015,7 +6015,7 @@ func_0204b640: @ 0x0204b640
 	bl VEC_Set
 	ldr r0, data_0204ba5c @ =0x0000081f
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r4, #0
 	movs r2, #5
@@ -6050,7 +6050,7 @@ func_0204b640: @ 0x0204b640
 	movs r0, #0x82
 	lsls r0, r0, #4
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r4, #0
 	movs r2, #5
@@ -6083,7 +6083,7 @@ func_0204b640: @ 0x0204b640
 	bl VEC_Set
 	ldr r0, data_0204ba60 @ =0x00001452
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r4, #0
 	movs r2, #5
@@ -6165,7 +6165,7 @@ data_0204ba64: @ 0x0204ba64
 	.word 0x000011e9
 .L0204ba68:
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	ldr r0, [r5, #0x24]
 	movs r2, #5
@@ -6194,7 +6194,7 @@ data_0204ba64: @ 0x0204ba64
 	bl VEC_Set
 	ldr r0, data_0204bcf0 @ =0x000011ea
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	ldr r0, [r5, #0x20]
 	movs r2, #5
@@ -6216,7 +6216,7 @@ data_0204ba64: @ 0x0204ba64
 	bl func_02044b3c
 	ldr r0, data_0204bcf4 @ =0x0000148c
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	ldr r0, [r5, #0x70]
 	movs r2, #0
@@ -6284,7 +6284,7 @@ data_0204ba64: @ 0x0204ba64
 	bl func_02044b3c
 	ldr r0, data_0204bcf8 @ =0x000011ee
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	ldr r0, [r5, #0x64]
 	movs r2, #5

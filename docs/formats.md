@@ -300,6 +300,23 @@ every frame lies inside its codebook.
 The table stops before the end of the file: 6,724 trailing bytes in USA
 and 298,768 in EUR belong to no entry (see `docs/unused.md`).
 
+### Text tables (assets `0x030A`-`0x030F`)
+
+`Text_Get(id)` (`0x02015E64` USA) picks the table for the current
+language from a six-entry list in the ARM9 binary (`0x02095D00`:
+`0x030A` English, `0x030B` French, `0x030C` German, `0x030D` Italian,
+`0x030E` Spanish, `0x030F` Japanese; the language index is the first
+field of the save data) and binary-searches it:
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | u32 | `n`, number of strings |
+| `+0x04` | u32[n] | string IDs, sorted ascending (USA `0x580`-`0x1512`, 871 IDs; EUR up to `0x156E`, 887 IDs) |
+| `+0x04+4n` | u32[n] | offset of each string from the start of the asset |
+| ... | u16[] | NUL-terminated UTF-16 strings; `0x000A` is a line break |
+
+A missing ID gives a fixed fallback string (or NULL if the caller asks).
+
 ## `game/sound_data.sdat` -- standard
 
 Standard NitroSDK SDAT (SSEQ/SBNK/SWAR/STRM); readable by existing tools.

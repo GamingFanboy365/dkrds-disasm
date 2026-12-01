@@ -8033,7 +8033,7 @@ ov00_func_020ee094: @ 0x020ee094
 	adds r5, r0, #0
 	ldr r0, ov00_data_020ee2f0 @ =0x00000fbe
 	movs r1, #0
-	bl func_02015e64
+	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r5, #0
 	bl func_020574d0

@@ -223,7 +223,7 @@
 	.thumb_set Sprite_GetAssetData, 0x020154f1
 	.thumb_set func_020155e4, 0x020155e5
 	.thumb_set func_02015d40, 0x02015d41
-	.thumb_set func_02015e64, 0x02015e65
+	.thumb_set Text_Get, 0x02015e65
 	.thumb_set func_020162e0, 0x020162e1
 	.thumb_set TextureBundle_Register, 0x02016901
 	.thumb_set Texture_Find, 0x02016a79

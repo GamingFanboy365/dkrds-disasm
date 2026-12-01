@@ -91,7 +91,7 @@ ov00_func_020f0d00: @ 0x020f0d00
 	adds r5, r0, #0
 	ldr r0, ov00_data_020f0f5c @ =0x00000fbe
 	movs r1, #0
-	bl func_020160d8
+	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r5, #0
 	bl func_02058638

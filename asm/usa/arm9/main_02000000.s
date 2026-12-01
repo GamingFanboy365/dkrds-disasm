@@ -936,7 +936,7 @@ func_02001600: @ 0x02001600
 	bl func_0200d358
 	ldr r0, data_02001710 @ =0x000010d5
 	movs r1, #0
-	bl func_02015e64
+	bl Text_Get
 	adds r1, r0, #0
 	movs r0, #0xc
 	str r0, [sp]

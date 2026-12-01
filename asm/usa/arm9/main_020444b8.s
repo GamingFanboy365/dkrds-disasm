@@ -1530,7 +1530,7 @@ func_0204501c: @ 0x0204501c
 	beq .L02045080
 	ldr r0, [sp, #8]
 	movs r1, #0
-	bl func_02015e64
+	bl Text_Get
 	adds r1, r0, #0
 	adds r0, r6, #0
 	bl func_02015788

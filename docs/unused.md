@@ -124,6 +124,45 @@ assets and **3 LZ-compressed type-`0x0C` records (unpacked 0x8764,
 that match no live asset** -- probably older versions of assets that were
 later replaced.
 
+## Unused language tables
+
+The ARM9 binary of **both** versions lists six text tables (see
+[`formats.md`](formats.md#text-tables-assets-0x030a-0x030f)): English,
+French, German, Italian, Spanish and **Japanese**.
+
+- **USA** ships the French, German, Italian and Spanish tables
+  (`0x030B`-`0x030E`, complete, 871 strings each) in `assets.bin`, but no
+  level manifest lists them, so only English can ever be loaded. The USA
+  archive has no `0x030F`.
+- **EUR** loads the five European tables, and also contains `0x030F`, a
+  **Japanese table that no manifest lists**. Diddy Kong Racing DS was
+  never released in Japan, so this table (and the Japanese slot in the
+  code's language list) is a leftover of a planned (or at
+  least prepared-for) Japanese version. It has the USA string
+  layout (871 IDs, `0x580`-`0x1512`), so it was made before the EUR text
+  was finalised, and it is mostly placeholder:
+  - 777 of the 871 strings are the filler `パパパパパ`, plus `DUMMY` (11),
+    `DON'T TRANSLATE` (2) and English strings marked with a leading `J`
+    (`JON`, `JOFF`, `JNO`, `JMUSIC VOLUME`, `JFX VOLUME`,
+    `JRestore Factory Defaults`, ...); a few are plain English.
+  - The language-name string reads `JAPANESE` (in English, where the
+    English table says `ENGLISH`).
+  - Real Japanese text: the language prompt `言語を選びなさい`, the 20
+    adventure track names, the 4 battle arenas, the 10
+    racers plus Taj and Wizpig, and the full set of Nintendo Wi-Fi
+    Connection messages (connection errors, ID erased, service ended,
+    disconnect prompts).
+  - The track names are not translations of the English names but
+    different names entirely, e.g. Ancient Lake = `サンシャインレイク`
+    ("Sunshine Lake"), Frosty Village = `クリスマスむら` ("Christmas
+    Village"), Boulder Canyon = `リバーパレス` ("River Palace"), Smokey
+    Castle = `バナナンキャッスル`.
+  - A handful of strings read like literal machine translations: "Game
+    Settings" is `可聴周波選択` ("audio frequency selection"), "INVERT
+    Y-AXIS" is `Pictochat の調査` ("investigation of Pictochat"), and
+    Taj's first line and the "unlocking Adventure 2 also unlocks mirror
+    mode" message are stilted word-for-word renderings.
+
 ## Debug / error text in code
 
 - ARM9: `Assertion (%s) failed in "%s", function "%s", line %d` -- the

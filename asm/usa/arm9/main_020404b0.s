@@ -894,8 +894,8 @@ data_02040b34: @ 0x02040b34
 data_02040b38: @ 0x02040b38
 	.word 0x0000ffff
 
-	thumb_func_start func_02040b3c
-func_02040b3c: @ 0x02040b3c
+	thumb_func_start Save_Deserialize
+Save_Deserialize: @ 0x02040b3c
 	push {r4, lr}
 	ldr r2, [r0]
 	ldr r1, data_02040b78 @ =0x00030dc8
@@ -1595,7 +1595,7 @@ func_02040ff8: @ 0x02040ff8
 	bne .L0204103c
 	ldr r0, data_02041058 @ =0x00000cc7
 	movs r1, #0
-	bl func_02015e64
+	bl Text_Get
 	adds r1, r0, #0
 	ldr r0, data_0204105c @ =0x027e0bb0
 	movs r2, #0
