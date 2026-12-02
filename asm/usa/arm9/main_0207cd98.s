@@ -7549,7 +7549,7 @@ func_02080488: @ 0x02080488
 	ldr r0, [r0, #0xc]
 	cmp r0, #0
 	bne .L020804a8
-	bl func_0208ad70
+	bl __destroy_global_chain
 	ldr r0, data_020804b0 @ =0x020e1c94
 	ldr r0, [r0, #4]
 	cmp r0, #0

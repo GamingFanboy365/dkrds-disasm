@@ -1528,3 +1528,27 @@
 0x020811f8 CTRDGi_InitCommon
 0x0208145c CTRDG_Init
 0x02081980 MATH_CountPopulation
+# propagated from usa arm9 by fingerprint
+0x02061334 SOCLi_Read
+0x02061884 SOCLi_Write
+0x020621e0 SOC_InetNtoA
+0x02062640 SOC_SendTo
+0x020626c8 SOC_RecvFrom
+0x0206272c SOC_Recv
+0x02083200 __pformatter
+0x020837fc __StringWrite
+0x02083910 snprintf
+0x02083a48 rand
+0x02083a70 srand
+0x02085574 __strtoul
+0x020857c0 __strtoull
+0x02085a50 strtoul
+0x02086adc __wpformatter
+0x020871b0 __wStringWrite
+0x020871d8 swprintf
+0x020871f4 vswprintf
+0x0208c470 __destroy_global_chain
+0x0208c4d0 __construct_new_array
+0x0208c564 __construct_array
+0x0208c65c __destroy_arr
+0x0208c700 __destroy_new_array

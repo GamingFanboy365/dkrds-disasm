@@ -343,7 +343,7 @@ ov05_func_021314b0: @ 0x021314b0
 	add r0, sp, #0
 	movs r1, #0
 	movs r2, #0xa
-	bl func_02085a50
+	bl strtoul
 	strb r0, [r5]
 	b .Lov05_021314f2
 .Lov05_021314ee:
@@ -362,7 +362,7 @@ ov05_func_021314b0: @ 0x021314b0
 	add r0, sp, #0
 	movs r1, #0
 	movs r2, #0xa
-	bl func_02085a50
+	bl strtoul
 	strb r0, [r4]
 	b .Lov05_0213152a
 .Lov05_02131514:
@@ -4429,7 +4429,7 @@ ov05_func_021334e0: @ 0x021334e0
 	beq .Lov05_021335d4
 	movs r1, #0
 	movs r2, #0xa
-	bl func_02085a50
+	bl strtoul
 	str r0, [sp, #8]
 	bl ov05_func_021383bc
 	str r0, [sp, #0xc]
@@ -4779,7 +4779,7 @@ ov05_func_02133860: @ 0x02133860
 	adds r0, r7, #0
 	movs r1, #0
 	movs r2, #0xa
-	bl func_02085a50
+	bl strtoul
 	adds3 r4, r4, 1
 	stm r5!, {r0}
 	cmp r4, #0x80

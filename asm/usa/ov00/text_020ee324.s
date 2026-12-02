@@ -7205,7 +7205,7 @@ ov00_func_020f19c4: @ 0x020f19c4
 	add r0, sp, #0x20
 	movs r1, #6
 	adds r3, r6, #0
-	bl func_02082210
+	bl snprintf
 	add r1, sp, #0x24
 	add r0, sp, #0x20
 	adds r1, #2
@@ -7249,7 +7249,7 @@ ov00_func_020f19c4: @ 0x020f19c4
 	ldr r3, [sp, #0x14]
 	add r0, sp, #0x20
 	movs r1, #6
-	bl func_02082210
+	bl snprintf
 	add r1, sp, #0x24
 	add r0, sp, #0x20
 	adds r1, #2

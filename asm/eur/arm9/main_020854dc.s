@@ -81,8 +81,8 @@ func_02085568: @ 0x02085568
 data_02085570: @ 0x02085570
 	.word func_020854dc
 
-	thumb_func_start func_02085574
-func_02085574: @ 0x02085574
+	thumb_func_start __strtoul
+__strtoul: @ 0x02085574
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r7, r0, #0
@@ -330,8 +330,8 @@ data_020857b8: @ 0x020857b8
 data_020857bc: @ 0x020857bc
 	.word data_020944bc
 
-	thumb_func_start func_020857c0
-func_020857c0: @ 0x020857c0
+	thumb_func_start __strtoull
+__strtoull: @ 0x020857c0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x30
 	adds r7, r0, #0
@@ -612,8 +612,8 @@ data_02085a48: @ 0x02085a48
 data_02085a4c: @ 0x02085a4c
 	.word 0xffffffff
 
-	thumb_func_start func_02085a50
-func_02085a50: @ 0x02085a50
+	thumb_func_start strtoul
+strtoul: @ 0x02085a50
 	push {r3, r4, r5, lr}
 	sub sp, #0x20
 	adds r5, r0, #0
@@ -631,7 +631,7 @@ func_02085a50: @ 0x02085a50
 	ldr r1, data_02085aa0 @ =0x7fffffff
 	ldr r2, data_02085aa4 @ =0x02084605
 	add r3, sp, #0xc
-	bl func_02085574
+	bl __strtoul
 	cmp r4, #0
 	beq .L02085a80
 	ldr r1, [sp, #0x1c]
@@ -682,7 +682,7 @@ strtol: @ 0x02085aac
 	ldr r1, data_02085b1c @ =0x7fffffff
 	ldr r2, data_02085b20 @ =0x02084605
 	add r3, sp, #0xc
-	bl func_02085574
+	bl __strtoul
 	cmp r4, #0
 	beq .L02085adc
 	ldr r1, [sp, #0x1c]
@@ -2986,8 +2986,8 @@ data_02086908: @ 0x02086908
 data_02086ad8: @ 0x02086ad8
 	.word 0x000001fd
 
-	thumb_func_start func_02086adc
-func_02086adc: @ 0x02086adc
+	thumb_func_start __wpformatter
+__wpformatter: @ 0x02086adc
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x1fc
@@ -3934,8 +3934,8 @@ data_020871a8: @ 0x020871a8
 data_020871ac: @ 0x020871ac
 	.word data_020a0dc4
 
-	thumb_func_start func_020871b0
-func_020871b0: @ 0x020871b0
+	thumb_func_start __wStringWrite
+__wStringWrite: @ 0x020871b0
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r3, [r5, #8]
@@ -3957,8 +3957,8 @@ func_020871b0: @ 0x020871b0
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020871d8
-func_020871d8: @ 0x020871d8
+	thumb_func_start swprintf
+swprintf: @ 0x020871d8
 	push {r0, r1, r2, r3}
 	push {r4, lr}
 	add r4, sp, #0x10
@@ -3966,15 +3966,15 @@ func_020871d8: @ 0x020871d8
 	bics r4, r3
 	ldr r2, [sp, #0x10]
 	adds r3, r4, #4
-	bl func_020871f4
+	bl vswprintf
 	pop {r4}
 	pop {r3}
 	add sp, #0x10
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020871f4
-func_020871f4: @ 0x020871f4
+	thumb_func_start vswprintf
+vswprintf: @ 0x020871f4
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -3985,7 +3985,7 @@ func_020871f4: @ 0x020871f4
 	add r1, sp, #0
 	str r5, [sp]
 	str r4, [sp, #4]
-	bl func_02086adc
+	bl __wpformatter
 	cmp r0, #0
 	blt .L0208722a
 	cmp r0, r4
@@ -4007,7 +4007,7 @@ func_020871f4: @ 0x020871f4
 	pop {r4, r5, pc}
 	.byte 0xc0, 0x46
 data_02087230: @ 0x02087230
-	.word func_020871b0
+	.word __wStringWrite
 
 	thumb_func_start func_02087234
 func_02087234: @ 0x02087234

@@ -1522,3 +1522,28 @@
 0x02080280 MATH_CountPopulation   # bit count (0x55555555 / 0x33333333 / 0x0F0F0F0F)
 0x0207fd5c CTRDG_Init             # PXI callbacks for the cartridge (GBA slot) library
 0x0207faf8 CTRDGi_InitCommon      # lock ID + work clear
+# MSL C / C++ runtime
+0x02082348 rand                   # next = next * 1103515245 + 12345; (next >> 16) & 0x7FFF
+0x02082370 srand
+0x02081b00 __pformatter           # the printf engine behind vsnprintf / sprintf
+0x020820fc __StringWrite          # output procedure for the string printf variants
+0x02082210 snprintf
+0x02083e74 __strtoul
+0x020840c0 __strtoull
+0x02084350 strtoul
+0x020853dc __wpformatter          # wide-character printf engine
+0x02085ab0 __wStringWrite
+0x02085af4 vswprintf
+0x02085ad8 swprintf
+0x0208ad70 __destroy_global_chain # runs the registered global destructors (list 0x020E21E4)
+0x0208add0 __construct_new_array  # operator new[] + constructor loop
+0x0208ae64 __construct_array
+0x0208af5c __destroy_arr
+0x0208b000 __destroy_new_array    # __destroy_arr + operator delete[]
+# NitroWiFi SOC/SOCL
+0x02060194 SOCLi_Write            # behind SOC_Send / SOC_SendTo (socket mutex, send buffer)
+0x02060f50 SOC_SendTo
+0x0205fc44 SOCLi_Read             # behind SOC_Recv / SOC_RecvFrom
+0x02060fd8 SOC_RecvFrom
+0x0206103c SOC_Recv
+0x02060af0 SOC_InetNtoA           # "%d.%d.%d.%d"

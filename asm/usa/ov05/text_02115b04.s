@@ -2910,7 +2910,7 @@ ov05_func_0211765c: @ 0x0211765c
 	adds r1, r3, #0
 	ldr r2, [sp, #8]
 	movs r3, #0
-	bl func_02060f50
+	bl SOC_SendTo
 	cmp r0, #0
 	bge .Lov05_02117674
 	movs r0, #3

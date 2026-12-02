@@ -1022,8 +1022,8 @@ func_020612bc: @ 0x020612bc
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_02061334
-func_02061334: @ 0x02061334
+	thumb_func_start SOCLi_Read
+SOCLi_Read: @ 0x02061334
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -1762,8 +1762,8 @@ func_020617b4: @ 0x020617b4
 data_02061880: @ 0x02061880
 	.word 0x0000010c
 
-	thumb_func_start func_02061884
-func_02061884: @ 0x02061884
+	thumb_func_start SOCLi_Write
+SOCLi_Write: @ 0x02061884
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -3061,8 +3061,8 @@ func_020621d0: @ 0x020621d0
 	strb r0, [r1, #3]
 	bx lr
 
-	thumb_func_start func_020621e0
-func_020621e0: @ 0x020621e0
+	thumb_func_start SOC_InetNtoA
+SOC_InetNtoA: @ 0x020621e0
 	push {r4, lr}
 	sub sp, #0x18
 	adds r4, r2, #0
@@ -3161,7 +3161,7 @@ func_0206228c: @ 0x0206228c
 	add r1, sp, #8
 	ldr r2, data_020622a8 @ =0x020d58bc
 	movs r3, #0x10
-	bl func_020621e0
+	bl SOC_InetNtoA
 	ldr r0, data_020622a8 @ =0x020d58bc
 	add sp, #4
 	pop {r3}
@@ -3675,8 +3675,8 @@ SOC_Shutdown: @ 0x02062638
 data_0206263c: @ 0x0206263c
 	.word SOCL_Shutdown
 
-	thumb_func_start func_02062640
-func_02062640: @ 0x02062640
+	thumb_func_start SOC_SendTo
+SOC_SendTo: @ 0x02062640
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r7, r0, #0
@@ -3722,7 +3722,7 @@ func_02062640: @ 0x02062640
 	adds r0, r7, #0
 	ldr r1, [sp, #0xc]
 	ldr r2, [sp, #8]
-	bl func_02061884
+	bl SOCLi_Write
 	add sp, #0x14
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -3743,21 +3743,21 @@ SOC_Send: @ 0x020626b0
 	str r4, [sp]
 	str r3, [sp, #4]
 	adds r3, r4, #0
-	bl func_02061884
+	bl SOCLi_Write
 	add sp, #8
 	pop {r4}
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_020626c8
-func_020626c8: @ 0x020626c8
+	thumb_func_start SOC_RecvFrom
+SOC_RecvFrom: @ 0x020626c8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	add r4, sp, #0xc
 	str r4, [sp]
 	str r3, [sp, #4]
 	add r3, sp, #8
-	bl func_02061334
+	bl SOCLi_Read
 	adds r1, r0, #0
 	cmp r1, #0
 	blt .L02062716
@@ -3802,15 +3802,15 @@ data_02062724: @ 0x02062724
 data_02062728: @ 0x02062728
 	.word 0x00ff0000
 
-	thumb_func_start func_0206272c
-func_0206272c: @ 0x0206272c
+	thumb_func_start SOC_Recv
+SOC_Recv: @ 0x0206272c
 	push {r4, lr}
 	sub sp, #8
 	movs r4, #0
 	str r4, [sp]
 	str r3, [sp, #4]
 	adds r3, r4, #0
-	bl func_02061334
+	bl SOCLi_Read
 	add sp, #8
 	pop {r4}
 	pop {r3}

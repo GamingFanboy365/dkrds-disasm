@@ -6868,8 +6868,8 @@ func_0205fbcc: @ 0x0205fbcc
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0205fc44
-func_0205fc44: @ 0x0205fc44
+	thumb_func_start SOCLi_Read
+SOCLi_Read: @ 0x0205fc44
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -7608,8 +7608,8 @@ func_020600c4: @ 0x020600c4
 data_02060190: @ 0x02060190
 	.word 0x0000010c
 
-	thumb_func_start func_02060194
-func_02060194: @ 0x02060194
+	thumb_func_start SOCLi_Write
+SOCLi_Write: @ 0x02060194
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0

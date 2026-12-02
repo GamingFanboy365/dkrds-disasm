@@ -39,10 +39,10 @@
 	.thumb_set func_020625a4, 0x020625a5
 	.thumb_set SOC_Close, 0x02062631
 	.thumb_set SOC_Shutdown, 0x02062639
-	.thumb_set func_02062640, 0x02062641
+	.thumb_set SOC_SendTo, 0x02062641
 	.thumb_set SOC_Send, 0x020626b1
-	.thumb_set func_020626c8, 0x020626c9
-	.thumb_set func_0206272c, 0x0206272d
+	.thumb_set SOC_RecvFrom, 0x020626c9
+	.thumb_set SOC_Recv, 0x0206272d
 	.thumb_set SOC_Connect, 0x02062745
 	.thumb_set func_02062794, 0x02062795
 	.thumb_set SOC_Socket, 0x020627b5
@@ -313,11 +313,11 @@
 	.thumb_set memmove, 0x0208209d
 	.thumb_set memset, 0x020820d5
 	.thumb_set memcmp, 0x02082119
-	.thumb_set func_02083910, 0x02083911
+	.thumb_set snprintf, 0x02083911
 	.thumb_set sprintf, 0x0208392d
 	.thumb_set func_0208394c, 0x0208394d
-	.thumb_set func_02083a48, 0x02083a49
-	.thumb_set func_02083a70, 0x02083a71
+	.thumb_set rand, 0x02083a49
+	.thumb_set srand, 0x02083a71
 	.thumb_set func_02084680, 0x02084681
 	.thumb_set strlen, 0x02084751
 	.thumb_set strcpy, 0x02084765
@@ -328,10 +328,10 @@
 	.thumb_set strchr, 0x02084929
 	.thumb_set strstr, 0x02084955
 	.thumb_set func_02085568, 0x02085569
-	.thumb_set func_02085a50, 0x02085a51
+	.thumb_set strtoul, 0x02085a51
 	.thumb_set strtol, 0x02085aad
 	.thumb_set atoi, 0x02085b29
-	.thumb_set func_020871d8, 0x020871d9
+	.thumb_set swprintf, 0x020871d9
 	.thumb_set func_02087234, 0x02087235
 	.thumb_set func_02088e60, 0x02088e61
 	.set _dadd, 0x02088e68

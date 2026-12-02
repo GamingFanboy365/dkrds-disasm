@@ -2214,7 +2214,7 @@ func_02055bc4: @ 0x02055bc4
 	ldr r0, [r5, #4]
 	movs r1, #0x5c
 	movs r2, #8
-	bl func_0208c4d0
+	bl __construct_new_array
 	str r0, [r5]
 	movs r0, #0
 	str r0, [sp, #0x10]
@@ -2650,7 +2650,7 @@ func_02055f30: @ 0x02055f30
 	ldr r3, data_02055f84 @ =0x02055dfd
 	movs r1, #0x5c
 	movs r2, #8
-	bl func_0208c700
+	bl __destroy_new_array
 .L02055f78:
 	movs r0, #0
 	str r0, [r6]

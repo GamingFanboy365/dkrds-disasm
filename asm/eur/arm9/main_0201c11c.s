@@ -1483,7 +1483,7 @@ func_0201cc10: @ 0x0201cc10
 	movs r1, #8
 	adds r3, r2, #0
 	str r2, [sp]
-	bl func_0208c4d0
+	bl __construct_new_array
 	ldr r1, data_0201ccc0 @ =0x020d29cc
 	movs r3, #0
 	str r3, [r4, #4]
@@ -7859,7 +7859,7 @@ Heap_AllocLocked: @ 0x0201fca4
 	add r0, sp, #8
 	movs r1, #0x64
 	adds r3, r4, #0
-	bl func_02083910
+	bl snprintf
 	ldr r3, data_0201fd78 @ =0x00007fff
 	add r0, sp, #8
 	movs r1, #0x14
@@ -7893,7 +7893,7 @@ Heap_AllocLocked: @ 0x0201fca4
 	add r0, sp, #8
 	movs r1, #0x64
 	adds r3, r5, #0
-	bl func_02083910
+	bl snprintf
 	ldr r3, data_0201fd78 @ =0x00007fff
 	add r0, sp, #8
 	movs r1, #0x14
@@ -7905,7 +7905,7 @@ Heap_AllocLocked: @ 0x0201fca4
 	str r0, [sp]
 	add r0, sp, #8
 	movs r1, #0x64
-	bl func_02083910
+	bl snprintf
 	ldr r3, data_0201fd78 @ =0x00007fff
 	add r0, sp, #8
 	movs r1, #0x14

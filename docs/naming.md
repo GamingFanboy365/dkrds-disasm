@@ -84,3 +84,26 @@ them, every override can be named from its vtable:
   e.g. `ModelObject_Draw`. Named `<Class>_Draw` / `thunk_<Class>_Draw`
   from the vtable each constructor stores at `+0x48`.
 - **Background layers**: see `BgLayer_*` in `names_arm9.txt`.
+
+## 7. Library functions by structure
+
+Where no reference object was available, NitroSDK / NitroWiFi / MSL
+functions were identified from what they do:
+
+- **Hardware registers** a function touches (`GX_*`, `G2_*`, `G3X_*`,
+  `OS_*Irq*`, divider/sqrt, `EXMEMCNT` bus helpers).
+- **Command codes**: `G3B_*` by the geometry command byte each writes
+  (`0x10` MtxMode ... `0x41` End); `WM_*` wrappers by the WM API id each
+  passes to `WMi_SendCommand` (0 Initialize, 1 Reset, 2 End, 3 Enable,
+  ...).
+- **Destinations**: `GX(S)_Load*` by the VRAM/palette/OAM address or the
+  `G2(S)_Get*Ptr` helper they call.
+- **Source order**: SDK files are linked as units, so an unnamed function
+  between named neighbours of the same file, with the expected size and
+  calls, takes the name the SDK source has there (os_thread.c,
+  os_spinLock.c, os_message.c, os_mutex.c, os_arena.c, os_alarm.c).
+- **Constants**: `rand` (12345, 0x7FFF), `MATH_CountPopulation`
+  (0x33333333 / 0x0F0F0F0F), RTC date conversions (365, 86400),
+  `SOC_InetNtoA` ("%d.%d.%d.%d").
+
+Names found this way carry a comment with the evidence in the names file.

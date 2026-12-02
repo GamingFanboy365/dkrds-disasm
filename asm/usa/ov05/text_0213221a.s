@@ -880,7 +880,7 @@ ov05_func_02132790: @ 0x02132790
 	add r0, sp, #0x1c
 	movs r1, #0
 	movs r2, #0xa
-	bl func_02084350
+	bl strtoul
 	cmp r0, #3
 	beq .Lov05_0213297c
 	b .Lov05_021327e4
@@ -888,7 +888,7 @@ ov05_func_02132790: @ 0x02132790
 	add r0, sp, #0x18
 	movs r1, #0
 	movs r2, #0xa
-	bl func_02084350
+	bl strtoul
 	adds r4, r0, #0
 	bl ov05_func_0213503c
 	ldrb r0, [r0, #0x16]

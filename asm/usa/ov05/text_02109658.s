@@ -2540,8 +2540,8 @@ gti2GetChallenge: @ 0x0210a94c
 	bl __msl_assertion_failed
 .Lov05_0210a960:
 	bl current_time
-	bl func_02082370
-	bl func_02082348
+	bl srand
+	bl rand
 	movs r1, #0x5d
 	blx _s32_div_f
 	ldr r0, [sp]
@@ -2584,7 +2584,7 @@ gti2GetChallenge: @ 0x0210a94c
 	eors r0, r1
 	adds r5, r0, #0
 	eors r5, r7
-	bl func_02082348
+	bl rand
 	movs r1, #0x5d
 	blx _s32_div_f
 	adds r1, #0x21
@@ -2643,7 +2643,7 @@ ov05_func_0210a9fc: @ 0x0210a9fc
 	cmp r4, #0xd
 	bne .Lov05_0210aa36
 .Lov05_0210aa26:
-	bl func_02082348
+	bl rand
 	movs r1, #0x5d
 	blx _s32_div_f
 	adds r1, #0x21
@@ -8476,7 +8476,7 @@ ov05_func_0210d498: @ 0x0210d498
 	ldr r3, ov05_data_0210d4bc @ =0x021441fc
 	add r0, sp, #4
 	movs r1, #0x80
-	bl func_02082210
+	bl snprintf
 	add r0, sp, #4
 .Lov05_0210d4b0:
 	bl ov05_func_0210d470

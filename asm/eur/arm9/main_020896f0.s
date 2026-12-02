@@ -3875,8 +3875,8 @@ __call_static_initializers: @ 0x0208c454
 data_0208c46c: @ 0x0208c46c
 	.word data_020949ac
 
-	thumb_func_start func_0208c470
-func_0208c470: @ 0x0208c470
+	thumb_func_start __destroy_global_chain
+__destroy_global_chain: @ 0x0208c470
 	push {r3, r4, r5, lr}
 	ldr r5, data_0208c494 @ =0x020e4b04
 	ldr r2, [r5]
@@ -3930,8 +3930,8 @@ func_0208c498: @ 0x0208c498
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0208c4d0
-func_0208c4d0: @ 0x0208c4d0
+	thumb_func_start __construct_new_array
+__construct_new_array: @ 0x0208c4d0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	mov r7, sp
@@ -3995,8 +3995,8 @@ func_0208c4d0: @ 0x0208c4d0
 	add sp, #0x24
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0208c564
-func_0208c564: @ 0x0208c564
+	thumb_func_start __construct_array
+__construct_array: @ 0x0208c564
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	mov r7, sp
@@ -4110,8 +4110,8 @@ func_0208c5f0: @ 0x0208c5f0
 	add sp, #0x20
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0208c65c
-func_0208c65c: @ 0x0208c65c
+	thumb_func_start __destroy_arr
+__destroy_arr: @ 0x0208c65c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x34
 	mov r7, sp
@@ -4180,8 +4180,8 @@ func_0208c6c0: @ 0x0208c6c0
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0208c700
-func_0208c700: @ 0x0208c700
+	thumb_func_start __destroy_new_array
+__destroy_new_array: @ 0x0208c700
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
@@ -4193,7 +4193,7 @@ func_0208c700: @ 0x0208c700
 	subs r1, r4, #4
 	ldr r1, [r1]
 	adds r2, r6, #0
-	bl func_0208c65c
+	bl __destroy_arr
 .L0208c71a:
 	subs r0, r4, r5
 	bl operator_delete_array
@@ -4661,28 +4661,28 @@ data_0208caf0: @ 0x0208caf0
 	.word 0x0000000d, 0x00100180, func_02082568, 0x000001ad
 	.word 0x00900fa0, func_02082714, 0x00000215, 0x00a00fa0
 	.word func_02082928, 0x00000338, data_0208c9ec, func_02082d18
-	.word 0x000004e9, 0x00d00fa0, func_02083200, 0x000005e0
+	.word 0x000004e9, 0x00d00fa0, __pformatter, 0x000005e0
 	.word data_0208c9f4, func_020837e0, 0x0000001b, 0x00200380
-	.word func_020837fc, 0x00000027, 0x00200380, func_02083824
+	.word __StringWrite, 0x00000027, 0x00200380, func_02083824
 	.word 0x000000b1, 0x003001a0, vsnprintf, 0x0000003d
-	.word 0x00300380, func_02083910, 0x0000001b, 0x003001a0
+	.word 0x00300380, snprintf, 0x0000001b, 0x003001a0
 	.word sprintf, 0x0000001f, 0x003001a0, func_0208394c
 	.word 0x000000fb, 0x00700f80, func_02083db4, 0x0000084e
 	.word data_0208c9fc, func_0208464c, 0x00000035, 0x00300180
 	.word func_02084680, 0x0000001b, 0x003000a0, func_0208469c
 	.word 0x000000b5, 0x00200380, func_02084998, 0x00000b44
 	.word data_0208ca04, func_020854dc, 0x0000008d, 0x00500f80
-	.word func_02085568, 0x0000000d, 0x00100080, func_02085574
-	.word 0x0000024d, 0x00600f80, func_020857c0, 0x00000291
-	.word 0x00900f80, func_02085a50, 0x0000005d, 0x00600380
+	.word func_02085568, 0x0000000d, 0x00100080, __strtoul
+	.word 0x0000024d, 0x00600f80, __strtoull, 0x00000291
+	.word 0x00900f80, strtoul, 0x0000005d, 0x00600380
 	.word strtol, 0x0000007d, 0x00600380, atoi
 	.word 0x0000000d, 0x00100080, func_02085b88, 0x0000000d
 	.word 0x00100080, func_02085f3c, 0x000001b1, 0x00900fa0
 	.word func_020860ec, 0x00000219, 0x00a00fa0, func_02086304
 	.word 0x0000029c, data_0208ca0c, func_02086658, 0x00000484
-	.word data_0208ca14, func_02086adc, 0x000006d4, data_0208ca1c
-	.word func_020871b0, 0x00000027, 0x00200380, func_020871d8
-	.word 0x0000001b, 0x003001a0, func_020871f4, 0x00000041
+	.word data_0208ca14, __wpformatter, 0x000006d4, data_0208ca1c
+	.word __wStringWrite, 0x00000027, 0x00200380, swprintf
+	.word 0x0000001b, 0x003001a0, vswprintf, 0x00000041
 	.word 0x00300380, func_02087284, 0x00000bba, data_0208ca24
 	.word func_02087e78, 0x00000081, 0x004003a0, func_02087ef8
 	.word 0x00000179, 0x004003a0, func_02088070, 0x00000009
@@ -4702,12 +4702,12 @@ data_0208caf0: @ 0x0208caf0
 	.word func_0208c260, 0x0000010e, data_0208ca5c, func_0208c3a8
 	.word 0x00000095, 0x00700380, func_0208c43c, 0x00000019
 	.word 0x00100080, __call_static_initializers, 0x0000001d, 0x00100180
-	.word func_0208c470, 0x00000029, 0x00200380, func_0208c498
-	.word 0x00000038, data_0208ca64, func_0208c4d0, 0x00000094
-	.word data_0208ca78, func_0208c564, 0x0000008a, data_0208ca8c
-	.word func_0208c5f0, 0x0000006c, data_0208caa0, func_0208c65c
+	.word __destroy_global_chain, 0x00000029, 0x00200380, func_0208c498
+	.word 0x00000038, data_0208ca64, __construct_new_array, 0x00000094
+	.word data_0208ca78, __construct_array, 0x0000008a, data_0208ca8c
+	.word func_0208c5f0, 0x0000006c, data_0208caa0, __destroy_arr
 	.word 0x00000064, data_0208cab4, func_0208c6c0, 0x00000040
-	.word data_0208cadc, func_0208c700, 0x00000023, 0x00200780
+	.word data_0208cadc, __destroy_new_array, 0x00000023, 0x00200780
 	.word func_0208c724, 0x00000009, 0x00100080, func_0208c72c
 	.word 0x00000009, 0x00100080, func_0208c734, 0x00000011
 	.word 0x00100080, func_0208c8c4, 0x0000008f, 0x00200780

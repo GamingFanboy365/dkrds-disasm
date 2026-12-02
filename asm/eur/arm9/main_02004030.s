@@ -6540,7 +6540,7 @@ func_020072fc: @ 0x020072fc
 	ldr r0, [r5, #0x34]
 	movs r2, #8
 	movs r3, #0
-	bl func_0208c4d0
+	bl __construct_new_array
 	str r0, [r5, #0x30]
 	movs r6, #0
 	str r6, [r5, #0x34]
@@ -6657,7 +6657,7 @@ func_02007428: @ 0x02007428
 	ldr r0, [r4, #0x30]
 	movs r1, #0x28
 	movs r2, #8
-	bl func_0208c700
+	bl __destroy_new_array
 	movs r0, #0
 	str r0, [r4, #0x30]
 	adds r0, r4, #0
@@ -6680,7 +6680,7 @@ func_02007454: @ 0x02007454
 	ldr r0, [r4, #0x30]
 	movs r1, #0x28
 	movs r2, #8
-	bl func_0208c700
+	bl __destroy_new_array
 	movs r0, #0
 	str r0, [r4, #0x30]
 	adds r0, r4, #0

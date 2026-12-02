@@ -825,7 +825,7 @@
 	.type MI_CpuFill8, %function
 	.set MI_CpuCopy8, 0x0207637c
 	.type MI_CpuCopy8, %function
-	.thumb_set func_02083910, 0x02083911
+	.thumb_set snprintf, 0x02083911
 	.set _ll_mul, 0x0208ad54
 	.type _ll_mul, %function
 	.thumb_set func_0208c5f0, 0x0208c5f1

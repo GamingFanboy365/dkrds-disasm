@@ -5984,7 +5984,7 @@ func_02043408: @ 0x02043408
 	ldr r3, data_02043420 @ =0x020431f1
 	movs r1, #0x40
 	movs r2, #8
-	bl func_0208b000
+	bl __destroy_new_array
 .L0204341c:
 	adds r0, r4, #0
 	pop {r4, pc}
@@ -6045,7 +6045,7 @@ func_02043424: @ 0x02043424
 	str r1, [sp, #4]
 	adds r1, r7, #0
 	movs r3, #8
-	bl func_0208ae64
+	bl __construct_array
 .L0204349e:
 	movs r6, #0
 	str r0, [r5]

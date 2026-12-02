@@ -4064,7 +4064,7 @@ func_0204a270: @ 0x0204a270
 	ldr r3, [r5, r3]
 	add r0, sp, #0x18
 	adds3 r3, r3, 1
-	bl func_02082210
+	bl snprintf
 	add r0, sp, #0x18
 	add r1, sp, #0x24
 	bl Str_ToWStr

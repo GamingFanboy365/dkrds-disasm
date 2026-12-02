@@ -417,7 +417,7 @@ QR2_ResolveMasterServer: @ 0x0210d9c8
 	adds r5, r0, #0
 .Lov05_0210d9e8:
 	bl current_time
-	bl func_02082370
+	bl srand
 	adds r0, r5, #4
 	adds r1, r7, #0
 	bl strcpy
@@ -501,7 +501,7 @@ QR2_ResolveMasterServer: @ 0x0210d9c8
 	str r4, [r0]
 	movs r6, #0xff
 .Lov05_0210da98:
-	bl func_02082348
+	bl rand
 	adds r1, r6, #0
 	blx _s32_div_f
 	adds r0, r5, r4
@@ -5677,7 +5677,7 @@ SBServerListInit: @ 0x0210fef0
 	movs r1, #0
 	str r1, [r5, r0]
 	bl current_time
-	bl func_02082370
+	bl srand
 	bl SocketStartUp
 .Lov05_0210ffba:
 	pop {r3, r4, r5, r6, r7, pc}
@@ -5990,7 +5990,7 @@ ov05_func_021101e4: @ 0x021101e4
 ov05_func_02110200: @ 0x02110200
 	push {r3, r4, r5, r6, r7, lr}
 	str r0, [sp]
-	bl func_02082348
+	bl rand
 	movs r1, #0x5d
 	blx _s32_div_f
 	ldr r0, [sp]
@@ -6035,7 +6035,7 @@ ov05_func_02110200: @ 0x02110200
 	eors r0, r1
 	adds r5, r0, #0
 	eors r5, r7
-	bl func_02082348
+	bl rand
 	movs r1, #0x5d
 	blx _s32_div_f
 	adds r0, r4, #0
@@ -8733,7 +8733,7 @@ ov05_func_02111644: @ 0x02111644
 	ldr r4, [sp, #0x10]
 	strb r5, [r4]
 	str r4, [sp]
-	bl func_02060f50
+	bl SOC_SendTo
 	add sp, #4
 	pop {r4, r5}
 	pop {r3}
@@ -8786,7 +8786,7 @@ ov05_func_021116a8: @ 0x021116a8
 	ldr r4, [sp, #0x10]
 	strb r5, [r4]
 	str r4, [sp]
-	bl func_02060fd8
+	bl SOC_RecvFrom
 	add sp, #4
 	pop {r4, r5}
 	pop {r3}

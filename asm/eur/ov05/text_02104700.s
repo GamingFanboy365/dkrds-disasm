@@ -2095,7 +2095,7 @@ ov05_func_021055dc: @ 0x021055dc
 	thumb_func_start ov05_func_021055f8
 ov05_func_021055f8: @ 0x021055f8
 	push {r3, lr}
-	bl func_0206272c
+	bl SOC_Recv
 	movs r1, #0
 	mvns r1, r1
 	bl gsiSocketResult
@@ -2110,7 +2110,7 @@ ov05_func_02105608: @ 0x02105608
 	ldr r6, [r4]
 	strb r6, [r5]
 	str r5, [sp]
-	bl func_020626c8
+	bl SOC_RecvFrom
 	ldrb r1, [r5]
 	str r1, [r4]
 	movs r1, #0
@@ -2150,7 +2150,7 @@ ov05_func_0210563c: @ 0x0210563c
 	add r3, sp, #4
 	str r3, [sp]
 	adds r3, r7, #0
-	bl func_02062640
+	bl SOC_SendTo
 	movs r1, #0
 	mvns r1, r1
 	bl gsiSocketResult
@@ -3769,7 +3769,7 @@ gpiInitialize: @ 0x02106128
 .Lov05_021061ec:
 	bl SocketStartUp
 	bl current_time
-	bl func_02083a70
+	bl srand
 	ldr r0, [sp]
 	str r0, [r5]
 	movs r0, #0
@@ -7128,7 +7128,7 @@ ov05_func_02107bec: @ 0x02107bec
 	ble .Lov05_02107c0e
 	ldr r7, ov05_data_02107c14 @ =0x02142d10
 .Lov05_02107bfa:
-	bl func_02083a48
+	bl rand
 	movs r1, #0x3e
 	blx _u32_div_f
 	ldrsb r0, [r7, r1]

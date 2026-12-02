@@ -6582,7 +6582,7 @@ ov05_func_0212cf1c: @ 0x0212cf1c
 	add r0, sp, #8
 	movs r1, #0
 	movs r2, #0xa
-	bl func_02084350
+	bl strtoul
 	lsls r0, r0, #0x18
 	lsrs r5, r0, #0x18
 	ldr r0, ov05_data_0212d054 @ =0x02142bf8
@@ -6593,7 +6593,7 @@ ov05_func_0212cf1c: @ 0x0212cf1c
 	add r0, sp, #8
 	movs r1, #0
 	movs r2, #0xa
-	bl func_02084350
+	bl strtoul
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
 	cmp r0, r5
@@ -7662,7 +7662,7 @@ ov05_func_0212d6fc: @ 0x0212d6fc
 	add r0, sp, #0
 	movs r1, #0
 	movs r2, #0xa
-	bl func_02084350
+	bl strtoul
 	cmp r0, #3
 	bne .Lov05_0212d7b2
 	adds r0, r6, #1

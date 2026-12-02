@@ -6444,7 +6444,7 @@ ov05_func_0211cd84: @ 0x0211cd84
 	movs r1, #0x14
 	ldr r2, ov05_data_0211ce94 @ =0x02142110
 	ldrb r3, [r3]
-	bl func_02085ad8
+	bl swprintf
 	ldr r3, ov05_data_0211ce98 @ =0x0213e79c
 	ldrh r0, [r3, #6]
 	str r0, [sp]
@@ -6520,13 +6520,13 @@ ov05_func_0211cd84: @ 0x0211cd84
 	movs r1, #0x14
 	ldr r2, ov05_data_0211cea8 @ =0x0214214c
 	ldr r3, [sp, #0x38]
-	bl func_02085ad8
+	bl swprintf
 	b .Lov05_0211ce6c
 .Lov05_0211ce62:
 	add r0, sp, #0x48
 	movs r1, #0x14
 	ldr r2, ov05_data_0211ceac @ =0x02142174
-	bl func_02085ad8
+	bl swprintf
 .Lov05_0211ce6c:
 	ldr r3, ov05_data_0211ceb0 @ =0x0213e7a4
 	ldrh r0, [r3, #6]

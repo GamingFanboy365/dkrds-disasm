@@ -1672,7 +1672,7 @@ func_02081b88: @ 0x02081b88
 	ldr r0, [r0, #0xc]
 	cmp r0, #0
 	bne .L02081ba8
-	bl func_0208c470
+	bl __destroy_global_chain
 	ldr r0, data_02081bb0 @ =0x020e45b4
 	ldr r0, [r0, #4]
 	cmp r0, #0
@@ -4909,8 +4909,8 @@ data_02083050: @ 0x02083050
 data_020831fc: @ 0x020831fc
 	.word 0x000001fd
 
-	thumb_func_start func_02083200
-func_02083200: @ 0x02083200
+	thumb_func_start __pformatter
+__pformatter: @ 0x02083200
 	push {r0, r1, r2, r3}
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1fc
@@ -5751,8 +5751,8 @@ func_020837e0: @ 0x020837e0
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020837fc
-func_020837fc: @ 0x020837fc
+	thumb_func_start __StringWrite
+__StringWrite: @ 0x020837fc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r3, [r5, #8]
@@ -5836,7 +5836,7 @@ func_02083824: @ 0x02083824
 	ldr r1, data_020838bc @ =0x020a0a24
 	ldr r2, [sp, #8]
 	adds r3, r4, #4
-	bl func_02083200
+	bl __pformatter
 	adds r4, r0, #0
 	ldr r0, data_020838cc @ =0x020e46e8
 	ldr r1, [r0, #0xc]
@@ -5877,7 +5877,7 @@ vsnprintf: @ 0x020838d4
 	add r1, sp, #0
 	str r5, [sp]
 	str r4, [sp, #4]
-	bl func_02083200
+	bl __pformatter
 	cmp r5, #0
 	beq .L02083908
 	cmp r0, r4
@@ -5897,10 +5897,10 @@ vsnprintf: @ 0x020838d4
 	add sp, #0xc
 	pop {r4, r5, pc}
 data_0208390c: @ 0x0208390c
-	.word func_020837fc
+	.word __StringWrite
 
-	thumb_func_start func_02083910
-func_02083910: @ 0x02083910
+	thumb_func_start snprintf
+snprintf: @ 0x02083910
 	push {r0, r1, r2, r3}
 	push {r4, lr}
 	add r4, sp, #0x10
@@ -6072,8 +6072,8 @@ func_0208394c: @ 0x0208394c
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02083a48
-func_02083a48: @ 0x02083a48
+	thumb_func_start rand
+rand: @ 0x02083a48
 	ldr r1, data_02083a60 @ =0x020a0d60
 	ldr r0, data_02083a64 @ =0x41c64e6d
 	ldr r2, [r1]
@@ -6095,8 +6095,8 @@ data_02083a68: @ 0x02083a68
 data_02083a6c: @ 0x02083a6c
 	.word 0x00007fff
 
-	thumb_func_start func_02083a70
-func_02083a70: @ 0x02083a70
+	thumb_func_start srand
+srand: @ 0x02083a70
 	ldr r1, data_02083a78 @ =0x020a0d60
 	str r0, [r1]
 	bx lr
@@ -6876,7 +6876,7 @@ func_02083dde: @ 0x02083dde
 	ldr r1, [sp, #0x68]
 	adds r2, r5, #0
 	adds r3, r6, #0
-	bl func_020857c0
+	bl __strtoull
 	str r0, [sp, #0x40]
 	str r1, [sp, #0x1c]
 	b .L02083fe2
@@ -6890,7 +6890,7 @@ func_02083dde: @ 0x02083dde
 	ldr r1, [sp, #0x68]
 	adds r2, r5, #0
 	adds r3, r6, #0
-	bl func_02085574
+	bl __strtoul
 	str r0, [sp, #0x48]
 .L02083fe2:
 	ldr r0, [sp, #0x60]
@@ -7052,7 +7052,7 @@ data_020840d0: @ 0x020840d0
 	ldr r1, [sp, #0x68]
 	adds r2, r5, #0
 	adds r3, r6, #0
-	bl func_020857c0
+	bl __strtoull
 	str r0, [sp, #0x40]
 	str r1, [sp, #0x1c]
 	b .L02084114
@@ -7066,7 +7066,7 @@ data_020840d0: @ 0x020840d0
 	ldr r1, [sp, #0x68]
 	adds r2, r5, #0
 	adds r3, r6, #0
-	bl func_02085574
+	bl __strtoul
 	str r0, [sp, #0x48]
 .L02084114:
 	ldr r0, [sp, #0x60]

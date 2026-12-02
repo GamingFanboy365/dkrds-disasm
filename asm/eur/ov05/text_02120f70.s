@@ -6639,7 +6639,7 @@ ov05_func_02124110: @ 0x02124110
 	ldr r3, ov05_data_0212430c @ =0x0214a3a0
 	ldr r3, [r3]
 	rsbs r3, r3, #0
-	bl func_020871d8
+	bl swprintf
 	bl ov05_func_0211eb6c
 	lsls r1, r0, #2
 	ldr r0, ov05_data_021243a4 @ =0x02141cb6
@@ -8097,7 +8097,7 @@ ov05_func_02124d88: @ 0x02124d88
 	movs r1, #0x10
 	ldr r2, ov05_data_02124dd0 @ =0x0214574c
 	ldrb r3, [r3]
-	bl func_020871d8
+	bl swprintf
 	movs r0, #7
 	str r0, [sp]
 	add r0, sp, #0xc
