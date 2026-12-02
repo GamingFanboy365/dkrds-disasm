@@ -5125,7 +5125,7 @@ func_0203eb84: @ 0x0203eb84
 	strh r1, [r0, #0x28]
 	strh r1, [r0, #0x26]
 	add r0, sp, #0
-	bl func_02075e08
+	bl OS_GetOwnerInfo
 	add r7, sp, #0
 	ldrh r0, [r7, #0x18]
 	movs r6, #0
@@ -5206,7 +5206,7 @@ func_0203ec44: @ 0x0203ec44
 	cmp r0, #0
 	bne .L0203ecac
 	add r0, sp, #0
-	bl func_02075e08
+	bl OS_GetOwnerInfo
 	bl func_020411e4
 	ldr r1, data_0203ecb0 @ =0x020d3528
 	ldr r0, [r1, #0x40]
@@ -5267,7 +5267,7 @@ func_0203ecb4: @ 0x0203ecb4
 	push {r3, lr}
 	sub sp, #0x50
 	add r0, sp, #0
-	bl func_02075e08
+	bl OS_GetOwnerInfo
 	bl func_0203ec44
 	bl func_0203ede0
 	ldr r0, data_0203ece4 @ =0x020d3de8
@@ -5897,7 +5897,7 @@ func_0203f0d0: @ 0x0203f0d0
 	bne .L0203f1a2
 .L0203f13e:
 	add r0, sp, #0
-	bl func_02075e08
+	bl OS_GetOwnerInfo
 	add r0, sp, #0
 	ldrh r0, [r0, #0x18]
 	movs r6, #0
@@ -6267,10 +6267,10 @@ Game_Init: @ 0x0203f3e4
 	ldrh r0, [r1]
 	movs r0, #1
 	strh r0, [r1]
-	bl func_020752b8
-	bl func_02075838
-	bl func_020759b8
-	bl func_0207a974
+	bl OS_Init
+	bl OS_InitTick
+	bl OS_InitAlarm
+	bl RTC_Init
 	bl func_02019db0
 	bl func_020771d0
 	bl func_02071128
@@ -6359,7 +6359,7 @@ Game_Init: @ 0x0203f3e4
 	bl Assets_LoadAlwaysLoaded
 	ldr r1, data_0203f6d4 @ =0x00000005
 	movs r0, #0
-	bl func_02078b80
+	bl FS_LoadOverlay
 	bl func_02009acc
 	bl func_0200a68c
 	bl func_0205f12c
@@ -6462,7 +6462,7 @@ Game_Init: @ 0x0203f3e4
 	str r0, [r6]
 	bl func_02019204
 	movs r0, #0
-	blx func_02075d78
+	blx OS_ResetSystem
 .L0203f5dc:
 	bl func_0203fd28
 	ldr r0, [r7]

@@ -380,7 +380,7 @@ GX_Init: @ 0x02071164
 	beq .L020711da
 	adds r1, r3, #4
 	movs r3, #0x60
-	bl func_02075f9c
+	bl MI_DmaFill32
 	ldr r0, data_02071224 @ =0x0400006c
 	movs r2, #0
 	strh r2, [r0]
@@ -388,7 +388,7 @@ GX_Init: @ 0x02071164
 	ldr r1, data_02071228 @ =0x04001000
 	ldr r0, [r0, #4]
 	movs r3, #0x70
-	bl func_02075f9c
+	bl MI_DmaFill32
 	b .L020711f2
 .L020711da:
 	adds r0, r2, #0
@@ -3744,13 +3744,13 @@ G3X_InitTable: @ 0x02072a64
 	str r2, [sp]
 	movs r3, #0x10
 	str r2, [sp, #4]
-	bl func_02076074
+	bl MI_DmaFill32Async
 	ldr r0, data_02072ab8 @ =0x020a0764
 	ldr r1, data_02072ac0 @ =0x04000360
 	ldr r0, [r0]
 	movs r2, #0
 	movs r3, #0x60
-	bl func_02075f9c
+	bl MI_DmaFill32
 	b .L02072aa4
 .L02072a92:
 	movs r0, #0
@@ -4372,7 +4372,7 @@ GX_LoadBGPltt: @ 0x02072f6c
 	lsls r2, r2, #0x18
 	adds r1, r5, #0
 	adds r2, r4, r2
-	bl func_02076038
+	bl MI_DmaCopy16
 	pop {r3, r4, r5, pc}
 .L02072f92:
 	movs r1, #5
@@ -4403,7 +4403,7 @@ GXS_LoadBGPltt: @ 0x02072fa8
 	ldr r2, data_02072fe0 @ =0x05000400
 	adds r1, r5, #0
 	adds r2, r4, r2
-	bl func_02076038
+	bl MI_DmaCopy16
 	pop {r3, r4, r5, pc}
 .L02072fcc:
 	ldr r1, data_02072fe0 @ =0x05000400
@@ -4435,7 +4435,7 @@ GX_LoadOBJPltt: @ 0x02072fe4
 	ldr r2, data_0207301c @ =0x05000200
 	adds r1, r5, #0
 	adds r2, r4, r2
-	bl func_02076038
+	bl MI_DmaCopy16
 	pop {r3, r4, r5, pc}
 .L02073008:
 	ldr r1, data_0207301c @ =0x05000200
@@ -4467,7 +4467,7 @@ GXS_LoadOBJPltt: @ 0x02073020
 	ldr r2, data_02073058 @ =0x05000600
 	adds r1, r5, #0
 	adds r2, r4, r2
-	bl func_02076038
+	bl MI_DmaCopy16
 	pop {r3, r4, r5, pc}
 .L02073044:
 	ldr r1, data_02073058 @ =0x05000600
@@ -4500,7 +4500,7 @@ GX_LoadOAM: @ 0x0207305c
 	lsls r2, r2, #0x18
 	adds r1, r5, #0
 	adds r2, r4, r2
-	bl func_02075ffc
+	bl MI_DmaCopy32
 	pop {r3, r4, r5, pc}
 .L02073082:
 	movs r1, #7
@@ -4531,7 +4531,7 @@ GXS_LoadOAM: @ 0x02073098
 	ldr r2, data_020730d0 @ =0x07000400
 	adds r1, r5, #0
 	adds r2, r4, r2
-	bl func_02075ffc
+	bl MI_DmaCopy32
 	pop {r3, r4, r5, pc}
 .L020730bc:
 	ldr r1, data_020730d0 @ =0x07000400
@@ -4564,7 +4564,7 @@ GX_LoadOBJ: @ 0x020730d4
 	bls .L020730fa
 	adds r1, r5, #0
 	adds r2, r2, r4
-	bl func_02075ffc
+	bl MI_DmaCopy32
 	pop {r3, r4, r5, pc}
 .L020730fa:
 	adds r1, r2, r4
@@ -4594,7 +4594,7 @@ GXS_LoadOBJ: @ 0x0207310c
 	bls .L02073132
 	adds r1, r5, #0
 	adds r2, r2, r4
-	bl func_02075ffc
+	bl MI_DmaCopy32
 	pop {r3, r4, r5, pc}
 .L02073132:
 	adds r1, r2, r4
@@ -4625,7 +4625,7 @@ GX_LoadBG0Scr: @ 0x02073144
 	adds r1, r6, #0
 	adds r2, r2, r5
 	adds r3, r4, #0
-	bl func_02076038
+	bl MI_DmaCopy16
 	pop {r4, r5, r6, pc}
 .L0207316e:
 	adds r1, r2, r5
@@ -4656,7 +4656,7 @@ GXS_LoadBG0Scr: @ 0x02073180
 	adds r1, r6, #0
 	adds r2, r2, r5
 	adds r3, r4, #0
-	bl func_02076038
+	bl MI_DmaCopy16
 	pop {r4, r5, r6, pc}
 .L020731aa:
 	adds r1, r2, r5
@@ -4687,7 +4687,7 @@ GX_LoadBG1Scr: @ 0x020731bc
 	adds r1, r6, #0
 	adds r2, r2, r5
 	adds r3, r4, #0
-	bl func_02076038
+	bl MI_DmaCopy16
 	pop {r4, r5, r6, pc}
 .L020731e6:
 	adds r1, r2, r5
@@ -4718,7 +4718,7 @@ GXS_LoadBG1Scr: @ 0x020731f8
 	adds r1, r6, #0
 	adds r2, r2, r5
 	adds r3, r4, #0
-	bl func_02076038
+	bl MI_DmaCopy16
 	pop {r4, r5, r6, pc}
 .L02073222:
 	adds r1, r2, r5
@@ -4749,7 +4749,7 @@ GX_LoadBG2Scr: @ 0x02073234
 	adds r1, r6, #0
 	adds r2, r2, r5
 	adds r3, r4, #0
-	bl func_02076038
+	bl MI_DmaCopy16
 	pop {r4, r5, r6, pc}
 .L0207325e:
 	adds r1, r2, r5
@@ -4780,7 +4780,7 @@ GXS_LoadBG2Scr: @ 0x02073270
 	adds r1, r6, #0
 	adds r2, r2, r5
 	adds r3, r4, #0
-	bl func_02076038
+	bl MI_DmaCopy16
 	pop {r4, r5, r6, pc}
 .L0207329a:
 	adds r1, r2, r5
@@ -4811,7 +4811,7 @@ GX_LoadBG3Scr: @ 0x020732ac
 	adds r1, r6, #0
 	adds r2, r2, r5
 	adds r3, r4, #0
-	bl func_02076038
+	bl MI_DmaCopy16
 	pop {r4, r5, r6, pc}
 .L020732d6:
 	adds r1, r2, r5
@@ -4842,7 +4842,7 @@ GXS_LoadBG3Scr: @ 0x020732e8
 	adds r1, r6, #0
 	adds r2, r2, r5
 	adds r3, r4, #0
-	bl func_02076038
+	bl MI_DmaCopy16
 	pop {r4, r5, r6, pc}
 .L02073312:
 	adds r1, r2, r5
@@ -4873,7 +4873,7 @@ GX_LoadBG0Char: @ 0x02073324
 	adds r1, r6, #0
 	adds r2, r2, r5
 	adds r3, r4, #0
-	bl func_02075ffc
+	bl MI_DmaCopy32
 	pop {r4, r5, r6, pc}
 .L0207334e:
 	adds r1, r2, r5
@@ -4904,7 +4904,7 @@ GXS_LoadBG0Char: @ 0x02073360
 	adds r1, r6, #0
 	adds r2, r2, r5
 	adds r3, r4, #0
-	bl func_02075ffc
+	bl MI_DmaCopy32
 	pop {r4, r5, r6, pc}
 .L0207338a:
 	adds r1, r2, r5
@@ -4935,7 +4935,7 @@ GX_LoadBG1Char: @ 0x0207339c
 	adds r1, r6, #0
 	adds r2, r2, r5
 	adds r3, r4, #0
-	bl func_02075ffc
+	bl MI_DmaCopy32
 	pop {r4, r5, r6, pc}
 .L020733c6:
 	adds r1, r2, r5
@@ -4966,7 +4966,7 @@ GXS_LoadBG1Char: @ 0x020733d8
 	adds r1, r6, #0
 	adds r2, r2, r5
 	adds r3, r4, #0
-	bl func_02075ffc
+	bl MI_DmaCopy32
 	pop {r4, r5, r6, pc}
 .L02073402:
 	adds r1, r2, r5
@@ -4997,7 +4997,7 @@ GX_LoadBG2Char: @ 0x02073414
 	adds r1, r6, #0
 	adds r2, r2, r5
 	adds r3, r4, #0
-	bl func_02075ffc
+	bl MI_DmaCopy32
 	pop {r4, r5, r6, pc}
 .L0207343e:
 	adds r1, r2, r5
@@ -5028,7 +5028,7 @@ GXS_LoadBG2Char: @ 0x02073450
 	adds r1, r6, #0
 	adds r2, r2, r5
 	adds r3, r4, #0
-	bl func_02075ffc
+	bl MI_DmaCopy32
 	pop {r4, r5, r6, pc}
 .L0207347a:
 	adds r1, r2, r5
@@ -5059,7 +5059,7 @@ GX_LoadBG3Char: @ 0x0207348c
 	adds r1, r6, #0
 	adds r2, r2, r5
 	adds r3, r4, #0
-	bl func_02075ffc
+	bl MI_DmaCopy32
 	pop {r4, r5, r6, pc}
 .L020734b6:
 	adds r1, r2, r5
@@ -5090,7 +5090,7 @@ GXS_LoadBG3Char: @ 0x020734c8
 	adds r1, r6, #0
 	adds r2, r2, r5
 	adds r3, r4, #0
-	bl func_02075ffc
+	bl MI_DmaCopy32
 	pop {r4, r5, r6, pc}
 .L020734f2:
 	adds r1, r2, r5
@@ -5153,7 +5153,7 @@ GX_LoadOBJExtPltt: @ 0x02073534
 	adds r0, r6, #0
 	adds r1, r5, #0
 	adds r3, r7, #0
-	bl func_020760f0
+	bl MI_DmaCopy32Async
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 .L02073564:
@@ -5221,7 +5221,7 @@ GXS_LoadOBJExtPltt: @ 0x020735b4
 	adds r0, r1, #0
 	adds r1, r5, #0
 	adds r2, r4, r2
-	bl func_020760f0
+	bl MI_DmaCopy32Async
 	add sp, #8
 	pop {r4, r5, r6, pc}
 .L020735e0:
@@ -5332,7 +5332,7 @@ GX_LoadTex: @ 0x02073658
 	adds r2, r2, r3
 	adds r1, r5, #0
 	adds r3, r4, #0
-	bl func_02075ffc
+	bl MI_DmaCopy32
 	b .L020736b4
 .L020736aa:
 	adds r1, r2, r3
@@ -5352,7 +5352,7 @@ GX_LoadTex: @ 0x02073658
 	adds r1, r5, r4
 	adds r2, r7, #0
 	subs r3, r6, r4
-	bl func_020760f0
+	bl MI_DmaCopy32Async
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 .L020736d4:
@@ -5374,7 +5374,7 @@ GX_LoadTex: @ 0x02073658
 	str r1, [sp, #4]
 	adds r1, r5, #0
 	adds r3, r6, #0
-	bl func_020760f0
+	bl MI_DmaCopy32Async
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 .L02073700:
@@ -5456,7 +5456,7 @@ GX_LoadTexPltt: @ 0x02073768
 	adds r0, r6, #0
 	adds r1, r5, #0
 	adds r3, r7, #0
-	bl func_020760f0
+	bl MI_DmaCopy32Async
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 .L02073798:
@@ -5836,8 +5836,8 @@ data_02073a84: @ 0x02073a84
 data_02073a88: @ 0x02073a88
 	.word 0x020daea0
 
-	thumb_func_start OSi_EnterDmaCallback
-OSi_EnterDmaCallback: @ 0x02073a8c
+	thumb_func_start OSi_EnterTimerCallback
+OSi_EnterTimerCallback: @ 0x02073a8c
 	push {r4, lr}
 	movs r3, #0xc
 	adds r4, r0, #0
@@ -5942,8 +5942,8 @@ OS_ResetRequestIrqMask: @ 0x02073b24
 data_02073b40: @ 0x02073b40
 	.word 0x04000208
 
-	thumb_func_start func_02073b44
-func_02073b44: @ 0x02073b44
+	thumb_func_start OS_SetIrqStackChecker
+OS_SetIrqStackChecker: @ 0x02073b44
 	ldr r3, data_02073b5c @ =0x027e0000
 	ldr r1, data_02073b60 @ =0xfddb597d
 	ldr r0, data_02073b64 @ =0x00003f7c
@@ -5967,8 +5967,8 @@ data_02073b68: @ 0x02073b68
 data_02073b6c: @ 0x02073b6c
 	.word 0x00000400
 
-	thumb_func_start func_02073b70
-func_02073b70: @ 0x02073b70
+	thumb_func_start OS_InitLock
+OS_InitLock: @ 0x02073b70
 	push {r3, r4, r5, lr}
 	ldr r0, data_02073be0 @ =0x020daf00
 	ldr r1, [r0]
@@ -5980,7 +5980,7 @@ func_02073b70: @ 0x02073b70
 	movs r2, #0
 	movs r0, #0x7e
 	str r2, [r1]
-	bl func_02073c1c
+	bl OS_LockByWord
 	ldr r5, data_02073be4 @ =0x027ffff0
 	ldrh r0, [r5, #6]
 	cmp r0, #0
@@ -6016,11 +6016,11 @@ func_02073b70: @ 0x02073b70
 	ldr r1, data_02073be4 @ =0x027ffff0
 	movs r0, #0x7e
 	movs r2, #0
-	bl func_02073c70
+	bl OS_UnlockByWord
 	ldr r1, data_02073be4 @ =0x027ffff0
 	movs r0, #0x7f
 	movs r2, #0
-	bl func_02073c1c
+	bl OS_LockByWord
 .L02073bde:
 	pop {r3, r4, r5, pc}
 data_02073be0: @ 0x02073be0
@@ -6032,14 +6032,14 @@ data_02073be8: @ 0x02073be8
 data_02073bec: @ 0x02073bec
 	.word 0x04000204
 
-	thumb_func_start func_02073bf0
-func_02073bf0: @ 0x02073bf0
+	thumb_func_start OSi_DoLockByWord
+OSi_DoLockByWord: @ 0x02073bf0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	adds r6, r2, #0
 	adds r7, r3, #0
-	bl func_02073c7c
+	bl OSi_DoTryLockByWord
 	cmp r0, #0
 	ble .L02073c1a
 .L02073c02:
@@ -6050,22 +6050,22 @@ func_02073bf0: @ 0x02073bf0
 	adds r1, r4, #0
 	adds r2, r6, #0
 	adds r3, r7, #0
-	bl func_02073c7c
+	bl OSi_DoTryLockByWord
 	cmp r0, #0
 	bgt .L02073c02
 .L02073c1a:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02073c1c
-func_02073c1c: @ 0x02073c1c
+	thumb_func_start OS_LockByWord
+OS_LockByWord: @ 0x02073c1c
 	push {r3, lr}
 	movs r3, #0
-	bl func_02073bf0
+	bl OSi_DoLockByWord
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02073c28
-func_02073c28: @ 0x02073c28
+	thumb_func_start OSi_DoUnlockByWord
+OSi_DoUnlockByWord: @ 0x02073c28
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r1, #0
 	ldrh r1, [r5, #4]
@@ -6105,16 +6105,16 @@ func_02073c28: @ 0x02073c28
 	movs r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02073c70
-func_02073c70: @ 0x02073c70
+	thumb_func_start OS_UnlockByWord
+OS_UnlockByWord: @ 0x02073c70
 	push {r3, lr}
 	movs r3, #0
-	bl func_02073c28
+	bl OSi_DoUnlockByWord
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02073c7c
-func_02073c7c: @ 0x02073c7c
+	thumb_func_start OSi_DoTryLockByWord
+OSi_DoTryLockByWord: @ 0x02073c7c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -6155,13 +6155,13 @@ func_02073c7c: @ 0x02073c7c
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02073cc8
-func_02073cc8: @ 0x02073cc8
+	thumb_func_start OS_UnlockCartridge
+OS_UnlockCartridge: @ 0x02073cc8
 	push {r3, lr}
 	ldr r1, data_02073cd8 @ =0x027fffe8
 	ldr r2, data_02073cdc @ =0x02073d11
 	movs r3, #1
-	bl func_02073c28
+	bl OSi_DoUnlockByWord
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_02073cd8: @ 0x02073cd8
@@ -6169,20 +6169,20 @@ data_02073cd8: @ 0x02073cd8
 data_02073cdc: @ 0x02073cdc
 	.word OSi_FreeCartridgeBus
 
-	thumb_func_start func_02073ce0
-func_02073ce0: @ 0x02073ce0
+	thumb_func_start OS_UnLockCartridge
+OS_UnLockCartridge: @ 0x02073ce0
 	ldr r1, data_02073ce4 @ =0x02073cc9
 	bx r1
 data_02073ce4: @ 0x02073ce4
-	.word func_02073cc8
+	.word OS_UnlockCartridge
 
-	thumb_func_start func_02073ce8
-func_02073ce8: @ 0x02073ce8
+	thumb_func_start OS_TryLockCartridge
+OS_TryLockCartridge: @ 0x02073ce8
 	push {r3, lr}
 	ldr r1, data_02073cf8 @ =0x027fffe8
 	ldr r2, data_02073cfc @ =0x02073d01
 	movs r3, #1
-	bl func_02073c7c
+	bl OSi_DoTryLockByWord
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_02073cf8: @ 0x02073cf8
@@ -6212,27 +6212,27 @@ OSi_FreeCartridgeBus: @ 0x02073d10
 data_02073d1c: @ 0x02073d1c
 	.word 0x04000204
 
-	thumb_func_start func_02073d20
-func_02073d20: @ 0x02073d20
+	thumb_func_start OS_LockCard
+OS_LockCard: @ 0x02073d20
 	ldr r3, data_02073d28 @ =0x02073c1d
 	ldr r1, data_02073d2c @ =0x027fffe0
 	ldr r2, data_02073d30 @ =0x02073d49
 	bx r3
 data_02073d28: @ 0x02073d28
-	.word func_02073c1c
+	.word OS_LockByWord
 data_02073d2c: @ 0x02073d2c
 	.word 0x027fffe0
 data_02073d30: @ 0x02073d30
 	.word OSi_AllocateCardBus
 
-	thumb_func_start func_02073d34
-func_02073d34: @ 0x02073d34
+	thumb_func_start OS_UnlockCard
+OS_UnlockCard: @ 0x02073d34
 	ldr r3, data_02073d3c @ =0x02073c71
 	ldr r1, data_02073d40 @ =0x027fffe0
 	ldr r2, data_02073d44 @ =0x02073d5d
 	bx r3
 data_02073d3c: @ 0x02073d3c
-	.word func_02073c70
+	.word OS_UnlockByWord
 data_02073d40: @ 0x02073d40
 	.word 0x027fffe0
 data_02073d44: @ 0x02073d44
@@ -6389,8 +6389,8 @@ func_02073e40: @ 0x02073e40
 	pop {r3, r4, r5, r6}
 	bx lr
 
-	thumb_func_start func_02073e70
-func_02073e70: @ 0x02073e70
+	thumb_func_start OS_SPrintf
+OS_SPrintf: @ 0x02073e70
 	push {r0, r1, r2, r3}
 	push {r3, lr}
 	add r3, sp, #0xc
@@ -6398,15 +6398,15 @@ func_02073e70: @ 0x02073e70
 	bics r3, r2
 	ldr r1, [sp, #0xc]
 	adds r2, r3, #4
-	bl func_02073e8c
+	bl OS_VSPrintf
 	pop {r3}
 	pop {r3}
 	add sp, #0x10
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02073e8c
-func_02073e8c: @ 0x02073e8c
+	thumb_func_start OS_VSPrintf
+OS_VSPrintf: @ 0x02073e8c
 	push {r4, lr}
 	adds r4, r1, #0
 	adds r3, r2, #0
@@ -7392,8 +7392,8 @@ OS_VSNPrintf: @ 0x02073ebc
 	add sp, #0x54
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02074594
-func_02074594: @ 0x02074594
+	thumb_func_start OSi_GetUnusedThreadId
+OSi_GetUnusedThreadId: @ 0x02074594
 	ldr r1, data_020745a0 @ =0x020daf04
 	ldr r0, [r1, #0x20]
 	adds3 r0, r0, 1
@@ -7403,8 +7403,8 @@ func_02074594: @ 0x02074594
 data_020745a0: @ 0x020745a0
 	.word 0x020daf04
 
-	thumb_func_start func_020745a4
-func_020745a4: @ 0x020745a4
+	thumb_func_start OSi_InsertLinkToQueue
+OSi_InsertLinkToQueue: @ 0x020745a4
 	push {r3, r4}
 	ldr r4, [r0]
 	b .L020745b2
@@ -7461,8 +7461,8 @@ func_020745a4: @ 0x020745a4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02074600
-func_02074600: @ 0x02074600
+	thumb_func_start OSi_RemoveLinkFromQueue
+OSi_RemoveLinkFromQueue: @ 0x02074600
 	ldr r2, [r0]
 	cmp r2, #0
 	beq .L0207461e
@@ -7484,8 +7484,8 @@ func_02074600: @ 0x02074600
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02074624
-func_02074624: @ 0x02074624
+	thumb_func_start OSi_RemoveSpecifiedLinkFromQueue
+OSi_RemoveSpecifiedLinkFromQueue: @ 0x02074624
 	push {r4, r5}
 	ldr r5, [r0]
 	adds r3, r5, #0
@@ -7525,8 +7525,8 @@ func_02074624: @ 0x02074624
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02074664
-func_02074664: @ 0x02074664
+	thumb_func_start OSi_RemoveMutexLinkFromQueue
+OSi_RemoveMutexLinkFromQueue: @ 0x02074664
 	ldr r2, [r0]
 	cmp r2, #0
 	beq .L0207467c
@@ -7544,8 +7544,8 @@ func_02074664: @ 0x02074664
 	adds r0, r2, #0
 	bx lr
 
-	thumb_func_start func_02074680
-func_02074680: @ 0x02074680
+	thumb_func_start OSi_InsertThreadToList
+OSi_InsertThreadToList: @ 0x02074680
 	push {r4, r5}
 	ldr r1, data_020746b4 @ =0x020daf04
 	movs r4, #0
@@ -7579,8 +7579,8 @@ func_02074680: @ 0x02074680
 data_020746b4: @ 0x020746b4
 	.word 0x020daf04
 
-	thumb_func_start func_020746b8
-func_020746b8: @ 0x020746b8
+	thumb_func_start OSi_RemoveThreadFromList
+OSi_RemoveThreadFromList: @ 0x020746b8
 	ldr r1, data_020746e0 @ =0x020daf04
 	movs r2, #0
 	ldr r1, [r1, #0x2c]
@@ -7630,7 +7630,7 @@ OS_RescheduleThread: @ 0x020746e4
 	ldr r0, data_02074750 @ =0x020daf04
 	ldr r0, [r0, #8]
 	ldr r4, [r0]
-	bl func_02074b94
+	bl OS_SelectThread
 	adds r5, r0, #0
 	cmp r4, r5
 	beq .L0207474c
@@ -7671,8 +7671,8 @@ data_02074750: @ 0x02074750
 data_02074754: @ 0x02074754
 	.word 0x020daf28
 
-	thumb_func_start func_02074758
-func_02074758: @ 0x02074758
+	thumb_func_start OS_InitThread
+OS_InitThread: @ 0x02074758
 	push {r3, lr}
 	sub sp, #8
 	ldr r1, data_020747f4 @ =0x020daf04
@@ -7733,7 +7733,7 @@ func_02074758: @ 0x02074758
 	strh r0, [r1, #0x26]
 	ldr r1, data_02074824 @ =0x027fffa0
 	str r2, [r1]
-	bl func_02074d20
+	bl OS_SetSwitchThreadCallback
 	movs r0, #0xc8
 	str r0, [sp]
 	movs r0, #0x1f
@@ -7742,7 +7742,7 @@ func_02074758: @ 0x02074758
 	ldr r1, data_0207482c @ =0x02074d3d
 	ldr r3, data_02074830 @ =0x020db180
 	movs r2, #0
-	bl func_02074844
+	bl OS_CreateThread
 	ldr r0, data_02074834 @ =0x020daf84
 	movs r1, #0x20
 	str r1, [r0, #0x24]
@@ -7781,14 +7781,14 @@ data_02074824: @ 0x02074824
 data_02074828: @ 0x02074828
 	.word 0x020daf38
 data_0207482c: @ 0x0207482c
-	.word func_02074d3c
+	.word OSi_IdleThreadProc
 data_02074830: @ 0x02074830
 	.word 0x020db180
 data_02074834: @ 0x02074834
 	.word 0x020daf84
 
-	thumb_func_start func_02074838
-func_02074838: @ 0x02074838
+	thumb_func_start OS_IsThreadAvailable
+OS_IsThreadAvailable: @ 0x02074838
 	ldr r0, data_02074840 @ =0x020daf10
 	ldr r0, [r0]
 	bx lr
@@ -7796,8 +7796,8 @@ func_02074838: @ 0x02074838
 data_02074840: @ 0x02074840
 	.word 0x020daf10
 
-	thumb_func_start func_02074844
-func_02074844: @ 0x02074844
+	thumb_func_start OS_CreateThread
+OS_CreateThread: @ 0x02074844
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -7806,7 +7806,7 @@ func_02074844: @ 0x02074844
 	adds r4, r3, #0
 	blx OS_DisableInterrupts
 	str r0, [sp, #4]
-	bl func_02074594
+	bl OSi_GetUnusedThreadId
 	ldr r1, [sp, #0x24]
 	str r1, [r5, #0x70]
 	str r0, [r5, #0x6c]
@@ -7814,7 +7814,7 @@ func_02074844: @ 0x02074844
 	str r0, [r5, #0x64]
 	str r0, [r5, #0x74]
 	adds r0, r5, #0
-	bl func_02074680
+	bl OSi_InsertThreadToList
 	adds r0, r5, #0
 	adds r0, #0x94
 	str r4, [r0]
@@ -7897,23 +7897,23 @@ data_02074910: @ 0x02074910
 data_02074914: @ 0x02074914
 	.word 0x7bf9dd5b
 data_02074918: @ 0x02074918
-	.word func_0207491c
+	.word OS_ExitThread
 
-	thumb_func_start func_0207491c
-func_0207491c: @ 0x0207491c
+	thumb_func_start OS_ExitThread
+OS_ExitThread: @ 0x0207491c
 	push {r3, lr}
 	blx OS_DisableInterrupts
 	ldr r0, data_02074930 @ =0x020daf04
 	movs r1, #0
 	ldr r0, [r0, #0x28]
-	bl func_02074934
+	bl OSi_ExitThread_ArgSpecified
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_02074930: @ 0x02074930
 	.word 0x020daf04
 
-	thumb_func_start func_02074934
-func_02074934: @ 0x02074934
+	thumb_func_start OSi_ExitThread_ArgSpecified
+OSi_ExitThread_ArgSpecified: @ 0x02074934
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	ldr r1, data_02074968 @ =0x020daf04
@@ -7935,16 +7935,16 @@ func_02074934: @ 0x02074934
 	pop {r3, r4, r5, pc}
 .L0207495e:
 	adds r0, r4, #0
-	bl func_02074970
+	bl OSi_ExitThread
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 data_02074968: @ 0x02074968
 	.word 0x020daf04
 data_0207496c: @ 0x0207496c
-	.word func_02074970
+	.word OSi_ExitThread
 
-	thumb_func_start func_02074970
-func_02074970: @ 0x02074970
+	thumb_func_start OSi_ExitThread
+OSi_ExitThread: @ 0x02074970
 	push {r3, lr}
 	ldr r1, data_02074994 @ =0x020daf04
 	ldr r1, [r1, #8]
@@ -7960,34 +7960,34 @@ func_02074970: @ 0x02074970
 	blx r2
 	blx OS_DisableInterrupts
 .L0207498e:
-	bl func_02074998
+	bl OSi_ExitThread_Destroy
 	pop {r3, pc}
 data_02074994: @ 0x02074994
 	.word 0x020daf04
 
-	thumb_func_start func_02074998
-func_02074998: @ 0x02074998
+	thumb_func_start OSi_ExitThread_Destroy
+OSi_ExitThread_Destroy: @ 0x02074998
 	push {r4, lr}
 	ldr r0, data_020749d8 @ =0x020daf04
 	ldr r0, [r0, #8]
 	ldr r4, [r0]
-	bl func_02074d48
+	bl OS_DisableScheduler
 	adds r0, r4, #0
-	bl func_020750dc
+	bl OSi_UnlockAllMutex
 	ldr r0, [r4, #0x78]
 	cmp r0, #0
 	beq .L020749b6
 	adds r1, r4, #0
-	bl func_02074624
+	bl OSi_RemoveSpecifiedLinkFromQueue
 .L020749b6:
 	adds r0, r4, #0
-	bl func_020746b8
+	bl OSi_RemoveThreadFromList
 	movs r0, #2
 	str r0, [r4, #0x64]
 	adds r4, #0x9c
 	adds r0, r4, #0
 	bl OS_WakeupThread
-	bl func_02074d6c
+	bl OS_EnableScheduler
 	bl func_02074bac
 	bl OS_Terminate
 	pop {r4, pc}
@@ -7995,8 +7995,8 @@ func_02074998: @ 0x02074998
 data_020749d8: @ 0x020749d8
 	.word 0x020daf04
 
-	thumb_func_start func_020749dc
-func_020749dc: @ 0x020749dc
+	thumb_func_start OS_DestroyThread
+OS_DestroyThread: @ 0x020749dc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	blx OS_DisableInterrupts
@@ -8005,27 +8005,27 @@ func_020749dc: @ 0x020749dc
 	ldr r0, [r0, #0x28]
 	cmp r0, r5
 	bne .L020749f2
-	bl func_02074998
+	bl OSi_ExitThread_Destroy
 .L020749f2:
-	bl func_02074d48
+	bl OS_DisableScheduler
 	adds r0, r5, #0
-	bl func_020750dc
+	bl OSi_UnlockAllMutex
 	adds r0, r5, #0
-	bl func_02074abc
+	bl OSi_CancelThreadAlarmForSleep
 	ldr r0, [r5, #0x78]
 	cmp r0, #0
 	beq .L02074a0e
 	adds r1, r5, #0
-	bl func_02074624
+	bl OSi_RemoveSpecifiedLinkFromQueue
 .L02074a0e:
 	adds r0, r5, #0
-	bl func_020746b8
+	bl OSi_RemoveThreadFromList
 	movs r0, #2
 	str r0, [r5, #0x64]
 	adds r5, #0x9c
 	adds r0, r5, #0
 	bl OS_WakeupThread
-	bl func_02074d6c
+	bl OS_EnableScheduler
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
 	bl func_02074bac
@@ -8060,10 +8060,10 @@ OS_KillThreadWithPriority: @ 0x02074a4c
 	bne .L02074a6a
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02074934
+	bl OSi_ExitThread_ArgSpecified
 .L02074a6a:
 	adds r0, r5, #0
-	bl func_02074abc
+	bl OSi_CancelThreadAlarmForSleep
 	ldr r0, data_02074ab4 @ =0x020daf04
 	ldr r2, [r0, #0x1c]
 	cmp r2, #0
@@ -8083,11 +8083,11 @@ OS_KillThreadWithPriority: @ 0x02074a4c
 	str r0, [r5]
 	movs r0, #1
 	str r0, [r5, #0x64]
-	bl func_02074d48
+	bl OS_DisableScheduler
 	adds r0, r5, #0
 	adds r1, r6, #0
 	bl func_02074c2c
-	bl func_02074d6c
+	bl OS_EnableScheduler
 	bl OS_RescheduleThread
 	adds r0, r7, #0
 	blx OS_RestoreInterrupts
@@ -8096,21 +8096,21 @@ OS_KillThreadWithPriority: @ 0x02074a4c
 data_02074ab4: @ 0x02074ab4
 	.word 0x020daf04
 data_02074ab8: @ 0x02074ab8
-	.word func_02074970
+	.word OSi_ExitThread
 
-	thumb_func_start func_02074abc
-func_02074abc: @ 0x02074abc
+	thumb_func_start OSi_CancelThreadAlarmForSleep
+OSi_CancelThreadAlarmForSleep: @ 0x02074abc
 	push {r3, lr}
 	adds r0, #0xb0
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L02074aca
-	bl func_02075b30
+	bl OS_CancelAlarm
 .L02074aca:
 	pop {r3, pc}
 
-	thumb_func_start func_02074acc
-func_02074acc: @ 0x02074acc
+	thumb_func_start OS_JoinThread
+OS_JoinThread: @ 0x02074acc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	blx OS_DisableInterrupts
@@ -8152,7 +8152,7 @@ OS_SleepThread: @ 0x02074afc
 	adds r0, r5, #0
 	adds r1, r4, #0
 	str r5, [r4, #0x78]
-	bl func_020745a4
+	bl OSi_InsertLinkToQueue
 .L02074b1a:
 	movs r0, #0
 	str r0, [r4, #0x64]
@@ -8178,7 +8178,7 @@ OS_WakeupThread: @ 0x02074b30
 	movs r4, #0
 .L02074b46:
 	adds r0, r5, #0
-	bl func_02074600
+	bl OSi_RemoveLinkFromQueue
 	str r6, [r0, #0x64]
 	adds r1, r0, #0
 	str r4, [r0, #0x78]
@@ -8216,8 +8216,8 @@ OS_WakeupThreadDirect: @ 0x02074b78
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02074b94
-func_02074b94: @ 0x02074b94
+	thumb_func_start OS_SelectThread
+OS_SelectThread: @ 0x02074b94
 	ldr r0, data_02074ba8 @ =0x020daf04
 	ldr r0, [r0, #0x2c]
 	b .L02074b9c
@@ -8351,7 +8351,7 @@ func_02074c2c: @ 0x02074c2c
 .L02074c76:
 	adds r0, r5, #0
 	str r7, [r5, #0x70]
-	bl func_02074680
+	bl OSi_InsertThreadToList
 	bl OS_RescheduleThread
 .L02074c82:
 	ldr r0, [sp]
@@ -8374,7 +8374,7 @@ OS_Sleep: @ 0x02074c98
 	sub sp, #0x34
 	adds r4, r0, #0
 	add r0, sp, #8
-	bl func_02075a14
+	bl OS_CreateAlarm
 	ldr r0, data_02074cfc @ =0x020daf04
 	ldr r0, [r0, #8]
 	ldr r0, [r0]
@@ -8400,7 +8400,7 @@ OS_Sleep: @ 0x02074c98
 	adds r1, r3, #0
 	ldr r3, data_02074d04 @ =0x02074d09
 	add r0, sp, #8
-	bl func_02075ae8
+	bl OS_SetAlarm
 	ldr r0, [sp, #4]
 	cmp r0, #0
 	beq .L02074cf2
@@ -8421,10 +8421,10 @@ data_02074cfc: @ 0x02074cfc
 data_02074d00: @ 0x02074d00
 	.word 0x000082ea
 data_02074d04: @ 0x02074d04
-	.word func_02074d08
+	.word OSi_SleepAlarmCallback
 
-	thumb_func_start func_02074d08
-func_02074d08: @ 0x02074d08
+	thumb_func_start OSi_SleepAlarmCallback
+OSi_SleepAlarmCallback: @ 0x02074d08
 	ldr r2, [r0]
 	movs r1, #0
 	str r1, [r0]
@@ -8438,8 +8438,8 @@ func_02074d08: @ 0x02074d08
 data_02074d1c: @ 0x02074d1c
 	.word OS_WakeupThreadDirect
 
-	thumb_func_start func_02074d20
-func_02074d20: @ 0x02074d20
+	thumb_func_start OS_SetSwitchThreadCallback
+OS_SetSwitchThreadCallback: @ 0x02074d20
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	blx OS_DisableInterrupts
@@ -8453,16 +8453,16 @@ func_02074d20: @ 0x02074d20
 data_02074d38: @ 0x02074d38
 	.word 0x020daf04
 
-	thumb_func_start func_02074d3c
-func_02074d3c: @ 0x02074d3c
+	thumb_func_start OSi_IdleThreadProc
+OSi_IdleThreadProc: @ 0x02074d3c
 	push {r3, lr}
 	blx OS_EnableInterrupts
 .L02074d42:
 	blx OS_Halt
 	b .L02074d42
 
-	thumb_func_start func_02074d48
-func_02074d48: @ 0x02074d48
+	thumb_func_start OS_DisableScheduler
+OS_DisableScheduler: @ 0x02074d48
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	ldr r2, data_02074d68 @ =0x020daf04
@@ -8481,8 +8481,8 @@ func_02074d48: @ 0x02074d48
 data_02074d68: @ 0x02074d68
 	.word 0x020daf04
 
-	thumb_func_start func_02074d6c
-func_02074d6c: @ 0x02074d6c
+	thumb_func_start OS_EnableScheduler
+OS_EnableScheduler: @ 0x02074d6c
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	ldr r1, data_02074d8c @ =0x020daf04
@@ -8598,8 +8598,8 @@ data_02074ea0: @ 0x02074ea0
 data_02074ea4: @ 0x02074ea4
 	.word data_020a0778
 
-	thumb_func_start func_02074ea8
-func_02074ea8: @ 0x02074ea8
+	thumb_func_start OS_InitMessageQueue
+OS_InitMessageQueue: @ 0x02074ea8
 	movs r3, #0
 	str r3, [r0, #4]
 	str r3, [r0]

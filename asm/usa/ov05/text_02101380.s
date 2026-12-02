@@ -1501,7 +1501,7 @@ MD5Digest: @ 0x02101e34
 	thumb_func_start current_time
 current_time: @ 0x02101e64
 	push {r3, lr}
-	bl func_02074194
+	bl OS_IsTickAvailable
 	cmp r0, #1
 	beq .Lov05_02101e7a
 	ldr r0, ov05_data_02101e90 @ =0x0213f118
@@ -2222,7 +2222,7 @@ ov05_data_02102350: @ 0x02102350
 time: @ 0x02102354
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02074194
+	bl OS_IsTickAvailable
 	cmp r0, #1
 	beq .Lov05_0210236c
 	ldr r0, ov05_data_02102388 @ =0x0213f118

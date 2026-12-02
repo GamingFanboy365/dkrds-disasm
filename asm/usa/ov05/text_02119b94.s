@@ -3639,7 +3639,7 @@ ov05_func_0211b6f4: @ 0x0211b6f4
 	ldr r1, [r3]
 	ldr r0, ov05_data_0211b7ac @ =0x00000110
 	adds r0, r1, r0
-	bl func_020746f8
+	bl OS_GetMacAddress
 	ldr r0, ov05_data_0211b7b0 @ =0x0211b661
 	ldr r1, ov05_data_0211b7b4 @ =0x0211b659
 	bl ov05_func_02113f5c
@@ -4100,12 +4100,12 @@ ov05_func_0211badc: @ 0x0211badc
 	ldr r0, ov05_data_0211bb78 @ =0xfffeffff
 	ands r1, r0
 	str r1, [r2]
-	bl func_02074194
+	bl OS_IsTickAvailable
 	cmp r0, #0
 	bne .Lov05_0211bb02
 	bl OS_Terminate
 .Lov05_0211bb02:
-	bl func_02074318
+	bl OS_IsAlarmAvailable
 	cmp r0, #0
 	bne .Lov05_0211bb0e
 	bl OS_Terminate
@@ -4117,7 +4117,7 @@ ov05_func_0211badc: @ 0x0211badc
 	mvns r0, r0
 	bl func_02076c24
 	bl TP_Init
-	bl func_02079278
+	bl RTC_Init
 	bl func_0206fb8c
 	ldr r2, ov05_data_0211bb74 @ =0x04001000
 	ldr r1, [r2]
@@ -6428,7 +6428,7 @@ ov05_func_0211cd84: @ 0x0211cd84
 	bl ov05_func_0212addc
 	str r0, [sp, #0x14]
 	add r0, sp, #0x1c
-	bl func_020746f8
+	bl OS_GetMacAddress
 	add r3, sp, #0x1c
 	ldrb r0, [r3, #1]
 	str r0, [sp]

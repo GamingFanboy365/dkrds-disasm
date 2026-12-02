@@ -1132,7 +1132,7 @@ func_0206d320: @ 0x0206d320
 	adds r0, r6, #0
 	adds r1, r7, #0
 	adds r2, r7, #0
-	bl func_0207382c
+	bl OS_ReceiveMessage
 	cmp r0, #0
 	bne .L0206d368
 .L0206d376:
@@ -5654,7 +5654,7 @@ GX_Init: @ 0x0206fa74
 	beq .L0206faea
 	adds r1, r3, #4
 	movs r3, #0x60
-	bl func_020748a0
+	bl MI_DmaFill32
 	ldr r0, data_0206fb34 @ =0x0400006c
 	movs r2, #0
 	strh r2, [r0]
@@ -5662,7 +5662,7 @@ GX_Init: @ 0x0206fa74
 	ldr r1, data_0206fb38 @ =0x04001000
 	ldr r0, [r0, #4]
 	movs r3, #0x70
-	bl func_020748a0
+	bl MI_DmaFill32
 	b .L0206fb02
 .L0206faea:
 	adds r0, r2, #0

@@ -177,19 +177,19 @@
 	.type OS_GetLockID, %function
 	.set OS_ReleaseLockID, 0x02073dc8
 	.type OS_ReleaseLockID, %function
-	.thumb_set func_02073e70, 0x02073e71
+	.thumb_set OS_SPrintf, 0x02073e71
 	.thumb_set OS_SNPrintf, 0x02073ea1
-	.thumb_set func_02074838, 0x02074839
-	.thumb_set func_02074844, 0x02074845
-	.thumb_set func_02074acc, 0x02074acd
+	.thumb_set OS_IsThreadAvailable, 0x02074839
+	.thumb_set OS_CreateThread, 0x02074845
+	.thumb_set OS_JoinThread, 0x02074acd
 	.thumb_set OS_IsThreadTerminated, 0x02074aed
 	.thumb_set OS_WakeupThreadDirect, 0x02074b79
 	.thumb_set OS_GetThreadPriority, 0x02074c95
 	.thumb_set OS_Sleep, 0x02074c99
-	.thumb_set func_02074ea8, 0x02074ea9
-	.thumb_set func_02074ebc, 0x02074ebd
-	.thumb_set func_02074f1c, 0x02074f1d
-	.thumb_set func_02075044, 0x02075045
+	.thumb_set OS_InitMessageQueue, 0x02074ea9
+	.thumb_set OS_SendMessage, 0x02074ebd
+	.thumb_set OS_ReceiveMessage, 0x02074f1d
+	.thumb_set OS_InitMutex, 0x02075045
 	.thumb_set OS_LockMutex, 0x02075051
 	.thumb_set OS_UnlockMutex, 0x020750a5
 	.set DC_InvalidateRange, 0x02075210
@@ -198,18 +198,18 @@
 	.type DC_StoreRange, %function
 	.set DC_FlushRange, 0x02075248
 	.type DC_FlushRange, %function
-	.thumb_set func_02075884, 0x02075885
+	.thumb_set OS_IsTickAvailable, 0x02075885
 	.thumb_set OS_GetTick, 0x020758d1
-	.thumb_set func_02075a08, 0x02075a09
-	.thumb_set func_02075a14, 0x02075a15
-	.thumb_set func_02075ae8, 0x02075ae9
-	.thumb_set func_02075b30, 0x02075b31
+	.thumb_set OS_IsAlarmAvailable, 0x02075a09
+	.thumb_set OS_CreateAlarm, 0x02075a15
+	.thumb_set OS_SetAlarm, 0x02075ae9
+	.thumb_set OS_CancelAlarm, 0x02075b31
 	.set func_02075ca4, 0x02075ca4
 	.type func_02075ca4, %function
 	.thumb_set OS_WaitVBlankIntr, 0x02075cb1
-	.thumb_set func_02075df4, 0x02075df5
-	.thumb_set func_02075e08, 0x02075e09
-	.thumb_set func_02075ed8, 0x02075ed9
+	.thumb_set OS_GetMacAddress, 0x02075df5
+	.thumb_set OS_GetOwnerInfo, 0x02075e09
+	.thumb_set OS_GetLowEntropyData, 0x02075ed9
 	.thumb_set OS_Terminate, 0x02075f79
 	.set MIi_CpuClear16, 0x02076194
 	.type MIi_CpuClear16, %function
@@ -251,22 +251,22 @@
 	.thumb_set TP_Init, 0x020798bd
 	.thumb_set TP_GetUserInfo, 0x02079905
 	.thumb_set TP_SetCalibrateParam, 0x0207997d
-	.thumb_set func_02079ad0, 0x02079ad1
-	.thumb_set func_02079b78, 0x02079b79
+	.thumb_set TP_RequestAutoSamplingStartAsync, 0x02079ad1
+	.thumb_set TP_RequestAutoSamplingStopAsync, 0x02079b79
 	.thumb_set func_02079bd8, 0x02079bd9
-	.thumb_set func_02079d60, 0x02079d61
+	.thumb_set TP_GetCalibratedPoint, 0x02079d61
 	.thumb_set func_02079e10, 0x02079e11
 	.thumb_set func_02079e20, 0x02079e21
 	.thumb_set func_0207a548, 0x0207a549
 	.thumb_set func_0207a7ec, 0x0207a7ed
 	.thumb_set func_0207a848, 0x0207a849
 	.thumb_set func_0207a894, 0x0207a895
-	.thumb_set func_0207a974, 0x0207a975
+	.thumb_set RTC_Init, 0x0207a975
 	.thumb_set func_0207a9fc, 0x0207a9fd
 	.thumb_set func_0207aa68, 0x0207aa69
-	.thumb_set func_0207aed0, 0x0207aed1
-	.thumb_set func_0207b1a8, 0x0207b1a9
-	.thumb_set func_0207b1bc, 0x0207b1bd
+	.thumb_set RTC_ConvertDateTimeToSecond, 0x0207aed1
+	.thumb_set CARD_LockRom, 0x0207b1a9
+	.thumb_set CARD_UnlockRom, 0x0207b1bd
 	.thumb_set func_0207baf0, 0x0207baf1
 	.thumb_set func_0207c4f8, 0x0207c4f9
 	.thumb_set func_0207c5bc, 0x0207c5bd

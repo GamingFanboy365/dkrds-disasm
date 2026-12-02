@@ -6770,7 +6770,7 @@ func_0207ff60: @ 0x0207ff60
 	ldrh r0, [r0]
 	adds r1, r6, r1
 	movs r3, #0xc0
-	bl func_02076038
+	bl MI_DmaCopy16
 	ldr r0, data_020802a0 @ =0x000005ec
 	str r4, [r6, r0]
 	b .L020801d6
@@ -6816,7 +6816,7 @@ func_0207ff60: @ 0x0207ff60
 	ldrh r0, [r0]
 	adds r1, r6, r1
 	movs r3, #0xc0
-	bl func_02076038
+	bl MI_DmaCopy16
 	ldr r0, data_020802a0 @ =0x000005ec
 	str r4, [r6, r0]
 .L020801d6:
@@ -7239,7 +7239,7 @@ func_020804ec: @ 0x020804ec
 	push {r3, lr}
 	sub sp, #8
 	add r0, sp, #0
-	bl func_02075df4
+	bl OS_GetMacAddress
 	movs r2, #0
 	adds r1, r2, #0
 	add r3, sp, #0
@@ -8501,7 +8501,7 @@ func_02080d7c: @ 0x02080d7c
 	blx OS_RestoreInterrupts
 	b .L02080d80
 .L02080e40:
-	bl func_0207491c
+	bl OS_ExitThread
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
@@ -8536,7 +8536,7 @@ func_02080e48: @ 0x02080e48
 	adds r0, r5, #0
 	adds r2, r5, #0
 	adds r3, r3, r4
-	bl func_02074844
+	bl OS_CreateThread
 	adds r0, r5, #0
 	bl OS_WakeupThreadDirect
 .L02080e90:

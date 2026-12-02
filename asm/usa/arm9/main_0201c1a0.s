@@ -7137,7 +7137,7 @@ func_0201f818: @ 0x0201f818
 	b .L0201f836
 .L0201f82e:
 	movs r0, #4
-	bl func_02073d10
+	bl OS_GetArenaLo
 	ldr r1, data_0201f854 @ =0x027e0b6c
 .L0201f836:
 	str r0, [r1]
@@ -7224,12 +7224,12 @@ func_0201f8c0: @ 0x0201f8c0
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	adds r6, r1, #0
-	bl func_02073bc8
+	bl OS_Init
 	movs r0, #0
-	bl func_02073d04
+	bl OS_GetArenaHi
 	adds r5, r0, #0
 	movs r0, #0
-	bl func_02073d10
+	bl OS_GetArenaLo
 	adds r1, r0, #0
 	movs r0, #0
 	adds r2, r5, #0
@@ -7239,17 +7239,17 @@ func_0201f8c0: @ 0x0201f8c0
 	ldr r0, data_0201f938 @ =0x020d0af0
 	str r1, [r0, #0x14]
 	movs r0, #0
-	bl func_02073e34
+	bl OS_SetArenaLo
 	movs r0, #0
-	bl func_02073d10
+	bl OS_GetArenaLo
 	adds r5, r0, #0
 	movs r0, #0
-	bl func_02073d04
+	bl OS_GetArenaHi
 	subs r5, r0, r5
 	movs r0, #0
 	adds r1, r5, #0
 	movs r2, #0x20
-	bl func_02073e40
+	bl OS_AllocFromArenaLo
 	ldr r2, data_0201f938 @ =0x020d0af0
 	adds r1, r0, r5
 	str r0, [r2, #0x14]
@@ -7262,7 +7262,7 @@ func_0201f8c0: @ 0x0201f8c0
 	str r0, [r1, #0xc]
 	str r0, [r1, #8]
 	ldr r0, data_0201f93c @ =0x020d0b08
-	bl func_02073954
+	bl OS_InitMutex
 	bl func_02020268
 	ldr r0, data_0201f938 @ =0x020d0af0
 	ldr r0, [r0]

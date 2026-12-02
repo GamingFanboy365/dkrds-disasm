@@ -2045,9 +2045,9 @@ func_02065b98: @ 0x02065b98
 	sub sp, #4
 	bl func_02065be8
 	ldr r0, data_02065bc8 @ =0x020d5c00
-	bl func_02074acc
+	bl OS_JoinThread
 	ldr r0, data_02065bcc @ =0x020d5cc0
-	bl func_020749dc
+	bl OS_DestroyThread
 	movs r0, #0
 	ldr r1, data_02065bd0 @ =0x020d5a68
 	str r0, [r1]
@@ -2250,7 +2250,7 @@ func_02065c28: @ 0x02065c28
 	ldr r0, data_02065dcc @ =0x020d5a1c
 	strh r1, [r0]
 	ldr r0, data_02065dd0 @ =0x020d5a74
-	bl func_02075df4
+	bl OS_GetMacAddress
 	movs r2, #0
 	ldr r0, data_02065dd4 @ =0x020d5a0c
 	strb r2, [r0]
@@ -2262,7 +2262,7 @@ func_02065c28: @ 0x02065c28
 	ldr r0, data_02065de0 @ =0x020d5cc0
 	ldr r1, data_02065de4 @ =0x02063d59
 	ldr r3, data_02065de8 @ =0x020d7240
-	bl func_02074844
+	bl OS_CreateThread
 	ldr r0, data_02065dd8 @ =0x00000800
 	str r0, [sp]
 	ldr r0, data_02065ddc @ =0x020a050c
@@ -2272,7 +2272,7 @@ func_02065c28: @ 0x02065c28
 	ldr r1, data_02065df0 @ =0x020631ad
 	movs r2, #0
 	ldr r3, data_02065df4 @ =0x020d6a40
-	bl func_02074844
+	bl OS_CreateThread
 	ldr r0, data_02065de0 @ =0x020d5cc0
 	bl OS_WakeupThreadDirect
 	ldr r0, data_02065dec @ =0x020d5c00
@@ -6907,7 +6907,7 @@ func_02068548: @ 0x02068548
 	bl func_0207aa68
 	add r0, sp, #0
 	add r1, sp, #0x10
-	bl func_0207aed0
+	bl RTC_ConvertDateTimeToSecond
 	ldr r1, data_0206856c @ =0x386d4380
 	adds r0, r0, r1
 	add sp, #0x1c

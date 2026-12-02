@@ -1518,7 +1518,7 @@ ov05_func_021267b8: @ 0x021267b8
 	ldr r1, ov05_data_021267e4 @ =0x02142720
 	ldrb r2, [r3]
 	ldrb r3, [r3, #1]
-	bl func_02072780
+	bl OS_SPrintf
 	add sp, #0xc
 	pop {pc}
 	.byte 0xc0, 0x46
@@ -1544,7 +1544,7 @@ ov05_func_021267e8: @ 0x021267e8
 	ldr r1, ov05_data_02126814 @ =0x02142720
 	ldrb r2, [r3]
 	ldrb r3, [r3, #1]
-	bl func_02072780
+	bl OS_SPrintf
 	add sp, #0xc
 	pop {pc}
 	.byte 0xc0, 0x46
@@ -1570,7 +1570,7 @@ ov05_func_02126818: @ 0x02126818
 	ldr r1, ov05_data_02126844 @ =0x02142720
 	ldrb r2, [r3]
 	ldrb r3, [r3, #1]
-	bl func_02072780
+	bl OS_SPrintf
 	add sp, #0xc
 	pop {pc}
 	.byte 0xc0, 0x46
@@ -1596,7 +1596,7 @@ ov05_func_02126848: @ 0x02126848
 	ldr r1, ov05_data_02126874 @ =0x02142720
 	ldrb r2, [r3]
 	ldrb r3, [r3, #1]
-	bl func_02072780
+	bl OS_SPrintf
 	add sp, #0xc
 	pop {pc}
 	.byte 0xc0, 0x46
@@ -1622,7 +1622,7 @@ ov05_func_02126878: @ 0x02126878
 	ldr r1, ov05_data_021268a4 @ =0x02142720
 	ldrb r2, [r3]
 	ldrb r3, [r3, #1]
-	bl func_02072780
+	bl OS_SPrintf
 	add sp, #0xc
 	pop {pc}
 	.byte 0xc0, 0x46
@@ -3746,7 +3746,7 @@ ov05_func_021277d8: @ 0x021277d8
 	ldr r1, ov05_data_021278d0 @ =0x0000137c
 	strh r0, [r2, r1]
 	add r0, sp, #0
-	bl func_0207470c
+	bl OS_GetOwnerInfo
 	ldr r0, ov05_data_021278d4 @ =0x0213ec84
 	ldr r1, ov05_data_021278ac @ =0x021470a0
 	ldr r2, [r1]
@@ -5726,7 +5726,7 @@ ov05_func_02128764: @ 0x02128764
 	adds r5, r0, #0
 	adds r4, r1, #0
 	add r0, sp, #0x28
-	bl func_0207470c
+	bl OS_GetOwnerInfo
 	add r2, sp, #4
 	ldrb r3, [r2]
 	movs r0, #0xf
@@ -6615,7 +6615,7 @@ ov05_func_02128e04: @ 0x02128e04
 	push {lr}
 	sub sp, #0xc
 	add r0, sp, #0
-	bl func_020746f8
+	bl OS_GetMacAddress
 	ldr r0, ov05_data_02128e80 @ =0x027ffc3c
 	ldr r3, [r0]
 	add r0, sp, #0

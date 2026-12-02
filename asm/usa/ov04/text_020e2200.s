@@ -1155,7 +1155,7 @@ CutsceneScene_UpdateInput: @ 0x020e29f4
 	adds r0, #0x48
 	adds r2, r4, #0
 	adds r3, r3, r6
-	bl func_02073154
+	bl OS_CreateThread
 	b .Lov04_020e2bb2
 .Lov04_020e2bac:
 	add sp, #0x10

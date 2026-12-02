@@ -4113,7 +4113,7 @@ func_02066e58: @ 0x02066e58
 	bl func_0207936c
 	add r0, sp, #0
 	add r1, sp, #0x10
-	bl func_020797d4
+	bl RTC_ConvertDateTimeToSecond
 	ldr r1, data_02066e7c @ =0x386d4380
 	adds r0, r0, r1
 	add sp, #0x1c

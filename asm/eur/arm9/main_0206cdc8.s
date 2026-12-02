@@ -3974,7 +3974,7 @@ func_0206ea10: @ 0x0206ea10
 	adds r0, r6, #0
 	adds r1, r7, #0
 	adds r2, r7, #0
-	bl func_02074f1c
+	bl OS_ReceiveMessage
 	cmp r0, #0
 	bne .L0206ea58
 .L0206ea66:

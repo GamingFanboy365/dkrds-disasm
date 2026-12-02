@@ -66,7 +66,7 @@ ov05_func_02139780: @ 0x02139780
 	strb r0, [r7, #0x1d]
 	add r0, sp, #0x18
 	adds r0, #2
-	bl func_02075df4
+	bl OS_GetMacAddress
 	movs r6, #0
 	add r5, sp, #0x18
 	adds r5, #2
@@ -76,14 +76,14 @@ ov05_func_02139780: @ 0x02139780
 	adds r0, r4, #0
 	ldr r1, ov05_data_02139944 @ =0x02146300
 	ldrb r2, [r5]
-	bl func_02073e70
+	bl OS_SPrintf
 	adds3 r5, r5, 1
 	adds3 r4, r4, 2
 	adds3 r6, r6, 1
 	cmp r6, #6
 	blt .Lov05_02139814
 	add r0, sp, #0x3c
-	bl func_02075e08
+	bl OS_GetOwnerInfo
 	add r0, sp, #0x3c
 	ldrb r1, [r0]
 	cmp r1, #6
@@ -162,7 +162,7 @@ ov05_func_02139780: @ 0x02139780
 	adds r0, r5, #0
 	ldr r1, ov05_data_02139944 @ =0x02146300
 	ldrb r2, [r6, r4]
-	bl func_02073e70
+	bl OS_SPrintf
 	adds3 r5, r5, 2
 	adds3 r4, r4, 1
 	cmp r4, #6
@@ -1790,7 +1790,7 @@ ov05_func_0213a544: @ 0x0213a544
 	bne .Lov05_0213a562
 	ldr r0, ov05_data_0213a594 @ =0x000019d0
 	adds r0, r4, r0
-	bl func_02075ed8
+	bl OS_GetLowEntropyData
 	ldr r0, ov05_data_0213a594 @ =0x000019d0
 	adds r0, r4, r0
 	movs r1, #0x20
@@ -1848,7 +1848,7 @@ ov05_func_0213a5a0: @ 0x0213a5a0
 	beq .Lov05_0213a5d2
 	ldr r0, ov05_data_0213a5e4 @ =0x00001b34
 	adds r0, r4, r0
-	bl func_02074acc
+	bl OS_JoinThread
 .Lov05_0213a5d2:
 	pop {r4, pc}
 ov05_data_0213a5d4: @ 0x0213a5d4
@@ -1873,10 +1873,10 @@ ov05_func_0213a5e8: @ 0x0213a5e8
 	str r1, [r5, r0]
 	ldr r0, ov05_data_0213a654 @ =0x00001bf4
 	adds r0, r5, r0
-	bl func_02075044
+	bl OS_InitMutex
 	ldr r0, ov05_data_0213a658 @ =0x00001a14
 	adds r0, r5, r0
-	bl func_02075044
+	bl OS_InitMutex
 	ldr r0, ov05_data_0213a65c @ =0x00001018
 	ldr r0, [r5, r0]
 	cmp r0, #1
@@ -1908,7 +1908,7 @@ ov05_func_0213a5e8: @ 0x0213a5e8
 	ldr r1, ov05_data_0213a670 @ =0x0213a1e5
 	adds r2, r5, #0
 	adds r3, r5, r3
-	bl func_02074844
+	bl OS_CreateThread
 	ldr r0, ov05_data_0213a668 @ =0x00001b34
 	adds r0, r5, r0
 	bl OS_WakeupThreadDirect
@@ -2237,7 +2237,7 @@ DWCi_NetCheck_Process: @ 0x0213a852
 	beq .Lov05_0213a8d2
 	ldr r0, ov05_data_0213ab88 @ =0x00001b34
 	adds r0, r1, r0
-	bl func_02074acc
+	bl OS_JoinThread
 .Lov05_0213a8d2:
 	ldr r0, [r4]
 	ldr r1, ov05_data_0213ab8c @ =0x00001020
@@ -2436,7 +2436,7 @@ DWCi_NetCheck_Process: @ 0x0213a852
 	beq .Lov05_0213aa80
 	ldr r0, ov05_data_0213ab88 @ =0x00001b34
 	adds r0, r1, r0
-	bl func_02074acc
+	bl OS_JoinThread
 .Lov05_0213aa80:
 	ldr r0, ov05_data_0213ab68 @ =0x0214ae34
 	ldr r0, [r0]
@@ -2797,7 +2797,7 @@ ov05_data_0213abd0: @ 0x0213abd0
 	beq .Lov05_0213ad7c
 	ldr r0, ov05_data_0213af3c @ =0x00001b34
 	adds r0, r1, r0
-	bl func_02074acc
+	bl OS_JoinThread
 .Lov05_0213ad7c:
 	ldr r0, [r4]
 	ldr r1, ov05_data_0213af40 @ =0x00001020
@@ -3227,7 +3227,7 @@ ov05_data_0213af58: @ 0x0213af58
 	beq .Lov05_0213b11c
 	ldr r1, ov05_data_0213b240 @ =0x00001b34
 	adds r0, r0, r1
-	bl func_02074acc
+	bl OS_JoinThread
 .Lov05_0213b11c:
 	ldr r0, [r4]
 	ldr r1, ov05_data_0213b244 @ =0x00001020
@@ -3417,7 +3417,7 @@ ov05_func_0213b264: @ 0x0213b264
 	adds r0, r2, r0
 	ldr r1, ov05_data_0213b2b8 @ =0x0213a7fd
 	adds r3, r2, r3
-	bl func_02074844
+	bl OS_CreateThread
 	ldr r0, ov05_data_0213b2a8 @ =0x0214ae28
 	ldr r1, [r0]
 	ldr r0, ov05_data_0213b2b0 @ =0x0000111c
@@ -3498,7 +3498,7 @@ ov05_func_0213b300: @ 0x0213b300
 	beq .Lov05_0213b330
 	ldr r0, ov05_data_0213b34c @ =0x0000111c
 	adds r0, r1, r0
-	bl func_02074acc
+	bl OS_JoinThread
 .Lov05_0213b330:
 	movs r0, #6
 	mvns r2, r0
@@ -3669,7 +3669,7 @@ DWCi_NetCheck_Alloc: @ 0x0213b3f0
 	ldr r1, [r0]
 	ldr r0, ov05_data_0213b4a0 @ =0x000011dc
 	adds r0, r1, r0
-	bl func_02075044
+	bl OS_InitMutex
 	bl ov05_func_0213b264
 	movs r0, #0
 	add sp, #4
@@ -3758,7 +3758,7 @@ ov05_func_0213b4a4: @ 0x0213b4a4
 	bne .Lov05_0213b60a
 	add r0, sp, #8
 	add r1, sp, #0x18
-	bl func_0207aed0
+	bl RTC_ConvertDateTimeToSecond
 	str r0, [sp]
 	adds r6, r1, #0
 	movs r0, #0
@@ -3856,7 +3856,7 @@ ov05_func_0213b4a4: @ 0x0213b4a4
 	beq .Lov05_0213b60a
 	add r0, sp, #8
 	add r1, sp, #0x18
-	bl func_0207aed0
+	bl RTC_ConvertDateTimeToSecond
 	movs r2, #0
 	mvns r4, r2
 	adds r3, r1, #0

@@ -780,7 +780,7 @@ func_02075288: @ 0x02075288
 	movs r1, #1
 	str r1, [r0]
 	ldr r0, data_020752ac @ =0x020d896c
-	bl func_02073954
+	bl OS_InitMutex
 	bl func_020752d0
 	bl func_02075734
 .L020752a4:
@@ -4868,7 +4868,7 @@ data_02076f78: @ 0x02076f78
 func_02076f7c: @ 0x02076f7c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0207a6a8
+	bl CARD_IsPulledOut
 	cmp r0, #0
 	beq .L02076f8c
 	movs r1, #5
@@ -4925,7 +4925,7 @@ func_02076fc8: @ 0x02076fc8
 	ldr r0, [r0]
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl func_02079aac
+	bl CARD_LockRom
 	movs r0, #0
 	pop {r3, pc}
 .L02076fe8:
@@ -4933,7 +4933,7 @@ func_02076fc8: @ 0x02076fc8
 	ldr r0, [r0]
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl func_02079ac0
+	bl CARD_UnlockRom
 	movs r0, #0
 	pop {r3, pc}
 .L02076ff8:
@@ -5203,8 +5203,8 @@ func_02077150: @ 0x02077150
 	add sp, #0x5c
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start func_020771ec
-func_020771ec: @ 0x020771ec
+	thumb_func_start FS_LoadOverlayInfo
+FS_LoadOverlayInfo: @ 0x020771ec
 	push {r3, r4, r5, lr}
 	sub sp, #0x60
 	adds r5, r0, #0
@@ -5285,8 +5285,8 @@ data_02077284: @ 0x02077284
 data_02077288: @ 0x02077288
 	.word 0x020da594
 
-	thumb_func_start func_0207728c
-func_0207728c: @ 0x0207728c
+	thumb_func_start FS_LoadOverlayImage
+FS_LoadOverlayImage: @ 0x0207728c
 	push {r3, r4, r5, lr}
 	sub sp, #0x50
 	adds r4, r0, #0
@@ -5375,8 +5375,8 @@ func_020772e8: @ 0x020772e8
 data_0207733c: @ 0x0207733c
 	.word data_0209da4c
 
-	thumb_func_start func_02077340
-func_02077340: @ 0x02077340
+	thumb_func_start FS_StartOverlay
+FS_StartOverlay: @ 0x02077340
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	bl func_020770fc
@@ -5555,19 +5555,19 @@ func_02077478: @ 0x02077478
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02077484
-func_02077484: @ 0x02077484
+	thumb_func_start FS_LoadOverlay
+FS_LoadOverlay: @ 0x02077484
 	push {lr}
 	sub sp, #0x2c
 	adds r3, r0, #0
 	adds r2, r1, #0
 	add r0, sp, #0
 	adds r1, r3, #0
-	bl func_020771ec
+	bl FS_LoadOverlayInfo
 	cmp r0, #0
 	beq .L020774a2
 	add r0, sp, #0
-	bl func_0207728c
+	bl FS_LoadOverlayImage
 	cmp r0, #0
 	bne .L020774a8
 .L020774a2:
@@ -5576,7 +5576,7 @@ func_02077484: @ 0x02077484
 	pop {pc}
 .L020774a8:
 	add r0, sp, #0
-	bl func_02077340
+	bl FS_StartOverlay
 	movs r0, #1
 	add sp, #0x2c
 	pop {pc}
@@ -6935,8 +6935,8 @@ CPi_RestoreContext: @ 0x02078014
 data_0207804c: @ 0x0207804c
 	.word 0x04000290
 
-	thumb_func_start func_02078050
-func_02078050: @ 0x02078050
+	thumb_func_start TPi_TpCallback
+TPi_TpCallback: @ 0x02078050
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	lsls r0, r1, #0x10
@@ -7172,7 +7172,7 @@ TP_Init: @ 0x020781c0
 data_02078200: @ 0x02078200
 	.word 0x020da5f0
 data_02078204: @ 0x02078204
-	.word func_02078050
+	.word TPi_TpCallback
 
 	thumb_func_start TP_GetUserInfo
 TP_GetUserInfo: @ 0x02078208
@@ -7220,7 +7220,7 @@ TP_GetUserInfo: @ 0x02078208
 	str r0, [sp, #0x10]
 	adds r0, r7, #0
 	mov r3, ip
-	bl func_020784e8
+	bl TP_CalcCalibrateParam
 	cmp r0, #0
 	beq .L02078276
 .L02078266:
@@ -7386,8 +7386,8 @@ TP_RequestSamplingAsync: @ 0x02078330
 data_0207838c: @ 0x0207838c
 	.word 0x020da5f0
 
-	thumb_func_start func_02078390
-func_02078390: @ 0x02078390
+	thumb_func_start TP_WaitRawResult
+TP_WaitRawResult: @ 0x02078390
 	push {r3, lr}
 	ldr r1, data_020783bc @ =0x020da5f0
 	movs r2, #1
@@ -7406,7 +7406,7 @@ func_02078390: @ 0x02078390
 	ldrh r1, [r1, #0xe]
 	strh r1, [r0, #6]
 	adds r1, r0, #0
-	bl func_02078664
+	bl TP_GetCalibratedPoint
 	movs r0, #0
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -7420,12 +7420,12 @@ TP_WaitCalibratedResult: @ 0x020783c0
 	movs r0, #1
 	bl func_02078714
 	adds r0, r4, #0
-	bl func_02078390
+	bl TP_WaitRawResult
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020783d4
-func_020783d4: @ 0x020783d4
+	thumb_func_start TP_RequestAutoSamplingStartAsync
+TP_RequestAutoSamplingStartAsync: @ 0x020783d4
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r5, data_02078470 @ =0x020da5f0
 	adds r4, r1, #0
@@ -7513,8 +7513,8 @@ data_02078474: @ 0x02078474
 data_02078478: @ 0x02078478
 	.word 0x01010000
 
-	thumb_func_start func_0207847c
-func_0207847c: @ 0x0207847c
+	thumb_func_start TP_RequestAutoSamplingStopAsync
+TP_RequestAutoSamplingStopAsync: @ 0x0207847c
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
@@ -7573,8 +7573,8 @@ func_020784dc: @ 0x020784dc
 data_020784e4: @ 0x020784e4
 	.word 0x020da5f0
 
-	thumb_func_start func_020784e8
-func_020784e8: @ 0x020784e8
+	thumb_func_start TP_CalcCalibrateParam
+TP_CalcCalibrateParam: @ 0x020784e8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r4, r0, #0
@@ -7778,8 +7778,8 @@ data_0207865c: @ 0x0207865c
 data_02078660: @ 0x02078660
 	.word 0xffff8000
 
-	thumb_func_start func_02078664
-func_02078664: @ 0x02078664
+	thumb_func_start TP_GetCalibratedPoint
+TP_GetCalibratedPoint: @ 0x02078664
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, data_0207870c @ =0x020da5f0
@@ -8420,8 +8420,8 @@ func_02078ab0: @ 0x02078ab0
 data_02078ad0: @ 0x02078ad0
 	.word 0x020da64c
 
-	thumb_func_start func_02078ad4
-func_02078ad4: @ 0x02078ad4
+	thumb_func_start PM_Init
+PM_Init: @ 0x02078ad4
 	push {r3, r4, r5, lr}
 	ldr r0, data_02078b24 @ =0x020da64c
 	ldrh r1, [r0]
@@ -8454,7 +8454,7 @@ func_02078ad4: @ 0x02078ad4
 	cmp r1, #5
 	blt .L02078b0a
 	ldr r0, data_02078b30 @ =0x020da674
-	bl func_02073954
+	bl OS_InitMutex
 	ldr r0, data_02078b34 @ =0x027ffc3c
 	ldr r1, [r0]
 	ldr r0, data_02078b24 @ =0x020da64c
@@ -8464,7 +8464,7 @@ func_02078ad4: @ 0x02078ad4
 data_02078b24: @ 0x02078b24
 	.word 0x020da64c
 data_02078b28: @ 0x02078b28
-	.word func_02078b38
+	.word PMi_CommonCallback
 data_02078b2c: @ 0x02078b2c
 	.word 0x020da68c
 data_02078b30: @ 0x02078b30
@@ -8472,8 +8472,8 @@ data_02078b30: @ 0x02078b30
 data_02078b34: @ 0x02078b34
 	.word 0x027ffc3c
 
-	thumb_func_start func_02078b38
-func_02078b38: @ 0x02078b38
+	thumb_func_start PMi_CommonCallback
+PMi_CommonCallback: @ 0x02078b38
 	push {r3, lr}
 	cmp r2, #0
 	beq .L02078b46

@@ -4608,14 +4608,14 @@ ov05_func_02113af0: @ 0x02113af0
 	movs r0, #0
 	str r0, [sp, #0x10]
 	add r0, sp, #0x1c
-	bl func_02074324
+	bl OS_CreateAlarm
 	movs r0, #0x12
 	str r0, [sp]
 	add r0, sp, #0x1c
 	ldr r1, ov05_data_02113cc0 @ =0x003fec42
 	movs r2, #0
 	ldr r3, ov05_data_02113cc4 @ =0x0211404d
-	bl func_020743f8
+	bl OS_SetAlarm
 	ldr r0, ov05_data_02113cc8 @ =0x00030000
 	orrs r6, r0
 	ldr r7, ov05_data_02113ccc @ =0x021458e0
@@ -4624,7 +4624,7 @@ ov05_func_02113af0: @ 0x02113af0
 	ldr r0, ov05_data_02113cd0 @ =0x02145860
 	add r1, sp, #0x18
 	movs r2, #1
-	bl func_0207382c
+	bl OS_ReceiveMessage
 	ldr r0, [sp, #0x18]
 	cmp r0, #0x13
 	bhi .Lov05_02113c6e
@@ -4652,7 +4652,7 @@ ov05_func_02113af0: @ 0x02113af0
 	cmp r4, #0
 	bne .Lov05_02113ba2
 	add r0, sp, #0x1c
-	bl func_02074440
+	bl OS_CancelAlarm
 	ldr r5, ov05_data_02113cd0 @ =0x02145860
 	add r4, sp, #0x18
 	movs r6, #0
@@ -4660,7 +4660,7 @@ ov05_func_02113af0: @ 0x02113af0
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl func_0207382c
+	bl OS_ReceiveMessage
 	cmp r0, #1
 	beq .Lov05_02113c80
 .Lov05_02113c8e:
@@ -4752,18 +4752,18 @@ ov05_func_02113cd4: @ 0x02113cd4
 	b .Lov05_02113e34
 .Lov05_02113d2e:
 	add r0, sp, #0x18
-	bl func_02074324
+	bl OS_CreateAlarm
 	movs r0, #0x13
 	str r0, [sp]
 	add r0, sp, #0x18
 	ldr r1, ov05_data_02113e58 @ =0x003fec42
 	movs r2, r6
 	ldr r3, ov05_data_02113e5c @ =0x0211404d
-	bl func_020743f8
+	bl OS_SetAlarm
 	ldr r0, ov05_data_02113e60 @ =0x02145860
 	add r1, sp, #0x14
 	movs r2, #1
-	bl func_0207382c
+	bl OS_ReceiveMessage
 	ldr r0, [sp, #0x14]
 	cmp r0, #0x13
 	bhi .Lov05_02113e1a
@@ -4790,7 +4790,7 @@ ov05_func_02113cd4: @ 0x02113cd4
 	.byte 0xf6, 0xdb
 .Lov05_02113e1a:
 	add r0, sp, #0x18
-	bl func_02074440
+	bl OS_CancelAlarm
 	ldr r5, ov05_data_02113e60 @ =0x02145860
 	add r4, sp, #0x14
 	movs r6, #0
@@ -4798,7 +4798,7 @@ ov05_func_02113cd4: @ 0x02113cd4
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl func_0207382c
+	bl OS_ReceiveMessage
 	cmp r0, #1
 	beq .Lov05_02113e26
 .Lov05_02113e34:
@@ -4843,7 +4843,7 @@ ov05_func_02113e64: @ 0x02113e64
 	adds r0, r6, #0
 	adds r1, r7, #0
 	movs r2, #1
-	bl func_0207382c
+	bl OS_ReceiveMessage
 	ldr r0, [sp]
 	cmp r0, #0xe
 	bne .Lov05_02113e8c
@@ -4891,7 +4891,7 @@ ov05_func_02113ea0: @ 0x02113ea0
 	ldr r0, ov05_data_02113f50 @ =0x02145860
 	add r1, sp, #0
 	movs r2, #1
-	bl func_0207382c
+	bl OS_ReceiveMessage
 	ldr r0, [sp]
 	cmp r0, #0x14
 	bhi .Lov05_02113f28
@@ -4941,7 +4941,7 @@ ov05_func_02113f5c: @ 0x02113f5c
 	ldr r0, ov05_data_02114030 @ =0x02145860
 	ldr r1, ov05_data_02114034 @ =0x02145850
 	movs r2, #4
-	bl func_020737b8
+	bl OS_InitMessageQueue
 	cmp r5, #0
 	beq .Lov05_02113f78
 	cmp r6, #0
@@ -4992,7 +4992,7 @@ ov05_func_02113f5c: @ 0x02113f5c
 	adds r0, r5, #0
 	adds r1, r6, #0
 	adds r2, r7, #0
-	bl func_0207382c
+	bl OS_ReceiveMessage
 	ldr r0, [sp]
 	cmp r0, #0xf
 	bhi .Lov05_02114012
@@ -5050,7 +5050,7 @@ ov05_func_0211404c: @ 0x0211404c
 ov05_data_02114058: @ 0x02114058
 	.word 0x02145860
 ov05_data_0211405c: @ 0x0211405c
-	.word func_020737cc
+	.word OS_SendMessage
 
 	thumb_func_start ov05_func_02114060
 ov05_func_02114060: @ 0x02114060
@@ -5063,7 +5063,7 @@ ov05_func_02114060: @ 0x02114060
 ov05_data_0211406c: @ 0x0211406c
 	.word 0x02145860
 ov05_data_02114070: @ 0x02114070
-	.word func_020737cc
+	.word OS_SendMessage
 
 	thumb_func_start ov05_func_02114074
 ov05_func_02114074: @ 0x02114074
@@ -5923,7 +5923,7 @@ ov05_func_021149f0: @ 0x021149f0
 	adds r0, r4, #0
 	bl OS_WakeupThreadDirect
 	adds r0, r4, #0
-	bl func_020733dc
+	bl OS_JoinThread
 	adds r0, r4, #0
 	bl OS_IsThreadTerminated
 	cmp r0, #0
@@ -6048,7 +6048,7 @@ ov05_func_02114aa8: @ 0x02114aa8
 	pop {r3}
 	bx r3
 .Lov05_02114b22:
-	bl func_02073148
+	bl OS_IsThreadAvailable
 	cmp r0, #1
 	beq .Lov05_02114b3a
 	movs r0, #8
@@ -6072,7 +6072,7 @@ ov05_func_02114aa8: @ 0x02114aa8
 	movs r4, #7
 	bics r3, r4
 	adds r3, r5, r3
-	bl func_02073154
+	bl OS_CreateThread
 	movs r1, #1
 	ldr r0, ov05_data_02114b9c @ =0x02145a28
 	str r1, [r0]

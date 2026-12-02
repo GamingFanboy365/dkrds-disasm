@@ -3929,7 +3929,7 @@ func_0207e860: @ 0x0207e860
 	ldrh r0, [r0]
 	adds r1, r6, r1
 	movs r3, #0xc0
-	bl func_0207493c
+	bl MI_DmaCopy16
 	ldr r0, data_0207eba0 @ =0x000005ec
 	str r4, [r6, r0]
 	b .L0207ead6
@@ -3975,7 +3975,7 @@ func_0207e860: @ 0x0207e860
 	ldrh r0, [r0]
 	adds r1, r6, r1
 	movs r3, #0xc0
-	bl func_0207493c
+	bl MI_DmaCopy16
 	ldr r0, data_0207eba0 @ =0x000005ec
 	str r4, [r6, r0]
 .L0207ead6:
@@ -4398,7 +4398,7 @@ func_0207edec: @ 0x0207edec
 	push {r3, lr}
 	sub sp, #8
 	add r0, sp, #0
-	bl func_020746f8
+	bl OS_GetMacAddress
 	movs r2, #0
 	adds r1, r2, #0
 	add r3, sp, #0
@@ -5660,7 +5660,7 @@ func_0207f67c: @ 0x0207f67c
 	blx OS_RestoreInterrupts
 	b .L0207f680
 .L0207f740:
-	bl func_0207322c
+	bl OS_ExitThread
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
@@ -5695,7 +5695,7 @@ func_0207f748: @ 0x0207f748
 	adds r0, r5, #0
 	adds r2, r5, #0
 	adds r3, r3, r4
-	bl func_02073154
+	bl OS_CreateThread
 	adds r0, r5, #0
 	bl OS_WakeupThreadDirect
 .L0207f790:
@@ -6440,7 +6440,7 @@ func_0207fca0: @ 0x0207fca0
 	str r0, [r4]
 	bne .L0207fcd4
 	adds r0, r5, #0
-	bl func_020725f8
+	bl OS_TryLockCartridge
 	cmp r0, #0
 	beq .L0207fcd4
 	ldr r0, [r4, #4]
@@ -6461,7 +6461,7 @@ func_0207fcdc: @ 0x0207fcdc
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .L0207fcea
-	bl func_020725f0
+	bl OS_UnLockCartridge
 .L0207fcea:
 	ldr r0, [r4, #4]
 	blx OS_RestoreInterrupts
@@ -6627,7 +6627,7 @@ func_0207fdd4: @ 0x0207fdd4
 	movs r0, #1
 	adds r2, #0x80
 	movs r3, #0x40
-	bl func_0207493c
+	bl MI_DmaCopy16
 	ldr r2, data_0207ff04 @ =0x04000204
 	ldr r0, data_0207ff08 @ =0xffff7fff
 	ldrh r1, [r2]
@@ -7086,7 +7086,7 @@ func_02080148: @ 0x02080148
 	ldr r3, data_020801a8 @ =0x020e1c94
 	adds r0, r5, #0
 	adds r2, r5, #0
-	bl func_02073154
+	bl OS_CreateThread
 	adds r0, r5, #0
 	bl OS_WakeupThreadDirect
 .L02080190:
@@ -7184,7 +7184,7 @@ func_020801b8: @ 0x020801b8
 	blx OS_RestoreInterrupts
 	b .L020801c0
 .L02080240:
-	bl func_0207322c
+	bl OS_ExitThread
 	add sp, #0x24
 	pop {r4, r5, r6, r7, pc}
 data_02080248: @ 0x02080248
@@ -7569,7 +7569,7 @@ data_020804b0: @ 0x020804b0
 func_020804b4: @ 0x020804b4
 	push {r3, r4, r5, lr}
 	ldr r0, data_02080548 @ =0x020e1dec
-	bl func_02073a18
+	bl OS_TryLockMutex
 	cmp r0, #0
 	bne .L020804d2
 	ldr r0, data_0208054c @ =0x020d8608

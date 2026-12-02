@@ -1134,7 +1134,7 @@ func_02061334: @ 0x02061334
 	bne .L02061412
 	adds r0, r4, #0
 	adds r0, #0xe0
-	bl func_02075108
+	bl OS_TryLockMutex
 	cmp r0, #0
 	bne .L0206141a
 	movs r0, #5
@@ -1843,7 +1843,7 @@ func_02061884: @ 0x02061884
 .L02061912:
 	adds r0, r4, #0
 	adds r0, #0xe0
-	bl func_02075108
+	bl OS_TryLockMutex
 	cmp r0, #0
 	bne .L0206192a
 	movs r0, #5
@@ -2037,14 +2037,14 @@ func_02061a70: @ 0x02061a70
 	cmp r5, #0
 	beq .L02061ad6
 	adds r0, #0x20
-	bl func_02074acc
+	bl OS_JoinThread
 	blx OS_DisableInterrupts
 	str r0, [sp]
-	bl func_02074d48
+	bl OS_DisableScheduler
 	adds r0, r5, #0
 	add r1, sp, #4
 	movs r2, #0
-	bl func_02074f1c
+	bl OS_ReceiveMessage
 	cmp r0, #0
 	beq .L02061ac8
 	movs r0, #0xa
@@ -2060,7 +2060,7 @@ func_02061a70: @ 0x02061a70
 	beq .L02061ab4
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl func_02074ebc
+	bl OS_SendMessage
 .L02061ab4:
 	ldr r0, [sp, #4]
 	bl func_02060590
@@ -2068,11 +2068,11 @@ func_02061a70: @ 0x02061a70
 	adds r0, r5, #0
 	adds r1, r7, #0
 	adds r2, r6, #0
-	bl func_02074f1c
+	bl OS_ReceiveMessage
 	cmp r0, #0
 	bne .L02061aa0
 .L02061ac8:
-	bl func_02074d6c
+	bl OS_EnableScheduler
 	bl func_02074bac
 	ldr r0, [sp]
 	blx OS_RestoreInterrupts
@@ -2196,7 +2196,7 @@ func_02061b9c: @ 0x02061b9c
 	beq .L02061bca
 	ldr r0, [r4, #0x68]
 	adds r0, #0x20
-	bl func_02074acc
+	bl OS_JoinThread
 	bl func_02063a38
 	bl func_020639dc
 	bl func_02063c0c

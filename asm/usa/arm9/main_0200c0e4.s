@@ -3694,7 +3694,7 @@ AssetSet_ReadAll: @ 0x0200db0c
 	ldr r1, data_0200dc68 @ =0x0209380c
 	add r0, sp, #0x24
 	adds r2, r6, #0
-	bl func_02072780
+	bl OS_SPrintf
 	add r0, sp, #0x24
 	bl File_GetSize
 	adds r7, r7, r0

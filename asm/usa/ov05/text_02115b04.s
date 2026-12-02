@@ -2286,7 +2286,7 @@ ov05_data_021171c0: @ 0x021171c0
 ov05_func_021171c4: @ 0x021171c4
 	push {lr}
 	sub sp, #4
-	bl func_020746f8
+	bl OS_GetMacAddress
 	movs r0, #1
 	add sp, #4
 	pop {r3}
@@ -2986,14 +2986,14 @@ ov05_func_0211767c: @ 0x0211767c
 	b .Lov05_0211791c
 .Lov05_021176f6:
 	adds r0, r6, #0
-	bl func_02074324
+	bl OS_CreateAlarm
 	movs r0, #0x13
 	str r0, [sp]
 	adds r0, r6, #0
 	ldr r1, ov05_data_02117948 @ =0x000ffb10
 	ldr r2, [sp, #0x2c]
 	ldr r3, ov05_data_0211794c @ =0x02117e21
-	bl func_020743f8
+	bl OS_SetAlarm
 	movs r5, #1
 	ldr r4, [sp, #0x30]
 .Lov05_02117710:
@@ -3039,7 +3039,7 @@ ov05_func_0211767c: @ 0x0211767c
 	bne .Lov05_02117710
 .Lov05_021177ac:
 	adds r0, r6, #0
-	bl func_02074440
+	bl OS_CancelAlarm
 .Lov05_021177b2:
 	bl ov05_func_02117e68
 	cmp r0, #0
@@ -3600,14 +3600,14 @@ ov05_func_02117ba4: @ 0x02117ba4
 	bx r3
 .Lov05_02117be2:
 	add r0, sp, #8
-	bl func_02074324
+	bl OS_CreateAlarm
 	movs r0, #0x12
 	str r0, [sp]
 	add r0, sp, #8
 	ldr r1, ov05_data_02117cdc @ =0x003fec42
 	movs r2, #0
 	ldr r3, ov05_data_02117ce0 @ =0x02117e21
-	bl func_020743f8
+	bl OS_SetAlarm
 	movs r4, #0
 	movs r0, #7
 	mvns r0, r0
@@ -3696,7 +3696,7 @@ ov05_func_02117ba4: @ 0x02117ba4
 	bne .Lov05_02117c00
 .Lov05_02117c98:
 	add r0, sp, #8
-	bl func_02074440
+	bl OS_CancelAlarm
 .Lov05_02117c9e:
 	bl ov05_func_02117e68
 	cmp r0, #0

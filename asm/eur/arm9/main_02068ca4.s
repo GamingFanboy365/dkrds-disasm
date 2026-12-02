@@ -3143,7 +3143,7 @@ func_0206aba4: @ 0x0206aba4
 	ldr r1, [r0]
 	ldr r0, data_0206abe8 @ =0x000022cc
 	adds r0, r1, r0
-	bl func_02075b30
+	bl OS_CancelAlarm
 	ldr r0, data_0206abe4 @ =0x020d73cc
 	ldr r1, [r0]
 	ldr r0, data_0206abec @ =0x00002260
@@ -3156,7 +3156,7 @@ func_0206aba4: @ 0x0206aba4
 	adds r0, r1, r0
 	ldr r1, data_0206abf0 @ =0x022f5341
 	ldr r3, data_0206abf4 @ =0x0206ab91
-	bl func_02075ae8
+	bl OS_SetAlarm
 .L0206abd6:
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
@@ -3192,7 +3192,7 @@ func_0206abf8: @ 0x0206abf8
 	beq .L0206ac1c
 	ldr r0, data_0206ac5c @ =0x000022cc
 	adds r0, r1, r0
-	bl func_02075b30
+	bl OS_CancelAlarm
 .L0206ac1c:
 	ldr r0, data_0206ac54 @ =0x020d73cc
 	ldr r1, [r0]
@@ -3213,7 +3213,7 @@ func_0206abf8: @ 0x0206abf8
 	adds r0, r1, r0
 	ldr r1, data_0206ac60 @ =0x022f5341
 	ldr r3, data_0206ac64 @ =0x0206ab91
-	bl func_02075ae8
+	bl OS_SetAlarm
 .L0206ac44:
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
@@ -4648,21 +4648,21 @@ func_0206b86c: @ 0x0206b86c
 	strh r0, [r2, r1]
 	bl func_0206ad2c
 	bl func_0206bfd8
-	bl func_02075884
+	bl OS_IsTickAvailable
 	cmp r0, #0
 	bne .L0206b906
-	bl func_02075838
+	bl OS_InitTick
 .L0206b906:
-	bl func_02075a08
+	bl OS_IsAlarmAvailable
 	cmp r0, #0
 	bne .L0206b912
-	bl func_020759b8
+	bl OS_InitAlarm
 .L0206b912:
 	ldr r0, data_0206b92c @ =0x020d73cc
 	ldr r1, [r0]
 	ldr r0, data_0206b950 @ =0x000022cc
 	adds r0, r1, r0
-	bl func_02075a14
+	bl OS_CreateAlarm
 	adds r0, r6, #0
 	blx OS_RestoreInterrupts
 	movs r0, #0
@@ -5553,7 +5553,7 @@ func_0206bfd8: @ 0x0206bfd8
 	str r1, [r0, #8]
 	str r1, [r0, #4]
 	ldr r0, data_0206c000 @ =0x020d73dc
-	bl func_02075044
+	bl OS_InitMutex
 .L0206bff6:
 	add sp, #4
 	pop {r3}

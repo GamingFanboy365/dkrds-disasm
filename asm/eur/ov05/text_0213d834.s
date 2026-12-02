@@ -2095,7 +2095,7 @@ ov05_func_0213e780: @ 0x0213e780
 	strb r1, [r2, #4]
 	strb r1, [r2, #5]
 	bl ov05_func_0213e2d4
-	bl func_0207a974
+	bl RTC_Init
 	add r0, sp, #0x10
 	bl func_0207a9fc
 	cmp r0, #0
@@ -2114,7 +2114,7 @@ ov05_func_0213e780: @ 0x0213e780
 .Lov05_0213e7be:
 	add r0, sp, #0x10
 	add r1, sp, #0x20
-	bl func_0207aed0
+	bl RTC_ConvertDateTimeToSecond
 	adds r4, r0, #0
 	movs r2, #0
 	subs r0, r4, r2
@@ -2124,14 +2124,14 @@ ov05_func_0213e780: @ 0x0213e780
 	add sp, #0x2c
 	pop {r4, r5, r6, r7, pc}
 .Lov05_0213e7d6:
-	bl func_02075884
+	bl OS_IsTickAvailable
 	cmp r0, #0
 	beq .Lov05_0213e7e2
 	ldr r0, ov05_data_0213e884 @ =0x020758d1
 	adds r4, r4, r0
 .Lov05_0213e7e2:
 	add r0, sp, #8
-	bl func_02075df4
+	bl OS_GetMacAddress
 	add r1, sp, #8
 	ldrb r0, [r1, #2]
 	ldrb r2, [r1]
@@ -2289,7 +2289,7 @@ ov05_func_0213e900: @ 0x0213e900
 	sub sp, #0x2c
 	adds r5, r0, #0
 	bl ov05_func_0213e2d4
-	bl func_0207a974
+	bl RTC_Init
 	add r0, sp, #0x10
 	bl func_0207a9fc
 	cmp r0, #0
@@ -2308,7 +2308,7 @@ ov05_func_0213e900: @ 0x0213e900
 .Lov05_0213e92e:
 	add r0, sp, #0x10
 	add r1, sp, #0x20
-	bl func_0207aed0
+	bl RTC_ConvertDateTimeToSecond
 	adds r4, r0, #0
 	movs r2, #0
 	subs r0, r4, r2
@@ -2318,14 +2318,14 @@ ov05_func_0213e900: @ 0x0213e900
 	add sp, #0x2c
 	pop {r4, r5, r6, r7, pc}
 .Lov05_0213e946:
-	bl func_02075884
+	bl OS_IsTickAvailable
 	cmp r0, #0
 	beq .Lov05_0213e952
 	ldr r0, ov05_data_0213ea34 @ =0x020758d1
 	adds r4, r4, r0
 .Lov05_0213e952:
 	add r0, sp, #8
-	bl func_02075df4
+	bl OS_GetMacAddress
 	add r1, sp, #8
 	ldrb r0, [r1, #2]
 	ldrb r2, [r1]

@@ -886,8 +886,8 @@ CPi_RestoreContext: @ 0x02079710
 data_02079748: @ 0x02079748
 	.word 0x04000290
 
-	thumb_func_start func_0207974c
-func_0207974c: @ 0x0207974c
+	thumb_func_start TPi_TpCallback
+TPi_TpCallback: @ 0x0207974c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	lsls r0, r1, #0x10
@@ -1123,7 +1123,7 @@ TP_Init: @ 0x020798bc
 data_020798fc: @ 0x020798fc
 	.word 0x020dcf10
 data_02079900: @ 0x02079900
-	.word func_0207974c
+	.word TPi_TpCallback
 
 	thumb_func_start TP_GetUserInfo
 TP_GetUserInfo: @ 0x02079904
@@ -1171,7 +1171,7 @@ TP_GetUserInfo: @ 0x02079904
 	str r0, [sp, #0x10]
 	adds r0, r7, #0
 	mov r3, ip
-	bl func_02079be4
+	bl TP_CalcCalibrateParam
 	cmp r0, #0
 	beq .L02079972
 .L02079962:
@@ -1337,8 +1337,8 @@ TP_RequestSamplingAsync: @ 0x02079a2c
 data_02079a88: @ 0x02079a88
 	.word 0x020dcf10
 
-	thumb_func_start func_02079a8c
-func_02079a8c: @ 0x02079a8c
+	thumb_func_start TP_WaitRawResult
+TP_WaitRawResult: @ 0x02079a8c
 	push {r3, lr}
 	ldr r1, data_02079ab8 @ =0x020dcf10
 	movs r2, #1
@@ -1357,7 +1357,7 @@ func_02079a8c: @ 0x02079a8c
 	ldrh r1, [r1, #0xe]
 	strh r1, [r0, #6]
 	adds r1, r0, #0
-	bl func_02079d60
+	bl TP_GetCalibratedPoint
 	movs r0, #0
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -1371,12 +1371,12 @@ TP_WaitCalibratedResult: @ 0x02079abc
 	movs r0, #1
 	bl func_02079e10
 	adds r0, r4, #0
-	bl func_02079a8c
+	bl TP_WaitRawResult
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02079ad0
-func_02079ad0: @ 0x02079ad0
+	thumb_func_start TP_RequestAutoSamplingStartAsync
+TP_RequestAutoSamplingStartAsync: @ 0x02079ad0
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r5, data_02079b6c @ =0x020dcf10
 	adds r4, r1, #0
@@ -1464,8 +1464,8 @@ data_02079b70: @ 0x02079b70
 data_02079b74: @ 0x02079b74
 	.word 0x01010000
 
-	thumb_func_start func_02079b78
-func_02079b78: @ 0x02079b78
+	thumb_func_start TP_RequestAutoSamplingStopAsync
+TP_RequestAutoSamplingStopAsync: @ 0x02079b78
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
@@ -1524,8 +1524,8 @@ func_02079bd8: @ 0x02079bd8
 data_02079be0: @ 0x02079be0
 	.word 0x020dcf10
 
-	thumb_func_start func_02079be4
-func_02079be4: @ 0x02079be4
+	thumb_func_start TP_CalcCalibrateParam
+TP_CalcCalibrateParam: @ 0x02079be4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r4, r0, #0
@@ -1729,8 +1729,8 @@ data_02079d58: @ 0x02079d58
 data_02079d5c: @ 0x02079d5c
 	.word 0xffff8000
 
-	thumb_func_start func_02079d60
-func_02079d60: @ 0x02079d60
+	thumb_func_start TP_GetCalibratedPoint
+TP_GetCalibratedPoint: @ 0x02079d60
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, data_02079e08 @ =0x020dcf10
@@ -2371,8 +2371,8 @@ func_0207a1ac: @ 0x0207a1ac
 data_0207a1cc: @ 0x0207a1cc
 	.word 0x020dcf6c
 
-	thumb_func_start func_0207a1d0
-func_0207a1d0: @ 0x0207a1d0
+	thumb_func_start PM_Init
+PM_Init: @ 0x0207a1d0
 	push {r3, r4, r5, lr}
 	ldr r0, data_0207a220 @ =0x020dcf6c
 	ldrh r1, [r0]
@@ -2405,7 +2405,7 @@ func_0207a1d0: @ 0x0207a1d0
 	cmp r1, #5
 	blt .L0207a206
 	ldr r0, data_0207a22c @ =0x020dcf94
-	bl func_02075044
+	bl OS_InitMutex
 	ldr r0, data_0207a230 @ =0x027ffc3c
 	ldr r1, [r0]
 	ldr r0, data_0207a220 @ =0x020dcf6c
@@ -2415,7 +2415,7 @@ func_0207a1d0: @ 0x0207a1d0
 data_0207a220: @ 0x0207a220
 	.word 0x020dcf6c
 data_0207a224: @ 0x0207a224
-	.word func_0207a234
+	.word PMi_CommonCallback
 data_0207a228: @ 0x0207a228
 	.word 0x020dcfac
 data_0207a22c: @ 0x0207a22c
@@ -2423,8 +2423,8 @@ data_0207a22c: @ 0x0207a22c
 data_0207a230: @ 0x0207a230
 	.word 0x027ffc3c
 
-	thumb_func_start func_0207a234
-func_0207a234: @ 0x0207a234
+	thumb_func_start PMi_CommonCallback
+PMi_CommonCallback: @ 0x0207a234
 	push {r3, lr}
 	cmp r2, #0
 	beq .L0207a242
@@ -2512,7 +2512,7 @@ func_0207a2b8: @ 0x0207a2b8
 	movs r1, #0
 	str r1, [r0, #4]
 	ldr r0, data_0207a310 @ =0x03006000
-	bl func_0207a5c4
+	bl PMi_SendPxiData
 	ldr r0, data_0207a30c @ =0x020dcf6c
 .L0207a2d8:
 	ldr r1, [r0, #4]
@@ -2530,12 +2530,12 @@ func_0207a2b8: @ 0x0207a2b8
 	lsrs r1, r0, #0x18
 	ldr r0, data_0207a314 @ =0x02006100
 	orrs r0, r1
-	bl func_0207a5c4
+	bl PMi_SendPxiData
 	lsls r0, r4, #0x10
 	lsrs r1, r0, #0x10
 	ldr r0, data_0207a318 @ =0x01010000
 	orrs r0, r1
-	bl func_0207a5c4
+	bl PMi_SendPxiData
 	movs r0, #0
 	pop {r3, r4, r5, pc}
 data_0207a30c: @ 0x0207a30c
@@ -2567,12 +2567,12 @@ func_0207a31c: @ 0x0207a31c
 	lsrs r1, r0, #0x18
 	ldr r0, data_0207a358 @ =0x02006300
 	orrs r0, r1
-	bl func_0207a5c4
+	bl PMi_SendPxiData
 	lsls r0, r5, #0x10
 	lsrs r1, r0, #0x10
 	ldr r0, data_0207a35c @ =0x01010000
 	orrs r0, r1
-	bl func_0207a5c4
+	bl PMi_SendPxiData
 	movs r0, #0
 	pop {r4, r5, r6, pc}
 data_0207a354: @ 0x0207a354
@@ -2608,7 +2608,7 @@ func_0207a360: @ 0x0207a360
 	lsrs r1, r0, #0x18
 	ldr r0, data_0207a3a4 @ =0x03006500
 	orrs r0, r1
-	bl func_0207a5c4
+	bl PMi_SendPxiData
 	movs r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 data_0207a398: @ 0x0207a398
@@ -2656,12 +2656,12 @@ func_0207a3c4: @ 0x0207a3c4
 	lsrs r1, r0, #0x18
 	ldr r0, data_0207a400 @ =0x02006400
 	orrs r0, r1
-	bl func_0207a5c4
+	bl PMi_SendPxiData
 	lsls r0, r4, #0x10
 	lsrs r1, r0, #0x10
 	ldr r0, data_0207a404 @ =0x01010000
 	orrs r0, r1
-	bl func_0207a5c4
+	bl PMi_SendPxiData
 	movs r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 data_0207a3fc: @ 0x0207a3fc
@@ -2930,8 +2930,8 @@ func_0207a584: @ 0x0207a584
 .L0207a5c2:
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0207a5c4
-func_0207a5c4: @ 0x0207a5c4
+	thumb_func_start PMi_SendPxiData
+PMi_SendPxiData: @ 0x0207a5c4
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r4, #8
@@ -3255,7 +3255,7 @@ func_0207a814: @ 0x0207a814
 	lsrs r1, r0, #0x18
 	ldr r0, data_0207a844 @ =0x03006600
 	orrs r0, r1
-	bl func_0207a5c4
+	bl PMi_SendPxiData
 	movs r0, #0
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
@@ -3297,7 +3297,7 @@ func_0207a864: @ 0x0207a864
 	str r6, [r0, #0x20]
 	str r5, [r0, #0x24]
 	ldr r0, data_0207a890 @ =0x03006700
-	bl func_0207a5c4
+	bl PMi_SendPxiData
 	movs r0, #0
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
@@ -3458,8 +3458,8 @@ data_0207a96c: @ 0x0207a96c
 data_0207a970: @ 0x0207a970
 	.word 0x020dcf80
 
-	thumb_func_start func_0207a974
-func_0207a974: @ 0x0207a974
+	thumb_func_start RTC_Init
+RTC_Init: @ 0x0207a974
 	push {r3, r4, r5, lr}
 	ldr r0, data_0207a9ac @ =0x020dcfd4
 	ldrh r1, [r0]
@@ -3490,7 +3490,7 @@ func_0207a974: @ 0x0207a974
 data_0207a9ac: @ 0x0207a9ac
 	.word 0x020dcfd4
 data_0207a9b0: @ 0x0207a9b0
-	.word func_0207aa8c
+	.word RTCi_CommonCallback
 
 	thumb_func_start func_0207a9b4
 func_0207a9b4: @ 0x0207a9b4
@@ -3539,7 +3539,7 @@ func_0207a9fc: @ 0x0207a9fc
 	cmp r0, #0
 	str r0, [r1, #0x24]
 	bne .L0207aa12
-	blx func_0207adfc
+	blx RTCi_WaitBusy
 .L0207aa12:
 	ldr r0, data_0207aa1c @ =0x020dcfd4
 	ldr r0, [r0, #0x24]
@@ -3596,7 +3596,7 @@ func_0207aa68: @ 0x0207aa68
 	cmp r0, #0
 	str r0, [r1, #0x24]
 	bne .L0207aa7e
-	blx func_0207adfc
+	blx RTCi_WaitBusy
 .L0207aa7e:
 	ldr r0, data_0207aa88 @ =0x020dcfd4
 	ldr r0, [r0, #0x24]
@@ -3606,8 +3606,8 @@ data_0207aa84: @ 0x0207aa84
 data_0207aa88: @ 0x0207aa88
 	.word 0x020dcfd4
 
-	thumb_func_start func_0207aa8c
-func_0207aa8c: @ 0x0207aa8c
+	thumb_func_start RTCi_CommonCallback
+RTCi_CommonCallback: @ 0x0207aa8c
 	push {r3, r4, r5, lr}
 	cmp r2, #0
 	beq .L0207aabe
@@ -4072,8 +4072,8 @@ func_0207adf0: @ 0x0207adf0
 data_0207adf8: @ 0x0207adf8
 	.word 0x020dcfd4
 
-	arm_func_start func_0207adfc
-func_0207adfc: @ 0x0207adfc
+	arm_func_start RTCi_WaitBusy
+RTCi_WaitBusy: @ 0x0207adfc
 	ldr ip, data_0207ae10 @ =0x020dcfd8
 .L0207ae00:
 	ldr r0, [ip]
@@ -4129,8 +4129,8 @@ func_0207ae38: @ 0x0207ae38
 	movs r0, #0
 	pop {r3, pc}
 
-	thumb_func_start func_0207ae58
-func_0207ae58: @ 0x0207ae58
+	thumb_func_start RTC_ConvertDateToDay
+RTC_ConvertDateToDay: @ 0x0207ae58
 	push {r3, r4}
 	ldr r2, [r0]
 	cmp r2, #0x64
@@ -4183,8 +4183,8 @@ data_0207aeb0: @ 0x0207aeb0
 data_0207aeb4: @ 0x0207aeb4
 	.word 0x0000016d
 
-	thumb_func_start func_0207aeb8
-func_0207aeb8: @ 0x0207aeb8
+	thumb_func_start RTC_ConvertTimeToSecond
+RTC_ConvertTimeToSecond: @ 0x0207aeb8
 	push {r3, r4}
 	ldr r1, [r0]
 	ldr r4, [r0, #8]
@@ -4198,11 +4198,11 @@ func_0207aeb8: @ 0x0207aeb8
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start func_0207aed0
-func_0207aed0: @ 0x0207aed0
+	thumb_func_start RTC_ConvertDateTimeToSecond
+RTC_ConvertDateTimeToSecond: @ 0x0207aed0
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
-	bl func_0207ae58
+	bl RTC_ConvertDateToDay
 	adds r5, r0, #0
 	movs r0, #0
 	mvns r0, r0
@@ -4212,7 +4212,7 @@ func_0207aed0: @ 0x0207aed0
 	pop {r3, r4, r5, pc}
 .L0207aee6:
 	adds r0, r4, #0
-	bl func_0207aeb8
+	bl RTC_ConvertTimeToSecond
 	adds r4, r0, #0
 	movs r0, #0
 	mvns r0, r0
@@ -4312,8 +4312,8 @@ func_0207af74: @ 0x0207af74
 data_0207afa8: @ 0x0207afa8
 	.word 0x020dd080
 
-	thumb_func_start func_0207afac
-func_0207afac: @ 0x0207afac
+	thumb_func_start CARDi_LockResource
+CARDi_LockResource: @ 0x0207afac
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	ldr r5, data_0207b004 @ =0x020dd080
@@ -4361,8 +4361,8 @@ func_0207afac: @ 0x0207afac
 data_0207b004: @ 0x0207b004
 	.word 0x020dd080
 
-	thumb_func_start func_0207b008
-func_0207b008: @ 0x0207b008
+	thumb_func_start CARDi_UnlockResource
+CARDi_UnlockResource: @ 0x0207b008
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r4, data_0207b05c @ =0x020dd080
 	adds r5, r0, #0
@@ -4463,7 +4463,7 @@ func_0207b060: @ 0x0207b060
 	adds r0, r4, #0
 	ldr r3, data_0207b114 @ =0x020dd6a0
 	adds r0, #0x44
-	bl func_02074844
+	bl OS_CreateThread
 	adds r4, #0x44
 	adds r0, r4, #0
 	bl OS_WakeupThreadDirect
@@ -4591,25 +4591,25 @@ func_0207b19c: @ 0x0207b19c
 data_0207b1a4: @ 0x0207b1a4
 	.word 0x020dd080
 
-	thumb_func_start func_0207b1a8
-func_0207b1a8: @ 0x0207b1a8
+	thumb_func_start CARD_LockRom
+CARD_LockRom: @ 0x0207b1a8
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #1
-	bl func_0207afac
+	bl CARDi_LockResource
 	adds r0, r4, #0
-	bl func_02073d20
+	bl OS_LockCard
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207b1bc
-func_0207b1bc: @ 0x0207b1bc
+	thumb_func_start CARD_UnlockRom
+CARD_UnlockRom: @ 0x0207b1bc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02073d34
+	bl OS_UnlockCard
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_0207b008
+	bl CARDi_UnlockResource
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
@@ -4620,7 +4620,7 @@ func_0207b1d0: @ 0x0207b1d0
 	bx r3
 	.byte 0xc0, 0x46
 data_0207b1d8: @ 0x0207b1d8
-	.word func_0207afac
+	.word CARDi_LockResource
 
 	thumb_func_start func_0207b1dc
 func_0207b1dc: @ 0x0207b1dc
@@ -4629,7 +4629,7 @@ func_0207b1dc: @ 0x0207b1dc
 	bx r3
 	.byte 0xc0, 0x46
 data_0207b1e4: @ 0x0207b1e4
-	.word func_0207b008
+	.word CARDi_UnlockResource
 
 	thumb_func_start func_0207b1e8
 func_0207b1e8: @ 0x0207b1e8
@@ -5955,7 +5955,7 @@ func_0207bbac: @ 0x0207bbac
 	bl func_0207bbf4
 	ldr r1, data_0207bbe8 @ =0x020dd6a0
 	str r0, [r1, #0x20]
-	bl func_0207bd44
+	bl CARD_InitPulledOutCallback
 .L0207bbe2:
 	pop {r3, pc}
 data_0207bbe4: @ 0x0207bbe4
@@ -6149,8 +6149,8 @@ func_0207bc68: @ 0x0207bc68
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0207bd44
-func_0207bd44: @ 0x0207bd44
+	thumb_func_start CARD_InitPulledOutCallback
+CARD_InitPulledOutCallback: @ 0x0207bd44
 	push {r3, lr}
 	bl func_020771d0
 	ldr r1, data_0207bd5c @ =0x0207bd65
@@ -6162,12 +6162,12 @@ func_0207bd44: @ 0x0207bd44
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_0207bd5c: @ 0x0207bd5c
-	.word func_0207bd64
+	.word CARDi_PulledOutCallback
 data_0207bd60: @ 0x0207bd60
 	.word 0x020dd8e0
 
-	thumb_func_start func_0207bd64
-func_0207bd64: @ 0x0207bd64
+	thumb_func_start CARDi_PulledOutCallback
+CARDi_PulledOutCallback: @ 0x0207bd64
 	push {r3, lr}
 	movs r0, #0x3f
 	ands r0, r1
@@ -6186,7 +6186,7 @@ func_0207bd64: @ 0x0207bd64
 .L0207bd82:
 	cmp r0, #0
 	beq .L0207bd90
-	bl func_0207bdb0
+	bl CARD_TerminateForPulledOut
 	pop {r3, pc}
 .L0207bd8c:
 	bl OS_Terminate
@@ -6205,8 +6205,8 @@ CARD_SetPulledOutCallback: @ 0x0207bd98
 data_0207bda0: @ 0x0207bda0
 	.word 0x020dd8e0
 
-	thumb_func_start func_0207bda4
-func_0207bda4: @ 0x0207bda4
+	thumb_func_start CARD_IsPulledOut
+CARD_IsPulledOut: @ 0x0207bda4
 	ldr r0, data_0207bdac @ =0x020dd8e0
 	ldr r0, [r0]
 	bx lr
@@ -6214,8 +6214,8 @@ func_0207bda4: @ 0x0207bda4
 data_0207bdac: @ 0x0207bdac
 	.word 0x020dd8e0
 
-	thumb_func_start func_0207bdb0
-func_0207bdb0: @ 0x0207bdb0
+	thumb_func_start CARD_TerminateForPulledOut
+CARD_TerminateForPulledOut: @ 0x0207bdb0
 	push {r3, r4, r5, lr}
 	ldr r0, data_0207bdf0 @ =0x027fffa8
 	movs r4, #1
@@ -6243,7 +6243,7 @@ func_0207bdb0: @ 0x0207bdb0
 	beq .L0207bdea
 	movs r0, #1
 	adds r1, r0, #0
-	bl func_0207be38
+	bl CARDi_SendtoPxi
 .L0207bdea:
 	bl OS_Terminate
 	pop {r3, r4, r5, pc}
@@ -6275,7 +6275,7 @@ func_0207bdf8: @ 0x0207bdf8
 	movs r0, #0xe
 	movs r1, #0x11
 	movs r2, #0
-	bl func_0207bd64
+	bl CARDi_PulledOutCallback
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
 .L0207be2a:
@@ -6287,8 +6287,8 @@ data_0207be30: @ 0x0207be30
 data_0207be34: @ 0x0207be34
 	.word 0x027ff800
 
-	thumb_func_start func_0207be38
-func_0207be38: @ 0x0207be38
+	thumb_func_start CARDi_SendtoPxi
+CARDi_SendtoPxi: @ 0x0207be38
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -6383,7 +6383,7 @@ func_0207be84: @ 0x0207be84
 	adds r1, r5, #0
 	movs r2, #0
 	adds r3, r6, #0
-	bl func_02075f9c
+	bl MI_DmaFill32
 	ldr r2, data_0207bfa8 @ =0x020dd900
 	movs r0, #2
 	lsls r0, r0, #8
@@ -6438,7 +6438,7 @@ func_0207be84: @ 0x0207be84
 	ldr r0, data_0207bfac @ =0x020dd908
 	ldr r1, data_0207bfb0 @ =0x020dd928
 	movs r2, #0xa
-	bl func_02074ea8
+	bl OS_InitMessageQueue
 	movs r6, #2
 	movs r5, #0
 	lsls r6, r6, #0xe
@@ -6455,7 +6455,7 @@ func_0207be84: @ 0x0207be84
 	ldr r0, data_0207bfac @ =0x020dd908
 	adds r1, r4, r1
 	movs r2, #1
-	bl func_02074ebc
+	bl OS_SendMessage
 	adds3 r5, r5, 1
 .L0207bf8a:
 	cmp r5, #0xa
@@ -6533,7 +6533,7 @@ func_0207c014: @ 0x0207c014
 	ldr r0, data_0207c04c @ =0x020dd908
 	add r1, sp, #0
 	movs r2, #0
-	bl func_02074f1c
+	bl OS_ReceiveMessage
 	cmp r0, #0
 	bne .L0207c028
 	movs r0, #0
@@ -6550,7 +6550,7 @@ func_0207c014: @ 0x0207c014
 	bne .L0207c048
 	ldr r0, data_0207c04c @ =0x020dd908
 	movs r2, #1
-	bl func_02074f8c
+	bl OS_JamMessage
 	movs r0, #0
 	pop {r3, pc}
 .L0207c048:
@@ -6606,7 +6606,7 @@ func_0207c050: @ 0x0207c050
 	ldr r0, data_0207c0c8 @ =0x020dd908
 	adds r1, r4, #0
 	movs r2, #1
-	bl func_02074ebc
+	bl OS_SendMessage
 	cmp r5, #0
 	bge .L0207c0bc
 	movs r0, #8
@@ -6650,7 +6650,7 @@ func_0207c0cc: @ 0x0207c0cc
 	ldr r0, data_0207c114 @ =0x020dd908
 	adds r1, r4, #0
 	movs r2, #1
-	bl func_02074ebc
+	bl OS_SendMessage
 	cmp r5, #0
 	bge .L0207c10e
 	movs r0, #8
@@ -7254,7 +7254,7 @@ func_0207c528: @ 0x0207c528
 	str r6, [sp, #0x20]
 	strh r2, [r0, #0x12]
 	add r0, sp, #0x18
-	bl func_02075df4
+	bl OS_GetMacAddress
 .L0207c564:
 	blx OS_DisableInterrupts
 	adds r7, r0, #0
@@ -7579,7 +7579,7 @@ func_0207c7c8: @ 0x0207c7c8
 	push {r3, lr}
 	sub sp, #8
 	add r0, sp, #0
-	bl func_02075df4
+	bl OS_GetMacAddress
 	movs r2, #0
 	adds r1, r2, #0
 	add r3, sp, #0
@@ -7617,7 +7617,7 @@ func_0207c810: @ 0x0207c810
 	push {r3, lr}
 	sub sp, #8
 	add r0, sp, #0
-	bl func_02075df4
+	bl OS_GetMacAddress
 	movs r2, #0
 	adds r1, r2, #0
 	add r3, sp, #0
@@ -7773,7 +7773,7 @@ func_0207c920: @ 0x0207c920
 	lsls r0, r0, #0x10
 	cmp r1, r0
 	bne .L0207c94e
-	bl func_0207a974
+	bl RTC_Init
 	add r0, sp, #0
 	bl func_0207aa68
 	cmp r0, #0

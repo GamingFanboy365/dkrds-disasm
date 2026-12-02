@@ -6093,11 +6093,11 @@ RootScene_Update: @ 0x0204757c
 	ldr r0, data_020478b8 @ =0x020d4e04
 	movs r1, #0
 	adds r2, r5, #0
-	bl func_020788e8
+	bl FS_LoadOverlayInfo
 	cmp r0, #0
 	beq .L02047712
 	ldr r0, data_020478b8 @ =0x020d4e04
-	bl func_02078988
+	bl FS_LoadOverlayImage
 	cmp r0, #0
 	beq .L02047712
 	ldr r0, data_0204789c @ =0x020d4db8
@@ -6212,11 +6212,11 @@ RootScene_Update: @ 0x0204757c
 	ldr r0, data_020478d0 @ =0x020d4dd8
 	ldr r2, [r2, #4]
 	movs r1, #0
-	bl func_020788e8
+	bl FS_LoadOverlayInfo
 	cmp r0, #0
 	beq .L02047808
 	ldr r0, data_020478d0 @ =0x020d4dd8
-	bl func_02078988
+	bl FS_LoadOverlayImage
 	cmp r0, #0
 	beq .L02047808
 	ldr r0, data_0204789c @ =0x020d4db8
@@ -6271,7 +6271,7 @@ RootScene_Update: @ 0x0204757c
 	beq .L0204786a
 	strb r2, [r0, #2]
 	ldr r0, data_020478d0 @ =0x020d4dd8
-	bl func_02078a3c
+	bl FS_StartOverlay
 .L0204786a:
 	ldr r0, data_0204789c @ =0x020d4db8
 	ldrb r1, [r0, #3]
@@ -6282,7 +6282,7 @@ RootScene_Update: @ 0x0204757c
 	movs r1, #0
 	strb r1, [r0, #3]
 	ldr r0, data_020478b8 @ =0x020d4e04
-	bl func_02078a3c
+	bl FS_StartOverlay
 	bl func_02048304
 data_02047884: @ 0x02047884
 	.word 0x027e0b84
@@ -6485,7 +6485,7 @@ data_020478d0: @ 0x020478d0
 	movs r1, #0
 	strb r1, [r0, #2]
 	ldr r0, data_02047c04 @ =0x020d4dd8
-	bl func_02078a3c
+	bl FS_StartOverlay
 .L02047a2c:
 	ldr r0, data_02047be4 @ =0x020d4db8
 	ldrb r1, [r0, #3]
@@ -6494,7 +6494,7 @@ data_020478d0: @ 0x020478d0
 	movs r1, #0
 	strb r1, [r0, #3]
 	ldr r0, data_02047c08 @ =0x020d4e04
-	bl func_02078a3c
+	bl FS_StartOverlay
 .L02047a3e:
 	bl func_0200932c
 	adds r0, r4, #0
@@ -7192,7 +7192,7 @@ data_02047f94: @ 0x02047f94
 	adds r0, r4, #0
 	adds r0, #0xbc
 	adds r3, r5, r3
-	bl func_02074844
+	bl OS_CreateThread
 	adds r0, r4, #0
 	adds r0, #0xbc
 	bl OS_WakeupThreadDirect
@@ -7450,7 +7450,7 @@ data_02047f94: @ 0x02047f94
 	adds r0, r4, #0
 	adds r0, #0xbc
 	adds r3, r5, r3
-	bl func_02074844
+	bl OS_CreateThread
 	adds r0, r4, #0
 	adds r0, #0xbc
 	bl OS_WakeupThreadDirect

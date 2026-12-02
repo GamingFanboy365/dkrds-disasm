@@ -2669,7 +2669,7 @@ func_02082124: @ 0x02082124
 	bx r3
 .L02082142:
 	ldr r0, data_020821c0 @ =0x020e1e34
-	bl func_02073a18
+	bl OS_TryLockMutex
 	cmp r0, #0
 	bne .L0208215e
 	ldr r0, data_020821c4 @ =0x020d8608
@@ -4774,7 +4774,7 @@ func_02082f9c: @ 0x02082f9c
 	pop {r3, r4, r5, pc}
 .L02082fae:
 	ldr r0, data_0208303c @ =0x020e1e94
-	bl func_02073a18
+	bl OS_TryLockMutex
 	cmp r0, #0
 	bne .L02082fca
 	ldr r0, data_02083040 @ =0x020d8608

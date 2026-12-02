@@ -7633,7 +7633,7 @@ ov05_func_02128be4: @ 0x02128be4
 	bl ov05_func_0211c264
 	add r0, sp, #0x14
 	adds r0, #2
-	bl func_02075e08
+	bl OS_GetOwnerInfo
 	movs r0, #0
 	add r1, sp, #0
 	movs r2, #0x16

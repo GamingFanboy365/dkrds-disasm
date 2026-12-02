@@ -7221,7 +7221,7 @@ func_0200b428: @ 0x0200b428
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x54
 	add r0, sp, #4
-	bl func_02075e08
+	bl OS_GetOwnerInfo
 	ldr r7, data_0200b4c0 @ =0x020a398c
 	ldr r0, data_0200b4c4 @ =0x0000c028
 	ldr r2, [r7, #4]

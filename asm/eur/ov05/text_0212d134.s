@@ -530,7 +530,7 @@ ov05_func_0212d508: @ 0x0212d508
 	ldr r0, [r0]
 	adds r0, #0xe4
 	ldrh r0, [r0]
-	bl func_0207b1a8
+	bl CARD_LockRom
 	movs r0, #0
 	add sp, #4
 	pop {pc}
@@ -539,7 +539,7 @@ ov05_func_0212d508: @ 0x0212d508
 	ldr r0, [r0]
 	adds r0, #0xe4
 	ldrh r0, [r0]
-	bl func_0207b1bc
+	bl CARD_UnlockRom
 	movs r0, #0
 	add sp, #4
 	pop {pc}
@@ -701,7 +701,7 @@ DWCi_Util_MountRom: @ 0x0212d5ac
 	add r0, sp, #0x68
 	ldr r1, ov05_data_0212d6c0 @ =0x02145ecc
 	ldr r2, ov05_data_0212d6ac @ =0x02142120
-	bl func_02073e70
+	bl OS_SPrintf
 	add r0, sp, #0x68
 	bl FS_ChangeDir
 	add sp, #0xe8
@@ -3397,7 +3397,7 @@ ov05_func_0212e9c0: @ 0x0212e9c0
 	bne .Lov05_0212ea1a
 	movs r6, #1
 	add r0, sp, #0
-	bl func_02079d60
+	bl TP_GetCalibratedPoint
 	add r1, sp, #0
 	ldrh r0, [r1]
 	ldrh r1, [r1, #2]
@@ -3617,7 +3617,7 @@ ov05_func_0212eb9c: @ 0x0212eb9c
 	push {r4, lr}
 	movs r4, #4
 .Lov05_0212eba0:
-	bl func_02079b78
+	bl TP_RequestAutoSamplingStopAsync
 	adds r0, r4, #0
 	bl func_02079e10
 	adds r0, r4, #0
@@ -3652,7 +3652,7 @@ ov05_func_0212ebc0: @ 0x0212ebc0
 	ldr r2, ov05_data_0212ec10 @ =0x0214a474
 	ldr r2, [r2]
 	movs r3, #5
-	bl func_02079ad0
+	bl TP_RequestAutoSamplingStartAsync
 	movs r0, #2
 	bl func_02079e10
 	movs r0, #2
@@ -5530,7 +5530,7 @@ ov05_func_0212fab8: @ 0x0212fab8
 	orrs r0, r1
 	bne .Lov05_0212fb3e
 	add r0, sp, #0
-	bl func_02075df4
+	bl OS_GetMacAddress
 	bl OS_GetTick
 	adds r5, r1, #0
 	ldr r1, [sp]

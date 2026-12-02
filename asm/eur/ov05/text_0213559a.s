@@ -7277,7 +7277,7 @@ ov05_func_02138fbc: @ 0x02138fbc
 	beq .Lov05_02138fe4
 	ldr r0, ov05_data_02139184 @ =0x00001b34
 	adds r0, r1, r0
-	bl func_02074acc
+	bl OS_JoinThread
 .Lov05_02138fe4:
 	ldr r0, [r4]
 	ldr r1, ov05_data_0213917c @ =0x00001314
@@ -7688,7 +7688,7 @@ ov05_func_02139300: @ 0x02139300
 	beq .Lov05_02139318
 	ldr r0, ov05_data_02139324 @ =0x00001318
 	adds r0, r1, r0
-	bl func_02074acc
+	bl OS_JoinThread
 .Lov05_02139318:
 	add sp, #4
 	pop {pc}
@@ -7769,7 +7769,7 @@ ov05_func_02139364: @ 0x02139364
 	beq .Lov05_021393b0
 	ldr r0, ov05_data_021393c8 @ =0x00001318
 	adds r0, r1, r0
-	bl func_02074acc
+	bl OS_JoinThread
 .Lov05_021393b0:
 	add sp, #4
 	pop {pc}
@@ -7794,7 +7794,7 @@ ov05_func_021393cc: @ 0x021393cc
 	ldr r1, [r0]
 	ldr r0, ov05_data_02139428 @ =0x000013d8
 	adds r0, r1, r0
-	bl func_02075044
+	bl OS_InitMutex
 	movs r3, #0
 	ldr r1, ov05_data_02139424 @ =0x0214ae0c
 	ldr r2, [r1]
@@ -7821,7 +7821,7 @@ ov05_func_021393cc: @ 0x021393cc
 	adds r0, r4, r0
 	ldr r1, ov05_data_0213943c @ =0x02138fbd
 	adds r3, r4, r3
-	bl func_02074844
+	bl OS_CreateThread
 	ldr r0, ov05_data_02139424 @ =0x0214ae0c
 	ldr r1, [r0]
 	ldr r0, ov05_data_02139434 @ =0x00001318

@@ -563,7 +563,7 @@ func_020813a0: @ 0x020813a0
 	str r0, [r4]
 	bne .L020813d4
 	adds r0, r5, #0
-	bl func_02073ce8
+	bl OS_TryLockCartridge
 	cmp r0, #0
 	beq .L020813d4
 	ldr r0, [r4, #4]
@@ -584,7 +584,7 @@ func_020813dc: @ 0x020813dc
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .L020813ea
-	bl func_02073ce0
+	bl OS_UnLockCartridge
 .L020813ea:
 	ldr r0, [r4, #4]
 	blx OS_RestoreInterrupts
@@ -750,7 +750,7 @@ func_020814d4: @ 0x020814d4
 	movs r0, #1
 	adds r2, #0x80
 	movs r3, #0x40
-	bl func_02076038
+	bl MI_DmaCopy16
 	ldr r2, data_02081604 @ =0x04000204
 	ldr r0, data_02081608 @ =0xffff7fff
 	ldrh r1, [r2]
@@ -1209,7 +1209,7 @@ func_02081848: @ 0x02081848
 	ldr r3, data_020818a8 @ =0x020e45b4
 	adds r0, r5, #0
 	adds r2, r5, #0
-	bl func_02074844
+	bl OS_CreateThread
 	adds r0, r5, #0
 	bl OS_WakeupThreadDirect
 .L02081890:
@@ -1307,7 +1307,7 @@ func_020818b8: @ 0x020818b8
 	blx OS_RestoreInterrupts
 	b .L020818c0
 .L02081940:
-	bl func_0207491c
+	bl OS_ExitThread
 	add sp, #0x24
 	pop {r4, r5, r6, r7, pc}
 data_02081948: @ 0x02081948
@@ -1692,7 +1692,7 @@ data_02081bb0: @ 0x02081bb0
 func_02081bb4: @ 0x02081bb4
 	push {r3, r4, r5, lr}
 	ldr r0, data_02081c48 @ =0x020e470c
-	bl func_02075108
+	bl OS_TryLockMutex
 	cmp r0, #0
 	bne .L02081bd2
 	ldr r0, data_02081c4c @ =0x020daf28
@@ -5792,7 +5792,7 @@ func_02083824: @ 0x02083824
 	bx r3
 .L02083842:
 	ldr r0, data_020838c0 @ =0x020e4754
-	bl func_02075108
+	bl OS_TryLockMutex
 	cmp r0, #0
 	bne .L0208385e
 	ldr r0, data_020838c4 @ =0x020daf28
@@ -7897,7 +7897,7 @@ func_0208469c: @ 0x0208469c
 	pop {r3, r4, r5, pc}
 .L020846ae:
 	ldr r0, data_0208473c @ =0x020e47b4
-	bl func_02075108
+	bl OS_TryLockMutex
 	cmp r0, #0
 	bne .L020846ca
 	ldr r0, data_02084740 @ =0x020daf28

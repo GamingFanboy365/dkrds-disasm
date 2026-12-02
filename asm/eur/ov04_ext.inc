@@ -188,7 +188,7 @@
 	.thumb_set func_02071368, 0x02071369
 	.thumb_set G2x_SetBlendAlpha_, 0x020721ad
 	.thumb_set G3X_SetClearColor, 0x02072a41
-	.thumb_set func_02074844, 0x02074845
+	.thumb_set OS_CreateThread, 0x02074845
 	.thumb_set OS_KillThread, 0x02074a35
 	.thumb_set OS_IsThreadTerminated, 0x02074aed
 	.thumb_set OS_SleepThread, 0x02074afd

@@ -4480,7 +4480,7 @@ func_0205eccc: @ 0x0205eccc
 	strb r1, [r0]
 	add r0, sp, #0x18
 	adds r0, #2
-	bl func_02075e08
+	bl OS_GetOwnerInfo
 	add r4, sp, #0x1c
 	movs r5, #0
 	adds r4, #2
@@ -5315,7 +5315,7 @@ func_0205f2ac: @ 0x0205f2ac
 	movs r2, #0x73
 	bl Error_PrintAt
 .L0205f3c4:
-	bl func_0207bdb0
+	bl CARD_TerminateForPulledOut
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_0205f3cc: @ 0x0205f3cc
@@ -5601,9 +5601,9 @@ func_0205f420: @ 0x0205f420
 	ands r0, r1
 	str r0, [r2]
 	blx OS_EnableInterrupts
-	blx func_02075cc4
+	blx OS_InitReset
 	movs r0, #0
-	blx func_02075d78
+	blx OS_ResetSystem
 .L0205f630:
 	ldr r0, data_0205f6f0 @ =0x027fffa8
 	ldrh r1, [r0]
@@ -6761,7 +6761,7 @@ func_0205fea0: @ 0x0205fea0
 	sub sp, #0x34
 	adds r5, r0, #0
 	add r0, sp, #0
-	bl func_02075ed8
+	bl OS_GetLowEntropyData
 	movs r2, #1
 	add r3, sp, #4
 .L0205feb0:
@@ -7550,7 +7550,7 @@ func_0206044c: @ 0x0206044c
 	adds r0, r5, #0
 	add r1, sp, #0
 	movs r2, #1
-	bl func_02074ff4
+	bl OS_ReadMessage
 	ldr r0, [sp]
 	cmp r0, #0
 	beq .L020604aa
@@ -7559,11 +7559,11 @@ func_0206044c: @ 0x0206044c
 	adds r4, r0, #0
 	blx OS_DisableInterrupts
 	adds r6, r0, #0
-	bl func_02074d48
+	bl OS_DisableScheduler
 	adds r0, r5, #0
 	adds r1, r7, #0
 	adds r2, r7, #0
-	bl func_02074f1c
+	bl OS_ReceiveMessage
 	ldr r0, [sp]
 	ldr r0, [r0, #4]
 	cmp r0, #0
@@ -7576,11 +7576,11 @@ func_0206044c: @ 0x0206044c
 	beq .L02060498
 	adds r1, r4, #0
 	adds r2, r7, #0
-	bl func_02074ebc
+	bl OS_SendMessage
 .L02060498:
 	ldr r0, [sp]
 	bl func_02060590
-	bl func_02074d6c
+	bl OS_EnableScheduler
 	adds r0, r6, #0
 	blx OS_RestoreInterrupts
 	b .L02060454
@@ -7633,7 +7633,7 @@ func_020604e0: @ 0x020604e0
 	add r0, sp, #8
 	add r1, sp, #4
 	movs r2, #1
-	bl func_02074ea8
+	bl OS_InitMessageQueue
 	add r0, sp, #8
 	str r0, [r4, #8]
 	adds r0, r5, #0
@@ -7642,7 +7642,7 @@ func_020604e0: @ 0x020604e0
 	add r0, sp, #8
 	add r1, sp, #0
 	movs r2, #1
-	bl func_02074f1c
+	bl OS_ReceiveMessage
 	b .L0206051c
 .L02060512:
 	movs r2, #0
@@ -7688,7 +7688,7 @@ func_0206053c: @ 0x0206053c
 	movs r2, #0
 .L02060558:
 	adds r1, r4, #0
-	bl func_02074ebc
+	bl OS_SendMessage
 	adds r5, r0, #0
 	cmp r5, #0
 	bne .L0206056a
@@ -7729,7 +7729,7 @@ func_02060590: @ 0x02060590
 	beq .L020605a2
 	ldr r0, data_020605a8 @ =0x020d5868
 	movs r2, #0
-	bl func_02074ebc
+	bl OS_SendMessage
 .L020605a2:
 	add sp, #4
 	pop {r3}
@@ -7767,7 +7767,7 @@ func_020605d4: @ 0x020605d4
 	adds r2, r0, #0
 	ldr r0, data_020605f8 @ =0x020d5868
 	add r1, sp, #0
-	bl func_02074f1c
+	bl OS_ReceiveMessage
 	cmp r0, #0
 	beq .L020605ee
 	ldr r0, [sp]
@@ -7847,7 +7847,7 @@ func_02060638: @ 0x02060638
 	ldr r0, data_02060698 @ =0x020d5868
 	adds r1, r6, #0
 	adds r2, r4, #0
-	bl func_02074ea8
+	bl OS_InitMessageQueue
 	adds r5, r6, r5
 	cmp r4, #0
 	ble .L02060686
@@ -7886,10 +7886,10 @@ func_020606a0: @ 0x020606a0
 	adds r0, r5, #0
 	adds r1, r6, #0
 	ldrb r2, [r4, #3]
-	bl func_02074ea8
+	bl OS_InitMessageQueue
 	adds r0, r5, #0
 	adds r0, #0xe0
-	bl func_02075044
+	bl OS_InitMutex
 	ldrh r0, [r4]
 	str r0, [sp]
 	ldrb r0, [r4, #2]
@@ -7899,7 +7899,7 @@ func_020606a0: @ 0x020606a0
 	ldr r1, data_020606ec @ =0x0206044d
 	adds r2, r5, #0
 	adds r3, r7, #0
-	bl func_02074844
+	bl OS_CreateThread
 	adds r5, #0x20
 	adds r0, r5, #0
 	bl OS_WakeupThreadDirect

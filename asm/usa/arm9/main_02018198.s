@@ -3519,15 +3519,15 @@ func_02019aa4: @ 0x02019aa4
 	bl func_020800fc
 	cmp r0, #0
 	beq .L02019ad2
-	bl func_02074148
-	bl func_020742c8
+	bl OS_InitTick
+	bl OS_InitAlarm
 	bl func_0207ffb0
 	cmp r0, #0
 	beq .L02019ace
 	bl func_02019b20
 	pop {r3, pc}
 .L02019ace:
-	bl func_020742f0
+	bl OS_EndAlarm
 .L02019ad2:
 	pop {r3, pc}
 data_02019ad4: @ 0x02019ad4
