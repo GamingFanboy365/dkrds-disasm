@@ -10,3 +10,18 @@
 0x020f3f84 BalloonChallengeScene_Dtor
 0x020f4118 BalloonChallengeScene_DeletingDtor
 0x020f4aec BalloonChallengeScene_Create
+# propagated from usa ov00 by fingerprint
+0x020ea6a8 Obj0DA_Ctor
+0x020ea750 Obj0DA_Update
+0x020ea8fc Obj0DA_Dtor
+0x020ea92c Obj0DA_DeletingDtor
+0x020f4b04 Obj056_Ctor
+0x020f4b30 Obj056_Dtor
+0x020f4b3c Obj056_DeletingDtor
+0x020f4f34 Obj058_Ctor
+0x020f4f94 Obj058_Dtor
+0x020f4fcc Obj058_DeletingDtor
+0x020f5424 Obj105_Ctor
+0x020f545c Obj105_Dtor
+0x020f548c Obj105_DeletingDtor
+0x020f552c Obj105_Update

@@ -286,8 +286,8 @@ ov00_data_020f4f2c: @ 0x020f4f2c
 ov00_data_020f4f30: @ 0x020f4f30
 	.word ov00_func_020f4ec0
 
-	thumb_func_start ov00_func_020f4f34
-ov00_func_020f4f34: @ 0x020f4f34
+	thumb_func_start Obj058_Ctor
+Obj058_Ctor: @ 0x020f4f34
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0200fad0
@@ -335,8 +335,8 @@ ov00_data_020f4f8c: @ 0x020f4f8c
 ov00_data_020f4f90: @ 0x020f4f90
 	.word ov00_data_020fbb44
 
-	thumb_func_start ov00_func_020f4f94
-ov00_func_020f4f94: @ 0x020f4f94
+	thumb_func_start Obj058_Dtor
+Obj058_Dtor: @ 0x020f4f94
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f4fc4 @ =0x020fbb6c
@@ -365,8 +365,8 @@ ov00_data_020f4fc4: @ 0x020f4fc4
 ov00_data_020f4fc8: @ 0x020f4fc8
 	.word ov00_data_020fbb98
 
-	thumb_func_start ov00_func_020f4fcc
-ov00_func_020f4fcc: @ 0x020f4fcc
+	thumb_func_start Obj058_DeletingDtor
+Obj058_DeletingDtor: @ 0x020f4fcc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f5004 @ =0x020fbb6c
@@ -923,8 +923,8 @@ ov00_func_020f540c: @ 0x020f540c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov00_func_020f5424
-ov00_func_020f5424: @ 0x020f5424
+	thumb_func_start Obj105_Ctor
+Obj105_Ctor: @ 0x020f5424
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -952,8 +952,8 @@ ov00_data_020f5454: @ 0x020f5454
 ov00_data_020f5458: @ 0x020f5458
 	.word ov00_data_020fbbc0
 
-	thumb_func_start ov00_func_020f545c
-ov00_func_020f545c: @ 0x020f545c
+	thumb_func_start Obj105_Dtor
+Obj105_Dtor: @ 0x020f545c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f5484 @ =0x020fbbd0
@@ -977,8 +977,8 @@ ov00_data_020f5484: @ 0x020f5484
 ov00_data_020f5488: @ 0x020f5488
 	.word 0x027e0bc4
 
-	thumb_func_start ov00_func_020f548c
-ov00_func_020f548c: @ 0x020f548c
+	thumb_func_start Obj105_DeletingDtor
+Obj105_DeletingDtor: @ 0x020f548c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f54b8 @ =0x020fbbd0
@@ -1059,8 +1059,8 @@ ov00_data_020f5524: @ 0x020f5524
 ov00_data_020f5528: @ 0x020f5528
 	.word 0x027e0bb4
 
-	thumb_func_start ov00_func_020f552c
-ov00_func_020f552c: @ 0x020f552c
+	thumb_func_start Obj105_Update
+Obj105_Update: @ 0x020f552c
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x80

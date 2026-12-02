@@ -3726,7 +3726,7 @@ ov03_data_020f059c: @ 0x020f059c
 	.word func_02019380, ov03_func_020edf54, func_02019300, ov03_func_020edf64
 	.word ov03_func_020edf70, 0x00000000, 0x00000000
 ov03_data_020f05b8: @ 0x020f05b8
-	.word ov03_func_020ed880, func_0200fbc8, ov03_func_020ed804, ov03_func_020ed840
+	.word ov03_func_020ed880, func_0200fbc8, Obj0E1_Dtor, Obj0E1_DeletingDtor
 	.word func_0200e66c, ov03_func_020ed9d4, ov03_func_020ed9c8, func_0200e6b0
 	.word func_0200e7a4, 0x00000000, 0x00000000
 ov03_data_020f05e4: @ 0x020f05e4
@@ -3751,7 +3751,7 @@ ov03_data_020f0634: @ 0x020f0634
 	.word ov03_func_020edf54, func_02019300, ov03_func_020edf64, ov03_func_020edf70
 	.word 0x00000000, 0x00000000
 ov03_data_020f067c: @ 0x020f067c
-	.word ov03_func_020ee048, func_0200fbc8, ov03_func_020edff4, ov03_func_020ee01c
+	.word ov03_func_020ee048, func_0200fbc8, Obj0C2_Dtor, Obj0C2_DeletingDtor
 	.word func_0200e66c, ov03_func_020ee2bc, func_0200e6ac
 
 	thumb_func_start ov03_func_020f0698

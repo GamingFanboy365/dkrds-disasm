@@ -24,3 +24,8 @@
 0x021014f8 FrontEndScene_Dtor
 0x02101510 FrontEndScene_DeletingDtor
 0x0210153c FrontEndScene_Create
+# propagated from usa ov02 by fingerprint
+0x02101560 Obj12F_Ctor
+0x021015f8 Obj12F_Update
+0x0210173c Obj12F_Dtor
+0x02101768 Obj12F_DeletingDtor

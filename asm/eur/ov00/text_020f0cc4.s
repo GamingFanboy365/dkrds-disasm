@@ -7919,8 +7919,8 @@ BalloonChallengeScene_Create: @ 0x020f4aec
 ov00_data_020f4b00: @ 0x020f4b00
 	.word 0x00000724
 
-	thumb_func_start ov00_func_020f4b04
-ov00_func_020f4b04: @ 0x020f4b04
+	thumb_func_start Obj056_Ctor
+Obj056_Ctor: @ 0x020f4b04
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0200fad0
@@ -7943,16 +7943,16 @@ ov00_data_020f4b28: @ 0x020f4b28
 ov00_data_020f4b2c: @ 0x020f4b2c
 	.word ov00_data_020fbac0
 
-	thumb_func_start ov00_func_020f4b30
-ov00_func_020f4b30: @ 0x020f4b30
+	thumb_func_start Obj056_Dtor
+Obj056_Dtor: @ 0x020f4b30
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0200fb38
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov00_func_020f4b3c
-ov00_func_020f4b3c: @ 0x020f4b3c
+	thumb_func_start Obj056_DeletingDtor
+Obj056_DeletingDtor: @ 0x020f4b3c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0200fb38

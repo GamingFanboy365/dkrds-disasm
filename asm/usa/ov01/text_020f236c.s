@@ -7622,7 +7622,7 @@ ov01_data_020f6070: @ 0x020f6070
 	.word ov01_func_020e4ecc, ov01_func_020e4ed8, ov01_func_020e4e5c, ov01_func_020e4e8c
 	.word ov01_func_020e4e74, func_02019448, 0x00000000, 0x00000000
 ov01_data_020f6090: @ 0x020f6090
-	.word ov01_func_020e3df4, ov01_func_020e4b44, ov01_func_020e3c9c, ov01_func_020e3cc4
+	.word ov01_func_020e3df4, Obj029_Update, Obj029_Dtor, Obj029_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word func_0200e7a4, 0x00000000, 0x00000000
 ov01_data_020f60bc: @ 0x020f60bc
@@ -7632,7 +7632,7 @@ ov01_data_020f60d0: @ 0x020f60d0
 	.word ov01_func_020e5060, ov01_func_020e5080, ov01_func_020e5120, func_02019440
 	.word func_0201944c, func_02019448, 0x00000000, 0x00000000
 ov01_data_020f60f0: @ 0x020f60f0
-	.word ov01_func_020e53e8, ov01_func_020e5450, ov01_func_020e5374, ov01_func_020e53ac
+	.word ov01_func_020e53e8, Obj10D_Update, Obj10D_Dtor, Obj10D_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word 0x00000000, 0x00000000
 ov01_data_020f6118: @ 0x020f6118

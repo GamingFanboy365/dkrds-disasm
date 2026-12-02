@@ -1460,8 +1460,8 @@ ov03_data_020ed708: @ 0x020ed708
 ov03_data_020ed70c: @ 0x020ed70c
 	.word func_0202a0c8
 
-	thumb_func_start ov03_func_020ed710
-ov03_func_020ed710: @ 0x020ed710
+	thumb_func_start Obj0FE_Ctor
+Obj0FE_Ctor: @ 0x020ed710
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0202cc2c
@@ -1476,16 +1476,16 @@ ov03_data_020ed724: @ 0x020ed724
 ov03_data_020ed728: @ 0x020ed728
 	.word 0x020f2ab0
 
-	thumb_func_start ov03_func_020ed72c
-ov03_func_020ed72c: @ 0x020ed72c
+	thumb_func_start Obj0FE_Dtor
+Obj0FE_Dtor: @ 0x020ed72c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0202cd88
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov03_func_020ed738
-ov03_func_020ed738: @ 0x020ed738
+	thumb_func_start Obj0FE_DeletingDtor
+Obj0FE_DeletingDtor: @ 0x020ed738
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0202cd88
@@ -1658,8 +1658,8 @@ ov03_func_020ed820: @ 0x020ed820
 ov03_data_020ed888: @ 0x020ed888
 	.word 0x027e0c28
 
-	thumb_func_start ov03_func_020ed88c
-ov03_func_020ed88c: @ 0x020ed88c
+	thumb_func_start Obj0FE_Update
+Obj0FE_Update: @ 0x020ed88c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Obj0F8_Update
@@ -7210,8 +7210,8 @@ ov03_data_020f0140: @ 0x020f0140
 ov03_data_020f0144: @ 0x020f0144
 	.word ov03_func_020f0074
 
-	thumb_func_start ov03_func_020f0148
-ov03_func_020f0148: @ 0x020f0148
+	thumb_func_start Obj0E1_Ctor
+Obj0E1_Ctor: @ 0x020f0148
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0200fad0
@@ -7255,8 +7255,8 @@ ov03_data_020f0198: @ 0x020f0198
 ov03_data_020f019c: @ 0x020f019c
 	.word ov03_data_020f2f3c
 
-	thumb_func_start ov03_func_020f01a0
-ov03_func_020f01a0: @ 0x020f01a0
+	thumb_func_start Obj0E1_Dtor
+Obj0E1_Dtor: @ 0x020f01a0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_020f01d0 @ =0x020f2f58
@@ -7285,8 +7285,8 @@ ov03_data_020f01d4: @ 0x020f01d4
 ov03_data_020f01d8: @ 0x020f01d8
 	.word 0x027e0bec
 
-	thumb_func_start ov03_func_020f01dc
-ov03_func_020f01dc: @ 0x020f01dc
+	thumb_func_start Obj0E1_DeletingDtor
+Obj0E1_DeletingDtor: @ 0x020f01dc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_020f0210 @ =0x020f2f58
@@ -8243,8 +8243,8 @@ ov03_data_020f0934: @ 0x020f0934
 ov03_data_020f0938: @ 0x020f0938
 	.word ov03_func_020f085c
 
-	thumb_func_start ov03_func_020f093c
-ov03_func_020f093c: @ 0x020f093c
+	thumb_func_start Obj0C2_Ctor
+Obj0C2_Ctor: @ 0x020f093c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0200fad0
@@ -8285,8 +8285,8 @@ ov03_data_020f0988: @ 0x020f0988
 ov03_data_020f098c: @ 0x020f098c
 	.word ov03_data_020f2f3c
 
-	thumb_func_start ov03_func_020f0990
-ov03_func_020f0990: @ 0x020f0990
+	thumb_func_start Obj0C2_Dtor
+Obj0C2_Dtor: @ 0x020f0990
 	push {r4, lr}
 	ldr r1, ov03_data_020f09b0 @ =0x020f301c
 	adds r4, r0, #0
@@ -8307,8 +8307,8 @@ ov03_data_020f09b0: @ 0x020f09b0
 ov03_data_020f09b4: @ 0x020f09b4
 	.word ov03_data_020f3048
 
-	thumb_func_start ov03_func_020f09b8
-ov03_func_020f09b8: @ 0x020f09b8
+	thumb_func_start Obj0C2_DeletingDtor
+Obj0C2_DeletingDtor: @ 0x020f09b8
 	push {r4, lr}
 	ldr r1, ov03_data_020f09dc @ =0x020f301c
 	adds r4, r0, #0

@@ -631,11 +631,11 @@ FrontEndScene_DeletingDtor 0x02101510 thumb
 ov02_func_02101530 0x02101530 thumb
 FrontEndScene_Create 0x0210153c thumb
 ov02_func_02101554 0x02101554 thumb
-ov02_func_02101560 0x02101560 thumb
+Obj12F_Ctor 0x02101560 thumb
 ov02_func_021015bc 0x021015bc thumb
-ov02_func_021015f8 0x021015f8 thumb
-ov02_func_0210173c 0x0210173c thumb
-ov02_func_02101768 0x02101768 thumb
+Obj12F_Update 0x021015f8 thumb
+Obj12F_Dtor 0x0210173c thumb
+Obj12F_DeletingDtor 0x02101768 thumb
 ov02_func_02101798 0x02101798 thumb
 ov02_func_0210182c 0x0210182c thumb
 ov02_func_02101868 0x02101868 thumb

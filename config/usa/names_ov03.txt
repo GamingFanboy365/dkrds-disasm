@@ -5,3 +5,14 @@
 0x020e2a50 BossScene_Update
 0x020e32fc BossScene_OnVBlank
 0x020e2204 BossScene_Ctor
+# object classes whose constructor lives in this overlay (factory types)
+0x020edfa0 Obj0C2_Ctor  # factory type 0x0C2
+0x020edff4 Obj0C2_Dtor
+0x020ee01c Obj0C2_DeletingDtor
+0x020ed7ac Obj0E1_Ctor  # factory type 0x0E1
+0x020ed804 Obj0E1_Dtor
+0x020ed840 Obj0E1_DeletingDtor
+0x020ead74 Obj0FE_Ctor  # factory type 0x0FE
+0x020eaef0 Obj0FE_Update  # vtable 0x020F00E4
+0x020ead90 Obj0FE_Dtor
+0x020ead9c Obj0FE_DeletingDtor

@@ -3,3 +3,12 @@
 0x020e55d8 HubScene_OnVBlank
 0x020e55f8 HubScene_Dtor
 0x020e5710 HubScene_DeletingDtor
+# propagated from usa ov01 by fingerprint
+0x020e657c Obj029_Ctor
+0x020e65e4 Obj029_Dtor
+0x020e660c Obj029_DeletingDtor
+0x020e74f8 Obj029_Update
+0x020e7cfc Obj10D_Ctor
+0x020e7d68 Obj10D_Dtor
+0x020e7da0 Obj10D_DeletingDtor
+0x020e7e44 Obj10D_Update

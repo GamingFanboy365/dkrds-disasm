@@ -2122,7 +2122,7 @@ ov02_data_02100d30: @ 0x02100d30
 ov02_data_02100d3c: @ 0x02100d3c
 	.word func_020181dc, ov02_func_020fe200, 0x00000000, 0x00000000
 ov02_data_02100d4c: @ 0x02100d4c
-	.word ov02_func_020fe268, ov02_func_020fe2a4, ov02_func_020fe3e8, ov02_func_020fe414
+	.word ov02_func_020fe268, Obj12F_Update, Obj12F_Dtor, Obj12F_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word func_0200e7a4, 0x00000000, 0x00000000
 ov02_data_02100d78: @ 0x02100d78

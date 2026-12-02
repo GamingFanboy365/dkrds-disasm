@@ -4,3 +4,14 @@
 0x020e5c1c BossScene_OnVBlank
 0x020e6778 BossScene_Dtor
 0x020e68f0 BossScene_DeletingDtor
+# propagated from usa ov03 by fingerprint
+0x020ed710 Obj0FE_Ctor
+0x020ed72c Obj0FE_Dtor
+0x020ed738 Obj0FE_DeletingDtor
+0x020ed88c Obj0FE_Update
+0x020f0148 Obj0E1_Ctor
+0x020f01a0 Obj0E1_Dtor
+0x020f01dc Obj0E1_DeletingDtor
+0x020f093c Obj0C2_Ctor
+0x020f0990 Obj0C2_Dtor
+0x020f09b8 Obj0C2_DeletingDtor

@@ -3549,8 +3549,8 @@ ov00_data_020ea6a0: @ 0x020ea6a0
 ov00_data_020ea6a4: @ 0x020ea6a4
 	.word ov00_func_020ea5e4
 
-	thumb_func_start ov00_func_020ea6a8
-ov00_func_020ea6a8: @ 0x020ea6a8
+	thumb_func_start Obj0DA_Ctor
+Obj0DA_Ctor: @ 0x020ea6a8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -3635,8 +3635,8 @@ ov00_data_020ea748: @ 0x020ea748
 ov00_data_020ea74c: @ 0x020ea74c
 	.word 0x020fc064
 
-	thumb_func_start ov00_func_020ea750
-ov00_func_020ea750: @ 0x020ea750
+	thumb_func_start Obj0DA_Update
+Obj0DA_Update: @ 0x020ea750
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -3848,8 +3848,8 @@ ov00_data_020ea8f4: @ 0x020ea8f4
 ov00_data_020ea8f8: @ 0x020ea8f8
 	.word 0x0000ffff
 
-	thumb_func_start ov00_func_020ea8fc
-ov00_func_020ea8fc: @ 0x020ea8fc
+	thumb_func_start Obj0DA_Dtor
+Obj0DA_Dtor: @ 0x020ea8fc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020ea920 @ =0x020fab0c
@@ -3873,8 +3873,8 @@ ov00_data_020ea924: @ 0x020ea924
 ov00_data_020ea928: @ 0x020ea928
 	.word 0x020fc064
 
-	thumb_func_start ov00_func_020ea92c
-ov00_func_020ea92c: @ 0x020ea92c
+	thumb_func_start Obj0DA_DeletingDtor
+Obj0DA_DeletingDtor: @ 0x020ea92c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020ea958 @ =0x020fab0c

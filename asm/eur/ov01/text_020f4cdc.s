@@ -7858,7 +7858,7 @@ ov01_data_020f8b90: @ 0x020f8b90
 	.word ov01_func_020e7a54, ov01_func_020e7a74, ov01_func_020e7b14, func_0201974c
 	.word func_02019758, func_02019754, 0x00000000, 0x00000000
 ov01_data_020f8bb0: @ 0x020f8bb0
-	.word ov01_func_020e7ddc, ov01_func_020e7e44, ov01_func_020e7d68, ov01_func_020e7da0
+	.word ov01_func_020e7ddc, Obj10D_Update, Obj10D_Dtor, Obj10D_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 	.word 0x00000000, 0x00000000
 ov01_data_020f8bd8: @ 0x020f8bd8

@@ -5,3 +5,12 @@
 0x020e2844 HubScene_Update
 0x020e2c98 HubScene_OnVBlank
 0x020e2200 HubScene_Ctor
+# object classes whose constructor lives in this overlay (factory types)
+0x020e3c34 Obj029_Ctor  # factory types 0x029, 0x062, 0x063, 0x0AE, 0x0CF, 0x0D0, 0x0D1, 0x0D2, 0x0D3, 0x0D4, 0x0D6, 0x0D7
+0x020e4b44 Obj029_Update  # vtable 0x020F6090
+0x020e3c9c Obj029_Dtor
+0x020e3cc4 Obj029_DeletingDtor
+0x020e5308 Obj10D_Ctor  # factory type 0x10D
+0x020e5450 Obj10D_Update  # vtable 0x020F60F0
+0x020e5374 Obj10D_Dtor
+0x020e53ac Obj10D_DeletingDtor

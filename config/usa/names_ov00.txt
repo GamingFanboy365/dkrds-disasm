@@ -17,3 +17,18 @@
 0x020effc0 BalloonChallengeScene_Ctor
 0x020effa8 TokenTussleScene_Create
 0x020f1df4 BalloonChallengeScene_Create
+# object classes whose constructor lives in this overlay (factory types)
+0x020f272c Obj105_Ctor  # factory type 0x105
+0x020f2834 Obj105_Update  # vtable 0x020F8EB8
+0x020f2764 Obj105_Dtor
+0x020f2794 Obj105_DeletingDtor
+0x020f223c Obj058_Ctor  # factory type 0x058
+0x020f229c Obj058_Dtor
+0x020f22d4 Obj058_DeletingDtor
+0x020f1e0c Obj056_Ctor  # factory type 0x056
+0x020f1e38 Obj056_Dtor
+0x020f1e44 Obj056_DeletingDtor
+0x020e7c74 Obj0DA_Ctor  # factory type 0x0DA
+0x020e7d1c Obj0DA_Update  # vtable 0x020F7E0C
+0x020e7ec8 Obj0DA_Dtor
+0x020e7ef8 Obj0DA_DeletingDtor
