@@ -4855,7 +4855,7 @@ ov02_func_020f8a98: @ 0x020f8a98
 	ldrb r1, [r4, #0xc]
 	ldr r0, [r4, #8]
 	ldr r2, [r4, #0x10]
-	bl WifiSession_BuildMatchFilter
+	bl WifiSession_StartMatching
 	ldr r0, ov02_data_020f8d1c @ =0x027e0bbc
 	movs r1, #7
 	ldr r0, [r0]

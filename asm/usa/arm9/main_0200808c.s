@@ -4427,8 +4427,8 @@ data_0200a048: @ 0x0200a048
 data_0200a04c: @ 0x0200a04c
 	.word 0x020a0be0
 
-	thumb_func_start WifiSession_BuildMatchFilter
-WifiSession_BuildMatchFilter: @ 0x0200a050
+	thumb_func_start WifiSession_StartMatching
+WifiSession_StartMatching: @ 0x0200a050
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -4532,11 +4532,11 @@ data_0200a120: @ 0x0200a120
 data_0200a124: @ 0x0200a124
 	.word 0x020a0c20
 data_0200a128: @ 0x0200a128
-	.word func_0200b050
+	.word WifiSession_EvaluatePlayer
 data_0200a12c: @ 0x0200a12c
 	.word data_020935d8
 data_0200a130: @ 0x0200a130
-	.word func_0200ae98
+	.word WifiSession_OnMatched
 
 	thumb_func_start func_0200a134
 func_0200a134: @ 0x0200a134
@@ -6128,13 +6128,13 @@ data_0200ac80: @ 0x0200ac80
 data_0200ac84: @ 0x0200ac84
 	.word data_020935fc
 data_0200ac88: @ 0x0200ac88
-	.word func_0200ae40
+	.word WifiSession_OnLogin
 data_0200ac8c: @ 0x0200ac8c
-	.word func_0200b078
+	.word WifiSession_OnRecvTimeout
 data_0200ac90: @ 0x0200ac90
 	.word func_0200b0c0
 data_0200ac94: @ 0x0200ac94
-	.word func_0200af40
+	.word WifiSession_OnUpdateServers
 
 	thumb_func_start func_0200ac98
 func_0200ac98: @ 0x0200ac98
@@ -6363,8 +6363,8 @@ func_0200adfc: @ 0x0200adfc
 data_0200ae3c: @ 0x0200ae3c
 	.word 0x020a0bd8
 
-	thumb_func_start func_0200ae40
-func_0200ae40: @ 0x0200ae40
+	thumb_func_start WifiSession_OnLogin
+WifiSession_OnLogin: @ 0x0200ae40
 	push {r3, lr}
 	sub sp, #8
 	cmp r0, #0
@@ -6397,16 +6397,16 @@ func_0200ae40: @ 0x0200ae40
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_0200ae88: @ 0x0200ae88
-	.word func_0200aecc
+	.word WifiSession_OnConnectionClosed
 data_0200ae8c: @ 0x0200ae8c
-	.word func_0200afa4
+	.word WifiSession_OnUserSend
 data_0200ae90: @ 0x0200ae90
-	.word func_0200afa8
+	.word WifiSession_OnUserRecv
 data_0200ae94: @ 0x0200ae94
 	.word 0x0001d4c0
 
-	thumb_func_start func_0200ae98
-func_0200ae98: @ 0x0200ae98
+	thumb_func_start WifiSession_OnMatched
+WifiSession_OnMatched: @ 0x0200ae98
 	push {r3, lr}
 	ldr r2, data_0200aec4 @ =0x0209e360
 	ldr r2, [r2, #0x20]
@@ -6437,8 +6437,8 @@ data_0200aec4: @ 0x0200aec4
 data_0200aec8: @ 0x0200aec8
 	.word 0x020a0c20
 
-	thumb_func_start func_0200aecc
-func_0200aecc: @ 0x0200aecc
+	thumb_func_start WifiSession_OnConnectionClosed
+WifiSession_OnConnectionClosed: @ 0x0200aecc
 	push {r4, lr}
 	adds r4, r3, #0
 	cmp r0, #0
@@ -6503,8 +6503,8 @@ data_0200af38: @ 0x0200af38
 data_0200af3c: @ 0x0200af3c
 	.word 0x0209f250
 
-	thumb_func_start func_0200af40
-func_0200af40: @ 0x0200af40
+	thumb_func_start WifiSession_OnUpdateServers
+WifiSession_OnUpdateServers: @ 0x0200af40
 	push {r3, r4, r5, r6, r7, lr}
 	cmp r0, #0
 	bne .L0200af86
@@ -6557,13 +6557,13 @@ data_0200af9c: @ 0x0200af9c
 data_0200afa0: @ 0x0200afa0
 	.word 0x0209f250
 
-	thumb_func_start func_0200afa4
-func_0200afa4: @ 0x0200afa4
+	thumb_func_start WifiSession_OnUserSend
+WifiSession_OnUserSend: @ 0x0200afa4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200afa8
-func_0200afa8: @ 0x0200afa8
+	thumb_func_start WifiSession_OnUserRecv
+WifiSession_OnUserRecv: @ 0x0200afa8
 	push {r4, r5, r6, lr}
 	adds r6, r2, #0
 	adds r5, r0, #0
@@ -6655,8 +6655,8 @@ func_0200b04c: @ 0x0200b04c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200b050
-func_0200b050: @ 0x0200b050
+	thumb_func_start WifiSession_EvaluatePlayer
+WifiSession_EvaluatePlayer: @ 0x0200b050
 	push {r3, lr}
 	movs r2, #0
 	ldr r1, data_0200b070 @ =0x0208c461
@@ -6678,8 +6678,8 @@ data_0200b070: @ 0x0200b070
 data_0200b074: @ 0x0200b074
 	.word 0x020a0be0
 
-	thumb_func_start func_0200b078
-func_0200b078: @ 0x0200b078
+	thumb_func_start WifiSession_OnRecvTimeout
+WifiSession_OnRecvTimeout: @ 0x0200b078
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0

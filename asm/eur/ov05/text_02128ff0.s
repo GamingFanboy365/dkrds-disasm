@@ -762,7 +762,7 @@ ov05_func_0212958c: @ 0x0212958c
 	beq .Lov05_021295a6
 	ldr r4, ov05_data_021295ac @ =0x00008000
 .Lov05_02129598:
-	bl func_0207c74c
+	bl WM_GetAllowedChannel
 	cmp r0, r4
 	bne .Lov05_02129598
 	ldr r0, ov05_data_021295a8 @ =0x0214a40c
@@ -5835,8 +5835,8 @@ ov05_data_0212bbc4: @ 0x0212bbc4
 ov05_data_0212bbc8: @ 0x0212bbc8
 	.word 0x0001b144
 
-	thumb_func_start ov05_func_0212bbcc
-ov05_func_0212bbcc: @ 0x0212bbcc
+	thumb_func_start DWCi_MOV_WH_End
+DWCi_MOV_WH_End: @ 0x0212bbcc
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_0212bc00 @ =0x0214a448
@@ -5847,13 +5847,13 @@ ov05_func_0212bbcc: @ 0x0212bbcc
 	bl OS_Terminate
 .Lov05_0212bbde:
 	movs r0, #3
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	ldr r0, ov05_data_0212bc04 @ =0x0212c239
 	bl WM_End
 	cmp r0, #2
 	beq .Lov05_0212bbfa
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	movs r0, #0
 	add sp, #4
 	pop {pc}
@@ -5903,13 +5903,13 @@ DWCi_MOV_WH_Finalize: @ 0x0212bc08
 	cmp r0, #4
 	beq .Lov05_0212bc56
 	movs r0, #3
-	bl ov05_func_0212c81c
-	bl ov05_func_0212bcd4
+	bl DWCi_MOV_WH_ChangeSysState
+	bl DWCi_MOV_WH_Reset
 	add sp, #4
 	pop {pc}
 .Lov05_0212bc56:
 	movs r0, #3
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	ldr r0, ov05_data_0212bcc0 @ =0x0214a448
 	ldr r0, [r0]
 	ldr r0, [r0, #0x44]
@@ -5931,28 +5931,28 @@ DWCi_MOV_WH_Finalize: @ 0x0212bc08
 	bl ov05_func_0212c33c
 	cmp r0, #0
 	bne .Lov05_0212bcba
-	bl ov05_func_0212bcd4
+	bl DWCi_MOV_WH_Reset
 	add sp, #4
 	pop {pc}
 .Lov05_0212bc8e:
 	bl ov05_func_0212c314
 	cmp r0, #0
 	bne .Lov05_0212bcba
-	bl ov05_func_0212bcd4
+	bl DWCi_MOV_WH_Reset
 	add sp, #4
 	pop {pc}
 .Lov05_0212bc9e:
 	bl ov05_func_0212c428
 	cmp r0, #0
 	bne .Lov05_0212bcba
-	bl ov05_func_0212bcd4
+	bl DWCi_MOV_WH_Reset
 	add sp, #4
 	pop {pc}
 .Lov05_0212bcae:
 	bl ov05_func_0212c400
 	cmp r0, #0
 	bne .Lov05_0212bcba
-	bl ov05_func_0212bcd4
+	bl DWCi_MOV_WH_Reset
 .Lov05_0212bcba:
 	add sp, #4
 	pop {pc}
@@ -5968,15 +5968,15 @@ ov05_data_0212bccc: @ 0x0212bccc
 ov05_data_0212bcd0: @ 0x0212bcd0
 	.word ov05_data_02145cc8
 
-	thumb_func_start ov05_func_0212bcd4
-ov05_func_0212bcd4: @ 0x0212bcd4
+	thumb_func_start DWCi_MOV_WH_Reset
+DWCi_MOV_WH_Reset: @ 0x0212bcd4
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0212c278
+	bl DWCi_MOV_WH_StateInReset
 	cmp r0, #0
 	bne .Lov05_0212bce6
 	movs r0, #0xa
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 .Lov05_0212bce6:
 	add sp, #4
 	pop {pc}
@@ -5992,7 +5992,7 @@ DWCi_MOV_WH_StepDataSharing: @ 0x0212bcec
 	adds r0, r3, r0
 	ldr r2, ov05_data_0212bd4c @ =0x00001c00
 	adds r2, r3, r2
-	bl func_0207d49c
+	bl WM_StepDataSharing
 	adds r4, r0, #0
 	cmp r4, #7
 	bne .Lov05_0212bd18
@@ -6018,13 +6018,13 @@ DWCi_MOV_WH_StepDataSharing: @ 0x0212bcec
 	blx r2
 .Lov05_0212bd2a:
 	adds r0, r4, #0
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #0
 	pop {r4, pc}
 .Lov05_0212bd34:
 	cmp r4, #0
 	beq .Lov05_0212bd40
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #0
 	pop {r4, pc}
 .Lov05_0212bd40:
@@ -6075,8 +6075,8 @@ ov05_func_0212bd84: @ 0x0212bd84
 ov05_data_0212bd8c: @ 0x0212bd8c
 	.word 0x0214a448
 
-	thumb_func_start ov05_func_0212bd90
-ov05_func_0212bd90: @ 0x0212bd90
+	thumb_func_start DWCi_MOV_WH_ParentConnect
+DWCi_MOV_WH_ParentConnect: @ 0x0212bd90
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -6124,13 +6124,13 @@ ov05_func_0212bd90: @ 0x0212bd90
 	ldr r0, [r0]
 	str r5, [r0, #0x44]
 	movs r0, #3
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	ldr r0, ov05_data_0212be5c @ =0x0214a448
 	ldr r1, [r0]
 	strh r4, [r1, #0xc]
 	ldr r0, [r0]
 	strh r7, [r0, #0x32]
-	bl func_0207c7c8
+	bl WM_GetDispersionBeaconPeriod
 	ldr r1, ov05_data_0212be5c @ =0x0214a448
 	ldr r2, [r1]
 	strh r0, [r2, #0x18]
@@ -6165,7 +6165,7 @@ ov05_func_0212bd90: @ 0x0212bd90
 	cmp r5, #4
 	bne .Lov05_0212be44
 .Lov05_0212be3c:
-	bl ov05_func_0212c7d0
+	bl DWCi_MOV_WH_StateInSetParentParam
 	add sp, #4
 	pop {r4, r5, r6, r7, pc}
 .Lov05_0212be44:
@@ -6208,9 +6208,9 @@ ov05_func_0212be80: @ 0x0212be80
 	ldrh r0, [r0, #2]
 	cmp r0, #0
 	beq .Lov05_0212be98
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #0xa
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	add sp, #4
 	pop {pc}
 .Lov05_0212be98:
@@ -6218,26 +6218,26 @@ ov05_func_0212be80: @ 0x0212be80
 	bl func_0207c4f8
 	cmp r0, #0
 	beq .Lov05_0212beb0
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #0xa
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	add sp, #4
 	pop {pc}
 .Lov05_0212beb0:
 	movs r0, #1
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	add sp, #4
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_0212bebc: @ 0x0212bebc
 	.word ov05_func_0212befc
 
-	thumb_func_start ov05_func_0212bec0
-ov05_func_0212bec0: @ 0x0212bec0
+	thumb_func_start DWCi_MOV_WH_StateInInitialize
+DWCi_MOV_WH_StateInInitialize: @ 0x0212bec0
 	push {lr}
 	sub sp, #4
 	movs r0, #3
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	ldr r0, ov05_data_0212bef4 @ =0x0214a448
 	ldr r0, [r0]
 	adds r0, #0x80
@@ -6246,9 +6246,9 @@ ov05_func_0212bec0: @ 0x0212bec0
 	bl WM_Initialize
 	cmp r0, #2
 	beq .Lov05_0212beec
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #0xa
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	movs r0, #0
 	add sp, #4
 	pop {pc}
@@ -6270,7 +6270,7 @@ ov05_func_0212befc: @ 0x0212befc
 	cmp r0, #8
 	bne .Lov05_0212bf10
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	bl OS_Terminate
 .Lov05_0212bf10:
 	add sp, #4
@@ -6305,7 +6305,7 @@ ov05_func_0212bf14: @ 0x0212bf14
 	strh r0, [r1, #4]
 	ldr r1, [r2]
 	str r0, [r1, #0x4c]
-	bl ov05_func_0212bec0
+	bl DWCi_MOV_WH_StateInInitialize
 	cmp r0, #0
 	beq .Lov05_0212bf58
 	movs r0, #1
@@ -6420,7 +6420,7 @@ ov05_func_0212c004: @ 0x0212c004
 	bl OS_Terminate
 .Lov05_0212c016:
 	movs r0, #1
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	ldr r0, ov05_data_0212c050 @ =0x0214a448
 	ldr r0, [r0]
 	adds r0, #0x60
@@ -6470,17 +6470,17 @@ ov05_func_0212c060: @ 0x0212c060
 	pop {pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0212c078
-ov05_func_0212c078: @ 0x0212c078
+	thumb_func_start DWCi_MOV_WH_StateOutMeasureChannel
+DWCi_MOV_WH_StateOutMeasureChannel: @ 0x0212c078
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
 	ldrh r0, [r4, #2]
 	cmp r0, #0
 	beq .Lov05_0212c092
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	add sp, #4
 	pop {r4, r5, pc}
 .Lov05_0212c092:
@@ -6528,18 +6528,18 @@ ov05_func_0212c078: @ 0x0212c078
 	adds r0, r1, #1
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl ov05_func_0212c114
+	bl DWCi_MOV_WH_StateInMeasureChannel
 	cmp r0, #0x18
 	bne .Lov05_0212c0f6
 	movs r0, #7
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	add sp, #4
 	pop {r4, r5, pc}
 .Lov05_0212c0f6:
 	cmp r0, #2
 	beq .Lov05_0212c100
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 .Lov05_0212c100:
 	add sp, #4
 	pop {r4, r5, pc}
@@ -6552,27 +6552,27 @@ ov05_data_0212c10c: @ 0x0212c10c
 ov05_data_0212c110: @ 0x0212c110
 	.word 0x0214a448
 
-	thumb_func_start ov05_func_0212c114
-ov05_func_0212c114: @ 0x0212c114
+	thumb_func_start DWCi_MOV_WH_StateInMeasureChannel
+DWCi_MOV_WH_StateInMeasureChannel: @ 0x0212c114
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0207c74c
+	bl WM_GetAllowedChannel
 	ldr r1, ov05_data_0212c17c @ =0x00008000
 	cmp r0, r1
 	bne .Lov05_0212c132
 	movs r0, #3
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	movs r0, #3
 	pop {r4, pc}
 .Lov05_0212c132:
 	cmp r0, #0
 	bne .Lov05_0212c146
 	movs r0, #0x16
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	movs r0, #0x18
 	pop {r4, pc}
 .Lov05_0212c146:
@@ -6608,10 +6608,10 @@ ov05_func_0212c114: @ 0x0212c114
 ov05_data_0212c17c: @ 0x0212c17c
 	.word 0x00008000
 ov05_data_0212c180: @ 0x0212c180
-	.word ov05_func_0212c078
+	.word DWCi_MOV_WH_StateOutMeasureChannel
 
-	thumb_func_start ov05_func_0212c184
-ov05_func_0212c184: @ 0x0212c184
+	thumb_func_start DWCi_MOV_WH_StartMeasureChannel
+DWCi_MOV_WH_StartMeasureChannel: @ 0x0212c184
 	push {lr}
 	sub sp, #0xc
 	add r0, sp, #0
@@ -6644,24 +6644,24 @@ ov05_func_0212c184: @ 0x0212c184
 	adds r0, #0x5e
 	strh r2, [r0]
 	movs r0, #3
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	movs r0, #1
-	bl ov05_func_0212c114
+	bl DWCi_MOV_WH_StateInMeasureChannel
 	cmp r0, #0x18
 	bne .Lov05_0212c1e6
 	movs r0, #0x18
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	movs r0, #0
 	add sp, #0xc
 	pop {pc}
 .Lov05_0212c1e6:
 	cmp r0, #2
 	beq .Lov05_0212c1fa
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	movs r0, #0
 	add sp, #0xc
 	pop {pc}
@@ -6715,12 +6715,12 @@ ov05_func_0212c238: @ 0x0212c238
 	cmp r0, #0
 	beq .Lov05_0212c24c
 	movs r0, #0xa
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	add sp, #4
 	pop {pc}
 .Lov05_0212c24c:
 	movs r0, #0
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	add sp, #4
 	pop {pc}
 	.byte 0x00, 0x00
@@ -6733,26 +6733,26 @@ ov05_func_0212c258: @ 0x0212c258
 	cmp r0, #0
 	beq .Lov05_0212c270
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	ldrh r0, [r4, #2]
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	pop {r4, pc}
 .Lov05_0212c270:
 	movs r0, #1
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	pop {r4, pc}
 
-	thumb_func_start ov05_func_0212c278
-ov05_func_0212c278: @ 0x0212c278
+	thumb_func_start DWCi_MOV_WH_StateInReset
+DWCi_MOV_WH_StateInReset: @ 0x0212c278
 	push {lr}
 	sub sp, #4
 	movs r0, #3
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	ldr r0, ov05_data_0212c29c @ =0x0212c259
 	bl WM_Reset
 	cmp r0, #2
 	beq .Lov05_0212c296
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #0
 	add sp, #4
 	pop {pc}
@@ -6770,12 +6770,12 @@ ov05_func_0212c2a0: @ 0x0212c2a0
 	ldrh r0, [r0, #2]
 	cmp r0, #0
 	beq .Lov05_0212c2b2
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	add sp, #4
 	pop {pc}
 .Lov05_0212c2b2:
 	movs r0, #1
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	add sp, #4
 	pop {pc}
 
@@ -6784,14 +6784,14 @@ ov05_func_0212c2bc: @ 0x0212c2bc
 	push {lr}
 	sub sp, #4
 	movs r0, #3
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	ldr r0, ov05_data_0212c2e8 @ =0x0212c2a1
 	movs r1, #0
 	bl WM_Disconnect
 	cmp r0, #2
 	beq .Lov05_0212c2e0
-	bl ov05_func_0212c808
-	bl ov05_func_0212bcd4
+	bl DWCi_MOV_WH_SetError
+	bl DWCi_MOV_WH_Reset
 	movs r0, #0
 	add sp, #4
 	pop {pc}
@@ -6810,7 +6810,7 @@ ov05_func_0212c2ec: @ 0x0212c2ec
 	ldrh r0, [r0, #2]
 	cmp r0, #0
 	beq .Lov05_0212c302
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	bl DWCi_MOV_WH_Finalize
 	add sp, #4
 	pop {pc}
@@ -6819,7 +6819,7 @@ ov05_func_0212c2ec: @ 0x0212c2ec
 	cmp r0, #0
 	bne .Lov05_0212c310
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 .Lov05_0212c310:
 	add sp, #4
 	pop {pc}
@@ -6829,12 +6829,12 @@ ov05_func_0212c314: @ 0x0212c314
 	push {lr}
 	sub sp, #4
 	movs r0, #3
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	ldr r0, ov05_data_0212c338 @ =0x0212c2ed
 	bl WM_EndMP
 	cmp r0, #2
 	beq .Lov05_0212c332
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #0
 	add sp, #4
 	pop {pc}
@@ -6859,15 +6859,15 @@ ov05_func_0212c33c: @ 0x0212c33c
 	pop {pc}
 .Lov05_0212c350:
 	movs r0, #3
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	ldr r0, ov05_data_0212c378 @ =0x0214a448
 	ldr r1, [r0]
 	ldr r0, ov05_data_0212c37c @ =0x00001e00
 	adds r0, r1, r0
-	bl func_0207dad4
+	bl WM_EndKeySharing
 	cmp r0, #2
 	beq .Lov05_0212c370
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #0
 	add sp, #4
 	pop {pc}
@@ -6888,24 +6888,24 @@ ov05_func_0212c380: @ 0x0212c380
 	ldrh r0, [r0, #2]
 	cmp r0, #0
 	beq .Lov05_0212c392
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	add sp, #4
 	pop {pc}
 .Lov05_0212c392:
 	movs r0, #1
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	add sp, #4
 	pop {pc}
 
-	thumb_func_start ov05_func_0212c39c
-ov05_func_0212c39c: @ 0x0212c39c
+	thumb_func_start DWCi_MOV_WH_StateInEndParent
+DWCi_MOV_WH_StateInEndParent: @ 0x0212c39c
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_0212c3bc @ =0x0212c381
 	bl WM_EndParent
 	cmp r0, #2
 	beq .Lov05_0212c3b4
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #0
 	add sp, #4
 	pop {pc}
@@ -6917,19 +6917,19 @@ ov05_func_0212c39c: @ 0x0212c39c
 ov05_data_0212c3bc: @ 0x0212c3bc
 	.word ov05_func_0212c380
 
-	thumb_func_start ov05_func_0212c3c0
-ov05_func_0212c3c0: @ 0x0212c3c0
+	thumb_func_start DWCi_MOV_WH_StateOutEndMP
+DWCi_MOV_WH_StateOutEndMP: @ 0x0212c3c0
 	push {lr}
 	sub sp, #4
 	ldrh r0, [r0, #2]
 	cmp r0, #0
 	beq .Lov05_0212c3d6
-	bl ov05_func_0212c808
-	bl ov05_func_0212bcd4
+	bl DWCi_MOV_WH_SetError
+	bl DWCi_MOV_WH_Reset
 	add sp, #4
 	pop {pc}
 .Lov05_0212c3d6:
-	bl ov05_func_0212c39c
+	bl DWCi_MOV_WH_StateInEndParent
 	cmp r0, #0
 	bne .Lov05_0212c3f0
 	ldr r0, ov05_data_0212c3f4 @ =0x0214a444
@@ -6940,7 +6940,7 @@ ov05_func_0212c3c0: @ 0x0212c3c0
 	ldr r1, ov05_data_0212c3fc @ =0x02145dec
 	blx r2
 .Lov05_0212c3ec:
-	bl ov05_func_0212bcd4
+	bl DWCi_MOV_WH_Reset
 .Lov05_0212c3f0:
 	add sp, #4
 	pop {pc}
@@ -6956,12 +6956,12 @@ ov05_func_0212c400: @ 0x0212c400
 	push {lr}
 	sub sp, #4
 	movs r0, #3
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	ldr r0, ov05_data_0212c424 @ =0x0212c3c1
 	bl WM_EndMP
 	cmp r0, #2
 	beq .Lov05_0212c41e
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #0
 	add sp, #4
 	pop {pc}
@@ -6970,7 +6970,7 @@ ov05_func_0212c400: @ 0x0212c400
 	add sp, #4
 	pop {pc}
 ov05_data_0212c424: @ 0x0212c424
-	.word ov05_func_0212c3c0
+	.word DWCi_MOV_WH_StateOutEndMP
 
 	thumb_func_start ov05_func_0212c428
 ov05_func_0212c428: @ 0x0212c428
@@ -6980,10 +6980,10 @@ ov05_func_0212c428: @ 0x0212c428
 	ldr r1, [r0]
 	ldr r0, ov05_data_0212c450 @ =0x00001e00
 	adds r0, r1, r0
-	bl func_0207dad4
+	bl WM_EndKeySharing
 	cmp r0, #2
 	beq .Lov05_0212c446
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #0
 	add sp, #4
 	pop {pc}
@@ -6996,21 +6996,21 @@ ov05_data_0212c44c: @ 0x0212c44c
 ov05_data_0212c450: @ 0x0212c450
 	.word 0x00001e00
 
-	thumb_func_start ov05_func_0212c454
-ov05_func_0212c454: @ 0x0212c454
+	thumb_func_start DWCi_MOV_WH_StateInStartParentKeyShare
+DWCi_MOV_WH_StateInStartParentKeyShare: @ 0x0212c454
 	push {lr}
 	sub sp, #4
 	movs r0, #6
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	ldr r0, ov05_data_0212c480 @ =0x0214a448
 	ldr r1, [r0]
 	ldr r0, ov05_data_0212c484 @ =0x00001e00
 	adds r0, r1, r0
 	movs r1, #0xd
-	bl func_0207dac0
+	bl WM_StartKeySharing
 	cmp r0, #2
 	beq .Lov05_0212c47a
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #0
 	add sp, #4
 	pop {pc}
@@ -7023,17 +7023,17 @@ ov05_data_0212c480: @ 0x0212c480
 ov05_data_0212c484: @ 0x0212c484
 	.word 0x00001e00
 
-	thumb_func_start ov05_func_0212c488
-ov05_func_0212c488: @ 0x0212c488
+	thumb_func_start DWCi_MOV_WH_StateOutStartParentMP
+DWCi_MOV_WH_StateOutStartParentMP: @ 0x0212c488
 	push {lr}
 	sub sp, #4
 	ldrh r1, [r0, #2]
 	cmp r1, #0
 	beq .Lov05_0212c4a2
 	adds r0, r1, #0
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	add sp, #4
 	pop {pc}
 .Lov05_0212c4a2:
@@ -7061,7 +7061,7 @@ ov05_func_0212c488: @ 0x0212c488
 	ldr r0, [r1, #0x40]
 	cmp r0, #4
 	bne .Lov05_0212c4f0
-	bl ov05_func_0212c454
+	bl DWCi_MOV_WH_StateInStartParentKeyShare
 	cmp r0, #0
 	bne .Lov05_0212c542
 	ldr r0, ov05_data_0212c54c @ =0x0214a444
@@ -7073,7 +7073,7 @@ ov05_func_0212c488: @ 0x0212c488
 	blx r2
 .Lov05_0212c4e6:
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	add sp, #4
 	pop {pc}
 .Lov05_0212c4f0:
@@ -7091,22 +7091,22 @@ ov05_func_0212c488: @ 0x0212c488
 	movs r1, #0xd
 	movs r2, #7
 	movs r3, #0x44
-	bl func_0207d2a0
+	bl WM_StartDataSharing
 	cmp r0, #0
 	beq .Lov05_0212c520
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	add sp, #4
 	pop {pc}
 .Lov05_0212c520:
 	movs r0, #5
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	add sp, #4
 	pop {pc}
 .Lov05_0212c52a:
 	movs r0, #4
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	add sp, #4
 	pop {pc}
 .Lov05_0212c534:
@@ -7134,8 +7134,8 @@ ov05_data_0212c558: @ 0x0212c558
 ov05_data_0212c55c: @ 0x0212c55c
 	.word ov05_data_02145dcc
 
-	thumb_func_start ov05_func_0212c560
-ov05_func_0212c560: @ 0x0212c560
+	thumb_func_start DWCi_MOV_WH_StateInStartParentMP
+DWCi_MOV_WH_StateInStartParentMP: @ 0x0212c560
 	push {r4, lr}
 	sub sp, #8
 	ldr r0, ov05_data_0212c5b8 @ =0x0214a448
@@ -7149,7 +7149,7 @@ ov05_func_0212c560: @ 0x0212c560
 	pop {r4, pc}
 .Lov05_0212c576:
 	movs r0, #4
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	ldr r0, ov05_data_0212c5b8 @ =0x0214a448
 	ldr r3, [r0]
 	ldr r0, ov05_data_0212c5bc @ =0x000012a0
@@ -7168,10 +7168,10 @@ ov05_func_0212c560: @ 0x0212c560
 	lsrs r2, r2, #0x10
 	ldr r4, ov05_data_0212c5cc @ =0x00000f80
 	adds r3, r3, r4
-	bl func_0207cfb4
+	bl WM_StartMP
 	cmp r0, #2
 	beq .Lov05_0212c5b2
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #0
 	add sp, #8
 	pop {r4, pc}
@@ -7184,7 +7184,7 @@ ov05_data_0212c5b8: @ 0x0212c5b8
 ov05_data_0212c5bc: @ 0x0212c5bc
 	.word 0x000012a0
 ov05_data_0212c5c0: @ 0x0212c5c0
-	.word ov05_func_0212c488
+	.word DWCi_MOV_WH_StateOutStartParentMP
 ov05_data_0212c5c4: @ 0x0212c5c4
 	.word 0x00001060
 ov05_data_0212c5c8: @ 0x0212c5c8
@@ -7192,8 +7192,8 @@ ov05_data_0212c5c8: @ 0x0212c5c8
 ov05_data_0212c5cc: @ 0x0212c5cc
 	.word 0x00000f80
 
-	thumb_func_start ov05_func_0212c5d0
-ov05_func_0212c5d0: @ 0x0212c5d0
+	thumb_func_start DWCi_MOV_WH_StateOutStartParent
+DWCi_MOV_WH_StateOutStartParent: @ 0x0212c5d0
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldrh r3, [r5, #0x10]
@@ -7204,9 +7204,9 @@ ov05_func_0212c5d0: @ 0x0212c5d0
 	ldrh r0, [r5, #2]
 	cmp r0, #0
 	beq .Lov05_0212c5f0
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	pop {r4, r5, r6, pc}
 .Lov05_0212c5f0:
 	ldrh r2, [r5, #8]
@@ -7251,9 +7251,9 @@ ov05_func_0212c5d0: @ 0x0212c5d0
 	bl WM_Disconnect
 	cmp r0, #2
 	beq .Lov05_0212c69e
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	pop {r4, r5, r6, pc}
 .Lov05_0212c64c:
 	ldr r0, ov05_data_0212c6ac @ =0x0214a448
@@ -7285,11 +7285,11 @@ ov05_func_0212c5d0: @ 0x0212c5d0
 	strh r0, [r1]
 	pop {r4, r5, r6, pc}
 .Lov05_0212c680:
-	bl ov05_func_0212c560
+	bl DWCi_MOV_WH_StateInStartParentMP
 	cmp r0, #0
 	bne .Lov05_0212c69e
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	pop {r4, r5, r6, pc}
 .Lov05_0212c690:
 	ldr r0, ov05_data_0212c6a0 @ =0x0214a444
@@ -7314,8 +7314,8 @@ ov05_data_0212c6b0: @ 0x0212c6b0
 ov05_data_0212c6b4: @ 0x0212c6b4
 	.word ov05_data_02145dcc
 
-	thumb_func_start ov05_func_0212c6b8
-ov05_func_0212c6b8: @ 0x0212c6b8
+	thumb_func_start DWCi_MOV_WH_StateInStartParent
+DWCi_MOV_WH_StateInStartParent: @ 0x0212c6b8
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_0212c6f8 @ =0x0214a448
@@ -7332,7 +7332,7 @@ ov05_func_0212c6b8: @ 0x0212c6b8
 	bl func_0207cb98
 	cmp r0, #2
 	beq .Lov05_0212c6e2
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #0
 	add sp, #4
 	pop {pc}
@@ -7351,37 +7351,37 @@ ov05_func_0212c6b8: @ 0x0212c6b8
 ov05_data_0212c6f8: @ 0x0212c6f8
 	.word 0x0214a448
 ov05_data_0212c6fc: @ 0x0212c6fc
-	.word ov05_func_0212c5d0
+	.word DWCi_MOV_WH_StateOutStartParent
 
-	thumb_func_start ov05_func_0212c700
-ov05_func_0212c700: @ 0x0212c700
+	thumb_func_start DWCi_MOV_WH_StateOutSetParentWEPKey
+DWCi_MOV_WH_StateOutSetParentWEPKey: @ 0x0212c700
 	push {lr}
 	sub sp, #4
 	ldrh r0, [r0, #2]
 	cmp r0, #0
 	beq .Lov05_0212c718
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	add sp, #4
 	pop {pc}
 .Lov05_0212c718:
-	bl ov05_func_0212c6b8
+	bl DWCi_MOV_WH_StateInStartParent
 	cmp r0, #0
 	bne .Lov05_0212c726
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 .Lov05_0212c726:
 	add sp, #4
 	pop {pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0212c72c
-ov05_func_0212c72c: @ 0x0212c72c
+	thumb_func_start DWCi_MOV_WH_StateInSetParentWEPKey
+DWCi_MOV_WH_StateInSetParentWEPKey: @ 0x0212c72c
 	push {lr}
 	sub sp, #4
 	movs r0, #3
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	ldr r0, ov05_data_0212c770 @ =0x0214a448
 	ldr r1, [r0]
 	ldr r0, ov05_data_0212c774 @ =0x000013c0
@@ -7398,9 +7398,9 @@ ov05_func_0212c72c: @ 0x0212c72c
 	bl WM_SetWEPKey
 	cmp r0, #2
 	beq .Lov05_0212c768
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	movs r0, #0
 	add sp, #4
 	pop {pc}
@@ -7416,18 +7416,18 @@ ov05_data_0212c774: @ 0x0212c774
 ov05_data_0212c778: @ 0x0212c778
 	.word 0x000013ac
 ov05_data_0212c77c: @ 0x0212c77c
-	.word ov05_func_0212c700
+	.word DWCi_MOV_WH_StateOutSetParentWEPKey
 
-	thumb_func_start ov05_func_0212c780
-ov05_func_0212c780: @ 0x0212c780
+	thumb_func_start DWCi_MOV_WH_StateOutSetParentParam
+DWCi_MOV_WH_StateOutSetParentParam: @ 0x0212c780
 	push {lr}
 	sub sp, #4
 	ldrh r0, [r0, #2]
 	cmp r0, #0
 	beq .Lov05_0212c798
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	add sp, #4
 	pop {pc}
 .Lov05_0212c798:
@@ -7437,19 +7437,19 @@ ov05_func_0212c780: @ 0x0212c780
 	ldr r0, [r1, r0]
 	cmp r0, #0
 	beq .Lov05_0212c7b6
-	bl ov05_func_0212c72c
+	bl DWCi_MOV_WH_StateInSetParentWEPKey
 	cmp r0, #0
 	bne .Lov05_0212c7c4
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	add sp, #4
 	pop {pc}
 .Lov05_0212c7b6:
-	bl ov05_func_0212c6b8
+	bl DWCi_MOV_WH_StateInStartParent
 	cmp r0, #0
 	bne .Lov05_0212c7c4
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 .Lov05_0212c7c4:
 	add sp, #4
 	pop {pc}
@@ -7458,21 +7458,21 @@ ov05_data_0212c7c8: @ 0x0212c7c8
 ov05_data_0212c7cc: @ 0x0212c7cc
 	.word 0x000013ac
 
-	thumb_func_start ov05_func_0212c7d0
-ov05_func_0212c7d0: @ 0x0212c7d0
+	thumb_func_start DWCi_MOV_WH_StateInSetParentParam
+DWCi_MOV_WH_StateInSetParentParam: @ 0x0212c7d0
 	push {lr}
 	sub sp, #4
 	movs r0, #3
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	ldr r0, ov05_data_0212c800 @ =0x0212c781
 	ldr r1, ov05_data_0212c804 @ =0x0214a448
 	ldr r1, [r1]
 	bl WM_SetParentParameter
 	cmp r0, #2
 	beq .Lov05_0212c7f8
-	bl ov05_func_0212c808
+	bl DWCi_MOV_WH_SetError
 	movs r0, #9
-	bl ov05_func_0212c81c
+	bl DWCi_MOV_WH_ChangeSysState
 	movs r0, #0
 	add sp, #4
 	pop {pc}
@@ -7482,12 +7482,12 @@ ov05_func_0212c7d0: @ 0x0212c7d0
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_0212c800: @ 0x0212c800
-	.word ov05_func_0212c780
+	.word DWCi_MOV_WH_StateOutSetParentParam
 ov05_data_0212c804: @ 0x0212c804
 	.word 0x0214a448
 
-	thumb_func_start ov05_func_0212c808
-ov05_func_0212c808: @ 0x0212c808
+	thumb_func_start DWCi_MOV_WH_SetError
+DWCi_MOV_WH_SetError: @ 0x0212c808
 	ldr r1, ov05_data_0212c818 @ =0x0214a448
 	ldr r2, [r1]
 	ldr r1, [r2, #0x40]
@@ -7500,8 +7500,8 @@ ov05_func_0212c808: @ 0x0212c808
 ov05_data_0212c818: @ 0x0212c818
 	.word 0x0214a448
 
-	thumb_func_start ov05_func_0212c81c
-ov05_func_0212c81c: @ 0x0212c81c
+	thumb_func_start DWCi_MOV_WH_ChangeSysState
+DWCi_MOV_WH_ChangeSysState: @ 0x0212c81c
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7886,7 +7886,7 @@ ov05_func_0212cadc: @ 0x0212cadc
 	bl ov05_func_0212c210
 	cmp r0, #1
 	bne .Lov05_0212cafa
-	bl ov05_func_0212bbcc
+	bl DWCi_MOV_WH_End
 	movs r0, #1
 	ldr r1, ov05_data_0212cb00 @ =0x0214a44c
 	ldr r2, [r1]
@@ -7948,7 +7948,7 @@ ov05_func_0212cb1c: @ 0x0212cb1c
 	lsrs r1, r1, #0x10
 	ldr r3, ov05_data_0212cc60 @ =0x0000064a
 	ldrh r2, [r2, r3]
-	bl ov05_func_0212bd90
+	bl DWCi_MOV_WH_ParentConnect
 	pop {r4, r5, r6, pc}
 .Lov05_0212cb5c:
 	ldr r0, ov05_data_0212cc58 @ =0x0214a44c
@@ -8248,7 +8248,7 @@ ov05_func_0212cca0: @ 0x0212cca0
 	beq .Lov05_0212cdc8
 	b .Lov05_0212cdbe
 .Lov05_0212cda8:
-	bl ov05_func_0212bbcc
+	bl DWCi_MOV_WH_End
 	add sp, #4
 	pop {pc}
 .Lov05_0212cdb0:
@@ -8320,7 +8320,7 @@ ov05_func_0212cdfc: @ 0x0212cdfc
 	.short 0x0058 @ case 8 -> .Lov05_0212ce6e
 	.short 0x0050 @ case 9 -> .Lov05_0212ce66
 .Lov05_0212ce28:
-	bl ov05_func_0212c184
+	bl DWCi_MOV_WH_StartMeasureChannel
 	add sp, #4
 	pop {pc}
 .Lov05_0212ce30:
@@ -8352,7 +8352,7 @@ ov05_func_0212cdfc: @ 0x0212cdfc
 	add sp, #4
 	pop {pc}
 .Lov05_0212ce66:
-	bl ov05_func_0212bcd4
+	bl DWCi_MOV_WH_Reset
 	add sp, #4
 	pop {pc}
 .Lov05_0212ce6e:
@@ -8560,7 +8560,7 @@ ov05_func_0212ced8: @ 0x0212ced8
 	beq .Lov05_0212cff4
 	b .Lov05_0212d11e
 .Lov05_0212cff4:
-	bl ov05_func_0212bbcc
+	bl DWCi_MOV_WH_End
 	movs r2, #0x14
 	ldr r0, ov05_data_0212d120 @ =0x0214a44c
 	ldr r1, [r0]
@@ -8590,7 +8590,7 @@ ov05_func_0212ced8: @ 0x0212ced8
 	bl ov05_func_0212c210
 	cmp r0, #1
 	bne .Lov05_0212d11e
-	bl ov05_func_0212bbcc
+	bl DWCi_MOV_WH_End
 	movs r2, #0x17
 	ldr r0, ov05_data_0212d120 @ =0x0214a44c
 	ldr r1, [r0]
@@ -8620,7 +8620,7 @@ ov05_func_0212ced8: @ 0x0212ced8
 	bl ov05_func_0212c210
 	cmp r0, #1
 	bne .Lov05_0212d11e
-	bl ov05_func_0212bbcc
+	bl DWCi_MOV_WH_End
 	movs r2, #0x1a
 	ldr r0, ov05_data_0212d120 @ =0x0214a44c
 	ldr r1, [r0]
@@ -8650,7 +8650,7 @@ ov05_func_0212ced8: @ 0x0212ced8
 	bl ov05_func_0212c210
 	cmp r0, #1
 	bne .Lov05_0212d0be
-	bl ov05_func_0212bbcc
+	bl DWCi_MOV_WH_End
 	movs r2, #0x1d
 	ldr r0, ov05_data_0212d120 @ =0x0214a44c
 	ldr r1, [r0]
@@ -8694,7 +8694,7 @@ ov05_func_0212ced8: @ 0x0212ced8
 	bl ov05_func_0212c210
 	cmp r0, #1
 	bne .Lov05_0212d11e
-	bl ov05_func_0212bbcc
+	bl DWCi_MOV_WH_End
 	movs r2, #0x22
 	ldr r0, ov05_data_0212d120 @ =0x0214a44c
 	ldr r1, [r0]

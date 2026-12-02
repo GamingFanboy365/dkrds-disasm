@@ -23,19 +23,19 @@
 	.thumb_set func_0205eabc, 0x0205eabd
 	.thumb_set func_0205eadc, 0x0205eadd
 	.thumb_set func_02060614, 0x02060615
-	.thumb_set func_02060760, 0x02060761
-	.thumb_set func_02060a50, 0x02060a51
+	.thumb_set SOCL_GetHostID, 0x02060761
+	.thumb_set SOC_Poll, 0x02060a51
 	.thumb_set func_02060ae0, 0x02060ae1
 	.thumb_set SOC_GetHostByName, 0x02060b4d
 	.thumb_set func_02060b9c, 0x02060b9d
 	.thumb_set func_02060bbc, 0x02060bbd
 	.thumb_set func_02060bc4, 0x02060bc5
 	.thumb_set SOC_Fcntl, 0x02060d09
-	.thumb_set func_02060d48, 0x02060d49
-	.thumb_set func_02060da0, 0x02060da1
+	.thumb_set SOC_Accept, 0x02060d49
+	.thumb_set SOC_Listen, 0x02060da1
 	.thumb_set func_02060da8, 0x02060da9
-	.thumb_set func_02060e04, 0x02060e05
-	.thumb_set func_02060e3c, 0x02060e3d
+	.thumb_set SOC_GetHostID, 0x02060e05
+	.thumb_set SOC_GetSockName, 0x02060e3d
 	.thumb_set func_02060eb4, 0x02060eb5
 	.thumb_set SOC_Close, 0x02060f41
 	.thumb_set SOC_Shutdown, 0x02060f49
@@ -44,7 +44,7 @@
 	.thumb_set SOC_RecvFrom, 0x02060fd9
 	.thumb_set SOC_Recv, 0x0206103d
 	.thumb_set SOC_Connect, 0x02061055
-	.thumb_set func_020610a4, 0x020610a5
+	.thumb_set SOC_Bind, 0x020610a5
 	.thumb_set SOC_Socket, 0x020610c5
 	.thumb_set func_020610ec, 0x020610ed
 	.thumb_set func_02061de4, 0x02061de5
@@ -270,9 +270,9 @@
 	.thumb_set func_0207a3f4, 0x0207a3f5
 	.thumb_set func_0207adfc, 0x0207adfd
 	.thumb_set func_0207aec0, 0x0207aec1
-	.thumb_set func_0207b050, 0x0207b051
+	.thumb_set WM_GetAllowedChannel, 0x0207b051
 	.thumb_set func_0207b06c, 0x0207b06d
-	.thumb_set func_0207b0cc, 0x0207b0cd
+	.thumb_set WM_GetDispersionBeaconPeriod, 0x0207b0cd
 	.thumb_set func_0207b114, 0x0207b115
 	.thumb_set func_0207b15c, 0x0207b15d
 	.thumb_set func_0207b224, 0x0207b225
@@ -280,17 +280,17 @@
 	.thumb_set WM_Reset, 0x0207b355
 	.thumb_set WM_End, 0x0207b379
 	.thumb_set WM_SetParentParameter, 0x0207b3a1
-	.thumb_set func_0207b49c, 0x0207b49d
+	.thumb_set WM_StartParent, 0x0207b49d
 	.thumb_set WM_EndParent, 0x0207b4a9
 	.thumb_set func_0207b554, 0x0207b555
 	.thumb_set WM_Disconnect, 0x0207b6d9
-	.thumb_set func_0207b8b8, 0x0207b8b9
+	.thumb_set WM_StartMP, 0x0207b8b9
 	.thumb_set WM_EndMP, 0x0207ba39
-	.thumb_set func_0207bba4, 0x0207bba5
-	.thumb_set func_0207bda0, 0x0207bda1
+	.thumb_set WM_StartDataSharing, 0x0207bba5
+	.thumb_set WM_StepDataSharing, 0x0207bda1
 	.thumb_set func_0207c368, 0x0207c369
-	.thumb_set func_0207c3c4, 0x0207c3c5
-	.thumb_set func_0207c3d8, 0x0207c3d9
+	.thumb_set WM_StartKeySharing, 0x0207c3c5
+	.thumb_set WM_EndKeySharing, 0x0207c3d9
 	.thumb_set WM_SetWEPKey, 0x0207c3e1
 	.thumb_set func_0207c554, 0x0207c555
 	.thumb_set func_0207c5e8, 0x0207c5e9

@@ -82,7 +82,7 @@
 0x02110a50 ProcessMainListData
 0x021110b4 ProcessAdHocData
 # matched against NitroSDK reference objects (see docs/naming.md)
-0x0212c250 CTRDGi_IsTaskAvailable
+0x0212c250 DWCi_IsError            # DWC error state != 0 (a byte-signature match had named it CTRDGi_IsTaskAvailable)
 0x0210400c gpiAppendStringToBuffer # strlen + gpiAppendStringToBufferLen
 
 # from protocol/debug strings each function builds or prints
@@ -90,9 +90,9 @@
 0x0210247c B64Encode               # three base64 alphabet variants ("+/=", "-_=", "[]_")
 0x02102da8 gpiInitialize           # prints "gpiInitialize"
 0x02103010 gpiProcessConnectionManager  # dispatches \bm\ \ka\ \error\ ..., "CMD: %s", "No matching operation found for id"
-0x02103378 gpiAuthBuddyRequest     # sends \authadd\\sesskey\..\fromprofileid\..\sig\
+0x02103378 gpiSendAuthBuddyRequest # sends \authadd\\sesskey\..\fromprofileid\..\sig\
 0x02103408 gpiProcessRecvBuddyMessage   # parses \bm\ with \f\ \date\ \msg\ and |signed| |s| |ss| |ls| |ip| |p| |l|
-0x02103bd4 gpiSendBuddyMessage     # sends \bm\\sesskey\..\t\..\msg\
+0x02103bd4 gpiSendServerBuddyMessage # sends \bm\\sesskey\..\t\..\msg\
 0x0210404c gpiSendData             # "There was an error sending on a socket.", "SENDXXXX(%s): Connection closed"
 0x02104c7c gpiSendLogin            # \login\\challenge\..\authtoken\..\uniquenick\..\user\ ...
 0x02104f94 gpiSendNewuser          # \newuser\\email\..\nick\..\passwordenc\ ...
@@ -110,13 +110,13 @@
 0x0210a414 Persist_ParseSetDataReply # "setpdr" reply
 0x0210a480 Persist_DispatchReply   # \pauthr\ \getpidr\ \getpdr\ \setpdr\
 0x0210d4c0 NatNeg_ResolveServers   # natneg1/natneg2.gs.nintendowifi.net
-0x0210d9c8 QR2_ResolveMasterServer # "%s.master.gs.nintendowifi.net"
-0x0210dbf4 QR2_ProcessChallenge    # "No challenge value was received from the master server."
-0x0210e8c4 QR2_BuildHeartbeat      # localip%d, localport, natneg, statechanged, gamename, publicip, publicport
+0x0210d9c8 qr2_init_socketA        # allocates the qr2 record; "%s.master.gs.nintendowifi.net"
+0x0210dbf4 qr2_check_send_heartbeat # "No challenge value was received from the master server."
+0x0210e8c4 send_heartbeat          # qr2.c: localip%d, localport, natneg, statechanged, gamename, publicip, publicport
 0x021100a0 SB_ResolveMasterServer  # "%s.ms%d.gs.nintendowifi.net"
 0x02128888 DWCi_MOV_WH_Finalize    # prints "DWCi_MOV_WH_Finalize, state = %d"
 0x0212896c DWCi_MOV_WH_StepDataSharing  # prints "DWCi_MOV_WH_StepDataSharing - Warning ..."
-0x0212c3e8 DWCi_Auth_GetServerUrl  # nas.test / nas.dev / nas.nintendowifi.net/ac
+0x0212c3e8 DWC_SetAuthServer  # nas.test / nas.dev / nas.nintendowifi.net/ac
 0x0212e508 DWCi_SendFriendAuthMessage  # "I have authorized your request to add me to your list"
 0x02130f8c DWCi_Match_GetKeyName   # dwc_pid / dwc_mtype / dwc_mresv / dwc_mver / dwc_eval
 0x021311bc DWCi_Match_BuildFilter  # "%s = %d and %s != %u and maxplayers = %d and numplayers < %d ..."
@@ -197,3 +197,227 @@
 0x02124830 WFCUtil_ShowConnectionMethod # jb3Way
 0x021257e4 WFCUtil_ShowUsbConnector    # jb4Usb
 0x02126b94 WFCUtil_InitSound       # sound/sound_data.sdat.l
+
+# GameSpy GP / nonport / gsPlatformSocket by source layout (gp.c, gpi*.c order), strings and callees
+0x02101380 get_sockaddrin          # available.c: resolve host (inet_addr / gethostbyname)
+0x021013c8 AvailableCheck_SendQuery  # sendto the available-check packet, stamps the send time
+0x0210149c AvailableCheck_ParseReply # memcmp of the reply header
+0x02101518 GSIAvailableCheckThink
+0x021018fc ArraySort               # qsort
+0x02101910 ArraySearch             # bsearch (sorted) or linear search
+0x02101a18 ArrayClear
+0x02101a34 mylsearch               # darray.c
+0x02101a74 mybsearch               # darray.c
+0x02101ea4 msleep                  # OS_Sleep
+0x02101eb0 SocketShutDown          # empty on the DS
+0x02101ed8 _strlwr                 # in place, through the tolower table
+0x02101f38 SetReceiveBufferSize    # setsockopt SO_RCVBUF (0x1002)
+0x02101f70 SetSendBufferSize       # setsockopt SO_SNDBUF (0x1001)
+0x02101fa8 GetReceiveBufferSize
+0x02101fd8 GetSendBufferSize
+0x02102008 GSISocketSelect         # SOC_Poll on one socket -> read/write/except flags
+0x021020b4 CanReceiveOnSocket
+0x021020d0 CanSendOnSocket
+0x021020ec getlocalhost            # "localhost", SOCL_GetHostID
+0x02102144 IsPrivateIP             # 10/8, 172.16/12, 192.168/16
+0x021021e8 gsiBind                 # SOC_Bind
+0x0210224c gsiListen               # SOC_Listen
+0x0210225c gsiAccept               # SOC_Accept
+0x02102278 gsiRecv                 # SOC_Recv
+0x02102288 gsiRecvFrom             # SOC_RecvFrom
+0x021022bc gsiSendTo               # SOC_SendTo
+0x021022f0 gsiGetSockOpt           # not supported: zero-fills the option
+0x02102308 gsiSetSockOpt           # not supported
+0x02102314 gsiGetSockName          # SOC_GetSockName
+0x02102540 gpInitialize
+0x02102560 gpDestroy
+0x02102574 gpProcess
+0x0210259c gpSetCallback           # "Invalid func."
+0x021025d4 gpConnect
+0x0210267c gpDisconnect
+0x021026a0 gpProfileSearch
+0x02102714 gpGetInfo
+0x021027a8 gpSetInfos
+0x021027e4 gpSendBuddyRequest      # \addbuddy\ ... \reason\
+0x0210290c gpAuthBuddyRequest
+0x02102948 gpDenyBuddyRequest
+0x021029c8 gpGetNumBuddies
+0x02102ad0 gpGetBuddyIndex
+0x02102b1c gpIsBuddy
+0x02102b54 gpDeleteBuddy
+0x02102b94 gpSetStatus             # \status\ \statstring\ \locstring\
+0x02102d58 gpSendBuddyMessage      # "Invalid message."
+0x02102e88 gpiDestroy
+0x02102ecc gpiReset
+0x02103ca0 gpiSendBuddyMessage     # through the peer connection, else the server
+0x02103d30 gpiAuthBuddyRequest     # "Invalid profile."
+0x02103dac gpiFixBuddyIndices      # TableMap callback after a buddy is removed
+0x02104208 gpiSendOrBufferString
+0x02104488 gpiReadMessageFromBuffer  # \m\ ... \len\ ... \msg\
+0x02104540 gpiClipBufferToPosition
+0x021047b4 gpiProcessCallbacks
+0x0210486c randomString            # gpiConnect.c: [A-Za-z0-9] challenge
+0x02104af8 gpiConnect              # "Invalid connection." / "Invalid firewall."
+0x021056c0 gpiDisconnectCleanupProfile  # TableMap callback
+0x02105a04 gpiInfoCacheToArg
+0x02106af8 gpiGetInfo
+0x02106bf0 gpiSetInfoCache
+0x02106c7c gpiFreeInfoCache
+0x02106ef4 gpiAddOperation         # "Out of memory."
+0x02107008 gpiFindOperationByID
+0x02107038 gpiOperationsAreBlocking
+0x0210748c gpiPeerSendMessages
+0x02107500 gpiProcessPeerConnected
+0x02107844 gpiProcessPeers         # accept on the listen socket, then each peer
+0x021078e0 gpiGetPeerByProfile
+0x02107914 gpiAddPeer
+0x02107970 gpiPeerGetSig
+0x02107c74 gpiProfilesTableHash
+0x02107c80 gpiProfilesTableCompare
+0x02107c88 gpiProfilesTableFree
+0x02107cd4 gpiInitProfiles         # TableNew
+0x02107d1c gpiProcessNewProfile    # \npr\
+0x02107eb0 gpiRemoveProfileByID
+0x02107ed4 gpiRemoveProfile
+0x02107ee8 gpiCheckProfileForUser  # strcmp callback
+0x02107f1c gpiFindProfileByUser
+0x02107f48 gpiProfileMapCallback
+0x02107f5c gpiProfileMap           # TableMapSafe2
+0x02107f8c gpiCheckForBuddy
+0x02107fa4 gpiFindBuddy
+0x02107fc0 gpiCanFreeProfile
+0x0210812c gpiInitSearchData
+0x021081a0 gpiStartSearch
+0x021081f4 gpiProfileSearch        # "No search criteria."
+0x021097e8 gpiProcessRegisterUniqueNick  # \rn\ reply
+0x02109a20 gpiCheckSocketConnect   # "Connection accepted/rejected"
+0x02109c78 BucketSet               # gbucket.c
+0x02109c94 BucketAdd
+0x02109cf4 BucketSub
+0x02109d4c BucketMult
+0x02109da4 BucketDiv
+0x02109e70 BucketAvg
+0x02109f48 DoSet                   # gbucket.c: replaces a bucket's value (strings are duplicated)
+0x02109f94 DoGet
+# GT2 (gt2Connection.c / gt2Main.c / gt2Socket.c / gt2Utility.c) by source order and callees
+0x0210b1b4 gti2NewOutgoingConnection
+0x0210b1d0 gti2NewIncomingConnection
+0x0210b1ec gti2StartConnectionAttempt  # challenge + client challenge message
+0x0210b25c gti2AcceptConnection
+0x0210b298 gti2RejectConnection
+0x0210b2c8 gti2ConnectionSendData
+0x0210b3e8 gti2ConnectionThink
+0x0210b430 gti2CloseConnection
+0x0210b464 gti2ConnectionClosed    # out of the connection table, onto the closed list
+0x0210b494 gti2ConnectionCleanup
+0x0210b4f0 gt2CreateSocket
+0x0210b500 gt2CloseSocket
+0x0210b510 gt2Think
+0x0210b530 gt2Listen
+0x0210b538 gt2Accept
+0x0210b540 gt2Reject
+0x0210b548 gt2Connect
+0x0210b63c gt2Send
+0x0210c2fc gti2ReceiveMessages     # recvfrom loop
+0x0210c980 gti2SocketFindConnection  # TableLookup by address
+0x0210c9a8 gti2CreateSocket
+0x0210ccf8 gti2SocketSend
+0x0210ce3c gti2SocketConnectionsThink
+0x0210ce68 gti2FreeClosedConnections
+0x0210ceb0 gt2AddressToString      # "%s:%d" / ":%d"
+# NAT negotiation (natneg.c)
+0x0210d054 FindNegotiatorForCookie
+0x0210d0b4 AddNegotiator
+0x0210d110 RemoveNegotiator
+0x0210d150 NNFreeNegotiateList
+0x0210d16c CheckMagic
+0x0210d188 send_packet
+0x0210d1bc GetLocalIP              # getlocalhost, prefers a private address
+0x0210d1f8 GetLocalPort            # getsockname
+0x0210d220 SendInitPackets
+0x0210d3ac SendPingPacket
+0x0210d470 NameToIp
+0x0210d50c NNBeginNegotiation
+0x0210d590 NNCancel
+0x0210d5b4 NNThink
+# qr2.c
+0x0210db6c qr2_think
+0x0210db94 qr2_check_queries       # select + recvfrom -> qr2_parse_queryA
+0x0210dcbc qr2_send_statechanged
+0x0210dd04 qr2_shutdown            # final "exiting" heartbeat, close, free
+0x0210e648 qr2_parse_queryA
+# DWC's copy of the NitroSDK wireless helper (wh.c), DWCi_MOV_WH_* as its own strings name it
+0x0212884c DWCi_MOV_WH_End         # WM_End
+0x02128954 DWCi_MOV_WH_Reset       # -> StateInReset
+0x02128a10 DWCi_MOV_WH_ParentConnect  # "recv/send buffer size = %d", "unknown connect mode %d"
+0x02128b40 DWCi_MOV_WH_StateInInitialize  # WM_Initialize
+0x02128cf8 DWCi_MOV_WH_StateOutMeasureChannel  # "channel %d bratio = %x"
+0x02128d94 DWCi_MOV_WH_StateInMeasureChannel   # next allowed channel
+0x02128e04 DWCi_MOV_WH_StartMeasureChannel
+0x02128ef8 DWCi_MOV_WH_StateInReset  # WM_Reset
+0x0212901c DWCi_MOV_WH_StateInEndParent  # WM_EndParent
+0x02129040 DWCi_MOV_WH_StateOutEndMP # "DWCi_MOV_WH_StateInEndParent failed"
+0x021290d4 DWCi_MOV_WH_StateInStartParentKeyShare  # WM_StartKeySharing
+0x02129108 DWCi_MOV_WH_StateOutStartParentMP  # "DWCi_MOV_WH_StateInStartParentKeyShare failed"
+0x021291e0 DWCi_MOV_WH_StateInStartParentMP   # WM_StartMP
+0x02129250 DWCi_MOV_WH_StateOutStartParent    # "StartParent - new child (aid %x) connected"
+0x02129338 DWCi_MOV_WH_StateInStartParent     # WM_StartParent
+0x02129380 DWCi_MOV_WH_StateOutSetParentWEPKey
+0x021293ac DWCi_MOV_WH_StateInSetParentWEPKey # WM_SetWEPKey
+0x02129400 DWCi_MOV_WH_StateOutSetParentParam # WEP key next, else StartParent
+0x02129450 DWCi_MOV_WH_StateInSetParentParam  # WM_SetParentParameter
+0x02129488 DWCi_MOV_WH_SetError    # keeps the first error code
+0x0212949c DWCi_MOV_WH_ChangeSysState  # "%s -> " "%s\n" state-name trace
+# DWC public API / internals, from how the game calls them (WifiSession_*) and the state each touches
+0x0212c144 DWC_GetLastErrorEx      # (errorCode*, errorType*): error -> DWCErrorType table
+0x0212c230 DWC_ClearError          # unless the error is fatal (9)
+0x0212c26c DWCi_SetError           # (error, code), never overwrites a fatal error
+0x0212c284 DWC_SetMemFunc          # (alloc, free) the game's allocator hooks (0x02147158)
+0x0212c2b4 DWC_AllocEx             # (category, size, align)
+0x0212c2f8 DWCi_Realloc            # alloc + copy + free
+0x0212c3b0 DWC_InitInetEx          # (control, dmaNo, powerMode, sslPriority): auth server, SSL priority
+0x0212c41c DWC_ConnectInetAsync    # state 1 -> 2, starts the access-point connection
+0x0212c484 DWC_CheckInet
+0x0212c4ac DWC_ProcessInet
+0x0212c4f0 DWC_GetInetStatus
+0x0212c558 DWC_CleanupInet         # blocking: polls until the connection is down
+0x0212c594 DWC_CleanupInetAsync
+0x0212c5fc DWC_UpdateConnection    # ProcessInet; on a lost AP link sets error 8 (-53000 - link code) and cleans up
+0x0212d060 DWC_SetConnectionClosedCallback  # (callback, param) at +0x90/+0x94
+0x0212d080 DWC_CloseAllConnectionsHard  # -1 unless connected (state 5/6)
+0x0212d0f0 DWC_CloseConnectionHard # (aid)
+0x0212d134 DWC_GetNumConnectionHost
+0x0212d168 DWC_GetMyAID
+0x0212d180 DWC_GetAIDList          # (u8** list) -> count
+0x0212d1bc DWC_GetAIDBitmap
+0x0212d1e0 DWC_IsValidAID
+0x0212d2a4 DWCi_GetGT2Connection   # aid -> GT2 connection
+0x0212f0f0 DWC_SetMatchingOption   # game: MIN_COMPLETE {1, 2 players, 120000 ms}
+# dwc_transport.c
+0x02135058 DWCi_IsSendable         # (aid, reliable): valid aid, not busy, enough GT2 buffer
+0x021350ac DWC_SendReliable        # (aid, buf, size)
+0x021350c0 DWCi_SendReliable       # 8-byte header + data in buffer-sized pieces, then the user send callback
+0x02135170 DWC_SendReliableBitmap  # every aid in the bitmap except our own
+0x021351b4 DWC_SendUnreliable
+0x02135210 DWC_SendUnreliableBitmap
+0x02135254 DWC_SetRecvBuffer       # (aid, buf, size)
+0x02135280 DWC_SetUserSendCallback # +0x600
+0x0213529c DWC_SetUserRecvCallback # +0x604
+0x021352b8 DWC_SetUserRecvTimeoutCallback  # +0x608
+0x02135334 DWC_SetRecvTimeoutTime  # (aid, ms): per-aid entries of 0x30 bytes
+0x0213557c DWCi_GT2Send            # aid -> gt2Send
+0x021357c4 DWCi_GetOutgoingBufferFreeSize  # gt2 connection free space
+0x0210b68c gt2CloseConnectionHard  # gti2CloseConnection(connection, TRUE)
+0x0210b6a4 gt2CloseAllConnectionsHard  # TableMapSafe over the connections, guarded against re-entry
+0x0210b6d0 gt2GetOutgoingBufferFreeSpace
+0x0212c820 DWC_InitFriendsMatch    # game: (control, userdata, 0x2AA6, "dkracingds", secret key, 0, 0, friend list, 32)
+0x0212c9c4 DWC_ShutdownFriendsMatch  # qr2_shutdown, server browser, natneg, persist, gpDestroy ...
+0x0212caac DWC_ProcessFriendsMatch
+0x0212cc44 DWC_LoginAsync          # availability check first (GSIStartAvailableCheck)
+0x0212ccec DWC_UpdateServersAsync
+0x0212cd50 DWC_ConnectToAnybodyAsync  # (numEntry, addFilter, matchedCallback, param, evalCallback, param)
+0x0212cdb4 DWC_ConnectToFriendsAsync
+0x0212ef24 DWC_AddMatchKeyInt      # -> qr2_register_key
+0x0212efec DWC_AddMatchKeyString
+0x0212f0b4 DWC_GetMatchIntValue    # (index, key, default)
+0x0210ea5c qr2_register_key

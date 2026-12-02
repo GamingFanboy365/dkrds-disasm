@@ -4494,9 +4494,9 @@ ov05_data_02140b60: @ 0x02140b60
 	.asciz "pbucket->type == bt_string"
 	.byte 0
 ov05_data_02140b7c: @ 0x02140b7c
-	.word 0xffffffff, 0x00004e20, ov05_data_02140bc8, ov05_func_02109c78
-	.word ov05_func_02109c94, ov05_func_02109cf4, ov05_func_02109d4c, ov05_func_02109da4
-	.word BucketConcat, ov05_func_02109e70, ov05_func_0210a6c8, ov05_func_0210a708
+	.word 0xffffffff, 0x00004e20, ov05_data_02140bc8, BucketSet
+	.word BucketAdd, BucketSub, BucketMult, BucketDiv
+	.word BucketConcat, BucketAvg, ov05_func_0210a6c8, ov05_func_0210a708
 	.word ov05_func_0210a74c, ov05_func_0210a784, ov05_func_0210a7bc, ov05_func_0210a7fc
 	.word ov05_func_0210a834, ov05_func_0210a86c, ov05_func_0210a8ac
 ov05_data_02140bc8: @ 0x02140bc8

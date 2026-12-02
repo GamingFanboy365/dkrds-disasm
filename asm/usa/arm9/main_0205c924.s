@@ -5665,8 +5665,8 @@ func_0205f2c4: @ 0x0205f2c4
 data_0205f38c: @ 0x0205f38c
 	.word func_0205f268
 
-	thumb_func_start func_0205f390
-func_0205f390: @ 0x0205f390
+	thumb_func_start SOCL_Accept
+SOCL_Accept: @ 0x0205f390
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -5751,7 +5751,7 @@ func_0205f390: @ 0x0205f390
 	blt .L0205f446
 	adds r5, #0x74
 	ldrh r1, [r5]
-	bl func_0205f680
+	bl SOCL_Bind
 	cmp r0, #0
 	blt .L0205f446
 	adds r0, r4, #0
@@ -5770,8 +5770,8 @@ func_0205f390: @ 0x0205f390
 data_0205f450: @ 0x0205f450
 	.word data_0209d798
 
-	thumb_func_start func_0205f454
-func_0205f454: @ 0x0205f454
+	thumb_func_start SOCL_Listen
+SOCL_Listen: @ 0x0205f454
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_020609b0
@@ -6073,8 +6073,8 @@ SOCL_Connect: @ 0x0205f5a4
 data_0205f67c: @ 0x0205f67c
 	.word data_0209d77c
 
-	thumb_func_start func_0205f680
-func_0205f680: @ 0x0205f680
+	thumb_func_start SOCL_Bind
+SOCL_Bind: @ 0x0205f680
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -8386,8 +8386,8 @@ data_02060758: @ 0x02060758
 data_0206075c: @ 0x0206075c
 	.word 0x020d2f08
 
-	thumb_func_start func_02060760
-func_02060760: @ 0x02060760
+	thumb_func_start SOCL_GetHostID
+SOCL_GetHostID: @ 0x02060760
 	push {lr}
 	sub sp, #4
 	ldr r0, data_0206079c @ =0x020d3138
@@ -8431,7 +8431,7 @@ func_020607a8: @ 0x020607a8
 	sub sp, #4
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl func_02060760
+	bl SOCL_GetHostID
 	cmp r0, #0
 	bne .L020607c4
 	movs r0, #0x26

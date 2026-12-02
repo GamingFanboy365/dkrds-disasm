@@ -2855,7 +2855,7 @@ data_0207e294: @ 0x0207e294
 func_0207e298: @ 0x0207e298
 	push {r3, r4, r5, r6, r7, lr}
 	str r0, [sp]
-	bl func_0207b050
+	bl WM_GetAllowedChannel
 	adds r4, r0, #0
 	bne .L0207e2a8
 	movs r0, #0
@@ -3091,7 +3091,7 @@ func_0207e36c: @ 0x0207e36c
 	ldr r1, data_0207e700 @ =0x0209dc7c
 	ldr r0, data_0207e6fc @ =0x0207e36d
 	ldr r1, [r1, #0xc]
-	bl WM_StartParent
+	bl WMi_StartParentEx
 	adds r1, r0, #0
 	movs r0, #8
 	bl func_0207f5a4

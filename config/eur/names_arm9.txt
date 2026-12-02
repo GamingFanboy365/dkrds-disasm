@@ -364,7 +364,7 @@
 0x02015fb4 WStr_FromInt
 0x02016138 Time_Format
 # propagated from usa arm9 by fingerprint
-0x0200a040 WifiSession_BuildMatchFilter
+0x0200a040 WifiSession_StartMatching
 0x0200ab48 WifiSession_InitDWC
 0x02011e48 ModelInstance_Release
 0x0201c89c Sound_Init
@@ -1559,3 +1559,31 @@
 0x02079064 DGT_Hash1Reset
 # propagated from usa arm9 by fingerprint
 0x0208c5f0 __construct_array
+# propagated from usa arm9 by fingerprint
+0x02060a80 SOCL_Accept
+0x02060b44 SOCL_Listen
+0x02060d70 SOCL_Bind
+0x02061e50 SOCL_GetHostID
+0x02062140 SOC_Poll
+0x02062438 SOC_Accept
+0x02062490 SOC_Listen
+0x020624f4 SOC_GetHostID
+0x0206252c SOC_GetSockName
+0x02062794 SOC_Bind
+# propagated from usa arm9 by fingerprint
+0x0200adec WifiSession_OnLogin
+0x0200ae44 WifiSession_OnMatched
+0x0200ae78 WifiSession_OnConnectionClosed
+0x0200aeec WifiSession_OnUpdateServers
+0x0200af50 WifiSession_OnUserSend
+0x0200af54 WifiSession_OnUserRecv
+0x0200affc WifiSession_EvaluatePlayer
+0x0200b024 WifiSession_OnRecvTimeout
+0x0207c74c WM_GetAllowedChannel
+0x0207c7c8 WM_GetDispersionBeaconPeriod
+0x0207cfb4 WM_StartMP
+0x0207d2a0 WM_StartDataSharing
+0x0207d468 WM_EndDataSharing
+0x0207d49c WM_StepDataSharing
+0x0207dac0 WM_StartKeySharing
+0x0207dad4 WM_EndKeySharing

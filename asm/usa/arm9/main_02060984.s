@@ -137,8 +137,8 @@ data_02060a48: @ 0x02060a48
 data_02060a4c: @ 0x02060a4c
 	.word func_02060a38
 
-	thumb_func_start func_02060a50
-func_02060a50: @ 0x02060a50
+	thumb_func_start SOC_Poll
+SOC_Poll: @ 0x02060a50
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	str r0, [sp]
@@ -559,14 +559,14 @@ SOC_Fcntl: @ 0x02060d08
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02060d48
-func_02060d48: @ 0x02060d48
+	thumb_func_start SOC_Accept
+SOC_Accept: @ 0x02060d48
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r4, r1, #0
 	add r1, sp, #0
 	add r2, sp, #4
-	bl func_0205f390
+	bl SOCL_Accept
 	cmp r0, #0
 	blt .L02060d8c
 	add r1, sp, #0
@@ -606,12 +606,12 @@ data_02060d98: @ 0x02060d98
 data_02060d9c: @ 0x02060d9c
 	.word 0x00ff0000
 
-	thumb_func_start func_02060da0
-func_02060da0: @ 0x02060da0
+	thumb_func_start SOC_Listen
+SOC_Listen: @ 0x02060da0
 	ldr r3, data_02060da4 @ =0x0205f455
 	bx r3
 data_02060da4: @ 0x02060da4
-	.word func_0205f454
+	.word SOCL_Listen
 
 	thumb_func_start func_02060da8
 func_02060da8: @ 0x02060da8
@@ -661,10 +661,10 @@ data_02060dfc: @ 0x02060dfc
 data_02060e00: @ 0x02060e00
 	.word 0x0000ff00
 
-	thumb_func_start func_02060e04
-func_02060e04: @ 0x02060e04
+	thumb_func_start SOC_GetHostID
+SOC_GetHostID: @ 0x02060e04
 	push {r4, lr}
-	bl func_02060760
+	bl SOCL_GetHostID
 	lsls r1, r0, #0x18
 	ldr r2, data_02060e30 @ =0xff000000
 	ands r1, r2
@@ -691,8 +691,8 @@ data_02060e34: @ 0x02060e34
 data_02060e38: @ 0x02060e38
 	.word 0x0000ff00
 
-	thumb_func_start func_02060e3c
-func_02060e3c: @ 0x02060e3c
+	thumb_func_start SOC_GetSockName
+SOC_GetSockName: @ 0x02060e3c
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -704,7 +704,7 @@ func_02060e3c: @ 0x02060e3c
 	pop {r3}
 	bx r3
 .L02060e50:
-	bl func_02060760
+	bl SOCL_GetHostID
 	cmp r5, #0
 	beq .L02060e5e
 	adds r5, #0x74
@@ -1025,8 +1025,8 @@ data_0206109c: @ 0x0206109c
 data_020610a0: @ 0x020610a0
 	.word 0x00ff0000
 
-	thumb_func_start func_020610a4
-func_020610a4: @ 0x020610a4
+	thumb_func_start SOC_Bind
+SOC_Bind: @ 0x020610a4
 	ldrh r2, [r1, #2]
 	asrs r3, r2, #8
 	movs r1, #0xff
@@ -1042,7 +1042,7 @@ func_020610a4: @ 0x020610a4
 data_020610bc: @ 0x020610bc
 	.word 0x0000ff00
 data_020610c0: @ 0x020610c0
-	.word func_0205f680
+	.word SOCL_Bind
 
 	thumb_func_start SOC_Socket
 SOC_Socket: @ 0x020610c4

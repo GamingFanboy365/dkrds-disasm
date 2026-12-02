@@ -23,19 +23,19 @@
 	.thumb_set func_020601ac, 0x020601ad
 	.thumb_set func_020601cc, 0x020601cd
 	.thumb_set func_02061d04, 0x02061d05
-	.thumb_set func_02061e50, 0x02061e51
-	.thumb_set func_02062140, 0x02062141
+	.thumb_set SOCL_GetHostID, 0x02061e51
+	.thumb_set SOC_Poll, 0x02062141
 	.thumb_set func_020621d0, 0x020621d1
 	.thumb_set SOC_GetHostByName, 0x0206223d
 	.thumb_set func_0206228c, 0x0206228d
 	.thumb_set func_020622ac, 0x020622ad
 	.thumb_set func_020622b4, 0x020622b5
 	.thumb_set SOC_Fcntl, 0x020623f9
-	.thumb_set func_02062438, 0x02062439
-	.thumb_set func_02062490, 0x02062491
+	.thumb_set SOC_Accept, 0x02062439
+	.thumb_set SOC_Listen, 0x02062491
 	.thumb_set func_02062498, 0x02062499
-	.thumb_set func_020624f4, 0x020624f5
-	.thumb_set func_0206252c, 0x0206252d
+	.thumb_set SOC_GetHostID, 0x020624f5
+	.thumb_set SOC_GetSockName, 0x0206252d
 	.thumb_set func_020625a4, 0x020625a5
 	.thumb_set SOC_Close, 0x02062631
 	.thumb_set SOC_Shutdown, 0x02062639
@@ -44,7 +44,7 @@
 	.thumb_set SOC_RecvFrom, 0x020626c9
 	.thumb_set SOC_Recv, 0x0206272d
 	.thumb_set SOC_Connect, 0x02062745
-	.thumb_set func_02062794, 0x02062795
+	.thumb_set SOC_Bind, 0x02062795
 	.thumb_set SOC_Socket, 0x020627b5
 	.thumb_set func_020627dc, 0x020627dd
 	.thumb_set func_020634d4, 0x020634d5
@@ -270,9 +270,9 @@
 	.thumb_set func_0207baf0, 0x0207baf1
 	.thumb_set func_0207c4f8, 0x0207c4f9
 	.thumb_set func_0207c5bc, 0x0207c5bd
-	.thumb_set func_0207c74c, 0x0207c74d
+	.thumb_set WM_GetAllowedChannel, 0x0207c74d
 	.thumb_set func_0207c768, 0x0207c769
-	.thumb_set func_0207c7c8, 0x0207c7c9
+	.thumb_set WM_GetDispersionBeaconPeriod, 0x0207c7c9
 	.thumb_set func_0207c810, 0x0207c811
 	.thumb_set func_0207c858, 0x0207c859
 	.thumb_set func_0207c920, 0x0207c921
@@ -284,13 +284,13 @@
 	.thumb_set WM_EndParent, 0x0207cba5
 	.thumb_set func_0207cc50, 0x0207cc51
 	.thumb_set WM_Disconnect, 0x0207cdd5
-	.thumb_set func_0207cfb4, 0x0207cfb5
+	.thumb_set WM_StartMP, 0x0207cfb5
 	.thumb_set WM_EndMP, 0x0207d135
-	.thumb_set func_0207d2a0, 0x0207d2a1
-	.thumb_set func_0207d49c, 0x0207d49d
+	.thumb_set WM_StartDataSharing, 0x0207d2a1
+	.thumb_set WM_StepDataSharing, 0x0207d49d
 	.thumb_set func_0207da64, 0x0207da65
-	.thumb_set func_0207dac0, 0x0207dac1
-	.thumb_set func_0207dad4, 0x0207dad5
+	.thumb_set WM_StartKeySharing, 0x0207dac1
+	.thumb_set WM_EndKeySharing, 0x0207dad5
 	.thumb_set WM_SetWEPKey, 0x0207dadd
 	.thumb_set func_0207dc50, 0x0207dc51
 	.thumb_set func_0207dce4, 0x0207dce5

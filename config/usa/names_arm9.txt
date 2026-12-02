@@ -413,7 +413,7 @@
 0x0205def0 Error_CardRead         # "Cannot read data..."; called from 0x0205DE60
 0x0205df44 Error_SaveCorrupt      # "Some Diddy Kong Racing data is corrupt and will be deleted."
 0x0200ab9c WifiSession_InitDWC    # DWC game name "dkracingds", secret key
-0x0200a050 WifiSession_BuildMatchFilter # "game_mtype = 'DKR'"
+0x0200a050 WifiSession_StartMatching # match keys game_mtype 'DKR' / region / customValue, then DWC_ConnectToAnybodyAsync (filter "game_mtype = 'DKR'") or DWC_ConnectToFriendsAsync
 0x02011e54 ModelInstance_Release  # releases texture references, frees the instance buffers
 # batch: HUD element manager (global 0x020D2EC8; created with screen x/y, e.g. 0x80,0x60 = screen centre)
 0x02055d98 Hud_Send               # (id, msg, value): 3 = show, 4 = hide, else element vfunc 8
@@ -1504,7 +1504,7 @@
 0x0207b2cc WM_PowerOn             # id 5
 0x0207b2f4 WM_PowerOff            # id 6
 0x0207b3a0 WM_SetParentParameter  # id 7
-0x0207b460 WM_StartParent         # id 8
+0x0207b460 WMi_StartParentEx      # id 8 (callback, powerSave)
 0x0207b4a8 WM_EndParent           # id 9
 0x0207b62c WM_EndScan             # id 11
 0x0207b6d8 WM_Disconnect          # id 13
@@ -1554,3 +1554,50 @@
 0x0206aa64 NNS_FndGetPrevListObject  # NULL -> tail
 0x0206aa74 NNS_FndGetNextListObject  # NULL -> head
 0x0208aef0 __construct_array      # (block, n, size, ctor, dtor): ctor on each element
+0x0205f390 SOCL_Accept             # creates the accepted socket (SOCL_CreateSocket)
+0x0205f454 SOCL_Listen
+0x0205f680 SOCL_Bind
+0x02060760 SOCL_GetHostID          # waits for DHCP; host byte order
+0x02060a50 SOC_Poll
+0x02060d48 SOC_Accept              # SOCL_Accept + sockaddr byte swap
+0x02060da0 SOC_Listen
+0x02060e04 SOC_GetHostID
+0x02060e3c SOC_GetSockName
+0x020610a4 SOC_Bind
+0x0207b49c WM_StartParent          # WMi_StartParentEx(callback, TRUE)
+0x0207b050 WM_GetAllowedChannel    # 0x8000 before WM init, else the firmware mask at 0x027FFCFA
+0x0207b0cc WM_GetDispersionBeaconPeriod  # varies the beacon period by the MAC address sum
+0x0207bba4 WM_StartDataSharing
+0x0207bd6c WM_EndDataSharing
+0x0207bda0 WM_StepDataSharing
+0x0207c3c4 WM_StartKeySharing      # WM_StartDataSharing(buf, port, 0xFFFF, 2, TRUE)
+0x0207c3d8 WM_EndKeySharing        # -> WM_EndDataSharing
+0x0207b8b8 WM_StartMP              # builds the WMMPParam (mask 3: frequency) -> WMi_StartMP
+0x0200ae40 WifiSession_OnLogin     # DWC_LoginAsync callback: installs the DWC callbacks, matching option
+0x0200aecc WifiSession_OnConnectionClosed
+0x0200afa4 WifiSession_OnUserSend  # empty
+0x0200afa8 WifiSession_OnUserRecv
+0x0200b078 WifiSession_OnRecvTimeout   # removes the player
+0x0200af40 WifiSession_OnUpdateServers  # DWC_UpdateServersAsync callback
+0x0200ae98 WifiSession_OnMatched   # DWC matched callback
+0x0200b050 WifiSession_EvaluatePlayer  # DWC evaluate callback: DWC_GetMatchIntValue "customValue"
+# DWC dwc_account.c (statically linked; DWCFriendData = {u32 flags: user-id high bits 0-10, data type 11-12, buddy bit 13; u32 id; u32 id2})
+0x0205e4a4 DWC_Init                # registers "[SDK+NINTENDO:DWC1.2.30006...]"
+0x0205e4e8 DWCi_Acc_SetBitsU32     # (dst, value, shift, mask)
+0x0205e50c DWCi_Acc_GetUserId      # 43-bit: flags & 0x7FF : word 1
+0x0205e524 DWCi_Acc_GetPlayerId    # word 2
+0x0205e528 DWCi_Acc_GetFriendKey   # words 1-2
+0x0205e538 DWCi_Acc_GetGsProfileId # word 1
+0x0205e53c DWCi_Acc_SetUserId
+0x0205e554 DWCi_Acc_SetPlayerId
+0x0205e558 DWCi_Acc_SetFriendKey
+0x0205e560 DWCi_Acc_SetGsProfileId
+0x0205e564 DWCi_Acc_GetFlags       # bits 11-31 of word 0
+0x0205e574 DWCi_Acc_GetFlag_DataType  # 1 login id, 2 friend key, 3 GS profile id
+0x0205e580 DWCi_Acc_IsBuddy        # profile-id data with the buddy flag (4)
+0x0205e5a8 DWC_GetFriendDataType
+0x0205e5b0 DWCi_Acc_SetFlags
+0x0205e5c0 DWCi_Acc_SetFlag_DataType
+0x0205e5dc DWCi_Acc_SetBuddy
+0x0205e6b4 DWCi_Acc_U64ToString32  # base 32 "0123456789abcdefghijklmnopqrstuv"
+0x0205e6f8 DWCi_Acc_LoginIdToUserName  # "%s%c%c%c%c%s"

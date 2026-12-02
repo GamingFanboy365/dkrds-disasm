@@ -8358,8 +8358,8 @@ func_020609b4: @ 0x020609b4
 data_02060a7c: @ 0x02060a7c
 	.word func_02060958
 
-	thumb_func_start func_02060a80
-func_02060a80: @ 0x02060a80
+	thumb_func_start SOCL_Accept
+SOCL_Accept: @ 0x02060a80
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -8444,7 +8444,7 @@ func_02060a80: @ 0x02060a80
 	blt .L02060b36
 	adds r5, #0x74
 	ldrh r1, [r5]
-	bl func_02060d70
+	bl SOCL_Bind
 	cmp r0, #0
 	blt .L02060b36
 	adds r0, r4, #0
@@ -8463,8 +8463,8 @@ func_02060a80: @ 0x02060a80
 data_02060b40: @ 0x02060b40
 	.word data_020a04d0
 
-	thumb_func_start func_02060b44
-func_02060b44: @ 0x02060b44
+	thumb_func_start SOCL_Listen
+SOCL_Listen: @ 0x02060b44
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_020620a0

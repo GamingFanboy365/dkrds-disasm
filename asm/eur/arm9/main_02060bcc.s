@@ -227,8 +227,8 @@ SOCL_Connect: @ 0x02060c94
 data_02060d6c: @ 0x02060d6c
 	.word data_020a04b4
 
-	thumb_func_start func_02060d70
-func_02060d70: @ 0x02060d70
+	thumb_func_start SOCL_Bind
+SOCL_Bind: @ 0x02060d70
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -2540,8 +2540,8 @@ data_02061e48: @ 0x02061e48
 data_02061e4c: @ 0x02061e4c
 	.word 0x020d5834
 
-	thumb_func_start func_02061e50
-func_02061e50: @ 0x02061e50
+	thumb_func_start SOCL_GetHostID
+SOCL_GetHostID: @ 0x02061e50
 	push {lr}
 	sub sp, #4
 	ldr r0, data_02061e8c @ =0x020d5a64
@@ -2585,7 +2585,7 @@ func_02061e98: @ 0x02061e98
 	sub sp, #4
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl func_02061e50
+	bl SOCL_GetHostID
 	cmp r0, #0
 	bne .L02061eb4
 	movs r0, #0x26
@@ -2970,8 +2970,8 @@ data_02062138: @ 0x02062138
 data_0206213c: @ 0x0206213c
 	.word func_02062128
 
-	thumb_func_start func_02062140
-func_02062140: @ 0x02062140
+	thumb_func_start SOC_Poll
+SOC_Poll: @ 0x02062140
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	str r0, [sp]
@@ -3392,14 +3392,14 @@ SOC_Fcntl: @ 0x020623f8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02062438
-func_02062438: @ 0x02062438
+	thumb_func_start SOC_Accept
+SOC_Accept: @ 0x02062438
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r4, r1, #0
 	add r1, sp, #0
 	add r2, sp, #4
-	bl func_02060a80
+	bl SOCL_Accept
 	cmp r0, #0
 	blt .L0206247c
 	add r1, sp, #0
@@ -3439,12 +3439,12 @@ data_02062488: @ 0x02062488
 data_0206248c: @ 0x0206248c
 	.word 0x00ff0000
 
-	thumb_func_start func_02062490
-func_02062490: @ 0x02062490
+	thumb_func_start SOC_Listen
+SOC_Listen: @ 0x02062490
 	ldr r3, data_02062494 @ =0x02060b45
 	bx r3
 data_02062494: @ 0x02062494
-	.word func_02060b44
+	.word SOCL_Listen
 
 	thumb_func_start func_02062498
 func_02062498: @ 0x02062498
@@ -3494,10 +3494,10 @@ data_020624ec: @ 0x020624ec
 data_020624f0: @ 0x020624f0
 	.word 0x0000ff00
 
-	thumb_func_start func_020624f4
-func_020624f4: @ 0x020624f4
+	thumb_func_start SOC_GetHostID
+SOC_GetHostID: @ 0x020624f4
 	push {r4, lr}
-	bl func_02061e50
+	bl SOCL_GetHostID
 	lsls r1, r0, #0x18
 	ldr r2, data_02062520 @ =0xff000000
 	ands r1, r2
@@ -3524,8 +3524,8 @@ data_02062524: @ 0x02062524
 data_02062528: @ 0x02062528
 	.word 0x0000ff00
 
-	thumb_func_start func_0206252c
-func_0206252c: @ 0x0206252c
+	thumb_func_start SOC_GetSockName
+SOC_GetSockName: @ 0x0206252c
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -3537,7 +3537,7 @@ func_0206252c: @ 0x0206252c
 	pop {r3}
 	bx r3
 .L02062540:
-	bl func_02061e50
+	bl SOCL_GetHostID
 	cmp r5, #0
 	beq .L0206254e
 	adds r5, #0x74
@@ -3858,8 +3858,8 @@ data_0206278c: @ 0x0206278c
 data_02062790: @ 0x02062790
 	.word 0x00ff0000
 
-	thumb_func_start func_02062794
-func_02062794: @ 0x02062794
+	thumb_func_start SOC_Bind
+SOC_Bind: @ 0x02062794
 	ldrh r2, [r1, #2]
 	asrs r3, r2, #8
 	movs r1, #0xff
@@ -3875,7 +3875,7 @@ func_02062794: @ 0x02062794
 data_020627ac: @ 0x020627ac
 	.word 0x0000ff00
 data_020627b0: @ 0x020627b0
-	.word func_02060d70
+	.word SOCL_Bind
 
 	thumb_func_start SOC_Socket
 SOC_Socket: @ 0x020627b4

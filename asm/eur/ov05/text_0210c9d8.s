@@ -155,7 +155,7 @@ ov05_func_0210cac0: @ 0x0210cac0
 	adds r0, r4, #0
 	adds r1, r5, #0
 	add r2, sp, #0
-	bl ov05_func_02107588
+	bl gpiSendOrBufferString
 	cmp r0, #0
 	bne .Lov05_0210cb14
 	movs r3, #0
@@ -212,8 +212,8 @@ ov05_data_0210cb60: @ 0x0210cb60
 ov05_data_0210cb64: @ 0x0210cb64
 	.word ov05_data_02143d0c
 
-	thumb_func_start ov05_func_0210cb68
-ov05_func_0210cb68: @ 0x0210cb68
+	thumb_func_start gpiProcessRegisterUniqueNick
+gpiProcessRegisterUniqueNick: @ 0x0210cb68
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r6, r2, #0
@@ -511,8 +511,8 @@ ov05_data_0210cd98: @ 0x0210cd98
 ov05_data_0210cd9c: @ 0x0210cd9c
 	.word ov05_data_02143e08
 
-	thumb_func_start ov05_func_0210cda0
-ov05_func_0210cda0: @ 0x0210cda0
+	thumb_func_start gpiCheckSocketConnect
+gpiCheckSocketConnect: @ 0x0210cda0
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r2, #0
@@ -524,7 +524,7 @@ ov05_func_0210cda0: @ 0x0210cda0
 	adds r1, r2, #0
 	add r2, sp, #4
 	add r3, sp, #0
-	bl ov05_func_02105388
+	bl GSISocketSelect
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -799,14 +799,14 @@ BucketNew: @ 0x0210cf90
 	str r6, [sp, #4]
 	add r0, sp, #0
 	adds r1, r7, #0
-	bl ov05_func_0210d2c8
+	bl DoSet
 	ldr r0, [r5]
 	add r1, sp, #0
 	bl TableEnter
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl DoFind
-	bl ov05_func_0210d314
+	bl DoGet
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -819,8 +819,8 @@ ov05_data_0210cff0: @ 0x0210cff0
 ov05_data_0210cff4: @ 0x0210cff4
 	.word ov05_data_02143eb4
 
-	thumb_func_start ov05_func_0210cff8
-ov05_func_0210cff8: @ 0x0210cff8
+	thumb_func_start BucketSet
+BucketSet: @ 0x0210cff8
 	push {r4, lr}
 	adds r4, r2, #0
 	bl DoFind
@@ -832,11 +832,11 @@ ov05_func_0210cff8: @ 0x0210cff8
 	movs r1, #0
 	str r1, [r0, #8]
 	adds r1, r4, #0
-	bl ov05_func_0210d2c8
+	bl DoSet
 	pop {r4, pc}
 
-	thumb_func_start ov05_func_0210d014
-ov05_func_0210d014: @ 0x0210d014
+	thumb_func_start BucketAdd
+BucketAdd: @ 0x0210d014
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
@@ -850,19 +850,19 @@ ov05_func_0210d014: @ 0x0210d014
 	ldr r1, [r4, #4]
 	cmp r1, #0
 	bne .Lov05_0210d046
-	bl ov05_func_0210d314
+	bl DoGet
 	ldr r1, [r5]
 	ldr r0, [r0]
 	adds r0, r1, r0
 	bl ov05_func_0210d280
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl ov05_func_0210d2c8
+	bl DoSet
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov05_0210d046:
 	cmp r1, #1
 	bne .Lov05_0210d068
-	bl ov05_func_0210d314
+	bl DoGet
 	adds r3, r0, #0
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
@@ -871,7 +871,7 @@ ov05_func_0210d014: @ 0x0210d014
 	bl ov05_func_0210d290
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl ov05_func_0210d2c8
+	bl DoSet
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov05_0210d068:
 	adds r0, r6, #0
@@ -880,8 +880,8 @@ ov05_func_0210d014: @ 0x0210d014
 	bl BucketConcat
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start ov05_func_0210d074
-ov05_func_0210d074: @ 0x0210d074
+	thumb_func_start BucketSub
+BucketSub: @ 0x0210d074
 	push {r3, r4, r5, lr}
 	adds r5, r2, #0
 	bl DoFind
@@ -893,19 +893,19 @@ ov05_func_0210d074: @ 0x0210d074
 	ldr r1, [r4, #4]
 	cmp r1, #0
 	bne .Lov05_0210d0a2
-	bl ov05_func_0210d314
+	bl DoGet
 	ldr r1, [r0]
 	ldr r0, [r5]
 	subs r0, r1, r0
 	bl ov05_func_0210d280
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl ov05_func_0210d2c8
+	bl DoSet
 	pop {r3, r4, r5, pc}
 .Lov05_0210d0a2:
 	cmp r1, #1
 	bne .Lov05_0210d0c6
-	bl ov05_func_0210d314
+	bl DoGet
 	ldr r2, [r0]
 	ldr r1, [r0, #4]
 	adds r0, r2, #0
@@ -915,14 +915,14 @@ ov05_func_0210d074: @ 0x0210d074
 	bl ov05_func_0210d290
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl ov05_func_0210d2c8
+	bl DoSet
 	pop {r3, r4, r5, pc}
 .Lov05_0210d0c6:
-	bl ov05_func_0210d314
+	bl DoGet
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start ov05_func_0210d0cc
-ov05_func_0210d0cc: @ 0x0210d0cc
+	thumb_func_start BucketMult
+BucketMult: @ 0x0210d0cc
 	push {r3, r4, r5, lr}
 	adds r5, r2, #0
 	bl DoFind
@@ -934,19 +934,19 @@ ov05_func_0210d0cc: @ 0x0210d0cc
 	ldr r1, [r4, #4]
 	cmp r1, #0
 	bne .Lov05_0210d0fa
-	bl ov05_func_0210d314
+	bl DoGet
 	ldr r1, [r5]
 	ldr r0, [r0]
 	muls r0, r1, r0
 	bl ov05_func_0210d280
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl ov05_func_0210d2c8
+	bl DoSet
 	pop {r3, r4, r5, pc}
 .Lov05_0210d0fa:
 	cmp r1, #1
 	bne .Lov05_0210d11c
-	bl ov05_func_0210d314
+	bl DoGet
 	adds r3, r0, #0
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
@@ -955,15 +955,15 @@ ov05_func_0210d0cc: @ 0x0210d0cc
 	bl ov05_func_0210d290
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl ov05_func_0210d2c8
+	bl DoSet
 	pop {r3, r4, r5, pc}
 .Lov05_0210d11c:
-	bl ov05_func_0210d314
+	bl DoGet
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0210d124
-ov05_func_0210d124: @ 0x0210d124
+	thumb_func_start BucketDiv
+BucketDiv: @ 0x0210d124
 	push {r3, r4, r5, lr}
 	adds r5, r2, #0
 	bl DoFind
@@ -975,19 +975,19 @@ ov05_func_0210d124: @ 0x0210d124
 	ldr r1, [r4, #4]
 	cmp r1, #0
 	bne .Lov05_0210d154
-	bl ov05_func_0210d314
+	bl DoGet
 	ldr r0, [r0]
 	ldr r1, [r5]
 	blx _s32_div_f
 	bl ov05_func_0210d280
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl ov05_func_0210d2c8
+	bl DoSet
 	pop {r3, r4, r5, pc}
 .Lov05_0210d154:
 	cmp r1, #1
 	bne .Lov05_0210d178
-	bl ov05_func_0210d314
+	bl DoGet
 	ldr r2, [r0]
 	ldr r1, [r0, #4]
 	adds r0, r2, #0
@@ -997,10 +997,10 @@ ov05_func_0210d124: @ 0x0210d124
 	bl ov05_func_0210d290
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl ov05_func_0210d2c8
+	bl DoSet
 	pop {r3, r4, r5, pc}
 .Lov05_0210d178:
-	bl ov05_func_0210d314
+	bl DoGet
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
@@ -1024,7 +1024,7 @@ BucketConcat: @ 0x0210d180
 	bl __msl_assertion_failed
 .Lov05_0210d1a2:
 	adds r0, r4, #0
-	bl ov05_func_0210d314
+	bl DoGet
 	adds r7, r0, #0
 	bl strlen
 	adds r5, r0, #0
@@ -1041,11 +1041,11 @@ BucketConcat: @ 0x0210d180
 	bl strcat
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl ov05_func_0210d2c8
+	bl DoSet
 	adds r0, r5, #0
 	blx gsifree
 	adds r0, r4, #0
-	bl ov05_func_0210d314
+	bl DoGet
 	pop {r3, r4, r5, r6, r7, pc}
 ov05_data_0210d1e4: @ 0x0210d1e4
 	.word ov05_data_02143ee0
@@ -1054,8 +1054,8 @@ ov05_data_0210d1e8: @ 0x0210d1e8
 ov05_data_0210d1ec: @ 0x0210d1ec
 	.word ov05_data_02143ec0
 
-	thumb_func_start ov05_func_0210d1f0
-ov05_func_0210d1f0: @ 0x0210d1f0
+	thumb_func_start BucketAvg
+BucketAvg: @ 0x0210d1f0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r2, #0
 	bl DoFind
@@ -1067,7 +1067,7 @@ ov05_func_0210d1f0: @ 0x0210d1f0
 	ldr r1, [r4, #4]
 	cmp r1, #0
 	bne .Lov05_0210d22a
-	bl ov05_func_0210d314
+	bl DoGet
 	ldr r1, [r4, #8]
 	adds3 r1, r1, 1
 	str r1, [r4, #8]
@@ -1079,12 +1079,12 @@ ov05_func_0210d1f0: @ 0x0210d1f0
 	bl ov05_func_0210d280
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl ov05_func_0210d2c8
+	bl DoSet
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov05_0210d22a:
 	cmp r1, #1
 	bne .Lov05_0210d278
-	bl ov05_func_0210d314
+	bl DoGet
 	adds r7, r0, #0
 	ldr r0, [r4, #8]
 	adds r6, r0, #1
@@ -1111,10 +1111,10 @@ ov05_func_0210d1f0: @ 0x0210d1f0
 	bl ov05_func_0210d290
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl ov05_func_0210d2c8
+	bl DoSet
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov05_0210d278:
-	bl ov05_func_0210d314
+	bl DoGet
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
@@ -1166,8 +1166,8 @@ ov05_func_0210d2a4: @ 0x0210d2a4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0210d2c8
-ov05_func_0210d2c8: @ 0x0210d2c8
+	thumb_func_start DoSet
+DoSet: @ 0x0210d2c8
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #4]
@@ -1205,12 +1205,12 @@ ov05_func_0210d2c8: @ 0x0210d2c8
 	str r0, [r5, #0xc]
 .Lov05_0210d30a:
 	adds r0, r5, #0
-	bl ov05_func_0210d314
+	bl DoGet
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0210d314
-ov05_func_0210d314: @ 0x0210d314
+	thumb_func_start DoGet
+DoGet: @ 0x0210d314
 	cmp r0, #0
 	bne .Lov05_0210d31c
 	movs r0, #0
@@ -1375,7 +1375,7 @@ ov05_func_0210d3d0: @ 0x0210d3d0
 	subs r2, r3, r2
 	ldr r0, [r6]
 	movs r3, #0
-	bl ov05_func_021055f8
+	bl gsiRecv
 	cmp r0, #0
 	bgt .Lov05_0210d44a
 	bl ov05_func_0210d370
@@ -1547,7 +1547,7 @@ ov05_func_0210d56c: @ 0x0210d56c
 	ldr r3, ov05_data_0210d570 @ =0x02105435
 	bx r3
 ov05_data_0210d570: @ 0x0210d570
-	.word ov05_func_02105434
+	.word CanReceiveOnSocket
 
 	thumb_func_start ov05_func_0210d574
 ov05_func_0210d574: @ 0x0210d574
@@ -3701,8 +3701,8 @@ ov05_data_0210e52c: @ 0x0210e52c
 ov05_data_0210e530: @ 0x0210e530
 	.word 0x00000197
 
-	thumb_func_start ov05_func_0210e534
-ov05_func_0210e534: @ 0x0210e534
+	thumb_func_start gti2NewOutgoingConnection
+gti2NewOutgoingConnection: @ 0x0210e534
 	push {r4, lr}
 	adds r4, r1, #0
 	bl ov05_func_0210fec8
@@ -3718,8 +3718,8 @@ ov05_func_0210e534: @ 0x0210e534
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0210e550
-ov05_func_0210e550: @ 0x0210e550
+	thumb_func_start gti2NewIncomingConnection
+gti2NewIncomingConnection: @ 0x0210e550
 	push {r4, lr}
 	adds r4, r1, #0
 	bl ov05_func_0210fec8
@@ -3735,8 +3735,8 @@ ov05_func_0210e550: @ 0x0210e550
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0210e56c
-ov05_func_0210e56c: @ 0x0210e56c
+	thumb_func_start gti2StartConnectionAttempt
+gti2StartConnectionAttempt: @ 0x0210e56c
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, lr}
 	sub sp, #0x20
@@ -3791,8 +3791,8 @@ ov05_func_0210e56c: @ 0x0210e56c
 	add sp, #0x10
 	bx r3
 
-	thumb_func_start ov05_func_0210e5dc
-ov05_func_0210e5dc: @ 0x0210e5dc
+	thumb_func_start gti2AcceptConnection
+gti2AcceptConnection: @ 0x0210e5dc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -3826,8 +3826,8 @@ ov05_func_0210e5dc: @ 0x0210e5dc
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0210e618
-ov05_func_0210e618: @ 0x0210e618
+	thumb_func_start gti2RejectConnection
+gti2RejectConnection: @ 0x0210e618
 	push {r0, r1, r2, r3}
 	push {r4, lr}
 	adds r4, r0, #0
@@ -3852,8 +3852,8 @@ ov05_func_0210e618: @ 0x0210e618
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0210e648
-ov05_func_0210e648: @ 0x0210e648
+	thumb_func_start gti2ConnectionSendData
+gti2ConnectionSendData: @ 0x0210e648
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -3862,7 +3862,7 @@ ov05_func_0210e648: @ 0x0210e648
 	ldrh r2, [r4, #4]
 	ldr r0, [r4, #8]
 	ldr r1, [r4]
-	bl ov05_func_02110078
+	bl gti2SocketSend
 	cmp r0, #0
 	bne .Lov05_0210e666
 	add sp, #4
@@ -3911,7 +3911,7 @@ ov05_func_0210e674: @ 0x0210e674
 	adds r0, r4, #0
 	bl ov05_func_0210fc1c
 	adds r0, r4, #0
-	bl ov05_func_0210e7e4
+	bl gti2ConnectionClosed
 	movs r2, #0
 	adds r0, r4, #0
 	movs r1, #6
@@ -4011,8 +4011,8 @@ ov05_func_0210e744: @ 0x0210e744
 ov05_data_0210e764: @ 0x0210e764
 	.word 0x00007530
 
-	thumb_func_start ov05_func_0210e768
-ov05_func_0210e768: @ 0x0210e768
+	thumb_func_start gti2ConnectionThink
+gti2ConnectionThink: @ 0x0210e768
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -4050,8 +4050,8 @@ ov05_func_0210e768: @ 0x0210e768
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0210e7b0
-ov05_func_0210e7b0: @ 0x0210e7b0
+	thumb_func_start gti2CloseConnection
+gti2CloseConnection: @ 0x0210e7b0
 	push {r4, lr}
 	adds r4, r0, #0
 	cmp r1, #0
@@ -4059,7 +4059,7 @@ ov05_func_0210e7b0: @ 0x0210e7b0
 	ldr r1, [r4, #0xc]
 	cmp r1, #7
 	bge .Lov05_0210e7e0
-	bl ov05_func_0210e7e4
+	bl gti2ConnectionClosed
 	adds r0, r4, #0
 	bl ov05_func_0210fc1c
 	adds r0, r4, #0
@@ -4076,8 +4076,8 @@ ov05_func_0210e7b0: @ 0x0210e7b0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0210e7e4
-ov05_func_0210e7e4: @ 0x0210e7e4
+	thumb_func_start gti2ConnectionClosed
+gti2ConnectionClosed: @ 0x0210e7e4
 	push {r0, r1, r2, r3}
 	push {r3, lr}
 	ldr r1, [sp, #8]
@@ -4102,8 +4102,8 @@ ov05_func_0210e7e4: @ 0x0210e7e4
 	add sp, #0x10
 	bx r3
 
-	thumb_func_start ov05_func_0210e814
-ov05_func_0210e814: @ 0x0210e814
+	thumb_func_start gti2ConnectionCleanup
+gti2ConnectionCleanup: @ 0x0210e814
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x38]
@@ -4150,65 +4150,65 @@ ov05_func_0210e814: @ 0x0210e814
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0210e870
-ov05_func_0210e870: @ 0x0210e870
+	thumb_func_start gt2CreateSocket
+gt2CreateSocket: @ 0x0210e870
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r4, [sp, #0x10]
 	str r4, [sp]
-	bl ov05_func_0210fd28
+	bl gti2CreateSocket
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start ov05_func_0210e880
-ov05_func_0210e880: @ 0x0210e880
+	thumb_func_start gt2CloseSocket
+gt2CloseSocket: @ 0x0210e880
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov05_func_0210ea24
+	bl gt2CloseAllConnectionsHard
 	adds r0, r4, #0
 	bl gti2FreeSocket
 	pop {r4, pc}
 
-	thumb_func_start ov05_func_0210e890
-ov05_func_0210e890: @ 0x0210e890
+	thumb_func_start gt2Think
+gt2Think: @ 0x0210e890
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov05_func_0210f67c
+	bl gti2ReceiveMessages
 	cmp r0, #0
 	beq .Lov05_0210e8ac
 	adds r0, r4, #0
-	bl ov05_func_021101bc
+	bl gti2SocketConnectionsThink
 	cmp r0, #0
 	beq .Lov05_0210e8ac
 	adds r0, r4, #0
-	bl ov05_func_021101e8
+	bl gti2FreeClosedConnections
 .Lov05_0210e8ac:
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0210e8b0
-ov05_func_0210e8b0: @ 0x0210e8b0
+	thumb_func_start gt2Listen
+gt2Listen: @ 0x0210e8b0
 	ldr r3, ov05_data_0210e8b4 @ =0x0210feb9
 	bx r3
 ov05_data_0210e8b4: @ 0x0210e8b4
 	.word ov05_func_0210feb8
 
-	thumb_func_start ov05_func_0210e8b8
-ov05_func_0210e8b8: @ 0x0210e8b8
+	thumb_func_start gt2Accept
+gt2Accept: @ 0x0210e8b8
 	ldr r3, ov05_data_0210e8bc @ =0x0210e5dd
 	bx r3
 ov05_data_0210e8bc: @ 0x0210e8bc
-	.word ov05_func_0210e5dc
+	.word gti2AcceptConnection
 
-	thumb_func_start ov05_func_0210e8c0
-ov05_func_0210e8c0: @ 0x0210e8c0
+	thumb_func_start gt2Reject
+gt2Reject: @ 0x0210e8c0
 	ldr r3, ov05_data_0210e8c4 @ =0x0210e619
 	bx r3
 ov05_data_0210e8c4: @ 0x0210e8c4
-	.word ov05_func_0210e618
+	.word gti2RejectConnection
 
-	thumb_func_start ov05_func_0210e8c8
-ov05_func_0210e8c8: @ 0x0210e8c8
+	thumb_func_start gt2Connect
+gt2Connect: @ 0x0210e8c8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -4263,7 +4263,7 @@ ov05_func_0210e8c8: @ 0x0210e8c8
 	adds r0, r4, #0
 	add r1, sp, #0x10
 	mov r3, ip
-	bl ov05_func_0210e534
+	bl gti2NewOutgoingConnection
 	cmp r0, #0
 	bne .Lov05_0210e9b6
 	ldr r1, [sp, #0x2c]
@@ -4273,7 +4273,7 @@ ov05_func_0210e8c8: @ 0x0210e8c8
 	ldr r0, [sp, #0x10]
 	ldr r1, [sp, #4]
 	ldr r3, [sp, #0x30]
-	bl ov05_func_0210e56c
+	bl gti2StartConnectionAttempt
 	adds r5, r0, #0
 	beq .Lov05_0210e95a
 	ldr r0, [sp, #0x10]
@@ -4303,7 +4303,7 @@ ov05_func_0210e8c8: @ 0x0210e8c8
 	str r0, [r1, #0x24]
 .Lov05_0210e97c:
 	adds r0, r4, #0
-	bl ov05_func_0210e890
+	bl gt2Think
 	ldr r0, [sp, #0x10]
 	ldr r0, [r0, #0xc]
 	cmp r0, #5
@@ -4316,7 +4316,7 @@ ov05_func_0210e8c8: @ 0x0210e8c8
 	cmp r5, #0
 	bne .Lov05_0210e99a
 	movs r0, #1
-	bl ov05_func_02105224
+	bl msleep
 .Lov05_0210e99a:
 	cmp r5, #0
 	beq .Lov05_0210e97c
@@ -4338,8 +4338,8 @@ ov05_func_0210e8c8: @ 0x0210e8c8
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0210e9bc
-ov05_func_0210e9bc: @ 0x0210e9bc
+	thumb_func_start gt2Send
+gt2Send: @ 0x0210e9bc
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
@@ -4379,14 +4379,14 @@ ov05_func_0210e9bc: @ 0x0210e9bc
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0210ea0c
-ov05_func_0210ea0c: @ 0x0210ea0c
+	thumb_func_start gt2CloseConnectionHard
+gt2CloseConnectionHard: @ 0x0210ea0c
 	ldr r3, ov05_data_0210ea14 @ =0x0210e7b1
 	movs r1, #1
 	bx r3
 	.byte 0xc0, 0x46
 ov05_data_0210ea14: @ 0x0210ea14
-	.word ov05_func_0210e7b0
+	.word gti2CloseConnection
 
 	thumb_func_start ov05_func_0210ea18
 ov05_func_0210ea18: @ 0x0210ea18
@@ -4395,10 +4395,10 @@ ov05_func_0210ea18: @ 0x0210ea18
 	bx r3
 	.byte 0xc0, 0x46
 ov05_data_0210ea20: @ 0x0210ea20
-	.word ov05_func_0210ea0c
+	.word gt2CloseConnectionHard
 
-	thumb_func_start ov05_func_0210ea24
-ov05_func_0210ea24: @ 0x0210ea24
+	thumb_func_start gt2CloseAllConnectionsHard
+gt2CloseAllConnectionsHard: @ 0x0210ea24
 	push {r3, lr}
 	ldr r1, ov05_data_0210ea44 @ =0x02147a40
 	ldrb r2, [r1]
@@ -4425,8 +4425,8 @@ ov05_func_0210ea4c: @ 0x0210ea4c
 	ldrh r0, [r0, #8]
 	bx lr
 
-	thumb_func_start ov05_func_0210ea50
-ov05_func_0210ea50: @ 0x0210ea50
+	thumb_func_start gt2GetOutgoingBufferFreeSpace
+gt2GetOutgoingBufferFreeSpace: @ 0x0210ea50
 	ldr r1, [r0, #0x54]
 	ldr r0, [r0, #0x58]
 	subs r0, r1, r0
@@ -4533,7 +4533,7 @@ ov05_func_0210eae0: @ 0x0210eae0
 	ldr r1, [r5, #0x10]
 	cmp r1, #0
 	beq .Lov05_0210eb0c
-	bl ov05_func_0210e7e4
+	bl gti2ConnectionClosed
 	movs r2, #0
 	adds r0, r5, #0
 	adds r1, r4, #0
@@ -4550,12 +4550,12 @@ ov05_func_0210eae0: @ 0x0210eae0
 	str r0, [r5, #0x14]
 .Lov05_0210eb14:
 	adds r0, r5, #0
-	bl ov05_func_0210e7e4
+	bl gti2ConnectionClosed
 	b .Lov05_0210eb34
 .Lov05_0210eb1c:
 	cmp r2, #7
 	beq .Lov05_0210eb34
-	bl ov05_func_0210e7e4
+	bl gti2ConnectionClosed
 	adds r0, r5, #0
 	adds r1, r6, #0
 	bl gti2ClosedCallback
@@ -4984,7 +4984,7 @@ ov05_func_0210edcc: @ 0x0210edcc
 	pop {r3, r4, r5, r6, pc}
 .Lov05_0210ee44:
 	adds r0, r5, #0
-	bl ov05_func_0210e7e4
+	bl gti2ConnectionClosed
 	add sp, #0xc
 	movs r0, #1
 	pop {r3, r4, r5, r6, pc}
@@ -5065,7 +5065,7 @@ ov05_func_0210eebc: @ 0x0210eebc
 	movs r0, #0
 	pop {r4, r5, r6, pc}
 .Lov05_0210eeda:
-	bl ov05_func_0210e7e4
+	bl gti2ConnectionClosed
 	adds r0, r5, #0
 	bl ov05_func_0210fc1c
 	cmp r0, #0
@@ -5810,7 +5810,7 @@ ov05_func_0210f444: @ 0x0210f444
 	adds r7, r0, #0
 	adds r1, r3, #0
 	str r3, [sp, #0x10]
-	bl ov05_func_0210fd00
+	bl gti2SocketFindConnection
 	str r0, [sp, #0x18]
 	ldr r0, [r7, #0x2c]
 	cmp r0, #0
@@ -5905,7 +5905,7 @@ ov05_func_0210f444: @ 0x0210f444
 	ldr r3, [sp, #0x30]
 	adds r0, r7, #0
 	add r1, sp, #0x18
-	bl ov05_func_0210e550
+	bl gti2NewIncomingConnection
 	cmp r0, #0
 	beq .Lov05_0210f532
 	cmp r0, #5
@@ -6030,7 +6030,7 @@ ov05_func_0210f5ec: @ 0x0210f5ec
 	adds r5, r0, #0
 	adds r6, r1, #0
 	adds r7, r2, #0
-	bl ov05_func_0210fd00
+	bl gti2SocketFindConnection
 	adds r4, r0, #0
 	ldr r0, [r5, #0x2c]
 	cmp r0, #0
@@ -6099,15 +6099,15 @@ ov05_func_0210f5ec: @ 0x0210f5ec
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start ov05_func_0210f67c
-ov05_func_0210f67c: @ 0x0210f67c
+	thumb_func_start gti2ReceiveMessages
+gti2ReceiveMessages: @ 0x0210f67c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1fc
 	sub sp, #0x1f8
 	adds r5, r0, #0
 	ldr r0, [r5]
-	bl ov05_func_02105434
+	bl CanReceiveOnSocket
 	cmp r0, #0
 	beq .Lov05_0210f740
 	add r7, sp, #0x14
@@ -6123,7 +6123,7 @@ ov05_func_0210f67c: @ 0x0210f67c
 	ldr r2, ov05_data_0210f74c @ =0x000005dc
 	adds r1, r7, #0
 	movs r3, #0
-	bl ov05_func_02105608
+	bl gsiRecvFrom
 	adds r2, r0, #0
 	movs r0, #0
 	mvns r0, r0
@@ -6193,7 +6193,7 @@ ov05_func_0210f67c: @ 0x0210f67c
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov05_0210f736:
 	ldr r0, [r5]
-	bl ov05_func_02105434
+	bl CanReceiveOnSocket
 	cmp r0, #0
 	bne .Lov05_0210f694
 .Lov05_0210f740:
@@ -6345,7 +6345,7 @@ gti2EndReliableMessage: @ 0x0210f838
 	adds r0, r4, #0
 	adds r1, r2, r1
 	ldr r2, [r3, #4]
-	bl ov05_func_0210e648
+	bl gti2ConnectionSendData
 	cmp r0, #0
 	bne .Lov05_0210f874
 	movs r0, #0
@@ -6700,7 +6700,7 @@ ov05_func_0210fad4: @ 0x0210fad4
 	adds r0, r5, #0
 	adds r1, r7, #0
 	adds r2, r6, #0
-	bl ov05_func_0210e648
+	bl gti2ConnectionSendData
 	cmp r0, #0
 	bne .Lov05_0210fb04
 	add sp, #8
@@ -6740,7 +6740,7 @@ ov05_func_0210fad4: @ 0x0210fad4
 	adds r0, r5, #0
 	adds r1, r2, r1
 	adds r2, r4, #0
-	bl ov05_func_0210e648
+	bl gti2ConnectionSendData
 	cmp r0, #0
 	bne .Lov05_0210fb56
 	add sp, #8
@@ -6782,7 +6782,7 @@ ov05_func_0210fb70: @ 0x0210fb70
 	adds r0, r4, #0
 	add r1, sp, #0
 	movs r2, #5
-	bl ov05_func_0210e648
+	bl gti2ConnectionSendData
 	cmp r0, #0
 	bne .Lov05_0210fba8
 	add sp, #8
@@ -6830,7 +6830,7 @@ ov05_func_0210fbb8: @ 0x0210fbb8
 	adds r0, r7, #0
 	add r1, sp, #0
 	adds r2, r4, #0
-	bl ov05_func_0210e648
+	bl gti2ConnectionSendData
 	cmp r0, #0
 	bne .Lov05_0210fc04
 	add sp, #8
@@ -6851,7 +6851,7 @@ ov05_func_0210fc10: @ 0x0210fc10
 	ldr r3, ov05_data_0210fc18 @ =0x0210e649
 	bx r3
 ov05_data_0210fc18: @ 0x0210fc18
-	.word ov05_func_0210e648
+	.word gti2ConnectionSendData
 
 	thumb_func_start ov05_func_0210fc1c
 ov05_func_0210fc1c: @ 0x0210fc1c
@@ -6879,7 +6879,7 @@ ov05_func_0210fc2c: @ 0x0210fc2c
 	strb r5, [r4, #2]
 	movs r4, #3
 	str r4, [sp]
-	bl ov05_func_02110078
+	bl gti2SocketSend
 	cmp r0, #0
 	beq .Lov05_0210fc54
 	add sp, #8
@@ -6910,7 +6910,7 @@ ov05_func_0210fc60: @ 0x0210fc60
 	adds r0, r5, #0
 	adds r1, r2, r1
 	ldr r2, [r4, #4]
-	bl ov05_func_0210e648
+	bl gti2ConnectionSendData
 	cmp r0, #0
 	bne .Lov05_0210fc8c
 	movs r0, #0
@@ -6985,10 +6985,10 @@ ov05_func_0210fcf4: @ 0x0210fcf4
 	bx r3
 	.byte 0xc0, 0x46
 ov05_data_0210fcfc: @ 0x0210fcfc
-	.word ov05_func_0210e814
+	.word gti2ConnectionCleanup
 
-	thumb_func_start ov05_func_0210fd00
-ov05_func_0210fd00: @ 0x0210fd00
+	thumb_func_start gti2SocketFindConnection
+gti2SocketFindConnection: @ 0x0210fd00
 	push {lr}
 	sub sp, #0xa4
 	str r1, [sp, #4]
@@ -7010,8 +7010,8 @@ ov05_func_0210fd00: @ 0x0210fd00
 	pop {pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0210fd28
-ov05_func_0210fd28: @ 0x0210fd28
+	thumb_func_start gti2CreateSocket
+gti2CreateSocket: @ 0x0210fd28
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r7, r0, #0
@@ -7130,7 +7130,7 @@ ov05_func_0210fd28: @ 0x0210fd28
 	strh r2, [r0, #0xe]
 	ldr r0, [r4]
 	movs r2, #8
-	bl ov05_func_02105568
+	bl gsiBind
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -7152,7 +7152,7 @@ ov05_func_0210fd28: @ 0x0210fd28
 	ldr r0, [r4]
 	add r1, sp, #0x14
 	add r2, sp, #0xc
-	bl ov05_func_02105694
+	bl gsiGetSockName
 	ldr r0, [sp, #0x18]
 	str r0, [r4, #4]
 	add r0, sp, #8
@@ -7197,7 +7197,7 @@ gti2FreeSocket: @ 0x0210fe88
 	bl ArrayFree
 	adds r0, r4, #0
 	blx gsifree
-	bl ov05_func_02105230
+	bl SocketShutDown
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
@@ -7226,7 +7226,7 @@ ov05_func_0210fec8: @ 0x0210fec8
 	adds r1, r4, #0
 	adds r2, r6, #0
 	adds r5, r0, #0
-	bl ov05_func_0210fd00
+	bl gti2SocketFindConnection
 	cmp r0, #0
 	beq .Lov05_0210fee6
 	movs r0, #5
@@ -7321,7 +7321,7 @@ ov05_func_0210fec8: @ 0x0210fec8
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl ov05_func_0210fd00
+	bl gti2SocketFindConnection
 	str r0, [r7]
 	cmp r0, #0
 	beq .Lov05_0210ffba
@@ -7425,8 +7425,8 @@ ov05_func_0211000c: @ 0x0211000c
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02110078
-ov05_func_02110078: @ 0x02110078
+	thumb_func_start gti2SocketSend
+gti2SocketSend: @ 0x02110078
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
@@ -7437,7 +7437,7 @@ ov05_func_02110078: @ 0x02110078
 	adds r4, r2, #0
 	bl ov05_func_021103a4
 	ldr r0, [r5]
-	bl ov05_func_02105450
+	bl CanSendOnSocket
 	cmp r0, #0
 	bne .Lov05_021100a2
 	add sp, #0x18
@@ -7471,7 +7471,7 @@ ov05_func_02110078: @ 0x02110078
 	ldr r1, [sp, #0x3c]
 	ldr r2, [sp, #0x40]
 	movs r3, #0
-	bl ov05_func_0210563c
+	bl gsiSendTo
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -7529,7 +7529,7 @@ ov05_func_02110078: @ 0x02110078
 	adds r0, r5, #0
 	adds r1, r6, #0
 	adds r2, r4, #0
-	bl ov05_func_0210fd00
+	bl gti2SocketFindConnection
 	adds r1, r0, #0
 	movs r0, #0
 	str r0, [sp]
@@ -7569,7 +7569,7 @@ ov05_func_02110184: @ 0x02110184
 	cmp r0, #7
 	beq .Lov05_0211019e
 	adds r0, r4, #0
-	bl ov05_func_0210e768
+	bl gti2ConnectionThink
 	cmp r0, #0
 	bne .Lov05_0211019e
 	movs r0, #0
@@ -7591,8 +7591,8 @@ ov05_func_02110184: @ 0x02110184
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_021101bc
-ov05_func_021101bc: @ 0x021101bc
+	thumb_func_start gti2SocketConnectionsThink
+gti2SocketConnectionsThink: @ 0x021101bc
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7615,8 +7615,8 @@ ov05_func_021101bc: @ 0x021101bc
 ov05_data_021101e4: @ 0x021101e4
 	.word ov05_func_02110184
 
-	thumb_func_start ov05_func_021101e8
-ov05_func_021101e8: @ 0x021101e8
+	thumb_func_start gti2FreeClosedConnections
+gti2FreeClosedConnections: @ 0x021101e8
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x10]
@@ -7644,7 +7644,7 @@ ov05_func_0211020c: @ 0x0211020c
 	bne .Lov05_0211022e
 	movs r1, #1
 	str r1, [r4, #0x18]
-	bl ov05_func_0210ea24
+	bl gt2CloseAllConnectionsHard
 	adds r0, r4, #0
 	bl gti2SocketErrorCallback
 	cmp r0, #0
@@ -7654,8 +7654,8 @@ ov05_func_0211020c: @ 0x0211020c
 .Lov05_0211022e:
 	pop {r4, pc}
 
-	thumb_func_start ov05_func_02110230
-ov05_func_02110230: @ 0x02110230
+	thumb_func_start gt2AddressToString
+gt2AddressToString: @ 0x02110230
 	push {r3, r4, r5, lr}
 	adds r5, r1, #0
 	adds r4, r2, #0
@@ -7887,8 +7887,8 @@ ov05_func_021103a4: @ 0x021103a4
 ov05_data_021103d0: @ 0x021103d0
 	.word ov05_data_02144348
 
-	thumb_func_start ov05_func_021103d4
-ov05_func_021103d4: @ 0x021103d4
+	thumb_func_start FindNegotiatorForCookie
+FindNegotiatorForCookie: @ 0x021103d4
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, ov05_data_02110410 @ =0x02147a74
@@ -7942,8 +7942,8 @@ ov05_func_02110414: @ 0x02110414
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02110434
-ov05_func_02110434: @ 0x02110434
+	thumb_func_start AddNegotiator
+AddNegotiator: @ 0x02110434
 	push {r3, lr}
 	sub sp, #0x40
 	movs r0, #0
@@ -7988,8 +7988,8 @@ ov05_data_02110488: @ 0x02110488
 ov05_data_0211048c: @ 0x0211048c
 	.word ov05_func_02110414
 
-	thumb_func_start ov05_func_02110490
-ov05_func_02110490: @ 0x02110490
+	thumb_func_start RemoveNegotiator
+RemoveNegotiator: @ 0x02110490
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, ov05_data_021104cc @ =0x02147a74
@@ -8022,8 +8022,8 @@ ov05_func_02110490: @ 0x02110490
 ov05_data_021104cc: @ 0x021104cc
 	.word 0x02147a74
 
-	thumb_func_start ov05_func_021104d0
-ov05_func_021104d0: @ 0x021104d0
+	thumb_func_start NNFreeNegotiateList
+NNFreeNegotiateList: @ 0x021104d0
 	push {r3, lr}
 	ldr r0, ov05_data_021104e8 @ =0x02147a74
 	ldr r0, [r0, #0x10]
@@ -8039,8 +8039,8 @@ ov05_func_021104d0: @ 0x021104d0
 ov05_data_021104e8: @ 0x021104e8
 	.word 0x02147a74
 
-	thumb_func_start ov05_func_021104ec
-ov05_func_021104ec: @ 0x021104ec
+	thumb_func_start CheckMagic
+CheckMagic: @ 0x021104ec
 	push {r3, lr}
 	ldr r1, ov05_data_02110504 @ =0x0214434c
 	movs r2, #6
@@ -8056,8 +8056,8 @@ ov05_func_021104ec: @ 0x021104ec
 ov05_data_02110504: @ 0x02110504
 	.word ov05_data_0214434c
 
-	thumb_func_start ov05_func_02110508
-ov05_func_02110508: @ 0x02110508
+	thumb_func_start send_packet
+send_packet: @ 0x02110508
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	movs r5, #2
@@ -8080,15 +8080,15 @@ ov05_func_02110508: @ 0x02110508
 	adds r1, r3, #0
 	ldr r2, [sp, #0x20]
 	movs r3, #0
-	bl ov05_func_0210563c
+	bl gsiSendTo
 	add sp, #0x10
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start ov05_func_0211053c
-ov05_func_0211053c: @ 0x0211053c
+	thumb_func_start GetLocalIP
+GetLocalIP: @ 0x0211053c
 	push {r3, r4, r5, r6, r7, lr}
 	movs r6, #0
-	bl ov05_func_0210546c
+	bl getlocalhost
 	adds r4, r0, #0
 	bne .Lov05_0211054c
 	adds r0, r6, #0
@@ -8105,7 +8105,7 @@ ov05_func_0211053c: @ 0x0211053c
 	cmp r1, r7
 	beq .Lov05_0211056c
 	adds r6, r1, #0
-	bl ov05_func_021054c4
+	bl IsPrivateIP
 	cmp r0, #0
 	beq .Lov05_0211056c
 	adds r0, r6, #0
@@ -8119,15 +8119,15 @@ ov05_func_0211053c: @ 0x0211053c
 ov05_data_02110574: @ 0x02110574
 	.word 0x0100007f
 
-	thumb_func_start ov05_func_02110578
-ov05_func_02110578: @ 0x02110578
+	thumb_func_start GetLocalPort
+GetLocalPort: @ 0x02110578
 	push {lr}
 	sub sp, #0xc
 	movs r1, #8
 	str r1, [sp]
 	add r1, sp, #4
 	add r2, sp, #0
-	bl ov05_func_02105694
+	bl gsiGetSockName
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -8142,8 +8142,8 @@ ov05_func_02110578: @ 0x02110578
 	pop {pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_021105a0
-ov05_func_021105a0: @ 0x021105a0
+	thumb_func_start SendInitPackets
+SendInitPackets: @ 0x021105a0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x64
 	adds r5, r0, #0
@@ -8199,13 +8199,13 @@ ov05_func_021105a0: @ 0x021105a0
 	movs r3, #1
 .Lov05_0211060a:
 	strb r3, [r4, #0xe]
-	bl ov05_func_0211053c
+	bl GetLocalIP
 	adds r6, r0, #0
-	bl ov05_func_0211053c
+	bl GetLocalIP
 	adds r7, r0, #0
-	bl ov05_func_0211053c
+	bl GetLocalIP
 	str r0, [sp, #4]
-	bl ov05_func_0211053c
+	bl GetLocalIP
 	adds r1, r0, #0
 	movs r2, #0xff
 	lsls r2, r2, #0x18
@@ -8258,7 +8258,7 @@ ov05_func_021105a0: @ 0x021105a0
 	ldr r1, [r1, #0xc]
 	ldr r2, ov05_data_02110728 @ =0x00006cfd
 	adds r3, r4, #0
-	bl ov05_func_02110508
+	bl send_packet
 .Lov05_02110692:
 	ldr r0, [r5, #0x18]
 	cmp r0, #0
@@ -8271,7 +8271,7 @@ ov05_func_021105a0: @ 0x021105a0
 	ldr r1, [r1, #0xc]
 	ldr r2, ov05_data_02110728 @ =0x00006cfd
 	adds r3, r4, #0
-	bl ov05_func_02110508
+	bl send_packet
 .Lov05_021106ac:
 	ldrb r0, [r4, #0xe]
 	cmp r0, #0
@@ -8288,10 +8288,10 @@ ov05_func_021105a0: @ 0x021105a0
 .Lov05_021106c0:
 	ldr r0, [r5]
 .Lov05_021106c2:
-	bl ov05_func_02110578
+	bl GetLocalPort
 	str r0, [sp, #8]
 	adds r0, r7, #0
-	bl ov05_func_02110578
+	bl GetLocalPort
 	ldr r1, [sp, #8]
 	lsls r2, r0, #8
 	asrs r1, r1, #8
@@ -8318,7 +8318,7 @@ ov05_func_021105a0: @ 0x021105a0
 	ldr r1, [r1, #8]
 	ldr r2, ov05_data_02110728 @ =0x00006cfd
 	adds r3, r4, #0
-	bl ov05_func_02110508
+	bl send_packet
 .Lov05_02110706:
 	bl current_time
 	movs r1, #0x7d
@@ -8339,8 +8339,8 @@ ov05_data_02110724: @ 0x02110724
 ov05_data_02110728: @ 0x02110728
 	.word 0x00006cfd
 
-	thumb_func_start ov05_func_0211072c
-ov05_func_0211072c: @ 0x0211072c
+	thumb_func_start SendPingPacket
+SendPingPacket: @ 0x0211072c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -8420,7 +8420,7 @@ ov05_func_0211072c: @ 0x0211072c
 	ldrh r2, [r4, #0x30]
 	ldr r1, [r4, #0x2c]
 	add r3, sp, #4
-	bl ov05_func_02110508
+	bl send_packet
 	bl current_time
 	movs r1, #0xaf
 	lsls r1, r1, #2
@@ -8442,8 +8442,8 @@ ov05_func_0211072c: @ 0x0211072c
 ov05_data_021107ec: @ 0x021107ec
 	.word ov05_data_0214434c
 
-	thumb_func_start ov05_func_021107f0
-ov05_func_021107f0: @ 0x021107f0
+	thumb_func_start NameToIp
+NameToIp: @ 0x021107f0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl gsiGetHostByName
@@ -8479,7 +8479,7 @@ ov05_func_02110818: @ 0x02110818
 	bl snprintf
 	add r0, sp, #4
 .Lov05_02110830:
-	bl ov05_func_021107f0
+	bl NameToIp
 	add sp, #0x84
 	pop {pc}
 ov05_data_02110838: @ 0x02110838
@@ -8530,8 +8530,8 @@ ov05_data_02110884: @ 0x02110884
 ov05_data_02110888: @ 0x02110888
 	.word ov05_data_02144378
 
-	thumb_func_start ov05_func_0211088c
-ov05_func_0211088c: @ 0x0211088c
+	thumb_func_start NNBeginNegotiation
+NNBeginNegotiation: @ 0x0211088c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, ov05_data_0211090c @ =0x021474e0
@@ -8550,7 +8550,7 @@ ov05_func_0211088c: @ 0x0211088c
 	movs r0, #3
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov05_021108ae:
-	bl ov05_func_02110434
+	bl AddNegotiator
 	adds r4, r0, #0
 	bne .Lov05_021108ba
 	movs r0, #1
@@ -8586,22 +8586,22 @@ ov05_func_0211088c: @ 0x0211088c
 	cmp r1, r0
 	bne .Lov05_02110900
 	adds r0, r4, #0
-	bl ov05_func_02110490
+	bl RemoveNegotiator
 	movs r0, #2
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov05_02110900:
 	adds r0, r4, #0
-	bl ov05_func_021105a0
+	bl SendInitPackets
 	movs r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 ov05_data_0211090c: @ 0x0211090c
 	.word 0x021474e0
 
-	thumb_func_start ov05_func_02110910
-ov05_func_02110910: @ 0x02110910
+	thumb_func_start NNCancel
+NNCancel: @ 0x02110910
 	push {r4, lr}
-	bl ov05_func_021103d4
+	bl FindNegotiatorForCookie
 	adds r4, r0, #0
 	beq .Lov05_02110932
 	movs r1, #0
@@ -8619,8 +8619,8 @@ ov05_func_02110910: @ 0x02110910
 .Lov05_02110932:
 	pop {r4, pc}
 
-	thumb_func_start ov05_func_02110934
-ov05_func_02110934: @ 0x02110934
+	thumb_func_start NNThink
+NNThink: @ 0x02110934
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	movs r2, #8
@@ -8629,7 +8629,7 @@ ov05_func_02110934: @ 0x02110934
 	ldr r1, [r5, #0x10]
 	cmp r1, #4
 	bne .Lov05_0211094c
-	bl ov05_func_02110490
+	bl RemoveNegotiator
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 .Lov05_0211094c:
@@ -8641,7 +8641,7 @@ ov05_func_02110934: @ 0x02110934
 	add r4, sp, #0x14
 	add r7, sp, #0x10
 .Lov05_0211095a:
-	bl ov05_func_02105434
+	bl CanReceiveOnSocket
 	cmp r0, #0
 	beq .Lov05_02110996
 	str r4, [sp]
@@ -8651,7 +8651,7 @@ ov05_func_02110934: @ 0x02110934
 	adds r1, r6, #0
 	lsls r2, r2, #8
 	movs r3, #0
-	bl ov05_func_02105608
+	bl gsiRecvFrom
 	adds r1, r0, #0
 	movs r0, #0
 	mvns r0, r0
@@ -8690,7 +8690,7 @@ ov05_func_02110934: @ 0x02110934
 	movs r2, #0
 	blx r4
 	ldr r0, [r5, #8]
-	bl ov05_func_02110910
+	bl NNCancel
 	b .Lov05_021109de
 .Lov05_021109c6:
 	adds r0, r1, #1
@@ -8699,11 +8699,11 @@ ov05_func_02110934: @ 0x02110934
 	cmp r0, #0
 	bne .Lov05_021109d8
 	adds r0, r5, #0
-	bl ov05_func_021105a0
+	bl SendInitPackets
 	b .Lov05_021109de
 .Lov05_021109d8:
 	adds r0, r5, #0
-	bl ov05_func_0211072c
+	bl SendPingPacket
 .Lov05_021109de:
 	ldr r0, [r5, #0x10]
 	cmp r0, #3
@@ -8743,7 +8743,7 @@ ov05_func_02110934: @ 0x02110934
 	str r0, [r5]
 .Lov05_02110a28:
 	ldr r0, [r5, #8]
-	bl ov05_func_02110910
+	bl NNCancel
 .Lov05_02110a2e:
 	ldr r0, [r5, #0x10]
 	cmp r0, #1
@@ -8759,7 +8759,7 @@ ov05_func_02110934: @ 0x02110934
 	movs r2, #0
 	blx r4
 	ldr r0, [r5, #8]
-	bl ov05_func_02110910
+	bl NNCancel
 .Lov05_02110a50:
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}

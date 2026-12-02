@@ -2885,7 +2885,7 @@ ov05_func_02117618: @ 0x02117618
 	str r0, [sp, #8]
 	ldr r0, ov05_data_02117658 @ =0x000001e6
 	strh r0, [r1, #2]
-	bl func_02060760
+	bl SOCL_GetHostID
 	add r1, sp, #0xc
 	bl func_02060ae0
 	str r4, [sp]
@@ -6052,7 +6052,7 @@ ov05_func_021191e0: @ 0x021191e0
 	ldr r0, ov05_data_02119250 @ =0x04000208
 	ldrh r5, [r0]
 	strh r4, [r0]
-	bl func_0207b050
+	bl WM_GetAllowedChannel
 	ldr r1, ov05_data_02119254 @ =0x00008000
 	cmp r0, r1
 	beq .Lov05_021191fc

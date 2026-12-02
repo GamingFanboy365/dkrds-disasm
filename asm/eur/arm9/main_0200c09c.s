@@ -41,7 +41,7 @@ func_0200c09c: @ 0x0200c09c
 	strh r2, [r0, #0xc]
 	ldr r1, [r1, #0x28]
 	strh r1, [r0, #0x32]
-	bl func_0207c7c8
+	bl WM_GetDispersionBeaconPeriod
 	ldr r2, data_0200c194 @ =0x020a4f20
 	ldr r1, data_0200c198 @ =0x020a5a20
 	strh r0, [r2, #0x18]
@@ -104,7 +104,7 @@ func_0200c09c: @ 0x0200c09c
 	ldr r1, data_0200c1b0 @ =0x020a3be0
 	ldr r3, data_0200c1b4 @ =0x020a39e0
 	adds r2, #0x40
-	bl func_0207cfb4
+	bl WM_StartMP
 	ldr r1, data_0200c198 @ =0x020a5a20
 	cmp r0, #2
 	str r0, [r1, #0x4c]
@@ -144,7 +144,7 @@ data_0200c1b4: @ 0x0200c1b4
 	thumb_func_start func_0200c1b8
 func_0200c1b8: @ 0x0200c1b8
 	push {r3, r4, r5, lr}
-	bl func_0207c74c
+	bl WM_GetAllowedChannel
 	movs r1, #2
 	lsls r1, r1, #0xe
 	cmp r0, r1
@@ -473,7 +473,7 @@ func_0200c3c8: @ 0x0200c3c8
 	strh r1, [r0, #0xc]
 	strh r1, [r0, #0xa]
 	strh r1, [r0, #8]
-	bl func_0207c74c
+	bl WM_GetAllowedChannel
 	ldr r2, data_0200c4bc @ =0x020a5920
 	movs r1, #0
 	str r0, [r2, #0x34]
@@ -824,7 +824,7 @@ func_0200c644: @ 0x0200c644
 	ldr r1, data_0200c700 @ =0x020a3be0
 	ldr r3, data_0200c704 @ =0x020a39e0
 	lsls r2, r2, #6
-	bl func_0207cfb4
+	bl WM_StartMP
 	ldr r1, data_0200c6f8 @ =0x020a5a20
 	cmp r0, #2
 	str r0, [r1, #0x4c]

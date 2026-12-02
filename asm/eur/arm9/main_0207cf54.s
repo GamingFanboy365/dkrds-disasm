@@ -51,8 +51,8 @@ func_0207cf54: @ 0x0207cf54
 data_0207cfb0: @ 0x0207cfb0
 	.word 0x00001e03
 
-	thumb_func_start func_0207cfb4
-func_0207cfb4: @ 0x0207cfb4
+	thumb_func_start WM_StartMP
+WM_StartMP: @ 0x0207cfb4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	adds r5, r0, #0
@@ -426,8 +426,8 @@ WM_EndDCF: @ 0x0207d25c
 .L0207d29e:
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0207d2a0
-func_0207d2a0: @ 0x0207d2a0
+	thumb_func_start WM_StartDataSharing
+WM_StartDataSharing: @ 0x0207d2a0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -666,8 +666,8 @@ data_0207d460: @ 0x0207d460
 data_0207d464: @ 0x0207d464
 	.word func_0207d83c
 
-	thumb_func_start func_0207d468
-func_0207d468: @ 0x0207d468
+	thumb_func_start WM_EndDataSharing
+WM_EndDataSharing: @ 0x0207d468
 	push {r4, lr}
 	adds r4, r0, #0
 	bne .L0207d472
@@ -696,8 +696,8 @@ func_0207d468: @ 0x0207d468
 data_0207d498: @ 0x0207d498
 	.word 0x0000080e
 
-	thumb_func_start func_0207d49c
-func_0207d49c: @ 0x0207d49c
+	thumb_func_start WM_StepDataSharing
+WM_StepDataSharing: @ 0x0207d49c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r5, r0, #0
@@ -1520,24 +1520,24 @@ func_0207daa0: @ 0x0207daa0
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207dac0
-func_0207dac0: @ 0x0207dac0
+	thumb_func_start WM_StartKeySharing
+WM_StartKeySharing: @ 0x0207dac0
 	push {r3, lr}
 	movs r2, #1
 	str r2, [sp]
 	ldr r2, data_0207dad0 @ =0x0000ffff
 	movs r3, #2
-	bl func_0207d2a0
+	bl WM_StartDataSharing
 	pop {r3, pc}
 data_0207dad0: @ 0x0207dad0
 	.word 0x0000ffff
 
-	thumb_func_start func_0207dad4
-func_0207dad4: @ 0x0207dad4
+	thumb_func_start WM_EndKeySharing
+WM_EndKeySharing: @ 0x0207dad4
 	ldr r3, data_0207dad8 @ =0x0207d469
 	bx r3
 data_0207dad8: @ 0x0207dad8
-	.word func_0207d468
+	.word WM_EndDataSharing
 
 	thumb_func_start WM_SetWEPKey
 WM_SetWEPKey: @ 0x0207dadc
@@ -5696,7 +5696,7 @@ data_0207f994: @ 0x0207f994
 func_0207f998: @ 0x0207f998
 	push {r3, r4, r5, r6, r7, lr}
 	str r0, [sp]
-	bl func_0207c74c
+	bl WM_GetAllowedChannel
 	adds r4, r0, #0
 	bne .L0207f9a8
 	movs r0, #0

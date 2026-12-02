@@ -191,7 +191,7 @@ ov05_func_0213137c: @ 0x0213137c
 	ldr r1, ov05_data_02131478 @ =0x00000705
 	adds r0, r5, #0
 	adds r2, #2
-	bl ov05_func_02105b28
+	bl gpSetInfos
 	bl ov05_func_02130f88
 	cmp r0, #0
 	bne .Lov05_02131470
@@ -206,13 +206,13 @@ ov05_func_0213137c: @ 0x0213137c
 	str r2, [sp, #4]
 	ldr r1, [r4, #4]
 	adds r0, r5, #0
-	bl ov05_func_02105a94
+	bl gpGetInfo
 	bl ov05_func_02130f88
 	add sp, #0x48
 	cmp r0, #0
 	pop {r3, r4, r5, pc}
 .Lov05_021313e2:
-	bl ov05_func_021059fc
+	bl gpDisconnect
 	ldr r0, ov05_data_02131480 @ =0x0213107d
 	movs r1, #0
 	bl ov05_func_021310f8
@@ -252,7 +252,7 @@ ov05_func_0213137c: @ 0x0213137c
 	adds r1, #0x3c
 	bl func_02060048
 	adds r0, r5, #0
-	bl ov05_func_021059fc
+	bl gpDisconnect
 	ldr r3, ov05_data_02131474 @ =0x0214a684
 	movs r1, #0x52
 	ldr r2, [r3, #4]
@@ -273,7 +273,7 @@ ov05_func_0213137c: @ 0x0213137c
 	ldr r1, [r4, #4]
 	adds r0, r5, #0
 	adds r3, r2, #0
-	bl ov05_func_02105a94
+	bl gpGetInfo
 	bl ov05_func_02130f88
 	cmp r0, #0
 .Lov05_02131470:
@@ -565,14 +565,14 @@ ov05_func_02131648: @ 0x02131648
 	adds r1, r4, #0
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	bl ov05_func_02105e9c
+	bl gpIsBuddy
 	cmp r0, #0
 	beq .Lov05_02131696
 	ldr r0, ov05_data_021316a4 @ =0x0214a690
 	adds r1, r4, #0
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	bl ov05_func_02105ed4
+	bl gpDeleteBuddy
 .Lov05_02131696:
 	adds r0, r5, #0
 	movs r1, #0
@@ -672,7 +672,7 @@ ov05_func_02131738: @ 0x02131738
 	ldr r0, [r0, #0x18]
 	cmp r0, #0
 	beq .Lov05_021317c6
-	blx CTRDGi_IsTaskAvailable
+	blx DWCi_IsError
 	cmp r0, #0
 	bne .Lov05_021317c6
 	bl ov05_func_02132208
@@ -795,7 +795,7 @@ ov05_func_02131824: @ 0x02131824
 	beq .Lov05_02131854
 	cmp r4, #0
 	beq .Lov05_02131854
-	blx ov05_func_0212f5ec
+	blx DWCi_SetError
 	ldr r0, ov05_data_02131858 @ =0x0214a690
 	ldr r3, [r0]
 	ldr r0, [r3]
@@ -831,7 +831,7 @@ ov05_func_0213185c: @ 0x0213185c
 	str r2, [sp, #4]
 	ldr r1, [r1]
 	adds r3, r2, #0
-	bl ov05_func_02105a94
+	bl gpGetInfo
 .Lov05_0213187a:
 	add sp, #8
 	pop {r3, pc}
@@ -859,7 +859,7 @@ DWCi_SendFriendAuthMessage: @ 0x02131888
 	ldr r1, [r4]
 	adds r0, r5, #0
 	adds r3, r2, #0
-	bl ov05_func_02105a94
+	bl gpGetInfo
 	add sp, #8
 	movs r0, #1
 	pop {r3, r4, r5, pc}
@@ -1070,7 +1070,7 @@ ov05_func_021319b8: @ 0x021319b8
 	adds r2, r4, #0
 	ldr r0, [r0, #4]
 	adds r3, r6, #0
-	bl ov05_func_02105f14
+	bl gpSetStatus
 	pop {r4, r5, r6, pc}
 ov05_data_02131a20: @ 0x02131a20
 	.word 0x0214a690
@@ -1158,7 +1158,7 @@ ov05_func_02131a80: @ 0x02131a80
 	ldr r0, ov05_data_02131ad4 @ =0x0214a690
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	bl ov05_func_021058f4
+	bl gpProcess
 	adds r4, r0, #0
 	bl OS_GetTick
 	ldr r2, ov05_data_02131ad4 @ =0x0214a690
@@ -1206,7 +1206,7 @@ ov05_func_02131af8: @ 0x02131af8
 	bne .Lov05_02131ba8
 	ldr r0, [r1, #4]
 	add r1, sp, #0x1c
-	bl ov05_func_02105d48
+	bl gpGetNumBuddies
 	bl ov05_func_02131e78
 	movs r0, #0
 	str r0, [sp, #0x18]
@@ -1258,7 +1258,7 @@ ov05_func_02131af8: @ 0x02131af8
 	ldr r1, [sp, #0x38]
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	bl ov05_func_02105ed4
+	bl gpDeleteBuddy
 	bl ov05_func_02131e78
 	ldr r0, [sp, #0x1c]
 	subs3 r0, r0, 1
@@ -1299,7 +1299,7 @@ ov05_func_02131af8: @ 0x02131af8
 	adds r1, r4, #0
 	ldr r0, [r0, #4]
 	add r2, sp, #0x18
-	bl ov05_func_02105e50
+	bl gpGetBuddyIndex
 	bl ov05_func_02131e78
 	movs r0, #0
 	ldr r1, [sp, #0x18]
@@ -1345,7 +1345,7 @@ ov05_func_02131af8: @ 0x02131af8
 	str r0, [sp, #0x14]
 	ldr r0, [r2, #4]
 	adds r2, r1, #0
-	bl ov05_func_02105a20
+	bl gpProfileSearch
 	ldr r0, ov05_data_02131c64 @ =0x0214a690
 	add sp, #0x1fc
 	ldr r0, [r0]
@@ -1578,7 +1578,7 @@ ov05_func_02131de0: @ 0x02131de0
 	ldr r2, ov05_data_02131e00 @ =0x02145fd0
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	bl ov05_func_02105b64
+	bl gpSendBuddyRequest
 	adds r4, r0, #0
 	bl ov05_func_02131e78
 	adds r0, r4, #0
@@ -1618,7 +1618,7 @@ ov05_func_02131e04: @ 0x02131e04
 	ldr r0, [r0]
 	add r2, sp, #0
 	ldr r0, [r0, #4]
-	bl ov05_func_02105e50
+	bl gpGetBuddyIndex
 	cmp r0, #0
 	beq .Lov05_02131e48
 	movs r0, #0
@@ -1777,7 +1777,7 @@ ov05_func_02131ecc: @ 0x02131ecc
 	ldr r0, [sp]
 	ldr r1, [r1, r4]
 	add r2, sp, #8
-	bl ov05_func_02105e50
+	bl gpGetBuddyIndex
 	bl ov05_func_02131e78
 	movs r0, #0
 	ldr r1, [sp, #8]
@@ -1920,7 +1920,7 @@ ov05_func_02132024: @ 0x02132024
 	bne .Lov05_021320cc
 	ldr r0, [sp]
 	ldr r1, [r5, #4]
-	bl ov05_func_02105c8c
+	bl gpAuthBuddyRequest
 	ldr r0, [r6]
 	ldr r1, [r5, #4]
 	ldr r0, [r0, #0x18]
@@ -1953,7 +1953,7 @@ ov05_func_02132024: @ 0x02132024
 	bne .Lov05_021320cc
 	ldr r0, [sp]
 	adds r1, r7, #0
-	bl ov05_func_02105c8c
+	bl gpAuthBuddyRequest
 	movs r0, #1
 	str r0, [sp, #4]
 .Lov05_021320cc:
@@ -1977,7 +1977,7 @@ ov05_func_02132024: @ 0x02132024
 .Lov05_021320ee:
 	ldr r0, [sp]
 	ldr r1, [r5, #4]
-	bl ov05_func_02105cc8
+	bl gpDenyBuddyRequest
 .Lov05_021320f6:
 	add sp, #0x28
 	pop {r3, r4, r5, r6, r7, pc}
@@ -2134,7 +2134,7 @@ ov05_func_02132214: @ 0x02132214
 	ldr r0, [r0, r1]
 	cmp r0, #0
 	beq .Lov05_02132234
-	blx CTRDGi_IsTaskAvailable
+	blx DWCi_IsError
 	cmp r0, #0
 	beq .Lov05_02132238
 .Lov05_02132234:
@@ -2172,7 +2172,7 @@ ov05_func_02132254: @ 0x02132254
 	thumb_func_start ov05_func_0213226c
 ov05_func_0213226c: @ 0x0213226c
 	push {r3, lr}
-	blx CTRDGi_IsTaskAvailable
+	blx DWCi_IsError
 	cmp r0, #0
 	beq .Lov05_0213227a
 	movs r0, #0
@@ -2199,8 +2199,8 @@ ov05_func_0213226c: @ 0x0213226c
 ov05_data_021322a0: @ 0x021322a0
 	.word 0x000001a9
 
-	thumb_func_start ov05_func_021322a4
-ov05_func_021322a4: @ 0x021322a4
+	thumb_func_start DWC_AddMatchKeyInt
+DWC_AddMatchKeyInt: @ 0x021322a4
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r1, #0
 	adds r5, r0, #0
@@ -2283,7 +2283,7 @@ ov05_func_021322a4: @ 0x021322a4
 	str r7, [r0, r4]
 	ldr r1, [r1, r4]
 	adds r0, r5, #0
-	bl ov05_func_02111ddc
+	bl qr2_register_key
 	adds r0, r5, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -2300,8 +2300,8 @@ ov05_data_02132364: @ 0x02132364
 ov05_data_02132368: @ 0x02132368
 	.word 0x0214a6b0
 
-	thumb_func_start ov05_func_0213236c
-ov05_func_0213236c: @ 0x0213236c
+	thumb_func_start DWC_AddMatchKeyString
+DWC_AddMatchKeyString: @ 0x0213236c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r1, #0
 	adds r5, r0, #0
@@ -2385,7 +2385,7 @@ ov05_func_0213236c: @ 0x0213236c
 	str r7, [r0, r4]
 	ldr r1, [r1, r4]
 	adds r0, r5, #0
-	bl ov05_func_02111ddc
+	bl qr2_register_key
 	adds r0, r5, #0
 	pop {r3, r4, r5, r6, r7, pc}
 ov05_data_0213241c: @ 0x0213241c
@@ -2401,8 +2401,8 @@ ov05_data_0213242c: @ 0x0213242c
 ov05_data_02132430: @ 0x02132430
 	.word 0x0214a6b0
 
-	thumb_func_start ov05_func_02132434
-ov05_func_02132434: @ 0x02132434
+	thumb_func_start DWC_GetMatchIntValue
+DWC_GetMatchIntValue: @ 0x02132434
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -2410,7 +2410,7 @@ ov05_func_02132434: @ 0x02132434
 	bl ov05_func_021383bc
 	cmp r0, #0
 	beq .Lov05_0213244c
-	blx CTRDGi_IsTaskAvailable
+	blx DWCi_IsError
 	cmp r0, #0
 	beq .Lov05_02132450
 .Lov05_0213244c:
@@ -2432,8 +2432,8 @@ ov05_func_02132434: @ 0x02132434
 	adds r0, r4, #0
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start ov05_func_02132470
-ov05_func_02132470: @ 0x02132470
+	thumb_func_start DWC_SetMatchingOption
+DWC_SetMatchingOption: @ 0x02132470
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -2760,7 +2760,7 @@ ov05_func_021326a0: @ 0x021326a0
 	str r0, [sp, #0x24]
 	ldr r3, [r6, r3]
 	adds r0, r4, #0
-	bl QR2_ResolveMasterServer
+	bl qr2_init_socketA
 	adds r4, r0, #0
 	beq .Lov05_02132748
 	cmp r4, #3
@@ -2798,7 +2798,7 @@ ov05_func_021326a0: @ 0x021326a0
 	bl ov05_func_02110ec4
 	bl ov05_func_021383bc
 	ldr r0, [r0, #0x10]
-	bl ov05_func_0211103c
+	bl qr2_send_statechanged
 	adds r0, r4, #0
 	add sp, #0x2c
 	pop {r4, r5, r6, r7, pc}
@@ -3359,7 +3359,7 @@ ov05_func_02132c50: @ 0x02132c50
 	push {r4, lr}
 	adds r4, r0, #0
 	beq .Lov05_02132ccc
-	bl ov05_func_02110eec
+	bl qr2_think
 	adds r4, #0xb4
 	ldr r0, [r4]
 	cmp r0, #0
@@ -3401,7 +3401,7 @@ ov05_func_02132c50: @ 0x02132c50
 .Lov05_02132ca8:
 	bl ov05_func_021383bc
 	ldr r0, [r0, #0x10]
-	bl ov05_func_0211103c
+	bl qr2_send_statechanged
 	pop {r4, pc}
 .Lov05_02132cb4:
 	bl ov05_func_021383bc
@@ -3412,7 +3412,7 @@ ov05_func_02132c50: @ 0x02132c50
 	bne .Lov05_02132ccc
 	bl ov05_func_021383bc
 	ldr r0, [r0, #0x10]
-	bl ov05_func_0211103c
+	bl qr2_send_statechanged
 .Lov05_02132ccc:
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -3425,7 +3425,7 @@ ov05_func_02132cd0: @ 0x02132cd0
 	bl ov05_func_021383bc
 	cmp r0, #0
 	beq .Lov05_02132d26
-	blx CTRDGi_IsTaskAvailable
+	blx DWCi_IsError
 	cmp r0, #0
 	bne .Lov05_02132d26
 	cmp r4, #0
@@ -3436,7 +3436,7 @@ ov05_func_02132cd0: @ 0x02132cd0
 	beq .Lov05_02132cfe
 	bl ov05_func_021383bc
 	ldr r0, [r0, #0x10]
-	bl ov05_func_02110eec
+	bl qr2_think
 .Lov05_02132cfe:
 	bl ov05_func_021383bc
 	ldr r0, [r0, #4]
@@ -3445,7 +3445,7 @@ ov05_func_02132cd0: @ 0x02132cd0
 	bl ov05_func_021383bc
 	ldr r0, [r0, #4]
 	ldr r0, [r0]
-	bl ov05_func_0210e890
+	bl gt2Think
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov05_02132d18:
@@ -4167,7 +4167,7 @@ ov05_data_021330e0: @ 0x021330e0
 	bl ov05_func_021383bc
 	ldr r0, [r0, #4]
 	ldr r0, [r0]
-	bl ov05_func_0210e890
+	bl gt2Think
 .Lov05_0213335e:
 	bl ov05_func_021383bc
 	movs r1, #0x1a
@@ -4321,7 +4321,7 @@ ov05_func_02133440: @ 0x02133440
 	ldr r2, [sp, #0x18]
 	adds r1, r4, #0
 	add r3, sp, #0
-	bl ov05_func_021119c8
+	bl qr2_parse_queryA
 	b .Lov05_021334d4
 .Lov05_021334aa:
 	ldr r1, ov05_data_021334dc @ =0x0214434c
@@ -4379,7 +4379,7 @@ ov05_func_021334e0: @ 0x021334e0
 	ldr r1, ov05_data_02133688 @ =0x02145ff8
 	adds r0, r5, #0
 	mvns r2, r2
-	bl ov05_func_0210e8c0
+	bl gt2Reject
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 .Lov05_0213351c:
@@ -4391,7 +4391,7 @@ ov05_func_021334e0: @ 0x021334e0
 	bne .Lov05_0213353e
 	ldr r1, ov05_data_0213368c @ =0x02146004
 	adds r0, r5, #0
-	bl ov05_func_0210e8c0
+	bl gt2Reject
 	ldr r1, ov05_data_02133690 @ =0xfffeabc4
 	movs r0, #6
 	bl ov05_func_021338cc
@@ -4468,7 +4468,7 @@ ov05_func_021334e0: @ 0x021334e0
 	ldr r1, ov05_data_02133694 @ =0x02146010
 	adds r0, r5, #0
 	mvns r2, r2
-	bl ov05_func_0210e8c0
+	bl gt2Reject
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 .Lov05_021335e4:
@@ -4483,7 +4483,7 @@ ov05_func_021334e0: @ 0x021334e0
 	adds r1, r0, #0
 	ldr r1, [r1, #8]
 	adds r0, r5, #0
-	bl ov05_func_0210e8b8
+	bl gt2Accept
 	cmp r0, #0
 	bne .Lov05_02133612
 	ldr r1, ov05_data_02133698 @ =0xfffec5e6
@@ -4643,7 +4643,7 @@ ov05_func_021336a0: @ 0x021336a0
 	adds r2, #0x80
 	ldrh r1, [r1, r2]
 	movs r2, #0
-	bl ov05_func_02110230
+	bl gt2AddressToString
 	adds r4, r0, #0
 	bl ov05_func_021383bc
 	movs r1, #0
@@ -4659,7 +4659,7 @@ ov05_func_021336a0: @ 0x021336a0
 	ldr r0, [r5, #4]
 	add r3, sp, #0x10
 	ldr r0, [r0]
-	bl ov05_func_0210e8c8
+	bl gt2Connect
 	cmp r0, #1
 	bne .Lov05_02133794
 	bl ov05_func_0213788c
@@ -4828,7 +4828,7 @@ ov05_func_021338cc: @ 0x021338cc
 	bl ov05_func_02136a5c
 	adds r0, r5, #0
 	adds r1, r4, #0
-	blx ov05_func_0212f5ec
+	blx DWCi_SetError
 	ldr r1, ov05_data_02133958 @ =0x02145fdc
 	movs r0, #1
 	movs r2, #0
@@ -4900,7 +4900,7 @@ ov05_func_02133960: @ 0x02133960
 	strb r1, [r0, #0x16]
 	bl ov05_func_021383bc
 	ldr r0, [r0, #0x10]
-	bl ov05_func_0211103c
+	bl qr2_send_statechanged
 .Lov05_02133986:
 	pop {r3, pc}
 
@@ -5123,7 +5123,7 @@ ov05_func_02133ad4: @ 0x02133ad4
 	movs r1, #0x67
 	lsls r1, r1, #2
 	ldr r0, [r0, r1]
-	bl ov05_func_02110910
+	bl NNCancel
 	bl ov05_func_021383bc
 	movs r1, #0x67
 	movs r2, #0
@@ -5148,7 +5148,7 @@ ov05_func_02133ad4: @ 0x02133ad4
 	bl ov05_func_021383bc
 	ldr r0, [r0, #4]
 	ldr r0, [r0]
-	bl ov05_func_0210ea24
+	bl gt2CloseAllConnectionsHard
 	b .Lov05_02133bf0
 .Lov05_02133b98:
 	bl ov05_func_021383bc
@@ -6061,19 +6061,19 @@ DWCi_Match_GetKeyName: @ 0x0213430c
 	strb r2, [r0, r1]
 	ldr r1, ov05_data_02134384 @ =0x02146030
 	movs r0, #0x32
-	bl ov05_func_02111ddc
+	bl qr2_register_key
 	ldr r1, ov05_data_02134388 @ =0x02146038
 	movs r0, #0x33
-	bl ov05_func_02111ddc
+	bl qr2_register_key
 	ldr r1, ov05_data_0213438c @ =0x02146044
 	movs r0, #0x34
-	bl ov05_func_02111ddc
+	bl qr2_register_key
 	ldr r1, ov05_data_02134390 @ =0x02146050
 	movs r0, #0x35
-	bl ov05_func_02111ddc
+	bl qr2_register_key
 	ldr r1, ov05_data_02134394 @ =0x0214605c
 	movs r0, #0x36
-	bl ov05_func_02111ddc
+	bl qr2_register_key
 	pop {r3, r4, r5, r6, r7, pc}
 ov05_data_02134378: @ 0x02134378
 	.word 0x00000464
@@ -6112,7 +6112,7 @@ ov05_func_02134398: @ 0x02134398
 	adds r0, #0xe4
 	str r1, [r0]
 .Lov05_021343c4:
-	bl ov05_func_021104d0
+	bl NNFreeNegotiateList
 	movs r0, #0
 	bl ov05_func_021383c8
 	ldr r0, ov05_data_021343f4 @ =0x0214a698
@@ -6396,7 +6396,7 @@ ov05_func_02134580: @ 0x02134580
 	movs r6, #1
 	b .Lov05_02134674
 .Lov05_0213460e:
-	bl func_020624f4
+	bl SOC_GetHostID
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	lsls r1, r0, #0x10
@@ -6461,7 +6461,7 @@ ov05_func_02134580: @ 0x02134580
 	str r7, [r0, r1]
 	b .Lov05_021346fa
 .Lov05_02134696:
-	bl func_020624f4
+	bl SOC_GetHostID
 	str r0, [sp, #0x10]
 	bl ov05_func_021383bc
 	ldr r0, [r0, #4]
@@ -6611,7 +6611,7 @@ ov05_func_021347d0: @ 0x021347d0
 	movs r1, #0
 	ldr r0, [r5, #4]
 	adds r2, r1, #0
-	bl ov05_func_02110230
+	bl gt2AddressToString
 	adds r4, #0xe4
 	adds r1, r0, #0
 	ldrh r2, [r5, #2]
@@ -6638,7 +6638,7 @@ ov05_func_021347d0: @ 0x021347d0
 	ldrb r2, [r5]
 	ldr r1, [r5, #8]
 	adds r3, r7, #0
-	bl ov05_func_0211088c
+	bl NNBeginNegotiation
 	cmp r0, #0
 	beq .Lov05_02134836
 	cmp r0, #3
@@ -6873,7 +6873,7 @@ ov05_func_02134994: @ 0x02134994
 	adds r4, r0, #0
 	adds r0, r6, #0
 	adds r2, r1, #0
-	bl ov05_func_02110230
+	bl gt2AddressToString
 	adds r1, r0, #0
 	add r0, sp, #4
 	ldrb r0, [r0, #9]
@@ -6939,7 +6939,7 @@ ov05_func_02134a38: @ 0x02134a38
 	ldr r1, [sp, #8]
 	adds r0, r7, #0
 	add r2, sp, #0xc
-	bl ov05_func_021060d8
+	bl gpSendBuddyMessage
 	add sp, #0x1fc
 	add sp, #0x10
 	pop {r4, r5, r6, r7, pc}
@@ -7565,7 +7565,7 @@ ov05_data_02134f50: @ 0x02134f50
 	bl ov05_func_021383bc
 	ldr r0, [r0, #4]
 	ldr r0, [r0]
-	bl ov05_func_0210ea24
+	bl gt2CloseAllConnectionsHard
 .Lov05_02134fde:
 	adds r0, r5, #0
 	bl ov05_func_02135e1c
@@ -7740,7 +7740,7 @@ ov05_data_02134f50: @ 0x02134f50
 	strb r4, [r1, r0]
 	bl ov05_func_021383bc
 	ldr r0, [r0, #0x10]
-	bl ov05_func_0211103c
+	bl qr2_send_statechanged
 	bl ov05_func_021383bc
 	ldr r1, ov05_data_02135424 @ =0x0000046c
 	ldr r0, [r0, r1]
@@ -7974,7 +7974,7 @@ ov05_data_02134f50: @ 0x02134f50
 	bl ov05_func_021383bc
 	ldr r0, [r0, #4]
 	ldr r0, [r0]
-	bl ov05_func_0210ea24
+	bl gt2CloseAllConnectionsHard
 	b ov05_func_021355e4
 .Lov05_02135374:
 	bl ov05_func_0213697c
@@ -8048,7 +8048,7 @@ ov05_data_02134f50: @ 0x02134f50
 	bl ov05_func_02137300
 	cmp r0, #0xff
 	beq .Lov05_02135410
-	bl ov05_func_02130470
+	bl DWC_CloseConnectionHard
 .Lov05_02135410:
 	adds3 r5, r5, 1
 	adds3 r4, r4, 4
@@ -8207,7 +8207,7 @@ ov05_data_0213542c: @ 0x0213542c
 	movs r1, #0x67
 	lsls r1, r1, #2
 	ldr r0, [r0, r1]
-	bl ov05_func_02110910
+	bl NNCancel
 	bl ov05_func_021383bc
 	movs r1, #0x67
 	movs r2, #0

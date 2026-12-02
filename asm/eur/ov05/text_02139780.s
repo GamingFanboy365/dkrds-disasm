@@ -8231,7 +8231,7 @@ ov05_func_0213d5ac: @ 0x0213d5ac
 ov05_func_0213d5d0: @ 0x0213d5d0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020624f4
+	bl SOC_GetHostID
 	cmp r0, #0
 	beq .Lov05_0213d5f6
 	adds r0, r4, #0

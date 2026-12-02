@@ -7507,8 +7507,8 @@ func_0207c6bc: @ 0x0207c6bc
 data_0207c748: @ 0x0207c748
 	.word 0x00000182
 
-	thumb_func_start func_0207c74c
-func_0207c74c: @ 0x0207c74c
+	thumb_func_start WM_GetAllowedChannel
+WM_GetAllowedChannel: @ 0x0207c74c
 	push {r3, lr}
 	bl func_0207c124
 	cmp r0, #0
@@ -7574,8 +7574,8 @@ func_0207c768: @ 0x0207c768
 data_0207c7c4: @ 0x0207c7c4
 	.word 0x00000182
 
-	thumb_func_start func_0207c7c8
-func_0207c7c8: @ 0x0207c7c8
+	thumb_func_start WM_GetDispersionBeaconPeriod
+WM_GetDispersionBeaconPeriod: @ 0x0207c7c8
 	push {r3, lr}
 	sub sp, #8
 	add r0, sp, #0

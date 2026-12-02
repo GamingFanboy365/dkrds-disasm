@@ -118,7 +118,7 @@
 	.thumb_set func_02009e04, 0x02009e05
 	.thumb_set func_02009e10, 0x02009e11
 	.thumb_set func_02009e1c, 0x02009e1d
-	.thumb_set WifiSession_BuildMatchFilter, 0x0200a041
+	.thumb_set WifiSession_StartMatching, 0x0200a041
 	.thumb_set func_0200a124, 0x0200a125
 	.thumb_set func_0200a138, 0x0200a139
 	.thumb_set func_0200a150, 0x0200a151

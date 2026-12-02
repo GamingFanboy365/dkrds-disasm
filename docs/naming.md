@@ -102,6 +102,12 @@ functions were identified from what they do:
   between named neighbours of the same file, with the expected size and
   calls, takes the name the SDK source has there (os_thread.c,
   os_spinLock.c, os_message.c, os_mutex.c, os_arena.c, os_alarm.c).
+  The GameSpy SDK in ov05 (gp, gt2, qr2, natneg, gstats buckets,
+  nonport/gsPlatformSocket) was named the same way: the assert strings
+  (`__FILE__`/`__FUNCTION__`) give anchors in each file, and the functions
+  between them follow the file's function order, checked against the
+  protocol keys each one sends or parses (`\addbuddy\`, `\npr\`,
+  `\rn\`, ...), the error strings it sets and what it calls.
 - **Constants**: `rand` (12345, 0x7FFF), `MATH_CountPopulation`
   (0x33333333 / 0x0F0F0F0F), RTC date conversions (365, 86400),
   `SOC_InetNtoA` ("%d.%d.%d.%d").

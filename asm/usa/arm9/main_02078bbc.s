@@ -5011,8 +5011,8 @@ func_0207afc0: @ 0x0207afc0
 data_0207b04c: @ 0x0207b04c
 	.word 0x00000182
 
-	thumb_func_start func_0207b050
-func_0207b050: @ 0x0207b050
+	thumb_func_start WM_GetAllowedChannel
+WM_GetAllowedChannel: @ 0x0207b050
 	push {r3, lr}
 	bl func_0207aa28
 	cmp r0, #0
@@ -5078,8 +5078,8 @@ func_0207b06c: @ 0x0207b06c
 data_0207b0c8: @ 0x0207b0c8
 	.word 0x00000182
 
-	thumb_func_start func_0207b0cc
-func_0207b0cc: @ 0x0207b0cc
+	thumb_func_start WM_GetDispersionBeaconPeriod
+WM_GetDispersionBeaconPeriod: @ 0x0207b0cc
 	push {r3, lr}
 	sub sp, #8
 	add r0, sp, #0
@@ -5575,8 +5575,8 @@ func_0207b430: @ 0x0207b430
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start WM_StartParent
-WM_StartParent: @ 0x0207b460
+	thumb_func_start WMi_StartParentEx
+WMi_StartParentEx: @ 0x0207b460
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -5605,14 +5605,14 @@ WM_StartParent: @ 0x0207b460
 .L0207b49a:
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0207b49c
-func_0207b49c: @ 0x0207b49c
+	thumb_func_start WM_StartParent
+WM_StartParent: @ 0x0207b49c
 	ldr r3, data_0207b4a4 @ =0x0207b461
 	movs r1, #1
 	bx r3
 	.byte 0xc0, 0x46
 data_0207b4a4: @ 0x0207b4a4
-	.word WM_StartParent
+	.word WMi_StartParentEx
 
 	thumb_func_start WM_EndParent
 WM_EndParent: @ 0x0207b4a8
@@ -6150,8 +6150,8 @@ func_0207b858: @ 0x0207b858
 data_0207b8b4: @ 0x0207b8b4
 	.word 0x00001e03
 
-	thumb_func_start func_0207b8b8
-func_0207b8b8: @ 0x0207b8b8
+	thumb_func_start WM_StartMP
+WM_StartMP: @ 0x0207b8b8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	adds r5, r0, #0
@@ -6525,8 +6525,8 @@ WM_EndDCF: @ 0x0207bb60
 .L0207bba2:
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0207bba4
-func_0207bba4: @ 0x0207bba4
+	thumb_func_start WM_StartDataSharing
+WM_StartDataSharing: @ 0x0207bba4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -6765,8 +6765,8 @@ data_0207bd64: @ 0x0207bd64
 data_0207bd68: @ 0x0207bd68
 	.word func_0207c140
 
-	thumb_func_start func_0207bd6c
-func_0207bd6c: @ 0x0207bd6c
+	thumb_func_start WM_EndDataSharing
+WM_EndDataSharing: @ 0x0207bd6c
 	push {r4, lr}
 	adds r4, r0, #0
 	bne .L0207bd76
@@ -6795,8 +6795,8 @@ func_0207bd6c: @ 0x0207bd6c
 data_0207bd9c: @ 0x0207bd9c
 	.word 0x0000080e
 
-	thumb_func_start func_0207bda0
-func_0207bda0: @ 0x0207bda0
+	thumb_func_start WM_StepDataSharing
+WM_StepDataSharing: @ 0x0207bda0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r5, r0, #0
@@ -7619,24 +7619,24 @@ func_0207c3a4: @ 0x0207c3a4
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207c3c4
-func_0207c3c4: @ 0x0207c3c4
+	thumb_func_start WM_StartKeySharing
+WM_StartKeySharing: @ 0x0207c3c4
 	push {r3, lr}
 	movs r2, #1
 	str r2, [sp]
 	ldr r2, data_0207c3d4 @ =0x0000ffff
 	movs r3, #2
-	bl func_0207bba4
+	bl WM_StartDataSharing
 	pop {r3, pc}
 data_0207c3d4: @ 0x0207c3d4
 	.word 0x0000ffff
 
-	thumb_func_start func_0207c3d8
-func_0207c3d8: @ 0x0207c3d8
+	thumb_func_start WM_EndKeySharing
+WM_EndKeySharing: @ 0x0207c3d8
 	ldr r3, data_0207c3dc @ =0x0207bd6d
 	bx r3
 data_0207c3dc: @ 0x0207c3dc
-	.word func_0207bd6c
+	.word WM_EndDataSharing
 
 	thumb_func_start WM_SetWEPKey
 WM_SetWEPKey: @ 0x0207c3e0
