@@ -145,8 +145,8 @@ Type `0x00` is a family of 2D formats:
 | sub-format | count | how it is recognised |
 |---|---|---|
 | palette | 364 | 32..512 bytes of BGR555 colours; many start with `0x7C1F` (magenta, the transparent key). Bit 15 is clear except in a few 256-colour palettes, where it is set in some entries (the hardware ignores it) |
-| sprite cells | 406 | starts `00 00 01 00`; frame/OAM-like entries with small signed x/y offsets (e.g. -8, -8) |
-| sprite animations | 187 | starts `00 00 01 01`; same structure with more frames |
+| sprite cells, 4bpp | 406 | starts `00 00 01 00`; see "Sprite cell sets" below |
+| sprite cells, 8bpp | 187 | starts `00 00 01 01`; the same format with 256-colour pixels (earlier taken for "sprite animations") |
 | metatile set | 124 | `u32 count`, then `count` x 32 bytes = 4x4 BG tile entries each (palette in bits 12-15, tile number below) |
 | tilemap | 86 | `u16 width, u16 height`, then `width*height` u16 entries -- **indices into a metatile set** (most are 8x6 = one 256x192 screen of 32-pixel blocks; also 48x48, 64x56, 92x99). In all 287 level uses, a metatile set loaded by the same level has enough entries |
 | track recording | 72 | always 1,276 bytes, three per course; `+0x00` track index (0-23: the 20 N64 tracks + 4 DK Island), `+0x04` 10, `+0x08` 0/1/2 (vehicle?), `+0x0C`/`+0x10` two values with the first always smaller, `+0x14` 3 (laps?), then a compact byte stream padded with zeros. Referenced in threes by the race scene definitions at `+0x1A`/`+0x1C`/`+0x1E` (Ancient Lake: `0x10C8`, `0x13BD`, `0x13BE`). Most likely built-in ghost/recorded runs (unconfirmed) |
@@ -208,6 +208,39 @@ header:
 
 The rest is not decoded; with no live use it matters only as unused
 content.
+
+### Sprite cell sets
+
+The 2D graphics drawn with hardware sprites (HUD, menus, title and
+logos, the Scratch and Win card...). Parser `sprite_cells()` in
+`tools/assets.py`; `tools/extract_assets.py` renders every cell.
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | u16 | 0 |
+| `+0x02` | u8 | 1 |
+| `+0x03` | u8 | colour depth: 0 = 4bpp (16 colours), 1 = 8bpp (256); `Sprite_SetAsset` sets sprite flag `0x20` for 1 |
+| `+0x04` | u32 | VRAM to reserve, in 32-byte units (the largest cell) |
+| `+0x08` | u32 | `0x0C` |
+| `+0x0C` | u16, u16 | cell count, ? |
+| `+0x10` | 8 bytes x count | per cell: `u16 data offset, u16 OBJ list offset, u16 OBJ count, u16 data size` (offsets from `+0x0C`) |
+
+OBJ entry (8 bytes): `s16 dx, s16 dy, u8 size in 32-byte units, u8 shape << 2
+| size` (the hardware OAM shape/size codes: square 8..64, wide 16x8..64x32,
+tall 8x16..32x64), `u16 0`. **Positions are deltas**: each OBJ is placed
+relative to the previous one, the first relative to the cell origin. The
+OBJs' pixel data follows one after another in the cell's data block,
+8x8 tiles in row-major order (1D mapping); colour 0 is transparent. Of
+4,570 OBJs, all but one have a size matching their shape at the set's
+colour depth.
+
+The palette is a separate asset: `SpriteList_Add(list, sprite, palette,
+screen)` takes its ID (with -1 the u16 at `+0x00` of the sprite data is
+used, and that is always 0), and `func_02014554` / `func_020145D8` load it
+into OBJ palette memory. 4bpp sets go with 32-byte (16-colour) palettes,
+8bpp sets with 512-byte ones. `tools/sprite_palettes.py` recovers the
+pairs that are constants in the code (64 in USA; the palette is usually
+the sprite ID plus 1 to 4, but not always the next palette asset).
 
 Type `0x18` (and the single `0x63`) -- **3D models** (confirmed from the
 model code: `Model_GetMeshes` etc. in `config/usa/names_arm9.txt`; parser

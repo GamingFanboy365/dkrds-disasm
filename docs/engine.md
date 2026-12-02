@@ -32,7 +32,7 @@ type has one registered handler (`LinkManager_SetHandler`).
 2D sprites are 0x44-byte nodes (vtable `0x02093A9C`, `Sprite_Ctor`) kept
 in linked lists (`SpriteList_Add`, `SpriteList_AddAt`). Each refers to a
 type-`0x00` asset (`Sprite_SetAsset`): byte 3 of the asset data tells a
-sprite-cell set (0) from a sprite animation (1, sets sprite flag `0x20`),
+4bpp sprite-cell set (0) from an 8bpp one (1, sets sprite flag `0x20`),
 matching the two subtypes in [`formats.md`](formats.md). `+0x28` selects
 the screen (1 = sub screen); character VRAM comes from pool 4 or 5
 (`VramPool_Alloc`). Flag changes (`Sprite_SetFlags` / `Sprite_ClearFlags`,

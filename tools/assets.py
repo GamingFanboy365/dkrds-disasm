@@ -287,6 +287,44 @@ def find_placement_sizes(arm9):
     return list(struct.unpack_from("<352h", arm9, i))
 
 
+OBJ_SIZES = {0: [(8, 8), (16, 16), (32, 32), (64, 64)],     # square
+             1: [(16, 8), (32, 8), (32, 16), (64, 32)],    # wide
+             2: [(8, 16), (8, 32), (16, 32), (32, 64)]}    # tall
+
+
+def sprite_cells(b):
+    """Parse a type-0x00 sprite cell set (starts 00 00 01 xx).
+
+    +0x03 u8 colour depth (0 = 4bpp, 1 = 8bpp; Sprite_SetAsset sets sprite
+    flag 0x20 for 1), +0x04 u32 VRAM size in 32-byte units (the largest
+    cell), +0x08 u32 0x0C; at +0x0C: u16 cell count, u16 ?, then per cell
+    {u16 data offset, u16 OBJ list offset, u16 OBJ count, u16 data size}
+    (offsets from +0x0C). OBJ: {s16 x, s16 y, u8 size in 32-byte units,
+    u8 shape << 2 | size code (the OAM attribute codes), u16 0}; x and y
+    are relative to the previous OBJ (the first to the cell origin). Each OBJ's
+    tiles follow the previous one's in the data, 1D-mapped (row-major
+    8x8 tiles).
+
+    Returns dict(bpp, cells=[{objs: [(x, y, w, h, data)], ...}]).
+    """
+    bpp = 8 if b[3] else 4
+    ncell = struct.unpack_from("<H", b, 0x0C)[0]
+    cells = []
+    for i in range(ncell):
+        doff, ooff, n, size = struct.unpack_from("<HHHH", b, 0x10 + 8 * i)
+        data = b[0x0C + doff:0x0C + doff + size]
+        objs, p, x, y = [], 0, 0, 0
+        for k in range(n):
+            dx, dy, units, code, _ = struct.unpack_from("<hhBBH", b, 0x0C + ooff + 8 * k)
+            x, y = x + dx, y + dy  # positions are deltas from the previous OBJ
+            w, h = OBJ_SIZES.get(code >> 2, OBJ_SIZES[0])[code & 3]
+            nb = w * h * bpp // 8
+            objs.append((x, y, w, h, data[p:p + nb]))
+            p += nb
+        cells.append({"objs": objs})
+    return {"bpp": bpp, "cells": cells}
+
+
 def parse_text(body):
     """Text table (assets 0x30A-0x30F): count, sorted IDs, offsets, UTF-16 strings."""
     n = struct.unpack_from("<I", body, 0)[0]
@@ -373,7 +411,7 @@ def classify(typ, body):
     if n >= 4 and body[:4] == b"\0\0\x01\0":
         return "sprite-cells"
     if n >= 4 and body[:4] == b"\0\0\x01\x01":
-        return "sprite-anim"
+        return "sprite-cells8"
     if n >= 0x20 and body[2:4] == b"\x14\0" and body[1] == 0 and 0 < body[0] < 16:
         return "cutscene-set"
     if n >= 4:

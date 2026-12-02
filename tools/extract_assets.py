@@ -28,6 +28,10 @@ Needs `make extract` first (reads build/<ver>/extract/). Writes to
                              at run time)
   sound/<bank>/<n>.wav       every sample of every wave archive
   sound/seq/<name>.sseq      music sequences (raw NitroSDK SSEQ)
+  sprites/<id>.png           2D sprite cell sets (HUD, menus, title), every cell
+                             side by side; <id>_<n>.png per cell; index.csv says
+                             which palette was used and whether it came from
+                             the code or is a guess
   files/                     the loose game files (2264/2265 as a PNG icon)
 
 Formats are described in docs/formats.md. Nothing extracted here is
@@ -62,6 +66,62 @@ def bgr555(c):
 
 def palette_rgb(data):
     return [bgr555(c) for c in struct.unpack_from(f"<{len(data) // 2}H", data)]
+
+
+def render_sprite_cell(objs, bpp, pal):
+    """One sprite cell as an RGBA image (colour 0 transparent, the first
+    OBJ on top) plus its origin (the cell's (0, 0) inside the image)."""
+    import numpy as np
+    if not objs:
+        return None, (0, 0)
+    x0 = min(o[0] for o in objs)
+    y0 = min(o[1] for o in objs)
+    W = max(o[0] + o[2] for o in objs) - x0
+    H = max(o[1] + o[3] for o in objs) - y0
+    lut = np.zeros((256, 4), dtype=np.uint8)
+    for i, c in enumerate(pal[:256]):
+        lut[i] = (*c, 255)
+    lut[0, 3] = 0
+    out = np.zeros((H, W, 4), dtype=np.uint8)
+    for x, y, w, h, d in reversed(objs):
+        raw = np.frombuffer(d, dtype=np.uint8)
+        if bpp == 4:
+            raw = np.stack([raw & 15, raw >> 4], axis=-1).reshape(-1)
+        need = w * h
+        if len(raw) < need:
+            raw = np.concatenate([raw, np.zeros(need - len(raw), dtype=np.uint8)])
+        tiles = raw[:need].reshape(h // 8, w // 8, 8, 8).transpose(0, 2, 1, 3).reshape(h, w)
+        rgba = lut[tiles]
+        sub = out[y - y0:y - y0 + h, x - x0:x - x0 + w]
+        m = rgba[..., 3] > 0
+        sub[m] = rgba[m]
+    return Image.fromarray(out, "RGBA"), (-x0, -y0)
+
+
+def sprite_palette_table(ver, a, kinds):
+    """sprite id -> (palette id, how): pairs from the code
+    (config/<ver>/sprite_palettes.txt, tools/sprite_palettes.py), else the
+    first palette after the sprite with the right size for its depth
+    (16 colours for 4bpp, 256 for 8bpp) -- a guess, right about half the
+    time when checked against the known pairs."""
+    known = {}
+    path = f"config/{ver}/sprite_palettes.txt"
+    if os.path.exists(path):
+        for ln in open(path):
+            if ln.strip() and not ln.startswith("#"):
+                s, p = ln.split()[:2]
+                known.setdefault(int(s, 16), int(p, 16))
+    pals = sorted((aid, len(body)) for aid, kind, body in kinds if kind == "palette")
+    out = {}
+    for aid, kind, body in kinds:
+        if kind not in ("sprite-cells", "sprite-cells8"):
+            continue
+        if aid in known:
+            out[aid] = (known[aid], "code")
+            continue
+        want = 512 if body[3] else 32
+        out[aid] = next(((p, "guess") for p, n in pals if p > aid and n == want), (None, "none"))
+    return out
 
 
 def decode_texture(t, pal):
@@ -703,7 +763,7 @@ def main():
     want = lambda k: only is None or k in only  # noqa: E731
     a = A.Assets(f"build/{ver}/extract/files/game/assets.bin")
     use = manifests(ver)
-    for sub in ("raw", "textures", "models", "worlds", "text", "placements", "palettes", "tiles", "previews"):
+    for sub in ("raw", "textures", "models", "worlds", "text", "placements", "palettes", "tiles", "previews", "sprites"):
         os.makedirs(os.path.join(out, sub), exist_ok=True)
     store = TexStore(os.path.join(out, "textures"))
     entries = []
@@ -720,6 +780,8 @@ def main():
                 pass
     clipcands = {}
     clipmap = pair_clips(entries, use, clipcands)
+    sprpal = sprite_palette_table(ver, a, [(e[0], e[2], e[3]) for e in entries])
+    sprite_rows = []
     counts = {}
     with open(os.path.join(out, "index.csv"), "w", newline="") as fcsv:
         wr = csv.writer(fcsv)
@@ -773,6 +835,23 @@ def main():
                     w = A.world(body)
                     export_world(aid, w, store, os.path.join(out, "worlds"))
                     write_gltf(os.path.join(out, "worlds", f"{aid:04x}.gltf"), world_tris(w, model_textures(w, store)))
+                elif kind in ("sprite-cells", "sprite-cells8") and want("sprites"):
+                    sc = A.sprite_cells(body)
+                    pid, how = sprpal.get(aid, (None, "none"))
+                    pal = palette_rgb(a.get(pid)[2]) if pid is not None else [(k, k, k) for k in range(0, 256, 16)] * 16
+                    imgs = [render_sprite_cell(c["objs"], sc["bpp"], pal) for c in sc["cells"]]
+                    imgs = [(k, im, o) for k, (im, o) in enumerate(imgs) if im is not None]
+                    if imgs:
+                        sheet = Image.new("RGBA", (sum(im.width + 4 for _, im, _ in imgs), max(im.height for _, im, _ in imgs)))
+                        x = 0
+                        for k, im, o in imgs:
+                            sheet.paste(im, (x, 0))
+                            x += im.width + 4
+                            if len(imgs) > 1:
+                                im.save(os.path.join(out, "sprites", f"{aid:04x}_{k}.png"))
+                        sheet.save(os.path.join(out, "sprites", f"{aid:04x}.png"))
+                    sprite_rows.append((f"0x{aid:04X}", sc["bpp"], len(sc["cells"]),
+                                        f"0x{pid:04X}" if pid is not None else "", how))
                 elif kind == "text" and want("text"):
                     tab = A.parse_text(body)
                     lang = LANGS.get(aid, f"{aid:04x}")
@@ -813,6 +892,11 @@ def main():
     if want("sound"):
         nw, ns = export_sound(ver, os.path.join(out, "sound"))
         counts["wav"], counts["sseq"] = nw, ns
+    if sprite_rows:
+        with open(os.path.join(out, "sprites", "index.csv"), "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["id", "bpp", "cells", "palette", "palette_source"])
+            w.writerows(sprite_rows)
     if want("files"):
         fd = os.path.join(out, "files")
         os.makedirs(fd, exist_ok=True)
