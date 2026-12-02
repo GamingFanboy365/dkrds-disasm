@@ -273,7 +273,11 @@ used, and that is always 0), and `func_02014554` / `func_020145D8` load it
 into OBJ palette memory. 4bpp sets go with 32-byte (16-colour) palettes,
 8bpp sets with 512-byte ones. `tools/sprite_palettes.py` recovers the
 pairs that are constants in the code (64 in USA; the palette is usually
-the sprite ID plus 1 to 4, but not always the next palette asset).
+the sprite ID plus 1 to 4, but not always the next palette asset) and
+the pairs held in data: UI element descriptors (`u32 2, u16 sprite, u16
+palette, x, y, ...`) and lists of sprite/palette pairs (character heads,
+item icons), 43 more in USA. That covers the HUD, item and menu icons;
+the rest are guessed by the extractor.
 
 Type `0x18` (and the single `0x63`) -- **3D models** (confirmed from the
 model code: `Model_GetMeshes` etc. in `config/usa/names_arm9.txt`; parser

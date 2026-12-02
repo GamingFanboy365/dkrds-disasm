@@ -147,7 +147,8 @@ def background_chains(kinds, use):
 
 
 def render_background(tm, mt, ts, pal, bpp=4):
-    """Tilemap of metatile indices -> RGB image. Metatiles are 4x4 tiles
+    """Tilemap of metatile indices -> RGBA image (colour 0 transparent, as
+    on the hardware, where it shows the layers below). Metatiles are 4x4 tiles
     (32x32 px). Two metatile formats: 32-byte entries of BG tile entries
     (bits 0-9 tile, 10 h-flip, 11 v-flip, 12-15 palette), or the 48-byte
     split form used by the scrolling course maps (16 u16 tile numbers,
@@ -171,7 +172,7 @@ def render_background(tm, mt, ts, pal, bpp=4):
         T = np.stack([raw & 15, raw >> 4], axis=-1).reshape(-1, 8, 8)
     P = np.zeros((256, 3), dtype=np.uint8)
     P[:min(len(pal), 256)] = pal[:256]
-    img = np.zeros((H * 32, W * 32, 3), dtype=np.uint8)
+    img = np.zeros((H * 32, W * 32, 4), dtype=np.uint8)
     for y in range(H):
         for x in range(W):
             m = idx[y, x] % nm
@@ -183,8 +184,9 @@ def render_background(tm, mt, ts, pal, bpp=4):
                 if a_ & 0x800:
                     t = t[::-1]
                 ty, tx = (y * 4 + k // 4) * 8, (x * 4 + k % 4) * 8
-                img[ty:ty + 8, tx:tx + 8] = P[t if bpp == 8 else ((a_ >> 12) & 15) * 16 + t]
-    return Image.fromarray(img, "RGB")
+                img[ty:ty + 8, tx:tx + 8, :3] = P[t if bpp == 8 else ((a_ >> 12) & 15) * 16 + t]
+                img[ty:ty + 8, tx:tx + 8, 3] = np.where(t == 0, 0, 255)  # colour 0 is transparent
+    return Image.fromarray(img, "RGBA")
 
 
 def bg_table(ver):
@@ -215,7 +217,7 @@ def bg_table(ver):
 
 
 def sprite_palette_table(ver, a, kinds):
-    """sprite id -> (palette id, how): pairs from the code
+    """sprite id -> (palette id, how): pairs from the code or the data tables
     (config/<ver>/sprite_palettes.txt, tools/sprite_palettes.py), else the
     first palette after the sprite with the right size for its depth
     (16 colours for 4bpp, 256 for 8bpp) -- a guess, right about half the
@@ -225,15 +227,15 @@ def sprite_palette_table(ver, a, kinds):
     if os.path.exists(path):
         for ln in open(path):
             if ln.strip() and not ln.startswith("#"):
-                s, p = ln.split()[:2]
-                known.setdefault(int(s, 16), int(p, 16))
+                f = ln.split()
+                known.setdefault(int(f[0], 16), (int(f[1], 16), f[2] if len(f) > 2 else "code"))
     pals = sorted((aid, len(body)) for aid, kind, body in kinds if kind == "palette")
     out = {}
     for aid, kind, body in kinds:
         if kind not in ("sprite-cells", "sprite-cells8"):
             continue
         if aid in known:
-            out[aid] = (known[aid], "code")
+            out[aid] = known[aid]
             continue
         want = 512 if body[3] else 32
         out[aid] = next(((p, "guess") for p, n in pals if p > aid and n == want), (None, "none"))
