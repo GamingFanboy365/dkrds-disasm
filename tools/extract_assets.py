@@ -18,6 +18,7 @@ Needs `make extract` first (reads build/<ver>/extract/). Writes to
   previews/<id>_front.png    model seen from the front (512x512)
   previews/<id>_views.png    front, three-quarter, side, back, from above
   previews/<id>_anim.gif     skinned models: the main clip, animated
+  previews/<id>_anim.png     the same clip as a static sheet of 8 frames
   worlds/<id>.gltf           level geometry (type 0x9A) with vertex colours;
                              also .obj/.mtl, one group per segment
   text/<lang>.txt / .json    the language tables (0x030A-0x030F)
@@ -45,7 +46,7 @@ import assets as A  # noqa: E402
 import modelview as MV  # noqa: E402
 
 try:
-    from PIL import Image
+    from PIL import Image, ImageDraw
 except ImportError:  # pragma: no cover
     sys.exit("needs Pillow (pip install pillow)")
 
@@ -757,6 +758,14 @@ def main():
                             frames = [MV.render(t, size=200, yaw=yaw, pitch=pitch, ss=1, bounds=bnd,
                                                 background=(48, 48, 48, 255)).convert("P", palette=Image.ADAPTIVE)
                                       for t in ft]
+                            sel = [ft[int(i * (len(ft) - 1) / 7)] for i in range(8)] if len(ft) > 1 else ft
+                            sheet = Image.new("RGBA", (200 * len(sel), 218), (48, 48, 48, 255))
+                            ImageDraw.Draw(sheet).text((4, 3), f"0x{aid:04X} clip 0x{clipcands.get(aid, [clip])[0]:04X}, "
+                                                       f"{an['frames']} frames", fill=(220, 220, 220, 255))
+                            for k, t in enumerate(sel):
+                                sheet.alpha_composite(MV.render(t, size=200, yaw=yaw, pitch=pitch, ss=2, bounds=bnd),
+                                                      (200 * k, 18))
+                            sheet.save(os.path.join(out, "previews", f"{aid:04x}_anim.png"))
                             frames[0].save(os.path.join(out, "previews", f"{aid:04x}_anim.gif"), save_all=True,
                                            append_images=frames[1:], duration=int(1000 / FPS * step),
                                            loop=0)
