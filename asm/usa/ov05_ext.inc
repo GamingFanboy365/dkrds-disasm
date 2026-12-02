@@ -64,7 +64,7 @@
 	.thumb_set CPS_SslAddRandomSeed, 0x02065499
 	.thumb_set func_02066dc8, 0x02066dc9
 	.thumb_set CPS_SetSslHandshakePriority, 0x02066e4d
-	.thumb_set func_02069908, 0x02069909
+	.thumb_set WCM_GetPhase, 0x02069909
 	.thumb_set func_02069930, 0x02069931
 	.thumb_set func_02069abc, 0x02069abd
 	.thumb_set func_02069b90, 0x02069b91
@@ -78,8 +78,8 @@
 	.thumb_set func_0206a4e8, 0x0206a4e9
 	.thumb_set func_0206a550, 0x0206a551
 	.thumb_set func_0206a5a0, 0x0206a5a1
-	.thumb_set func_0206a7c8, 0x0206a7c9
-	.thumb_set func_0206a81c, 0x0206a81d
+	.thumb_set WCM_GetApEssid, 0x0206a7c9
+	.thumb_set WCM_GetApMacAddress, 0x0206a81d
 	.thumb_set func_0206a9f0, 0x0206a9f1
 	.thumb_set MATH_MD5GetHash, 0x0206aa4d
 	.thumb_set MATH_MD5Update, 0x0206aa55
@@ -273,7 +273,7 @@
 	.thumb_set WM_GetAllowedChannel, 0x0207b051
 	.thumb_set WM_GetLinkLevel, 0x0207b06d
 	.thumb_set WM_GetDispersionBeaconPeriod, 0x0207b0cd
-	.thumb_set func_0207b114, 0x0207b115
+	.thumb_set WM_GetDispersionScanPeriod, 0x0207b115
 	.thumb_set func_0207b15c, 0x0207b15d
 	.thumb_set func_0207b224, 0x0207b225
 	.thumb_set WM_Initialize, 0x0207b31d

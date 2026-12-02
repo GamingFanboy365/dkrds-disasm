@@ -2396,7 +2396,7 @@ func_02061d04: @ 0x02061d04
 	cmp r0, #0
 	beq .L02061d4e
 	movs r0, #0
-	bl func_0206be9c
+	bl WCM_SetRecvDCFCallback
 	movs r4, #0
 	b .L02061d52
 .L02061d4e:

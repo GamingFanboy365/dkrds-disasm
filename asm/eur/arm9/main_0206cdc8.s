@@ -1921,8 +1921,8 @@ data_0206dba0: @ 0x0206dba0
 data_0206dba4: @ 0x0206dba4
 	.word 0x46494e46
 
-	thumb_func_start func_0206dba8
-func_0206dba8: @ 0x0206dba8
+	thumb_func_start NNSi_G2dGetUnpackedFont
+NNSi_G2dGetUnpackedFont: @ 0x0206dba8
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0

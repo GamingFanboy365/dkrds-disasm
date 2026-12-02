@@ -1679,7 +1679,7 @@ send_packet: @ 0x020658f8
 	adds r1, r5, #6
 	adds r2, r4, r6
 	subs3 r2, r2, 6
-	bl func_0206bd70
+	bl WCM_SendDCFDataEx
 	cmp r0, #0
 	bge .L0206592c
 	movs r1, #1

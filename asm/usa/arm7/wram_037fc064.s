@@ -500,7 +500,7 @@ OS_CreateThread: @ 0x037fc5ec
 	add r1, r5, #4
 	ldr r2, [sp, #0x20]
 	sub r2, r2, #8
-	bl arm7_func_037fe708
+	bl WLLIB_DmaClear32
 	mov r1, #0
 	str r1, [sb, #0x68]
 	str r1, [sb, #0x6c]
@@ -514,7 +514,7 @@ OS_CreateThread: @ 0x037fc5ec
 	str r1, [sb, #0x60]
 	add r1, sb, #0x88
 	mov r2, #0xc
-	bl arm7_func_037fe708
+	bl WLLIB_DmaClear32
 	mov r0, #0
 	str r0, [sb, #0x94]
 	mov r0, r4
@@ -1792,8 +1792,8 @@ DLAddFront: @ 0x037fd6ec
 	mov r0, r1
 	bx lr
 
-	arm_func_start arm7_func_037fd708
-arm7_func_037fd708: @ 0x037fd708
+	arm_func_start OS_IsTickAvailable
+OS_IsTickAvailable: @ 0x037fd708
 	ldr r1, arm7_data_037fd720 @ =0x03805b54
 	ldrh r3, [r1]
 	mov r2, #1
@@ -1803,8 +1803,8 @@ arm7_func_037fd708: @ 0x037fd708
 arm7_data_037fd720: @ 0x037fd720
 	.word 0x03805b54
 
-	arm_func_start arm7_func_037fd724
-arm7_func_037fd724: @ 0x037fd724
+	arm_func_start OS_GetTick
+OS_GetTick: @ 0x037fd724
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	bl OS_DisableInterrupts
@@ -1917,7 +1917,7 @@ arm7_func_037fd86c: @ 0x037fd86c
 	mov r1, #1
 	strh r1, [r0]
 	mov r0, #0
-	bl arm7_func_037fd708
+	bl OS_IsTickAvailable
 	mov r2, #0
 	ldr r0, arm7_data_037fd8ec @ =0x03805b60
 	str r2, [r0]
@@ -1973,7 +1973,7 @@ OSi_ArrangeTimer: @ 0x037fd910
 	ldr r0, [r1]
 	orr r0, r0, #0x10
 	str r0, [r1]
-	bl arm7_func_037fd724
+	bl OS_GetTick
 	ldr r2, arm7_data_037fda0c @ =0x03805b6c
 	ldr r4, [r2]
 	cmp r4, #0
@@ -2135,7 +2135,7 @@ OS_SetAlarm: @ 0x037fdb1c
 	str r8, [r7]
 	ldr r0, [sp, #0x18]
 	str r0, [r7, #4]
-	bl arm7_func_037fd724
+	bl OS_GetTick
 	mov r2, r0
 	mov r0, r7
 	adds r3, r6, r2
@@ -2159,7 +2159,7 @@ OSi_InsertAlarm: @ 0x037fdb90
 	cmp r1, r0
 	cmpeq r2, r0
 	beq .Larm7_037fdc0c
-	bl arm7_func_037fd724
+	bl OS_GetTick
 	ldr r7, [r8, #0x24]
 	ldr r6, [r8, #0x28]
 	cmp r6, r1
@@ -2257,7 +2257,7 @@ OS_InitAlarm: @ 0x037fdce0
 	bne .Larm7_037fdd1c
 	mov r0, #1
 	strh r0, [r1]
-	bl arm7_func_037fd708
+	bl OS_IsTickAvailable
 	mov r1, #0
 	ldr r0, arm7_data_037fdd2c @ =0x03805b6c
 	str r1, [r0]
@@ -2278,7 +2278,7 @@ OSi_SetTimer: @ 0x037fdd30
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r4, r0
-	bl arm7_func_037fd724
+	bl OS_GetTick
 	mov r2, #0
 	ldr r3, arm7_data_037fddbc @ =0x04000106
 	strh r2, [r3]
@@ -3111,8 +3111,8 @@ MIi_CpuCopy16: @ 0x037fe6ec
 	blt .Larm7_037fe6f0
 	bx lr
 
-	arm_func_start arm7_func_037fe708
-arm7_func_037fe708: @ 0x037fe708
+	arm_func_start WLLIB_DmaClear32
+WLLIB_DmaClear32: @ 0x037fe708
 	add ip, r1, r2
 .Larm7_037fe70c:
 	cmp r1, ip
@@ -3781,7 +3781,7 @@ arm7_func_037fecc8: @ 0x037fecc8
 arm7_func_037fecd4: @ 0x037fecd4
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fd724
+	.word 0xe51ff004, OS_GetTick
 
 	thumb_func_start arm7_func_037fece0
 arm7_func_037fece0: @ 0x037fece0

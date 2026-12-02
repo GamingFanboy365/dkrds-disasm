@@ -1539,7 +1539,7 @@ SetupPeriodicTimeOut: @ 0x027e9810
 	mla r2, r1, r0, r2
 	lsr r6, r3, #6
 	orr r6, r6, r2, lsl #26
-	bl arm7_func_037fd724
+	bl OS_GetTick
 	mov r5, #0
 	adds ip, r6, r0
 	adc r2, r1, #0
@@ -2225,7 +2225,7 @@ WInitCounter: @ 0x027ea124
 	ldr r1, arm7_data_027ea15c @ =0x0000053c
 	add r1, r2, r1
 	mov r2, #0xb4
-	bl arm7_func_037fe708
+	bl WLLIB_DmaClear32
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr

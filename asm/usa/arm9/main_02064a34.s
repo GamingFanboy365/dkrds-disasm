@@ -7639,7 +7639,7 @@ func_020688bc: @ 0x020688bc
 	.byte 0x18, 0x47
 .L02068a8a:
 	movs r0, #0xb
-	bl func_02069508
+	bl WcmSetPhase
 	movs r0, #7
 	movs r1, #0
 	ldr r2, data_02068ac4 @ =0x020d4aac
@@ -7647,19 +7647,19 @@ func_020688bc: @ 0x020688bc
 	ldr r2, data_02068ad0 @ =0x00002260
 	ldr r2, [r3, r2]
 	ldr r3, data_02068b18 @ =0x00000959
-	bl func_020695b0
+	bl WcmNotify
 	add sp, #8
 	pop {r4, r5, r6}
 	pop {r3}
 	bx r3
 .L02068aaa:
 	movs r0, #0xb
-	bl func_02069508
+	bl WcmSetPhase
 	movs r0, #7
 	movs r1, #0
 	adds r2, r1, #0
 	ldr r3, data_02068b1c @ =0x00000960
-	bl func_020695b0
+	bl WcmNotify
 	add sp, #8
 	pop {r4, r5, r6}
 	pop {r3}

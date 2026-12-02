@@ -659,3 +659,7 @@
 0x037fe548 PXI_SetFifoSendCallback  # pxi_fifo.c
 0x037fe584 PXI_IsCallbackReady  # pxi_fifo.c
 0x037fe5d4 PXI_SetFifoRecvCallback  # pxi_fifo.c
+# aligned with reference objects of another build (tools/orderalign.py)
+0x037fd708 OS_IsTickAvailable  # os_tick.c
+0x037fd724 OS_GetTick  # os_tick.c
+0x037fe708 WLLIB_DmaClear32  # WlNic.c

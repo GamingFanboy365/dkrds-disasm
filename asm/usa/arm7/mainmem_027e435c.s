@@ -438,7 +438,7 @@ WMSP_StartConnectEx: @ 0x027e44a8
 	cmp r1, r0
 	cmpeq r2, r0
 	beq .Larm7_027e49a8
-	bl arm7_func_037fd724
+	bl OS_GetTick
 	orr r1, r1, #0
 	orr r0, r0, #1
 	str r0, [r5, #0x738]
@@ -1190,7 +1190,7 @@ arm7_func_027e524c: @ 0x027e524c
 	ldr r0, arm7_data_027e5504 @ =0x0000ffff
 	strh r0, [r4, #0xbe]
 	strh r1, [r4, #0xc0]
-	bl arm7_func_037fd724
+	bl OS_GetTick
 	mov r2, #0
 	orr r1, r1, #0
 	orr r3, r0, #1
@@ -1987,7 +1987,7 @@ WMSP_SetLifeTime: @ 0x027e5e0c
 	str r0, [r4, #0x7b8]
 	str r0, [r4, #0x7bc]
 .Larm7_027e5ed0:
-	bl arm7_func_037fd724
+	bl OS_GetTick
 	mov r2, #0
 	orr r1, r1, #0
 	orr r3, r0, #1
@@ -2383,7 +2383,7 @@ arm7_func_027e63b8: @ 0x027e63b8
 	cmp r1, r0
 	cmpeq r2, r0
 	beq .Larm7_027e64a4
-	bl arm7_func_037fd724
+	bl OS_GetTick
 	mov r2, #0
 	orr r3, r1, #0
 	orr ip, r0, #1

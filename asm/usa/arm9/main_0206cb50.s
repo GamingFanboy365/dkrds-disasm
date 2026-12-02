@@ -7171,7 +7171,7 @@ disableBankForX_: @ 0x02070548
 	lsls r0, r4, #0x10
 	ldrh r1, [r1]
 	lsrs r0, r0, #0x10
-	bl func_02074784
+	bl OSi_UnlockVram
 	adds r0, r4, #0
 	pop {r4, pc}
 data_020705cc: @ 0x020705cc

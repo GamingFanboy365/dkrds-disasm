@@ -1185,3 +1185,5 @@
 0x02134b0c DWCi_ProcessRecvMatchCommand
 0x021388d4 DWCs_GetSendState
 0x021388e8 DWCs_GetRecvState
+# propagated from usa ov05 by fingerprint
+0x02130a7c DWCi_GPRecvBuddyMessageCallback

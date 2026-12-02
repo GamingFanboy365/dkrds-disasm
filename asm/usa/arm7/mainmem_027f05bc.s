@@ -4180,7 +4180,7 @@ RxProbeResFrame: @ 0x027f3dc0
 	mov r0, #0
 	add r1, sp, #8
 	mov r2, #0x2c
-	bl arm7_func_037fe708
+	bl WLLIB_DmaClear32
 	add r0, r4, #0xc
 	str r0, [sp, #8]
 	sub r0, r6, #0xc
@@ -4415,7 +4415,7 @@ RxProbeReqFrame: @ 0x027f41b0
 	mov r0, #0
 	add r1, sp, #0
 	mov r2, #0x2c
-	bl arm7_func_037fe708
+	bl WLLIB_DmaClear32
 	add r0, r4, #0x2c
 	str r0, [sp]
 	ldrh r0, [r4, #6]
@@ -4593,7 +4593,7 @@ RxReAssReqFrame: @ 0x027f4398
 	mov r0, #0
 	add r1, sp, #0
 	mov r2, #0x2c
-	bl arm7_func_037fe708
+	bl WLLIB_DmaClear32
 	add r0, r6, #0xa
 	str r0, [sp]
 	sub r0, r5, #0xa

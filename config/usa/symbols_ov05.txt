@@ -1717,7 +1717,7 @@ DWCi_LoginCallback 0x0212d56c thumb
 DWCi_UpdateServersCallback 0x0212d5a8 thumb
 DWCi_MatchedCallback 0x0212d5d0 thumb
 DWCi_GPErrorCallback 0x0212d6d0 thumb
-ov05_func_0212d6fc 0x0212d6fc thumb
+DWCi_GPRecvBuddyMessageCallback 0x0212d6fc thumb
 ov05_func_0212d7c8 0x0212d7c8 thumb
 ov05_func_0212d7d0 0x0212d7d0 thumb
 ov05_func_0212da38 0x0212da38 thumb

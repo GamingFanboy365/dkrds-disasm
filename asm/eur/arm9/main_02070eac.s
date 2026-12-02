@@ -1897,7 +1897,7 @@ disableBankForX_: @ 0x02071c38
 	lsls r0, r4, #0x10
 	ldrh r1, [r1]
 	lsrs r0, r0, #0x10
-	bl func_02075e80
+	bl OSi_UnlockVram
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02071cbc: @ 0x02071cbc
@@ -8587,8 +8587,8 @@ func_02074e94: @ 0x02074e94
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_02074e98
-func_02074e98: @ 0x02074e98
+	thumb_func_start OS_GetConsoleType
+OS_GetConsoleType: @ 0x02074e98
 	ldr r0, data_02074ea0 @ =0x82000001
 	ldr r1, data_02074ea4 @ =0x020a0778
 	str r0, [r1]

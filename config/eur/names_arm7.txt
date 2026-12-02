@@ -659,3 +659,7 @@
 0x037fe548 PXI_SetFifoSendCallback
 0x037fe584 PXI_IsCallbackReady
 0x037fe5d4 PXI_SetFifoRecvCallback
+# propagated from usa arm7 by fingerprint
+0x037fd708 OS_IsTickAvailable
+0x037fd724 OS_GetTick
+0x037fe708 WLLIB_DmaClear32

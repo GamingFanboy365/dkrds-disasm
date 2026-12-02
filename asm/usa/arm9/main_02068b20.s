@@ -28,7 +28,7 @@ func_02068b20: @ 0x02068b20
 	.byte 0x18, 0x47
 .L02068bce:
 	movs r0, #0xb
-	bl func_02069508
+	bl WcmSetPhase
 	movs r0, #7
 	ldr r1, data_02068bec @ =0x020d4aac
 	ldr r2, [r1]
@@ -36,7 +36,7 @@ func_02068b20: @ 0x02068b20
 	adds r1, r2, r1
 	movs r2, #0
 	ldr r3, data_02068c04 @ =0x000008d3
-	bl func_020695b0
+	bl WcmNotify
 	add sp, #4
 	pop {r3}
 	bx r3
@@ -71,14 +71,14 @@ func_02068c08: @ 0x02068c08
 	cmp r0, #0xc
 	bne .L02068c3e
 	movs r0, #8
-	bl func_02069508
-	bl func_02069458
+	bl WcmSetPhase
+	bl WcmWmReset
 	pop {r4}
 	pop {r3}
 	bx r3
 .L02068c3e:
 	movs r0, #9
-	bl func_02069508
+	bl WcmSetPhase
 	movs r0, #0
 	ldr r1, data_02068cbc @ =0x020d4aac
 	ldr r2, [r1]
@@ -86,7 +86,7 @@ func_02068c08: @ 0x02068c08
 	adds r1, r2, r1
 	adds r2, r0, #0
 	ldr r3, data_02068cc8 @ =0x00000872
-	bl func_020695b0
+	bl WcmNotify
 	pop {r4}
 	pop {r3}
 	bx r3
@@ -101,13 +101,13 @@ func_02068c08: @ 0x02068c08
 	ldr r1, data_02068ccc @ =0x00000620
 	blx DC_InvalidateRange
 	ldr r0, [r4, #8]
-	bl func_0206a8c0
+	bl WCMi_CpsifRecvCallback
 	pop {r4}
 	pop {r3}
 	bx r3
 .L02068c7e:
 	movs r0, #0xb
-	bl func_02069508
+	bl WcmSetPhase
 	movs r0, #7
 	ldr r1, data_02068cbc @ =0x020d4aac
 	ldr r2, [r1]
@@ -115,13 +115,13 @@ func_02068c08: @ 0x02068c08
 	adds r1, r2, r1
 	ldrh r2, [r4, #4]
 	ldr r3, data_02068cd0 @ =0x00000881
-	bl func_020695b0
+	bl WcmNotify
 	pop {r4}
 	pop {r3}
 	bx r3
 .L02068c9c:
 	movs r0, #0xb
-	bl func_02069508
+	bl WcmSetPhase
 	movs r0, #7
 	ldr r1, data_02068cbc @ =0x020d4aac
 	ldr r2, [r1]
@@ -129,7 +129,7 @@ func_02068c08: @ 0x02068c08
 	adds r1, r2, r1
 	movs r2, #0
 	ldr r3, data_02068cd4 @ =0x0000088c
-	bl func_020695b0
+	bl WcmNotify
 	pop {r4}
 	pop {r3}
 	bx r3
@@ -172,7 +172,7 @@ func_02068cd8: @ 0x02068cd8
 	.byte 0x18, 0x47
 .L02068d4a:
 	movs r0, #0xb
-	bl func_02069508
+	bl WcmSetPhase
 	movs r0, #7
 	ldr r1, data_02068d68 @ =0x020d4aac
 	ldr r2, [r1]
@@ -180,7 +180,7 @@ func_02068cd8: @ 0x02068cd8
 	adds r1, r2, r1
 	movs r2, #0
 	ldr r3, data_02068d7c @ =0x0000084f
-	bl func_020695b0
+	bl WcmNotify
 	add sp, #4
 	pop {r3}
 	bx r3
@@ -233,7 +233,7 @@ func_02068d80: @ 0x02068d80
 	.word 0x4718bc08
 .L02068f00:
 	movs r0, #0xb
-	bl func_02069508
+	bl WcmSetPhase
 	movs r0, #7
 	ldr r1, data_02068f20 @ =0x020d4aac
 	ldr r2, [r1]
@@ -241,7 +241,7 @@ func_02068d80: @ 0x02068d80
 	adds r1, r2, r1
 	movs r2, #0
 	ldr r3, data_02068f54 @ =0x0000081b
-	bl func_020695b0
+	bl WcmNotify
 	pop {r4}
 	pop {r3}
 	bx r3
@@ -274,12 +274,12 @@ func_02068f58: @ 0x02068f58
 	.word 0xf0004718, 0xb001fa61, 0x4718bc08
 .L02068f9c:
 	movs r0, #0xb
-	bl func_02069508
+	bl WcmSetPhase
 	movs r0, #7
 	movs r1, #0
 	adds r2, r1, #0
 	ldr r3, data_02068fb8 @ =0x00000793
-	bl func_020695b0
+	bl WcmNotify
 	add sp, #4
 	pop {r3}
 	bx r3
@@ -332,12 +332,12 @@ func_02068fbc: @ 0x02068fbc
 	.word 0xf984f000, 0xbcf0b003, 0x4718bc08
 .L02069158:
 	movs r0, #0xb
-	bl func_02069508
+	bl WcmSetPhase
 	movs r0, #7
 	movs r1, #0
 	adds r2, r1, #0
 	ldr r3, data_020691b8 @ =0x0000076d
-	bl func_020695b0
+	bl WcmNotify
 	add sp, #0xc
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -397,7 +397,7 @@ func_020691bc: @ 0x020691bc
 	.byte 0x18, 0x47
 .L0206937a:
 	movs r0, #0xb
-	bl func_02069508
+	bl WcmSetPhase
 	ldr r0, data_020693b8 @ =0x020d4aac
 	ldr r1, [r0]
 	ldr r0, data_020693dc @ =0x00002280
@@ -413,7 +413,7 @@ func_020691bc: @ 0x020691bc
 	movs r0, #7
 	movs r2, #0
 	ldr r3, data_020693ec @ =0x000006e8
-	bl func_020695b0
+	bl WcmNotify
 	add sp, #8
 	pop {r4}
 	pop {r3}
@@ -471,8 +471,8 @@ data_02069450: @ 0x02069450
 data_02069454: @ 0x02069454
 	.word 0x00002260
 
-	thumb_func_start func_02069458
-func_02069458: @ 0x02069458
+	thumb_func_start WcmWmReset
+WcmWmReset: @ 0x02069458
 	push {lr}
 	sub sp, #4
 	ldr r0, data_02069490 @ =0x020d4aac
@@ -489,12 +489,12 @@ func_02069458: @ 0x02069458
 	cmp r0, #2
 	beq .L0206948a
 	movs r0, #0xb
-	bl func_02069508
+	bl WcmSetPhase
 	movs r0, #7
 	movs r1, #0
 	adds r2, r1, #0
 	ldr r3, data_0206949c @ =0x00000610
-	bl func_020695b0
+	bl WcmNotify
 .L0206948a:
 	add sp, #4
 	pop {r3}
@@ -508,19 +508,19 @@ data_02069498: @ 0x02069498
 data_0206949c: @ 0x0206949c
 	.word 0x00000610
 
-	thumb_func_start func_020694a0
-func_020694a0: @ 0x020694a0
+	thumb_func_start WcmKeepAliveAlarm
+WcmKeepAliveAlarm: @ 0x020694a0
 	push {lr}
 	sub sp, #4
-	bl func_0206a860
-	bl func_020694b4
+	bl WCMi_CpsifSendNullPacket
+	bl WCMi_ResetKeepAliveAlarm
 	add sp, #4
 	pop {r3}
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020694b4
-func_020694b4: @ 0x020694b4
+	thumb_func_start WCMi_ResetKeepAliveAlarm
+WCMi_ResetKeepAliveAlarm: @ 0x020694b4
 	push {r4, lr}
 	sub sp, #8
 	blx OS_DisableInterrupts
@@ -559,10 +559,10 @@ data_020694fc: @ 0x020694fc
 data_02069500: @ 0x02069500
 	.word 0x022f5341
 data_02069504: @ 0x02069504
-	.word func_020694a0
+	.word WcmKeepAliveAlarm
 
-	thumb_func_start func_02069508
-func_02069508: @ 0x02069508
+	thumb_func_start WcmSetPhase
+WcmSetPhase: @ 0x02069508
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -617,10 +617,10 @@ data_0206956c: @ 0x0206956c
 data_02069570: @ 0x02069570
 	.word 0x022f5341
 data_02069574: @ 0x02069574
-	.word func_020694a0
+	.word WcmKeepAliveAlarm
 
-	thumb_func_start func_02069578
-func_02069578: @ 0x02069578
+	thumb_func_start WcmNotifyEx
+WcmNotifyEx: @ 0x02069578
 	push {r4, r5, lr}
 	sub sp, #0x14
 	ldr r4, data_020695a8 @ =0x020d4aac
@@ -651,8 +651,8 @@ data_020695a8: @ 0x020695a8
 data_020695ac: @ 0x020695ac
 	.word 0x0000227c
 
-	thumb_func_start func_020695b0
-func_020695b0: @ 0x020695b0
+	thumb_func_start WcmNotify
+WcmNotify: @ 0x020695b0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -670,7 +670,7 @@ func_020695b0: @ 0x020695b0
 	adds r1, r5, #0
 	adds r2, r4, #0
 	adds r3, r7, #0
-	bl func_02069578
+	bl WcmNotifyEx
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -681,8 +681,8 @@ data_020695e0: @ 0x020695e0
 data_020695e4: @ 0x020695e4
 	.word 0x00002280
 
-	thumb_func_start func_020695e8
-func_020695e8: @ 0x020695e8
+	thumb_func_start WcmGetNextScanChannel
+WcmGetNextScanChannel: @ 0x020695e8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	str r0, [sp]
@@ -726,8 +726,8 @@ data_02069634: @ 0x02069634
 data_02069638: @ 0x02069638
 	.word 0x00002264
 
-	thumb_func_start func_0206963c
-func_0206963c: @ 0x0206963c
+	thumb_func_start WcmInitOption
+WcmInitOption: @ 0x0206963c
 	ldr r2, data_02069648 @ =0x00aaa082
 	ldr r0, data_0206964c @ =0x020d4aac
 	ldr r1, [r0]
@@ -741,14 +741,14 @@ data_0206964c: @ 0x0206964c
 data_02069650: @ 0x02069650
 	.word 0x00002264
 
-	thumb_func_start func_02069654
-func_02069654: @ 0x02069654
+	thumb_func_start WcmEditScanExParam
+WcmEditScanExParam: @ 0x02069654
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
 	adds r4, r1, #0
 	adds r0, r2, #0
-	bl func_02069848
+	bl WCM_UpdateOption
 	ldr r1, data_02069740 @ =0x020d4aac
 	ldr r3, [r1]
 	ldr r0, data_02069744 @ =0x00001500
@@ -760,7 +760,7 @@ func_02069654: @ 0x02069654
 	ldr r0, data_02069750 @ =0x0000228c
 	strh r2, [r1, r0]
 	movs r0, #0
-	bl func_020695e8
+	bl WcmGetNextScanChannel
 	movs r1, #1
 	lsls r1, r0
 	asrs r3, r1, #1
@@ -773,7 +773,7 @@ func_02069654: @ 0x02069654
 	ldrh r0, [r1, r0]
 	cmp r0, #0
 	bne .L02069698
-	bl func_0207b114
+	bl WM_GetDispersionScanPeriod
 .L02069698:
 	ldr r2, data_02069740 @ =0x020d4aac
 	ldr r3, [r2]
@@ -899,8 +899,8 @@ data_0206977c: @ 0x0206977c
 data_02069780: @ 0x02069780
 	.word 0x00002284
 
-	thumb_func_start func_02069784
-func_02069784: @ 0x02069784
+	thumb_func_start WcmConfigure
+WcmConfigure: @ 0x02069784
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -997,8 +997,8 @@ data_02069834: @ 0x02069834
 data_02069838: @ 0x02069838
 	.word 0x0000227c
 
-	thumb_func_start func_0206983c
-func_0206983c: @ 0x0206983c
+	thumb_func_start WCMi_GetSystemWork
+WCMi_GetSystemWork: @ 0x0206983c
 	ldr r0, data_02069844 @ =0x020d4aac
 	ldr r0, [r0]
 	bx lr
@@ -1006,8 +1006,8 @@ func_0206983c: @ 0x0206983c
 data_02069844: @ 0x02069844
 	.word 0x020d4aac
 
-	thumb_func_start func_02069848
-func_02069848: @ 0x02069848
+	thumb_func_start WCM_UpdateOption
+WCM_UpdateOption: @ 0x02069848
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	blx OS_DisableInterrupts
@@ -1108,8 +1108,8 @@ data_02069900: @ 0x02069900
 data_02069904: @ 0x02069904
 	.word 0x00400000
 
-	thumb_func_start func_02069908
-func_02069908: @ 0x02069908
+	thumb_func_start WCM_GetPhase
+WCM_GetPhase: @ 0x02069908
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	movs r4, #0
@@ -1241,7 +1241,7 @@ func_02069abc: @ 0x02069abc
 	cmp r0, #1
 	bne .L02069b26
 	movs r0, #0xa
-	bl func_02069508
+	bl WcmSetPhase
 	movs r2, #6
 	ldr r0, data_02069b7c @ =0x020d4aac
 	ldr r1, [r0]
@@ -1260,7 +1260,7 @@ func_02069abc: @ 0x02069abc
 	b .L02069b5a
 .L02069b3a:
 	movs r0, #0xa
-	bl func_02069508
+	bl WcmSetPhase
 	movs r2, #6
 	ldr r0, data_02069b7c @ =0x020d4aac
 	ldr r1, [r0]
@@ -1276,7 +1276,7 @@ func_02069abc: @ 0x02069abc
 	bx r3
 .L02069b5a:
 	movs r0, #0xb
-	bl func_02069508
+	bl WcmSetPhase
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
 	movs r0, #7
@@ -1414,7 +1414,7 @@ func_02069b90: @ 0x02069b90
 	ldr r0, data_02069d20 @ =0x00002170
 	strh r1, [r2, r0]
 	adds r0, r7, #0
-	bl func_02069848
+	bl WCM_UpdateOption
 	b .L02069c9e
 .L02069c74:
 	blx OS_RestoreInterrupts
@@ -1453,7 +1453,7 @@ func_02069b90: @ 0x02069b90
 	b .L02069cdc
 .L02069cba:
 	movs r0, #8
-	bl func_02069508
+	bl WcmSetPhase
 	movs r2, #5
 	ldr r0, data_02069d04 @ =0x020d4aac
 	ldr r1, [r0]
@@ -1470,7 +1470,7 @@ func_02069b90: @ 0x02069b90
 	bx r3
 .L02069cdc:
 	movs r0, #0xb
-	bl func_02069508
+	bl WcmSetPhase
 	adds r0, r6, #0
 	blx OS_RestoreInterrupts
 	movs r0, #7
@@ -1536,7 +1536,7 @@ func_02069d30: @ 0x02069d30
 	b .L02069d88
 .L02069d5e:
 	movs r0, #7
-	bl func_02069508
+	bl WcmSetPhase
 	movs r2, #4
 	ldr r0, data_02069da4 @ =0x020d4aac
 	ldr r1, [r0]
@@ -1609,7 +1609,7 @@ func_02069db0: @ 0x02069db0
 	adds r0, r5, #0
 	adds r1, r6, #0
 	adds r2, r7, #0
-	bl func_02069654
+	bl WcmEditScanExParam
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
 	movs r0, #2
@@ -1621,7 +1621,7 @@ func_02069db0: @ 0x02069db0
 	adds r0, r5, #0
 	adds r1, r6, #0
 	adds r2, r7, #0
-	bl func_02069654
+	bl WcmEditScanExParam
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
 	movs r0, #0
@@ -1640,7 +1640,7 @@ func_02069db0: @ 0x02069db0
 	adds r0, r5, #0
 	adds r1, r6, #0
 	adds r2, r7, #0
-	bl func_02069654
+	bl WcmEditScanExParam
 	ldr r0, data_02069eb4 @ =0x020d4aac
 	ldr r2, [r0]
 	ldr r0, data_02069ebc @ =0x00002288
@@ -1669,7 +1669,7 @@ func_02069db0: @ 0x02069db0
 	b .L02069e8e
 .L02069e6c:
 	movs r0, #5
-	bl func_02069508
+	bl WcmSetPhase
 	movs r2, #3
 	ldr r0, data_02069eb4 @ =0x020d4aac
 	ldr r1, [r0]
@@ -1686,7 +1686,7 @@ func_02069db0: @ 0x02069db0
 	bx r3
 .L02069e8e:
 	movs r0, #0xb
-	bl func_02069508
+	bl WcmSetPhase
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
 	movs r0, #7
@@ -1788,7 +1788,7 @@ func_02069ef0: @ 0x02069ef0
 	b .L02069f74
 .L02069f54:
 	movs r0, #4
-	bl func_02069508
+	bl WcmSetPhase
 	movs r2, #2
 	ldr r0, data_02069f98 @ =0x020d4aac
 	ldr r1, [r0]
@@ -1804,7 +1804,7 @@ func_02069ef0: @ 0x02069ef0
 	bx r3
 .L02069f74:
 	movs r0, #0xb
-	bl func_02069508
+	bl WcmSetPhase
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
 	movs r0, #7
@@ -1857,7 +1857,7 @@ func_02069fa8: @ 0x02069fa8
 .L02069fda:
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl func_02069784
+	bl WcmConfigure
 	b .L0206a008
 .L02069fe4:
 	blx OS_RestoreInterrupts
@@ -1901,7 +1901,7 @@ func_02069fa8: @ 0x02069fa8
 	.byte 0x18, 0x47
 .L0206a05a:
 	movs r0, #0xb
-	bl func_02069508
+	bl WcmSetPhase
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
 	movs r0, #7
@@ -2032,8 +2032,8 @@ func_0206a17c: @ 0x0206a17c
 	ldr r2, [r1]
 	ldr r1, data_0206a25c @ =0x000022f8
 	strh r0, [r2, r1]
-	bl func_0206963c
-	bl func_0206a8e8
+	bl WcmInitOption
+	bl WCMi_InitCpsif
 	bl OS_IsTickAvailable
 	cmp r0, #0
 	bne .L0206a216
@@ -2080,7 +2080,7 @@ data_0206a260: @ 0x0206a260
 func_0206a264: @ 0x0206a264
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0206983c
+	bl WCMi_GetSystemWork
 	ldr r1, data_0206a2dc @ =0x00002270
 	ldr r1, [r0, r1]
 	cmp r4, #0
@@ -2155,7 +2155,7 @@ data_0206a2e0: @ 0x0206a2e0
 func_0206a2e4: @ 0x0206a2e4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0206983c
+	bl WCMi_GetSystemWork
 	ldr r1, data_0206a318 @ =0x00002270
 	ldr r2, [r0, r1]
 	movs r3, #0
@@ -2190,7 +2190,7 @@ func_0206a320: @ 0x0206a320
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
-	bl func_0206983c
+	bl WCMi_GetSystemWork
 	ldr r1, data_0206a370 @ =0x00002270
 	ldr r2, [r0, r1]
 	movs r4, #0
@@ -2237,7 +2237,7 @@ data_0206a374: @ 0x0206a374
 func_0206a378: @ 0x0206a378
 	push {lr}
 	sub sp, #4
-	bl func_0206983c
+	bl WCMi_GetSystemWork
 	ldr r1, data_0206a3a0 @ =0x00002270
 	ldr r2, [r0, r1]
 	cmp r2, #0
@@ -2263,7 +2263,7 @@ data_0206a3a4: @ 0x0206a3a4
 	thumb_func_start func_0206a3a8
 func_0206a3a8: @ 0x0206a3a8
 	push {r4, r5, r6, lr}
-	bl func_0206983c
+	bl WCMi_GetSystemWork
 	ldr r1, data_0206a420 @ =0x00002270
 	ldr r5, [r0, r1]
 	movs r4, #0
@@ -2336,7 +2336,7 @@ func_0206a428: @ 0x0206a428
 	sub sp, #4
 	adds r5, r0, #0
 	adds r7, r1, #0
-	bl func_0206983c
+	bl WCMi_GetSystemWork
 	adds r6, r0, #0
 	cmp r6, #0
 	beq .L0206a484
@@ -2391,7 +2391,7 @@ func_0206a494: @ 0x0206a494
 	adds r4, r0, #0
 	blx OS_DisableInterrupts
 	adds r5, r0, #0
-	bl func_0206983c
+	bl WCMi_GetSystemWork
 	cmp r0, #0
 	bne .L0206a4b8
 	adds r0, r5, #0
@@ -2432,7 +2432,7 @@ func_0206a4e8: @ 0x0206a4e8
 	adds r5, r0, #0
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
-	bl func_0206983c
+	bl WCMi_GetSystemWork
 	cmp r0, #0
 	bne .L0206a50c
 	adds r0, r4, #0
@@ -2489,7 +2489,7 @@ func_0206a550: @ 0x0206a550
 	sub sp, #4
 	blx OS_DisableInterrupts
 	adds r5, r0, #0
-	bl func_0206983c
+	bl WCMi_GetSystemWork
 	movs r4, #0
 	cmp r0, #0
 	bne .L0206a574
@@ -2529,7 +2529,7 @@ func_0206a5a0: @ 0x0206a5a0
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
-	bl func_0206983c
+	bl WCMi_GetSystemWork
 	cmp r0, #0
 	bne .L0206a5bc
 	adds r0, r4, #0
@@ -2560,8 +2560,8 @@ data_0206a5e0: @ 0x0206a5e0
 data_0206a5e4: @ 0x0206a5e4
 	.word 0x00002274
 
-	thumb_func_start func_0206a5e8
-func_0206a5e8: @ 0x0206a5e8
+	thumb_func_start WcmCpsifUnlockMutexInIRQ
+WcmCpsifUnlockMutexInIRQ: @ 0x0206a5e8
 	push {lr}
 	sub sp, #4
 	ldr r2, [r0, #8]
@@ -2585,8 +2585,8 @@ func_0206a5e8: @ 0x0206a5e8
 data_0206a610: @ 0x0206a610
 	.word OS_IrqHandler
 
-	thumb_func_start func_0206a614
-func_0206a614: @ 0x0206a614
+	thumb_func_start WcmCpsifTryLockMutexInIRQ
+WcmCpsifTryLockMutexInIRQ: @ 0x0206a614
 	ldr r2, [r0, #8]
 	cmp r2, #0
 	bne .L0206a628
@@ -2612,8 +2612,8 @@ func_0206a614: @ 0x0206a614
 data_0206a63c: @ 0x0206a63c
 	.word OS_IrqHandler
 
-	thumb_func_start func_0206a640
-func_0206a640: @ 0x0206a640
+	thumb_func_start WcmCpsifKACallback
+WcmCpsifKACallback: @ 0x0206a640
 	ldr r0, data_0206a648 @ =0x020d4abc
 	ldr r3, data_0206a64c @ =0x0206a5e9
 	bx r3
@@ -2621,10 +2621,10 @@ func_0206a640: @ 0x0206a640
 data_0206a648: @ 0x0206a648
 	.word 0x020d4abc
 data_0206a64c: @ 0x0206a64c
-	.word func_0206a5e8
+	.word WcmCpsifUnlockMutexInIRQ
 
-	thumb_func_start func_0206a650
-func_0206a650: @ 0x0206a650
+	thumb_func_start WcmCpsifWmCallback
+WcmCpsifWmCallback: @ 0x0206a650
 	push {lr}
 	sub sp, #4
 	ldrh r1, [r0]
@@ -2636,7 +2636,7 @@ func_0206a650: @ 0x0206a650
 	ldrh r0, [r0, #2]
 	cmp r0, #0
 	bne .L0206a66a
-	bl func_020694b4
+	bl WCMi_ResetKeepAliveAlarm
 .L0206a66a:
 	ldr r0, data_0206a67c @ =0x020d4ab4
 	bl OS_WakeupThread
@@ -2650,8 +2650,8 @@ data_0206a678: @ 0x0206a678
 data_0206a67c: @ 0x0206a67c
 	.word 0x020d4ab4
 
-	thumb_func_start func_0206a680
-func_0206a680: @ 0x0206a680
+	thumb_func_start WCM_SendDCFDataEx
+WCM_SendDCFDataEx: @ 0x0206a680
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
@@ -2659,7 +2659,7 @@ func_0206a680: @ 0x0206a680
 	adds r6, r2, #0
 	blx OS_DisableInterrupts
 	adds r5, r0, #0
-	bl func_0206983c
+	bl WCMi_GetSystemWork
 	cmp r0, #0
 	bne .L0206a6aa
 	adds r0, r5, #0
@@ -2673,7 +2673,7 @@ func_0206a680: @ 0x0206a680
 .L0206a6aa:
 	ldr r0, data_0206a790 @ =0x020d4abc
 	bl OS_LockMutex
-	bl func_0206983c
+	bl WCMi_GetSystemWork
 	adds r4, r0, #0
 	cmp r4, #0
 	bne .L0206a6d2
@@ -2756,10 +2756,10 @@ data_0206a798: @ 0x0206a798
 data_0206a79c: @ 0x0206a79c
 	.word 0x00000f00
 data_0206a7a0: @ 0x0206a7a0
-	.word func_0206a650, 0x020d4ab4, 0x020d4ab0
+	.word WcmCpsifWmCallback, 0x020d4ab4, 0x020d4ab0
 
-	thumb_func_start func_0206a7ac
-func_0206a7ac: @ 0x0206a7ac
+	thumb_func_start WCM_SetRecvDCFCallback
+WCM_SetRecvDCFCallback: @ 0x0206a7ac
 	push {r4, lr}
 	adds r4, r0, #0
 	blx OS_DisableInterrupts
@@ -2773,14 +2773,14 @@ func_0206a7ac: @ 0x0206a7ac
 data_0206a7c4: @ 0x0206a7c4
 	.word 0x020d4ab0
 
-	thumb_func_start func_0206a7c8
-func_0206a7c8: @ 0x0206a7c8
+	thumb_func_start WCM_GetApEssid
+WCM_GetApEssid: @ 0x0206a7c8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
 	movs r7, #0
 	adds r6, r7, #0
-	bl func_0206983c
+	bl WCMi_GetSystemWork
 	adds r4, r0, #0
 	blx OS_DisableInterrupts
 	cmp r4, #0
@@ -2817,12 +2817,12 @@ data_0206a814: @ 0x0206a814
 data_0206a818: @ 0x0206a818
 	.word 0x0000214a
 
-	thumb_func_start func_0206a81c
-func_0206a81c: @ 0x0206a81c
+	thumb_func_start WCM_GetApMacAddress
+WCM_GetApMacAddress: @ 0x0206a81c
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r5, #0
-	bl func_0206983c
+	bl WCMi_GetSystemWork
 	adds r4, r0, #0
 	blx OS_DisableInterrupts
 	cmp r4, #0
@@ -2852,10 +2852,10 @@ data_0206a858: @ 0x0206a858
 data_0206a85c: @ 0x0206a85c
 	.word 0x00002144
 
-	thumb_func_start func_0206a860
-func_0206a860: @ 0x0206a860
+	thumb_func_start WCMi_CpsifSendNullPacket
+WCMi_CpsifSendNullPacket: @ 0x0206a860
 	push {r4, lr}
-	bl func_0206983c
+	bl WCMi_GetSystemWork
 	adds r4, r0, #0
 	cmp r4, #0
 	beq .L0206a8a0
@@ -2868,7 +2868,7 @@ func_0206a860: @ 0x0206a860
 	cmp r0, #1
 	beq .L0206a8a0
 	ldr r0, data_0206a8b0 @ =0x020d4abc
-	bl func_0206a614
+	bl WcmCpsifTryLockMutexInIRQ
 	cmp r0, #0
 	beq .L0206a8a0
 	ldr r0, data_0206a8b4 @ =0x0206a641
@@ -2881,7 +2881,7 @@ func_0206a860: @ 0x0206a860
 	cmp r0, #2
 	beq .L0206a8a0
 	ldr r0, data_0206a8b0 @ =0x020d4abc
-	bl func_0206a5e8
+	bl WcmCpsifUnlockMutexInIRQ
 .L0206a8a0:
 	pop {r4}
 	pop {r3}
@@ -2894,14 +2894,14 @@ data_0206a8ac: @ 0x0206a8ac
 data_0206a8b0: @ 0x0206a8b0
 	.word 0x020d4abc
 data_0206a8b4: @ 0x0206a8b4
-	.word func_0206a640
+	.word WcmCpsifKACallback
 data_0206a8b8: @ 0x0206a8b8
 	.word 0x00002144
 data_0206a8bc: @ 0x0206a8bc
 	.word 0x00000f00
 
-	thumb_func_start func_0206a8c0
-func_0206a8c0: @ 0x0206a8c0
+	thumb_func_start WCMi_CpsifRecvCallback
+WCMi_CpsifRecvCallback: @ 0x0206a8c0
 	push {r4, lr}
 	adds r3, r0, #0
 	ldr r0, data_0206a8e4 @ =0x020d4ab0
@@ -2924,8 +2924,8 @@ func_0206a8c0: @ 0x0206a8c0
 data_0206a8e4: @ 0x0206a8e4
 	.word 0x020d4ab0
 
-	thumb_func_start func_0206a8e8
-func_0206a8e8: @ 0x0206a8e8
+	thumb_func_start WCMi_InitCpsif
+WCMi_InitCpsif: @ 0x0206a8e8
 	push {lr}
 	sub sp, #4
 	ldr r0, data_0206a90c @ =0x020d4ab0
@@ -3080,7 +3080,7 @@ func_0206a9f0: @ 0x0206a9f0
 	sub sp, #4
 	blx OS_DisableInterrupts
 	adds r5, r0, #0
-	bl func_0206983c
+	bl WCMi_GetSystemWork
 	movs r4, #0
 	cmp r0, #0
 	beq .L0206aa12
@@ -4537,7 +4537,7 @@ NNS_G2dFontInitAuto: @ 0x0206b3f8
 	adds r4, r0, #0
 	adds r0, r1, #0
 	adds r1, r4, #0
-	bl func_0206c4b8
+	bl NNSi_G2dGetUnpackedFont
 	subs3 r0, r0, 1
 	strh r0, [r4, #8]
 	ldrh r0, [r4, #8]
@@ -6842,8 +6842,8 @@ data_0206c4b0: @ 0x0206c4b0
 data_0206c4b4: @ 0x0206c4b4
 	.word 0x46494e46
 
-	thumb_func_start func_0206c4b8
-func_0206c4b8: @ 0x0206c4b8
+	thumb_func_start NNSi_G2dGetUnpackedFont
+NNSi_G2dGetUnpackedFont: @ 0x0206c4b8
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0

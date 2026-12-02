@@ -7290,7 +7290,7 @@ DWC_IsEqualFriendData: @ 0x020601dc
 SOCL_LinkIsOn: @ 0x02060274
 	push {lr}
 	sub sp, #4
-	bl func_0206bf0c
+	bl WCM_GetApMacAddress
 	cmp r0, #0
 	beq .L02060288
 	movs r0, #1
@@ -7446,7 +7446,7 @@ SOCLi_StartupCPS: @ 0x020602e4
 .L0206038c:
 	bl CPS_SetThreadPriority
 	ldr r0, data_020603e0 @ =0x02065775
-	bl func_0206be9c
+	bl WCM_SetRecvDCFCallback
 	ldr r0, data_020603e4 @ =0x02061a41
 	bl CPS_SetScavengerCallback
 	adds r0, r5, #0

@@ -613,7 +613,7 @@ func_0200c4d8: @ 0x0200c4d8
 	lsls r6, r4
 	tst r0, r6
 	beq .L0200c4fe
-	bl func_0207c810
+	bl WM_GetDispersionScanPeriod
 	ldr r1, data_0200c538 @ =0x020a5860
 	strh r0, [r1, #6]
 	bl func_0200955c

@@ -1096,7 +1096,7 @@ TP_Init: @ 0x020798bc
 	bne .L020798f8
 	movs r1, #1
 	strh r1, [r0]
-	bl func_020771d0
+	bl PXI_Init
 	ldr r0, data_020798fc @ =0x020dcf10
 	movs r1, #0
 	strh r1, [r0, #0x10]
@@ -1857,7 +1857,7 @@ func_02079e2c: @ 0x02079e2c
 	movs r1, #0
 	str r1, [r0, #4]
 	str r1, [r0, #8]
-	bl func_020771d0
+	bl PXI_Init
 	movs r5, #9
 	movs r4, #1
 .L02079e48:
@@ -2383,7 +2383,7 @@ PM_Init: @ 0x0207a1d0
 	movs r1, #0
 	str r1, [r0, #0x18]
 	str r1, [r0, #0x1c]
-	bl func_020771d0
+	bl PXI_Init
 	movs r5, #8
 	movs r4, #1
 .L0207a1ec:
@@ -3473,7 +3473,7 @@ RTC_Init: @ 0x0207a974
 	str r1, [r0, #0x20]
 	str r1, [r0, #0xc]
 	str r1, [r0, #0x10]
-	bl func_020771d0
+	bl PXI_Init
 	movs r5, #5
 	movs r4, #1
 .L0207a996:
@@ -6152,7 +6152,7 @@ func_0207bc68: @ 0x0207bc68
 	thumb_func_start CARD_InitPulledOutCallback
 CARD_InitPulledOutCallback: @ 0x0207bd44
 	push {r3, lr}
-	bl func_020771d0
+	bl PXI_Init
 	ldr r1, data_0207bd5c @ =0x0207bd65
 	movs r0, #0xe
 	bl PXI_SetFifoRecvCallback
@@ -6365,7 +6365,7 @@ WmInitCore: @ 0x0207be84
 	movs r0, #6
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207bec8:
-	bl func_020771d0
+	bl PXI_Init
 	movs r0, #0xa
 	movs r1, #1
 	bl PXI_IsCallbackReady
@@ -7612,8 +7612,8 @@ WM_GetDispersionBeaconPeriod: @ 0x0207c7c8
 data_0207c80c: @ 0x0207c80c
 	.word 0x027ffc3c
 
-	thumb_func_start func_0207c810
-func_0207c810: @ 0x0207c810
+	thumb_func_start WM_GetDispersionScanPeriod
+WM_GetDispersionScanPeriod: @ 0x0207c810
 	push {r3, lr}
 	sub sp, #8
 	add r0, sp, #0

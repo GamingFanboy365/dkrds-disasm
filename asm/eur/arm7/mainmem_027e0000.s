@@ -973,7 +973,7 @@ arm7_func_027e0c18: @ 0x027e0c18
 	mvn r0, r2, lsl r6
 	and r0, r1, r0
 	strh r0, [r5, #0x86]
-	bl arm7_func_037fd724
+	bl OS_GetTick
 	orr r1, r1, #0
 	orr r2, r0, #1
 	add r0, r5, r6, lsl #3
@@ -1697,7 +1697,7 @@ arm7_func_027e13e4: @ 0x027e13e4
 	cmp r1, r0
 	cmpeq r2, r0
 	beq .Larm7_027e170c
-	bl arm7_func_037fd724
+	bl OS_GetTick
 	orr r1, r1, #0
 	orr r0, r0, #1
 	str r0, [r5, #0x738]
@@ -1885,7 +1885,7 @@ arm7_func_027e18c4: @ 0x027e18c4
 	ldrh r1, [r7]
 	ldrh r2, [r8, #0x92]
 	bl arm7_func_027e1728
-	bl arm7_func_037fd724
+	bl OS_GetTick
 	mov sb, #0
 	mov r2, #1
 	str r2, [sp, #0x10]

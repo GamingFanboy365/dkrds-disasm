@@ -64,7 +64,7 @@ RxAssReqFrame: @ 0x027f4670
 	mov r0, #0
 	add r1, sp, #0
 	mov r2, #0x2c
-	bl arm7_func_037fe708
+	bl WLLIB_DmaClear32
 	add r0, r6, #4
 	str r0, [sp]
 	sub r0, r5, #4
@@ -238,7 +238,7 @@ RxBeaconFrame: @ 0x027f4940
 	mov r0, #0
 	add r1, sp, #0x18
 	mov r2, #0x2c
-	bl arm7_func_037fe708
+	bl WLLIB_DmaClear32
 	add r0, sb, #0xc
 	str r0, [sp, #0x18]
 	sub r0, fp, #0xc

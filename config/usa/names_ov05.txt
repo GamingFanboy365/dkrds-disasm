@@ -1190,3 +1190,5 @@
 0x0213178c DWCi_ProcessRecvMatchCommand  # dwc_match.c
 0x02135554 DWCs_GetSendState  # dwc_transport.c
 0x02135568 DWCs_GetRecvState  # dwc_transport.c
+# aligned with reference objects of another build (tools/orderalign.py)
+0x0212d6fc DWCi_GPRecvBuddyMessageCallback  # dwc_main.c

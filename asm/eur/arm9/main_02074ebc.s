@@ -514,7 +514,7 @@ IC_InvalidateRange: @ 0x0207529c
 OS_Init: @ 0x020752b8
 	push {r3, lr}
 	bl OS_InitArena
-	bl func_020771d0
+	bl PXI_Init
 	bl OS_InitLock
 	bl OS_InitArenaEx
 	bl OS_InitIrqTable
@@ -522,7 +522,7 @@ OS_Init: @ 0x020752b8
 	bl OS_InitException
 	bl func_020766bc
 	bl func_02075c38
-	bl func_02075e60
+	bl OSi_InitVramExclusive
 	bl OS_InitThread
 	blx OS_InitReset
 	bl CTRDG_Init
@@ -617,7 +617,7 @@ OS_InitArenaEx: @ 0x020753a8
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	beq .L020753da
-	bl func_02074e98
+	bl OS_GetConsoleType
 	movs r1, #3
 	ands r0, r1
 	cmp r0, #1
@@ -680,7 +680,7 @@ OS_GetInitArenaHi: @ 0x0207540c
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	beq .L02075444
-	bl func_02074e98
+	bl OS_GetConsoleType
 	movs r1, #3
 	ands r0, r1
 	cmp r0, #1
@@ -772,7 +772,7 @@ OS_GetInitArenaLo: @ 0x020754a8
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	beq .L020754e0
-	bl func_02074e98
+	bl OS_GetConsoleType
 	movs r1, #3
 	ands r0, r1
 	cmp r0, #1
@@ -1787,7 +1787,7 @@ OS_InitReset: @ 0x02075cc4
 	popne {r3, r4, r5, pc}
 	mov r1, #1
 	strh r1, [r0, #2]
-	blx func_020771d0
+	blx PXI_Init
 	mov r5, #0xc
 	mov r4, #1
 .L02075cec:
@@ -1929,13 +1929,13 @@ OS_GetOwnerInfo: @ 0x02075e08
 data_02075e54: @ 0x02075e54
 	.word 0x027ffc80
 
-	arm_func_start func_02075e58
-func_02075e58: @ 0x02075e58
+	arm_func_start OsCountZeroBits
+OsCountZeroBits: @ 0x02075e58
 	clz r0, r0
 	bx lr
 
-	thumb_func_start func_02075e60
-func_02075e60: @ 0x02075e60
+	thumb_func_start OSi_InitVramExclusive
+OSi_InitVramExclusive: @ 0x02075e60
 	ldr r0, data_02075e78 @ =0x020db270
 	movs r1, #0
 	str r1, [r0]
@@ -1954,8 +1954,8 @@ data_02075e78: @ 0x02075e78
 data_02075e7c: @ 0x02075e7c
 	.word 0x020db274
 
-	thumb_func_start func_02075e80
-func_02075e80: @ 0x02075e80
+	thumb_func_start OSi_UnlockVram
+OSi_UnlockVram: @ 0x02075e80
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -1971,7 +1971,7 @@ func_02075e80: @ 0x02075e80
 	ands r4, r0
 .L02075e9c:
 	adds r0, r4, #0
-	blx func_02075e58
+	blx OsCountZeroBits
 	movs r1, #0x1f
 	subs r0, r1, r0
 	bmi .L02075ec4
@@ -4372,8 +4372,8 @@ func_020771a4: @ 0x020771a4
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020771d0
-func_020771d0: @ 0x020771d0
+	thumb_func_start PXI_Init
+PXI_Init: @ 0x020771d0
 	ldr r3, data_020771d4 @ =0x020771d9
 	bx r3
 data_020771d4: @ 0x020771d4

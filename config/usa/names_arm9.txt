@@ -2035,3 +2035,36 @@
 0x0207fd24 CTRDG_Enable  # ctrdg.c
 0x0207fdd4 CTRDGi_InitModuleInfo  # ctrdg_proc.c
 0x02080148 CTRDGi_InitTaskThread  # ctrdg_task.c
+# aligned with reference objects of another build (tools/orderalign.py)
+0x020694a0 WcmKeepAliveAlarm  # system.c
+0x020694b4 WCMi_ResetKeepAliveAlarm  # system.c
+0x02069508 WcmSetPhase  # system.c
+0x02069578 WcmNotifyEx  # system.c
+0x020695b0 WcmNotify  # system.c
+0x020695e8 WcmGetNextScanChannel  # system.c
+0x0206963c WcmInitOption  # system.c
+0x02069654 WcmEditScanExParam  # system.c
+0x02069784 WcmConfigure  # system.c
+0x0206983c WCMi_GetSystemWork  # system.c
+0x02069848 WCM_UpdateOption  # system.c
+0x02069908 WCM_GetPhase  # system.c
+0x0206a5e8 WcmCpsifUnlockMutexInIRQ  # cpsif.c
+0x0206a614 WcmCpsifTryLockMutexInIRQ  # cpsif.c
+0x0206a640 WcmCpsifKACallback  # cpsif.c
+0x0206a650 WcmCpsifWmCallback  # cpsif.c
+0x0206a7ac WCM_SetRecvDCFCallback  # cpsif.c
+0x0206a7c8 WCM_GetApEssid  # cpsif.c
+0x0206a81c WCM_GetApMacAddress  # cpsif.c
+0x0206a860 WCMi_CpsifSendNullPacket  # cpsif.c
+0x0206c4b8 NNSi_G2dGetUnpackedFont  # g2d_NFT_load.c
+0x020737a8 OS_GetConsoleType  # os_emulator.c
+0x0207475c OsCountZeroBits  # os_vramExclusive.c
+0x02074764 OSi_InitVramExclusive  # os_vramExclusive.c
+0x02074784 OSi_UnlockVram  # os_vramExclusive.c
+0x02075ad4 PXI_Init  # pxi_init.c
+0x0207b114 WM_GetDispersionScanPeriod  # wm_sync.c
+# WCM by calls (NitroWiFi wcm/cpsif.c, system.c)
+0x0206a680 WCM_SendDCFDataEx  # called by CPS send_packet
+0x0206a8c0 WCMi_CpsifRecvCallback
+0x0206a8e8 WCMi_InitCpsif  # OS_InitMutex
+0x02069458 WcmWmReset  # WM_Reset

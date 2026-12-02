@@ -6272,7 +6272,7 @@ Game_Init: @ 0x0203f3e4
 	bl OS_InitAlarm
 	bl RTC_Init
 	bl func_02019db0
-	bl func_020771d0
+	bl PXI_Init
 	bl func_02071128
 	bl GX_Init
 	bl G3X_Init

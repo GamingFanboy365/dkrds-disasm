@@ -1928,8 +1928,8 @@ func_02075aa8: @ 0x02075aa8
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02075ad4
-func_02075ad4: @ 0x02075ad4
+	thumb_func_start PXI_Init
+PXI_Init: @ 0x02075ad4
 	ldr r3, data_02075ad8 @ =0x02075add
 	bx r3
 data_02075ad8: @ 0x02075ad8
@@ -7145,7 +7145,7 @@ TP_Init: @ 0x020781c0
 	bne .L020781fc
 	movs r1, #1
 	strh r1, [r0]
-	bl func_02075ad4
+	bl PXI_Init
 	ldr r0, data_02078200 @ =0x020da5f0
 	movs r1, #0
 	strh r1, [r0, #0x10]
@@ -7906,7 +7906,7 @@ func_02078730: @ 0x02078730
 	movs r1, #0
 	str r1, [r0, #4]
 	str r1, [r0, #8]
-	bl func_02075ad4
+	bl PXI_Init
 	movs r5, #9
 	movs r4, #1
 .L0207874c:
@@ -8432,7 +8432,7 @@ PM_Init: @ 0x02078ad4
 	movs r1, #0
 	str r1, [r0, #0x18]
 	str r1, [r0, #0x1c]
-	bl func_02075ad4
+	bl PXI_Init
 	movs r5, #8
 	movs r4, #1
 .L02078af0:

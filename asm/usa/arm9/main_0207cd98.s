@@ -6537,7 +6537,7 @@ CTRDG_Init: @ 0x0207fd5c
 	ldr r0, data_0207fdc0 @ =0x020e1620
 	movs r1, #0
 	str r1, [r0, #0xc]
-	bl func_02075ad4
+	bl PXI_Init
 	movs r5, #0xd
 	movs r4, #1
 .L0207fd7c:

@@ -5939,8 +5939,8 @@ func_020737a4: @ 0x020737a4
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_020737a8
-func_020737a8: @ 0x020737a8
+	thumb_func_start OS_GetConsoleType
+OS_GetConsoleType: @ 0x020737a8
 	ldr r0, data_020737b0 @ =0x82000001
 	ldr r1, data_020737b4 @ =0x0209da40
 	str r0, [r1]
@@ -6476,7 +6476,7 @@ IC_InvalidateRange: @ 0x02073bac
 OS_Init: @ 0x02073bc8
 	push {r3, lr}
 	bl OS_InitArena
-	bl func_02075ad4
+	bl PXI_Init
 	bl OS_InitLock
 	bl OS_InitArenaEx
 	bl OS_InitIrqTable
@@ -6484,7 +6484,7 @@ OS_Init: @ 0x02073bc8
 	bl OS_InitException
 	bl func_02074fc0
 	bl func_02074548
-	bl func_02074764
+	bl OSi_InitVramExclusive
 	bl OS_InitThread
 	blx OS_InitReset
 	bl CTRDG_Init
@@ -6579,7 +6579,7 @@ OS_InitArenaEx: @ 0x02073cb8
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	beq .L02073cea
-	bl func_020737a8
+	bl OS_GetConsoleType
 	movs r1, #3
 	ands r0, r1
 	cmp r0, #1
@@ -6642,7 +6642,7 @@ OS_GetInitArenaHi: @ 0x02073d1c
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	beq .L02073d54
-	bl func_020737a8
+	bl OS_GetConsoleType
 	movs r1, #3
 	ands r0, r1
 	cmp r0, #1
@@ -6734,7 +6734,7 @@ OS_GetInitArenaLo: @ 0x02073db8
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	beq .L02073df0
-	bl func_020737a8
+	bl OS_GetConsoleType
 	movs r1, #3
 	ands r0, r1
 	cmp r0, #1
@@ -7743,7 +7743,7 @@ OS_InitReset: @ 0x020745c8
 	popne {r3, r4, r5, pc}
 	mov r1, #1
 	strh r1, [r0, #2]
-	blx func_02075ad4
+	blx PXI_Init
 	mov r5, #0xc
 	mov r4, #1
 .L020745f0:
@@ -7885,13 +7885,13 @@ OS_GetOwnerInfo: @ 0x0207470c
 data_02074758: @ 0x02074758
 	.word 0x027ffc80
 
-	arm_func_start func_0207475c
-func_0207475c: @ 0x0207475c
+	arm_func_start OsCountZeroBits
+OsCountZeroBits: @ 0x0207475c
 	clz r0, r0
 	bx lr
 
-	thumb_func_start func_02074764
-func_02074764: @ 0x02074764
+	thumb_func_start OSi_InitVramExclusive
+OSi_InitVramExclusive: @ 0x02074764
 	ldr r0, data_0207477c @ =0x020d8950
 	movs r1, #0
 	str r1, [r0]
@@ -7910,8 +7910,8 @@ data_0207477c: @ 0x0207477c
 data_02074780: @ 0x02074780
 	.word 0x020d8954
 
-	thumb_func_start func_02074784
-func_02074784: @ 0x02074784
+	thumb_func_start OSi_UnlockVram
+OSi_UnlockVram: @ 0x02074784
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -7927,7 +7927,7 @@ func_02074784: @ 0x02074784
 	ands r4, r0
 .L020747a0:
 	adds r0, r4, #0
-	blx func_0207475c
+	blx OsCountZeroBits
 	movs r1, #0x1f
 	subs r0, r1, r0
 	bmi .L020747c8

@@ -143,7 +143,7 @@ DWC_Auth_GetCalInfoFromWiFiInfo: @ 0x02136400
 	bl OS_SNPrintf
 	blx OS_DisableInterrupts
 	str r0, [sp, #0x14]
-	bl func_0206a81c
+	bl WCM_GetApMacAddress
 	adds r6, r0, #0
 	movs r1, #6
 	blx DC_InvalidateRange
@@ -175,7 +175,7 @@ DWC_Auth_GetCalInfoFromWiFiInfo: @ 0x02136400
 	ldr r2, ov05_data_021365d0 @ =0x02142fb0
 	bl OS_SNPrintf
 	add r0, sp, #0x18
-	bl func_0206a7c8
+	bl WCM_GetApEssid
 	adds r4, r0, #0
 	movs r1, #0x20
 	blx DC_InvalidateRange
@@ -5882,7 +5882,7 @@ ov05_data_02139110: @ 0x02139110
 ov05_func_02139114: @ 0x02139114
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
-	bl func_02069908
+	bl WCM_GetPhase
 	ldr r1, ov05_data_021391f0 @ =0x00000470
 	adds r3, r5, r1
 	ldr r1, ov05_data_021391f4 @ =0x00000d13
@@ -6186,7 +6186,7 @@ ov05_func_02139328: @ 0x02139328
 ov05_func_02139358: @ 0x02139358
 	push {lr}
 	sub sp, #4
-	bl func_02069908
+	bl WCM_GetPhase
 	cmp r0, #0xc
 	bhi .Lov05_021393bc
 	adds r0, r0, r0
@@ -6955,7 +6955,7 @@ ov05_func_021398b8: @ 0x021398b8
 	bl ov05_func_02138628
 	adds r5, r0, #0
 	movs r4, #9
-	bl func_02069908
+	bl WCM_GetPhase
 	cmp r0, #0xc
 	bhi .Lov05_02139948
 	adds r0, r0, r0
@@ -7823,7 +7823,7 @@ ov05_func_02139f34: @ 0x02139f34
 	adds r5, r0, #0
 	bl ov05_func_021385d0
 	adds r4, r0, #0
-	bl func_02069908
+	bl WCM_GetPhase
 	cmp r4, #2
 	bne .Lov05_02139f5c
 	cmp r0, #3
@@ -7880,7 +7880,7 @@ ov05_func_02139f34: @ 0x02139f34
 ov05_func_02139fb0: @ 0x02139fb0
 	push {r4, lr}
 	sub sp, #0x10
-	bl func_02069908
+	bl WCM_GetPhase
 	adds r4, r0, #0
 	movs r0, #0x10
 	bl ov05_func_02138628
@@ -8333,7 +8333,7 @@ ov05_func_0213a310: @ 0x0213a310
 	movs r0, #0x10
 	bl ov05_func_02138628
 	adds r5, r0, #0
-	bl func_02069908
+	bl WCM_GetPhase
 	cmp r0, #9
 	bne .Lov05_0213a382
 	adds r0, r4, #0

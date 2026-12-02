@@ -350,7 +350,7 @@ arm7_data_037f8280: @ 0x037f8280
 arm7_func_037f8284: @ 0x037f8284
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fe708
+	.word 0xe51ff004, WLLIB_DmaClear32
 
 	thumb_func_start arm7_func_037f8290
 arm7_func_037f8290: @ 0x037f8290
@@ -4051,7 +4051,7 @@ InitTxCtrl: @ 0x037fb26c
 	mov r0, #0
 	mov r1, r6
 	mov r2, #0xb0
-	bl arm7_func_037fe708
+	bl WLLIB_DmaClear32
 	mov r1, #0
 	add r0, r7, #0x400
 	strh r1, [r0, #0x2c]
@@ -4338,7 +4338,7 @@ InitRxCtrl: @ 0x037fb618
 	mov r0, #0
 	mov r1, r5
 	mov r2, #0x50
-	bl arm7_func_037fe708
+	bl WLLIB_DmaClear32
 	mov r1, #0x8000
 	ldr r0, arm7_data_037fb738 @ =0x04808030
 	strh r1, [r0]

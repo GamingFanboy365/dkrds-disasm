@@ -5177,7 +5177,7 @@ DWC_ProcessInet: @ 0x0212f82c
 	ldrh r0, [r1, #6]
 	cmp r0, #0
 	beq .Lov05_0212f868
-	bl func_0206aff8
+	bl WCM_GetPhase
 	cmp r0, #9
 	beq .Lov05_0212f868
 	ldr r0, ov05_data_0212f86c @ =0x0214a4e0
@@ -6119,7 +6119,7 @@ ov05_data_0212ffa4: @ 0x0212ffa4
 ov05_data_0212ffa8: @ 0x0212ffa8
 	.word DWCi_GPErrorCallback
 ov05_data_0212ffac: @ 0x0212ffac
-	.word ov05_func_02130a7c
+	.word DWCi_GPRecvBuddyMessageCallback
 ov05_data_0212ffb0: @ 0x0212ffb0
 	.word DWCi_GPRecvBuddyRequestCallback
 ov05_data_0212ffb4: @ 0x0212ffb4
@@ -7614,8 +7614,8 @@ ov05_data_02130a74: @ 0x02130a74
 ov05_data_02130a78: @ 0x02130a78
 	.word 0x00000b01
 
-	thumb_func_start ov05_func_02130a7c
-ov05_func_02130a7c: @ 0x02130a7c
+	thumb_func_start DWCi_GPRecvBuddyMessageCallback
+DWCi_GPRecvBuddyMessageCallback: @ 0x02130a7c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	add r4, sp, #0

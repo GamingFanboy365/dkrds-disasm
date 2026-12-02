@@ -719,7 +719,7 @@ ov05_func_02126168: @ 0x02126168
 	adds r1, r2, r0
 	ldr r0, ov05_data_02126200 @ =0x00001648
 	str r1, [r2, r0]
-	bl func_0207b114
+	bl WM_GetDispersionScanPeriod
 	ldr r1, ov05_data_021261e8 @ =0x0214708c
 	ldr r2, [r1]
 	ldr r1, ov05_data_02126208 @ =0x00001650
@@ -3740,7 +3740,7 @@ ov05_func_021277d8: @ 0x021277d8
 	adds r1, r2, r0
 	ldr r0, ov05_data_021278c8 @ =0x00001374
 	str r1, [r2, r0]
-	bl func_0207b114
+	bl WM_GetDispersionScanPeriod
 	ldr r1, ov05_data_021278ac @ =0x021470a0
 	ldr r2, [r1]
 	ldr r1, ov05_data_021278d0 @ =0x0000137c
