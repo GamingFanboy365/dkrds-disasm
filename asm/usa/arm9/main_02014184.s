@@ -6668,7 +6668,7 @@ func_020170ac: @ 0x020170ac
 	str r0, [sp]
 	adds r0, r4, #4
 	movs r2, #8
-	bl func_0208aef0
+	bl __construct_array
 	adds r0, r4, #0
 	movs r1, #0x10
 	adds r0, #0x84
@@ -6710,7 +6710,7 @@ func_020170f8: @ 0x020170f8
 	str r0, [sp]
 	adds r0, r4, #4
 	movs r2, #8
-	bl func_0208aef0
+	bl __construct_array
 	movs r1, #0x20
 	adds r0, r1, #0
 	adds r0, #0xe4

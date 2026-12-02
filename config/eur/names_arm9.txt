@@ -1548,7 +1548,14 @@
 0x020871d8 swprintf
 0x020871f4 vswprintf
 0x0208c470 __destroy_global_chain
-0x0208c4d0 __construct_new_array
-0x0208c564 __construct_array
+0x0208c564 __construct_new_array
 0x0208c65c __destroy_arr
 0x0208c700 __destroy_new_array
+# propagated from usa arm9 by fingerprint
+0x0206c154 NNS_FndGetPrevListObject
+0x0206c164 NNS_FndGetNextListObject
+0x02078f4c DGT_Hash1GetDigest_R
+0x02078fcc DGT_Hash1SetSource
+0x02079064 DGT_Hash1Reset
+# propagated from usa arm9 by fingerprint
+0x0208c5f0 __construct_array

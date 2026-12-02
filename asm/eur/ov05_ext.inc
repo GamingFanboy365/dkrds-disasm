@@ -245,9 +245,9 @@
 	.thumb_set FS_CloseFile, 0x02078539
 	.thumb_set FS_ReadFile, 0x020785f9
 	.thumb_set FS_ChangeDir, 0x02078641
-	.thumb_set func_02078f4c, 0x02078f4d
-	.thumb_set func_02078fcc, 0x02078fcd
-	.thumb_set func_02079064, 0x02079065
+	.thumb_set DGT_Hash1GetDigest_R, 0x02078f4d
+	.thumb_set DGT_Hash1SetSource, 0x02078fcd
+	.thumb_set DGT_Hash1Reset, 0x02079065
 	.thumb_set TP_Init, 0x020798bd
 	.thumb_set TP_GetUserInfo, 0x02079905
 	.thumb_set TP_SetCalibrateParam, 0x0207997d

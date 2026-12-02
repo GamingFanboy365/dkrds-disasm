@@ -2887,8 +2887,8 @@ func_0208ad98: @ 0x0208ad98
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start __construct_new_array
-__construct_new_array: @ 0x0208add0
+	thumb_func_start func_0208add0
+func_0208add0: @ 0x0208add0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	mov r7, sp
@@ -2952,8 +2952,8 @@ __construct_new_array: @ 0x0208add0
 	add sp, #0x24
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start __construct_array
-__construct_array: @ 0x0208ae64
+	thumb_func_start __construct_new_array
+__construct_new_array: @ 0x0208ae64
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	mov r7, sp
@@ -3018,8 +3018,8 @@ __construct_array: @ 0x0208ae64
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0208aef0
-func_0208aef0: @ 0x0208aef0
+	thumb_func_start __construct_array
+__construct_array: @ 0x0208aef0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	mov r7, sp
@@ -3660,9 +3660,9 @@ data_0208b3f0: @ 0x0208b3f0
 	.word 0x00000095, 0x00700380, func_0208ad3c, 0x00000019
 	.word 0x00100080, __call_static_initializers, 0x0000001d, 0x00100180
 	.word __destroy_global_chain, 0x00000029, 0x00200380, func_0208ad98
-	.word 0x00000038, data_0208b364, __construct_new_array, 0x00000094
-	.word data_0208b378, __construct_array, 0x0000008a, data_0208b38c
-	.word func_0208aef0, 0x0000006c, data_0208b3a0, __destroy_arr
+	.word 0x00000038, data_0208b364, func_0208add0, 0x00000094
+	.word data_0208b378, __construct_new_array, 0x0000008a, data_0208b38c
+	.word __construct_array, 0x0000006c, data_0208b3a0, __destroy_arr
 	.word 0x00000064, data_0208b3b4, func_0208afc0, 0x00000040
 	.word data_0208b3dc, __destroy_new_array, 0x00000023, 0x00200780
 	.word func_0208b024, 0x00000009, 0x00100080, func_0208b02c
@@ -3750,7 +3750,7 @@ func_0208b858: @ 0x0208b858
 	ldr r1, data_0208b8c0 @ =0x0000010e
 	ldr r3, data_0208b8c4 @ =0x02017081
 	movs r2, #0x1c
-	bl func_0208aef0
+	bl __construct_array
 	ldr r0, data_0208b8c8 @ =0x020add4c
 	bl func_020170ac
 	ldr r1, data_0208b8cc @ =0x02095d38
@@ -3766,7 +3766,7 @@ func_0208b858: @ 0x0208b858
 	ldr r3, data_0208b8e0 @ =0x0201709d
 	movs r1, #0x5a
 	movs r2, #0x14
-	bl func_0208aef0
+	bl __construct_array
 	pop {r3, pc}
 data_0208b8a8: @ 0x0208b8a8
 	.word 0x020adde0
@@ -3849,21 +3849,21 @@ func_0208b924: @ 0x0208b924
 	ldr r3, data_0208b9cc @ =0x02041285
 	movs r1, #8
 	movs r2, #0x14
-	bl func_0208aef0
+	bl __construct_array
 	movs r0, #0
 	str r0, [sp]
 	ldr r0, data_0208b9d0 @ =0x020d0da0
 	ldr r3, data_0208b9cc @ =0x02041285
 	movs r1, #8
 	movs r2, #0x14
-	bl func_0208aef0
+	bl __construct_array
 	movs r0, #0
 	str r0, [sp]
 	ldr r0, data_0208b9d4 @ =0x020d0e40
 	ldr r3, data_0208b9cc @ =0x02041285
 	movs r1, #8
 	movs r2, #0x14
-	bl func_0208aef0
+	bl __construct_array
 	ldr r0, data_0208b9d8 @ =0x020d0cdc
 	bl func_02041078
 	ldr r5, data_0208b9dc @ =0x020d107c
@@ -3900,7 +3900,7 @@ func_0208b924: @ 0x0208b924
 	ldr r3, data_0208b9fc @ =0x0203f875
 	movs r1, #8
 	movs r2, #0x48
-	bl func_0208aef0
+	bl __construct_array
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 data_0208b9bc: @ 0x0208b9bc
@@ -4112,7 +4112,7 @@ func_0208bb48: @ 0x0208bb48
 	str r0, [sp]
 	ldr r0, data_0208bb84 @ =0x020d25f0
 	movs r2, #0x38
-	bl func_0208aef0
+	bl __construct_array
 	ldr r1, data_0208bb88 @ =0x0204f0bd
 	ldr r2, data_0208bb8c @ =0x020d25bc
 	movs r0, #0

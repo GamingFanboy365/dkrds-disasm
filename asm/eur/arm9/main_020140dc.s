@@ -7172,7 +7172,7 @@ func_020173b8: @ 0x020173b8
 	str r0, [sp]
 	adds r0, r4, #4
 	movs r2, #8
-	bl func_0208c5f0
+	bl __construct_array
 	adds r0, r4, #0
 	movs r1, #0x10
 	adds r0, #0x84
@@ -7214,7 +7214,7 @@ func_02017404: @ 0x02017404
 	str r0, [sp]
 	adds r0, r4, #4
 	movs r2, #8
-	bl func_0208c5f0
+	bl __construct_array
 	movs r1, #0x20
 	adds r0, r1, #0
 	adds r0, #0xe4

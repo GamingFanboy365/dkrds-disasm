@@ -675,7 +675,7 @@ Obj061_Ctor: @ 0x0205cdc8
 	adds r0, r4, r0
 	movs r1, #3
 	movs r2, #0x48
-	bl func_0208aef0
+	bl __construct_array
 	movs r0, #0xf6
 	lsls r0, r0, #2
 	adds r0, r4, r0

@@ -4620,8 +4620,8 @@ func_0206c118 0x0206c118 thumb
 MATH_MD5GetHash 0x0206c13c thumb
 MATH_MD5Update 0x0206c144 thumb
 MATH_MD5Init 0x0206c14c thumb
-func_0206c154 0x0206c154 thumb
-func_0206c164 0x0206c164 thumb
+NNS_FndGetPrevListObject 0x0206c154 thumb
+NNS_FndGetNextListObject 0x0206c164 thumb
 func_0206c174 0x0206c174 thumb
 func_0206c1b4 0x0206c1b4 thumb
 func_0206c200 0x0206c200 thumb
@@ -5351,9 +5351,9 @@ func_02078ad0 0x02078ad0 thumb
 func_02078b74 0x02078b74 thumb
 FS_LoadOverlay 0x02078b80 thumb
 func_02078bb0 0x02078bb0 thumb
-func_02078f4c 0x02078f4c thumb
-func_02078fcc 0x02078fcc thumb
-func_02079064 0x02079064 thumb
+DGT_Hash1GetDigest_R 0x02078f4c thumb
+DGT_Hash1SetSource 0x02078fcc thumb
+DGT_Hash1Reset 0x02079064 thumb
 func_0207908c 0x0207908c thumb
 func_020790e4 0x020790e4 thumb
 func_02079228 0x02079228 thumb
@@ -5856,9 +5856,9 @@ func_0208c43c 0x0208c43c thumb
 __call_static_initializers 0x0208c454 thumb
 __destroy_global_chain 0x0208c470 thumb
 func_0208c498 0x0208c498 thumb
-__construct_new_array 0x0208c4d0 thumb
-__construct_array 0x0208c564 thumb
-func_0208c5f0 0x0208c5f0 thumb
+func_0208c4d0 0x0208c4d0 thumb
+__construct_new_array 0x0208c564 thumb
+__construct_array 0x0208c5f0 thumb
 __destroy_arr 0x0208c65c thumb
 func_0208c6c0 0x0208c6c0 thumb
 __destroy_new_array 0x0208c700 thumb

@@ -2750,7 +2750,7 @@ func_02045988: @ 0x02045988
 	str r0, [sp]
 	adds r0, r4, #4
 	movs r2, #8
-	bl func_0208aef0
+	bl __construct_array
 	movs r0, #0x81
 	movs r1, #0x40
 	lsls r0, r0, #2

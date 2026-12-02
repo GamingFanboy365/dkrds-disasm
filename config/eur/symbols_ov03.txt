@@ -23,7 +23,7 @@ ov03_func_020e5bec 0x020e5bec thumb
 ov03_func_020e5c04 0x020e5c04 thumb
 ov03_func_020e5c14 0x020e5c14 thumb
 BossScene_OnVBlank 0x020e5c1c thumb
-ov03_func_020e5c40 0x020e5c40 thumb
+BossScene_SpawnObjects 0x020e5c40 thumb
 ov03_func_020e5dd4 0x020e5dd4 thumb
 ov03_func_020e5e00 0x020e5e00 thumb
 ov03_func_020e5e1c 0x020e5e1c thumb

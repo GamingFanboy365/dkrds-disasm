@@ -3781,7 +3781,7 @@ BalloonChallengeScene_Ctor: @ 0x020effc0
 	movs r1, #2
 	adds r0, r5, r0
 	movs r2, #0x1c
-	bl func_0208aef0
+	bl __construct_array
 	movs r0, #0x69
 	lsls r0, r0, #4
 	adds r0, r5, r0

@@ -36,3 +36,4 @@
 0x020edf84 thunk_Obj0E1_Draw  # this -= 0x48, then the draw method
 0x020ee504 Obj0C2_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x020ee538 thunk_Obj0C2_Draw  # this -= 0x48, then the draw method
+0x020e3320 BossScene_SpawnObjects # placements + the boss and players (Object_Spawn)

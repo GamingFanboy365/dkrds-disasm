@@ -828,6 +828,6 @@
 	.thumb_set snprintf, 0x02083911
 	.set _ll_mul, 0x0208ad54
 	.type _ll_mul, %function
-	.thumb_set func_0208c5f0, 0x0208c5f1
+	.thumb_set __construct_array, 0x0208c5f1
 	.thumb_set func_0208c6c0, 0x0208c6c1
 	.thumb_set __register_global_object, 0x0208c745

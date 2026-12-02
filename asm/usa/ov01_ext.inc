@@ -605,5 +605,5 @@
 	.type _fflt, %function
 	.set _ll_mul, 0x02089654
 	.type _ll_mul, %function
-	.thumb_set func_0208aef0, 0x0208aef1
+	.thumb_set __construct_array, 0x0208aef1
 	.thumb_set func_0208afc0, 0x0208afc1

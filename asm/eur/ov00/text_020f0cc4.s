@@ -4149,7 +4149,7 @@ ov00_func_020f2c54: @ 0x020f2c54
 	movs r1, #2
 	adds r0, r5, r0
 	movs r2, #0x1c
-	bl func_0208c5f0
+	bl __construct_array
 	movs r0, #0x69
 	lsls r0, r0, #4
 	adds r0, r5, r0

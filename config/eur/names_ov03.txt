@@ -36,3 +36,5 @@
 0x020f0ed4 thunk_Obj0C2_Draw
 0x020f1388 Obj158_Draw
 0x020f1448 thunk_Obj158_Draw
+# propagated from usa ov03 by fingerprint
+0x020e5c40 BossScene_SpawnObjects

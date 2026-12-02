@@ -180,14 +180,14 @@ ov05_func_0213d968: @ 0x0213d968
 	adds r5, r0, #0
 	adds r4, r1, #0
 	add r0, sp, #0x14
-	bl func_02079064
+	bl DGT_Hash1Reset
 	add r0, sp, #0x14
 	adds r1, r5, #0
 	movs r2, #0x18
-	bl func_02078fcc
+	bl DGT_Hash1SetSource
 	add r0, sp, #0
 	add r1, sp, #0x14
-	bl func_02078f4c
+	bl DGT_Hash1GetDigest_R
 	add r0, sp, #0
 	adds r0, #3
 	adds r1, r4, #0

@@ -3436,7 +3436,7 @@ func_020461e4: @ 0x020461e4
 	str r0, [sp]
 	adds r0, r4, #4
 	movs r2, #8
-	bl func_0208c5f0
+	bl __construct_array
 	movs r0, #0x81
 	movs r1, #0x40
 	lsls r0, r0, #2

@@ -62,3 +62,6 @@
 0x020f4830 Obj073_Draw
 0x020f4aac Obj056_Draw
 0x020f6fac thunk_Obj073_Draw
+# propagated from usa ov01 by fingerprint
+0x020e5568 HubScene_CreateHud
+0x020e5a98 HubScene_SetupPlacements

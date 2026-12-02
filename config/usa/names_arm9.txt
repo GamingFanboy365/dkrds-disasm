@@ -1536,8 +1536,7 @@
 0x02085af4 vswprintf
 0x02085ad8 swprintf
 0x0208ad70 __destroy_global_chain # runs the registered global destructors (list 0x020E21E4)
-0x0208add0 __construct_new_array  # operator new[] + constructor loop
-0x0208ae64 __construct_array
+0x0208ae64 __construct_new_array
 0x0208af5c __destroy_arr
 0x0208b000 __destroy_new_array    # __destroy_arr + operator delete[]
 # NitroWiFi SOC/SOCL
@@ -1547,3 +1546,11 @@
 0x02060fd8 SOC_RecvFrom
 0x0206103c SOC_Recv
 0x02060af0 SOC_InetNtoA           # "%d.%d.%d.%d"
+# digest library behind the MATH_MD5 wrappers
+0x02077968 DGT_Hash1Reset         # MATH_MD5Init tail-calls it (MD5 initial state)
+0x020778d0 DGT_Hash1SetSource     # MATH_MD5Update
+0x02077850 DGT_Hash1GetDigest_R   # MATH_MD5GetHash
+# NitroSystem foundation list (NNSFndList: head +0, tail +4, count +8, link offset +0x0A)
+0x0206aa64 NNS_FndGetPrevListObject  # NULL -> tail
+0x0206aa74 NNS_FndGetNextListObject  # NULL -> head
+0x0208aef0 __construct_array      # (block, n, size, ctor, dtor): ctor on each element

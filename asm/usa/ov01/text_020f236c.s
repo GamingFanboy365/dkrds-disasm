@@ -4007,7 +4007,7 @@ ov01_func_020f40cc: @ 0x020f40cc
 	str r1, [r0]
 	ldr r0, ov01_data_020f4374 @ =0x027e0bc8
 	ldr r0, [r0]
-	bl ov01_func_020e322c
+	bl HubScene_SpawnObjects
 	ldr r0, ov01_data_020f4378 @ =0x027e0ba8
 	movs r3, #0xf
 	ldr r0, [r0]

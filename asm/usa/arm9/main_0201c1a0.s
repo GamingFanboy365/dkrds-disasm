@@ -962,7 +962,7 @@ func_0201c8e4: @ 0x0201c8e4
 	movs r1, #8
 	adds r3, r2, #0
 	str r2, [sp]
-	bl __construct_new_array
+	bl func_0208add0
 	ldr r1, data_0201c994 @ =0x020d00ac
 	movs r3, #0
 	str r3, [r4, #4]

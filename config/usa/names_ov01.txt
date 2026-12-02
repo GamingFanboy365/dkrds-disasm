@@ -63,3 +63,6 @@
 0x020f200c Obj056_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x020e4c78 Obj029_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x020e4eec thunk_Obj029_Draw  # this -= 0x48, then the draw method
+0x020e2c28 HubScene_CreateHud     # Hud_Init + balloon/coin counters (Progress_GetBalloons, Progress_GetField28)
+0x020e322c HubScene_SpawnObjects  # ObjectManager_SpawnFromPlacement over the hub's placement list
+0x020e3158 HubScene_SetupPlacements  # walks placement types, gated by progress flags

@@ -6540,7 +6540,7 @@ func_020072fc: @ 0x020072fc
 	ldr r0, [r5, #0x34]
 	movs r2, #8
 	movs r3, #0
-	bl __construct_new_array
+	bl func_0208c4d0
 	str r0, [r5, #0x30]
 	movs r6, #0
 	str r6, [r5, #0x34]

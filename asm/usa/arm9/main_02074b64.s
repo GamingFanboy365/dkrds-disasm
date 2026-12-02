@@ -6050,8 +6050,8 @@ data_02077848: @ 0x02077848
 data_0207784c: @ 0x0207784c
 	.word data_0209da58
 
-	thumb_func_start func_02077850
-func_02077850: @ 0x02077850
+	thumb_func_start DGT_Hash1GetDigest_R
+DGT_Hash1GetDigest_R: @ 0x02077850
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
@@ -6065,7 +6065,7 @@ func_02077850: @ 0x02077850
 	adds r0, r5, #0
 	ldr r1, data_020778cc @ =0x0209da54
 	movs r2, #1
-	bl func_020778d0
+	bl DGT_Hash1SetSource
 	ldr r1, [r5, #0x10]
 	movs r3, #0
 	movs r0, #0x3f
@@ -6112,8 +6112,8 @@ func_02077850: @ 0x02077850
 data_020778cc: @ 0x020778cc
 	.word data_0209da54
 
-	thumb_func_start func_020778d0
-func_020778d0: @ 0x020778d0
+	thumb_func_start DGT_Hash1SetSource
+DGT_Hash1SetSource: @ 0x020778d0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -6189,8 +6189,8 @@ func_020778d0: @ 0x020778d0
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02077968
-func_02077968: @ 0x02077968
+	thumb_func_start DGT_Hash1Reset
+DGT_Hash1Reset: @ 0x02077968
 	ldr r1, data_02077980 @ =0x67452301
 	str r1, [r0]
 	ldr r1, data_02077984 @ =0xefcdab89

@@ -174,7 +174,7 @@ HubScene_Ctor: @ 0x020e2200
 	str r0, [r4, r1]
 .Lov01_020e2394:
 	adds r0, r4, #0
-	bl ov01_func_020e2c28
+	bl HubScene_CreateHud
 	adds r0, r4, #0
 	adds r0, #0xa0
 	ldr r0, [r0]
@@ -518,7 +518,7 @@ ov01_data_020e2614: @ 0x020e2614
 	ldr r1, ov01_data_020e2814 @ =0x027e0bd0
 	adds r0, r4, #0
 	ldr r1, [r1]
-	bl ov01_func_020e322c
+	bl HubScene_SpawnObjects
 .Lov01_020e2662:
 	adds r0, r4, #0
 	adds r0, #0xa0
@@ -528,7 +528,7 @@ ov01_data_020e2614: @ 0x020e2614
 	cmp r0, #0
 	beq .Lov01_020e2688
 	adds r0, r4, #0
-	bl ov01_func_020e3158
+	bl HubScene_SetupPlacements
 	movs r1, #0xce
 	lsls r1, r1, #2
 	adds r0, r4, r1
@@ -1222,8 +1222,8 @@ ov01_data_020e2c20: @ 0x020e2c20
 ov01_data_020e2c24: @ 0x020e2c24
 	.word ov01_data_020f5f68
 
-	thumb_func_start ov01_func_020e2c28
-ov01_func_020e2c28: @ 0x020e2c28
+	thumb_func_start HubScene_CreateHud
+HubScene_CreateHud: @ 0x020e2c28
 	push {r4, lr}
 	sub sp, #0x10
 	bl Hud_Init
@@ -1830,8 +1830,8 @@ ov01_func_020e3068: @ 0x020e3068
 ov01_data_020e3154: @ 0x020e3154
 	.word 0x027e0bc0
 
-	thumb_func_start ov01_func_020e3158
-ov01_func_020e3158: @ 0x020e3158
+	thumb_func_start HubScene_SetupPlacements
+HubScene_SetupPlacements: @ 0x020e3158
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r0, #0xa0
@@ -1936,8 +1936,8 @@ ov01_data_020e3224: @ 0x020e3224
 ov01_data_020e3228: @ 0x020e3228
 	.word 0x027e0bc4
 
-	thumb_func_start ov01_func_020e322c
-ov01_func_020e322c: @ 0x020e322c
+	thumb_func_start HubScene_SpawnObjects
+HubScene_SpawnObjects: @ 0x020e322c
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	ldr r1, ov01_data_020e32f8 @ =0x020d0c14
@@ -2124,7 +2124,7 @@ ov01_func_020e3384: @ 0x020e3384
 	str r0, [sp]
 	adds r0, r4, #4
 	movs r2, #8
-	bl func_0208aef0
+	bl __construct_array
 	movs r0, #0x81
 	movs r1, #0x40
 	lsls r0, r0, #2

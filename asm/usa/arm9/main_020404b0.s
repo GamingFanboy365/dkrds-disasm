@@ -6045,7 +6045,7 @@ func_02043424: @ 0x02043424
 	str r1, [sp, #4]
 	adds r1, r7, #0
 	movs r3, #8
-	bl __construct_array
+	bl __construct_new_array
 .L0204349e:
 	movs r6, #0
 	str r0, [r5]

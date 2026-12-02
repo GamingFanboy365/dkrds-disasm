@@ -7,14 +7,14 @@ ov01_func_020e5464 0x020e5464 thumb
 ov01_func_020e5524 0x020e5524 thumb
 ov01_func_020e5540 0x020e5540 thumb
 ov01_func_020e5548 0x020e5548 thumb
-ov01_func_020e5568 0x020e5568 thumb
+HubScene_CreateHud 0x020e5568 thumb
 HubScene_OnVBlank 0x020e55d8 thumb
 HubScene_Dtor 0x020e55f8 thumb
 HubScene_DeletingDtor 0x020e5710 thumb
 ov01_func_020e5830 0x020e5830 thumb
 ov01_func_020e585c 0x020e585c thumb
 ov01_func_020e59a8 0x020e59a8 thumb
-ov01_func_020e5a98 0x020e5a98 thumb
+HubScene_SetupPlacements 0x020e5a98 thumb
 ov01_func_020e5b6c 0x020e5b6c thumb
 ov01_func_020e5c50 0x020e5c50 thumb
 ov01_func_020e5cb8 0x020e5cb8 thumb

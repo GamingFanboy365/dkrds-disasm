@@ -669,7 +669,7 @@ ov03_data_020e4f6c: @ 0x020e4f6c
 	movs r1, #0
 .Lov03_020e50a4:
 	adds r0, r4, #0
-	bl ov03_func_020e5c40
+	bl BossScene_SpawnObjects
 .Lov03_020e50aa:
 	ldr r0, [r4, #0x6c]
 	lsls r1, r0, #3
@@ -2204,8 +2204,8 @@ BossScene_OnVBlank: @ 0x020e5c1c
 ov03_data_020e5c3c: @ 0x020e5c3c
 	.word 0x00000514
 
-	thumb_func_start ov03_func_020e5c40
-ov03_func_020e5c40: @ 0x020e5c40
+	thumb_func_start BossScene_SpawnObjects
+BossScene_SpawnObjects: @ 0x020e5c40
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r6, r0, #0
@@ -5180,7 +5180,7 @@ ov03_func_020e7364: @ 0x020e7364
 	str r0, [sp]
 	adds r0, r4, #4
 	movs r2, #8
-	bl func_0208c5f0
+	bl __construct_array
 	movs r0, #0x81
 	movs r1, #0x40
 	lsls r0, r0, #2

@@ -2804,13 +2804,13 @@ func_0206e1e4: @ 0x0206e1e4
 	adds r5, r0, #0
 	ldr r0, data_0206e238 @ =0x020d996c
 	movs r1, #0
-	bl func_0206c164
+	bl NNS_FndGetNextListObject
 	adds r4, r0, #0
 	cmp r4, #0
 	bne .L0206e21a
 	ldr r0, data_0206e23c @ =0x020d9978
 	movs r1, #0
-	bl func_0206c164
+	bl NNS_FndGetNextListObject
 	adds r4, r0, #0
 	adds r1, r4, #0
 	adds r1, #0x3d
@@ -2877,7 +2877,7 @@ func_0206e274: @ 0x0206e274
 	adds r5, r0, #0
 	ldr r0, data_0206e2b8 @ =0x020d9978
 	movs r1, #0
-	bl func_0206c164
+	bl NNS_FndGetNextListObject
 	adds r1, r0, #0
 	cmp r1, #0
 	beq .L0206e2a6
@@ -2892,7 +2892,7 @@ func_0206e274: @ 0x0206e274
 	cmp r2, r0
 	blo .L0206e2a6
 	adds r0, r4, #0
-	bl func_0206c164
+	bl NNS_FndGetNextListObject
 	adds r1, r0, #0
 	cmp r1, #0
 	bne .L0206e28a
@@ -2915,7 +2915,7 @@ func_0206e2bc: @ 0x0206e2bc
 	adds r5, r0, #0
 	adds r4, r1, #0
 	movs r1, #0
-	bl func_0206c164
+	bl NNS_FndGetNextListObject
 	adds r1, r0, #0
 	cmp r1, #0
 	beq .L0206e2ec
@@ -2929,7 +2929,7 @@ func_0206e2bc: @ 0x0206e2bc
 	cmp r2, r0
 	blo .L0206e2ec
 	adds r0, r5, #0
-	bl func_0206c164
+	bl NNS_FndGetNextListObject
 	adds r1, r0, #0
 	cmp r1, #0
 	bne .L0206e2d0
@@ -2992,7 +2992,7 @@ func_0206e348: @ 0x0206e348
 	adds r0, r6, #0
 	adds r0, #0xc
 	movs r1, #0
-	bl func_0206c164
+	bl NNS_FndGetNextListObject
 	adds r4, r0, #0
 	cmp r4, #0
 	bne .L0206e36c
@@ -3138,7 +3138,7 @@ func_0206e448: @ 0x0206e448
 	blo .L0206e492
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_0206c164
+	bl NNS_FndGetNextListObject
 	cmp r0, #0
 	bne .L0206e47c
 	movs r0, #0
@@ -3189,7 +3189,7 @@ func_0206e4c0: @ 0x0206e4c0
 	str r0, [sp, #4]
 	ldr r0, data_0206e5d0 @ =0x020d9978
 	movs r1, #0
-	bl func_0206c164
+	bl NNS_FndGetNextListObject
 	adds r5, r0, #0
 	cmp r5, #0
 	beq .L0206e5c6
@@ -3197,7 +3197,7 @@ func_0206e4c0: @ 0x0206e4c0
 .L0206e4da:
 	ldr r0, data_0206e5d0 @ =0x020d9978
 	adds r1, r5, #0
-	bl func_0206c164
+	bl NNS_FndGetNextListObject
 	str r0, [sp]
 	adds r0, r5, #0
 	adds r0, #0x2d
@@ -3547,7 +3547,7 @@ func_0206e748: @ 0x0206e748
 	movs r4, #0
 	ldr r0, data_0206e780 @ =0x020d9978
 	adds r1, r4, #0
-	bl func_0206c164
+	bl NNS_FndGetNextListObject
 	adds r1, r0, #0
 	cmp r1, #0
 	beq .L0206e778
@@ -3562,7 +3562,7 @@ func_0206e748: @ 0x0206e748
 	adds3 r4, r4, 1
 .L0206e76c:
 	adds r0, r6, #0
-	bl func_0206c164
+	bl NNS_FndGetNextListObject
 	adds r1, r0, #0
 	cmp r1, #0
 	bne .L0206e75e
@@ -4920,7 +4920,7 @@ func_0206f0bc: @ 0x0206f0bc
 .L0206f0e8:
 	adds r0, r5, #4
 	movs r1, #0
-	bl func_0206c154
+	bl NNS_FndGetPrevListObject
 	str r6, [r4, #8]
 	str r7, [r4, #0xc]
 	ldr r1, [sp]
@@ -4945,14 +4945,14 @@ func_0206f110: @ 0x0206f110
 	movs r7, #0
 	adds3 r0, r0, 4
 	adds r1, r7, #0
-	bl func_0206c154
+	bl NNS_FndGetPrevListObject
 	adds r5, r0, #0
 	cmp r5, #0
 	beq .L0206f170
 .L0206f126:
 	adds r0, r5, #0
 	movs r1, #0
-	bl func_0206c154
+	bl NNS_FndGetPrevListObject
 	adds r4, r0, #0
 	cmp r4, #0
 	beq .L0206f156
@@ -4970,7 +4970,7 @@ func_0206f110: @ 0x0206f110
 .L0206f148:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0206c154
+	bl NNS_FndGetPrevListObject
 	adds r4, r0, #0
 	cmp r4, #0
 	bne .L0206f134
@@ -4982,7 +4982,7 @@ func_0206f110: @ 0x0206f110
 	ldr r0, [sp]
 	adds3 r0, r0, 4
 	movs r1, #0
-	bl func_0206c154
+	bl NNS_FndGetPrevListObject
 	adds r5, r0, #0
 	cmp r5, #0
 	bne .L0206f126
@@ -6414,14 +6414,14 @@ func_0206fc14: @ 0x0206fc14
 	str r0, [sp]
 	adds r0, r5, #0
 	movs r1, #0
-	bl func_0206c164
+	bl NNS_FndGetNextListObject
 	adds r4, r0, #0
 	cmp r4, #0
 	beq .L0206fc54
 .L0206fc30:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0206c164
+	bl NNS_FndGetNextListObject
 	adds r6, r0, #0
 	ldr r0, [r4, #8]
 	cmp r0, r7

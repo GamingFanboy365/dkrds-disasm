@@ -596,7 +596,7 @@
 	.thumb_set MATH_CountPopulation, 0x02081981
 	.set _ll_mul, 0x0208ad54
 	.type _ll_mul, %function
-	.thumb_set func_0208c5f0, 0x0208c5f1
+	.thumb_set __construct_array, 0x0208c5f1
 	.thumb_set func_0208c6c0, 0x0208c6c1
 	.thumb_set __register_global_object, 0x0208c745
 	.thumb_set sym_0211ef58, 0x0211ef59

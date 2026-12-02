@@ -1372,7 +1372,7 @@ Obj0F3_Ctor: @ 0x0205157c
 	adds r0, r4, #0
 	adds r0, #0x70
 	movs r2, #0x40
-	bl func_0208c5f0
+	bl __construct_array
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xfc

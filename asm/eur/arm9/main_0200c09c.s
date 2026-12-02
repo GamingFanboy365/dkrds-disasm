@@ -5527,7 +5527,7 @@ PlacementList_Init: @ 0x0200e894
 	ldr r0, [r5, #4]
 	ldr r3, data_0200e958 @ =0x0200e95d
 	movs r1, #0x14
-	bl __construct_new_array
+	bl func_0208c4d0
 	str r0, [r5, #0xc]
 	movs r7, #0
 	ldr r0, [r5]
@@ -6949,7 +6949,7 @@ func_0200f258: @ 0x0200f258
 	str r0, [sp]
 	adds r0, r4, #4
 	movs r2, #8
-	bl func_0208c5f0
+	bl __construct_array
 	movs r0, #0x81
 	movs r1, #0x40
 	lsls r0, r0, #2

@@ -5514,7 +5514,7 @@ ov02_func_020e4e10: @ 0x020e4e10
 	movs r1, #2
 	adds r0, r4, r0
 	movs r2, #0x1c
-	bl func_0208aef0
+	bl __construct_array
 	adds r0, r4, #0
 	add sp, #4
 	pop {r3, r4, pc}

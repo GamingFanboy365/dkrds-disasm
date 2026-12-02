@@ -3200,7 +3200,7 @@ ModelInstance_Init: @ 0x02011c84
 	adds r1, r4, #0
 	movs r2, #0x10
 	str r3, [sp, #4]
-	bl __construct_array
+	bl __construct_new_array
 .L02011d4c:
 	str r0, [r5, #0x20]
 	ldr r0, [r5]

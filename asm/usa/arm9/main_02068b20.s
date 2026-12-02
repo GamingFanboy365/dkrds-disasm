@@ -3130,24 +3130,24 @@ MATH_MD5GetHash: @ 0x0206aa4c
 	ldr r3, data_0206aa50 @ =0x02077851
 	bx r3
 data_0206aa50: @ 0x0206aa50
-	.word func_02077850
+	.word DGT_Hash1GetDigest_R
 
 	thumb_func_start MATH_MD5Update
 MATH_MD5Update: @ 0x0206aa54
 	ldr r3, data_0206aa58 @ =0x020778d1
 	bx r3
 data_0206aa58: @ 0x0206aa58
-	.word func_020778d0
+	.word DGT_Hash1SetSource
 
 	thumb_func_start MATH_MD5Init
 MATH_MD5Init: @ 0x0206aa5c
 	ldr r3, data_0206aa60 @ =0x02077969
 	bx r3
 data_0206aa60: @ 0x0206aa60
-	.word func_02077968
+	.word DGT_Hash1Reset
 
-	thumb_func_start func_0206aa64
-func_0206aa64: @ 0x0206aa64
+	thumb_func_start NNS_FndGetPrevListObject
+NNS_FndGetPrevListObject: @ 0x0206aa64
 	cmp r1, #0
 	bne .L0206aa6c
 	ldr r0, [r0, #4]
@@ -3158,8 +3158,8 @@ func_0206aa64: @ 0x0206aa64
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206aa74
-func_0206aa74: @ 0x0206aa74
+	thumb_func_start NNS_FndGetNextListObject
+NNS_FndGetNextListObject: @ 0x0206aa74
 	cmp r1, #0
 	bne .L0206aa7c
 	ldr r0, [r0]
@@ -3422,7 +3422,7 @@ func_0206ac3c: @ 0x0206ac3c
 	adds r6, r0, #0
 	adds r5, r1, #0
 	movs r1, #0
-	bl func_0206aa74
+	bl NNS_FndGetNextListObject
 	adds r4, r0, #0
 	cmp r4, #0
 	beq .L0206ac7e
@@ -3446,7 +3446,7 @@ func_0206ac3c: @ 0x0206ac3c
 .L0206ac70:
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl func_0206aa74
+	bl NNS_FndGetNextListObject
 	adds r4, r0, #0
 	cmp r4, #0
 	bne .L0206ac4e
@@ -7725,13 +7725,13 @@ func_0206caf4: @ 0x0206caf4
 	adds r5, r0, #0
 	ldr r0, data_0206cb48 @ =0x020d704c
 	movs r1, #0
-	bl func_0206aa74
+	bl NNS_FndGetNextListObject
 	adds r4, r0, #0
 	cmp r4, #0
 	bne .L0206cb2a
 	ldr r0, data_0206cb4c @ =0x020d7058
 	movs r1, #0
-	bl func_0206aa74
+	bl NNS_FndGetNextListObject
 	adds r4, r0, #0
 	adds r1, r4, #0
 	adds r1, #0x3d
