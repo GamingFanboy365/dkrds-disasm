@@ -218,16 +218,34 @@ model code: `Model_GetMeshes` etc. in `config/usa/names_arm9.txt`; parser
 | `+0x00` | u16 | 1 |
 | `+0x02` | u16 | skeleton node count (0 = rigid model) |
 | `+0x04` | u16 | mesh count |
+| `+0x0C` | u16 | animated-texture count (entries at `+0x2C`) |
 | `+0x1C` | u32 | offset of the mesh records (always `0x30`) |
 | `+0x20` | u32 | offset of the embedded texture bundle (same layout as type `0x0C`) |
 | `+0x24` | u32 | offset of a table that starts with the model's texture name hashes |
 | `+0x28` | u32 | offset of a table of 6-byte entries (unknown) |
-| `+0x2C` | u32 | offset of a counted table of 8-byte entries with offsets (unknown; animations?) |
+| `+0x2C` | u32 | offset of the animated-texture table (see below) |
 
 Mesh record (16 bytes, `mesh count` of them back to back at `+0x1C`):
 `u16 vertex_count, u16 face_count, u32 vertices_offset, u32 faces_offset`
 (both relative to the record), `u16 part` (`0xFFFF` = always drawn,
 otherwise the renderer checks it before drawing), `u16 render flags`.
+Render flag `0x2` marks a **decal mesh**: eyes, pupils and mouths whose
+triangles reuse vertex positions of the mesh before it and so lie exactly
+on top of those faces (43 models, every one coplanar with its base mesh).
+The textures are A3I5/8bpp with soft alpha edges, so they are drawn
+blended on top rather than depth-tested against the face (a viewer has to
+nudge them forward or they vanish into the head; `tools/extract_assets.py`
+does that for the glTF/OBJ output).
+
+**Animated textures** (`+0x0C` count, table at `+0x2C`): entry *i* is
+`u32 target hash, u32 offset` (from the table start) of an ordinary
+texture bundle holding the frames -- 4 frames for most characters' blinking
+eyes, 2 or 9 for a couple of others. Frame 0 carries the target's hash and
+the model's own texture slot with that hash has flag `0x4000` (no data):
+the model set-up code (around `0x02011D98`, via `Model_GetEntry2C` and
+`Texture_Init`) loads frame 0 into the slot, and later frames are swapped
+in at runtime. 18 models use it (Diddy, Dixie, Timber, Drumstick, Taj,
+robed Wizpig...); without it their eyes render blank.
 
 - **Face** (26 bytes; block padded to 4): `u16 texture` (index into the
   model's texture bundle, `0xFFFF` = untextured), `u16 v0, v1, v2`,

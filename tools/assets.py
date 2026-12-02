@@ -160,7 +160,28 @@ def model(b):
                           (f[7:9], f[9:11], f[11:13])))
         meshes.append({"part": part, "flags": flags, "vertices": verts, "faces": faces})
     texs, pals, _ = texture_bundle(b, texsec)
-    return {"nodes": nnodes, "meshes": meshes, "textures": texs, "palettes": pals}
+    # +0x0C u16 count / +0x2C offset: animated textures (blinking eyes and the
+    # like). Entry i is {u32 target hash, u32 offset from the table} -> a
+    # texture bundle of frames (frame 0 carries the target's hash, the rest
+    # their own). The model's own slot for that hash has flag 0x4000 (no
+    # data); Texture_Init loads frame 0 into it when the model is set up
+    # (0x02011D98) and later frames are swapped in to animate it.
+    anims = []
+    nanim = struct.unpack_from("<H", b, 0x0C)[0]
+    tab = struct.unpack_from("<I", b, 0x2C)[0] if len(b) >= 0x30 else 0
+    for i in range(nanim if tab else 0):
+        h, off = struct.unpack_from("<II", b, tab + 8 * i)
+        ftex, fpal, _ = texture_bundle(b, tab + off)
+        anims.append({"hash": h, "frames": ftex, "palettes": fpal})
+    for an in anims:
+        if not an["frames"]:
+            continue
+        pals.extend(an["palettes"])
+        for k, t in enumerate(texs):
+            if t["hash"] == an["hash"] and not t["data"]:
+                f0 = an["frames"][0]
+                texs[k] = dict(f0, flags=(t["flags"] & ~0x4000) | (f0["flags"] & 0x10))
+    return {"nodes": nnodes, "meshes": meshes, "textures": texs, "palettes": pals, "texanims": anims}
 
 
 def world(b):

@@ -70,10 +70,12 @@ def decode_texture(t, pal):
             px.append(bgr555(c) + (255 if c & 0x8000 else 0,))
         img = Image.new("RGBA", (w, h))
         img.putdata(px)
-        return img
+        return set_wrap(img, t["flags"])
     if pal is None:
         return None
-    key = pal[0] == (255, 0, 255) or pal[0] == (0, 0, 0)  # colour 0 as transparent key
+    # bit 4 of the bundle flags = colour 0 transparent (TEXIMAGE_PARAM bit 29);
+    # magenta (the artists' key colour) is treated as transparent as well
+    key = bool(t["flags"] & 0x10) or pal[0] == (255, 0, 255)
     if fmt in (2, 3, 4):
         bpp = {2: 2, 3: 4, 4: 8}[fmt]
         mask = (1 << bpp) - 1
@@ -94,6 +96,15 @@ def decode_texture(t, pal):
         return None
     img = Image.new("RGBA", (w, h))
     img.putdata(px[:w * h])
+    return set_wrap(img, t["flags"])
+
+
+def set_wrap(img, flags):
+    """Texture flags bits 0-3 = repeat S, repeat T, flip S, flip T (as the
+    hardware's TEXIMAGE_PARAM bits 16-19); without repeat the DS clamps."""
+    if img is not None:
+        img.info["wrap"] = tuple("mirror" if flags & (4 << k) and flags & (1 << k) else
+                                 "repeat" if flags & (1 << k) else "clamp" for k in (0, 1))
     return img
 
 
@@ -142,6 +153,9 @@ def write_mtl(path, texnames, rel):
 
 def export_model(aid, m, store, out, mats=None):
     names = [store.write(aid, i, t, m["palettes"]) for i, t in enumerate(m["textures"])]
+    for i, an in enumerate(m.get("texanims", [])):  # eye-blink etc. frames
+        for k, t in enumerate(an["frames"]):
+            store.write(aid, f"anim{i}f{k}", t, m["palettes"])
     base = os.path.join(out, f"{aid:04x}")
     write_mtl(base + ".mtl", names, "../textures")
     sizes = [(t["width"] or 1, t["height"] or 1) for t in m["textures"]]
@@ -150,10 +164,18 @@ def export_model(aid, m, store, out, mats=None):
         f.write(f"mtllib {aid:04x}.mtl\n")
         vbase = 1
         vtn = 1
+        posed = [[A.skin_vertex(v, mats) if (mats and len(v) > 3) else v[:3] for v in mesh["vertices"]]
+                 for mesh in m["meshes"]]
+        allp = [p for ps in posed for p in ps] or [(0, 0, 0)]
+        ctr = [sum(p[k] for p in allp) / len(allp) for k in range(3)]
+        span = max(max(p[k] for p in allp) - min(p[k] for p in allp) for k in range(3)) or 1
         for k, mesh in enumerate(m["meshes"]):
-            f.write(f"o mesh{k}\n")
-            for v in mesh["vertices"]:
-                v = A.skin_vertex(v, mats) if (mats and len(v) > 3) else v
+            f.write(f"o mesh{k}" + (" (decal)" if mesh["flags"] & 2 else "") + "\n")
+            for v in posed[k]:
+                if mesh["flags"] & 2:  # lift decals (eyes) off the coplanar face so they don't z-fight
+                    d = [v[j] - ctr[j] for j in range(3)]
+                    ln = sum(x * x for x in d) ** 0.5 or 1
+                    v = [v[j] + d[j] / ln * 0.004 * span for j in range(3)]
                 f.write(f"v {v[0] / 4096:.5f} {v[1] / 4096:.5f} {v[2] / 4096:.5f}\n")
             cur = None
             for tex, idx, _col, uv in mesh["faces"]:
@@ -294,11 +316,39 @@ def model_tris(m, texs, mats=None):
     out = []
     for mesh in m["meshes"]:
         P = [(A.skin_vertex(v, mats) if (mats and len(v) > 3) else v[:3]) for v in mesh["vertices"]]
+        decal = bool(mesh["flags"] & 2)  # eyes etc.: drawn on top of coplanar base polys
         for tex, idx, col, uv in mesh["faces"]:
             T = texs[tex] if tex is not None and tex < len(texs) else None
             out.append((tuple(tuple(c / 4096 for c in P[i]) for i in idx),
                         tuple((x / 4096, y / 4096) for x, y in uv) if T is not None else None,
-                        tuple(bgr555(c) for c in col), T))
+                        tuple(bgr555(c) for c in col), T, decal))
+    return out
+
+
+def lift_decals(tris, amount=0.004):
+    """Copy of `tris` with decal triangles nudged off the surface they sit
+    on (away from the model centre), so viewers without the DS's decal
+    depth mode don't z-fight them away. For glTF/OBJ export only."""
+    pts = [p for t in tris for p in t[0]]
+    if not pts:
+        return tris
+    ctr = [sum(p[k] for p in pts) / len(pts) for k in range(3)]
+    span = max(max(p[k] for p in pts) - min(p[k] for p in pts) for k in range(3)) or 1.0
+    out = []
+    for t in tris:
+        if len(t) < 5 or not t[4]:
+            out.append(t)
+            continue
+        a, b, c = t[0]
+        u = [b[k] - a[k] for k in range(3)]
+        v = [c[k] - a[k] for k in range(3)]
+        n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
+        ln = sum(x * x for x in n) ** 0.5 or 1.0
+        mid = [(a[k] + b[k] + c[k]) / 3 for k in range(3)]
+        if sum(n[k] * (mid[k] - ctr[k]) for k in range(3)) < 0:
+            ln = -ln
+        d = [n[k] / ln * amount * span for k in range(3)]
+        out.append((tuple(tuple(p[k] + d[k] for k in range(3)) for p in t[0]),) + tuple(t[1:]))
     return out
 
 
@@ -328,7 +378,7 @@ def write_gltf(path, tris):
     for t in tris:
         groups.setdefault(id(t[3]) if t[3] is not None else None, []).append(t)
     buf = bytearray()
-    accessors, views, meshes_prims, images, textures, materials = [], [], [], [], [], []
+    accessors, views, meshes_prims, images, textures, materials, samplers = [], [], [], [], [], [], []
 
     def add_view(data, target):
         while len(buf) % 4:
@@ -339,7 +389,7 @@ def write_gltf(path, tris):
 
     for key, ts in groups.items():
         pos, uv, col = [], [], []
-        for p, u, c, _ in ts:
+        for p, u, c, *_ in ts:
             for k in range(3):
                 pos.extend(p[k])
                 uv.extend(u[k] if u else (0.0, 0.0))
@@ -365,9 +415,12 @@ def write_gltf(path, tris):
             png = io.BytesIO()
             tex.save(png, "PNG")
             images.append({"uri": "data:image/png;base64," + base64.b64encode(png.getvalue()).decode()})
-            textures.append({"source": len(images) - 1, "sampler": 0})
+            wrapc = {"repeat": 10497, "mirror": 33648, "clamp": 33071}
+            ws, wt = tex.info.get("wrap", ("repeat", "repeat"))
+            samplers.append({"magFilter": 9728, "minFilter": 9728, "wrapS": wrapc[ws], "wrapT": wrapc[wt]})
+            textures.append({"source": len(images) - 1, "sampler": len(samplers) - 1})
             mat["pbrMetallicRoughness"]["baseColorTexture"] = {"index": len(textures) - 1}
-            mat["alphaMode"] = "MASK"
+            mat["alphaMode"] = "BLEND" if all(len(t) > 4 and t[4] for t in ts) else "MASK"
         materials.append(mat)
         meshes_prims.append({"attributes": attrs, "material": len(materials) - 1})
     g = {"asset": {"version": "2.0", "generator": "dkrds-disasm extract_assets.py"},
@@ -377,7 +430,7 @@ def write_gltf(path, tris):
          "buffers": [{"byteLength": len(buf),
                       "uri": "data:application/octet-stream;base64," + base64.b64encode(bytes(buf)).decode()}],
          "bufferViews": views, "accessors": accessors, "materials": materials,
-         "samplers": [{"magFilter": 9728, "minFilter": 9728}]}
+         "samplers": samplers or [{"magFilter": 9728, "minFilter": 9728}]}
     if images:
         g["images"], g["textures"] = images, textures
     json.dump(g, open(path, "w"))
@@ -470,7 +523,7 @@ def main():
                         mats = A.pose_matrices(A.animation(a.get(clip)[2]), 0)
                     export_model(aid, m, store, os.path.join(out, "models"), mats)
                     tris = model_tris(m, model_textures(m, store), mats)
-                    write_gltf(os.path.join(out, "models", f"{aid:04x}.gltf"), tris)
+                    write_gltf(os.path.join(out, "models", f"{aid:04x}.gltf"), lift_decals(tris))
                     if want("previews"):
                         lab = f"0x{aid:04X}" + (f" posed by clip 0x{clip:04X}" if clip is not None else "")
                         MV.render(tris, size=512, yaw=math.pi).save(os.path.join(out, "previews", f"{aid:04x}_front.png"))

@@ -6,10 +6,13 @@ test). Used by tools/extract_assets.py for the PNG previews.
     render(tris, size=512, yaw=0, pitch=0) -> PIL.Image (RGBA)
     turnaround(tris, size=256) -> PIL.Image with five views
 
-`tris` is a list of ((p0, p1, p2), (uv0, uv1, uv2), (c0, c1, c2), tex)
+`tris` is a list of ((p0, p1, p2), (uv0, uv1, uv2), (c0, c1, c2), tex[, decal])
 with positions as (x, y, z) floats, UVs normalised (0..1, v down) or None,
-colours as (r, g, b) 0..255 and tex a PIL RGBA image or None. Models face
-+Z in their own space; the front view looks at them from +Z.
+colours as (r, g, b) 0..255 and tex a PIL RGBA image or None. Decal
+triangles (eyes, mouths: model meshes with flag 0x2) lie on top of other
+polygons; like the DS's decal mode they pass the depth test when level
+with what is already drawn and blend by texel alpha. Models face +Z in
+their own space; the front view looks at them from +Z.
 """
 import math
 
@@ -30,6 +33,16 @@ def _rotate(P, yaw, pitch):
     return np.stack([x, y, z], axis=-1)
 
 
+def _wrap(i, n, mode):
+    """Texel index wrap: DS clamp / repeat / mirrored repeat (flip)."""
+    if mode == "clamp":
+        return np.clip(i, 0, n - 1)
+    if mode == "mirror":
+        m = i % (2 * n)
+        return np.where(m < n, m, 2 * n - 1 - m)
+    return i % n
+
+
 def render(tris, size=512, yaw=0.0, pitch=0.0, background=(0, 0, 0, 0), margin=0.06, ss=2):
     """Orthographic render; yaw/pitch in radians (yaw 0 looks from -Z)."""
     W = size * ss
@@ -47,8 +60,10 @@ def render(tris, size=512, yaw=0.0, pitch=0.0, background=(0, 0, 0, 0), margin=0
     cbuf = np.zeros((W, W, 4), dtype=np.float64)
     cbuf[:] = background
     texarr = {}
+    eps = 0.003 * max(span, mx[2] - mn[2])
     for k, t in enumerate(tris):
-        _, uvs, cols, tex = t
+        _, uvs, cols, tex = t[:4]
+        decal = len(t) > 4 and t[4]
         sx, sy, sz = SX[k], SY[k], SZ[k]
         x0, x1 = max(int(sx.min()), 0), min(int(sx.max()) + 1, W - 1)
         y0, y1 = max(int(sy.min()), 0), min(int(sy.max()) + 1, W - 1)
@@ -66,11 +81,12 @@ def render(tris, size=512, yaw=0.0, pitch=0.0, background=(0, 0, 0, 0), margin=0
             continue
         z = w0 * sz[0] + w1 * sz[1] + w2 * sz[2]
         zb = zbuf[y0:y1 + 1, x0:x1 + 1]
-        m = inside & (z > zb)
+        m = inside & ((z >= zb - eps) if decal else (z > zb))
         if not m.any():
             continue
         c = np.array(cols, dtype=np.float64)
         rgb = (w0[..., None] * c[0] + w1[..., None] * c[1] + w2[..., None] * c[2])
+        alpha = None
         if tex is not None and uvs is not None:
             key = id(tex)
             if key not in texarr:
@@ -79,15 +95,24 @@ def render(tris, size=512, yaw=0.0, pitch=0.0, background=(0, 0, 0, 0), margin=0
             th, tw = ta.shape[0], ta.shape[1]
             u = w0 * uvs[0][0] + w1 * uvs[1][0] + w2 * uvs[2][0]
             v = w0 * uvs[0][1] + w1 * uvs[1][1] + w2 * uvs[2][1]
-            tx = (np.floor(u * tw).astype(np.int64)) % tw
-            ty = (np.floor(v * th).astype(np.int64)) % th
+            ws, wt = tex.info.get("wrap", ("repeat", "repeat"))
+            tx = _wrap(np.floor(u * tw).astype(np.int64), tw, ws)
+            ty = _wrap(np.floor(v * th).astype(np.int64), th, wt)
             s = ta[ty, tx]
-            m &= s[..., 3] >= 128  # alpha test for cut-out textures
             rgb = rgb * s[..., :3] / 255
-        zb[m] = z[m]
+            if decal:
+                m &= s[..., 3] > 0
+                alpha = s[..., 3:4] / 255
+            else:
+                m &= s[..., 3] >= 128  # alpha test for cut-out textures
         cb = cbuf[y0:y1 + 1, x0:x1 + 1]
-        cb[m, :3] = rgb[m]
-        cb[m, 3] = 255
+        if alpha is not None:  # blended decal: keep the depth of the surface below
+            cb[m, :3] = rgb[m] * alpha[m] + cb[m, :3] * (1 - alpha[m])
+            cb[m, 3] = np.maximum(cb[m, 3], alpha[m, 0] * 255)
+        else:
+            zb[m] = z[m]
+            cb[m, :3] = rgb[m]
+            cb[m, 3] = 255
     img = Image.fromarray(np.clip(cbuf, 0, 255).astype(np.uint8), "RGBA")
     return img.resize((size, size), Image.LANCZOS) if ss > 1 else img
 
