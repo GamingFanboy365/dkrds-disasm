@@ -32,10 +32,11 @@ Needs `make extract` first (reads build/<ver>/extract/). Writes to
                              side by side; <id>_<n>.png per cell; index.csv says
                              which palette was used and whether it came from
                              the code or is a guess
-  backgrounds/<id>.png       full-screen backgrounds (menus, T.T.'s screens, the
-                             track overview maps, title/ESRB): tilemap ->
-                             metatiles -> 4bpp tiles -> palette; index.csv
-                             lists the sets used (matched, not linked in data)
+  backgrounds/screenNN_bgL.png  every background layer of the game's BG
+                             table (menus, T.T.'s screens, track overview
+                             maps, title/ESRB, and the full scrolling map of
+                             every course); <id>.png for tilemaps the table
+                             does not list (sets guessed); index.csv
   files/                     the loose game files (2264/2265 as a PNG icon)
 
 Formats are described in docs/formats.md. Nothing extracted here is
@@ -145,31 +146,72 @@ def background_chains(kinds, use):
     return out
 
 
-def render_background(tm, mt, ts, pal):
-    """Tilemap of metatile indices -> RGB image (4x4 tiles of 8 px per
-    entry; tile entries: bits 0-9 tile, 10 h-flip, 11 v-flip, 12-15 palette)."""
+def render_background(tm, mt, ts, pal, bpp=4):
+    """Tilemap of metatile indices -> RGB image. Metatiles are 4x4 tiles
+    (32x32 px). Two metatile formats: 32-byte entries of BG tile entries
+    (bits 0-9 tile, 10 h-flip, 11 v-flip, 12-15 palette), or the 48-byte
+    split form used by the scrolling course maps (16 u16 tile numbers,
+    then 16 attribute bytes that the game shifts left by 10). Tile sets are
+    4bpp (32 bytes a tile) or 8bpp (64 bytes, one 256-colour palette)."""
     import numpy as np
     W, H = struct.unpack_from("<HH", tm, 0)
     idx = np.frombuffer(tm[4:4 + 2 * W * H], dtype=np.uint16).reshape(H, W)
     nm = struct.unpack_from("<I", mt, 0)[0]
-    M = np.frombuffer(mt[4:4 + 32 * nm], dtype=np.uint16).reshape(nm, 16)
+    if len(mt) == 4 + 48 * nm:
+        tnum = np.frombuffer(mt[4:4 + 32 * nm], dtype=np.uint16).reshape(nm, 16).astype(np.int64)
+        attr = np.frombuffer(mt[4 + 32 * nm:4 + 48 * nm], dtype=np.uint8).reshape(nm, 16).astype(np.int64) << 10
+    else:
+        e = np.frombuffer(mt[4:4 + 32 * nm], dtype=np.uint16).reshape(nm, 16).astype(np.int64)
+        tnum, attr = e & 0x3FF, e & 0xFC00
     nt = struct.unpack_from("<I", ts, 0)[0]
-    raw = np.frombuffer(ts[4:4 + 32 * nt], dtype=np.uint8)
-    T = np.stack([raw & 15, raw >> 4], axis=-1).reshape(nt, 8, 8)
+    if bpp == 8:
+        T = np.frombuffer(ts[4:4 + 64 * nt], dtype=np.uint8).reshape(-1, 8, 8)
+    else:
+        raw = np.frombuffer(ts[4:4 + 32 * nt], dtype=np.uint8)
+        T = np.stack([raw & 15, raw >> 4], axis=-1).reshape(-1, 8, 8)
     P = np.zeros((256, 3), dtype=np.uint8)
-    P[:len(pal)] = pal[:256]
+    P[:min(len(pal), 256)] = pal[:256]
     img = np.zeros((H * 32, W * 32, 3), dtype=np.uint8)
     for y in range(H):
         for x in range(W):
-            for k, e in enumerate(M[idx[y, x] % nm]):
-                t = T[(e & 0x3FF) % nt]
-                if e & 0x400:
+            m = idx[y, x] % nm
+            for k in range(16):
+                t = T[tnum[m, k] % len(T)]
+                a_ = attr[m, k]
+                if a_ & 0x400:
                     t = t[:, ::-1]
-                if e & 0x800:
+                if a_ & 0x800:
                     t = t[::-1]
                 ty, tx = (y * 4 + k // 4) * 8, (x * 4 + k % 4) * 8
-                img[ty:ty + 8, tx:tx + 8] = P[(e >> 12) * 16 + t]
+                img[ty:ty + 8, tx:tx + 8] = P[t if bpp == 8 else ((a_ >> 12) & 15) * 16 + t]
     return Image.fromarray(img, "RGB")
+
+
+def bg_table(ver):
+    """The game's background table in ARM9 (USA 0x0209BC4C, EUR 0x0209E540;
+    looked up by func_0205A530): 0x44-byte records {u16 id, s16 palette
+    asset, 4 x layer {u8 flags, u8 ?, s16 metatiles, s16 tiles, s16
+    tilemap, u32, s16, s16}}, ending with id 0x5C. Layer flags: bit 0
+    enabled, 0x20 8bpp tiles, 0x80 no assets (drawn at run time).
+    Returns [(id, palette, [(layer, flags, metatiles, tiles, tilemap)])]."""
+    b = open(f"build/{ver}/extract/arm9.bin", "rb").read()
+    for s in range(0, len(b) - 0x200, 2):
+        if b[s:s + 2] == b"\0\0" and all(struct.unpack_from("<H", b, s + 0x44 * k)[0] == k for k in range(1, 6)):
+            break
+    else:
+        return []
+    out = []
+    while True:
+        rid, pal = struct.unpack_from("<Hh", b, s)
+        if rid == 0x5C:
+            return out
+        layers = []
+        for L in range(4):
+            f, _, ma, ti, tm = struct.unpack_from("<BBhhh", b, s + 4 + 16 * L)
+            if f & 1 and not f & 0x80:
+                layers.append((L, f, ma, ti, tm))
+        out.append((rid, pal, layers))
+        s += 0x44
 
 
 def sprite_palette_table(ver, a, kinds):
@@ -967,18 +1009,33 @@ def main():
         nw, ns = export_sound(ver, os.path.join(out, "sound"))
         counts["wav"], counts["sseq"] = nw, ns
     if want("backgrounds"):
-        rows = []
-        for t, (m, ts, p, how) in background_chains([(e[0], e[2], e[3]) for e in entries], use).items():
+        rows, done = [], set()
+
+        def bg_out(name, t, m, ts, p, bpp, how):
             try:
-                render_background(a.get(t)[2], a.get(m)[2], a.get(ts)[2], palette_rgb(a.get(p)[2])).save(
-                    os.path.join(out, "backgrounds", f"{t:04x}.png"))
-                rows.append((f"0x{t:04X}", f"0x{m:04X}", f"0x{ts:04X}", f"0x{p:04X}", how))
+                render_background(a.get(t)[2], a.get(m)[2], a.get(ts)[2], palette_rgb(a.get(p)[2]), bpp).save(
+                    os.path.join(out, "backgrounds", name + ".png"))
+                rows.append((name, f"0x{t:04X}", f"0x{m:04X}", f"0x{ts:04X}", f"0x{p:04X}", bpp, how))
+                done.add(t)
             except Exception as e:  # pragma: no cover
-                print(f"0x{t:04X} background: {e}", file=sys.stderr)
+                print(f"{name} background: {e}", file=sys.stderr)
+        missing = []
+        for rid, pal, layers in bg_table(ver):
+            for L, f, m, ts, t in layers:
+                if not all(x in a.by_id for x in (m, ts, t, pal)):
+                    missing.append((rid, L, m, ts, t, pal))
+                    continue
+                bg_out(f"screen{rid:02d}_bg{L}", t, m, ts, pal, 8 if f & 0x20 else 4, "bg table")
+        for t, (m, ts, p, how) in background_chains([(e[0], e[2], e[3]) for e in entries], use).items():
+            if t not in done:
+                bg_out(f"{t:04x}", t, m, ts, p, 4, "guessed: " + how)
         with open(os.path.join(out, "backgrounds", "index.csv"), "w", newline="") as f:
             w = csv.writer(f)
-            w.writerow(["tilemap", "metatiles", "tiles", "palette", "matched_by"])
+            w.writerow(["file", "tilemap", "metatiles", "tiles", "palette", "bpp", "source"])
             w.writerows(rows)
+            for rid, L, m, ts, t, pal in missing:
+                w.writerow([f"screen{rid:02d}_bg{L}", f"0x{t:04X}", f"0x{m:04X}", f"0x{ts:04X}", f"0x{pal:04X}", "",
+                            "assets not in assets.bin"])
     if sprite_rows:
         with open(os.path.join(out, "sprites", "index.csv"), "w", newline="") as f:
             w = csv.writer(f)

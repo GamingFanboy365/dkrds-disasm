@@ -155,7 +155,7 @@ Type `0x00` is a family of 2D formats:
 | text table | 5 (EUR 6) | the per-language string tables `0x030A`-`0x030F`, see "Text tables" below |
 | object placements | 65 | the object layout of a level, see "Object placements" below |
 | graphics block | 47 | header `0, 1, 1, ...` with a data offset of `0x30` and the data size |
-| 48-byte blocks | 39 | `u32 count`, then `count` x 24 u16 values. **One per course, hub and boss** (always the asset just before a large tilemap, e.g. 48x40, and its tile set); the large per-course maps are built from them. The 24 values look like tile numbers (bits 0-12, with bits 13-15 set on some), but they are not a spatial 4x6/6x4/... tile block: not decoded yet |
+| 48-byte metatile set | 39 | `u32 count`, then `count` x 16 u16 tile numbers (4x4, row-major), then `count` x 16 attribute bytes (shifted left by 10 by the game: h/v flip in bits 0/1, palette in bits 2-5). The split form lets tile numbers go past 1023: used by the scrolling full-course maps (one per course, hub and boss), whose tile sets are bigger than VRAM. See "Backgrounds" below |
 | other | 20 | not identified yet: ten unused 3,608-byte assets `0x10C9`-`0x1117` (below), two copies of a 0x5B80-byte table (`0x0D1A` intro, `0x1196` credits), two large blobs used only by the final cutscene (`0x0F5A`, `0x0F7F`), and a handful of front-end/always-loaded blobs (`0x005E`, `0x005F`, `0x0060`, `0x11F4`, `0x084C`, `0x0F02`, `0x0FB5`, `0x08D8`) |
 
 **Unused recording-like assets `0x10C9`-`0x1117`** (ten, all in no
@@ -211,16 +211,36 @@ content.
 
 ### Backgrounds
 
-Full-screen 2D backgrounds (menu frames, T.T.'s clock screens, the
-title/ESRB screen, and the **bottom-screen overview map of every track**)
-are three assets plus a palette: a tilemap (`u16 W, u16 H`, then `W*H`
-u16 metatile numbers; 8x6 = one 256x192 screen), a metatile set (each
-entry 4x4 BG tile entries = a 32x32 block) and a 4bpp tile set, with a
-512-byte palette holding the 16 sub-palettes the tile entries select.
-Nothing in the data links them; they are usually stored as metatiles,
-tilemap, tiles, palette in consecutive IDs (36 of 46 in USA), and
-`tools/extract_assets.py` matches the others by index ranges and shared
-level manifests (`backgrounds/index.csv` says which).
+All tilemap backgrounds are listed in a **BG table** in ARM9 (USA
+`0x0209BC4C`, EUR `0x0209E540`, 91 records ending with ID `0x5C`; looked
+up by `func_0205A530`, loaded by `func_0205A558`): 0x44-byte records
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | u16 | screen ID |
+| `+0x02` | s16 | palette asset (512 bytes: 16 sub-palettes, or 256 colours) |
+| `+0x04` | 4 x 16 bytes | BG0..BG3: `u8 flags, u8 ?, s16 metatile set, s16 tile set, s16 tilemap, u32 (often 0x1000), s16, s16` |
+
+Layer flags: bit 0 = used, `0x20` = 8bpp tiles (64-byte tiles, one
+256-colour palette), `0x80` = no assets (a layer the code draws at run
+time). `func_02004DA8` picks the layer class: a plain one, or (tile set
+over 825 tiles, or over 512 with `0x20`) a **scrolling** one that keeps a
+33x25-tile window in VRAM and streams tiles in as the camera moves
+(vtable `0x020931EC`, `func_02006330`/`func_020064BC` fill rows and
+columns); that is what the full-course maps use.
+
+The pieces: a tilemap (`u16 W, u16 H`, then `W*H` u16 metatile numbers;
+8x6 = one 256x192 screen), a metatile set (4x4 tiles = 32x32 px each, in
+the 32-byte or 48-byte form above) and a tile set (`u32 count`, then 32-
+or 64-byte tiles). Besides menus, T.T.'s screens and the title, the table
+holds the small overview map and the full scrolling map of every course,
+hub and boss. `tools/extract_assets.py` renders every layer as
+`backgrounds/screenNN_bgL.png`; the few tilemaps the table does not list
+get a guessed set.
+
+Screens 1 and 2 and 85 point at assets (`0x036D`-`0x0377`,
+`0x03A6`-`0x03A9`, `0x0EF8`-`0x0EFB`) that are no longer in `assets.bin`
+(see `unused.md`).
 
 ### Sprite cell sets
 

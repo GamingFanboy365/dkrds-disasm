@@ -118,6 +118,14 @@ Highlights:
   Bluey's and others) fits its rig, so its intended pose is unknown; the
   extracted preview is necessarily scrambled.
 
+- **Backgrounds removed from the archive.** The BG table in ARM9 (see
+  `formats.md`, "Backgrounds") still has records for three screens whose
+  assets are not in `assets.bin` at all (the archive's ID list skips
+  them): screen 1 (BG2, 4bpp: metatiles `0x036D`, tiles `0x036F`, tilemap
+  `0x036E`, palette `0x0377`), screen 2 (BG1, 8bpp: `0x03A6`-`0x03A9`) and
+  screen 85 (BG0: `0x0EF8`-`0x0EFB`). They were taken out of the build
+  while their table entries stayed.
+
 - Code declares 341 asset dependencies (`AssetDeps_Add`, list 0); all but
   one are in some live manifest. The exception, `0x143A` (a 512-byte,
   256-colour palette next to `0x143B`, a graphic used by the track select
