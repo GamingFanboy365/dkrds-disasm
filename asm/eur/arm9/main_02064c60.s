@@ -2367,7 +2367,7 @@ yield_thread: @ 0x02065e00
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .L02065e16
-	bl func_02074bc0
+	bl OS_YieldThread
 	add sp, #4
 	pop {r3}
 	bx r3

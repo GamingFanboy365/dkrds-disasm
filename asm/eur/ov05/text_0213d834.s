@@ -471,7 +471,7 @@ writeDisable: @ 0x0213db7c
 .Lov05_0213db82:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_020772d0
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	beq .Lov05_0213db82
 	movs r0, #4
@@ -537,7 +537,7 @@ writeNvram: @ 0x0213dbf0
 .Lov05_0213dbfc:
 	adds r0, r7, #0
 	movs r1, #1
-	bl func_020772d0
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	beq .Lov05_0213dbfc
 	movs r0, #4
@@ -580,7 +580,7 @@ readNvram: @ 0x0213dc40
 .Lov05_0213dc52:
 	adds r0, r7, #0
 	movs r1, #1
-	bl func_020772d0
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	beq .Lov05_0213dc52
 	movs r0, #4

@@ -1595,7 +1595,7 @@ ov04_func_020e5728: @ 0x020e5728
 	ldr r1, ov04_data_020e586c @ =0x0000045c
 	adds r0, r5, r1
 	adds r1, r5, r1
-	blx func_020703a0
+	blx MTX_Inverse43
 	movs r0, #2
 	lsls r0, r0, #0x12
 	blx Math_Cos

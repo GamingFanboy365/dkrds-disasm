@@ -4334,8 +4334,8 @@ DWCi_Acc_SetLoginIdToUserData: @ 0x0205e958
 data_0205e998: @ 0x0205e998
 	.word 0xedb88320
 
-	thumb_func_start func_0205e99c
-func_0205e99c: @ 0x0205e99c
+	thumb_func_start DWCi_Acc_IsDirty
+DWCi_Acc_IsDirty: @ 0x0205e99c
 	ldr r3, data_0205e9a0 @ =0x0205e9a5
 	bx r3
 data_0205e9a0: @ 0x0205e9a0
@@ -4610,8 +4610,8 @@ SOCL_LinkIsOn: @ 0x0205eb84
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0205eba0
-func_0205eba0: @ 0x0205eba0
+	thumb_func_start SOCLi_DhcpTimeout
+SOCLi_DhcpTimeout: @ 0x0205eba0
 	ldr r1, data_0205ebac @ =0x020d2f00
 	ldr r2, [r1]
 	movs r0, #2
@@ -4784,7 +4784,7 @@ data_0205ecdc: @ 0x0205ecdc
 data_0205ece0: @ 0x0205ece0
 	.word 0x020d2f00
 data_0205ece4: @ 0x0205ece4
-	.word func_0205eba0
+	.word SOCLi_DhcpTimeout
 data_0205ece8: @ 0x0205ece8
 	.word 0x020d2efc
 data_0205ecec: @ 0x0205ecec
@@ -4792,7 +4792,7 @@ data_0205ecec: @ 0x0205ecec
 data_0205ecf0: @ 0x0205ecf0
 	.word CPSi_RecvCallbackFunc
 data_0205ecf4: @ 0x0205ecf4
-	.word func_02060350
+	.word SOCLi_TrashSocket
 
 	thumb_func_start SOCLi_StartupSOCL
 SOCLi_StartupSOCL: @ 0x0205ecf8
@@ -7849,8 +7849,8 @@ data_02060348: @ 0x02060348
 data_0206034c: @ 0x0206034c
 	.word SOCL_WriteBlock
 
-	thumb_func_start func_02060350
-func_02060350: @ 0x02060350
+	thumb_func_start SOCLi_TrashSocket
+SOCLi_TrashSocket: @ 0x02060350
 	push {r4, r5, lr}
 	sub sp, #4
 	blx OS_DisableInterrupts
@@ -7860,7 +7860,7 @@ func_02060350: @ 0x02060350
 	cmp r0, #0
 	beq .L0206036c
 .L02060362:
-	bl func_020603f0
+	bl SOCLi_CleanupSocket
 	ldr r0, [r4]
 	cmp r0, #0
 	bne .L02060362
@@ -7875,8 +7875,8 @@ func_02060350: @ 0x02060350
 data_0206037c: @ 0x0206037c
 	.word 0x020d2f68
 
-	thumb_func_start func_02060380
-func_02060380: @ 0x02060380
+	thumb_func_start SOCLi_FreeCommandPipe
+SOCLi_FreeCommandPipe: @ 0x02060380
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -7929,8 +7929,8 @@ func_02060380: @ 0x02060380
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020603f0
-func_020603f0: @ 0x020603f0
+	thumb_func_start SOCLi_CleanupSocket
+SOCLi_CleanupSocket: @ 0x020603f0
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	cmp r5, #0
@@ -7950,9 +7950,9 @@ func_020603f0: @ 0x020603f0
 	cmp r2, #0
 	beq .L02060420
 	ldr r0, [r5, #0x68]
-	bl func_02060380
+	bl SOCLi_FreeCommandPipe
 	ldr r0, [r5, #0x64]
-	bl func_02060380
+	bl SOCLi_FreeCommandPipe
 	b .L0206046e
 .L02060420:
 	cmp r0, #1
@@ -7987,13 +7987,13 @@ func_020603f0: @ 0x020603f0
 	adds r0, r1, r0
 	bl OS_WakeupThread
 	ldr r0, [r5, #0x64]
-	bl func_02060380
+	bl SOCLi_FreeCommandPipe
 	b .L0206046e
 .L02060464:
 	cmp r0, #2
 	bne .L0206046e
 	ldr r0, [r5, #0x68]
-	bl func_02060380
+	bl SOCLi_FreeCommandPipe
 .L0206046e:
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
@@ -8235,7 +8235,7 @@ func_02060614: @ 0x02060614
 	movs r0, #0x19
 	mvns r4, r0
 .L02060646:
-	bl func_02060350
+	bl SOCLi_TrashSocket
 	b .L02060662
 .L0206064c:
 	bl CPS_CalmDown

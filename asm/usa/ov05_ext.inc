@@ -90,12 +90,12 @@
 	.thumb_set NNS_FndCreateExpHeapEx, 0x0206aced
 	.thumb_set NNS_G2dFontGetCharWidthsFromIndex, 0x0206b395
 	.thumb_set NNS_G2dFontFindGlyphIndex, 0x0206b3c5
-	.thumb_set func_0206b3f8, 0x0206b3f9
+	.thumb_set NNS_G2dFontInitAuto, 0x0206b3f9
 	.thumb_set NNS_G2dArrangeOBJ1D, 0x0206b4ad
 	.thumb_set NNSi_G2dCalcRequiredOBJ, 0x0206b6d9
-	.thumb_set func_0206b774, 0x0206b775
+	.thumb_set NNS_G2dCharCanvasInitForOBJ2DRect, 0x0206b775
 	.thumb_set NNS_G2dCharCanvasInitForOBJ1D, 0x0206b80d
-	.thumb_set func_0206b888, 0x0206b889
+	.thumb_set NNS_G2dCharCanvasInitForBG, 0x0206b889
 	.thumb_set NNS_G2dCharCanvasDrawChar, 0x0206b8b9
 	.thumb_set func_0206c218, 0x0206c219
 	.thumb_set func_0206c294, 0x0206c295
@@ -204,8 +204,8 @@
 	.thumb_set OS_CreateAlarm, 0x02074325
 	.thumb_set OS_SetAlarm, 0x020743f9
 	.thumb_set OS_CancelAlarm, 0x02074441
-	.set func_020745a8, 0x020745a8
-	.type func_020745a8, %function
+	.set OS_SpinWait, 0x020745a8
+	.type OS_SpinWait, %function
 	.thumb_set OS_WaitVBlankIntr, 0x020745b5
 	.thumb_set OS_GetMacAddress, 0x020746f9
 	.thumb_set OS_GetOwnerInfo, 0x0207470d
@@ -228,7 +228,7 @@
 	.set MI_UncompressLZ8, 0x02074db8
 	.type MI_UncompressLZ8, %function
 	.thumb_set PXI_SetFifoRecvCallback, 0x02075b89
-	.thumb_set func_02075bd4, 0x02075bd5
+	.thumb_set PXI_IsCallbackReady, 0x02075bd5
 	.thumb_set PXI_SendWordByFifo, 0x02075bf9
 	.thumb_set func_02076828, 0x02076829
 	.thumb_set func_0207686c, 0x0207686d
@@ -258,7 +258,7 @@
 	.thumb_set TP_WaitBusy, 0x02078715
 	.thumb_set TP_CheckError, 0x02078725
 	.thumb_set func_02078e4c, 0x02078e4d
-	.thumb_set func_020790f0, 0x020790f1
+	.thumb_set PM_SetLCDPower, 0x020790f1
 	.thumb_set PMi_SendLEDPatternCommand, 0x0207914d
 	.thumb_set PM_GetLEDPattern, 0x02079199
 	.thumb_set RTC_Init, 0x02079279
@@ -268,10 +268,10 @@
 	.thumb_set CARD_LockRom, 0x02079aad
 	.thumb_set CARD_UnlockRom, 0x02079ac1
 	.thumb_set func_0207a3f4, 0x0207a3f5
-	.thumb_set func_0207adfc, 0x0207adfd
-	.thumb_set func_0207aec0, 0x0207aec1
+	.thumb_set WM_SetIndCallback, 0x0207adfd
+	.thumb_set WM_ReadStatus, 0x0207aec1
 	.thumb_set WM_GetAllowedChannel, 0x0207b051
-	.thumb_set func_0207b06c, 0x0207b06d
+	.thumb_set WM_GetLinkLevel, 0x0207b06d
 	.thumb_set WM_GetDispersionBeaconPeriod, 0x0207b0cd
 	.thumb_set func_0207b114, 0x0207b115
 	.thumb_set func_0207b15c, 0x0207b15d
@@ -282,7 +282,7 @@
 	.thumb_set WM_SetParentParameter, 0x0207b3a1
 	.thumb_set WM_StartParent, 0x0207b49d
 	.thumb_set WM_EndParent, 0x0207b4a9
-	.thumb_set func_0207b554, 0x0207b555
+	.thumb_set WM_StartScanEx, 0x0207b555
 	.thumb_set WM_Disconnect, 0x0207b6d9
 	.thumb_set WM_StartMP, 0x0207b8b9
 	.thumb_set WM_EndMP, 0x0207ba39

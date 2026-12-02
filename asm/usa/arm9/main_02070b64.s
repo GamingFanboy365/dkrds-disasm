@@ -3483,7 +3483,7 @@ OSi_DoTryLockByWord: @ 0x0207258c
 .L020725a8:
 	adds r0, r5, #0
 	adds r1, r6, #0
-	blx func_02074db0
+	blx MI_SwapWord
 	str r0, [sp, #4]
 	cmp r0, #0
 	bne .L020725be
@@ -3614,8 +3614,8 @@ OSi_FreeCardBus: @ 0x0207266c
 data_02072678: @ 0x02072678
 	.word 0x04000204
 
-	thumb_func_start func_0207267c
-func_0207267c: @ 0x0207267c
+	thumb_func_start OS_ReadOwnerOfLockWord
+OS_ReadOwnerOfLockWord: @ 0x0207267c
 	ldrh r0, [r0, #4]
 	bx lr
 
@@ -5596,8 +5596,8 @@ func_020734bc: @ 0x020734bc
 	blx OS_RestoreInterrupts
 	pop {r4, pc}
 
-	thumb_func_start func_020734d0
-func_020734d0: @ 0x020734d0
+	thumb_func_start OS_YieldThread
+OS_YieldThread: @ 0x020734d0
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, data_02073538 @ =0x020d85e4
 	movs r7, #0
@@ -7717,10 +7717,10 @@ OS_GetProcMode: @ 0x0207459c
 	and r0, r0, #0x1f
 	bx lr
 
-	arm_func_start func_020745a8
-func_020745a8: @ 0x020745a8
+	arm_func_start OS_SpinWait
+OS_SpinWait: @ 0x020745a8
 	subs r0, r0, #4
-	bhs func_020745a8
+	bhs OS_SpinWait
 	bx lr
 
 	thumb_func_start OS_WaitVBlankIntr
@@ -7749,7 +7749,7 @@ OS_InitReset: @ 0x020745c8
 .L020745f0:
 	mov r0, r5
 	mov r1, r4
-	blx func_02075bd4
+	blx PXI_IsCallbackReady
 	cmp r0, #0
 	beq .L020745f0
 	ldr r1, data_02074618 @ =0x0207461c

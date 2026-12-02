@@ -3891,7 +3891,7 @@ ov02_func_020f6ba0: @ 0x020f6ba0
 	ldr r0, ov02_data_020f6bdc @ =0x04001050
 	adds r2, r1, #0
 	movs r3, #4
-	bl func_020721e4
+	bl G2x_SetBlendBrightnessExt_
 	movs r1, #1
 	ldr r0, ov02_data_020f6be0 @ =0x00001482
 	strb r1, [r4, r0]

@@ -2238,7 +2238,7 @@ DWCi_FNTlFormBgEx: @ 0x0212e15c
 	ldr r1, [r4, #0x30]
 	ldr r2, [sp, #0x10]
 	adds r3, r6, #0
-	bl func_0206cf78
+	bl NNS_G2dCharCanvasInitForBG
 	ldr r0, ov05_data_0212e230 @ =0x0214a464
 	ldr r1, [r0]
 	movs r0, #0xc
@@ -2268,7 +2268,7 @@ DWCi_FNTlFormBgEx: @ 0x0212e15c
 	str r1, [sp, #0xc]
 	ldr r1, [sp, #0x10]
 	adds r2, r6, #0
-	bl func_0206ce64
+	bl NNS_G2dCharCanvasInitForOBJ2DRect
 	adds r0, r4, #0
 	movs r1, #0
 	bl DWCi_FNTlClear
@@ -2474,7 +2474,7 @@ DWCi_FNTlInit: @ 0x0212e354
 	adds r2, r1, r4
 	ldr r1, ov05_data_0212e3c8 @ =0x0000078c
 	ldr r1, [r2, r1]
-	bl func_0206cae8
+	bl NNS_G2dFontInitAuto
 	adds3 r5, r5, 4
 	adds3 r4, r4, 4
 	adds r6, #0xc
@@ -3038,7 +3038,7 @@ ov05_func_0212e788: @ 0x0212e788
 	cmp r0, #0
 	bne .Lov05_0212e7d4
 	movs r0, #1
-	bl func_0207a7ec
+	bl PM_SetLCDPower
 	cmp r0, #0
 	beq .Lov05_0212e7d4
 	movs r1, #0
@@ -3055,7 +3055,7 @@ ov05_func_0212e788: @ 0x0212e788
 	cmp r0, #0
 	beq .Lov05_0212e7d4
 	movs r0, #0
-	bl func_0207a7ec
+	bl PM_SetLCDPower
 	cmp r0, #0
 	beq .Lov05_0212e7d4
 	movs r1, #1
@@ -4442,7 +4442,7 @@ DWCi_RepairVram: @ 0x0212f15c
 	ldr r1, ov05_data_0212f230 @ =0x0400101c
 	str r0, [r1]
 	movs r0, #1
-	bl func_0207a7ec
+	bl PM_SetLCDPower
 	add sp, #4
 	pop {pc}
 ov05_data_0212f208: @ 0x0212f208

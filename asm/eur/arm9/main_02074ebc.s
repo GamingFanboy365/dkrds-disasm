@@ -1761,10 +1761,10 @@ OS_GetProcMode: @ 0x02075c98
 	and r0, r0, #0x1f
 	bx lr
 
-	arm_func_start func_02075ca4
-func_02075ca4: @ 0x02075ca4
+	arm_func_start OS_SpinWait
+OS_SpinWait: @ 0x02075ca4
 	subs r0, r0, #4
-	bhs func_02075ca4
+	bhs OS_SpinWait
 	bx lr
 
 	thumb_func_start OS_WaitVBlankIntr
@@ -1793,7 +1793,7 @@ OS_InitReset: @ 0x02075cc4
 .L02075cec:
 	mov r0, r5
 	mov r1, r4
-	blx func_020772d0
+	blx PXI_IsCallbackReady
 	cmp r0, #0
 	beq .L02075cec
 	ldr r1, data_02075d14 @ =0x02075d18
@@ -2625,8 +2625,8 @@ MI_CpuCopy8: @ 0x0207637c
 	strh r0, [r1]
 	bx lr
 
-	arm_func_start func_020764ac
-func_020764ac: @ 0x020764ac
+	arm_func_start MI_SwapWord
+MI_SwapWord: @ 0x020764ac
 	swp r0, r0, [r1]
 	bx lr
 
@@ -3345,7 +3345,7 @@ func_02076a54: @ 0x02076a54
 	adds r0, r5, #0
 	blx OS_RestoreInterrupts
 	adds r0, r6, #0
-	blx func_02075ca4
+	blx OS_SpinWait
 	blx OS_DisableInterrupts
 	adds r5, r0, #0
 	bl func_02076ec4
@@ -3543,7 +3543,7 @@ func_02076b80: @ 0x02076b80
 	adds r0, r5, #0
 	blx OS_RestoreInterrupts
 	adds r0, r6, #0
-	blx func_02075ca4
+	blx OS_SpinWait
 	blx OS_DisableInterrupts
 	adds r5, r0, #0
 .L02076c04:
@@ -3761,7 +3761,7 @@ func_02076d7c: @ 0x02076d7c
 	beq .L02076db2
 	movs r0, #7
 	movs r1, #1
-	bl func_020772d0
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	bne .L02076db2
 	movs r5, #0x64
@@ -3769,10 +3769,10 @@ func_02076d7c: @ 0x02076d7c
 	movs r6, #1
 .L02076da0:
 	adds r0, r5, #0
-	blx func_02075ca4
+	blx OS_SpinWait
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl func_020772d0
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	beq .L02076da0
 .L02076db2:
@@ -4377,10 +4377,10 @@ func_020771d0: @ 0x020771d0
 	ldr r3, data_020771d4 @ =0x020771d9
 	bx r3
 data_020771d4: @ 0x020771d4
-	.word func_020771d8
+	.word PXI_InitFifo
 
-	thumb_func_start func_020771d8
-func_020771d8: @ 0x020771d8
+	thumb_func_start PXI_InitFifo
+PXI_InitFifo: @ 0x020771d8
 	push {r3, r4, r5, r6, r7, lr}
 	blx OS_DisableInterrupts
 	str r0, [sp]
@@ -4511,8 +4511,8 @@ data_020772c8: @ 0x020772c8
 data_020772cc: @ 0x020772cc
 	.word 0x027ffc00
 
-	thumb_func_start func_020772d0
-func_020772d0: @ 0x020772d0
+	thumb_func_start PXI_IsCallbackReady
+PXI_IsCallbackReady: @ 0x020772d0
 	push {r3, r4}
 	movs r3, #1
 	adds r2, r3, #0
@@ -7519,8 +7519,8 @@ data_020787f0: @ 0x020787f0
 data_020787f4: @ 0x020787f4
 	.word 0x020dceb4
 
-	thumb_func_start func_020787f8
-func_020787f8: @ 0x020787f8
+	thumb_func_start FSi_GetOverlayBinarySize
+FSi_GetOverlayBinarySize: @ 0x020787f8
 	ldr r2, [r0, #0x1c]
 	movs r1, #1
 	lsrs r3, r2, #0x18
@@ -7533,8 +7533,8 @@ func_020787f8: @ 0x020787f8
 	ldr r0, [r0, #8]
 	bx lr
 
-	thumb_func_start func_0207880c
-func_0207880c: @ 0x0207880c
+	thumb_func_start FS_ClearOverlayImage
+FS_ClearOverlayImage: @ 0x0207880c
 	push {r4, r5, r6, lr}
 	ldr r4, [r0, #4]
 	ldr r5, [r0, #8]
@@ -7750,10 +7750,10 @@ FS_LoadOverlayImage: @ 0x02078988
 	pop {r3, r4, r5, pc}
 .L020789b0:
 	adds r0, r4, #0
-	bl func_020787f8
+	bl FSi_GetOverlayBinarySize
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl func_0207880c
+	bl FS_ClearOverlayImage
 	ldr r1, [r4, #4]
 	add r0, sp, #8
 	adds r2, r5, #0
@@ -7823,7 +7823,7 @@ data_02078a38: @ 0x02078a38
 FS_StartOverlay: @ 0x02078a3c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
-	bl func_020787f8
+	bl FSi_GetOverlayBinarySize
 	adds r6, r0, #0
 	ldr r0, data_02078ac4 @ =0x027ffc40
 	ldrh r0, [r0]
@@ -7895,8 +7895,8 @@ data_02078ac8: @ 0x02078ac8
 data_02078acc: @ 0x02078acc
 	.word data_020a0f20
 
-	thumb_func_start func_02078ad0
-func_02078ad0: @ 0x02078ad0
+	thumb_func_start FS_EndOverlay
+FS_EndOverlay: @ 0x02078ad0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	str r0, [sp]
@@ -7991,10 +7991,10 @@ func_02078ad0: @ 0x02078ad0
 data_02078b70: @ 0x02078b70
 	.word 0x020e4b04
 
-	thumb_func_start func_02078b74
-func_02078b74: @ 0x02078b74
+	thumb_func_start FS_UnloadOverlayImage
+FS_UnloadOverlayImage: @ 0x02078b74
 	push {r3, lr}
-	bl func_02078ad0
+	bl FS_EndOverlay
 	movs r0, #1
 	pop {r3, pc}
 	.byte 0x00, 0x00
@@ -8025,8 +8025,8 @@ FS_LoadOverlay: @ 0x02078b80
 	add sp, #0x2c
 	pop {pc}
 
-	thumb_func_start func_02078bb0
-func_02078bb0: @ 0x02078bb0
+	thumb_func_start ProcessBlock
+ProcessBlock: @ 0x02078bb0
 	push {r4, r5, r6, r7}
 	sub sp, #0xf8
 	str r0, [sp]

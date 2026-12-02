@@ -2830,7 +2830,7 @@ arm7_data_03801918: @ 0x03801918
 arm7_func_0380191c: @ 0x0380191c
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fcccc
+	.word 0xe51ff004, OS_SendMessage
 
 	thumb_func_start arm7_func_03801928
 arm7_func_03801928: @ 0x03801928
@@ -3005,7 +3005,7 @@ arm7_data_03801c6c: @ 0x03801c6c
 arm7_func_03801c70: @ 0x03801c70
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fc2b0
+	.word 0xe51ff004, OS_SetThreadPriority
 
 	thumb_func_start arm7_func_03801c7c
 arm7_func_03801c7c: @ 0x03801c7c
@@ -3828,7 +3828,7 @@ arm7_data_0380228c: @ 0x0380228c
 arm7_func_03802290: @ 0x03802290
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fc20c
+	.word 0xe51ff004, OS_Sleep
 
 	thumb_func_start arm7_func_0380229c
 arm7_func_0380229c: @ 0x0380229c
@@ -3975,13 +3975,13 @@ arm7_data_038023a8: @ 0x038023a8
 arm7_func_038023ac: @ 0x038023ac
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fc45c
+	.word 0xe51ff004, OS_SleepThread
 
 	thumb_func_start arm7_func_038023b8
 arm7_func_038023b8: @ 0x038023b8
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fc3e0
+	.word 0xe51ff004, OS_WakeupThread
 
 	thumb_func_start arm7_func_038023c4
 arm7_func_038023c4: @ 0x038023c4
@@ -5631,7 +5631,7 @@ arm7_data_03803174: @ 0x03803174
 arm7_func_03803178: @ 0x03803178
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fe390
+	.word 0xe51ff004, OS_IsVAlarmAvailable
 
 	thumb_func_start arm7_func_03803184
 arm7_func_03803184: @ 0x03803184
@@ -6815,13 +6815,13 @@ arm7_data_03803bec: @ 0x03803bec
 arm7_func_03803bf0: @ 0x03803bf0
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fbc50
+	.word 0xe51ff004, OS_DisableIrqMask
 
 	thumb_func_start arm7_func_03803bfc
 arm7_func_03803bfc: @ 0x03803bfc
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fbcc4, 0x68004801, 0x46c04770
+	.word 0xe51ff004, OS_SetIrqMask, 0x68004801, 0x46c04770
 	.word 0x038081a8
 
 	thumb_func_start arm7_func_03803c14

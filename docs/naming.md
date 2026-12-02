@@ -136,7 +136,12 @@ References are object files or C sources. From a `.c` file only the
 function names, the calls (in execution order: a call happens at its
 closing parenthesis, after its arguments) and the string literals are
 read, and only calls to functions known somewhere are kept, so macros
-and debug prints drop out; sizes are then unknown.
+and debug prints drop out; sizes are then unknown. A small preprocessor
+keeps only the `#if` branches of the game's build (`SDK_ARM9` or `SDK_ARM7`
+by module, `SDK_FINALROM`, `SDK_CW`; unknown names are 0 as in C). This
+named the CPS/SOC/WCM, DWC and GameSpy code, and SDK and NitroSystem
+functions in ARM9 and ARM7 (PM, CTRDG, WM internals, the ARM7 WL driver,
+`MLME_*`, `PARAMSET_*`, ...).
 
 1. Anchors: a reference function and one of ours that load the same
    non-empty set of string literals, unique on both sides; and functions

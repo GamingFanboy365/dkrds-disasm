@@ -89,8 +89,8 @@ func_0206ce1c: @ 0x0206ce1c
 	pop {r4, r5, r6, r7}
 	bx lr
 
-	thumb_func_start func_0206ce64
-func_0206ce64: @ 0x0206ce64
+	thumb_func_start NNS_G2dCharCanvasInitForOBJ2DRect
+NNS_G2dCharCanvasInitForOBJ2DRect: @ 0x0206ce64
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	str r0, [sp, #8]
@@ -227,7 +227,7 @@ NNS_G2dCharCanvasInitForOBJ1D: @ 0x0206cefc
 	ldr r1, [sp, #0x14]
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl func_0206d028
+	bl InitCharCanvas
 	add sp, #0x1c
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -241,8 +241,8 @@ data_0206cf70: @ 0x0206cf70
 data_0206cf74: @ 0x0206cf74
 	.word func_0206d044
 
-	thumb_func_start func_0206cf78
-func_0206cf78: @ 0x0206cf78
+	thumb_func_start NNS_G2dCharCanvasInitForBG
+NNS_G2dCharCanvasInitForBG: @ 0x0206cf78
 	push {r4, lr}
 	sub sp, #0x18
 	ldr r4, [sp, #0x20]
@@ -254,7 +254,7 @@ func_0206cf78: @ 0x0206cf78
 	ldr r4, data_0206cfa4 @ =0x0206d189
 	str r4, [sp, #0xc]
 	str r2, [sp, #0x10]
-	bl func_0206d028
+	bl InitCharCanvas
 	add sp, #0x18
 	pop {r4}
 	pop {r3}
@@ -334,8 +334,8 @@ NNS_G2dCharCanvasDrawChar: @ 0x0206cfa8
 data_0206d024: @ 0x0206d024
 	.word 0x0000ffff
 
-	thumb_func_start func_0206d028
-func_0206d028: @ 0x0206d028
+	thumb_func_start InitCharCanvas
+InitCharCanvas: @ 0x0206d028
 	str r2, [r0, #4]
 	str r3, [r0, #8]
 	ldr r2, [sp]
@@ -6818,8 +6818,8 @@ func_0206ff00: @ 0x0206ff00
 	str r1, [r0, #8]
 	bx lr
 
-	arm_func_start func_0206ff10
-func_0206ff10: @ 0x0206ff10
+	arm_func_start MTX_ScaleApply33
+MTX_ScaleApply33: @ 0x0206ff10
 	push {r4, lr}
 	ldr r4, [r0]
 	ldr ip, [sp, #8]
@@ -7070,8 +7070,8 @@ MTX_Copy43To44_: @ 0x0207021c
 	ldm sp!, {r4}
 	bx lr
 
-	arm_func_start func_02070250
-func_02070250: @ 0x02070250
+	arm_func_start MTX_TransApply43
+MTX_TransApply43: @ 0x02070250
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -7132,14 +7132,14 @@ MTX_Scale43_: @ 0x020702fc
 	bx lr
 	.byte 0x00, 0x00
 
-	arm_func_start func_02070314
-func_02070314: @ 0x02070314
+	arm_func_start MTX_ScaleApply43
+MTX_ScaleApply43: @ 0x02070314
 	push {r3, r4, r5, lr}
 	ldr ip, [sp, #0x10]
 	mov r5, r0
 	str ip, [sp]
 	mov r4, r1
-	bl func_0206ff10
+	bl MTX_ScaleApply33
 	ldr r0, [r5, #0x24]
 	str r0, [r4, #0x24]
 	ldr r0, [r5, #0x28]
@@ -7201,8 +7201,8 @@ MTX_RotZ43_: @ 0x02070384
 	bx lr
 	.byte 0x00, 0x00
 
-	arm_func_start func_020703a0
-func_020703a0: @ 0x020703a0
+	arm_func_start MTX_Inverse43
+MTX_Inverse43: @ 0x020703a0
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x5c
 	mov sl, r0
@@ -7609,8 +7609,8 @@ data_02070988: @ 0x02070988
 data_0207098c: @ 0x0207098c
 	.word 0x040002a0
 
-	thumb_func_start func_02070990
-func_02070990: @ 0x02070990
+	thumb_func_start FX_Inv
+FX_Inv: @ 0x02070990
 	push {r3, lr}
 	bl FX_InvAsync
 	bl FX_GetDivResult
@@ -8034,8 +8034,8 @@ data_02070d78: @ 0x02070d78
 data_02070d7c: @ 0x02070d7c
 	.word 0x040002a0
 
-	arm_func_start VecFx16_Normalize
-VecFx16_Normalize: @ 0x02070d80
+	arm_func_start VEC_Fx16Normalize
+VEC_Fx16Normalize: @ 0x02070d80
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldrsh r5, [r0]
 	ldrsh r2, [r0, #2]

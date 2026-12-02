@@ -3976,8 +3976,8 @@ func_0206e810: @ 0x0206e810
 	str r1, [r0, #8]
 	bx lr
 
-	arm_func_start func_0206e820
-func_0206e820: @ 0x0206e820
+	arm_func_start MTX_ScaleApply33
+MTX_ScaleApply33: @ 0x0206e820
 	push {r4, lr}
 	ldr r4, [r0]
 	ldr ip, [sp, #8]
@@ -4228,8 +4228,8 @@ MTX_Copy43To44_: @ 0x0206eb2c
 	ldm sp!, {r4}
 	bx lr
 
-	arm_func_start func_0206eb60
-func_0206eb60: @ 0x0206eb60
+	arm_func_start MTX_TransApply43
+MTX_TransApply43: @ 0x0206eb60
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r6, r1
@@ -4290,14 +4290,14 @@ MTX_Scale43_: @ 0x0206ec0c
 	bx lr
 	.byte 0x00, 0x00
 
-	arm_func_start func_0206ec24
-func_0206ec24: @ 0x0206ec24
+	arm_func_start MTX_ScaleApply43
+MTX_ScaleApply43: @ 0x0206ec24
 	push {r3, r4, r5, lr}
 	ldr ip, [sp, #0x10]
 	mov r5, r0
 	str ip, [sp]
 	mov r4, r1
-	bl func_0206e820
+	bl MTX_ScaleApply33
 	ldr r0, [r5, #0x24]
 	str r0, [r4, #0x24]
 	ldr r0, [r5, #0x28]
@@ -4359,8 +4359,8 @@ MTX_RotZ43_: @ 0x0206ec94
 	bx lr
 	.byte 0x00, 0x00
 
-	arm_func_start func_0206ecb0
-func_0206ecb0: @ 0x0206ecb0
+	arm_func_start MTX_Inverse43
+MTX_Inverse43: @ 0x0206ecb0
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x5c
 	mov sl, r0
@@ -4767,8 +4767,8 @@ data_0206f298: @ 0x0206f298
 data_0206f29c: @ 0x0206f29c
 	.word 0x040002a0
 
-	thumb_func_start func_0206f2a0
-func_0206f2a0: @ 0x0206f2a0
+	thumb_func_start FX_Inv
+FX_Inv: @ 0x0206f2a0
 	push {r3, lr}
 	bl FX_InvAsync
 	bl FX_GetDivResult
@@ -5192,8 +5192,8 @@ data_0206f688: @ 0x0206f688
 data_0206f68c: @ 0x0206f68c
 	.word 0x040002a0
 
-	arm_func_start VecFx16_Normalize
-VecFx16_Normalize: @ 0x0206f690
+	arm_func_start VEC_Fx16Normalize
+VEC_Fx16Normalize: @ 0x0206f690
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldrsh r5, [r0]
 	ldrsh r2, [r0, #2]
@@ -6998,8 +6998,8 @@ data_020704a0: @ 0x020704a0
 data_020704a4: @ 0x020704a4
 	.word GX_VRAMCNT_SetLCDC_
 
-	thumb_func_start GX_ResetBankFor_
-GX_ResetBankFor_: @ 0x020704a8
+	thumb_func_start resetBankForX_
+resetBankForX_: @ 0x020704a8
 	push {r4, lr}
 	ldrh r4, [r0]
 	movs r1, #0
@@ -7031,7 +7031,7 @@ GX_ResetBankForOBJExtPltt: @ 0x020704c8
 data_020704dc: @ 0x020704dc
 	.word 0x7fffffff
 data_020704e0: @ 0x020704e0
-	.word GX_ResetBankFor_
+	.word resetBankForX_
 data_020704e4: @ 0x020704e4
 	.word 0x020d8538
 
@@ -7042,7 +7042,7 @@ GX_ResetBankForTex: @ 0x020704e8
 	bx r3
 	.byte 0xc0, 0x46
 data_020704f0: @ 0x020704f0
-	.word GX_ResetBankFor_
+	.word resetBankForX_
 data_020704f4: @ 0x020704f4
 	.word 0x020d8530
 
@@ -7053,7 +7053,7 @@ GX_ResetBankForTexPltt: @ 0x020704f8
 	bx r3
 	.byte 0xc0, 0x46
 data_02070500: @ 0x02070500
-	.word GX_ResetBankFor_
+	.word resetBankForX_
 data_02070504: @ 0x02070504
 	.word 0x020d8532
 
@@ -7064,7 +7064,7 @@ func_02070508: @ 0x02070508
 	bx r3
 	.byte 0xc0, 0x46
 data_02070510: @ 0x02070510
-	.word GX_ResetBankFor_
+	.word resetBankForX_
 data_02070514: @ 0x02070514
 	.word 0x020d853a
 
@@ -7075,7 +7075,7 @@ func_02070518: @ 0x02070518
 	bx r3
 	.byte 0xc0, 0x46
 data_02070520: @ 0x02070520
-	.word GX_ResetBankFor_
+	.word resetBankForX_
 data_02070524: @ 0x02070524
 	.word 0x020d853c
 
@@ -7094,12 +7094,12 @@ data_02070538: @ 0x02070538
 data_0207053c: @ 0x0207053c
 	.word 0x7fffffff
 data_02070540: @ 0x02070540
-	.word GX_ResetBankFor_
+	.word resetBankForX_
 data_02070544: @ 0x02070544
 	.word 0x020d8540
 
-	thumb_func_start func_02070548
-func_02070548: @ 0x02070548
+	thumb_func_start disableBankForX_
+disableBankForX_: @ 0x02070548
 	push {r4, lr}
 	ldrh r4, [r0]
 	movs r1, #0
@@ -7202,7 +7202,7 @@ GX_DisableBankForBG: @ 0x020705f4
 	bx r3
 	.byte 0xc0, 0x46
 data_020705fc: @ 0x020705fc
-	.word func_02070548
+	.word disableBankForX_
 data_02070600: @ 0x02070600
 	.word 0x020d852a
 
@@ -7213,7 +7213,7 @@ GX_DisableBankForOBJ: @ 0x02070604
 	bx r3
 	.byte 0xc0, 0x46
 data_0207060c: @ 0x0207060c
-	.word func_02070548
+	.word disableBankForX_
 data_02070610: @ 0x02070610
 	.word 0x020d852c
 
@@ -7232,7 +7232,7 @@ GX_DisableBankForBGExtPltt: @ 0x02070614
 data_02070628: @ 0x02070628
 	.word 0xbfffffff
 data_0207062c: @ 0x0207062c
-	.word func_02070548
+	.word disableBankForX_
 data_02070630: @ 0x02070630
 	.word 0x020d8536
 
@@ -7251,7 +7251,7 @@ GX_DisableBankForOBJExtPltt: @ 0x02070634
 data_02070648: @ 0x02070648
 	.word 0x7fffffff
 data_0207064c: @ 0x0207064c
-	.word func_02070548
+	.word disableBankForX_
 data_02070650: @ 0x02070650
 	.word 0x020d8538
 
@@ -7262,7 +7262,7 @@ GX_DisableBankForTex: @ 0x02070654
 	bx r3
 	.byte 0xc0, 0x46
 data_0207065c: @ 0x0207065c
-	.word func_02070548
+	.word disableBankForX_
 data_02070660: @ 0x02070660
 	.word 0x020d8530
 
@@ -7273,7 +7273,7 @@ GX_DisableBankForTexPltt: @ 0x02070664
 	bx r3
 	.byte 0xc0, 0x46
 data_0207066c: @ 0x0207066c
-	.word func_02070548
+	.word disableBankForX_
 data_02070670: @ 0x02070670
 	.word 0x020d8532
 
@@ -7284,7 +7284,7 @@ GX_DisableBankForClearImage: @ 0x02070674
 	bx r3
 	.byte 0xc0, 0x46
 data_0207067c: @ 0x0207067c
-	.word func_02070548
+	.word disableBankForX_
 data_02070680: @ 0x02070680
 	.word 0x020d8534
 
@@ -7295,7 +7295,7 @@ GX_DisableBankForARM7: @ 0x02070684
 	bx r3
 	.byte 0xc0, 0x46
 data_0207068c: @ 0x0207068c
-	.word func_02070548
+	.word disableBankForX_
 data_02070690: @ 0x02070690
 	.word 0x020d852e
 
@@ -7306,7 +7306,7 @@ GX_DisableBankForLCDC: @ 0x02070694
 	bx r3
 	.byte 0xc0, 0x46
 data_0207069c: @ 0x0207069c
-	.word func_02070548
+	.word disableBankForX_
 data_020706a0: @ 0x020706a0
 	.word 0x020d8528
 
@@ -7317,7 +7317,7 @@ GX_DisableBankForSubBG: @ 0x020706a4
 	bx r3
 	.byte 0xc0, 0x46
 data_020706ac: @ 0x020706ac
-	.word func_02070548
+	.word disableBankForX_
 data_020706b0: @ 0x020706b0
 	.word 0x020d853a
 
@@ -7328,7 +7328,7 @@ GX_DisableBankForSubOBJ: @ 0x020706b4
 	bx r3
 	.byte 0xc0, 0x46
 data_020706bc: @ 0x020706bc
-	.word func_02070548
+	.word disableBankForX_
 data_020706c0: @ 0x020706c0
 	.word 0x020d853c
 
@@ -7347,7 +7347,7 @@ data_020706d4: @ 0x020706d4
 data_020706d8: @ 0x020706d8
 	.word 0xbfffffff
 data_020706dc: @ 0x020706dc
-	.word func_02070548
+	.word disableBankForX_
 data_020706e0: @ 0x020706e0
 	.word 0x020d853e
 
@@ -7366,7 +7366,7 @@ data_020706f4: @ 0x020706f4
 data_020706f8: @ 0x020706f8
 	.word 0x7fffffff
 data_020706fc: @ 0x020706fc
-	.word func_02070548
+	.word disableBankForX_
 data_02070700: @ 0x02070700
 	.word 0x020d8540
 
@@ -7857,8 +7857,8 @@ G2x_SetBlendBrightness_: @ 0x02070ad8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02070af4
-func_02070af4: @ 0x02070af4
+	thumb_func_start G2x_SetBlendBrightnessExt_
+G2x_SetBlendBrightnessExt_: @ 0x02070af4
 	push {r3, r4}
 	ldr r4, [sp, #8]
 	lsls r4, r4, #8

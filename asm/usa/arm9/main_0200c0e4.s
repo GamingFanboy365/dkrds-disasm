@@ -506,7 +506,7 @@ func_0200c410: @ 0x0200c410
 	bl func_0200c528
 	ldr r0, data_0200c518 @ =0x0200c601
 	ldr r1, data_0200c51c @ =0x020a2b40
-	bl func_0207b4d0
+	bl WM_StartScan
 	ldr r1, data_0200c520 @ =0x020a2d00
 	cmp r0, #2
 	str r0, [r1, #0x4c]
@@ -528,7 +528,7 @@ func_0200c410: @ 0x0200c410
 	bl func_0200c528
 	ldr r0, data_0200c518 @ =0x0200c601
 	ldr r1, data_0200c51c @ =0x020a2b40
-	bl func_0207b4d0
+	bl WM_StartScan
 	ldr r1, data_0200c520 @ =0x020a2d00
 	cmp r0, #2
 	str r0, [r1, #0x4c]
@@ -807,7 +807,7 @@ func_0200c694: @ 0x0200c694
 	ldr r1, data_0200c744 @ =0x020a2b60
 	adds r2, #2
 	movs r3, #1
-	bl func_0207b654
+	bl WM_StartConnectEx
 	ldr r1, data_0200c748 @ =0x020a2d00
 	cmp r0, #2
 	str r0, [r1, #0x4c]

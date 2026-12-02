@@ -3016,7 +3016,7 @@ func_020095e4: @ 0x020095e4
 	blt .L02009616
 	ldr r1, data_0200965c @ =0x020098b1
 	movs r0, #0xa
-	bl func_0207c528
+	bl WM_SetPortCallback
 	bl func_02009398
 	cmp r0, #0
 	beq .L0200963a
@@ -3077,7 +3077,7 @@ func_02009684: @ 0x02009684
 	movs r1, #0
 	movs r0, #0xa
 	adds r2, r1, #0
-	bl func_0207c528
+	bl WM_SetPortCallback
 	ldr r0, data_020096cc @ =0x020a1074
 	ldr r0, [r0]
 	bl Net_SetSession
@@ -8533,7 +8533,7 @@ func_0200bd74: @ 0x0200bd74
 	ldr r1, data_0200bd90 @ =0x0200c9d5
 	movs r0, #0xe
 	movs r2, #0
-	bl func_0207c528
+	bl WM_SetPortCallback
 	ldr r1, data_0200bd94 @ =0x020a5a20
 	cmp r0, #0
 	str r0, [r1, #0x4c]
@@ -8640,7 +8640,7 @@ func_0200be24: @ 0x0200be24
 	ldr r3, data_0200be28 @ =0x0207c769
 	bx r3
 data_0200be28: @ 0x0200be28
-	.word func_0207c768
+	.word WM_GetLinkLevel
 
 	thumb_func_start func_0200be2c
 func_0200be2c: @ 0x0200be2c

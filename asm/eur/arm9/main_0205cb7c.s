@@ -5620,7 +5620,7 @@ func_0205f420: @ 0x0205f420
 	movs r1, #0
 	movs r0, #0xc
 	adds r2, r1, #0
-	bl func_0207a5dc
+	bl PM_GoSleepMode
 	b .L0205f524
 .L0205f654:
 	bl func_0207a800
@@ -5629,7 +5629,7 @@ func_0205f420: @ 0x0205f420
 	b .L0205f524
 .L0205f65e:
 	movs r0, #1
-	bl func_0207a7ec
+	bl PM_SetLCDPower
 	b .L0205f524
 	.byte 0xc0, 0x46
 data_0205f668: @ 0x0205f668
@@ -7027,8 +7027,8 @@ DWCi_Acc_SetLoginIdToUserData: @ 0x02060048
 data_02060088: @ 0x02060088
 	.word 0xedb88320
 
-	thumb_func_start func_0206008c
-func_0206008c: @ 0x0206008c
+	thumb_func_start DWCi_Acc_IsDirty
+DWCi_Acc_IsDirty: @ 0x0206008c
 	ldr r3, data_02060090 @ =0x02060095
 	bx r3
 data_02060090: @ 0x02060090
@@ -7303,8 +7303,8 @@ SOCL_LinkIsOn: @ 0x02060274
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_02060290
-func_02060290: @ 0x02060290
+	thumb_func_start SOCLi_DhcpTimeout
+SOCLi_DhcpTimeout: @ 0x02060290
 	ldr r1, data_0206029c @ =0x020d582c
 	ldr r2, [r1]
 	movs r0, #2
@@ -7477,7 +7477,7 @@ data_020603cc: @ 0x020603cc
 data_020603d0: @ 0x020603d0
 	.word 0x020d582c
 data_020603d4: @ 0x020603d4
-	.word func_02060290
+	.word SOCLi_DhcpTimeout
 data_020603d8: @ 0x020603d8
 	.word 0x020d5828
 data_020603dc: @ 0x020603dc
@@ -7485,7 +7485,7 @@ data_020603dc: @ 0x020603dc
 data_020603e0: @ 0x020603e0
 	.word CPSi_RecvCallbackFunc
 data_020603e4: @ 0x020603e4
-	.word func_02061a40
+	.word SOCLi_TrashSocket
 
 	thumb_func_start SOCLi_StartupSOCL
 SOCLi_StartupSOCL: @ 0x020603e8

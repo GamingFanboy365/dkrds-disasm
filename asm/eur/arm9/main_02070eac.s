@@ -1724,8 +1724,8 @@ data_02071b90: @ 0x02071b90
 data_02071b94: @ 0x02071b94
 	.word GX_VRAMCNT_SetLCDC_
 
-	thumb_func_start GX_ResetBankFor_
-GX_ResetBankFor_: @ 0x02071b98
+	thumb_func_start resetBankForX_
+resetBankForX_: @ 0x02071b98
 	push {r4, lr}
 	ldrh r4, [r0]
 	movs r1, #0
@@ -1757,7 +1757,7 @@ GX_ResetBankForOBJExtPltt: @ 0x02071bb8
 data_02071bcc: @ 0x02071bcc
 	.word 0x7fffffff
 data_02071bd0: @ 0x02071bd0
-	.word GX_ResetBankFor_
+	.word resetBankForX_
 data_02071bd4: @ 0x02071bd4
 	.word 0x020dae58
 
@@ -1768,7 +1768,7 @@ GX_ResetBankForTex: @ 0x02071bd8
 	bx r3
 	.byte 0xc0, 0x46
 data_02071be0: @ 0x02071be0
-	.word GX_ResetBankFor_
+	.word resetBankForX_
 data_02071be4: @ 0x02071be4
 	.word 0x020dae50
 
@@ -1779,7 +1779,7 @@ GX_ResetBankForTexPltt: @ 0x02071be8
 	bx r3
 	.byte 0xc0, 0x46
 data_02071bf0: @ 0x02071bf0
-	.word GX_ResetBankFor_
+	.word resetBankForX_
 data_02071bf4: @ 0x02071bf4
 	.word 0x020dae52
 
@@ -1790,7 +1790,7 @@ func_02071bf8: @ 0x02071bf8
 	bx r3
 	.byte 0xc0, 0x46
 data_02071c00: @ 0x02071c00
-	.word GX_ResetBankFor_
+	.word resetBankForX_
 data_02071c04: @ 0x02071c04
 	.word 0x020dae5a
 
@@ -1801,7 +1801,7 @@ func_02071c08: @ 0x02071c08
 	bx r3
 	.byte 0xc0, 0x46
 data_02071c10: @ 0x02071c10
-	.word GX_ResetBankFor_
+	.word resetBankForX_
 data_02071c14: @ 0x02071c14
 	.word 0x020dae5c
 
@@ -1820,12 +1820,12 @@ data_02071c28: @ 0x02071c28
 data_02071c2c: @ 0x02071c2c
 	.word 0x7fffffff
 data_02071c30: @ 0x02071c30
-	.word GX_ResetBankFor_
+	.word resetBankForX_
 data_02071c34: @ 0x02071c34
 	.word 0x020dae60
 
-	thumb_func_start func_02071c38
-func_02071c38: @ 0x02071c38
+	thumb_func_start disableBankForX_
+disableBankForX_: @ 0x02071c38
 	push {r4, lr}
 	ldrh r4, [r0]
 	movs r1, #0
@@ -1928,7 +1928,7 @@ GX_DisableBankForBG: @ 0x02071ce4
 	bx r3
 	.byte 0xc0, 0x46
 data_02071cec: @ 0x02071cec
-	.word func_02071c38
+	.word disableBankForX_
 data_02071cf0: @ 0x02071cf0
 	.word 0x020dae4a
 
@@ -1939,7 +1939,7 @@ GX_DisableBankForOBJ: @ 0x02071cf4
 	bx r3
 	.byte 0xc0, 0x46
 data_02071cfc: @ 0x02071cfc
-	.word func_02071c38
+	.word disableBankForX_
 data_02071d00: @ 0x02071d00
 	.word 0x020dae4c
 
@@ -1958,7 +1958,7 @@ GX_DisableBankForBGExtPltt: @ 0x02071d04
 data_02071d18: @ 0x02071d18
 	.word 0xbfffffff
 data_02071d1c: @ 0x02071d1c
-	.word func_02071c38
+	.word disableBankForX_
 data_02071d20: @ 0x02071d20
 	.word 0x020dae56
 
@@ -1977,7 +1977,7 @@ GX_DisableBankForOBJExtPltt: @ 0x02071d24
 data_02071d38: @ 0x02071d38
 	.word 0x7fffffff
 data_02071d3c: @ 0x02071d3c
-	.word func_02071c38
+	.word disableBankForX_
 data_02071d40: @ 0x02071d40
 	.word 0x020dae58
 
@@ -1988,7 +1988,7 @@ GX_DisableBankForTex: @ 0x02071d44
 	bx r3
 	.byte 0xc0, 0x46
 data_02071d4c: @ 0x02071d4c
-	.word func_02071c38
+	.word disableBankForX_
 data_02071d50: @ 0x02071d50
 	.word 0x020dae50
 
@@ -1999,7 +1999,7 @@ GX_DisableBankForTexPltt: @ 0x02071d54
 	bx r3
 	.byte 0xc0, 0x46
 data_02071d5c: @ 0x02071d5c
-	.word func_02071c38
+	.word disableBankForX_
 data_02071d60: @ 0x02071d60
 	.word 0x020dae52
 
@@ -2010,7 +2010,7 @@ GX_DisableBankForClearImage: @ 0x02071d64
 	bx r3
 	.byte 0xc0, 0x46
 data_02071d6c: @ 0x02071d6c
-	.word func_02071c38
+	.word disableBankForX_
 data_02071d70: @ 0x02071d70
 	.word 0x020dae54
 
@@ -2021,7 +2021,7 @@ GX_DisableBankForARM7: @ 0x02071d74
 	bx r3
 	.byte 0xc0, 0x46
 data_02071d7c: @ 0x02071d7c
-	.word func_02071c38
+	.word disableBankForX_
 data_02071d80: @ 0x02071d80
 	.word 0x020dae4e
 
@@ -2032,7 +2032,7 @@ GX_DisableBankForLCDC: @ 0x02071d84
 	bx r3
 	.byte 0xc0, 0x46
 data_02071d8c: @ 0x02071d8c
-	.word func_02071c38
+	.word disableBankForX_
 data_02071d90: @ 0x02071d90
 	.word 0x020dae48
 
@@ -2043,7 +2043,7 @@ GX_DisableBankForSubBG: @ 0x02071d94
 	bx r3
 	.byte 0xc0, 0x46
 data_02071d9c: @ 0x02071d9c
-	.word func_02071c38
+	.word disableBankForX_
 data_02071da0: @ 0x02071da0
 	.word 0x020dae5a
 
@@ -2054,7 +2054,7 @@ GX_DisableBankForSubOBJ: @ 0x02071da4
 	bx r3
 	.byte 0xc0, 0x46
 data_02071dac: @ 0x02071dac
-	.word func_02071c38
+	.word disableBankForX_
 data_02071db0: @ 0x02071db0
 	.word 0x020dae5c
 
@@ -2073,7 +2073,7 @@ data_02071dc4: @ 0x02071dc4
 data_02071dc8: @ 0x02071dc8
 	.word 0xbfffffff
 data_02071dcc: @ 0x02071dcc
-	.word func_02071c38
+	.word disableBankForX_
 data_02071dd0: @ 0x02071dd0
 	.word 0x020dae5e
 
@@ -2092,7 +2092,7 @@ data_02071de4: @ 0x02071de4
 data_02071de8: @ 0x02071de8
 	.word 0x7fffffff
 data_02071dec: @ 0x02071dec
-	.word func_02071c38
+	.word disableBankForX_
 data_02071df0: @ 0x02071df0
 	.word 0x020dae60
 
@@ -2583,8 +2583,8 @@ G2x_SetBlendBrightness_: @ 0x020721c8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020721e4
-func_020721e4: @ 0x020721e4
+	thumb_func_start G2x_SetBlendBrightnessExt_
+G2x_SetBlendBrightnessExt_: @ 0x020721e4
 	push {r3, r4}
 	ldr r4, [sp, #8]
 	lsls r4, r4, #8
@@ -6131,7 +6131,7 @@ OSi_DoTryLockByWord: @ 0x02073c7c
 .L02073c98:
 	adds r0, r5, #0
 	adds r1, r6, #0
-	blx func_020764ac
+	blx MI_SwapWord
 	str r0, [sp, #4]
 	cmp r0, #0
 	bne .L02073cae
@@ -6262,8 +6262,8 @@ OSi_FreeCardBus: @ 0x02073d5c
 data_02073d68: @ 0x02073d68
 	.word 0x04000204
 
-	thumb_func_start func_02073d6c
-func_02073d6c: @ 0x02073d6c
+	thumb_func_start OS_ReadOwnerOfLockWord
+OS_ReadOwnerOfLockWord: @ 0x02073d6c
 	ldrh r0, [r0, #4]
 	bx lr
 
@@ -8244,8 +8244,8 @@ func_02074bac: @ 0x02074bac
 	blx OS_RestoreInterrupts
 	pop {r4, pc}
 
-	thumb_func_start func_02074bc0
-func_02074bc0: @ 0x02074bc0
+	thumb_func_start OS_YieldThread
+OS_YieldThread: @ 0x02074bc0
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, data_02074c28 @ =0x020daf04
 	movs r7, #0

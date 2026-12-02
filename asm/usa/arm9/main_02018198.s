@@ -1856,7 +1856,7 @@ func_02018ef8: @ 0x02018ef8
 	bl OS_WaitVBlankIntr
 	movs r0, #0xfa
 	lsls r0, r0, #2
-	blx func_020745a8
+	blx OS_SpinWait
 	bl G3X_ClearFifo
 	ldr r0, data_02018f48 @ =0x04000540
 	movs r1, #2
@@ -1864,7 +1864,7 @@ func_02018ef8: @ 0x02018ef8
 	bl OS_WaitVBlankIntr
 	movs r0, #0xfa
 	lsls r0, r0, #2
-	blx func_020745a8
+	blx OS_SpinWait
 	bl G3X_ClearFifo
 	ldr r0, data_02018f48 @ =0x04000540
 	movs r1, #2
@@ -4401,7 +4401,7 @@ func_02019f14: @ 0x02019f14
 	muls r0, r1, r0
 	adds r0, r2, r0
 	add r1, sp, #0x1c
-	blx func_0206ecb0
+	blx MTX_Inverse43
 	add r0, sp, #0x1c
 	adds r1, r5, #0
 	adds r1, #0x20
@@ -4415,7 +4415,7 @@ func_02019f14: @ 0x02019f14
 	muls r2, r3, r2
 	add r0, sp, #0x1c
 	adds r1, r1, r2
-	blx func_0206ecb0
+	blx MTX_Inverse43
 	ldr r0, [r5]
 	movs r1, #6
 	ldrsh r1, [r0, r1]

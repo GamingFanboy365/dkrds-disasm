@@ -1504,7 +1504,7 @@ func_02041024: @ 0x02041024
 	lsls r2, r2, #0xa
 	blx MI_CpuCopy8
 	ldr r0, data_02041080 @ =0x020d437c
-	bl func_0206008c
+	bl DWCi_Acc_IsDirty
 	movs r1, #1
 	lsls r1, r1, #0xa
 	movs r2, #0x27

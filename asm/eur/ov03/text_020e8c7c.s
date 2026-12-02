@@ -2136,7 +2136,7 @@ ov03_func_020e9d04: @ 0x020e9d04
 	ldr r2, [r4, #0x2c]
 	ldr r3, [r4, #0x30]
 	adds r1, r4, r1
-	blx func_02070314
+	blx MTX_ScaleApply43
 	movs r1, #0x1f
 	lsls r1, r1, #4
 	ldr r0, [r4, r1]
@@ -6910,7 +6910,7 @@ ov03_func_020ec1fc: @ 0x020ec1fc
 	ldr r3, [r4, #0x30]
 	adds r0, r4, r0
 	adds r1, r4, r1
-	blx func_02070314
+	blx MTX_ScaleApply43
 	movs r1, #0x1f
 	lsls r1, r1, #4
 	ldr r0, [r4, r1]

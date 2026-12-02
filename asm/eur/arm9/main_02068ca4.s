@@ -4273,7 +4273,7 @@ func_0206b4a0: @ 0x0206b4a0
 	ldr r2, [r1]
 	ldr r1, data_0206b5ac @ =0x00002288
 	adds r1, r2, r1
-	bl func_0207cc50
+	bl WM_StartScanEx
 	cmp r0, #2
 	beq .L0206b55c
 	cmp r0, #3
@@ -5961,8 +5961,8 @@ func_0206c294: @ 0x0206c294
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206c2a8
-func_0206c2a8: @ 0x0206c2a8
+	thumb_func_start GetExpHeapHeadPtrFromHeapHead
+GetExpHeapHeadPtrFromHeapHead: @ 0x0206c2a8
 	push {r4, lr}
 	adds r4, r0, #0
 	str r1, [r4]
@@ -6082,7 +6082,7 @@ NNS_FndFreeToExpHeap: @ 0x0206c378
 	subs r4, #0x10
 	add r0, sp, #0
 	adds r1, r4, #0
-	bl func_0206c760
+	bl IsValidExpHeapHandle
 	adds r0, r5, #0
 	adds r0, #8
 	adds r1, r4, #0
@@ -6148,7 +6148,7 @@ NNS_FndCreateExpHeapEx: @ 0x0206c3dc
 	pop {r3}
 	bx r3
 .L0206c3fc:
-	bl func_0206c6b4
+	bl InitExpHeap
 	add sp, #4
 	pop {r3}
 	bx r3
@@ -6392,7 +6392,7 @@ func_0206c5ac: @ 0x0206c5ac
 	adds r4, r2, #0
 	adds r6, r3, #0
 	add r0, sp, #0
-	bl func_0206c760
+	bl IsValidExpHeapHandle
 	ldr r0, [sp, #4]
 	str r0, [sp, #0xc]
 	adds r0, r6, r4
@@ -6514,8 +6514,8 @@ data_0206c6ac: @ 0x0206c6ac
 data_0206c6b0: @ 0x0206c6b0
 	.word 0xffff80ff
 
-	thumb_func_start func_0206c6b4
-func_0206c6b4: @ 0x0206c6b4
+	thumb_func_start InitExpHeap
+InitExpHeap: @ 0x0206c6b4
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -6526,7 +6526,7 @@ func_0206c6b4: @ 0x0206c6b4
 	ldr r1, data_0206c700 @ =0x45585048
 	adds r2, r4, #0
 	adds r2, #0x14
-	bl func_0206c2a8
+	bl GetExpHeapHeadPtrFromHeapHead
 	movs r0, #0
 	strh r0, [r4, #0x10]
 	strh r0, [r4, #0x12]
@@ -6618,8 +6618,8 @@ func_0206c744: @ 0x0206c744
 	adds r0, r2, #0
 	bx lr
 
-	thumb_func_start func_0206c760
-func_0206c760: @ 0x0206c760
+	thumb_func_start IsValidExpHeapHandle
+IsValidExpHeapHandle: @ 0x0206c760
 	ldrh r2, [r1, #2]
 	asrs r3, r2, #8
 	movs r2, #0x7f
@@ -6869,7 +6869,7 @@ func_0206c8f8: @ 0x0206c8f8
 	ldr r1, data_0206c928 @ =0x46524d48
 	adds r2, r4, #0
 	adds r2, #0xc
-	bl func_0206c2a8
+	bl GetExpHeapHeadPtrFromHeapHead
 	ldr r0, [r5, #0x18]
 	str r0, [r5, #0x24]
 	ldr r0, [r5, #0x1c]
@@ -7129,7 +7129,7 @@ NNS_G2dFontFindGlyphIndex: @ 0x0206cab4
 	ldrh r2, [r0, #2]
 	cmp r1, r2
 	bhi .L0206cad6
-	bl func_0206cb14
+	bl GetGlyphIndex
 	add sp, #4
 	pop {r3}
 	bx r3
@@ -7145,8 +7145,8 @@ NNS_G2dFontFindGlyphIndex: @ 0x0206cab4
 data_0206cae4: @ 0x0206cae4
 	.word 0x0000ffff
 
-	thumb_func_start func_0206cae8
-func_0206cae8: @ 0x0206cae8
+	thumb_func_start NNS_G2dFontInitAuto
+NNS_G2dFontInitAuto: @ 0x0206cae8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -7171,8 +7171,8 @@ func_0206cae8: @ 0x0206cae8
 data_0206cb10: @ 0x0206cb10
 	.word func_0206dcd4
 
-	thumb_func_start func_0206cb14
-func_0206cb14: @ 0x0206cb14
+	thumb_func_start GetGlyphIndex
+GetGlyphIndex: @ 0x0206cb14
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r1, #0

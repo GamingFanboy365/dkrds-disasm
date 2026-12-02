@@ -528,7 +528,7 @@ def main():
         b = next(iter(v))
         if len(v) == 1 and seen[b] == 1 and b not in allnames:
             m = re.match(r"^(?:(ov\d+|arm7)_)?func_([0-9a-f]{8})$", a)
-            extnew[m.group(1) or "arm9"].append((int(m.group(2), 16), b))
+            extnew[modname if a in pos else (m.group(1) or "arm9")].append((int(m.group(2), 16), b))
     for mod, items in sorted(extnew.items()):
         for addr, b in items:
             print(f"0x{addr:08x} {b}  # {mod}, called where the reference calls it")

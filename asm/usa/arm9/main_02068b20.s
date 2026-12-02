@@ -1659,7 +1659,7 @@ func_02069db0: @ 0x02069db0
 	ldr r2, [r1]
 	ldr r1, data_02069ebc @ =0x00002288
 	adds r1, r2, r1
-	bl func_0207b554
+	bl WM_StartScanEx
 	cmp r0, #2
 	beq .L02069e6c
 	cmp r0, #3
@@ -3347,8 +3347,8 @@ func_0206aba4: @ 0x0206aba4
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206abb8
-func_0206abb8: @ 0x0206abb8
+	thumb_func_start GetExpHeapHeadPtrFromHeapHead
+GetExpHeapHeadPtrFromHeapHead: @ 0x0206abb8
 	push {r4, lr}
 	adds r4, r0, #0
 	str r1, [r4]
@@ -3468,7 +3468,7 @@ NNS_FndFreeToExpHeap: @ 0x0206ac88
 	subs r4, #0x10
 	add r0, sp, #0
 	adds r1, r4, #0
-	bl func_0206b070
+	bl IsValidExpHeapHandle
 	adds r0, r5, #0
 	adds r0, #8
 	adds r1, r4, #0
@@ -3534,7 +3534,7 @@ NNS_FndCreateExpHeapEx: @ 0x0206acec
 	pop {r3}
 	bx r3
 .L0206ad0c:
-	bl func_0206afc4
+	bl InitExpHeap
 	add sp, #4
 	pop {r3}
 	bx r3
@@ -3778,7 +3778,7 @@ func_0206aebc: @ 0x0206aebc
 	adds r4, r2, #0
 	adds r6, r3, #0
 	add r0, sp, #0
-	bl func_0206b070
+	bl IsValidExpHeapHandle
 	ldr r0, [sp, #4]
 	str r0, [sp, #0xc]
 	adds r0, r6, r4
@@ -3900,8 +3900,8 @@ data_0206afbc: @ 0x0206afbc
 data_0206afc0: @ 0x0206afc0
 	.word 0xffff80ff
 
-	thumb_func_start func_0206afc4
-func_0206afc4: @ 0x0206afc4
+	thumb_func_start InitExpHeap
+InitExpHeap: @ 0x0206afc4
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -3912,7 +3912,7 @@ func_0206afc4: @ 0x0206afc4
 	ldr r1, data_0206b010 @ =0x45585048
 	adds r2, r4, #0
 	adds r2, #0x14
-	bl func_0206abb8
+	bl GetExpHeapHeadPtrFromHeapHead
 	movs r0, #0
 	strh r0, [r4, #0x10]
 	strh r0, [r4, #0x12]
@@ -4004,8 +4004,8 @@ func_0206b054: @ 0x0206b054
 	adds r0, r2, #0
 	bx lr
 
-	thumb_func_start func_0206b070
-func_0206b070: @ 0x0206b070
+	thumb_func_start IsValidExpHeapHandle
+IsValidExpHeapHandle: @ 0x0206b070
 	ldrh r2, [r1, #2]
 	asrs r3, r2, #8
 	movs r2, #0x7f
@@ -4255,7 +4255,7 @@ func_0206b208: @ 0x0206b208
 	ldr r1, data_0206b238 @ =0x46524d48
 	adds r2, r4, #0
 	adds r2, #0xc
-	bl func_0206abb8
+	bl GetExpHeapHeadPtrFromHeapHead
 	ldr r0, [r5, #0x18]
 	str r0, [r5, #0x24]
 	ldr r0, [r5, #0x1c]
@@ -4515,7 +4515,7 @@ NNS_G2dFontFindGlyphIndex: @ 0x0206b3c4
 	ldrh r2, [r0, #2]
 	cmp r1, r2
 	bhi .L0206b3e6
-	bl func_0206b424
+	bl GetGlyphIndex
 	add sp, #4
 	pop {r3}
 	bx r3
@@ -4531,8 +4531,8 @@ NNS_G2dFontFindGlyphIndex: @ 0x0206b3c4
 data_0206b3f4: @ 0x0206b3f4
 	.word 0x0000ffff
 
-	thumb_func_start func_0206b3f8
-func_0206b3f8: @ 0x0206b3f8
+	thumb_func_start NNS_G2dFontInitAuto
+NNS_G2dFontInitAuto: @ 0x0206b3f8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -4557,8 +4557,8 @@ func_0206b3f8: @ 0x0206b3f8
 data_0206b420: @ 0x0206b420
 	.word func_0206c5e4
 
-	thumb_func_start func_0206b424
-func_0206b424: @ 0x0206b424
+	thumb_func_start GetGlyphIndex
+GetGlyphIndex: @ 0x0206b424
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r1, #0
@@ -5010,8 +5010,8 @@ func_0206b72c: @ 0x0206b72c
 	pop {r4, r5, r6, r7}
 	bx lr
 
-	thumb_func_start func_0206b774
-func_0206b774: @ 0x0206b774
+	thumb_func_start NNS_G2dCharCanvasInitForOBJ2DRect
+NNS_G2dCharCanvasInitForOBJ2DRect: @ 0x0206b774
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	str r0, [sp, #8]
@@ -5148,7 +5148,7 @@ NNS_G2dCharCanvasInitForOBJ1D: @ 0x0206b80c
 	ldr r1, [sp, #0x14]
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl func_0206b938
+	bl InitCharCanvas
 	add sp, #0x1c
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -5162,8 +5162,8 @@ data_0206b880: @ 0x0206b880
 data_0206b884: @ 0x0206b884
 	.word func_0206b954
 
-	thumb_func_start func_0206b888
-func_0206b888: @ 0x0206b888
+	thumb_func_start NNS_G2dCharCanvasInitForBG
+NNS_G2dCharCanvasInitForBG: @ 0x0206b888
 	push {r4, lr}
 	sub sp, #0x18
 	ldr r4, [sp, #0x20]
@@ -5175,7 +5175,7 @@ func_0206b888: @ 0x0206b888
 	ldr r4, data_0206b8b4 @ =0x0206ba99
 	str r4, [sp, #0xc]
 	str r2, [sp, #0x10]
-	bl func_0206b938
+	bl InitCharCanvas
 	add sp, #0x18
 	pop {r4}
 	pop {r3}
@@ -5255,8 +5255,8 @@ NNS_G2dCharCanvasDrawChar: @ 0x0206b8b8
 data_0206b934: @ 0x0206b934
 	.word 0x0000ffff
 
-	thumb_func_start func_0206b938
-func_0206b938: @ 0x0206b938
+	thumb_func_start InitCharCanvas
+InitCharCanvas: @ 0x0206b938
 	str r2, [r0, #4]
 	str r3, [r0, #8]
 	ldr r2, [sp]

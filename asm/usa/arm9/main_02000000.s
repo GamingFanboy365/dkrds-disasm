@@ -269,15 +269,15 @@ _start: @ 0x02000800
 	mov r0, #0
 	ldr r1, data_02000918 @ =0x027e0000
 	mov r2, #0x4000
-	bl func_0200093c
+	bl INITi_CpuClear32
 	mov r0, #0
 	ldr r1, data_02000920 @ =0x05000000
 	mov r2, #0x400
-	bl func_0200093c
+	bl INITi_CpuClear32
 	mov r0, #0x200
 	ldr r1, data_02000924 @ =0x07000000
 	mov r2, #0x400
-	bl func_0200093c
+	bl INITi_CpuClear32
 	ldr r1, data_02000928 @ =0x02000b64
 	ldr r0, [r1, #0x14]
 	bl MIi_UncompressBackward
@@ -333,8 +333,8 @@ data_02000934: @ 0x02000934
 data_02000938: @ 0x02000938
 	.word 0xffff0000
 
-	arm_func_start func_0200093c
-func_0200093c: @ 0x0200093c
+	arm_func_start INITi_CpuClear32
+INITi_CpuClear32: @ 0x0200093c
 	add ip, r1, r2
 .L02000940:
 	cmp r1, ip

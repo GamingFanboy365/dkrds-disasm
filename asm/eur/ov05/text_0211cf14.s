@@ -6010,7 +6010,7 @@ ov05_func_0211fdc8: @ 0x0211fdc8
 	cmp r0, #0
 	bne .Lov05_0211fdea
 	ldr r0, ov05_data_0211fdf0 @ =0x01000000
-	blx func_02075ca4
+	blx OS_SpinWait
 	bl func_0207a548
 .Lov05_0211fdea:
 	add sp, #4
@@ -7538,7 +7538,7 @@ ov05_func_021209d4: @ 0x021209d4
 	cmp r0, #0
 	bne .Lov05_021209f6
 	ldr r0, ov05_data_021209fc @ =0x01000000
-	blx func_02075ca4
+	blx OS_SpinWait
 	bl func_0207a548
 .Lov05_021209f6:
 	add sp, #4

@@ -1538,7 +1538,7 @@ func_02020bd8: @ 0x02020bd8
 	adds r1, r4, #0
 	strh r0, [r4, #2]
 	adds r0, r4, #0
-	blx VecFx16_Normalize
+	blx VEC_Fx16Normalize
 	movs r0, #0
 	ldrsh r1, [r4, r0]
 	ldr r0, [sp]

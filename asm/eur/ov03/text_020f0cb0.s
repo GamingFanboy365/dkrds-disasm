@@ -2023,7 +2023,7 @@ ov03_func_020f1bac: @ 0x020f1bac
 	ldr r2, [r4, r2]
 	ldr r3, [r4, r3]
 	adds r1, r0, #0
-	blx func_02070250
+	blx MTX_TransApply43
 	movs r1, #0x47
 	lsls r1, r1, #2
 	movs r0, #0x32
@@ -2045,7 +2045,7 @@ ov03_func_020f1bac: @ 0x020f1bac
 	adds r0, r4, #0
 	adds r1, r4, #0
 	adds r3, r2, #0
-	blx func_02070314
+	blx MTX_ScaleApply43
 .Lov03_020f1c18:
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46

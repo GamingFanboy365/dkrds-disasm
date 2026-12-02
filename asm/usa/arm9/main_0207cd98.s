@@ -34,7 +34,7 @@ func_0207cd98: @ 0x0207cd98
 .L0207cdcc:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0207afc0
+	bl WM_ReadMPData
 	cmp r0, #0
 	beq .L0207cde8
 	ldrh r1, [r0]
@@ -2949,7 +2949,7 @@ data_0207e334: @ 0x0207e334
 func_0207e338: @ 0x0207e338
 	push {r3, lr}
 	ldr r0, data_0207e364 @ =0x0207e36d
-	bl func_0207adfc
+	bl WM_SetIndCallback
 	adds r1, r0, #0
 	movs r0, #0x80
 	bl func_0207f5a4
@@ -3209,7 +3209,7 @@ func_0207e36c: @ 0x0207e36c
 	ldr r1, [r3, r1]
 	ldr r0, data_0207e6fc @ =0x0207e36d
 	adds r3, #0x40
-	bl func_0207b858
+	bl WM_StartMPEx
 	adds r1, r0, #0
 	movs r0, #0xe
 	bl func_0207f5a4
@@ -3345,7 +3345,7 @@ func_0207e36c: @ 0x0207e36c
 	cmp r5, #1
 	bne .L0207e62c
 	ldr r0, data_0207e720 @ =0x000032c8
-	blx func_020745a8
+	blx OS_SpinWait
 .L0207e62c:
 	ldr r3, data_0207e6f4 @ =0x020e15c0
 	ldr r2, data_0207e724 @ =0x0000050c
@@ -3439,9 +3439,9 @@ func_0207e36c: @ 0x0207e36c
 	movs r1, #0
 	movs r0, #1
 	adds r2, r1, #0
-	bl func_0207ae2c
+	bl WM_SetPortCallback
 	movs r0, #0
-	bl func_0207adfc
+	bl WM_SetIndCallback
 .L0207e6e8:
 	ldrh r0, [r4, #2]
 	cmp r0, #0
@@ -3770,7 +3770,7 @@ func_0207e860: @ 0x0207e860
 	str r1, [r6, r0]
 	ldr r0, data_0207eb90 @ =0x0207e861
 	ldr r1, data_0207eb9c @ =0x020e15e0
-	bl func_0207b4d0
+	bl WM_StartScan
 	adds r1, r0, #0
 	movs r0, #0xa
 	bl func_0207f5a4
@@ -4000,7 +4000,7 @@ func_0207e860: @ 0x0207e860
 .L0207eafe:
 	ldr r0, data_0207eb90 @ =0x0207e861
 	ldr r1, data_0207eb9c @ =0x020e15e0
-	bl func_0207b4d0
+	bl WM_StartScan
 	adds r1, r0, #0
 	movs r0, #0xa
 	bl func_0207f5a4
@@ -4031,7 +4031,7 @@ func_0207e860: @ 0x0207e860
 .L0207eb3c:
 	ldr r0, data_0207eb90 @ =0x0207e861
 	ldr r1, data_0207eb9c @ =0x020e15e0
-	bl func_0207b4d0
+	bl WM_StartScan
 	adds r1, r0, #0
 	movs r0, #0xa
 	bl func_0207f5a4
@@ -4085,7 +4085,7 @@ data_0207eba0: @ 0x0207eba0
 .L0207eba4:
 	movs r3, #1
 	str r2, [sp]
-	bl func_0207b654
+	bl WM_StartConnectEx
 	adds r1, r0, #0
 	movs r0, #0xc
 	bl func_0207f5a4
@@ -4145,7 +4145,7 @@ data_0207eba0: @ 0x0207eba0
 	strh r0, [r6, r1]
 	ldr r1, data_0207edc4 @ =0x0207e81d
 	movs r2, #0
-	bl func_0207ae2c
+	bl WM_SetPortCallback
 	cmp r0, #0
 	bne .L0207ecb0
 	ldr r0, data_0207edc8 @ =0x0000052c
@@ -4178,7 +4178,7 @@ data_0207eba0: @ 0x0207eba0
 	adds r6, #0x40
 	ldr r0, data_0207edd0 @ =0x0207e861
 	adds r3, r6, #0
-	bl func_0207b858
+	bl WM_StartMPEx
 	adds r1, r0, #0
 	movs r0, #0xe
 	bl func_0207f5a4
@@ -4735,7 +4735,7 @@ func_0207f028: @ 0x0207f028
 	ldr r1, [r0, #8]
 	ldr r0, data_0207f0b4 @ =0x00000508
 	ldr r0, [r1, r0]
-	bl func_0207adfc
+	bl WM_SetIndCallback
 	ldr r0, data_0207f0a8 @ =0x020e15c0
 	movs r2, #1
 	ldr r1, [r0, #8]
@@ -4747,7 +4747,7 @@ func_0207f028: @ 0x0207f028
 	ldr r1, [r4, #8]
 	ldr r0, data_0207f0b4 @ =0x00000508
 	ldr r0, [r1, r0]
-	bl func_0207adfc
+	bl WM_SetIndCallback
 	adds r0, r4, #0
 	ldr r1, [r0, #8]
 	ldr r0, data_0207f0b8 @ =0x0000050d
@@ -4896,7 +4896,7 @@ func_0207f0bc: @ 0x0207f0bc
 	blx OS_RestoreInterrupts
 	movs r0, #0xf
 	movs r1, #1
-	bl func_02075bd4
+	bl PXI_IsCallbackReady
 	ldr r1, data_0207f1dc @ =0x020e15c0
 	ldr r2, [r1, #0xc]
 	ldr r1, data_0207f214 @ =0x000074c8
@@ -6210,15 +6210,15 @@ data_0207fb18: @ 0x0207fb18
 data_0207fb1c: @ 0x0207fb1c
 	.word 0x020e1618
 
-	thumb_func_start func_0207fb20
-func_0207fb20: @ 0x0207fb20
+	thumb_func_start CTRDG_IsBitID
+CTRDG_IsBitID: @ 0x0207fb20
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0207fb98
+	bl CTRDG_IsExisting
 	cmp r0, #0
 	beq .L0207fb3a
 	adds r0, r4, #0
-	bl func_0207fb40
+	bl CTRDGi_IsBitIDAtInit
 	cmp r0, #0
 	beq .L0207fb3a
 	movs r0, #1
@@ -6228,8 +6228,8 @@ func_0207fb20: @ 0x0207fb20
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207fb40
-func_0207fb40: @ 0x0207fb40
+	thumb_func_start CTRDGi_IsBitIDAtInit
+CTRDGi_IsBitIDAtInit: @ 0x0207fb40
 	push {r3, r4}
 	ldr r3, data_0207fb64 @ =0x027ffc30
 	ldr r1, data_0207fb68 @ =0x0000ffff
@@ -6254,13 +6254,13 @@ data_0207fb64: @ 0x0207fb64
 data_0207fb68: @ 0x0207fb68
 	.word 0x0000ffff
 
-	thumb_func_start func_0207fb6c
-func_0207fb6c: @ 0x0207fb6c
+	thumb_func_start CTRDG_IsOptionCartridge
+CTRDG_IsOptionCartridge: @ 0x0207fb6c
 	push {r3, lr}
-	bl func_0207fb98
+	bl CTRDG_IsExisting
 	cmp r0, #0
 	beq .L0207fb82
-	bl func_0207fb88
+	bl CTRDGi_IsAgbCartridgeAtInit
 	cmp r0, #0
 	bne .L0207fb82
 	movs r0, #1
@@ -6270,8 +6270,8 @@ func_0207fb6c: @ 0x0207fb6c
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207fb88
-func_0207fb88: @ 0x0207fb88
+	thumb_func_start CTRDGi_IsAgbCartridgeAtInit
+CTRDGi_IsAgbCartridgeAtInit: @ 0x0207fb88
 	ldr r0, data_0207fb94 @ =0x027ffc30
 	ldrb r0, [r0, #5]
 	lsls r0, r0, #0x1f
@@ -6281,8 +6281,8 @@ func_0207fb88: @ 0x0207fb88
 data_0207fb94: @ 0x0207fb94
 	.word 0x027ffc30
 
-	thumb_func_start func_0207fb98
-func_0207fb98: @ 0x0207fb98
+	thumb_func_start CTRDG_IsExisting
+CTRDG_IsExisting: @ 0x0207fb98
 	push {r4, lr}
 	sub sp, #0x10
 	ldr r2, data_0207fc34 @ =0x027ffc30
@@ -6307,9 +6307,9 @@ func_0207fb98: @ 0x0207fb98
 	ldr r0, data_0207fc3c @ =0x020e1618
 	add r1, sp, #8
 	ldrh r0, [r0, #6]
-	bl func_0207fca0
+	bl CTRDGi_LockByProcessor
 	add r0, sp, #0
-	bl func_0207fc44
+	bl CTRDGi_ChangeLatestAccessCycle
 	movs r2, #2
 	lsls r2, r2, #0x1a
 	adds r0, r2, #0
@@ -6354,11 +6354,11 @@ func_0207fb98: @ 0x0207fb98
 	strb r0, [r2, #5]
 .L0207fc1c:
 	add r0, sp, #0
-	bl func_0207fc78
+	bl CTRDGi_RestoreAccessCycle
 	ldr r0, data_0207fc3c @ =0x020e1618
 	add r1, sp, #8
 	ldrh r0, [r0, #6]
-	bl func_0207fcdc
+	bl CTRDGi_UnlockByProcessor
 	adds r0, r4, #0
 	add sp, #0x10
 	pop {r4, pc}
@@ -6372,8 +6372,8 @@ data_0207fc3c: @ 0x0207fc3c
 data_0207fc40: @ 0x0207fc40
 	.word 0x0801fffe
 
-	thumb_func_start func_0207fc44
-func_0207fc44: @ 0x0207fc44
+	thumb_func_start CTRDGi_ChangeLatestAccessCycle
+CTRDGi_ChangeLatestAccessCycle: @ 0x0207fc44
 	push {r3, r4}
 	ldr r1, data_0207fc74 @ =0x04000204
 	movs r3, #0xc
@@ -6401,8 +6401,8 @@ func_0207fc44: @ 0x0207fc44
 data_0207fc74: @ 0x0207fc74
 	.word 0x04000204
 
-	thumb_func_start func_0207fc78
-func_0207fc78: @ 0x0207fc78
+	thumb_func_start CTRDGi_RestoreAccessCycle
+CTRDGi_RestoreAccessCycle: @ 0x0207fc78
 	push {r3, r4}
 	ldr r1, data_0207fc9c @ =0x04000204
 	ldr r4, [r0]
@@ -6424,8 +6424,8 @@ func_0207fc78: @ 0x0207fc78
 data_0207fc9c: @ 0x0207fc9c
 	.word 0x04000204
 
-	thumb_func_start func_0207fca0
-func_0207fca0: @ 0x0207fca0
+	thumb_func_start CTRDGi_LockByProcessor
+CTRDGi_LockByProcessor: @ 0x0207fca0
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r7, data_0207fcd8 @ =0x027fffe8
 	adds r5, r0, #0
@@ -6435,7 +6435,7 @@ func_0207fca0: @ 0x0207fca0
 	blx OS_DisableInterrupts
 	str r0, [r4, #4]
 	adds r0, r7, #0
-	bl func_0207267c
+	bl OS_ReadOwnerOfLockWord
 	ands r0, r6
 	str r0, [r4]
 	bne .L0207fcd4
@@ -6454,8 +6454,8 @@ func_0207fca0: @ 0x0207fca0
 data_0207fcd8: @ 0x0207fcd8
 	.word 0x027fffe8
 
-	thumb_func_start func_0207fcdc
-func_0207fcdc: @ 0x0207fcdc
+	thumb_func_start CTRDGi_UnlockByProcessor
+CTRDGi_UnlockByProcessor: @ 0x0207fcdc
 	push {r4, lr}
 	adds r4, r1, #0
 	ldr r1, [r4]
@@ -6494,15 +6494,15 @@ func_0207fcf4: @ 0x0207fcf4
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207fd24
-func_0207fd24: @ 0x0207fd24
+	thumb_func_start CTRDG_Enable
+CTRDG_Enable: @ 0x0207fd24
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
 	ldr r0, data_0207fd58 @ =0x020e1618
 	str r5, [r0]
-	bl func_0207fb6c
+	bl CTRDG_IsOptionCartridge
 	cmp r0, #0
 	bne .L0207fd4e
 	cmp r5, #0
@@ -6543,13 +6543,13 @@ CTRDG_Init: @ 0x0207fd5c
 .L0207fd7c:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02075bd4
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	beq .L0207fd7c
 	ldr r1, data_0207fdc4 @ =0x0207ff25
 	movs r0, #0xd
 	bl PXI_SetFifoRecvCallback
-	bl func_0207fdd4
+	bl CTRDGi_InitModuleInfo
 	movs r0, #0xd
 	movs r1, #0
 	bl PXI_SetFifoRecvCallback
@@ -6560,12 +6560,12 @@ CTRDG_Init: @ 0x0207fd5c
 	movs r1, #0
 	str r1, [r0, #0x18]
 	ldr r0, data_0207fdcc @ =0x020e1700
-	bl func_02080148
+	bl CTRDGi_InitTaskThread
 	ldr r1, data_0207fdd0 @ =0x0207ffa5
 	movs r0, #0x11
 	bl PXI_SetFifoRecvCallback
 	movs r0, #0
-	bl func_0207fd24
+	bl CTRDG_Enable
 .L0207fdbe:
 	pop {r3, r4, r5, pc}
 data_0207fdc0: @ 0x0207fdc0
@@ -6579,8 +6579,8 @@ data_0207fdcc: @ 0x0207fdcc
 data_0207fdd0: @ 0x0207fdd0
 	.word func_0207ffa4
 
-	thumb_func_start func_0207fdd4
-func_0207fdd4: @ 0x0207fdd4
+	thumb_func_start CTRDGi_InitModuleInfo
+CTRDGi_InitModuleInfo: @ 0x0207fdd4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	ldr r0, data_0207fef4 @ =0x020e1620
@@ -6605,14 +6605,14 @@ func_0207fdd4: @ 0x0207fdd4
 	ldr r0, data_0207ff00 @ =0x020e161c
 	add r1, sp, #8
 	ldrh r0, [r0, #2]
-	bl func_0207fca0
+	bl CTRDGi_LockByProcessor
 	ldr r0, data_0207ff04 @ =0x04000204
 	ldrh r1, [r0]
 	lsrs r0, r0, #0xb
 	ands r0, r1
 	asrs r4, r0, #0xf
 	add r0, sp, #0
-	bl func_0207fc44
+	bl CTRDGi_ChangeLatestAccessCycle
 	ldr r2, data_0207ff04 @ =0x04000204
 	ldr r0, data_0207ff08 @ =0xffff7fff
 	ldrh r1, [r2]
@@ -6636,11 +6636,11 @@ func_0207fdd4: @ 0x0207fdd4
 	orrs r0, r1
 	strh r0, [r2]
 	add r0, sp, #0
-	bl func_0207fc78
+	bl CTRDGi_RestoreAccessCycle
 	ldr r0, data_0207ff00 @ =0x020e161c
 	add r1, sp, #8
 	ldrh r0, [r0, #2]
-	bl func_0207fcdc
+	bl CTRDGi_UnlockByProcessor
 	ldr r1, data_0207ff14 @ =0x027fff9b
 	ldrb r0, [r1]
 	cmp r0, #0
@@ -6675,7 +6675,7 @@ func_0207fdd4: @ 0x0207fdd4
 	strh r0, [r2, #6]
 	ldr r0, [r1]
 	str r0, [r2, #8]
-	bl func_0207fb98
+	bl CTRDG_IsExisting
 	cmp r0, #0
 	beq .L0207fea2
 	movs r1, #1
@@ -6848,7 +6848,7 @@ func_0207ffb0: @ 0x0207ffb0
 	movs r1, #1
 	str r1, [r0]
 	movs r0, #2
-	bl func_0207fb40
+	bl CTRDGi_IsBitIDAtInit
 	cmp r0, #0
 	beq .L0207fff2
 	ldr r1, data_0207fffc @ =0x020e1820
@@ -7015,7 +7015,7 @@ func_020800fc: @ 0x020800fc
 	bx r3
 	.byte 0xc0, 0x46
 data_02080104: @ 0x02080104
-	.word func_0207fb20
+	.word CTRDG_IsBitID
 
 	thumb_func_start func_02080108
 func_02080108: @ 0x02080108
@@ -7056,8 +7056,8 @@ func_02080140: @ 0x02080140
 data_02080144: @ 0x02080144
 	.word func_020800dc
 
-	thumb_func_start func_02080148
-func_02080148: @ 0x02080148
+	thumb_func_start CTRDGi_InitTaskThread
+CTRDGi_InitTaskThread: @ 0x02080148
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0

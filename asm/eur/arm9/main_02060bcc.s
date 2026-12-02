@@ -2003,8 +2003,8 @@ data_02061a38: @ 0x02061a38
 data_02061a3c: @ 0x02061a3c
 	.word SOCL_WriteBlock
 
-	thumb_func_start func_02061a40
-func_02061a40: @ 0x02061a40
+	thumb_func_start SOCLi_TrashSocket
+SOCLi_TrashSocket: @ 0x02061a40
 	push {r4, r5, lr}
 	sub sp, #4
 	blx OS_DisableInterrupts
@@ -2014,7 +2014,7 @@ func_02061a40: @ 0x02061a40
 	cmp r0, #0
 	beq .L02061a5c
 .L02061a52:
-	bl func_02061ae0
+	bl SOCLi_CleanupSocket
 	ldr r0, [r4]
 	cmp r0, #0
 	bne .L02061a52
@@ -2029,8 +2029,8 @@ func_02061a40: @ 0x02061a40
 data_02061a6c: @ 0x02061a6c
 	.word 0x020d5894
 
-	thumb_func_start func_02061a70
-func_02061a70: @ 0x02061a70
+	thumb_func_start SOCLi_FreeCommandPipe
+SOCLi_FreeCommandPipe: @ 0x02061a70
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -2083,8 +2083,8 @@ func_02061a70: @ 0x02061a70
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02061ae0
-func_02061ae0: @ 0x02061ae0
+	thumb_func_start SOCLi_CleanupSocket
+SOCLi_CleanupSocket: @ 0x02061ae0
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	cmp r5, #0
@@ -2104,9 +2104,9 @@ func_02061ae0: @ 0x02061ae0
 	cmp r2, #0
 	beq .L02061b10
 	ldr r0, [r5, #0x68]
-	bl func_02061a70
+	bl SOCLi_FreeCommandPipe
 	ldr r0, [r5, #0x64]
-	bl func_02061a70
+	bl SOCLi_FreeCommandPipe
 	b .L02061b5e
 .L02061b10:
 	cmp r0, #1
@@ -2141,13 +2141,13 @@ func_02061ae0: @ 0x02061ae0
 	adds r0, r1, r0
 	bl OS_WakeupThread
 	ldr r0, [r5, #0x64]
-	bl func_02061a70
+	bl SOCLi_FreeCommandPipe
 	b .L02061b5e
 .L02061b54:
 	cmp r0, #2
 	bne .L02061b5e
 	ldr r0, [r5, #0x68]
-	bl func_02061a70
+	bl SOCLi_FreeCommandPipe
 .L02061b5e:
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
@@ -2389,7 +2389,7 @@ func_02061d04: @ 0x02061d04
 	movs r0, #0x19
 	mvns r4, r0
 .L02061d36:
-	bl func_02061a40
+	bl SOCLi_TrashSocket
 	b .L02061d52
 .L02061d3c:
 	bl CPS_CalmDown
@@ -3941,7 +3941,7 @@ CPS_Resolve: @ 0x020627dc
 	strh r1, [r0, #0xa]
 	ldr r0, [sp]
 	add r1, sp, #0x1c
-	bl func_02062908
+	bl rawip
 	cmp r0, #0
 	beq .L02062842
 	ldr r0, [sp, #0x1c]
@@ -3972,7 +3972,7 @@ CPS_Resolve: @ 0x020627dc
 	ldr r0, [sp]
 	ldr r1, [r6]
 	ldrh r2, [r4]
-	bl func_020628bc
+	bl resolve_sub
 	str r0, [sp, #0x1c]
 	cmp r0, #0
 	beq .L0206287c
@@ -4017,8 +4017,8 @@ data_020628b4: @ 0x020628b4
 data_020628b8: @ 0x020628b8
 	.word 0x020d5a7c
 
-	thumb_func_start func_020628bc
-func_020628bc: @ 0x020628bc
+	thumb_func_start resolve_sub
+resolve_sub: @ 0x020628bc
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -4034,7 +4034,7 @@ func_020628bc: @ 0x020628bc
 	bx r3
 .L020628d6:
 	bl CPS_SocUse
-	bl func_02063c8c
+	bl CPS_SocDatagramMode
 	movs r0, #0
 	movs r1, #0x35
 	adds r2, r4, #0
@@ -4044,7 +4044,7 @@ func_020628bc: @ 0x020628bc
 	adds r0, r5, #0
 	movs r1, #1
 	adds r2, r6, #0
-	bl func_02062994
+	bl resolve_common
 	adds r4, r0, #0
 	bl CPS_SocRelease
 	adds r0, r4, #0
@@ -4054,8 +4054,8 @@ func_020628bc: @ 0x020628bc
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02062908
-func_02062908: @ 0x02062908
+	thumb_func_start rawip
+rawip: @ 0x02062908
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -4067,7 +4067,7 @@ func_02062908: @ 0x02062908
 	lsls r6, r6, #8
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl func_0206296c
+	bl strtol10
 	ldr r1, [sp, #4]
 	cmp r5, r1
 	bne .L02062930
@@ -4111,8 +4111,8 @@ func_02062908: @ 0x02062908
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206296c
-func_0206296c: @ 0x0206296c
+	thumb_func_start strtol10
+strtol10: @ 0x0206296c
 	push {r4}
 	sub sp, #4
 	str r0, [r1]
@@ -4136,8 +4136,8 @@ func_0206296c: @ 0x0206296c
 	pop {r4}
 	bx lr
 
-	thumb_func_start func_02062994
-func_02062994: @ 0x02062994
+	thumb_func_start resolve_common
+resolve_common: @ 0x02062994
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x54
 	adds r6, r1, #0
@@ -4275,7 +4275,7 @@ func_02062994: @ 0x02062994
 	cmp r1, #0
 	beq .L02062aa8
 .L02062a9a:
-	bl func_02062b54
+	bl dns_skipname
 	adds3 r0, r0, 4
 	adds r1, r5, #0
 	subs3 r5, r5, 1
@@ -4285,7 +4285,7 @@ func_02062994: @ 0x02062994
 	cmp r0, r4
 	bhs .L02062b16
 .L02062aac:
-	bl func_02062b54
+	bl dns_skipname
 	ldrb r1, [r0, #8]
 	lsls r2, r1, #8
 	ldrb r1, [r0, #9]
@@ -4372,8 +4372,8 @@ data_02062b4c: @ 0x02062b4c
 data_02062b50: @ 0x02062b50
 	.word 0x020d5a5c
 
-	thumb_func_start func_02062b54
-func_02062b54: @ 0x02062b54
+	thumb_func_start dns_skipname
+dns_skipname: @ 0x02062b54
 	ldrb r3, [r0]
 	adds3 r0, r0, 1
 	cmp r3, #0
@@ -4396,11 +4396,11 @@ func_02062b54: @ 0x02062b54
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02062b78
-func_02062b78: @ 0x02062b78
+	thumb_func_start dhcp_release_server
+dhcp_release_server: @ 0x02062b78
 	push {r4, lr}
 	bl CPS_SocUse
-	bl func_02063c8c
+	bl CPS_SocDatagramMode
 	movs r0, #0x44
 	movs r1, #0x43
 	ldr r2, data_02062bc0 @ =0x020d5a34
@@ -4434,14 +4434,14 @@ data_02062bc4: @ 0x02062bc4
 data_02062bc8: @ 0x02062bc8
 	.word 0x0000012c
 
-	thumb_func_start func_02062bcc
-func_02062bcc: @ 0x02062bcc
+	thumb_func_start dhcp_request_server
+dhcp_request_server: @ 0x02062bcc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
 	adds r5, r1, #0
 	bl CPS_SocUse
-	bl func_02063c8c
+	bl CPS_SocDatagramMode
 	cmp r5, #1
 	bne .L02062bee
 	movs r0, #0x44
@@ -4462,7 +4462,7 @@ func_02062bcc: @ 0x02062bcc
 	adds r0, r5, #0
 	bl dhcp_send_request
 	adds r1, r4, #0
-	bl func_02062ccc
+	bl dhcp_analyze_response
 	adds r6, r0, #0
 	cmp r6, #0
 	bne .L02062c14
@@ -4528,12 +4528,12 @@ data_02062c78: @ 0x02062c78
 data_02062c7c: @ 0x02062c7c
 	.word 0x020d5a4c
 
-	thumb_func_start func_02062c80
-func_02062c80: @ 0x02062c80
+	thumb_func_start dhcp_discover_server
+dhcp_discover_server: @ 0x02062c80
 	push {r4, r5, lr}
 	sub sp, #4
 	bl CPS_SocUse
-	bl func_02063c8c
+	bl CPS_SocDatagramMode
 	movs r0, #0x44
 	movs r1, #0x43
 	movs r2, #0
@@ -4543,7 +4543,7 @@ func_02062c80: @ 0x02062c80
 .L02062c9a:
 	bl dhcp_send_discover
 	adds r1, r4, #0
-	bl func_02062ccc
+	bl dhcp_analyze_response
 	adds r5, r0, #0
 	cmp r5, #1
 	beq .L02062cb0
@@ -4566,8 +4566,8 @@ func_02062c80: @ 0x02062c80
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_02062ccc
-func_02062ccc: @ 0x02062ccc
+	thumb_func_start dhcp_analyze_response
+dhcp_analyze_response: @ 0x02062ccc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	str r0, [sp]
@@ -5475,7 +5475,7 @@ func_020631ac: @ 0x020631ac
 	ldr r0, [sp]
 	cmp r0, #3
 	beq .L02063406
-	bl func_02062b78
+	bl dhcp_release_server
 .L02063406:
 	bl CPS_SocUnRegister
 	add sp, #0x5c
@@ -6051,7 +6051,7 @@ tcp_write_do: @ 0x020637cc
 	adds r2, r6, #0
 	movs r3, #0x18
 	bl send_tcp
-	bl func_02074bc0
+	bl OS_YieldThread
 	ldr r0, [sp, #4]
 	adds r0, r0, r4
 	str r0, [sp, #4]
@@ -6226,7 +6226,7 @@ CPSi_TcpReadRaw: @ 0x02063940
 	blx OS_RestoreInterrupts
 	b .L02063980
 .L0206397c:
-	bl func_02074bc0
+	bl OS_YieldThread
 .L02063980:
 	ldr r0, [r5, #0x44]
 	str r0, [r7]
@@ -6357,7 +6357,7 @@ data_02063a60: @ 0x02063a60
 CPSi_TcpShutdownRaw: @ 0x02063a64
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02074bc0
+	bl OS_YieldThread
 	ldrb r1, [r4, #8]
 	adds r0, r1, #0
 	adds r0, #0xfd
@@ -6640,8 +6640,8 @@ data_02063c84: @ 0x02063c84
 data_02063c88: @ 0x02063c88
 	.word 0x020d5a64
 
-	thumb_func_start func_02063c8c
-func_02063c8c: @ 0x02063c8c
+	thumb_func_start CPS_SocDatagramMode
+CPS_SocDatagramMode: @ 0x02063c8c
 	ldr r0, data_02063ca4 @ =0x020daf28
 	ldr r0, [r0, #4]
 	adds r0, #0xa4
@@ -7529,7 +7529,7 @@ dt_rst: @ 0x02064300
 	adds r4, r0, #0
 	cmp r4, #0
 	beq .L02064324
-	bl func_02074bc0
+	bl OS_YieldThread
 	movs r1, #0
 	strb r1, [r4, #8]
 	ldr r0, [r4, #4]
@@ -7735,7 +7735,7 @@ dt_ack: @ 0x020643bc
 	adds r0, r4, #0
 	movs r1, #0
 	bl tcp_send_ack
-	bl func_02074bc0
+	bl OS_YieldThread
 	add sp, #0xc
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -7767,7 +7767,7 @@ dt_synack: @ 0x020645c0
 	pop {r3}
 	bx r3
 .L020645ee:
-	bl func_02074bc0
+	bl OS_YieldThread
 	ldrh r1, [r5, #6]
 	ldrh r0, [r5, #4]
 	asrs r2, r0, #8
@@ -7885,7 +7885,7 @@ dt_syn: @ 0x02064668
 	pop {r3}
 	bx r3
 .L020646e0:
-	bl func_02074bc0
+	bl OS_YieldThread
 	adds r0, r5, #0
 	adds r1, r4, #0
 	bl check_listener

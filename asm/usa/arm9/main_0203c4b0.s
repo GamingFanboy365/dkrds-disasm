@@ -6199,7 +6199,7 @@ Game_Init: @ 0x0203f078
 	cmp r0, #0
 	beq .L0203f2de
 	movs r0, #0
-	bl func_020790f0
+	bl PM_SetLCDPower
 	bl func_02019b48
 	cmp r0, #0
 	beq .L0203f2d8
@@ -6212,14 +6212,14 @@ Game_Init: @ 0x0203f078
 	movs r1, #0
 	movs r0, #0xc
 	adds r2, r1, #0
-	bl func_02078ee0
+	bl PM_GoSleepMode
 	b .L0203f306
 .L0203f2ea:
 	bl func_02079104
 	cmp r0, #1
 	beq .L0203f306
 	movs r0, #1
-	bl func_020790f0
+	bl PM_SetLCDPower
 	ldrb r0, [r4, #8]
 	cmp r0, #0
 	beq .L0203f306

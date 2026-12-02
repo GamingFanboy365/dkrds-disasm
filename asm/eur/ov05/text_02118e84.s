@@ -6056,7 +6056,7 @@ ov05_func_0211c560: @ 0x0211c560
 	ldr r1, ov05_data_0211c5d4 @ =0x00008000
 	cmp r0, r1
 	beq .Lov05_0211c57c
-	bl func_0207c768
+	bl WM_GetLinkLevel
 	adds r4, r0, #0
 .Lov05_0211c57c:
 	ldr r1, ov05_data_0211c5d0 @ =0x04000208

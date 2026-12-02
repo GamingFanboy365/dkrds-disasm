@@ -31,7 +31,7 @@ DGT_Hash1GetDigest_R: @ 0x02078f4c
 	adds r1, r3, #0
 	blx MI_CpuFill8
 	adds r0, r5, #0
-	bl func_02078bb0
+	bl ProcessBlock
 	movs r1, #0
 	movs r2, #0x40
 .L02078f90:
@@ -47,7 +47,7 @@ DGT_Hash1GetDigest_R: @ 0x02078f4c
 	str r6, [r5, #0x50]
 	str r4, [r5, #0x54]
 	adds r0, r5, #0
-	bl func_02078bb0
+	bl ProcessBlock
 	adds r0, r5, #0
 	adds r1, r7, #0
 	movs r2, #0x10
@@ -104,7 +104,7 @@ DGT_Hash1SetSource: @ 0x02078fcc
 	adds r2, r6, #0
 	blx MI_CpuCopy8
 	adds r0, r5, #0
-	bl func_02078bb0
+	bl ProcessBlock
 	ldr r0, [sp]
 	adds r4, r0, r6
 	subs r7, r7, r6
@@ -119,7 +119,7 @@ DGT_Hash1SetSource: @ 0x02078fcc
 	blx MI_CpuCopy8
 	adds r4, #0x40
 	adds r0, r5, #0
-	bl func_02078bb0
+	bl ProcessBlock
 	subs3 r6, r6, 1
 	cmp r6, #0
 	bgt .L0207902c
@@ -1111,7 +1111,7 @@ TP_Init: @ 0x020798bc
 .L020798e4:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_020772d0
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	beq .L020798e4
 	ldr r1, data_02079900 @ =0x0207974d
@@ -1863,7 +1863,7 @@ func_02079e2c: @ 0x02079e2c
 .L02079e48:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_020772d0
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	beq .L02079e48
 	ldr r0, data_02079e68 @ =0x027fff90
@@ -2298,8 +2298,8 @@ func_0207a140: @ 0x0207a140
 data_0207a154: @ 0x0207a154
 	.word 0x020dcf50
 
-	thumb_func_start func_0207a158
-func_0207a158: @ 0x0207a158
+	thumb_func_start PMi_Lock
+PMi_Lock: @ 0x0207a158
 	push {r3, lr}
 	blx OS_DisableInterrupts
 	ldr r1, data_0207a17c @ =0x020dcf6c
@@ -2319,8 +2319,8 @@ func_0207a158: @ 0x0207a158
 data_0207a17c: @ 0x0207a17c
 	.word 0x020dcf6c
 
-	thumb_func_start func_0207a180
-func_0207a180: @ 0x0207a180
+	thumb_func_start PMi_WaitBusy
+PMi_WaitBusy: @ 0x0207a180
 	push {r4, lr}
 	ldr r0, data_0207a1a0 @ =0x020dcf6c
 	ldr r4, data_0207a1a4 @ =0x020dcf84
@@ -2343,13 +2343,13 @@ data_0207a1a0: @ 0x0207a1a0
 data_0207a1a4: @ 0x0207a1a4
 	.word 0x020dcf84
 
-	thumb_func_start func_0207a1a8
-func_0207a1a8: @ 0x0207a1a8
+	thumb_func_start PMi_DummyCallback
+PMi_DummyCallback: @ 0x0207a1a8
 	str r0, [r1]
 	bx lr
 
-	thumb_func_start func_0207a1ac
-func_0207a1ac: @ 0x0207a1ac
+	thumb_func_start PMi_CallCallbackAndUnlock
+PMi_CallCallbackAndUnlock: @ 0x0207a1ac
 	push {r4, lr}
 	ldr r3, data_0207a1cc @ =0x020dcf6c
 	ldr r4, [r3, #0x18]
@@ -2389,7 +2389,7 @@ PM_Init: @ 0x0207a1d0
 .L0207a1ec:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_020772d0
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	beq .L0207a1ec
 	ldr r1, data_0207a224 @ =0x0207a235
@@ -2429,7 +2429,7 @@ PMi_CommonCallback: @ 0x0207a234
 	cmp r2, #0
 	beq .L0207a242
 	movs r0, #2
-	bl func_0207a1ac
+	bl PMi_CallCallbackAndUnlock
 	pop {r3, pc}
 .L0207a242:
 	movs r0, #0x7f
@@ -2487,7 +2487,7 @@ PMi_CommonCallback: @ 0x0207a234
 .L0207a2a2:
 	movs r0, #0
 .L0207a2a4:
-	bl func_0207a1ac
+	bl PMi_CallCallbackAndUnlock
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_0207a2ac: @ 0x0207a2ac
@@ -2497,12 +2497,12 @@ data_0207a2b0: @ 0x0207a2b0
 data_0207a2b4: @ 0x0207a2b4
 	.word 0x020dcf6c
 
-	thumb_func_start func_0207a2b8
-func_0207a2b8: @ 0x0207a2b8
+	thumb_func_start PMi_SendSleepStart
+PMi_SendSleepStart: @ 0x0207a2b8
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl func_0207a158
+	bl PMi_Lock
 	cmp r0, #0
 	bne .L0207a2ca
 	movs r0, #1
@@ -2525,7 +2525,7 @@ func_0207a2b8: @ 0x0207a2b8
 	movs r1, #2
 	adds r2, r0, #0
 	adds r3, r0, #0
-	bl func_0207a768
+	bl PMi_SetLCDPower
 	lsls r0, r5, #0x18
 	lsrs r1, r0, #0x18
 	ldr r0, data_0207a314 @ =0x02006100
@@ -2547,13 +2547,13 @@ data_0207a314: @ 0x0207a314
 data_0207a318: @ 0x0207a318
 	.word 0x01010000
 
-	thumb_func_start func_0207a31c
-func_0207a31c: @ 0x0207a31c
+	thumb_func_start PM_SendUtilityCommandAsync
+PM_SendUtilityCommandAsync: @ 0x0207a31c
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	adds r6, r2, #0
-	bl func_0207a158
+	bl PMi_Lock
 	cmp r0, #0
 	bne .L0207a330
 	movs r0, #1
@@ -2582,14 +2582,14 @@ data_0207a358: @ 0x0207a358
 data_0207a35c: @ 0x0207a35c
 	.word 0x01010000
 
-	thumb_func_start func_0207a360
-func_0207a360: @ 0x0207a360
+	thumb_func_start PMi_ReadRegisterAsync
+PMi_ReadRegisterAsync: @ 0x0207a360
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	adds r6, r2, #0
 	adds r7, r3, #0
-	bl func_0207a158
+	bl PMi_Lock
 	cmp r0, #0
 	bne .L0207a376
 	movs r0, #1
@@ -2620,30 +2620,30 @@ data_0207a3a0: @ 0x0207a3a0
 data_0207a3a4: @ 0x0207a3a4
 	.word 0x03006500
 
-	thumb_func_start func_0207a3a8
-func_0207a3a8: @ 0x0207a3a8
+	thumb_func_start PMi_ReadRegister
+PMi_ReadRegister: @ 0x0207a3a8
 	push {r3, lr}
 	ldr r2, data_0207a3c0 @ =0x0207a1a9
 	add r3, sp, #0
-	bl func_0207a360
+	bl PMi_ReadRegisterAsync
 	cmp r0, #0
 	bne .L0207a3bc
-	bl func_0207a180
+	bl PMi_WaitBusy
 	ldr r0, [sp]
 .L0207a3bc:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_0207a3c0: @ 0x0207a3c0
-	.word func_0207a1a8
+	.word PMi_DummyCallback
 
-	thumb_func_start func_0207a3c4
-func_0207a3c4: @ 0x0207a3c4
+	thumb_func_start PMi_WriteRegisterAsync
+PMi_WriteRegisterAsync: @ 0x0207a3c4
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	adds r6, r2, #0
 	adds r7, r3, #0
-	bl func_0207a158
+	bl PMi_Lock
 	cmp r0, #0
 	bne .L0207a3da
 	movs r0, #1
@@ -2671,24 +2671,24 @@ data_0207a400: @ 0x0207a400
 data_0207a404: @ 0x0207a404
 	.word 0x01010000
 
-	thumb_func_start func_0207a408
-func_0207a408: @ 0x0207a408
+	thumb_func_start PMi_WriteRegister
+PMi_WriteRegister: @ 0x0207a408
 	push {r3, lr}
 	ldr r2, data_0207a420 @ =0x0207a1a9
 	add r3, sp, #0
-	bl func_0207a3c4
+	bl PMi_WriteRegisterAsync
 	cmp r0, #0
 	bne .L0207a41c
-	bl func_0207a180
+	bl PMi_WaitBusy
 	ldr r0, [sp]
 .L0207a41c:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_0207a420: @ 0x0207a420
-	.word func_0207a1a8
+	.word PMi_DummyCallback
 
-	thumb_func_start func_0207a424
-func_0207a424: @ 0x0207a424
+	thumb_func_start PMi_SetLEDAsync
+PMi_SetLEDAsync: @ 0x0207a424
 	push {r3, lr}
 	cmp r0, #1
 	beq .L0207a434
@@ -2711,7 +2711,7 @@ func_0207a424: @ 0x0207a424
 .L0207a442:
 	cmp r0, #0
 	beq .L0207a44c
-	bl func_0207a31c
+	bl PM_SendUtilityCommandAsync
 	pop {r3, pc}
 .L0207a44c:
 	ldr r0, data_0207a450 @ =0x0000ffff
@@ -2719,24 +2719,24 @@ func_0207a424: @ 0x0207a424
 data_0207a450: @ 0x0207a450
 	.word 0x0000ffff
 
-	thumb_func_start func_0207a454
-func_0207a454: @ 0x0207a454
+	thumb_func_start PMi_SetLED
+PMi_SetLED: @ 0x0207a454
 	push {r3, lr}
 	ldr r1, data_0207a46c @ =0x0207a1a9
 	add r2, sp, #0
-	bl func_0207a424
+	bl PMi_SetLEDAsync
 	cmp r0, #0
 	bne .L0207a468
-	bl func_0207a180
+	bl PMi_WaitBusy
 	ldr r0, [sp]
 .L0207a468:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_0207a46c: @ 0x0207a46c
-	.word func_0207a1a8
+	.word PMi_DummyCallback
 
-	thumb_func_start func_0207a470
-func_0207a470: @ 0x0207a470
+	thumb_func_start PM_SetBackLightAsync
+PM_SetBackLightAsync: @ 0x0207a470
 	push {r4, lr}
 	movs r4, #0
 	cmp r0, #0
@@ -2776,7 +2776,7 @@ func_0207a470: @ 0x0207a470
 	adds r1, r2, #0
 	adds r0, r4, #0
 	adds r2, r3, #0
-	bl func_0207a31c
+	bl PM_SendUtilityCommandAsync
 	pop {r4, pc}
 .L0207a4b8:
 	ldr r0, data_0207a4bc @ =0x0000ffff
@@ -2784,21 +2784,21 @@ func_0207a470: @ 0x0207a470
 data_0207a4bc: @ 0x0207a4bc
 	.word 0x0000ffff
 
-	thumb_func_start func_0207a4c0
-func_0207a4c0: @ 0x0207a4c0
+	thumb_func_start PM_SetBackLight
+PM_SetBackLight: @ 0x0207a4c0
 	push {r3, lr}
 	ldr r2, data_0207a4d8 @ =0x0207a1a9
 	add r3, sp, #0
-	bl func_0207a470
+	bl PM_SetBackLightAsync
 	cmp r0, #0
 	bne .L0207a4d4
-	bl func_0207a180
+	bl PMi_WaitBusy
 	ldr r0, [sp]
 .L0207a4d4:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_0207a4d8: @ 0x0207a4d8
-	.word func_0207a1a8
+	.word PMi_DummyCallback
 
 	thumb_func_start func_0207a4dc
 func_0207a4dc: @ 0x0207a4dc
@@ -2807,45 +2807,45 @@ func_0207a4dc: @ 0x0207a4dc
 	adds r6, r0, #0
 	ldr r0, data_0207a544 @ =0x00996a00
 	adds r7, r1, #0
-	blx func_02075ca4
+	blx OS_SpinWait
 	bl func_0207a800
 	cmp r0, #1
 	beq .L0207a534
 	add r0, sp, #4
 	add r1, sp, #0
-	bl func_0207a584
+	bl PM_GetAmpGain
 	ldr r0, [sp, #4]
 	cmp r0, #0
 	beq .L0207a508
 	movs r0, #0
 	adds r1, r0, #0
-	bl func_0207a4c0
+	bl PM_SetBackLight
 .L0207a508:
 	ldr r0, [sp]
 	cmp r0, #0
 	beq .L0207a516
 	movs r0, #1
 	movs r1, #0
-	bl func_0207a4c0
+	bl PM_SetBackLight
 .L0207a516:
 	movs r0, #1
-	bl func_0207a7ec
+	bl PM_SetLCDPower
 	cmp r0, #0
 	bne .L0207a534
 	ldr r5, data_0207a544 @ =0x00996a00
 	movs r4, #1
 .L0207a524:
 	adds r0, r5, #0
-	blx func_02075ca4
+	blx OS_SpinWait
 	adds r0, r4, #0
-	bl func_0207a7ec
+	bl PM_SetLCDPower
 	cmp r0, #0
 	beq .L0207a524
 .L0207a534:
 	movs r0, #0xe
 	adds r1, r6, #0
 	adds r2, r7, #0
-	bl func_0207a31c
+	bl PM_SendUtilityCommandAsync
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -2860,13 +2860,13 @@ func_0207a548: @ 0x0207a548
 	bl func_0207a4dc
 	cmp r0, #0
 	bne .L0207a55c
-	bl func_0207a180
+	bl PMi_WaitBusy
 	ldr r0, [sp]
 .L0207a55c:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_0207a560: @ 0x0207a560
-	.word func_0207a1a8
+	.word PMi_DummyCallback
 
 	thumb_func_start func_0207a564
 func_0207a564: @ 0x0207a564
@@ -2877,7 +2877,7 @@ func_0207a564: @ 0x0207a564
 	lsrs r1, r1, #0x10
 	bx r3
 data_0207a570: @ 0x0207a570
-	.word func_0207a408
+	.word PMi_WriteRegister
 
 	thumb_func_start func_0207a574
 func_0207a574: @ 0x0207a574
@@ -2888,16 +2888,16 @@ func_0207a574: @ 0x0207a574
 	lsrs r1, r1, #0x10
 	bx r3
 data_0207a580: @ 0x0207a580
-	.word func_0207a408
+	.word PMi_WriteRegister
 
-	thumb_func_start func_0207a584
-func_0207a584: @ 0x0207a584
+	thumb_func_start PM_GetAmpGain
+PM_GetAmpGain: @ 0x0207a584
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	movs r0, #0
 	add r1, sp, #0
-	bl func_0207a3a8
+	bl PMi_ReadRegister
 	cmp r0, #0
 	bne .L0207a5c2
 	cmp r5, #0
@@ -2945,8 +2945,8 @@ PMi_SendPxiData: @ 0x0207a5c4
 	bne .L0207a5cc
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_0207a5dc
-func_0207a5dc: @ 0x0207a5dc
+	thumb_func_start PM_GoSleepMode
+PM_GoSleepMode: @ 0x0207a5dc
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x28
 	adds r6, r0, #0
@@ -2955,7 +2955,7 @@ func_0207a5dc: @ 0x0207a5dc
 	ldr r0, [r0, #0xc]
 	adds r4, r1, #0
 	movs r7, #0
-	bl func_0207a910
+	bl PMi_ExecuteList
 	ldr r1, data_0207a744 @ =0x04000208
 	ldrh r0, [r1]
 	str r0, [sp, #4]
@@ -2988,7 +2988,7 @@ func_0207a5dc: @ 0x0207a5dc
 	movs r0, #0x10
 	tst r0, r6
 	beq .L0207a642
-	bl func_02081298
+	bl CTRDG_IsExisting
 	cmp r0, #0
 	bne .L0207a642
 	movs r0, #0x10
@@ -3005,10 +3005,10 @@ func_0207a5dc: @ 0x0207a5dc
 	str r0, [sp, #8]
 	add r0, sp, #0x24
 	add r1, sp, #0x20
-	bl func_0207a584
+	bl PM_GetAmpGain
 	movs r0, #2
 	movs r1, #0
-	bl func_0207a4c0
+	bl PM_SetBackLight
 	ldr r2, data_0207a754 @ =0x027ffc3c
 	ldr r0, [r2]
 	str r0, [sp, #0x1c]
@@ -3059,12 +3059,12 @@ func_0207a5dc: @ 0x0207a5dc
 .L0207a6be:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0207a2b8
+	bl PMi_SendSleepStart
 	cmp r0, #0
 	bne .L0207a6be
 	blx OS_Halt
 	ldr r0, data_0207a760 @ =0x00996a00
-	blx func_02075ca4
+	blx OS_SpinWait
 	movs r0, #8
 	adds r1, r6, #0
 	tst r1, r0
@@ -3085,11 +3085,11 @@ func_0207a5dc: @ 0x0207a5dc
 	adds r1, r0, #0
 	adds r2, r0, #0
 	movs r3, #0
-	bl func_0207a768
+	bl PMi_SetLCDPower
 	b .L0207a706
 .L0207a700:
 	movs r0, #1
-	bl func_0207a454
+	bl PMi_SetLED
 .L0207a706:
 	movs r1, #1
 	ldr r0, [sp, #0x10]
@@ -3114,7 +3114,7 @@ func_0207a5dc: @ 0x0207a5dc
 .L0207a734:
 	ldr r0, data_0207a740 @ =0x020dcf6c
 	ldr r0, [r0, #0x14]
-	bl func_0207a910
+	bl PMi_ExecuteList
 	add sp, #0x28
 	pop {r3, r4, r5, r6, r7, pc}
 data_0207a740: @ 0x0207a740
@@ -3138,8 +3138,8 @@ data_0207a760: @ 0x0207a760
 data_0207a764: @ 0x0207a764
 	.word 0x04000214
 
-	thumb_func_start func_0207a768
-func_0207a768: @ 0x0207a768
+	thumb_func_start PMi_SetLCDPower
+PMi_SetLCDPower: @ 0x0207a768
 	push {r4, lr}
 	cmp r0, #0
 	beq .L0207a7ae
@@ -3162,13 +3162,13 @@ func_0207a768: @ 0x0207a768
 	cmp r3, #0
 	beq .L0207a798
 	adds r0, r1, #0
-	bl func_0207a454
+	bl PMi_SetLED
 	b .L0207a7a2
 .L0207a798:
 	adds r0, r1, #0
 	movs r1, #0
 	adds r2, r1, #0
-	bl func_0207a424
+	bl PMi_SetLEDAsync
 .L0207a7a2:
 	ldr r2, data_0207a7e8 @ =0x04000304
 	movs r0, #1
@@ -3191,13 +3191,13 @@ func_0207a768: @ 0x0207a768
 	cmp r3, #0
 	beq .L0207a7d0
 	adds r0, r1, #0
-	bl func_0207a454
+	bl PMi_SetLED
 	b .L0207a7da
 .L0207a7d0:
 	adds r0, r1, #0
 	movs r1, #0
 	adds r2, r1, #0
-	bl func_0207a424
+	bl PMi_SetLEDAsync
 .L0207a7da:
 	movs r0, #1
 	pop {r4, pc}
@@ -3209,8 +3209,8 @@ data_0207a7e4: @ 0x0207a7e4
 data_0207a7e8: @ 0x0207a7e8
 	.word 0x04000304
 
-	thumb_func_start func_0207a7ec
-func_0207a7ec: @ 0x0207a7ec
+	thumb_func_start PM_SetLCDPower
+PM_SetLCDPower: @ 0x0207a7ec
 	push {r3, lr}
 	cmp r0, #1
 	beq .L0207a7f4
@@ -3219,7 +3219,7 @@ func_0207a7ec: @ 0x0207a7ec
 	movs r1, #0
 	adds r2, r1, #0
 	movs r3, #1
-	bl func_0207a768
+	bl PMi_SetLCDPower
 	pop {r3, pc}
 
 	thumb_func_start func_0207a800
@@ -3236,13 +3236,13 @@ func_0207a800: @ 0x0207a800
 data_0207a810: @ 0x0207a810
 	.word 0x04000304
 
-	thumb_func_start func_0207a814
-func_0207a814: @ 0x0207a814
+	thumb_func_start PMi_SendLEDPatternCommandAsync
+PMi_SendLEDPatternCommandAsync: @ 0x0207a814
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	adds r6, r2, #0
-	bl func_0207a158
+	bl PMi_Lock
 	cmp r0, #0
 	bne .L0207a828
 	movs r0, #1
@@ -3269,24 +3269,24 @@ PMi_SendLEDPatternCommand: @ 0x0207a848
 	push {r3, lr}
 	ldr r1, data_0207a860 @ =0x0207a1a9
 	add r2, sp, #0
-	bl func_0207a814
+	bl PMi_SendLEDPatternCommandAsync
 	cmp r0, #0
 	bne .L0207a85c
-	bl func_0207a180
+	bl PMi_WaitBusy
 	ldr r0, [sp]
 .L0207a85c:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_0207a860: @ 0x0207a860
-	.word func_0207a1a8
+	.word PMi_DummyCallback
 
-	thumb_func_start func_0207a864
-func_0207a864: @ 0x0207a864
+	thumb_func_start PM_GetLEDPatternAsync
+PM_GetLEDPatternAsync: @ 0x0207a864
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	adds r6, r2, #0
-	bl func_0207a158
+	bl PMi_Lock
 	cmp r0, #0
 	bne .L0207a878
 	movs r0, #1
@@ -3311,19 +3311,19 @@ PM_GetLEDPattern: @ 0x0207a894
 	push {r3, lr}
 	ldr r1, data_0207a8ac @ =0x0207a1a9
 	add r2, sp, #0
-	bl func_0207a864
+	bl PM_GetLEDPatternAsync
 	cmp r0, #0
 	bne .L0207a8a8
-	bl func_0207a180
+	bl PMi_WaitBusy
 	ldr r0, [sp]
 .L0207a8a8:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_0207a8ac: @ 0x0207a8ac
-	.word func_0207a1a8
+	.word PMi_DummyCallback
 
-	thumb_func_start func_0207a8b0
-func_0207a8b0: @ 0x0207a8b0
+	thumb_func_start PMi_PrependList
+PMi_PrependList: @ 0x0207a8b0
 	cmp r0, #0
 	beq .L0207a8ba
 	ldr r2, [r0]
@@ -3332,8 +3332,8 @@ func_0207a8b0: @ 0x0207a8b0
 .L0207a8ba:
 	bx lr
 
-	thumb_func_start func_0207a8bc
-func_0207a8bc: @ 0x0207a8bc
+	thumb_func_start PMi_AppendList
+PMi_AppendList: @ 0x0207a8bc
 	cmp r0, #0
 	beq .L0207a8e0
 	ldr r2, [r0]
@@ -3359,8 +3359,8 @@ func_0207a8bc: @ 0x0207a8bc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207a8e4
-func_0207a8e4: @ 0x0207a8e4
+	thumb_func_start PMi_DeleteList
+PMi_DeleteList: @ 0x0207a8e4
 	cmp r0, #0
 	beq .L0207a90c
 	ldr r2, [r0]
@@ -3388,8 +3388,8 @@ func_0207a8e4: @ 0x0207a8e4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207a910
-func_0207a910: @ 0x0207a910
+	thumb_func_start PMi_ExecuteList
+PMi_ExecuteList: @ 0x0207a910
 	push {r4, lr}
 	adds r4, r0, #0
 	beq .L0207a922
@@ -3410,7 +3410,7 @@ func_0207a924: @ 0x0207a924
 	ldr r0, data_0207a930 @ =0x020dcf78
 	bx r3
 data_0207a92c: @ 0x0207a92c
-	.word func_0207a8bc
+	.word PMi_AppendList
 data_0207a930: @ 0x0207a930
 	.word 0x020dcf78
 
@@ -3421,7 +3421,7 @@ func_0207a934: @ 0x0207a934
 	ldr r0, data_0207a940 @ =0x020dcf78
 	bx r3
 data_0207a93c: @ 0x0207a93c
-	.word func_0207a8b0
+	.word PMi_PrependList
 data_0207a940: @ 0x0207a940
 	.word 0x020dcf78
 
@@ -3432,7 +3432,7 @@ func_0207a944: @ 0x0207a944
 	ldr r0, data_0207a950 @ =0x020dcf80
 	bx r3
 data_0207a94c: @ 0x0207a94c
-	.word func_0207a8bc
+	.word PMi_AppendList
 data_0207a950: @ 0x0207a950
 	.word 0x020dcf80
 
@@ -3443,7 +3443,7 @@ func_0207a954: @ 0x0207a954
 	ldr r0, data_0207a960 @ =0x020dcf78
 	bx r3
 data_0207a95c: @ 0x0207a95c
-	.word func_0207a8e4
+	.word PMi_DeleteList
 data_0207a960: @ 0x0207a960
 	.word 0x020dcf78
 
@@ -3454,7 +3454,7 @@ func_0207a964: @ 0x0207a964
 	ldr r0, data_0207a970 @ =0x020dcf80
 	bx r3
 data_0207a96c: @ 0x0207a96c
-	.word func_0207a8e4
+	.word PMi_DeleteList
 data_0207a970: @ 0x0207a970
 	.word 0x020dcf80
 
@@ -3479,7 +3479,7 @@ RTC_Init: @ 0x0207a974
 .L0207a996:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_020772d0
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	beq .L0207a996
 	ldr r1, data_0207a9b0 @ =0x0207aa8d
@@ -3492,8 +3492,8 @@ data_0207a9ac: @ 0x0207a9ac
 data_0207a9b0: @ 0x0207a9b0
 	.word RTCi_CommonCallback
 
-	thumb_func_start func_0207a9b4
-func_0207a9b4: @ 0x0207a9b4
+	thumb_func_start RTC_GetDateAsync
+RTC_GetDateAsync: @ 0x0207a9b4
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -3517,7 +3517,7 @@ func_0207a9b4: @ 0x0207a9b4
 	str r5, [r0, #0xc]
 	str r4, [r0, #8]
 	str r6, [r0, #0x14]
-	bl func_0207ae14
+	bl RTCi_ReadRawDateAsync
 	cmp r0, #0
 	beq .L0207a9f2
 	movs r0, #0
@@ -3534,7 +3534,7 @@ RTC_GetDate: @ 0x0207a9fc
 	push {r3, lr}
 	ldr r1, data_0207aa18 @ =0x0207adf1
 	movs r2, #0
-	bl func_0207a9b4
+	bl RTC_GetDateAsync
 	ldr r1, data_0207aa1c @ =0x020dcfd4
 	cmp r0, #0
 	str r0, [r1, #0x24]
@@ -3549,8 +3549,8 @@ data_0207aa18: @ 0x0207aa18
 data_0207aa1c: @ 0x0207aa1c
 	.word 0x020dcfd4
 
-	thumb_func_start func_0207aa20
-func_0207aa20: @ 0x0207aa20
+	thumb_func_start RTC_GetTimeAsync
+RTC_GetTimeAsync: @ 0x0207aa20
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -3575,7 +3575,7 @@ func_0207aa20: @ 0x0207aa20
 	str r5, [r0, #0xc]
 	str r4, [r0, #8]
 	str r6, [r0, #0x14]
-	bl func_0207ae20
+	bl RTCi_ReadRawTimeAsync
 	cmp r0, #0
 	beq .L0207aa60
 	movs r0, #0
@@ -3591,7 +3591,7 @@ RTC_GetTime: @ 0x0207aa68
 	push {r3, lr}
 	ldr r1, data_0207aa84 @ =0x0207adf1
 	movs r2, #0
-	bl func_0207aa20
+	bl RTC_GetTimeAsync
 	ldr r1, data_0207aa88 @ =0x020dcfd4
 	cmp r0, #0
 	str r0, [r1, #0x24]
@@ -4083,8 +4083,8 @@ RTCi_WaitBusy: @ 0x0207adfc
 data_0207ae10: @ 0x0207ae10
 	.word 0x020dcfd8
 
-	thumb_func_start func_0207ae14
-func_0207ae14: @ 0x0207ae14
+	thumb_func_start RTCi_ReadRawDateAsync
+RTCi_ReadRawDateAsync: @ 0x0207ae14
 	ldr r3, data_0207ae1c @ =0x0207ae39
 	movs r0, #0x11
 	bx r3
@@ -4092,8 +4092,8 @@ func_0207ae14: @ 0x0207ae14
 data_0207ae1c: @ 0x0207ae1c
 	.word func_0207ae38
 
-	thumb_func_start func_0207ae20
-func_0207ae20: @ 0x0207ae20
+	thumb_func_start RTCi_ReadRawTimeAsync
+RTCi_ReadRawTimeAsync: @ 0x0207ae20
 	ldr r3, data_0207ae28 @ =0x0207ae39
 	movs r0, #0x12
 	bx r3
@@ -4183,8 +4183,8 @@ data_0207aeb0: @ 0x0207aeb0
 data_0207aeb4: @ 0x0207aeb4
 	.word 0x0000016d
 
-	thumb_func_start RTC_ConvertTimeToSecond
-RTC_ConvertTimeToSecond: @ 0x0207aeb8
+	thumb_func_start RTCi_ConvertTimeToSecond
+RTCi_ConvertTimeToSecond: @ 0x0207aeb8
 	push {r3, r4}
 	ldr r1, [r0]
 	ldr r4, [r0, #8]
@@ -4212,7 +4212,7 @@ RTC_ConvertDateTimeToSecond: @ 0x0207aed0
 	pop {r3, r4, r5, pc}
 .L0207aee6:
 	adds r0, r4, #0
-	bl RTC_ConvertTimeToSecond
+	bl RTCi_ConvertTimeToSecond
 	adds r4, r0, #0
 	movs r0, #0
 	mvns r0, r0
@@ -4283,8 +4283,8 @@ func_0207af14: @ 0x0207af14
 	adds r0, r1, #0
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0207af74
-func_0207af74: @ 0x0207af74
+	thumb_func_start CARDi_SetTask
+CARDi_SetTask: @ 0x0207af74
 	push {r3, r4, r5, lr}
 	movs r1, #0x42
 	ldr r4, data_0207afa8 @ =0x020dd080
@@ -4407,8 +4407,8 @@ CARDi_UnlockResource: @ 0x0207b008
 data_0207b05c: @ 0x0207b05c
 	.word 0x020dd080
 
-	thumb_func_start func_0207b060
-func_0207b060: @ 0x0207b060
+	thumb_func_start CARDi_InitCommon
+CARDi_InitCommon: @ 0x0207b060
 	push {r4, lr}
 	sub sp, #8
 	movs r0, #2
@@ -4482,7 +4482,7 @@ func_0207b060: @ 0x0207b060
 	cmp r0, #0
 	bne .L0207b0f8
 	movs r0, #1
-	bl func_0207b138
+	bl CARD_Enable
 .L0207b0f8:
 	add sp, #8
 	pop {r4, pc}
@@ -4503,8 +4503,8 @@ data_0207b114: @ 0x0207b114
 data_0207b118: @ 0x0207b118
 	.word func_0207bbfc
 
-	thumb_func_start func_0207b11c
-func_0207b11c: @ 0x0207b11c
+	thumb_func_start CARD_IsEnabled
+CARD_IsEnabled: @ 0x0207b11c
 	ldr r0, data_0207b124 @ =0x020dd000
 	ldr r0, [r0]
 	bx lr
@@ -4512,18 +4512,18 @@ func_0207b11c: @ 0x0207b11c
 data_0207b124: @ 0x0207b124
 	.word 0x020dd000
 
-	thumb_func_start func_0207b128
-func_0207b128: @ 0x0207b128
+	thumb_func_start CARD_CheckEnabled
+CARD_CheckEnabled: @ 0x0207b128
 	push {r3, lr}
-	bl func_0207b11c
+	bl CARD_IsEnabled
 	cmp r0, #0
 	bne .L0207b136
 	bl OS_Terminate
 .L0207b136:
 	pop {r3, pc}
 
-	thumb_func_start func_0207b138
-func_0207b138: @ 0x0207b138
+	thumb_func_start CARD_Enable
+CARD_Enable: @ 0x0207b138
 	ldr r1, data_0207b140 @ =0x020dd000
 	str r0, [r1]
 	bx lr
@@ -5126,7 +5126,7 @@ func_0207b524: @ 0x0207b524
 	cmp r0, #0
 	beq .L0207b5a4
 	ldr r0, data_0207b5d0 @ =0x0207b3b9
-	bl func_0207af74
+	bl CARDi_SetTask
 	add sp, #0x14
 	movs r0, #1
 	pop {r4, r5, r6, r7, pc}
@@ -5200,7 +5200,7 @@ func_0207b600: @ 0x0207b600
 	bne .L0207b618
 	bl OS_Terminate
 .L0207b618:
-	bl func_0207b128
+	bl CARD_CheckEnabled
 	blx OS_DisableInterrupts
 	str r0, [sp, #4]
 	movs r0, #0x45
@@ -5462,7 +5462,7 @@ func_0207b7d0: @ 0x0207b7d0
 	bl OS_ResetRequestIrqMask
 	ldr r5, data_0207b868 @ =0x020dd080
 	bl func_0207ba38
-	bl func_0207bdf8
+	bl CARDi_CheckPulledOutCore
 	ldr r0, [r5]
 	movs r1, #0
 	str r1, [r0]
@@ -5795,7 +5795,7 @@ func_0207ba80: @ 0x0207ba80
 .L0207ba94:
 	ldr r5, data_0207baec @ =0x020dd080
 	bl func_0207ba38
-	bl func_0207bdf8
+	bl CARDi_CheckPulledOutCore
 	ldr r0, [r5]
 	movs r1, #0
 	str r1, [r0]
@@ -5845,7 +5845,7 @@ func_0207baf0: @ 0x0207baf0
 	str r2, [sp, #8]
 	str r3, [sp, #0xc]
 	ldr r5, data_0207bb98 @ =0x020dd080
-	bl func_0207b128
+	bl CARD_CheckEnabled
 	blx OS_DisableInterrupts
 	movs r4, #0x43
 	lsls r4, r4, #2
@@ -5904,7 +5904,7 @@ func_0207baf0: @ 0x0207baf0
 	cmp r0, #0
 	beq .L0207bb82
 	ldr r0, data_0207bba4 @ =0x0207ba81
-	bl func_0207af74
+	bl CARDi_SetTask
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 .L0207bb82:
@@ -5951,7 +5951,7 @@ func_0207bbac: @ 0x0207bbac
 	str r1, [r2, #0x38]
 	str r1, [r2, #0x3c]
 	str r1, [r0]
-	bl func_0207b060
+	bl CARDi_InitCommon
 	bl func_0207bbf4
 	ldr r1, data_0207bbe8 @ =0x020dd6a0
 	str r0, [r1, #0x20]
@@ -6055,17 +6055,17 @@ func_0207bc68: @ 0x0207bc68
 	str r1, [r5, r0]
 	movs r0, #0xb
 	movs r1, #1
-	bl func_020772d0
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	bne .L0207bca6
 	movs r6, #0x64
 	movs r7, #0xb
 .L0207bc94:
 	adds r0, r6, #0
-	blx func_02075ca4
+	blx OS_SpinWait
 	adds r0, r7, #0
 	movs r1, #1
-	bl func_020772d0
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	beq .L0207bc94
 .L0207bca6:
@@ -6230,7 +6230,7 @@ CARD_TerminateForPulledOut: @ 0x0207bdb0
 	ldr r5, data_0207bdf4 @ =0x000a3a47
 .L0207bdca:
 	adds r0, r5, #0
-	blx func_02075ca4
+	blx OS_SpinWait
 	bl func_0207a548
 	cmp r0, #4
 	beq .L0207bdca
@@ -6252,8 +6252,8 @@ data_0207bdf0: @ 0x0207bdf0
 data_0207bdf4: @ 0x0207bdf4
 	.word 0x000a3a47
 
-	thumb_func_start func_0207bdf8
-func_0207bdf8: @ 0x0207bdf8
+	thumb_func_start CARDi_CheckPulledOutCore
+CARDi_CheckPulledOutCore: @ 0x0207bdf8
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r2, data_0207be30 @ =0x027ffc10
@@ -6318,7 +6318,7 @@ WM_Init: @ 0x0207be68
 	push {r3, lr}
 	movs r2, #0xf
 	lsls r2, r2, #8
-	bl func_0207be84
+	bl WmInitCore
 	cmp r0, #0
 	bne .L0207be7e
 	ldr r1, data_0207be80 @ =0x020dd900
@@ -6330,8 +6330,8 @@ WM_Init: @ 0x0207be68
 data_0207be80: @ 0x0207be80
 	.word 0x020dd900
 
-	thumb_func_start func_0207be84
-func_0207be84: @ 0x0207be84
+	thumb_func_start WmInitCore
+WmInitCore: @ 0x0207be84
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -6368,7 +6368,7 @@ func_0207be84: @ 0x0207be84
 	bl func_020771d0
 	movs r0, #0xa
 	movs r1, #1
-	bl func_020772d0
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	bne .L0207bee2
 	ldr r0, [sp]
@@ -6487,7 +6487,7 @@ func_0207bfbc: @ 0x0207bfbc
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
-	bl func_0207c124
+	bl WMi_CheckInitialized
 	cmp r0, #0
 	beq .L0207bfd6
 	adds r0, r4, #0
@@ -6497,7 +6497,7 @@ func_0207bfbc: @ 0x0207bfbc
 .L0207bfd6:
 	movs r0, #1
 	movs r1, #0
-	bl func_0207c168
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	bne .L0207bffe
 	bl func_0207c444
@@ -6527,8 +6527,8 @@ WMi_GetSystemWork: @ 0x0207c004
 data_0207c010: @ 0x0207c010
 	.word 0x020dd900
 
-	thumb_func_start func_0207c014
-func_0207c014: @ 0x0207c014
+	thumb_func_start WmGetCommandBuffer4Arm7
+WmGetCommandBuffer4Arm7: @ 0x0207c014
 	push {r3, lr}
 	ldr r0, data_0207c04c @ =0x020dd908
 	add r1, sp, #0
@@ -6564,7 +6564,7 @@ WMi_SendCommand: @ 0x0207c050
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
-	bl func_0207c014
+	bl WmGetCommandBuffer4Arm7
 	adds r4, r0, #0
 	bne .L0207c068
 	movs r0, #8
@@ -6624,12 +6624,12 @@ WMi_SendCommand: @ 0x0207c050
 data_0207c0c8: @ 0x0207c0c8
 	.word 0x020dd908
 
-	thumb_func_start func_0207c0cc
-func_0207c0cc: @ 0x0207c0cc
+	thumb_func_start WMi_SendCommandDirect
+WMi_SendCommandDirect: @ 0x0207c0cc
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
-	bl func_0207c014
+	bl WmGetCommandBuffer4Arm7
 	adds r4, r0, #0
 	bne .L0207c0de
 	movs r0, #8
@@ -6671,8 +6671,8 @@ func_0207c118: @ 0x0207c118
 data_0207c120: @ 0x0207c120
 	.word 0x020dd900
 
-	thumb_func_start func_0207c124
-func_0207c124: @ 0x0207c124
+	thumb_func_start WMi_CheckInitialized
+WMi_CheckInitialized: @ 0x0207c124
 	ldr r0, data_0207c134 @ =0x020dd900
 	ldrh r0, [r0]
 	cmp r0, #0
@@ -6685,10 +6685,10 @@ func_0207c124: @ 0x0207c124
 data_0207c134: @ 0x0207c134
 	.word 0x020dd900
 
-	thumb_func_start func_0207c138
-func_0207c138: @ 0x0207c138
+	thumb_func_start WMi_CheckIdle
+WMi_CheckIdle: @ 0x0207c138
 	push {r3, lr}
-	bl func_0207c124
+	bl WMi_CheckInitialized
 	cmp r0, #0
 	bne .L0207c160
 	ldr r0, data_0207c164 @ =0x020dd900
@@ -6712,11 +6712,11 @@ func_0207c138: @ 0x0207c138
 data_0207c164: @ 0x0207c164
 	.word 0x020dd900
 
-	thumb_func_start func_0207c168
-func_0207c168: @ 0x0207c168
+	thumb_func_start WMi_CheckStateEx
+WMi_CheckStateEx: @ 0x0207c168
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, lr}
-	bl func_0207c124
+	bl WMi_CheckInitialized
 	cmp r0, #0
 	bne .L0207c1ac
 	ldr r0, data_0207c1b4 @ =0x020dd900
@@ -7116,7 +7116,7 @@ data_0207c458: @ 0x0207c458
 	thumb_func_start func_0207c45c
 func_0207c45c: @ 0x0207c45c
 	push {r3, lr}
-	bl func_0207c124
+	bl WMi_CheckInitialized
 	cmp r0, #0
 	beq .L0207c46a
 	movs r0, #0
@@ -7202,13 +7202,13 @@ func_0207c4c4: @ 0x0207c4c4
 data_0207c4f4: @ 0x0207c4f4
 	.word 0x020dd900
 
-	thumb_func_start func_0207c4f8
-func_0207c4f8: @ 0x0207c4f8
+	thumb_func_start WM_SetIndCallback
+WM_SetIndCallback: @ 0x0207c4f8
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
-	bl func_0207c124
+	bl WMi_CheckInitialized
 	adds r6, r0, #0
 	beq .L0207c514
 	adds r0, r4, #0
@@ -7225,8 +7225,8 @@ func_0207c4f8: @ 0x0207c4f8
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207c528
-func_0207c528: @ 0x0207c528
+	thumb_func_start WM_SetPortCallback
+WM_SetPortCallback: @ 0x0207c528
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x48
 	adds r4, r1, #0
@@ -7258,7 +7258,7 @@ func_0207c528: @ 0x0207c528
 .L0207c564:
 	blx OS_DisableInterrupts
 	adds r7, r0, #0
-	bl func_0207c124
+	bl WMi_CheckInitialized
 	str r0, [sp]
 	cmp r0, #0
 	beq .L0207c580
@@ -7296,13 +7296,13 @@ func_0207c528: @ 0x0207c528
 data_0207c5b8: @ 0x0207c5b8
 	.word 0x0000ffff
 
-	thumb_func_start func_0207c5bc
-func_0207c5bc: @ 0x0207c5bc
+	thumb_func_start WM_ReadStatus
+WM_ReadStatus: @ 0x0207c5bc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl func_0207c118
 	adds r4, r0, #0
-	bl func_0207c124
+	bl WMi_CheckInitialized
 	cmp r0, #0
 	bne .L0207c5ee
 	cmp r5, #0
@@ -7323,15 +7323,15 @@ func_0207c5bc: @ 0x0207c5bc
 .L0207c5ee:
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0207c5f0
-func_0207c5f0: @ 0x0207c5f0
+	thumb_func_start WM_GetMPSendBufferSize
+WM_GetMPSendBufferSize: @ 0x0207c5f0
 	push {r4, lr}
 	bl func_0207c118
 	adds r4, r0, #0
 	movs r0, #2
 	movs r1, #7
 	movs r2, #8
-	bl func_0207c168
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	beq .L0207c60a
 	movs r0, #0
@@ -7358,15 +7358,15 @@ func_0207c5f0: @ 0x0207c5f0
 	bics r0, r1
 	pop {r4, pc}
 
-	thumb_func_start func_0207c634
-func_0207c634: @ 0x0207c634
+	thumb_func_start WM_GetMPReceiveBufferSize
+WM_GetMPReceiveBufferSize: @ 0x0207c634
 	push {r4, r5, r6, lr}
 	bl func_0207c118
 	adds r5, r0, #0
 	movs r0, #2
 	movs r1, #7
 	movs r2, #8
-	bl func_0207c168
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	beq .L0207c64e
 	movs r0, #0
@@ -7428,15 +7428,15 @@ func_0207c634: @ 0x0207c634
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207c6bc
-func_0207c6bc: @ 0x0207c6bc
+	thumb_func_start WM_ReadMPData
+WM_ReadMPData: @ 0x0207c6bc
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x3c
 	adds r5, r0, #0
 	adds r4, r1, #0
 	bl func_0207c118
 	adds r6, r0, #0
-	bl func_0207c124
+	bl WMi_CheckInitialized
 	cmp r0, #0
 	beq .L0207c6d8
 	add sp, #0x3c
@@ -7510,7 +7510,7 @@ data_0207c748: @ 0x0207c748
 	thumb_func_start WM_GetAllowedChannel
 WM_GetAllowedChannel: @ 0x0207c74c
 	push {r3, lr}
-	bl func_0207c124
+	bl WMi_CheckInitialized
 	cmp r0, #0
 	beq .L0207c75c
 	movs r0, #2
@@ -7524,12 +7524,12 @@ WM_GetAllowedChannel: @ 0x0207c74c
 data_0207c764: @ 0x0207c764
 	.word 0x027ffcfa
 
-	thumb_func_start func_0207c768
-func_0207c768: @ 0x0207c768
+	thumb_func_start WM_GetLinkLevel
+WM_GetLinkLevel: @ 0x0207c768
 	push {r4, lr}
 	bl func_0207c118
 	adds r4, r0, #0
-	bl func_0207c124
+	bl WMi_CheckInitialized
 	cmp r0, #0
 	beq .L0207c77c
 	movs r0, #0
@@ -7808,7 +7808,7 @@ WM_Enable: @ 0x0207c968
 	adds r4, r0, #0
 	movs r0, #1
 	movs r1, #0
-	bl func_0207c168
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	bne .L0207c99c
 	movs r0, #3
@@ -7835,7 +7835,7 @@ WM_Disable: @ 0x0207c9a0
 	adds r4, r0, #0
 	movs r0, #1
 	adds r1, r0, #0
-	bl func_0207c168
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	bne .L0207c9c6
 	movs r0, #4
@@ -7856,7 +7856,7 @@ WM_PowerOn: @ 0x0207c9c8
 	adds r4, r0, #0
 	movs r0, #1
 	adds r1, r0, #0
-	bl func_0207c168
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	bne .L0207c9ee
 	movs r0, #5
@@ -7877,7 +7877,7 @@ WM_PowerOff: @ 0x0207c9f0
 	adds r4, r0, #0
 	movs r0, #1
 	movs r1, #2
-	bl func_0207c168
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	bne .L0207ca16
 	movs r0, #6
@@ -7924,7 +7924,7 @@ WM_Initialize: @ 0x0207ca18
 WM_Reset: @ 0x0207ca50
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0207c138
+	bl WMi_CheckIdle
 	cmp r0, #0
 	bne .L0207ca72
 	movs r0, #1
@@ -7945,7 +7945,7 @@ WM_End: @ 0x0207ca74
 	adds r4, r0, #0
 	movs r0, #1
 	movs r1, #2
-	bl func_0207c168
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	bne .L0207ca9a
 	movs r0, #2
@@ -7967,7 +7967,7 @@ WM_SetParentParameter: @ 0x0207ca9c
 	adds r4, r1, #0
 	movs r0, #1
 	movs r1, #2
-	bl func_0207c168
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	bne .L0207cb2a
 	cmp r4, #0
@@ -8016,7 +8016,7 @@ WM_SetParentParameter: @ 0x0207ca9c
 	pop {r3, r4, r5, pc}
 .L0207caf8:
 	adds r0, r4, #0
-	bl func_0207cb2c
+	bl WmCheckParentParameter
 	movs r0, #7
 	adds r1, r5, #0
 	bl WMi_GetSystemWork
@@ -8039,8 +8039,8 @@ WM_SetParentParameter: @ 0x0207ca9c
 .L0207cb2a:
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0207cb2c
-func_0207cb2c: @ 0x0207cb2c
+	thumb_func_start WmCheckParentParameter
+WmCheckParentParameter: @ 0x0207cb2c
 	ldrh r1, [r0, #4]
 	cmp r1, #0x70
 	bls .L0207cb36
@@ -8078,7 +8078,7 @@ WM_StartParent: @ 0x0207cb5c
 	adds r4, r1, #0
 	movs r0, #1
 	movs r1, #2
-	bl func_0207c168
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	bne .L0207cb96
 	bl func_0207c118
@@ -8116,7 +8116,7 @@ WM_EndParent: @ 0x0207cba4
 	adds r4, r0, #0
 	movs r0, #1
 	movs r1, #7
-	bl func_0207c168
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	bne .L0207cbca
 	movs r0, #9
@@ -8131,8 +8131,8 @@ WM_EndParent: @ 0x0207cba4
 .L0207cbca:
 	pop {r4, pc}
 
-	thumb_func_start func_0207cbcc
-func_0207cbcc: @ 0x0207cbcc
+	thumb_func_start WM_StartScan
+WM_StartScan: @ 0x0207cbcc
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -8141,7 +8141,7 @@ func_0207cbcc: @ 0x0207cbcc
 	movs r1, #2
 	adds r2, r0, #0
 	movs r3, #5
-	bl func_0207c168
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	bne .L0207cc4a
 	cmp r4, #0
@@ -8193,7 +8193,7 @@ func_0207cbcc: @ 0x0207cbcc
 	strb r1, [r0, #0xf]
 	add r0, sp, #0
 	movs r1, #0x10
-	bl func_0207c0cc
+	bl WMi_SendCommandDirect
 	cmp r0, #0
 	bne .L0207cc4a
 	movs r0, #2
@@ -8202,8 +8202,8 @@ func_0207cbcc: @ 0x0207cbcc
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207cc50
-func_0207cc50: @ 0x0207cc50
+	thumb_func_start WM_StartScanEx
+WM_StartScanEx: @ 0x0207cc50
 	push {r4, r5, lr}
 	sub sp, #0x3c
 	adds r5, r0, #0
@@ -8212,7 +8212,7 @@ func_0207cc50: @ 0x0207cc50
 	movs r1, #2
 	adds r2, r0, #0
 	movs r3, #5
-	bl func_0207c168
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	bne .L0207cd1e
 	cmp r4, #0
@@ -8304,7 +8304,7 @@ func_0207cc50: @ 0x0207cc50
 	blx MI_CpuCopy8
 	add r0, sp, #0
 	movs r1, #0x3c
-	bl func_0207c0cc
+	bl WMi_SendCommandDirect
 	cmp r0, #0
 	bne .L0207cd1e
 	movs r0, #2
@@ -8321,7 +8321,7 @@ WM_EndScan: @ 0x0207cd28
 	adds r4, r0, #0
 	movs r0, #1
 	movs r1, #5
-	bl func_0207c168
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	bne .L0207cd4e
 	movs r0, #0xb
@@ -8336,8 +8336,8 @@ WM_EndScan: @ 0x0207cd28
 .L0207cd4e:
 	pop {r4, pc}
 
-	thumb_func_start func_0207cd50
-func_0207cd50: @ 0x0207cd50
+	thumb_func_start WM_StartConnectEx
+WM_StartConnectEx: @ 0x0207cd50
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x28
 	adds r7, r0, #0
@@ -8346,7 +8346,7 @@ func_0207cd50: @ 0x0207cd50
 	movs r1, #2
 	adds r4, r2, #0
 	adds r6, r3, #0
-	bl func_0207c168
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	bne .L0207cdce
 	cmp r5, #0
@@ -8393,7 +8393,7 @@ func_0207cd50: @ 0x0207cd50
 	strh r1, [r0, #0x26]
 	add r0, sp, #0
 	movs r1, #0x28
-	bl func_0207c0cc
+	bl WMi_SendCommandDirect
 	cmp r0, #0
 	bne .L0207cdce
 	movs r0, #2
@@ -8418,7 +8418,7 @@ WM_Disconnect: @ 0x0207cdd4
 	movs r1, #7
 	movs r2, #9
 	movs r3, #8
-	bl func_0207c168
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	bne .L0207ce56
 	ldr r1, [r4, #4]
@@ -8476,8 +8476,8 @@ WM_Disconnect: @ 0x0207cdd4
 data_0207ce5c: @ 0x0207ce5c
 	.word 0x00000182
 
-	thumb_func_start func_0207ce60
-func_0207ce60: @ 0x0207ce60
+	thumb_func_start WMi_StartMP
+WMi_StartMP: @ 0x0207ce60
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x38
 	str r0, [sp]
@@ -8489,7 +8489,7 @@ func_0207ce60: @ 0x0207ce60
 	movs r0, #2
 	movs r1, #7
 	movs r2, #8
-	bl func_0207c168
+	bl WMi_CheckStateEx
 	cmp r0, #0
 	bne .L0207cf50
 	movs r0, #0x62
@@ -8550,14 +8550,14 @@ func_0207ce60: @ 0x0207ce60
 	ldrh r0, [r4]
 	cmp r0, #0
 	bne .L0207cf10
-	bl func_0207c634
+	bl WM_GetMPReceiveBufferSize
 	cmp r5, r0
 	bge .L0207cf02
 	add sp, #0x38
 	movs r0, #6
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207cf02:
-	bl func_0207c5f0
+	bl WM_GetMPSendBufferSize
 	cmp r6, r0
 	bge .L0207cf10
 	add sp, #0x38
@@ -8588,7 +8588,7 @@ func_0207ce60: @ 0x0207ce60
 	blx Mem_Copy32
 	add r0, sp, #8
 	movs r1, #0x30
-	bl func_0207c0cc
+	bl WMi_SendCommandDirect
 	cmp r0, #0
 	bne .L0207cf50
 	movs r0, #2

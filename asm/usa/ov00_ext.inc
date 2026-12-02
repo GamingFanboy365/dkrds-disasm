@@ -812,7 +812,7 @@
 	.thumb_set GX_SetGraphicsMode, 0x0206fbf5
 	.thumb_set GXS_SetGraphicsMode, 0x0206fc41
 	.thumb_set G2x_SetBlendAlpha_, 0x02070abd
-	.thumb_set func_02070af4, 0x02070af5
+	.thumb_set G2x_SetBlendBrightnessExt_, 0x02070af5
 	.thumb_set G3X_SetClearColor, 0x02071351
 	.thumb_set OS_WaitVBlankIntr, 0x020745b5
 	.set MI_CpuFill8, 0x02074bec

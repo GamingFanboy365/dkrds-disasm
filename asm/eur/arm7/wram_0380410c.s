@@ -1888,7 +1888,7 @@ WMSP_GetBuffer4Callback2Wm9: @ 0x0380576c
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_038057bc @ =0x027f9a18
-	bl arm7_func_037fce84
+	bl OS_LockMutex
 	mov r5, #0x100
 	ldr r4, arm7_data_038057c0 @ =0x027fff96
 	b .Larm7_03805790
@@ -1930,11 +1930,11 @@ WMSP_ReturnResult2Wm9: @ 0x038057c8
 	mov r0, r5
 	mov r1, r7
 	mov r2, r4
-	bl arm7_func_037fe53c
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	blt .Larm7_038057e4
 	ldr r0, arm7_data_03805818 @ =0x027f9a18
-	bl arm7_func_037fce14
+	bl OS_UnlockMutex
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
 	bx lr

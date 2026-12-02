@@ -581,7 +581,7 @@
 	.thumb_set GX_SetBankForSubBG, 0x02071a4d
 	.thumb_set G2x_SetBlendAlpha_, 0x020721ad
 	.thumb_set G2x_SetBlendBrightness_, 0x020721c9
-	.thumb_set func_020721e4, 0x020721e5
+	.thumb_set G2x_SetBlendBrightnessExt_, 0x020721e5
 	.thumb_set G3X_SetClearColor, 0x02072a41
 	.thumb_set GX_LoadBGPltt, 0x02072f6d
 	.thumb_set GXS_LoadBGPltt, 0x02072fa9

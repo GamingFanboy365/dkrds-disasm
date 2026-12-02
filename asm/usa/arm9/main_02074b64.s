@@ -181,8 +181,8 @@ MI_CpuCopy8: @ 0x02074c80
 	strh r0, [r1]
 	bx lr
 
-	arm_func_start func_02074db0
-func_02074db0: @ 0x02074db0
+	arm_func_start MI_SwapWord
+MI_SwapWord: @ 0x02074db0
 	swp r0, r0, [r1]
 	bx lr
 
@@ -901,7 +901,7 @@ func_02075358: @ 0x02075358
 	adds r0, r5, #0
 	blx OS_RestoreInterrupts
 	adds r0, r6, #0
-	blx func_020745a8
+	blx OS_SpinWait
 	blx OS_DisableInterrupts
 	adds r5, r0, #0
 	bl func_020757c8
@@ -1099,7 +1099,7 @@ func_02075484: @ 0x02075484
 	adds r0, r5, #0
 	blx OS_RestoreInterrupts
 	adds r0, r6, #0
-	blx func_020745a8
+	blx OS_SpinWait
 	blx OS_DisableInterrupts
 	adds r5, r0, #0
 .L02075508:
@@ -1317,7 +1317,7 @@ func_02075680: @ 0x02075680
 	beq .L020756b6
 	movs r0, #7
 	movs r1, #1
-	bl func_02075bd4
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	bne .L020756b6
 	movs r5, #0x64
@@ -1325,10 +1325,10 @@ func_02075680: @ 0x02075680
 	movs r6, #1
 .L020756a4:
 	adds r0, r5, #0
-	blx func_020745a8
+	blx OS_SpinWait
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl func_02075bd4
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	beq .L020756a4
 .L020756b6:
@@ -1933,10 +1933,10 @@ func_02075ad4: @ 0x02075ad4
 	ldr r3, data_02075ad8 @ =0x02075add
 	bx r3
 data_02075ad8: @ 0x02075ad8
-	.word func_02075adc
+	.word PXI_InitFifo
 
-	thumb_func_start func_02075adc
-func_02075adc: @ 0x02075adc
+	thumb_func_start PXI_InitFifo
+PXI_InitFifo: @ 0x02075adc
 	push {r3, r4, r5, r6, r7, lr}
 	blx OS_DisableInterrupts
 	str r0, [sp]
@@ -2067,8 +2067,8 @@ data_02075bcc: @ 0x02075bcc
 data_02075bd0: @ 0x02075bd0
 	.word 0x027ffc00
 
-	thumb_func_start func_02075bd4
-func_02075bd4: @ 0x02075bd4
+	thumb_func_start PXI_IsCallbackReady
+PXI_IsCallbackReady: @ 0x02075bd4
 	push {r3, r4}
 	movs r3, #1
 	adds r2, r3, #0
@@ -5075,8 +5075,8 @@ data_020770f4: @ 0x020770f4
 data_020770f8: @ 0x020770f8
 	.word 0x020da594
 
-	thumb_func_start func_020770fc
-func_020770fc: @ 0x020770fc
+	thumb_func_start FSi_GetOverlayBinarySize
+FSi_GetOverlayBinarySize: @ 0x020770fc
 	ldr r2, [r0, #0x1c]
 	movs r1, #1
 	lsrs r3, r2, #0x18
@@ -5089,8 +5089,8 @@ func_020770fc: @ 0x020770fc
 	ldr r0, [r0, #8]
 	bx lr
 
-	thumb_func_start func_02077110
-func_02077110: @ 0x02077110
+	thumb_func_start FS_ClearOverlayImage
+FS_ClearOverlayImage: @ 0x02077110
 	push {r4, r5, r6, lr}
 	ldr r4, [r0, #4]
 	ldr r5, [r0, #8]
@@ -5306,10 +5306,10 @@ FS_LoadOverlayImage: @ 0x0207728c
 	pop {r3, r4, r5, pc}
 .L020772b4:
 	adds r0, r4, #0
-	bl func_020770fc
+	bl FSi_GetOverlayBinarySize
 	adds r5, r0, #0
 	adds r0, r4, #0
-	bl func_02077110
+	bl FS_ClearOverlayImage
 	ldr r1, [r4, #4]
 	add r0, sp, #8
 	adds r2, r5, #0
@@ -5379,7 +5379,7 @@ data_0207733c: @ 0x0207733c
 FS_StartOverlay: @ 0x02077340
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
-	bl func_020770fc
+	bl FSi_GetOverlayBinarySize
 	adds r6, r0, #0
 	ldr r0, data_020773c8 @ =0x027ffc40
 	ldrh r0, [r0]
@@ -5451,8 +5451,8 @@ data_020773cc: @ 0x020773cc
 data_020773d0: @ 0x020773d0
 	.word data_0209e1e8
 
-	thumb_func_start func_020773d4
-func_020773d4: @ 0x020773d4
+	thumb_func_start FS_EndOverlay
+FS_EndOverlay: @ 0x020773d4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	str r0, [sp]
@@ -5547,10 +5547,10 @@ func_020773d4: @ 0x020773d4
 data_02077474: @ 0x02077474
 	.word 0x020e21e4
 
-	thumb_func_start func_02077478
-func_02077478: @ 0x02077478
+	thumb_func_start FS_UnloadOverlayImage
+FS_UnloadOverlayImage: @ 0x02077478
 	push {r3, lr}
-	bl func_020773d4
+	bl FS_EndOverlay
 	movs r0, #1
 	pop {r3, pc}
 	.byte 0x00, 0x00
@@ -5581,8 +5581,8 @@ FS_LoadOverlay: @ 0x02077484
 	add sp, #0x2c
 	pop {pc}
 
-	thumb_func_start func_020774b4
-func_020774b4: @ 0x020774b4
+	thumb_func_start ProcessBlock
+ProcessBlock: @ 0x020774b4
 	push {r4, r5, r6, r7}
 	sub sp, #0xf8
 	str r0, [sp]
@@ -6080,7 +6080,7 @@ DGT_Hash1GetDigest_R: @ 0x02077850
 	adds r1, r3, #0
 	blx MI_CpuFill8
 	adds r0, r5, #0
-	bl func_020774b4
+	bl ProcessBlock
 	movs r1, #0
 	movs r2, #0x40
 .L02077894:
@@ -6096,7 +6096,7 @@ DGT_Hash1GetDigest_R: @ 0x02077850
 	str r6, [r5, #0x50]
 	str r4, [r5, #0x54]
 	adds r0, r5, #0
-	bl func_020774b4
+	bl ProcessBlock
 	adds r0, r5, #0
 	adds r1, r7, #0
 	movs r2, #0x10
@@ -6153,7 +6153,7 @@ DGT_Hash1SetSource: @ 0x020778d0
 	adds r2, r6, #0
 	blx MI_CpuCopy8
 	adds r0, r5, #0
-	bl func_020774b4
+	bl ProcessBlock
 	ldr r0, [sp]
 	adds r4, r0, r6
 	subs r7, r7, r6
@@ -6168,7 +6168,7 @@ DGT_Hash1SetSource: @ 0x020778d0
 	blx MI_CpuCopy8
 	adds r4, #0x40
 	adds r0, r5, #0
-	bl func_020774b4
+	bl ProcessBlock
 	subs3 r6, r6, 1
 	cmp r6, #0
 	bgt .L02077930
@@ -7160,7 +7160,7 @@ TP_Init: @ 0x020781c0
 .L020781e8:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02075bd4
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	beq .L020781e8
 	ldr r1, data_02078204 @ =0x02078051
@@ -7912,7 +7912,7 @@ func_02078730: @ 0x02078730
 .L0207874c:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02075bd4
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	beq .L0207874c
 	ldr r0, data_0207876c @ =0x027fff90
@@ -8347,8 +8347,8 @@ func_02078a44: @ 0x02078a44
 data_02078a58: @ 0x02078a58
 	.word 0x020da630
 
-	thumb_func_start func_02078a5c
-func_02078a5c: @ 0x02078a5c
+	thumb_func_start PMi_Lock
+PMi_Lock: @ 0x02078a5c
 	push {r3, lr}
 	blx OS_DisableInterrupts
 	ldr r1, data_02078a80 @ =0x020da64c
@@ -8368,8 +8368,8 @@ func_02078a5c: @ 0x02078a5c
 data_02078a80: @ 0x02078a80
 	.word 0x020da64c
 
-	thumb_func_start func_02078a84
-func_02078a84: @ 0x02078a84
+	thumb_func_start PMi_WaitBusy
+PMi_WaitBusy: @ 0x02078a84
 	push {r4, lr}
 	ldr r0, data_02078aa4 @ =0x020da64c
 	ldr r4, data_02078aa8 @ =0x020da664
@@ -8392,13 +8392,13 @@ data_02078aa4: @ 0x02078aa4
 data_02078aa8: @ 0x02078aa8
 	.word 0x020da664
 
-	thumb_func_start func_02078aac
-func_02078aac: @ 0x02078aac
+	thumb_func_start PMi_DummyCallback
+PMi_DummyCallback: @ 0x02078aac
 	str r0, [r1]
 	bx lr
 
-	thumb_func_start func_02078ab0
-func_02078ab0: @ 0x02078ab0
+	thumb_func_start PMi_CallCallbackAndUnlock
+PMi_CallCallbackAndUnlock: @ 0x02078ab0
 	push {r4, lr}
 	ldr r3, data_02078ad0 @ =0x020da64c
 	ldr r4, [r3, #0x18]
@@ -8438,7 +8438,7 @@ PM_Init: @ 0x02078ad4
 .L02078af0:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02075bd4
+	bl PXI_IsCallbackReady
 	cmp r0, #0
 	beq .L02078af0
 	ldr r1, data_02078b28 @ =0x02078b39
@@ -8478,7 +8478,7 @@ PMi_CommonCallback: @ 0x02078b38
 	cmp r2, #0
 	beq .L02078b46
 	movs r0, #2
-	bl func_02078ab0
+	bl PMi_CallCallbackAndUnlock
 	pop {r3, pc}
 .L02078b46:
 	movs r0, #0x7f
@@ -8536,7 +8536,7 @@ PMi_CommonCallback: @ 0x02078b38
 .L02078ba6:
 	movs r0, #0
 .L02078ba8:
-	bl func_02078ab0
+	bl PMi_CallCallbackAndUnlock
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_02078bb0: @ 0x02078bb0

@@ -196,7 +196,7 @@
 0x0206f494 VEC_CrossProduct
 0x0206f518 VEC_Mag                # x^2+y^2+z^2 through the hardware square root (0x040002B0)
 0x0206f578 VEC_Normalize          # hardware divider + square root
-0x0206f690 VecFx16_Normalize
+0x0206f690 VEC_Fx16Normalize
 0x0206f7bc VEC_MultAdd            # (fx, a, b, out): fx*a + b
 0x0206f818 VEC_Distance
 0x0206f03c MTX_Concat43
@@ -385,7 +385,7 @@
 0x020703bc GX_SetBankForSubOBJ
 0x02070404 GX_SetBankForSubBGExtPltt
 0x02070454 GX_SetBankForSubOBJExtPltt
-0x020704a8 GX_ResetBankFor_       # (state field *)
+0x020704a8 resetBankForX_       # (state field *)
 0x020704c8 GX_ResetBankForOBJExtPltt
 0x020704e8 GX_ResetBankForTex
 0x020704f8 GX_ResetBankForTexPltt
@@ -1480,7 +1480,7 @@
 0x02079390 RTCi_CommonCallback
 0x02079700 RTCi_WaitBusy
 0x0207975c RTC_ConvertDateToDay   # 365-day years + month table
-0x020797bc RTC_ConvertTimeToSecond
+0x020797bc RTCi_ConvertTimeToSecond
 0x020797d4 RTC_ConvertDateTimeToSecond  # days * 86400 + seconds
 0x020798b0 CARDi_LockResource
 0x0207990c CARDi_UnlockResource
@@ -1927,3 +1927,111 @@
 0x02061de4 CPS_SocFlush
 0x02060cc8 FreeFunc_SOCL
 0x02060ce8 AllocFunc_SOCL
+# aligned with reference objects of another build (tools/orderalign.py)
+0x0200093c INITi_CpuClear32  # crt0.c
+0x0205e99c DWCi_Acc_IsDirty  # dwc_account.c
+0x0205eba0 SOCLi_DhcpTimeout  # socl_startup.c
+0x02060350 SOCLi_TrashSocket  # socl_close.c
+0x02060380 SOCLi_FreeCommandPipe  # socl_close.c
+0x020603f0 SOCLi_CleanupSocket  # socl_close.c
+0x020611cc resolve_sub  # network.c
+0x02061218 rawip  # network.c
+0x0206127c strtol10  # network.c
+0x020612a4 resolve_common  # network.c
+0x02061464 dns_skipname  # network.c
+0x02061488 dhcp_release_server  # network.c
+0x020614dc dhcp_request_server  # network.c
+0x02061590 dhcp_discover_server  # network.c
+0x020615dc dhcp_analyze_response  # network.c
+0x0206259c CPS_SocDatagramMode  # network.c
+0x0206abb8 GetExpHeapHeadPtrFromHeapHead  # expheap.c
+0x0206afc4 InitExpHeap  # expheap.c
+0x0206b070 IsValidExpHeapHandle  # expheap.c
+0x0206b3f8 NNS_G2dFontInitAuto  # g2d_Font.c
+0x0206b424 GetGlyphIndex  # g2d_Font.c
+0x0206b774 NNS_G2dCharCanvasInitForOBJ2DRect  # g2d_CharCanvas.c
+0x0206b888 NNS_G2dCharCanvasInitForBG  # g2d_CharCanvas.c
+0x0206b938 InitCharCanvas  # g2d_CharCanvas.c
+0x0206e820 MTX_ScaleApply33  # fx_mtx33.c
+0x0206eb60 MTX_TransApply43  # fx_mtx43.c
+0x0206ec24 MTX_ScaleApply43  # fx_mtx43.c
+0x0206ecb0 MTX_Inverse43  # fx_mtx43.c
+0x0206f2a0 FX_Inv  # fx_cp.c
+0x02070548 disableBankForX_  # gx_vramcnt.c
+0x02070af4 G2x_SetBlendBrightnessExt_  # g2.c
+0x0207267c OS_ReadOwnerOfLockWord  # os_spinLock.c
+0x020734d0 OS_YieldThread  # os_thread.c
+0x020745a8 OS_SpinWait  # os_system.c
+0x02074db0 MI_SwapWord  # mi_swap.c
+0x02075adc PXI_InitFifo  # pxi_fifo.c
+0x02075bd4 PXI_IsCallbackReady  # pxi_fifo.c
+0x020770fc FSi_GetOverlayBinarySize  # fs_overlay.c
+0x02077110 FS_ClearOverlayImage  # fs_overlay.c
+0x020773d4 FS_EndOverlay  # fs_overlay.c
+0x02077478 FS_UnloadOverlayImage  # fs_overlay.c
+0x020774b4 ProcessBlock  # hash1.c
+0x02078a5c PMi_Lock  # pm.c
+0x02078a84 PMi_WaitBusy  # pm.c
+0x02078aac PMi_DummyCallback  # pm.c
+0x02078ab0 PMi_CallCallbackAndUnlock  # pm.c
+0x02078bbc PMi_SendSleepStart  # pm.c
+0x02078c20 PM_SendUtilityCommandAsync  # pm.c
+0x02078c64 PMi_ReadRegisterAsync  # pm.c
+0x02078cac PMi_ReadRegister  # pm.c
+0x02078cc8 PMi_WriteRegisterAsync  # pm.c
+0x02078d0c PMi_WriteRegister  # pm.c
+0x02078d28 PMi_SetLEDAsync  # pm.c
+0x02078d58 PMi_SetLED  # pm.c
+0x02078d74 PM_SetBackLightAsync  # pm.c
+0x02078dc4 PM_SetBackLight  # pm.c
+0x02078e88 PM_GetAmpGain  # pm.c
+0x02078ee0 PM_GoSleepMode  # pm.c
+0x0207906c PMi_SetLCDPower  # pm.c
+0x020790f0 PM_SetLCDPower  # pm.c
+0x02079118 PMi_SendLEDPatternCommandAsync  # pm.c
+0x02079168 PM_GetLEDPatternAsync  # pm.c
+0x020791b4 PMi_PrependList  # pm.c
+0x020791c0 PMi_AppendList  # pm.c
+0x020791e8 PMi_DeleteList  # pm.c
+0x02079214 PMi_ExecuteList  # pm.c
+0x020792b8 RTC_GetDateAsync  # external.c
+0x02079324 RTC_GetTimeAsync  # external.c
+0x02079718 RTCi_ReadRawDateAsync  # internal.c
+0x02079724 RTCi_ReadRawTimeAsync  # internal.c
+0x02079878 CARDi_SetTask  # card_common.c
+0x02079964 CARDi_InitCommon  # card_common.c
+0x02079a20 CARD_IsEnabled  # card_common.c
+0x02079a2c CARD_CheckEnabled  # card_common.c
+0x02079a3c CARD_Enable  # card_common.c
+0x0207a6fc CARDi_CheckPulledOutCore  # card_pullOut.c
+0x0207a788 WmInitCore  # wm_system.c
+0x0207a918 WmGetCommandBuffer4Arm7  # wm_system.c
+0x0207a9d0 WMi_SendCommandDirect  # wm_system.c
+0x0207aa28 WMi_CheckInitialized  # wm_system.c
+0x0207aa3c WMi_CheckIdle  # wm_system.c
+0x0207aa6c WMi_CheckStateEx  # wm_system.c
+0x0207adfc WM_SetIndCallback  # wm_sync.c
+0x0207ae2c WM_SetPortCallback  # wm_sync.c
+0x0207aec0 WM_ReadStatus  # wm_sync.c
+0x0207aef4 WM_GetMPSendBufferSize  # wm_sync.c
+0x0207af38 WM_GetMPReceiveBufferSize  # wm_sync.c
+0x0207afc0 WM_ReadMPData  # wm_sync.c
+0x0207b06c WM_GetLinkLevel  # wm_sync.c
+0x0207b430 WmCheckParentParameter  # wm_standard.c
+0x0207b4d0 WM_StartScan  # wm_standard.c
+0x0207b554 WM_StartScanEx  # wm_standard.c
+0x0207b654 WM_StartConnectEx  # wm_standard.c
+0x0207b764 WMi_StartMP  # wm_mp.c
+0x0207b858 WM_StartMPEx  # wm_mp.c
+0x0207fb20 CTRDG_IsBitID  # ctrdg.c
+0x0207fb40 CTRDGi_IsBitIDAtInit  # ctrdg.c
+0x0207fb6c CTRDG_IsOptionCartridge  # ctrdg.c
+0x0207fb88 CTRDGi_IsAgbCartridgeAtInit  # ctrdg.c
+0x0207fb98 CTRDG_IsExisting  # ctrdg.c
+0x0207fc44 CTRDGi_ChangeLatestAccessCycle  # ctrdg.c
+0x0207fc78 CTRDGi_RestoreAccessCycle  # ctrdg.c
+0x0207fca0 CTRDGi_LockByProcessor  # ctrdg.c
+0x0207fcdc CTRDGi_UnlockByProcessor  # ctrdg.c
+0x0207fd24 CTRDG_Enable  # ctrdg.c
+0x0207fdd4 CTRDGi_InitModuleInfo  # ctrdg_proc.c
+0x02080148 CTRDGi_InitTaskThread  # ctrdg_task.c

@@ -2566,7 +2566,7 @@ func_02011808: @ 0x02011808
 	adds r1, r4, #0
 	adds r0, #0x28
 	adds r1, #0x58
-	blx func_0206ecb0
+	blx MTX_Inverse43
 	adds r0, r4, #0
 	adds r0, #0x24
 	ldrb r0, [r0]
@@ -2610,7 +2610,7 @@ func_02011808: @ 0x02011808
 	ldr r0, [r6]
 	cmp r0, r1
 	beq .L020118b0
-	bl func_0206f2a0
+	bl FX_Inv
 	movs r1, #0x4a
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -2622,7 +2622,7 @@ func_02011808: @ 0x02011808
 	add r1, sp, #4
 	adds r3, r2, #0
 	str r2, [sp]
-	blx func_0206ec24
+	blx MTX_ScaleApply43
 	adds r0, r4, #0
 	adds r0, #0xe8
 	add r1, sp, #0x4c
@@ -2635,7 +2635,7 @@ func_02011808: @ 0x02011808
 	add r1, sp, #4
 	adds r3, r2, #0
 	str r2, [sp]
-	blx func_0206ec24
+	blx MTX_ScaleApply43
 	adds r0, r4, #0
 	adds r0, #0xe8
 	add r1, sp, #0x34

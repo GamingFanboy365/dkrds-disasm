@@ -500,10 +500,10 @@
 	.thumb_set func_02059908, 0x02059909
 	.thumb_set func_02059964, 0x02059965
 	.thumb_set func_02059970, 0x02059971
-	.set func_0206eb60, 0x0206eb60
-	.type func_0206eb60, %function
-	.set func_0206ec24, 0x0206ec24
-	.type func_0206ec24, %function
+	.set MTX_TransApply43, 0x0206eb60
+	.type MTX_TransApply43, %function
+	.set MTX_ScaleApply43, 0x0206ec24
+	.type MTX_ScaleApply43, %function
 	.thumb_set MTX_RotX43_, 0x0206ec59
 	.thumb_set MTX_RotY43_, 0x0206ec79
 	.set MTX_Concat43, 0x0206f03c

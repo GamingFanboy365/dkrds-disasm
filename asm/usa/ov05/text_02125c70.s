@@ -595,7 +595,7 @@ ov05_func_021260c4: @ 0x021260c4
 	ldr r1, [r1]
 	ldr r0, ov05_data_02126130 @ =0x0000168c
 	adds r0, r1, r0
-	bl func_0207aec0
+	bl WM_ReadStatus
 	ldr r0, ov05_data_02126128 @ =0x0214708c
 	ldr r1, [r0]
 	ldr r0, ov05_data_02126130 @ =0x0000168c
@@ -614,7 +614,7 @@ ov05_func_021260c4: @ 0x021260c4
 	ldr r1, [r0]
 	ldr r0, ov05_data_02126130 @ =0x0000168c
 	adds r0, r1, r0
-	bl func_0207aec0
+	bl WM_ReadStatus
 	ldr r0, ov05_data_02126128 @ =0x0214708c
 	ldr r1, [r0]
 	ldr r0, ov05_data_02126130 @ =0x0000168c
@@ -652,7 +652,7 @@ ov05_func_02126138: @ 0x02126138
 	ldr r2, [r1]
 	ldr r1, ov05_data_02126164 @ =0x00001648
 	adds r1, r2, r1
-	bl func_0207b554
+	bl WM_StartScanEx
 	cmp r0, #2
 	bne .Lov05_02126154
 	movs r0, #1
@@ -696,7 +696,7 @@ ov05_func_02126168: @ 0x02126168
 	ldr r1, [r0]
 	ldr r0, ov05_data_021261f8 @ =0x0000168c
 	adds r0, r1, r0
-	bl func_0207aec0
+	bl WM_ReadStatus
 	ldr r0, ov05_data_021261e8 @ =0x0214708c
 	ldr r2, [r0]
 	ldr r0, ov05_data_021261f8 @ =0x0000168c
@@ -3595,7 +3595,7 @@ ov05_func_0212770c: @ 0x0212770c
 	ldr r1, [r1]
 	ldr r0, ov05_data_0212779c @ =0x000013b8
 	adds r0, r1, r0
-	bl func_0207aec0
+	bl WM_ReadStatus
 	ldr r0, ov05_data_02127794 @ =0x021470a0
 	ldr r1, [r0]
 	ldr r0, ov05_data_0212779c @ =0x000013b8
@@ -3614,7 +3614,7 @@ ov05_func_0212770c: @ 0x0212770c
 	ldr r1, [r0]
 	ldr r0, ov05_data_0212779c @ =0x000013b8
 	adds r0, r1, r0
-	bl func_0207aec0
+	bl WM_ReadStatus
 	ldr r0, ov05_data_02127794 @ =0x021470a0
 	ldr r1, [r0]
 	ldr r0, ov05_data_0212779c @ =0x000013b8
@@ -3672,7 +3672,7 @@ ov05_func_021277a8: @ 0x021277a8
 	ldr r2, [r1]
 	ldr r1, ov05_data_021277d4 @ =0x00001374
 	adds r1, r2, r1
-	bl func_0207b554
+	bl WM_StartScanEx
 	cmp r0, #2
 	bne .Lov05_021277c4
 	movs r0, #1
@@ -3719,7 +3719,7 @@ ov05_func_021277d8: @ 0x021277d8
 .Lov05_0212780e:
 	ldr r0, [r5]
 	adds r0, r0, r4
-	bl func_0207aec0
+	bl WM_ReadStatus
 	ldr r2, [r5]
 	ldrh r0, [r2, r4]
 	cmp r0, #2
@@ -6215,7 +6215,7 @@ DWCi_MOV_WH_StateOutInitialize: @ 0x02128b00
 	pop {pc}
 .Lov05_02128b18:
 	ldr r0, ov05_data_02128b3c @ =0x02128b7d
-	bl func_0207adfc
+	bl WM_SetIndCallback
 	cmp r0, #0
 	beq .Lov05_02128b30
 	bl DWCi_MOV_WH_SetError

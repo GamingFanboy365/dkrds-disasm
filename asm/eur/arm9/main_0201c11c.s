@@ -5309,7 +5309,7 @@ func_0201e728: @ 0x0201e728
 	ldr r0, [sp, #0x38]
 	ldr r3, [r4, #4]
 	adds r1, r0, #0
-	blx func_02070314
+	blx MTX_ScaleApply43
 .L0201e826:
 	ldr r0, [sp, #0xc]
 	add sp, #0x20

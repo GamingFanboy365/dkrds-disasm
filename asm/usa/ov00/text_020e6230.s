@@ -6274,7 +6274,7 @@ ov00_func_020e9220: @ 0x020e9220
 	ldr r0, ov00_data_020e9294 @ =0x04000050
 	adds r2, r1, #0
 	adds r3, #0x10
-	bl func_02070af4
+	bl G2x_SetBlendBrightnessExt_
 .Lov00_020e9256:
 	ldr r0, [r4, #0x24]
 	cmp r0, #0

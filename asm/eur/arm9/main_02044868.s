@@ -5891,7 +5891,7 @@ RootScene_OnVBlank: @ 0x02047560
 	ldr r0, [r0, #4]
 	cmp r0, r4
 	bne .L02047576
-	bl func_02074bc0
+	bl OS_YieldThread
 .L02047576:
 	pop {r4, pc}
 data_02047578: @ 0x02047578
@@ -6080,7 +6080,7 @@ RootScene_Update: @ 0x0204757c
 	beq .L020476e4
 .L020476de:
 	ldr r0, data_020478b8 @ =0x020d4e04
-	bl func_02078b74
+	bl FS_UnloadOverlayImage
 .L020476e4:
 	ldr r0, data_020478b4 @ =0x0209b48c
 	str r5, [r0, #8]
@@ -6193,7 +6193,7 @@ RootScene_Update: @ 0x0204757c
 	cmp r1, r0
 	beq .L020477ce
 	ldr r0, data_020478d0 @ =0x020d4dd8
-	bl func_02078b74
+	bl FS_UnloadOverlayImage
 .L020477ce:
 	ldr r2, data_020478b4 @ =0x0209b48c
 	movs r0, #0
@@ -7932,7 +7932,7 @@ func_02048304: @ 0x02048304
 	bl OS_IsThreadTerminated
 	cmp r0, #0
 	bne .L020485b6
-	bl func_02074bc0
+	bl OS_YieldThread
 	add sp, #0x130
 	pop {r3, r4, r5, r6, r7, pc}
 .L020485b2:

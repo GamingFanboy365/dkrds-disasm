@@ -176,8 +176,8 @@
 	.set MTX_Identity43_, 0x020701f4
 	.type MTX_Identity43_, %function
 	.thumb_set MTX_RotY43_, 0x02070369
-	.set func_020703a0, 0x020703a0
-	.type func_020703a0, %function
+	.set MTX_Inverse43, 0x020703a0
+	.type MTX_Inverse43, %function
 	.set MTX_Concat43, 0x0207072c
 	.type MTX_Concat43, %function
 	.thumb_set FX_Div, 0x02070965

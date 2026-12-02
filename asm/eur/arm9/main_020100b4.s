@@ -2591,7 +2591,7 @@ func_020117fc: @ 0x020117fc
 	adds r1, r4, #0
 	adds r0, #0x28
 	adds r1, #0x58
-	blx func_020703a0
+	blx MTX_Inverse43
 	adds r0, r4, #0
 	adds r0, #0x24
 	ldrb r0, [r0]
@@ -2635,7 +2635,7 @@ func_020117fc: @ 0x020117fc
 	ldr r0, [r6]
 	cmp r0, r1
 	beq .L020118a4
-	bl func_02070990
+	bl FX_Inv
 	movs r1, #0x4a
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -2647,7 +2647,7 @@ func_020117fc: @ 0x020117fc
 	add r1, sp, #4
 	adds r3, r2, #0
 	str r2, [sp]
-	blx func_02070314
+	blx MTX_ScaleApply43
 	adds r0, r4, #0
 	adds r0, #0xe8
 	add r1, sp, #0x4c
@@ -2660,7 +2660,7 @@ func_020117fc: @ 0x020117fc
 	add r1, sp, #4
 	adds r3, r2, #0
 	str r2, [sp]
-	blx func_02070314
+	blx MTX_ScaleApply43
 	adds r0, r4, #0
 	adds r0, #0xe8
 	add r1, sp, #0x34
