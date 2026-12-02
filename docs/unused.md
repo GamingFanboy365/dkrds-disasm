@@ -112,7 +112,7 @@ Highlights:
   overlay 3) and the hub prop `0x033D` (loaded by `ov01_func_020F4F98`).
   Nothing refers to `0x033C`: there is no literal, no `u16` table entry,
   and no 22-node animation clip in the hub's manifest to drive it. The model is a
-  small, low-poly creature (21 KB, 22-node skeleton like Tricky's)
+  small, low-poly dinosaur (21 KB, 22-node skeleton like Tricky's)
   coloured yellow with green stripes, red/black zig-zag fins, big eyes and
   a nostrilled snout. None of the 22-node clips in the game (Tricky's,
   Bluey's and others) fits its rig, so its intended pose is unknown; the
