@@ -48,14 +48,19 @@ word at 0x023800EC.
 
 All overlays have flag `0x02` (digest-checked) and none are compressed.
 
-## `game/*.lev` -- structure known
+## `game/*.lev` -- documented
 
 Level/scene manifests. Two consecutive lists, each a little-endian `u16`
 count followed by that many `u16` values:
 
 1. asset IDs to load from `game/assets.bin` (USA max ID `0x1511`);
-2. a second set of small IDs (0-0x11E), most likely object/behaviour
-   types to instantiate. Empty for menus and cutscenes.
+2. a second set of small IDs (0-0x11E). Empty for menus and cutscenes.
+   **The game never reads this list**: `AssetSet_AddManifest` loads the
+   file into the set (`+0x24`), `AssetSet_ReadAll` walks only the first
+   list, and the buffer is then freed (`0x0200DD48`). It does not match
+   the object factory's types or the types in the level's placement
+   asset either, so it is most likely a leftover of the asset build
+   tools (e.g. which object definitions the level needed at build time).
 
 All 148 `.lev` files in USA and EUR parse exactly this way with no
 trailing bytes. Example: `LEVEL_TEXT_MENU.lev` = `01 00 0a 03 00 00`
@@ -364,10 +369,32 @@ The specific unused entries still need to be catalogued.
 `2265.bin` is 32 bytes = 16 BGR555 colours (a palette); `2264.bin` is 512
 bytes, which fits 16 tiles of 4bpp graphics. Probably a small icon.
 
-## `dwc/utility.bin` -- Nintendo library data
+## `dwc/utility.bin` -- Nintendo library data (container documented)
 
-Data file used by the Nintendo Wi-Fi Connection setup utility (shipped by
-many DS games). Not game-specific.
+Data for the Nintendo Wi-Fi Connection setup utility that the DWC library
+runs from overlay 5 (path `rom:/dwc/utility.bin`); identical in USA and
+EUR and not game-specific. It is a **miniature NitroROM file system**:
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | u32 | FNT offset (`0x10`) |
+| `+0x04` | u32 | FNT size |
+| `+0x08` | u32 | FAT offset |
+| `+0x0C` | u32 | FAT size (8 bytes per file) |
+
+The FNT and FAT have the same layout as a DS ROM's. 342 files in four
+directories:
+
+- `char/` (329): NITRO-System graphics, nearly all LZ-compressed (`.l`
+  suffix, BIOS LZ77 header `0x10`): 230 screens (`.nsc`), 54 character
+  sets (`.ncg`), 33 palettes (`.ncl`), 12 cell sets (`.nce`), one per
+  utility screen and language;
+- `msg/` (9): 7 message tables (`.bmg`) and 2 fonts (`.NFTR`);
+- `sound/` (1): an LZ-compressed sound archive (`.sdat`);
+- `move/` (3): `banner.char` / `banner.plt` (a 32x32 icon) and
+  `child.srl`, a complete 342 KB DS Download Play ROM (generic header
+  `NINTENDO` / `NTRJ`) -- the child program the utility sends to another
+  DS, presumably to move Wi-Fi settings between consoles.
 
 ## Demo: embedded video
 
