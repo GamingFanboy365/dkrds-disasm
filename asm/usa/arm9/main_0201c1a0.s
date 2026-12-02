@@ -2846,13 +2846,13 @@ func_0201d638: @ 0x0201d638
 	ldr r1, [r1, #0x70]
 	cmp r0, r1
 	bge .L0201d6ea
-	bl func_0206f338
+	bl FX_SqrtAsync
 	adds r0, r5, #0
 	ldr r1, data_0201d6fc @ =0x020d05fc
 	adds r0, #0xc
 	add r2, sp, #0xc
 	bl VEC_Subtract
-	bl func_0206f360
+	bl FX_GetSqrtResult
 	ldr r1, data_0201d700 @ =0x020d05b8
 	ldr r1, [r1, #0x6c]
 	blx FX_Mul

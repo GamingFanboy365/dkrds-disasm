@@ -108,10 +108,10 @@
 	.thumb_set func_0206d698, 0x0206d699
 	.thumb_set func_0206e3dc, 0x0206e3dd
 	.thumb_set func_0206e490, 0x0206e491
-	.thumb_set func_0206f3a4, 0x0206f3a5
-	.thumb_set func_0206f3cc, 0x0206f3cd
+	.thumb_set CP_DivS32, 0x0206f3a5
+	.thumb_set CP_ModS32, 0x0206f3cd
 	.thumb_set func_0206fa38, 0x0206fa39
-	.thumb_set func_0206fb68, 0x0206fb69
+	.thumb_set GX_VBlankIntr, 0x0206fb69
 	.thumb_set func_0206fb8c, 0x0206fb8d
 	.thumb_set func_0206fbb8, 0x0206fbb9
 	.thumb_set GX_SetGraphicsMode, 0x0206fbf5
@@ -143,9 +143,9 @@
 	.thumb_set func_020706b4, 0x020706b5
 	.thumb_set func_020706c4, 0x020706c5
 	.thumb_set func_020706e4, 0x020706e5
-	.thumb_set func_02070704, 0x02070705
-	.thumb_set func_02070730, 0x02070731
-	.thumb_set func_02070964, 0x02070965
+	.thumb_set G2_GetBG0ScrPtr, 0x02070705
+	.thumb_set G2S_GetBG0ScrPtr, 0x02070731
+	.thumb_set G2_GetBG0CharPtr, 0x02070965
 	.thumb_set G2x_SetBlendBrightness_, 0x02070ad9
 	.thumb_set G2x_ChangeBlendBrightness_, 0x02070b29
 	.thumb_set func_0207187c, 0x0207187d
@@ -169,10 +169,10 @@
 	.thumb_set func_02071d9c, 0x02071d9d
 	.thumb_set OS_SetIrqFunction, 0x020722e5
 	.thumb_set func_02072340, 0x02072341
-	.thumb_set func_020723cc, 0x020723cd
+	.thumb_set OS_SetIrqMask, 0x020723cd
 	.thumb_set OS_EnableIrqMask, 0x020723ed
 	.thumb_set OS_DisableIrqMask, 0x02072411
-	.thumb_set func_02072434, 0x02072435
+	.thumb_set OS_ResetRequestIrqMask, 0x02072435
 	.set OS_GetLockID, 0x02072680
 	.type OS_GetLockID, %function
 	.set OS_ReleaseLockID, 0x020726d8

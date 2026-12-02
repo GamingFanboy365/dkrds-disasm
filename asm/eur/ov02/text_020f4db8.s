@@ -1692,7 +1692,7 @@ ov02_func_020f5a30: @ 0x020f5a30
 	adds r1, r0, #0
 	movs r3, #0x3f
 	str r0, [sp]
-	bl func_02072a40
+	bl G3X_SetClearColor
 	ldr r1, ov02_data_020f5aa8 @ =0xbfff0000
 	ldr r0, ov02_data_020f5aac @ =0x04000580
 	str r1, [r0]
@@ -2098,7 +2098,7 @@ ov02_func_020f5ce8: @ 0x020f5ce8
 	ldr r0, ov02_data_020f5e4c @ =0x00007e10
 	movs r1, #0
 	movs r3, #0x3f
-	bl func_02072a40
+	bl G3X_SetClearColor
 	ldr r5, ov02_data_020f5e50 @ =0x0400000e
 	ldr r2, ov02_data_020f5e54 @ =0x04000540
 	movs r0, #2

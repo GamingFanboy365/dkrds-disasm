@@ -2023,7 +2023,7 @@ func_02045698: @ 0x02045698
 	lsrs r2, r2, #0x11
 	movs r3, #0x3f
 	str r0, [sp]
-	bl func_02072a40
+	bl G3X_SetClearColor
 	ldr r1, data_02045790 @ =0xbfff0000
 	ldr r0, data_02045794 @ =0x04000580
 	str r1, [r0]

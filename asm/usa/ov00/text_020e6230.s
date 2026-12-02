@@ -3267,7 +3267,7 @@ ov00_func_020e7ab0: @ 0x020e7ab0
 	adds r0, r1, r0
 	movs r1, #0xf
 	lsls r1, r1, #0xe
-	bl func_0206f3cc
+	bl CP_ModS32
 	adds r1, r4, #0
 	adds r1, #0xe0
 	str r0, [r1]

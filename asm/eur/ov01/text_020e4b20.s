@@ -327,7 +327,7 @@ HubScene_Ctor: @ 0x020e4b20
 	lsrs r2, r3, #0x11
 	adds r1, r0, #0
 	movs r3, #0x3f
-	bl func_02072a40
+	bl G3X_SetClearColor
 	ldr r1, ov01_data_020e4f1c @ =0x04000540
 	movs r0, #2
 	str r0, [r1]

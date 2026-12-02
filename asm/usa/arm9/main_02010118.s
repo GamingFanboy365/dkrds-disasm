@@ -125,7 +125,7 @@ func_020101c0: @ 0x020101c0
 	ble .L0201021c
 	subs r0, r4, r5
 	subs r1, r4, r2
-	bl func_0206f280
+	bl FX_DivFx64c
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 .L0201021c:
@@ -166,7 +166,7 @@ func_02010234: @ 0x02010234
 	adds r1, r4, #0
 	blx VEC_DotProduct
 	adds r6, r0, #0
-	bl func_0206f2d0
+	bl FX_GetDivResultFx64c
 	adds r2, r0, #0
 	adds r3, r1, #0
 	adds r1, r2, #0
@@ -308,7 +308,7 @@ func_02010310: @ 0x02010310
 	add r1, sp, #8
 	blx func_01ffc164
 	str r0, [sp]
-	bl func_0206f2d0
+	bl FX_GetDivResultFx64c
 	str r0, [sp, #4]
 	adds r7, r1, #0
 	ldr r1, [sp, #4]
@@ -998,7 +998,7 @@ func_02010998: @ 0x02010998
 	add r2, sp, #0xc
 	movs r3, #0
 	blx func_02010c54
-	bl func_0206f2d0
+	bl FX_GetDivResultFx64c
 	adds r7, r1, #0
 	str r0, [sp]
 	lsrs r6, r0, #1
@@ -6509,7 +6509,7 @@ func_02013838: @ 0x02013838
 	lsls r7, r0, #0xc
 	ldr r0, [sp, #0x1c]
 	adds r0, #0x90
-	bl func_0206f314
+	bl FX_InvAsync
 	ldr r0, [r6, #0x28]
 	cmp r0, #1
 	bne .L0201386e
@@ -6548,7 +6548,7 @@ func_02013838: @ 0x02013838
 	str r0, [sp, #0x14]
 	ldr r0, [sp, #0x18]
 	adds r0, #0x90
-	bl func_0206f314
+	bl FX_InvAsync
 	adds r0, r6, #0
 	adds r0, #0x20
 	ldrb r0, [r0]
@@ -6837,7 +6837,7 @@ func_02013aa4: @ 0x02013aa4
 	ldrsh r0, [r0, r1]
 	adds r5, r3, #0
 	adds r0, #0x90
-	bl func_0206f314
+	bl FX_InvAsync
 	ldr r0, [sp, #0x4c]
 	ldr r0, [r0, #0x28]
 	cmp r0, #1
@@ -6877,7 +6877,7 @@ func_02013aa4: @ 0x02013aa4
 	movs r1, #0x16
 	ldrsh r0, [r0, r1]
 	adds r0, #0x90
-	bl func_0206f314
+	bl FX_InvAsync
 	ldr r0, [sp, #0x4c]
 	movs r1, #0x1c
 	adds r0, #0x20

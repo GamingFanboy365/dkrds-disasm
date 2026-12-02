@@ -493,7 +493,7 @@
 	.set MTX_MultVec43, 0x020708b0
 	.type MTX_MultVec43, %function
 	.thumb_set FX_Div, 0x02070965
-	.thumb_set func_0207099c, 0x0207099d
+	.thumb_set FX_Sqrt, 0x0207099d
 	.thumb_set FX_GetDivResult, 0x020709d9
 	.thumb_set FX_DivAsync, 0x02070a71
 	.thumb_set VEC_Add, 0x02070ae5
@@ -511,7 +511,7 @@
 	.type FX_Mul32x64c, %function
 	.thumb_set GX_SetGraphicsMode, 0x020712e5
 	.thumb_set GXS_SetGraphicsMode, 0x02071331
-	.thumb_set func_02072a40, 0x02072a41
+	.thumb_set G3X_SetClearColor, 0x02072a41
 	.thumb_set OS_WaitVBlankIntr, 0x02075cb1
 	.set MI_CpuFill8, 0x020762e8
 	.type MI_CpuFill8, %function

@@ -308,7 +308,7 @@ BossScene_Ctor: @ 0x020e4b24
 	movs r0, #0
 	adds r1, r0, #0
 	movs r3, #0x3f
-	bl func_02072a40
+	bl G3X_SetClearColor
 	ldr r1, ov03_data_020e4f50 @ =0xbfff0000
 	ldr r0, ov03_data_020e4f54 @ =0x04000580
 	movs r3, #3

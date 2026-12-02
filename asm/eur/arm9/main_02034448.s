@@ -6837,7 +6837,7 @@ func_020378bc: @ 0x020378bc
 	adds r2, r1, #0
 	muls r2, r1, r2
 	adds r0, r0, r2
-	bl func_0207099c
+	bl FX_Sqrt
 	asrs r1, r0, #6
 	ldr r0, [sp]
 	cmp r1, r0

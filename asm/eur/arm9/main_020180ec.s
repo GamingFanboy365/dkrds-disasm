@@ -1384,7 +1384,7 @@ func_02018a0c: @ 0x02018a0c
 	adds r1, r0, #0
 	adds r2, r0, #0
 	adds r3, r0, #0
-	bl func_020729ec
+	bl G3X_SetFog
 	ldr r0, data_02018a44 @ =0x0002aa8f
 	str r0, [r4, #0x5c]
 	movs r0, #0
@@ -2166,7 +2166,7 @@ func_0201901c: @ 0x0201901c
 	movs r0, #0x96
 	adds r4, r1, #0
 	lsls r0, r0, #0xc
-	bl func_02072b10
+	bl G3X_SetDisp1DotDepth
 	bl func_02018730
 	adds r0, r4, #0
 	bl func_020187b0
@@ -2413,12 +2413,12 @@ func_02019204: @ 0x02019204
 	ldr r2, data_02019250 @ =0x00007fff
 	adds r1, r0, #0
 	movs r3, #0x3f
-	bl func_02072a40
+	bl G3X_SetClearColor
 	bl OS_WaitVBlankIntr
 	movs r0, #0xfa
 	lsls r0, r0, #2
 	blx func_02075ca4
-	bl func_02072914
+	bl G3X_ClearFifo
 	ldr r0, data_02019254 @ =0x04000540
 	movs r1, #2
 	str r1, [r0]
@@ -2426,13 +2426,13 @@ func_02019204: @ 0x02019204
 	movs r0, #0xfa
 	lsls r0, r0, #2
 	blx func_02075ca4
-	bl func_02072914
+	bl G3X_ClearFifo
 	ldr r0, data_02019254 @ =0x04000540
 	movs r1, #2
 	str r1, [r0]
 	bl OS_WaitVBlankIntr
 	bl OS_WaitVBlankIntr
-	bl func_020728c8
+	bl G3X_Reset
 	pop {r3, pc}
 data_02019250: @ 0x02019250
 	.word 0x00007fff
@@ -2931,7 +2931,7 @@ func_0201960c: @ 0x0201960c
 	blx VEC_Mag
 	adds r1, r0, #0
 	movs r0, #0xa0
-	bl func_02070970
+	bl FX_DivFx64c
 	subs r4, r4, r0
 	sbcs r5, r1
 	movs r0, #0

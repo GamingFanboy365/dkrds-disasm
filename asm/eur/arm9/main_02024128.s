@@ -1017,7 +1017,7 @@ func_020248b4: @ 0x020248b4
 	adds r0, #0x20
 	adds r1, #0x20
 	blx VEC_DistanceSq
-	bl func_02070a28
+	bl FX_SqrtAsync
 	ldr r0, [r5, #0x3c]
 	blx Math_Sin
 	str r0, [sp, #0x48]
@@ -1041,7 +1041,7 @@ func_020248b4: @ 0x020248b4
 	add r1, sp, #0x48
 	add r2, sp, #0x3c
 	blx VEC_Scale
-	bl func_02070a50
+	bl FX_GetSqrtResult
 	adds r7, r0, #0
 	movs r0, #0xc5
 	lsls r0, r0, #2
@@ -5290,7 +5290,7 @@ func_020269fc: @ 0x020269fc
 	bl VEC_Subtract
 	add r0, sp, #8
 	blx func_01ffbd78
-	bl func_0207099c
+	bl FX_Sqrt
 	adds r4, r0, #0
 	add r0, sp, #8
 	adds r1, r0, #0

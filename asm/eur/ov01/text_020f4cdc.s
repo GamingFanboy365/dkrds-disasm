@@ -7042,7 +7042,7 @@ ov01_func_020f82b4: @ 0x020f82b4
 	muls r0, r2, r0
 	adds r0, r1, r0
 	lsls r0, r0, #0xc
-	bl func_02070a28
+	bl FX_SqrtAsync
 	ldr r0, ov01_data_020f8420 @ =0x027e0bf0
 	ldr r0, [r0]
 	ldr r0, [r0]
@@ -7085,7 +7085,7 @@ ov01_func_020f82b4: @ 0x020f82b4
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	str r0, [r4, #0x40]
-	bl func_02070a50
+	bl FX_GetSqrtResult
 	asrs r0, r0, #4
 	cmp r5, #0
 	beq .Lov01_020f83de

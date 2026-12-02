@@ -793,7 +793,7 @@ func_01ff8acc: @ 0x01ff8acc
 	addgt sp, sp, #0x1c
 	movgt r0, #0
 	popgt {r4, r5, r6, r7, r8, sb, pc}
-	blx func_0206f2d0
+	blx FX_GetDivResultFx64c
 	add r4, sp, #4
 	mov r3, r6
 	add r2, r6, #0x18

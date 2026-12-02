@@ -5806,7 +5806,7 @@ data_0202aa68: @ 0x0202aa68
 	adds r0, r2, #0
 	muls r0, r2, r0
 	adds r0, r1, r0
-	bl func_0207099c
+	bl FX_Sqrt
 	asrs r1, r0, #6
 	ldr r0, [sp, #0x108]
 	blx Math_Atan2

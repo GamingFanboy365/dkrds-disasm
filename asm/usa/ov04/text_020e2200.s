@@ -199,7 +199,7 @@ ov04_func_020e2200: @ 0x020e2200
 	ldr r2, ov04_data_020e2510 @ =0x00007fff
 	adds r1, r0, #0
 	movs r3, #0x3f
-	bl func_02071350
+	bl G3X_SetClearColor
 	ldr r1, ov04_data_020e2514 @ =0x04000540
 	movs r0, #2
 	str r0, [r1]

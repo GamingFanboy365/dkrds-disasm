@@ -3570,7 +3570,7 @@ func_0203df2c: @ 0x0203df2c
 	orr r0, r0, r3, lsl #20
 	orr r2, r2, r1, lsl #20
 	add r0, r0, r2
-	blx func_02070a28
+	blx FX_SqrtAsync
 	ldr r1, [sp, #0x40]
 	ldr r0, [sp, #0x48]
 	smull r4, r3, r1, r4
@@ -3583,7 +3583,7 @@ func_0203df2c: @ 0x0203df2c
 	adc r0, r1, #0
 	lsr r4, r2, #0xc
 	orr r4, r4, r0, lsl #20
-	blx func_02070a50
+	blx FX_GetSqrtResult
 	mov r1, r0
 	add r0, r5, r4
 	bl Math_Atan2
@@ -3631,7 +3631,7 @@ func_0203df2c: @ 0x0203df2c
 	orr r1, r1, r0, lsl #20
 	add r0, r3, r1
 	asr r6, r6, #0x12
-	blx func_02070a28
+	blx FX_SqrtAsync
 	ldr r0, [sp, #0x40]
 	ldr r1, [sp, #0x48]
 	bl Math_Atan2
@@ -3645,7 +3645,7 @@ func_0203df2c: @ 0x0203df2c
 	str r2, [sp, #0x64]
 	str r1, [sp, #0x68]
 	str r0, [sp, #0x6c]
-	blx func_02070a50
+	blx FX_GetSqrtResult
 	mov r1, r0
 	ldr r0, [sp, #0x44]
 	bl Math_Atan2
@@ -6275,7 +6275,7 @@ Game_Init: @ 0x0203f3e4
 	bl func_020771d0
 	bl func_02071128
 	bl func_02071164
-	bl func_02072804
+	bl G3X_Init
 	movs r0, #3
 	bl func_02071368
 	ldr r2, data_0203f684 @ =0x2f45d307
@@ -6318,7 +6318,7 @@ Game_Init: @ 0x0203f3e4
 	ldr r0, data_0203f67c @ =0x00002001
 	bl OS_EnableIrqMask
 	movs r0, #1
-	bl func_02071258
+	bl GX_VBlankIntr
 	ldr r0, data_0203f6b4 @ =0x0203fa2d
 	bl CARD_SetPulledOutCallback
 	ldr r1, data_0203f6b8 @ =0x0203fbc5

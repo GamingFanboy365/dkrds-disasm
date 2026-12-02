@@ -353,7 +353,7 @@ func_02054acc: @ 0x02054acc
 	add r1, sp, #4
 	blx func_01ffc164
 	str r0, [sp]
-	bl func_0206f2d0
+	bl FX_GetDivResultFx64c
 	adds r6, r0, #0
 	adds r4, r1, #0
 	adds r0, r7, #0
@@ -637,7 +637,7 @@ func_02054b9c: @ 0x02054b9c
 	ldr r0, [r5]
 	adds r0, r0, r6
 	ldr r0, [r0, #0x3c]
-	bl func_0206f2ac
+	bl FX_Sqrt
 	ldr r1, [r5]
 	adds r1, r1, r6
 	str r0, [r1, #0x3c]
@@ -1092,7 +1092,7 @@ func_02055024: @ 0x02055024
 	add r1, sp, #0xc
 	blx VEC_DotProduct
 	adds r4, r0, #0
-	bl func_0206f2d0
+	bl FX_GetDivResultFx64c
 	adds r3, r0, #0
 	adds r2, r1, #0
 	adds r0, r4, #0

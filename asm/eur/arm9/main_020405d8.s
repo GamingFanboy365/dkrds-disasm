@@ -2695,7 +2695,7 @@ func_020418c4: @ 0x020418c4
 	mov r0, #2
 	blx OS_DisableIrqMask
 	mov r0, #0
-	blx func_02071234
+	blx GX_HBlankIntr
 	mov r0, #0
 	str r0, [r4, #4]
 	strh r0, [r4, #8]

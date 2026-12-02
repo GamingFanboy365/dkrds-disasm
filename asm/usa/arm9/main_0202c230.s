@@ -3059,7 +3059,7 @@ func_0202d9f0: @ 0x0202d9f0
 	adds r0, r2, #0
 	muls r0, r2, r0
 	adds r0, r1, r0
-	bl func_0206f2ac
+	bl FX_Sqrt
 	asrs r1, r0, #6
 	ldr r0, data_0202dafc @ =0x0000059c
 	ldr r0, [r5, r0]
@@ -3237,7 +3237,7 @@ func_0202db70: @ 0x0202db70
 	adds r0, r2, #0
 	muls r0, r2, r0
 	adds r0, r1, r0
-	bl func_0206f2ac
+	bl FX_Sqrt
 	asrs r1, r0, #6
 	ldr r0, data_0202dbac @ =0x0000059c
 	ldr r0, [r5, r0]

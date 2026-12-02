@@ -5295,7 +5295,7 @@ TokenTussleScene_Ctor: @ 0x020ec98c
 	ldr r2, ov00_data_020ecd94 @ =0x00007fff
 	movs r1, #0
 	movs r3, #0x3f
-	bl func_02071350
+	bl G3X_SetClearColor
 	ldr r1, ov00_data_020ecd98 @ =0xbfff0000
 	ldr r0, ov00_data_020ecd9c @ =0x04000580
 	movs r3, #3

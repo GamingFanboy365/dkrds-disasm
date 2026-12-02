@@ -186,7 +186,7 @@
 	.thumb_set GXS_SetGraphicsMode, 0x0206fc41
 	.thumb_set func_0206fc78, 0x0206fc79
 	.thumb_set G2x_SetBlendAlpha_, 0x02070abd
-	.thumb_set func_02071350, 0x02071351
+	.thumb_set G3X_SetClearColor, 0x02071351
 	.thumb_set func_02073154, 0x02073155
 	.thumb_set OS_KillThread, 0x02073345
 	.thumb_set OS_IsThreadTerminated, 0x020733fd

@@ -4058,11 +4058,11 @@ func_02005f34: @ 0x02005f34
 	.short 0x0016 @ case 2 -> .L02005f6e
 	.short 0x001e @ case 3 -> .L02005f76
 .L02005f5e:
-	bl func_02071df4
+	bl G2_GetBG0ScrPtr
 	adds r1, r0, #0
 	b .L02005fb6
 .L02005f66:
-	bl func_02071e3c
+	bl G2_GetBG1ScrPtr
 	adds r1, r0, #0
 	b .L02005fb6
 .L02005f6e:
@@ -4088,19 +4088,19 @@ func_02005f34: @ 0x02005f34
 	.short 0x0016 @ case 2 -> .L02005fa8
 	.short 0x001e @ case 3 -> .L02005fb0
 .L02005f98:
-	bl func_02071e20
+	bl G2S_GetBG0ScrPtr
 	adds r1, r0, #0
 	b .L02005fb6
 .L02005fa0:
-	bl func_02071e68
+	bl G2S_GetBG1ScrPtr
 	adds r1, r0, #0
 	b .L02005fb6
 .L02005fa8:
-	bl func_02071f08
+	bl G2S_GetBG2ScrPtr
 	adds r1, r0, #0
 	b .L02005fb6
 .L02005fb0:
-	bl func_02071ff0
+	bl G2S_GetBG3ScrPtr
 	adds r1, r0, #0
 .L02005fb6:
 	adds r0, r1, #0
@@ -6218,7 +6218,7 @@ func_020070ec: @ 0x020070ec
 	push {r4, lr}
 	adds r4, r1, #0
 	adds r0, r4, #0
-	bl func_02072a30
+	bl G3X_SetFogTable
 	movs r0, #0x1f
 	ldrh r1, [r4, #0x22]
 	lsls r0, r0, #0x10
@@ -6230,7 +6230,7 @@ func_020070ec: @ 0x020070ec
 	ldrsh r3, [r4, r3]
 	movs r0, #1
 	movs r1, #0
-	bl func_020729ec
+	bl G3X_SetFog
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_02007114: @ 0x02007114

@@ -2575,7 +2575,7 @@ data_020314e4: @ 0x020314e4
 	adds r0, r2, #0
 	muls r0, r2, r0
 	adds r0, r1, r0
-	bl func_0207099c
+	bl FX_Sqrt
 	asrs r1, r0, #6
 	ldr r0, data_02031838 @ =0x0000059c
 	ldr r0, [r5, r0]
@@ -4772,7 +4772,7 @@ func_020326ec: @ 0x020326ec
 	lsrs r1, r1, #0xc
 	orrs r1, r0
 	adds r0, r2, r1
-	bl func_0207099c
+	bl FX_Sqrt
 	str r0, [sp, #0x14]
 	ldr r0, [r4, #8]
 	str r0, [sp, #0x18]
@@ -4810,7 +4810,7 @@ func_020326ec: @ 0x020326ec
 	lsrs r1, r1, #0xc
 	orrs r1, r0
 	adds r0, r2, r1
-	bl func_0207099c
+	bl FX_Sqrt
 	adds r7, r0, #0
 	ldr r0, [r6, #4]
 	ldr r1, [sp, #0x14]

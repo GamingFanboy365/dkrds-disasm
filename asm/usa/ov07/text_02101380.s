@@ -751,7 +751,7 @@ ov07_func_02101898: @ 0x02101898
 	ldr r0, ov07_data_02101a14 @ =0x00007e10
 	movs r1, #0
 	movs r3, #0x3f
-	bl func_02071350
+	bl G3X_SetClearColor
 	ldr r1, ov07_data_02101a18 @ =0x04000540
 	movs r0, #2
 	str r0, [r1]

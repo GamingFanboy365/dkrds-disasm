@@ -572,7 +572,7 @@
 	.thumb_set G2x_SetBlendAlpha_, 0x02070abd
 	.thumb_set G2x_SetBlendBrightness_, 0x02070ad9
 	.thumb_set func_02070af4, 0x02070af5
-	.thumb_set func_02071350, 0x02071351
+	.thumb_set G3X_SetClearColor, 0x02071351
 	.thumb_set func_0207187c, 0x0207187d
 	.thumb_set func_020718b8, 0x020718b9
 	.set MI_Copy36B, 0x02074b80

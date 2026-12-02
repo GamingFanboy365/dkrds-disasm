@@ -4168,13 +4168,13 @@ SceneBase_OnVBlank: @ 0x01fff718
 	mov r0, #2
 	blx OS_EnableIrqMask
 	mov r0, #1
-	blx func_02071234
+	blx GX_HBlankIntr
 	pop {r3, pc}
 .L01fff758:
 	mov r0, #2
 	blx OS_DisableIrqMask
 	mov r0, #0
-	blx func_02071234
+	blx GX_HBlankIntr
 	pop {r3, pc}
 
 	arm_func_start SceneBase_OnHBlank

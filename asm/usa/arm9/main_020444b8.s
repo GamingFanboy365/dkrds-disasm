@@ -1376,7 +1376,7 @@ func_02044e80: @ 0x02044e80
 	lsrs r2, r2, #0x11
 	movs r3, #0x3f
 	str r0, [sp]
-	bl func_02071350
+	bl G3X_SetClearColor
 	ldr r1, data_02044f78 @ =0xbfff0000
 	ldr r0, data_02044f7c @ =0x04000580
 	str r1, [r0]

@@ -4347,7 +4347,7 @@ ov00_func_020f2c54: @ 0x020f2c54
 	movs r0, #0
 	adds r1, r0, #0
 	movs r3, #0x3f
-	bl func_02072a40
+	bl G3X_SetClearColor
 	ldr r0, ov00_data_020f3030 @ =0xbfff0000
 	ldr r1, ov00_data_020f3034 @ =0x04000580
 	movs r2, #0

@@ -935,3 +935,43 @@
 0x0200dffc LevelAssets_Decompress
 0x0200e00c LevelAssets_Init
 0x0200e028 LevelAssets_AddManifest
+# NitroSDK, identified from the hardware registers they use
+0x0206fb44 GX_HBlankIntr          # DISPSTAT bit 4, returns the old state
+0x0206fb68 GX_VBlankIntr          # DISPSTAT bit 3, returns the old state
+0x02074254 OS_GetTickLo           # TM0CNT_L
+0x02072610 OSi_AllocateCartridgeBus  # EXMEMCNT bit 7 cleared (GBA slot to ARM9)
+0x02072620 OSi_FreeCartridgeBus   # EXMEMCNT bit 7 set
+0x02072658 OSi_AllocateCardBus    # EXMEMCNT bit 11 cleared (card to ARM9)
+0x0207266c OSi_FreeCardBus        # EXMEMCNT bit 11 set
+0x02071114 G3X_Init
+0x020711d8 G3X_Reset
+0x02071224 G3X_ClearFifo
+0x020712fc G3X_SetFog             # DISP3DCNT fog bits + FOG_OFFSET
+0x02071340 G3X_SetFogTable        # copy to FOG_TABLE 0x04000360
+0x02071350 G3X_SetClearColor      # CLEAR_COLOR / CLEAR_DEPTH
+0x02071374 G3X_InitTable          # clears edge colour, fog and toon tables
+0x02071420 G3X_SetDisp1DotDepth
+0x0206f280 FX_DivFx64c            # FX_DivAsync + wait, 64-bit quotient
+0x0206f2d0 FX_GetDivResultFx64c
+0x0206f314 FX_InvAsync            # 64/32 divide of 1.0 by x
+0x0206f2ac FX_Sqrt                # hardware square root, 0 for x <= 0
+0x0206f338 FX_SqrtAsync
+0x0206f360 FX_GetSqrtResult
+0x0206f3a4 CP_DivS32              # 32/32 hardware divide, quotient
+0x0206f3cc CP_ModS32              # 32/32 hardware divide, remainder
+0x02070704 G2_GetBG0ScrPtr        # BG0CNT screen base + DISPCNT screen offset
+0x0207074c G2_GetBG1ScrPtr
+0x02070730 G2S_GetBG0ScrPtr       # sub BG0CNT, 0x06200000
+0x02070778 G2S_GetBG1ScrPtr
+0x02070818 G2S_GetBG2ScrPtr       # by sub BG mode (text/affine/bitmap)
+0x02070900 G2S_GetBG3ScrPtr
+0x02070964 G2_GetBG0CharPtr
+0x020709a4 G2_GetBG1CharPtr
+0x0207098c G2S_GetBG0CharPtr
+0x020709cc G2S_GetBG1CharPtr
+0x02070a20 G2S_GetBG2CharPtr      # NULL for bitmap modes
+0x02070a8c G2S_GetBG3CharPtr
+0x020713d8 G3X_GetMtxStackLevelPV # GXSTAT bits 8-12, -1 while busy
+0x020713fc G3X_GetMtxStackLevelPJ # GXSTAT bit 13
+0x020723cc OS_SetIrqMask          # swaps IE (IME held off), returns the old mask
+0x02072434 OS_ResetRequestIrqMask # writes IF, returns the old value

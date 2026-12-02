@@ -1304,8 +1304,8 @@ data_0207593c: @ 0x0207593c
 data_02075940: @ 0x02075940
 	.word 0x04000214
 
-	thumb_func_start func_02075944
-func_02075944: @ 0x02075944
+	thumb_func_start OS_GetTickLo
+OS_GetTickLo: @ 0x02075944
 	ldr r0, data_0207594c @ =0x04000100
 	ldrh r0, [r0]
 	bx lr
@@ -1861,9 +1861,9 @@ func_02075d78: @ 0x02075d78
 	mov r0, #3
 	blx func_02076144
 	mov r0, #0x40000
-	blx func_02073abc
+	blx OS_SetIrqMask
 	mvn r0, #0
-	blx func_02073b24
+	blx OS_ResetRequestIrqMask
 	ldr r1, data_02075df0 @ =0x027ffc20
 	mov r0, #0x10
 	str r4, [r1]
@@ -2010,7 +2010,7 @@ func_02075ed8: @ 0x02075ed8
 	adds r6, #0x80
 	adds r4, r6, #0
 	adds r4, #0x74
-	bl func_02075944
+	bl OS_GetTickLo
 	lsls r1, r7, #0x10
 	orrs r0, r1
 	str r0, [r5]
@@ -4407,7 +4407,7 @@ func_020771d8: @ 0x020771d8
 	strh r1, [r0]
 	movs r0, #1
 	lsls r0, r0, #0x12
-	bl func_02073b24
+	bl OS_ResetRequestIrqMask
 	movs r0, #1
 	ldr r1, data_0207727c @ =0x02077369
 	lsls r0, r0, #0x12

@@ -4669,14 +4669,14 @@ ov05_func_0211bae4: @ 0x0211bae4
 	ldrb r0, [r0, #9]
 	adds3 r0, r0, 1
 	movs r1, #0x28
-	bl func_02070abc
+	bl CP_ModS32
 	ldr r1, ov05_data_0211bb68 @ =0x0214a2a4
 	ldr r2, [r1]
 	strb r0, [r2, #9]
 	ldr r0, [r1]
 	ldrb r0, [r0, #9]
 	movs r1, #5
-	bl func_02070a94
+	bl CP_DivS32
 	adds r1, r0, #0
 	adds r1, #0x47
 	movs r0, #0
@@ -7237,7 +7237,7 @@ ov05_func_0211cd54: @ 0x0211cd54
 	ldr r0, [sp, #8]
 	adds3 r0, r0, 3
 	movs r1, #4
-	bl func_02070abc
+	bl CP_ModS32
 	movs r1, #0
 	add r2, sp, #0x24
 	adds r2, #1

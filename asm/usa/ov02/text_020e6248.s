@@ -4066,7 +4066,7 @@ ov02_func_020e80f8: @ 0x020e80f8
 	ldr r0, ov02_data_020e8248 @ =0x00007e10
 	movs r1, #0
 	movs r3, #0x3f
-	bl func_02071350
+	bl G3X_SetClearColor
 	ldr r1, ov02_data_020e824c @ =0x04000540
 	movs r2, #2
 	ldr r0, ov02_data_020e8250 @ =0xbfff0000

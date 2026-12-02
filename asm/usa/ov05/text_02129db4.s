@@ -1457,7 +1457,7 @@ ov05_func_0212a880: @ 0x0212a880
 	ldrh r1, [r5]
 	adds r0, r2, r1
 	subs3 r0, r0, 1
-	bl func_0206f3cc
+	bl CP_ModS32
 	strb r0, [r5, #3]
 	ldrb r0, [r5, #3]
 	lsls r0, r0, #2
@@ -1481,7 +1481,7 @@ ov05_func_0212a8b4: @ 0x0212a8b4
 	ldrb r0, [r5, #3]
 	adds3 r0, r0, 1
 	ldrh r1, [r5]
-	bl func_0206f3cc
+	bl CP_ModS32
 	adds r6, r0, #0
 	ldrb r0, [r5, #2]
 	cmp r6, r0
@@ -1637,7 +1637,7 @@ ov05_func_0212a9a8: @ 0x0212a9a8
 	ldrsh r0, [r4, r0]
 	lsls r0, r0, #4
 	ldrh r1, [r4, #6]
-	bl func_0206f3a4
+	bl CP_DivS32
 	adds r1, r0, #0
 	ldrb r2, [r4, #8]
 	add r0, sp, #0
@@ -2076,7 +2076,7 @@ ov05_func_0212acf4: @ 0x0212acf4
 	adds r0, r1, r0
 	cmp r4, r0
 	bne .Lov05_0212ad24
-	bl func_02070964
+	bl G2_GetBG0CharPtr
 	adds r1, r0, #0
 	movs r0, #0
 	ldr r2, ov05_data_0212ad4c @ =0x0213edb4
@@ -2087,7 +2087,7 @@ ov05_func_0212acf4: @ 0x0212acf4
 	blx MIi_CpuClear16
 	b .Lov05_0212ad3a
 .Lov05_0212ad24:
-	bl func_02070964
+	bl G2_GetBG0CharPtr
 	adds r1, r0, #0
 	movs r0, #0
 	ldr r2, ov05_data_0212ad4c @ =0x0213edb4
@@ -2251,10 +2251,10 @@ ov05_func_0212addc: @ 0x0212addc
 	str r0, [r4, #0x2c]
 	cmp r5, #1
 	bne .Lov05_0212ae6c
-	bl func_02070730
+	bl G2S_GetBG0ScrPtr
 	b .Lov05_0212ae70
 .Lov05_0212ae6c:
-	bl func_02070704
+	bl G2_GetBG0ScrPtr
 .Lov05_0212ae70:
 	movs r3, #0
 	str r3, [sp]
@@ -3410,7 +3410,7 @@ ov05_func_0212b640: @ 0x0212b640
 	adds3 r4, r4, 1
 	adds3 r0, r0, 4
 	movs r1, #5
-	bl func_0206f3cc
+	bl CP_ModS32
 	cmp r4, #4
 	blt .Lov05_0212b66e
 .Lov05_0212b6a8:
@@ -3698,7 +3698,7 @@ ov05_func_0212b8b8: @ 0x0212b8b8
 	strh r0, [r1]
 	ldr r0, ov05_data_0212b8e0 @ =0x0214710c
 	ldr r0, [r0]
-	bl func_020723cc
+	bl OS_SetIrqMask
 	movs r0, #1
 	ldr r1, ov05_data_0212b8e4 @ =0x02147108
 	ldr r1, [r1]
@@ -3722,7 +3722,7 @@ ov05_func_0212b8e8: @ 0x0212b8e8
 	ldr r0, ov05_data_0212b92c @ =0x0214710c
 	str r1, [r0]
 	ldr r0, ov05_data_0212b930 @ =0x00040018
-	bl func_020723cc
+	bl OS_SetIrqMask
 	movs r0, #1
 	bl OS_EnableIrqMask
 	movs r0, #1
@@ -3733,7 +3733,7 @@ ov05_func_0212b8e8: @ 0x0212b8e8
 	ldr r1, ov05_data_0212b938 @ =0x0212b895
 	bl OS_SetIrqFunction
 	movs r0, #1
-	bl func_02072434
+	bl OS_ResetRequestIrqMask
 	ldr r1, ov05_data_0212b93c @ =0x04000208
 	ldrh r0, [r1]
 	movs r0, #1

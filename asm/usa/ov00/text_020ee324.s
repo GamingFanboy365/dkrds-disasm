@@ -3972,7 +3972,7 @@ BalloonChallengeScene_Ctor: @ 0x020effc0
 	movs r0, #0
 	adds r1, r0, #0
 	movs r3, #0x3f
-	bl func_02071350
+	bl G3X_SetClearColor
 	ldr r0, ov00_data_020f0384 @ =0xbfff0000
 	ldr r1, ov00_data_020f0388 @ =0x04000580
 	movs r2, #0

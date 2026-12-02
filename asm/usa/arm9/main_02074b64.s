@@ -1963,7 +1963,7 @@ func_02075adc: @ 0x02075adc
 	strh r1, [r0]
 	movs r0, #1
 	lsls r0, r0, #0x12
-	bl func_02072434
+	bl OS_ResetRequestIrqMask
 	movs r0, #1
 	ldr r1, data_02075b80 @ =0x02075c6d
 	lsls r0, r0, #0x12

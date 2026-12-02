@@ -3820,7 +3820,7 @@ ov05_data_0211b8a0: @ 0x0211b8a0
 ov05_func_0211b8a4: @ 0x0211b8a4
 	push {r4, lr}
 	movs r0, #0
-	bl func_0206fb68
+	bl GX_VBlankIntr
 	movs r0, #1
 	bl GX_SetBankForBG
 	movs r0, #2
@@ -4005,7 +4005,7 @@ ov05_func_0211b8a4: @ 0x0211b8a4
 	orrs r1, r0
 	str r1, [r2]
 	movs r0, #1
-	bl func_0206fb68
+	bl GX_VBlankIntr
 	pop {r4, pc}
 ov05_data_0211ba40: @ 0x0211ba40
 	.word 0x04000000
@@ -4111,7 +4111,7 @@ ov05_func_0211badc: @ 0x0211badc
 	bl OS_Terminate
 .Lov05_0211bb0e:
 	movs r0, #0
-	bl func_0206fb68
+	bl GX_VBlankIntr
 	bl func_0206fa38
 	movs r0, #0
 	mvns r0, r0
@@ -6663,7 +6663,7 @@ ov05_func_0211cf64: @ 0x0211cf64
 	ldrb r0, [r0]
 	adds3 r0, r0, 2
 	movs r1, #3
-	bl func_0206f3cc
+	bl CP_ModS32
 	ldr r1, ov05_data_0211cfb0 @ =0x02146fcc
 	strb r0, [r1]
 	b .Lov05_0211cf8c
@@ -6672,7 +6672,7 @@ ov05_func_0211cf64: @ 0x0211cf64
 	ldrb r0, [r0]
 	adds3 r0, r0, 1
 	movs r1, #3
-	bl func_0206f3cc
+	bl CP_ModS32
 	ldr r1, ov05_data_0211cfb0 @ =0x02146fcc
 	strb r0, [r1]
 .Lov05_0211cf8c:

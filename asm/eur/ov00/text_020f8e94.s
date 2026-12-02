@@ -477,11 +477,11 @@ ov00_func_020f91b4: @ 0x020f91b4
 	adds r1, #0x1c
 	blx VEC_DistanceSq
 	adds r5, r0, #0
-	bl func_02070a28
+	bl FX_SqrtAsync
 	ldr r0, [r4, #0x30]
 	cmp r5, r0
 	ble .Lov00_020f926e
-	bl func_02070a50
+	bl FX_GetSqrtResult
 	ldr r2, [r4, #0x2c]
 	movs r1, #0
 	adds r7, r0, #0
@@ -556,7 +556,7 @@ ov00_func_020f91b4: @ 0x020f91b4
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 .Lov00_020f926e:
-	bl func_02070a50
+	bl FX_GetSqrtResult
 	adds r1, r0, #0
 	ldr r0, [r4, #0x34]
 	blx FX_Mul

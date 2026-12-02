@@ -574,8 +574,8 @@
 	.set MTX_MultVec43, 0x020708b0
 	.type MTX_MultVec43, %function
 	.thumb_set FX_Div, 0x02070965
-	.thumb_set func_02070a28, 0x02070a29
-	.thumb_set func_02070a50, 0x02070a51
+	.thumb_set FX_SqrtAsync, 0x02070a29
+	.thumb_set FX_GetSqrtResult, 0x02070a51
 	.thumb_set VEC_Add, 0x02070ae5
 	.thumb_set VEC_Subtract, 0x02070b05
 	.thumb_set VecFx16_Add, 0x02070b25
@@ -610,7 +610,7 @@
 	.thumb_set func_02072738, 0x02072739
 	.thumb_set G3B_Begin, 0x020727d9
 	.thumb_set G3B_End, 0x020727f1
-	.thumb_set func_02072a40, 0x02072a41
+	.thumb_set G3X_SetClearColor, 0x02072a41
 	.thumb_set OS_WaitVBlankIntr, 0x02075cb1
 	.set _fdiv, 0x0208a230
 	.type _fdiv, %function

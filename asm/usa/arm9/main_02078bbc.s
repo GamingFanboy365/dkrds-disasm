@@ -472,7 +472,7 @@ func_02078ee0: @ 0x02078ee0
 	str r0, [sp, #0x14]
 	movs r0, #1
 	lsls r0, r0, #0x12
-	bl func_020723cc
+	bl OS_SetIrqMask
 	ldr r0, [sp, #0x18]
 	blx OS_RestoreInterrupts
 	ldr r1, data_02079048 @ =0x04000208
@@ -605,7 +605,7 @@ func_02078ee0: @ 0x02078ee0
 .L02079018:
 	blx OS_DisableInterrupts
 	ldr r0, [sp, #0x14]
-	bl func_020723cc
+	bl OS_SetIrqMask
 	ldr r0, [sp, #0x18]
 	blx OS_RestoreInterrupts
 	ldr r1, data_02079048 @ =0x04000208
@@ -2963,7 +2963,7 @@ func_0207a0d4: @ 0x0207a0d4
 	bl OS_DisableIrqMask
 	movs r0, #2
 	lsls r0, r0, #0x12
-	bl func_02072434
+	bl OS_ResetRequestIrqMask
 	ldr r5, data_0207a16c @ =0x020da760
 	bl func_0207a33c
 	bl func_0207a6fc
@@ -3123,7 +3123,7 @@ func_0207a170: @ 0x0207a170
 	bl OS_SetIrqFunction
 	movs r0, #2
 	lsls r0, r0, #0x12
-	bl func_02072434
+	bl OS_ResetRequestIrqMask
 	movs r0, #2
 	lsls r0, r0, #0x12
 	bl OS_EnableIrqMask

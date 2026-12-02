@@ -8696,8 +8696,8 @@ func_0200ffa8: @ 0x0200ffa8
 	sbcs r1, r5, r0
 	poplt {r4, r5, r6, r7, r8, sb, sl, pc}
 	mov r0, r6
-	blx func_0206f338
-	blx func_0206f2d0
+	blx FX_SqrtAsync
+	blx FX_GetDivResultFx64c
 	rsb r3, r7, #0
 	asr r2, r3, #0x1f
 	lsl r7, r2, #0x14

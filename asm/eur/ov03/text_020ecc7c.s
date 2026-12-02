@@ -7859,7 +7859,7 @@ ov03_func_020f0590: @ 0x020f0590
 	bl VEC_Subtract
 	add r0, sp, #0x14
 	blx func_01ffbd78
-	bl func_0207099c
+	bl FX_Sqrt
 	adds r4, r0, #0
 	movs r0, #0xaa
 	lsls r0, r0, #2

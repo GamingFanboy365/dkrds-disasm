@@ -7262,7 +7262,7 @@ func_020703a0: @ 0x020703a0
 	addeq sp, sp, #0x5c
 	subeq r0, r1, #1
 	popeq {r4, r5, r6, r7, r8, sb, sl, fp, pc}
-	blx func_02070a04
+	blx FX_InvAsync
 	ldr r1, [sl, #8]
 	ldr r2, [sl, #0x1c]
 	ldr fp, [sl, #0x10]
@@ -7590,8 +7590,8 @@ FX_Div: @ 0x02070964
 	bl FX_GetDivResult
 	pop {r3, pc}
 
-	thumb_func_start func_02070970
-func_02070970: @ 0x02070970
+	thumb_func_start FX_DivFx64c
+FX_DivFx64c: @ 0x02070970
 	push {r3, lr}
 	bl FX_DivAsync
 	ldr r2, data_02070988 @ =0x04000280
@@ -7612,12 +7612,12 @@ data_0207098c: @ 0x0207098c
 	thumb_func_start func_02070990
 func_02070990: @ 0x02070990
 	push {r3, lr}
-	bl func_02070a04
+	bl FX_InvAsync
 	bl FX_GetDivResult
 	pop {r3, pc}
 
-	thumb_func_start func_0207099c
-func_0207099c: @ 0x0207099c
+	thumb_func_start FX_Sqrt
+FX_Sqrt: @ 0x0207099c
 	push {r3, lr}
 	cmp r0, #0
 	ble .L020709b6
@@ -7628,7 +7628,7 @@ func_0207099c: @ 0x0207099c
 	adds r2, #8
 	str r1, [r2]
 	str r0, [r2, #4]
-	bl func_02070a50
+	bl FX_GetSqrtResult
 	pop {r3, pc}
 .L020709b6:
 	movs r0, #0
@@ -7637,8 +7637,8 @@ func_0207099c: @ 0x0207099c
 data_020709bc: @ 0x020709bc
 	.word 0x040002b0
 
-	thumb_func_start func_020709c0
-func_020709c0: @ 0x020709c0
+	thumb_func_start FX_GetDivResultFx64c
+FX_GetDivResultFx64c: @ 0x020709c0
 	ldr r2, data_020709d0 @ =0x04000280
 	lsrs r0, r2, #0xb
 .L020709c4:
@@ -7679,8 +7679,8 @@ data_020709fc: @ 0x020709fc
 data_02070a00: @ 0x02070a00
 	.word 0x040002a0
 
-	thumb_func_start func_02070a04
-func_02070a04: @ 0x02070a04
+	thumb_func_start FX_InvAsync
+FX_InvAsync: @ 0x02070a04
 	push {r3, r4}
 	ldr r4, data_02070a24 @ =0x04000280
 	movs r1, #1
@@ -7700,8 +7700,8 @@ func_02070a04: @ 0x02070a04
 data_02070a24: @ 0x02070a24
 	.word 0x04000280
 
-	thumb_func_start func_02070a28
-func_02070a28: @ 0x02070a28
+	thumb_func_start FX_SqrtAsync
+FX_SqrtAsync: @ 0x02070a28
 	cmp r0, #0
 	ble .L02070a3c
 	ldr r2, data_02070a4c @ =0x040002b0
@@ -7724,8 +7724,8 @@ func_02070a28: @ 0x02070a28
 data_02070a4c: @ 0x02070a4c
 	.word 0x040002b0
 
-	thumb_func_start func_02070a50
-func_02070a50: @ 0x02070a50
+	thumb_func_start FX_GetSqrtResult
+FX_GetSqrtResult: @ 0x02070a50
 	ldr r2, data_02070a68 @ =0x040002b0
 	lsrs r0, r2, #0xb
 .L02070a54:
@@ -7765,8 +7765,8 @@ FX_DivAsync: @ 0x02070a70
 data_02070a90: @ 0x02070a90
 	.word 0x04000280
 
-	thumb_func_start func_02070a94
-func_02070a94: @ 0x02070a94
+	thumb_func_start CP_DivS32
+CP_DivS32: @ 0x02070a94
 	ldr r2, data_02070ab4 @ =0x04000280
 	movs r3, #0
 	strh r3, [r2]
@@ -7789,8 +7789,8 @@ data_02070ab4: @ 0x02070ab4
 data_02070ab8: @ 0x02070ab8
 	.word 0x040002a0
 
-	thumb_func_start func_02070abc
-func_02070abc: @ 0x02070abc
+	thumb_func_start CP_ModS32
+CP_ModS32: @ 0x02070abc
 	ldr r2, data_02070adc @ =0x04000280
 	movs r3, #0
 	strh r3, [r2]

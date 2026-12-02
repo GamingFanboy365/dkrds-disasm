@@ -232,7 +232,7 @@
 	.thumb_set GX_SetGraphicsMode, 0x020712e5
 	.thumb_set GXS_SetGraphicsMode, 0x02071331
 	.thumb_set G2x_SetBlendAlpha_, 0x020721ad
-	.thumb_set func_02072a40, 0x02072a41
+	.thumb_set G3X_SetClearColor, 0x02072a41
 	.set MI_CpuFill8, 0x020762e8
 	.type MI_CpuFill8, %function
 	.set MI_CpuCopy8, 0x0207637c

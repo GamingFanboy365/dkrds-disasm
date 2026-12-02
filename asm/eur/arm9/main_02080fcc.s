@@ -719,7 +719,7 @@ func_020814d4: @ 0x020814d4
 	tst r0, r1
 	beq .L020815ee
 	lsls r0, r1, #0x12
-	bl func_02073abc
+	bl OS_SetIrqMask
 	ldr r1, data_020815fc @ =0x04000208
 	adds r7, r0, #0
 	ldrh r6, [r1]
@@ -840,7 +840,7 @@ func_020814d4: @ 0x020814d4
 	ldrh r0, [r1]
 	adds r0, r7, #0
 	strh r6, [r1]
-	bl func_02073abc
+	bl OS_SetIrqMask
 .L020815ee:
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
