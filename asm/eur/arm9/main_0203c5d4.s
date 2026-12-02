@@ -4032,7 +4032,7 @@ func_0203e390: @ 0x0203e390
 	adds r0, r5, #0
 	adds r0, #0x90
 	add r1, sp, #0x34
-	bl func_02012008
+	bl ModelInstance_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x34

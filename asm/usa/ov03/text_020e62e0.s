@@ -8231,7 +8231,7 @@ ov03_func_020ea264: @ 0x020ea264
 	adds r0, r4, #0
 	adds r0, #0x78
 	add r1, sp, #0
-	bl func_02012014
+	bl ModelInstance_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r4, r0]
 	add r1, sp, #0

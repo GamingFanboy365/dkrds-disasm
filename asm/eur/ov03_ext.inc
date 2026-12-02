@@ -169,7 +169,7 @@
 	.thumb_set ModelInstance_Release, 0x02011e49
 	.thumb_set func_02011f34, 0x02011f35
 	.thumb_set func_02011f40, 0x02011f41
-	.thumb_set func_02012008, 0x02012009
+	.thumb_set ModelInstance_Draw, 0x02012009
 	.thumb_set ModelInstance_DrawAnimated, 0x0201202d
 	.thumb_set func_020120b8, 0x020120b9
 	.thumb_set Sprite_SetFlags, 0x02012f31
@@ -183,7 +183,7 @@
 	.thumb_set SpriteList_Init, 0x02013edd
 	.thumb_set SpriteList_Dtor, 0x02013ee9
 	.thumb_set SpriteList_Update, 0x02013ef9
-	.thumb_set func_02013f48, 0x02013f49
+	.thumb_set SpriteList_Cleanup, 0x02013f49
 	.thumb_set SpriteList_RemoveAll, 0x02013f89
 	.thumb_set func_02013fcc, 0x02013fcd
 	.thumb_set SpriteList_AddAt, 0x02014235
@@ -413,14 +413,14 @@
 	.type func_020418b0, %function
 	.set Fader_SetTarget, 0x02041900
 	.type Fader_SetTarget, %function
-	.set func_0204194c, 0x0204194c
-	.type func_0204194c, %function
-	.set func_02041970, 0x02041970
-	.type func_02041970, %function
+	.set Fader_IsFading, 0x0204194c
+	.type Fader_IsFading, %function
+	.set Fader_Update, 0x02041970
+	.type Fader_Update, %function
 	.set Fader_SetBrightness, 0x02041a74
 	.type Fader_SetBrightness, %function
-	.set func_02041b68, 0x02041b68
-	.type func_02041b68, %function
+	.set Fader_SetStep, 0x02041b68
+	.type Fader_SetStep, %function
 	.set Fader_FadeInSub, 0x02041b70
 	.type Fader_FadeInSub, %function
 	.set Fader_FadeInMain, 0x02041c00

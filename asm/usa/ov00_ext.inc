@@ -235,10 +235,10 @@
 	.thumb_set func_02011808, 0x02011809
 	.thumb_set ModelInstance_InitFromAsset, 0x02011de9
 	.thumb_set ModelInstance_Release, 0x02011e55
-	.thumb_set func_02012014, 0x02012015
+	.thumb_set ModelInstance_Draw, 0x02012015
 	.thumb_set ModelInstance_DrawAnimated, 0x02012039
 	.thumb_set func_020120c4, 0x020120c5
-	.thumb_set func_02012f24, 0x02012f25
+	.thumb_set Sprite_GetPosition, 0x02012f25
 	.thumb_set Sprite_SetFlags, 0x02012f35
 	.thumb_set Sprite_ClearFlags, 0x02012f69
 	.thumb_set func_02012f84, 0x02012f85
@@ -251,12 +251,12 @@
 	.thumb_set SpriteList_Init, 0x02013ee1
 	.thumb_set SpriteList_Dtor, 0x02013eed
 	.thumb_set SpriteList_Update, 0x02013efd
-	.thumb_set func_02013f4c, 0x02013f4d
+	.thumb_set SpriteList_Cleanup, 0x02013f4d
 	.thumb_set SpriteList_RemoveAll, 0x02013f8d
 	.thumb_set func_02013fd0, 0x02013fd1
 	.thumb_set SpriteList_AddAt, 0x02014239
 	.thumb_set SpriteList_AddText, 0x02014275
-	.thumb_set func_020143b8, 0x020143b9
+	.thumb_set SpriteList_AddTextAt, 0x020143b9
 	.thumb_set func_02014970, 0x02014971
 	.thumb_set func_02014abc, 0x02014abd
 	.thumb_set func_02014afc, 0x02014afd
@@ -660,16 +660,16 @@
 	.type func_020413f8, %function
 	.set Fader_SetTarget, 0x02041448
 	.type Fader_SetTarget, %function
-	.set func_02041494, 0x02041494
-	.type func_02041494, %function
-	.set func_020414b8, 0x020414b8
-	.type func_020414b8, %function
+	.set Fader_IsFading, 0x02041494
+	.type Fader_IsFading, %function
+	.set Fader_Update, 0x020414b8
+	.type Fader_Update, %function
 	.set Fader_SetBrightness, 0x020415bc
 	.type Fader_SetBrightness, %function
-	.set func_02041648, 0x02041648
-	.type func_02041648, %function
-	.set func_020416b0, 0x020416b0
-	.type func_020416b0, %function
+	.set Fader_GetCurrent, 0x02041648
+	.type Fader_GetCurrent, %function
+	.set Fader_SetStep, 0x020416b0
+	.type Fader_SetStep, %function
 	.set Fader_FadeInSub, 0x020416b8
 	.type Fader_FadeInSub, %function
 	.set Fader_FadeOutSub, 0x020416fc

@@ -7176,7 +7176,7 @@ ov03_func_020f0074: @ 0x020f0074
 	lsls r0, r0, #2
 	adds r0, r5, r0
 	add r1, sp, #0x38
-	bl func_02012008
+	bl ModelInstance_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x38

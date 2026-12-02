@@ -188,14 +188,14 @@
 	.thumb_set func_02011808, 0x02011809
 	.thumb_set ModelInstance_InitFromAsset, 0x02011de9
 	.thumb_set ModelInstance_Release, 0x02011e55
-	.thumb_set func_02011ed4, 0x02011ed5
-	.thumb_set func_02011f74, 0x02011f75
+	.thumb_set ModelInstance_IsSkinned, 0x02011ed5
+	.thumb_set ModelInstance_HidePart, 0x02011f75
 	.thumb_set func_02011ff0, 0x02011ff1
 	.thumb_set PlayerName_FlatToString, 0x02012005
-	.thumb_set func_02012014, 0x02012015
+	.thumb_set ModelInstance_Draw, 0x02012015
 	.thumb_set ModelInstance_DrawAnimated, 0x02012039
 	.thumb_set func_020120c4, 0x020120c5
-	.thumb_set func_02012f24, 0x02012f25
+	.thumb_set Sprite_GetPosition, 0x02012f25
 	.thumb_set Sprite_SetFlags, 0x02012f35
 	.thumb_set func_02012f84, 0x02012f85
 	.thumb_set Sprite_SetAffine, 0x02012fb5
@@ -205,13 +205,13 @@
 	.thumb_set SpriteList_Init, 0x02013ee1
 	.thumb_set SpriteList_Dtor, 0x02013eed
 	.thumb_set SpriteList_Update, 0x02013efd
-	.thumb_set func_02013f4c, 0x02013f4d
+	.thumb_set SpriteList_Cleanup, 0x02013f4d
 	.thumb_set SpriteList_RemoveAll, 0x02013f8d
 	.thumb_set func_02013fd0, 0x02013fd1
 	.thumb_set SpriteList_Add, 0x020140e1
 	.thumb_set SpriteList_AddAt, 0x02014239
 	.thumb_set SpriteList_AddText, 0x02014275
-	.thumb_set func_020143b8, 0x020143b9
+	.thumb_set SpriteList_AddTextAt, 0x020143b9
 	.thumb_set func_02014970, 0x02014971
 	.thumb_set func_02014abc, 0x02014abd
 	.thumb_set func_02014afc, 0x02014afd
@@ -243,7 +243,7 @@
 	.thumb_set Input_AddHandler, 0x0201822d
 	.thumb_set Input_RemoveHandler, 0x0201825d
 	.thumb_set Input_HasHandler, 0x02018269
-	.thumb_set func_02018274, 0x02018275
+	.thumb_set Input_SetHandlerPriority, 0x02018275
 	.thumb_set Input_Read, 0x0201829d
 	.thumb_set func_020183b4, 0x020183b5
 	.thumb_set KeyRepeat_Update, 0x020183d1
@@ -459,12 +459,12 @@
 	.type func_020413f8, %function
 	.set Fader_SetTarget, 0x02041448
 	.type Fader_SetTarget, %function
-	.set func_020414b8, 0x020414b8
-	.type func_020414b8, %function
+	.set Fader_Update, 0x020414b8
+	.type Fader_Update, %function
 	.set Fader_SetBrightness, 0x020415bc
 	.type Fader_SetBrightness, %function
-	.set func_020416b0, 0x020416b0
-	.type func_020416b0, %function
+	.set Fader_SetStep, 0x020416b0
+	.type Fader_SetStep, %function
 	.set Fader_FadeInSub, 0x020416b8
 	.type Fader_FadeInSub, %function
 	.set Fader_FadeInMain, 0x02041748
@@ -489,8 +489,8 @@
 	.thumb_set Sound_PlayPress, 0x02044071
 	.thumb_set Sound_PlaySelect1, 0x02044089
 	.thumb_set Sound_PlayButton3, 0x020440a1
-	.thumb_set func_020440b4, 0x020440b5
-	.thumb_set func_020440c8, 0x020440c9
+	.thumb_set Sound_PlayFail, 0x020440b5
+	.thumb_set Sound_PlaySelect, 0x020440c9
 	.thumb_set func_02046b10, 0x02046b11
 	.thumb_set func_02046b4c, 0x02046b4d
 	.thumb_set func_02046bb8, 0x02046bb9

@@ -1647,7 +1647,7 @@ ov02_func_020f9adc: @ 0x020f9adc
 	mvns r1, r1
 	cmp r0, r1
 	beq .Lov02_020f9b60
-	bl func_020448cc
+	bl Sound_PlayFail
 .Lov02_020f9b60:
 	add sp, #0x10
 	pop {r4, pc}
@@ -4571,7 +4571,7 @@ ov02_func_020fb134: @ 0x020fb134
 	ldrb r1, [r1, r2]
 	movs r2, #2
 	movs r3, #0xa3
-	bl func_0201444c
+	bl SpriteList_AddNumberAt
 	str r0, [r5, #0x24]
 	movs r0, #0x7e
 	lsls r0, r0, #0xc
@@ -4814,7 +4814,7 @@ ov02_func_020fb33c: @ 0x020fb33c
 	ldrb r1, [r1, r2]
 	movs r2, #2
 	movs r3, #0xa3
-	bl func_0201444c
+	bl SpriteList_AddNumberAt
 	str r0, [r5, #0x24]
 	movs r0, #0x7e
 	lsls r0, r0, #0xc
@@ -5034,7 +5034,7 @@ ov02_func_020fb544: @ 0x020fb544
 	ldrb r1, [r1, r2]
 	movs r2, #2
 	movs r3, #0xa3
-	bl func_0201444c
+	bl SpriteList_AddNumberAt
 	str r0, [r5, #0x24]
 	movs r0, #0x7e
 	lsls r0, r0, #0xc
@@ -5249,7 +5249,7 @@ ov02_func_020fb544: @ 0x020fb544
 	ldrb r1, [r1, r2]
 	movs r2, #2
 	movs r3, #0xa3
-	bl func_0201444c
+	bl SpriteList_AddNumberAt
 	str r0, [r5, #0x24]
 	movs r0, #0x7e
 	lsls r0, r0, #0xc
@@ -6124,7 +6124,7 @@ ov02_func_020fbdd0: @ 0x020fbdd0
 	ldrb r1, [r1, r2]
 	movs r2, #2
 	movs r3, #0xa3
-	bl func_0201444c
+	bl SpriteList_AddNumberAt
 	str r0, [r5, #0x24]
 	movs r0, #0x7e
 	lsls r0, r0, #0xc
@@ -6344,7 +6344,7 @@ ov02_func_020fbfe8: @ 0x020fbfe8
 	ldrb r1, [r1, r2]
 	movs r2, #2
 	movs r3, #0xa3
-	bl func_0201444c
+	bl SpriteList_AddNumberAt
 	str r0, [r5, #0x24]
 	movs r0, #0x7e
 	lsls r0, r0, #0xc
@@ -6549,7 +6549,7 @@ ov02_func_020fbfe8: @ 0x020fbfe8
 	ldrb r1, [r1, r2]
 	movs r2, #2
 	movs r3, #0xa3
-	bl func_0201444c
+	bl SpriteList_AddNumberAt
 	str r0, [r5, #0x24]
 	movs r0, #0x7e
 	lsls r0, r0, #0xc
@@ -7772,7 +7772,7 @@ ov02_data_020fcc20: @ 0x020fcc20
 	ldr r0, [r0]
 	movs r3, #0
 	bl FrontEndPage_SetText
-	bl func_020448cc
+	bl Sound_PlayFail
 	adds r0, r5, #0
 	movs r1, #0
 	adds r0, #0x6c

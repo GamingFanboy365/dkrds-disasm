@@ -776,7 +776,7 @@ ov01_func_020e5164: @ 0x020e5164
 	adds r0, r4, #0
 	blx func_02041848
 	adds r0, r4, #0
-	blx func_02041970
+	blx Fader_Update
 	ldr r1, ov01_data_020e53b0 @ =0x0000068c
 	adds r0, r4, r1
 	adds3 r1, r1, 4
@@ -1004,7 +1004,7 @@ ov01_func_020e5164: @ 0x020e5164
 	b .Lov01_020e539a
 .Lov01_020e5394:
 	adds r0, r4, r0
-	bl func_02013f48
+	bl SpriteList_Cleanup
 .Lov01_020e539a:
 	bl func_0201b5ec
 	ldr r0, [r4, #0x10]
@@ -5196,11 +5196,11 @@ ov01_func_020e7338: @ 0x020e7338
 	adds r0, r4, #0
 	adds r0, #0x84
 	movs r1, #0
-	bl func_02011f68
+	bl ModelInstance_HidePart
 	adds r0, r4, #0
 	adds r0, #0x84
 	movs r1, #1
-	bl func_02011f68
+	bl ModelInstance_HidePart
 	movs r3, #0x97
 	lsls r3, r3, #2
 	adds r0, r4, #0
@@ -5214,7 +5214,7 @@ ov01_func_020e7338: @ 0x020e7338
 	adds r0, r4, #0
 	adds r0, #0x84
 	movs r1, #2
-	bl func_02011f68
+	bl ModelInstance_HidePart
 	movs r0, #0x97
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -5550,7 +5550,7 @@ ov01_func_020e762c: @ 0x020e762c
 	adds r0, r4, #0
 	adds r0, #0x84
 	add r1, sp, #0
-	bl func_02012008
+	bl ModelInstance_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r4, r0]
 	add r1, sp, #0
@@ -5731,10 +5731,10 @@ ov01_func_020e7700: @ 0x020e7700
 	ldr r0, [r4, #0x7c]
 	add r1, sp, #8
 	bl func_02052b84
-	bl func_020448cc
+	bl Sound_PlayFail
 	b .Lov01_020e77d4
 .Lov01_020e77d0:
-	bl func_020448cc
+	bl Sound_PlayFail
 .Lov01_020e77d4:
 	movs r0, #6
 	str r0, [sp]
@@ -5773,7 +5773,7 @@ ov01_func_020e7804: @ 0x020e7804
 	str r0, [r4, #0x7c]
 	ldr r0, ov01_data_020e7828 @ =0x027e0bb4
 	ldr r0, [r0]
-	bl func_02013f48
+	bl SpriteList_Cleanup
 	ldr r0, ov01_data_020e782c @ =0x020d4334
 	movs r1, #1
 	str r1, [r0]
@@ -6593,7 +6593,7 @@ Obj10D_Init: @ 0x020e7ddc
 	ldr r0, ov01_data_020e7e3c @ =0x027e0be0
 	ldr r1, ov01_data_020e7e40 @ =0x0000019a
 	ldr r0, [r0]
-	blx func_02041b68
+	blx Fader_SetStep
 	movs r1, #1
 	ldr r0, ov01_data_020e7e3c @ =0x027e0be0
 	adds r2, r1, #0
@@ -6823,7 +6823,7 @@ Obj10D_Update: @ 0x020e7e44
 	ldr r0, [r0]
 	add r1, sp, #0x10
 	add r2, sp, #0xc
-	bl func_02012f20
+	bl Sprite_GetPosition
 	movs r0, #0x60
 	str r0, [sp]
 	movs r0, #0x10
@@ -6840,14 +6840,14 @@ Obj10D_Update: @ 0x020e7e44
 	ldr r0, [r0]
 	cmp r4, r0
 	bne .Lov01_020e8050
-	bl func_020448e0
+	bl Sound_PlaySelect
 	adds r1, r5, #0
 	adds r1, #0x8c
 	movs r0, #2
 	str r0, [r1]
 	ldr r0, [r7]
 	ldr r1, ov01_data_020e81a8 @ =0x0000019a
-	blx func_02041b68
+	blx Fader_SetStep
 	movs r1, #1
 	ldr r0, [r7]
 	movs r2, #0
@@ -6976,7 +6976,7 @@ Obj10D_Update: @ 0x020e7e44
 	movs r0, #1
 	tst r0, r1
 	beq .Lov01_020e8168
-	bl func_020448e0
+	bl Sound_PlaySelect
 	adds r0, r5, #0
 	movs r1, #2
 	adds r0, #0x8c
@@ -6984,7 +6984,7 @@ Obj10D_Update: @ 0x020e7e44
 	ldr r0, ov01_data_020e81a4 @ =0x027e0be0
 	ldr r1, ov01_data_020e81a8 @ =0x0000019a
 	ldr r0, [r0]
-	blx func_02041b68
+	blx Fader_SetStep
 	ldr r0, ov01_data_020e81a4 @ =0x027e0be0
 	movs r1, #1
 	ldr r0, [r0]
@@ -7473,7 +7473,7 @@ ov01_func_020e84a0: @ 0x020e84a0
 	adds r0, #0x7c
 	movs r2, #2
 	str r3, [sp, #4]
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	adds r1, r4, #0
 	adds r1, #0x94
 	str r0, [r1]
@@ -7506,7 +7506,7 @@ ov01_func_020e84a0: @ 0x020e84a0
 	adds r0, #0x7c
 	movs r2, #2
 	str r3, [sp, #4]
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	adds r1, r4, #0
 	adds r1, #0xa4
 	str r0, [r1]
@@ -7541,7 +7541,7 @@ ov01_func_020e84a0: @ 0x020e84a0
 	adds r0, #0x7c
 	movs r2, #2
 	str r3, [sp, #4]
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	adds r1, r4, #0
 	adds r1, #0x94
 	str r0, [r1]
@@ -7574,7 +7574,7 @@ ov01_func_020e84a0: @ 0x020e84a0
 	adds r0, #0x7c
 	movs r2, #2
 	str r3, [sp, #4]
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	adds r1, r4, #0
 	adds r1, #0xa4
 	str r0, [r1]
@@ -7610,7 +7610,7 @@ ov01_func_020e84a0: @ 0x020e84a0
 	adds r0, #0x7c
 	movs r2, #2
 	str r3, [sp, #4]
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	adds r1, r4, #0
 	adds r1, #0xb4
 	str r0, [r1]

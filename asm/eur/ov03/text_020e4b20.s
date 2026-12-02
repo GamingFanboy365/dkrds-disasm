@@ -914,7 +914,7 @@ ov03_func_020e5284: @ 0x020e5284
 	ldr r1, [r4, r1]
 	cmp r1, #3
 	beq .Lov03_020e52da
-	blx func_0204194c
+	blx Fader_IsFading
 	ldr r1, ov03_data_020e52dc @ =0x00000734
 	ldr r2, [r4, r1]
 	cmp r2, #0
@@ -1070,7 +1070,7 @@ BossScene_Update: @ 0x020e5370
 	adds r0, r4, #0
 	blx func_02041848
 	adds r0, r4, #0
-	blx func_02041970
+	blx Fader_Update
 	movs r1, #0x5e
 	lsls r1, r1, #4
 	ldr r0, ov03_data_020e5588 @ =0x027e0c28
@@ -1250,7 +1250,7 @@ BossScene_Update: @ 0x020e5370
 	ldr r0, ov03_data_020e55ac @ =0x000005b4
 	beq .Lov03_020e5560
 	adds r0, r4, r0
-	bl func_02013f48
+	bl SpriteList_Cleanup
 	b .Lov03_020e5566
 .Lov03_020e5560:
 	adds r0, r4, r0
@@ -4704,7 +4704,7 @@ ov03_data_020e6e04: @ 0x020e6e04
 	beq .Lov03_020e700e
 	ldr r1, ov03_data_020e716c @ =0x00000333
 	adds r0, r5, #0
-	blx func_02041b68
+	blx Fader_SetStep
 	movs r0, #2
 	bl func_0203fd4c
 	cmp r0, #0
@@ -4781,7 +4781,7 @@ ov03_data_020e6e04: @ 0x020e6e04
 	cmp r0, #0
 	bne .Lov03_020e70aa
 	adds r0, r5, #0
-	blx func_0204194c
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov03_020e712e
 	ldr r0, ov03_data_020e7170 @ =0x027e0ba4
@@ -4821,7 +4821,7 @@ ov03_data_020e6e04: @ 0x020e6e04
 	ldr r1, ov03_data_020e716c @ =0x00000333
 	beq .Lov03_020e7108
 	adds r0, r5, #0
-	blx func_02041b68
+	blx Fader_SetStep
 	movs r1, #1
 	adds r2, r1, #0
 	adds r0, r5, #0
@@ -4839,7 +4839,7 @@ ov03_data_020e6e04: @ 0x020e6e04
 	b .Lov03_020e711a
 .Lov03_020e7108:
 	adds r0, r5, #0
-	blx func_02041b68
+	blx Fader_SetStep
 	movs r1, #1
 	adds r0, r5, #0
 	movs r2, #0
@@ -6016,7 +6016,7 @@ ov03_func_020e790c: @ 0x020e790c
 	adds r0, r5, #0
 	adds r0, #0xb4
 	add r1, sp, #0x38
-	bl func_02012008
+	bl ModelInstance_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x38

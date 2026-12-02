@@ -4636,7 +4636,7 @@ func_0204abfc: @ 0x0204abfc
 	ldr r0, data_0204adc0 @ =0x027e0bb4
 	movs r2, #2
 	ldr r0, [r0]
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	str r0, [r5, #0x78]
 	ldr r1, [r0]
 	ldr r1, [r1, #0x1c]
@@ -4679,7 +4679,7 @@ func_0204abfc: @ 0x0204abfc
 	add r1, sp, #0x24
 	movs r2, #2
 	subs r3, r4, r3
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	str r0, [r5, #0x6c]
 	ldr r1, [r0]
 	ldr r1, [r1, #0x1c]
@@ -4728,7 +4728,7 @@ func_0204adc8: @ 0x0204adc8
 	beq .L0204ae86
 	add r1, sp, #0x14
 	add r2, sp, #0x18
-	bl func_02012f20
+	bl Sprite_GetPosition
 	adds r0, r5, #0
 	adds r0, #0xac
 	ldr r0, [r0]
@@ -4828,7 +4828,7 @@ func_0204adc8: @ 0x0204adc8
 	beq .L0204aedc
 	add r1, sp, #0x14
 	add r2, sp, #0x18
-	bl func_02012f20
+	bl Sprite_GetPosition
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x18]
 	adds r0, r5, #0
@@ -7652,7 +7652,7 @@ func_0204c454: @ 0x0204c454
 	tst r0, r1
 	beq .L0204c4ca
 .L0204c4b2:
-	bl func_020448e0
+	bl Sound_PlaySelect
 	adds r0, r5, #0
 	bl func_0204d1ac
 	adds r0, r5, #0
@@ -7678,7 +7678,7 @@ func_0204c454: @ 0x0204c454
 	bne .L0204c4ea
 	b .L0204c740
 .L0204c4ea:
-	bl func_020448cc
+	bl Sound_PlayFail
 	adds r0, r5, #0
 	movs r1, #0
 	adds r0, #0x5c
@@ -7869,7 +7869,7 @@ func_0204c454: @ 0x0204c454
 	beq .L0204c694
 	adds r0, r5, #0
 	bl func_0204c744
-	bl func_020448e0
+	bl Sound_PlaySelect
 .L0204c694:
 	ldr r3, [r5, #0x20]
 	cmp r3, #0
@@ -7889,7 +7889,7 @@ func_0204c454: @ 0x0204c454
 	beq .L0204c740
 	adds r0, r5, #0
 	bl func_0204c794
-	bl func_020448e0
+	bl Sound_PlaySelect
 	b .L0204c740
 .L0204c6c2:
 	cmp r0, #0
@@ -8042,7 +8042,7 @@ func_0204c7dc: @ 0x0204c7dc
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq .L0204c7fa
-	bl func_020448e0
+	bl Sound_PlaySelect
 	adds r0, r4, #0
 	movs r1, #1
 	adds r0, #0x5c
@@ -8064,7 +8064,7 @@ func_0204c7fc: @ 0x0204c7fc
 	bl func_0204d210
 	cmp r0, #0
 	bne .L0204c82c
-	bl func_020448e0
+	bl Sound_PlaySelect
 	adds r0, r4, #0
 	bl func_0204d1c4
 	adds r0, r4, #0

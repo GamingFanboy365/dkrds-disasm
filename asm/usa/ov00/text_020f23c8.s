@@ -209,7 +209,7 @@ ov00_func_020f24c4: @ 0x020f24c4
 	ldr r0, [r4, r0]
 	add r1, sp, #0xc
 	add r2, sp, #8
-	bl func_02012f24
+	bl Sprite_GetPosition
 	ldr r0, [sp, #0xc]
 	ldr r3, ov00_data_020f25c8 @ =0x020f8e08
 	str r0, [sp, #0x24]

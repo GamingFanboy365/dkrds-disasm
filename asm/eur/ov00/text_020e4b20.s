@@ -1148,7 +1148,7 @@ ov00_func_020e5448: @ 0x020e5448
 	adds r0, r4, #0
 	blx func_02041848
 	adds r0, r4, #0
-	blx func_02041970
+	blx Fader_Update
 	ldr r1, ov00_data_020e5794 @ =0x000008e4
 	ldr r0, ov00_data_020e5798 @ =0x027e0c28
 	adds r1, r4, r1
@@ -1553,7 +1553,7 @@ ov00_data_020e57d4: @ 0x020e57d4
 	movs r0, #0xf
 	lsls r0, r0, #6
 	adds r0, r4, r0
-	bl func_02013f48
+	bl SpriteList_Cleanup
 	b .Lov00_020e5800
 .Lov00_020e57f6:
 	movs r0, #0xf
@@ -1639,7 +1639,7 @@ ov00_func_020e585c: @ 0x020e585c
 	cmp r1, #2
 	bne .Lov00_020e58a2
 	ldr r1, ov00_data_020e58e0 @ =0x000004cd
-	blx func_02041b68
+	blx Fader_SetStep
 	movs r1, #1
 	adds r0, r4, #0
 	movs r2, #0
@@ -1652,7 +1652,7 @@ ov00_func_020e585c: @ 0x020e585c
 .Lov00_020e58a2:
 	ldr r1, ov00_data_020e58e0 @ =0x000004cd
 	adds r0, r4, #0
-	blx func_02041b68
+	blx Fader_SetStep
 	movs r1, #1
 	adds r2, r1, #0
 	adds r0, r4, #0
@@ -1697,7 +1697,7 @@ ov00_func_020e58f0: @ 0x020e58f0
 	ldr r1, [r4, r1]
 	cmp r1, #3
 	beq .Lov00_020e596e
-	blx func_0204194c
+	blx Fader_IsFading
 	ldr r1, ov00_data_020e5970 @ =0x000008d4
 	ldr r2, [r4, r1]
 	cmp r2, #0
@@ -7726,7 +7726,7 @@ ov00_data_020e852c: @ 0x020e852c
 	beq .Lov00_020e883e
 	ldr r0, [sp, #8]
 	ldr r1, ov00_data_020e8924 @ =0x00000333
-	blx func_02041b68
+	blx Fader_SetStep
 	movs r0, #2
 	bl func_0203fd4c
 	cmp r0, #0
@@ -7789,7 +7789,7 @@ ov00_data_020e852c: @ 0x020e852c
 	cmp r0, #0
 	bne .Lov00_020e88ba
 	ldr r0, [sp, #8]
-	blx func_0204194c
+	blx Fader_IsFading
 	cmp r0, #0
 	beq .Lov00_020e88a2
 	b ov00_func_020e89fc
@@ -7916,7 +7916,7 @@ ov00_data_020e8938: @ 0x020e8938
 	ldr r1, ov00_data_020e8a18 @ =0x00000333
 	beq .Lov00_020e89c4
 	ldr r0, [sp, #8]
-	blx func_02041b68
+	blx Fader_SetStep
 	movs r1, #1
 	adds r2, r1, #0
 	ldr r0, [sp, #8]
@@ -7934,7 +7934,7 @@ ov00_data_020e8938: @ 0x020e8938
 	b .Lov00_020e89d6
 .Lov00_020e89c4:
 	ldr r0, [sp, #8]
-	blx func_02041b68
+	blx Fader_SetStep
 	movs r1, #1
 	ldr r0, [sp, #8]
 	movs r2, #0
@@ -7955,7 +7955,7 @@ ov00_data_020e8938: @ 0x020e8938
 	cmp r0, #0
 	bne ov00_func_020e89fc
 	ldr r0, [sp, #8]
-	blx func_0204194c
+	blx Fader_IsFading
 	cmp r0, #0
 	bne ov00_func_020e89fc
 	movs r0, #6

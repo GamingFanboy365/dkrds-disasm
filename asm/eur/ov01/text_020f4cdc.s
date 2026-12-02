@@ -1412,7 +1412,7 @@ ov01_func_020f5794: @ 0x020f5794
 	ldr r0, ov01_data_020f5a70 @ =0x027e0c28
 	adds r1, r5, r1
 	movs r2, #3
-	bl func_02018580
+	bl Input_SetHandlerPriority
 	ldr r1, ov01_data_020f5a74 @ =0x00002fff
 	ldr r0, ov01_data_020f5a78 @ =0x00000262
 	movs r2, #1
@@ -1510,7 +1510,7 @@ ov01_func_020f5794: @ 0x020f5794
 	movs r2, #2
 	ldr r0, [r0]
 	movs r3, #0
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	movs r1, #0xde
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -2156,7 +2156,7 @@ ov01_data_020f5aa0: @ 0x020f5aa0
 	ldr r0, [r6, r0]
 	add r1, sp, #0x30
 	add r2, sp, #0x34
-	bl func_02012f20
+	bl Sprite_GetPosition
 	ldr r1, [sp, #0x3c]
 	ldr r0, [sp, #0x30]
 	subs r0, r1, r0
@@ -2178,7 +2178,7 @@ ov01_data_020f5aa0: @ 0x020f5aa0
 	ldrb r0, [r5, r0]
 	cmp r0, r4
 	bne .Lov01_020f5db4
-	bl func_020448e0
+	bl Sound_PlaySelect
 	ldr r0, ov01_data_020f5ed8 @ =0x000003aa
 	strb r4, [r5, r0]
 	subs r0, #0x3a
@@ -2200,7 +2200,7 @@ ov01_data_020f5aa0: @ 0x020f5aa0
 	ldr r0, [sp, #0xc]
 	cmp r0, #0
 	beq .Lov01_020f5de4
-	bl func_020448e0
+	bl Sound_PlaySelect
 	movs r1, #0xea
 	lsls r1, r1, #2
 	ldrb r2, [r5, r1]
@@ -2584,7 +2584,7 @@ ov01_data_020f5ee0: @ 0x020f5ee0
 	ldr r0, [r6, r0]
 	add r1, sp, #0x20
 	add r2, sp, #0x24
-	bl func_02012f20
+	bl Sprite_GetPosition
 	ldr r1, [sp, #0x2c]
 	ldr r0, [sp, #0x20]
 	subs r0, r1, r0
@@ -2606,7 +2606,7 @@ ov01_data_020f5ee0: @ 0x020f5ee0
 	ldrb r0, [r5, r0]
 	cmp r0, r4
 	bne .Lov01_020f610c
-	bl func_020448e0
+	bl Sound_PlaySelect
 	movs r0, #0xeb
 	lsls r0, r0, #2
 	str r4, [r5, r0]
@@ -2629,7 +2629,7 @@ ov01_data_020f5ee0: @ 0x020f5ee0
 	ldr r0, [sp, #0xc]
 	cmp r0, #0
 	beq .Lov01_020f613c
-	bl func_020448e0
+	bl Sound_PlaySelect
 	movs r1, #0xea
 	lsls r1, r1, #2
 	ldrb r2, [r5, r1]
@@ -2944,7 +2944,7 @@ ov01_data_020f6258: @ 0x020f6258
 	ldr r0, ov01_data_020f643c @ =0x027e0c28
 	adds r1, r5, r1
 	movs r2, #0xa
-	bl func_02018580
+	bl Input_SetHandlerPriority
 	ldr r1, ov01_data_020f6440 @ =0x00002fff
 	ldr r0, ov01_data_020f6444 @ =0x00000262
 	strh r1, [r5, r0]
@@ -3145,7 +3145,7 @@ ov01_func_020f64e4: @ 0x020f64e4
 	ldr r0, ov01_data_020f657c @ =0x027e0c28
 	adds r1, r4, r1
 	movs r2, #0xb
-	bl func_02018580
+	bl Input_SetHandlerPriority
 	movs r1, #2
 	lsls r1, r1, #8
 	adds r0, r1, #0
@@ -3725,7 +3725,7 @@ ov01_func_020f6954: @ 0x020f6954
 	ldr r0, ov01_data_020f69f0 @ =0x027e0c28
 	adds r1, r4, r1
 	movs r2, #0xa
-	bl func_02018580
+	bl Input_SetHandlerPriority
 	ldr r1, ov01_data_020f69f4 @ =0x00002fff
 	ldr r0, ov01_data_020f69f8 @ =0x00000262
 	strh r1, [r4, r0]
@@ -4353,7 +4353,7 @@ ov01_func_020f6e54: @ 0x020f6e54
 	ldr r0, ov01_data_020f6f98 @ =0x027e0c28
 	adds r1, r4, r1
 	movs r2, #0xb
-	bl func_02018580
+	bl Input_SetHandlerPriority
 	movs r1, #2
 	lsls r1, r1, #8
 	adds r0, r1, #0
@@ -4981,7 +4981,7 @@ ov01_func_020f734c: @ 0x020f734c
 	ldr r0, ov01_data_020f741c @ =0x027e0c28
 	adds r1, r5, r1
 	movs r2, #0xa
-	bl func_02018580
+	bl Input_SetHandlerPriority
 	ldr r1, ov01_data_020f7420 @ =0x00002fff
 	ldr r0, ov01_data_020f7424 @ =0x00000272
 	strh r1, [r5, r0]
@@ -5697,7 +5697,7 @@ ov01_func_020f78f4: @ 0x020f78f4
 	ldr r0, ov01_data_020f79a4 @ =0x027e0c28
 	adds r1, r4, r1
 	movs r2, #0xb
-	bl func_02018580
+	bl Input_SetHandlerPriority
 	movs r2, #2
 	lsls r2, r2, #8
 	adds r0, r2, #0

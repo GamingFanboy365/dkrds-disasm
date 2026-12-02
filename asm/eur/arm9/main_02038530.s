@@ -1642,7 +1642,7 @@ func_02039180: @ 0x02039180
 	adds r2, #0x48
 	adds r2, r4, r2
 	add r3, sp, #0
-	bl func_02011fb8
+	bl ModelInstance_GetAttachPointWorld
 .L020391c4:
 	movs r0, #9
 	lsls r0, r0, #6
@@ -4754,7 +4754,7 @@ func_0203a9e4: @ 0x0203a9e4
 	adds r2, #0x48
 	adds r2, r5, r2
 	adds r3, #0xcc
-	bl func_02011fb8
+	bl ModelInstance_GetAttachPointWorld
 	movs r3, #0x9a
 	lsls r3, r3, #2
 	movs r2, #0x69
@@ -4766,7 +4766,7 @@ func_0203a9e4: @ 0x0203a9e4
 	adds r2, #0x48
 	adds r2, r5, r2
 	adds r3, #0xd8
-	bl func_02011fb8
+	bl ModelInstance_GetAttachPointWorld
 	movs r0, #0x8f
 	lsls r0, r0, #2
 	ldr r2, [r5, #0x3c]
@@ -5293,13 +5293,13 @@ func_0203add4: @ 0x0203add4
 	movs r0, #0x69
 	lsls r0, r0, #4
 	adds r0, r6, r0
-	bl func_02011f48
+	bl ModelInstance_ShowPart
 	b .L0203ae32
 .L0203ae28:
 	movs r0, #0x69
 	lsls r0, r0, #4
 	adds r0, r6, r0
-	bl func_02011f68
+	bl ModelInstance_HidePart
 .L0203ae32:
 	adds3 r4, r4, 1
 	cmp r4, #0xe

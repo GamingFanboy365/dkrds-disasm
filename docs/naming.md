@@ -61,3 +61,21 @@ pool) and brought EUR from 998 to 1051 named ARM9 functions.
 Game code (scene system, constructors, ...) is named by reading the
 disassembly; see `docs/scenes.md` for the first batch. Add lines to the
 names file with a short comment explaining the evidence.
+
+## 6. Virtual-method slots
+
+Once a class hierarchy's slot meanings are known from the code that calls
+them, every override can be named from its vtable:
+
+- **Scenes** (running-scene vtable): `Dtor`, `DeletingDtor`, `Start`,
+  `Update`, `Shutdown`, `OnVBlank`, `OnVCount`, `OnHBlank`.
+- **Cutscenes** additionally: `+0x20` `Run` (the per-frame script step,
+  called by `CutsceneScene_Update` and once by the creator) and `+0x2C`
+  `OnSkip` (called by `CutsceneScene_UpdateInput` when A/START or a touch
+  skips).
+- **Objects**: slot 0 `Init` (called by `ObjectManager_SpawnInternal`
+  after position, scale and rotation are set, before the object joins the
+  manager), slot 1 `Update`, slots 2/3 `Dtor`/`DeletingDtor`. The class's
+  vtable is the last one its constructor stores at offset 0; a slot is
+  only named when the function appears in no other vtable.
+- **Background layers**: see `BgLayer_*` in `names_arm9.txt`.

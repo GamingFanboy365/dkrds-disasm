@@ -661,7 +661,7 @@ ov07_data_02104b38: @ 0x02104b38
 	str r1, [r4, r0]
 	adds r0, r4, #0
 	movs r1, #0xcd
-	blx func_02041b68
+	blx Fader_SetStep
 	add sp, #0x20
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -3363,7 +3363,7 @@ ov07_func_02105f58: @ 0x02105f58
 	ldr r0, [r5, r0]
 	cmp r0, #0x18
 	bne .Lov07_0210603e
-	bl func_020448cc
+	bl Sound_PlayFail
 	b .Lov07_0210606a
 .Lov07_0210603e:
 	bl Sound_PlaySelect1
@@ -8458,7 +8458,7 @@ ov07_func_02108674: @ 0x02108674
 	ldr r0, [r0]
 	movs r2, #2
 	subs r3, r3, r6
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	ldr r1, ov07_data_021086f4 @ =0x000005c4
 	movs r3, #0xf6
 	str r0, [r5, r1]

@@ -2730,7 +2730,7 @@ ov03_func_020ef728: @ 0x020ef728
 	adds r5, #0xc8
 	adds r0, r5, #0
 	add r1, sp, #0x58
-	bl func_02012014
+	bl ModelInstance_Draw
 .Lov03_020ef7d2:
 	add r0, sp, #0x58
 	bl GeomBuffer_EndDL

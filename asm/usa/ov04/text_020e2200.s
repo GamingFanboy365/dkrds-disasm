@@ -865,7 +865,7 @@ CutsceneScene_Update: @ 0x020e291c
 	bl func_02014d08
 .Lov04_020e2946:
 	adds r0, r5, #0
-	blx func_020414b8
+	blx Fader_Update
 	bl func_0201b2c4
 	bl func_02018510
 	bl func_0201d010
@@ -1235,7 +1235,7 @@ CutsceneScene_UpdateInput: @ 0x020e29f4
 	b .Lov04_020e2cda
 .Lov04_020e2c3e:
 	adds r0, r4, #0
-	blx func_02041494
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov04_020e2cda
 	movs r0, #0x49
@@ -1267,7 +1267,7 @@ CutsceneScene_UpdateInput: @ 0x020e29f4
 	cmp r5, #0
 	beq .Lov04_020e2c9c
 	adds r0, r4, #0
-	blx func_02041494
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov04_020e2c98
 	bl func_0201d028
@@ -1280,7 +1280,7 @@ CutsceneScene_UpdateInput: @ 0x020e29f4
 	b .Lov04_020e2cac
 .Lov04_020e2c9c:
 	adds r0, r4, #0
-	blx func_02041494
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov04_020e2caa
 	movs r0, #1
@@ -2776,7 +2776,7 @@ CutIntro_Run: @ 0x020e3724
 	lsls r0, r0, #6
 	ldr r5, [r4, r0]
 	adds r0, r4, #0
-	blx func_02041494
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov04_020e3894
 	ldr r0, ov04_data_020e3a80 @ =0x0000049a
@@ -2895,7 +2895,7 @@ CutIntro_Run: @ 0x020e3724
 	lsls r0, r0, #6
 	ldr r5, [r4, r0]
 	adds r0, r4, #0
-	blx func_02041494
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov04_020e3986
 	ldr r0, ov04_data_020e3a80 @ =0x0000049a
@@ -3013,7 +3013,7 @@ CutIntro_Run: @ 0x020e3724
 	lsls r0, r0, #6
 	ldr r5, [r4, r0]
 	adds r0, r4, #0
-	blx func_02041494
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov04_020e3aac
 	ldr r0, ov04_data_020e3a80 @ =0x0000049a
@@ -3145,7 +3145,7 @@ ov04_data_020e3aa0: @ 0x020e3aa0
 	lsls r0, r0, #6
 	ldr r5, [r4, r0]
 	adds r0, r4, #0
-	blx func_02041494
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov04_020e3b82
 	ldr r0, ov04_data_020e3bec @ =0x0000049a

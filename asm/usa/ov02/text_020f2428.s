@@ -2982,7 +2982,7 @@ ov02_func_020f3b38: @ 0x020f3b38
 	ldr r0, [r0]
 	movs r2, #2
 	movs r3, #1
-	bl func_02014394
+	bl SpriteList_AddNumber
 	ldr r1, ov02_data_020f3c30 @ =0x0000144c
 	movs r3, #0x12
 	str r0, [r5, r1]
@@ -3881,7 +3881,7 @@ ov02_func_020f41cc: @ 0x020f41cc
 	bl ov02_func_020f6270
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov02_020f426e:
-	bl func_020440b4
+	bl Sound_PlayFail
 	pop {r3, r4, r5, r6, r7, pc}
 ov02_data_020f4274: @ 0x020f4274
 	.word 0x00000dcc
@@ -4072,7 +4072,7 @@ ov02_func_020f42a0: @ 0x020f42a0
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
 	bl TrackEditorScene_SetState
-	bl func_020440b4
+	bl Sound_PlayFail
 	movs r1, #2
 	ldr r0, ov02_data_020f4410 @ =0x00000564
 	lsls r1, r1, #0xa
@@ -4080,7 +4080,7 @@ ov02_func_020f42a0: @ 0x020f42a0
 	str r1, [r5, r0]
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov02_020f43da:
-	bl func_020440b4
+	bl Sound_PlayFail
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -4123,7 +4123,7 @@ ov02_func_020f4414: @ 0x020f4414
 	bl TrackEditorScene_SetState
 	pop {r4, pc}
 .Lov02_020f4430:
-	bl func_020440b4
+	bl Sound_PlayFail
 	ldr r1, ov02_data_020f444c @ =0x00001481
 	ldrb r0, [r4, r1]
 	cmp r0, #0
@@ -4416,7 +4416,7 @@ ov02_func_020f4628: @ 0x020f4628
 	ldrsh r1, [r4, r1]
 	cmp r1, #0
 	ble .Lov02_020f463e
-	blx func_02041494
+	blx Fader_IsFading
 	cmp r0, #0
 	beq .Lov02_020f4654
 .Lov02_020f463e:
@@ -4436,7 +4436,7 @@ ov02_func_020f4628: @ 0x020f4628
 	cmp r0, #0
 	bne .Lov02_020f46ce
 	adds r0, r4, #0
-	blx func_02041494
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov02_020f46fa
 	movs r3, #0
@@ -5016,7 +5016,7 @@ ov02_func_020f4a50: @ 0x020f4a50
 	ldr r0, ov02_data_020f4bf4 @ =0x027e0c48
 	adds r1, r5, r1
 	movs r2, #7
-	bl func_02018274
+	bl Input_SetHandlerPriority
 	movs r0, #0x52
 	movs r1, #0
 	lsls r0, r0, #6
@@ -5106,21 +5106,21 @@ ov02_func_020f4a50: @ 0x020f4a50
 	adds r3, r5, r1
 	ldm r3!, {r1, r2}
 	bl TrackEditorScene_SetState
-	bl func_020440b4
+	bl Sound_PlayFail
 	b .Lov02_020f4bc6
 .Lov02_020f4bb8:
 	ldr r3, ov02_data_020f4c00 @ =0x0210050c
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
 	bl TrackEditorScene_SetState
-	bl func_020440c8
+	bl Sound_PlaySelect
 .Lov02_020f4bc6:
 	movs r1, #0xf1
 	lsls r1, r1, #2
 	ldr r0, ov02_data_020f4bf4 @ =0x027e0c48
 	adds r1, r5, r1
 	movs r2, #3
-	bl func_02018274
+	bl Input_SetHandlerPriority
 .Lov02_020f4bd4:
 	add sp, #0x4c
 	pop {r3, r4, r5, r6, pc}
@@ -5247,7 +5247,7 @@ ov02_func_020f4c04: @ 0x020f4c04
 	movs r4, #0
 .Lov02_020f4ccc:
 	adds r0, r5, #0
-	blx func_02041494
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov02_020f4d16
 	cmp r4, #0
@@ -5321,7 +5321,7 @@ ov02_func_020f4d38: @ 0x020f4d38
 .Lov02_020f4d56:
 	adds r0, r4, #0
 	movs r1, #0xcd
-	blx func_020416b0
+	blx Fader_SetStep
 	movs r1, #1
 	adds r0, r4, #0
 	adds r2, r5, #0
@@ -5357,7 +5357,7 @@ ov02_func_020f4d38: @ 0x020f4d38
 	adds3 r1, r1, 1
 	str r1, [r4, r0]
 	adds r0, r4, #0
-	blx func_02041494
+	blx Fader_IsFading
 	cmp r0, #0
 	beq .Lov02_020f4dbe
 	ldr r0, ov02_data_020f4f3c @ =0x00000dd8
@@ -5606,7 +5606,7 @@ ov02_func_020f4f7c: @ 0x020f4f7c
 	ldr r1, [sp, #8]
 	ldr r0, [r0]
 	ldr r2, ov02_data_020f4fbc @ =0x000010ef
-	bl func_02014184
+	bl SpriteList_AddFromData
 	movs r1, #1
 	lsls r1, r1, #0x16
 	adds r5, r0, #0
@@ -6597,7 +6597,7 @@ ov02_func_020f57a8: @ 0x020f57a8
 	ldrb r1, [r5, r1]
 	cmp r1, #0
 	beq .Lov02_020f5864
-	blx func_0204158c
+	blx Fader_Reset
 	adds r0, r5, #0
 	movs r1, #0
 	bl ov02_func_020f3c38
@@ -7114,7 +7114,7 @@ ov02_func_020f5bb4: @ 0x020f5bb4
 	lsls r1, r1, #4
 	movs r2, #0
 	bl ov02_func_020f4618
-	bl func_020440b4
+	bl Sound_PlayFail
 .Lov02_020f5bd8:
 	ldr r0, ov02_data_020f5be0 @ =0x00000dd4
 	movs r1, #0

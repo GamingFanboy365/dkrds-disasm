@@ -331,7 +331,7 @@ ov07_func_0210897c: @ 0x0210897c
 	ldr r0, ov07_data_021089a4 @ =0x027e0bb4
 	ldr r2, ov07_data_021089a8 @ =0x0000061e
 	ldr r0, [r0]
-	bl func_02014180
+	bl SpriteList_AddFromData
 	movs r1, #1
 	lsls r1, r1, #0x16
 	adds r4, r0, #0
@@ -1524,7 +1524,7 @@ ov07_data_0210922c: @ 0x0210922c
 	ldr r0, [r0]
 	adds r2, r7, #0
 	subs r3, r3, r6
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	ldr r1, ov07_data_021095d0 @ =0x000005c4
 	movs r3, #0xf6
 	str r0, [r4, r1]
@@ -1806,7 +1806,7 @@ ov07_data_0210922c: @ 0x0210922c
 	bl ov07_func_021088a4
 	b .Lov07_02109588
 .Lov07_02109574:
-	bl func_020448cc
+	bl Sound_PlayFail
 	b .Lov07_02109588
 .Lov07_0210957a:
 	bl Sound_PlayButton3
@@ -2089,9 +2089,9 @@ ov07_func_02109780: @ 0x02109780
 	bl func_02056ee4
 .Lov07_021097a4:
 	adds r0, r4, #0
-	blx func_02041970
+	blx Fader_Update
 	adds r0, r4, #0
-	blx func_0204194c
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov07_021097c2
 	bl func_02040d08
@@ -3619,7 +3619,7 @@ ov07_func_0210a3ac: @ 0x0210a3ac
 	ldr r1, [sp, #8]
 	ldr r0, [r0]
 	ldr r2, ov07_data_0210a3f0 @ =0x0000061e
-	bl func_02014180
+	bl SpriteList_AddFromData
 	movs r1, #1
 	lsls r1, r1, #0x16
 	adds r4, r0, #0
@@ -4502,7 +4502,7 @@ ov07_data_0210a8c0: @ 0x0210a8c0
 	ldr r0, [r0]
 	movs r2, #2
 	subs r3, r3, r6
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	ldr r1, ov07_data_0210ac18 @ =0x000005c4
 	movs r3, #0xf6
 	str r0, [r4, r1]
@@ -4767,7 +4767,7 @@ ov07_data_0210ac24: @ 0x0210ac24
 	bl ov07_func_021088a4
 	b .Lov07_0210ad02
 .Lov07_0210acfe:
-	bl func_020448cc
+	bl Sound_PlayFail
 .Lov07_0210ad02:
 	ldr r0, ov07_data_0210ad18 @ =0x000005a8
 	ldr r0, [r4, r0]
@@ -4884,9 +4884,9 @@ ov07_func_0210adc4: @ 0x0210adc4
 	blx Fader_FadeOutSub
 .Lov07_0210adde:
 	adds r0, r4, #0
-	blx func_02041970
+	blx Fader_Update
 	adds r0, r4, #0
-	blx func_0204194c
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov07_0210adfc
 	bl func_02040d08
@@ -5247,7 +5247,7 @@ ov07_func_0210afc0: @ 0x0210afc0
 	beq .Lov07_0210b0c6
 	movs r0, #1
 	str r0, [sp, #8]
-	bl func_020448e0
+	bl Sound_PlaySelect
 .Lov07_0210b0c6:
 	movs r0, #0x20
 	str r0, [sp]
@@ -5919,7 +5919,7 @@ ov07_func_0210b4a0: @ 0x0210b4a0
 	ldr r0, ov07_data_0210b708 @ =0x027e0bb4
 	movs r2, #2
 	ldr r0, [r0]
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	adds r1, r5, #0
 	adds r1, #0x94
 	ldr r2, [r1]
@@ -6006,7 +6006,7 @@ ov07_func_0210b4a0: @ 0x0210b4a0
 	ldr r1, [sp, #0xc]
 	ldr r2, ov07_data_0210b710 @ =0x0000061e
 	ldr r3, [r3]
-	bl func_02014180
+	bl SpriteList_AddFromData
 	adds r1, r5, #0
 	adds r1, #0x98
 	str r0, [r1]

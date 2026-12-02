@@ -7219,7 +7219,7 @@ func_0200f4c8: @ 0x0200f4c8
 	ldr r4, [sp, #0x34]
 	bl GeomBuffer_BeginDL
 	adds r0, r5, #0
-	bl func_02011ed4
+	bl ModelInstance_IsSkinned
 	cmp r0, #0
 	beq .L0200f4fc
 	add r0, sp, #8
@@ -7254,7 +7254,7 @@ func_0200f4c8: @ 0x0200f4c8
 	bl func_01ffc83c
 	adds r0, r5, #0
 	add r1, sp, #8
-	bl func_02012014
+	bl ModelInstance_Draw
 	movs r0, #0
 	ldrsh r0, [r4, r0]
 	add r1, sp, #8

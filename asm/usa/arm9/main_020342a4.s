@@ -1945,7 +1945,7 @@ func_02035194: @ 0x02035194
 	lsls r0, r0, #4
 	adds r0, r5, r0
 	adds r2, r6, #0
-	bl func_02011fa4
+	bl ModelInstance_GetAttachPoint
 	adds r0, r5, #0
 	ldr r1, [r0]
 	adds r1, #0xa0

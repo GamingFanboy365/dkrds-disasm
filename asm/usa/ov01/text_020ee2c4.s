@@ -7419,7 +7419,7 @@ ov01_func_020f1ccc: @ 0x020f1ccc
 	adds r3, r6, #0
 	blx func_01ffdb14
 	adds r0, r5, #0
-	bl func_02011ed4
+	bl ModelInstance_IsSkinned
 	cmp r0, #0
 	beq .Lov01_020f1d3e
 	add r0, sp, #0x3c
@@ -7454,7 +7454,7 @@ ov01_func_020f1ccc: @ 0x020f1ccc
 	bl func_01ffc83c
 	adds r0, r5, #0
 	add r1, sp, #0x3c
-	bl func_02012014
+	bl ModelInstance_Draw
 	movs r0, #0
 	ldrsh r0, [r4, r0]
 	add r1, sp, #0x3c
@@ -7630,7 +7630,7 @@ ov01_func_020f1e78: @ 0x020f1e78
 	ldr r0, ov01_data_020f1f44 @ =0x027e0c48
 	adds r1, r5, r1
 	movs r2, #0xa
-	bl func_02018274
+	bl Input_SetHandlerPriority
 	ldr r1, ov01_data_020f1f48 @ =0x00002fff
 	ldr r0, ov01_data_020f1f4c @ =0x00000262
 	strh r1, [r5, r0]
@@ -8031,7 +8031,7 @@ ov01_func_020f2178: @ 0x020f2178
 	ldr r0, ov01_data_020f2224 @ =0x027e0c48
 	adds r1, r5, r1
 	movs r2, #0xb
-	bl func_02018274
+	bl Input_SetHandlerPriority
 	movs r1, #2
 	lsls r1, r1, #8
 	adds r0, r1, #0

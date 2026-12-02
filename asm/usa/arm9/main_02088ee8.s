@@ -7375,7 +7375,7 @@ data_02093a9c: @ 0x02093a9c
 	.word Sprite_Dtor, Sprite_DeletingDtor, func_02013ec4, Sprite_SetPosition
 	.word Sprite_Remove, 0x00000000, 0x00000000
 data_02093ab8: @ 0x02093ab8
-	.word func_02014f34, func_02014f7c, func_020152c8, func_02014ff8
+	.word TextSprite_Dtor, TextSprite_DeletingDtor, func_020152c8, func_02014ff8
 	.word Sprite_Remove, func_020150b8, func_02015294, func_020152e0
 	.word func_0201532c, 0x00000000, 0x00000000
 data_02093ae4: @ 0x02093ae4

@@ -776,7 +776,7 @@ ov02_data_020fa83c: @ 0x020fa83c
 	ldr r0, [r0]
 	adds r1, r4, #0
 	movs r3, #0x98
-	bl func_02014184
+	bl SpriteList_AddFromData
 	movs r1, #1
 	lsls r1, r1, #0x16
 	str r0, [r5, #0x60]
@@ -1247,7 +1247,7 @@ ov02_func_020fac28: @ 0x020fac28
 	ldr r0, [r0]
 	adds r1, r4, #0
 	movs r3, #0x98
-	bl func_02014184
+	bl SpriteList_AddFromData
 	movs r1, #1
 	lsls r1, r1, #0x16
 	str r0, [r5, #0x60]
@@ -1540,7 +1540,7 @@ ov02_data_020fafc8: @ 0x020fafc8
 	ldr r0, [r0]
 	adds r1, r4, #0
 	movs r3, #0x98
-	bl func_02014184
+	bl SpriteList_AddFromData
 	movs r1, #1
 	lsls r1, r1, #0x16
 	str r0, [r5, #0x60]
@@ -1826,7 +1826,7 @@ ov02_data_020fafc8: @ 0x020fafc8
 	ldr r0, [r0]
 	adds r1, r4, #0
 	movs r3, #0x98
-	bl func_02014184
+	bl SpriteList_AddFromData
 	movs r1, #1
 	lsls r1, r1, #0x16
 	str r0, [r5, #0x60]
@@ -2107,7 +2107,7 @@ ov02_data_020fb3ac: @ 0x020fb3ac
 	ldr r0, [r0]
 	adds r1, r4, #0
 	movs r3, #0x98
-	bl func_02014184
+	bl SpriteList_AddFromData
 	movs r1, #1
 	lsls r1, r1, #0x16
 	str r0, [r5, #0x60]
@@ -2423,7 +2423,7 @@ ov02_data_020fb75c: @ 0x020fb75c
 	ldr r0, [r0]
 	adds r1, r4, #0
 	movs r3, #0x98
-	bl func_02014184
+	bl SpriteList_AddFromData
 	movs r1, #1
 	lsls r1, r1, #0x16
 	str r0, [r5, #0x60]
@@ -3098,7 +3098,7 @@ ov02_data_020fbb0c: @ 0x020fbb0c
 	ldr r0, [r0]
 	adds r1, r4, #0
 	movs r3, #0x98
-	bl func_02014184
+	bl SpriteList_AddFromData
 	movs r1, #1
 	lsls r1, r1, #0x16
 	str r0, [r5, #0x60]
@@ -6556,7 +6556,7 @@ ov02_func_020fd64c: @ 0x020fd64c
 	add sp, #8
 	pop {r4, r5, r6, pc}
 .Lov02_020fd7ee:
-	bl func_020440b4
+	bl Sound_PlayFail
 	add sp, #8
 	pop {r4, r5, r6, pc}
 .Lov02_020fd7f6:
@@ -7945,7 +7945,7 @@ Obj12F_Init: @ 0x020fe268
 	bl ov02_func_020fe4d8
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011dfc
+	bl ModelInstance_GetAnimTextureCount
 	cmp r0, #0
 	ble .Lov02_020fe2a0
 	adds r0, r4, #0
@@ -8056,7 +8056,7 @@ Obj12F_Update: @ 0x020fe2a4
 	bl func_02011f30
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011dfc
+	bl ModelInstance_GetAnimTextureCount
 	cmp r0, #0
 	ble .Lov02_020fe3d8
 	movs r0, #0x7a

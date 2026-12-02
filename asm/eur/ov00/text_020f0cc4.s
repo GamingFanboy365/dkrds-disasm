@@ -3496,7 +3496,7 @@ ov00_func_020f2620: @ 0x020f2620
 	ldr r0, [r0]
 	ldr r1, [r5]
 	adds r3, r6, #0
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	movs r1, #0x80
 	movs r2, #0x73
 	str r0, [r4, #0x18]
@@ -3714,7 +3714,7 @@ ov00_func_020f2620: @ 0x020f2620
 	blx Fader_FadeOutSub
 .Lov00_020f294e:
 	adds r0, r7, #0
-	blx func_0204194c
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov00_020f2a52
 	ldr r0, [r4, #0xc]
@@ -3756,7 +3756,7 @@ ov00_func_020f2620: @ 0x020f2620
 	blx Fader_FadeInSub
 .Lov00_020f29a2:
 	adds r0, r7, #0
-	blx func_0204194c
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov00_020f2a52
 	bl Net_IsConnected
@@ -5090,7 +5090,7 @@ BalloonChallengeScene_Update: @ 0x020f345c
 	adds r0, r4, #0
 	blx func_02041848
 	adds r0, r4, #0
-	blx func_02041970
+	blx Fader_Update
 	movs r0, #0
 	adds r1, r0, #0
 	bl Touch_Update
@@ -5301,7 +5301,7 @@ BalloonChallengeScene_Update: @ 0x020f345c
 	ldr r0, ov00_data_020f36d8 @ =0x000005c8
 	beq .Lov00_020f3678
 	adds r0, r4, r0
-	bl func_02013f48
+	bl SpriteList_Cleanup
 	b .Lov00_020f367e
 .Lov00_020f3678:
 	adds r0, r4, r0
@@ -5525,7 +5525,7 @@ ov00_func_020f37d8: @ 0x020f37d8
 	str r0, [r2]
 .Lov00_020f3824:
 	adds r0, r4, #0
-	blx func_0204194c
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov00_020f3838
 	ldr r3, ov00_data_020f3848 @ =0x020fb574
@@ -6224,7 +6224,7 @@ ov00_func_020f3c48: @ 0x020f3c48
 	cmp r0, #0
 	beq .Lov00_020f3e7a
 	adds r0, r5, #0
-	blx func_0204194c
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov00_020f3e7a
 	ldr r0, ov00_data_020f3e98 @ =0x020d355c
@@ -7456,7 +7456,7 @@ ov00_func_020f4674: @ 0x020f4674
 .Lov00_020f4764:
 	ldr r1, ov00_data_020f4a68 @ =0x0000019a
 	adds r0, r5, #0
-	blx func_02041b68
+	blx Fader_SetStep
 	movs r1, #0
 	adds r0, r5, #0
 	subs r2, r1, #6
@@ -7653,7 +7653,7 @@ ov00_func_020f4674: @ 0x020f4674
 	adds r1, #2
 	movs r2, #2
 	adds r3, #0x98
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	str r0, [r4, #0x18]
 	ldr r0, [sp, #0x10]
 	ldr r2, ov00_data_020f4aa4 @ =0x020fb5e8
@@ -7700,7 +7700,7 @@ ov00_func_020f4674: @ 0x020f4674
 	ldr r0, [r0]
 	adds r1, #2
 	subs r3, #0x3e
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	str r0, [r4, #0x20]
 .Lov00_020f4964:
 	ldr r0, [r4, #0x10]

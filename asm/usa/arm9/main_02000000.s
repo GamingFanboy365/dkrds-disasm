@@ -1411,7 +1411,7 @@ func_02001600: @ 0x02001600
 	movs r2, #2
 	ldr r0, [r0]
 	movs r3, #0x10
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	ldr r1, data_02001718 @ =0x00004918
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]

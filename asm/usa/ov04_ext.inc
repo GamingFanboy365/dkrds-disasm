@@ -45,9 +45,9 @@
 	.thumb_set ObjectManager_DeleteAll, 0x0200ef59
 	.set Math_Clamp, 0x0200fec4
 	.type Math_Clamp, %function
-	.thumb_set func_02011dfc, 0x02011dfd
+	.thumb_set ModelInstance_GetAnimTextureCount, 0x02011dfd
 	.thumb_set func_02011e14, 0x02011e15
-	.thumb_set func_02012f24, 0x02012f25
+	.thumb_set Sprite_GetPosition, 0x02012f25
 	.thumb_set Sprite_SetFlags, 0x02012f35
 	.thumb_set Sprite_ClearFlags, 0x02012f69
 	.thumb_set SpriteList_Init, 0x02013ee1
@@ -56,7 +56,7 @@
 	.thumb_set SpriteList_RemoveAll, 0x02013f8d
 	.thumb_set func_02013fb4, 0x02013fb5
 	.thumb_set SpriteList_AddAt, 0x02014239
-	.thumb_set func_020143b8, 0x020143b9
+	.thumb_set SpriteList_AddTextAt, 0x020143b9
 	.thumb_set func_0201495c, 0x0201495d
 	.thumb_set func_02014970, 0x02014971
 	.thumb_set func_02014abc, 0x02014abd
@@ -142,10 +142,10 @@
 	.thumb_set SceneBase_Shutdown, 0x0204131d
 	.set SceneBase_OnVCount, 0x02041320
 	.type SceneBase_OnVCount, %function
-	.set func_02041494, 0x02041494
-	.type func_02041494, %function
-	.set func_020414b8, 0x020414b8
-	.type func_020414b8, %function
+	.set Fader_IsFading, 0x02041494
+	.type Fader_IsFading, %function
+	.set Fader_Update, 0x020414b8
+	.type Fader_Update, %function
 	.set Fader_SetBrightness, 0x020415bc
 	.type Fader_SetBrightness, %function
 	.set Fader_FadeInSub, 0x020416b8

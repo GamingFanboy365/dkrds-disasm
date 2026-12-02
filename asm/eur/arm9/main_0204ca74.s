@@ -310,7 +310,7 @@ func_0204cc20: @ 0x0204cc20
 	ldr r0, [r0]
 	adds r1, r5, #0
 	movs r3, #0x7f
-	bl func_02014180
+	bl SpriteList_AddFromData
 	adds r1, r4, #0
 	adds r1, #0xb4
 	str r0, [r1]
@@ -348,7 +348,7 @@ func_0204cc20: @ 0x0204cc20
 	ldr r0, [r0]
 	ldr r2, data_0204cf94 @ =0x0000061e
 	movs r3, #0x7f
-	bl func_02014180
+	bl SpriteList_AddFromData
 	adds r1, r4, #0
 	adds r1, #0xb4
 	str r0, [r1]
@@ -384,7 +384,7 @@ func_0204cc20: @ 0x0204cc20
 	ldr r1, [r1]
 	ldr r2, data_0204cf98 @ =0x000010ef
 	movs r3, #0x7f
-	bl func_02014180
+	bl SpriteList_AddFromData
 	adds r1, r4, #0
 	adds r1, #0xb4
 	str r0, [r1]
@@ -2361,7 +2361,7 @@ func_0204db8c: @ 0x0204db8c
 	bl Sound_PlaySelect1
 	b .L0204dcd2
 .L0204dc98:
-	bl func_020448cc
+	bl Sound_PlayFail
 	b .L0204dcd2
 .L0204dc9e:
 	movs r1, #0
@@ -3248,7 +3248,7 @@ func_0204e33c: @ 0x0204e33c
 	ldr r0, [r5]
 	movs r2, #2
 	movs r3, #0x80
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	str r0, [r5, #0xc]
 	movs r0, #0xa7
 	str r0, [sp]
@@ -3272,7 +3272,7 @@ func_0204e33c: @ 0x0204e33c
 	ldr r0, [r5]
 	movs r2, #2
 	movs r3, #0x87
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	ldr r1, data_0204e5c4 @ =0x0208e948
 	str r0, [r5, #0x14]
 	ldrh r2, [r1]
@@ -3696,7 +3696,7 @@ func_0204e6b4: @ 0x0204e6b4
 	ldr r0, [r4]
 	movs r2, #2
 	movs r3, #0x87
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	str r0, [r4, #0x14]
 	add sp, #0x14
 	pop {r3, r4, pc}
@@ -4043,7 +4043,7 @@ func_0204e910: @ 0x0204e910
 	ldr r0, data_0204eb04 @ =0x027e0bb4
 	ldr r3, [r5, #4]
 	ldr r0, [r0]
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	ldr r1, [r0]
 	adds r5, r0, #0
 	ldr r1, [r1, #0x1c]
@@ -4117,7 +4117,7 @@ func_0204e910: @ 0x0204e910
 	ldr r3, [r4, #4]
 	ldr r0, [r0]
 	movs r2, #2
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	ldr r1, [r0]
 	adds r4, r0, #0
 	ldr r1, [r1, #0x1c]
@@ -4202,7 +4202,7 @@ func_0204e910: @ 0x0204e910
 	ldr r0, data_0204eb04 @ =0x027e0bb4
 	ldr r3, [r3, r6]
 	ldr r0, [r0]
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	adds r4, r0, #0
 	ldr r0, data_0204eb04 @ =0x027e0bb4
 	adds r1, r4, #0
@@ -4307,7 +4307,7 @@ func_0204eb0c: @ 0x0204eb0c
 	ldr r0, [r0]
 	ldr r2, [r5, r2]
 	add r1, sp, #8
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	movs r1, #0x59
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -4612,11 +4612,11 @@ func_0204ed88: @ 0x0204ed88
 	add sp, #0x3c
 	pop {r3, r4, pc}
 .L0204edca:
-	bl func_020448cc
+	bl Sound_PlayFail
 	add sp, #0x3c
 	pop {r3, r4, pc}
 .L0204edd2:
-	bl func_020448cc
+	bl Sound_PlayFail
 	add sp, #0x3c
 	pop {r3, r4, pc}
 	.byte 0x00, 0x00
@@ -4629,7 +4629,7 @@ func_0204eddc: @ 0x0204eddc
 	ldrh r1, [r0, r1]
 	cmp r1, #0
 	bne .L0204edee
-	bl func_020448cc
+	bl Sound_PlayFail
 	pop {r3, pc}
 .L0204edee:
 	movs r1, #0x20
@@ -4684,11 +4684,11 @@ func_0204ee34: @ 0x0204ee34
 	ldrh r1, [r0, r1]
 	cmp r1, #0
 	bne .L0204ee46
-	bl func_020448cc
+	bl Sound_PlayFail
 	pop {r3, pc}
 .L0204ee46:
 	bl func_0204ee50
-	bl func_020448e0
+	bl Sound_PlaySelect
 	pop {r3, pc}
 
 	thumb_func_start func_0204ee50
@@ -4747,7 +4747,7 @@ func_0204ee74: @ 0x0204ee74
 	add sp, #0x3c
 	pop {r4, r5, pc}
 .L0204eeb6:
-	bl func_020448cc
+	bl Sound_PlayFail
 	add sp, #0x3c
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
@@ -4861,9 +4861,9 @@ func_0204eec0: @ 0x0204eec0
 	bl func_0204ebb0
 .L0204efa4:
 	adds r0, r4, #0
-	blx func_02041970
+	blx Fader_Update
 	adds r0, r4, #0
-	blx func_0204194c
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .L0204efbe
 	ldr r3, data_0204efd8 @ =0x0209b7e0
@@ -5320,7 +5320,7 @@ func_0204f2bc: @ 0x0204f2bc
 	bl func_0204ebb0
 .L0204f2ee:
 	adds r0, r4, #0
-	blx func_02041970
+	blx Fader_Update
 .L0204f2f4:
 	ldr r0, data_0204f3c8 @ =0x0000019b
 	movs r1, #1
@@ -5330,7 +5330,7 @@ func_0204f2bc: @ 0x0204f2bc
 	cmp r0, #0
 	bne .L0204f30c
 	adds r0, r4, #0
-	blx func_0204194c
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .L0204f3c0
 .L0204f30c:
@@ -7210,7 +7210,7 @@ func_02050038: @ 0x02050038
 .L020500bc:
 	adds r4, #0x7c
 	adds r0, r4, #0
-	bl func_02013f48
+	bl SpriteList_Cleanup
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_020500c8: @ 0x020500c8
@@ -7970,7 +7970,7 @@ func_02050634: @ 0x02050634
 	bl func_02050150
 	adds r4, #0x7c
 	adds r0, r4, #0
-	bl func_02013f48
+	bl SpriteList_Cleanup
 	pop {r4, pc}
 
 	thumb_func_start func_0205067c
@@ -8093,7 +8093,7 @@ func_0205072c: @ 0x0205072c
 	ldr r0, [sp, #0xc]
 	movs r2, #2
 	movs r3, #0xa
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	adds r1, r7, #0
 	adds r1, #0xc8
 	str r0, [r1]
@@ -8122,7 +8122,7 @@ func_0205072c: @ 0x0205072c
 	add r1, sp, #0x10
 	movs r2, #2
 	movs r3, #0xaa
-	bl func_02014410
+	bl SpriteList_AddTextAsciiAt
 	adds r1, r5, #0
 	adds r1, #0xf0
 	str r0, [r1]
@@ -8143,7 +8143,7 @@ func_0205072c: @ 0x0205072c
 	add r1, sp, #0x10
 	movs r2, #2
 	movs r3, #0xaa
-	bl func_02014410
+	bl SpriteList_AddTextAsciiAt
 	adds r1, r5, #0
 	adds r1, #0xf4
 	str r0, [r1]
@@ -8164,7 +8164,7 @@ func_0205072c: @ 0x0205072c
 	add r1, sp, #0x10
 	movs r2, #2
 	movs r3, #0xaa
-	bl func_02014410
+	bl SpriteList_AddTextAsciiAt
 	adds r1, r5, #0
 	adds r1, #0xf8
 	str r0, [r1]
@@ -8185,7 +8185,7 @@ func_0205072c: @ 0x0205072c
 	add r1, sp, #0x10
 	movs r2, #2
 	movs r3, #0xaa
-	bl func_02014410
+	bl SpriteList_AddTextAsciiAt
 	adds r1, r5, #0
 	adds r1, #0xfc
 	str r0, [r1]
@@ -8206,7 +8206,7 @@ func_0205072c: @ 0x0205072c
 	add r1, sp, #0x10
 	movs r2, #2
 	movs r3, #0xaa
-	bl func_02014410
+	bl SpriteList_AddTextAsciiAt
 	movs r1, #1
 	lsls r1, r1, #8
 	str r0, [r5, r1]
@@ -8227,7 +8227,7 @@ func_0205072c: @ 0x0205072c
 	add r1, sp, #0x10
 	movs r2, #2
 	movs r3, #0xaa
-	bl func_02014410
+	bl SpriteList_AddTextAsciiAt
 	movs r1, #0x41
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -8250,7 +8250,7 @@ func_0205072c: @ 0x0205072c
 	adds r1, #2
 	movs r2, #2
 	movs r3, #0xaa
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	movs r1, #0x42
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -8273,7 +8273,7 @@ func_0205072c: @ 0x0205072c
 	adds r1, #2
 	movs r2, #2
 	movs r3, #0xaa
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	movs r1, #0x43
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -8295,7 +8295,7 @@ func_0205072c: @ 0x0205072c
 	adds r0, #0x7c
 	movs r2, #2
 	movs r3, #0xaa
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	movs r1, #0x11
 	lsls r1, r1, #4
 	str r0, [r5, r1]
@@ -8323,7 +8323,7 @@ func_0205072c: @ 0x0205072c
 	adds r0, #0x7c
 	movs r2, #2
 	movs r3, #0xaa
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	movs r1, #0x45
 	lsls r1, r1, #2
 	str r0, [r5, r1]

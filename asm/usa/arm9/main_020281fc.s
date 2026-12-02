@@ -3414,7 +3414,7 @@ func_02029b4c: @ 0x02029b4c
 	movs r1, #7
 	adds r2, r5, r2
 	adds r3, #0xcc
-	bl func_02011fc4
+	bl ModelInstance_GetAttachPointWorld
 	movs r3, #0x25
 	movs r2, #0x69
 	lsls r3, r3, #4
@@ -3425,7 +3425,7 @@ func_02029b4c: @ 0x02029b4c
 	movs r1, #6
 	adds r2, r5, r2
 	adds r3, #0xd8
-	bl func_02011fc4
+	bl ModelInstance_GetAttachPointWorld
 	movs r0, #0x25
 	lsls r0, r0, #4
 	ldr r2, [r5, #0x3c]
@@ -3744,7 +3744,7 @@ func_02029d9c: @ 0x02029d9c
 	lsls r0, r0, #4
 	adds r0, r5, r0
 	add r1, sp, #0xc
-	bl func_02012014
+	bl ModelInstance_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0xc
@@ -3791,7 +3791,7 @@ func_02029d9c: @ 0x02029d9c
 	ldr r0, data_02029f30 @ =0x000006b4
 	add r1, sp, #0xc
 	adds r0, r5, r0
-	bl func_02012014
+	bl ModelInstance_Draw
 	movs r0, #0x1f
 	lsls r0, r0, #6
 	ldrsh r0, [r5, r0]
@@ -3933,7 +3933,7 @@ func_02029f90: @ 0x02029f90
 	adds r0, r5, r0
 	adds r2, r5, r2
 	add r3, sp, #0x48
-	bl func_02011fc4
+	bl ModelInstance_GetAttachPointWorld
 	ldr r0, [r4, #4]
 	ldr r1, data_0202a0a0 @ =0x00000644
 	str r0, [sp, #0x40]

@@ -39,9 +39,9 @@ ov02_data_020e223c: @ 0x020e223c
 ov02_func_020e2240: @ 0x020e2240
 	push {r4, lr}
 	adds r4, r0, #0
-	blx func_020414b8
+	blx Fader_Update
 	adds r0, r4, #0
-	blx func_02041494
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov02_020e228e
 	movs r0, #1
@@ -4114,7 +4114,7 @@ ov02_func_020e4048: @ 0x020e4048
 	ldr r1, [r5, r1]
 	cmp r1, r2
 	bne .Lov02_020e4308
-	bl func_020440c8
+	bl Sound_PlaySelect
 	ldr r0, ov02_data_020e4380 @ =0x020d14bc
 	bl func_0203f8d0
 	ldr r1, ov02_data_020e4384 @ =0x0000ffff
@@ -4172,7 +4172,7 @@ ov02_func_020e4048: @ 0x020e4048
 	ldr r1, [r5, r1]
 	cmp r1, r2
 	bne .Lov02_020e434c
-	bl func_020440b4
+	bl Sound_PlayFail
 	movs r6, #1
 	b .Lov02_020e44aa
 .Lov02_020e434c:
@@ -4274,7 +4274,7 @@ ov02_data_020e4398: @ 0x020e4398
 	ldr r1, [r5, r1]
 	cmp r1, r2
 	bne .Lov02_020e4460
-	bl func_020440c8
+	bl Sound_PlaySelect
 	movs r0, #0x57
 	lsls r0, r0, #4
 	ldr r1, [r5, r0]
@@ -4344,7 +4344,7 @@ ov02_data_020e4398: @ 0x020e4398
 	ldr r1, [r5, r1]
 	cmp r1, r2
 	bne .Lov02_020e44a2
-	bl func_020440b4
+	bl Sound_PlayFail
 	movs r6, #1
 	b .Lov02_020e44aa
 .Lov02_020e44a2:
@@ -7795,7 +7795,7 @@ ov02_func_020e5cdc: @ 0x020e5cdc
 	ldr r0, ov02_data_020e60ac @ =0x027e0bb0
 	ldr r2, ov02_data_020e60b0 @ =0x0000061e
 	ldr r0, [r0]
-	bl func_02014184
+	bl SpriteList_AddFromData
 	adds r1, r7, #0
 	adds r1, #0xa8
 	str r0, [r1]
@@ -7877,7 +7877,7 @@ ov02_func_020e5cdc: @ 0x020e5cdc
 	ldr r0, ov02_data_020e60ac @ =0x027e0bb0
 	ldr r2, ov02_data_020e60b0 @ =0x0000061e
 	ldr r0, [r0]
-	bl func_02014184
+	bl SpriteList_AddFromData
 	adds r1, r5, r6
 	adds r1, #0xac
 	str r0, [r1]

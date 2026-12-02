@@ -413,7 +413,7 @@ func_02024404: @ 0x02024404
 	adds r0, r4, #0
 	adds r0, #0x78
 	add r1, sp, #0
-	bl func_02012008
+	bl ModelInstance_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r4, r0]
 	add r1, sp, #0
@@ -1988,7 +1988,7 @@ func_02025038: @ 0x02025038
 	ldr r0, data_02025144 @ =0x027e0be0
 	movs r1, #0
 	ldr r0, [r0]
-	blx func_02041b00
+	blx Fader_GetCurrent
 	movs r1, #0x63
 	lsls r1, r1, #2
 	ldr r1, [r4, r1]
@@ -1997,7 +1997,7 @@ func_02025038: @ 0x02025038
 	ldr r0, data_02025144 @ =0x027e0be0
 	movs r1, #0x7b
 	ldr r0, [r0]
-	blx func_02041b68
+	blx Fader_SetStep
 	movs r1, #0
 	ldr r0, data_02025144 @ =0x027e0be0
 	adds r2, r1, #0
@@ -2160,7 +2160,7 @@ func_02025164: @ 0x02025164
 	ldr r0, data_020252b4 @ =0x027e0be0
 	ldr r1, data_020252b8 @ =0x000004cd
 	ldr r0, [r0]
-	blx func_02041b68
+	blx Fader_SetStep
 	ldr r0, data_020252b4 @ =0x027e0be0
 	movs r2, #0x63
 	lsls r2, r2, #2
@@ -4576,7 +4576,7 @@ func_020264ac: @ 0x020264ac
 	adds r0, r5, #0
 	adds r0, #0xe4
 	add r1, sp, #0x38
-	bl func_02012008
+	bl ModelInstance_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x38
@@ -5629,7 +5629,7 @@ func_02026cdc: @ 0x02026cdc
 	adds r0, r5, #0
 	adds r0, #0x78
 	add r1, sp, #0x38
-	bl func_02012008
+	bl ModelInstance_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x38
@@ -7022,7 +7022,7 @@ func_020277e0: @ 0x020277e0
 	movs r1, #3
 	ldr r0, [r0]
 	lsls r1, r1, #0xc
-	blx func_02041b68
+	blx Fader_SetStep
 	ldr r0, data_02027824 @ =0x027e0be0
 	movs r1, #1
 	ldr r0, [r0]
@@ -7071,7 +7071,7 @@ func_02027830: @ 0x02027830
 	adds r0, r4, #0
 	adds r0, #0x48
 	movs r2, #4
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	adds r1, r4, #0
 	adds r1, #0xbc
 	str r0, [r1]

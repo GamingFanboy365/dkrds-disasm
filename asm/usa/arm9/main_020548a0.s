@@ -1562,7 +1562,7 @@ func_020553d4: @ 0x020553d4
 	ldr r0, [r0]
 	movs r2, #2
 	lsls r3, r3, #2
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	adds3 r6, r6, 1
 	adds3 r4, r4, 2
 	stm r5!, {r0}
@@ -4396,7 +4396,7 @@ func_020566f4: @ 0x020566f4
 	ldr r0, [r0]
 	ldr r1, [r1]
 	adds r3, r4, r3
-	bl func_02014410
+	bl SpriteList_AddNumberAt
 	adds r1, r5, #0
 	adds r1, #0x84
 	str r0, [r1]
@@ -5042,7 +5042,7 @@ func_02056ba0: @ 0x02056ba0
 	ldr r0, [r0]
 	ldr r1, [r1]
 	adds r3, r3, r6
-	bl func_02014410
+	bl SpriteList_AddNumberAt
 	adds r1, r5, #0
 	adds r1, #0x84
 	str r0, [r1]
@@ -5077,7 +5077,7 @@ func_02056ba0: @ 0x02056ba0
 	adds r3, r7, r3
 	ldr r0, [r0]
 	adds r3, r6, r3
-	bl func_020143d4
+	bl SpriteList_AddTextAsciiAt
 	adds r1, r5, #0
 	adds r1, #0xac
 	str r0, [r1]
@@ -5118,7 +5118,7 @@ func_02056ba0: @ 0x02056ba0
 	ldr r0, [r0]
 	ldr r1, [r1]
 	adds r3, r6, r3
-	bl func_02014410
+	bl SpriteList_AddNumberAt
 	adds r1, r5, #0
 	adds r1, #0xb0
 	str r0, [r1]
@@ -6212,7 +6212,7 @@ func_020574e8: @ 0x020574e8
 	ldr r3, [r3, #0x10]
 	ldr r0, [r0]
 	adds r3, r5, r3
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	adds r1, r4, #0
 	adds r1, #0x80
 	str r0, [r1]
@@ -6917,7 +6917,7 @@ func_020579a4: @ 0x020579a4
 	ldr r3, [r3, #0x2c]
 	adds r0, #0xc4
 	adds r3, r5, r3
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	adds r1, r4, #0
 	adds r1, #0x90
 	str r0, [r1]
@@ -7040,7 +7040,7 @@ func_02057b30: @ 0x02057b30
 	ldr r3, [r3, #0x48]
 	adds r0, #0xc4
 	adds r3, r5, r3
-	bl func_02014410
+	bl SpriteList_AddNumberAt
 	adds r1, r4, #0
 	adds r1, #0x9c
 	str r0, [r1]
@@ -7761,7 +7761,7 @@ func_02058038: @ 0x02058038
 	ldr r0, [r0]
 	movs r2, #4
 	adds r3, r3, r4
-	bl func_02014410
+	bl SpriteList_AddNumberAt
 	adds r1, r5, #0
 	adds r1, #0x84
 	str r0, [r1]

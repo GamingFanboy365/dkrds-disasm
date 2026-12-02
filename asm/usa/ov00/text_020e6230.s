@@ -2249,7 +2249,7 @@ ov00_func_020e72b8: @ 0x020e72b8
 .Lov00_020e730c:
 	adds r7, #0xf8
 	adds r0, r7, #0
-	bl func_02013f4c
+	bl SpriteList_Cleanup
 .Lov00_020e7314:
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
@@ -3857,7 +3857,7 @@ ov00_func_020e7f30: @ 0x020e7f30
 	adds r0, r4, #0
 	adds r0, #0xb8
 	add r1, sp, #0
-	bl func_02012014
+	bl ModelInstance_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r4, r0]
 	add r1, sp, #0
@@ -6031,7 +6031,7 @@ ov00_func_020e8fd8: @ 0x020e8fd8
 	adds r0, r5, #0
 	adds r0, #0xcc
 	add r1, sp, #0
-	bl func_02012014
+	bl ModelInstance_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0
@@ -6117,7 +6117,7 @@ ov00_func_020e9068: @ 0x020e9068
 	str r3, [sp, #4]
 	ldr r0, [r0]
 	movs r2, #2
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	movs r1, #0x80
 	movs r2, #0x70
 	str r0, [r4, #0x20]
@@ -6212,7 +6212,7 @@ ov00_func_020e9068: @ 0x020e9068
 	ldr r0, ov00_data_020e9214 @ =0x027e0bc8
 	movs r1, #0
 	ldr r0, [r0]
-	blx func_02041648
+	blx Fader_GetCurrent
 	adds r4, #0x5e
 	strh r0, [r4]
 	add sp, #0xc
@@ -6281,7 +6281,7 @@ ov00_func_020e9220: @ 0x020e9220
 	beq .Lov00_020e9284
 	add r1, sp, #0xc
 	add r2, sp, #8
-	bl func_02012f24
+	bl Sprite_GetPosition
 	ldr r0, [sp, #8]
 	cmp r0, #0xa0
 	bge .Lov00_020e9270

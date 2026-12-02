@@ -705,7 +705,7 @@ ov02_func_020ea830: @ 0x020ea830
 	movs r1, #0
 	add r2, sp, #0x34
 	adds r3, #0xcc
-	bl func_02011fc4
+	bl ModelInstance_GetAttachPointWorld
 	movs r3, #0x6b
 	lsls r3, r3, #2
 	ldr r3, [r4, r3]
@@ -714,7 +714,7 @@ ov02_func_020ea830: @ 0x020ea830
 	movs r1, #1
 	add r2, sp, #0x34
 	adds r3, #0xd8
-	bl func_02011fc4
+	bl ModelInstance_GetAttachPointWorld
 	movs r2, #0
 	ldr r0, [sp, #0x4c]
 	add r1, sp, #0
@@ -1210,7 +1210,7 @@ ov02_func_020eac00: @ 0x020eac00
 	adds r0, r5, #0
 	adds r0, #0x78
 	add r1, sp, #0
-	bl func_02012014
+	bl ModelInstance_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0
@@ -2021,7 +2021,7 @@ ov02_func_020eb25c: @ 0x020eb25c
 	lsls r0, r0, #2
 	adds r0, r5, r0
 	add r1, sp, #8
-	bl func_02012014
+	bl ModelInstance_Draw
 	movs r0, #0x9e
 	lsls r0, r0, #2
 	ldrsh r0, [r5, r0]
@@ -2107,11 +2107,11 @@ ov02_func_020eb2f8: @ 0x020eb2f8
 	beq .Lov02_020eb382
 .Lov02_020eb37a:
 	adds r0, r6, #0
-	bl func_02011f54
+	bl ModelInstance_ShowPart
 	b .Lov02_020eb388
 .Lov02_020eb382:
 	adds r0, r6, #0
-	bl func_02011f74
+	bl ModelInstance_HidePart
 .Lov02_020eb388:
 	adds3 r4, r4, 1
 	cmp r4, #0xe
@@ -2333,7 +2333,7 @@ ov02_func_020eb4c8: @ 0x020eb4c8
 	ldr r0, [sp, #4]
 	ldr r1, [r4]
 	adds r2, r7, #0
-	bl func_02011fa4
+	bl ModelInstance_GetAttachPoint
 	movs r0, #0xb5
 	lsls r0, r0, #2
 	ldr r1, [r5, r0]
@@ -2811,7 +2811,7 @@ ov02_func_020eb8a4: @ 0x020eb8a4
 	movs r1, #6
 	adds r2, r5, r2
 	add r3, sp, #0x30
-	bl func_02011fc4
+	bl ModelInstance_GetAttachPointWorld
 	movs r2, #0x61
 	lsls r2, r2, #2
 	ldr r2, [r5, r2]
@@ -3055,7 +3055,7 @@ ov02_func_020eba90: @ 0x020eba90
 	movs r1, #2
 	adds r2, r5, r2
 	add r3, sp, #0x30
-	bl func_02011fc4
+	bl ModelInstance_GetAttachPointWorld
 	ldr r0, [sp, #0x34]
 	movs r2, #0x61
 	adds r0, #0xcd
@@ -3141,7 +3141,7 @@ ov02_func_020ebb34: @ 0x020ebb34
 	ldr r1, [r4]
 	adds r2, r5, r2
 	add r3, sp, #0x70
-	bl func_02011fc4
+	bl ModelInstance_GetAttachPointWorld
 	movs r0, #0x55
 	lsls r0, r0, #2
 	adds r0, r5, r0
@@ -3850,7 +3850,7 @@ ov02_func_020ebed0: @ 0x020ebed0
 	movs r2, #0x78
 	movs r3, #0
 	bl FrontEndPage_SetTextById
-	bl func_020440b4
+	bl Sound_PlayFail
 	b .Lov02_020ec16e
 .Lov02_020ec160:
 	ldr r0, ov02_data_020ec22c @ =0x0000490c
@@ -3894,7 +3894,7 @@ ov02_func_020ebed0: @ 0x020ebed0
 	movs r2, #0x78
 	movs r3, #0
 	bl FrontEndPage_SetTextById
-	bl func_020440b4
+	bl Sound_PlayFail
 	b .Lov02_020ec1c2
 .Lov02_020ec1b8:
 	bl Sound_PlaySelect1
@@ -4306,7 +4306,7 @@ ov02_data_020ec234: @ 0x020ec234
 	strb r1, [r0]
 .Lov02_020ec4fa:
 	ldr r0, [r4, #0xc]
-	blx func_02041494
+	blx Fader_IsFading
 	cmp r0, #0
 	beq .Lov02_020ec506
 .Lov02_020ec504:
@@ -4867,7 +4867,7 @@ ov02_data_020ec944: @ 0x020ec944
 	strb r1, [r0, #1]
 .Lov02_020ec972:
 	ldr r0, [r4, #0xc]
-	blx func_02041494
+	blx Fader_IsFading
 	cmp r0, #0
 	beq .Lov02_020ec97e
 .Lov02_020ec97c:
@@ -5874,7 +5874,7 @@ ov02_func_020ed08c: @ 0x020ed08c
 	ldr r0, [r0]
 	movs r2, #2
 	movs r3, #1
-	bl func_02014394
+	bl SpriteList_AddNumber
 	adds r1, r5, #0
 	adds r1, #0xc8
 	str r0, [r1]

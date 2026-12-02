@@ -31,9 +31,9 @@
 	.thumb_set DeleteAndClear, 0x02013ec9
 	.thumb_set func_02013fd0, 0x02013fd1
 	.thumb_set SpriteList_Add, 0x020140e1
-	.thumb_set func_02014184, 0x02014185
+	.thumb_set SpriteList_AddFromData, 0x02014185
 	.thumb_set SpriteList_AddAt, 0x02014239
-	.thumb_set func_020143b8, 0x020143b9
+	.thumb_set SpriteList_AddTextAt, 0x020143b9
 	.thumb_set func_020148e8, 0x020148e9
 	.thumb_set func_02014970, 0x02014971
 	.thumb_set func_02014e10, 0x02014e11
@@ -113,12 +113,12 @@
 	.type func_02041390, %function
 	.set func_020413f8, 0x020413f8
 	.type func_020413f8, %function
-	.set func_02041494, 0x02041494
-	.type func_02041494, %function
-	.set func_020414b8, 0x020414b8
-	.type func_020414b8, %function
-	.set func_020416b0, 0x020416b0
-	.type func_020416b0, %function
+	.set Fader_IsFading, 0x02041494
+	.type Fader_IsFading, %function
+	.set Fader_Update, 0x020414b8
+	.type Fader_Update, %function
+	.set Fader_SetStep, 0x020416b0
+	.type Fader_SetStep, %function
 	.set Fader_FadeInSub, 0x020416b8
 	.type Fader_FadeInSub, %function
 	.set Fader_FadeOutSub, 0x020416fc
@@ -132,8 +132,8 @@
 	.thumb_set Sound_PlayPress, 0x02044071
 	.thumb_set Sound_PlaySelect1, 0x02044089
 	.thumb_set Sound_PlayButton3, 0x020440a1
-	.thumb_set func_020440b4, 0x020440b5
-	.thumb_set func_020440c8, 0x020440c9
+	.thumb_set Sound_PlayFail, 0x020440b5
+	.thumb_set Sound_PlaySelect, 0x020440c9
 	.thumb_set func_020440dc, 0x020440dd
 	.thumb_set func_02044324, 0x02044325
 	.thumb_set func_02044468, 0x02044469

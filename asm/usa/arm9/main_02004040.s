@@ -5962,7 +5962,7 @@ func_02006eb4: @ 0x02006eb4
 	adds r0, r5, #0
 	adds r0, #0x28
 	add r1, sp, #0x34
-	bl func_02012014
+	bl ModelInstance_Draw
 	movs r0, #0x24
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x34

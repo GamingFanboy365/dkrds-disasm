@@ -3132,7 +3132,7 @@ ov01_func_020ea35c: @ 0x020ea35c
 	adds r0, r5, #0
 	adds r0, #0xf0
 	add r1, sp, #0x68
-	bl func_02012008
+	bl ModelInstance_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x68
@@ -3171,7 +3171,7 @@ ov01_func_020ea35c: @ 0x020ea35c
 	lsls r0, r0, #2
 	adds r0, r5, r0
 	add r1, sp, #0x68
-	bl func_02012008
+	bl ModelInstance_Draw
 	add r0, sp, #0x68
 	bl GeomBuffer_EndDL
 	add sp, #0x1fc
@@ -6270,7 +6270,7 @@ ov01_func_020ebaec: @ 0x020ebaec
 	lsls r0, r0, #2
 	adds r0, r5, r0
 	add r1, sp, #0x38
-	bl func_02012008
+	bl ModelInstance_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x38
@@ -7862,7 +7862,7 @@ ov01_func_020ec7d4: @ 0x020ec7d4
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r1, #1
-	bl func_02011f68
+	bl ModelInstance_HidePart
 	adds r0, r4, #0
 	bl ov01_func_020ec3dc
 	ldr r3, ov01_data_020ec848 @ =0x020f9030
@@ -7994,7 +7994,7 @@ ov01_func_020ec8f8: @ 0x020ec8f8
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r1, #1
-	bl func_02011f68
+	bl ModelInstance_HidePart
 	ldr r0, ov01_data_020ec954 @ =0x0000040c
 	ldrb r0, [r4, r0]
 	cmp r0, #0

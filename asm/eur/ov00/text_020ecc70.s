@@ -381,7 +381,7 @@ ov00_func_020eceb8: @ 0x020eceb8
 	adds r0, r5, #0
 	adds r0, #0xe4
 	add r1, sp, #0x38
-	bl func_02012008
+	bl ModelInstance_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x38
@@ -2753,7 +2753,7 @@ ov00_func_020ee134: @ 0x020ee134
 	adds r0, r5, #0
 	adds r0, #0xe0
 	add r1, sp, #0x38
-	bl func_02012008
+	bl ModelInstance_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x38
@@ -6179,7 +6179,7 @@ ov00_func_020efc88: @ 0x020efc88
 	adds r0, r5, #0
 	blx func_02041848
 	adds r0, r5, #0
-	blx func_02041970
+	blx Fader_Update
 	movs r0, #0
 	adds r1, r0, #0
 	bl Touch_Update
@@ -6461,7 +6461,7 @@ ov00_func_020efc88: @ 0x020efc88
 	ldr r0, ov00_data_020efff4 @ =0x000005c8
 	beq .Lov00_020eff30
 	adds r0, r5, r0
-	bl func_02013f48
+	bl SpriteList_Cleanup
 	b .Lov00_020eff36
 .Lov00_020eff30:
 	adds r0, r5, r0

@@ -202,7 +202,7 @@ ov00_func_020ea35c: @ 0x020ea35c
 	adds r0, r5, #0
 	adds r0, #0xe4
 	add r1, sp, #0x38
-	bl func_02012014
+	bl ModelInstance_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x38
@@ -2574,7 +2574,7 @@ ov00_func_020eb5d8: @ 0x020eb5d8
 	adds r0, r5, #0
 	adds r0, #0xe0
 	add r1, sp, #0x38
-	bl func_02012014
+	bl ModelInstance_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x38
@@ -6000,7 +6000,7 @@ TokenTussleScene_Update: @ 0x020ed12c
 	adds r0, r5, #0
 	blx func_02041390
 	adds r0, r5, #0
-	blx func_020414b8
+	blx Fader_Update
 	movs r0, #0
 	adds r1, r0, #0
 	bl Touch_Update
@@ -6232,7 +6232,7 @@ TokenTussleScene_Update: @ 0x020ed12c
 	ldr r0, ov00_data_020ed444 @ =0x000005c8
 	beq .Lov00_020ed358
 	adds r0, r5, r0
-	bl func_02013f4c
+	bl SpriteList_Cleanup
 	b .Lov00_020ed35e
 .Lov00_020ed358:
 	adds r0, r5, r0

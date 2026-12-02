@@ -2680,7 +2680,7 @@ ov02_data_020e9fb4: @ 0x020e9fb4
 	adds r0, r5, #0
 	adds r0, #0x28
 	adds r2, r7, #0
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	movs r1, #0x80
 	movs r2, #0x16
 	bl Sprite_SetCenter
@@ -2795,7 +2795,7 @@ ov02_data_020e9fb4: @ 0x020e9fb4
 	adds r0, r5, #0
 	adds r0, #0x28
 	movs r3, #0x34
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	adds r6, r0, #0
 	movs r0, #0x99
 	lsls r0, r0, #4
@@ -2811,7 +2811,7 @@ ov02_data_020e9fb4: @ 0x020e9fb4
 	adds r0, r5, #0
 	adds r0, #0x28
 	movs r3, #0x34
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	adds r7, r0, #0
 	ldr r0, ov02_data_020ea330 @ =0x020d3570
 	ldr r1, [r0]
@@ -2927,7 +2927,7 @@ ov02_data_020ea368: @ 0x020ea368
 	adds r0, #0x28
 	movs r2, #2
 	movs r3, #0x96
-	bl func_02014410
+	bl SpriteList_AddTextAsciiAt
 	ldr r1, ov02_data_020ea6dc @ =0x00000638
 	str r0, [r5, r1]
 	ldr r0, ov02_data_020ea6e0 @ =0x00001223
@@ -2973,7 +2973,7 @@ ov02_data_020ea368: @ 0x020ea368
 	adds r0, #0x28
 	movs r2, #2
 	movs r3, #0x96
-	bl func_02014410
+	bl SpriteList_AddTextAsciiAt
 	ldr r1, ov02_data_020ea6fc @ =0x00000634
 	str r0, [r5, r1]
 	ldr r0, ov02_data_020ea700 @ =0x00001224
@@ -3271,7 +3271,7 @@ ov02_data_020ea368: @ 0x020ea368
 	ldr r1, [sp, #0x2c]
 	ldr r2, ov02_data_020ea734 @ =0x00000202
 	adds r0, #0x28
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	movs r1, #0x80
 	movs r2, #0x1b
 	bl Sprite_SetCenter
@@ -4728,7 +4728,7 @@ ov02_func_020eaf18: @ 0x020eaf18
 	add r1, sp, #0x24
 	movs r2, #2
 	movs r3, #1
-	bl func_020143a4
+	bl SpriteList_AddTextAscii
 	ldr r1, ov02_data_020eb294 @ =0x000004a8
 	ldr r2, [r4, r1]
 	lsls r2, r2, #2
@@ -4758,7 +4758,7 @@ ov02_func_020eaf18: @ 0x020eaf18
 	add r1, sp, #0x24
 	movs r2, #2
 	movs r3, #1
-	bl func_020143a4
+	bl SpriteList_AddTextAscii
 	movs r1, #0x63
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -6508,7 +6508,7 @@ ov02_func_020ebf34: @ 0x020ebf34
 	ldr r0, [r0]
 	movs r2, #2
 	movs r3, #0
-	bl func_020143d0
+	bl SpriteList_AddNumber
 	ldr r1, ov02_data_020ebfe0 @ =0x00000728
 	str r0, [r5, r1]
 	ldr r0, [r5, r1]
@@ -6582,7 +6582,7 @@ ov02_func_020ebfe8: @ 0x020ebfe8
 	adds r4, #0x28
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_0201405c
+	bl SpriteList_SetFlagsAll
 	pop {r4, pc}
 ov02_data_020ec018: @ 0x020ec018
 	.word 0x000006f4
@@ -6612,7 +6612,7 @@ ov02_func_020ec020: @ 0x020ec020
 	adds r4, #0x28
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_0201409c
+	bl SpriteList_ClearFlagsAll
 	pop {r4, pc}
 ov02_data_020ec050: @ 0x020ec050
 	.word 0x000006f4
@@ -6761,7 +6761,7 @@ ov02_func_020ec138: @ 0x020ec138
 	adds r0, #0x28
 	movs r2, #4
 	adds r3, r6, r3
-	bl func_0201444c
+	bl SpriteList_AddNumberAt
 	str r0, [r7]
 	adds r0, r5, #0
 	add r1, sp, #0x10
@@ -7023,7 +7023,7 @@ ov02_func_020ec1a0: @ 0x020ec1a0
 	adds r0, r4, #0
 	adds r0, #0x28
 	adds3 r3, r3, 4
-	bl func_0201444c
+	bl SpriteList_AddNumberAt
 	ldr r1, [sp, #0x88]
 	b .Lov02_020ec388
 .Lov02_020ec364:
@@ -7042,7 +7042,7 @@ ov02_func_020ec1a0: @ 0x020ec1a0
 	adds r0, #0x28
 	movs r2, #2
 	adds3 r3, r3, 4
-	bl func_02014410
+	bl SpriteList_AddTextAsciiAt
 	ldr r1, [sp, #0x8c]
 .Lov02_020ec388:
 	str r0, [r1, r5]
@@ -7365,7 +7365,7 @@ ov02_data_020ec530: @ 0x020ec530
 	add r1, sp, #0xcc
 	movs r2, #2
 	adds r3, r6, r3
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	ldr r1, [sp, #0x98]
 	str r0, [r1, r5]
 	b .Lov02_020ec644
@@ -7392,7 +7392,7 @@ ov02_data_020ec530: @ 0x020ec530
 	adds r0, #0x28
 	movs r2, #2
 	adds r3, r6, r3
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	ldr r1, [sp, #0x9c]
 	str r0, [r1, r5]
 .Lov02_020ec644:
@@ -7491,7 +7491,7 @@ ov02_data_020ec530: @ 0x020ec530
 	adds r0, #0x28
 	movs r2, #2
 	adds r3, r6, r3
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	ldr r1, [sp, #0xa8]
 	str r0, [r1, r5]
 	b .Lov02_020ec74a
@@ -7521,7 +7521,7 @@ ov02_data_020ec530: @ 0x020ec530
 	add r1, sp, #0xbc
 	movs r2, #2
 	adds r3, r6, r3
-	bl func_02014410
+	bl SpriteList_AddTextAsciiAt
 	ldr r1, [sp, #0xac]
 	str r0, [r1, r5]
 .Lov02_020ec74a:
@@ -7652,7 +7652,7 @@ ov02_data_020ec530: @ 0x020ec530
 	adds r0, #0x28
 	movs r2, #2
 	adds r3, r6, r3
-	bl func_0201444c
+	bl SpriteList_AddNumberAt
 	ldr r1, ov02_data_020ec880 @ =0x000004f8
 	adds r2, r4, r5
 	str r0, [r2, r1]

@@ -2502,7 +2502,7 @@ ov02_data_020e7424: @ 0x020e7424
 	adds r0, r5, #0
 	adds r0, #0x28
 	movs r2, #4
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	movs r1, #0x80
 	movs r2, #0x16
 	bl Sprite_SetCenter
@@ -2617,7 +2617,7 @@ ov02_data_020e7424: @ 0x020e7424
 	adds r0, r5, #0
 	adds r0, #0x28
 	movs r3, #0x34
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	movs r0, #0x99
 	lsls r0, r0, #4
 	movs r1, #0
@@ -2632,7 +2632,7 @@ ov02_data_020e7424: @ 0x020e7424
 	adds r0, r5, #0
 	adds r0, #0x28
 	movs r3, #0x34
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	ldr r3, ov02_data_020e77cc @ =0x027e0b70
 	ldr r1, ov02_data_020e77d0 @ =0x000004b4
 	ldr r2, ov02_data_020e77d4 @ =0x00000718
@@ -2653,7 +2653,7 @@ ov02_data_020e7424: @ 0x020e7424
 	adds r0, #0x28
 	movs r2, #2
 	movs r3, #0x96
-	bl func_020143d4
+	bl SpriteList_AddTextAsciiAt
 	ldr r1, ov02_data_020e77dc @ =0x00000638
 	str r0, [r5, r1]
 	ldr r0, ov02_data_020e77e0 @ =0x00001223
@@ -2699,7 +2699,7 @@ ov02_data_020e7424: @ 0x020e7424
 	adds r0, #0x28
 	movs r2, #2
 	movs r3, #0x96
-	bl func_020143d4
+	bl SpriteList_AddTextAsciiAt
 	ldr r1, ov02_data_020e77ec @ =0x00000634
 	str r0, [r5, r1]
 	ldr r0, ov02_data_020e77f0 @ =0x00001224
@@ -3053,7 +3053,7 @@ ov02_data_020e77f0: @ 0x020e77f0
 	ldr r1, [sp, #0x2c]
 	ldr r2, ov02_data_020e7b7c @ =0x00000202
 	adds r0, #0x28
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	movs r1, #0x80
 	movs r2, #0x1b
 	bl Sprite_SetCenter
@@ -4462,7 +4462,7 @@ ov02_func_020e8298: @ 0x020e8298
 	add r1, sp, #0x20
 	movs r2, #2
 	movs r3, #1
-	bl func_02014368
+	bl SpriteList_AddTextAscii
 	ldr r1, ov02_data_020e860c @ =0x000004a8
 	ldr r2, [r4, r1]
 	lsls r2, r2, #2
@@ -4492,7 +4492,7 @@ ov02_func_020e8298: @ 0x020e8298
 	add r1, sp, #0x20
 	movs r2, #2
 	movs r3, #1
-	bl func_02014368
+	bl SpriteList_AddTextAscii
 	movs r1, #0x63
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -6240,7 +6240,7 @@ ov02_func_020e92a0: @ 0x020e92a0
 	ldr r0, [r0]
 	movs r2, #2
 	movs r3, #0
-	bl func_02014394
+	bl SpriteList_AddNumber
 	ldr r1, ov02_data_020e934c @ =0x00000728
 	str r0, [r5, r1]
 	ldr r0, [r5, r1]
@@ -6314,7 +6314,7 @@ ov02_func_020e9354: @ 0x020e9354
 	adds r4, #0x28
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_02014060
+	bl SpriteList_SetFlagsAll
 	pop {r4, pc}
 ov02_data_020e9384: @ 0x020e9384
 	.word 0x000006f4
@@ -6344,7 +6344,7 @@ ov02_func_020e938c: @ 0x020e938c
 	adds r4, #0x28
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_020140a0
+	bl SpriteList_ClearFlagsAll
 	pop {r4, pc}
 ov02_data_020e93bc: @ 0x020e93bc
 	.word 0x000006f4
@@ -6496,7 +6496,7 @@ ov02_func_020e94a4: @ 0x020e94a4
 	adds r1, r5, #0
 	movs r2, #4
 	adds r3, r7, r3
-	bl func_02014410
+	bl SpriteList_AddNumberAt
 	ldr r1, [sp, #0x28]
 	cmp r5, #1
 	str r0, [r1]
@@ -6789,7 +6789,7 @@ ov02_func_020e9540: @ 0x020e9540
 	adds r0, r4, #0
 	adds r0, #0x28
 	adds3 r3, r3, 4
-	bl func_02014410
+	bl SpriteList_AddNumberAt
 	ldr r1, [sp, #0x84]
 	b .Lov02_020e9728
 .Lov02_020e9704:
@@ -6808,7 +6808,7 @@ ov02_func_020e9540: @ 0x020e9540
 	adds r0, #0x28
 	movs r2, #2
 	adds3 r3, r3, 4
-	bl func_020143d4
+	bl SpriteList_AddTextAsciiAt
 	ldr r1, [sp, #0x88]
 .Lov02_020e9728:
 	str r0, [r1, r5]
@@ -7086,7 +7086,7 @@ ov02_data_020e98d0: @ 0x020e98d0
 	adds r0, #0x28
 	movs r2, #2
 	adds r3, r6, r3
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	ldr r1, [sp, #0x94]
 	str r0, [r1, r5]
 	ldr r0, [sp, #0x3c]
@@ -7166,7 +7166,7 @@ ov02_data_020e98d0: @ 0x020e98d0
 	adds r0, #0x28
 	movs r2, #2
 	adds r3, r6, r3
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	ldr r1, [sp, #0x98]
 	str r0, [r1, r5]
 	b .Lov02_020e9a30
@@ -7196,7 +7196,7 @@ ov02_data_020e98d0: @ 0x020e98d0
 	add r1, sp, #0xac
 	movs r2, #2
 	adds r3, r6, r3
-	bl func_020143d4
+	bl SpriteList_AddTextAsciiAt
 	ldr r1, [sp, #0x9c]
 	str r0, [r1, r5]
 .Lov02_020e9a30:
@@ -7327,7 +7327,7 @@ ov02_data_020e98d0: @ 0x020e98d0
 	adds r0, #0x28
 	movs r2, #2
 	adds r3, r6, r3
-	bl func_02014410
+	bl SpriteList_AddNumberAt
 	ldr r1, ov02_data_020e9b68 @ =0x000004f8
 	adds r2, r4, r5
 	str r0, [r2, r1]
@@ -8012,7 +8012,7 @@ ov02_func_020e9fa0: @ 0x020e9fa0
 	str r2, [r5, r0]
 	b .Lov02_020ea036
 .Lov02_020ea01c:
-	bl func_020440b4
+	bl Sound_PlayFail
 	b .Lov02_020ea036
 .Lov02_020ea022:
 	bl Sound_PlayPress
@@ -8047,7 +8047,7 @@ ov02_func_020e9fa0: @ 0x020e9fa0
 	str r0, [r5, r3]
 	b .Lov02_020ea092
 .Lov02_020ea05e:
-	bl func_020440b4
+	bl Sound_PlayFail
 	b .Lov02_020ea092
 .Lov02_020ea064:
 	movs r2, #0x40
@@ -8327,7 +8327,7 @@ ov02_func_020ea22c: @ 0x020ea22c
 	str r3, [sp, #4]
 	ldr r0, [r0]
 	movs r2, #2
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	str r0, [r4, #0x10]
 	movs r1, #0
 	bl func_02012f84

@@ -255,7 +255,7 @@ ov04_func_020e8ba0: @ 0x020e8ba0
 	ldr r1, [r5]
 	ldr r2, ov04_data_020e8ef8 @ =0x00000202
 	adds r0, r4, r0
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	ldr r1, ov04_data_020e8efc @ =0x000004d4
 	ldr r2, [r4, r1]
 	adds r1, #0x14
@@ -328,7 +328,7 @@ ov04_func_020e8ba0: @ 0x020e8ba0
 	str r1, [sp, #0x10]
 	add r1, sp, #0x1c
 	add r2, sp, #0x20
-	bl func_02012f20
+	bl Sprite_GetPosition
 	ldr r0, [r7, #8]
 	ldr r1, [sp, #0x20]
 	adds3 r0, r0, 1
@@ -401,7 +401,7 @@ ov04_func_020e8ba0: @ 0x020e8ba0
 	str r1, [sp, #0xc]
 	add r1, sp, #0x14
 	add r2, sp, #0x18
-	bl func_02012f20
+	bl Sprite_GetPosition
 	ldr r0, [r7, #8]
 	ldr r1, [sp, #0x18]
 	adds3 r0, r0, 1
@@ -546,7 +546,7 @@ ov04_data_020e8f00: @ 0x020e8f00
 	lsls r0, r0, #6
 	ldr r5, [r4, r0]
 	adds r0, r4, #0
-	blx func_0204194c
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov04_020e8fc6
 	ldr r0, ov04_data_020e9278 @ =0x0000049a
@@ -665,7 +665,7 @@ ov04_data_020e8f00: @ 0x020e8f00
 	lsls r0, r0, #6
 	ldr r5, [r4, r0]
 	adds r0, r4, #0
-	blx func_0204194c
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov04_020e90b4
 	ldr r0, ov04_data_020e9278 @ =0x0000049a
@@ -780,7 +780,7 @@ ov04_data_020e8f00: @ 0x020e8f00
 	lsls r0, r0, #6
 	ldr r5, [r4, r0]
 	adds r0, r4, #0
-	blx func_0204194c
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov04_020e91a0
 	ldr r0, ov04_data_020e9278 @ =0x0000049a
@@ -886,7 +886,7 @@ ov04_data_020e8f00: @ 0x020e8f00
 	lsls r0, r0, #6
 	ldr r5, [r4, r0]
 	adds r0, r4, #0
-	blx func_0204194c
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov04_020e92a8
 	ldr r0, ov04_data_020e9278 @ =0x0000049a
@@ -2355,7 +2355,7 @@ ov04_func_020e9cd4: @ 0x020e9cd4
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x28
-	bl func_02011df0
+	bl ModelInstance_GetAnimTextureCount
 	cmp r0, #0
 	ble .Lov04_020e9d06
 	adds r0, r4, #0

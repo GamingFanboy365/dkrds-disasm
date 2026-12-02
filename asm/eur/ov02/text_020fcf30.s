@@ -1639,7 +1639,7 @@ ov02_data_020fd954: @ 0x020fd954
 	ldr r0, [r0]
 	adds r1, r4, #0
 	movs r3, #0x98
-	bl func_02014180
+	bl SpriteList_AddFromData
 	movs r1, #1
 	lsls r1, r1, #0x16
 	str r0, [r5, #0x60]
@@ -2140,7 +2140,7 @@ ov02_func_020fddcc: @ 0x020fddcc
 	ldr r0, [r0]
 	adds r1, r4, #0
 	movs r3, #0x98
-	bl func_02014180
+	bl SpriteList_AddFromData
 	movs r1, #1
 	lsls r1, r1, #0x16
 	str r0, [r5, #0x60]
@@ -2468,7 +2468,7 @@ ov02_data_020fe154: @ 0x020fe154
 	ldr r0, [r0]
 	adds r1, r4, #0
 	movs r3, #0x98
-	bl func_02014180
+	bl SpriteList_AddFromData
 	movs r1, #1
 	lsls r1, r1, #0x16
 	str r0, [r5, #0x60]
@@ -2800,7 +2800,7 @@ ov02_data_020fe59c: @ 0x020fe59c
 	ldr r0, [r0]
 	adds r1, r4, #0
 	movs r3, #0x98
-	bl func_02014180
+	bl SpriteList_AddFromData
 	movs r1, #1
 	lsls r1, r1, #0x16
 	str r0, [r5, #0x60]
@@ -3096,7 +3096,7 @@ ov02_data_020fe59c: @ 0x020fe59c
 	ldr r0, [r0]
 	adds r1, r4, #0
 	movs r3, #0x98
-	bl func_02014180
+	bl SpriteList_AddFromData
 	movs r1, #1
 	lsls r1, r1, #0x16
 	str r0, [r5, #0x60]
@@ -3438,7 +3438,7 @@ ov02_data_020fe920: @ 0x020fe920
 	ldr r0, [r0]
 	adds r1, r4, #0
 	movs r3, #0x98
-	bl func_02014180
+	bl SpriteList_AddFromData
 	movs r1, #1
 	lsls r1, r1, #0x16
 	str r0, [r5, #0x60]
@@ -4165,7 +4165,7 @@ ov02_data_020fedb0: @ 0x020fedb0
 	ldr r0, [r0]
 	adds r1, r4, #0
 	movs r3, #0x98
-	bl func_02014180
+	bl SpriteList_AddFromData
 	movs r1, #1
 	lsls r1, r1, #0x16
 	str r0, [r5, #0x60]
@@ -7625,7 +7625,7 @@ ov02_func_021009a0: @ 0x021009a0
 	add sp, #8
 	pop {r4, r5, r6, pc}
 .Lov02_02100b42:
-	bl func_020448cc
+	bl Sound_PlayFail
 	add sp, #8
 	pop {r4, r5, r6, pc}
 .Lov02_02100b4a:

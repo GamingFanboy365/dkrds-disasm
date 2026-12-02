@@ -131,7 +131,7 @@ ov01_func_020ecc7c: @ 0x020ecc7c
 	adds r0, r5, #0
 	adds r0, #0x78
 	add r1, sp, #0x14
-	bl func_02012008
+	bl ModelInstance_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x14
@@ -5378,7 +5378,7 @@ ov01_func_020ef50c: @ 0x020ef50c
 	ldrb r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov01_020ef5c6
-	bl func_020448cc
+	bl Sound_PlayFail
 .Lov01_020ef5c6:
 	pop {r4, pc}
 ov01_data_020ef5c8: @ 0x020ef5c8
@@ -6026,7 +6026,7 @@ ov01_func_020ef9fc: @ 0x020ef9fc
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	bne .Lov01_020efb06
-	bl func_020448e0
+	bl Sound_PlaySelect
 	movs r0, #0xbe
 	movs r1, #1
 	lsls r0, r0, #2
@@ -6085,7 +6085,7 @@ ov01_func_020ef9fc: @ 0x020ef9fc
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	bne .Lov01_020efb80
-	bl func_020448e0
+	bl Sound_PlaySelect
 	movs r0, #0xbe
 	movs r1, #1
 	lsls r0, r0, #2
@@ -6503,7 +6503,7 @@ ov01_func_020efe6c: @ 0x020efe6c
 	lsls r0, r0, #2
 	adds r0, r5, r0
 	add r1, sp, #0
-	bl func_02012008
+	bl ModelInstance_Draw
 	add r0, sp, #0
 	bl GeomBuffer_EndDL
 	add sp, #0x14

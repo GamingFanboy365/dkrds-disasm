@@ -2075,7 +2075,7 @@ func_02041324: @ 0x02041324
 	cmp r0, #0
 	bne .L02041370
 	mov r0, r7
-	bl func_0204158c
+	bl Fader_Reset
 .L02041370:
 	cmp r5, #0
 	mvnne r0, #0
@@ -2165,15 +2165,15 @@ Fader_SetTarget: @ 0x02041448
 	strb r3, [r0, #0x20]
 	pop {r4, pc}
 
-	arm_func_start func_02041484
-func_02041484: @ 0x02041484
+	arm_func_start Fader_Stop
+Fader_Stop: @ 0x02041484
 	add r1, r0, r1, lsl #1
 	ldrsh r0, [r1, #0x1a]
 	strh r0, [r1, #0x16]
 	bx lr
 
-	arm_func_start func_02041494
-func_02041494: @ 0x02041494
+	arm_func_start Fader_IsFading
+Fader_IsFading: @ 0x02041494
 	ldrsh r2, [r0, #0x1a]
 	ldrsh r1, [r0, #0x16]
 	cmp r2, r1
@@ -2184,8 +2184,8 @@ func_02041494: @ 0x02041494
 	moveq r0, #0
 	bx lr
 
-	arm_func_start func_020414b8
-func_020414b8: @ 0x020414b8
+	arm_func_start Fader_Update
+Fader_Update: @ 0x020414b8
 	push {r3, r4, r5, lr}
 	mov r5, r0
 	ldrb r0, [r5, #0x20]
@@ -2243,8 +2243,8 @@ data_02041584: @ 0x02041584
 data_02041588: @ 0x02041588
 	.word 0x04001050
 
-	arm_func_start func_0204158c
-func_0204158c: @ 0x0204158c
+	arm_func_start Fader_Reset
+Fader_Reset: @ 0x0204158c
 	push {r4, lr}
 	mov r1, #0
 	mov r2, r1
@@ -2301,8 +2301,8 @@ data_02041640: @ 0x02041640
 data_02041644: @ 0x02041644
 	.word 0x04001050
 
-	arm_func_start func_02041648
-func_02041648: @ 0x02041648
+	arm_func_start Fader_GetCurrent
+Fader_GetCurrent: @ 0x02041648
 	add r0, r0, r1, lsl #1
 	ldrsh r2, [r0, #0x1a]
 	mov r0, #0x800
@@ -2316,8 +2316,8 @@ func_02041648: @ 0x02041648
 	asr r0, r1, #0xc
 	bx lr
 
-	arm_func_start func_02041678
-func_02041678: @ 0x02041678
+	arm_func_start Fader_GetTarget
+Fader_GetTarget: @ 0x02041678
 	add r0, r0, r1, lsl #1
 	ldrsh r2, [r0, #0x16]
 	mov r0, #0x800
@@ -2331,13 +2331,13 @@ func_02041678: @ 0x02041678
 	asr r0, r1, #0xc
 	bx lr
 
-	arm_func_start func_020416a8
-func_020416a8: @ 0x020416a8
+	arm_func_start Fader_GetStep
+Fader_GetStep: @ 0x020416a8
 	ldrsh r0, [r0, #0x1e]
 	bx lr
 
-	arm_func_start func_020416b0
-func_020416b0: @ 0x020416b0
+	arm_func_start Fader_SetStep
+Fader_SetStep: @ 0x020416b0
 	strh r1, [r0, #0x1e]
 	bx lr
 
@@ -5767,7 +5767,7 @@ func_02043264: @ 0x02043264
 	ldr r0, [sp, #0x18]
 	ldr r1, [r5, #4]
 	ldr r3, [r5, #0xc]
-	bl func_02014184
+	bl SpriteList_AddFromData
 	str r0, [r5]
 	movs r0, #0
 	str r0, [r5, #4]
@@ -7350,7 +7350,7 @@ func_02043dfc: @ 0x02043dfc
 	bl Progress_GetField22
 	cmp r0, #4
 	bge .L02043e48
-	bl func_020440b4
+	bl Sound_PlayFail
 	b .L02043e5c
 .L02043e48:
 	bl Sound_PlayButton3
@@ -7660,8 +7660,8 @@ Sound_PlayButton3: @ 0x020440a0
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020440b4
-func_020440b4: @ 0x020440b4
+	thumb_func_start Sound_PlayFail
+Sound_PlayFail: @ 0x020440b4
 	push {r3, lr}
 	movs r1, #1
 	movs r0, #0x1b
@@ -7672,8 +7672,8 @@ func_020440b4: @ 0x020440b4
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020440c8
-func_020440c8: @ 0x020440c8
+	thumb_func_start Sound_PlaySelect
+Sound_PlaySelect: @ 0x020440c8
 	push {r3, lr}
 	movs r1, #1
 	movs r0, #0x2c

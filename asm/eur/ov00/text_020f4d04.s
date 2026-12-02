@@ -263,7 +263,7 @@ ov00_func_020f4ec0: @ 0x020f4ec0
 	adds r5, #0x78
 	adds r0, r5, #0
 	add r1, sp, #8
-	bl func_02012008
+	bl ModelInstance_Draw
 	add r0, sp, #8
 	bl GeomBuffer_EndDL
 	add sp, #0x4c
@@ -689,7 +689,7 @@ ov00_func_020f51bc: @ 0x020f51bc
 	ldr r0, [r4, r0]
 	add r1, sp, #0xc
 	add r2, sp, #8
-	bl func_02012f20
+	bl Sprite_GetPosition
 	ldr r0, [sp, #0xc]
 	ldr r3, ov00_data_020f52c0 @ =0x020fbb20
 	str r0, [sp, #0x24]

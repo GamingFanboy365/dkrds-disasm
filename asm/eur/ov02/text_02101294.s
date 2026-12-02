@@ -430,7 +430,7 @@ Obj12F_Init: @ 0x021015bc
 	bl ov02_func_0210182c
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011df0
+	bl ModelInstance_GetAnimTextureCount
 	cmp r0, #0
 	ble .Lov02_021015f4
 	adds r0, r4, #0
@@ -541,7 +541,7 @@ Obj12F_Update: @ 0x021015f8
 	bl func_02011f24
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02011df0
+	bl ModelInstance_GetAnimTextureCount
 	cmp r0, #0
 	ble .Lov02_0210172c
 	movs r0, #0x7a

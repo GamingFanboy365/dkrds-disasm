@@ -135,8 +135,8 @@ Input_HasHandler: @ 0x02018268
 data_02018270: @ 0x02018270
 	.word func_02018324
 
-	thumb_func_start func_02018274
-func_02018274: @ 0x02018274
+	thumb_func_start Input_SetHandlerPriority
+Input_SetHandlerPriority: @ 0x02018274
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r0, #0x14
@@ -4902,7 +4902,7 @@ func_0201a4a4: @ 0x0201a4a4
 	bl World_AddBounds
 	adds r0, r4, #0
 	adds r0, #0x28
-	bl func_02011dfc
+	bl ModelInstance_GetAnimTextureCount
 	cmp r0, #0
 	ble .L0201a4fe
 	adds r0, r4, #0
@@ -4951,7 +4951,7 @@ func_0201a508: @ 0x0201a508
 	bl World_AddBounds
 	adds r0, r4, #0
 	adds r0, #0x28
-	bl func_02011dfc
+	bl ModelInstance_GetAnimTextureCount
 	cmp r0, #0
 	ble .L0201a562
 	adds r0, r4, #0
@@ -4993,7 +4993,7 @@ func_0201a590: @ 0x0201a590
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0x28
-	bl func_02011dfc
+	bl ModelInstance_GetAnimTextureCount
 	cmp r0, #0
 	ble .L0201a608
 	ldr r0, [r4, #0x54]
@@ -5091,7 +5091,7 @@ func_0201a614: @ 0x0201a614
 	adds r0, r5, #0
 	adds r0, #0x28
 	add r1, sp, #4
-	bl func_02012014
+	bl ModelInstance_Draw
 	movs r0, #0x24
 	ldrsh r0, [r5, r0]
 	add r1, sp, #4
@@ -5280,7 +5280,7 @@ func_0201a768: @ 0x0201a768
 	adds r0, r5, #0
 	adds r0, #0x2c
 	add r1, sp, #0
-	bl func_02012014
+	bl ModelInstance_Draw
 	movs r0, #0x28
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0

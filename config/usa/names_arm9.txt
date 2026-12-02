@@ -1130,3 +1130,54 @@
 0x02040360 Progress_SetFlags20    # u16 +0x20
 0x02040380 Progress_HasFlags20
 0x020403a8 Progress_HubSceneMask  # hub scene 0x79..0x7C -> 1, 4, 8, 2
+# sprites (continued)
+0x02012c2c Sprite_CtorBase        # same as Sprite_Ctor; used by TextSprite_Ctor
+0x02012e4c Sprite_BaseDtor        # Sprite_Dtor without the delete, called by TextSprite's destructors
+0x02012f1c Sprite_SetData         # data pointer directly (+0x18), asset id 0
+0x02012f24 Sprite_GetPosition     # integer x, y from the fx32 position
+0x020130b8 Sprite_GetVramSize     # character VRAM needed (SpriteList_Add allocates this from pool 4/5)
+0x02013040 Sprite_SetPalette      # (spr, OBJ palette slot)
+0x02014554 ObjPalette_LoadMain    # (palette asset, colour depth): main-engine OBJ palette slot, reference counted
+0x020145d8 ObjPalette_LoadSub
+0x02014670 ObjPalette_ReleaseMain
+0x02014694 ObjPalette_Release
+0x020146cc ObjPalette_GetAsset    # palette asset loaded in a slot
+0x02013f4c SpriteList_Cleanup     # unlinks and deletes removed sprites without updating the others
+0x02014060 SpriteList_SetFlagsAll
+0x020140a0 SpriteList_ClearFlagsAll
+0x02014184 SpriteList_AddFromData # SpriteList_Add with a data pointer instead of an asset id
+0x02014368 SpriteList_AddTextAscii  # Str_ToWStr + SpriteList_AddText
+0x02014394 SpriteList_AddNumber   # WStr_FromInt + SpriteList_AddText
+0x020143b8 SpriteList_AddTextAt
+0x020143d4 SpriteList_AddTextAsciiAt
+0x02014410 SpriteList_AddNumberAt
+0x02014448 SpriteList_InsertBefore
+0x02014474 SpriteList_InsertAfter
+0x020144fc SpriteList_Append      # link at the tail (SpriteList_Link links at the head)
+0x020147f4 Oam_PushMain           # appends a word to the main-screen OAM buffer (0x027E00D8)
+0x02014810 Oam_PushSub            # sub screen (0x027E00DC)
+0x02014f34 TextSprite_Dtor
+0x02014f7c TextSprite_DeletingDtor
+0x02015398 Sprite_GetScaledWidth  # width (+0x54) times scale x (+0x14)
+0x020153ac Sprite_GetScaledHeight # height (+0x5C) times scale y (+0x16)
+0x020440b4 Sound_PlayFail         # SE 27 SE_fail
+0x020440c8 Sound_PlaySelect       # SE 44 SE_select
+# fader (per screen: target brightness +0x16/+0x18, current +0x1A/+0x1C, step +0x1E)
+0x02041484 Fader_Stop             # (fader, screen): target = current
+0x02041494 Fader_IsFading         # current != target on either screen
+0x020414b8 Fader_Update           # steps current toward target, writes BLDCNT/BLDY
+0x0204158c Fader_Reset            # brightness 0 on both screens now
+0x02041648 Fader_GetCurrent       # (fader, screen)
+0x02041678 Fader_GetTarget        # (fader, screen)
+0x020416a8 Fader_GetStep
+0x020416b0 Fader_SetStep
+0x02018274 Input_SetHandlerPriority  # remove + re-add with a new priority
+# model instances
+0x02011dfc ModelInstance_GetAnimTextureCount  # model header +0x0C
+0x02011ed4 ModelInstance_IsSkinned            # model node count (+2) != 0
+0x02011f54 ModelInstance_ShowPart             # bit set in the part mask (+0x14); meshes with part != 0xFFFF draw only when set
+0x02011f74 ModelInstance_HidePart
+0x02011f90 ModelInstance_IsPartShown
+0x02011fa4 ModelInstance_GetAttachPoint       # (inst, index, out): 6-byte s16 point from the model's +0x28 table
+0x02011fc4 ModelInstance_GetAttachPointWorld  # the same, transformed by a matrix
+0x02012014 ModelInstance_Draw                 # skinned (<= 29 nodes) or rigid path

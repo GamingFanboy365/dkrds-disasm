@@ -32,14 +32,14 @@ SpriteList_Add: @ 0x020140dc
 	beq .L0201412c
 .L0201411c:
 	adds r0, r4, #0
-	bl func_020130b4
+	bl Sprite_GetVramSize
 	adds r1, r0, #0
 	movs r0, #4
 	bl VramPool_Alloc
 	b .L0201413a
 .L0201412c:
 	adds r0, r4, #0
-	bl func_020130b4
+	bl Sprite_GetVramSize
 	adds r1, r0, #0
 	movs r0, #5
 	bl VramPool_Alloc
@@ -61,26 +61,26 @@ SpriteList_Add: @ 0x020140dc
 	ldr r1, [r4, #0x18]
 	adds r0, r5, #0
 	ldrb r1, [r1, #3]
-	bl func_02014590
+	bl ObjPalette_LoadMain
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_0201303c
+	bl Sprite_SetPalette
 	b .L0201417a
 .L02014168:
 	ldr r1, [r4, #0x18]
 	adds r0, r5, #0
 	ldrb r1, [r1, #3]
-	bl func_02014614
+	bl ObjPalette_LoadSub
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_0201303c
+	bl Sprite_SetPalette
 .L0201417a:
 	adds r0, r4, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02014180
-func_02014180: @ 0x02014180
+	thumb_func_start SpriteList_AddFromData
+SpriteList_AddFromData: @ 0x02014180
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	str r1, [sp]
@@ -99,7 +99,7 @@ func_02014180: @ 0x02014180
 	bl SpriteList_Link
 	ldr r1, [sp]
 	adds r0, r4, #0
-	bl func_02012f18
+	bl Sprite_SetData
 	ldr r1, [sp, #0x1c]
 	adds r0, r4, #0
 	bl Sprite_SetScreen
@@ -118,14 +118,14 @@ func_02014180: @ 0x02014180
 	beq .L020141e0
 .L020141d0:
 	adds r0, r4, #0
-	bl func_020130b4
+	bl Sprite_GetVramSize
 	adds r1, r0, #0
 	movs r0, #4
 	bl VramPool_Alloc
 	b .L020141ee
 .L020141e0:
 	adds r0, r4, #0
-	bl func_020130b4
+	bl Sprite_GetVramSize
 	adds r1, r0, #0
 	movs r0, #5
 	bl VramPool_Alloc
@@ -148,19 +148,19 @@ func_02014180: @ 0x02014180
 	ldr r1, [r4, #0x18]
 	adds r0, r5, #0
 	ldrb r1, [r1, #3]
-	bl func_02014590
+	bl ObjPalette_LoadMain
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_0201303c
+	bl Sprite_SetPalette
 	b .L02014230
 .L0201421e:
 	ldr r1, [r4, #0x18]
 	adds r0, r5, #0
 	ldrb r1, [r1, #3]
-	bl func_02014614
+	bl ObjPalette_LoadSub
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_0201303c
+	bl Sprite_SetPalette
 .L02014230:
 	adds r0, r4, #0
 	pop {r3, r4, r5, r6, r7, pc}
@@ -265,28 +265,28 @@ SpriteList_AddText: @ 0x020142b0
 	beq .L02014300
 .L020142f0:
 	adds r0, r4, #0
-	bl func_020130b4
+	bl Sprite_GetVramSize
 	adds r1, r0, #0
 	movs r0, #4
 	bl VramPool_Alloc
 	b .L0201430e
 .L02014300:
 	adds r0, r4, #0
-	bl func_020130b4
+	bl Sprite_GetVramSize
 	adds r1, r0, #0
 	movs r0, #5
 	bl VramPool_Alloc
 .L0201430e:
 	str r0, [r4, #0x10]
 	adds r0, r4, #0
-	bl func_020130b4
+	bl Sprite_GetVramSize
 	movs r1, #0xb
 	bl Heap_Alloc
 	adds r1, r4, #0
 	adds r1, #0xa8
 	str r0, [r1]
 	adds r0, r4, #0
-	bl func_020130b4
+	bl Sprite_GetVramSize
 	adds r1, r4, #0
 	adds r1, #0xa8
 	adds r2, r0, #0
@@ -294,7 +294,7 @@ SpriteList_AddText: @ 0x020142b0
 	movs r0, #0
 	blx MIi_CpuClear32
 	adds r0, r4, #0
-	bl func_020130b4
+	bl Sprite_GetVramSize
 	adds r1, r0, #0
 	adds r0, r4, #0
 	adds r0, #0xa8
@@ -311,10 +311,10 @@ SpriteList_AddText: @ 0x020142b0
 	ldr r1, [r4, #0x18]
 	ldrh r0, [r0, #0x10]
 	ldrb r1, [r1, #3]
-	bl func_02014590
+	bl ObjPalette_LoadMain
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_0201303c
+	bl Sprite_SetPalette
 	b .L02014386
 .L0201436e:
 	adds r0, r5, #0
@@ -322,10 +322,10 @@ SpriteList_AddText: @ 0x020142b0
 	ldr r1, [r4, #0x18]
 	ldrh r0, [r0, #0x10]
 	ldrb r1, [r1, #3]
-	bl func_02014614
+	bl ObjPalette_LoadSub
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_0201303c
+	bl Sprite_SetPalette
 .L02014386:
 	movs r1, #2
 	adds r0, r4, #0
@@ -343,8 +343,8 @@ SpriteList_AddText: @ 0x020142b0
 	adds r0, r4, #0
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_020143a4
-func_020143a4: @ 0x020143a4
+	thumb_func_start SpriteList_AddTextAscii
+SpriteList_AddTextAscii: @ 0x020143a4
 	push {r4, r5, r6, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1fc
@@ -366,8 +366,8 @@ func_020143a4: @ 0x020143a4
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020143d0
-func_020143d0: @ 0x020143d0
+	thumb_func_start SpriteList_AddNumber
+SpriteList_AddNumber: @ 0x020143d0
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -385,8 +385,8 @@ func_020143d0: @ 0x020143d0
 	pop {r3, r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020143f4
-func_020143f4: @ 0x020143f4
+	thumb_func_start SpriteList_AddTextAt
+SpriteList_AddTextAt: @ 0x020143f4
 	push {r3, r4, r5, lr}
 	adds r5, r3, #0
 	ldr r3, [sp, #0x14]
@@ -401,8 +401,8 @@ func_020143f4: @ 0x020143f4
 	adds r0, r4, #0
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_02014410
-func_02014410: @ 0x02014410
+	thumb_func_start SpriteList_AddTextAsciiAt
+SpriteList_AddTextAsciiAt: @ 0x02014410
 	push {r4, r5, r6, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1fc
@@ -423,7 +423,7 @@ func_02014410: @ 0x02014410
 	adds r0, r5, #0
 	add r1, sp, #8
 	adds r3, r6, #0
-	bl func_020143f4
+	bl SpriteList_AddTextAt
 	add sp, #0x1fc
 	add sp, #0x1fc
 	add sp, #0x10
@@ -432,12 +432,12 @@ func_02014410: @ 0x02014410
 data_02014448: @ 0x02014448
 	.word 0x00000408
 
-	thumb_func_start func_0201444c
-func_0201444c: @ 0x0201444c
+	thumb_func_start SpriteList_AddNumberAt
+SpriteList_AddNumberAt: @ 0x0201444c
 	push {r3, r4, r5, lr}
 	adds r5, r3, #0
 	ldr r3, [sp, #0x14]
-	bl func_020143d0
+	bl SpriteList_AddNumber
 	ldr r3, [r0]
 	ldr r2, [sp, #0x10]
 	ldr r3, [r3, #0xc]
@@ -467,8 +467,8 @@ SpriteList_Link: @ 0x02014468
 	strh r1, [r0, #8]
 	bx lr
 
-	thumb_func_start func_02014484
-func_02014484: @ 0x02014484
+	thumb_func_start SpriteList_InsertBefore
+SpriteList_InsertBefore: @ 0x02014484
 	push {r3, lr}
 	cmp r2, #0
 	bne .L02014490
@@ -492,8 +492,8 @@ func_02014484: @ 0x02014484
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020144b0
-func_020144b0: @ 0x020144b0
+	thumb_func_start SpriteList_InsertAfter
+SpriteList_InsertAfter: @ 0x020144b0
 	push {r3, lr}
 	cmp r2, #0
 	bne .L020144bc
@@ -503,7 +503,7 @@ func_020144b0: @ 0x020144b0
 	ldr r3, [r2, #8]
 	cmp r3, #0
 	bne .L020144c8
-	bl func_02014538
+	bl SpriteList_Append
 	pop {r3, pc}
 .L020144c8:
 	str r1, [r3, #4]
@@ -574,8 +574,8 @@ SpriteList_UnlinkAll: @ 0x02014520
 .L02014536:
 	pop {r4, pc}
 
-	thumb_func_start func_02014538
-func_02014538: @ 0x02014538
+	thumb_func_start SpriteList_Append
+SpriteList_Append: @ 0x02014538
 	ldr r2, [r0, #4]
 	cmp r2, #0
 	beq .L02014546
@@ -627,8 +627,8 @@ data_02014588: @ 0x02014588
 data_0201458c: @ 0x0201458c
 	.word 0x020b05c8
 
-	thumb_func_start func_02014590
-func_02014590: @ 0x02014590
+	thumb_func_start ObjPalette_LoadMain
+ObjPalette_LoadMain: @ 0x02014590
 	push {r3, r4, r5, r6, r7, lr}
 	movs r4, #0
 	mvns r4, r4
@@ -697,8 +697,8 @@ data_0201460c: @ 0x0201460c
 data_02014610: @ 0x02014610
 	.word 0x020b05d8
 
-	thumb_func_start func_02014614
-func_02014614: @ 0x02014614
+	thumb_func_start ObjPalette_LoadSub
+ObjPalette_LoadSub: @ 0x02014614
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	str r1, [sp]
@@ -707,7 +707,7 @@ func_02014614: @ 0x02014614
 	beq .L0201462c
 	ldr r1, [sp]
 	adds r0, r5, #0
-	bl func_02014590
+	bl ObjPalette_LoadMain
 	pop {r3, r4, r5, r6, r7, pc}
 .L0201462c:
 	movs r4, #0
@@ -776,8 +776,8 @@ data_020146a4: @ 0x020146a4
 data_020146a8: @ 0x020146a8
 	.word 0x020b05c8
 
-	thumb_func_start func_020146ac
-func_020146ac: @ 0x020146ac
+	thumb_func_start ObjPalette_ReleaseMain
+ObjPalette_ReleaseMain: @ 0x020146ac
 	ldr r2, data_020146c8 @ =0x020b05d8
 	ldrsb r1, [r2, r0]
 	subs3 r1, r1, 1
@@ -798,15 +798,15 @@ data_020146c8: @ 0x020146c8
 data_020146cc: @ 0x020146cc
 	.word 0x020b0608
 
-	thumb_func_start func_020146d0
-func_020146d0: @ 0x020146d0
+	thumb_func_start ObjPalette_Release
+ObjPalette_Release: @ 0x020146d0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_02014bc8
 	cmp r0, #0
 	beq .L020146e4
 	adds r0, r4, #0
-	bl func_020146ac
+	bl ObjPalette_ReleaseMain
 	pop {r4, pc}
 .L020146e4:
 	ldr r1, data_02014700 @ =0x020b05c8
@@ -829,8 +829,8 @@ data_02014700: @ 0x02014700
 data_02014704: @ 0x02014704
 	.word 0x020b05e8
 
-	thumb_func_start func_02014708
-func_02014708: @ 0x02014708
+	thumb_func_start ObjPalette_GetAsset
+ObjPalette_GetAsset: @ 0x02014708
 	lsls r1, r0, #1
 	ldr r0, data_02014710 @ =0x020b0608
 	ldrsh r0, [r0, r1]
@@ -997,8 +997,8 @@ data_02014828: @ 0x02014828
 data_0201482c: @ 0x0201482c
 	.word data_020a0764
 
-	thumb_func_start func_02014830
-func_02014830: @ 0x02014830
+	thumb_func_start Oam_PushMain
+Oam_PushMain: @ 0x02014830
 	push {r3, r4}
 	ldr r2, data_02014848 @ =0x027e00dc
 	ldr r4, [r2]
@@ -1014,8 +1014,8 @@ func_02014830: @ 0x02014830
 data_02014848: @ 0x02014848
 	.word 0x027e00dc
 
-	thumb_func_start func_0201484c
-func_0201484c: @ 0x0201484c
+	thumb_func_start Oam_PushSub
+Oam_PushSub: @ 0x0201484c
 	push {r3, r4}
 	ldr r2, data_02014864 @ =0x027e00e0
 	ldr r4, [r2]
@@ -1948,7 +1948,7 @@ data_02014f20: @ 0x02014f20
 func_02014f24: @ 0x02014f24
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02012c28
+	bl Sprite_CtorBase
 	adds r0, r4, #0
 	adds r0, #0x44
 	bl func_02015c84
@@ -2038,7 +2038,7 @@ func_02014f64: @ 0x02014f64
 	adds r0, #0x44
 	bl func_02015ca0
 	adds r0, r5, #0
-	bl func_02012e48
+	bl Sprite_BaseDtor
 	adds r0, r5, #0
 	pop {r3, r4, r5, r6, r7, pc}
 data_02014fe0: @ 0x02014fe0
@@ -2107,7 +2107,7 @@ func_02014fe8: @ 0x02014fe8
 	adds r0, #0x44
 	bl func_02015ca0
 	adds r0, r5, #0
-	bl func_02012e48
+	bl Sprite_BaseDtor
 	adds r0, r5, #0
 	bl operator_delete
 	adds r0, r5, #0
@@ -2810,8 +2810,8 @@ Sprite_SetCenter: @ 0x02015560
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0201557c
-func_0201557c: @ 0x0201557c
+	thumb_func_start Sprite_GetScaledWidth
+Sprite_GetScaledWidth: @ 0x0201557c
 	push {r3, lr}
 	adds r2, r0, #0
 	movs r1, #0x14
@@ -2822,8 +2822,8 @@ func_0201557c: @ 0x0201557c
 	asrs r0, r0, #0xc
 	pop {r3, pc}
 
-	thumb_func_start func_02015590
-func_02015590: @ 0x02015590
+	thumb_func_start Sprite_GetScaledHeight
+Sprite_GetScaledHeight: @ 0x02015590
 	push {r3, lr}
 	adds r2, r0, #0
 	movs r1, #0x16

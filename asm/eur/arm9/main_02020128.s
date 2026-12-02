@@ -3648,7 +3648,7 @@ func_02021b0c: @ 0x02021b0c
 	adds r0, r5, #0
 	adds r0, #0x78
 	add r1, sp, #0x38
-	bl func_02012008
+	bl ModelInstance_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x38
@@ -4965,7 +4965,7 @@ func_020224b8: @ 0x020224b8
 	adds r5, #0xc8
 	adds r0, r5, #0
 	add r1, sp, #0x58
-	bl func_02012008
+	bl ModelInstance_Draw
 .L02022572:
 	add r0, sp, #0x58
 	bl GeomBuffer_EndDL

@@ -1686,7 +1686,7 @@ func_0204d200: @ 0x0204d200
 	bl Sound_PlaySelect1
 	b .L0204d346
 .L0204d30c:
-	bl func_020440b4
+	bl Sound_PlayFail
 	b .L0204d346
 .L0204d312:
 	movs r1, #0
@@ -2573,7 +2573,7 @@ func_0204d9b0: @ 0x0204d9b0
 	ldr r0, [r5]
 	movs r2, #2
 	movs r3, #0x80
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	str r0, [r5, #0xc]
 	movs r0, #0xa7
 	str r0, [sp]
@@ -2597,7 +2597,7 @@ func_0204d9b0: @ 0x0204d9b0
 	ldr r0, [r5]
 	movs r2, #2
 	movs r3, #0x87
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	ldr r1, data_0204dc38 @ =0x0208d0e0
 	str r0, [r5, #0x14]
 	ldrh r2, [r1]
@@ -3021,7 +3021,7 @@ func_0204dd28: @ 0x0204dd28
 	ldr r0, [r4]
 	movs r2, #2
 	movs r3, #0x87
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	str r0, [r4, #0x14]
 	add sp, #0x14
 	pop {r3, r4, pc}
@@ -3362,7 +3362,7 @@ func_0204df80: @ 0x0204df80
 	ldr r0, data_0204e094 @ =0x027e0bb0
 	ldr r3, [r5, #4]
 	ldr r0, [r0]
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	ldr r1, [r0]
 	adds r5, r0, #0
 	ldr r1, [r1, #0x1c]
@@ -3426,7 +3426,7 @@ func_0204df80: @ 0x0204df80
 	ldr r3, [r5, #4]
 	ldr r0, [r0]
 	movs r2, #2
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	ldr r1, [r0]
 	adds r5, r0, #0
 	ldr r1, [r1, #0x1c]
@@ -3518,7 +3518,7 @@ func_0204e098: @ 0x0204e098
 	ldr r0, [r0]
 	ldr r2, [r5, r2]
 	add r1, sp, #8
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	movs r2, #0x6b
 	lsls r2, r2, #2
 	str r0, [r5, r2]
@@ -3729,11 +3729,11 @@ func_0204e25c: @ 0x0204e25c
 	add sp, #0x3c
 	pop {r3, r4, pc}
 .L0204e29e:
-	bl func_020440b4
+	bl Sound_PlayFail
 	add sp, #0x3c
 	pop {r3, r4, pc}
 .L0204e2a6:
-	bl func_020440b4
+	bl Sound_PlayFail
 	add sp, #0x3c
 	pop {r3, r4, pc}
 	.byte 0x00, 0x00
@@ -3746,7 +3746,7 @@ func_0204e2b0: @ 0x0204e2b0
 	ldrh r1, [r0, r1]
 	cmp r1, #0
 	bne .L0204e2c2
-	bl func_020440b4
+	bl Sound_PlayFail
 	pop {r3, pc}
 .L0204e2c2:
 	movs r1, #0x20
@@ -3763,11 +3763,11 @@ func_0204e2d0: @ 0x0204e2d0
 	ldrh r1, [r0, r1]
 	cmp r1, #0
 	bne .L0204e2e2
-	bl func_020440b4
+	bl Sound_PlayFail
 	pop {r3, pc}
 .L0204e2e2:
 	bl func_0204e2ec
-	bl func_020440c8
+	bl Sound_PlaySelect
 	pop {r3, pc}
 
 	thumb_func_start func_0204e2ec
@@ -3826,7 +3826,7 @@ func_0204e310: @ 0x0204e310
 	add sp, #0x3c
 	pop {r4, r5, pc}
 .L0204e352:
-	bl func_020440b4
+	bl Sound_PlayFail
 	add sp, #0x3c
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
@@ -3939,9 +3939,9 @@ func_0204e35c: @ 0x0204e35c
 	bl func_0204e12c
 .L0204e43e:
 	adds r0, r4, #0
-	blx func_020414b8
+	blx Fader_Update
 	adds r0, r4, #0
-	blx func_02041494
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .L0204e458
 	ldr r3, data_0204e470 @ =0x02099c38
@@ -4240,7 +4240,7 @@ func_0204e63c: @ 0x0204e63c
 	bl func_0204e12c
 .L0204e66e:
 	adds r0, r4, #0
-	blx func_020414b8
+	blx Fader_Update
 .L0204e674:
 	ldr r0, data_0204e748 @ =0x000001d1
 	movs r1, #1
@@ -4250,7 +4250,7 @@ func_0204e63c: @ 0x0204e63c
 	cmp r0, #0
 	bne .L0204e68c
 	adds r0, r4, #0
-	blx func_02041494
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .L0204e742
 .L0204e68c:
@@ -6934,7 +6934,7 @@ func_0204fa0c: @ 0x0204fa0c
 	ldr r0, [sp, #0xc]
 	movs r2, #2
 	movs r3, #0xa
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	adds r1, r7, #0
 	adds r1, #0xc8
 	str r0, [r1]
@@ -6963,7 +6963,7 @@ func_0204fa0c: @ 0x0204fa0c
 	add r1, sp, #0x10
 	movs r2, #2
 	movs r3, #0xaa
-	bl func_020143d4
+	bl SpriteList_AddTextAsciiAt
 	adds r1, r5, #0
 	adds r1, #0xf0
 	str r0, [r1]
@@ -6984,7 +6984,7 @@ func_0204fa0c: @ 0x0204fa0c
 	add r1, sp, #0x10
 	movs r2, #2
 	movs r3, #0xaa
-	bl func_020143d4
+	bl SpriteList_AddTextAsciiAt
 	adds r1, r5, #0
 	adds r1, #0xf4
 	str r0, [r1]
@@ -7005,7 +7005,7 @@ func_0204fa0c: @ 0x0204fa0c
 	add r1, sp, #0x10
 	movs r2, #2
 	movs r3, #0xaa
-	bl func_020143d4
+	bl SpriteList_AddTextAsciiAt
 	adds r1, r5, #0
 	adds r1, #0xf8
 	str r0, [r1]
@@ -7026,7 +7026,7 @@ func_0204fa0c: @ 0x0204fa0c
 	add r1, sp, #0x10
 	movs r2, #2
 	movs r3, #0xaa
-	bl func_020143d4
+	bl SpriteList_AddTextAsciiAt
 	adds r1, r5, #0
 	adds r1, #0xfc
 	str r0, [r1]
@@ -7047,7 +7047,7 @@ func_0204fa0c: @ 0x0204fa0c
 	add r1, sp, #0x10
 	movs r2, #2
 	movs r3, #0xaa
-	bl func_020143d4
+	bl SpriteList_AddTextAsciiAt
 	movs r1, #1
 	lsls r1, r1, #8
 	str r0, [r5, r1]
@@ -7068,7 +7068,7 @@ func_0204fa0c: @ 0x0204fa0c
 	add r1, sp, #0x10
 	movs r2, #2
 	movs r3, #0xaa
-	bl func_020143d4
+	bl SpriteList_AddTextAsciiAt
 	movs r1, #0x41
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -7091,7 +7091,7 @@ func_0204fa0c: @ 0x0204fa0c
 	adds r1, #2
 	movs r2, #2
 	movs r3, #0xaa
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	movs r1, #0x42
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -7114,7 +7114,7 @@ func_0204fa0c: @ 0x0204fa0c
 	adds r1, #2
 	movs r2, #2
 	movs r3, #0xaa
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	movs r1, #0x43
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -7136,7 +7136,7 @@ func_0204fa0c: @ 0x0204fa0c
 	adds r0, #0x7c
 	movs r2, #2
 	movs r3, #0xaa
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	movs r1, #0x11
 	lsls r1, r1, #4
 	str r0, [r5, r1]
@@ -7164,7 +7164,7 @@ func_0204fa0c: @ 0x0204fa0c
 	adds r0, #0x7c
 	movs r2, #2
 	movs r3, #0xaa
-	bl func_020143b8
+	bl SpriteList_AddTextAt
 	movs r1, #0x45
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -7295,7 +7295,7 @@ func_0204fd28: @ 0x0204fd28
 	ldr r0, data_0204fe54 @ =0x027e0bc8
 	movs r1, #0
 	ldr r0, [r0]
-	blx func_02041648
+	blx Fader_GetCurrent
 	adds r2, r0, #0
 	ldr r0, data_0204fe54 @ =0x027e0bc8
 	movs r1, #0
@@ -7305,7 +7305,7 @@ func_0204fd28: @ 0x0204fd28
 	ldr r0, data_0204fe54 @ =0x027e0bc8
 	movs r1, #1
 	ldr r0, [r0]
-	blx func_02041648
+	blx Fader_GetCurrent
 	adds r2, r0, #0
 	ldr r0, data_0204fe54 @ =0x027e0bc8
 	movs r1, #1
@@ -7702,7 +7702,7 @@ func_02050020: @ 0x02050020
 .L02050086:
 	adds r0, r4, #0
 	adds r0, #0x7c
-	bl func_02013f4c
+	bl SpriteList_Cleanup
 	movs r0, #0x46
 	lsls r0, r0, #2
 	ldr r5, [r4, r0]
@@ -7737,35 +7737,35 @@ func_020500c0: @ 0x020500c0
 	beq .L0205012a
 	ldr r0, data_020501b8 @ =0x027e0bc8
 	ldr r0, [r0]
-	blx func_020416a8
+	blx Fader_GetStep
 	adds r1, r4, #0
 	adds r1, #0xc4
 	strh r0, [r1]
 	ldr r0, data_020501b8 @ =0x027e0bc8
 	movs r1, #0
 	ldr r0, [r0]
-	blx func_02041648
+	blx Fader_GetCurrent
 	adds r1, r4, #0
 	adds r1, #0xbc
 	strh r0, [r1]
 	ldr r0, data_020501b8 @ =0x027e0bc8
 	movs r1, #0
 	ldr r0, [r0]
-	blx func_02041678
+	blx Fader_GetTarget
 	adds r1, r4, #0
 	adds r1, #0xc0
 	strh r0, [r1]
 	ldr r0, data_020501b8 @ =0x027e0bc8
 	movs r1, #1
 	ldr r0, [r0]
-	blx func_02041648
+	blx Fader_GetCurrent
 	adds r1, r4, #0
 	adds r1, #0xbe
 	strh r0, [r1]
 	ldr r0, data_020501b8 @ =0x027e0bc8
 	movs r1, #1
 	ldr r0, [r0]
-	blx func_02041678
+	blx Fader_GetTarget
 	adds r1, r4, #0
 	adds r1, #0xc2
 	strh r0, [r1]
@@ -7778,7 +7778,7 @@ func_020500c0: @ 0x020500c0
 	ldr r0, data_020501b8 @ =0x027e0bc8
 	ldr r1, data_020501bc @ =0x00000333
 	ldr r0, [r0]
-	blx func_020416b0
+	blx Fader_SetStep
 	movs r0, #0xbc
 	ldrsh r1, [r4, r0]
 	subs r0, #0xc6
@@ -7796,7 +7796,7 @@ func_020500c0: @ 0x020500c0
 	ldr r0, data_020501b8 @ =0x027e0bc8
 	movs r1, #0
 	ldr r0, [r0]
-	blx func_02041484
+	blx Fader_Stop
 .L0205015a:
 	movs r0, #0xbe
 	ldrsh r1, [r4, r0]
@@ -7815,11 +7815,11 @@ func_020500c0: @ 0x020500c0
 	ldr r0, data_020501b8 @ =0x027e0bc8
 	movs r1, #1
 	ldr r0, [r0]
-	blx func_02041484
+	blx Fader_Stop
 .L02050180:
 	ldr r0, data_020501b8 @ =0x027e0bc8
 	ldr r0, [r0]
-	blx func_02041494
+	blx Fader_IsFading
 	cmp r0, #0
 	bne .L020501b4
 	ldr r0, data_020501c0 @ =0x027e0bb4
@@ -7877,7 +7877,7 @@ func_020501c8: @ 0x020501c8
 .L020501f6:
 	ldr r0, data_020504e4 @ =0x027e0bc8
 	ldr r0, [r0]
-	blx func_02041494
+	blx Fader_IsFading
 	cmp r0, #0
 	beq .L02050204
 	b .L020504de
@@ -7896,7 +7896,7 @@ func_020501c8: @ 0x020501c8
 	movs r1, #0xc4
 	ldrsh r1, [r4, r1]
 	ldr r0, [r0]
-	blx func_020416b0
+	blx Fader_SetStep
 	ldr r0, data_020504e4 @ =0x027e0bc8
 	movs r2, #0xc0
 	ldrsh r2, [r4, r2]
