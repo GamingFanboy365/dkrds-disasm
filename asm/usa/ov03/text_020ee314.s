@@ -3441,7 +3441,7 @@ ov03_data_020f0110: @ 0x020f0110
 	movs r0, r0
 	movs r0, r0
 	movs r0, r0
-	.word ov03_func_020eb314, func_02030d7c, ov03_func_020eb67c, ov03_func_020eb688
+	.word ov03_func_020eb314, Obj0F9_Update, ov03_func_020eb67c, ov03_func_020eb688
 	.word func_02039684
 
 	thumb_func_start ov03_func_020f0204

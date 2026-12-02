@@ -42,7 +42,7 @@ data_0209b6ec: @ 0x0209b6ec
 	.word 0x0000000e, 0x000000a8, 0x0000000e, 0x000000c7
 	.word 0x0000000e, 0x00000000, 0x00000000
 data_0209b718: @ 0x0209b718
-	.word func_0204db0c, func_0204db58, func_0204d7e4, func_0204d8ac
+	.word func_0204db0c, Obj0F2_Update, Obj0F2_Dtor, Obj0F2_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 data_0209b738: @ 0x0209b738
 	.word 0x0000000e
@@ -56,7 +56,7 @@ data_0209b73c: @ 0x0209b73c
 	.word 0x00000058, 0x00000026, 0x00000069, 0x00000026
 	.word 0x0000007a, 0x00000000, 0x00000000
 data_0209b7b8: @ 0x0209b7b8
-	.word func_0204e2b0, func_0204e2f4, func_0204e200, func_0204e238
+	.word func_0204e2b0, Obj0F0_Update, Obj0F0_Dtor, Obj0F0_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 data_0209b7d8: @ 0x0209b7d8
 	.word func_0204f2bc, 0x00000000
@@ -65,7 +65,7 @@ data_0209b7e0: @ 0x0209b7e0
 data_0209b7e8: @ 0x0209b7e8
 	.word func_0204eec0, 0x00000000, 0x00000000, 0x00000000
 data_0209b7f8: @ 0x0209b7f8
-	.word func_0204e858, func_0204e8f0, func_0204e6e8, func_0204e79c
+	.word func_0204e858, Obj0ED_Update, Obj0ED_Dtor, Obj0ED_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 data_0209b818: @ 0x0209b818
 	.word 0x00000f6b, 0x0000002f, 0x000000a9, 0x00001136
@@ -140,7 +140,7 @@ data_0209bc18: @ 0x0209bc18
 data_0209bc20: @ 0x0209bc20
 	.word func_0204f4e4, 0x00000000, 0x00000000, 0x00000000
 data_0209bc30: @ 0x0209bc30
-	.word func_0204f484, func_0204f4b8, func_0204f42c, func_0204f454
+	.word func_0204f484, Obj0F1_Update, Obj0F1_Dtor, Obj0F1_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 data_0209bc50: @ 0x0209bc50
 	.word 0x00000001, 0x00000000, 0x00000000
@@ -208,12 +208,12 @@ data_0209bd74: @ 0x0209bd74
 	.word 0x0d280d27, 0x0d2a0d29, 0x0d2c0d2b, 0x0d2e0d2d
 	.word 0x0d300d2f, 0x00000000, 0x00000000
 data_0209bd90: @ 0x0209bd90
-	.word func_0204fe84, func_0204ff38, func_0204fdfc, func_0204fe3c
+	.word func_0204fe84, Obj0EC_Update, Obj0EC_Dtor, Obj0EC_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 data_0209bdb0: @ 0x0209bdb0
 	.word 0x0000002d, 0x00000000, 0x00000000
 data_0209bdbc: @ 0x0209bdbc
-	.word func_02051430, func_020514ac, func_020513d8, func_02051400
+	.word func_02051430, Obj0F5_Update, Obj0F5_Dtor, Obj0F5_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 data_0209bddc: @ 0x0209bddc
 	.word func_02051d30, 0x00000000
@@ -266,7 +266,7 @@ data_0209be94: @ 0x0209be94
 data_0209be9c: @ 0x0209be9c
 	.word func_02051ae4, 0x00000000, 0x00000000, 0x00000000
 data_0209beac: @ 0x0209beac
-	.word func_02051744, func_020517f8, func_020515fc, func_0205169c
+	.word func_02051744, Obj0F3_Update, Obj0F3_Dtor, Obj0F3_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 	.word func_0205175c
 data_0209bed0: @ 0x0209bed0
@@ -298,15 +298,15 @@ data_0209bf50: @ 0x0209bf50
 data_0209bf58: @ 0x0209bf58
 	.word func_02053174, 0x00000000, 0x00000000, 0x00000000
 data_0209bf68: @ 0x0209bf68
-	.word func_020528bc, func_020528ec, func_020531a4, func_020531c0
+	.word func_020528bc, Obj0EE_Update, func_020531a4, func_020531c0
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 	.word 0x00000000, 0x00000000
 data_0209bf90: @ 0x0209bf90
-	.word func_020528bc, func_020528ec, func_02052798, func_020527f8
+	.word func_020528bc, Obj0EE_Update, Obj0EE_Dtor, Obj0EE_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 	.word 0x00000000, 0x00000000
 data_0209bfb8: @ 0x0209bfb8
-	.word func_02053234, func_0205331c, func_02053494, func_020534c0
+	.word func_02053234, Obj047_Update, Obj047_Dtor, Obj047_DeletingDtor
 	.word func_0200e660, func_0205341c, func_0200e6a0, func_02053424
 data_0209bfd8: @ 0x0209bfd8
 	.word func_02054160, 0x00000000
@@ -326,7 +326,7 @@ data_0209c010: @ 0x0209c010
 	.word 0x12f912f8, 0x0bc00bc3, 0x12ff12fe, 0x12fd12fc
 	.word 0x12fb12fa, 0x00000000, 0x00000000
 data_0209c02c: @ 0x0209c02c
-	.word func_020535d4, func_020536d8, func_02053570, func_020535a0
+	.word func_020535d4, Obj0F4_Update, Obj0F4_Dtor, Obj0F4_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 data_0209c04c: @ 0x0209c04c
 	.word 0x00000002
@@ -1480,7 +1480,7 @@ data_0209fe5c: @ 0x0209fe5c
 	.word func_02019418, func_0201942c, func_0201934c, func_0205e9fc
 	.word func_0205ea08, 0x00000000, 0x00000000
 data_0209fe78: @ 0x0209fe78
-	.word func_0200e6ac, func_0200e6a8, func_0205e9c4, func_0205e9b0
+	.word func_0200e6ac, Object_Update, func_0205e9c4, func_0205e9b0
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 	.word 0x00000000, func_0205e9d8, 0x00000000, func_02031f70
 	.word 0x00000000, 0x00000000, 0x00000000, func_0205e9d4
@@ -1666,14 +1666,14 @@ data_020a03d8: @ 0x020a03d8
 	.byte 0, 0, 0
 	.word 0x00000000, 0x00000000
 data_020a03f4: @ 0x020a03f4
-	.word func_0205f758, func_0205f92c, func_0205f700, func_0205f728
+	.word func_0205f758, Obj0E6_Update, Obj0E6_Dtor, Obj0E6_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 	.word func_0200e798, 0x00000000, 0x00000000
 data_020a0420: @ 0x020a0420
 	.word func_0205f960, func_0200e7d8, func_0200f4bc, func_0205f95c
 	.word 0x00000000, 0x00000000
 data_020a0438: @ 0x020a0438
-	.word func_0205f97c, func_0205f9e8, func_0205fb74, func_0205fb80
+	.word func_0205f97c, Obj159_Update, Obj159_Dtor, Obj159_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 	.word func_0200e798, 0x00000000, 0x00000000
 data_020a0464: @ 0x020a0464

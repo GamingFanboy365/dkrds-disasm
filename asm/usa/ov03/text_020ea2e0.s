@@ -1341,7 +1341,7 @@ ov03_data_020eacc4: @ 0x020eacc4
 ov03_func_020eacc8: @ 0x020eacc8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02029204
+	bl Obj0F7_Update
 	ldr r1, ov03_data_020ead00 @ =0x00000884
 	ldr r0, [r4, r1]
 	cmp r0, #1
@@ -1662,7 +1662,7 @@ ov03_data_020eaeec: @ 0x020eaeec
 ov03_func_020eaef0: @ 0x020eaef0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202ce18
+	bl Obj0F8_Update
 	ldr r1, ov03_data_020eaf34 @ =0x00000884
 	ldr r0, [r4, r1]
 	cmp r0, #1

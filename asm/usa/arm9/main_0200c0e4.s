@@ -5167,8 +5167,8 @@ func_0200e6b0: @ 0x0200e6b0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200e6b4
-func_0200e6b4: @ 0x0200e6b4
+	thumb_func_start Object_Update
+Object_Update: @ 0x0200e6b4
 	bx lr
 	.byte 0x00, 0x00
 
@@ -5215,8 +5215,8 @@ data_0200e6fc: @ 0x0200e6fc
 data_0200e700: @ 0x0200e700
 	.word 0x027e0bec
 
-	thumb_func_start func_0200e704
-func_0200e704: @ 0x0200e704
+	thumb_func_start Object_VDtor
+Object_VDtor: @ 0x0200e704
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0200e72c @ =0x02093878
@@ -5243,8 +5243,8 @@ data_0200e730: @ 0x0200e730
 data_0200e734: @ 0x0200e734
 	.word 0x027e0bec
 
-	thumb_func_start func_0200e738
-func_0200e738: @ 0x0200e738
+	thumb_func_start Object_DeletingDtor
+Object_DeletingDtor: @ 0x0200e738
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0200e764 @ =0x02093878

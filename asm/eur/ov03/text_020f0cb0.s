@@ -3686,7 +3686,7 @@ ov03_func_020f2998: @ 0x020f2998
 	.word ov03_func_020ed820, func_0203623c, func_0202d00c, func_0202e450
 	.word 0x00000000, 0x00000000, ov03_func_020edcb0
 ov03_data_020f2b94: @ 0x020f2b94
-	.word func_020310a8, ov03_func_020ee018, ov03_func_020ee024, func_020399b0
+	.word Obj0F9_Update, ov03_func_020ee018, ov03_func_020ee024, func_020399b0
 	.word ov03_func_020edf08, func_0200e6a0, ov03_func_020edfd4, func_0200e798
 	.word 0x00000000, 0x00000000, ov03_func_020ee038, ov03_func_020e79b8
 	.word func_020329a0, func_02032f1c, func_02039920, func_02032f3c

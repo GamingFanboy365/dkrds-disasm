@@ -594,3 +594,318 @@
 0x0200ead4 PlacementList_TotalSize
 0x0200ea90 PlacementList_Next
 0x0200eaac PlacementList_NextIfType
+# object classes from the factory (tools/objects.py): ObjNNN = factory type NNN (hex); methods from the class's own vtable
+0x0200e6b4 Object_Update          # base vtable slot 1 (empty); ObjectManager_Update calls it every frame
+0x0200e704 Object_VDtor            # base vtable slot 2
+0x0200e738 Object_DeletingDtor     # base vtable slot 3; ObjectManager_DeleteAll calls it
+0x020216d8 Obj0A6_Update  # vtable 0x020960BC
+0x02021770 Obj0A6_Dtor
+0x020217a4 Obj0A6_DeletingDtor
+0x02021a24 Obj093_Update  # vtable 0x0209612C
+0x02021bb8 Obj093_Dtor
+0x02021bcc Obj093_DeletingDtor
+0x02021dac Obj117_Update  # vtable 0x02096190
+0x02022138 Obj117_Dtor
+0x02022160 Obj117_DeletingDtor
+0x02022314 Obj114_Update  # vtable 0x020962C0
+0x020225d8 Obj114_Dtor
+0x020225e4 Obj114_DeletingDtor
+0x020226d0 Obj113_Update  # vtable 0x02096330
+0x02022abc Obj113_Dtor
+0x02022ac8 Obj113_DeletingDtor
+0x02022c6c Obj11A_Update  # vtable 0x02096380
+0x02022d04 Obj11A_Dtor
+0x02022d2c Obj11A_DeletingDtor
+0x02022f14 Obj0B8_Update  # vtable 0x02096420
+0x02022f18 Obj0B8_Dtor
+0x02022f24 Obj0B8_DeletingDtor
+0x020238e8 Obj118_Update  # vtable 0x02096488
+0x02023c18 Obj118_Dtor
+0x02023c24 Obj118_DeletingDtor
+0x02023d74 Obj002_Update  # vtable 0x020964D8
+0x02023d9c Obj002_Dtor
+0x02023dc8 Obj002_DeletingDtor
+0x02023e18 Obj044_Ctor  # factory type 0x044
+0x020242ec Obj045_Update  # vtable 0x020965B4
+0x02024388 Obj045_Dtor
+0x02024394 Obj045_DeletingDtor
+0x02024444 Obj0D8_Update  # vtable 0x020965DC
+0x0202478c Obj0D8_Dtor
+0x020247b8 Obj0D8_DeletingDtor
+0x02024a24 Obj14F_Update  # vtable 0x020966DC
+0x020253a8 Obj11E_Update  # vtable 0x0209668C
+0x020254d8 Obj14F_Dtor
+0x020254e4 Obj14F_DeletingDtor
+0x020254f8 Obj11E_Dtor
+0x02025504 Obj11E_DeletingDtor
+0x0202557c Obj14B_Update  # vtable 0x0209676C
+0x02025ca8 Obj14B_Dtor
+0x02025cb4 Obj14B_DeletingDtor
+0x02025d88 Obj0A7_Update  # vtable 0x020967C4
+0x02025f84 Obj0A7_Dtor
+0x02025fb8 Obj0A7_DeletingDtor
+0x0202627c Obj041_Update  # vtable 0x02096804
+0x02026348 Obj041_Dtor
+0x02026354 Obj041_DeletingDtor
+0x020263e0 Obj059_Dtor
+0x02026400 Obj059_DeletingDtor
+0x02026428 Obj059_Update  # vtable 0x02096854
+0x0202684c Obj057_Update  # vtable 0x020968AC
+0x02026940 Obj057_Dtor
+0x02026974 Obj057_DeletingDtor
+0x02026af8 Obj038_Update  # vtable 0x020968EC
+0x02026ba8 Obj038_Dtor
+0x02026bb4 Obj038_DeletingDtor
+0x020277b4 Obj101_Update  # vtable 0x02096A28
+0x02027a40 Obj102_Update  # vtable 0x0209698C
+0x02027d08 Obj103_Dtor
+0x02027d28 Obj103_DeletingDtor
+0x02027d5c Obj103_Update  # vtable 0x020969C0
+0x02027edc Obj101_Dtor
+0x02027ee8 Obj101_DeletingDtor
+0x02027efc Obj102_Dtor
+0x02027f08 Obj102_DeletingDtor
+0x02027f98 Obj03B_Update  # vtable 0x02096AAC
+0x020284e0 Obj03E_Dtor
+0x020284ec Obj03E_DeletingDtor
+0x02028500 Obj03B_Dtor
+0x0202850c Obj03B_DeletingDtor
+0x02028520 Obj03C_Dtor
+0x0202852c Obj03C_DeletingDtor
+0x02028540 Obj03D_Dtor
+0x0202854c Obj03D_DeletingDtor
+0x02028678 Obj02B_Update  # vtable 0x02096BEC
+0x020286d0 Obj02B_Dtor
+0x020286f8 Obj02B_DeletingDtor
+0x02028d24 Obj11C_Update  # vtable 0x02096C60
+0x02028dd8 Obj11C_Dtor
+0x02028de4 Obj11C_DeletingDtor
+0x02028ec0 Obj0F7_Ctor  # factory type 0x0F7
+0x02029204 Obj0F7_Update  # vtable 0x02096D4C
+0x02029c68 Obj0F7_Dtor
+0x02029ccc Obj0F7_DeletingDtor
+0x0202b4c0 Obj068_Update  # vtable 0x02096EE0
+0x0202b4e0 Obj068_Dtor
+0x0202b4f4 Obj068_DeletingDtor
+0x0202c328 Obj143_Ctor  # factory type 0x143
+0x0202c35c Obj143_Update  # vtable 0x020970B8
+0x0202c8a0 Obj143_Dtor
+0x0202c8ac Obj143_DeletingDtor
+0x0202c96c Obj0F8_Ctor  # factory type 0x0F8
+0x0202c9d8 Obj0F8_Dtor
+0x0202ca18 Obj0F8_DeletingDtor
+0x0202ce18 Obj0F8_Update  # vtable 0x02097174
+0x0202f128 Obj11B_Update  # vtable 0x020973E8
+0x0202f334 Obj11B_Dtor
+0x0202f340 Obj11B_DeletingDtor
+0x0202fad8 Obj0A1_Update  # vtable 0x02097544
+0x0202faec Obj0A1_Dtor
+0x0202fb2c Obj0A1_DeletingDtor
+0x02030118 Obj094_Update  # vtable 0x020975A4
+0x02030488 Obj094_Dtor
+0x0203049c Obj094_DeletingDtor
+0x020306e4 Obj0F9_Ctor  # factory type 0x0F9
+0x02030868 Obj0F9_Dtor
+0x020308b8 Obj0F9_DeletingDtor
+0x02030d7c Obj0F9_Update  # vtable 0x02097630
+0x02032cb0 Obj14A_Ctor  # factory type 0x14A
+0x0203d540 Obj150_Ctor  # factory type 0x150
+0x0203d55c Obj150_Dtor
+0x0203d578 Obj150_DeletingDtor
+0x0203d60c Obj150_Update  # vtable 0x02098134
+0x02042914 Obj11D_Update  # vtable 0x02098BF4
+0x02042ab4 Obj11D_Dtor
+0x02042ac0 Obj11D_DeletingDtor
+0x02042b2c Obj111_Update  # vtable 0x02098C44
+0x02042be0 Obj111_Dtor
+0x02042c08 Obj111_DeletingDtor
+0x02042fac Obj05C_Update  # vtable 0x02098CCC
+0x02042fd0 Obj05C_Dtor
+0x02042ff8 Obj05C_DeletingDtor
+0x020443b0 Obj127_Ctor  # factory type 0x127
+0x020443d4 Obj127_Dtor
+0x02044404 Obj127_DeletingDtor
+0x020444a4 Obj127_Update  # vtable 0x020990DC
+0x0204456c Obj128_Ctor  # factory type 0x128
+0x02044590 Obj128_Dtor
+0x020445c0 Obj128_DeletingDtor
+0x020445f4 Obj128_Update  # vtable 0x020990AC
+0x020446cc Obj129_Ctor  # factory type 0x129
+0x02044718 Obj129_Dtor
+0x02044760 Obj129_DeletingDtor
+0x020448a4 Obj129_Update  # vtable 0x0209904C
+0x02044a40 Obj12A_Ctor  # factory type 0x12A
+0x02044a6c Obj12A_Dtor
+0x02044a9c Obj12A_DeletingDtor
+0x02044ae4 Obj12A_Update  # vtable 0x0209901C
+0x020466ac Obj12D_Dtor
+0x020466d8 Obj12D_DeletingDtor
+0x020467f8 Obj12D_Update  # vtable 0x02099288
+0x0204aadc Obj0EF_Ctor  # factory type 0x0EF
+0x0204ab08 Obj0EF_Dtor
+0x0204ab30 Obj0EF_DeletingDtor
+0x0204ab74 Obj0EF_Update  # vtable 0x02099B04
+0x0204cde4 Obj0F2_Ctor  # factory type 0x0F2
+0x0204ce58 Obj0F2_Dtor
+0x0204cf20 Obj0F2_DeletingDtor
+0x0204d1cc Obj0F2_Update  # vtable 0x02099B78
+0x0204d850 Obj0F0_Ctor  # factory type 0x0F0
+0x0204d874 Obj0F0_Dtor
+0x0204d8ac Obj0F0_DeletingDtor
+0x0204d968 Obj0F0_Update  # vtable 0x02099C18
+0x0204dd5c Obj0ED_Dtor
+0x0204de10 Obj0ED_DeletingDtor
+0x0204df60 Obj0ED_Update  # vtable 0x02099C7C
+0x0204e784 Obj0F1_Ctor  # factory type 0x0F1
+0x0204e7a8 Obj0F1_Dtor
+0x0204e7d0 Obj0F1_DeletingDtor
+0x0204e834 Obj0F1_Update  # vtable 0x02099E64
+0x0204f0dc Obj0EC_Ctor  # factory type 0x0EC
+0x0204f178 Obj0EC_Dtor
+0x0204f1b8 Obj0EC_DeletingDtor
+0x0204f2b4 Obj0EC_Update  # vtable 0x02099FBC
+0x02050628 Obj0F5_Ctor  # factory types 0x0F5, 0x0F6
+0x0205064c Obj0F5_Dtor
+0x02050674 Obj0F5_DeletingDtor
+0x02050720 Obj0F5_Update  # vtable 0x02099FE8
+0x020507f0 Obj0F3_Ctor  # factory type 0x0F3
+0x02050870 Obj0F3_Dtor
+0x02050904 Obj0F3_DeletingDtor
+0x02050a34 Obj0F3_Update  # vtable 0x0209A0D0
+0x020517cc Obj0EE_Ctor  # factory type 0x0EE
+0x020518cc Obj0EE_Dtor
+0x0205192c Obj0EE_DeletingDtor
+0x02051a20 Obj0EE_Update  # vtable 0x0209A1B4
+0x02052414 Obj047_Update  # vtable 0x0209A1DC
+0x0205258c Obj047_Dtor
+0x020525b8 Obj047_DeletingDtor
+0x02052668 Obj0F4_Dtor
+0x02052698 Obj0F4_DeletingDtor
+0x020527d0 Obj0F4_Update  # vtable 0x0209A250
+0x0205b5d8 Obj085_Ctor  # factory types 0x085, 0x10A, 0x116, 0x13B, 0x144
+0x0205b5dc Obj110_Ctor  # factory type 0x110
+0x0205b638 Obj10F_Ctor  # factory type 0x10F
+0x0205b694 Obj10E_Ctor  # factory type 0x10E
+0x0205b6f8 Obj0FA_Ctor  # factory type 0x0FA
+0x0205b714 Obj0FB_Ctor  # factory type 0x0FB
+0x0205b74c Obj11B_Ctor  # factory type 0x11B
+0x0205b768 Obj11A_Ctor  # factory type 0x11A
+0x0205b868 Obj14B_Ctor  # factory type 0x14B
+0x0205b884 Obj14F_Ctor  # factory type 0x14F
+0x0205b8a0 Obj101_Ctor  # factory type 0x101
+0x0205b8b4 Obj102_Ctor  # factory type 0x102
+0x0205b8c8 Obj103_Ctor  # factory type 0x103
+0x0205b8dc Obj113_Ctor  # factory type 0x113
+0x0205b8f8 Obj114_Ctor  # factory type 0x114
+0x0205b930 Obj117_Ctor  # factory type 0x117
+0x0205b94c Obj118_Ctor  # factory type 0x118
+0x0205b968 Obj11D_Ctor  # factory type 0x11D
+0x0205b984 Obj14D_Ctor  # factory type 0x14D
+0x0205b9a0 Obj14E_Ctor  # factory type 0x14E
+0x0205ba18 Obj104_Ctor  # factory type 0x104
+0x0205ba34 Obj115_Ctor  # factory type 0x115
+0x0205ba60 Obj111_Ctor  # factory type 0x111
+0x0205ba7c Obj119_Ctor  # factory type 0x119
+0x0205ba98 Obj108_Ctor  # factory type 0x108
+0x0205bae4 Obj10C_Ctor  # factory type 0x10C
+0x0205bb00 Obj084_Ctor  # factory type 0x084
+0x0205bb38 Obj0ED_Ctor  # factory type 0x0ED
+0x0205bb8c Obj12C_Ctor  # factory type 0x12C
+0x0205bba0 Obj12D_Ctor  # factory type 0x12D
+0x0205bbbc Obj142_Ctor  # factory type 0x142
+0x0205bbd8 Obj13A_Ctor  # factory type 0x13A
+0x0205bbf4 Obj0F4_Ctor  # factory type 0x0F4
+0x0205bc64 Obj13C_Ctor  # factory type 0x13C
+0x0205bcac Obj13D_Ctor  # factory type 0x13D
+0x0205bcf4 Obj13E_Ctor  # factory type 0x13E
+0x0205bd3c Obj13F_Ctor  # factory type 0x13F
+0x0205bd94 Obj140_Ctor  # factory type 0x140
+0x0205bdec Obj141_Ctor  # factory type 0x141
+0x0205be44 Obj112_Ctor  # factory type 0x112
+0x0205be60 Obj107_Ctor  # factory type 0x107
+0x0205bf64 Obj10B_Ctor  # factory type 0x10B
+0x0205bf90 Obj15D_Ctor  # factory type 0x15D
+0x0205bfac Obj15E_Ctor  # factory type 0x15E
+0x0205bfd8 Obj00B_Ctor  # factory type 0x00B
+0x0205c004 Obj0C0_Ctor  # factory type 0x0C0
+0x0205c030 Obj047_Ctor  # factory type 0x047
+0x0205c054 Obj093_Ctor  # factory types 0x093, 0x09A, 0x09B, 0x09C, 0x0B6
+0x0205c0d8 Obj0A1_Ctor  # factory types 0x0A1, 0x0A2, 0x0A3, 0x0A4
+0x0205c1fc Obj04E_Ctor  # factory types 0x04E, 0x04F, 0x050
+0x0205c258 Obj04B_Ctor  # factory types 0x04B, 0x04C, 0x04D
+0x0205c2b4 Obj08B_Ctor  # factory type 0x08B
+0x0205c34c Obj094_Ctor  # factory types 0x094, 0x095, 0x096, 0x097, 0x098, 0x099
+0x0205c3b4 Obj068_Ctor  # factory types 0x068, 0x092
+0x0205c438 Obj088_Ctor  # factory types 0x088, 0x089, 0x08A
+0x0205c488 Obj0AF_Ctor  # factory type 0x0AF
+0x0205c4d8 Obj036_Ctor  # factory type 0x036
+0x0205c504 Obj052_Ctor  # factory types 0x052, 0x055
+0x0205c554 Obj002_Ctor  # factory types 0x002, 0x054
+0x0205c5b0 Obj0E7_Ctor  # factory type 0x0E7
+0x0205c620 Obj073_Ctor  # factory type 0x073
+0x0205c69c Obj02B_Ctor  # factory type 0x02B
+0x0205c6f0 Obj038_Ctor  # factory type 0x038
+0x0205c70c Obj03E_Ctor  # factory type 0x03E
+0x0205c738 Obj03B_Ctor  # factory type 0x03B
+0x0205c764 Obj03C_Ctor  # factory type 0x03C
+0x0205c790 Obj03D_Ctor  # factory type 0x03D
+0x0205c7bc Obj09E_Ctor  # factory type 0x09E
+0x0205c8a4 Obj051_Ctor  # factory type 0x051
+0x0205c8d0 Obj0A7_Ctor  # factory type 0x0A7
+0x0205c924 Obj041_Ctor  # factory type 0x041
+0x0205c940 Obj0BB_Ctor  # factory type 0x0BB
+0x0205c964 Obj0A0_Ctor  # factory type 0x0A0
+0x0205c99c Obj09F_Ctor  # factory type 0x09F
+0x0205c9d4 Obj0B8_Ctor  # factory type 0x0B8
+0x0205ca04 Obj0A6_Ctor  # factory type 0x0A6
+0x0205ca58 Obj0D8_Ctor  # factory type 0x0D8
+0x0205ca90 Obj057_Ctor  # factory type 0x057
+0x0205cae4 Obj045_Ctor  # factory type 0x045
+0x0205caf8 Obj059_Ctor  # factory type 0x059
+0x0205cb0c Obj0A5_Ctor  # factory type 0x0A5
+0x0205cb28 Obj0D5_Ctor  # factory type 0x0D5
+0x0205cb60 Obj0B4_Ctor  # factory type 0x0B4
+0x0205cba4 Obj0AD_Ctor  # factory type 0x0AD
+0x0205cc18 Obj048_Ctor  # factory types 0x048, 0x049, 0x04A
+0x0205cc88 Obj0BF_Ctor  # factory type 0x0BF
+0x0205cd20 Obj05E_Ctor  # factory type 0x05E
+0x0205cd7c Obj05C_Ctor  # factory type 0x05C
+0x0205cd98 Obj05D_Ctor  # factory type 0x05D
+0x0205cdc8 Obj061_Ctor  # factory type 0x061
+0x0205ce70 Obj042_Ctor  # factory type 0x042
+0x0205ce8c Obj0BC_Ctor  # factory type 0x0BC
+0x0205cee0 Obj0E0_Ctor  # factory type 0x0E0
+0x0205cf88 Obj05A_Ctor  # factory type 0x05A
+0x0205cfa4 Obj05F_Ctor  # factory type 0x05F
+0x0205cff4 Obj0D9_Ctor  # factory type 0x0D9
+0x0205d02c Obj074_Ctor  # factory type 0x074
+0x0205d07c Obj075_Ctor  # factory type 0x075
+0x0205d0e4 Obj151_Ctor  # factory type 0x151
+0x0205d118 Obj0C3_Ctor  # factory type 0x0C3
+0x0205d134 Obj0FF_Ctor  # factory type 0x0FF
+0x0205d158 Obj0E3_Ctor  # factory type 0x0E3
+0x0205d1e4 Obj0E4_Ctor  # factory type 0x0E4
+0x0205d250 Obj0E5_Ctor  # factory type 0x0E5
+0x0205d29c Obj0E2_Ctor  # factory type 0x0E2
+0x0205d2e8 Obj0DE_Ctor  # factory type 0x0DE
+0x0205d334 Obj0DF_Ctor  # factory type 0x0DF
+0x0205d3a0 Obj152_Ctor  # factory types 0x152, 0x153
+0x0205d3d4 Obj154_Ctor  # factory type 0x154
+0x0205d3f8 Obj155_Ctor  # factory type 0x155
+0x0205d42c Obj156_Ctor  # factory types 0x156, 0x157
+0x0205d504 Obj158_Ctor  # factory type 0x158
+0x0205d550 Obj159_Ctor  # factory type 0x159
+0x0205d56c Obj15A_Ctor  # factory type 0x15A
+0x0205d594 Obj0E6_Ctor  # factory type 0x0E6
+0x0205d5cc Obj0DB_Ctor  # factory type 0x0DB
+0x0205d628 Obj15B_Ctor  # factory type 0x15B
+0x0205d644 Obj15C_Ctor  # factory type 0x15C
+0x0205d660 Obj0B3_Ctor  # factory type 0x0B3
+0x0205d67c Obj11C_Ctor  # factory type 0x11C
+0x0205d6a8 Obj11E_Ctor  # factory type 0x11E
+0x0205e010 Obj0E6_Dtor
+0x0205e038 Obj0E6_DeletingDtor
+0x0205e23c Obj0E6_Update  # vtable 0x0209D6BC
+0x0205e2f8 Obj159_Update  # vtable 0x0209D700
+0x0205e484 Obj159_Dtor
+0x0205e490 Obj159_DeletingDtor

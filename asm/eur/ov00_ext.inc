@@ -412,7 +412,7 @@
 	.thumb_set func_02029374, 0x02029375
 	.thumb_set func_020293d4, 0x020293d5
 	.thumb_set func_02029468, 0x02029469
-	.thumb_set func_02029530, 0x02029531
+	.thumb_set Obj0F7_Update, 0x02029531
 	.thumb_set func_02029768, 0x02029769
 	.thumb_set func_02029770, 0x02029771
 	.thumb_set func_02029794, 0x02029795
@@ -442,7 +442,7 @@
 	.thumb_set func_0202d00c, 0x0202d00d
 	.thumb_set func_0202d018, 0x0202d019
 	.thumb_set func_0202d078, 0x0202d079
-	.thumb_set func_0202d144, 0x0202d145
+	.thumb_set Obj0F8_Update, 0x0202d145
 	.thumb_set func_0202d14c, 0x0202d14d
 	.thumb_set func_0202d154, 0x0202d155
 	.thumb_set func_0202d15c, 0x0202d15d
@@ -491,7 +491,7 @@
 	.thumb_set func_02030f78, 0x02030f79
 	.thumb_set func_02030fa4, 0x02030fa5
 	.thumb_set func_02030ff4, 0x02030ff5
-	.thumb_set func_020310a8, 0x020310a9
+	.thumb_set Obj0F9_Update, 0x020310a9
 	.thumb_set func_020310b0, 0x020310b1
 	.thumb_set func_020310d4, 0x020310d5
 	.thumb_set func_020310dc, 0x020310dd

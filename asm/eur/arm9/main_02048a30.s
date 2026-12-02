@@ -5618,8 +5618,8 @@ func_0204b440: @ 0x0204b440
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204b468
-func_0204b468: @ 0x0204b468
+	thumb_func_start Obj0EF_Ctor
+Obj0EF_Ctor: @ 0x0204b468
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -5641,8 +5641,8 @@ func_0204b468: @ 0x0204b468
 data_0204b490: @ 0x0204b490
 	.word 0x0209b6a4
 
-	thumb_func_start func_0204b494
-func_0204b494: @ 0x0204b494
+	thumb_func_start Obj0EF_Dtor
+Obj0EF_Dtor: @ 0x0204b494
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0204b4b8 @ =0x0209b6a4
@@ -5661,8 +5661,8 @@ func_0204b494: @ 0x0204b494
 data_0204b4b8: @ 0x0204b4b8
 	.word 0x0209b6a4
 
-	thumb_func_start func_0204b4bc
-func_0204b4bc: @ 0x0204b4bc
+	thumb_func_start Obj0EF_DeletingDtor
+Obj0EF_DeletingDtor: @ 0x0204b4bc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0204b4e8 @ =0x0209b6a4
@@ -5697,8 +5697,8 @@ data_0204b4f8: @ 0x0204b4f8
 data_0204b4fc: @ 0x0204b4fc
 	.word Object_SetState
 
-	thumb_func_start func_0204b500
-func_0204b500: @ 0x0204b500
+	thumb_func_start Obj0EF_Update
+Obj0EF_Update: @ 0x0204b500
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r3, r4, #0

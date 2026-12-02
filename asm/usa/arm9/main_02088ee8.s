@@ -7311,12 +7311,12 @@ data_02093824: @ 0x02093824
 	.byte 0, 0
 	.word 0x00000000, 0x00000000
 data_02093840: @ 0x02093840
-	.word func_0200e6b8, func_0200e6b4, func_0200e534, func_0200e538
+	.word func_0200e6b8, Object_Update, func_0200e534, func_0200e538
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000
 data_02093878: @ 0x02093878
-	.word func_0200e6b8, func_0200e6b4, func_0200e704, func_0200e738
+	.word func_0200e6b8, Object_Update, Object_VDtor, Object_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word func_0200e7a4, 0x00000000, 0x00000000
 data_020938a4: @ 0x020938a4

@@ -284,8 +284,8 @@ func_0203046c: @ 0x0203046c
 .L02030486:
 	pop {r3, pc}
 
-	thumb_func_start func_02030488
-func_02030488: @ 0x02030488
+	thumb_func_start Obj094_Dtor
+Obj094_Dtor: @ 0x02030488
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xa4
@@ -295,8 +295,8 @@ func_02030488: @ 0x02030488
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_0203049c
-func_0203049c: @ 0x0203049c
+	thumb_func_start Obj094_DeletingDtor
+Obj094_DeletingDtor: @ 0x0203049c
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xa4
@@ -375,7 +375,7 @@ func_0203050c: @ 0x0203050c
 data_02030520: @ 0x02030520
 	.word 0xffffff88
 data_02030524: @ 0x02030524
-	.word func_0202fad8
+	.word Obj0A1_Update
 
 	thumb_func_start func_02030528
 func_02030528: @ 0x02030528
@@ -605,8 +605,8 @@ data_020306dc: @ 0x020306dc
 data_020306e0: @ 0x020306e0
 	.word 0x00000d2c
 
-	thumb_func_start func_020306e4
-func_020306e4: @ 0x020306e4
+	thumb_func_start Obj0F9_Ctor
+Obj0F9_Ctor: @ 0x020306e4
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	bl func_020347d4
@@ -799,8 +799,8 @@ data_02030860: @ 0x02030860
 data_02030864: @ 0x02030864
 	.word 0x00000d2c
 
-	thumb_func_start func_02030868
-func_02030868: @ 0x02030868
+	thumb_func_start Obj0F9_Dtor
+Obj0F9_Dtor: @ 0x02030868
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020308a8 @ =0x02097630
@@ -838,8 +838,8 @@ data_020308b0: @ 0x020308b0
 data_020308b4: @ 0x020308b4
 	.word 0x000008c8
 
-	thumb_func_start func_020308b8
-func_020308b8: @ 0x020308b8
+	thumb_func_start Obj0F9_DeletingDtor
+Obj0F9_DeletingDtor: @ 0x020308b8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020308fc @ =0x02097630
@@ -1440,8 +1440,8 @@ func_02030cc8: @ 0x02030cc8
 data_02030d78: @ 0x02030d78
 	.word 0x020d1070
 
-	thumb_func_start func_02030d7c
-func_02030d7c: @ 0x02030d7c
+	thumb_func_start Obj0F9_Update
+Obj0F9_Update: @ 0x02030d7c
 	ldr r3, data_02030d80 @ =0x0203a2fd
 	bx r3
 data_02030d80: @ 0x02030d80
@@ -5580,8 +5580,8 @@ data_02032ca8: @ 0x02032ca8
 data_02032cac: @ 0x02032cac
 	.word func_02030ad0
 
-	thumb_func_start func_02032cb0
-func_02032cb0: @ 0x02032cb0
+	thumb_func_start Obj14A_Ctor
+Obj14A_Ctor: @ 0x02032cb0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor

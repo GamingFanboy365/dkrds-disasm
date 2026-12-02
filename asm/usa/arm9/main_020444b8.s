@@ -93,8 +93,8 @@ func_02044558: @ 0x02044558
 	bl func_020442a4
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0204456c
-func_0204456c: @ 0x0204456c
+	thumb_func_start Obj128_Ctor
+Obj128_Ctor: @ 0x0204456c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0204438c
@@ -112,8 +112,8 @@ func_0204456c: @ 0x0204456c
 data_0204458c: @ 0x0204458c
 	.word data_020990ac
 
-	thumb_func_start func_02044590
-func_02044590: @ 0x02044590
+	thumb_func_start Obj128_Dtor
+Obj128_Dtor: @ 0x02044590
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020445bc @ =0x020990ac
@@ -139,8 +139,8 @@ func_02044590: @ 0x02044590
 data_020445bc: @ 0x020445bc
 	.word data_020990ac
 
-	thumb_func_start func_020445c0
-func_020445c0: @ 0x020445c0
+	thumb_func_start Obj128_DeletingDtor
+Obj128_DeletingDtor: @ 0x020445c0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020445f0 @ =0x020990ac
@@ -167,11 +167,11 @@ func_020445c0: @ 0x020445c0
 data_020445f0: @ 0x020445f0
 	.word data_020990ac
 
-	thumb_func_start func_020445f4
-func_020445f4: @ 0x020445f4
+	thumb_func_start Obj128_Update
+Obj128_Update: @ 0x020445f4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020444a4
+	bl Obj127_Update
 	adds r0, r4, #0
 	adds r0, #0xb0
 	ldr r0, [r0]
@@ -279,8 +279,8 @@ func_02044680: @ 0x02044680
 data_020446c8: @ 0x020446c8
 	.word data_0209904c
 
-	thumb_func_start func_020446cc
-func_020446cc: @ 0x020446cc
+	thumb_func_start Obj129_Ctor
+Obj129_Ctor: @ 0x020446cc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_02044198
@@ -317,8 +317,8 @@ func_020446cc: @ 0x020446cc
 data_02044714: @ 0x02044714
 	.word data_0209904c
 
-	thumb_func_start func_02044718
-func_02044718: @ 0x02044718
+	thumb_func_start Obj129_Dtor
+Obj129_Dtor: @ 0x02044718
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0204475c @ =0x0209904c
@@ -357,8 +357,8 @@ func_02044718: @ 0x02044718
 data_0204475c: @ 0x0204475c
 	.word data_0209904c
 
-	thumb_func_start func_02044760
-func_02044760: @ 0x02044760
+	thumb_func_start Obj129_DeletingDtor
+Obj129_DeletingDtor: @ 0x02044760
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020447a8 @ =0x0209904c
@@ -533,8 +533,8 @@ func_020447f4: @ 0x020447f4
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020448a4
-func_020448a4: @ 0x020448a4
+	thumb_func_start Obj129_Update
+Obj129_Update: @ 0x020448a4
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -752,8 +752,8 @@ func_02044a2c: @ 0x02044a2c
 	bl func_020442a4
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_02044a40
-func_02044a40: @ 0x02044a40
+	thumb_func_start Obj12A_Ctor
+Obj12A_Ctor: @ 0x02044a40
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_02044680
@@ -775,8 +775,8 @@ func_02044a40: @ 0x02044a40
 data_02044a68: @ 0x02044a68
 	.word data_0209901c
 
-	thumb_func_start func_02044a6c
-func_02044a6c: @ 0x02044a6c
+	thumb_func_start Obj12A_Dtor
+Obj12A_Dtor: @ 0x02044a6c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02044a98 @ =0x0209901c
@@ -802,8 +802,8 @@ func_02044a6c: @ 0x02044a6c
 data_02044a98: @ 0x02044a98
 	.word data_0209901c
 
-	thumb_func_start func_02044a9c
-func_02044a9c: @ 0x02044a9c
+	thumb_func_start Obj12A_DeletingDtor
+Obj12A_DeletingDtor: @ 0x02044a9c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02044acc @ =0x0209901c
@@ -843,11 +843,11 @@ func_02044ad0: @ 0x02044ad0
 .L02044ae2:
 	pop {r4, pc}
 
-	thumb_func_start func_02044ae4
-func_02044ae4: @ 0x02044ae4
+	thumb_func_start Obj12A_Update
+Obj12A_Update: @ 0x02044ae4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020448a4
+	bl Obj129_Update
 	adds r0, r4, #0
 	adds r0, #0xc4
 	ldr r0, [r0]
@@ -4279,8 +4279,8 @@ data_020466a4: @ 0x020466a4
 data_020466a8: @ 0x020466a8
 	.word 0x020ff6f0
 
-	thumb_func_start func_020466ac
-func_020466ac: @ 0x020466ac
+	thumb_func_start Obj12D_Dtor
+Obj12D_Dtor: @ 0x020466ac
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020466d4 @ =0x02099288
@@ -4300,8 +4300,8 @@ func_020466ac: @ 0x020466ac
 data_020466d4: @ 0x020466d4
 	.word data_02099288
 
-	thumb_func_start func_020466d8
-func_020466d8: @ 0x020466d8
+	thumb_func_start Obj12D_DeletingDtor
+Obj12D_DeletingDtor: @ 0x020466d8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02046708 @ =0x02099288
@@ -4462,8 +4462,8 @@ data_020467f0: @ 0x020467f0
 data_020467f4: @ 0x020467f4
 	.word data_02099260
 
-	thumb_func_start func_020467f8
-func_020467f8: @ 0x020467f8
+	thumb_func_start Obj12D_Update
+Obj12D_Update: @ 0x020467f8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r3, r4, #0

@@ -45,3 +45,20 @@ Objects are state machines. `Object_SetState(obj, &Class::State)` stores
 the handler and sets bit 1; each handler starts with
 `Object_StateJustEntered(obj)`, which tests and clears that bit, so the
 handler can run its one-time setup on the first frame.
+
+## Class names
+
+Object classes without a known role are named after their factory type:
+`ObjNNN_Ctor` is the constructor `Object_CreateByType` calls for type
+`0xNNN` (the lowest type when one constructor serves several), and
+`ObjNNN_Update` / `_Dtor` / `_DeletingDtor` are slots 1, 2 and 3 of the
+class's own vtable. Base vtable (`0x02093878` USA): slot 1 `Object_Update`
+(per-frame update, empty in the base class, called by
+`ObjectManager_Update`), slot 2 `Object_VDtor`, slot 3
+`Object_DeletingDtor` (called by `ObjectManager_DeleteAll`); the remaining
+slots are empty hooks plus a bounds query. Methods are only named when
+the vtable belongs to that constructor alone and lives in ARM9 (some
+constructors install a final vtable from an overlay; those classes keep
+only the `_Ctor` name for now). Classes whose role is known keep a
+descriptive name (`Mine_Ctor`, `OilSlick_Ctor`, `HomingMissile_Ctor`,
+`KeyPickup_Ctor`, ...).
