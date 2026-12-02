@@ -7442,7 +7442,7 @@ RootScene_Create: @ 0x02047e30
 	movs r1, #0
 	b .L02047ef2
 .L02047ec6:
-	bl func_0203ed40
+	bl Game_GetBootScene
 	ldr r1, data_02048120 @ =0x020d0c30
 	ldr r1, [r1]
 	cmp r1, r0

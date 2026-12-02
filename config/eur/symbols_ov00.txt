@@ -281,7 +281,7 @@ ov00_func_020f0b98 0x020f0b98 thumb
 ov00_func_020f0bb0 0x020f0bb0 thumb
 ov00_func_020f0bbc 0x020f0bbc thumb
 ov00_func_020f0cc4 0x020f0cc4 thumb
-AltRaceScene_OnVBlank 0x020f0cd4 thumb
+TokenTussleScene_OnVBlank 0x020f0cd4 thumb
 ov00_func_020f0d00 0x020f0d00 thumb
 ov00_func_020f0f90 0x020f0f90 thumb
 ov00_func_020f1060 0x020f1060 thumb
@@ -317,7 +317,7 @@ ov00_func_020f2544 0x020f2544 thumb
 ov00_func_020f259c 0x020f259c thumb
 ov00_func_020f2620 0x020f2620 thumb
 ov00_func_020f2c30 0x020f2c30 thumb
-AltRaceScene_Create 0x020f2c3c thumb
+TokenTussleScene_Create 0x020f2c3c thumb
 ov00_func_020f2c54 0x020f2c54 thumb
 ov00_func_020f305c 0x020f305c thumb
 ov00_func_020f3408 0x020f3408 thumb

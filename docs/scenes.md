@@ -306,18 +306,18 @@ record whose index is -1.
 | `+0x08` | race scene (`0x15`-`0x28`, ARM9) |
 | `+0x0C` | Balloon Touch Challenge scene (`0x29`-`0x3C`, overlay 0) |
 | `+0x10` | reverse Balloon Touch Challenge scene (`0x65`-`0x78`; the cut mode, see `unused.md`) |
-| `+0x14` | second race variant (`0x3D`-`0x50`, ARM9) |
-| `+0x18` | third race variant (`0x51`-`0x64`, overlay 0) |
+| `+0x14` | Silver Coin challenge (`0x3D`-`0x50`, ARM9, `RaceScene`) |
+| `+0x18` | Token Tussle (`0x51`-`0x64`, overlay 0, `TokenTussleScene`) |
 
 Queries: `Track_GetScene(track, column)`, `Track_GetHub`,
 `Track_HasScene`, `Hub_GetBossScene` (Dino Domain -> Tricky `0x84`,
 Sherbet Island -> Bubbler `0x86`, Snowflake Mountain -> `boss_wally`
 `0x85`, i.e. Bluey, Dragon Forest -> Smokey `0x87`), and a family of
-scene-ID predicates (`Scene_IsRace`, `Scene_IsAltRace`,
+scene-ID predicates (`Scene_IsRace`, `Scene_IsTokenTussle`,
 `Scene_IsBalloonChallenge`, `Scene_IsBattle`, `Scene_IsBoss`,
 `Scene_IsHub`, `Scene_IsMenu`, ...). Hubs only ever pick column 0 (race)
 or 1 (balloon challenge) when the player enters a track door.
 
-All three race variants load the same `forward_*.lev`; which game modes
-`+0x14` and `+0x18` stand for is not identified yet. The cut reverse
+All three race modes (race, Silver Coin, Token Tussle) load the same
+`forward_*.lev`. The cut reverse
 challenges are wired into this table like every live mode.

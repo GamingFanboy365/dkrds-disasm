@@ -3077,7 +3077,7 @@ ov00_func_020ee434: @ 0x020ee434
 	ldr r0, ov00_data_020ee5b8 @ =0x027e0bd8
 	adds r4, r1, #0
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	str r0, [sp, #4]
 	movs r0, #0x43
 	lsls r0, r0, #2
@@ -3889,7 +3889,7 @@ ov00_func_020eea0c: @ 0x020eea0c
 	bne .Lov00_020eeb72
 	ldr r0, ov00_data_020eeb84 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .Lov00_020eea8c
 	movs r1, #0x21
@@ -4031,7 +4031,7 @@ ov00_func_020eeb90: @ 0x020eeb90
 	ldr r0, ov00_data_020eed34 @ =0x027e0bd8
 	adds r4, r1, #0
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	ldrb r1, [r4]
 	movs r0, #0x3f
 	ands r0, r1
@@ -4152,7 +4152,7 @@ ov00_func_020eeb90: @ 0x020eeb90
 	str r0, [r5, r1]
 	ldr r0, ov00_data_020eed34 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .Lov00_020eecd0
 	movs r0, #0x43
@@ -4254,7 +4254,7 @@ ov00_func_020eed60: @ 0x020eed60
 	bl func_0205ab7c
 	ldr r0, ov00_data_020eeddc @ =0x027e0bd8
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .Lov00_020eed96
 	movs r0, #0x43
@@ -4464,7 +4464,7 @@ ov00_func_020eef1c: @ 0x020eef1c
 	adds r4, r0, #0
 	ldr r0, ov00_data_020eef4c @ =0x027e0bd8
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	ldr r3, [r4, #0x14]
 	adds r0, r4, #0
 	ldr r1, [r3, #8]
@@ -4759,7 +4759,7 @@ ov00_func_020ef138: @ 0x020ef138
 	bne .Lov00_020ef17c
 	ldr r0, ov00_data_020ef1a8 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .Lov00_020ef174
 	adds r0, r4, #0
@@ -5293,7 +5293,7 @@ ov00_func_020ef4e8: @ 0x020ef4e8
 	strb r1, [r4, r0]
 	ldr r0, ov00_data_020ef89c @ =0x027e0bd8
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .Lov00_020ef5a8
 	ldr r0, ov00_data_020ef8a8 @ =0x000007ac

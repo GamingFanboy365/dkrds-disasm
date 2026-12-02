@@ -2874,7 +2874,7 @@ func_0203ebd0 0x0203ebd0 thumb
 func_0203ec64 0x0203ec64 thumb
 func_0203ec9c 0x0203ec9c thumb
 func_0203ecbc 0x0203ecbc thumb
-func_0203ed40 0x0203ed40 thumb
+Game_GetBootScene 0x0203ed40 thumb
 func_0203ed64 0x0203ed64 thumb
 func_0203ee4c 0x0203ee4c thumb
 func_0203ef58 0x0203ef58 thumb

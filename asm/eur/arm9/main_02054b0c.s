@@ -903,7 +903,7 @@ data_0205519c: @ 0x0205519c
 	bne .L0205521a
 	ldr r0, data_02055270 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .L0205524e
 .L0205521a:
@@ -1292,7 +1292,7 @@ func_02055478: @ 0x02055478
 	bne .L02055500
 	ldr r0, data_0205552c @ =0x027e0bd8
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .L02055524
 .L02055500:
@@ -1588,7 +1588,7 @@ func_020555d8: @ 0x020555d8
 	bne .L02055754
 	ldr r0, data_020558a4 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .L0205575c
 .L02055754:

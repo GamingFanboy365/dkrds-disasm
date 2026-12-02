@@ -4,16 +4,16 @@
 0x020e3b04 RaceScene_DeletingDtor
 0x020e2b28 RaceScene_Update
 0x020e38d4 RaceScene_OnVBlank
-0x020eec34 AltRaceScene_Dtor        # vtable 0x020F84FC: scenes 0x51-0x64 (third race variant), battles 0x80-0x83, DK Island 0xC4-0xC7
-0x020eede8 AltRaceScene_DeletingDtor
-0x020ed12c AltRaceScene_Update
-0x020ee068 AltRaceScene_OnVBlank
+0x020eec34 TokenTussleScene_Dtor        # vtable 0x020F84FC: scenes 0x51-0x64 (third race variant), battles 0x80-0x83, DK Island 0xC4-0xC7
+0x020eede8 TokenTussleScene_DeletingDtor
+0x020ed12c TokenTussleScene_Update
+0x020ee068 TokenTussleScene_OnVBlank
 0x020f12d8 BalloonChallengeScene_Dtor        # vtable 0x020F88A8: Balloon Touch Challenges 0x29-0x3C and the cut reverse ones 0x65-0x78
 0x020f146c BalloonChallengeScene_DeletingDtor
 0x020f07b0 BalloonChallengeScene_Update
 0x020f12b4 BalloonChallengeScene_OnVBlank
 0x020e2200 RaceScene_Ctor
-0x020ec98c AltRaceScene_Ctor
+0x020ec98c TokenTussleScene_Ctor
 0x020effc0 BalloonChallengeScene_Ctor
-0x020effa8 AltRaceScene_Create
+0x020effa8 TokenTussleScene_Create
 0x020f1df4 BalloonChallengeScene_Create

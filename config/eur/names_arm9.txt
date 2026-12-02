@@ -551,7 +551,7 @@
 0x0203e948 Scene_IsHub
 0x0203e958 Scene_IsBoss
 0x0203e988 Scene_IsBattle
-0x0203e998 Scene_IsAltRace
+0x0203e998 Scene_IsTokenTussle
 0x0203e9b0 Scene_IsBalloonChallenge
 0x0203e9c0 Scene_IsMenu
 0x0203ea00 Scene_IsMultiplayerMenu
@@ -584,3 +584,5 @@
 0x020402dc Progress_HasBit08
 0x02040308 Progress_SetBit0C
 0x0204032c Progress_HasBit0C
+# propagated from usa arm9 by fingerprint
+0x0203f0ac Game_GetBootScene

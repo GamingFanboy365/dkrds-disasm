@@ -5514,8 +5514,8 @@ data_0203ed38: @ 0x0203ed38
 data_0203ed3c: @ 0x0203ed3c
 	.word 0x020d12c4
 
-	thumb_func_start func_0203ed40
-func_0203ed40: @ 0x0203ed40
+	thumb_func_start Game_GetBootScene
+Game_GetBootScene: @ 0x0203ed40
 	ldr r0, data_0203ed5c @ =0x027e0b98
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -6088,7 +6088,7 @@ Game_Init: @ 0x0203f078
 	str r1, [r0, #0x20]
 	ldr r0, data_0203f37c @ =0x027e0bcc
 	str r1, [r0]
-	bl func_0203ed40
+	bl Game_GetBootScene
 	ldr r1, data_0203f350 @ =0x020d0c04
 	str r0, [r1, #0x30]
 	ldr r0, data_0203f37c @ =0x027e0bcc

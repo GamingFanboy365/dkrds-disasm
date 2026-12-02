@@ -4781,8 +4781,8 @@ Scene_IsBattle: @ 0x0203e988
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Scene_IsAltRace
-Scene_IsAltRace: @ 0x0203e998
+	thumb_func_start Scene_IsTokenTussle
+Scene_IsTokenTussle: @ 0x0203e998
 	cmp r0, #0x51
 	blt .L0203e9a0
 	cmp r0, #0x64
@@ -5819,8 +5819,8 @@ data_0203f0a4: @ 0x0203f0a4
 data_0203f0a8: @ 0x0203f0a8
 	.word 0x020d3bf0
 
-	thumb_func_start func_0203f0ac
-func_0203f0ac: @ 0x0203f0ac
+	thumb_func_start Game_GetBootScene
+Game_GetBootScene: @ 0x0203f0ac
 	ldr r0, data_0203f0c8 @ =0x027e0b70
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -6393,7 +6393,7 @@ Game_Init: @ 0x0203f3e4
 	str r1, [r0, #0xc]
 	ldr r0, data_0203f6e8 @ =0x027e0bd8
 	str r1, [r0]
-	bl func_0203f0ac
+	bl Game_GetBootScene
 	ldr r1, data_0203f6bc @ =0x020d3528
 	str r0, [r1, #0x14]
 	ldr r0, data_0203f6e8 @ =0x027e0bd8

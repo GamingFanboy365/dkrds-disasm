@@ -21,8 +21,8 @@ byte-for-byte, and the ROMs rebuild to the original SHA-1s.
 
 | Version | Overall | Matching rebuild | Functions named | File formats documented | Bytes decoded as code | Raw-encoded insns |
 |---|---|---|---|---|---|---|
-| USA (AWDE) | **45.4%** `#########-----------` | 100% (10/10 modules) | 11.6% (1358/11741) | 48% | 68.9% (0x131740/0x1bb534) | 5 |
-| Europe (AWDP) | **45.3%** `#########-----------` | 100% (10/10 modules) | 11.4% (1337/11762) | 48% | 68.7% (0x13353e/0x1bf4b4) | 3 |
+| USA (AWDE) | **45.4%** `#########-----------` | 100% (10/10 modules) | 11.6% (1359/11741) | 48% | 68.9% (0x131740/0x1bb534) | 5 |
+| Europe (AWDP) | **45.3%** `#########-----------` | 100% (10/10 modules) | 11.4% (1338/11762) | 48% | 68.7% (0x13353e/0x1bf4b4) | 3 |
 | Download Station video demo | **53.3%** `###########---------` | 100% (2/2 modules) | 46.5% (814/1750) | 0% | 8.3% (0x33f4e/0x270ab8) | 1 |
 | May 2004 "TEST CAR" prototype | **36.6%** `#######-------------` | 100% (2/2 modules) | 13.3% (40/301) | 0% | 14.5% (0xd910/0x5de14) | 3 |
 
@@ -104,6 +104,7 @@ Symbols are named after their address: `func_02001234`, `data_...`,
 | `tools/scenes.py <ver>` | recover the scene table (docs/scenes.md) |
 | `tools/sigmatch.py`, `stubmatch.py`, `assertnames.py`, `propagate.py` | automatic function naming (docs/naming.md) |
 | `tools/progress.py` | update the progress table above |
+| `tools/debugboot.py <ver> <scene> [out]` | write a debug copy of your ROM that boots straight into a scene ID (menus/cutscenes work; hubs and races need the setup the menus normally do) |
 
 To name a function, add `<address> <name>` to
 `config/<ver>/names_<module>.txt` and run `tools/regen.sh <ver>`. The

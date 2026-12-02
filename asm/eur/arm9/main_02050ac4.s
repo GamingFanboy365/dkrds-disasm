@@ -854,7 +854,7 @@ func_02050f9c: @ 0x02050f9c
 	bne .L020511b2
 	ldr r0, data_02051278 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .L020511d6
 .L020511b2:
@@ -1056,7 +1056,7 @@ func_0205129c: @ 0x0205129c
 	bne .L0205133c
 	ldr r0, data_02051380 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .L0205135a
 .L0205133c:

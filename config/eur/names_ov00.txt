@@ -3,8 +3,8 @@
 0x020e623c RaceScene_OnVBlank
 0x020e6264 RaceScene_Dtor
 0x020e646c RaceScene_DeletingDtor
-0x020f0cd4 AltRaceScene_OnVBlank
-0x020f2c3c AltRaceScene_Create
+0x020f0cd4 TokenTussleScene_OnVBlank
+0x020f2c3c TokenTussleScene_Create
 0x020f345c BalloonChallengeScene_Update
 0x020f3f60 BalloonChallengeScene_OnVBlank
 0x020f3f84 BalloonChallengeScene_Dtor

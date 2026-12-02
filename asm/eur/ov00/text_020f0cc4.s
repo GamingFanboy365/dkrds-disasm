@@ -12,8 +12,8 @@ ov00_data_020f0ccc: @ 0x020f0ccc
 ov00_data_020f0cd0: @ 0x020f0cd0
 	.word ov00_func_020f0b98
 
-	thumb_func_start AltRaceScene_OnVBlank
-AltRaceScene_OnVBlank: @ 0x020f0cd4
+	thumb_func_start TokenTussleScene_OnVBlank
+TokenTussleScene_OnVBlank: @ 0x020f0cd4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #0x14]
@@ -3364,7 +3364,7 @@ ov00_func_020f2620: @ 0x020f2620
 	str r0, [r4, #0x10]
 	ldr r0, ov00_data_020f29bc @ =0x027e0bd8
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .Lov00_020f26c4
 	movs r0, #0xd0
@@ -3556,7 +3556,7 @@ ov00_func_020f2620: @ 0x020f2620
 .Lov00_020f2816:
 	ldr r0, ov00_data_020f29bc @ =0x027e0bd8
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .Lov00_020f284e
 	ldr r0, [r4, #0xc]
@@ -3600,7 +3600,7 @@ ov00_func_020f2620: @ 0x020f2620
 .Lov00_020f2874:
 	ldr r0, ov00_data_020f29bc @ =0x027e0bd8
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .Lov00_020f28a0
 	ldr r0, [r4, #0x1c]
@@ -3889,7 +3889,7 @@ ov00_data_020f2a04: @ 0x020f2a04
 	bl func_0204d5c8
 	ldr r0, ov00_data_020f2c18 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .Lov00_020f2ac4
 	bl func_02009398
@@ -4081,8 +4081,8 @@ ov00_func_020f2c30: @ 0x020f2c30
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start AltRaceScene_Create
-AltRaceScene_Create: @ 0x020f2c3c
+	thumb_func_start TokenTussleScene_Create
+TokenTussleScene_Create: @ 0x020f2c3c
 	push {r3, lr}
 	ldr r0, ov00_data_020f2c50 @ =0x000007b8
 	bl operator_new

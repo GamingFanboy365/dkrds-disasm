@@ -1551,7 +1551,7 @@ ov02_func_020e9650: @ 0x020e9650
 .Lov02_020e98b2:
 	ldr r0, ov02_data_020e991c @ =0x020d3558
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .Lov02_020e98ca
 	ldr r6, ov02_data_020e9978 @ =0x00000e91

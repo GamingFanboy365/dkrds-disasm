@@ -52,7 +52,9 @@ open lead.
    `0x192`-`0x195`, `0x204`), so some other code must interpret them
    (still unresolved). `0x15`-`0x28` and `0x3D`-`0x50`
    are races, `0x29`-`0x3C` Balloon Touch Challenges, `0x51`-`0x64` a third
-   race variant in ov00, `0x65`-`0x78` reverse BTC (files missing, hence
+   race variant in ov00 -- now identified: `0x3D`-`0x50` are the Silver
+   Coin challenges and `0x51`-`0x64` (plus `0xC4`-`0xC7`) Token Tussle,
+   see `engine.md` --, `0x65`-`0x78` reverse BTC (files missing, hence
    the hangs), `0xBA` is `LEVEL_WIZPIG2DEFEATEDPART3.lev`.
 3. **assets.bin graphics** (asset IDs inside the big archive):
    - `0x09B2` palette + `0x09B3`/`0x09B4` top/bottom of an unused T.T.
@@ -88,6 +90,35 @@ open lead.
    ("Alloc Failed (ID %d)", "Why: Heap Corruption!", "Why: Ran out of
    memory! ...", "Why: Unknown!").
 7. **Text**: a placeholder copyright message exists in the text data.
+
+8. **What each scene shows** (observed by forcing scene IDs on a real
+   game; complements the level file names in `scenes.md`): `0x09` main
+   menu, `0x0A`/`0x0C`/`0x14` "join game" screens, `0x0B` searching for
+   opponents, `0x0D` Nintendo Wi-Fi menu, `0x0E` character select, `0x11`
+   name entry, `0x12` track select, `0x13` race results, `0x8A` the Wish
+   Race menu, `0x90` title screen, `0x91` opening story and `0x96` its
+   second part (Taj at the start of the game), `0x92` balloon award,
+   `0x94` beach party ending, `0x95` first Wizpig defeat, `0x97`-`0x9A` the
+   wish-door unlocks for Dino Domain, Dragon Forest, Snowflake Mountain and
+   Sherbet Island, `0x9B` Drumstick unlocked, `0x9C` the lighthouse
+   launch, `0xA9`-`0xAC` / `0xAD`-`0xB0` the T.T. and Wizpig amulet
+   pieces, `0xB5` Wizpig's mouth opening, `0xB7` credits, `0xB8`-`0xBA` the
+   second Wizpig defeat and ending (`0xBA` possibly unused),
+   `0xBC`-`0xBF` the four trophy signposts. Many cutscenes (most boss
+   before/after scenes, `0xB1`-`0xB4`, `0xB6`, `0xBB`) hang when entered
+   directly, presumably because they expect state set up by the race
+   before them; IDs without a definition hang too. Labels reported for
+   `0x9D`-`0x9F` ("boss win/lose") disagree with their level files
+   (`TRICKYBOSS_BEFORERACE` / `_WIN` / `_LOSE`); the files are
+   authoritative.
+9. **Online service**: Nintendo Wi-Fi Connection, and with it the
+   game's online modes, shut down on 2014-05-20.
+10. **Early menu button labels** in asset `0x0CCD` (see item 3): Adventure,
+   Adventure 2, Single Player, Single Race, Battle, Token Tussle, Coin
+   Challenge Race, Item Mode, Control Options, Sound Settings,
+   Single-Card Mode, Multi-Card Mode, Share Data, New. The unused emotes
+   (item 3) are Drumstick angry, Wizpig sad/angry and Taj sad/laughing
+   expressions.
 
 ## Related builds handled in this repo
 

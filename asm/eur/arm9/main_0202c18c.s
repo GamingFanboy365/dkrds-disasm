@@ -3350,7 +3350,7 @@ func_0202db10: @ 0x0202db10
 	bne .L0202db4c
 	ldr r0, data_0202db78 @ =0x027e0bd8
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .L0202db50
 .L0202db4c:

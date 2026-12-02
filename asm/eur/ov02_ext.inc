@@ -347,7 +347,7 @@
 	.thumb_set func_0203e6e4, 0x0203e6e5
 	.thumb_set Scene_IsHub, 0x0203e949
 	.thumb_set Scene_IsBattle, 0x0203e989
-	.thumb_set Scene_IsAltRace, 0x0203e999
+	.thumb_set Scene_IsTokenTussle, 0x0203e999
 	.thumb_set func_0203ea24, 0x0203ea25
 	.thumb_set func_0203eb84, 0x0203eb85
 	.thumb_set func_0203ecb4, 0x0203ecb5

@@ -2520,13 +2520,13 @@ ov00_data_020fb1f8: @ 0x020fb1f8
 	.word ov00_func_020e98c4, 0x00000000, 0x00000000
 ov00_data_020fb214: @ 0x020fb214
 	.word ov00_func_020f18b4, ov00_func_020f1a68, SceneBase_Start, ov00_func_020efc88
-	.word SceneBase_Shutdown, AltRaceScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
+	.word SceneBase_Shutdown, TokenTussleScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 ov00_data_020fb234: @ 0x020fb234
 	.word 0x00000000
 ov00_data_020fb238: @ 0x020fb238
 	.word 0x00000000, 0x00000000
 ov00_data_020fb240: @ 0x020fb240
-	.word AltRaceScene_Create
+	.word TokenTussleScene_Create
 ov00_data_020fb244: @ 0x020fb244
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 ov00_data_020fb254: @ 0x020fb254
