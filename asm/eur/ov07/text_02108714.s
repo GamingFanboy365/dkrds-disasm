@@ -2762,7 +2762,7 @@ ov07_func_02109cd0: @ 0x02109cd0
 	cmp r0, #2
 	bne .Lov07_02109d50
 	ldr r0, ov07_data_02109fb4 @ =0x020d3de8
-	bl Progress_IsAllUnlocked
+	bl Progress_IsAdventure2Started
 	cmp r0, #0
 	beq .Lov07_02109d50
 .Lov07_02109d46:
@@ -3011,13 +3011,13 @@ ov07_func_02109cd0: @ 0x02109cd0
 	ldr r0, ov07_data_02109fd4 @ =0x020d3b7c
 	strb r1, [r0, #0x10]
 	ldr r0, ov07_data_02109fb4 @ =0x020d3de8
-	bl Progress_IsAllUnlocked
+	bl Progress_IsAdventure2Started
 	cmp r0, #0
 	bne .Lov07_02109f42
 	ldr r0, ov07_data_02109fb4 @ =0x020d3de8
 	bl Progress_Clear
 	ldr r0, ov07_data_02109fb4 @ =0x020d3de8
-	bl Progress_SetAllUnlocked
+	bl Progress_SetAdventure2Started
 .Lov07_02109f42:
 	ldr r0, ov07_data_02109fb0 @ =0x020d355c
 	ldr r0, [r0]

@@ -7304,7 +7304,7 @@ func_0203fc68: @ 0x0203fc68
 	cmp r0, #0
 	bne .L0203fc84
 	ldr r0, data_0203fc8c @ =0x020d3de8
-	bl Progress_IsAllUnlocked
+	bl Progress_IsAdventure2Started
 	cmp r0, #0
 	bne .L0203fc84
 .L0203fc80:
@@ -7818,22 +7818,22 @@ func_0203ff64: @ 0x0203ff64
 .L0203ffce:
 	ldr r0, data_02040040 @ =0x020d3de8
 	movs r1, #0x10
-	bl func_0204032c
+	bl Progress_HasBit0C
 	cmp r0, #0
 	beq .L02040034
 	ldr r0, data_02040040 @ =0x020d3de8
 	movs r1, #0x11
-	bl func_0204032c
+	bl Progress_HasBit0C
 	cmp r0, #0
 	beq .L02040034
 	ldr r0, data_02040040 @ =0x020d3de8
 	movs r1, #0x12
-	bl func_0204032c
+	bl Progress_HasBit0C
 	cmp r0, #0
 	beq .L02040034
 	ldr r0, data_02040040 @ =0x020d3de8
 	movs r1, #0x13
-	bl func_0204032c
+	bl Progress_HasBit0C
 	cmp r0, #0
 	beq .L02040034
 	movs r0, #1
@@ -8126,8 +8126,8 @@ data_020401d4: @ 0x020401d4
 data_020401d8: @ 0x020401d8
 	.word 0x020d3e48
 
-	thumb_func_start func_020401dc
-func_020401dc: @ 0x020401dc
+	thumb_func_start Progress_SetMiscFlags
+Progress_SetMiscFlags: @ 0x020401dc
 	ldr r2, data_020401e8 @ =0x00000508
 	ldr r3, [r0, r2]
 	orrs r1, r3
@@ -8137,8 +8137,8 @@ func_020401dc: @ 0x020401dc
 data_020401e8: @ 0x020401e8
 	.word 0x00000508
 
-	thumb_func_start func_020401ec
-func_020401ec: @ 0x020401ec
+	thumb_func_start Progress_HasMiscFlags
+Progress_HasMiscFlags: @ 0x020401ec
 	ldr r2, data_02040200 @ =0x00000508
 	ldr r0, [r0, r2]
 	ands r0, r1
@@ -8153,8 +8153,8 @@ func_020401ec: @ 0x020401ec
 data_02040200: @ 0x02040200
 	.word 0x00000508
 
-	thumb_func_start func_02040204
-func_02040204: @ 0x02040204
+	thumb_func_start Progress_GetMiscFlags
+Progress_GetMiscFlags: @ 0x02040204
 	ldr r1, data_0204020c @ =0x00000508
 	ldr r0, [r0, r1]
 	bx lr
@@ -8162,8 +8162,8 @@ func_02040204: @ 0x02040204
 data_0204020c: @ 0x0204020c
 	.word 0x00000508
 
-	thumb_func_start func_02040210
-func_02040210: @ 0x02040210
+	thumb_func_start Progress_PutMiscFlags
+Progress_PutMiscFlags: @ 0x02040210
 	ldr r2, data_02040218 @ =0x00000508
 	str r1, [r0, r2]
 	bx lr
@@ -8171,8 +8171,8 @@ func_02040210: @ 0x02040210
 data_02040218: @ 0x02040218
 	.word 0x00000508
 
-	thumb_func_start func_0204021c
-func_0204021c: @ 0x0204021c
+	thumb_func_start Progress_SetHubFlag
+Progress_SetHubFlag: @ 0x0204021c
 	adds r2, r0, #0
 	adds r2, #0x6a
 	ldrb r3, [r2]
@@ -8186,8 +8186,8 @@ func_0204021c: @ 0x0204021c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02040234
-func_02040234: @ 0x02040234
+	thumb_func_start Progress_HasHubFlag
+Progress_HasHubFlag: @ 0x02040234
 	adds r0, #0x6a
 	ldrb r3, [r0]
 	movs r0, #1
@@ -8202,8 +8202,8 @@ func_02040234: @ 0x02040234
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204024c
-func_0204024c: @ 0x0204024c
+	thumb_func_start Progress_SetAdventureFlags
+Progress_SetAdventureFlags: @ 0x0204024c
 	ldr r2, data_02040270 @ =0x020d355c
 	ldr r2, [r2]
 	cmp r2, #0
@@ -8268,8 +8268,8 @@ data_020402b0: @ 0x020402b0
 data_020402b4: @ 0x020402b4
 	.word 0x00000115
 
-	thumb_func_start func_020402b8
-func_020402b8: @ 0x020402b8
+	thumb_func_start Progress_SetBit08
+Progress_SetBit08: @ 0x020402b8
 	ldr r2, data_020402d8 @ =0x020d355c
 	ldr r2, [r2]
 	cmp r2, #0
@@ -8291,8 +8291,8 @@ func_020402b8: @ 0x020402b8
 data_020402d8: @ 0x020402d8
 	.word 0x020d355c
 
-	thumb_func_start func_020402dc
-func_020402dc: @ 0x020402dc
+	thumb_func_start Progress_HasBit08
+Progress_HasBit08: @ 0x020402dc
 	ldr r2, data_02040304 @ =0x020d355c
 	ldr r2, [r2]
 	cmp r2, #0
@@ -8318,8 +8318,8 @@ func_020402dc: @ 0x020402dc
 data_02040304: @ 0x02040304
 	.word 0x020d355c
 
-	thumb_func_start func_02040308
-func_02040308: @ 0x02040308
+	thumb_func_start Progress_SetBit0C
+Progress_SetBit0C: @ 0x02040308
 	ldr r2, data_02040328 @ =0x020d355c
 	ldr r2, [r2]
 	cmp r2, #0
@@ -8341,8 +8341,8 @@ func_02040308: @ 0x02040308
 data_02040328: @ 0x02040328
 	.word 0x020d355c
 
-	thumb_func_start func_0204032c
-func_0204032c: @ 0x0204032c
+	thumb_func_start Progress_HasBit0C
+Progress_HasBit0C: @ 0x0204032c
 	ldr r2, data_02040354 @ =0x020d355c
 	ldr r2, [r2]
 	cmp r2, #0

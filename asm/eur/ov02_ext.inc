@@ -368,13 +368,13 @@
 	.thumb_set func_0204006c, 0x0204006d
 	.thumb_set Progress_GetField22, 0x020400dd
 	.thumb_set func_020401b4, 0x020401b5
-	.thumb_set func_020401ec, 0x020401ed
-	.thumb_set func_02040234, 0x02040235
+	.thumb_set Progress_HasMiscFlags, 0x020401ed
+	.thumb_set Progress_HasHubFlag, 0x02040235
 	.thumb_set func_020403ac, 0x020403ad
 	.thumb_set func_0204047c, 0x0204047d
 	.thumb_set func_020404b0, 0x020404b1
 	.thumb_set func_020404d4, 0x020404d5
-	.thumb_set Progress_IsAllUnlocked, 0x02040661
+	.thumb_set Progress_IsAdventure2Started, 0x02040661
 	.thumb_set func_02040668, 0x02040669
 	.thumb_set func_020406a8, 0x020406a9
 	.thumb_set func_020406f8, 0x020406f9

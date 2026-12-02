@@ -455,14 +455,14 @@
 0x02017314 Touch_GetPos           # (&x, &y) -> nonzero while touching
 0x020172a8 Touch_IsDown
 0x020172b4 Touch_JustTouched
-# progress record (global 0x020D14BC); +0x64 "everything unlocked" overrides the getters while the mode at 0x020D0C2C is 0
+# progress record (global 0x020D14BC); game mode at 0x020D0C2C: 0 Adventure, 1 (probably Tracks), 2 Adventure 2. +0x64 = Adventure 2 started: Adventure 1 then reads as complete
 0x0203fc8c Progress_HasFlags      # (prog, mask): (flags +4 & mask) == mask
 0x0203f974 Progress_GetBalloons   # +0x23; 47 (all) when +0x64 is set
 0x0203f950 Progress_AddBalloon
 0x0203fc4c Progress_GetField22    # 4 when +0x64 is set
 0x0203f944 Progress_Clear         # zeroes 0x28 bytes
-0x020401c0 Progress_SetAllUnlocked
-0x020401c8 Progress_IsAllUnlocked
+0x020401c0 Progress_SetAdventure2Started
+0x020401c8 Progress_IsAdventure2Started
 0x02017df4 VramPool_Free          # (pool, offset, size)
 0x02016d04 Texture_FreeVram       # texture data from pool 0 (+0x02), palette from pool 1 (+0x04)
 0x02016b88 Texture_Init           # (slot, data, flag)
@@ -575,3 +575,15 @@
 0x02009484 Net_GetPlayerCount     # session slot 0x30
 0x02009ee4 WifiSession_GetConnectedMask # DWC AID bitmap while connected (state 5)
 0x02009f2c WifiSession_GetPlayerCount   # popcount of slot 0x24
+0x0203fd48 Progress_SetMiscFlags  # flags word at +0x508 (not per adventure)
+0x0203fd58 Progress_HasMiscFlags
+0x0203fd70 Progress_GetMiscFlags
+0x0203fd7c Progress_PutMiscFlags
+0x0203fd88 Progress_SetHubFlag    # (prog, hub scene 0x79..): bit (scene - 0x79) of +0x6A
+0x0203fda0 Progress_HasHubFlag
+0x0203fdb8 Progress_SetAdventureFlags # byte +0x114 in Adventure (mode 0), +0x115 in Adventure 2 (mode 2)
+0x0203fde4 Progress_HasAdventureFlags
+0x0203fe20 Progress_SetBit08      # (prog, bit) in +0x08; ignored in Adventure once Adventure 2 has started
+0x0203fe44 Progress_HasBit08      # true for every bit in Adventure once Adventure 2 has started
+0x0203fe70 Progress_SetBit0C
+0x0203fe94 Progress_HasBit0C

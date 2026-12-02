@@ -2318,7 +2318,7 @@ data_0205da9c: @ 0x0205da9c
 data_0205daa0: @ 0x0205daa0
 	.word 0x020d1a00
 data_0205daa4: @ 0x0205daa4
-	.word func_0203fd7c
+	.word Progress_PutMiscFlags
 data_0205daa8: @ 0x0205daa8
 	.word 0x020d19ec
 data_0205daac: @ 0x0205daac

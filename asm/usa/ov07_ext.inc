@@ -85,15 +85,15 @@
 	.thumb_set func_0203f9b4, 0x0203f9b5
 	.thumb_set func_0203fc30, 0x0203fc31
 	.thumb_set Progress_GetField22, 0x0203fc4d
-	.thumb_set func_0203fd58, 0x0203fd59
+	.thumb_set Progress_HasMiscFlags, 0x0203fd59
 	.thumb_set func_02040110, 0x02040111
 	.thumb_set func_02040118, 0x02040119
 	.thumb_set func_02040128, 0x02040129
 	.thumb_set func_02040130, 0x02040131
 	.thumb_set func_02040140, 0x02040141
 	.thumb_set func_02040148, 0x02040149
-	.thumb_set Progress_SetAllUnlocked, 0x020401c1
-	.thumb_set Progress_IsAllUnlocked, 0x020401c9
+	.thumb_set Progress_SetAdventure2Started, 0x020401c1
+	.thumb_set Progress_IsAdventure2Started, 0x020401c9
 	.thumb_set func_02040870, 0x02040871
 	.thumb_set func_02040884, 0x02040885
 	.thumb_set func_020408c0, 0x020408c1

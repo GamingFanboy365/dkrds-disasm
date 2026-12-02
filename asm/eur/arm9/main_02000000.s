@@ -1255,7 +1255,7 @@ data_020013fc: @ 0x020013fc
 	movs r0, #0
 	str r0, [sp, #0xc]
 	ldr r0, data_0200160c @ =0x020d3de8
-	bl func_02040204
+	bl Progress_GetMiscFlags
 	str r0, [sp, #0xc]
 	ldr r0, data_02001610 @ =0x027e0bc0
 	ldr r3, data_02001614 @ =0x0000ffff

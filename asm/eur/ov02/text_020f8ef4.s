@@ -5161,22 +5161,22 @@ ov02_func_020fb544: @ 0x020fb544
 .Lov02_020fb740:
 	ldr r0, ov02_data_020fb89c @ =0x020d3de8
 	movs r1, #8
-	bl func_020401ec
+	bl Progress_HasMiscFlags
 	cmp r0, #0
 	bne .Lov02_020fb770
 	ldr r0, ov02_data_020fb89c @ =0x020d3de8
 	movs r1, #0x10
-	bl func_020401ec
+	bl Progress_HasMiscFlags
 	cmp r0, #0
 	bne .Lov02_020fb770
 	ldr r0, ov02_data_020fb89c @ =0x020d3de8
 	movs r1, #0x20
-	bl func_020401ec
+	bl Progress_HasMiscFlags
 	cmp r0, #0
 	bne .Lov02_020fb770
 	ldr r0, ov02_data_020fb89c @ =0x020d3de8
 	movs r1, #0x40
-	bl func_020401ec
+	bl Progress_HasMiscFlags
 	cmp r0, #0
 	beq .Lov02_020fb774
 .Lov02_020fb770:
@@ -5189,12 +5189,12 @@ ov02_func_020fb544: @ 0x020fb544
 	movs r1, #1
 	ldr r0, ov02_data_020fb89c @ =0x020d3de8
 	lsls r1, r1, #0xc
-	bl func_020401ec
+	bl Progress_HasMiscFlags
 	b .Lov02_020fb790
 .Lov02_020fb784:
 	ldr r0, ov02_data_020fb89c @ =0x020d3de8
 	movs r1, #4
-	bl func_020401ec
+	bl Progress_HasMiscFlags
 	b .Lov02_020fb790
 .Lov02_020fb78e:
 	movs r0, #1
@@ -6463,22 +6463,22 @@ ov02_func_020fbfe8: @ 0x020fbfe8
 .Lov02_020fc1d8:
 	ldr r0, ov02_data_020fc370 @ =0x020d3de8
 	movs r1, #8
-	bl func_020401ec
+	bl Progress_HasMiscFlags
 	cmp r0, #0
 	bne .Lov02_020fc208
 	ldr r0, ov02_data_020fc370 @ =0x020d3de8
 	movs r1, #0x10
-	bl func_020401ec
+	bl Progress_HasMiscFlags
 	cmp r0, #0
 	bne .Lov02_020fc208
 	ldr r0, ov02_data_020fc370 @ =0x020d3de8
 	movs r1, #0x20
-	bl func_020401ec
+	bl Progress_HasMiscFlags
 	cmp r0, #0
 	bne .Lov02_020fc208
 	ldr r0, ov02_data_020fc370 @ =0x020d3de8
 	movs r1, #0x40
-	bl func_020401ec
+	bl Progress_HasMiscFlags
 	cmp r0, #0
 	beq .Lov02_020fc20c
 .Lov02_020fc208:
@@ -6491,12 +6491,12 @@ ov02_func_020fbfe8: @ 0x020fbfe8
 	movs r1, #1
 	ldr r0, ov02_data_020fc370 @ =0x020d3de8
 	lsls r1, r1, #0xc
-	bl func_020401ec
+	bl Progress_HasMiscFlags
 	b .Lov02_020fc228
 .Lov02_020fc21c:
 	ldr r0, ov02_data_020fc370 @ =0x020d3de8
 	movs r1, #4
-	bl func_020401ec
+	bl Progress_HasMiscFlags
 	b .Lov02_020fc228
 .Lov02_020fc226:
 	movs r0, #1

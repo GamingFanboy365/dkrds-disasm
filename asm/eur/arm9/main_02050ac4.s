@@ -6513,7 +6513,7 @@ func_02053cc8: @ 0x02053cc8
 	cmp r1, r0
 	beq .L02053d00
 	ldr r0, data_02053d08 @ =0x020d3de8
-	bl func_020401dc
+	bl Progress_SetMiscFlags
 	ldr r1, data_02053d0c @ =0x0209c054
 	ldr r0, data_02053d08 @ =0x020d3de8
 	ldrh r1, [r1, r4]
@@ -6569,7 +6569,7 @@ func_02053d14: @ 0x02053d14
 	cmp r0, #0
 	bne .L02053d52
 	ldr r0, data_02053d6c @ =0x020d3de8
-	bl Progress_IsAllUnlocked
+	bl Progress_IsAdventure2Started
 	cmp r0, #0
 	beq .L02053d56
 .L02053d52:
@@ -6583,7 +6583,7 @@ func_02053d14: @ 0x02053d14
 	pop {r3, pc}
 .L02053d5e:
 	ldr r0, data_02053d6c @ =0x020d3de8
-	bl func_020401ec
+	bl Progress_HasMiscFlags
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_02053d68: @ 0x02053d68

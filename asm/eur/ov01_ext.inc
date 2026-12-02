@@ -419,13 +419,13 @@
 	.thumb_set Progress_HasFlags, 0x0204011d
 	.thumb_set func_02040148, 0x02040149
 	.thumb_set func_02040174, 0x02040175
-	.thumb_set func_020401dc, 0x020401dd
-	.thumb_set func_020401ec, 0x020401ed
-	.thumb_set func_0204021c, 0x0204021d
-	.thumb_set func_0204024c, 0x0204024d
+	.thumb_set Progress_SetMiscFlags, 0x020401dd
+	.thumb_set Progress_HasMiscFlags, 0x020401ed
+	.thumb_set Progress_SetHubFlag, 0x0204021d
+	.thumb_set Progress_SetAdventureFlags, 0x0204024d
 	.thumb_set func_02040278, 0x02040279
-	.thumb_set func_020402dc, 0x020402dd
-	.thumb_set func_0204032c, 0x0204032d
+	.thumb_set Progress_HasBit08, 0x020402dd
+	.thumb_set Progress_HasBit0C, 0x0204032d
 	.thumb_set func_020403ac, 0x020403ad
 	.thumb_set func_02040444, 0x02040445
 	.thumb_set func_020405f0, 0x020405f1

@@ -4612,7 +4612,7 @@ func_0205ee14: @ 0x0205ee14
 	str r1, [r0]
 	ldr r0, data_0205ee68 @ =0x020d3de8
 	ldr r1, [r4, #8]
-	bl func_02040210
+	bl Progress_PutMiscFlags
 	ldrb r1, [r4, #0x10]
 	ldr r0, data_0205ee6c @ =0x020d3568
 	str r1, [r0]

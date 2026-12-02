@@ -1149,7 +1149,7 @@ ov02_func_02101b18: @ 0x02101b18
 	bne .Lov02_02101b3c
 	ldr r0, ov02_data_02101c0c @ =0x020d3de8
 	movs r1, #0x80
-	bl func_020401ec
+	bl Progress_HasMiscFlags
 	cmp r0, #0
 	beq .Lov02_02101b78
 .Lov02_02101b3c:
@@ -1159,7 +1159,7 @@ ov02_func_02101b18: @ 0x02101b18
 	movs r1, #1
 	ldr r0, ov02_data_02101c0c @ =0x020d3de8
 	lsls r1, r1, #8
-	bl func_020401ec
+	bl Progress_HasMiscFlags
 	cmp r0, #0
 	beq .Lov02_02101b78
 .Lov02_02101b50:
@@ -1169,7 +1169,7 @@ ov02_func_02101b18: @ 0x02101b18
 	movs r1, #2
 	ldr r0, ov02_data_02101c0c @ =0x020d3de8
 	lsls r1, r1, #8
-	bl func_020401ec
+	bl Progress_HasMiscFlags
 	cmp r0, #0
 	beq .Lov02_02101b78
 .Lov02_02101b64:
@@ -1179,7 +1179,7 @@ ov02_func_02101b18: @ 0x02101b18
 	movs r1, #1
 	ldr r0, ov02_data_02101c0c @ =0x020d3de8
 	lsls r1, r1, #0xa
-	bl func_020401ec
+	bl Progress_HasMiscFlags
 	cmp r0, #0
 	bne .Lov02_02101bcc
 .Lov02_02101b78:

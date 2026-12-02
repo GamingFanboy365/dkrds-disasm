@@ -1250,7 +1250,7 @@ data_020013f4: @ 0x020013f4
 	movs r0, #0
 	str r0, [sp, #0xc]
 	ldr r0, data_020015f0 @ =0x020d14bc
-	bl func_0203fd70
+	bl Progress_GetMiscFlags
 	str r0, [sp, #0xc]
 	ldr r0, data_020015f4 @ =0x027e0bbc
 	ldr r3, data_020015f8 @ =0x0000ffff

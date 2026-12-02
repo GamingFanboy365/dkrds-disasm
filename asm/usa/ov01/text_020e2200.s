@@ -3395,7 +3395,7 @@ ov01_func_020e3cf0: @ 0x020e3cf0
 .Lov01_020e3d06:
 	ldr r0, ov01_data_020e3d54 @ =0x020d14bc
 	ldr r1, [r5]
-	bl func_0203fe44
+	bl Progress_HasBit08
 	cmp r0, #0
 	beq .Lov01_020e3d18
 	adds r0, r6, #1
@@ -3404,7 +3404,7 @@ ov01_func_020e3cf0: @ 0x020e3cf0
 .Lov01_020e3d18:
 	ldr r0, ov01_data_020e3d54 @ =0x020d14bc
 	ldr r1, [r5]
-	bl func_0203fe94
+	bl Progress_HasBit0C
 	cmp r0, #0
 	beq .Lov01_020e3d2a
 	adds r0, r4, #1
@@ -3703,7 +3703,7 @@ ov01_func_020e3df4: @ 0x020e3df4
 	bne .Lov01_020e3f5a
 	ldr r0, ov01_data_020e4144 @ =0x020d14bc
 	ldr r1, [sp, #8]
-	bl func_0203fe44
+	bl Progress_HasBit08
 	cmp r0, #0
 	bne .Lov01_020e3f6e
 	movs r1, #0x97
@@ -3714,7 +3714,7 @@ ov01_func_020e3df4: @ 0x020e3df4
 .Lov01_020e3f5a:
 	ldr r0, ov01_data_020e4144 @ =0x020d14bc
 	ldr r1, [sp, #8]
-	bl func_0203fe94
+	bl Progress_HasBit0C
 	cmp r0, #0
 	bne .Lov01_020e3f6e
 	movs r1, #0x97
@@ -6157,7 +6157,7 @@ ov01_func_020e5120: @ 0x020e5120
 	cmp r1, #0x7f
 	beq .Lov01_020e5188
 	ldr r0, ov01_data_020e5250 @ =0x020d14bc
-	bl func_0203fd88
+	bl Progress_SetHubFlag
 .Lov01_020e5188:
 	ldr r0, ov01_data_020e5254 @ =0x020d0c04
 	movs r1, #1

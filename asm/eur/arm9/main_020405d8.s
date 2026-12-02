@@ -86,15 +86,15 @@ func_02040634: @ 0x02040634
 data_02040654: @ 0x02040654
 	.word 0x020d355c
 
-	thumb_func_start Progress_SetAllUnlocked
-Progress_SetAllUnlocked: @ 0x02040658
+	thumb_func_start Progress_SetAdventure2Started
+Progress_SetAdventure2Started: @ 0x02040658
 	movs r1, #1
 	adds r0, #0x64
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start Progress_IsAllUnlocked
-Progress_IsAllUnlocked: @ 0x02040660
+	thumb_func_start Progress_IsAdventure2Started
+Progress_IsAdventure2Started: @ 0x02040660
 	adds r0, #0x64
 	ldrb r0, [r0]
 	bx lr

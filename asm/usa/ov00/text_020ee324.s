@@ -5877,12 +5877,12 @@ ov00_func_020f0f9c: @ 0x020f0f9c
 	str r0, [sp]
 	ldr r0, ov00_data_020f11f8 @ =0x020d14bc
 	ldr r1, [sp]
-	bl func_0203fe94
+	bl Progress_HasBit0C
 	cmp r0, #0
 	bne .Lov00_020f1156
 	ldr r0, ov00_data_020f11f8 @ =0x020d14bc
 	ldr r1, [sp]
-	bl func_0203fe70
+	bl Progress_SetBit0C
 	ldr r0, ov00_data_020f11f8 @ =0x020d14bc
 	bl Progress_AddBalloon
 	ldr r0, ov00_data_020f11f4 @ =0x000006a8

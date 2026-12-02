@@ -615,11 +615,11 @@
 	.thumb_set func_0203fc04, 0x0203fc05
 	.thumb_set func_0203fc6c, 0x0203fc6d
 	.thumb_set Progress_HasFlags, 0x0203fc8d
-	.thumb_set func_0203fd48, 0x0203fd49
-	.thumb_set func_0203fe20, 0x0203fe21
-	.thumb_set func_0203fe44, 0x0203fe45
-	.thumb_set func_0203fe70, 0x0203fe71
-	.thumb_set func_0203fe94, 0x0203fe95
+	.thumb_set Progress_SetMiscFlags, 0x0203fd49
+	.thumb_set Progress_SetBit08, 0x0203fe21
+	.thumb_set Progress_HasBit08, 0x0203fe45
+	.thumb_set Progress_SetBit0C, 0x0203fe71
+	.thumb_set Progress_HasBit0C, 0x0203fe95
 	.thumb_set func_0203fec0, 0x0203fec1
 	.thumb_set func_0203ff14, 0x0203ff15
 	.thumb_set func_0203ff94, 0x0203ff95

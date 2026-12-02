@@ -2554,7 +2554,7 @@ ov00_func_020e35b8: @ 0x020e35b8
 	movs r1, #1
 	ldr r0, ov00_data_020e3828 @ =0x020d14bc
 	lsls r1, r1, #8
-	bl func_0203fd48
+	bl Progress_SetMiscFlags
 	ldr r0, ov00_data_020e3828 @ =0x020d14bc
 	movs r1, #0x13
 	movs r2, #0xcd
@@ -2713,12 +2713,12 @@ ov00_func_020e35b8: @ 0x020e35b8
 	adds r5, r0, #0
 	ldr r0, ov00_data_020e3828 @ =0x020d14bc
 	adds r1, r5, #0
-	bl func_0203fe44
+	bl Progress_HasBit08
 	cmp r0, #0
 	bne .Lov00_020e3802
 	ldr r0, ov00_data_020e3828 @ =0x020d14bc
 	adds r1, r5, #0
-	bl func_0203fe20
+	bl Progress_SetBit08
 	ldr r0, ov00_data_020e3828 @ =0x020d14bc
 	bl Progress_AddBalloon
 	movs r6, #1
@@ -2730,7 +2730,7 @@ ov00_func_020e35b8: @ 0x020e35b8
 	bl Track_FromScene
 	adds r1, r0, #0
 	ldr r0, ov00_data_020e3828 @ =0x020d14bc
-	bl func_0203fe44
+	bl Progress_HasBit08
 	cmp r0, #0
 	bne .Lov00_020e3802
 	movs r4, #0
@@ -5714,7 +5714,7 @@ ov00_func_020e4f78: @ 0x020e4f78
 	ldr r0, ov00_data_020e5068 @ =0x020d14bc
 	movs r1, #0x10
 	movs r4, #1
-	bl func_0203fe44
+	bl Progress_HasBit08
 	cmp r0, #0
 	beq .Lov00_020e4f94
 	movs r4, #7
@@ -5722,7 +5722,7 @@ ov00_func_020e4f78: @ 0x020e4f78
 .Lov00_020e4f94:
 	ldr r0, ov00_data_020e5068 @ =0x020d14bc
 	movs r1, #0xc
-	bl func_0203fe44
+	bl Progress_HasBit08
 	cmp r0, #0
 	beq .Lov00_020e4fa4
 	movs r4, #6
@@ -5730,7 +5730,7 @@ ov00_func_020e4f78: @ 0x020e4f78
 .Lov00_020e4fa4:
 	ldr r0, ov00_data_020e5068 @ =0x020d14bc
 	movs r1, #0xe
-	bl func_0203fe44
+	bl Progress_HasBit08
 	cmp r0, #0
 	beq .Lov00_020e4fb4
 	movs r4, #5
@@ -5738,7 +5738,7 @@ ov00_func_020e4f78: @ 0x020e4f78
 .Lov00_020e4fb4:
 	ldr r0, ov00_data_020e5068 @ =0x020d14bc
 	movs r1, #0xa
-	bl func_0203fe44
+	bl Progress_HasBit08
 	cmp r0, #0
 	beq .Lov00_020e4fc4
 	movs r4, #4
@@ -5746,7 +5746,7 @@ ov00_func_020e4f78: @ 0x020e4f78
 .Lov00_020e4fc4:
 	ldr r0, ov00_data_020e5068 @ =0x020d14bc
 	movs r1, #7
-	bl func_0203fe44
+	bl Progress_HasBit08
 	cmp r0, #0
 	beq .Lov00_020e4fd4
 	movs r4, #3
@@ -5754,7 +5754,7 @@ ov00_func_020e4f78: @ 0x020e4f78
 .Lov00_020e4fd4:
 	ldr r0, ov00_data_020e5068 @ =0x020d14bc
 	movs r1, #4
-	bl func_0203fe44
+	bl Progress_HasBit08
 	cmp r0, #0
 	beq .Lov00_020e4fe4
 	movs r4, #2
@@ -5762,7 +5762,7 @@ ov00_func_020e4f78: @ 0x020e4f78
 .Lov00_020e4fe4:
 	ldr r0, ov00_data_020e5068 @ =0x020d14bc
 	adds r1, r4, #0
-	bl func_0203fe44
+	bl Progress_HasBit08
 	b .Lov00_020e5000
 .Lov00_020e4fee:
 	cmp r0, #2

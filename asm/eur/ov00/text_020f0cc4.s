@@ -6256,12 +6256,12 @@ ov00_func_020f3c48: @ 0x020f3c48
 	str r0, [sp]
 	ldr r0, ov00_data_020f3ea4 @ =0x020d3de8
 	ldr r1, [sp]
-	bl func_0204032c
+	bl Progress_HasBit0C
 	cmp r0, #0
 	bne .Lov00_020f3e02
 	ldr r0, ov00_data_020f3ea4 @ =0x020d3de8
 	ldr r1, [sp]
-	bl func_02040308
+	bl Progress_SetBit0C
 	ldr r0, ov00_data_020f3ea4 @ =0x020d3de8
 	bl Progress_AddBalloon
 	ldr r0, ov00_data_020f3ea0 @ =0x000006a8

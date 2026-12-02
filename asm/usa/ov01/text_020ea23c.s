@@ -6657,7 +6657,7 @@ ov01_func_020ed574: @ 0x020ed574
 	bl func_020401d0
 	ldr r0, ov01_data_020ed65c @ =0x020d14bc
 	movs r1, #0x7d
-	bl func_0203fd88
+	bl Progress_SetHubFlag
 	ldr r0, ov01_data_020ed660 @ =0x020d0c04
 	movs r1, #1
 	strb r1, [r0]

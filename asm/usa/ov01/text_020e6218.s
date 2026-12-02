@@ -5006,7 +5006,7 @@ ov01_func_020e8818: @ 0x020e8818
 .Lov01_020e888a:
 	ldr r0, ov01_data_020e88f4 @ =0x020d14bc
 	adds r1, r4, #0
-	bl func_0203fde4
+	bl Progress_HasAdventureFlags
 	cmp r0, #0
 	bne .Lov01_020e889c
 	movs r7, #1
@@ -5021,7 +5021,7 @@ ov01_func_020e8818: @ 0x020e8818
 .Lov01_020e88a6:
 	ldr r0, ov01_data_020e88f4 @ =0x020d14bc
 	adds r1, r6, #0
-	bl func_0203fde4
+	bl Progress_HasAdventureFlags
 	cmp r0, #0
 	bne .Lov01_020e88b4
 	movs r7, #1
@@ -5030,7 +5030,7 @@ ov01_func_020e8818: @ 0x020e8818
 	beq .Lov01_020e88da
 	ldr r0, ov01_data_020e88f4 @ =0x020d14bc
 	adds r1, r6, #0
-	bl func_0203fdb8
+	bl Progress_SetAdventureFlags
 	movs r0, #0xae
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]

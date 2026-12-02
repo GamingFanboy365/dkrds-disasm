@@ -5081,7 +5081,7 @@ ov01_func_020eb20c: @ 0x020eb20c
 	beq .Lov01_020eb2ce
 	ldr r0, ov01_data_020eb2e8 @ =0x020d3de8
 	adds r1, r6, #0
-	bl func_0204024c
+	bl Progress_SetAdventureFlags
 	movs r0, #0xae
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]

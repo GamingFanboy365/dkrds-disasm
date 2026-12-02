@@ -109,16 +109,26 @@ goes through a 20-entry reference table (`0x020D072C`). `Sound_Stop` and
 `Sound_IsPlaying` take such handles; an object typically keeps its handle
 and clears it once `Sound_IsPlaying` returns 0.
 
-## Progress record
+## Progress record and game modes
 
-The adventure progress lives in a record at `0x020D14BC` (cleared 0x28
-bytes at a time by `Progress_Clear`): unlock flags at `+0x04`
-(`Progress_HasFlags`), the golden balloon count at `+0x23`
-(`Progress_GetBalloons` / `Progress_AddBalloon`) and an "everything
-unlocked" byte at `+0x64`. While the game mode at `0x020D0C2C` is 0, that
-byte overrides the getters: every flag test passes and the balloon count
-reads 47 (all of them). Overlay 7 sets it (after clearing the record) when
-the mode is 2. What modes 0 and 2 are is not identified yet.
+The adventure progress lives in one record at `0x020D14BC`. A game-mode
+global at `0x020D0C2C` selects how it is read: **0 = Adventure, 2 =
+Adventure 2**, and 1 is most likely Tracks mode (it skips all the
+adventure-specific handling).
+
+- Unlock flags at `+0x04` (`Progress_HasFlags`), bit sets at `+0x08` and
+  `+0x0C` (`Progress_SetBit08/0C`), golden balloons at `+0x23`
+  (`Progress_GetBalloons` / `Progress_AddBalloon`), a per-hub bit set at
+  `+0x6A` (`Progress_SetHubFlag`), a flags word at `+0x508`
+  (`Progress_*MiscFlags`), and one byte per adventure at `+0x114`
+  (Adventure) / `+0x115` (Adventure 2) (`Progress_SetAdventureFlags`).
+- **Adventure 2 reuses the same record.** When the player first starts
+  Adventure 2, character select (overlay 7) clears the record
+  (`Progress_Clear`, 0x28 bytes) and sets the byte at `+0x64`
+  (`Progress_SetAdventure2Started`). From then on, whenever the mode is
+  Adventure, the getters report a finished game: every flag test passes,
+  the balloon count reads 47 and `Progress_GetField22` reads 4, because
+  the Adventure 1 data itself has been overwritten.
 
 ## Startup and interrupts
 

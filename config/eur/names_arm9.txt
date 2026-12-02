@@ -413,8 +413,8 @@
 0x0203fe04 Progress_GetBalloons
 0x020400dc Progress_GetField22
 0x0204011c Progress_HasFlags
-0x02040658 Progress_SetAllUnlocked
-0x02040660 Progress_IsAllUnlocked
+0x02040658 Progress_SetAdventure2Started
+0x02040660 Progress_IsAdventure2Started
 # propagated from usa arm9 by fingerprint
 0x02041300 Track_FromScene
 # propagated from usa arm9 by fingerprint
@@ -572,3 +572,15 @@
 0x02009474 Net_GetPlayerCount
 0x02009ed4 WifiSession_GetConnectedMask
 0x02009f1c WifiSession_GetPlayerCount
+# propagated from usa arm9 by fingerprint
+0x020401dc Progress_SetMiscFlags
+0x020401ec Progress_HasMiscFlags
+0x02040204 Progress_GetMiscFlags
+0x02040210 Progress_PutMiscFlags
+0x0204021c Progress_SetHubFlag
+0x02040234 Progress_HasHubFlag
+0x0204024c Progress_SetAdventureFlags
+0x020402b8 Progress_SetBit08
+0x020402dc Progress_HasBit08
+0x02040308 Progress_SetBit0C
+0x0204032c Progress_HasBit0C

@@ -6265,7 +6265,7 @@ ov01_func_020f5394: @ 0x020f5394
 	beq .Lov01_020f5428
 	ldr r0, ov01_data_020f5430 @ =0x020d14bc
 	movs r1, #0x80
-	bl func_0203fd48
+	bl Progress_SetMiscFlags
 	bl func_02040908
 	ldr r0, ov01_data_020f5434 @ =0x020f71b0
 	movs r1, #0
@@ -7224,7 +7224,7 @@ ov01_func_020f5974: @ 0x020f5974
 	str r0, [r4, #0x28]
 	ldr r0, ov01_data_020f5c2c @ =0x020d14bc
 	movs r1, #0x80
-	bl func_0203fd58
+	bl Progress_HasMiscFlags
 	cmp r0, #0
 	bne .Lov01_020f5bcc
 	movs r1, #0x2e

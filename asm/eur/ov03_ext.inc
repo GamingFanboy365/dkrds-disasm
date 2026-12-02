@@ -388,8 +388,8 @@
 	.thumb_set Progress_HasFlags, 0x0204011d
 	.thumb_set func_02040148, 0x02040149
 	.thumb_set func_02040174, 0x02040175
-	.thumb_set func_020401dc, 0x020401dd
-	.thumb_set func_020401ec, 0x020401ed
+	.thumb_set Progress_SetMiscFlags, 0x020401dd
+	.thumb_set Progress_HasMiscFlags, 0x020401ed
 	.thumb_set func_02040578, 0x02040579
 	.thumb_set func_02040590, 0x02040591
 	.thumb_set func_02040d1c, 0x02040d1d

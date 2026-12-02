@@ -1686,13 +1686,13 @@ ov03_func_020e571c: @ 0x020e571c
 	bne .Lov03_020e58de
 	ldr r0, ov03_data_020e5934 @ =0x020d3de8
 	lsrs r1, r1, #5
-	bl func_020401ec
+	bl Progress_HasMiscFlags
 	cmp r0, #0
 	bne .Lov03_020e5902
 	movs r1, #2
 	ldr r0, ov03_data_020e5934 @ =0x020d3de8
 	lsls r1, r1, #8
-	bl func_020401dc
+	bl Progress_SetMiscFlags
 	ldr r0, ov03_data_020e5940 @ =0x020d4318
 	movs r1, #0xce
 	str r1, [r0]
@@ -1703,13 +1703,13 @@ ov03_func_020e571c: @ 0x020e571c
 	bne .Lov03_020e5902
 	ldr r0, ov03_data_020e5934 @ =0x020d3de8
 	lsrs r1, r1, #4
-	bl func_020401ec
+	bl Progress_HasMiscFlags
 	cmp r0, #0
 	bne .Lov03_020e5902
 	movs r1, #1
 	ldr r0, ov03_data_020e5934 @ =0x020d3de8
 	lsls r1, r1, #0xa
-	bl func_020401dc
+	bl Progress_SetMiscFlags
 	ldr r0, ov03_data_020e5940 @ =0x020d4318
 	movs r1, #0xcf
 	str r1, [r0]
