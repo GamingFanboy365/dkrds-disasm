@@ -521,12 +521,15 @@ def manifests(ver):
 
 
 def main():
-    args = [x for x in sys.argv[1:] if not x.startswith("--")]
+    argv = sys.argv[1:]
+    only = None
+    if "--only" in argv:
+        k = argv.index("--only")
+        only = set(argv[k + 1].split(","))
+        del argv[k:k + 2]
+    args = [x for x in argv if not x.startswith("--")]
     ver = args[0]
     out = args[1] if len(args) > 1 else f"build/{ver}/assets"
-    only = None
-    if "--only" in sys.argv:
-        only = set(sys.argv[sys.argv.index("--only") + 1].split(","))
     want = lambda k: only is None or k in only  # noqa: E731
     a = A.Assets(f"build/{ver}/extract/files/game/assets.bin")
     use = manifests(ver)
