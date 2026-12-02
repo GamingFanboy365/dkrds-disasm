@@ -1668,14 +1668,14 @@ data_020a03d8: @ 0x020a03d8
 data_020a03f4: @ 0x020a03f4
 	.word Obj0E6_Init, Obj0E6_Update, Obj0E6_Dtor, Obj0E6_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
-	.word func_0200e798, 0x00000000, 0x00000000
+	.word Object_GetBounds, 0x00000000, 0x00000000
 data_020a0420: @ 0x020a0420
-	.word func_0205f960, func_0200e7d8, func_0200f4bc, func_0205f95c
+	.word thunk_Obj0E6_Draw, func_0200e7d8, func_0200f4bc, Obj0E6_Draw
 	.word 0x00000000, 0x00000000
 data_020a0438: @ 0x020a0438
 	.word Obj159_Init, Obj159_Update, Obj159_Dtor, Obj159_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
-	.word func_0200e798, 0x00000000, 0x00000000
+	.word Object_GetBounds, 0x00000000, 0x00000000
 data_020a0464: @ 0x020a0464
 	.word func_020214b4, func_0200e7d8, func_0205fa24, func_0205fb08
 	.word func_02020a94, func_02020b4c, func_02021364

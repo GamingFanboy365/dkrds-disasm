@@ -1245,9 +1245,9 @@ func_020149ac: @ 0x020149ac
 	strb r0, [r1]
 	bl func_02014930
 	movs r0, #4
-	bl func_02018114
+	bl VramPool_Reset
 	movs r0, #5
-	bl func_02018114
+	bl VramPool_Reset
 	cmp r4, #0
 	beq .L02014a30
 	movs r5, #1
@@ -1827,16 +1827,16 @@ func_02014e44: @ 0x02014e44
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #4
-	bl func_02018128
+	bl VramPool_GetSizeKB
 	adds r4, r0, #0
 	cmp r5, #0
 	beq .L02014e66
 	movs r0, #5
-	bl func_02018128
+	bl VramPool_GetSizeKB
 	cmp r4, r0
 	bgt .L02014e66
 	movs r0, #5
-	bl func_02018128
+	bl VramPool_GetSizeKB
 	adds r4, r0, #0
 .L02014e66:
 	movs r0, #0x10
@@ -1887,16 +1887,16 @@ func_02014eb4: @ 0x02014eb4
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #5
-	bl func_02018128
+	bl VramPool_GetSizeKB
 	adds r4, r0, #0
 	cmp r5, #0
 	beq .L02014ed6
 	movs r0, #4
-	bl func_02018128
+	bl VramPool_GetSizeKB
 	cmp r4, r0
 	bgt .L02014ed6
 	movs r0, #4
-	bl func_02018128
+	bl VramPool_GetSizeKB
 	adds r4, r0, #0
 .L02014ed6:
 	movs r0, #0x10
@@ -8711,10 +8711,10 @@ func_02017df4: @ 0x02017df4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02017df8
-func_02017df8: @ 0x02017df8
+	thumb_func_start VramPool_ResetAll
+VramPool_ResetAll: @ 0x02017df8
 	push {r3, lr}
-	bl func_0201819c
+	bl Vram_ResetBanks
 	ldr r0, data_02017e18 @ =0x020b3f70
 	movs r1, #0
 	str r1, [r0]
@@ -8737,7 +8737,7 @@ data_02017e1c: @ 0x02017e1c
 	thumb_func_start func_02017e20
 func_02017e20: @ 0x02017e20
 	push {r3, lr}
-	bl func_0201819c
+	bl Vram_ResetBanks
 	movs r1, #0x1a
 	movs r2, #0x29
 	movs r0, #0
@@ -8773,8 +8773,8 @@ data_02017e6c: @ 0x02017e6c
 data_02017e70: @ 0x02017e70
 	.word 0x05000400
 
-	thumb_func_start func_02017e74
-func_02017e74: @ 0x02017e74
+	thumb_func_start VramPool_DestroyAll
+VramPool_DestroyAll: @ 0x02017e74
 	push {r4, r5, r6, lr}
 	movs r4, #0
 	ldr r5, data_02017e98 @ =0x020b3f74

@@ -3271,7 +3271,7 @@ func_02039c34: @ 0x02039c34
 	ldr r0, data_02039fb8 @ =0x027e0ba4
 	ldr r1, [r1, #0x2c]
 	ldr r0, [r0]
-	bl func_0200efac
+	bl ObjectManager_FindByType
 	adds r3, r0, #0
 	ldr r0, [r0, #0x38]
 	ldr r1, data_02039fbc @ =0x00000814

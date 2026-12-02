@@ -26,3 +26,13 @@
 0x020ef168 Obj15B_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020ed880 Obj0E1_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020ee048 Obj0C2_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+# object draw methods (secondary +0x48 vtable slot 0, reached through a this-adjusting thunk)
+0x020ee9ec Obj158_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020eeaac thunk_Obj158_Draw  # this -= 0x48, then the draw method
+0x020ea264 Obj15C_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020ea2c4 thunk_Obj15C_Draw  # this -= 0x48, then the draw method
+0x020eb2f8 thunk_Obj0FE_Draw  # this -= 0x48, then the draw method
+0x020edec0 Obj0E1_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020edf84 thunk_Obj0E1_Draw  # this -= 0x48, then the draw method
+0x020ee504 Obj0C2_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020ee538 thunk_Obj0C2_Draw  # this -= 0x48, then the draw method

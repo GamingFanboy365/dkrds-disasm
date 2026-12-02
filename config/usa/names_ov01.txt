@@ -29,3 +29,37 @@
 0x020f1718 Obj073_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020e3df4 Obj029_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020e53e8 Obj10D_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+# object draw methods (secondary +0x48 vtable slot 0, reached through a this-adjusting thunk)
+0x020e8358 Obj0A5_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e83b0 thunk_Obj0A5_Draw  # this -= 0x48, then the draw method
+0x020e3b9c Obj0D5_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e3c18 thunk_Obj0D5_Draw  # this -= 0x48, then the draw method
+0x020ebea4 Obj048_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020ec7b0 thunk_Obj048_Draw  # this -= 0x48, then the draw method
+0x020e64f4 Obj0BF_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e7428 thunk_Obj0BF_Draw  # this -= 0x48, then the draw method
+0x020e7968 Obj05E_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e8274 thunk_Obj05E_Draw  # this -= 0x48, then the draw method
+0x020ea288 Obj061_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020eb664 thunk_Obj061_Draw  # this -= 0x48, then the draw method
+0x020e8534 Obj05F_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e8f28 thunk_Obj05F_Draw  # this -= 0x48, then the draw method
+0x020e3990 Obj0C3_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e3a80 thunk_Obj0C3_Draw  # this -= 0x48, then the draw method
+0x020f1450 Obj0B3_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020f15cc thunk_Obj0B3_Draw  # this -= 0x48, then the draw method
+0x020eb80c Obj084_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020eb888 thunk_Obj084_Draw  # this -= 0x48, then the draw method
+0x020ebcf8 Obj107_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020ec794 thunk_Obj107_Draw  # this -= 0x48, then the draw method
+0x020ed448 Obj10B_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020ed500 thunk_Obj10B_Draw  # this -= 0x48, then the draw method
+0x020e9aa4 Obj0AF_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020ea010 thunk_Obj0AF_Draw  # this -= 0x48, then the draw method
+0x020ed2a0 Obj0E7_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020ed38c thunk_Obj0E7_Draw  # this -= 0x48, then the draw method
+0x020f1d90 Obj073_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020f44ec thunk_Obj073_Draw  # this -= 0x48, then the draw method
+0x020f200c Obj056_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e4c78 Obj029_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e4eec thunk_Obj029_Draw  # this -= 0x48, then the draw method

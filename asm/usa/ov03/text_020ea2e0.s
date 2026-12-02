@@ -621,7 +621,7 @@ ov03_func_020ea748: @ 0x020ea748
 	beq .Lov03_020ea7a4
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0200ec2c
+	bl ModelObject_Draw
 .Lov03_020ea7a4:
 	add sp, #0x1fc
 	add sp, #0x20
@@ -1458,7 +1458,7 @@ ov03_func_020ead58: @ 0x020ead58
 ov03_data_020ead6c: @ 0x020ead6c
 	.word 0xffffffb8
 ov03_data_020ead70: @ 0x020ead70
-	.word func_02029d9c
+	.word Obj0F7_Draw
 
 	thumb_func_start Obj0FE_Ctor
 Obj0FE_Ctor: @ 0x020ead74
@@ -2225,8 +2225,8 @@ ov03_func_020eb2f0: @ 0x020eb2f0
 ov03_data_020eb2f4: @ 0x020eb2f4
 	.word 0x00000666
 
-	thumb_func_start ov03_func_020eb2f8
-ov03_func_020eb2f8: @ 0x020eb2f8
+	thumb_func_start thunk_Obj0FE_Draw
+thunk_Obj0FE_Draw: @ 0x020eb2f8
 	push {r2}
 	ldr r2, ov03_data_020eb30c @ =0xffffffb8
 	adds r0, r2, r0
@@ -2240,7 +2240,7 @@ ov03_func_020eb2f8: @ 0x020eb2f8
 ov03_data_020eb30c: @ 0x020eb30c
 	.word 0xffffffb8
 ov03_data_020eb310: @ 0x020eb310
-	.word func_0202cbb4
+	.word Obj0F8_Draw
 
 	thumb_func_start ov03_func_020eb314
 ov03_func_020eb314: @ 0x020eb314
@@ -2254,7 +2254,7 @@ ov03_func_020eb314: @ 0x020eb314
 	ldr r0, ov03_data_020eb38c @ =0x027e0bc0
 	movs r1, #0x6d
 	ldr r0, [r0]
-	bl func_0200ea3c
+	bl PlacementList_FindFirstOfType
 	ldr r1, ov03_data_020eb390 @ =0x00000d54
 	ldr r2, [r0, #8]
 	adds r3, r1, #4
@@ -2772,7 +2772,7 @@ ov03_func_020eb69c: @ 0x020eb69c
 ov03_data_020eb6b0: @ 0x020eb6b0
 	.word 0xffffffb8
 ov03_data_020eb6b4: @ 0x020eb6b4
-	.word func_02030ad0
+	.word Obj0F9_Draw
 
 	thumb_func_start ov03_func_020eb6b8
 ov03_func_020eb6b8: @ 0x020eb6b8
@@ -8121,8 +8121,8 @@ ov03_data_020edeb8: @ 0x020edeb8
 ov03_data_020edebc: @ 0x020edebc
 	.word 0x020f0540
 
-	thumb_func_start ov03_func_020edec0
-ov03_func_020edec0: @ 0x020edec0
+	thumb_func_start Obj0E1_Draw
+Obj0E1_Draw: @ 0x020edec0
 	push {r4, r5, lr}
 	sub sp, #0x1fc
 	sub sp, #0x20
@@ -8226,8 +8226,8 @@ ov03_func_020edf70: @ 0x020edf70
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020edf84
-ov03_func_020edf84: @ 0x020edf84
+	thumb_func_start thunk_Obj0E1_Draw
+thunk_Obj0E1_Draw: @ 0x020edf84
 	push {r2}
 	ldr r2, ov03_data_020edf98 @ =0xffffffb8
 	adds r0, r2, r0
@@ -8241,7 +8241,7 @@ ov03_func_020edf84: @ 0x020edf84
 ov03_data_020edf98: @ 0x020edf98
 	.word 0xffffffb8
 ov03_data_020edf9c: @ 0x020edf9c
-	.word ov03_func_020edec0
+	.word Obj0E1_Draw
 
 	thumb_func_start Obj0C2_Ctor
 Obj0C2_Ctor: @ 0x020edfa0

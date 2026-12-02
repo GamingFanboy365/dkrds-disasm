@@ -26,3 +26,13 @@
 0x020f09e4 Obj0C2_Init
 0x020f0f48 Obj158_Init
 0x020f1b04 Obj15B_Init
+# propagated from usa ov03 by fingerprint
+0x020ecc00 Obj15C_Draw
+0x020ecc60 thunk_Obj15C_Draw
+0x020edc94 thunk_Obj0FE_Draw
+0x020f085c Obj0E1_Draw
+0x020f0920 thunk_Obj0E1_Draw
+0x020f0ea0 Obj0C2_Draw
+0x020f0ed4 thunk_Obj0C2_Draw
+0x020f1388 Obj158_Draw
+0x020f1448 thunk_Obj158_Draw

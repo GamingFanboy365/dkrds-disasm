@@ -36,3 +36,23 @@
 0x020f500c Obj058_Init
 0x020f54c0 Obj105_Init
 0x020f8eec Obj15E_Init
+# propagated from usa ov00 by fingerprint
+0x020ea5e4 Obj052_Draw
+0x020ea68c thunk_Obj052_Draw
+0x020ea964 Obj0DA_Draw
+0x020ea9f4 thunk_Obj0DA_Draw
+0x020eab30 Obj0BB_Draw
+0x020eabf8 thunk_Obj0BB_Draw
+0x020ec594 Obj0D9_Draw
+0x020ec620 thunk_Obj0D9_Draw
+0x020ed28c Obj074_Draw
+0x020eddd0 thunk_Obj074_Draw
+0x020ee134 Obj09E_Draw
+0x020ee200 thunk_Obj09E_Draw
+0x020ee8d8 Obj075_Draw
+0x020ef494 thunk_Obj075_Draw
+0x020f4da4 thunk_Obj056_Draw
+0x020f4ec0 Obj104_Draw
+0x020f4f18 thunk_Obj104_Draw
+0x020f50c0 Obj058_Draw
+0x020f53f0 thunk_Obj058_Draw

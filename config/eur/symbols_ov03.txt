@@ -236,8 +236,8 @@ ov03_func_020ecb2c 0x020ecb2c thumb
 ov03_func_020ecb30 0x020ecb30 thumb
 ov03_func_020ecbac 0x020ecbac thumb
 ov03_func_020ecbd4 0x020ecbd4 thumb
-ov03_func_020ecc00 0x020ecc00 thumb
-ov03_func_020ecc60 0x020ecc60 thumb
+Obj15C_Draw 0x020ecc00 thumb
+thunk_Obj15C_Draw 0x020ecc60 thumb
 ov03_func_020ecc7c 0x020ecc7c thumb
 ov03_func_020ecce0 0x020ecce0 thumb
 ov03_func_020ecd68 0x020ecd68 thumb
@@ -297,7 +297,7 @@ ov03_func_020edc74 0x020edc74 thumb
 ov03_func_020edc7c 0x020edc7c thumb
 ov03_func_020edc84 0x020edc84 thumb
 ov03_func_020edc8c 0x020edc8c thumb
-ov03_func_020edc94 0x020edc94 thumb
+thunk_Obj0FE_Draw 0x020edc94 thumb
 ov03_func_020edcb0 0x020edcb0 thumb
 ov03_func_020edd30 0x020edd30 thumb
 ov03_func_020edd78 0x020edd78 thumb
@@ -430,11 +430,11 @@ ov03_func_020f0424 0x020f0424 thumb
 ov03_func_020f0490 0x020f0490 thumb
 ov03_func_020f0590 0x020f0590 thumb
 ov03_func_020f0814 0x020f0814 thumb
-ov03_func_020f085c 0x020f085c thumb
+Obj0E1_Draw 0x020f085c thumb
 ov03_func_020f08f0 0x020f08f0 thumb
 ov03_func_020f0900 0x020f0900 thumb
 ov03_func_020f090c 0x020f090c thumb
-ov03_func_020f0920 0x020f0920 thumb
+thunk_Obj0E1_Draw 0x020f0920 thumb
 Obj0C2_Ctor 0x020f093c thumb
 Obj0C2_Dtor 0x020f0990 thumb
 Obj0C2_DeletingDtor 0x020f09b8 thumb
@@ -450,8 +450,8 @@ ov03_func_020f0d70 0x020f0d70 thumb
 ov03_func_020f0e1c 0x020f0e1c thumb
 ov03_func_020f0e28 0x020f0e28 thumb
 ov03_func_020f0e98 0x020f0e98 thumb
-ov03_func_020f0ea0 0x020f0ea0 thumb
-ov03_func_020f0ed4 0x020f0ed4 thumb
+Obj0C2_Draw 0x020f0ea0 thumb
+thunk_Obj0C2_Draw 0x020f0ed4 thumb
 ov03_func_020f0ef0 0x020f0ef0 thumb
 ov03_func_020f0f18 0x020f0f18 thumb
 Obj158_Init 0x020f0f48 thumb
@@ -464,8 +464,8 @@ ov03_func_020f1128 0x020f1128 thumb
 ov03_func_020f1290 0x020f1290 thumb
 ov03_func_020f12d0 0x020f12d0 thumb
 ov03_func_020f1368 0x020f1368 thumb
-ov03_func_020f1388 0x020f1388 thumb
-ov03_func_020f1448 0x020f1448 thumb
+Obj158_Draw 0x020f1388 thumb
+thunk_Obj158_Draw 0x020f1448 thumb
 ov03_func_020f1464 0x020f1464 thumb
 ov03_func_020f14cc 0x020f14cc thumb
 ov03_func_020f15e0 0x020f15e0 thumb

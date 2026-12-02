@@ -361,7 +361,7 @@ func_02058dd4: @ 0x02058dd4
 .L02058e3e:
 	ldr r0, [r4, #0x10]
 	adds r1, r2, #0
-	bl func_02057040
+	bl Hud_Find
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl func_02059018
@@ -3545,7 +3545,7 @@ func_0205a520: @ 0x0205a520
 .L0205a558:
 	ldr r0, [sp, #0x14]
 	movs r1, #0x6b
-	bl func_0200ea30
+	bl PlacementList_FindFirstOfType
 	movs r1, #0x42
 	ldr r2, [r0, #8]
 	lsls r1, r1, #2
@@ -3569,7 +3569,7 @@ func_0205a520: @ 0x0205a520
 	subs r0, r1, #4
 	str r2, [r4, r0]
 	ldr r0, [sp, #0x14]
-	bl func_0200ea60
+	bl PlacementList_FindNextOfType
 	movs r1, #0x12
 	ldr r2, [r0, #8]
 	lsls r1, r1, #4

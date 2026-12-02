@@ -1930,7 +1930,7 @@ ov01_data_020f3078: @ 0x020f3078
 	adds r0, r5, #0
 	ldr r2, [r2, #0x5c]
 	movs r1, #8
-	bl ov01_func_020f200c
+	bl Obj056_Draw
 	cmp r0, #0
 	beq .Lov01_020f3266
 	movs r0, #0xea
@@ -2170,7 +2170,7 @@ ov01_data_020f3420: @ 0x020f3420
 	adds r0, r5, #0
 	mvns r1, r1
 	subs r2, r3, r2
-	bl ov01_func_020f200c
+	bl Obj056_Draw
 	cmp r0, #0
 	beq .Lov01_020f3490
 	movs r6, #0
@@ -2359,7 +2359,7 @@ ov01_data_020f3420: @ 0x020f3420
 	adds r0, r5, #0
 	ldr r2, [r2]
 	movs r1, #8
-	bl ov01_func_020f200c
+	bl Obj056_Draw
 	cmp r0, #0
 	bne .Lov01_020f35b4
 	b ov01_func_020f3946
@@ -2681,7 +2681,7 @@ ov01_data_020f3798: @ 0x020f3798
 	adds r0, r5, #0
 	mvns r1, r1
 	subs r2, r3, r2
-	bl ov01_func_020f200c
+	bl Obj056_Draw
 	cmp r0, #0
 	beq .Lov01_020f3882
 	movs r6, #0
@@ -3129,7 +3129,7 @@ ov01_func_020f3b54: @ 0x020f3b54
 	ldr r0, [r0]
 	ldr r6, ov01_data_020f3bfc @ =0x7fffffff
 	movs r7, #0
-	bl func_0200ea3c
+	bl PlacementList_FindFirstOfType
 	adds r4, r0, #0
 	beq .Lov01_020f3bbc
 .Lov01_020f3b82:
@@ -3158,7 +3158,7 @@ ov01_func_020f3b54: @ 0x020f3b54
 .Lov01_020f3bb0:
 	ldr r0, ov01_data_020f3bf8 @ =0x027e0bc0
 	ldr r0, [r0]
-	bl func_0200ea6c
+	bl PlacementList_FindNextOfType
 	adds r4, r0, #0
 	bne .Lov01_020f3b82
 .Lov01_020f3bbc:
@@ -4320,8 +4320,8 @@ ov01_data_020f44e4: @ 0x020f44e4
 ov01_data_020f44e8: @ 0x020f44e8
 	.word ov01_data_020f6e58
 
-	thumb_func_start ov01_func_020f44ec
-ov01_func_020f44ec: @ 0x020f44ec
+	thumb_func_start thunk_Obj073_Draw
+thunk_Obj073_Draw: @ 0x020f44ec
 	push {r2}
 	ldr r2, ov01_data_020f4500 @ =0xffffffb8
 	adds r0, r2, r0
@@ -4335,7 +4335,7 @@ ov01_func_020f44ec: @ 0x020f44ec
 ov01_data_020f4500: @ 0x020f4500
 	.word 0xffffffb8
 ov01_data_020f4504: @ 0x020f4504
-	.word ov01_func_020f1d90
+	.word Obj073_Draw
 
 	thumb_func_start ov01_func_020f4508
 ov01_func_020f4508: @ 0x020f4508
@@ -5753,7 +5753,7 @@ Obj0BC_Init: @ 0x020f4f98
 	ldr r0, ov01_data_020f50e4 @ =0x027e0bc0
 	movs r1, #0xc
 	ldr r0, [r0]
-	bl func_0200ea3c
+	bl PlacementList_FindFirstOfType
 	cmp r0, #0
 	beq .Lov01_020f503e
 	movs r6, #0xaf
@@ -5764,7 +5764,7 @@ Obj0BC_Init: @ 0x020f4f98
 	cmp r1, r6
 	beq .Lov01_020f503e
 	ldr r0, [r4]
-	bl func_0200ea6c
+	bl PlacementList_FindNextOfType
 	cmp r0, #0
 	bne .Lov01_020f502e
 .Lov01_020f503e:
@@ -7602,17 +7602,17 @@ ov01_data_020f5fd4: @ 0x020f5fd4
 	lsls r0, r0, #8
 	b .Lov01_020f5cbe
 	.byte 0x00, 0x02
-	.word func_0200e6ac, func_0200e6b0, func_0200e7a4, 0x00000000
+	.word func_0200e6ac, func_0200e6b0, Object_GetBounds, 0x00000000
 	.word 0x00000000
 ov01_data_020f6000: @ 0x020f6000
-	.word ov01_func_020e3a80, ov01_func_020e3a64, ov01_func_020e3990, 0x00000000
+	.word thunk_Obj0C3_Draw, ov01_func_020e3a64, Obj0C3_Draw, 0x00000000
 	.word 0x00000000
 ov01_data_020f6014: @ 0x020f6014
 	.word Obj0D5_Init, ov01_func_020e3b80, ov01_func_020e3bc0, ov01_func_020e3be8
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word func_0200e7a4, 0x00000000, 0x00000000
+	.word Object_GetBounds, 0x00000000, 0x00000000
 ov01_data_020f6040: @ 0x020f6040
-	.word ov01_func_020e3c18, ov01_func_020e3a64, func_0200f4c8, ov01_func_020e3b9c
+	.word thunk_Obj0D5_Draw, ov01_func_020e3a64, func_0200f4c8, Obj0D5_Draw
 	.word 0x00000000, 0x00000000
 ov01_data_020f6058: @ 0x020f6058
 	.word ov01_func_020e4eac, 0x00000000, 0x00000000
@@ -7624,9 +7624,9 @@ ov01_data_020f6070: @ 0x020f6070
 ov01_data_020f6090: @ 0x020f6090
 	.word Obj029_Init, Obj029_Update, Obj029_Dtor, Obj029_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word func_0200e7a4, 0x00000000, 0x00000000
+	.word Object_GetBounds, 0x00000000, 0x00000000
 ov01_data_020f60bc: @ 0x020f60bc
-	.word ov01_func_020e4eec, ov01_func_020e3a64, ov01_func_020e4c78, 0x00000000
+	.word thunk_Obj029_Draw, ov01_func_020e3a64, Obj029_Draw, 0x00000000
 	.word 0x00000000
 ov01_data_020f60d0: @ 0x020f60d0
 	.word ov01_func_020e5060, ov01_func_020e5080, ov01_func_020e5120, func_02019440
@@ -7646,7 +7646,7 @@ ov01_data_020f614c: @ 0x020f614c
 	.word func_0201944c, func_02019448, 0x00000000, 0x00000000
 	.word ov01_func_020e5da8, ov01_func_020e5e34, ov01_func_020e5f24, ov01_func_020e5f30
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word func_0200e7a4, 0x00000000, 0x00000000, ov01_func_020e5f44
+	.word Object_GetBounds, 0x00000000, 0x00000000, ov01_func_020e5f44
 	.word ov01_func_020e3a64, ov01_func_020e5e70, ov01_func_020e5ecc, func_02020768
 	.word func_02020820, func_02021038
 ov01_data_020f61b4: @ 0x020f61b4
@@ -7772,10 +7772,10 @@ ov01_data_020f61dc: @ 0x020f61dc
 	lsls r6, r1, #8
 	b .Lov01_020f5f92
 	.byte 0x00, 0x02
-	.word ov01_func_020e6958, func_0200e6ac, func_0200e6b0, func_0200e7a4
+	.word ov01_func_020e6958, func_0200e6ac, func_0200e6b0, Object_GetBounds
 	.word 0x00000000, 0x00000000
 ov01_data_020f62d0: @ 0x020f62d0
-	.word ov01_func_020e7428, ov01_func_020e3a64, func_0200f4c8, ov01_func_020e64f4
+	.word thunk_Obj0BF_Draw, ov01_func_020e3a64, func_0200f4c8, Obj0BF_Draw
 	.word func_0200faa4, func_0200f8a4, ov01_func_020e6244, func_0200f968
 	.byte 0x00, 0x00
 .Lov01_020f62f2:
@@ -7792,7 +7792,7 @@ ov01_data_020f62d0: @ 0x020f62d0
 	lsls r6, r1, #8
 	b .Lov01_020f5fe6
 	.byte 0x00, 0x02
-	.word func_0200e668, func_0200e6ac, func_0200e6b0, func_0200e7a4
+	.word func_0200e668, func_0200e6ac, func_0200e6b0, Object_GetBounds
 	.word 0x00000000, 0x00000000, ov01_func_020e740c, ov01_func_020e3a64
 	.word ov01_func_020e7340
 ov01_data_020f6330: @ 0x020f6330
@@ -7806,16 +7806,16 @@ ov01_data_020f6344: @ 0x020f6344
 ov01_data_020f6354: @ 0x020f6354
 	.word Obj05E_Init, ov01_func_020e7684, ov01_func_020e76f8, ov01_func_020e7760
 	.word func_0200e66c, ov01_func_020e7680, func_0200e6ac, func_0200e6b0
-	.word func_0200e7a4, 0x00000000, 0x00000000
+	.word Object_GetBounds, 0x00000000, 0x00000000
 ov01_data_020f6380: @ 0x020f6380
-	.word ov01_func_020e8274, ov01_func_020e3a64, ov01_func_020e7968, 0x00000000
+	.word thunk_Obj05E_Draw, ov01_func_020e3a64, Obj05E_Draw, 0x00000000
 	.word 0x00000000
 ov01_data_020f6394: @ 0x020f6394
 	.word Obj0A5_Init, ov01_func_020e82cc, ov01_func_020e8300, ov01_func_020e8328
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word func_0200e7a4, 0x00000000, 0x00000000
+	.word Object_GetBounds, 0x00000000, 0x00000000
 ov01_data_020f63c0: @ 0x020f63c0
-	.word ov01_func_020e83b0, ov01_func_020e3a64, ov01_func_020e8358
+	.word thunk_Obj0A5_Draw, ov01_func_020e3a64, Obj0A5_Draw
 ov01_data_020f63cc: @ 0x020f63cc
 	.word func_0204ac7c, 0x00000000
 ov01_data_020f63d4: @ 0x020f63d4
@@ -7835,9 +7835,9 @@ ov01_data_020f6404: @ 0x020f6404
 ov01_data_020f6414: @ 0x020f6414
 	.word Obj05F_Init, ov01_func_020e85c8, ov01_func_020e83cc, ov01_func_020e8424
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word func_0200e7a4, 0x00000000, 0x00000000
+	.word Object_GetBounds, 0x00000000, 0x00000000
 ov01_data_020f6440: @ 0x020f6440
-	.word ov01_func_020e8f28, ov01_func_020e3a64, func_0200f4c8, ov01_func_020e8534
+	.word thunk_Obj05F_Draw, ov01_func_020e3a64, func_0200f4c8, Obj05F_Draw
 	.word ov01_func_020e8538, func_0200f8a4, ov01_func_020e854c, func_0200f968
 	.word 0x00000000, 0x00000000, ov01_func_020e8e50, ov01_func_020e8ea4
 	.word ov01_func_020e8f08, ov01_func_020e8f14, func_0200e66c
@@ -7866,7 +7866,7 @@ ov01_data_020f64c0: @ 0x020f64c0
 ov01_data_020f64d0: @ 0x020f64d0
 	.word ov01_func_020e8f44, ov01_func_020e9010, ov01_func_020e9088, ov01_func_020e90bc
 	.word func_0200e66c, ov01_func_020e91f8, func_0200e6ac, func_0200e6b0
-	.word func_0200e7a4, 0x00000000, 0x00000000
+	.word Object_GetBounds, 0x00000000, 0x00000000
 ov01_data_020f64fc: @ 0x020f64fc
 	.word ov01_func_020e96b4, ov01_func_020e3a64, ov01_func_020e90f8, 0x00000000
 	.word 0x00000000, func_02026bc8, func_02026c70, ov01_func_020e9678
@@ -7878,7 +7878,7 @@ ov01_data_020f64fc: @ 0x020f64fc
 	.byte 0x00, 0x02
 	.word 0x00000000, 0x00000000, ov01_func_020e9698, ov01_func_020e3a64
 	.word func_02026d38, ov01_func_020e9630, func_02020768, func_02020820
-	.word func_02026ee8
+	.word Obj115_Draw
 ov01_data_020f6558: @ 0x020f6558
 	.word func_0204ac7c, 0x00000000
 ov01_data_020f6560: @ 0x020f6560

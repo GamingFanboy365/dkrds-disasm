@@ -472,8 +472,8 @@ data_0202455c: @ 0x0202455c
 data_02024560: @ 0x02024560
 	.word 0x000002c2
 
-	thumb_func_start func_02024564
-func_02024564: @ 0x02024564
+	thumb_func_start Obj0D8_Draw
+Obj0D8_Draw: @ 0x02024564
 	push {r4, lr}
 	sub sp, #8
 	movs r2, #0x55
@@ -782,8 +782,8 @@ data_020247e4: @ 0x020247e4
 data_020247e8: @ 0x020247e8
 	.word data_02096608
 
-	thumb_func_start func_020247ec
-func_020247ec: @ 0x020247ec
+	thumb_func_start thunk_Obj0D8_Draw
+thunk_Obj0D8_Draw: @ 0x020247ec
 	push {r2}
 	ldr r2, data_02024800 @ =0xffffffb8
 	adds r0, r2, r0
@@ -797,7 +797,7 @@ func_020247ec: @ 0x020247ec
 data_02024800: @ 0x02024800
 	.word 0xffffffb8
 data_02024804: @ 0x02024804
-	.word func_02024564
+	.word Obj0D8_Draw
 
 	thumb_func_start Obj14F_Init
 Obj14F_Init: @ 0x02024808
@@ -1024,7 +1024,7 @@ func_02024890: @ 0x02024890
 	strb r3, [r0, #0x14]
 	adds r0, r4, #0
 	adds r2, r1, #0
-	bl func_020554f4
+	bl HudElement_SetPosition
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 .L020249f0:
@@ -1484,7 +1484,7 @@ func_02024d0c: @ 0x02024d0c
 	movs r0, #0x22
 	adds r1, r0, #0
 	subs r1, #0x23
-	bl func_02055ec0
+	bl Hud_Remove
 	adds r0, r4, #0
 	bl func_0202c130
 	adds r0, r4, #0
@@ -1847,7 +1847,7 @@ func_02025008: @ 0x02025008
 	movs r0, #0x22
 	adds r1, r0, #0
 	subs r1, #0x23
-	bl func_02055ed8
+	bl Hud_Find
 	cmp r0, #0
 	beq .L020250a8
 	ldr r1, [r7, #0x20]
@@ -1855,7 +1855,7 @@ func_02025008: @ 0x02025008
 	adds3 r1, r1, 4
 	adds3 r2, r2, 4
 	movs r3, #1
-	bl func_020554f4
+	bl HudElement_SetPosition
 .L020250a8:
 	bl func_02059964
 	movs r2, #0
@@ -2037,7 +2037,7 @@ func_020251ec: @ 0x020251ec
 	ldr r0, data_02025244 @ =0x027e0bb4
 	ldr r1, [r5, #0x28]
 	ldr r0, [r0]
-	bl func_0200efb8
+	bl ObjectManager_FindByType
 	adds r6, r0, #0
 	bl func_02059964
 	adds r0, #0xc0
@@ -2077,7 +2077,7 @@ func_0202524c: @ 0x0202524c
 	ldr r0, data_020252b4 @ =0x027e0bb4
 	ldr r1, [r5, #0x28]
 	ldr r0, [r0]
-	bl func_0200efb8
+	bl ObjectManager_FindByType
 	adds r4, r0, #0
 	bne .L0202526a
 	ldr r0, data_020252b8 @ =0x02096618
@@ -2155,7 +2155,7 @@ func_020252c4: @ 0x020252c4
 	ldr r0, data_02025304 @ =0x027e0bb4
 	ldr r1, [r4, #0x28]
 	ldr r0, [r0]
-	bl func_0200efb8
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .L020252fc
 	bl func_02024e1c
@@ -2378,7 +2378,7 @@ func_020254a0: @ 0x020254a0
 	ldr r0, data_020254d0 @ =0x027e0bb4
 	ldrb r1, [r1, #8]
 	ldr r0, [r0]
-	bl func_0200efb8
+	bl ObjectManager_FindByType
 	movs r1, #0x17
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -2829,7 +2829,7 @@ func_02025788: @ 0x02025788
 	cmp r1, r0
 	beq .L0202588c
 	ldr r0, [sp, #0x10]
-	bl func_0200efb8
+	bl ObjectManager_FindByType
 	str r0, [sp, #4]
 	cmp r0, #0
 	bne .L0202583a
@@ -3028,7 +3028,7 @@ func_020259a4: @ 0x020259a4
 	ldr r0, [r0]
 	str r1, [sp, #8]
 	str r2, [sp, #0xc]
-	bl func_0200efb8
+	bl ObjectManager_FindByType
 	adds r1, r5, #0
 	adds r1, #0xf0
 	str r0, [r1]
@@ -3358,7 +3358,7 @@ func_02025ad0: @ 0x02025ad0
 	ldr r0, [sp]
 	ldr r1, [r5, r4]
 	adds r0, #0xb8
-	bl func_0200efb8
+	bl ObjectManager_FindByType
 	ldr r1, [sp, #0x24]
 	bl func_02025608
 	movs r2, #0
@@ -4022,8 +4022,8 @@ func_02026164: @ 0x02026164
 data_0202617c: @ 0x0202617c
 	.word 0x027e0bc0
 
-	thumb_func_start func_02026180
-func_02026180: @ 0x02026180
+	thumb_func_start Obj0A7_Draw
+Obj0A7_Draw: @ 0x02026180
 	push {r4, r5, lr}
 	sub sp, #0x1fc
 	sub sp, #0x90
@@ -4263,8 +4263,8 @@ Obj041_DeletingDtor: @ 0x02026354
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02026368
-func_02026368: @ 0x02026368
+	thumb_func_start thunk_Obj0A7_Draw
+thunk_Obj0A7_Draw: @ 0x02026368
 	push {r2}
 	ldr r2, data_0202637c @ =0xffffffb8
 	adds r0, r2, r0
@@ -4278,7 +4278,7 @@ func_02026368: @ 0x02026368
 data_0202637c: @ 0x0202637c
 	.word 0xffffffb8
 data_02026380: @ 0x02026380
-	.word func_02026180
+	.word Obj0A7_Draw
 
 	thumb_func_start Obj059_Init
 Obj059_Init: @ 0x02026384
@@ -5749,8 +5749,8 @@ func_02026ea0: @ 0x02026ea0
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02026ee8
-func_02026ee8: @ 0x02026ee8
+	thumb_func_start Obj115_Draw
+Obj115_Draw: @ 0x02026ee8
 	push {r4, r5, lr}
 	sub sp, #0x2c
 	adds r5, r0, #0
@@ -5958,8 +5958,8 @@ func_02027080: @ 0x02027080
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02027094
-func_02027094: @ 0x02027094
+	thumb_func_start thunk_Obj115_Draw
+thunk_Obj115_Draw: @ 0x02027094
 	push {r2}
 	ldr r2, data_020270a8 @ =0xffffffb8
 	adds r0, r2, r0
@@ -5973,7 +5973,7 @@ func_02027094: @ 0x02027094
 data_020270a8: @ 0x020270a8
 	.word 0xffffffb8
 data_020270ac: @ 0x020270ac
-	.word func_02026ee8
+	.word Obj115_Draw
 
 	thumb_func_start func_020270b0
 func_020270b0: @ 0x020270b0

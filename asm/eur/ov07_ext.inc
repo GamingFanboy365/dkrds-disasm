@@ -50,8 +50,8 @@
 	.thumb_set func_0201629c, 0x0201629d
 	.thumb_set Touch_IsDown, 0x020175b5
 	.thumb_set Touch_JustTouched, 0x020175c1
-	.thumb_set func_02017df8, 0x02017df9
-	.thumb_set func_02017e74, 0x02017e75
+	.thumb_set VramPool_ResetAll, 0x02017df9
+	.thumb_set VramPool_DestroyAll, 0x02017e75
 	.thumb_set Vram_AssignBanks, 0x02017e9d
 	.thumb_set VramPool_Init, 0x02017f3d
 	.thumb_set Input_AddHandler, 0x02018539
@@ -215,11 +215,11 @@
 	.thumb_set func_020549fc, 0x020549fd
 	.thumb_set func_02054a98, 0x02054a99
 	.thumb_set func_02054b0c, 0x02054b0d
-	.thumb_set func_02056e7c, 0x02056e7d
-	.thumb_set func_02056e90, 0x02056e91
-	.thumb_set func_02056ec0, 0x02056ec1
-	.thumb_set func_02056ee4, 0x02056ee5
-	.thumb_set func_02056ef4, 0x02056ef5
+	.thumb_set Hud_Exists, 0x02056e7d
+	.thumb_set Hud_Init, 0x02056e91
+	.thumb_set Hud_Shutdown, 0x02056ec1
+	.thumb_set Hud_Update, 0x02056ee5
+	.thumb_set Hud_Get, 0x02056ef5
 	.thumb_set Hud_Send, 0x02056f01
 	.thumb_set Hud_Create, 0x02056f45
 	.thumb_set func_0205ef3c, 0x0205ef3d

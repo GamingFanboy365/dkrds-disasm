@@ -3665,7 +3665,7 @@ ov02_func_020faaf8: @ 0x020faaf8
 .Lov02_020fab08:
 	bl Object_Destroy
 	ldr r0, [r4]
-	bl func_0200efd8
+	bl ObjectManager_FindNext
 .Lov02_020fab12:
 	cmp r0, #0
 	bne .Lov02_020fab08
@@ -5835,7 +5835,7 @@ ov02_func_020fba74: @ 0x020fba74
 .Lov02_020fbcc0:
 	bl Object_Destroy
 	ldr r0, [r5]
-	bl func_0200efd8
+	bl ObjectManager_FindNext
 .Lov02_020fbcca:
 	cmp r0, #0
 	bne .Lov02_020fbcc0

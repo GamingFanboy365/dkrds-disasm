@@ -70,8 +70,8 @@ ov01_func_020ecc30: @ 0x020ecc30
 ov01_data_020ecc78: @ 0x020ecc78
 	.word 0x027e0bec
 
-	thumb_func_start ov01_func_020ecc7c
-ov01_func_020ecc7c: @ 0x020ecc7c
+	thumb_func_start Obj061_Draw
+Obj061_Draw: @ 0x020ecc7c
 	push {r3, r4, r5, lr}
 	sub sp, #0x1fc
 	sub sp, #0x34
@@ -2594,8 +2594,8 @@ ov01_func_020ee008: @ 0x020ee008
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov01_func_020ee058
-ov01_func_020ee058: @ 0x020ee058
+	thumb_func_start thunk_Obj061_Draw
+thunk_Obj061_Draw: @ 0x020ee058
 	push {r2}
 	ldr r2, ov01_data_020ee06c @ =0xffffffb8
 	adds r0, r2, r0
@@ -2609,7 +2609,7 @@ ov01_func_020ee058: @ 0x020ee058
 ov01_data_020ee06c: @ 0x020ee06c
 	.word 0xffffffb8
 ov01_data_020ee070: @ 0x020ee070
-	.word ov01_func_020ecc7c
+	.word Obj061_Draw
 
 	thumb_func_start ov01_func_020ee074
 ov01_func_020ee074: @ 0x020ee074
@@ -2814,8 +2814,8 @@ ov01_data_020ee1f8: @ 0x020ee1f8
 ov01_data_020ee1fc: @ 0x020ee1fc
 	.word 0x027e0be0
 
-	thumb_func_start ov01_func_020ee200
-ov01_func_020ee200: @ 0x020ee200
+	thumb_func_start Obj084_Draw
+Obj084_Draw: @ 0x020ee200
 	push {r4, lr}
 	sub sp, #8
 	movs r2, #0x55
@@ -2880,8 +2880,8 @@ ov01_data_020ee274: @ 0x020ee274
 ov01_data_020ee278: @ 0x020ee278
 	.word ov01_data_020f91fc
 
-	thumb_func_start ov01_func_020ee27c
-ov01_func_020ee27c: @ 0x020ee27c
+	thumb_func_start thunk_Obj084_Draw
+thunk_Obj084_Draw: @ 0x020ee27c
 	push {r2}
 	ldr r2, ov01_data_020ee290 @ =0xffffffb8
 	adds r0, r2, r0
@@ -2895,7 +2895,7 @@ ov01_func_020ee27c: @ 0x020ee27c
 ov01_data_020ee290: @ 0x020ee290
 	.word 0xffffffb8
 ov01_data_020ee294: @ 0x020ee294
-	.word ov01_func_020ee200
+	.word Obj084_Draw
 
 	thumb_func_start ov01_func_020ee298
 ov01_func_020ee298: @ 0x020ee298
@@ -3466,12 +3466,12 @@ ov01_func_020ee6e0: @ 0x020ee6e0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov01_func_020ee6ec
-ov01_func_020ee6ec: @ 0x020ee6ec
+	thumb_func_start Obj107_Draw
+Obj107_Draw: @ 0x020ee6ec
 	push {r3, r4, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
-	bl func_0200f498
+	bl Obj0DB_Draw
 	add r0, sp, #0
 	bl GeomBuffer_BeginDL
 	movs r0, #0x77
@@ -3672,8 +3672,8 @@ ov01_data_020ee890: @ 0x020ee890
 ov01_data_020ee894: @ 0x020ee894
 	.word ov01_data_020f92a8
 
-	thumb_func_start ov01_func_020ee898
-ov01_func_020ee898: @ 0x020ee898
+	thumb_func_start Obj048_Draw
+Obj048_Draw: @ 0x020ee898
 	push {r4, lr}
 	sub sp, #8
 	movs r2, #0x55
@@ -4808,8 +4808,8 @@ ov01_data_020ef180: @ 0x020ef180
 ov01_data_020ef184: @ 0x020ef184
 	.word ov01_data_020f92e0
 
-	thumb_func_start ov01_func_020ef188
-ov01_func_020ef188: @ 0x020ef188
+	thumb_func_start thunk_Obj107_Draw
+thunk_Obj107_Draw: @ 0x020ef188
 	push {r2}
 	ldr r2, ov01_data_020ef19c @ =0xffffffb8
 	adds r0, r2, r0
@@ -4823,10 +4823,10 @@ ov01_func_020ef188: @ 0x020ef188
 ov01_data_020ef19c: @ 0x020ef19c
 	.word 0xffffffb8
 ov01_data_020ef1a0: @ 0x020ef1a0
-	.word ov01_func_020ee6ec
+	.word Obj107_Draw
 
-	thumb_func_start ov01_func_020ef1a4
-ov01_func_020ef1a4: @ 0x020ef1a4
+	thumb_func_start thunk_Obj048_Draw
+thunk_Obj048_Draw: @ 0x020ef1a4
 	push {r2}
 	ldr r2, ov01_data_020ef1b8 @ =0xffffffb8
 	adds r0, r2, r0
@@ -4840,7 +4840,7 @@ ov01_func_020ef1a4: @ 0x020ef1a4
 ov01_data_020ef1b8: @ 0x020ef1b8
 	.word 0xffffffb8
 ov01_data_020ef1bc: @ 0x020ef1bc
-	.word ov01_func_020ee898
+	.word Obj048_Draw
 
 	thumb_func_start ov01_func_020ef1c0
 ov01_func_020ef1c0: @ 0x020ef1c0
@@ -6266,12 +6266,12 @@ ov01_func_020efca8: @ 0x020efca8
 .Lov01_020efcc2:
 	pop {r4, pc}
 
-	thumb_func_start ov01_func_020efcc4
-ov01_func_020efcc4: @ 0x020efcc4
+	thumb_func_start Obj0E7_Draw
+Obj0E7_Draw: @ 0x020efcc4
 	ldr r3, ov01_data_020efcc8 @ =0x0200f499
 	bx r3
 ov01_data_020efcc8: @ 0x020efcc8
-	.word func_0200f498
+	.word Obj0DB_Draw
 
 	thumb_func_start ov01_func_020efccc
 ov01_func_020efccc: @ 0x020efccc
@@ -6384,8 +6384,8 @@ ov01_data_020efda8: @ 0x020efda8
 ov01_data_020efdac: @ 0x020efdac
 	.word 0x027e0bec
 
-	thumb_func_start ov01_func_020efdb0
-ov01_func_020efdb0: @ 0x020efdb0
+	thumb_func_start thunk_Obj0E7_Draw
+thunk_Obj0E7_Draw: @ 0x020efdb0
 	push {r2}
 	ldr r2, ov01_data_020efdc4 @ =0xffffffb8
 	adds r0, r2, r0
@@ -6399,7 +6399,7 @@ ov01_func_020efdb0: @ 0x020efdb0
 ov01_data_020efdc4: @ 0x020efdc4
 	.word 0xffffffb8
 ov01_data_020efdc8: @ 0x020efdc8
-	.word ov01_func_020efcc4
+	.word Obj0E7_Draw
 
 	thumb_func_start Obj10B_Init
 Obj10B_Init: @ 0x020efdcc
@@ -6481,13 +6481,13 @@ ov01_func_020efe68: @ 0x020efe68
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov01_func_020efe6c
-ov01_func_020efe6c: @ 0x020efe6c
+	thumb_func_start Obj10B_Draw
+Obj10B_Draw: @ 0x020efe6c
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl func_0200f498
+	bl Obj0DB_Draw
 	add r0, sp, #0
 	bl GeomBuffer_BeginDL
 	movs r2, #0x61
@@ -6572,8 +6572,8 @@ ov01_data_020eff1c: @ 0x020eff1c
 ov01_data_020eff20: @ 0x020eff20
 	.word ov01_data_020f9460
 
-	thumb_func_start ov01_func_020eff24
-ov01_func_020eff24: @ 0x020eff24
+	thumb_func_start thunk_Obj10B_Draw
+thunk_Obj10B_Draw: @ 0x020eff24
 	push {r2}
 	ldr r2, ov01_data_020eff38 @ =0xffffffb8
 	adds r0, r2, r0
@@ -6587,7 +6587,7 @@ ov01_func_020eff24: @ 0x020eff24
 ov01_data_020eff38: @ 0x020eff38
 	.word 0xffffffb8
 ov01_data_020eff3c: @ 0x020eff3c
-	.word ov01_func_020efe6c
+	.word Obj10B_Draw
 
 	thumb_func_start ov01_func_020eff40
 ov01_func_020eff40: @ 0x020eff40

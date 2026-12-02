@@ -3705,7 +3705,7 @@ func_020120c4: @ 0x020120c4
 	ldrh r1, [r0, #2]
 	movs r0, #0x30
 	muls r0, r1, r0
-	bl func_0201f888
+	bl ScratchStack_Alloc
 	str r0, [r5, #0x1c]
 .L020120ec:
 	ldr r1, [r5, #0x1c]
@@ -3720,7 +3720,7 @@ func_020120c4: @ 0x020120c4
 	cmp r4, #0
 	beq .L02012110
 	ldr r0, [r5, #0x1c]
-	bl func_0201f8b0
+	bl ScratchStack_Free
 	movs r0, #0
 	str r0, [r5, #0x1c]
 .L02012110:

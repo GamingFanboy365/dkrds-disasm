@@ -21,7 +21,7 @@ data_0205c93c: @ 0x0205c93c
 Obj0BB_Ctor: @ 0x0205c940
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebcc
+	bl ModelObject_Ctor
 	ldr r0, data_0205c95c @ =0x020f7e4c
 	str r0, [r4]
 	ldr r0, data_0205c960 @ =0x020f7e78
@@ -263,7 +263,7 @@ data_0205cb08: @ 0x0205cb08
 Obj0A5_Ctor: @ 0x0205cb0c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebcc
+	bl ModelObject_Ctor
 	ldr r0, data_0205cb20 @ =0x020f6394
 	str r0, [r4]
 	ldr r0, data_0205cb24 @ =0x020f63c0
@@ -517,7 +517,7 @@ data_0205cd00: @ 0x0205cd00
 func_0205cd04: @ 0x0205cd04
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebcc
+	bl ModelObject_Ctor
 	ldr r0, data_0205cd18 @ =0x020f62f8
 	str r0, [r4]
 	ldr r0, data_0205cd1c @ =0x020f6324
@@ -606,7 +606,7 @@ data_0205cda8: @ 0x0205cda8
 KeyPickup_Ctor: @ 0x0205cdac
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebcc
+	bl ModelObject_Ctor
 	ldr r0, data_0205cdc0 @ =0x02098c8c
 	str r0, [r4]
 	ldr r0, data_0205cdc4 @ =0x02098cb8
@@ -930,7 +930,7 @@ data_0205d028: @ 0x0205d028
 Obj074_Ctor: @ 0x0205d02c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebcc
+	bl ModelObject_Ctor
 	ldr r0, data_0205d068 @ =0x020f82bc
 	str r0, [r4]
 	ldr r0, data_0205d06c @ =0x020f82e8
@@ -971,7 +971,7 @@ data_0205d078: @ 0x0205d078
 Obj075_Ctor: @ 0x0205d07c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebcc
+	bl ModelObject_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205d0c8 @ =0x020f9324
 	adds r0, #0xa4
@@ -1024,7 +1024,7 @@ data_0205d0e0: @ 0x0205d0e0
 Obj151_Ctor: @ 0x0205d0e4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebcc
+	bl ModelObject_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205d108 @ =0x020f9324
 	adds r0, #0xa4
@@ -1052,7 +1052,7 @@ data_0205d114: @ 0x0205d114
 Obj0C3_Ctor: @ 0x0205d118
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebcc
+	bl ModelObject_Ctor
 	ldr r0, data_0205d12c @ =0x020f5fd4
 	str r0, [r4]
 	ldr r0, data_0205d130 @ =0x020f6000
@@ -1455,7 +1455,7 @@ data_0205d428: @ 0x0205d428
 Obj156_Ctor: @ 0x0205d42c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebcc
+	bl ModelObject_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205d488 @ =0x02097528
 	adds r0, #0xa4
@@ -1564,7 +1564,7 @@ data_0205d500: @ 0x0205d500
 Obj158_Ctor: @ 0x0205d504
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebcc
+	bl ModelObject_Ctor
 	ldr r0, data_0205d53c @ =0x020f0700
 	str r0, [r4]
 	ldr r0, data_0205d540 @ =0x020f072c
@@ -2099,19 +2099,19 @@ Error_Communication: @ 0x0205d8a0
 	ldrb r1, [r0]
 	cmp r1, #0
 	bne .L0205d8ba
-	bl func_0200e4a8
+	bl Error_SetupDisplay
 	movs r0, #0
-	bl func_0200e488
+	bl Error_ClearScreen
 	ldr r0, data_0205d91c @ =0x0209d5e8
 	ldr r3, data_0205d920 @ =0x00007fff
 	movs r1, #0x24
 	movs r2, #0x52
-	bl func_0200e434
+	bl Error_PrintAt
 	ldr r0, data_0205d924 @ =0x0209d600
 	ldr r3, data_0205d920 @ =0x00007fff
 	movs r1, #0x14
 	movs r2, #0x66
-	bl func_0200e434
+	bl Error_PrintAt
 	movs r0, #0xe
 	movs r1, #1
 	movs r2, #0
@@ -2880,9 +2880,9 @@ data_0205deec: @ 0x0205deec
 	thumb_func_start Error_CardRead
 Error_CardRead: @ 0x0205def0
 	push {r3, lr}
-	bl func_0200e4a8
+	bl Error_SetupDisplay
 	movs r0, #0
-	bl func_0200e488
+	bl Error_ClearScreen
 	ldr r0, data_0205df30 @ =0x020d0c48
 	ldr r0, [r0]
 	cmp r0, #0
@@ -2891,17 +2891,17 @@ Error_CardRead: @ 0x0205def0
 	ldr r3, data_0205df38 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x55
-	bl func_0200e434
+	bl Error_PrintAt
 	ldr r0, data_0205df3c @ =0x0209d630
 	ldr r3, data_0205df38 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x5f
-	bl func_0200e434
+	bl Error_PrintAt
 	ldr r0, data_0205df40 @ =0x0209d644
 	ldr r3, data_0205df38 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x69
-	bl func_0200e434
+	bl Error_PrintAt
 .L0205df28:
 	bl func_0207a6b4
 	pop {r3, pc}
@@ -2920,9 +2920,9 @@ data_0205df40: @ 0x0205df40
 	thumb_func_start Error_SaveCorrupt
 Error_SaveCorrupt: @ 0x0205df44
 	push {r3, r4, r5, r6, r7, lr}
-	bl func_0200e4a8
+	bl Error_SetupDisplay
 	movs r0, #0
-	bl func_0200e488
+	bl Error_ClearScreen
 	ldr r0, data_0205dfe0 @ =0x020d0c48
 	ldr r0, [r0]
 	cmp r0, #0
@@ -2931,17 +2931,17 @@ Error_SaveCorrupt: @ 0x0205df44
 	ldr r3, data_0205dfe8 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x4b
-	bl func_0200e434
+	bl Error_PrintAt
 	ldr r0, data_0205dfec @ =0x0209d670
 	ldr r3, data_0205dfe8 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x55
-	bl func_0200e434
+	bl Error_PrintAt
 	ldr r0, data_0205dff0 @ =0x0209d68c
 	ldr r3, data_0205dfe8 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x5f
-	bl func_0200e434
+	bl Error_PrintAt
 .L0205df7c:
 	ldr r4, data_0205dff4 @ =0x027ffc3c
 	ldr r7, data_0205dff8 @ =0x04000130
@@ -2964,7 +2964,7 @@ Error_SaveCorrupt: @ 0x0205df44
 	ldr r3, data_0205dfe8 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x73
-	bl func_0200e434
+	bl Error_PrintAt
 .L0205dfa6:
 	cmp r5, #0xc8
 	ble .L0205df84
@@ -3328,13 +3328,13 @@ Obj0E6_Update: @ 0x0205e23c
 data_0205e268: @ 0x0205e268
 	.word 0x000002c2
 
-	thumb_func_start func_0205e26c
-func_0205e26c: @ 0x0205e26c
+	thumb_func_start Obj0E6_Draw
+Obj0E6_Draw: @ 0x0205e26c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205e270
-func_0205e270: @ 0x0205e270
+	thumb_func_start thunk_Obj0E6_Draw
+thunk_Obj0E6_Draw: @ 0x0205e270
 	push {r2}
 	ldr r2, data_0205e284 @ =0xffffffb8
 	adds r0, r2, r0
@@ -3348,7 +3348,7 @@ func_0205e270: @ 0x0205e270
 data_0205e284: @ 0x0205e284
 	.word 0xffffffb8
 data_0205e288: @ 0x0205e288
-	.word func_0205e26c
+	.word Obj0E6_Draw
 
 	thumb_func_start Obj159_Init
 Obj159_Init: @ 0x0205e28c

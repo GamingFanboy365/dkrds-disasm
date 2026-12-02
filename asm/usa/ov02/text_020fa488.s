@@ -3728,7 +3728,7 @@ ov02_func_020fc2b0: @ 0x020fc2b0
 	lsls r0, r0, #0x12
 	movs r1, #0x20
 	movs r2, #0x24
-	bl func_0201f96c
+	bl Heap_AllocAligned
 	adds r7, r0, #0
 	ldr r0, ov02_data_020fc388 @ =0x020d0c48
 	ldr r0, [r0]

@@ -860,7 +860,7 @@ ov02_func_020f2a1c: @ 0x020f2a1c
 	adds r0, r4, #0
 	movs r1, #1
 	bl SpriteList_RemoveAll
-	bl func_02017b68
+	bl VramPool_DestroyAll
 	adds r0, r5, #0
 	bl Game_RequestScene
 .Lov02_020f2afa:
@@ -1230,7 +1230,7 @@ ov02_func_020f2dc4: @ 0x020f2dc4
 	lsrs r0, r2, #0xb
 	orrs r0, r1
 	strh r0, [r2]
-	bl func_02017aec
+	bl VramPool_ResetAll
 	movs r0, #0
 	movs r1, #1
 	bl Vram_AssignBanks

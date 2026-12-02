@@ -77,8 +77,8 @@ ov00_data_020f4d9c: @ 0x020f4d9c
 ov00_data_020f4da0: @ 0x020f4da0
 	.word 0x027e0bbc
 
-	thumb_func_start ov00_func_020f4da4
-ov00_func_020f4da4: @ 0x020f4da4
+	thumb_func_start thunk_Obj056_Draw
+thunk_Obj056_Draw: @ 0x020f4da4
 	push {r2}
 	ldr r2, ov00_data_020f4db8 @ =0xffffffb8
 	adds r0, r2, r0
@@ -228,8 +228,8 @@ ov00_func_020f4eb4: @ 0x020f4eb4
 ov00_data_020f4ebc: @ 0x020f4ebc
 	.word AnimPlayer_Advance
 
-	thumb_func_start ov00_func_020f4ec0
-ov00_func_020f4ec0: @ 0x020f4ec0
+	thumb_func_start Obj104_Draw
+Obj104_Draw: @ 0x020f4ec0
 	push {r4, r5, lr}
 	sub sp, #0x4c
 	adds r4, r1, #0
@@ -269,8 +269,8 @@ ov00_func_020f4ec0: @ 0x020f4ec0
 	add sp, #0x4c
 	pop {r4, r5, pc}
 
-	thumb_func_start ov00_func_020f4f18
-ov00_func_020f4f18: @ 0x020f4f18
+	thumb_func_start thunk_Obj104_Draw
+thunk_Obj104_Draw: @ 0x020f4f18
 	push {r2}
 	ldr r2, ov00_data_020f4f2c @ =0xffffffb8
 	adds r0, r2, r0
@@ -284,7 +284,7 @@ ov00_func_020f4f18: @ 0x020f4f18
 ov00_data_020f4f2c: @ 0x020f4f2c
 	.word 0xffffffb8
 ov00_data_020f4f30: @ 0x020f4f30
-	.word ov00_func_020f4ec0
+	.word Obj104_Draw
 
 	thumb_func_start Obj058_Ctor
 Obj058_Ctor: @ 0x020f4f34
@@ -481,8 +481,8 @@ ov00_data_020f50b8: @ 0x020f50b8
 ov00_data_020f50bc: @ 0x020f50bc
 	.word 0x0205ef2c
 
-	thumb_func_start ov00_func_020f50c0
-ov00_func_020f50c0: @ 0x020f50c0
+	thumb_func_start Obj058_Draw
+Obj058_Draw: @ 0x020f50c0
 	push {r3, r4, r5, lr}
 	sub sp, #0x1fc
 	sub sp, #0x44
@@ -892,8 +892,8 @@ ov00_data_020f53e8: @ 0x020f53e8
 ov00_data_020f53ec: @ 0x020f53ec
 	.word ov00_data_020fbb5c
 
-	thumb_func_start ov00_func_020f53f0
-ov00_func_020f53f0: @ 0x020f53f0
+	thumb_func_start thunk_Obj058_Draw
+thunk_Obj058_Draw: @ 0x020f53f0
 	push {r2}
 	ldr r2, ov00_data_020f5404 @ =0xffffffb8
 	adds r0, r2, r0
@@ -907,7 +907,7 @@ ov00_func_020f53f0: @ 0x020f53f0
 ov00_data_020f5404: @ 0x020f5404
 	.word 0xffffffb8
 ov00_data_020f5408: @ 0x020f5408
-	.word ov00_func_020f50c0
+	.word Obj058_Draw
 
 	thumb_func_start ov00_func_020f540c
 ov00_func_020f540c: @ 0x020f540c
@@ -2882,7 +2882,7 @@ ov00_func_020f627c: @ 0x020f627c
 ov00_data_020f6290: @ 0x020f6290
 	.word 0xffffffb8
 ov00_data_020f6294: @ 0x020f6294
-	.word func_0202a0c8
+	.word Obj0F7_Draw
 
 	thumb_func_start ov00_func_020f6298
 ov00_func_020f6298: @ 0x020f6298
@@ -4019,7 +4019,7 @@ ov00_func_020f6ad0: @ 0x020f6ad0
 ov00_data_020f6ae4: @ 0x020f6ae4
 	.word 0xffffffb8
 ov00_data_020f6ae8: @ 0x020f6ae8
-	.word func_02030dfc
+	.word Obj0F9_Draw
 
 	thumb_func_start ov00_func_020f6aec
 ov00_func_020f6aec: @ 0x020f6aec
@@ -5107,7 +5107,7 @@ ov00_func_020f72d8: @ 0x020f72d8
 ov00_data_020f72ec: @ 0x020f72ec
 	.word 0xffffffb8
 ov00_data_020f72f0: @ 0x020f72f0
-	.word func_0202cee0
+	.word Obj0F8_Draw
 
 	thumb_func_start ov00_func_020f72f4
 ov00_func_020f72f4: @ 0x020f72f4

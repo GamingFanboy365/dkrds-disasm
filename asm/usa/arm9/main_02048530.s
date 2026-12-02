@@ -127,7 +127,7 @@ func_02048610: @ 0x02048610
 	str r1, [sp]
 	ldr r0, [r0]
 	movs r1, #0x6a
-	bl func_0200ea3c
+	bl PlacementList_FindFirstOfType
 	str r0, [sp, #0xc]
 	adds r0, r7, #0
 	adds r0, #0x90
@@ -167,7 +167,7 @@ func_02048610: @ 0x02048610
 	adds r0, r7, #0
 	adds r0, #0x94
 	ldr r0, [r0]
-	bl func_0200ea6c
+	bl PlacementList_FindNextOfType
 	str r0, [sp, #0xc]
 	cmp r0, #0
 	bne .L02048638
@@ -178,7 +178,7 @@ func_02048610: @ 0x02048610
 .L02048680:
 	ldr r0, data_02048770 @ =0x027e0bc0
 	ldr r0, [r0]
-	bl func_0200ea8c
+	bl PlacementList_GetFirst
 	adds r2, r0, #0
 	ldr r0, [sp, #0xc]
 	movs r1, #0
@@ -230,7 +230,7 @@ func_02048610: @ 0x02048610
 	adds r0, r7, #0
 	adds r0, #0x94
 	ldr r0, [r0]
-	bl func_0200ea6c
+	bl PlacementList_FindNextOfType
 	str r0, [sp, #0xc]
 	cmp r0, #0
 	bne .L02048680
@@ -239,7 +239,7 @@ func_02048610: @ 0x02048610
 	adds r0, #0x94
 	ldr r0, [r0]
 	movs r1, #0x6a
-	bl func_0200ea3c
+	bl PlacementList_FindFirstOfType
 	adds r4, r0, #0
 	beq .L02048768
 	ldr r5, data_02048770 @ =0x027e0bc0
@@ -252,7 +252,7 @@ func_02048610: @ 0x02048610
 	ldr r0, [r5]
 	str r1, [sp, #0x14]
 	str r2, [sp, #0x18]
-	bl func_0200ea8c
+	bl PlacementList_GetFirst
 	adds r2, r0, #0
 	adds r0, r4, #0
 	movs r1, #0
@@ -284,7 +284,7 @@ func_02048610: @ 0x02048610
 	adds r0, r7, #0
 	adds r0, #0x94
 	ldr r0, [r0]
-	bl func_0200ea6c
+	bl PlacementList_FindNextOfType
 	adds r4, r0, #0
 	bne .L0204870e
 .L02048768:
@@ -422,7 +422,7 @@ func_02048844: @ 0x02048844
 .L0204885a:
 	ldr r0, data_020488cc @ =0x027e0bc0
 	ldr r0, [r0]
-	bl func_0200ea8c
+	bl PlacementList_GetFirst
 	str r0, [sp, #4]
 	ldr r1, [sp, #4]
 	adds r0, r7, #0

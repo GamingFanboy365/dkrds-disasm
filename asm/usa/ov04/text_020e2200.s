@@ -52,7 +52,7 @@ CutsceneScene_Ctor: @ 0x020e2200
 	ldr r0, ov04_data_020e24f0 @ =0x020d19f8
 	movs r1, #0
 	str r1, [r0]
-	bl func_02017aec
+	bl VramPool_ResetAll
 	adds r0, r4, #0
 	bl ov04_func_020e2564
 	cmp r0, #0
@@ -279,7 +279,7 @@ CutsceneScene_Ctor: @ 0x020e2200
 	ldr r1, ov04_data_020e2538 @ =0x027e0ba8
 	adds r0, #8
 	str r2, [r1]
-	bl func_0201f888
+	bl ScratchStack_Alloc
 	str r0, [r4, #0x2c]
 	movs r0, #0x49
 	movs r1, #7
@@ -548,7 +548,7 @@ CutsceneScene_Dtor: @ 0x020e25fc
 	str r0, [r4, #0x34]
 .Lov04_020e2672:
 	ldr r0, [r4, #0x2c]
-	bl func_0201f8b0
+	bl ScratchStack_Free
 	adds r0, r4, #0
 	adds r0, #0x3c
 	movs r1, #1
@@ -561,7 +561,7 @@ CutsceneScene_Dtor: @ 0x020e25fc
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	bl BgScreen_DestroyLayers
-	bl func_02017b68
+	bl VramPool_DestroyAll
 	bl func_02014abc
 	movs r0, #0
 	blx func_01ffce08
@@ -666,7 +666,7 @@ CutsceneScene_DeletingDtor: @ 0x020e2704
 	str r0, [r4, #0x34]
 .Lov04_020e277a:
 	ldr r0, [r4, #0x2c]
-	bl func_0201f8b0
+	bl ScratchStack_Free
 	adds r0, r4, #0
 	adds r0, #0x3c
 	movs r1, #1
@@ -679,7 +679,7 @@ CutsceneScene_DeletingDtor: @ 0x020e2704
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	bl BgScreen_DestroyLayers
-	bl func_02017b68
+	bl VramPool_DestroyAll
 	bl func_02014abc
 	movs r0, #0
 	blx func_01ffce08
@@ -787,7 +787,7 @@ CutsceneScene_BaseDtor: @ 0x020e2814
 	str r0, [r4, #0x34]
 .Lov04_020e288a:
 	ldr r0, [r4, #0x2c]
-	bl func_0201f8b0
+	bl ScratchStack_Free
 	adds r0, r4, #0
 	adds r0, #0x3c
 	movs r1, #1
@@ -800,7 +800,7 @@ CutsceneScene_BaseDtor: @ 0x020e2814
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	bl BgScreen_DestroyLayers
-	bl func_02017b68
+	bl VramPool_DestroyAll
 	bl func_02014abc
 	movs r0, #0
 	blx func_01ffce08
@@ -3634,7 +3634,7 @@ ov04_func_020e3e3c: @ 0x020e3e3c
 	ldr r0, ov04_data_020e3f48 @ =0x027e0bc0
 	movs r1, #0x24
 	ldr r0, [r0]
-	bl func_0200ea3c
+	bl PlacementList_FindFirstOfType
 	cmp r0, #0
 	beq .Lov04_020e3ec6
 	ldr r4, ov04_data_020e3f48 @ =0x027e0bc0
@@ -3647,7 +3647,7 @@ ov04_func_020e3e3c: @ 0x020e3e3c
 	b .Lov04_020e3ec6
 .Lov04_020e3ebc:
 	ldr r0, [r4]
-	bl func_0200ea6c
+	bl PlacementList_FindNextOfType
 	cmp r0, #0
 	bne .Lov04_020e3eb2
 .Lov04_020e3ec6:
@@ -3705,7 +3705,7 @@ ov04_func_020e3e3c: @ 0x020e3e3c
 	ldr r1, ov04_data_020e3f40 @ =0x020d127c
 	ldr r0, [r0]
 	movs r2, #0
-	bl func_0200ee70
+	bl ObjectManager_SpawnFromPlacement
 	str r0, [r7, #4]
 	cmp r0, #0
 	beq .Lov04_020e3f36

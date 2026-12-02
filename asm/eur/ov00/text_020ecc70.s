@@ -326,7 +326,7 @@ ov00_func_020eceb8: @ 0x020eceb8
 	bl func_020165a8
 	movs r0, #0xd3
 	lsls r0, r0, #4
-	bl func_0201fbb4
+	bl ScratchStack_Alloc
 	adds r6, r0, #0
 	movs r0, #0x3c
 	strh r0, [r6, #4]
@@ -349,7 +349,7 @@ ov00_func_020eceb8: @ 0x020eceb8
 	adds r3, #0x20
 	blx func_01ffdb14
 	adds r0, r6, #0
-	bl func_0201fbdc
+	bl ScratchStack_Free
 	add r0, sp, #0x38
 	movs r3, #0x42
 	str r0, [sp]
@@ -419,7 +419,7 @@ ov00_func_020ecf8c: @ 0x020ecf8c
 	sub sp, #4
 	ldr r1, ov00_data_020ed024 @ =0x00000875
 	adds r4, r0, #0
-	bl func_0200eca4
+	bl ModelObject_LoadModel
 	adds r0, r4, #0
 	movs r1, #0x14
 	adds r0, #0x8c
@@ -807,8 +807,8 @@ ov00_data_020ed284: @ 0x020ed284
 ov00_data_020ed288: @ 0x020ed288
 	.word 0x027e0bec
 
-	thumb_func_start ov00_func_020ed28c
-ov00_func_020ed28c: @ 0x020ed28c
+	thumb_func_start Obj074_Draw
+Obj074_Draw: @ 0x020ed28c
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x1fc
 	sub sp, #0x20
@@ -1238,7 +1238,7 @@ ov00_func_020ed5ec: @ 0x020ed5ec
 ov00_data_020ed5fc: @ 0x020ed5fc
 	.word 0x027e0ba4
 ov00_data_020ed600: @ 0x020ed600
-	.word func_0200ee64
+	.word ObjectManager_SpawnFromPlacement
 
 	thumb_func_start ov00_func_020ed604
 ov00_func_020ed604: @ 0x020ed604
@@ -2238,8 +2238,8 @@ ov00_data_020eddc8: @ 0x020eddc8
 ov00_data_020eddcc: @ 0x020eddcc
 	.word 0x0000ffff
 
-	thumb_func_start ov00_func_020eddd0
-ov00_func_020eddd0: @ 0x020eddd0
+	thumb_func_start thunk_Obj074_Draw
+thunk_Obj074_Draw: @ 0x020eddd0
 	push {r2}
 	ldr r2, ov00_data_020edde4 @ =0xffffffb8
 	adds r0, r2, r0
@@ -2253,7 +2253,7 @@ ov00_func_020eddd0: @ 0x020eddd0
 ov00_data_020edde4: @ 0x020edde4
 	.word 0xffffffb8
 ov00_data_020edde8: @ 0x020edde8
-	.word ov00_func_020ed28c
+	.word Obj074_Draw
 
 	thumb_func_start Obj09E_Init
 Obj09E_Init: @ 0x020eddec
@@ -2677,8 +2677,8 @@ ov00_func_020ee0e8: @ 0x020ee0e8
 ov00_data_020ee130: @ 0x020ee130
 	.word 0x00000266
 
-	thumb_func_start ov00_func_020ee134
-ov00_func_020ee134: @ 0x020ee134
+	thumb_func_start Obj09E_Draw
+Obj09E_Draw: @ 0x020ee134
 	push {r4, r5, lr}
 	sub sp, #0x1fc
 	sub sp, #0x20
@@ -2772,8 +2772,8 @@ ov00_data_020ee1f8: @ 0x020ee1f8
 ov00_data_020ee1fc: @ 0x020ee1fc
 	.word 0xffff6000
 
-	thumb_func_start ov00_func_020ee200
-ov00_func_020ee200: @ 0x020ee200
+	thumb_func_start thunk_Obj09E_Draw
+thunk_Obj09E_Draw: @ 0x020ee200
 	push {r2}
 	ldr r2, ov00_data_020ee214 @ =0xffffffb8
 	adds r0, r2, r0
@@ -2787,14 +2787,14 @@ ov00_func_020ee200: @ 0x020ee200
 ov00_data_020ee214: @ 0x020ee214
 	.word 0xffffffb8
 ov00_data_020ee218: @ 0x020ee218
-	.word ov00_func_020ee134
+	.word Obj09E_Draw
 
 	thumb_func_start ov00_func_020ee21c
 ov00_func_020ee21c: @ 0x020ee21c
 	push {r4, lr}
 	ldr r1, ov00_data_020ee2c8 @ =0x00000e2f
 	adds r4, r0, #0
-	bl func_0200eca4
+	bl ModelObject_LoadModel
 	adds r0, r4, #0
 	movs r1, #0x14
 	adds r0, #0x8c
@@ -3683,8 +3683,8 @@ ov00_data_020ee8d0: @ 0x020ee8d0
 ov00_data_020ee8d4: @ 0x020ee8d4
 	.word 0x027e0bec
 
-	thumb_func_start ov00_func_020ee8d8
-ov00_func_020ee8d8: @ 0x020ee8d8
+	thumb_func_start Obj075_Draw
+Obj075_Draw: @ 0x020ee8d8
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x1fc
 	sub sp, #0x30
@@ -5163,8 +5163,8 @@ ov00_data_020ef48c: @ 0x020ef48c
 ov00_data_020ef490: @ 0x020ef490
 	.word 0x00000708
 
-	thumb_func_start ov00_func_020ef494
-ov00_func_020ef494: @ 0x020ef494
+	thumb_func_start thunk_Obj075_Draw
+thunk_Obj075_Draw: @ 0x020ef494
 	push {r2}
 	ldr r2, ov00_data_020ef4a8 @ =0xffffffb8
 	adds r0, r2, r0
@@ -5178,7 +5178,7 @@ ov00_func_020ef494: @ 0x020ef494
 ov00_data_020ef4a8: @ 0x020ef4a8
 	.word 0xffffffb8
 ov00_data_020ef4ac: @ 0x020ef4ac
-	.word ov00_func_020ee8d8
+	.word Obj075_Draw
 
 	thumb_func_start ov00_func_020ef4b0
 ov00_func_020ef4b0: @ 0x020ef4b0
@@ -5300,7 +5300,7 @@ ov00_func_020ef4e8: @ 0x020ef4e8
 	movs r1, #1
 	strb r1, [r4, r0]
 .Lov00_020ef5a8:
-	bl func_02017df8
+	bl VramPool_ResetAll
 	movs r0, #1
 	bl func_02017f80
 	movs r0, #0
@@ -5772,7 +5772,7 @@ ov00_data_020ef914: @ 0x020ef914
 	ldr r0, ov00_data_020efb50 @ =0x027e0bc8
 	movs r1, #0x75
 	ldr r0, [r0]
-	bl func_0200ea30
+	bl PlacementList_FindFirstOfType
 	cmp r0, #0
 	beq .Lov00_020ef9a0
 	ldr r5, ov00_data_020efb54 @ =0x00000794
@@ -5782,7 +5782,7 @@ ov00_data_020ef914: @ 0x020ef914
 	adds3 r0, r0, 1
 	str r0, [r4, r5]
 	ldr r0, [r6]
-	bl func_0200ea60
+	bl PlacementList_FindNextOfType
 	cmp r0, #0
 	bne .Lov00_020ef990
 .Lov00_020ef9a0:
@@ -6031,13 +6031,13 @@ ov00_func_020efbac: @ 0x020efbac
 	movs r0, #0xb7
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	bl func_0200ea80
+	bl PlacementList_GetFirst
 	adds r6, r0, #0
 	movs r0, #0xb7
 	lsls r0, r0, #2
 	adds r0, r5, r0
 	movs r1, #0x69
-	bl func_0200ea30
+	bl PlacementList_FindFirstOfType
 	adds r4, r0, #0
 	beq .Lov00_020efbee
 	movs r7, #0xb7
@@ -6053,7 +6053,7 @@ ov00_func_020efbac: @ 0x020efbac
 	ldr r0, ov00_data_020efbf0 @ =0x00000748
 	str r4, [r1, r0]
 	adds r0, r5, r7
-	bl func_0200ea60
+	bl PlacementList_FindNextOfType
 	adds r4, r0, #0
 	bne .Lov00_020efbd0
 .Lov00_020efbee:
@@ -6102,7 +6102,7 @@ ov00_func_020efbf4: @ 0x020efbf4
 .Lov00_020efc34:
 	bl Object_Destroy
 	ldr r0, [r6]
-	bl func_0200efd8
+	bl ObjectManager_FindNext
 	adds3 r5, r5, 1
 	cmp r5, r4
 	blt .Lov00_020efc34
@@ -6281,7 +6281,7 @@ ov00_func_020efc88: @ 0x020efc88
 	bl func_0203fd38
 	cmp r0, #0
 	beq .Lov00_020efdf4
-	bl func_02056ef4
+	bl Hud_Get
 	movs r1, #1
 	bl func_02056e58
 	movs r0, #0x5f
@@ -6312,7 +6312,7 @@ ov00_func_020efc88: @ 0x020efc88
 	bl func_02059e34
 	b .Lov00_020efea6
 .Lov00_020efe00:
-	bl func_02056ef4
+	bl Hud_Get
 	movs r1, #1
 	bl func_02056e58
 	movs r0, #0x5f
@@ -6401,7 +6401,7 @@ ov00_func_020efc88: @ 0x020efc88
 	bl func_0203fd4c
 	cmp r0, #0
 	bne .Lov00_020efee8
-	bl func_02056e7c
+	bl Hud_Exists
 	cmp r0, #0
 	beq .Lov00_020efee8
 	ldr r0, ov00_data_020effd0 @ =0x00000608
@@ -6452,7 +6452,7 @@ ov00_func_020efc88: @ 0x020efc88
 .Lov00_020eff12:
 	cmp r6, #0
 	beq .Lov00_020eff1a
-	bl func_02056ee4
+	bl Hud_Update
 .Lov00_020eff1a:
 	movs r0, #4
 	mvns r0, r0
@@ -6956,7 +6956,7 @@ ov00_func_020f0140: @ 0x020f0140
 .Lov00_020f02e4:
 	ldr r0, ov00_data_020f044c @ =0x027e0ba4
 	ldr r0, [r0]
-	bl func_0200efd8
+	bl ObjectManager_FindNext
 	adds r5, r0, #0
 	beq .Lov00_020f02f2
 	b .Lov00_020f01b2

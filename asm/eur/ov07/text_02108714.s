@@ -2018,10 +2018,10 @@ ov07_func_02109704: @ 0x02109704
 	beq .Lov07_02109716
 	bl func_02040dcc
 .Lov07_02109716:
-	bl func_02056ef4
+	bl Hud_Get
 	cmp r0, #0
 	beq .Lov07_02109722
-	bl func_02056ee4
+	bl Hud_Update
 .Lov07_02109722:
 	ldr r0, ov07_data_02109778 @ =0x000005a4
 	movs r1, #0
@@ -2083,10 +2083,10 @@ ov07_func_02109780: @ 0x02109780
 	movs r1, #0
 	blx Fader_FadeOutSub
 .Lov07_02109798:
-	bl func_02056ef4
+	bl Hud_Get
 	cmp r0, #0
 	beq .Lov07_021097a4
-	bl func_02056ee4
+	bl Hud_Update
 .Lov07_021097a4:
 	adds r0, r4, #0
 	blx Fader_Update
@@ -2141,7 +2141,7 @@ ov07_func_02109804: @ 0x02109804
 	sub sp, #8
 	adds r4, r0, #0
 	bl ov07_func_02107acc
-	bl func_02056ee4
+	bl Hud_Update
 	adds r0, r4, #0
 	add r1, sp, #4
 	add r2, sp, #0
@@ -2555,8 +2555,8 @@ ov07_data_02109b70: @ 0x02109b70
 	thumb_func_start ov07_func_02109b74
 ov07_func_02109b74: @ 0x02109b74
 	push {r3, lr}
-	bl func_02017e74
-	bl func_02017df8
+	bl VramPool_DestroyAll
+	bl VramPool_ResetAll
 	movs r0, #0
 	movs r1, #3
 	bl Vram_AssignBanks
@@ -4815,7 +4815,7 @@ ov07_data_0210ad4c: @ 0x0210ad4c
 ov07_func_0210ad50: @ 0x0210ad50
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02056ee4
+	bl Hud_Update
 	movs r0, #0xd9
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -4873,7 +4873,7 @@ ov07_data_0210adc0: @ 0x0210adc0
 ov07_func_0210adc4: @ 0x0210adc4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02056ee4
+	bl Hud_Update
 	movs r0, #0xd9
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -5123,7 +5123,7 @@ ov07_func_0210afc0: @ 0x0210afc0
 	sub sp, #0x14
 	adds r5, r0, #0
 	bl ov07_func_02107acc
-	bl func_02056ee4
+	bl Hud_Update
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]

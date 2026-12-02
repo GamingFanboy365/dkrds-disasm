@@ -25,10 +25,10 @@ WishesScene_Dtor: @ 0x0210139c
 	adds r4, r0, #0
 	ldr r0, ov07_data_021013d4 @ =0x02108d58
 	str r0, [r4]
-	bl func_02055d14
+	bl Hud_Exists
 	cmp r0, #0
 	beq .Lov07_021013b0
-	bl func_02055d58
+	bl Hud_Shutdown
 .Lov07_021013b0:
 	ldr r0, ov07_data_021013d8 @ =0x00000424
 	adds r0, r4, r0
@@ -57,10 +57,10 @@ WishesScene_DeletingDtor: @ 0x021013e0
 	adds r4, r0, #0
 	ldr r0, ov07_data_02101420 @ =0x02108d58
 	str r0, [r4]
-	bl func_02055d14
+	bl Hud_Exists
 	cmp r0, #0
 	beq .Lov07_021013f4
-	bl func_02055d58
+	bl Hud_Shutdown
 .Lov07_021013f4:
 	ldr r0, ov07_data_02101424 @ =0x00000424
 	adds r0, r4, r0
@@ -683,7 +683,7 @@ ov07_func_02101898: @ 0x02101898
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
-	bl func_02017aec
+	bl VramPool_ResetAll
 	movs r0, #0
 	movs r1, #1
 	bl Vram_AssignBanks
@@ -915,10 +915,10 @@ ov07_func_02101a3c: @ 0x02101a3c
 	adds r0, r4, #0
 	movs r1, #1
 	bl func_0204512c
-	bl func_02055d14
+	bl Hud_Exists
 	cmp r0, #0
 	bne .Lov07_02101ade
-	bl func_02055d28
+	bl Hud_Init
 	movs r0, #3
 	str r0, [sp]
 	str r0, [sp, #4]
@@ -7517,10 +7517,10 @@ ov07_func_02104b94: @ 0x02104b94
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
-	bl func_02055d8c
+	bl Hud_Get
 	cmp r0, #0
 	beq .Lov07_02104ba6
-	bl func_02055d7c
+	bl Hud_Update
 .Lov07_02104ba6:
 	movs r0, #0xd9
 	lsls r0, r0, #2
@@ -7543,7 +7543,7 @@ ov07_func_02104b94: @ 0x02104b94
 	blx func_020413f8
 	cmp r0, #0
 	bne .Lov07_02104c0e
-	bl func_02055d58
+	bl Hud_Shutdown
 	ldr r0, ov07_data_02104c14 @ =0x027e0bb4
 	ldr r0, [r0]
 	bl ObjectManager_DeleteAll
@@ -7576,10 +7576,10 @@ ov07_func_02104c18: @ 0x02104c18
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
-	bl func_02055d8c
+	bl Hud_Get
 	cmp r0, #0
 	beq .Lov07_02104c2a
-	bl func_02055d7c
+	bl Hud_Update
 .Lov07_02104c2a:
 	movs r0, #0xd9
 	lsls r0, r0, #2
@@ -7635,10 +7635,10 @@ ov07_data_02104c8c: @ 0x02104c8c
 ov07_func_02104c90: @ 0x02104c90
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02055d8c
+	bl Hud_Get
 	cmp r0, #0
 	beq .Lov07_02104ca0
-	bl func_02055d7c
+	bl Hud_Update
 .Lov07_02104ca0:
 	adds r0, r4, #0
 	bl func_02045468
@@ -7648,10 +7648,10 @@ ov07_func_02104c90: @ 0x02104c90
 ov07_func_02104ca8: @ 0x02104ca8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02055d8c
+	bl Hud_Get
 	cmp r0, #0
 	beq .Lov07_02104cb8
-	bl func_02055d7c
+	bl Hud_Update
 .Lov07_02104cb8:
 	adds r0, r4, #0
 	bl func_02045754
@@ -7661,10 +7661,10 @@ ov07_func_02104ca8: @ 0x02104ca8
 ov07_func_02104cc0: @ 0x02104cc0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02055d8c
+	bl Hud_Get
 	cmp r0, #0
 	beq .Lov07_02104cd0
-	bl func_02055d7c
+	bl Hud_Update
 .Lov07_02104cd0:
 	adds r0, r4, #0
 	bl func_020456d8
@@ -7674,10 +7674,10 @@ ov07_func_02104cc0: @ 0x02104cc0
 ov07_func_02104cd8: @ 0x02104cd8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02055d8c
+	bl Hud_Get
 	cmp r0, #0
 	beq .Lov07_02104ce8
-	bl func_02055d7c
+	bl Hud_Update
 .Lov07_02104ce8:
 	adds r0, r4, #0
 	bl func_0204578c
@@ -7687,10 +7687,10 @@ ov07_func_02104cd8: @ 0x02104cd8
 ov07_func_02104cf0: @ 0x02104cf0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02055d8c
+	bl Hud_Get
 	cmp r0, #0
 	beq .Lov07_02104d00
-	bl func_02055d7c
+	bl Hud_Update
 .Lov07_02104d00:
 	adds r0, r4, #0
 	bl func_02045714
@@ -7788,7 +7788,7 @@ ov07_func_02104da8: @ 0x02104da8
 	bl func_02045188
 	adds r0, r4, #0
 	bl ov07_func_02104730
-	bl func_02055d7c
+	bl Hud_Update
 	ldr r1, ov07_data_02105120 @ =0x000005b4
 	ldr r0, [r4, r1]
 	cmp r0, #6

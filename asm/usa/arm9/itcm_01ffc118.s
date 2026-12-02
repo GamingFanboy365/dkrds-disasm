@@ -2254,11 +2254,11 @@ func_01ffdc68: @ 0x01ffdc68
 	popeq {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 	mov r0, #0x38
 	mul r0, r1, r0
-	blx func_0201f888
+	blx ScratchStack_Alloc
 	ldrsh r1, [r4, #0xc]
 	str r0, [sp, #0xc]
 	lsl r0, r1, #2
-	blx func_0201f888
+	blx ScratchStack_Alloc
 	mov r1, #0
 	ldrsh r2, [r4, #0xc]
 	str r1, [sp, #0x1c]
@@ -2575,9 +2575,9 @@ func_01ffdc68: @ 0x01ffdc68
 	blt .L01ffe0f8
 .L01ffe138:
 	ldr r0, [sp, #8]
-	blx func_0201f8b0
+	blx ScratchStack_Free
 	ldr r0, [sp, #0xc]
-	blx func_0201f8b0
+	blx ScratchStack_Free
 	add sp, sp, #0x6c
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 

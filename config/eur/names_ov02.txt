@@ -41,3 +41,7 @@
 0x020f96a0 TrackEditorScene_OnVBlank
 0x020fffc8 FrontEndScene_Update
 0x021015bc Obj12F_Init
+# propagated from usa ov02 by fingerprint
+0x020ed968 Obj00B_Draw
+0x020ed9f4 thunk_Obj00B_Draw
+0x020eda10 thunk_Obj0C0_Draw

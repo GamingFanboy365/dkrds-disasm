@@ -941,7 +941,7 @@ func_02040b88: @ 0x02040b88
 	movs r1, #0x20
 	str r0, [r5]
 	movs r2, #0x10
-	bl func_0201f96c
+	bl Heap_AllocAligned
 	adds r4, r0, #0
 	ldr r1, [r5]
 	movs r0, #3
@@ -1021,7 +1021,7 @@ func_02040c28: @ 0x02040c28
 	str r0, [r5]
 	movs r1, #0x20
 	movs r2, #0x10
-	bl func_0201f96c
+	bl Heap_AllocAligned
 	adds r4, r0, #0
 	ldr r1, [r5]
 	movs r0, #3
@@ -4925,7 +4925,7 @@ KeyPickup_Init: @ 0x02042c34
 	sub sp, #4
 	ldr r1, data_02042cac @ =0x0000060b
 	adds r4, r0, #0
-	bl func_0200ecb0
+	bl ModelObject_LoadModel
 	adds r0, r4, #0
 	movs r1, #0x14
 	adds r0, #0x8c
@@ -5095,8 +5095,8 @@ func_02042d80: @ 0x02042d80
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02042d94
-func_02042d94: @ 0x02042d94
+	thumb_func_start KeyPickup_Draw
+KeyPickup_Draw: @ 0x02042d94
 	push {r4, r5, lr}
 	sub sp, #0x1fc
 	sub sp, #0x20
@@ -5240,8 +5240,8 @@ func_02042e8c: @ 0x02042e8c
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02042ec4
-func_02042ec4: @ 0x02042ec4
+	thumb_func_start thunk_KeyPickup_Draw
+thunk_KeyPickup_Draw: @ 0x02042ec4
 	push {r2}
 	ldr r2, data_02042ed8 @ =0xffffffb8
 	adds r0, r2, r0
@@ -5255,7 +5255,7 @@ func_02042ec4: @ 0x02042ec4
 data_02042ed8: @ 0x02042ed8
 	.word 0xffffffb8
 data_02042edc: @ 0x02042edc
-	.word func_02042d94
+	.word KeyPickup_Draw
 
 	thumb_func_start Obj05C_Init
 Obj05C_Init: @ 0x02042ee0
@@ -5418,8 +5418,8 @@ data_0204301c: @ 0x0204301c
 data_02043020: @ 0x02043020
 	.word data_02098cf8
 
-	thumb_func_start func_02043024
-func_02043024: @ 0x02043024
+	thumb_func_start Obj05C_Draw
+Obj05C_Draw: @ 0x02043024
 	push {r4, r5, lr}
 	sub sp, #0x44
 	adds r5, r0, #0
@@ -5462,8 +5462,8 @@ func_02043024: @ 0x02043024
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204307c
-func_0204307c: @ 0x0204307c
+	thumb_func_start thunk_Obj05C_Draw
+thunk_Obj05C_Draw: @ 0x0204307c
 	push {r2}
 	ldr r2, data_02043090 @ =0xffffffb8
 	adds r0, r2, r0
@@ -5477,7 +5477,7 @@ func_0204307c: @ 0x0204307c
 data_02043090: @ 0x02043090
 	.word 0xffffffb8
 data_02043094: @ 0x02043094
-	.word func_02043024
+	.word Obj05C_Draw
 
 	thumb_func_start func_02043098
 func_02043098: @ 0x02043098
@@ -7328,7 +7328,7 @@ func_02043dfc: @ 0x02043dfc
 	bl Progress_GetField22
 	cmp r0, #4
 	blt .L02043e14
-	bl func_02055d7c
+	bl Hud_Update
 .L02043e14:
 	adds r0, r5, #0
 	add r1, sp, #8

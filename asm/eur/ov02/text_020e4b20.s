@@ -206,7 +206,7 @@ ov02_func_020e4c70: @ 0x020e4c70
 	ldr r0, ov02_data_020e4ce8 @ =0xffff1fff
 	ands r0, r1
 	str r0, [r2]
-	bl func_02017df8
+	bl VramPool_ResetAll
 	movs r0, #2
 	bl func_02017f80
 	movs r0, #0
@@ -5887,7 +5887,7 @@ ov02_data_020e7a30: @ 0x020e7a30
 	thumb_func_start ov02_func_020e7a34
 ov02_func_020e7a34: @ 0x020e7a34
 	push {r3, lr}
-	bl func_02017df8
+	bl VramPool_ResetAll
 	movs r0, #2
 	bl func_02017f80
 	movs r0, #0

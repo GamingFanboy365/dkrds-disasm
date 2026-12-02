@@ -402,13 +402,13 @@ ov00_func_020e64d0: @ 0x020e64d0
 	movs r0, #0xd
 	adds r1, r0, #0
 	subs r1, #0xe
-	bl func_02055ed8
+	bl Hud_Find
 	cmp r0, #0
 	beq .Lov00_020e655a
 	ldr r3, [r0, #0x1c]
 	movs r1, #0x70
 	movs r2, #0x8c
-	bl func_020554f4
+	bl HudElement_SetPosition
 .Lov00_020e655a:
 	movs r0, #8
 	movs r1, #4
@@ -908,7 +908,7 @@ ov00_func_020e6940: @ 0x020e6940
 	adds r4, r1, #0
 	ldr r0, [r0]
 	movs r1, #0x6a
-	bl func_0200ea3c
+	bl PlacementList_FindFirstOfType
 	cmp r0, #0
 	bne .Lov00_020e695e
 	adds r0, r5, #0
@@ -2962,7 +2962,7 @@ ov00_func_020e7850: @ 0x020e7850
 ov00_data_020e7864: @ 0x020e7864
 	.word 0xffffffb8
 ov00_data_020e7868: @ 0x020e7868
-	.word func_0200e7a4
+	.word Object_GetBounds
 
 	thumb_func_start ov00_func_020e786c
 ov00_func_020e786c: @ 0x020e786c
@@ -2979,7 +2979,7 @@ ov00_func_020e786c: @ 0x020e786c
 ov00_data_020e7880: @ 0x020e7880
 	.word 0xffffffb8
 ov00_data_020e7884: @ 0x020e7884
-	.word func_0202e574
+	.word Obj08B_Draw
 
 	thumb_func_start ov00_func_020e7888
 ov00_func_020e7888: @ 0x020e7888
@@ -3378,8 +3378,8 @@ ov00_data_020e7ba8: @ 0x020e7ba8
 ov00_data_020e7bac: @ 0x020e7bac
 	.word 0x027e0be4
 
-	thumb_func_start ov00_func_020e7bb0
-ov00_func_020e7bb0: @ 0x020e7bb0
+	thumb_func_start Obj052_Draw
+Obj052_Draw: @ 0x020e7bb0
 	push {r4, r5, r6, lr}
 	sub sp, #0x1fc
 	sub sp, #0x34
@@ -3455,8 +3455,8 @@ ov00_func_020e7bb0: @ 0x020e7bb0
 ov00_data_020e7c54: @ 0x020e7c54
 	.word 0x027e0bec
 
-	thumb_func_start ov00_func_020e7c58
-ov00_func_020e7c58: @ 0x020e7c58
+	thumb_func_start thunk_Obj052_Draw
+thunk_Obj052_Draw: @ 0x020e7c58
 	push {r2}
 	ldr r2, ov00_data_020e7c6c @ =0xffffffb8
 	adds r0, r2, r0
@@ -3470,7 +3470,7 @@ ov00_func_020e7c58: @ 0x020e7c58
 ov00_data_020e7c6c: @ 0x020e7c6c
 	.word 0xffffffb8
 ov00_data_020e7c70: @ 0x020e7c70
-	.word ov00_func_020e7bb0
+	.word Obj052_Draw
 
 	thumb_func_start Obj0DA_Ctor
 Obj0DA_Ctor: @ 0x020e7c74
@@ -3824,8 +3824,8 @@ ov00_data_020e7f28: @ 0x020e7f28
 ov00_data_020e7f2c: @ 0x020e7f2c
 	.word 0x020f9344
 
-	thumb_func_start ov00_func_020e7f30
-ov00_func_020e7f30: @ 0x020e7f30
+	thumb_func_start Obj0DA_Draw
+Obj0DA_Draw: @ 0x020e7f30
 	push {r3, r4, r5, lr}
 	sub sp, #0x28
 	adds r4, r0, #0
@@ -3898,8 +3898,8 @@ ov00_func_020e7f90: @ 0x020e7f90
 ov00_data_020e7fbc: @ 0x020e7fbc
 	.word 0x020f9344
 
-	thumb_func_start ov00_func_020e7fc0
-ov00_func_020e7fc0: @ 0x020e7fc0
+	thumb_func_start thunk_Obj0DA_Draw
+thunk_Obj0DA_Draw: @ 0x020e7fc0
 	push {r2}
 	ldr r2, ov00_data_020e7fd4 @ =0xffffffb8
 	adds r0, r2, r0
@@ -3913,7 +3913,7 @@ ov00_func_020e7fc0: @ 0x020e7fc0
 ov00_data_020e7fd4: @ 0x020e7fd4
 	.word 0xffffffb8
 ov00_data_020e7fd8: @ 0x020e7fd8
-	.word ov00_func_020e7f30
+	.word Obj0DA_Draw
 
 	thumb_func_start Obj0BB_Init
 Obj0BB_Init: @ 0x020e7fdc
@@ -4055,8 +4055,8 @@ ov00_func_020e8098: @ 0x020e8098
 ov00_data_020e80f8: @ 0x020e80f8
 	.word 0x0000019a
 
-	thumb_func_start ov00_func_020e80fc
-ov00_func_020e80fc: @ 0x020e80fc
+	thumb_func_start Obj0BB_Draw
+Obj0BB_Draw: @ 0x020e80fc
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x44
 	adds r5, r0, #0
@@ -4151,8 +4151,8 @@ ov00_data_020e81bc: @ 0x020e81bc
 ov00_data_020e81c0: @ 0x020e81c0
 	.word ov00_data_020f7e78
 
-	thumb_func_start ov00_func_020e81c4
-ov00_func_020e81c4: @ 0x020e81c4
+	thumb_func_start thunk_Obj0BB_Draw
+thunk_Obj0BB_Draw: @ 0x020e81c4
 	push {r2}
 	ldr r2, ov00_data_020e81d8 @ =0xffffffb8
 	adds r0, r2, r0
@@ -4166,7 +4166,7 @@ ov00_func_020e81c4: @ 0x020e81c4
 ov00_data_020e81d8: @ 0x020e81d8
 	.word 0xffffffb8
 ov00_data_020e81dc: @ 0x020e81dc
-	.word ov00_func_020e80fc
+	.word Obj0BB_Draw
 
 	thumb_func_start Obj051_Init
 Obj051_Init: @ 0x020e81e0
@@ -4191,7 +4191,7 @@ Obj051_Init: @ 0x020e81e0
 	ldr r4, [r0, #0x1c]
 	ldr r0, ov00_data_020e826c @ =0x027e0bc0
 	ldr r0, [r0]
-	bl func_0200ea3c
+	bl PlacementList_FindFirstOfType
 	cmp r0, #0
 	beq .Lov00_020e8228
 	ldr r6, ov00_data_020e826c @ =0x027e0bc0
@@ -4200,7 +4200,7 @@ Obj051_Init: @ 0x020e81e0
 	cmp r1, r4
 	beq .Lov00_020e8228
 	ldr r0, [r6]
-	bl func_0200ea6c
+	bl PlacementList_FindNextOfType
 	cmp r0, #0
 	bne .Lov00_020e8218
 .Lov00_020e8228:
@@ -4514,7 +4514,7 @@ ov00_func_020e8474: @ 0x020e8474
 ov00_data_020e8488: @ 0x020e8488
 	.word 0xffffffb8
 ov00_data_020e848c: @ 0x020e848c
-	.word func_0200f4a4
+	.word Obj0DB_Draw
 
 	thumb_func_start Obj09F_Init
 Obj09F_Init: @ 0x020e8490
@@ -7161,7 +7161,7 @@ ov00_func_020e98bc: @ 0x020e98bc
 	ldr r5, [r0, #0x14]
 	ldr r0, ov00_data_020e99e8 @ =0x027e0bc0
 	ldr r0, [r0]
-	bl func_0200ea8c
+	bl PlacementList_GetFirst
 	adds r2, r0, #0
 	adds r0, r5, #0
 	movs r1, #0
@@ -7353,8 +7353,8 @@ ov00_func_020e9a1c: @ 0x020e9a1c
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov00_func_020e9a38
-ov00_func_020e9a38: @ 0x020e9a38
+	thumb_func_start Obj0D9_Draw
+Obj0D9_Draw: @ 0x020e9a38
 	push {r3, lr}
 	sub sp, #8
 	movs r2, #0x55
@@ -7428,8 +7428,8 @@ ov00_data_020e9abc: @ 0x020e9abc
 ov00_data_020e9ac0: @ 0x020e9ac0
 	.word ov00_data_020f8178
 
-	thumb_func_start ov00_func_020e9ac4
-ov00_func_020e9ac4: @ 0x020e9ac4
+	thumb_func_start thunk_Obj0D9_Draw
+thunk_Obj0D9_Draw: @ 0x020e9ac4
 	push {r2}
 	ldr r2, ov00_data_020e9ad8 @ =0xffffffb8
 	adds r0, r2, r0
@@ -7443,7 +7443,7 @@ ov00_func_020e9ac4: @ 0x020e9ac4
 ov00_data_020e9ad8: @ 0x020e9ad8
 	.word 0xffffffb8
 ov00_data_020e9adc: @ 0x020e9adc
-	.word ov00_func_020e9a38
+	.word Obj0D9_Draw
 
 	thumb_func_start ov00_func_020e9ae0
 ov00_func_020e9ae0: @ 0x020e9ae0
@@ -7451,7 +7451,7 @@ ov00_func_020e9ae0: @ 0x020e9ae0
 	movs r1, #0xdf
 	adds r4, r0, #0
 	lsls r1, r1, #4
-	bl func_0200ecb0
+	bl ModelObject_LoadModel
 	adds r0, r4, #0
 	movs r1, #0x54
 	adds r0, #0x8c
@@ -7701,7 +7701,7 @@ ov00_func_020e9ca8: @ 0x020e9ca8
 ov00_data_020e9cbc: @ 0x020e9cbc
 	.word 0xffffffb8
 ov00_data_020e9cc0: @ 0x020e9cc0
-	.word func_0200ec2c
+	.word ModelObject_Draw
 
 	thumb_func_start ov00_func_020e9cc4
 ov00_func_020e9cc4: @ 0x020e9cc4

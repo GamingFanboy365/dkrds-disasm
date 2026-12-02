@@ -580,7 +580,7 @@ func_02050e94: @ 0x02050e94
 .L02050f70:
 	bl func_02053070
 	ldr r0, [r5]
-	bl func_0200efd8
+	bl ObjectManager_FindNext
 	cmp r0, #0
 	bne .L02050f70
 .L02050f7e:
@@ -950,7 +950,7 @@ func_02050f9c: @ 0x02050f9c
 .L0205125a:
 	bl func_020530d0
 	ldr r0, [r5]
-	bl func_0200efd8
+	bl ObjectManager_FindNext
 	cmp r0, #0
 	bne .L0205125a
 .L02051268:
@@ -5112,7 +5112,7 @@ Obj047_Init: @ 0x02053234
 	adds r5, r0, #0
 	ldr r0, data_02053314 @ =0x027e0bc8
 	ldr r0, [r0]
-	bl func_0200ea80
+	bl PlacementList_GetFirst
 	adds r7, r0, #0
 	ldr r0, [r5, #0x14]
 	adds r1, r7, #0
@@ -5233,7 +5233,7 @@ Obj047_Update: @ 0x0205331c
 	adds r4, r6, #0
 .L02053334:
 	ldr r0, [r7]
-	bl func_0200f004
+	bl ObjectManager_GetFirst
 	cmp r0, #0
 	beq .L0205334e
 	ldr r1, [r5, #0x4c]

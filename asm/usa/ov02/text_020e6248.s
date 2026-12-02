@@ -3973,7 +3973,7 @@ ov02_func_020e80f8: @ 0x020e80f8
 	adds r4, r0, #0
 	movs r0, #0
 	bl ov02_func_020e825c
-	bl func_02017aec
+	bl VramPool_ResetAll
 	movs r0, #0
 	movs r1, #1
 	bl Vram_AssignBanks

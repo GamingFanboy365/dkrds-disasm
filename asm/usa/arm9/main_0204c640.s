@@ -7832,7 +7832,7 @@ func_020500c0: @ 0x020500c0
 .L0205019c:
 	bl func_02052168
 	ldr r0, [r5]
-	bl func_0200efe4
+	bl ObjectManager_FindNext
 	cmp r0, #0
 	bne .L0205019c
 .L020501aa:
@@ -8199,7 +8199,7 @@ func_020501c8: @ 0x020501c8
 .L02050480:
 	bl func_020521c8
 	ldr r0, [r5]
-	bl func_0200efe4
+	bl ObjectManager_FindNext
 	cmp r0, #0
 	bne .L02050480
 .L0205048e:

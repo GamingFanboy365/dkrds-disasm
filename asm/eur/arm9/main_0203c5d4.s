@@ -844,7 +844,7 @@ func_0203cc14: @ 0x0203cc14
 	ldr r0, data_0203cd90 @ =0x027e0bc8
 	movs r1, #0xb7
 	ldr r0, [r0]
-	bl func_0200ea30
+	bl PlacementList_FindFirstOfType
 	adds r5, r0, #0
 	str r5, [r4, #0x24]
 .L0203cc4e:
@@ -3928,8 +3928,8 @@ data_0203e388: @ 0x0203e388
 data_0203e38c: @ 0x0203e38c
 	.word data_02099b7c
 
-	thumb_func_start func_0203e390
-func_0203e390: @ 0x0203e390
+	thumb_func_start Obj088_Draw
+Obj088_Draw: @ 0x0203e390
 	push {r3, r4, r5, lr}
 	sub sp, #0x48
 	adds r5, r0, #0
@@ -4063,8 +4063,8 @@ data_0203e4a0: @ 0x0203e4a0
 data_0203e4a4: @ 0x0203e4a4
 	.word 0xfffff000
 
-	thumb_func_start func_0203e4a8
-func_0203e4a8: @ 0x0203e4a8
+	thumb_func_start thunk_Obj088_Draw
+thunk_Obj088_Draw: @ 0x0203e4a8
 	push {r2}
 	ldr r2, data_0203e4bc @ =0xffffffb8
 	adds r0, r2, r0
@@ -4078,7 +4078,7 @@ func_0203e4a8: @ 0x0203e4a8
 data_0203e4bc: @ 0x0203e4bc
 	.word 0xffffffb8
 data_0203e4c0: @ 0x0203e4c0
-	.word func_0203e390
+	.word Obj088_Draw
 
 	thumb_func_start NitroStartUp
 NitroStartUp: @ 0x0203e4c4
@@ -6300,7 +6300,7 @@ Game_Init: @ 0x0203f3e4
 	blx func_0207518c
 	blx func_020755e0
 	blx func_020755f0
-	bl func_02017df8
+	bl VramPool_ResetAll
 	bl func_0201b58c
 	ldr r1, data_0203f6a4 @ =0x01fff66c
 	movs r0, #1
@@ -7033,9 +7033,9 @@ data_0203fa40: @ 0x0203fa40
 	thumb_func_start func_0203fa44
 func_0203fa44: @ 0x0203fa44
 	push {r3, lr}
-	bl func_0200e49c
+	bl Error_SetupDisplay
 	movs r0, #0
-	bl func_0200e47c
+	bl Error_ClearScreen
 	ldr r0, data_0203fb6c @ =0x020d3528
 	ldr r0, [r0, #0x48]
 	cmp r0, #4
@@ -7058,110 +7058,110 @@ func_0203fa44: @ 0x0203fa44
 	ldr r3, data_0203fb74 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x4b
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0203fb78 @ =0x0209a0b0
 	ldr r3, data_0203fb74 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x55
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0203fb7c @ =0x0209a0cc
 	ldr r3, data_0203fb74 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x5f
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0203fb80 @ =0x0209a0e4
 	ldr r3, data_0203fb74 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x69
-	bl func_0200e428
+	bl Error_PrintAt
 	pop {r3, pc}
 .L0203faa2:
 	ldr r0, data_0203fb84 @ =0x0209a0fc
 	ldr r3, data_0203fb74 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x4b
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0203fb88 @ =0x0209a114
 	ldr r3, data_0203fb74 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x55
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0203fb8c @ =0x0209a130
 	ldr r3, data_0203fb74 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x5f
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0203fb90 @ =0x0209a148
 	ldr r3, data_0203fb74 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x69
-	bl func_0200e428
+	bl Error_PrintAt
 	pop {r3, pc}
 .L0203fad4:
 	ldr r0, data_0203fb94 @ =0x0209a160
 	ldr r3, data_0203fb74 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x4b
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0203fb98 @ =0x0209a174
 	ldr r3, data_0203fb74 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x55
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0203fb9c @ =0x0209a18c
 	ldr r3, data_0203fb74 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x5f
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0203fba0 @ =0x0209a1a4
 	ldr r3, data_0203fb74 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x69
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0203fba4 @ =0x0209a1b8
 	ldr r3, data_0203fb74 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x73
-	bl func_0200e428
+	bl Error_PrintAt
 	pop {r3, pc}
 .L0203fb12:
 	ldr r0, data_0203fba8 @ =0x0209a1d0
 	ldr r3, data_0203fb74 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x4b
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0203fbac @ =0x0209a1ec
 	ldr r3, data_0203fb74 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x55
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0203fbb0 @ =0x0209a204
 	ldr r3, data_0203fb74 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x5f
-	bl func_0200e428
+	bl Error_PrintAt
 	pop {r3, pc}
 .L0203fb38:
 	ldr r0, data_0203fbb4 @ =0x0209a21c
 	ldr r3, data_0203fb74 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x4b
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0203fbb8 @ =0x0209a238
 	ldr r3, data_0203fb74 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x55
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0203fbbc @ =0x0209a254
 	ldr r3, data_0203fb74 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x5f
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0203fbc0 @ =0x0209a264
 	ldr r3, data_0203fb74 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x69
-	bl func_0200e428
+	bl Error_PrintAt
 .L0203fb68:
 	pop {r3, pc}
 	.byte 0xc0, 0x46

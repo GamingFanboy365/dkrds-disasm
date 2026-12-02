@@ -78,4 +78,9 @@ them, every override can be named from its vtable:
   manager), slot 1 `Update`, slots 2/3 `Dtor`/`DeletingDtor`. The class's
   vtable is the last one its constructor stores at offset 0; a slot is
   only named when the function appears in no other vtable.
+- **Object draw methods**: the bounds interface at `+0x48` (registered
+  with the world by `Object_Ctor`) has its own vtable; slot 0 is a
+  compiler thunk (`this -= 0x48`, then jump) to the class's draw routine,
+  e.g. `ModelObject_Draw`. Named `<Class>_Draw` / `thunk_<Class>_Draw`
+  from the vtable each constructor stores at `+0x48`.
 - **Background layers**: see `BgLayer_*` in `names_arm9.txt`.

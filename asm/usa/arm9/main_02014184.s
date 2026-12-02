@@ -1133,9 +1133,9 @@ func_02014970: @ 0x02014970
 	strb r0, [r1]
 	bl func_020148f4
 	movs r0, #4
-	bl func_02017e08
+	bl VramPool_Reset
 	movs r0, #5
-	bl func_02017e08
+	bl VramPool_Reset
 	cmp r4, #0
 	beq .L020149f4
 	movs r5, #1
@@ -1725,16 +1725,16 @@ func_02014e1c: @ 0x02014e1c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #4
-	bl func_02017e1c
+	bl VramPool_GetSizeKB
 	adds r4, r0, #0
 	cmp r5, #0
 	beq .L02014e3e
 	movs r0, #5
-	bl func_02017e1c
+	bl VramPool_GetSizeKB
 	cmp r4, r0
 	bgt .L02014e3e
 	movs r0, #5
-	bl func_02017e1c
+	bl VramPool_GetSizeKB
 	adds r4, r0, #0
 .L02014e3e:
 	movs r0, #0x10
@@ -1785,16 +1785,16 @@ func_02014e8c: @ 0x02014e8c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #5
-	bl func_02017e1c
+	bl VramPool_GetSizeKB
 	adds r4, r0, #0
 	cmp r5, #0
 	beq .L02014eae
 	movs r0, #4
-	bl func_02017e1c
+	bl VramPool_GetSizeKB
 	cmp r4, r0
 	bgt .L02014eae
 	movs r0, #4
-	bl func_02017e1c
+	bl VramPool_GetSizeKB
 	adds r4, r0, #0
 .L02014eae:
 	movs r0, #0x10
@@ -8207,10 +8207,10 @@ func_02017ae8: @ 0x02017ae8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02017aec
-func_02017aec: @ 0x02017aec
+	thumb_func_start VramPool_ResetAll
+VramPool_ResetAll: @ 0x02017aec
 	push {r3, lr}
-	bl func_02017e90
+	bl Vram_ResetBanks
 	ldr r0, data_02017b0c @ =0x020b1650
 	movs r1, #0
 	str r1, [r0]
@@ -8233,7 +8233,7 @@ data_02017b10: @ 0x02017b10
 	thumb_func_start func_02017b14
 func_02017b14: @ 0x02017b14
 	push {r3, lr}
-	bl func_02017e90
+	bl Vram_ResetBanks
 	movs r1, #0x1a
 	movs r2, #0x29
 	movs r0, #0
@@ -8269,8 +8269,8 @@ data_02017b60: @ 0x02017b60
 data_02017b64: @ 0x02017b64
 	.word 0x05000400
 
-	thumb_func_start func_02017b68
-func_02017b68: @ 0x02017b68
+	thumb_func_start VramPool_DestroyAll
+VramPool_DestroyAll: @ 0x02017b68
 	push {r4, r5, r6, lr}
 	movs r4, #0
 	ldr r5, data_02017b8c @ =0x020b1654
@@ -8573,8 +8573,8 @@ VramPool_Alloc: @ 0x02017dcc
 data_02017ddc: @ 0x02017ddc
 	.word 0x020b1658
 
-	thumb_func_start func_02017de0
-func_02017de0: @ 0x02017de0
+	thumb_func_start VramPool_Load
+VramPool_Load: @ 0x02017de0
 	push {r3, lr}
 	lsls r3, r0, #3
 	ldr r0, data_02017df0 @ =0x020b1658
@@ -8599,8 +8599,8 @@ VramPool_Free: @ 0x02017df4
 data_02017e04: @ 0x02017e04
 	.word 0x020b1658
 
-	thumb_func_start func_02017e08
-func_02017e08: @ 0x02017e08
+	thumb_func_start VramPool_Reset
+VramPool_Reset: @ 0x02017e08
 	push {r3, lr}
 	lsls r1, r0, #3
 	ldr r0, data_02017e18 @ =0x020b1658
@@ -8612,8 +8612,8 @@ func_02017e08: @ 0x02017e08
 data_02017e18: @ 0x02017e18
 	.word 0x020b1658
 
-	thumb_func_start func_02017e1c
-func_02017e1c: @ 0x02017e1c
+	thumb_func_start VramPool_GetSizeKB
+VramPool_GetSizeKB: @ 0x02017e1c
 	push {r3, lr}
 	lsls r1, r0, #3
 	ldr r0, data_02017e38 @ =0x020b1658
@@ -8685,8 +8685,8 @@ Vram_BanksSizeKB: @ 0x02017e40
 	lsls r0, r1, #0xa
 	bx lr
 
-	thumb_func_start func_02017e90
-func_02017e90: @ 0x02017e90
+	thumb_func_start Vram_ResetBanks
+Vram_ResetBanks: @ 0x02017e90
 	push {r3, lr}
 	movs r0, #0
 	bl GX_SetBankForTex

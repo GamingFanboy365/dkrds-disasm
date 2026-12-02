@@ -167,7 +167,7 @@
 	.thumb_set func_0200e6ac, 0x0200e6ad
 	.thumb_set func_0200e6b0, 0x0200e6b1
 	.thumb_set Object_Dtor, 0x0200e771
-	.thumb_set func_0200e7a4, 0x0200e7a5
+	.thumb_set Object_GetBounds, 0x0200e7a5
 	.thumb_set Object_SetBounds, 0x0200e7cd
 	.thumb_set PlacementList_Init, 0x0200e8a1
 	.thumb_set func_0200e970, 0x0200e971
@@ -175,12 +175,12 @@
 	.thumb_set Object_Spawn, 0x0200eeed
 	.thumb_set ObjectManager_DeleteAll, 0x0200ef59
 	.thumb_set ObjectManager_FindByHandle, 0x0200ef99
-	.thumb_set func_0200efb8, 0x0200efb9
-	.thumb_set func_0200efe4, 0x0200efe5
+	.thumb_set ObjectManager_FindByType, 0x0200efb9
+	.thumb_set ObjectManager_FindNext, 0x0200efe5
 	.thumb_set func_0200f2c4, 0x0200f2c5
 	.thumb_set func_0200f2f8, 0x0200f2f9
 	.thumb_set func_0200f444, 0x0200f445
-	.thumb_set func_0200f4a4, 0x0200f4a5
+	.thumb_set Obj0DB_Draw, 0x0200f4a5
 	.thumb_set func_0200f4c8, 0x0200f4c9
 	.set Math_Clamp, 0x0200fec4
 	.type Math_Clamp, %function
@@ -271,8 +271,8 @@
 	.thumb_set func_02017560, 0x02017561
 	.thumb_set func_02017660, 0x02017661
 	.thumb_set func_02017678, 0x02017679
-	.thumb_set func_02017aec, 0x02017aed
-	.thumb_set func_02017b68, 0x02017b69
+	.thumb_set VramPool_ResetAll, 0x02017aed
+	.thumb_set VramPool_DestroyAll, 0x02017b69
 	.thumb_set Vram_AssignBanks, 0x02017b91
 	.thumb_set VramPool_Init, 0x02017c31
 	.thumb_set func_02017c74, 0x02017c75
@@ -322,7 +322,7 @@
 	.thumb_set func_0201dd9c, 0x0201dd9d
 	.thumb_set func_0201df0c, 0x0201df0d
 	.thumb_set Heap_Alloc, 0x0201f95d
-	.thumb_set func_0201f96c, 0x0201f96d
+	.thumb_set Heap_AllocAligned, 0x0201f96d
 	.thumb_set Heap_Free, 0x0201fad9
 	.thumb_set operator_new, 0x0201fdd5
 	.thumb_set operator_new_tagged, 0x0201fded

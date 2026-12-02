@@ -2666,7 +2666,7 @@ func_020357ec: @ 0x020357ec
 	movs r0, #0x21
 	adds r1, r0, #0
 	subs r1, #0x22
-	bl func_02057028
+	bl Hud_Remove
 .L020358c2:
 	ldr r4, [r4, #0x10]
 	bl Net_GetLocalPlayerId
@@ -3148,7 +3148,7 @@ func_02035b08: @ 0x02035b08
 	movs r0, #0x21
 	adds r1, r0, #0
 	subs r1, #0x22
-	bl func_02057028
+	bl Hud_Remove
 .L02035c96:
 	ldr r4, [r4, #0x10]
 	bl Net_GetLocalPlayerId
@@ -4042,7 +4042,7 @@ func_0203623c: @ 0x0203623c
 	cmp r5, r0
 	beq .L02036386
 	ldr r0, [r7]
-	bl func_0200efd8
+	bl ObjectManager_FindNext
 	adds r6, r0, #0
 	bne .L02036370
 .L02036386:
@@ -5277,7 +5277,7 @@ func_02036d2c: @ 0x02036d2c
 	movs r0, #0x21
 	adds r1, r0, #0
 	subs r1, #0x22
-	bl func_02057028
+	bl Hud_Remove
 	ldr r0, data_02036d54 @ =0x00000806
 	movs r1, #0
 	strb r1, [r4, r0]

@@ -17,7 +17,7 @@ func_0201c1a8: @ 0x0201c1a8
 	ldr r0, [r0, #8]
 	movs r1, #4
 	movs r2, #0x11
-	bl func_0201f96c
+	bl Heap_AllocAligned
 	str r0, [sp, #4]
 	cmp r0, #0
 	bne .L0201c1c6
@@ -114,7 +114,7 @@ func_0201c1a8: @ 0x0201c1a8
 	subs r0, r0, r1
 	adds r0, r0, r5
 	movs r1, #4
-	bl func_0201f96c
+	bl Heap_AllocAligned
 	adds r4, r0, #0
 	bne .L0201c288
 	ldr r0, [sp, #4]
@@ -173,7 +173,7 @@ func_0201c2cc: @ 0x0201c2cc
 	subs r0, r0, r1
 	adds r0, r0, r5
 	movs r1, #4
-	bl func_0201f96c
+	bl Heap_AllocAligned
 	adds r7, r0, #0
 	ldr r0, [r6]
 	movs r3, #1
@@ -1255,7 +1255,7 @@ func_0201ca00: @ 0x0201ca00
 	adds r0, r4, #0
 	movs r1, #0x20
 	movs r2, #0x11
-	bl func_0201f96c
+	bl Heap_AllocAligned
 	str r0, [sp, #0x1c]
 	adds r0, r4, #0
 	movs r1, #0x11
@@ -2140,7 +2140,7 @@ func_0201d178: @ 0x0201d178
 	movs r1, #0x64
 	adds r4, r2, #0
 	adds r6, r3, #0
-	bl func_0200ea3c
+	bl PlacementList_FindFirstOfType
 	adds r3, r0, #0
 	beq .L0201d1b6
 .L0201d190:
@@ -2158,7 +2158,7 @@ func_0201d178: @ 0x0201d178
 	adds r0, r7, #0
 	bl func_0201d0e0
 	adds r0, r5, #0
-	bl func_0200ea6c
+	bl PlacementList_FindNextOfType
 	adds r3, r0, #0
 	bne .L0201d190
 .L0201d1b6:
@@ -4566,7 +4566,7 @@ func_0201e324: @ 0x0201e324
 	adds r0, r5, #0
 	movs r1, #0xc
 	str r3, [sp]
-	bl func_0200ea3c
+	bl PlacementList_FindFirstOfType
 	adds r4, r0, #0
 	beq .L0201e34a
 .L0201e33a:
@@ -4574,12 +4574,12 @@ func_0201e324: @ 0x0201e324
 	cmp r0, r6
 	beq .L0201e34a
 	adds r0, r5, #0
-	bl func_0200ea6c
+	bl PlacementList_FindNextOfType
 	adds r4, r0, #0
 	bne .L0201e33a
 .L0201e34a:
 	adds r0, r5, #0
-	bl func_0200ea8c
+	bl PlacementList_GetFirst
 	adds r2, r0, #0
 	ldr r3, [sp]
 	adds r0, r7, #0
@@ -6059,7 +6059,7 @@ func_0201ee44: @ 0x0201ee44
 	strh r0, [r5]
 	adds r0, r6, #0
 	movs r1, #0x43
-	bl func_0200ea3c
+	bl PlacementList_FindFirstOfType
 	cmp r0, #0
 	beq .L0201ee6e
 	movs r4, #0
@@ -6068,7 +6068,7 @@ func_0201ee44: @ 0x0201ee44
 	adds3 r0, r0, 1
 	strh r0, [r5]
 	ldr r0, [r5, #0x20]
-	bl func_0200ea6c
+	bl PlacementList_FindNextOfType
 	cmp r0, #0
 	bne .L0201ee5e
 .L0201ee6e:
@@ -6092,7 +6092,7 @@ func_0201ee44: @ 0x0201ee44
 	str r0, [r5, #0x1c]
 	adds r0, r6, #0
 	movs r1, #0x43
-	bl func_0200ea3c
+	bl PlacementList_FindFirstOfType
 	adds r6, r0, #0
 	beq .L0201eece
 	movs r4, #0
@@ -6110,7 +6110,7 @@ func_0201ee44: @ 0x0201ee44
 	ldr r1, [r5, #0x1c]
 	str r0, [r1, r4]
 	ldr r0, [r5, #0x20]
-	bl func_0200ea6c
+	bl PlacementList_FindNextOfType
 	adds r6, r0, #0
 	adds3 r4, r4, 4
 	cmp r6, #0
@@ -6202,7 +6202,7 @@ func_0201ef5c: @ 0x0201ef5c
 	adds r7, r1, #0
 	movs r1, #0x43
 	str r2, [sp]
-	bl func_0200ea3c
+	bl PlacementList_FindFirstOfType
 	adds r4, r0, #0
 	ldr r6, data_0201efa4 @ =0x00000000
 	beq .L0201ef9e
@@ -6224,7 +6224,7 @@ func_0201ef5c: @ 0x0201ef5c
 	pop {r3, r4, r5, r6, r7, pc}
 .L0201ef90:
 	ldr r0, [r5, #0x20]
-	bl func_0200ea6c
+	bl PlacementList_FindNextOfType
 	adds r4, r0, #0
 	adds3 r6, r6, 1
 	cmp r4, #0
@@ -7185,8 +7185,8 @@ data_0201f880: @ 0x0201f880
 data_0201f884: @ 0x0201f884
 	.word 0x027e0b6c
 
-	thumb_func_start func_0201f888
-func_0201f888: @ 0x0201f888
+	thumb_func_start ScratchStack_Alloc
+ScratchStack_Alloc: @ 0x0201f888
 	push {r4, r5}
 	ldr r2, data_0201f8ac @ =0x020d0aec
 	adds3 r0, r0, 3
@@ -7208,8 +7208,8 @@ func_0201f888: @ 0x0201f888
 data_0201f8ac: @ 0x0201f8ac
 	.word 0x020d0aec
 
-	thumb_func_start func_0201f8b0
-func_0201f8b0: @ 0x0201f8b0
+	thumb_func_start ScratchStack_Free
+ScratchStack_Free: @ 0x0201f8b0
 	subs3 r0, r0, 4
 	ldr r1, [r0]
 	ldr r0, data_0201f8bc @ =0x020d0aec
@@ -7298,8 +7298,8 @@ Heap_Alloc: @ 0x0201f95c
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0201f96c
-func_0201f96c: @ 0x0201f96c
+	thumb_func_start Heap_AllocAligned
+Heap_AllocAligned: @ 0x0201f96c
 	push {r3, lr}
 	movs r3, #0
 	bl Heap_AllocEx
@@ -7330,10 +7330,10 @@ Heap_AllocLocked: @ 0x0201f978
 .L0201f9a2:
 	cmp r0, #0
 	bne .L0201fa40
-	bl func_0200e4a8
+	bl Error_SetupDisplay
 	movs r0, #0x1f
 	lsls r0, r0, #0xa
-	bl func_0200e488
+	bl Error_ClearScreen
 	ldr r2, data_0201fa48 @ =0x02095fe4
 	add r0, sp, #8
 	movs r1, #0x64
@@ -7343,7 +7343,7 @@ Heap_AllocLocked: @ 0x0201f978
 	add r0, sp, #8
 	movs r1, #0x14
 	movs r2, #0x3e
-	bl func_0200e434
+	bl Error_PrintAt
 	movs r0, #0
 	str r0, [sp, #4]
 	ldr r1, data_0201fa50 @ =0x02020169
@@ -7356,7 +7356,7 @@ Heap_AllocLocked: @ 0x0201f978
 	ldr r0, data_0201fa54 @ =0x02095ffc
 	movs r1, #0x14
 	movs r2, #0x52
-	bl func_0200e434
+	bl Error_PrintAt
 	b .L0201fa3e
 .L0201f9ea:
 	ldr r0, [sp, #4]
@@ -7365,7 +7365,7 @@ Heap_AllocLocked: @ 0x0201f978
 	ldr r0, data_0201fa58 @ =0x02096014
 	movs r1, #0x14
 	movs r2, #0x52
-	bl func_0200e434
+	bl Error_PrintAt
 	asrs r0, r5, #0xa
 	str r0, [sp]
 	ldr r2, data_0201fa5c @ =0x0209602c
@@ -7377,7 +7377,7 @@ Heap_AllocLocked: @ 0x0201f978
 	add r0, sp, #8
 	movs r1, #0x14
 	movs r2, #0x5c
-	bl func_0200e434
+	bl Error_PrintAt
 	ldr r3, [sp, #4]
 	ldr r2, data_0201fa60 @ =0x02096040
 	lsrs r0, r3, #0xa
@@ -7389,13 +7389,13 @@ Heap_AllocLocked: @ 0x0201f978
 	add r0, sp, #8
 	movs r1, #0x14
 	movs r2, #0x66
-	bl func_0200e434
+	bl Error_PrintAt
 	b .L0201fa3e
 .L0201fa34:
 	ldr r0, data_0201fa64 @ =0x02096054
 	movs r1, #0x14
 	movs r2, #0x52
-	bl func_0200e434
+	bl Error_PrintAt
 .L0201fa3e:
 	b .L0201fa3e
 .L0201fa40:

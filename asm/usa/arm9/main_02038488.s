@@ -2950,7 +2950,7 @@ func_02039908: @ 0x02039908
 	ldr r0, data_02039c8c @ =0x027e0bb4
 	ldr r1, [r1, #0x2c]
 	ldr r0, [r0]
-	bl func_0200efb8
+	bl ObjectManager_FindByType
 	adds r3, r0, #0
 	ldr r0, [r0, #0x38]
 	ldr r1, data_02039c90 @ =0x00000814

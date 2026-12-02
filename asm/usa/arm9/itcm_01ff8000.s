@@ -162,7 +162,7 @@ Anim_SamplePose: @ 0x01ff821c
 	lsl r0, r0, #1
 	str r1, [sp, #4]
 	movne r8, #0
-	blx func_0201f888
+	blx ScratchStack_Alloc
 	str r0, [sp, #0x14]
 	ldr r1, [sl, #8]
 	ldr r0, [sl, #0x10]
@@ -326,7 +326,7 @@ Anim_SamplePose: @ 0x01ff821c
 	blt .L01ff8434
 .L01ff84bc:
 	ldr r0, [sp, #0x14]
-	blx func_0201f8b0
+	blx ScratchStack_Free
 	add sp, sp, #0x44
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 data_01ff84cc: @ 0x01ff84cc
@@ -2938,7 +2938,7 @@ func_01ffa748: @ 0x01ffa748
 	ldrsh r0, [r6, #2]
 	smulbb r0, r1, r0
 	lsl r0, r0, #1
-	blx func_0201f888
+	blx ScratchStack_Alloc
 	str r0, [sp, #0x4c]
 	ldr r0, [r6, #0x10]
 	mov r1, #0x4d
@@ -2989,7 +2989,7 @@ func_01ffa748: @ 0x01ffa748
 	mov r0, #0x90
 	ldrshne r5, [r6, #2]
 	mul r0, r5, r0
-	blx func_0201f888
+	blx ScratchStack_Alloc
 	str r0, [sp, #0x48]
 	cmp r4, #2
 	ldrsh r1, [r6]
@@ -3409,9 +3409,9 @@ func_01ffa748: @ 0x01ffa748
 	mov r1, #1
 	blx G3B_PopMtx
 	ldr r0, [sp, #0x48]
-	blx func_0201f8b0
+	blx ScratchStack_Free
 	ldr r0, [sp, #0x4c]
-	blx func_0201f8b0
+	blx ScratchStack_Free
 	add sp, sp, #0x90
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 data_01ffb058: @ 0x01ffb058

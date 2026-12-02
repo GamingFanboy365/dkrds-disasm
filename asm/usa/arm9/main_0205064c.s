@@ -3769,7 +3769,7 @@ Obj047_Init: @ 0x0205232c
 	adds r5, r0, #0
 	ldr r0, data_0205240c @ =0x027e0bc0
 	ldr r0, [r0]
-	bl func_0200ea8c
+	bl PlacementList_GetFirst
 	adds r7, r0, #0
 	ldr r0, [r5, #0x14]
 	adds r1, r7, #0
@@ -3890,7 +3890,7 @@ Obj047_Update: @ 0x02052414
 	adds r4, r6, #0
 .L0205242c:
 	ldr r0, [r7]
-	bl func_0200f010
+	bl ObjectManager_GetFirst
 	cmp r0, #0
 	beq .L02052446
 	ldr r1, [r5, #0x4c]
@@ -8461,8 +8461,8 @@ func_020545b8: @ 0x020545b8
 	ldr r0, [r0]
 	bl sym_020ef3b4
 .L0205473c:
-	bl func_02055d8c
-	bl func_02055b98
+	bl Hud_Get
+	bl HudManager_RemoveAll
 	bl func_0204ef74
 	ldr r0, data_02054880 @ =0x027e0bd8
 	ldr r0, [r0]

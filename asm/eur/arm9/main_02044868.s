@@ -1815,7 +1815,7 @@ MenuScene_Dtor: @ 0x02045550
 	bl Input_RemoveHandler
 	bl func_0201749c
 	bl func_02014afc
-	bl func_02017e74
+	bl VramPool_DestroyAll
 	movs r0, #0
 	bl func_0203f978
 	movs r0, #0
@@ -1860,7 +1860,7 @@ MenuScene_DeletingDtor: @ 0x020455bc
 	bl Input_RemoveHandler
 	bl func_0201749c
 	bl func_02014afc
-	bl func_02017e74
+	bl VramPool_DestroyAll
 	movs r0, #0
 	bl func_0203f978
 	movs r0, #0
@@ -1906,7 +1906,7 @@ MenuScene_BaseDtor: @ 0x0204562c
 	bl Input_RemoveHandler
 	bl func_0201749c
 	bl func_02014afc
-	bl func_02017e74
+	bl VramPool_DestroyAll
 	movs r0, #0
 	bl func_0203f978
 	movs r0, #0
@@ -1942,7 +1942,7 @@ data_02045694: @ 0x02045694
 func_02045698: @ 0x02045698
 	push {r3, r4, lr}
 	sub sp, #4
-	bl func_02017df8
+	bl VramPool_ResetAll
 	movs r0, #0
 	movs r1, #2
 	bl Vram_AssignBanks
@@ -5458,8 +5458,8 @@ data_0204728c: @ 0x0204728c
 data_02047290: @ 0x02047290
 	.word data_0209ad44
 
-	thumb_func_start func_02047294
-func_02047294: @ 0x02047294
+	thumb_func_start Obj13F_Draw
+Obj13F_Draw: @ 0x02047294
 	push {r3, lr}
 	ldr r2, [r0]
 	ldr r2, [r2, #0x3c]
@@ -5467,8 +5467,8 @@ func_02047294: @ 0x02047294
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020472a0
-func_020472a0: @ 0x020472a0
+	thumb_func_start Obj140_Draw
+Obj140_Draw: @ 0x020472a0
 	push {r3, lr}
 	ldr r2, [r0]
 	ldr r2, [r2, #0x3c]
@@ -5476,8 +5476,8 @@ func_020472a0: @ 0x020472a0
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020472ac
-func_020472ac: @ 0x020472ac
+	thumb_func_start Obj141_Draw
+Obj141_Draw: @ 0x020472ac
 	push {r3, lr}
 	ldr r2, [r0]
 	ldr r2, [r2, #0x3c]
@@ -5542,8 +5542,8 @@ func_02047304: @ 0x02047304
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02047318
-func_02047318: @ 0x02047318
+	thumb_func_start thunk_Obj13F_Draw
+thunk_Obj13F_Draw: @ 0x02047318
 	push {r2}
 	ldr r2, data_0204732c @ =0xffffffb8
 	adds r0, r2, r0
@@ -5557,10 +5557,10 @@ func_02047318: @ 0x02047318
 data_0204732c: @ 0x0204732c
 	.word 0xffffffb8
 data_02047330: @ 0x02047330
-	.word func_02047294
+	.word Obj13F_Draw
 
-	thumb_func_start func_02047334
-func_02047334: @ 0x02047334
+	thumb_func_start thunk_Obj140_Draw
+thunk_Obj140_Draw: @ 0x02047334
 	push {r2}
 	ldr r2, data_02047348 @ =0xffffffb8
 	adds r0, r2, r0
@@ -5574,10 +5574,10 @@ func_02047334: @ 0x02047334
 data_02047348: @ 0x02047348
 	.word 0xffffffb8
 data_0204734c: @ 0x0204734c
-	.word func_020472a0
+	.word Obj140_Draw
 
-	thumb_func_start func_02047350
-func_02047350: @ 0x02047350
+	thumb_func_start thunk_Obj141_Draw
+thunk_Obj141_Draw: @ 0x02047350
 	push {r2}
 	ldr r2, data_02047364 @ =0xffffffb8
 	adds r0, r2, r0
@@ -5591,7 +5591,7 @@ func_02047350: @ 0x02047350
 data_02047364: @ 0x02047364
 	.word 0xffffffb8
 data_02047368: @ 0x02047368
-	.word func_020472ac
+	.word Obj141_Draw
 
 	thumb_func_start func_0204736c
 func_0204736c: @ 0x0204736c
@@ -5849,7 +5849,7 @@ RootScene_DeletingDtor: @ 0x020474bc
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl BgScreen_DestroyLayers
-	bl func_02017e74
+	bl VramPool_DestroyAll
 	bl func_02014afc
 	adds r0, r4, #0
 	adds r0, #0xac
@@ -7499,7 +7499,7 @@ data_02047f94: @ 0x02047f94
 	beq .L02048246
 	ldr r0, data_020482bc @ =0x027e0b70
 	ldrb r0, [r0]
-	bl func_0200e014
+	bl LevelAssets_Free
 .L02048246:
 	adds r0, r4, #0
 	movs r1, #0
@@ -8026,7 +8026,7 @@ data_02048640: @ 0x02048640
 	thumb_func_start func_02048644
 func_02048644: @ 0x02048644
 	push {r3, lr}
-	bl func_0200dfe8
+	bl LevelAssets_ReadAll
 	ldr r0, data_02048660 @ =0x027e0b84
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -8091,7 +8091,7 @@ RootScene_Dtor: @ 0x02048670
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl BgScreen_DestroyLayers
-	bl func_02017e74
+	bl VramPool_DestroyAll
 	bl func_02014afc
 	adds r0, r4, #0
 	adds r0, #0xac
@@ -8342,7 +8342,7 @@ RootScene_Create: @ 0x0204871c
 	movs r1, #0x2e
 	bl Heap_Alloc
 	str r0, [r4, #0x34]
-	bl func_02017df8
+	bl VramPool_ResetAll
 	movs r0, #7
 	bl GX_SetBankForLCDC
 	movs r0, #4

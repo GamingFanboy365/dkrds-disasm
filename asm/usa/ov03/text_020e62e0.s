@@ -8198,8 +8198,8 @@ ov03_data_020ea25c: @ 0x020ea25c
 ov03_data_020ea260: @ 0x020ea260
 	.word ov03_data_020efec4
 
-	thumb_func_start ov03_func_020ea264
-ov03_func_020ea264: @ 0x020ea264
+	thumb_func_start Obj15C_Draw
+Obj15C_Draw: @ 0x020ea264
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -8243,8 +8243,8 @@ ov03_func_020ea264: @ 0x020ea264
 	add sp, #0x14
 	pop {r4, r5, pc}
 
-	thumb_func_start ov03_func_020ea2c4
-ov03_func_020ea2c4: @ 0x020ea2c4
+	thumb_func_start thunk_Obj15C_Draw
+thunk_Obj15C_Draw: @ 0x020ea2c4
 	push {r2}
 	ldr r2, ov03_data_020ea2d8 @ =0xffffffb8
 	adds r0, r2, r0
@@ -8258,4 +8258,4 @@ ov03_func_020ea2c4: @ 0x020ea2c4
 ov03_data_020ea2d8: @ 0x020ea2d8
 	.word 0xffffffb8
 ov03_data_020ea2dc: @ 0x020ea2dc
-	.word ov03_func_020ea264
+	.word Obj15C_Draw

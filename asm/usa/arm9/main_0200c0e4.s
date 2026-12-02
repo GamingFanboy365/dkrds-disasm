@@ -1608,7 +1608,7 @@ func_0200cc90: @ 0x0200cc90
 	lsls r0, r0, #6
 	movs r1, #0x20
 	movs r2, #0x28
-	bl func_0201f96c
+	bl Heap_AllocAligned
 	str r0, [r4]
 	bl func_0201fd94
 	movs r2, #0x83
@@ -3514,7 +3514,7 @@ AssetSet_AddManifest: @ 0x0200dacc
 	adds r7, r0, #0
 	movs r1, #0x20
 	movs r2, #9
-	bl func_0201f96c
+	bl Heap_AllocAligned
 	adds r1, r7, #0
 	str r0, [r5, #0x28]
 	bl func_020770e8
@@ -3827,8 +3827,8 @@ AssetSet_Decompress: @ 0x0200dc6c
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200dd48
-func_0200dd48: @ 0x0200dd48
+	thumb_func_start AssetSet_Free
+AssetSet_Free: @ 0x0200dd48
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	cmp r1, #0
@@ -4181,7 +4181,7 @@ Assets_LoadAlwaysLoaded: @ 0x0200dfc0
 	bl AssetSet_Decompress
 	ldr r0, data_0200dff0 @ =0x020a2df0
 	movs r1, #0
-	bl func_0200dd48
+	bl AssetSet_Free
 	pop {r3, pc}
 data_0200dff0: @ 0x0200dff0
 	.word 0x020a2df0
@@ -4230,8 +4230,8 @@ data_0200e034: @ 0x0200e034
 data_0200e038: @ 0x0200e038
 	.word 0x020a2dc0
 
-	thumb_func_start func_0200e03c
-func_0200e03c: @ 0x0200e03c
+	thumb_func_start LevelAssets_ReadAll
+LevelAssets_ReadAll: @ 0x0200e03c
 	ldr r3, data_0200e044 @ =0x0200db0d
 	ldr r0, data_0200e048 @ =0x020a2dc0
 	bx r3
@@ -4261,12 +4261,12 @@ func_0200e05c: @ 0x0200e05c
 data_0200e064: @ 0x0200e064
 	.word 0x020a2dbc
 
-	thumb_func_start func_0200e068
-func_0200e068: @ 0x0200e068
+	thumb_func_start LevelAssets_Free
+LevelAssets_Free: @ 0x0200e068
 	push {r3, lr}
 	adds r1, r0, #0
 	ldr r0, data_0200e07c @ =0x020a2dc0
-	bl func_0200dd48
+	bl AssetSet_Free
 	ldr r0, data_0200e07c @ =0x020a2dc0
 	movs r1, #1
 	bl func_0200de04
@@ -4642,8 +4642,8 @@ func_0200e2f0: @ 0x0200e2f0
 data_0200e318: @ 0x0200e318
 	.word 0x020ad620
 
-	thumb_func_start func_0200e31c
-func_0200e31c: @ 0x0200e31c
+	thumb_func_start Error_PutPixel
+Error_PutPixel: @ 0x0200e31c
 	lsls r1, r1, #8
 	adds r0, r0, r1
 	lsls r1, r0, #1
@@ -4653,8 +4653,8 @@ func_0200e31c: @ 0x0200e31c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200e32c
-func_0200e32c: @ 0x0200e32c
+	thumb_func_start Error_DrawChar
+Error_DrawChar: @ 0x0200e32c
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, data_0200e42c @ =0x020ad62c
 	ldr r2, [r1, #8]
@@ -4685,7 +4685,7 @@ func_0200e32c: @ 0x0200e32c
 	ldr r1, [r4, #4]
 	ldr r0, [r4, #8]
 	adds r1, r1, r5
-	bl func_0200e31c
+	bl Error_PutPixel
 	ldrb r1, [r6, r5]
 	movs r0, #2
 	tst r0, r1
@@ -4699,7 +4699,7 @@ func_0200e32c: @ 0x0200e32c
 	ldr r1, [r4, #4]
 	adds3 r0, r0, 1
 	adds r1, r1, r5
-	bl func_0200e31c
+	bl Error_PutPixel
 	ldrb r1, [r6, r5]
 	movs r0, #4
 	tst r0, r1
@@ -4713,7 +4713,7 @@ func_0200e32c: @ 0x0200e32c
 	ldr r1, [r4, #4]
 	adds3 r0, r0, 2
 	adds r1, r1, r5
-	bl func_0200e31c
+	bl Error_PutPixel
 	ldrb r1, [r6, r5]
 	movs r0, #8
 	tst r0, r1
@@ -4727,7 +4727,7 @@ func_0200e32c: @ 0x0200e32c
 	ldr r1, [r4, #4]
 	adds3 r0, r0, 3
 	adds r1, r1, r5
-	bl func_0200e31c
+	bl Error_PutPixel
 	ldrb r1, [r6, r5]
 	movs r0, #0x10
 	tst r0, r1
@@ -4741,7 +4741,7 @@ func_0200e32c: @ 0x0200e32c
 	ldr r1, [r4, #4]
 	adds3 r0, r0, 4
 	adds r1, r1, r5
-	bl func_0200e31c
+	bl Error_PutPixel
 	ldrb r1, [r6, r5]
 	movs r0, #0x20
 	tst r0, r1
@@ -4755,7 +4755,7 @@ func_0200e32c: @ 0x0200e32c
 	ldr r1, [r4, #4]
 	adds3 r0, r0, 5
 	adds r1, r1, r5
-	bl func_0200e31c
+	bl Error_PutPixel
 	ldrb r1, [r6, r5]
 	movs r0, #0x40
 	tst r0, r1
@@ -4769,7 +4769,7 @@ func_0200e32c: @ 0x0200e32c
 	ldr r1, [r4, #4]
 	adds3 r0, r0, 6
 	adds r1, r1, r5
-	bl func_0200e31c
+	bl Error_PutPixel
 	ldrb r1, [r6, r5]
 	movs r0, #0x80
 	tst r0, r1
@@ -4783,7 +4783,7 @@ func_0200e32c: @ 0x0200e32c
 	ldr r1, [r4, #4]
 	adds3 r0, r0, 7
 	adds r1, r1, r5
-	bl func_0200e31c
+	bl Error_PutPixel
 	adds3 r5, r5, 1
 	cmp r5, #8
 	blt .L0200e34e
@@ -4798,20 +4798,20 @@ data_0200e42c: @ 0x0200e42c
 data_0200e430: @ 0x0200e430
 	.word data_0208c4a4
 
-	thumb_func_start func_0200e434
-func_0200e434: @ 0x0200e434
+	thumb_func_start Error_PrintAt
+Error_PrintAt: @ 0x0200e434
 	push {r4, lr}
 	ldr r4, data_0200e444 @ =0x020ad62c
 	str r1, [r4, #8]
 	adds r1, r3, #0
 	str r2, [r4, #4]
-	bl func_0200e448
+	bl Error_DrawString
 	pop {r4, pc}
 data_0200e444: @ 0x0200e444
 	.word 0x020ad62c
 
-	thumb_func_start func_0200e448
-func_0200e448: @ 0x0200e448
+	thumb_func_start Error_DrawString
+Error_DrawString: @ 0x0200e448
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r4, data_0200e484 @ =0x020ad62c
 	adds r5, r0, #0
@@ -4838,7 +4838,7 @@ func_0200e448: @ 0x0200e448
 	str r0, [r4, #4]
 	b .L0200e47a
 .L0200e476:
-	bl func_0200e32c
+	bl Error_DrawChar
 .L0200e47a:
 	adds3 r5, r5, 1
 	ldrsb r0, [r5, r7]
@@ -4849,8 +4849,8 @@ func_0200e448: @ 0x0200e448
 data_0200e484: @ 0x0200e484
 	.word 0x020ad62c
 
-	thumb_func_start func_0200e488
-func_0200e488: @ 0x0200e488
+	thumb_func_start Error_ClearScreen
+Error_ClearScreen: @ 0x0200e488
 	ldr r1, data_0200e4a0 @ =0x020ad62c
 	movs r2, #2
 	str r2, [r1, #8]
@@ -4868,8 +4868,8 @@ data_0200e4a0: @ 0x0200e4a0
 data_0200e4a4: @ 0x0200e4a4
 	.word MIi_CpuClear16
 
-	thumb_func_start func_0200e4a8
-func_0200e4a8: @ 0x0200e4a8
+	thumb_func_start Error_SetupDisplay
+Error_SetupDisplay: @ 0x0200e4a8
 	push {r3, lr}
 	blx OS_DisableInterrupts
 	bl func_0206fa74
@@ -4944,8 +4944,8 @@ func_0200e534: @ 0x0200e534
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200e538
-func_0200e538: @ 0x0200e538
+	thumb_func_start ObjectBase_DeletingDtor
+ObjectBase_DeletingDtor: @ 0x0200e538
 	push {r4, lr}
 	adds r4, r0, #0
 	bl operator_delete
@@ -5006,8 +5006,8 @@ Object_Destroy: @ 0x0200e588
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start func_0200e598
-func_0200e598: @ 0x0200e598
+	thumb_func_start Object_IsVisible
+Object_IsVisible: @ 0x0200e598
 	push {r3, lr}
 	adds r3, r0, #0
 	adds r0, #0x45
@@ -5027,8 +5027,8 @@ Object_SetIdentity: @ 0x0200e5ac
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200e5b8
-func_0200e5b8: @ 0x0200e5b8
+	thumb_func_start Object_SetPlacement
+Object_SetPlacement: @ 0x0200e5b8
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	movs r1, #0
@@ -5300,8 +5300,8 @@ data_0200e79c: @ 0x0200e79c
 data_0200e7a0: @ 0x0200e7a0
 	.word 0x027e0bec
 
-	thumb_func_start func_0200e7a4
-func_0200e7a4: @ 0x0200e7a4
+	thumb_func_start Object_GetBounds
+Object_GetBounds: @ 0x0200e7a4
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x70
@@ -5352,22 +5352,22 @@ func_0200e7e4: @ 0x0200e7e4
 data_0200e7f8: @ 0x0200e7f8
 	.word 0xffffffb8
 data_0200e7fc: @ 0x0200e7fc
-	.word func_0200e7a4
+	.word Object_GetBounds
 
-	thumb_func_start func_0200e800
-func_0200e800: @ 0x0200e800
+	thumb_func_start PlacementEntry_Spawn
+PlacementEntry_Spawn: @ 0x0200e800
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r2, #0x10
 	adds r0, r1, #0
 	ldrsh r2, [r4, r2]
 	ldr r1, [r4, #0xc]
-	bl func_0200ee70
+	bl ObjectManager_SpawnFromPlacement
 	str r0, [r4, #8]
 	pop {r4, pc}
 
-	thumb_func_start func_0200e814
-func_0200e814: @ 0x0200e814
+	thumb_func_start PlacementEntry_Despawn
+PlacementEntry_Despawn: @ 0x0200e814
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
@@ -5383,7 +5383,7 @@ func_0200e824: @ 0x0200e824
 	ldr r0, [r4, #8]
 	cmp r0, #0
 	beq .L0200e83a
-	bl func_0200e598
+	bl Object_IsVisible
 	cmp r0, #0
 	beq .L0200e83a
 	movs r0, #1
@@ -5574,7 +5574,7 @@ func_0200e970: @ 0x0200e970
 	beq .L0200e9a6
 	ldr r1, [sp]
 	adds r0, r4, #0
-	bl func_0200e800
+	bl PlacementEntry_Spawn
 	adds r0, r6, #0
 	adds r1, r4, #0
 	bl func_0200eb70
@@ -5606,7 +5606,7 @@ func_0200e9b0: @ 0x0200e9b0
 	cmp r0, #0
 	bne .L0200e9e2
 	adds r0, r4, #0
-	bl func_0200e814
+	bl PlacementEntry_Despawn
 	adds r0, r6, #0
 	adds r1, r4, #0
 	bl func_0200eb70
@@ -5648,7 +5648,7 @@ func_0200e9ec: @ 0x0200e9ec
 	beq .L0200ea32
 	ldr r1, [sp]
 	adds r0, r4, #0
-	bl func_0200e800
+	bl PlacementEntry_Spawn
 	adds r0, r7, #0
 	adds r1, r4, #0
 	bl func_0200eb70
@@ -5663,8 +5663,8 @@ func_0200e9ec: @ 0x0200e9ec
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0200ea3c
-func_0200ea3c: @ 0x0200ea3c
+	thumb_func_start PlacementList_FindFirstOfType
+PlacementList_FindFirstOfType: @ 0x0200ea3c
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
@@ -5692,8 +5692,8 @@ func_0200ea3c: @ 0x0200ea3c
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200ea6c
-func_0200ea6c: @ 0x0200ea6c
+	thumb_func_start PlacementList_FindNextOfType
+PlacementList_FindNextOfType: @ 0x0200ea6c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x14]
@@ -5712,8 +5712,8 @@ func_0200ea6c: @ 0x0200ea6c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200ea8c
-func_0200ea8c: @ 0x0200ea8c
+	thumb_func_start PlacementList_GetFirst
+PlacementList_GetFirst: @ 0x0200ea8c
 	ldr r0, [r0, #8]
 	bx lr
 
@@ -5721,7 +5721,7 @@ func_0200ea8c: @ 0x0200ea8c
 PlacementList_Next: @ 0x0200ea90
 	push {r4, lr}
 	adds r4, r1, #0
-	bl func_0200eb30
+	bl PlacementList_IsPastEnd
 	cmp r0, #0
 	beq .L0200eaa0
 	movs r0, #0
@@ -5738,7 +5738,7 @@ PlacementList_NextIfType: @ 0x0200eaac
 	push {r3, r4, r5, lr}
 	adds r5, r1, #0
 	adds r4, r2, #0
-	bl func_0200eb30
+	bl PlacementList_IsPastEnd
 	cmp r0, #0
 	beq .L0200eabe
 	movs r0, #0
@@ -5809,8 +5809,8 @@ func_0200eb04: @ 0x0200eb04
 .L0200eb2e:
 	pop {r3, pc}
 
-	thumb_func_start func_0200eb30
-func_0200eb30: @ 0x0200eb30
+	thumb_func_start PlacementList_IsPastEnd
+PlacementList_IsPastEnd: @ 0x0200eb30
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -5906,8 +5906,8 @@ func_0200ebb4: @ 0x0200ebb4
 .L0200ebca:
 	pop {r4, pc}
 
-	thumb_func_start func_0200ebcc
-func_0200ebcc: @ 0x0200ebcc
+	thumb_func_start ModelObject_Ctor
+ModelObject_Ctor: @ 0x0200ebcc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -5932,16 +5932,16 @@ data_0200ebf4: @ 0x0200ebf4
 data_0200ebf8: @ 0x0200ebf8
 	.word data_020938e0
 
-	thumb_func_start func_0200ebfc
-func_0200ebfc: @ 0x0200ebfc
+	thumb_func_start ModelObject_Dtor
+ModelObject_Dtor: @ 0x0200ebfc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_0200ec08
-func_0200ec08: @ 0x0200ec08
+	thumb_func_start ModelObject_DeletingDtor
+ModelObject_DeletingDtor: @ 0x0200ec08
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Dtor
@@ -5964,8 +5964,8 @@ func_0200ec28: @ 0x0200ec28
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200ec2c
-func_0200ec2c: @ 0x0200ec2c
+	thumb_func_start ModelObject_Draw
+ModelObject_Draw: @ 0x0200ec2c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	adds r5, r0, #0
@@ -6033,8 +6033,8 @@ func_0200ec2c: @ 0x0200ec2c
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200ecb0
-func_0200ecb0: @ 0x0200ecb0
+	thumb_func_start ModelObject_LoadModel
+ModelObject_LoadModel: @ 0x0200ecb0
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -6090,7 +6090,7 @@ func_0200ed04: @ 0x0200ed04
 data_0200ed18: @ 0x0200ed18
 	.word 0xffffffb8
 data_0200ed1c: @ 0x0200ed1c
-	.word func_0200ec2c
+	.word ModelObject_Draw
 
 	thumb_func_start func_0200ed20
 func_0200ed20: @ 0x0200ed20
@@ -6109,7 +6109,7 @@ ObjectManager_Dtor: @ 0x0200ed30
 	adds r4, r0, #0
 	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
-	bl func_0200f108
+	bl ObjList_Clear
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -6277,8 +6277,8 @@ ObjectManager_SpawnInternal: @ 0x0200edf4
 	adds r0, r4, #0
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0200ee70
-func_0200ee70: @ 0x0200ee70
+	thumb_func_start ObjectManager_SpawnFromPlacement
+ObjectManager_SpawnFromPlacement: @ 0x0200ee70
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -6291,7 +6291,7 @@ func_0200ee70: @ 0x0200ee70
 	adds r1, r5, #0
 	adds r2, r7, #0
 	movs r3, #4
-	bl func_0200e5b8
+	bl Object_SetPlacement
 	ldr r1, [r5, #8]
 	ldr r2, [r5, #0xc]
 	ldr r3, [r5, #0x10]
@@ -6389,7 +6389,7 @@ ObjectManager_Add: @ 0x0200ef1c
 .L0200ef46:
 	cmp r2, #0
 	bne .L0200ef50
-	bl func_0200f07c
+	bl ObjList_Append
 	pop {r4, pc}
 .L0200ef50:
 	bl func_0200f098
@@ -6435,7 +6435,7 @@ ObjectManager_Remove: @ 0x0200ef80
 	bx r3
 	.byte 0xc0, 0x46
 data_0200ef94: @ 0x0200ef94
-	.word func_0200f0c4
+	.word ObjList_Remove
 
 	thumb_func_start ObjectManager_FindByHandle
 ObjectManager_FindByHandle: @ 0x0200ef98
@@ -6459,8 +6459,8 @@ ObjectManager_FindByHandle: @ 0x0200ef98
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_0200efb8
-func_0200efb8: @ 0x0200efb8
+	thumb_func_start ObjectManager_FindByType
+ObjectManager_FindByType: @ 0x0200efb8
 	cmp r1, #8
 	bhs .L0200efc4
 	lsls r1, r1, #2
@@ -6488,8 +6488,8 @@ func_0200efb8: @ 0x0200efb8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200efe4
-func_0200efe4: @ 0x0200efe4
+	thumb_func_start ObjectManager_FindNext
+ObjectManager_FindNext: @ 0x0200efe4
 	ldr r1, [r0, #0xc]
 	cmp r1, #0
 	bne .L0200efee
@@ -6517,13 +6517,13 @@ func_0200efe4: @ 0x0200efe4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200f010
-func_0200f010: @ 0x0200f010
+	thumb_func_start ObjectManager_GetFirst
+ObjectManager_GetFirst: @ 0x0200f010
 	ldr r0, [r0]
 	bx lr
 
-	thumb_func_start func_0200f014
-func_0200f014: @ 0x0200f014
+	thumb_func_start ObjectManager_FindNearest
+ObjectManager_FindNearest: @ 0x0200f014
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	str r1, [sp]
@@ -6583,8 +6583,8 @@ func_0200f014: @ 0x0200f014
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200f07c
-func_0200f07c: @ 0x0200f07c
+	thumb_func_start ObjList_Append
+ObjList_Append: @ 0x0200f07c
 	ldr r2, [r0, #4]
 	cmp r2, #0
 	beq .L0200f08a
@@ -6607,13 +6607,13 @@ func_0200f098: @ 0x0200f098
 	push {r3, lr}
 	cmp r2, #0
 	bne .L0200f0a4
-	bl func_0200f230
+	bl ObjList_Prepend
 	pop {r3, pc}
 .L0200f0a4:
 	ldr r3, [r2, #4]
 	cmp r3, #0
 	bne .L0200f0b0
-	bl func_0200f230
+	bl ObjList_Prepend
 	pop {r3, pc}
 .L0200f0b0:
 	str r1, [r3, #8]
@@ -6627,8 +6627,8 @@ func_0200f098: @ 0x0200f098
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200f0c4
-func_0200f0c4: @ 0x0200f0c4
+	thumb_func_start ObjList_Remove
+ObjList_Remove: @ 0x0200f0c4
 	ldr r3, [r0, #4]
 	ldr r2, [r0]
 	cmp r2, r3
@@ -6668,8 +6668,8 @@ func_0200f0c4: @ 0x0200f0c4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200f108
-func_0200f108: @ 0x0200f108
+	thumb_func_start ObjList_Clear
+ObjList_Clear: @ 0x0200f108
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4]
@@ -6677,7 +6677,7 @@ func_0200f108: @ 0x0200f108
 	beq .L0200f11e
 .L0200f112:
 	adds r0, r4, #0
-	bl func_0200f0c4
+	bl ObjList_Remove
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .L0200f112
@@ -6855,8 +6855,8 @@ func_0200f218: @ 0x0200f218
 .L0200f22e:
 	pop {r4, pc}
 
-	thumb_func_start func_0200f230
-func_0200f230: @ 0x0200f230
+	thumb_func_start ObjList_Prepend
+ObjList_Prepend: @ 0x0200f230
 	ldr r2, [r0]
 	cmp r2, #0
 	beq .L0200f23e
@@ -7187,8 +7187,8 @@ data_0200f49c: @ 0x0200f49c
 data_0200f4a0: @ 0x0200f4a0
 	.word func_0200f2f8
 
-	thumb_func_start func_0200f4a4
-func_0200f4a4: @ 0x0200f4a4
+	thumb_func_start Obj0DB_Draw
+Obj0DB_Draw: @ 0x0200f4a4
 	push {r4, lr}
 	sub sp, #8
 	movs r2, #0x55
@@ -7286,8 +7286,8 @@ func_0200f550: @ 0x0200f550
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200f564
-func_0200f564: @ 0x0200f564
+	thumb_func_start thunk_Obj0DB_Draw
+thunk_Obj0DB_Draw: @ 0x0200f564
 	push {r2}
 	ldr r2, data_0200f578 @ =0xffffffb8
 	adds r0, r2, r0
@@ -7301,7 +7301,7 @@ func_0200f564: @ 0x0200f564
 data_0200f578: @ 0x0200f578
 	.word 0xffffffb8
 data_0200f57c: @ 0x0200f57c
-	.word func_0200f4a4
+	.word Obj0DB_Draw
 
 	thumb_func_start func_0200f580
 func_0200f580: @ 0x0200f580
@@ -8022,7 +8022,7 @@ func_0200fab8: @ 0x0200fab8
 	ldr r3, data_0200fabc @ =0x0200f4a5
 	bx r3
 data_0200fabc: @ 0x0200fabc
-	.word func_0200f4a4
+	.word Obj0DB_Draw
 
 	thumb_func_start func_0200fac0
 func_0200fac0: @ 0x0200fac0

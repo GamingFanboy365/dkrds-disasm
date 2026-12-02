@@ -307,7 +307,7 @@ func_02004234: @ 0x02004234
 	lsls r0, r0, #4
 	str r1, [sp, #4]
 	str r2, [sp, #8]
-	bl func_0201fbb4
+	bl ScratchStack_Alloc
 	str r0, [sp, #0x10]
 	movs r0, #0xab
 	ldrsb r1, [r5, r0]
@@ -402,7 +402,7 @@ func_02004234: @ 0x02004234
 	bl Heap_Free
 .L020042fc:
 	ldr r0, [sp, #0x10]
-	bl func_0201fbdc
+	bl ScratchStack_Free
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
@@ -2610,11 +2610,11 @@ BgLayer_UploadTiles: @ 0x020054b0
 	cmp r2, #0x20
 	bne .L020054de
 	movs r2, #0xf
-	bl func_020180ec
+	bl VramPool_Load
 	b .L020054e4
 .L020054de:
 	movs r2, #0x10
-	bl func_020180ec
+	bl VramPool_Load
 .L020054e4:
 	str r0, [r4, #0x2c]
 	ldr r1, [r4, #0x2c]
@@ -4195,11 +4195,11 @@ ScrollBg_UploadTiles: @ 0x02006030
 	cmp r2, #0x20
 	bne .L0200605e
 	movs r2, #0xf
-	bl func_020180ec
+	bl VramPool_Load
 	b .L02006064
 .L0200605e:
 	movs r2, #0x10
-	bl func_020180ec
+	bl VramPool_Load
 .L02006064:
 	str r0, [r4, #0x2c]
 	ldr r1, [r4, #0x2c]

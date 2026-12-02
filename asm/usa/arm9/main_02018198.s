@@ -1731,7 +1731,7 @@ func_02018dc8: @ 0x02018dc8
 	movs r0, #0x2d
 	lsls r0, r0, #4
 	str r7, [r5, #0x10]
-	bl func_0201f888
+	bl ScratchStack_Alloc
 	adds r4, r0, #0
 	adds r0, r5, #0
 	adds r1, r4, #0
@@ -1770,7 +1770,7 @@ func_02018dc8: @ 0x02018dc8
 	adds r1, r4, #0
 	bl func_02018d90
 	adds r0, r4, #0
-	bl func_0201f8b0
+	bl ScratchStack_Free
 	add r0, sp, #8
 	bl GeomBuffer_BeginDL
 	add r0, sp, #8
@@ -7481,7 +7481,7 @@ func_0201b88c: @ 0x0201b88c
 	movs r0, #0x30
 	movs r1, #4
 	movs r2, #0x11
-	bl func_0201f96c
+	bl Heap_AllocAligned
 	ldr r1, data_0201b8ac @ =0x020d00ac
 	str r0, [r1, #8]
 	pop {r3, pc}
@@ -7518,7 +7518,7 @@ func_0201b8cc: @ 0x0201b8cc
 	adds r0, r5, #0
 	movs r1, #0x20
 	movs r2, #0x11
-	bl func_0201f96c
+	bl Heap_AllocAligned
 	ldr r1, data_0201b98c @ =0x020d00ac
 	ldr r2, [r1, #8]
 	str r0, [r2, #0x1c]
@@ -7552,7 +7552,7 @@ func_0201b8cc: @ 0x0201b8cc
 	movs r0, #0
 	str r0, [r4, #0x18]
 	movs r0, #0x10
-	bl func_0201f96c
+	bl Heap_AllocAligned
 	cmp r0, #0
 	beq .L0201b988
 	ldr r1, [r4]
@@ -7584,7 +7584,7 @@ func_0201b8cc: @ 0x0201b8cc
 	lsls r0, r6, #2
 	movs r1, #4
 	movs r2, #0x11
-	bl func_0201f96c
+	bl Heap_AllocAligned
 	ldr r1, data_0201b98c @ =0x020d00ac
 	ldr r2, [r1, #8]
 	str r0, [r2, #0x28]
@@ -7650,7 +7650,7 @@ func_0201b9e4: @ 0x0201b9e4
 	adds r0, r6, #0
 	movs r1, #0x20
 	movs r2, #0x11
-	bl func_0201f96c
+	bl Heap_AllocAligned
 	ldr r1, data_0201ba64 @ =0x020d00ac
 	ldr r2, [r1, #8]
 	str r0, [r2, #0x1c]
@@ -7684,7 +7684,7 @@ func_0201b9e4: @ 0x0201b9e4
 	movs r0, #0x10
 	movs r1, #4
 	movs r2, #0x11
-	bl func_0201f96c
+	bl Heap_AllocAligned
 	cmp r0, #0
 	beq .L0201ba60
 	ldr r1, [r4]
@@ -7820,7 +7820,7 @@ func_0201bb18: @ 0x0201bb18
 	adds r0, r1, r0
 	movs r1, #4
 	movs r2, #0x11
-	bl func_0201f96c
+	bl Heap_AllocAligned
 	adds r4, r0, #0
 	bne .L0201bb36
 	movs r0, #0
@@ -8172,7 +8172,7 @@ func_0201bcb0: @ 0x0201bcb0
 	adds r0, r6, #0
 	movs r1, #4
 	movs r2, #0x11
-	bl func_0201f96c
+	bl Heap_AllocAligned
 	adds r7, r0, #0
 	cmp r5, #1
 	bne .L0201bdca
@@ -8347,7 +8347,7 @@ func_0201bdf0: @ 0x0201bdf0
 	adds r0, r4, #0
 	movs r1, #4
 	movs r2, #0x11
-	bl func_0201f96c
+	bl Heap_AllocAligned
 	adds r7, r0, #0
 	ldr r0, [sp, #0xc]
 	cmp r0, #1
@@ -8540,7 +8540,7 @@ func_0201c030: @ 0x0201c030
 	movs r1, #4
 	lsls r0, r0, #2
 	movs r2, #0x11
-	bl func_0201f96c
+	bl Heap_AllocAligned
 	adds r4, r0, #0
 	lsls r0, r5, #2
 	adds r0, r5, r0

@@ -42,7 +42,7 @@ ov00_func_020f0d00: @ 0x020f0d00
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x34
 	adds r4, r0, #0
-	bl func_02056e90
+	bl Hud_Init
 	movs r0, #3
 	movs r1, #0
 	movs r2, #0xcd
@@ -355,7 +355,7 @@ ov00_data_020f0f8c: @ 0x020f0f8c
 ov00_func_020f0f90: @ 0x020f0f90
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	bl func_02056e7c
+	bl Hud_Exists
 	cmp r0, #0
 	beq .Lov00_020f1044
 	ldr r0, ov00_data_020f1048 @ =0x00000758
@@ -419,7 +419,7 @@ ov00_func_020f0f90: @ 0x020f0f90
 	movs r0, #0x22
 	adds r1, r0, #0
 	subs r1, #0x23
-	bl func_02057040
+	bl Hud_Find
 	adds r5, r0, #0
 	beq .Lov00_020f1040
 	adds r0, #0x57
@@ -1057,7 +1057,7 @@ ov00_func_020f1380: @ 0x020f1380
 	adds r1, r5, #0
 	adds r0, #0x88
 	adds r2, r4, #0
-	bl func_0200ee64
+	bl ObjectManager_SpawnFromPlacement
 	movs r1, #1
 	str r0, [r7]
 	bl func_02034e04
@@ -1169,7 +1169,7 @@ ov00_func_020f1598: @ 0x020f1598
 	adds r4, r1, #0
 	adds r0, r5, r0
 	movs r1, #0xc1
-	bl func_0200ea30
+	bl PlacementList_FindFirstOfType
 	cmp r0, #0
 	beq .Lov00_020f15c2
 	movs r6, #0xb7
@@ -1179,7 +1179,7 @@ ov00_func_020f1598: @ 0x020f1598
 	cmp r1, r4
 	beq .Lov00_020f15c2
 	adds r0, r5, r6
-	bl func_0200ea60
+	bl PlacementList_FindNextOfType
 	cmp r0, #0
 	bne .Lov00_020f15b2
 .Lov00_020f15c2:
@@ -1288,13 +1288,13 @@ ov00_func_020f1684: @ 0x020f1684
 	ldr r0, [r0]
 	movs r1, #0x75
 	str r2, [sp]
-	bl func_0200ea30
+	bl PlacementList_FindFirstOfType
 	adds r4, r0, #0
 	ldr r6, ov00_data_020f16d8 @ =0x027e0bc8
 	b .Lov00_020f16a4
 .Lov00_020f169c:
 	ldr r0, [r6]
-	bl func_0200ea60
+	bl PlacementList_FindNextOfType
 	adds r4, r0, #0
 .Lov00_020f16a4:
 	cmp r4, #0
@@ -1306,7 +1306,7 @@ ov00_func_020f1684: @ 0x020f1684
 	ldr r0, ov00_data_020f16dc @ =0x027e0ba4
 	ldr r1, [sp]
 	ldr r0, [r0]
-	bl func_0200efac
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .Lov00_020f16c4
 	str r4, [r0, #0x14]
@@ -1317,7 +1317,7 @@ ov00_func_020f1684: @ 0x020f1684
 	ldr r2, [sp]
 	ldr r0, [r0]
 	adds r1, r4, #0
-	bl func_0200ee64
+	bl ObjectManager_SpawnFromPlacement
 .Lov00_020f16d0:
 	ldr r0, ov00_data_020f16e0 @ =0x00000798
 	str r5, [r7, r0]
@@ -1591,10 +1591,10 @@ ov00_func_020f18b4: @ 0x020f18b4
 	movs r1, #1
 	adds r0, r4, r0
 	bl SpriteList_RemoveAll
-	bl func_02056e7c
+	bl Hud_Exists
 	cmp r0, #0
 	beq .Lov00_020f18f2
-	bl func_02056ec0
+	bl Hud_Shutdown
 .Lov00_020f18f2:
 	bl func_0204f8dc
 	ldr r1, ov00_data_020f1a2c @ =0x00000624
@@ -1675,7 +1675,7 @@ ov00_func_020f18b4: @ 0x020f18b4
 	movs r1, #7
 	bl LinkManager_ClearHandler
 .Lov00_020f19aa:
-	bl func_02017e74
+	bl VramPool_DestroyAll
 	movs r0, #0x7a
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -1780,10 +1780,10 @@ ov00_func_020f1a68: @ 0x020f1a68
 	movs r1, #1
 	adds r0, r4, r0
 	bl SpriteList_RemoveAll
-	bl func_02056e7c
+	bl Hud_Exists
 	cmp r0, #0
 	beq .Lov00_020f1aa6
-	bl func_02056ec0
+	bl Hud_Shutdown
 .Lov00_020f1aa6:
 	bl func_0204f8dc
 	ldr r1, ov00_data_020f1be4 @ =0x00000624
@@ -1864,7 +1864,7 @@ ov00_func_020f1a68: @ 0x020f1a68
 	movs r1, #7
 	bl LinkManager_ClearHandler
 .Lov00_020f1b5e:
-	bl func_02017e74
+	bl VramPool_DestroyAll
 	movs r0, #0x7a
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -2452,7 +2452,7 @@ ov00_func_020f2010: @ 0x020f2010
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f202c @ =0x027e0ba4
 	ldr r0, [r0]
-	bl func_0200efac
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .Lov00_020f2028
 	ldr r2, [r0]
@@ -2826,7 +2826,7 @@ ov00_func_020f2108: @ 0x020f2108
 .Lov00_020f22c0:
 	ldr r0, ov00_data_020f233c @ =0x027e0ba4
 	ldr r0, [r0]
-	bl func_0200efd8
+	bl ObjectManager_FindNext
 	adds r1, r0, #0
 	beq .Lov00_020f22ce
 	b .Lov00_020f219c
@@ -4171,7 +4171,7 @@ ov00_func_020f2c54: @ 0x020f2c54
 	ldr r0, ov00_data_020f2fe8 @ =0x000006a8
 	movs r1, #3
 	str r1, [r5, r0]
-	bl func_02017df8
+	bl VramPool_ResetAll
 	movs r0, #2
 	movs r1, #1
 	bl Vram_AssignBanks
@@ -4643,7 +4643,7 @@ ov00_func_020f305c: @ 0x020f305c
 	ldr r0, ov00_data_020f33b4 @ =0x027e0bc8
 	movs r1, #0xce
 	ldr r0, [r0]
-	bl func_0200ea30
+	bl PlacementList_FindFirstOfType
 	adds r5, r0, #0
 	movs r0, #1
 	ldr r1, [r5, #0x14]
@@ -4703,7 +4703,7 @@ ov00_func_020f305c: @ 0x020f305c
 	ldr r2, [r2, #0x48]
 	blx r2
 	adds r0, r5, #0
-	bl func_0200efd8
+	bl ObjectManager_FindNext
 	ldr r1, [r4, r6]
 	adds3 r1, r1, 1
 	str r1, [r4, r6]
@@ -4730,7 +4730,7 @@ ov00_func_020f305c: @ 0x020f305c
 	ldr r2, [r2, #0x48]
 	blx r2
 	adds r0, r5, #0
-	bl func_0200efd8
+	bl ObjectManager_FindNext
 	ldr r1, [r4, r6]
 	adds3 r1, r1, 1
 	str r1, [r4, r6]
@@ -5275,10 +5275,10 @@ BalloonChallengeScene_Update: @ 0x020f345c
 	lsls r0, r0, #4
 	adds r0, r4, r0
 	bl func_02019b34
-	bl func_02056ef4
+	bl Hud_Get
 	cmp r0, #0
 	beq .Lov00_020f3642
-	bl func_02056ee4
+	bl Hud_Update
 .Lov00_020f3642:
 	add r0, sp, #0x40
 	str r0, [sp]
@@ -5595,7 +5595,7 @@ ov00_func_020f384c: @ 0x020f384c
 .Lov00_020f38a6:
 	strb r6, [r0, r7]
 	adds r0, r4, #0
-	bl func_0200efd8
+	bl ObjectManager_FindNext
 	cmp r0, #0
 	bne .Lov00_020f38a6
 .Lov00_020f38b2:
@@ -5613,7 +5613,7 @@ ov00_func_020f384c: @ 0x020f384c
 .Lov00_020f38ca:
 	strb r6, [r0, r7]
 	adds r0, r4, #0
-	bl func_0200efd8
+	bl ObjectManager_FindNext
 	cmp r0, #0
 	bne .Lov00_020f38ca
 .Lov00_020f38d6:
@@ -5688,7 +5688,7 @@ ov00_func_020f3900: @ 0x020f3900
 	b .Lov00_020f3964
 .Lov00_020f395a:
 	adds r0, r6, #0
-	bl func_0200efd8
+	bl ObjectManager_FindNext
 	adds r4, r0, #0
 	bne .Lov00_020f3946
 .Lov00_020f3964:
@@ -5711,7 +5711,7 @@ ov00_func_020f3900: @ 0x020f3900
 	b .Lov00_020f3990
 .Lov00_020f3986:
 	adds r0, r4, #0
-	bl func_0200efd8
+	bl ObjectManager_FindNext
 	cmp r0, #0
 	bne .Lov00_020f397c
 .Lov00_020f3990:
@@ -6116,7 +6116,7 @@ ov00_func_020f3c48: @ 0x020f3c48
 	bl ov00_func_020f53ac
 .Lov00_020f3cc6:
 	adds r0, r6, #0
-	bl func_0200efd8
+	bl ObjectManager_FindNext
 	adds r4, r0, #0
 	bne .Lov00_020f3cb0
 .Lov00_020f3cd0:
@@ -6133,7 +6133,7 @@ ov00_func_020f3c48: @ 0x020f3c48
 .Lov00_020f3ce6:
 	strb r6, [r0, r7]
 	adds r0, r4, #0
-	bl func_0200efd8
+	bl ObjectManager_FindNext
 	cmp r0, #0
 	bne .Lov00_020f3ce6
 .Lov00_020f3cf2:
@@ -6160,7 +6160,7 @@ ov00_func_020f3c48: @ 0x020f3c48
 	b .Lov00_020f3d24
 .Lov00_020f3d1a:
 	adds r0, r4, #0
-	bl func_0200efd8
+	bl ObjectManager_FindNext
 	cmp r0, #0
 	bne .Lov00_020f3d10
 .Lov00_020f3d24:
@@ -6297,7 +6297,7 @@ ov00_func_020f3c48: @ 0x020f3c48
 	movs r0, #0x29
 	adds r1, r0, #0
 	subs r1, #0x2a
-	bl func_02057040
+	bl Hud_Find
 	bl func_02057b60
 	adds r1, r0, #0
 	beq .Lov00_020f3e4e
@@ -6539,7 +6539,7 @@ BalloonChallengeScene_Dtor: @ 0x020f3f84
 	lsls r0, r0, #4
 	adds r0, r4, r0
 	bl func_020199f4
-	bl func_02056ec0
+	bl Hud_Shutdown
 	ldr r1, ov00_data_020f40f8 @ =0x000005d4
 	ldr r0, ov00_data_020f40fc @ =0x027e0c28
 	adds r1, r4, r1
@@ -6564,7 +6564,7 @@ BalloonChallengeScene_Dtor: @ 0x020f3f84
 	adds r0, r4, r0
 	bl SpriteList_RemoveAll
 	bl func_02014afc
-	bl func_02017e74
+	bl VramPool_DestroyAll
 	movs r0, #0
 	bl func_0201d274
 	ldr r2, ov00_data_020f4108 @ =0x04000304
@@ -6719,7 +6719,7 @@ BalloonChallengeScene_DeletingDtor: @ 0x020f4118
 	lsls r0, r0, #4
 	adds r0, r4, r0
 	bl func_020199f4
-	bl func_02056ec0
+	bl Hud_Shutdown
 	ldr r1, ov00_data_020f4294 @ =0x000005d4
 	ldr r0, ov00_data_020f4298 @ =0x027e0c28
 	adds r1, r4, r1
@@ -6744,7 +6744,7 @@ BalloonChallengeScene_DeletingDtor: @ 0x020f4118
 	adds r0, r4, r0
 	bl SpriteList_RemoveAll
 	bl func_02014afc
-	bl func_02017e74
+	bl VramPool_DestroyAll
 	movs r0, #0
 	bl func_0201d274
 	ldr r2, ov00_data_020f42a4 @ =0x04000304
@@ -7058,7 +7058,7 @@ ov00_func_020f43a8: @ 0x020f43a8
 	ldr r1, [r1]
 	ldr r4, [r1]
 	beq .Lov00_020f448e
-	bl func_02056e90
+	bl Hud_Init
 	movs r0, #3
 	str r0, [sp]
 	movs r3, #0
@@ -7478,7 +7478,7 @@ ov00_func_020f4674: @ 0x020f4674
 	movs r0, #0x29
 	adds r1, r0, #0
 	subs r1, #0x2a
-	bl func_02057040
+	bl Hud_Find
 	bl func_02057b60
 	str r0, [sp, #0x14]
 	ldr r0, ov00_data_020f4a6c @ =0x000006d4

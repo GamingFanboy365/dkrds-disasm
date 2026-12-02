@@ -4231,7 +4231,7 @@ ov02_func_020ead78: @ 0x020ead78
 	adds r4, r0, #0
 	movs r0, #0
 	bl ov02_func_020eaedc
-	bl func_02017df8
+	bl VramPool_ResetAll
 	movs r0, #0
 	movs r1, #1
 	bl Vram_AssignBanks

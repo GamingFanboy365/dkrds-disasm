@@ -793,7 +793,7 @@ func_0202c868: @ 0x0202c868
 	ldr r0, data_0202c898 @ =0x027e0bb4
 	ldrb r1, [r1, #8]
 	ldr r0, [r0]
-	bl func_0200efb8
+	bl ObjectManager_FindByType
 	movs r1, #0x17
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -1216,8 +1216,8 @@ func_0202cb84: @ 0x0202cb84
 	blt .L0202cba2
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0202cbb4
-func_0202cbb4: @ 0x0202cbb4
+	thumb_func_start Obj0F8_Draw
+Obj0F8_Draw: @ 0x0202cbb4
 	push {r4, r5, lr}
 	sub sp, #0x1c
 	movs r2, #0x72
@@ -4140,8 +4140,8 @@ func_0202e250: @ 0x0202e250
 data_0202e254: @ 0x0202e254
 	.word 0x00000666
 
-	thumb_func_start func_0202e258
-func_0202e258: @ 0x0202e258
+	thumb_func_start thunk_Obj0F8_Draw
+thunk_Obj0F8_Draw: @ 0x0202e258
 	push {r2}
 	ldr r2, data_0202e26c @ =0xffffffb8
 	adds r0, r2, r0
@@ -4155,7 +4155,7 @@ func_0202e258: @ 0x0202e258
 data_0202e26c: @ 0x0202e26c
 	.word 0xffffffb8
 data_0202e270: @ 0x0202e270
-	.word func_0202cbb4
+	.word Obj0F8_Draw
 
 	thumb_func_start Obj08B_Init
 Obj08B_Init: @ 0x0202e274
@@ -4559,8 +4559,8 @@ data_0202e56c: @ 0x0202e56c
 data_0202e570: @ 0x0202e570
 	.word data_020972ac
 
-	thumb_func_start func_0202e574
-func_0202e574: @ 0x0202e574
+	thumb_func_start Obj08B_Draw
+Obj08B_Draw: @ 0x0202e574
 	push {r4, r5, lr}
 	sub sp, #0x44
 	adds r5, r0, #0
@@ -4629,8 +4629,8 @@ data_0202e5f8: @ 0x0202e5f8
 data_0202e5fc: @ 0x0202e5fc
 	.word 0x00007fff
 
-	thumb_func_start func_0202e600
-func_0202e600: @ 0x0202e600
+	thumb_func_start thunk_Obj08B_Draw
+thunk_Obj08B_Draw: @ 0x0202e600
 	push {r2}
 	ldr r2, data_0202e614 @ =0xffffffb8
 	adds r0, r2, r0
@@ -4644,7 +4644,7 @@ func_0202e600: @ 0x0202e600
 data_0202e614: @ 0x0202e614
 	.word 0xffffffb8
 data_0202e618: @ 0x0202e618
-	.word func_0202e574
+	.word Obj08B_Draw
 
 	thumb_func_start func_0202e61c
 func_0202e61c: @ 0x0202e61c
@@ -5310,12 +5310,12 @@ func_0202eacc: @ 0x0202eacc
 	ldr r0, data_0202eb78 @ =0x027e0bb4
 	ldrb r1, [r6, #8]
 	ldr r0, [r0]
-	bl func_0200efb8
+	bl ObjectManager_FindByType
 	adds r4, r0, #0
 	ldr r0, data_0202eb78 @ =0x027e0bb4
 	ldrb r1, [r6, #9]
 	ldr r0, [r0]
-	bl func_0200efb8
+	bl ObjectManager_FindByType
 	cmp r4, #0
 	beq .L0202eb6a
 	adds r1, r5, #0
@@ -6468,8 +6468,8 @@ data_0202f408: @ 0x0202f408
 data_0202f40c: @ 0x0202f40c
 	.word 0x027e0be4
 
-	thumb_func_start func_0202f410
-func_0202f410: @ 0x0202f410
+	thumb_func_start OilSlick_Draw
+OilSlick_Draw: @ 0x0202f410
 	push {r4, lr}
 	sub sp, #0x48
 	adds r4, r0, #0
@@ -6914,8 +6914,8 @@ func_0202f748: @ 0x0202f748
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0202f764
-func_0202f764: @ 0x0202f764
+	thumb_func_start thunk_OilSlick_Draw
+thunk_OilSlick_Draw: @ 0x0202f764
 	push {r2}
 	ldr r2, data_0202f778 @ =0xffffffb8
 	adds r0, r2, r0
@@ -6929,7 +6929,7 @@ func_0202f764: @ 0x0202f764
 data_0202f778: @ 0x0202f778
 	.word 0xffffffb8
 data_0202f77c: @ 0x0202f77c
-	.word func_0202f410
+	.word OilSlick_Draw
 
 	thumb_func_start func_0202f780
 func_0202f780: @ 0x0202f780
@@ -6946,7 +6946,7 @@ func_0202f780: @ 0x0202f780
 data_0202f794: @ 0x0202f794
 	.word 0xffffff5c
 data_0202f798: @ 0x0202f798
-	.word func_0202f410
+	.word OilSlick_Draw
 
 	thumb_func_start func_0202f79c
 func_0202f79c: @ 0x0202f79c
@@ -7507,8 +7507,8 @@ data_0202fbac: @ 0x0202fbac
 data_0202fbb0: @ 0x0202fbb0
 	.word data_02097588
 
-	thumb_func_start func_0202fbb4
-func_0202fbb4: @ 0x0202fbb4
+	thumb_func_start Obj0A1_Draw
+Obj0A1_Draw: @ 0x0202fbb4
 	push {r3, r4, r5, lr}
 	sub sp, #0x1fc
 	sub sp, #0x64
@@ -8100,7 +8100,7 @@ func_0202fe58: @ 0x0202fe58
 .L02030028:
 	adds r0, r4, #0
 	adds r1, r7, #0
-	bl func_0200ecb0
+	bl ModelObject_LoadModel
 	cmp r5, #0
 	beq .L0203003c
 	adds r0, r4, #0
@@ -8268,7 +8268,7 @@ func_02030168: @ 0x02030168
 	ldrb r2, [r2]
 	cmp r2, #0
 	beq .L0203017e
-	bl func_0200ec2c
+	bl ModelObject_Draw
 .L0203017e:
 	adds r0, r4, #0
 	adds r0, #0xf5

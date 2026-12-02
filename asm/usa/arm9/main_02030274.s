@@ -309,8 +309,8 @@ Obj094_DeletingDtor: @ 0x0203049c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020304b8
-func_020304b8: @ 0x020304b8
+	thumb_func_start thunk_Obj0A1_Draw
+thunk_Obj0A1_Draw: @ 0x020304b8
 	push {r2}
 	ldr r2, data_020304cc @ =0xffffffb8
 	adds r0, r2, r0
@@ -324,7 +324,7 @@ func_020304b8: @ 0x020304b8
 data_020304cc: @ 0x020304cc
 	.word 0xffffffb8
 data_020304d0: @ 0x020304d0
-	.word func_0202fbb4
+	.word Obj0A1_Draw
 
 	thumb_func_start func_020304d4
 func_020304d4: @ 0x020304d4
@@ -358,7 +358,7 @@ func_020304f0: @ 0x020304f0
 data_02030504: @ 0x02030504
 	.word 0xffffff88
 data_02030508: @ 0x02030508
-	.word func_0202fbb4
+	.word Obj0A1_Draw
 
 	thumb_func_start func_0203050c
 func_0203050c: @ 0x0203050c
@@ -1096,8 +1096,8 @@ func_02030ab0: @ 0x02030ab0
 	blt .L02030ac2
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_02030ad0
-func_02030ad0: @ 0x02030ad0
+	thumb_func_start Obj0F9_Draw
+Obj0F9_Draw: @ 0x02030ad0
 	push {r4, r5, lr}
 	sub sp, #0x1c
 	movs r2, #0x72
@@ -5563,8 +5563,8 @@ func_02032c88: @ 0x02032c88
 data_02032c90: @ 0x02032c90
 	.word 0x00000c84
 
-	thumb_func_start func_02032c94
-func_02032c94: @ 0x02032c94
+	thumb_func_start thunk_Obj0F9_Draw
+thunk_Obj0F9_Draw: @ 0x02032c94
 	push {r2}
 	ldr r2, data_02032ca8 @ =0xffffffb8
 	adds r0, r2, r0
@@ -5578,7 +5578,7 @@ func_02032c94: @ 0x02032c94
 data_02032ca8: @ 0x02032ca8
 	.word 0xffffffb8
 data_02032cac: @ 0x02032cac
-	.word func_02030ad0
+	.word Obj0F9_Draw
 
 	thumb_func_start Obj14A_Ctor
 Obj14A_Ctor: @ 0x02032cb0
@@ -6027,8 +6027,8 @@ func_02032ff4: @ 0x02032ff4
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_02033004
-func_02033004: @ 0x02033004
+	thumb_func_start Obj14A_Draw
+Obj14A_Draw: @ 0x02033004
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -6172,7 +6172,7 @@ Obj14A_Init: @ 0x02033104
 data_02033118: @ 0x02033118
 	.word 0xffffffb8
 data_0203311c: @ 0x0203311c
-	.word func_02033004
+	.word Obj14A_Draw
 
 	thumb_func_start func_02033120
 func_02033120: @ 0x02033120
@@ -7981,8 +7981,8 @@ data_02033ee8: @ 0x02033ee8
 data_02033eec: @ 0x02033eec
 	.word 0x027e0bb4
 
-	thumb_func_start func_02033ef0
-func_02033ef0: @ 0x02033ef0
+	thumb_func_start MineB_Draw
+MineB_Draw: @ 0x02033ef0
 	push {r3, r4, lr}
 	sub sp, #0x1fc
 	sub sp, #0x20
@@ -7992,7 +7992,7 @@ func_02033ef0: @ 0x02033ef0
 	ldrb r2, [r2]
 	cmp r2, #0
 	beq .L02033f50
-	bl func_0200ec2c
+	bl ModelObject_Draw
 	adds r0, r4, #0
 	adds r0, #0xf5
 	ldrb r0, [r0]
@@ -8061,8 +8061,8 @@ func_02033f74: @ 0x02033f74
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02033f90
-func_02033f90: @ 0x02033f90
+	thumb_func_start thunk_MineB_Draw
+thunk_MineB_Draw: @ 0x02033f90
 	push {r2}
 	ldr r2, data_02033fa4 @ =0xffffffb8
 	adds r0, r2, r0
@@ -8076,7 +8076,7 @@ func_02033f90: @ 0x02033f90
 data_02033fa4: @ 0x02033fa4
 	.word 0xffffffb8
 data_02033fa8: @ 0x02033fa8
-	.word func_02033ef0
+	.word MineB_Draw
 
 	thumb_func_start func_02033fac
 func_02033fac: @ 0x02033fac
@@ -8093,7 +8093,7 @@ func_02033fac: @ 0x02033fac
 data_02033fc0: @ 0x02033fc0
 	.word 0xffffff5c
 data_02033fc4: @ 0x02033fc4
-	.word func_02033ef0
+	.word MineB_Draw
 
 	thumb_func_start func_02033fc8
 func_02033fc8: @ 0x02033fc8

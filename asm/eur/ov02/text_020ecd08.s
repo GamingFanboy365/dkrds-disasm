@@ -973,7 +973,7 @@ ov02_func_020ed410: @ 0x020ed410
 ov02_data_020ed424: @ 0x020ed424
 	.word 0xffffffb8
 ov02_data_020ed428: @ 0x020ed428
-	.word func_0200e798
+	.word Object_GetBounds
 
 	thumb_func_start ov02_func_020ed42c
 ov02_func_020ed42c: @ 0x020ed42c
@@ -1670,8 +1670,8 @@ ov02_func_020ed948: @ 0x020ed948
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov02_func_020ed968
-ov02_func_020ed968: @ 0x020ed968
+	thumb_func_start Obj00B_Draw
+Obj00B_Draw: @ 0x020ed968
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -1736,8 +1736,8 @@ ov02_data_020ed9ec: @ 0x020ed9ec
 ov02_data_020ed9f0: @ 0x020ed9f0
 	.word 0x0001ffff
 
-	thumb_func_start ov02_func_020ed9f4
-ov02_func_020ed9f4: @ 0x020ed9f4
+	thumb_func_start thunk_Obj00B_Draw
+thunk_Obj00B_Draw: @ 0x020ed9f4
 	push {r2}
 	ldr r2, ov02_data_020eda08 @ =0xffffffb8
 	adds r0, r2, r0
@@ -1751,10 +1751,10 @@ ov02_func_020ed9f4: @ 0x020ed9f4
 ov02_data_020eda08: @ 0x020eda08
 	.word 0xffffffb8
 ov02_data_020eda0c: @ 0x020eda0c
-	.word ov02_func_020ed968
+	.word Obj00B_Draw
 
-	thumb_func_start ov02_func_020eda10
-ov02_func_020eda10: @ 0x020eda10
+	thumb_func_start thunk_Obj0C0_Draw
+thunk_Obj0C0_Draw: @ 0x020eda10
 	push {r2}
 	ldr r2, ov02_data_020eda24 @ =0xffffffb8
 	adds r0, r2, r0
@@ -1768,7 +1768,7 @@ ov02_func_020eda10: @ 0x020eda10
 ov02_data_020eda24: @ 0x020eda24
 	.word 0xffffffb8
 ov02_data_020eda28: @ 0x020eda28
-	.word func_0200f498
+	.word Obj0DB_Draw
 
 	thumb_func_start ov02_func_020eda2c
 ov02_func_020eda2c: @ 0x020eda2c
@@ -5430,7 +5430,7 @@ ov02_data_020ef6c8: @ 0x020ef6c8
 .Lov02_020ef746:
 	bl Object_Destroy
 	ldr r0, [r5]
-	bl func_0200efd8
+	bl ObjectManager_FindNext
 .Lov02_020ef750:
 	cmp r0, #0
 	bne .Lov02_020ef746

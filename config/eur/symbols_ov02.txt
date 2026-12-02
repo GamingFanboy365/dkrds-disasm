@@ -176,9 +176,9 @@ ov02_func_020ed8f0 0x020ed8f0 thumb
 ov02_func_020ed918 0x020ed918 thumb
 ov02_func_020ed944 0x020ed944 thumb
 ov02_func_020ed948 0x020ed948 thumb
-ov02_func_020ed968 0x020ed968 thumb
-ov02_func_020ed9f4 0x020ed9f4 thumb
-ov02_func_020eda10 0x020eda10 thumb
+Obj00B_Draw 0x020ed968 thumb
+thunk_Obj00B_Draw 0x020ed9f4 thumb
+thunk_Obj0C0_Draw 0x020eda10 thumb
 ov02_func_020eda2c 0x020eda2c thumb
 ov02_func_020eda68 0x020eda68 thumb
 ov02_func_020edaac 0x020edaac thumb

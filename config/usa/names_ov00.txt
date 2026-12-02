@@ -42,3 +42,25 @@
 0x020f1e58 Obj056_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020f2314 Obj058_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020f27c8 Obj105_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+# object draw methods (secondary +0x48 vtable slot 0, reached through a this-adjusting thunk)
+0x020e80fc Obj0BB_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e81c4 thunk_Obj0BB_Draw  # this -= 0x48, then the draw method
+0x020e9a38 Obj0D9_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e9ac4 thunk_Obj0D9_Draw  # this -= 0x48, then the draw method
+0x020ea730 Obj074_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020eb274 thunk_Obj074_Draw  # this -= 0x48, then the draw method
+0x020ebd7c Obj075_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020ec938 thunk_Obj075_Draw  # this -= 0x48, then the draw method
+0x020f21c8 Obj104_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020f2220 thunk_Obj104_Draw  # this -= 0x48, then the draw method
+0x020e7bb0 Obj052_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e7c58 thunk_Obj052_Draw  # this -= 0x48, then the draw method
+0x020eb5d8 Obj09E_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020eb6a4 thunk_Obj09E_Draw  # this -= 0x48, then the draw method
+0x020f20ac thunk_Obj056_Draw  # this -= 0x48, then the draw method
+0x020f23c8 Obj058_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020f26f8 thunk_Obj058_Draw  # this -= 0x48, then the draw method
+0x020e7f30 Obj0DA_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e7fc0 thunk_Obj0DA_Draw  # this -= 0x48, then the draw method
+0x020f6370 Obj15E_GetBounds  # the only class that overrides the bounds query (secondary vtable slot 1)
+0x020f6454 thunk_Obj15E_GetBounds

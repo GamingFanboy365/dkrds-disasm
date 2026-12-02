@@ -846,7 +846,7 @@ data_0205d1ac: @ 0x0205d1ac
 func_0205d1b0: @ 0x0205d1b0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebc0
+	bl ModelObject_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205d21c @ =0x02098f04
 	adds r0, #0xa4
@@ -1058,7 +1058,7 @@ data_0205d33c: @ 0x0205d33c
 Obj093_Ctor: @ 0x0205d340
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebc0
+	bl ModelObject_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205d39c @ =0x02098f04
 	adds r0, #0xa4
@@ -1405,7 +1405,7 @@ data_0205d5e4: @ 0x0205d5e4
 func_0205d5e8: @ 0x0205d5e8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebc0
+	bl ModelObject_Ctor
 	ldr r0, data_0205d624 @ =0x020f8f90
 	str r0, [r4]
 	ldr r0, data_0205d628 @ =0x020f8fbc
@@ -1446,7 +1446,7 @@ data_0205d634: @ 0x0205d634
 Obj094_Ctor: @ 0x0205d638
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebc0
+	bl ModelObject_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205d684 @ =0x02098f04
 	adds r0, #0xa4
@@ -1499,7 +1499,7 @@ data_0205d69c: @ 0x0205d69c
 Obj068_Ctor: @ 0x0205d6a0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebc0
+	bl ModelObject_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205d6fc @ =0x02098f04
 	adds r0, #0xa4
@@ -2231,7 +2231,7 @@ data_0205dc28: @ 0x0205dc28
 Obj0BB_Ctor: @ 0x0205dc2c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebc0
+	bl ModelObject_Ctor
 	ldr r0, data_0205dc48 @ =0x020fab4c
 	str r0, [r4]
 	ldr r0, data_0205dc4c @ =0x020fab78
@@ -2473,7 +2473,7 @@ data_0205ddf4: @ 0x0205ddf4
 Obj0A5_Ctor: @ 0x0205ddf8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebc0
+	bl ModelObject_Ctor
 	ldr r0, data_0205de0c @ =0x020f8e54
 	str r0, [r4]
 	ldr r0, data_0205de10 @ =0x020f8e80
@@ -2727,7 +2727,7 @@ data_0205dfec: @ 0x0205dfec
 func_0205dff0: @ 0x0205dff0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebc0
+	bl ModelObject_Ctor
 	ldr r0, data_0205e004 @ =0x020f8db8
 	str r0, [r4]
 	ldr r0, data_0205e008 @ =0x020f8de4
@@ -2816,7 +2816,7 @@ data_0205e094: @ 0x0205e094
 KeyPickup_Ctor: @ 0x0205e098
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebc0
+	bl ModelObject_Ctor
 	ldr r0, data_0205e0ac @ =0x0209a7e0
 	str r0, [r4]
 	ldr r0, data_0205e0b0 @ =0x0209a80c
@@ -3140,7 +3140,7 @@ data_0205e314: @ 0x0205e314
 Obj074_Ctor: @ 0x0205e318
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebc0
+	bl ModelObject_Ctor
 	ldr r0, data_0205e354 @ =0x020fafd4
 	str r0, [r4]
 	ldr r0, data_0205e358 @ =0x020fb000
@@ -3181,7 +3181,7 @@ data_0205e364: @ 0x0205e364
 Obj075_Ctor: @ 0x0205e368
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebc0
+	bl ModelObject_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205e3b4 @ =0x020fc03c
 	adds r0, #0xa4
@@ -3234,7 +3234,7 @@ data_0205e3cc: @ 0x0205e3cc
 Obj151_Ctor: @ 0x0205e3d0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebc0
+	bl ModelObject_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205e3f4 @ =0x020fc03c
 	adds r0, #0xa4
@@ -3262,7 +3262,7 @@ data_0205e400: @ 0x0205e400
 Obj0C3_Ctor: @ 0x0205e404
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebc0
+	bl ModelObject_Ctor
 	ldr r0, data_0205e418 @ =0x020f8a94
 	str r0, [r4]
 	ldr r0, data_0205e41c @ =0x020f8ac0
@@ -3665,7 +3665,7 @@ data_0205e714: @ 0x0205e714
 Obj156_Ctor: @ 0x0205e718
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebc0
+	bl ModelObject_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205e774 @ =0x02098f04
 	adds r0, #0xa4
@@ -3774,7 +3774,7 @@ data_0205e7ec: @ 0x0205e7ec
 Obj158_Ctor: @ 0x0205e7f0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebc0
+	bl ModelObject_Ctor
 	ldr r0, data_0205e828 @ =0x020f30a0
 	str r0, [r4]
 	ldr r0, data_0205e82c @ =0x020f30cc
@@ -4309,9 +4309,9 @@ func_0205eb8c: @ 0x0205eb8c
 	ldrb r1, [r0]
 	cmp r1, #0
 	bne .L0205eba6
-	bl func_0200e49c
+	bl Error_SetupDisplay
 	movs r0, #0
-	bl func_0200e47c
+	bl Error_ClearScreen
 	ldr r0, data_0205ec98 @ =0x020d3570
 	ldr r0, [r0]
 	cmp r0, #4
@@ -4332,65 +4332,65 @@ func_0205eb8c: @ 0x0205eb8c
 	ldr r3, data_0205eca0 @ =0x00007fff
 	movs r1, #0x24
 	movs r2, #0x52
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205eca4 @ =0x0209fef4
 	ldr r3, data_0205eca0 @ =0x00007fff
 	movs r1, #0x14
 	movs r2, #0x66
-	bl func_0200e428
+	bl Error_PrintAt
 	b .L0205ec60
 .L0205ebee:
 	ldr r0, data_0205eca8 @ =0x0209ff10
 	ldr r3, data_0205eca0 @ =0x00007fff
 	movs r1, #0x16
 	movs r2, #0x52
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205ecac @ =0x0209ff2c
 	ldr r3, data_0205eca0 @ =0x00007fff
 	movs r1, #0xc
 	movs r2, #0x66
-	bl func_0200e428
+	bl Error_PrintAt
 	b .L0205ec60
 .L0205ec08:
 	ldr r0, data_0205ecb0 @ =0x0209ff48
 	ldr r3, data_0205eca0 @ =0x00007fff
 	movs r1, #0x2c
 	movs r2, #0x52
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205ecb4 @ =0x0209ff5c
 	ldr r3, data_0205eca0 @ =0x00007fff
 	movs r1, #0x24
 	movs r2, #0x66
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205ecb8 @ =0x0209ff74
 	ldr r3, data_0205eca0 @ =0x00007fff
 	movs r1, #0x44
 	movs r2, #0x70
-	bl func_0200e428
+	bl Error_PrintAt
 	b .L0205ec60
 .L0205ec2e:
 	ldr r0, data_0205ecbc @ =0x0209ff84
 	ldr r3, data_0205eca0 @ =0x00007fff
 	movs r1, #0x2c
 	movs r2, #0x52
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205ecc0 @ =0x0209ff98
 	ldr r3, data_0205eca0 @ =0x00007fff
 	movs r1, #0x30
 	movs r2, #0x66
-	bl func_0200e428
+	bl Error_PrintAt
 	b .L0205ec60
 .L0205ec48:
 	ldr r0, data_0205ecc4 @ =0x0209ffac
 	ldr r3, data_0205eca0 @ =0x00007fff
 	movs r1, #0x1c
 	movs r2, #0x52
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205ecc8 @ =0x0209ffc4
 	ldr r3, data_0205eca0 @ =0x00007fff
 	movs r1, #0x30
 	movs r2, #0x66
-	bl func_0200e428
+	bl Error_PrintAt
 .L0205ec60:
 	movs r0, #0xe
 	movs r1, #1
@@ -5190,9 +5190,9 @@ data_0205f2a8: @ 0x0205f2a8
 	thumb_func_start func_0205f2ac
 func_0205f2ac: @ 0x0205f2ac
 	push {r3, lr}
-	bl func_0200e49c
+	bl Error_SetupDisplay
 	movs r0, #0
-	bl func_0200e47c
+	bl Error_ClearScreen
 	ldr r0, data_0205f3cc @ =0x020d3570
 	ldr r0, [r0]
 	cmp r0, #4
@@ -5215,105 +5215,105 @@ func_0205f2ac: @ 0x0205f2ac
 	ldr r3, data_0205f3d4 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x55
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f3d8 @ =0x0209ffec
 	ldr r3, data_0205f3d4 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x5f
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f3dc @ =0x020a0000
 	ldr r3, data_0205f3d4 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x69
-	bl func_0200e428
+	bl Error_PrintAt
 	b .L0205f3c4
 .L0205f2fe:
 	ldr r0, data_0205f3e0 @ =0x020a0014
 	ldr r3, data_0205f3d4 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x55
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f3e4 @ =0x020a0030
 	ldr r3, data_0205f3d4 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x5f
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f3e8 @ =0x020a004c
 	ldr r3, data_0205f3d4 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x69
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f3ec @ =0x020a0064
 	ldr r3, data_0205f3d4 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x73
-	bl func_0200e428
+	bl Error_PrintAt
 	b .L0205f3c4
 .L0205f330:
 	ldr r0, data_0205f3f0 @ =0x020a0074
 	ldr r3, data_0205f3d4 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x55
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f3f4 @ =0x020a0088
 	ldr r3, data_0205f3d4 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x5f
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f3f8 @ =0x020a00a0
 	ldr r3, data_0205f3d4 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x69
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f3fc @ =0x020a00b8
 	ldr r3, data_0205f3d4 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x73
-	bl func_0200e428
+	bl Error_PrintAt
 	b .L0205f3c4
 .L0205f362:
 	ldr r0, data_0205f400 @ =0x020a00d0
 	ldr r3, data_0205f3d4 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x55
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f404 @ =0x020a00e4
 	ldr r3, data_0205f3d4 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x5f
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f408 @ =0x020a00fc
 	ldr r3, data_0205f3d4 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x69
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f40c @ =0x020a0110
 	ldr r3, data_0205f3d4 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x73
-	bl func_0200e428
+	bl Error_PrintAt
 	b .L0205f3c4
 .L0205f394:
 	ldr r0, data_0205f410 @ =0x020a0128
 	ldr r3, data_0205f3d4 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x55
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f414 @ =0x020a0140
 	ldr r3, data_0205f3d4 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x5f
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f418 @ =0x020a0154
 	ldr r3, data_0205f3d4 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x69
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f41c @ =0x020a016c
 	ldr r3, data_0205f3d4 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x73
-	bl func_0200e428
+	bl Error_PrintAt
 .L0205f3c4:
 	bl func_0207bdb0
 	pop {r3, pc}
@@ -5364,10 +5364,10 @@ data_0205f41c: @ 0x0205f41c
 	thumb_func_start func_0205f420
 func_0205f420: @ 0x0205f420
 	push {r4, lr}
-	bl func_0200e49c
+	bl Error_SetupDisplay
 	blx OS_EnableInterrupts
 	movs r0, #0
-	bl func_0200e47c
+	bl Error_ClearScreen
 	ldr r0, data_0205f668 @ =0x020d3570
 	ldr r0, [r0]
 	cmp r0, #4
@@ -5388,95 +5388,95 @@ func_0205f420: @ 0x0205f420
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x4b
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f674 @ =0x020a0198
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x55
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f678 @ =0x020a01b4
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x5f
-	bl func_0200e428
+	bl Error_PrintAt
 	b .L0205f522
 .L0205f474:
 	ldr r0, data_0205f67c @ =0x020a01c0
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x4b
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f680 @ =0x020a01dc
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x55
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f684 @ =0x020a01f0
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x5f
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f688 @ =0x020a0208
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x69
-	bl func_0200e428
+	bl Error_PrintAt
 	b .L0205f522
 .L0205f4a6:
 	ldr r0, data_0205f68c @ =0x020a0214
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x4b
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f690 @ =0x020a0228
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x55
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f694 @ =0x020a023c
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x5f
-	bl func_0200e428
+	bl Error_PrintAt
 	b .L0205f522
 .L0205f4cc:
 	ldr r0, data_0205f698 @ =0x020a0250
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x4b
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f69c @ =0x020a0264
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x55
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f6a0 @ =0x020a0274
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x5f
-	bl func_0200e428
+	bl Error_PrintAt
 	b .L0205f522
 .L0205f4f2:
 	ldr r0, data_0205f6a4 @ =0x020a0288
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x4b
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f6a8 @ =0x020a029c
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x55
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f6ac @ =0x020a02b4
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x5f
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f6b0 @ =0x020a02cc
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x69
-	bl func_0200e428
+	bl Error_PrintAt
 .L0205f522:
 	movs r4, #0
 .L0205f524:
@@ -5509,75 +5509,75 @@ func_0205f420: @ 0x0205f420
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x73
-	bl func_0200e428
+	bl Error_PrintAt
 	b .L0205f5f6
 .L0205f560:
 	ldr r0, data_0205f6bc @ =0x020a02f4
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x7d
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f6c0 @ =0x020a030c
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x87
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f6c4 @ =0x020a0324
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x91
-	bl func_0200e428
+	bl Error_PrintAt
 	b .L0205f5f6
 .L0205f586:
 	ldr r0, data_0205f6c8 @ =0x020a032c
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x73
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f6cc @ =0x020a0340
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x7d
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f6d0 @ =0x020a0358
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x87
-	bl func_0200e428
+	bl Error_PrintAt
 	b .L0205f5f6
 .L0205f5ac:
 	ldr r0, data_0205f6d4 @ =0x020a0368
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x73
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f6d8 @ =0x020a0380
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x7d
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f6dc @ =0x020a0398
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x87
-	bl func_0200e428
+	bl Error_PrintAt
 	b .L0205f5f6
 .L0205f5d2:
 	ldr r0, data_0205f6e0 @ =0x020a03a4
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x7d
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f6e4 @ =0x020a03c0
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x87
-	bl func_0200e428
+	bl Error_PrintAt
 	ldr r0, data_0205f6e8 @ =0x020a03d8
 	ldr r3, data_0205f670 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x91
-	bl func_0200e428
+	bl Error_PrintAt
 .L0205f5f6:
 	cmp r4, #0xc8
 	ble .L0205f630
@@ -6021,13 +6021,13 @@ Obj0E6_Update: @ 0x0205f92c
 data_0205f958: @ 0x0205f958
 	.word 0x000002c2
 
-	thumb_func_start func_0205f95c
-func_0205f95c: @ 0x0205f95c
+	thumb_func_start Obj0E6_Draw
+Obj0E6_Draw: @ 0x0205f95c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205f960
-func_0205f960: @ 0x0205f960
+	thumb_func_start thunk_Obj0E6_Draw
+thunk_Obj0E6_Draw: @ 0x0205f960
 	push {r2}
 	ldr r2, data_0205f974 @ =0xffffffb8
 	adds r0, r2, r0
@@ -6041,7 +6041,7 @@ func_0205f960: @ 0x0205f960
 data_0205f974: @ 0x0205f974
 	.word 0xffffffb8
 data_0205f978: @ 0x0205f978
-	.word func_0205f95c
+	.word Obj0E6_Draw
 
 	thumb_func_start Obj159_Init
 Obj159_Init: @ 0x0205f97c

@@ -577,7 +577,7 @@ func_0203c8e8: @ 0x0203c8e8
 	ldr r0, data_0203ca64 @ =0x027e0bc0
 	movs r1, #0xb7
 	ldr r0, [r0]
-	bl func_0200ea3c
+	bl PlacementList_FindFirstOfType
 	adds r5, r0, #0
 	str r5, [r4, #0x24]
 .L0203c922:
@@ -3629,8 +3629,8 @@ data_0203e028: @ 0x0203e028
 data_0203e02c: @ 0x0203e02c
 	.word data_020981a0
 
-	thumb_func_start func_0203e030
-func_0203e030: @ 0x0203e030
+	thumb_func_start Obj088_Draw
+Obj088_Draw: @ 0x0203e030
 	push {r3, r4, r5, lr}
 	sub sp, #0x48
 	adds r5, r0, #0
@@ -3764,8 +3764,8 @@ data_0203e140: @ 0x0203e140
 data_0203e144: @ 0x0203e144
 	.word 0xfffff000
 
-	thumb_func_start func_0203e148
-func_0203e148: @ 0x0203e148
+	thumb_func_start thunk_Obj088_Draw
+thunk_Obj088_Draw: @ 0x0203e148
 	push {r2}
 	ldr r2, data_0203e15c @ =0xffffffb8
 	adds r0, r2, r0
@@ -3779,7 +3779,7 @@ func_0203e148: @ 0x0203e148
 data_0203e15c: @ 0x0203e15c
 	.word 0xffffffb8
 data_0203e160: @ 0x0203e160
-	.word func_0203e030
+	.word Obj088_Draw
 
 	thumb_func_start NitroStartUp
 NitroStartUp: @ 0x0203e164
@@ -5995,7 +5995,7 @@ Game_Init: @ 0x0203f078
 	blx func_02073a9c
 	blx func_02073ef0
 	blx func_02073f00
-	bl func_02017aec
+	bl VramPool_ResetAll
 	bl func_0201b26c
 	ldr r1, data_0203f338 @ =0x01fff66c
 	movs r0, #1
@@ -6726,9 +6726,9 @@ data_0203f6d0: @ 0x0203f6d0
 	thumb_func_start Error_CardRemoved
 Error_CardRemoved: @ 0x0203f6d4
 	push {r3, lr}
-	bl func_0200e4a8
+	bl Error_SetupDisplay
 	movs r0, #0
-	bl func_0200e488
+	bl Error_ClearScreen
 	ldr r0, data_0203f71c @ =0x020d0c04
 	ldr r0, [r0, #0x44]
 	cmp r0, #0
@@ -6737,22 +6737,22 @@ Error_CardRemoved: @ 0x0203f6d4
 	ldr r3, data_0203f724 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x4b
-	bl func_0200e434
+	bl Error_PrintAt
 	ldr r0, data_0203f728 @ =0x020986d4
 	ldr r3, data_0203f724 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x55
-	bl func_0200e434
+	bl Error_PrintAt
 	ldr r0, data_0203f72c @ =0x020986f0
 	ldr r3, data_0203f724 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x5f
-	bl func_0200e434
+	bl Error_PrintAt
 	ldr r0, data_0203f730 @ =0x02098708
 	ldr r3, data_0203f724 @ =0x00007fff
 	movs r1, #0xf
 	movs r2, #0x69
-	bl func_0200e434
+	bl Error_PrintAt
 .L0203f718:
 	pop {r3, pc}
 	.byte 0xc0, 0x46

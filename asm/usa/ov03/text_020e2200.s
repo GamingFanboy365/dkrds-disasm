@@ -88,7 +88,7 @@ BossScene_Ctor: @ 0x020e2204
 	movs r1, #3
 	lsls r0, r0, #6
 	str r1, [r4, r0]
-	bl func_02017aec
+	bl VramPool_ResetAll
 	movs r0, #0
 	movs r1, #7
 	bl Vram_AssignBanks
@@ -1101,7 +1101,7 @@ BossScene_Update: @ 0x020e2a50
 	adds r0, r4, #0
 	bl ov03_func_020e36e8
 .Lov03_020e2af4:
-	bl func_02055d7c
+	bl Hud_Update
 	ldr r0, [r4, #0x68]
 	ldr r0, [r0, #0x14]
 	cmp r0, #0
@@ -2336,7 +2336,7 @@ ov03_func_020e3320: @ 0x020e3320
 	adds r0, #0x74
 	adds r1, r1, r5
 	adds r2, r7, #0
-	bl func_0200ee70
+	bl ObjectManager_SpawnFromPlacement
 	ldr r1, [sp, #8]
 	adds r5, r0, #0
 	cmp r1, #0
@@ -2421,7 +2421,7 @@ ov03_func_020e34b4: @ 0x020e34b4
 	adds r4, r1, #0
 	adds r0, r5, r0
 	movs r1, #0xc1
-	bl func_0200ea3c
+	bl PlacementList_FindFirstOfType
 	cmp r0, #0
 	beq .Lov03_020e34de
 	movs r6, #0xb2
@@ -2431,7 +2431,7 @@ ov03_func_020e34b4: @ 0x020e34b4
 	cmp r1, r4
 	beq .Lov03_020e34de
 	adds r0, r5, r6
-	bl func_0200ea6c
+	bl PlacementList_FindNextOfType
 	cmp r0, #0
 	bne .Lov03_020e34ce
 .Lov03_020e34de:
@@ -2456,7 +2456,7 @@ ov03_data_020e34f8: @ 0x020e34f8
 ov03_func_020e34fc: @ 0x020e34fc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02055d28
+	bl Hud_Init
 	movs r0, #3
 	movs r1, #0
 	movs r2, #0xcd
@@ -2879,7 +2879,7 @@ ov03_func_020e36e8: @ 0x020e36e8
 	movs r0, #0xa
 	adds r1, r0, #0
 	subs r1, #0xb
-	bl func_02055ed8
+	bl Hud_Find
 	ldr r1, ov03_data_020e3948 @ =0x00000708
 	ldr r2, [r5, r1]
 	cmp r2, #0
@@ -3677,7 +3677,7 @@ BossScene_Dtor: @ 0x020e3e28
 	movs r1, #0
 	str r1, [r4, r0]
 .Lov03_020e3e68:
-	bl func_02055d58
+	bl Hud_Shutdown
 	movs r1, #0x5e
 	lsls r1, r1, #4
 	ldr r0, ov03_data_020e3f78 @ =0x027e0c48
@@ -3733,7 +3733,7 @@ BossScene_Dtor: @ 0x020e3e28
 	str r1, [r4, r0]
 .Lov03_020e3ee6:
 	bl func_02014abc
-	bl func_02017b68
+	bl VramPool_DestroyAll
 	movs r0, #0
 	bl func_0201cf48
 	ldr r2, ov03_data_020e3f8c @ =0x04000304
@@ -3844,7 +3844,7 @@ BossScene_DeletingDtor: @ 0x020e3fa0
 	movs r1, #0
 	str r1, [r4, r0]
 .Lov03_020e3fe0:
-	bl func_02055d58
+	bl Hud_Shutdown
 	movs r1, #0x5e
 	lsls r1, r1, #4
 	ldr r0, ov03_data_020e40f8 @ =0x027e0c48
@@ -3900,7 +3900,7 @@ BossScene_DeletingDtor: @ 0x020e3fa0
 	str r1, [r4, r0]
 .Lov03_020e405e:
 	bl func_02014abc
-	bl func_02017b68
+	bl VramPool_DestroyAll
 	movs r0, #0
 	bl func_0201cf48
 	ldr r2, ov03_data_020e410c @ =0x04000304
@@ -5019,7 +5019,7 @@ ov03_func_020e4850: @ 0x020e4850
 .Lov03_020e4926:
 	movs r0, #0xd
 	movs r1, #0x6e
-	bl func_02055e48
+	bl Hud_SetPosition
 	b .Lov03_020e4932
 .Lov03_020e4930:
 	movs r5, #0x64
@@ -5990,7 +5990,7 @@ ov03_func_020e501c: @ 0x020e501c
 ov03_data_020e5030: @ 0x020e5030
 	.word 0xffffffb8
 ov03_data_020e5034: @ 0x020e5034
-	.word func_0200e7a4
+	.word Object_GetBounds
 
 	thumb_func_start ov03_func_020e5038
 ov03_func_020e5038: @ 0x020e5038

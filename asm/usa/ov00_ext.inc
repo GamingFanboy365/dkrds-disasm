@@ -176,7 +176,7 @@
 	.thumb_set func_0200e6b0, 0x0200e6b1
 	.thumb_set Object_Ctor, 0x0200e6bd
 	.thumb_set Object_Dtor, 0x0200e771
-	.thumb_set func_0200e7a4, 0x0200e7a5
+	.thumb_set Object_GetBounds, 0x0200e7a5
 	.thumb_set Object_SetBounds, 0x0200e7cd
 	.thumb_set func_0200e854, 0x0200e855
 	.thumb_set func_0200e874, 0x0200e875
@@ -184,24 +184,24 @@
 	.thumb_set func_0200e970, 0x0200e971
 	.thumb_set func_0200e9b0, 0x0200e9b1
 	.thumb_set func_0200e9ec, 0x0200e9ed
-	.thumb_set func_0200ea3c, 0x0200ea3d
-	.thumb_set func_0200ea6c, 0x0200ea6d
-	.thumb_set func_0200ea8c, 0x0200ea8d
+	.thumb_set PlacementList_FindFirstOfType, 0x0200ea3d
+	.thumb_set PlacementList_FindNextOfType, 0x0200ea6d
+	.thumb_set PlacementList_GetFirst, 0x0200ea8d
 	.thumb_set func_0200ec1c, 0x0200ec1d
-	.thumb_set func_0200ec2c, 0x0200ec2d
-	.thumb_set func_0200ecb0, 0x0200ecb1
+	.thumb_set ModelObject_Draw, 0x0200ec2d
+	.thumb_set ModelObject_LoadModel, 0x0200ecb1
 	.thumb_set func_0200ed20, 0x0200ed21
 	.thumb_set ObjectManager_Dtor, 0x0200ed31
 	.thumb_set Object_NewHandle, 0x0200ed55
 	.thumb_set ObjectManager_Update, 0x0200ed69
 	.thumb_set ObjectManager_SpawnInternal, 0x0200edf5
-	.thumb_set func_0200ee70, 0x0200ee71
+	.thumb_set ObjectManager_SpawnFromPlacement, 0x0200ee71
 	.thumb_set Object_Spawn, 0x0200eeed
 	.thumb_set ObjectManager_DeleteAll, 0x0200ef59
 	.thumb_set ObjectManager_FindByHandle, 0x0200ef99
-	.thumb_set func_0200efb8, 0x0200efb9
-	.thumb_set func_0200efe4, 0x0200efe5
-	.thumb_set func_0200f4a4, 0x0200f4a5
+	.thumb_set ObjectManager_FindByType, 0x0200efb9
+	.thumb_set ObjectManager_FindNext, 0x0200efe5
+	.thumb_set Obj0DB_Draw, 0x0200f4a5
 	.thumb_set func_0200f4c8, 0x0200f4c9
 	.thumb_set func_0200f810, 0x0200f811
 	.thumb_set func_0200f8a4, 0x0200f8a5
@@ -291,8 +291,8 @@
 	.thumb_set func_02017394, 0x02017395
 	.thumb_set func_02017560, 0x02017561
 	.thumb_set func_020176cc, 0x020176cd
-	.thumb_set func_02017aec, 0x02017aed
-	.thumb_set func_02017b68, 0x02017b69
+	.thumb_set VramPool_ResetAll, 0x02017aed
+	.thumb_set VramPool_DestroyAll, 0x02017b69
 	.thumb_set Vram_AssignBanks, 0x02017b91
 	.thumb_set VramPool_Init, 0x02017c31
 	.thumb_set func_02017c74, 0x02017c75
@@ -376,8 +376,8 @@
 	.thumb_set func_0201ef10, 0x0201ef11
 	.thumb_set func_0201f034, 0x0201f035
 	.thumb_set func_0201f058, 0x0201f059
-	.thumb_set func_0201f888, 0x0201f889
-	.thumb_set func_0201f8b0, 0x0201f8b1
+	.thumb_set ScratchStack_Alloc, 0x0201f889
+	.thumb_set ScratchStack_Free, 0x0201f8b1
 	.thumb_set Heap_Alloc, 0x0201f95d
 	.thumb_set Heap_Free, 0x0201fad9
 	.thumb_set func_0201faf4, 0x0201faf5
@@ -421,7 +421,7 @@
 	.thumb_set func_020297c8, 0x020297c9
 	.thumb_set func_02029c50, 0x02029c51
 	.thumb_set func_02029d38, 0x02029d39
-	.thumb_set func_02029d9c, 0x02029d9d
+	.thumb_set Obj0F7_Draw, 0x02029d9d
 	.thumb_set func_0202a0a8, 0x0202a0a9
 	.thumb_set func_0202a1bc, 0x0202a1bd
 	.thumb_set func_0202a1c4, 0x0202a1c5
@@ -438,7 +438,7 @@
 	.thumb_set func_0202cab4, 0x0202cab5
 	.thumb_set func_0202cb34, 0x0202cb35
 	.thumb_set func_0202cb84, 0x0202cb85
-	.thumb_set func_0202cbb4, 0x0202cbb5
+	.thumb_set Obj0F8_Draw, 0x0202cbb5
 	.thumb_set func_0202cce0, 0x0202cce1
 	.thumb_set func_0202ccec, 0x0202cced
 	.thumb_set func_0202cd4c, 0x0202cd4d
@@ -465,7 +465,7 @@
 	.thumb_set func_0202e230, 0x0202e231
 	.thumb_set Obj08B_Init, 0x0202e275
 	.thumb_set func_0202e544, 0x0202e545
-	.thumb_set func_0202e574, 0x0202e575
+	.thumb_set Obj08B_Draw, 0x0202e575
 	.thumb_set func_0202e90c, 0x0202e90d
 	.thumb_set func_0202e9b0, 0x0202e9b1
 	.thumb_set func_0202eacc, 0x0202eacd
@@ -486,7 +486,7 @@
 	.thumb_set func_02030974, 0x02030975
 	.thumb_set func_02030a8c, 0x02030a8d
 	.thumb_set func_02030ab0, 0x02030ab1
-	.thumb_set func_02030ad0, 0x02030ad1
+	.thumb_set Obj0F9_Draw, 0x02030ad1
 	.thumb_set func_02030c44, 0x02030c45
 	.thumb_set func_02030c4c, 0x02030c4d
 	.thumb_set func_02030c78, 0x02030c79
@@ -720,23 +720,23 @@
 	.thumb_set func_02055114, 0x02055115
 	.thumb_set func_020552ec, 0x020552ed
 	.thumb_set func_020554d8, 0x020554d9
-	.thumb_set func_020554f4, 0x020554f5
+	.thumb_set HudElement_SetPosition, 0x020554f5
 	.thumb_set func_02055530, 0x02055531
 	.thumb_set func_0205554c, 0x0205554d
 	.thumb_set func_02055570, 0x02055571
 	.thumb_set func_02055cf0, 0x02055cf1
-	.thumb_set func_02055d14, 0x02055d15
-	.thumb_set func_02055d28, 0x02055d29
-	.thumb_set func_02055d58, 0x02055d59
-	.thumb_set func_02055d7c, 0x02055d7d
-	.thumb_set func_02055d8c, 0x02055d8d
+	.thumb_set Hud_Exists, 0x02055d15
+	.thumb_set Hud_Init, 0x02055d29
+	.thumb_set Hud_Shutdown, 0x02055d59
+	.thumb_set Hud_Update, 0x02055d7d
+	.thumb_set Hud_Get, 0x02055d8d
 	.thumb_set Hud_Send, 0x02055d99
 	.thumb_set Hud_SendEx, 0x02055db9
 	.thumb_set Hud_Create, 0x02055ddd
 	.thumb_set Hud_CreateEx, 0x02055e11
 	.thumb_set func_02055e68, 0x02055e69
 	.thumb_set func_02055ea4, 0x02055ea5
-	.thumb_set func_02055ed8, 0x02055ed9
+	.thumb_set Hud_Find, 0x02055ed9
 	.thumb_set func_02056994, 0x02056995
 	.thumb_set func_020569f8, 0x020569f9
 	.thumb_set func_020574d0, 0x020574d1

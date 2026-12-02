@@ -1303,7 +1303,7 @@ func_02059250: @ 0x02059250
 .L02059288:
 	ldr r0, [sp, #0x14]
 	movs r1, #0x6b
-	bl func_0200ea3c
+	bl PlacementList_FindFirstOfType
 	movs r1, #0x42
 	ldr r2, [r0, #8]
 	lsls r1, r1, #2
@@ -1327,7 +1327,7 @@ func_02059250: @ 0x02059250
 	subs r0, r1, #4
 	str r2, [r4, r0]
 	ldr r0, [sp, #0x14]
-	bl func_0200ea6c
+	bl PlacementList_FindNextOfType
 	movs r1, #0x12
 	ldr r2, [r0, #8]
 	lsls r1, r1, #4
@@ -7007,7 +7007,7 @@ data_0205bec0: @ 0x0205bec0
 func_0205bec4: @ 0x0205bec4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebcc
+	bl ModelObject_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205bf30 @ =0x02097528
 	adds r0, #0xa4
@@ -7219,7 +7219,7 @@ data_0205c050: @ 0x0205c050
 Obj093_Ctor: @ 0x0205c054
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebcc
+	bl ModelObject_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205c0b0 @ =0x02097528
 	adds r0, #0xa4
@@ -7566,7 +7566,7 @@ data_0205c2f8: @ 0x0205c2f8
 func_0205c2fc: @ 0x0205c2fc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebcc
+	bl ModelObject_Ctor
 	ldr r0, data_0205c338 @ =0x020f64d0
 	str r0, [r4]
 	ldr r0, data_0205c33c @ =0x020f64fc
@@ -7607,7 +7607,7 @@ data_0205c348: @ 0x0205c348
 Obj094_Ctor: @ 0x0205c34c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebcc
+	bl ModelObject_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205c398 @ =0x02097528
 	adds r0, #0xa4
@@ -7660,7 +7660,7 @@ data_0205c3b0: @ 0x0205c3b0
 Obj068_Ctor: @ 0x0205c3b4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebcc
+	bl ModelObject_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205c410 @ =0x02097528
 	adds r0, #0xa4

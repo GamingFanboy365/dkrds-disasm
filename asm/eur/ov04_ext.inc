@@ -35,12 +35,12 @@
 	.thumb_set func_0200e848, 0x0200e849
 	.thumb_set func_0200e868, 0x0200e869
 	.thumb_set PlacementList_Init, 0x0200e895
-	.thumb_set func_0200ea30, 0x0200ea31
-	.thumb_set func_0200ea60, 0x0200ea61
+	.thumb_set PlacementList_FindFirstOfType, 0x0200ea31
+	.thumb_set PlacementList_FindNextOfType, 0x0200ea61
 	.thumb_set func_0200ed14, 0x0200ed15
 	.thumb_set ObjectManager_Dtor, 0x0200ed25
 	.thumb_set ObjectManager_Update, 0x0200ed5d
-	.thumb_set func_0200ee64, 0x0200ee65
+	.thumb_set ObjectManager_SpawnFromPlacement, 0x0200ee65
 	.thumb_set Object_Spawn, 0x0200eee1
 	.thumb_set ObjectManager_DeleteAll, 0x0200ef4d
 	.set Math_Clamp, 0x0200feb8
@@ -75,8 +75,8 @@
 	.thumb_set Touch_Init, 0x02017479
 	.thumb_set Touch_Update, 0x020174dd
 	.thumb_set Touch_JustTouched, 0x020175c1
-	.thumb_set func_02017df8, 0x02017df9
-	.thumb_set func_02017e74, 0x02017e75
+	.thumb_set VramPool_ResetAll, 0x02017df9
+	.thumb_set VramPool_DestroyAll, 0x02017e75
 	.thumb_set Vram_AssignBanks, 0x02017e9d
 	.thumb_set VramPool_Init, 0x02017f3d
 	.thumb_set func_02017f80, 0x02017f81
@@ -110,8 +110,8 @@
 	.thumb_set func_0201f23c, 0x0201f23d
 	.thumb_set func_0201f360, 0x0201f361
 	.thumb_set func_0201f384, 0x0201f385
-	.thumb_set func_0201fbb4, 0x0201fbb5
-	.thumb_set func_0201fbdc, 0x0201fbdd
+	.thumb_set ScratchStack_Alloc, 0x0201fbb5
+	.thumb_set ScratchStack_Free, 0x0201fbdd
 	.thumb_set func_0202002c, 0x0202002d
 	.thumb_set operator_new, 0x02020101
 	.thumb_set operator_delete, 0x02020151

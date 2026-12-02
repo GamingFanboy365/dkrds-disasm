@@ -1156,8 +1156,8 @@ Obj02B_Update: @ 0x020289a4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020289d8
-func_020289d8: @ 0x020289d8
+	thumb_func_start Obj02B_Draw
+Obj02B_Draw: @ 0x020289d8
 	push {r3, lr}
 	sub sp, #8
 	movs r2, #0x55
@@ -1221,8 +1221,8 @@ data_02028a4c: @ 0x02028a4c
 data_02028a50: @ 0x02028a50
 	.word data_020985f4
 
-	thumb_func_start func_02028a54
-func_02028a54: @ 0x02028a54
+	thumb_func_start thunk_Obj02B_Draw
+thunk_Obj02B_Draw: @ 0x02028a54
 	push {r2}
 	ldr r2, data_02028a68 @ =0xffffffb8
 	adds r0, r2, r0
@@ -1236,7 +1236,7 @@ func_02028a54: @ 0x02028a54
 data_02028a68: @ 0x02028a68
 	.word 0xffffffb8
 data_02028a6c: @ 0x02028a6c
-	.word func_020289d8
+	.word Obj02B_Draw
 
 	thumb_func_start func_02028a70
 func_02028a70: @ 0x02028a70
@@ -4148,8 +4148,8 @@ data_0202a0c0: @ 0x0202a0c0
 data_0202a0c4: @ 0x0202a0c4
 	.word 0x000008d4
 
-	thumb_func_start func_0202a0c8
-func_0202a0c8: @ 0x0202a0c8
+	thumb_func_start Obj0F7_Draw
+Obj0F7_Draw: @ 0x0202a0c8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	movs r2, #0x72
@@ -5025,8 +5025,8 @@ func_0202a72c: @ 0x0202a72c
 data_0202a730: @ 0x0202a730
 	.word 0x00000666
 
-	thumb_func_start func_0202a734
-func_0202a734: @ 0x0202a734
+	thumb_func_start thunk_Obj0F7_Draw
+thunk_Obj0F7_Draw: @ 0x0202a734
 	push {r2}
 	ldr r2, data_0202a748 @ =0xffffffb8
 	adds r0, r2, r0
@@ -5040,7 +5040,7 @@ func_0202a734: @ 0x0202a734
 data_0202a748: @ 0x0202a748
 	.word 0xffffffb8
 data_0202a74c: @ 0x0202a74c
-	.word func_0202a0c8
+	.word Obj0F7_Draw
 
 	thumb_func_start func_0202a750
 func_0202a750: @ 0x0202a750
@@ -7135,7 +7135,7 @@ func_0202b728: @ 0x0202b728
 .L0202b784:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0200eca4
+	bl ModelObject_LoadModel
 	adds r0, r5, #0
 	movs r3, #3
 	movs r1, #0x14
@@ -7423,7 +7423,7 @@ func_0202b97c: @ 0x0202b97c
 	cmp r2, #0
 	bne .L0202b9a4
 .L0202b9a0:
-	bl func_0200ec20
+	bl ModelObject_Draw
 .L0202b9a4:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -8141,7 +8141,7 @@ data_0202befc: @ 0x0202befc
 func_0202bf00: @ 0x0202bf00
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200ebc0
+	bl ModelObject_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0202bf70 @ =0x02098f04
 	adds r0, #0xa4

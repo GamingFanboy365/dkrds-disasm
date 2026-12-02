@@ -3589,7 +3589,7 @@ ov02_func_020f0010: @ 0x020f0010
 	ldr r0, ov02_data_020f0028 @ =0x027e0bb4
 	ldr r1, [r1, #0x30]
 	ldr r0, [r0]
-	bl func_0200efb8
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .Lov02_020f0026
 	bl func_02046844
@@ -3729,7 +3729,7 @@ ov02_func_020f0124: @ 0x020f0124
 	ldr r0, ov02_data_020f0144 @ =0x027e0bb4
 	ldr r1, [r4, #0x30]
 	ldr r0, [r0]
-	bl func_0200efb8
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .Lov02_020f0142
 	beq .Lov02_020f013c
@@ -4136,7 +4136,7 @@ ov02_func_020f0284: @ 0x020f0284
 	ldr r1, [r5, #4]
 	ldr r0, [r0]
 	ldr r1, [r1, #0x30]
-	bl func_0200efb8
+	bl ObjectManager_FindByType
 	cmp r0, #0
 	bne .Lov02_020f048e
 	ldr r0, ov02_data_020f04f4 @ =0x027e0b74
@@ -5586,8 +5586,8 @@ ov02_func_020f0f4c: @ 0x020f0f4c
 	adds r6, r0, #0
 	adds r5, r1, #0
 	adds r4, r2, #0
-	bl func_02017b68
-	bl func_02017aec
+	bl VramPool_DestroyAll
+	bl VramPool_ResetAll
 	adds r6, #0x91
 	strb r4, [r6]
 	cmp r4, #0

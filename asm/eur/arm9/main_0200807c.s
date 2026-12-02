@@ -1951,7 +1951,7 @@ func_02008ec8: @ 0x02008ec8
 	movs r1, #0x24
 	str r0, [r5]
 	adds r0, r6, #0
-	bl func_0200ea30
+	bl PlacementList_FindFirstOfType
 	cmp r0, #0
 	beq .L02008ef4
 .L02008ee4:
@@ -1959,7 +1959,7 @@ func_02008ec8: @ 0x02008ec8
 	cmp r1, r4
 	beq .L02008ef4
 	adds r0, r6, #0
-	bl func_0200ea60
+	bl PlacementList_FindNextOfType
 	cmp r0, #0
 	bne .L02008ee4
 .L02008ef4:
@@ -2013,7 +2013,7 @@ func_02008f30: @ 0x02008f30
 	movs r1, #0x24
 	str r0, [r6]
 	adds r0, r4, #0
-	bl func_0200ea30
+	bl PlacementList_FindFirstOfType
 	cmp r0, #0
 	beq .L02008f5e
 .L02008f4e:
@@ -2021,7 +2021,7 @@ func_02008f30: @ 0x02008f30
 	cmp r1, r5
 	beq .L02008f5e
 	adds r0, r4, #0
-	bl func_0200ea60
+	bl PlacementList_FindNextOfType
 	cmp r0, #0
 	bne .L02008f4e
 .L02008f5e:
@@ -3028,7 +3028,7 @@ func_020095e4: @ 0x020095e4
 	lsls r0, r0, #0xc
 	movs r1, #0x20
 	movs r2, #0x24
-	bl func_0201fc98
+	bl Heap_AllocAligned
 	ldr r1, data_02009654 @ =0x020a0ff4
 	str r0, [r1]
 	pop {r3, pc}
@@ -3667,7 +3667,7 @@ func_02009acc: @ 0x02009acc
 	lsls r0, r0, #8
 	movs r1, #0x20
 	movs r2, #0x24
-	bl func_0201fc98
+	bl Heap_AllocAligned
 	adds r4, r0, #0
 	bl func_0205fb94
 	ldr r1, data_02009af0 @ =0x020a3900
@@ -6698,7 +6698,7 @@ func_0200b078: @ 0x0200b078
 	ldr r0, data_0200b09c @ =0x0000c144
 	movs r1, #0x20
 	movs r2, #0x26
-	bl func_0201fc98
+	bl Heap_AllocAligned
 	ldr r1, data_0200b0a0 @ =0x020a398c
 	str r0, [r1, #4]
 	ldr r0, data_0200b0a4 @ =0x02094eac

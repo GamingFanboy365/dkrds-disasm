@@ -2453,13 +2453,13 @@ func_02021384: @ 0x02021384
 	ldrsh r0, [r0, r1]
 	str r2, [sp, #4]
 	lsls r0, r0, #2
-	bl func_0201f888
+	bl ScratchStack_Alloc
 	str r0, [sp, #0x28]
 	ldr r0, [sp]
 	movs r1, #8
 	ldrsh r0, [r0, r1]
 	lsls r0, r0, #2
-	bl func_0201f888
+	bl ScratchStack_Alloc
 	str r0, [sp, #0x24]
 	ldr r0, [sp]
 	adds r1, r7, #0
@@ -2689,9 +2689,9 @@ func_02021384: @ 0x02021384
 	b .L020213d6
 .L02021554:
 	ldr r0, [sp, #0x24]
-	bl func_0201f8b0
+	bl ScratchStack_Free
 	ldr r0, [sp, #0x28]
-	bl func_0201f8b0
+	bl ScratchStack_Free
 	cmp r6, #0
 	bne .L0202156a
 	add sp, #0x2c
@@ -2732,7 +2732,7 @@ func_02021594: @ 0x02021594
 	movs r1, #4
 	movs r2, #0x2b
 	lsls r0, r0, #2
-	bl func_0201f96c
+	bl Heap_AllocAligned
 	str r0, [r5, #0x18]
 	ldrh r0, [r4, #0x18]
 	strh r0, [r5, #0x1c]
@@ -3036,8 +3036,8 @@ data_020217d8: @ 0x020217d8
 data_020217dc: @ 0x020217dc
 	.word data_020960e8
 
-	thumb_func_start func_020217e0
-func_020217e0: @ 0x020217e0
+	thumb_func_start Obj0A6_Draw
+Obj0A6_Draw: @ 0x020217e0
 	push {r4, r5, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1fc
@@ -3116,8 +3116,8 @@ func_020217e0: @ 0x020217e0
 data_02021888: @ 0x02021888
 	.word 0x027e0bec
 
-	thumb_func_start func_0202188c
-func_0202188c: @ 0x0202188c
+	thumb_func_start thunk_Obj0A6_Draw
+thunk_Obj0A6_Draw: @ 0x0202188c
 	push {r2}
 	ldr r2, data_020218a0 @ =0xffffffb8
 	adds r0, r2, r0
@@ -3131,7 +3131,7 @@ func_0202188c: @ 0x0202188c
 data_020218a0: @ 0x020218a0
 	.word 0xffffffb8
 data_020218a4: @ 0x020218a4
-	.word func_020217e0
+	.word Obj0A6_Draw
 
 	thumb_func_start func_020218a8
 func_020218a8: @ 0x020218a8
@@ -3268,7 +3268,7 @@ func_020218a8: @ 0x020218a8
 .L020219a0:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl func_0200ecb0
+	bl ModelObject_LoadModel
 	adds r0, r4, #0
 	movs r3, #3
 	movs r1, #0x14
@@ -4326,8 +4326,8 @@ data_02022184: @ 0x02022184
 data_02022188: @ 0x02022188
 	.word data_020961bc
 
-	thumb_func_start func_0202218c
-func_0202218c: @ 0x0202218c
+	thumb_func_start Obj117_Draw
+Obj117_Draw: @ 0x0202218c
 	push {r4, r5, lr}
 	sub sp, #0x6c
 	adds r5, r0, #0
@@ -4424,8 +4424,8 @@ func_0202218c: @ 0x0202218c
 	add sp, #0x6c
 	pop {r4, r5, pc}
 
-	thumb_func_start func_02022250
-func_02022250: @ 0x02022250
+	thumb_func_start thunk_Obj117_Draw
+thunk_Obj117_Draw: @ 0x02022250
 	push {r2}
 	ldr r2, data_02022264 @ =0xffffffb8
 	adds r0, r2, r0
@@ -4439,7 +4439,7 @@ func_02022250: @ 0x02022250
 data_02022264: @ 0x02022264
 	.word 0xffffffb8
 data_02022268: @ 0x02022268
-	.word func_0202218c
+	.word Obj117_Draw
 
 	thumb_func_start Obj114_Init
 Obj114_Init: @ 0x0202226c
@@ -5846,8 +5846,8 @@ data_02022d50: @ 0x02022d50
 data_02022d54: @ 0x02022d54
 	.word data_020963ac
 
-	thumb_func_start func_02022d58
-func_02022d58: @ 0x02022d58
+	thumb_func_start Obj11A_Draw
+Obj11A_Draw: @ 0x02022d58
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x44
 	adds r5, r0, #0
@@ -5987,8 +5987,8 @@ func_02022e30: @ 0x02022e30
 data_02022e74: @ 0x02022e74
 	.word 0x0000119a
 
-	thumb_func_start func_02022e78
-func_02022e78: @ 0x02022e78
+	thumb_func_start thunk_Obj11A_Draw
+thunk_Obj11A_Draw: @ 0x02022e78
 	push {r2}
 	ldr r2, data_02022e8c @ =0xffffffb8
 	adds r0, r2, r0
@@ -6002,7 +6002,7 @@ func_02022e78: @ 0x02022e78
 data_02022e8c: @ 0x02022e8c
 	.word 0xffffffb8
 data_02022e90: @ 0x02022e90
-	.word func_02022d58
+	.word Obj11A_Draw
 
 	thumb_func_start Obj0B8_Init
 Obj0B8_Init: @ 0x02022e94
@@ -7934,12 +7934,12 @@ Obj002_Update: @ 0x02023d74
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02023d94
-func_02023d94: @ 0x02023d94
+	thumb_func_start Obj002_Draw
+Obj002_Draw: @ 0x02023d94
 	ldr r3, data_02023d98 @ =0x0200f4a5
 	bx r3
 data_02023d98: @ 0x02023d98
-	.word func_0200f4a4
+	.word Obj0DB_Draw
 
 	thumb_func_start Obj002_Dtor
 Obj002_Dtor: @ 0x02023d9c
@@ -7988,8 +7988,8 @@ data_02023df4: @ 0x02023df4
 data_02023df8: @ 0x02023df8
 	.word data_02096504
 
-	thumb_func_start func_02023dfc
-func_02023dfc: @ 0x02023dfc
+	thumb_func_start thunk_Obj002_Draw
+thunk_Obj002_Draw: @ 0x02023dfc
 	push {r2}
 	ldr r2, data_02023e10 @ =0xffffffb8
 	adds r0, r2, r0
@@ -8003,7 +8003,7 @@ func_02023dfc: @ 0x02023dfc
 data_02023e10: @ 0x02023e10
 	.word 0xffffffb8
 data_02023e14: @ 0x02023e14
-	.word func_02023d94
+	.word Obj002_Draw
 
 	thumb_func_start Obj044_Ctor
 Obj044_Ctor: @ 0x02023e18
