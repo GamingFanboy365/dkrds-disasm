@@ -1,0 +1,540 @@
+#!/usr/bin/env python3
+"""Asset extractor: unpack your own Diddy Kong Racing DS ROM into usable files.
+
+usage: tools/extract_assets.py <ver> [out_dir] [--only kinds]
+
+Needs `make extract` first (reads build/<ver>/extract/). Writes to
+`out_dir` (default `build/<ver>/assets/`):
+
+  raw/<id>_<kind>.bin        every assets.bin entry, decompressed
+  index.csv                  id, type, kind, stored/unpacked size, manifests
+  textures/<id>_<n>.png      textures of texture bundles, models and worlds
+  models/<id>.gltf           models (type 0x18/0x63): textures, the game's baked
+                             vertex colours, skinned models posed with frame 0
+                             of one of their animation clips; also .obj/.mtl
+  previews/<id>_front.png    model seen from the front (512x512)
+  previews/<id>_views.png    front, three-quarter, side, back, from above
+  worlds/<id>.gltf           level geometry (type 0x9A) with vertex colours;
+                             also .obj/.mtl, one group per segment
+  text/<lang>.txt / .json    the language tables (0x030A-0x030F)
+  placements/<id>.json       object placement lists (type, flags, position)
+  palettes/<id>.png          palettes as colour swatches
+  tiles/<id>.png             8bpp tile sets (grey ramp: palettes are chosen
+                             at run time)
+  sound/<bank>/<n>.wav       every sample of every wave archive
+  sound/seq/<name>.sseq      music sequences (raw NitroSDK SSEQ)
+  files/                     the loose game files (2264/2265 as a PNG icon)
+
+Formats are described in docs/formats.md. Nothing extracted here is
+meant to be committed; it comes from your ROM.
+"""
+import csv
+import json
+import os
+import struct
+import sys
+import math
+import wave
+
+sys.path.insert(0, os.path.dirname(__file__))
+import assets as A  # noqa: E402
+import modelview as MV  # noqa: E402
+
+try:
+    from PIL import Image
+except ImportError:  # pragma: no cover
+    sys.exit("needs Pillow (pip install pillow)")
+
+LANGS = {0x30A: "english", 0x30B: "french", 0x30C: "german", 0x30D: "italian",
+         0x30E: "spanish", 0x30F: "japanese"}
+
+
+# --- colours / textures -----------------------------------------------------
+
+def bgr555(c):
+    return ((c & 31) * 255 // 31, ((c >> 5) & 31) * 255 // 31, ((c >> 10) & 31) * 255 // 31)
+
+
+def palette_rgb(data):
+    return [bgr555(c) for c in struct.unpack_from(f"<{len(data) // 2}H", data)]
+
+
+def decode_texture(t, pal):
+    """DS texture formats 1-4, 6, 7 -> RGBA Image (None if not decodable)."""
+    w, h, fmt, d = t["width"], t["height"], t["format"], t["data"]
+    if not w or not h or not d:
+        return None
+    px = []
+    if fmt == 7:
+        for c in struct.unpack_from(f"<{w * h}H", d):
+            px.append(bgr555(c) + (255 if c & 0x8000 else 0,))
+        img = Image.new("RGBA", (w, h))
+        img.putdata(px)
+        return img
+    if pal is None:
+        return None
+    key = pal[0] == (255, 0, 255) or pal[0] == (0, 0, 0)  # colour 0 as transparent key
+    if fmt in (2, 3, 4):
+        bpp = {2: 2, 3: 4, 4: 8}[fmt]
+        mask = (1 << bpp) - 1
+        for i in range(w * h):
+            bit = i * bpp
+            v = (d[bit >> 3] >> (bit & 7)) & mask
+            c = pal[v] if v < len(pal) else (255, 0, 255)
+            px.append(c + (0 if (v == 0 and key) else 255,))
+    elif fmt == 1:  # A3I5
+        for v in d[:w * h]:
+            c = pal[v & 31] if (v & 31) < len(pal) else (255, 0, 255)
+            px.append(c + ((v >> 5) * 255 // 7,))
+    elif fmt == 6:  # A5I3
+        for v in d[:w * h]:
+            c = pal[v & 7] if (v & 7) < len(pal) else (255, 0, 255)
+            px.append(c + ((v >> 3) * 255 // 31,))
+    else:
+        return None
+    img = Image.new("RGBA", (w, h))
+    img.putdata(px[:w * h])
+    return img
+
+
+class TexStore:
+    """Writes each distinct texture once; palettes looked up by hash."""
+
+    def __init__(self, out):
+        self.out = out
+        self.pals = {}
+        self.done = {}
+        os.makedirs(out, exist_ok=True)
+
+    def add_palettes(self, pals):
+        for p in pals:
+            self.pals.setdefault(p["hash"], palette_rgb(p["data"]))
+
+    def write(self, aid, n, t, local_pals):
+        key = (t["hash"], t["palette"])
+        if key in self.done:
+            return self.done[key]
+        pal = None
+        for p in local_pals:
+            if p["hash"] == t["palette"]:
+                pal = palette_rgb(p["data"])
+        if pal is None:
+            pal = self.pals.get(t["palette"])
+        img = decode_texture(t, pal)
+        name = None
+        if img is not None:
+            name = f"{aid:04x}_{n}_{t['hash']:08x}.png"
+            img.save(os.path.join(self.out, name))
+        self.done[key] = name
+        return name
+
+
+# --- 3D -----------------------------------------------------------------------
+
+def write_mtl(path, texnames, rel):
+    with open(path, "w") as f:
+        for i, n in enumerate(texnames):
+            f.write(f"newmtl tex{i}\n")
+            if n:
+                f.write(f"map_Kd {rel}/{n}\n")
+        f.write("newmtl untextured\nKd 1 1 1\n")
+
+
+def export_model(aid, m, store, out, mats=None):
+    names = [store.write(aid, i, t, m["palettes"]) for i, t in enumerate(m["textures"])]
+    base = os.path.join(out, f"{aid:04x}")
+    write_mtl(base + ".mtl", names, "../textures")
+    sizes = [(t["width"] or 1, t["height"] or 1) for t in m["textures"]]
+    with open(base + ".obj", "w") as f:
+        f.write(f"# Diddy Kong Racing DS model 0x{aid:04X} ({m['nodes']} skeleton nodes)\n")
+        f.write(f"mtllib {aid:04x}.mtl\n")
+        vbase = 1
+        vtn = 1
+        for k, mesh in enumerate(m["meshes"]):
+            f.write(f"o mesh{k}\n")
+            for v in mesh["vertices"]:
+                v = A.skin_vertex(v, mats) if (mats and len(v) > 3) else v
+                f.write(f"v {v[0] / 4096:.5f} {v[1] / 4096:.5f} {v[2] / 4096:.5f}\n")
+            cur = None
+            for tex, idx, _col, uv in mesh["faces"]:
+                mat = f"tex{tex}" if tex is not None and tex < len(names) else "untextured"
+                if mat != cur:
+                    f.write(f"usemtl {mat}\n")
+                    cur = mat
+                for u, v in uv:
+                    f.write(f"vt {u / 4096:.5f} {1 - v / 4096:.5f}\n")
+                a, b, c = (vbase + i for i in idx)
+                f.write(f"f {a}/{vtn} {b}/{vtn + 1} {c}/{vtn + 2}\n")
+                vtn += 3
+            vbase += len(mesh["vertices"])
+
+
+def export_world(aid, w, store, out):
+    names = [store.write(aid, i, t, w["palettes"]) for i, t in enumerate(w["textures"])]
+    sizes = [(t["width"] or 1, t["height"] or 1) for t in w["textures"]]
+    base = os.path.join(out, f"{aid:04x}")
+    write_mtl(base + ".mtl", names, "../textures")
+    with open(base + ".obj", "w") as f:
+        f.write(f"# Diddy Kong Racing DS level geometry 0x{aid:04X}, {len(w['segments'])} segments\n")
+        f.write(f"mtllib {aid:04x}.mtl\n")
+        vbase = 1
+        vtbase = 1
+        for k, s in enumerate(w["segments"]):
+            f.write(f"g segment{k}\n")
+            for v in s["vertices"]:
+                f.write(f"v {v[0] / 4096:.5f} {v[1] / 4096:.5f} {v[2] / 4096:.5f}\n")
+            # UVs are in texels x 16 (the hardware's 12.4 format); scale per face texture
+            cur = None
+            for fc in s["faces"]:
+                tex = fc["texture"]
+                tw, th = sizes[tex] if tex is not None and tex < len(sizes) else (1, 1)
+                mat = f"tex{tex}" if tex is not None and tex < len(names) else "untextured"
+                if mat != cur:
+                    f.write(f"usemtl {mat}\n")
+                    cur = mat
+                vt = []
+                for i in fc["uv"]:
+                    u, v = s["uvs"][i] if i < len(s["uvs"]) else (0, 0)
+                    f.write(f"vt {u / (16 * tw):.5f} {1 - v / (16 * th):.5f}\n")
+                    vt.append(vtbase)
+                    vtbase += 1
+                a, b, c = (vbase + i for i in fc["v"])
+                f.write(f"f {a}/{vt[0]} {b}/{vt[1]} {c}/{vt[2]}\n")
+            vbase += len(s["vertices"])
+
+
+# --- sound ----------------------------------------------------------------
+
+IMA_STEP = [7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45,
+            50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209, 230,
+            253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963,
+            1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327,
+            3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487,
+            12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767]
+IMA_IDX = [-1, -1, -1, -1, 2, 4, 6, 8]
+
+
+def ima_decode(d):
+    s, idx = struct.unpack_from("<hB", d, 0)
+    out = []
+    for byte in d[4:]:
+        for nib in (byte & 15, byte >> 4):
+            step = IMA_STEP[idx]
+            diff = step >> 3
+            if nib & 1:
+                diff += step >> 2
+            if nib & 2:
+                diff += step >> 1
+            if nib & 4:
+                diff += step
+            s = max(-32768, min(32767, s - diff if nib & 8 else s + diff))
+            idx = max(0, min(88, idx + IMA_IDX[nib & 7]))
+            out.append(s)
+    return out
+
+
+def export_sound(ver, out):
+    sys.path.insert(0, os.path.dirname(__file__))
+    import sdat as S
+    s = S.Sdat(f"build/{ver}/extract/files/game/sound_data.sdat")
+    n_wav = 0
+    for wi, wname in enumerate(s.names["wavearc"]):
+        fid = struct.unpack_from("<H", s.d, s.info_recs["wavearc"][wi])[0]
+        off, size = s.files[fid]
+        b = s.d[off:off + size]
+        cnt = struct.unpack_from("<I", b, 0x38)[0]
+        offs = struct.unpack_from(f"<{cnt}I", b, 0x3C)
+        d = os.path.join(out, wname or f"wavearc{wi}")
+        os.makedirs(d, exist_ok=True)
+        for i, o in enumerate(offs):
+            end = offs[i + 1] if i + 1 < cnt else len(b)
+            typ, loop, rate, _time, _ls, _ll = struct.unpack_from("<BBHHHI", b, o)
+            data = b[o + 12:end]
+            if typ == 0:
+                pcm = [((x ^ 0x80) - 128) * 256 for x in data]
+            elif typ == 1:
+                pcm = list(struct.unpack_from(f"<{len(data) // 2}h", data))
+            elif typ == 2:
+                pcm = ima_decode(data)
+            else:
+                continue
+            with wave.open(os.path.join(d, f"{i:03d}.wav"), "wb") as wv:
+                wv.setnchannels(1)
+                wv.setsampwidth(2)
+                wv.setframerate(rate)
+                wv.writeframes(struct.pack(f"<{len(pcm)}h", *pcm))
+            n_wav += 1
+    sd = os.path.join(out, "seq")
+    os.makedirs(sd, exist_ok=True)
+    for i, nm in enumerate(s.names["seq"]):
+        info = s.seq(i)
+        off, size = s.files[info["file"]]
+        open(os.path.join(sd, f"{nm or i}.sseq"), "wb").write(s.d[off:off + size])
+    return n_wav, len(s.names["seq"])
+
+
+
+# --- posing, previews and glTF ----------------------------------------------
+
+def model_textures(m, store):
+    out = []
+    for t in m["textures"]:
+        pal = None
+        for p in m["palettes"]:
+            if p["hash"] == t["palette"]:
+                pal = palette_rgb(p["data"])
+        if pal is None:
+            pal = store.pals.get(t["palette"])
+        out.append(decode_texture(t, pal))
+    return out
+
+
+def model_tris(m, texs, mats=None):
+    """Triangles for modelview/glTF: posed positions (/4096), UVs, colours."""
+    out = []
+    for mesh in m["meshes"]:
+        P = [(A.skin_vertex(v, mats) if (mats and len(v) > 3) else v[:3]) for v in mesh["vertices"]]
+        for tex, idx, col, uv in mesh["faces"]:
+            T = texs[tex] if tex is not None and tex < len(texs) else None
+            out.append((tuple(tuple(c / 4096 for c in P[i]) for i in idx),
+                        tuple((x / 4096, y / 4096) for x, y in uv) if T is not None else None,
+                        tuple(bgr555(c) for c in col), T))
+    return out
+
+
+def world_tris(w, texs):
+    out = []
+    for s in w["segments"]:
+        for fc in s["faces"]:
+            tex = fc["texture"]
+            T = texs[tex] if tex is not None and tex < len(texs) else None
+            uv = None
+            if T is not None:
+                uv = tuple((s["uvs"][i][0] / (16 * T.width), s["uvs"][i][1] / (16 * T.height))
+                           if i < len(s["uvs"]) else (0, 0) for i in fc["uv"])
+            cols = tuple(bgr555(s["colours"][i]) if i < len(s["colours"]) else (255, 255, 255)
+                         for i in fc["c"])
+            out.append((tuple(tuple(c / 4096 for c in s["vertices"][i]) for i in fc["v"]), uv, cols, T))
+    return out
+
+
+def write_gltf(path, tris):
+    """Self-contained glTF 2.0: one primitive per texture, per-corner
+    vertices with COLOR_0 (the game's baked lighting) and alpha-masked
+    textures embedded as PNG."""
+    import base64
+    import io
+    groups = {}
+    for t in tris:
+        groups.setdefault(id(t[3]) if t[3] is not None else None, []).append(t)
+    buf = bytearray()
+    accessors, views, meshes_prims, images, textures, materials = [], [], [], [], [], []
+
+    def add_view(data, target):
+        while len(buf) % 4:
+            buf.append(0)
+        views.append({"buffer": 0, "byteOffset": len(buf), "byteLength": len(data), "target": target})
+        buf.extend(data)
+        return len(views) - 1
+
+    for key, ts in groups.items():
+        pos, uv, col = [], [], []
+        for p, u, c, _ in ts:
+            for k in range(3):
+                pos.extend(p[k])
+                uv.extend(u[k] if u else (0.0, 0.0))
+                col.extend(x / 255 for x in c[k])
+        n = len(pos) // 3
+        vp = add_view(struct.pack(f"<{len(pos)}f", *pos), 34962)
+        mnp = [min(pos[i::3]) for i in range(3)]
+        mxp = [max(pos[i::3]) for i in range(3)]
+        accessors.append({"bufferView": vp, "componentType": 5126, "count": n, "type": "VEC3",
+                          "min": mnp, "max": mxp})
+        ap = len(accessors) - 1
+        vc = add_view(struct.pack(f"<{len(col)}f", *col), 34962)
+        accessors.append({"bufferView": vc, "componentType": 5126, "count": n, "type": "VEC3"})
+        ac = len(accessors) - 1
+        attrs = {"POSITION": ap, "COLOR_0": ac}
+        mat = {"pbrMetallicRoughness": {"metallicFactor": 0, "roughnessFactor": 1},
+               "doubleSided": True, "extensions": {"KHR_materials_unlit": {}}}
+        tex = ts[0][3]
+        if tex is not None:
+            vu = add_view(struct.pack(f"<{len(uv)}f", *uv), 34962)
+            accessors.append({"bufferView": vu, "componentType": 5126, "count": n, "type": "VEC2"})
+            attrs["TEXCOORD_0"] = len(accessors) - 1
+            png = io.BytesIO()
+            tex.save(png, "PNG")
+            images.append({"uri": "data:image/png;base64," + base64.b64encode(png.getvalue()).decode()})
+            textures.append({"source": len(images) - 1, "sampler": 0})
+            mat["pbrMetallicRoughness"]["baseColorTexture"] = {"index": len(textures) - 1}
+            mat["alphaMode"] = "MASK"
+        materials.append(mat)
+        meshes_prims.append({"attributes": attrs, "material": len(materials) - 1})
+    g = {"asset": {"version": "2.0", "generator": "dkrds-disasm extract_assets.py"},
+         "extensionsUsed": ["KHR_materials_unlit"],
+         "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"mesh": 0}],
+         "meshes": [{"primitives": meshes_prims}],
+         "buffers": [{"byteLength": len(buf),
+                      "uri": "data:application/octet-stream;base64," + base64.b64encode(bytes(buf)).decode()}],
+         "bufferViews": views, "accessors": accessors, "materials": materials,
+         "samplers": [{"magFilter": 9728, "minFilter": 9728}]}
+    if images:
+        g["images"], g["textures"] = images, textures
+    json.dump(g, open(path, "w"))
+
+
+def pair_clips(entries, use):
+    """Skinned model id -> animation clip id with the same node count,
+    preferring the clip that shares the most level manifests, then the
+    nearest asset ID."""
+    clips = {}
+    for aid, typ, kind, body in entries:
+        if kind == "animation":
+            n = struct.unpack_from("<I", body, 0x0C)[0]
+            clips.setdefault(n, []).append(aid)
+    out = {}
+    for aid, typ, kind, body in entries:
+        if kind != "model":
+            continue
+        n = struct.unpack_from("<H", body, 2)[0]
+        if not n or n not in clips:
+            continue
+        mm = set(use.get(aid, []))
+
+        def score(c):
+            cm = set(use.get(c, []))
+            j = len(mm & cm) / len(mm | cm) if (mm or cm) else 0
+            return (-j, abs(c - aid), c)
+        out[aid] = min(clips[n], key=score)
+    return out
+
+
+# --- main -------------------------------------------------------------------
+
+def manifests(ver):
+    use = {}
+    d = f"build/{ver}/extract/files/game"
+    for fn in sorted(os.listdir(d)):
+        if not fn.lower().endswith(".lev"):
+            continue
+        b = open(os.path.join(d, fn), "rb").read()
+        n = struct.unpack_from("<H", b)[0]
+        for i in struct.unpack_from(f"<{n}H", b, 2):
+            use.setdefault(i, []).append(fn[:-4])
+    return use
+
+
+def main():
+    args = [x for x in sys.argv[1:] if not x.startswith("--")]
+    ver = args[0]
+    out = args[1] if len(args) > 1 else f"build/{ver}/assets"
+    only = None
+    if "--only" in sys.argv:
+        only = set(sys.argv[sys.argv.index("--only") + 1].split(","))
+    want = lambda k: only is None or k in only  # noqa: E731
+    a = A.Assets(f"build/{ver}/extract/files/game/assets.bin")
+    use = manifests(ver)
+    for sub in ("raw", "textures", "models", "worlds", "text", "placements", "palettes", "tiles", "previews"):
+        os.makedirs(os.path.join(out, sub), exist_ok=True)
+    store = TexStore(os.path.join(out, "textures"))
+    entries = []
+    for aid in a.ids:
+        flags, typ, body, usize = a.get(aid)
+        kind = A.classify(typ, body)
+        entries.append((aid, typ, kind, body))
+        if kind in ("texture-bundle", "model", "world"):
+            try:
+                pals = (A.texture_bundle(body)[1] if kind == "texture-bundle"
+                        else (A.model(body) if kind == "model" else A.world(body))["palettes"])
+                store.add_palettes(pals)
+            except Exception:
+                pass
+    clipmap = pair_clips(entries, use)
+    counts = {}
+    with open(os.path.join(out, "index.csv"), "w", newline="") as fcsv:
+        wr = csv.writer(fcsv)
+        wr.writerow(["id", "type", "kind", "size", "manifests"])
+        for aid, typ, kind, body in entries:
+            wr.writerow([f"0x{aid:04X}", f"0x{typ:02X}", kind, len(body), " ".join(use.get(aid, []))])
+            if want("raw"):
+                open(os.path.join(out, "raw", f"{aid:04x}_{kind}.bin"), "wb").write(body)
+            try:
+                if kind == "texture-bundle" and want("textures"):
+                    texs, pals, _ = A.texture_bundle(body)
+                    for i, t in enumerate(texs):
+                        store.write(aid, i, t, pals)
+                elif kind == "model" and want("models"):
+                    m = A.model(body)
+                    mats, clip = None, clipmap.get(aid)
+                    if clip is not None:
+                        mats = A.pose_matrices(A.animation(a.get(clip)[2]), 0)
+                    export_model(aid, m, store, os.path.join(out, "models"), mats)
+                    tris = model_tris(m, model_textures(m, store), mats)
+                    write_gltf(os.path.join(out, "models", f"{aid:04x}.gltf"), tris)
+                    if want("previews"):
+                        lab = f"0x{aid:04X}" + (f" posed by clip 0x{clip:04X}" if clip is not None else "")
+                        MV.render(tris, size=512, yaw=math.pi).save(os.path.join(out, "previews", f"{aid:04x}_front.png"))
+                        MV.turnaround(tris, size=256, label=lab).save(os.path.join(out, "previews", f"{aid:04x}_views.png"))
+                elif kind == "world" and want("worlds"):
+                    w = A.world(body)
+                    export_world(aid, w, store, os.path.join(out, "worlds"))
+                    write_gltf(os.path.join(out, "worlds", f"{aid:04x}.gltf"), world_tris(w, model_textures(w, store)))
+                elif kind == "text" and want("text"):
+                    tab = A.parse_text(body)
+                    lang = LANGS.get(aid, f"{aid:04x}")
+                    json.dump({f"0x{k:04X}": v for k, v in tab.items()},
+                              open(os.path.join(out, "text", lang + ".json"), "w"), ensure_ascii=False, indent=0)
+                    with open(os.path.join(out, "text", lang + ".txt"), "w", encoding="utf-8") as f:
+                        for k, v in tab.items():
+                            f.write(f"0x{k:04X}\t{v.replace(chr(10), ' / ')}\n")
+                elif kind == "placements" and want("placements"):
+                    recs, tail = A.parse_placements(body)
+                    js = []
+                    for t, r in recs:
+                        flag4, flag6 = struct.unpack_from("<hh", r, 4)
+                        x, y, z = struct.unpack_from("<iii", r, 8)
+                        js.append({"type": t, "flag4": flag4, "list": flag6,
+                                   "pos": [x / 4096, y / 4096, z / 4096], "extra": r[20:].hex()})
+                    json.dump({"records": js, "trailer_bytes": len(tail)},
+                              open(os.path.join(out, "placements", f"{aid:04x}.json"), "w"), indent=1)
+                elif kind == "palette" and want("palettes"):
+                    pal = palette_rgb(body)
+                    img = Image.new("RGB", (16 * 8, ((len(pal) + 15) // 16) * 8))
+                    for i, c in enumerate(pal):
+                        img.paste(c, ((i % 16) * 8, (i // 16) * 8, (i % 16) * 8 + 8, (i // 16) * 8 + 8))
+                    img.save(os.path.join(out, "palettes", f"{aid:04x}.png"))
+                elif kind == "tiles8" and want("tiles"):
+                    n = struct.unpack_from("<I", body)[0]
+                    cols = 16
+                    img = Image.new("L", (cols * 8, ((n + cols - 1) // cols) * 8))
+                    for t in range(n):
+                        tile = Image.frombytes("L", (8, 8), body[4 + 64 * t:4 + 64 * t + 64])
+                        img.paste(tile, ((t % cols) * 8, (t // cols) * 8))
+                    img.save(os.path.join(out, "tiles", f"{aid:04x}.png"))
+                else:
+                    continue
+                counts[kind] = counts.get(kind, 0) + 1
+            except Exception as e:  # keep going; the raw dump is still there
+                print(f"0x{aid:04X} {kind}: {e}", file=sys.stderr)
+    if want("sound"):
+        nw, ns = export_sound(ver, os.path.join(out, "sound"))
+        counts["wav"], counts["sseq"] = nw, ns
+    if want("files"):
+        fd = os.path.join(out, "files")
+        os.makedirs(fd, exist_ok=True)
+        g = f"build/{ver}/extract/files/game"
+        icon, pal = open(f"{g}/2264.bin", "rb").read(), palette_rgb(open(f"{g}/2265.bin", "rb").read())
+        img = Image.new("RGB", (32, 32))
+        for t in range(16):
+            for y in range(8):
+                for x in range(8):
+                    byte = icon[t * 32 + y * 4 + x // 2]
+                    img.putpixel(((t % 4) * 8 + x, (t // 4) * 8 + y), pal[(byte >> 4) if x & 1 else (byte & 15)])
+        img.save(os.path.join(fd, "2264_2265_icon.png"))
+    n_tex = sum(1 for v in store.done.values() if v)
+    print(f"{out}: {len(entries)} assets, {n_tex} textures, " +
+          ", ".join(f"{v} {k}" for k, v in sorted(counts.items())))
+
+
+if __name__ == "__main__":
+    main()

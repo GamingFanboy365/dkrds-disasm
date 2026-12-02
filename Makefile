@@ -3,6 +3,7 @@
 #   make VER=usa    one version
 #   make extract    (re)extract baseroms into build/<ver>/extract
 #   make progress   recompute the completion numbers in README.md
+#   make assets     unpack every asset (PNG/glTF/OBJ/WAV/...) into build/<ver>/assets
 
 PYTHON ?= python3
 ALL_VERS := usa eur demo proto
@@ -16,7 +17,7 @@ ROM_eur   := dkrds_eur.nds
 ROM_demo  := dkrds_demo.nds
 ROM_proto := dkrds_proto.bin
 
-.PHONY: all extract progress clean $(VERS)
+.PHONY: all extract progress assets clean $(VERS)
 
 all: $(VERS)
 
@@ -32,6 +33,9 @@ extract:
 
 progress:
 	$(PYTHON) tools/progress.py
+
+assets:
+	$(foreach v,$(filter usa eur,$(VERS)),$(PYTHON) tools/extract_assets.py $(v);)
 
 clean:
 	rm -rf build

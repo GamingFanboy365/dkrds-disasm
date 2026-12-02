@@ -491,3 +491,53 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# --- posing skinned models (Anim_SamplePose / Mtx_FromSRT order 0) ---------
+
+def _rot_order0(ax, ay, az):
+    """Rotation part of Mtx_FromSRT with order 0 (func_01FFB6B8): 3x3, row
+    vectors (v' = v * M), angles in 20-bit units (0x100000 = 360 degrees)."""
+    import math
+    k = 2 * math.pi / 0x100000
+    cx, sx = math.cos(ax * k), math.sin(ax * k)
+    cy, sy = math.cos(ay * k), math.sin(ay * k)
+    cz, sz = math.cos(az * k), math.sin(az * k)
+    return [[cy * cz, cy * sz, -sy],
+            [sx * sy * cz - cx * sz, sx * sy * sz + cx * cz, sx * cy],
+            [cx * sy * cz + sx * sz, cx * sy * sz - sx * cz, cx * cy]]
+
+
+def pose_matrices(anim, frame=0):
+    """World matrices (4 rows x 3, row-vector convention) of every node for
+    one frame of a decoded animation(): node record = (A translation,
+    B rotation, C scale); local = S * R + T, world = local * parent."""
+    out = [None] * anim["nodes"]
+    pose = anim["poses"][frame]
+
+    def mul(a, b):  # 4x3 * 4x3 (affine, row vectors)
+        r = [[sum(a[i][k] * b[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+        r.append([sum(a[3][k] * b[k][j] for k in range(3)) + b[3][j] for j in range(3)])
+        return r
+
+    def world(n):
+        if out[n] is not None:
+            return out[n]
+        tr, rot, sc = pose[n]
+        R = _rot_order0(*rot)
+        local = [[R[i][j] * sc[i] / 4096 for j in range(3)] for i in range(3)] + [list(tr)]
+        p = anim["parents"][n]
+        out[n] = local if p is None else mul(local, world(p))
+        return out[n]
+
+    for n in range(anim["nodes"]):
+        world(n)
+    return out
+
+
+def skin_vertex(v, mats):
+    """Position of a skinned model vertex (x, y, z, node) under pose mats."""
+    m = mats[v[3]] if v[3] < len(mats) else None
+    if m is None:
+        return v[:3]
+    return tuple(v[0] * m[0][j] + v[1] * m[1][j] + v[2] * m[2][j] + m[3][j] for j in range(3))

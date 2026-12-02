@@ -104,6 +104,7 @@ Symbols are named after their address: `func_02001234`, `data_...`,
 | `tools/scenes.py <ver>` | recover the scene table (docs/scenes.md) |
 | `tools/sigmatch.py`, `stubmatch.py`, `assertnames.py`, `propagate.py` | automatic function naming (docs/naming.md) |
 | `tools/progress.py` | update the progress table above |
+| `tools/extract_assets.py <ver> [out]` | **asset extractor**: textures (PNG), models and level geometry (glTF with the game's vertex colours, plus OBJ), model previews from five angles, text, object placements, palettes, tile sets, sound samples (WAV) and music sequences; `make assets` runs it for USA/EUR |
 | `tools/debugboot.py <ver> <scene> [out]` | write a debug copy of your ROM that boots straight into a scene ID (menus/cutscenes work; hubs and races need the setup the menus normally do) |
 
 To name a function, add `<address> <name>` to
@@ -119,7 +120,7 @@ strings, cross-version propagation) are described in
    functions that keep asserts are done (see docs/naming.md).
 2. Name game functions; map the scene table and level loader.
 3. Document `assets.bin` and the remaining formats.
-4. Asset extractor (once the formats above are understood).
+4. Asset extractor -- **available**: `make assets` (see the tools table). Skinned models are posed with one of their own animation clips; animation export and the remaining 2D layouts (sprite cells, tilemaps) are next.
 5. Later: a mod that brings the game closer to the N64 original using
    only the DS game's own assets (the N64 version is used for reference
    only).

@@ -322,10 +322,26 @@ fields of the codebook's component width (`Bits_ReadVec3`). C index 0 means
 identity. The decoded node record is 36 bytes: A at `+0x00`, B at `+0x0C`,
 C at `+0x18`. `Anim_SamplePose` (`0x01FF821C`) decodes frames *N* and
 *N+1*, interpolates, builds each node's matrix from (C, B, A) and
-multiplies it by its parent's matrix. By how they are used: **C = scale**
-(identity `0x1000` = 1.0), **B = translation** (interpolated per
-component), **A = rotation** (interpolated with the same vector routine as
-the scale).
+multiplies it by its parent's matrix. From the arguments it passes to
+`Mtx_FromSRT(mtx, scale, rotation, translation, order 0)`: **A (`+0x00`) =
+translation**, **B (`+0x0C`) = rotation** (three angles, interpolated with
+`Math_LerpAngle`; 20-bit units, `0x100000` = 360 degrees), **C (`+0x18`) =
+scale** (`0x1000` = 1.0).
+
+Posing (as `tools/assets.py` `pose_matrices()` does it): each node's local
+matrix is `S * R` with the translation in the fourth row (row vectors,
+`v' = v * M`), where `R` for order 0 is
+
+    [ cy*cz             cy*sz             -sy   ]
+    [ sx*sy*cz - cx*sz  sx*sy*sz + cx*cz   sx*cy ]
+    [ cx*sy*cz + sx*sz  cx*sy*sz - sx*cz   cx*cy ]
+
+(`cx = cos(rot.x)` etc.), and the node's world matrix is `local * parent`.
+Skinned model vertices are stored in their node's space (`+6` of each
+vertex is the node index), so a skinned model only takes its shape once a
+pose is applied; `tools/extract_assets.py` uses frame 0 of a clip with the
+same node count (for the racers, one of the clips that
+`Character_DeclareAssets` declares with the model).
 
 Check: all 275 clips in USA and EUR decode; bits per frame always equals
 `nodes x (ia + ib + ic)`, the stream ends exactly where codebook A starts,
