@@ -4048,7 +4048,7 @@ func_0200de94: @ 0x0200de94
 	mvns r0, r0
 	bx r3
 data_0200de9c: @ 0x0200de9c
-	.word func_02078320
+	.word FS_Init
 
 	thumb_func_start File_Read
 File_Read: @ 0x0200dea0

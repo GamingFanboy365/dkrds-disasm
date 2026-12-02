@@ -6158,7 +6158,7 @@ ov05_func_0213c67c: @ 0x0213c67c
 ov05_func_0213c6a8: @ 0x0213c6a8
 	push {lr}
 	sub sp, #4
-	bl func_02061d04
+	bl SOCL_CalmDown
 	cmp r0, #0
 	beq .Lov05_0213c6ba
 	movs r0, #0
@@ -6222,10 +6222,10 @@ ov05_func_0213c6d8: @ 0x0213c6d8
 	bl func_0206b420
 	b .Lov05_0213c73c
 .Lov05_0213c722:
-	bl func_0206b1ac
+	bl WCM_DisconnectAsync
 	b .Lov05_0213c73c
 .Lov05_0213c728:
-	bl func_0206b020
+	bl WCM_TerminateAsync
 	b .Lov05_0213c73c
 .Lov05_0213c72e:
 	movs r0, #0
@@ -7007,10 +7007,10 @@ ov05_func_0213cc38: @ 0x0213cc38
 	bl func_0206b420
 	b .Lov05_0213ccc8
 .Lov05_0213ccac:
-	bl func_0206b1ac
+	bl WCM_DisconnectAsync
 	b .Lov05_0213ccc8
 .Lov05_0213ccb2:
-	bl func_0206b020
+	bl WCM_TerminateAsync
 	movs r0, #4
 	bl ov05_func_0213b934
 	movs r4, #0x11
@@ -8125,7 +8125,7 @@ ov05_data_0213d508: @ 0x0213d508
 ov05_func_0213d50c: @ 0x0213d50c
 	push {lr}
 	sub sp, #4
-	bl func_02061d04
+	bl SOCL_CalmDown
 	cmp r0, #0
 	beq .Lov05_0213d51e
 	movs r0, #0xb

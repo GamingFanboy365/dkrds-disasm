@@ -1488,7 +1488,7 @@ func_02018c00: @ 0x02018c00
 	lsls r0, r0, #0xa
 	orrs r0, r1
 	str r0, [r2]
-	bl func_02070518
+	bl GX_ResetBankForARM7
 	movs r0, #4
 	bl GX_SetBankForSubBG
 	ldr r2, data_02018ca8 @ =0x0400100e
@@ -1509,7 +1509,7 @@ func_02018c00: @ 0x02018c00
 	lsrs r0, r2, #0xb
 	orrs r0, r1
 	strh r0, [r2]
-	bl func_02070508
+	bl GX_ResetBankForClearImage
 	movs r0, #8
 	bl GX_SetBankForSubOBJ
 	movs r0, #1
@@ -6589,17 +6589,17 @@ func_0201b208: @ 0x0201b208
 func_0201b26c: @ 0x0201b26c
 	push {r3, r4, r5, lr}
 	bl func_02078730
-	bl func_0206c700
+	bl NNS_SndInit
 	bl func_0201b88c
 	bl func_0201b8b0
 	bl func_0201b2d8
 	ldr r0, data_0201b2a4 @ =0x020d0158
-	bl func_0206d0a4
+	bl NNS_SndHandleInit
 	ldr r5, data_0201b2a8 @ =0x020d015c
 	movs r4, #0
 .L0201b28c:
 	adds r0, r5, #0
-	bl func_0206d0a4
+	bl NNS_SndHandleInit
 	adds3 r4, r4, 1
 	adds r5, #0x24
 	cmp r4, #0x10
@@ -6637,7 +6637,7 @@ data_0201b2c8: @ 0x0201b2c8
 	thumb_func_start func_0201b2cc
 func_0201b2cc: @ 0x0201b2cc
 	push {r3, lr}
-	bl func_0206c6d8
+	bl NNS_SndMain
 	bl func_0206c624
 	pop {r3, pc}
 
@@ -6700,7 +6700,7 @@ func_0201b300: @ 0x0201b300
 	movs r1, #0
 	ldr r0, data_0201b34c @ =0x020d0158
 	subs r2, r1, #1
-	bl func_0206e444
+	bl NNS_SndArcPlayerStartSeq
 .L0201b340:
 	add sp, #4
 	pop {r3, r4, r5, r6, pc}
@@ -6722,7 +6722,7 @@ func_0201b350: @ 0x0201b350
 	cmp r2, r0
 	beq .L0201b366
 	ldr r0, data_0201b36c @ =0x020d0158
-	bl func_0206d0b8
+	bl NNS_SndPlayerStopSeq
 .L0201b366:
 	pop {r3, pc}
 data_0201b368: @ 0x0201b368
@@ -6741,7 +6741,7 @@ func_0201b370: @ 0x0201b370
 	cmp r2, r0
 	beq .L0201b386
 	ldr r0, data_0201b38c @ =0x020d0158
-	bl func_0206d0ac
+	bl NNS_SndPlayerStopSeqByPlayerNo
 .L0201b386:
 	pop {r3, pc}
 data_0201b388: @ 0x0201b388
@@ -6761,7 +6761,7 @@ func_0201b390: @ 0x0201b390
 	beq .L0201b3a8
 	ldr r0, data_0201b3b0 @ =0x020d0158
 	asrs r1, r2, #4
-	bl func_0206cf98
+	bl NNS_SndPlayerSetTempoRatio
 .L0201b3a8:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -6783,7 +6783,7 @@ func_0201b3b4: @ 0x0201b3b4
 	beq .L0201b3ce
 	ldr r0, data_0201b3d4 @ =0x020d0158
 	adds r1, r3, #0
-	bl func_0206d01c
+	bl NNS_SndPlayerSetPlayerPriority
 .L0201b3ce:
 	pop {r3, pc}
 data_0201b3d0: @ 0x0201b3d0
@@ -6811,7 +6811,7 @@ func_0201b3e0: @ 0x0201b3e0
 	beq .L0201b3fa
 	ldr r0, data_0201b400 @ =0x020d0158
 	adds r1, r3, #0
-	bl func_0206cfe0
+	bl NNS_SndPlayerSetTrackModDepth
 .L0201b3fa:
 	pop {r3, pc}
 data_0201b3fc: @ 0x0201b3fc
@@ -6861,7 +6861,7 @@ func_0201b404: @ 0x0201b404
 	subs r2, #0x25
 	adds r3, r5, #0
 	str r6, [sp, #4]
-	bl func_0206e360
+	bl NNS_SndArcPlayerStartSeqArcEx
 	cmp r0, #0
 	bne .L0201b466
 	movs r0, #0
@@ -6895,7 +6895,7 @@ func_0201b404: @ 0x0201b404
 	ldr r0, data_0201b4a8 @ =0x020d015c
 	ldr r1, [sp, #8]
 	adds r0, r0, r4
-	bl func_0206d04c
+	bl NNS_SndPlayerSetVolume
 	adds r0, r7, #0
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
@@ -6935,7 +6935,7 @@ func_0201b4d0: @ 0x0201b4d0
 	ldr r0, data_0201b4f4 @ =0x020d015c
 	movs r1, #0
 	adds r0, r0, r5
-	bl func_0206d0b8
+	bl NNS_SndPlayerStopSeq
 	movs r0, #0
 	str r0, [r4, r5]
 .L0201b4ee:
@@ -6958,7 +6958,7 @@ func_0201b4f8: @ 0x0201b4f8
 data_0201b508: @ 0x0201b508
 	.word 0x020d0166
 data_0201b50c: @ 0x0201b50c
-	.word func_0206d04c
+	.word NNS_SndPlayerSetVolume
 data_0201b510: @ 0x0201b510
 	.word 0x020d015c
 
@@ -6975,7 +6975,7 @@ func_0201b514: @ 0x0201b514
 data_0201b524: @ 0x0201b524
 	.word 0x020d017c
 data_0201b528: @ 0x0201b528
-	.word func_0206cf98
+	.word NNS_SndPlayerSetTempoRatio
 data_0201b52c: @ 0x0201b52c
 	.word 0x020d015c
 
@@ -7011,7 +7011,7 @@ data_0201b55c: @ 0x0201b55c
 data_0201b560: @ 0x0201b560
 	.word 0x020d015c
 data_0201b564: @ 0x0201b564
-	.word func_0206cfb0
+	.word NNS_SndPlayerSetTrackAllocatableChannel
 data_0201b568: @ 0x0201b568
 	.word 0x0000ffff
 
@@ -7034,7 +7034,7 @@ data_0201b584: @ 0x0201b584
 data_0201b588: @ 0x0201b588
 	.word 0x020d015c
 data_0201b58c: @ 0x0201b58c
-	.word func_0206cfc8
+	.word NNS_SndPlayerSetTrackModSpeed
 data_0201b590: @ 0x0201b590
 	.word 0x0000ffff
 
@@ -7065,7 +7065,7 @@ func_0201b5ac: @ 0x0201b5ac
 data_0201b5b8: @ 0x0201b5b8
 	.word 0x020d015c
 data_0201b5bc: @ 0x0201b5bc
-	.word func_0206d0ac
+	.word NNS_SndPlayerStopSeqByPlayerNo
 
 	thumb_func_start func_0201b5c0
 func_0201b5c0: @ 0x0201b5c0
@@ -7306,24 +7306,24 @@ func_0201b70c: @ 0x0201b70c
 	adds r0, r5, #0
 	adds r1, #0x10
 	mvns r2, r2
-	bl func_0206e360
+	bl NNS_SndArcPlayerStartSeqArcEx
 	adds r1, r4, #0
 	adds r1, #0xb2
 	ldrh r1, [r1]
 	adds r0, r5, #0
-	bl func_0206d040
+	bl NNS_SndPlayerSetInitialVolume
 	adds r2, r4, #0
 	adds r2, #0xc0
 	ldr r2, [r2]
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl func_0206cfb0
+	bl NNS_SndPlayerSetTrackAllocatableChannel
 	adds r2, r4, #0
 	adds r2, #0xc4
 	ldr r2, [r2]
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl func_0206cfc8
+	bl NNS_SndPlayerSetTrackModSpeed
 	b .L0201b79e
 .L0201b796:
 	adds r1, r4, #0
@@ -7477,7 +7477,7 @@ func_0201b88c: @ 0x0201b88c
 	movs r0, #1
 	bl func_02078e68
 	movs r0, #3
-	bl func_02078e78
+	bl PM_SetAmpGain
 	movs r0, #0x30
 	movs r1, #4
 	movs r2, #0x11

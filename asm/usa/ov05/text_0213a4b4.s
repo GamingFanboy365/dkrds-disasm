@@ -1631,8 +1631,8 @@ ov05_data_0213b088: @ 0x0213b088
 ov05_data_0213b08c: @ 0x0213b08c
 	.word 0x00000100
 
-	thumb_func_start ov05_func_0213b090
-ov05_func_0213b090: @ 0x0213b090
+	thumb_func_start checkAp
+checkAp: @ 0x0213b090
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -1723,8 +1723,8 @@ ov05_func_0213b090: @ 0x0213b090
 ov05_data_0213b140: @ 0x0213b140
 	.word ov05_data_0213eec0
 
-	thumb_func_start ov05_func_0213b144
-ov05_func_0213b144: @ 0x0213b144
+	thumb_func_start DWC_BM_Init
+DWC_BM_Init: @ 0x0213b144
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -1772,7 +1772,7 @@ ov05_func_0213b144: @ 0x0213b144
 	cmp r0, r1
 	bne .Lov05_0213b1b4
 	adds r0, r7, #0
-	bl ov05_func_0213b090
+	bl checkAp
 	cmp r0, #0
 	beq .Lov05_0213b1b4
 	movs r0, #1

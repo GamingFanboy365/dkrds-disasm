@@ -1130,8 +1130,8 @@ data_02069928: @ 0x02069928
 data_0206992c: @ 0x0206992c
 	.word 0x00002260
 
-	thumb_func_start func_02069930
-func_02069930: @ 0x02069930
+	thumb_func_start WCM_TerminateAsync
+WCM_TerminateAsync: @ 0x02069930
 	push {r4, r5, lr}
 	sub sp, #4
 	blx OS_DisableInterrupts
@@ -1195,8 +1195,8 @@ data_02069aa8: @ 0x02069aa8
 	.word 0x00002260, 0x00002280, 0x0000226b, func_020691bc
 	.word func_020688bc
 
-	thumb_func_start func_02069abc
-func_02069abc: @ 0x02069abc
+	thumb_func_start WCM_DisconnectAsync
+WCM_DisconnectAsync: @ 0x02069abc
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
@@ -3170,8 +3170,8 @@ NNS_FndGetNextListObject: @ 0x0206aa74
 	ldr r0, [r0, #4]
 	bx lr
 
-	thumb_func_start func_0206aa84
-func_0206aa84: @ 0x0206aa84
+	thumb_func_start NNS_FndRemoveListObject
+NNS_FndRemoveListObject: @ 0x0206aa84
 	push {r4}
 	sub sp, #4
 	ldrh r4, [r0, #0xa]
@@ -3209,14 +3209,14 @@ func_0206aa84: @ 0x0206aa84
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206aac4
-func_0206aac4: @ 0x0206aac4
+	thumb_func_start NNS_FndInsertListObject
+NNS_FndInsertListObject: @ 0x0206aac4
 	push {r4, r5, lr}
 	sub sp, #4
 	cmp r1, #0
 	bne .L0206aada
 	adds r1, r2, #0
-	bl func_0206ab44
+	bl NNS_FndAppendListObject
 	add sp, #4
 	pop {r4, r5}
 	pop {r3}
@@ -3226,7 +3226,7 @@ func_0206aac4: @ 0x0206aac4
 	cmp r1, r3
 	bne .L0206aaee
 	adds r1, r2, #0
-	bl func_0206ab10
+	bl NNS_FndPrependListObject
 	add sp, #4
 	pop {r4, r5}
 	pop {r3}
@@ -3250,13 +3250,13 @@ func_0206aac4: @ 0x0206aac4
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206ab10
-func_0206ab10: @ 0x0206ab10
+	thumb_func_start NNS_FndPrependListObject
+NNS_FndPrependListObject: @ 0x0206ab10
 	push {r4, lr}
 	ldr r2, [r0]
 	cmp r2, #0
 	bne .L0206ab22
-	bl func_0206ab78
+	bl SetFirstObject
 	pop {r4}
 	pop {r3}
 	bx r3
@@ -3279,13 +3279,13 @@ func_0206ab10: @ 0x0206ab10
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206ab44
-func_0206ab44: @ 0x0206ab44
+	thumb_func_start NNS_FndAppendListObject
+NNS_FndAppendListObject: @ 0x0206ab44
 	push {r4, lr}
 	ldr r2, [r0]
 	cmp r2, #0
 	bne .L0206ab56
-	bl func_0206ab78
+	bl SetFirstObject
 	pop {r4}
 	pop {r3}
 	bx r3
@@ -3308,8 +3308,8 @@ func_0206ab44: @ 0x0206ab44
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206ab78
-func_0206ab78: @ 0x0206ab78
+	thumb_func_start SetFirstObject
+SetFirstObject: @ 0x0206ab78
 	push {r4}
 	sub sp, #4
 	ldrh r3, [r0, #0xa]
@@ -3342,7 +3342,7 @@ func_0206aba4: @ 0x0206aba4
 	adds r4, r0, #0
 	bl func_0206ac1c
 	adds r1, r4, #0
-	bl func_0206aa84
+	bl NNS_FndRemoveListObject
 	pop {r4}
 	pop {r3}
 	bx r3
@@ -3385,7 +3385,7 @@ GetExpHeapHeadPtrFromHeapHead: @ 0x0206abb8
 	adds r0, r4, #0
 	bl func_0206ac1c
 	adds r1, r4, #0
-	bl func_0206ab44
+	bl NNS_FndAppendListObject
 	pop {r4}
 	pop {r3}
 	bx r3
@@ -4059,7 +4059,7 @@ func_0206b0bc: @ 0x0206b0bc
 	ands r2, r1
 	cmp r2, #0
 	beq .L0206b0d2
-	bl func_0206b164
+	bl GetHeapHeadPtrFromFrmHeapHead
 .L0206b0d2:
 	movs r0, #2
 	ands r4, r0
@@ -4073,8 +4073,8 @@ func_0206b0bc: @ 0x0206b0bc
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206b0e8
-func_0206b0e8: @ 0x0206b0e8
+	thumb_func_start NNS_FndAllocFromFrmHeapEx
+NNS_FndAllocFromFrmHeapEx: @ 0x0206b0e8
 	push {lr}
 	sub sp, #4
 	adds r0, #0x24
@@ -4087,26 +4087,26 @@ func_0206b0e8: @ 0x0206b0e8
 	bics r1, r3
 	cmp r2, #0
 	blt .L0206b108
-	bl func_0206b1c0
+	bl IsValidFrmHeapHandle
 	add sp, #4
 	pop {r3}
 	bx r3
 .L0206b108:
 	rsbs r2, r2, #0
-	bl func_0206b174
+	bl GetFrmHeapHeadPtrFromHeapHead
 	add sp, #4
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206b114
-func_0206b114: @ 0x0206b114
+	thumb_func_start NNS_FndDestroyFrmHeap
+NNS_FndDestroyFrmHeap: @ 0x0206b114
 	ldr r3, data_0206b118 @ =0x0206aba5
 	bx r3
 data_0206b118: @ 0x0206b118
 	.word func_0206aba4
 
-	thumb_func_start func_0206b11c
-func_0206b11c: @ 0x0206b11c
+	thumb_func_start NNS_FndCreateFrmHeapEx
+NNS_FndCreateFrmHeapEx: @ 0x0206b11c
 	push {lr}
 	sub sp, #4
 	adds r1, r1, r0
@@ -4125,7 +4125,7 @@ func_0206b11c: @ 0x0206b11c
 	pop {r3}
 	bx r3
 .L0206b13c:
-	bl func_0206b208
+	bl InitFrameHeap
 	add sp, #4
 	pop {r3}
 	bx r3
@@ -4150,8 +4150,8 @@ func_0206b148: @ 0x0206b148
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206b164
-func_0206b164: @ 0x0206b164
+	thumb_func_start GetHeapHeadPtrFromFrmHeapHead
+GetHeapHeadPtrFromFrmHeapHead: @ 0x0206b164
 	adds r2, r0, #0
 	adds r2, #0x24
 	ldr r1, [r0, #0x18]
@@ -4161,8 +4161,8 @@ func_0206b164: @ 0x0206b164
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206b174
-func_0206b174: @ 0x0206b174
+	thumb_func_start GetFrmHeapHeadPtrFromHeapHead
+GetFrmHeapHeadPtrFromHeapHead: @ 0x0206b174
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -4203,8 +4203,8 @@ func_0206b174: @ 0x0206b174
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206b1c0
-func_0206b1c0: @ 0x0206b1c0
+	thumb_func_start IsValidFrmHeapHandle
+IsValidFrmHeapHandle: @ 0x0206b1c0
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r3, [r5]
@@ -4243,8 +4243,8 @@ func_0206b1c0: @ 0x0206b1c0
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206b208
-func_0206b208: @ 0x0206b208
+	thumb_func_start InitFrameHeap
+InitFrameHeap: @ 0x0206b208
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -7038,18 +7038,18 @@ data_0206c5f4: @ 0x0206c5f4
 	thumb_func_start func_0206c5f8
 func_0206c5f8: @ 0x0206c5f8
 	push {r4, lr}
-	bl func_0206d2e0
+	bl NNSi_SndCaptureBeginSleep
 	movs r0, #0
 	adds r1, r0, #0
 	adds r2, r0, #0
 	adds r3, r0, #0
-	bl func_020750c0
-	bl func_020755a8
+	bl SND_StopTimer
+	bl SND_GetCurrentCommandTag
 	adds r4, r0, #0
 	movs r0, #1
-	bl func_02075484
+	bl SND_FlushCommand
 	adds r0, r4, #0
-	bl func_02075564
+	bl SND_WaitForCommandProc
 	pop {r4}
 	pop {r3}
 	bx r3
@@ -7065,12 +7065,12 @@ func_0206c624: @ 0x0206c624
 	movs r4, #0
 .L0206c630:
 	adds r0, r4, #0
-	bl func_02075358
+	bl SND_RecvCommandReply
 	cmp r0, #0
 	bne .L0206c630
 	ldr r0, data_0206c6c8 @ =0x020d4b08
 	ldr r0, [r0]
-	bl func_020755c8
+	bl SND_IsFinishedCommandTag
 	cmp r0, #0
 	bne .L0206c64e
 	movs r0, #0
@@ -7094,7 +7094,7 @@ func_0206c624: @ 0x0206c624
 	muls r1, r0, r1
 	adds r0, r2, r1
 	bl func_02075210
-	bl func_020755a8
+	bl SND_GetCurrentCommandTag
 	ldr r1, data_0206c6c8 @ =0x020d4b08
 	str r0, [r1]
 	ldr r0, data_0206c6cc @ =0x020d4b00
@@ -7117,7 +7117,7 @@ func_0206c624: @ 0x0206c624
 	adds r0, r2, r0
 	blx DC_InvalidateRange
 	movs r0, #0
-	bl func_02075484
+	bl SND_FlushCommand
 	movs r0, #1
 	pop {r4}
 	pop {r3}
@@ -7125,7 +7125,7 @@ func_0206c624: @ 0x0206c624
 .L0206c6a8:
 	ldr r0, data_0206c6d0 @ =0x020d4b40
 	bl func_02075210
-	bl func_020755a8
+	bl SND_GetCurrentCommandTag
 	ldr r1, data_0206c6c8 @ =0x020d4b08
 	str r0, [r1]
 	movs r0, #0
@@ -7146,27 +7146,27 @@ data_0206c6d0: @ 0x0206c6d0
 data_0206c6d4: @ 0x0206c6d4
 	.word 0x000011e0
 
-	thumb_func_start func_0206c6d8
-func_0206c6d8: @ 0x0206c6d8
+	thumb_func_start NNS_SndMain
+NNS_SndMain: @ 0x0206c6d8
 	push {r4, lr}
 	movs r4, #0
 .L0206c6dc:
 	adds r0, r4, #0
-	bl func_02075358
+	bl SND_RecvCommandReply
 	cmp r0, #0
 	bne .L0206c6dc
-	bl func_0206cdd0
-	bl func_0206d3bc
-	bl func_0206e6a4
+	bl NNSi_SndPlayerMain
+	bl NNSi_SndCaptureMain
+	bl NNSi_SndArcStrmMain
 	movs r0, #0
-	bl func_02075484
+	bl SND_FlushCommand
 	pop {r4}
 	pop {r3}
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206c700
-func_0206c700: @ 0x0206c700
+	thumb_func_start NNS_SndInit
+NNS_SndInit: @ 0x0206c700
 	push {lr}
 	sub sp, #4
 	ldr r0, data_0206c750 @ =0x020d4b0c
@@ -7175,7 +7175,7 @@ func_0206c700: @ 0x0206c700
 	bne .L0206c74a
 	movs r1, #1
 	str r1, [r0]
-	bl func_02075288
+	bl SND_Init
 	ldr r1, data_0206c754 @ =0x0206c5f9
 	ldr r0, data_0206c758 @ =0x020d4b10
 	str r1, [r0]
@@ -7185,9 +7185,9 @@ func_0206c700: @ 0x0206c700
 	ldr r1, data_0206c760 @ =0x020d4b1c
 	str r2, [r1]
 	str r3, [r1, #4]
-	bl func_02079238
+	bl PM_PrependPreSleepCallback
 	ldr r0, data_0206c760 @ =0x020d4b1c
-	bl func_02079248
+	bl PM_AppendPostSleepCallback
 	bl func_0206c76c
 	bl func_0206d41c
 	bl func_0206ceec
@@ -7234,8 +7234,8 @@ data_0206c780: @ 0x0206c780
 data_0206c784: @ 0x0206c784
 	.word 0x020d6f04
 
-	thumb_func_start func_0206c788
-func_0206c788: @ 0x0206c788
+	thumb_func_start NNS_SndFreeAlarm
+NNS_SndFreeAlarm: @ 0x0206c788
 	ldr r1, data_0206c798 @ =0x020d6f04
 	ldr r3, [r1]
 	movs r2, #1
@@ -7247,8 +7247,8 @@ func_0206c788: @ 0x0206c788
 data_0206c798: @ 0x0206c798
 	.word 0x020d6f04
 
-	thumb_func_start func_0206c79c
-func_0206c79c: @ 0x0206c79c
+	thumb_func_start NNS_SndUnlockCapture
+NNS_SndUnlockCapture: @ 0x0206c79c
 	ldr r1, data_0206c7a8 @ =0x020d6f00
 	ldr r2, [r1]
 	bics r2, r0
@@ -7258,14 +7258,14 @@ func_0206c79c: @ 0x0206c79c
 data_0206c7a8: @ 0x0206c7a8
 	.word 0x020d6f00
 
-	thumb_func_start func_0206c7ac
-func_0206c7ac: @ 0x0206c7ac
+	thumb_func_start NNS_SndUnlockChannel
+NNS_SndUnlockChannel: @ 0x0206c7ac
 	push {r4, lr}
 	adds r4, r0, #0
 	cmp r4, #0
 	beq .L0206c7c2
 	movs r1, #0
-	bl func_02075118
+	bl SND_UnlockChannel
 	ldr r0, data_0206c7c8 @ =0x020d6f08
 	ldr r1, [r0]
 	bics r1, r4
@@ -7277,8 +7277,8 @@ func_0206c7ac: @ 0x0206c7ac
 data_0206c7c8: @ 0x0206c7c8
 	.word 0x020d6f08
 
-	thumb_func_start func_0206c7cc
-func_0206c7cc: @ 0x0206c7cc
+	thumb_func_start NNS_SndLockChannel
+NNS_SndLockChannel: @ 0x0206c7cc
 	push {r4, lr}
 	adds r4, r0, #0
 	cmp r4, #0
@@ -7300,7 +7300,7 @@ func_0206c7cc: @ 0x0206c7cc
 	bx r3
 .L0206c7f0:
 	movs r1, #0
-	bl func_02075100
+	bl SND_LockChannel
 	ldr r0, data_0206c808 @ =0x020d6f08
 	ldr r1, [r0]
 	orrs r1, r4
@@ -7329,7 +7329,7 @@ func_0206c80c: @ 0x0206c80c
 	cmp r0, #0
 	bne .L0206c83a
 	ldr r0, [r4, #0x10]
-	bl func_020755c8
+	bl SND_IsFinishedCommandTag
 	cmp r0, #0
 	bne .L0206c836
 	movs r0, #1
@@ -7340,7 +7340,7 @@ func_0206c80c: @ 0x0206c80c
 	movs r0, #1
 	str r0, [r4, #0xc]
 .L0206c83a:
-	bl func_020757ac
+	bl SND_GetChannelStatus
 	movs r2, #1
 	ldr r1, [r4]
 	adds r3, r2, #0
@@ -7414,7 +7414,7 @@ func_0206c87c: @ 0x0206c87c
 	ldr r1, [r4]
 	lsls r0, r1
 	adds r1, r2, #0
-	bl func_02075130
+	bl SND_SetChannelTimer
 .L0206c8c6:
 	add sp, #4
 	pop {r4, r5}
@@ -7438,7 +7438,7 @@ func_0206c8d8: @ 0x0206c8d8
 	lsls r2, r0
 	adds r0, r2, #0
 	movs r2, #0
-	bl func_02075148
+	bl SND_SetChannelVolume
 .L0206c8f0:
 	add sp, #4
 	pop {r3}
@@ -7458,7 +7458,7 @@ func_0206c8f8: @ 0x0206c8f8
 	movs r1, #0
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_020750c0
+	bl SND_StopTimer
 	movs r0, #0
 	str r0, [r4, #8]
 .L0206c916:
@@ -7544,12 +7544,12 @@ func_0206c91c: @ 0x0206c91c
 	movs r1, #0
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_020750a4
+	bl SND_StartTimer
 	movs r0, #1
 	str r0, [r5, #8]
 	movs r0, #0
 	str r0, [r5, #0xc]
-	bl func_020755a8
+	bl SND_GetCurrentCommandTag
 	str r0, [r5, #0x10]
 	ldr r0, [sp, #0x40]
 	str r0, [r5, #4]
@@ -7572,7 +7572,7 @@ func_0206c9d4: @ 0x0206c9d4
 	ldr r3, data_0206c9e0 @ =0x0206c7ad
 	bx r3
 data_0206c9e0: @ 0x0206c9e0
-	.word func_0206c7ac
+	.word NNS_SndUnlockChannel
 
 	thumb_func_start func_0206c9e4
 func_0206c9e4: @ 0x0206c9e4
@@ -7580,7 +7580,7 @@ func_0206c9e4: @ 0x0206c9e4
 	adds r4, r0, #0
 	movs r0, #1
 	lsls r0, r4
-	bl func_0206c7cc
+	bl NNS_SndLockChannel
 	cmp r0, #0
 	bne .L0206c9fc
 	movs r0, #0
@@ -7603,8 +7603,8 @@ func_0206c9e4: @ 0x0206c9e4
 data_0206ca14: @ 0x0206ca14
 	.word 0x020d6f0c
 
-	thumb_func_start func_0206ca18
-func_0206ca18: @ 0x0206ca18
+	thumb_func_start SetPlayerPriority
+SetPlayerPriority: @ 0x0206ca18
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -7613,13 +7613,13 @@ func_0206ca18: @ 0x0206ca18
 	beq .L0206ca30
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl func_0206aa84
+	bl NNS_FndRemoveListObject
 	movs r0, #0
 	str r0, [r5, #4]
 .L0206ca30:
 	ldr r0, data_0206ca58 @ =0x020d7058
 	adds r1, r5, #0
-	bl func_0206aa84
+	bl NNS_FndRemoveListObject
 	adds r0, r5, #0
 	adds r0, #0x3d
 	strb r6, [r0]
@@ -7627,10 +7627,10 @@ func_0206ca18: @ 0x0206ca18
 	beq .L0206ca4a
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl func_0206cbcc
+	bl InsertPlayerList
 .L0206ca4a:
 	adds r0, r5, #0
-	bl func_0206cb84
+	bl InsertPrioList
 	pop {r4, r5, r6}
 	pop {r3}
 	bx r3
@@ -7638,14 +7638,14 @@ func_0206ca18: @ 0x0206ca18
 data_0206ca58: @ 0x0206ca58
 	.word 0x020d7058
 
-	thumb_func_start func_0206ca5c
-func_0206ca5c: @ 0x0206ca5c
+	thumb_func_start PlayerHeapDisposeCallback
+PlayerHeapDisposeCallback: @ 0x0206ca5c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
 	cmp r0, #0
 	beq .L0206ca8c
-	bl func_0206daa0
+	bl NNS_SndHeapDestroy
 	ldr r1, [r4, #0xc]
 	cmp r1, #0
 	beq .L0206ca7a
@@ -7662,7 +7662,7 @@ func_0206ca5c: @ 0x0206ca5c
 	adds r0, r2, r1
 	adds r0, #0xc
 	adds r1, r4, #0
-	bl func_0206aa84
+	bl NNS_FndRemoveListObject
 .L0206ca8c:
 	pop {r4}
 	pop {r3}
@@ -7671,8 +7671,8 @@ func_0206ca5c: @ 0x0206ca5c
 data_0206ca94: @ 0x0206ca94
 	.word 0x020d74a4
 
-	thumb_func_start func_0206ca98
-func_0206ca98: @ 0x0206ca98
+	thumb_func_start player_ShutdownPlayer
+player_ShutdownPlayer: @ 0x0206ca98
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -7686,7 +7686,7 @@ func_0206ca98: @ 0x0206ca98
 	ldr r4, [r5, #4]
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl func_0206aa84
+	bl NNS_FndRemoveListObject
 	movs r0, #0
 	str r0, [r5, #4]
 	ldr r1, [r5, #8]
@@ -7694,7 +7694,7 @@ func_0206ca98: @ 0x0206ca98
 	beq .L0206cace
 	adds r4, #0xc
 	adds r0, r4, #0
-	bl func_0206ab44
+	bl NNS_FndAppendListObject
 	movs r1, #0
 	ldr r0, [r5, #8]
 	str r1, [r0, #0xc]
@@ -7702,10 +7702,10 @@ func_0206ca98: @ 0x0206ca98
 .L0206cace:
 	ldr r0, data_0206caec @ =0x020d7058
 	adds r1, r5, #0
-	bl func_0206aa84
+	bl NNS_FndRemoveListObject
 	ldr r0, data_0206caf0 @ =0x020d704c
 	adds r1, r5, #0
-	bl func_0206ab44
+	bl NNS_FndAppendListObject
 	movs r0, #0
 	adds r5, #0x2c
 	strb r0, [r5]
@@ -7718,8 +7718,8 @@ data_0206caec: @ 0x0206caec
 data_0206caf0: @ 0x0206caf0
 	.word 0x020d704c
 
-	thumb_func_start func_0206caf4
-func_0206caf4: @ 0x0206caf4
+	thumb_func_start AllocSeqPlayer
+AllocSeqPlayer: @ 0x0206caf4
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -7744,16 +7744,16 @@ func_0206caf4: @ 0x0206caf4
 	pop {r3}
 	bx r3
 .L0206cb26:
-	bl func_0206cb50
+	bl ForceStopSeq
 .L0206cb2a:
 	ldr r0, data_0206cb48 @ =0x020d704c
 	adds r1, r4, #0
-	bl func_0206aa84
+	bl NNS_FndRemoveListObject
 	adds r0, r4, #0
 	adds r0, #0x3d
 	strb r5, [r0]
 	adds r0, r4, #0
-	bl func_0206cb84
+	bl InsertPrioList
 	adds r0, r4, #0
 	add sp, #4
 	pop {r4, r5}

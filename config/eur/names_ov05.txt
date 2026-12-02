@@ -1361,3 +1361,7 @@
 0x0212e9a4 DWCi_IPTlCheckTrigger
 0x0212ec68 DWCi_ITRlIntr
 0x02138914 DWCs_HandleReliableMessage
+# propagated from usa ov05 by fingerprint
+0x0211ee5c initGame
+0x0213e410 checkAp
+0x0213e4c4 DWC_BM_Init

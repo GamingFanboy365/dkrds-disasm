@@ -7378,7 +7378,7 @@ ov02_func_020f46b4: @ 0x020f46b4
 	movs r1, #2
 	bl ov02_func_020f3f48
 	ldr r0, ov02_data_020f46ec @ =0x020d29dc
-	bl func_0206ed78
+	bl NNS_SndArcSetCurrent
 	pop {r4, pc}
 ov02_data_020f46e4: @ 0x020f46e4
 	.word 0x04001050

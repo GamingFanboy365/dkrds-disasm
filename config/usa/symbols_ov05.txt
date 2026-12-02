@@ -821,7 +821,7 @@ DWCi_SetParam_ 0x0211b83c thumb
 DWCi_ChangeScene 0x0211b848 thumb
 procEnd 0x0211b854 thumb
 initGraph 0x0211b8a4 thumb
-ov05_func_0211badc 0x0211badc thumb
+initGame 0x0211badc thumb
 ov05_func_0211bb84 0x0211bb84 thumb
 ov05_func_0211bbd8 0x0211bbd8 thumb
 DWCi_MSGlGetEx 0x0211bc48 thumb
@@ -2079,8 +2079,8 @@ DWCi_BM_GetWiFiInfo 0x0213af54 thumb
 DWCi_BM_GetApInfo 0x0213afe8 thumb
 ov05_func_0213b010 0x0213b010 thumb
 ov05_func_0213b034 0x0213b034 thumb
-ov05_func_0213b090 0x0213b090 thumb
-ov05_func_0213b144 0x0213b144 thumb
+checkAp 0x0213b090 thumb
+DWC_BM_Init 0x0213b144 thumb
 DWC_Auth_CheckPseudoWiFiID 0x0213b394 thumb
 DWC_Auth_GetId 0x0213b3c4 thumb
 DWCi_AUTH_RemakeWiFiID 0x0213b400 thumb

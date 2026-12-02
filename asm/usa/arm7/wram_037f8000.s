@@ -442,7 +442,7 @@ arm7_func_037f8340: @ 0x037f8340
 arm7_func_037f834c: @ 0x037f834c
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fd3a0
+	.word 0xe51ff004, OS_SetCurrentHeap
 
 	thumb_func_start arm7_func_037f8358
 arm7_func_037f8358: @ 0x037f8358
@@ -460,7 +460,7 @@ arm7_func_037f8364: @ 0x037f8364
 arm7_func_037f8370: @ 0x037f8370
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fd2f8
+	.word 0xe51ff004, OS_InitAlloc
 
 	thumb_func_start arm7_func_037f837c
 arm7_func_037f837c: @ 0x037f837c
@@ -472,7 +472,7 @@ arm7_func_037f837c: @ 0x037f837c
 arm7_func_037f8388: @ 0x037f8388
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fd448
+	.word 0xe51ff004, OS_FreeAllToHeap
 
 	thumb_func_start arm7_func_037f8394
 arm7_func_037f8394: @ 0x037f8394

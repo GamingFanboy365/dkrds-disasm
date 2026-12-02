@@ -6468,8 +6468,8 @@ CTRDGi_UnlockByProcessor: @ 0x0207fcdc
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207fcf4
-func_0207fcf4: @ 0x0207fcf4
+	thumb_func_start CTRDGi_SendtoPxi
+CTRDGi_SendtoPxi: @ 0x0207fcf4
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #0xd
@@ -6702,7 +6702,7 @@ CTRDGi_InitModuleInfo: @ 0x0207fdd4
 	lsls r1, r0, #6
 	movs r0, #1
 	orrs r0, r1
-	bl func_0207fcf4
+	bl CTRDGi_SendtoPxi
 	movs r5, #1
 	ldr r4, data_0207ff00 @ =0x020e161c
 	b .L0207fedc
@@ -6810,7 +6810,7 @@ data_0207ff80: @ 0x0207ff80
 func_0207ff84: @ 0x0207ff84
 	push {r3, lr}
 	movs r0, #2
-	bl func_0207fcf4
+	bl CTRDGi_SendtoPxi
 	bl OS_Terminate
 	pop {r3, pc}
 	.byte 0x00, 0x00
@@ -6863,7 +6863,7 @@ func_0207ffb0: @ 0x0207ffb0
 	movs r1, #0
 	str r1, [r0, #8]
 	ldr r0, data_02080008 @ =0x020e1804
-	bl func_02079228
+	bl PM_AppendPreSleepCallback
 	movs r0, #1
 	pop {r3, pc}
 .L0207fff2:

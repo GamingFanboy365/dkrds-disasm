@@ -545,7 +545,7 @@
 	.thumb_set DWC_GetFriendKey, 0x0205e9d9
 	.thumb_set DWC_GetGsProfileId, 0x0205e9f5
 	.thumb_set DWC_IsEqualFriendData, 0x0205eaed
-	.thumb_set func_0206d688, 0x0206d689
+	.thumb_set NNS_SndArcSetCurrent, 0x0206d689
 	.set MTX_MultVec33, 0x0206ea88
 	.type MTX_MultVec33, %function
 	.set MTX_Identity43_, 0x0206eb04

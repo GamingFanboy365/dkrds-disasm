@@ -306,8 +306,8 @@ data_02071120: @ 0x02071120
 data_02071124: @ 0x02071124
 	.word data_0209376c
 
-	thumb_func_start func_02071128
-func_02071128: @ 0x02071128
+	thumb_func_start FX_Init
+FX_Init: @ 0x02071128
 	bx lr
 	.byte 0x00, 0x00
 
@@ -1783,8 +1783,8 @@ data_02071bf0: @ 0x02071bf0
 data_02071bf4: @ 0x02071bf4
 	.word 0x020dae52
 
-	thumb_func_start func_02071bf8
-func_02071bf8: @ 0x02071bf8
+	thumb_func_start GX_ResetBankForClearImage
+GX_ResetBankForClearImage: @ 0x02071bf8
 	ldr r3, data_02071c00 @ =0x02071b99
 	ldr r0, data_02071c04 @ =0x020dae5a
 	bx r3
@@ -1794,8 +1794,8 @@ data_02071c00: @ 0x02071c00
 data_02071c04: @ 0x02071c04
 	.word 0x020dae5a
 
-	thumb_func_start func_02071c08
-func_02071c08: @ 0x02071c08
+	thumb_func_start GX_ResetBankForARM7
+GX_ResetBankForARM7: @ 0x02071c08
 	ldr r3, data_02071c10 @ =0x02071b99
 	ldr r0, data_02071c14 @ =0x020dae5c
 	bx r3
@@ -8582,8 +8582,8 @@ OS_LoadContext: @ 0x02074e50
 data_02074e90: @ 0x02074e90
 	.word CPi_RestoreContext
 
-	thumb_func_start func_02074e94
-func_02074e94: @ 0x02074e94
+	thumb_func_start OS_IsRunOnEmulator
+OS_IsRunOnEmulator: @ 0x02074e94
 	movs r0, #0
 	bx lr
 

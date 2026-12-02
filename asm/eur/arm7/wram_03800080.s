@@ -4723,7 +4723,7 @@ arm7_data_03802a08: @ 0x03802a08
 arm7_func_03802a0c: @ 0x03802a0c
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fcbb4
+	.word 0xe51ff004, OS_JamMessage
 
 	thumb_func_start arm7_func_03802a18
 arm7_func_03802a18: @ 0x03802a18

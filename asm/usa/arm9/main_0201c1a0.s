@@ -274,7 +274,7 @@ func_0201c390: @ 0x0201c390
 	cmp r1, #0
 	beq .L0201c3cc
 	ldr r0, [r0, #0x28]
-	bl func_0206daa0
+	bl NNS_SndHeapDestroy
 	ldr r0, data_0201c3d4 @ =0x020d012c
 	ldr r0, [r0, #0x20]
 	bl func_0201fdb4
@@ -412,7 +412,7 @@ func_0201c3f0: @ 0x0201c3f0
 .L0201c4be:
 	ldr r0, data_0201c55c @ =0x020d012c
 	ldr r0, [r0, #0x28]
-	bl func_0206daa0
+	bl NNS_SndHeapDestroy
 	ldr r0, data_0201c55c @ =0x020d012c
 	ldr r0, [r0, #0x20]
 	bl Heap_Free
@@ -528,7 +528,7 @@ Sound_Init: @ 0x0201c570
 	ldrsh r0, [r5, r0]
 	adds r2, r6, #0
 	adds r3, r1, #0
-	bl func_0206e178
+	bl NNSi_SndArcLoadSeq
 .L0201c5b4:
 	ldr r1, data_0201c614 @ =0x020d042c
 	movs r0, #0x3a
@@ -714,7 +714,7 @@ func_0201c628: @ 0x0201c628
 	movs r2, #0xc0
 	blx MIi_CpuCopy16
 	ldr r0, data_0201c77c @ =0x020d00bc
-	bl func_0206d688
+	bl NNS_SndArcSetCurrent
 	add sp, #0x1fc
 	add sp, #0x108
 	pop {r4, r5, pc}
@@ -729,10 +729,10 @@ func_0201c628: @ 0x0201c628
 	bl func_0201c998
 	movs r0, #0
 	movs r1, #1
-	bl func_0206d140
+	bl NNS_SndPlayerSetPlayableSeqCount
 	movs r0, #1
 	movs r1, #0x10
-	bl func_0206d140
+	bl NNS_SndPlayerSetPlayableSeqCount
 	ldr r0, data_0201c778 @ =0x020d00ac
 	ldr r1, [r0, #0xc]
 	ldr r0, data_0201c794 @ =0x00001f48
@@ -1122,9 +1122,9 @@ func_0201ca00: @ 0x0201ca00
 	str r1, [r0, #0x10]
 	adds r0, r2, #0
 	movs r7, #0
-	bl func_0206d5e4
+	bl NNS_SndArcGetSeqArcInfo
 	ldr r0, [r0]
-	bl func_0206d45c
+	bl NNS_SndArcGetFileAddress
 	adds r4, r0, #0
 	ldr r0, [r4, #0x18]
 	ldr r6, data_0201cc48 @ =0x7fffffff
@@ -1136,7 +1136,7 @@ func_0201ca00: @ 0x0201ca00
 .L0201ca38:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl func_0206e780
+	bl NNSi_SndSeqArcGetSeqInfo
 	ldr r0, [r0]
 	cmp r6, r0
 	bls .L0201ca48
@@ -1172,7 +1172,7 @@ func_0201ca00: @ 0x0201ca00
 	movs r1, #0
 	ldrsh r1, [r5, r1]
 	adds r0, r4, #0
-	bl func_0206e780
+	bl NNSi_SndSeqArcGetSeqInfo
 	adds r1, r0, #0
 	ldr r0, [sp, #0x28]
 	ldr r1, [r1]
@@ -1225,7 +1225,7 @@ func_0201ca00: @ 0x0201ca00
 	movs r1, #0
 	ldrsh r1, [r2, r1]
 	adds r0, r4, #0
-	bl func_0206e780
+	bl NNSi_SndSeqArcGetSeqInfo
 	adds r1, r0, #0
 	ldr r0, [sp, #0x28]
 	ldr r1, [r1]
@@ -1244,10 +1244,10 @@ func_0201ca00: @ 0x0201ca00
 	blo .L0201cae2
 .L0201cb10:
 	ldr r0, [sp, #8]
-	bl func_0206d598
+	bl NNS_SndArcGetBankInfo
 	str r0, [sp, #0x20]
 	ldr r0, [r0]
-	bl func_0206d4e0
+	bl NNS_SndArcGetFileSize
 	adds r0, #0xbf
 	movs r1, #0x20
 	adds r4, r0, #0
@@ -1266,7 +1266,7 @@ func_0201ca00: @ 0x0201ca00
 	ldr r0, [r0]
 	adds r2, r4, #0
 	movs r3, #0
-	bl func_0206d47c
+	bl NNS_SndArcReadFile
 	ldr r0, [sp, #0x1c]
 	adds r1, r4, #0
 	blx DC_StoreRange
@@ -1348,7 +1348,7 @@ func_0201ca00: @ 0x0201ca00
 	subs r1, r4, r0
 	ldr r0, [sp, #0x18]
 	str r1, [r0, #0x14]
-	bl func_0206d67c
+	bl NNS_SndArcGetCurrent
 	adds r3, r0, #0
 	ldr r0, [sp, #0x20]
 	adds r1, r4, #0
@@ -1357,7 +1357,7 @@ func_0201ca00: @ 0x0201ca00
 	str r0, [sp]
 	ldr r0, [sp, #4]
 	adds r1, #0x20
-	bl func_0206d9cc
+	bl NNS_SndHeapAlloc
 	adds r5, r0, #0
 	ldr r0, [sp, #0x18]
 	adds r1, r5, #0
@@ -1366,7 +1366,7 @@ func_0201ca00: @ 0x0201ca00
 	ldr r0, [sp, #0x20]
 	adds r1, r5, #0
 	ldr r0, [r0]
-	bl func_0206d448
+	bl NNS_SndArcSetFileAddress
 	blx DC_StoreAll
 	blx DC_WaitWriteBufferEmpty
 	movs r0, #0
@@ -1375,7 +1375,7 @@ func_0201ca00: @ 0x0201ca00
 	ldr r2, [sp, #4]
 	movs r1, #0xfd
 	movs r3, #1
-	bl func_0206e044
+	bl NNSi_SndArcLoadBank
 	ldr r0, [sp, #0x18]
 	bl Heap_Free
 	ldr r0, [sp, #0x1c]
@@ -1719,25 +1719,25 @@ func_0201ce80: @ 0x0201ce80
 	blx OS_DisableInterrupts
 	str r0, [sp]
 	adds r0, r4, #0
-	bl func_0206d688
+	bl NNS_SndArcSetCurrent
 	adds r4, r0, #0
 	adds r0, r7, #0
-	bl func_0206d45c
+	bl NNS_SndArcGetFileAddress
 	cmp r5, r0
 	bne .L0201ceae
 	adds r0, r7, #0
 	movs r1, #0
-	bl func_0206d448
+	bl NNS_SndArcSetFileAddress
 .L0201ceae:
 	adds r0, r4, #0
-	bl func_0206d688
+	bl NNS_SndArcSetCurrent
 	ldr r0, [sp]
 	blx OS_RestoreInterrupts
 	adds r0, r5, #0
 	adds r1, r5, r6
-	bl func_020751c4
+	bl SND_InvalidateBankData
 	adds r0, r5, #0
-	bl func_020758fc
+	bl SND_DestroyBank
 .L0201cec8:
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00

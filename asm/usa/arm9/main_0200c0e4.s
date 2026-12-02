@@ -4053,7 +4053,7 @@ func_0200dee8: @ 0x0200dee8
 	mvns r0, r0
 	bx r3
 data_0200def0: @ 0x0200def0
-	.word func_02076c24
+	.word FS_Init
 
 	thumb_func_start File_Read
 File_Read: @ 0x0200def4

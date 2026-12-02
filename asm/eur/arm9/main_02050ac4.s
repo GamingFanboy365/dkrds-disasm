@@ -2398,7 +2398,7 @@ func_02051d30: @ 0x02051d30
 	subs r0, r0, r1
 	ldr r1, data_02051ec8 @ =0x020d3570
 	str r0, [r1, #4]
-	bl func_0207a574
+	bl PM_SetAmpGain
 	adds r0, r4, #0
 	bl func_02051cc0
 	b .L02051dc0
@@ -2438,7 +2438,7 @@ func_02051d30: @ 0x02051d30
 	str r0, [r1, #4]
 	b .L02051dc0
 .L02051db6:
-	bl func_0207a574
+	bl PM_SetAmpGain
 	adds r0, r4, #0
 	bl func_02051cc0
 .L02051dc0:

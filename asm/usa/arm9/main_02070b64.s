@@ -5934,8 +5934,8 @@ OS_LoadContext: @ 0x02073760
 data_020737a0: @ 0x020737a0
 	.word CPi_RestoreContext
 
-	thumb_func_start func_020737a4
-func_020737a4: @ 0x020737a4
+	thumb_func_start OS_IsRunOnEmulator
+OS_IsRunOnEmulator: @ 0x020737a4
 	movs r0, #0
 	bx lr
 

@@ -5968,7 +5968,7 @@ Game_Init: @ 0x0203f078
 	bl RTC_Init
 	bl func_02019aa4
 	bl PXI_Init
-	bl func_0206fa38
+	bl FX_Init
 	bl GX_Init
 	bl G3X_Init
 	movs r0, #3
@@ -6025,9 +6025,9 @@ Game_Init: @ 0x0203f078
 	str r1, [r0, #0x48]
 	str r2, [r0, #0x4c]
 	ldr r0, data_0203f358 @ =0x020d0c70
-	bl func_02079228
+	bl PM_AppendPreSleepCallback
 	ldr r0, data_0203f35c @ =0x020d0c4c
-	bl func_02079248
+	bl PM_AppendPostSleepCallback
 	ldr r1, data_0203f350 @ =0x020d0c04
 	movs r2, #0
 	ldr r0, data_0203f360 @ =0x027e0b88

@@ -4674,7 +4674,7 @@ AOSSi_WLANConnect: @ 0x02116e70
 .Lov05_0211701a:
 	ldr r0, [sp, #8]
 	ldr r1, ov05_data_0211704c @ =0x02148c60
-	bl ov05_func_021173f4
+	bl Set_WLLA_LINK_STAT
 	ldr r0, [sp, #0xc]
 	add sp, #0x4c
 	pop {r4, r5, r6, r7}
@@ -4693,7 +4693,7 @@ ov05_data_0211703c: @ 0x0211703c
 ov05_data_02117040: @ 0x02117040
 	.word 0x003fec42
 ov05_data_02117044: @ 0x02117044
-	.word ov05_func_021173cc
+	.word aosslink_alarmCallback
 ov05_data_02117048: @ 0x02117048
 	.word 0x00030000
 ov05_data_0211704c: @ 0x0211704c
@@ -4823,7 +4823,7 @@ ov05_data_021171d4: @ 0x021171d4
 ov05_data_021171d8: @ 0x021171d8
 	.word 0x003fec42
 ov05_data_021171dc: @ 0x021171dc
-	.word ov05_func_021173cc
+	.word aosslink_alarmCallback
 ov05_data_021171e0: @ 0x021171e0
 	.word 0x02148be0
 
@@ -4931,8 +4931,8 @@ ov05_data_021172d0: @ 0x021172d0
 ov05_data_021172d8: @ 0x021172d8
 	.word 0x02148bc0
 
-	thumb_func_start ov05_func_021172dc
-ov05_func_021172dc: @ 0x021172dc
+	thumb_func_start AOSSi_InitLocal
+AOSSi_InitLocal: @ 0x021172dc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -5037,10 +5037,10 @@ ov05_data_021173c0: @ 0x021173c0
 ov05_data_021173c4: @ 0x021173c4
 	.word 0x02148bc8
 ov05_data_021173c8: @ 0x021173c8
-	.word ov05_func_021173e0
+	.word aoss_apc_callback
 
-	thumb_func_start ov05_func_021173cc
-ov05_func_021173cc: @ 0x021173cc
+	thumb_func_start aosslink_alarmCallback
+aosslink_alarmCallback: @ 0x021173cc
 	adds r1, r0, #0
 	ldr r0, ov05_data_021173d8 @ =0x02148be0
 	movs r2, #0
@@ -5052,8 +5052,8 @@ ov05_data_021173d8: @ 0x021173d8
 ov05_data_021173dc: @ 0x021173dc
 	.word OS_SendMessage
 
-	thumb_func_start ov05_func_021173e0
-ov05_func_021173e0: @ 0x021173e0
+	thumb_func_start aoss_apc_callback
+aoss_apc_callback: @ 0x021173e0
 	adds r1, r0, #0
 	ldr r0, ov05_data_021173ec @ =0x02148be0
 	movs r2, #0
@@ -5065,8 +5065,8 @@ ov05_data_021173ec: @ 0x021173ec
 ov05_data_021173f0: @ 0x021173f0
 	.word OS_SendMessage
 
-	thumb_func_start ov05_func_021173f4
-ov05_func_021173f4: @ 0x021173f4
+	thumb_func_start Set_WLLA_LINK_STAT
+Set_WLLA_LINK_STAT: @ 0x021173f4
 	adds r3, r0, #0
 	str r2, [r3]
 	adds r0, r1, #0
@@ -5074,7 +5074,7 @@ ov05_func_021173f4: @ 0x021173f4
 	ldr r3, ov05_data_02117400 @ =0x02117439
 	bx r3
 ov05_data_02117400: @ 0x02117400
-	.word ov05_func_02117438
+	.word Set_WLLA_BSS_INFO
 
 	thumb_func_start ov05_func_02117404
 ov05_func_02117404: @ 0x02117404
@@ -5103,8 +5103,8 @@ ov05_func_02117404: @ 0x02117404
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02117438
-ov05_func_02117438: @ 0x02117438
+	thumb_func_start Set_WLLA_BSS_INFO
+Set_WLLA_BSS_INFO: @ 0x02117438
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -5459,7 +5459,7 @@ ov05_func_021176e8: @ 0x021176e8
 	ldr r0, [r0]
 	cmp r0, #7
 	bne .Lov05_02117714
-	bl func_0206b1ac
+	bl WCM_DisconnectAsync
 	cmp r0, #3
 	bne .Lov05_02117714
 	movs r1, #4

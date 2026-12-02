@@ -462,10 +462,10 @@ WM_StartDataSharing: @ 0x0207d2a0
 	movs r0, #6
 	pop {r4, r5, r6, r7, pc}
 .L0207d2de:
-	bl func_0207c478
+	bl WM_GetAID
 	adds r6, r0, #0
 	bne .L0207d2ec
-	bl func_0207c4c4
+	bl WMi_GetMPReadyAIDs
 	str r0, [sp, #0x10]
 .L0207d2ec:
 	movs r2, #0x82
@@ -650,13 +650,13 @@ data_0207d440: @ 0x0207d440
 data_0207d444: @ 0x0207d444
 	.word 0x0000080e
 data_0207d448: @ 0x0207d448
-	.word func_0207d780
+	.word WmDataSharingGetNextIndex
 data_0207d44c: @ 0x0207d44c
 	.word 0x00000814
 data_0207d450: @ 0x0207d450
 	.word 0x00000816
 data_0207d454: @ 0x0207d454
-	.word func_0207d6f0
+	.word WmDataSharingSetDataCallback
 data_0207d458: @ 0x0207d458
 	.word 0x0000ffff
 data_0207d45c: @ 0x0207d45c
@@ -664,7 +664,7 @@ data_0207d45c: @ 0x0207d45c
 data_0207d460: @ 0x0207d460
 	.word 0x0000081c
 data_0207d464: @ 0x0207d464
-	.word func_0207d83c
+	.word WmDataSharingGetPrevIndex
 
 	thumb_func_start WM_EndDataSharing
 WM_EndDataSharing: @ 0x0207d468
@@ -730,10 +730,10 @@ WM_StepDataSharing: @ 0x0207d49c
 	movs r0, #6
 	pop {r4, r5, r6, r7, pc}
 .L0207d4d6:
-	bl func_0207c478
+	bl WM_GetAID
 	adds r6, r0, #0
 	bne .L0207d4e4
-	bl func_0207c4c4
+	bl WMi_GetMPReadyAIDs
 	str r0, [sp, #0x18]
 .L0207d4e4:
 	ldr r0, data_0207d6d4 @ =0x0000081c
@@ -886,7 +886,7 @@ WM_StepDataSharing: @ 0x0207d49c
 	ldr r2, [sp, #0xc]
 	adds r0, r5, #0
 	movs r1, #0
-	bl func_0207d8e0
+	bl WmDataSharingReceiveData
 	ldr r0, data_0207d6e4 @ =0x00000818
 	ldrh r0, [r5, r0]
 	cmp r0, #0
@@ -992,7 +992,7 @@ WM_StepDataSharing: @ 0x0207d49c
 data_0207d6d4: @ 0x0207d6d4
 	.word 0x0000081c
 data_0207d6d8: @ 0x0207d6d8
-	.word func_0207d6f0
+	.word WmDataSharingSetDataCallback
 data_0207d6dc: @ 0x0207d6dc
 	.word 0x0000ffff
 data_0207d6e0: @ 0x0207d6e0
@@ -1004,8 +1004,8 @@ data_0207d6e8: @ 0x0207d6e8
 data_0207d6ec: @ 0x0207d6ec
 	.word 0x0000080e
 
-	thumb_func_start func_0207d6f0
-func_0207d6f0: @ 0x0207d6f0
+	thumb_func_start WmDataSharingSetDataCallback
+WmDataSharingSetDataCallback: @ 0x0207d6f0
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl func_0207c118
@@ -1029,7 +1029,7 @@ func_0207d6f0: @ 0x0207d6f0
 	ldr r0, [r5, #0x20]
 	cmp r4, r0
 	bne .L0207d76c
-	bl func_0207c478
+	bl WM_GetAID
 	ldrh r1, [r5, #2]
 	cmp r1, #0
 	bne .L0207d74a
@@ -1074,16 +1074,16 @@ func_0207d6f0: @ 0x0207d6f0
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 data_0207d770: @ 0x0207d770
-	.word func_0207d780
+	.word WmDataSharingGetNextIndex
 data_0207d774: @ 0x0207d774
-	.word func_0207d83c
+	.word WmDataSharingGetPrevIndex
 data_0207d778: @ 0x0207d778
 	.word 0x0000080a
 data_0207d77c: @ 0x0207d77c
 	.word 0x0000081c
 
-	thumb_func_start func_0207d780
-func_0207d780: @ 0x0207d780
+	thumb_func_start WmDataSharingGetNextIndex
+WmDataSharingGetNextIndex: @ 0x0207d780
 	push {r4, r5, r6, lr}
 	adds r2, r0, #0
 	ldr r4, [r2, #0x1c]
@@ -1117,7 +1117,7 @@ func_0207d780: @ 0x0207d780
 	ldrh r1, [r2, #0x12]
 	ldr r2, [r2, #0xc]
 	adds r0, r4, #0
-	bl func_0207d8e0
+	bl WmDataSharingReceiveData
 	adds r0, r4, #0
 	movs r1, #0
 	bl func_0207d96c
@@ -1179,8 +1179,8 @@ data_0207d834: @ 0x0207d834
 data_0207d838: @ 0x0207d838
 	.word 0x0000081c
 
-	thumb_func_start func_0207d83c
-func_0207d83c: @ 0x0207d83c
+	thumb_func_start WmDataSharingGetPrevIndex
+WmDataSharingGetPrevIndex: @ 0x0207d83c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r4, [r5, #0x1c]
@@ -1213,7 +1213,7 @@ func_0207d83c: @ 0x0207d83c
 	ldrh r6, [r5, #0x10]
 	str r0, [sp]
 	ldrh r7, [r0]
-	bl func_0207c478
+	bl WM_GetAID
 	ldr r1, data_0207d8d4 @ =0x00000814
 	ldrh r1, [r4, r1]
 	cmp r6, r1
@@ -1267,8 +1267,8 @@ data_0207d8d8: @ 0x0207d8d8
 data_0207d8dc: @ 0x0207d8dc
 	.word 0x0000081c
 
-	thumb_func_start func_0207d8e0
-func_0207d8e0: @ 0x0207d8e0
+	thumb_func_start WmDataSharingReceiveData
+WmDataSharingReceiveData: @ 0x0207d8e0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r3, r1, #0
@@ -1353,7 +1353,7 @@ func_0207d96c: @ 0x0207d96c
 	ldrh r1, [r4, r1]
 	cmp r1, #0
 	bne .L0207da46
-	bl func_0207c4c4
+	bl WMi_GetMPReadyAIDs
 	ldr r2, data_0207da50 @ =0x00000808
 	str r0, [sp, #0x10]
 	ldrh r6, [r4, r2]
@@ -1460,7 +1460,7 @@ data_0207da50: @ 0x0207da50
 data_0207da54: @ 0x0207da54
 	.word 0x0000080e
 data_0207da58: @ 0x0207da58
-	.word func_0207d6f0
+	.word WmDataSharingSetDataCallback
 data_0207da5c: @ 0x0207da5c
 	.word 0x0000ffff
 data_0207da60: @ 0x0207da60

@@ -3725,8 +3725,8 @@ ov05_func_02112558: @ 0x02112558
 ov05_data_02112560: @ 0x02112560
 	.word func_02088e60
 
-	thumb_func_start ov05_func_02112564
-ov05_func_02112564: @ 0x02112564
+	thumb_func_start RefStringFree
+RefStringFree: @ 0x02112564
 	ldr r3, ov05_data_0211256c @ =0x0212f718
 	ldr r0, [r0]
 	bx r3
@@ -3765,7 +3765,7 @@ ov05_data_021125a0: @ 0x021125a0
 ov05_data_021125a4: @ 0x021125a4
 	.word ov05_func_0211254c
 ov05_data_021125a8: @ 0x021125a8
-	.word ov05_func_02112564
+	.word RefStringFree
 
 	thumb_func_start SBRefStrHashCleanup
 SBRefStrHashCleanup: @ 0x021125ac
@@ -5119,8 +5119,8 @@ ov05_data_02112f10: @ 0x02112f10
 ov05_data_02112f14: @ 0x02112f14
 	.word 0x0000049c
 
-	thumb_func_start ov05_func_02112f18
-ov05_func_02112f18: @ 0x02112f18
+	thumb_func_start StrCaseKeyCompare
+StrCaseKeyCompare: @ 0x02112f18
 	push {r3, r4, r5, lr}
 	adds r5, r1, #0
 	ldr r1, ov05_data_02112f58 @ =0x02147dec
@@ -5160,8 +5160,8 @@ ov05_data_02112f60: @ 0x02112f60
 ov05_data_02112f64: @ 0x02112f64
 	.word 0x0000049c
 
-	thumb_func_start ov05_func_02112f68
-ov05_func_02112f68: @ 0x02112f68
+	thumb_func_start StrNoCaseKeyCompare
+StrNoCaseKeyCompare: @ 0x02112f68
 	push {r3, r4, r5, lr}
 	adds r5, r1, #0
 	ldr r1, ov05_data_02112fa8 @ =0x02147dec
@@ -5247,9 +5247,9 @@ ov05_data_02112ffc: @ 0x02112ffc
 ov05_data_02113000: @ 0x02113000
 	.word ov05_func_02112e84
 ov05_data_02113004: @ 0x02113004
-	.word ov05_func_02112f18
+	.word StrCaseKeyCompare
 ov05_data_02113008: @ 0x02113008
-	.word ov05_func_02112f68
+	.word StrNoCaseKeyCompare
 ov05_data_0211300c: @ 0x0211300c
 	.word 0x00000498
 ov05_data_02113010: @ 0x02113010

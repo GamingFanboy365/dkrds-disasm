@@ -1282,7 +1282,7 @@ ov05_func_0210d370: @ 0x0210d370
 	ldr r0, ov05_data_0210d3b0 @ =0x02143efc
 	mvns r1, r1
 	str r1, [r0]
-	bl ov05_func_0210d988
+	bl ClosePendingCallbacks
 	ldr r0, ov05_data_0210d3b4 @ =0x02147610
 	ldr r0, [r0, #0xc]
 	cmp r0, #0
@@ -1335,7 +1335,7 @@ ov05_func_0210d3d0: @ 0x0210d3d0
 	movs r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov05_0210d3ee:
-	bl ov05_func_0210d56c
+	bl SocketReadable
 	cmp r0, #0
 	beq .Lov05_0210d484
 	movs r7, #1
@@ -1407,7 +1407,7 @@ ov05_func_0210d3d0: @ 0x0210d3d0
 .Lov05_0210d478:
 	str r0, [r4]
 	ldr r0, [r6]
-	bl ov05_func_0210d56c
+	bl SocketReadable
 	cmp r0, #0
 	bne .Lov05_0210d3fe
 .Lov05_0210d484:
@@ -1542,8 +1542,8 @@ value_for_key_safe: @ 0x0210d558
 ov05_data_0210d568: @ 0x0210d568
 	.word ov05_data_02143f68
 
-	thumb_func_start ov05_func_0210d56c
-ov05_func_0210d56c: @ 0x0210d56c
+	thumb_func_start SocketReadable
+SocketReadable: @ 0x0210d56c
 	ldr r3, ov05_data_0210d570 @ =0x02105435
 	bx r3
 ov05_data_0210d570: @ 0x0210d570
@@ -2071,8 +2071,8 @@ CallReqCallback: @ 0x0210d8e4
 ov05_data_0210d984: @ 0x0210d984
 	.word 0x02147610
 
-	thumb_func_start ov05_func_0210d988
-ov05_func_0210d988: @ 0x0210d988
+	thumb_func_start ClosePendingCallbacks
+ClosePendingCallbacks: @ 0x0210d988
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	ldr r0, ov05_data_0210d9f8 @ =0x02147610
@@ -2139,8 +2139,8 @@ ov05_data_0210da00: @ 0x0210da00
 ov05_data_0210da04: @ 0x0210da04
 	.word ov05_data_02143efc
 
-	thumb_func_start ov05_func_0210da08
-ov05_func_0210da08: @ 0x0210da08
+	thumb_func_start GetTeamIndex
+GetTeamIndex: @ 0x0210da08
 	push {r3, lr}
 	cmp r0, #0
 	bne .Lov05_0210da12
@@ -2159,8 +2159,8 @@ ov05_func_0210da08: @ 0x0210da08
 ov05_data_0210da24: @ 0x0210da24
 	.word 0x02147610
 
-	thumb_func_start ov05_func_0210da28
-ov05_func_0210da28: @ 0x0210da28
+	thumb_func_start GetPlayerIndex
+GetPlayerIndex: @ 0x0210da28
 	push {r3, lr}
 	cmp r0, #0
 	bne .Lov05_0210da32
@@ -2297,7 +2297,7 @@ ov05_func_0210db04: @ 0x0210db04
 	adds r5, r0, #0
 	adds r6, r2, #0
 	adds r7, r3, #0
-	bl ov05_func_0210da08
+	bl GetTeamIndex
 	adds r3, r0, #0
 	ldr r1, ov05_data_0210db38 @ =0x02143fe4
 	add r0, sp, #4
@@ -2327,7 +2327,7 @@ ov05_func_0210db3c: @ 0x0210db3c
 	ldr r1, [sp, #0x64]
 	adds r6, r2, #0
 	str r3, [sp, #8]
-	bl ov05_func_0210da08
+	bl GetTeamIndex
 	adds r3, r0, #0
 	ldr r1, ov05_data_0210db78 @ =0x02143fe4
 	add r0, sp, #0x10
@@ -2357,7 +2357,7 @@ ov05_func_0210db7c: @ 0x0210db7c
 	adds r5, r0, #0
 	adds r6, r2, #0
 	adds r7, r3, #0
-	bl ov05_func_0210da08
+	bl GetTeamIndex
 	adds r3, r0, #0
 	ldr r1, ov05_data_0210dbb0 @ =0x02143fe4
 	add r0, sp, #4
@@ -2385,7 +2385,7 @@ ov05_func_0210dbb4: @ 0x0210dbb4
 	adds r5, r0, #0
 	adds r6, r2, #0
 	adds r7, r3, #0
-	bl ov05_func_0210da28
+	bl GetPlayerIndex
 	adds r3, r0, #0
 	ldr r1, ov05_data_0210dbe8 @ =0x02143fec
 	add r0, sp, #4
@@ -2415,7 +2415,7 @@ ov05_func_0210dbec: @ 0x0210dbec
 	ldr r1, [sp, #0x64]
 	adds r6, r2, #0
 	str r3, [sp, #8]
-	bl ov05_func_0210da28
+	bl GetPlayerIndex
 	adds r3, r0, #0
 	ldr r1, ov05_data_0210dc28 @ =0x02143fec
 	add r0, sp, #0x10
@@ -2445,7 +2445,7 @@ ov05_func_0210dc2c: @ 0x0210dc2c
 	adds r5, r0, #0
 	adds r6, r2, #0
 	adds r7, r3, #0
-	bl ov05_func_0210da28
+	bl GetPlayerIndex
 	adds r3, r0, #0
 	ldr r1, ov05_data_0210dc60 @ =0x02143fec
 	add r0, sp, #4
@@ -4388,8 +4388,8 @@ gt2CloseConnectionHard: @ 0x0210ea0c
 ov05_data_0210ea14: @ 0x0210ea14
 	.word gti2CloseConnection
 
-	thumb_func_start ov05_func_0210ea18
-ov05_func_0210ea18: @ 0x0210ea18
+	thumb_func_start gti2CloseAllConnectionsHardMap
+gti2CloseAllConnectionsHardMap: @ 0x0210ea18
 	ldr r3, ov05_data_0210ea20 @ =0x0210ea0d
 	ldr r0, [r0]
 	bx r3
@@ -4418,7 +4418,7 @@ gt2CloseAllConnectionsHard: @ 0x0210ea24
 ov05_data_0210ea44: @ 0x0210ea44
 	.word 0x02147a40
 ov05_data_0210ea48: @ 0x0210ea48
-	.word ov05_func_0210ea18
+	.word gti2CloseAllConnectionsHardMap
 
 	thumb_func_start ov05_func_0210ea4c
 ov05_func_0210ea4c: @ 0x0210ea4c
@@ -5665,7 +5665,7 @@ gti2HandlePing: @ 0x0210f350
 	ldr r3, ov05_data_0210f354 @ =0x0210fc11
 	bx r3
 ov05_data_0210f354: @ 0x0210f354
-	.word ov05_func_0210fc10
+	.word gti2SendPong
 
 	thumb_func_start gti2HandlePong
 gti2HandlePong: @ 0x0210f358
@@ -6844,8 +6844,8 @@ gti2SendNack: @ 0x0210fbb8
 ov05_data_0210fc0c: @ 0x0210fc0c
 	.word ov05_data_021442d8
 
-	thumb_func_start ov05_func_0210fc10
-ov05_func_0210fc10: @ 0x0210fc10
+	thumb_func_start gti2SendPong
+gti2SendPong: @ 0x0210fc10
 	movs r3, #0x67
 	strb r3, [r1, #2]
 	ldr r3, ov05_data_0210fc18 @ =0x0210e649
@@ -6978,8 +6978,8 @@ ov05_func_0210fcd8: @ 0x0210fcd8
 	asrs r0, r0, #0x10
 	bx lr
 
-	thumb_func_start ov05_func_0210fcf4
-ov05_func_0210fcf4: @ 0x0210fcf4
+	thumb_func_start gti2ConnectionFree
+gti2ConnectionFree: @ 0x0210fcf4
 	ldr r3, ov05_data_0210fcfc @ =0x0210e815
 	ldr r0, [r0]
 	bx r3
@@ -7176,7 +7176,7 @@ ov05_data_0210fe7c: @ 0x0210fe7c
 ov05_data_0210fe80: @ 0x0210fe80
 	.word ov05_func_0210fcc4
 ov05_data_0210fe84: @ 0x0210fe84
-	.word ov05_func_0210fcf4
+	.word gti2ConnectionFree
 
 	thumb_func_start gti2CloseSocket
 gti2CloseSocket: @ 0x0210fe88

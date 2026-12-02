@@ -342,7 +342,7 @@ SOC_Cleanup: @ 0x02060bbc
 	ldr r3, data_02060bc0 @ =0x020606ed
 	bx r3
 data_02060bc0: @ 0x02060bc0
-	.word func_020606ec
+	.word SOCL_Cleanup
 
 	thumb_func_start SOC_Startup
 SOC_Startup: @ 0x02060bc4

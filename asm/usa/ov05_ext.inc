@@ -22,7 +22,7 @@
 	.thumb_set DWC_GetGsProfileId, 0x0205e9f5
 	.thumb_set DWC_SetGsProfileId, 0x0205eabd
 	.thumb_set DWC_LoginIdToUserName, 0x0205eadd
-	.thumb_set func_02060614, 0x02060615
+	.thumb_set SOCL_CalmDown, 0x02060615
 	.thumb_set SOCL_GetHostID, 0x02060761
 	.thumb_set SOC_Poll, 0x02060a51
 	.thumb_set SOC_U32to4U8, 0x02060ae1
@@ -65,8 +65,8 @@
 	.thumb_set func_02066dc8, 0x02066dc9
 	.thumb_set CPS_SetSslHandshakePriority, 0x02066e4d
 	.thumb_set WCM_GetPhase, 0x02069909
-	.thumb_set func_02069930, 0x02069931
-	.thumb_set func_02069abc, 0x02069abd
+	.thumb_set WCM_TerminateAsync, 0x02069931
+	.thumb_set WCM_DisconnectAsync, 0x02069abd
 	.thumb_set func_02069b90, 0x02069b91
 	.thumb_set func_02069d30, 0x02069d31
 	.thumb_set func_02069ed0, 0x02069ed1
@@ -99,18 +99,18 @@
 	.thumb_set NNS_G2dCharCanvasDrawChar, 0x0206b8b9
 	.thumb_set func_0206c218, 0x0206c219
 	.thumb_set func_0206c294, 0x0206c295
-	.thumb_set func_0206c6d8, 0x0206c6d9
-	.thumb_set func_0206c700, 0x0206c701
-	.thumb_set func_0206cfc8, 0x0206cfc9
-	.thumb_set func_0206d04c, 0x0206d04d
-	.thumb_set func_0206d0a4, 0x0206d0a5
-	.thumb_set func_0206d0b8, 0x0206d0b9
-	.thumb_set func_0206d698, 0x0206d699
-	.thumb_set func_0206e3dc, 0x0206e3dd
-	.thumb_set func_0206e490, 0x0206e491
+	.thumb_set NNS_SndMain, 0x0206c6d9
+	.thumb_set NNS_SndInit, 0x0206c701
+	.thumb_set NNS_SndPlayerSetTrackModSpeed, 0x0206cfc9
+	.thumb_set NNS_SndPlayerSetVolume, 0x0206d04d
+	.thumb_set NNS_SndHandleInit, 0x0206d0a5
+	.thumb_set NNS_SndPlayerStopSeq, 0x0206d0b9
+	.thumb_set NNS_SndArcInitOnMemory, 0x0206d699
+	.thumb_set NNS_SndArcPlayerStartSeqArc, 0x0206e3dd
+	.thumb_set NNS_SndArcPlayerSetup, 0x0206e491
 	.thumb_set CP_DivS32, 0x0206f3a5
 	.thumb_set CP_ModS32, 0x0206f3cd
-	.thumb_set func_0206fa38, 0x0206fa39
+	.thumb_set FX_Init, 0x0206fa39
 	.thumb_set GX_VBlankIntr, 0x0206fb69
 	.thumb_set GX_DispOff, 0x0206fb8d
 	.thumb_set GX_DispOn, 0x0206fbb9
@@ -230,16 +230,16 @@
 	.thumb_set PXI_SetFifoRecvCallback, 0x02075b89
 	.thumb_set PXI_IsCallbackReady, 0x02075bd5
 	.thumb_set PXI_SendWordByFifo, 0x02075bf9
-	.thumb_set func_02076828, 0x02076829
-	.thumb_set func_0207686c, 0x0207686d
+	.thumb_set FS_InitArchive, 0x02076829
+	.thumb_set FS_RegisterArchiveName, 0x0207686d
 	.thumb_set FS_ReleaseArchiveName, 0x020768d1
-	.thumb_set func_02076920, 0x02076921
+	.thumb_set FS_LoadArchive, 0x02076921
 	.thumb_set FS_UnloadArchive, 0x02076965
-	.thumb_set func_020769d8, 0x020769d9
+	.thumb_set FS_LoadArchiveTables, 0x020769d9
 	.thumb_set FS_UnloadArchiveTables, 0x02076a8d
-	.thumb_set func_02076bac, 0x02076bad
+	.thumb_set FS_SetArchiveProc, 0x02076bad
 	.thumb_set func_02076bc0, 0x02076bc1
-	.thumb_set func_02076c24, 0x02076c25
+	.thumb_set FS_Init, 0x02076c25
 	.thumb_set FS_InitFile, 0x02076c3d
 	.thumb_set FS_OpenFile, 0x02076e11
 	.thumb_set FS_CloseFile, 0x02076e3d
@@ -267,7 +267,7 @@
 	.thumb_set RTC_ConvertDateTimeToSecond, 0x020797d5
 	.thumb_set CARD_LockRom, 0x02079aad
 	.thumb_set CARD_UnlockRom, 0x02079ac1
-	.thumb_set func_0207a3f4, 0x0207a3f5
+	.thumb_set CARDi_ReadRom, 0x0207a3f5
 	.thumb_set WM_SetIndCallback, 0x0207adfd
 	.thumb_set WM_ReadStatus, 0x0207aec1
 	.thumb_set WM_GetAllowedChannel, 0x0207b051

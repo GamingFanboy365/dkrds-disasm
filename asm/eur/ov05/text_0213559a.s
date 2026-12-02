@@ -6114,7 +6114,7 @@ DWCi_InitTransport: @ 0x0213870c
 	beq .Lov05_0213872c
 	cmp r3, #0
 	beq .Lov05_02138728
-	bl ov05_func_02138914
+	bl DWCs_HandleReliableMessage
 	pop {r4, pc}
 .Lov05_02138728:
 	bl ov05_func_021389ac
@@ -6383,8 +6383,8 @@ DWCs_Send: @ 0x021388fc
 	bl gt2Send
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start ov05_func_02138914
-ov05_func_02138914: @ 0x02138914
+	thumb_func_start DWCs_HandleReliableMessage
+DWCs_HandleReliableMessage: @ 0x02138914
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	adds r6, r2, #0

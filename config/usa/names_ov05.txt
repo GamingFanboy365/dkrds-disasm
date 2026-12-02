@@ -1366,3 +1366,7 @@
 0x0212b624 DWCi_IPTlCheckTrigger  # input.o
 0x0212b8e8 DWCi_ITRlIntr  # interrupt.o
 0x02135594 DWCs_HandleReliableMessage  # dwc_transport.c
+# aligned with reference objects of another build (tools/orderalign.py)
+0x0211badc initGame  # main.o
+0x0213b090 checkAp  # dwc_bm_init.c
+0x0213b144 DWC_BM_Init  # dwc_bm_init.c

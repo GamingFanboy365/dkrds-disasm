@@ -4334,7 +4334,7 @@ ov05_func_02118160: @ 0x02118160
 	ldr r0, [r0]
 	cmp r0, #7
 	bne .Lov05_0211818c
-	bl func_02069abc
+	bl WCM_DisconnectAsync
 	cmp r0, #3
 	bne .Lov05_0211818c
 	movs r1, #4
@@ -4846,8 +4846,8 @@ ov05_data_021188d0: @ 0x021188d0
 ov05_data_021188d4: @ 0x021188d4
 	.word ov05_func_02118764
 
-	thumb_func_start ov05_func_021188d8
-ov05_func_021188d8: @ 0x021188d8
+	thumb_func_start taskRelease
+taskRelease: @ 0x021188d8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	str r0, [sp]
@@ -4900,7 +4900,7 @@ ov05_func_021188d8: @ 0x021188d8
 .Lov05_0211893e:
 	ldr r0, ov05_data_02118974 @ =0x0213e2d4
 	ldrh r0, [r0, #2]
-	bl ov05_func_02118b70
+	bl button_disp
 	movs r0, #0
 	ldr r1, ov05_data_02118968 @ =0x02146f28
 	ldr r2, [r1]
@@ -4927,8 +4927,8 @@ ov05_data_02118970: @ 0x02118970
 ov05_data_02118974: @ 0x02118974
 	.word ov05_data_0213e2d4
 
-	thumb_func_start ov05_func_02118978
-ov05_func_02118978: @ 0x02118978
+	thumb_func_start button_taskEnd1
+button_taskEnd1: @ 0x02118978
 	push {r4, r5, r6, lr}
 	adds r1, r0, #0
 	movs r0, #0
@@ -4966,8 +4966,8 @@ ov05_func_02118978: @ 0x02118978
 ov05_data_021189c0: @ 0x021189c0
 	.word 0x02146f28
 
-	thumb_func_start ov05_func_021189c4
-ov05_func_021189c4: @ 0x021189c4
+	thumb_func_start button_taskEnd
+button_taskEnd: @ 0x021189c4
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -4981,7 +4981,7 @@ ov05_func_021189c4: @ 0x021189c4
 	ldr r0, [sp, #4]
 	adds3 r0, r0, 4
 	str r0, [sp, #4]
-	bl ov05_func_02118b70
+	bl button_disp
 	ldr r0, [sp, #4]
 	cmp r0, #0xc0
 	blt .Lov05_021189f2
@@ -4995,10 +4995,10 @@ ov05_func_021189c4: @ 0x021189c4
 ov05_data_021189f8: @ 0x021189f8
 	.word 0x02146f28
 ov05_data_021189fc: @ 0x021189fc
-	.word ov05_func_02118978
+	.word button_taskEnd1
 
-	thumb_func_start ov05_func_02118a00
-ov05_func_02118a00: @ 0x02118a00
+	thumb_func_start button_taskMain
+button_taskMain: @ 0x02118a00
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	ldr r0, ov05_data_02118ad8 @ =0x02146f28
@@ -5031,9 +5031,9 @@ ov05_func_02118a00: @ 0x02118a00
 	adds r0, r7, r0
 	ldr r1, ov05_data_02118ae8 @ =0x0213e2d8
 	adds r2, r6, #0
-	bl ov05_func_0212b04c
+	bl DWCi_Coord2Rect
 	adds r0, r6, #0
-	bl ov05_func_0212b554
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq .Lov05_02118ac2
 	ldr r0, ov05_data_02118ad8 @ =0x02146f28
@@ -5119,10 +5119,10 @@ ov05_data_02118aec: @ 0x02118aec
 ov05_data_02118af0: @ 0x02118af0
 	.word ov05_data_0213e2e6
 ov05_data_02118af4: @ 0x02118af4
-	.word ov05_func_021188d8
+	.word taskRelease
 
-	thumb_func_start ov05_func_02118af8
-ov05_func_02118af8: @ 0x02118af8
+	thumb_func_start button_taskStart1
+button_taskStart1: @ 0x02118af8
 	push {r4, lr}
 	movs r2, #0
 	mvns r4, r2
@@ -5146,10 +5146,10 @@ ov05_func_02118af8: @ 0x02118af8
 ov05_data_02118b20: @ 0x02118b20
 	.word 0x02146f28
 ov05_data_02118b24: @ 0x02118b24
-	.word ov05_func_02118a00
+	.word button_taskMain
 
-	thumb_func_start ov05_func_02118b28
-ov05_func_02118b28: @ 0x02118b28
+	thumb_func_start taskStart
+taskStart: @ 0x02118b28
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -5163,13 +5163,13 @@ ov05_func_02118b28: @ 0x02118b28
 	ldr r0, [sp, #4]
 	subs3 r0, r0, 4
 	str r0, [sp, #4]
-	bl ov05_func_02118b70
+	bl button_disp
 	ldr r0, ov05_data_02118b68 @ =0x0213e2d4
 	ldrh r0, [r0, #2]
 	ldr r1, [sp, #4]
 	cmp r1, r0
 	bgt .Lov05_02118b5e
-	bl ov05_func_02118b70
+	bl button_disp
 	adds r0, r4, #0
 	ldr r1, ov05_data_02118b6c @ =0x02118af9
 	bl DWCi_TSKlChangeFunc
@@ -5182,10 +5182,10 @@ ov05_data_02118b64: @ 0x02118b64
 ov05_data_02118b68: @ 0x02118b68
 	.word ov05_data_0213e2d4
 ov05_data_02118b6c: @ 0x02118b6c
-	.word ov05_func_02118af8
+	.word button_taskStart1
 
-	thumb_func_start ov05_func_02118b70
-ov05_func_02118b70: @ 0x02118b70
+	thumb_func_start button_disp
+button_disp: @ 0x02118b70
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r3, r0, #0
@@ -5245,8 +5245,8 @@ ov05_data_02118bdc: @ 0x02118bdc
 ov05_data_02118be0: @ 0x02118be0
 	.word ov05_data_0213e2fc
 
-	thumb_func_start ov05_func_02118be4
-ov05_func_02118be4: @ 0x02118be4
+	thumb_func_start DWCi_BTNlDisable
+DWCi_BTNlDisable: @ 0x02118be4
 	movs r1, #1
 	ldr r0, ov05_data_02118bf0 @ =0x02146f28
 	ldr r0, [r0]
@@ -5256,8 +5256,8 @@ ov05_func_02118be4: @ 0x02118be4
 ov05_data_02118bf0: @ 0x02118bf0
 	.word 0x02146f28
 
-	thumb_func_start ov05_func_02118bf4
-ov05_func_02118bf4: @ 0x02118bf4
+	thumb_func_start DWCi_BTNlEnable
+DWCi_BTNlEnable: @ 0x02118bf4
 	movs r1, #0
 	ldr r0, ov05_data_02118c00 @ =0x02146f28
 	ldr r0, [r0]
@@ -5267,8 +5267,8 @@ ov05_func_02118bf4: @ 0x02118bf4
 ov05_data_02118c00: @ 0x02118c00
 	.word 0x02146f28
 
-	thumb_func_start ov05_func_02118c04
-ov05_func_02118c04: @ 0x02118c04
+	thumb_func_start DWCi_BTNlIsEnd
+DWCi_BTNlIsEnd: @ 0x02118c04
 	ldr r0, ov05_data_02118c20 @ =0x02146f28
 	ldr r0, [r0]
 	cmp r0, #0
@@ -5288,8 +5288,8 @@ ov05_func_02118c04: @ 0x02118c04
 ov05_data_02118c20: @ 0x02118c20
 	.word 0x02146f28
 
-	thumb_func_start ov05_func_02118c24
-ov05_func_02118c24: @ 0x02118c24
+	thumb_func_start DWCi_BTNlSetForce
+DWCi_BTNlSetForce: @ 0x02118c24
 	ldr r1, ov05_data_02118c2c @ =0x02146f28
 	ldr r1, [r1]
 	strb r0, [r1, #0x16]
@@ -5297,8 +5297,8 @@ ov05_func_02118c24: @ 0x02118c24
 ov05_data_02118c2c: @ 0x02118c2c
 	.word 0x02146f28
 
-	thumb_func_start ov05_func_02118c30
-ov05_func_02118c30: @ 0x02118c30
+	thumb_func_start DWCi_BTNlSet
+DWCi_BTNlSet: @ 0x02118c30
 	ldr r1, ov05_data_02118c44 @ =0x02146f28
 	ldr r3, [r1]
 	movs r1, #0x16
@@ -5313,8 +5313,8 @@ ov05_func_02118c30: @ 0x02118c30
 ov05_data_02118c44: @ 0x02118c44
 	.word 0x02146f28
 
-	thumb_func_start ov05_func_02118c48
-ov05_func_02118c48: @ 0x02118c48
+	thumb_func_start DWCi_BTNlGet
+DWCi_BTNlGet: @ 0x02118c48
 	ldr r0, ov05_data_02118c54 @ =0x02146f28
 	ldr r1, [r0]
 	movs r0, #0x16
@@ -5324,8 +5324,8 @@ ov05_func_02118c48: @ 0x02118c48
 ov05_data_02118c54: @ 0x02118c54
 	.word 0x02146f28
 
-	thumb_func_start ov05_func_02118c58
-ov05_func_02118c58: @ 0x02118c58
+	thumb_func_start DWCi_BTNlEnd
+DWCi_BTNlEnd: @ 0x02118c58
 	movs r2, #1
 	ldr r0, ov05_data_02118c6c @ =0x02146f28
 	ldr r1, [r0]
@@ -5339,7 +5339,7 @@ ov05_func_02118c58: @ 0x02118c58
 ov05_data_02118c6c: @ 0x02118c6c
 	.word 0x02146f28
 ov05_data_02118c70: @ 0x02118c70
-	.word ov05_func_021189c4
+	.word button_taskEnd
 ov05_data_02118c74: @ 0x02118c74
 	.word DWCi_TSKlChangeFunc
 
@@ -5405,7 +5405,7 @@ DWCi_BTNlInit: @ 0x02118c78
 	movs r2, #1
 	bl DWCi_CELLlSetPriority
 	movs r0, #0xc0
-	bl ov05_func_02118b70
+	bl button_disp
 	movs r0, #0
 	ldr r1, ov05_data_02118d1c @ =0x02118b29
 	adds r2, r0, #0
@@ -5423,7 +5423,7 @@ ov05_data_02118d14: @ 0x02118d14
 ov05_data_02118d18: @ 0x02118d18
 	.word ov05_data_0213e2ec
 ov05_data_02118d1c: @ 0x02118d1c
-	.word ov05_func_02118b28
+	.word taskStart
 
 	thumb_func_start DWCi_COMMENTlDelete
 DWCi_COMMENTlDelete: @ 0x02118d20
@@ -5730,8 +5730,8 @@ ov05_data_02118f70: @ 0x02118f70
 ov05_data_02118f74: @ 0x02118f74
 	.word ov05_data_0213e314
 
-	thumb_func_start ov05_func_02118f78
-ov05_func_02118f78: @ 0x02118f78
+	thumb_func_start DWCi_FOCUSlDelete
+DWCi_FOCUSlDelete: @ 0x02118f78
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	movs r5, #0
@@ -5756,8 +5756,8 @@ ov05_func_02118f78: @ 0x02118f78
 ov05_data_02118fa0: @ 0x02118fa0
 	.word 0x02146f70
 
-	thumb_func_start ov05_func_02118fa4
-ov05_func_02118fa4: @ 0x02118fa4
+	thumb_func_start DWCi_FOCUSlDisp4
+DWCi_FOCUSlDisp4: @ 0x02118fa4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	str r0, [sp]
@@ -5765,7 +5765,7 @@ ov05_func_02118fa4: @ 0x02118fa4
 	str r2, [sp, #8]
 	str r3, [sp, #0xc]
 	movs r6, #6
-	bl ov05_func_02118f78
+	bl DWCi_FOCUSlDelete
 	movs r5, #0
 	adds r4, r5, #0
 	str r5, [sp, #0x10]
@@ -5827,15 +5827,15 @@ ov05_func_02118fa4: @ 0x02118fa4
 ov05_data_02119034: @ 0x02119034
 	.word 0x02146f70
 
-	thumb_func_start ov05_func_02119038
-ov05_func_02119038: @ 0x02119038
+	thumb_func_start DWCi_FOCUSlDisp
+DWCi_FOCUSlDisp: @ 0x02119038
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
 	str r1, [sp]
 	str r2, [sp, #4]
 	str r3, [sp, #8]
-	bl ov05_func_02118f78
+	bl DWCi_FOCUSlDelete
 	movs r6, #0
 	ldr r1, ov05_data_021190a8 @ =0x0213e35c
 	lsls r0, r4, #1
@@ -5886,11 +5886,11 @@ ov05_data_021190a8: @ 0x021190a8
 ov05_data_021190ac: @ 0x021190ac
 	.word 0x02146f70
 
-	thumb_func_start ov05_func_021190b0
-ov05_func_021190b0: @ 0x021190b0
+	thumb_func_start DWCi_FOCUSlEnd
+DWCi_FOCUSlEnd: @ 0x021190b0
 	push {lr}
 	sub sp, #4
-	bl ov05_func_02118f78
+	bl DWCi_FOCUSlDelete
 	ldr r0, ov05_data_021190c4 @ =0x02146f70
 	bl DWCi_HEAPlFree_
 	add sp, #4
@@ -5899,8 +5899,8 @@ ov05_func_021190b0: @ 0x021190b0
 ov05_data_021190c4: @ 0x021190c4
 	.word 0x02146f70
 
-	thumb_func_start ov05_func_021190c8
-ov05_func_021190c8: @ 0x021190c8
+	thumb_func_start DWCi_FOCUSlInit
+DWCi_FOCUSlInit: @ 0x021190c8
 	push {lr}
 	sub sp, #4
 	movs r0, #0x10
@@ -5913,8 +5913,8 @@ ov05_func_021190c8: @ 0x021190c8
 ov05_data_021190dc: @ 0x021190dc
 	.word 0x02146f70
 
-	thumb_func_start ov05_func_021190e0
-ov05_func_021190e0: @ 0x021190e0
+	thumb_func_start headline_taskLoad
+headline_taskLoad: @ 0x021190e0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov05_data_02119104 @ =0x02146f74
@@ -5933,34 +5933,34 @@ ov05_func_021190e0: @ 0x021190e0
 ov05_data_02119104: @ 0x02119104
 	.word 0x02146f74
 
-	thumb_func_start ov05_func_02119108
-ov05_func_02119108: @ 0x02119108
+	thumb_func_start DWCi_HLlLoadList
+DWCi_HLlLoadList: @ 0x02119108
 	push {lr}
 	sub sp, #4
 	bl DWCi_SETTIGNlGet
 	adds r0, #0xf4
 	ldrb r0, [r0]
 	adds3 r0, r0, 2
-	bl ov05_func_02119138
+	bl DWCi_HLlLoad
 	add sp, #4
 	pop {pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02119120
-ov05_func_02119120: @ 0x02119120
+	thumb_func_start DWCi_HLlLoadSet
+DWCi_HLlLoadSet: @ 0x02119120
 	push {lr}
 	sub sp, #4
 	bl DWCi_SETTIGNlGet
 	adds r0, #0xf4
 	ldrb r0, [r0]
 	adds3 r0, r0, 5
-	bl ov05_func_02119138
+	bl DWCi_HLlLoad
 	add sp, #4
 	pop {pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02119138
-ov05_func_02119138: @ 0x02119138
+	thumb_func_start DWCi_HLlLoad
+DWCi_HLlLoad: @ 0x02119138
 	push {r4, lr}
 	lsls r1, r0, #2
 	ldr r0, ov05_data_0211916c @ =0x02141c6c
@@ -5987,7 +5987,7 @@ ov05_data_0211916c: @ 0x0211916c
 ov05_data_02119170: @ 0x02119170
 	.word 0x02146f74
 ov05_data_02119174: @ 0x02119174
-	.word ov05_func_021190e0
+	.word headline_taskLoad
 
 	thumb_func_start DWCi_HLlEnd
 DWCi_HLlEnd: @ 0x02119178

@@ -8209,14 +8209,14 @@ SOCL_IsClosed: @ 0x020605e8
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02060614
-func_02060614: @ 0x02060614
+	thumb_func_start SOCL_CalmDown
+SOCL_CalmDown: @ 0x02060614
 	push {r4, lr}
 	ldr r0, data_0206066c @ =0x020d2f04
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0206064c
-	bl func_02060670
+	bl SOCL_CloseAll
 	adds r4, r0, #0
 	cmp r4, #0
 	bne .L02060646
@@ -8257,8 +8257,8 @@ func_02060614: @ 0x02060614
 data_0206066c: @ 0x0206066c
 	.word 0x020d2f04
 
-	thumb_func_start func_02060670
-func_02060670: @ 0x02060670
+	thumb_func_start SOCL_CloseAll
+SOCL_CloseAll: @ 0x02060670
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r7, data_020606e0 @ =0x020d2f64
@@ -8326,8 +8326,8 @@ data_020606e4: @ 0x020606e4
 data_020606e8: @ 0x020606e8
 	.word 0x020d2f68
 
-	thumb_func_start func_020606ec
-func_020606ec: @ 0x020606ec
+	thumb_func_start SOCL_Cleanup
+SOCL_Cleanup: @ 0x020606ec
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r1, data_02060750 @ =0x020d2efc
@@ -8338,7 +8338,7 @@ func_020606ec: @ 0x020606ec
 	ldr r0, [r0]
 	str r0, [r1]
 .L020606fe:
-	bl func_02060614
+	bl SOCL_CalmDown
 	movs r1, #0x19
 	mvns r4, r1
 	cmp r0, r4
@@ -8347,7 +8347,7 @@ func_020606ec: @ 0x020606ec
 .L0206070c:
 	adds r0, r5, #0
 	bl OS_Sleep
-	bl func_02060614
+	bl SOCL_CalmDown
 	cmp r0, r4
 	beq .L0206070c
 .L0206071a:

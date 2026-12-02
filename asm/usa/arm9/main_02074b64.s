@@ -365,20 +365,20 @@ func_02074fc0: @ 0x02074fc0
 	bl func_02074a48
 	pop {r3, pc}
 
-	thumb_func_start func_02074fd0
-func_02074fd0: @ 0x02074fd0
+	thumb_func_start SND_StopSeq
+SND_StopSeq: @ 0x02074fd0
 	push {r3, lr}
 	movs r2, #0
 	adds r1, r0, #0
 	movs r0, #1
 	adds r3, r2, #0
 	str r2, [sp]
-	bl func_02075260
+	bl SNDi_SetAlarmHandler
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02074fe4
-func_02074fe4: @ 0x02074fe4
+	thumb_func_start SND_PrepareSeq
+SND_PrepareSeq: @ 0x02074fe4
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -389,24 +389,24 @@ func_02074fe4: @ 0x02074fe4
 	adds r1, r6, #0
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl func_02075260
+	bl SNDi_SetAlarmHandler
 	add sp, #4
 	pop {r3, r4, r5, r6, pc}
 
-	thumb_func_start func_02075000
-func_02075000: @ 0x02075000
+	thumb_func_start SND_StartPreparedSeq
+SND_StartPreparedSeq: @ 0x02075000
 	push {r3, lr}
 	movs r2, #0
 	adds r1, r0, #0
 	movs r0, #3
 	adds r3, r2, #0
 	str r2, [sp]
-	bl func_02075260
+	bl SNDi_SetAlarmHandler
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02075014
-func_02075014: @ 0x02075014
+	thumb_func_start SND_PauseSeq
+SND_PauseSeq: @ 0x02075014
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -415,68 +415,68 @@ func_02075014: @ 0x02075014
 	movs r0, #4
 	adds r1, r4, #0
 	str r3, [sp]
-	bl func_02075260
+	bl SNDi_SetAlarmHandler
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start func_0207502c
-func_0207502c: @ 0x0207502c
+	thumb_func_start SND_SetPlayerTempoRatio
+SND_SetPlayerTempoRatio: @ 0x0207502c
 	push {r3, lr}
 	adds r2, r1, #0
 	movs r1, #0x1a
 	movs r3, #2
-	bl func_02075224
+	bl SNDi_SetPlayerParam
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207503c
-func_0207503c: @ 0x0207503c
+	thumb_func_start SND_SetPlayerVolume
+SND_SetPlayerVolume: @ 0x0207503c
 	push {r3, lr}
 	adds r2, r1, #0
 	movs r1, #6
 	movs r3, #2
-	bl func_02075224
+	bl SNDi_SetPlayerParam
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207504c
-func_0207504c: @ 0x0207504c
+	thumb_func_start SND_SetPlayerChannelPriority
+SND_SetPlayerChannelPriority: @ 0x0207504c
 	push {r3, lr}
 	adds r2, r1, #0
 	movs r1, #4
 	movs r3, #1
-	bl func_02075224
+	bl SNDi_SetPlayerParam
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207505c
-func_0207505c: @ 0x0207505c
+	thumb_func_start SND_SetTrackModDepth
+SND_SetTrackModDepth: @ 0x0207505c
 	push {r3, lr}
 	adds r3, r2, #0
 	movs r2, #2
 	str r2, [sp]
 	movs r2, #0xa
-	bl func_02075240
+	bl SNDi_SetTrackParam
 	pop {r3, pc}
 
-	thumb_func_start func_0207506c
-func_0207506c: @ 0x0207506c
+	thumb_func_start SND_SetTrackModSpeed
+SND_SetTrackModSpeed: @ 0x0207506c
 	push {r3, lr}
 	adds r3, r2, #0
 	movs r2, #2
 	str r2, [sp]
 	movs r2, #0xc
-	bl func_02075240
+	bl SNDi_SetTrackParam
 	pop {r3, pc}
 
-	thumb_func_start func_0207507c
-func_0207507c: @ 0x0207507c
+	thumb_func_start SND_SetTrackAllocatableChannel
+SND_SetTrackAllocatableChannel: @ 0x0207507c
 	push {r3, lr}
 	adds r3, r2, #0
 	movs r2, #1
 	str r2, [sp]
 	movs r2, #9
-	bl func_02075240
+	bl SNDi_SetTrackParam
 	pop {r3, pc}
 
 	thumb_func_start func_0207508c
@@ -490,11 +490,11 @@ func_0207508c: @ 0x0207508c
 	movs r0, #9
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02075260
+	bl SNDi_SetAlarmHandler
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_020750a4
-func_020750a4: @ 0x020750a4
+	thumb_func_start SND_StartTimer
+SND_StartTimer: @ 0x020750a4
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -505,12 +505,12 @@ func_020750a4: @ 0x020750a4
 	adds r1, r6, #0
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl func_02075260
+	bl SNDi_SetAlarmHandler
 	add sp, #4
 	pop {r3, r4, r5, r6, pc}
 
-	thumb_func_start func_020750c0
-func_020750c0: @ 0x020750c0
+	thumb_func_start SND_StopTimer
+SND_StopTimer: @ 0x020750c0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r7, r2, #0
@@ -526,7 +526,7 @@ func_020750c0: @ 0x020750c0
 	tst r0, r6
 	beq .L020750e0
 	adds r0, r4, #0
-	bl func_02075750
+	bl SNDi_IncAlarmId
 .L020750e0:
 	adds3 r4, r4, 1
 	lsrs r5, r5, #1
@@ -542,12 +542,12 @@ func_020750c0: @ 0x020750c0
 	ldr r2, [sp, #8]
 	movs r0, #0xd
 	adds r3, r7, #0
-	bl func_02075260
+	bl SNDi_SetAlarmHandler
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02075100
-func_02075100: @ 0x02075100
+	thumb_func_start SND_LockChannel
+SND_LockChannel: @ 0x02075100
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -556,12 +556,12 @@ func_02075100: @ 0x02075100
 	movs r0, #0x1a
 	adds r1, r4, #0
 	str r3, [sp]
-	bl func_02075260
+	bl SNDi_SetAlarmHandler
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start func_02075118
-func_02075118: @ 0x02075118
+	thumb_func_start SND_UnlockChannel
+SND_UnlockChannel: @ 0x02075118
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -570,12 +570,12 @@ func_02075118: @ 0x02075118
 	movs r0, #0x1b
 	adds r1, r4, #0
 	str r3, [sp]
-	bl func_02075260
+	bl SNDi_SetAlarmHandler
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start func_02075130
-func_02075130: @ 0x02075130
+	thumb_func_start SND_SetChannelTimer
+SND_SetChannelTimer: @ 0x02075130
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -584,12 +584,12 @@ func_02075130: @ 0x02075130
 	movs r0, #0x13
 	adds r1, r4, #0
 	str r3, [sp]
-	bl func_02075260
+	bl SNDi_SetAlarmHandler
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start func_02075148
-func_02075148: @ 0x02075148
+	thumb_func_start SND_SetChannelVolume
+SND_SetChannelVolume: @ 0x02075148
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -599,7 +599,7 @@ func_02075148: @ 0x02075148
 	movs r0, #0x14
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02075260
+	bl SNDi_SetAlarmHandler
 	pop {r3, r4, r5, pc}
 
 	thumb_func_start func_02075160
@@ -612,7 +612,7 @@ func_02075160: @ 0x02075160
 	movs r0, #0x15
 	adds r1, r4, #0
 	str r3, [sp]
-	bl func_02075260
+	bl SNDi_SetAlarmHandler
 	add sp, #4
 	pop {r3, r4, pc}
 
@@ -640,12 +640,12 @@ func_02075178: @ 0x02075178
 	orrs r4, r5
 	movs r0, #0xe
 	orrs r3, r4
-	bl func_02075260
+	bl SNDi_SetAlarmHandler
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020751ac
-func_020751ac: @ 0x020751ac
+	thumb_func_start SND_InvalidateSeqData
+SND_InvalidateSeqData: @ 0x020751ac
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -654,12 +654,12 @@ func_020751ac: @ 0x020751ac
 	movs r0, #0x1e
 	adds r1, r4, #0
 	str r3, [sp]
-	bl func_02075260
+	bl SNDi_SetAlarmHandler
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start func_020751c4
-func_020751c4: @ 0x020751c4
+	thumb_func_start SND_InvalidateBankData
+SND_InvalidateBankData: @ 0x020751c4
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -668,12 +668,12 @@ func_020751c4: @ 0x020751c4
 	movs r0, #0x1f
 	adds r1, r4, #0
 	str r3, [sp]
-	bl func_02075260
+	bl SNDi_SetAlarmHandler
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start func_020751dc
-func_020751dc: @ 0x020751dc
+	thumb_func_start SND_InvalidateWaveData
+SND_InvalidateWaveData: @ 0x020751dc
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -682,12 +682,12 @@ func_020751dc: @ 0x020751dc
 	movs r0, #0x20
 	adds r1, r4, #0
 	str r3, [sp]
-	bl func_02075260
+	bl SNDi_SetAlarmHandler
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start func_020751f4
-func_020751f4: @ 0x020751f4
+	thumb_func_start SND_SetOutputSelector
+SND_SetOutputSelector: @ 0x020751f4
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -698,7 +698,7 @@ func_020751f4: @ 0x020751f4
 	adds r1, r6, #0
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl func_02075260
+	bl SNDi_SetAlarmHandler
 	add sp, #4
 	pop {r3, r4, r5, r6, pc}
 
@@ -710,12 +710,12 @@ func_02075210: @ 0x02075210
 	movs r0, #0x21
 	adds r3, r2, #0
 	str r2, [sp]
-	bl func_02075260
+	bl SNDi_SetAlarmHandler
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02075224
-func_02075224: @ 0x02075224
+	thumb_func_start SNDi_SetPlayerParam
+SNDi_SetPlayerParam: @ 0x02075224
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -726,12 +726,12 @@ func_02075224: @ 0x02075224
 	adds r1, r6, #0
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl func_02075260
+	bl SNDi_SetAlarmHandler
 	add sp, #4
 	pop {r3, r4, r5, r6, pc}
 
-	thumb_func_start func_02075240
-func_02075240: @ 0x02075240
+	thumb_func_start SNDi_SetTrackParam
+SNDi_SetTrackParam: @ 0x02075240
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r1, #0
@@ -744,19 +744,19 @@ func_02075240: @ 0x02075240
 	orrs r1, r6
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl func_02075260
+	bl SNDi_SetAlarmHandler
 	add sp, #4
 	pop {r3, r4, r5, r6, pc}
 
-	thumb_func_start func_02075260
-func_02075260: @ 0x02075260
+	thumb_func_start SNDi_SetAlarmHandler
+SNDi_SetAlarmHandler: @ 0x02075260
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #1
 	adds r4, r1, #0
 	adds r6, r2, #0
 	adds r7, r3, #0
-	bl func_02075400
+	bl SND_AllocCommand
 	cmp r0, #0
 	beq .L02075284
 	str r5, [r0, #4]
@@ -765,13 +765,13 @@ func_02075260: @ 0x02075260
 	ldr r1, [sp, #0x18]
 	str r7, [r0, #0x10]
 	str r1, [r0, #0x14]
-	bl func_0207545c
+	bl SND_PushCommand
 .L02075284:
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02075288
-func_02075288: @ 0x02075288
+	thumb_func_start SND_Init
+SND_Init: @ 0x02075288
 	push {r3, lr}
 	ldr r0, data_020752a8 @ =0x020d8968
 	ldr r1, [r0]
@@ -781,8 +781,8 @@ func_02075288: @ 0x02075288
 	str r1, [r0]
 	ldr r0, data_020752ac @ =0x020d896c
 	bl OS_InitMutex
-	bl func_020752d0
-	bl func_02075734
+	bl SND_CommandInit
+	bl SND_AlarmInit
 .L020752a4:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -791,8 +791,8 @@ data_020752a8: @ 0x020752a8
 data_020752ac: @ 0x020752ac
 	.word 0x020d896c
 
-	thumb_func_start func_020752b0
-func_020752b0: @ 0x020752b0
+	thumb_func_start SNDi_LockMutex
+SNDi_LockMutex: @ 0x020752b0
 	ldr r3, data_020752b8 @ =0x02073961
 	ldr r0, data_020752bc @ =0x020d896c
 	bx r3
@@ -802,8 +802,8 @@ data_020752b8: @ 0x020752b8
 data_020752bc: @ 0x020752bc
 	.word 0x020d896c
 
-	thumb_func_start func_020752c0
-func_020752c0: @ 0x020752c0
+	thumb_func_start SNDi_UnlockMutex
+SNDi_UnlockMutex: @ 0x020752c0
 	ldr r3, data_020752c8 @ =0x020739b5
 	ldr r0, data_020752cc @ =0x020d896c
 	bx r3
@@ -813,10 +813,10 @@ data_020752c8: @ 0x020752c8
 data_020752cc: @ 0x020752cc
 	.word 0x020d896c
 
-	thumb_func_start func_020752d0
-func_020752d0: @ 0x020752d0
+	thumb_func_start SND_CommandInit
+SND_CommandInit: @ 0x020752d0
 	push {r4, r5, r6, lr}
-	bl func_02075680
+	bl InitPXI
 	movs r2, #0x18
 	ldr r0, data_02075340 @ =0x020d8c80
 	ldr r1, data_02075344 @ =0x020d89a0
@@ -853,9 +853,9 @@ func_020752d0: @ 0x020752d0
 	ldr r0, data_02075350 @ =0x020d8a00
 	ldr r1, data_02075354 @ =0x020da4e0
 	str r0, [r1]
-	bl func_020757e0
+	bl SNDi_InitSharedWork
 	movs r0, #1
-	bl func_02075400
+	bl SND_AllocCommand
 	cmp r0, #0
 	beq .L0207533c
 	movs r1, #0x1d
@@ -863,9 +863,9 @@ func_020752d0: @ 0x020752d0
 	ldr r1, data_02075354 @ =0x020da4e0
 	ldr r1, [r1]
 	str r1, [r0, #8]
-	bl func_0207545c
+	bl SND_PushCommand
 	movs r0, #1
-	bl func_02075484
+	bl SND_FlushCommand
 .L0207533c:
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
@@ -882,8 +882,8 @@ data_02075350: @ 0x02075350
 data_02075354: @ 0x02075354
 	.word 0x020da4e0
 
-	thumb_func_start func_02075358
-func_02075358: @ 0x02075358
+	thumb_func_start SND_RecvCommandReply
+SND_RecvCommandReply: @ 0x02075358
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	blx OS_DisableInterrupts
@@ -891,7 +891,7 @@ func_02075358: @ 0x02075358
 	movs r0, #1
 	tst r0, r4
 	beq .L02075394
-	bl func_020757c8
+	bl SND_GetCaptureStatus
 	ldr r4, data_020753f8 @ =0x020d89a0
 	ldr r1, [r4, #4]
 	cmp r1, r0
@@ -904,13 +904,13 @@ func_02075358: @ 0x02075358
 	blx OS_SpinWait
 	blx OS_DisableInterrupts
 	adds r5, r0, #0
-	bl func_020757c8
+	bl SND_GetCaptureStatus
 	ldr r1, [r4, #4]
 	cmp r1, r0
 	beq .L02075376
 	b .L020753aa
 .L02075394:
-	bl func_020757c8
+	bl SND_GetCaptureStatus
 	ldr r1, data_020753f8 @ =0x020d89a0
 	ldr r1, [r1, #4]
 	cmp r1, r0
@@ -968,17 +968,17 @@ data_020753f8: @ 0x020753f8
 data_020753fc: @ 0x020753fc
 	.word 0x020d89c4
 
-	thumb_func_start func_02075400
-func_02075400: @ 0x02075400
+	thumb_func_start SND_AllocCommand
+SND_AllocCommand: @ 0x02075400
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02075704
+	bl IsCommandAvailable
 	cmp r0, #0
 	bne .L02075410
 	movs r0, #0
 	pop {r4, pc}
 .L02075410:
-	bl func_020756d4
+	bl AllocCommand
 	cmp r0, #0
 	bne .L0207545a
 	movs r0, #1
@@ -987,36 +987,36 @@ func_02075400: @ 0x02075400
 	movs r0, #0
 	pop {r4, pc}
 .L02075422:
-	bl func_02075650
+	bl SND_CountWaitingCommand
 	cmp r0, #0
 	ble .L02075440
 	movs r4, #0
 .L0207542c:
 	adds r0, r4, #0
-	bl func_02075358
+	bl SND_RecvCommandReply
 	cmp r0, #0
 	bne .L0207542c
-	bl func_020756d4
+	bl AllocCommand
 	cmp r0, #0
 	beq .L02075446
 	pop {r4, pc}
 .L02075440:
 	movs r0, #1
-	bl func_02075484
+	bl SND_FlushCommand
 .L02075446:
-	bl func_020756bc
+	bl RequestCommandProc
 	movs r4, #1
 .L0207544c:
 	adds r0, r4, #0
-	bl func_02075358
-	bl func_020756d4
+	bl SND_RecvCommandReply
+	bl AllocCommand
 	cmp r0, #0
 	beq .L0207544c
 .L0207545a:
 	pop {r4, pc}
 
-	thumb_func_start func_0207545c
-func_0207545c: @ 0x0207545c
+	thumb_func_start SND_PushCommand
+SND_PushCommand: @ 0x0207545c
 	push {r4, lr}
 	adds r4, r0, #0
 	blx OS_DisableInterrupts
@@ -1038,8 +1038,8 @@ func_0207545c: @ 0x0207545c
 data_02075480: @ 0x02075480
 	.word 0x020d89a0
 
-	thumb_func_start func_02075484
-func_02075484: @ 0x02075484
+	thumb_func_start SND_FlushCommand
+SND_FlushCommand: @ 0x02075484
 	push {r3, r4, r5, r6, r7, lr}
 	str r0, [sp]
 	blx OS_DisableInterrupts
@@ -1066,7 +1066,7 @@ func_02075484: @ 0x02075484
 	adds r6, r2, #0
 .L020754b6:
 	adds r0, r6, #0
-	bl func_02075358
+	bl SND_RecvCommandReply
 	ldr r0, [r4, #0x1c]
 	cmp r0, #8
 	bge .L020754b6
@@ -1114,7 +1114,7 @@ func_02075484: @ 0x02075484
 	movs r1, #2
 	tst r0, r1
 	beq .L02075522
-	bl func_020756bc
+	bl RequestCommandProc
 .L02075522:
 	ldr r0, data_02075558 @ =0x020d89a0
 	ldr r1, data_02075560 @ =0x020d89c4
@@ -1150,41 +1150,41 @@ data_0207555c: @ 0x0207555c
 data_02075560: @ 0x02075560
 	.word 0x020d89c4
 
-	thumb_func_start func_02075564
-func_02075564: @ 0x02075564
+	thumb_func_start SND_WaitForCommandProc
+SND_WaitForCommandProc: @ 0x02075564
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	bl func_020755c8
+	bl SND_IsFinishedCommandTag
 	cmp r0, #0
 	bne .L020755a6
 	movs r5, #0
 .L02075572:
 	adds r0, r5, #0
-	bl func_02075358
+	bl SND_RecvCommandReply
 	cmp r0, #0
 	bne .L02075572
 	adds r0, r4, #0
-	bl func_020755c8
+	bl SND_IsFinishedCommandTag
 	cmp r0, #0
 	bne .L020755a6
-	bl func_020756bc
+	bl RequestCommandProc
 	adds r0, r4, #0
-	bl func_020755c8
+	bl SND_IsFinishedCommandTag
 	cmp r0, #0
 	bne .L020755a6
 	movs r5, #1
 .L02075596:
 	adds r0, r5, #0
-	bl func_02075358
+	bl SND_RecvCommandReply
 	adds r0, r4, #0
-	bl func_020755c8
+	bl SND_IsFinishedCommandTag
 	cmp r0, #0
 	beq .L02075596
 .L020755a6:
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_020755a8
-func_020755a8: @ 0x020755a8
+	thumb_func_start SND_GetCurrentCommandTag
+SND_GetCurrentCommandTag: @ 0x020755a8
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	ldr r1, data_020755c4 @ =0x020d89a0
@@ -1202,8 +1202,8 @@ func_020755a8: @ 0x020755a8
 data_020755c4: @ 0x020755c4
 	.word 0x020d89a0
 
-	thumb_func_start func_020755c8
-func_020755c8: @ 0x020755c8
+	thumb_func_start SND_IsFinishedCommandTag
+SND_IsFinishedCommandTag: @ 0x020755c8
 	push {r4, lr}
 	adds r4, r0, #0
 	blx OS_DisableInterrupts
@@ -1239,8 +1239,8 @@ func_020755c8: @ 0x020755c8
 data_02075604: @ 0x02075604
 	.word 0x020d89a0
 
-	thumb_func_start func_02075608
-func_02075608: @ 0x02075608
+	thumb_func_start SND_CountFreeCommand
+SND_CountFreeCommand: @ 0x02075608
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	ldr r1, data_02075628 @ =0x020d89a0
@@ -1260,8 +1260,8 @@ func_02075608: @ 0x02075608
 data_02075628: @ 0x02075628
 	.word 0x020d89a0
 
-	thumb_func_start func_0207562c
-func_0207562c: @ 0x0207562c
+	thumb_func_start SND_CountReservedCommand
+SND_CountReservedCommand: @ 0x0207562c
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	ldr r1, data_0207564c @ =0x020d89a0
@@ -1281,12 +1281,12 @@ func_0207562c: @ 0x0207562c
 data_0207564c: @ 0x0207564c
 	.word 0x020d89a0
 
-	thumb_func_start func_02075650
-func_02075650: @ 0x02075650
+	thumb_func_start SND_CountWaitingCommand
+SND_CountWaitingCommand: @ 0x02075650
 	push {r4, lr}
-	bl func_02075608
+	bl SND_CountFreeCommand
 	adds r4, r0, #0
-	bl func_0207562c
+	bl SND_CountReservedCommand
 	movs r1, #1
 	lsls r1, r1, #8
 	subs r1, r1, r4
@@ -1294,25 +1294,25 @@ func_02075650: @ 0x02075650
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02075668
-func_02075668: @ 0x02075668
+	thumb_func_start PxiFifoCallback
+PxiFifoCallback: @ 0x02075668
 	push {r3, r4, r5, lr}
 	adds r5, r1, #0
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
 	adds r0, r5, #0
-	bl func_02075764
+	bl SNDi_CallAlarmHandler
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_02075680
-func_02075680: @ 0x02075680
+	thumb_func_start InitPXI
+InitPXI: @ 0x02075680
 	push {r4, r5, r6, lr}
 	ldr r1, data_020756b8 @ =0x02075669
 	movs r0, #7
 	bl PXI_SetFifoRecvCallback
-	bl func_02075704
+	bl IsCommandAvailable
 	cmp r0, #0
 	beq .L020756b6
 	movs r0, #7
@@ -1334,10 +1334,10 @@ func_02075680: @ 0x02075680
 .L020756b6:
 	pop {r4, r5, r6, pc}
 data_020756b8: @ 0x020756b8
-	.word func_02075668
+	.word PxiFifoCallback
 
-	thumb_func_start func_020756bc
-func_020756bc: @ 0x020756bc
+	thumb_func_start RequestCommandProc
+RequestCommandProc: @ 0x020756bc
 	push {r3, r4, r5, lr}
 	movs r5, #7
 	movs r4, #0
@@ -1351,8 +1351,8 @@ func_020756bc: @ 0x020756bc
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020756d4
-func_020756d4: @ 0x020756d4
+	thumb_func_start AllocCommand
+AllocCommand: @ 0x020756d4
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	ldr r1, data_02075700 @ =0x020d89a0
@@ -1377,10 +1377,10 @@ func_020756d4: @ 0x020756d4
 data_02075700: @ 0x02075700
 	.word 0x020d89a0
 
-	thumb_func_start func_02075704
-func_02075704: @ 0x02075704
+	thumb_func_start IsCommandAvailable
+IsCommandAvailable: @ 0x02075704
 	push {r4, lr}
-	bl func_020737a4
+	bl OS_IsRunOnEmulator
 	cmp r0, #0
 	bne .L02075712
 	movs r0, #1
@@ -1403,8 +1403,8 @@ func_02075704: @ 0x02075704
 data_02075730: @ 0x02075730
 	.word 0x04fff200
 
-	thumb_func_start func_02075734
-func_02075734: @ 0x02075734
+	thumb_func_start SND_AlarmInit
+SND_AlarmInit: @ 0x02075734
 	movs r1, #0
 	ldr r2, data_0207574c @ =0x020da480
 	adds r0, r1, #0
@@ -1421,8 +1421,8 @@ func_02075734: @ 0x02075734
 data_0207574c: @ 0x0207574c
 	.word 0x020da480
 
-	thumb_func_start func_02075750
-func_02075750: @ 0x02075750
+	thumb_func_start SNDi_IncAlarmId
+SNDi_IncAlarmId: @ 0x02075750
 	movs r1, #0xc
 	ldr r2, data_02075760 @ =0x020da480
 	muls r1, r0, r1
@@ -1434,8 +1434,8 @@ func_02075750: @ 0x02075750
 data_02075760: @ 0x02075760
 	.word 0x020da480
 
-	thumb_func_start func_02075764
-func_02075764: @ 0x02075764
+	thumb_func_start SNDi_CallAlarmHandler
+SNDi_CallAlarmHandler: @ 0x02075764
 	push {r3, lr}
 	lsls r1, r0, #0x18
 	lsrs r2, r1, #0x18
@@ -1460,8 +1460,8 @@ func_02075764: @ 0x02075764
 data_0207578c: @ 0x0207578c
 	.word 0x020da480
 
-	thumb_func_start func_02075790
-func_02075790: @ 0x02075790
+	thumb_func_start SND_GetPlayerStatus
+SND_GetPlayerStatus: @ 0x02075790
 	push {r3, lr}
 	ldr r0, data_020757a8 @ =0x020da4e0
 	movs r1, #4
@@ -1476,8 +1476,8 @@ func_02075790: @ 0x02075790
 data_020757a8: @ 0x020757a8
 	.word 0x020da4e0
 
-	thumb_func_start func_020757ac
-func_020757ac: @ 0x020757ac
+	thumb_func_start SND_GetChannelStatus
+SND_GetChannelStatus: @ 0x020757ac
 	push {r3, lr}
 	ldr r0, data_020757c4 @ =0x020da4e0
 	movs r1, #2
@@ -1492,8 +1492,8 @@ func_020757ac: @ 0x020757ac
 data_020757c4: @ 0x020757c4
 	.word 0x020da4e0
 
-	thumb_func_start func_020757c8
-func_020757c8: @ 0x020757c8
+	thumb_func_start SND_GetCaptureStatus
+SND_GetCaptureStatus: @ 0x020757c8
 	push {r3, lr}
 	ldr r0, data_020757dc @ =0x020da4e0
 	movs r1, #4
@@ -1506,8 +1506,8 @@ func_020757c8: @ 0x020757c8
 data_020757dc: @ 0x020757dc
 	.word 0x020da4e0
 
-	thumb_func_start func_020757e0
-func_020757e0: @ 0x020757e0
+	thumb_func_start SNDi_InitSharedWork
+SNDi_InitSharedWork: @ 0x020757e0
 	push {r4, r5, r6, lr}
 	movs r3, #0
 	str r3, [r0, #4]
@@ -1547,8 +1547,8 @@ func_020757e0: @ 0x020757e0
 	blx DC_FlushRange
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_02075828
-func_02075828: @ 0x02075828
+	thumb_func_start SND_CalcChannelVolume
+SND_CalcChannelVolume: @ 0x02075828
 	ldr r1, data_02075870 @ =0xfffffd2d
 	cmp r0, r1
 	bge .L02075832
@@ -1598,13 +1598,13 @@ data_02075874: @ 0x02075874
 data_02075878: @ 0x02075878
 	.word data_02092878
 
-	thumb_func_start func_0207587c
-func_0207587c: @ 0x0207587c
+	thumb_func_start SND_AssignWaveArc
+SND_AssignWaveArc: @ 0x0207587c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r1, #0
 	adds r5, r0, #0
 	adds r4, r2, #0
-	bl func_020752b0
+	bl SNDi_LockMutex
 	lsls r6, r7, #3
 	adds r1, r5, r6
 	ldr r0, [r1, #0x18]
@@ -1612,7 +1612,7 @@ func_0207587c: @ 0x0207587c
 	beq .L020758d4
 	cmp r4, r0
 	bne .L0207589c
-	bl func_020752c0
+	bl SNDi_UnlockMutex
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207589c:
 	adds r3, r5, #0
@@ -1654,7 +1654,7 @@ func_0207587c: @ 0x0207587c
 	adds r1, r5, r3
 	str r0, [r1, #0x1c]
 	str r4, [r2, r3]
-	bl func_020752c0
+	bl SNDi_UnlockMutex
 	adds r0, r5, #0
 	movs r1, #0x3c
 	blx DC_StoreRange
@@ -1663,11 +1663,11 @@ func_0207587c: @ 0x0207587c
 	blx DC_StoreRange
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_020758fc
-func_020758fc: @ 0x020758fc
+	thumb_func_start SND_DestroyBank
+SND_DestroyBank: @ 0x020758fc
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
-	bl func_020752b0
+	bl SNDi_LockMutex
 	adds r4, r5, #0
 	movs r6, #0
 	adds r4, #0x18
@@ -1706,14 +1706,14 @@ func_020758fc: @ 0x020758fc
 	adds r4, #8
 	cmp r6, #4
 	blt .L0207590c
-	bl func_020752c0
+	bl SNDi_UnlockMutex
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02075950
-func_02075950: @ 0x02075950
+	thumb_func_start SND_DestroyWaveArc
+SND_DestroyWaveArc: @ 0x02075950
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
-	bl func_020752b0
+	bl SNDi_LockMutex
 	ldr r0, [r4, #0x18]
 	cmp r0, #0
 	beq .L02075974
@@ -1729,12 +1729,12 @@ func_02075950: @ 0x02075950
 	cmp r5, #0
 	bne .L02075962
 .L02075974:
-	bl func_020752c0
+	bl SNDi_UnlockMutex
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207597c
-func_0207597c: @ 0x0207597c
+	thumb_func_start SND_GetFirstInstDataPos
+SND_GetFirstInstDataPos: @ 0x0207597c
 	sub sp, #8
 	movs r1, #0
 	str r1, [r0]
@@ -1744,8 +1744,8 @@ func_0207597c: @ 0x0207597c
 	add sp, #8
 	bx lr
 
-	thumb_func_start func_0207598c
-func_0207598c: @ 0x0207598c
+	thumb_func_start SND_GetNextInstData
+SND_GetNextInstData: @ 0x0207598c
 	push {r4, r5, r6, r7}
 	adds r3, r0, #0
 	adds r6, r2, #0
@@ -1882,33 +1882,33 @@ func_0207598c: @ 0x0207598c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02075a84
-func_02075a84: @ 0x02075a84
+	thumb_func_start SND_GetWaveDataCount
+SND_GetWaveDataCount: @ 0x02075a84
 	ldr r0, [r0, #0x38]
 	bx lr
 
-	thumb_func_start func_02075a88
-func_02075a88: @ 0x02075a88
+	thumb_func_start SND_SetWaveDataAddress
+SND_SetWaveDataAddress: @ 0x02075a88
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	adds r6, r2, #0
-	bl func_020752b0
+	bl SNDi_LockMutex
 	adds r5, #0x3c
 	lsls r0, r4, #2
 	str r6, [r5, r0]
 	adds r0, r5, r0
 	movs r1, #4
 	blx DC_StoreRange
-	bl func_020752c0
+	bl SNDi_UnlockMutex
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_02075aa8
-func_02075aa8: @ 0x02075aa8
+	thumb_func_start SND_GetWaveDataAddress
+SND_GetWaveDataAddress: @ 0x02075aa8
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r0, #0
-	bl func_020752b0
+	bl SNDi_LockMutex
 	lsls r0, r4, #2
 	adds r0, r5, r0
 	ldr r4, [r0, #0x3c]
@@ -1923,7 +1923,7 @@ func_02075aa8: @ 0x02075aa8
 .L02075ac8:
 	movs r4, #0
 .L02075aca:
-	bl func_020752c0
+	bl SNDi_UnlockMutex
 	adds r0, r4, #0
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
@@ -3813,8 +3813,8 @@ func_02076708: @ 0x02076708
 	bl func_020766d8
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02076828
-func_02076828: @ 0x02076828
+	thumb_func_start FS_InitArchive
+FS_InitArchive: @ 0x02076828
 	push {r4, lr}
 	movs r1, #0
 	movs r2, #0x5c
@@ -3852,8 +3852,8 @@ func_02076840: @ 0x02076840
 data_02076868: @ 0x02076868
 	.word 0x020da568
 
-	thumb_func_start func_0207686c
-func_0207686c: @ 0x0207686c
+	thumb_func_start FS_RegisterArchiveName
+FS_RegisterArchiveName: @ 0x0207686c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r1, #0
 	adds r7, r2, #0
@@ -3951,8 +3951,8 @@ FS_ReleaseArchiveName: @ 0x020768d0
 data_0207691c: @ 0x0207691c
 	.word 0x020da568
 
-	thumb_func_start func_02076920
-func_02076920: @ 0x02076920
+	thumb_func_start FS_LoadArchive
+FS_LoadArchive: @ 0x02076920
 	str r1, [r0, #0x28]
 	str r3, [r0, #0x30]
 	str r2, [r0, #0x3c]
@@ -4052,8 +4052,8 @@ FS_UnloadArchive: @ 0x02076964
 	movs r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_020769d8
-func_020769d8: @ 0x020769d8
+	thumb_func_start FS_LoadArchiveTables
+FS_LoadArchiveTables: @ 0x020769d8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x4c
 	adds r5, r0, #0
@@ -4308,8 +4308,8 @@ func_02076b60: @ 0x02076b60
 	adds r0, r4, #0
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02076bac
-func_02076bac: @ 0x02076bac
+	thumb_func_start FS_SetArchiveProc
+FS_SetArchiveProc: @ 0x02076bac
 	cmp r2, #0
 	bne .L02076bb4
 	movs r1, #0
@@ -4374,8 +4374,8 @@ data_02076c1c: @ 0x02076c1c
 data_02076c20: @ 0x02076c20
 	.word 0xfffffdff
 
-	thumb_func_start func_02076c24
-func_02076c24: @ 0x02076c24
+	thumb_func_start FS_Init
+FS_Init: @ 0x02076c24
 	push {r3, lr}
 	ldr r1, data_02076c38 @ =0x020da578
 	ldr r2, [r1]
@@ -4895,7 +4895,7 @@ func_02076f98: @ 0x02076f98
 	adds r1, r2, #0
 	ldr r0, [r0, #4]
 	adds r2, r4, #0
-	bl func_0207a3f4
+	bl CARDi_ReadRom
 	movs r0, #6
 	add sp, #0xc
 	pop {r3, r4, pc}
@@ -4971,11 +4971,11 @@ func_0207700c: @ 0x0207700c
 	str r0, [r1, #0x14]
 	bl func_0207a4b0
 	ldr r0, data_020770c0 @ =0x020da594
-	bl func_02076828
+	bl FS_InitArchive
 	ldr r0, data_020770c0 @ =0x020da594
 	ldr r1, data_020770c4 @ =0x0209da48
 	movs r2, #3
-	bl func_0207686c
+	bl FS_RegisterArchiveName
 	ldr r0, data_020770c8 @ =0x027ffc40
 	ldrh r0, [r0]
 	cmp r0, #2
@@ -4990,7 +4990,7 @@ func_0207700c: @ 0x0207700c
 	str r1, [r0, #0x14]
 	ldr r0, data_020770c0 @ =0x020da594
 	ldr r1, data_020770cc @ =0x02077009
-	bl func_02076bac
+	bl FS_SetArchiveProc
 	movs r1, #0
 	str r1, [sp]
 	ldr r0, data_020770d0 @ =0x02077005
@@ -5001,7 +5001,7 @@ func_0207700c: @ 0x0207700c
 	str r0, [sp, #0xc]
 	ldr r0, data_020770c0 @ =0x020da594
 	adds r3, r1, #0
-	bl func_02076920
+	bl FS_LoadArchive
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 .L02077076:
@@ -5011,7 +5011,7 @@ func_0207700c: @ 0x0207700c
 	ldr r1, data_020770dc @ =0x02076fc9
 	ldr r2, data_020770e0 @ =0x00000602
 	adds r5, #8
-	bl func_02076bac
+	bl FS_SetArchiveProc
 	movs r0, #0
 	ldr r1, [r4]
 	mvns r0, r0
@@ -5034,7 +5034,7 @@ func_0207700c: @ 0x0207700c
 	str r0, [sp, #0xc]
 	ldr r0, data_020770c0 @ =0x020da594
 	ldr r3, [r5, #4]
-	bl func_02076920
+	bl FS_LoadArchive
 .L020770b6:
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
@@ -5071,7 +5071,7 @@ func_020770e8: @ 0x020770e8
 	ldr r0, data_020770f8 @ =0x020da594
 	bx r3
 data_020770f4: @ 0x020770f4
-	.word func_020769d8
+	.word FS_LoadArchiveTables
 data_020770f8: @ 0x020770f8
 	.word 0x020da594
 

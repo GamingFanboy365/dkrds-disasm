@@ -10,7 +10,7 @@ ov05_func_02120f70: @ 0x02120f70
 	strb r1, [r0]
 	bl ov05_func_02120f10
 	movs r0, #0x13
-	bl ov05_func_0211c4b8
+	bl DWCi_HLlLoad
 	movs r0, #0x3c
 	movs r2, #0
 	mvns r1, r2
@@ -65,10 +65,10 @@ ov05_func_02120fcc: @ 0x02120fcc
 	bl DWCi_COMMENTlDelete
 	movs r0, #1
 	adds r1, r0, #0
-	bl ov05_func_0212e5e8
+	bl DWCi_GXlInvisible
 	movs r0, #0
 	movs r1, #0x15
-	bl ov05_func_0212e5e8
+	bl DWCi_GXlInvisible
 	movs r0, #0
 	movs r1, #1
 	bl DWCi_SetParam_
@@ -88,12 +88,12 @@ ov05_func_02121014: @ 0x02121014
 	movs r1, #1
 	adds r2, r1, #0
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	movs r0, #3
 	movs r1, #0
 	movs r2, #0x15
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	ldr r0, ov05_data_0212103c @ =0x02120fcd
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -143,10 +143,10 @@ ov05_func_02121078: @ 0x02121078
 	movs r1, #0
 	movs r2, #0x15
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	movs r0, #0
 	movs r1, #0x15
-	bl ov05_func_0212e640
+	bl DWCi_GXlVisible
 	ldr r0, ov05_data_0212109c @ =0x02121055
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -231,7 +231,7 @@ ov05_func_0212111c: @ 0x0212111c
 	bl DWCi_EFFlCheck
 	cmp r0, #0
 	bne .Lov05_02121186
-	bl ov05_func_0211bf84
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	beq .Lov05_02121186
 	movs r0, #0
@@ -243,11 +243,11 @@ ov05_func_0212111c: @ 0x0212111c
 	bl DWCi_COMMENTlDelete
 	movs r0, #1
 	adds r1, r0, #0
-	bl ov05_func_0212e5e8
+	bl DWCi_GXlInvisible
 .Lov05_02121156:
 	movs r0, #0
 	movs r1, #0x15
-	bl ov05_func_0212e5e8
+	bl DWCi_GXlInvisible
 	ldr r0, ov05_data_0212118c @ =0x0214a36c
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -284,7 +284,7 @@ ov05_func_02121198: @ 0x02121198
 	bl DWCi_EFFlCheck
 	cmp r0, #0
 	bne .Lov05_021211d0
-	bl ov05_func_0211bfd8
+	bl DWCi_BTNlEnd
 	ldr r0, ov05_data_021211d4 @ =0x0214a36c
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -293,13 +293,13 @@ ov05_func_02121198: @ 0x02121198
 	movs r1, #1
 	adds r2, r1, #0
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 .Lov05_021211be:
 	movs r0, #3
 	movs r1, #0
 	movs r2, #0x15
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	ldr r0, ov05_data_021211d8 @ =0x0212111d
 	bl DWCi_ChangeScene
 .Lov05_021211d0:
@@ -314,9 +314,9 @@ ov05_data_021211d8: @ 0x021211d8
 ov05_func_021211dc: @ 0x021211dc
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0211bf64
+	bl DWCi_BTNlDisable
 	movs r0, #8
-	bl ov05_func_0212dcec
+	bl DWCi_EFFlWait
 	ldr r0, ov05_data_021211f4 @ =0x02121199
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -328,7 +328,7 @@ ov05_data_021211f4: @ 0x021211f4
 ov05_func_021211f8: @ 0x021211f8
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0211bfc8
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	beq .Lov05_02121216
 	cmp r0, #1
@@ -366,18 +366,18 @@ ov05_func_02121238: @ 0x02121238
 	push {lr}
 	sub sp, #4
 	movs r0, #1
-	bl ov05_func_0212e9a4
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq .Lov05_0212124c
 	movs r0, #1
-	bl ov05_func_0211bfb0
+	bl DWCi_BTNlSet
 .Lov05_0212124c:
 	movs r0, #2
-	bl ov05_func_0212e9a4
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq .Lov05_0212125c
 	movs r0, #0
-	bl ov05_func_0211bfb0
+	bl DWCi_BTNlSet
 .Lov05_0212125c:
 	add sp, #4
 	pop {pc}
@@ -396,7 +396,7 @@ ov05_func_02121260: @ 0x02121260
 ov05_func_02121274: @ 0x02121274
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0211bfc8
+	bl DWCi_BTNlGet
 	movs r1, #1
 	mvns r1, r1
 	cmp r0, r1
@@ -404,7 +404,7 @@ ov05_func_02121274: @ 0x02121274
 	bl ov05_func_0211f254
 	cmp r0, #0
 	beq .Lov05_02121296
-	bl ov05_func_0211bf74
+	bl DWCi_BTNlEnable
 	ldr r0, ov05_data_0212129c @ =0x02121261
 	bl DWCi_ChangeScene
 .Lov05_02121296:
@@ -444,10 +444,10 @@ ov05_func_021212cc: @ 0x021212cc
 	movs r1, #0
 	movs r2, #0x15
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	movs r0, #0
 	movs r1, #0x15
-	bl ov05_func_0212e640
+	bl DWCi_GXlVisible
 	ldr r0, ov05_data_0212130c @ =0x0214a368
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -456,10 +456,10 @@ ov05_func_021212cc: @ 0x021212cc
 	movs r1, #1
 	adds r2, r1, #0
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	movs r0, #1
 	adds r1, r0, #0
-	bl ov05_func_0212e640
+	bl DWCi_GXlVisible
 .Lov05_02121300:
 	ldr r0, ov05_data_02121310 @ =0x021212a1
 	bl DWCi_ChangeScene
@@ -574,7 +574,7 @@ ov05_func_021213b0: @ 0x021213b0
 	bl ov05_func_0212e054
 	movs r0, #0
 	movs r1, #0x15
-	bl ov05_func_0212e5e8
+	bl DWCi_GXlInvisible
 	ldr r0, ov05_data_02121430 @ =0x0214a374
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -582,7 +582,7 @@ ov05_func_021213b0: @ 0x021213b0
 	bl DWCi_COMMENTlDelete
 	movs r0, #1
 	adds r1, r0, #0
-	bl ov05_func_0212e5e8
+	bl DWCi_GXlInvisible
 .Lov05_021213ee:
 	movs r0, #0
 	movs r1, #1
@@ -602,7 +602,7 @@ ov05_func_021213b0: @ 0x021213b0
 	bne .Lov05_02121422
 	movs r0, #1
 	adds r1, r0, #0
-	bl ov05_func_0212e5e8
+	bl DWCi_GXlInvisible
 	ldr r0, ov05_data_02121438 @ =0x02120739
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -665,7 +665,7 @@ ov05_data_02121484: @ 0x02121484
 ov05_func_02121488: @ 0x02121488
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0212b164
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	bne .Lov05_021214ba
 	ldr r0, ov05_data_021214c0 @ =0x0214a374
@@ -676,13 +676,13 @@ ov05_func_02121488: @ 0x02121488
 	movs r1, #1
 	adds r2, r1, #0
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 .Lov05_021214a8:
 	movs r0, #3
 	movs r1, #0
 	movs r2, #0x15
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	ldr r0, ov05_data_021214c4 @ =0x02121441
 	bl DWCi_ChangeScene
 .Lov05_021214ba:
@@ -710,7 +710,7 @@ ov05_func_021214d0: @ 0x021214d0
 	sub sp, #4
 	bl ov05_func_021214cc
 	bl ov05_func_021214c8
-	bl ov05_func_0212b178
+	bl DWCi_WINlGet
 	cmp r0, #0
 	beq .Lov05_021214ec
 	cmp r0, #1
@@ -733,7 +733,7 @@ ov05_func_021214d0: @ 0x021214d0
 .Lov05_02121506:
 	movs r0, #0
 	bl ov05_func_0211f240
-	bl ov05_func_0212b188
+	bl DWCi_WINlEnd
 	ldr r0, ov05_data_02121520 @ =0x02121489
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -748,7 +748,7 @@ ov05_data_02121520: @ 0x02121520
 ov05_func_02121524: @ 0x02121524
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0212b178
+	bl DWCi_WINlGet
 	movs r1, #1
 	mvns r1, r1
 	cmp r0, r1
@@ -775,7 +775,7 @@ ov05_func_02121544: @ 0x02121544
 	movs r0, #0x1d
 	movs r1, #4
 	mvns r3, r2
-	bl ov05_func_0212b1b8
+	bl DWCi_WINlInitEx
 	ldr r0, ov05_data_0212156c @ =0x02121525
 	bl DWCi_ChangeScene
 .Lov05_02121566:
@@ -793,10 +793,10 @@ ov05_func_02121570: @ 0x02121570
 	movs r1, #0
 	movs r2, #0x15
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	movs r0, #0
 	movs r1, #0x15
-	bl ov05_func_0212e640
+	bl DWCi_GXlVisible
 	ldr r0, ov05_data_02121594 @ =0x02121545
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -964,7 +964,7 @@ ov05_func_021216bc: @ 0x021216bc
 	cmp r0, #0
 	bne .Lov05_02121758
 .Lov05_021216dc:
-	bl ov05_func_0211bf84
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	beq .Lov05_02121758
 	ldr r0, ov05_data_0212175c @ =0x0214a378
@@ -985,11 +985,11 @@ ov05_func_021216bc: @ 0x021216bc
 	bl DWCi_COMMENTlDelete
 	movs r0, #1
 	adds r1, r0, #0
-	bl ov05_func_0212e5e8
+	bl DWCi_GXlInvisible
 .Lov05_02121712:
 	movs r0, #0
 	movs r1, #0x15
-	bl ov05_func_0212e5e8
+	bl DWCi_GXlInvisible
 	ldr r0, ov05_data_0212175c @ =0x0214a378
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -1045,7 +1045,7 @@ ov05_func_0212176c: @ 0x0212176c
 	cmp r0, #0
 	beq .Lov05_021217b4
 .Lov05_0212178a:
-	bl ov05_func_0211bfd8
+	bl DWCi_BTNlEnd
 	ldr r0, ov05_data_021217b8 @ =0x0214a378
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -1054,13 +1054,13 @@ ov05_func_0212176c: @ 0x0212176c
 	movs r1, #1
 	adds r2, r1, #0
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 .Lov05_021217a2:
 	movs r0, #3
 	movs r1, #0
 	movs r2, #0x15
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	ldr r0, ov05_data_021217bc @ =0x021216bd
 	bl DWCi_ChangeScene
 .Lov05_021217b4:
@@ -1081,9 +1081,9 @@ ov05_func_021217c0: @ 0x021217c0
 	bne .Lov05_021217d0
 	bl ov05_func_0211f290
 .Lov05_021217d0:
-	bl ov05_func_0211bf64
+	bl DWCi_BTNlDisable
 	movs r0, #8
-	bl ov05_func_0212dcec
+	bl DWCi_EFFlWait
 	ldr r0, ov05_data_021217e8 @ =0x0212176d
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -1097,7 +1097,7 @@ ov05_data_021217e8: @ 0x021217e8
 ov05_func_021217ec: @ 0x021217ec
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0211bfc8
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	bne .Lov05_02121808
 	bl DWCi_SNDlStop
@@ -1121,11 +1121,11 @@ ov05_func_02121814: @ 0x02121814
 	push {lr}
 	sub sp, #4
 	movs r0, #2
-	bl ov05_func_0212e9a4
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq .Lov05_0212182c
 	movs r0, #0
-	bl ov05_func_0211bfb0
+	bl DWCi_BTNlSet
 	add sp, #4
 	pop {pc}
 .Lov05_0212182c:
@@ -1133,7 +1133,7 @@ ov05_func_02121814: @ 0x02121814
 	cmp r0, #0
 	beq .Lov05_0212183a
 	movs r0, #0
-	bl ov05_func_0211bfb0
+	bl DWCi_BTNlSet
 .Lov05_0212183a:
 	add sp, #4
 	pop {pc}
@@ -1153,7 +1153,7 @@ ov05_func_02121840: @ 0x02121840
 ov05_func_02121854: @ 0x02121854
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0211bfc8
+	bl DWCi_BTNlGet
 	movs r1, #1
 	mvns r1, r1
 	cmp r0, r1
@@ -1194,10 +1194,10 @@ ov05_func_02121898: @ 0x02121898
 	movs r1, #0
 	movs r2, #0x15
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	movs r0, #0
 	movs r1, #0x15
-	bl ov05_func_0212e640
+	bl DWCi_GXlVisible
 	ldr r0, ov05_data_021218bc @ =0x02121875
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -1356,7 +1356,7 @@ ov05_data_021219dc: @ 0x021219dc
 ov05_func_021219e0: @ 0x021219e0
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0212b164
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	bne .Lov05_021219f2
 	ldr r0, ov05_data_021219f8 @ =0x02121b19
@@ -1372,12 +1372,12 @@ ov05_data_021219f8: @ 0x021219f8
 ov05_func_021219fc: @ 0x021219fc
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0212b178
+	bl DWCi_WINlGet
 	cmp r0, #0
 	bne .Lov05_02121a18
 	movs r0, #6
 	bl DWCi_SNDlPlay
-	bl ov05_func_0212b188
+	bl DWCi_WINlEnd
 	ldr r0, ov05_data_02121a1c @ =0x021219e1
 	bl DWCi_ChangeScene
 .Lov05_02121a18:
@@ -1416,7 +1416,7 @@ ov05_func_02121a3c: @ 0x02121a3c
 	cmp r0, #0
 	bne .Lov05_02121ac4
 .Lov05_02121a5c:
-	bl ov05_func_0211bf84
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	beq .Lov05_02121ac4
 	ldr r0, ov05_data_02121ac8 @ =0x0214a37c
@@ -1439,11 +1439,11 @@ ov05_func_02121a3c: @ 0x02121a3c
 	bl DWCi_COMMENTlDelete
 	movs r0, #1
 	adds r1, r0, #0
-	bl ov05_func_0212e5e8
+	bl DWCi_GXlInvisible
 .Lov05_02121a94:
 	movs r0, #0
 	movs r1, #0x15
-	bl ov05_func_0212e5e8
+	bl DWCi_GXlInvisible
 	ldr r0, ov05_data_02121ac8 @ =0x0214a37c
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -1479,7 +1479,7 @@ ov05_func_02121ad4: @ 0x02121ad4
 	bl DWCi_EFFlCheck
 	cmp r0, #0
 	bne .Lov05_02121b0c
-	bl ov05_func_0211bfd8
+	bl DWCi_BTNlEnd
 	ldr r0, ov05_data_02121b10 @ =0x0214a37c
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -1488,13 +1488,13 @@ ov05_func_02121ad4: @ 0x02121ad4
 	movs r1, #1
 	adds r2, r1, #0
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 .Lov05_02121afa:
 	movs r0, #3
 	movs r1, #0
 	movs r2, #0x15
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	ldr r0, ov05_data_02121b14 @ =0x02121a3d
 	bl DWCi_ChangeScene
 .Lov05_02121b0c:
@@ -1509,7 +1509,7 @@ ov05_data_02121b14: @ 0x02121b14
 ov05_func_02121b18: @ 0x02121b18
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0211bf64
+	bl DWCi_BTNlDisable
 	ldr r0, ov05_data_02121b40 @ =0x0214a384
 	ldr r1, [r0]
 	cmp r1, #0
@@ -1518,7 +1518,7 @@ ov05_func_02121b18: @ 0x02121b18
 	bl DWCi_TSKlDeleteEx
 .Lov05_02121b2e:
 	movs r0, #8
-	bl ov05_func_0212dcec
+	bl DWCi_EFFlWait
 	ldr r0, ov05_data_02121b44 @ =0x02121ad5
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -1533,7 +1533,7 @@ ov05_data_02121b44: @ 0x02121b44
 ov05_func_02121b48: @ 0x02121b48
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0211bfc8
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	bne .Lov05_02121b72
 	ldr r0, ov05_data_02121b78 @ =0x0214a384
@@ -1545,7 +1545,7 @@ ov05_func_02121b48: @ 0x02121b48
 	movs r1, #0
 	ldr r0, ov05_data_02121b78 @ =0x0214a384
 	str r1, [r0]
-	bl ov05_func_0211bf64
+	bl DWCi_BTNlDisable
 	ldr r0, ov05_data_02121b7c @ =0x0212197d
 	bl DWCi_ChangeScene
 .Lov05_02121b72:
@@ -1567,11 +1567,11 @@ ov05_func_02121b84: @ 0x02121b84
 	push {lr}
 	sub sp, #4
 	movs r0, #2
-	bl ov05_func_0212e9a4
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq .Lov05_02121b9c
 	movs r0, #0
-	bl ov05_func_0211bfb0
+	bl DWCi_BTNlSet
 	add sp, #4
 	pop {pc}
 .Lov05_02121b9c:
@@ -1579,7 +1579,7 @@ ov05_func_02121b84: @ 0x02121b84
 	cmp r0, #0
 	beq .Lov05_02121baa
 	movs r0, #0
-	bl ov05_func_0211bfb0
+	bl DWCi_BTNlSet
 .Lov05_02121baa:
 	add sp, #4
 	pop {pc}
@@ -1629,10 +1629,10 @@ ov05_func_02121bb0: @ 0x02121bb0
 	movs r1, #1
 	adds r2, r1, #0
 	mvns r3, r3
-	bl ov05_func_0212b1b8
+	bl DWCi_WINlInitEx
 	movs r0, #9
 	bl DWCi_SNDlPlay
-	bl ov05_func_0211bf64
+	bl DWCi_BTNlDisable
 	movs r0, #1
 	ldr r1, ov05_data_02121c38 @ =0x0214a384
 	ldr r1, [r1]
@@ -1659,7 +1659,7 @@ ov05_data_02121c44: @ 0x02121c44
 ov05_func_02121c48: @ 0x02121c48
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0211bfc8
+	bl DWCi_BTNlGet
 	movs r2, #1
 	mvns r1, r2
 	cmp r0, r1
@@ -1714,18 +1714,18 @@ ov05_func_02121cac: @ 0x02121cac
 	movs r1, #1
 	adds r2, r1, #0
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	movs r0, #2
 	movs r1, #0
 	movs r2, #0x15
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	movs r0, #1
 	adds r1, r0, #0
-	bl ov05_func_0212e640
+	bl DWCi_GXlVisible
 	movs r0, #0
 	movs r1, #0x15
-	bl ov05_func_0212e640
+	bl DWCi_GXlVisible
 	ldr r0, ov05_data_02121ce4 @ =0x02121c81
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -1806,7 +1806,7 @@ ov05_func_02121d68: @ 0x02121d68
 	ldr r0, ov05_data_02121dac @ =0x0214a380
 	strh r1, [r0]
 	bl ov05_func_02121ce8
-	bl ov05_func_0211c4a0
+	bl DWCi_HLlLoadSet
 	movs r0, #0x36
 	movs r2, #0
 	mvns r1, r2
@@ -1888,10 +1888,10 @@ ov05_func_02121df8: @ 0x02121df8
 	bl DWCi_COMMENTlDelete
 	movs r0, #1
 	adds r1, r0, #0
-	bl ov05_func_0212e5e8
+	bl DWCi_GXlInvisible
 	movs r0, #0
 	movs r1, #0x15
-	bl ov05_func_0212e5e8
+	bl DWCi_GXlInvisible
 	movs r0, #0
 	adds r1, r0, #0
 	bl DWCi_SetParam_
@@ -1914,12 +1914,12 @@ ov05_func_02121e48: @ 0x02121e48
 	movs r1, #1
 	adds r2, r1, #0
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	movs r0, #3
 	movs r1, #0
 	movs r2, #0x15
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	ldr r0, ov05_data_02121e70 @ =0x02121df9
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -1966,10 +1966,10 @@ ov05_func_02121ea4: @ 0x02121ea4
 	movs r1, #0
 	movs r2, #0x15
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	movs r0, #0
 	movs r1, #0x15
-	bl ov05_func_0212e640
+	bl DWCi_GXlVisible
 	ldr r0, ov05_data_02121ec8 @ =0x02121e89
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -2030,7 +2030,7 @@ ov05_func_02121f20: @ 0x02121f20
 	ldr r0, ov05_data_02121f48 @ =0x0214a388
 	strb r1, [r0]
 	bl ov05_func_02121ecc
-	bl ov05_func_0211c4a0
+	bl DWCi_HLlLoadSet
 	movs r0, #0x23
 	bl DWCi_CMNlMsgDraw
 	movs r0, #0x10
@@ -2048,11 +2048,11 @@ ov05_data_02121f4c: @ 0x02121f4c
 ov05_func_02121f50: @ 0x02121f50
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0212b164
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	bne .Lov05_02121f6a
-	bl ov05_func_0211bf74
-	bl ov05_func_02129188
+	bl DWCi_BTNlEnable
+	bl DWCi_SBlEnable
 	ldr r0, ov05_data_02121f70 @ =0x02122b35
 	bl DWCi_ChangeScene
 .Lov05_02121f6a:
@@ -2066,12 +2066,12 @@ ov05_data_02121f70: @ 0x02121f70
 ov05_func_02121f74: @ 0x02121f74
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0212b178
+	bl DWCi_WINlGet
 	cmp r0, #0
 	bne .Lov05_02121f90
 	movs r0, #6
 	bl DWCi_SNDlPlay
-	bl ov05_func_0212b188
+	bl DWCi_WINlEnd
 	ldr r0, ov05_data_02121f94 @ =0x02121f51
 	bl DWCi_ChangeScene
 .Lov05_02121f90:
@@ -2093,7 +2093,7 @@ ov05_func_02121f98: @ 0x02121f98
 	ldr r0, [r0]
 	ldr r0, [r0, #8]
 	adds r2, r1, #0
-	bl ov05_func_02128cd8
+	bl DWCi_SCREENlCopyPalette
 	add sp, #4
 	pop {pc}
 	.byte 0xc0, 0x46
@@ -2293,7 +2293,7 @@ ov05_func_02122078: @ 0x02122078
 	strb r2, [r1]
 	bl ov05_func_021224a0
 	movs r0, #0
-	bl ov05_func_02129198
+	bl DWCi_SBlSet
 .Lov05_02122126:
 	cmp r4, #0
 	bne .Lov05_02122148
@@ -2345,7 +2345,7 @@ ov05_func_02122164: @ 0x02122164
 	ldrh r2, [r2, r4]
 	ldr r3, ov05_data_02122194 @ =0x02141c06
 	ldrh r3, [r3, r4]
-	bl ov05_func_0211c3b8
+	bl DWCi_FOCUSlDisp
 	pop {r4, pc}
 ov05_data_02122188: @ 0x02122188
 	.word 0x0214a38c
@@ -2401,8 +2401,8 @@ ov05_data_021221e0: @ 0x021221e0
 ov05_func_021221e4: @ 0x021221e4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov05_func_02129178
-	bl ov05_func_0211c2f8
+	bl DWCi_SBlDisable
+	bl DWCi_FOCUSlDelete
 	ldr r0, ov05_data_0212224c @ =0x0214a390
 	ldrh r1, [r0]
 	adds3 r1, r1, 4
@@ -2431,8 +2431,8 @@ ov05_func_021221e4: @ 0x021221e4
 	adds r2, #0x40
 	ldrh r1, [r2]
 	bl CP_DivS32
-	bl ov05_func_02129198
-	bl ov05_func_02129188
+	bl DWCi_SBlSet
+	bl DWCi_SBlEnable
 	bl ov05_func_02122164
 	movs r0, #0
 	ldr r1, ov05_data_02122250 @ =0x0214a394
@@ -2452,8 +2452,8 @@ ov05_func_02122254: @ 0x02122254
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
-	bl ov05_func_02129178
-	bl ov05_func_0211c2f8
+	bl DWCi_SBlDisable
+	bl DWCi_FOCUSlDelete
 	ldr r0, ov05_data_021222dc @ =0x0214a390
 	ldrh r1, [r0]
 	cmp r1, #4
@@ -2500,8 +2500,8 @@ ov05_func_02122254: @ 0x02122254
 	adds r2, #0x40
 	ldrh r1, [r2]
 	bl CP_DivS32
-	bl ov05_func_02129198
-	bl ov05_func_02129188
+	bl DWCi_SBlSet
+	bl DWCi_SBlEnable
 	bl ov05_func_02122164
 	movs r0, #0
 	ldr r1, ov05_data_021222e0 @ =0x0214a394
@@ -2827,7 +2827,7 @@ ov05_func_02122510: @ 0x02122510
 	beq .Lov05_0212252a
 	b .Lov05_02122660
 .Lov05_0212252a:
-	bl ov05_func_0211bf84
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	bne .Lov05_02122534
 	b .Lov05_02122660
@@ -2863,8 +2863,8 @@ ov05_func_02122510: @ 0x02122510
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
 	bl DWCi_FNTlDeleteBg
-	bl ov05_func_021291b8
-	bl ov05_func_0211c2f8
+	bl DWCi_SBlEnd
+	bl DWCi_FOCUSlDelete
 	bl DWCi_COMMENTlDelete
 	bl DWCi_SCREENlEnd
 	ldr r0, ov05_data_02122664 @ =0x0214a394
@@ -2877,10 +2877,10 @@ ov05_func_02122510: @ 0x02122510
 	bl DWCi_ARClRelease
 	movs r0, #1
 	adds r1, r0, #0
-	bl ov05_func_0212e5e8
+	bl DWCi_GXlInvisible
 	movs r0, #0
 	movs r1, #0x1d
-	bl ov05_func_0212e5e8
+	bl DWCi_GXlInvisible
 	movs r1, #0
 	ldr r0, ov05_data_02122668 @ =0x04000010
 	str r1, [r0]
@@ -2994,21 +2994,21 @@ ov05_func_02122684: @ 0x02122684
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq .Lov05_021226a4
-	bl ov05_func_0211bfd8
+	bl DWCi_BTNlEnd
 	b .Lov05_021226a8
 .Lov05_021226a4:
-	bl ov05_func_0211bf64
+	bl DWCi_BTNlDisable
 .Lov05_021226a8:
 	movs r0, #3
 	movs r1, #1
 	adds r2, r1, #0
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	movs r0, #3
 	movs r1, #0
 	movs r2, #0x1d
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	ldr r0, ov05_data_021226d0 @ =0x02122511
 	bl DWCi_ChangeScene
 .Lov05_021226c6:
@@ -3024,9 +3024,9 @@ ov05_data_021226d0: @ 0x021226d0
 ov05_func_021226d4: @ 0x021226d4
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0211bf64
+	bl DWCi_BTNlDisable
 	movs r0, #8
-	bl ov05_func_0212dcec
+	bl DWCi_EFFlWait
 	ldr r0, ov05_data_021226ec @ =0x02122685
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -3047,7 +3047,7 @@ ov05_func_021226f0: @ 0x021226f0
 	ldrb r0, [r1]
 	cmp r0, #0
 	bne .Lov05_021227a2
-	bl ov05_func_0211bfc8
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	beq .Lov05_02122716
 	cmp r0, #1
@@ -3093,15 +3093,15 @@ ov05_func_021226f0: @ 0x021226f0
 	bne .Lov05_0212278a
 	movs r0, #9
 	bl DWCi_SNDlPlay
-	bl ov05_func_02129178
-	bl ov05_func_0211bf64
+	bl DWCi_SBlDisable
+	bl DWCi_BTNlDisable
 	movs r3, #0
 	str r3, [sp]
 	movs r0, #0xe
 	movs r1, #1
 	adds r2, r1, #0
 	mvns r3, r3
-	bl ov05_func_0212b1b8
+	bl DWCi_WINlInitEx
 	ldr r0, ov05_data_021227b4 @ =0x02121f75
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -3156,7 +3156,7 @@ ov05_func_021227bc: @ 0x021227bc
 	adds r0, #0x55
 	strb r1, [r0]
 .Lov05_021227e2:
-	bl ov05_func_021291a0
+	bl DWCi_SBlGetState
 	cmp r0, #7
 	bls .Lov05_021227ec
 	b .Lov05_0212297a
@@ -3181,7 +3181,7 @@ ov05_func_021227bc: @ 0x021227bc
 	ldr r0, [r0]
 	adds r0, #0x57
 	strb r1, [r0]
-	bl ov05_func_0211bf64
+	bl DWCi_BTNlDisable
 	add sp, #4
 	pop {pc}
 .Lov05_0212281a:
@@ -3193,8 +3193,8 @@ ov05_func_021227bc: @ 0x021227bc
 	beq .Lov05_02122828
 	b .Lov05_0212297a
 .Lov05_02122828:
-	bl ov05_func_0211c2f8
-	bl ov05_func_021291ac
+	bl DWCi_FOCUSlDelete
+	bl DWCi_SBlGet
 	ldr r1, ov05_data_02122980 @ =0x0214a394
 	ldr r2, [r1]
 	adds r1, r2, #0
@@ -3221,8 +3221,8 @@ ov05_func_021227bc: @ 0x021227bc
 	ldr r0, [r0]
 	adds r0, #0x57
 	strb r1, [r0]
-	bl ov05_func_0211bf74
-	bl ov05_func_021291ac
+	bl DWCi_BTNlEnable
+	bl DWCi_SBlGet
 	ldr r1, ov05_data_02122980 @ =0x0214a394
 	ldr r2, [r1]
 	adds r1, r2, #0
@@ -3383,7 +3383,7 @@ ov05_func_02122990: @ 0x02122990
 	b .Lov05_02122b16
 .Lov05_021229aa:
 	ldr r0, ov05_data_02122b20 @ =0x0214213c
-	bl ov05_func_0212e8d4
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq .Lov05_021229f4
 	movs r4, #0
@@ -3395,7 +3395,7 @@ ov05_func_02122990: @ 0x02122990
 	ldr r5, ov05_data_02122b24 @ =0x02141bdc
 .Lov05_021229c2:
 	adds r0, r5, #0
-	bl ov05_func_0212e8d4
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq .Lov05_021229ec
 	cmp r4, #4
@@ -3407,7 +3407,7 @@ ov05_func_02122990: @ 0x02122990
 	b .Lov05_021229f4
 .Lov05_021229da:
 	movs r0, #1
-	bl ov05_func_0211bfb0
+	bl DWCi_BTNlSet
 	ldr r0, ov05_data_02122b28 @ =0x0214a38c
 	strb r4, [r0]
 	bl ov05_func_02122164
@@ -3420,14 +3420,14 @@ ov05_func_02122990: @ 0x02122990
 	blo .Lov05_021229c2
 .Lov05_021229f4:
 	ldr r0, ov05_data_02122b20 @ =0x0214213c
-	bl ov05_func_0212e83c
+	bl DWCi_TPlCheckRelease
 	cmp r0, #0
 	beq .Lov05_02122a42
 	movs r4, #0
 	ldr r5, ov05_data_02122b24 @ =0x02141bdc
 .Lov05_02122a02:
 	adds r0, r5, #0
-	bl ov05_func_0212e83c
+	bl DWCi_TPlCheckRelease
 	cmp r0, #0
 	beq .Lov05_02122a3a
 	ldr r0, ov05_data_02122b1c @ =0x0214a394
@@ -3445,7 +3445,7 @@ ov05_func_02122990: @ 0x02122990
 	b .Lov05_02122a42
 .Lov05_02122a28:
 	movs r0, #1
-	bl ov05_func_0211bfb0
+	bl DWCi_BTNlSet
 	ldr r0, ov05_data_02122b28 @ =0x0214a38c
 	strb r4, [r0]
 	bl ov05_func_02122164
@@ -3458,26 +3458,26 @@ ov05_func_02122990: @ 0x02122990
 	blt .Lov05_02122a02
 .Lov05_02122a42:
 	movs r0, #1
-	bl ov05_func_0212e9a4
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq .Lov05_02122a5a
 	movs r0, #1
-	bl ov05_func_0211bfb0
-	bl ov05_func_02129178
+	bl DWCi_BTNlSet
+	bl DWCi_SBlDisable
 	add sp, #4
 	pop {r4, r5, pc}
 .Lov05_02122a5a:
 	movs r0, #2
-	bl ov05_func_0212e9a4
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq .Lov05_02122a6e
 	movs r0, #0
-	bl ov05_func_0211bfb0
+	bl DWCi_BTNlSet
 	add sp, #4
 	pop {r4, r5, pc}
 .Lov05_02122a6e:
 	ldr r0, ov05_data_02122b2c @ =0x00000200
-	bl ov05_func_0212e988
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq .Lov05_02122a80
 	bl ov05_func_02121fc0
@@ -3485,7 +3485,7 @@ ov05_func_02122990: @ 0x02122990
 	pop {r4, r5, pc}
 .Lov05_02122a80:
 	ldr r0, ov05_data_02122b2c @ =0x00000200
-	bl ov05_func_0212e96c
+	bl DWCi_IPTlCheckRelease
 	cmp r0, #0
 	beq .Lov05_02122a98
 	movs r1, #0
@@ -3497,7 +3497,7 @@ ov05_func_02122990: @ 0x02122990
 	pop {r4, r5, pc}
 .Lov05_02122a98:
 	ldr r0, ov05_data_02122b30 @ =0x00000100
-	bl ov05_func_0212e988
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq .Lov05_02122aaa
 	bl ov05_func_02122024
@@ -3505,7 +3505,7 @@ ov05_func_02122990: @ 0x02122990
 	pop {r4, r5, pc}
 .Lov05_02122aaa:
 	ldr r0, ov05_data_02122b30 @ =0x00000100
-	bl ov05_func_0212e96c
+	bl DWCi_IPTlCheckRelease
 	cmp r0, #0
 	beq .Lov05_02122ac2
 	movs r1, #0
@@ -3517,7 +3517,7 @@ ov05_func_02122990: @ 0x02122990
 	pop {r4, r5, pc}
 .Lov05_02122ac2:
 	movs r0, #0x40
-	bl ov05_func_0212e988
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq .Lov05_02122ad6
 	movs r0, #1
@@ -3526,7 +3526,7 @@ ov05_func_02122990: @ 0x02122990
 	pop {r4, r5, pc}
 .Lov05_02122ad6:
 	movs r0, #0x40
-	bl ov05_func_0212e96c
+	bl DWCi_IPTlCheckRelease
 	cmp r0, #0
 	beq .Lov05_02122aee
 	movs r1, #0
@@ -3538,7 +3538,7 @@ ov05_func_02122990: @ 0x02122990
 	pop {r4, r5, pc}
 .Lov05_02122aee:
 	movs r0, #0x80
-	bl ov05_func_0212e988
+	bl DWCi_IPTlCheckRepeat
 	cmp r0, #0
 	beq .Lov05_02122b02
 	movs r0, #3
@@ -3547,7 +3547,7 @@ ov05_func_02122990: @ 0x02122990
 	pop {r4, r5, pc}
 .Lov05_02122b02:
 	movs r0, #0x80
-	bl ov05_func_0212e96c
+	bl DWCi_IPTlCheckRelease
 	cmp r0, #0
 	beq .Lov05_02122b16
 	movs r1, #0
@@ -3586,12 +3586,12 @@ ov05_func_02122b34: @ 0x02122b34
 ov05_func_02122b48: @ 0x02122b48
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0211bfc8
+	bl DWCi_BTNlGet
 	movs r1, #1
 	mvns r1, r1
 	cmp r0, r1
 	beq .Lov05_02122b62
-	bl ov05_func_0211bf74
+	bl DWCi_BTNlEnable
 	ldr r0, ov05_data_02122b68 @ =0x02122b35
 	bl DWCi_ChangeScene
 .Lov05_02122b62:
@@ -3631,18 +3631,18 @@ ov05_func_02122b98: @ 0x02122b98
 	movs r1, #1
 	adds r2, r1, #0
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	movs r0, #2
 	movs r1, #0
 	movs r2, #0x1d
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	movs r0, #1
 	adds r1, r0, #0
-	bl ov05_func_0212e640
+	bl DWCi_GXlVisible
 	movs r0, #0
 	movs r1, #0x1d
-	bl ov05_func_0212e640
+	bl DWCi_GXlVisible
 	ldr r0, ov05_data_02122bd0 @ =0x02122b6d
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -3845,7 +3845,7 @@ ov05_func_02122cd8: @ 0x02122cd8
 	movs r1, #0x55
 	movs r2, #0xec
 	movs r3, #0x3f
-	bl ov05_func_021291e0
+	bl DWCi_SBlInit
 	add sp, #8
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -3991,7 +3991,7 @@ ov05_func_02122e30: @ 0x02122e30
 	adds r1, #0x51
 	strb r0, [r1]
 	bl WFCUtil_ShowAccessPointList
-	bl ov05_func_0211c4a0
+	bl DWCi_HLlLoadSet
 	movs r0, #0x34
 	movs r2, #0
 	mvns r1, r2
@@ -4036,7 +4036,7 @@ ov05_data_02122ecc: @ 0x02122ecc
 ov05_func_02122ed0: @ 0x02122ed0
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0212b164
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	bne .Lov05_02122ef0
 	ldr r0, ov05_data_02122ef4 @ =0x0214a398
@@ -4062,12 +4062,12 @@ ov05_data_02122efc: @ 0x02122efc
 ov05_func_02122f00: @ 0x02122f00
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0212b178
+	bl DWCi_WINlGet
 	cmp r0, #0
 	bne .Lov05_02122f1c
 	movs r0, #6
 	bl DWCi_SNDlPlay
-	bl ov05_func_0212b188
+	bl DWCi_WINlEnd
 	ldr r0, ov05_data_02122f20 @ =0x02122ed1
 	bl DWCi_ChangeScene
 .Lov05_02122f1c:
@@ -4213,7 +4213,7 @@ ov05_func_02123004: @ 0x02123004
 	ldr r0, [r0, #4]
 	str r1, [sp]
 	str r0, [sp, #4]
-	bl ov05_func_0212b164
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	bne .Lov05_0212305a
 	ldr r0, ov05_data_02123064 @ =0x0214a398
@@ -4265,7 +4265,7 @@ ov05_data_02123070: @ 0x02123070
 ov05_func_02123074: @ 0x02123074
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0212b178
+	bl DWCi_WINlGet
 	ldr r1, ov05_data_021230b4 @ =0x0214a398
 	ldr r2, [r1]
 	adds r2, #0x2a
@@ -4287,7 +4287,7 @@ ov05_func_02123074: @ 0x02123074
 	movs r0, #0xe
 	bl DWCi_SNDlPlay
 .Lov05_021230a4:
-	bl ov05_func_0212b188
+	bl DWCi_WINlEnd
 	ldr r0, ov05_data_021230b8 @ =0x02123005
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -4450,10 +4450,10 @@ ov05_func_021231bc: @ 0x021231bc
 	bl DWCi_CMNlLoadResource
 	movs r0, #1
 	adds r1, r0, #0
-	bl ov05_func_0212e5e8
+	bl DWCi_GXlInvisible
 	movs r0, #0
 	movs r1, #0x15
-	bl ov05_func_0212e5e8
+	bl DWCi_GXlInvisible
 	add r0, sp, #0
 	add r1, sp, #4
 	bl DWCi_GetParam2_
@@ -4544,7 +4544,7 @@ ov05_func_02123270: @ 0x02123270
 	movs r1, #3
 	movs r2, #1
 	mvns r3, r3
-	bl ov05_func_0212b1b8
+	bl DWCi_WINlInitEx
 	ldr r0, ov05_data_021232f0 @ =0x02122f01
 	bl DWCi_ChangeScene
 	add sp, #0x14
@@ -4562,7 +4562,7 @@ ov05_func_02123270: @ 0x02123270
 	movs r1, #2
 	movs r2, #1
 	mvns r3, r3
-	bl ov05_func_0212b1b8
+	bl DWCi_WINlInitEx
 	ldr r0, ov05_data_021232f4 @ =0x02123075
 	bl DWCi_ChangeScene
 .Lov05_021232de:
@@ -4605,7 +4605,7 @@ ov05_func_02123320: @ 0x02123320
 	push {lr}
 	sub sp, #4
 	movs r0, #8
-	bl ov05_func_0212dcec
+	bl DWCi_EFFlWait
 	ldr r0, ov05_data_02123334 @ =0x021232f9
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -4844,18 +4844,18 @@ ov05_func_021234f0: @ 0x021234f0
 	movs r1, #1
 	adds r2, r1, #0
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	movs r0, #2
 	movs r1, #0
 	movs r2, #0x15
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	movs r0, #1
 	adds r1, r0, #0
-	bl ov05_func_0212e640
+	bl DWCi_GXlVisible
 	movs r0, #0
 	movs r1, #0x15
-	bl ov05_func_0212e640
+	bl DWCi_GXlVisible
 	ldr r0, ov05_data_02123528 @ =0x02123499
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -4975,7 +4975,7 @@ ov05_func_021235c0: @ 0x021235c0
 	bl WFCUtil_ShowEdit
 	ldr r0, [sp, #4]
 	adds r0, #9
-	bl ov05_func_0211c4b8
+	bl DWCi_HLlLoad
 	ldr r0, [sp, #8]
 	cmp r0, #1
 	bne .Lov05_02123626
@@ -5035,7 +5035,7 @@ ov05_data_02123688: @ 0x02123688
 ov05_func_0212368c: @ 0x0212368c
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0212b164
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	bne .Lov05_021236ac
 	ldr r0, ov05_data_021236b0 @ =0x0214a39c
@@ -5061,12 +5061,12 @@ ov05_data_021236b8: @ 0x021236b8
 ov05_func_021236bc: @ 0x021236bc
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0212b178
+	bl DWCi_WINlGet
 	cmp r0, #0
 	bne .Lov05_021236d8
 	movs r0, #6
 	bl DWCi_SNDlPlay
-	bl ov05_func_0212b188
+	bl DWCi_WINlEnd
 	ldr r0, ov05_data_021236dc @ =0x0212368d
 	bl DWCi_ChangeScene
 .Lov05_021236d8:
@@ -5253,7 +5253,7 @@ ov05_func_02123808: @ 0x02123808
 	stm r2!, {r0, r1}
 	ldr r0, [r3]
 	str r0, [r2]
-	bl ov05_func_0212b164
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	bne .Lov05_02123860
 	ldr r0, ov05_data_02123868 @ =0x0214a39c
@@ -5302,7 +5302,7 @@ ov05_data_02123874: @ 0x02123874
 ov05_func_02123878: @ 0x02123878
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0212b178
+	bl DWCi_WINlGet
 	ldr r1, ov05_data_021238b4 @ =0x0214a39c
 	ldr r2, [r1]
 	strb r0, [r2, #0x15]
@@ -5322,7 +5322,7 @@ ov05_func_02123878: @ 0x02123878
 	movs r0, #0xe
 	bl DWCi_SNDlPlay
 .Lov05_021238a4:
-	bl ov05_func_0212b188
+	bl DWCi_WINlEnd
 	ldr r0, ov05_data_021238b8 @ =0x02123809
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -5454,10 +5454,10 @@ ov05_func_02123984: @ 0x02123984
 	bl DWCi_CMNlLoadResource
 	movs r0, #1
 	adds r1, r0, #0
-	bl ov05_func_0212e5e8
+	bl DWCi_GXlInvisible
 	movs r0, #0
 	movs r1, #0x15
-	bl ov05_func_0212e5e8
+	bl DWCi_GXlInvisible
 	add r0, sp, #0
 	movs r1, #0
 	bl DWCi_GetParam2_
@@ -5514,7 +5514,7 @@ ov05_func_021239f8: @ 0x021239f8
 	movs r1, #3
 	movs r2, #1
 	mvns r3, r3
-	bl ov05_func_0212b1b8
+	bl DWCi_WINlInitEx
 	ldr r0, ov05_data_02123a58 @ =0x021236bd
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -5526,7 +5526,7 @@ ov05_func_021239f8: @ 0x021239f8
 	movs r1, #2
 	movs r2, #1
 	mvns r3, r3
-	bl ov05_func_0212b1b8
+	bl DWCi_WINlInitEx
 	ldr r0, ov05_data_02123a5c @ =0x02123879
 	bl DWCi_ChangeScene
 .Lov05_02123a4c:
@@ -5566,7 +5566,7 @@ ov05_func_02123a88: @ 0x02123a88
 	push {lr}
 	sub sp, #4
 	movs r0, #8
-	bl ov05_func_0212dcec
+	bl DWCi_EFFlWait
 	ldr r0, ov05_data_02123a9c @ =0x02123a61
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -5971,18 +5971,18 @@ ov05_func_02123d9c: @ 0x02123d9c
 	movs r1, #1
 	adds r2, r1, #0
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	movs r0, #2
 	movs r1, #0
 	movs r2, #0x15
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	movs r0, #1
 	adds r1, r0, #0
-	bl ov05_func_0212e640
+	bl DWCi_GXlVisible
 	movs r0, #0
 	movs r1, #0x15
-	bl ov05_func_0212e640
+	bl DWCi_GXlVisible
 	ldr r0, ov05_data_02123dd4 @ =0x02123d39
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -6130,7 +6130,7 @@ ov05_func_02123e6c: @ 0x02123e6c
 	bl WFCUtil_ShowEditAddress
 	ldr r0, [sp, #8]
 	adds r0, #0xb
-	bl ov05_func_0211c4b8
+	bl DWCi_HLlLoad
 	ldr r1, [sp, #8]
 	add r0, sp, #0
 	ldrb r0, [r0, r1]
@@ -6180,8 +6180,8 @@ ov05_data_02123f5c: @ 0x02123f5c
 ov05_data_02123f60: @ 0x02123f60
 	.word ov05_func_02123d9c
 
-	thumb_func_start ov05_func_02123f64
-ov05_func_02123f64: @ 0x02123f64
+	thumb_func_start DWCi_SetErrorCode
+DWCi_SetErrorCode: @ 0x02123f64
 	ldr r1, ov05_data_02123f6c @ =0x0214a3a0
 	str r0, [r1]
 	bx lr
@@ -6189,8 +6189,8 @@ ov05_func_02123f64: @ 0x02123f64
 ov05_data_02123f6c: @ 0x02123f6c
 	.word 0x0214a3a0
 
-	thumb_func_start ov05_func_02123f70
-ov05_func_02123f70: @ 0x02123f70
+	thumb_func_start sceneseterror_endScene2
+sceneseterror_endScene2: @ 0x02123f70
 	push {lr}
 	sub sp, #4
 	movs r0, #1
@@ -6201,7 +6201,7 @@ ov05_func_02123f70: @ 0x02123f70
 	bl DWCi_EFFlCheck
 	cmp r0, #0
 	bne .Lov05_02123fe6
-	bl ov05_func_0211bf84
+	bl DWCi_BTNlIsEnd
 	cmp r0, #0
 	beq .Lov05_02123fe6
 	movs r0, #0
@@ -6209,10 +6209,10 @@ ov05_func_02123f70: @ 0x02123f70
 	bl DWCi_COMMENTlDelete
 	movs r0, #1
 	adds r1, r0, #0
-	bl ov05_func_0212e5e8
+	bl DWCi_GXlInvisible
 	movs r0, #0
 	movs r1, #0x15
-	bl ov05_func_0212e5e8
+	bl DWCi_GXlInvisible
 	movs r0, #0
 	add r1, sp, #0
 	bl DWCi_GetParam2_
@@ -6234,7 +6234,7 @@ ov05_func_02123f70: @ 0x02123f70
 	adds r1, r0, #0
 	bl DWCi_SetParam2_
 	movs r0, #0
-	bl ov05_func_0212442c
+	bl DWCi_SetListReturn
 	ldr r0, ov05_data_02123ff0 @ =0x02125c0d
 	bl DWCi_ChangeScene
 .Lov05_02123fe6:
@@ -6246,52 +6246,52 @@ ov05_data_02123fec: @ 0x02123fec
 ov05_data_02123ff0: @ 0x02123ff0
 	.word ov05_func_02125c0c
 
-	thumb_func_start ov05_func_02123ff4
-ov05_func_02123ff4: @ 0x02123ff4
+	thumb_func_start sceneseterror_endScene1
+sceneseterror_endScene1: @ 0x02123ff4
 	push {lr}
 	sub sp, #4
 	movs r0, #1
 	bl DWCi_EFFlCheck
 	cmp r0, #0
 	bne .Lov05_02124024
-	bl ov05_func_0211bfd8
+	bl DWCi_BTNlEnd
 	movs r0, #3
 	movs r1, #1
 	adds r2, r1, #0
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	movs r0, #3
 	movs r1, #0
 	movs r2, #0x15
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	ldr r0, ov05_data_02124028 @ =0x02123f71
 	bl DWCi_ChangeScene
 .Lov05_02124024:
 	add sp, #4
 	pop {pc}
 ov05_data_02124028: @ 0x02124028
-	.word ov05_func_02123f70
+	.word sceneseterror_endScene2
 
-	thumb_func_start ov05_func_0212402c
-ov05_func_0212402c: @ 0x0212402c
+	thumb_func_start sceneseterror_endScene
+sceneseterror_endScene: @ 0x0212402c
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0211bf64
+	bl DWCi_BTNlDisable
 	movs r0, #8
-	bl ov05_func_0212dcec
+	bl DWCi_EFFlWait
 	ldr r0, ov05_data_02124044 @ =0x02123ff5
 	bl DWCi_ChangeScene
 	add sp, #4
 	pop {pc}
 ov05_data_02124044: @ 0x02124044
-	.word ov05_func_02123ff4
+	.word sceneseterror_endScene1
 
-	thumb_func_start ov05_func_02124048
-ov05_func_02124048: @ 0x02124048
+	thumb_func_start sceneseterror_button
+sceneseterror_button: @ 0x02124048
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0211bfc8
+	bl DWCi_BTNlGet
 	cmp r0, #0
 	bne .Lov05_02124060
 	movs r0, #6
@@ -6302,47 +6302,47 @@ ov05_func_02124048: @ 0x02124048
 	add sp, #4
 	pop {pc}
 ov05_data_02124064: @ 0x02124064
-	.word ov05_func_0212402c
+	.word sceneseterror_endScene
 
-	thumb_func_start ov05_func_02124068
-ov05_func_02124068: @ 0x02124068
+	thumb_func_start sceneseterror_draw
+sceneseterror_draw: @ 0x02124068
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0212406c
-ov05_func_0212406c: @ 0x0212406c
+	thumb_func_start sceneseterror_input
+sceneseterror_input: @ 0x0212406c
 	push {lr}
 	sub sp, #4
 	movs r0, #1
-	bl ov05_func_0212e9a4
+	bl DWCi_IPTlCheckTrigger
 	cmp r0, #0
 	beq .Lov05_02124080
 	movs r0, #0
-	bl ov05_func_0211bfb0
+	bl DWCi_BTNlSet
 .Lov05_02124080:
 	add sp, #4
 	pop {pc}
 
-	thumb_func_start ov05_func_02124084
-ov05_func_02124084: @ 0x02124084
+	thumb_func_start sceneseterror_procScene
+sceneseterror_procScene: @ 0x02124084
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0212406c
-	bl ov05_func_02124068
-	bl ov05_func_02124048
+	bl sceneseterror_input
+	bl sceneseterror_draw
+	bl sceneseterror_button
 	add sp, #4
 	pop {pc}
 
-	thumb_func_start ov05_func_02124098
-ov05_func_02124098: @ 0x02124098
+	thumb_func_start sceneseterror_procInit2
+sceneseterror_procInit2: @ 0x02124098
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0211bfc8
+	bl DWCi_BTNlGet
 	movs r1, #1
 	mvns r1, r1
 	cmp r0, r1
 	beq .Lov05_021240b2
-	bl ov05_func_0211bf74
+	bl DWCi_BTNlEnable
 	ldr r0, ov05_data_021240b8 @ =0x02124085
 	bl DWCi_ChangeScene
 .Lov05_021240b2:
@@ -6350,10 +6350,10 @@ ov05_func_02124098: @ 0x02124098
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_021240b8: @ 0x021240b8
-	.word ov05_func_02124084
+	.word sceneseterror_procScene
 
-	thumb_func_start ov05_func_021240bc
-ov05_func_021240bc: @ 0x021240bc
+	thumb_func_start sceneseterror_procInit1
+sceneseterror_procInit1: @ 0x021240bc
 	push {lr}
 	sub sp, #4
 	movs r0, #1
@@ -6372,27 +6372,27 @@ ov05_func_021240bc: @ 0x021240bc
 	add sp, #4
 	pop {pc}
 ov05_data_021240e4: @ 0x021240e4
-	.word ov05_func_02124098
+	.word sceneseterror_procInit2
 
-	thumb_func_start ov05_func_021240e8
-ov05_func_021240e8: @ 0x021240e8
+	thumb_func_start sceneseterror_procInit
+sceneseterror_procInit: @ 0x021240e8
 	push {lr}
 	sub sp, #4
 	movs r0, #2
 	movs r1, #0
 	movs r2, #0x15
 	movs r3, #8
-	bl ov05_func_0212ddf0
+	bl DWCi_EFFlFade
 	movs r0, #0
 	movs r1, #0x15
-	bl ov05_func_0212e640
+	bl DWCi_GXlVisible
 	ldr r0, ov05_data_0212410c @ =0x021240bd
 	bl DWCi_ChangeScene
 	add sp, #4
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_0212410c: @ 0x0212410c
-	.word ov05_func_021240bc
+	.word sceneseterror_procInit1
 
 	thumb_func_start drawMessage
 drawMessage: @ 0x02124110
@@ -6821,10 +6821,10 @@ ov05_func_02124410: @ 0x02124410
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02124428: @ 0x02124428
-	.word ov05_func_021240e8
+	.word sceneseterror_procInit
 
-	thumb_func_start ov05_func_0212442c
-ov05_func_0212442c: @ 0x0212442c
+	thumb_func_start DWCi_SetListReturn
+DWCi_SetListReturn: @ 0x0212442c
 	ldr r1, ov05_data_02124434 @ =0x0214a3a8
 	strb r0, [r1]
 	bx lr
@@ -6832,11 +6832,11 @@ ov05_func_0212442c: @ 0x0212442c
 ov05_data_02124434: @ 0x02124434
 	.word 0x0214a3a8
 
-	thumb_func_start ov05_func_02124438
-ov05_func_02124438: @ 0x02124438
+	thumb_func_start procError1
+procError1: @ 0x02124438
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0212b164
+	bl DWCi_WINlIsInit
 	cmp r0, #0
 	bne .Lov05_0212444a
 	ldr r0, ov05_data_02124450 @ =0x02125a0d
@@ -6846,22 +6846,22 @@ ov05_func_02124438: @ 0x02124438
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02124450: @ 0x02124450
-	.word ov05_func_02125a0c
+	.word scenesetlist_procScene
 
-	thumb_func_start ov05_func_02124454
-ov05_func_02124454: @ 0x02124454
+	thumb_func_start procError
+procError: @ 0x02124454
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0212b178
+	bl DWCi_WINlGet
 	cmp r0, #0
 	bne .Lov05_0212447a
 	movs r0, #6
 	bl DWCi_SNDlPlay
-	bl ov05_func_0212b188
+	bl DWCi_WINlEnd
 	ldr r0, ov05_data_02124480 @ =0x0214a3b4
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
-	bl ov05_func_02128c98
+	bl DWCi_SCREENlSetPalette
 	ldr r0, ov05_data_02124484 @ =0x02124439
 	bl DWCi_ChangeScene
 .Lov05_0212447a:
@@ -6871,10 +6871,10 @@ ov05_func_02124454: @ 0x02124454
 ov05_data_02124480: @ 0x02124480
 	.word 0x0214a3b4
 ov05_data_02124484: @ 0x02124484
-	.word ov05_func_02124438
+	.word procError1
 
-	thumb_func_start ov05_func_02124488
-ov05_func_02124488: @ 0x02124488
+	thumb_func_start isCorrect
+isCorrect: @ 0x02124488
 	push {r4, lr}
 	bl DWCi_SETTIGNlGet
 	adds r4, r0, #0
@@ -6937,8 +6937,8 @@ ov05_func_02124488: @ 0x02124488
 	movs r0, #1
 	pop {r4, pc}
 
-	thumb_func_start ov05_func_02124504
-ov05_func_02124504: @ 0x02124504
+	thumb_func_start pushButtonYesNo
+pushButtonYesNo: @ 0x02124504
 	sub sp, #8
 	add r0, sp, #0
 	ldr r2, ov05_data_02124564 @ =0x02141cd0
@@ -6997,8 +6997,8 @@ ov05_data_02124568: @ 0x02124568
 ov05_data_0212456c: @ 0x0212456c
 	.word 0x0214a3b4
 
-	thumb_func_start ov05_func_02124570
-ov05_func_02124570: @ 0x02124570
+	thumb_func_start taskPushCount
+taskPushCount: @ 0x02124570
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r4, #0
@@ -7016,7 +7016,7 @@ ov05_func_02124570: @ 0x02124570
 	ldrb r0, [r0, #4]
 	cmp r0, #0
 	bne .Lov05_02124594
-	bl ov05_func_021251c4
+	bl drawWindow
 .Lov05_02124594:
 	adds3 r4, r4, 1
 	cmp r4, #4
@@ -7027,8 +7027,8 @@ ov05_func_02124570: @ 0x02124570
 ov05_data_021245a0: @ 0x021245a0
 	.word 0x0214a3b4
 
-	thumb_func_start ov05_func_021245a4
-ov05_func_021245a4: @ 0x021245a4
+	thumb_func_start scenesetlist_dispPushButton
+scenesetlist_dispPushButton: @ 0x021245a4
 	ldr r0, ov05_data_021245bc @ =0x0214a3a4
 	ldrb r1, [r0]
 	subs r1, #0xb
@@ -7048,10 +7048,10 @@ ov05_data_021245c0: @ 0x021245c0
 ov05_data_021245c4: @ 0x021245c4
 	.word 0x0214a3b4
 ov05_data_021245c8: @ 0x021245c8
-	.word ov05_func_02128cd8
+	.word DWCi_SCREENlCopyPalette
 
-	thumb_func_start ov05_func_021245cc
-ov05_func_021245cc: @ 0x021245cc
+	thumb_func_start scenesetlist_moveFocus
+scenesetlist_moveFocus: @ 0x021245cc
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7162,9 +7162,9 @@ ov05_func_021245cc: @ 0x021245cc
 	strb r1, [r0]
 	ldr r0, ov05_data_021247bc @ =0x0214a3b0
 	strh r1, [r0]
-	bl ov05_func_021251c4
+	bl drawWindow
 	movs r0, #0
-	bl ov05_func_02129198
+	bl DWCi_SBlSet
 	b .Lov05_02124798
 .Lov05_021246a0:
 	movs r5, #2
@@ -7185,9 +7185,9 @@ ov05_func_021245cc: @ 0x021245cc
 	movs r1, #0x91
 	ldr r0, ov05_data_021247bc @ =0x0214a3b0
 	strh r1, [r0]
-	bl ov05_func_021251c4
+	bl drawWindow
 	movs r0, #0x37
-	bl ov05_func_02129198
+	bl DWCi_SBlSet
 	b .Lov05_02124798
 .Lov05_021246ce:
 	cmp r4, #3
@@ -7294,7 +7294,7 @@ ov05_func_021245cc: @ 0x021245cc
 .Lov05_0212478e:
 	movs r0, #8
 	bl DWCi_SNDlPlay
-	bl ov05_func_02124874
+	bl scenesetlist_dispFocus
 .Lov05_02124798:
 	cmp r5, #2
 	beq .Lov05_021247aa
@@ -7302,7 +7302,7 @@ ov05_func_021245cc: @ 0x021245cc
 	bl DWCi_SNDlPlay
 	cmp r5, #0
 	bne .Lov05_021247aa
-	bl ov05_func_021247f0
+	bl applyForcus
 .Lov05_021247aa:
 	add sp, #4
 	pop {r4, r5, pc}
@@ -7316,22 +7316,22 @@ ov05_data_021247b8: @ 0x021247b8
 ov05_data_021247bc: @ 0x021247bc
 	.word 0x0214a3b0
 ov05_data_021247c0: @ 0x021247c0
-	.word ov05_func_021249c8
+	.word taskUp
 ov05_data_021247c4: @ 0x021247c4
-	.word ov05_func_02124964
+	.word taskDown
 
-	thumb_func_start ov05_func_021247c8
-ov05_func_021247c8: @ 0x021247c8
+	thumb_func_start applyForcus1
+applyForcus1: @ 0x021247c8
 	push {lr}
 	sub sp, #4
 	ldr r1, ov05_data_021247e4 @ =0x0214a3a4
 	strb r0, [r1]
 	ldr r1, ov05_data_021247e8 @ =0x02141d0c
 	ldrb r0, [r1, r0]
-	bl ov05_func_02124a68
+	bl calcColumnIdx
 	ldr r1, ov05_data_021247ec @ =0x0214a3ac
 	strb r0, [r1]
-	bl ov05_func_02124874
+	bl scenesetlist_dispFocus
 	add sp, #4
 	pop {pc}
 ov05_data_021247e4: @ 0x021247e4
@@ -7341,8 +7341,8 @@ ov05_data_021247e8: @ 0x021247e8
 ov05_data_021247ec: @ 0x021247ec
 	.word 0x0214a3ac
 
-	thumb_func_start ov05_func_021247f0
-ov05_func_021247f0: @ 0x021247f0
+	thumb_func_start applyForcus
+applyForcus: @ 0x021247f0
 	push {r4, lr}
 	ldr r0, ov05_data_02124864 @ =0x0214a3a4
 	ldrb r0, [r0]
@@ -7351,7 +7351,7 @@ ov05_func_021247f0: @ 0x021247f0
 	lsrs r0, r0, #0x18
 	cmp r0, #2
 	bhi .Lov05_02124806
-	bl ov05_func_02124874
+	bl scenesetlist_dispFocus
 	pop {r4, pc}
 .Lov05_02124806:
 	bl DWCi_SETTIGNlGet
@@ -7402,7 +7402,7 @@ ov05_func_021247f0: @ 0x021247f0
 	ldr r0, ov05_data_02124864 @ =0x0214a3a4
 	strb r1, [r0]
 .Lov05_0212485e:
-	bl ov05_func_02124874
+	bl scenesetlist_dispFocus
 	pop {r4, pc}
 ov05_data_02124864: @ 0x02124864
 	.word 0x0214a3a4
@@ -7413,8 +7413,8 @@ ov05_data_0212486c: @ 0x0212486c
 ov05_data_02124870: @ 0x02124870
 	.word ov05_data_02141cf4
 
-	thumb_func_start ov05_func_02124874
-ov05_func_02124874: @ 0x02124874
+	thumb_func_start scenesetlist_dispFocus
+scenesetlist_dispFocus: @ 0x02124874
 	push {r4, lr}
 	sub sp, #0x18
 	ldr r3, ov05_data_021248e8 @ =0x02141d18
@@ -7442,7 +7442,7 @@ ov05_func_02124874: @ 0x02124874
 	ldrh r2, [r2, r4]
 	ldr r3, ov05_data_021248f8 @ =0x02141dae
 	ldrh r3, [r3, r4]
-	bl ov05_func_0211c3b8
+	bl DWCi_FOCUSlDisp
 	add sp, #0x18
 	pop {r4, pc}
 .Lov05_021248b0:
@@ -7469,7 +7469,7 @@ ov05_func_02124874: @ 0x02124874
 	ldrh r1, [r3]
 	ldrh r2, [r3, #4]
 	ldrh r3, [r3, #2]
-	bl ov05_func_0211c3b8
+	bl DWCi_FOCUSlDisp
 	add sp, #0x18
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -7486,8 +7486,8 @@ ov05_data_021248f8: @ 0x021248f8
 ov05_data_021248fc: @ 0x021248fc
 	.word 0x0214a3ac
 
-	thumb_func_start ov05_func_02124900
-ov05_func_02124900: @ 0x02124900
+	thumb_func_start taskVBlank
+taskVBlank: @ 0x02124900
 	push {r4, lr}
 	ldr r0, ov05_data_0212494c @ =0x0214a3b4
 	ldr r0, [r0]
@@ -7538,12 +7538,12 @@ ov05_data_0212495c: @ 0x0212495c
 ov05_data_02124960: @ 0x02124960
 	.word 0x04000018
 
-	thumb_func_start ov05_func_02124964
-ov05_func_02124964: @ 0x02124964
+	thumb_func_start taskDown
+taskDown: @ 0x02124964
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov05_func_02129178
-	bl ov05_func_0211c2f8
+	bl DWCi_SBlDisable
+	bl DWCi_FOCUSlDelete
 	ldr r0, ov05_data_021249c0 @ =0x0214a3b0
 	ldrh r1, [r0]
 	adds3 r1, r1, 6
@@ -7553,23 +7553,23 @@ ov05_func_02124964: @ 0x02124964
 	bl CP_ModS32
 	cmp r0, #6
 	blt .Lov05_0212498a
-	bl ov05_func_02124c14
+	bl setOffset
 	pop {r4, pc}
 .Lov05_0212498a:
 	ldr r1, ov05_data_021249c0 @ =0x0214a3b0
 	ldrh r2, [r1]
 	subs r0, r2, r0
 	strh r0, [r1]
-	bl ov05_func_021251c4
+	bl drawWindow
 	ldr r0, ov05_data_021249c0 @ =0x0214a3b0
 	ldrh r0, [r0]
 	movs r1, #0x37
 	muls r0, r1, r0
 	movs r1, #0x91
 	blx _s32_div_f
-	bl ov05_func_02129198
-	bl ov05_func_02129188
-	bl ov05_func_021247f0
+	bl DWCi_SBlSet
+	bl DWCi_SBlEnable
+	bl applyForcus
 	movs r0, #0
 	ldr r1, ov05_data_021249c4 @ =0x0214a3b4
 	ldr r1, [r1]
@@ -7582,13 +7582,13 @@ ov05_data_021249c0: @ 0x021249c0
 ov05_data_021249c4: @ 0x021249c4
 	.word 0x0214a3b4
 
-	thumb_func_start ov05_func_021249c8
-ov05_func_021249c8: @ 0x021249c8
+	thumb_func_start taskUp
+taskUp: @ 0x021249c8
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
-	bl ov05_func_02129178
-	bl ov05_func_0211c2f8
+	bl DWCi_SBlDisable
+	bl DWCi_FOCUSlDelete
 	ldr r0, ov05_data_02124a48 @ =0x0214a3b0
 	ldrh r1, [r0]
 	cmp r1, #6
@@ -7607,7 +7607,7 @@ ov05_func_021249c8: @ 0x021249c8
 	adds r4, r0, #0
 	cmp r4, #0x17
 	bne .Lov05_02124a00
-	bl ov05_func_021251c4
+	bl drawWindow
 	add sp, #4
 	pop {r4, r5, pc}
 .Lov05_02124a00:
@@ -7621,7 +7621,7 @@ ov05_func_021249c8: @ 0x021249c8
 	strh r0, [r1]
 	movs r4, #0
 .Lov05_02124a12:
-	bl ov05_func_02124c14
+	bl setOffset
 	cmp r4, #0
 	bne .Lov05_02124a42
 	ldr r0, ov05_data_02124a48 @ =0x0214a3b0
@@ -7630,9 +7630,9 @@ ov05_func_021249c8: @ 0x021249c8
 	muls r0, r1, r0
 	movs r1, #0x91
 	blx _s32_div_f
-	bl ov05_func_02129198
-	bl ov05_func_02129188
-	bl ov05_func_021247f0
+	bl DWCi_SBlSet
+	bl DWCi_SBlEnable
+	bl applyForcus
 	movs r0, #0
 	ldr r1, ov05_data_02124a4c @ =0x0214a3b4
 	ldr r1, [r1]
@@ -7648,8 +7648,8 @@ ov05_data_02124a48: @ 0x02124a48
 ov05_data_02124a4c: @ 0x02124a4c
 	.word 0x0214a3b4
 
-	thumb_func_start ov05_func_02124a50
-ov05_func_02124a50: @ 0x02124a50
+	thumb_func_start calcIdxColumn
+calcIdxColumn: @ 0x02124a50
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov05_data_02124a64 @ =0x0214a3b0
@@ -7662,8 +7662,8 @@ ov05_func_02124a50: @ 0x02124a50
 ov05_data_02124a64: @ 0x02124a64
 	.word 0x0214a3b0
 
-	thumb_func_start ov05_func_02124a68
-ov05_func_02124a68: @ 0x02124a68
+	thumb_func_start calcColumnIdx
+calcColumnIdx: @ 0x02124a68
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov05_data_02124a90 @ =0x0214a3b0
@@ -7688,12 +7688,12 @@ ov05_func_02124a68: @ 0x02124a68
 ov05_data_02124a90: @ 0x02124a90
 	.word 0x0214a3b0
 
-	thumb_func_start ov05_func_02124a94
-ov05_func_02124a94: @ 0x02124a94
+	thumb_func_start isPush
+isPush: @ 0x02124a94
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	ldr r0, ov05_data_02124bf8 @ =0x0214213c
-	bl ov05_func_0212e8d4
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	bne .Lov05_02124aa8
 	movs r0, #0xe
@@ -7723,7 +7723,7 @@ ov05_func_02124a94: @ 0x02124a94
 	cmp r5, #6
 	beq .Lov05_02124ae6
 	adds r0, r7, #0
-	bl ov05_func_0212e814
+	bl DWCi_TPlCheckATrigger
 	cmp r0, #0
 	beq .Lov05_02124ae6
 	ldr r0, ov05_data_02124c04 @ =0x02141cf4
@@ -7762,7 +7762,7 @@ ov05_func_02124a94: @ 0x02124a94
 	ldrh r1, [r2, #2]
 	adds r1, r1, r4
 	strh r1, [r2, #2]
-	bl ov05_func_0212e814
+	bl DWCi_TPlCheckATrigger
 	cmp r0, #0
 	beq .Lov05_02124b32
 	movs r0, #2
@@ -7783,7 +7783,7 @@ ov05_func_02124a94: @ 0x02124a94
 	ldrh r2, [r1, #2]
 	adds r2, r2, r4
 	strh r2, [r1, #2]
-	bl ov05_func_0212e814
+	bl DWCi_TPlCheckATrigger
 	cmp r0, #0
 	beq .Lov05_02124b64
 	movs r0, #3
@@ -7819,7 +7819,7 @@ ov05_func_02124a94: @ 0x02124a94
 	ldrh r1, [r2, #2]
 	adds r1, r1, r4
 	strh r1, [r2, #2]
-	bl ov05_func_0212e814
+	bl DWCi_TPlCheckATrigger
 	cmp r0, #0
 	beq .Lov05_02124ba2
 	movs r0, #7
@@ -7840,7 +7840,7 @@ ov05_func_02124a94: @ 0x02124a94
 	ldrh r2, [r1, #2]
 	adds r2, r2, r4
 	strh r2, [r1, #2]
-	bl ov05_func_0212e814
+	bl DWCi_TPlCheckATrigger
 	cmp r0, #0
 	beq .Lov05_02124bd4
 	movs r0, #8
@@ -7856,7 +7856,7 @@ ov05_func_02124a94: @ 0x02124a94
 	ldr r5, ov05_data_02124c10 @ =0x02141d94
 .Lov05_02124bd8:
 	adds r0, r5, #0
-	bl ov05_func_0212e8d4
+	bl DWCi_TPlCheckTrigger
 	cmp r0, #0
 	beq .Lov05_02124bea
 	adds r4, #0xb
@@ -7886,8 +7886,8 @@ ov05_data_02124c0c: @ 0x02124c0c
 ov05_data_02124c10: @ 0x02124c10
 	.word ov05_data_02141d94
 
-	thumb_func_start ov05_func_02124c14
-ov05_func_02124c14: @ 0x02124c14
+	thumb_func_start setOffset
+setOffset: @ 0x02124c14
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	ldr r0, ov05_data_02124d6c @ =0x0214a3b0
@@ -8081,8 +8081,8 @@ ov05_data_02124d80: @ 0x02124d80
 ov05_data_02124d84: @ 0x02124d84
 	.word 0x01000000
 
-	thumb_func_start ov05_func_02124d88
-ov05_func_02124d88: @ 0x02124d88
+	thumb_func_start drawAddress
+drawAddress: @ 0x02124d88
 	push {r4, lr}
 	sub sp, #0x30
 	adds r3, r0, #0
@@ -8122,8 +8122,8 @@ ov05_data_02124dd0: @ 0x02124dd0
 ov05_data_02124dd4: @ 0x02124dd4
 	.word 0x0214a3b4
 
-	thumb_func_start ov05_func_02124dd8
-ov05_func_02124dd8: @ 0x02124dd8
+	thumb_func_start drawString
+drawString: @ 0x02124dd8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x34
 	adds r5, r0, #0
@@ -8232,8 +8232,8 @@ ov05_data_02124e98: @ 0x02124e98
 ov05_data_02124e9c: @ 0x02124e9c
 	.word 0x0214a3b4
 
-	thumb_func_start ov05_func_02124ea0
-ov05_func_02124ea0: @ 0x02124ea0
+	thumb_func_start dispObj
+dispObj: @ 0x02124ea0
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -8259,7 +8259,7 @@ ov05_func_02124ea0: @ 0x02124ea0
 	cmp r0, #1
 	bhi .Lov05_02124ee8
 	adds r0, r2, #0
-	bl ov05_func_02124a50
+	bl calcIdxColumn
 	cmp r0, #2
 	bne .Lov05_02124ee2
 	ldr r0, ov05_data_02124f48 @ =0x0214a3b4
@@ -8334,8 +8334,8 @@ ov05_data_02124f5c: @ 0x02124f5c
 ov05_data_02124f60: @ 0x02124f60
 	.word 0x01000000
 
-	thumb_func_start ov05_func_02124f64
-ov05_func_02124f64: @ 0x02124f64
+	thumb_func_start isEnablePush
+isEnablePush: @ 0x02124f64
 	push {r4, lr}
 	adds r4, r0, #0
 	bl DWCi_SETTIGNlGet

@@ -909,8 +909,8 @@ OS_LoadContext: @ 0x037fcb88
 	mov r0, r0
 	subs pc, lr, #4
 
-	arm_func_start arm7_func_037fcbb4
-arm7_func_037fcbb4: @ 0x037fcbb4
+	arm_func_start OS_JamMessage
+OS_JamMessage: @ 0x037fcbb4
 	push {r4, r5, r6, r7, r8, lr}
 	mov r6, r0
 	mov r5, r1
@@ -1483,8 +1483,8 @@ arm7_func_037fd148: @ 0x037fd148
 arm7_data_037fd2f4: @ 0x037fd2f4
 	.word 0x03805b30
 
-	arm_func_start arm7_func_037fd2f8
-arm7_func_037fd2f8: @ 0x037fd2f8
+	arm_func_start OS_InitAlloc
+OS_InitAlloc: @ 0x037fd2f8
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r4, r0
@@ -1533,8 +1533,8 @@ arm7_func_037fd2f8: @ 0x037fd2f8
 arm7_data_037fd39c: @ 0x037fd39c
 	.word 0x03805b30
 
-	arm_func_start arm7_func_037fd3a0
-arm7_func_037fd3a0: @ 0x037fd3a0
+	arm_func_start OS_SetCurrentHeap
+OS_SetCurrentHeap: @ 0x037fd3a0
 	push {r4, r5, r6, r7, r8, lr}
 	mov r7, r0
 	mov r5, r1
@@ -1581,8 +1581,8 @@ arm7_func_037fd3a0: @ 0x037fd3a0
 arm7_data_037fd444: @ 0x037fd444
 	.word 0x03805b30
 
-	arm_func_start arm7_func_037fd448
-arm7_func_037fd448: @ 0x037fd448
+	arm_func_start OS_FreeAllToHeap
+OS_FreeAllToHeap: @ 0x037fd448
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r4, r0
