@@ -412,3 +412,25 @@ static image (0x02240560), with `VXDS` headers at 0x02008DE4 and
 0x0216F770 (both: 0x1ED = 493 frames, 256x192). The player code is the
 0x02000000-0x02008B10 range plus ITCM. `config/demo/data_arm9.txt` marks
 the stream as data so it is `.incbin`'d, not disassembled.
+
+Container header (both streams; values for the first):
+
+| offset | type | value | meaning |
+|---|---|---|---|
+| `+0x00` | char[4] | `VXDS` | magic |
+| `+0x04` | u32 | 493 | frame count |
+| `+0x08` | u32 | 256 | width |
+| `+0x0C` | u32 | 192 | height |
+| `+0x10` | u32 | `0x000EFC2A` | frame rate, 16.16 fixed point (14.985 fps; 493 frames = 32.9 s) |
+| `+0x14` | u32 | 31 | not identified (quantiser/keyframe setting?) |
+| `+0x18` | u32 | 32000 | audio sample rate |
+| `+0x1C` | u32 | 2 | audio channels |
+| `+0x20` | u32 | `0x1FE8` / `0x2070` | largest frame in bytes (buffer size) |
+| `+0x24` | u32 | offset | a block near the end of the stream (not identified) |
+| `+0x28` | u32 | offset | seek table (here at the very end) |
+| `+0x2C` | u32 | 1 | seek table entries: `(frame 0, offset 0x30)` -- frame data starts right after the 0x30-byte header |
+
+The two streams have identical timing and differ only in size (about
+1.4 MB and 0.85 MB), so they are two encodes of the same 33-second
+trailer (one per screen or two quality levels). The frame data itself uses
+Actimagine's proprietary codec and is not documented here.
