@@ -5444,7 +5444,7 @@ RootScene_Update: @ 0x02046d20
 	bne .L02046f10
 	ldr r0, data_02047048 @ =0x020d0c30
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	bne .L02046f10
 	ldr r0, data_02047048 @ =0x020d0c30
@@ -5872,7 +5872,7 @@ data_02047074: @ 0x02047074
 .L02047258:
 	ldr r0, data_020473b4 @ =0x020d0c30
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	bne .L0204727c
 	ldr r0, data_020473b4 @ =0x020d0c30
@@ -5901,7 +5901,7 @@ data_02047074: @ 0x02047074
 	bne .L020472bc
 	ldr r0, data_020473b4 @ =0x020d0c30
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	bne .L020472bc
 	ldr r0, data_020473b4 @ =0x020d0c30
@@ -6195,7 +6195,7 @@ data_020473e0: @ 0x020473e0
 	bne .L0204751c
 	ldr r0, data_02047728 @ =0x020d0c30
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	bne .L0204751c
 	ldr r0, data_02047728 @ =0x020d0c30
@@ -6254,7 +6254,7 @@ data_020473e0: @ 0x020473e0
 .L0204756c:
 	ldr r0, data_02047728 @ =0x020d0c30
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	bne .L02047584
 	ldr r0, data_02047728 @ =0x020d0c30
@@ -6351,7 +6351,7 @@ data_020473e0: @ 0x020473e0
 	bne .L0204764c
 	ldr r0, data_02047728 @ =0x020d0c30
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	bne .L0204764c
 	ldr r0, data_02047728 @ =0x020d0c30

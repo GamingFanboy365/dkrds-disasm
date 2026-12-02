@@ -264,11 +264,11 @@ ov00_func_020ec8e4 0x020ec8e4 thumb
 ov00_func_020ec938 0x020ec938 thumb
 ov00_func_020ec954 0x020ec954 thumb
 ov00_func_020ec970 0x020ec970 thumb
-AltRaceScene_Ctor 0x020ec98c thumb
+TokenTussleScene_Ctor 0x020ec98c thumb
 ov00_func_020ed050 0x020ed050 thumb
 ov00_func_020ed098 0x020ed098 thumb
 ov00_func_020ed0f4 0x020ed0f4 thumb
-AltRaceScene_Update 0x020ed12c thumb
+TokenTussleScene_Update 0x020ed12c thumb
 ov00_func_020ed458 0x020ed458 thumb
 ov00_func_020ed4ec 0x020ed4ec thumb
 ov00_func_020ed564 0x020ed564 thumb
@@ -279,7 +279,7 @@ ov00_func_020edf2c 0x020edf2c thumb
 ov00_func_020edf44 0x020edf44 thumb
 ov00_func_020edf50 0x020edf50 thumb
 ov00_func_020ee058 0x020ee058 thumb
-AltRaceScene_OnVBlank 0x020ee068 thumb
+TokenTussleScene_OnVBlank 0x020ee068 thumb
 ov00_func_020ee094 0x020ee094 thumb
 ov00_func_020ee324 0x020ee324 thumb
 ov00_func_020ee3f4 0x020ee3f4 thumb
@@ -293,8 +293,8 @@ ov00_func_020ee958 0x020ee958 thumb
 ov00_func_020eea14 0x020eea14 thumb
 ov00_func_020eea74 0x020eea74 thumb
 ov00_func_020eea94 0x020eea94 thumb
-AltRaceScene_Dtor 0x020eec34 thumb
-AltRaceScene_DeletingDtor 0x020eede8 thumb
+TokenTussleScene_Dtor 0x020eec34 thumb
+TokenTussleScene_DeletingDtor 0x020eede8 thumb
 ov00_func_020eefa4 0x020eefa4 thumb
 ov00_func_020ef10c 0x020ef10c thumb
 ov00_func_020ef1cc 0x020ef1cc thumb
@@ -315,7 +315,7 @@ ov00_func_020ef8c8 0x020ef8c8 thumb
 ov00_func_020ef920 0x020ef920 thumb
 ov00_func_020ef9a4 0x020ef9a4 thumb
 ov00_func_020eff9c 0x020eff9c thumb
-AltRaceScene_Create 0x020effa8 thumb
+TokenTussleScene_Create 0x020effa8 thumb
 BalloonChallengeScene_Ctor 0x020effc0 thumb
 ov00_func_020f03b0 0x020f03b0 thumb
 ov00_func_020f075c 0x020f075c thumb

@@ -1208,8 +1208,8 @@ ov00_data_020eec2c: @ 0x020eec2c
 ov00_data_020eec30: @ 0x020eec30
 	.word 0x027e0bbc
 
-	thumb_func_start AltRaceScene_Dtor
-AltRaceScene_Dtor: @ 0x020eec34
+	thumb_func_start TokenTussleScene_Dtor
+TokenTussleScene_Dtor: @ 0x020eec34
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020eed9c @ =0x020f84fc
@@ -1397,8 +1397,8 @@ ov00_data_020eede0: @ 0x020eede0
 ov00_data_020eede4: @ 0x020eede4
 	.word 0x00000528
 
-	thumb_func_start AltRaceScene_DeletingDtor
-AltRaceScene_DeletingDtor: @ 0x020eede8
+	thumb_func_start TokenTussleScene_DeletingDtor
+TokenTussleScene_DeletingDtor: @ 0x020eede8
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020eef58 @ =0x020f84fc
@@ -3006,7 +3006,7 @@ ov00_func_020ef9a4: @ 0x020ef9a4
 	str r0, [r4, #0x10]
 	ldr r0, ov00_data_020efd40 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .Lov00_020efa48
 	movs r0, #0xd0
@@ -3186,7 +3186,7 @@ ov00_func_020ef9a4: @ 0x020ef9a4
 .Lov00_020efb84:
 	ldr r0, ov00_data_020efd40 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .Lov00_020efbbc
 	ldr r0, [r4, #0xc]
@@ -3230,7 +3230,7 @@ ov00_func_020ef9a4: @ 0x020ef9a4
 .Lov00_020efbe2:
 	ldr r0, ov00_data_020efd40 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .Lov00_020efc0e
 	ldr r0, [r4, #0x1c]
@@ -3523,7 +3523,7 @@ ov00_data_020efd8c: @ 0x020efd8c
 	bl func_0204cc3c
 	ldr r0, ov00_data_020eff84 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .Lov00_020efe38
 	bl func_020093a8
@@ -3713,14 +3713,14 @@ ov00_func_020eff9c: @ 0x020eff9c
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start AltRaceScene_Create
-AltRaceScene_Create: @ 0x020effa8
+	thumb_func_start TokenTussleScene_Create
+TokenTussleScene_Create: @ 0x020effa8
 	push {r3, lr}
 	ldr r0, ov00_data_020effbc @ =0x000007b4
 	bl operator_new
 	cmp r0, #0
 	beq .Lov00_020effb8
-	bl AltRaceScene_Ctor
+	bl TokenTussleScene_Ctor
 .Lov00_020effb8:
 	pop {r3, pc}
 	.byte 0xc0, 0x46

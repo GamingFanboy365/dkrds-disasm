@@ -4482,8 +4482,8 @@ Scene_IsBattle: @ 0x0203e628
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Scene_IsAltRace
-Scene_IsAltRace: @ 0x0203e638
+	thumb_func_start Scene_IsTokenTussle
+Scene_IsTokenTussle: @ 0x0203e638
 	cmp r0, #0x51
 	blt .L0203e640
 	cmp r0, #0x64

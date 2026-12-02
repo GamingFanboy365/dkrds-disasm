@@ -2245,14 +2245,14 @@ ov00_data_020f84e0: @ 0x020f84e0
 	.word ov00_func_020eb044, 0x00000000, 0x00000000, 0x00000000
 	.word ov00_func_020e6e90, 0x00000000, 0x00000000
 ov00_data_020f84fc: @ 0x020f84fc
-	.word AltRaceScene_Dtor, AltRaceScene_DeletingDtor, SceneBase_Start, AltRaceScene_Update
-	.word SceneBase_Shutdown, AltRaceScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
+	.word TokenTussleScene_Dtor, TokenTussleScene_DeletingDtor, SceneBase_Start, TokenTussleScene_Update
+	.word SceneBase_Shutdown, TokenTussleScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 ov00_data_020f851c: @ 0x020f851c
 	.word 0x00000000
 ov00_data_020f8520: @ 0x020f8520
 	.word 0x00000000, 0x00000000
 ov00_data_020f8528: @ 0x020f8528
-	.word AltRaceScene_Create
+	.word TokenTussleScene_Create
 ov00_data_020f852c: @ 0x020f852c
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 ov00_data_020f853c: @ 0x020f853c

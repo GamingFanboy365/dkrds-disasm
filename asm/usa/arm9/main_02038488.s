@@ -3318,7 +3318,7 @@ func_02039dd0: @ 0x02039dd0
 .L02039e0e:
 	ldr r0, data_02039f18 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .L02039e5c
 	movs r0, #0x21

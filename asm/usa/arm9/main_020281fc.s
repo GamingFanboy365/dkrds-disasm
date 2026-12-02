@@ -3848,7 +3848,7 @@ func_02029f34: @ 0x02029f34
 	bne .L02029f60
 	ldr r0, data_02029f88 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .L02029f64
 .L02029f60:

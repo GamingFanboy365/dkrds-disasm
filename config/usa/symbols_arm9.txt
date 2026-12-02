@@ -2856,7 +2856,7 @@ Scene_IsHub 0x0203e5e8 thumb
 Scene_IsBoss 0x0203e5f8 thumb
 func_0203e608 0x0203e608 thumb
 Scene_IsBattle 0x0203e628 thumb
-Scene_IsAltRace 0x0203e638 thumb
+Scene_IsTokenTussle 0x0203e638 thumb
 Scene_IsBalloonChallenge 0x0203e650 thumb
 Scene_IsMenu 0x0203e660 thumb
 Scene_IsMultiplayerMenu 0x0203e6a0 thumb

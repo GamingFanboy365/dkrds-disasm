@@ -1823,7 +1823,7 @@ ov00_func_020e6f8c: @ 0x020e6f8c
 	ands r7, r0
 	ldr r0, ov00_data_020e7224 @ =0x020d0c30
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	str r0, [sp]
 	bl Net_GetLocalPlayerId
 	movs r1, #0x48
@@ -2087,7 +2087,7 @@ ov00_func_020e6f8c: @ 0x020e6f8c
 .Lov00_020e71d6:
 	ldr r0, ov00_data_020e7224 @ =0x020d0c30
 	ldr r0, [r0]
-	bl Scene_IsAltRace
+	bl Scene_IsTokenTussle
 	cmp r0, #0
 	beq .Lov00_020e71f8
 	ldr r0, ov00_data_020e7224 @ =0x020d0c30

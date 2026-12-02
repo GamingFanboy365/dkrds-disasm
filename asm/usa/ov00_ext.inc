@@ -592,7 +592,7 @@
 	.thumb_set func_0203dac0, 0x0203dac1
 	.thumb_set func_0203e3e0, 0x0203e3e1
 	.thumb_set func_0203e568, 0x0203e569
-	.thumb_set Scene_IsAltRace, 0x0203e639
+	.thumb_set Scene_IsTokenTussle, 0x0203e639
 	.thumb_set func_0203eae8, 0x0203eae9
 	.thumb_set func_0203ebd0, 0x0203ebd1
 	.thumb_set func_0203ecbc, 0x0203ecbd
