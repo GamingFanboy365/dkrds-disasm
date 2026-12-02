@@ -99,11 +99,11 @@ EsrbScene_Shutdown: @ 0x020e4be0
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	movs r0, #0x3e
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
@@ -117,34 +117,34 @@ ov02_func_020e4bfc: @ 0x020e4bfc
 	adds r0, r4, r0
 	movs r1, #0x59
 	movs r2, #0
-	bl func_02004e8c
+	bl BgScreen_Init
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	movs r1, #0
 	adds r0, r4, r0
 	adds r2, r1, #0
-	bl func_02004eac
+	bl BgScreen_Update
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 	movs r0, #0x3e
 	lsls r0, r0, #4
 	adds r0, r4, r0
 	movs r1, #0x59
 	movs r2, #1
-	bl func_02004e8c
+	bl BgScreen_Init
 	movs r0, #0x3e
 	lsls r0, r0, #4
 	movs r2, #1
 	adds r0, r4, r0
 	movs r1, #0
 	lsls r2, r2, #8
-	bl func_02004eac
+	bl BgScreen_Update
 	movs r0, #0x3e
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 	ldr r0, ov02_data_020e4c6c @ =0x027e0bac
 	movs r1, #0xff
 	ldr r0, [r0]
@@ -229,11 +229,11 @@ EsrbScene_Dtor: @ 0x020e4cf0
 	movs r0, #0x3e
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	bl MenuScene_BaseDtor
 	adds r0, r4, #0
@@ -247,11 +247,11 @@ EsrbScene_DeletingDtor: @ 0x020e4d14
 	movs r0, #0x3e
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	bl MenuScene_BaseDtor
 	adds r0, r4, #0
@@ -4801,7 +4801,7 @@ ov02_func_020e7064: @ 0x020e7064
 	cmp r4, r1
 	bne .Lov02_020e7146
 	ldr r0, ov02_data_020e7274 @ =0x020d3de8
-	bl func_020404d4
+	bl Progress_GetField40
 .Lov02_020e7146:
 	adds r1, r7, #0
 	bl func_020161cc
@@ -5793,7 +5793,7 @@ ov02_data_020e796c: @ 0x020e796c
 ov02_data_020e7970: @ 0x020e7970
 	.word ov02_data_02102938
 ov02_data_020e7974: @ 0x020e7974
-	.word func_02004d8c
+	.word BgScreen_Dtor
 ov02_data_020e7978: @ 0x020e7978
 	.word func_02004d78
 ov02_data_020e797c: @ 0x020e797c
@@ -5811,10 +5811,10 @@ ov02_func_020e7980: @ 0x020e7980
 	str r1, [r4, r0]
 	ldr r0, ov02_data_020e79cc @ =0x00000768
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	ldr r0, ov02_data_020e79d0 @ =0x00000784
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	ldr r0, ov02_data_020e79cc @ =0x00000768
 	ldr r3, ov02_data_020e79d4 @ =0x02004d8d
 	adds r0, r4, r0
@@ -5839,7 +5839,7 @@ ov02_data_020e79cc: @ 0x020e79cc
 ov02_data_020e79d0: @ 0x020e79d0
 	.word 0x00000784
 ov02_data_020e79d4: @ 0x020e79d4
-	.word func_02004d8c
+	.word BgScreen_Dtor
 
 	thumb_func_start ov02_func_020e79d8
 ov02_func_020e79d8: @ 0x020e79d8
@@ -5853,10 +5853,10 @@ ov02_func_020e79d8: @ 0x020e79d8
 	str r1, [r4, r0]
 	ldr r0, ov02_data_020e7a28 @ =0x00000768
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	ldr r0, ov02_data_020e7a2c @ =0x00000784
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	ldr r0, ov02_data_020e7a28 @ =0x00000768
 	ldr r3, ov02_data_020e7a30 @ =0x02004d8d
 	adds r0, r4, r0
@@ -5882,7 +5882,7 @@ ov02_data_020e7a28: @ 0x020e7a28
 ov02_data_020e7a2c: @ 0x020e7a2c
 	.word 0x00000784
 ov02_data_020e7a30: @ 0x020e7a30
-	.word func_02004d8c
+	.word BgScreen_Dtor
 
 	thumb_func_start ov02_func_020e7a34
 ov02_func_020e7a34: @ 0x020e7a34
@@ -5944,7 +5944,7 @@ ov02_func_020e7a98: @ 0x020e7a98
 	movs r1, #0x4f
 	adds r0, r5, r0
 	movs r2, #0
-	bl func_02004e8c
+	bl BgScreen_Init
 	movs r2, #2
 	adds r0, r4, #0
 	movs r1, #0
@@ -5958,7 +5958,7 @@ ov02_func_020e7a98: @ 0x020e7a98
 	adds r0, r5, r0
 	movs r1, #0x4f
 	movs r2, #1
-	bl func_02004e8c
+	bl BgScreen_Init
 	movs r2, #2
 	adds r0, r4, #0
 	movs r1, #0
@@ -6107,10 +6107,10 @@ ov02_func_020e7be4: @ 0x020e7be4
 	adds r4, r0, #0
 	ldr r0, ov02_data_020e7bfc @ =0x00000768
 	adds r0, r4, r0
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 	ldr r0, ov02_data_020e7c00 @ =0x00000784
 	adds r0, r4, r0
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov02_data_020e7bfc: @ 0x020e7bfc
@@ -6166,12 +6166,12 @@ ov02_func_020e7c40: @ 0x020e7c40
 	movs r1, #0
 	adds r0, r4, r0
 	adds r2, r1, #0
-	bl func_02004eac
+	bl BgScreen_Update
 	ldr r0, ov02_data_020e7c6c @ =0x00000784
 	movs r1, #0
 	adds r0, r4, r0
 	adds r2, r1, #0
-	bl func_02004eac
+	bl BgScreen_Update
 	pop {r4, pc}
 ov02_data_020e7c68: @ 0x020e7c68
 	.word 0x00000768
@@ -7915,7 +7915,7 @@ ov02_func_020e8800: @ 0x020e8800
 	ldr r0, ov02_data_020e8b60 @ =0x020d3de8
 	ldrb r2, [r2]
 	ldr r1, [r1, #0x28]
-	bl func_020404b0
+	bl Progress_HasBit38
 	cmp r0, #0
 	beq .Lov02_020e8996
 	subs3 r6, r6, 1
@@ -8001,7 +8001,7 @@ ov02_func_020e8800: @ 0x020e8800
 	ldr r0, ov02_data_020e8b60 @ =0x020d3de8
 	ldr r1, [r1, #0x28]
 	adds r2, r4, #0
-	bl func_0204047c
+	bl Progress_HasBit2C
 	cmp r0, #0
 	beq .Lov02_020e8a72
 	ldr r0, ov02_data_020e8b64 @ =0x02101d60

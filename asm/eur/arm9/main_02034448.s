@@ -336,17 +336,17 @@ func_02034630: @ 0x02034630
 	lsls r1, r1, #4
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 	ldr r0, data_020347b8 @ =0x027e0bec
 	ldr r1, data_020347bc @ =0x000004e4
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 	ldr r0, data_020347b8 @ =0x027e0bec
 	ldr r1, data_020347c0 @ =0x00000534
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
 	bl func_0205abe4
 	adds r0, r4, #0
@@ -532,17 +532,17 @@ func_020347c8: @ 0x020347c8
 	lsls r1, r1, #4
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 	ldr r0, data_02034958 @ =0x027e0bec
 	ldr r1, data_0203495c @ =0x000004e4
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 	ldr r0, data_02034958 @ =0x027e0bec
 	ldr r1, data_02034960 @ =0x00000534
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
 	bl func_0205abe4
 	adds r0, r4, #0
@@ -731,17 +731,17 @@ func_02034968: @ 0x02034968
 	lsls r1, r1, #4
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 	ldr r0, data_02034af0 @ =0x027e0bec
 	ldr r1, data_02034af4 @ =0x000004e4
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 	ldr r0, data_02034af0 @ =0x027e0bec
 	ldr r1, data_02034af8 @ =0x00000534
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
 	bl func_0205abe4
 	adds r0, r4, #0
@@ -1632,7 +1632,7 @@ func_02034e44: @ 0x02034e44
 	cmp r0, r5
 	bne .L020350d6
 	ldr r0, data_020351e4 @ =0x020d3de8
-	bl func_0203fe44
+	bl Progress_GetField28
 	movs r1, #0x8d
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -2310,17 +2310,17 @@ func_020354c0: @ 0x020354c0
 	subs r1, #0x6c
 	ldr r0, [r0]
 	adds r1, r5, r1
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	ldr r0, data_0203567c @ =0x027e0bec
 	ldr r1, data_02035660 @ =0x000004e4
 	ldr r0, [r0]
 	adds r1, r5, r1
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	ldr r0, data_0203567c @ =0x027e0bec
 	ldr r1, data_02035664 @ =0x00000534
 	ldr r0, [r0]
 	adds r1, r5, r1
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	movs r2, #0x5b
 	lsls r2, r2, #4
 	ldr r1, [r5, #0x20]
@@ -2628,7 +2628,7 @@ func_020357ec: @ 0x020357ec
 .L02035866:
 	ldr r0, data_020359d0 @ =0x020d3de8
 	movs r1, #1
-	bl func_02040548
+	bl Progress_IncCounterA0
 	b .L020359ae
 .L02035870:
 	ldr r1, data_020359c0 @ =0x00000143
@@ -2674,7 +2674,7 @@ func_020357ec: @ 0x020357ec
 	bne .L020359ae
 	ldr r0, data_020359d0 @ =0x020d3de8
 	movs r1, #2
-	bl func_02040548
+	bl Progress_IncCounterA0
 	b .L020359ae
 .L020358d6:
 	ldr r0, data_020359d8 @ =0x027e0bd8
@@ -2735,7 +2735,7 @@ func_020357ec: @ 0x020357ec
 	bne .L0203595e
 	ldr r0, data_020359d0 @ =0x020d3de8
 	movs r1, #3
-	bl func_02040548
+	bl Progress_IncCounterA0
 .L0203595e:
 	ldr r0, data_020359cc @ =0x00000804
 	movs r1, #0
@@ -2770,7 +2770,7 @@ func_020357ec: @ 0x020357ec
 	bne .L020359a8
 	ldr r0, data_020359d0 @ =0x020d3de8
 	movs r1, #4
-	bl func_02040548
+	bl Progress_IncCounterA0
 .L020359a8:
 	ldr r0, data_020359cc @ =0x00000804
 	movs r1, #0
@@ -2847,7 +2847,7 @@ func_020359ec: @ 0x020359ec
 	bne .L02035ab2
 	ldr r0, data_02035af4 @ =0x020d3de8
 	movs r1, #5
-	bl func_02040548
+	bl Progress_IncCounterA0
 	b .L02035ab2
 .L02035a3c:
 	ldr r6, [r4, #0x10]
@@ -2858,7 +2858,7 @@ func_020359ec: @ 0x020359ec
 	bne .L02035ab2
 	ldr r0, data_02035af4 @ =0x020d3de8
 	movs r1, #6
-	bl func_02040548
+	bl Progress_IncCounterA0
 	b .L02035ab2
 .L02035a54:
 	ldr r6, [r4, #0x10]
@@ -2869,7 +2869,7 @@ func_020359ec: @ 0x020359ec
 	bne .L02035ab2
 	ldr r0, data_02035af4 @ =0x020d3de8
 	movs r1, #7
-	bl func_02040548
+	bl Progress_IncCounterA0
 	b .L02035ab2
 .L02035a6c:
 	ldr r0, data_02035af8 @ =0x027e0bdc
@@ -2907,7 +2907,7 @@ func_020359ec: @ 0x020359ec
 	bne .L02035ab2
 	ldr r0, data_02035af4 @ =0x020d3de8
 	movs r1, #8
-	bl func_02040548
+	bl Progress_IncCounterA0
 .L02035ab2:
 	ldr r0, data_02035aec @ =0x000007f8
 	ldr r0, [r4, r0]
@@ -3036,7 +3036,7 @@ func_02035b08: @ 0x02035b08
 	bne .L02035ca8
 	ldr r0, data_02035cd4 @ =0x020d3de8
 	movs r1, #9
-	bl func_02040548
+	bl Progress_IncCounterA0
 	b .L02035ca8
 .L02035bb2:
 	str r1, [sp]
@@ -3066,7 +3066,7 @@ func_02035b08: @ 0x02035b08
 	bne .L02035bf0
 	ldr r0, data_02035cd4 @ =0x020d3de8
 	movs r1, #0xa
-	bl func_02040548
+	bl Progress_IncCounterA0
 .L02035bf0:
 	ldr r0, data_02035cc8 @ =0x00000804
 	movs r1, #0
@@ -3101,7 +3101,7 @@ func_02035b08: @ 0x02035b08
 	bne .L02035c36
 	ldr r0, data_02035cd4 @ =0x020d3de8
 	movs r1, #0xb
-	bl func_02040548
+	bl Progress_IncCounterA0
 .L02035c36:
 	ldr r0, data_02035cc8 @ =0x00000804
 	movs r1, #0
@@ -3156,7 +3156,7 @@ func_02035b08: @ 0x02035b08
 	bne .L02035ca8
 	ldr r0, data_02035cd4 @ =0x020d3de8
 	movs r1, #0xc
-	bl func_02040548
+	bl Progress_IncCounterA0
 .L02035ca8:
 	movs r0, #1
 	add sp, #0xc
@@ -3236,7 +3236,7 @@ func_02035ce8: @ 0x02035ce8
 	bne .L02035d9c
 	ldr r0, data_02035db8 @ =0x020d3de8
 	movs r1, #0xd
-	bl func_02040548
+	bl Progress_IncCounterA0
 	b .L02035d9c
 .L02035d44:
 	ldr r2, data_02035dbc @ =0x0000014a
@@ -3249,7 +3249,7 @@ func_02035ce8: @ 0x02035ce8
 	bne .L02035d9c
 	ldr r0, data_02035db8 @ =0x020d3de8
 	movs r1, #0xe
-	bl func_02040548
+	bl Progress_IncCounterA0
 	b .L02035d9c
 .L02035d62:
 	ldr r2, data_02035dc0 @ =0x000001c2
@@ -3262,7 +3262,7 @@ func_02035ce8: @ 0x02035ce8
 	bne .L02035d9c
 	ldr r0, data_02035db8 @ =0x020d3de8
 	movs r1, #0xf
-	bl func_02040548
+	bl Progress_IncCounterA0
 	b .L02035d9c
 .L02035d80:
 	ldr r2, data_02035dc0 @ =0x000001c2
@@ -3275,7 +3275,7 @@ func_02035ce8: @ 0x02035ce8
 	bne .L02035d9c
 	ldr r0, data_02035db8 @ =0x020d3de8
 	movs r1, #0x10
-	bl func_02040548
+	bl Progress_IncCounterA0
 .L02035d9c:
 	ldr r0, data_02035dc4 @ =0x00000804
 	movs r1, #0
@@ -3350,7 +3350,7 @@ func_02035dc8: @ 0x02035dc8
 	bne .L02035ecc
 	ldr r0, data_02035ee4 @ =0x020d3de8
 	movs r1, #0x11
-	bl func_02040548
+	bl Progress_IncCounterA0
 	ldr r0, data_02035ee8 @ =0x00000333
 	movs r1, #1
 	bl func_02019f24
@@ -3373,7 +3373,7 @@ func_02035dc8: @ 0x02035dc8
 	bne .L02035ecc
 	ldr r0, data_02035ee4 @ =0x020d3de8
 	movs r1, #0x12
-	bl func_02040548
+	bl Progress_IncCounterA0
 	ldr r0, data_02035ee8 @ =0x00000333
 	movs r1, #1
 	bl func_02019f24
@@ -3396,7 +3396,7 @@ func_02035dc8: @ 0x02035dc8
 	bne .L02035ecc
 	ldr r0, data_02035ee4 @ =0x020d3de8
 	movs r1, #0x13
-	bl func_02040548
+	bl Progress_IncCounterA0
 	ldr r0, data_02035ee8 @ =0x00000333
 	movs r1, #1
 	bl func_02019f24
@@ -3418,7 +3418,7 @@ func_02035dc8: @ 0x02035dc8
 	bne .L02035ecc
 	ldr r0, data_02035ee4 @ =0x020d3de8
 	movs r1, #0x14
-	bl func_02040548
+	bl Progress_IncCounterA0
 .L02035ecc:
 	ldr r0, data_02035ef4 @ =0x00000804
 	movs r1, #0

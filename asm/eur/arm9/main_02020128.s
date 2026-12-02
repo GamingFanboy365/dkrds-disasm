@@ -3418,7 +3418,7 @@ Obj0A6_Init: @ 0x0202196c
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	add sp, #4
 	pop {r3, r4, pc}
 	.byte 0xc0, 0x46
@@ -8395,7 +8395,7 @@ Obj002_Init: @ 0x02023f64
 	subs r1, #0x28
 	ldr r0, [r0]
 	adds r1, r5, r1
-	bl func_02019510
+	bl LinkedList_AppendCounted
 .L02024020:
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}

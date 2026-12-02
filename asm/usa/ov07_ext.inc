@@ -11,10 +11,10 @@
 	.thumb_set func_02003d64, 0x02003d65
 	.thumb_set func_02003d94, 0x02003d95
 	.thumb_set func_02004d88, 0x02004d89
-	.thumb_set func_02004d9c, 0x02004d9d
-	.thumb_set func_02004e9c, 0x02004e9d
-	.thumb_set func_02004ebc, 0x02004ebd
-	.thumb_set func_02004f2c, 0x02004f2d
+	.thumb_set BgScreen_Dtor, 0x02004d9d
+	.thumb_set BgScreen_Init, 0x02004e9d
+	.thumb_set BgScreen_Update, 0x02004ebd
+	.thumb_set BgScreen_WriteScroll, 0x02004f2d
 	.thumb_set func_02004f48, 0x02004f49
 	.thumb_set func_02005370, 0x02005371
 	.thumb_set Object_Destroy, 0x0200e589
@@ -81,17 +81,17 @@
 	.thumb_set func_0203ecbc, 0x0203ecbd
 	.thumb_set Game_RequestScene, 0x0203f621
 	.thumb_set Progress_Clear, 0x0203f945
-	.thumb_set func_0203f9a8, 0x0203f9a9
-	.thumb_set func_0203f9b4, 0x0203f9b5
-	.thumb_set func_0203fc30, 0x0203fc31
+	.thumb_set Progress_SubField28, 0x0203f9a9
+	.thumb_set Progress_GetField28, 0x0203f9b5
+	.thumb_set Progress_SetField22, 0x0203fc31
 	.thumb_set Progress_GetField22, 0x0203fc4d
 	.thumb_set Progress_HasMiscFlags, 0x0203fd59
-	.thumb_set func_02040110, 0x02040111
-	.thumb_set func_02040118, 0x02040119
-	.thumb_set func_02040128, 0x02040129
-	.thumb_set func_02040130, 0x02040131
-	.thumb_set func_02040140, 0x02040141
-	.thumb_set func_02040148, 0x02040149
+	.thumb_set Progress_SetFlags58, 0x02040111
+	.thumb_set Progress_HasFlags58, 0x02040119
+	.thumb_set Progress_SetFlags5C, 0x02040129
+	.thumb_set Progress_HasFlags5C, 0x02040131
+	.thumb_set Progress_SetFlags60, 0x02040141
+	.thumb_set Progress_HasFlags60, 0x02040149
 	.thumb_set Progress_SetAdventure2Started, 0x020401c1
 	.thumb_set Progress_IsAdventure2Started, 0x020401c9
 	.thumb_set func_02040870, 0x02040871

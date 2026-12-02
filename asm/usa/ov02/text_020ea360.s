@@ -3482,9 +3482,9 @@ ov02_func_020ebdf0: @ 0x020ebdf0
 	ldr r0, [r5, r0]
 	bl Object_Destroy
 	ldr r0, [r5, #0x10]
-	bl func_02004ee4
+	bl BgScreen_DestroyLayers
 	ldr r0, [r5, #0x14]
-	bl func_02004ee4
+	bl BgScreen_DestroyLayers
 	ldr r0, ov02_data_020ebeac @ =0x0000596c
 	ldr r0, [r5, r0]
 	cmp r0, #0
@@ -6467,9 +6467,9 @@ ov02_func_020ed580: @ 0x020ed580
 	adds r4, r0, #0
 	bl ov02_func_020f0b20
 	ldr r0, [r4, #0x14]
-	bl func_02004ee4
+	bl BgScreen_DestroyLayers
 	ldr r0, [r4, #0x10]
-	bl func_02004ee4
+	bl BgScreen_DestroyLayers
 	movs r1, #0
 	adds r0, r4, #0
 	mvns r1, r1

@@ -219,3 +219,5 @@
 0x020e9b3c CutTajUnlocked_Run
 0x020e9bdc CutWizpigUnlocked_Run
 0x020e9d4c CutSilvercoinUnlocked_Run
+# propagated from usa ov04 by fingerprint
+0x020e5904 CutsceneScene_SetSequence

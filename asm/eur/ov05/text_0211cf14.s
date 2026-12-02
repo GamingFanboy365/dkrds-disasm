@@ -4223,7 +4223,7 @@ ov05_func_0211ef58: @ 0x0211ef58
 	strb r1, [r0]
 	bl ov05_func_0211ee5c
 	bl ov05_func_0211ec24
-	bl ov05_func_02129f14
+	bl WFCUtil_InitSound
 	ldr r0, ov05_data_0211efc0 @ =0x0211f579
 	bl ov05_func_0211ebc8
 	ldr r5, ov05_data_0211efc4 @ =0x0214a31c
@@ -4250,7 +4250,7 @@ ov05_data_0211efb8: @ 0x0211efb8
 ov05_data_0211efbc: @ 0x0211efbc
 	.word 0x0214a310
 ov05_data_0211efc0: @ 0x0211efc0
-	.word ov05_func_0211f578
+	.word WFCUtil_LoadResources
 ov05_data_0211efc4: @ 0x0211efc4
 	.word 0x0214a31c
 
@@ -4961,8 +4961,8 @@ ov05_func_0211f54c: @ 0x0211f54c
 ov05_data_0211f574: @ 0x0211f574
 	.word ov05_func_0211f4f8
 
-	thumb_func_start ov05_func_0211f578
-ov05_func_0211f578: @ 0x0211f578
+	thumb_func_start WFCUtil_LoadResources
+WFCUtil_LoadResources: @ 0x0211f578
 	push {lr}
 	sub sp, #4
 	bl ov05_func_02129e5c
@@ -5501,8 +5501,8 @@ ov05_func_0211f9a4: @ 0x0211f9a4
 ov05_data_0211f9dc: @ 0x0211f9dc
 	.word ov05_func_0211f978
 
-	thumb_func_start ov05_func_0211f9e0
-ov05_func_0211f9e0: @ 0x0211f9e0
+	thumb_func_start WFCUtil_ShowMainMenu
+WFCUtil_ShowMainMenu: @ 0x0211f9e0
 	push {lr}
 	sub sp, #0x1c
 	ldr r3, ov05_data_0211fa50 @ =0x02141b04
@@ -5583,7 +5583,7 @@ ov05_data_0211fa7c: @ 0x0211fa7c
 	thumb_func_start ov05_func_0211fa80
 ov05_func_0211fa80: @ 0x0211fa80
 	push {r4, lr}
-	bl ov05_func_0211f9e0
+	bl WFCUtil_ShowMainMenu
 	movs r0, #0
 	bl ov05_func_0211c4b8
 	movs r0, #0x2e
@@ -6563,8 +6563,8 @@ ov05_data_0212022c: @ 0x0212022c
 ov05_data_02120230: @ 0x02120230
 	.word ov05_data_02141b24
 
-	thumb_func_start ov05_func_02120234
-ov05_func_02120234: @ 0x02120234
+	thumb_func_start WFCUtil_ShowInfo
+WFCUtil_ShowInfo: @ 0x02120234
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_02120278 @ =0x0214551c
@@ -6617,7 +6617,7 @@ ov05_data_02120290: @ 0x02120290
 ov05_func_02120294: @ 0x02120294
 	push {lr}
 	sub sp, #4
-	bl ov05_func_02120234
+	bl WFCUtil_ShowInfo
 	movs r0, #0x11
 	bl ov05_func_0211c4b8
 	movs r0, #0x3a
@@ -7065,8 +7065,8 @@ ov05_func_021205f0: @ 0x021205f0
 ov05_data_02120628: @ 0x02120628
 	.word ov05_func_021205c4
 
-	thumb_func_start ov05_func_0212062c
-ov05_func_0212062c: @ 0x0212062c
+	thumb_func_start WFCUtil_ShowOptions
+WFCUtil_ShowOptions: @ 0x0212062c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x4c
 	ldr r3, ov05_data_02120708 @ =0x02141b34
@@ -7202,7 +7202,7 @@ ov05_func_02120738: @ 0x02120738
 	movs r1, #0
 	ldr r0, ov05_data_021207b8 @ =0x0214a350
 	strb r1, [r0]
-	bl ov05_func_0212062c
+	bl WFCUtil_ShowOptions
 	movs r0, #0x10
 	bl ov05_func_0211c4b8
 	movs r0, #3

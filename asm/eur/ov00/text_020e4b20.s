@@ -854,7 +854,7 @@ ov00_data_020e4f6c: @ 0x020e4f6c
 	cmp r0, #0
 	bne .Lov00_020e52ac
 	ldr r0, ov00_data_020e5314 @ =0x020d3de8
-	bl func_0203fe44
+	bl Progress_GetField28
 	ldr r1, ov00_data_020e5318 @ =0x027e0c48
 	ldr r2, [r1]
 	movs r1, #0x8d
@@ -881,28 +881,28 @@ ov00_data_020e4f6c: @ 0x020e4f6c
 .Lov00_020e526e:
 	ldr r0, ov00_data_020e5314 @ =0x020d3de8
 	movs r1, #1
-	bl func_0203fe70
+	bl Progress_HasFlags24
 	ldr r1, ov00_data_020e531c @ =0x000008d1
 	strb r0, [r5, r1]
 	b .Lov00_020e52ac
 .Lov00_020e527c:
 	ldr r0, ov00_data_020e5314 @ =0x020d3de8
 	movs r1, #8
-	bl func_0203fe70
+	bl Progress_HasFlags24
 	ldr r1, ov00_data_020e531c @ =0x000008d1
 	strb r0, [r5, r1]
 	b .Lov00_020e52ac
 .Lov00_020e528a:
 	ldr r0, ov00_data_020e5314 @ =0x020d3de8
 	movs r1, #4
-	bl func_0203fe70
+	bl Progress_HasFlags24
 	ldr r1, ov00_data_020e531c @ =0x000008d1
 	strb r0, [r5, r1]
 	b .Lov00_020e52ac
 .Lov00_020e5298:
 	ldr r0, ov00_data_020e5314 @ =0x020d3de8
 	movs r1, #2
-	bl func_0203fe70
+	bl Progress_HasFlags24
 	ldr r1, ov00_data_020e531c @ =0x000008d1
 	strb r0, [r5, r1]
 	b .Lov00_020e52ac
@@ -1986,7 +1986,7 @@ ov00_func_020e5aa4: @ 0x020e5aa4
 	.short 0x0058 @ case 4 -> .Lov00_020e5b70
 .Lov00_020e5b20:
 	ldr r0, ov00_data_020e5bf0 @ =0x020d3de8
-	bl func_0204006c
+	bl Progress_CountFlags25
 	cmp r0, #4
 	bhi .Lov00_020e5b60
 	adds r0, r0, r0
@@ -2230,11 +2230,11 @@ ov00_func_020e5c80: @ 0x020e5c80
 	cmp r0, #0
 	bne .Lov00_020e5d00
 	ldr r0, ov00_data_020e5eec @ =0x020d3de8
-	bl func_02040578
+	bl Progress_IncField66
 	b .Lov00_020e5d06
 .Lov00_020e5d00:
 	ldr r0, ov00_data_020e5eec @ =0x020d3de8
-	bl func_02040590
+	bl Progress_IncField68
 .Lov00_020e5d06:
 	ldr r0, ov00_data_020e5ef0 @ =0x020d352a
 	ldrb r0, [r0]
@@ -2266,7 +2266,7 @@ ov00_func_020e5c80: @ 0x020e5c80
 	ldrb r2, [r2]
 	ldr r0, ov00_data_020e5eec @ =0x020d3de8
 	ldr r1, [r1]
-	bl func_02040498
+	bl Progress_SetBit38
 	bl func_02040d1c
 .Lov00_020e5d4c:
 	bl func_0203f2c4
@@ -2569,7 +2569,7 @@ ov00_func_020e5f20: @ 0x020e5f20
 	ldr r0, ov00_data_020e6190 @ =0x020d3de8
 	ldr r1, [r1]
 	ldr r2, [r2]
-	bl func_0204047c
+	bl Progress_HasBit2C
 	cmp r0, #0
 	bne .Lov00_020e601e
 	ldr r1, ov00_data_020e6188 @ =0x020d3560
@@ -2577,7 +2577,7 @@ ov00_func_020e5f20: @ 0x020e5f20
 	ldr r0, ov00_data_020e6190 @ =0x020d3de8
 	ldr r1, [r1]
 	ldr r2, [r2]
-	bl func_0204042c
+	bl Progress_SetBit2C
 	ldr r0, ov00_data_020e6190 @ =0x020d3de8
 	bl func_02040444
 	cmp r0, #0
@@ -2643,28 +2643,28 @@ ov00_func_020e5f20: @ 0x020e5f20
 .Lov00_020e604e:
 	ldr r0, ov00_data_020e6190 @ =0x020d3de8
 	movs r1, #1
-	bl func_0203fe70
+	bl Progress_HasFlags24
 	str r0, [sp, #4]
 	movs r2, #0x97
 	b .Lov00_020e6084
 .Lov00_020e605c:
 	ldr r0, ov00_data_020e6190 @ =0x020d3de8
 	movs r1, #8
-	bl func_0203fe70
+	bl Progress_HasFlags24
 	str r0, [sp, #4]
 	movs r2, #0x9a
 	b .Lov00_020e6084
 .Lov00_020e606a:
 	ldr r0, ov00_data_020e6190 @ =0x020d3de8
 	movs r1, #4
-	bl func_0203fe70
+	bl Progress_HasFlags24
 	str r0, [sp, #4]
 	movs r2, #0x99
 	b .Lov00_020e6084
 .Lov00_020e6078:
 	ldr r0, ov00_data_020e6190 @ =0x020d3de8
 	movs r1, #2
-	bl func_0203fe70
+	bl Progress_HasFlags24
 	str r0, [sp, #4]
 	movs r2, #0x98
 .Lov00_020e6084:
@@ -2689,7 +2689,7 @@ ov00_func_020e5f20: @ 0x020e5f20
 	cmp r0, #0
 	bne .Lov00_020e60ca
 	ldr r0, ov00_data_020e6190 @ =0x020d3de8
-	bl func_0203fe44
+	bl Progress_GetField28
 	ldr r1, ov00_data_020e617c @ =0x027e0c48
 	ldr r2, [r1]
 	movs r1, #0x8d
@@ -2698,7 +2698,7 @@ ov00_func_020e5f20: @ 0x020e5f20
 	cmp r0, r1
 	beq .Lov00_020e60ca
 	ldr r0, ov00_data_020e6190 @ =0x020d3de8
-	bl func_0203fe48
+	bl Progress_SetField28
 	movs r6, #1
 .Lov00_020e60ca:
 	ldr r0, ov00_data_020e61a0 @ =0x027e0b88
@@ -2727,17 +2727,17 @@ ov00_func_020e5f20: @ 0x020e5f20
 	ldr r0, ov00_data_020e6190 @ =0x020d3de8
 	ldr r1, [r1]
 	bl func_020406a8
-	bl func_02040840
+	bl Progress_HubSceneMask
 	adds r5, r0, #0
 	beq .Lov00_020e616a
 	ldr r0, ov00_data_020e6190 @ =0x020d3de8
 	adds r1, r5, #0
-	bl func_02040094
+	bl Progress_HasFlags25
 	cmp r0, #0
 	bne .Lov00_020e616a
 	ldr r0, ov00_data_020e6190 @ =0x020d3de8
 	adds r1, r5, #0
-	bl func_02040048
+	bl Progress_SetFlags25
 	movs r6, #1
 	adds r4, r6, #0
 	b .Lov00_020e616a

@@ -849,7 +849,7 @@ ov05_func_0211c0f4 0x0211c0f4 thumb
 ov05_func_0211c14c 0x0211c14c thumb
 ov05_func_0211c178 0x0211c178 thumb
 ov05_func_0211c1cc 0x0211c1cc thumb
-ov05_func_0211c1f8 0x0211c1f8 thumb
+WFCUtil_LoadResources 0x0211c1f8 thumb
 ov05_func_0211c360 0x0211c360 thumb
 ov05_func_0211c394 0x0211c394 thumb
 ov05_func_0211c3e0 0x0211c3e0 thumb
@@ -862,7 +862,7 @@ ov05_func_0211c5c0 0x0211c5c0 thumb
 ov05_func_0211c5d4 0x0211c5d4 thumb
 ov05_func_0211c5f8 0x0211c5f8 thumb
 ov05_func_0211c624 0x0211c624 thumb
-ov05_func_0211c660 0x0211c660 thumb
+WFCUtil_ShowMainMenu 0x0211c660 thumb
 ov05_func_0211c700 0x0211c700 thumb
 ov05_func_0211c758 0x0211c758 thumb
 ov05_func_0211c774 0x0211c774 thumb
@@ -901,7 +901,7 @@ ov05_func_0211ccf8 0x0211ccf8 thumb
 ov05_func_0211cd1c 0x0211cd1c thumb
 ov05_func_0211cd48 0x0211cd48 thumb
 ov05_func_0211cd84 0x0211cd84 thumb
-ov05_func_0211ceb4 0x0211ceb4 thumb
+WFCUtil_ShowInfo 0x0211ceb4 thumb
 ov05_func_0211cf14 0x0211cf14 thumb
 ov05_func_0211cf40 0x0211cf40 thumb
 ov05_func_0211cf64 0x0211cf64 thumb
@@ -915,7 +915,7 @@ ov05_func_0211d20c 0x0211d20c thumb
 ov05_func_0211d220 0x0211d220 thumb
 ov05_func_0211d244 0x0211d244 thumb
 ov05_func_0211d270 0x0211d270 thumb
-ov05_func_0211d2ac 0x0211d2ac thumb
+WFCUtil_ShowOptions 0x0211d2ac thumb
 ov05_func_0211d3b8 0x0211d3b8 thumb
 ov05_func_0211d46c 0x0211d46c thumb
 ov05_func_0211d4cc 0x0211d4cc thumb
@@ -994,7 +994,7 @@ ov05_func_0211e150 0x0211e150 thumb
 ov05_func_0211e1a4 0x0211e1a4 thumb
 ov05_func_0211e1c4 0x0211e1c4 thumb
 ov05_func_0211e1f0 0x0211e1f0 thumb
-ov05_func_0211e218 0x0211e218 thumb
+WFCUtil_ShowMove 0x0211e218 thumb
 ov05_func_0211e278 0x0211e278 thumb
 ov05_func_0211e300 0x0211e300 thumb
 ov05_func_0211e33c 0x0211e33c thumb
@@ -1063,7 +1063,7 @@ ov05_func_0211f7ec 0x0211f7ec thumb
 ov05_func_0211f818 0x0211f818 thumb
 ov05_func_0211f854 0x0211f854 thumb
 ov05_func_0211f958 0x0211f958 thumb
-ov05_func_0211f9d4 0x0211f9d4 thumb
+WFCUtil_ShowAccessPointList 0x0211f9d4 thumb
 ov05_func_0211fab0 0x0211fab0 thumb
 ov05_func_0211fb50 0x0211fb50 thumb
 ov05_func_0211fb80 0x0211fb80 thumb
@@ -1082,7 +1082,7 @@ ov05_func_021200ec 0x021200ec thumb
 ov05_func_021200fc 0x021200fc thumb
 ov05_func_02120118 0x02120118 thumb
 ov05_func_02120170 0x02120170 thumb
-ov05_func_021201ac 0x021201ac thumb
+WFCUtil_ShowEdit 0x021201ac thumb
 ov05_func_02120240 0x02120240 thumb
 ov05_func_0212030c 0x0212030c thumb
 ov05_func_0212033c 0x0212033c thumb
@@ -1103,7 +1103,7 @@ ov05_func_0212098c 0x0212098c thumb
 ov05_func_0212099c 0x0212099c thumb
 ov05_func_021209b8 0x021209b8 thumb
 ov05_func_02120a1c 0x02120a1c thumb
-ov05_func_02120a58 0x02120a58 thumb
+WFCUtil_ShowEditAddress 0x02120a58 thumb
 ov05_func_02120aec 0x02120aec thumb
 ov05_func_02120be4 0x02120be4 thumb
 ov05_func_02120bf0 0x02120bf0 thumb
@@ -1117,7 +1117,7 @@ ov05_func_02120d18 0x02120d18 thumb
 ov05_func_02120d3c 0x02120d3c thumb
 ov05_func_02120d68 0x02120d68 thumb
 ov05_func_02120d90 0x02120d90 thumb
-ov05_func_02121030 0x02121030 thumb
+WFCUtil_ShowError 0x02121030 thumb
 ov05_func_02121090 0x02121090 thumb
 ov05_func_021210ac 0x021210ac thumb
 ov05_func_021210b8 0x021210b8 thumb
@@ -1157,7 +1157,7 @@ ov05_func_0212268c 0x0212268c thumb
 ov05_func_0212269c 0x0212269c thumb
 ov05_func_021226c4 0x021226c4 thumb
 ov05_func_02122700 0x02122700 thumb
-ov05_func_02122734 0x02122734 thumb
+WFCUtil_ShowConnectionList 0x02122734 thumb
 ov05_func_0212288c 0x0212288c thumb
 ov05_func_021229ec 0x021229ec thumb
 ov05_func_02122a30 0x02122a30 thumb
@@ -1257,7 +1257,7 @@ ov05_func_021241ac 0x021241ac thumb
 ov05_func_021241d8 0x021241d8 thumb
 ov05_func_02124204 0x02124204 thumb
 ov05_func_02124240 0x02124240 thumb
-ov05_func_021242f8 0x021242f8 thumb
+WFCUtil_ShowAccessPointMenu 0x021242f8 thumb
 ov05_func_021243b4 0x021243b4 thumb
 ov05_func_021243fc 0x021243fc thumb
 ov05_func_02124438 0x02124438 thumb
@@ -1271,7 +1271,7 @@ ov05_func_02124790 0x02124790 thumb
 ov05_func_021247a4 0x021247a4 thumb
 ov05_func_021247c8 0x021247c8 thumb
 ov05_func_021247f4 0x021247f4 thumb
-ov05_func_02124830 0x02124830 thumb
+WFCUtil_ShowConnectionMethod 0x02124830 thumb
 ov05_func_021248d0 0x021248d0 thumb
 ov05_func_021249a8 0x021249a8 thumb
 ov05_func_021249b4 0x021249b4 thumb
@@ -1342,7 +1342,7 @@ ov05_func_02125760 0x02125760 thumb
 ov05_func_02125774 0x02125774 thumb
 ov05_func_02125798 0x02125798 thumb
 ov05_func_021257bc 0x021257bc thumb
-ov05_func_021257e4 0x021257e4 thumb
+WFCUtil_ShowUsbConnector 0x021257e4 thumb
 ov05_func_02125864 0x02125864 thumb
 ov05_func_021258d0 0x021258d0 thumb
 ov05_func_021258f0 0x021258f0 thumb
@@ -1413,7 +1413,7 @@ ov05_func_02126b30 0x02126b30 thumb
 ov05_func_02126b48 0x02126b48 thumb
 ov05_func_02126b5c 0x02126b5c thumb
 ov05_func_02126b74 0x02126b74 thumb
-ov05_func_02126b94 0x02126b94 thumb
+WFCUtil_InitSound 0x02126b94 thumb
 ov05_func_02126bfc 0x02126bfc thumb
 ov05_func_02126c30 0x02126c30 thumb
 ov05_func_02126c68 0x02126c68 thumb

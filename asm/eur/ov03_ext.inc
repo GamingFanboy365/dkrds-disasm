@@ -89,9 +89,9 @@
 	.thumb_set AnimPlayer_Advance, 0x020043c1
 	.thumb_set AnimPlayer_IsFinished, 0x020043e9
 	.thumb_set func_02004480, 0x02004481
-	.thumb_set func_02004d8c, 0x02004d8d
-	.thumb_set func_02004eac, 0x02004ead
-	.thumb_set func_02004f1c, 0x02004f1d
+	.thumb_set BgScreen_Dtor, 0x02004d8d
+	.thumb_set BgScreen_Update, 0x02004ead
+	.thumb_set BgScreen_WriteScroll, 0x02004f1d
 	.thumb_set func_02006f88, 0x02006f89
 	.thumb_set func_020070ec, 0x020070ed
 	.thumb_set func_02007118, 0x02007119
@@ -228,8 +228,8 @@
 	.thumb_set func_0201945c, 0x0201945d
 	.thumb_set func_02019478, 0x02019479
 	.thumb_set func_020194ec, 0x020194ed
-	.thumb_set func_02019510, 0x02019511
-	.thumb_set func_02019524, 0x02019525
+	.thumb_set LinkedList_AppendCounted, 0x02019511
+	.thumb_set LinkedList_RemoveCounted, 0x02019525
 	.thumb_set func_0201960c, 0x0201960d
 	.thumb_set func_0201968c, 0x0201968d
 	.thumb_set func_02019980, 0x02019981
@@ -383,15 +383,15 @@
 	.thumb_set func_0203f990, 0x0203f991
 	.thumb_set func_0203fd38, 0x0203fd39
 	.thumb_set func_0203fd4c, 0x0203fd4d
-	.thumb_set func_0203fe24, 0x0203fe25
-	.thumb_set func_020400fc, 0x020400fd
+	.thumb_set Progress_AddField28, 0x0203fe25
+	.thumb_set Progress_SetFlags, 0x020400fd
 	.thumb_set Progress_HasFlags, 0x0204011d
-	.thumb_set func_02040148, 0x02040149
+	.thumb_set Progress_SetFlags110, 0x02040149
 	.thumb_set func_02040174, 0x02040175
 	.thumb_set Progress_SetMiscFlags, 0x020401dd
 	.thumb_set Progress_HasMiscFlags, 0x020401ed
-	.thumb_set func_02040578, 0x02040579
-	.thumb_set func_02040590, 0x02040591
+	.thumb_set Progress_IncField66, 0x02040579
+	.thumb_set Progress_IncField68, 0x02040591
 	.thumb_set func_02040d1c, 0x02040d1d
 	.thumb_set func_02040da0, 0x02040da1
 	.thumb_set func_02041494, 0x02041495

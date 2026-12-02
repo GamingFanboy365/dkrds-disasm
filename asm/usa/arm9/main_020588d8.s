@@ -423,7 +423,7 @@ func_02058b64: @ 0x02058b64
 	ldr r1, [r1]
 	ldr r2, [r2]
 	adds r0, #0x84
-	bl func_02004ebc
+	bl BgScreen_Update
 .L02058c0c:
 	adds r0, r4, #0
 	bl func_020597a0
@@ -1022,7 +1022,7 @@ func_0205903c: @ 0x0205903c
 	ldr r1, [r4, #0xc]
 	ldr r2, [r4, #0x14]
 	adds r0, #0x84
-	bl func_02004e9c
+	bl BgScreen_Init
 	b .L02059072
 .L02059064:
 	adds r0, r4, #0
@@ -1046,7 +1046,7 @@ func_02059078: @ 0x02059078
 	beq .L0205908e
 	adds r0, r4, #0
 	adds r0, #0x84
-	bl func_02004ee4
+	bl BgScreen_DestroyLayers
 	movs r0, #0
 	strb r0, [r4, #0x18]
 .L0205908e:
@@ -1411,7 +1411,7 @@ func_02059330: @ 0x02059330
 	beq .L02059364
 	adds r4, #0x84
 	adds r0, r4, #0
-	bl func_02004f2c
+	bl BgScreen_WriteScroll
 .L02059364:
 	pop {r4, pc}
 	.byte 0x00, 0x00

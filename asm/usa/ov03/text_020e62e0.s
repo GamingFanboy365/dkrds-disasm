@@ -1756,7 +1756,7 @@ ov03_func_020e7088: @ 0x020e7088
 	ldr r0, ov03_data_020e70bc @ =0x027e0be4
 	adds r1, r4, r1
 	ldr r0, [r0]
-	bl func_02019218
+	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
 	adds r0, #0xb4
 	bl ModelInstance_Release
@@ -1784,7 +1784,7 @@ ov03_func_020e70c0: @ 0x020e70c0
 	ldr r0, ov03_data_020e70fc @ =0x027e0be4
 	adds r1, r4, r1
 	ldr r0, [r0]
-	bl func_02019218
+	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
 	adds r0, #0xb4
 	bl ModelInstance_Release
@@ -1919,7 +1919,7 @@ ov03_func_020e7100: @ 0x020e7100
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r5, r1
-	bl func_02019204
+	bl LinkedList_AppendCounted
 	movs r1, #0x19
 	lsls r1, r1, #4
 	adds r0, r5, #0
@@ -3317,7 +3317,7 @@ ov03_func_020e7c6c: @ 0x020e7c6c
 	ldr r0, ov03_data_020e7cb8 @ =0x027e0be4
 	adds r1, r4, r1
 	ldr r0, [r0]
-	bl func_02019218
+	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
 	adds r0, #0xb4
 	bl ModelInstance_Release
@@ -3357,7 +3357,7 @@ ov03_func_020e7cbc: @ 0x020e7cbc
 	ldr r0, ov03_data_020e7d0c @ =0x027e0be4
 	adds r1, r4, r1
 	ldr r0, [r0]
-	bl func_02019218
+	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
 	adds r0, #0xb4
 	bl ModelInstance_Release
@@ -3498,7 +3498,7 @@ ov03_func_020e7d10: @ 0x020e7d10
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r5, r1
-	bl func_02019204
+	bl LinkedList_AppendCounted
 	movs r1, #0x19
 	lsls r1, r1, #4
 	adds r0, r5, #0
@@ -4867,7 +4867,7 @@ ov03_func_020e8858: @ 0x020e8858
 	ldr r0, ov03_data_020e88a4 @ =0x027e0be4
 	adds r1, r4, r1
 	ldr r0, [r0]
-	bl func_02019218
+	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
 	adds r0, #0xb4
 	bl ModelInstance_Release
@@ -4907,7 +4907,7 @@ ov03_func_020e88a8: @ 0x020e88a8
 	ldr r0, ov03_data_020e88f8 @ =0x027e0be4
 	adds r1, r4, r1
 	ldr r0, [r0]
-	bl func_02019218
+	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
 	adds r0, #0xb4
 	bl ModelInstance_Release
@@ -5048,7 +5048,7 @@ Obj0DE_Init: @ 0x020e88fc
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019204
+	bl LinkedList_AppendCounted
 	movs r1, #0x19
 	lsls r1, r1, #4
 	adds r0, r4, #0
@@ -6391,13 +6391,13 @@ ov03_func_020e944c: @ 0x020e944c
 	ldr r0, ov03_data_020e94a4 @ =0x027e0be4
 	adds r1, r4, r1
 	ldr r0, [r0]
-	bl func_02019218
+	bl LinkedList_RemoveCounted
 	ldr r0, ov03_data_020e94a4 @ =0x027e0be4
 	movs r1, #0x8e
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019218
+	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
 	adds r0, #0xb4
 	bl ModelInstance_Release
@@ -6436,13 +6436,13 @@ ov03_func_020e94a8: @ 0x020e94a8
 	ldr r0, ov03_data_020e9508 @ =0x027e0be4
 	adds r1, r4, r1
 	ldr r0, [r0]
-	bl func_02019218
+	bl LinkedList_RemoveCounted
 	ldr r0, ov03_data_020e9508 @ =0x027e0be4
 	movs r1, #0x8e
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019218
+	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
 	adds r0, #0xb4
 	bl ModelInstance_Release
@@ -6592,7 +6592,7 @@ Obj0DF_Init: @ 0x020e950c
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019204
+	bl LinkedList_AppendCounted
 	movs r1, #0x8e
 	lsls r1, r1, #2
 	ldr r3, ov03_data_020e9700 @ =0x0000099a
@@ -6615,7 +6615,7 @@ Obj0DF_Init: @ 0x020e950c
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019204
+	bl LinkedList_AppendCounted
 	movs r1, #0x19
 	lsls r1, r1, #4
 	adds r0, r4, #0

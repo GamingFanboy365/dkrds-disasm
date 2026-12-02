@@ -96,8 +96,8 @@
 	.thumb_set AnimPlayer_IsFinished, 0x020043f9
 	.thumb_set func_020045f0, 0x020045f1
 	.thumb_set func_02004d88, 0x02004d89
-	.thumb_set func_02004d9c, 0x02004d9d
-	.thumb_set func_02004ee4, 0x02004ee5
+	.thumb_set BgScreen_Dtor, 0x02004d9d
+	.thumb_set BgScreen_DestroyLayers, 0x02004ee5
 	.thumb_set func_02006f98, 0x02006f99
 	.thumb_set func_020070fc, 0x020070fd
 	.thumb_set func_02007170, 0x02007171
@@ -255,8 +255,8 @@
 	.thumb_set func_02019150, 0x02019151
 	.thumb_set func_0201916c, 0x0201916d
 	.thumb_set func_020191e0, 0x020191e1
-	.thumb_set func_02019204, 0x02019205
-	.thumb_set func_02019218, 0x02019219
+	.thumb_set LinkedList_AppendCounted, 0x02019205
+	.thumb_set LinkedList_RemoveCounted, 0x02019219
 	.thumb_set func_020193a4, 0x020193a5
 	.thumb_set func_02019408, 0x02019409
 	.thumb_set func_0201942c, 0x0201942d
@@ -399,20 +399,20 @@
 	.thumb_set func_0203f884, 0x0203f885
 	.thumb_set func_0203f8a8, 0x0203f8a9
 	.thumb_set Progress_GetBalloons, 0x0203f975
-	.thumb_set func_0203f9b4, 0x0203f9b5
-	.thumb_set func_0203f9b8, 0x0203f9b9
-	.thumb_set func_0203f9e0, 0x0203f9e1
-	.thumb_set func_0203fa88, 0x0203fa89
-	.thumb_set func_0203fab0, 0x0203fab1
+	.thumb_set Progress_GetField28, 0x0203f9b5
+	.thumb_set Progress_SetField28, 0x0203f9b9
+	.thumb_set Progress_HasFlags24, 0x0203f9e1
+	.thumb_set Progress_HasFlags00, 0x0203fa89
+	.thumb_set Progress_GetField00, 0x0203fab1
 	.thumb_set func_0203fad4, 0x0203fad5
-	.thumb_set func_0203fbdc, 0x0203fbdd
-	.thumb_set func_0203fc04, 0x0203fc05
-	.thumb_set func_0203fc30, 0x0203fc31
+	.thumb_set Progress_CountFlags25, 0x0203fbdd
+	.thumb_set Progress_HasFlags25, 0x0203fc05
+	.thumb_set Progress_SetField22, 0x0203fc31
 	.thumb_set Progress_GetField22, 0x0203fc4d
-	.thumb_set func_0203fc6c, 0x0203fc6d
+	.thumb_set Progress_SetFlags, 0x0203fc6d
 	.thumb_set Progress_HasFlags, 0x0203fc8d
-	.thumb_set func_0203fcb8, 0x0203fcb9
-	.thumb_set func_0203fce4, 0x0203fce5
+	.thumb_set Progress_SetFlags110, 0x0203fcb9
+	.thumb_set Progress_HasFlags110, 0x0203fce5
 	.thumb_set Progress_SetMiscFlags, 0x0203fd49
 	.thumb_set Progress_HasMiscFlags, 0x0203fd59
 	.thumb_set Progress_SetHubFlag, 0x0203fd89
@@ -422,13 +422,13 @@
 	.thumb_set Progress_HasBit0C, 0x0203fe95
 	.thumb_set func_0203ff14, 0x0203ff15
 	.thumb_set func_0203ffac, 0x0203ffad
-	.thumb_set func_02040158, 0x02040159
-	.thumb_set func_02040178, 0x02040179
+	.thumb_set Progress_GetField26, 0x02040159
+	.thumb_set Progress_IncField26, 0x02040179
 	.thumb_set func_020401d0, 0x020401d1
-	.thumb_set func_02040240, 0x02040241
-	.thumb_set func_02040260, 0x02040261
-	.thumb_set func_02040380, 0x02040381
-	.thumb_set func_020403a8, 0x020403a9
+	.thumb_set Progress_SetField10E, 0x02040241
+	.thumb_set Progress_GetField10E, 0x02040261
+	.thumb_set Progress_HasFlags20, 0x02040381
+	.thumb_set Progress_HubSceneMask, 0x020403a9
 	.thumb_set func_02040870, 0x02040871
 	.thumb_set func_02040884, 0x02040885
 	.thumb_set func_020408c0, 0x020408c1

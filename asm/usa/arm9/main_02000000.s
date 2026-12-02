@@ -679,9 +679,9 @@ func_02001084: @ 0x02001084
 	movs r1, #0
 	strb r1, [r0]
 	ldr r0, [r4, #0x10]
-	bl func_02004ee4
+	bl BgScreen_DestroyLayers
 	ldr r0, [r4, #0x14]
-	bl func_02004ee4
+	bl BgScreen_DestroyLayers
 	pop {r4, pc}
 data_020010ac: @ 0x020010ac
 	.word 0x027e0b74, 0x21004b01, 0x47182201, 0x020f0f4d
@@ -1482,9 +1482,9 @@ func_02001720: @ 0x02001720
 	movs r2, #0
 	bl sym_020f0b68
 	ldr r0, [r4, #0x10]
-	bl func_02004ee4
+	bl BgScreen_DestroyLayers
 	ldr r0, [r4, #0x14]
-	bl func_02004ee4
+	bl BgScreen_DestroyLayers
 	ldr r0, data_02001788 @ =0x0000594c
 	ldr r0, [r4, r0]
 	cmp r0, #0

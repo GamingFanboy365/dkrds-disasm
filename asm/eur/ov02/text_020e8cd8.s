@@ -1081,11 +1081,11 @@ ov02_func_020e94b4: @ 0x020e94b4
 	movs r0, #0x3e
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	bl MenuScene_BaseDtor
 	adds r0, r4, #0
@@ -1166,11 +1166,11 @@ ov02_func_020e9568: @ 0x020e9568
 	movs r0, #0x3e
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	bl MenuScene_BaseDtor
 	adds r0, r4, #0
@@ -1938,34 +1938,34 @@ ov02_func_020e9b8c: @ 0x020e9b8c
 	adds r0, r4, r1
 	movs r1, #0x54
 	movs r2, #0
-	bl func_02004e8c
+	bl BgScreen_Init
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	movs r1, #0
 	adds r0, r4, r0
 	adds r2, r1, #0
-	bl func_02004eac
+	bl BgScreen_Update
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 	movs r0, #0x3e
 	lsls r0, r0, #4
 	adds r0, r4, r0
 	movs r1, #0x54
 	movs r2, #1
-	bl func_02004e8c
+	bl BgScreen_Init
 	movs r0, #0x3e
 	lsls r0, r0, #4
 	movs r2, #1
 	adds r0, r4, r0
 	movs r1, #0
 	lsls r2, r2, #8
-	bl func_02004eac
+	bl BgScreen_Update
 	movs r0, #0x3e
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 	movs r0, #0xff
 	movs r1, #1
 	lsls r0, r0, #2
@@ -4404,11 +4404,11 @@ ov02_func_020eaef4: @ 0x020eaef4
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	movs r0, #0x3e
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	movs r0, #1
 	bl ov02_func_020eaedc
 	pop {r4, pc}
@@ -4497,7 +4497,7 @@ ov02_func_020eaf18: @ 0x020eaf18
 	ldr r0, ov02_data_020eb290 @ =0x020d3de8
 	ldr r1, [r1]
 	ldr r2, [r2]
-	bl func_0204047c
+	bl Progress_HasBit2C
 	cmp r0, #0
 	bne .Lov02_020eafcc
 .Lov02_020eafbe:
@@ -7734,7 +7734,7 @@ ov02_func_020ec884: @ 0x020ec884
 	bl func_02047484
 	adds r5, r0, #0
 	ldr r0, ov02_data_020eca2c @ =0x020d3de8
-	bl func_0203ff40
+	bl Progress_GetField00
 	adds r7, r6, #0
 	ands r0, r5
 	ands r7, r5
@@ -7753,7 +7753,7 @@ ov02_func_020ec884: @ 0x020ec884
 	tst r0, r7
 	beq .Lov02_020ec912
 	ldr r0, ov02_data_020eca2c @ =0x020d3de8
-	bl func_0203ff40
+	bl Progress_GetField00
 	ldr r1, ov02_data_020eca34 @ =0x00088888
 	ands r0, r1
 	bl func_02081980

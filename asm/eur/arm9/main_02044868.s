@@ -5845,10 +5845,10 @@ RootScene_DeletingDtor: @ 0x020474bc
 	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x5c
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	bl func_02017e74
 	bl func_02014afc
 	adds r0, r4, #0
@@ -5861,10 +5861,10 @@ RootScene_DeletingDtor: @ 0x020474bc
 	bl func_0201ff4c
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	adds r0, #0x5c
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	adds r0, #0x28
 	bl SpriteList_Dtor
@@ -8087,10 +8087,10 @@ RootScene_Dtor: @ 0x02048670
 	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x5c
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	bl func_02017e74
 	bl func_02014afc
 	adds r0, r4, #0
@@ -8103,10 +8103,10 @@ RootScene_Dtor: @ 0x02048670
 	bl func_0201ff4c
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	adds r0, #0x5c
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	adds r0, #0x28
 	bl SpriteList_Dtor
@@ -8422,28 +8422,28 @@ RootScene_Create: @ 0x0204871c
 	adds r0, #0x5c
 	movs r1, #0x58
 	movs r2, #0
-	bl func_02004e8c
+	bl BgScreen_Init
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0x5c
 	adds r2, r1, #0
-	bl func_02004eac
+	bl BgScreen_Update
 	adds r0, r4, #0
 	adds r0, #0x5c
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 	adds r0, r4, #0
 	adds r0, #0x78
 	movs r1, #0x58
 	movs r2, #1
-	bl func_02004e8c
+	bl BgScreen_Init
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0x78
 	adds r2, r1, #0
-	bl func_02004eac
+	bl BgScreen_Update
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 .L020489c4:
 	adds r0, r4, #0
 	movs r1, #0

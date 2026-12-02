@@ -2205,11 +2205,11 @@ ov01_func_020e728c: @ 0x020e728c
 	ldr r0, [r0]
 	bl Object_Spawn
 	ldr r0, ov01_data_020e732c @ =0x020d14bc
-	bl func_02040178
+	bl Progress_IncField26
 	movs r1, #1
 	ldr r0, ov01_data_020e732c @ =0x020d14bc
 	lsls r1, r1, #0x12
-	bl func_0203fc6c
+	bl Progress_SetFlags
 	bl func_02040884
 	adds r0, r4, #0
 	bl Object_Destroy
@@ -2592,7 +2592,7 @@ Obj05E_Init: @ 0x020e7444
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019204
+	bl LinkedList_AppendCounted
 	movs r2, #2
 	lsls r2, r2, #0xc
 	adds r1, r4, #0
@@ -2739,7 +2739,7 @@ ov01_func_020e76f8: @ 0x020e76f8
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019218
+	bl LinkedList_RemoveCounted
 	movs r0, #0xd5
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -2787,7 +2787,7 @@ ov01_func_020e7760: @ 0x020e7760
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019218
+	bl LinkedList_RemoveCounted
 	movs r0, #0xd5
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -5037,7 +5037,7 @@ ov01_func_020e8818: @ 0x020e8818
 	cmp r0, #2
 	bne .Lov01_020e88d0
 	ldr r0, ov01_data_020e88f4 @ =0x020d14bc
-	bl func_02040178
+	bl Progress_IncField26
 .Lov01_020e88d0:
 	movs r0, #0x1a
 	str r0, [sp]
@@ -7089,7 +7089,7 @@ ov01_func_020e97d0: @ 0x020e97d0
 	strb r1, [r4, r0]
 	ldr r0, ov01_data_020e98d0 @ =0x020d14bc
 	movs r1, #8
-	bl func_0203fce4
+	bl Progress_HasFlags110
 	cmp r0, #0
 	beq .Lov01_020e989e
 	ldr r3, ov01_data_020e98d4 @ =0x020f65b0
@@ -7881,7 +7881,7 @@ ov01_func_020e9e58: @ 0x020e9e58
 	beq .Lov01_020e9ed4
 	ldr r0, ov01_data_020e9ef8 @ =0x020d14bc
 	movs r1, #8
-	bl func_0203fcb8
+	bl Progress_SetFlags110
 	bl func_02040884
 	ldr r3, ov01_data_020e9efc @ =0x020f6568
 	adds r0, r4, #0

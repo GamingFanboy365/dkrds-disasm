@@ -566,11 +566,11 @@ CutsceneScene_Dtor: @ 0x020e4f2c
 	movs r0, #0x42
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	movs r0, #0x49
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	bl func_02017e74
 	bl func_02014afc
 	movs r0, #0
@@ -598,11 +598,11 @@ CutsceneScene_Dtor: @ 0x020e4f2c
 	movs r0, #0x49
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	movs r0, #0x42
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	adds r0, #0x3c
 	bl SpriteList_Dtor
@@ -684,11 +684,11 @@ CutsceneScene_DeletingDtor: @ 0x020e5034
 	movs r0, #0x42
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	movs r0, #0x49
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	bl func_02017e74
 	bl func_02014afc
 	movs r0, #0
@@ -716,11 +716,11 @@ CutsceneScene_DeletingDtor: @ 0x020e5034
 	movs r0, #0x49
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	movs r0, #0x42
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	adds r0, #0x3c
 	bl SpriteList_Dtor
@@ -805,11 +805,11 @@ CutsceneScene_BaseDtor: @ 0x020e5144
 	movs r0, #0x42
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	movs r0, #0x49
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	bl func_02017e74
 	bl func_02014afc
 	movs r0, #0
@@ -837,11 +837,11 @@ CutsceneScene_BaseDtor: @ 0x020e5144
 	movs r0, #0x49
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	movs r0, #0x42
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	adds r0, #0x3c
 	bl SpriteList_Dtor
@@ -1666,17 +1666,17 @@ CutsceneScene_SetupSubScreen: @ 0x020e5870
 	adds r0, r5, r0
 	adds r1, r4, #0
 	movs r2, #1
-	bl func_02004e8c
+	bl BgScreen_Init
 	movs r0, #0x49
 	lsls r0, r0, #2
 	movs r1, #0
 	adds r0, r5, r0
 	adds r2, r1, #0
-	bl func_02004eac
+	bl BgScreen_Update
 	movs r0, #0x49
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 	pop {r3, r4, r5, pc}
 ov04_data_020e58d4: @ 0x020e58d4
 	.word 0x04001000
@@ -1706,8 +1706,8 @@ ov04_func_020e58e4: @ 0x020e58e4
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start ov04_func_020e5904
-ov04_func_020e5904: @ 0x020e5904
+	thumb_func_start CutsceneScene_SetSequence
+CutsceneScene_SetSequence: @ 0x020e5904
 	push {r3, r4}
 	movs r3, #0x4a
 	lsls r3, r3, #4
@@ -2588,7 +2588,7 @@ CutBalloonWin_Create: @ 0x020e5f1c
 	movs r1, #2
 	ldr r0, ov04_data_020e6010 @ =0x020d3de8
 	lsls r1, r1, #0x12
-	bl func_020400fc
+	bl Progress_SetFlags
 	bl func_02040d1c
 .Lov04_020e5ff4:
 	adds r0, r4, #0
@@ -3522,13 +3522,13 @@ CutWizpigDefeated_Create: @ 0x020e66d4
 	ldr r1, ov04_data_020e6744 @ =0x020e9e30
 	adds r0, r4, #0
 	movs r2, #3
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e6716
 .Lov04_020e670c:
 	ldr r1, ov04_data_020e6748 @ =0x020e9e28
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 .Lov04_020e6716:
 	adds r0, r4, #0
 	movs r1, #0
@@ -4749,28 +4749,28 @@ CutTrickybossBeforerace_Run: @ 0x020e6fc8
 	beq .Lov04_020e701e
 	ldr r0, ov04_data_020e7024 @ =0x020d3de8
 	movs r1, #1
-	bl func_02040818
+	bl Progress_HasFlags20
 	cmp r0, #0
 	beq .Lov04_020e700a
 	ldr r0, ov04_data_020e7024 @ =0x020d3de8
 	movs r1, #0x10
-	bl func_02040818
+	bl Progress_HasFlags20
 	cmp r0, #0
 	beq .Lov04_020e7000
 	movs r1, #1
 	ldr r0, ov04_data_020e7024 @ =0x020d3de8
 	lsls r1, r1, #0xa
-	bl func_020407f8
+	bl Progress_SetFlags20
 	b .Lov04_020e7012
 .Lov04_020e7000:
 	ldr r0, ov04_data_020e7024 @ =0x020d3de8
 	movs r1, #0x10
-	bl func_020407f8
+	bl Progress_SetFlags20
 	b .Lov04_020e7012
 .Lov04_020e700a:
 	ldr r0, ov04_data_020e7024 @ =0x020d3de8
 	movs r1, #1
-	bl func_020407f8
+	bl Progress_SetFlags20
 .Lov04_020e7012:
 	ldr r0, ov04_data_020e7028 @ =0x020d3528
 	movs r1, #1
@@ -4840,7 +4840,7 @@ CutTrickybossBeforerace_Create: @ 0x020e7058
 	ldr r1, ov04_data_020e70f0 @ =0x020e9e9c
 	adds r0, r4, #0
 	movs r2, #3
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e70ba
 .Lov04_020e709c:
 	ldr r0, ov04_data_020e70f4 @ =0x020d3534
@@ -4850,13 +4850,13 @@ CutTrickybossBeforerace_Create: @ 0x020e7058
 	ldr r1, ov04_data_020e70f8 @ =0x020e9e94
 	adds r0, r4, #0
 	movs r2, #2
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e70ba
 .Lov04_020e70b0:
 	ldr r1, ov04_data_020e70fc @ =0x020e9ea2
 	adds r0, r4, #0
 	movs r2, #5
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 .Lov04_020e70ba:
 	ldr r0, ov04_data_020e7100 @ =0x00000498
 	movs r1, #1
@@ -4978,19 +4978,19 @@ CutTrickybossWin_Create: @ 0x020e7160
 	ldr r1, ov04_data_020e71f8 @ =0x020e9eac
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e71b8
 .Lov04_020e71a2:
 	ldr r1, ov04_data_020e71fc @ =0x020e9eb0
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e71b8
 .Lov04_020e71ae:
 	ldr r1, ov04_data_020e7200 @ =0x020e9eae
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 .Lov04_020e71b8:
 	adds r0, r4, #0
 	movs r1, #0
@@ -5134,7 +5134,7 @@ CutTrickybossLose_Create: @ 0x020e7290
 	ldr r1, ov04_data_020e732c @ =0x020e9eba
 	adds r0, r4, #0
 	movs r2, #2
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e72f2
 .Lov04_020e72d4:
 	ldr r0, ov04_data_020e7330 @ =0x020d4324
@@ -5144,13 +5144,13 @@ CutTrickybossLose_Create: @ 0x020e7290
 	ldr r1, ov04_data_020e7334 @ =0x020e9ebe
 	adds r0, r4, #0
 	movs r2, #2
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e72f2
 .Lov04_020e72e8:
 	ldr r1, ov04_data_020e7338 @ =0x020e9eb8
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 .Lov04_020e72f2:
 	ldr r0, ov04_data_020e733c @ =0x020d4304
 	ldrb r0, [r0]
@@ -5210,28 +5210,28 @@ CutWallybossBeforerace_Run: @ 0x020e7344
 	beq .Lov04_020e739a
 	ldr r0, ov04_data_020e73a0 @ =0x020d3de8
 	movs r1, #2
-	bl func_02040818
+	bl Progress_HasFlags20
 	cmp r0, #0
 	beq .Lov04_020e7386
 	ldr r0, ov04_data_020e73a0 @ =0x020d3de8
 	movs r1, #0x20
-	bl func_02040818
+	bl Progress_HasFlags20
 	cmp r0, #0
 	beq .Lov04_020e737c
 	movs r1, #2
 	ldr r0, ov04_data_020e73a0 @ =0x020d3de8
 	lsls r1, r1, #0xa
-	bl func_020407f8
+	bl Progress_SetFlags20
 	b .Lov04_020e738e
 .Lov04_020e737c:
 	ldr r0, ov04_data_020e73a0 @ =0x020d3de8
 	movs r1, #0x20
-	bl func_020407f8
+	bl Progress_SetFlags20
 	b .Lov04_020e738e
 .Lov04_020e7386:
 	ldr r0, ov04_data_020e73a0 @ =0x020d3de8
 	movs r1, #2
-	bl func_020407f8
+	bl Progress_SetFlags20
 .Lov04_020e738e:
 	ldr r0, ov04_data_020e73a4 @ =0x020d3528
 	movs r1, #1
@@ -5301,7 +5301,7 @@ CutWallybossBeforerace_Create: @ 0x020e73d4
 	ldr r1, ov04_data_020e746c @ =0x020e9ed6
 	adds r0, r4, #0
 	movs r2, #4
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e7436
 .Lov04_020e7418:
 	ldr r0, ov04_data_020e7470 @ =0x020d3534
@@ -5311,13 +5311,13 @@ CutWallybossBeforerace_Create: @ 0x020e73d4
 	ldr r1, ov04_data_020e7474 @ =0x020e9ec8
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e7436
 .Lov04_020e742c:
 	ldr r1, ov04_data_020e7478 @ =0x020e9ed0
 	adds r0, r4, #0
 	movs r2, #3
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 .Lov04_020e7436:
 	ldr r0, ov04_data_020e747c @ =0x00000498
 	movs r1, #1
@@ -5442,19 +5442,19 @@ CutWallybossWin_Create: @ 0x020e74dc
 	ldr r1, ov04_data_020e7578 @ =0x020e9ee0
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e753c
 .Lov04_020e7526:
 	ldr r1, ov04_data_020e757c @ =0x020e9ee4
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e753c
 .Lov04_020e7532:
 	ldr r1, ov04_data_020e7580 @ =0x020e9ee2
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 .Lov04_020e753c:
 	ldr r0, ov04_data_020e7584 @ =0x020d4304
 	ldrb r0, [r0]
@@ -5597,7 +5597,7 @@ CutWallybossLose_Create: @ 0x020e760c
 	ldr r1, ov04_data_020e76ac @ =0x020e9eee
 	adds r0, r4, #0
 	movs r2, #2
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e7670
 .Lov04_020e7652:
 	ldr r0, ov04_data_020e76b0 @ =0x020d4324
@@ -5607,13 +5607,13 @@ CutWallybossLose_Create: @ 0x020e760c
 	ldr r1, ov04_data_020e76b4 @ =0x020e9ef2
 	adds r0, r4, #0
 	movs r2, #2
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e7670
 .Lov04_020e7666:
 	ldr r1, ov04_data_020e76b8 @ =0x020e9eec
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 .Lov04_020e7670:
 	ldr r0, ov04_data_020e76bc @ =0x020d4304
 	ldrb r0, [r0]
@@ -5674,28 +5674,28 @@ CutBubblerbossBeforerace_Run: @ 0x020e76c4
 	beq .Lov04_020e771a
 	ldr r0, ov04_data_020e7720 @ =0x020d3de8
 	movs r1, #4
-	bl func_02040818
+	bl Progress_HasFlags20
 	cmp r0, #0
 	beq .Lov04_020e7706
 	ldr r0, ov04_data_020e7720 @ =0x020d3de8
 	movs r1, #0x40
-	bl func_02040818
+	bl Progress_HasFlags20
 	cmp r0, #0
 	beq .Lov04_020e76fc
 	movs r1, #1
 	ldr r0, ov04_data_020e7720 @ =0x020d3de8
 	lsls r1, r1, #0xc
-	bl func_020407f8
+	bl Progress_SetFlags20
 	b .Lov04_020e770e
 .Lov04_020e76fc:
 	ldr r0, ov04_data_020e7720 @ =0x020d3de8
 	movs r1, #0x40
-	bl func_020407f8
+	bl Progress_SetFlags20
 	b .Lov04_020e770e
 .Lov04_020e7706:
 	ldr r0, ov04_data_020e7720 @ =0x020d3de8
 	movs r1, #4
-	bl func_020407f8
+	bl Progress_SetFlags20
 .Lov04_020e770e:
 	ldr r0, ov04_data_020e7724 @ =0x020d3528
 	movs r1, #1
@@ -5766,7 +5766,7 @@ CutBubblerbossBeforerace_Create: @ 0x020e7754
 	ldr r1, ov04_data_020e77f0 @ =0x020e9efc
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e77b8
 .Lov04_020e779a:
 	ldr r0, ov04_data_020e77f4 @ =0x020d3534
@@ -5776,13 +5776,13 @@ CutBubblerbossBeforerace_Create: @ 0x020e7754
 	ldr r1, ov04_data_020e77f8 @ =0x020e9f04
 	adds r0, r4, #0
 	movs r2, #2
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e77b8
 .Lov04_020e77ae:
 	ldr r1, ov04_data_020e77fc @ =0x020e9f08
 	adds r0, r4, #0
 	movs r2, #5
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 .Lov04_020e77b8:
 	ldr r0, ov04_data_020e7800 @ =0x00000498
 	movs r1, #1
@@ -5908,19 +5908,19 @@ CutBubblerbossWin_Create: @ 0x020e7860
 	ldr r1, ov04_data_020e78fc @ =0x020e9f14
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e78c0
 .Lov04_020e78aa:
 	ldr r1, ov04_data_020e7900 @ =0x020e9f18
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e78c0
 .Lov04_020e78b6:
 	ldr r1, ov04_data_020e7904 @ =0x020e9f16
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 .Lov04_020e78c0:
 	ldr r0, ov04_data_020e7908 @ =0x020d4304
 	ldrb r0, [r0]
@@ -6063,7 +6063,7 @@ CutBubblerbossLose_Create: @ 0x020e7990
 	ldr r1, ov04_data_020e7a30 @ =0x020e9f22
 	adds r0, r4, #0
 	movs r2, #2
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e79f4
 .Lov04_020e79d6:
 	ldr r0, ov04_data_020e7a34 @ =0x020d4324
@@ -6073,13 +6073,13 @@ CutBubblerbossLose_Create: @ 0x020e7990
 	ldr r1, ov04_data_020e7a38 @ =0x020e9f26
 	adds r0, r4, #0
 	movs r2, #2
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e79f4
 .Lov04_020e79ea:
 	ldr r1, ov04_data_020e7a3c @ =0x020e9f20
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 .Lov04_020e79f4:
 	ldr r0, ov04_data_020e7a40 @ =0x020d4304
 	ldrb r0, [r0]
@@ -6140,28 +6140,28 @@ CutSmokeybossBeforerace_Run: @ 0x020e7a48
 	beq .Lov04_020e7a9e
 	ldr r0, ov04_data_020e7aa4 @ =0x020d3de8
 	movs r1, #8
-	bl func_02040818
+	bl Progress_HasFlags20
 	cmp r0, #0
 	beq .Lov04_020e7a8a
 	ldr r0, ov04_data_020e7aa4 @ =0x020d3de8
 	movs r1, #0x80
-	bl func_02040818
+	bl Progress_HasFlags20
 	cmp r0, #0
 	beq .Lov04_020e7a80
 	movs r1, #2
 	ldr r0, ov04_data_020e7aa4 @ =0x020d3de8
 	lsls r1, r1, #0xc
-	bl func_020407f8
+	bl Progress_SetFlags20
 	b .Lov04_020e7a92
 .Lov04_020e7a80:
 	ldr r0, ov04_data_020e7aa4 @ =0x020d3de8
 	movs r1, #0x80
-	bl func_020407f8
+	bl Progress_SetFlags20
 	b .Lov04_020e7a92
 .Lov04_020e7a8a:
 	ldr r0, ov04_data_020e7aa4 @ =0x020d3de8
 	movs r1, #8
-	bl func_020407f8
+	bl Progress_SetFlags20
 .Lov04_020e7a92:
 	ldr r0, ov04_data_020e7aa8 @ =0x020d3528
 	movs r1, #1
@@ -6232,7 +6232,7 @@ CutSmokeybossBeforerace_Create: @ 0x020e7ad8
 	ldr r1, ov04_data_020e7b6c @ =0x020e9f32
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e7b3c
 .Lov04_020e7b1e:
 	ldr r0, ov04_data_020e7b70 @ =0x020d3534
@@ -6242,13 +6242,13 @@ CutSmokeybossBeforerace_Create: @ 0x020e7ad8
 	ldr r1, ov04_data_020e7b74 @ =0x020e9f30
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e7b3c
 .Lov04_020e7b32:
 	ldr r1, ov04_data_020e7b78 @ =0x020e9f38
 	adds r0, r4, #0
 	movs r2, #4
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 .Lov04_020e7b3c:
 	ldr r0, ov04_data_020e7b7c @ =0x00000498
 	movs r1, #1
@@ -6370,19 +6370,19 @@ CutSmokeybossWin_Create: @ 0x020e7bdc
 	ldr r1, ov04_data_020e7c78 @ =0x020e9f40
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e7c3c
 .Lov04_020e7c26:
 	ldr r1, ov04_data_020e7c7c @ =0x020e9f44
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e7c3c
 .Lov04_020e7c32:
 	ldr r1, ov04_data_020e7c80 @ =0x020e9f42
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 .Lov04_020e7c3c:
 	ldr r0, ov04_data_020e7c84 @ =0x020d4304
 	ldrb r0, [r0]
@@ -6525,7 +6525,7 @@ CutSmokeybossLose_Create: @ 0x020e7d0c
 	ldr r1, ov04_data_020e7dac @ =0x020e9f4e
 	adds r0, r4, #0
 	movs r2, #2
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e7d70
 .Lov04_020e7d52:
 	ldr r0, ov04_data_020e7db0 @ =0x020d4324
@@ -6535,13 +6535,13 @@ CutSmokeybossLose_Create: @ 0x020e7d0c
 	ldr r1, ov04_data_020e7db4 @ =0x020e9f52
 	adds r0, r4, #0
 	movs r2, #2
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e7d70
 .Lov04_020e7d66:
 	ldr r1, ov04_data_020e7db8 @ =0x020e9f4c
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 .Lov04_020e7d70:
 	ldr r0, ov04_data_020e7dbc @ =0x020d4304
 	ldrb r0, [r0]
@@ -6657,7 +6657,7 @@ CutTtAmuletPart1_Create: @ 0x020e7e20
 	ldr r1, ov04_data_020e7e70 @ =0x020e9f5c
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -6752,7 +6752,7 @@ CutTtAmuletPart2_Create: @ 0x020e7ed4
 	ldr r1, ov04_data_020e7f24 @ =0x020e9f64
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -6847,7 +6847,7 @@ CutTtAmuletPart3_Create: @ 0x020e7f88
 	ldr r1, ov04_data_020e7fd8 @ =0x020e9f6c
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -6942,7 +6942,7 @@ CutTtAmuletPart4_Create: @ 0x020e803c
 	ldr r1, ov04_data_020e808c @ =0x020e9f74
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -7037,7 +7037,7 @@ CutWizpigAmuletPart1_Create: @ 0x020e80f0
 	ldr r1, ov04_data_020e8140 @ =0x020e9f7c
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -7132,7 +7132,7 @@ CutWizpigAmuletPart2_Create: @ 0x020e81a4
 	ldr r1, ov04_data_020e81f4 @ =0x020e9f84
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -7227,7 +7227,7 @@ CutWizpigAmuletPart3_Create: @ 0x020e8258
 	ldr r1, ov04_data_020e82a8 @ =0x020e9f8c
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -7322,7 +7322,7 @@ CutWizpigAmuletPart4_Create: @ 0x020e830c
 	ldr r1, ov04_data_020e835c @ =0x020e9f94
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -7363,13 +7363,13 @@ CutWizpigPrerace_Run: @ 0x020e8364
 	movs r1, #1
 	ldr r0, ov04_data_020e83a4 @ =0x020d3de8
 	lsls r1, r1, #8
-	bl func_02040818
+	bl Progress_HasFlags20
 	cmp r0, #0
 	bne .Lov04_020e8396
 	movs r1, #1
 	ldr r0, ov04_data_020e83a4 @ =0x020d3de8
 	lsls r1, r1, #8
-	bl func_020407f8
+	bl Progress_SetFlags20
 	ldr r0, ov04_data_020e83a8 @ =0x020d3528
 	movs r1, #1
 	strb r1, [r0]
@@ -7660,7 +7660,7 @@ CutStory_Run: @ 0x020e8590
 	beq .Lov04_020e85ba
 	ldr r0, ov04_data_020e85e4 @ =0x020d3de8
 	movs r1, #1
-	bl func_020400c0
+	bl Progress_SetField22
 	ldr r0, ov04_data_020e85e8 @ =0x020d3528
 	movs r1, #1
 	strb r1, [r0]
@@ -7782,13 +7782,13 @@ CutWizpig2Prerace_Run: @ 0x020e8678
 	movs r1, #2
 	ldr r0, ov04_data_020e86b8 @ =0x020d3de8
 	lsls r1, r1, #8
-	bl func_02040818
+	bl Progress_HasFlags20
 	cmp r0, #0
 	bne .Lov04_020e86aa
 	movs r1, #2
 	ldr r0, ov04_data_020e86b8 @ =0x020d3de8
 	lsls r1, r1, #8
-	bl func_020407f8
+	bl Progress_SetFlags20
 	ldr r0, ov04_data_020e86bc @ =0x020d3528
 	movs r1, #1
 	strb r1, [r0]
@@ -7964,13 +7964,13 @@ CutWizpig2Win_Create: @ 0x020e87bc
 	ldr r1, ov04_data_020e882c @ =0x020ea014
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e87fe
 .Lov04_020e87f4:
 	ldr r1, ov04_data_020e8830 @ =0x020ea016
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 .Lov04_020e87fe:
 	adds r0, r4, #0
 	movs r1, #0
@@ -8072,13 +8072,13 @@ CutWizpig2Lose_Create: @ 0x020e8884
 	ldr r1, ov04_data_020e8900 @ =0x020ea01c
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e88cc
 .Lov04_020e88c2:
 	ldr r1, ov04_data_020e8904 @ =0x020ea01e
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 .Lov04_020e88cc:
 	adds r0, r4, #0
 	movs r1, #0
@@ -8127,7 +8127,7 @@ CutWizpigheadopen_Run: @ 0x020e890c
 	movs r1, #1
 	ldr r0, ov04_data_020e893c @ =0x020d3de8
 	lsls r1, r1, #0x10
-	bl func_020400fc
+	bl Progress_SetFlags
 	movs r0, #0x7e
 	bl func_0203f990
 	ldr r0, ov04_data_020e8940 @ =0x020d3528
@@ -8378,7 +8378,7 @@ CutPlayerlose_Create: @ 0x020e8a74
 	movs r1, #2
 	ldr r0, ov04_data_020e8b34 @ =0x020d3de8
 	lsls r1, r1, #0x14
-	bl func_020400fc
+	bl Progress_SetFlags
 	bl func_02040d1c
 .Lov04_020e8b18:
 	adds r0, r4, #0

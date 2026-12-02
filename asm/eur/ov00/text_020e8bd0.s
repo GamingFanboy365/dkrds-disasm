@@ -3152,7 +3152,7 @@ ov00_func_020ea2bc: @ 0x020ea2bc
 	adds r5, #0x94
 	ldr r0, [r0]
 	adds r1, r5, #0
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 ov00_data_020ea38c: @ 0x020ea38c
@@ -3416,7 +3416,7 @@ ov00_func_020ea580: @ 0x020ea580
 	str r0, [r4, #0x48]
 	ldr r0, ov00_data_020ea5ac @ =0x027e0bec
 	ldr r0, [r0]
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -3441,7 +3441,7 @@ ov00_func_020ea5b0: @ 0x020ea5b0
 	str r0, [r4, #0x48]
 	ldr r0, ov00_data_020ea5e0 @ =0x027e0bec
 	ldr r0, [r0]
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -8183,7 +8183,7 @@ ov00_func_020ec8ac: @ 0x020ec8ac
 	ldr r0, ov00_data_020ecaa0 @ =0x027e0bec
 	adds r1, r6, #0
 	ldr r0, [r0]
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	cmp r7, #0
 	bne .Lov00_020eca16
 	movs r0, #0x9d
@@ -8218,7 +8218,7 @@ ov00_func_020ec8ac: @ 0x020ec8ac
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r5, r1
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	movs r1, #0x3a
 	lsls r1, r1, #4
 	ldr r3, ov00_data_020ecaa8 @ =0x00001ccd
@@ -8231,7 +8231,7 @@ ov00_func_020ec8ac: @ 0x020ec8ac
 	lsls r1, r1, #4
 	ldr r0, [r0]
 	adds r1, r5, r1
-	bl func_02019510
+	bl LinkedList_AppendCounted
 .Lov00_020eca68:
 	movs r0, #0xfb
 	lsls r0, r0, #2

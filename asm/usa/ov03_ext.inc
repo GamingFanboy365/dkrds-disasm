@@ -89,9 +89,9 @@
 	.thumb_set AnimPlayer_Advance, 0x020043d1
 	.thumb_set AnimPlayer_IsFinished, 0x020043f9
 	.thumb_set func_02004490, 0x02004491
-	.thumb_set func_02004d9c, 0x02004d9d
-	.thumb_set func_02004ebc, 0x02004ebd
-	.thumb_set func_02004f2c, 0x02004f2d
+	.thumb_set BgScreen_Dtor, 0x02004d9d
+	.thumb_set BgScreen_Update, 0x02004ebd
+	.thumb_set BgScreen_WriteScroll, 0x02004f2d
 	.thumb_set func_02006f98, 0x02006f99
 	.thumb_set func_020070fc, 0x020070fd
 	.thumb_set func_02007128, 0x02007129
@@ -227,8 +227,8 @@
 	.thumb_set func_02019150, 0x02019151
 	.thumb_set func_0201916c, 0x0201916d
 	.thumb_set func_020191e0, 0x020191e1
-	.thumb_set func_02019204, 0x02019205
-	.thumb_set func_02019218, 0x02019219
+	.thumb_set LinkedList_AppendCounted, 0x02019205
+	.thumb_set LinkedList_RemoveCounted, 0x02019219
 	.thumb_set func_02019300, 0x02019301
 	.thumb_set func_02019380, 0x02019381
 	.thumb_set func_02019674, 0x02019675
@@ -406,15 +406,15 @@
 	.thumb_set Game_RequestScene, 0x0203f621
 	.thumb_set func_0203f8a8, 0x0203f8a9
 	.thumb_set func_0203f8bc, 0x0203f8bd
-	.thumb_set func_0203f994, 0x0203f995
-	.thumb_set func_0203fc6c, 0x0203fc6d
+	.thumb_set Progress_AddField28, 0x0203f995
+	.thumb_set Progress_SetFlags, 0x0203fc6d
 	.thumb_set Progress_HasFlags, 0x0203fc8d
-	.thumb_set func_0203fcb8, 0x0203fcb9
-	.thumb_set func_0203fce4, 0x0203fce5
+	.thumb_set Progress_SetFlags110, 0x0203fcb9
+	.thumb_set Progress_HasFlags110, 0x0203fce5
 	.thumb_set Progress_SetMiscFlags, 0x0203fd49
 	.thumb_set Progress_HasMiscFlags, 0x0203fd59
-	.thumb_set func_020400e0, 0x020400e1
-	.thumb_set func_020400f8, 0x020400f9
+	.thumb_set Progress_IncField66, 0x020400e1
+	.thumb_set Progress_IncField68, 0x020400f9
 	.thumb_set func_02040884, 0x02040885
 	.thumb_set func_02040908, 0x02040909
 	.thumb_set func_02040ff8, 0x02040ff9

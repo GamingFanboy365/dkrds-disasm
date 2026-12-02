@@ -2065,8 +2065,8 @@ ov05_func_02126b74: @ 0x02126b74
 ov05_data_02126b90: @ 0x02126b90
 	.word 0x02147094
 
-	thumb_func_start ov05_func_02126b94
-ov05_func_02126b94: @ 0x02126b94
+	thumb_func_start WFCUtil_InitSound
+WFCUtil_InitSound: @ 0x02126b94
 	push {lr}
 	sub sp, #4
 	movs r0, #0x9c

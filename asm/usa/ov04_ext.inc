@@ -17,11 +17,11 @@
 	.set AnimTimer_Update, 0x02003ef0
 	.type AnimTimer_Update, %function
 	.thumb_set func_02004d88, 0x02004d89
-	.thumb_set func_02004d9c, 0x02004d9d
-	.thumb_set func_02004e9c, 0x02004e9d
-	.thumb_set func_02004ebc, 0x02004ebd
-	.thumb_set func_02004ee4, 0x02004ee5
-	.thumb_set func_02004f2c, 0x02004f2d
+	.thumb_set BgScreen_Dtor, 0x02004d9d
+	.thumb_set BgScreen_Init, 0x02004e9d
+	.thumb_set BgScreen_Update, 0x02004ebd
+	.thumb_set BgScreen_DestroyLayers, 0x02004ee5
+	.thumb_set BgScreen_WriteScroll, 0x02004f2d
 	.thumb_set func_02006f98, 0x02006f99
 	.thumb_set func_020070fc, 0x020070fd
 	.thumb_set func_020077cc, 0x020077cd
@@ -124,13 +124,13 @@
 	.thumb_set func_0203f614, 0x0203f615
 	.thumb_set Game_RequestScene, 0x0203f621
 	.thumb_set Progress_GetBalloons, 0x0203f975
-	.thumb_set func_0203fc30, 0x0203fc31
-	.thumb_set func_0203fc6c, 0x0203fc6d
+	.thumb_set Progress_SetField22, 0x0203fc31
+	.thumb_set Progress_SetFlags, 0x0203fc6d
 	.thumb_set Progress_HasFlags, 0x0203fc8d
 	.thumb_set func_02040210, 0x02040211
 	.thumb_set func_02040320, 0x02040321
-	.thumb_set func_02040360, 0x02040361
-	.thumb_set func_02040380, 0x02040381
+	.thumb_set Progress_SetFlags20, 0x02040361
+	.thumb_set Progress_HasFlags20, 0x02040381
 	.thumb_set func_02040410, 0x02040411
 	.thumb_set func_02040884, 0x02040885
 	.thumb_set Track_GetScene, 0x02040e31

@@ -213,7 +213,7 @@ ov03_func_020ee48c: @ 0x020ee48c
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019218
+	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
 	bl ov03_func_020ee194
 	movs r0, #0xb7
@@ -476,7 +476,7 @@ ov03_func_020ee63c: @ 0x020ee63c
 	adds r1, #0xff
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019204
+	bl LinkedList_AppendCounted
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 ov03_data_020ee6c0: @ 0x020ee6c0
@@ -889,7 +889,7 @@ ov03_func_020ee9cc: @ 0x020ee9cc
 	lsls r1, r1, #8
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019218
+	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
 	bl Object_Destroy
 	pop {r4, pc}
@@ -1708,7 +1708,7 @@ ov03_func_020eefa0: @ 0x020eefa0
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019204
+	bl LinkedList_AppendCounted
 	add sp, #4
 	pop {r3, r4, pc}
 ov03_data_020eeffc: @ 0x020eeffc

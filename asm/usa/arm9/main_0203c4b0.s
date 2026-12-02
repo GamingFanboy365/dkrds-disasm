@@ -3541,7 +3541,7 @@ func_0203de5c: @ 0x0203de5c
 	adds r5, #0xe4
 	ldr r0, [r0]
 	adds r1, r5, #0
-	bl func_02019204
+	bl LinkedList_AppendCounted
 	add sp, #8
 	pop {r4, r5, r6, pc}
 data_0203df94: @ 0x0203df94
@@ -6321,7 +6321,7 @@ Game_ChangeScene: @ 0x0203f398
 	movs r1, #2
 	ldr r0, data_0203f5c8 @ =0x020d14bc
 	lsls r1, r1, #8
-	bl func_0203fce4
+	bl Progress_HasFlags110
 	cmp r0, #0
 	bne .L0203f3ea
 	ldr r1, data_0203f5c4 @ =0x020d0c04
@@ -6334,7 +6334,7 @@ Game_ChangeScene: @ 0x0203f398
 	movs r1, #2
 	ldr r0, data_0203f5c8 @ =0x020d14bc
 	lsls r1, r1, #8
-	bl func_0203fcb8
+	bl Progress_SetFlags110
 	ldr r0, data_0203f5c4 @ =0x020d0c04
 	movs r1, #0xd0
 	str r1, [r0, #0x30]
@@ -7116,8 +7116,8 @@ Progress_GetBalloons: @ 0x0203f974
 data_0203f990: @ 0x0203f990
 	.word 0x020d0c2c
 
-	thumb_func_start func_0203f994
-func_0203f994: @ 0x0203f994
+	thumb_func_start Progress_AddField28
+Progress_AddField28: @ 0x0203f994
 	ldr r2, [r0, #0x28]
 	adds r2, r2, r1
 	ldr r1, data_0203f9a4 @ =0x0000270f
@@ -7130,8 +7130,8 @@ func_0203f994: @ 0x0203f994
 data_0203f9a4: @ 0x0203f9a4
 	.word 0x0000270f
 
-	thumb_func_start func_0203f9a8
-func_0203f9a8: @ 0x0203f9a8
+	thumb_func_start Progress_SubField28
+Progress_SubField28: @ 0x0203f9a8
 	ldr r2, [r0, #0x28]
 	subs r1, r2, r1
 	bpl .L0203f9b0
@@ -7140,18 +7140,18 @@ func_0203f9a8: @ 0x0203f9a8
 	str r1, [r0, #0x28]
 	bx lr
 
-	thumb_func_start func_0203f9b4
-func_0203f9b4: @ 0x0203f9b4
+	thumb_func_start Progress_GetField28
+Progress_GetField28: @ 0x0203f9b4
 	ldr r0, [r0, #0x28]
 	bx lr
 
-	thumb_func_start func_0203f9b8
-func_0203f9b8: @ 0x0203f9b8
+	thumb_func_start Progress_SetField28
+Progress_SetField28: @ 0x0203f9b8
 	str r1, [r0, #0x28]
 	bx lr
 
-	thumb_func_start func_0203f9bc
-func_0203f9bc: @ 0x0203f9bc
+	thumb_func_start Progress_SetFlags24
+Progress_SetFlags24: @ 0x0203f9bc
 	ldr r2, data_0203f9dc @ =0x020d0c2c
 	ldr r2, [r2]
 	cmp r2, #0
@@ -7173,8 +7173,8 @@ func_0203f9bc: @ 0x0203f9bc
 data_0203f9dc: @ 0x0203f9dc
 	.word 0x020d0c2c
 
-	thumb_func_start func_0203f9e0
-func_0203f9e0: @ 0x0203f9e0
+	thumb_func_start Progress_HasFlags24
+Progress_HasFlags24: @ 0x0203f9e0
 	ldr r2, data_0203fa08 @ =0x020d0c2c
 	ldr r2, [r2]
 	cmp r2, #0
@@ -7272,8 +7272,8 @@ data_0203fa80: @ 0x0203fa80
 data_0203fa84: @ 0x0203fa84
 	.word 0xfff0ffff
 
-	thumb_func_start func_0203fa88
-func_0203fa88: @ 0x0203fa88
+	thumb_func_start Progress_HasFlags00
+Progress_HasFlags00: @ 0x0203fa88
 	ldr r2, data_0203faac @ =0x020d0c2c
 	ldr r2, [r2]
 	cmp r2, #0
@@ -7297,8 +7297,8 @@ func_0203fa88: @ 0x0203fa88
 data_0203faac: @ 0x0203faac
 	.word 0x020d0c2c
 
-	thumb_func_start func_0203fab0
-func_0203fab0: @ 0x0203fab0
+	thumb_func_start Progress_GetField00
+Progress_GetField00: @ 0x0203fab0
 	ldr r1, data_0203facc @ =0x020d0c2c
 	ldr r1, [r1]
 	cmp r1, #0
@@ -7435,8 +7435,8 @@ data_0203fbb0: @ 0x0203fbb0
 data_0203fbb4: @ 0x0203fbb4
 	.word 0x020d19bc
 
-	thumb_func_start func_0203fbb8
-func_0203fbb8: @ 0x0203fbb8
+	thumb_func_start Progress_SetFlags25
+Progress_SetFlags25: @ 0x0203fbb8
 	ldr r2, data_0203fbd8 @ =0x020d0c2c
 	ldr r2, [r2]
 	cmp r2, #0
@@ -7458,8 +7458,8 @@ func_0203fbb8: @ 0x0203fbb8
 data_0203fbd8: @ 0x0203fbd8
 	.word 0x020d0c2c
 
-	thumb_func_start func_0203fbdc
-func_0203fbdc: @ 0x0203fbdc
+	thumb_func_start Progress_CountFlags25
+Progress_CountFlags25: @ 0x0203fbdc
 	push {r3, lr}
 	ldr r1, data_0203fc00 @ =0x020d0c2c
 	ldr r1, [r1]
@@ -7481,8 +7481,8 @@ func_0203fbdc: @ 0x0203fbdc
 data_0203fc00: @ 0x0203fc00
 	.word 0x020d0c2c
 
-	thumb_func_start func_0203fc04
-func_0203fc04: @ 0x0203fc04
+	thumb_func_start Progress_HasFlags25
+Progress_HasFlags25: @ 0x0203fc04
 	ldr r2, data_0203fc2c @ =0x020d0c2c
 	ldr r2, [r2]
 	cmp r2, #0
@@ -7508,8 +7508,8 @@ func_0203fc04: @ 0x0203fc04
 data_0203fc2c: @ 0x0203fc2c
 	.word 0x020d0c2c
 
-	thumb_func_start func_0203fc30
-func_0203fc30: @ 0x0203fc30
+	thumb_func_start Progress_SetField22
+Progress_SetField22: @ 0x0203fc30
 	ldr r2, data_0203fc48 @ =0x020d0c2c
 	ldr r2, [r2]
 	cmp r2, #0
@@ -7547,8 +7547,8 @@ Progress_GetField22: @ 0x0203fc4c
 data_0203fc68: @ 0x0203fc68
 	.word 0x020d0c2c
 
-	thumb_func_start func_0203fc6c
-func_0203fc6c: @ 0x0203fc6c
+	thumb_func_start Progress_SetFlags
+Progress_SetFlags: @ 0x0203fc6c
 	ldr r2, data_0203fc88 @ =0x020d0c2c
 	ldr r2, [r2]
 	cmp r2, #0
@@ -7595,8 +7595,8 @@ Progress_HasFlags: @ 0x0203fc8c
 data_0203fcb4: @ 0x0203fcb4
 	.word 0x020d0c2c
 
-	thumb_func_start func_0203fcb8
-func_0203fcb8: @ 0x0203fcb8
+	thumb_func_start Progress_SetFlags110
+Progress_SetFlags110: @ 0x0203fcb8
 	ldr r2, data_0203fcdc @ =0x020d0c2c
 	ldr r2, [r2]
 	cmp r2, #0
@@ -7622,8 +7622,8 @@ data_0203fcdc: @ 0x0203fcdc
 data_0203fce0: @ 0x0203fce0
 	.word 0x00000112
 
-	thumb_func_start func_0203fce4
-func_0203fce4: @ 0x0203fce4
+	thumb_func_start Progress_HasFlags110
+Progress_HasFlags110: @ 0x0203fce4
 	ldr r2, data_0203fd18 @ =0x020d0c2c
 	ldr r2, [r2]
 	cmp r2, #0
@@ -8056,8 +8056,8 @@ func_0203ff54: @ 0x0203ff54
 data_0203ff90: @ 0x0203ff90
 	.word 0x000fffff
 
-	thumb_func_start func_0203ff94
-func_0203ff94: @ 0x0203ff94
+	thumb_func_start Progress_SetBit2C
+Progress_SetBit2C: @ 0x0203ff94
 	push {r3, r4}
 	lsls r4, r2, #2
 	adds r0, #0x2c
@@ -8104,8 +8104,8 @@ func_0203ffac: @ 0x0203ffac
 	movs r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0203ffe4
-func_0203ffe4: @ 0x0203ffe4
+	thumb_func_start Progress_HasBit2C
+Progress_HasBit2C: @ 0x0203ffe4
 	push {r3, r4}
 	movs r3, #1
 	adds r4, r3, #0
@@ -8122,8 +8122,8 @@ func_0203ffe4: @ 0x0203ffe4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02040000
-func_02040000: @ 0x02040000
+	thumb_func_start Progress_SetBit38
+Progress_SetBit38: @ 0x02040000
 	push {r3, r4}
 	lsls r4, r2, #2
 	adds r0, #0x38
@@ -8137,8 +8137,8 @@ func_02040000: @ 0x02040000
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02040018
-func_02040018: @ 0x02040018
+	thumb_func_start Progress_HasBit38
+Progress_HasBit38: @ 0x02040018
 	push {r3, r4}
 	movs r3, #1
 	adds r4, r3, #0
@@ -8155,80 +8155,80 @@ func_02040018: @ 0x02040018
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02040034
-func_02040034: @ 0x02040034
+	thumb_func_start Progress_AddField40
+Progress_AddField40: @ 0x02040034
 	ldr r2, [r0, #0x40]
 	adds r1, r2, r1
 	str r1, [r0, #0x40]
 	bx lr
 
-	thumb_func_start func_0204003c
-func_0204003c: @ 0x0204003c
+	thumb_func_start Progress_GetField40
+Progress_GetField40: @ 0x0204003c
 	ldr r0, [r0, #0x40]
 	bx lr
 
-	thumb_func_start func_02040040
-func_02040040: @ 0x02040040
+	thumb_func_start Progress_AddField44
+Progress_AddField44: @ 0x02040040
 	ldr r2, [r0, #0x44]
 	adds r1, r2, r1
 	str r1, [r0, #0x44]
 	bx lr
 
-	thumb_func_start func_02040048
-func_02040048: @ 0x02040048
+	thumb_func_start Progress_GetField44
+Progress_GetField44: @ 0x02040048
 	ldr r0, [r0, #0x44]
 	bx lr
 
-	thumb_func_start func_0204004c
-func_0204004c: @ 0x0204004c
+	thumb_func_start Progress_AddField48
+Progress_AddField48: @ 0x0204004c
 	ldr r2, [r0, #0x48]
 	adds r1, r2, r1
 	str r1, [r0, #0x48]
 	bx lr
 
-	thumb_func_start func_02040054
-func_02040054: @ 0x02040054
+	thumb_func_start Progress_GetField48
+Progress_GetField48: @ 0x02040054
 	ldr r0, [r0, #0x48]
 	bx lr
 
-	thumb_func_start func_02040058
-func_02040058: @ 0x02040058
+	thumb_func_start Progress_AddField4C
+Progress_AddField4C: @ 0x02040058
 	ldr r2, [r0, #0x4c]
 	adds r1, r2, r1
 	str r1, [r0, #0x4c]
 	bx lr
 
-	thumb_func_start func_02040060
-func_02040060: @ 0x02040060
+	thumb_func_start Progress_GetField4C
+Progress_GetField4C: @ 0x02040060
 	ldr r0, [r0, #0x4c]
 	bx lr
 
-	thumb_func_start func_02040064
-func_02040064: @ 0x02040064
+	thumb_func_start Progress_AddField50
+Progress_AddField50: @ 0x02040064
 	ldr r2, [r0, #0x50]
 	adds r1, r2, r1
 	str r1, [r0, #0x50]
 	bx lr
 
-	thumb_func_start func_0204006c
-func_0204006c: @ 0x0204006c
+	thumb_func_start Progress_GetField50
+Progress_GetField50: @ 0x0204006c
 	ldr r0, [r0, #0x50]
 	bx lr
 
-	thumb_func_start func_02040070
-func_02040070: @ 0x02040070
+	thumb_func_start Progress_AddField54
+Progress_AddField54: @ 0x02040070
 	ldr r2, [r0, #0x54]
 	adds r1, r2, r1
 	str r1, [r0, #0x54]
 	bx lr
 
-	thumb_func_start func_02040078
-func_02040078: @ 0x02040078
+	thumb_func_start Progress_GetField54
+Progress_GetField54: @ 0x02040078
 	ldr r0, [r0, #0x54]
 	bx lr
 
-	thumb_func_start func_0204007c
-func_0204007c: @ 0x0204007c
+	thumb_func_start Progress_AddCounter6C
+Progress_AddCounter6C: @ 0x0204007c
 	adds r0, #0x6c
 	lsls r3, r1, #2
 	ldr r1, [r0, r3]
@@ -8236,8 +8236,8 @@ func_0204007c: @ 0x0204007c
 	str r1, [r0, r3]
 	bx lr
 
-	thumb_func_start func_02040088
-func_02040088: @ 0x02040088
+	thumb_func_start Progress_GetTopCounter6C
+Progress_GetTopCounter6C: @ 0x02040088
 	push {r3, r4}
 	movs r2, #1
 	movs r3, #3
@@ -8262,8 +8262,8 @@ func_02040088: @ 0x02040088
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020400b0
-func_020400b0: @ 0x020400b0
+	thumb_func_start Progress_IncCounterA0
+Progress_IncCounterA0: @ 0x020400b0
 	adds r0, #0xa0
 	lsls r2, r1, #2
 	ldr r1, [r0, r2]
@@ -8271,8 +8271,8 @@ func_020400b0: @ 0x020400b0
 	str r1, [r0, r2]
 	bx lr
 
-	thumb_func_start func_020400bc
-func_020400bc: @ 0x020400bc
+	thumb_func_start Progress_GetTopCounterA0
+Progress_GetTopCounterA0: @ 0x020400bc
 	push {r3, r4}
 	movs r2, #0
 	adds r3, r2, #0
@@ -8294,8 +8294,8 @@ func_020400bc: @ 0x020400bc
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start func_020400e0
-func_020400e0: @ 0x020400e0
+	thumb_func_start Progress_IncField66
+Progress_IncField66: @ 0x020400e0
 	adds r1, r0, #0
 	adds r1, #0x66
 	ldrh r1, [r1]
@@ -8305,15 +8305,15 @@ func_020400e0: @ 0x020400e0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020400f0
-func_020400f0: @ 0x020400f0
+	thumb_func_start Progress_GetField66
+Progress_GetField66: @ 0x020400f0
 	adds r0, #0x66
 	ldrh r0, [r0]
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020400f8
-func_020400f8: @ 0x020400f8
+	thumb_func_start Progress_IncField68
+Progress_IncField68: @ 0x020400f8
 	adds r1, r0, #0
 	adds r1, #0x68
 	ldrh r1, [r1]
@@ -8323,22 +8323,22 @@ func_020400f8: @ 0x020400f8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02040108
-func_02040108: @ 0x02040108
+	thumb_func_start Progress_GetField68
+Progress_GetField68: @ 0x02040108
 	adds r0, #0x68
 	ldrh r0, [r0]
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02040110
-func_02040110: @ 0x02040110
+	thumb_func_start Progress_SetFlags58
+Progress_SetFlags58: @ 0x02040110
 	ldr r2, [r0, #0x58]
 	orrs r1, r2
 	str r1, [r0, #0x58]
 	bx lr
 
-	thumb_func_start func_02040118
-func_02040118: @ 0x02040118
+	thumb_func_start Progress_HasFlags58
+Progress_HasFlags58: @ 0x02040118
 	ldr r0, [r0, #0x58]
 	tst r0, r1
 	beq .L02040122
@@ -8349,15 +8349,15 @@ func_02040118: @ 0x02040118
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02040128
-func_02040128: @ 0x02040128
+	thumb_func_start Progress_SetFlags5C
+Progress_SetFlags5C: @ 0x02040128
 	ldr r2, [r0, #0x5c]
 	orrs r1, r2
 	str r1, [r0, #0x5c]
 	bx lr
 
-	thumb_func_start func_02040130
-func_02040130: @ 0x02040130
+	thumb_func_start Progress_HasFlags5C
+Progress_HasFlags5C: @ 0x02040130
 	ldr r0, [r0, #0x5c]
 	tst r0, r1
 	beq .L0204013a
@@ -8368,15 +8368,15 @@ func_02040130: @ 0x02040130
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02040140
-func_02040140: @ 0x02040140
+	thumb_func_start Progress_SetFlags60
+Progress_SetFlags60: @ 0x02040140
 	ldr r2, [r0, #0x60]
 	orrs r1, r2
 	str r1, [r0, #0x60]
 	bx lr
 
-	thumb_func_start func_02040148
-func_02040148: @ 0x02040148
+	thumb_func_start Progress_HasFlags60
+Progress_HasFlags60: @ 0x02040148
 	ldr r0, [r0, #0x60]
 	tst r0, r1
 	beq .L02040152
@@ -8387,8 +8387,8 @@ func_02040148: @ 0x02040148
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02040158
-func_02040158: @ 0x02040158
+	thumb_func_start Progress_GetField26
+Progress_GetField26: @ 0x02040158
 	ldr r1, data_02040174 @ =0x020d0c2c
 	ldr r1, [r1]
 	cmp r1, #0
@@ -8407,8 +8407,8 @@ func_02040158: @ 0x02040158
 data_02040174: @ 0x02040174
 	.word 0x020d0c2c
 
-	thumb_func_start func_02040178
-func_02040178: @ 0x02040178
+	thumb_func_start Progress_IncField26
+Progress_IncField26: @ 0x02040178
 	ldr r1, data_02040198 @ =0x020d0c2c
 	ldr r1, [r1]
 	cmp r1, #0
@@ -8430,8 +8430,8 @@ func_02040178: @ 0x02040178
 data_02040198: @ 0x02040198
 	.word 0x020d0c2c
 
-	thumb_func_start func_0204019c
-func_0204019c: @ 0x0204019c
+	thumb_func_start Progress_DecField26
+Progress_DecField26: @ 0x0204019c
 	ldr r1, data_020401bc @ =0x020d0c2c
 	ldr r1, [r1]
 	cmp r1, #0
@@ -8536,8 +8536,8 @@ data_02040238: @ 0x02040238
 data_0204023c: @ 0x0204023c
 	.word 0x0000010d
 
-	thumb_func_start func_02040240
-func_02040240: @ 0x02040240
+	thumb_func_start Progress_SetField10E
+Progress_SetField10E: @ 0x02040240
 	cmp r1, #0
 	beq .L0204024a
 	cmp r1, #2
@@ -8557,8 +8557,8 @@ data_02040258: @ 0x02040258
 data_0204025c: @ 0x0204025c
 	.word 0x0000010f
 
-	thumb_func_start func_02040260
-func_02040260: @ 0x02040260
+	thumb_func_start Progress_GetField10E
+Progress_GetField10E: @ 0x02040260
 	cmp r1, #0
 	beq .L0204026a
 	cmp r1, #2
@@ -8711,8 +8711,8 @@ func_02040320: @ 0x02040320
 data_0204035c: @ 0x0204035c
 	.word 0x020d0c2c
 
-	thumb_func_start func_02040360
-func_02040360: @ 0x02040360
+	thumb_func_start Progress_SetFlags20
+Progress_SetFlags20: @ 0x02040360
 	ldr r2, data_0204037c @ =0x020d0c2c
 	ldr r2, [r2]
 	cmp r2, #0
@@ -8732,8 +8732,8 @@ func_02040360: @ 0x02040360
 data_0204037c: @ 0x0204037c
 	.word 0x020d0c2c
 
-	thumb_func_start func_02040380
-func_02040380: @ 0x02040380
+	thumb_func_start Progress_HasFlags20
+Progress_HasFlags20: @ 0x02040380
 	ldr r2, data_020403a4 @ =0x020d0c2c
 	ldr r2, [r2]
 	cmp r2, #0
@@ -8757,8 +8757,8 @@ func_02040380: @ 0x02040380
 data_020403a4: @ 0x020403a4
 	.word 0x020d0c2c
 
-	thumb_func_start func_020403a8
-func_020403a8: @ 0x020403a8
+	thumb_func_start Progress_HubSceneMask
+Progress_HubSceneMask: @ 0x020403a8
 	subs r0, #0x79
 	cmp r0, #3
 	bhi .L020403d2

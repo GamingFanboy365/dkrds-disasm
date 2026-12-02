@@ -6328,7 +6328,7 @@ func_0202f190: @ 0x0202f190
 	adds r4, #0x7c
 	ldr r0, [r0]
 	adds r1, r4, #0
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_0202f1e8: @ 0x0202f1e8
@@ -6434,7 +6434,7 @@ func_0202f2a0: @ 0x0202f2a0
 data_0202f2ac: @ 0x0202f2ac
 	.word 0x027e0bec
 data_0202f2b0: @ 0x0202f2b0
-	.word func_02019524
+	.word LinkedList_RemoveCounted
 
 	thumb_func_start func_0202f2b4
 func_0202f2b4: @ 0x0202f2b4
@@ -7008,7 +7008,7 @@ func_0202f680: @ 0x0202f680
 	adds r1, r4, #0
 	ldr r0, [r0]
 	adds r1, #0xac
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	adds r0, r4, #0
 	bl func_0202c1c0
 	add sp, #8
@@ -7274,7 +7274,7 @@ func_0202f8b8: @ 0x0202f8b8
 	adds r1, r4, #0
 	ldr r0, [r0]
 	adds r1, #0xac
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	adds r0, r4, #0
 	bl func_0202c1c0
 	pop {r4, pc}
@@ -7656,7 +7656,7 @@ func_0202fbac: @ 0x0202fbac
 	adds r1, r4, #0
 	ldr r0, [r0]
 	adds r1, #8
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 .L0202fbca:
 	adds r0, r4, #0
 	pop {r4, pc}
@@ -7729,7 +7729,7 @@ func_0202fbdc: @ 0x0202fbdc
 	ldr r0, data_0202fddc @ =0x020d3de8
 	movs r1, #1
 	ldr r5, data_0202fde0 @ =0xfffff4cd
-	bl func_0203fe70
+	bl Progress_HasFlags24
 	cmp r0, #0
 	beq .L0202fd3a
 	adds r0, r4, #0
@@ -7760,7 +7760,7 @@ func_0202fbdc: @ 0x0202fbdc
 	ldr r0, data_0202fddc @ =0x020d3de8
 	movs r1, #2
 	ldr r5, data_0202fde0 @ =0xfffff4cd
-	bl func_0203fe70
+	bl Progress_HasFlags24
 	cmp r0, #0
 	beq .L0202fd3a
 	adds r0, r4, #0
@@ -7791,7 +7791,7 @@ func_0202fbdc: @ 0x0202fbdc
 	ldr r0, data_0202fddc @ =0x020d3de8
 	movs r1, #4
 	ldr r5, data_0202fde0 @ =0xfffff4cd
-	bl func_0203fe70
+	bl Progress_HasFlags24
 	cmp r0, #0
 	beq .L0202fd3a
 	adds r0, r4, #0
@@ -7822,7 +7822,7 @@ func_0202fbdc: @ 0x0202fbdc
 	ldr r0, data_0202fddc @ =0x020d3de8
 	movs r1, #8
 	ldr r5, data_0202fde0 @ =0xfffff4cd
-	bl func_0203fe70
+	bl Progress_HasFlags24
 	cmp r0, #0
 	beq .L0202fd3a
 	adds r0, r4, #0
@@ -7917,7 +7917,7 @@ func_0202fbdc: @ 0x0202fbdc
 	adds r4, #0x80
 	ldr r0, [r0]
 	adds r1, r4, #0
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 data_0202fdd0: @ 0x0202fdd0
@@ -8302,22 +8302,22 @@ func_02030058: @ 0x02030058
 	.short 0x0022 @ case 3 -> .L020300dc
 .L020300c0:
 	ldr r0, data_02030128 @ =0x020d3de8
-	bl func_0203fe4c
+	bl Progress_SetFlags24
 	b .L020300e4
 .L020300c8:
 	ldr r0, data_02030128 @ =0x020d3de8
 	movs r1, #2
-	bl func_0203fe4c
+	bl Progress_SetFlags24
 	b .L020300e4
 .L020300d2:
 	ldr r0, data_02030128 @ =0x020d3de8
 	movs r1, #4
-	bl func_0203fe4c
+	bl Progress_SetFlags24
 	b .L020300e4
 .L020300dc:
 	ldr r0, data_02030128 @ =0x020d3de8
 	movs r1, #8
-	bl func_0203fe4c
+	bl Progress_SetFlags24
 .L020300e4:
 	ldr r0, [r4, #0x24]
 	movs r1, #0x38
@@ -8729,7 +8729,7 @@ func_02030184: @ 0x02030184
 	adds r4, #0xac
 	ldr r0, [r0]
 	adds r1, r4, #0
-	bl func_02019510
+	bl LinkedList_AppendCounted
 .L020303f8:
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}

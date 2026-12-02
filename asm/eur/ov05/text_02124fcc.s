@@ -1390,8 +1390,8 @@ ov05_data_02125aac: @ 0x02125aac
 ov05_data_02125ab0: @ 0x02125ab0
 	.word 0x0214a3ac
 
-	thumb_func_start ov05_func_02125ab4
-ov05_func_02125ab4: @ 0x02125ab4
+	thumb_func_start WFCUtil_ShowConnectionList
+WFCUtil_ShowConnectionList: @ 0x02125ab4
 	push {lr}
 	sub sp, #0x44
 	ldr r3, ov05_data_02125bbc @ =0x02141d7c
@@ -1576,7 +1576,7 @@ ov05_func_02125c0c: @ 0x02125c0c
 	adds r0, #0x42
 	strb r1, [r0]
 	bl ov05_func_02125a80
-	bl ov05_func_02125ab4
+	bl WFCUtil_ShowConnectionList
 	ldr r0, ov05_data_02125d48 @ =0x0214a3a8
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -4910,8 +4910,8 @@ ov05_data_02127670: @ 0x02127670
 ov05_data_02127674: @ 0x02127674
 	.word ov05_data_02141ddc
 
-	thumb_func_start ov05_func_02127678
-ov05_func_02127678: @ 0x02127678
+	thumb_func_start WFCUtil_ShowAccessPointMenu
+WFCUtil_ShowAccessPointMenu: @ 0x02127678
 	push {lr}
 	sub sp, #0x1c
 	ldr r3, ov05_data_021276fc @ =0x02141df0
@@ -5012,7 +5012,7 @@ ov05_func_02127734: @ 0x02127734
 	str r0, [r1]
 	movs r1, #0
 	strb r1, [r0, #0x1d]
-	bl ov05_func_02127678
+	bl WFCUtil_ShowAccessPointMenu
 	movs r0, #1
 	bl ov05_func_0211c4b8
 	movs r0, #0x2f
@@ -5555,8 +5555,8 @@ ov05_func_02127b74: @ 0x02127b74
 ov05_data_02127bac: @ 0x02127bac
 	.word ov05_func_02127b48
 
-	thumb_func_start ov05_func_02127bb0
-ov05_func_02127bb0: @ 0x02127bb0
+	thumb_func_start WFCUtil_ShowConnectionMethod
+WFCUtil_ShowConnectionMethod: @ 0x02127bb0
 	push {lr}
 	sub sp, #0x1c
 	ldr r3, ov05_data_02127c20 @ =0x02141e9c
@@ -5667,7 +5667,7 @@ ov05_func_02127c50: @ 0x02127c50
 	movs r0, #1
 	strb r0, [r1]
 .Lov05_02127c8c:
-	bl ov05_func_02127bb0
+	bl WFCUtil_ShowConnectionMethod
 	bl ov05_func_0211c4a0
 	bl ov05_func_0211eb6c
 	adds r2, r0, #0
@@ -7555,8 +7555,8 @@ ov05_func_02128b3c: @ 0x02128b3c
 ov05_data_02128b60: @ 0x02128b60
 	.word ov05_func_02128b18
 
-	thumb_func_start ov05_func_02128b64
-ov05_func_02128b64: @ 0x02128b64
+	thumb_func_start WFCUtil_ShowUsbConnector
+WFCUtil_ShowUsbConnector: @ 0x02128b64
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_02128bb8 @ =0x02145a5c
@@ -7626,7 +7626,7 @@ ov05_func_02128be4: @ 0x02128be4
 	movs r1, #0
 	ldr r0, ov05_data_02128c44 @ =0x0214a3f8
 	strb r1, [r0]
-	bl ov05_func_02128b64
+	bl WFCUtil_ShowUsbConnector
 	movs r0, #8
 	bl ov05_func_0211c4b8
 	movs r0, #2

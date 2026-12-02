@@ -74,12 +74,12 @@
 	.thumb_set AnimPlayer_Advance, 0x020043c1
 	.thumb_set AnimPlayer_IsFinished, 0x020043e9
 	.thumb_set func_02004d78, 0x02004d79
-	.thumb_set func_02004d8c, 0x02004d8d
-	.thumb_set func_02004e8c, 0x02004e8d
-	.thumb_set func_02004eac, 0x02004ead
-	.thumb_set func_02004ed4, 0x02004ed5
+	.thumb_set BgScreen_Dtor, 0x02004d8d
+	.thumb_set BgScreen_Init, 0x02004e8d
+	.thumb_set BgScreen_Update, 0x02004ead
+	.thumb_set BgScreen_DestroyLayers, 0x02004ed5
 	.thumb_set func_02004ef8, 0x02004ef9
-	.thumb_set func_02004f1c, 0x02004f1d
+	.thumb_set BgScreen_WriteScroll, 0x02004f1d
 	.thumb_set func_02004f38, 0x02004f39
 	.thumb_set func_02005360, 0x02005361
 	.thumb_set func_020077bc, 0x020077bd
@@ -363,21 +363,21 @@
 	.thumb_set func_0203fd60, 0x0203fd61
 	.thumb_set func_0203fdb0, 0x0203fdb1
 	.thumb_set func_0203fe9c, 0x0203fe9d
-	.thumb_set func_0203ff40, 0x0203ff41
+	.thumb_set Progress_GetField00, 0x0203ff41
 	.thumb_set func_0203ff64, 0x0203ff65
-	.thumb_set func_0204006c, 0x0204006d
+	.thumb_set Progress_CountFlags25, 0x0204006d
 	.thumb_set Progress_GetField22, 0x020400dd
 	.thumb_set func_020401b4, 0x020401b5
 	.thumb_set Progress_HasMiscFlags, 0x020401ed
 	.thumb_set Progress_HasHubFlag, 0x02040235
 	.thumb_set func_020403ac, 0x020403ad
-	.thumb_set func_0204047c, 0x0204047d
-	.thumb_set func_020404b0, 0x020404b1
-	.thumb_set func_020404d4, 0x020404d5
+	.thumb_set Progress_HasBit2C, 0x0204047d
+	.thumb_set Progress_HasBit38, 0x020404b1
+	.thumb_set Progress_GetField40, 0x020404d5
 	.thumb_set Progress_IsAdventure2Started, 0x02040661
 	.thumb_set func_02040668, 0x02040669
 	.thumb_set func_020406a8, 0x020406a9
-	.thumb_set func_020406f8, 0x020406f9
+	.thumb_set Progress_GetField10E, 0x020406f9
 	.thumb_set func_020408dc, 0x020408dd
 	.thumb_set func_02040948, 0x02040949
 	.thumb_set func_020409d8, 0x020409d9

@@ -185,3 +185,18 @@
 0x0213a6e0 DWCi_Http_Init
 0x0213a7cc DWCi_NetCheck_SetStatus
 0x0213b1ca DWCi_NetCheck_FreeRequest
+# propagated from usa ov05 by fingerprint
+0x0211f578 WFCUtil_LoadResources
+0x0211f9e0 WFCUtil_ShowMainMenu
+0x02120234 WFCUtil_ShowInfo
+0x0212062c WFCUtil_ShowOptions
+0x02121598 WFCUtil_ShowMove
+0x02122d54 WFCUtil_ShowAccessPointList
+0x0212352c WFCUtil_ShowEdit
+0x02123dd8 WFCUtil_ShowEditAddress
+0x021243b0 WFCUtil_ShowError
+0x02125ab4 WFCUtil_ShowConnectionList
+0x02127678 WFCUtil_ShowAccessPointMenu
+0x02127bb0 WFCUtil_ShowConnectionMethod
+0x02128b64 WFCUtil_ShowUsbConnector
+0x02129f14 WFCUtil_InitSound

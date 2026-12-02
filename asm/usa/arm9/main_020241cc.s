@@ -51,7 +51,7 @@ func_02024218: @ 0x02024218
 data_02024224: @ 0x02024224
 	.word 0x027e0be4
 data_02024228: @ 0x02024228
-	.word func_02019218
+	.word LinkedList_RemoveCounted
 
 	thumb_func_start func_0202422c
 func_0202422c: @ 0x0202422c
@@ -3497,7 +3497,7 @@ Obj0A7_Init: @ 0x02025cc8
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019204
+	bl LinkedList_AppendCounted
 	movs r1, #6
 	lsls r1, r1, #6
 	ldr r2, [r4, r1]
@@ -4610,7 +4610,7 @@ func_02026560: @ 0x02026560
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019204
+	bl LinkedList_AppendCounted
 	add sp, #4
 	pop {r3, r4, pc}
 data_0202661c: @ 0x0202661c
@@ -6318,7 +6318,7 @@ func_02027310: @ 0x02027310
 	bl Input_RemoveHandler
 	adds r0, r4, #0
 	adds r0, #0x9c
-	bl func_02004d9c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	adds r0, #0x48
 	bl SpriteList_Dtor
@@ -6351,7 +6351,7 @@ func_02027358: @ 0x02027358
 	bl Input_RemoveHandler
 	adds r0, r4, #0
 	adds r0, #0x9c
-	bl func_02004d9c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	adds r0, #0x48
 	bl SpriteList_Dtor
@@ -6387,7 +6387,7 @@ func_020273a8: @ 0x020273a8
 	bl Input_RemoveHandler
 	adds r0, r4, #0
 	adds r0, #0x9c
-	bl func_02004d9c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	adds r0, #0x48
 	bl SpriteList_Dtor
@@ -6861,15 +6861,15 @@ Obj101_Init: @ 0x02027748
 	adds r0, #0x9c
 	movs r1, #5
 	movs r2, #1
-	bl func_02004e9c
+	bl BgScreen_Init
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0x9c
 	adds r2, r1, #0
-	bl func_02004ebc
+	bl BgScreen_Update
 	adds r0, r4, #0
 	adds r0, #0x9c
-	bl func_02004f2c
+	bl BgScreen_WriteScroll
 	ldr r1, data_02027798 @ =0x00001183
 	adds r0, r4, #0
 	bl func_020274fc
@@ -7200,15 +7200,15 @@ Obj102_Init: @ 0x020279f4
 	adds r0, #0x9c
 	movs r1, #5
 	movs r2, #1
-	bl func_02004e9c
+	bl BgScreen_Init
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0x9c
 	adds r2, r1, #0
-	bl func_02004ebc
+	bl BgScreen_Update
 	adds r0, r4, #0
 	adds r0, #0x9c
-	bl func_02004f2c
+	bl BgScreen_WriteScroll
 	ldr r1, data_02027a2c @ =0x00001183
 	adds r0, r4, #0
 	bl func_020274fc
@@ -7561,15 +7561,15 @@ Obj103_Init: @ 0x02027cb8
 	adds r0, #0x9c
 	movs r1, #3
 	movs r2, #1
-	bl func_02004e9c
+	bl BgScreen_Init
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0x9c
 	adds r2, r1, #0
-	bl func_02004ebc
+	bl BgScreen_Update
 	adds r0, r4, #0
 	adds r0, #0x9c
-	bl func_02004f2c
+	bl BgScreen_WriteScroll
 	ldr r1, data_02027d04 @ =0x00001182
 	adds r0, r4, #0
 	bl func_020274fc

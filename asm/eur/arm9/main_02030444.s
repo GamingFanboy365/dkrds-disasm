@@ -171,7 +171,7 @@ func_0203052c: @ 0x0203052c
 	adds r5, #0xac
 	ldr r0, [r0]
 	adds r1, r5, #0
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	pop {r4, r5, r6, pc}
 data_0203059c: @ 0x0203059c
 	.word 0x027e0bec
@@ -6857,7 +6857,7 @@ func_02033604: @ 0x02033604
 	lsls r1, r1, #4
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	ldr r0, data_020338d4 @ =0x3df99785
 	movs r1, #0
 	bl Texture_Find

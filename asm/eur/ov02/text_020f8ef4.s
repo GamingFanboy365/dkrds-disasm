@@ -981,11 +981,11 @@ ov02_func_020f9520: @ 0x020f9520
 	movs r0, #0xf6
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 	movs r0, #0xfd
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 	adds r0, r5, #0
 	bl func_02045d04
 	add sp, #0x18

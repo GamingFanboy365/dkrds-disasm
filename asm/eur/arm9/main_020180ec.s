@@ -2797,11 +2797,11 @@ func_020194ec: @ 0x020194ec
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_02019510
-func_02019510: @ 0x02019510
+	thumb_func_start LinkedList_AppendCounted
+LinkedList_AppendCounted: @ 0x02019510
 	push {r4, lr}
 	adds r4, r0, #0
-	blx func_02019538
+	blx LinkedList_Append
 	movs r0, #0xc
 	ldrsh r0, [r4, r0]
 	adds3 r0, r0, 1
@@ -2809,11 +2809,11 @@ func_02019510: @ 0x02019510
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02019524
-func_02019524: @ 0x02019524
+	thumb_func_start LinkedList_RemoveCounted
+LinkedList_RemoveCounted: @ 0x02019524
 	push {r4, lr}
 	adds r4, r0, #0
-	blx func_02019568
+	blx LinkedList_Remove
 	movs r0, #0xc
 	ldrsh r0, [r4, r0]
 	subs3 r0, r0, 1
@@ -2821,8 +2821,8 @@ func_02019524: @ 0x02019524
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	arm_func_start func_02019538
-func_02019538: @ 0x02019538
+	arm_func_start LinkedList_Append
+LinkedList_Append: @ 0x02019538
 	ldr r2, [r0, #4]
 	cmp r2, #0
 	streq r1, [r0]
@@ -2837,8 +2837,8 @@ func_02019538: @ 0x02019538
 	strh r1, [r0, #8]
 	bx lr
 
-	arm_func_start func_02019568
-func_02019568: @ 0x02019568
+	arm_func_start LinkedList_Remove
+LinkedList_Remove: @ 0x02019568
 	ldm r0, {r2, r3}
 	cmp r2, r3
 	bne .L02019584
@@ -2882,7 +2882,7 @@ func_020195e0: @ 0x020195e0
 	popeq {r4, pc}
 .L020195f4:
 	mov r0, r4
-	bl func_02019568
+	bl LinkedList_Remove
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .L020195f4

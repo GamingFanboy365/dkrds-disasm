@@ -7494,7 +7494,7 @@ ov02_func_021009a0: @ 0x021009a0
 	cmp r0, #0
 	bne .Lov02_02100a5e
 	ldr r0, ov02_data_02100b64 @ =0x020d3de8
-	bl func_020404d4
+	bl Progress_GetField40
 	adds r4, r0, #0
 	ldr r0, ov02_data_02100b68 @ =0x020d3608
 	movs r1, #0
@@ -7506,7 +7506,7 @@ ov02_func_021009a0: @ 0x021009a0
 	bl func_0204155c
 .Lov02_02100a4e:
 	ldr r0, ov02_data_02100b64 @ =0x020d3de8
-	bl func_020404d4
+	bl Progress_GetField40
 	subs r0, r0, r4
 	cmp r0, #0x78
 	bls .Lov02_02100a5e
@@ -7903,7 +7903,7 @@ ov02_func_02100bc0: @ 0x02100bc0
 .Lov02_02100d64:
 	ldr r0, ov02_data_02100f10 @ =0x020d3de8
 	movs r1, #0
-	bl func_020406f8
+	bl Progress_GetField10E
 	ldr r1, ov02_data_02100f30 @ =0x027e0bdc
 	str r0, [r1]
 	b .Lov02_02100d80
@@ -7969,7 +7969,7 @@ ov02_func_02100bc0: @ 0x02100bc0
 .Lov02_02100dec:
 	ldr r0, ov02_data_02100f10 @ =0x020d3de8
 	movs r1, #2
-	bl func_020406f8
+	bl Progress_GetField10E
 	ldr r1, ov02_data_02100f30 @ =0x027e0bdc
 	str r0, [r1]
 	b .Lov02_02100e08

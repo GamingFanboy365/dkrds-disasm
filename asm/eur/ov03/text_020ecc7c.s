@@ -104,7 +104,7 @@ ov03_func_020ecce0: @ 0x020ecce0
 	adds r4, #0xac
 	ldr r0, [r0]
 	adds r1, r4, #0
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov03_data_020ecd5c: @ 0x020ecd5c
@@ -5218,7 +5218,7 @@ ov03_func_020ef274: @ 0x020ef274
 	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x84
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	adds r0, #0x54
 	bl SpriteList_Dtor
@@ -5241,7 +5241,7 @@ ov03_func_020ef2a4: @ 0x020ef2a4
 	bl SpriteList_RemoveAll
 	adds r0, r4, #0
 	adds r0, #0x84
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	adds r0, #0x54
 	bl SpriteList_Dtor
@@ -5286,10 +5286,10 @@ Obj155_Init: @ 0x020ef2dc
 	movs r1, #0
 	adds r0, #0x84
 	adds r2, r1, #0
-	bl func_02004eac
+	bl BgScreen_Update
 	adds r0, r4, #0
 	adds r0, #0x84
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 	adds r1, r4, #0
 	ldr r0, ov03_data_020ef370 @ =0x027e0bcc
 	adds r1, #0x84
@@ -6405,7 +6405,7 @@ ov03_func_020efa58: @ 0x020efa58
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	movs r1, #0xc9
 	lsls r1, r1, #2
 	ldr r2, [r4, r1]
@@ -7268,7 +7268,7 @@ Obj0E1_Dtor: @ 0x020f01a0
 	ldr r0, ov03_data_020f01d8 @ =0x027e0bec
 	adds r1, r4, r1
 	ldr r0, [r0]
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 	movs r0, #0x9b
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -7298,7 +7298,7 @@ Obj0E1_DeletingDtor: @ 0x020f01dc
 	ldr r0, ov03_data_020f0218 @ =0x027e0bec
 	adds r1, r4, r1
 	ldr r0, [r0]
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 	movs r0, #0x9b
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -7452,7 +7452,7 @@ Obj0E1_Init: @ 0x020f021c
 	subs r1, #0x28
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	ldr r3, ov03_data_020f0360 @ =0x020f2ed0
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -8440,7 +8440,7 @@ Obj0C2_Init: @ 0x020f09e4
 	subs r1, #0x28
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	adds r5, r4, #0
 	adds r5, #0x20
 	add r3, sp, #8

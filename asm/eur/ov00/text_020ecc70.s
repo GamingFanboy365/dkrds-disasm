@@ -473,7 +473,7 @@ ov00_func_020ecf8c: @ 0x020ecf8c
 	adds r1, r4, #0
 	ldr r0, [r0]
 	adds r1, #0xa8
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	ldr r3, ov00_data_020ed03c @ =0x020fafc4
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -756,7 +756,7 @@ ov00_func_020ed208: @ 0x020ed208
 	str r0, [r4, #0x48]
 	ldr r0, ov00_data_020ed244 @ =0x027e0bec
 	ldr r0, [r0]
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
 	bl func_0205ac04
 	movs r0, #0x43
@@ -787,7 +787,7 @@ ov00_func_020ed248: @ 0x020ed248
 	str r0, [r4, #0x48]
 	ldr r0, ov00_data_020ed288 @ =0x027e0bec
 	ldr r0, [r0]
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
 	bl func_0205ac04
 	movs r0, #0x43
@@ -2325,7 +2325,7 @@ Obj09E_Init: @ 0x020eddec
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	add sp, #8
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2858,7 +2858,7 @@ ov00_func_020ee21c: @ 0x020ee21c
 	adds r1, r4, #0
 	ldr r0, [r0]
 	adds r1, #0xc8
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	adds r0, r4, #0
 	bl ov00_func_020ee2dc
 	ldr r3, ov00_data_020ee2d8 @ =0x020fb074
@@ -3632,7 +3632,7 @@ ov00_func_020ee850: @ 0x020ee850
 	adds r1, r4, #0
 	ldr r0, [r0]
 	adds r1, #0xc8
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
 	bl func_0205ac04
 	adds r0, r4, #0
@@ -3664,7 +3664,7 @@ ov00_func_020ee890: @ 0x020ee890
 	adds r1, r4, #0
 	ldr r0, [r0]
 	adds r1, #0xc8
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
 	bl func_0205ac04
 	adds r0, r4, #0
@@ -7910,11 +7910,11 @@ ov00_func_020f0770: @ 0x020f0770
 	cmp r0, #0
 	bne .Lov00_020f0a6a
 	ldr r0, ov00_data_020f0ad8 @ =0x020d3de8
-	bl func_02040578
+	bl Progress_IncField66
 	b .Lov00_020f0a70
 .Lov00_020f0a6a:
 	ldr r0, ov00_data_020f0ad8 @ =0x020d3de8
-	bl func_02040590
+	bl Progress_IncField68
 .Lov00_020f0a70:
 	adds r0, r5, #0
 	bl ov00_func_020f0cc4

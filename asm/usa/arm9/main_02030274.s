@@ -6682,7 +6682,7 @@ func_020332d8: @ 0x020332d8
 	lsls r1, r1, #4
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019204
+	bl LinkedList_AppendCounted
 	ldr r0, data_020335a8 @ =0x3df99785
 	movs r1, #0
 	bl Texture_Find

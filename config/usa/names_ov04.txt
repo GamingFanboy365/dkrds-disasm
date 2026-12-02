@@ -219,3 +219,5 @@
 0x020e71b0 CutTajUnlocked_Run
 0x020e7250 CutWizpigUnlocked_Run
 0x020e73c0 CutSilvercoinUnlocked_Run
+0x020e2200 CutsceneScene_Ctor     # SceneBase_Ctor, vtable 0x020E8468, display/3D setup, input handler
+0x020e2fd4 CutsceneScene_SetSequence  # (scene, shot table, count): +0x4A0 table, +0x4A8 index cleared

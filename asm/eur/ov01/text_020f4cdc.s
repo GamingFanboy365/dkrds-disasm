@@ -580,7 +580,7 @@ ov01_func_020f50c0: @ 0x020f50c0
 .Lov01_020f5154:
 	ldr r0, ov01_data_020f542c @ =0x020d3de8
 	movs r1, #4
-	bl func_020400c0
+	bl Progress_SetField22
 	movs r1, #0xda
 	ldr r0, ov01_data_020f5438 @ =0x00000588
 	lsls r1, r1, #2
@@ -1125,7 +1125,7 @@ ov01_data_020f548c: @ 0x020f548c
 .Lov01_020f5568:
 	ldr r0, ov01_data_020f5774 @ =0x020d3de8
 	movs r1, #2
-	bl func_020400c0
+	bl Progress_SetField22
 	movs r0, #0xd2
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -1338,7 +1338,7 @@ ov01_data_020f548c: @ 0x020f548c
 	movs r2, #4
 	bl Object_Spawn
 	ldr r0, ov01_data_020f5774 @ =0x020d3de8
-	bl func_02040610
+	bl Progress_IncField26
 	bl func_0203fc68
 .Lov01_020f5720:
 	movs r0, #0x3b
@@ -4259,7 +4259,7 @@ ov01_func_020f6b8c: @ 0x020f6b8c
 	ldr r0, ov01_data_020f6e44 @ =0x020d3de8
 	ldr r1, [r1]
 	ldr r2, [r2]
-	bl func_020406d8
+	bl Progress_SetField10E
 	bl func_0203fc68
 .Lov01_020f6de2:
 	movs r0, #0xdb
@@ -4524,7 +4524,7 @@ ov01_func_020f6fc8: @ 0x020f6fc8
 	ldr r0, ov01_data_020f7028 @ =0x027e0bec
 	adds r1, r4, r1
 	ldr r0, [r0]
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 	movs r1, #0x99
 	lsls r1, r1, #2
 	ldr r0, ov01_data_020f702c @ =0x027e0c28
@@ -4572,7 +4572,7 @@ ov01_func_020f7030: @ 0x020f7030
 	ldr r0, ov01_data_020f7094 @ =0x027e0bec
 	adds r1, r4, r1
 	ldr r0, [r0]
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 	movs r1, #0x99
 	lsls r1, r1, #2
 	ldr r0, ov01_data_020f7098 @ =0x027e0c28
@@ -4708,7 +4708,7 @@ ov01_func_020f709c: @ 0x020f709c
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	movs r0, #0xd5
 	lsls r0, r0, #2
 	movs r2, #0
@@ -5020,7 +5020,7 @@ ov01_func_020f734c: @ 0x020f734c
 	b .Lov01_020f73e2
 .Lov01_020f73c6:
 	ldr r0, ov01_data_020f742c @ =0x020d3de8
-	bl func_0204006c
+	bl Progress_CountFlags25
 	cmp r0, #1
 	ble .Lov01_020f73da
 	movs r0, #0xd6
@@ -5800,7 +5800,7 @@ ov01_func_020f79b8: @ 0x020f79b8
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 	movs r0, #0xbb
 	lsls r0, r0, #2
 	ldrb r0, [r4, r0]
@@ -5839,7 +5839,7 @@ ov01_func_020f7a04: @ 0x020f7a04
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019524
+	bl LinkedList_RemoveCounted
 	movs r0, #0xbb
 	lsls r0, r0, #2
 	ldrb r0, [r4, r0]
@@ -6006,7 +6006,7 @@ Obj0BC_Init: @ 0x020f7a58
 	subs r1, #0x28
 	ldr r0, [r0]
 	adds r1, r5, r1
-	bl func_02019510
+	bl LinkedList_AppendCounted
 	ldr r3, ov01_data_020f7bb0 @ =0x020f9b98
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}

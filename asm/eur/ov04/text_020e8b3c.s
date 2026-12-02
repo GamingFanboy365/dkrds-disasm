@@ -1528,13 +1528,13 @@ CutWizpig2defeatedpart3_Create: @ 0x020e96b0
 	ldr r1, ov04_data_020e9714 @ =0x020ea26c
 	adds r0, r4, #0
 	movs r2, #3
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e96ea
 .Lov04_020e96e0:
 	ldr r1, ov04_data_020e9718 @ =0x020ea264
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 .Lov04_020e96ea:
 	adds r0, r4, #0
 	movs r1, #0
@@ -1636,13 +1636,13 @@ CutWizpigbossLose_Create: @ 0x020e9774
 	ldr r1, ov04_data_020e97e0 @ =0x020ea274
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e97b6
 .Lov04_020e97ac:
 	ldr r1, ov04_data_020e97e4 @ =0x020ea276
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 .Lov04_020e97b6:
 	adds r0, r4, #0
 	movs r1, #0
@@ -2488,7 +2488,7 @@ CutSilvercoinUnlocked_Create: @ 0x020e9da8
 	ldr r1, ov04_data_020e9e14 @ =0x020ea2b4
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e9de6
 .Lov04_020e9dd8:
 	cmp r0, #2
@@ -2496,7 +2496,7 @@ CutSilvercoinUnlocked_Create: @ 0x020e9da8
 	ldr r1, ov04_data_020e9e18 @ =0x020ea2b6
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e5904
+	bl CutsceneScene_SetSequence
 .Lov04_020e9de6:
 	adds r0, r4, #0
 	movs r1, #0

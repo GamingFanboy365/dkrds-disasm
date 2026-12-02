@@ -8893,7 +8893,7 @@ func_0205889c: @ 0x0205889c
 	bl func_02059ac4
 	adds r0, r4, #0
 	adds r0, #0x84
-	bl func_02004d9c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	bl SpriteList_Dtor
 	adds r0, r4, #0

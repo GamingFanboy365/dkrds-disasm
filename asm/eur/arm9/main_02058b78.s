@@ -2235,7 +2235,7 @@ func_02059b6c: @ 0x02059b6c
 	bl func_0205ada0
 	adds r0, r4, #0
 	adds r0, #0x84
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	bl SpriteList_Dtor
 	adds r0, r4, #0
@@ -2665,7 +2665,7 @@ func_02059e34: @ 0x02059e34
 	ldr r1, [r1]
 	ldr r2, [r2]
 	adds r0, #0x84
-	bl func_02004eac
+	bl BgScreen_Update
 .L02059edc:
 	adds r0, r4, #0
 	bl func_0205aa7c
@@ -3264,7 +3264,7 @@ func_0205a30c: @ 0x0205a30c
 	ldr r1, [r4, #0xc]
 	ldr r2, [r4, #0x14]
 	adds r0, #0x84
-	bl func_02004e8c
+	bl BgScreen_Init
 	b .L0205a342
 .L0205a334:
 	adds r0, r4, #0
@@ -3288,7 +3288,7 @@ func_0205a348: @ 0x0205a348
 	beq .L0205a35e
 	adds r0, r4, #0
 	adds r0, #0x84
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	movs r0, #0
 	strb r0, [r4, #0x18]
 .L0205a35e:
@@ -3653,7 +3653,7 @@ func_0205a600: @ 0x0205a600
 	beq .L0205a634
 	adds r4, #0x84
 	adds r0, r4, #0
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 .L0205a634:
 	pop {r4, pc}
 	.byte 0x00, 0x00

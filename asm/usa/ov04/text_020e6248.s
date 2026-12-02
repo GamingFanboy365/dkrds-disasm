@@ -1112,7 +1112,7 @@ CutCredits_Create: @ 0x020e6ab8
 	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e6b52
-	bl ov04_func_020e2200
+	bl CutsceneScene_Ctor
 	ldr r0, ov04_data_020e6b58 @ =0x020e9570
 	str r0, [r4]
 	movs r0, #0x52
@@ -1244,7 +1244,7 @@ CutWizpig2defeated_Create: @ 0x020e6bb8
 	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e6c0a
-	bl ov04_func_020e2200
+	bl CutsceneScene_Ctor
 	ldr r0, ov04_data_020e6c14 @ =0x020e95d4
 	movs r1, #0x5a
 	str r0, [r4]
@@ -1257,13 +1257,13 @@ CutWizpig2defeated_Create: @ 0x020e6bb8
 	ldr r1, ov04_data_020e6c1c @ =0x020e7870
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e2fd4
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e6bf2
 .Lov04_020e6be8:
 	ldr r1, ov04_data_020e6c20 @ =0x020e7872
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e2fd4
+	bl CutsceneScene_SetSequence
 .Lov04_020e6bf2:
 	adds r0, r4, #0
 	movs r1, #0
@@ -1349,7 +1349,7 @@ CutWizpig2defeatedpart2_Create: @ 0x020e6c7c
 	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e6cba
-	bl ov04_func_020e2200
+	bl CutsceneScene_Ctor
 	ldr r0, ov04_data_020e6cc4 @ =0x020e9640
 	movs r1, #0x5a
 	str r0, [r4]
@@ -1439,7 +1439,7 @@ CutWizpig2defeatedpart3_Create: @ 0x020e6d24
 	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e6d76
-	bl ov04_func_020e2200
+	bl CutsceneScene_Ctor
 	ldr r0, ov04_data_020e6d80 @ =0x020e96b0
 	movs r1, #0x5a
 	str r0, [r4]
@@ -1452,13 +1452,13 @@ CutWizpig2defeatedpart3_Create: @ 0x020e6d24
 	ldr r1, ov04_data_020e6d88 @ =0x020e7890
 	adds r0, r4, #0
 	movs r2, #3
-	bl ov04_func_020e2fd4
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e6d5e
 .Lov04_020e6d54:
 	ldr r1, ov04_data_020e6d8c @ =0x020e7888
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e2fd4
+	bl CutsceneScene_SetSequence
 .Lov04_020e6d5e:
 	adds r0, r4, #0
 	movs r1, #0
@@ -1544,7 +1544,7 @@ CutWizpigbossLose_Create: @ 0x020e6de8
 	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e6e44
-	bl ov04_func_020e2200
+	bl CutsceneScene_Ctor
 	ldr r0, ov04_data_020e6e4c @ =0x020e9720
 	movs r1, #0x5a
 	str r0, [r4]
@@ -1560,13 +1560,13 @@ CutWizpigbossLose_Create: @ 0x020e6de8
 	ldr r1, ov04_data_020e6e54 @ =0x020e7898
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e2fd4
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e6e2a
 .Lov04_020e6e20:
 	ldr r1, ov04_data_020e6e58 @ =0x020e789a
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e2fd4
+	bl CutsceneScene_SetSequence
 .Lov04_020e6e2a:
 	adds r0, r4, #0
 	movs r1, #0
@@ -1652,7 +1652,7 @@ CutTrophysign1_Create: @ 0x020e6eb4
 	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e6ef2
-	bl ov04_func_020e2200
+	bl CutsceneScene_Ctor
 	ldr r0, ov04_data_020e6efc @ =0x020e978c
 	movs r1, #0x5a
 	str r0, [r4]
@@ -1740,7 +1740,7 @@ CutTrophysign2_Create: @ 0x020e6f58
 	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e6f96
-	bl ov04_func_020e2200
+	bl CutsceneScene_Ctor
 	ldr r0, ov04_data_020e6fa0 @ =0x020e97f4
 	movs r1, #0x5a
 	str r0, [r4]
@@ -1828,7 +1828,7 @@ CutTrophysign3_Create: @ 0x020e6ffc
 	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e703a
-	bl ov04_func_020e2200
+	bl CutsceneScene_Ctor
 	ldr r0, ov04_data_020e7044 @ =0x020e985c
 	movs r1, #0x5a
 	str r0, [r4]
@@ -1916,7 +1916,7 @@ CutTrophysign4_Create: @ 0x020e70a0
 	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e70de
-	bl ov04_func_020e2200
+	bl CutsceneScene_Ctor
 	ldr r0, ov04_data_020e70e8 @ =0x020e98c4
 	movs r1, #0x5a
 	str r0, [r4]
@@ -2016,7 +2016,7 @@ CutTtUnlocked_Create: @ 0x020e715c
 	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e719c
-	bl ov04_func_020e2200
+	bl CutsceneScene_Ctor
 	ldr r0, ov04_data_020e71a4 @ =0x020e992c
 	movs r1, #0x5a
 	str r0, [r4]
@@ -2102,7 +2102,7 @@ CutTajUnlocked_Create: @ 0x020e71fc
 	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e723c
-	bl ov04_func_020e2200
+	bl CutsceneScene_Ctor
 	ldr r0, ov04_data_020e7244 @ =0x020e9994
 	movs r1, #0x5a
 	str r0, [r4]
@@ -2188,7 +2188,7 @@ CutWizpigUnlocked_Create: @ 0x020e729c
 	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e72dc
-	bl ov04_func_020e2200
+	bl CutsceneScene_Ctor
 	ldr r0, ov04_data_020e72e4 @ =0x020e99fc
 	movs r1, #0x5a
 	str r0, [r4]
@@ -2399,7 +2399,7 @@ CutSilvercoinUnlocked_Create: @ 0x020e741c
 	bl operator_new
 	adds r4, r0, #0
 	beq .Lov04_020e7476
-	bl ov04_func_020e2200
+	bl CutsceneScene_Ctor
 	ldr r0, ov04_data_020e7480 @ =0x020e9aa4
 	movs r1, #0x5a
 	str r0, [r4]
@@ -2412,7 +2412,7 @@ CutSilvercoinUnlocked_Create: @ 0x020e741c
 	ldr r1, ov04_data_020e7488 @ =0x020e78d8
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e2fd4
+	bl CutsceneScene_SetSequence
 	b .Lov04_020e745a
 .Lov04_020e744c:
 	cmp r0, #2
@@ -2420,7 +2420,7 @@ CutSilvercoinUnlocked_Create: @ 0x020e741c
 	ldr r1, ov04_data_020e748c @ =0x020e78da
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e2fd4
+	bl CutsceneScene_SetSequence
 .Lov04_020e745a:
 	adds r0, r4, #0
 	movs r1, #0

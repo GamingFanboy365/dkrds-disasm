@@ -1715,32 +1715,32 @@ func_020410a4: @ 0x020410a4
 .L020410e0:
 	ldr r0, data_0204113c @ =0x020d14bc
 	adds r1, r4, #0
-	bl func_02040034
+	bl Progress_AddField40
 	b .L02041134
 .L020410ea:
 	ldr r0, data_0204113c @ =0x020d14bc
 	adds r1, r4, #0
-	bl func_02040040
+	bl Progress_AddField44
 	b .L02041134
 .L020410f4:
 	ldr r0, data_0204113c @ =0x020d14bc
 	adds r1, r4, #0
-	bl func_0204004c
+	bl Progress_AddField48
 	b .L02041134
 .L020410fe:
 	ldr r0, data_0204113c @ =0x020d14bc
 	adds r1, r4, #0
-	bl func_02040058
+	bl Progress_AddField4C
 	b .L02041134
 .L02041108:
 	ldr r0, data_0204113c @ =0x020d14bc
 	adds r1, r4, #0
-	bl func_02040064
+	bl Progress_AddField50
 	b .L02041134
 .L02041112:
 	ldr r0, data_0204113c @ =0x020d14bc
 	adds r1, r4, #0
-	bl func_02040070
+	bl Progress_AddField54
 	b .L02041134
 .L0204111c:
 	bl Net_GetLocalPlayerId
@@ -1752,7 +1752,7 @@ func_020410a4: @ 0x020410a4
 	ldr r0, data_0204113c @ =0x020d14bc
 	ldr r1, [r1, r2]
 	adds r2, r4, #0
-	bl func_0204007c
+	bl Progress_AddCounter6C
 .L02041134:
 	movs r0, #0
 	mvns r0, r0
@@ -5167,7 +5167,7 @@ func_02042e04: @ 0x02042e04
 	ldr r0, data_02042e88 @ =0x020d14bc
 	bl Progress_AddBalloon
 	ldr r0, data_02042e88 @ =0x020d14bc
-	bl func_0204019c
+	bl Progress_DecField26
 	bl func_0203f7d8
 	ldr r0, data_02042e88 @ =0x020d14bc
 	bl Progress_GetBalloons

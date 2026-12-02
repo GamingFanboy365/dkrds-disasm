@@ -599,9 +599,9 @@ ov02_func_020f1240: @ 0x020f1240
 	bl operator_delete
 .Lov02_020f126c:
 	ldr r0, [r4, #0x14]
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	ldr r0, [r4, #0x10]
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	movs r1, #0
 	movs r2, #0
 	adds r0, r4, #0
@@ -1549,20 +1549,20 @@ ov02_func_020f1980: @ 0x020f1980
 	ldr r0, ov02_data_020f1adc @ =0x000007ac
 	str r2, [r4, r0]
 	ldr r0, [r1]
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	ldr r0, ov02_data_020f1ad8 @ =0x027e0bcc
 	movs r1, #0x53
 	ldr r0, [r0]
 	movs r2, #1
-	bl func_02004e8c
+	bl BgScreen_Init
 	ldr r0, ov02_data_020f1ad8 @ =0x027e0bcc
 	movs r1, #0
 	ldr r0, [r0]
 	adds r2, r1, #0
-	bl func_02004eac
+	bl BgScreen_Update
 	ldr r0, ov02_data_020f1ad8 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 	adds r0, r4, #0
 	bl ov02_func_020f1eb0
 	ldr r0, ov02_data_020f1ae0 @ =0x00000c42
@@ -1970,21 +1970,21 @@ ov02_func_020f1afc: @ 0x020f1afc
 	bne .Lov02_020f1d78
 	ldr r0, ov02_data_020f1e04 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	ldr r0, ov02_data_020f1e04 @ =0x027e0bcc
 	ldr r1, ov02_data_020f1e08 @ =0x000007ac
 	ldr r0, [r0]
 	ldr r1, [r5, r1]
 	movs r2, #1
-	bl func_02004e8c
+	bl BgScreen_Init
 	ldr r0, ov02_data_020f1e04 @ =0x027e0bcc
 	movs r1, #0
 	ldr r0, [r0]
 	adds r2, r1, #0
-	bl func_02004eac
+	bl BgScreen_Update
 	ldr r0, ov02_data_020f1e04 @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 	movs r0, #0x3d
 	movs r1, #0x12
 	lsls r0, r0, #4
@@ -2677,9 +2677,9 @@ ov02_func_020f22bc: @ 0x020f22bc
 	adds r5, r0, #0
 	bl ov02_func_020f395c
 	ldr r0, [r5, #0x10]
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	ldr r0, [r5, #0x14]
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	movs r1, #0
 	adds r0, r5, #0
 	mvns r1, r1
@@ -4928,7 +4928,7 @@ ov02_func_020f338c: @ 0x020f338c
 	strb r0, [r6, r4]
 	ldr r0, ov02_data_020f3478 @ =0x020d3de8
 	movs r1, #0
-	bl func_020406f8
+	bl Progress_GetField10E
 	adds r1, r5, r4
 	adds r1, #0x3c
 	strb r0, [r1]
@@ -6377,22 +6377,22 @@ ov02_func_020f3f48: @ 0x020f3f48
 	ldr r0, [r5, #0x10]
 	adds r1, r4, #0
 	movs r2, #0
-	bl func_02004e8c
+	bl BgScreen_Init
 	movs r1, #0
 	ldr r0, [r5, #0x10]
 	adds r2, r1, #0
-	bl func_02004eac
+	bl BgScreen_Update
 	ldr r1, [r5, #0x10]
 	ldr r0, ov02_data_020f3fc8 @ =0x027e0be4
 	movs r2, #1
 	str r1, [r0]
 	ldr r0, [r5, #0x14]
 	adds r1, r4, #0
-	bl func_02004e8c
+	bl BgScreen_Init
 	movs r1, #0
 	ldr r0, [r5, #0x14]
 	adds r2, r1, #0
-	bl func_02004eac
+	bl BgScreen_Update
 	ldr r1, [r5, #0x14]
 	ldr r0, ov02_data_020f3fcc @ =0x027e0bcc
 	adds r4, r6, #0
@@ -6854,9 +6854,9 @@ ov02_func_020f4300: @ 0x020f4300
 	adds r4, r0, #0
 	bl ov02_func_020f395c
 	ldr r0, [r4, #0x14]
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	ldr r0, [r4, #0x10]
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
@@ -7404,9 +7404,9 @@ ov02_func_020f46f0: @ 0x020f46f0
 	adds r0, #0x9c
 	bl func_020155b8
 	ldr r0, [r4, #0x14]
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	ldr r0, [r4, #0x10]
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	ldr r0, ov02_data_020f4734 @ =0x027e0ba4
 	ldr r0, [r0]
 	bl ObjectManager_DeleteAll
@@ -7440,9 +7440,9 @@ ov02_func_020f473c: @ 0x020f473c
 	adds r0, #0x9c
 	bl func_020155b8
 	ldr r0, [r5, #0x14]
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	ldr r0, [r5, #0x10]
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	ldr r0, ov02_data_020f47f0 @ =0x027e0ba4
 	ldr r0, [r0]
 	bl ObjectManager_DeleteAll

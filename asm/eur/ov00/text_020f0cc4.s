@@ -1688,7 +1688,7 @@ ov00_func_020f18b4: @ 0x020f18b4
 	bl func_020077d8
 	ldr r0, ov00_data_020f1a60 @ =0x000005d4
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	ldr r0, ov00_data_020f1a28 @ =0x000005c8
 	adds r0, r4, r0
 	bl SpriteList_Dtor
@@ -1877,7 +1877,7 @@ ov00_func_020f1a68: @ 0x020f1a68
 	bl func_020077d8
 	ldr r0, ov00_data_020f1c18 @ =0x000005d4
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	ldr r0, ov00_data_020f1be0 @ =0x000005c8
 	adds r0, r4, r0
 	bl SpriteList_Dtor
@@ -4358,15 +4358,15 @@ ov00_func_020f2c54: @ 0x020f2c54
 	ldr r0, ov00_data_020f2fd4 @ =0x0000064c
 	movs r1, #0x57
 	adds r0, r5, r0
-	bl func_02004e8c
+	bl BgScreen_Init
 	ldr r0, ov00_data_020f2fd4 @ =0x0000064c
 	movs r1, #0
 	adds r0, r5, r0
 	adds r2, r1, #0
-	bl func_02004eac
+	bl BgScreen_Update
 	ldr r0, ov00_data_020f2fd4 @ =0x0000064c
 	adds r0, r5, r0
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 	ldr r0, ov00_data_020f2fd4 @ =0x0000064c
 	movs r1, #0x1f
 	adds r0, r5, r0
@@ -4392,15 +4392,15 @@ ov00_func_020f2c54: @ 0x020f2c54
 	movs r1, #0x56
 	adds r0, r5, r0
 	movs r2, #1
-	bl func_02004e8c
+	bl BgScreen_Init
 	ldr r0, ov00_data_020f303c @ =0x00000668
 	movs r1, #0
 	adds r0, r5, r0
 	adds r2, r1, #0
-	bl func_02004eac
+	bl BgScreen_Update
 	ldr r0, ov00_data_020f303c @ =0x00000668
 	adds r0, r5, r0
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 	bl Touch_Init
 	ldr r1, ov00_data_020f3040 @ =0x000005d4
 	ldr r0, ov00_data_020f3044 @ =0x027e0c28
@@ -4484,7 +4484,7 @@ ov00_data_020f2fc4: @ 0x020f2fc4
 ov00_data_020f2fc8: @ 0x020f2fc8
 	.word 0x00002fff
 ov00_data_020f2fcc: @ 0x020f2fcc
-	.word func_02004d8c
+	.word BgScreen_Dtor
 ov00_data_020f2fd0: @ 0x020f2fd0
 	.word func_02004d78
 ov00_data_020f2fd4: @ 0x020f2fd4
@@ -5073,10 +5073,10 @@ BalloonChallengeScene_Update: @ 0x020f345c
 	bl OS_WaitVBlankIntr
 	ldr r0, ov00_data_020f3698 @ =0x0000064c
 	adds r0, r4, r0
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 	ldr r0, ov00_data_020f369c @ =0x00000668
 	adds r0, r4, r0
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 	ldr r7, [r4, #0x10]
 	bl func_02014b3c
 	bl func_02014b8c
@@ -6302,7 +6302,7 @@ ov00_func_020f3c48: @ 0x020f3c48
 	adds r1, r0, #0
 	beq .Lov00_020f3e4e
 	ldr r0, ov00_data_020f3ea4 @ =0x020d3de8
-	bl func_0203fe24
+	bl Progress_AddField28
 	movs r4, #1
 .Lov00_020f3e4e:
 	movs r1, #2
@@ -6314,7 +6314,7 @@ ov00_func_020f3c48: @ 0x020f3c48
 	movs r1, #2
 	ldr r0, ov00_data_020f3ea4 @ =0x020d3de8
 	lsls r1, r1, #0x10
-	bl func_020400fc
+	bl Progress_SetFlags
 	movs r4, #1
 .Lov00_020f3e68:
 	cmp r4, #0
@@ -6531,10 +6531,10 @@ BalloonChallengeScene_Dtor: @ 0x020f3f84
 	bl ov00_func_020f3408
 	ldr r0, ov00_data_020f40f0 @ =0x0000064c
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	ldr r0, ov00_data_020f40f4 @ =0x00000668
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	movs r0, #0x69
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -6641,7 +6641,7 @@ ov00_data_020f4104: @ 0x020f4104
 ov00_data_020f4108: @ 0x020f4108
 	.word 0x04000304
 ov00_data_020f410c: @ 0x020f410c
-	.word func_02004d8c
+	.word BgScreen_Dtor
 ov00_data_020f4110: @ 0x020f4110
 	.word 0x000005e8
 ov00_data_020f4114: @ 0x020f4114
@@ -6711,10 +6711,10 @@ BalloonChallengeScene_DeletingDtor: @ 0x020f4118
 	bl ov00_func_020f3408
 	ldr r0, ov00_data_020f428c @ =0x0000064c
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	ldr r0, ov00_data_020f4290 @ =0x00000668
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	movs r0, #0x69
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -6824,7 +6824,7 @@ ov00_data_020f42a0: @ 0x020f42a0
 ov00_data_020f42a4: @ 0x020f42a4
 	.word 0x04000304
 ov00_data_020f42a8: @ 0x020f42a8
-	.word func_02004d8c
+	.word BgScreen_Dtor
 ov00_data_020f42ac: @ 0x020f42ac
 	.word 0x000005e8
 ov00_data_020f42b0: @ 0x020f42b0

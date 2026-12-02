@@ -882,7 +882,7 @@ ov00_func_020f2964: @ 0x020f2964
 	lsls r1, r1, #4
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02019218
+	bl LinkedList_RemoveCounted
 	movs r0, #0xb2
 	lsls r0, r0, #2
 	ldr r2, [r4, #0xc]

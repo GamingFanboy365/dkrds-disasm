@@ -919,20 +919,20 @@ func_02050d20: @ 0x02050d20
 	ldr r1, [r1]
 	str r1, [r4, #0x64]
 	ldr r0, [r0]
-	bl func_02004ee4
+	bl BgScreen_DestroyLayers
 	ldr r0, data_02050e28 @ =0x027e0bdc
 	movs r1, #0x52
 	ldr r0, [r0]
 	movs r2, #1
-	bl func_02004e9c
+	bl BgScreen_Init
 	ldr r0, data_02050e28 @ =0x027e0bdc
 	movs r1, #0
 	ldr r0, [r0]
 	adds r2, r1, #0
-	bl func_02004ebc
+	bl BgScreen_Update
 	ldr r0, data_02050e28 @ =0x027e0bdc
 	ldr r0, [r0]
-	bl func_02004f2c
+	bl BgScreen_WriteScroll
 	adds r0, r4, #0
 	bl func_02050bec
 	movs r1, #0x40
@@ -1885,20 +1885,20 @@ func_02051478: @ 0x02051478
 .L020514e2:
 	ldr r0, data_02051518 @ =0x027e0bdc
 	ldr r0, [r0]
-	bl func_02004ee4
+	bl BgScreen_DestroyLayers
 	ldr r0, data_02051518 @ =0x027e0bdc
 	ldr r1, [r6, #0x64]
 	ldr r0, [r0]
 	movs r2, #1
-	bl func_02004e9c
+	bl BgScreen_Init
 	ldr r0, data_02051518 @ =0x027e0bdc
 	movs r1, #0
 	ldr r0, [r0]
 	adds r2, r1, #0
-	bl func_02004ebc
+	bl BgScreen_Update
 	ldr r0, data_02051518 @ =0x027e0bdc
 	ldr r0, [r0]
-	bl func_02004f2c
+	bl BgScreen_WriteScroll
 	movs r0, #1
 	adds r6, #0xf4
 	strb r0, [r6]
@@ -1957,20 +1957,20 @@ func_0205151c: @ 0x0205151c
 	strb r1, [r0]
 	ldr r0, data_020515b0 @ =0x027e0bdc
 	ldr r0, [r0]
-	bl func_02004ee4
+	bl BgScreen_DestroyLayers
 	ldr r0, data_020515b0 @ =0x027e0bdc
 	ldr r1, [r6, #0x64]
 	ldr r0, [r0]
 	movs r2, #1
-	bl func_02004e9c
+	bl BgScreen_Init
 	ldr r0, data_020515b0 @ =0x027e0bdc
 	movs r1, #0
 	ldr r0, [r0]
 	adds r2, r1, #0
-	bl func_02004ebc
+	bl BgScreen_Update
 	ldr r0, data_020515b0 @ =0x027e0bdc
 	ldr r0, [r0]
-	bl func_02004f2c
+	bl BgScreen_WriteScroll
 	ldr r3, data_020515b4 @ =0x0209a038
 	adds r0, r6, #0
 	ldm r3!, {r1, r2}
@@ -3864,7 +3864,7 @@ Obj047_Init: @ 0x0205232c
 	adds r1, r5, #0
 	ldr r0, [r0]
 	adds r1, #0x5c
-	bl func_02019204
+	bl LinkedList_AppendCounted
 	movs r0, #0
 	adds r5, #0x58
 	strh r0, [r5]
@@ -4322,7 +4322,7 @@ Obj0F4_Init: @ 0x020526cc
 	strb r1, [r0]
 	strb r1, [r0, #1]
 	ldr r0, data_020527c4 @ =0x020d14bc
-	bl func_0203f9b4
+	bl Progress_GetField28
 	adds r2, r0, #0
 	movs r0, #0xb
 	movs r1, #0
@@ -5125,7 +5125,7 @@ func_02052d30: @ 0x02052d30
 	pop {r4, pc}
 .L02052d80:
 	ldr r0, data_02052db0 @ =0x020d14bc
-	bl func_0203fbdc
+	bl Progress_CountFlags25
 	cmp r0, #0
 	bgt .L02052d9c
 	ldr r0, data_02052db4 @ =0x020d0c2c
@@ -5169,13 +5169,13 @@ func_02052db8: @ 0x02052db8
 	ldr r1, data_02052dfc @ =0x0209a278
 	ldr r0, data_02052df8 @ =0x020d14bc
 	ldrh r1, [r1, r4]
-	bl func_0203f9a8
+	bl Progress_SubField28
 	ldr r0, data_02052e00 @ =0x020d27b8
 	movs r1, #1
 	strb r1, [r0]
 	strb r1, [r0, #1]
 	ldr r0, data_02052df8 @ =0x020d14bc
-	bl func_0203f9b4
+	bl Progress_GetField28
 	adds r2, r0, #0
 	movs r0, #0xb
 	movs r1, #0
@@ -5291,7 +5291,7 @@ func_02052e60: @ 0x02052e60
 	pop {r4, pc}
 .L02052ec0:
 	ldr r0, data_02052efc @ =0x020d14bc
-	bl func_0203f9b4
+	bl Progress_GetField28
 	ldr r1, data_02052ef8 @ =0x0000017d
 	ldrb r2, [r4, r1]
 	adds3 r1, r1, 1

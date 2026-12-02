@@ -1436,11 +1436,11 @@ MultiplayerMenuScene_Dtor: @ 0x020f584c
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	movs r0, #0x3e
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	movs r0, #0xff
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -1448,11 +1448,11 @@ MultiplayerMenuScene_Dtor: @ 0x020f584c
 	movs r0, #0x3e
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	bl MenuScene_BaseDtor
 	adds r0, r4, #0
@@ -1469,11 +1469,11 @@ MultiplayerMenuScene_DeletingDtor: @ 0x020f5894
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	movs r0, #0x3e
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	movs r0, #0xff
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -1481,11 +1481,11 @@ MultiplayerMenuScene_DeletingDtor: @ 0x020f5894
 	movs r0, #0x3e
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	bl MenuScene_BaseDtor
 	adds r0, r4, #0
@@ -1727,11 +1727,11 @@ ov02_func_020f5ab4: @ 0x020f5ab4
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 	movs r0, #0x3e
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
@@ -2227,11 +2227,11 @@ ov02_func_020f5e64: @ 0x020f5e64
 	movs r0, #0xfd
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	movs r0, #0xf6
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	bl MenuScene_BaseDtor
 	adds r0, r4, #0
@@ -2306,11 +2306,11 @@ ov02_func_020f5f0c: @ 0x020f5f0c
 	movs r0, #0xfd
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	movs r0, #0xf6
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004d8c
+	bl BgScreen_Dtor
 	adds r0, r4, #0
 	bl MenuScene_BaseDtor
 	adds r0, r4, #0
@@ -2378,7 +2378,7 @@ ov02_func_020f5fb8: @ 0x020f5fb8
 	cmp r0, #0
 	bne .Lov02_020f604c
 	ldr r0, ov02_data_020f62b8 @ =0x020d3de8
-	bl func_0204006c
+	bl Progress_CountFlags25
 	adds r4, r0, #0
 	ldr r0, ov02_data_020f62bc @ =0x020d355c
 	ldr r0, [r0]
@@ -2414,17 +2414,17 @@ ov02_func_020f5fb8: @ 0x020f5fb8
 	adds r0, r5, r0
 	movs r1, #0x4e
 	movs r2, #0
-	bl func_02004e8c
+	bl BgScreen_Init
 	movs r0, #0xf6
 	lsls r0, r0, #2
 	movs r1, #0
 	adds r0, r5, r0
 	adds r2, r1, #0
-	bl func_02004eac
+	bl BgScreen_Update
 	movs r0, #0xf6
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 	movs r0, #0xf6
 	lsls r0, r0, #2
 	adds r0, r5, r0
@@ -2435,7 +2435,7 @@ ov02_func_020f5fb8: @ 0x020f5fb8
 	adds r0, r5, r0
 	movs r1, #0x4d
 	movs r2, #1
-	bl func_02004e8c
+	bl BgScreen_Init
 	ldr r1, ov02_data_020f62b4 @ =0x0000147c
 	movs r0, #0xfd
 	ldr r1, [r5, r1]
@@ -2443,11 +2443,11 @@ ov02_func_020f5fb8: @ 0x020f5fb8
 	adds r0, r5, r0
 	rsbs r1, r1, #0
 	movs r2, #0
-	bl func_02004eac
+	bl BgScreen_Update
 	movs r0, #0xfd
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	bl func_02004f1c
+	bl BgScreen_WriteScroll
 	ldr r0, ov02_data_020f62c4 @ =0x0400000e
 	movs r2, #3
 	ldrh r1, [r0]
@@ -3643,7 +3643,7 @@ ov02_data_020f69c4: @ 0x020f69c4
 	movs r1, #0
 	adds r0, r4, r0
 	adds r2, r1, #0
-	bl func_02004eac
+	bl BgScreen_Update
 	ldr r1, ov02_data_020f6a10 @ =0x0000147c
 	movs r0, #0xfd
 	ldr r1, [r4, r1]
@@ -3651,7 +3651,7 @@ ov02_data_020f69c4: @ 0x020f69c4
 	adds r0, r4, r0
 	rsbs r1, r1, #0
 	movs r2, #0
-	bl func_02004eac
+	bl BgScreen_Update
 	movs r0, #0xda
 	lsls r0, r0, #2
 	adds r0, r4, r0

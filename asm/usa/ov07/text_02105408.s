@@ -507,7 +507,7 @@ ov07_func_021056b0: @ 0x021056b0
 	movs r1, #4
 	strh r2, [r0, #0x34]
 	ldr r0, ov07_data_02105a1c @ =0x020d14bc
-	bl func_0203fc30
+	bl Progress_SetField22
 	bl func_02040884
 	movs r0, #0x35
 	movs r1, #0x7e
@@ -1086,7 +1086,7 @@ ov07_data_02105a3c: @ 0x02105a3c
 	bge .Lov07_02105ca4
 	ldr r0, ov07_data_02105da4 @ =0x020d14bc
 	movs r1, #4
-	bl func_0203fc30
+	bl Progress_SetField22
 	bl func_02040884
 	movs r0, #0x35
 	movs r1, #0x7e
@@ -1389,7 +1389,7 @@ ov07_data_02105dac: @ 0x02105dac
 	strh r1, [r0, #0x34]
 	ldr r0, ov07_data_02106138 @ =0x020d14bc
 	movs r1, #4
-	bl func_0203fc30
+	bl Progress_SetField22
 	bl func_02040884
 	movs r0, #0x35
 	movs r1, #0x7e
@@ -2108,10 +2108,10 @@ CharacterSelectScene_Dtor: @ 0x02106460
 	bl sym_020fe938
 	ldr r0, ov07_data_021064f0 @ =0x000004b8
 	adds r0, r7, r0
-	bl func_02004d9c
+	bl BgScreen_Dtor
 	ldr r0, ov07_data_021064f4 @ =0x0000049c
 	adds r0, r7, r0
-	bl func_02004d9c
+	bl BgScreen_Dtor
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	adds r0, r7, r0
@@ -2181,10 +2181,10 @@ CharacterSelectScene_DeletingDtor: @ 0x021064f8
 	bl sym_020fe938
 	ldr r0, ov07_data_0210658c @ =0x000004b8
 	adds r0, r7, r0
-	bl func_02004d9c
+	bl BgScreen_Dtor
 	ldr r0, ov07_data_02106590 @ =0x0000049c
 	adds r0, r7, r0
-	bl func_02004d9c
+	bl BgScreen_Dtor
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	adds r0, r7, r0
@@ -2321,12 +2321,12 @@ ov07_func_02106680: @ 0x02106680
 	movs r1, #0xa
 	adds r0, r4, r0
 	movs r2, #0
-	bl func_02004e9c
+	bl BgScreen_Init
 	ldr r0, ov07_data_021066c8 @ =0x0000049c
 	movs r1, #0
 	adds r0, r4, r0
 	adds r2, r1, #0
-	bl func_02004ebc
+	bl BgScreen_Update
 	ldr r0, ov07_data_021066c8 @ =0x0000049c
 	ldr r1, ov07_data_021066cc @ =0x027e0be0
 	adds r2, r4, r0
@@ -2335,12 +2335,12 @@ ov07_func_02106680: @ 0x02106680
 	adds r0, r4, r0
 	movs r1, #0xa
 	movs r2, #1
-	bl func_02004e9c
+	bl BgScreen_Init
 	ldr r0, ov07_data_021066d0 @ =0x000004b8
 	movs r1, #0
 	adds r0, r4, r0
 	adds r2, r1, #0
-	bl func_02004ebc
+	bl BgScreen_Update
 	ldr r0, ov07_data_021066d0 @ =0x000004b8
 	adds r1, r4, r0
 	ldr r0, ov07_data_021066d4 @ =0x027e0bdc
@@ -2500,10 +2500,10 @@ ov07_func_02106810: @ 0x02106810
 	bl func_020454a8
 	ldr r0, ov07_data_0210682c @ =0x000004b8
 	adds r0, r4, r0
-	bl func_02004f2c
+	bl BgScreen_WriteScroll
 	ldr r0, ov07_data_02106830 @ =0x0000049c
 	adds r0, r4, r0
-	bl func_02004f2c
+	bl BgScreen_WriteScroll
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov07_data_0210682c: @ 0x0210682c

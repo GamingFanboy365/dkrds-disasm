@@ -1,4 +1,4 @@
-ov04_func_020e2200 0x020e2200 thumb
+CutsceneScene_Ctor 0x020e2200 thumb
 ov04_func_020e2550 0x020e2550 thumb
 ov04_func_020e2564 0x020e2564 thumb
 ov04_func_020e2584 0x020e2584 thumb
@@ -13,7 +13,7 @@ ov04_func_020e2df4 0x020e2df4 thumb
 ov04_func_020e2df8 0x020e2df8 thumb
 CutsceneScene_SetupSubScreen 0x020e2f40 thumb
 ov04_func_020e2fb4 0x020e2fb4 thumb
-ov04_func_020e2fd4 0x020e2fd4 thumb
+CutsceneScene_SetSequence 0x020e2fd4 thumb
 ov04_func_020e2ff4 0x020e2ff4 thumb
 ov04_func_020e3084 0x020e3084 thumb
 ov04_func_020e309c 0x020e309c thumb

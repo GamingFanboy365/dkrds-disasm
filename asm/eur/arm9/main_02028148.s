@@ -7313,7 +7313,7 @@ func_0202b858: @ 0x0202b858
 	bne .L0202b8da
 	ldr r0, data_0202b8e8 @ =0x020d3de8
 	movs r1, #1
-	bl func_0203fe24
+	bl Progress_AddField28
 .L0202b8da:
 	pop {r3, r4, r5, pc}
 data_0202b8dc: @ 0x0202b8dc
@@ -7479,12 +7479,12 @@ func_0202b9ac: @ 0x0202b9ac
 .L0202ba08:
 	ldr r0, data_0202ba48 @ =0x020d3de8
 	movs r1, #1
-	bl func_0203fe24
+	bl Progress_AddField28
 	ldr r0, data_0202ba4c @ =0x020d3528
 	movs r1, #1
 	strb r1, [r0]
 	ldr r0, data_0202ba48 @ =0x020d3de8
-	bl func_0203fe44
+	bl Progress_GetField28
 	adds r2, r0, #0
 	movs r0, #0xb
 	movs r1, #0

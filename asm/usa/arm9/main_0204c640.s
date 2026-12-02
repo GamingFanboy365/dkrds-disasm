@@ -1096,7 +1096,7 @@ Obj0F2_Dtor: @ 0x0204ce58
 	str r0, [r4]
 	ldr r0, data_0204cf1c @ =0x027e0bdc
 	ldr r0, [r0]
-	bl func_02004ee4
+	bl BgScreen_DestroyLayers
 	adds r0, r4, #0
 	adds r0, #0xb0
 	ldr r1, [r0]
@@ -1105,15 +1105,15 @@ Obj0F2_Dtor: @ 0x0204ce58
 	ldr r0, data_0204cf1c @ =0x027e0bdc
 	movs r2, #1
 	ldr r0, [r0]
-	bl func_02004e9c
+	bl BgScreen_Init
 	ldr r0, data_0204cf1c @ =0x027e0bdc
 	movs r1, #0
 	ldr r0, [r0]
 	adds r2, r1, #0
-	bl func_02004ebc
+	bl BgScreen_Update
 	ldr r0, data_0204cf1c @ =0x027e0bdc
 	ldr r0, [r0]
-	bl func_02004f2c
+	bl BgScreen_WriteScroll
 .L0204ce90:
 	adds r0, r4, #0
 	adds r0, #0xb8
@@ -1198,7 +1198,7 @@ Obj0F2_DeletingDtor: @ 0x0204cf20
 	str r0, [r4]
 	ldr r0, data_0204cfe8 @ =0x027e0bdc
 	ldr r0, [r0]
-	bl func_02004ee4
+	bl BgScreen_DestroyLayers
 	adds r0, r4, #0
 	adds r0, #0xb0
 	ldr r1, [r0]
@@ -1207,15 +1207,15 @@ Obj0F2_DeletingDtor: @ 0x0204cf20
 	ldr r0, data_0204cfe8 @ =0x027e0bdc
 	movs r2, #1
 	ldr r0, [r0]
-	bl func_02004e9c
+	bl BgScreen_Init
 	ldr r0, data_0204cfe8 @ =0x027e0bdc
 	movs r1, #0
 	ldr r0, [r0]
 	adds r2, r1, #0
-	bl func_02004ebc
+	bl BgScreen_Update
 	ldr r0, data_0204cfe8 @ =0x027e0bdc
 	ldr r0, [r0]
-	bl func_02004f2c
+	bl BgScreen_WriteScroll
 .L0204cf58:
 	adds r0, r4, #0
 	adds r0, #0xb8
@@ -1498,20 +1498,20 @@ Obj0F2_Init: @ 0x0204d180
 	adds r0, #0xb0
 	str r2, [r0]
 	ldr r0, [r1]
-	bl func_02004ee4
+	bl BgScreen_DestroyLayers
 	ldr r0, data_0204d1c4 @ =0x027e0bdc
 	movs r1, #0x51
 	ldr r0, [r0]
 	movs r2, #1
-	bl func_02004e9c
+	bl BgScreen_Init
 	ldr r0, data_0204d1c4 @ =0x027e0bdc
 	movs r1, #0
 	ldr r0, [r0]
 	adds r2, r1, #0
-	bl func_02004ebc
+	bl BgScreen_Update
 	ldr r0, data_0204d1c4 @ =0x027e0bdc
 	ldr r0, [r0]
-	bl func_02004f2c
+	bl BgScreen_WriteScroll
 	ldr r3, data_0204d1c8 @ =0x02099b28
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -2562,7 +2562,7 @@ func_0204d9b0: @ 0x0204d9b0
 	str r0, [r5, #8]
 	bl func_02013034
 	ldr r0, data_0204dc30 @ =0x020d14bc
-	bl func_0203f9b4
+	bl Progress_GetField28
 	add r1, sp, #0x1c
 	bl WStr_FromInt
 	movs r0, #0x18
@@ -2673,7 +2673,7 @@ func_0204d9b0: @ 0x0204d9b0
 	strh r2, [r0, #4]
 	strh r1, [r0, #6]
 	ldr r0, data_0204dc30 @ =0x020d14bc
-	bl func_0203fbdc
+	bl Progress_CountFlags25
 	cmp r0, #0
 	ble .L0204daf8
 	add r6, sp, #0xc
@@ -2694,7 +2694,7 @@ func_0204d9b0: @ 0x0204d9b0
 	adds3 r6, r6, 2
 	adds3 r7, r7, 4
 	adds3 r4, r4, 1
-	bl func_0203fbdc
+	bl Progress_CountFlags25
 	cmp r4, r0
 	blt .L0204dad0
 .L0204daf8:
@@ -2729,7 +2729,7 @@ func_0204d9b0: @ 0x0204d9b0
 .L0204db2e:
 	ldr r0, data_0204dc30 @ =0x020d14bc
 	ldr r1, [r4]
-	bl func_0203f9e0
+	bl Progress_HasFlags24
 	cmp r0, #0
 	beq .L0204db40
 	movs r0, #6
@@ -2762,7 +2762,7 @@ func_0204d9b0: @ 0x0204d9b0
 	movs r6, #0
 	ldr r1, [r4]
 	mvns r6, r6
-	bl func_0203fa88
+	bl Progress_HasFlags00
 	cmp r0, #0
 	beq .L0204db7e
 	ldr r6, data_0204dc50 @ =0x000012e0
@@ -2770,7 +2770,7 @@ func_0204d9b0: @ 0x0204d9b0
 .L0204db7e:
 	ldr r0, data_0204dc30 @ =0x020d14bc
 	ldr r1, [r4, #4]
-	bl func_0203fa88
+	bl Progress_HasFlags00
 	cmp r0, #0
 	beq .L0204db8e
 	ldr r6, data_0204dc54 @ =0x000012df
@@ -2778,7 +2778,7 @@ func_0204d9b0: @ 0x0204d9b0
 .L0204db8e:
 	ldr r0, data_0204dc30 @ =0x020d14bc
 	ldr r1, [r4, #8]
-	bl func_0203fa88
+	bl Progress_HasFlags00
 	cmp r0, #0
 	beq .L0204db9c
 	ldr r6, data_0204dc58 @ =0x000012de
@@ -3852,20 +3852,20 @@ func_0204e35c: @ 0x0204e35c
 	ldr r2, [r2]
 	str r2, [r5, r0]
 	ldr r0, [r1]
-	bl func_02004ee4
+	bl BgScreen_DestroyLayers
 	ldr r0, data_0204e460 @ =0x027e0bdc
 	movs r1, #0x50
 	ldr r0, [r0]
 	movs r2, #1
-	bl func_02004e9c
+	bl BgScreen_Init
 	ldr r0, data_0204e460 @ =0x027e0bdc
 	movs r1, #0
 	ldr r0, [r0]
 	adds r2, r1, #0
-	bl func_02004ebc
+	bl BgScreen_Update
 	ldr r0, data_0204e460 @ =0x027e0bdc
 	ldr r0, [r0]
-	bl func_02004f2c
+	bl BgScreen_WriteScroll
 .L0204e3a8:
 	adds r0, r5, #0
 	bl func_0204df80
@@ -4327,22 +4327,22 @@ func_0204e63c: @ 0x0204e63c
 	bne .L0204e73a
 	ldr r0, data_0204e74c @ =0x027e0bdc
 	ldr r0, [r0]
-	bl func_02004ee4
+	bl BgScreen_DestroyLayers
 	ldr r0, data_0204e74c @ =0x027e0bdc
 	movs r1, #0x75
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	ldr r1, [r6, r1]
 	movs r2, #1
-	bl func_02004e9c
+	bl BgScreen_Init
 	ldr r0, data_0204e74c @ =0x027e0bdc
 	movs r1, #0
 	ldr r0, [r0]
 	adds r2, r1, #0
-	bl func_02004ebc
+	bl BgScreen_Update
 	ldr r0, data_0204e74c @ =0x027e0bdc
 	ldr r0, [r0]
-	bl func_02004f2c
+	bl BgScreen_WriteScroll
 .L0204e73a:
 	movs r0, #0x1d
 	movs r1, #1
@@ -6947,7 +6947,7 @@ func_0204fa0c: @ 0x0204fa0c
 	cmp r0, #0xa
 	blt .L0204fa2a
 	ldr r0, data_0204fc68 @ =0x020d14bc
-	bl func_0204003c
+	bl Progress_GetField40
 	add r1, sp, #0x10
 	bl func_02015f58
 	movs r0, #6
@@ -6968,7 +6968,7 @@ func_0204fa0c: @ 0x0204fa0c
 	adds r1, #0xf0
 	str r0, [r1]
 	ldr r0, data_0204fc68 @ =0x020d14bc
-	bl func_02040048
+	bl Progress_GetField44
 	add r1, sp, #0x10
 	bl func_02015f58
 	movs r0, #0x15
@@ -6989,7 +6989,7 @@ func_0204fa0c: @ 0x0204fa0c
 	adds r1, #0xf4
 	str r0, [r1]
 	ldr r0, data_0204fc68 @ =0x020d14bc
-	bl func_02040054
+	bl Progress_GetField48
 	add r1, sp, #0x10
 	bl func_02015f58
 	movs r0, #0x24
@@ -7010,7 +7010,7 @@ func_0204fa0c: @ 0x0204fa0c
 	adds r1, #0xf8
 	str r0, [r1]
 	ldr r0, data_0204fc68 @ =0x020d14bc
-	bl func_02040060
+	bl Progress_GetField4C
 	add r1, sp, #0x10
 	bl func_02015f58
 	movs r0, #0x33
@@ -7031,7 +7031,7 @@ func_0204fa0c: @ 0x0204fa0c
 	adds r1, #0xfc
 	str r0, [r1]
 	ldr r0, data_0204fc68 @ =0x020d14bc
-	bl func_0204006c
+	bl Progress_GetField50
 	add r1, sp, #0x10
 	bl func_02015f58
 	movs r0, #0x42
@@ -7052,7 +7052,7 @@ func_0204fa0c: @ 0x0204fa0c
 	lsls r1, r1, #8
 	str r0, [r5, r1]
 	ldr r0, data_0204fc68 @ =0x020d14bc
-	bl func_02040078
+	bl Progress_GetField54
 	add r1, sp, #0x10
 	bl func_02015f58
 	movs r0, #0x51
@@ -7073,7 +7073,7 @@ func_0204fa0c: @ 0x0204fa0c
 	lsls r1, r1, #2
 	str r0, [r5, r1]
 	ldr r0, data_0204fc68 @ =0x020d14bc
-	bl func_020400f0
+	bl Progress_GetField66
 	add r1, sp, #0x18
 	adds r1, #2
 	bl WStr_FromInt
@@ -7096,7 +7096,7 @@ func_0204fa0c: @ 0x0204fa0c
 	lsls r1, r1, #2
 	str r0, [r5, r1]
 	ldr r0, data_0204fc68 @ =0x020d14bc
-	bl func_02040108
+	bl Progress_GetField68
 	add r1, sp, #0x18
 	adds r1, #2
 	bl WStr_FromInt
@@ -7119,7 +7119,7 @@ func_0204fa0c: @ 0x0204fa0c
 	lsls r1, r1, #2
 	str r0, [r5, r1]
 	ldr r0, data_0204fc68 @ =0x020d14bc
-	bl func_02040088
+	bl Progress_GetTopCounter6C
 	bl func_0203e4cc
 	movs r1, #0
 	bl Text_Get
@@ -7141,7 +7141,7 @@ func_0204fa0c: @ 0x0204fa0c
 	lsls r1, r1, #4
 	str r0, [r5, r1]
 	ldr r0, data_0204fc68 @ =0x020d14bc
-	bl func_020400bc
+	bl Progress_GetTopCounterA0
 	cmp r0, #0
 	bne .L0204fc2e
 	ldr r1, data_0204fc6c @ =0x02099fdc

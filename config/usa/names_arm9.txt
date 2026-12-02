@@ -1065,3 +1065,68 @@
 0x02025cc8 Obj0A7_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x0202c354 Obj143_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x02033104 Obj14A_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+# background screens (a BgScreen holds up to 4 BgLayer objects at +4)
+0x02004e9c BgScreen_Init          # (screen, BG table id, engine): BgScreen_Load + BgScreen_CreateLayers
+0x02004d9c BgScreen_Dtor
+0x02004ee4 BgScreen_DestroyLayers # deleting dtor (vfunc 0x3C) of each layer
+0x02004ebc BgScreen_Update        # (screen, x, y): stores the scroll, BgLayer_Update (vfunc 0x44) on each layer
+0x02004f2c BgScreen_WriteScroll   # vfunc 0x4C on each layer
+# intrusive doubly linked list {head +0, tail +4, s16 count +8}; nodes {+4 prev, +8 next}
+0x0201922c LinkedList_Append
+0x0201925c LinkedList_Remove
+0x02019204 LinkedList_AppendCounted  # LinkedList_Append + a second counter at +0x0C
+0x02019218 LinkedList_RemoveCounted
+# more progress-record accessors (callers pass 0x020D14BC); "A2" = Adventure 2 started, where most getters report everything done
+0x0203f994 Progress_AddField28    # clamped to 9999
+0x0203f9a8 Progress_SubField28    # clamped to 0
+0x0203f9b4 Progress_GetField28
+0x0203f9b8 Progress_SetField28
+0x0203f9bc Progress_SetFlags24    # byte +0x24 (ignored in Adventure once A2 has started)
+0x0203f9e0 Progress_HasFlags24
+0x0203fa88 Progress_HasFlags00
+0x0203fab0 Progress_GetField00    # 0x88888 once A2 has started
+0x0203fbb8 Progress_SetFlags25
+0x0203fbdc Progress_CountFlags25  # bit count of +0x25 (4 once A2 has started)
+0x0203fc04 Progress_HasFlags25
+0x0203fc30 Progress_SetField22
+0x0203fc6c Progress_SetFlags      # +0x04, the word Progress_HasFlags tests
+0x0203fcb8 Progress_SetFlags110   # u16 +0x110 in Adventure, +0x112 in Adventure 2
+0x0203fce4 Progress_HasFlags110
+0x0203ff94 Progress_SetBit2C      # (prog, bit, word index) in the words at +0x2C
+0x0203ffe4 Progress_HasBit2C
+0x02040000 Progress_SetBit38      # words at +0x38
+0x02040018 Progress_HasBit38
+0x02040034 Progress_AddField40
+0x0204003c Progress_GetField40
+0x02040040 Progress_AddField44
+0x02040048 Progress_GetField44
+0x0204004c Progress_AddField48
+0x02040054 Progress_GetField48
+0x02040058 Progress_AddField4C
+0x02040060 Progress_GetField4C
+0x02040064 Progress_AddField50
+0x0204006c Progress_GetField50
+0x02040070 Progress_AddField54
+0x02040078 Progress_GetField54
+0x0204007c Progress_AddCounter6C  # (prog, index, amount): 13 counters at +0x6C
+0x02040088 Progress_GetTopCounter6C  # index of the largest +0x6C counter
+0x020400b0 Progress_IncCounterA0  # (prog, index): 21 counters at +0xA0
+0x020400bc Progress_GetTopCounterA0
+0x020400e0 Progress_IncField66
+0x020400f0 Progress_GetField66
+0x020400f8 Progress_IncField68
+0x02040108 Progress_GetField68
+0x02040110 Progress_SetFlags58
+0x02040118 Progress_HasFlags58
+0x02040128 Progress_SetFlags5C
+0x02040130 Progress_HasFlags5C
+0x02040140 Progress_SetFlags60
+0x02040148 Progress_HasFlags60
+0x02040158 Progress_GetField26
+0x02040178 Progress_IncField26
+0x0204019c Progress_DecField26
+0x02040240 Progress_SetField10E   # (prog, mode, value): +0x10E in Adventure, +0x10F in Adventure 2
+0x02040260 Progress_GetField10E
+0x02040360 Progress_SetFlags20    # u16 +0x20
+0x02040380 Progress_HasFlags20
+0x020403a8 Progress_HubSceneMask  # hub scene 0x79..0x7C -> 1, 4, 8, 2

@@ -182,3 +182,18 @@
 0x02135fa8 DWCi_Auth_Free          # "FREE DWCauth"
 0x021360c0 DWCi_Auth_Alloc         # "ALLOC DWCauth"
 0x0213744c DWCi_NetCheck_SetStatus # stores the status under the net-check mutex
+# Nintendo Wi-Fi Connection settings utility (screens named after the layout file each one loads, char/<name>.nsc.l)
+0x0211c1f8 WFCUtil_LoadResources   # msg/usa.bmg, main cell/char/palette files
+0x0211c660 WFCUtil_ShowMainMenu    # jb2Menu
+0x0211ceb4 WFCUtil_ShowInfo        # jb5Info
+0x0211d2ac WFCUtil_ShowOptions     # jb5OptMenu
+0x0211e218 WFCUtil_ShowMove        # jb5Move
+0x0211f9d4 WFCUtil_ShowAccessPointList  # jb4ApList
+0x021201ac WFCUtil_ShowEdit        # xb4Edit (keyboard)
+0x02120a58 WFCUtil_ShowEditAddress # xb4EditAddr
+0x02121030 WFCUtil_ShowError       # jb4Error
+0x02122734 WFCUtil_ShowConnectionList  # jb3List
+0x021242f8 WFCUtil_ShowAccessPointMenu # jb2Ap
+0x02124830 WFCUtil_ShowConnectionMethod # jb3Way
+0x021257e4 WFCUtil_ShowUsbConnector    # jb4Usb
+0x02126b94 WFCUtil_InitSound       # sound/sound_data.sdat.l

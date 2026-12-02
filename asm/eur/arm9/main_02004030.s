@@ -1563,11 +1563,11 @@ func_02004d78: @ 0x02004d78
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02004d8c
-func_02004d8c: @ 0x02004d8c
+	thumb_func_start BgScreen_Dtor
+BgScreen_Dtor: @ 0x02004d8c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02004ed4
+	bl BgScreen_DestroyLayers
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1697,8 +1697,8 @@ data_02004e84: @ 0x02004e84
 data_02004e88: @ 0x02004e88
 	.word data_02094a6c
 
-	thumb_func_start func_02004e8c
-func_02004e8c: @ 0x02004e8c
+	thumb_func_start BgScreen_Init
+BgScreen_Init: @ 0x02004e8c
 	push {r3, r4, r5, lr}
 	sub sp, #0x68
 	adds r5, r0, #0
@@ -1714,8 +1714,8 @@ func_02004e8c: @ 0x02004e8c
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02004eac
-func_02004eac: @ 0x02004eac
+	thumb_func_start BgScreen_Update
+BgScreen_Update: @ 0x02004eac
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -1739,8 +1739,8 @@ func_02004eac: @ 0x02004eac
 	blt .L02004eba
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02004ed4
-func_02004ed4: @ 0x02004ed4
+	thumb_func_start BgScreen_DestroyLayers
+BgScreen_DestroyLayers: @ 0x02004ed4
 	push {r4, r5, r6, lr}
 	movs r4, #0
 	adds r5, r0, #0
@@ -1786,8 +1786,8 @@ func_02004ef8: @ 0x02004ef8
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02004f1c
-func_02004f1c: @ 0x02004f1c
+	thumb_func_start BgScreen_WriteScroll
+BgScreen_WriteScroll: @ 0x02004f1c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r4, #0
