@@ -32,8 +32,8 @@ TableRemove 0x02101cb4 thumb
 TableLookup 0x02101d1c thumb
 TableMapSafe 0x02101d80 thumb
 TableMapSafe2 0x02101dc4 thumb
-ov05_func_02101e10 0x02101e10 thumb
-ov05_func_02101e34 0x02101e34 thumb
+MD5Print 0x02101e10 thumb
+MD5Digest 0x02101e34 thumb
 current_time 0x02101e64 thumb
 ov05_func_02101ea4 0x02101ea4 thumb
 ov05_func_02101eac 0x02101eac thumb
@@ -69,9 +69,9 @@ ov05_func_02102330 0x02102330 thumb
 ov05_func_02102348 0x02102348 thumb
 ov05_func_02102354 0x02102354 thumb
 ov05_func_0210239c 0x0210239c thumb
-ov05_func_021023d4 0x021023d4 thumb
-ov05_func_021023e8 0x021023e8 thumb
-ov05_func_02102404 0x02102404 thumb
+Util_RandNext 0x021023d4 thumb
+Util_RandSeed 0x021023e8 thumb
+Util_RandInt 0x02102404 thumb
 ov05_func_0210241c 0x0210241c thumb
 B64Encode 0x0210247c thumb
 ov05_func_02102540 0x02102540 thumb
@@ -109,7 +109,7 @@ gpiDeleteBuddy 0x02103dc0 thumb
 gpiAppendCharToBuffer 0x02103ef0 thumb
 gpiAppendStringToBufferLen 0x02103f54 thumb
 gpiAppendStringToBuffer 0x0210400c thumb
-ov05_func_02104028 0x02104028 thumb
+gpiAppendIntToBuffer 0x02104028 thumb
 gpiSendData 0x0210404c thumb
 gpiSendOrBufferChar 0x021040e8 thumb
 gpiSendOrBufferStringLen 0x02104170 thumb
@@ -203,7 +203,7 @@ gpiProcessError 0x021098d4 thumb
 gpiValueForKey 0x02109968 thumb
 ov05_func_02109a20 0x02109a20 thumb
 gpiReadKeyAndValue 0x02109ab0 thumb
-ov05_func_02109be4 0x02109be4 thumb
+gpiSetError 0x02109be4 thumb
 ov05_func_02109c00 0x02109c00 thumb
 BucketNew 0x02109c10 thumb
 ov05_func_02109c78 0x02109c78 thumb

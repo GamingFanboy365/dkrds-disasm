@@ -2742,8 +2742,8 @@ data_020821cc: @ 0x020821cc
 data_020821d0: @ 0x020821d0
 	.word func_020820e0
 
-	thumb_func_start func_020821d4
-func_020821d4: @ 0x020821d4
+	thumb_func_start vsnprintf
+vsnprintf: @ 0x020821d4
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -2785,15 +2785,15 @@ func_02082210: @ 0x02082210
 	bics r4, r3
 	ldr r2, [sp, #0x10]
 	adds r3, r4, #4
-	bl func_020821d4
+	bl vsnprintf
 	pop {r4}
 	pop {r3}
 	add sp, #0x10
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0208222c
-func_0208222c: @ 0x0208222c
+	thumb_func_start sprintf
+sprintf: @ 0x0208222c
 	push {r0, r1, r2, r3}
 	push {r4, lr}
 	add r4, sp, #0xc
@@ -2803,7 +2803,7 @@ func_0208222c: @ 0x0208222c
 	ldr r2, [sp, #0xc]
 	mvns r1, r1
 	adds r3, r4, #4
-	bl func_020821d4
+	bl vsnprintf
 	pop {r4}
 	pop {r3}
 	add sp, #0x10

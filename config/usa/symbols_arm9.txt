@@ -4596,9 +4596,9 @@ func_0206a974 0x0206a974 thumb
 func_0206a99c 0x0206a99c thumb
 func_0206a9f0 0x0206a9f0 thumb
 func_0206aa28 0x0206aa28 thumb
-func_0206aa4c 0x0206aa4c thumb
-func_0206aa54 0x0206aa54 thumb
-func_0206aa5c 0x0206aa5c thumb
+MATH_MD5GetHash 0x0206aa4c thumb
+MATH_MD5Update 0x0206aa54 thumb
+MATH_MD5Init 0x0206aa5c thumb
 func_0206aa64 0x0206aa64 thumb
 func_0206aa74 0x0206aa74 thumb
 func_0206aa84 0x0206aa84 thumb
@@ -5708,9 +5708,9 @@ func_02081b00 0x02081b00 thumb
 func_020820e0 0x020820e0 thumb
 func_020820fc 0x020820fc thumb
 func_02082124 0x02082124 thumb
-func_020821d4 0x020821d4 thumb
+vsnprintf 0x020821d4 thumb
 func_02082210 0x02082210 thumb
-func_0208222c 0x0208222c thumb
+sprintf 0x0208222c thumb
 func_0208224c 0x0208224c thumb
 func_02082348 0x02082348 thumb
 func_02082370 0x02082370 thumb

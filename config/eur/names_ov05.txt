@@ -128,3 +128,11 @@
 0x0213a852 DWCi_NetCheck_Process
 0x0213b354 DWCi_NetCheck_Free
 0x0213b3f0 DWCi_NetCheck_Alloc
+# propagated from usa ov05 by fingerprint
+0x02105190 MD5Print
+0x021051b4 MD5Digest
+0x02105754 Util_RandNext
+0x02105768 Util_RandSeed
+0x02105784 Util_RandInt
+0x021073a8 gpiAppendIntToBuffer
+0x0210cf64 gpiSetError

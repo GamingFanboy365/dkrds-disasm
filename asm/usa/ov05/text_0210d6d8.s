@@ -542,7 +542,7 @@ QR2_ResolveMasterServer: @ 0x0210d9c8
 	ldr r1, ov05_data_0210db28 @ =0x02141128
 	add r0, sp, #0
 	adds r2, r7, #0
-	bl func_0208222c
+	bl sprintf
 .Lov05_0210daf0:
 	cmp r4, #0
 	beq .Lov05_0210daf8
@@ -924,7 +924,7 @@ ov05_func_0210dd8c: @ 0x0210dd8c
 	adds r4, r0, #0
 	ldr r1, ov05_data_0210dda8 @ =0x02141180
 	add r0, sp, #0
-	bl func_0208222c
+	bl sprintf
 	adds r0, r4, #0
 	add r1, sp, #0
 	bl ov05_func_0210ddac
@@ -1862,7 +1862,7 @@ ov05_func_0210e398: @ 0x0210e398
 	ldr r2, [sp, #0x10]
 	add r0, sp, #0x11c
 	adds r3, r4, #0
-	bl func_0208222c
+	bl sprintf
 	adds r0, r5, #0
 	add r1, sp, #0x11c
 	bl ov05_func_0210ddac
@@ -2481,7 +2481,7 @@ QR2_BuildHeartbeat: @ 0x0210e8c4
 	ldr r1, ov05_data_0210ea38 @ =0x021411c8
 	adds r0, r7, #0
 	adds r2, r4, #0
-	bl func_0208222c
+	bl sprintf
 	add r0, sp, #0x28
 	adds r1, r7, #0
 	bl ov05_func_0210ddac
@@ -3830,7 +3830,7 @@ ov05_func_0210f294: @ 0x0210f294
 	adds r5, r0, #0
 	ldr r1, ov05_data_0210f2b4 @ =0x021417a0
 	add r0, sp, #0
-	bl func_0208222c
+	bl sprintf
 	adds r0, r5, #0
 	adds r1, r4, #0
 	add r2, sp, #0
@@ -4239,7 +4239,7 @@ ov05_func_0210f490: @ 0x0210f490
 	ldr r3, [sp, #8]
 	adds r0, #2
 	adds r2, r4, #0
-	bl func_0208222c
+	bl sprintf
 	add r1, sp, #0x18
 	ldr r0, [sp]
 	adds r1, #2
@@ -4807,7 +4807,7 @@ ov05_func_0210f900: @ 0x0210f900
 	ldr r1, ov05_data_0210f9ac @ =0x021417cc
 	ldr r2, [sp, #8]
 	adds r0, r0, r4
-	bl func_0208222c
+	bl sprintf
 	adds r4, r4, r0
 	ldrb r1, [r7, r6]
 	adds r0, r5, #0
@@ -5819,7 +5819,7 @@ SB_ResolveMasterServer: @ 0x021100a0
 	adds r2, r4, #0
 	ldr r1, ov05_data_02110168 @ =0x021418a0
 	adds r2, #0xc
-	bl func_0208222c
+	bl sprintf
 .Lov05_021100ca:
 	movs r1, #2
 	add r0, sp, #0

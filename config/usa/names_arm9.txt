@@ -996,3 +996,8 @@
 0x02006028 ScrollBg_Setup         # vfunc 0x40: BgLayer_Setup + attribute-byte table after the 32-byte tile numbers
 0x02006040 ScrollBg_UploadTiles   # vfunc 0x30: reserves a 0x339-tile window instead of the whole set
 0x020064bc ScrollBg_FillColumn    # the column counterpart of ScrollBg_FillRow
+0x0208222c sprintf                # variadic; vsnprintf with no size limit ("%d", "%02x" ... callers)
+0x020821d4 vsnprintf              # (buf, size, fmt, va_list)
+0x0206aa5c MATH_MD5Init
+0x0206aa54 MATH_MD5Update
+0x0206aa4c MATH_MD5GetHash

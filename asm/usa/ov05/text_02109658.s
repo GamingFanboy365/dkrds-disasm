@@ -151,7 +151,7 @@ ov05_func_02109740: @ 0x02109740
 	add r0, sp, #0
 	movs r2, #1
 	adds r3, r7, #0
-	bl func_0208222c
+	bl sprintf
 	adds r0, r4, #0
 	adds r1, r5, #0
 	add r2, sp, #0
@@ -237,7 +237,7 @@ ov05_func_021097e8: @ 0x021097e8
 	ldr r2, ov05_data_02109878 @ =0x021409a0
 	adds r0, r5, #0
 	movs r1, #1
-	bl ov05_func_02109be4
+	bl gpiSetError
 	adds r0, r5, #0
 	movs r1, #3
 	movs r2, #1
@@ -535,7 +535,7 @@ ov05_func_02109a20: @ 0x02109a20
 	ldr r2, ov05_data_02109aa4 @ =0x02140aa4
 	adds r0, r5, #0
 	movs r1, #5
-	bl ov05_func_02109be4
+	bl gpiSetError
 	adds r0, r5, #0
 	movs r1, #3
 	movs r2, #1
@@ -625,7 +625,7 @@ gpiReadKeyAndValue: @ 0x02109ab0
 	ldr r2, ov05_data_02109bdc @ =0x02140b1c
 	adds r0, r7, #0
 	movs r1, #1
-	bl ov05_func_02109be4
+	bl gpiSetError
 	adds r0, r7, #0
 	movs r1, #3
 	movs r2, #1
@@ -649,7 +649,7 @@ gpiReadKeyAndValue: @ 0x02109ab0
 	ldr r2, ov05_data_02109bdc @ =0x02140b1c
 	adds r0, r7, #0
 	movs r1, #1
-	bl ov05_func_02109be4
+	bl gpiSetError
 	adds r0, r7, #0
 	movs r1, #3
 	movs r2, #1
@@ -662,7 +662,7 @@ gpiReadKeyAndValue: @ 0x02109ab0
 	ldr r2, ov05_data_02109bdc @ =0x02140b1c
 	adds r0, r7, #0
 	movs r1, #1
-	bl ov05_func_02109be4
+	bl gpiSetError
 	adds r0, r7, #0
 	movs r1, #3
 	movs r2, #1
@@ -689,7 +689,7 @@ gpiReadKeyAndValue: @ 0x02109ab0
 	ldr r2, ov05_data_02109bdc @ =0x02140b1c
 	adds r0, r7, #0
 	movs r1, #1
-	bl ov05_func_02109be4
+	bl gpiSetError
 	adds r0, r7, #0
 	movs r1, #3
 	movs r2, #1
@@ -741,8 +741,8 @@ ov05_data_02109bdc: @ 0x02109bdc
 ov05_data_02109be0: @ 0x02109be0
 	.word 0x000001ff
 
-	thumb_func_start ov05_func_02109be4
-ov05_func_02109be4: @ 0x02109be4
+	thumb_func_start gpiSetError
+gpiSetError: @ 0x02109be4
 	push {r3, r4, r5, lr}
 	ldr r4, [r0]
 	adds r5, r1, #0
@@ -2302,7 +2302,7 @@ ov05_func_0210a784: @ 0x0210a784
 	ldr r1, ov05_data_0210a7b8 @ =0x02140c64
 	add r0, sp, #4
 	adds r2, r4, #0
-	bl func_0208222c
+	bl sprintf
 	ldr r0, [sp, #0x58]
 	add r1, sp, #4
 	str r0, [sp]
@@ -2332,7 +2332,7 @@ ov05_func_0210a7bc: @ 0x0210a7bc
 	ldr r1, ov05_data_0210a7f8 @ =0x02140c64
 	add r0, sp, #0x10
 	adds r2, r4, #0
-	bl func_0208222c
+	bl sprintf
 	ldr r0, [sp, #0x64]
 	ldr r3, [sp, #8]
 	str r0, [sp, #4]
@@ -2362,7 +2362,7 @@ ov05_func_0210a7fc: @ 0x0210a7fc
 	ldr r1, ov05_data_0210a830 @ =0x02140c64
 	add r0, sp, #4
 	adds r2, r4, #0
-	bl func_0208222c
+	bl sprintf
 	ldr r0, [sp, #0x58]
 	add r1, sp, #4
 	str r0, [sp]
@@ -2390,7 +2390,7 @@ ov05_func_0210a834: @ 0x0210a834
 	ldr r1, ov05_data_0210a868 @ =0x02140c6c
 	add r0, sp, #4
 	adds r2, r4, #0
-	bl func_0208222c
+	bl sprintf
 	ldr r0, [sp, #0x58]
 	add r1, sp, #4
 	str r0, [sp]
@@ -2420,7 +2420,7 @@ ov05_func_0210a86c: @ 0x0210a86c
 	ldr r1, ov05_data_0210a8a8 @ =0x02140c6c
 	add r0, sp, #0x10
 	adds r2, r4, #0
-	bl func_0208222c
+	bl sprintf
 	ldr r0, [sp, #0x64]
 	ldr r3, [sp, #8]
 	str r0, [sp, #4]
@@ -2450,7 +2450,7 @@ ov05_func_0210a8ac: @ 0x0210a8ac
 	ldr r1, ov05_data_0210a8e0 @ =0x02140c6c
 	add r0, sp, #4
 	adds r2, r4, #0
-	bl func_0208222c
+	bl sprintf
 	ldr r0, [sp, #0x58]
 	add r1, sp, #4
 	str r0, [sp]
@@ -7680,14 +7680,14 @@ ov05_func_0210ceb0: @ 0x0210ceb0
 	ldr r1, ov05_data_0210cf18 @ =0x02140f88
 	adds r0, r4, #0
 	adds r3, r5, #0
-	bl func_0208222c
+	bl sprintf
 	b .Lov05_0210cf0a
 .Lov05_0210cee6:
 	bl func_02060b9c
 	adds r2, r0, #0
 	ldr r1, ov05_data_0210cf1c @ =0x02140f90
 	adds r0, r4, #0
-	bl func_0208222c
+	bl sprintf
 	b .Lov05_0210cf0a
 .Lov05_0210cef6:
 	cmp r5, #0
@@ -7695,7 +7695,7 @@ ov05_func_0210ceb0: @ 0x0210ceb0
 	ldr r1, ov05_data_0210cf20 @ =0x02140f94
 	adds r0, r4, #0
 	adds r2, r5, #0
-	bl func_0208222c
+	bl sprintf
 	b .Lov05_0210cf0a
 .Lov05_0210cf06:
 	movs r0, #0

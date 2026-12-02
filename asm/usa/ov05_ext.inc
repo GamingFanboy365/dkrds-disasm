@@ -81,9 +81,9 @@
 	.thumb_set func_0206a7c8, 0x0206a7c9
 	.thumb_set func_0206a81c, 0x0206a81d
 	.thumb_set func_0206a9f0, 0x0206a9f1
-	.thumb_set func_0206aa4c, 0x0206aa4d
-	.thumb_set func_0206aa54, 0x0206aa55
-	.thumb_set func_0206aa5c, 0x0206aa5d
+	.thumb_set MATH_MD5GetHash, 0x0206aa4d
+	.thumb_set MATH_MD5Update, 0x0206aa55
+	.thumb_set MATH_MD5Init, 0x0206aa5d
 	.thumb_set func_0206ac88, 0x0206ac89
 	.thumb_set func_0206acb8, 0x0206acb9
 	.thumb_set func_0206ace4, 0x0206ace5
@@ -314,7 +314,7 @@
 	.thumb_set memset, 0x020809d5
 	.thumb_set memcmp, 0x02080a19
 	.thumb_set func_02082210, 0x02082211
-	.thumb_set func_0208222c, 0x0208222d
+	.thumb_set sprintf, 0x0208222d
 	.thumb_set func_0208224c, 0x0208224d
 	.thumb_set func_02082348, 0x02082349
 	.thumb_set func_02082370, 0x02082371

@@ -3125,22 +3125,22 @@ func_0206aa28: @ 0x0206aa28
 	pop {r4}
 	bx lr
 
-	thumb_func_start func_0206aa4c
-func_0206aa4c: @ 0x0206aa4c
+	thumb_func_start MATH_MD5GetHash
+MATH_MD5GetHash: @ 0x0206aa4c
 	ldr r3, data_0206aa50 @ =0x02077851
 	bx r3
 data_0206aa50: @ 0x0206aa50
 	.word func_02077850
 
-	thumb_func_start func_0206aa54
-func_0206aa54: @ 0x0206aa54
+	thumb_func_start MATH_MD5Update
+MATH_MD5Update: @ 0x0206aa54
 	ldr r3, data_0206aa58 @ =0x020778d1
 	bx r3
 data_0206aa58: @ 0x0206aa58
 	.word func_020778d0
 
-	thumb_func_start func_0206aa5c
-func_0206aa5c: @ 0x0206aa5c
+	thumb_func_start MATH_MD5Init
+MATH_MD5Init: @ 0x0206aa5c
 	ldr r3, data_0206aa60 @ =0x02077969
 	bx r3
 data_0206aa60: @ 0x0206aa60

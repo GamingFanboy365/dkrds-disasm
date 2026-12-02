@@ -128,3 +128,10 @@
 0x02137fd4 DWCi_NetCheck_Free      # FREE DWChttp / DWCnetcheck bodies
 0x02138070 DWCi_NetCheck_Alloc     # ALLOC DWCnetcheck / DWChttp
 0x0212a22c DWCi_Util_MountRom      # "rom:/dwc/utility.bin"
+0x02104028 gpiAppendIntToBuffer    # sprintf "%d" + gpiAppendStringToBuffer
+0x02109be4 gpiSetError             # copies the error string (256 bytes), stores the code at +0x418
+0x02101e10 MD5Print                # 16 bytes -> 32 hex digits ("%02x")
+0x02101e34 MD5Digest               # MATH_MD5Init/Update/GetHash + MD5Print
+0x021023e8 Util_RandSeed
+0x021023d4 Util_RandNext           # the generator behind Util_RandInt
+0x02102404 Util_RandInt            # (low, high)
