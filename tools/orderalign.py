@@ -245,6 +245,8 @@ def our_module(ver, modname):
                 if len(v) >= 2:
                     strs[p[1].rstrip(":")].add(v)
     calls = collections.defaultdict(list)
+    ptrs = collections.defaultdict(list)    # function addresses loaded as literals
+    byaddr = {a: n for a, n in syms}
     for f in sorted(glob.glob(f"asm/{ver}/{modname}/*.s")):
         cur = None
         for ln in open(f):
@@ -255,11 +257,36 @@ def our_module(ver, modname):
             m = re.match(r"\s+(bl|blx)\s+(\w+)$", ln)
             if m and cur and not re.match(r"^r\d+$|^lr$", m.group(2)):
                 calls[cur].append(m.group(2))
+                continue
+            m = re.search(r"\bldr r\d+, \S+ @ =0x([0-9a-f]{8})$", ln)
+            if m and cur:
+                v = int(m.group(1), 16)
+                n = byaddr.get(v) or (byaddr.get(v - 1) if v & 1 else None)
+                if n:
+                    ptrs[cur].append(n)
+    # the reference lists pointer relocations of the literal pool after the
+    # calls of the code, so do the same
+    for k, v in ptrs.items():
+        calls[k] = calls[k] + v
     res = []
     for i, (a, n) in enumerate(syms):
         size = (syms[i + 1][0] - a) if i + 1 < len(syms) else 0
         res.append((a, n, size, calls.get(n, []), frozenset(strs.get(n, ()))))
     return res
+
+
+def similar_calls(oc, rc):
+    """Call lists of different length (inlining) whose named calls agree:
+    a common subsequence of at least 2, covering 60% of our named calls,
+    and no named call of ours missing from the reference."""
+    named = [c for c in oc if not UNNAMED.match(c)]
+    if len(named) < 2 or any(c not in rc for c in named):
+        return False
+    m = [[0] * (len(rc) + 1) for _ in range(len(named) + 1)]
+    for i in range(len(named) - 1, -1, -1):
+        for j in range(len(rc) - 1, -1, -1):
+            m[i][j] = m[i + 1][j + 1] + 1 if named[i] == rc[j] else max(m[i + 1][j], m[i][j + 1])
+    return m[0][0] >= 2 and m[0][0] >= 0.6 * len(named)
 
 
 def shape(calls):
@@ -317,6 +344,7 @@ def main():
             known |= {ln.split()[0] for ln in open(f) if ln.strip() and not UNNAMED.match(ln.split()[0])}
         refs = [(o, k, n, sz, [c for c in ca if c in known] if o.endswith(".c") else ca, st)
                 for o, k, n, sz, ca, st in refs]
+    rawdup = {n for n, c in collections.Counter(r[2] for r in refs).items() if c > 1}
     refnames = collections.Counter(r[2] for r in refs)
     # the same static name in several objects (char_from_long in md5.o and
     # sha1.o): prefix it with the object name
@@ -439,6 +467,8 @@ def main():
                     if rr is None or not 0 <= j < len(ours) or j in match or id(rr) in used:
                         break
                     sc = score(ours[j], rr)
+                    if sc == 1 and similar_calls(ours[j][3], rr[4]):
+                        sc = 2
                     if sc is None or sc < 2 or (not ours[j][3] and not close(ours[j], rr, ratio.get(r[0]))):
                         break
                     match[j] = rr
@@ -449,6 +479,7 @@ def main():
         refbyname_all = {r[2]: r for r in refs if refnames[r[2]] == 1}
         votes = collections.defaultdict(set)
         weak = set()   # targets of the set / first-call rules
+        strict = set()  # targets of an exact call-list vote
         for i, r in match.items():
             oc, rc = ours[i][3], r[4]
             if len(oc) != len(rc) or not oc:
@@ -458,6 +489,7 @@ def main():
             for a, b in zip(oc, rc):
                 if UNNAMED.match(a) and b in refbyname_all and a in pos:
                     votes[pos[a]].add(b)
+                    strict.add(pos[a])
         # internal callees as sets: when a pair has exactly one callee left
         # unexplained on each side, those are the same function
         for i, r in list(match.items()):
@@ -493,7 +525,7 @@ def main():
             if not UNNAMED.match(ours[i][1]):
                 continue
             lo, hi = span.get(r[0], (None, None))
-            if i in weak and (lo is None or not lo - 0x400 <= ours[i][0] <= hi + 0x400):
+            if i in weak and i not in strict and (lo is None or not lo - 0x400 <= ours[i][0] <= hi + 0x400):
                 continue
             if i in match:
                 # a caller's calls outrank a pairing by position alone
@@ -517,7 +549,7 @@ def main():
         if len(oc) != len(rc) or any(not UNNAMED.match(a) and a != b for a, b in zip(oc, rc)):
             continue
         for a, b in zip(oc, rc):
-            if UNNAMED.match(a) and b not in refnames and not PLACEHOLDER.search(b):
+            if UNNAMED.match(a) and b not in refnames and b not in rawdup and not PLACEHOLDER.search(b):
                 ext[a].add(b)
     allnames = set()
     for f in glob.glob(f"config/{ver}/symbols_*.txt"):

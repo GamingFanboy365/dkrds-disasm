@@ -2068,3 +2068,40 @@
 0x0206a8c0 WCMi_CpsifRecvCallback
 0x0206a8e8 WCMi_InitCpsif  # OS_InitMutex
 0x02069458 WcmWmReset  # WM_Reset
+# called at the same place as in the reference objects (tools/orderalign.py)
+0x0206c700 NNS_SndInit
+0x0206d0a4 NNS_SndHandleInit
+0x0206d698 NNS_SndArcInitOnMemory
+0x0206e490 NNS_SndArcPlayerSetup
+0x02076828 FS_InitArchive
+0x0207686c FS_RegisterArchiveName
+0x02076920 FS_LoadArchive
+0x020769d8 FS_LoadArchiveTables
+0x02076bac FS_SetArchiveProc
+0x0207a3f4 CARDi_ReadRom
+# aligned with reference objects of another build (tools/orderalign.py)
+0x02060614 SOCL_CalmDown  # socl_cleanup.c
+0x02060670 SOCL_CloseAll  # socl_cleanup.c
+0x020606ec SOCL_Cleanup  # socl_cleanup.c
+0x02069930 WCM_TerminateAsync  # system.c
+0x02069abc WCM_DisconnectAsync  # system.c
+0x02070508 GX_ResetBankForClearImage  # gx_vramcnt.c
+0x02070518 GX_ResetBankForARM7  # gx_vramcnt.c
+0x02078e78 PM_SetAmpGain  # pm.c
+0x02079228 PM_AppendPreSleepCallback  # pm.c
+0x02079238 PM_PrependPreSleepCallback  # pm.c
+0x02079248 PM_AppendPostSleepCallback  # pm.c
+0x02079730 RTCi_WriteRawTimeAsync  # internal.c
+0x0207973c RtcSendPxiCommand  # internal.c
+0x02079a48 CARDi_WaitAsync  # card_common.c
+0x0207aabc WmReceiveFifo  # wm_system.c
+0x0207ad48 WmClearFifoRecvFlag  # wm_system.c
+0x0207ad60 WMi_GetStatusAddress  # wm_system.c
+0x0207ad7c WM_GetAID  # wm_system.c
+0x0207ada0 WM_GetConnectedAIDs  # wm_system.c
+0x0207adc8 WMi_GetMPReadyAIDs  # wm_system.c
+0x0207bff4 WmDataSharingSetDataCallback  # wm_ds.c
+0x0207c084 WmDataSharingGetNextIndex  # wm_ds.c
+0x0207c140 WmDataSharingGetPrevIndex  # wm_ds.c
+0x0207c1e4 WmDataSharingReceiveData  # wm_ds.c
+0x0207fcf4 CTRDGi_SendtoPxi  # ctrdg.c

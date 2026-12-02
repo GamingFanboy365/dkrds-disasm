@@ -663,3 +663,8 @@
 0x037fd708 OS_IsTickAvailable  # os_tick.c
 0x037fd724 OS_GetTick  # os_tick.c
 0x037fe708 WLLIB_DmaClear32  # WlNic.c
+# aligned with reference objects of another build (tools/orderalign.py)
+0x037fcbb4 OS_JamMessage  # os_message.c
+0x037fd2f8 OS_InitAlloc  # os_alloc.c
+0x037fd3a0 OS_SetCurrentHeap  # os_alloc.c
+0x037fd448 OS_FreeAllToHeap  # os_alloc.c

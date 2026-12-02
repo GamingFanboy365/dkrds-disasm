@@ -663,3 +663,8 @@
 0x037fd708 OS_IsTickAvailable
 0x037fd724 OS_GetTick
 0x037fe708 WLLIB_DmaClear32
+# propagated from usa arm7 by fingerprint
+0x037fcbb4 OS_JamMessage
+0x037fd2f8 OS_InitAlloc
+0x037fd3a0 OS_SetCurrentHeap
+0x037fd448 OS_FreeAllToHeap

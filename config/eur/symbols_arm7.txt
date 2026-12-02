@@ -708,7 +708,7 @@ OSi_GetUnusedThreadId 0x037fcad0 arm
 OS_InitContext 0x037fcae8 arm
 OS_SaveContext 0x037fcb54 arm
 OS_LoadContext 0x037fcb88 arm
-arm7_func_037fcbb4 0x037fcbb4 arm
+OS_JamMessage 0x037fcbb4 arm
 OS_ReceiveMessage 0x037fcc2c arm
 OS_SendMessage 0x037fcccc arm
 OS_InitMessageQueue 0x037fcd60 arm
@@ -729,9 +729,9 @@ OS_GetArenaLo 0x037fd07c arm
 OS_GetArenaHi 0x037fd090 arm
 arm7_func_037fd0a4 0x037fd0a4 arm
 arm7_func_037fd148 0x037fd148 arm
-arm7_func_037fd2f8 0x037fd2f8 arm
-arm7_func_037fd3a0 0x037fd3a0 arm
-arm7_func_037fd448 0x037fd448 arm
+OS_InitAlloc 0x037fd2f8 arm
+OS_SetCurrentHeap 0x037fd3a0 arm
+OS_FreeAllToHeap 0x037fd448 arm
 OS_FreeToHeap 0x037fd484 arm
 OS_AllocFromHeap 0x037fd4f8 arm
 arm7_func_037fd610 0x037fd610 arm
