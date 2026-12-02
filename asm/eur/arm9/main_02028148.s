@@ -1510,7 +1510,7 @@ func_02028c04: @ 0x02028c04
 	bne .L02028d24
 	bl Net_GetLocalPlayerIdUnchecked
 	adds r6, r0, #0
-	bl func_02009418
+	bl Net_GetConnectedMask
 	cmp r6, r0
 	bne .L02028cd0
 	adds r0, r5, #0
@@ -1567,7 +1567,7 @@ func_02028c04: @ 0x02028c04
 	adds r3, r1, #0
 	blx Bits_WriteAt
 	str r5, [sp, #0xc]
-	bl func_02009418
+	bl Net_GetConnectedMask
 	adds r4, r0, #0
 	movs r3, #1
 	ldr r0, data_02028d34 @ =0x027e0bc0
@@ -1612,7 +1612,7 @@ func_02028d3c: @ 0x02028d3c
 	movs r6, #0
 	bl Net_GetLocalPlayerIdUnchecked
 	adds r7, r0, #0
-	bl func_02009418
+	bl Net_GetConnectedMask
 	cmp r7, r0
 	bne .L02028d88
 	ldr r1, [r5, #0x18]
@@ -1653,7 +1653,7 @@ func_02028d3c: @ 0x02028d3c
 	bl func_02028b98
 	bl Net_GetLocalPlayerIdUnchecked
 	adds r6, r0, #0
-	bl func_02009418
+	bl Net_GetConnectedMask
 	cmp r6, r0
 	bne .L02028e04
 	movs r1, #0

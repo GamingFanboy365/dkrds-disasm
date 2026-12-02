@@ -3960,7 +3960,7 @@ func_02052414: @ 0x02052414
 	ldr r0, [r0]
 	add r1, sp, #0
 	movs r2, #3
-	bl func_0200d2ec
+	bl LinkManager_Send
 .L020524c2:
 	adds r0, r5, #0
 	adds r0, #0x55
@@ -6975,87 +6975,87 @@ func_02053b94: @ 0x02053b94
 	beq .L02053c72
 	ldr r2, data_02053c88 @ =0x020548c9
 	movs r1, #0x10
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, data_02053c84 @ =0x027e0bbc
 	ldr r2, data_02053c8c @ =0x020548d5
 	ldr r0, [r0]
 	movs r1, #0x11
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, data_02053c84 @ =0x027e0bbc
 	ldr r2, data_02053c90 @ =0x020548f1
 	ldr r0, [r0]
 	movs r1, #0x12
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, data_02053c84 @ =0x027e0bbc
 	ldr r2, data_02053c94 @ =0x0205490d
 	ldr r0, [r0]
 	movs r1, #0x13
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, data_02053c84 @ =0x027e0bbc
 	ldr r2, data_02053c98 @ =0x02054929
 	ldr r0, [r0]
 	movs r1, #0x14
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, data_02053c84 @ =0x027e0bbc
 	ldr r2, data_02053c9c @ =0x02054945
 	ldr r0, [r0]
 	movs r1, #0x15
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, data_02053c84 @ =0x027e0bbc
 	ldr r2, data_02053ca0 @ =0x0205497d
 	ldr r0, [r0]
 	movs r1, #9
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, data_02053c84 @ =0x027e0bbc
 	ldr r2, data_02053ca0 @ =0x0205497d
 	ldr r0, [r0]
 	movs r1, #0xa
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, data_02053c84 @ =0x027e0bbc
 	ldr r2, data_02053ca0 @ =0x0205497d
 	ldr r0, [r0]
 	movs r1, #0xb
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, data_02053c84 @ =0x027e0bbc
 	ldr r2, data_02053ca0 @ =0x0205497d
 	ldr r0, [r0]
 	movs r1, #0xc
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, data_02053c84 @ =0x027e0bbc
 	ldr r2, data_02053ca4 @ =0x02054999
 	ldr r0, [r0]
 	movs r1, #0x17
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, data_02053c84 @ =0x027e0bbc
 	ldr r2, data_02053ca8 @ =0x020549b5
 	ldr r0, [r0]
 	movs r1, #0x18
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, data_02053c84 @ =0x027e0bbc
 	ldr r2, data_02053cac @ =0x02054a69
 	ldr r0, [r0]
 	movs r1, #0x24
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, data_02053c84 @ =0x027e0bbc
 	ldr r2, data_02053cb0 @ =0x02054a75
 	ldr r0, [r0]
 	movs r1, #0x2d
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, data_02053c84 @ =0x027e0bbc
 	ldr r2, data_02053cb4 @ =0x02054a81
 	ldr r0, [r0]
 	movs r1, #0x25
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, data_02053c84 @ =0x027e0bbc
 	ldr r2, data_02053cb8 @ =0x02054961
 	ldr r0, [r0]
 	movs r1, #0x2b
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, data_02053c84 @ =0x027e0bbc
 	ldr r2, data_02053cbc @ =0x02054ab1
 	ldr r0, [r0]
 	movs r1, #0x2c
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	movs r0, #1
 	bl func_0200be74
 .L02053c72:
@@ -7107,103 +7107,103 @@ func_02053cc0: @ 0x02053cc0
 	ldr r0, [r0]
 	movs r1, #0x10
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, data_02053de4 @ =0x027e0bbc
 	ldr r2, data_02053dec @ =0x020548d5
 	ldr r0, [r0]
 	movs r1, #0x11
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, data_02053de4 @ =0x027e0bbc
 	ldr r2, data_02053df0 @ =0x020548f1
 	ldr r0, [r0]
 	movs r1, #0x12
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, data_02053de4 @ =0x027e0bbc
 	ldr r2, data_02053df4 @ =0x0205490d
 	ldr r0, [r0]
 	movs r1, #0x13
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, data_02053de4 @ =0x027e0bbc
 	ldr r2, data_02053df8 @ =0x02054929
 	ldr r0, [r0]
 	movs r1, #0x14
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, data_02053de4 @ =0x027e0bbc
 	ldr r2, data_02053dfc @ =0x02054945
 	ldr r0, [r0]
 	movs r1, #0x15
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, data_02053de4 @ =0x027e0bbc
 	ldr r2, data_02053e00 @ =0x0205497d
 	ldr r0, [r0]
 	movs r1, #9
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, data_02053de4 @ =0x027e0bbc
 	ldr r2, data_02053e00 @ =0x0205497d
 	ldr r0, [r0]
 	movs r1, #0xa
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, data_02053de4 @ =0x027e0bbc
 	ldr r2, data_02053e00 @ =0x0205497d
 	ldr r0, [r0]
 	movs r1, #0xb
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, data_02053de4 @ =0x027e0bbc
 	ldr r2, data_02053e00 @ =0x0205497d
 	ldr r0, [r0]
 	movs r1, #0xc
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, data_02053de4 @ =0x027e0bbc
 	ldr r2, data_02053e04 @ =0x02054999
 	ldr r0, [r0]
 	movs r1, #0x17
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, data_02053de4 @ =0x027e0bbc
 	ldr r2, data_02053e08 @ =0x020549b5
 	ldr r0, [r0]
 	movs r1, #0x18
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, data_02053de4 @ =0x027e0bbc
 	ldr r2, data_02053e0c @ =0x02054a69
 	ldr r0, [r0]
 	movs r1, #0x24
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, data_02053de4 @ =0x027e0bbc
 	ldr r2, data_02053e10 @ =0x02054a75
 	ldr r0, [r0]
 	movs r1, #0x2d
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, data_02053de4 @ =0x027e0bbc
 	ldr r2, data_02053e14 @ =0x02054a81
 	ldr r0, [r0]
 	movs r1, #0x25
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, data_02053de4 @ =0x027e0bbc
 	ldr r2, data_02053e18 @ =0x02054961
 	ldr r0, [r0]
 	movs r1, #0x2b
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, data_02053de4 @ =0x027e0bbc
 	ldr r2, data_02053e1c @ =0x02054ab1
 	ldr r0, [r0]
 	movs r1, #0x2c
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, [r4, #8]
 	cmp r0, #0
 	beq .L02053dc2
@@ -7716,7 +7716,7 @@ data_0205417c: @ 0x0205417c
 	ldr r0, [r0]
 	add r1, sp, #0x24
 	movs r2, #0xf
-	bl func_0200d2ec
+	bl LinkManager_Send
 	b .L0205422e
 .L0205418c:
 	ldr r0, data_02054250 @ =0x027e0bcc
@@ -8383,7 +8383,7 @@ func_020545b8: @ 0x020545b8
 	bl func_020093a8
 	cmp r0, #0
 	beq .L020546c2
-	bl func_02009484
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	bne .L020546c2
 	ldr r0, data_02054858 @ =0x020d0c40

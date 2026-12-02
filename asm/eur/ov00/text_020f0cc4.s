@@ -943,7 +943,7 @@ ov00_func_020f1380: @ 0x020f1380
 	movs r0, #0xfa
 	str r0, [sp, #0x1c]
 .Lov00_020f13e6:
-	bl func_02009474
+	bl Net_GetPlayerCount
 	ldr r0, [sp, #0xc]
 	movs r4, #0
 	str r0, [sp, #0x14]
@@ -1643,37 +1643,37 @@ ov00_func_020f18b4: @ 0x020f18b4
 	beq .Lov00_020f19aa
 	ldr r2, ov00_data_020f1a40 @ =0x020f1d89
 	movs r1, #0x1d
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020f1a3c @ =0x027e0bc0
 	ldr r2, ov00_data_020f1a44 @ =0x020f1e49
 	ldr r0, [r0]
 	movs r1, #0x1e
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020f1a3c @ =0x027e0bc0
 	ldr r2, ov00_data_020f1a48 @ =0x020f1ead
 	ldr r0, [r0]
 	movs r1, #0x1f
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020f1a3c @ =0x027e0bc0
 	ldr r2, ov00_data_020f1a4c @ =0x020f1f85
 	ldr r0, [r0]
 	movs r1, #0x1b
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020f1a3c @ =0x027e0bc0
 	ldr r2, ov00_data_020f1a50 @ =0x020f1fd5
 	ldr r0, [r0]
 	movs r1, #0x1c
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020f1a3c @ =0x027e0bc0
 	ldr r2, ov00_data_020f1a54 @ =0x020f1fe1
 	ldr r0, [r0]
 	movs r1, #0x1a
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020f1a3c @ =0x027e0bc0
 	ldr r2, ov00_data_020f1a58 @ =0x020f1ffd
 	ldr r0, [r0]
 	movs r1, #7
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 .Lov00_020f19aa:
 	bl func_02017e74
 	movs r0, #0x7a
@@ -1832,37 +1832,37 @@ ov00_func_020f1a68: @ 0x020f1a68
 	beq .Lov00_020f1b5e
 	ldr r2, ov00_data_020f1bf8 @ =0x020f1d89
 	movs r1, #0x1d
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020f1bf4 @ =0x027e0bc0
 	ldr r2, ov00_data_020f1bfc @ =0x020f1e49
 	ldr r0, [r0]
 	movs r1, #0x1e
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020f1bf4 @ =0x027e0bc0
 	ldr r2, ov00_data_020f1c00 @ =0x020f1ead
 	ldr r0, [r0]
 	movs r1, #0x1f
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020f1bf4 @ =0x027e0bc0
 	ldr r2, ov00_data_020f1c04 @ =0x020f1f85
 	ldr r0, [r0]
 	movs r1, #0x1b
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020f1bf4 @ =0x027e0bc0
 	ldr r2, ov00_data_020f1c08 @ =0x020f1fd5
 	ldr r0, [r0]
 	movs r1, #0x1c
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020f1bf4 @ =0x027e0bc0
 	ldr r2, ov00_data_020f1c0c @ =0x020f1fe1
 	ldr r0, [r0]
 	movs r1, #0x1a
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020f1bf4 @ =0x027e0bc0
 	ldr r2, ov00_data_020f1c10 @ =0x020f1ffd
 	ldr r0, [r0]
 	movs r1, #7
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 .Lov00_020f1b5e:
 	bl func_02017e74
 	movs r0, #0x7a

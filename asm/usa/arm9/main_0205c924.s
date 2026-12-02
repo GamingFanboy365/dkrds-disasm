@@ -2161,7 +2161,7 @@ func_0205d928: @ 0x0205d928
 	bl operator_new
 	cmp r0, #0
 	beq .L0205d94a
-	bl func_0200cfb0
+	bl LinkManager_Ctor
 .L0205d94a:
 	ldr r1, data_0205da58 @ =0x027e0bbc
 	str r0, [r1]
@@ -2171,7 +2171,7 @@ func_0205d928: @ 0x0205d928
 	ldr r0, [r0]
 	movs r1, #0x20
 	movs r3, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	add r0, sp, #0xac
 	ldrh r1, [r0, #8]
 	adds3 r1, r1, 1
@@ -2270,7 +2270,7 @@ func_0205d928: @ 0x0205d928
 	ldr r2, data_0205da5c @ =0x0205da71
 	ldr r0, [r0]
 	movs r1, #0x20
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	add sp, #0x12c
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46

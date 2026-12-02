@@ -1431,7 +1431,7 @@ func_02034b18: @ 0x02034b18
 .L02034dd8:
 	cmp r1, #0
 	beq .L02034de6
-	bl func_02009428
+	bl Net_GetConnectedMask
 	ldr r1, data_02034ebc @ =0x000008ac
 	str r0, [r4, r1]
 	b .L02034dec
@@ -3748,7 +3748,7 @@ func_02035f10: @ 0x02035f10
 	ldr r3, data_02036260 @ =0x0000ffff
 	adds r1, #2
 	movs r2, #0x13
-	bl func_0200d2ec
+	bl LinkManager_Send
 	add sp, #0x5c
 	pop {r4, r5, r6, r7, pc}
 .L02035fdc:
@@ -4013,7 +4013,7 @@ func_02035f10: @ 0x02035f10
 	ldr r0, [r0]
 	add r1, sp, #0x34
 	movs r2, #0x12
-	bl func_0200d2ec
+	bl LinkManager_Send
 .L020361f4:
 	b .L0203624e
 .L020361f6:
@@ -4055,7 +4055,7 @@ func_02035f10: @ 0x02035f10
 	ldr r3, data_02036260 @ =0x0000ffff
 	adds r1, #2
 	movs r2, #2
-	bl func_0200d2ec
+	bl LinkManager_Send
 .L0203624e:
 	ldr r0, data_0203627c @ =0x00000804
 	b .L02036280
@@ -4165,7 +4165,7 @@ data_0203627c: @ 0x0203627c
 	ldr r0, [r0]
 	add r1, sp, #0x10
 	movs r2, #2
-	bl func_0200d2ec
+	bl LinkManager_Send
 .L02036338:
 	ldr r2, data_0203636c @ =0x027e0ba8
 	movs r0, #1
@@ -4285,7 +4285,7 @@ func_02036370: @ 0x02036370
 	ldr r0, [r0]
 	add r1, sp, #0
 	movs r2, #2
-	bl func_0200d2ec
+	bl LinkManager_Send
 .L02036436:
 	add sp, #0xc
 	pop {r3, r4, r5, r6, pc}
@@ -6214,7 +6214,7 @@ func_020371ac: @ 0x020371ac
 	ldr r0, [r0]
 	add r1, sp, #0
 	movs r2, #2
-	bl func_0200d2ec
+	bl LinkManager_Send
 .L02037302:
 	ldr r1, [r5, #0x10]
 	adds r0, r4, #0

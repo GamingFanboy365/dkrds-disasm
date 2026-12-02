@@ -1042,7 +1042,7 @@ ov02_func_020e94b4: @ 0x020e94b4
 	beq .Lov02_020e94d0
 	ldr r2, ov02_data_020e9544 @ =0x020ed0c9
 	movs r1, #8
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 .Lov02_020e94d0:
 	ldr r0, ov02_data_020e9548 @ =0x027e0b9c
 	ldrb r0, [r0]
@@ -1127,7 +1127,7 @@ ov02_func_020e9568: @ 0x020e9568
 	beq .Lov02_020e9584
 	ldr r2, ov02_data_020e95fc @ =0x020ed0c9
 	movs r1, #8
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 .Lov02_020e9584:
 	ldr r0, ov02_data_020e9600 @ =0x027e0b9c
 	ldrb r0, [r0]
@@ -1699,7 +1699,7 @@ ov02_data_020e997c: @ 0x020e997c
 	ldr r2, ov02_data_020e9b4c @ =0x020ed0c9
 	movs r1, #8
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 .Lov02_020e99e4:
 	ldr r0, ov02_data_020e9b50 @ =0x027e0b9c
 	ldrb r0, [r0]
@@ -5078,7 +5078,7 @@ ov02_func_020eb344: @ 0x020eb344
 	bl func_02009398
 	cmp r0, #0
 	beq .Lov02_020eb4a4
-	bl func_02009474
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	bne .Lov02_020eb4a4
 	ldr r1, ov02_data_020eb6d0 @ =0x000006fc

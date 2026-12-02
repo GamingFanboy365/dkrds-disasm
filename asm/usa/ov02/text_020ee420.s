@@ -40,12 +40,12 @@ ov02_func_020ee420: @ 0x020ee420
 	ldr r2, ov02_data_020ee49c @ =0x020eead5
 	ldr r0, [r0]
 	movs r1, #7
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, ov02_data_020ee498 @ =0x027e0bbc
 	ldr r2, ov02_data_020ee4a0 @ =0x020eeae1
 	ldr r0, [r0]
 	movs r1, #0xf
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	pop {r3, r4, r5, pc}
 ov02_data_020ee48c: @ 0x020ee48c
 	.word 0x00004918
@@ -114,7 +114,7 @@ ov02_func_020ee4b0: @ 0x020ee4b0
 	ldr r0, [r0]
 	add r1, sp, #0x10
 	movs r2, #2
-	bl func_0200d2ec
+	bl LinkManager_Send
 	ldr r0, ov02_data_020ee7dc @ =0x00004908
 	movs r1, #2
 	add sp, #0x1c
@@ -396,7 +396,7 @@ ov02_func_020ee4b0: @ 0x020ee4b0
 	ldr r0, ov02_data_020ee7e4 @ =0x027e0bbc
 	add r1, sp, #0x18
 	ldr r0, [r0]
-	bl func_0200d2ec
+	bl LinkManager_Send
 .Lov02_020ee73e:
 	bl Sound_PlayPress
 	b .Lov02_020ee748
@@ -571,7 +571,7 @@ ov02_data_020ee820: @ 0x020ee820
 	add r1, sp, #0x14
 	ldr r0, [r0]
 	adds r1, #1
-	bl func_0200d2ec
+	bl LinkManager_Send
 	ldr r0, ov02_data_020eea38 @ =0x027e0bac
 	ldr r1, [r0]
 	ldr r0, ov02_data_020eea3c @ =0x00004928
@@ -675,7 +675,7 @@ ov02_data_020ee820: @ 0x020ee820
 	ldr r3, ov02_data_020eea40 @ =0x0000ffff
 	adds r1, #2
 	movs r2, #3
-	bl func_0200d2ec
+	bl LinkManager_Send
 .Lov02_020ee970:
 	ldr r1, ov02_data_020eea58 @ =0x0000494c
 	ldr r0, [r4, r1]
@@ -2020,7 +2020,7 @@ ov02_func_020ef36c: @ 0x020ef36c
 	ldr r0, [r0]
 	movs r1, #0xe
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, ov02_data_020ef474 @ =0x027e0bbc
 	movs r1, #2
 	ldr r0, [r0]
@@ -2107,7 +2107,7 @@ ov02_func_020ef490: @ 0x020ef490
 	ldr r2, ov02_data_020ef4f4 @ =0x020efa95
 	ldr r0, [r0]
 	movs r1, #0xe
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, ov02_data_020ef4f8 @ =0x027e0b94
 	movs r1, #0
 	strb r1, [r0]
@@ -2291,7 +2291,7 @@ ov02_func_020ef510: @ 0x020ef510
 	ldr r3, ov02_data_020ef838 @ =0x0000ffff
 	adds r1, #3
 	movs r2, #3
-	bl func_0200d2ec
+	bl LinkManager_Send
 .Lov02_020ef62a:
 	adds3 r5, r5, 1
 .Lov02_020ef62c:
@@ -2680,7 +2680,7 @@ ov02_data_020ef868: @ 0x020ef868
 	ldr r0, [r0]
 	add r1, sp, #8
 	movs r2, #3
-	bl func_0200d2ec
+	bl LinkManager_Send
 	ldr r0, ov02_data_020efa20 @ =0x027e0bac
 	ldr r1, [r0]
 	ldr r0, ov02_data_020efa24 @ =0x000049a4
@@ -2719,7 +2719,7 @@ ov02_data_020ef868: @ 0x020ef868
 	blt .Lov02_020ef952
 	cmp r6, #0
 	beq .Lov02_020ef9ac
-	bl func_02009484
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	ble .Lov02_020ef9ac
 	adds r0, r6, #0
@@ -3829,7 +3829,7 @@ ov02_func_020f0198: @ 0x020f0198
 	ldr r0, [r0]
 	movs r1, #0x22
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	adds r0, r4, #0
 	pop {r4, pc}
 ov02_data_020f01e4: @ 0x020f01e4
@@ -3852,7 +3852,7 @@ ov02_func_020f01f0: @ 0x020f01f0
 	ldr r2, ov02_data_020f0218 @ =0x020f06cd
 	ldr r0, [r0]
 	movs r1, #0x22
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -3876,7 +3876,7 @@ ov02_func_020f021c: @ 0x020f021c
 	ldr r2, ov02_data_020f0248 @ =0x020f06cd
 	ldr r0, [r0]
 	movs r1, #0x22
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -4074,7 +4074,7 @@ ov02_func_020f0284: @ 0x020f0284
 	ldr r3, ov02_data_020f04ec @ =0x0000ffff
 	adds r1, #2
 	movs r2, #0x14
-	bl func_0200d2ec
+	bl LinkManager_Send
 .Lov02_020f03e8:
 	movs r4, #0
 	adds r5, r6, #0
@@ -6121,7 +6121,7 @@ ov02_func_020f13a8: @ 0x020f13a8
 	bl func_020093a8
 	cmp r0, #0
 	beq .Lov02_020f13c4
-	bl func_02009484
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	bne .Lov02_020f13c4
 	ldr r0, ov02_data_020f13f8 @ =0x020d0c40
@@ -6133,7 +6133,7 @@ ov02_func_020f13a8: @ 0x020f13a8
 	bl func_020093c8
 	cmp r0, #0
 	beq .Lov02_020f13e2
-	bl func_02009428
+	bl Net_GetConnectedMask
 	bl func_020094d0
 	cmp r0, #0
 	bne .Lov02_020f13e2

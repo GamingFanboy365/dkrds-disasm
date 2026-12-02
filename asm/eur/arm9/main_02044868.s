@@ -4388,41 +4388,41 @@ func_02046a18: @ 0x02046a18
 	bne .L02046a60
 	ldr r1, data_02046c64 @ =0x00000d43
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046c68 @ =0x00000ee8
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046a60:
 	ldr r1, data_02046c6c @ =0x00000535
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046c70 @ =0x0000055a
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046a74:
 	cmp r2, #1
 	bne .L02046a8e
 	ldr r1, data_02046c74 @ =0x00000d47
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	movs r1, #0x3b
 	adds r0, r4, #0
 	lsls r1, r1, #6
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046a8e:
 	ldr r1, data_02046c78 @ =0x00000533
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046c7c @ =0x00000548
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046aa2:
 	cmp r2, #1
@@ -4430,203 +4430,203 @@ func_02046a18: @ 0x02046a18
 	movs r1, #0x35
 	lsls r1, r1, #6
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046c80 @ =0x00000ee4
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046abc:
 	ldr r1, data_02046c84 @ =0x00000509
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046c88 @ =0x0000056c
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046ad0:
 	cmp r2, #1
 	bne .L02046ae8
 	ldr r1, data_02046c8c @ =0x00000d44
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046c90 @ =0x00000f7e
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046ae8:
 	ldr r1, data_02046c94 @ =0x000009a5
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046c98 @ =0x000009a4
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046afc:
 	cmp r2, #1
 	bne .L02046b14
 	ldr r1, data_02046c9c @ =0x00000d3f
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046ca0 @ =0x00000ed6
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046b14:
 	ldr r1, data_02046ca4 @ =0x00000514
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046ca8 @ =0x00000566
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046b28:
 	cmp r2, #1
 	bne .L02046b40
 	ldr r1, data_02046cac @ =0x00000d46
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046cb0 @ =0x00000ecf
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046b40:
 	ldr r1, data_02046cb4 @ =0x00000534
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046cb8 @ =0x00000554
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046b54:
 	cmp r2, #1
 	bne .L02046b6c
 	ldr r1, data_02046cbc @ =0x00000d41
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046cc0 @ =0x00000eb4
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046b6c:
 	ldr r1, data_02046cc4 @ =0x000009da
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046cc8 @ =0x000009d9
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046b80:
 	cmp r2, #1
 	bne .L02046b98
 	ldr r1, data_02046ccc @ =0x00000d45
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046cd0 @ =0x00000edd
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046b98:
 	ldr r1, data_02046cd4 @ =0x00000531
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046cd8 @ =0x0000054e
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046bac:
 	cmp r2, #1
 	bne .L02046bc4
 	ldr r1, data_02046cdc @ =0x00000d42
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046ce0 @ =0x00000ec8
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046bc4:
 	ldr r1, data_02046ce4 @ =0x00000532
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046ce8 @ =0x0000053c
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046bd8:
 	cmp r2, #1
 	bne .L02046bf2
 	ldr r1, data_02046cec @ =0x00000d4c
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	movs r1, #0xfd
 	adds r0, r4, #0
 	lsls r1, r1, #4
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046bf2:
 	ldr r1, data_02046cf0 @ =0x00000536
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	movs r1, #0x56
 	adds r0, r4, #0
 	lsls r1, r1, #4
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046c08:
 	cmp r2, #1
 	bne .L02046c20
 	ldr r1, data_02046cf4 @ =0x00000f26
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046cf8 @ =0x00000f32
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046c20:
 	ldr r1, data_02046cfc @ =0x00000f24
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	movs r1, #0x3d
 	adds r0, r4, #0
 	lsls r1, r1, #6
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046c36:
 	cmp r2, #1
 	bne .L02046c4e
 	ldr r1, data_02046d00 @ =0x00000f27
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046d04 @ =0x00000f39
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046c4e:
 	ldr r1, data_02046d08 @ =0x00000f25
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046d0c @ =0x00000f47
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 .L02046c60:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -4731,33 +4731,33 @@ func_02046d10: @ 0x02046d10
 .L02046d22:
 	ldr r1, data_02046d68 @ =0x00000513
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046d6c @ =0x00000501
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046d36:
 	ldr r1, data_02046d70 @ =0x0000056f
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046d74 @ =0x00000d62
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 .L02046d4a:
 	ldr r1, data_02046d78 @ =0x0000056e
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046d7c @ =0x00000df4
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046d6c @ =0x00000501
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r4, pc}
 data_02046d68: @ 0x02046d68
 	.word 0x00000513
@@ -4842,55 +4842,55 @@ func_02046d80: @ 0x02046d80
 	ldr r1, data_02046ed0 @ =0x00000681
 	adds r0, r6, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	b .L02046e50
 .L02046e14:
 	ldr r1, data_02046ed4 @ =0x0000067f
 	adds r0, r6, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	b .L02046e50
 .L02046e20:
 	ldr r1, data_02046ed8 @ =0x00000682
 	adds r0, r6, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	b .L02046e50
 .L02046e2c:
 	movs r1, #0x1a
 	adds r0, r6, #0
 	lsls r1, r1, #6
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	b .L02046e50
 .L02046e3a:
 	ldr r1, data_02046edc @ =0x00000683
 	adds r0, r6, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	b .L02046e50
 .L02046e46:
 	ldr r1, data_02046ee0 @ =0x0000135b
 	adds r0, r6, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 .L02046e50:
 	ldr r1, data_02046ee4 @ =0x00000685
 	adds r0, r6, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046ee8 @ =0x00000686
 	adds r0, r6, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046eec @ =0x00000684
 	adds r0, r6, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046ef0 @ =0x00000687
 	adds r0, r6, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	pop {r3, r4, r5, r6, r7, pc}
 .L02046e7a:
 	ldr r0, data_02046ef4 @ =0x020d4328
@@ -4913,17 +4913,17 @@ func_02046d80: @ 0x02046d80
 	adds r0, r6, #0
 	ldrsh r1, [r1, r4]
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046f00 @ =0x02102afe
 	adds r0, r6, #0
 	ldrsh r1, [r1, r4]
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, data_02046f04 @ =0x02102b00
 	adds r0, r6, #0
 	ldrsh r1, [r1, r4]
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 .L02046eba:
 	pop {r3, r4, r5, r6, r7, pc}
 data_02046ebc: @ 0x02046ebc
@@ -5917,7 +5917,7 @@ RootScene_Update: @ 0x0204757c
 	bl func_02009398
 	cmp r0, #0
 	beq .L020475b4
-	bl func_02009474
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	bne .L020475ba
 .L020475b4:

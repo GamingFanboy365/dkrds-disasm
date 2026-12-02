@@ -2690,8 +2690,8 @@ func_020093ec: @ 0x020093ec
 data_02009414: @ 0x02009414
 	.word 0x027e0080
 
-	thumb_func_start func_02009418
-func_02009418: @ 0x02009418
+	thumb_func_start Net_GetConnectedMask
+Net_GetConnectedMask: @ 0x02009418
 	push {r3, lr}
 	ldr r0, data_02009444 @ =0x027e0080
 	ldr r0, [r0]
@@ -2748,8 +2748,8 @@ func_02009460: @ 0x02009460
 data_02009470: @ 0x02009470
 	.word 0x027e0080
 
-	thumb_func_start func_02009474
-func_02009474: @ 0x02009474
+	thumb_func_start Net_GetPlayerCount
+Net_GetPlayerCount: @ 0x02009474
 	push {r3, lr}
 	ldr r0, data_02009484 @ =0x027e0080
 	ldr r0, [r0]
@@ -3166,7 +3166,7 @@ func_02009718: @ 0x02009718
 	adds r6, r2, #0
 	cmp r0, #1
 	bne .L02009730
-	bl func_02009474
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	bne .L02009734
 .L02009730:
@@ -4193,7 +4193,7 @@ func_02009e90: @ 0x02009e90
 .L02009ea8:
 	cmp r2, #0
 	beq .L02009ec0
-	bl func_02009418
+	bl Net_GetConnectedMask
 	adds r4, r0, #0
 	adds r0, r6, #0
 	ldr r1, [r0]
@@ -4217,8 +4217,8 @@ func_02009ec8: @ 0x02009ec8
 data_02009ed0: @ 0x02009ed0
 	.word 0x020a1e80
 
-	thumb_func_start func_02009ed4
-func_02009ed4: @ 0x02009ed4
+	thumb_func_start WifiSession_GetConnectedMask
+WifiSession_GetConnectedMask: @ 0x02009ed4
 	push {r3, lr}
 	ldr r0, data_02009ef8 @ =0x020a1080
 	ldr r0, [r0, #0x20]
@@ -4262,8 +4262,8 @@ func_02009f00: @ 0x02009f00
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02009f1c
-func_02009f1c: @ 0x02009f1c
+	thumb_func_start WifiSession_GetPlayerCount
+WifiSession_GetPlayerCount: @ 0x02009f1c
 	push {r4, lr}
 	ldr r1, [r0]
 	movs r4, #0

@@ -593,7 +593,7 @@ ov00_func_020ee714: @ 0x020ee714
 	movs r0, #0xfa
 	str r0, [sp, #0x1c]
 .Lov00_020ee77a:
-	bl func_02009484
+	bl Net_GetPlayerCount
 	ldr r0, [sp, #0xc]
 	movs r4, #0
 	str r0, [sp, #0x14]
@@ -914,7 +914,7 @@ ov00_func_020ee958: @ 0x020ee958
 	ldr r0, [r0]
 	add r1, sp, #4
 	movs r2, #9
-	bl func_0200d2ec
+	bl LinkManager_Send
 .Lov00_020eea00:
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
@@ -1156,7 +1156,7 @@ ov00_func_020eea94: @ 0x020eea94
 	adds r1, #3
 	movs r2, #3
 	lsrs r3, r3, #0x10
-	bl func_0200d2ec
+	bl LinkManager_Send
 	ldr r0, ov00_data_020eec2c @ =0x0000078c
 	ldr r4, [r5, r0]
 	bl Net_GetLocalPlayerIdUnchecked
@@ -1183,7 +1183,7 @@ ov00_func_020eea94: @ 0x020eea94
 	add r1, sp, #0x10
 	movs r2, #3
 	lsrs r3, r3, #0x10
-	bl func_0200d2ec
+	bl LinkManager_Send
 .Lov00_020eec08:
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
@@ -1283,37 +1283,37 @@ AltRaceScene_Dtor: @ 0x020eec34
 	beq .Lov00_020eed2a
 	ldr r2, ov00_data_020eedbc @ =0x020ef10d
 	movs r1, #0x1d
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020eedb8 @ =0x027e0bbc
 	ldr r2, ov00_data_020eedc0 @ =0x020ef1cd
 	ldr r0, [r0]
 	movs r1, #0x1e
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020eedb8 @ =0x027e0bbc
 	ldr r2, ov00_data_020eedc4 @ =0x020ef231
 	ldr r0, [r0]
 	movs r1, #0x1f
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020eedb8 @ =0x027e0bbc
 	ldr r2, ov00_data_020eedc8 @ =0x020ef309
 	ldr r0, [r0]
 	movs r1, #0x1b
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020eedb8 @ =0x027e0bbc
 	ldr r2, ov00_data_020eedcc @ =0x020ef359
 	ldr r0, [r0]
 	movs r1, #0x1c
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020eedb8 @ =0x027e0bbc
 	ldr r2, ov00_data_020eedd0 @ =0x020ef365
 	ldr r0, [r0]
 	movs r1, #0x1a
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020eedb8 @ =0x027e0bbc
 	ldr r2, ov00_data_020eedd4 @ =0x020ef381
 	ldr r0, [r0]
 	movs r1, #7
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 .Lov00_020eed2a:
 	bl func_02017b68
 	ldr r0, ov00_data_020eedd8 @ =0x0000079c
@@ -1472,37 +1472,37 @@ AltRaceScene_DeletingDtor: @ 0x020eede8
 	beq .Lov00_020eeede
 	ldr r2, ov00_data_020eef78 @ =0x020ef10d
 	movs r1, #0x1d
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020eef74 @ =0x027e0bbc
 	ldr r2, ov00_data_020eef7c @ =0x020ef1cd
 	ldr r0, [r0]
 	movs r1, #0x1e
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020eef74 @ =0x027e0bbc
 	ldr r2, ov00_data_020eef80 @ =0x020ef231
 	ldr r0, [r0]
 	movs r1, #0x1f
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020eef74 @ =0x027e0bbc
 	ldr r2, ov00_data_020eef84 @ =0x020ef309
 	ldr r0, [r0]
 	movs r1, #0x1b
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020eef74 @ =0x027e0bbc
 	ldr r2, ov00_data_020eef88 @ =0x020ef359
 	ldr r0, [r0]
 	movs r1, #0x1c
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020eef74 @ =0x027e0bbc
 	ldr r2, ov00_data_020eef8c @ =0x020ef365
 	ldr r0, [r0]
 	movs r1, #0x1a
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, ov00_data_020eef74 @ =0x027e0bbc
 	ldr r2, ov00_data_020eef90 @ =0x020ef381
 	ldr r0, [r0]
 	movs r1, #7
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 .Lov00_020eeede:
 	bl func_02017b68
 	ldr r0, ov00_data_020eef94 @ =0x0000079c
@@ -1731,7 +1731,7 @@ ov00_func_020eefa4: @ 0x020eefa4
 	ldr r0, [r0]
 	add r1, sp, #0x10
 	movs r2, #0xa
-	bl func_0200d2ec
+	bl LinkManager_Send
 	ldr r0, ov00_data_020ef100 @ =0x0000077c
 	movs r3, #1
 	strb r3, [r5, r0]

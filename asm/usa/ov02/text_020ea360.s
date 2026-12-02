@@ -3348,19 +3348,19 @@ ov02_func_020ebce8: @ 0x020ebce8
 	ldr r2, ov02_data_020ebdcc @ =0x020ececd
 	ldr r0, [r0]
 	adds r3, r5, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, ov02_data_020ebdc8 @ =0x027e0bbc
 	ldr r2, ov02_data_020ebdd0 @ =0x020ecf79
 	ldr r0, [r0]
 	movs r1, #0x23
 	adds r3, r5, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, ov02_data_020ebdc8 @ =0x027e0bbc
 	ldr r2, ov02_data_020ebdd4 @ =0x020ecfe5
 	ldr r0, [r0]
 	movs r1, #0x20
 	adds r3, r5, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	movs r3, #5
 	lsls r3, r3, #0xe
 	str r3, [sp]
@@ -3498,17 +3498,17 @@ ov02_func_020ebdf0: @ 0x020ebdf0
 	ldr r2, ov02_data_020ebeb4 @ =0x020ececd
 	ldr r0, [r0]
 	movs r1, #0x16
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, ov02_data_020ebeb0 @ =0x027e0bbc
 	ldr r2, ov02_data_020ebeb8 @ =0x020ecf79
 	ldr r0, [r0]
 	movs r1, #0x23
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, ov02_data_020ebeb0 @ =0x027e0bbc
 	ldr r2, ov02_data_020ebebc @ =0x020ecfe5
 	ldr r0, [r0]
 	movs r1, #0x20
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, ov02_data_020ebec0 @ =0x027e0b8c
 	movs r1, #0
 	strb r1, [r0]
@@ -4570,7 +4570,7 @@ ov02_data_020ec5b8: @ 0x020ec5b8
 	ldr r0, [r0]
 	movs r2, #0x14
 	strb r5, [r1, #0x10]
-	bl func_0200d2ec
+	bl LinkManager_Send
 .Lov02_020ec718:
 	ldr r0, ov02_data_020ec908 @ =0x027e0bbc
 	movs r1, #0xa
@@ -4700,7 +4700,7 @@ ov02_data_020ec5b8: @ 0x020ec5b8
 	ldr r0, [r0]
 	add r1, sp, #0xc
 	movs r2, #0x12
-	bl func_0200d2ec
+	bl LinkManager_Send
 	ldr r0, ov02_data_020ec928 @ =0x00005968
 	ldr r1, [r4, r0]
 	adds3 r1, r1, 1
@@ -6321,13 +6321,13 @@ ov02_func_020ed3c4: @ 0x020ed3c4
 	ldr r0, [r0]
 	movs r1, #7
 	adds r3, r5, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, ov02_data_020ed55c @ =0x027e0bbc
 	ldr r2, ov02_data_020ed564 @ =0x020ee1b9
 	ldr r0, [r0]
 	movs r1, #0xd
 	adds r3, r5, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, ov02_data_020ed55c @ =0x027e0bbc
 	movs r1, #3
 	ldr r0, [r0]
@@ -6502,12 +6502,12 @@ ov02_func_020ed580: @ 0x020ed580
 	ldr r2, ov02_data_020ed60c @ =0x020ee1ad
 	ldr r0, [r0]
 	movs r1, #7
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, ov02_data_020ed608 @ =0x027e0bbc
 	ldr r2, ov02_data_020ed610 @ =0x020ee1b9
 	ldr r0, [r0]
 	movs r1, #0xd
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, ov02_data_020ed614 @ =0x027e0b7c
 	movs r1, #0
 	strb r1, [r0]
@@ -6583,7 +6583,7 @@ ov02_func_020ed624: @ 0x020ed624
 	ldr r0, [r0]
 	add r1, sp, #0xc
 	movs r2, #2
-	bl func_0200d2ec
+	bl LinkManager_Send
 	ldr r0, ov02_data_020ed94c @ =0x00004908
 	movs r1, #2
 	add sp, #0x24
@@ -6785,7 +6785,7 @@ ov02_func_020ed624: @ 0x020ed624
 	ldr r3, ov02_data_020ed958 @ =0x0000ffff
 	adds r1, #2
 	movs r2, #4
-	bl func_0200d2ec
+	bl LinkManager_Send
 	ldr r0, ov02_data_020ed984 @ =0x027e0bac
 	add sp, #0x24
 	ldr r1, [r0]
@@ -7266,7 +7266,7 @@ ov02_data_020ed9a0: @ 0x020ed9a0
 	ldr r0, [r0]
 	adds r1, #2
 	movs r2, #4
-	bl func_0200d2ec
+	bl LinkManager_Send
 	ldr r0, ov02_data_020edd14 @ =0x027e0bbc
 	ldr r0, [r0]
 	bl func_0200d36c
@@ -7404,7 +7404,7 @@ ov02_data_020ed9a0: @ 0x020ed9a0
 	ldr r3, ov02_data_020edd18 @ =0x0000ffff
 	adds r1, #2
 	movs r2, #4
-	bl func_0200d2ec
+	bl LinkManager_Send
 	ldr r0, ov02_data_020edd20 @ =0x027e0bac
 	add sp, #0x24
 	ldr r1, [r0]
@@ -7568,7 +7568,7 @@ ov02_data_020edd24: @ 0x020edd24
 	ldr r3, ov02_data_020edfc8 @ =0x0000ffff
 	adds r1, #2
 	movs r2, #4
-	bl func_0200d2ec
+	bl LinkManager_Send
 	ldr r0, ov02_data_020edfc0 @ =0x027e0bac
 	ldr r1, [r0]
 	ldr r0, ov02_data_020edfcc @ =0x00004934
@@ -7656,7 +7656,7 @@ ov02_data_020edd24: @ 0x020edd24
 	ldr r3, ov02_data_020edfc8 @ =0x0000ffff
 	adds r1, #2
 	movs r2, #4
-	bl func_0200d2ec
+	bl LinkManager_Send
 .Lov02_020edee4:
 	ldr r0, ov02_data_020edfd8 @ =0x00004960
 	movs r1, #0
@@ -8127,13 +8127,13 @@ ov02_func_020ee254: @ 0x020ee254
 	ldr r0, [r0]
 	movs r1, #7
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, ov02_data_020ee3dc @ =0x027e0bbc
 	ldr r2, ov02_data_020ee3e4 @ =0x020eeae1
 	ldr r0, [r0]
 	movs r1, #0xf
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, ov02_data_020ee3dc @ =0x027e0bbc
 	movs r1, #4
 	ldr r0, [r0]

@@ -902,7 +902,7 @@ func_020010c0: @ 0x020010c0
 	adds3 r5, r5, 1
 	cmp r5, #7
 	blt .L0200126c
-	bl func_02009474
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	ldr r0, [r4, #0x1c]
 	ble .L020012c6
@@ -990,7 +990,7 @@ func_020010c0: @ 0x020010c0
 	blt .L02001324
 	bl func_0200b11c
 	adds r5, r0, #0
-	bl func_02009474
+	bl Net_GetPlayerCount
 	cmp r5, r0
 	bne .L02001366
 	bl func_0200b11c
@@ -1085,7 +1085,7 @@ data_020013fc: @ 0x020013fc
 	add sp, #0x44
 	pop {r3, r4, r5, r6, pc}
 .L0200140a:
-	bl func_02009474
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	bne .L020014d8
 	adds r0, r4, #0
@@ -1170,7 +1170,7 @@ data_020013fc: @ 0x020013fc
 	str r1, [r4, r0]
 	pop {r3, r4, r5, r6, pc}
 .L020014ba:
-	bl func_02009474
+	bl Net_GetPlayerCount
 	ldr r1, data_020015fc @ =0x00004908
 	ldr r2, [r4, r1]
 	cmp r2, r0
@@ -1187,7 +1187,7 @@ data_020013fc: @ 0x020013fc
 .L020014d8:
 	b .L020015e0
 .L020014da:
-	bl func_02009474
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	ble .L020014ee
 	adds r0, r4, #0
@@ -1270,7 +1270,7 @@ data_020013fc: @ 0x020013fc
 	movs r1, #2
 	bl func_02001000
 .L02001594:
-	bl func_02009474
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	bne .L020015e0
 	adds r0, r4, #0
@@ -1397,13 +1397,13 @@ func_0200161c: @ 0x0200161c
 	ldr r0, [r0]
 	movs r1, #0x16
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r0, data_02001720 @ =0x027e0bc0
 	ldr r2, data_02001728 @ =0x02002025
 	ldr r0, [r0]
 	movs r1, #0x23
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r0, data_02001720 @ =0x027e0bc0
 	movs r1, #1
 	ldr r0, [r0]
@@ -1508,12 +1508,12 @@ func_0200173c: @ 0x0200173c
 	ldr r2, data_020017ac @ =0x02001f85
 	ldr r0, [r0]
 	movs r1, #0x16
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, data_020017a8 @ =0x027e0bc0
 	ldr r2, data_020017b0 @ =0x02002025
 	ldr r0, [r0]
 	movs r1, #0x23
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	pop {r4, pc}
 data_0200179c: @ 0x0200179c
 	.word 0x00004918
@@ -1822,7 +1822,7 @@ func_020017c0: @ 0x020017c0
 	movs r3, #6
 	bl G2x_SetBlendAlpha_
 .L02001a0e:
-	bl func_02009474
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	ble .L02001a58
 	adds r0, r4, #0

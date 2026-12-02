@@ -1952,35 +1952,35 @@ ov00_func_020e99c0: @ 0x020e99c0
 	ldr r1, ov00_data_020e9c64 @ =0x00000ba1
 	adds r0, r5, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, ov00_data_020e9c68 @ =0x000007ed
 	adds r0, r5, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, ov00_data_020e9c6c @ =0x00000ba6
 	adds r0, r5, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, ov00_data_020e9c70 @ =0x000007fc
 	adds r0, r5, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, ov00_data_020e9c74 @ =0x00000ccb
 	adds r0, r5, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, ov00_data_020e9c78 @ =0x00000956
 	adds r0, r5, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, ov00_data_020e9c7c @ =0x00000ba8
 	adds r0, r5, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, ov00_data_020e9c80 @ =0x000007f8
 	adds r0, r5, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 .Lov00_020e9a88:
 	ldr r0, [sp]
 	cmp r0, #0

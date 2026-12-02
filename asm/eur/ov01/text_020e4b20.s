@@ -2373,7 +2373,7 @@ ov01_func_020e5e24: @ 0x020e5e24
 	adds r0, r4, #0
 	movs r1, #0x98
 	movs r2, #1
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r0, ov01_data_020e60c8 @ =0x020d3de8
 	movs r1, #8
 	movs r5, #0
@@ -2652,7 +2652,7 @@ ov01_func_020e5e24: @ 0x020e5e24
 	ldr r1, ov01_data_020e60ec @ =0x00001034
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 .Lov01_020e60c0:
 	adds r0, r4, #0
 	bl func_02042d7c

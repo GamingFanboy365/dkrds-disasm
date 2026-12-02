@@ -2187,17 +2187,17 @@ ov02_func_020f5e64: @ 0x020f5e64
 	beq .Lov02_020f5e94
 	ldr r2, ov02_data_020f5ef4 @ =0x020f9c21
 	movs r1, #0x26
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, ov02_data_020f5ef0 @ =0x027e0bc0
 	ldr r2, ov02_data_020f5ef8 @ =0x020f9c81
 	ldr r0, [r0]
 	movs r1, #0x28
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, ov02_data_020f5ef0 @ =0x027e0bc0
 	ldr r2, ov02_data_020f5efc @ =0x020f9c8d
 	ldr r0, [r0]
 	movs r1, #0x27
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 .Lov02_020f5e94:
 	ldr r0, ov02_data_020f5f00 @ =0x00001474
 	ldr r5, [r4, r0]
@@ -2266,17 +2266,17 @@ ov02_func_020f5f0c: @ 0x020f5f0c
 	beq .Lov02_020f5f3c
 	ldr r2, ov02_data_020f5fa0 @ =0x020f9c21
 	movs r1, #0x26
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, ov02_data_020f5f9c @ =0x027e0bc0
 	ldr r2, ov02_data_020f5fa4 @ =0x020f9c81
 	ldr r0, [r0]
 	movs r1, #0x28
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, ov02_data_020f5f9c @ =0x027e0bc0
 	ldr r2, ov02_data_020f5fa8 @ =0x020f9c8d
 	ldr r0, [r0]
 	movs r1, #0x27
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 .Lov02_020f5f3c:
 	ldr r0, ov02_data_020f5fac @ =0x00001474
 	ldr r5, [r4, r0]
@@ -2576,19 +2576,19 @@ ov02_func_020f5fb8: @ 0x020f5fb8
 	ldr r0, [r0]
 	movs r1, #0x26
 	adds r3, r5, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r0, ov02_data_020f62e8 @ =0x027e0bc0
 	ldr r2, ov02_data_020f62f0 @ =0x020f9c81
 	ldr r0, [r0]
 	movs r1, #0x28
 	adds r3, r5, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r0, ov02_data_020f62e8 @ =0x027e0bc0
 	ldr r2, ov02_data_020f62f4 @ =0x020f9c8d
 	ldr r0, [r0]
 	movs r1, #0x27
 	adds r3, r5, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 .Lov02_020f61ce:
 	bl Net_IsConnected
 	cmp r0, #0
@@ -3495,7 +3495,7 @@ ov02_func_020f66a4: @ 0x020f66a4
 	bl func_02009398
 	cmp r0, #0
 	beq .Lov02_020f68d8
-	bl func_02009474
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	bne .Lov02_020f68d8
 	movs r5, #1
@@ -5660,7 +5660,7 @@ ov02_func_020f78b0: @ 0x020f78b0
 	mvns r1, r1
 	cmp r0, r1
 	bne .Lov02_020f78f6
-	bl func_02009418
+	bl Net_GetConnectedMask
 	bl func_0205b7a8
 	b .Lov02_020f7918
 .Lov02_020f78f6:

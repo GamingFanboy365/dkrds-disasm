@@ -110,87 +110,87 @@ func_02054bb4: @ 0x02054bb4
 	beq .L02054c92
 	ldr r2, data_02054ca8 @ =0x020558f1
 	movs r1, #0x10
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, data_02054ca4 @ =0x027e0bc0
 	ldr r2, data_02054cac @ =0x020558fd
 	ldr r0, [r0]
 	movs r1, #0x11
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, data_02054ca4 @ =0x027e0bc0
 	ldr r2, data_02054cb0 @ =0x02055919
 	ldr r0, [r0]
 	movs r1, #0x12
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, data_02054ca4 @ =0x027e0bc0
 	ldr r2, data_02054cb4 @ =0x02055935
 	ldr r0, [r0]
 	movs r1, #0x13
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, data_02054ca4 @ =0x027e0bc0
 	ldr r2, data_02054cb8 @ =0x02055951
 	ldr r0, [r0]
 	movs r1, #0x14
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, data_02054ca4 @ =0x027e0bc0
 	ldr r2, data_02054cbc @ =0x0205596d
 	ldr r0, [r0]
 	movs r1, #0x15
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, data_02054ca4 @ =0x027e0bc0
 	ldr r2, data_02054cc0 @ =0x020559a5
 	ldr r0, [r0]
 	movs r1, #9
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, data_02054ca4 @ =0x027e0bc0
 	ldr r2, data_02054cc0 @ =0x020559a5
 	ldr r0, [r0]
 	movs r1, #0xa
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, data_02054ca4 @ =0x027e0bc0
 	ldr r2, data_02054cc0 @ =0x020559a5
 	ldr r0, [r0]
 	movs r1, #0xb
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, data_02054ca4 @ =0x027e0bc0
 	ldr r2, data_02054cc0 @ =0x020559a5
 	ldr r0, [r0]
 	movs r1, #0xc
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, data_02054ca4 @ =0x027e0bc0
 	ldr r2, data_02054cc4 @ =0x020559c1
 	ldr r0, [r0]
 	movs r1, #0x17
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, data_02054ca4 @ =0x027e0bc0
 	ldr r2, data_02054cc8 @ =0x020559dd
 	ldr r0, [r0]
 	movs r1, #0x18
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, data_02054ca4 @ =0x027e0bc0
 	ldr r2, data_02054ccc @ =0x02055a91
 	ldr r0, [r0]
 	movs r1, #0x24
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, data_02054ca4 @ =0x027e0bc0
 	ldr r2, data_02054cd0 @ =0x02055a9d
 	ldr r0, [r0]
 	movs r1, #0x2d
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, data_02054ca4 @ =0x027e0bc0
 	ldr r2, data_02054cd4 @ =0x02055aa9
 	ldr r0, [r0]
 	movs r1, #0x25
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, data_02054ca4 @ =0x027e0bc0
 	ldr r2, data_02054cd8 @ =0x02055989
 	ldr r0, [r0]
 	movs r1, #0x2b
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r0, data_02054ca4 @ =0x027e0bc0
 	ldr r2, data_02054cdc @ =0x02055ad9
 	ldr r0, [r0]
 	movs r1, #0x2c
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	movs r0, #1
 	bl func_0200be2c
 .L02054c92:
@@ -242,103 +242,103 @@ func_02054ce0: @ 0x02054ce0
 	ldr r0, [r0]
 	movs r1, #0x10
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r0, data_02054e04 @ =0x027e0bc0
 	ldr r2, data_02054e0c @ =0x020558fd
 	ldr r0, [r0]
 	movs r1, #0x11
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r0, data_02054e04 @ =0x027e0bc0
 	ldr r2, data_02054e10 @ =0x02055919
 	ldr r0, [r0]
 	movs r1, #0x12
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r0, data_02054e04 @ =0x027e0bc0
 	ldr r2, data_02054e14 @ =0x02055935
 	ldr r0, [r0]
 	movs r1, #0x13
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r0, data_02054e04 @ =0x027e0bc0
 	ldr r2, data_02054e18 @ =0x02055951
 	ldr r0, [r0]
 	movs r1, #0x14
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r0, data_02054e04 @ =0x027e0bc0
 	ldr r2, data_02054e1c @ =0x0205596d
 	ldr r0, [r0]
 	movs r1, #0x15
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r0, data_02054e04 @ =0x027e0bc0
 	ldr r2, data_02054e20 @ =0x020559a5
 	ldr r0, [r0]
 	movs r1, #9
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r0, data_02054e04 @ =0x027e0bc0
 	ldr r2, data_02054e20 @ =0x020559a5
 	ldr r0, [r0]
 	movs r1, #0xa
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r0, data_02054e04 @ =0x027e0bc0
 	ldr r2, data_02054e20 @ =0x020559a5
 	ldr r0, [r0]
 	movs r1, #0xb
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r0, data_02054e04 @ =0x027e0bc0
 	ldr r2, data_02054e20 @ =0x020559a5
 	ldr r0, [r0]
 	movs r1, #0xc
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r0, data_02054e04 @ =0x027e0bc0
 	ldr r2, data_02054e24 @ =0x020559c1
 	ldr r0, [r0]
 	movs r1, #0x17
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r0, data_02054e04 @ =0x027e0bc0
 	ldr r2, data_02054e28 @ =0x020559dd
 	ldr r0, [r0]
 	movs r1, #0x18
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r0, data_02054e04 @ =0x027e0bc0
 	ldr r2, data_02054e2c @ =0x02055a91
 	ldr r0, [r0]
 	movs r1, #0x24
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r0, data_02054e04 @ =0x027e0bc0
 	ldr r2, data_02054e30 @ =0x02055a9d
 	ldr r0, [r0]
 	movs r1, #0x2d
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r0, data_02054e04 @ =0x027e0bc0
 	ldr r2, data_02054e34 @ =0x02055aa9
 	ldr r0, [r0]
 	movs r1, #0x25
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r0, data_02054e04 @ =0x027e0bc0
 	ldr r2, data_02054e38 @ =0x02055989
 	ldr r0, [r0]
 	movs r1, #0x2b
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r0, data_02054e04 @ =0x027e0bc0
 	ldr r2, data_02054e3c @ =0x02055ad9
 	ldr r0, [r0]
 	movs r1, #0x2c
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r0, [r4, #8]
 	cmp r0, #0
 	beq .L02054de2
@@ -1518,7 +1518,7 @@ func_020555d8: @ 0x020555d8
 	bl func_02009398
 	cmp r0, #0
 	beq .L020556e2
-	bl func_02009474
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	bne .L020556e2
 	ldr r0, data_02055880 @ =0x020d3564

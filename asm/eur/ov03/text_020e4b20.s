@@ -5438,35 +5438,35 @@ ov03_func_020e74c8: @ 0x020e74c8
 	ldr r1, ov03_data_020e7670 @ =0x00001445
 	adds r0, r5, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, ov03_data_020e7674 @ =0x000011be
 	adds r0, r5, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	adds r0, r5, #0
 	movs r1, #0xfa
 	movs r2, #1
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	adds r0, r5, #0
 	movs r1, #0xfb
 	movs r2, #1
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	adds r0, r5, #0
 	movs r1, #0xfc
 	movs r2, #1
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	adds r0, r5, #0
 	movs r1, #0xf7
 	movs r2, #1
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	adds r0, r5, #0
 	movs r1, #0xf8
 	movs r2, #1
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	adds r0, r5, #0
 	movs r1, #0xf9
 	movs r2, #1
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 .Lov03_020e7576:
 	movs r0, #1
 	adds r7, r6, #0
@@ -5556,19 +5556,19 @@ ov03_func_020e74c8: @ 0x020e74c8
 	ldr r1, ov03_data_020e76ac @ =0x00000ba1
 	adds r0, r5, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, ov03_data_020e76b0 @ =0x000007ed
 	adds r0, r5, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, ov03_data_020e76b4 @ =0x00000ba2
 	adds r0, r5, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r1, ov03_data_020e76b8 @ =0x000007fc
 	adds r0, r5, #0
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	adds r0, r5, #0
 	bl func_02042d7c
 	pop {r3, r4, r5, r6, r7, pc}

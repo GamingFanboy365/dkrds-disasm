@@ -1014,7 +1014,7 @@ ov00_data_020e5320: @ 0x020e5320
 	ldr r0, [r0]
 	movs r1, #7
 	adds r3, r5, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 .Lov00_020e5384:
 	ldr r1, ov00_data_020e5430 @ =0x000008c4
 	movs r2, #0
@@ -2937,7 +2937,7 @@ RaceScene_Dtor: @ 0x020e6264
 	beq .Lov00_020e62b6
 	ldr r2, ov00_data_020e6438 @ =0x020e6ee9
 	movs r1, #7
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 .Lov00_020e62b6:
 	ldr r1, ov00_data_020e643c @ =0x000008e4
 	ldr r0, ov00_data_020e6440 @ =0x027e0c28
@@ -3175,7 +3175,7 @@ RaceScene_DeletingDtor: @ 0x020e646c
 	beq .Lov00_020e64be
 	ldr r2, ov00_data_020e6644 @ =0x020e6ee9
 	movs r1, #7
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 .Lov00_020e64be:
 	ldr r1, ov00_data_020e6648 @ =0x000008e4
 	ldr r0, ov00_data_020e664c @ =0x027e0c28
@@ -5895,7 +5895,7 @@ ov00_func_020e79fc: @ 0x020e79fc
 	ldrb r0, [r0, #1]
 	cmp r0, #0
 	bne .Lov00_020e7a26
-	bl func_02009474
+	bl Net_GetPlayerCount
 	adds r7, r0, #1
 	b .Lov00_020e7a3e
 .Lov00_020e7a26:

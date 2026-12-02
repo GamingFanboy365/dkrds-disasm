@@ -1795,7 +1795,7 @@ ov02_func_020e300c: @ 0x020e300c
 	bl operator_new
 	cmp r0, #0
 	beq .Lov02_020e3064
-	bl func_0200cfb0
+	bl LinkManager_Ctor
 .Lov02_020e3064:
 	ldr r1, ov02_data_020e3080 @ =0x027e0bbc
 	str r0, [r1]
@@ -2327,7 +2327,7 @@ ov02_data_020e33e4: @ 0x020e33e4
 	str r1, [r4, r0]
 	b .Lov02_020e349a
 .Lov02_020e3486:
-	bl func_02009484
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	ble .Lov02_020e349a
 	bl func_02009558
@@ -2568,7 +2568,7 @@ ov02_data_020e33e4: @ 0x020e33e4
 	bl func_020093a8
 	cmp r0, #0
 	beq .Lov02_020e368a
-	bl func_02009484
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	beq .Lov02_020e36a4
 .Lov02_020e368a:
@@ -2598,7 +2598,7 @@ ov02_data_020e33e4: @ 0x020e33e4
 	bl func_020093a8
 	cmp r0, #0
 	beq .Lov02_020e3752
-	bl func_02009484
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	bne .Lov02_020e3752
 .Lov02_020e36ce:

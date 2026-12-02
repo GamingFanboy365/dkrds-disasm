@@ -5059,7 +5059,7 @@ func_02042d7c: @ 0x02042d7c
 	ldr r1, data_02042fbc @ =0x020976dc
 	ldr r1, [r1, r2]
 	movs r2, #0
-	bl func_0200d8f8
+	bl AssetDeps_Remove
 	ldr r0, data_02042fc0 @ =0x020d3570
 	ldr r0, [r0]
 	cmp r0, #0

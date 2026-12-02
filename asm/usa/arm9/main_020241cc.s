@@ -401,7 +401,7 @@ func_02024444: @ 0x02024444
 	ldr r0, [r0]
 	add r1, sp, #8
 	movs r2, #5
-	bl func_0200d2ec
+	bl LinkManager_Send
 	ldr r0, data_02024548 @ =0x027e0bac
 	ldr r1, [r0]
 	movs r0, #0xc3
@@ -1762,7 +1762,7 @@ func_02024f9c: @ 0x02024f9c
 	ldr r0, [r0]
 	add r1, sp, #0
 	movs r2, #0xc
-	bl func_0200d2ec
+	bl LinkManager_Send
 .L02024fe6:
 	ldr r3, data_02025004 @ =0x02096648
 	adds r0, r4, #0

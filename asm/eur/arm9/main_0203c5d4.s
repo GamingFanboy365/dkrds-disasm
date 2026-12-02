@@ -6833,7 +6833,7 @@ func_0203f704: @ 0x0203f704
 	bl operator_new
 	cmp r0, #0
 	beq .L0203f8f4
-	bl func_0200cf60
+	bl LinkManager_Ctor
 .L0203f8f4:
 	ldr r1, data_0203f970 @ =0x027e0bc0
 	str r0, [r1]

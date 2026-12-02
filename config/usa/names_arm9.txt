@@ -563,3 +563,15 @@
 0x02040f40 Hub_GetBossScene       # 0x79 -> 0x84 Tricky, 0x7A -> 0x86 Bubbler, 0x7B -> 0x85 Wally (Bluey), 0x7C -> 0x87 Smokey
 0x02040f34 Track_GetBossScene
 0x02040f70 Track_HasScene         # (scene, track): any of the five columns
+0x0200d94c AssetDeps_Remove       # (deps, id, list): swap-remove, counts the removal (+0x14/+0x18)
+# link manager (wireless message layer; 0x4540-byte object at 0x027E0BBC, alive in multiplayer menus/races)
+0x0200cfb0 LinkManager_Ctor
+0x0200d2ec LinkManager_Send       # (link, data, size, destination mask; 0xFFFF = everyone) -> -1 when not connected
+0x0200caa8 LinkMessage_Init       # (msg, data, size, destination mask, sequence)
+0x0200cb1c LinkManager_Enqueue    # outgoing queue at +0x21C4 (up to 0xC4 messages)
+0x0200d4b4 LinkManager_SetHandler # (link, message type, callback, context): table at +0x4380, 8 bytes per type
+0x0200d4dc LinkManager_ClearHandler # (link, message type, callback)
+0x02009428 Net_GetConnectedMask   # session slot 0x24: bitmap of connected players (used as LinkManager_Send destination masks)
+0x02009484 Net_GetPlayerCount     # session slot 0x30
+0x02009ee4 WifiSession_GetConnectedMask # DWC AID bitmap while connected (state 5)
+0x02009f2c WifiSession_GetPlayerCount   # popcount of slot 0x24

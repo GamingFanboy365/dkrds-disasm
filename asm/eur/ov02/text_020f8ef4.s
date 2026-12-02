@@ -5480,7 +5480,7 @@ ov02_func_020fb980: @ 0x020fb980
 	ldr r2, ov02_data_020fb9e8 @ =0x020fbd31
 	ldr r0, [r0]
 	movs r1, #0x16
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	pop {r3, pc}
 ov02_data_020fb9dc: @ 0x020fb9dc
 	.word 0x02104364
@@ -5538,7 +5538,7 @@ ov02_func_020fb9ec: @ 0x020fb9ec
 	ldr r2, ov02_data_020fba70 @ =0x020fbd31
 	ldr r0, [r0]
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	movs r0, #0
 	pop {r4, pc}
 ov02_data_020fba5c: @ 0x020fba5c

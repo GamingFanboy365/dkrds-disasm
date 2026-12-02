@@ -5299,7 +5299,7 @@ func_0204acb4: @ 0x0204acb4
 	ldr r0, [r0]
 	movs r1, #0x2a
 	adds r3, r5, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 .L0204acf0:
 	adds r0, r5, #0
 	adds r0, #0xd8
@@ -5311,7 +5311,7 @@ func_0204acb4: @ 0x0204acb4
 	ldr r0, [r0]
 	movs r1, #0x29
 	adds r3, r5, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 .L0204ad08:
 	cmp r4, #0
 	beq .L0204ad10
@@ -5828,7 +5828,7 @@ data_0204b0d8: @ 0x0204b0d8
 	bl func_020093c8
 	cmp r0, #0
 	beq .L0204b194
-	bl func_02009428
+	bl Net_GetConnectedMask
 	add r1, sp, #8
 	bl func_020094b8
 	b .L0204b1ba
@@ -6075,7 +6075,7 @@ func_0204b388: @ 0x0204b388
 	ldr r2, data_0204b528 @ =0x0204cbd1
 	ldr r0, [r0]
 	movs r1, #0x2a
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 .L0204b3a0:
 	adds r0, r4, #0
 	adds r0, #0xd8
@@ -6086,7 +6086,7 @@ func_0204b388: @ 0x0204b388
 	ldr r2, data_0204b52c @ =0x0204cb4d
 	ldr r0, [r0]
 	movs r1, #0x29
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 .L0204b3b6:
 	adds r1, r4, #0
 	ldr r0, data_0204b530 @ =0x027e0c48
@@ -6714,7 +6714,7 @@ func_0204b608: @ 0x0204b608
 	add r1, sp, #0x14
 	movs r2, #8
 	str r5, [sp, #0x18]
-	bl func_0200d2ec
+	bl LinkManager_Send
 	movs r0, #0x45
 	movs r1, #1
 	lsls r0, r0, #2
@@ -7385,7 +7385,7 @@ func_0204bdb8: @ 0x0204bdb8
 	add r1, sp, #0
 	movs r2, #8
 	str r5, [sp, #4]
-	bl func_0200d2ec
+	bl LinkManager_Send
 	movs r0, #2
 	lsls r0, r0, #0xa
 	str r0, [r4, #0x2c]

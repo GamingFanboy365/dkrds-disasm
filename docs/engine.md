@@ -20,6 +20,13 @@ Three session classes share the interface (vtables of 24 methods):
 | `0x02093484` | `0x0209E2D8` | derived from the base; installed temporarily by `0x020095F4`, which saves and later restores the previous session |
 | `0x020934F8` | `0x0209E360` | Nintendo Wi-Fi Connection: calls into overlay 5 and builds the matchmaking filter `game_mtype = 'DKR'` |
 
+Messages between consoles go through a **link manager** (a 0x4540-byte
+object at `0x027E0BBC`, created while multiplayer menus and races are
+active): `LinkManager_Send(link, data, size, destination mask)` queues a
+bit-packed message (up to 196 queued) for the players in the mask
+(`Net_GetConnectedMask()`, or `0xFFFF` for everyone), and each message
+type has one registered handler (`LinkManager_SetHandler`).
+
 ## Sprites
 
 2D sprites are 0x44-byte nodes (vtable `0x02093A9C`, `Sprite_Ctor`) kept

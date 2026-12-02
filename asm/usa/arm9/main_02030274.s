@@ -99,7 +99,7 @@ func_020302a4: @ 0x020302a4
 	add r1, sp, #0xc
 	ldr r0, [r0]
 	movs r2, #8
-	bl func_0200d2ec
+	bl LinkManager_Send
 .L02030338:
 	adds3 r4, r4, 1
 	adds3 r6, r6, 4

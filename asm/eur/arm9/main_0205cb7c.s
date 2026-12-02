@@ -4460,7 +4460,7 @@ func_0205eccc: @ 0x0205eccc
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ecee
-	bl func_0200cf60
+	bl LinkManager_Ctor
 .L0205ecee:
 	ldr r1, data_0205edfc @ =0x027e0bc0
 	str r0, [r1]
@@ -4470,7 +4470,7 @@ func_0205eccc: @ 0x0205eccc
 	ldr r0, [r0]
 	movs r1, #0x2e
 	movs r3, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	add r0, sp, #0xac
 	ldrh r1, [r0, #8]
 	adds3 r1, r1, 1
@@ -4569,7 +4569,7 @@ func_0205eccc: @ 0x0205eccc
 	ldr r2, data_0205ee00 @ =0x0205ee15
 	ldr r0, [r0]
 	movs r1, #0x2e
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	add sp, #0x12c
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46

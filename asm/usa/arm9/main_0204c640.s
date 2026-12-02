@@ -715,7 +715,7 @@ func_0204cb4c: @ 0x0204cb4c
 	movs r2, #0xc
 	str r4, [sp, #4]
 	str r7, [sp, #8]
-	bl func_0200d2ec
+	bl LinkManager_Send
 	cmp r4, #0
 	beq .L0204cbb2
 	ldr r0, [r6, #4]

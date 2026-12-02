@@ -1315,8 +1315,8 @@ func_0200ca48: @ 0x0200ca48
 	strb r2, [r1]
 	bx lr
 
-	thumb_func_start func_0200ca58
-func_0200ca58: @ 0x0200ca58
+	thumb_func_start LinkMessage_Init
+LinkMessage_Init: @ 0x0200ca58
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r0, r1, #0
@@ -1379,8 +1379,8 @@ func_0200ca98: @ 0x0200ca98
 data_0200cac8: @ 0x0200cac8
 	.word 0x000021b0
 
-	thumb_func_start func_0200cacc
-func_0200cacc: @ 0x0200cacc
+	thumb_func_start LinkManager_Enqueue
+LinkManager_Enqueue: @ 0x0200cacc
 	push {r3, r4, r5, r6}
 	adds r4, r1, #0
 	adds r2, r0, #0
@@ -2025,8 +2025,8 @@ data_0200cf58: @ 0x0200cf58
 data_0200cf5c: @ 0x0200cf5c
 	.word 0x027e0b9c
 
-	thumb_func_start func_0200cf60
-func_0200cf60: @ 0x0200cf60
+	thumb_func_start LinkManager_Ctor
+LinkManager_Ctor: @ 0x0200cf60
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0200cc40
@@ -2060,27 +2060,27 @@ func_0200cf60: @ 0x0200cf60
 	adds r0, r4, #0
 	movs r1, #5
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r2, data_0200cff8 @ =0x0200d6d1
 	adds r0, r4, #0
 	movs r1, #1
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r2, data_0200cffc @ =0x0200d621
 	adds r0, r4, #0
 	movs r1, #2
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r2, data_0200d000 @ =0x0200d781
 	adds r0, r4, #0
 	movs r1, #3
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	ldr r2, data_0200d004 @ =0x0200d81d
 	adds r0, r4, #0
 	movs r1, #6
 	adds r3, r4, #0
-	bl func_0200d460
+	bl LinkManager_SetHandler
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2112,23 +2112,23 @@ func_0200d008: @ 0x0200d008
 	ldr r2, data_0200d050 @ =0x0200d7ad
 	movs r1, #5
 	adds r4, r0, #0
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r2, data_0200d054 @ =0x0200d6d1
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r2, data_0200d058 @ =0x0200d621
 	adds r0, r4, #0
 	movs r1, #2
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r2, data_0200d05c @ =0x0200d781
 	adds r0, r4, #0
 	movs r1, #3
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	ldr r2, data_0200d060 @ =0x0200d81d
 	adds r0, r4, #0
 	movs r1, #6
-	bl func_0200d488
+	bl LinkManager_ClearHandler
 	adds r0, r4, #0
 	bl func_0200cc68
 	adds r0, r4, #0
@@ -2371,7 +2371,7 @@ func_0200d134: @ 0x0200d134
 	ldr r0, data_0200d294 @ =0x027e0bac
 	ldr r0, [r0]
 	str r0, [sp, #4]
-	bl func_02009418
+	bl Net_GetConnectedMask
 	adds r4, r0, #0
 	movs r3, #1
 	lsls r3, r4
@@ -2455,11 +2455,11 @@ func_0200d29c: @ 0x0200d29c
 	ldr r3, [sp, #4]
 	add r0, sp, #8
 	adds r2, r7, #0
-	bl func_0200ca58
+	bl LinkMessage_Init
 	ldr r0, data_0200d2fc @ =0x000021c4
 	add r1, sp, #8
 	adds r0, r5, r0
-	bl func_0200cacc
+	bl LinkManager_Enqueue
 	ldr r0, data_0200d300 @ =0x00004524
 	add sp, #0x34
 	ldr r1, [r5, r0]
@@ -2525,7 +2525,7 @@ func_0200d318: @ 0x0200d318
 	strb r1, [r2, #3]
 	strb r0, [r2, #4]
 	strb r4, [r2, #5]
-	bl func_02009418
+	bl Net_GetConnectedMask
 	adds r4, r0, #0
 	movs r3, #1
 	lsls r3, r4
@@ -2589,7 +2589,7 @@ func_0200d3cc: @ 0x0200d3cc
 	ldrb r0, [r5, r0]
 	cmp r0, #0
 	beq .L0200d41e
-	bl func_02009474
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	ble .L0200d41e
 	ldr r0, data_0200d45c @ =0x00004536
@@ -2599,7 +2599,7 @@ func_0200d3cc: @ 0x0200d3cc
 	beq .L0200d41e
 	bl func_020093d8
 	adds r6, r0, #0
-	bl func_02009418
+	bl Net_GetConnectedMask
 	movs r1, #1
 	lsls r1, r0
 	adds r0, r6, #0
@@ -2652,8 +2652,8 @@ data_0200d458: @ 0x0200d458
 data_0200d45c: @ 0x0200d45c
 	.word 0x00004536
 
-	thumb_func_start func_0200d460
-func_0200d460: @ 0x0200d460
+	thumb_func_start LinkManager_SetHandler
+LinkManager_SetHandler: @ 0x0200d460
 	push {r3, r4, r5, r6}
 	lsls r6, r1, #3
 	ldr r1, data_0200d484 @ =0x00004380
@@ -2676,8 +2676,8 @@ func_0200d460: @ 0x0200d460
 data_0200d484: @ 0x0200d484
 	.word 0x00004380
 
-	thumb_func_start func_0200d488
-func_0200d488: @ 0x0200d488
+	thumb_func_start LinkManager_ClearHandler
+LinkManager_ClearHandler: @ 0x0200d488
 	ldr r3, data_0200d4a0 @ =0x00004380
 	lsls r1, r1, #3
 	adds r3, r0, r3
@@ -2752,10 +2752,10 @@ func_0200d4a4: @ 0x0200d4a4
 	ldrb r2, [r3, r2]
 	ldr r3, [sp, #8]
 	adds r1, r7, r5
-	bl func_0200ca58
+	bl LinkMessage_Init
 	ldr r0, [sp, #0xc]
 	add r1, sp, #0x18
-	bl func_0200cacc
+	bl LinkManager_Enqueue
 	str r0, [sp, #0x10]
 	cmp r0, #0
 	beq .L0200d548
@@ -2881,11 +2881,11 @@ func_0200d5d0: @ 0x0200d5d0
 	add r1, sp, #4
 	movs r2, #2
 	lsrs r3, r3, #0x10
-	bl func_0200ca58
+	bl LinkMessage_Init
 	adds r4, #0xc
 	adds r0, r4, #0
 	add r1, sp, #8
-	bl func_0200cacc
+	bl LinkManager_Enqueue
 .L0200d618:
 	add sp, #0x34
 	pop {r4, r5, pc}
@@ -3283,8 +3283,8 @@ AssetDeps_Add: @ 0x0200d8cc
 	str r1, [r0, #0x10]
 	bx lr
 
-	thumb_func_start func_0200d8f8
-func_0200d8f8: @ 0x0200d8f8
+	thumb_func_start AssetDeps_Remove
+AssetDeps_Remove: @ 0x0200d8f8
 	push {r3, r4, r5, r6, r7, lr}
 	adds r3, r1, #0
 	movs r1, #1

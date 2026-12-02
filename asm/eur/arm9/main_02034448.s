@@ -1661,7 +1661,7 @@ func_02034e44: @ 0x02034e44
 .L02035104:
 	cmp r1, #0
 	beq .L02035112
-	bl func_02009418
+	bl Net_GetConnectedMask
 	ldr r1, data_020351e8 @ =0x000008ac
 	str r0, [r4, r1]
 	b .L02035118

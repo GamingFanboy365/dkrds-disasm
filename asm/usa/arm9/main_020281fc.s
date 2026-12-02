@@ -998,7 +998,7 @@ func_020288d8: @ 0x020288d8
 	bne .L020289f8
 	bl Net_GetLocalPlayerIdUnchecked
 	adds r6, r0, #0
-	bl func_02009428
+	bl Net_GetConnectedMask
 	cmp r6, r0
 	bne .L020289a4
 	adds r0, r5, #0
@@ -1030,7 +1030,7 @@ func_020288d8: @ 0x020288d8
 	add r1, sp, #0x10
 	movs r2, #8
 	str r5, [sp, #0x14]
-	bl func_0200d2ec
+	bl LinkManager_Send
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 .L020289a4:
@@ -1055,7 +1055,7 @@ func_020288d8: @ 0x020288d8
 	adds r3, r1, #0
 	blx Bits_WriteAt
 	str r5, [sp, #0xc]
-	bl func_02009428
+	bl Net_GetConnectedMask
 	adds r4, r0, #0
 	movs r3, #1
 	ldr r0, data_02028a08 @ =0x027e0bbc
@@ -1065,7 +1065,7 @@ func_020288d8: @ 0x020288d8
 	add r1, sp, #8
 	movs r2, #8
 	lsrs r3, r3, #0x10
-	bl func_0200d2ec
+	bl LinkManager_Send
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 .L020289f0:
@@ -1100,7 +1100,7 @@ func_02028a10: @ 0x02028a10
 	movs r6, #0
 	bl Net_GetLocalPlayerIdUnchecked
 	adds r7, r0, #0
-	bl func_02009428
+	bl Net_GetConnectedMask
 	cmp r7, r0
 	bne .L02028a5c
 	ldr r1, [r5, #0x18]
@@ -1141,7 +1141,7 @@ func_02028a10: @ 0x02028a10
 	bl func_0202886c
 	bl Net_GetLocalPlayerIdUnchecked
 	adds r6, r0, #0
-	bl func_02009428
+	bl Net_GetConnectedMask
 	cmp r6, r0
 	bne .L02028ad8
 	movs r1, #0
@@ -1176,7 +1176,7 @@ func_02028a10: @ 0x02028a10
 	add r1, sp, #8
 	movs r2, #8
 	str r5, [sp, #0xc]
-	bl func_0200d2ec
+	bl LinkManager_Send
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 .L02028ad4:

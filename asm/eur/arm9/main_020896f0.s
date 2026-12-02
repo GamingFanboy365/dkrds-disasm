@@ -8320,8 +8320,8 @@ data_02094d04: @ 0x02094d04
 data_02094d78: @ 0x02094d78
 	.word func_02009b90, func_02009b94, func_02009c34, func_02009dd4
 	.word func_02009e54, func_02009e68, func_02009e7c, func_02009e90
-	.word func_02009ec8, func_02009ed4, func_02009f58, func_02009f80
-	.word func_02009f1c, func_02009f40, func_02009f00, func_02009fa0
+	.word func_02009ec8, WifiSession_GetConnectedMask, func_02009f58, func_02009f80
+	.word WifiSession_GetPlayerCount, func_02009f40, func_02009f00, func_02009fa0
 	.word func_0200a6c8, func_0200a6d4, func_0200a6e0, func_0200a16c
 	.word func_0200a268, func_0200a724, func_0200a760, func_0200a7a8
 	.word func_0200a234, func_0200a7b8, func_0200a6ec, 0x00000000

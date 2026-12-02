@@ -6526,7 +6526,7 @@ Game_ChangeScene: @ 0x0203f398
 	bl operator_new
 	cmp r0, #0
 	beq .L0203f584
-	bl func_0200cfb0
+	bl LinkManager_Ctor
 .L0203f584:
 	ldr r1, data_0203f600 @ =0x027e0bbc
 	str r0, [r1]

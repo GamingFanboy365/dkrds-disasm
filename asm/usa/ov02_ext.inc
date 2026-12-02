@@ -97,8 +97,8 @@
 	.thumb_set func_020093c8, 0x020093c9
 	.thumb_set func_020093e8, 0x020093e9
 	.thumb_set func_020093fc, 0x020093fd
-	.thumb_set func_02009428, 0x02009429
-	.thumb_set func_02009484, 0x02009485
+	.thumb_set Net_GetConnectedMask, 0x02009429
+	.thumb_set Net_GetPlayerCount, 0x02009485
 	.thumb_set func_02009498, 0x02009499
 	.thumb_set func_020094a8, 0x020094a9
 	.thumb_set func_020094b8, 0x020094b9
@@ -147,14 +147,14 @@
 	.thumb_set func_0200bb30, 0x0200bb31
 	.thumb_set func_0200bcf0, 0x0200bcf1
 	.thumb_set func_0200be74, 0x0200be75
-	.thumb_set func_0200cfb0, 0x0200cfb1
+	.thumb_set LinkManager_Ctor, 0x0200cfb1
 	.thumb_set func_0200d058, 0x0200d059
-	.thumb_set func_0200d2ec, 0x0200d2ed
+	.thumb_set LinkManager_Send, 0x0200d2ed
 	.thumb_set func_0200d358, 0x0200d359
 	.thumb_set func_0200d36c, 0x0200d36d
 	.thumb_set func_0200d420, 0x0200d421
-	.thumb_set func_0200d4b4, 0x0200d4b5
-	.thumb_set func_0200d4dc, 0x0200d4dd
+	.thumb_set LinkManager_SetHandler, 0x0200d4b5
+	.thumb_set LinkManager_ClearHandler, 0x0200d4dd
 	.thumb_set func_0200d7ec, 0x0200d7ed
 	.thumb_set Asset_Get, 0x0200e09d
 	.thumb_set Asset_GetThunk, 0x0200e0cd

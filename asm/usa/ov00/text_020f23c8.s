@@ -4889,7 +4889,7 @@ ov00_func_020f45fc: @ 0x020f45fc
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov00_020f4826
-	bl func_02009484
+	bl Net_GetPlayerCount
 	cmp r0, #5
 	ble .Lov00_020f4826
 	ldr r0, [sp, #0x24]

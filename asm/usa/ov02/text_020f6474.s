@@ -904,7 +904,7 @@ ov02_func_020f6adc: @ 0x020f6adc
 	ldr r0, [r0]
 	add r1, sp, #0
 	movs r2, #0x15
-	bl func_0200d2ec
+	bl LinkManager_Send
 .Lov02_020f6b46:
 	ldr r0, ov02_data_020f6b50 @ =0x0000146c
 	movs r1, #0
@@ -4761,7 +4761,7 @@ ov02_func_020f89a4: @ 0x020f89a4
 	ldr r2, ov02_data_020f8a0c @ =0x020f8d55
 	ldr r0, [r0]
 	movs r1, #0x16
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 ov02_data_020f8a00: @ 0x020f8a00
@@ -4819,7 +4819,7 @@ ov02_func_020f8a10: @ 0x020f8a10
 	ldr r2, ov02_data_020f8a94 @ =0x020f8d55
 	ldr r0, [r0]
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	movs r0, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -4975,7 +4975,7 @@ ov02_func_020f8a98: @ 0x020f8a98
 	ldr r3, ov02_data_020f8d24 @ =0x0000ffff
 	ldr r0, [r0]
 	movs r2, #0x14
-	bl func_0200d2ec
+	bl LinkManager_Send
 .Lov02_020f8bbe:
 	movs r0, #3
 	str r0, [r4, #0x18]

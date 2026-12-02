@@ -735,7 +735,7 @@ ov00_func_020ea7e8: @ 0x020ea7e8
 	str r1, [r0]
 	bl Net_GetLocalPlayerIdUnchecked
 	adds r6, r0, #0
-	bl func_02009428
+	bl Net_GetConnectedMask
 	cmp r6, r0
 	bne .Lov00_020ea880
 	adds r0, r5, #0
@@ -782,7 +782,7 @@ ov00_func_020ea7e8: @ 0x020ea7e8
 	ldr r0, [r0]
 	add r1, sp, #8
 	movs r2, #8
-	bl func_0200d2ec
+	bl LinkManager_Send
 	add sp, #0x10
 	pop {r4, r5, r6, pc}
 .Lov00_020ea880:
@@ -807,7 +807,7 @@ ov00_func_020ea7e8: @ 0x020ea7e8
 	adds r3, r1, #0
 	blx Bits_WriteAt
 	str r5, [sp, #4]
-	bl func_02009428
+	bl Net_GetConnectedMask
 	adds r4, r0, #0
 	movs r3, #1
 	ldr r0, ov00_data_020ea8cc @ =0x027e0bbc
@@ -817,7 +817,7 @@ ov00_func_020ea7e8: @ 0x020ea7e8
 	add r1, sp, #0
 	movs r2, #8
 	lsrs r3, r3, #0x10
-	bl func_0200d2ec
+	bl LinkManager_Send
 .Lov00_020ea8c8:
 	add sp, #0x10
 	pop {r4, r5, r6, pc}
@@ -905,7 +905,7 @@ ov00_func_020ea8d4: @ 0x020ea8d4
 .Lov00_020ea966:
 	bl Net_GetLocalPlayerIdUnchecked
 	adds r6, r0, #0
-	bl func_02009428
+	bl Net_GetConnectedMask
 	cmp r6, r0
 	bne .Lov00_020ea98c
 	movs r1, #0
@@ -921,7 +921,7 @@ ov00_func_020ea8d4: @ 0x020ea8d4
 .Lov00_020ea98c:
 	bl Net_GetLocalPlayerIdUnchecked
 	adds r6, r0, #0
-	bl func_02009428
+	bl Net_GetConnectedMask
 	cmp r6, r0
 	bne .Lov00_020eaa1a
 	adds r0, r5, #0
@@ -979,7 +979,7 @@ ov00_func_020ea8d4: @ 0x020ea8d4
 	ldr r0, [r0]
 	add r1, sp, #8
 	movs r2, #8
-	bl func_0200d2ec
+	bl LinkManager_Send
 	add sp, #0x10
 	pop {r4, r5, r6, pc}
 .Lov00_020eaa1a:
@@ -1748,7 +1748,7 @@ ov00_func_020eae38: @ 0x020eae38
 	ldr r0, [r0]
 	add r1, sp, #0x1c
 	movs r2, #0x10
-	bl func_0200d2ec
+	bl LinkManager_Send
 	ldr r3, ov00_data_020eb040 @ =0x020f8234
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -1905,7 +1905,7 @@ ov00_func_020eb044: @ 0x020eb044
 	ldr r0, [r0]
 	add r1, sp, #8
 	movs r2, #0x10
-	bl func_0200d2ec
+	bl LinkManager_Send
 	ldr r3, ov00_data_020eb160 @ =0x020f822c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -2045,7 +2045,7 @@ ov00_func_020eb164: @ 0x020eb164
 	ldr r0, [r0]
 	add r1, sp, #0
 	movs r2, #9
-	bl func_0200d2ec
+	bl LinkManager_Send
 .Lov00_020eb25e:
 	add sp, #0xc
 	pop {r4, r5, pc}
@@ -3050,7 +3050,7 @@ ov00_func_020eb8d8: @ 0x020eb8d8
 	bne .Lov00_020eba30
 	bl Net_GetLocalPlayerIdUnchecked
 	adds r6, r0, #0
-	bl func_02009428
+	bl Net_GetConnectedMask
 	cmp r6, r0
 	bne .Lov00_020eba30
 	ldr r0, ov00_data_020eba78 @ =0x027e0bc8
@@ -3739,7 +3739,7 @@ ov00_func_020ebeb0: @ 0x020ebeb0
 	str r1, [r0]
 	bl Net_GetLocalPlayerIdUnchecked
 	adds r6, r0, #0
-	bl func_02009428
+	bl Net_GetConnectedMask
 	cmp r6, r0
 	bne .Lov00_020ebfa6
 	adds r0, r5, #0
@@ -3771,7 +3771,7 @@ ov00_func_020ebeb0: @ 0x020ebeb0
 	add r1, sp, #8
 	movs r2, #8
 	str r5, [sp, #0xc]
-	bl func_0200d2ec
+	bl LinkManager_Send
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 .Lov00_020ebfa6:
@@ -3796,7 +3796,7 @@ ov00_func_020ebeb0: @ 0x020ebeb0
 	adds r3, r1, #0
 	blx Bits_WriteAt
 	str r5, [sp, #4]
-	bl func_02009428
+	bl Net_GetConnectedMask
 	adds r4, r0, #0
 	movs r3, #1
 	ldr r0, ov00_data_020ec02c @ =0x027e0bbc
@@ -3806,7 +3806,7 @@ ov00_func_020ebeb0: @ 0x020ebeb0
 	add r1, sp, #0
 	movs r2, #8
 	lsrs r3, r3, #0x10
-	bl func_0200d2ec
+	bl LinkManager_Send
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 .Lov00_020ebff2:
@@ -3864,7 +3864,7 @@ ov00_func_020ec034: @ 0x020ec034
 .Lov00_020ec054:
 	bl Net_GetLocalPlayerIdUnchecked
 	adds r6, r0, #0
-	bl func_02009428
+	bl Net_GetConnectedMask
 	cmp r6, r0
 	bne .Lov00_020ec07a
 	movs r1, #0
@@ -3888,7 +3888,7 @@ ov00_func_020ec034: @ 0x020ec034
 	bl ov00_func_020eb8d8
 	bl Net_GetLocalPlayerIdUnchecked
 	adds r6, r0, #0
-	bl func_02009428
+	bl Net_GetConnectedMask
 	cmp r6, r0
 	beq .Lov00_020ec09e
 .Lov00_020ec09c:
@@ -3926,7 +3926,7 @@ ov00_func_020ec034: @ 0x020ec034
 	add r1, sp, #8
 	movs r2, #8
 	str r5, [sp, #0xc]
-	bl func_0200d2ec
+	bl LinkManager_Send
 	add sp, #0x10
 	pop {r4, r5, r6, pc}
 .Lov00_020ec0ec:
@@ -4246,7 +4246,7 @@ ov00_func_020ec290: @ 0x020ec290
 	ldr r0, [r0]
 	add r1, sp, #0xc
 	movs r2, #0x13
-	bl func_0200d2ec
+	bl LinkManager_Send
 	adds r0, r5, #0
 	bl ov00_func_020ec204
 	add sp, #0x20
@@ -5641,43 +5641,43 @@ ov00_data_020ecdb8: @ 0x020ecdb8
 	ldr r0, [r0]
 	movs r1, #0x1d
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, ov00_data_020ed008 @ =0x027e0bbc
 	ldr r2, ov00_data_020ed010 @ =0x020ef1cd
 	ldr r0, [r0]
 	movs r1, #0x1e
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, ov00_data_020ed008 @ =0x027e0bbc
 	ldr r2, ov00_data_020ed014 @ =0x020ef231
 	ldr r0, [r0]
 	movs r1, #0x1f
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, ov00_data_020ed008 @ =0x027e0bbc
 	ldr r2, ov00_data_020ed018 @ =0x020ef309
 	ldr r0, [r0]
 	movs r1, #0x1b
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, ov00_data_020ed008 @ =0x027e0bbc
 	ldr r2, ov00_data_020ed01c @ =0x020ef359
 	ldr r0, [r0]
 	movs r1, #0x1c
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, ov00_data_020ed008 @ =0x027e0bbc
 	ldr r2, ov00_data_020ed020 @ =0x020ef365
 	ldr r0, [r0]
 	movs r1, #0x1a
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, ov00_data_020ed008 @ =0x027e0bbc
 	ldr r2, ov00_data_020ed024 @ =0x020ef381
 	ldr r0, [r0]
 	movs r1, #7
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 .Lov00_020ecee2:
 	movs r5, #0
 	ldr r6, ov00_data_020ed028 @ =0x020d0f90
@@ -6833,7 +6833,7 @@ ov00_func_020ed564: @ 0x020ed564
 	ldr r0, [r0]
 	add r1, sp, #0x64
 	movs r2, #4
-	bl func_0200d2ec
+	bl LinkManager_Send
 	b .Lov00_020edac6
 .Lov00_020ed7ec:
 	movs r2, #0x22
@@ -6978,7 +6978,7 @@ ov00_data_020ed88c: @ 0x020ed88c
 	ldr r3, ov00_data_020edb24 @ =0x0000ffff
 	adds r1, #1
 	movs r2, #0xa
-	bl func_0200d2ec
+	bl LinkManager_Send
 	ldr r0, ov00_data_020edb28 @ =0x0000077c
 	movs r3, #1
 	strb r3, [r6, r0]
@@ -7140,7 +7140,7 @@ ov00_data_020ed88c: @ 0x020ed88c
 	ldr r0, [r0]
 	add r1, sp, #0x68
 	movs r2, #9
-	bl func_0200d2ec
+	bl LinkManager_Send
 .Lov00_020eda54:
 	movs r2, #0x22
 	lsls r2, r2, #4
@@ -7596,7 +7596,7 @@ ov00_func_020edb50: @ 0x020edb50
 	add r1, sp, #0x10
 	ldr r0, [r0]
 	movs r2, #2
-	bl func_0200d2ec
+	bl LinkManager_Send
 	adds r0, r5, #0
 	bl ov00_func_020edf50
 	bl Net_GetLocalPlayerId

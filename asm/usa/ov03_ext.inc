@@ -106,7 +106,7 @@
 	.thumb_set func_02008c74, 0x02008c75
 	.thumb_set func_02008d40, 0x02008d41
 	.thumb_set AssetDeps_Add, 0x0200d921
-	.thumb_set func_0200d94c, 0x0200d94d
+	.thumb_set AssetDeps_Remove, 0x0200d94d
 	.thumb_set func_0200d9d4, 0x0200d9d5
 	.thumb_set Asset_GetThunk, 0x0200e0cd
 	.thumb_set ObjectBase_Dtor, 0x0200e545

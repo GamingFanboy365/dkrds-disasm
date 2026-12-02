@@ -560,3 +560,15 @@
 0x020413d0 Track_GetBossScene
 0x020413dc Hub_GetBossScene
 0x0204140c Track_HasScene
+# propagated from usa arm9 by fingerprint
+0x0200ca58 LinkMessage_Init
+0x0200cacc LinkManager_Enqueue
+0x0200cf60 LinkManager_Ctor
+0x0200d460 LinkManager_SetHandler
+0x0200d488 LinkManager_ClearHandler
+0x0200d8f8 AssetDeps_Remove
+# propagated from usa arm9 by fingerprint
+0x02009418 Net_GetConnectedMask
+0x02009474 Net_GetPlayerCount
+0x02009ed4 WifiSession_GetConnectedMask
+0x02009f1c WifiSession_GetPlayerCount

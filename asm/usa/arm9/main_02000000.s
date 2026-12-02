@@ -903,7 +903,7 @@ func_020010bc: @ 0x020010bc
 	adds3 r5, r5, 1
 	cmp r5, #7
 	blt .L02001266
-	bl func_02009484
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	ldr r0, [r4, #0x1c]
 	ble .L020012c0
@@ -990,7 +990,7 @@ func_020010bc: @ 0x020010bc
 	blt .L0200131c
 	bl func_0200b170
 	adds r5, r0, #0
-	bl func_02009484
+	bl Net_GetPlayerCount
 	cmp r5, r0
 	bne .L0200135e
 	bl func_0200b170
@@ -1085,7 +1085,7 @@ data_020013f4: @ 0x020013f4
 	add sp, #0x40
 	pop {r4, r5, r6, pc}
 .L02001402:
-	bl func_02009484
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	bne .L02001496
 	adds r0, r4, #0
@@ -1173,7 +1173,7 @@ data_020013f4: @ 0x020013f4
 	str r1, [r4, r0]
 	pop {r4, r5, r6, pc}
 .L020014b4:
-	bl func_02009484
+	bl Net_GetPlayerCount
 	ldr r1, data_020015e8 @ =0x00004908
 	ldr r2, [r4, r1]
 	cmp r2, r0
@@ -1188,7 +1188,7 @@ data_020013f4: @ 0x020013f4
 	cmp r1, r0
 	bls .L020015cc
 .L020014d2:
-	bl func_02009484
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	ble .L020014e6
 	adds r0, r4, #0
@@ -1257,7 +1257,7 @@ data_020013f4: @ 0x020013f4
 	ldr r0, [r0]
 	add r1, sp, #4
 	movs r2, #0x10
-	bl func_0200d2ec
+	bl LinkManager_Send
 	ldr r0, data_020015fc @ =0x027e0b88
 	movs r1, #1
 	strb r1, [r0]
@@ -1265,7 +1265,7 @@ data_020013f4: @ 0x020013f4
 	movs r1, #2
 	bl func_02001000
 .L02001580:
-	bl func_02009484
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	bne .L020015cc
 	adds r0, r4, #0
@@ -1388,13 +1388,13 @@ func_02001600: @ 0x02001600
 	ldr r0, [r0]
 	movs r1, #0x16
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, data_02001704 @ =0x027e0bbc
 	ldr r2, data_0200170c @ =0x02002005
 	ldr r0, [r0]
 	movs r1, #0x23
 	adds r3, r4, #0
-	bl func_0200d4b4
+	bl LinkManager_SetHandler
 	ldr r0, data_02001704 @ =0x027e0bbc
 	movs r1, #1
 	ldr r0, [r0]
@@ -1498,12 +1498,12 @@ func_02001720: @ 0x02001720
 	ldr r2, data_02001790 @ =0x02001f65
 	ldr r0, [r0]
 	movs r1, #0x16
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	ldr r0, data_0200178c @ =0x027e0bbc
 	ldr r2, data_02001794 @ =0x02002005
 	ldr r0, [r0]
 	movs r1, #0x23
-	bl func_0200d4dc
+	bl LinkManager_ClearHandler
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_02001780: @ 0x02001780
@@ -1812,7 +1812,7 @@ func_020017a4: @ 0x020017a4
 	movs r3, #6
 	bl G2x_SetBlendAlpha_
 .L020019f0:
-	bl func_02009484
+	bl Net_GetPlayerCount
 	cmp r0, #0
 	ble .L02001a3a
 	adds r0, r4, #0
@@ -1995,7 +1995,7 @@ data_02001b10: @ 0x02001b10
 	ldr r0, [r0]
 	add r1, sp, #0x58
 	movs r2, #0x10
-	bl func_0200d2ec
+	bl LinkManager_Send
 	b .L02001f4e
 .L02001b74:
 	cmp r5, #0
@@ -2059,7 +2059,7 @@ data_02001b10: @ 0x02001b10
 	ldr r0, [r0]
 	add r1, sp, #0x48
 	movs r2, #0x10
-	bl func_0200d2ec
+	bl LinkManager_Send
 .L02001c02:
 	ldr r0, data_02001e80 @ =0x00004914
 	movs r1, #1
@@ -2145,7 +2145,7 @@ data_02001b10: @ 0x02001b10
 	ldr r0, [r0]
 	movs r2, #0x14
 	strb r5, [r1, #0x10]
-	bl func_0200d2ec
+	bl LinkManager_Send
 .L02001cb8:
 	bl func_020548a0
 	ldr r0, data_02001e74 @ =0x027e0bbc
@@ -2296,7 +2296,7 @@ data_02001b10: @ 0x02001b10
 	ldr r0, [r0]
 	add r1, sp, #0x14
 	movs r2, #0x12
-	bl func_0200d2ec
+	bl LinkManager_Send
 	ldr r0, data_02001e94 @ =0x00005948
 	ldr r1, [r4, r0]
 	adds3 r1, r1, 1
