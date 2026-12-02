@@ -757,7 +757,7 @@ DWCi_SendResvCommandToFriend: @ 0x02132790
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov05_02132862:
 	movs r7, #1
-	bl ov05_func_0212db74
+	bl DWCi_GetUserData
 	adds r6, r0, #0
 	bl DWCi_GetMatchCnt
 	adds r5, r0, #0
@@ -4152,13 +4152,13 @@ DWCi_HandleQR2Error: @ 0x021343fc
 	lsls r1, r1, #8
 	adds r0, r6, #0
 	subs r1, r4, r1
-	bl ov05_func_0212db88
+	bl DWCi_StopLogin
 	b .Lov05_0213448a
 .Lov05_02134468:
 	ldr r1, ov05_data_02134490 @ =0x00012110
 	adds r0, r6, #0
 	subs r1, r4, r1
-	bl ov05_func_0212e4a4
+	bl DWCi_StopFriendProcess
 	b .Lov05_0213448a
 .Lov05_02134474:
 	ldr r1, ov05_data_02134494 @ =0x00014820
@@ -4997,7 +4997,7 @@ DWCi_QR2ServerKeyCallback: @ 0x02134a84
 	ldr r2, ov05_data_02134b60 @ =0x02147330
 	adds r0, r4, #0
 	ldr r1, [r2, r1]
-	bl qr2_buffer_add
+	bl qr2_buffer_addA
 	pop {r4, pc}
 .Lov05_02134b4a:
 	ldr r2, ov05_data_02134b60 @ =0x02147330
@@ -5037,25 +5037,25 @@ DWCi_QR2KeyListCallback: @ 0x02134b6c
 .Lov05_02134b7c:
 	adds r0, r6, #0
 	movs r1, #8
-	bl ov05_func_0210dd6c
+	bl qr2_keybuffer_add
 	adds r0, r6, #0
 	movs r1, #0xa
-	bl ov05_func_0210dd6c
+	bl qr2_keybuffer_add
 	adds r0, r6, #0
 	movs r1, #0x32
-	bl ov05_func_0210dd6c
+	bl qr2_keybuffer_add
 	adds r0, r6, #0
 	movs r1, #0x33
-	bl ov05_func_0210dd6c
+	bl qr2_keybuffer_add
 	adds r0, r6, #0
 	movs r1, #0x34
-	bl ov05_func_0210dd6c
+	bl qr2_keybuffer_add
 	adds r0, r6, #0
 	movs r1, #0x35
-	bl ov05_func_0210dd6c
+	bl qr2_keybuffer_add
 	adds r0, r6, #0
 	movs r1, #0x36
-	bl ov05_func_0210dd6c
+	bl qr2_keybuffer_add
 	ldr r5, ov05_data_02134bd0 @ =0x02147328
 	movs r4, #0
 .Lov05_02134bb8:
@@ -5063,7 +5063,7 @@ DWCi_QR2KeyListCallback: @ 0x02134b6c
 	cmp r1, #0
 	beq .Lov05_02134bc4
 	adds r0, r6, #0
-	bl ov05_func_0210dd6c
+	bl qr2_keybuffer_add
 .Lov05_02134bc4:
 	adds3 r4, r4, 1
 	adds r5, #0xc
@@ -5226,7 +5226,7 @@ DWCi_QR2ClientMsgCallback: @ 0x02134c8c
 	ldrh r3, [r4, #0xa]
 	ldr r1, [sp, #0x1c]
 	ldr r2, [sp, #0x18]
-	bl ov05_func_0213178c
+	bl DWCi_ProcessRecvMatchCommand
 	cmp r0, #0
 	beq .Lov05_02134d18
 	ldrb r0, [r4, #9]
@@ -5668,7 +5668,7 @@ DWCi_IsSendable: @ 0x02135058
 	pop {r3, r4, r5, pc}
 .Lov05_02135082:
 	adds r0, r4, #0
-	bl ov05_func_02135554
+	bl DWCs_GetSendState
 	cmp r0, #1
 	bne .Lov05_02135090
 	movs r0, #0
@@ -5735,7 +5735,7 @@ DWCi_SendReliable: @ 0x021350c0
 	add r1, sp, #8
 	movs r2, #8
 	movs r3, #1
-	bl DWCi_GT2Send
+	bl DWCs_Send
 	ldr r0, ov05_data_0213516c @ =0x02147a80
 	ldr r1, [r0]
 	movs r0, #0x61
@@ -5757,7 +5757,7 @@ DWCi_SendReliable: @ 0x021350c0
 	adds r0, r5, #0
 	adds r2, r6, #0
 	movs r3, #1
-	bl DWCi_GT2Send
+	bl DWCs_Send
 	ldr r0, [r4, #0xc]
 	adds r1, r0, r6
 	str r1, [r4, #0xc]
@@ -5861,7 +5861,7 @@ DWC_SendUnreliable: @ 0x021351b4
 	adds r1, r6, #0
 	adds r2, r4, #0
 	movs r3, #0
-	bl DWCi_GT2Send
+	bl DWCs_Send
 	ldr r0, ov05_data_0213520c @ =0x02147a80
 	ldr r1, [r0]
 	movs r0, #6
@@ -5926,7 +5926,7 @@ DWC_SetRecvBuffer: @ 0x02135254
 	bl DWCs_GetTransConnection
 	adds r4, r0, #0
 	adds r0, r7, #0
-	bl ov05_func_02135568
+	bl DWCs_GetRecvState
 	cmp r0, #2
 	bne .Lov05_02135270
 	movs r0, #0
@@ -6217,7 +6217,7 @@ DWCi_TransportProcess: @ 0x021353e0
 	cmp r5, r0
 	beq .Lov05_021354d4
 	adds r0, r5, #0
-	bl ov05_func_02135554
+	bl DWCs_GetSendState
 	cmp r0, #1
 	bne .Lov05_021354d4
 	adds r0, r5, #0
@@ -6245,7 +6245,7 @@ DWCi_TransportProcess: @ 0x021353e0
 	adds r1, r2, r1
 	adds r2, r6, #0
 	movs r3, #1
-	bl DWCi_GT2Send
+	bl DWCs_Send
 	ldr r0, [r4, #0xc]
 	adds r1, r0, r6
 	str r1, [r4, #0xc]
@@ -6344,8 +6344,8 @@ DWCs_GetTransConnection: @ 0x02135544
 ov05_data_02135550: @ 0x02135550
 	.word 0x02147a80
 
-	thumb_func_start ov05_func_02135554
-ov05_func_02135554: @ 0x02135554
+	thumb_func_start DWCs_GetSendState
+DWCs_GetSendState: @ 0x02135554
 	ldr r1, ov05_data_02135564 @ =0x02147a80
 	ldr r2, [r1]
 	movs r1, #0x30
@@ -6357,8 +6357,8 @@ ov05_func_02135554: @ 0x02135554
 ov05_data_02135564: @ 0x02135564
 	.word 0x02147a80
 
-	thumb_func_start ov05_func_02135568
-ov05_func_02135568: @ 0x02135568
+	thumb_func_start DWCs_GetRecvState
+DWCs_GetRecvState: @ 0x02135568
 	ldr r1, ov05_data_02135578 @ =0x02147a80
 	ldr r2, [r1]
 	movs r1, #0x30
@@ -6370,8 +6370,8 @@ ov05_func_02135568: @ 0x02135568
 ov05_data_02135578: @ 0x02135578
 	.word 0x02147a80
 
-	thumb_func_start DWCi_GT2Send
-DWCi_GT2Send: @ 0x0213557c
+	thumb_func_start DWCs_Send
+DWCs_Send: @ 0x0213557c
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	adds r4, r2, #0
@@ -6390,7 +6390,7 @@ ov05_func_02135594: @ 0x02135594
 	adds r6, r2, #0
 	bl DWCi_GetConnectionAID
 	adds r4, r0, #0
-	bl ov05_func_02135568
+	bl DWCs_GetRecvState
 	cmp r0, #4
 	bhi .Lov05_0213561a
 	adds r0, r0, r0
@@ -6526,7 +6526,7 @@ ov05_func_02135694: @ 0x02135694
 	movs r1, #0x30
 	muls r1, r0, r1
 	adds r4, r2, r1
-	bl ov05_func_02135568
+	bl DWCs_GetRecvState
 	strb r0, [r4, #0x1e]
 	adds r0, r6, #0
 	bl DWCs_DecodeHeader
@@ -6591,7 +6591,7 @@ ov05_func_0213570c: @ 0x0213570c
 	movs r1, #0x30
 	muls r1, r6, r1
 	adds r4, r2, r1
-	bl ov05_func_02135568
+	bl DWCs_GetRecvState
 	cmp r0, #2
 	bne .Lov05_02135746
 	ldr r1, [r4, #0x10]

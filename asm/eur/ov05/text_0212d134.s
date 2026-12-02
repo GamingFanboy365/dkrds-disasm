@@ -5729,7 +5729,7 @@ DWC_InitFriendsMatch: @ 0x0212fba0
 	adds r0, r2, #0
 	adds r0, #0x98
 	adds r2, #0x1c
-	bl ov05_func_02130de8
+	bl DWCi_LoginInit
 	ldr r0, ov05_data_0212fd20 @ =0x0214a4fc
 	ldr r3, [sp, #0x2c]
 	ldr r2, [r0]
@@ -5741,7 +5741,7 @@ DWC_InitFriendsMatch: @ 0x0212fba0
 	adds r0, r2, r0
 	adds r1, #0x1c
 	adds r2, #0x2e
-	bl ov05_func_021316c4
+	bl DWCi_FriendInit
 	ldr r0, ov05_data_0212fd20 @ =0x0214a4fc
 	ldr r2, [r0]
 	ldr r0, ov05_data_0212fd34 @ =0x02147840
@@ -5822,7 +5822,7 @@ ov05_data_0212fd34: @ 0x0212fd34
 ov05_data_0212fd38: @ 0x0212fd38
 	.word 0x02147940
 ov05_data_0212fd3c: @ 0x0212fd3c
-	.word ov05_func_021308ec
+	.word DWCi_LoginCallback
 ov05_data_0212fd40: @ 0x0212fd40
 	.word 0x000007d8
 
@@ -5910,8 +5910,8 @@ DWC_ShutdownFriendsMatch: @ 0x0212fd44
 	ldr r0, [r0]
 	str r1, [r0, #0x1c]
 .Lov05_0212fdf6:
-	bl ov05_func_02130f38
-	bl ov05_func_02131a74
+	bl DWCi_ShutdownLogin
+	bl DWCi_ShutdownFriend
 	bl DWCi_ShutdownMatch
 	bl DWCi_ShutdownTransport
 	ldr r0, ov05_data_0212fe24 @ =0x0214a4fc
@@ -5993,7 +5993,7 @@ DWC_ProcessFriendsMatch: @ 0x0212fe2c
 	ldr r1, [r1]
 	adds r0, #0x1c
 	bl gpInitialize
-	bl ov05_func_021307c0
+	bl dwc_main_DWCi_HandleGPError
 	cmp r0, #0
 	bne .Lov05_0212ffa0
 	ldr r0, ov05_data_0212ffa4 @ =0x0214a4fc
@@ -6003,7 +6003,7 @@ DWC_ProcessFriendsMatch: @ 0x0212fe2c
 	adds r0, #0x1c
 	adds r3, r1, #0
 	bl gpSetCallback
-	bl ov05_func_021307c0
+	bl dwc_main_DWCi_HandleGPError
 	cmp r0, #0
 	bne .Lov05_0212ffa0
 	ldr r0, ov05_data_0212ffa4 @ =0x0214a4fc
@@ -6013,7 +6013,7 @@ DWC_ProcessFriendsMatch: @ 0x0212fe2c
 	adds r0, #0x1c
 	movs r3, #0
 	bl gpSetCallback
-	bl ov05_func_021307c0
+	bl dwc_main_DWCi_HandleGPError
 	cmp r0, #0
 	bne .Lov05_0212ffa0
 	ldr r0, ov05_data_0212ffa4 @ =0x0214a4fc
@@ -6023,7 +6023,7 @@ DWC_ProcessFriendsMatch: @ 0x0212fe2c
 	adds r0, #0x1c
 	movs r3, #0
 	bl gpSetCallback
-	bl ov05_func_021307c0
+	bl dwc_main_DWCi_HandleGPError
 	cmp r0, #0
 	bne .Lov05_0212ffa0
 	ldr r0, ov05_data_0212ffa4 @ =0x0214a4fc
@@ -6033,39 +6033,39 @@ DWC_ProcessFriendsMatch: @ 0x0212fe2c
 	adds r0, #0x1c
 	movs r3, #0
 	bl gpSetCallback
-	bl ov05_func_021307c0
+	bl dwc_main_DWCi_HandleGPError
 	cmp r0, #0
 	bne .Lov05_0212ffa0
 	movs r0, #2
 	bl DWCi_SetState
-	bl ov05_func_02130e30
+	bl DWCi_LoginAsync
 	b .Lov05_0212ff6e
 .Lov05_0212ff0e:
 	ldr r1, ov05_data_0212ffb8 @ =0xffffb172
 	movs r0, #3
-	bl ov05_func_02130f08
+	bl DWCi_StopLogin
 	pop {r3, pc}
 .Lov05_0212ff18:
 	ldr r1, ov05_data_0212ffbc @ =0xffffb17b
 	movs r0, #4
-	bl ov05_func_02130f08
+	bl DWCi_StopLogin
 	pop {r3, pc}
 .Lov05_0212ff22:
-	bl ov05_func_02130e54
+	bl DWCi_LoginProcess
 	b .Lov05_0212ff6e
 .Lov05_0212ff28:
-	bl ov05_func_02131738
+	bl DWCi_FriendProcess
 	movs r0, #0
 	bl DWCi_MatchProcess
 	b .Lov05_0212ff6e
 .Lov05_0212ff34:
 	movs r0, #1
 	bl DWCi_MatchProcess
-	bl ov05_func_02131738
+	bl DWCi_FriendProcess
 	b .Lov05_0212ff6e
 .Lov05_0212ff40:
 	bl DWCi_TransportProcess
-	bl ov05_func_02131738
+	bl DWCi_FriendProcess
 	ldr r0, ov05_data_0212ffa4 @ =0x0214a4fc
 	ldr r2, [r0]
 	ldr r0, ov05_data_0212ffc0 @ =0x00000369
@@ -6117,13 +6117,13 @@ DWC_ProcessFriendsMatch: @ 0x0212fe2c
 ov05_data_0212ffa4: @ 0x0212ffa4
 	.word 0x0214a4fc
 ov05_data_0212ffa8: @ 0x0212ffa8
-	.word ov05_func_02130a50
+	.word DWCi_GPErrorCallback
 ov05_data_0212ffac: @ 0x0212ffac
 	.word ov05_func_02130a7c
 ov05_data_0212ffb0: @ 0x0212ffb0
-	.word ov05_func_0213185c
+	.word DWCi_GPRecvBuddyRequestCallback
 ov05_data_0212ffb4: @ 0x0212ffb4
-	.word ov05_func_021318c4
+	.word DWCi_GPRecvBuddyStatusCallback
 ov05_data_0212ffb8: @ 0x0212ffb8
 	.word 0xffffb172
 ov05_data_0212ffbc: @ 0x0212ffbc
@@ -6200,7 +6200,7 @@ DWC_LoginAsync: @ 0x0212ffc4
 	beq .Lov05_0213004e
 	ldr r1, ov05_data_02130068 @ =0xffff1596
 	movs r0, #2
-	bl ov05_func_02130f08
+	bl DWCi_StopLogin
 	movs r0, #1
 	pop {r4, r5, r6, pc}
 .Lov05_0213004e:
@@ -6261,14 +6261,14 @@ DWC_UpdateServersAsync: @ 0x0213006c
 	adds r0, r2, #0
 	ldr r2, ov05_data_021300cc @ =0x02130929
 	adds r0, #0xe0
-	bl ov05_func_021317cc
+	bl DWCi_UpdateServersAsync
 	movs r0, #1
 	add sp, #0x10
 	pop {r4, r5, r6, pc}
 ov05_data_021300c8: @ 0x021300c8
 	.word 0x0214a4fc
 ov05_data_021300cc: @ 0x021300cc
-	.word ov05_func_02130928
+	.word DWCi_UpdateServersCallback
 
 	thumb_func_start DWC_ConnectToAnybodyAsync
 DWC_ConnectToAnybodyAsync: @ 0x021300d0
@@ -6319,7 +6319,7 @@ DWC_ConnectToAnybodyAsync: @ 0x021300d0
 ov05_data_0213012c: @ 0x0213012c
 	.word 0x0214a4fc
 ov05_data_02130130: @ 0x02130130
-	.word ov05_func_02130950
+	.word DWCi_MatchedCallback
 
 	thumb_func_start DWC_ConnectToFriendsAsync
 DWC_ConnectToFriendsAsync: @ 0x02130134
@@ -6451,7 +6451,7 @@ DWC_ConnectToFriendsAsync: @ 0x02130134
 ov05_data_02130234: @ 0x02130234
 	.word 0x0214a4fc
 ov05_data_02130238: @ 0x02130238
-	.word ov05_func_02130950
+	.word DWCi_MatchedCallback
 
 	thumb_func_start DWC_SetupGameServer
 DWC_SetupGameServer: @ 0x0213023c
@@ -6500,7 +6500,7 @@ DWC_SetupGameServer: @ 0x0213023c
 ov05_data_02130294: @ 0x02130294
 	.word 0x0214a4fc
 ov05_data_02130298: @ 0x02130298
-	.word ov05_func_02130950
+	.word DWCi_MatchedCallback
 
 	thumb_func_start DWC_ConnectToGameServerAsync
 DWC_ConnectToGameServerAsync: @ 0x0213029c
@@ -6656,7 +6656,7 @@ ov05_data_021303d0: @ 0x021303d0
 ov05_data_021303d4: @ 0x021303d4
 	.word ov05_data_02145f78
 ov05_data_021303d8: @ 0x021303d8
-	.word ov05_func_02130950
+	.word DWCi_MatchedCallback
 ov05_data_021303dc: @ 0x021303dc
 	.word ov05_data_02145f7c
 
@@ -6914,8 +6914,8 @@ DWC_GetState: @ 0x0213058c
 ov05_data_0213059c: @ 0x0213059c
 	.word 0x0214a4fc
 
-	thumb_func_start ov05_func_021305a0
-ov05_func_021305a0: @ 0x021305a0
+	thumb_func_start DWCi_GT2Startup
+DWCi_GT2Startup: @ 0x021305a0
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r0, ov05_data_02130614 @ =0x0214a4fc
@@ -6949,7 +6949,7 @@ ov05_func_021305a0: @ 0x021305a0
 	ldr r3, [r4, #0x18]
 	bl gt2CreateSocket
 	adds r4, r0, #0
-	bl ov05_func_02130880
+	bl dwc_main_DWCi_HandleGT2Error
 	cmp r0, #0
 	beq .Lov05_021305f4
 	add sp, #4
@@ -6965,7 +6965,7 @@ ov05_func_021305a0: @ 0x021305a0
 	ldr r1, ov05_data_02130620 @ =0x02133441
 	ldr r0, [r0]
 	ldr r0, [r0]
-	bl ov05_func_0210ea5c
+	bl gt2SetUnrecognizedMessageCallback
 	adds r0, r4, #0
 	add sp, #4
 	pop {r3, r4, pc}
@@ -7228,8 +7228,8 @@ DWCi_GetAIDBitmapFromList: @ 0x021307a0
 	pop {r3, r4, r5, r6}
 	bx lr
 
-	thumb_func_start ov05_func_021307c0
-ov05_func_021307c0: @ 0x021307c0
+	thumb_func_start dwc_main_DWCi_HandleGPError
+dwc_main_DWCi_HandleGPError: @ 0x021307c0
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	bne .Lov05_021307ca
@@ -7291,7 +7291,7 @@ ov05_func_021307c0: @ 0x021307c0
 	subs r4, r4, r0
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl ov05_func_02130f08
+	bl DWCi_StopLogin
 	b .Lov05_02130860
 .Lov05_02130832:
 	adds r0, #0x9c
@@ -7302,7 +7302,7 @@ ov05_func_021307c0: @ 0x021307c0
 	bge .Lov05_02130860
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl ov05_func_02130f08
+	bl DWCi_StopLogin
 	b .Lov05_02130860
 .Lov05_02130848:
 	ldr r0, ov05_data_02130874 @ =0x00013c68
@@ -7321,7 +7321,7 @@ ov05_func_021307c0: @ 0x021307c0
 .Lov05_02130860:
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl ov05_func_02131824
+	bl DWCi_StopFriendProcess
 	adds r0, r5, #0
 	pop {r4, r5, r6, pc}
 ov05_data_0213086c: @ 0x0213086c
@@ -7335,8 +7335,8 @@ ov05_data_02130878: @ 0x02130878
 ov05_data_0213087c: @ 0x0213087c
 	.word 0x00016378
 
-	thumb_func_start ov05_func_02130880
-ov05_func_02130880: @ 0x02130880
+	thumb_func_start dwc_main_DWCi_HandleGT2Error
+dwc_main_DWCi_HandleGT2Error: @ 0x02130880
 	push {r4, lr}
 	adds r4, r0, #0
 	bne .Lov05_0213088a
@@ -7393,15 +7393,15 @@ ov05_func_02130880: @ 0x02130880
 	beq .Lov05_021308e4
 	ldr r2, ov05_data_021308e8 @ =0x000105b8
 	subs r1, r1, r2
-	bl ov05_func_02130f08
+	bl DWCi_StopLogin
 .Lov05_021308e4:
 	adds r0, r4, #0
 	pop {r4, pc}
 ov05_data_021308e8: @ 0x021308e8
 	.word 0x000105b8
 
-	thumb_func_start ov05_func_021308ec
-ov05_func_021308ec: @ 0x021308ec
+	thumb_func_start DWCi_LoginCallback
+DWCi_LoginCallback: @ 0x021308ec
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -7433,8 +7433,8 @@ ov05_func_021308ec: @ 0x021308ec
 ov05_data_02130924: @ 0x02130924
 	.word 0x0214a4fc
 
-	thumb_func_start ov05_func_02130928
-ov05_func_02130928: @ 0x02130928
+	thumb_func_start DWCi_UpdateServersCallback
+DWCi_UpdateServersCallback: @ 0x02130928
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, ov05_data_0213094c @ =0x0214a4fc
@@ -7456,8 +7456,8 @@ ov05_func_02130928: @ 0x02130928
 ov05_data_0213094c: @ 0x0213094c
 	.word 0x0214a4fc
 
-	thumb_func_start ov05_func_02130950
-ov05_func_02130950: @ 0x02130950
+	thumb_func_start DWCi_MatchedCallback
+DWCi_MatchedCallback: @ 0x02130950
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r7, r0, #0
@@ -7589,8 +7589,8 @@ ov05_data_02130a48: @ 0x02130a48
 ov05_data_02130a4c: @ 0x02130a4c
 	.word 0x00000369
 
-	thumb_func_start ov05_func_02130a50
-ov05_func_02130a50: @ 0x02130a50
+	thumb_func_start DWCi_GPErrorCallback
+DWCi_GPErrorCallback: @ 0x02130a50
 	push {r3, lr}
 	ldr r1, [r1, #4]
 	ldr r0, ov05_data_02130a70 @ =0x00000603
@@ -7603,7 +7603,7 @@ ov05_func_02130a50: @ 0x02130a50
 	cmp r1, r0
 	beq .Lov05_02130a6c
 	movs r0, #3
-	bl ov05_func_021307c0
+	bl dwc_main_DWCi_HandleGPError
 .Lov05_02130a6c:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -7635,7 +7635,7 @@ ov05_func_02130a7c: @ 0x02130a7c
 	strb r3, [r4, #0xb]
 	adds r7, r0, #0
 	ldr r4, [r5, #8]
-	bl DWCi_SendFriendAuthMessage
+	bl DWCi_GPRecvBuddyAuthCallback
 	cmp r0, #0
 	bne .Lov05_02130b32
 	ldr r0, ov05_data_02130b38 @ =0x02145f80
@@ -8045,7 +8045,7 @@ ov05_data_02130dbc: @ 0x02130dbc
 	thumb_func_start ov05_func_02130dc0
 ov05_func_02130dc0: @ 0x02130dc0
 	push {r3, lr}
-	bl ov05_func_0210ea58
+	bl gt2GetSocketSOCKET
 	bl GOAGetLastError
 	ldr r1, ov05_data_02130de0 @ =0x0214a4fc
 	str r0, [r1, #4]
@@ -8062,8 +8062,8 @@ ov05_data_02130de0: @ 0x02130de0
 ov05_data_02130de4: @ 0x02130de4
 	.word 0xfffe8515
 
-	thumb_func_start ov05_func_02130de8
-ov05_func_02130de8: @ 0x02130de8
+	thumb_func_start DWCi_LoginInit
+DWCi_LoginInit: @ 0x02130de8
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	ldr r1, ov05_data_02130e2c @ =0x0214a684
@@ -8100,12 +8100,12 @@ ov05_func_02130de8: @ 0x02130de8
 ov05_data_02130e2c: @ 0x02130e2c
 	.word 0x0214a684
 
-	thumb_func_start ov05_func_02130e30
-ov05_func_02130e30: @ 0x02130e30
+	thumb_func_start DWCi_LoginAsync
+DWCi_LoginAsync: @ 0x02130e30
 	push {r3, lr}
 	ldr r0, ov05_data_02130e4c @ =0x0213107d
 	movs r1, #0
-	bl ov05_func_021310f8
+	bl DWCi_RemoteLogin
 	ldr r0, ov05_data_02130e50 @ =0x0214a684
 	movs r2, #1
 	ldr r1, [r0, #4]
@@ -8116,12 +8116,12 @@ ov05_func_02130e30: @ 0x02130e30
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 ov05_data_02130e4c: @ 0x02130e4c
-	.word ov05_func_0213107c
+	.word DWCi_RemoteAuthCallback
 ov05_data_02130e50: @ 0x02130e50
 	.word 0x0214a684
 
-	thumb_func_start ov05_func_02130e54
-ov05_func_02130e54: @ 0x02130e54
+	thumb_func_start DWCi_LoginProcess
+DWCi_LoginProcess: @ 0x02130e54
 	push {r3, lr}
 	ldr r0, ov05_data_02130ee4 @ =0x0214a684
 	ldr r0, [r0, #4]
@@ -8148,7 +8148,7 @@ ov05_func_02130e54: @ 0x02130e54
 	.short 0x0010 @ case 4 -> .Lov05_02130e8e
 	.short 0x0064 @ case 5 -> .Lov05_02130ee2
 .Lov05_02130e88:
-	bl ov05_func_0213121c
+	bl DWCi_RemoteLoginProcess
 	pop {r3, pc}
 .Lov05_02130e8e:
 	ldr r0, [r1]
@@ -8185,7 +8185,7 @@ ov05_func_02130e54: @ 0x02130e54
 	bhs .Lov05_02130ee2
 	ldr r1, ov05_data_02130ef0 @ =0xffff1172
 	movs r0, #6
-	bl ov05_func_02130f08
+	bl DWCi_StopLogin
 	ldr r0, ov05_data_02130ee4 @ =0x0214a684
 	movs r1, #0
 	ldr r0, [r0, #4]
@@ -8201,8 +8201,8 @@ ov05_data_02130eec: @ 0x02130eec
 ov05_data_02130ef0: @ 0x02130ef0
 	.word 0xffff1172
 
-	thumb_func_start ov05_func_02130ef4
-ov05_func_02130ef4: @ 0x02130ef4
+	thumb_func_start DWCi_GetUserData
+DWCi_GetUserData: @ 0x02130ef4
 	ldr r0, ov05_data_02130f04 @ =0x0214a684
 	ldr r0, [r0, #4]
 	cmp r0, #0
@@ -8215,8 +8215,8 @@ ov05_func_02130ef4: @ 0x02130ef4
 ov05_data_02130f04: @ 0x02130f04
 	.word 0x0214a684
 
-	thumb_func_start ov05_func_02130f08
-ov05_func_02130f08: @ 0x02130f08
+	thumb_func_start DWCi_StopLogin
+DWCi_StopLogin: @ 0x02130f08
 	push {r4, lr}
 	ldr r2, ov05_data_02130f34 @ =0x0214a684
 	adds r4, r0, #0
@@ -8236,14 +8236,14 @@ ov05_func_02130f08: @ 0x02130f08
 	movs r1, #0
 	blx r3
 .Lov05_02130f2e:
-	bl ov05_func_02130f70
+	bl DWCi_CloseLogin
 .Lov05_02130f32:
 	pop {r4, pc}
 ov05_data_02130f34: @ 0x02130f34
 	.word 0x0214a684
 
-	thumb_func_start ov05_func_02130f38
-ov05_func_02130f38: @ 0x02130f38
+	thumb_func_start DWCi_ShutdownLogin
+DWCi_ShutdownLogin: @ 0x02130f38
 	push {r3, lr}
 	ldr r0, ov05_data_02130f6c @ =0x0214a684
 	ldr r0, [r0, #4]
@@ -8271,8 +8271,8 @@ ov05_func_02130f38: @ 0x02130f38
 ov05_data_02130f6c: @ 0x02130f6c
 	.word 0x0214a684
 
-	thumb_func_start ov05_func_02130f70
-ov05_func_02130f70: @ 0x02130f70
+	thumb_func_start DWCi_CloseLogin
+DWCi_CloseLogin: @ 0x02130f70
 	ldr r0, ov05_data_02130f84 @ =0x0214a684
 	ldr r2, [r0, #4]
 	cmp r2, #0
@@ -8287,8 +8287,8 @@ ov05_func_02130f70: @ 0x02130f70
 ov05_data_02130f84: @ 0x02130f84
 	.word 0x0214a684
 
-	thumb_func_start ov05_func_02130f88
-ov05_func_02130f88: @ 0x02130f88
+	thumb_func_start dwc_login_DWCi_HandleGPError
+dwc_login_DWCi_HandleGPError: @ 0x02130f88
 	push {r4, lr}
 	adds r4, r0, #0
 	bne .Lov05_02130f92
@@ -8330,15 +8330,15 @@ ov05_func_02130f88: @ 0x02130f88
 .Lov05_02130fca:
 	ldr r2, ov05_data_02130fd8 @ =0x0000ee48
 	subs r1, r1, r2
-	bl ov05_func_02130f08
+	bl DWCi_StopLogin
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov05_data_02130fd8: @ 0x02130fd8
 	.word 0x0000ee48
 
-	thumb_func_start ov05_func_02130fdc
-ov05_func_02130fdc: @ 0x02130fdc
+	thumb_func_start DWCi_GPConnectCallback
+DWCi_GPConnectCallback: @ 0x02130fdc
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r1, #0
@@ -8363,7 +8363,7 @@ ov05_func_02130fdc: @ 0x02130fdc
 	ldr r1, ov05_data_02131070 @ =0x02145f8c
 	movs r0, #1
 	bl DWCi_SetGPStatus
-	bl ov05_func_02130f88
+	bl dwc_login_DWCi_HandleGPError
 	cmp r0, #0
 	bne .Lov05_02131066
 	ldr r0, ov05_data_0213106c @ =0x0214a684
@@ -8373,7 +8373,7 @@ ov05_func_02130fdc: @ 0x02130fdc
 	ldr r2, [r3, #0x18]
 	ldr r3, [r3, #0x14]
 	blx r3
-	bl ov05_func_021305a0
+	bl DWCi_GT2Startup
 	cmp r0, #0
 	bne .Lov05_02131066
 	ldr r0, [r4, #4]
@@ -8384,7 +8384,7 @@ ov05_func_02130fdc: @ 0x02130fdc
 .Lov05_02131038:
 	ldr r1, ov05_data_02131074 @ =0xffff15a0
 	movs r0, #6
-	bl ov05_func_02130f08
+	bl DWCi_StopLogin
 	add sp, #8
 	pop {r4, pc}
 .Lov05_02131044:
@@ -8396,13 +8396,13 @@ ov05_func_02130fdc: @ 0x02130fdc
 	str r2, [sp, #4]
 	ldr r1, [r4, #4]
 	bl gpGetInfo
-	bl ov05_func_02130f88
+	bl dwc_login_DWCi_HandleGPError
 	add sp, #8
 	cmp r0, #0
 	pop {r4, pc}
 .Lov05_02131060:
 	adds r0, r3, #0
-	bl ov05_func_02130f88
+	bl dwc_login_DWCi_HandleGPError
 .Lov05_02131066:
 	add sp, #8
 	pop {r4, pc}
@@ -8414,20 +8414,20 @@ ov05_data_02131070: @ 0x02131070
 ov05_data_02131074: @ 0x02131074
 	.word 0xffff15a0
 ov05_data_02131078: @ 0x02131078
-	.word ov05_func_0213137c
+	.word DWCi_GPGetInfoCallback
 
-	thumb_func_start ov05_func_0213107c
-ov05_func_0213107c: @ 0x0213107c
+	thumb_func_start DWCi_RemoteAuthCallback
+DWCi_RemoteAuthCallback: @ 0x0213107c
 	push {r3, lr}
 	ldr r2, ov05_data_02131088 @ =0x02130fdd
 	movs r3, #2
-	bl ov05_func_0213108c
+	bl DWCi_GPConnect
 	pop {r3, pc}
 ov05_data_02131088: @ 0x02131088
-	.word ov05_func_02130fdc
+	.word DWCi_GPConnectCallback
 
-	thumb_func_start ov05_func_0213108c
-ov05_func_0213108c: @ 0x0213108c
+	thumb_func_start DWCi_GPConnect
+DWCi_GPConnect: @ 0x0213108c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -8466,7 +8466,7 @@ ov05_func_0213108c: @ 0x0213108c
 	adds r1, #0x48
 	adds r2, r2, r4
 	bl gpConnect
-	bl ov05_func_02130f88
+	bl dwc_login_DWCi_HandleGPError
 	cmp r0, #0
 	bne .Lov05_021310ee
 	ldr r0, ov05_data_021310f4 @ =0x0214a684
@@ -8479,8 +8479,8 @@ ov05_func_0213108c: @ 0x0213108c
 ov05_data_021310f4: @ 0x021310f4
 	.word 0x0214a684
 
-	thumb_func_start ov05_func_021310f8
-ov05_func_021310f8: @ 0x021310f8
+	thumb_func_start DWCi_RemoteLogin
+DWCi_RemoteLogin: @ 0x021310f8
 	push {r3, r4, r5, lr}
 	sub sp, #0x48
 	adds r5, r0, #0

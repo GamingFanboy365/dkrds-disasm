@@ -104,11 +104,11 @@
 0x02106a78 gpiSendGetInfo          # sends \getprofile\\sesskey\..\profileid\..\id\
 0x021079a8 gpiPeerStartConnect     # "Error connecting to a peer.", socket create/non-blocking/connect errors
 0x021098d4 gpiCheckForError         # parses \error\ \err\ \errmsg\ \fatal\
-0x0210a2a4 Persist_ParseAuthReply  # "pauthr" reply (lid, errmsg)
-0x0210a314 Persist_ParseGetPidReply  # "getpidr" reply
-0x0210a374 Persist_ParseGetDataReply # "getpdr" reply (pid, mod, length, \data\)
-0x0210a414 Persist_ParseSetDataReply # "setpdr" reply
-0x0210a480 Persist_DispatchReply   # \pauthr\ \getpidr\ \getpdr\ \setpdr\
+0x0210a2a4 ProcessPlayerAuth  # "pauthr" reply (lid, errmsg)
+0x0210a314 ProcessGetPid  # "getpidr" reply
+0x0210a374 ProcessGetData # "getpdr" reply (pid, mod, length, \data\)
+0x0210a414 ProcessSetData # "setpdr" reply
+0x0210a480 ProcessStatement   # \pauthr\ \getpidr\ \getpdr\ \setpdr\
 0x0210d4c0 ResolveServers   # natneg1/natneg2.gs.nintendowifi.net
 0x0210d9c8 qr2_init_socketA        # allocates the qr2 record; "%s.master.gs.nintendowifi.net"
 0x0210dbf4 qr2_check_send_heartbeat # "No challenge value was received from the master server."
@@ -117,8 +117,8 @@
 0x02128888 DWCi_MOV_WH_Finalize    # prints "DWCi_MOV_WH_Finalize, state = %d"
 0x0212896c DWCi_MOV_WH_StepDS  # prints "DWCi_MOV_WH_StepDS - Warning ..."
 0x0212c3e8 DWC_SetAuthServer  # nas.test / nas.dev / nas.nintendowifi.net/ac
-0x0212e508 DWCi_SendFriendAuthMessage  # "I have authorized your request to add me to your list"
-0x02130f8c DWCi_Match_GetKeyName   # dwc_pid / dwc_mtype / dwc_mresv / dwc_mver / dwc_eval
+0x0212e508 DWCi_GPRecvBuddyAuthCallback  # "I have authorized your request to add me to your list"
+0x02130f8c DWCi_SetMatchCommonParam   # dwc_pid / dwc_mtype / dwc_mresv / dwc_mver / dwc_eval
 0x021311bc DWCi_GetDefaultMatchFilter  # "%s = %d and %s != %u and maxplayers = %d and numplayers < %d ..."
 0x02135810 DWCi_Auth_Prepare_FirstPost  # acctcreate / login, gsbrcd, iswfc, ingamesn
 0x02135920 DWCi_Auth_FillResult # httpresult, returncd, token, locator, challenge, datetime
@@ -166,8 +166,8 @@
 0x0210cb08 gti2CloseSocket          # closes the socket, frees its connection tables
 0x0210f1f0 SBRefStrHash            # creates the shared-string table on first use
 0x0210fe44 SBRefStr                # reference-counted shared string
-0x0210ddac qr2_buffer_add
-0x0210dd8c qr2_buffer_add_int      # sprintf + qr2_buffer_add
+0x0210ddac qr2_buffer_addA
+0x0210dd8c qr2_buffer_add_int      # sprintf + qr2_buffer_addA
 0x02136ddc DWC_Http_Destroy          # "FREE http->lowrecvbuf" / lowsendbuf
 0x02137360 DWC_Http_Create          # "ALLOC http->lowrecvbuf" / lowsendbuf
 0x02136bf8 DWC_Http_Add_PostBase64Item  # "%s=" / "&%s="
@@ -405,7 +405,7 @@
 0x0213529c DWC_SetUserRecvCallback # +0x604
 0x021352b8 DWC_SetUserRecvTimeoutCallback  # +0x608
 0x02135334 DWC_SetRecvTimeoutTime  # (aid, ms): per-aid entries of 0x30 bytes
-0x0213557c DWCi_GT2Send            # aid -> gt2Send
+0x0213557c DWCs_Send            # aid -> gt2Send
 0x021357c4 DWCi_GetOutgoingBufferFreeSize  # gt2 connection free space
 0x0210b68c gt2CloseConnectionHard  # gti2CloseConnection(connection, TRUE)
 0x0210b6a4 gt2CloseAllConnectionsHard  # TableMapSafe over the connections, guarded against re-entry
@@ -1094,3 +1094,99 @@
 0x0213b394 DWC_Auth_CheckPseudoWiFiID  # util_wifiidtool.c
 0x0213b3c4 DWC_Auth_GetId  # util_wifiidtool.c
 0x0213b6c8 DWCi_Util_WiFiId_scrambleUid  # util_wifiidtool.c
+# aligned with reference objects of another build (tools/orderalign.py)
+0x02109f00 bint  # gbucket.c
+0x02109f10 bfloat  # gbucket.c
+0x02109f24 stripchars  # gbucket.c
+0x0210a150 value_for_key  # gstats.c
+0x0210a1d8 value_for_key_safe  # gstats.c
+0x0210a1f4 FindFinal  # gstats.c
+0x0210a24c FindRequest  # gstats.c
+0x0210a510 ProcessInBuffer  # gstats.c
+0x0210a564 CallReqCallback  # gstats.c
+0x0210b6d8 gt2GetSocketSOCKET  # gt2Main.c
+0x0210b6dc gt2SetUnrecognizedMessageCallback  # gt2Main.c
+0x0210ce8c gti2SocketError  # gt2Socket.c
+0x0210db30 qr2_register_natneg_callback  # qr2.c
+0x0210db44 qr2_register_clientmessage_callback  # qr2.c
+0x0210db58 qr2_register_publicaddress_callback  # qr2.c
+0x0210dd6c qr2_keybuffer_add  # qr2.c
+0x0210ddec enum_local_ips  # qr2.c
+0x0210de2c qr2_get_sockaddrin  # qr2.c
+0x0210de98 swap_byte  # qr2.c
+0x0210dea4 encode_ct  # qr2.c
+0x0210dedc gs_encode  # qr2.c
+0x0210df60 gs_encrypt  # qr2.c
+0x0210e048 qr_add_packet_header  # qr2.c
+0x0210e064 compute_challenge_response  # qr2.c
+0x0210e0c8 handle_public_address  # qr2.c
+0x0210e13c qr_build_partial_query_reply  # qr2.c
+0x0210e2f0 qr_build_query_reply  # qr2.c
+0x0210e328 qr_process_query  # qr2.c
+0x0210e398 qr_build_partial_old_query_reply  # qr2.c
+0x0210e50c qr_process_old_query  # qr2.c
+0x0210e550 qr_process_client_message  # qr2.c
+0x0210e604 qr_got_recent_message  # qr2.c
+0x0210e870 send_keepalive  # qr2.c
+0x0210ea70 keyrand  # sb_crypt.c
+0x0210eae4 GOAHashInit  # sb_crypt.c
+0x0210eb20 GOACryptInit  # sb_crypt.c
+0x0210eb9c GOADecryptByte  # sb_crypt.c
+0x0210ec30 GOADecrypt  # sb_crypt.c
+0x0210ec50 FIFOAddRear  # sb_queryengine.c
+0x0210ec70 FIFOAddFront  # sb_queryengine.c
+0x0210efec ParseSingleICMPReply  # sb_queryengine.c
+0x0210f22c SBRefStrHashCleanup  # sb_server.c
+0x0210f860 ServerBrowserNewA  # sb_serverbrowsing.c
+0x0210f9cc ServerBrowserSendMessageToServerA  # sb_serverbrowsing.c
+0x0210fa04 ServerBrowserSendNatNegotiateCookieToServerA  # sb_serverbrowsing.c
+0x0210fdf0 SBServerListClear  # sb_serverlist.c
+0x02111294 SBSendMessageToServer  # sb_serverlist.c
+0x02111350 SBSendNatNegotiateCookieToServer  # sb_serverlist.c
+0x0212d220 DWCi_GT2Startup  # dwc_main.c
+0x0212d440 dwc_main_DWCi_HandleGPError  # dwc_main.c
+0x0212d500 dwc_main_DWCi_HandleGT2Error  # dwc_main.c
+0x0212d56c DWCi_LoginCallback  # dwc_main.c
+0x0212d5a8 DWCi_UpdateServersCallback  # dwc_main.c
+0x0212d5d0 DWCi_MatchedCallback  # dwc_main.c
+0x0212d6d0 DWCi_GPErrorCallback  # dwc_main.c
+0x0212da68 DWCi_LoginInit  # dwc_login.c
+0x0212dab0 DWCi_LoginAsync  # dwc_login.c
+0x0212dad4 DWCi_LoginProcess  # dwc_login.c
+0x0212db74 DWCi_GetUserData  # dwc_login.c
+0x0212db88 DWCi_StopLogin  # dwc_login.c
+0x0212dbb8 DWCi_ShutdownLogin  # dwc_login.c
+0x0212dbf0 DWCi_CloseLogin  # dwc_login.c
+0x0212dc08 dwc_login_DWCi_HandleGPError  # dwc_login.c
+0x0212dc5c DWCi_GPConnectCallback  # dwc_login.c
+0x0212dcfc DWCi_RemoteAuthCallback  # dwc_login.c
+0x0212dd0c DWCi_GPConnect  # dwc_login.c
+0x0212dd78 DWCi_RemoteLogin  # dwc_login.c
+0x0212de9c DWCi_RemoteLoginProcess  # dwc_login.c
+0x0212dffc DWCi_GPGetInfoCallback  # dwc_login.c
+0x0212e104 DWCi_CheckLogin  # dwc_login.c
+0x0212e120 DWC_GetFriendStatus  # dwc_friend.c
+0x0212e130 DWC_GetFriendStatusSC  # dwc_friend.c
+0x0212e344 DWCi_FriendInit  # dwc_friend.c
+0x0212e3b8 DWCi_FriendProcess  # dwc_friend.c
+0x0212e44c DWCi_UpdateServersAsync  # dwc_friend.c
+0x0212e4a4 DWCi_StopFriendProcess  # dwc_friend.c
+0x0212e4dc DWCi_GPRecvBuddyRequestCallback  # dwc_friend.c
+0x0212e544 DWCi_GPRecvBuddyStatusCallback  # dwc_friend.c
+0x0212e6a4 DWCi_CallBuddyFriendCallback  # dwc_friend.c
+0x0212e6f4 DWCi_ShutdownFriend  # dwc_friend.c
+0x0212e700 DWCi_GPProcess  # dwc_friend.c
+0x0212e75c DWCi_CloseFriendProcess  # dwc_friend.c
+0x0212e778 DWCi_UpdateFriendReq  # dwc_friend.c
+0x0212e8ec DWCi_EndUpdateServers  # dwc_friend.c
+0x0212e90c DWCi_DeleteFriendFromList  # dwc_friend.c
+0x0212e940 DWCi_RefreshFriendListForth  # dwc_friend.c
+0x0212e9a8 DWCi_RefreshFriendListAll  # dwc_friend.c
+0x0212ea60 DWCi_GPSendBuddyRequest  # dwc_friend.c
+0x0212ea84 DWCi_GetFriendBuddyStatus  # dwc_friend.c
+0x0212eaf8 dwc_friend_DWCi_HandleGPError  # dwc_friend.c
+0x0212eed4 DWC_CancelMatchingAsync  # dwc_match.c
+0x0212eeec DWC_IsValidCancelMatching  # dwc_match.c
+0x0213178c DWCi_ProcessRecvMatchCommand  # dwc_match.c
+0x02135554 DWCs_GetSendState  # dwc_transport.c
+0x02135568 DWCs_GetRecvState  # dwc_transport.c

@@ -854,7 +854,7 @@ BucketAdd: @ 0x0210d014
 	ldr r1, [r5]
 	ldr r0, [r0]
 	adds r0, r1, r0
-	bl ov05_func_0210d280
+	bl bint
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl DoSet
@@ -868,7 +868,7 @@ BucketAdd: @ 0x0210d014
 	ldr r1, [r5, #4]
 	ldm r3, {r2, r3}
 	blx _dadd
-	bl ov05_func_0210d290
+	bl bfloat
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl DoSet
@@ -897,7 +897,7 @@ BucketSub: @ 0x0210d074
 	ldr r1, [r0]
 	ldr r0, [r5]
 	subs r0, r1, r0
-	bl ov05_func_0210d280
+	bl bint
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl DoSet
@@ -912,7 +912,7 @@ BucketSub: @ 0x0210d074
 	ldr r2, [r5]
 	ldr r3, [r5, #4]
 	blx _dsub
-	bl ov05_func_0210d290
+	bl bfloat
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl DoSet
@@ -938,7 +938,7 @@ BucketMult: @ 0x0210d0cc
 	ldr r1, [r5]
 	ldr r0, [r0]
 	muls r0, r1, r0
-	bl ov05_func_0210d280
+	bl bint
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl DoSet
@@ -952,7 +952,7 @@ BucketMult: @ 0x0210d0cc
 	ldr r1, [r5, #4]
 	ldm r3, {r2, r3}
 	blx _dmul
-	bl ov05_func_0210d290
+	bl bfloat
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl DoSet
@@ -979,7 +979,7 @@ BucketDiv: @ 0x0210d124
 	ldr r0, [r0]
 	ldr r1, [r5]
 	blx _s32_div_f
-	bl ov05_func_0210d280
+	bl bint
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl DoSet
@@ -994,7 +994,7 @@ BucketDiv: @ 0x0210d124
 	ldr r2, [r5]
 	ldr r3, [r5, #4]
 	blx _ddiv
-	bl ov05_func_0210d290
+	bl bfloat
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl DoSet
@@ -1076,7 +1076,7 @@ BucketAvg: @ 0x0210d1f0
 	muls r0, r1, r0
 	adds r0, r2, r0
 	blx _s32_div_f
-	bl ov05_func_0210d280
+	bl bint
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl DoSet
@@ -1108,7 +1108,7 @@ BucketAvg: @ 0x0210d1f0
 	adds r0, r7, #0
 	adds r1, r5, #0
 	blx _ddiv
-	bl ov05_func_0210d290
+	bl bfloat
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl DoSet
@@ -1118,8 +1118,8 @@ BucketAvg: @ 0x0210d1f0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0210d280
-ov05_func_0210d280: @ 0x0210d280
+	thumb_func_start bint
+bint: @ 0x0210d280
 	ldr r1, ov05_data_0210d288 @ =0x02147600
 	str r0, [r1]
 	ldr r0, ov05_data_0210d28c @ =0x02147600
@@ -1129,8 +1129,8 @@ ov05_data_0210d288: @ 0x0210d288
 ov05_data_0210d28c: @ 0x0210d28c
 	.word 0x02147600
 
-	thumb_func_start ov05_func_0210d290
-ov05_func_0210d290: @ 0x0210d290
+	thumb_func_start bfloat
+bfloat: @ 0x0210d290
 	ldr r2, ov05_data_0210d29c @ =0x02147600
 	str r0, [r2, #8]
 	ldr r0, ov05_data_0210d2a0 @ =0x02147608
@@ -1142,8 +1142,8 @@ ov05_data_0210d29c: @ 0x0210d29c
 ov05_data_0210d2a0: @ 0x0210d2a0
 	.word 0x02147608
 
-	thumb_func_start ov05_func_0210d2a4
-ov05_func_0210d2a4: @ 0x0210d2a4
+	thumb_func_start stripchars
+stripchars: @ 0x0210d2a4
 	push {r3, r4}
 	movs r1, #0
 	ldrsb r4, [r0, r1]
@@ -1200,7 +1200,7 @@ DoSet: @ 0x0210d2c8
 .Lov05_0210d2fe:
 	adds r0, r4, #0
 	bl goastrdup
-	bl ov05_func_0210d2a4
+	bl stripchars
 .Lov05_0210d308:
 	str r0, [r5, #0xc]
 .Lov05_0210d30a:
@@ -1390,7 +1390,7 @@ ov05_func_0210d3d0: @ 0x0210d3d0
 	strb r0, [r1, r2]
 	ldr r0, [r4, #0xc]
 	ldr r1, [r4]
-	bl ov05_func_0210d890
+	bl ProcessInBuffer
 	ldr r2, [r4]
 	adds r5, r0, #0
 	cmp r5, r2
@@ -1457,8 +1457,8 @@ ov05_func_0210d4a0: @ 0x0210d4a0
 ov05_data_0210d4cc: @ 0x0210d4cc
 	.word ov05_data_02143efc
 
-	thumb_func_start ov05_func_0210d4d0
-ov05_func_0210d4d0: @ 0x0210d4d0
+	thumb_func_start value_for_key
+value_for_key: @ 0x0210d4d0
 	push {r4, r5, r6, lr}
 	sub sp, #0x100
 	movs r2, #1
@@ -1529,10 +1529,10 @@ ov05_data_0210d550: @ 0x0210d550
 ov05_data_0210d554: @ 0x0210d554
 	.word 0x02147640
 
-	thumb_func_start ov05_func_0210d558
-ov05_func_0210d558: @ 0x0210d558
+	thumb_func_start value_for_key_safe
+value_for_key_safe: @ 0x0210d558
 	push {r3, lr}
-	bl ov05_func_0210d4d0
+	bl value_for_key
 	cmp r0, #0
 	bne .Lov05_0210d564
 	ldr r0, ov05_data_0210d568 @ =0x02143f68
@@ -1549,8 +1549,8 @@ ov05_func_0210d56c: @ 0x0210d56c
 ov05_data_0210d570: @ 0x0210d570
 	.word CanReceiveOnSocket
 
-	thumb_func_start ov05_func_0210d574
-ov05_func_0210d574: @ 0x0210d574
+	thumb_func_start FindFinal
+FindFinal: @ 0x0210d574
 	push {r4, r5, r6, r7}
 	subs r6, r1, #6
 	adds r5, r0, #0
@@ -1599,8 +1599,8 @@ ov05_func_0210d574: @ 0x0210d574
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0210d5cc
-ov05_func_0210d5cc: @ 0x0210d5cc
+	thumb_func_start FindRequest
+FindRequest: @ 0x0210d5cc
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, ov05_data_0210d620 @ =0x02147610
@@ -1647,27 +1647,27 @@ ov05_func_0210d5cc: @ 0x0210d5cc
 ov05_data_0210d620: @ 0x0210d620
 	.word 0x02147610
 
-	thumb_func_start Persist_ParseAuthReply
-Persist_ParseAuthReply: @ 0x0210d624
+	thumb_func_start ProcessPlayerAuth
+ProcessPlayerAuth: @ 0x0210d624
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, ov05_data_0210d684 @ =0x02143f70
 	adds r5, r0, #0
-	bl ov05_func_0210d558
+	bl value_for_key_safe
 	bl atoi
 	adds r4, r0, #0
 	ldr r1, ov05_data_0210d688 @ =0x02143f78
 	adds r0, r5, #0
-	bl ov05_func_0210d558
+	bl value_for_key_safe
 	bl atoi
 	adds r7, r0, #0
 	ldr r1, ov05_data_0210d68c @ =0x02143f7c
 	adds r0, r5, #0
-	bl ov05_func_0210d558
+	bl value_for_key_safe
 	adds r6, r0, #0
 	movs r0, #0
 	adds r1, r7, #0
 	adds r2, r0, #0
-	bl ov05_func_0210d5cc
+	bl FindRequest
 	adds r5, r0, #0
 	movs r0, #0
 	mvns r0, r0
@@ -1689,7 +1689,7 @@ Persist_ParseAuthReply: @ 0x0210d624
 	adds r0, r5, #0
 	adds r3, r6, #0
 	str r2, [sp]
-	bl ov05_func_0210d8e4
+	bl CallReqCallback
 .Lov05_0210d682:
 	pop {r3, r4, r5, r6, r7, pc}
 ov05_data_0210d684: @ 0x0210d684
@@ -1701,22 +1701,22 @@ ov05_data_0210d68c: @ 0x0210d68c
 ov05_data_0210d690: @ 0x0210d690
 	.word 0x02147610
 
-	thumb_func_start Persist_ParseGetPidReply
-Persist_ParseGetPidReply: @ 0x0210d694
+	thumb_func_start ProcessGetPid
+ProcessGetPid: @ 0x0210d694
 	push {r3, r4, r5, lr}
 	ldr r1, ov05_data_0210d6e8 @ =0x02143f84
 	adds r5, r0, #0
-	bl ov05_func_0210d558
+	bl value_for_key_safe
 	bl atoi
 	adds r4, r0, #0
 	ldr r1, ov05_data_0210d6ec @ =0x02143f78
 	adds r0, r5, #0
-	bl ov05_func_0210d558
+	bl value_for_key_safe
 	bl atoi
 	adds r1, r0, #0
 	movs r0, #3
 	movs r2, #0
-	bl ov05_func_0210d5cc
+	bl FindRequest
 	adds r5, r0, #0
 	movs r0, #0
 	mvns r0, r0
@@ -1738,7 +1738,7 @@ Persist_ParseGetPidReply: @ 0x0210d694
 	adds r0, r5, #0
 	adds r3, r2, #0
 	str r2, [sp]
-	bl ov05_func_0210d8e4
+	bl CallReqCallback
 .Lov05_0210d6e6:
 	pop {r3, r4, r5, pc}
 ov05_data_0210d6e8: @ 0x0210d6e8
@@ -1748,34 +1748,34 @@ ov05_data_0210d6ec: @ 0x0210d6ec
 ov05_data_0210d6f0: @ 0x0210d6f0
 	.word 0x02147610
 
-	thumb_func_start Persist_ParseGetDataReply
-Persist_ParseGetDataReply: @ 0x0210d6f4
+	thumb_func_start ProcessGetData
+ProcessGetData: @ 0x0210d6f4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	ldr r1, ov05_data_0210d778 @ =0x02143f8c
 	adds r5, r0, #0
-	bl ov05_func_0210d558
+	bl value_for_key_safe
 	bl atoi
 	str r0, [sp, #4]
 	ldr r1, ov05_data_0210d77c @ =0x02143f78
 	adds r0, r5, #0
-	bl ov05_func_0210d558
+	bl value_for_key_safe
 	bl atoi
 	adds r4, r0, #0
 	ldr r1, ov05_data_0210d780 @ =0x02143f94
 	adds r0, r5, #0
-	bl ov05_func_0210d558
+	bl value_for_key_safe
 	bl atoi
 	adds r6, r0, #0
 	ldr r1, ov05_data_0210d784 @ =0x02143f98
 	adds r0, r5, #0
-	bl ov05_func_0210d558
+	bl value_for_key_safe
 	bl atoi
 	adds r7, r0, #0
 	movs r0, #1
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl ov05_func_0210d5cc
+	bl FindRequest
 	adds r6, r0, #0
 	movs r0, #0
 	mvns r0, r0
@@ -1783,7 +1783,7 @@ Persist_ParseGetDataReply: @ 0x0210d6f4
 	beq .Lov05_0210d772
 	ldr r1, ov05_data_0210d788 @ =0x02143f9c
 	adds r0, r5, #0
-	bl ov05_func_0210d558
+	bl value_for_key_safe
 	bl atoi
 	adds r4, r0, #0
 	ldr r1, ov05_data_0210d78c @ =0x02143fa4
@@ -1801,7 +1801,7 @@ Persist_ParseGetDataReply: @ 0x0210d6f4
 	adds r0, r6, #0
 	adds r2, r7, #0
 	str r4, [sp]
-	bl ov05_func_0210d8e4
+	bl CallReqCallback
 .Lov05_0210d772:
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
@@ -1821,33 +1821,33 @@ ov05_data_0210d78c: @ 0x0210d78c
 ov05_data_0210d790: @ 0x0210d790
 	.word ov05_data_02143f68
 
-	thumb_func_start Persist_ParseSetDataReply
-Persist_ParseSetDataReply: @ 0x0210d794
+	thumb_func_start ProcessSetData
+ProcessSetData: @ 0x0210d794
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, ov05_data_0210d7f0 @ =0x02143fac
 	adds r4, r0, #0
-	bl ov05_func_0210d558
+	bl value_for_key_safe
 	bl atoi
 	adds r5, r0, #0
 	ldr r1, ov05_data_0210d7f4 @ =0x02143f94
 	adds r0, r4, #0
-	bl ov05_func_0210d558
+	bl value_for_key_safe
 	bl atoi
 	adds r6, r0, #0
 	ldr r1, ov05_data_0210d7f8 @ =0x02143f78
 	adds r0, r4, #0
-	bl ov05_func_0210d558
+	bl value_for_key_safe
 	bl atoi
 	adds r7, r0, #0
 	ldr r1, ov05_data_0210d7fc @ =0x02143f98
 	adds r0, r4, #0
-	bl ov05_func_0210d558
+	bl value_for_key_safe
 	bl atoi
 	adds r4, r0, #0
 	movs r0, #2
 	adds r1, r7, #0
 	adds r2, r6, #0
-	bl ov05_func_0210d5cc
+	bl FindRequest
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -1856,7 +1856,7 @@ Persist_ParseSetDataReply: @ 0x0210d794
 	adds r1, r5, #0
 	adds r2, r4, #0
 	str r3, [sp]
-	bl ov05_func_0210d8e4
+	bl CallReqCallback
 .Lov05_0210d7ec:
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -1869,8 +1869,8 @@ ov05_data_0210d7f8: @ 0x0210d7f8
 ov05_data_0210d7fc: @ 0x0210d7fc
 	.word ov05_data_02143f98
 
-	thumb_func_start Persist_DispatchReply
-Persist_DispatchReply: @ 0x0210d800
+	thumb_func_start ProcessStatement
+ProcessStatement: @ 0x0210d800
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r0, #0
@@ -1883,7 +1883,7 @@ Persist_DispatchReply: @ 0x0210d800
 	bne .Lov05_0210d820
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl Persist_ParseAuthReply
+	bl ProcessPlayerAuth
 	pop {r3, r4, r5, pc}
 .Lov05_0210d820:
 	ldr r1, ov05_data_0210d884 @ =0x02143fc0
@@ -1894,7 +1894,7 @@ Persist_DispatchReply: @ 0x0210d800
 	bne .Lov05_0210d838
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl Persist_ParseGetPidReply
+	bl ProcessGetPid
 	pop {r3, r4, r5, pc}
 .Lov05_0210d838:
 	ldr r1, ov05_data_0210d884 @ =0x02143fc0
@@ -1905,7 +1905,7 @@ Persist_DispatchReply: @ 0x0210d800
 	bne .Lov05_0210d850
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl Persist_ParseGetPidReply
+	bl ProcessGetPid
 	pop {r3, r4, r5, pc}
 .Lov05_0210d850:
 	ldr r1, ov05_data_0210d888 @ =0x02143fcc
@@ -1916,7 +1916,7 @@ Persist_DispatchReply: @ 0x0210d800
 	bne .Lov05_0210d868
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl Persist_ParseGetDataReply
+	bl ProcessGetData
 	pop {r3, r4, r5, pc}
 .Lov05_0210d868:
 	ldr r1, ov05_data_0210d88c @ =0x02143fd8
@@ -1927,7 +1927,7 @@ Persist_DispatchReply: @ 0x0210d800
 	bne .Lov05_0210d87e
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl Persist_ParseSetDataReply
+	bl ProcessSetData
 .Lov05_0210d87e:
 	pop {r3, r4, r5, pc}
 ov05_data_0210d880: @ 0x0210d880
@@ -1939,13 +1939,13 @@ ov05_data_0210d888: @ 0x0210d888
 ov05_data_0210d88c: @ 0x0210d88c
 	.word ov05_data_02143fd8
 
-	thumb_func_start ov05_func_0210d890
-ov05_func_0210d890: @ 0x0210d890
+	thumb_func_start ProcessInBuffer
+ProcessInBuffer: @ 0x0210d890
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r1, #0
 	adds r6, r0, #0
 	str r5, [sp]
-	bl ov05_func_0210d574
+	bl FindFinal
 	adds r4, r0, #0
 	b .Lov05_0210d8cc
 .Lov05_0210d8a0:
@@ -1958,7 +1958,7 @@ ov05_func_0210d890: @ 0x0210d890
 	bl ov05_func_0210d4a0
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl Persist_DispatchReply
+	bl ProcessStatement
 	adds r0, r7, #7
 	subs r5, r5, r0
 	adds r6, r4, #7
@@ -1966,7 +1966,7 @@ ov05_func_0210d890: @ 0x0210d890
 	ble .Lov05_0210d8cc
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl ov05_func_0210d574
+	bl FindFinal
 	adds r4, r0, #0
 .Lov05_0210d8cc:
 	cmp r5, #0
@@ -1983,8 +1983,8 @@ ov05_data_0210d8dc: @ 0x0210d8dc
 ov05_data_0210d8e0: @ 0x0210d8e0
 	.word ov05_data_02143efc
 
-	thumb_func_start ov05_func_0210d8e4
-ov05_func_0210d8e4: @ 0x0210d8e4
+	thumb_func_start CallReqCallback
+CallReqCallback: @ 0x0210d8e4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -2116,7 +2116,7 @@ ov05_func_0210d988: @ 0x0210d988
 	adds r0, r5, #0
 	adds r2, r1, #0
 	adds r3, r4, #0
-	bl ov05_func_0210d8e4
+	bl CallReqCallback
 	subs3 r5, r5, 1
 	bpl .Lov05_0210d9b4
 .Lov05_0210d9e4:
@@ -4432,13 +4432,13 @@ gt2GetOutgoingBufferFreeSpace: @ 0x0210ea50
 	subs r0, r1, r0
 	bx lr
 
-	thumb_func_start ov05_func_0210ea58
-ov05_func_0210ea58: @ 0x0210ea58
+	thumb_func_start gt2GetSocketSOCKET
+gt2GetSocketSOCKET: @ 0x0210ea58
 	ldr r0, [r0]
 	bx lr
 
-	thumb_func_start ov05_func_0210ea5c
-ov05_func_0210ea5c: @ 0x0210ea5c
+	thumb_func_start gt2SetUnrecognizedMessageCallback
+gt2SetUnrecognizedMessageCallback: @ 0x0210ea5c
 	str r1, [r0, #0x30]
 	bx lr
 
@@ -6161,7 +6161,7 @@ gti2ReceiveMessages: @ 0x0210f67c
 	cmp r0, r1
 	beq .Lov05_0210f736
 	adds r0, r5, #0
-	bl ov05_func_0211020c
+	bl gti2SocketError
 	add sp, #0x1fc
 	add sp, #0x1fc
 	add sp, #0x1f8
@@ -7515,7 +7515,7 @@ gti2SocketSend: @ 0x02110078
 	cmp r0, r2
 	beq .Lov05_02110176
 	adds r0, r5, #0
-	bl ov05_func_0211020c
+	bl gti2SocketError
 	add sp, #0x18
 	movs r0, #0
 	pop {r3, r4, r5, r6, r7}
@@ -7635,8 +7635,8 @@ gti2FreeClosedConnections: @ 0x021101e8
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0211020c
-ov05_func_0211020c: @ 0x0211020c
+	thumb_func_start gti2SocketError
+gti2SocketError: @ 0x0211020c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x18]
