@@ -12,3 +12,19 @@
 0x020e7d68 Obj10D_Dtor
 0x020e7da0 Obj10D_DeletingDtor
 0x020e7e44 Obj10D_Update
+# propagated from usa ov01 by fingerprint
+0x020e60f4 Obj0C3_Init
+0x020e63e4 Obj0D5_Init
+0x020e673c Obj029_Init
+0x020e7ddc Obj10D_Init
+0x020e9e38 Obj05E_Init
+0x020eac84 Obj0A5_Init
+0x020eae78 Obj05F_Init
+0x020ee7a4 Obj048_Init
+0x020ef1dc Obj0E7_Init
+0x020efdcc Obj10B_Init
+0x020f23a0 Obj112_Init
+0x020f24b8 Obj0B4_Init
+0x020f2f18 Obj04E_Init
+0x020f41b8 Obj073_Init
+0x020f7a58 Obj0BC_Init

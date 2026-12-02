@@ -32,3 +32,13 @@
 0x020e7d1c Obj0DA_Update  # vtable 0x020F7E0C
 0x020e7ec8 Obj0DA_Dtor
 0x020e7ef8 Obj0DA_DeletingDtor
+0x020e7fdc Obj0BB_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020e85f8 Obj0A0_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020e8490 Obj09F_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020f211c Obj104_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020f61f4 Obj15E_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020eb290 Obj09E_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020e81e0 Obj051_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020f1e58 Obj056_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020f2314 Obj058_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020f27c8 Obj105_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added

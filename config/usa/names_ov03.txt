@@ -16,3 +16,13 @@
 0x020eaef0 Obj0FE_Update  # vtable 0x020F00E4
 0x020ead90 Obj0FE_Dtor
 0x020ead9c Obj0FE_DeletingDtor
+0x020e60c8 Obj0E4_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020e88fc Obj0DE_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020e950c Obj0DF_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020eb748 Obj152_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020ec940 Obj155_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020ea870 Obj156_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020ee5ac Obj158_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020ef168 Obj15B_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020ed880 Obj0E1_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020ee048 Obj0C2_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added

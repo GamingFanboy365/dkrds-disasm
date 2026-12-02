@@ -7,3 +7,4 @@
 0x0210139c WishesScene_Dtor        # vtable 0x02108D58: scene 0x11 LEVEL_FE_WISHES
 0x021013e0 WishesScene_DeletingDtor
 0x02104d14 WishesScene_Create
+0x02106834 CharacterSelectScene_Update

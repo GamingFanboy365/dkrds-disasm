@@ -742,8 +742,8 @@ ov03_data_020ed204: @ 0x020ed204
 ov03_data_020ed208: @ 0x020ed208
 	.word ov03_func_020ecc7c
 
-	thumb_func_start ov03_func_020ed20c
-ov03_func_020ed20c: @ 0x020ed20c
+	thumb_func_start Obj156_Init
+Obj156_Init: @ 0x020ed20c
 	push {r2}
 	ldr r2, ov03_data_020ed220 @ =0xffffff5c
 	adds r0, r2, r0
@@ -2843,8 +2843,8 @@ ov03_func_020ee0a4: @ 0x020ee0a4
 ov03_data_020ee0e0: @ 0x020ee0e0
 	.word ov03_data_020f2ce0
 
-	thumb_func_start ov03_func_020ee0e4
-ov03_func_020ee0e4: @ 0x020ee0e4
+	thumb_func_start Obj152_Init
+Obj152_Init: @ 0x020ee0e4
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -5255,8 +5255,8 @@ ov03_func_020ef2a4: @ 0x020ef2a4
 ov03_data_020ef2d8: @ 0x020ef2d8
 	.word ov03_data_020f2d54
 
-	thumb_func_start ov03_func_020ef2dc
-ov03_func_020ef2dc: @ 0x020ef2dc
+	thumb_func_start Obj155_Init
+Obj155_Init: @ 0x020ef2dc
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7316,8 +7316,8 @@ ov03_data_020f0214: @ 0x020f0214
 ov03_data_020f0218: @ 0x020f0218
 	.word 0x027e0bec
 
-	thumb_func_start ov03_func_020f021c
-ov03_func_020f021c: @ 0x020f021c
+	thumb_func_start Obj0E1_Init
+Obj0E1_Init: @ 0x020f021c
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x14]
@@ -8330,8 +8330,8 @@ ov03_data_020f09dc: @ 0x020f09dc
 ov03_data_020f09e0: @ 0x020f09e0
 	.word ov03_data_020f3048
 
-	thumb_func_start ov03_func_020f09e4
-ov03_func_020f09e4: @ 0x020f09e4
+	thumb_func_start Obj0C2_Init
+Obj0C2_Init: @ 0x020f09e4
 	push {r4, r5, lr}
 	sub sp, #0x14
 	movs r3, #2

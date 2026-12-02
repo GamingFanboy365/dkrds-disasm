@@ -2380,8 +2380,8 @@ ov04_data_020e3520: @ 0x020e3520
 ov04_data_020e3524: @ 0x020e3524
 	.word 0x000004b4
 
-	thumb_func_start ov04_func_020e3528
-ov04_func_020e3528: @ 0x020e3528
+	thumb_func_start CutBalloonWin_Run
+CutBalloonWin_Run: @ 0x020e3528
 	push {r4, lr}
 	movs r3, #0x4b
 	adds r4, r0, #0
@@ -2634,8 +2634,8 @@ ov04_data_020e371c: @ 0x020e371c
 ov04_data_020e3720: @ 0x020e3720
 	.word 0x000004d4
 
-	thumb_func_start ov04_func_020e3724
-ov04_func_020e3724: @ 0x020e3724
+	thumb_func_start CutIntro_Run
+CutIntro_Run: @ 0x020e3724
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	movs r3, #0x4b
@@ -3266,8 +3266,8 @@ ov04_data_020e3c04: @ 0x020e3c04
 ov04_data_020e3c08: @ 0x020e3c08
 	.word 0x000004cc
 
-	thumb_func_start ov04_func_020e3c0c
-ov04_func_020e3c0c: @ 0x020e3c0c
+	thumb_func_start CutIntro_OnSkip
+CutIntro_OnSkip: @ 0x020e3c0c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov04_data_020e3c58 @ =0x000004d8
@@ -3428,8 +3428,8 @@ ov04_data_020e3d30: @ 0x020e3d30
 ov04_data_020e3d34: @ 0x020e3d34
 	.word 0x00000498
 
-	thumb_func_start ov04_func_020e3d38
-ov04_func_020e3d38: @ 0x020e3d38
+	thumb_func_start CutWizpigDefeated_Run
+CutWizpigDefeated_Run: @ 0x020e3d38
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -3786,8 +3786,8 @@ ov04_func_020e3f94: @ 0x020e3f94
 ov04_data_020e3fb0: @ 0x020e3fb0
 	.word ov04_data_020e8614
 
-	thumb_func_start ov04_func_020e3fb4
-ov04_func_020e3fb4: @ 0x020e3fb4
+	thumb_func_start CutFinalCutscene_Run
+CutFinalCutscene_Run: @ 0x020e3fb4
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -3933,8 +3933,8 @@ ov04_data_020e40c0: @ 0x020e40c0
 ov04_data_020e40c4: @ 0x020e40c4
 	.word ov04_data_020e74c4
 
-	thumb_func_start ov04_func_020e40c8
-ov04_func_020e40c8: @ 0x020e40c8
+	thumb_func_start CutWizpigendBeforespace_Run
+CutWizpigendBeforespace_Run: @ 0x020e40c8
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -4030,8 +4030,8 @@ ov04_data_020e4178: @ 0x020e4178
 ov04_data_020e417c: @ 0x020e417c
 	.word ov04_data_020e74bc
 
-	thumb_func_start ov04_func_020e4180
-ov04_func_020e4180: @ 0x020e4180
+	thumb_func_start CutTajStartgame_Run
+CutTajStartgame_Run: @ 0x020e4180
 	push {r4, lr}
 	ldr r3, ov04_data_020e41c4 @ =0x000004a4
 	ldr r1, [r0, r3]
@@ -4146,8 +4146,8 @@ ov04_data_020e4250: @ 0x020e4250
 ov04_data_020e4254: @ 0x020e4254
 	.word 0x027e0bac
 
-	thumb_func_start ov04_func_020e4258
-ov04_func_020e4258: @ 0x020e4258
+	thumb_func_start CutDinokey_Run
+CutDinokey_Run: @ 0x020e4258
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -4246,8 +4246,8 @@ ov04_data_020e430c: @ 0x020e430c
 ov04_data_020e4310: @ 0x020e4310
 	.word ov04_data_020e74d8
 
-	thumb_func_start ov04_func_020e4314
-ov04_func_020e4314: @ 0x020e4314
+	thumb_func_start CutBeachkey_Run
+CutBeachkey_Run: @ 0x020e4314
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -4346,8 +4346,8 @@ ov04_data_020e43c8: @ 0x020e43c8
 ov04_data_020e43cc: @ 0x020e43cc
 	.word ov04_data_020e74e0
 
-	thumb_func_start ov04_func_020e43d0
-ov04_func_020e43d0: @ 0x020e43d0
+	thumb_func_start CutIcekey_Run
+CutIcekey_Run: @ 0x020e43d0
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -4446,8 +4446,8 @@ ov04_data_020e4484: @ 0x020e4484
 ov04_data_020e4488: @ 0x020e4488
 	.word ov04_data_020e74e8
 
-	thumb_func_start ov04_func_020e448c
-ov04_func_020e448c: @ 0x020e448c
+	thumb_func_start CutDragonkey_Run
+CutDragonkey_Run: @ 0x020e448c
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -4546,8 +4546,8 @@ ov04_data_020e4540: @ 0x020e4540
 ov04_data_020e4544: @ 0x020e4544
 	.word ov04_data_020e74f0
 
-	thumb_func_start ov04_func_020e4548
-ov04_func_020e4548: @ 0x020e4548
+	thumb_func_start CutDrumstickUnlocked_Run
+CutDrumstickUnlocked_Run: @ 0x020e4548
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -4632,8 +4632,8 @@ ov04_data_020e45e0: @ 0x020e45e0
 ov04_data_020e45e4: @ 0x020e45e4
 	.word 0x00000498
 
-	thumb_func_start ov04_func_020e45e8
-ov04_func_020e45e8: @ 0x020e45e8
+	thumb_func_start CutLighthouseLaunch_Run
+CutLighthouseLaunch_Run: @ 0x020e45e8
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -4716,8 +4716,8 @@ ov04_data_020e467c: @ 0x020e467c
 ov04_data_020e4680: @ 0x020e4680
 	.word ov04_data_020e7500
 
-	thumb_func_start ov04_func_020e4684
-ov04_func_020e4684: @ 0x020e4684
+	thumb_func_start CutTrickybossBeforerace_Run
+CutTrickybossBeforerace_Run: @ 0x020e4684
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -4878,8 +4878,8 @@ ov04_data_020e47bc: @ 0x020e47bc
 ov04_data_020e47c0: @ 0x020e47c0
 	.word 0x00000499
 
-	thumb_func_start ov04_func_020e47c4
-ov04_func_020e47c4: @ 0x020e47c4
+	thumb_func_start CutTrickybossWin_Run
+CutTrickybossWin_Run: @ 0x020e47c4
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -5018,8 +5018,8 @@ ov04_data_020e48c4: @ 0x020e48c4
 ov04_data_020e48c8: @ 0x020e48c8
 	.word 0x00000499
 
-	thumb_func_start ov04_func_020e48cc
-ov04_func_020e48cc: @ 0x020e48cc
+	thumb_func_start CutTrickybossLose_Run
+CutTrickybossLose_Run: @ 0x020e48cc
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -5177,8 +5177,8 @@ ov04_data_020e49f8: @ 0x020e49f8
 ov04_data_020e49fc: @ 0x020e49fc
 	.word 0x00000499
 
-	thumb_func_start ov04_func_020e4a00
-ov04_func_020e4a00: @ 0x020e4a00
+	thumb_func_start CutWallybossBeforerace_Run
+CutWallybossBeforerace_Run: @ 0x020e4a00
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -5339,8 +5339,8 @@ ov04_data_020e4b38: @ 0x020e4b38
 ov04_data_020e4b3c: @ 0x020e4b3c
 	.word 0x00000499
 
-	thumb_func_start ov04_func_020e4b40
-ov04_func_020e4b40: @ 0x020e4b40
+	thumb_func_start CutWallybossWin_Run
+CutWallybossWin_Run: @ 0x020e4b40
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -5480,8 +5480,8 @@ ov04_data_020e4c40: @ 0x020e4c40
 ov04_data_020e4c44: @ 0x020e4c44
 	.word 0x00000499
 
-	thumb_func_start ov04_func_020e4c48
-ov04_func_020e4c48: @ 0x020e4c48
+	thumb_func_start CutWallybossLose_Run
+CutWallybossLose_Run: @ 0x020e4c48
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -5641,8 +5641,8 @@ ov04_data_020e4d78: @ 0x020e4d78
 ov04_data_020e4d7c: @ 0x020e4d7c
 	.word 0x00000499
 
-	thumb_func_start ov04_func_020e4d80
-ov04_func_020e4d80: @ 0x020e4d80
+	thumb_func_start CutBubblerbossBeforerace_Run
+CutBubblerbossBeforerace_Run: @ 0x020e4d80
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -5805,8 +5805,8 @@ ov04_data_020e4ebc: @ 0x020e4ebc
 ov04_data_020e4ec0: @ 0x020e4ec0
 	.word 0x00000499
 
-	thumb_func_start ov04_func_020e4ec4
-ov04_func_020e4ec4: @ 0x020e4ec4
+	thumb_func_start CutBubblerbossWin_Run
+CutBubblerbossWin_Run: @ 0x020e4ec4
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -5946,8 +5946,8 @@ ov04_data_020e4fc4: @ 0x020e4fc4
 ov04_data_020e4fc8: @ 0x020e4fc8
 	.word 0x00000499
 
-	thumb_func_start ov04_func_020e4fcc
-ov04_func_020e4fcc: @ 0x020e4fcc
+	thumb_func_start CutBubblerbossLose_Run
+CutBubblerbossLose_Run: @ 0x020e4fcc
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -6107,8 +6107,8 @@ ov04_data_020e50fc: @ 0x020e50fc
 ov04_data_020e5100: @ 0x020e5100
 	.word 0x00000499
 
-	thumb_func_start ov04_func_020e5104
-ov04_func_020e5104: @ 0x020e5104
+	thumb_func_start CutSmokeybossBeforerace_Run
+CutSmokeybossBeforerace_Run: @ 0x020e5104
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -6267,8 +6267,8 @@ ov04_data_020e5238: @ 0x020e5238
 ov04_data_020e523c: @ 0x020e523c
 	.word 0x00000499
 
-	thumb_func_start ov04_func_020e5240
-ov04_func_020e5240: @ 0x020e5240
+	thumb_func_start CutSmokeybossWin_Run
+CutSmokeybossWin_Run: @ 0x020e5240
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -6408,8 +6408,8 @@ ov04_data_020e5340: @ 0x020e5340
 ov04_data_020e5344: @ 0x020e5344
 	.word 0x00000499
 
-	thumb_func_start ov04_func_020e5348
-ov04_func_020e5348: @ 0x020e5348
+	thumb_func_start CutSmokeybossLose_Run
+CutSmokeybossLose_Run: @ 0x020e5348
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -6569,8 +6569,8 @@ ov04_data_020e5478: @ 0x020e5478
 ov04_data_020e547c: @ 0x020e547c
 	.word 0x00000499
 
-	thumb_func_start ov04_func_020e5480
-ov04_func_020e5480: @ 0x020e5480
+	thumb_func_start CutTtAmuletPart1_Run
+CutTtAmuletPart1_Run: @ 0x020e5480
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -6664,8 +6664,8 @@ ov04_data_020e552c: @ 0x020e552c
 ov04_data_020e5530: @ 0x020e5530
 	.word 0x00000498
 
-	thumb_func_start ov04_func_020e5534
-ov04_func_020e5534: @ 0x020e5534
+	thumb_func_start CutTtAmuletPart2_Run
+CutTtAmuletPart2_Run: @ 0x020e5534
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -6759,8 +6759,8 @@ ov04_data_020e55e0: @ 0x020e55e0
 ov04_data_020e55e4: @ 0x020e55e4
 	.word 0x00000498
 
-	thumb_func_start ov04_func_020e55e8
-ov04_func_020e55e8: @ 0x020e55e8
+	thumb_func_start CutTtAmuletPart3_Run
+CutTtAmuletPart3_Run: @ 0x020e55e8
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -6854,8 +6854,8 @@ ov04_data_020e5694: @ 0x020e5694
 ov04_data_020e5698: @ 0x020e5698
 	.word 0x00000498
 
-	thumb_func_start ov04_func_020e569c
-ov04_func_020e569c: @ 0x020e569c
+	thumb_func_start CutTtAmuletPart4_Run
+CutTtAmuletPart4_Run: @ 0x020e569c
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -6949,8 +6949,8 @@ ov04_data_020e5748: @ 0x020e5748
 ov04_data_020e574c: @ 0x020e574c
 	.word 0x00000498
 
-	thumb_func_start ov04_func_020e5750
-ov04_func_020e5750: @ 0x020e5750
+	thumb_func_start CutWizpigAmuletPart1_Run
+CutWizpigAmuletPart1_Run: @ 0x020e5750
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -7044,8 +7044,8 @@ ov04_data_020e57fc: @ 0x020e57fc
 ov04_data_020e5800: @ 0x020e5800
 	.word 0x00000498
 
-	thumb_func_start ov04_func_020e5804
-ov04_func_020e5804: @ 0x020e5804
+	thumb_func_start CutWizpigAmuletPart2_Run
+CutWizpigAmuletPart2_Run: @ 0x020e5804
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -7139,8 +7139,8 @@ ov04_data_020e58b0: @ 0x020e58b0
 ov04_data_020e58b4: @ 0x020e58b4
 	.word 0x00000498
 
-	thumb_func_start ov04_func_020e58b8
-ov04_func_020e58b8: @ 0x020e58b8
+	thumb_func_start CutWizpigAmuletPart3_Run
+CutWizpigAmuletPart3_Run: @ 0x020e58b8
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -7234,8 +7234,8 @@ ov04_data_020e5964: @ 0x020e5964
 ov04_data_020e5968: @ 0x020e5968
 	.word 0x00000498
 
-	thumb_func_start ov04_func_020e596c
-ov04_func_020e596c: @ 0x020e596c
+	thumb_func_start CutWizpigAmuletPart4_Run
+CutWizpigAmuletPart4_Run: @ 0x020e596c
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -7329,8 +7329,8 @@ ov04_data_020e5a18: @ 0x020e5a18
 ov04_data_020e5a1c: @ 0x020e5a1c
 	.word 0x00000498
 
-	thumb_func_start ov04_func_020e5a20
-ov04_func_020e5a20: @ 0x020e5a20
+	thumb_func_start CutWizpigPrerace_Run
+CutWizpigPrerace_Run: @ 0x020e5a20
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -7618,8 +7618,8 @@ ov04_data_020e5c34: @ 0x020e5c34
 ov04_data_020e5c38: @ 0x020e5c38
 	.word 0x000004bc
 
-	thumb_func_start ov04_func_020e5c3c
-ov04_func_020e5c3c: @ 0x020e5c3c
+	thumb_func_start CutStory_Run
+CutStory_Run: @ 0x020e5c3c
 	push {r4, lr}
 	movs r3, #0x4b
 	adds r4, r0, #0
@@ -7740,8 +7740,8 @@ ov04_data_020e5d1c: @ 0x020e5d1c
 ov04_data_020e5d20: @ 0x020e5d20
 	.word 0x0000049b
 
-	thumb_func_start ov04_func_020e5d24
-ov04_func_020e5d24: @ 0x020e5d24
+	thumb_func_start CutWizpig2Prerace_Run
+CutWizpig2Prerace_Run: @ 0x020e5d24
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -7866,8 +7866,8 @@ ov04_data_020e5e10: @ 0x020e5e10
 ov04_data_020e5e14: @ 0x020e5e14
 	.word 0x00000498
 
-	thumb_func_start ov04_func_020e5e18
-ov04_func_020e5e18: @ 0x020e5e18
+	thumb_func_start CutWizpig2Win_Run
+CutWizpig2Win_Run: @ 0x020e5e18
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -7972,8 +7972,8 @@ ov04_data_020e5ed8: @ 0x020e5ed8
 ov04_data_020e5edc: @ 0x020e5edc
 	.word 0x00000498
 
-	thumb_func_start ov04_func_020e5ee0
-ov04_func_020e5ee0: @ 0x020e5ee0
+	thumb_func_start CutWizpig2Lose_Run
+CutWizpig2Lose_Run: @ 0x020e5ee0
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -8083,8 +8083,8 @@ ov04_data_020e5fac: @ 0x020e5fac
 ov04_data_020e5fb0: @ 0x020e5fb0
 	.word 0x00000498
 
-	thumb_func_start ov04_func_020e5fb4
-ov04_func_020e5fb4: @ 0x020e5fb4
+	thumb_func_start CutWizpigheadopen_Run
+CutWizpigheadopen_Run: @ 0x020e5fb4
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4
@@ -8206,8 +8206,8 @@ ov04_data_020e6098: @ 0x020e6098
 ov04_data_020e609c: @ 0x020e609c
 	.word 0x000004b4
 
-	thumb_func_start ov04_func_020e60a0
-ov04_func_020e60a0: @ 0x020e60a0
+	thumb_func_start CutPlayerlose_Run
+CutPlayerlose_Run: @ 0x020e60a0
 	push {r3, lr}
 	movs r3, #0x4b
 	lsls r3, r3, #4

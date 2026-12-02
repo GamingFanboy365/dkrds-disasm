@@ -463,7 +463,7 @@
 	.thumb_set func_0202e124, 0x0202e125
 	.thumb_set func_0202e210, 0x0202e211
 	.thumb_set func_0202e230, 0x0202e231
-	.thumb_set func_0202e274, 0x0202e275
+	.thumb_set Obj08B_Init, 0x0202e275
 	.thumb_set func_0202e544, 0x0202e545
 	.thumb_set func_0202e574, 0x0202e575
 	.thumb_set func_0202e90c, 0x0202e90d

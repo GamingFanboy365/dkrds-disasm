@@ -50,8 +50,8 @@ ov00_func_020f8e98: @ 0x020f8e98
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov00_func_020f8eec
-ov00_func_020f8eec: @ 0x020f8eec
+	thumb_func_start Obj15E_Init
+Obj15E_Init: @ 0x020f8eec
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2270,21 +2270,21 @@ ov00_data_020fab38: @ 0x020fab38
 	.word ov00_func_020ea9f4, ov00_func_020ea284, ov00_func_020ea964, 0x00000000
 	.word 0x00000000
 ov00_data_020fab4c: @ 0x020fab4c
-	.word ov00_func_020eaa10, ov00_func_020eaacc, ov00_func_020eab94, ov00_func_020eabc4
+	.word Obj0BB_Init, ov00_func_020eaacc, ov00_func_020eab94, ov00_func_020eabc4
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 	.word func_0200e798, 0x00000000, 0x00000000
 ov00_data_020fab78: @ 0x020fab78
 	.word ov00_func_020eabf8, ov00_func_020ea284, ov00_func_020eab30, 0x00000000
 	.word 0x00000000
 ov00_data_020fab8c: @ 0x020fab8c
-	.word ov00_func_020eac14, ov00_func_020eaca4, ov00_func_020eae54, ov00_func_020eae7c
+	.word Obj051_Init, ov00_func_020eaca4, ov00_func_020eae54, ov00_func_020eae7c
 	.word func_0200e660, func_0200e65c, ov00_func_020eadec, func_0200e6a4
 	.word func_0200e798, 0x00000000, 0x00000000
 ov00_data_020fabb8: @ 0x020fabb8
 	.word ov00_func_020eaea8, ov00_func_020ea284, func_0200f4bc, func_0200f498
 	.word 0x00000000, 0x00000000
 ov00_data_020fabd0: @ 0x020fabd0
-	.word ov00_func_020eaec4, ov00_func_020eaf3c, ov00_func_020eaf60, ov00_func_020eaf90
+	.word Obj09F_Init, ov00_func_020eaf3c, ov00_func_020eaf60, ov00_func_020eaf90
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 	.word func_0200e798, 0x00000000, 0x00000000
 ov00_data_020fabfc: @ 0x020fabfc
@@ -2308,7 +2308,7 @@ ov00_data_020fac44: @ 0x020fac44
 ov00_data_020fac4c: @ 0x020fac4c
 	.word ov00_func_020eb13c, 0x00000000, 0x00000000, 0x00000000
 ov00_data_020fac5c: @ 0x020fac5c
-	.word ov00_func_020eb02c, ov00_func_020eb0f8, ov00_func_020eb2f4, ov00_func_020eb32c
+	.word Obj0A0_Init, ov00_func_020eb0f8, ov00_func_020eb2f4, ov00_func_020eb32c
 	.word func_0200e660, func_0200e65c, ov00_func_020eb1f8, func_0200e6a4
 	.word func_0200e798, 0x00000000, 0x00000000
 ov00_data_020fac88: @ 0x020fac88
@@ -2428,7 +2428,7 @@ ov00_data_020fb024: @ 0x020fb024
 ov00_data_020fb02c: @ 0x020fb02c
 	.word ov00_func_020ee000, 0x00000000, 0x00000000, 0x00000000
 ov00_data_020fb03c: @ 0x020fb03c
-	.word ov00_func_020eddec, ov00_func_020edefc, ov00_func_020ee068, ov00_func_020ee098
+	.word Obj09E_Init, ov00_func_020edefc, ov00_func_020ee068, ov00_func_020ee098
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 	.word func_0200e798, 0x00000000, 0x00000000
 ov00_data_020fb068: @ 0x020fb068
@@ -2753,7 +2753,7 @@ ov00_data_020fba7c: @ 0x020fba7c
 ov00_data_020fba84: @ 0x020fba84
 	.word ov00_func_020f4c5c, 0x00000000, 0x00000000, 0x00000000
 ov00_data_020fba94: @ 0x020fba94
-	.word ov00_func_020f4b50, func_0200fbbc, Obj056_Dtor, Obj056_DeletingDtor
+	.word Obj056_Init, func_0200fbbc, Obj056_Dtor, Obj056_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 	.word func_0200e798, 0x00000000, 0x00000000
 ov00_data_020fbac0: @ 0x020fbac0
@@ -2761,7 +2761,7 @@ ov00_data_020fbac0: @ 0x020fbac0
 	.word func_0200fb44, func_0200f898, ov00_func_020f4bc4, func_0200f95c
 	.word 0x00000000, 0x00000000
 ov00_data_020fbae8: @ 0x020fbae8
-	.word ov00_func_020f4e14, ov00_func_020f4eb4, ov00_func_020f4dc0, ov00_func_020f4de8
+	.word Obj104_Init, ov00_func_020f4eb4, ov00_func_020f4dc0, ov00_func_020f4de8
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 	.word func_0200e798, 0x00000000, 0x00000000
 ov00_data_020fbb14: @ 0x020fbb14
@@ -2785,7 +2785,7 @@ ov00_data_020fbb54: @ 0x020fbb54
 ov00_data_020fbb5c: @ 0x020fbb5c
 	.word ov00_func_020f5314, 0x00000000, 0x00000000, 0x00000000
 ov00_data_020fbb6c: @ 0x020fbb6c
-	.word ov00_func_020f500c, func_0200fbbc, Obj058_Dtor, Obj058_DeletingDtor
+	.word Obj058_Init, func_0200fbbc, Obj058_Dtor, Obj058_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 	.word func_0200e798, 0x00000000, 0x00000000
 ov00_data_020fbb98: @ 0x020fbb98
@@ -2795,7 +2795,7 @@ ov00_data_020fbb98: @ 0x020fbb98
 ov00_data_020fbbc0: @ 0x020fbbc0
 	.word ov00_func_020f540c, func_020184ec, 0x00000000, 0x00000000
 ov00_data_020fbbd0: @ 0x020fbbd0
-	.word ov00_func_020f54c0, Obj105_Update, Obj105_Dtor, Obj105_DeletingDtor
+	.word Obj105_Init, Obj105_Update, Obj105_Dtor, Obj105_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 ov00_data_020fbbf0: @ 0x020fbbf0
 	.word 0x0000004c, 0x00000001
@@ -2869,7 +2869,7 @@ ov00_data_020fbf94: @ 0x020fbf94
 ov00_data_020fbfa8: @ 0x020fbfa8
 	.word 0x1419140d, 0x0000141a, 0x00000000, 0x00000000
 ov00_data_020fbfb8: @ 0x020fbfb8
-	.word ov00_func_020f8eec, ov00_func_020f8f6c, ov00_func_020f906c, ov00_func_020f90ac
+	.word Obj15E_Init, ov00_func_020f8f6c, ov00_func_020f906c, ov00_func_020f90ac
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 	.word ov00_func_020f9068, 0x00000000, 0x00000000
 ov00_data_020fbfe4: @ 0x020fbfe4

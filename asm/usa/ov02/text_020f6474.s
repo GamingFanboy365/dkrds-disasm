@@ -344,8 +344,8 @@ ov02_data_020f671c: @ 0x020f671c
 ov02_data_020f6720: @ 0x020f6720
 	.word 0x00000dfc
 
-	thumb_func_start ov02_func_020f6724
-ov02_func_020f6724: @ 0x020f6724
+	thumb_func_start TrackEditorScene_OnVBlank
+TrackEditorScene_OnVBlank: @ 0x020f6724
 	ldr r3, ov02_data_020f6728 @ =0x02044f85
 	bx r3
 ov02_data_020f6728: @ 0x020f6728

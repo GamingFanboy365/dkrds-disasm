@@ -30,3 +30,14 @@
 0x020fe2a4 Obj12F_Update  # vtable 0x02100D4C
 0x020fe3e8 Obj12F_Dtor
 0x020fe414 Obj12F_DeletingDtor
+0x020e22c0 EsrbScene_Shutdown
+0x020f6724 TrackEditorScene_OnVBlank
+0x020fcc4c FrontEndScene_Update
+0x020ea734 Obj142_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020ea540 Obj13A_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020eb498 Obj13C_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020eb784 Obj13D_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020eb9c8 Obj13E_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020ea7bc Obj00B_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020ea8e8 Obj0C0_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020fe268 Obj12F_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added

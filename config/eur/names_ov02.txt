@@ -29,3 +29,15 @@
 0x021015f8 Obj12F_Update
 0x0210173c Obj12F_Dtor
 0x02101768 Obj12F_DeletingDtor
+# propagated from usa ov02 by fingerprint
+0x020e4be0 EsrbScene_Shutdown
+0x020ed2a8 Obj13A_Init
+0x020ed49c Obj142_Init
+0x020ed524 Obj00B_Init
+0x020ed650 Obj0C0_Init
+0x020ee214 Obj13C_Init
+0x020ee500 Obj13D_Init
+0x020ee744 Obj13E_Init
+0x020f96a0 TrackEditorScene_OnVBlank
+0x020fffc8 FrontEndScene_Update
+0x021015bc Obj12F_Init

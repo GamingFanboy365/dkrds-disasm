@@ -66,7 +66,7 @@ ov07_func_02106594 0x02106594 thumb
 ov07_func_02106680 0x02106680 thumb
 ov07_func_021066d8 0x021066d8 thumb
 ov07_func_02106810 0x02106810 thumb
-ov07_func_02106834 0x02106834 thumb
+CharacterSelectScene_Update 0x02106834 thumb
 ov07_func_02106b40 0x02106b40 thumb
 ov07_func_02106d70 0x02106d70 thumb
 CharacterSelectScene_Create 0x02106d7c thumb

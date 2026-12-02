@@ -7962,8 +7962,8 @@ Obj056_DeletingDtor: @ 0x020f4b3c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov00_func_020f4b50
-ov00_func_020f4b50: @ 0x020f4b50
+	thumb_func_start Obj056_Init
+Obj056_Init: @ 0x020f4b50
 	push {r3, r4, r5, lr}
 	movs r5, #0x12
 	movs r2, #0x7d

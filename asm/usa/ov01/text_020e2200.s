@@ -2659,8 +2659,8 @@ ov01_data_020e37a4: @ 0x020e37a4
 ov01_data_020e37a8: @ 0x020e37a8
 	.word 0x0000071f
 
-	thumb_func_start ov01_func_020e37ac
-ov01_func_020e37ac: @ 0x020e37ac
+	thumb_func_start Obj0C3_Init
+Obj0C3_Init: @ 0x020e37ac
 	adds r1, r0, #0
 	movs r3, #0
 	adds r1, #0xac
@@ -3065,8 +3065,8 @@ ov01_data_020e3a94: @ 0x020e3a94
 ov01_data_020e3a98: @ 0x020e3a98
 	.word ov01_func_020e3990
 
-	thumb_func_start ov01_func_020e3a9c
-ov01_func_020e3a9c: @ 0x020e3a9c
+	thumb_func_start Obj0D5_Init
+Obj0D5_Init: @ 0x020e3a9c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #3
@@ -3518,8 +3518,8 @@ ov01_func_020e3d68: @ 0x020e3d68
 ov01_data_020e3df0: @ 0x020e3df0
 	.word 0x020d14bc
 
-	thumb_func_start ov01_func_020e3df4
-ov01_func_020e3df4: @ 0x020e3df4
+	thumb_func_start Obj029_Init
+Obj029_Init: @ 0x020e3df4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x2c
 	adds r4, r0, #0
@@ -6454,8 +6454,8 @@ Obj10D_DeletingDtor: @ 0x020e53ac
 ov01_data_020e53e4: @ 0x020e53e4
 	.word ov01_data_020f60f0
 
-	thumb_func_start ov01_func_020e53e8
-ov01_func_020e53e8: @ 0x020e53e8
+	thumb_func_start Obj10D_Init
+Obj10D_Init: @ 0x020e53e8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0

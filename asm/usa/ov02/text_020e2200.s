@@ -92,8 +92,8 @@ ov02_data_020e22b8: @ 0x020e22b8
 ov02_data_020e22bc: @ 0x020e22bc
 	.word ov02_data_020ff340
 
-	thumb_func_start ov02_func_020e22c0
-ov02_func_020e22c0: @ 0x020e22c0
+	thumb_func_start EsrbScene_Shutdown
+EsrbScene_Shutdown: @ 0x020e22c0
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0xf1

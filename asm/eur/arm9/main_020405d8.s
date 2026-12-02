@@ -5359,8 +5359,8 @@ data_02043068: @ 0x02043068
 data_0204306c: @ 0x0204306c
 	.word 0x00001567
 
-	thumb_func_start func_02043070
-func_02043070: @ 0x02043070
+	thumb_func_start Obj11D_Init
+Obj11D_Init: @ 0x02043070
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, data_020430b4 @ =0x000001b6
@@ -5625,8 +5625,8 @@ Obj11D_DeletingDtor: @ 0x02043268
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204327c
-func_0204327c: @ 0x0204327c
+	thumb_func_start Obj111_Init
+Obj111_Init: @ 0x0204327c
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x6e
@@ -5805,8 +5805,8 @@ data_020433d4: @ 0x020433d4
 data_020433d8: @ 0x020433d8
 	.word data_0209a7c4
 
-	thumb_func_start func_020433dc
-func_020433dc: @ 0x020433dc
+	thumb_func_start KeyPickup_Init
+KeyPickup_Init: @ 0x020433dc
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, data_02043454 @ =0x0000060b
@@ -6143,8 +6143,8 @@ data_02043680: @ 0x02043680
 data_02043684: @ 0x02043684
 	.word func_0204353c
 
-	thumb_func_start func_02043688
-func_02043688: @ 0x02043688
+	thumb_func_start Obj05C_Init
+Obj05C_Init: @ 0x02043688
 	push {r4, lr}
 	sub sp, #0x10
 	adds r4, r0, #0

@@ -6190,8 +6190,8 @@ ov02_data_020fffc0: @ 0x020fffc0
 ov02_data_020fffc4: @ 0x020fffc4
 	.word 0x027e0bf0
 
-	thumb_func_start ov02_func_020fffc8
-ov02_func_020fffc8: @ 0x020fffc8
+	thumb_func_start FrontEndScene_Update
+FrontEndScene_Update: @ 0x020fffc8
 	push {r4, lr}
 	ldr r1, ov02_data_0210001c @ =0x027e0ba4
 	adds r4, r0, #0

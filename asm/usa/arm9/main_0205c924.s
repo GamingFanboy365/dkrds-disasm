@@ -3061,8 +3061,8 @@ data_0205e060: @ 0x0205e060
 data_0205e064: @ 0x0205e064
 	.word data_0209d6e8
 
-	thumb_func_start func_0205e068
-func_0205e068: @ 0x0205e068
+	thumb_func_start Obj0E6_Init
+Obj0E6_Init: @ 0x0205e068
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -3350,8 +3350,8 @@ data_0205e284: @ 0x0205e284
 data_0205e288: @ 0x0205e288
 	.word func_0205e26c
 
-	thumb_func_start func_0205e28c
-func_0205e28c: @ 0x0205e28c
+	thumb_func_start Obj159_Init
+Obj159_Init: @ 0x0205e28c
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, data_0205e2f0 @ =0x000001b6

@@ -2076,8 +2076,8 @@ ov00_data_020eb288: @ 0x020eb288
 ov00_data_020eb28c: @ 0x020eb28c
 	.word ov00_func_020ea730
 
-	thumb_func_start ov00_func_020eb290
-ov00_func_020eb290: @ 0x020eb290
+	thumb_func_start Obj09E_Init
+Obj09E_Init: @ 0x020eb290
 	push {r4, lr}
 	sub sp, #8
 	ldr r1, ov00_data_020eb338 @ =0x0000035a

@@ -44,8 +44,8 @@ Obj0F5_DeletingDtor: @ 0x02050674
 data_020506a0: @ 0x020506a0
 	.word data_02099fe8
 
-	thumb_func_start func_020506a4
-func_020506a4: @ 0x020506a4
+	thumb_func_start Obj0F5_Init
+Obj0F5_Init: @ 0x020506a4
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -425,8 +425,8 @@ data_02050994: @ 0x02050994
 data_02050998: @ 0x02050998
 	.word func_020431f0
 
-	thumb_func_start func_0205099c
-func_0205099c: @ 0x0205099c
+	thumb_func_start Obj0F3_Init
+Obj0F3_Init: @ 0x0205099c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0201b88c
@@ -3763,8 +3763,8 @@ func_0205230c: @ 0x0205230c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205232c
-func_0205232c: @ 0x0205232c
+	thumb_func_start Obj047_Init
+Obj047_Init: @ 0x0205232c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, data_0205240c @ =0x027e0bc0
@@ -4243,8 +4243,8 @@ data_020526c4: @ 0x020526c4
 data_020526c8: @ 0x020526c8
 	.word 0x027e0c48
 
-	thumb_func_start func_020526cc
-func_020526cc: @ 0x020526cc
+	thumb_func_start Obj0F4_Init
+Obj0F4_Init: @ 0x020526cc
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r7, r0, #0

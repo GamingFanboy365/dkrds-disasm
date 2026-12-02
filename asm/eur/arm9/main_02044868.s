@@ -5010,8 +5010,8 @@ Obj12D_DeletingDtor: @ 0x02046f34
 data_02046f64: @ 0x02046f64
 	.word data_0209addc
 
-	thumb_func_start func_02046f68
-func_02046f68: @ 0x02046f68
+	thumb_func_start Obj12D_Init
+Obj12D_Init: @ 0x02046f68
 	ldr r3, data_02046f70 @ =0x0209ad94
 	ldm r3!, {r1, r2}
 	ldr r3, data_02046f74 @ =0x0200e55d

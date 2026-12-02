@@ -7537,8 +7537,8 @@ Obj056_DeletingDtor: @ 0x020f1e44
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov00_func_020f1e58
-ov00_func_020f1e58: @ 0x020f1e58
+	thumb_func_start Obj056_Init
+Obj056_Init: @ 0x020f1e58
 	push {r3, r4, r5, lr}
 	movs r5, #0x12
 	movs r2, #0x7d
@@ -7895,8 +7895,8 @@ ov00_data_020f2114: @ 0x020f2114
 ov00_data_020f2118: @ 0x020f2118
 	.word ov00_data_020f8dfc
 
-	thumb_func_start ov00_func_020f211c
-ov00_func_020f211c: @ 0x020f211c
+	thumb_func_start Obj104_Init
+Obj104_Init: @ 0x020f211c
 	push {r4, lr}
 	sub sp, #8
 	ldr r1, ov00_data_020f2160 @ =0x000006a6
@@ -8156,8 +8156,8 @@ ov00_data_020f230c: @ 0x020f230c
 ov00_data_020f2310: @ 0x020f2310
 	.word ov00_data_020f8e80
 
-	thumb_func_start ov00_func_020f2314
-ov00_func_020f2314: @ 0x020f2314
+	thumb_func_start Obj058_Init
+Obj058_Init: @ 0x020f2314
 	push {r4, lr}
 	movs r2, #3
 	movs r1, #0x95

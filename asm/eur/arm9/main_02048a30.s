@@ -5684,8 +5684,8 @@ Obj0EF_DeletingDtor: @ 0x0204b4bc
 data_0204b4e8: @ 0x0204b4e8
 	.word 0x0209b6a4
 
-	thumb_func_start func_0204b4ec
-func_0204b4ec: @ 0x0204b4ec
+	thumb_func_start Obj0EF_Init
+Obj0EF_Init: @ 0x0204b4ec
 	ldr r3, data_0204b4f8 @ =0x0209b694
 	movs r1, #0
 	str r1, [r0, #0x54]

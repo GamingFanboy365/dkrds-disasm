@@ -271,8 +271,8 @@ ov02_func_020ea52c: @ 0x020ea52c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov02_func_020ea540
-ov02_func_020ea540: @ 0x020ea540
+	thumb_func_start Obj13A_Init
+Obj13A_Init: @ 0x020ea540
 	push {r4, lr}
 	sub sp, #8
 	ldr r1, ov02_data_020ea5b8 @ =0x000005ec
@@ -526,8 +526,8 @@ ov02_data_020ea72c: @ 0x020ea72c
 ov02_data_020ea730: @ 0x020ea730
 	.word ov02_data_020ffd70
 
-	thumb_func_start ov02_func_020ea734
-ov02_func_020ea734: @ 0x020ea734
+	thumb_func_start Obj142_Init
+Obj142_Init: @ 0x020ea734
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -601,8 +601,8 @@ ov02_func_020ea7b0: @ 0x020ea7b0
 	str r1, [r0, #0x3c]
 	bx lr
 
-	thumb_func_start ov02_func_020ea7bc
-ov02_func_020ea7bc: @ 0x020ea7bc
+	thumb_func_start Obj00B_Init
+Obj00B_Init: @ 0x020ea7bc
 	ldr r3, ov02_data_020ea7c4 @ =0x02011de9
 	adds r0, #0x78
 	ldr r1, ov02_data_020ea7c8 @ =0x000005fa
@@ -756,8 +756,8 @@ ov02_func_020ea830: @ 0x020ea830
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov02_func_020ea8e8
-ov02_func_020ea8e8: @ 0x020ea8e8
+	thumb_func_start Obj0C0_Init
+Obj0C0_Init: @ 0x020ea8e8
 	push {r4, lr}
 	sub sp, #8
 	ldr r1, ov02_data_020ea950 @ =0x000005fb
@@ -2254,8 +2254,8 @@ ov02_data_020eb490: @ 0x020eb490
 ov02_data_020eb494: @ 0x020eb494
 	.word 0x0000027a
 
-	thumb_func_start ov02_func_020eb498
-ov02_func_020eb498: @ 0x020eb498
+	thumb_func_start Obj13C_Init
+Obj13C_Init: @ 0x020eb498
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ov02_func_020eb130
@@ -2619,8 +2619,8 @@ ov02_data_020eb77c: @ 0x020eb77c
 ov02_data_020eb780: @ 0x020eb780
 	.word 0x00000452
 
-	thumb_func_start ov02_func_020eb784
-ov02_func_020eb784: @ 0x020eb784
+	thumb_func_start Obj13D_Init
+Obj13D_Init: @ 0x020eb784
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ov02_func_020eb130
@@ -2911,8 +2911,8 @@ ov02_data_020eb9c0: @ 0x020eb9c0
 ov02_data_020eb9c4: @ 0x020eb9c4
 	.word ov02_data_020fff28
 
-	thumb_func_start ov02_func_020eb9c8
-ov02_func_020eb9c8: @ 0x020eb9c8
+	thumb_func_start Obj13E_Init
+Obj13E_Init: @ 0x020eb9c8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ov02_func_020eb130

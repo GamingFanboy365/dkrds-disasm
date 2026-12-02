@@ -6332,8 +6332,8 @@ func_0203342c: @ 0x0203342c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02033430
-func_02033430: @ 0x02033430
+	thumb_func_start Obj14A_Init
+Obj14A_Init: @ 0x02033430
 	push {r2}
 	ldr r2, data_02033444 @ =0xffffffb8
 	adds r0, r2, r0
@@ -8304,8 +8304,8 @@ data_02034324: @ 0x02034324
 data_02034328: @ 0x02034328
 	.word func_02033f30
 
-	thumb_func_start func_0203432c
-func_0203432c: @ 0x0203432c
+	thumb_func_start MineB_Init
+MineB_Init: @ 0x0203432c
 	push {r2}
 	ldr r2, data_02034340 @ =0xffffff5c
 	adds r0, r2, r0

@@ -1329,7 +1329,7 @@ ov02_data_020ff354: @ 0x020ff354
 	.word 0x00000000
 ov02_data_020ff368: @ 0x020ff368
 	.word EsrbScene_Dtor, EsrbScene_DeletingDtor, MenuScene_Start, MenuScene_Update
-	.word ov02_func_020e22c0, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
+	.word EsrbScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov02_func_020e2350, ov02_func_020e22dc, func_020453d8, func_02045468
 	.word ov02_func_020e2240, func_020454a8, func_020454ac, func_020454f4
 ov02_data_020ff3a8: @ 0x020ff3a8
@@ -1625,28 +1625,28 @@ ov02_data_020ffccc: @ 0x020ffccc
 	.word ov02_func_020ea520, ov02_func_020ea52c, func_0200e66c, func_0200e668
 	.word func_0200e6ac, func_0200e6b0, 0x00000000, 0x00000000
 ov02_data_020ffcfc: @ 0x020ffcfc
-	.word ov02_func_020ea540, ov02_func_020ea5d0, ov02_func_020ea654, ov02_func_020ea67c
+	.word Obj13A_Init, ov02_func_020ea5d0, ov02_func_020ea654, ov02_func_020ea67c
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word func_0200e7a4, 0x00000000, 0x00000000
 ov02_data_020ffd28: @ 0x020ffd28
 	.word ov02_func_020ea6c4, ov02_func_020ea6a8, func_0200f4c8, func_0200f2f8
 	.word func_0200f444, 0x00000000, 0x00000000
 ov02_data_020ffd44: @ 0x020ffd44
-	.word ov02_func_020ea734, ov02_func_020ea7b0, ov02_func_020ea6e0, ov02_func_020ea708
+	.word Obj142_Init, ov02_func_020ea7b0, ov02_func_020ea6e0, ov02_func_020ea708
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word func_0200e7a4, 0x00000000, 0x00000000
 ov02_data_020ffd70: @ 0x020ffd70
 	.word ov02_func_020ea6c4, ov02_func_020ea6a8, func_0200f4c8, func_0200f2f8
 	.word func_0200f444, 0x00000000, 0x00000000
 ov02_data_020ffd8c: @ 0x020ffd8c
-	.word ov02_func_020ea8e8, ov02_func_020ea974, ov02_func_020eab88, ov02_func_020eabb0
+	.word Obj0C0_Init, ov02_func_020ea974, ov02_func_020eab88, ov02_func_020eabb0
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word func_0200e7a4, 0x00000000, 0x00000000
 ov02_data_020ffdb8: @ 0x020ffdb8
 	.word ov02_func_020eaca8, ov02_func_020ea6a8, func_0200f4c8, func_0200f4a4
 	.word 0x00000000, 0x00000000
 ov02_data_020ffdd0: @ 0x020ffdd0
-	.word ov02_func_020ea7bc, ov02_func_020ea7cc, ov02_func_020ea7dc, ov02_func_020ea804
+	.word Obj00B_Init, ov02_func_020ea7cc, ov02_func_020ea7dc, ov02_func_020ea804
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word func_0200e7a4, 0x00000000, 0x00000000
 ov02_data_020ffdfc: @ 0x020ffdfc
@@ -1687,7 +1687,7 @@ ov02_data_020ffed0: @ 0x020ffed0
 	.word func_0200f444, ov02_func_020eaf60, ov02_func_020eaf9c, ov02_func_020eafa0
 	.word ov02_func_020eb014, 0x00000000, 0x00000000
 ov02_data_020ffefc: @ 0x020ffefc
-	.word ov02_func_020eb784, ov02_func_020eb7b0, ov02_func_020eb958, ov02_func_020eb97c
+	.word Obj13D_Init, ov02_func_020eb7b0, ov02_func_020eb958, ov02_func_020eb97c
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word func_0200e7a4, 0x00000000, 0x00000000
 ov02_data_020fff28: @ 0x020fff28
@@ -1696,7 +1696,7 @@ ov02_data_020fff28: @ 0x020fff28
 	.word ov02_func_020eb014, ov02_func_020eb164, ov02_func_020eb7d4, 0x00000000
 	.word 0x00000000
 ov02_data_020fff5c: @ 0x020fff5c
-	.word ov02_func_020eb498, ov02_func_020eb1e4
+	.word Obj13C_Init, ov02_func_020eb1e4
 
 	thumb_func_start ov02_func_020fff64
 ov02_func_020fff64: @ 0x020fff64
@@ -1723,7 +1723,7 @@ ov02_data_020fffe8: @ 0x020fffe8
 	.word ov02_func_020eb014, ov02_func_020eb164, ov02_func_020eb2f8, 0x00000000
 	.word 0x00000000
 ov02_data_0210001c: @ 0x0210001c
-	.word ov02_func_020eb9c8, ov02_func_020eba40, ov02_func_020ebc04, ov02_func_020ebc44
+	.word Obj13E_Init, ov02_func_020eba40, ov02_func_020ebc04, ov02_func_020ebc44
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word func_0200e7a4, 0x00000000, 0x00000000
 ov02_data_02100048: @ 0x02100048
@@ -1965,7 +1965,7 @@ ov02_data_02100684: @ 0x02100684
 	.word 0x0000004d, 0x00000038, 0x00000000, 0x00000000
 ov02_data_021006d4: @ 0x021006d4
 	.word TrackEditorScene_Dtor, TrackEditorScene_DeletingDtor, MenuScene_Start, MenuScene_Update
-	.word MenuScene_Shutdown, ov02_func_020f6724, SceneBase_OnVCount, SceneBase_OnHBlank
+	.word MenuScene_Shutdown, TrackEditorScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov02_func_020f2dc4, ov02_func_020f309c, func_020453d8, func_02045468
 	.word ov02_func_020f373c, ov02_func_020f65a4, func_020454ac, func_020454f4
 ov02_data_02100714: @ 0x02100714
@@ -2109,7 +2109,7 @@ ov02_data_02100cb0: @ 0x02100cb0
 	.word 0x00000000, ov02_data_020feba0, ov02_data_020feba4, ov02_data_020febac
 	.word ov02_data_020febb8, ov02_data_020febc8, 0x00000000, 0x00000000
 ov02_data_02100cd0: @ 0x02100cd0
-	.word FrontEndScene_Dtor, FrontEndScene_DeletingDtor, MenuScene_Start, ov02_func_020fcc4c
+	.word FrontEndScene_Dtor, FrontEndScene_DeletingDtor, MenuScene_Start, FrontEndScene_Update
 	.word MenuScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word func_02044e80, ov02_func_020fca70, func_020453d8, func_02045468
 	.word func_02045714, func_020454a8, func_02045754, func_020454f4
@@ -2122,7 +2122,7 @@ ov02_data_02100d30: @ 0x02100d30
 ov02_data_02100d3c: @ 0x02100d3c
 	.word func_020181dc, ov02_func_020fe200, 0x00000000, 0x00000000
 ov02_data_02100d4c: @ 0x02100d4c
-	.word ov02_func_020fe268, Obj12F_Update, Obj12F_Dtor, Obj12F_DeletingDtor
+	.word Obj12F_Init, Obj12F_Update, Obj12F_Dtor, Obj12F_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word func_0200e7a4, 0x00000000, 0x00000000
 ov02_data_02100d78: @ 0x02100d78

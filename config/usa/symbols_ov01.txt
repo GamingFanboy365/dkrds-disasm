@@ -30,7 +30,7 @@ ov01_func_020e3470 0x020e3470 thumb
 ov01_func_020e34b4 0x020e34b4 thumb
 ov01_func_020e34c8 0x020e34c8 thumb
 ov01_func_020e34dc 0x020e34dc thumb
-ov01_func_020e37ac 0x020e37ac thumb
+Obj0C3_Init 0x020e37ac thumb
 ov01_func_020e37d0 0x020e37d0 thumb
 ov01_func_020e382c 0x020e382c thumb
 ov01_func_020e3918 0x020e3918 thumb
@@ -39,7 +39,7 @@ ov01_func_020e3990 0x020e3990 thumb
 ov01_func_020e3a38 0x020e3a38 thumb
 ov01_func_020e3a64 0x020e3a64 thumb
 ov01_func_020e3a80 0x020e3a80 thumb
-ov01_func_020e3a9c 0x020e3a9c thumb
+Obj0D5_Init 0x020e3a9c thumb
 ov01_func_020e3b80 0x020e3b80 thumb
 ov01_func_020e3b9c 0x020e3b9c thumb
 ov01_func_020e3bc0 0x020e3bc0 thumb
@@ -51,7 +51,7 @@ Obj029_DeletingDtor 0x020e3cc4 thumb
 ov01_func_020e3cf0 0x020e3cf0 thumb
 ov01_func_020e3d58 0x020e3d58 thumb
 ov01_func_020e3d68 0x020e3d68 thumb
-ov01_func_020e3df4 0x020e3df4 thumb
+Obj029_Init 0x020e3df4 thumb
 ov01_func_020e4368 0x020e4368 thumb
 ov01_func_020e4588 0x020e4588 thumb
 ov01_func_020e49f0 0x020e49f0 thumb
@@ -85,7 +85,7 @@ ov01_func_020e5270 0x020e5270 thumb
 Obj10D_Ctor 0x020e5308 thumb
 Obj10D_Dtor 0x020e5374 thumb
 Obj10D_DeletingDtor 0x020e53ac thumb
-ov01_func_020e53e8 0x020e53e8 thumb
+Obj10D_Init 0x020e53e8 thumb
 Obj10D_Update 0x020e5450 thumb
 ov01_func_020e58b0 0x020e58b0 thumb
 ov01_func_020e5a3c 0x020e5a3c thumb
@@ -145,7 +145,7 @@ ov01_func_020e73ec 0x020e73ec thumb
 ov01_func_020e73f8 0x020e73f8 thumb
 ov01_func_020e740c 0x020e740c thumb
 ov01_func_020e7428 0x020e7428 thumb
-ov01_func_020e7444 0x020e7444 thumb
+Obj05E_Init 0x020e7444 thumb
 ov01_func_020e7680 0x020e7680 thumb
 ov01_func_020e7684 0x020e7684 thumb
 ov01_func_020e76f8 0x020e76f8 thumb
@@ -162,7 +162,7 @@ ov01_func_020e7c88 0x020e7c88 thumb
 ov01_func_020e7d0c 0x020e7d0c thumb
 ov01_func_020e7eac 0x020e7eac thumb
 ov01_func_020e8274 0x020e8274 thumb
-ov01_func_020e8290 0x020e8290 thumb
+Obj0A5_Init 0x020e8290 thumb
 ov01_func_020e82cc 0x020e82cc thumb
 ov01_func_020e8300 0x020e8300 thumb
 ov01_func_020e8328 0x020e8328 thumb
@@ -171,7 +171,7 @@ ov01_func_020e8394 0x020e8394 thumb
 ov01_func_020e83b0 0x020e83b0 thumb
 ov01_func_020e83cc 0x020e83cc thumb
 ov01_func_020e8424 0x020e8424 thumb
-ov01_func_020e8484 0x020e8484 thumb
+Obj05F_Init 0x020e8484 thumb
 ov01_func_020e8534 0x020e8534 thumb
 ov01_func_020e8538 0x020e8538 thumb
 ov01_func_020e854c 0x020e854c thumb
@@ -299,7 +299,7 @@ ov01_func_020ebcec 0x020ebcec thumb
 ov01_func_020ebcf8 0x020ebcf8 thumb
 ov01_func_020ebd20 0x020ebd20 thumb
 ov01_func_020ebd64 0x020ebd64 thumb
-ov01_func_020ebdb0 0x020ebdb0 thumb
+Obj048_Init 0x020ebdb0 thumb
 ov01_func_020ebea4 0x020ebea4 thumb
 ov01_func_020ebec8 0x020ebec8 thumb
 ov01_func_020ebf00 0x020ebf00 thumb
@@ -319,7 +319,7 @@ ov01_func_020ec6b4 0x020ec6b4 thumb
 ov01_func_020ec794 0x020ec794 thumb
 ov01_func_020ec7b0 0x020ec7b0 thumb
 ov01_func_020ec7cc 0x020ec7cc thumb
-ov01_func_020ec7e8 0x020ec7e8 thumb
+Obj0E7_Init 0x020ec7e8 thumb
 ov01_func_020eca04 0x020eca04 thumb
 ov01_func_020ecaec 0x020ecaec thumb
 ov01_func_020ecb00 0x020ecb00 thumb
@@ -333,7 +333,7 @@ ov01_func_020ed2a0 0x020ed2a0 thumb
 ov01_func_020ed2a8 0x020ed2a8 thumb
 ov01_func_020ed318 0x020ed318 thumb
 ov01_func_020ed38c 0x020ed38c thumb
-ov01_func_020ed3a8 0x020ed3a8 thumb
+Obj10B_Init 0x020ed3a8 thumb
 ov01_func_020ed3e4 0x020ed3e4 thumb
 ov01_func_020ed444 0x020ed444 thumb
 ov01_func_020ed448 0x020ed448 thumb
@@ -399,11 +399,11 @@ ov01_func_020ef664 0x020ef664 thumb
 ov01_func_020ef674 0x020ef674 thumb
 ov01_func_020ef8a8 0x020ef8a8 thumb
 ov01_func_020ef8d0 0x020ef8d0 thumb
-ov01_func_020ef900 0x020ef900 thumb
+Obj112_Init 0x020ef900 thumb
 ov01_func_020ef928 0x020ef928 thumb
 ov01_func_020ef950 0x020ef950 thumb
 ov01_func_020ef9b0 0x020ef9b0 thumb
-ov01_func_020efa18 0x020efa18 thumb
+Obj0B4_Init 0x020efa18 thumb
 ov01_func_020efadc 0x020efadc thumb
 ov01_func_020efb18 0x020efb18 thumb
 ov01_func_020efb4c 0x020efb4c thumb
@@ -427,7 +427,7 @@ ov01_func_020f03e0 0x020f03e0 thumb
 ov01_func_020f03ec 0x020f03ec thumb
 ov01_func_020f0400 0x020f0400 thumb
 ov01_func_020f0438 0x020f0438 thumb
-ov01_func_020f0478 0x020f0478 thumb
+Obj04E_Init 0x020f0478 thumb
 ov01_func_020f05dc 0x020f05dc thumb
 ov01_func_020f05fc 0x020f05fc thumb
 ov01_func_020f0634 0x020f0634 thumb
@@ -456,7 +456,7 @@ ov01_func_020f15cc 0x020f15cc thumb
 ov01_func_020f15e8 0x020f15e8 thumb
 ov01_func_020f1644 0x020f1644 thumb
 ov01_func_020f16ac 0x020f16ac thumb
-ov01_func_020f1718 0x020f1718 thumb
+Obj073_Init 0x020f1718 thumb
 ov01_func_020f18f8 0x020f18f8 thumb
 ov01_func_020f1938 0x020f1938 thumb
 ov01_func_020f1c4c 0x020f1c4c thumb
@@ -513,7 +513,7 @@ ov01_func_020f4de4 0x020f4de4 thumb
 ov01_func_020f4e34 0x020f4e34 thumb
 ov01_func_020f4ef8 0x020f4ef8 thumb
 ov01_func_020f4f44 0x020f4f44 thumb
-ov01_func_020f4f98 0x020f4f98 thumb
+Obj0BC_Init 0x020f4f98 thumb
 ov01_func_020f50f4 0x020f50f4 thumb
 ov01_func_020f517c 0x020f517c thumb
 ov01_func_020f5320 0x020f5320 thumb

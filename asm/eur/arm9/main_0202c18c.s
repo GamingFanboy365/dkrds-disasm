@@ -699,8 +699,8 @@ data_0202c678: @ 0x0202c678
 data_0202c67c: @ 0x0202c67c
 	.word data_02098ac0
 
-	thumb_func_start func_0202c680
-func_0202c680: @ 0x0202c680
+	thumb_func_start Obj143_Init
+Obj143_Init: @ 0x0202c680
 	ldr r3, data_0202c684 @ =0x0202eead
 	bx r3
 data_0202c684: @ 0x0202c684
@@ -4713,8 +4713,8 @@ data_0202e598: @ 0x0202e598
 data_0202e59c: @ 0x0202e59c
 	.word func_0202cee0
 
-	thumb_func_start func_0202e5a0
-func_0202e5a0: @ 0x0202e5a0
+	thumb_func_start Obj08B_Init
+Obj08B_Init: @ 0x0202e5a0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -5453,8 +5453,8 @@ data_0202eb20: @ 0x0202eb20
 data_0202eb24: @ 0x0202eb24
 	.word func_0202e948
 
-	thumb_func_start func_0202eb28
-func_0202eb28: @ 0x0202eb28
+	thumb_func_start Mine_Init
+Mine_Init: @ 0x0202eb28
 	push {r2}
 	ldr r2, data_0202eb3c @ =0xffffff5c
 	adds r0, r2, r0
@@ -6612,8 +6612,8 @@ func_0202f3e8: @ 0x0202f3e8
 .L0202f3fe:
 	pop {r4, pc}
 
-	thumb_func_start func_0202f400
-func_0202f400: @ 0x0202f400
+	thumb_func_start Obj11B_Init
+Obj11B_Init: @ 0x0202f400
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, data_0202f448 @ =0x000001bd
@@ -7538,8 +7538,8 @@ data_0202faf8: @ 0x0202faf8
 data_0202fafc: @ 0x0202fafc
 	.word func_0202f680
 
-	thumb_func_start func_0202fb00
-func_0202fb00: @ 0x0202fb00
+	thumb_func_start OilSlick_Init
+OilSlick_Init: @ 0x0202fb00
 	push {r2}
 	ldr r2, data_0202fb14 @ =0xffffff5c
 	adds r0, r2, r0
@@ -7589,8 +7589,8 @@ data_0202fb4c: @ 0x0202fb4c
 data_0202fb50: @ 0x0202fb50
 	.word func_0202f8b8
 
-	thumb_func_start func_0202fb54
-func_0202fb54: @ 0x0202fb54
+	thumb_func_start OilSlickB_Init
+OilSlickB_Init: @ 0x0202fb54
 	push {r2}
 	ldr r2, data_0202fb68 @ =0xffffff5c
 	adds r0, r2, r0

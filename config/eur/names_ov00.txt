@@ -25,3 +25,14 @@
 0x020f545c Obj105_Dtor
 0x020f548c Obj105_DeletingDtor
 0x020f552c Obj105_Update
+# propagated from usa ov00 by fingerprint
+0x020eaa10 Obj0BB_Init
+0x020eac14 Obj051_Init
+0x020eaec4 Obj09F_Init
+0x020eb02c Obj0A0_Init
+0x020eddec Obj09E_Init
+0x020f4b50 Obj056_Init
+0x020f4e14 Obj104_Init
+0x020f500c Obj058_Init
+0x020f54c0 Obj105_Init
+0x020f8eec Obj15E_Init

@@ -8120,8 +8120,8 @@ ov03_data_020e60c0: @ 0x020e60c0
 ov03_data_020e60c4: @ 0x020e60c4
 	.word 0x027e0be4
 
-	thumb_func_start ov03_func_020e60c8
-ov03_func_020e60c8: @ 0x020e60c8
+	thumb_func_start Obj0E4_Init
+Obj0E4_Init: @ 0x020e60c8
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	ldr r1, ov03_data_020e62b0 @ =0x00000337

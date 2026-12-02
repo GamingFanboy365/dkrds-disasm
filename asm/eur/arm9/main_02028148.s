@@ -319,8 +319,8 @@ func_02028320: @ 0x02028320
 data_0202839c: @ 0x0202839c
 	.word 0x027e0c10
 
-	thumb_func_start func_020283a0
-func_020283a0: @ 0x020283a0
+	thumb_func_start Obj03E_Init
+Obj03E_Init: @ 0x020283a0
 	push {r4, lr}
 	movs r1, #3
 	adds r4, r0, #0
@@ -411,8 +411,8 @@ data_0202844c: @ 0x0202844c
 data_02028450: @ 0x02028450
 	.word 0xfffffe66
 
-	thumb_func_start func_02028454
-func_02028454: @ 0x02028454
+	thumb_func_start Obj03B_Init
+Obj03B_Init: @ 0x02028454
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	movs r1, #8
@@ -677,8 +677,8 @@ data_02028668: @ 0x02028668
 data_0202866c: @ 0x0202866c
 	.word data_0208f668
 
-	thumb_func_start func_02028670
-func_02028670: @ 0x02028670
+	thumb_func_start Obj03C_Init
+Obj03C_Init: @ 0x02028670
 	push {r4, lr}
 	movs r1, #7
 	adds r4, r0, #0
@@ -859,8 +859,8 @@ func_02028798: @ 0x02028798
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020287e4
-func_020287e4: @ 0x020287e4
+	thumb_func_start Obj03D_Init
+Obj03D_Init: @ 0x020287e4
 	bx lr
 	.byte 0x00, 0x00
 
@@ -1098,8 +1098,8 @@ data_02028960: @ 0x02028960
 data_02028964: @ 0x02028964
 	.word 0x000012c6
 
-	thumb_func_start func_02028968
-func_02028968: @ 0x02028968
+	thumb_func_start Obj02B_Init
+Obj02B_Init: @ 0x02028968
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2126,8 +2126,8 @@ data_02029154: @ 0x02029154
 data_02029158: @ 0x02029158
 	.word func_02028a70
 
-	thumb_func_start func_0202915c
-func_0202915c: @ 0x0202915c
+	thumb_func_start BubbleTrap_Init
+BubbleTrap_Init: @ 0x0202915c
 	push {r2}
 	ldr r2, data_02029170 @ =0xffffff5c
 	adds r0, r2, r0
@@ -7726,8 +7726,8 @@ data_0202bbe0: @ 0x0202bbe0
 data_0202bbe4: @ 0x0202bbe4
 	.word func_0202b728
 
-	thumb_func_start func_0202bbe8
-func_0202bbe8: @ 0x0202bbe8
+	thumb_func_start Obj068_Init
+Obj068_Init: @ 0x0202bbe8
 	push {r2}
 	ldr r2, data_0202bbfc @ =0xffffff5c
 	adds r0, r2, r0

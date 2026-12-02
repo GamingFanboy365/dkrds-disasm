@@ -2377,8 +2377,8 @@ ov01_data_020e743c: @ 0x020e743c
 ov01_data_020e7440: @ 0x020e7440
 	.word ov01_func_020e64f4
 
-	thumb_func_start ov01_func_020e7444
-ov01_func_020e7444: @ 0x020e7444
+	thumb_func_start Obj05E_Init
+Obj05E_Init: @ 0x020e7444
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	ldr r1, ov01_data_020e7640 @ =0x0000032a
@@ -4203,8 +4203,8 @@ ov01_data_020e8288: @ 0x020e8288
 ov01_data_020e828c: @ 0x020e828c
 	.word ov01_func_020e7968
 
-	thumb_func_start ov01_func_020e8290
-ov01_func_020e8290: @ 0x020e8290
+	thumb_func_start Obj0A5_Init
+Obj0A5_Init: @ 0x020e8290
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, ov01_data_020e82c0 @ =0x00000e2f
@@ -4460,8 +4460,8 @@ ov01_data_020e847c: @ 0x020e847c
 ov01_data_020e8480: @ 0x020e8480
 	.word 0x027e0c48
 
-	thumb_func_start ov01_func_020e8484
-ov01_func_020e8484: @ 0x020e8484
+	thumb_func_start Obj05F_Init
+Obj05F_Init: @ 0x020e8484
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl func_0200f738

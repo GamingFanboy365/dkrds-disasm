@@ -5104,8 +5104,8 @@ ov02_data_020fcc44: @ 0x020fcc44
 ov02_data_020fcc48: @ 0x020fcc48
 	.word 0x027e0ba8
 
-	thumb_func_start ov02_func_020fcc4c
-ov02_func_020fcc4c: @ 0x020fcc4c
+	thumb_func_start FrontEndScene_Update
+FrontEndScene_Update: @ 0x020fcc4c
 	push {r4, lr}
 	ldr r1, ov02_data_020fcca0 @ =0x027e0bb4
 	adds r4, r0, #0
@@ -7932,8 +7932,8 @@ ov02_data_020fe260: @ 0x020fe260
 ov02_data_020fe264: @ 0x020fe264
 	.word ov02_data_02100d3c
 
-	thumb_func_start ov02_func_020fe268
-ov02_func_020fe268: @ 0x020fe268
+	thumb_func_start Obj12F_Init
+Obj12F_Init: @ 0x020fe268
 	push {r4, lr}
 	movs r1, #0x76
 	adds r4, r0, #0

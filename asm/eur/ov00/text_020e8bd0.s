@@ -2937,7 +2937,7 @@ ov00_data_020ea1d4: @ 0x020ea1d4
 ov00_func_020ea1d8: @ 0x020ea1d8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202e5a0
+	bl Obj08B_Init
 	ldr r0, [r4, #0x10]
 	movs r1, #0xc
 	blx Math_ModHW
@@ -3992,8 +3992,8 @@ ov00_data_020eaa08: @ 0x020eaa08
 ov00_data_020eaa0c: @ 0x020eaa0c
 	.word ov00_func_020ea964
 
-	thumb_func_start ov00_func_020eaa10
-ov00_func_020eaa10: @ 0x020eaa10
+	thumb_func_start Obj0BB_Init
+Obj0BB_Init: @ 0x020eaa10
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -4245,8 +4245,8 @@ ov00_data_020eac0c: @ 0x020eac0c
 ov00_data_020eac10: @ 0x020eac10
 	.word ov00_func_020eab30
 
-	thumb_func_start ov00_func_020eac14
-ov00_func_020eac14: @ 0x020eac14
+	thumb_func_start Obj051_Init
+Obj051_Init: @ 0x020eac14
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	movs r1, #0xee
@@ -4593,8 +4593,8 @@ ov00_data_020eaebc: @ 0x020eaebc
 ov00_data_020eaec0: @ 0x020eaec0
 	.word func_0200f498
 
-	thumb_func_start ov00_func_020eaec4
-ov00_func_020eaec4: @ 0x020eaec4
+	thumb_func_start Obj09F_Init
+Obj09F_Init: @ 0x020eaec4
 	push {r4, lr}
 	sub sp, #8
 	ldr r1, ov00_data_020eaf2c @ =0x000003aa
@@ -4772,8 +4772,8 @@ ov00_func_020eafe8: @ 0x020eafe8
 	pop {r3, r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov00_func_020eb02c
-ov00_func_020eb02c: @ 0x020eb02c
+	thumb_func_start Obj0A0_Init
+Obj0A0_Init: @ 0x020eb02c
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
