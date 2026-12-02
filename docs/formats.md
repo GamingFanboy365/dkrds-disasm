@@ -357,9 +357,18 @@ matrix is `S * R` with the translation in the fourth row (row vectors,
 (`cx = cos(rot.x)` etc.), and the node's world matrix is `local * parent`.
 Skinned model vertices are stored in their node's space (`+6` of each
 vertex is the node index), so a skinned model only takes its shape once a
-pose is applied; `tools/extract_assets.py` uses frame 0 of a clip with the
-same node count (for the racers, one of the clips that
-`Character_DeclareAssets` declares with the model).
+pose is applied. Nothing in the model names its clips, so
+`tools/extract_assets.py` scores every clip with the same node count by
+how well its frame 0 holds the mesh together (triangles whose corners sit
+on different nodes must stay short) and prefers, among the good fits, the
+clip that shares the most level manifests with the model. It writes the
+best-fitting pose into the static glTF/OBJ, and a rigged
+`<id>_animated.gltf` with every fitting clip as a glTF animation. In
+column-vector terms a node's local matrix is `T * R^T * S`, so the glTF
+rotation is the transpose of the matrix above, and inverse bind matrices
+are identity because vertices are already in node space. Exported this
+way, the joint matrices match the pose matrices to 1e-15. The playback
+rate is an assumption (30 fps).
 
 Check: all 275 clips in USA and EUR decode; bits per frame always equals
 `nodes x (ia + ib + ic)`, the stream ends exactly where codebook A starts,

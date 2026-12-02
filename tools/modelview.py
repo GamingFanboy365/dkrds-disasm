@@ -43,14 +43,21 @@ def _wrap(i, n, mode):
     return i % n
 
 
-def render(tris, size=512, yaw=0.0, pitch=0.0, background=(0, 0, 0, 0), margin=0.06, ss=2):
+def view_bounds(tris_list, yaw=0.0, pitch=0.0):
+    """(min, max) over several triangle lists in view space, so the frames
+    of an animation can share one camera (pass as render(bounds=...))."""
+    P = np.concatenate([_rotate(np.array([t[0] for t in ts], dtype=np.float64), yaw, pitch).reshape(-1, 3)
+                        for ts in tris_list if ts])
+    return P.min(axis=0), P.max(axis=0)
+
+
+def render(tris, size=512, yaw=0.0, pitch=0.0, background=(0, 0, 0, 0), margin=0.06, ss=2, bounds=None):
     """Orthographic render; yaw/pitch in radians (yaw 0 looks from -Z)."""
     W = size * ss
     if not tris:
         return Image.new("RGBA", (size, size), background)
     P = _rotate(np.array([t[0] for t in tris], dtype=np.float64), yaw, pitch)  # n,3,3
-    mn = P.reshape(-1, 3).min(axis=0)
-    mx = P.reshape(-1, 3).max(axis=0)
+    mn, mx = bounds if bounds is not None else (P.reshape(-1, 3).min(axis=0), P.reshape(-1, 3).max(axis=0))
     span = max(mx[0] - mn[0], mx[1] - mn[1]) or 1.0
     scale = W * (1 - 2 * margin) / span
     SX = W / 2 + (P[..., 0] - (mn[0] + mx[0]) / 2) * scale

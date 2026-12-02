@@ -104,7 +104,7 @@ Symbols are named after their address: `func_02001234`, `data_...`,
 | `tools/scenes.py <ver>` | recover the scene table (docs/scenes.md) |
 | `tools/sigmatch.py`, `stubmatch.py`, `assertnames.py`, `propagate.py` | automatic function naming (docs/naming.md) |
 | `tools/progress.py` | update the progress table above |
-| `tools/extract_assets.py <ver> [out]` | **asset extractor**: textures (PNG), models and level geometry (glTF with the game's vertex colours, plus OBJ), model previews from five angles, text, object placements, palettes, tile sets, sound samples (WAV) and music sequences; `make assets` runs it for USA/EUR |
+| `tools/extract_assets.py <ver> [out]` | **asset extractor**: textures (PNG), models and level geometry (glTF with the game's vertex colours, plus OBJ), rigged models with their animation clips (glTF), model previews from five angles and animated GIFs, text, object placements, palettes, tile sets, sound samples (WAV) and music sequences; `make assets` runs it for USA/EUR |
 | `tools/debugboot.py <ver> <scene> [out]` | write a debug copy of your ROM that boots straight into a scene ID (menus/cutscenes work; hubs and races need the setup the menus normally do) |
 
 To name a function, add `<address> <name>` to

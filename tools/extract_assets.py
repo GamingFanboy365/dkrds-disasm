@@ -12,8 +12,12 @@ Needs `make extract` first (reads build/<ver>/extract/). Writes to
   models/<id>.gltf           models (type 0x18/0x63): textures, the game's baked
                              vertex colours, skinned models posed with frame 0
                              of one of their animation clips; also .obj/.mtl
+  models/<id>_animated.gltf  skinned models rigged (one joint per skeleton node)
+                             with every animation clip that fits the rig as
+                             glTF animations (played back at an assumed 30 fps)
   previews/<id>_front.png    model seen from the front (512x512)
   previews/<id>_views.png    front, three-quarter, side, back, from above
+  previews/<id>_anim.gif     skinned models: the main clip, animated
   worlds/<id>.gltf           level geometry (type 0x9A) with vertex colours;
                              also .obj/.mtl, one group per segment
   text/<lang>.txt / .json    the language tables (0x030A-0x030F)
@@ -436,6 +440,169 @@ def write_gltf(path, tris):
     json.dump(g, open(path, "w"))
 
 
+def _mat3_to_quat(m):
+    """Quaternion (x, y, z, w) of a 3x3 rotation matrix (column vectors)."""
+    t = m[0][0] + m[1][1] + m[2][2]
+    if t > 0:
+        r = (1 + t) ** 0.5 * 2
+        return ((m[2][1] - m[1][2]) / r, (m[0][2] - m[2][0]) / r, (m[1][0] - m[0][1]) / r, r / 4)
+    if m[0][0] > m[1][1] and m[0][0] > m[2][2]:
+        r = (1 + m[0][0] - m[1][1] - m[2][2]) ** 0.5 * 2
+        return (r / 4, (m[0][1] + m[1][0]) / r, (m[0][2] + m[2][0]) / r, (m[2][1] - m[1][2]) / r)
+    if m[1][1] > m[2][2]:
+        r = (1 + m[1][1] - m[0][0] - m[2][2]) ** 0.5 * 2
+        return ((m[0][1] + m[1][0]) / r, r / 4, (m[1][2] + m[2][1]) / r, (m[0][2] - m[2][0]) / r)
+    r = (1 + m[2][2] - m[0][0] - m[1][1]) ** 0.5 * 2
+    return ((m[0][2] + m[2][0]) / r, (m[1][2] + m[2][1]) / r, r / 4, (m[1][0] - m[0][1]) / r)
+
+
+def node_trs(anim, frame):
+    """glTF translation / rotation / scale of every node for one frame.
+    The game's local matrix is S * R (row vectors) plus a translation row;
+    in column-vector form that is T * R^T * S, i.e. glTF TRS with the
+    rotation R^T."""
+    out = []
+    for tr, rot, sc in anim["poses"][frame]:
+        R = A._rot_order0(*rot)
+        Rt = [[R[j][i] for j in range(3)] for i in range(3)]
+        out.append((tuple(x / 4096 for x in tr), _mat3_to_quat(Rt), tuple(x / 4096 for x in sc)))
+    return out
+
+
+FPS = 30  # assumed playback rate (one clip frame per game frame at 30 fps)
+
+
+def write_gltf_skinned(path, m, texs, clips):
+    """Rigged glTF: one joint per skeleton node (hierarchy from the clip),
+    every vertex bound to its node with weight 1 (the game's vertices are
+    stored in node space, so the inverse bind matrices are identity), and
+    one glTF animation per clip in `clips` [(name, animation())]. The rest
+    pose is frame 0 of the first clip. Decal meshes are lifted along their
+    face normals in node space, as in the static export."""
+    import base64
+    import io
+    first = clips[0][1]
+    nn = first["nodes"]
+    buf = bytearray()
+    accessors, views, prims, images, textures, materials, samplers = [], [], [], [], [], [], []
+
+    def add_view(data, target=None):
+        while len(buf) % 4:
+            buf.append(0)
+        v = {"buffer": 0, "byteOffset": len(buf), "byteLength": len(data)}
+        if target:
+            v["target"] = target
+        views.append(v)
+        buf.extend(data)
+        return len(views) - 1
+
+    def add_acc(fmt, vals, ctype, typ, count, minmax=False):
+        a = {"bufferView": add_view(struct.pack(f"<{len(vals)}{fmt}", *vals), None if minmax == "anim" else 34962),
+             "componentType": ctype, "count": count, "type": typ}
+        if minmax is True or minmax == "anim":
+            w = {"SCALAR": 1, "VEC3": 3}.get(typ)
+            if w:
+                a["min"] = [min(vals[i::w]) for i in range(w)]
+                a["max"] = [max(vals[i::w]) for i in range(w)]
+        accessors.append(a)
+        return len(accessors) - 1
+
+    groups = {}
+    for mesh in m["meshes"]:
+        V = mesh["vertices"]
+        decal = bool(mesh["flags"] & 2)
+        for tex, idx, col, uv in mesh["faces"]:
+            T = texs[tex] if tex is not None and tex < len(texs) else None
+            P = [list(V[i][:3]) for i in idx]
+            if decal:
+                u = [P[1][k] - P[0][k] for k in range(3)]
+                v = [P[2][k] - P[0][k] for k in range(3)]
+                nrm = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
+                ln = sum(x * x for x in nrm) ** 0.5 or 1
+                node = V[idx[0]][3]
+                pts = [w[:3] for w in V if w[3] == node] or [(0, 0, 0)]
+                ctr = [sum(q[k] for q in pts) / len(pts) for k in range(3)]
+                mid = [sum(q[k] for q in P) / 3 for k in range(3)]
+                if sum(nrm[k] * (mid[k] - ctr[k]) for k in range(3)) < 0:
+                    ln = -ln
+                P = [[q[k] + nrm[k] / ln * 6 for k in range(3)] for q in P]
+            groups.setdefault(id(T) if T is not None else None, (T, decal, []))[2].append(
+                (P, uv if T is not None else None, col, [min(V[i][3], nn - 1) for i in idx]))
+    for T, decal, fs in groups.values():
+        pos, uvs, cols, joints = [], [], [], []
+        for P, uv, col, nodes in fs:
+            for k in range(3):
+                pos.extend(x / 4096 for x in P[k])
+                uvs.extend((uv[k][0] / 4096, uv[k][1] / 4096) if uv else (0.0, 0.0))
+                cols.extend(x / 255 for x in bgr555(col[k]))
+                joints.extend((nodes[k], 0, 0, 0))
+        n = len(pos) // 3
+        attrs = {"POSITION": add_acc("f", pos, 5126, "VEC3", n, True),
+                 "COLOR_0": add_acc("f", cols, 5126, "VEC3", n),
+                 "JOINTS_0": add_acc("H", joints, 5123, "VEC4", n),
+                 "WEIGHTS_0": add_acc("f", [1.0, 0.0, 0.0, 0.0] * n, 5126, "VEC4", n)}
+        mat = {"pbrMetallicRoughness": {"metallicFactor": 0, "roughnessFactor": 1},
+               "doubleSided": True, "extensions": {"KHR_materials_unlit": {}}}
+        if T is not None:
+            attrs["TEXCOORD_0"] = add_acc("f", uvs, 5126, "VEC2", n)
+            png = io.BytesIO()
+            T.save(png, "PNG")
+            images.append({"uri": "data:image/png;base64," + base64.b64encode(png.getvalue()).decode()})
+            wrapc = {"repeat": 10497, "mirror": 33648, "clamp": 33071}
+            ws, wt = T.info.get("wrap", ("repeat", "repeat"))
+            samplers.append({"magFilter": 9728, "minFilter": 9728, "wrapS": wrapc[ws], "wrapT": wrapc[wt]})
+            textures.append({"source": len(images) - 1, "sampler": len(samplers) - 1})
+            mat["pbrMetallicRoughness"]["baseColorTexture"] = {"index": len(textures) - 1}
+            mat["alphaMode"] = "BLEND" if decal else "MASK"
+        materials.append(mat)
+        prims.append({"attributes": attrs, "material": len(materials) - 1})
+    rest = node_trs(first, 0)
+    nodes = []
+    for i in range(nn):
+        t, r, sc = rest[i]
+        nodes.append({"name": f"node{i}", "translation": list(t), "rotation": list(r), "scale": list(sc)})
+    for i, p in enumerate(first["parents"]):
+        if p is not None:
+            nodes[p].setdefault("children", []).append(i)
+    roots = [i for i, p in enumerate(first["parents"]) if p is None]
+    nodes.append({"name": "mesh", "mesh": 0, "skin": 0})
+    anims = []
+    for name, an in clips:
+        times = [f / FPS for f in range(an["frames"])]
+        tacc = add_acc("f", times, 5126, "SCALAR", len(times), "anim")
+        trs = [node_trs(an, f) for f in range(an["frames"])]
+        smp, chans = [], []
+        for j in range(nn):
+            T_, R_, S_ = [], [], []
+            prev = None
+            for fr in trs:
+                q = fr[j][1]
+                if prev is not None and sum(a * b for a, b in zip(q, prev)) < 0:
+                    q = tuple(-x for x in q)  # keep the quaternion path continuous
+                prev = q
+                T_.extend(fr[j][0])
+                R_.extend(q)
+                S_.extend(fr[j][2])
+            for path_, vals, typ in (("translation", T_, "VEC3"), ("rotation", R_, "VEC4"), ("scale", S_, "VEC3")):
+                o = add_acc("f", vals, 5126, typ, len(times), None)
+                views[accessors[o]["bufferView"]].pop("target", None)
+                smp.append({"input": tacc, "output": o, "interpolation": "LINEAR"})
+                chans.append({"sampler": len(smp) - 1, "target": {"node": j, "path": path_}})
+        anims.append({"name": name, "samplers": smp, "channels": chans})
+    g = {"asset": {"version": "2.0", "generator": "dkrds-disasm extract_assets.py"},
+         "extensionsUsed": ["KHR_materials_unlit"],
+         "scene": 0, "scenes": [{"nodes": roots + [nn]}], "nodes": nodes,
+         "meshes": [{"primitives": prims}], "skins": [{"joints": list(range(nn))}],
+         "animations": anims,
+         "buffers": [{"byteLength": len(buf),
+                      "uri": "data:application/octet-stream;base64," + base64.b64encode(bytes(buf)).decode()}],
+         "bufferViews": views, "accessors": accessors, "materials": materials,
+         "samplers": samplers or [{"magFilter": 9728, "minFilter": 9728}]}
+    if images:
+        g["images"], g["textures"] = images, textures
+    json.dump(g, open(path, "w"))
+
+
 def _pose_fit(m, mats):
     """How well a pose holds a skinned mesh together: (mean edge length of
     triangles whose corners belong to different nodes, bounding-box
@@ -463,7 +630,7 @@ def _pose_fit(m, mats):
     return (float(e.mean()) if len(e) else 0.0, float(np.linalg.norm(allp.max(0) - allp.min(0))))
 
 
-def pair_clips(entries, use):
+def pair_clips(entries, use, cands_out=None):
     """Skinned model id -> animation clip id to pose it with (frame 0).
 
     Candidates are the clips with the same node count. Each is scored by
@@ -502,6 +669,8 @@ def pair_clips(entries, use):
         except Exception:
             cand = clips[n]
         out[aid] = min(cand, key=pref)
+        if cands_out is not None:  # every clip that fits the rig, best first
+            cands_out[aid] = sorted(cand, key=pref)
     return out
 
 
@@ -548,7 +717,8 @@ def main():
                 store.add_palettes(pals)
             except Exception:
                 pass
-    clipmap = pair_clips(entries, use)
+    clipcands = {}
+    clipmap = pair_clips(entries, use, clipcands)
     counts = {}
     with open(os.path.join(out, "index.csv"), "w", newline="") as fcsv:
         wr = csv.writer(fcsv)
@@ -574,6 +744,22 @@ def main():
                         lab = f"0x{aid:04X}" + (f" posed by clip 0x{clip:04X}" if clip is not None else "")
                         MV.render(tris, size=512, yaw=math.pi).save(os.path.join(out, "previews", f"{aid:04x}_front.png"))
                         MV.turnaround(tris, size=256, label=lab).save(os.path.join(out, "previews", f"{aid:04x}_views.png"))
+                    if clip is not None and want("animations"):
+                        texs = model_textures(m, store)
+                        clips = [(f"clip_{c:04x}", A.animation(a.get(c)[2])) for c in clipcands.get(aid, [clip])]
+                        write_gltf_skinned(os.path.join(out, "models", f"{aid:04x}_animated.gltf"), m, texs, clips)
+                        if want("previews"):
+                            an = clips[0][1]
+                            step = max(1, an["frames"] // 48)
+                            ft = [model_tris(m, texs, A.pose_matrices(an, f)) for f in range(0, an["frames"], step)]
+                            yaw, pitch = math.radians(150), math.radians(-10)
+                            bnd = MV.view_bounds(ft, yaw, pitch)
+                            frames = [MV.render(t, size=200, yaw=yaw, pitch=pitch, ss=1, bounds=bnd,
+                                                background=(48, 48, 48, 255)).convert("P", palette=Image.ADAPTIVE)
+                                      for t in ft]
+                            frames[0].save(os.path.join(out, "previews", f"{aid:04x}_anim.gif"), save_all=True,
+                                           append_images=frames[1:], duration=int(1000 / FPS * step),
+                                           loop=0)
                 elif kind == "world" and want("worlds"):
                     w = A.world(body)
                     export_world(aid, w, store, os.path.join(out, "worlds"))
