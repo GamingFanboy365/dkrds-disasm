@@ -1330,7 +1330,7 @@ ov02_data_020ff354: @ 0x020ff354
 ov02_data_020ff368: @ 0x020ff368
 	.word EsrbScene_Dtor, EsrbScene_DeletingDtor, MenuScene_Start, MenuScene_Update
 	.word EsrbScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
-	.word ov02_func_020e2350, ov02_func_020e22dc, func_020453d8, func_02045468
+	.word EsrbScene_SetupDisplay, EsrbScene_Load, func_020453d8, func_02045468
 	.word ov02_func_020e2240, func_020454a8, func_020454ac, func_020454f4
 ov02_data_020ff3a8: @ 0x020ff3a8
 	.asciz "ESRB_SCREEN.lev"
@@ -1621,32 +1621,32 @@ ov02_data_020ffcc4: @ 0x020ffcc4
 ov02_data_020ffcc8: @ 0x020ffcc8
 	.word 0x0000002d
 ov02_data_020ffccc: @ 0x020ffccc
-	.word 0x00000000, 0x00000000, ov02_func_020ea488, ov02_func_020ea4f8
-	.word ov02_func_020ea520, ov02_func_020ea52c, func_0200e66c, func_0200e668
+	.word 0x00000000, 0x00000000, Obj12C_Init, Obj12C_Update
+	.word Obj12C_Dtor, Obj12C_DeletingDtor, func_0200e66c, func_0200e668
 	.word func_0200e6ac, func_0200e6b0, 0x00000000, 0x00000000
 ov02_data_020ffcfc: @ 0x020ffcfc
-	.word Obj13A_Init, ov02_func_020ea5d0, ov02_func_020ea654, ov02_func_020ea67c
+	.word Obj13A_Init, Obj13A_Update, Obj13A_Dtor, Obj13A_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_020ffd28: @ 0x020ffd28
 	.word ov02_func_020ea6c4, ov02_func_020ea6a8, func_0200f4c8, func_0200f2f8
 	.word func_0200f444, 0x00000000, 0x00000000
 ov02_data_020ffd44: @ 0x020ffd44
-	.word Obj142_Init, ov02_func_020ea7b0, ov02_func_020ea6e0, ov02_func_020ea708
+	.word Obj142_Init, Obj142_Update, Obj142_Dtor, Obj142_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_020ffd70: @ 0x020ffd70
 	.word ov02_func_020ea6c4, ov02_func_020ea6a8, func_0200f4c8, func_0200f2f8
 	.word func_0200f444, 0x00000000, 0x00000000
 ov02_data_020ffd8c: @ 0x020ffd8c
-	.word Obj0C0_Init, ov02_func_020ea974, ov02_func_020eab88, ov02_func_020eabb0
+	.word Obj0C0_Init, Obj0C0_Update, Obj0C0_Dtor, Obj0C0_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_020ffdb8: @ 0x020ffdb8
 	.word thunk_Obj0C0_Draw, ov02_func_020ea6a8, func_0200f4c8, Obj0DB_Draw
 	.word 0x00000000, 0x00000000
 ov02_data_020ffdd0: @ 0x020ffdd0
-	.word Obj00B_Init, ov02_func_020ea7cc, ov02_func_020ea7dc, ov02_func_020ea804
+	.word Obj00B_Init, Obj00B_Update, Obj00B_Dtor, Obj00B_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_020ffdfc: @ 0x020ffdfc
@@ -1687,7 +1687,7 @@ ov02_data_020ffed0: @ 0x020ffed0
 	.word func_0200f444, ov02_func_020eaf60, ov02_func_020eaf9c, ov02_func_020eafa0
 	.word ov02_func_020eb014, 0x00000000, 0x00000000
 ov02_data_020ffefc: @ 0x020ffefc
-	.word Obj13D_Init, ov02_func_020eb7b0, ov02_func_020eb958, ov02_func_020eb97c
+	.word Obj13D_Init, Obj13D_Update, Obj13D_Dtor, Obj13D_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_020fff28: @ 0x020fff28
@@ -1723,7 +1723,7 @@ ov02_data_020fffe8: @ 0x020fffe8
 	.word ov02_func_020eb014, ov02_func_020eb164, ov02_func_020eb2f8, 0x00000000
 	.word 0x00000000
 ov02_data_0210001c: @ 0x0210001c
-	.word Obj13E_Init, ov02_func_020eba40, ov02_func_020ebc04, ov02_func_020ebc44
+	.word Obj13E_Init, Obj13E_Update, Obj13E_Dtor, Obj13E_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_02100048: @ 0x02100048
@@ -1829,7 +1829,7 @@ ov02_data_021003a4: @ 0x021003a4
 ov02_data_021003b8: @ 0x021003b8
 	.word MultiplayerMenuScene_Dtor, MultiplayerMenuScene_DeletingDtor, MenuScene_Start, MenuScene_Update
 	.word MenuScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
-	.word ov02_func_020f2b0c, ov02_func_020f29c0, func_020453d8, func_02045468
+	.word MultiplayerMenuScene_SetupDisplay, MultiplayerMenuScene_Load, func_020453d8, func_02045468
 	.word ov02_func_020f2a1c, ov02_func_020f2b90, func_020454ac, func_020454f4
 ov02_data_021003f8: @ 0x021003f8
 	.asciz "LEVEL_FE_WIFI.lev"
@@ -1966,7 +1966,7 @@ ov02_data_02100684: @ 0x02100684
 ov02_data_021006d4: @ 0x021006d4
 	.word TrackEditorScene_Dtor, TrackEditorScene_DeletingDtor, MenuScene_Start, MenuScene_Update
 	.word MenuScene_Shutdown, TrackEditorScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
-	.word ov02_func_020f2dc4, ov02_func_020f309c, func_020453d8, func_02045468
+	.word TrackEditorScene_SetupDisplay, TrackEditorScene_Load, func_020453d8, func_02045468
 	.word ov02_func_020f373c, ov02_func_020f65a4, func_020454ac, func_020454f4
 ov02_data_02100714: @ 0x02100714
 	.asciz "LEVEL_FE_TRACK_EDITOR.lev"
@@ -2111,7 +2111,7 @@ ov02_data_02100cb0: @ 0x02100cb0
 ov02_data_02100cd0: @ 0x02100cd0
 	.word FrontEndScene_Dtor, FrontEndScene_DeletingDtor, MenuScene_Start, FrontEndScene_Update
 	.word MenuScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
-	.word func_02044e80, ov02_func_020fca70, func_020453d8, func_02045468
+	.word MenuScene_SetupDisplay, FrontEndScene_Load, func_020453d8, func_02045468
 	.word func_02045714, func_020454a8, func_02045754, func_020454f4
 	.word ov02_func_020fdf40, func_020456d8, func_0204578c
 ov02_data_02100d1c: @ 0x02100d1c

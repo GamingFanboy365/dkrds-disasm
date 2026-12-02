@@ -8027,8 +8027,8 @@ ov03_func_020e5fe0: @ 0x020e5fe0
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020e6008
-ov03_func_020e6008: @ 0x020e6008
+	thumb_func_start Obj0E4_Dtor
+Obj0E4_Dtor: @ 0x020e6008
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_020e6058 @ =0x020efad8
@@ -8072,8 +8072,8 @@ ov03_data_020e605c: @ 0x020e605c
 ov03_data_020e6060: @ 0x020e6060
 	.word 0x027e0be4
 
-	thumb_func_start ov03_func_020e6064
-ov03_func_020e6064: @ 0x020e6064
+	thumb_func_start Obj0E4_DeletingDtor
+Obj0E4_DeletingDtor: @ 0x020e6064
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_020e60bc @ =0x020efad8

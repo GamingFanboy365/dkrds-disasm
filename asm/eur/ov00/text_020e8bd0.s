@@ -3574,8 +3574,8 @@ ov00_data_020ea6d0: @ 0x020ea6d0
 ov00_data_020ea6d4: @ 0x020ea6d4
 	.word 0x020fc064
 
-	thumb_func_start ov00_func_020ea6d8
-ov00_func_020ea6d8: @ 0x020ea6d8
+	thumb_func_start Obj0DA_Init
+Obj0DA_Init: @ 0x020ea6d8
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	movs r1, #3
@@ -4081,8 +4081,8 @@ ov00_data_020eaac4: @ 0x020eaac4
 ov00_data_020eaac8: @ 0x020eaac8
 	.word 0x027e0c04
 
-	thumb_func_start ov00_func_020eaacc
-ov00_func_020eaacc: @ 0x020eaacc
+	thumb_func_start Obj0BB_Update
+Obj0BB_Update: @ 0x020eaacc
 	push {r4, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -4179,8 +4179,8 @@ Obj0BB_Draw: @ 0x020eab30
 	add sp, #0x44
 	pop {r3, r4, r5, r6, pc}
 
-	thumb_func_start ov00_func_020eab94
-ov00_func_020eab94: @ 0x020eab94
+	thumb_func_start Obj0BB_Dtor
+Obj0BB_Dtor: @ 0x020eab94
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020eabbc @ =0x020fab4c
@@ -4203,8 +4203,8 @@ ov00_data_020eabbc: @ 0x020eabbc
 ov00_data_020eabc0: @ 0x020eabc0
 	.word ov00_data_020fab78
 
-	thumb_func_start ov00_func_020eabc4
-ov00_func_020eabc4: @ 0x020eabc4
+	thumb_func_start Obj0BB_DeletingDtor
+Obj0BB_DeletingDtor: @ 0x020eabc4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020eabf0 @ =0x020fab4c
@@ -4649,8 +4649,8 @@ ov00_data_020eaf34: @ 0x020eaf34
 ov00_data_020eaf38: @ 0x020eaf38
 	.word 0x000009f1
 
-	thumb_func_start ov00_func_020eaf3c
-ov00_func_020eaf3c: @ 0x020eaf3c
+	thumb_func_start Obj09F_Update
+Obj09F_Update: @ 0x020eaf3c
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -4668,8 +4668,8 @@ ov00_func_020eaf3c: @ 0x020eaf3c
 	pop {r3, r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov00_func_020eaf60
-ov00_func_020eaf60: @ 0x020eaf60
+	thumb_func_start Obj09F_Dtor
+Obj09F_Dtor: @ 0x020eaf60
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020eaf88 @ =0x020fabd0
@@ -4692,8 +4692,8 @@ ov00_data_020eaf88: @ 0x020eaf88
 ov00_data_020eaf8c: @ 0x020eaf8c
 	.word ov00_data_020fabfc
 
-	thumb_func_start ov00_func_020eaf90
-ov00_func_020eaf90: @ 0x020eaf90
+	thumb_func_start Obj09F_DeletingDtor
+Obj09F_DeletingDtor: @ 0x020eaf90
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020eafc0 @ =0x020fabd0
@@ -5522,7 +5522,7 @@ ov00_func_020eb5d4: @ 0x020eb5d4
 	strb r3, [r4, r2]
 	subs3 r1, r1, 4
 	str r3, [r4, r1]
-	bl func_0202fbdc
+	bl Obj0A1_Init
 	movs r1, #0
 	movs r3, #1
 	adds r0, r4, #0

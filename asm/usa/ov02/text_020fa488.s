@@ -4881,8 +4881,8 @@ ov02_data_020fca68: @ 0x020fca68
 ov02_data_020fca6c: @ 0x020fca6c
 	.word 0x027e0b70
 
-	thumb_func_start ov02_func_020fca70
-ov02_func_020fca70: @ 0x020fca70
+	thumb_func_start FrontEndScene_Load
+FrontEndScene_Load: @ 0x020fca70
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x44
 	adds r5, r0, #0

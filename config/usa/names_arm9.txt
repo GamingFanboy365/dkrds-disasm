@@ -1601,3 +1601,24 @@
 0x0205e5dc DWCi_Acc_SetBuddy
 0x0205e6b4 DWCi_Acc_U64ToString32  # base 32 "0123456789abcdefghijklmnopqrstuv"
 0x0205e6f8 DWCi_Acc_LoginIdToUserName  # "%s%c%c%c%c%s"
+# vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
+0x0200ec28 ModelObject_Update
+0x020256e8 HomingMissile_Dtor
+0x02025710 HomingMissile_DeletingDtor
+0x02025788 HomingMissile_Update
+0x0202e418 Obj08B_Update
+0x0202e4dc Obj08B_Dtor
+0x0202e50c Obj08B_DeletingDtor
+0x0202f8b0 Obj0A1_Init
+0x020332d8 Obj0F9_Init
+0x02042cb8 KeyPickup_Update
+0x02042d74 KeyPickup_Dtor
+0x02042d80 KeyPickup_DeletingDtor
+0x02046a5c Obj13F_Dtor
+0x02046a68 Obj13F_DeletingDtor
+0x02046a7c Obj140_Dtor
+0x02046a88 Obj140_DeletingDtor
+0x02046a9c Obj141_Dtor
+0x02046aa8 Obj141_DeletingDtor
+0x02044e80 MenuScene_SetupDisplay  # vtable +0x20: VRAM banks, graphics modes, clear colour
+0x020453ac MenuScene_Load          # vtable +0x24 (called by MenuScene_Start): touch init, initial state; overrides call it first

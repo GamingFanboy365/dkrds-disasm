@@ -38,3 +38,25 @@
 0x020f1448 thunk_Obj158_Draw
 # propagated from usa ov03 by fingerprint
 0x020e5c40 BossScene_SpawnObjects
+# propagated from usa ov03 by fingerprint
+0x020e89a4 Obj0E4_Dtor
+0x020e8a00 Obj0E4_DeletingDtor
+0x020e906c Obj0E4_Update
+0x020eb1f4 Obj0DE_Dtor
+0x020eb244 Obj0DE_DeletingDtor
+0x020eb828 Obj0DE_Update
+0x020ebde8 Obj0DF_Dtor
+0x020ebe44 Obj0DF_DeletingDtor
+0x020ec364 Obj0DF_Update
+0x020ee068 Obj152_Dtor
+0x020ee0a4 Obj152_DeletingDtor
+0x020eec90 Obj152_Update
+0x020ef274 Obj155_Dtor
+0x020ef2a4 Obj155_DeletingDtor
+0x020ef4d8 Obj155_Update
+0x020f0ef0 Obj158_Dtor
+0x020f0f18 Obj158_DeletingDtor
+0x020f1068 Obj158_Update
+0x020f1cac Obj15B_Update
+0x020f2070 Obj15B_Dtor
+0x020f2098 Obj15B_DeletingDtor

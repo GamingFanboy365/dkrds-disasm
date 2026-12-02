@@ -1938,8 +1938,8 @@ data_02045690: @ 0x02045690
 data_02045694: @ 0x02045694
 	.word 0x027e0c28
 
-	thumb_func_start func_02045698
-func_02045698: @ 0x02045698
+	thumb_func_start MenuScene_SetupDisplay
+MenuScene_SetupDisplay: @ 0x02045698
 	push {r3, r4, lr}
 	sub sp, #4
 	bl VramPool_ResetAll
@@ -2624,8 +2624,8 @@ MenuScene_SetState: @ 0x02045bf4
 	add sp, #0x10
 	bx lr
 
-	thumb_func_start func_02045c08
-func_02045c08: @ 0x02045c08
+	thumb_func_start MenuScene_Load
+MenuScene_Load: @ 0x02045c08
 	push {r4, lr}
 	ldr r1, [r0]
 	adds r4, r0, #0
@@ -3051,7 +3051,7 @@ func_02045f0c: @ 0x02045f0c
 func_02045f10: @ 0x02045f10
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02045c08
+	bl MenuScene_Load
 	movs r0, #0xfa
 	movs r1, #0
 	lsls r0, r0, #2
@@ -5485,16 +5485,16 @@ Obj141_Draw: @ 0x020472ac
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020472b8
-func_020472b8: @ 0x020472b8
+	thumb_func_start Obj13F_Dtor
+Obj13F_Dtor: @ 0x020472b8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sym_020ee384
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_020472c4
-func_020472c4: @ 0x020472c4
+	thumb_func_start Obj13F_DeletingDtor
+Obj13F_DeletingDtor: @ 0x020472c4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sym_020ee384
@@ -5504,16 +5504,16 @@ func_020472c4: @ 0x020472c4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020472d8
-func_020472d8: @ 0x020472d8
+	thumb_func_start Obj140_Dtor
+Obj140_Dtor: @ 0x020472d8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sym_020ee720
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_020472e4
-func_020472e4: @ 0x020472e4
+	thumb_func_start Obj140_DeletingDtor
+Obj140_DeletingDtor: @ 0x020472e4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sym_020ee720
@@ -5523,16 +5523,16 @@ func_020472e4: @ 0x020472e4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020472f8
-func_020472f8: @ 0x020472f8
+	thumb_func_start Obj141_Dtor
+Obj141_Dtor: @ 0x020472f8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sym_020eea04
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_02047304
-func_02047304: @ 0x02047304
+	thumb_func_start Obj141_DeletingDtor
+Obj141_DeletingDtor: @ 0x02047304
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sym_020eea04

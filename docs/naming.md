@@ -73,11 +73,18 @@ them, every override can be named from its vtable:
   called by `CutsceneScene_Update` and once by the creator) and `+0x2C`
   `OnSkip` (called by `CutsceneScene_UpdateInput` when A/START or a touch
   skips).
+- **Menu scenes** (`MenuScene` and the scenes that use `MenuScene_Start`)
+  additionally: `+0x20` `SetupDisplay` (VRAM banks, graphics modes) and
+  `+0x24` `Load` (called by `MenuScene_Start`; overrides call
+  `MenuScene_Load` first).
 - **Objects**: slot 0 `Init` (called by `ObjectManager_SpawnInternal`
   after position, scale and rotation are set, before the object joins the
   manager), slot 1 `Update`, slots 2/3 `Dtor`/`DeletingDtor`. The class's
   vtable is the last one its constructor stores at offset 0; a slot is
   only named when the function appears in no other vtable.
+  `tools/vtnames.py <ver> --write` does this for every object vtable
+  (found by the base class's empty slots 4 and 6), taking the class from
+  an already named slot or from the one constructor that stores it.
 - **Object draw methods**: the bounds interface at `+0x48` (registered
   with the world by `Object_Ctor`) has its own vtable; slot 0 is a
   compiler thunk (`this -= 0x48`, then jump) to the class's draw routine,

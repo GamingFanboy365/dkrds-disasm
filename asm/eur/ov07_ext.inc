@@ -157,7 +157,7 @@
 	.thumb_set func_02045a0c, 0x02045a0d
 	.thumb_set MenuScene_Update, 0x02045ac1
 	.thumb_set MenuScene_SetState, 0x02045bf5
-	.thumb_set func_02045c08, 0x02045c09
+	.thumb_set MenuScene_Load, 0x02045c09
 	.thumb_set func_02045c34, 0x02045c35
 	.thumb_set func_02045cc4, 0x02045cc5
 	.thumb_set func_02045d00, 0x02045d01

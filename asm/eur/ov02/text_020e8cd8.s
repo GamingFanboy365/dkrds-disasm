@@ -1248,7 +1248,7 @@ ov02_func_020e9650: @ 0x020e9650
 	str r1, [r0]
 .Lov02_020e966a:
 	adds r0, r4, #0
-	bl func_02045c08
+	bl MenuScene_Load
 	ldr r0, ov02_data_020e9924 @ =0x00000714
 	movs r3, #0
 	strb r3, [r4, r0]

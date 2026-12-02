@@ -454,7 +454,7 @@
 	.thumb_set MenuScene_Start, 0x02044d15
 	.thumb_set MenuScene_Shutdown, 0x02044d21
 	.thumb_set MenuScene_BaseDtor, 0x02044e15
-	.thumb_set func_02044e80, 0x02044e81
+	.thumb_set MenuScene_SetupDisplay, 0x02044e81
 	.thumb_set MenuScene_OnVBlank, 0x02044f85
 	.thumb_set func_02044fe4, 0x02044fe5
 	.thumb_set func_02045004, 0x02045005
@@ -463,7 +463,7 @@
 	.thumb_set func_020451b0, 0x020451b1
 	.thumb_set MenuScene_Update, 0x02045265
 	.thumb_set MenuScene_SetState, 0x02045399
-	.thumb_set func_020453ac, 0x020453ad
+	.thumb_set MenuScene_Load, 0x020453ad
 	.thumb_set func_020453d8, 0x020453d9
 	.thumb_set func_02045468, 0x02045469
 	.thumb_set func_020454a8, 0x020454a9

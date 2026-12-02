@@ -64,3 +64,21 @@
 0x020e7fc0 thunk_Obj0DA_Draw  # this -= 0x48, then the draw method
 0x020f6370 Obj15E_GetSegments  # the only class that overrides the bounds query (secondary vtable slot 1)
 0x020f6454 thunk_Obj15E_GetSegments
+# vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
+0x020e7ca4 Obj0DA_Init
+0x020e8098 Obj0BB_Update
+0x020e8160 Obj0BB_Dtor
+0x020e8190 Obj0BB_DeletingDtor
+0x020e8508 Obj09F_Update
+0x020e852c Obj09F_Dtor
+0x020e855c Obj09F_DeletingDtor
+0x020f20c8 Obj104_Dtor
+0x020f20f0 Obj104_DeletingDtor
+0x020f21bc Obj104_Update
+0x020f5eec Obj15D_Init
+0x020f6274 Obj15E_Update
+0x020f6374 Obj15E_Dtor
+0x020f63b4 Obj15E_DeletingDtor
+0x020f63f8 Obj15D_Update
+0x020f63fc Obj15D_Dtor
+0x020f6408 Obj15D_DeletingDtor

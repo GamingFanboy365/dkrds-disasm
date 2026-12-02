@@ -186,7 +186,7 @@ ov05_func_0212dffc: @ 0x0212dffc
 	ldr r1, [r1, #0xc]
 	adds3 r0, r0, 4
 	adds r2, #2
-	bl func_0205e6f8
+	bl DWCi_Acc_LoginIdToUserName
 	add r2, sp, #0x30
 	ldr r1, ov05_data_0212e0f8 @ =0x00000705
 	adds r0, r5, #0
@@ -230,7 +230,7 @@ ov05_func_0212dffc: @ 0x0212dffc
 	ldr r1, [r1, #0xc]
 	adds3 r0, r0, 4
 	adds r2, #1
-	bl func_0205e6f8
+	bl DWCi_Acc_LoginIdToUserName
 	adds r0, r4, #0
 	add r1, sp, #0x1c
 	adds r0, #0x8e
@@ -244,7 +244,7 @@ ov05_func_0212dffc: @ 0x0212dffc
 	adds r0, r1, #0
 	ldr r1, [r1, #0xc]
 	adds r0, #0x3c
-	bl func_0205e6f8
+	bl DWCi_Acc_LoginIdToUserName
 	ldr r0, ov05_data_0212e0f4 @ =0x02147304
 	ldr r2, [r4, #4]
 	ldr r1, [r0, #4]
@@ -1234,14 +1234,14 @@ ov05_func_0212e778: @ 0x0212e778
 	adds r7, r4, #0
 	muls r7, r0, r7
 	adds r0, r6, r7
-	bl func_0205e580
+	bl DWCi_Acc_IsBuddy
 	cmp r0, #0
 	bne .Lov05_0212e7f4
 	ldr r1, [sp, #0x38]
 	adds r0, r6, r7
 	bl func_0205eabc
 	adds r0, r6, r7
-	bl func_0205e5dc
+	bl DWCi_Acc_SetBuddy
 	ldr r0, ov05_data_0212e8e4 @ =0x02147310
 	movs r1, #1
 	ldr r0, [r0]
@@ -1439,13 +1439,13 @@ ov05_func_0212e940: @ 0x0212e940
 	movs r0, #0xc
 	muls r0, r5, r0
 	adds r0, r7, r0
-	bl func_0205e580
+	bl DWCi_Acc_IsBuddy
 	cmp r0, #0
 	beq .Lov05_0212e984
 	movs r0, #0xc
 	muls r0, r4, r0
 	adds r0, r7, r0
-	bl func_0205e580
+	bl DWCi_Acc_IsBuddy
 	cmp r0, #0
 	bne .Lov05_0212e984
 	adds r0, r7, #0
@@ -1520,11 +1520,11 @@ ov05_func_0212e9a8: @ 0x0212e9a8
 	cmp r7, r0
 	bne .Lov05_0212ea38
 	ldr r0, [sp, #0xc]
-	bl func_0205e5a8
+	bl DWC_GetFriendDataType
 	cmp r0, #2
 	bne .Lov05_0212ea16
 	adds r0, r5, #0
-	bl func_0205e5a8
+	bl DWC_GetFriendDataType
 	cmp r0, #3
 	bne .Lov05_0212ea16
 	adds r0, r6, #0
@@ -1532,11 +1532,11 @@ ov05_func_0212e9a8: @ 0x0212e9a8
 	bl func_0205eabc
 .Lov05_0212ea16:
 	adds r0, r5, #0
-	bl func_0205e580
+	bl DWCi_Acc_IsBuddy
 	cmp r0, #0
 	beq .Lov05_0212ea26
 	adds r0, r6, #0
-	bl func_0205e5dc
+	bl DWCi_Acc_SetBuddy
 .Lov05_0212ea26:
 	ldr r0, [sp]
 	ldr r2, [sp, #0x10]
@@ -1722,7 +1722,7 @@ ov05_func_0212eb4c: @ 0x0212eb4c
 	ldr r1, [r0, #0x18]
 	ldr r0, [sp, #4]
 	adds r0, r1, r0
-	bl func_0205e5a8
+	bl DWC_GetFriendDataType
 	cmp r0, #0
 	beq .Lov05_0212ec5c
 	ldr r0, ov05_data_0212ec9c @ =0x02147310
@@ -1802,7 +1802,7 @@ ov05_func_0212eb4c: @ 0x0212eb4c
 	ldr r1, [r0, #0x18]
 	ldr r0, [sp, #4]
 	adds r0, r1, r0
-	bl func_0205e5dc
+	bl DWCi_Acc_SetBuddy
 	adds r0, r7, #0
 	bl ov05_func_0212e6a4
 	ldr r0, ov05_data_0212ec9c @ =0x02147310
@@ -1857,7 +1857,7 @@ ov05_func_0212eb4c: @ 0x0212eb4c
 	ldr r1, [r1, #0x18]
 	muls r0, r7, r0
 	adds r0, r1, r0
-	bl func_0205e5a8
+	bl DWC_GetFriendDataType
 	cmp r0, #0
 	bne .Lov05_0212ec96
 .Lov05_0212ec86:
@@ -1904,7 +1904,7 @@ ov05_func_0212eca4: @ 0x0212eca4
 .Lov05_0212ecce:
 	ldr r0, [r0, #0x18]
 	adds r0, r0, r4
-	bl func_0205e5a8
+	bl DWC_GetFriendDataType
 	cmp r0, #1
 	bne .Lov05_0212ed10
 	bl ov05_func_0212db74
@@ -1933,13 +1933,13 @@ ov05_func_0212eca4: @ 0x0212eca4
 	ldr r0, [r6]
 	ldr r0, [r0, #0x18]
 	adds r0, r0, r4
-	bl func_0205e5a8
+	bl DWC_GetFriendDataType
 	cmp r0, #3
 	beq .Lov05_0212ed2c
 	ldr r0, [r6]
 	ldr r0, [r0, #0x18]
 	adds r0, r0, r4
-	bl func_0205e5a8
+	bl DWC_GetFriendDataType
 	cmp r0, #2
 	bne .Lov05_0212ed4c
 .Lov05_0212ed2c:
@@ -2012,7 +2012,7 @@ ov05_func_0212ed80: @ 0x0212ed80
 .Lov05_0212edac:
 	ldr r0, [r0, #0x18]
 	adds r0, r0, r5
-	bl func_0205e5a8
+	bl DWC_GetFriendDataType
 	cmp r0, #1
 	bne .Lov05_0212edf0
 	bl ov05_func_0212db74
@@ -2034,7 +2034,7 @@ ov05_func_0212ed80: @ 0x0212ed80
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	adds r0, r0, r5
-	bl func_0205e5dc
+	bl DWCi_Acc_SetBuddy
 	movs r0, #1
 	str r0, [sp, #4]
 	b .Lov05_0212ee4e
@@ -2042,20 +2042,20 @@ ov05_func_0212ed80: @ 0x0212ed80
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	adds r0, r0, r5
-	bl func_0205e5a8
+	bl DWC_GetFriendDataType
 	cmp r0, #3
 	beq .Lov05_0212ee0c
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	adds r0, r0, r5
-	bl func_0205e5a8
+	bl DWC_GetFriendDataType
 	cmp r0, #2
 	bne .Lov05_0212ee4e
 .Lov05_0212ee0c:
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	adds r0, r0, r5
-	bl func_0205e580
+	bl DWCi_Acc_IsBuddy
 	cmp r0, #1
 	bne .Lov05_0212ee20
 	movs r0, #0
@@ -2078,7 +2078,7 @@ ov05_func_0212ed80: @ 0x0212ed80
 	ldr r0, [r4]
 	ldr r0, [r0, #0x18]
 	adds r0, r0, r5
-	bl func_0205e5dc
+	bl DWCi_Acc_SetBuddy
 	movs r0, #1
 	str r0, [sp, #4]
 .Lov05_0212ee4e:

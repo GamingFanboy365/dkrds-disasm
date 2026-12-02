@@ -6004,8 +6004,8 @@ func_0200ec10: @ 0x0200ec10
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_0200ec1c
-func_0200ec1c: @ 0x0200ec1c
+	thumb_func_start ModelObject_Update
+ModelObject_Update: @ 0x0200ec1c
 	bx lr
 	.byte 0x00, 0x00
 

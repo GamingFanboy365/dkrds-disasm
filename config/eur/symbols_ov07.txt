@@ -2,8 +2,8 @@ ov07_func_02104700 0x02104700 thumb
 WishesScene_Dtor 0x0210471c thumb
 WishesScene_DeletingDtor 0x02104760 thumb
 ov07_func_021047ac 0x021047ac thumb
-ov07_func_021047bc 0x021047bc thumb
-ov07_func_02104c18 0x02104c18 thumb
+WishesScene_Load 0x021047bc thumb
+WishesScene_SetupDisplay 0x02104c18 thumb
 ov07_func_02104dbc 0x02104dbc thumb
 ov07_func_02104fcc 0x02104fcc thumb
 ov07_func_02105164 0x02105164 thumb
@@ -63,9 +63,9 @@ ov07_func_021098a4 0x021098a4 thumb
 CharacterSelectScene_Ctor 0x021098a8 thumb
 CharacterSelectScene_Dtor 0x021098fc thumb
 CharacterSelectScene_DeletingDtor 0x02109994 thumb
-ov07_func_02109a30 0x02109a30 thumb
+CharacterSelectScene_Load 0x02109a30 thumb
 ov07_func_02109b1c 0x02109b1c thumb
-ov07_func_02109b74 0x02109b74 thumb
+CharacterSelectScene_SetupDisplay 0x02109b74 thumb
 ov07_func_02109cac 0x02109cac thumb
 CharacterSelectScene_Update 0x02109cd0 thumb
 ov07_func_02109fdc 0x02109fdc thumb

@@ -45,3 +45,33 @@
 0x020eac00 Obj00B_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x020eac8c thunk_Obj00B_Draw  # this -= 0x48, then the draw method
 0x020eaca8 thunk_Obj0C0_Draw  # this -= 0x48, then the draw method
+# vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
+0x020ea488 Obj12C_Init
+0x020ea4f8 Obj12C_Update
+0x020ea520 Obj12C_Dtor
+0x020ea52c Obj12C_DeletingDtor
+0x020ea5d0 Obj13A_Update
+0x020ea654 Obj13A_Dtor
+0x020ea67c Obj13A_DeletingDtor
+0x020ea6e0 Obj142_Dtor
+0x020ea708 Obj142_DeletingDtor
+0x020ea7b0 Obj142_Update
+0x020ea7cc Obj00B_Update
+0x020ea7dc Obj00B_Dtor
+0x020ea804 Obj00B_DeletingDtor
+0x020ea974 Obj0C0_Update
+0x020eab88 Obj0C0_Dtor
+0x020eabb0 Obj0C0_DeletingDtor
+0x020eb7b0 Obj13D_Update
+0x020eb958 Obj13D_Dtor
+0x020eb97c Obj13D_DeletingDtor
+0x020eba40 Obj13E_Update
+0x020ebc04 Obj13E_Dtor
+0x020ebc44 Obj13E_DeletingDtor
+0x020e2350 EsrbScene_SetupDisplay
+0x020e22dc EsrbScene_Load
+0x020f2b0c MultiplayerMenuScene_SetupDisplay
+0x020f29c0 MultiplayerMenuScene_Load
+0x020f2dc4 TrackEditorScene_SetupDisplay
+0x020f309c TrackEditorScene_Load
+0x020fca70 FrontEndScene_Load

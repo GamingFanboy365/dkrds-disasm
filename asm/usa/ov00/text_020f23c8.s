@@ -747,7 +747,7 @@ ov00_data_020f2960: @ 0x020f2960
 ov00_func_020f2964: @ 0x020f2964
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020332d8
+	bl Obj0F9_Init
 	movs r0, #0xc7
 	lsls r0, r0, #2
 	movs r2, #0
@@ -7885,8 +7885,8 @@ ov00_func_020f5e9c: @ 0x020f5e9c
 	movs r0, #0
 	bx lr
 
-	thumb_func_start ov00_func_020f5eec
-ov00_func_020f5eec: @ 0x020f5eec
+	thumb_func_start Obj15D_Init
+Obj15D_Init: @ 0x020f5eec
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x40
 	ldr r3, ov00_data_020f6194 @ =0x027e0c10
@@ -8334,8 +8334,8 @@ ov00_data_020f626c: @ 0x020f626c
 ov00_data_020f6270: @ 0x020f6270
 	.word 0x0001151f
 
-	thumb_func_start ov00_func_020f6274
-ov00_func_020f6274: @ 0x020f6274
+	thumb_func_start Obj15E_Update
+Obj15E_Update: @ 0x020f6274
 	bx lr
 	.byte 0x00, 0x00
 
@@ -8478,8 +8478,8 @@ Obj15E_GetSegments: @ 0x020f6370
 	movs r0, #0
 	bx lr
 
-	thumb_func_start ov00_func_020f6374
-ov00_func_020f6374: @ 0x020f6374
+	thumb_func_start Obj15E_Dtor
+Obj15E_Dtor: @ 0x020f6374
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f63ac @ =0x020f92a0
@@ -8512,8 +8512,8 @@ ov00_data_020f63ac: @ 0x020f63ac
 ov00_data_020f63b0: @ 0x020f63b0
 	.word ov00_data_020f92cc
 
-	thumb_func_start ov00_func_020f63b4
-ov00_func_020f63b4: @ 0x020f63b4
+	thumb_func_start Obj15E_DeletingDtor
+Obj15E_DeletingDtor: @ 0x020f63b4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f63f0 @ =0x020f92a0

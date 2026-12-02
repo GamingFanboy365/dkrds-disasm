@@ -1119,7 +1119,7 @@ ov02_func_020e6ad0: @ 0x020e6ad0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
-	bl func_020453ac
+	bl MenuScene_Load
 	ldr r0, ov02_data_020e6d84 @ =0x00000714
 	movs r3, #0
 	strb r3, [r4, r0]

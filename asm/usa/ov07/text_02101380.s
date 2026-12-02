@@ -97,12 +97,12 @@ ov07_func_0210142c: @ 0x0210142c
 ov07_data_02101438: @ 0x02101438
 	.word BgScreen_WriteScroll
 
-	thumb_func_start ov07_func_0210143c
-ov07_func_0210143c: @ 0x0210143c
+	thumb_func_start WishesScene_Load
+WishesScene_Load: @ 0x0210143c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	adds r4, r0, #0
-	bl func_020453ac
+	bl MenuScene_Load
 	ldr r0, ov07_data_02101778 @ =0x020d14bc
 	bl Progress_GetField22
 	cmp r0, #4
@@ -678,8 +678,8 @@ ov07_data_02101890: @ 0x02101890
 ov07_data_02101894: @ 0x02101894
 	.word 0x00000528
 
-	thumb_func_start ov07_func_02101898
-ov07_func_02101898: @ 0x02101898
+	thumb_func_start WishesScene_SetupDisplay
+WishesScene_SetupDisplay: @ 0x02101898
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0

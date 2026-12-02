@@ -7322,7 +7322,7 @@ data_02093878: @ 0x02093878
 data_020938a4: @ 0x020938a4
 	.word 0x00000000, thunk_Object_GetSegments, 0x00000000, 0x00000000
 data_020938b4: @ 0x020938b4
-	.word func_0200e6b8, func_0200ec28, ModelObject_Dtor, ModelObject_DeletingDtor
+	.word func_0200e6b8, ModelObject_Update, ModelObject_Dtor, ModelObject_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020938e0: @ 0x020938e0

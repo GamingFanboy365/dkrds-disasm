@@ -5784,8 +5784,8 @@ ov01_data_020f79b0: @ 0x020f79b0
 ov01_data_020f79b4: @ 0x020f79b4
 	.word 0x0000069d
 
-	thumb_func_start ov01_func_020f79b8
-ov01_func_020f79b8: @ 0x020f79b8
+	thumb_func_start Obj0BC_Dtor
+Obj0BC_Dtor: @ 0x020f79b8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020f79f4 @ =0x020f9c08
@@ -5823,8 +5823,8 @@ ov01_data_020f79fc: @ 0x020f79fc
 ov01_data_020f7a00: @ 0x020f7a00
 	.word 0x020f9c70
 
-	thumb_func_start ov01_func_020f7a04
-ov01_func_020f7a04: @ 0x020f7a04
+	thumb_func_start Obj0BC_DeletingDtor
+Obj0BC_DeletingDtor: @ 0x020f7a04
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020f7a48 @ =0x020f9c08
@@ -6101,8 +6101,8 @@ ov01_data_020f7c34: @ 0x020f7c34
 ov01_data_020f7c38: @ 0x020f7c38
 	.word ov01_data_020f9b88
 
-	thumb_func_start ov01_func_020f7c3c
-ov01_func_020f7c3c: @ 0x020f7c3c
+	thumb_func_start Obj0BC_Update
+Obj0BC_Update: @ 0x020f7c3c
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -7807,7 +7807,7 @@ ov01_data_020f8ac0: @ 0x020f8ac0
 	.word thunk_Obj0C3_Draw, ov01_func_020e63ac, Obj0C3_Draw, 0x00000000
 	.word 0x00000000
 ov01_data_020f8ad4: @ 0x020f8ad4
-	.word Obj0D5_Init, ov01_func_020e64c8, ov01_func_020e6508, ov01_func_020e6530
+	.word Obj0D5_Init, Obj0D5_Update, Obj0D5_Dtor, Obj0D5_DeletingDtor
 	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f8b00: @ 0x020f8b00
@@ -7962,14 +7962,14 @@ ov01_data_020f8dfc: @ 0x020f8dfc
 ov01_data_020f8e04: @ 0x020f8e04
 	.word ov01_func_020ea8a0, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f8e14: @ 0x020f8e14
-	.word Obj05E_Init, ov01_func_020ea078, ov01_func_020ea0ec, ov01_func_020ea154
+	.word Obj05E_Init, Obj05E_Update, Obj05E_Dtor, Obj05E_DeletingDtor
 	.word func_0200e660, ov01_func_020ea074, func_0200e6a0, func_0200e6a4
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f8e40: @ 0x020f8e40
 	.word thunk_Obj05E_Draw, ov01_func_020e63ac, Obj05E_Draw, 0x00000000
 	.word 0x00000000
 ov01_data_020f8e54: @ 0x020f8e54
-	.word Obj0A5_Init, ov01_func_020eacc0, ov01_func_020eacf4, ov01_func_020ead1c
+	.word Obj0A5_Init, Obj0A5_Update, Obj0A5_Dtor, Obj0A5_DeletingDtor
 	.byte 0x61, 0xe6
 .Lov01_020f8e66:
 	lsls r0, r0, #8
@@ -7996,7 +7996,7 @@ ov01_data_020f8ebc: @ 0x020f8ebc
 ov01_data_020f8ec4: @ 0x020f8ec4
 	.word ov01_func_020eb3dc, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f8ed4: @ 0x020f8ed4
-	.word Obj05F_Init, ov01_func_020eafbc, ov01_func_020eadc0, ov01_func_020eae18
+	.word Obj05F_Init, Obj05F_Update, Obj05F_Dtor, Obj05F_DeletingDtor
 	.word func_0200e660, func_0200e65c
 	.byte 0xa1, 0xe6
 .Lov01_020f8eee:

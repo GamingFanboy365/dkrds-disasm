@@ -532,8 +532,8 @@ ov03_func_020e9050: @ 0x020e9050
 ov03_data_020e9068: @ 0x020e9068
 	.word ov03_data_020f2438
 
-	thumb_func_start ov03_func_020e906c
-ov03_func_020e906c: @ 0x020e906c
+	thumb_func_start Obj0E4_Update
+Obj0E4_Update: @ 0x020e906c
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -4854,8 +4854,8 @@ ov03_func_020eb1cc: @ 0x020eb1cc
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020eb1f4
-ov03_func_020eb1f4: @ 0x020eb1f4
+	thumb_func_start Obj0DE_Dtor
+Obj0DE_Dtor: @ 0x020eb1f4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_020eb238 @ =0x020f2724
@@ -4894,8 +4894,8 @@ ov03_data_020eb23c: @ 0x020eb23c
 ov03_data_020eb240: @ 0x020eb240
 	.word 0x027e0bec
 
-	thumb_func_start ov03_func_020eb244
-ov03_func_020eb244: @ 0x020eb244
+	thumb_func_start Obj0DE_DeletingDtor
+Obj0DE_DeletingDtor: @ 0x020eb244
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_020eb28c @ =0x020f2724
@@ -5639,8 +5639,8 @@ ov03_data_020eb820: @ 0x020eb820
 ov03_data_020eb824: @ 0x020eb824
 	.word 0x027e0bbc
 
-	thumb_func_start ov03_func_020eb828
-ov03_func_020eb828: @ 0x020eb828
+	thumb_func_start Obj0DE_Update
+Obj0DE_Update: @ 0x020eb828
 	push {r3, r4, r5, lr}
 	sub sp, #0x20
 	adds r4, r0, #0
@@ -6378,8 +6378,8 @@ ov03_func_020ebdd8: @ 0x020ebdd8
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020ebde8
-ov03_func_020ebde8: @ 0x020ebde8
+	thumb_func_start Obj0DF_Dtor
+Obj0DF_Dtor: @ 0x020ebde8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_020ebe38 @ =0x020f2878
@@ -6423,8 +6423,8 @@ ov03_data_020ebe3c: @ 0x020ebe3c
 ov03_data_020ebe40: @ 0x020ebe40
 	.word 0x027e0bec
 
-	thumb_func_start ov03_func_020ebe44
-ov03_func_020ebe44: @ 0x020ebe44
+	thumb_func_start Obj0DF_DeletingDtor
+Obj0DF_DeletingDtor: @ 0x020ebe44
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_020ebe9c @ =0x020f2878
@@ -7077,8 +7077,8 @@ ov03_data_020ec35c: @ 0x020ec35c
 ov03_data_020ec360: @ 0x020ec360
 	.word Object_SetState
 
-	thumb_func_start ov03_func_020ec364
-ov03_func_020ec364: @ 0x020ec364
+	thumb_func_start Obj0DF_Update
+Obj0DF_Update: @ 0x020ec364
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x74
 	adds r4, r0, #0

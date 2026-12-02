@@ -8,11 +8,11 @@
 	.set OS_RestoreInterrupts, 0x01fffa7c
 	.type OS_RestoreInterrupts, %function
 	.thumb_set SVC_WaitByLoop, 0x020002bf
-	.thumb_set func_0205e554, 0x0205e555
-	.thumb_set func_0205e580, 0x0205e581
-	.thumb_set func_0205e5a8, 0x0205e5a9
-	.thumb_set func_0205e5dc, 0x0205e5dd
-	.thumb_set func_0205e6f8, 0x0205e6f9
+	.thumb_set DWCi_Acc_SetPlayerId, 0x0205e555
+	.thumb_set DWCi_Acc_IsBuddy, 0x0205e581
+	.thumb_set DWC_GetFriendDataType, 0x0205e5a9
+	.thumb_set DWCi_Acc_SetBuddy, 0x0205e5dd
+	.thumb_set DWCi_Acc_LoginIdToUserName, 0x0205e6f9
 	.thumb_set func_0205e7b0, 0x0205e7b1
 	.thumb_set func_0205e824, 0x0205e825
 	.thumb_set func_0205e874, 0x0205e875

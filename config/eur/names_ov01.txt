@@ -65,3 +65,37 @@
 # propagated from usa ov01 by fingerprint
 0x020e5568 HubScene_CreateHud
 0x020e5a98 HubScene_SetupPlacements
+# propagated from usa ov01 by fingerprint
+0x020e64c8 Obj0D5_Update
+0x020e6508 Obj0D5_Dtor
+0x020e6530 Obj0D5_DeletingDtor
+0x020ea078 Obj05E_Update
+0x020ea0ec Obj05E_Dtor
+0x020ea154 Obj05E_DeletingDtor
+0x020eacc0 Obj0A5_Update
+0x020eacf4 Obj0A5_Dtor
+0x020ead1c Obj0A5_DeletingDtor
+0x020eadc0 Obj05F_Dtor
+0x020eae18 Obj05F_DeletingDtor
+0x020eafbc Obj05F_Update
+0x020ee714 Obj048_Dtor
+0x020ee758 Obj048_DeletingDtor
+0x020ee8bc Obj048_Update
+0x020ef5e0 Obj0E7_Update
+0x020efccc Obj0E7_Dtor
+0x020efd3c Obj0E7_DeletingDtor
+0x020efe68 Obj10B_Update
+0x020efea8 Obj10B_Dtor
+0x020efee4 Obj10B_DeletingDtor
+0x020f2348 Obj112_Dtor
+0x020f2370 Obj112_DeletingDtor
+0x020f23c8 Obj112_Update
+0x020f23f0 Obj0B4_Dtor
+0x020f2450 Obj0B4_DeletingDtor
+0x020f25b8 Obj0B4_Update
+0x020f2ea0 Obj04E_Dtor
+0x020f2ed8 Obj04E_DeletingDtor
+0x020f307c Obj04E_Update
+0x020f79b8 Obj0BC_Dtor
+0x020f7a04 Obj0BC_DeletingDtor
+0x020f7c3c Obj0BC_Update

@@ -2668,8 +2668,8 @@ func_020256d8: @ 0x020256d8
 	bl func_0202c130
 	pop {r4, pc}
 
-	thumb_func_start func_020256e8
-func_020256e8: @ 0x020256e8
+	thumb_func_start HomingMissile_Dtor
+HomingMissile_Dtor: @ 0x020256e8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0202570c @ =0x02096744
@@ -2688,8 +2688,8 @@ func_020256e8: @ 0x020256e8
 data_0202570c: @ 0x0202570c
 	.word data_02096744
 
-	thumb_func_start func_02025710
-func_02025710: @ 0x02025710
+	thumb_func_start HomingMissile_DeletingDtor
+HomingMissile_DeletingDtor: @ 0x02025710
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02025738 @ =0x02096744
@@ -2749,8 +2749,8 @@ HomingMissile_Init: @ 0x0202573c
 	str r2, [r4, r1]
 	pop {r4, pc}
 
-	thumb_func_start func_02025788
-func_02025788: @ 0x02025788
+	thumb_func_start HomingMissile_Update
+HomingMissile_Update: @ 0x02025788
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x44
 	adds r5, r0, #0

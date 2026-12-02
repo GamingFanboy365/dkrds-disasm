@@ -715,8 +715,8 @@ MultiplayerMenuScene_DeletingDtor: @ 0x020f2970
 ov02_data_020f29bc: @ 0x020f29bc
 	.word ov02_data_021003b8
 
-	thumb_func_start ov02_func_020f29c0
-ov02_func_020f29c0: @ 0x020f29c0
+	thumb_func_start MultiplayerMenuScene_Load
+MultiplayerMenuScene_Load: @ 0x020f29c0
 	push {r4, lr}
 	movs r1, #0x1f
 	adds r4, r0, #0
@@ -730,7 +730,7 @@ ov02_func_020f29c0: @ 0x020f29c0
 	subs r2, #0x2f
 	bl G2x_SetBlendBrightness_
 	adds r0, r4, #0
-	bl func_020453ac
+	bl MenuScene_Load
 	ldr r2, ov02_data_020f2a14 @ =0x000004a4
 	adds r1, r2, #0
 	ldr r0, [r4, r2]
@@ -874,8 +874,8 @@ ov02_data_020f2b04: @ 0x020f2b04
 ov02_data_020f2b08: @ 0x020f2b08
 	.word 0x04000050
 
-	thumb_func_start ov02_func_020f2b0c
-ov02_func_020f2b0c: @ 0x020f2b0c
+	thumb_func_start MultiplayerMenuScene_SetupDisplay
+MultiplayerMenuScene_SetupDisplay: @ 0x020f2b0c
 	push {r3, r4, lr}
 	sub sp, #4
 	movs r1, #0x1f
@@ -1222,8 +1222,8 @@ ov02_data_020f2dbc: @ 0x020f2dbc
 ov02_data_020f2dc0: @ 0x020f2dc0
 	.word 0x00000d78
 
-	thumb_func_start ov02_func_020f2dc4
-ov02_func_020f2dc4: @ 0x020f2dc4
+	thumb_func_start TrackEditorScene_SetupDisplay
+TrackEditorScene_SetupDisplay: @ 0x020f2dc4
 	push {r3, r4, r5, lr}
 	ldr r2, ov02_data_020f2f18 @ =0x04000304
 	ldrh r1, [r2]
@@ -1555,12 +1555,12 @@ ov02_data_020f3094: @ 0x020f3094
 ov02_data_020f3098: @ 0x020f3098
 	.word 0x027e0c48
 
-	thumb_func_start ov02_func_020f309c
-ov02_func_020f309c: @ 0x020f309c
+	thumb_func_start TrackEditorScene_Load
+TrackEditorScene_Load: @ 0x020f309c
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
-	bl func_020453ac
+	bl MenuScene_Load
 	movs r0, #0xcd
 	strh r0, [r5, #0x1e]
 	adds r0, r5, #0

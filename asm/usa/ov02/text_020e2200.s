@@ -107,11 +107,11 @@ EsrbScene_Shutdown: @ 0x020e22c0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov02_func_020e22dc
-ov02_func_020e22dc: @ 0x020e22dc
+	thumb_func_start EsrbScene_Load
+EsrbScene_Load: @ 0x020e22dc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020453ac
+	bl MenuScene_Load
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -161,8 +161,8 @@ ov02_func_020e22dc: @ 0x020e22dc
 ov02_data_020e234c: @ 0x020e234c
 	.word 0x027e0bac
 
-	thumb_func_start ov02_func_020e2350
-ov02_func_020e2350: @ 0x020e2350
+	thumb_func_start EsrbScene_SetupDisplay
+EsrbScene_SetupDisplay: @ 0x020e2350
 	push {r3, lr}
 	ldr r2, ov02_data_020e23c0 @ =0x04000304
 	ldrh r1, [r2]

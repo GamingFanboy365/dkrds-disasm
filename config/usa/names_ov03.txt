@@ -37,3 +37,25 @@
 0x020ee504 Obj0C2_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x020ee538 thunk_Obj0C2_Draw  # this -= 0x48, then the draw method
 0x020e3320 BossScene_SpawnObjects # placements + the boss and players (Object_Spawn)
+# vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
+0x020e6008 Obj0E4_Dtor
+0x020e6064 Obj0E4_DeletingDtor
+0x020e66d0 Obj0E4_Update
+0x020e8858 Obj0DE_Dtor
+0x020e88a8 Obj0DE_DeletingDtor
+0x020e8e8c Obj0DE_Update
+0x020e944c Obj0DF_Dtor
+0x020e94a8 Obj0DF_DeletingDtor
+0x020e99c8 Obj0DF_Update
+0x020eb6cc Obj152_Dtor
+0x020eb708 Obj152_DeletingDtor
+0x020ec2f4 Obj152_Update
+0x020ec8d8 Obj155_Dtor
+0x020ec908 Obj155_DeletingDtor
+0x020ecb3c Obj155_Update
+0x020ee554 Obj158_Dtor
+0x020ee57c Obj158_DeletingDtor
+0x020ee6cc Obj158_Update
+0x020ef310 Obj15B_Update
+0x020ef6d4 Obj15B_Dtor
+0x020ef6fc Obj15B_DeletingDtor

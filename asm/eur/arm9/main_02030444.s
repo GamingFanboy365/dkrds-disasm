@@ -567,7 +567,7 @@ func_02030854: @ 0x02030854
 data_02030868: @ 0x02030868
 	.word 0xffffff88
 data_0203086c: @ 0x0203086c
-	.word func_0202fbdc
+	.word Obj0A1_Init
 
 	thumb_func_start func_02030870
 func_02030870: @ 0x02030870
@@ -6558,8 +6558,8 @@ data_020335fc: @ 0x020335fc
 data_02033600: @ 0x02033600
 	.word 0x0000011f
 
-	thumb_func_start func_02033604
-func_02033604: @ 0x02033604
+	thumb_func_start Obj0F9_Init
+Obj0F9_Init: @ 0x02033604
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	adds r4, r0, #0

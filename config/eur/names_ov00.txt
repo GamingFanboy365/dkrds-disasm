@@ -59,3 +59,21 @@
 # propagated from usa ov00 by fingerprint
 0x020f9068 Obj15E_GetSegments
 0x020f914c thunk_Obj15E_GetSegments
+# propagated from usa ov00 by fingerprint
+0x020ea6d8 Obj0DA_Init
+0x020eaacc Obj0BB_Update
+0x020eab94 Obj0BB_Dtor
+0x020eabc4 Obj0BB_DeletingDtor
+0x020eaf3c Obj09F_Update
+0x020eaf60 Obj09F_Dtor
+0x020eaf90 Obj09F_DeletingDtor
+0x020f4dc0 Obj104_Dtor
+0x020f4de8 Obj104_DeletingDtor
+0x020f4eb4 Obj104_Update
+0x020f8be4 Obj15D_Init
+0x020f8f6c Obj15E_Update
+0x020f906c Obj15E_Dtor
+0x020f90ac Obj15E_DeletingDtor
+0x020f90f0 Obj15D_Update
+0x020f90f4 Obj15D_Dtor
+0x020f9100 Obj15D_DeletingDtor

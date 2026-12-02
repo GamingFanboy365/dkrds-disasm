@@ -45,3 +45,34 @@
 0x020ed968 Obj00B_Draw
 0x020ed9f4 thunk_Obj00B_Draw
 0x020eda10 thunk_Obj0C0_Draw
+# propagated from usa ov02 by fingerprint
+0x020ed1f0 Obj12C_Init
+0x020ed260 Obj12C_Update
+0x020ed288 Obj12C_Dtor
+0x020ed294 Obj12C_DeletingDtor
+0x020ed338 Obj13A_Update
+0x020ed3bc Obj13A_Dtor
+0x020ed3e4 Obj13A_DeletingDtor
+0x020ed448 Obj142_Dtor
+0x020ed470 Obj142_DeletingDtor
+0x020ed518 Obj142_Update
+0x020ed534 Obj00B_Update
+0x020ed544 Obj00B_Dtor
+0x020ed56c Obj00B_DeletingDtor
+0x020ed6dc Obj0C0_Update
+0x020ed8f0 Obj0C0_Dtor
+0x020ed918 Obj0C0_DeletingDtor
+0x020ee52c Obj13D_Update
+0x020ee6d4 Obj13D_Dtor
+0x020ee6f8 Obj13D_DeletingDtor
+0x020ee7bc Obj13E_Update
+0x020ee980 Obj13E_Dtor
+0x020ee9c0 Obj13E_DeletingDtor
+# propagated from usa ov02 by fingerprint
+0x020e4bfc EsrbScene_Load
+0x020e4c70 EsrbScene_SetupDisplay
+0x020f58e4 MultiplayerMenuScene_Load
+0x020f5a30 MultiplayerMenuScene_SetupDisplay
+0x020f5ce8 TrackEditorScene_SetupDisplay
+0x020f5fb8 TrackEditorScene_Load
+0x020ffdec FrontEndScene_Load

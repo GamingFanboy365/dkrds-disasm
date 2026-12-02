@@ -37,7 +37,7 @@ def ref_functions(obj):
     for ln in syms.splitlines():
         p = ln.split()
         if len(p) >= 8 and p[0].endswith(":") and p[6].isdigit():
-            val, size, typ, bind, sec, name = int(p[1], 16), int(p[2]), p[3], p[4], int(p[6]), p[7]
+            val, size, typ, bind, sec, name = int(p[1], 16), int(p[2], 0), p[3], p[4], int(p[6]), p[7]
             allsyms.setdefault(sec, set()).add(val & ~1)
             if name in ("$a", "$t") or name.startswith(("$a.", "$t.")):
                 mapsyms.setdefault(sec, []).append((val, name.startswith("$t")))

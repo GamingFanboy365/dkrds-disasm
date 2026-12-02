@@ -3669,7 +3669,7 @@ func_02009acc: @ 0x02009acc
 	movs r2, #0x24
 	bl Heap_AllocAligned
 	adds r4, r0, #0
-	bl func_0205fb94
+	bl DWC_Init
 	ldr r1, data_02009af0 @ =0x020a3900
 	ldr r2, [r1, #0x40]
 	orrs r0, r2

@@ -1886,7 +1886,7 @@ data_0209672c: @ 0x0209672c
 data_02096734: @ 0x02096734
 	.word 0x00000048, 0x00000001, 0x00000000, 0x00000000
 data_02096744: @ 0x02096744
-	.word HomingMissile_Init, func_02025788, func_020256e8, func_02025710
+	.word HomingMissile_Init, HomingMissile_Update, HomingMissile_Dtor, HomingMissile_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word 0x00000000, 0x00000000
 data_0209676c: @ 0x0209676c
@@ -2244,7 +2244,7 @@ data_020971a0: @ 0x020971a0
 	.word func_0202e0ac, func_0202ce28, func_0203874c, func_02035f10
 	.word func_0202cce0, func_0202e124, 0x00000000, 0x00000000
 data_02097280: @ 0x02097280
-	.word Obj08B_Init, func_0202e418, func_0202e4dc, func_0202e50c
+	.word Obj08B_Init, Obj08B_Update, Obj08B_Dtor, Obj08B_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020972ac: @ 0x020972ac
@@ -2325,7 +2325,7 @@ data_02097528: @ 0x02097528
 	.word func_0202f8ac, func_0202f844, func_0202f87c, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000
 data_02097544: @ 0x02097544
-	.word func_0202f8b0, Obj0A1_Update, Obj0A1_Dtor, Obj0A1_DeletingDtor
+	.word Obj0A1_Init, Obj0A1_Update, Obj0A1_Dtor, Obj0A1_DeletingDtor
 	.word func_0200e66c, func_0202fc7c, func_0200e6ac, func_0202fe08
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02097570: @ 0x02097570
@@ -2399,7 +2399,7 @@ data_020977b8: @ 0x020977b8
 data_020977c0: @ 0x020977c0
 	.word func_020338cc, 0x00000000, 0x00000000, 0x00000000
 data_020977d0: @ 0x020977d0
-	.word func_020332d8, func_02033610, func_020336ac, func_020336b8
+	.word Obj0F9_Init, func_02033610, func_020336ac, func_020336b8
 	.word func_0200e66c, func_02033760, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020977fc: @ 0x020977fc
@@ -2857,7 +2857,7 @@ data_02098c70: @ 0x02098c70
 	.word func_0200f488, thunk_Object_GetSegments, func_0200f4c8, func_0200f2f8
 	.word func_0200f444, 0x00000000, 0x00000000
 data_02098c8c: @ 0x02098c8c
-	.word KeyPickup_Init, func_02042cb8, func_02042d74, func_02042d80
+	.word KeyPickup_Init, KeyPickup_Update, KeyPickup_Dtor, KeyPickup_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098cb8: @ 0x02098cb8
@@ -2960,13 +2960,13 @@ data_020990dc: @ 0x020990dc
 data_0209910c: @ 0x0209910c
 	.word MenuScene_Dtor, MenuScene_DeletingDtor, MenuScene_Start, MenuScene_Update
 	.word MenuScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
-	.word func_02044e80, func_020453ac, func_020453d8, func_02045468
+	.word MenuScene_SetupDisplay, MenuScene_Load, func_020453d8, func_02045468
 	.word func_020454a4, func_020454a8, func_020454ac, func_020454f4
 	.word 0x00000000, 0x00000000
 data_02099154: @ 0x02099154
 	.word func_02045a00, func_02045a0c, MenuScene_Start, MenuScene_Update
 	.word MenuScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
-	.word func_02044e80, func_020456b4, func_020453d8, func_02045468
+	.word MenuScene_SetupDisplay, func_020456b4, func_020453d8, func_02045468
 	.word func_02045714, func_020454a8, func_02045754, func_020454f4
 	.word func_020456b0, func_020456d8, func_0204578c, 0x00000000
 	.word 0x00000000
@@ -3106,7 +3106,7 @@ data_020996e0: @ 0x020996e0
 	.word 0xffffe733, 0x00000000, 0x00000000, 0x00000666
 	.word 0xffffe3ae, 0xffffd51f, 0x00000000, 0x00000000
 data_02099760: @ 0x02099760
-	.word 0x020eb785, 0x020eb7b1, func_02046a7c, func_02046a88
+	.word 0x020eb785, 0x020eb7b1, Obj140_Dtor, Obj140_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_0209978c: @ 0x0209978c
@@ -3115,7 +3115,7 @@ data_0209978c: @ 0x0209978c
 	.word 0x020eb015, 0x020eb165, 0x020eb7d5, 0x00000000
 	.word 0x00000000
 data_020997c0: @ 0x020997c0
-	.word 0x020eb9c9, 0x020eba41, func_02046a9c, func_02046aa8
+	.word 0x020eb9c9, 0x020eba41, Obj141_Dtor, Obj141_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020997ec: @ 0x020997ec
@@ -3124,7 +3124,7 @@ data_020997ec: @ 0x020997ec
 	.word 0x020eb015, 0x020eb165, 0x020eb2f9, 0x00000000
 	.word 0x00000000
 data_02099820: @ 0x02099820
-	.word 0x020eb499, 0x020eb1e5, func_02046a5c, func_02046a68
+	.word 0x020eb499, 0x020eb1e5, Obj13F_Dtor, Obj13F_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_0209984c: @ 0x0209984c

@@ -8506,7 +8506,7 @@ ov05_func_021310f8: @ 0x021310f8
 	adds r0, r1, #0
 	ldr r1, [r1, #0x24]
 	adds r0, #0x10
-	bl func_0205fde8
+	bl DWCi_Acc_LoginIdToUserName
 	b .Lov05_021311a0
 .Lov05_02131134:
 	ldr r0, ov05_data_021311fc @ =0x0214a684
@@ -8548,7 +8548,7 @@ ov05_func_021310f8: @ 0x021310f8
 	ldr r0, [r0, #4]
 	adds r0, #0x3c
 	adcs r1, r2
-	bl func_0205fc44
+	bl DWCi_Acc_SetPlayerId
 .Lov05_0213118c:
 	ldr r0, ov05_data_021311fc @ =0x0214a684
 	movs r2, #0x92
@@ -8558,7 +8558,7 @@ ov05_func_021310f8: @ 0x021310f8
 	ldr r1, [r3, #0xc]
 	adds r0, #0x3c
 	adds r2, r3, r2
-	bl func_0205fde8
+	bl DWCi_Acc_LoginIdToUserName
 .Lov05_021311a0:
 	ldr r0, ov05_data_021311fc @ =0x0214a684
 	ldr r0, [r0, #4]

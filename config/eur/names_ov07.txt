@@ -7,3 +7,8 @@
 0x0210a218 CharacterSelectScene_Create
 # propagated from usa ov07 by fingerprint
 0x02109cd0 CharacterSelectScene_Update
+# propagated from usa ov07 by fingerprint
+0x021047bc WishesScene_Load
+0x02104c18 WishesScene_SetupDisplay
+0x02109a30 CharacterSelectScene_Load
+0x02109b74 CharacterSelectScene_SetupDisplay

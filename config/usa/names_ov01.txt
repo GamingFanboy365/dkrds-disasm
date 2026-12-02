@@ -66,3 +66,37 @@
 0x020e2c28 HubScene_CreateHud     # Hud_Init + balloon/coin counters (Progress_GetBalloons, Progress_GetField28)
 0x020e322c HubScene_SpawnObjects  # ObjectManager_SpawnFromPlacement over the hub's placement list
 0x020e3158 HubScene_SetupPlacements  # walks placement types, gated by progress flags
+# vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
+0x020e3b80 Obj0D5_Update
+0x020e3bc0 Obj0D5_Dtor
+0x020e3be8 Obj0D5_DeletingDtor
+0x020e7684 Obj05E_Update
+0x020e76f8 Obj05E_Dtor
+0x020e7760 Obj05E_DeletingDtor
+0x020e82cc Obj0A5_Update
+0x020e8300 Obj0A5_Dtor
+0x020e8328 Obj0A5_DeletingDtor
+0x020e83cc Obj05F_Dtor
+0x020e8424 Obj05F_DeletingDtor
+0x020e85c8 Obj05F_Update
+0x020ebd20 Obj048_Dtor
+0x020ebd64 Obj048_DeletingDtor
+0x020ebec8 Obj048_Update
+0x020ecbec Obj0E7_Update
+0x020ed2a8 Obj0E7_Dtor
+0x020ed318 Obj0E7_DeletingDtor
+0x020ed444 Obj10B_Update
+0x020ed484 Obj10B_Dtor
+0x020ed4c0 Obj10B_DeletingDtor
+0x020ef8a8 Obj112_Dtor
+0x020ef8d0 Obj112_DeletingDtor
+0x020ef928 Obj112_Update
+0x020ef950 Obj0B4_Dtor
+0x020ef9b0 Obj0B4_DeletingDtor
+0x020efb18 Obj0B4_Update
+0x020f0400 Obj04E_Dtor
+0x020f0438 Obj04E_DeletingDtor
+0x020f05dc Obj04E_Update
+0x020f4ef8 Obj0BC_Dtor
+0x020f4f44 Obj0BC_DeletingDtor
+0x020f517c Obj0BC_Update
