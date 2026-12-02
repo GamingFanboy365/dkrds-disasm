@@ -909,3 +909,29 @@
 0x0205e2f8 Obj159_Update  # vtable 0x0209D700
 0x0205e484 Obj159_Dtor
 0x0205e490 Obj159_DeletingDtor
+
+# network session interface (vtables 0x0209375C base, 0x020934F8 Wi-Fi): slots 0x28 set player name,
+# 0x2C remove player, 0x34 get player name, 0x38 is player connected (names are 0x16-byte wide strings)
+0x0200b9a8 NetSession_Ctor
+0x0200bcc8 NetSession_IsConnected      # slot 0x10: state block 0x020A0C80 +0x20 != 0
+0x0200bd48 NetSession_GetLocalPlayerId # slot 0x20
+0x0200bd54 NetSession_GetConnectedMask # slot 0x24: u16 at 0x020A2C40
+0x0200bc90 NetSession_GetPlayerCount   # slot 0x30
+0x0200bb90 NetSession_SetPlayerName    # slot 0x28: sets the mask bit, copies the name to 0x020A2C42 + 0x16*id
+0x0200bc1c NetSession_RemovePlayer     # slot 0x2C: clears the mask bit
+0x0200bb78 NetSession_GetPlayerName    # slot 0x34
+0x0200bb60 NetSession_IsPlayerConnected # slot 0x38
+0x02009e64 WifiSession_IsConnected     # slot 0x10: 0x0209E360 +0x20 != 0
+0x02009ed8 WifiSession_GetLocalPlayerId # slot 0x20
+0x02009f68 WifiSession_SetPlayerName   # slot 0x28
+0x02009f90 WifiSession_RemovePlayer    # slot 0x2C: clears the mask bit, then overlay 5 close for that aid
+0x02009f50 WifiSession_GetPlayerName   # slot 0x34
+0x02009f10 WifiSession_IsPlayerConnected # slot 0x38
+0x02009458 Net_SetPlayerName           # session slot 0x28
+0x02009470 Net_RemovePlayer            # session slot 0x2C
+0x020094b8 Net_GetPlayerName           # session slot 0x34
+0x020094d0 Net_IsPlayerConnected       # session slot 0x38
+# the level asset set (0x020A2DC0; see docs/formats.md)
+0x0200dffc LevelAssets_Decompress
+0x0200e00c LevelAssets_Init
+0x0200e028 LevelAssets_AddManifest

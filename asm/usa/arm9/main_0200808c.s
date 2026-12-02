@@ -2720,8 +2720,8 @@ Net_GetConnectedMask: @ 0x02009428
 data_02009454: @ 0x02009454
 	.word 0x027e0080
 
-	thumb_func_start func_02009458
-func_02009458: @ 0x02009458
+	thumb_func_start Net_SetPlayerName
+Net_SetPlayerName: @ 0x02009458
 	push {r3, lr}
 	adds r3, r0, #0
 	ldr r0, data_0200946c @ =0x027e0080
@@ -2735,8 +2735,8 @@ func_02009458: @ 0x02009458
 data_0200946c: @ 0x0200946c
 	.word 0x027e0080
 
-	thumb_func_start func_02009470
-func_02009470: @ 0x02009470
+	thumb_func_start Net_RemovePlayer
+Net_RemovePlayer: @ 0x02009470
 	push {r3, lr}
 	adds r1, r0, #0
 	ldr r0, data_02009480 @ =0x027e0080
@@ -2783,8 +2783,8 @@ data_020094b0: @ 0x020094b0
 data_020094b4: @ 0x020094b4
 	.word 0x027e0084
 
-	thumb_func_start func_020094b8
-func_020094b8: @ 0x020094b8
+	thumb_func_start Net_GetPlayerName
+Net_GetPlayerName: @ 0x020094b8
 	push {r3, lr}
 	adds r3, r0, #0
 	ldr r0, data_020094cc @ =0x027e0080
@@ -2798,8 +2798,8 @@ func_020094b8: @ 0x020094b8
 data_020094cc: @ 0x020094cc
 	.word 0x027e0080
 
-	thumb_func_start func_020094d0
-func_020094d0: @ 0x020094d0
+	thumb_func_start Net_IsPlayerConnected
+Net_IsPlayerConnected: @ 0x020094d0
 	push {r3, lr}
 	adds r1, r0, #0
 	ldr r0, data_020094e0 @ =0x027e0080
@@ -3047,7 +3047,7 @@ data_0200966c: @ 0x0200966c
 func_02009670: @ 0x02009670
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200b9a8
+	bl NetSession_Ctor
 	ldr r0, data_02009688 @ =0x02093484
 	movs r1, #0
 	str r0, [r4]
@@ -4134,8 +4134,8 @@ func_02009e2c: @ 0x02009e2c
 data_02009e60: @ 0x02009e60
 	.word 0x0209e360
 
-	thumb_func_start func_02009e64
-func_02009e64: @ 0x02009e64
+	thumb_func_start WifiSession_IsConnected
+WifiSession_IsConnected: @ 0x02009e64
 	ldr r0, data_02009e74 @ =0x0209e360
 	ldr r0, [r0, #0x20]
 	cmp r0, #0
@@ -4208,8 +4208,8 @@ func_02009ea0: @ 0x02009ea0
 data_02009ed4: @ 0x02009ed4
 	.word 0x0209e360
 
-	thumb_func_start func_02009ed8
-func_02009ed8: @ 0x02009ed8
+	thumb_func_start WifiSession_GetLocalPlayerId
+WifiSession_GetLocalPlayerId: @ 0x02009ed8
 	ldr r0, data_02009ee0 @ =0x0209f160
 	ldr r0, [r0, #0x38]
 	bx lr
@@ -4244,8 +4244,8 @@ data_02009f08: @ 0x02009f08
 data_02009f0c: @ 0x02009f0c
 	.word 0x0209f160
 
-	thumb_func_start func_02009f10
-func_02009f10: @ 0x02009f10
+	thumb_func_start WifiSession_IsPlayerConnected
+WifiSession_IsPlayerConnected: @ 0x02009f10
 	push {r4, lr}
 	adds r4, r1, #0
 	ldr r1, [r0]
@@ -4286,8 +4286,8 @@ WifiSession_GetPlayerCount: @ 0x02009f2c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02009f50
-func_02009f50: @ 0x02009f50
+	thumb_func_start WifiSession_GetPlayerName
+WifiSession_GetPlayerName: @ 0x02009f50
 	movs r0, #0x16
 	muls r0, r1, r0
 	ldr r3, data_02009f60 @ =0x0209f1a0
@@ -4301,8 +4301,8 @@ data_02009f60: @ 0x02009f60
 data_02009f64: @ 0x02009f64
 	.word WStr_Copy
 
-	thumb_func_start func_02009f68
-func_02009f68: @ 0x02009f68
+	thumb_func_start WifiSession_SetPlayerName
+WifiSession_SetPlayerName: @ 0x02009f68
 	push {r4, lr}
 	ldr r0, data_02009f88 @ =0x0209f160
 	movs r3, #1
@@ -4323,8 +4323,8 @@ data_02009f88: @ 0x02009f88
 data_02009f8c: @ 0x02009f8c
 	.word 0x0209f1a0
 
-	thumb_func_start func_02009f90
-func_02009f90: @ 0x02009f90
+	thumb_func_start WifiSession_RemovePlayer
+WifiSession_RemovePlayer: @ 0x02009f90
 	ldr r0, data_02009fa8 @ =0x0209f160
 	movs r2, #1
 	lsls r2, r1
@@ -6197,7 +6197,7 @@ func_0200acd8: @ 0x0200acd8
 	add r1, sp, #0x18
 	ldr r0, [r0, #0x38]
 	adds r1, #2
-	bl func_02009458
+	bl Net_SetPlayerName
 	bl Net_GetLocalPlayerIdUnchecked
 	movs r1, #2
 	add r2, sp, #0
@@ -6683,7 +6683,7 @@ func_0200b078: @ 0x0200b078
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
-	bl func_02009470
+	bl Net_RemovePlayer
 	cmp r4, #0
 	bne .L0200b08e
 	bl func_02009374
@@ -6754,7 +6754,7 @@ data_0200b0fc: @ 0x0200b0fc
 func_0200b100: @ 0x0200b100
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200b9a8
+	bl NetSession_Ctor
 	ldr r0, data_0200b110 @ =0x02093674
 	str r0, [r4]
 	adds r0, r4, #0
@@ -7069,7 +7069,7 @@ func_0200b254: @ 0x0200b254
 	bl func_0200bd60
 .L0200b320:
 	adds r0, r4, #0
-	bl func_0200bcc8
+	bl NetSession_IsConnected
 	cmp r0, #0
 	bne .L0200b332
 	movs r0, #0
@@ -7219,7 +7219,7 @@ func_0200b3bc: @ 0x0200b3bc
 	bl func_0200b9d4
 .L0200b440:
 	ldr r0, data_0200b468 @ =0x020a0c6c
-	bl func_0200bcc8
+	bl NetSession_IsConnected
 	cmp r0, #0
 	beq .L0200b45a
 	ldr r0, data_0200b468 @ =0x020a0c6c
@@ -7939,8 +7939,8 @@ func_0200b99c: @ 0x0200b99c
 data_0200b9a4: @ 0x0200b9a4
 	.word 0x020a2c00
 
-	thumb_func_start func_0200b9a8
-func_0200b9a8: @ 0x0200b9a8
+	thumb_func_start NetSession_Ctor
+NetSession_Ctor: @ 0x0200b9a8
 	ldr r1, data_0200b9b4 @ =0x0209375c
 	movs r2, #0
 	str r1, [r0]
@@ -8188,8 +8188,8 @@ func_0200bb50: @ 0x0200bb50
 data_0200bb5c: @ 0x0200bb5c
 	.word 0x020a2240
 
-	thumb_func_start func_0200bb60
-func_0200bb60: @ 0x0200bb60
+	thumb_func_start NetSession_IsPlayerConnected
+NetSession_IsPlayerConnected: @ 0x0200bb60
 	ldr r0, data_0200bb74 @ =0x020a2c40
 	ldrh r3, [r0]
 	movs r0, #1
@@ -8204,8 +8204,8 @@ func_0200bb60: @ 0x0200bb60
 data_0200bb74: @ 0x0200bb74
 	.word 0x020a2c40
 
-	thumb_func_start func_0200bb78
-func_0200bb78: @ 0x0200bb78
+	thumb_func_start NetSession_GetPlayerName
+NetSession_GetPlayerName: @ 0x0200bb78
 	movs r0, #0x16
 	muls r0, r1, r0
 	ldr r3, data_0200bb88 @ =0x020a2c42
@@ -8219,8 +8219,8 @@ data_0200bb88: @ 0x0200bb88
 data_0200bb8c: @ 0x0200bb8c
 	.word WStr_Copy
 
-	thumb_func_start func_0200bb90
-func_0200bb90: @ 0x0200bb90
+	thumb_func_start NetSession_SetPlayerName
+NetSession_SetPlayerName: @ 0x0200bb90
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -8293,8 +8293,8 @@ data_0200bc14: @ 0x0200bc14
 data_0200bc18: @ 0x0200bc18
 	.word 0x020a2d20
 
-	thumb_func_start func_0200bc1c
-func_0200bc1c: @ 0x0200bc1c
+	thumb_func_start NetSession_RemovePlayer
+NetSession_RemovePlayer: @ 0x0200bc1c
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	ldr r3, data_0200bc78 @ =0x020a2c40
@@ -8356,8 +8356,8 @@ data_0200bc88: @ 0x0200bc88
 data_0200bc8c: @ 0x0200bc8c
 	.word 0x020a2d20
 
-	thumb_func_start func_0200bc90
-func_0200bc90: @ 0x0200bc90
+	thumb_func_start NetSession_GetPlayerCount
+NetSession_GetPlayerCount: @ 0x0200bc90
 	ldr r1, data_0200bcb4 @ =0x020a2c40
 	movs r0, #0
 	ldrh r2, [r1]
@@ -8393,8 +8393,8 @@ func_0200bcbc: @ 0x0200bcbc
 data_0200bcc4: @ 0x0200bcc4
 	.word 0x020a2c00
 
-	thumb_func_start func_0200bcc8
-func_0200bcc8: @ 0x0200bcc8
+	thumb_func_start NetSession_IsConnected
+NetSession_IsConnected: @ 0x0200bcc8
 	ldr r0, data_0200bcd8 @ =0x020a0c80
 	ldr r0, [r0, #0x20]
 	cmp r0, #0
@@ -8481,8 +8481,8 @@ func_0200bd34: @ 0x0200bd34
 data_0200bd44: @ 0x0200bd44
 	.word 0x020a0c80
 
-	thumb_func_start func_0200bd48
-func_0200bd48: @ 0x0200bd48
+	thumb_func_start NetSession_GetLocalPlayerId
+NetSession_GetLocalPlayerId: @ 0x0200bd48
 	ldr r0, data_0200bd50 @ =0x020a2c00
 	ldr r0, [r0, #0x3c]
 	bx lr
@@ -8490,8 +8490,8 @@ func_0200bd48: @ 0x0200bd48
 data_0200bd50: @ 0x0200bd50
 	.word 0x020a2c00
 
-	thumb_func_start func_0200bd54
-func_0200bd54: @ 0x0200bd54
+	thumb_func_start NetSession_GetConnectedMask
+NetSession_GetConnectedMask: @ 0x0200bd54
 	ldr r0, data_0200bd5c @ =0x020a2c40
 	ldrh r0, [r0]
 	bx lr

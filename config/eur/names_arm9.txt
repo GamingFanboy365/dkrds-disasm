@@ -929,3 +929,26 @@
 0x0205169c Obj0F3_DeletingDtor
 0x020517f8 Obj0F3_Update
 0x0205ce14 Obj0ED_Ctor
+# propagated from usa arm9 by fingerprint
+0x02009448 Net_SetPlayerName
+0x02009460 Net_RemovePlayer
+0x020094a8 Net_GetPlayerName
+0x020094c0 Net_IsPlayerConnected
+0x02009e54 WifiSession_IsConnected
+0x02009ec8 WifiSession_GetLocalPlayerId
+0x02009f00 WifiSession_IsPlayerConnected
+0x02009f40 WifiSession_GetPlayerName
+0x02009f58 WifiSession_SetPlayerName
+0x02009f80 WifiSession_RemovePlayer
+0x0200b960 NetSession_Ctor
+0x0200bb18 NetSession_IsPlayerConnected
+0x0200bb30 NetSession_GetPlayerName
+0x0200bb48 NetSession_SetPlayerName
+0x0200bbd4 NetSession_RemovePlayer
+0x0200bc48 NetSession_GetPlayerCount
+0x0200bc80 NetSession_IsConnected
+0x0200bd00 NetSession_GetLocalPlayerId
+0x0200bd0c NetSession_GetConnectedMask
+0x0200dfa8 LevelAssets_Decompress
+0x0200dfb8 LevelAssets_Init
+0x0200dfd4 LevelAssets_AddManifest

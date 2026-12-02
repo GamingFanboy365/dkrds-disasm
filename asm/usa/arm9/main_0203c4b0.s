@@ -5546,7 +5546,7 @@ func_0203ed64: @ 0x0203ed64
 	cmp r0, #0
 	beq .L0203ed8e
 	adds r0, r7, #0
-	bl func_020094d0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .L0203ed8e
 	movs r1, #0x16
@@ -5554,7 +5554,7 @@ func_0203ed64: @ 0x0203ed64
 	muls r1, r7, r1
 	adds r0, r7, #0
 	adds r1, r2, r1
-	bl func_020094b8
+	bl Net_GetPlayerName
 	add sp, #0x50
 	pop {r3, r4, r5, r6, r7, pc}
 .L0203ed8e:
@@ -5853,7 +5853,7 @@ func_0203ef58: @ 0x0203ef58
 	cmp r0, #0
 	beq .L0203eff2
 	adds r0, r5, #0
-	bl func_020094d0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .L0203eff2
 .L0203efc6:

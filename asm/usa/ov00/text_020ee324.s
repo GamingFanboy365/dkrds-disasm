@@ -611,7 +611,7 @@ ov00_func_020ee714: @ 0x020ee714
 	cmp r0, #0
 	beq .Lov00_020ee7c0
 	adds r0, r4, #0
-	bl func_020094d0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .Lov00_020ee7c0
 	bl Net_GetLocalPlayerIdUnchecked

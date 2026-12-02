@@ -7297,7 +7297,7 @@ func_02053e20: @ 0x02053e20
 	cmp r0, #0
 	beq .L02053e94
 	adds r0, r4, #0
-	bl func_020094d0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .L02053e94
 	ldr r0, [r5]
@@ -7732,7 +7732,7 @@ data_0205417c: @ 0x0205417c
 	cmp r0, #0
 	beq .L0205422e
 	adds r0, r1, #0
-	bl func_020094d0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	bne .L0205422e
 	ldr r1, [r5]
@@ -7780,7 +7780,7 @@ data_0205417c: @ 0x0205417c
 	cmp r0, #0
 	beq .L0205422e
 	adds r0, r1, #0
-	bl func_020094d0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	bne .L0205422e
 	movs r0, #0x72

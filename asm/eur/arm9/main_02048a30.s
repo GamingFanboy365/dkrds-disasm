@@ -6427,7 +6427,7 @@ data_0204ba64: @ 0x0204ba64
 	beq .L0204bb20
 	bl Net_GetConnectedMask
 	add r1, sp, #8
-	bl func_020094a8
+	bl Net_GetPlayerName
 	b .L0204bb46
 .L0204bb20:
 	movs r4, #0
@@ -6437,12 +6437,12 @@ data_0204ba64: @ 0x0204ba64
 	cmp r4, r0
 	beq .L0204bb40
 	adds r0, r4, #0
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .L0204bb40
 	adds r0, r4, #0
 	add r1, sp, #8
-	bl func_020094a8
+	bl Net_GetPlayerName
 	b .L0204bb46
 .L0204bb40:
 	adds3 r4, r4, 1

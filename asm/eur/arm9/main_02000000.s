@@ -2048,7 +2048,7 @@ data_02001b30: @ 0x02001b30
 	tst r0, r6
 	beq .L02001bf4
 	adds r0, r5, #0
-	bl func_02009460
+	bl Net_RemovePlayer
 .L02001bf4:
 	adds3 r5, r5, 1
 	cmp r5, #8
@@ -2182,7 +2182,7 @@ data_02001b30: @ 0x02001b30
 	tst r0, r6
 	beq .L02001d10
 	adds r0, r5, #0
-	bl func_02009460
+	bl Net_RemovePlayer
 .L02001d10:
 	adds3 r5, r5, 1
 	cmp r5, #8
@@ -2319,7 +2319,7 @@ data_02001b30: @ 0x02001b30
 	adds r7, r5, #0
 .L02001e26:
 	adds r0, r5, #0
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	bne .L02001e38
 	lsls r0, r5, #2
@@ -2500,7 +2500,7 @@ func_02001f84: @ 0x02001f84
 	adds r5, r1, #0
 	ldrb r0, [r5, #0x10]
 	add r1, sp, #8
-	bl func_020094a8
+	bl Net_GetPlayerName
 	movs r4, #0
 	b .L02001fe2
 .L02001f96:
@@ -2536,7 +2536,7 @@ func_02001f84: @ 0x02001f84
 	lsls r1, r4, #6
 	ldrb r0, [r5, #0x10]
 	adds r1, r2, r1
-	bl func_020094a8
+	bl Net_GetPlayerName
 	b .L0200200c
 .L02001fe0:
 	adds3 r4, r4, 1

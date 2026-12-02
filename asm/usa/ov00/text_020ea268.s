@@ -5684,7 +5684,7 @@ ov00_data_020ecdb8: @ 0x020ecdb8
 	subs r7, r5, #1
 .Lov00_020ecee8:
 	adds r0, r5, #0
-	bl func_020094d0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .Lov00_020ecef8
 	adds r0, r5, #0
@@ -8164,7 +8164,7 @@ ov00_func_020ee094: @ 0x020ee094
 	bne .Lov00_020ee250
 .Lov00_020ee23c:
 	adds r0, r4, #0
-	bl func_020094d0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .Lov00_020ee250
 	ldr r0, [sp, #0x30]

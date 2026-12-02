@@ -4711,7 +4711,7 @@ ov02_data_020ec5b8: @ 0x020ec5b8
 	adds r7, r5, #0
 .Lov02_020ec834:
 	adds r0, r5, #0
-	bl func_020094d0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	bne .Lov02_020ec846
 	lsls r0, r5, #2
@@ -5599,12 +5599,12 @@ ov02_func_020ececc: @ 0x020ececc
 	sub sp, #0x20
 	adds r5, r1, #0
 	ldrb r0, [r5, #0x10]
-	bl func_020094d0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .Lov02_020ecf5e
 	ldrb r0, [r5, #0x10]
 	add r1, sp, #8
-	bl func_020094b8
+	bl Net_GetPlayerName
 	movs r4, #0
 	b .Lov02_020ecf34
 .Lov02_020ecee8:
@@ -5640,7 +5640,7 @@ ov02_func_020ececc: @ 0x020ececc
 	lsls r1, r4, #6
 	ldrb r0, [r5, #0x10]
 	adds r1, r2, r1
-	bl func_020094b8
+	bl Net_GetPlayerName
 	b .Lov02_020ecf5e
 .Lov02_020ecf32:
 	adds3 r4, r4, 1
@@ -6693,7 +6693,7 @@ ov02_func_020ed624: @ 0x020ed624
 	adds r7, #0x44
 .Lov02_020ed74e:
 	adds r0, r5, #0
-	bl func_020094d0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .Lov02_020ed762
 	ldr r2, [r6, #0x24]
@@ -7583,7 +7583,7 @@ ov02_data_020edd24: @ 0x020edd24
 	subs r7, r6, #1
 .Lov02_020ede4c:
 	adds r0, r6, #0
-	bl func_020094d0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .Lov02_020ede64
 	ldr r0, ov02_data_020edfa4 @ =0x0000493c

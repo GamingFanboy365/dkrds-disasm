@@ -3511,7 +3511,7 @@ ov02_func_020f66a4: @ 0x020f66a4
 	cmp r0, r1
 	beq .Lov02_020f68fc
 	bl func_0205b788
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	bne .Lov02_020f68fa
 	movs r5, #1
@@ -5674,7 +5674,7 @@ ov02_func_020f78b0: @ 0x020f78b0
 	blx Math_Wrap
 	bl func_0205b7a8
 	bl func_0205b788
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .Lov02_020f78fa
 .Lov02_020f7918:

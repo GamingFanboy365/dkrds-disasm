@@ -89,7 +89,7 @@ func_0200c0e4: @ 0x0200c0e4
 	bl func_020094a8
 	movs r0, #0
 	add r1, sp, #8
-	bl func_02009458
+	bl Net_SetPlayerName
 	add sp, #0x20
 	pop {r3, pc}
 .L0200c1a0:
@@ -305,11 +305,11 @@ func_0200c2e4: @ 0x0200c2e4
 .L0200c31a:
 	ldrh r0, [r1, #0x10]
 	adds r1, #0x14
-	bl func_02009458
+	bl Net_SetPlayerName
 	pop {r3, pc}
 .L0200c324:
 	ldrh r0, [r1, #0x10]
-	bl func_02009470
+	bl Net_RemovePlayer
 	pop {r3, pc}
 .L0200c32c:
 	movs r0, #0xd
@@ -2909,7 +2909,7 @@ func_0200d674: @ 0x0200d674
 	beq .L0200d716
 	ldrb r0, [r7, #0x18]
 	adds r1, r7, #2
-	bl func_02009458
+	bl Net_SetPlayerName
 	bl func_020093a8
 	cmp r0, #0
 	beq .L0200d716
@@ -2920,7 +2920,7 @@ func_0200d674: @ 0x0200d674
 	cmp r5, r0
 	beq .L0200d6e0
 	adds r0, r5, #0
-	bl func_020094d0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .L0200d6e0
 	movs r0, #2
@@ -2938,7 +2938,7 @@ func_0200d674: @ 0x0200d674
 	strb r5, [r0, #0x18]
 	adds r0, r5, #0
 	add r1, sp, #0x20
-	bl func_020094b8
+	bl Net_GetPlayerName
 	add r1, sp, #0x1c
 	ldrb r6, [r7, #0x18]
 	movs r3, #1
@@ -2969,7 +2969,7 @@ func_0200d674: @ 0x0200d674
 	add r1, sp, #4
 	ldrb r0, [r7, #0x18]
 	adds r1, #2
-	bl func_020094b8
+	bl Net_GetPlayerName
 	ldr r0, [sp]
 	ldr r3, data_0200d720 @ =0x0000ffff
 	add r1, sp, #4
@@ -2998,7 +2998,7 @@ func_0200d724: @ 0x0200d724
 	cmp r0, #0
 	beq .L0200d7c8
 	ldrb r0, [r7, #1]
-	bl func_020094d0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .L0200d7c8
 	movs r5, #0
@@ -3008,7 +3008,7 @@ func_0200d724: @ 0x0200d724
 	cmp r5, r0
 	beq .L0200d792
 	adds r0, r5, #0
-	bl func_020094d0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .L0200d792
 	movs r0, #2
@@ -3026,7 +3026,7 @@ func_0200d724: @ 0x0200d724
 	strb r5, [r0, #0x18]
 	adds r0, r5, #0
 	add r1, sp, #0x20
-	bl func_020094b8
+	bl Net_GetPlayerName
 	add r1, sp, #0x1c
 	ldrb r6, [r7, #1]
 	movs r3, #1
@@ -3057,7 +3057,7 @@ func_0200d724: @ 0x0200d724
 	add r1, sp, #4
 	ldrb r0, [r7, #1]
 	adds r1, #2
-	bl func_020094b8
+	bl Net_GetPlayerName
 	ldr r0, [sp]
 	ldr r3, data_0200d7d0 @ =0x0000ffff
 	add r1, sp, #4
@@ -3079,7 +3079,7 @@ func_0200d7d4: @ 0x0200d7d4
 	cmp r0, #0
 	beq .L0200d7e4
 	ldrb r0, [r1, #1]
-	bl func_02009470
+	bl Net_RemovePlayer
 .L0200d7e4:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -4190,8 +4190,8 @@ data_0200dff4: @ 0x0200dff4
 data_0200dff8: @ 0x0200dff8
 	.word data_02093824
 
-	thumb_func_start func_0200dffc
-func_0200dffc: @ 0x0200dffc
+	thumb_func_start LevelAssets_Decompress
+LevelAssets_Decompress: @ 0x0200dffc
 	ldr r3, data_0200e004 @ =0x0200dc6d
 	ldr r0, data_0200e008 @ =0x020a2dc0
 	bx r3
@@ -4201,8 +4201,8 @@ data_0200e004: @ 0x0200e004
 data_0200e008: @ 0x0200e008
 	.word 0x020a2dc0
 
-	thumb_func_start func_0200e00c
-func_0200e00c: @ 0x0200e00c
+	thumb_func_start LevelAssets_Init
+LevelAssets_Init: @ 0x0200e00c
 	push {r3, lr}
 	ldr r3, data_0200e020 @ =0x020a2dbc
 	movs r1, #0
@@ -4217,8 +4217,8 @@ data_0200e020: @ 0x0200e020
 data_0200e024: @ 0x0200e024
 	.word 0x020a2dc0
 
-	thumb_func_start func_0200e028
-func_0200e028: @ 0x0200e028
+	thumb_func_start LevelAssets_AddManifest
+LevelAssets_AddManifest: @ 0x0200e028
 	adds r3, r0, #0
 	adds r2, r1, #0
 	adds r1, r3, #0

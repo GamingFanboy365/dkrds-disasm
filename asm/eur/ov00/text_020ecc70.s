@@ -5862,7 +5862,7 @@ ov00_data_020ef914: @ 0x020ef914
 	subs r7, r5, #1
 .Lov00_020efa42:
 	adds r0, r5, #0
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .Lov00_020efa52
 	adds r0, r5, #0

@@ -237,7 +237,7 @@ ov00_func_020f0d00: @ 0x020f0d00
 	bne .Lov00_020f0ebc
 .Lov00_020f0ea8:
 	adds r0, r4, #0
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .Lov00_020f0ebc
 	ldr r0, [sp, #0x30]
@@ -961,7 +961,7 @@ ov00_func_020f1380: @ 0x020f1380
 	cmp r0, #0
 	beq .Lov00_020f142c
 	adds r0, r4, #0
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .Lov00_020f142c
 	bl Net_GetLocalPlayerIdUnchecked

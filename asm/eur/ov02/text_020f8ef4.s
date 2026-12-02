@@ -5895,7 +5895,7 @@ ov02_func_020fbd30: @ 0x020fbd30
 	adds r5, r1, #0
 	ldrb r0, [r5, #0x10]
 	add r1, sp, #8
-	bl func_020094a8
+	bl Net_GetPlayerName
 	movs r4, #0
 	b .Lov02_020fbd8e
 .Lov02_020fbd42:
@@ -5931,7 +5931,7 @@ ov02_func_020fbd30: @ 0x020fbd30
 	lsls r1, r4, #6
 	ldrb r0, [r5, #0x10]
 	adds r1, r2, r1
-	bl func_020094a8
+	bl Net_GetPlayerName
 	b .Lov02_020fbdb8
 .Lov02_020fbd8c:
 	adds3 r4, r4, 1

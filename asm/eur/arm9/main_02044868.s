@@ -4790,7 +4790,7 @@ func_02046d80: @ 0x02046d80
 	movs r5, #0
 .L02046da0:
 	adds r0, r5, #0
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .L02046db4
 	ldr r1, [r4, #0x18]
@@ -7171,13 +7171,13 @@ data_02047f94: @ 0x02047f94
 	adds r2, r5, #0
 	ldr r0, [r0]
 	bl func_0201c71c
-	bl func_0200dfb8
+	bl LevelAssets_Init
 	ldr r0, data_020482b4 @ =0x0209a08c
 	adds r1, r4, #0
 	adds r1, #0xa4
 	ldr r0, [r0]
 	ldr r1, [r1]
-	bl func_0200dfd4
+	bl LevelAssets_AddManifest
 	movs r3, #6
 	lsls r3, r3, #0xa
 	adds r0, r4, #0
@@ -8036,7 +8036,7 @@ func_02048644: @ 0x02048644
 	cmp r0, #0
 	beq .L0204865e
 .L0204865a:
-	bl func_0200dfa8
+	bl LevelAssets_Decompress
 .L0204865e:
 	pop {r3, pc}
 data_02048660: @ 0x02048660
@@ -8049,7 +8049,7 @@ func_02048668: @ 0x02048668
 	ldr r3, data_0204866c @ =0x0200dfa9
 	bx r3
 data_0204866c: @ 0x0204866c
-	.word func_0200dfa8
+	.word LevelAssets_Decompress
 
 	thumb_func_start RootScene_Dtor
 RootScene_Dtor: @ 0x02048670

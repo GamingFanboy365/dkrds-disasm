@@ -8,12 +8,12 @@ func_020548a0: @ 0x020548a0
 	movs r4, #0
 .L020548a6:
 	adds r0, r4, #0
-	bl func_020094d0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .L020548b8
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl func_020094b8
+	bl Net_GetPlayerName
 .L020548b8:
 	adds3 r4, r4, 1
 	adds r5, #0x16

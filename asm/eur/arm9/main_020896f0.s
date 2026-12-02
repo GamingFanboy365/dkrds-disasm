@@ -8310,18 +8310,18 @@ data_02094ce4: @ 0x02094ce4
 	.word func_02009070, func_02009284, 0x00000000, 0x00000000
 data_02094d04: @ 0x02094d04
 	.word func_02009680, func_02009684, func_02009750, func_0200bd18
-	.word func_0200bc80, func_0200bc94, func_0200bcbc, func_0200bcd4
-	.word func_0200bd00, func_0200bd0c, func_0200bb48, func_0200bbd4
-	.word func_0200bc48, func_0200bb30, func_0200bb18, func_0200bd98
+	.word NetSession_IsConnected, func_0200bc94, func_0200bcbc, func_0200bcd4
+	.word NetSession_GetLocalPlayerId, NetSession_GetConnectedMask, NetSession_SetPlayerName, NetSession_RemovePlayer
+	.word NetSession_GetPlayerCount, NetSession_GetPlayerName, NetSession_IsPlayerConnected, func_0200bd98
 	.word func_0200be00, func_0200be0c, func_0200be18, func_0200b998
 	.word func_0200bd2c, func_0200bafc, func_0200bb08, func_0200c588
 	.word func_0200ba40, func_0200bd58, func_0200be24, 0x00000000
 	.word 0x00000000
 data_02094d78: @ 0x02094d78
 	.word func_02009b90, func_02009b94, func_02009c34, func_02009dd4
-	.word func_02009e54, func_02009e68, func_02009e7c, func_02009e90
-	.word func_02009ec8, WifiSession_GetConnectedMask, func_02009f58, func_02009f80
-	.word WifiSession_GetPlayerCount, func_02009f40, func_02009f00, func_02009fa0
+	.word WifiSession_IsConnected, func_02009e68, func_02009e7c, func_02009e90
+	.word WifiSession_GetLocalPlayerId, WifiSession_GetConnectedMask, WifiSession_SetPlayerName, WifiSession_RemovePlayer
+	.word WifiSession_GetPlayerCount, WifiSession_GetPlayerName, WifiSession_IsPlayerConnected, func_02009fa0
 	.word func_0200a6c8, func_0200a6d4, func_0200a6e0, func_0200a16c
 	.word func_0200a268, func_0200a724, func_0200a760, func_0200a7a8
 	.word func_0200a234, func_0200a7b8, func_0200a6ec, 0x00000000
@@ -8360,7 +8360,7 @@ data_02094eac: @ 0x02094eac
 data_02094ef0: @ 0x02094ef0
 	.word func_0200b0c0, func_0200b0c4, func_0200b20c, func_0200b314
 	.word func_0200b0e8, func_0200bc94, func_0200b100, func_0200b118
-	.word func_0200bd00, func_0200bd0c, func_0200bb48, func_0200bbd4
+	.word NetSession_GetLocalPlayerId, NetSession_GetConnectedMask, NetSession_SetPlayerName, NetSession_RemovePlayer
 	.word func_0200b138, func_0200b1a8, func_0200b160, func_0200bd98
 	.word func_0200be00, func_0200be0c, func_0200be18, func_0200b998
 	.word func_0200bd2c, func_0200bafc, func_0200bb08, func_0200c588
@@ -8375,9 +8375,9 @@ data_02094ef0: @ 0x02094ef0
 	.word 0x00000000, 0x00000000
 data_02094fd8: @ 0x02094fd8
 	.word func_0200b988, func_0200b98c, func_0200be38, func_0200bd18
-	.word func_0200bc80, func_0200bc94, func_0200bcbc, func_0200bcd4
-	.word func_0200bd00, func_0200bd0c, func_0200bb48, func_0200bbd4
-	.word func_0200bc48, func_0200bb30, func_0200bb18, func_0200bd98
+	.word NetSession_IsConnected, func_0200bc94, func_0200bcbc, func_0200bcd4
+	.word NetSession_GetLocalPlayerId, NetSession_GetConnectedMask, NetSession_SetPlayerName, NetSession_RemovePlayer
+	.word NetSession_GetPlayerCount, NetSession_GetPlayerName, NetSession_IsPlayerConnected, func_0200bd98
 	.word func_0200be00, func_0200be0c, func_0200be18, func_0200b998
 	.word func_0200bd2c, func_0200bafc, func_0200bb08, func_0200c588
 	.word func_0200ba40, func_0200bd58, func_0200be24

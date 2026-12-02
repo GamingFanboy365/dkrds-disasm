@@ -149,7 +149,7 @@
 	.thumb_set func_020093fc, 0x020093fd
 	.thumb_set Net_GetConnectedMask, 0x02009429
 	.thumb_set Net_GetPlayerCount, 0x02009485
-	.thumb_set func_020094d0, 0x020094d1
+	.thumb_set Net_IsPlayerConnected, 0x020094d1
 	.thumb_set func_0200d0b4, 0x0200d0b5
 	.thumb_set LinkManager_Send, 0x0200d2ed
 	.thumb_set func_0200d358, 0x0200d359

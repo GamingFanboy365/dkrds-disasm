@@ -1189,7 +1189,7 @@ ov02_data_020f1644: @ 0x020f1644
 	subs r7, r6, #1
 .Lov02_020f1710:
 	adds r0, r6, #0
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .Lov02_020f1728
 	ldr r0, ov02_data_020f187c @ =0x0000492c
@@ -2846,7 +2846,7 @@ ov02_func_020f233c: @ 0x020f233c
 	b .Lov02_020f245a
 .Lov02_020f2416:
 	adds r0, r5, #0
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	bne .Lov02_020f2458
 	movs r0, #0x48
@@ -3284,7 +3284,7 @@ ov02_data_020f2698: @ 0x020f2698
 	movs r7, #1
 .Lov02_020f2782:
 	adds r0, r5, #0
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .Lov02_020f27a0
 	ldr r0, ov02_data_020f2864 @ =0x000049a8
@@ -3452,7 +3452,7 @@ ov02_func_020f28c4: @ 0x020f28c4
 	adds r3, r1, #0
 	blx Bits_ReadAt
 	adds r4, r0, #0
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .Lov02_020f28f8
 	adds r0, r5, #1
@@ -3714,13 +3714,13 @@ ov02_func_020f2a60: @ 0x020f2a60
 	bl func_020155b8
 .Lov02_020f2ab8:
 	ldr r0, [r4, #8]
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .Lov02_020f2b5a
 	adds r1, r4, #0
 	ldr r0, [r4, #8]
 	adds r1, #0x10
-	bl func_020094a8
+	bl Net_GetPlayerName
 	ldr r0, [r4, #0x2c]
 	cmp r0, #0
 	beq .Lov02_020f2ade
@@ -4672,12 +4672,12 @@ ov02_func_020f30c0: @ 0x020f30c0
 	cmp r0, #0
 	bne .Lov02_020f324a
 	adds r0, r4, #0
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .Lov02_020f324a
 	adds r0, r4, #0
 	add r1, sp, #0xc
-	bl func_020094a8
+	bl Net_GetPlayerName
 	adds r0, r6, #0
 	add r1, sp, #0xc
 	adds r2, r4, #0
@@ -4687,7 +4687,7 @@ ov02_func_020f30c0: @ 0x020f30c0
 	cmp r0, #0
 	beq .Lov02_020f327c
 	adds r0, r4, #0
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	bne .Lov02_020f327c
 	adds r0, r6, #0
@@ -4817,7 +4817,7 @@ ov02_func_020f3338: @ 0x020f3338
 	cmp r4, r0
 	beq .Lov02_020f335e
 	adds r0, r4, #0
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .Lov02_020f335e
 	adds r0, r5, r4
@@ -6731,7 +6731,7 @@ ov02_func_020f41f0: @ 0x020f41f0
 	cmp r0, #0
 	beq .Lov02_020f422a
 	bl Net_GetConnectedMask
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	bne .Lov02_020f422a
 	ldr r0, ov02_data_020f4240 @ =0x020d3564

@@ -1334,7 +1334,7 @@ ov02_func_020e9650: @ 0x020e9650
 	cmp r0, #0
 	beq .Lov02_020e971e
 	adds r0, r5, #0
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .Lov02_020e97d0
 .Lov02_020e971e:
@@ -1363,7 +1363,7 @@ ov02_func_020e9650: @ 0x020e9650
 	cmp r0, #0
 	beq .Lov02_020e9756
 	adds r0, r7, #0
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .Lov02_020e9796
 .Lov02_020e9756:
@@ -4126,7 +4126,7 @@ ov02_func_020eac6c: @ 0x020eac6c
 	cmp r0, #0
 	beq .Lov02_020eacda
 	adds r0, r5, #0
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	bne .Lov02_020eacda
 .Lov02_020eacd2:
@@ -6892,7 +6892,7 @@ ov02_func_020ec1a0: @ 0x020ec1a0
 	cmp r0, #0
 	beq .Lov02_020ec276
 	adds r0, r7, #0
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	bne .Lov02_020ec276
 	ldr r0, [sp, #0x44]
@@ -7087,7 +7087,7 @@ ov02_func_020ec1a0: @ 0x020ec1a0
 	bne .Lov02_020ec400
 .Lov02_020ec3dc:
 	adds r0, r7, #0
-	bl func_020094c0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .Lov02_020ec400
 .Lov02_020ec3e6:

@@ -7180,7 +7180,7 @@ ov00_func_020e98bc: @ 0x020e98bc
 	cmp r0, #0
 	beq .Lov00_020e9906
 	adds r0, r6, #0
-	bl func_020094d0
+	bl Net_IsPlayerConnected
 	cmp r0, #0
 	beq .Lov00_020e9906
 	ldr r0, [r5, #0x20]

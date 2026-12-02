@@ -101,8 +101,8 @@
 	.thumb_set Net_GetPlayerCount, 0x02009485
 	.thumb_set func_02009498, 0x02009499
 	.thumb_set func_020094a8, 0x020094a9
-	.thumb_set func_020094b8, 0x020094b9
-	.thumb_set func_020094d0, 0x020094d1
+	.thumb_set Net_GetPlayerName, 0x020094b9
+	.thumb_set Net_IsPlayerConnected, 0x020094d1
 	.thumb_set func_02009544, 0x02009545
 	.thumb_set func_02009558, 0x02009559
 	.thumb_set func_0200956c, 0x0200956d
