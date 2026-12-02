@@ -189,6 +189,26 @@ exactly what the formats need (512 bytes for 256 colours, 64 for A3I5's
 32, 32 for 16 colours, 16 for A5I3's 8). Texture name hashes never occur
 inside other assets, so bundles hold textures that code asks for by name.
 
+Type `0x17` -- **dead format** (46 assets, none loaded by a live level;
+see `unused.md`). Unused fields are filled with `0xCC` bytes -- the
+pattern Microsoft's debug C runtime uses for uninitialised memory, so the
+converter that wrote them was a debug build of a Windows tool. Observed
+header:
+
+| offset | value | meaning (tentative) |
+|---|---|---|
+| `+0x00` | `0xCCCCCCCA` | uninitialised |
+| `+0x08` | `0x06EF` / `0x1000` / `0x2000` | scale or size (fx32?) |
+| `+0x0C`, `+0x14` | 23 or 29 | node count (the skeleton sizes of the racer models) |
+| `+0x10` | `0x44` | offset of the first table (header size) |
+| `+0x1C` | 21-121 | count of a second table |
+| `+0x20` | `0x340` / `0x418` | offset of that table |
+| `+0x24` | `0x74` / `0x80` | grows with the node count |
+| `+0x28`.. | u16 values | small counts (e.g. `0x12B, 0x0C, 5, 0x13, 7, 0x0E, 1`) |
+
+The rest is not decoded; with no live use it matters only as unused
+content.
+
 Type `0x18` (and the single `0x63`) -- **3D models** (confirmed from the
 model code: `Model_GetMeshes` etc. in `config/usa/names_arm9.txt`; parser
 `model()` in `tools/assets.py`). Header:
