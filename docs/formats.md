@@ -364,10 +364,17 @@ with `parse_text()`.
 Standard NitroSDK SDAT (SSEQ/SBNK/SWAR/STRM); readable by existing tools.
 The specific unused entries still need to be catalogued.
 
-## `game/2264.bin`, `game/2265.bin` -- likely graphics
+## `game/2264.bin`, `game/2265.bin` -- a 32x32 icon (documented)
 
-`2265.bin` is 32 bytes = 16 BGR555 colours (a palette); `2264.bin` is 512
-bytes, which fits 16 tiles of 4bpp graphics. Probably a small icon.
+The two files use the DS **banner icon format**: `2264.bin` is the
+bitmap (512 bytes = a 4x4 grid of 8x8 tiles at 4 bits per pixel, tiles
+in row order, low nibble = left pixel) and `2265.bin` its 16-colour
+BGR555 palette (32 bytes, colour 0 transparent). Decoded, it is a Diddy
+Kong head on a blue background -- a different icon from the cartridge's
+own banner icon (which shows Wizpig). The same data is stored as assets
+`0x08D8`/`0x08D9`, listed only by the unreachable `LEVEL_DL_MINIGAMES`
+manifest, so it was most likely the icon for a Download Play program
+(e.g. the download-play minigames).
 
 ## `dwc/utility.bin` -- Nintendo library data (container documented)
 

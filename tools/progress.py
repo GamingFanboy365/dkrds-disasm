@@ -25,10 +25,10 @@ VERSIONS = [("usa", "USA (AWDE)"), ("eur", "Europe (AWDP)"),
 FORMATS = {
     "usa": {"*.lev (level asset manifests)": 0.9, "assets.bin (container, textures, models, worlds, animations)": 0.9,
             "sound_data.sdat (NitroSDK SDAT)": 0.5, "dwc/utility.bin": 0.8,
-            "2264.bin / 2265.bin (copies of assets 0x8D8/0x8D9)": 0.5},
+            "2264.bin / 2265.bin (copies of assets 0x8D8/0x8D9)": 1.0},
     "eur": {"*.lev (level asset manifests)": 0.9, "assets.bin (container, textures, models, worlds, animations)": 0.9,
             "sound_data.sdat (NitroSDK SDAT)": 0.5, "dwc/utility.bin": 0.8,
-            "2264.bin / 2265.bin (copies of assets 0x8D8/0x8D9)": 0.5},
+            "2264.bin / 2265.bin (copies of assets 0x8D8/0x8D9)": 1.0},
     "demo": {"embedded video stream": 0.0},
     "proto": {"embedded car/track model data": 0.0},
 }
