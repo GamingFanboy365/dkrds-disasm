@@ -30,7 +30,7 @@ FORMATS = {
             "sound_data.sdat (NitroSDK SDAT)": 0.5, "dwc/utility.bin": 0.8,
             "2264.bin / 2265.bin (copies of assets 0x8D8/0x8D9)": 1.0},
     "demo": {"embedded video stream (VXDS container documented, codec proprietary)": 0.5},
-    "proto": {"embedded car/track model data": 0.0},
+    "proto": {"embedded car/track model data (root nodes documented)": 0.3},
 }
 
 W_MATCH, W_NAMED, W_FORMATS = 0.30, 0.50, 0.20

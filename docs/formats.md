@@ -434,3 +434,25 @@ The two streams have identical timing and differ only in size (about
 1.4 MB and 0.85 MB), so they are two encodes of the same 33-second
 trailer (one per screen or two quality levels). The frame data itself uses
 Actimagine's proprietary codec and is not documented here.
+
+## Prototype: embedded car/track data (partly documented)
+
+The May 2004 build has no file system; its models are linked into the
+ARM9 binary in an exporter format that predates the retail `assets.bin`
+models (see also `versions.md`). Two scene graphs, presumably the car and
+the track, each start with a root node:
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | char[64] | node name (`world_root`) |
+| `+0x40` | 24-bit | parent index, `0xFFFFFF` = none |
+| `+0x44` | u32 | 1 (node kind?) |
+| `+0x48` | u32 | child count (14 at `0x0203225C`, 23 at `0x0204E83C`) |
+| `+0x4C` | fx32[3] | scale (1.0, 1.0, 1.0) |
+| `+0x58` | 5 words | zero for the roots (rotation/translation?) |
+
+A 16-colour palette sits just before each root and 4bpp pixel data
+follows it directly; the 81-byte material records (`DidBack` ...
+`carRob_Mat2`) are stored elsewhere. The child nodes do not use the
+root's unit-scale layout, so their record format is still open.
+
