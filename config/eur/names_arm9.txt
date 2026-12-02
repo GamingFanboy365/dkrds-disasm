@@ -993,3 +993,10 @@
 0x02072aec G3X_GetMtxStackLevelPJ
 0x02073abc OS_SetIrqMask
 0x02073b24 OS_ResetRequestIrqMask
+# propagated from usa arm9 by fingerprint
+0x02004d98 BgScreen_CreateLayers
+0x0200562c BgLayer_WriteBgCnt
+0x02006320 ScrollBg_FillRow
+0x0205b800 BgScreen_GetLayer
+0x0205b80c BgTable_Find
+0x0205b834 BgScreen_Load

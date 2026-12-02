@@ -975,3 +975,10 @@
 0x020713fc G3X_GetMtxStackLevelPJ # GXSTAT bit 13
 0x020723cc OS_SetIrqMask          # swaps IE (IME held off), returns the old mask
 0x02072434 OS_ResetRequestIrqMask # writes IF, returns the old value
+# backgrounds (docs/formats.md "Backgrounds")
+0x0205a530 BgTable_Find           # (screen id): linear search of the 0x44-byte BG table (0x0209BC4C), NULL at id 0x5C
+0x0205a558 BgScreen_Load          # (screen id, out): palette + up to 4 layers (metatiles, tiles, tilemap) via Asset_Get
+0x0205a524 BgScreen_GetLayer      # (screen, n): &layers[n] (0x18 bytes each)
+0x02004da8 BgScreen_CreateLayers  # one layer object per used BG: plain, code-drawn (flag 0x80) or scrolling (big tile sets)
+0x0200563c BgLayer_WriteBgCnt     # BGxCNT of the main/sub engine from the layer's priority/char/screen base/colour mode
+0x02006330 ScrollBg_FillRow       # streams one row of map tiles (tile numbers + attribute bytes << 10) into the VRAM window

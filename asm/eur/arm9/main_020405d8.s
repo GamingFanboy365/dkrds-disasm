@@ -4976,7 +4976,7 @@ func_02042d18: @ 0x02042d18
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r0, r1, #0
-	bl func_0205b80c
+	bl BgTable_Find
 	adds r4, r0, #0
 	movs r0, #2
 	ldrsh r1, [r4, r0]

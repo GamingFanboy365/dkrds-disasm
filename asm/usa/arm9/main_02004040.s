@@ -1571,8 +1571,8 @@ func_02004d9c: @ 0x02004d9c
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_02004da8
-func_02004da8: @ 0x02004da8
+	thumb_func_start BgScreen_CreateLayers
+BgScreen_CreateLayers: @ 0x02004da8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -1585,7 +1585,7 @@ func_02004da8: @ 0x02004da8
 .L02004dba:
 	ldr r0, [sp]
 	adds r1, r4, #0
-	bl func_0205a524
+	bl BgScreen_GetLayer
 	adds r6, r0, #0
 	ldrb r1, [r6]
 	movs r0, #1
@@ -1705,11 +1705,11 @@ func_02004e9c: @ 0x02004e9c
 	adds r0, r1, #0
 	adds r4, r2, #0
 	add r1, sp, #0
-	bl func_0205a558
+	bl BgScreen_Load
 	adds r0, r5, #0
 	add r1, sp, #0
 	adds r2, r4, #0
-	bl func_02004da8
+	bl BgScreen_CreateLayers
 	add sp, #0x68
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
@@ -2633,7 +2633,7 @@ func_020054c0: @ 0x020054c0
 	lsls r1, r1, #2
 	str r0, [r4, r1]
 	adds r0, r4, #0
-	bl func_0200563c
+	bl BgLayer_WriteBgCnt
 	ldr r5, [r4, #0x44]
 	ldr r3, [r4, #0x40]
 	ldr r1, [r4, #0x20]
@@ -2796,8 +2796,8 @@ data_02005634: @ 0x02005634
 data_02005638: @ 0x02005638
 	.word func_02071dd8
 
-	thumb_func_start func_0200563c
-func_0200563c: @ 0x0200563c
+	thumb_func_start BgLayer_WriteBgCnt
+BgLayer_WriteBgCnt: @ 0x0200563c
 	push {r3, r4, r5, r6}
 	ldr r1, [r0, #0x50]
 	cmp r1, #0
@@ -4218,7 +4218,7 @@ func_02006040: @ 0x02006040
 	lsls r1, r1, #2
 	str r0, [r4, r1]
 	adds r0, r4, #0
-	bl func_0200563c
+	bl BgLayer_WriteBgCnt
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_020060a0: @ 0x020060a0
@@ -4310,7 +4310,7 @@ func_0200611c: @ 0x0200611c
 	ldr r1, [r4, r1]
 	ldr r2, [r4, r2]
 	ldr r3, [r4, r3]
-	bl func_02006330
+	bl ScrollBg_FillRow
 	movs r2, #0x5d
 	lsls r2, r2, #2
 	ldr r1, [r4, r2]
@@ -4351,7 +4351,7 @@ func_0200616c: @ 0x0200616c
 	ldr r1, [r4, r1]
 	ldr r2, [r4, r2]
 	ldr r3, [r4, r3]
-	bl func_02006330
+	bl ScrollBg_FillRow
 	movs r2, #0x5d
 	lsls r2, r2, #2
 	ldr r1, [r4, r2]
@@ -4568,8 +4568,8 @@ func_020062fc: @ 0x020062fc
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02006330
-func_02006330: @ 0x02006330
+	thumb_func_start ScrollBg_FillRow
+ScrollBg_FillRow: @ 0x02006330
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	str r0, [sp]

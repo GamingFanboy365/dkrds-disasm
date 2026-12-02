@@ -5935,7 +5935,7 @@ ov02_func_020e7a98: @ 0x020e7a98
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x4f
-	bl func_0205b80c
+	bl BgTable_Find
 	movs r1, #2
 	ldrsh r0, [r0, r1]
 	bl Asset_GetThunk

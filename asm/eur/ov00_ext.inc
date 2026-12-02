@@ -785,7 +785,7 @@
 	.type func_0205b3b8, %function
 	.thumb_set func_0205b63c, 0x0205b63d
 	.thumb_set func_0205b66c, 0x0205b66d
-	.thumb_set func_0205b834, 0x0205b835
+	.thumb_set BgScreen_Load, 0x0205b835
 	.thumb_set func_0205f080, 0x0205f081
 	.thumb_set func_0205f0e4, 0x0205f0e5
 	.set MTX_Identity43_, 0x020701f4

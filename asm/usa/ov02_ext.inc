@@ -534,7 +534,7 @@
 	.thumb_set func_0205a4d8, 0x0205a4d9
 	.thumb_set func_0205a4e8, 0x0205a4e9
 	.thumb_set func_0205a518, 0x0205a519
-	.thumb_set func_0205a530, 0x0205a531
+	.thumb_set BgTable_Find, 0x0205a531
 	.thumb_set func_0205dcc4, 0x0205dcc5
 	.thumb_set func_0205dd70, 0x0205dd71
 	.thumb_set func_0205dd80, 0x0205dd81

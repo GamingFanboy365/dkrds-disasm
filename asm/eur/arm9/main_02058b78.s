@@ -3272,7 +3272,7 @@ func_0205a30c: @ 0x0205a30c
 	ldr r2, [r4, #0x14]
 	adds r0, #0x84
 	adds r1, #0x1c
-	bl func_02004d98
+	bl BgScreen_CreateLayers
 .L0205a342:
 	movs r0, #1
 	strb r0, [r4, #0x18]
@@ -3541,7 +3541,7 @@ func_0205a520: @ 0x0205a520
 .L0205a550:
 	adds r1, r4, #0
 	adds r1, #0x1c
-	bl func_0205b834
+	bl BgScreen_Load
 .L0205a558:
 	ldr r0, [sp, #0x14]
 	movs r1, #0x6b
@@ -6036,8 +6036,8 @@ func_0205b7f4: @ 0x0205b7f4
 data_0205b7fc: @ 0x0205b7fc
 	.word 0x020d5814
 
-	thumb_func_start func_0205b800
-func_0205b800: @ 0x0205b800
+	thumb_func_start BgScreen_GetLayer
+BgScreen_GetLayer: @ 0x0205b800
 	movs r2, #0x18
 	adds r0, #8
 	muls r2, r1, r2
@@ -6045,8 +6045,8 @@ func_0205b800: @ 0x0205b800
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205b80c
-func_0205b80c: @ 0x0205b80c
+	thumb_func_start BgTable_Find
+BgTable_Find: @ 0x0205b80c
 	ldr r1, data_0205b82c @ =0x0209e540
 	ldr r2, data_0205b830 @ =0x0209e540
 	ldrh r1, [r1]
@@ -6071,12 +6071,12 @@ data_0205b82c: @ 0x0205b82c
 data_0205b830: @ 0x0205b830
 	.word data_0209e540
 
-	thumb_func_start func_0205b834
-func_0205b834: @ 0x0205b834
+	thumb_func_start BgScreen_Load
+BgScreen_Load: @ 0x0205b834
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
-	bl func_0205b80c
+	bl BgTable_Find
 	adds r4, r0, #0
 	str r6, [r5]
 	movs r0, #0

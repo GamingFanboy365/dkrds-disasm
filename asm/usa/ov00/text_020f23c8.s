@@ -4836,7 +4836,7 @@ ov00_func_020f45fc: @ 0x020f45fc
 	ldr r1, [sp, #0x10]
 	movs r0, #0x5b
 	adds r1, #8
-	bl func_0205a558
+	bl BgScreen_Load
 	ldr r1, [sp, #0xec]
 	ldr r0, [sp, #0x10]
 	str r1, [r0, #0xc]

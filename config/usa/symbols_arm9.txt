@@ -316,7 +316,7 @@ func_02004b4c 0x02004b4c thumb
 func_02004cc8 0x02004cc8 thumb
 func_02004d88 0x02004d88 thumb
 func_02004d9c 0x02004d9c thumb
-func_02004da8 0x02004da8 thumb
+BgScreen_CreateLayers 0x02004da8 thumb
 func_02004e9c 0x02004e9c thumb
 func_02004ebc 0x02004ebc thumb
 func_02004ee4 0x02004ee4 thumb
@@ -340,7 +340,7 @@ func_020054c0 0x020054c0 thumb
 func_02005530 0x02005530 thumb
 func_020055a0 0x020055a0 thumb
 func_020055b8 0x020055b8 thumb
-func_0200563c 0x0200563c thumb
+BgLayer_WriteBgCnt 0x0200563c thumb
 func_020057d4 0x020057d4 thumb
 func_020058d0 0x020058d0 thumb
 func_02005944 0x02005944 thumb
@@ -368,7 +368,7 @@ func_02006260 0x02006260 thumb
 func_02006294 0x02006294 thumb
 func_020062c8 0x020062c8 thumb
 func_020062fc 0x020062fc thumb
-func_02006330 0x02006330 thumb
+ScrollBg_FillRow 0x02006330 thumb
 func_020064bc 0x020064bc thumb
 func_02006658 0x02006658 thumb
 func_020066a8 0x020066a8 thumb
@@ -3977,9 +3977,9 @@ func_0205a4cc 0x0205a4cc thumb
 func_0205a4d8 0x0205a4d8 thumb
 func_0205a4e8 0x0205a4e8 thumb
 func_0205a518 0x0205a518 thumb
-func_0205a524 0x0205a524 thumb
-func_0205a530 0x0205a530 thumb
-func_0205a558 0x0205a558 thumb
+BgScreen_GetLayer 0x0205a524 thumb
+BgTable_Find 0x0205a530 thumb
+BgScreen_Load 0x0205a558 thumb
 Object_CreateByType 0x0205a5e0 thumb
 func_0205b5d6 0x0205b5d6 thumb
 Obj085_Ctor 0x0205b5d8 thumb

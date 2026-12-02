@@ -213,7 +213,7 @@ content.
 
 All tilemap backgrounds are listed in a **BG table** in ARM9 (USA
 `0x0209BC4C`, EUR `0x0209E540`, 91 records ending with ID `0x5C`; looked
-up by `func_0205A530`, loaded by `func_0205A558`): 0x44-byte records
+up by `BgTable_Find`, loaded by `BgScreen_Load`): 0x44-byte records
 
 | offset | type | meaning |
 |---|---|---|
@@ -223,10 +223,10 @@ up by `func_0205A530`, loaded by `func_0205A558`): 0x44-byte records
 
 Layer flags: bit 0 = used, `0x20` = 8bpp tiles (64-byte tiles, one
 256-colour palette), `0x80` = no assets (a layer the code draws at run
-time). `func_02004DA8` picks the layer class: a plain one, or (tile set
+time). `BgScreen_CreateLayers` picks the layer class: a plain one, or (tile set
 over 825 tiles, or over 512 with `0x20`) a **scrolling** one that keeps a
 33x25-tile window in VRAM and streams tiles in as the camera moves
-(vtable `0x020931EC`, `func_02006330`/`func_020064BC` fill rows and
+(vtable `0x020931EC`, `ScrollBg_FillRow` and `func_020064BC` fill rows and
 columns); that is what the full-course maps use.
 
 The pieces: a tilemap (`u16 W, u16 H`, then `W*H` u16 metatile numbers;
