@@ -437,8 +437,8 @@ ov05_data_0213db48: @ 0x0213db48
 ov05_data_0213db4c: @ 0x0213db4c
 	.word 0x0214aed4
 
-	thumb_func_start ov05_func_0213db50
-ov05_func_0213db50: @ 0x0213db50
+	thumb_func_start Callback_NVRAM
+Callback_NVRAM: @ 0x0213db50
 	push {r4}
 	sub sp, #4
 	movs r4, #0xff
@@ -463,8 +463,8 @@ ov05_data_0213db74: @ 0x0213db74
 ov05_data_0213db78: @ 0x0213db78
 	.word 0x0214aec0
 
-	thumb_func_start ov05_func_0213db7c
-ov05_func_0213db7c: @ 0x0213db7c
+	thumb_func_start writeDisable
+writeDisable: @ 0x0213db7c
 	push {r4, r5, r6, lr}
 	movs r5, #4
 	movs r4, #1
@@ -485,7 +485,7 @@ ov05_func_0213db7c: @ 0x0213db7c
 	adds r1, r6, #0
 	adds r2, r6, #0
 	adds r3, r6, #0
-	bl ov05_func_0213dc98
+	bl NVRAMm_ExecuteCommand
 	cmp r0, #1
 	beq .Lov05_0213dbb4
 	adds r0, r4, #0
@@ -495,12 +495,12 @@ ov05_func_0213db7c: @ 0x0213db7c
 	movs r0, #1
 	pop {r4, r5, r6, pc}
 ov05_data_0213dbb8: @ 0x0213dbb8
-	.word ov05_func_0213db50
+	.word Callback_NVRAM
 ov05_data_0213dbbc: @ 0x0213dbbc
 	.word 0x00040000
 
-	thumb_func_start ov05_func_0213dbc0
-ov05_func_0213dbc0: @ 0x0213dbc0
+	thumb_func_start verify
+verify: @ 0x0213dbc0
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r2, #0
@@ -508,7 +508,7 @@ ov05_func_0213dbc0: @ 0x0213dbc0
 	adds r0, r1, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl ov05_func_0213dc40
+	bl readNvram
 	cmp r0, #0
 	bne .Lov05_0213dbda
 	movs r0, #0
@@ -526,8 +526,8 @@ ov05_func_0213dbc0: @ 0x0213dbc0
 	movs r0, #0
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start ov05_func_0213dbf0
-ov05_func_0213dbf0: @ 0x0213dbf0
+	thumb_func_start writeNvram
+writeNvram: @ 0x0213dbf0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -552,7 +552,7 @@ ov05_func_0213dbf0: @ 0x0213dbf0
 	adds r1, r6, #0
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl ov05_func_0213dc98
+	bl NVRAMm_ExecuteCommand
 	cmp r0, #1
 	beq .Lov05_0213dc32
 	ldr r0, ov05_data_0213dc3c @ =0x00040000
@@ -563,12 +563,12 @@ ov05_func_0213dbf0: @ 0x0213dbf0
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 ov05_data_0213dc38: @ 0x0213dc38
-	.word ov05_func_0213db50
+	.word Callback_NVRAM
 ov05_data_0213dc3c: @ 0x0213dc3c
 	.word 0x00040000
 
-	thumb_func_start ov05_func_0213dc40
-ov05_func_0213dc40: @ 0x0213dc40
+	thumb_func_start readNvram
+readNvram: @ 0x0213dc40
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -593,7 +593,7 @@ ov05_func_0213dc40: @ 0x0213dc40
 	lsls r2, r4, #0x10
 	lsrs r2, r2, #0x10
 	adds r3, r6, #0
-	bl ov05_func_0213dc98
+	bl NVRAMm_ExecuteCommand
 	cmp r0, #1
 	beq .Lov05_0213dc82
 	ldr r0, ov05_data_0213dc94 @ =0x00040000
@@ -607,12 +607,12 @@ ov05_func_0213dc40: @ 0x0213dc40
 	add sp, #4
 	pop {r4, r5, r6, r7, pc}
 ov05_data_0213dc90: @ 0x0213dc90
-	.word ov05_func_0213db50
+	.word Callback_NVRAM
 ov05_data_0213dc94: @ 0x0213dc94
 	.word 0x00040000
 
-	thumb_func_start ov05_func_0213dc98
-ov05_func_0213dc98: @ 0x0213dc98
+	thumb_func_start NVRAMm_ExecuteCommand
+NVRAMm_ExecuteCommand: @ 0x0213dc98
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xbc
 	adds r6, r0, #0
@@ -1081,8 +1081,8 @@ ov05_data_0213e010: @ 0x0213e010
 ov05_data_0213e014: @ 0x0213e014
 	.word 0x00004000
 
-	thumb_func_start ov05_func_0213e018
-ov05_func_0213e018: @ 0x0213e018
+	thumb_func_start DWC_BACKUPlCheckAddress
+DWC_BACKUPlCheckAddress: @ 0x0213e018
 	ldrb r0, [r0]
 	cmp r0, #0x7f
 	bne .Lov05_0213e022
@@ -1103,13 +1103,13 @@ ov05_func_0213e018: @ 0x0213e018
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0213e038
-ov05_func_0213e038: @ 0x0213e038
+	thumb_func_start DWC_BACKUPlCheckIp
+DWC_BACKUPlCheckIp: @ 0x0213e038
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl ov05_func_0213e018
+	bl DWC_BACKUPlCheckAddress
 	cmp r0, #0
 	bne .Lov05_0213e04e
 	movs r0, #0
@@ -1144,8 +1144,8 @@ ov05_func_0213e038: @ 0x0213e038
 	add sp, #0xc
 	pop {r4, r5, pc}
 
-	thumb_func_start ov05_func_0213e084
-ov05_func_0213e084: @ 0x0213e084
+	thumb_func_start DWC_BACKUPlCheckSsid
+DWC_BACKUPlCheckSsid: @ 0x0213e084
 	movs r2, #0
 .Lov05_0213e086:
 	ldrb r1, [r0, r2]
@@ -1226,8 +1226,8 @@ ov05_data_0213e0fc: @ 0x0213e0fc
 ov05_data_0213e100: @ 0x0213e100
 	.word MI_CpuCopy8
 
-	thumb_func_start ov05_func_0213e104
-ov05_func_0213e104: @ 0x0213e104
+	thumb_func_start DWCi_BACKUPlWriteAll
+DWCi_BACKUPlWriteAll: @ 0x0213e104
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -1250,13 +1250,13 @@ ov05_func_0213e104: @ 0x0213e104
 	adds r0, r5, #0
 	adds r1, r7, #0
 	adds r2, r4, #0
-	bl ov05_func_0213dbf0
+	bl writeNvram
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r7, #0
 	ldr r3, ov05_data_0213e174 @ =0x00000400
 	adds r3, r6, r3
-	bl ov05_func_0213dbc0
+	bl verify
 	cmp r0, #0
 	beq .Lov05_0213e128
 	adds r4, r4, r7
@@ -1266,7 +1266,7 @@ ov05_func_0213e104: @ 0x0213e104
 	adds r5, r5, r7
 	cmp r0, #4
 	blt .Lov05_0213e116
-	bl ov05_func_0213db7c
+	bl writeDisable
 	cmp r0, #0
 	beq .Lov05_0213e160
 	movs r0, #1
@@ -1307,12 +1307,12 @@ DWCi_BACKUPlWritePage: @ 0x0213e178
 	adds r0, r4, #0
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl ov05_func_0213dbf0
+	bl writeNvram
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
 	adds r3, r7, #0
-	bl ov05_func_0213dbc0
+	bl verify
 	cmp r0, #0
 	beq .Lov05_0213e194
 .Lov05_0213e1ae:
@@ -1326,7 +1326,7 @@ DWCi_BACKUPlWritePage: @ 0x0213e178
 	adds r4, r4, r6
 	cmp r0, #4
 	blt .Lov05_0213e18c
-	bl ov05_func_0213db7c
+	bl writeDisable
 	cmp r0, #0
 	beq .Lov05_0213e1d0
 	movs r0, #1
@@ -1350,7 +1350,7 @@ DWCi_BACKUPlRead: @ 0x0213e1e0
 	ldr r0, ov05_data_0213e200 @ =0x0214aec4
 	ldr r0, [r0]
 	ldr r1, ov05_data_0213e204 @ =0x00000400
-	bl ov05_func_0213dc40
+	bl readNvram
 	cmp r0, #0
 	beq .Lov05_0213e1fa
 	movs r0, #1
@@ -1365,14 +1365,14 @@ ov05_data_0213e200: @ 0x0213e200
 ov05_data_0213e204: @ 0x0213e204
 	.word 0x00000400
 
-	thumb_func_start ov05_func_0213e208
-ov05_func_0213e208: @ 0x0213e208
+	thumb_func_start DWCi_BACKUPlInit
+DWCi_BACKUPlInit: @ 0x0213e208
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x20
 	adds r1, r0, #0
 	adds r2, r4, #0
-	bl ov05_func_0213dc40
+	bl readNvram
 	cmp r0, #0
 	bne .Lov05_0213e21e
 	movs r0, #0
@@ -1392,8 +1392,8 @@ ov05_data_0213e230: @ 0x0213e230
 ov05_data_0213e234: @ 0x0213e234
 	.word 0x0214aec4
 
-	thumb_func_start ov05_func_0213e238
-ov05_func_0213e238: @ 0x0213e238
+	thumb_func_start DWCi_BM_SetWiFiInfo
+DWCi_BM_SetWiFiInfo: @ 0x0213e238
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r1, #0
@@ -1410,7 +1410,7 @@ ov05_func_0213e238: @ 0x0213e238
 	adds r0, r4, #0
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl ov05_func_0213dc40
+	bl readNvram
 	cmp r0, #0
 	bne .Lov05_0213e26c
 	bl OS_Terminate
@@ -1435,19 +1435,19 @@ ov05_func_0213e238: @ 0x0213e238
 	adds r0, r4, #0
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl ov05_func_0213dbf0
+	bl writeNvram
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
 	adds r3, r5, r6
-	bl ov05_func_0213dbc0
+	bl verify
 	cmp r0, #0
 	beq .Lov05_0213e28a
 	adds3 r7, r7, 1
 	adds r4, r4, r6
 	cmp r7, #2
 	blt .Lov05_0213e254
-	bl ov05_func_0213db7c
+	bl writeDisable
 	cmp r0, #0
 	beq .Lov05_0213e2ba
 	movs r0, #1
@@ -1541,15 +1541,15 @@ ov05_data_0213e360: @ 0x0213e360
 ov05_data_0213e364: @ 0x0213e364
 	.word 0x0214aed4
 
-	thumb_func_start ov05_func_0213e368
-ov05_func_0213e368: @ 0x0213e368
+	thumb_func_start DWCi_BM_GetApInfo
+DWCi_BM_GetApInfo: @ 0x0213e368
 	push {lr}
 	sub sp, #4
 	adds r2, r0, #0
 	ldr r0, ov05_data_0213e388 @ =0x0214aec4
 	ldr r0, [r0]
 	ldr r1, ov05_data_0213e38c @ =0x00000300
-	bl ov05_func_0213dc40
+	bl readNvram
 	cmp r0, #0
 	beq .Lov05_0213e382
 	movs r0, #1
@@ -1652,7 +1652,7 @@ ov05_func_0213e410: @ 0x0213e410
 .Lov05_0213e42e:
 	adds r0, r4, #0
 	adds r0, #0x40
-	bl ov05_func_0213e084
+	bl DWC_BACKUPlCheckSsid
 	cmp r0, #0
 	bne .Lov05_0213e440
 	movs r0, #0
@@ -1668,7 +1668,7 @@ ov05_func_0213e410: @ 0x0213e410
 	beq .Lov05_0213e48c
 	adds r0, r4, #0
 	adds r0, #0xc4
-	bl ov05_func_0213e018
+	bl DWC_BACKUPlCheckAddress
 	cmp r0, #0
 	bne .Lov05_0213e462
 	movs r0, #0
@@ -1689,7 +1689,7 @@ ov05_func_0213e410: @ 0x0213e410
 	adds r0, r4, #0
 	adds r0, #0xc0
 	add r1, sp, #0
-	bl ov05_func_0213e038
+	bl DWC_BACKUPlCheckIp
 	cmp r0, #0
 	bne .Lov05_0213e48c
 	movs r0, #0
@@ -1705,12 +1705,12 @@ ov05_func_0213e410: @ 0x0213e410
 	beq .Lov05_0213e4ba
 	adds r0, r4, #0
 	adds r0, #0xc8
-	bl ov05_func_0213e018
+	bl DWC_BACKUPlCheckAddress
 	cmp r0, #0
 	bne .Lov05_0213e4ba
 	adds r4, #0xcc
 	adds r0, r4, #0
-	bl ov05_func_0213e018
+	bl DWC_BACKUPlCheckAddress
 	cmp r0, #0
 	bne .Lov05_0213e4ba
 	movs r0, #0
@@ -1732,7 +1732,7 @@ ov05_func_0213e4c4: @ 0x0213e4c4
 	ldr r2, ov05_data_0213e6e4 @ =0x00000700
 	blx MI_CpuFill8
 	adds r0, r5, #0
-	bl ov05_func_0213e208
+	bl DWCi_BACKUPlInit
 	cmp r0, #0
 	bne .Lov05_0213e4e2
 	ldr r0, ov05_data_0213e6e8 @ =0xffffd8ef
@@ -1833,7 +1833,7 @@ ov05_func_0213e4c4: @ 0x0213e4c4
 	adds r0, r5, #0
 	bl ov05_func_0213e3b4
 	adds r0, r5, #0
-	bl ov05_func_0213e104
+	bl DWCi_BACKUPlWriteAll
 	cmp r0, #0
 	beq .Lov05_0213e5b2
 	movs r0, #0
@@ -1860,7 +1860,7 @@ ov05_func_0213e4c4: @ 0x0213e4c4
 	adds r0, r5, #0
 	bl ov05_func_0213e3b4
 	adds r0, r5, #0
-	bl ov05_func_0213e104
+	bl DWCi_BACKUPlWriteAll
 	cmp r0, #0
 	beq .Lov05_0213e5e4
 	movs r0, #0
@@ -1879,7 +1879,7 @@ ov05_func_0213e4c4: @ 0x0213e4c4
 	adds r0, r5, #0
 	bl ov05_func_0213e3b4
 	adds r0, r5, #0
-	bl ov05_func_0213e104
+	bl DWCi_BACKUPlWriteAll
 	cmp r0, #0
 	beq .Lov05_0213e60a
 	ldr r0, ov05_data_0213e704 @ =0xffffd8ed
@@ -1980,7 +1980,7 @@ ov05_func_0213e4c4: @ 0x0213e4c4
 	cmp r2, #3
 	blt .Lov05_0213e68e
 	adds r0, r5, #0
-	bl ov05_func_0213e104
+	bl DWCi_BACKUPlWriteAll
 	cmp r0, #0
 	bne .Lov05_0213e6d4
 	ldr r0, ov05_data_0213e700 @ =0xffffd8f0
@@ -2021,8 +2021,8 @@ ov05_data_0213e70c: @ 0x0213e70c
 ov05_data_0213e710: @ 0x0213e710
 	.word 0xffffd8ee
 
-	thumb_func_start ov05_func_0213e714
-ov05_func_0213e714: @ 0x0213e714
+	thumb_func_start DWC_Auth_CheckPseudoWiFiID
+DWC_Auth_CheckPseudoWiFiID: @ 0x0213e714
 	push {lr}
 	sub sp, #0x14
 	add r0, sp, #0
@@ -2048,8 +2048,8 @@ ov05_func_0213e714: @ 0x0213e714
 	add sp, #0x14
 	pop {pc}
 
-	thumb_func_start ov05_func_0213e744
-ov05_func_0213e744: @ 0x0213e744
+	thumb_func_start DWC_Auth_GetId
+DWC_Auth_GetId: @ 0x0213e744
 	push {r4, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -2201,7 +2201,7 @@ DWCi_AUTH_RemakeWiFiID: @ 0x0213e780
 	ldr r1, [sp, #4]
 	ldr r2, [sp]
 	movs r3, #0
-	bl ov05_func_0213ea48
+	bl DWCi_Util_WiFiId_scrambleUid
 	str r0, [r5, #8]
 	str r1, [r5, #0xc]
 	ldr r2, [r5, #8]
@@ -2245,7 +2245,7 @@ DWCi_AUTH_UpDateWiFiID: @ 0x0213e898
 	stm r0!, {r2, r3}
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl ov05_func_0213e238
+	bl DWCi_BM_SetWiFiInfo
 	cmp r0, #0
 	beq .Lov05_0213e8ca
 	movs r0, #1
@@ -2271,7 +2271,7 @@ DWCi_AUTH_MakeWiFiID: @ 0x0213e8d0
 .Lov05_0213e8e6:
 	add r0, sp, #0
 	adds r1, r4, #0
-	bl ov05_func_0213e238
+	bl DWCi_BM_SetWiFiInfo
 	cmp r0, #0
 	beq .Lov05_0213e8f8
 	movs r0, #1
@@ -2397,7 +2397,7 @@ DWCi_AUTH_GetNewWiFiInfo: @ 0x0213e900
 	ldr r1, [sp, #4]
 	ldr r2, [sp]
 	movs r3, #0
-	bl ov05_func_0213ea48
+	bl DWCi_Util_WiFiId_scrambleUid
 	str r0, [r5, #8]
 	str r1, [r5, #0xc]
 	ldr r2, [r5, #8]
@@ -2427,7 +2427,7 @@ DWCi_AUTH_GetNewWiFiInfo: @ 0x0213e900
 	ldr r1, [sp, #4]
 	ldr r2, [sp]
 	movs r3, #0
-	bl ov05_func_0213ea48
+	bl DWCi_Util_WiFiId_scrambleUid
 	str r0, [r5, #8]
 	str r1, [r5, #0xc]
 	ldr r2, [r5, #8]
@@ -2453,8 +2453,8 @@ ov05_data_0213ea40: @ 0x0213ea40
 ov05_data_0213ea44: @ 0x0213ea44
 	.word 0x000003e8
 
-	thumb_func_start ov05_func_0213ea48
-ov05_func_0213ea48: @ 0x0213ea48
+	thumb_func_start DWCi_Util_WiFiId_scrambleUid
+DWCi_Util_WiFiId_scrambleUid: @ 0x0213ea48
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	str r2, [sp, #8]

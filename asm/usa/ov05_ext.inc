@@ -9,25 +9,25 @@
 	.type OS_RestoreInterrupts, %function
 	.thumb_set SVC_WaitByLoop, 0x020002bf
 	.thumb_set DWCi_Acc_SetPlayerId, 0x0205e555
-	.thumb_set DWCi_Acc_IsBuddy, 0x0205e581
+	.thumb_set DWC_IsBuddyFriendData, 0x0205e581
 	.thumb_set DWC_GetFriendDataType, 0x0205e5a9
-	.thumb_set DWCi_Acc_SetBuddy, 0x0205e5dd
+	.thumb_set DWCi_SetBuddyFriendData, 0x0205e5dd
 	.thumb_set DWCi_Acc_LoginIdToUserName, 0x0205e6f9
-	.thumb_set func_0205e7b0, 0x0205e7b1
-	.thumb_set func_0205e824, 0x0205e825
-	.thumb_set func_0205e874, 0x0205e875
-	.thumb_set func_0205e888, 0x0205e889
-	.thumb_set func_0205e8a8, 0x0205e8a9
-	.thumb_set func_0205e958, 0x0205e959
-	.thumb_set func_0205e9f4, 0x0205e9f5
-	.thumb_set func_0205eabc, 0x0205eabd
-	.thumb_set func_0205eadc, 0x0205eadd
+	.thumb_set DWCi_Acc_CreateTempLoginId, 0x0205e7b1
+	.thumb_set DWCi_Acc_CheckConsoleUserId, 0x0205e825
+	.thumb_set DWCi_Acc_IsValidLoginId, 0x0205e875
+	.thumb_set DWCi_Acc_IsAuthentic, 0x0205e889
+	.thumb_set DWCi_Acc_IsValidFriendData, 0x0205e8a9
+	.thumb_set DWCi_Acc_SetLoginIdToUserData, 0x0205e959
+	.thumb_set DWC_GetGsProfileId, 0x0205e9f5
+	.thumb_set DWC_SetGsProfileId, 0x0205eabd
+	.thumb_set DWC_LoginIdToUserName, 0x0205eadd
 	.thumb_set func_02060614, 0x02060615
 	.thumb_set SOCL_GetHostID, 0x02060761
 	.thumb_set SOC_Poll, 0x02060a51
 	.thumb_set SOC_U32to4U8, 0x02060ae1
-	.thumb_set SOC_GetHostByName, 0x02060b4d
-	.thumb_set func_02060b9c, 0x02060b9d
+	.thumb_set SOC_InetAtoN, 0x02060b4d
+	.thumb_set SOC_InetNtoA, 0x02060b9d
 	.thumb_set SOC_Cleanup, 0x02060bbd
 	.thumb_set SOC_Startup, 0x02060bc5
 	.thumb_set SOC_Fcntl, 0x02060d09
@@ -36,7 +36,7 @@
 	.thumb_set SOC_GetResolver, 0x02060da9
 	.thumb_set SOC_GetHostID, 0x02060e05
 	.thumb_set SOC_GetSockName, 0x02060e3d
-	.thumb_set func_02060eb4, 0x02060eb5
+	.thumb_set SOC_GetHostByName, 0x02060eb5
 	.thumb_set SOC_Close, 0x02060f41
 	.thumb_set SOC_Shutdown, 0x02060f49
 	.thumb_set SOC_SendTo, 0x02060f51
@@ -46,8 +46,8 @@
 	.thumb_set SOC_Connect, 0x02061055
 	.thumb_set SOC_Bind, 0x020610a5
 	.thumb_set SOC_Socket, 0x020610c5
-	.thumb_set func_020610ec, 0x020610ed
-	.thumb_set func_02061de4, 0x02061de5
+	.thumb_set CPS_Resolve, 0x020610ed
+	.thumb_set CPS_SocFlush, 0x02061de5
 	.thumb_set CPS_SocGetLength, 0x02061e11
 	.thumb_set CPS_SocWrite, 0x02061e65
 	.thumb_set CPS_SocConsume, 0x02062171

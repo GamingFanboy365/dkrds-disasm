@@ -1379,8 +1379,8 @@ data_020819b0: @ 0x020819b0
 data_020819b4: @ 0x020819b4
 	.word 0x0f0f0f0f
 
-	thumb_func_start func_020819b8
-func_020819b8: @ 0x020819b8
+	thumb_func_start MATHi_CRC8InitTable
+MATHi_CRC8InitTable: @ 0x020819b8
 	push {r4, r5, r6, r7}
 	movs r5, #0x80
 	adds r4, r5, #0
@@ -1491,8 +1491,8 @@ func_02081a40: @ 0x02081a40
 	pop {r4, r5, r6, r7}
 	bx lr
 
-	thumb_func_start func_02081a68
-func_02081a68: @ 0x02081a68
+	thumb_func_start MATHi_CRC32InitTableRev
+MATHi_CRC32InitTableRev: @ 0x02081a68
 	push {r4, r5, r6, r7}
 	movs r5, #1
 	adds r4, r5, #0
@@ -1547,8 +1547,8 @@ func_02081a98: @ 0x02081a98
 	pop {r4, r5, r6, r7}
 	bx lr
 
-	thumb_func_start func_02081ac0
-func_02081ac0: @ 0x02081ac0
+	thumb_func_start MATH_CalcCRC8
+MATH_CalcCRC8: @ 0x02081ac0
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r1, #0
@@ -1583,8 +1583,8 @@ MATH_CalcCRC16: @ 0x02081ae0
 	pop {r3, r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02081b00
-func_02081b00: @ 0x02081b00
+	thumb_func_start MATH_CalcCRC32
+MATH_CalcCRC32: @ 0x02081b00
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r1, #0

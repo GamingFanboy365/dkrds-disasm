@@ -542,9 +542,9 @@
 	.thumb_set func_0205dde8, 0x0205dde9
 	.thumb_set func_0205de24, 0x0205de25
 	.thumb_set func_0205de4c, 0x0205de4d
-	.thumb_set func_0205e9d8, 0x0205e9d9
-	.thumb_set func_0205e9f4, 0x0205e9f5
-	.thumb_set func_0205eaec, 0x0205eaed
+	.thumb_set DWC_GetFriendKey, 0x0205e9d9
+	.thumb_set DWC_GetGsProfileId, 0x0205e9f5
+	.thumb_set DWC_IsEqualFriendData, 0x0205eaed
 	.thumb_set func_0206d688, 0x0206d689
 	.set MTX_MultVec33, 0x0206ea88
 	.type MTX_MultVec33, %function

@@ -2016,8 +2016,8 @@ data_02065b64: @ 0x02065b64
 data_02065b68: @ 0x02065b68
 	.word 0x0000ffff
 
-	thumb_func_start func_02065b6c
-func_02065b6c: @ 0x02065b6c
+	thumb_func_start CPS_SetThreadPriority
+CPS_SetThreadPriority: @ 0x02065b6c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02065b8c @ =0x020a050c

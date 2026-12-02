@@ -1520,7 +1520,7 @@ ov02_data_020fd954: @ 0x020fd954
 	movs r1, #0xc
 	muls r1, r2, r1
 	adds r0, r0, r1
-	bl func_020600c8
+	bl DWC_GetFriendKey
 	adds r3, r0, #0
 	adds r2, r1, #0
 	movs r1, #0
@@ -2026,7 +2026,7 @@ ov02_func_020fddcc: @ 0x020fddcc
 	movs r1, #0xc
 	muls r1, r2, r1
 	adds r0, r0, r1
-	bl func_020600c8
+	bl DWC_GetFriendKey
 	adds r3, r0, #0
 	adds r2, r1, #0
 	movs r1, #0
@@ -2349,7 +2349,7 @@ ov02_data_020fe154: @ 0x020fe154
 	movs r1, #0xc
 	muls r1, r2, r1
 	adds r0, r0, r1
-	bl func_020600c8
+	bl DWC_GetFriendKey
 	adds r3, r0, #0
 	adds r2, r1, #0
 	movs r1, #0
@@ -2667,7 +2667,7 @@ ov02_data_020fe154: @ 0x020fe154
 	movs r1, #0xc
 	muls r1, r2, r1
 	adds r0, r0, r1
-	bl func_020600c8
+	bl DWC_GetFriendKey
 	adds r3, r0, #0
 	adds r2, r1, #0
 	movs r1, #0
@@ -2977,7 +2977,7 @@ ov02_data_020fe59c: @ 0x020fe59c
 	movs r1, #0xc
 	muls r1, r2, r1
 	adds r0, r0, r1
-	bl func_020600c8
+	bl DWC_GetFriendKey
 	adds r3, r0, #0
 	adds r2, r1, #0
 	movs r1, #0
@@ -3324,7 +3324,7 @@ ov02_data_020fe920: @ 0x020fe920
 	movs r1, #0xc
 	muls r1, r2, r1
 	adds r0, r0, r1
-	bl func_020600c8
+	bl DWC_GetFriendKey
 	adds r3, r0, #0
 	adds r2, r1, #0
 	movs r1, #0
@@ -4046,7 +4046,7 @@ ov02_data_020fedb0: @ 0x020fedb0
 	movs r1, #0xc
 	muls r1, r2, r1
 	adds r0, r0, r1
-	bl func_020600c8
+	bl DWC_GetFriendKey
 	adds r3, r0, #0
 	adds r2, r1, #0
 	movs r1, #0

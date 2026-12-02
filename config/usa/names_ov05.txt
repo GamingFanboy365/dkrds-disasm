@@ -103,23 +103,23 @@
 0x02106574 gpiSetInfos             # string profile fields: nick, uniquenick, email, password, firstname, lastname ...
 0x02106a78 gpiSendGetInfo          # sends \getprofile\\sesskey\..\profileid\..\id\
 0x021079a8 gpiPeerStartConnect     # "Error connecting to a peer.", socket create/non-blocking/connect errors
-0x021098d4 gpiProcessError         # parses \error\ \err\ \errmsg\ \fatal\
+0x021098d4 gpiCheckForError         # parses \error\ \err\ \errmsg\ \fatal\
 0x0210a2a4 Persist_ParseAuthReply  # "pauthr" reply (lid, errmsg)
 0x0210a314 Persist_ParseGetPidReply  # "getpidr" reply
 0x0210a374 Persist_ParseGetDataReply # "getpdr" reply (pid, mod, length, \data\)
 0x0210a414 Persist_ParseSetDataReply # "setpdr" reply
 0x0210a480 Persist_DispatchReply   # \pauthr\ \getpidr\ \getpdr\ \setpdr\
-0x0210d4c0 NatNeg_ResolveServers   # natneg1/natneg2.gs.nintendowifi.net
+0x0210d4c0 ResolveServers   # natneg1/natneg2.gs.nintendowifi.net
 0x0210d9c8 qr2_init_socketA        # allocates the qr2 record; "%s.master.gs.nintendowifi.net"
 0x0210dbf4 qr2_check_send_heartbeat # "No challenge value was received from the master server."
 0x0210e8c4 send_heartbeat          # qr2.c: localip%d, localport, natneg, statechanged, gamename, publicip, publicport
-0x021100a0 SB_ResolveMasterServer  # "%s.ms%d.gs.nintendowifi.net"
+0x021100a0 ServerListConnect  # "%s.ms%d.gs.nintendowifi.net"
 0x02128888 DWCi_MOV_WH_Finalize    # prints "DWCi_MOV_WH_Finalize, state = %d"
 0x0212896c DWCi_MOV_WH_StepDS  # prints "DWCi_MOV_WH_StepDS - Warning ..."
 0x0212c3e8 DWC_SetAuthServer  # nas.test / nas.dev / nas.nintendowifi.net/ac
 0x0212e508 DWCi_SendFriendAuthMessage  # "I have authorized your request to add me to your list"
 0x02130f8c DWCi_Match_GetKeyName   # dwc_pid / dwc_mtype / dwc_mresv / dwc_mver / dwc_eval
-0x021311bc DWCi_Match_BuildFilter  # "%s = %d and %s != %u and maxplayers = %d and numplayers < %d ..."
+0x021311bc DWCi_GetDefaultMatchFilter  # "%s = %d and %s != %u and maxplayers = %d and numplayers < %d ..."
 0x02135810 DWCi_Auth_Prepare_FirstPost  # acctcreate / login, gsbrcd, iswfc, ingamesn
 0x02135920 DWCi_Auth_FillResult # httpresult, returncd, token, locator, challenge, datetime
 0x021361a0 DWC_Auth_SetCalInfoToHttp  # sdkver, userid, passwd, bssid, apinfo, gamecd ..., "Nitro WiFi SDK/%d.%d" User-Agent
@@ -133,7 +133,7 @@
 0x02101e10 MD5Print                # 16 bytes -> 32 hex digits ("%02x")
 0x02101e34 MD5Digest               # MATH_MD5Init/Update/GetHash + MD5Print
 0x021023e8 Util_RandSeed
-0x021023d4 Util_RandNext           # the generator behind Util_RandInt
+0x021023d4 longrand           # the generator behind Util_RandInt
 0x02102404 Util_RandInt            # (low, high)
 0x02109c00 gpiSetErrorString       # strzcpy into the connection's 256-byte error string
 0x0212c298 DWC_Alloc               # (category, size) through the allocator the game installs (0x02147158)
@@ -145,25 +145,25 @@
 0x021016f8 ArrayLength
 0x021098cc gpiDebug                # variadic, empty: debug logging compiled out
 0x02102348 GOAGetLastError         # last socket error (0x0214423C +4)
-0x021021a8 gsiSocketResult         # (result, failvalue): on error stores it for GOAGetLastError
+0x021021a8 CheckRcode         # (result, failvalue): on error stores it for GOAGetLastError
 0x02101eb4 goastrdup               # strlen + gsimalloc + strcpy
 0x02107e80 gpiGetProfile           # TableLookup in the profile table (+0x428)
-0x0210620c gpiAppendKeyValue       # \key\value pair into the output buffer (+0x440)
-0x021021b8 gsiSocket               # SOC_Socket + error bookkeeping
-0x021021c8 gsiCloseSocket          # SOC_Close
-0x021021d8 gsiShutdown             # SOC_Shutdown
-0x02102220 gsiConnect              # SOC_Connect
+0x0210620c gpiSendUserInfo       # \key\value pair into the output buffer (+0x440)
+0x021021b8 socket               # SOC_Socket + error bookkeeping
+0x021021c8 closesocket          # SOC_Close
+0x021021d8 shutdown             # SOC_Shutdown
+0x02102220 connect              # SOC_Connect
 0x02101f04 SetSockBlocking         # SOC_Fcntl O_NONBLOCK
 0x02102354 time                    # nonport.c (assert names it): OS_GetTick -> seconds
 0x021015d4 FreeElement             # darray.c: element free callback
 0x02101620 SetElement              # darray.c: copy an element into its slot
 0x02101eac SocketStartUp           # empty on the DS
-0x021022ac gsiSend                 # SOC_Send + error bookkeeping
-0x02102330 gsiGetHostByName        # SOC_GetHostByName
-0x021076f0 gpiFreePeer             # shutdown/close the peer socket, free its buffers
+0x021022ac send                 # SOC_Send + error bookkeeping
+0x02102330 inet_addr        # SOC_InetAtoN
+0x021076f0 gpiDestroyPeer             # shutdown/close the peer socket, free its buffers
 0x02104618 gpiAddCallback          # queues a callback (allocates the argument block)
 0x02106fd0 gpiRemoveOperation      # unlinks, then gpiDestroyOperation
-0x0210cb08 gti2FreeSocket          # closes the socket, frees its connection tables
+0x0210cb08 gti2CloseSocket          # closes the socket, frees its connection tables
 0x0210f1f0 SBRefStrHash            # creates the shared-string table on first use
 0x0210fe44 SBRefStr                # reference-counted shared string
 0x0210ddac qr2_buffer_add
@@ -201,7 +201,7 @@
 # GameSpy GP / nonport / gsPlatformSocket by source layout (gp.c, gpi*.c order), strings and callees
 0x02101380 get_sockaddrin          # available.c: resolve host (inet_addr / gethostbyname)
 0x021013c8 AvailableCheck_SendQuery  # sendto the available-check packet, stamps the send time
-0x0210149c AvailableCheck_ParseReply # memcmp of the reply header
+0x0210149c HandlePacket # memcmp of the reply header
 0x02101518 GSIAvailableCheckThink
 0x021018fc ArraySort               # qsort
 0x02101910 ArraySearch             # bsearch (sorted) or linear search
@@ -220,15 +220,15 @@
 0x021020d0 CanSendOnSocket
 0x021020ec getlocalhost            # "localhost", SOCL_GetHostID
 0x02102144 IsPrivateIP             # 10/8, 172.16/12, 192.168/16
-0x021021e8 gsiBind                 # SOC_Bind
-0x0210224c gsiListen               # SOC_Listen
-0x0210225c gsiAccept               # SOC_Accept
-0x02102278 gsiRecv                 # SOC_Recv
-0x02102288 gsiRecvFrom             # SOC_RecvFrom
-0x021022bc gsiSendTo               # SOC_SendTo
-0x021022f0 gsiGetSockOpt           # not supported: zero-fills the option
-0x02102308 gsiSetSockOpt           # not supported
-0x02102314 gsiGetSockName          # SOC_GetSockName
+0x021021e8 bind                 # SOC_Bind
+0x0210224c listen               # SOC_Listen
+0x0210225c accept               # SOC_Accept
+0x02102278 recv                 # SOC_Recv
+0x02102288 recvfrom             # SOC_RecvFrom
+0x021022bc sendto               # SOC_SendTo
+0x021022f0 getsockopt           # not supported: zero-fills the option
+0x02102308 setsockopt           # not supported
+0x02102314 getsockname          # SOC_GetSockName
 0x02102540 gpInitialize
 0x02102560 gpDestroy
 0x02102574 gpProcess
@@ -238,15 +238,15 @@
 0x021026a0 gpProfileSearch
 0x02102714 gpGetInfo
 0x021027a8 gpSetInfos
-0x021027e4 gpSendBuddyRequest      # \addbuddy\ ... \reason\
+0x021027e4 gpSendBuddyRequestA      # \addbuddy\ ... \reason\
 0x0210290c gpAuthBuddyRequest
 0x02102948 gpDenyBuddyRequest
 0x021029c8 gpGetNumBuddies
 0x02102ad0 gpGetBuddyIndex
 0x02102b1c gpIsBuddy
 0x02102b54 gpDeleteBuddy
-0x02102b94 gpSetStatus             # \status\ \statstring\ \locstring\
-0x02102d58 gpSendBuddyMessage      # "Invalid message."
+0x02102b94 gpSetStatusA             # \status\ \statstring\ \locstring\
+0x02102d58 gpSendBuddyMessageA      # "Invalid message."
 0x02102e88 gpiDestroy
 0x02102ecc gpiReset
 0x02103ca0 gpiSendBuddyMessage     # through the peer connection, else the server
@@ -269,7 +269,7 @@
 0x0210748c gpiPeerSendMessages
 0x02107500 gpiProcessPeerConnected
 0x02107844 gpiProcessPeers         # accept on the listen socket, then each peer
-0x021078e0 gpiGetPeerByProfile
+0x021078e0 gpiGetConnectedPeer
 0x02107914 gpiAddPeer
 0x02107970 gpiPeerGetSig
 0x02107c74 gpiProfilesTableHash
@@ -793,3 +793,304 @@
 0x0213b518 DWCi_AUTH_UpDateWiFiID
 0x0213b550 DWCi_AUTH_MakeWiFiID
 0x0213b580 DWCi_AUTH_GetNewWiFiInfo
+# called at the same place as in the reference objects (tools/orderalign.py)
+0x02134340 DWCi_HandleGPError
+# aligned with reference objects of another build (tools/orderalign.py)
+0x02101ac4 TableNew  # hashtable.c
+0x0210239c nextlongrand  # nonport.c
+0x0210241c TripToQuart  # nonport.c
+0x02102ebc gpiResetProfile  # gpi.c
+0x021058b8 gpiIsValidDate  # gpiInfo.c
+0x021077e4 gpiSetPeerSocketSizes  # gpiPeer.c
+0x02107904 gpiFreeMessage  # gpiPeer.c
+0x0210a8e4 gti2VerifyChallenge  # gt2Auth.c
+0x0210a9fc gti2GetResponse  # gt2Auth.c
+0x0210aab0 gti2CheckResponse  # gt2Auth.c
+0x0210aad8 gti2AllocateBuffer  # gt2Buffer.c
+0x0210aaf4 gti2GetBufferFreeSpace  # gt2Buffer.c
+0x0210b2f4 gti2CheckTimeout  # gt2Connection.c
+0x0210b354 gti2SendRetries  # gt2Connection.c
+0x0210b398 gti2CheckPendingAck  # gt2Connection.c
+0x0210b3c4 gti2CheckKeepAlive  # gt2Connection.c
+0x0210b734 gti2UShortFromBuffer  # gt2Message.c
+0x0210b74c gti2UShortToBuffer  # gt2Message.c
+0x0210b758 gti2SNDiff  # gt2Message.c
+0x0210b760 gti2ConnectionError  # gt2Message.c
+0x0210b7b8 gti2ConnectionCommunicationError  # gt2Message.c
+0x0210b7c4 gti2ConnectionMemoryError  # gt2Message.c
+0x0210b7e0 gti2HandleESN  # gt2Message.c
+0x0210b87c gti2HandleAppUnreliable  # gt2Message.c
+0x0210b8e0 gti2HandleAppReliable  # gt2Message.c
+0x0210b94c gti2HandleClientChallenge  # gt2Message.c
+0x0210b9b8 gti2HandleServerChallenge  # gt2Message.c
+0x0210ba4c gti2HandleClientResponse  # gt2Message.c
+0x0210bb08 gti2HandleAccept  # gt2Message.c
+0x0210bb3c gti2HandleReject  # gt2Message.c
+0x0210bb84 gti2HandleClose  # gt2Message.c
+0x0210bbb4 gti2DeliverReliableMessage  # gt2Message.c
+0x0210bc4c gti2IncomingBufferMessageCompare  # gt2Message.c
+0x0210bc58 gti2BufferIncomingMessage  # gt2Message.c
+0x0210bd68 gti2RemoveHoldMessage  # gt2Message.c
+0x0210bdc4 gti2DeliverHoldMessages  # gt2Message.c
+0x0210be14 gti2SetPendingAck  # gt2Message.c
+0x0210be34 gti2HandleReliableMessage  # gt2Message.c
+0x0210bf08 gti2HandleAck  # gt2Message.c
+0x0210bf3c gti2HandleNack  # gt2Message.c
+0x0210bfd0 gti2HandlePing  # gt2Message.c
+0x0210bfd8 gti2HandlePong  # gt2Message.c
+0x0210c034 gti2HandleClosed  # gt2Message.c
+0x0210c05c gti2HandleUnreliableMessage  # gt2Message.c
+0x0210c0c4 gti2HandleMessage  # gt2Message.c
+0x0210c26c gti2HandleConnectionReset  # gt2Message.c
+0x0210c3d0 gti2StoreOutgoingReliableMessageInfo  # gt2Message.c
+0x0210c41c gti2BeginReliableMessage  # gt2Message.c
+0x0210c510 gti2SendAppReliable  # gt2Message.c
+0x0210c55c gti2SendClientChallenge  # gt2Message.c
+0x0210c59c gti2SendServerChallenge  # gt2Message.c
+0x0210c600 gti2SendClientResponse  # gt2Message.c
+0x0210c654 gti2SendAccept  # gt2Message.c
+0x0210c690 gti2SendReject  # gt2Message.c
+0x0210c6dc gti2SendClose  # gt2Message.c
+0x0210c718 gti2SendKeepAlive  # gt2Message.c
+0x0210c754 gti2SendAppUnreliable  # gt2Message.c
+0x0210c7f0 gti2SendAck  # gt2Message.c
+0x0210c838 gti2SendNack  # gt2Message.c
+0x0210c89c gti2SendClosed  # gt2Message.c
+0x0210c8ac gti2SendClosedOnSocket  # gt2Message.c
+0x0210c8e0 gti2ResendMessage  # gt2Message.c
+0x0210c930 gti2Send  # gt2Message.c
+0x0210cb38 gti2Listen  # gt2Socket.c
+0x0210cb3c gti2CreateConnectionObject  # gt2Socket.c
+0x0210cb48 gti2NewSocketConnection  # gt2Socket.c
+0x0210cc8c gti2FreeSocketConnection  # gt2Socket.c
+0x0210ce04 gti2SocketConnectionsThinkMap  # gt2Socket.c
+0x0210d024 gti2MessageCheck  # gt2Utility.c
+0x0210d094 NegotiatorFree  # natneg.c
+0x0210d498 ResolveServer  # natneg.c
+0x0210ec88 FIFOGetFirst  # sb_queryengine.c
+0x0210eca4 FIFORemove  # sb_queryengine.c
+0x0210ece0 FIFOClear  # sb_queryengine.c
+0x0210ecec QEStartQuery  # sb_queryengine.c
+0x0210edf0 SBQueryEngineInit  # sb_queryengine.c
+0x0210ee3c SBQueryEngineSetPublicIP  # sb_queryengine.c
+0x0210ee40 SBEngineHaltUpdates  # sb_queryengine.c
+0x0210ee54 SBEngineCleanup  # sb_queryengine.c
+0x0210ee78 SBQueryEngineUpdateServerByIP  # sb_queryengine.c
+0x0210eec8 ParseSingleQR2Reply  # sb_queryengine.c
+0x0210ef84 ParseSingleGOAReply  # sb_queryengine.c
+0x0210eff0 ProcessIncomingReplies  # sb_queryengine.c
+0x0210f0e8 TimeoutOldQueries  # sb_queryengine.c
+0x0210f13c QueueNextQueries  # sb_queryengine.c
+0x0210f164 SBQueryEngineThink  # sb_queryengine.c
+0x0210f19c SBQueryEngineAddQueryKey  # sb_queryengine.c
+0x0210f1b0 SBQueryEngineRemoveServerFromFIFOs  # sb_queryengine.c
+0x0210f254 SBServerFree  # sb_server.c
+0x0210f26c SBServerAddKeyValue  # sb_server.c
+0x0210f294 SBServerAddIntKeyValue  # sb_server.c
+0x0210f300 SBServerGetIntValueA  # sb_server.c
+0x0210f378 SBServerGetPublicInetAddress  # sb_server.c
+0x0210f37c SBServerGetPublicQueryPort  # sb_server.c
+0x0210f394 SBServerGetPublicQueryPortNBO  # sb_server.c
+0x0210f3c8 SBServerSetNext  # sb_server.c
+0x0210f3cc SBServerGetNext  # sb_server.c
+0x0210f3d0 CheckValidKey  # sb_server.c
+0x0210f408 mytok  # sb_server.c
+0x0210f448 SBServerParseKeyVals  # sb_server.c
+0x0210f490 SBServerParseQR2FullKeysSingle  # sb_server.c
+0x0210f5b4 sb_server_StringHash  # sb_server.c
+0x0210f5f4 KeyValFree  # sb_server.c
+0x0210f60c KeyValHashKey  # sb_server.c
+0x0210f618 KeyValCompareKey  # sb_server.c
+0x0210f624 SBServerGetPing  # sb_server.c
+0x0210f628 SBAllocServer  # sb_server.c
+0x0210f68c SBServerSetFlags  # sb_server.c
+0x0210f6a4 SBIsNullServer  # sb_server.c
+0x0210f8e8 ServerBrowserFree  # sb_serverbrowsing.c
+0x0210f900 ServerBrowserBeginUpdate2  # sb_serverbrowsing.c
+0x0210f9b0 ServerBrowserUpdateA  # sb_serverbrowsing.c
+0x0210fa34 ServerBrowserRemoveServer  # sb_serverbrowsing.c
+0x0210fa54 ServerBrowserThink  # sb_serverbrowsing.c
+0x0210fa68 ServerBrowserHalt  # sb_serverbrowsing.c
+0x0210fa7c ServerBrowserClear  # sb_serverbrowsing.c
+0x0210fc38 SBServerListSort  # sb_serverlist.c
+0x0210fc94 SBServerListAppendServer  # sb_serverlist.c
+0x0210fcc0 SBServerListFindServer  # sb_serverlist.c
+0x0210fcf4 SBServerListFindServerByIP  # sb_serverlist.c
+0x0210fd44 AddServerToDeadlist  # sb_serverlist.c
+0x0210fd6c SBServerListRemoveAt  # sb_serverlist.c
+0x0210fda0 SBServerListCount  # sb_serverlist.c
+0x0210fdac SBServerListNth  # sb_serverlist.c
+0x0210fdb8 SBFreeDeadList  # sb_serverlist.c
+0x0210fe28 SBAllocateServerList  # sb_serverlist.c
+0x0210fed4 NTSLengthSB  # sb_serverlist.c
+0x0210ffe4 ErrorDisconnect  # sb_serverlist.c
+0x02110060 sb_serverlist_StringHash  # sb_serverlist.c
+0x02110170 BufferAddNTS  # sb_serverlist.c
+0x021101a4 BufferAddByte  # sb_serverlist.c
+0x021101b8 BufferAddInt  # sb_serverlist.c
+0x021101e4 BufferAddData  # sb_serverlist.c
+0x02110200 SetupListChallenge  # sb_serverlist.c
+0x0211029c SendWithRetry  # sb_serverlist.c
+0x021104d4 FreePopularValues  # sb_serverlist.c
+0x0211050c FreeKeyList  # sb_serverlist.c
+0x0211054c SBServerListDisconnect  # sb_serverlist.c
+0x0211059c SBServerListCleanup  # sb_serverlist.c
+0x021105c0 InitCryptKey  # sb_serverlist.c
+0x02110640 ServerSizeForFlags  # sb_serverlist.c
+0x02110668 FullRulesPresent  # sb_serverlist.c
+0x02110754 ParseServerIPPort  # sb_serverlist.c
+0x02110798 ParseServer  # sb_serverlist.c
+0x02110978 IncomingListParseServer  # sb_serverlist.c
+0x02110d28 ProcessPushKeyList  # sb_serverlist.c
+0x02110db0 ProcessPlayerSearch  # sb_serverlist.c
+0x02110ecc ProcessMaploop  # sb_serverlist.c
+0x02110fc0 ProcessDeleteServer  # sb_serverlist.c
+0x02111014 ProcessPushServer  # sb_serverlist.c
+0x021111e4 ProcessIncomingData  # sb_serverlist.c
+0x021113c8 ProcessLanData  # sb_serverlist.c
+0x021114a8 SBListThink  # sb_serverlist.c
+0x0212c63c DWC_SetCommonKeyValueString  # dwc_common.c
+0x0212c664 DWC_AddCommonKeyValueString  # dwc_common.c
+0x0212c68c DWC_GetCommonValueString  # dwc_common.c
+0x0212c738 DWCi_GetMathRand32  # dwc_common.c
+0x0212cebc DWC_SetupGameServer  # dwc_main.c
+0x0212cf1c DWC_ConnectToGameServerAsync  # dwc_main.c
+0x0212d20c DWC_GetState  # dwc_main.c
+0x0212d2e4 DWCi_GetConnectionAID  # dwc_main.c
+0x0212d2f0 DWCi_GetConnectionIndex  # dwc_main.c
+0x0212d2fc DWCi_GT2GetConnectionListIdx  # dwc_main.c
+0x0212d318 DWCi_ClearGT2ConnectionList  # dwc_main.c
+0x0212d33c DWCi_GetGT2ConnectionByIdx  # dwc_main.c
+0x0212d348 DWCi_GetGT2ConnectionByProfileID  # dwc_main.c
+0x0212d398 DWCi_GetConnectionInfoByIdx  # dwc_main.c
+0x0212d3a4 DWCi_IsValidAID  # dwc_main.c
+0x0212d3d0 DWCs_ForceShutdown  # dwc_main.c
+0x0212d3d4 DWCi_SetState  # dwc_main.c
+0x0212d3e8 DWCi_DeleteAID  # dwc_main.c
+0x0212d420 DWCi_GetAIDBitmapFromList  # dwc_main.c
+0x0212e5a4 DWCi_GetProfileIDFromList  # dwc_friend.c
+0x0212e5d8 DWCi_GetFriendListIndex  # dwc_friend.c
+0x0212e618 DWCi_InitGPProcessCount  # dwc_friend.c
+0x0212e638 DWCi_SetGPStatus  # dwc_friend.c
+0x0212f1b4 DWC_GetMOSCConnectBlockState  # dwc_match.c
+0x0212f1c0 DWC_GetMatchingState  # dwc_match.c
+0x0212f1dc DWCi_MatchInit  # dwc_match.c
+0x0212f320 DWCi_QR2Startup  # dwc_match.c
+0x0212f430 DWCi_ConnectToAnybodyAsync  # dwc_match.c
+0x0212f58c DWCi_ConnectToFriendsAsync  # dwc_match.c
+0x0212f73c DWCi_SetupGameServer  # dwc_match.c
+0x0212f7c8 DWCi_ConnectToGameServerAsync  # dwc_match.c
+0x0212f8d0 DWCi_SendStateChanged  # dwc_match.c
+0x0212f950 DWCi_MatchProcess  # dwc_match.c
+0x021300c0 DWCi_GT2UnrecognizedMessageCallback  # dwc_match.c
+0x02130160 DWCi_GT2ConnectAttemptCallback  # dwc_match.c
+0x02130320 DWCi_GT2ConnectedCallback  # dwc_match.c
+0x021304e0 DWCi_MatchGPRecvBuddyMsgCallback  # dwc_match.c
+0x0213052c DWCi_StopResendingMatchCommand  # dwc_match.c
+0x0213054c DWCi_StopMatching  # dwc_match.c
+0x021305e0 DWCi_ClearQR2Key  # dwc_match.c
+0x02130608 DWCi_ProcessMatchSynPacket  # dwc_match.c
+0x02130754 DWCi_ProcessMatchClosing  # dwc_match.c
+0x02130880 DWCi_ProcessMatchSCClosing  # dwc_match.c
+0x0213089c DWCi_DeleteHostByProfileID  # dwc_match.c
+0x021308dc DWCi_DeleteHostByIndex  # dwc_match.c
+0x02130a60 DWCi_GetNumAllConnection  # dwc_match.c
+0x02130a78 DWCi_GetNumValidConnection  # dwc_match.c
+0x02130a90 DWCi_SetNumValidConnection  # dwc_match.c
+0x02130ad0 DWCi_GetAllAIDList  # dwc_match.c
+0x02130af8 DWCi_GetValidAIDList  # dwc_match.c
+0x02130b74 DWCi_GPSetServerStatus  # dwc_match.c
+0x02130c00 DWCi_ShutdownMatch  # dwc_match.c
+0x02130c48 DWCi_IsShutdownMatch  # dwc_match.c
+0x02130c5c DWCi_ResetMatchParam  # dwc_match.c
+0x02131018 DWCi_CloseMatching  # dwc_match.c
+0x02131078 DWCi_SBUpdateAsync  # dwc_match.c
+0x02131200 DWCi_NNStartupAsync  # dwc_match.c
+0x02131450 DWCi_DoNatNegotiationAsync  # dwc_match.c
+0x021314c4 DWCi_SendMatchCommand  # dwc_match.c
+0x02131614 DWCi_SendSBMsgCommand  # dwc_match.c
+0x021316b8 DWCi_SendGPBuddyMsgCommand  # dwc_match.c
+0x02131720 DWCi_GetGPBuddyAdditionalMsg  # dwc_match.c
+0x0213261c DWCi_HandleMatchCommandError  # dwc_match.c
+0x0213263c DWCi_SendResvCommand  # dwc_match.c
+0x02132790 DWCi_SendResvCommandToFriend  # dwc_match.c
+0x021329c0 DWCi_RetryReserving  # dwc_match.c
+0x02132a60 DWCi_CancelReservation  # dwc_match.c
+0x02132a9c DWCi_CancelPreConnectedServerProcess  # dwc_match.c
+0x02132c30 DWCi_CancelPreConnectedClientProcess  # dwc_match.c
+0x02132cc0 DWCi_ChangeToClient  # dwc_match.c
+0x02132d6c DWCi_PostProcessConnection  # dwc_match.c
+0x0213324c DWCi_AreAllBuddies  # dwc_match.c
+0x021332b4 DWCi_DoCancelMatching  # dwc_match.c
+0x021333fc DWCi_FinishCancelMatching  # dwc_match.c
+0x02133498 DWCi_InvalidateReservation  # dwc_match.c
+0x02133528 DWCi_RestartFromCancel  # dwc_match.c
+0x021335d8 DWCi_RestartFromTimeout  # dwc_match.c
+0x021335fc DWCi_ResumeMatching  # dwc_match.c
+0x02133684 DWCi_CloseCancelHostAsync  # dwc_match.c
+0x021336dc DWCi_CloseAllConnectionsByTimeout  # dwc_match.c
+0x02133704 DWCi_CloseShutdownClientSC  # dwc_match.c
+0x021337e4 DWCi_SendMatchSynPacket  # dwc_match.c
+0x0213388c DWCi_ProcessMatchSynTimeout  # dwc_match.c
+0x02133a6c DWCi_SendCancelMatchSynCommand  # dwc_match.c
+0x02133ac4 DWCi_ProcessCancelMatchSynCommand  # dwc_match.c
+0x02133c5c DWCi_ProcessCancelMatchSynTimeout  # dwc_match.c
+0x02133de4 DWCi_GetNewMatchKey  # dwc_match.c
+0x02133e10 DWCi_ClearGameMatchKeys  # dwc_match.c
+0x02133e44 DWCi_IsFriendByIdxList  # dwc_match.c
+0x02133e8c DWCi_CheckDWCServer  # dwc_match.c
+0x02133ee0 DWCi_GetPidListIndex  # dwc_match.c
+0x02133f80 DWCi_GetAIDFromProfileID  # dwc_match.c
+0x02133fc8 DWCi_GetAIDBitmask  # dwc_match.c
+0x02134010 DWCi_InitClWaitTimeout  # dwc_match.c
+0x02134038 DWCi_InitOptMinCompParam  # dwc_match.c
+0x02134078 DWCi_ProcessOptMinComp  # dwc_match.c
+0x02134394 DWCi_HandleSBError  # dwc_match.c
+0x021343fc DWCi_HandleQR2Error  # dwc_match.c
+0x0213449c DWCi_HandleNNError  # dwc_match.c
+0x021344dc DWCi_HandleNNResult  # dwc_match.c
+0x0213450c dwc_match_DWCi_HandleGT2Error  # dwc_match.c
+0x02134578 DWCi_SBCallback  # dwc_match.c
+0x021347fc DWCi_SBPrintServerData  # dwc_match.c
+0x02134800 DWCi_EvaluateServers  # dwc_match.c
+0x0213496c DWCi_RandomizeServers  # dwc_match.c
+0x02134a84 DWCi_QR2ServerKeyCallback  # dwc_match.c
+0x02134b64 DWCi_QR2PlayerKeyCallback  # dwc_match.c
+0x02134b68 DWCi_QR2TeamKeyCallback  # dwc_match.c
+0x02134b6c DWCi_QR2KeyListCallback  # dwc_match.c
+0x02134bd4 DWCi_QR2CountCallback  # dwc_match.c
+0x02134bd8 DWCi_QR2AddErrorCallback  # dwc_match.c
+0x02134be0 DWCi_QR2PublicAddrCallback  # dwc_match.c
+0x02134bf4 DWCi_QR2NatnegCallback  # dwc_match.c
+0x02134c8c DWCi_QR2ClientMsgCallback  # dwc_match.c
+0x02134d20 DWCi_NNProgressCallback  # dwc_match.c
+0x02134d24 DWCi_NNCompletedCallback  # dwc_match.c
+0x02134fe0 DWCi_ProcessNNFailure  # dwc_match.c
+0x02135030 DWCi_SetMatchCnt  # dwc_match.c
+0x0213503c DWCi_GetMatchCnt  # dwc_match.c
+0x02135048 DWCi_SetMatchStatus  # dwc_match.c
+0x021352d4 DWCs_EncodeHeader  # dwc_transport.c
+0x021352f0 DWCs_DecodeHeader  # dwc_transport.c
+0x02135320 DWCs_GetRequiredHeaderSize  # dwc_transport.c
+0x0213538c DWCi_InitTransport  # dwc_transport.c
+0x021353b4 DWCi_PingCallback  # dwc_transport.c
+0x021353e0 DWCi_TransportProcess  # dwc_transport.c
+0x021354f0 DWCi_ClearTransConnection  # dwc_transport.c
+0x02135538 DWCi_ShutdownTransport  # dwc_transport.c
+0x02135544 DWCs_GetTransConnection  # dwc_transport.c
+0x0213a7d0 Callback_NVRAM  # dwc_backup.c
+0x0213a7fc writeDisable  # dwc_backup.c
+0x0213a840 verify  # dwc_backup.c
+0x0213a870 writeNvram  # dwc_backup.c
+0x0213a8c0 readNvram  # dwc_backup.c
+0x0213a918 NVRAMm_ExecuteCommand  # dwc_backup.c
+0x0213ac98 DWC_BACKUPlCheckAddress  # dwc_backup.c
+0x0213acb8 DWC_BACKUPlCheckIp  # dwc_backup.c
+0x0213ad04 DWC_BACKUPlCheckSsid  # dwc_backup.c
+0x0213ad84 DWCi_BACKUPlWriteAll  # dwc_backup.c
+0x0213ae88 DWCi_BACKUPlInit  # dwc_backup.c
+0x0213aeb8 DWCi_BM_SetWiFiInfo  # dwc_backup.c
+0x0213afe8 DWCi_BM_GetApInfo  # dwc_backup.c
+0x0213b394 DWC_Auth_CheckPseudoWiFiID  # util_wifiidtool.c
+0x0213b3c4 DWC_Auth_GetId  # util_wifiidtool.c
+0x0213b6c8 DWCi_Util_WiFiId_scrambleUid  # util_wifiidtool.c

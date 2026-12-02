@@ -2505,7 +2505,7 @@ func_02061ddc: @ 0x02061ddc
 	cmp r0, r4
 	beq .L02061dfc
 .L02061e0a:
-	bl func_020605fc
+	bl SOCLi_CleanupCommandPacketQueue
 	adds r4, r0, #0
 	cmp r4, #0
 	blt .L02061e36
@@ -2606,8 +2606,8 @@ SOCL_GetResolver: @ 0x02061e98
 data_02061ec4: @ 0x02061ec4
 	.word 0x020d5a7c
 
-	thumb_func_start func_02061ec8
-func_02061ec8: @ 0x02061ec8
+	thumb_func_start SOCL_InetAtoH
+SOCL_InetAtoH: @ 0x02061ec8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -2620,7 +2620,7 @@ func_02061ec8: @ 0x02061ec8
 	str r1, [r0]
 	str r1, [r0, #4]
 	adds r0, r6, #0
-	bl func_020627dc
+	bl CPS_Resolve
 	adds r6, r0, #0
 	ldr r0, data_02061f00 @ =0x020d5a7c
 	str r5, [r0]
@@ -2636,8 +2636,8 @@ func_02061ec8: @ 0x02061ec8
 data_02061f00: @ 0x02061f00
 	.word 0x020d5a7c
 
-	thumb_func_start func_02061f04
-func_02061f04: @ 0x02061f04
+	thumb_func_start SOCL_Resolve
+SOCL_Resolve: @ 0x02061f04
 	push {r4, r5, lr}
 	sub sp, #0x64
 	adds r4, r0, #0
@@ -2677,7 +2677,7 @@ func_02061f04: @ 0x02061f04
 	add r0, sp, #0
 	bl CPS_SocRegister
 	adds r0, r4, #0
-	bl func_020627dc
+	bl CPS_Resolve
 	adds r4, r0, #0
 	bl CPS_SocUnRegister
 	adds r0, r5, #0
@@ -2699,8 +2699,8 @@ data_02061f78: @ 0x02061f78
 data_02061f7c: @ 0x02061f7c
 	.word 0x00000466
 
-	thumb_func_start func_02061f80
-func_02061f80: @ 0x02061f80
+	thumb_func_start SOCLi_GetReadBufferOccpiedSize
+SOCLi_GetReadBufferOccpiedSize: @ 0x02061f80
 	ldr r2, [r0, #0x64]
 	movs r3, #0
 	cmp r2, #0
@@ -2731,8 +2731,8 @@ func_02061f80: @ 0x02061f80
 data_02061fb0: @ 0x02061fb0
 	.word 0x00000104
 
-	thumb_func_start func_02061fb4
-func_02061fb4: @ 0x02061fb4
+	thumb_func_start SOCL_GetStatus
+SOCL_GetStatus: @ 0x02061fb4
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -2766,7 +2766,7 @@ func_02061fb4: @ 0x02061fb4
 	blx OS_DisableInterrupts
 	adds r6, r0, #0
 	adds r0, r5, #0
-	bl func_02061f80
+	bl SOCLi_GetReadBufferOccpiedSize
 	cmp r0, #0
 	ble .L02062000
 	movs r0, #1
@@ -2834,8 +2834,8 @@ func_02061fb4: @ 0x02061fb4
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02062074
-func_02062074: @ 0x02062074
+	thumb_func_start SOCLi_RoundUp4
+SOCLi_RoundUp4: @ 0x02062074
 	adds3 r0, r0, 3
 	movs r1, #3
 	bics r0, r1
@@ -3005,7 +3005,7 @@ SOC_Poll: @ 0x02062140
 	movs r0, #0xe0
 	orrs r4, r0
 	ldr r0, [r5]
-	bl func_02061fb4
+	bl SOCL_GetStatus
 	ands r4, r0
 	cmp r4, #0
 	beq .L02062188
@@ -3061,8 +3061,8 @@ SOC_U32to4U8: @ 0x020621d0
 	strb r0, [r1, #3]
 	bx lr
 
-	thumb_func_start SOC_InetNtoA
-SOC_InetNtoA: @ 0x020621e0
+	thumb_func_start SOC_InetNtoP
+SOC_InetNtoP: @ 0x020621e0
 	push {r4, lr}
 	sub sp, #0x18
 	adds r4, r2, #0
@@ -3109,12 +3109,12 @@ SOC_InetNtoA: @ 0x020621e0
 data_02062238: @ 0x02062238
 	.word data_020a0500
 
-	thumb_func_start SOC_GetHostByName
-SOC_GetHostByName: @ 0x0206223c
+	thumb_func_start SOC_InetAtoN
+SOC_InetAtoN: @ 0x0206223c
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r1, #0
-	bl func_02061ec8
+	bl SOCL_InetAtoH
 	cmp r0, #0
 	bne .L02062254
 	movs r0, #0
@@ -3152,8 +3152,8 @@ data_02062284: @ 0x02062284
 data_02062288: @ 0x02062288
 	.word 0x0000ff00
 
-	thumb_func_start func_0206228c
-func_0206228c: @ 0x0206228c
+	thumb_func_start SOC_InetNtoA
+SOC_InetNtoA: @ 0x0206228c
 	push {r0, r1, r2, r3}
 	push {lr}
 	sub sp, #4
@@ -3161,7 +3161,7 @@ func_0206228c: @ 0x0206228c
 	add r1, sp, #8
 	ldr r2, data_020622a8 @ =0x020d58bc
 	movs r3, #0x10
-	bl SOC_InetNtoA
+	bl SOC_InetNtoP
 	ldr r0, data_020622a8 @ =0x020d58bc
 	add sp, #4
 	pop {r3}
@@ -3289,7 +3289,7 @@ SOC_Startup: @ 0x020622b4
 	ldr r0, [r0, #0x30]
 	str r0, [r2, #0x34]
 	adds r0, r2, #0
-	bl func_02060418
+	bl SOCL_Startup
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -3303,16 +3303,16 @@ data_020623a0: @ 0x020623a0
 data_020623a4: @ 0x020623a4
 	.word 0x0000ff00
 data_020623a8: @ 0x020623a8
-	.word func_020623d8
+	.word AllocFunc_SOCL
 data_020623ac: @ 0x020623ac
-	.word func_020623b8
+	.word FreeFunc_SOCL
 data_020623b0: @ 0x020623b0
 	.word 0x020d58a0
 data_020623b4: @ 0x020623b4
 	.word 0x020d589c
 
-	thumb_func_start func_020623b8
-func_020623b8: @ 0x020623b8
+	thumb_func_start FreeFunc_SOCL
+FreeFunc_SOCL: @ 0x020623b8
 	push {lr}
 	sub sp, #4
 	adds r1, r0, #0
@@ -3331,8 +3331,8 @@ func_020623b8: @ 0x020623b8
 data_020623d4: @ 0x020623d4
 	.word 0x020d589c
 
-	thumb_func_start func_020623d8
-func_020623d8: @ 0x020623d8
+	thumb_func_start AllocFunc_SOCL
+AllocFunc_SOCL: @ 0x020623d8
 	push {r4, lr}
 	adds r4, r0, #4
 	movs r0, #0
@@ -3590,11 +3590,11 @@ data_0206259c: @ 0x0206259c
 data_020625a0: @ 0x020625a0
 	.word 0x00ff0000
 
-	thumb_func_start func_020625a4
-func_020625a4: @ 0x020625a4
+	thumb_func_start SOC_GetHostByName
+SOC_GetHostByName: @ 0x020625a4
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
-	bl func_02061f04
+	bl SOCL_Resolve
 	adds r4, r0, #0
 	cmp r4, #0
 	bne .L020625ba
@@ -3899,8 +3899,8 @@ data_020627d4: @ 0x020627d4
 data_020627d8: @ 0x020627d8
 	.word data_020a04b8
 
-	thumb_func_start func_020627dc
-func_020627dc: @ 0x020627dc
+	thumb_func_start CPS_Resolve
+CPS_Resolve: @ 0x020627dc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	str r0, [sp]
@@ -5580,8 +5580,8 @@ data_020634cc: @ 0x020634cc
 data_020634d0: @ 0x020634d0
 	.word 0x020d5a5c
 
-	thumb_func_start func_020634d4
-func_020634d4: @ 0x020634d4
+	thumb_func_start CPS_SocFlush
+CPS_SocFlush: @ 0x020634d4
 	push {r4, lr}
 	ldr r0, data_020634fc @ =0x020daf28
 	ldr r0, [r0, #4]

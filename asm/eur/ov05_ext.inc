@@ -9,25 +9,25 @@
 	.type OS_RestoreInterrupts, %function
 	.thumb_set SVC_WaitByLoop, 0x0200057d
 	.thumb_set DWCi_Acc_SetPlayerId, 0x0205fc45
-	.thumb_set DWCi_Acc_IsBuddy, 0x0205fc71
+	.thumb_set DWC_IsBuddyFriendData, 0x0205fc71
 	.thumb_set DWC_GetFriendDataType, 0x0205fc99
-	.thumb_set DWCi_Acc_SetBuddy, 0x0205fccd
+	.thumb_set DWCi_SetBuddyFriendData, 0x0205fccd
 	.thumb_set DWCi_Acc_LoginIdToUserName, 0x0205fde9
-	.thumb_set func_0205fea0, 0x0205fea1
-	.thumb_set func_0205ff14, 0x0205ff15
-	.thumb_set func_0205ff64, 0x0205ff65
-	.thumb_set func_0205ff78, 0x0205ff79
-	.thumb_set func_0205ff98, 0x0205ff99
-	.thumb_set func_02060048, 0x02060049
-	.thumb_set func_020600e4, 0x020600e5
-	.thumb_set func_020601ac, 0x020601ad
-	.thumb_set func_020601cc, 0x020601cd
+	.thumb_set DWCi_Acc_CreateTempLoginId, 0x0205fea1
+	.thumb_set DWCi_Acc_CheckConsoleUserId, 0x0205ff15
+	.thumb_set DWCi_Acc_IsValidLoginId, 0x0205ff65
+	.thumb_set DWCi_Acc_IsAuthentic, 0x0205ff79
+	.thumb_set DWCi_Acc_IsValidFriendData, 0x0205ff99
+	.thumb_set DWCi_Acc_SetLoginIdToUserData, 0x02060049
+	.thumb_set DWC_GetGsProfileId, 0x020600e5
+	.thumb_set DWC_SetGsProfileId, 0x020601ad
+	.thumb_set DWC_LoginIdToUserName, 0x020601cd
 	.thumb_set func_02061d04, 0x02061d05
 	.thumb_set SOCL_GetHostID, 0x02061e51
 	.thumb_set SOC_Poll, 0x02062141
 	.thumb_set SOC_U32to4U8, 0x020621d1
-	.thumb_set SOC_GetHostByName, 0x0206223d
-	.thumb_set func_0206228c, 0x0206228d
+	.thumb_set SOC_InetAtoN, 0x0206223d
+	.thumb_set SOC_InetNtoA, 0x0206228d
 	.thumb_set SOC_Cleanup, 0x020622ad
 	.thumb_set SOC_Startup, 0x020622b5
 	.thumb_set SOC_Fcntl, 0x020623f9
@@ -36,7 +36,7 @@
 	.thumb_set SOC_GetResolver, 0x02062499
 	.thumb_set SOC_GetHostID, 0x020624f5
 	.thumb_set SOC_GetSockName, 0x0206252d
-	.thumb_set func_020625a4, 0x020625a5
+	.thumb_set SOC_GetHostByName, 0x020625a5
 	.thumb_set SOC_Close, 0x02062631
 	.thumb_set SOC_Shutdown, 0x02062639
 	.thumb_set SOC_SendTo, 0x02062641
@@ -46,8 +46,8 @@
 	.thumb_set SOC_Connect, 0x02062745
 	.thumb_set SOC_Bind, 0x02062795
 	.thumb_set SOC_Socket, 0x020627b5
-	.thumb_set func_020627dc, 0x020627dd
-	.thumb_set func_020634d4, 0x020634d5
+	.thumb_set CPS_Resolve, 0x020627dd
+	.thumb_set CPS_SocFlush, 0x020634d5
 	.thumb_set CPS_SocGetLength, 0x02063501
 	.thumb_set CPS_SocWrite, 0x02063555
 	.thumb_set CPS_SocConsume, 0x02063861

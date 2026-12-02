@@ -19,14 +19,14 @@ get_sockaddrin: @ 0x02101380
 	orrs r1, r3
 	adds r5, r0, #0
 	strh r1, [r4, #2]
-	bl gsiGetHostByName
+	bl inet_addr
 	movs r1, #0
 	mvns r1, r1
 	str r0, [r4, #4]
 	cmp r0, r1
 	bne .Lov05_021013c4
 	adds r0, r5, #0
-	bl func_02060eb4
+	bl SOC_GetHostByName
 	cmp r0, #0
 	bne .Lov05_021013bc
 	movs r0, #0
@@ -53,7 +53,7 @@ AvailableCheck_SendQuery: @ 0x021013c8
 	ldr r1, ov05_data_021013f8 @ =0x02144170
 	ldr r2, [r2, #0x50]
 	movs r3, #0
-	bl gsiSendTo
+	bl sendto
 	bl current_time
 	ldr r1, ov05_data_021013f4 @ =0x02144160
 	str r0, [r1, #0x54]
@@ -105,7 +105,7 @@ GSIStartAvailableCheck: @ 0x021013fc
 	movs r0, #2
 	adds r1, r0, #0
 	movs r2, #0
-	bl gsiSocket
+	bl socket
 	ldr r2, ov05_data_02101484 @ =0x02144160
 	movs r1, #0
 	mvns r1, r1
@@ -146,8 +146,8 @@ ov05_data_02101494: @ 0x02101494
 ov05_data_02101498: @ 0x02101498
 	.word 0x02144175
 
-	thumb_func_start AvailableCheck_ParseReply
-AvailableCheck_ParseReply: @ 0x0210149c
+	thumb_func_start HandlePacket
+HandlePacket: @ 0x0210149c
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r2, #0
@@ -241,17 +241,17 @@ GSIAvailableCheckThink: @ 0x02101518
 	ldr r0, [r0, #4]
 	movs r2, #0x40
 	movs r3, #0
-	bl gsiRecvFrom
+	bl recvfrom
 	adds r1, r0, #0
 	add r0, sp, #0x18
 	add r2, sp, #0x10
 	add r3, sp, #8
-	bl AvailableCheck_ParseReply
+	bl HandlePacket
 	cmp r0, #0
 	bne .Lov05_02101594
 	ldr r0, ov05_data_021015d0 @ =0x02144160
 	ldr r0, [r0, #4]
-	bl gsiCloseSocket
+	bl closesocket
 	ldr r2, [sp, #8]
 	movs r1, #1
 	adds r0, r2, #0
@@ -290,7 +290,7 @@ GSIAvailableCheckThink: @ 0x02101518
 	cmp r0, #1
 	bne .Lov05_021015bc
 	ldr r0, [r2, #4]
-	bl gsiCloseSocket
+	bl closesocket
 	ldr r1, ov05_data_021015d0 @ =0x02144160
 	movs r0, #1
 	str r0, [r1]
@@ -1003,8 +1003,8 @@ mybsearch: @ 0x02101a74
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start ov05_func_02101ac4
-ov05_func_02101ac4: @ 0x02101ac4
+	thumb_func_start TableNew
+TableNew: @ 0x02101ac4
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r2, #0
@@ -1634,7 +1634,7 @@ SetReceiveBufferSize: @ 0x02101f38
 	ldr r1, ov05_data_02101f68 @ =0x0000ffff
 	ldr r2, ov05_data_02101f6c @ =0x00001002
 	add r3, sp, #0xc
-	bl gsiSetSockOpt
+	bl setsockopt
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -1665,7 +1665,7 @@ SetSendBufferSize: @ 0x02101f70
 	ldr r1, ov05_data_02101fa0 @ =0x0000ffff
 	ldr r2, ov05_data_02101fa4 @ =0x00001001
 	add r3, sp, #0xc
-	bl gsiSetSockOpt
+	bl setsockopt
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -1698,7 +1698,7 @@ GetReceiveBufferSize: @ 0x02101fa8
 	ldr r1, ov05_data_02101fd0 @ =0x0000ffff
 	ldr r2, ov05_data_02101fd4 @ =0x00001002
 	add r3, sp, #8
-	bl gsiGetSockOpt
+	bl getsockopt
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -1725,7 +1725,7 @@ GetSendBufferSize: @ 0x02101fd8
 	ldr r1, ov05_data_02102000 @ =0x0000ffff
 	ldr r2, ov05_data_02102004 @ =0x00001001
 	add r3, sp, #8
-	bl gsiGetSockOpt
+	bl getsockopt
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -1974,8 +1974,8 @@ IsPrivateIP: @ 0x02102144
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start gsiSocketResult
-gsiSocketResult: @ 0x021021a8
+	thumb_func_start CheckRcode
+CheckRcode: @ 0x021021a8
 	cmp r0, #0
 	bge .Lov05_021021b2
 	ldr r2, ov05_data_021021b4 @ =0x0214423c
@@ -1986,35 +1986,35 @@ gsiSocketResult: @ 0x021021a8
 ov05_data_021021b4: @ 0x021021b4
 	.word 0x0214423c
 
-	thumb_func_start gsiSocket
-gsiSocket: @ 0x021021b8
+	thumb_func_start socket
+socket: @ 0x021021b8
 	push {r3, lr}
 	bl SOC_Socket
 	movs r1, #0
 	mvns r1, r1
-	bl gsiSocketResult
+	bl CheckRcode
 	pop {r3, pc}
 
-	thumb_func_start gsiCloseSocket
-gsiCloseSocket: @ 0x021021c8
+	thumb_func_start closesocket
+closesocket: @ 0x021021c8
 	push {r3, lr}
 	bl SOC_Close
 	movs r1, #0
 	mvns r1, r1
-	bl gsiSocketResult
+	bl CheckRcode
 	pop {r3, pc}
 
-	thumb_func_start gsiShutdown
-gsiShutdown: @ 0x021021d8
+	thumb_func_start shutdown
+shutdown: @ 0x021021d8
 	push {r3, lr}
 	bl SOC_Shutdown
 	movs r1, #0
 	mvns r1, r1
-	bl gsiSocketResult
+	bl CheckRcode
 	pop {r3, pc}
 
-	thumb_func_start gsiBind
-gsiBind: @ 0x021021e8
+	thumb_func_start bind
+bind: @ 0x021021e8
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	ldrh r3, [r1, #2]
@@ -2039,13 +2039,13 @@ gsiBind: @ 0x021021e8
 	bl SOC_Bind
 	movs r1, #0
 	mvns r1, r1
-	bl gsiSocketResult
+	bl CheckRcode
 	add sp, #8
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start gsiConnect
-gsiConnect: @ 0x02102220
+	thumb_func_start connect
+connect: @ 0x02102220
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	add r5, sp, #0
@@ -2063,22 +2063,22 @@ gsiConnect: @ 0x02102220
 	bl SOC_Connect
 	movs r1, #0
 	mvns r1, r1
-	bl gsiSocketResult
+	bl CheckRcode
 	add sp, #8
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start gsiListen
-gsiListen: @ 0x0210224c
+	thumb_func_start listen
+listen: @ 0x0210224c
 	push {r3, lr}
 	bl SOC_Listen
 	movs r1, #0
 	mvns r1, r1
-	bl gsiSocketResult
+	bl CheckRcode
 	pop {r3, pc}
 
-	thumb_func_start gsiAccept
-gsiAccept: @ 0x0210225c
+	thumb_func_start accept
+accept: @ 0x0210225c
 	push {r3, r4, r5, lr}
 	adds r4, r2, #0
 	ldr r2, [r4]
@@ -2089,20 +2089,20 @@ gsiAccept: @ 0x0210225c
 	str r1, [r4]
 	movs r1, #0
 	mvns r1, r1
-	bl gsiSocketResult
+	bl CheckRcode
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start gsiRecv
-gsiRecv: @ 0x02102278
+	thumb_func_start recv
+recv: @ 0x02102278
 	push {r3, lr}
 	bl SOC_Recv
 	movs r1, #0
 	mvns r1, r1
-	bl gsiSocketResult
+	bl CheckRcode
 	pop {r3, pc}
 
-	thumb_func_start gsiRecvFrom
-gsiRecvFrom: @ 0x02102288
+	thumb_func_start recvfrom
+recvfrom: @ 0x02102288
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	ldr r4, [sp, #0x1c]
@@ -2115,22 +2115,22 @@ gsiRecvFrom: @ 0x02102288
 	str r1, [r4]
 	movs r1, #0
 	mvns r1, r1
-	bl gsiSocketResult
+	bl CheckRcode
 	add sp, #4
 	pop {r3, r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start gsiSend
-gsiSend: @ 0x021022ac
+	thumb_func_start send
+send: @ 0x021022ac
 	push {r3, lr}
 	bl SOC_Send
 	movs r1, #0
 	mvns r1, r1
-	bl gsiSocketResult
+	bl CheckRcode
 	pop {r3, pc}
 
-	thumb_func_start gsiSendTo
-gsiSendTo: @ 0x021022bc
+	thumb_func_start sendto
+sendto: @ 0x021022bc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	ldr r5, [sp, #0x20]
@@ -2153,12 +2153,12 @@ gsiSendTo: @ 0x021022bc
 	bl SOC_SendTo
 	movs r1, #0
 	mvns r1, r1
-	bl gsiSocketResult
+	bl CheckRcode
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start gsiGetSockOpt
-gsiGetSockOpt: @ 0x021022f0
+	thumb_func_start getsockopt
+getsockopt: @ 0x021022f0
 	push {r3, lr}
 	ldr r2, [sp, #8]
 	adds r0, r3, #0
@@ -2167,20 +2167,20 @@ gsiGetSockOpt: @ 0x021022f0
 	blx MI_CpuFill8
 	movs r0, #0
 	subs r1, r0, #1
-	bl gsiSocketResult
+	bl CheckRcode
 	pop {r3, pc}
 
-	thumb_func_start gsiSetSockOpt
-gsiSetSockOpt: @ 0x02102308
+	thumb_func_start setsockopt
+setsockopt: @ 0x02102308
 	ldr r3, ov05_data_02102310 @ =0x021021a9
 	movs r0, #0
 	subs r1, r0, #1
 	bx r3
 ov05_data_02102310: @ 0x02102310
-	.word gsiSocketResult
+	.word CheckRcode
 
-	thumb_func_start gsiGetSockName
-gsiGetSockName: @ 0x02102314
+	thumb_func_start getsockname
+getsockname: @ 0x02102314
 	push {r3, r4, r5, lr}
 	adds r4, r2, #0
 	ldr r2, [r4]
@@ -2191,14 +2191,14 @@ gsiGetSockName: @ 0x02102314
 	str r1, [r4]
 	movs r1, #0
 	mvns r1, r1
-	bl gsiSocketResult
+	bl CheckRcode
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start gsiGetHostByName
-gsiGetHostByName: @ 0x02102330
+	thumb_func_start inet_addr
+inet_addr: @ 0x02102330
 	push {r3, lr}
 	add r1, sp, #0
-	bl SOC_GetHostByName
+	bl SOC_InetAtoN
 	cmp r0, #0
 	bne .Lov05_02102342
 	movs r0, #0
@@ -2255,8 +2255,8 @@ ov05_data_02102394: @ 0x02102394
 ov05_data_02102398: @ 0x02102398
 	.word 0x01ff6210
 
-	thumb_func_start ov05_func_0210239c
-ov05_func_0210239c: @ 0x0210239c
+	thumb_func_start nextlongrand
+nextlongrand: @ 0x0210239c
 	lsls r1, r0, #0x10
 	lsrs r2, r1, #0x10
 	ldr r1, ov05_data_021023cc @ =0x000041a7
@@ -2288,12 +2288,12 @@ ov05_data_021023cc: @ 0x021023cc
 ov05_data_021023d0: @ 0x021023d0
 	.word 0x7fffffff
 
-	thumb_func_start Util_RandNext
-Util_RandNext: @ 0x021023d4
+	thumb_func_start longrand
+longrand: @ 0x021023d4
 	push {r3, lr}
 	ldr r0, ov05_data_021023e4 @ =0x0213f0fc
 	ldr r0, [r0]
-	bl ov05_func_0210239c
+	bl nextlongrand
 	ldr r1, ov05_data_021023e4 @ =0x0213f0fc
 	str r0, [r1]
 	pop {r3, pc}
@@ -2325,7 +2325,7 @@ Util_RandInt: @ 0x02102404
 	adds r5, r0, #0
 	subs r4, r1, r5
 	beq .Lov05_02102418
-	bl Util_RandNext
+	bl longrand
 	adds r1, r4, #0
 	blx _s32_div_f
 	adds r0, r1, r5
@@ -2333,8 +2333,8 @@ Util_RandInt: @ 0x02102404
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0210241c
-ov05_func_0210241c: @ 0x0210241c
+	thumb_func_start TripToQuart
+TripToQuart: @ 0x0210241c
 	push {r3, r4, r5}
 	sub sp, #4
 	movs r4, #0
@@ -2423,7 +2423,7 @@ B64Encode: @ 0x0210247c
 .Lov05_021024ac:
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl ov05_func_0210241c
+	bl TripToQuart
 	ldr r0, [sp]
 	adds3 r5, r5, 4
 	subs3 r0, r0, 3
@@ -2888,8 +2888,8 @@ gpSetInfos: @ 0x021027a8
 ov05_data_021027e0: @ 0x021027e0
 	.word ov05_data_0213f188
 
-	thumb_func_start gpSendBuddyRequest
-gpSendBuddyRequest: @ 0x021027e4
+	thumb_func_start gpSendBuddyRequestA
+gpSendBuddyRequestA: @ 0x021027e4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1fc
@@ -3401,8 +3401,8 @@ gpDeleteBuddy: @ 0x02102b54
 ov05_data_02102b90: @ 0x02102b90
 	.word ov05_data_0213f188
 
-	thumb_func_start gpSetStatus
-gpSetStatus: @ 0x02102b94
+	thumb_func_start gpSetStatusA
+gpSetStatusA: @ 0x02102b94
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1fc
 	sub sp, #8
@@ -3625,8 +3625,8 @@ ov05_data_02102d50: @ 0x02102d50
 ov05_data_02102d54: @ 0x02102d54
 	.word ov05_data_0213f1fc
 
-	thumb_func_start gpSendBuddyMessage
-gpSendBuddyMessage: @ 0x02102d58
+	thumb_func_start gpSendBuddyMessageA
+gpSendBuddyMessageA: @ 0x02102d58
 	push {r3, r4, r5, lr}
 	adds r3, r2, #0
 	cmp r0, #0
@@ -3804,8 +3804,8 @@ gpiDestroy: @ 0x02102e88
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02102ebc
-ov05_func_02102ebc: @ 0x02102ebc
+	thumb_func_start gpiResetProfile
+gpiResetProfile: @ 0x02102ebc
 	movs r0, #0
 	str r0, [r1, #8]
 	str r0, [r1, #0x10]
@@ -3971,7 +3971,7 @@ ov05_data_02103000: @ 0x02103000
 ov05_data_02103004: @ 0x02103004
 	.word 0x00000424
 ov05_data_02103008: @ 0x02103008
-	.word ov05_func_02102ebc
+	.word gpiResetProfile
 ov05_data_0210300c: @ 0x0210300c
 	.word 0x0000041c
 
@@ -4159,7 +4159,7 @@ gpiProcessConnectionManager: @ 0x02103010
 	adds r0, r5, #0
 	adds r1, r6, #0
 	movs r2, #1
-	bl gpiProcessError
+	bl gpiCheckForError
 	cmp r0, #0
 	beq .Lov05_02103194
 	add sp, #0x14
@@ -5552,7 +5552,7 @@ gpiSendBuddyMessage: @ 0x02103ca0
 	adds r4, r1, #0
 	adds r7, r2, #0
 	str r3, [sp]
-	bl gpiGetPeerByProfile
+	bl gpiGetConnectedPeer
 	adds r6, r0, #0
 	bne .Lov05_02103d18
 	adds r0, r5, #0
@@ -6031,7 +6031,7 @@ gpiSendData: @ 0x0210404c
 	ldr r5, [sp, #0x18]
 	ldr r4, [sp, #0x1c]
 	ldr r6, [sp, #0x20]
-	bl gsiSend
+	bl send
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -6348,7 +6348,7 @@ gpiRecvToBuffer: @ 0x02104224
 	adds r1, r6, r4
 	subs r2, r2, r4
 	movs r3, #0
-	bl gsiRecv
+	bl recv
 	adds r5, r0, #0
 	movs r0, #0
 	mvns r0, r0
@@ -7160,7 +7160,7 @@ gpiStartConnect: @ 0x02104898
 	movs r0, #2
 	movs r1, #1
 	movs r2, #0
-	bl gsiSocket
+	bl socket
 	movs r1, #0x81
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -7208,7 +7208,7 @@ gpiStartConnect: @ 0x02104898
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	movs r2, #8
-	bl gsiBind
+	bl bind
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -7229,7 +7229,7 @@ gpiStartConnect: @ 0x02104898
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	movs r1, #5
-	bl gsiListen
+	bl listen
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -7253,7 +7253,7 @@ gpiStartConnect: @ 0x02104898
 	ldr r0, [r4, r0]
 	add r1, sp, #4
 	add r2, sp, #0
-	bl gsiGetSockName
+	bl getsockname
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -7289,7 +7289,7 @@ gpiStartConnect: @ 0x02104898
 	movs r0, #2
 	movs r1, #1
 	movs r2, #0
-	bl gsiSocket
+	bl socket
 	movs r1, #0x75
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -7327,7 +7327,7 @@ gpiStartConnect: @ 0x02104898
 	pop {r3, r4, r5, r6, pc}
 .Lov05_02104a18:
 	ldr r0, ov05_data_02104adc @ =0x0213f950
-	bl func_02060eb4
+	bl SOC_GetHostByName
 	cmp r0, #0
 	bne .Lov05_02104a3c
 	ldr r2, ov05_data_02104ae0 @ =0x0213fab0
@@ -7369,7 +7369,7 @@ gpiStartConnect: @ 0x02104898
 	ldr r0, [r4, r0]
 	add r1, sp, #4
 	movs r2, #8
-	bl gsiConnect
+	bl connect
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -8250,7 +8250,7 @@ gpiProcessConnect: @ 0x0210519c
 	adds r1, r6, #0
 	movs r2, #0
 	ldr r4, [r5]
-	bl gpiProcessError
+	bl gpiCheckForError
 	cmp r0, #0
 	beq .Lov05_02105246
 	ldr r1, ov05_data_02105500 @ =0x00000418

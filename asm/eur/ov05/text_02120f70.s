@@ -5178,7 +5178,7 @@ ov05_func_021236e0: @ 0x021236e0
 	pop {r4, r5, r6, r7, pc}
 .Lov05_0212379a:
 	add r0, sp, #0x14
-	bl ov05_func_0213e018
+	bl DWC_BACKUPlCheckAddress
 	cmp r0, #0
 	beq .Lov05_021237aa
 	movs r0, #1
@@ -6892,12 +6892,12 @@ ov05_func_02124488: @ 0x02124488
 	bne .Lov05_021244c2
 	adds r0, r4, #0
 	adds r0, #0xc8
-	bl ov05_func_0213e018
+	bl DWC_BACKUPlCheckAddress
 	cmp r0, #0
 	bne .Lov05_021244c2
 	adds r0, r4, #0
 	adds r0, #0xcc
-	bl ov05_func_0213e018
+	bl DWC_BACKUPlCheckAddress
 	cmp r0, #0
 	bne .Lov05_021244c2
 	movs r0, #0
@@ -6910,7 +6910,7 @@ ov05_func_02124488: @ 0x02124488
 	bne .Lov05_02124500
 	adds r0, r4, #0
 	adds r0, #0xc0
-	bl ov05_func_0213e018
+	bl DWC_BACKUPlCheckAddress
 	cmp r0, #0
 	bne .Lov05_021244dc
 	movs r0, #0
@@ -6918,7 +6918,7 @@ ov05_func_02124488: @ 0x02124488
 .Lov05_021244dc:
 	adds r0, r4, #0
 	adds r0, #0xc4
-	bl ov05_func_0213e018
+	bl DWC_BACKUPlCheckAddress
 	cmp r0, #0
 	bne .Lov05_021244ec
 	movs r0, #0
@@ -6928,7 +6928,7 @@ ov05_func_02124488: @ 0x02124488
 	adds r0, #0xc0
 	adds r4, #0xf0
 	adds r1, r4, #0
-	bl ov05_func_0213e038
+	bl DWC_BACKUPlCheckIp
 	cmp r0, #0
 	bne .Lov05_02124500
 	movs r0, #0

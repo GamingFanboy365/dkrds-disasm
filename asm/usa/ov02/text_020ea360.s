@@ -5614,16 +5614,16 @@ ov02_func_020ececc: @ 0x020ececc
 	ldr r1, ov02_data_020ecf64 @ =0x020d1a90
 	ldr r0, ov02_data_020ecf68 @ =0x020d1a50
 	adds r1, r1, r7
-	bl func_0205e9f4
+	bl DWC_GetGsProfileId
 	adds r6, r0, #0
 	ldr r0, ov02_data_020ecf68 @ =0x020d1a50
 	adds r1, r5, #4
-	bl func_0205e9f4
+	bl DWC_GetGsProfileId
 	str r0, [sp]
 	ldr r0, ov02_data_020ecf64 @ =0x020d1a90
 	adds r1, r5, #4
 	adds r0, r0, r7
-	bl func_0205eaec
+	bl DWC_IsEqualFriendData
 	cmp r0, #0
 	bne .Lov02_020ecf1c
 	cmp r6, #0

@@ -6347,8 +6347,8 @@ DWC_Init: @ 0x0205fb94
 data_0205fbd4: @ 0x0205fbd4
 	.word data_02000b88
 
-	thumb_func_start DWCi_Acc_SetBitsU32
-DWCi_Acc_SetBitsU32: @ 0x0205fbd8
+	thumb_func_start DWCi_Acc_SetMaskBits
+DWCi_Acc_SetMaskBits: @ 0x0205fbd8
 	push {r3, r4}
 	mvns r4, r3
 	tst r4, r1
@@ -6413,7 +6413,7 @@ DWCi_Acc_SetUserId: @ 0x0205fc2c
 	adds r1, r2, #0
 	movs r2, #0
 	adds r5, r0, #0
-	bl DWCi_Acc_SetBitsU32
+	bl DWCi_Acc_SetMaskBits
 	str r4, [r5, #4]
 	pop {r3, r4, r5, pc}
 data_0205fc40: @ 0x0205fc40
@@ -6455,8 +6455,8 @@ DWCi_Acc_GetFlag_DataType: @ 0x0205fc64
 	ands r0, r1
 	pop {r3, pc}
 
-	thumb_func_start DWCi_Acc_IsBuddy
-DWCi_Acc_IsBuddy: @ 0x0205fc70
+	thumb_func_start DWC_IsBuddyFriendData
+DWC_IsBuddyFriendData: @ 0x0205fc70
 	push {r4, lr}
 	adds r4, r0, #0
 	bl DWCi_Acc_GetFlag_DataType
@@ -6490,7 +6490,7 @@ DWCi_Acc_SetFlags: @ 0x0205fca0
 	push {r3, lr}
 	ldr r3, data_0205fcac @ =0x001fffff
 	movs r2, #0xb
-	bl DWCi_Acc_SetBitsU32
+	bl DWCi_Acc_SetMaskBits
 	pop {r3, pc}
 data_0205fcac: @ 0x0205fcac
 	.word 0x001fffff
@@ -6510,8 +6510,8 @@ DWCi_Acc_SetFlag_DataType: @ 0x0205fcb0
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start DWCi_Acc_SetBuddy
-DWCi_Acc_SetBuddy: @ 0x0205fccc
+	thumb_func_start DWCi_SetBuddyFriendData
+DWCi_SetBuddyFriendData: @ 0x0205fccc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl DWCi_Acc_GetFlag_DataType
@@ -6527,8 +6527,8 @@ DWCi_Acc_SetBuddy: @ 0x0205fccc
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205fcec
-func_0205fcec: @ 0x0205fcec
+	thumb_func_start DWC_Acc_CreateFriendKey
+DWC_Acc_CreateFriendKey: @ 0x0205fcec
 	push {r4, lr}
 	sub sp, #0x108
 	adds r4, r0, #0
@@ -6536,11 +6536,11 @@ func_0205fcec: @ 0x0205fcec
 	add r0, sp, #8
 	movs r1, #7
 	str r4, [sp]
-	bl func_020819b8
+	bl MATHi_CRC8InitTable
 	add r0, sp, #8
 	add r1, sp, #0
 	movs r2, #8
-	bl func_02081ac0
+	bl MATH_CalcCRC8
 	movs r1, #0x7f
 	ands r1, r0
 	movs r0, #0
@@ -6552,8 +6552,8 @@ func_0205fcec: @ 0x0205fcec
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205fd1c
-func_0205fd1c: @ 0x0205fd1c
+	thumb_func_start DWC_CheckFriendKey
+DWC_CheckFriendKey: @ 0x0205fd1c
 	adds r3, r0, #0
 	adds r0, r1, #0
 	adds r1, r2, #0
@@ -6561,10 +6561,10 @@ func_0205fd1c: @ 0x0205fd1c
 	ldr r3, data_0205fd28 @ =0x0205fd2d
 	bx r3
 data_0205fd28: @ 0x0205fd28
-	.word func_0205fd2c
+	.word DWC_Acc_CheckFriendKey
 
-	thumb_func_start func_0205fd2c
-func_0205fd2c: @ 0x0205fd2c
+	thumb_func_start DWC_Acc_CheckFriendKey
+DWC_Acc_CheckFriendKey: @ 0x0205fd2c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x108
 	adds r4, r1, #0
@@ -6590,11 +6590,11 @@ func_0205fd2c: @ 0x0205fd2c
 	add r0, sp, #8
 	movs r1, #7
 	str r6, [sp, #4]
-	bl func_020819b8
+	bl MATHi_CRC8InitTable
 	add r0, sp, #8
 	add r1, sp, #0
 	movs r2, #8
-	bl func_02081ac0
+	bl MATH_CalcCRC8
 	adds r2, r0, #0
 	movs r1, #0x7f
 	ands r2, r1
@@ -6614,11 +6614,11 @@ func_0205fd2c: @ 0x0205fd2c
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205fd8c
-func_0205fd8c: @ 0x0205fd8c
+	thumb_func_start DWC_Acc_FriendKeyToGsProfileId
+DWC_Acc_FriendKeyToGsProfileId: @ 0x0205fd8c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0205fd2c
+	bl DWC_Acc_CheckFriendKey
 	cmp r0, #0
 	beq .L0205fda0
 	movs r0, #0
@@ -6713,8 +6713,8 @@ DWCi_Acc_LoginIdToUserName: @ 0x0205fde8
 data_0205fe44: @ 0x0205fe44
 	.word data_020a04a4
 
-	thumb_func_start func_0205fe48
-func_0205fe48: @ 0x0205fe48
+	thumb_func_start DWCi_Acc_CreateUserData
+DWCi_Acc_CreateUserData: @ 0x0205fe48
 	push {r3, r4, r5, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1fc
@@ -6730,18 +6730,18 @@ func_0205fe48: @ 0x0205fe48
 	str r0, [r5, #0x1c]
 	adds r0, r5, #4
 	str r4, [r5, #0x24]
-	bl func_0205fea0
+	bl DWCi_Acc_CreateTempLoginId
 	adds r0, r5, #0
 	adds r0, #0x10
 	movs r1, #0
 	bl DWCi_Acc_SetFlag_DataType
 	ldr r1, data_0205fe9c @ =0xedb88320
 	add r0, sp, #0
-	bl func_02081a68
+	bl MATHi_CRC32InitTableRev
 	add r0, sp, #0
 	adds r1, r5, #0
 	movs r2, #0x3c
-	bl func_02081b00
+	bl MATH_CalcCRC32
 	str r0, [r5, #0x3c]
 	ldr r1, [r5, #0x20]
 	movs r0, #1
@@ -6755,8 +6755,8 @@ func_0205fe48: @ 0x0205fe48
 data_0205fe9c: @ 0x0205fe9c
 	.word 0xedb88320
 
-	thumb_func_start func_0205fea0
-func_0205fea0: @ 0x0205fea0
+	thumb_func_start DWCi_Acc_CreateTempLoginId
+DWCi_Acc_CreateTempLoginId: @ 0x0205fea0
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x34
 	adds r5, r0, #0
@@ -6812,8 +6812,8 @@ data_0205ff0c: @ 0x0205ff0c
 data_0205ff10: @ 0x0205ff10
 	.word 0x00000000
 
-	thumb_func_start func_0205ff14
-func_0205ff14: @ 0x0205ff14
+	thumb_func_start DWCi_Acc_CheckConsoleUserId
+DWCi_Acc_CheckConsoleUserId: @ 0x0205ff14
 	push {r3, r4, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -6855,8 +6855,8 @@ func_0205ff14: @ 0x0205ff14
 	pop {r3, r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205ff64
-func_0205ff64: @ 0x0205ff64
+	thumb_func_start DWCi_Acc_IsValidLoginId
+DWCi_Acc_IsValidLoginId: @ 0x0205ff64
 	push {r3, lr}
 	bl DWCi_Acc_GetFlag_DataType
 	cmp r0, #1
@@ -6868,17 +6868,17 @@ func_0205ff64: @ 0x0205ff64
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205ff78
-func_0205ff78: @ 0x0205ff78
+	thumb_func_start DWCi_Acc_IsAuthentic
+DWCi_Acc_IsAuthentic: @ 0x0205ff78
 	ldr r3, data_0205ff80 @ =0x0205ff65
 	adds r0, #0x10
 	bx r3
 	.byte 0xc0, 0x46
 data_0205ff80: @ 0x0205ff80
-	.word func_0205ff64
+	.word DWCi_Acc_IsValidLoginId
 
-	thumb_func_start func_0205ff84
-func_0205ff84: @ 0x0205ff84
+	thumb_func_start DWC_IsValidFriendData
+DWC_IsValidFriendData: @ 0x0205ff84
 	push {r3, lr}
 	bl DWCi_Acc_GetFlag_DataType
 	cmp r0, #0
@@ -6890,22 +6890,22 @@ func_0205ff84: @ 0x0205ff84
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205ff98
-func_0205ff98: @ 0x0205ff98
+	thumb_func_start DWCi_Acc_IsValidFriendData
+DWCi_Acc_IsValidFriendData: @ 0x0205ff98
 	ldr r3, data_0205ff9c @ =0x0205ff85
 	bx r3
 data_0205ff9c: @ 0x0205ff9c
-	.word func_0205ff84
+	.word DWC_IsValidFriendData
 
-	thumb_func_start func_0205ffa0
-func_0205ffa0: @ 0x0205ffa0
+	thumb_func_start DWC_CreateUserData
+DWC_CreateUserData: @ 0x0205ffa0
 	ldr r3, data_0205ffa4 @ =0x0205fe49
 	bx r3
 data_0205ffa4: @ 0x0205ffa4
-	.word func_0205fe48
+	.word DWCi_Acc_CreateUserData
 
-	thumb_func_start func_0205ffa8
-func_0205ffa8: @ 0x0205ffa8
+	thumb_func_start DWC_CheckUserData
+DWC_CheckUserData: @ 0x0205ffa8
 	push {r4, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1fc
@@ -6913,11 +6913,11 @@ func_0205ffa8: @ 0x0205ffa8
 	ldr r1, data_0205ffe0 @ =0xedb88320
 	adds r4, r0, #0
 	add r0, sp, #0
-	bl func_02081a68
+	bl MATHi_CRC32InitTableRev
 	add r0, sp, #0
 	adds r1, r4, #0
 	movs r2, #0x3c
-	bl func_02081b00
+	bl MATH_CalcCRC32
 	ldr r1, [r4, #0x3c]
 	cmp r0, r1
 	bne .L0205ffd4
@@ -6936,12 +6936,12 @@ func_0205ffa8: @ 0x0205ffa8
 data_0205ffe0: @ 0x0205ffe0
 	.word 0xedb88320
 
-	thumb_func_start func_0205ffe4
-func_0205ffe4: @ 0x0205ffe4
+	thumb_func_start DWC_CheckHasProfile
+DWC_CheckHasProfile: @ 0x0205ffe4
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x10
-	bl func_0205ff64
+	bl DWCi_Acc_IsValidLoginId
 	cmp r0, #0
 	beq .L0205fffc
 	ldr r0, [r4, #0x1c]
@@ -6953,8 +6953,8 @@ func_0205ffe4: @ 0x0205ffe4
 	movs r0, #0
 	pop {r4, pc}
 
-	thumb_func_start func_02060000
-func_02060000: @ 0x02060000
+	thumb_func_start DWC_CheckValidConsole
+DWC_CheckValidConsole: @ 0x02060000
 	push {r3, r4, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -6992,8 +6992,8 @@ func_02060000: @ 0x02060000
 	add sp, #0x14
 	pop {r3, r4, pc}
 
-	thumb_func_start func_02060048
-func_02060048: @ 0x02060048
+	thumb_func_start DWCi_Acc_SetLoginIdToUserData
+DWCi_Acc_SetLoginIdToUserData: @ 0x02060048
 	push {r3, r4, r5, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1fc
@@ -7009,11 +7009,11 @@ func_02060048: @ 0x02060048
 	str r0, [r3]
 	add r0, sp, #0
 	str r2, [r4, #0x1c]
-	bl func_02081a68
+	bl MATHi_CRC32InitTableRev
 	add r0, sp, #0
 	adds r1, r4, #0
 	movs r2, #0x3c
-	bl func_02081b00
+	bl MATH_CalcCRC32
 	str r0, [r4, #0x3c]
 	ldr r1, [r4, #0x20]
 	movs r0, #1
@@ -7047,11 +7047,11 @@ func_02060094: @ 0x02060094
 	str r1, [r4, #0x20]
 	ldr r1, data_020600c4 @ =0xedb88320
 	add r0, sp, #0
-	bl func_02081a68
+	bl MATHi_CRC32InitTableRev
 	add r0, sp, #0
 	adds r1, r4, #0
 	movs r2, #0x3c
-	bl func_02081b00
+	bl MATH_CalcCRC32
 	str r0, [r4, #0x3c]
 	add sp, #0x1fc
 	add sp, #0x1fc
@@ -7061,8 +7061,8 @@ func_02060094: @ 0x02060094
 data_020600c4: @ 0x020600c4
 	.word 0xedb88320
 
-	thumb_func_start func_020600c8
-func_020600c8: @ 0x020600c8
+	thumb_func_start DWC_GetFriendKey
+DWC_GetFriendKey: @ 0x020600c8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl DWCi_Acc_GetFlag_DataType
@@ -7077,8 +7077,8 @@ func_020600c8: @ 0x020600c8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020600e4
-func_020600e4: @ 0x020600e4
+	thumb_func_start DWC_GetGsProfileId
+DWC_GetGsProfileId: @ 0x020600e4
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	adds r5, r0, #0
@@ -7097,13 +7097,13 @@ func_020600e4: @ 0x020600e4
 	ldr r2, [r5, #0x24]
 	adds r6, r0, #0
 	adds r4, r1, #0
-	bl func_0205fd2c
+	bl DWC_Acc_CheckFriendKey
 	cmp r0, #0
 	beq .L0206011e
 	ldr r2, [r5, #0x24]
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl func_0205fd8c
+	bl DWC_Acc_FriendKeyToGsProfileId
 	pop {r4, r5, r6, pc}
 .L0206011e:
 	movs r0, #0
@@ -7120,8 +7120,8 @@ func_020600e4: @ 0x020600e4
 	movs r0, #0
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_02060134
-func_02060134: @ 0x02060134
+	thumb_func_start DWC_CreateFriendKey
+DWC_CreateFriendKey: @ 0x02060134
 	push {r3, lr}
 	adds r3, r0, #0
 	ldr r0, [r3, #0x1c]
@@ -7130,15 +7130,15 @@ func_02060134: @ 0x02060134
 	cmp r0, #0
 	beq .L0206014a
 	ldr r1, [r3, #0x24]
-	bl func_0205fcec
+	bl DWC_Acc_CreateFriendKey
 	adds r2, r0, #0
 .L0206014a:
 	adds r0, r2, #0
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02060150
-func_02060150: @ 0x02060150
+	thumb_func_start DWC_CreateFriendKeyToken
+DWC_CreateFriendKeyToken: @ 0x02060150
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	adds r6, r2, #0
@@ -7155,8 +7155,8 @@ func_02060150: @ 0x02060150
 	bl DWCi_Acc_SetFlag_DataType
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_02060174
-func_02060174: @ 0x02060174
+	thumb_func_start DWC_CreateExchangeToken
+DWC_CreateExchangeToken: @ 0x02060174
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r0, #0
@@ -7165,7 +7165,7 @@ func_02060174: @ 0x02060174
 	movs r2, #0xc
 	blx MI_CpuFill8
 	adds r0, r5, #0
-	bl func_0205ff78
+	bl DWCi_Acc_IsAuthentic
 	cmp r0, #0
 	beq .L020601a0
 	ldr r1, [r5, #0x1c]
@@ -7183,8 +7183,8 @@ func_02060174: @ 0x02060174
 	str r0, [r4]
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_020601ac
-func_020601ac: @ 0x020601ac
+	thumb_func_start DWC_SetGsProfileId
+DWC_SetGsProfileId: @ 0x020601ac
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r0, #0
@@ -7199,8 +7199,8 @@ func_020601ac: @ 0x020601ac
 	bl DWCi_Acc_SetFlag_DataType
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_020601cc
-func_020601cc: @ 0x020601cc
+	thumb_func_start DWC_LoginIdToUserName
+DWC_LoginIdToUserName: @ 0x020601cc
 	adds r3, r0, #0
 	adds r0, r1, #0
 	ldr r1, [r3, #0x24]
@@ -7210,8 +7210,8 @@ func_020601cc: @ 0x020601cc
 data_020601d8: @ 0x020601d8
 	.word DWCi_Acc_LoginIdToUserName
 
-	thumb_func_start func_020601dc
-func_020601dc: @ 0x020601dc
+	thumb_func_start DWC_IsEqualFriendData
+DWC_IsEqualFriendData: @ 0x020601dc
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r1, #0
 	adds r6, r0, #0
@@ -7286,8 +7286,8 @@ func_020601dc: @ 0x020601dc
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02060274
-func_02060274: @ 0x02060274
+	thumb_func_start SOCL_LinkIsOn
+SOCL_LinkIsOn: @ 0x02060274
 	push {lr}
 	sub sp, #4
 	bl func_0206bf0c
@@ -7314,8 +7314,8 @@ func_02060290: @ 0x02060290
 data_0206029c: @ 0x0206029c
 	.word 0x020d582c
 
-	thumb_func_start func_020602a0
-func_020602a0: @ 0x020602a0
+	thumb_func_start SOCLi_SetMyIP
+SOCLi_SetMyIP: @ 0x020602a0
 	ldr r0, data_020602cc @ =0x020d5820
 	ldr r0, [r0]
 	ldr r2, [r0, #4]
@@ -7351,8 +7351,8 @@ data_020602dc: @ 0x020602dc
 data_020602e0: @ 0x020602e0
 	.word 0x020d582c
 
-	thumb_func_start func_020602e4
-func_020602e4: @ 0x020602e4
+	thumb_func_start SOCLi_StartupCPS
+SOCLi_StartupCPS: @ 0x020602e4
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r5, data_020603ac @ =0x020d5834
@@ -7444,7 +7444,7 @@ func_020602e4: @ 0x020602e4
 	bne .L0206038c
 	movs r0, #0xb
 .L0206038c:
-	bl func_02065b6c
+	bl CPS_SetThreadPriority
 	ldr r0, data_020603e0 @ =0x02065775
 	bl func_0206be9c
 	ldr r0, data_020603e4 @ =0x02061a41
@@ -7461,7 +7461,7 @@ data_020603ac: @ 0x020603ac
 data_020603b0: @ 0x020603b0
 	.word 0x020d5820
 data_020603b4: @ 0x020603b4
-	.word func_02060274
+	.word SOCL_LinkIsOn
 data_020603b8: @ 0x020603b8
 	.word 0x020d5824
 data_020603bc: @ 0x020603bc
@@ -7481,19 +7481,19 @@ data_020603d4: @ 0x020603d4
 data_020603d8: @ 0x020603d8
 	.word 0x020d5828
 data_020603dc: @ 0x020603dc
-	.word func_020602a0
+	.word SOCLi_SetMyIP
 data_020603e0: @ 0x020603e0
 	.word CPSi_RecvCallbackFunc
 data_020603e4: @ 0x020603e4
 	.word func_02061a40
 
-	thumb_func_start func_020603e8
-func_020603e8: @ 0x020603e8
+	thumb_func_start SOCLi_StartupSOCL
+SOCLi_StartupSOCL: @ 0x020603e8
 	push {r4, lr}
 	ldr r0, data_0206040c @ =0x020d5820
 	ldr r0, [r0]
 	ldr r0, [r0, #0x20]
-	bl func_02060638
+	bl SOCLi_StartupCommandPacketQueue
 	adds r4, r0, #0
 	cmp r4, #0
 	blt .L02060404
@@ -7513,8 +7513,8 @@ data_02060410: @ 0x02060410
 data_02060414: @ 0x02060414
 	.word 0x020d5830
 
-	thumb_func_start func_02060418
-func_02060418: @ 0x02060418
+	thumb_func_start SOCL_Startup
+SOCL_Startup: @ 0x02060418
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02060444 @ =0x02000bc0
@@ -7529,8 +7529,8 @@ func_02060418: @ 0x02060418
 	bx r3
 .L02060432:
 	str r4, [r0]
-	bl func_020602e4
-	bl func_020603e8
+	bl SOCLi_StartupCPS
+	bl SOCLi_StartupSOCL
 	pop {r4}
 	pop {r3}
 	bx r3
@@ -7783,8 +7783,8 @@ SOCLi_AllocCommandPacket: @ 0x020605d4
 data_020605f8: @ 0x020605f8
 	.word 0x020d5868
 
-	thumb_func_start func_020605fc
-func_020605fc: @ 0x020605fc
+	thumb_func_start SOCLi_CleanupCommandPacketQueue
+SOCLi_CleanupCommandPacketQueue: @ 0x020605fc
 	push {lr}
 	sub sp, #4
 	ldr r0, data_0206062c @ =0x020d5868
@@ -7817,8 +7817,8 @@ data_02060630: @ 0x02060630
 data_02060634: @ 0x02060634
 	.word 0x020d5820
 
-	thumb_func_start func_02060638
-func_02060638: @ 0x02060638
+	thumb_func_start SOCLi_StartupCommandPacketQueue
+SOCLi_StartupCommandPacketQueue: @ 0x02060638
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	lsls r0, r4, #2
@@ -7922,7 +7922,7 @@ SOCLi_InitSocketBuffer: @ 0x020606f0
 	str r0, [r1, #4]
 	str r2, [r1]
 	adds r0, r2, #0
-	bl func_02062074
+	bl SOCLi_RoundUp4
 	adds r0, r4, r0
 	pop {r4}
 	pop {r3}
@@ -8048,10 +8048,10 @@ SOCLi_GetSizeCommandPipe: @ 0x020607f0
 	adds r4, r0, #0
 	ldrb r0, [r4, #3]
 	lsls r0, r0, #2
-	bl func_02062074
+	bl SOCLi_RoundUp4
 	adds r5, r0, #0
 	ldrh r0, [r4]
-	bl func_02062074
+	bl SOCLi_RoundUp4
 	adds r0, r5, r0
 	add sp, #4
 	pop {r4, r5}
@@ -8069,10 +8069,10 @@ SOCLi_GetSizeSocket: @ 0x02060810
 	beq .L0206083a
 	ldr r1, data_02060870 @ =0x00000114
 	adds r4, r4, r1
-	bl func_02062074
+	bl SOCLi_RoundUp4
 	adds r4, r4, r0
 	ldrh r0, [r5, #8]
-	bl func_02062074
+	bl SOCLi_RoundUp4
 	adds r4, r4, r0
 	adds r0, r5, #0
 	adds r0, #0x10
@@ -8084,13 +8084,13 @@ SOCLi_GetSizeSocket: @ 0x02060810
 	beq .L02060864
 	ldr r1, data_02060874 @ =0x00000110
 	adds r4, r4, r1
-	bl func_02062074
+	bl SOCLi_RoundUp4
 	adds r4, r4, r0
 	ldrh r0, [r5, #0xa]
-	bl func_02062074
+	bl SOCLi_RoundUp4
 	adds r4, r4, r0
 	ldrh r0, [r5, #0xc]
-	bl func_02062074
+	bl SOCLi_RoundUp4
 	adds r4, r4, r0
 	adds r5, #0x14
 	adds r0, r5, #0

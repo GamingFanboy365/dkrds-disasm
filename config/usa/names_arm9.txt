@@ -1012,7 +1012,7 @@
 0x02060298 SOCL_Shutdown
 0x02060d08 SOC_Fcntl              # F_GETFL (3) / F_SETFL (4), O_NONBLOCK = 4
 0x02060fc0 SOC_Send
-0x02060b4c SOC_GetHostByName
+0x02060b4c SOC_InetAtoN
 0x0202622c Obj041_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x02022e94 Obj0B8_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x02021640 Obj0A6_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
@@ -1544,7 +1544,7 @@
 0x0205fc44 SOCL_ReadFrom             # behind SOC_Recv / SOC_RecvFrom
 0x02060fd8 SOC_RecvFrom
 0x0206103c SOC_Recv
-0x02060af0 SOC_InetNtoA           # "%d.%d.%d.%d"
+0x02060af0 SOC_InetNtoP           # "%d.%d.%d.%d"
 # digest library behind the MATH_MD5 wrappers
 0x02077968 DGT_Hash1Reset         # MATH_MD5Init tail-calls it (MD5 initial state)
 0x020778d0 DGT_Hash1SetSource     # MATH_MD5Update
@@ -1582,7 +1582,7 @@
 0x0200b050 WifiSession_EvaluatePlayer  # DWC evaluate callback: DWC_GetMatchIntValue "customValue"
 # DWC dwc_account.c (statically linked; DWCFriendData = {u32 flags: user-id high bits 0-10, data type 11-12, buddy bit 13; u32 id; u32 id2})
 0x0205e4a4 DWC_Init                # registers "[SDK+NINTENDO:DWC1.2.30006...]"
-0x0205e4e8 DWCi_Acc_SetBitsU32     # (dst, value, shift, mask)
+0x0205e4e8 DWCi_Acc_SetMaskBits     # (dst, value, shift, mask)
 0x0205e50c DWCi_Acc_GetUserId      # 43-bit: flags & 0x7FF : word 1
 0x0205e524 DWCi_Acc_GetPlayerId    # word 2
 0x0205e528 DWCi_Acc_GetFriendKey   # words 1-2
@@ -1593,11 +1593,11 @@
 0x0205e560 DWCi_Acc_SetGsProfileId
 0x0205e564 DWCi_Acc_GetFlags       # bits 11-31 of word 0
 0x0205e574 DWCi_Acc_GetFlag_DataType  # 1 login id, 2 friend key, 3 GS profile id
-0x0205e580 DWCi_Acc_IsBuddy        # profile-id data with the buddy flag (4)
+0x0205e580 DWC_IsBuddyFriendData        # profile-id data with the buddy flag (4)
 0x0205e5a8 DWC_GetFriendDataType
 0x0205e5b0 DWCi_Acc_SetFlags
 0x0205e5c0 DWCi_Acc_SetFlag_DataType
-0x0205e5dc DWCi_Acc_SetBuddy
+0x0205e5dc DWCi_SetBuddyFriendData
 0x0205e6b4 DWCi_Acc_U64ToString32  # base 32 "0123456789abcdefghijklmnopqrstuv"
 0x0205e6f8 DWCi_Acc_LoginIdToUserName  # "%s%c%c%c%c%s"
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
@@ -1878,3 +1878,52 @@
 0x0206470c empty_func  # network.c
 0x02064710 yield_thread  # network.c
 0x02064734 reset_network_vars  # network.c
+# SOC / SOCL / CPS by source order and calls (NitroWiFi soc.c, socl_*.c, network.c)
+0x02060b9c SOC_InetNtoA  # calls SOC_InetNtoP
+0x02060eb4 SOC_GetHostByName  # SOCL_Resolve, MI_CpuFill8, STD_CopyLString
+0x020607d8 SOCL_InetAtoH  # interrupts off around CPS_Resolve
+0x02060814 SOCL_Resolve
+0x020610ec CPS_Resolve
+0x02060890 SOCLi_GetReadBufferOccpiedSize
+0x020608c4 SOCL_GetStatus
+0x02060984 SOCLi_RoundUp4
+0x0205eb84 SOCL_LinkIsOn  # WCM_GetApMacAddress
+0x0205ebb0 SOCLi_SetMyIP
+0x0205ebf4 SOCLi_StartupCPS
+0x0205ecf8 SOCLi_StartupSOCL
+0x0205ed28 SOCL_Startup  # "[SDK+NINTENDO:WiFi1.3.20100...]"
+0x0205ef0c SOCLi_CleanupCommandPacketQueue
+0x0205ef48 SOCLi_StartupCommandPacketQueue
+# DWC account (dwc_account.c, laid out in source order)
+0x0205e5fc DWC_Acc_CreateFriendKey  # CRC8
+0x0205e62c DWC_CheckFriendKey
+0x0205e63c DWC_Acc_CheckFriendKey  # CRC8
+0x0205e69c DWC_Acc_FriendKeyToGsProfileId
+0x0205e758 DWCi_Acc_CreateUserData  # CRC32
+0x0205e7b0 DWCi_Acc_CreateTempLoginId
+0x0205e824 DWCi_Acc_CheckConsoleUserId
+0x0205e874 DWCi_Acc_IsValidLoginId
+0x0205e888 DWCi_Acc_IsAuthentic
+0x0205e894 DWC_IsValidFriendData
+0x0205e8a8 DWCi_Acc_IsValidFriendData
+0x0205e8b0 DWC_CreateUserData
+0x0205e8b8 DWC_CheckUserData  # CRC32
+0x0205e8f4 DWC_CheckHasProfile
+0x0205e910 DWC_CheckValidConsole
+0x0205e958 DWCi_Acc_SetLoginIdToUserData  # CRC32
+0x0205e9d8 DWC_GetFriendKey
+0x0205e9f4 DWC_GetGsProfileId
+0x0205ea44 DWC_CreateFriendKey
+0x0205ea60 DWC_CreateFriendKeyToken
+0x0205ea84 DWC_CreateExchangeToken
+0x0205eabc DWC_SetGsProfileId
+0x0205eadc DWC_LoginIdToUserName
+0x0205eaec DWC_IsEqualFriendData
+0x020802b8 MATHi_CRC8InitTable
+0x020803c0 MATH_CalcCRC8
+0x02080368 MATHi_CRC32InitTableRev
+0x02080400 MATH_CalcCRC32
+0x0206447c CPS_SetThreadPriority  # OS_SetThreadPriority x2
+0x02061de4 CPS_SocFlush
+0x02060cc8 FreeFunc_SOCL
+0x02060ce8 AllocFunc_SOCL

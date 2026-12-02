@@ -2510,16 +2510,16 @@ func_02001f84: @ 0x02001f84
 	ldr r1, data_02002010 @ =0x020d43bc
 	ldr r0, data_02002014 @ =0x020d437c
 	adds r1, r1, r7
-	bl func_020600e4
+	bl DWC_GetGsProfileId
 	adds r6, r0, #0
 	ldr r0, data_02002014 @ =0x020d437c
 	adds r1, r5, #4
-	bl func_020600e4
+	bl DWC_GetGsProfileId
 	str r0, [sp]
 	ldr r0, data_02002010 @ =0x020d43bc
 	adds r1, r5, #4
 	adds r0, r0, r7
-	bl func_020601dc
+	bl DWC_IsEqualFriendData
 	cmp r0, #0
 	bne .L02001fca
 	cmp r6, #0

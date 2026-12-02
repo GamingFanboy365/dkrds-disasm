@@ -1453,7 +1453,7 @@ DWCi_Http_Thread: @ 0x02136e64
 	str r1, [r5, r0]
 	b .Lov05_02137046
 .Lov05_02136f20:
-	bl func_02061de4
+	bl CPS_SocFlush
 	adds r0, r5, #0
 	bl DWCi_Http_Yield
 	cmp r0, #0
@@ -1731,7 +1731,7 @@ DWCi_Http_Resolve: @ 0x02137158
 ov05_data_02137160: @ 0x02137160
 	.word 0x00001124
 ov05_data_02137164: @ 0x02137164
-	.word func_020610ec
+	.word CPS_Resolve
 
 	thumb_func_start DWCi_Http_InitCpsSocket
 DWCi_Http_InitCpsSocket: @ 0x02137168
@@ -4880,7 +4880,7 @@ ov05_func_021388f4: @ 0x021388f4
 	lsls r1, r3, #4
 	orrs r2, r1
 	strb r2, [r5]
-	bl ov05_func_0213afe8
+	bl DWCi_BM_GetApInfo
 	ldr r0, ov05_data_02138a04 @ =0x02147b2c
 	ldr r0, [r0]
 	ldr r1, ov05_data_02138a00 @ =0x00002300

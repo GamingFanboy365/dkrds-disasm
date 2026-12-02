@@ -3916,7 +3916,7 @@ func_02009c44: @ 0x02009c44
 	movs r1, #0xc
 	muls r1, r0, r1
 	adds r0, r2, r1
-	bl func_0205e894
+	bl DWC_IsValidFriendData
 	cmp r0, #0
 	beq .L02009db4
 	ldr r0, data_02009dc4 @ =0x020a0b60
@@ -5326,7 +5326,7 @@ func_0200a6e0: @ 0x0200a6e0
 	ldr r1, data_0200a6f0 @ =0x41574445
 	bx r3
 data_0200a6e8: @ 0x0200a6e8
-	.word func_0205e8b0
+	.word DWC_CreateUserData
 data_0200a6ec: @ 0x0200a6ec
 	.word 0x020d1a50
 data_0200a6f0: @ 0x0200a6f0
@@ -5392,7 +5392,7 @@ data_0200a744: @ 0x0200a744
 func_0200a748: @ 0x0200a748
 	push {r3, lr}
 	ldr r0, data_0200a75c @ =0x020d1a50
-	bl func_0205e8f4
+	bl DWC_CheckHasProfile
 	cmp r0, #0
 	bne .L0200a758
 	movs r0, #1
@@ -5407,7 +5407,7 @@ data_0200a75c: @ 0x0200a75c
 func_0200a760: @ 0x0200a760
 	push {r3, lr}
 	ldr r0, data_0200a774 @ =0x020d1a50
-	bl func_0205e910
+	bl DWC_CheckValidConsole
 	cmp r0, #0
 	bne .L0200a770
 	movs r0, #1
@@ -5523,7 +5523,7 @@ func_0200a81c: @ 0x0200a81c
 	bx r3
 	.byte 0xc0, 0x46
 data_0200a824: @ 0x0200a824
-	.word func_0205ea44
+	.word DWC_CreateFriendKey
 data_0200a828: @ 0x0200a828
 	.word 0x020d1a50
 
@@ -5577,7 +5577,7 @@ func_0200a87c: @ 0x0200a87c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0200a89c @ =0x020d1a50
-	bl func_0205e8b8
+	bl DWC_CheckUserData
 	cmp r0, #0
 	bne .L0200a88e
 	movs r0, #0
@@ -5585,7 +5585,7 @@ func_0200a87c: @ 0x0200a87c
 .L0200a88e:
 	ldr r0, data_0200a89c @ =0x020d1a50
 	adds r1, r4, #0
-	bl func_0205ea84
+	bl DWC_CreateExchangeToken
 	movs r0, #1
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -5603,7 +5603,7 @@ func_0200a8a0: @ 0x0200a8a0
 	adds r1, r5, #0
 	adds r2, r4, #0
 	adds r7, r3, #0
-	bl func_0205e62c
+	bl DWC_CheckFriendKey
 	cmp r0, #0
 	bne .L0200a8c0
 	add sp, #0xc
@@ -5611,7 +5611,7 @@ func_0200a8a0: @ 0x0200a8a0
 	pop {r4, r5, r6, r7, pc}
 .L0200a8c0:
 	ldr r0, data_0200a8ec @ =0x020d1a50
-	bl func_0205ea44
+	bl DWC_CreateFriendKey
 	eors r1, r4
 	eors r0, r5
 	orrs r0, r1
@@ -5623,7 +5623,7 @@ func_0200a8a0: @ 0x0200a8a0
 	add r0, sp, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_0205ea60
+	bl DWC_CreateFriendKeyToken
 	add r0, sp, #0
 	adds r1, r6, #0
 	adds r2, r7, #0
@@ -5643,7 +5643,7 @@ func_0200a8f0: @ 0x0200a8f0
 	adds r7, r2, #0
 	bl func_0200a87c
 	adds r0, r6, #0
-	bl func_0205e894
+	bl DWC_IsValidFriendData
 	cmp r0, #0
 	bne .L0200a910
 	add sp, #0x10
@@ -5661,7 +5661,7 @@ func_0200a8f0: @ 0x0200a8f0
 .L0200a922:
 	adds r0, r6, #0
 	add r1, sp, #4
-	bl func_0205eaec
+	bl DWC_IsEqualFriendData
 	cmp r0, #0
 	beq .L0200a934
 	add sp, #0x10
@@ -5672,12 +5672,12 @@ func_0200a8f0: @ 0x0200a8f0
 	movs r4, #0
 .L0200a938:
 	adds r0, r5, #0
-	bl func_0205e894
+	bl DWC_IsValidFriendData
 	cmp r0, #0
 	beq .L0200a954
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl func_0205eaec
+	bl DWC_IsEqualFriendData
 	cmp r0, #0
 	beq .L0200a954
 	add sp, #0x10
@@ -5692,7 +5692,7 @@ func_0200a8f0: @ 0x0200a8f0
 	movs r4, #0
 .L0200a960:
 	adds r0, r5, #0
-	bl func_0205e894
+	bl DWC_IsValidFriendData
 	cmp r0, #0
 	bne .L0200a994
 	movs r0, #0xc
@@ -5738,7 +5738,7 @@ func_0200a9ac: @ 0x0200a9ac
 	ldr r1, data_0200aa18 @ =0x020d1a90
 	muls r0, r4, r0
 	adds r0, r1, r0
-	bl func_0205e894
+	bl DWC_IsValidFriendData
 	cmp r0, #0
 	beq .L0200aa12
 	movs r0, #0xc
@@ -5812,7 +5812,7 @@ func_0200aa30: @ 0x0200aa30
 	ldr r1, data_0200aa5c @ =0x020d1a90
 	muls r0, r5, r0
 	adds r0, r1, r0
-	bl func_0205e894
+	bl DWC_IsValidFriendData
 	cmp r0, #0
 	beq .L0200aa56
 	ldr r2, data_0200aa60 @ =0x020d1c10
@@ -5896,7 +5896,7 @@ func_0200aab8: @ 0x0200aab8
 	adds r1, r0, #0
 	muls r1, r6, r1
 	adds r0, r5, r1
-	bl func_0205e894
+	bl DWC_IsValidFriendData
 	cmp r0, #0
 	beq .L0200aae4
 	ldr r0, data_0200aaf4 @ =0x020a0b60
@@ -5987,7 +5987,7 @@ func_0200ab50: @ 0x0200ab50
 	adds r1, r0, #0
 	muls r1, r6, r1
 	adds r0, r5, r1
-	bl func_0205e894
+	bl DWC_IsValidFriendData
 	cmp r0, #0
 	beq .L0200ab7e
 	ldr r0, data_0200ab90 @ =0x020a0b60
@@ -6517,7 +6517,7 @@ WifiSession_OnUpdateServers: @ 0x0200af40
 	movs r0, #0xc
 	muls r0, r5, r0
 	adds r0, r4, r0
-	bl func_0205e894
+	bl DWC_IsValidFriendData
 	cmp r0, #0
 	beq .L0200af78
 	movs r0, #0xcc

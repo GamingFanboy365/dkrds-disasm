@@ -135,14 +135,70 @@ def call_order(body):
     return sorted(out)
 
 
-def ref_source(path):
+# what the game's build defines (final ROM, CodeWarrior); the processor
+# side is added per module
+DEFINES = {"SDK_CW": 1, "SDK_FINALROM": 1, "SDK_TS": 1, "SDK_TS_VERSION": 200,
+           "SDK_NITRO": 1, "TRUE": 1, "FALSE": 0, "NULL": 0}
+
+
+def preprocess(src, defines):
+    """Keep the lines of the #if branches the build takes. Conditions use
+    `defines`, plus simple #defines met on the way; unknown names are 0,
+    as in C. Includes are not followed."""
+    d = dict(defines)
+    out, stack = [], []          # stack: (taking, taken_any, parent_taking)
+
+    def ev(expr):
+        expr = re.sub(r"defined\s*\(?\s*(\w+)\s*\)?", lambda m: "1" if m.group(1) in d else "0", expr)
+        expr = re.sub(r"\b([A-Za-z_]\w*)\b", lambda m: str(int(d.get(m.group(1), 0))
+                      if isinstance(d.get(m.group(1), 0), (int, float)) else 0), expr)
+        expr = re.sub(r"(\d+)[uUlL]+\b", r"\1", expr)
+        expr = expr.replace("&&", " and ").replace("||", " or ").replace("!=", " __ne__ ")
+        expr = re.sub(r"!(?!=)", " not ", expr).replace(" __ne__ ", "!=")
+        try:
+            return bool(eval(expr, {"__builtins__": {}}))
+        except Exception:
+            return False
+    taking = True
+    for ln in src.replace("\\\n", " ").split("\n"):
+        m = re.match(r"\s*#\s*(\w+)\s*(.*)", ln)
+        if not m:
+            out.append(ln if taking else "")
+            continue
+        k, rest = m.group(1), re.sub(r"/[*/].*", "", m.group(2)).strip()
+        if k in ("if", "ifdef", "ifndef"):
+            c = ev(rest) if k == "if" else (rest.split()[0] in d if rest else False) ^ (k == "ifndef")
+            stack.append((taking, c))
+            taking = taking and c
+        elif k == "elif" and stack:
+            parent, done = stack[-1]
+            c = not done and ev(rest)
+            stack[-1] = (parent, done or c)
+            taking = parent and c
+        elif k == "else" and stack:
+            parent, done = stack[-1]
+            taking = parent and not done
+            stack[-1] = (parent, True)
+        elif k == "endif" and stack:
+            taking = stack.pop()[0]
+        elif k == "define" and taking:
+            dm = re.match(r"(\w+)(?:\s+(\d+))?\s*$", rest)
+            if dm:
+                d[dm.group(1)] = int(dm.group(2) or 1)
+        elif k == "undef" and taking:
+            d.pop(rest.split()[0] if rest else "", None)
+        out.append("")
+    return "\n".join(out)
+
+
+def ref_source(path, defines=None):
     """[(name, None, callees, strings)] for the functions of a C file, in
     order. Only the function names, the identifiers called and the string
     literals are read; sizes are unknown."""
     src = open(path, encoding="latin-1").read()
     src = re.sub(r"/\*.*?\*/", " ", src, flags=re.S)
     src = re.sub(r"//[^\n]*", " ", src)
-    src = re.sub(r"^\s*#.*?(?<!\\)$", " ", src, flags=re.M | re.S)
+    src = preprocess(src, defines if defines is not None else dict(DEFINES, SDK_ARM9=1))
     out, depth, i, start, name = [], 0, 0, 0, None
     while i < len(src):
         c = src[i]
@@ -252,7 +308,8 @@ def main():
     pos = {f[1]: i for i, f in enumerate(ours)}
     refs = []    # (obj, idx, name, size, callees, strings)
     for o in objs:
-        for k, (n, sz, ca, st) in enumerate(ref_source(o) if o.endswith(".c") else ref_object(o)):
+        cpu = dict(DEFINES, **({"SDK_ARM7": 1} if modname == "arm7" else {"SDK_ARM9": 1}))
+        for k, (n, sz, ca, st) in enumerate(ref_source(o, cpu) if o.endswith(".c") else ref_object(o)):
             refs.append((o, k, n, sz, ca, st))
     if any(o.endswith(".c") for o in objs):
         known = {r[2] for r in refs}
