@@ -8974,7 +8974,7 @@ func_0200c07c: @ 0x0200c07c
 	lsls r3, r3, #0x10
 	movs r2, #0x11
 	lsrs r3, r3, #0x10
-	bl func_0207c554
+	bl WM_MeasureChannel
 	ldr r1, data_0200c0e0 @ =0x020a2d00
 	cmp r0, #2
 	str r0, [r1, #0x4c]

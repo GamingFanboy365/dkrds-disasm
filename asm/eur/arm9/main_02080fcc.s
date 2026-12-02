@@ -1433,8 +1433,8 @@ func_020819e8: @ 0x020819e8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02081a0c
-func_02081a0c: @ 0x02081a0c
+	thumb_func_start MATHi_CRC16InitTableRev
+MATHi_CRC16InitTableRev: @ 0x02081a0c
 	push {r4, r5, r6, r7}
 	movs r5, #1
 	adds r4, r5, #0
@@ -1565,8 +1565,8 @@ func_02081ac0: @ 0x02081ac0
 	pop {r3, r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02081ae0
-func_02081ae0: @ 0x02081ae0
+	thumb_func_start MATH_CalcCRC16
+MATH_CalcCRC16: @ 0x02081ae0
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r1, #0

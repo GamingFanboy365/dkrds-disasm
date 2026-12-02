@@ -4278,7 +4278,7 @@ ov02_func_020ead78: @ 0x020ead78
 	bl func_020149ac
 	movs r0, #1
 	bl func_02014924
-	bl func_020712a8
+	bl GX_DispOn
 	movs r0, #1
 	movs r1, #0
 	adds r2, r0, #0

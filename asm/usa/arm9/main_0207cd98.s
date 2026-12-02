@@ -5576,7 +5576,7 @@ func_0207f67c: @ 0x0207f67c
 .L0207f694:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0207353c
+	bl OS_SetThreadPriority
 	adds r0, r6, #0
 	bl OS_SleepThread
 	adds r0, r5, #0
@@ -5598,7 +5598,7 @@ func_0207f67c: @ 0x0207f67c
 	ldr r1, [r4, #4]
 	adds r0, r5, #0
 	lsrs r1, r1, #1
-	bl func_0207353c
+	bl OS_SetThreadPriority
 	adds r0, r7, #0
 	blx OS_RestoreInterrupts
 	ldr r1, [r4, #8]
@@ -5639,7 +5639,7 @@ func_0207f67c: @ 0x0207f67c
 	cmp r1, r0
 	beq .L0207f71c
 	adds r0, r5, #0
-	bl func_0207353c
+	bl OS_SetThreadPriority
 .L0207f71c:
 	movs r0, #0
 	str r0, [r4]
@@ -7310,8 +7310,8 @@ func_020802e8: @ 0x020802e8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0208030c
-func_0208030c: @ 0x0208030c
+	thumb_func_start MATHi_CRC16InitTableRev
+MATHi_CRC16InitTableRev: @ 0x0208030c
 	push {r4, r5, r6, r7}
 	movs r5, #1
 	adds r4, r5, #0
@@ -7442,8 +7442,8 @@ func_020803c0: @ 0x020803c0
 	pop {r3, r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020803e0
-func_020803e0: @ 0x020803e0
+	thumb_func_start MATH_CalcCRC16
+MATH_CalcCRC16: @ 0x020803e0
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r1, #0

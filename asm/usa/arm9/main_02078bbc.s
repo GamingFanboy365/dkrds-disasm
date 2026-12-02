@@ -768,8 +768,8 @@ data_02079144: @ 0x02079144
 data_02079148: @ 0x02079148
 	.word 0x03006600
 
-	thumb_func_start func_0207914c
-func_0207914c: @ 0x0207914c
+	thumb_func_start PMi_SendLEDPatternCommand
+PMi_SendLEDPatternCommand: @ 0x0207914c
 	push {r3, lr}
 	ldr r1, data_02079164 @ =0x02078aad
 	add r2, sp, #0
@@ -810,8 +810,8 @@ data_02079190: @ 0x02079190
 data_02079194: @ 0x02079194
 	.word 0x03006700
 
-	thumb_func_start func_02079198
-func_02079198: @ 0x02079198
+	thumb_func_start PM_GetLEDPattern
+PM_GetLEDPattern: @ 0x02079198
 	push {r3, lr}
 	ldr r1, data_020791b0 @ =0x02078aad
 	add r2, sp, #0
@@ -1033,8 +1033,8 @@ func_020792b8: @ 0x020792b8
 data_020792fc: @ 0x020792fc
 	.word 0x020da6b4
 
-	thumb_func_start func_02079300
-func_02079300: @ 0x02079300
+	thumb_func_start RTC_GetDate
+RTC_GetDate: @ 0x02079300
 	push {r3, lr}
 	ldr r1, data_0207931c @ =0x020796f5
 	movs r2, #0
@@ -1090,8 +1090,8 @@ func_02079324: @ 0x02079324
 data_02079368: @ 0x02079368
 	.word 0x020da6b4
 
-	thumb_func_start func_0207936c
-func_0207936c: @ 0x0207936c
+	thumb_func_start RTC_GetTime
+RTC_GetTime: @ 0x0207936c
 	push {r3, lr}
 	ldr r1, data_02079388 @ =0x020796f5
 	movs r2, #0
@@ -1797,7 +1797,7 @@ func_02079878: @ 0x02079878
 	adds r0, r4, #0
 	ldr r1, [r4, r1]
 	adds r0, #0x44
-	bl func_0207353c
+	bl OS_SetThreadPriority
 	adds r0, r4, #0
 	movs r2, #0x41
 	lsls r2, r2, #2
@@ -2400,7 +2400,7 @@ func_02079cbc: @ 0x02079cbc
 	lsls r0, r0, #8
 	str r0, [sp, #8]
 	ldr r0, data_02079e24 @ =0x02000c18
-	blx func_02000b60
+	blx OSi_ReferSymbol
 	ldr r0, [sp]
 	cmp r0, #0xb
 	bne .L02079ce4
@@ -2581,7 +2581,7 @@ func_02079e28: @ 0x02079e28
 	str r2, [sp, #8]
 	str r3, [sp, #0xc]
 	ldr r5, data_02079ed0 @ =0x020da760
-	blx func_02000b60
+	blx OSi_ReferSymbol
 	blx OS_DisableInterrupts
 	str r0, [sp, #0x10]
 	movs r0, #0x45
@@ -2698,7 +2698,7 @@ func_02079f04: @ 0x02079f04
 	str r0, [sp]
 	ldr r0, data_02079fec @ =0x02000c18
 	ldr r5, data_02079ff0 @ =0x020da760
-	blx func_02000b60
+	blx OSi_ReferSymbol
 	ldr r0, [sp]
 	cmp r0, #0
 	bne .L02079f1c
@@ -5279,7 +5279,7 @@ func_0207b224: @ 0x0207b224
 	bne .L0207b252
 	bl RTC_Init
 	add r0, sp, #0
-	bl func_0207936c
+	bl RTC_GetTime
 	cmp r0, #0
 	bne .L0207b252
 	ldr r0, [sp, #4]
@@ -7834,8 +7834,8 @@ WM_SetLifeTime: @ 0x0207c518
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207c554
-func_0207c554: @ 0x0207c554
+	thumb_func_start WM_MeasureChannel
+WM_MeasureChannel: @ 0x0207c554
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r7, r0, #0

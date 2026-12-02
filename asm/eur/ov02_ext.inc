@@ -574,7 +574,7 @@
 	.thumb_set FX_Atan2Idx, 0x02071029
 	.set FX_Mul, 0x0207112c
 	.type FX_Mul, %function
-	.thumb_set func_020712a8, 0x020712a9
+	.thumb_set GX_DispOn, 0x020712a9
 	.thumb_set GX_SetGraphicsMode, 0x020712e5
 	.thumb_set GXS_SetGraphicsMode, 0x02071331
 	.thumb_set GX_SetBankForLCDC, 0x02071a39

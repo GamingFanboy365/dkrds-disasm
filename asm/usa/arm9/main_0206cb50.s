@@ -5756,8 +5756,8 @@ GX_VBlankIntr: @ 0x0206fb68
 data_0206fb88: @ 0x0206fb88
 	.word 0x04000004
 
-	thumb_func_start func_0206fb8c
-func_0206fb8c: @ 0x0206fb8c
+	thumb_func_start GX_DispOff
+GX_DispOff: @ 0x0206fb8c
 	movs r1, #1
 	lsls r1, r1, #0x1a
 	ldr r0, [r1]
@@ -5781,8 +5781,8 @@ data_0206fbb0: @ 0x0206fbb0
 data_0206fbb4: @ 0x0206fbb4
 	.word 0xfffcffff
 
-	thumb_func_start func_0206fbb8
-func_0206fbb8: @ 0x0206fbb8
+	thumb_func_start GX_DispOn
+GX_DispOn: @ 0x0206fbb8
 	ldr r0, data_0206fbe8 @ =0x0209da28
 	movs r1, #1
 	strh r1, [r0]
@@ -5871,8 +5871,8 @@ GXS_SetGraphicsMode: @ 0x0206fc40
 data_0206fc50: @ 0x0206fc50
 	.word 0x04001000
 
-	thumb_func_start func_0206fc54
-func_0206fc54: @ 0x0206fc54
+	thumb_func_start GXx_SetMasterBrightness_
+GXx_SetMasterBrightness_: @ 0x0206fc54
 	cmp r1, #0
 	bne .L0206fc5e
 	movs r1, #0
@@ -7195,8 +7195,8 @@ data_020705ec: @ 0x020705ec
 data_020705f0: @ 0x020705f0
 	.word 0x020d8526
 
-	thumb_func_start func_020705f4
-func_020705f4: @ 0x020705f4
+	thumb_func_start GX_DisableBankForBG
+GX_DisableBankForBG: @ 0x020705f4
 	ldr r3, data_020705fc @ =0x02070549
 	ldr r0, data_02070600 @ =0x020d852a
 	bx r3
@@ -7206,8 +7206,8 @@ data_020705fc: @ 0x020705fc
 data_02070600: @ 0x02070600
 	.word 0x020d852a
 
-	thumb_func_start func_02070604
-func_02070604: @ 0x02070604
+	thumb_func_start GX_DisableBankForOBJ
+GX_DisableBankForOBJ: @ 0x02070604
 	ldr r3, data_0207060c @ =0x02070549
 	ldr r0, data_02070610 @ =0x020d852c
 	bx r3
@@ -7217,8 +7217,8 @@ data_0207060c: @ 0x0207060c
 data_02070610: @ 0x02070610
 	.word 0x020d852c
 
-	thumb_func_start func_02070614
-func_02070614: @ 0x02070614
+	thumb_func_start GX_DisableBankForBGExtPltt
+GX_DisableBankForBGExtPltt: @ 0x02070614
 	movs r2, #1
 	lsls r2, r2, #0x1a
 	ldr r1, [r2]
@@ -7236,8 +7236,8 @@ data_0207062c: @ 0x0207062c
 data_02070630: @ 0x02070630
 	.word 0x020d8536
 
-	thumb_func_start func_02070634
-func_02070634: @ 0x02070634
+	thumb_func_start GX_DisableBankForOBJExtPltt
+GX_DisableBankForOBJExtPltt: @ 0x02070634
 	movs r2, #1
 	lsls r2, r2, #0x1a
 	ldr r1, [r2]
@@ -7255,8 +7255,8 @@ data_0207064c: @ 0x0207064c
 data_02070650: @ 0x02070650
 	.word 0x020d8538
 
-	thumb_func_start func_02070654
-func_02070654: @ 0x02070654
+	thumb_func_start GX_DisableBankForTex
+GX_DisableBankForTex: @ 0x02070654
 	ldr r3, data_0207065c @ =0x02070549
 	ldr r0, data_02070660 @ =0x020d8530
 	bx r3
@@ -7266,8 +7266,8 @@ data_0207065c: @ 0x0207065c
 data_02070660: @ 0x02070660
 	.word 0x020d8530
 
-	thumb_func_start func_02070664
-func_02070664: @ 0x02070664
+	thumb_func_start GX_DisableBankForTexPltt
+GX_DisableBankForTexPltt: @ 0x02070664
 	ldr r3, data_0207066c @ =0x02070549
 	ldr r0, data_02070670 @ =0x020d8532
 	bx r3
@@ -7277,8 +7277,8 @@ data_0207066c: @ 0x0207066c
 data_02070670: @ 0x02070670
 	.word 0x020d8532
 
-	thumb_func_start func_02070674
-func_02070674: @ 0x02070674
+	thumb_func_start GX_DisableBankForClearImage
+GX_DisableBankForClearImage: @ 0x02070674
 	ldr r3, data_0207067c @ =0x02070549
 	ldr r0, data_02070680 @ =0x020d8534
 	bx r3
@@ -7288,8 +7288,8 @@ data_0207067c: @ 0x0207067c
 data_02070680: @ 0x02070680
 	.word 0x020d8534
 
-	thumb_func_start func_02070684
-func_02070684: @ 0x02070684
+	thumb_func_start GX_DisableBankForARM7
+GX_DisableBankForARM7: @ 0x02070684
 	ldr r3, data_0207068c @ =0x02070549
 	ldr r0, data_02070690 @ =0x020d852e
 	bx r3
@@ -7299,8 +7299,8 @@ data_0207068c: @ 0x0207068c
 data_02070690: @ 0x02070690
 	.word 0x020d852e
 
-	thumb_func_start func_02070694
-func_02070694: @ 0x02070694
+	thumb_func_start GX_DisableBankForLCDC
+GX_DisableBankForLCDC: @ 0x02070694
 	ldr r3, data_0207069c @ =0x02070549
 	ldr r0, data_020706a0 @ =0x020d8528
 	bx r3
@@ -7310,8 +7310,8 @@ data_0207069c: @ 0x0207069c
 data_020706a0: @ 0x020706a0
 	.word 0x020d8528
 
-	thumb_func_start func_020706a4
-func_020706a4: @ 0x020706a4
+	thumb_func_start GX_DisableBankForSubBG
+GX_DisableBankForSubBG: @ 0x020706a4
 	ldr r3, data_020706ac @ =0x02070549
 	ldr r0, data_020706b0 @ =0x020d853a
 	bx r3
@@ -7321,8 +7321,8 @@ data_020706ac: @ 0x020706ac
 data_020706b0: @ 0x020706b0
 	.word 0x020d853a
 
-	thumb_func_start func_020706b4
-func_020706b4: @ 0x020706b4
+	thumb_func_start GX_DisableBankForSubOBJ
+GX_DisableBankForSubOBJ: @ 0x020706b4
 	ldr r3, data_020706bc @ =0x02070549
 	ldr r0, data_020706c0 @ =0x020d853c
 	bx r3
@@ -7332,8 +7332,8 @@ data_020706bc: @ 0x020706bc
 data_020706c0: @ 0x020706c0
 	.word 0x020d853c
 
-	thumb_func_start func_020706c4
-func_020706c4: @ 0x020706c4
+	thumb_func_start GX_DisableBankForSubBGExtPltt
+GX_DisableBankForSubBGExtPltt: @ 0x020706c4
 	ldr r2, data_020706d4 @ =0x04001000
 	ldr r0, data_020706d8 @ =0xbfffffff
 	ldr r1, [r2]
@@ -7351,8 +7351,8 @@ data_020706dc: @ 0x020706dc
 data_020706e0: @ 0x020706e0
 	.word 0x020d853e
 
-	thumb_func_start func_020706e4
-func_020706e4: @ 0x020706e4
+	thumb_func_start GX_DisableBankForSubOBJExtPltt
+GX_DisableBankForSubOBJExtPltt: @ 0x020706e4
 	ldr r2, data_020706f4 @ =0x04001000
 	ldr r0, data_020706f8 @ =0x7fffffff
 	ldr r1, [r2]

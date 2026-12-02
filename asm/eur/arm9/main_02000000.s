@@ -506,8 +506,8 @@ data_02000b58: @ 0x02000b58
 data_02000b5c: @ 0x02000b5c
 	.word 0x0005707d
 
-	arm_func_start func_02000b60
-func_02000b60: @ 0x02000b60
+	arm_func_start OSi_ReferSymbol
+OSi_ReferSymbol: @ 0x02000b60
 	bx lr
 data_02000b64: @ 0x02000b64
 	.word data_020a8fa0, 0x020a8fb8, 0x020a0fc0, 0x020a0fc0

@@ -3831,7 +3831,7 @@ AssetSet_Free: @ 0x0200dcf4
 	ldr r0, data_0200dd4c @ =0x02095090
 	movs r1, #3
 	bl func_02077f3c
-	bl func_02078188
+	bl FS_UnloadArchiveTables
 	ldr r0, [r4, #0x28]
 	bl Heap_Free
 	ldr r0, [r4, #0x24]
@@ -4918,7 +4918,7 @@ Error_SetupDisplay: @ 0x0200e49c
 	push {r3, lr}
 	blx OS_DisableInterrupts
 	bl GX_Init
-	bl func_020712a8
+	bl GX_DispOn
 	ldr r2, data_0200e4e4 @ =0x04001000
 	movs r0, #1
 	ldr r1, [r2]

@@ -324,12 +324,12 @@
 0x020727b0 OS_SNPrintf            # (dst, len, fmt, ...)
 0x020727cc OS_VSNPrintf
 0x02089880 _u32_div_f             # zero check, falls into _u32_div_not_0_f
-0x02067154 MD5_Init               # 0x58-byte context
-0x020670c8 MD5_Update
-0x02067188 MD5_Transform
-0x020676dc SHA1_Init              # 0x5C-byte context
-0x02067650 SHA1_Update
-0x02067718 SHA1_Transform
+0x02067154 CPSi_md5_init               # 0x58-byte context
+0x020670c8 CPSi_md5_calc
+0x02067188 CPSi_md5_block
+0x020676dc CPSi_sha1_init              # 0x5C-byte context
+0x02067650 CPSi_sha1_calc
+0x02067718 CPSi_sha1_block
 0x02070d28 G3BS_Direct1           # (dl, op, param)
 0x02070d44 G3BS_Direct2           # (dl, op, p0, p1)
 0x01fff824 G3B_UpdateGXDLInfo     # (dl, nparams): ITCM copy
@@ -1057,7 +1057,6 @@
 0x0202b8bc Obj068_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x02023c38 Obj002_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x0202863c Obj02B_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x02026a78 Obj038_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x02028074 Obj03E_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x02028128 Obj03B_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x02028344 Obj03C_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
@@ -1540,9 +1539,9 @@
 0x0208af5c __destroy_arr
 0x0208b000 __destroy_new_array    # __destroy_arr + operator delete[]
 # NitroWiFi SOC/SOCL
-0x02060194 SOCLi_Write            # behind SOC_Send / SOC_SendTo (socket mutex, send buffer)
+0x02060194 SOCL_WriteTo            # behind SOC_Send / SOC_SendTo (socket mutex, send buffer)
 0x02060f50 SOC_SendTo
-0x0205fc44 SOCLi_Read             # behind SOC_Recv / SOC_RecvFrom
+0x0205fc44 SOCL_ReadFrom             # behind SOC_Recv / SOC_RecvFrom
 0x02060fd8 SOC_RecvFrom
 0x0206103c SOC_Recv
 0x02060af0 SOC_InetNtoA           # "%d.%d.%d.%d"
@@ -1622,3 +1621,260 @@
 0x02046aa8 Obj141_DeletingDtor
 0x02044e80 MenuScene_SetupDisplay  # vtable +0x20: VRAM banks, graphics modes, clear colour
 0x020453ac MenuScene_Load          # vtable +0x24 (called by MenuScene_Start): touch init, initial state; overrides call it first
+# aligned with reference objects of another build (tools/orderalign.py)
+0x020647fc CPSi_SslCleanup  # ssl.o
+0x02064814 CPSi_SslPeriodical  # ssl.o
+0x020648b0 CPS_SetSsl  # ssl.o
+0x020648d8 CPSi_SslClose  # ssl.o
+0x02064908 CPSi_SslShutdown  # ssl.o
+0x0206495c CPSi_SslWrite2  # ssl.o
+0x02064a34 CPSi_SslGetLength  # ssl.o
+0x02064ab0 try_fill_record  # ssl.o
+0x02064bb4 CPSi_SslConsume  # ssl.o
+0x02064bfc CPSi_SslRead  # ssl.o
+0x02064cb8 CPSi_SslConnect  # ssl.o
+0x02064d18 ssl_connect_try  # ssl.o
+0x02064dc8 CPSi_SslListen  # ssl.o
+0x02064e3c ssl_listen_try  # ssl.o
+0x02064eac mustget_change_cipher_spec_and_finished  # ssl.o
+0x02064edc send_client_key_exchange  # ssl.o
+0x020650b0 send_client_hello  # ssl.o
+0x020651d4 send_change_cipher_spec_and_finished  # ssl.o
+0x020652d8 send_server_hello  # ssl.o
+0x02065498 CPS_SslAddRandomSeed  # ssl.o
+0x020654e4 set_random  # ssl.o
+0x020655a4 parse_record  # ssl.o
+0x020656d0 parse_record_in_buf  # ssl.o
+0x02065880 update_digest  # ssl.o
+0x020658ac tcp_read_raw_nbytes  # ssl.o
+0x020658fc make_ciphertext  # ssl.o
+0x02065a74 make_plaintext  # ssl.o
+0x02065c04 decrypt  # ssl.o
+0x02065c1c add1_be8  # ssl.o
+0x02065c38 rcv_finished  # ssl.o
+0x02065ce8 finished_sha1  # ssl.o
+0x02065d88 finished_md5  # ssl.o
+0x02065e28 rcv_client_key_exchange  # ssl.o
+0x02065e60 create_key_block  # ssl.o
+0x02065fe0 create_master_secret  # ssl.o
+0x02066024 create_ms_sub  # ssl.o
+0x0206609c decrypt_premaster_secret  # ssl.o
+0x02066214 client_hello  # ssl.o
+0x02066290 client_hello_v2  # ssl.o
+0x02066328 version_ok  # ssl.o
+0x02066334 select_method  # ssl.o
+0x02066378 has_method  # ssl.o
+0x020663b0 rcv_server_hello  # ssl.o
+0x02066448 rcv_certificate  # ssl.o
+0x02066624 compare_fqdn  # ssl.o
+0x02066684 chars_till_end  # ssl.o
+0x0206669c auth_cert  # ssl.o
+0x02066790 validate_signature  # ssl.o
+0x020668cc cert_item  # ssl.o
+0x02066d2c cert_item_len  # ssl.o
+0x02066d7c get_rootCA  # ssl.o
+0x02066df0 exit_computebound  # ssl.o
+0x02066e0c enter_computebound  # ssl.o
+0x02066e4c CPS_SetSslHandshakePriority  # ssl.o
+0x02066e58 date2sec  # ssl.o
+0x02066e80 purge_session  # ssl.o
+0x02066ed0 cache_session  # ssl.o
+0x02066f88 find_session_from_IP  # ssl.o
+0x02067004 find_session_from_id  # ssl.o
+0x02067074 CPSi_md5_result  # md5.o
+0x020675b4 md5_long_from_char  # md5.o
+0x020675c4 md5_char_from_long  # md5.o
+0x020675d4 CPSi_sha1_result_prng  # sha1.o
+0x020675fc CPSi_sha1_result  # sha1.o
+0x02067cfc sha1_long_from_char  # sha1.o
+0x02067d2c sha1_char_from_long  # sha1.o
+0x02067d58 sha1_R  # sha1.o (static R)
+0x02067d94 CPSi_rc4_crypt  # arc4.o
+0x02067de4 CPSi_rc4_init  # arc4.o
+# called at the same place as in the reference objects (tools/orderalign.py)
+0x02000b60 OSi_ReferSymbol
+0x02061f5c CPSi_TcpWrite2Raw
+0x020621a0 CPSi_SocConsumeRaw
+0x02062250 CPSi_TcpReadRaw
+0x02062374 CPSi_TcpShutdownRaw
+0x0206241c CPSi_TcpConnectRaw
+0x020624d8 CPSi_TcpListenRaw
+0x0207353c OS_SetThreadPriority
+0x02079300 RTC_GetDate
+0x0207936c RTC_GetTime
+# called at the same place as in the reference objects (tools/orderalign.py)
+0x02060ae0 SOC_U32to4U8
+0x02060bbc SOC_Cleanup
+0x02060bc4 SOC_Startup
+0x020625c8 CPS_SocRegister
+0x0206ac88 NNS_FndFreeToExpHeap
+0x0206ace4 NNS_FndDestroyExpHeap
+0x0206acec NNS_FndCreateExpHeapEx
+0x0206b394 NNS_G2dFontGetCharWidthsFromIndex
+0x0206b3c4 NNS_G2dFontFindGlyphIndex
+0x0206b4ac NNS_G2dArrangeOBJ1D
+0x0206b6d8 NNSi_G2dCalcRequiredOBJ
+0x0206b80c NNS_G2dCharCanvasInitForOBJ1D
+0x0206b8b8 NNS_G2dCharCanvasDrawChar
+0x0206fb8c GX_DispOff
+0x0206fbb8 GX_DispOn
+0x0206fc54 GXx_SetMasterBrightness_
+0x020705f4 GX_DisableBankForBG
+0x02070604 GX_DisableBankForOBJ
+0x02070614 GX_DisableBankForBGExtPltt
+0x02070634 GX_DisableBankForOBJExtPltt
+0x02070654 GX_DisableBankForTex
+0x02070664 GX_DisableBankForTexPltt
+0x02070674 GX_DisableBankForClearImage
+0x02070684 GX_DisableBankForARM7
+0x02070694 GX_DisableBankForLCDC
+0x020706a4 GX_DisableBankForSubBG
+0x020706b4 GX_DisableBankForSubOBJ
+0x020706c4 GX_DisableBankForSubBGExtPltt
+0x020706e4 GX_DisableBankForSubOBJExtPltt
+0x020768d0 FS_ReleaseArchiveName
+0x02076964 FS_UnloadArchive
+0x02076a8c FS_UnloadArchiveTables
+0x02078714 TP_WaitBusy
+0x02078724 TP_CheckError
+0x0207914c PMi_SendLEDPatternCommand
+0x02079198 PM_GetLEDPattern
+0x0207c554 WM_MeasureChannel
+0x0208030c MATHi_CRC16InitTableRev
+0x020803e0 MATH_CalcCRC16
+0x02085b34 wcslen
+# aligned with reference objects of another build (tools/orderalign.py)
+0x0205ed5c SOCLi_CommandPacketHandler  # socl_command.c
+0x0205edc4 SOCLi_ExecCommandPacketInCtrlPipe  # socl_command.c
+0x0205edd8 SOCLi_ExecCommandPacketInSendPipe  # socl_command.c
+0x0205ede4 SOCLi_ExecCommandPacketInRecvPipe  # socl_command.c
+0x0205edf0 SOCLi_ExecCommandPacket  # socl_command.c
+0x0205ee38 SOCLi_SendCommandPacketToCtrlPipe  # socl_command.c
+0x0205ee4c SOCLi_SendCommandPacket  # socl_command.c
+0x0205ee94 SOCLi_GetCtrlPipe  # socl_command.c
+0x0205eea0 SOCLi_FreeCommandPacket  # socl_command.c
+0x0205eebc SOCLi_CreateCommandPacket  # socl_command.c
+0x0205eee4 SOCLi_AllocCommandPacket  # socl_command.c
+0x0205efb0 SOCLi_InitCommandPipe  # socl_create.c
+0x0205f000 SOCLi_InitSocketBuffer  # socl_create.c
+0x0205f01c SOCLi_InitSocket  # socl_create.c
+0x0205f100 SOCLi_GetSizeCommandPipe  # socl_create.c
+0x0205f120 SOCLi_GetSizeSocket  # socl_create.c
+0x0205f188 SOCLi_StartupSocket  # socl_create.c
+0x0205f1d4 SOCLi_CreateSocketCallBack  # socl_create.c
+0x0205f268 SOCLi_ListenAcceptCallBack  # socl_listen_accept.c
+0x0205f2c4 SOCL_ListenAccept  # socl_listen_accept.c
+0x0205f4dc SOCLi_BindCallBack  # socl_bind.c
+0x0205f550 SOCLi_ExecBindCommand  # socl_bind.c
+0x0205f700 SOCLi_UdpRecvCallback  # socl_read.c
+0x0205f7d8 SOCLi_ReadUdpBuffer  # socl_read.c
+0x0205f8cc SOCLi_ConsumeCPSBuffer  # socl_read.c
+0x0205f8fc SOCLi_ConsumeCallBack  # socl_read.c
+0x0205f908 SOCLi_ConsumeBuffer  # socl_read.c
+0x0205f950 SOCLi_ReadCallBack  # socl_read.c
+0x0205fa28 SOCLi_ExecReadCommand  # socl_read.c
+0x0205fa5c SOCLi_ReadCPSBuffer  # socl_read.c
+0x0205faac SOCLi_CopyCPSBuffer  # socl_read.c
+0x0205fb74 SOCLi_ReadBuffer  # socl_read.c
+0x0205fbcc SOCLi_ReadAndConsumeBuffer  # socl_read.c
+0x0205ff08 SOCLi_ExecWriteCommand  # socl_write.c
+0x02060030 SOCLi_GetWriteBufferFreeSize  # socl_write.c
+0x02060054 SOCLi_AllocWriteBuffer  # socl_write.c
+0x020600c4 SOCLi_WriteBuffer  # socl_write.c
+0x02060270 SOCL_WriteBlock  # socl_write.c
+0x020604ac SOCLi_CloseCallBack  # socl_close.c
+0x020605e8 SOCL_IsClosed  # socl_close.c
+0x020607a8 SOCL_GetResolver  # socl_resolve.c
+0x0206098c SOCL_SocketIsInTrash  # socl_list.c
+0x020609b0 SOCL_SocketIsInvalid  # socl_list.c
+0x020609d8 SOCLi_SocketUnregisterTrash  # socl_list.c
+0x020609e8 SOCLi_SocketGetNextPtr  # socl_list.c
+0x02060a00 SOCLi_SocketUnregisterList  # socl_list.c
+0x02060a18 SOCLi_SocketUnregister  # socl_list.c
+0x02060a28 SOCLi_SocketRegisterTrash  # socl_list.c
+0x02060a38 SOCLi_SocketRegisterList  # socl_list.c
+0x02060a40 SOCLi_SocketRegister  # socl_list.c
+0x02060da8 SOC_GetResolver  # soc.c
+0x02061844 dhcp_send_request  # network.c
+0x020618e4 dhcp_send_discover  # network.c
+0x02061958 pad_mem  # network.c
+0x02061978 dhcp_setcommon  # network.c
+0x02061e10 CPS_SocGetLength  # network.c
+0x02061e64 CPS_SocWrite  # network.c
+0x02061ed4 CPSi_SocWrite2  # network.c
+0x020620b0 tcp_write_do2  # network.c
+0x020620dc tcp_write_do  # network.c
+0x02062170 CPS_SocConsume  # network.c
+0x02062200 CPS_SocRead  # network.c
+0x020622b0 udp_read_raw  # network.c
+0x020622ec CPS_TcpClose  # network.c
+0x02062348 CPS_TcpShutdown  # network.c
+0x020623b0 CPS_SocWho  # network.c
+0x020623e4 CPS_TcpConnect  # network.c
+0x02062494 CPS_TcpListen  # network.c
+0x0206251c CPS_SocRelease  # network.c
+0x02062534 CPS_SocUse  # network.c
+0x02062554 CPS_SocBind  # network.c
+0x020625b8 CPS_SocUnRegister  # network.c
+0x020625d8 get_seqno  # network.c
+0x02062604 CPS_SocGetEport  # network.c
+0x02062668 tcpip  # network.c
+0x020626b4 dispatch_ip  # network.c
+0x020627e0 check_frag  # network.c
+0x020629e8 dispatch_udp  # network.c
+0x02062b3c dispatch_tcp  # network.c
+0x02062c10 dt_rst  # network.c
+0x02062c3c dt_fin  # network.c
+0x02062ccc dt_ack  # network.c
+0x02062ed0 dt_synack  # network.c
+0x02062f78 dt_syn  # network.c
+0x02063014 find_specific_socket  # network.c
+0x0206306c dt_syn_listen  # network.c
+0x02063104 tcp_send_rst  # network.c
+0x020631d4 tcp_send_finack  # network.c
+0x020631e0 tcp_send_ack  # network.c
+0x020631ec tcp_send_handshake  # network.c
+0x0206323c no_need_inq  # network.c
+0x0206325c parse_mss  # network.c
+0x020632bc find_socket  # network.c
+0x02063308 check_socket  # network.c
+0x02063388 check_listener  # network.c
+0x02063410 dispatch_icmp  # network.c
+0x020634a4 valid_IP  # network.c
+0x020634c0 process_icmp_reply  # network.c
+0x02063570 reply_icmp  # network.c
+0x02063604 dispatch_arp  # network.c
+0x020636f0 reply_arp  # network.c
+0x0206376c send_tcp  # network.c
+0x0206391c send_udp  # network.c
+0x020639f4 send_ping  # network.c
+0x02063a68 send_ip  # network.c
+0x02063be0 send_ip_frag  # network.c
+0x02063cbc send_ether  # network.c
+0x02063d68 reg_arpcache  # network.c
+0x02063e30 arprequest  # network.c
+0x02063e88 send_arprequest  # network.c
+0x02063f2c inq_arpcache  # network.c
+0x02063fb8 throw_packet  # network.c
+0x02063ff4 receive_packet  # network.c
+0x02064084 CPSi_RecvCallbackFunc  # network.c
+0x020640b8 put_in_buffer  # network.c
+0x02064208 send_packet  # network.c
+0x02064250 maccmp  # network.c
+0x02064278 ip_isme  # network.c
+0x020642d0 is_multicast  # network.c
+0x020642ec is_broadcast  # network.c
+0x0206431c get_targetip  # network.c
+0x02064338 ip_islocal  # network.c
+0x02064374 check_tcpudpsum  # network.c
+0x020643c4 calc_checksum  # network.c
+0x020643dc invert_checksum  # network.c
+0x020643f0 calc_checksum_do  # network.c
+0x020644a8 CPS_Cleanup  # network.c
+0x020644ec CPS_SetScavengerCallback  # network.c
+0x020644f8 CPS_CalmDown  # network.c
+0x02064538 CPS_Startup  # network.c
+0x02064708 default_link_is_on  # network.c
+0x0206470c empty_func  # network.c
+0x02064710 yield_thread  # network.c
+0x02064734 reset_network_vars  # network.c

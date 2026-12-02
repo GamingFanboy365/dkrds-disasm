@@ -1735,8 +1735,8 @@ WM_SetLifeTime: @ 0x0207dc14
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207dc50
-func_0207dc50: @ 0x0207dc50
+	thumb_func_start WM_MeasureChannel
+WM_MeasureChannel: @ 0x0207dc50
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r7, r0, #0
@@ -8417,7 +8417,7 @@ func_02080d7c: @ 0x02080d7c
 .L02080d94:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02074c2c
+	bl OS_SetThreadPriority
 	adds r0, r6, #0
 	bl OS_SleepThread
 	adds r0, r5, #0
@@ -8439,7 +8439,7 @@ func_02080d7c: @ 0x02080d7c
 	ldr r1, [r4, #4]
 	adds r0, r5, #0
 	lsrs r1, r1, #1
-	bl func_02074c2c
+	bl OS_SetThreadPriority
 	adds r0, r7, #0
 	blx OS_RestoreInterrupts
 	ldr r1, [r4, #8]
@@ -8480,7 +8480,7 @@ func_02080d7c: @ 0x02080d7c
 	cmp r1, r0
 	beq .L02080e1c
 	adds r0, r5, #0
-	bl func_02074c2c
+	bl OS_SetThreadPriority
 .L02080e1c:
 	movs r0, #0
 	str r0, [r4]

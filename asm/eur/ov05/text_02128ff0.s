@@ -49,7 +49,7 @@ ov05_func_02128ff0: @ 0x02128ff0
 	add sp, #8
 	pop {r4, pc}
 .Lov05_0212904e:
-	bl ov05_func_02129e9c
+	bl DWCi_SNDlStop
 	movs r2, #0
 	ldr r0, ov05_data_02129068 @ =0x0214a408
 	ldr r1, [r0]
@@ -113,9 +113,9 @@ ov05_func_02129070: @ 0x02129070
 	cmp r0, #0
 	beq .Lov05_02129170
 	movs r0, #0x16
-	bl ov05_func_02129edc
+	bl DWCi_SNDlPlay
 	movs r0, #0
-	bl ov05_func_02129ec8
+	bl DWCi_SNDlSetVolume
 	movs r2, #1
 	ldr r0, ov05_data_02129174 @ =0x0214a408
 	ldr r1, [r0]
@@ -253,13 +253,13 @@ ov05_func_021291b8: @ 0x021291b8
 	ldr r1, ov05_data_021291dc @ =0x0214a408
 	ldr r1, [r1]
 	ldr r1, [r1, #0xc]
-	bl ov05_func_0212f2fc
+	bl DWCi_TSKlDeleteEx
 	ldr r0, ov05_data_021291dc @ =0x0214a408
 	ldr r0, [r0]
 	ldr r0, [r0]
-	bl ov05_func_0212d8d0
+	bl DWCi_CELLlDelete
 	ldr r0, ov05_data_021291dc @ =0x0214a408
-	bl ov05_func_0212e6c0
+	bl DWCi_HEAPlFree_
 	add sp, #4
 	pop {pc}
 ov05_data_021291dc: @ 0x021291dc
@@ -288,12 +288,12 @@ ov05_func_021291e0: @ 0x021291e0
 	adds r1, r4, #0
 	ldr r2, [r2]
 	adds r2, #0x10
-	bl ov05_func_0212e404
+	bl DWCi_InputCoord
 	movs r0, #0
 	ldr r1, ov05_data_02129260 @ =0x02141f6c
 	ldrb r1, [r1, r5]
 	movs r2, #1
-	bl ov05_func_0212db28
+	bl DWCi_CEINlSetExCell
 	ldr r1, ov05_data_0212925c @ =0x0214a408
 	ldr r2, [r1]
 	str r0, [r2]
@@ -304,19 +304,19 @@ ov05_func_021291e0: @ 0x021291e0
 	adds r2, r7, #0
 	ldr r3, [sp, #0x18]
 	adds r3, r4, r3
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	ldr r0, ov05_data_0212925c @ =0x0214a408
 	ldr r0, [r0]
 	ldr r0, [r0]
 	movs r1, #0
 	mvns r1, r1
 	movs r2, #1
-	bl ov05_func_0212d6e4
+	bl DWCi_CELLlSetPriority
 	movs r0, #0
 	ldr r1, ov05_data_02129264 @ =0x02129071
 	adds r2, r0, #0
 	movs r3, #0x80
-	bl ov05_func_0212f378
+	bl DWCi_TSKlForm
 	ldr r1, ov05_data_0212925c @ =0x0214a408
 	ldr r1, [r1]
 	str r0, [r1, #0xc]
@@ -766,7 +766,7 @@ ov05_func_0212958c: @ 0x0212958c
 	cmp r0, r4
 	bne .Lov05_02129598
 	ldr r0, ov05_data_021295a8 @ =0x0214a40c
-	bl ov05_func_0212e6c0
+	bl DWCi_HEAPlFree_
 .Lov05_021295a6:
 	pop {r4, pc}
 ov05_data_021295a8: @ 0x021295a8
@@ -795,8 +795,8 @@ ov05_data_021295cc: @ 0x021295cc
 ov05_data_021295d0: @ 0x021295d0
 	.word 0x00001e60
 
-	thumb_func_start ov05_func_021295d4
-ov05_func_021295d4: @ 0x021295d4
+	thumb_func_start ascii2hex
+ascii2hex: @ 0x021295d4
 	cmp r0, #0x39
 	bhi .Lov05_021295dc
 	subs r0, #0x30
@@ -810,8 +810,8 @@ ov05_func_021295d4: @ 0x021295d4
 	subs r0, #0x57
 	bx lr
 
-	thumb_func_start ov05_func_021295e8
-ov05_func_021295e8: @ 0x021295e8
+	thumb_func_start DWCi_SETTINGlConvAddress
+DWCi_SETTINGlConvAddress: @ 0x021295e8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	str r0, [sp]
@@ -855,8 +855,8 @@ ov05_func_021295e8: @ 0x021295e8
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0212963c
-ov05_func_0212963c: @ 0x0212963c
+	thumb_func_start write
+write: @ 0x0212963c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -945,7 +945,7 @@ ov05_func_0212963c: @ 0x0212963c
 	adds r0, r1, r0
 	adds r1, r1, r4
 	movs r2, #0xfe
-	bl func_02081ae0
+	bl MATH_CalcCRC16
 	ldr r1, [r7]
 	adds r1, r1, r4
 	adds r1, #0xfe
@@ -958,15 +958,15 @@ ov05_func_0212963c: @ 0x0212963c
 	cmp r6, #4
 	blt .Lov05_021296d6
 	movs r1, #0x20
-	bl ov05_func_0212e70c
+	bl DWCi_HEAPlAllocEx
 	adds r2, r0, #0
 	str r2, [sp]
 	ldr r0, ov05_data_0212971c @ =0x0214a410
 	ldr r0, [r0]
 	add r1, sp, #4
-	bl ov05_func_0213e178
+	bl DWCi_BACKUPlWritePage
 	add r0, sp, #0
-	bl ov05_func_0212e6c0
+	bl DWCi_HEAPlFree_
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 ov05_data_0212971c: @ 0x0212971c
@@ -978,8 +978,8 @@ ov05_data_02129724: @ 0x02129724
 ov05_data_02129728: @ 0x02129728
 	.word 0x00000100
 
-	thumb_func_start ov05_func_0212972c
-ov05_func_0212972c: @ 0x0212972c
+	thumb_func_start DWCi_SETTINGlEraseAll
+DWCi_SETTINGlEraseAll: @ 0x0212972c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	movs r0, #0
@@ -1002,9 +1002,9 @@ ov05_func_0212972c: @ 0x0212972c
 	cmp r5, #3
 	blt .Lov05_02129746
 	add r0, sp, #0
-	bl ov05_func_0213e900
+	bl DWCi_AUTH_GetNewWiFiInfo
 	add r0, sp, #0
-	bl ov05_func_0213dad0
+	bl DWCi_BACKUPlConvWifiInfo
 	adds r6, r0, #0
 	movs r4, #0
 	adds r5, r4, #0
@@ -1024,7 +1024,7 @@ ov05_func_0212972c: @ 0x0212972c
 	movs r4, #0
 .Lov05_02129784:
 	adds r0, r4, #0
-	bl ov05_func_0212963c
+	bl write
 	adds3 r4, r4, 1
 	cmp r4, #4
 	blt .Lov05_02129784
@@ -1037,8 +1037,8 @@ ov05_data_02129798: @ 0x02129798
 ov05_data_0212979c: @ 0x0212979c
 	.word 0x00000100
 
-	thumb_func_start ov05_func_021297a0
-ov05_func_021297a0: @ 0x021297a0
+	thumb_func_start DWCi_SETTINGlErasePage
+DWCi_SETTINGlErasePage: @ 0x021297a0
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -1054,14 +1054,14 @@ ov05_func_021297a0: @ 0x021297a0
 	adds r4, #0xe7
 	strb r0, [r4]
 	adds r0, r5, #0
-	bl ov05_func_0212963c
+	bl write
 	add sp, #4
 	pop {r4, r5, pc}
 ov05_data_021297c8: @ 0x021297c8
 	.word 0x0214a410
 
-	thumb_func_start ov05_func_021297cc
-ov05_func_021297cc: @ 0x021297cc
+	thumb_func_start DWCi_SETTINGlGetMemMap
+DWCi_SETTINGlGetMemMap: @ 0x021297cc
 	ldr r0, ov05_data_021297d4 @ =0x0214a410
 	ldr r0, [r0]
 	bx lr
@@ -1069,8 +1069,8 @@ ov05_func_021297cc: @ 0x021297cc
 ov05_data_021297d4: @ 0x021297d4
 	.word 0x0214a410
 
-	thumb_func_start ov05_func_021297d8
-ov05_func_021297d8: @ 0x021297d8
+	thumb_func_start DWCi_SETTINGlSetAoss
+DWCi_SETTINGlSetAoss: @ 0x021297d8
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -1173,7 +1173,7 @@ ov05_func_021297d8: @ 0x021297d8
 	strb r1, [r0]
 	adds r4, #0xf6
 	strb r1, [r4]
-	bl ov05_func_021299b8
+	bl DWCi_SETTINGlSet
 	add sp, #4
 	pop {r4, r5, pc}
 ov05_data_021298c4: @ 0x021298c4
@@ -1181,8 +1181,8 @@ ov05_data_021298c4: @ 0x021298c4
 ov05_data_021298c8: @ 0x021298c8
 	.word 0x00000400
 
-	thumb_func_start ov05_func_021298cc
-ov05_func_021298cc: @ 0x021298cc
+	thumb_func_start DWCi_SETTINGlSetRaku
+DWCi_SETTINGlSetRaku: @ 0x021298cc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -1295,7 +1295,7 @@ ov05_func_021298cc: @ 0x021298cc
 	adds r0, #0xf6
 	str r0, [sp]
 	strb r1, [r0]
-	bl ov05_func_021299b8
+	bl DWCi_SETTINGlSet
 	add sp, #4
 	pop {r4, r5, r6, r7, pc}
 ov05_data_021299b0: @ 0x021299b0
@@ -1303,8 +1303,8 @@ ov05_data_021299b0: @ 0x021299b0
 ov05_data_021299b4: @ 0x021299b4
 	.word 0x00000400
 
-	thumb_func_start ov05_func_021299b8
-ov05_func_021299b8: @ 0x021299b8
+	thumb_func_start DWCi_SETTINGlSet
+DWCi_SETTINGlSet: @ 0x021299b8
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r0, ov05_data_02129a6c @ =0x0214a410
@@ -1362,7 +1362,7 @@ ov05_func_021299b8: @ 0x021299b8
 	blx MI_CpuCopy8
 	adds r0, r5, #0
 	adds r0, #0xf0
-	bl ov05_func_0213e0c4
+	bl DWCi_BACKUPlConvMaskCidr
 	adds r1, r4, #0
 	adds r1, #0xd0
 	strb r0, [r1]
@@ -1388,7 +1388,7 @@ ov05_func_021299b8: @ 0x021299b8
 .Lov05_02129a5e:
 	adds r5, #0xf4
 	ldrb r0, [r5]
-	bl ov05_func_0212963c
+	bl write
 	add sp, #4
 	pop {r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -1397,8 +1397,8 @@ ov05_data_02129a6c: @ 0x02129a6c
 ov05_data_02129a70: @ 0x02129a70
 	.word 0x00000400
 
-	thumb_func_start ov05_func_02129a74
-ov05_func_02129a74: @ 0x02129a74
+	thumb_func_start DWCi_SETTINGlSetSetting
+DWCi_SETTINGlSetSetting: @ 0x02129a74
 	push {r4, r5, r6, lr}
 	ldr r1, ov05_data_02129b08 @ =0x0214a410
 	ldr r2, [r1]
@@ -1472,7 +1472,7 @@ ov05_func_02129a74: @ 0x02129a74
 	ldr r2, [r1]
 	ldr r1, ov05_data_02129b20 @ =0x000004f0
 	adds r1, r2, r1
-	bl ov05_func_0213e09c
+	bl DWCi_BACKUPlConvMaskAddr
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
 ov05_data_02129b08: @ 0x02129b08
@@ -1490,8 +1490,8 @@ ov05_data_02129b1c: @ 0x02129b1c
 ov05_data_02129b20: @ 0x02129b20
 	.word 0x000004f0
 
-	thumb_func_start ov05_func_02129b24
-ov05_func_02129b24: @ 0x02129b24
+	thumb_func_start DWCi_SETTINGlGetSetType
+DWCi_SETTINGlGetSetType: @ 0x02129b24
 	ldr r1, ov05_data_02129b34 @ =0x0214a410
 	ldr r1, [r1]
 	lsls r0, r0, #8
@@ -1503,8 +1503,8 @@ ov05_func_02129b24: @ 0x02129b24
 ov05_data_02129b34: @ 0x02129b34
 	.word 0x0214a410
 
-	thumb_func_start ov05_func_02129b38
-ov05_func_02129b38: @ 0x02129b38
+	thumb_func_start DWCi_SETTINGlGetDnsS
+DWCi_SETTINGlGetDnsS: @ 0x02129b38
 	push {lr}
 	sub sp, #0xc
 	ldr r1, ov05_data_02129b5c @ =0x0214a410
@@ -1529,8 +1529,8 @@ ov05_data_02129b60: @ 0x02129b60
 ov05_data_02129b64: @ 0x02129b64
 	.word ov05_data_02145aa0
 
-	thumb_func_start ov05_func_02129b68
-ov05_func_02129b68: @ 0x02129b68
+	thumb_func_start DWCi_SETTINGlGetDnsP
+DWCi_SETTINGlGetDnsP: @ 0x02129b68
 	push {lr}
 	sub sp, #0xc
 	ldr r1, ov05_data_02129b8c @ =0x0214a410
@@ -1555,8 +1555,8 @@ ov05_data_02129b90: @ 0x02129b90
 ov05_data_02129b94: @ 0x02129b94
 	.word ov05_data_02145aa0
 
-	thumb_func_start ov05_func_02129b98
-ov05_func_02129b98: @ 0x02129b98
+	thumb_func_start DWCi_SETTINGlGetGateway
+DWCi_SETTINGlGetGateway: @ 0x02129b98
 	push {lr}
 	sub sp, #0xc
 	ldr r1, ov05_data_02129bbc @ =0x0214a410
@@ -1581,8 +1581,8 @@ ov05_data_02129bc0: @ 0x02129bc0
 ov05_data_02129bc4: @ 0x02129bc4
 	.word ov05_data_02145aa0
 
-	thumb_func_start ov05_func_02129bc8
-ov05_func_02129bc8: @ 0x02129bc8
+	thumb_func_start DWCi_SETTINGlGetNetMask
+DWCi_SETTINGlGetNetMask: @ 0x02129bc8
 	push {lr}
 	sub sp, #0xc
 	ldr r1, ov05_data_02129bec @ =0x0214a410
@@ -1607,8 +1607,8 @@ ov05_data_02129bf0: @ 0x02129bf0
 ov05_data_02129bf4: @ 0x02129bf4
 	.word ov05_data_02145aa0
 
-	thumb_func_start ov05_func_02129bf8
-ov05_func_02129bf8: @ 0x02129bf8
+	thumb_func_start DWCi_SETTINGlGetIp
+DWCi_SETTINGlGetIp: @ 0x02129bf8
 	push {lr}
 	sub sp, #0xc
 	ldr r1, ov05_data_02129c1c @ =0x0214a410
@@ -1633,8 +1633,8 @@ ov05_data_02129c20: @ 0x02129c20
 ov05_data_02129c24: @ 0x02129c24
 	.word ov05_data_02145aa0
 
-	thumb_func_start ov05_func_02129c28
-ov05_func_02129c28: @ 0x02129c28
+	thumb_func_start DWCi_SETTINGlGetSsid
+DWCi_SETTINGlGetSsid: @ 0x02129c28
 	adds r1, r0, #0
 	ldr r0, ov05_data_02129c38 @ =0x0214a410
 	ldr r2, [r0]
@@ -1650,8 +1650,8 @@ ov05_data_02129c3c: @ 0x02129c3c
 ov05_data_02129c40: @ 0x02129c40
 	.word MI_CpuCopy8
 
-	thumb_func_start ov05_func_02129c44
-ov05_func_02129c44: @ 0x02129c44
+	thumb_func_start DWCi_SETTINGlSetDnsS
+DWCi_SETTINGlSetDnsS: @ 0x02129c44
 	ldr r1, ov05_data_02129c50 @ =0x0214a410
 	ldr r2, [r1]
 	ldr r1, ov05_data_02129c54 @ =0x000004cc
@@ -1663,10 +1663,10 @@ ov05_data_02129c50: @ 0x02129c50
 ov05_data_02129c54: @ 0x02129c54
 	.word 0x000004cc
 ov05_data_02129c58: @ 0x02129c58
-	.word ov05_func_021295e8
+	.word DWCi_SETTINGlConvAddress
 
-	thumb_func_start ov05_func_02129c5c
-ov05_func_02129c5c: @ 0x02129c5c
+	thumb_func_start DWCi_SETTINGlSetDnsP
+DWCi_SETTINGlSetDnsP: @ 0x02129c5c
 	ldr r1, ov05_data_02129c68 @ =0x0214a410
 	ldr r2, [r1]
 	ldr r1, ov05_data_02129c6c @ =0x000004c8
@@ -1678,10 +1678,10 @@ ov05_data_02129c68: @ 0x02129c68
 ov05_data_02129c6c: @ 0x02129c6c
 	.word 0x000004c8
 ov05_data_02129c70: @ 0x02129c70
-	.word ov05_func_021295e8
+	.word DWCi_SETTINGlConvAddress
 
-	thumb_func_start ov05_func_02129c74
-ov05_func_02129c74: @ 0x02129c74
+	thumb_func_start DWCi_SETTINGlSetGateway
+DWCi_SETTINGlSetGateway: @ 0x02129c74
 	ldr r1, ov05_data_02129c80 @ =0x0214a410
 	ldr r2, [r1]
 	ldr r1, ov05_data_02129c84 @ =0x000004c4
@@ -1693,10 +1693,10 @@ ov05_data_02129c80: @ 0x02129c80
 ov05_data_02129c84: @ 0x02129c84
 	.word 0x000004c4
 ov05_data_02129c88: @ 0x02129c88
-	.word ov05_func_021295e8
+	.word DWCi_SETTINGlConvAddress
 
-	thumb_func_start ov05_func_02129c8c
-ov05_func_02129c8c: @ 0x02129c8c
+	thumb_func_start DWCi_SETTINGlSetNetMask
+DWCi_SETTINGlSetNetMask: @ 0x02129c8c
 	ldr r1, ov05_data_02129c98 @ =0x0214a410
 	ldr r2, [r1]
 	ldr r1, ov05_data_02129c9c @ =0x000004f0
@@ -1708,10 +1708,10 @@ ov05_data_02129c98: @ 0x02129c98
 ov05_data_02129c9c: @ 0x02129c9c
 	.word 0x000004f0
 ov05_data_02129ca0: @ 0x02129ca0
-	.word ov05_func_021295e8
+	.word DWCi_SETTINGlConvAddress
 
-	thumb_func_start ov05_func_02129ca4
-ov05_func_02129ca4: @ 0x02129ca4
+	thumb_func_start DWCi_SETTINGlSetIp
+DWCi_SETTINGlSetIp: @ 0x02129ca4
 	ldr r1, ov05_data_02129cb0 @ =0x0214a410
 	ldr r2, [r1]
 	ldr r1, ov05_data_02129cb4 @ =0x000004c0
@@ -1723,10 +1723,10 @@ ov05_data_02129cb0: @ 0x02129cb0
 ov05_data_02129cb4: @ 0x02129cb4
 	.word 0x000004c0
 ov05_data_02129cb8: @ 0x02129cb8
-	.word ov05_func_021295e8
+	.word DWCi_SETTINGlConvAddress
 
-	thumb_func_start ov05_func_02129cbc
-ov05_func_02129cbc: @ 0x02129cbc
+	thumb_func_start DWCi_SETTINGlSetWep
+DWCi_SETTINGlSetWep: @ 0x02129cbc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
@@ -1739,7 +1739,7 @@ ov05_func_02129cbc: @ 0x02129cbc
 	blx MI_CpuFill8
 	adds r0, r7, #0
 	movs r1, #0x20
-	bl ov05_func_0212f09c
+	bl DWCi_STRlNLen
 	adds r4, r0, #0
 	cmp r4, #0xa
 	bgt .Lov05_02129cea
@@ -1774,11 +1774,11 @@ ov05_func_02129cbc: @ 0x02129cbc
 	ble .Lov05_02129d58
 .Lov05_02129d14:
 	ldrb r0, [r7, r5]
-	bl ov05_func_021295d4
+	bl ascii2hex
 	str r0, [sp]
 	adds r0, r5, #1
 	ldrb r0, [r7, r0]
-	bl ov05_func_021295d4
+	bl ascii2hex
 	ldr r1, [sp]
 	lsls r1, r1, #4
 	adds r0, r1, r0
@@ -1883,8 +1883,8 @@ ov05_data_02129ddc: @ 0x02129ddc
 ov05_data_02129de0: @ 0x02129de0
 	.word 0x000004e6
 
-	thumb_func_start ov05_func_02129de4
-ov05_func_02129de4: @ 0x02129de4
+	thumb_func_start DWCi_SETTINGlSetSsid
+DWCi_SETTINGlSetSsid: @ 0x02129de4
 	push {lr}
 	sub sp, #4
 	ldr r1, ov05_data_02129e04 @ =0x0214a410
@@ -1907,8 +1907,8 @@ ov05_data_02129e08: @ 0x02129e08
 ov05_data_02129e0c: @ 0x02129e0c
 	.word 0x000004e7
 
-	thumb_func_start ov05_func_02129e10
-ov05_func_02129e10: @ 0x02129e10
+	thumb_func_start DWCi_SETTINGlSetDnsAuto
+DWCi_SETTINGlSetDnsAuto: @ 0x02129e10
 	ldr r1, ov05_data_02129e1c @ =0x0214a410
 	ldr r2, [r1]
 	ldr r1, ov05_data_02129e20 @ =0x000004f6
@@ -1920,8 +1920,8 @@ ov05_data_02129e1c: @ 0x02129e1c
 ov05_data_02129e20: @ 0x02129e20
 	.word 0x000004f6
 
-	thumb_func_start ov05_func_02129e24
-ov05_func_02129e24: @ 0x02129e24
+	thumb_func_start DWCi_SETTINGlSetIpAuto
+DWCi_SETTINGlSetIpAuto: @ 0x02129e24
 	ldr r1, ov05_data_02129e30 @ =0x0214a410
 	ldr r2, [r1]
 	ldr r1, ov05_data_02129e34 @ =0x000004f5
@@ -1933,8 +1933,8 @@ ov05_data_02129e30: @ 0x02129e30
 ov05_data_02129e34: @ 0x02129e34
 	.word 0x000004f5
 
-	thumb_func_start ov05_func_02129e38
-ov05_func_02129e38: @ 0x02129e38
+	thumb_func_start DWCi_SETTIGNlGet
+DWCi_SETTIGNlGet: @ 0x02129e38
 	ldr r0, ov05_data_02129e44 @ =0x0214a410
 	ldr r1, [r0]
 	ldr r0, ov05_data_02129e48 @ =0x00000400
@@ -1946,8 +1946,8 @@ ov05_data_02129e44: @ 0x02129e44
 ov05_data_02129e48: @ 0x02129e48
 	.word 0x00000400
 
-	thumb_func_start ov05_func_02129e4c
-ov05_func_02129e4c: @ 0x02129e4c
+	thumb_func_start DWCi_SETTIGNlEnd
+DWCi_SETTIGNlEnd: @ 0x02129e4c
 	ldr r0, ov05_data_02129e54 @ =0x0214a410
 	ldr r3, ov05_data_02129e58 @ =0x0212e6c1
 	bx r3
@@ -1955,24 +1955,24 @@ ov05_func_02129e4c: @ 0x02129e4c
 ov05_data_02129e54: @ 0x02129e54
 	.word 0x0214a410
 ov05_data_02129e58: @ 0x02129e58
-	.word ov05_func_0212e6c0
+	.word DWCi_HEAPlFree_
 
-	thumb_func_start ov05_func_02129e5c
-ov05_func_02129e5c: @ 0x02129e5c
+	thumb_func_start DWCi_SETTIGNlInit
+DWCi_SETTIGNlInit: @ 0x02129e5c
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_02129e84 @ =0x000006f8
 	movs r1, #0x20
-	bl ov05_func_0212e70c
+	bl DWCi_HEAPlAllocEx
 	ldr r1, ov05_data_02129e88 @ =0x0214a410
 	str r0, [r1]
 	ldr r1, ov05_data_02129e8c @ =0x000004f8
 	adds r0, r0, r1
 	ldr r1, ov05_data_02129e90 @ =0x0000a001
-	bl func_02081a0c
+	bl MATHi_CRC16InitTableRev
 	ldr r0, ov05_data_02129e88 @ =0x0214a410
 	ldr r0, [r0]
-	bl ov05_func_0213e1e0
+	bl DWCi_BACKUPlRead
 	add sp, #4
 	pop {pc}
 	.byte 0xc0, 0x46
@@ -1985,15 +1985,15 @@ ov05_data_02129e8c: @ 0x02129e8c
 ov05_data_02129e90: @ 0x02129e90
 	.word 0x0000a001
 
-	thumb_func_start ov05_func_02129e94
-ov05_func_02129e94: @ 0x02129e94
+	thumb_func_start taskSound
+taskSound: @ 0x02129e94
 	ldr r3, ov05_data_02129e98 @ =0x0206ddc9
 	bx r3
 ov05_data_02129e98: @ 0x02129e98
 	.word func_0206ddc8
 
-	thumb_func_start ov05_func_02129e9c
-ov05_func_02129e9c: @ 0x02129e9c
+	thumb_func_start DWCi_SNDlStop
+DWCi_SNDlStop: @ 0x02129e9c
 	ldr r0, ov05_data_02129ea8 @ =0x0214a414
 	ldr r0, [r0]
 	adds r0, #0x90
@@ -2005,8 +2005,8 @@ ov05_data_02129ea8: @ 0x02129ea8
 ov05_data_02129eac: @ 0x02129eac
 	.word func_0206e7a8
 
-	thumb_func_start ov05_func_02129eb0
-ov05_func_02129eb0: @ 0x02129eb0
+	thumb_func_start DWCi_SNDlSetPitch
+DWCi_SNDlSetPitch: @ 0x02129eb0
 	adds r3, r0, #0
 	adds r2, r1, #0
 	ldr r0, ov05_data_02129ec0 @ =0x0214a414
@@ -2020,8 +2020,8 @@ ov05_data_02129ec0: @ 0x02129ec0
 ov05_data_02129ec4: @ 0x02129ec4
 	.word func_0206e6b8
 
-	thumb_func_start ov05_func_02129ec8
-ov05_func_02129ec8: @ 0x02129ec8
+	thumb_func_start DWCi_SNDlSetVolume
+DWCi_SNDlSetVolume: @ 0x02129ec8
 	adds r1, r0, #0
 	ldr r0, ov05_data_02129ed4 @ =0x0214a414
 	ldr r0, [r0]
@@ -2033,8 +2033,8 @@ ov05_data_02129ed4: @ 0x02129ed4
 ov05_data_02129ed8: @ 0x02129ed8
 	.word func_0206e73c
 
-	thumb_func_start ov05_func_02129edc
-ov05_func_02129edc: @ 0x02129edc
+	thumb_func_start DWCi_SNDlPlay
+DWCi_SNDlPlay: @ 0x02129edc
 	adds r2, r0, #0
 	ldr r0, ov05_data_02129eec @ =0x0214a414
 	ldr r0, [r0]
@@ -2048,8 +2048,8 @@ ov05_data_02129eec: @ 0x02129eec
 ov05_data_02129ef0: @ 0x02129ef0
 	.word func_0206facc
 
-	thumb_func_start ov05_func_02129ef4
-ov05_func_02129ef4: @ 0x02129ef4
+	thumb_func_start DWCi_SNDlEnd
+DWCi_SNDlEnd: @ 0x02129ef4
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -2057,27 +2057,27 @@ ov05_func_02129ef4: @ 0x02129ef4
 	ldr r1, [r1]
 	adds r1, #0x98
 	ldr r1, [r1]
-	bl ov05_func_0212f304
+	bl DWCi_TSKlDelete
 	ldr r0, ov05_data_02129f10 @ =0x0214a414
-	bl ov05_func_0212e6c0
+	bl DWCi_HEAPlFree_
 	add sp, #4
 	pop {pc}
 ov05_data_02129f10: @ 0x02129f10
 	.word 0x0214a414
 
-	thumb_func_start WFCUtil_InitSound
-WFCUtil_InitSound: @ 0x02129f14
+	thumb_func_start DWCi_SNDlInit
+DWCi_SNDlInit: @ 0x02129f14
 	push {lr}
 	sub sp, #4
 	movs r0, #0x9c
 	movs r1, #4
-	bl ov05_func_0212e70c
+	bl DWCi_HEAPlAllocEx
 	ldr r1, ov05_data_02129f70 @ =0x0214a414
 	str r0, [r1]
 	ldr r0, ov05_data_02129f74 @ =0x02145ab0
 	add r1, sp, #0
 	movs r2, #0x20
-	bl ov05_func_0212d428
+	bl DWCi_ARClReadEx
 	ldr r1, ov05_data_02129f70 @ =0x0214a414
 	ldr r1, [r1]
 	adds r1, #0x94
@@ -2099,7 +2099,7 @@ WFCUtil_InitSound: @ 0x02129f14
 	ldr r1, ov05_data_02129f78 @ =0x02129e95
 	adds r2, r0, #0
 	movs r3, #0xc8
-	bl ov05_func_0212f378
+	bl DWCi_TSKlForm
 	ldr r1, ov05_data_02129f70 @ =0x0214a414
 	ldr r1, [r1]
 	adds r1, #0x98
@@ -2111,10 +2111,10 @@ ov05_data_02129f70: @ 0x02129f70
 ov05_data_02129f74: @ 0x02129f74
 	.word ov05_data_02145ab0
 ov05_data_02129f78: @ 0x02129f78
-	.word ov05_func_02129e94
+	.word taskSound
 
-	thumb_func_start ov05_func_02129f7c
-ov05_func_02129f7c: @ 0x02129f7c
+	thumb_func_start taskChange
+taskChange: @ 0x02129f7c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov05_data_02129fa8 @ =0x0214a418
@@ -2128,34 +2128,34 @@ ov05_func_02129f7c: @ 0x02129f7c
 	bl GXS_LoadBG1Scr
 	ldr r0, ov05_data_02129fa8 @ =0x0214a418
 	ldr r0, [r0]
-	bl ov05_func_0212d400
+	bl DWCi_ARClRelease
 	movs r0, #1
 	adds r1, r4, #0
-	bl ov05_func_0212f304
+	bl DWCi_TSKlDelete
 	pop {r4, pc}
 ov05_data_02129fa8: @ 0x02129fa8
 	.word 0x0214a418
 ov05_data_02129fac: @ 0x02129fac
 	.word 0x00000600
 
-	thumb_func_start ov05_func_02129fb0
-ov05_func_02129fb0: @ 0x02129fb0
+	thumb_func_start DWCi_STEPlChangeScr
+DWCi_STEPlChangeScr: @ 0x02129fb0
 	push {lr}
 	sub sp, #4
 	lsls r1, r0, #2
 	ldr r0, ov05_data_02129fdc @ =0x02145b2c
 	ldr r0, [r0, r1]
-	bl ov05_func_0211c2bc
+	bl DWCi_Char
 	movs r1, #0
 	movs r2, #4
-	bl ov05_func_0212d428
+	bl DWCi_ARClReadEx
 	ldr r1, ov05_data_02129fe0 @ =0x0214a418
 	str r0, [r1]
 	movs r0, #1
 	ldr r1, ov05_data_02129fe4 @ =0x02129f7d
 	movs r2, #0
 	movs r3, #0x78
-	bl ov05_func_0212f378
+	bl DWCi_TSKlForm
 	add sp, #4
 	pop {pc}
 	.byte 0xc0, 0x46
@@ -2164,10 +2164,10 @@ ov05_data_02129fdc: @ 0x02129fdc
 ov05_data_02129fe0: @ 0x02129fe0
 	.word 0x0214a418
 ov05_data_02129fe4: @ 0x02129fe4
-	.word ov05_func_02129f7c
+	.word taskChange
 
-	thumb_func_start ov05_func_02129fe8
-ov05_func_02129fe8: @ 0x02129fe8
+	thumb_func_start DWCi_STEPlIsEnd
+DWCi_STEPlIsEnd: @ 0x02129fe8
 	ldr r0, ov05_data_0212a004 @ =0x0214a41c
 	ldr r0, [r0]
 	cmp r0, #0
@@ -2187,8 +2187,8 @@ ov05_func_02129fe8: @ 0x02129fe8
 ov05_data_0212a004: @ 0x0212a004
 	.word 0x0214a41c
 
-	thumb_func_start ov05_func_0212a008
-ov05_func_0212a008: @ 0x0212a008
+	thumb_func_start taskEnd4
+taskEnd4: @ 0x0212a008
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	str r0, [sp]
@@ -2198,7 +2198,7 @@ ov05_func_0212a008: @ 0x0212a008
 	movs r1, #0
 	add r2, sp, #4
 	add r3, sp, #8
-	bl ov05_func_0212d6c4
+	bl DWCi_CELLlGetPosition
 	ldr r0, [sp, #4]
 	subs r0, #8
 	str r0, [sp, #4]
@@ -2213,7 +2213,7 @@ ov05_func_0212a008: @ 0x0212a008
 	adds r1, r7, #0
 	ldr r2, [sp, #4]
 	ldrh r3, [r5, #2]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	adds3 r5, r5, 4
 	adds3 r4, r4, 4
 	adds3 r6, r6, 1
@@ -2228,20 +2228,20 @@ ov05_func_0212a008: @ 0x0212a008
 	blt .Lov05_0212a078
 	movs r0, #0
 	ldr r1, [sp]
-	bl ov05_func_0212f304
+	bl DWCi_TSKlDelete
 	movs r4, #0
 	adds r5, r4, #0
 	ldr r6, ov05_data_0212a07c @ =0x0214a41c
 .Lov05_0212a062:
 	ldr r0, [r6]
 	ldr r0, [r0, r5]
-	bl ov05_func_0212d8d0
+	bl DWCi_CELLlDelete
 	adds3 r5, r5, 4
 	adds3 r4, r4, 1
 	cmp r4, #5
 	blt .Lov05_0212a062
 	ldr r0, ov05_data_0212a07c @ =0x0214a41c
-	bl ov05_func_0212e6c0
+	bl DWCi_HEAPlFree_
 .Lov05_0212a078:
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
@@ -2254,8 +2254,8 @@ ov05_data_0212a084: @ 0x0212a084
 ov05_data_0212a088: @ 0x0212a088
 	.word 0x00000100
 
-	thumb_func_start ov05_func_0212a08c
-ov05_func_0212a08c: @ 0x0212a08c
+	thumb_func_start taskEnd3
+taskEnd3: @ 0x0212a08c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	str r0, [sp]
@@ -2265,7 +2265,7 @@ ov05_func_0212a08c: @ 0x0212a08c
 	movs r1, #0
 	add r2, sp, #4
 	add r3, sp, #8
-	bl ov05_func_0212d6c4
+	bl DWCi_CELLlGetPosition
 	ldr r1, [sp, #4]
 	subs r1, #8
 	str r1, [sp, #4]
@@ -2285,7 +2285,7 @@ ov05_func_0212a08c: @ 0x0212a08c
 	adds r1, r7, #0
 	ldr r2, [sp, #4]
 	ldrh r3, [r5, #2]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	adds3 r5, r5, 4
 	adds3 r4, r4, 4
 	adds3 r6, r6, 1
@@ -2307,7 +2307,7 @@ ov05_func_0212a08c: @ 0x0212a08c
 	adds r1, r7, #0
 	ldr r2, [sp, #4]
 	ldrh r3, [r5, #2]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	adds3 r5, r5, 4
 	adds3 r4, r4, 4
 	adds3 r6, r6, 1
@@ -2315,7 +2315,7 @@ ov05_func_0212a08c: @ 0x0212a08c
 	blt .Lov05_0212a0e4
 	ldr r0, [sp]
 	ldr r1, ov05_data_0212a118 @ =0x0212a009
-	bl ov05_func_0212f31c
+	bl DWCi_TSKlChangeFunc
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -2326,10 +2326,10 @@ ov05_data_0212a110: @ 0x0212a110
 ov05_data_0212a114: @ 0x0212a114
 	.word ov05_data_02141fec
 ov05_data_0212a118: @ 0x0212a118
-	.word ov05_func_0212a008
+	.word taskEnd4
 
-	thumb_func_start ov05_func_0212a11c
-ov05_func_0212a11c: @ 0x0212a11c
+	thumb_func_start taskEnd2
+taskEnd2: @ 0x0212a11c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	str r0, [sp]
@@ -2339,7 +2339,7 @@ ov05_func_0212a11c: @ 0x0212a11c
 	movs r1, #0
 	add r2, sp, #4
 	add r3, sp, #8
-	bl ov05_func_0212d6c4
+	bl DWCi_CELLlGetPosition
 	ldr r1, [sp, #4]
 	subs r1, #8
 	str r1, [sp, #4]
@@ -2359,7 +2359,7 @@ ov05_func_0212a11c: @ 0x0212a11c
 	adds r1, r7, #0
 	ldr r2, [sp, #4]
 	ldrh r3, [r5, #2]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	adds3 r5, r5, 4
 	adds3 r4, r4, 4
 	adds3 r6, r6, 1
@@ -2381,7 +2381,7 @@ ov05_func_0212a11c: @ 0x0212a11c
 	adds r1, r7, #0
 	ldr r2, [sp, #4]
 	ldrh r3, [r5, #2]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	adds3 r5, r5, 4
 	adds3 r4, r4, 4
 	adds3 r6, r6, 1
@@ -2389,7 +2389,7 @@ ov05_func_0212a11c: @ 0x0212a11c
 	blt .Lov05_0212a174
 	ldr r0, [sp]
 	ldr r1, ov05_data_0212a1a8 @ =0x0212a08d
-	bl ov05_func_0212f31c
+	bl DWCi_TSKlChangeFunc
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -2400,10 +2400,10 @@ ov05_data_0212a1a0: @ 0x0212a1a0
 ov05_data_0212a1a4: @ 0x0212a1a4
 	.word ov05_data_02141ff0
 ov05_data_0212a1a8: @ 0x0212a1a8
-	.word ov05_func_0212a08c
+	.word taskEnd3
 
-	thumb_func_start ov05_func_0212a1ac
-ov05_func_0212a1ac: @ 0x0212a1ac
+	thumb_func_start taskEnd1
+taskEnd1: @ 0x0212a1ac
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	str r0, [sp]
@@ -2413,7 +2413,7 @@ ov05_func_0212a1ac: @ 0x0212a1ac
 	movs r1, #0
 	add r2, sp, #4
 	add r3, sp, #8
-	bl ov05_func_0212d6c4
+	bl DWCi_CELLlGetPosition
 	ldr r1, [sp, #4]
 	subs r1, #8
 	str r1, [sp, #4]
@@ -2433,7 +2433,7 @@ ov05_func_0212a1ac: @ 0x0212a1ac
 	adds r1, r7, #0
 	ldr r2, [sp, #4]
 	ldrh r3, [r5, #2]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	adds3 r5, r5, 4
 	adds3 r4, r4, 4
 	adds3 r6, r6, 1
@@ -2455,7 +2455,7 @@ ov05_func_0212a1ac: @ 0x0212a1ac
 	adds r1, r7, #0
 	ldr r2, [sp, #4]
 	ldrh r3, [r5, #2]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	adds3 r5, r5, 4
 	adds3 r4, r4, 4
 	adds3 r6, r6, 1
@@ -2463,7 +2463,7 @@ ov05_func_0212a1ac: @ 0x0212a1ac
 	blt .Lov05_0212a204
 	ldr r0, [sp]
 	ldr r1, ov05_data_0212a238 @ =0x0212a11d
-	bl ov05_func_0212f31c
+	bl DWCi_TSKlChangeFunc
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -2474,10 +2474,10 @@ ov05_data_0212a230: @ 0x0212a230
 ov05_data_0212a234: @ 0x0212a234
 	.word ov05_data_02141ff4
 ov05_data_0212a238: @ 0x0212a238
-	.word ov05_func_0212a11c
+	.word taskEnd2
 
-	thumb_func_start ov05_func_0212a23c
-ov05_func_0212a23c: @ 0x0212a23c
+	thumb_func_start taskEnd0
+taskEnd0: @ 0x0212a23c
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -2487,7 +2487,7 @@ ov05_func_0212a23c: @ 0x0212a23c
 	movs r1, #0
 	add r2, sp, #0
 	add r3, sp, #4
-	bl ov05_func_0212d6c4
+	bl DWCi_CELLlGetPosition
 	ldr r2, [sp]
 	subs r2, #8
 	str r2, [sp]
@@ -2502,7 +2502,7 @@ ov05_func_0212a23c: @ 0x0212a23c
 	movs r1, #0
 	mvns r1, r1
 	ldrh r3, [r3, #2]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	add sp, #0xc
 	pop {r4, r5, pc}
 .Lov05_0212a276:
@@ -2515,10 +2515,10 @@ ov05_func_0212a23c: @ 0x0212a23c
 	mvns r1, r1
 	adds r2, r5, #0
 	ldrh r3, [r3, #2]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	adds r0, r4, #0
 	ldr r1, ov05_data_0212a2a4 @ =0x0212a1ad
-	bl ov05_func_0212f31c
+	bl DWCi_TSKlChangeFunc
 	add sp, #0xc
 	pop {r4, r5, pc}
 ov05_data_0212a298: @ 0x0212a298
@@ -2528,10 +2528,10 @@ ov05_data_0212a29c: @ 0x0212a29c
 ov05_data_0212a2a0: @ 0x0212a2a0
 	.word ov05_data_02141ff8
 ov05_data_0212a2a4: @ 0x0212a2a4
-	.word ov05_func_0212a1ac
+	.word taskEnd1
 
-	thumb_func_start ov05_func_0212a2a8
-ov05_func_0212a2a8: @ 0x0212a2a8
+	thumb_func_start DWCi_STEPlGet
+DWCi_STEPlGet: @ 0x0212a2a8
 	ldr r0, ov05_data_0212a2bc @ =0x0214a41c
 	ldr r0, [r0]
 	ldr r0, [r0, #0x14]
@@ -2546,8 +2546,8 @@ ov05_func_0212a2a8: @ 0x0212a2a8
 ov05_data_0212a2bc: @ 0x0212a2bc
 	.word 0x0214a41c
 
-	thumb_func_start ov05_func_0212a2c0
-ov05_func_0212a2c0: @ 0x0212a2c0
+	thumb_func_start DWCi_STEPlChange
+DWCi_STEPlChange: @ 0x0212a2c0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	str r0, [sp]
@@ -2572,24 +2572,24 @@ ov05_func_0212a2c0: @ 0x0212a2c0
 	ldr r0, [r0]
 	ldr r0, [r0, r5]
 	ldr r1, [sp, #0xc]
-	bl ov05_func_0212d8c8
+	bl DWCi_CELLlGetObj
 	adds r2, r0, #0
 	movs r0, #1
 	ldrb r1, [r6]
-	bl ov05_func_0212db78
+	bl DWCi_CEINlSet
 	ldr r0, ov05_data_0212a358 @ =0x0214a41c
 	ldr r0, [r0]
 	ldr r0, [r0, r5]
 	adds r1, r4, #0
 	ldr r2, [sp, #0x10]
-	bl ov05_func_0212d6e4
+	bl DWCi_CELLlSetPriority
 	ldr r0, ov05_data_0212a358 @ =0x0214a41c
 	ldr r0, [r0]
 	ldr r0, [r0, r5]
 	adds r1, r4, #0
 	ldrh r2, [r7]
 	ldrh r3, [r7, #2]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	ldr r0, ov05_data_0212a358 @ =0x0214a41c
 	ldr r0, [r0]
 	ldr r0, [r0, r5]
@@ -2597,7 +2597,7 @@ ov05_func_0212a2c0: @ 0x0212a2c0
 	ldr r2, [sp, #0x14]
 	ldr r3, [sp, #8]
 	ldrb r3, [r3]
-	bl ov05_func_0212d7e4
+	bl DWCi_CELLlSetPalette
 	adds r5, #8
 	adds3 r6, r6, 2
 	adds r7, #8
@@ -2610,7 +2610,7 @@ ov05_func_0212a2c0: @ 0x0212a2c0
 	cmp r0, #5
 	blt .Lov05_0212a2e6
 	ldr r0, [sp]
-	bl ov05_func_02129fb0
+	bl DWCi_STEPlChangeScr
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 ov05_data_0212a34c: @ 0x0212a34c
@@ -2622,8 +2622,8 @@ ov05_data_0212a354: @ 0x0212a354
 ov05_data_0212a358: @ 0x0212a358
 	.word 0x0214a41c
 
-	thumb_func_start ov05_func_0212a35c
-ov05_func_0212a35c: @ 0x0212a35c
+	thumb_func_start DWCi_STEPlEnd
+DWCi_STEPlEnd: @ 0x0212a35c
 	push {lr}
 	sub sp, #4
 	movs r1, #1
@@ -2634,7 +2634,7 @@ ov05_func_0212a35c: @ 0x0212a35c
 	ldr r1, ov05_data_0212a384 @ =0x0212a23d
 	adds r2, r0, #0
 	movs r3, #0x78
-	bl ov05_func_0212f378
+	bl DWCi_TSKlForm
 	ldr r1, ov05_data_0212a380 @ =0x0214a41c
 	ldr r1, [r1]
 	str r0, [r1, #0x14]
@@ -2644,15 +2644,15 @@ ov05_func_0212a35c: @ 0x0212a35c
 ov05_data_0212a380: @ 0x0212a380
 	.word 0x0214a41c
 ov05_data_0212a384: @ 0x0212a384
-	.word ov05_func_0212a23c
+	.word taskEnd0
 
-	thumb_func_start ov05_func_0212a388
-ov05_func_0212a388: @ 0x0212a388
+	thumb_func_start taskBegin5
+taskBegin5: @ 0x0212a388
 	push {lr}
 	sub sp, #4
 	adds r1, r0, #0
 	movs r0, #0
-	bl ov05_func_0212f304
+	bl DWCi_TSKlDelete
 	movs r1, #0
 	ldr r0, ov05_data_0212a3a0 @ =0x0214a41c
 	ldr r0, [r0]
@@ -2662,8 +2662,8 @@ ov05_func_0212a388: @ 0x0212a388
 ov05_data_0212a3a0: @ 0x0212a3a0
 	.word 0x0214a41c
 
-	thumb_func_start ov05_func_0212a3a4
-ov05_func_0212a3a4: @ 0x0212a3a4
+	thumb_func_start taskBegin4
+taskBegin4: @ 0x0212a3a4
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -2673,7 +2673,7 @@ ov05_func_0212a3a4: @ 0x0212a3a4
 	movs r1, #0
 	add r2, sp, #0
 	add r3, sp, #4
-	bl ov05_func_0212d6c4
+	bl DWCi_CELLlGetPosition
 	ldr r2, [sp]
 	adds r2, #8
 	str r2, [sp]
@@ -2692,7 +2692,7 @@ ov05_func_0212a3a4: @ 0x0212a3a4
 	movs r1, #0
 	mvns r1, r1
 	ldrh r3, [r3, #2]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	add sp, #0xc
 	pop {r4, r5, pc}
 .Lov05_0212a3e4:
@@ -2705,10 +2705,10 @@ ov05_func_0212a3a4: @ 0x0212a3a4
 	mvns r1, r1
 	adds r2, r5, #0
 	ldrh r3, [r3, #2]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	adds r0, r4, #0
 	ldr r1, ov05_data_0212a418 @ =0x0212a389
-	bl ov05_func_0212f31c
+	bl DWCi_TSKlChangeFunc
 	add sp, #0xc
 	pop {r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -2721,10 +2721,10 @@ ov05_data_0212a410: @ 0x0212a410
 ov05_data_0212a414: @ 0x0212a414
 	.word ov05_data_02141ff8
 ov05_data_0212a418: @ 0x0212a418
-	.word ov05_func_0212a388
+	.word taskBegin5
 
-	thumb_func_start ov05_func_0212a41c
-ov05_func_0212a41c: @ 0x0212a41c
+	thumb_func_start taskBegin3
+taskBegin3: @ 0x0212a41c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	str r0, [sp]
@@ -2734,7 +2734,7 @@ ov05_func_0212a41c: @ 0x0212a41c
 	movs r1, #0
 	add r2, sp, #4
 	add r3, sp, #8
-	bl ov05_func_0212d6c4
+	bl DWCi_CELLlGetPosition
 	ldr r2, [sp, #4]
 	adds r2, #8
 	str r2, [sp, #4]
@@ -2758,7 +2758,7 @@ ov05_func_0212a41c: @ 0x0212a41c
 	adds r1, r7, #0
 	ldr r2, [sp, #4]
 	ldrh r3, [r5, #2]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	adds3 r5, r5, 4
 	adds3 r4, r4, 4
 	adds3 r6, r6, 1
@@ -2780,7 +2780,7 @@ ov05_func_0212a41c: @ 0x0212a41c
 	adds r1, r7, #0
 	ldr r2, [sp, #4]
 	ldrh r3, [r5, #2]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	adds3 r5, r5, 4
 	adds3 r4, r4, 4
 	adds3 r6, r6, 1
@@ -2788,7 +2788,7 @@ ov05_func_0212a41c: @ 0x0212a41c
 	blt .Lov05_0212a47a
 	ldr r0, [sp]
 	ldr r1, ov05_data_0212a4b0 @ =0x0212a3a5
-	bl ov05_func_0212f31c
+	bl DWCi_TSKlChangeFunc
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 ov05_data_0212a4a0: @ 0x0212a4a0
@@ -2800,10 +2800,10 @@ ov05_data_0212a4a8: @ 0x0212a4a8
 ov05_data_0212a4ac: @ 0x0212a4ac
 	.word ov05_data_02141ff4
 ov05_data_0212a4b0: @ 0x0212a4b0
-	.word ov05_func_0212a3a4
+	.word taskBegin4
 
-	thumb_func_start ov05_func_0212a4b4
-ov05_func_0212a4b4: @ 0x0212a4b4
+	thumb_func_start taskBegin2
+taskBegin2: @ 0x0212a4b4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	str r0, [sp]
@@ -2813,7 +2813,7 @@ ov05_func_0212a4b4: @ 0x0212a4b4
 	movs r1, #0
 	add r2, sp, #4
 	add r3, sp, #8
-	bl ov05_func_0212d6c4
+	bl DWCi_CELLlGetPosition
 	ldr r2, [sp, #4]
 	adds r2, #8
 	str r2, [sp, #4]
@@ -2837,7 +2837,7 @@ ov05_func_0212a4b4: @ 0x0212a4b4
 	adds r1, r7, #0
 	ldr r2, [sp, #4]
 	ldrh r3, [r5, #2]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	adds3 r5, r5, 4
 	adds3 r4, r4, 4
 	adds3 r6, r6, 1
@@ -2859,7 +2859,7 @@ ov05_func_0212a4b4: @ 0x0212a4b4
 	adds r1, r7, #0
 	ldr r2, [sp, #4]
 	ldrh r3, [r5, #2]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	adds3 r5, r5, 4
 	adds3 r4, r4, 4
 	adds3 r6, r6, 1
@@ -2867,7 +2867,7 @@ ov05_func_0212a4b4: @ 0x0212a4b4
 	blt .Lov05_0212a512
 	ldr r0, [sp]
 	ldr r1, ov05_data_0212a548 @ =0x0212a41d
-	bl ov05_func_0212f31c
+	bl DWCi_TSKlChangeFunc
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 ov05_data_0212a538: @ 0x0212a538
@@ -2879,10 +2879,10 @@ ov05_data_0212a540: @ 0x0212a540
 ov05_data_0212a544: @ 0x0212a544
 	.word ov05_data_02141ff0
 ov05_data_0212a548: @ 0x0212a548
-	.word ov05_func_0212a41c
+	.word taskBegin3
 
-	thumb_func_start ov05_func_0212a54c
-ov05_func_0212a54c: @ 0x0212a54c
+	thumb_func_start taskBegin1
+taskBegin1: @ 0x0212a54c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	str r0, [sp]
@@ -2892,7 +2892,7 @@ ov05_func_0212a54c: @ 0x0212a54c
 	movs r1, #0
 	add r2, sp, #4
 	add r3, sp, #8
-	bl ov05_func_0212d6c4
+	bl DWCi_CELLlGetPosition
 	ldr r2, [sp, #4]
 	adds r2, #8
 	str r2, [sp, #4]
@@ -2916,7 +2916,7 @@ ov05_func_0212a54c: @ 0x0212a54c
 	adds r1, r7, #0
 	ldr r2, [sp, #4]
 	ldrh r3, [r5, #2]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	adds3 r5, r5, 4
 	adds3 r4, r4, 4
 	adds3 r6, r6, 1
@@ -2938,7 +2938,7 @@ ov05_func_0212a54c: @ 0x0212a54c
 	adds r1, r7, #0
 	ldr r2, [sp, #4]
 	ldrh r3, [r5, #2]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	adds3 r5, r5, 4
 	adds3 r4, r4, 4
 	adds3 r6, r6, 1
@@ -2946,7 +2946,7 @@ ov05_func_0212a54c: @ 0x0212a54c
 	blt .Lov05_0212a5aa
 	ldr r0, [sp]
 	ldr r1, ov05_data_0212a5e0 @ =0x0212a4b5
-	bl ov05_func_0212f31c
+	bl DWCi_TSKlChangeFunc
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 ov05_data_0212a5d0: @ 0x0212a5d0
@@ -2958,10 +2958,10 @@ ov05_data_0212a5d8: @ 0x0212a5d8
 ov05_data_0212a5dc: @ 0x0212a5dc
 	.word ov05_data_02141fec
 ov05_data_0212a5e0: @ 0x0212a5e0
-	.word ov05_func_0212a4b4
+	.word taskBegin2
 
-	thumb_func_start ov05_func_0212a5e4
-ov05_func_0212a5e4: @ 0x0212a5e4
+	thumb_func_start taskBegin0
+taskBegin0: @ 0x0212a5e4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	str r0, [sp]
@@ -2971,7 +2971,7 @@ ov05_func_0212a5e4: @ 0x0212a5e4
 	movs r1, #0
 	add r2, sp, #4
 	add r3, sp, #8
-	bl ov05_func_0212d6c4
+	bl DWCi_CELLlGetPosition
 	ldr r2, [sp, #4]
 	adds r2, #8
 	str r2, [sp, #4]
@@ -2994,7 +2994,7 @@ ov05_func_0212a5e4: @ 0x0212a5e4
 	adds r1, r7, #0
 	ldr r2, [sp, #4]
 	ldrh r3, [r5, #2]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	adds3 r5, r5, 4
 	adds3 r4, r4, 4
 	adds3 r6, r6, 1
@@ -3014,7 +3014,7 @@ ov05_func_0212a5e4: @ 0x0212a5e4
 	adds r1, r7, #0
 	ldr r2, [sp, #4]
 	ldrh r3, [r5, #2]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	adds3 r5, r5, 4
 	adds3 r4, r4, 4
 	adds3 r6, r6, 1
@@ -3022,7 +3022,7 @@ ov05_func_0212a5e4: @ 0x0212a5e4
 	blt .Lov05_0212a63c
 	ldr r0, [sp]
 	ldr r1, ov05_data_0212a670 @ =0x0212a54d
-	bl ov05_func_0212f31c
+	bl DWCi_TSKlChangeFunc
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -3033,10 +3033,10 @@ ov05_data_0212a668: @ 0x0212a668
 ov05_data_0212a66c: @ 0x0212a66c
 	.word 0x00000100
 ov05_data_0212a670: @ 0x0212a670
-	.word ov05_func_0212a54c
+	.word taskBegin1
 
-	thumb_func_start ov05_func_0212a674
-ov05_func_0212a674: @ 0x0212a674
+	thumb_func_start DWCi_STEPlBegin
+DWCi_STEPlBegin: @ 0x0212a674
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	str r0, [sp]
@@ -3069,7 +3069,7 @@ ov05_func_0212a674: @ 0x0212a674
 	movs r0, #1
 	ldrb r1, [r6]
 	movs r2, r0
-	bl ov05_func_0212db28
+	bl DWCi_CEINlSetExCell
 	ldr r1, ov05_data_0212a728 @ =0x0214a41c
 	ldr r1, [r1]
 	str r0, [r1, r5]
@@ -3078,14 +3078,14 @@ ov05_func_0212a674: @ 0x0212a674
 	ldr r0, [r0, r5]
 	adds r1, r4, #0
 	ldr r2, [sp, #0xc]
-	bl ov05_func_0212d6e4
+	bl DWCi_CELLlSetPriority
 	ldr r0, ov05_data_0212a728 @ =0x0214a41c
 	ldr r0, [r0]
 	ldr r0, [r0, r5]
 	adds r1, r4, #0
 	ldr r2, [sp, #0x10]
 	ldrh r3, [r7, #2]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	ldr r0, ov05_data_0212a728 @ =0x0214a41c
 	ldr r0, [r0]
 	ldr r0, [r0, r5]
@@ -3093,7 +3093,7 @@ ov05_func_0212a674: @ 0x0212a674
 	ldr r2, [sp, #0x14]
 	ldr r3, [sp, #8]
 	ldrb r3, [r3]
-	bl ov05_func_0212d7e4
+	bl DWCi_CELLlSetPalette
 	adds3 r6, r6, 1
 	adds3 r5, r5, 4
 	adds3 r7, r7, 4
@@ -3109,14 +3109,14 @@ ov05_func_0212a674: @ 0x0212a674
 	ldr r1, ov05_data_0212a738 @ =0x0212a5e5
 	adds r2, r0, #0
 	movs r3, #0x78
-	bl ov05_func_0212f378
+	bl DWCi_TSKlForm
 	ldr r1, ov05_data_0212a728 @ =0x0214a41c
 	ldr r1, [r1]
 	str r0, [r1, #0x14]
 	ldr r0, [sp]
-	bl ov05_func_02129fb0
+	bl DWCi_STEPlChangeScr
 	movs r0, #0xd
-	bl ov05_func_02129edc
+	bl DWCi_SNDlPlay
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -3129,7 +3129,7 @@ ov05_data_0212a730: @ 0x0212a730
 ov05_data_0212a734: @ 0x0212a734
 	.word ov05_data_02141fd8
 ov05_data_0212a738: @ 0x0212a738
-	.word ov05_func_0212a5e4
+	.word taskBegin0
 
 	thumb_func_start ov05_func_0212a73c
 ov05_func_0212a73c: @ 0x0212a73c
@@ -3225,7 +3225,7 @@ ov05_func_0212a73c: @ 0x0212a73c
 	ldr r1, ov05_data_0212a818 @ =0x00001b86
 	strb r3, [r2, r1]
 	ldr r1, [sp]
-	bl ov05_func_0212f304
+	bl DWCi_TSKlDelete
 .Lov05_0212a7f0:
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
@@ -3637,7 +3637,7 @@ ov05_func_0212aa8c: @ 0x0212aa8c
 	cmp r1, #0
 	beq .Lov05_0212aafa
 	movs r0, #0
-	bl ov05_func_0212f2fc
+	bl DWCi_TSKlDeleteEx
 .Lov05_0212aafa:
 	ldr r0, ov05_data_0212ab14 @ =0x0214a420
 	ldr r1, [r0]
@@ -3648,7 +3648,7 @@ ov05_func_0212aa8c: @ 0x0212aa8c
 	cmp r1, #2
 	bne .Lov05_0212ab02
 	ldr r0, ov05_data_0212ab14 @ =0x0214a420
-	bl ov05_func_0212e6c0
+	bl DWCi_HEAPlFree_
 	movs r0, #1
 	add sp, #4
 	pop {pc}
@@ -3774,7 +3774,7 @@ ov05_func_0212ab58: @ 0x0212ab58
 	ldr r1, ov05_data_0212ac64 @ =0x0212a73d
 	adds r2, r0, #0
 	movs r3, #0x78
-	bl ov05_func_0212f378
+	bl DWCi_TSKlForm
 	ldr r1, ov05_data_0212ac2c @ =0x0214a420
 	ldr r2, [r1]
 	ldr r1, ov05_data_0212ac68 @ =0x00001b80
@@ -3784,7 +3784,7 @@ ov05_func_0212ab58: @ 0x0212ab58
 	pop {r4, r5, pc}
 .Lov05_0212ac1c:
 	ldr r0, ov05_data_0212ac2c @ =0x0214a420
-	bl ov05_func_0212e6c0
+	bl DWCi_HEAPlFree_
 	movs r0, #0
 	add sp, #0x54
 	pop {r4, r5, pc}
@@ -3836,11 +3836,11 @@ ov05_func_0212ac6c: @ 0x0212ac6c
 	ldr r0, ov05_data_0212acdc @ =0x0214a424
 	ldr r0, [r0]
 	ldr r0, [r0]
-	bl ov05_func_0212d8d0
+	bl DWCi_CELLlDelete
 	ldr r0, ov05_data_0212acdc @ =0x0214a424
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	bl ov05_func_0212d8d0
+	bl DWCi_CELLlDelete
 	movs r5, #0
 	ldr r7, ov05_data_0212acdc @ =0x0214a424
 	ldr r0, [r7]
@@ -3855,7 +3855,7 @@ ov05_func_0212ac6c: @ 0x0212ac6c
 	ldr r0, [r0, #8]
 	cmp r0, #0
 	beq .Lov05_0212acae
-	bl ov05_func_0212d8d0
+	bl DWCi_CELLlDelete
 .Lov05_0212acae:
 	adds3 r4, r4, 4
 	adds3 r5, r5, 1
@@ -3866,12 +3866,12 @@ ov05_func_0212ac6c: @ 0x0212ac6c
 	blt .Lov05_0212aca2
 .Lov05_0212acbc:
 	ldr r0, [r0, #0x10]
-	bl ov05_func_0212e258
+	bl DWCi_FNTlDelete
 	movs r0, #1
 	ldr r1, [sp]
-	bl ov05_func_0212f304
+	bl DWCi_TSKlDelete
 	ldr r0, ov05_data_0212acdc @ =0x0214a424
-	bl ov05_func_0212e6c0
+	bl DWCi_HEAPlFree_
 	add sp, #4
 	pop {r4, r5, r6, r7, pc}
 ov05_data_0212acd4: @ 0x0212acd4
@@ -3905,7 +3905,7 @@ ov05_func_0212ace4: @ 0x0212ace4
 	blt .Lov05_0212ad12
 	adds r0, r4, #0
 	ldr r1, ov05_data_0212ad1c @ =0x0212ac6d
-	bl ov05_func_0212f31c
+	bl DWCi_TSKlChangeFunc
 .Lov05_0212ad12:
 	pop {r4, pc}
 ov05_data_0212ad14: @ 0x0212ad14
@@ -3926,7 +3926,7 @@ ov05_func_0212ad20: @ 0x0212ad20
 	movs r1, #0
 	add r2, sp, #0
 	add r3, sp, #4
-	bl ov05_func_0212d6c4
+	bl DWCi_CELLlGetPosition
 	ldr r0, [sp, #4]
 	adds r0, #0xc
 	str r0, [sp, #4]
@@ -3941,13 +3941,13 @@ ov05_func_0212ad20: @ 0x0212ad20
 	beq .Lov05_0212ad5c
 	adds r0, r4, #0
 	ldr r1, ov05_data_0212ad6c @ =0x0212ace5
-	bl ov05_func_0212f31c
+	bl DWCi_TSKlChangeFunc
 	add sp, #8
 	pop {r4, pc}
 .Lov05_0212ad5c:
 	adds r0, r4, #0
 	ldr r1, ov05_data_0212ad70 @ =0x0212ac6d
-	bl ov05_func_0212f31c
+	bl DWCi_TSKlChangeFunc
 .Lov05_0212ad64:
 	add sp, #8
 	pop {r4, pc}
@@ -3972,7 +3972,7 @@ ov05_func_0212ad74: @ 0x0212ad74
 	cmp r1, #8
 	blo .Lov05_0212ad90
 	ldr r1, ov05_data_0212ad98 @ =0x0212ad21
-	bl ov05_func_0212f31c
+	bl DWCi_TSKlChangeFunc
 .Lov05_0212ad90:
 	add sp, #4
 	pop {pc}
@@ -3991,7 +3991,7 @@ ov05_func_0212ad9c: @ 0x0212ad9c
 	adds r0, r0, r4
 	ldr r0, [r0, #8]
 	movs r1, #0
-	bl ov05_func_0212d8c8
+	bl DWCi_CELLlGetObj
 	adds r2, r0, #0
 	movs r0, #0
 	ldr r1, ov05_data_0212ae04 @ =0x0214a424
@@ -4002,7 +4002,7 @@ ov05_func_0212ad9c: @ 0x0212ad9c
 	adds r1, r1, r3
 	ldrb r1, [r5, r1]
 	adds3 r1, r1, 1
-	bl ov05_func_0212db78
+	bl DWCi_CEINlSet
 	ldr r0, ov05_data_0212ae04 @ =0x0214a424
 	ldr r1, [r0]
 	ldrb r0, [r1, #0x1c]
@@ -4022,14 +4022,14 @@ ov05_func_0212ad9c: @ 0x0212ad9c
 	ldr r6, ov05_data_0212ae14 @ =0x021420fa
 	adds r3, r6, r3
 	ldrh r3, [r5, r3]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	ldr r0, ov05_data_0212ae04 @ =0x0214a424
 	ldr r0, [r0]
 	adds r0, r0, r4
 	ldr r0, [r0, #8]
 	movs r2, #0
 	mvns r1, r2
-	bl ov05_func_0212d6e4
+	bl DWCi_CELLlSetPriority
 	pop {r4, r5, r6, pc}
 ov05_data_0212ae04: @ 0x0212ae04
 	.word 0x0214a424
@@ -4048,7 +4048,7 @@ ov05_func_0212ae18: @ 0x0212ae18
 	sub sp, #0x14
 	adds r5, r0, #0
 	adds r6, r1, #0
-	bl ov05_func_0212d8c4
+	bl DWCi_CELLlGetObjNum
 	adds r7, r0, #0
 	movs r4, #0
 	cmp r7, #0
@@ -4060,7 +4060,7 @@ ov05_func_0212ae18: @ 0x0212ae18
 	adds r1, r4, #0
 	add r2, sp, #8
 	add r3, sp, #0xc
-	bl ov05_func_0212d6c4
+	bl DWCi_CELLlGetPosition
 	ldr r0, [sp, #0xc]
 	cmp r0, r6
 	blt .Lov05_0212ae4a
@@ -4074,7 +4074,7 @@ ov05_func_0212ae18: @ 0x0212ae18
 	adds r0, r5, #0
 	adds r1, r4, #0
 	ldr r3, [sp, #4]
-	bl ov05_func_0212d844
+	bl DWCi_CELLlSetEffect
 	adds3 r4, r4, 1
 	cmp r4, r7
 	blt .Lov05_0212ae30
@@ -4099,7 +4099,7 @@ ov05_func_0212ae64: @ 0x0212ae64
 	ldr r2, ov05_data_0212af6c @ =0x021420c8
 	ldrh r2, [r2, r3]
 	adds r3, r7, #0
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	ldr r0, ov05_data_0212af68 @ =0x0214a424
 	ldr r4, [r0]
 	ldr r0, [r4, #4]
@@ -4114,7 +4114,7 @@ ov05_func_0212ae64: @ 0x0212ae64
 	adds r2, r2, r4
 	ldrh r3, [r3, #2]
 	adds r3, r7, r3
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	ldr r0, ov05_data_0212af68 @ =0x0214a424
 	ldr r0, [r0]
 	ldr r0, [r0]
@@ -4163,7 +4163,7 @@ ov05_func_0212ae64: @ 0x0212ae64
 	ldrh r6, [r3, #2]
 	ldr r3, [sp, #0xc]
 	subs r3, r3, r6
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	ldr r0, ov05_data_0212af68 @ =0x0214a424
 	ldr r0, [r0]
 	adds r0, r0, r4
@@ -4247,12 +4247,12 @@ ov05_func_0212af88: @ 0x0212af88
 	ldrh r2, [r2, #0x18]
 	cmp r2, #0x78
 	blo .Lov05_0212afbc
-	bl ov05_func_0212f304
+	bl DWCi_TSKlDelete
 	movs r0, #1
 	ldr r1, ov05_data_0212afc4 @ =0x0212ad75
 	movs r2, #0
 	movs r3, #0x78
-	bl ov05_func_0212f378
+	bl DWCi_TSKlForm
 	ldr r1, ov05_data_0212afc0 @ =0x0214a424
 	ldr r1, [r1]
 	str r0, [r1, #0x14]
@@ -4387,7 +4387,7 @@ ov05_func_0212b09c: @ 0x0212b09c
 	movs r1, #0
 	add r2, sp, #0
 	add r3, sp, #4
-	bl ov05_func_0212d6c4
+	bl DWCi_CELLlGetPosition
 	ldr r0, [sp, #4]
 	subs r0, #0xc
 	str r0, [sp, #4]
@@ -4414,7 +4414,7 @@ ov05_func_0212b09c: @ 0x0212b09c
 	ldr r1, ov05_data_0212b11c @ =0x0212af89
 	adds r2, r0, #0
 	movs r3, #0x78
-	bl ov05_func_0212f378
+	bl DWCi_TSKlForm
 	ldr r1, ov05_data_0212b114 @ =0x0214a424
 	ldr r1, [r1]
 	str r0, [r1, #0x14]
@@ -4424,14 +4424,14 @@ ov05_func_0212b09c: @ 0x0212b09c
 	ldr r1, ov05_data_0212b120 @ =0x0212afc9
 	adds r2, r0, #0
 	movs r3, #0x78
-	bl ov05_func_0212f378
+	bl DWCi_TSKlForm
 	ldr r1, ov05_data_0212b114 @ =0x0214a424
 	ldr r1, [r1]
 	str r0, [r1, #0x14]
 .Lov05_0212b106:
 	movs r0, #1
 	adds r1, r4, #0
-	bl ov05_func_0212f304
+	bl DWCi_TSKlDelete
 	add sp, #8
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -4468,7 +4468,7 @@ ov05_func_0212b124: @ 0x0212b124
 	bgt .Lov05_0212b156
 	adds r0, r4, #0
 	ldr r1, ov05_data_0212b160 @ =0x0212b09d
-	bl ov05_func_0212f31c
+	bl DWCi_TSKlChangeFunc
 .Lov05_0212b156:
 	pop {r4, pc}
 ov05_data_0212b158: @ 0x0212b158
@@ -4511,12 +4511,12 @@ ov05_func_0212b188: @ 0x0212b188
 	ldr r1, ov05_data_0212b1b0 @ =0x0214a424
 	ldr r1, [r1]
 	ldr r1, [r1, #0x14]
-	bl ov05_func_0212f304
+	bl DWCi_TSKlDelete
 	movs r0, #1
 	ldr r1, ov05_data_0212b1b4 @ =0x0212ad75
 	movs r2, #0
 	movs r3, #0x78
-	bl ov05_func_0212f378
+	bl DWCi_TSKlForm
 	ldr r1, ov05_data_0212b1b0 @ =0x0214a424
 	ldr r1, [r1]
 	str r0, [r1, #0x14]
@@ -4554,7 +4554,7 @@ ov05_func_0212b1b8: @ 0x0212b1b8
 	adds r1, r4, #0
 	adds r2, r3, #0
 	ldr r3, [sp, #0x50]
-	bl ov05_func_0211efc8
+	bl DWCi_MSGlGetEx
 	str r0, [sp, #0x18]
 	movs r0, #0x20
 	movs r1, #4
@@ -4579,7 +4579,7 @@ ov05_func_0212b1b8: @ 0x0212b1b8
 	ldr r1, [sp, #0x10]
 	ldrb r1, [r2, r1]
 	adds r2, r0, #0
-	bl ov05_func_0212db28
+	bl DWCi_CEINlSetExCell
 	ldr r1, ov05_data_0212b3a0 @ =0x0214a424
 	ldr r2, [r1]
 	str r0, [r2]
@@ -4588,13 +4588,13 @@ ov05_func_0212b1b8: @ 0x0212b1b8
 	movs r3, #0
 	mvns r1, r3
 	ldr r2, ov05_data_0212b3ac @ =0x00000100
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	ldr r0, ov05_data_0212b3a0 @ =0x0214a424
 	ldr r0, [r0]
 	ldr r0, [r0]
 	movs r2, #0
 	mvns r1, r2
-	bl ov05_func_0212d6e4
+	bl DWCi_CELLlSetPriority
 	movs r0, #0
 	str r0, [sp, #0x1c]
 	ldr r0, ov05_data_0212b3b0 @ =0x02142060
@@ -4619,7 +4619,7 @@ ov05_func_0212b1b8: @ 0x0212b1b8
 	adds r0, r7, #0
 	ldrb r1, [r5]
 	adds r2, r7, #0
-	bl ov05_func_0212db28
+	bl DWCi_CEINlSetExCell
 	ldr r1, ov05_data_0212b3a0 @ =0x0214a424
 	ldr r1, [r1]
 	adds r1, r1, r4
@@ -4631,14 +4631,14 @@ ov05_func_0212b1b8: @ 0x0212b1b8
 	adds r1, r6, #0
 	ldr r2, ov05_data_0212b3ac @ =0x00000100
 	ldr r3, [sp, #0x24]
-	bl ov05_func_0212d728
+	bl DWCi_CELLlSetPosition
 	ldr r0, ov05_data_0212b3a0 @ =0x0214a424
 	ldr r0, [r0]
 	adds r0, r0, r4
 	ldr r0, [r0, #8]
 	adds r1, r6, #0
 	ldr r2, [sp, #0x28]
-	bl ov05_func_0212d6e4
+	bl DWCi_CELLlSetPriority
 	adds3 r5, r5, 1
 	adds3 r4, r4, 4
 	ldr r0, [sp, #0x1c]
@@ -4657,20 +4657,20 @@ ov05_func_0212b1b8: @ 0x0212b1b8
 	movs r1, #0x20
 	movs r2, #0xc
 	movs r3, #1
-	bl ov05_func_0212e27c
+	bl DWCi_FNTlFormEx
 	ldr r1, ov05_data_0212b3a0 @ =0x0214a424
 	ldr r1, [r1]
 	str r0, [r1, #0x10]
 	movs r0, #0
 	ldr r1, [sp, #0x34]
 	adds r2, r0, #0
-	bl ov05_func_0212d930
+	bl DWCi_CELLlForm
 	ldr r1, ov05_data_0212b3a0 @ =0x0214a424
 	ldr r1, [r1]
 	str r0, [r1, #4]
 	ldr r0, [sp, #0x10]
 	lsls r4, r0, #2
-	bl ov05_func_0211c160
+	bl DWCi_CMNlFontFlag
 	ldr r1, ov05_data_0212b3b8 @ =0x021420b2
 	ldrh r1, [r1, r4]
 	str r1, [sp]
@@ -4694,7 +4694,7 @@ ov05_func_0212b1b8: @ 0x0212b1b8
 	ldr r0, [r3, #0x10]
 	ldr r1, ov05_data_0212b3ac @ =0x00000100
 	ldr r3, [r3, #4]
-	bl ov05_func_0212df00
+	bl DWCi_FNTlDisp
 	movs r0, #0
 	adds r1, r0, #0
 	movs r2, #0x1f
@@ -4734,7 +4734,7 @@ ov05_func_0212b1b8: @ 0x0212b1b8
 	ldr r1, ov05_data_0212b3d0 @ =0x0212b125
 	movs r2, #0
 	movs r3, #0x78
-	bl ov05_func_0212f378
+	bl DWCi_TSKlForm
 	ldr r1, ov05_data_0212b3a0 @ =0x0214a424
 	ldr r1, [r1]
 	str r0, [r1, #0x14]
@@ -4745,7 +4745,7 @@ ov05_func_0212b1b8: @ 0x0212b1b8
 	ldr r1, ov05_data_0212b3d4 @ =0x0212b09d
 	movs r2, #0
 	movs r3, #0x78
-	bl ov05_func_0212f378
+	bl DWCi_TSKlForm
 	ldr r1, ov05_data_0212b3a0 @ =0x0214a424
 	ldr r1, [r1]
 	str r0, [r1, #0x14]
@@ -5864,7 +5864,7 @@ DWCi_MOV_WH_End: @ 0x0212bbcc
 ov05_data_0212bc00: @ 0x0212bc00
 	.word 0x0214a448
 ov05_data_0212bc04: @ 0x0212bc04
-	.word ov05_func_0212c238
+	.word DWCi_MOV_WH_StateOutEnd
 
 	thumb_func_start DWCi_MOV_WH_Finalize
 DWCi_MOV_WH_Finalize: @ 0x0212bc08
@@ -5928,28 +5928,28 @@ DWCi_MOV_WH_Finalize: @ 0x0212bc08
 	.short 0x003a @ case 4 -> .Lov05_0212bcae
 	.short 0x001a @ case 5 -> .Lov05_0212bc8e
 .Lov05_0212bc7e:
-	bl ov05_func_0212c33c
+	bl DWCi_MOV_WH_StateInEndChildKeyShare
 	cmp r0, #0
 	bne .Lov05_0212bcba
 	bl DWCi_MOV_WH_Reset
 	add sp, #4
 	pop {pc}
 .Lov05_0212bc8e:
-	bl ov05_func_0212c314
+	bl DWCi_MOV_WH_StateInEndChildMP
 	cmp r0, #0
 	bne .Lov05_0212bcba
 	bl DWCi_MOV_WH_Reset
 	add sp, #4
 	pop {pc}
 .Lov05_0212bc9e:
-	bl ov05_func_0212c428
+	bl DWCi_MOV_WH_StateInEndParentKeyShare
 	cmp r0, #0
 	bne .Lov05_0212bcba
 	bl DWCi_MOV_WH_Reset
 	add sp, #4
 	pop {pc}
 .Lov05_0212bcae:
-	bl ov05_func_0212c400
+	bl DWCi_MOV_WH_StateInEndParentMP
 	cmp r0, #0
 	bne .Lov05_0212bcba
 	bl DWCi_MOV_WH_Reset
@@ -5982,8 +5982,8 @@ DWCi_MOV_WH_Reset: @ 0x0212bcd4
 	pop {pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start DWCi_MOV_WH_StepDataSharing
-DWCi_MOV_WH_StepDataSharing: @ 0x0212bcec
+	thumb_func_start DWCi_MOV_WH_StepDS
+DWCi_MOV_WH_StepDS: @ 0x0212bcec
 	push {r4, lr}
 	adds r1, r0, #0
 	ldr r0, ov05_data_0212bd44 @ =0x0214a448
@@ -6045,8 +6045,8 @@ ov05_data_0212bd58: @ 0x0212bd58
 ov05_data_0212bd5c: @ 0x0212bd5c
 	.word ov05_data_02145d1c
 
-	thumb_func_start ov05_func_0212bd60
-ov05_func_0212bd60: @ 0x0212bd60
+	thumb_func_start DWCi_MOV_WH_GetSharedDataAdr
+DWCi_MOV_WH_GetSharedDataAdr: @ 0x0212bd60
 	adds r2, r0, #0
 	ldr r0, ov05_data_0212bd74 @ =0x0214a448
 	ldr r3, [r0]
@@ -6066,8 +6066,8 @@ ov05_data_0212bd7c: @ 0x0212bd7c
 ov05_data_0212bd80: @ 0x0212bd80
 	.word func_0207da64
 
-	thumb_func_start ov05_func_0212bd84
-ov05_func_0212bd84: @ 0x0212bd84
+	thumb_func_start DWCi_MOV_WH_SetJudgeAcceptFunc
+DWCi_MOV_WH_SetJudgeAcceptFunc: @ 0x0212bd84
 	ldr r1, ov05_data_0212bd8c @ =0x0214a448
 	ldr r1, [r1]
 	str r0, [r1, #0x4c]
@@ -6201,8 +6201,8 @@ ov05_data_0212be78: @ 0x0212be78
 ov05_data_0212be7c: @ 0x0212be7c
 	.word ov05_data_02145d80
 
-	thumb_func_start ov05_func_0212be80
-ov05_func_0212be80: @ 0x0212be80
+	thumb_func_start DWCi_MOV_WH_StateOutInitialize
+DWCi_MOV_WH_StateOutInitialize: @ 0x0212be80
 	push {lr}
 	sub sp, #4
 	ldrh r0, [r0, #2]
@@ -6230,7 +6230,7 @@ ov05_func_0212be80: @ 0x0212be80
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_0212bebc: @ 0x0212bebc
-	.word ov05_func_0212befc
+	.word DWCi_MOV_WH_IndicateHandler
 
 	thumb_func_start DWCi_MOV_WH_StateInInitialize
 DWCi_MOV_WH_StateInInitialize: @ 0x0212bec0
@@ -6260,10 +6260,10 @@ DWCi_MOV_WH_StateInInitialize: @ 0x0212bec0
 ov05_data_0212bef4: @ 0x0212bef4
 	.word 0x0214a448
 ov05_data_0212bef8: @ 0x0212bef8
-	.word ov05_func_0212be80
+	.word DWCi_MOV_WH_StateOutInitialize
 
-	thumb_func_start ov05_func_0212befc
-ov05_func_0212befc: @ 0x0212befc
+	thumb_func_start DWCi_MOV_WH_IndicateHandler
+DWCi_MOV_WH_IndicateHandler: @ 0x0212befc
 	push {lr}
 	sub sp, #4
 	ldrh r0, [r0, #2]
@@ -6276,8 +6276,8 @@ ov05_func_0212befc: @ 0x0212befc
 	add sp, #4
 	pop {pc}
 
-	thumb_func_start ov05_func_0212bf14
-ov05_func_0212bf14: @ 0x0212bf14
+	thumb_func_start DWCi_MOV_WH_Initialize
+DWCi_MOV_WH_Initialize: @ 0x0212bf14
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -6323,8 +6323,8 @@ ov05_data_0212bf64: @ 0x0212bf64
 ov05_data_0212bf68: @ 0x0212bf68
 	.word 0x000012a0
 
-	thumb_func_start ov05_func_0212bf6c
-ov05_func_0212bf6c: @ 0x0212bf6c
+	thumb_func_start SelectChannel
+SelectChannel: @ 0x0212bf6c
 	push {r4, r5, r6}
 	sub sp, #4
 	adds r4, r0, #0
@@ -6408,8 +6408,8 @@ ov05_data_0212bffc: @ 0x0212bffc
 ov05_data_0212c000: @ 0x0212c000
 	.word 0x00003039
 
-	thumb_func_start ov05_func_0212c004
-ov05_func_0212c004: @ 0x0212c004
+	thumb_func_start DWCi_MOV_WH_GetMeasureChannel
+DWCi_MOV_WH_GetMeasureChannel: @ 0x0212c004
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_0212c050 @ =0x0214a448
@@ -6425,7 +6425,7 @@ ov05_func_0212c004: @ 0x0212c004
 	ldr r0, [r0]
 	adds r0, #0x60
 	ldrh r0, [r0]
-	bl ov05_func_0212bf6c
+	bl SelectChannel
 	ldr r2, ov05_data_0212c050 @ =0x0214a448
 	ldr r1, [r2]
 	adds r1, #0x5c
@@ -6456,8 +6456,8 @@ ov05_data_0212c058: @ 0x0212c058
 ov05_data_0212c05c: @ 0x0212c05c
 	.word ov05_data_02145d9c
 
-	thumb_func_start ov05_func_0212c060
-ov05_func_0212c060: @ 0x0212c060
+	thumb_func_start WHi_MeasureChannel
+WHi_MeasureChannel: @ 0x0212c060
 	push {lr}
 	sub sp, #4
 	adds r3, r1, #0
@@ -6465,7 +6465,7 @@ ov05_func_0212c060: @ 0x0212c060
 	str r1, [sp]
 	movs r1, #3
 	movs r2, #0x11
-	bl func_0207dc50
+	bl WM_MeasureChannel
 	add sp, #4
 	pop {pc}
 	.byte 0x00, 0x00
@@ -6601,7 +6601,7 @@ DWCi_MOV_WH_StateInMeasureChannel: @ 0x0212c114
 .Lov05_0212c16e:
 	ldr r0, ov05_data_0212c180 @ =0x0212c079
 	adds r1, r4, #0
-	bl ov05_func_0212c060
+	bl WHi_MeasureChannel
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	pop {r4, pc}
@@ -6687,8 +6687,8 @@ ov05_func_0212c210: @ 0x0212c210
 ov05_data_0212c218: @ 0x0212c218
 	.word 0x0214a448
 
-	thumb_func_start ov05_func_0212c21c
-ov05_func_0212c21c: @ 0x0212c21c
+	thumb_func_start DWCi_MOV_WH_SetUserGameInfo
+DWCi_MOV_WH_SetUserGameInfo: @ 0x0212c21c
 	ldr r0, ov05_data_0212c228 @ =0x0214a448
 	ldr r0, [r0]
 	adds r0, #0x52
@@ -6698,8 +6698,8 @@ ov05_func_0212c21c: @ 0x0212c21c
 ov05_data_0212c228: @ 0x0212c228
 	.word 0x0214a448
 
-	thumb_func_start ov05_func_0212c22c
-ov05_func_0212c22c: @ 0x0212c22c
+	thumb_func_start DWCi_MOV_WH_SetGgid
+DWCi_MOV_WH_SetGgid: @ 0x0212c22c
 	ldr r1, ov05_data_0212c234 @ =0x0214a448
 	ldr r1, [r1]
 	str r0, [r1, #8]
@@ -6707,8 +6707,8 @@ ov05_func_0212c22c: @ 0x0212c22c
 ov05_data_0212c234: @ 0x0212c234
 	.word 0x0214a448
 
-	thumb_func_start ov05_func_0212c238
-ov05_func_0212c238: @ 0x0212c238
+	thumb_func_start DWCi_MOV_WH_StateOutEnd
+DWCi_MOV_WH_StateOutEnd: @ 0x0212c238
 	push {lr}
 	sub sp, #4
 	ldrh r0, [r0, #2]
@@ -6725,8 +6725,8 @@ ov05_func_0212c238: @ 0x0212c238
 	pop {pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0212c258
-ov05_func_0212c258: @ 0x0212c258
+	thumb_func_start DWCi_MOV_WH_StateOutReset
+DWCi_MOV_WH_StateOutReset: @ 0x0212c258
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #2]
@@ -6761,10 +6761,10 @@ DWCi_MOV_WH_StateInReset: @ 0x0212c278
 	add sp, #4
 	pop {pc}
 ov05_data_0212c29c: @ 0x0212c29c
-	.word ov05_func_0212c258
+	.word DWCi_MOV_WH_StateOutReset
 
-	thumb_func_start ov05_func_0212c2a0
-ov05_func_0212c2a0: @ 0x0212c2a0
+	thumb_func_start DWCi_MOV_WH_StateOutEndChild
+DWCi_MOV_WH_StateOutEndChild: @ 0x0212c2a0
 	push {lr}
 	sub sp, #4
 	ldrh r0, [r0, #2]
@@ -6779,8 +6779,8 @@ ov05_func_0212c2a0: @ 0x0212c2a0
 	add sp, #4
 	pop {pc}
 
-	thumb_func_start ov05_func_0212c2bc
-ov05_func_0212c2bc: @ 0x0212c2bc
+	thumb_func_start DWCi_MOV_WH_StateInEndChild
+DWCi_MOV_WH_StateInEndChild: @ 0x0212c2bc
 	push {lr}
 	sub sp, #4
 	movs r0, #3
@@ -6801,10 +6801,10 @@ ov05_func_0212c2bc: @ 0x0212c2bc
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_0212c2e8: @ 0x0212c2e8
-	.word ov05_func_0212c2a0
+	.word DWCi_MOV_WH_StateOutEndChild
 
-	thumb_func_start ov05_func_0212c2ec
-ov05_func_0212c2ec: @ 0x0212c2ec
+	thumb_func_start DWCi_MOV_WH_StateOutEndChildMP
+DWCi_MOV_WH_StateOutEndChildMP: @ 0x0212c2ec
 	push {lr}
 	sub sp, #4
 	ldrh r0, [r0, #2]
@@ -6815,7 +6815,7 @@ ov05_func_0212c2ec: @ 0x0212c2ec
 	add sp, #4
 	pop {pc}
 .Lov05_0212c302:
-	bl ov05_func_0212c2bc
+	bl DWCi_MOV_WH_StateInEndChild
 	cmp r0, #0
 	bne .Lov05_0212c310
 	movs r0, #9
@@ -6824,8 +6824,8 @@ ov05_func_0212c2ec: @ 0x0212c2ec
 	add sp, #4
 	pop {pc}
 
-	thumb_func_start ov05_func_0212c314
-ov05_func_0212c314: @ 0x0212c314
+	thumb_func_start DWCi_MOV_WH_StateInEndChildMP
+DWCi_MOV_WH_StateInEndChildMP: @ 0x0212c314
 	push {lr}
 	sub sp, #4
 	movs r0, #3
@@ -6843,10 +6843,10 @@ ov05_func_0212c314: @ 0x0212c314
 	add sp, #4
 	pop {pc}
 ov05_data_0212c338: @ 0x0212c338
-	.word ov05_func_0212c2ec
+	.word DWCi_MOV_WH_StateOutEndChildMP
 
-	thumb_func_start ov05_func_0212c33c
-ov05_func_0212c33c: @ 0x0212c33c
+	thumb_func_start DWCi_MOV_WH_StateInEndChildKeyShare
+DWCi_MOV_WH_StateInEndChildKeyShare: @ 0x0212c33c
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_0212c378 @ =0x0214a448
@@ -6881,8 +6881,8 @@ ov05_data_0212c378: @ 0x0212c378
 ov05_data_0212c37c: @ 0x0212c37c
 	.word 0x00001e00
 
-	thumb_func_start ov05_func_0212c380
-ov05_func_0212c380: @ 0x0212c380
+	thumb_func_start DWCi_MOV_WH_StateOutEndParent
+DWCi_MOV_WH_StateOutEndParent: @ 0x0212c380
 	push {lr}
 	sub sp, #4
 	ldrh r0, [r0, #2]
@@ -6915,10 +6915,10 @@ DWCi_MOV_WH_StateInEndParent: @ 0x0212c39c
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_0212c3bc: @ 0x0212c3bc
-	.word ov05_func_0212c380
+	.word DWCi_MOV_WH_StateOutEndParent
 
-	thumb_func_start DWCi_MOV_WH_StateOutEndMP
-DWCi_MOV_WH_StateOutEndMP: @ 0x0212c3c0
+	thumb_func_start DWCi_MOV_WH_StateOutEndParentMP
+DWCi_MOV_WH_StateOutEndParentMP: @ 0x0212c3c0
 	push {lr}
 	sub sp, #4
 	ldrh r0, [r0, #2]
@@ -6951,8 +6951,8 @@ ov05_data_0212c3f8: @ 0x0212c3f8
 ov05_data_0212c3fc: @ 0x0212c3fc
 	.word ov05_data_02145dec
 
-	thumb_func_start ov05_func_0212c400
-ov05_func_0212c400: @ 0x0212c400
+	thumb_func_start DWCi_MOV_WH_StateInEndParentMP
+DWCi_MOV_WH_StateInEndParentMP: @ 0x0212c400
 	push {lr}
 	sub sp, #4
 	movs r0, #3
@@ -6970,10 +6970,10 @@ ov05_func_0212c400: @ 0x0212c400
 	add sp, #4
 	pop {pc}
 ov05_data_0212c424: @ 0x0212c424
-	.word DWCi_MOV_WH_StateOutEndMP
+	.word DWCi_MOV_WH_StateOutEndParentMP
 
-	thumb_func_start ov05_func_0212c428
-ov05_func_0212c428: @ 0x0212c428
+	thumb_func_start DWCi_MOV_WH_StateInEndParentKeyShare
+DWCi_MOV_WH_StateInEndParentKeyShare: @ 0x0212c428
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_0212c44c @ =0x0214a448
@@ -7729,7 +7729,7 @@ ov05_func_0212c968: @ 0x0212c968
 	bne .Lov05_0212ca50
 	ldr r0, ov05_data_0212ca54 @ =0x0214a44c
 	ldr r0, [r0]
-	bl DWCi_MOV_WH_StepDataSharing
+	bl DWCi_MOV_WH_StepDS
 	cmp r0, #0
 	bne .Lov05_0212c9d8
 	ldr r0, ov05_data_0212ca54 @ =0x0214a44c
@@ -7758,7 +7758,7 @@ ov05_func_0212c968: @ 0x0212c968
 	movs r1, #0
 	ldr r0, ov05_data_0212ca60 @ =0x00000204
 	str r1, [r2, r0]
-	bl ov05_func_0212c21c
+	bl DWCi_MOV_WH_SetUserGameInfo
 	cmp r0, #3
 	beq .Lov05_0212ca0c
 	movs r2, #0x1b
@@ -7775,7 +7775,7 @@ ov05_func_0212c968: @ 0x0212c968
 	ldr r7, ov05_data_0212ca6c @ =0x00000208
 .Lov05_0212ca14:
 	adds r0, r5, #0
-	bl ov05_func_0212bd60
+	bl DWCi_MOV_WH_GetSharedDataAdr
 	cmp r0, #0
 	beq .Lov05_0212ca3e
 	ldr r2, [r4]
@@ -8098,7 +8098,7 @@ ov05_func_0212cc78: @ 0x0212cc78
 	sub sp, #4
 	bl ov05_func_0212ca74
 	ldr r0, ov05_data_0212cc94 @ =0x0212caad
-	bl ov05_func_0212bd84
+	bl DWCi_MOV_WH_SetJudgeAcceptFunc
 	movs r2, #8
 	ldr r0, ov05_data_0212cc98 @ =0x0214a44c
 	ldr r1, [r0]
@@ -8324,7 +8324,7 @@ ov05_func_0212cdfc: @ 0x0212cdfc
 	add sp, #4
 	pop {pc}
 .Lov05_0212ce30:
-	bl ov05_func_0212c004
+	bl DWCi_MOV_WH_GetMeasureChannel
 	ldr r2, ov05_data_0212ce78 @ =0x0214a44c
 	ldr r3, [r2]
 	ldr r1, ov05_data_0212ce7c @ =0x0000064a

@@ -5438,7 +5438,7 @@ OS_KillThreadWithPriority: @ 0x0207335c
 	bl OS_DisableScheduler
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl func_0207353c
+	bl OS_SetThreadPriority
 	bl OS_EnableScheduler
 	bl OS_RescheduleThread
 	adds r0, r7, #0
@@ -5657,8 +5657,8 @@ func_020734d0: @ 0x020734d0
 data_02073538: @ 0x02073538
 	.word 0x020d85e4
 
-	thumb_func_start func_0207353c
-func_0207353c: @ 0x0207353c
+	thumb_func_start OS_SetThreadPriority
+OS_SetThreadPriority: @ 0x0207353c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, data_0207359c @ =0x020d85e4

@@ -1950,7 +1950,7 @@ data_020968d8: @ 0x020968d8
 	.byte 0x00, 0x02
 	.word func_020269b0, 0x00000000, 0x00000000
 data_020968ec: @ 0x020968ec
-	.word Obj038_Init, Obj038_Update, Obj038_Dtor, Obj038_DeletingDtor
+	.word Obj11C_Init, Obj038_Update, Obj038_Dtor, Obj038_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02096918: @ 0x02096918

@@ -169,7 +169,7 @@ EsrbScene_SetupDisplay: @ 0x020e2350
 	lsrs r0, r2, #0xb
 	orrs r0, r1
 	strh r0, [r2]
-	bl func_0206fbb8
+	bl GX_DispOn
 	movs r0, #1
 	movs r1, #5
 	movs r2, #0
@@ -5624,7 +5624,7 @@ ov02_func_020e4f10: @ 0x020e4f10
 	bl func_02014970
 	movs r0, #1
 	bl func_020148e8
-	bl func_0206fbb8
+	bl GX_DispOn
 	movs r1, #0
 	movs r0, #1
 	adds r2, r1, #0

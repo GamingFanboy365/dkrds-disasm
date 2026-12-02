@@ -757,7 +757,7 @@ WishesScene_SetupDisplay: @ 0x02104c18
 	str r0, [r1]
 	ldr r0, ov07_data_02104d9c @ =0xbfff0000
 	str r0, [r1, #0x40]
-	bl func_020712a8
+	bl GX_DispOn
 	movs r0, #1
 	movs r1, #0
 	adds r2, r0, #0

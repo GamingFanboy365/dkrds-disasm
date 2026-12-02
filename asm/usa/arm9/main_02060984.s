@@ -8,13 +8,13 @@ func_02060984: @ 0x02060984
 	bics r0, r1
 	bx lr
 
-	thumb_func_start func_0206098c
-func_0206098c: @ 0x0206098c
+	thumb_func_start SOCL_SocketIsInTrash
+SOCL_SocketIsInTrash: @ 0x0206098c
 	push {lr}
 	sub sp, #4
 	adds r1, r0, #0
 	ldr r0, data_020609ac @ =0x020d2f68
-	bl func_020609e8
+	bl SOCLi_SocketGetNextPtr
 	cmp r0, #0
 	beq .L020609a4
 	movs r0, #1
@@ -29,15 +29,15 @@ func_0206098c: @ 0x0206098c
 data_020609ac: @ 0x020609ac
 	.word 0x020d2f68
 
-	thumb_func_start func_020609b0
-func_020609b0: @ 0x020609b0
+	thumb_func_start SOCL_SocketIsInvalid
+SOCL_SocketIsInvalid: @ 0x020609b0
 	push {lr}
 	sub sp, #4
 	adds r1, r0, #0
 	cmp r1, #0
 	ble .L020609c4
 	ldr r0, data_020609d4 @ =0x020d2f64
-	bl func_020609e8
+	bl SOCLi_SocketGetNextPtr
 	cmp r0, #0
 	bne .L020609cc
 .L020609c4:
@@ -53,8 +53,8 @@ func_020609b0: @ 0x020609b0
 data_020609d4: @ 0x020609d4
 	.word 0x020d2f64
 
-	thumb_func_start func_020609d8
-func_020609d8: @ 0x020609d8
+	thumb_func_start SOCLi_SocketUnregisterTrash
+SOCLi_SocketUnregisterTrash: @ 0x020609d8
 	adds r1, r0, #0
 	ldr r0, data_020609e0 @ =0x020d2f68
 	ldr r3, data_020609e4 @ =0x02060a01
@@ -62,10 +62,10 @@ func_020609d8: @ 0x020609d8
 data_020609e0: @ 0x020609e0
 	.word 0x020d2f68
 data_020609e4: @ 0x020609e4
-	.word func_02060a00
+	.word SOCLi_SocketUnregisterList
 
-	thumb_func_start func_020609e8
-func_020609e8: @ 0x020609e8
+	thumb_func_start SOCLi_SocketGetNextPtr
+SOCLi_SocketGetNextPtr: @ 0x020609e8
 	ldr r2, [r0]
 	cmp r2, #0
 	beq .L020609fc
@@ -82,11 +82,11 @@ func_020609e8: @ 0x020609e8
 .L020609fe:
 	bx lr
 
-	thumb_func_start func_02060a00
-func_02060a00: @ 0x02060a00
+	thumb_func_start SOCLi_SocketUnregisterList
+SOCLi_SocketUnregisterList: @ 0x02060a00
 	push {r4, lr}
 	adds r4, r1, #0
-	bl func_020609e8
+	bl SOCLi_SocketGetNextPtr
 	cmp r0, #0
 	beq .L02060a10
 	ldr r1, [r4, #0x7c]
@@ -97,8 +97,8 @@ func_02060a00: @ 0x02060a00
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02060a18
-func_02060a18: @ 0x02060a18
+	thumb_func_start SOCLi_SocketUnregister
+SOCLi_SocketUnregister: @ 0x02060a18
 	adds r1, r0, #0
 	ldr r0, data_02060a20 @ =0x020d2f64
 	ldr r3, data_02060a24 @ =0x02060a01
@@ -106,10 +106,10 @@ func_02060a18: @ 0x02060a18
 data_02060a20: @ 0x02060a20
 	.word 0x020d2f64
 data_02060a24: @ 0x02060a24
-	.word func_02060a00
+	.word SOCLi_SocketUnregisterList
 
-	thumb_func_start func_02060a28
-func_02060a28: @ 0x02060a28
+	thumb_func_start SOCLi_SocketRegisterTrash
+SOCLi_SocketRegisterTrash: @ 0x02060a28
 	adds r1, r0, #0
 	ldr r0, data_02060a30 @ =0x020d2f68
 	ldr r3, data_02060a34 @ =0x02060a39
@@ -117,17 +117,17 @@ func_02060a28: @ 0x02060a28
 data_02060a30: @ 0x02060a30
 	.word 0x020d2f68
 data_02060a34: @ 0x02060a34
-	.word func_02060a38
+	.word SOCLi_SocketRegisterList
 
-	thumb_func_start func_02060a38
-func_02060a38: @ 0x02060a38
+	thumb_func_start SOCLi_SocketRegisterList
+SOCLi_SocketRegisterList: @ 0x02060a38
 	ldr r2, [r0]
 	str r2, [r1, #0x7c]
 	str r1, [r0]
 	bx lr
 
-	thumb_func_start func_02060a40
-func_02060a40: @ 0x02060a40
+	thumb_func_start SOCLi_SocketRegister
+SOCLi_SocketRegister: @ 0x02060a40
 	adds r1, r0, #0
 	ldr r0, data_02060a48 @ =0x020d2f64
 	ldr r3, data_02060a4c @ =0x02060a39
@@ -135,7 +135,7 @@ func_02060a40: @ 0x02060a40
 data_02060a48: @ 0x02060a48
 	.word 0x020d2f64
 data_02060a4c: @ 0x02060a4c
-	.word func_02060a38
+	.word SOCLi_SocketRegisterList
 
 	thumb_func_start SOC_Poll
 SOC_Poll: @ 0x02060a50
@@ -217,8 +217,8 @@ SOC_Poll: @ 0x02060a50
 data_02060adc: @ 0x02060adc
 	.word 0x0000020b
 
-	thumb_func_start func_02060ae0
-func_02060ae0: @ 0x02060ae0
+	thumb_func_start SOC_U32to4U8
+SOC_U32to4U8: @ 0x02060ae0
 	lsrs r2, r0, #0x18
 	strb r2, [r1]
 	lsrs r2, r0, #0x10
@@ -255,7 +255,7 @@ SOC_InetNtoA: @ 0x02060af0
 	blx MI_CpuCopy8
 	ldr r0, [sp, #0xc]
 	add r1, sp, #0x10
-	bl func_02060ae0
+	bl SOC_U32to4U8
 	add r3, sp, #0xc
 	ldrb r0, [r3, #6]
 	str r0, [sp]
@@ -337,15 +337,15 @@ func_02060b9c: @ 0x02060b9c
 data_02060bb8: @ 0x02060bb8
 	.word 0x020d2f90
 
-	thumb_func_start func_02060bbc
-func_02060bbc: @ 0x02060bbc
+	thumb_func_start SOC_Cleanup
+SOC_Cleanup: @ 0x02060bbc
 	ldr r3, data_02060bc0 @ =0x020606ed
 	bx r3
 data_02060bc0: @ 0x02060bc0
 	.word func_020606ec
 
-	thumb_func_start func_02060bc4
-func_02060bc4: @ 0x02060bc4
+	thumb_func_start SOC_Startup
+SOC_Startup: @ 0x02060bc4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r1, [r0, #0xc]
@@ -613,8 +613,8 @@ SOC_Listen: @ 0x02060da0
 data_02060da4: @ 0x02060da4
 	.word SOCL_Listen
 
-	thumb_func_start func_02060da8
-func_02060da8: @ 0x02060da8
+	thumb_func_start SOC_GetResolver
+SOC_GetResolver: @ 0x02060da8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r1, [r1]
@@ -648,7 +648,7 @@ func_02060da8: @ 0x02060da8
 	orrs r4, r6
 	orrs r5, r4
 	adds r1, r5, #0
-	bl func_020607a8
+	bl SOCL_GetResolver
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -889,7 +889,7 @@ SOC_SendTo: @ 0x02060f50
 	adds r0, r7, #0
 	ldr r1, [sp, #0xc]
 	ldr r2, [sp, #8]
-	bl SOCLi_Write
+	bl SOCL_WriteTo
 	add sp, #0x14
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -910,7 +910,7 @@ SOC_Send: @ 0x02060fc0
 	str r4, [sp]
 	str r3, [sp, #4]
 	adds r3, r4, #0
-	bl SOCLi_Write
+	bl SOCL_WriteTo
 	add sp, #8
 	pop {r4}
 	pop {r3}
@@ -924,7 +924,7 @@ SOC_RecvFrom: @ 0x02060fd8
 	str r4, [sp]
 	str r3, [sp, #4]
 	add r3, sp, #8
-	bl SOCLi_Read
+	bl SOCL_ReadFrom
 	adds r1, r0, #0
 	cmp r1, #0
 	blt .L02061026
@@ -977,7 +977,7 @@ SOC_Recv: @ 0x0206103c
 	str r4, [sp]
 	str r3, [sp, #4]
 	adds r3, r4, #0
-	bl SOCLi_Read
+	bl SOCL_ReadFrom
 	add sp, #8
 	pop {r4}
 	pop {r3}
@@ -1200,12 +1200,12 @@ func_020611cc: @ 0x020611cc
 	pop {r3}
 	bx r3
 .L020611e6:
-	bl func_02062534
+	bl CPS_SocUse
 	bl func_0206259c
 	movs r0, #0
 	movs r1, #0x35
 	adds r2, r4, #0
-	bl func_02062554
+	bl CPS_SocBind
 	movs r3, #0
 	str r3, [sp]
 	adds r0, r5, #0
@@ -1213,7 +1213,7 @@ func_020611cc: @ 0x020611cc
 	adds r2, r6, #0
 	bl func_020612a4
 	adds r4, r0, #0
-	bl func_0206251c
+	bl CPS_SocRelease
 	adds r0, r4, #0
 	add sp, #8
 	pop {r4, r5, r6}
@@ -1387,7 +1387,7 @@ func_020612a4: @ 0x020612a4
 	add r0, sp, #0x14
 	adds3 r1, r1, 5
 	subs r1, r1, r0
-	bl func_02061e64
+	bl CPS_SocWrite
 	movs r7, #0
 	bl OS_GetTick
 	lsls r1, r1, #0x10
@@ -1400,14 +1400,14 @@ func_020612a4: @ 0x020612a4
 	str r0, [sp, #0xc]
 	b .L0206142c
 .L02061356:
-	bl func_02061e10
+	bl CPS_SocGetLength
 	cmp r0, #0
 	bne .L02061364
-	bl func_02064710
+	bl yield_thread
 	b .L0206142c
 .L02061364:
 	add r0, sp, #0x10
-	bl func_02062200
+	bl CPS_SocRead
 	ldr r1, [sp, #0x10]
 	cmp r1, #0xc
 	bls .L02061426
@@ -1508,7 +1508,7 @@ func_020612a4: @ 0x020612a4
 	blo .L020613bc
 .L02061426:
 	ldr r0, [sp, #0x10]
-	bl func_02062170
+	bl CPS_SocConsume
 .L0206142c:
 	ldr r0, data_02061460 @ =0x020d3130
 	ldr r0, [r0]
@@ -1566,18 +1566,18 @@ func_02061464: @ 0x02061464
 	thumb_func_start func_02061488
 func_02061488: @ 0x02061488
 	push {r4, lr}
-	bl func_02062534
+	bl CPS_SocUse
 	bl func_0206259c
 	movs r0, #0x44
 	movs r1, #0x43
 	ldr r2, data_020614d0 @ =0x020d3108
 	ldr r2, [r2]
-	bl func_02062554
+	bl CPS_SocBind
 	ldr r4, data_020614d4 @ =0x020d347e
 	adds r0, r4, #0
 	movs r1, #7
 	movs r2, #0
-	bl func_02061978
+	bl dhcp_setcommon
 	adds r2, r0, #0
 	movs r0, #0xff
 	strb r0, [r2]
@@ -1585,12 +1585,12 @@ func_02061488: @ 0x02061488
 	ldr r1, data_020614d8 @ =0x0000012c
 	adds3 r2, r2, 1
 	subs r3, r2, r4
-	bl func_02061958
+	bl pad_mem
 	adds r1, r0, #0
 	adds r0, r4, #0
 	subs r1, r1, r4
-	bl func_02061e64
-	bl func_0206251c
+	bl CPS_SocWrite
+	bl CPS_SocRelease
 	pop {r4}
 	pop {r3}
 	bx r3
@@ -1607,7 +1607,7 @@ func_020614dc: @ 0x020614dc
 	sub sp, #4
 	adds r7, r0, #0
 	adds r5, r1, #0
-	bl func_02062534
+	bl CPS_SocUse
 	bl func_0206259c
 	cmp r5, #1
 	bne .L020614fe
@@ -1615,19 +1615,19 @@ func_020614dc: @ 0x020614dc
 	movs r1, #0x43
 	ldr r2, data_02061584 @ =0x020d3108
 	ldr r2, [r2]
-	bl func_02062554
+	bl CPS_SocBind
 	b .L0206150a
 .L020614fe:
 	movs r0, #0x44
 	movs r1, #0x43
 	movs r2, #0
 	mvns r2, r2
-	bl func_02062554
+	bl CPS_SocBind
 .L0206150a:
 	movs r4, #0
 .L0206150c:
 	adds r0, r5, #0
-	bl func_02061844
+	bl dhcp_send_request
 	adds r1, r4, #0
 	bl func_020615dc
 	adds r6, r0, #0
@@ -1637,7 +1637,7 @@ func_020614dc: @ 0x020614dc
 	cmp r4, #4
 	blt .L0206150c
 .L02061524:
-	bl func_0206251c
+	bl CPS_SocRelease
 	cmp r6, #2
 	bne .L0206154a
 	ldr r0, data_02061588 @ =0x020d3134
@@ -1699,16 +1699,16 @@ data_0206158c: @ 0x0206158c
 func_02061590: @ 0x02061590
 	push {r4, r5, lr}
 	sub sp, #4
-	bl func_02062534
+	bl CPS_SocUse
 	bl func_0206259c
 	movs r0, #0x44
 	movs r1, #0x43
 	movs r2, #0
 	mvns r2, r2
-	bl func_02062554
+	bl CPS_SocBind
 	movs r4, #0
 .L020615aa:
-	bl func_020618e4
+	bl dhcp_send_discover
 	adds r1, r4, #0
 	bl func_020615dc
 	adds r5, r0, #0
@@ -1718,7 +1718,7 @@ func_02061590: @ 0x02061590
 	cmp r4, #4
 	blt .L020615aa
 .L020615c0:
-	bl func_0206251c
+	bl CPS_SocRelease
 	cmp r5, #1
 	bne .L020615d2
 	movs r0, #1
@@ -1754,14 +1754,14 @@ func_020615dc: @ 0x020615dc
 	str r7, [sp, #0xc]
 	b .L020617f0
 .L02061602:
-	bl func_02061e10
+	bl CPS_SocGetLength
 	cmp r0, #0
 	bne .L02061610
-	bl func_02064710
+	bl yield_thread
 	b .L020617f0
 .L02061610:
 	add r0, sp, #0x10
-	bl func_02062200
+	bl CPS_SocRead
 	adds r5, r0, #0
 	ldr r0, [sp, #0x10]
 	cmp r0, #0xf0
@@ -1795,7 +1795,7 @@ func_020615dc: @ 0x020615dc
 	adds r0, r5, #0
 	adds r0, #0x1c
 	ldr r1, data_02061824 @ =0x020d3148
-	bl func_02064250
+	bl maccmp
 	cmp r0, #0
 	beq .L0206165c
 	b .L020617ea
@@ -2023,7 +2023,7 @@ func_020615dc: @ 0x020615dc
 	b .L020616b2
 .L020617ea:
 	ldr r0, [sp, #0x10]
-	bl func_02062170
+	bl CPS_SocConsume
 .L020617f0:
 	ldr r0, data_02061840 @ =0x020d3130
 	ldr r0, [r0]
@@ -2068,8 +2068,8 @@ data_0206183c: @ 0x0206183c
 data_02061840: @ 0x02061840
 	.word 0x020d3130
 
-	thumb_func_start func_02061844
-func_02061844: @ 0x02061844
+	thumb_func_start dhcp_send_request
+dhcp_send_request: @ 0x02061844
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -2077,7 +2077,7 @@ func_02061844: @ 0x02061844
 	adds r0, r4, #0
 	movs r1, #3
 	add r2, sp, #0
-	bl func_02061978
+	bl dhcp_setcommon
 	adds r2, r0, #0
 	cmp r5, #0
 	bne .L020618b0
@@ -2130,11 +2130,11 @@ func_02061844: @ 0x02061844
 	ldr r1, data_020618e0 @ =0x0000012c
 	adds3 r2, r2, 1
 	subs r3, r2, r4
-	bl func_02061958
+	bl pad_mem
 	adds r1, r0, #0
 	adds r0, r4, #0
 	subs r1, r1, r4
-	bl func_02061e64
+	bl CPS_SocWrite
 	ldr r0, [sp]
 	add sp, #4
 	pop {r4, r5}
@@ -2149,15 +2149,15 @@ data_020618dc: @ 0x020618dc
 data_020618e0: @ 0x020618e0
 	.word 0x0000012c
 
-	thumb_func_start func_020618e4
-func_020618e4: @ 0x020618e4
+	thumb_func_start dhcp_send_discover
+dhcp_send_discover: @ 0x020618e4
 	push {r4, lr}
 	sub sp, #8
 	ldr r4, data_0206194c @ =0x020d347e
 	adds r0, r4, #0
 	movs r1, #1
 	add r2, sp, #0
-	bl func_02061978
+	bl dhcp_setcommon
 	adds r2, r0, #0
 	ldr r1, data_02061950 @ =0x020d311c
 	ldr r0, [r1]
@@ -2191,11 +2191,11 @@ func_020618e4: @ 0x020618e4
 	ldr r1, data_02061954 @ =0x0000012c
 	adds3 r2, r2, 1
 	subs r3, r2, r4
-	bl func_02061958
+	bl pad_mem
 	adds r1, r0, #0
 	adds r0, r4, #0
 	subs r1, r1, r4
-	bl func_02061e64
+	bl CPS_SocWrite
 	ldr r0, [sp]
 	add sp, #8
 	pop {r4}
@@ -2208,8 +2208,8 @@ data_02061950: @ 0x02061950
 data_02061954: @ 0x02061954
 	.word 0x0000012c
 
-	thumb_func_start func_02061958
-func_02061958: @ 0x02061958
+	thumb_func_start pad_mem
+pad_mem: @ 0x02061958
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r2, #0
@@ -2227,8 +2227,8 @@ func_02061958: @ 0x02061958
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_02061978
-func_02061978: @ 0x02061978
+	thumb_func_start dhcp_setcommon
+dhcp_setcommon: @ 0x02061978
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -2406,7 +2406,7 @@ func_02061abc: @ 0x02061abc
 	str r2, [r0, #0x48]
 	ldr r1, data_02061d34 @ =0x020d3454
 	str r1, [r0, #0x4c]
-	bl func_020625c8
+	bl CPS_SocRegister
 	movs r0, #0
 	str r0, [sp]
 	movs r0, #1
@@ -2504,7 +2504,7 @@ func_02061abc: @ 0x02061abc
 	.word 0x90009809, 0x9015980a, 0xe0079001
 .L02061c0c:
 	ldr r0, [sp, #0x2c]
-	bl func_02064734
+	bl reset_network_vars
 	ldr r0, [sp, #0x30]
 	str r0, [sp]
 	ldr r0, [sp, #0x34]
@@ -2539,7 +2539,7 @@ func_02061abc: @ 0x02061abc
 	str r1, [sp, #4]
 	cmp r1, #0
 	bne .L02061c58
-	bl func_02063e88
+	bl send_arprequest
 	movs r0, #0x69
 	str r0, [sp, #4]
 .L02061c58:
@@ -2623,7 +2623,7 @@ func_02061abc: @ 0x02061abc
 	cmp r6, #8
 	blt .L02061cca
 	adds r0, r5, #0
-	bl func_02064814
+	bl CPSi_SslPeriodical
 	ldr r0, data_02061d60 @ =0x020d3124
 	ldr r0, [r0]
 	cmp r0, #0
@@ -2644,7 +2644,7 @@ func_02061abc: @ 0x02061abc
 	beq .L02061d16
 	bl func_02061488
 .L02061d16:
-	bl func_020625b8
+	bl CPS_SocUnRegister
 	add sp, #0x5c
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -2694,12 +2694,12 @@ func_02061d64: @ 0x02061d64
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L02061dcc
-	bl func_02063e88
+	bl send_arprequest
 	movs r0, #0x64
 	bl OS_Sleep
 	ldr r0, data_02061dd8 @ =0x020d3138
 	ldr r0, [r0]
-	bl func_02063e88
+	bl send_arprequest
 	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r5, r0, #0x10
@@ -2713,7 +2713,7 @@ func_02061d64: @ 0x02061d64
 	cmp r0, #0
 	beq .L02061dae
 	movs r0, #4
-	bl func_02064734
+	bl reset_network_vars
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -2762,7 +2762,7 @@ func_02061de4: @ 0x02061de4
 	ldr r0, [r4, #0x5c]
 	movs r2, #0
 	adds r3, r2, #0
-	bl func_02061ed4
+	bl CPSi_SocWrite2
 	movs r0, #0
 	str r0, [r4, #0x60]
 .L02061e06:
@@ -2772,8 +2772,8 @@ func_02061de4: @ 0x02061de4
 data_02061e0c: @ 0x02061e0c
 	.word 0x020d8608
 
-	thumb_func_start func_02061e10
-func_02061e10: @ 0x02061e10
+	thumb_func_start CPS_SocGetLength
+CPS_SocGetLength: @ 0x02061e10
 	push {lr}
 	sub sp, #4
 	ldr r0, data_02061e60 @ =0x020d8608
@@ -2785,7 +2785,7 @@ func_02061e10: @ 0x02061e10
 	ldrb r1, [r0, #9]
 	cmp r1, #0
 	beq .L02061e30
-	bl func_02064a34
+	bl CPSi_SslGetLength
 	add sp, #4
 	pop {r3}
 	bx r3
@@ -2820,8 +2820,8 @@ func_02061e10: @ 0x02061e10
 data_02061e60: @ 0x02061e60
 	.word 0x020d8608
 
-	thumb_func_start func_02061e64
-func_02061e64: @ 0x02061e64
+	thumb_func_start CPS_SocWrite
+CPS_SocWrite: @ 0x02061e64
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r2, r0, #0
@@ -2837,7 +2837,7 @@ func_02061e64: @ 0x02061e64
 	beq .L02061eb6
 	ldr r0, [r5, #0x5c]
 	adds r1, r4, #0
-	bl func_02061ed4
+	bl CPSi_SocWrite2
 	adds r4, r0, #0
 	ldr r2, [r5, #0x60]
 	cmp r4, r2
@@ -2865,7 +2865,7 @@ func_02061e64: @ 0x02061e64
 .L02061eb6:
 	movs r2, #0
 	adds r3, r2, #0
-	bl func_02061ed4
+	bl CPSi_SocWrite2
 	add sp, #4
 	pop {r4, r5}
 	pop {r3}
@@ -2879,8 +2879,8 @@ func_02061e64: @ 0x02061e64
 data_02061ed0: @ 0x02061ed0
 	.word 0x020d8608
 
-	thumb_func_start func_02061ed4
-func_02061ed4: @ 0x02061ed4
+	thumb_func_start CPSi_SocWrite2
+CPSi_SocWrite2: @ 0x02061ed4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r6, r1, #0
@@ -2898,14 +2898,14 @@ func_02061ed4: @ 0x02061ed4
 	cmp r6, #0
 	beq .L02061efa
 	adds r2, r4, #0
-	bl func_0206391c
+	bl send_udp
 .L02061efa:
 	cmp r5, #0
 	beq .L02061f08
 	ldr r0, [sp, #4]
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_0206391c
+	bl send_udp
 .L02061f08:
 	adds r0, r6, r5
 	b .L02061f40
@@ -2915,14 +2915,14 @@ func_02061ed4: @ 0x02061ed4
 	cmp r6, #0
 	beq .L02061f1a
 	adds r2, r4, #0
-	bl func_020639f4
+	bl send_ping
 .L02061f1a:
 	cmp r5, #0
 	beq .L02061f28
 	ldr r0, [sp, #4]
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_020639f4
+	bl send_ping
 .L02061f28:
 	adds r0, r6, r5
 	b .L02061f40
@@ -2931,11 +2931,11 @@ func_02061ed4: @ 0x02061ed4
 	cmp r5, #0
 	beq .L02061f3a
 	str r4, [sp]
-	bl func_0206495c
+	bl CPSi_SslWrite2
 	b .L02061f40
 .L02061f3a:
 	str r4, [sp]
-	bl func_02061f5c
+	bl CPSi_TcpWrite2Raw
 .L02061f40:
 	ldr r1, data_02061f58 @ =0x020d30dc
 	ldrb r1, [r1]
@@ -2954,8 +2954,8 @@ data_02061f54: @ 0x02061f54
 data_02061f58: @ 0x02061f58
 	.word 0x020d30dc
 
-	thumb_func_start func_02061f5c
-func_02061f5c: @ 0x02061f5c
+	thumb_func_start CPSi_TcpWrite2Raw
+CPSi_TcpWrite2Raw: @ 0x02061f5c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x2c
 	str r0, [sp, #8]
@@ -2984,13 +2984,13 @@ func_02061f5c: @ 0x02061f5c
 	ldr r1, [sp, #0xc]
 	ldr r2, [sp, #0x10]
 	ldr r3, [sp, #0x14]
-	bl func_020620b0
+	bl tcp_write_do2
 	bl OS_GetTick
 	lsls r1, r1, #0x10
 	lsrs r6, r0, #0x10
 	orrs r6, r1
 .L02061fa2:
-	bl func_02064710
+	bl yield_thread
 	ldr r0, [r7]
 	blx r0
 	cmp r0, #0
@@ -3051,7 +3051,7 @@ func_02061f5c: @ 0x02061f5c
 	orrs r6, r1
 	b .L02062028
 .L0206201e:
-	bl func_02064710
+	bl yield_thread
 	ldrh r0, [r5, #0x2c]
 	cmp r0, #0
 	bne .L02062040
@@ -3129,15 +3129,15 @@ func_02061f5c: @ 0x02061f5c
 data_020620ac: @ 0x020620ac
 	.word 0x020d3130
 
-	thumb_func_start func_020620b0
-func_020620b0: @ 0x020620b0
+	thumb_func_start tcp_write_do2
+tcp_write_do2: @ 0x020620b0
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r2, #0
 	adds r4, r3, #0
 	ldr r2, [sp, #0x10]
 	ldr r3, [sp, #0x14]
-	bl func_020620dc
+	bl tcp_write_do
 	cmp r0, #0
 	beq .L020620d4
 	cmp r4, #0
@@ -3146,15 +3146,15 @@ func_020620b0: @ 0x020620b0
 	adds r1, r4, #0
 	ldr r2, [sp, #0x10]
 	movs r3, #0
-	bl func_020620dc
+	bl tcp_write_do
 .L020620d4:
 	add sp, #4
 	pop {r4, r5}
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_020620dc
-func_020620dc: @ 0x020620dc
+	thumb_func_start tcp_write_do
+tcp_write_do: @ 0x020620dc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	str r0, [sp, #4]
@@ -3217,7 +3217,7 @@ func_020620dc: @ 0x020620dc
 	adds r1, r4, #0
 	adds r2, r6, #0
 	movs r3, #0x18
-	bl func_0206376c
+	bl send_tcp
 	bl func_020734d0
 	ldr r0, [sp, #4]
 	adds r0, r0, r4
@@ -3238,8 +3238,8 @@ func_020620dc: @ 0x020620dc
 data_0206216c: @ 0x0206216c
 	.word 0x020d30e4
 
-	thumb_func_start func_02062170
-func_02062170: @ 0x02062170
+	thumb_func_start CPS_SocConsume
+CPS_SocConsume: @ 0x02062170
 	push {lr}
 	sub sp, #4
 	ldr r1, data_0206219c @ =0x020d8608
@@ -3251,12 +3251,12 @@ func_02062170: @ 0x02062170
 	ldrb r2, [r1, #9]
 	cmp r2, #0
 	beq .L02062190
-	bl func_02064bb4
+	bl CPSi_SslConsume
 	add sp, #4
 	pop {r3}
 	bx r3
 .L02062190:
-	bl func_020621a0
+	bl CPSi_SocConsumeRaw
 .L02062194:
 	add sp, #4
 	pop {r3}
@@ -3265,8 +3265,8 @@ func_02062170: @ 0x02062170
 data_0206219c: @ 0x0206219c
 	.word 0x020d8608
 
-	thumb_func_start func_020621a0
-func_020621a0: @ 0x020621a0
+	thumb_func_start CPSi_SocConsumeRaw
+CPSi_SocConsumeRaw: @ 0x020621a0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -3309,7 +3309,7 @@ func_020621a0: @ 0x020621a0
 .L020621ee:
 	adds r0, r4, #0
 	movs r1, #0x1b
-	bl func_020631e0
+	bl tcp_send_ack
 .L020621f6:
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -3317,8 +3317,8 @@ func_020621a0: @ 0x020621a0
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02062200
-func_02062200: @ 0x02062200
+	thumb_func_start CPS_SocRead
+CPS_SocRead: @ 0x02062200
 	push {lr}
 	sub sp, #4
 	ldr r1, data_0206224c @ =0x020d8608
@@ -3333,7 +3333,7 @@ func_02062200: @ 0x02062200
 	lsrs r2, r2, #0x18
 	cmp r2, #1
 	bhi .L02062226
-	bl func_020622b0
+	bl udp_read_raw
 	add sp, #4
 	pop {r3}
 	bx r3
@@ -3341,12 +3341,12 @@ func_02062200: @ 0x02062200
 	ldrb r2, [r1, #9]
 	cmp r2, #0
 	beq .L02062236
-	bl func_02064bfc
+	bl CPSi_SslRead
 	add sp, #4
 	pop {r3}
 	bx r3
 .L02062236:
-	bl func_02062250
+	bl CPSi_TcpReadRaw
 	add sp, #4
 	pop {r3}
 	bx r3
@@ -3360,8 +3360,8 @@ func_02062200: @ 0x02062200
 data_0206224c: @ 0x0206224c
 	.word 0x020d8608
 
-	thumb_func_start func_02062250
-func_02062250: @ 0x02062250
+	thumb_func_start CPSi_TcpReadRaw
+CPSi_TcpReadRaw: @ 0x02062250
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
@@ -3413,8 +3413,8 @@ func_02062250: @ 0x02062250
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020622b0
-func_020622b0: @ 0x020622b0
+	thumb_func_start udp_read_raw
+udp_read_raw: @ 0x020622b0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	str r0, [sp]
@@ -3445,8 +3445,8 @@ func_020622b0: @ 0x020622b0
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020622ec
-func_020622ec: @ 0x020622ec
+	thumb_func_start CPS_TcpClose
+CPS_TcpClose: @ 0x020622ec
 	push {r4, r5, r6, lr}
 	ldr r0, data_02062340 @ =0x020d8608
 	ldr r0, [r0, #4]
@@ -3458,7 +3458,7 @@ func_020622ec: @ 0x020622ec
 	cmp r0, #0
 	beq .L02062306
 	adds r0, r5, #0
-	bl func_020648d8
+	bl CPSi_SslClose
 .L02062306:
 	bl OS_GetTick
 	lsls r1, r1, #0x10
@@ -3467,7 +3467,7 @@ func_020622ec: @ 0x020622ec
 	ldr r6, data_02062344 @ =0x020d3130
 	b .L02062318
 .L02062314:
-	bl func_02064710
+	bl yield_thread
 .L02062318:
 	ldr r0, [r6]
 	blx r0
@@ -3495,8 +3495,8 @@ data_02062340: @ 0x02062340
 data_02062344: @ 0x02062344
 	.word 0x020d3130
 
-	thumb_func_start func_02062348
-func_02062348: @ 0x02062348
+	thumb_func_start CPS_TcpShutdown
+CPS_TcpShutdown: @ 0x02062348
 	push {r4, lr}
 	ldr r0, data_02062370 @ =0x020d8608
 	ldr r0, [r0, #4]
@@ -3508,10 +3508,10 @@ func_02062348: @ 0x02062348
 	cmp r0, #0
 	beq .L02062362
 	adds r0, r4, #0
-	bl func_02064908
+	bl CPSi_SslShutdown
 .L02062362:
 	adds r0, r4, #0
-	bl func_02062374
+	bl CPSi_TcpShutdownRaw
 .L02062368:
 	pop {r4}
 	pop {r3}
@@ -3520,8 +3520,8 @@ func_02062348: @ 0x02062348
 data_02062370: @ 0x02062370
 	.word 0x020d8608
 
-	thumb_func_start func_02062374
-func_02062374: @ 0x02062374
+	thumb_func_start CPSi_TcpShutdownRaw
+CPSi_TcpShutdownRaw: @ 0x02062374
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_020734d0
@@ -3534,7 +3534,7 @@ func_02062374: @ 0x02062374
 	bhi .L0206239c
 	adds r0, r4, #0
 	movs r1, #0x19
-	bl func_020631d4
+	bl tcp_send_finack
 	movs r0, #7
 	strb r0, [r4, #8]
 	pop {r4}
@@ -3545,15 +3545,15 @@ func_02062374: @ 0x02062374
 	beq .L020623a8
 	adds r0, r4, #0
 	movs r1, #0x1a
-	bl func_020631e0
+	bl tcp_send_ack
 .L020623a8:
 	pop {r4}
 	pop {r3}
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020623b0
-func_020623b0: @ 0x020623b0
+	thumb_func_start CPS_SocWho
+CPS_SocWho: @ 0x020623b0
 	ldr r2, data_020623e0 @ =0x020d8608
 	ldr r2, [r2, #4]
 	adds r2, #0xa4
@@ -3585,8 +3585,8 @@ func_020623b0: @ 0x020623b0
 data_020623e0: @ 0x020623e0
 	.word 0x020d8608
 
-	thumb_func_start func_020623e4
-func_020623e4: @ 0x020623e4
+	thumb_func_start CPS_TcpConnect
+CPS_TcpConnect: @ 0x020623e4
 	push {lr}
 	sub sp, #4
 	ldr r0, data_02062418 @ =0x020d8608
@@ -3598,12 +3598,12 @@ func_020623e4: @ 0x020623e4
 	ldrb r1, [r0, #9]
 	cmp r1, #0
 	beq .L02062404
-	bl func_02064cb8
+	bl CPSi_SslConnect
 	add sp, #4
 	pop {r3}
 	bx r3
 .L02062404:
-	bl func_0206241c
+	bl CPSi_TcpConnectRaw
 	add sp, #4
 	pop {r3}
 	bx r3
@@ -3616,12 +3616,12 @@ func_020623e4: @ 0x020623e4
 data_02062418: @ 0x02062418
 	.word 0x020d8608
 
-	thumb_func_start func_0206241c
-func_0206241c: @ 0x0206241c
+	thumb_func_start CPSi_TcpConnectRaw
+CPSi_TcpConnectRaw: @ 0x0206241c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
-	bl func_020625d8
+	bl get_seqno
 	adds r7, r0, #0
 	movs r4, #0
 	str r4, [sp]
@@ -3637,7 +3637,7 @@ func_0206241c: @ 0x0206241c
 	adds r0, r5, #0
 	movs r1, #2
 	movs r2, #0x18
-	bl func_020631ec
+	bl tcp_send_handshake
 	blx OS_DisableInterrupts
 	adds r6, r0, #0
 	ldr r0, data_02062490 @ =0x020d3138
@@ -3677,8 +3677,8 @@ func_0206241c: @ 0x0206241c
 data_02062490: @ 0x02062490
 	.word 0x020d3138
 
-	thumb_func_start func_02062494
-func_02062494: @ 0x02062494
+	thumb_func_start CPS_TcpListen
+CPS_TcpListen: @ 0x02062494
 	push {lr}
 	sub sp, #4
 	ldr r0, data_020624c0 @ =0x020d8608
@@ -3690,12 +3690,12 @@ func_02062494: @ 0x02062494
 	ldrb r1, [r0, #9]
 	cmp r1, #0
 	beq .L020624b4
-	bl func_02064dc8
+	bl CPSi_SslListen
 	add sp, #4
 	pop {r3}
 	bx r3
 .L020624b4:
-	bl func_020624d8
+	bl CPSi_TcpListenRaw
 .L020624b8:
 	add sp, #4
 	pop {r3}
@@ -3705,12 +3705,12 @@ data_020624c0: @ 0x020624c0
 	.word 0x020d8608, 0x68494903, 0x680931a4, 0xd0002900
 	.word 0x47706388, 0x020d8608
 
-	thumb_func_start func_020624d8
-func_020624d8: @ 0x020624d8
+	thumb_func_start CPSi_TcpListenRaw
+CPSi_TcpListenRaw: @ 0x020624d8
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
-	bl func_020625d8
+	bl get_seqno
 	str r0, [r5, #0x28]
 	movs r0, #1
 	strb r0, [r5, #8]
@@ -3730,8 +3730,8 @@ func_020624d8: @ 0x020624d8
 	.word 0x68494903, 0x680931a4, 0x600130a4, 0x46c04770
 	.word 0x020d8608
 
-	thumb_func_start func_0206251c
-func_0206251c: @ 0x0206251c
+	thumb_func_start CPS_SocRelease
+CPS_SocRelease: @ 0x0206251c
 	ldr r0, data_02062530 @ =0x020d8608
 	ldr r0, [r0, #4]
 	adds r0, #0xa4
@@ -3746,8 +3746,8 @@ func_0206251c: @ 0x0206251c
 data_02062530: @ 0x02062530
 	.word 0x020d8608
 
-	thumb_func_start func_02062534
-func_02062534: @ 0x02062534
+	thumb_func_start CPS_SocUse
+CPS_SocUse: @ 0x02062534
 	ldr r0, data_02062550 @ =0x020d8608
 	ldr r2, [r0, #4]
 	adds r0, r2, #0
@@ -3766,8 +3766,8 @@ func_02062534: @ 0x02062534
 data_02062550: @ 0x02062550
 	.word 0x020d8608
 
-	thumb_func_start func_02062554
-func_02062554: @ 0x02062554
+	thumb_func_start CPS_SocBind
+CPS_SocBind: @ 0x02062554
 	push {r4, lr}
 	ldr r3, data_02062590 @ =0x020d8608
 	ldr r3, [r3, #4]
@@ -3789,7 +3789,7 @@ func_02062554: @ 0x02062554
 	str r1, [r4, #0x1c]
 	cmp r0, #0
 	bne .L02062588
-	bl func_02062604
+	bl CPS_SocGetEport
 	strh r0, [r4, #0xa]
 	pop {r4}
 	pop {r3}
@@ -3825,8 +3825,8 @@ func_0206259c: @ 0x0206259c
 data_020625b4: @ 0x020625b4
 	.word 0x020d8608
 
-	thumb_func_start func_020625b8
-func_020625b8: @ 0x020625b8
+	thumb_func_start CPS_SocUnRegister
+CPS_SocUnRegister: @ 0x020625b8
 	movs r1, #0
 	ldr r0, data_020625c4 @ =0x020d8608
 	ldr r0, [r0, #4]
@@ -3836,8 +3836,8 @@ func_020625b8: @ 0x020625b8
 data_020625c4: @ 0x020625c4
 	.word 0x020d8608
 
-	thumb_func_start func_020625c8
-func_020625c8: @ 0x020625c8
+	thumb_func_start CPS_SocRegister
+CPS_SocRegister: @ 0x020625c8
 	ldr r1, data_020625d4 @ =0x020d8608
 	ldr r1, [r1, #4]
 	adds r1, #0xa4
@@ -3847,8 +3847,8 @@ func_020625c8: @ 0x020625c8
 data_020625d4: @ 0x020625d4
 	.word 0x020d8608
 
-	thumb_func_start func_020625d8
-func_020625d8: @ 0x020625d8
+	thumb_func_start get_seqno
+get_seqno: @ 0x020625d8
 	push {r4, lr}
 	ldr r3, data_02062600 @ =0x020d3158
 	ldr r0, [r3, #8]
@@ -3871,8 +3871,8 @@ func_020625d8: @ 0x020625d8
 data_02062600: @ 0x02062600
 	.word 0x020d3158
 
-	thumb_func_start func_02062604
-func_02062604: @ 0x02062604
+	thumb_func_start CPS_SocGetEport
+CPS_SocGetEport: @ 0x02062604
 	push {r4, r5, r6, r7}
 	ldr r0, data_02062658 @ =0x020d8608
 	ldr r1, [r0, #8]
@@ -3930,8 +3930,8 @@ data_02062660: @ 0x02062660
 data_02062664: @ 0x02062664
 	.word 0x00001388
 
-	thumb_func_start func_02062668
-func_02062668: @ 0x02062668
+	thumb_func_start tcpip
+tcpip: @ 0x02062668
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	add r6, sp, #0
@@ -3939,7 +3939,7 @@ func_02062668: @ 0x02062668
 	ldr r4, data_020626b0 @ =0x00000806
 .L02062672:
 	adds r0, r6, #0
-	bl func_02063ff4
+	bl receive_packet
 	ldr r1, [sp]
 	cmp r1, #0x22
 	bls .L020626a6
@@ -3957,22 +3957,22 @@ func_02062668: @ 0x02062668
 .L02062694:
 	adds r0, #0xe
 	subs r1, #0xe
-	bl func_020626b4
+	bl dispatch_ip
 	b .L020626a6
 .L0206269e:
 	adds r0, #0xe
 	subs r1, #0xe
-	bl func_02063604
+	bl dispatch_arp
 .L020626a6:
-	bl func_02063fb8
+	bl throw_packet
 	b .L02062672
 data_020626ac: @ 0x020626ac
 	.word 0x00000800
 data_020626b0: @ 0x020626b0
 	.word 0x00000806
 
-	thumb_func_start func_020626b4
-func_020626b4: @ 0x020626b4
+	thumb_func_start dispatch_ip
+dispatch_ip: @ 0x020626b4
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -4008,7 +4008,7 @@ func_020626b4: @ 0x020626b4
 	cmp r2, r1
 	beq .L02062770
 	adds r0, r2, #0
-	bl func_02064278
+	bl ip_isme
 	cmp r0, #0
 	beq .L020627cc
 	ldrh r0, [r5, #2]
@@ -4024,7 +4024,7 @@ func_020626b4: @ 0x020626b4
 	movs r1, #0xf
 	ands r2, r1
 	lsls r1, r2, #2
-	bl func_020643c4
+	bl calc_checksum
 	ldr r1, data_020627d4 @ =0x0000ffff
 	cmp r0, r1
 	bne .L020627cc
@@ -4063,11 +4063,11 @@ func_020626b4: @ 0x020626b4
 	lsrs r2, r2, #0x10
 	orrs r1, r2
 	movs r2, #1
-	bl func_02063d68
+	bl reg_arpcache
 .L02062770:
 	adds r0, r5, #0
 	add r1, sp, #0
-	bl func_020627e0
+	bl check_frag
 	adds r5, r0, #0
 	cmp r5, #0
 	beq .L020627cc
@@ -4086,7 +4086,7 @@ func_020626b4: @ 0x020626b4
 	ldrb r4, [r5, #9]
 	cmp r4, #0x11
 	bne .L020627a2
-	bl func_020629e8
+	bl dispatch_udp
 	b .L020627bc
 .L020627a2:
 	ldr r3, data_020627d8 @ =0x020d3138
@@ -4095,12 +4095,12 @@ func_020626b4: @ 0x020626b4
 	beq .L020627bc
 	cmp r4, #1
 	bne .L020627b4
-	bl func_02063410
+	bl dispatch_icmp
 	b .L020627bc
 .L020627b4:
 	cmp r4, #6
 	bne .L020627bc
-	bl func_02062b3c
+	bl dispatch_tcp
 .L020627bc:
 	ldr r0, [sp]
 	cmp r0, #0
@@ -4122,8 +4122,8 @@ data_020627d8: @ 0x020627d8
 data_020627dc: @ 0x020627dc
 	.word 0x020d3128
 
-	thumb_func_start func_020627e0
-func_020627e0: @ 0x020627e0
+	thumb_func_start check_frag
+check_frag: @ 0x020627e0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	str r0, [sp]
@@ -4401,8 +4401,8 @@ data_020629e0: @ 0x020629e0
 data_020629e4: @ 0x020629e4
 	.word 0x00002000
 
-	thumb_func_start func_020629e8
-func_020629e8: @ 0x020629e8
+	thumb_func_start dispatch_udp
+dispatch_udp: @ 0x020629e8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r7, r0, #0
@@ -4415,7 +4415,7 @@ func_020629e8: @ 0x020629e8
 	movs r1, r2
 	adds r2, r7, #0
 	movs r3, #0x11
-	bl func_02064374
+	bl check_tcpudpsum
 	cmp r0, #0
 	beq .L02062a0a
 	b .L02062b2e
@@ -4580,8 +4580,8 @@ func_020629e8: @ 0x020629e8
 data_02062b38: @ 0x02062b38
 	.word 0x020d8608
 
-	thumb_func_start func_02062b3c
-func_02062b3c: @ 0x02062b3c
+	thumb_func_start dispatch_tcp
+dispatch_tcp: @ 0x02062b3c
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -4590,7 +4590,7 @@ func_02062b3c: @ 0x02062b3c
 	adds r1, r6, #0
 	adds r2, r5, #0
 	movs r3, #6
-	bl func_02064374
+	bl check_tcpudpsum
 	cmp r0, #0
 	bne .L02062c08
 	ldrb r0, [r4, #0xc]
@@ -4634,7 +4634,7 @@ func_02062b3c: @ 0x02062b3c
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl func_02062f78
+	bl dt_syn
 	pop {r4, r5, r6}
 	pop {r3}
 	bx r3
@@ -4646,7 +4646,7 @@ func_02062b3c: @ 0x02062b3c
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl func_02062ed0
+	bl dt_synack
 	pop {r4, r5, r6}
 	pop {r3}
 	bx r3
@@ -4654,7 +4654,7 @@ func_02062b3c: @ 0x02062b3c
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl func_02062ccc
+	bl dt_ack
 	pop {r4, r5, r6}
 	pop {r3}
 	bx r3
@@ -4662,7 +4662,7 @@ func_02062b3c: @ 0x02062b3c
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl func_02062c3c
+	bl dt_fin
 	pop {r4, r5, r6}
 	pop {r3}
 	bx r3
@@ -4673,7 +4673,7 @@ func_02062b3c: @ 0x02062b3c
 	beq .L02062bfc
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02062c10
+	bl dt_rst
 	pop {r4, r5, r6}
 	pop {r3}
 	bx r3
@@ -4682,17 +4682,17 @@ func_02062b3c: @ 0x02062b3c
 	adds r1, r4, #0
 	adds r2, r6, #0
 	movs r3, #0
-	bl func_02063104
+	bl tcp_send_rst
 .L02062c08:
 	pop {r4, r5, r6}
 	pop {r3}
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02062c10
-func_02062c10: @ 0x02062c10
+	thumb_func_start dt_rst
+dt_rst: @ 0x02062c10
 	push {r4, lr}
-	bl func_020632bc
+	bl find_socket
 	adds r4, r0, #0
 	cmp r4, #0
 	beq .L02062c34
@@ -4712,14 +4712,14 @@ func_02062c10: @ 0x02062c10
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02062c3c
-func_02062c3c: @ 0x02062c3c
+	thumb_func_start dt_fin
+dt_fin: @ 0x02062c3c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
 	adds r6, r1, #0
 	adds r7, r2, #0
-	bl func_020632bc
+	bl find_socket
 	adds r4, r0, #0
 	cmp r4, #0
 	beq .L02062cc2
@@ -4736,7 +4736,7 @@ func_02062c3c: @ 0x02062c3c
 	adds3 r1, r1, 1
 	str r1, [r4, #0x24]
 	movs r1, #0
-	bl func_020631e0
+	bl tcp_send_ack
 	movs r0, #9
 	strb r0, [r4, #8]
 	add sp, #4
@@ -4748,7 +4748,7 @@ func_02062c3c: @ 0x02062c3c
 	adds3 r1, r1, 1
 	str r1, [r4, #0x24]
 	movs r1, #0
-	bl func_020631e0
+	bl tcp_send_ack
 	movs r1, #0
 	strb r1, [r4, #8]
 	ldr r0, [r4, #4]
@@ -4766,7 +4766,7 @@ func_02062c3c: @ 0x02062c3c
 	adds3 r1, r1, 1
 	str r1, [r4, #0x24]
 	movs r1, #0
-	bl func_020631d4
+	bl tcp_send_finack
 	movs r0, #6
 	strb r0, [r4, #8]
 	add sp, #4
@@ -4778,7 +4778,7 @@ func_02062c3c: @ 0x02062c3c
 	adds r1, r6, #0
 	adds r2, r7, #0
 	movs r3, #0
-	bl func_02063104
+	bl tcp_send_rst
 .L02062cc2:
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -4786,14 +4786,14 @@ func_02062c3c: @ 0x02062c3c
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02062ccc
-func_02062ccc: @ 0x02062ccc
+	thumb_func_start dt_ack
+dt_ack: @ 0x02062ccc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	str r0, [sp]
 	adds r6, r1, #0
 	adds r5, r2, #0
-	bl func_020632bc
+	bl find_socket
 	adds r4, r0, #0
 	cmp r4, #0
 	bne .L02062cf4
@@ -4801,7 +4801,7 @@ func_02062ccc: @ 0x02062ccc
 	adds r1, r6, #0
 	adds r2, r5, #0
 	movs r3, #0
-	bl func_02063104
+	bl tcp_send_rst
 	add sp, #0xc
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -4845,7 +4845,7 @@ func_02062ccc: @ 0x02062ccc
 	cmp r1, r2
 	beq .L02062d4c
 	movs r1, #0
-	bl func_020631e0
+	bl tcp_send_ack
 	add sp, #0xc
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -4901,7 +4901,7 @@ func_02062ccc: @ 0x02062ccc
 .L02062eba:
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_020631e0
+	bl tcp_send_ack
 	bl func_020734d0
 	add sp, #0xc
 	pop {r4, r5, r6, r7}
@@ -4909,14 +4909,14 @@ func_02062ccc: @ 0x02062ccc
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02062ed0
-func_02062ed0: @ 0x02062ed0
+	thumb_func_start dt_synack
+dt_synack: @ 0x02062ed0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
 	adds r5, r1, #0
 	adds r7, r2, #0
-	bl func_020632bc
+	bl find_socket
 	adds r4, r0, #0
 	cmp r4, #0
 	beq .L02062eea
@@ -4928,7 +4928,7 @@ func_02062ed0: @ 0x02062ed0
 	adds r1, r5, #0
 	adds r2, r7, #0
 	movs r3, #0
-	bl func_02063104
+	bl tcp_send_rst
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -4973,10 +4973,10 @@ func_02062ed0: @ 0x02062ed0
 	strh r1, [r4, #0x2c]
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0206325c
+	bl parse_mss
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_020631e0
+	bl tcp_send_ack
 	movs r0, #4
 	strb r0, [r4, #8]
 	ldr r0, [r4, #4]
@@ -4993,8 +4993,8 @@ func_02062ed0: @ 0x02062ed0
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02062f78
-func_02062f78: @ 0x02062f78
+	thumb_func_start dt_syn
+dt_syn: @ 0x02062f78
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -5029,24 +5029,24 @@ func_02062f78: @ 0x02062f78
 	lsls r2, r3, #0x10
 	lsrs r2, r2, #0x10
 	orrs r1, r2
-	bl func_020634a4
+	bl valid_IP
 	cmp r0, #0
 	beq .L0206300a
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r7, #0
-	bl func_02063014
+	bl find_specific_socket
 	cmp r0, #0
 	bne .L0206300a
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02063388
+	bl check_listener
 	adds r2, r0, #0
 	cmp r2, #0
 	beq .L02062ff0
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0206306c
+	bl dt_syn_listen
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -5055,13 +5055,13 @@ func_02062f78: @ 0x02062f78
 	bl func_020734d0
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02063388
+	bl check_listener
 	adds r2, r0, #0
 	cmp r2, #0
 	beq .L0206300a
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0206306c
+	bl dt_syn_listen
 .L0206300a:
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -5069,13 +5069,13 @@ func_02062f78: @ 0x02062f78
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02063014
-func_02063014: @ 0x02063014
+	thumb_func_start find_specific_socket
+find_specific_socket: @ 0x02063014
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	adds r6, r2, #0
-	bl func_020632bc
+	bl find_socket
 	adds r2, r0, #0
 	cmp r2, #0
 	beq .L02063064
@@ -5084,7 +5084,7 @@ func_02063014: @ 0x02063014
 	bne .L02063036
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0206306c
+	bl dt_syn_listen
 	b .L0206305c
 .L02063036:
 	adds r0, #0xfd
@@ -5097,14 +5097,14 @@ func_02063014: @ 0x02063014
 	str r0, [r2, #0x28]
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0206306c
+	bl dt_syn_listen
 	b .L0206305c
 .L02063050:
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
 	movs r3, #0
-	bl func_02063104
+	bl tcp_send_rst
 .L0206305c:
 	movs r0, #1
 	pop {r4, r5, r6}
@@ -5116,8 +5116,8 @@ func_02063014: @ 0x02063014
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206306c
-func_0206306c: @ 0x0206306c
+	thumb_func_start dt_syn_listen
+dt_syn_listen: @ 0x0206306c
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -5182,18 +5182,18 @@ func_0206306c: @ 0x0206306c
 	str r0, [r4, #0x24]
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0206325c
+	bl parse_mss
 	adds r0, r4, #0
 	movs r1, #0x12
 	movs r2, #0
-	bl func_020631ec
+	bl tcp_send_handshake
 	pop {r4, r5, r6}
 	pop {r3}
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02063104
-func_02063104: @ 0x02063104
+	thumb_func_start tcp_send_rst
+tcp_send_rst: @ 0x02063104
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -5254,7 +5254,7 @@ func_02063104: @ 0x02063104
 	adds r0, r4, #0
 	movs r1, #4
 	ldr r2, [sp]
-	bl func_020631ec
+	bl tcp_send_handshake
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -5290,7 +5290,7 @@ func_02063104: @ 0x02063104
 	adds r0, r4, #0
 	movs r1, #0x14
 	ldr r2, [sp]
-	bl func_020631ec
+	bl tcp_send_handshake
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -5298,33 +5298,33 @@ func_02063104: @ 0x02063104
 data_020631d0: @ 0x020631d0
 	.word 0x020d3270
 
-	thumb_func_start func_020631d4
-func_020631d4: @ 0x020631d4
+	thumb_func_start tcp_send_finack
+tcp_send_finack: @ 0x020631d4
 	adds r2, r1, #0
 	movs r1, #0x11
 	ldr r3, data_020631dc @ =0x020631ed
 	bx r3
 data_020631dc: @ 0x020631dc
-	.word func_020631ec
+	.word tcp_send_handshake
 
-	thumb_func_start func_020631e0
-func_020631e0: @ 0x020631e0
+	thumb_func_start tcp_send_ack
+tcp_send_ack: @ 0x020631e0
 	adds r2, r1, #0
 	movs r1, #0x10
 	ldr r3, data_020631e8 @ =0x020631ed
 	bx r3
 data_020631e8: @ 0x020631e8
-	.word func_020631ec
+	.word tcp_send_handshake
 
-	thumb_func_start func_020631ec
-func_020631ec: @ 0x020631ec
+	thumb_func_start tcp_send_handshake
+tcp_send_handshake: @ 0x020631ec
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
 	adds r6, r1, #0
 	adds r4, r2, #0
 	ldr r0, [r5, #0x1c]
-	bl func_0206323c
+	bl no_need_inq
 	cmp r0, #0
 	bne .L0206320a
 	ldr r0, data_02063234 @ =0x020d8608
@@ -5338,15 +5338,15 @@ func_020631ec: @ 0x020631ec
 	adds r1, r0, #0
 	adds r2, r5, #0
 	adds r3, r6, #0
-	bl func_0206376c
+	bl send_tcp
 	add sp, #8
 	pop {r4, r5, r6}
 	pop {r3}
 	bx r3
 .L02063220:
 	ldr r0, [r5, #0x1c]
-	bl func_0206431c
-	bl func_02063e88
+	bl get_targetip
+	bl send_arprequest
 	add sp, #8
 	pop {r4, r5, r6}
 	pop {r3}
@@ -5357,11 +5357,11 @@ data_02063234: @ 0x02063234
 data_02063238: @ 0x02063238
 	.word 0x020d3394
 
-	thumb_func_start func_0206323c
-func_0206323c: @ 0x0206323c
+	thumb_func_start no_need_inq
+no_need_inq: @ 0x0206323c
 	push {lr}
 	sub sp, #4
-	bl func_0206431c
+	bl get_targetip
 	cmp r0, #0
 	bne .L02063250
 	movs r0, #1
@@ -5369,14 +5369,14 @@ func_0206323c: @ 0x0206323c
 	pop {r3}
 	bx r3
 .L02063250:
-	bl func_02063f2c
+	bl inq_arpcache
 	add sp, #4
 	pop {r3}
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206325c
-func_0206325c: @ 0x0206325c
+	thumb_func_start parse_mss
+parse_mss: @ 0x0206325c
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -5429,8 +5429,8 @@ func_0206325c: @ 0x0206325c
 data_020632b8: @ 0x020632b8
 	.word 0x00000218
 
-	thumb_func_start func_020632bc
-func_020632bc: @ 0x020632bc
+	thumb_func_start find_socket
+find_socket: @ 0x020632bc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -5451,7 +5451,7 @@ func_020632bc: @ 0x020632bc
 	adds r0, r6, #0
 	adds r1, r7, #0
 	adds r2, r5, #0
-	bl func_02063308
+	bl check_socket
 	cmp r0, #0
 	beq .L020632f4
 	adds r0, r5, #0
@@ -5472,8 +5472,8 @@ func_020632bc: @ 0x020632bc
 data_02063304: @ 0x02063304
 	.word 0x020d8608
 
-	thumb_func_start func_02063308
-func_02063308: @ 0x02063308
+	thumb_func_start check_socket
+check_socket: @ 0x02063308
 	push {r4, r5, r6, r7}
 	sub sp, #8
 	adds r7, r0, #0
@@ -5543,8 +5543,8 @@ func_02063308: @ 0x02063308
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02063388
-func_02063388: @ 0x02063388
+	thumb_func_start check_listener
+check_listener: @ 0x02063388
 	push {r4, r5, r6, r7}
 	adds r3, r0, #0
 	adds r2, r1, #0
@@ -5619,8 +5619,8 @@ func_02063388: @ 0x02063388
 data_0206340c: @ 0x0206340c
 	.word 0x020d8608
 
-	thumb_func_start func_02063410
-func_02063410: @ 0x02063410
+	thumb_func_start dispatch_icmp
+dispatch_icmp: @ 0x02063410
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -5628,7 +5628,7 @@ func_02063410: @ 0x02063410
 	adds r7, r2, #0
 	adds r0, r4, #0
 	adds r1, r7, #0
-	bl func_020643c4
+	bl calc_checksum
 	ldr r1, data_020634a0 @ =0x0000ffff
 	cmp r0, r1
 	bne .L02063498
@@ -5661,7 +5661,7 @@ func_02063410: @ 0x02063410
 	lsls r2, r3, #0x10
 	lsrs r2, r2, #0x10
 	orrs r1, r2
-	bl func_020634a4
+	bl valid_IP
 	cmp r0, #0
 	beq .L02063498
 	ldrb r0, [r4]
@@ -5677,7 +5677,7 @@ func_02063410: @ 0x02063410
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r7, #0
-	bl func_020634c0
+	bl process_icmp_reply
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -5686,7 +5686,7 @@ func_02063410: @ 0x02063410
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r7, #0
-	bl func_02063570
+	bl reply_icmp
 .L02063498:
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -5695,8 +5695,8 @@ func_02063410: @ 0x02063410
 data_020634a0: @ 0x020634a0
 	.word 0x0000ffff
 
-	thumb_func_start func_020634a4
-func_020634a4: @ 0x020634a4
+	thumb_func_start valid_IP
+valid_IP: @ 0x020634a4
 	cmp r0, #0
 	beq .L020634bc
 	movs r2, #0
@@ -5713,8 +5713,8 @@ func_020634a4: @ 0x020634a4
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_020634c0
-func_020634c0: @ 0x020634c0
+	thumb_func_start process_icmp_reply
+process_icmp_reply: @ 0x020634c0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r7, r0, #0
@@ -5805,8 +5805,8 @@ func_020634c0: @ 0x020634c0
 data_0206356c: @ 0x0206356c
 	.word 0x020d8608
 
-	thumb_func_start func_02063570
-func_02063570: @ 0x02063570
+	thumb_func_start reply_icmp
+reply_icmp: @ 0x02063570
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -5826,15 +5826,15 @@ func_02063570: @ 0x02063570
 	lsls r1, r2, #0x10
 	lsrs r1, r1, #0x10
 	orrs r0, r1
-	bl func_0206431c
+	bl get_targetip
 	adds r7, r0, #0
 	cmp r7, #0
 	beq .L020635fa
-	bl func_02063f2c
+	bl inq_arpcache
 	cmp r0, #0
 	bne .L020635b6
 	adds r0, r7, #0
-	bl func_02063e88
+	bl send_arprequest
 	add sp, #0xc
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -5845,7 +5845,7 @@ func_02063570: @ 0x02063570
 	strh r0, [r4, #2]
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl func_020643c4
+	bl calc_checksum
 	asrs r1, r0, #8
 	lsls r0, r0, #8
 	orrs r1, r0
@@ -5871,7 +5871,7 @@ func_02063570: @ 0x02063570
 	adds r1, r6, #0
 	movs r2, #0
 	adds r3, r2, #0
-	bl func_02063a68
+	bl send_ip
 .L020635fa:
 	add sp, #0xc
 	pop {r4, r5, r6, r7}
@@ -5879,8 +5879,8 @@ func_02063570: @ 0x02063570
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02063604
-func_02063604: @ 0x02063604
+	thumb_func_start dispatch_arp
+dispatch_arp: @ 0x02063604
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -5888,7 +5888,7 @@ func_02063604: @ 0x02063604
 	blo .L020636d2
 	adds r0, #8
 	ldr r1, data_020636dc @ =0x020d3148
-	bl func_02064250
+	bl maccmp
 	cmp r0, #0
 	beq .L020636d2
 	ldr r0, data_020636e0 @ =0x020d3138
@@ -5966,14 +5966,14 @@ func_02063604: @ 0x02063604
 	adds r0, r5, #0
 	adds r0, #8
 	adds r2, r4, #0
-	bl func_02063d68
+	bl reg_arpcache
 .L020636aa:
 	cmp r6, #1
 	bne .L020636c0
 	cmp r4, #0
 	beq .L020636c0
 	adds r0, r5, #0
-	bl func_020636f0
+	bl reply_arp
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -6005,8 +6005,8 @@ data_020636e8: @ 0x020636e8
 data_020636ec: @ 0x020636ec
 	.word 0x020d30e0
 
-	thumb_func_start func_020636f0
-func_020636f0: @ 0x020636f0
+	thumb_func_start reply_arp
+reply_arp: @ 0x020636f0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02063760 @ =0x00000200
@@ -6054,7 +6054,7 @@ func_020636f0: @ 0x020636f0
 	movs r1, #0x2a
 	movs r2, #0
 	adds r3, r2, #0
-	bl func_02064208
+	bl send_packet
 	pop {r4}
 	pop {r3}
 	bx r3
@@ -6065,8 +6065,8 @@ data_02063764: @ 0x02063764
 data_02063768: @ 0x02063768
 	.word 0x020d3138
 
-	thumb_func_start func_0206376c
-func_0206376c: @ 0x0206376c
+	thumb_func_start send_tcp
+send_tcp: @ 0x0206376c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	str r0, [sp, #8]
@@ -6232,14 +6232,14 @@ func_0206376c: @ 0x0206376c
 	adds r1, r6, #0
 	adds r1, #0xc
 	movs r2, #0
-	bl func_020643f0
+	bl calc_checksum_do
 	adds r2, r0, #0
 	ldr r0, [sp, #8]
 	adds r1, r7, #0
-	bl func_020643f0
+	bl calc_checksum_do
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl func_020643dc
+	bl invert_checksum
 	asrs r1, r0, #8
 	lsls r0, r0, #8
 	orrs r1, r0
@@ -6252,7 +6252,7 @@ func_0206376c: @ 0x0206376c
 	adds r1, r6, #0
 	ldr r2, [sp, #8]
 	adds r3, r7, #0
-	bl func_02063a68
+	bl send_ip
 	adds r0, r5, #0
 	adds r0, #0x28
 	ldr r1, [r5, #0x28]
@@ -6287,8 +6287,8 @@ data_02063914: @ 0x02063914
 data_02063918: @ 0x02063918
 	.word 0x02040000
 
-	thumb_func_start func_0206391c
-func_0206391c: @ 0x0206391c
+	thumb_func_start send_udp
+send_udp: @ 0x0206391c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r7, r0, #0
@@ -6364,14 +6364,14 @@ func_0206391c: @ 0x0206391c
 	adds r0, r4, #0
 	subs r0, #0xc
 	movs r1, #0x14
-	bl func_020643f0
+	bl calc_checksum_do
 	adds r2, r0, #0
 	adds r0, r7, #0
 	adds r1, r6, #0
-	bl func_020643f0
+	bl calc_checksum_do
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl func_020643dc
+	bl invert_checksum
 	asrs r1, r0, #8
 	lsls r0, r0, #8
 	orrs r1, r0
@@ -6384,7 +6384,7 @@ func_0206391c: @ 0x0206391c
 	movs r1, #8
 	adds r2, r7, #0
 	adds r3, r6, #0
-	bl func_02063a68
+	bl send_ip
 	add sp, #0xc
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -6394,8 +6394,8 @@ data_020639ec: @ 0x020639ec
 data_020639f0: @ 0x020639f0
 	.word 0x00001100
 
-	thumb_func_start func_020639f4
-func_020639f4: @ 0x020639f4
+	thumb_func_start send_ping
+send_ping: @ 0x020639f4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
@@ -6421,14 +6421,14 @@ func_020639f4: @ 0x020639f4
 	adds r0, r4, #0
 	movs r1, #8
 	adds r2, r3, #0
-	bl func_020643f0
+	bl calc_checksum_do
 	adds r2, r0, #0
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl func_020643f0
+	bl calc_checksum_do
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl func_020643dc
+	bl invert_checksum
 	asrs r1, r0, #8
 	lsls r0, r0, #8
 	orrs r1, r0
@@ -6441,7 +6441,7 @@ func_020639f4: @ 0x020639f4
 	movs r1, #8
 	adds r2, r6, #0
 	adds r3, r7, #0
-	bl func_02063a68
+	bl send_ip
 	add sp, #0xc
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -6451,8 +6451,8 @@ data_02063a60: @ 0x02063a60
 data_02063a64: @ 0x02063a64
 	.word 0x020d30e8
 
-	thumb_func_start func_02063a68
-func_02063a68: @ 0x02063a68
+	thumb_func_start send_ip
+send_ip: @ 0x02063a68
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	str r0, [sp, #8]
@@ -6546,7 +6546,7 @@ func_02063a68: @ 0x02063a68
 	ldr r1, [sp, #0x10]
 	adds r2, r6, #0
 	ldr r3, data_02063bd8 @ =0x000005c8
-	bl func_02063be0
+	bl send_ip_frag
 	ldr r0, data_02063bd8 @ =0x000005c8
 	adds r6, r6, r0
 	subs r5, r5, r0
@@ -6571,7 +6571,7 @@ func_02063a68: @ 0x02063a68
 	movs r1, #0
 	adds r2, r6, #0
 	adds r3, r5, #0
-	bl func_02063be0
+	bl send_ip_frag
 	b .L02063b6a
 .L02063b58:
 	ldr r0, [sp, #0x28]
@@ -6581,7 +6581,7 @@ func_02063a68: @ 0x02063a68
 	movs r1, #0
 	adds r2, r6, #0
 	adds r3, r5, #0
-	bl func_02063be0
+	bl send_ip_frag
 .L02063b6a:
 	lsrs r0, r5, #3
 	adds r0, r4, r0
@@ -6606,7 +6606,7 @@ func_02063a68: @ 0x02063a68
 	adds r1, r5, #0
 	ldr r2, [sp, #0xc]
 	adds r3, r6, #0
-	bl func_02063be0
+	bl send_ip_frag
 	ldr r0, [sp, #0xc]
 	adds r0, r0, r6
 	str r0, [sp, #0xc]
@@ -6629,7 +6629,7 @@ func_02063a68: @ 0x02063a68
 	adds r1, r5, #0
 	ldr r2, [sp, #0xc]
 	adds r3, r7, #0
-	bl func_02063be0
+	bl send_ip_frag
 .L02063bc6:
 	add sp, #0x14
 	pop {r4, r5, r6, r7}
@@ -6645,8 +6645,8 @@ data_02063bd8: @ 0x02063bd8
 data_02063bdc: @ 0x02063bdc
 	.word 0x00002000
 
-	thumb_func_start func_02063be0
-func_02063be0: @ 0x02063be0
+	thumb_func_start send_ip_frag
+send_ip_frag: @ 0x02063be0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -6681,7 +6681,7 @@ func_02063be0: @ 0x02063be0
 	adds r0, r5, #0
 	subs r0, #0x14
 	movs r1, #0x14
-	bl func_020643c4
+	bl calc_checksum
 	asrs r1, r0, #8
 	lsls r0, r0, #8
 	orrs r1, r0
@@ -6704,7 +6704,7 @@ func_02063be0: @ 0x02063be0
 	adds r1, #0x14
 	ldr r2, [sp, #8]
 	adds r3, r6, #0
-	bl func_02063cbc
+	bl send_ether
 .L02063c58:
 	ldr r0, data_02063ca8 @ =0x7f000001
 	cmp r4, r0
@@ -6714,7 +6714,7 @@ func_02063be0: @ 0x02063be0
 	cmp r4, r0
 	beq .L02063c70
 	adds r0, r4, #0
-	bl func_020642d0
+	bl is_multicast
 	cmp r0, #0
 	beq .L02063c9e
 .L02063c70:
@@ -6734,7 +6734,7 @@ func_02063be0: @ 0x02063be0
 	adds r2, r5, #0
 	adds r7, #0x1c
 	adds r3, r7, #0
-	bl func_020640b8
+	bl put_in_buffer
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
 .L02063c9e:
@@ -6754,8 +6754,8 @@ data_02063cb4: @ 0x02063cb4
 data_02063cb8: @ 0x02063cb8
 	.word 0x020d3148
 
-	thumb_func_start func_02063cbc
-func_02063cbc: @ 0x02063cbc
+	thumb_func_start send_ether
+send_ether: @ 0x02063cbc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -6771,19 +6771,19 @@ func_02063cbc: @ 0x02063cbc
 	subs r0, r5, #2
 	strh r1, [r0]
 	adds r0, r4, #0
-	bl func_020642d0
+	bl is_multicast
 	cmp r0, #0
 	bne .L02063d0c
 	adds r0, r4, #0
-	bl func_0206431c
+	bl get_targetip
 	adds r4, r0, #0
 	cmp r4, #0
 	beq .L02063d5a
-	bl func_02063f2c
+	bl inq_arpcache
 	cmp r0, #0
 	bne .L02063cfc
 	adds r0, r4, #0
-	bl func_02063e30
+	bl arprequest
 .L02063cfc:
 	cmp r0, #0
 	beq .L02063d5a
@@ -6830,7 +6830,7 @@ func_02063cbc: @ 0x02063cbc
 	adds r1, r6, #0
 	adds r2, r7, #0
 	ldr r3, [sp]
-	bl func_02064208
+	bl send_packet
 .L02063d5a:
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -6840,8 +6840,8 @@ func_02063cbc: @ 0x02063cbc
 data_02063d64: @ 0x02063d64
 	.word 0x020d3148
 
-	thumb_func_start func_02063d68
-func_02063d68: @ 0x02063d68
+	thumb_func_start reg_arpcache
+reg_arpcache: @ 0x02063d68
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	str r0, [sp]
@@ -6855,11 +6855,11 @@ func_02063d68: @ 0x02063d68
 	cmp r5, r0
 	beq .L02063e18
 	adds r0, r5, #0
-	bl func_02064338
+	bl ip_islocal
 	cmp r0, #0
 	beq .L02063e18
 	adds r0, r5, #0
-	bl func_020642d0
+	bl is_multicast
 	cmp r0, #0
 	bne .L02063e18
 	bl OS_GetTick
@@ -6945,8 +6945,8 @@ data_02063e28: @ 0x02063e28
 data_02063e2c: @ 0x02063e2c
 	.word 0x020d31b6
 
-	thumb_func_start func_02063e30
-func_02063e30: @ 0x02063e30
+	thumb_func_start arprequest
+arprequest: @ 0x02063e30
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -6957,7 +6957,7 @@ func_02063e30: @ 0x02063e30
 	str r0, [sp, #4]
 .L02063e40:
 	adds r0, r5, #0
-	bl func_02063e88
+	bl send_arprequest
 	ldr r4, [sp, #4]
 .L02063e48:
 	ldr r0, [r6]
@@ -6972,7 +6972,7 @@ func_02063e30: @ 0x02063e30
 	adds r0, r7, #0
 	bl OS_Sleep
 	adds r0, r5, #0
-	bl func_02063f2c
+	bl inq_arpcache
 	cmp r0, #0
 	bne .L02063e7a
 	adds3 r4, r4, 1
@@ -6993,8 +6993,8 @@ func_02063e30: @ 0x02063e30
 data_02063e84: @ 0x02063e84
 	.word 0x020d3138
 
-	thumb_func_start func_02063e88
-func_02063e88: @ 0x02063e88
+	thumb_func_start send_arprequest
+send_arprequest: @ 0x02063e88
 	push {r4, lr}
 	sub sp, #0x30
 	adds r4, r0, #0
@@ -7059,7 +7059,7 @@ func_02063e88: @ 0x02063e88
 	movs r1, #0x2a
 	movs r2, #0
 	adds r3, r2, #0
-	bl func_02064208
+	bl send_packet
 	add sp, #0x30
 	pop {r4}
 	pop {r3}
@@ -7073,8 +7073,8 @@ data_02063f24: @ 0x02063f24
 data_02063f28: @ 0x02063f28
 	.word 0x020d3138
 
-	thumb_func_start func_02063f2c
-func_02063f2c: @ 0x02063f2c
+	thumb_func_start inq_arpcache
+inq_arpcache: @ 0x02063f2c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -7093,11 +7093,11 @@ func_02063f2c: @ 0x02063f2c
 	b .L02063f90
 .L02063f4c:
 	adds r0, r5, #0
-	bl func_020642ec
+	bl is_broadcast
 	cmp r0, #0
 	bne .L02063f60
 	adds r0, r5, #0
-	bl func_020642d0
+	bl is_multicast
 	cmp r0, #0
 	beq .L02063f64
 .L02063f60:
@@ -7148,8 +7148,8 @@ data_02063fb0: @ 0x02063fb0
 data_02063fb4: @ 0x02063fb4
 	.word 0x020d31b6
 
-	thumb_func_start func_02063fb8
-func_02063fb8: @ 0x02063fb8
+	thumb_func_start throw_packet
+throw_packet: @ 0x02063fb8
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	ldr r2, data_02063fe8 @ =0x020d3118
@@ -7180,8 +7180,8 @@ data_02063fec: @ 0x02063fec
 data_02063ff0: @ 0x02063ff0
 	.word 0x020d3144
 
-	thumb_func_start func_02063ff4
-func_02063ff4: @ 0x02063ff4
+	thumb_func_start receive_packet
+receive_packet: @ 0x02063ff4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	str r0, [sp]
@@ -7257,14 +7257,14 @@ data_0206407c: @ 0x0206407c
 data_02064080: @ 0x02064080
 	.word 0x020d3144
 
-	thumb_func_start func_02064084
-func_02064084: @ 0x02064084
+	thumb_func_start CPSi_RecvCallbackFunc
+CPSi_RecvCallbackFunc: @ 0x02064084
 	push {r4, lr}
 	sub sp, #8
 	movs r4, #0
 	str r4, [sp]
 	str r4, [sp, #4]
-	bl func_020640b8
+	bl put_in_buffer
 	ldr r0, data_020640b4 @ =0x020d313c
 	ldr r1, [r0]
 	cmp r1, #0
@@ -7284,8 +7284,8 @@ func_02064084: @ 0x02064084
 data_020640b4: @ 0x020640b4
 	.word 0x020d313c
 
-	thumb_func_start func_020640b8
-func_020640b8: @ 0x020640b8
+	thumb_func_start put_in_buffer
+put_in_buffer: @ 0x020640b8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	str r0, [sp]
@@ -7462,8 +7462,8 @@ data_02064200: @ 0x02064200
 data_02064204: @ 0x02064204
 	.word 0x020d3118
 
-	thumb_func_start func_02064208
-func_02064208: @ 0x02064208
+	thumb_func_start send_packet
+send_packet: @ 0x02064208
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -7501,8 +7501,8 @@ data_02064248: @ 0x02064248
 data_0206424c: @ 0x0206424c
 	.word 0x020d30dc
 
-	thumb_func_start func_02064250
-func_02064250: @ 0x02064250
+	thumb_func_start maccmp
+maccmp: @ 0x02064250
 	push {r4}
 	sub sp, #4
 	movs r4, #0
@@ -7526,8 +7526,8 @@ func_02064250: @ 0x02064250
 	pop {r4}
 	bx lr
 
-	thumb_func_start func_02064278
-func_02064278: @ 0x02064278
+	thumb_func_start ip_isme
+ip_isme: @ 0x02064278
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r6, #1
@@ -7552,7 +7552,7 @@ func_02064278: @ 0x02064278
 	cmp r0, #0
 	bne .L020642ae
 	adds r0, r5, #0
-	bl func_020642ec
+	bl is_broadcast
 	cmp r0, #0
 	bne .L020642ae
 	movs r4, #0
@@ -7560,7 +7560,7 @@ func_02064278: @ 0x02064278
 	cmp r4, #0
 	bne .L020642be
 	adds r0, r5, #0
-	bl func_020642d0
+	bl is_multicast
 	cmp r0, #0
 	bne .L020642be
 	movs r6, #0
@@ -7575,8 +7575,8 @@ data_020642c8: @ 0x020642c8
 data_020642cc: @ 0x020642cc
 	.word 0x7f000001
 
-	thumb_func_start func_020642d0
-func_020642d0: @ 0x020642d0
+	thumb_func_start is_multicast
+is_multicast: @ 0x020642d0
 	ldr r1, data_020642e4 @ =0xf0000000
 	ands r0, r1
 	ldr r1, data_020642e8 @ =0xe0000000
@@ -7593,13 +7593,13 @@ data_020642e4: @ 0x020642e4
 data_020642e8: @ 0x020642e8
 	.word 0xe0000000
 
-	thumb_func_start func_020642ec
-func_020642ec: @ 0x020642ec
+	thumb_func_start is_broadcast
+is_broadcast: @ 0x020642ec
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
 	movs r4, #0
-	bl func_02064338
+	bl ip_islocal
 	cmp r0, #0
 	beq .L0206430c
 	ldr r0, data_02064318 @ =0x020d3104
@@ -7620,11 +7620,11 @@ func_020642ec: @ 0x020642ec
 data_02064318: @ 0x02064318
 	.word 0x020d3104
 
-	thumb_func_start func_0206431c
-func_0206431c: @ 0x0206431c
+	thumb_func_start get_targetip
+get_targetip: @ 0x0206431c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02064338
+	bl ip_islocal
 	cmp r0, #0
 	bne .L0206432c
 	ldr r0, data_02064334 @ =0x020d3114
@@ -7637,8 +7637,8 @@ func_0206431c: @ 0x0206431c
 data_02064334: @ 0x02064334
 	.word 0x020d3114
 
-	thumb_func_start func_02064338
-func_02064338: @ 0x02064338
+	thumb_func_start ip_islocal
+ip_islocal: @ 0x02064338
 	push {r4}
 	sub sp, #4
 	movs r1, #1
@@ -7671,19 +7671,19 @@ data_0206436c: @ 0x0206436c
 data_02064370: @ 0x02064370
 	.word 0x020d3138
 
-	thumb_func_start func_02064374
-func_02064374: @ 0x02064374
+	thumb_func_start check_tcpudpsum
+check_tcpudpsum: @ 0x02064374
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r1, #0
 	adds r4, r2, #0
 	adds r2, r3, #0
-	bl func_020643f0
+	bl calc_checksum_do
 	adds r2, r0, #0
 	adds r4, #0xc
 	adds r0, r4, #0
 	movs r1, #8
-	bl func_020643f0
+	bl calc_checksum_do
 	adds r2, r0, r5
 	ldr r0, data_020643bc @ =0x00010000
 	adds r1, r2, #0
@@ -7714,21 +7714,21 @@ data_020643bc: @ 0x020643bc
 data_020643c0: @ 0x020643c0
 	.word 0x0000ffff
 
-	thumb_func_start func_020643c4
-func_020643c4: @ 0x020643c4
+	thumb_func_start calc_checksum
+calc_checksum: @ 0x020643c4
 	push {lr}
 	sub sp, #4
 	movs r2, #0
-	bl func_020643f0
+	bl calc_checksum_do
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
-	bl func_020643dc
+	bl invert_checksum
 	add sp, #4
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_020643dc
-func_020643dc: @ 0x020643dc
+	thumb_func_start invert_checksum
+invert_checksum: @ 0x020643dc
 	ldr r1, data_020643ec @ =0x0000ffff
 	eors r0, r1
 	lsls r0, r0, #0x10
@@ -7741,8 +7741,8 @@ func_020643dc: @ 0x020643dc
 data_020643ec: @ 0x020643ec
 	.word 0x0000ffff
 
-	thumb_func_start func_020643f0
-func_020643f0: @ 0x020643f0
+	thumb_func_start calc_checksum_do
+calc_checksum_do: @ 0x020643f0
 	push {r4}
 	sub sp, #4
 	movs r3, #1
@@ -7828,10 +7828,10 @@ func_0206447c: @ 0x0206447c
 	str r4, [r0]
 	ldr r0, data_020644a0 @ =0x020d3394
 	adds r1, r4, #0
-	bl func_0207353c
+	bl OS_SetThreadPriority
 	ldr r0, data_020644a4 @ =0x020d32d4
 	adds r1, r4, #0
-	bl func_0207353c
+	bl OS_SetThreadPriority
 	pop {r4}
 	pop {r3}
 	bx r3
@@ -7843,11 +7843,11 @@ data_020644a0: @ 0x020644a0
 data_020644a4: @ 0x020644a4
 	.word 0x020d32d4
 
-	thumb_func_start func_020644a8
-func_020644a8: @ 0x020644a8
+	thumb_func_start CPS_Cleanup
+CPS_Cleanup: @ 0x020644a8
 	push {lr}
 	sub sp, #4
-	bl func_020644f8
+	bl CPS_CalmDown
 	ldr r0, data_020644d8 @ =0x020d32d4
 	bl OS_JoinThread
 	ldr r0, data_020644dc @ =0x020d3394
@@ -7855,7 +7855,7 @@ func_020644a8: @ 0x020644a8
 	movs r0, #0
 	ldr r1, data_020644e0 @ =0x020d313c
 	str r0, [r1]
-	bl func_02064734
+	bl reset_network_vars
 	movs r1, #0
 	ldr r0, data_020644e4 @ =0x020d3140
 	str r1, [r0]
@@ -7876,8 +7876,8 @@ data_020644e4: @ 0x020644e4
 data_020644e8: @ 0x020644e8
 	.word 0x020d3144
 
-	thumb_func_start func_020644ec
-func_020644ec: @ 0x020644ec
+	thumb_func_start CPS_SetScavengerCallback
+CPS_SetScavengerCallback: @ 0x020644ec
 	ldr r1, data_020644f4 @ =0x020d3124
 	str r0, [r1]
 	bx lr
@@ -7885,8 +7885,8 @@ func_020644ec: @ 0x020644ec
 data_020644f4: @ 0x020644f4
 	.word 0x020d3124
 
-	thumb_func_start func_020644f8
-func_020644f8: @ 0x020644f8
+	thumb_func_start CPS_CalmDown
+CPS_CalmDown: @ 0x020644f8
 	push {r4, r5, lr}
 	sub sp, #4
 	blx OS_DisableInterrupts
@@ -7917,13 +7917,13 @@ data_02064530: @ 0x02064530
 data_02064534: @ 0x02064534
 	.word 0x020d312c
 
-	thumb_func_start func_02064538
-func_02064538: @ 0x02064538
+	thumb_func_start CPS_Startup
+CPS_Startup: @ 0x02064538
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
 	ldr r0, data_02064684 @ =0x02000be8
-	blx func_02000b60
+	blx OSi_ReferSymbol
 	ldr r5, [r4, #0x14]
 	ldr r3, [r4, #0x18]
 	movs r2, #0
@@ -8101,7 +8101,7 @@ data_02064698: @ 0x02064698
 data_0206469c: @ 0x0206469c
 	.word 0x020d3128
 data_020646a0: @ 0x020646a0
-	.word func_0206470c
+	.word empty_func
 data_020646a4: @ 0x020646a4
 	.word 0x020d30f8
 data_020646a8: @ 0x020646a8
@@ -8117,7 +8117,7 @@ data_020646b8: @ 0x020646b8
 data_020646bc: @ 0x020646bc
 	.word 0x020d3130
 data_020646c0: @ 0x020646c0
-	.word func_02064708
+	.word default_link_is_on
 data_020646c4: @ 0x020646c4
 	.word 0x020d3140
 data_020646c8: @ 0x020646c8
@@ -8143,7 +8143,7 @@ data_020646ec: @ 0x020646ec
 data_020646f0: @ 0x020646f0
 	.word 0x020d3394
 data_020646f4: @ 0x020646f4
-	.word func_02062668
+	.word tcpip
 data_020646f8: @ 0x020646f8
 	.word 0x020d4920
 data_020646fc: @ 0x020646fc
@@ -8153,18 +8153,18 @@ data_02064700: @ 0x02064700
 data_02064704: @ 0x02064704
 	.word 0x020d4120
 
-	thumb_func_start func_02064708
-func_02064708: @ 0x02064708
+	thumb_func_start default_link_is_on
+default_link_is_on: @ 0x02064708
 	movs r0, #1
 	bx lr
 
-	thumb_func_start func_0206470c
-func_0206470c: @ 0x0206470c
+	thumb_func_start empty_func
+empty_func: @ 0x0206470c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02064710
-func_02064710: @ 0x02064710
+	thumb_func_start yield_thread
+yield_thread: @ 0x02064710
 	push {lr}
 	sub sp, #4
 	ldr r0, data_02064730 @ =0x020d310c
@@ -8183,8 +8183,8 @@ func_02064710: @ 0x02064710
 data_02064730: @ 0x02064730
 	.word 0x020d310c
 
-	thumb_func_start func_02064734
-func_02064734: @ 0x02064734
+	thumb_func_start reset_network_vars
+reset_network_vars: @ 0x02064734
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r1, data_020647d4 @ =0x020d3138
@@ -8264,7 +8264,7 @@ func_02064734: @ 0x02064734
 	adds3 r5, r5, 1
 	cmp r5, #8
 	blt .L020647b0
-	bl func_020647fc
+	bl CPSi_SslCleanup
 .L020647ca:
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -8292,8 +8292,8 @@ data_020647f4: @ 0x020647f4
 data_020647f8: @ 0x020647f8
 	.word 0x020d3128
 
-	thumb_func_start func_020647fc
-func_020647fc: @ 0x020647fc
+	thumb_func_start CPSi_SslCleanup
+CPSi_SslCleanup: @ 0x020647fc
 	ldr r0, data_02064808 @ =0x020d493c
 	movs r1, #0
 	ldr r2, data_0206480c @ =0x00000170
@@ -8307,8 +8307,8 @@ data_0206480c: @ 0x0206480c
 data_02064810: @ 0x02064810
 	.word MI_CpuFill8
 
-	thumb_func_start func_02064814
-func_02064814: @ 0x02064814
+	thumb_func_start CPSi_SslPeriodical
+CPSi_SslPeriodical: @ 0x02064814
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -8390,12 +8390,12 @@ data_020648a8: @ 0x020648a8
 data_020648ac: @ 0x020648ac
 	.word 0x00000455
 
-	thumb_func_start func_020648b0
-func_020648b0: @ 0x020648b0
+	thumb_func_start CPS_SetSsl
+CPS_SetSsl: @ 0x020648b0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020648d0 @ =0x02000c00
-	blx func_02000b60
+	blx OSi_ReferSymbol
 	ldr r0, data_020648d4 @ =0x020d8608
 	ldr r0, [r0, #4]
 	adds r0, #0xa4
@@ -8413,8 +8413,8 @@ data_020648d0: @ 0x020648d0
 data_020648d4: @ 0x020648d4
 	.word 0x020d8608
 
-	thumb_func_start func_020648d8
-func_020648d8: @ 0x020648d8
+	thumb_func_start CPSi_SslClose
+CPSi_SslClose: @ 0x020648d8
 	push {r4, lr}
 	ldr r4, [r0, #0xc]
 	movs r1, #0
@@ -8441,8 +8441,8 @@ data_02064900: @ 0x02064900
 data_02064904: @ 0x02064904
 	.word 0x020d3128
 
-	thumb_func_start func_02064908
-func_02064908: @ 0x02064908
+	thumb_func_start CPSi_SslShutdown
+CPSi_SslShutdown: @ 0x02064908
 	push {r4, r5, lr}
 	sub sp, #0x24
 	adds r5, r0, #0
@@ -8466,13 +8466,13 @@ func_02064908: @ 0x02064908
 	strb r2, [r0, #6]
 	adds r0, r4, #0
 	add r1, sp, #4
-	bl func_020658fc
+	bl make_ciphertext
 	adds r1, r0, #0
 	str r5, [sp]
 	add r0, sp, #4
 	movs r2, #0
 	adds r3, r2, #0
-	bl func_02061f5c
+	bl CPSi_TcpWrite2Raw
 .L02064948:
 	movs r1, #0
 	ldr r0, data_02064958 @ =0x00000455
@@ -8485,8 +8485,8 @@ func_02064908: @ 0x02064908
 data_02064958: @ 0x02064958
 	.word 0x00000455
 
-	thumb_func_start func_0206495c
-func_0206495c: @ 0x0206495c
+	thumb_func_start CPSi_SslWrite2
+CPSi_SslWrite2: @ 0x0206495c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x2c
 	str r0, [sp, #4]
@@ -8560,7 +8560,7 @@ func_0206495c: @ 0x0206495c
 	strb r4, [r5, #4]
 	ldr r0, [sp, #0x10]
 	adds r1, r5, #0
-	bl func_020658fc
+	bl make_ciphertext
 	adds r6, r0, #0
 	ldr r0, [sp, #0x40]
 	str r0, [sp]
@@ -8568,7 +8568,7 @@ func_0206495c: @ 0x0206495c
 	adds r1, r6, #0
 	ldr r2, [sp, #0x20]
 	movs r3, r2
-	bl func_02061f5c
+	bl CPSi_TcpWrite2Raw
 	cmp r0, r6
 	bhs .L02064a04
 	ldr r4, [sp, #0x24]

@@ -3906,8 +3906,8 @@ func_0207686c: @ 0x0207686c
 data_020768cc: @ 0x020768cc
 	.word 0x020da568
 
-	thumb_func_start func_020768d0
-func_020768d0: @ 0x020768d0
+	thumb_func_start FS_ReleaseArchiveName
+FS_ReleaseArchiveName: @ 0x020768d0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4]
@@ -3990,8 +3990,8 @@ data_0207695c: @ 0x0207695c
 data_02076960: @ 0x02076960
 	.word func_020764e8
 
-	thumb_func_start func_02076964
-func_02076964: @ 0x02076964
+	thumb_func_start FS_UnloadArchive
+FS_UnloadArchive: @ 0x02076964
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	blx OS_DisableInterrupts
@@ -4141,8 +4141,8 @@ func_020769d8: @ 0x020769d8
 data_02076a88: @ 0x02076a88
 	.word func_020764fc
 
-	thumb_func_start func_02076a8c
-func_02076a8c: @ 0x02076a8c
+	thumb_func_start FS_UnloadArchiveTables
+FS_UnloadArchiveTables: @ 0x02076a8c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r1, [r5, #0x1c]
@@ -7418,7 +7418,7 @@ TP_WaitCalibratedResult: @ 0x020783c0
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1
-	bl func_02078714
+	bl TP_WaitBusy
 	adds r0, r4, #0
 	bl TP_WaitRawResult
 	pop {r4, pc}
@@ -7873,8 +7873,8 @@ data_0207870c: @ 0x0207870c
 data_02078710: @ 0x02078710
 	.word 0x020da60c
 
-	thumb_func_start func_02078714
-func_02078714: @ 0x02078714
+	thumb_func_start TP_WaitBusy
+TP_WaitBusy: @ 0x02078714
 	ldr r1, data_02078720 @ =0x020da5f0
 .L02078716:
 	ldrh r2, [r1, #0x3a]
@@ -7885,8 +7885,8 @@ func_02078714: @ 0x02078714
 data_02078720: @ 0x02078720
 	.word 0x020da5f0
 
-	thumb_func_start func_02078724
-func_02078724: @ 0x02078724
+	thumb_func_start TP_CheckError
+TP_CheckError: @ 0x02078724
 	ldr r1, data_0207872c @ =0x020da5f0
 	ldrh r1, [r1, #0x38]
 	ands r0, r1

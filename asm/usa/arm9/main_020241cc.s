@@ -5173,8 +5173,8 @@ data_02026a70: @ 0x02026a70
 data_02026a74: @ 0x02026a74
 	.word func_020269b0
 
-	thumb_func_start Obj038_Init
-Obj038_Init: @ 0x02026a78
+	thumb_func_start Obj11C_Init
+Obj11C_Init: @ 0x02026a78
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0

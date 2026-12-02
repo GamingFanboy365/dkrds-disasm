@@ -120,3 +120,53 @@ functions were identified from what they do:
   `SOC_InetNtoA` ("%d.%d.%d.%d").
 
 Names found this way carry a comment with the evidence in the names file.
+
+## 8. Structural alignment with another build (`tools/orderalign.py`)
+
+When the only reference was built for another instruction set or by
+another compiler version (the NitroDWC libraries are ARM where the game's
+copies in ov05 are Thumb; NitroWiFi's libssl differs in code generation),
+`sigmatch.py` finds nothing because the bytes differ. The structure still
+agrees: Metrowerks emits one section per function in source order, and
+the game links each object as a unit, usually in reverse order.
+
+    tools/orderalign.py <ver> <module> refs/*.o src/*.c [--write] [--verbose]
+
+References are object files or C sources. From a `.c` file only the
+function names, the calls (in execution order: a call happens at its
+closing parenthesis, after its arguments) and the string literals are
+read, and only calls to functions known somewhere are kept, so macros
+and debug prints drop out; sizes are then unknown.
+
+1. Anchors: a reference function and one of ours that load the same
+   non-empty set of string literals, unique on both sides; and functions
+   whose names already agree.
+2. Between two anchors from the same object, functions are paired by
+   position when both sides have the same count in between and every size
+   fits (Thumb is roughly 0.3-1.25x the ARM size). Where the counts
+   differ (dead-stripped or inlined functions), the gap is aligned by
+   dynamic programming and only pairs present in every optimal alignment,
+   with agreeing calls, are kept.
+3. Runs grow outward from every anchor while the neighbours have the same
+   number of calls with agreeing named callees (or the same pattern of
+   repeated callees); a pair without calls must also match closely in
+   size.
+4. Calls: a matched pair with the same number of calls names its unnamed
+   callees by position. Weaker rules (the one internal callee left
+   unexplained on each side; the first call, since inlining removes calls
+   but keeps the order of the rest) only place a function inside the
+   address range its object already covers, and may override a pairing
+   made by position alone.
+
+Steps 2-4 repeat until nothing changes. A static name that occurs in
+several objects gets the object as prefix (`md5_char_from_long`,
+`sha1_char_from_long`). Callees outside the references (SDK functions,
+other libraries) are named the same way when every pair that calls them
+agrees, wherever they are (`RTC_GetDate`, `GX_DisableBankForBG`,
+`NNS_G2dFontFindGlyphIndex`, ...). Only unnamed functions get a name,
+and only when it is not taken; `--verbose` lists functions that already
+have a different name. Those were checked by hand and renamed to the
+reference name where the match holds: e.g. the earlier guesses
+`MD5_Update`/`SHA1_Update` are CPS's own `CPSi_md5_calc`/`CPSi_sha1_calc`,
+and `SOCLi_Read`/`SOCLi_Write` are `SOCL_ReadFrom`/`SOCL_WriteTo`. Static
+duplicates such as the several `initGraphics` keep their descriptive names.

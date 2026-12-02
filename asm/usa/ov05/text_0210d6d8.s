@@ -8509,15 +8509,15 @@ ov05_func_021114a8: @ 0x021114a8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_021114e0
-ov05_func_021114e0: @ 0x021114e0
+	thumb_func_start AOSS_FD_SET
+AOSS_FD_SET: @ 0x021114e0
 	str r0, [r1]
 	movs r0, #1
 	strh r0, [r1, #4]
 	bx lr
 
-	thumb_func_start ov05_func_021114e8
-ov05_func_021114e8: @ 0x021114e8
+	thumb_func_start AOSS_FD_ZERO
+AOSS_FD_ZERO: @ 0x021114e8
 	movs r1, #0
 	str r1, [r0]
 	strh r1, [r0, #4]
@@ -8525,8 +8525,8 @@ ov05_func_021114e8: @ 0x021114e8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_021114f4
-ov05_func_021114f4: @ 0x021114f4
+	thumb_func_start AOSS_Rand
+AOSS_Rand: @ 0x021114f4
 	push {r4, lr}
 	sub sp, #0x10
 	ldr r0, ov05_data_0211155c @ =0x02144a7c
@@ -8537,9 +8537,9 @@ ov05_func_021114f4: @ 0x021114f4
 	add r0, sp, #0
 	adds r1, r4, #0
 	movs r2, #0xc
-	bl ov05_func_021116c4
+	bl AOSS_Memset
 	add r0, sp, #0
-	bl func_0207936c
+	bl RTC_GetTime
 	cmp r0, #0
 	bne .Lov05_02111526
 	ldr r0, [sp]
@@ -8590,8 +8590,8 @@ ov05_data_02111568: @ 0x02111568
 ov05_data_0211156c: @ 0x0211156c
 	.word 0x00007fff
 
-	thumb_func_start ov05_func_02111570
-ov05_func_02111570: @ 0x02111570
+	thumb_func_start AOSS_Strlen
+AOSS_Strlen: @ 0x02111570
 	movs r2, #0
 	ldrsb r1, [r0, r2]
 	cmp r1, #0
@@ -8605,8 +8605,8 @@ ov05_func_02111570: @ 0x02111570
 	adds r0, r2, #0
 	bx lr
 
-	thumb_func_start ov05_func_02111584
-ov05_func_02111584: @ 0x02111584
+	thumb_func_start AOSS_Ntohs
+AOSS_Ntohs: @ 0x02111584
 	asrs r2, r0, #8
 	movs r1, #0xff
 	ands r2, r1
@@ -8620,8 +8620,8 @@ ov05_func_02111584: @ 0x02111584
 ov05_data_02111598: @ 0x02111598
 	.word 0x0000ff00
 
-	thumb_func_start ov05_func_0211159c
-ov05_func_0211159c: @ 0x0211159c
+	thumb_func_start AOSS_Ntohl
+AOSS_Ntohl: @ 0x0211159c
 	push {r4}
 	sub sp, #4
 	lsls r1, r0, #0x18
@@ -8651,8 +8651,8 @@ ov05_data_021115cc: @ 0x021115cc
 ov05_data_021115d0: @ 0x021115d0
 	.word 0x0000ff00
 
-	thumb_func_start ov05_func_021115d4
-ov05_func_021115d4: @ 0x021115d4
+	thumb_func_start AOSS_Htons
+AOSS_Htons: @ 0x021115d4
 	asrs r2, r0, #8
 	movs r1, #0xff
 	ands r2, r1
@@ -8666,8 +8666,8 @@ ov05_func_021115d4: @ 0x021115d4
 ov05_data_021115e8: @ 0x021115e8
 	.word 0x0000ff00
 
-	thumb_func_start ov05_func_021115ec
-ov05_func_021115ec: @ 0x021115ec
+	thumb_func_start AOSS_Htonl
+AOSS_Htonl: @ 0x021115ec
 	push {r4}
 	sub sp, #4
 	lsls r1, r0, #0x18
@@ -8697,15 +8697,15 @@ ov05_data_0211161c: @ 0x0211161c
 ov05_data_02111620: @ 0x02111620
 	.word 0x0000ff00
 
-	thumb_func_start ov05_func_02111624
-ov05_func_02111624: @ 0x02111624
+	thumb_func_start AOSS_Close
+AOSS_Close: @ 0x02111624
 	ldr r3, ov05_data_02111628 @ =0x02060f41
 	bx r3
 ov05_data_02111628: @ 0x02111628
 	.word SOC_Close
 
-	thumb_func_start ov05_func_0211162c
-ov05_func_0211162c: @ 0x0211162c
+	thumb_func_start AOSS_Bind
+AOSS_Bind: @ 0x0211162c
 	strb r2, [r1]
 	ldr r3, ov05_data_02111634 @ =0x020610a5
 	bx r3
@@ -8713,20 +8713,20 @@ ov05_func_0211162c: @ 0x0211162c
 ov05_data_02111634: @ 0x02111634
 	.word SOC_Bind
 
-	thumb_func_start ov05_func_02111638
-ov05_func_02111638: @ 0x02111638
+	thumb_func_start AOSS_Socket
+AOSS_Socket: @ 0x02111638
 	ldr r3, ov05_data_0211163c @ =0x020610c5
 	bx r3
 ov05_data_0211163c: @ 0x0211163c
 	.word SOC_Socket
 
-	thumb_func_start ov05_func_02111640
-ov05_func_02111640: @ 0x02111640
+	thumb_func_start AOSS_Setsockopt
+AOSS_Setsockopt: @ 0x02111640
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02111644
-ov05_func_02111644: @ 0x02111644
+	thumb_func_start AOSS_Sendto
+AOSS_Sendto: @ 0x02111644
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r5, [sp, #0x14]
@@ -8739,8 +8739,8 @@ ov05_func_02111644: @ 0x02111644
 	pop {r3}
 	bx r3
 
-	thumb_func_start ov05_func_0211165c
-ov05_func_0211165c: @ 0x0211165c
+	thumb_func_start AOSS_Select
+AOSS_Select: @ 0x0211165c
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	ldr r5, [sp, #0x18]
@@ -8777,8 +8777,8 @@ ov05_func_0211165c: @ 0x0211165c
 ov05_data_021116a4: @ 0x021116a4
 	.word 0x01ff6210
 
-	thumb_func_start ov05_func_021116a8
-ov05_func_021116a8: @ 0x021116a8
+	thumb_func_start AOSS_Recvfrom
+AOSS_Recvfrom: @ 0x021116a8
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r4, [sp, #0x14]
@@ -8793,8 +8793,8 @@ ov05_func_021116a8: @ 0x021116a8
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_021116c4
-ov05_func_021116c4: @ 0x021116c4
+	thumb_func_start AOSS_Memset
+AOSS_Memset: @ 0x021116c4
 	lsls r1, r1, #0x18
 	lsrs r1, r1, #0x18
 	ldr r3, ov05_data_021116cc @ =0x02074bec
@@ -8802,8 +8802,8 @@ ov05_func_021116c4: @ 0x021116c4
 ov05_data_021116cc: @ 0x021116cc
 	.word MI_CpuFill8
 
-	thumb_func_start ov05_func_021116d0
-ov05_func_021116d0: @ 0x021116d0
+	thumb_func_start AOSS_Memcpy
+AOSS_Memcpy: @ 0x021116d0
 	adds r3, r0, #0
 	adds r0, r1, #0
 	adds r1, r3, #0

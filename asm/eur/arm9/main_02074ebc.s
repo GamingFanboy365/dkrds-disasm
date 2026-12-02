@@ -6350,8 +6350,8 @@ func_02077f68: @ 0x02077f68
 data_02077fc8: @ 0x02077fc8
 	.word 0x020dce88
 
-	thumb_func_start func_02077fcc
-func_02077fcc: @ 0x02077fcc
+	thumb_func_start FS_ReleaseArchiveName
+FS_ReleaseArchiveName: @ 0x02077fcc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4]
@@ -6434,8 +6434,8 @@ data_02078058: @ 0x02078058
 data_0207805c: @ 0x0207805c
 	.word func_02077be4
 
-	thumb_func_start func_02078060
-func_02078060: @ 0x02078060
+	thumb_func_start FS_UnloadArchive
+FS_UnloadArchive: @ 0x02078060
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	blx OS_DisableInterrupts
@@ -6585,8 +6585,8 @@ func_020780d4: @ 0x020780d4
 data_02078184: @ 0x02078184
 	.word func_02077bf8
 
-	thumb_func_start func_02078188
-func_02078188: @ 0x02078188
+	thumb_func_start FS_UnloadArchiveTables
+FS_UnloadArchiveTables: @ 0x02078188
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r1, [r5, #0x1c]

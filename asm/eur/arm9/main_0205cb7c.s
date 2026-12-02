@@ -5594,7 +5594,7 @@ func_0205f420: @ 0x0205f420
 	movs r0, #9
 	tst r0, r1
 	beq .L0205f630
-	bl func_0207127c
+	bl GX_DispOff
 	ldr r2, data_0205f6f8 @ =0x04001000
 	ldr r0, data_0205f6fc @ =0xfffeffff
 	ldr r1, [r2]
@@ -6316,7 +6316,7 @@ DWC_Init: @ 0x0205fb94
 	adds r5, r0, #0
 	ldr r0, data_0205fbd4 @ =0x02000b88
 	movs r4, #0
-	blx func_02000b60
+	blx OSi_ReferSymbol
 	adds r0, r5, #0
 	bl sym_0213e4c4
 	adds r6, r0, #0
@@ -7448,9 +7448,9 @@ func_020602e4: @ 0x020602e4
 	ldr r0, data_020603e0 @ =0x02065775
 	bl func_0206be9c
 	ldr r0, data_020603e4 @ =0x02061a41
-	bl func_02065bdc
+	bl CPS_SetScavengerCallback
 	adds r0, r5, #0
-	bl func_02065c28
+	bl CPS_Startup
 	add sp, #4
 	pop {r4, r5}
 	pop {r3}
@@ -7483,7 +7483,7 @@ data_020603d8: @ 0x020603d8
 data_020603dc: @ 0x020603dc
 	.word func_020602a0
 data_020603e0: @ 0x020603e0
-	.word func_02065774
+	.word CPSi_RecvCallbackFunc
 data_020603e4: @ 0x020603e4
 	.word func_02061a40
 
@@ -7518,7 +7518,7 @@ func_02060418: @ 0x02060418
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02060444 @ =0x02000bc0
-	blx func_02000b60
+	blx OSi_ReferSymbol
 	ldr r0, data_02060448 @ =0x020d5820
 	ldr r1, [r0]
 	cmp r1, #0
@@ -7540,8 +7540,8 @@ data_02060444: @ 0x02060444
 data_02060448: @ 0x02060448
 	.word 0x020d5820
 
-	thumb_func_start func_0206044c
-func_0206044c: @ 0x0206044c
+	thumb_func_start SOCLi_CommandPacketHandler
+SOCLi_CommandPacketHandler: @ 0x0206044c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -7579,7 +7579,7 @@ func_0206044c: @ 0x0206044c
 	bl OS_SendMessage
 .L02060498:
 	ldr r0, [sp]
-	bl func_02060590
+	bl SOCLi_FreeCommandPacket
 	bl OS_EnableScheduler
 	adds r0, r6, #0
 	blx OS_RestoreInterrupts
@@ -7591,37 +7591,37 @@ func_0206044c: @ 0x0206044c
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020604b4
-func_020604b4: @ 0x020604b4
+	thumb_func_start SOCLi_ExecCommandPacketInCtrlPipe
+SOCLi_ExecCommandPacketInCtrlPipe: @ 0x020604b4
 	push {r4, lr}
 	adds r4, r1, #0
-	bl func_02060584
+	bl SOCLi_GetCtrlPipe
 	adds r1, r4, #0
-	bl func_020604e0
+	bl SOCLi_ExecCommandPacket
 	pop {r4}
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_020604c8
-func_020604c8: @ 0x020604c8
+	thumb_func_start SOCLi_ExecCommandPacketInSendPipe
+SOCLi_ExecCommandPacketInSendPipe: @ 0x020604c8
 	ldr r0, [r0, #0x68]
 	ldr r3, data_020604d0 @ =0x020604e1
 	bx r3
 	.byte 0xc0, 0x46
 data_020604d0: @ 0x020604d0
-	.word func_020604e0
+	.word SOCLi_ExecCommandPacket
 
-	thumb_func_start func_020604d4
-func_020604d4: @ 0x020604d4
+	thumb_func_start SOCLi_ExecCommandPacketInRecvPipe
+SOCLi_ExecCommandPacketInRecvPipe: @ 0x020604d4
 	ldr r0, [r0, #0x64]
 	ldr r3, data_020604dc @ =0x020604e1
 	bx r3
 	.byte 0xc0, 0x46
 data_020604dc: @ 0x020604dc
-	.word func_020604e0
+	.word SOCLi_ExecCommandPacket
 
-	thumb_func_start func_020604e0
-func_020604e0: @ 0x020604e0
+	thumb_func_start SOCLi_ExecCommandPacket
+SOCLi_ExecCommandPacket: @ 0x020604e0
 	push {r4, r5, lr}
 	sub sp, #0x2c
 	adds r5, r0, #0
@@ -7638,7 +7638,7 @@ func_020604e0: @ 0x020604e0
 	str r0, [r4, #8]
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0206053c
+	bl SOCLi_SendCommandPacket
 	add r0, sp, #8
 	add r1, sp, #0
 	movs r2, #1
@@ -7647,7 +7647,7 @@ func_020604e0: @ 0x020604e0
 .L02060512:
 	movs r2, #0
 	str r2, [r4, #8]
-	bl func_0206053c
+	bl SOCLi_SendCommandPacket
 	str r0, [sp]
 .L0206051c:
 	ldr r0, [sp]
@@ -7657,19 +7657,19 @@ func_020604e0: @ 0x020604e0
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02060528
-func_02060528: @ 0x02060528
+	thumb_func_start SOCLi_SendCommandPacketToCtrlPipe
+SOCLi_SendCommandPacketToCtrlPipe: @ 0x02060528
 	push {r4, lr}
 	adds r4, r1, #0
-	bl func_02060584
+	bl SOCLi_GetCtrlPipe
 	adds r1, r4, #0
-	bl func_0206053c
+	bl SOCLi_SendCommandPacket
 	pop {r4}
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206053c
-func_0206053c: @ 0x0206053c
+	thumb_func_start SOCLi_SendCommandPacket
+SOCLi_SendCommandPacket: @ 0x0206053c
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r1, #0
@@ -7693,7 +7693,7 @@ func_0206053c: @ 0x0206053c
 	cmp r5, #0
 	bne .L0206056a
 	adds r0, r4, #0
-	bl func_02060590
+	bl SOCLi_FreeCommandPacket
 .L0206056a:
 	cmp r5, #0
 	beq .L02060578
@@ -7710,8 +7710,8 @@ func_0206053c: @ 0x0206053c
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_02060584
-func_02060584: @ 0x02060584
+	thumb_func_start SOCLi_GetCtrlPipe
+SOCLi_GetCtrlPipe: @ 0x02060584
 	ldr r1, [r0, #0x64]
 	cmp r1, #0
 	bne .L0206058c
@@ -7720,8 +7720,8 @@ func_02060584: @ 0x02060584
 	adds r0, r1, #0
 	bx lr
 
-	thumb_func_start func_02060590
-func_02060590: @ 0x02060590
+	thumb_func_start SOCLi_FreeCommandPacket
+SOCLi_FreeCommandPacket: @ 0x02060590
 	push {lr}
 	sub sp, #4
 	adds r1, r0, #0
@@ -7737,14 +7737,14 @@ func_02060590: @ 0x02060590
 data_020605a8: @ 0x020605a8
 	.word 0x020d5868
 
-	thumb_func_start func_020605ac
-func_020605ac: @ 0x020605ac
+	thumb_func_start SOCLi_CreateCommandPacket
+SOCLi_CreateCommandPacket: @ 0x020605ac
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	adds r6, r2, #0
 	adds r0, r6, #0
-	bl func_020605d4
+	bl SOCLi_AllocCommandPacket
 	cmp r0, #0
 	beq .L020605ce
 	str r5, [r0]
@@ -7760,8 +7760,8 @@ func_020605ac: @ 0x020605ac
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_020605d4
-func_020605d4: @ 0x020605d4
+	thumb_func_start SOCLi_AllocCommandPacket
+SOCLi_AllocCommandPacket: @ 0x020605d4
 	push {lr}
 	sub sp, #4
 	adds r2, r0, #0
@@ -7853,7 +7853,7 @@ func_02060638: @ 0x02060638
 	ble .L02060686
 .L02060678:
 	adds r0, r5, #0
-	bl func_02060590
+	bl SOCLi_FreeCommandPacket
 	adds r5, #0x2c
 	subs3 r4, r4, 1
 	cmp r4, #0
@@ -7873,15 +7873,15 @@ data_02060698: @ 0x02060698
 data_0206069c: @ 0x0206069c
 	.word 0x020d5864
 
-	thumb_func_start func_020606a0
-func_020606a0: @ 0x020606a0
+	thumb_func_start SOCLi_InitCommandPipe
+SOCLi_InitCommandPipe: @ 0x020606a0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
 	adds r5, r1, #0
 	adds r4, r2, #0
 	adds r0, r4, #0
-	bl func_020607f0
+	bl SOCLi_GetSizeCommandPipe
 	adds r7, r6, r0
 	adds r0, r5, #0
 	adds r1, r6, #0
@@ -7909,10 +7909,10 @@ func_020606a0: @ 0x020606a0
 	pop {r3}
 	bx r3
 data_020606ec: @ 0x020606ec
-	.word func_0206044c
+	.word SOCLi_CommandPacketHandler
 
-	thumb_func_start func_020606f0
-func_020606f0: @ 0x020606f0
+	thumb_func_start SOCLi_InitSocketBuffer
+SOCLi_InitSocketBuffer: @ 0x020606f0
 	push {r4, lr}
 	adds r4, r0, #0
 	cmp r2, #0
@@ -7928,8 +7928,8 @@ func_020606f0: @ 0x020606f0
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206070c
-func_0206070c: @ 0x0206070c
+	thumb_func_start SOCLi_InitSocket
+SOCLi_InitSocket: @ 0x0206070c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -7960,15 +7960,15 @@ func_0206070c: @ 0x0206070c
 	adds r1, r6, #0
 	adds r2, r4, #0
 	adds r2, #0x10
-	bl func_020606a0
+	bl SOCLi_InitCommandPipe
 	adds r1, r5, #0
 	adds r1, #0x3c
 	ldrh r2, [r4, #2]
-	bl func_020606f0
+	bl SOCLi_InitSocketBuffer
 	adds r1, r5, #0
 	adds r1, #0x50
 	ldrh r2, [r4, #8]
-	bl func_020606f0
+	bl SOCLi_InitSocketBuffer
 	adds r6, r0, #0
 	ldrh r1, [r4, #0xe]
 	ldr r0, data_020607d8 @ =0x0000010a
@@ -7993,19 +7993,19 @@ func_0206070c: @ 0x0206070c
 	adds r1, r6, #0
 	adds r2, r4, #0
 	adds r2, #0x14
-	bl func_020606a0
+	bl SOCLi_InitCommandPipe
 	adds r1, r5, #0
 	adds r1, #0x48
 	ldrh r2, [r4, #6]
-	bl func_020606f0
+	bl SOCLi_InitSocketBuffer
 	adds r5, #0x58
 	adds r1, r5, #0
 	ldrh r2, [r4, #0xa]
-	bl func_020606f0
+	bl SOCLi_InitSocketBuffer
 	adds r6, #0xf8
 	adds r1, r6, #0
 	ldrh r2, [r4, #0xc]
-	bl func_020606f0
+	bl SOCLi_InitSocketBuffer
 	adds r6, r0, #0
 	movs r1, #0
 	ldr r0, data_020607e4 @ =0x00000108
@@ -8041,8 +8041,8 @@ data_020607e8: @ 0x020607e8
 data_020607ec: @ 0x020607ec
 	.word 0x020d5830
 
-	thumb_func_start func_020607f0
-func_020607f0: @ 0x020607f0
+	thumb_func_start SOCLi_GetSizeCommandPipe
+SOCLi_GetSizeCommandPipe: @ 0x020607f0
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -8058,8 +8058,8 @@ func_020607f0: @ 0x020607f0
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_02060810
-func_02060810: @ 0x02060810
+	thumb_func_start SOCLi_GetSizeSocket
+SOCLi_GetSizeSocket: @ 0x02060810
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -8076,7 +8076,7 @@ func_02060810: @ 0x02060810
 	adds r4, r4, r0
 	adds r0, r5, #0
 	adds r0, #0x10
-	bl func_020607f0
+	bl SOCLi_GetSizeCommandPipe
 	adds r4, r4, r0
 .L0206083a:
 	ldrh r0, [r5, #6]
@@ -8094,7 +8094,7 @@ func_02060810: @ 0x02060810
 	adds r4, r4, r0
 	adds r5, #0x14
 	adds r0, r5, #0
-	bl func_020607f0
+	bl SOCLi_GetSizeCommandPipe
 	adds r4, r4, r0
 .L02060864:
 	adds r0, r4, #0
@@ -8108,12 +8108,12 @@ data_02060870: @ 0x02060870
 data_02060874: @ 0x02060874
 	.word 0x00000110
 
-	thumb_func_start func_02060878
-func_02060878: @ 0x02060878
+	thumb_func_start SOCLi_StartupSocket
+SOCLi_StartupSocket: @ 0x02060878
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
-	bl func_02060810
+	bl SOCLi_GetSizeSocket
 	adds r4, r0, #0
 	blx OS_DisableInterrupts
 	adds r7, r0, #0
@@ -8130,9 +8130,9 @@ func_02060878: @ 0x02060878
 	blx MI_CpuFill8
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl func_0206070c
+	bl SOCLi_InitSocket
 	adds r0, r5, #0
-	bl func_02062130
+	bl SOCLi_SocketRegister
 .L020608b0:
 	adds r0, r7, #0
 	blx OS_RestoreInterrupts
@@ -8144,12 +8144,12 @@ func_02060878: @ 0x02060878
 data_020608c0: @ 0x020608c0
 	.word 0x020d5820
 
-	thumb_func_start func_020608c4
-func_020608c4: @ 0x020608c4
+	thumb_func_start SOCLi_CreateSocketCallBack
+SOCLi_CreateSocketCallBack: @ 0x020608c4
 	push {r4, lr}
 	ldr r4, [r0, #4]
 	adds r0, r4, #0
-	bl func_02063cb8
+	bl CPS_SocRegister
 	ldr r0, [r4, #0x68]
 	movs r1, #0x73
 	ldrsb r1, [r4, r1]
@@ -8175,12 +8175,12 @@ func_020608c4: @ 0x020608c4
 	pop {r3}
 	bx r3
 	.byte 0xc0, 0x46
-	.word func_02060df0
+	.word SOCLi_UdpRecvCallback
 
 	thumb_func_start SOCL_CreateSocket
 SOCL_CreateSocket: @ 0x02060924
 	push {r4, lr}
-	bl func_02060878
+	bl SOCLi_StartupSocket
 	adds r4, r0, #0
 	cmp r4, #0
 	bne .L0206093a
@@ -8193,19 +8193,19 @@ SOCL_CreateSocket: @ 0x02060924
 	ldr r0, data_02060954 @ =0x020608c5
 	adds r1, r4, #0
 	movs r2, #1
-	bl func_020605ac
+	bl SOCLi_CreateCommandPacket
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_020604b4
+	bl SOCLi_ExecCommandPacketInCtrlPipe
 	adds r0, r4, #0
 	pop {r4}
 	pop {r3}
 	bx r3
 data_02060954: @ 0x02060954
-	.word func_020608c4
+	.word SOCLi_CreateSocketCallBack
 
-	thumb_func_start func_02060958
-func_02060958: @ 0x02060958
+	thumb_func_start SOCLi_ListenAcceptCallBack
+SOCLi_ListenAcceptCallBack: @ 0x02060958
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -8217,15 +8217,15 @@ func_02060958: @ 0x02060958
 	ldrh r0, [r5, #0x10]
 	movs r1, #0
 	adds r2, r1, #0
-	bl func_02063c44
-	bl func_02063b84
+	bl CPS_SocBind
+	bl CPS_TcpListen
 	movs r1, #0
 	adds r0, r6, #0
 	adds r0, #0xf8
 	str r1, [r0]
 	add r0, sp, #0
 	add r1, sp, #4
-	bl func_02063aa0
+	bl CPS_SocWho
 	add r1, sp, #0
 	ldrh r2, [r1]
 	ldr r1, [r5, #0x14]
@@ -8248,13 +8248,13 @@ func_02060958: @ 0x02060958
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020609b4
-func_020609b4: @ 0x020609b4
+	thumb_func_start SOCL_ListenAccept
+SOCL_ListenAccept: @ 0x020609b4
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	adds r6, r2, #0
-	bl func_020620a0
+	bl SOCL_SocketIsInvalid
 	cmp r0, #0
 	beq .L020609ce
 	movs r0, #0x1b
@@ -8334,7 +8334,7 @@ func_020609b4: @ 0x020609b4
 .L02060a4a:
 	ldr r0, data_02060a7c @ =0x02060959
 	adds r1, r5, #0
-	bl func_020605ac
+	bl SOCLi_CreateCommandPacket
 	adds r1, r0, #0
 	adds r0, r5, #0
 	adds r0, #0x74
@@ -8350,13 +8350,13 @@ func_020609b4: @ 0x020609b4
 	adds r0, #0x70
 	strh r2, [r0]
 	adds r0, r5, #0
-	bl func_020604d4
+	bl SOCLi_ExecCommandPacketInRecvPipe
 	pop {r4, r5, r6}
 	pop {r3}
 	bx r3
 	.byte 0xc0, 0x46
 data_02060a7c: @ 0x02060a7c
-	.word func_02060958
+	.word SOCLi_ListenAcceptCallBack
 
 	thumb_func_start SOCL_Accept
 SOCL_Accept: @ 0x02060a80
@@ -8365,7 +8365,7 @@ SOCL_Accept: @ 0x02060a80
 	adds r5, r0, #0
 	adds r6, r1, #0
 	adds r7, r2, #0
-	bl func_020620a0
+	bl SOCL_SocketIsInvalid
 	cmp r0, #0
 	beq .L02060a9e
 	movs r0, #0x1b
@@ -8450,7 +8450,7 @@ SOCL_Accept: @ 0x02060a80
 	adds r0, r4, #0
 	adds r1, r6, #0
 	adds r2, r7, #0
-	bl func_020609b4
+	bl SOCL_ListenAccept
 	cmp r0, #0
 	blt .L02060b36
 	adds r0, r4, #0
@@ -8467,7 +8467,7 @@ data_02060b40: @ 0x02060b40
 SOCL_Listen: @ 0x02060b44
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020620a0
+	bl SOCL_SocketIsInvalid
 	cmp r0, #0
 	beq .L02060b5a
 	movs r0, #0x1b

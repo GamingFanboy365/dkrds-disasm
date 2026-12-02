@@ -3458,8 +3458,8 @@ func_0206ac3c: @ 0x0206ac3c
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206ac88
-func_0206ac88: @ 0x0206ac88
+	thumb_func_start NNS_FndFreeToExpHeap
+NNS_FndFreeToExpHeap: @ 0x0206ac88
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -3507,15 +3507,15 @@ func_0206acb8: @ 0x0206acb8
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206ace4
-func_0206ace4: @ 0x0206ace4
+	thumb_func_start NNS_FndDestroyExpHeap
+NNS_FndDestroyExpHeap: @ 0x0206ace4
 	ldr r3, data_0206ace8 @ =0x0206aba5
 	bx r3
 data_0206ace8: @ 0x0206ace8
 	.word func_0206aba4
 
-	thumb_func_start func_0206acec
-func_0206acec: @ 0x0206acec
+	thumb_func_start NNS_FndCreateExpHeapEx
+NNS_FndCreateExpHeapEx: @ 0x0206acec
 	push {lr}
 	sub sp, #4
 	adds r1, r1, r0
@@ -4415,7 +4415,7 @@ func_0206b314: @ 0x0206b314
 	cmp r1, #0xa
 	beq .L0206b36c
 	adds r0, r5, #0
-	bl func_0206b3c4
+	bl NNS_G2dFontFindGlyphIndex
 	adds r1, r0, #0
 	ldr r0, data_0206b390 @ =0x0000ffff
 	cmp r1, r0
@@ -4424,7 +4424,7 @@ func_0206b314: @ 0x0206b314
 	ldrh r1, [r0, #2]
 .L0206b344:
 	adds r0, r5, #0
-	bl func_0206b394
+	bl NNS_G2dFontGetCharWidthsFromIndex
 	ldrh r1, [r5, #8]
 	cmp r1, #0
 	beq .L0206b35a
@@ -4470,8 +4470,8 @@ func_0206b314: @ 0x0206b314
 data_0206b390: @ 0x0206b390
 	.word 0x0000ffff
 
-	thumb_func_start func_0206b394
-func_0206b394: @ 0x0206b394
+	thumb_func_start NNS_G2dFontGetCharWidthsFromIndex
+NNS_G2dFontGetCharWidthsFromIndex: @ 0x0206b394
 	push {r4, r5}
 	ldr r4, [r0]
 	ldr r5, [r4, #0xc]
@@ -4500,8 +4500,8 @@ func_0206b394: @ 0x0206b394
 	pop {r4, r5}
 	bx lr
 
-	thumb_func_start func_0206b3c4
-func_0206b3c4: @ 0x0206b3c4
+	thumb_func_start NNS_G2dFontFindGlyphIndex
+NNS_G2dFontFindGlyphIndex: @ 0x0206b3c4
 	push {lr}
 	sub sp, #4
 	ldr r0, [r0]
@@ -4634,8 +4634,8 @@ func_0206b424: @ 0x0206b424
 data_0206b4a8: @ 0x0206b4a8
 	.word 0x0000ffff
 
-	thumb_func_start func_0206b4ac
-func_0206b4ac: @ 0x0206b4ac
+	thumb_func_start NNS_G2dArrangeOBJ1D
+NNS_G2dArrangeOBJ1D: @ 0x0206b4ac
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x4c
 	adds r5, r0, #0
@@ -4821,7 +4821,7 @@ func_0206b4ac: @ 0x0206b4ac
 	lsls r6, r3, #3
 	ldr r3, [sp, #0x18]
 	adds r3, r3, r6
-	bl func_0206b4ac
+	bl NNS_G2dArrangeOBJ1D
 	lsls r1, r0, #3
 	adds r5, r5, r1
 	ldr r1, [sp, #0x30]
@@ -4855,7 +4855,7 @@ func_0206b4ac: @ 0x0206b4ac
 	ldr r1, [sp, #0x28]
 	adds r2, r6, #0
 	ldr r3, [sp, #0x18]
-	bl func_0206b4ac
+	bl NNS_G2dArrangeOBJ1D
 	lsls r1, r0, #3
 	adds r5, r5, r1
 	ldr r1, [sp, #0x30]
@@ -4898,7 +4898,7 @@ func_0206b4ac: @ 0x0206b4ac
 	lsls r4, r3, #3
 	ldr r3, [sp, #0x18]
 	adds r3, r3, r4
-	bl func_0206b4ac
+	bl NNS_G2dArrangeOBJ1D
 	ldr r1, [sp, #0x30]
 	adds r0, r1, r0
 	str r0, [sp, #0x30]
@@ -4922,8 +4922,8 @@ data_0206b6d0: @ 0x0206b6d0
 data_0206b6d4: @ 0x0206b6d4
 	.word 0xffffdfff
 
-	thumb_func_start func_0206b6d8
-func_0206b6d8: @ 0x0206b6d8
+	thumb_func_start NNSi_G2dCalcRequiredOBJ
+NNSi_G2dCalcRequiredOBJ: @ 0x0206b6d8
 	push {r4, r5, r6, r7}
 	lsrs r5, r0, #3
 	lsrs r4, r1, #3
@@ -5096,8 +5096,8 @@ func_0206b774: @ 0x0206b774
 data_0206b808: @ 0x0206b808
 	.word 0x000003e0
 
-	thumb_func_start func_0206b80c
-func_0206b80c: @ 0x0206b80c
+	thumb_func_start NNS_G2dCharCanvasInitForOBJ1D
+NNS_G2dCharCanvasInitForOBJ1D: @ 0x0206b80c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r7, r0, #0
@@ -5188,8 +5188,8 @@ data_0206b8b0: @ 0x0206b8b0
 data_0206b8b4: @ 0x0206b8b4
 	.word func_0206ba98
 
-	thumb_func_start func_0206b8b8
-func_0206b8b8: @ 0x0206b8b8
+	thumb_func_start NNS_G2dCharCanvasDrawChar
+NNS_G2dCharCanvasDrawChar: @ 0x0206b8b8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r6, r0, #0
@@ -5199,7 +5199,7 @@ func_0206b8b8: @ 0x0206b8b8
 	adds r0, r5, #0
 	add r1, sp, #0x18
 	ldrh r1, [r1, #0x14]
-	bl func_0206b3c4
+	bl NNS_G2dFontFindGlyphIndex
 	adds r4, r0, #0
 	ldr r0, data_0206b934 @ =0x0000ffff
 	cmp r4, r0
@@ -5209,7 +5209,7 @@ func_0206b8b8: @ 0x0206b8b8
 .L0206b8da:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0206b394
+	bl NNS_G2dFontGetCharWidthsFromIndex
 	str r0, [sp, #0xc]
 	ldr r0, [r5]
 	ldr r0, [r0, #8]
@@ -6730,7 +6730,7 @@ func_0206c3c4: @ 0x0206c3c4
 	adds r1, r6, #0
 	adds r2, r4, #0
 	ldr r3, [sp, #8]
-	bl func_0206b8b8
+	bl NNS_G2dCharCanvasDrawChar
 	adds r1, r4, r0
 	ldr r0, [sp, #0x10]
 	adds r4, r1, r0

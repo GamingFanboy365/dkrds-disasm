@@ -7527,7 +7527,7 @@ RootScene_Create: @ 0x02047e30
 	lsrs r0, r2, #0xb
 	orrs r0, r1
 	strh r0, [r2]
-	bl func_0206fbb8
+	bl GX_DispOn
 	movs r0, #1
 	movs r1, #5
 	movs r2, #0

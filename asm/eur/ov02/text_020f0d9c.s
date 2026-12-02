@@ -6416,7 +6416,7 @@ ov02_func_020f3f48: @ 0x020f3f48
 .Lov02_020f3fb0:
 	adds r5, #0x90
 	strb r0, [r5]
-	bl func_020712a8
+	bl GX_DispOn
 	ldr r2, ov02_data_020f3fd0 @ =0x04001000
 	movs r0, #1
 	ldr r1, [r2]

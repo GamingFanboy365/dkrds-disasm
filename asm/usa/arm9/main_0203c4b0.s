@@ -6125,7 +6125,7 @@ Game_Init: @ 0x0203f078
 	bl func_02040870
 	cmp r0, #0
 	bne .L0203f270
-	bl func_0206fb8c
+	bl GX_DispOff
 	ldr r1, [r5]
 	ldr r0, data_0203f390 @ =0xfffeffff
 	ands r0, r1

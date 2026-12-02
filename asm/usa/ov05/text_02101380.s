@@ -1889,7 +1889,7 @@ getlocalhost: @ 0x021020ec
 	str r2, [r0, #0x18]
 	bl SOCL_GetHostID
 	ldr r1, ov05_data_0210213c @ =0x02144254
-	bl func_02060ae0
+	bl SOC_U32to4U8
 	ldr r0, ov05_data_02102130 @ =0x0214423c
 	ldr r1, [r0, #0x18]
 	cmp r1, #0

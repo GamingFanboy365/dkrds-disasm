@@ -1369,7 +1369,7 @@ TP_WaitCalibratedResult: @ 0x02079abc
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1
-	bl func_02079e10
+	bl TP_WaitBusy
 	adds r0, r4, #0
 	bl TP_WaitRawResult
 	pop {r4, pc}
@@ -1824,8 +1824,8 @@ data_02079e08: @ 0x02079e08
 data_02079e0c: @ 0x02079e0c
 	.word 0x020dcf2c
 
-	thumb_func_start func_02079e10
-func_02079e10: @ 0x02079e10
+	thumb_func_start TP_WaitBusy
+TP_WaitBusy: @ 0x02079e10
 	ldr r1, data_02079e1c @ =0x020dcf10
 .L02079e12:
 	ldrh r2, [r1, #0x3a]
@@ -1836,8 +1836,8 @@ func_02079e10: @ 0x02079e10
 data_02079e1c: @ 0x02079e1c
 	.word 0x020dcf10
 
-	thumb_func_start func_02079e20
-func_02079e20: @ 0x02079e20
+	thumb_func_start TP_CheckError
+TP_CheckError: @ 0x02079e20
 	ldr r1, data_02079e28 @ =0x020dcf10
 	ldrh r1, [r1, #0x38]
 	ands r0, r1
@@ -3264,8 +3264,8 @@ data_0207a840: @ 0x0207a840
 data_0207a844: @ 0x0207a844
 	.word 0x03006600
 
-	thumb_func_start func_0207a848
-func_0207a848: @ 0x0207a848
+	thumb_func_start PMi_SendLEDPatternCommand
+PMi_SendLEDPatternCommand: @ 0x0207a848
 	push {r3, lr}
 	ldr r1, data_0207a860 @ =0x0207a1a9
 	add r2, sp, #0
@@ -3306,8 +3306,8 @@ data_0207a88c: @ 0x0207a88c
 data_0207a890: @ 0x0207a890
 	.word 0x03006700
 
-	thumb_func_start func_0207a894
-func_0207a894: @ 0x0207a894
+	thumb_func_start PM_GetLEDPattern
+PM_GetLEDPattern: @ 0x0207a894
 	push {r3, lr}
 	ldr r1, data_0207a8ac @ =0x0207a1a9
 	add r2, sp, #0
@@ -3529,8 +3529,8 @@ func_0207a9b4: @ 0x0207a9b4
 data_0207a9f8: @ 0x0207a9f8
 	.word 0x020dcfd4
 
-	thumb_func_start func_0207a9fc
-func_0207a9fc: @ 0x0207a9fc
+	thumb_func_start RTC_GetDate
+RTC_GetDate: @ 0x0207a9fc
 	push {r3, lr}
 	ldr r1, data_0207aa18 @ =0x0207adf1
 	movs r2, #0
@@ -3586,8 +3586,8 @@ func_0207aa20: @ 0x0207aa20
 data_0207aa64: @ 0x0207aa64
 	.word 0x020dcfd4
 
-	thumb_func_start func_0207aa68
-func_0207aa68: @ 0x0207aa68
+	thumb_func_start RTC_GetTime
+RTC_GetTime: @ 0x0207aa68
 	push {r3, lr}
 	ldr r1, data_0207aa84 @ =0x0207adf1
 	movs r2, #0
@@ -4293,7 +4293,7 @@ func_0207af74: @ 0x0207af74
 	adds r0, r4, #0
 	ldr r1, [r4, r1]
 	adds r0, #0x44
-	bl func_02074c2c
+	bl OS_SetThreadPriority
 	adds r0, r4, #0
 	movs r2, #0x41
 	lsls r2, r2, #2
@@ -4896,7 +4896,7 @@ func_0207b3b8: @ 0x0207b3b8
 	lsls r0, r0, #8
 	str r0, [sp, #8]
 	ldr r0, data_0207b520 @ =0x02000c18
-	blx func_02000b60
+	blx OSi_ReferSymbol
 	ldr r0, [sp]
 	cmp r0, #0xb
 	bne .L0207b3e0
@@ -5077,7 +5077,7 @@ func_0207b524: @ 0x0207b524
 	str r2, [sp, #8]
 	str r3, [sp, #0xc]
 	ldr r5, data_0207b5cc @ =0x020dd080
-	blx func_02000b60
+	blx OSi_ReferSymbol
 	blx OS_DisableInterrupts
 	str r0, [sp, #0x10]
 	movs r0, #0x45
@@ -5194,7 +5194,7 @@ func_0207b600: @ 0x0207b600
 	str r0, [sp]
 	ldr r0, data_0207b6e8 @ =0x02000c18
 	ldr r5, data_0207b6ec @ =0x020dd080
-	blx func_02000b60
+	blx OSi_ReferSymbol
 	ldr r0, [sp]
 	cmp r0, #0
 	bne .L0207b618
@@ -7775,7 +7775,7 @@ func_0207c920: @ 0x0207c920
 	bne .L0207c94e
 	bl RTC_Init
 	add r0, sp, #0
-	bl func_0207aa68
+	bl RTC_GetTime
 	cmp r0, #0
 	bne .L0207c94e
 	ldr r0, [sp, #4]

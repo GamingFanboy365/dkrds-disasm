@@ -2439,7 +2439,7 @@ CharacterSelectScene_SetupDisplay: @ 0x021066d8
 	ldr r1, ov07_data_02106800 @ =0xbfff0000
 	ldr r0, ov07_data_02106804 @ =0x04000580
 	str r1, [r0]
-	bl func_0206fbb8
+	bl GX_DispOn
 	movs r0, #1
 	movs r1, #0
 	adds r2, r0, #0

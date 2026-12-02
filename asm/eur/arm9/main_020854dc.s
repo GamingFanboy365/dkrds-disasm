@@ -3013,7 +3013,7 @@ __wpformatter: @ 0x02086adc
 	cmp r0, #0
 	bne .L02086b3c
 	ldr r0, [sp, #0xc]
-	bl func_02087234
+	bl wcslen
 	adds r2, r0, #0
 	ldr r0, [sp, #0x34]
 	adds r0, r0, r2
@@ -3597,7 +3597,7 @@ data_02086e94: @ 0x02086e94
 	b .L020870a0
 .L02086f46:
 	adds r0, r4, #0
-	bl func_02087234
+	bl wcslen
 	str r0, [sp, #0x18]
 	b .L020870a0
 .L02086f50:
@@ -3754,7 +3754,7 @@ data_02086e94: @ 0x02086e94
 	b .L020870a0
 .L02087066:
 	ldr r0, [sp, #0x1c]
-	bl func_02087234
+	bl wcslen
 	adds r4, r0, #0
 	beq .L0208708e
 	ldr r1, [sp, #0x1c]
@@ -4009,8 +4009,8 @@ vswprintf: @ 0x020871f4
 data_02087230: @ 0x02087230
 	.word __wStringWrite
 
-	thumb_func_start func_02087234
-func_02087234: @ 0x02087234
+	thumb_func_start wcslen
+wcslen: @ 0x02087234
 	movs r2, #0
 	mvns r2, r2
 .L02087238:

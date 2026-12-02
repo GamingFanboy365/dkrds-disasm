@@ -6,11 +6,11 @@ ov05_func_0213121c: @ 0x0213121c
 	push {r3, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1d4
-	bl ov05_func_021392c8
+	bl DWC_Auth_GetError
 	cmp r0, #0x15
 	bne .Lov05_021312ac
 	add r0, sp, #0x20c
-	bl ov05_func_02139268
+	bl DWC_Auth_GetResult
 	ldr r0, ov05_data_02131360 @ =0x0214a684
 	add r1, sp, #0x254
 	ldr r0, [r0, #4]
@@ -25,7 +25,7 @@ ov05_func_0213121c: @ 0x0213121c
 	add r1, sp, #0x380
 	adds r1, #3
 	bl strcpy
-	bl DWCi_Auth_Free
+	bl DWC_Auth_Destroy
 	ldr r1, ov05_data_02131360 @ =0x0214a684
 	movs r0, #0
 	ldr r1, [r1, #4]
@@ -69,7 +69,7 @@ ov05_func_0213121c: @ 0x0213121c
 	add sp, #0x1d4
 	pop {r3, pc}
 .Lov05_021312ac:
-	bl ov05_func_021392c8
+	bl DWC_Auth_GetError
 	cmp r0, #0
 	beq .Lov05_02131358
 	bl OS_GetTick
@@ -92,8 +92,8 @@ ov05_func_0213121c: @ 0x0213121c
 	sbcs r3, r1
 	bhs .Lov05_0213130c
 	add r0, sp, #0x48
-	bl ov05_func_02139268
-	bl DWCi_Auth_Free
+	bl DWC_Auth_GetResult
+	bl DWC_Auth_Destroy
 	ldr r1, ov05_data_02131360 @ =0x0214a684
 	movs r0, #0
 	ldr r1, [r1, #4]
@@ -111,7 +111,7 @@ ov05_func_0213121c: @ 0x0213121c
 	add sp, #0x1d4
 	pop {r3, pc}
 .Lov05_0213130c:
-	bl DWCi_Auth_Free
+	bl DWC_Auth_Destroy
 	add r0, sp, #0
 	movs r1, #0
 	movs r2, #0x48
@@ -142,7 +142,7 @@ ov05_func_0213121c: @ 0x0213121c
 	str r0, [sp, #0x44]
 	ldr r1, [r1, #0x24]
 	add r0, sp, #0
-	bl DWCi_Auth_Alloc
+	bl DWC_Auth_Create
 .Lov05_02131358:
 	add sp, #0x1fc
 	add sp, #0x1d4
@@ -435,7 +435,7 @@ ov05_func_02131564: @ 0x02131564
 	adds r1, r0, #0
 	add r0, sp, #0
 	adds r3, r2, #0
-	bl ov05_func_0213b628
+	bl DWC_Auth_Base64Decode
 	str r0, [r5]
 	cmp r4, #0
 	beq .Lov05_021315a2
@@ -455,7 +455,7 @@ ov05_func_02131564: @ 0x02131564
 	add r0, sp, #0
 	adds r2, r4, #0
 	adds r3, r5, #0
-	bl ov05_func_0213b628
+	bl DWC_Auth_Base64Decode
 	adds r0, r6, #0
 	add sp, #0x100
 	pop {r4, r5, r6, pc}
@@ -512,7 +512,7 @@ ov05_func_021315f0: @ 0x021315f0
 	adds r1, r4, #0
 	add r2, sp, #0
 	movs r3, #0xff
-	bl ov05_func_0213b73c
+	bl DWC_Auth_Base64Encode
 	movs r3, #0
 	mvns r3, r3
 	cmp r0, r3

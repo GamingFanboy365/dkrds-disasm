@@ -25,15 +25,15 @@
 	.thumb_set func_02061d04, 0x02061d05
 	.thumb_set SOCL_GetHostID, 0x02061e51
 	.thumb_set SOC_Poll, 0x02062141
-	.thumb_set func_020621d0, 0x020621d1
+	.thumb_set SOC_U32to4U8, 0x020621d1
 	.thumb_set SOC_GetHostByName, 0x0206223d
 	.thumb_set func_0206228c, 0x0206228d
-	.thumb_set func_020622ac, 0x020622ad
-	.thumb_set func_020622b4, 0x020622b5
+	.thumb_set SOC_Cleanup, 0x020622ad
+	.thumb_set SOC_Startup, 0x020622b5
 	.thumb_set SOC_Fcntl, 0x020623f9
 	.thumb_set SOC_Accept, 0x02062439
 	.thumb_set SOC_Listen, 0x02062491
-	.thumb_set func_02062498, 0x02062499
+	.thumb_set SOC_GetResolver, 0x02062499
 	.thumb_set SOC_GetHostID, 0x020624f5
 	.thumb_set SOC_GetSockName, 0x0206252d
 	.thumb_set func_020625a4, 0x020625a5
@@ -48,22 +48,22 @@
 	.thumb_set SOC_Socket, 0x020627b5
 	.thumb_set func_020627dc, 0x020627dd
 	.thumb_set func_020634d4, 0x020634d5
-	.thumb_set func_02063500, 0x02063501
-	.thumb_set func_02063554, 0x02063555
-	.thumb_set func_02063860, 0x02063861
-	.thumb_set func_020638f0, 0x020638f1
-	.thumb_set func_020639dc, 0x020639dd
-	.thumb_set func_02063a38, 0x02063a39
-	.thumb_set func_02063ad4, 0x02063ad5
-	.thumb_set func_02063c0c, 0x02063c0d
-	.thumb_set func_02063c24, 0x02063c25
-	.thumb_set func_02063c44, 0x02063c45
-	.thumb_set func_02063ca8, 0x02063ca9
-	.thumb_set func_02063cb8, 0x02063cb9
-	.thumb_set func_02065fa0, 0x02065fa1
-	.thumb_set func_02066b88, 0x02066b89
+	.thumb_set CPS_SocGetLength, 0x02063501
+	.thumb_set CPS_SocWrite, 0x02063555
+	.thumb_set CPS_SocConsume, 0x02063861
+	.thumb_set CPS_SocRead, 0x020638f1
+	.thumb_set CPS_TcpClose, 0x020639dd
+	.thumb_set CPS_TcpShutdown, 0x02063a39
+	.thumb_set CPS_TcpConnect, 0x02063ad5
+	.thumb_set CPS_SocRelease, 0x02063c0d
+	.thumb_set CPS_SocUse, 0x02063c25
+	.thumb_set CPS_SocBind, 0x02063c45
+	.thumb_set CPS_SocUnRegister, 0x02063ca9
+	.thumb_set CPS_SocRegister, 0x02063cb9
+	.thumb_set CPS_SetSsl, 0x02065fa1
+	.thumb_set CPS_SslAddRandomSeed, 0x02066b89
 	.thumb_set func_020684b8, 0x020684b9
-	.thumb_set func_0206853c, 0x0206853d
+	.thumb_set CPS_SetSslHandshakePriority, 0x0206853d
 	.thumb_set func_0206aff8, 0x0206aff9
 	.thumb_set func_0206b020, 0x0206b021
 	.thumb_set func_0206b1ac, 0x0206b1ad
@@ -84,19 +84,19 @@
 	.thumb_set MATH_MD5GetHash, 0x0206c13d
 	.thumb_set MATH_MD5Update, 0x0206c145
 	.thumb_set MATH_MD5Init, 0x0206c14d
-	.thumb_set func_0206c378, 0x0206c379
+	.thumb_set NNS_FndFreeToExpHeap, 0x0206c379
 	.thumb_set func_0206c3a8, 0x0206c3a9
-	.thumb_set func_0206c3d4, 0x0206c3d5
-	.thumb_set func_0206c3dc, 0x0206c3dd
-	.thumb_set func_0206ca84, 0x0206ca85
-	.thumb_set func_0206cab4, 0x0206cab5
+	.thumb_set NNS_FndDestroyExpHeap, 0x0206c3d5
+	.thumb_set NNS_FndCreateExpHeapEx, 0x0206c3dd
+	.thumb_set NNS_G2dFontGetCharWidthsFromIndex, 0x0206ca85
+	.thumb_set NNS_G2dFontFindGlyphIndex, 0x0206cab5
 	.thumb_set func_0206cae8, 0x0206cae9
-	.thumb_set func_0206cb9c, 0x0206cb9d
-	.thumb_set func_0206cdc8, 0x0206cdc9
+	.thumb_set NNS_G2dArrangeOBJ1D, 0x0206cb9d
+	.thumb_set NNSi_G2dCalcRequiredOBJ, 0x0206cdc9
 	.thumb_set func_0206ce64, 0x0206ce65
-	.thumb_set func_0206cefc, 0x0206cefd
+	.thumb_set NNS_G2dCharCanvasInitForOBJ1D, 0x0206cefd
 	.thumb_set func_0206cf78, 0x0206cf79
-	.thumb_set func_0206cfa8, 0x0206cfa9
+	.thumb_set NNS_G2dCharCanvasDrawChar, 0x0206cfa9
 	.thumb_set func_0206d908, 0x0206d909
 	.thumb_set func_0206d984, 0x0206d985
 	.thumb_set func_0206ddc8, 0x0206ddc9
@@ -112,11 +112,11 @@
 	.thumb_set CP_ModS32, 0x02070abd
 	.thumb_set func_02071128, 0x02071129
 	.thumb_set GX_VBlankIntr, 0x02071259
-	.thumb_set func_0207127c, 0x0207127d
-	.thumb_set func_020712a8, 0x020712a9
+	.thumb_set GX_DispOff, 0x0207127d
+	.thumb_set GX_DispOn, 0x020712a9
 	.thumb_set GX_SetGraphicsMode, 0x020712e5
 	.thumb_set GXS_SetGraphicsMode, 0x02071331
-	.thumb_set func_02071344, 0x02071345
+	.thumb_set GXx_SetMasterBrightness_, 0x02071345
 	.thumb_set GX_SetBankForBG, 0x0207145d
 	.thumb_set GX_SetBankForOBJ, 0x020715c1
 	.thumb_set GX_SetBankForBGExtPltt, 0x02071685
@@ -130,19 +130,19 @@
 	.thumb_set GX_SetBankForSubOBJ, 0x02071aad
 	.thumb_set GX_SetBankForSubBGExtPltt, 0x02071af5
 	.thumb_set GX_SetBankForSubOBJExtPltt, 0x02071b45
-	.thumb_set func_02071ce4, 0x02071ce5
-	.thumb_set func_02071cf4, 0x02071cf5
-	.thumb_set func_02071d04, 0x02071d05
-	.thumb_set func_02071d24, 0x02071d25
-	.thumb_set func_02071d44, 0x02071d45
-	.thumb_set func_02071d54, 0x02071d55
-	.thumb_set func_02071d64, 0x02071d65
-	.thumb_set func_02071d74, 0x02071d75
-	.thumb_set func_02071d84, 0x02071d85
-	.thumb_set func_02071d94, 0x02071d95
-	.thumb_set func_02071da4, 0x02071da5
-	.thumb_set func_02071db4, 0x02071db5
-	.thumb_set func_02071dd4, 0x02071dd5
+	.thumb_set GX_DisableBankForBG, 0x02071ce5
+	.thumb_set GX_DisableBankForOBJ, 0x02071cf5
+	.thumb_set GX_DisableBankForBGExtPltt, 0x02071d05
+	.thumb_set GX_DisableBankForOBJExtPltt, 0x02071d25
+	.thumb_set GX_DisableBankForTex, 0x02071d45
+	.thumb_set GX_DisableBankForTexPltt, 0x02071d55
+	.thumb_set GX_DisableBankForClearImage, 0x02071d65
+	.thumb_set GX_DisableBankForARM7, 0x02071d75
+	.thumb_set GX_DisableBankForLCDC, 0x02071d85
+	.thumb_set GX_DisableBankForSubBG, 0x02071d95
+	.thumb_set GX_DisableBankForSubOBJ, 0x02071da5
+	.thumb_set GX_DisableBankForSubBGExtPltt, 0x02071db5
+	.thumb_set GX_DisableBankForSubOBJExtPltt, 0x02071dd5
 	.thumb_set G2_GetBG0ScrPtr, 0x02071df5
 	.thumb_set G2S_GetBG0ScrPtr, 0x02071e21
 	.thumb_set G2_GetBG0CharPtr, 0x02072055
@@ -232,11 +232,11 @@
 	.thumb_set PXI_SendWordByFifo, 0x020772f5
 	.thumb_set func_02077f24, 0x02077f25
 	.thumb_set func_02077f68, 0x02077f69
-	.thumb_set func_02077fcc, 0x02077fcd
+	.thumb_set FS_ReleaseArchiveName, 0x02077fcd
 	.thumb_set func_0207801c, 0x0207801d
-	.thumb_set func_02078060, 0x02078061
+	.thumb_set FS_UnloadArchive, 0x02078061
 	.thumb_set func_020780d4, 0x020780d5
-	.thumb_set func_02078188, 0x02078189
+	.thumb_set FS_UnloadArchiveTables, 0x02078189
 	.thumb_set func_020782a8, 0x020782a9
 	.thumb_set func_020782bc, 0x020782bd
 	.thumb_set func_02078320, 0x02078321
@@ -255,15 +255,15 @@
 	.thumb_set TP_RequestAutoSamplingStopAsync, 0x02079b79
 	.thumb_set func_02079bd8, 0x02079bd9
 	.thumb_set TP_GetCalibratedPoint, 0x02079d61
-	.thumb_set func_02079e10, 0x02079e11
-	.thumb_set func_02079e20, 0x02079e21
+	.thumb_set TP_WaitBusy, 0x02079e11
+	.thumb_set TP_CheckError, 0x02079e21
 	.thumb_set func_0207a548, 0x0207a549
 	.thumb_set func_0207a7ec, 0x0207a7ed
-	.thumb_set func_0207a848, 0x0207a849
-	.thumb_set func_0207a894, 0x0207a895
+	.thumb_set PMi_SendLEDPatternCommand, 0x0207a849
+	.thumb_set PM_GetLEDPattern, 0x0207a895
 	.thumb_set RTC_Init, 0x0207a975
-	.thumb_set func_0207a9fc, 0x0207a9fd
-	.thumb_set func_0207aa68, 0x0207aa69
+	.thumb_set RTC_GetDate, 0x0207a9fd
+	.thumb_set RTC_GetTime, 0x0207aa69
 	.thumb_set RTC_ConvertDateTimeToSecond, 0x0207aed1
 	.thumb_set CARD_LockRom, 0x0207b1a9
 	.thumb_set CARD_UnlockRom, 0x0207b1bd
@@ -292,7 +292,7 @@
 	.thumb_set WM_StartKeySharing, 0x0207dac1
 	.thumb_set WM_EndKeySharing, 0x0207dad5
 	.thumb_set WM_SetWEPKey, 0x0207dadd
-	.thumb_set func_0207dc50, 0x0207dc51
+	.thumb_set WM_MeasureChannel, 0x0207dc51
 	.thumb_set func_0207dce4, 0x0207dce5
 	.thumb_set func_0207dd04, 0x0207dd05
 	.thumb_set func_0207dd60, 0x0207dd61
@@ -305,8 +305,8 @@
 	.thumb_set func_02080934, 0x02080935
 	.thumb_set func_02080a00, 0x02080a01
 	.thumb_set func_02080a2c, 0x02080a2d
-	.thumb_set func_02081a0c, 0x02081a0d
-	.thumb_set func_02081ae0, 0x02081ae1
+	.thumb_set MATHi_CRC16InitTableRev, 0x02081a0d
+	.thumb_set MATH_CalcCRC16, 0x02081ae1
 	.thumb_set func_02081cac, 0x02081cad
 	.thumb_set __msl_assertion_failed, 0x02081cb5
 	.thumb_set memcpy, 0x02082081
@@ -332,7 +332,7 @@
 	.thumb_set strtol, 0x02085aad
 	.thumb_set atoi, 0x02085b29
 	.thumb_set swprintf, 0x020871d9
-	.thumb_set func_02087234, 0x02087235
+	.thumb_set wcslen, 0x02087235
 	.thumb_set func_02088e60, 0x02088e61
 	.set _dadd, 0x02088e68
 	.type _dadd, %function

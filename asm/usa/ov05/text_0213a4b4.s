@@ -373,8 +373,8 @@ ov05_func_0213a748: @ 0x0213a748
 ov05_data_0213a74c: @ 0x0213a74c
 	.word 0x02147b48
 
-	thumb_func_start ov05_func_0213a750
-ov05_func_0213a750: @ 0x0213a750
+	thumb_func_start DWCi_BACKUPlConvWifiInfo
+DWCi_BACKUPlConvWifiInfo: @ 0x0213a750
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -1161,8 +1161,8 @@ ov05_func_0213ad04: @ 0x0213ad04
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0213ad1c
-ov05_func_0213ad1c: @ 0x0213ad1c
+	thumb_func_start DWCi_BACKUPlConvMaskAddr
+DWCi_BACKUPlConvMaskAddr: @ 0x0213ad1c
 	push {r4, r5, r6}
 	sub sp, #4
 	movs r3, #0
@@ -1185,8 +1185,8 @@ ov05_func_0213ad1c: @ 0x0213ad1c
 	pop {r4, r5, r6}
 	bx lr
 
-	thumb_func_start ov05_func_0213ad44
-ov05_func_0213ad44: @ 0x0213ad44
+	thumb_func_start DWCi_BACKUPlConvMaskCidr
+DWCi_BACKUPlConvMaskCidr: @ 0x0213ad44
 	push {r4, r5, r6, r7}
 	movs r6, #0
 	adds r7, r6, #0
@@ -1242,7 +1242,7 @@ ov05_func_0213ad84: @ 0x0213ad84
 	adds r0, r6, r0
 	adds r1, r4, #0
 	movs r2, #0xfe
-	bl func_020803e0
+	bl MATH_CalcCRC16
 	adds r1, r4, #0
 	adds r1, #0xfe
 	strh r0, [r1]
@@ -1286,8 +1286,8 @@ ov05_data_0213adf0: @ 0x0213adf0
 ov05_data_0213adf4: @ 0x0213adf4
 	.word 0x00000400
 
-	thumb_func_start ov05_func_0213adf8
-ov05_func_0213adf8: @ 0x0213adf8
+	thumb_func_start DWCi_BACKUPlWritePage
+DWCi_BACKUPlWritePage: @ 0x0213adf8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -1342,8 +1342,8 @@ ov05_data_0213ae58: @ 0x0213ae58
 ov05_data_0213ae5c: @ 0x0213ae5c
 	.word 0x00000100
 
-	thumb_func_start ov05_func_0213ae60
-ov05_func_0213ae60: @ 0x0213ae60
+	thumb_func_start DWCi_BACKUPlRead
+DWCi_BACKUPlRead: @ 0x0213ae60
 	push {lr}
 	sub sp, #4
 	adds r2, r0, #0
@@ -1399,11 +1399,11 @@ ov05_func_0213aeb8: @ 0x0213aeb8
 	adds r5, r1, #0
 	ldr r1, ov05_data_0213af40 @ =0x02147b44
 	ldr r4, [r1]
-	bl ov05_func_0213a750
+	bl DWCi_BACKUPlConvWifiInfo
 	ldr r0, ov05_data_0213af44 @ =0x00000200
 	adds r0, r5, r0
 	ldr r1, ov05_data_0213af48 @ =0x0000a001
-	bl func_0208030c
+	bl MATHi_CRC16InitTableRev
 	movs r7, #0
 	ldr r6, ov05_data_0213af4c @ =0x00000100
 .Lov05_0213aed4:
@@ -1427,7 +1427,7 @@ ov05_func_0213aeb8: @ 0x0213aeb8
 	adds r0, r5, r0
 	adds r1, r5, #0
 	movs r2, #0xfe
-	bl func_020803e0
+	bl MATH_CalcCRC16
 	adds r1, r5, #0
 	adds r1, #0xfe
 	strh r0, [r1]
@@ -1468,8 +1468,8 @@ ov05_data_0213af4c: @ 0x0213af4c
 ov05_data_0213af50: @ 0x0213af50
 	.word 0x02147b48
 
-	thumb_func_start ov05_func_0213af54
-ov05_func_0213af54: @ 0x0213af54
+	thumb_func_start DWCi_BM_GetWiFiInfo
+DWCi_BM_GetWiFiInfo: @ 0x0213af54
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -1606,9 +1606,9 @@ ov05_func_0213b034: @ 0x0213b034
 	cmp r4, #3
 	blt .Lov05_0213b04c
 	add r0, sp, #0
-	bl ov05_func_0213b580
+	bl DWCi_AUTH_GetNewWiFiInfo
 	add r0, sp, #0
-	bl ov05_func_0213a750
+	bl DWCi_BACKUPlConvWifiInfo
 	adds r6, r0, #0
 	movs r4, #0
 	ldr r7, ov05_data_0213b08c @ =0x00000100
@@ -1685,7 +1685,7 @@ ov05_func_0213b090: @ 0x0213b090
 	pop {r4, pc}
 .Lov05_0213b0f2:
 	add r1, sp, #0
-	bl ov05_func_0213ad1c
+	bl DWCi_BACKUPlConvMaskAddr
 	adds r0, r4, #0
 	adds r0, #0xc0
 	add r1, sp, #0
@@ -1742,9 +1742,9 @@ ov05_func_0213b144: @ 0x0213b144
 	ldr r0, ov05_data_0213b36c @ =0x00000500
 	adds r0, r5, r0
 	ldr r1, ov05_data_0213b370 @ =0x0000a001
-	bl func_0208030c
+	bl MATHi_CRC16InitTableRev
 	adds r0, r5, #0
-	bl ov05_func_0213ae60
+	bl DWCi_BACKUPlRead
 	cmp r0, #0
 	bne .Lov05_0213b17c
 	ldr r0, ov05_data_0213b368 @ =0xffffd8ef
@@ -1765,7 +1765,7 @@ ov05_func_0213b144: @ 0x0213b144
 	adds r0, r5, r0
 	adds r1, r4, #0
 	movs r2, #0xfe
-	bl func_020803e0
+	bl MATH_CalcCRC16
 	adds r1, r4, #0
 	adds r1, #0xfe
 	ldrh r1, [r1]
@@ -1792,7 +1792,7 @@ ov05_func_0213b144: @ 0x0213b144
 	ldr r1, ov05_data_0213b378 @ =0x00000300
 	adds r1, r5, r1
 	movs r2, #0xfe
-	bl func_020803e0
+	bl MATH_CalcCRC16
 	ldr r1, ov05_data_0213b37c @ =0x000003fe
 	ldrh r1, [r5, r1]
 	cmp r0, r1
@@ -2026,7 +2026,7 @@ ov05_func_0213b394: @ 0x0213b394
 	push {lr}
 	sub sp, #0x14
 	add r0, sp, #0
-	bl ov05_func_0213af54
+	bl DWCi_BM_GetWiFiInfo
 	ldr r2, [sp, #8]
 	ldr r1, [sp, #0xc]
 	movs r0, #0
@@ -2054,7 +2054,7 @@ ov05_func_0213b3c4: @ 0x0213b3c4
 	sub sp, #0x18
 	adds r4, r0, #0
 	add r0, sp, #0
-	bl ov05_func_0213af54
+	bl DWCi_BM_GetWiFiInfo
 	add r0, sp, #0
 	ldm r0!, {r2, r3}
 	adds r0, r4, #0
@@ -2081,8 +2081,8 @@ ov05_func_0213b3c4: @ 0x0213b3c4
 	add sp, #0x18
 	pop {r4, pc}
 
-	thumb_func_start ov05_func_0213b400
-ov05_func_0213b400: @ 0x0213b400
+	thumb_func_start DWCi_AUTH_RemakeWiFiID
+DWCi_AUTH_RemakeWiFiID: @ 0x0213b400
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x2c
 	adds r5, r0, #0
@@ -2094,10 +2094,10 @@ ov05_func_0213b400: @ 0x0213b400
 	strb r1, [r2, #3]
 	strb r1, [r2, #4]
 	strb r1, [r2, #5]
-	bl ov05_func_0213af54
+	bl DWCi_BM_GetWiFiInfo
 	bl RTC_Init
 	add r0, sp, #0x10
-	bl func_02079300
+	bl RTC_GetDate
 	cmp r0, #0
 	beq .Lov05_0213b42e
 	movs r0, #0
@@ -2105,7 +2105,7 @@ ov05_func_0213b400: @ 0x0213b400
 	pop {r4, r5, r6, r7, pc}
 .Lov05_0213b42e:
 	add r0, sp, #0x20
-	bl func_0207936c
+	bl RTC_GetTime
 	cmp r0, #0
 	beq .Lov05_0213b43e
 	movs r0, #0
@@ -2226,14 +2226,14 @@ ov05_data_0213b510: @ 0x0213b510
 ov05_data_0213b514: @ 0x0213b514
 	.word 0x000003e8
 
-	thumb_func_start ov05_func_0213b518
-ov05_func_0213b518: @ 0x0213b518
+	thumb_func_start DWCi_AUTH_UpDateWiFiID
+DWCi_AUTH_UpDateWiFiID: @ 0x0213b518
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
 	adds r4, r1, #0
 	add r0, sp, #0
-	bl ov05_func_0213af54
+	bl DWCi_BM_GetWiFiInfo
 	adds r0, r5, #0
 	adds r0, #8
 	adds r1, r0, #0
@@ -2256,13 +2256,13 @@ ov05_func_0213b518: @ 0x0213b518
 	add sp, #0x14
 	pop {r4, r5, pc}
 
-	thumb_func_start ov05_func_0213b550
-ov05_func_0213b550: @ 0x0213b550
+	thumb_func_start DWCi_AUTH_MakeWiFiID
+DWCi_AUTH_MakeWiFiID: @ 0x0213b550
 	push {r4, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
 	add r0, sp, #0
-	bl ov05_func_0213b580
+	bl DWCi_AUTH_GetNewWiFiInfo
 	cmp r0, #0
 	bne .Lov05_0213b566
 	movs r0, #0
@@ -2283,15 +2283,15 @@ ov05_func_0213b550: @ 0x0213b550
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0213b580
-ov05_func_0213b580: @ 0x0213b580
+	thumb_func_start DWCi_AUTH_GetNewWiFiInfo
+DWCi_AUTH_GetNewWiFiInfo: @ 0x0213b580
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x2c
 	adds r5, r0, #0
-	bl ov05_func_0213af54
+	bl DWCi_BM_GetWiFiInfo
 	bl RTC_Init
 	add r0, sp, #0x10
-	bl func_02079300
+	bl RTC_GetDate
 	cmp r0, #0
 	beq .Lov05_0213b59e
 	movs r0, #0
@@ -2299,7 +2299,7 @@ ov05_func_0213b580: @ 0x0213b580
 	pop {r4, r5, r6, r7, pc}
 .Lov05_0213b59e:
 	add r0, sp, #0x20
-	bl func_0207936c
+	bl RTC_GetTime
 	cmp r0, #0
 	beq .Lov05_0213b5ae
 	movs r0, #0
@@ -3070,7 +3070,7 @@ ov05_data_0213e8b4: @ 0x0213e8b4
 ov05_data_0213e8b8: @ 0x0213e8b8
 	.word 0x00000047, 0x00000048
 ov05_data_0213e8c0: @ 0x0213e8c0
-	.word ov05_func_02126a64, ov05_func_0212693c
+	.word DWCi_SETTINGlSetSsid, DWCi_SETTINGlSetWep
 ov05_data_0213e8c8: @ 0x0213e8c8
 	.word 0x35261708, 0x71625344, 0xad9e8f80, 0xe9dacbbc
 ov05_data_0213e8d8: @ 0x0213e8d8
@@ -3085,11 +3085,11 @@ ov05_data_0213e8e8: @ 0x0213e8e8
 ov05_data_0213e8f0: @ 0x0213e8f0
 	.word 0x5a493d31, 0x8f837266, 0xc4b8ac9b
 ov05_data_0213e8fc: @ 0x0213e8fc
-	.word ov05_func_02126878, ov05_func_02126848, ov05_func_02126818, ov05_func_021267e8
-	.word ov05_func_021267b8
+	.word DWCi_SETTINGlGetIp, DWCi_SETTINGlGetNetMask, DWCi_SETTINGlGetGateway, DWCi_SETTINGlGetDnsP
+	.word DWCi_SETTINGlGetDnsS
 ov05_data_0213e910: @ 0x0213e910
-	.word ov05_func_02126924, ov05_func_0212690c, ov05_func_021268f4, ov05_func_021268dc
-	.word ov05_func_021268c4
+	.word DWCi_SETTINGlSetIp, DWCi_SETTINGlSetNetMask, DWCi_SETTINGlSetGateway, DWCi_SETTINGlSetDnsP
+	.word DWCi_SETTINGlSetDnsS
 ov05_data_0213e924: @ 0x0213e924
 	.word 0x01010100, 0x00000101
 ov05_data_0213e92c: @ 0x0213e92c
@@ -4986,7 +4986,7 @@ ov05_data_02141914: @ 0x02141914
 ov05_data_02141918: @ 0x02141918
 	.word 0xffffffff
 ov05_data_0214191c: @ 0x0214191c
-	.word 0x01000000, ov05_func_021117b0, ov05_func_02111798, 0x00000000
+	.word 0x01000000, ov05_func_021117b0, aoss_Free, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00001000, 0x00001000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
@@ -5025,7 +5025,7 @@ ov05_data_021419e8: @ 0x021419e8
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 ov05_data_02141a28: @ 0x02141a28
-	.word 0x01000000, ov05_func_02117f0c, ov05_func_02117edc, 0x00000000
+	.word 0x01000000, soAlloc, soFree, 0x00000000
 	.word 0xb000a8c0, 0x00ffffff, 0xc800a8c0, 0x2000a8c0
 	.word 0x00000000, 0x00001000, 0x00001000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
