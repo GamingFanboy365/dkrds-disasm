@@ -5866,8 +5866,8 @@ ov05_data_02128880: @ 0x02128880
 ov05_data_02128884: @ 0x02128884
 	.word ov05_func_02128eb8
 
-	thumb_func_start ov05_func_02128888
-ov05_func_02128888: @ 0x02128888
+	thumb_func_start DWCi_MOV_WH_Finalize
+DWCi_MOV_WH_Finalize: @ 0x02128888
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_02128940 @ =0x021470c8
@@ -5982,8 +5982,8 @@ ov05_func_02128954: @ 0x02128954
 	pop {pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0212896c
-ov05_func_0212896c: @ 0x0212896c
+	thumb_func_start DWCi_MOV_WH_StepDataSharing
+DWCi_MOV_WH_StepDataSharing: @ 0x0212896c
 	push {r4, lr}
 	adds r1, r0, #0
 	ldr r0, ov05_data_021289c4 @ =0x021470c8
@@ -6811,7 +6811,7 @@ ov05_func_02128f6c: @ 0x02128f6c
 	cmp r0, #0
 	beq .Lov05_02128f82
 	bl ov05_func_02129488
-	bl ov05_func_02128888
+	bl DWCi_MOV_WH_Finalize
 	add sp, #4
 	pop {pc}
 .Lov05_02128f82:
@@ -7729,7 +7729,7 @@ ov05_func_021295e8: @ 0x021295e8
 	bne .Lov05_021296d0
 	ldr r0, ov05_data_021296d4 @ =0x021470cc
 	ldr r0, [r0]
-	bl ov05_func_0212896c
+	bl DWCi_MOV_WH_StepDataSharing
 	cmp r0, #0
 	bne .Lov05_02129658
 	ldr r0, ov05_data_021296d4 @ =0x021470cc
@@ -8568,7 +8568,7 @@ ov05_func_02129b58: @ 0x02129b58
 	strb r2, [r1, r0]
 	pop {r4, pc}
 .Lov05_02129c84:
-	bl ov05_func_02128888
+	bl DWCi_MOV_WH_Finalize
 	movs r3, #0
 	ldr r1, ov05_data_02129da0 @ =0x021470cc
 	ldr r2, [r1]
@@ -8598,7 +8598,7 @@ ov05_func_02129b58: @ 0x02129b58
 	strb r2, [r1, r0]
 	pop {r4, pc}
 .Lov05_02129cc2:
-	bl ov05_func_02128888
+	bl DWCi_MOV_WH_Finalize
 	movs r3, #0
 	ldr r1, ov05_data_02129da0 @ =0x021470cc
 	ldr r2, [r1]
@@ -8628,7 +8628,7 @@ ov05_func_02129b58: @ 0x02129b58
 	strb r2, [r1, r0]
 	pop {r4, pc}
 .Lov05_02129d00:
-	bl ov05_func_02128888
+	bl DWCi_MOV_WH_Finalize
 	movs r3, #0
 	ldr r1, ov05_data_02129da0 @ =0x021470cc
 	ldr r2, [r1]
@@ -8669,10 +8669,10 @@ ov05_func_02129b58: @ 0x02129b58
 	bne .Lov05_02129d9e
 	cmp r4, #0x37
 	bls .Lov05_02129d9e
-	bl ov05_func_02128888
+	bl DWCi_MOV_WH_Finalize
 	pop {r4, pc}
 .Lov05_02129d5c:
-	bl ov05_func_02128888
+	bl DWCi_MOV_WH_Finalize
 	movs r3, #0
 	ldr r1, ov05_data_02129da0 @ =0x021470cc
 	ldr r2, [r1]
@@ -8702,7 +8702,7 @@ ov05_func_02129b58: @ 0x02129b58
 	strb r2, [r1, r0]
 	pop {r4, pc}
 .Lov05_02129d9a:
-	bl ov05_func_02128888
+	bl DWCi_MOV_WH_Finalize
 .Lov05_02129d9e:
 	pop {r4, pc}
 ov05_data_02129da0: @ 0x02129da0

@@ -841,8 +841,8 @@ ov05_data_02131880: @ 0x02131880
 ov05_data_02131884: @ 0x02131884
 	.word ov05_func_02132024
 
-	thumb_func_start ov05_func_02131888
-ov05_func_02131888: @ 0x02131888
+	thumb_func_start DWCi_SendFriendAuthMessage
+DWCi_SendFriendAuthMessage: @ 0x02131888
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r1, #0
@@ -2760,7 +2760,7 @@ ov05_func_021326a0: @ 0x021326a0
 	str r0, [sp, #0x24]
 	ldr r3, [r6, r3]
 	adds r0, r4, #0
-	bl ov05_func_02110d48
+	bl QR2_ResolveMasterServer
 	adds r4, r0, #0
 	beq .Lov05_02132748
 	cmp r4, #3
@@ -2847,7 +2847,7 @@ ov05_func_021327b0: @ 0x021327b0
 	mvns r1, r1
 	movs r2, #0x20
 	movs r3, #3
-	bl ov05_func_0213453c
+	bl DWCi_Match_BuildFilter
 	adds r5, r0, #0
 	ldr r0, ov05_data_021328f4 @ =0x02145fd4
 	bl strlen
@@ -2882,7 +2882,7 @@ ov05_func_021327b0: @ 0x021327b0
 	movs r0, #0
 	adds r1, r6, #0
 	adds r2, r7, #0
-	bl ov05_func_0213430c
+	bl DWCi_Match_GetKeyName
 	bl ov05_func_021383bc
 	ldr r2, [sp, #0x130]
 	ldr r1, ov05_data_021328fc @ =0x00000474
@@ -2991,7 +2991,7 @@ ov05_func_0213290c: @ 0x0213290c
 	ldr r3, [sp, #0x64]
 	movs r0, #1
 	adds r1, r6, #0
-	bl ov05_func_0213430c
+	bl DWCi_Match_GetKeyName
 	cmp r4, #0
 	beq .Lov05_0213292c
 	movs r7, #1
@@ -3189,7 +3189,7 @@ ov05_func_02132abc: @ 0x02132abc
 	adds r1, r6, #0
 	adds r2, r5, #0
 	adds r3, r7, #0
-	bl ov05_func_0213430c
+	bl DWCi_Match_GetKeyName
 	bl ov05_func_021383bc
 	ldr r1, ov05_data_02132b40 @ =0x0000046c
 	str r4, [r0, r1]
@@ -3251,7 +3251,7 @@ ov05_func_02132b48: @ 0x02132b48
 	movs r1, #0
 	adds r2, r6, #0
 	adds r3, r7, #0
-	bl ov05_func_0213430c
+	bl DWCi_Match_GetKeyName
 	bl ov05_func_021383bc
 	ldr r1, ov05_data_02132c44 @ =0x0000046c
 	str r5, [r0, r1]
@@ -6031,8 +6031,8 @@ ov05_data_02134304: @ 0x02134304
 ov05_data_02134308: @ 0x02134308
 	.word 0x0000046c
 
-	thumb_func_start ov05_func_0213430c
-ov05_func_0213430c: @ 0x0213430c
+	thumb_func_start DWCi_Match_GetKeyName
+DWCi_Match_GetKeyName: @ 0x0213430c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #0
@@ -6221,7 +6221,7 @@ ov05_func_021343f8: @ 0x021343f8
 	add r0, sp, #0xac
 	ldrb r3, [r3, #0x15]
 	adds r0, #1
-	bl ov05_func_0213453c
+	bl DWCi_Match_BuildFilter
 	ldr r0, ov05_data_0213452c @ =0x0214a698
 	ldr r0, [r0, #0xc]
 	cmp r0, #0
@@ -6295,8 +6295,8 @@ ov05_data_02134534: @ 0x02134534
 ov05_data_02134538: @ 0x02134538
 	.word ov05_data_02146030
 
-	thumb_func_start ov05_func_0213453c
-ov05_func_0213453c: @ 0x0213453c
+	thumb_func_start DWCi_Match_BuildFilter
+DWCi_Match_BuildFilter: @ 0x0213453c
 	push {r4, r5, lr}
 	sub sp, #0x24
 	movs r5, #3

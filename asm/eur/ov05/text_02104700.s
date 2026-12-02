@@ -67,8 +67,8 @@ ov05_data_02104774: @ 0x02104774
 ov05_data_02104778: @ 0x02104778
 	.word 0x021474f0
 
-	thumb_func_start ov05_func_0210477c
-ov05_func_0210477c: @ 0x0210477c
+	thumb_func_start GSIStartAvailableCheck
+GSIStartAvailableCheck: @ 0x0210477c
 	push {r3, r4, r5, lr}
 	sub sp, #0x40
 	adds r4, r0, #0
@@ -2388,8 +2388,8 @@ ov05_func_0210579c: @ 0x0210579c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_021057fc
-ov05_func_021057fc: @ 0x021057fc
+	thumb_func_start B64Encode
+B64Encode: @ 0x021057fc
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r1, #0
@@ -2520,7 +2520,7 @@ ov05_func_021058c0: @ 0x021058c0
 	movs r0, #2
 	pop {r3, pc}
 .Lov05_021058d6:
-	bl ov05_func_02106128
+	bl gpiInitialize
 	pop {r3, pc}
 ov05_data_021058dc: @ 0x021058dc
 	.word 0x021474e0
@@ -2704,7 +2704,7 @@ ov05_func_021059fc: @ 0x021059fc
 	cmp r1, #0
 	bne .Lov05_02105a1e
 	movs r1, #1
-	bl ov05_func_02108ab8
+	bl gpiDisconnect
 	adds r0, r4, #0
 	bl ov05_func_0210624c
 .Lov05_02105a1e:
@@ -2882,7 +2882,7 @@ ov05_func_02105b28: @ 0x02105b28
 	movs r0, #2
 	pop {r3, r4, r5, pc}
 .Lov05_02105b58:
-	bl ov05_func_021098f4
+	bl gpiSetInfos
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 ov05_data_02105b60: @ 0x02105b60
@@ -3670,8 +3670,8 @@ ov05_data_02106120: @ 0x02106120
 ov05_data_02106124: @ 0x02106124
 	.word ov05_data_02142610
 
-	thumb_func_start ov05_func_02106128
-ov05_func_02106128: @ 0x02106128
+	thumb_func_start gpiInitialize
+gpiInitialize: @ 0x02106128
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #0
@@ -3785,7 +3785,7 @@ ov05_func_02106208: @ 0x02106208
 	adds r5, r0, #0
 	movs r1, #1
 	ldr r4, [r5]
-	bl ov05_func_02108ab8
+	bl gpiDisconnect
 	movs r0, #0x46
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -3975,8 +3975,8 @@ ov05_data_02106388: @ 0x02106388
 ov05_data_0210638c: @ 0x0210638c
 	.word 0x0000041c
 
-	thumb_func_start ov05_func_02106390
-ov05_func_02106390: @ 0x02106390
+	thumb_func_start gpiProcessConnectionManager
+gpiProcessConnectionManager: @ 0x02106390
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -3988,7 +3988,7 @@ ov05_func_02106390: @ 0x02106390
 	lsls r1, r1, #2
 	adds r0, r5, #0
 	adds r1, r4, r1
-	bl ov05_func_021094f4
+	bl gpiSendLocalInfo
 	movs r0, #1
 	str r0, [sp]
 	ldr r0, ov05_data_021065a4 @ =0x02142654
@@ -4159,7 +4159,7 @@ ov05_func_02106390: @ 0x02106390
 	adds r0, r5, #0
 	adds r1, r6, #0
 	movs r2, #1
-	bl ov05_func_0210cc54
+	bl gpiProcessError
 	cmp r0, #0
 	beq .Lov05_02106514
 	add sp, #0x14
@@ -4177,7 +4177,7 @@ ov05_func_02106390: @ 0x02106390
 	bne .Lov05_02106538
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl ov05_func_02106788
+	bl gpiProcessRecvBuddyMessage
 	cmp r0, #0
 	beq .Lov05_0210654e
 	add sp, #0x14
@@ -4339,7 +4339,7 @@ gpiProcess: @ 0x021065d0
 	cmp r0, #0
 	bne .Lov05_0210666e
 	adds r0, r5, #0
-	bl ov05_func_02106390
+	bl gpiProcessConnectionManager
 	str r0, [sp]
 .Lov05_0210666e:
 	ldr r0, [sp]
@@ -4392,7 +4392,7 @@ gpiProcess: @ 0x021065d0
 	beq .Lov05_021066d4
 	adds r0, r5, #0
 	movs r1, #0
-	bl ov05_func_02108ab8
+	bl gpiDisconnect
 .Lov05_021066d4:
 	ldr r0, [sp]
 .Lov05_021066d6:
@@ -4414,8 +4414,8 @@ ov05_data_021066f0: @ 0x021066f0
 ov05_data_021066f4: @ 0x021066f4
 	.word 0x0000041c
 
-	thumb_func_start ov05_func_021066f8
-ov05_func_021066f8: @ 0x021066f8
+	thumb_func_start gpiAuthBuddyRequest
+gpiAuthBuddyRequest: @ 0x021066f8
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -4481,8 +4481,8 @@ ov05_data_02106780: @ 0x02106780
 ov05_data_02106784: @ 0x02106784
 	.word ov05_data_02142884
 
-	thumb_func_start ov05_func_02106788
-ov05_func_02106788: @ 0x02106788
+	thumb_func_start gpiProcessRecvBuddyMessage
+gpiProcessRecvBuddyMessage: @ 0x02106788
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1fc
@@ -5449,8 +5449,8 @@ ov05_data_02106f4c: @ 0x02106f4c
 ov05_data_02106f50: @ 0x02106f50
 	.word ov05_data_02142918
 
-	thumb_func_start ov05_func_02106f54
-ov05_func_02106f54: @ 0x02106f54
+	thumb_func_start gpiSendBuddyMessage
+gpiSendBuddyMessage: @ 0x02106f54
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1fc
@@ -5573,7 +5573,7 @@ ov05_func_02107020: @ 0x02107020
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r7, #0
-	bl ov05_func_02106f54
+	bl gpiSendBuddyMessage
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov05_02107060:
@@ -5601,7 +5601,7 @@ ov05_func_02107020: @ 0x02107020
 .Lov05_0210708c:
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl ov05_func_0210ad28
+	bl gpiPeerStartConnect
 	cmp r0, #0
 	bne .Lov05_021070aa
 .Lov05_02107098:
@@ -5644,7 +5644,7 @@ ov05_func_021070b0: @ 0x021070b0
 	pop {r3, r4, r5, pc}
 .Lov05_021070e0:
 	adds r0, r5, #0
-	bl ov05_func_021066f8
+	bl gpiAuthBuddyRequest
 	cmp r0, #0
 	bne .Lov05_02107124
 	ldr r1, [sp]
@@ -6019,8 +6019,8 @@ ov05_func_021073a8: @ 0x021073a8
 ov05_data_021073c8: @ 0x021073c8
 	.word ov05_data_02142a70
 
-	thumb_func_start ov05_func_021073cc
-ov05_func_021073cc: @ 0x021073cc
+	thumb_func_start gpiSendData
+gpiSendData: @ 0x021073cc
 	push {r3, r4, r5, r6, r7, lr}
 	str r1, [sp]
 	adds r7, r0, #0
@@ -6134,7 +6134,7 @@ gpiSendOrBufferChar: @ 0x02107468
 	ldr r1, [r4, #8]
 	adds r0, r5, #0
 	movs r3, #1
-	bl ov05_func_021073cc
+	bl gpiSendData
 	cmp r0, #0
 	bne .Lov05_021074d4
 	ldr r0, [sp, #0xc]
@@ -6213,7 +6213,7 @@ gpiSendOrBufferStringLen: @ 0x021074f0
 	ldr r0, [sp, #0xc]
 	ldr r1, [r6, #8]
 	adds r3, r5, #0
-	bl ov05_func_021073cc
+	bl gpiSendData
 	cmp r0, #0
 	bne .Lov05_02107572
 	ldr r0, [sp, #0x10]
@@ -6491,7 +6491,7 @@ gpiSendFromBuffer: @ 0x02107708
 	ldr r1, [sp, #0x10]
 	adds r2, r7, r2
 	adds r3, r5, #0
-	bl ov05_func_021073cc
+	bl gpiSendData
 	cmp r0, #0
 	bne .Lov05_021077da
 	ldr r0, [sp, #0x20]
@@ -7589,7 +7589,7 @@ ov05_func_02107e78: @ 0x02107e78
 	bl gpiFailedOpCallback
 	adds r0, r5, #0
 	movs r1, #0
-	bl ov05_func_02108ab8
+	bl gpiDisconnect
 	add sp, #0x14
 	adds r0, r4, #0
 	pop {r4, r5, r6, r7, pc}
@@ -7623,8 +7623,8 @@ ov05_data_02107ff4: @ 0x02107ff4
 ov05_data_02107ff8: @ 0x02107ff8
 	.word 0x000002c2
 
-	thumb_func_start ov05_func_02107ffc
-ov05_func_02107ffc: @ 0x02107ffc
+	thumb_func_start gpiSendLogin
+gpiSendLogin: @ 0x02107ffc
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x1fc
 	sub sp, #0x8c
@@ -7998,8 +7998,8 @@ ov05_data_0210830c: @ 0x0210830c
 ov05_data_02108310: @ 0x02108310
 	.word ov05_data_02142fe4
 
-	thumb_func_start ov05_func_02108314
-ov05_func_02108314: @ 0x02108314
+	thumb_func_start gpiSendNewuser
+gpiSendNewuser: @ 0x02108314
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0xf0
 	str r0, [sp]
@@ -8039,7 +8039,7 @@ ov05_func_02108314: @ 0x02108314
 	add r1, sp, #8
 	adds r2, r7, #0
 	movs r3, #1
-	bl ov05_func_021057fc
+	bl B64Encode
 	movs r1, #0x7d
 	lsls r1, r1, #2
 	ldr r0, [sp]
@@ -8176,7 +8176,7 @@ ov05_func_02108314: @ 0x02108314
 	add r1, sp, #0x54
 	adds r2, r7, #0
 	movs r3, #1
-	bl ov05_func_021057fc
+	bl B64Encode
 	movs r1, #0x7d
 	lsls r1, r1, #2
 	ldr r0, [sp]
@@ -8239,8 +8239,8 @@ ov05_data_02108514: @ 0x02108514
 ov05_data_02108518: @ 0x02108518
 	.word ov05_data_02142fe4
 
-	thumb_func_start ov05_func_0210851c
-ov05_func_0210851c: @ 0x0210851c
+	thumb_func_start gpiProcessConnect
+gpiProcessConnect: @ 0x0210851c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1fc
 	sub sp, #0xa8
@@ -8250,7 +8250,7 @@ ov05_func_0210851c: @ 0x0210851c
 	adds r1, r6, #0
 	movs r2, #0
 	ldr r4, [r5]
-	bl ov05_func_0210cc54
+	bl gpiProcessError
 	cmp r0, #0
 	beq .Lov05_021085c6
 	ldr r1, ov05_data_02108880 @ =0x00000418
@@ -8380,7 +8380,7 @@ ov05_func_0210851c: @ 0x0210851c
 	beq .Lov05_02108650
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl ov05_func_02108314
+	bl gpiSendNewuser
 	cmp r0, #0
 	bne .Lov05_0210870c
 	ldr r0, [sp, #0x10]
@@ -8390,7 +8390,7 @@ ov05_func_0210851c: @ 0x0210851c
 .Lov05_02108650:
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl ov05_func_02107ffc
+	bl gpiSendLogin
 	cmp r0, #0
 	bne .Lov05_0210870c
 	ldr r0, [sp, #0x10]
@@ -8470,7 +8470,7 @@ ov05_func_0210851c: @ 0x0210851c
 	str r0, [r4, r1]
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl ov05_func_02107ffc
+	bl gpiSendLogin
 	cmp r0, #0
 	beq .Lov05_0210870e
 .Lov05_0210870c:

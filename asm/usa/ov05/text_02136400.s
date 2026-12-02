@@ -730,8 +730,8 @@ ov05_data_02136998: @ 0x02136998
 ov05_data_0213699c: @ 0x0213699c
 	.word ov05_data_021430ac
 
-	thumb_func_start ov05_func_021369a0
-ov05_func_021369a0: @ 0x021369a0
+	thumb_func_start DWCi_Http_ParseUrlScheme
+DWCi_Http_ParseUrlScheme: @ 0x021369a0
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -2057,7 +2057,7 @@ ov05_func_02137360: @ 0x02137360
 .Lov05_021373e0:
 	adds r0, r5, #0
 	ldr r1, [r6]
-	bl ov05_func_021369a0
+	bl DWCi_Http_ParseUrlScheme
 	cmp r0, #0
 	bne .Lov05_021373f4
 	movs r0, #1
@@ -2181,8 +2181,8 @@ ov05_func_0213747c: @ 0x0213747c
 	mvns r0, r0
 	str r0, [sp, #0x28]
 
-	thumb_func_start ov05_func_021374d2
-ov05_func_021374d2: @ 0x021374d2
+	thumb_func_start DWCi_NetCheck_Process
+DWCi_NetCheck_Process: @ 0x021374d2
 	ldr r0, ov05_data_021377ec @ =0x02143248
 	ldr r1, [r0]
 	ldr r0, ov05_data_021377f0 @ =0x02147ab8
@@ -2354,7 +2354,7 @@ ov05_func_021374d2: @ 0x021374d2
 	ldr r0, [r0]
 	add r1, sp, #0x248
 	movs r2, #1
-	bl ov05_func_021361a0
+	bl DWCi_Auth_BuildRequest
 	cmp r0, #0
 	bne .Lov05_02137660
 .Lov05_02137650:
@@ -2723,7 +2723,7 @@ ov05_data_02137850: @ 0x02137850
 	ldr r0, [r4]
 	add r1, sp, #0x248
 	movs r2, #1
-	bl ov05_func_021361a0
+	bl DWCi_Auth_BuildRequest
 	cmp r0, #0
 	bne .Lov05_0213796c
 .Lov05_0213795c:
@@ -3306,7 +3306,7 @@ ov05_data_02137bd8: @ 0x02137bd8
 	bl ov05_func_02136ddc
 	adds r0, r7, #0
 	bl OS_Sleep
-	bl ov05_func_021374d2
+	bl DWCi_NetCheck_Process
 
 	thumb_func_start ov05_func_02137e4a
 ov05_func_02137e4a: @ 0x02137e4a
@@ -3520,8 +3520,8 @@ ov05_data_02137fcc: @ 0x02137fcc
 ov05_data_02137fd0: @ 0x02137fd0
 	.word 0x00001004
 
-	thumb_func_start ov05_func_02137fd4
-ov05_func_02137fd4: @ 0x02137fd4
+	thumb_func_start DWCi_NetCheck_Free
+DWCi_NetCheck_Free: @ 0x02137fd4
 	push {r4, lr}
 	ldr r0, ov05_data_0213804c @ =0x02147aa8
 	ldr r1, [r0]
@@ -3603,8 +3603,8 @@ ov05_data_02138068: @ 0x02138068
 ov05_data_0213806c: @ 0x0213806c
 	.word ov05_data_021433c4
 
-	thumb_func_start ov05_func_02138070
-ov05_func_02138070: @ 0x02138070
+	thumb_func_start DWCi_NetCheck_Alloc
+DWCi_NetCheck_Alloc: @ 0x02138070
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -6267,7 +6267,7 @@ ov05_func_021393c4: @ 0x021393c4
 	cmp r0, #0xe
 	bne .Lov05_02139400
 	bl ov05_func_02137f80
-	bl ov05_func_02137fd4
+	bl DWCi_NetCheck_Free
 	movs r0, #0xc
 	strb r0, [r4]
 	b .Lov05_02139410
@@ -8183,7 +8183,7 @@ ov05_func_0213a1d4: @ 0x0213a1d4
 	bl ov05_func_02137f3c
 	str r0, [r4, #0x10]
 .Lov05_0213a1fe:
-	bl ov05_func_02137fd4
+	bl DWCi_NetCheck_Free
 	cmp r6, #0xb
 	beq .Lov05_0213a218
 	movs r2, #1
@@ -8214,7 +8214,7 @@ ov05_func_0213a22c: @ 0x0213a22c
 	sub sp, #4
 	movs r0, #8
 	bl ov05_func_02138628
-	bl ov05_func_02138070
+	bl DWCi_NetCheck_Alloc
 	cmp r0, #0
 	beq .Lov05_0213a24a
 	movs r0, #3
@@ -8397,7 +8397,7 @@ ov05_func_0213a310: @ 0x0213a310
 	b .Lov05_0213a3b8
 .Lov05_0213a3a0:
 	bl ov05_func_02137f80
-	bl ov05_func_02137fd4
+	bl DWCi_NetCheck_Free
 .Lov05_0213a3a8:
 	movs r2, #2
 	ldr r0, ov05_data_0213a3c0 @ =0x00000d13

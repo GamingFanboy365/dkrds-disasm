@@ -221,7 +221,7 @@ ov05_func_021097e8: @ 0x021097e8
 	adds r1, r6, #0
 	movs r2, #1
 	adds r5, r0, #0
-	bl ov05_func_021098d4
+	bl gpiProcessError
 	cmp r0, #0
 	beq .Lov05_02109804
 	add sp, #0x10
@@ -335,8 +335,8 @@ ov05_func_021098cc: @ 0x021098cc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_021098d4
-ov05_func_021098d4: @ 0x021098d4
+	thumb_func_start gpiProcessError
+gpiProcessError: @ 0x021098d4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r5, r1, #0
@@ -1647,8 +1647,8 @@ ov05_func_0210a24c: @ 0x0210a24c
 ov05_data_0210a2a0: @ 0x0210a2a0
 	.word 0x02144290
 
-	thumb_func_start ov05_func_0210a2a4
-ov05_func_0210a2a4: @ 0x0210a2a4
+	thumb_func_start Persist_ParseAuthReply
+Persist_ParseAuthReply: @ 0x0210a2a4
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, ov05_data_0210a304 @ =0x02140bf0
 	adds r5, r0, #0
@@ -1701,8 +1701,8 @@ ov05_data_0210a30c: @ 0x0210a30c
 ov05_data_0210a310: @ 0x0210a310
 	.word 0x02144290
 
-	thumb_func_start ov05_func_0210a314
-ov05_func_0210a314: @ 0x0210a314
+	thumb_func_start Persist_ParseGetPidReply
+Persist_ParseGetPidReply: @ 0x0210a314
 	push {r3, r4, r5, lr}
 	ldr r1, ov05_data_0210a368 @ =0x02140c04
 	adds r5, r0, #0
@@ -1748,8 +1748,8 @@ ov05_data_0210a36c: @ 0x0210a36c
 ov05_data_0210a370: @ 0x0210a370
 	.word 0x02144290
 
-	thumb_func_start ov05_func_0210a374
-ov05_func_0210a374: @ 0x0210a374
+	thumb_func_start Persist_ParseGetDataReply
+Persist_ParseGetDataReply: @ 0x0210a374
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	ldr r1, ov05_data_0210a3f8 @ =0x02140c0c
@@ -1821,8 +1821,8 @@ ov05_data_0210a40c: @ 0x0210a40c
 ov05_data_0210a410: @ 0x0210a410
 	.word ov05_data_02140be8
 
-	thumb_func_start ov05_func_0210a414
-ov05_func_0210a414: @ 0x0210a414
+	thumb_func_start Persist_ParseSetDataReply
+Persist_ParseSetDataReply: @ 0x0210a414
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, ov05_data_0210a470 @ =0x02140c2c
 	adds r4, r0, #0
@@ -1869,8 +1869,8 @@ ov05_data_0210a478: @ 0x0210a478
 ov05_data_0210a47c: @ 0x0210a47c
 	.word ov05_data_02140c18
 
-	thumb_func_start ov05_func_0210a480
-ov05_func_0210a480: @ 0x0210a480
+	thumb_func_start Persist_DispatchReply
+Persist_DispatchReply: @ 0x0210a480
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r0, #0
@@ -1883,7 +1883,7 @@ ov05_func_0210a480: @ 0x0210a480
 	bne .Lov05_0210a4a0
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl ov05_func_0210a2a4
+	bl Persist_ParseAuthReply
 	pop {r3, r4, r5, pc}
 .Lov05_0210a4a0:
 	ldr r1, ov05_data_0210a504 @ =0x02140c40
@@ -1894,7 +1894,7 @@ ov05_func_0210a480: @ 0x0210a480
 	bne .Lov05_0210a4b8
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl ov05_func_0210a314
+	bl Persist_ParseGetPidReply
 	pop {r3, r4, r5, pc}
 .Lov05_0210a4b8:
 	ldr r1, ov05_data_0210a504 @ =0x02140c40
@@ -1905,7 +1905,7 @@ ov05_func_0210a480: @ 0x0210a480
 	bne .Lov05_0210a4d0
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl ov05_func_0210a314
+	bl Persist_ParseGetPidReply
 	pop {r3, r4, r5, pc}
 .Lov05_0210a4d0:
 	ldr r1, ov05_data_0210a508 @ =0x02140c4c
@@ -1916,7 +1916,7 @@ ov05_func_0210a480: @ 0x0210a480
 	bne .Lov05_0210a4e8
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl ov05_func_0210a374
+	bl Persist_ParseGetDataReply
 	pop {r3, r4, r5, pc}
 .Lov05_0210a4e8:
 	ldr r1, ov05_data_0210a50c @ =0x02140c58
@@ -1927,7 +1927,7 @@ ov05_func_0210a480: @ 0x0210a480
 	bne .Lov05_0210a4fe
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl ov05_func_0210a414
+	bl Persist_ParseSetDataReply
 .Lov05_0210a4fe:
 	pop {r3, r4, r5, pc}
 ov05_data_0210a500: @ 0x0210a500
@@ -1958,7 +1958,7 @@ ov05_func_0210a510: @ 0x0210a510
 	bl ov05_func_0210a120
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl ov05_func_0210a480
+	bl Persist_DispatchReply
 	adds r0, r7, #7
 	subs r5, r5, r0
 	adds r6, r4, #7
@@ -8487,8 +8487,8 @@ ov05_data_0210d4b8: @ 0x0210d4b8
 ov05_data_0210d4bc: @ 0x0210d4bc
 	.word 0x021441fc
 
-	thumb_func_start ov05_func_0210d4c0
-ov05_func_0210d4c0: @ 0x0210d4c0
+	thumb_func_start NatNeg_ResolveServers
+NatNeg_ResolveServers: @ 0x0210d4c0
 	push {r3, lr}
 	ldr r0, ov05_data_0210d500 @ =0x021446f4
 	ldr r1, [r0, #0xc]
@@ -8544,7 +8544,7 @@ ov05_func_0210d50c: @ 0x0210d50c
 	movs r0, #2
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov05_0210d522:
-	bl ov05_func_0210d4c0
+	bl NatNeg_ResolveServers
 	cmp r0, #0
 	bne .Lov05_0210d52e
 	movs r0, #3

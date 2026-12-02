@@ -597,8 +597,8 @@ ov05_data_0212d5a4: @ 0x0212d5a4
 ov05_data_0212d5a8: @ 0x0212d5a8
 	.word 0x0214a450
 
-	thumb_func_start ov05_func_0212d5ac
-ov05_func_0212d5ac: @ 0x0212d5ac
+	thumb_func_start DWCi_Util_MountRom
+DWCi_Util_MountRom: @ 0x0212d5ac
 	push {r4, lr}
 	sub sp, #0xe8
 	movs r0, #0xe8
@@ -5042,7 +5042,7 @@ ov05_func_0212f730: @ 0x0212f730
 	ldr r1, ov05_data_0212f764 @ =0x0214a4e0
 	strh r0, [r5, #6]
 	str r5, [r1]
-	bl ov05_func_0212f768
+	bl DWCi_Auth_GetServerUrl
 	adds r0, r6, #0
 	bl func_0206853c
 .Lov05_0212f762:
@@ -5050,8 +5050,8 @@ ov05_func_0212f730: @ 0x0212f730
 ov05_data_0212f764: @ 0x0212f764
 	.word 0x0214a4e0
 
-	thumb_func_start ov05_func_0212f768
-ov05_func_0212f768: @ 0x0212f768
+	thumb_func_start DWCi_Auth_GetServerUrl
+DWCi_Auth_GetServerUrl: @ 0x0212f768
 	push {r3, lr}
 	cmp r0, #0
 	beq .Lov05_0212f778
@@ -6209,7 +6209,7 @@ ov05_func_0212ffc4: @ 0x0212ffc4
 	ldr r0, ov05_data_02130064 @ =0x0214a4fc
 	ldr r0, [r0]
 	ldr r0, [r0, #0x68]
-	bl ov05_func_0210477c
+	bl GSIStartAvailableCheck
 	movs r0, #1
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
@@ -7635,7 +7635,7 @@ ov05_func_02130a7c: @ 0x02130a7c
 	strb r3, [r4, #0xb]
 	adds r7, r0, #0
 	ldr r4, [r5, #8]
-	bl ov05_func_02131888
+	bl DWCi_SendFriendAuthMessage
 	cmp r0, #0
 	bne .Lov05_02130b32
 	ldr r0, ov05_data_02130b38 @ =0x02145f80

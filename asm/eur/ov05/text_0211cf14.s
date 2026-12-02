@@ -4130,7 +4130,7 @@ ov05_func_0211ee5c: @ 0x0211ee5c
 	bl ov05_func_0212e75c
 	bl ov05_func_0212ec68
 	bl ov05_func_0212f420
-	bl ov05_func_0212d5ac
+	bl DWCi_Util_MountRom
 	bl ov05_func_0212ebc0
 	bl ov05_func_0212dea0
 	ldr r0, ov05_data_0211ef00 @ =0x00000700

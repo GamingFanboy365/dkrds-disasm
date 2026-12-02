@@ -397,8 +397,8 @@ ov05_func_0210d904: @ 0x0210d904
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0210d9c8
-ov05_func_0210d9c8: @ 0x0210d9c8
+	thumb_func_start QR2_ResolveMasterServer
+QR2_ResolveMasterServer: @ 0x0210d9c8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x40
 	adds r5, r0, #0
@@ -637,7 +637,7 @@ ov05_func_0210db6c: @ 0x0210db6c
 	cmp r0, #0
 	beq .Lov05_0210db86
 	adds r0, r4, #0
-	bl ov05_func_0210dbf4
+	bl QR2_ProcessChallenge
 .Lov05_0210db86:
 	adds r0, r4, #0
 	bl ov05_func_0210db94
@@ -696,8 +696,8 @@ ov05_func_0210db94: @ 0x0210db94
 ov05_data_0210dbf0: @ 0x0210dbf0
 	.word 0x02144960
 
-	thumb_func_start ov05_func_0210dbf4
-ov05_func_0210dbf4: @ 0x0210dbf4
+	thumb_func_start QR2_ProcessChallenge
+QR2_ProcessChallenge: @ 0x0210dbf4
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl current_time
@@ -737,7 +737,7 @@ ov05_func_0210dbf4: @ 0x0210dbf4
 .Lov05_0210dc3e:
 	adds r0, r5, #0
 	movs r1, #3
-	bl ov05_func_0210e8c4
+	bl QR2_BuildHeartbeat
 	adds r0, r5, #0
 	adds r0, #0xb8
 	ldr r0, [r0]
@@ -761,7 +761,7 @@ ov05_func_0210dbf4: @ 0x0210dbf4
 	bls .Lov05_0210dc78
 	adds r0, r5, #0
 	movs r1, #1
-	bl ov05_func_0210e8c4
+	bl QR2_BuildHeartbeat
 	b .Lov05_0210dc96
 .Lov05_0210dc78:
 	adds r0, r5, #0
@@ -778,7 +778,7 @@ ov05_func_0210dbf4: @ 0x0210dbf4
 .Lov05_0210dc8e:
 	adds r0, r5, #0
 	movs r1, #0
-	bl ov05_func_0210e8c4
+	bl QR2_BuildHeartbeat
 .Lov05_0210dc96:
 	adds r0, r5, #0
 	adds r0, #0xb0
@@ -828,7 +828,7 @@ ov05_func_0210dcbc: @ 0x0210dcbc
 .Lov05_0210dcea:
 	adds r0, r4, #0
 	movs r1, #1
-	bl ov05_func_0210e8c4
+	bl QR2_BuildHeartbeat
 	movs r0, #0
 	adds r4, #0xb4
 	str r0, [r4]
@@ -855,7 +855,7 @@ ov05_func_0210dd04: @ 0x0210dd04
 	beq .Lov05_0210dd20
 	adds r0, r4, #0
 	movs r1, #2
-	bl ov05_func_0210e8c4
+	bl QR2_BuildHeartbeat
 .Lov05_0210dd20:
 	movs r1, #0
 	ldr r0, [r4]
@@ -2451,8 +2451,8 @@ ov05_func_0210e870: @ 0x0210e870
 ov05_data_0210e8c0: @ 0x0210e8c0
 	.word 0x00000808
 
-	thumb_func_start ov05_func_0210e8c4
-ov05_func_0210e8c4: @ 0x0210e8c4
+	thumb_func_start QR2_BuildHeartbeat
+QR2_BuildHeartbeat: @ 0x0210e8c4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1fc
@@ -5799,8 +5799,8 @@ ov05_data_02110098: @ 0x02110098
 ov05_data_0211009c: @ 0x0211009c
 	.word 0x9ccf9319
 
-	thumb_func_start ov05_func_021100a0
-ov05_func_021100a0: @ 0x021100a0
+	thumb_func_start SB_ResolveMasterServer
+SB_ResolveMasterServer: @ 0x021100a0
 	push {r4, lr}
 	sub sp, #0x88
 	adds r4, r0, #0
@@ -6175,7 +6175,7 @@ SBServerListConnectAndQuery: @ 0x02110304
 	pop {r4, r5, r6, r7, pc}
 .Lov05_0211035c:
 	adds r0, r5, #0
-	bl ov05_func_021100a0
+	bl SB_ResolveMasterServer
 	cmp r0, #0
 	beq .Lov05_02110368
 	b .Lov05_021104aa

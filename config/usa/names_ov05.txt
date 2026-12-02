@@ -84,3 +84,47 @@
 # matched against NitroSDK reference objects (see docs/naming.md)
 0x0212c250 CTRDGi_IsTaskAvailable
 0x0210400c gpiAppendStringToBuffer # strlen + gpiAppendStringToBufferLen
+
+# from protocol/debug strings each function builds or prints
+0x021013fc GSIStartAvailableCheck  # "%s.available.gs.nintendowifi.net"
+0x0210247c B64Encode               # three base64 alphabet variants ("+/=", "-_=", "[]_")
+0x02102da8 gpiInitialize           # prints "gpiInitialize"
+0x02103010 gpiProcessConnectionManager  # dispatches \bm\ \ka\ \error\ ..., "CMD: %s", "No matching operation found for id"
+0x02103378 gpiAuthBuddyRequest     # sends \authadd\\sesskey\..\fromprofileid\..\sig\
+0x02103408 gpiProcessRecvBuddyMessage   # parses \bm\ with \f\ \date\ \msg\ and |signed| |s| |ss| |ls| |ip| |p| |l|
+0x02103bd4 gpiSendBuddyMessage     # sends \bm\\sesskey\..\t\..\msg\
+0x0210404c gpiSendData             # "There was an error sending on a socket.", "SENDXXXX(%s): Connection closed"
+0x02104c7c gpiSendLogin            # \login\\challenge\..\authtoken\..\uniquenick\..\user\ ...
+0x02104f94 gpiSendNewuser          # \newuser\\email\..\nick\..\passwordenc\ ...
+0x0210519c gpiProcessConnect       # login reply: \lc\1, \challenge\, \nur\, \userid\, \profileid\ ...
+0x02105738 gpiDisconnect           # sends \logout\\sesskey\
+0x02106174 gpiSendLocalInfo        # sends \updatepro\ / \updateui\
+0x0210626c gpiSetInfoi             # integer profile fields: zipcode, sex, icquin, cpubrandid, cpuspeed, memory ...
+0x02106574 gpiSetInfos             # string profile fields: nick, uniquenick, email, password, firstname, lastname ...
+0x02106a78 gpiSendGetInfo          # sends \getprofile\\sesskey\..\profileid\..\id\
+0x021079a8 gpiPeerStartConnect     # "Error connecting to a peer.", socket create/non-blocking/connect errors
+0x021098d4 gpiProcessError         # parses \error\ \err\ \errmsg\ \fatal\
+0x0210a2a4 Persist_ParseAuthReply  # "pauthr" reply (lid, errmsg)
+0x0210a314 Persist_ParseGetPidReply  # "getpidr" reply
+0x0210a374 Persist_ParseGetDataReply # "getpdr" reply (pid, mod, length, \data\)
+0x0210a414 Persist_ParseSetDataReply # "setpdr" reply
+0x0210a480 Persist_DispatchReply   # \pauthr\ \getpidr\ \getpdr\ \setpdr\
+0x0210d4c0 NatNeg_ResolveServers   # natneg1/natneg2.gs.nintendowifi.net
+0x0210d9c8 QR2_ResolveMasterServer # "%s.master.gs.nintendowifi.net"
+0x0210dbf4 QR2_ProcessChallenge    # "No challenge value was received from the master server."
+0x0210e8c4 QR2_BuildHeartbeat      # localip%d, localport, natneg, statechanged, gamename, publicip, publicport
+0x021100a0 SB_ResolveMasterServer  # "%s.ms%d.gs.nintendowifi.net"
+0x02128888 DWCi_MOV_WH_Finalize    # prints "DWCi_MOV_WH_Finalize, state = %d"
+0x0212896c DWCi_MOV_WH_StepDataSharing  # prints "DWCi_MOV_WH_StepDataSharing - Warning ..."
+0x0212c3e8 DWCi_Auth_GetServerUrl  # nas.test / nas.dev / nas.nintendowifi.net/ac
+0x0212e508 DWCi_SendFriendAuthMessage  # "I have authorized your request to add me to your list"
+0x02130f8c DWCi_Match_GetKeyName   # dwc_pid / dwc_mtype / dwc_mresv / dwc_mver / dwc_eval
+0x021311bc DWCi_Match_BuildFilter  # "%s = %d and %s != %u and maxplayers = %d and numplayers < %d ..."
+0x02135810 DWCi_Auth_SetLoginParams  # acctcreate / login, gsbrcd, iswfc, ingamesn
+0x02135920 DWCi_Auth_ParseResponse # httpresult, returncd, token, locator, challenge, datetime
+0x021361a0 DWCi_Auth_BuildRequest  # sdkver, userid, passwd, bssid, apinfo, gamecd ..., "Nitro WiFi SDK/%d.%d" User-Agent
+0x021369a0 DWCi_Http_ParseUrlScheme  # "http://" / "https://"
+0x021374d2 DWCi_NetCheck_Process   # HotSpotResponse / Wayport handling for the connection test
+0x02137fd4 DWCi_NetCheck_Free      # FREE DWChttp / DWCnetcheck bodies
+0x02138070 DWCi_NetCheck_Alloc     # ALLOC DWCnetcheck / DWChttp
+0x0212a22c DWCi_Util_MountRom      # "rom:/dwc/utility.bin"

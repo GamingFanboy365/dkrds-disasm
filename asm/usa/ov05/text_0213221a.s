@@ -6719,8 +6719,8 @@ ov05_data_02135808: @ 0x02135808
 ov05_data_0213580c: @ 0x0213580c
 	.word 0x00001004
 
-	thumb_func_start ov05_func_02135810
-ov05_func_02135810: @ 0x02135810
+	thumb_func_start DWCi_Auth_SetLoginParams
+DWCi_Auth_SetLoginParams: @ 0x02135810
 	push {r4, r5, r6, lr}
 	sub sp, #0x98
 	adds r5, r0, #0
@@ -6786,7 +6786,7 @@ ov05_func_02135810: @ 0x02135810
 	add r1, sp, #0
 	ldr r2, ov05_data_0213590c @ =0x02147ab0
 	ldr r2, [r2]
-	bl ov05_func_021361a0
+	bl DWCi_Auth_BuildRequest
 	cmp r0, #0
 	bne .Lov05_021358a6
 	movs r0, #8
@@ -6852,8 +6852,8 @@ ov05_data_02135918: @ 0x02135918
 ov05_data_0213591c: @ 0x0213591c
 	.word ov05_data_02142e04
 
-	thumb_func_start ov05_func_02135920
-ov05_func_02135920: @ 0x02135920
+	thumb_func_start DWCi_Auth_ParseResponse
+DWCi_Auth_ParseResponse: @ 0x02135920
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r0, #0
@@ -7111,7 +7111,7 @@ ov05_func_02135af8: @ 0x02135af8
 	add sp, #4
 	pop {r4, r5, pc}
 .Lov05_02135b26:
-	bl ov05_func_02135920
+	bl DWCi_Auth_ParseResponse
 	cmp r0, #0
 	beq .Lov05_02135b34
 	movs r0, #0xe
@@ -7538,7 +7538,7 @@ ov05_func_02135e24: @ 0x02135e24
 	adds r1, r3, r1
 	ldr r2, ov05_data_02135edc @ =0x000011cc
 	adds r2, r3, r2
-	bl ov05_func_02135810
+	bl DWCi_Auth_SetLoginParams
 	ldr r2, ov05_data_02135ec4 @ =0x02147a8c
 	ldr r3, [r2]
 	ldr r1, ov05_data_02135ee0 @ =0x00001004
@@ -7963,8 +7963,8 @@ ov05_func_02136194: @ 0x02136194
 ov05_data_0213619c: @ 0x0213619c
 	.word ov05_data_02142d90
 
-	thumb_func_start ov05_func_021361a0
-ov05_func_021361a0: @ 0x021361a0
+	thumb_func_start DWCi_Auth_BuildRequest
+DWCi_Auth_BuildRequest: @ 0x021361a0
 	push {r4, r5, r6, lr}
 	sub sp, #0x28
 	adds r5, r0, #0
