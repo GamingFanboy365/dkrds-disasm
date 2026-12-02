@@ -32,6 +32,10 @@ Needs `make extract` first (reads build/<ver>/extract/). Writes to
                              side by side; <id>_<n>.png per cell; index.csv says
                              which palette was used and whether it came from
                              the code or is a guess
+  backgrounds/<id>.png       full-screen backgrounds (menus, T.T.'s screens, the
+                             track overview maps, title/ESRB): tilemap ->
+                             metatiles -> 4bpp tiles -> palette; index.csv
+                             lists the sets used (matched, not linked in data)
   files/                     the loose game files (2264/2265 as a PNG icon)
 
 Formats are described in docs/formats.md. Nothing extracted here is
@@ -96,6 +100,76 @@ def render_sprite_cell(objs, bpp, pal):
         m = rgba[..., 3] > 0
         sub[m] = rgba[m]
     return Image.fromarray(out, "RGBA"), (-x0, -y0)
+
+
+def background_chains(kinds, use):
+    """tilemap id -> (metatile set, tile set, palette) for the 256x192-style
+    backgrounds: tilemap -> metatiles (4x4 tile entries, 32 px blocks) ->
+    4bpp tile set -> 16x16-colour palette. Nothing in the data links them,
+    so they are matched by index ranges and shared level manifests: first
+    the usual layout (metatiles = id - 1, tiles = id + 1), else the nearest
+    sets whose sizes fit. Tilemaps preceded by a 48-byte block set (the
+    big per-course maps) are left out: that format is not decoded yet."""
+    import numpy as np
+    body = {aid: b for aid, k, b in kinds}
+    kind = {aid: k for aid, k, b in kinds}
+    cnt = {aid: struct.unpack_from("<I", b, 0)[0] for aid, k, b in kinds if k == "metatiles"}
+    pal512 = sorted(aid for aid, k, b in kinds if k == "palette" and len(b) == 512)
+
+    def share(x, y):
+        return bool(set(use.get(x, [])) & set(use.get(y, []))) or not use.get(x)
+
+    def maxtile(m):
+        return int((np.frombuffer(body[m][4:4 + 32 * cnt[m]], dtype=np.uint16) & 0x3FF).max())
+
+    out = {}
+    for t in sorted(aid for aid, k, b in kinds if k == "tilemap"):
+        if kind.get(t - 1) == "blocks48":
+            continue
+        W, H = struct.unpack_from("<HH", body[t], 0)
+        top = int(np.frombuffer(body[t][4:4 + 2 * W * H], dtype=np.uint16).max())
+        found = None
+        if t - 1 in cnt and t + 1 in cnt and cnt[t - 1] > top and cnt[t + 1] > maxtile(t - 1):
+            found = (t - 1, t + 1, "layout")
+        else:
+            for _, m in sorted((abs(m - t), m) for m in cnt if cnt[m] > top and share(t, m))[:6]:
+                mt = maxtile(m)
+                ss = sorted((abs(s - t), s) for s in cnt if s != m and cnt[s] > mt and share(t, s))
+                if ss:
+                    found = (m, ss[0][1], "nearest")
+                    break
+        if found and pal512:
+            m, s_, how = found
+            p = t + 2 if (t + 2) in pal512 else min(pal512, key=lambda q: (not share(t, q), abs(q - s_)))
+            out[t] = (m, s_, p, how)
+    return out
+
+
+def render_background(tm, mt, ts, pal):
+    """Tilemap of metatile indices -> RGB image (4x4 tiles of 8 px per
+    entry; tile entries: bits 0-9 tile, 10 h-flip, 11 v-flip, 12-15 palette)."""
+    import numpy as np
+    W, H = struct.unpack_from("<HH", tm, 0)
+    idx = np.frombuffer(tm[4:4 + 2 * W * H], dtype=np.uint16).reshape(H, W)
+    nm = struct.unpack_from("<I", mt, 0)[0]
+    M = np.frombuffer(mt[4:4 + 32 * nm], dtype=np.uint16).reshape(nm, 16)
+    nt = struct.unpack_from("<I", ts, 0)[0]
+    raw = np.frombuffer(ts[4:4 + 32 * nt], dtype=np.uint8)
+    T = np.stack([raw & 15, raw >> 4], axis=-1).reshape(nt, 8, 8)
+    P = np.zeros((256, 3), dtype=np.uint8)
+    P[:len(pal)] = pal[:256]
+    img = np.zeros((H * 32, W * 32, 3), dtype=np.uint8)
+    for y in range(H):
+        for x in range(W):
+            for k, e in enumerate(M[idx[y, x] % nm]):
+                t = T[(e & 0x3FF) % nt]
+                if e & 0x400:
+                    t = t[:, ::-1]
+                if e & 0x800:
+                    t = t[::-1]
+                ty, tx = (y * 4 + k // 4) * 8, (x * 4 + k % 4) * 8
+                img[ty:ty + 8, tx:tx + 8] = P[(e >> 12) * 16 + t]
+    return Image.fromarray(img, "RGB")
 
 
 def sprite_palette_table(ver, a, kinds):
@@ -763,7 +837,7 @@ def main():
     want = lambda k: only is None or k in only  # noqa: E731
     a = A.Assets(f"build/{ver}/extract/files/game/assets.bin")
     use = manifests(ver)
-    for sub in ("raw", "textures", "models", "worlds", "text", "placements", "palettes", "tiles", "previews", "sprites"):
+    for sub in ("raw", "textures", "models", "worlds", "text", "placements", "palettes", "tiles", "previews", "sprites", "backgrounds"):
         os.makedirs(os.path.join(out, sub), exist_ok=True)
     store = TexStore(os.path.join(out, "textures"))
     entries = []
@@ -892,6 +966,19 @@ def main():
     if want("sound"):
         nw, ns = export_sound(ver, os.path.join(out, "sound"))
         counts["wav"], counts["sseq"] = nw, ns
+    if want("backgrounds"):
+        rows = []
+        for t, (m, ts, p, how) in background_chains([(e[0], e[2], e[3]) for e in entries], use).items():
+            try:
+                render_background(a.get(t)[2], a.get(m)[2], a.get(ts)[2], palette_rgb(a.get(p)[2])).save(
+                    os.path.join(out, "backgrounds", f"{t:04x}.png"))
+                rows.append((f"0x{t:04X}", f"0x{m:04X}", f"0x{ts:04X}", f"0x{p:04X}", how))
+            except Exception as e:  # pragma: no cover
+                print(f"0x{t:04X} background: {e}", file=sys.stderr)
+        with open(os.path.join(out, "backgrounds", "index.csv"), "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["tilemap", "metatiles", "tiles", "palette", "matched_by"])
+            w.writerows(rows)
     if sprite_rows:
         with open(os.path.join(out, "sprites", "index.csv"), "w", newline="") as f:
             w = csv.writer(f)

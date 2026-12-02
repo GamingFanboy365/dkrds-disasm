@@ -147,7 +147,7 @@ Type `0x00` is a family of 2D formats:
 | palette | 364 | 32..512 bytes of BGR555 colours; many start with `0x7C1F` (magenta, the transparent key). Bit 15 is clear except in a few 256-colour palettes, where it is set in some entries (the hardware ignores it) |
 | sprite cells, 4bpp | 406 | starts `00 00 01 00`; see "Sprite cell sets" below |
 | sprite cells, 8bpp | 187 | starts `00 00 01 01`; the same format with 256-colour pixels (earlier taken for "sprite animations") |
-| metatile set | 124 | `u32 count`, then `count` x 32 bytes = 4x4 BG tile entries each (palette in bits 12-15, tile number below) |
+| metatile set / 4bpp tile set | 124 | `u32 count`, then `count` x 32 bytes. Two formats share this shape: **metatile sets** (4x4 BG tile entries each: tile in bits 0-9, h/v flip in bits 10/11, palette in bits 12-15) and **4bpp tile sets** (one 8x8 tile of 4-bit pixels each, low nibble first). See "Backgrounds" below |
 | tilemap | 86 | `u16 width, u16 height`, then `width*height` u16 entries -- **indices into a metatile set** (most are 8x6 = one 256x192 screen of 32-pixel blocks; also 48x48, 64x56, 92x99). In all 287 level uses, a metatile set loaded by the same level has enough entries |
 | track recording | 72 | always 1,276 bytes, three per course; `+0x00` track index (0-23: the 20 N64 tracks + 4 DK Island), `+0x04` 10, `+0x08` 0/1/2 (vehicle?), `+0x0C`/`+0x10` two values with the first always smaller, `+0x14` 3 (laps?), then a compact byte stream padded with zeros. Referenced in threes by the race scene definitions at `+0x1A`/`+0x1C`/`+0x1E` (Ancient Lake: `0x10C8`, `0x13BD`, `0x13BE`). Most likely built-in ghost/recorded runs (unconfirmed) |
 | cutscene set | 57 | `u16 n, u16 0x14, u16, u16, u32 1, ...`; table at `+0x10`: `n` x `(u32 model asset ID, u16, u16)` (the cast), then 52-byte entries `(u32 model asset ID, 3x4 fx32 matrix)` (placed props), then a packed data block (timeline, not decoded). All 234 references point to type-`0x18` models; used mostly by story/cutscene levels |
@@ -155,7 +155,7 @@ Type `0x00` is a family of 2D formats:
 | text table | 5 (EUR 6) | the per-language string tables `0x030A`-`0x030F`, see "Text tables" below |
 | object placements | 65 | the object layout of a level, see "Object placements" below |
 | graphics block | 47 | header `0, 1, 1, ...` with a data offset of `0x30` and the data size |
-| 48-byte blocks | 39 | `u32 count`, then `count` x 24 u16 values (small ascending indices); not identified |
+| 48-byte blocks | 39 | `u32 count`, then `count` x 24 u16 values. **One per course, hub and boss** (always the asset just before a large tilemap, e.g. 48x40, and its tile set); the large per-course maps are built from them. The 24 values look like tile numbers (bits 0-12, with bits 13-15 set on some), but they are not a spatial 4x6/6x4/... tile block: not decoded yet |
 | other | 20 | not identified yet: ten unused 3,608-byte assets `0x10C9`-`0x1117` (below), two copies of a 0x5B80-byte table (`0x0D1A` intro, `0x1196` credits), two large blobs used only by the final cutscene (`0x0F5A`, `0x0F7F`), and a handful of front-end/always-loaded blobs (`0x005E`, `0x005F`, `0x0060`, `0x11F4`, `0x084C`, `0x0F02`, `0x0FB5`, `0x08D8`) |
 
 **Unused recording-like assets `0x10C9`-`0x1117`** (ten, all in no
@@ -208,6 +208,19 @@ header:
 
 The rest is not decoded; with no live use it matters only as unused
 content.
+
+### Backgrounds
+
+Full-screen 2D backgrounds (menu frames, T.T.'s clock screens, the
+title/ESRB screen, and the **bottom-screen overview map of every track**)
+are three assets plus a palette: a tilemap (`u16 W, u16 H`, then `W*H`
+u16 metatile numbers; 8x6 = one 256x192 screen), a metatile set (each
+entry 4x4 BG tile entries = a 32x32 block) and a 4bpp tile set, with a
+512-byte palette holding the 16 sub-palettes the tile entries select.
+Nothing in the data links them; they are usually stored as metatiles,
+tilemap, tiles, palette in consecutive IDs (36 of 46 in USA), and
+`tools/extract_assets.py` matches the others by index ranges and shared
+level manifests (`backgrounds/index.csv` says which).
 
 ### Sprite cell sets
 
