@@ -180,7 +180,7 @@
 	.thumb_set Object_SetBounds, 0x0200e7c1
 	.thumb_set func_0200e848, 0x0200e849
 	.thumb_set func_0200e868, 0x0200e869
-	.thumb_set func_0200e894, 0x0200e895
+	.thumb_set PlacementList_Init, 0x0200e895
 	.thumb_set func_0200e964, 0x0200e965
 	.thumb_set func_0200e9a4, 0x0200e9a5
 	.thumb_set func_0200e9e0, 0x0200e9e1

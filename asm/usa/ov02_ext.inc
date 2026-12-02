@@ -169,7 +169,7 @@
 	.thumb_set Object_Dtor, 0x0200e771
 	.thumb_set func_0200e7a4, 0x0200e7a5
 	.thumb_set Object_SetBounds, 0x0200e7cd
-	.thumb_set func_0200e8a0, 0x0200e8a1
+	.thumb_set PlacementList_Init, 0x0200e8a1
 	.thumb_set func_0200e970, 0x0200e971
 	.thumb_set func_0200e9b0, 0x0200e9b1
 	.thumb_set Object_Spawn, 0x0200eeed

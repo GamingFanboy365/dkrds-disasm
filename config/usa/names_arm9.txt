@@ -588,3 +588,9 @@
 0x0203fe70 Progress_SetBit0C
 0x0203fe94 Progress_HasBit0C
 0x0203ed40 Game_GetBootScene      # 0x0A when booted as a Download Play child, 0x07 if the word at 0x027FFC20 is set (no such scene is defined), else 0xCC (ESRB)
+# object placement lists (assets named by scene definitions at +0x14)
+0x0205d744 Placement_GetRecordSize # (object type) -> record size, s16 table at 0x0208DAB8 (352 entries)
+0x0200e8a0 PlacementList_Init     # (list, asset): count, records, 20-byte spawn slots (ID 0x100 + index)
+0x0200ead4 PlacementList_TotalSize
+0x0200ea90 PlacementList_Next
+0x0200eaac PlacementList_NextIfType

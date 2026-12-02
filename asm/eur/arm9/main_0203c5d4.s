@@ -924,7 +924,7 @@ func_0203cc14: @ 0x0203cc14
 	adds r1, r4, #0
 	ldr r0, [r0]
 	movs r2, #0xb7
-	bl func_0200eaa0
+	bl PlacementList_NextIfType
 	adds r4, r0, #0
 	bne .L0203cc5c
 .L0203ccf2:
@@ -995,7 +995,7 @@ func_0203cc14: @ 0x0203cc14
 	adds r1, r5, #0
 	ldr r0, [r0]
 	movs r2, #0xb7
-	bl func_0200eaa0
+	bl PlacementList_NextIfType
 	adds r5, r0, #0
 	bne .L0203cd04
 .L0203cd84:

@@ -3887,7 +3887,7 @@ BalloonChallengeScene_Ctor: @ 0x020effc0
 	movs r0, #0xae
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	bl func_0200e8a0
+	bl PlacementList_Init
 	movs r0, #0xae
 	lsls r0, r0, #2
 	adds r1, r5, r0

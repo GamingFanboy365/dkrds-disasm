@@ -586,3 +586,9 @@
 0x0204032c Progress_HasBit0C
 # propagated from usa arm9 by fingerprint
 0x0203f0ac Game_GetBootScene
+# propagated from usa arm9 by fingerprint
+0x0200e894 PlacementList_Init
+0x0200ea84 PlacementList_Next
+0x0200eaa0 PlacementList_NextIfType
+0x0200eac8 PlacementList_TotalSize
+0x0205ea30 Placement_GetRecordSize

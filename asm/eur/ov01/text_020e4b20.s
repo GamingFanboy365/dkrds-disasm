@@ -188,7 +188,7 @@ HubScene_Ctor: @ 0x020e4b20
 	movs r0, #0xbe
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200e894
+	bl PlacementList_Init
 	movs r0, #0xbe
 	lsls r0, r0, #2
 	adds r1, r4, r0

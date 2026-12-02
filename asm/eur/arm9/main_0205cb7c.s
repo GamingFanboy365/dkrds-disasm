@@ -4101,8 +4101,8 @@ func_0205ea1c: @ 0x0205ea1c
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205ea30
-func_0205ea30: @ 0x0205ea30
+	thumb_func_start Placement_GetRecordSize
+Placement_GetRecordSize: @ 0x0205ea30
 	lsls r1, r0, #1
 	ldr r0, data_0205ea38 @ =0x0208f320
 	ldrsh r0, [r0, r1]

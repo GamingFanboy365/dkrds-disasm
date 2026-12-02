@@ -139,16 +139,26 @@ Type `0x00` is a family of 2D formats:
 
 | sub-format | count | how it is recognised |
 |---|---|---|
-| palette | 357 | 32..512 bytes of BGR555 colours (bit 15 clear); many start with `0x7C1F` (magenta, the transparent key) |
+| palette | 364 | 32..512 bytes of BGR555 colours; many start with `0x7C1F` (magenta, the transparent key). Bit 15 is clear except in a few 256-colour palettes, where it is set in some entries (the hardware ignores it) |
 | sprite cells | 406 | starts `00 00 01 00`; frame/OAM-like entries with small signed x/y offsets (e.g. -8, -8) |
 | sprite animations | 187 | starts `00 00 01 01`; same structure with more frames |
 | metatile set | 124 | `u32 count`, then `count` x 32 bytes = 4x4 BG tile entries each (palette in bits 12-15, tile number below) |
 | tilemap | 86 | `u16 width, u16 height`, then `width*height` u16 entries -- **indices into a metatile set** (most are 8x6 = one 256x192 screen of 32-pixel blocks; also 48x48, 64x56, 92x99). In all 287 level uses, a metatile set loaded by the same level has enough entries |
 | track recording | 72 | always 1,276 bytes, three per course; `+0x00` track index (0-23: the 20 N64 tracks + 4 DK Island), `+0x04` 10, `+0x08` 0/1/2 (vehicle?), `+0x0C`/`+0x10` two values with the first always smaller, `+0x14` 3 (laps?), then a compact byte stream padded with zeros. Referenced in threes by the race scene definitions at `+0x1A`/`+0x1C`/`+0x1E` (Ancient Lake: `0x10C8`, `0x13BD`, `0x13BE`). Most likely built-in ghost/recorded runs (unconfirmed) |
 | cutscene set | 57 | `u16 n, u16 0x14, u16, u16, u32 1, ...`; table at `+0x10`: `n` x `(u32 model asset ID, u16, u16)` (the cast), then 52-byte entries `(u32 model asset ID, 3x4 fx32 matrix)` (placed props), then a packed data block (timeline, not decoded). All 234 references point to type-`0x18` models; used mostly by story/cutscene levels |
+| 8bpp tile set | 7 | `u32 count`, then `count` x 64 bytes = 8x8 tiles at 8 bits per pixel (the pixel data behind tilemaps/metatiles; e.g. `0x0819` belongs to the unused two-screen forest background) |
+| text table | 5 (EUR 6) | the per-language string tables `0x030A`-`0x030F`, see "Text tables" below |
+| object placements | 65 | the object layout of a level, see "Object placements" below |
 | graphics block | 47 | header `0, 1, 1, ...` with a data offset of `0x30` and the data size |
 | 48-byte blocks | 39 | `u32 count`, then `count` x 24 u16 values (small ascending indices); not identified |
-| other | 104 | not identified yet |
+| other | 20 | not identified yet: ten unused 3,608-byte assets `0x10C9`-`0x1117` (below), two copies of a 0x5B80-byte table (`0x0D1A` intro, `0x1196` credits), two large blobs used only by the final cutscene (`0x0F5A`, `0x0F7F`), and a handful of front-end/always-loaded blobs (`0x005E`, `0x005F`, `0x0060`, `0x11F4`, `0x084C`, `0x0F02`, `0x0FB5`, `0x08D8`) |
+
+**Unused recording-like assets `0x10C9`-`0x1117`** (ten, all in no
+manifest): each is 3,608 bytes, `u32` value (2,271-3,469, plausibly a
+time in frames), `u32 3` (laps?), then a run-length stream of small byte
+pairs padded with zeros. The layout differs from the 1,276-byte track
+recordings used by the race scenes, so these look like an earlier
+recording format that was left in the archive.
 
 Type `0x0C` -- **texture bundle** (confirmed from code and data). Parsed
 by `TextureBundle_Register` (`0x02016900`), which registers every texture
@@ -316,6 +326,33 @@ field of the save data) and binary-searches it:
 | ... | u16[] | NUL-terminated UTF-16 strings; `0x000A` is a line break |
 
 A missing ID gives a fixed fallback string (or NULL if the caller asks).
+
+### Object placements
+
+How each level's objects are laid out. The race, boss and DK Island
+scene definitions name the asset at `+0x14` (Ancient Lake `0x0362`,
+Fossil Canyon `0x01DE`, Jungle Falls `0x01E1`, ...; bosses
+`0x02DD`-`0x02F8`; DK Island `0x0E0C`-`0x0E12`); 65 assets in USA.
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | u32 | `n`, number of records |
+| `+0x04` | records | `n` variable-size records |
+| ... | | a trailing section (not decoded yet) |
+
+Each record starts with the **object type as `s16`** -- the same type
+space as the object factory `Object_CreateByType` (351 types) -- and its
+size comes from a 352-entry `s16` table (`Placement_GetRecordSize`,
+table at `0x0208DAB8` USA; most types 20 bytes, some 24, 36, 56 ...).
+`+0x04` (`s16`): records with value 1 are skipped when the spawn list is
+built; `+0x06` (`s16`): selects which of two spawn lists the record goes
+into; the position follows as three `fx32`. The loader
+(`PlacementList_Init`) gives each live record a 20-byte spawn slot with
+an ID of `0x100 + index`. The most common types in the race tracks are
+`109`, `112`, `55`, `146` and `1`.
+
+`tools/assets.py` parses these with `parse_placements()` and text tables
+with `parse_text()`.
 
 ## `game/sound_data.sdat` -- standard
 

@@ -4262,7 +4262,7 @@ ov00_func_020f2c54: @ 0x020f2c54
 	movs r0, #0xae
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	bl func_0200e894
+	bl PlacementList_Init
 	movs r0, #0xae
 	lsls r0, r0, #2
 	adds r1, r5, r0

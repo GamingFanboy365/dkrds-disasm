@@ -1528,7 +1528,7 @@ ov04_func_020e2df8: @ 0x020e2df8
 	movs r0, #0x5e
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	bl func_0200e8a0
+	bl PlacementList_Init
 	movs r1, #0x6e
 	lsls r1, r1, #2
 	adds r0, r5, r1

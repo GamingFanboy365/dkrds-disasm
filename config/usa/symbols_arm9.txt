@@ -867,7 +867,7 @@ func_0200e814 0x0200e814 thumb
 func_0200e824 0x0200e824 thumb
 func_0200e854 0x0200e854 thumb
 func_0200e874 0x0200e874 thumb
-func_0200e8a0 0x0200e8a0 thumb
+PlacementList_Init 0x0200e8a0 thumb
 func_0200e968 0x0200e968 thumb
 func_0200e970 0x0200e970 thumb
 func_0200e9b0 0x0200e9b0 thumb
@@ -875,9 +875,9 @@ func_0200e9ec 0x0200e9ec thumb
 func_0200ea3c 0x0200ea3c thumb
 func_0200ea6c 0x0200ea6c thumb
 func_0200ea8c 0x0200ea8c thumb
-func_0200ea90 0x0200ea90 thumb
-func_0200eaac 0x0200eaac thumb
-func_0200ead4 0x0200ead4 thumb
+PlacementList_Next 0x0200ea90 thumb
+PlacementList_NextIfType 0x0200eaac thumb
+PlacementList_TotalSize 0x0200ead4 thumb
 func_0200eb04 0x0200eb04 thumb
 func_0200eb30 0x0200eb30 thumb
 func_0200eb54 0x0200eb54 thumb
@@ -4134,7 +4134,7 @@ func_0205d6fc 0x0205d6fc thumb
 func_0205d710 0x0205d710 thumb
 func_0205d71c 0x0205d71c thumb
 func_0205d730 0x0205d730 thumb
-func_0205d744 0x0205d744 thumb
+Placement_GetRecordSize 0x0205d744 thumb
 func_0205d750 0x0205d750 thumb
 func_0205d7d4 0x0205d7d4 thumb
 func_0205d870 0x0205d870 thumb

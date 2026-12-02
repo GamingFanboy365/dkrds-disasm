@@ -34,7 +34,7 @@
 	.thumb_set Object_Destroy, 0x0200e57d
 	.thumb_set func_0200e848, 0x0200e849
 	.thumb_set func_0200e868, 0x0200e869
-	.thumb_set func_0200e894, 0x0200e895
+	.thumb_set PlacementList_Init, 0x0200e895
 	.thumb_set func_0200ea30, 0x0200ea31
 	.thumb_set func_0200ea60, 0x0200ea61
 	.thumb_set func_0200ed14, 0x0200ed15

@@ -248,7 +248,7 @@ RaceScene_Ctor: @ 0x020e4b20
 	ldr r0, ov00_data_020e4f28 @ =0x000008f8
 	adds r1, r4, #0
 	adds r0, r5, r0
-	bl func_0200e894
+	bl PlacementList_Init
 	ldr r0, ov00_data_020e4f28 @ =0x000008f8
 	adds r1, r5, r0
 	ldr r0, ov00_data_020e4f2c @ =0x027e0bc8

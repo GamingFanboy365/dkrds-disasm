@@ -5889,7 +5889,7 @@ FrontEndScene_Ctor: @ 0x020ffcd8
 	movs r0, #0xa5
 	lsls r0, r0, #2
 	adds r0, r7, r0
-	bl func_0200e894
+	bl PlacementList_Init
 	movs r1, #0xfb
 	lsls r1, r1, #2
 	adds r0, r7, #0

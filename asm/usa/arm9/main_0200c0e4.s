@@ -5443,8 +5443,8 @@ func_0200e874: @ 0x0200e874
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200e8a0
-func_0200e8a0: @ 0x0200e8a0
+	thumb_func_start PlacementList_Init
+PlacementList_Init: @ 0x0200e8a0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	ldr r2, [r1]
@@ -5452,7 +5452,7 @@ func_0200e8a0: @ 0x0200e8a0
 	str r2, [r5]
 	adds3 r1, r1, 4
 	str r1, [r5, #8]
-	bl func_0200ead4
+	bl PlacementList_TotalSize
 	str r0, [r5, #0x18]
 	movs r4, #0
 	str r4, [r5, #4]
@@ -5470,7 +5470,7 @@ func_0200e8a0: @ 0x0200e8a0
 	str r0, [r5, #4]
 .L0200e8ce:
 	adds r0, r5, #0
-	bl func_0200ea90
+	bl PlacementList_Next
 	adds r1, r0, #0
 	ldr r0, [r5]
 	adds3 r4, r4, 1
@@ -5533,7 +5533,7 @@ func_0200e8a0: @ 0x0200e8a0
 .L0200e948:
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl func_0200ea90
+	bl PlacementList_Next
 	adds r6, r0, #0
 	ldr r0, [sp, #4]
 	ldr r1, [r5]
@@ -5683,7 +5683,7 @@ func_0200ea3c: @ 0x0200ea3c
 	pop {r3, r4, r5, pc}
 .L0200ea5a:
 	adds r0, r4, #0
-	bl func_0200ea90
+	bl PlacementList_Next
 	str r0, [r4, #0x14]
 	adds r1, r0, #0
 	bne .L0200ea4e
@@ -5697,7 +5697,7 @@ func_0200ea6c: @ 0x0200ea6c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x14]
-	bl func_0200ea90
+	bl PlacementList_Next
 	str r0, [r4, #0x14]
 	cmp r0, #0
 	beq .L0200ea86
@@ -5717,8 +5717,8 @@ func_0200ea8c: @ 0x0200ea8c
 	ldr r0, [r0, #8]
 	bx lr
 
-	thumb_func_start func_0200ea90
-func_0200ea90: @ 0x0200ea90
+	thumb_func_start PlacementList_Next
+PlacementList_Next: @ 0x0200ea90
 	push {r4, lr}
 	adds r4, r1, #0
 	bl func_0200eb30
@@ -5729,12 +5729,12 @@ func_0200ea90: @ 0x0200ea90
 .L0200eaa0:
 	movs r0, #0
 	ldrsh r0, [r4, r0]
-	bl func_0205d744
+	bl Placement_GetRecordSize
 	adds r0, r4, r0
 	pop {r4, pc}
 
-	thumb_func_start func_0200eaac
-func_0200eaac: @ 0x0200eaac
+	thumb_func_start PlacementList_NextIfType
+PlacementList_NextIfType: @ 0x0200eaac
 	push {r3, r4, r5, lr}
 	adds r5, r1, #0
 	adds r4, r2, #0
@@ -5746,7 +5746,7 @@ func_0200eaac: @ 0x0200eaac
 .L0200eabe:
 	movs r0, #0
 	ldrsh r0, [r5, r0]
-	bl func_0205d744
+	bl Placement_GetRecordSize
 	adds r1, r5, r0
 	ldrsh r0, [r5, r0]
 	cmp r0, r4
@@ -5756,8 +5756,8 @@ func_0200eaac: @ 0x0200eaac
 	adds r0, r1, #0
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0200ead4
-func_0200ead4: @ 0x0200ead4
+	thumb_func_start PlacementList_TotalSize
+PlacementList_TotalSize: @ 0x0200ead4
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #8]
@@ -5771,7 +5771,7 @@ func_0200ead4: @ 0x0200ead4
 .L0200eae8:
 	ldr r0, [r5, #0x14]
 	ldrsh r0, [r0, r7]
-	bl func_0205d744
+	bl Placement_GetRecordSize
 	ldr r1, [r5, #0x14]
 	adds r6, r6, r0
 	adds r0, r1, r0
@@ -5816,7 +5816,7 @@ func_0200eb30: @ 0x0200eb30
 	adds r4, r1, #0
 	movs r0, #0
 	ldrsh r0, [r4, r0]
-	bl func_0205d744
+	bl Placement_GetRecordSize
 	adds r2, r4, r0
 	ldr r1, [r5, #8]
 	ldr r0, [r5, #0x18]

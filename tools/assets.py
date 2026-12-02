@@ -254,6 +254,75 @@ def animation(b):
     return {"nodes": nodes, "frames": frames, "parents": parents, "poses": poses}
 
 
+PLACEMENT_SIZES = None  # record size per object type, from the ARM9 binary (set by Assets)
+
+
+def find_placement_sizes(arm9):
+    """Locate Placement_GetRecordSize's table (352 s16 sizes; USA 0x0208DAB8)."""
+    sig = struct.pack("<12h", 0, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20) + struct.pack("<h", 24)
+    i = arm9.find(sig)
+    if i < 0:
+        return None
+    return list(struct.unpack_from("<352h", arm9, i))
+
+
+def parse_text(body):
+    """Text table (assets 0x30A-0x30F): count, sorted IDs, offsets, UTF-16 strings."""
+    n = struct.unpack_from("<I", body, 0)[0]
+    ids = struct.unpack_from(f"<{n}I", body, 4)
+    offs = struct.unpack_from(f"<{n}I", body, 4 + 4 * n)
+    out = {}
+    for i, o in zip(ids, offs):
+        e = o
+        while body[e:e + 2] != b"\0\0":
+            e += 2
+        out[i] = body[o:e].decode("utf-16-le")
+    return out
+
+
+def parse_placements(body, sizes=None):
+    """Object placement list: u32 count, then records whose size depends on
+    the s16 object type at +0 (factory type); returns (records, tail)."""
+    sizes = sizes or PLACEMENT_SIZES
+    n = struct.unpack_from("<I", body, 0)[0]
+    p, recs = 4, []
+    for _ in range(n):
+        t = struct.unpack_from("<h", body, p)[0]
+        sz = sizes[t]
+        recs.append((t, body[p:p + sz]))
+        p += sz
+    return recs, body[p:]
+
+
+def is_text(body):
+    n = len(body)
+    if n < 8:
+        return False
+    c = struct.unpack_from("<I", body, 0)[0]
+    if not 0 < c < 4096 or n < 4 + 8 * c:
+        return False
+    ids = struct.unpack_from(f"<{c}I", body, 4)
+    offs = struct.unpack_from(f"<{c}I", body, 4 + 4 * c)
+    return list(ids) == sorted(ids) and min(offs) == 4 + 8 * c and all(o < n for o in offs)
+
+
+def is_placements(body):
+    if PLACEMENT_SIZES is None or len(body) < 8:
+        return False
+    c = struct.unpack_from("<I", body, 0)[0]
+    if not 0 < c < 5000:
+        return False
+    p = 4
+    for _ in range(c):
+        if p + 2 > len(body):
+            return False
+        t = struct.unpack_from("<h", body, p)[0]
+        if not 0 <= t < len(PLACEMENT_SIZES) or PLACEMENT_SIZES[t] <= 0:
+            return False
+        p += PLACEMENT_SIZES[t]
+    return p <= len(body)
+
+
 def classify(typ, body):
     """Best-effort sub-format guess for an unpacked asset (see docs/formats.md)."""
     n = len(body)
@@ -276,6 +345,10 @@ def classify(typ, body):
     if n in (32, 64, 96, 128, 192, 256, 384, 512):
         if all(x < 0x8000 for x in struct.unpack_from(f"<{n // 2}H", body)):
             return "palette"
+        if n == 512:  # 256 colours; bit 15 (ignored by the hardware) set in a few entries
+            return "palette"
+    if is_text(body):
+        return "text"
     if n >= 4 and body[:4] == b"\0\0\x01\0":
         return "sprite-cells"
     if n >= 4 and body[:4] == b"\0\0\x01\x01":
@@ -288,8 +361,12 @@ def classify(typ, body):
             return "metatiles"
         if cnt and n == 4 + 48 * cnt:
             return "blocks48"
+        if cnt and n == 4 + 64 * cnt:
+            return "tiles8"
     if n == 1276:
         return "track-record"
+    if is_placements(body):
+        return "placements"
     if n >= 0x30 and struct.unpack_from("<III", body, 0) == (0, 1, 1) and struct.unpack_from("<I", body, 0x1C)[0] == 0x30:
         return "gfx-block"
     return "other"
@@ -309,7 +386,11 @@ def decompress(payload, comp):
 
 class Assets:
     def __init__(self, path):
+        global PLACEMENT_SIZES
         self.d = open(path, "rb").read()
+        arm9 = os.path.join(os.path.dirname(path), "..", "..", "arm9.bin")
+        if PLACEMENT_SIZES is None and os.path.exists(arm9):
+            PLACEMENT_SIZES = find_placement_sizes(open(arm9, "rb").read())
         d = self.d
         n = struct.unpack_from("<I", d, 0)[0]
         self.ids = list(struct.unpack_from(f"<{n}H", d, 4))
