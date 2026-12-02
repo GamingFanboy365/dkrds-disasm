@@ -436,13 +436,44 @@ def write_gltf(path, tris):
     json.dump(g, open(path, "w"))
 
 
+def _pose_fit(m, mats):
+    """How well a pose holds a skinned mesh together: (mean edge length of
+    triangles whose corners belong to different nodes, bounding-box
+    diagonal). The right rig keeps those triangles short; a clip made for
+    another model with the same node count tears them apart."""
+    import numpy as np
+    M = np.array([[(r + [0])[:3] for r in mt] if mt is not None else [[1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, 0]]
+                  for mt in mats], dtype=np.float64)  # n,4,3
+    edges, pts = [], []
+    for mesh in m["meshes"]:
+        V = np.array([v[:4] for v in mesh["vertices"]], dtype=np.float64).reshape(-1, 4)
+        if not len(V):
+            continue
+        node = np.minimum(V[:, 3].astype(int), len(M) - 1)
+        P = np.einsum("vi,vij->vj", V[:, :3], M[node, :3]) + M[node, 3]
+        pts.append(P)
+        F = np.array([f[1] for f in mesh["faces"]], dtype=int).reshape(-1, 3)
+        if not len(F):
+            continue
+        cross = ~((node[F[:, 0]] == node[F[:, 1]]) & (node[F[:, 1]] == node[F[:, 2]]))
+        for x, y in ((0, 1), (1, 2), (2, 0)):
+            edges.append(np.linalg.norm(P[F[cross, x]] - P[F[cross, y]], axis=1))
+    e = np.concatenate(edges) if edges else np.zeros(0)
+    allp = np.concatenate(pts) if pts else np.zeros((1, 3))
+    return (float(e.mean()) if len(e) else 0.0, float(np.linalg.norm(allp.max(0) - allp.min(0))))
+
+
 def pair_clips(entries, use):
-    """Skinned model id -> animation clip id with the same node count,
-    preferring the clip that shares the most level manifests, then the
-    nearest asset ID."""
-    clips = {}
+    """Skinned model id -> animation clip id to pose it with (frame 0).
+
+    Candidates are the clips with the same node count. Each is scored by
+    _pose_fit(); among the clips that fit within 15% of the best (by torn
+    triangles, or by compactness when no triangle spans two nodes) the one
+    sharing the most level manifests, then the nearest asset ID, wins."""
+    clips, anims, bodies = {}, {}, {}
     for aid, typ, kind, body in entries:
         if kind == "animation":
+            bodies[aid] = body
             n = struct.unpack_from("<I", body, 0x0C)[0]
             clips.setdefault(n, []).append(aid)
     out = {}
@@ -454,11 +485,23 @@ def pair_clips(entries, use):
             continue
         mm = set(use.get(aid, []))
 
-        def score(c):
+        def pref(c):
             cm = set(use.get(c, []))
             j = len(mm & cm) / len(mm | cm) if (mm or cm) else 0
             return (-j, abs(c - aid), c)
-        out[aid] = min(clips[n], key=score)
+        try:
+            m = A.model(body)
+            fits = {}
+            for c in clips[n]:
+                if c not in anims:
+                    anims[c] = A.pose_matrices(A.animation(bodies[c]), 0)
+                fits[c] = _pose_fit(m, anims[c])
+            k = 0 if max(f[0] for f in fits.values()) > 0 else 1
+            best = min(f[k] for f in fits.values())
+            cand = [c for c, f in fits.items() if f[k] <= best * 1.15 + 1e-9]
+        except Exception:
+            cand = clips[n]
+        out[aid] = min(cand, key=pref)
     return out
 
 

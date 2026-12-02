@@ -106,6 +106,18 @@ Highlights:
   (`0x14CC`-`0x14CE`) and Taj (`0x14D0`-`0x14D2`) *are* loaded by level
   manifests -- they are loaded but never shown.
 
+- **Model `0x033C` is loaded but never used.** It is listed only by the
+  Dino Domain hub's manifest (`dino_domain.lev`), between the boss models
+  (`0x0335` Tricky ... `0x0339` robed Wizpig, each loaded by a literal ID in
+  overlay 3) and the hub prop `0x033D` (loaded by `ov01_func_020F4F98`).
+  Nothing refers to `0x033C`: there is no literal, no `u16` table entry,
+  and no 22-node animation clip in the hub's manifest to drive it. The model is a
+  small, low-poly creature (21 KB, 22-node skeleton like Tricky's)
+  coloured yellow with green stripes, red/black zig-zag fins, big eyes and
+  a nostrilled snout. None of the 22-node clips in the game (Tricky's,
+  Bluey's and others) fits its rig, so its intended pose is unknown; the
+  extracted preview is necessarily scrambled.
+
 - Code declares 341 asset dependencies (`AssetDeps_Add`, list 0); all but
   one are in some live manifest. The exception, `0x143A` (a 512-byte,
   256-colour palette next to `0x143B`, a graphic used by the track select
