@@ -982,3 +982,17 @@
 0x02004da8 BgScreen_CreateLayers  # one layer object per used BG: plain, code-drawn (flag 0x80) or scrolling (big tile sets)
 0x0200563c BgLayer_WriteBgCnt     # BGxCNT of the main/sub engine from the layer's priority/char/screen base/colour mode
 0x02006330 ScrollBg_FillRow       # streams one row of map tiles (tile numbers + attribute bytes << 10) into the VRAM window
+# background layer classes (vtables 0x02093194 plain, 0x020931EC scrolling, 0x02093244 code-drawn)
+0x02004f5c BgLayer_Ctor
+0x02004f50 BgLayer_CtorBase       # same vtable; the scrolling / code-drawn classes install theirs after it
+0x02004f68 BgLayer_Dtor           # vfunc 0x34 (free VRAM) first
+0x02004f80 BgLayer_DeletingDtor
+0x02004fb4 BgLayer_Setup          # vfunc 0x40 (layer desc, BG number, engine): copies the BG table layer, map size, flags
+0x0200546c BgLayer_AllocVram      # vfunc 0x2C: screen block from VRAM pool 2 (main) / 3 (sub)
+0x02005530 BgLayer_FreeVram       # vfunc 0x34
+0x020054c0 BgLayer_UploadTiles    # vfunc 0x30: tile set -> character VRAM (bytes per tile 0x20 / 0x40)
+0x020050fc BgLayer_Update         # vfunc 0x44
+0x020051e4 BgLayer_WriteScroll    # vfunc 0x4C: BGxHOFS / BGxVOFS of the main or sub engine
+0x02006028 ScrollBg_Setup         # vfunc 0x40: BgLayer_Setup + attribute-byte table after the 32-byte tile numbers
+0x02006040 ScrollBg_UploadTiles   # vfunc 0x30: reserves a 0x339-tile window instead of the whole set
+0x020064bc ScrollBg_FillColumn    # the column counterpart of ScrollBg_FillRow

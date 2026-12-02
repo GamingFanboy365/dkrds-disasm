@@ -1000,3 +1000,17 @@
 0x0205b800 BgScreen_GetLayer
 0x0205b80c BgTable_Find
 0x0205b834 BgScreen_Load
+# propagated from usa arm9 by fingerprint
+0x02004f40 BgLayer_CtorBase
+0x02004f4c BgLayer_Ctor
+0x02004f58 BgLayer_Dtor
+0x02004f70 BgLayer_DeletingDtor
+0x02004fa4 BgLayer_Setup
+0x020050ec BgLayer_Update
+0x020051d4 BgLayer_WriteScroll
+0x0200545c BgLayer_AllocVram
+0x020054b0 BgLayer_UploadTiles
+0x02005520 BgLayer_FreeVram
+0x02006018 ScrollBg_Setup
+0x02006030 ScrollBg_UploadTiles
+0x020064ac ScrollBg_FillColumn

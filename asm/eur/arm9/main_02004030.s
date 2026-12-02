@@ -1602,7 +1602,7 @@ BgScreen_CreateLayers: @ 0x02004d98
 	bl operator_new
 	adds r7, r0, #0
 	beq .L02004dde
-	bl func_02004f40
+	bl BgLayer_CtorBase
 	ldr r0, data_02004e80 @ =0x02094ac4
 	str r0, [r7]
 .L02004dde:
@@ -1627,7 +1627,7 @@ BgScreen_CreateLayers: @ 0x02004d98
 	bl operator_new
 	adds r7, r0, #0
 	beq .L02004e0e
-	bl func_02004f40
+	bl BgLayer_CtorBase
 	ldr r0, data_02004e88 @ =0x02094a6c
 	str r0, [r7]
 .L02004e0e:
@@ -1639,7 +1639,7 @@ BgScreen_CreateLayers: @ 0x02004d98
 	bl operator_new
 	cmp r0, #0
 	beq .L02004e22
-	bl func_02004f4c
+	bl BgLayer_Ctor
 .L02004e22:
 	str r0, [r5, #4]
 .L02004e24:
@@ -1812,8 +1812,8 @@ func_02004f38: @ 0x02004f38
 	ldr r0, [r0, #4]
 	bx lr
 
-	thumb_func_start func_02004f40
-func_02004f40: @ 0x02004f40
+	thumb_func_start BgLayer_CtorBase
+BgLayer_CtorBase: @ 0x02004f40
 	ldr r1, data_02004f48 @ =0x02094a14
 	str r1, [r0]
 	bx lr
@@ -1821,8 +1821,8 @@ func_02004f40: @ 0x02004f40
 data_02004f48: @ 0x02004f48
 	.word data_02094a14
 
-	thumb_func_start func_02004f4c
-func_02004f4c: @ 0x02004f4c
+	thumb_func_start BgLayer_Ctor
+BgLayer_Ctor: @ 0x02004f4c
 	ldr r1, data_02004f54 @ =0x02094a14
 	str r1, [r0]
 	bx lr
@@ -1830,8 +1830,8 @@ func_02004f4c: @ 0x02004f4c
 data_02004f54: @ 0x02004f54
 	.word data_02094a14
 
-	thumb_func_start func_02004f58
-func_02004f58: @ 0x02004f58
+	thumb_func_start BgLayer_Dtor
+BgLayer_Dtor: @ 0x02004f58
 	push {r4, lr}
 	ldr r1, data_02004f6c @ =0x02094a14
 	adds r4, r0, #0
@@ -1845,8 +1845,8 @@ func_02004f58: @ 0x02004f58
 data_02004f6c: @ 0x02004f6c
 	.word data_02094a14
 
-	thumb_func_start func_02004f70
-func_02004f70: @ 0x02004f70
+	thumb_func_start BgLayer_DeletingDtor
+BgLayer_DeletingDtor: @ 0x02004f70
 	push {r4, lr}
 	ldr r1, data_02004f88 @ =0x02094a14
 	adds r4, r0, #0
@@ -1876,8 +1876,8 @@ func_02004f8c: @ 0x02004f8c
 data_02004fa0: @ 0x02004fa0
 	.word data_02094a14
 
-	thumb_func_start func_02004fa4
-func_02004fa4: @ 0x02004fa4
+	thumb_func_start BgLayer_Setup
+BgLayer_Setup: @ 0x02004fa4
 	push {r4, lr}
 	adds r4, r0, #0
 	str r2, [r4, #0x4c]
@@ -2055,8 +2055,8 @@ func_020050b8: @ 0x020050b8
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start func_020050ec
-func_020050ec: @ 0x020050ec
+	thumb_func_start BgLayer_Update
+BgLayer_Update: @ 0x020050ec
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_020050b8
@@ -2184,8 +2184,8 @@ func_02005118: @ 0x02005118
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start func_020051d4
-func_020051d4: @ 0x020051d4
+	thumb_func_start BgLayer_WriteScroll
+BgLayer_WriteScroll: @ 0x020051d4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x58]
@@ -2541,8 +2541,8 @@ data_02005454: @ 0x02005454
 data_02005458: @ 0x02005458
 	.word 0x0400100e
 
-	thumb_func_start func_0200545c
-func_0200545c: @ 0x0200545c
+	thumb_func_start BgLayer_AllocVram
+BgLayer_AllocVram: @ 0x0200545c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x50]
@@ -2586,8 +2586,8 @@ func_0200545c: @ 0x0200545c
 	str r0, [r4, #0x30]
 	pop {r4, pc}
 
-	thumb_func_start func_020054b0
-func_020054b0: @ 0x020054b0
+	thumb_func_start BgLayer_UploadTiles
+BgLayer_UploadTiles: @ 0x020054b0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x50]
@@ -2644,8 +2644,8 @@ func_020054b0: @ 0x020054b0
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02005520
-func_02005520: @ 0x02005520
+	thumb_func_start BgLayer_FreeVram
+BgLayer_FreeVram: @ 0x02005520
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x50]
@@ -4157,11 +4157,11 @@ func_02005fbc: @ 0x02005fbc
 	adds r0, r1, r0
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02006018
-func_02006018: @ 0x02006018
+	thumb_func_start ScrollBg_Setup
+ScrollBg_Setup: @ 0x02006018
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02004fa4
+	bl BgLayer_Setup
 	ldr r0, [r4, #0x48]
 	ldr r1, [r4, #0x1c]
 	lsls r0, r0, #5
@@ -4171,8 +4171,8 @@ func_02006018: @ 0x02006018
 	str r1, [r4, r0]
 	pop {r4, pc}
 
-	thumb_func_start func_02006030
-func_02006030: @ 0x02006030
+	thumb_func_start ScrollBg_UploadTiles
+ScrollBg_UploadTiles: @ 0x02006030
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x50]
@@ -4392,7 +4392,7 @@ func_020061ac: @ 0x020061ac
 	ldr r1, [r4, r1]
 	ldr r2, [r4, r2]
 	ldr r3, [r4, r3]
-	bl func_020064ac
+	bl ScrollBg_FillColumn
 	movs r2, #0x5d
 	lsls r2, r2, #2
 	ldr r1, [r4, r2]
@@ -4432,7 +4432,7 @@ func_020061fc: @ 0x020061fc
 	ldr r1, [r4, r1]
 	ldr r2, [r4, r2]
 	ldr r3, [r4, r3]
-	bl func_020064ac
+	bl ScrollBg_FillColumn
 	movs r2, #0x5d
 	lsls r2, r2, #2
 	adds r1, r2, #0
@@ -4781,8 +4781,8 @@ ScrollBg_FillRow: @ 0x02006320
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020064ac
-func_020064ac: @ 0x020064ac
+	thumb_func_start ScrollBg_FillColumn
+ScrollBg_FillColumn: @ 0x020064ac
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r6, r0, #0
@@ -5380,7 +5380,7 @@ func_020068e8: @ 0x020068e8
 func_020068ec: @ 0x020068ec
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	bl func_020051d4
+	bl BgLayer_WriteScroll
 	movs r1, #0x6d
 	lsls r1, r1, #2
 	ldrb r0, [r4, r1]

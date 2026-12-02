@@ -8234,22 +8234,22 @@ data_02094a04: @ 0x02094a04
 data_02094a14: @ 0x02094a14
 	.word func_02005a4c, func_02005ad0, func_02005b54, func_02005bd8
 	.word func_02005934, func_02005974, func_020059c0, func_02005a00
-	.word func_02005e54, func_02005ebc, func_020057c4, func_0200545c
-	.word func_020054b0, func_02005520, func_02004f58, func_02004f70
-	.word func_02004fa4, func_020050ec, func_02005118, func_020051d4
+	.word func_02005e54, func_02005ebc, func_020057c4, BgLayer_AllocVram
+	.word BgLayer_UploadTiles, BgLayer_FreeVram, BgLayer_Dtor, BgLayer_DeletingDtor
+	.word BgLayer_Setup, BgLayer_Update, func_02005118, BgLayer_WriteScroll
 	.word 0x00000000, 0x00000000
 data_02094a6c: @ 0x02094a6c
 	.word func_02006250, func_02006284, func_020062b8, func_020062ec
 	.word func_0200610c, func_0200615c, func_020061ac, func_020061fc
-	.word func_02006648, func_02006698, func_02006094, func_0200545c
-	.word func_02006030, func_02005520, func_020066e8, func_020066f4
-	.word func_02006018, func_020050ec, func_02005118, func_020051d4
+	.word func_02006648, func_02006698, func_02006094, BgLayer_AllocVram
+	.word ScrollBg_UploadTiles, BgLayer_FreeVram, func_020066e8, func_020066f4
+	.word ScrollBg_Setup, BgLayer_Update, func_02005118, BgLayer_WriteScroll
 	.word 0x00000000, 0x00000000
 data_02094ac4: @ 0x02094ac4
 	.word func_02005a4c, func_02005ad0, func_02005b54, func_02005bd8
 	.word func_02005934, func_02005974, func_020059c0, func_02005a00
-	.word func_02005e54, func_02005ebc, func_020057c4, func_0200545c
-	.word func_020054b0, func_02005520, func_02006708, func_02006728
+	.word func_02005e54, func_02005ebc, func_020057c4, BgLayer_AllocVram
+	.word BgLayer_UploadTiles, BgLayer_FreeVram, func_02006708, func_02006728
 	.word func_02006750, func_020068d4, func_020068e8, func_020068ec
 	.word 0x00000000, 0x00000000
 data_02094b1c: @ 0x02094b1c
