@@ -758,7 +758,7 @@ def main():
                             frames = [MV.render(t, size=200, yaw=yaw, pitch=pitch, ss=1, bounds=bnd,
                                                 background=(48, 48, 48, 255)).convert("P", palette=Image.ADAPTIVE)
                                       for t in ft]
-                            sel = [ft[int(i * (len(ft) - 1) / 7)] for i in range(8)] if len(ft) > 1 else ft
+                            sel = [ft[i] for i in sorted({int(k * (len(ft) - 1) / 7) for k in range(8)})]  # up to 8 distinct frames
                             sheet = Image.new("RGBA", (200 * len(sel), 218), (48, 48, 48, 255))
                             ImageDraw.Draw(sheet).text((4, 3), f"0x{aid:04X} clip 0x{clipcands.get(aid, [clip])[0]:04X}, "
                                                        f"{an['frames']} frames", fill=(220, 220, 220, 255))
