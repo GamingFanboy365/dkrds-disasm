@@ -3340,7 +3340,7 @@ ov05_func_02133e10: @ 0x02133e10
 	beq .Lov05_02133e28
 	adds r0, r6, #0
 	adds r2, r7, #0
-	blx ov05_func_0212c2cc
+	blx DWC_Free
 .Lov05_02133e28:
 	adds3 r4, r4, 1
 	adds r5, #0xc

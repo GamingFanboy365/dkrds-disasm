@@ -136,3 +136,18 @@
 0x02105784 Util_RandInt
 0x021073a8 gpiAppendIntToBuffer
 0x0210cf64 gpiSetError
+# propagated from usa ov05 by fingerprint
+0x02104a78 ArrayLength
+0x02105234 goastrdup
+0x02105528 gsiSocketResult
+0x021056c8 GOAGetLastError
+0x0210958c gpiAppendKeyValue
+0x0210b200 gpiGetProfile
+0x0210cc4c gpiDebug
+0x0210cf80 gpiSetErrorString
+0x0212f618 DWC_Alloc
+0x0212f64c DWC_Free
+0x0212f664 DWC_Realloc
+0x0212f6e8 gsimalloc
+0x0212f6fc gsirealloc
+0x0212f718 gsifree

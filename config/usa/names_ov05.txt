@@ -135,3 +135,17 @@
 0x021023e8 Util_RandSeed
 0x021023d4 Util_RandNext           # the generator behind Util_RandInt
 0x02102404 Util_RandInt            # (low, high)
+0x02109c00 gpiSetErrorString       # strzcpy into the connection's 256-byte error string
+0x0212c298 DWC_Alloc               # (category, size) through the allocator the game installs (0x02147158)
+0x0212c2e4 DWC_Realloc
+0x0212c2cc DWC_Free
+0x0212c368 gsimalloc               # DWC_Alloc(5, size): GameSpy's allocator hook
+0x0212c37c gsirealloc
+0x0212c398 gsifree
+0x021016f8 ArrayLength
+0x021098cc gpiDebug                # variadic, empty: debug logging compiled out
+0x02102348 GOAGetLastError         # last socket error (0x0214423C +4)
+0x021021a8 gsiSocketResult         # (result, failvalue): on error stores it for GOAGetLastError
+0x02101eb4 goastrdup               # strlen + gsimalloc + strcpy
+0x02107e80 gpiGetProfile           # TableLookup in the profile table (+0x428)
+0x0210620c gpiAppendKeyValue       # \key\value pair into the output buffer (+0x440)

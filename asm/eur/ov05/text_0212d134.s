@@ -4919,8 +4919,8 @@ ov05_func_0212f604: @ 0x0212f604
 ov05_data_0212f614: @ 0x0212f614
 	.word 0x0214a4d8
 
-	arm_func_start ov05_func_0212f618
-ov05_func_0212f618: @ 0x0212f618
+	arm_func_start DWC_Alloc
+DWC_Alloc: @ 0x0212f618
 	push {r3, lr}
 	ldr r3, ov05_data_0212f630 @ =0x0214a4d8
 	mov r2, #0x20
@@ -4940,8 +4940,8 @@ ov05_func_0212f634: @ 0x0212f634
 ov05_data_0212f648: @ 0x0212f648
 	.word 0x0214a4d8
 
-	arm_func_start ov05_func_0212f64c
-ov05_func_0212f64c: @ 0x0212f64c
+	arm_func_start DWC_Free
+DWC_Free: @ 0x0212f64c
 	push {r3, lr}
 	ldr r3, ov05_data_0212f660 @ =0x0214a4d8
 	ldr r3, [r3]
@@ -4950,8 +4950,8 @@ ov05_func_0212f64c: @ 0x0212f64c
 ov05_data_0212f660: @ 0x0212f660
 	.word 0x0214a4d8
 
-	arm_func_start ov05_func_0212f664
-ov05_func_0212f664: @ 0x0212f664
+	arm_func_start DWC_Realloc
+DWC_Realloc: @ 0x0212f664
 	push {r3, lr}
 	mov ip, #0x20
 	str ip, [sp]
@@ -4991,17 +4991,17 @@ ov05_func_0212f678: @ 0x0212f678
 ov05_data_0212f6e4: @ 0x0212f6e4
 	.word 0x0214a4d8
 
-	arm_func_start ov05_func_0212f6e8
-ov05_func_0212f6e8: @ 0x0212f6e8
+	arm_func_start gsimalloc
+gsimalloc: @ 0x0212f6e8
 	ldr ip, ov05_data_0212f6f8 @ =0x0212f618
 	mov r1, r0
 	mov r0, #5
 	bx ip
 ov05_data_0212f6f8: @ 0x0212f6f8
-	.word ov05_func_0212f618
+	.word DWC_Alloc
 
-	arm_func_start ov05_func_0212f6fc
-ov05_func_0212f6fc: @ 0x0212f6fc
+	arm_func_start gsirealloc
+gsirealloc: @ 0x0212f6fc
 	ldr ip, ov05_data_0212f714 @ =0x0212f664
 	mov r2, r1
 	mov r1, r0
@@ -5009,17 +5009,17 @@ ov05_func_0212f6fc: @ 0x0212f6fc
 	mov r0, #5
 	bx ip
 ov05_data_0212f714: @ 0x0212f714
-	.word ov05_func_0212f664
+	.word DWC_Realloc
 
-	arm_func_start ov05_func_0212f718
-ov05_func_0212f718: @ 0x0212f718
+	arm_func_start gsifree
+gsifree: @ 0x0212f718
 	ldr ip, ov05_data_0212f72c @ =0x0212f64c
 	mov r1, r0
 	mov r0, #5
 	mov r2, #0
 	bx ip
 ov05_data_0212f72c: @ 0x0212f72c
-	.word ov05_func_0212f64c
+	.word DWC_Free
 
 	thumb_func_start ov05_func_0212f730
 ov05_func_0212f730: @ 0x0212f730
@@ -5128,9 +5128,9 @@ ov05_func_0212f79c: @ 0x0212f79c
 ov05_data_0212f7f8: @ 0x0212f7f8
 	.word 0x0214a4e0
 ov05_data_0212f7fc: @ 0x0212f7fc
-	.word ov05_func_0212f618
+	.word DWC_Alloc
 ov05_data_0212f800: @ 0x0212f800
-	.word ov05_func_0212f64c
+	.word DWC_Free
 
 	thumb_func_start ov05_func_0212f804
 ov05_func_0212f804: @ 0x0212f804
@@ -8046,7 +8046,7 @@ ov05_data_02130dbc: @ 0x02130dbc
 ov05_func_02130dc0: @ 0x02130dc0
 	push {r3, lr}
 	bl ov05_func_0210ea58
-	bl ov05_func_021056c8
+	bl GOAGetLastError
 	ldr r1, ov05_data_02130de0 @ =0x0214a4fc
 	str r0, [r1, #4]
 	ldr r1, ov05_data_02130de4 @ =0xfffe8515
@@ -8257,7 +8257,7 @@ ov05_func_02130f38: @ 0x02130f38
 	ldr r1, [r1, #4]
 	adds r2, r0, #0
 	ldr r1, [r1, #0x24]
-	blx ov05_func_0212f64c
+	blx DWC_Free
 	ldr r0, ov05_data_02130f6c @ =0x0214a684
 	movs r1, #0
 	ldr r0, [r0, #4]
@@ -8611,8 +8611,8 @@ ov05_data_02131208: @ 0x02131208
 ov05_data_0213120c: @ 0x0213120c
 	.word 0x00000251
 ov05_data_02131210: @ 0x02131210
-	.word ov05_func_0212f618
+	.word DWC_Alloc
 ov05_data_02131214: @ 0x02131214
 	.word 0x00001c10
 ov05_data_02131218: @ 0x02131218
-	.word ov05_func_0212f64c
+	.word DWC_Free

@@ -31,7 +31,7 @@ ov05_func_0212de9c: @ 0x0212de9c
 	ldr r1, [r1, #4]
 	adds r2, r0, #0
 	ldr r1, [r1, #0x24]
-	blx ov05_func_0212c2cc
+	blx DWC_Free
 	ldr r0, ov05_data_0212dfe0 @ =0x02147304
 	movs r2, #0
 	ldr r1, [r0, #4]
@@ -99,7 +99,7 @@ ov05_func_0212de9c: @ 0x0212de9c
 	ldr r1, [r1, #4]
 	adds r2, r0, #0
 	ldr r1, [r1, #0x24]
-	blx ov05_func_0212c2cc
+	blx DWC_Free
 	ldr r0, ov05_data_0212dfe0 @ =0x02147304
 	movs r1, #0
 	ldr r0, [r0, #4]
@@ -159,9 +159,9 @@ ov05_data_0212dfec: @ 0x0212dfec
 ov05_data_0212dff0: @ 0x0212dff0
 	.word 0x00000251
 ov05_data_0212dff4: @ 0x0212dff4
-	.word ov05_func_0212c298
+	.word DWC_Alloc
 ov05_data_0212dff8: @ 0x0212dff8
-	.word ov05_func_0212c2cc
+	.word DWC_Free
 
 	thumb_func_start ov05_func_0212dffc
 ov05_func_0212dffc: @ 0x0212dffc
@@ -2256,14 +2256,14 @@ ov05_func_0212ef24: @ 0x0212ef24
 	cmp r1, #0
 	beq .Lov05_0212ef92
 	movs r0, #4
-	blx ov05_func_0212c2cc
+	blx DWC_Free
 .Lov05_0212ef92:
 	adds r0, r6, #0
 	bl strlen
 	adds r1, r0, #0
 	movs r0, #4
 	adds3 r1, r1, 1
-	blx ov05_func_0212c298
+	blx DWC_Alloc
 	ldr r1, ov05_data_0212efd8 @ =0x0214732c
 	str r0, [r1, r4]
 	adds r0, r1, #0
@@ -2358,14 +2358,14 @@ ov05_func_0212efec: @ 0x0212efec
 	cmp r1, #0
 	beq .Lov05_0212f05c
 	movs r0, #4
-	blx ov05_func_0212c2cc
+	blx DWC_Free
 .Lov05_0212f05c:
 	adds r0, r6, #0
 	bl strlen
 	adds r1, r0, #0
 	movs r0, #4
 	adds3 r1, r1, 1
-	blx ov05_func_0212c298
+	blx DWC_Alloc
 	ldr r1, ov05_data_0212f0a0 @ =0x0214732c
 	str r0, [r1, r4]
 	adds r0, r1, #0
@@ -2478,7 +2478,7 @@ ov05_func_0212f0f0: @ 0x0212f0f0
 	bne .Lov05_0212f152
 	movs r0, #4
 	movs r1, #0x20
-	blx ov05_func_0212c298
+	blx DWC_Alloc
 	ldr r1, ov05_data_0212f1b0 @ =0x02147318
 	cmp r0, #0
 	str r0, [r1]
@@ -2835,7 +2835,7 @@ ov05_func_0212f430: @ 0x0212f430
 	beq .Lov05_0212f452
 	movs r0, #4
 	movs r2, #0
-	blx ov05_func_0212c2cc
+	blx DWC_Free
 	ldr r0, ov05_data_0212f570 @ =0x02147318
 	movs r1, #0
 	str r1, [r0, #0xc]
@@ -2857,7 +2857,7 @@ ov05_func_0212f430: @ 0x0212f430
 	subs r5, r1, r0
 	movs r0, #4
 	adds r1, r5, #0
-	blx ov05_func_0212c298
+	blx DWC_Alloc
 	adds r1, r0, #0
 	ldr r0, ov05_data_0212f570 @ =0x02147318
 	str r1, [r0, #0xc]
@@ -5648,7 +5648,7 @@ ov05_func_02130c00: @ 0x02130c00
 	beq .Lov05_02130c1e
 	movs r0, #4
 	movs r2, #0
-	blx ov05_func_0212c2cc
+	blx DWC_Free
 	ldr r0, ov05_data_02130c44 @ =0x02147318
 	movs r1, #0
 	str r1, [r0, #0xc]
@@ -5660,7 +5660,7 @@ ov05_func_02130c00: @ 0x02130c00
 	beq .Lov05_02130c38
 	movs r0, #4
 	movs r2, #0
-	blx ov05_func_0212c2cc
+	blx DWC_Free
 	ldr r0, ov05_data_02130c44 @ =0x02147318
 	movs r1, #0
 	str r1, [r0]
@@ -6121,7 +6121,7 @@ ov05_func_02131018: @ 0x02131018
 	beq .Lov05_02131064
 	movs r0, #4
 	movs r2, #0
-	blx ov05_func_0212c2cc
+	blx DWC_Free
 	ldr r0, ov05_data_02131074 @ =0x02147318
 	movs r1, #0
 	str r1, [r0, #0xc]
