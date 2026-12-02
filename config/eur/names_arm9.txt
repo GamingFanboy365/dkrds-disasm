@@ -1020,3 +1020,15 @@
 0x0206c14c MATH_MD5Init
 0x020838d4 vsnprintf
 0x0208392c sprintf
+# propagated from usa arm9 by fingerprint
+0x02060924 SOCL_CreateSocket
+0x02060c94 SOCL_Connect
+0x02061988 SOCL_Shutdown
+0x02061c20 SOCL_Close
+0x0206223c SOC_GetHostByName
+0x020623f8 SOC_Fcntl
+0x02062630 SOC_Close
+0x02062638 SOC_Shutdown
+0x020626b0 SOC_Send
+0x02062744 SOC_Connect
+0x020627b4 SOC_Socket

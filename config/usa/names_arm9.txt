@@ -1001,3 +1001,15 @@
 0x0206aa5c MATH_MD5Init
 0x0206aa54 MATH_MD5Update
 0x0206aa4c MATH_MD5GetHash
+# NitroWiFi socket layer
+0x020610c4 SOC_Socket             # (domain, type): SOCL_CreateSocket with the TCP (type 1) or UDP parameter block
+0x0205f234 SOCL_CreateSocket
+0x02061054 SOC_Connect            # sockaddr -> host byte order, SOCL_Connect
+0x0205f5a4 SOCL_Connect
+0x02060f40 SOC_Close
+0x02060530 SOCL_Close
+0x02060f48 SOC_Shutdown
+0x02060298 SOCL_Shutdown
+0x02060d08 SOC_Fcntl              # F_GETFL (3) / F_SETFL (4), O_NONBLOCK = 4
+0x02060fc0 SOC_Send
+0x02060b4c SOC_GetHostByName

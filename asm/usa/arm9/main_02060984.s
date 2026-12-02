@@ -276,8 +276,8 @@ func_02060af0: @ 0x02060af0
 data_02060b48: @ 0x02060b48
 	.word data_0209d7c8
 
-	thumb_func_start func_02060b4c
-func_02060b4c: @ 0x02060b4c
+	thumb_func_start SOC_GetHostByName
+SOC_GetHostByName: @ 0x02060b4c
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r1, #0
@@ -518,8 +518,8 @@ func_02060ce8: @ 0x02060ce8
 data_02060d04: @ 0x02060d04
 	.word 0x020d2f74
 
-	thumb_func_start func_02060d08
-func_02060d08: @ 0x02060d08
+	thumb_func_start SOC_Fcntl
+SOC_Fcntl: @ 0x02060d08
 	cmp r0, #0
 	bne .L02060d12
 	movs r0, #0
@@ -828,19 +828,19 @@ data_02060f38: @ 0x02060f38
 data_02060f3c: @ 0x02060f3c
 	.word 0x0000ff00
 
-	thumb_func_start func_02060f40
-func_02060f40: @ 0x02060f40
+	thumb_func_start SOC_Close
+SOC_Close: @ 0x02060f40
 	ldr r3, data_02060f44 @ =0x02060531
 	bx r3
 data_02060f44: @ 0x02060f44
-	.word func_02060530
+	.word SOCL_Close
 
-	thumb_func_start func_02060f48
-func_02060f48: @ 0x02060f48
+	thumb_func_start SOC_Shutdown
+SOC_Shutdown: @ 0x02060f48
 	ldr r3, data_02060f4c @ =0x02060299
 	bx r3
 data_02060f4c: @ 0x02060f4c
-	.word func_02060298
+	.word SOCL_Shutdown
 
 	thumb_func_start func_02060f50
 func_02060f50: @ 0x02060f50
@@ -902,8 +902,8 @@ data_02060fb8: @ 0x02060fb8
 data_02060fbc: @ 0x02060fbc
 	.word 0x00ff0000
 
-	thumb_func_start func_02060fc0
-func_02060fc0: @ 0x02060fc0
+	thumb_func_start SOC_Send
+SOC_Send: @ 0x02060fc0
 	push {r4, lr}
 	sub sp, #8
 	movs r4, #0
@@ -983,8 +983,8 @@ func_0206103c: @ 0x0206103c
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_02061054
-func_02061054: @ 0x02061054
+	thumb_func_start SOC_Connect
+SOC_Connect: @ 0x02061054
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r4, [r1, #4]
@@ -1012,7 +1012,7 @@ func_02061054: @ 0x02061054
 	orrs r2, r5
 	orrs r3, r2
 	adds r2, r3, #0
-	bl func_0205f5a4
+	bl SOCL_Connect
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -1044,20 +1044,20 @@ data_020610bc: @ 0x020610bc
 data_020610c0: @ 0x020610c0
 	.word func_0205f680
 
-	thumb_func_start func_020610c4
-func_020610c4: @ 0x020610c4
+	thumb_func_start SOC_Socket
+SOC_Socket: @ 0x020610c4
 	push {lr}
 	sub sp, #4
 	cmp r1, #1
 	bne .L020610d8
 	ldr r0, data_020610e4 @ =0x0209d798
-	bl func_0205f234
+	bl SOCL_CreateSocket
 	add sp, #4
 	pop {r3}
 	bx r3
 .L020610d8:
 	ldr r0, data_020610e8 @ =0x0209d780
-	bl func_0205f234
+	bl SOCL_CreateSocket
 	add sp, #4
 	pop {r3}
 	bx r3

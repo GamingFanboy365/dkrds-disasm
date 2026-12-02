@@ -25,7 +25,7 @@ ov05_func_0213121c: @ 0x0213121c
 	add r1, sp, #0x380
 	adds r1, #3
 	bl strcpy
-	bl ov05_func_02139328
+	bl DWCi_Auth_Free
 	ldr r1, ov05_data_02131360 @ =0x0214a684
 	movs r0, #0
 	ldr r1, [r1, #4]
@@ -93,7 +93,7 @@ ov05_func_0213121c: @ 0x0213121c
 	bhs .Lov05_0213130c
 	add r0, sp, #0x48
 	bl ov05_func_02139268
-	bl ov05_func_02139328
+	bl DWCi_Auth_Free
 	ldr r1, ov05_data_02131360 @ =0x0214a684
 	movs r0, #0
 	ldr r1, [r1, #4]
@@ -111,7 +111,7 @@ ov05_func_0213121c: @ 0x0213121c
 	add sp, #0x1d4
 	pop {r3, pc}
 .Lov05_0213130c:
-	bl ov05_func_02139328
+	bl DWCi_Auth_Free
 	add r0, sp, #0
 	movs r1, #0
 	movs r2, #0x48
@@ -142,7 +142,7 @@ ov05_func_0213121c: @ 0x0213121c
 	str r0, [sp, #0x44]
 	ldr r1, [r1, #0x24]
 	add r0, sp, #0
-	bl ov05_func_02139440
+	bl DWCi_Auth_Alloc
 .Lov05_02131358:
 	add sp, #0x1fc
 	add sp, #0x1d4

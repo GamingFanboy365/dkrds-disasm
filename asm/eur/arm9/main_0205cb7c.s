@@ -7498,7 +7498,7 @@ func_020603e8: @ 0x020603e8
 	cmp r4, #0
 	blt .L02060404
 	ldr r0, data_02060410 @ =0x020a04e8
-	bl func_02060924
+	bl SOCL_CreateSocket
 	ldr r1, data_02060414 @ =0x020d5830
 	str r0, [r1]
 .L02060404:
@@ -8177,8 +8177,8 @@ func_020608c4: @ 0x020608c4
 	.byte 0xc0, 0x46
 	.word func_02060df0
 
-	thumb_func_start func_02060924
-func_02060924: @ 0x02060924
+	thumb_func_start SOCL_CreateSocket
+SOCL_CreateSocket: @ 0x02060924
 	push {r4, lr}
 	bl func_02060878
 	adds r4, r0, #0
@@ -8438,7 +8438,7 @@ func_02060a80: @ 0x02060a80
 	bx r3
 .L02060b0e:
 	ldr r0, data_02060b40 @ =0x020a04d0
-	bl func_02060924
+	bl SOCL_CreateSocket
 	adds r4, r0, #0
 	cmp r4, #0
 	blt .L02060b36

@@ -26,26 +26,26 @@
 	.thumb_set func_02060760, 0x02060761
 	.thumb_set func_02060a50, 0x02060a51
 	.thumb_set func_02060ae0, 0x02060ae1
-	.thumb_set func_02060b4c, 0x02060b4d
+	.thumb_set SOC_GetHostByName, 0x02060b4d
 	.thumb_set func_02060b9c, 0x02060b9d
 	.thumb_set func_02060bbc, 0x02060bbd
 	.thumb_set func_02060bc4, 0x02060bc5
-	.thumb_set func_02060d08, 0x02060d09
+	.thumb_set SOC_Fcntl, 0x02060d09
 	.thumb_set func_02060d48, 0x02060d49
 	.thumb_set func_02060da0, 0x02060da1
 	.thumb_set func_02060da8, 0x02060da9
 	.thumb_set func_02060e04, 0x02060e05
 	.thumb_set func_02060e3c, 0x02060e3d
 	.thumb_set func_02060eb4, 0x02060eb5
-	.thumb_set func_02060f40, 0x02060f41
-	.thumb_set func_02060f48, 0x02060f49
+	.thumb_set SOC_Close, 0x02060f41
+	.thumb_set SOC_Shutdown, 0x02060f49
 	.thumb_set func_02060f50, 0x02060f51
-	.thumb_set func_02060fc0, 0x02060fc1
+	.thumb_set SOC_Send, 0x02060fc1
 	.thumb_set func_02060fd8, 0x02060fd9
 	.thumb_set func_0206103c, 0x0206103d
-	.thumb_set func_02061054, 0x02061055
+	.thumb_set SOC_Connect, 0x02061055
 	.thumb_set func_020610a4, 0x020610a5
-	.thumb_set func_020610c4, 0x020610c5
+	.thumb_set SOC_Socket, 0x020610c5
 	.thumb_set func_020610ec, 0x020610ed
 	.thumb_set func_02061de4, 0x02061de5
 	.thumb_set func_02061e10, 0x02061e11

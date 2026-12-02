@@ -4937,14 +4937,14 @@ ov05_func_02134a84: @ 0x02134a84
 	adds r1, r0, #0
 	ldrb r1, [r1, #0x14]
 	adds r0, r4, #0
-	bl ov05_func_0210dd8c
+	bl qr2_buffer_add_int
 	pop {r4, pc}
 .Lov05_02134aca:
 	bl ov05_func_0213503c
 	adds r1, r0, #0
 	ldrb r1, [r1, #0x16]
 	adds r0, r4, #0
-	bl ov05_func_0210dd8c
+	bl qr2_buffer_add_int
 	pop {r4, pc}
 .Lov05_02134ada:
 	bl ov05_func_0213503c
@@ -4953,31 +4953,31 @@ ov05_func_02134a84: @ 0x02134a84
 	lsls r1, r1, #8
 	ldr r1, [r2, r1]
 	adds r0, r4, #0
-	bl ov05_func_0210dd8c
+	bl qr2_buffer_add_int
 	pop {r4, pc}
 .Lov05_02134aee:
 	bl ov05_func_0213503c
 	adds r1, r0, #0
 	ldrb r1, [r1, #0x15]
 	adds r0, r4, #0
-	bl ov05_func_0210dd8c
+	bl qr2_buffer_add_int
 	pop {r4, pc}
 .Lov05_02134afe:
 	bl ov05_func_0213503c
 	adds r1, r0, #0
 	ldr r1, [r1, #0x20]
 	adds r0, r4, #0
-	bl ov05_func_0210dd8c
+	bl qr2_buffer_add_int
 	pop {r4, pc}
 .Lov05_02134b0e:
 	adds r0, r4, #0
 	movs r1, #3
-	bl ov05_func_0210dd8c
+	bl qr2_buffer_add_int
 	pop {r4, pc}
 .Lov05_02134b18:
 	adds r0, r4, #0
 	movs r1, #1
-	bl ov05_func_0210dd8c
+	bl qr2_buffer_add_int
 	pop {r4, pc}
 .Lov05_02134b22:
 	subs r0, #0x64
@@ -4997,14 +4997,14 @@ ov05_func_02134a84: @ 0x02134a84
 	ldr r2, ov05_data_02134b60 @ =0x02147330
 	adds r0, r4, #0
 	ldr r1, [r2, r1]
-	bl ov05_func_0210ddac
+	bl qr2_buffer_add
 	pop {r4, pc}
 .Lov05_02134b4a:
 	ldr r2, ov05_data_02134b60 @ =0x02147330
 	adds r0, r4, #0
 	ldr r1, [r2, r1]
 	ldr r1, [r1]
-	bl ov05_func_0210dd8c
+	bl qr2_buffer_add_int
 .Lov05_02134b56:
 	pop {r4, pc}
 ov05_data_02134b58: @ 0x02134b58
@@ -6740,7 +6740,7 @@ DWCi_Auth_SetLoginParams: @ 0x02135810
 	adds r0, r5, #0
 	ldr r1, ov05_data_02135900 @ =0x02142de0
 	ldr r2, ov05_data_021358fc @ =0x02142dd4
-	bl ov05_func_02136bf8
+	bl DWCi_Http_AddPostField
 	cmp r0, #0
 	beq .Lov05_0213587e
 	movs r0, #8
@@ -6753,7 +6753,7 @@ DWCi_Auth_SetLoginParams: @ 0x02135810
 	adds r0, r5, #0
 	ldr r1, ov05_data_02135900 @ =0x02142de0
 	ldr r2, ov05_data_02135904 @ =0x02142de8
-	bl ov05_func_02136bf8
+	bl DWCi_Http_AddPostField
 	cmp r0, #0
 	beq .Lov05_02135862
 	movs r0, #8
@@ -6766,7 +6766,7 @@ DWCi_Auth_SetLoginParams: @ 0x02135810
 	adds r0, r5, #0
 	ldr r1, ov05_data_02135908 @ =0x02142df0
 	adds r2, r6, #0
-	bl ov05_func_02136bf8
+	bl DWCi_Http_AddPostField
 	cmp r0, #0
 	beq .Lov05_0213587e
 	movs r0, #8
@@ -6803,7 +6803,7 @@ DWCi_Auth_SetLoginParams: @ 0x02135810
 	adds r0, r5, #0
 	ldr r1, ov05_data_02135918 @ =0x02142dfc
 	ldr r2, ov05_data_02135914 @ =0x02142df8
-	bl ov05_func_02136bf8
+	bl DWCi_Http_AddPostField
 	cmp r0, #0
 	beq .Lov05_021358ca
 	movs r0, #8
@@ -6821,7 +6821,7 @@ DWCi_Auth_SetLoginParams: @ 0x02135810
 	ldr r1, ov05_data_0213591c @ =0x02142e04
 	adds r2, r4, #0
 	lsls r3, r3, #1
-	bl ov05_func_02136bf8
+	bl DWCi_Http_AddPostField
 	cmp r0, #0
 	beq .Lov05_021358f2
 	movs r0, #8
@@ -6913,7 +6913,7 @@ DWCi_Auth_ParseResponse: @ 0x02135920
 	ldr r2, ov05_data_02135abc @ =0x0000100c
 	adds r2, r3, r2
 	movs r3, #4
-	bl ov05_func_0213666c
+	bl DWCi_Http_GetValue
 	cmp r0, #0
 	bgt .Lov05_021359b0
 	ldr r2, ov05_data_02135aac @ =0x00004e85
@@ -6980,7 +6980,7 @@ DWCi_Auth_ParseResponse: @ 0x02135920
 	ldr r1, ov05_data_02135ad8 @ =0x02142e30
 	adds r2, r3, r2
 	ldr r3, ov05_data_02135adc @ =0x0000012d
-	bl ov05_func_0213666c
+	bl DWCi_Http_GetValue
 	ldr r0, ov05_data_02135a98 @ =0x02147a8c
 	ldr r3, [r0]
 	ldr r0, ov05_data_02135a9c @ =0x00001314
@@ -6989,7 +6989,7 @@ DWCi_Auth_ParseResponse: @ 0x02135920
 	ldr r2, ov05_data_02135ac8 @ =0x0000101f
 	adds r2, r3, r2
 	movs r3, #0x33
-	bl ov05_func_0213666c
+	bl DWCi_Http_GetValue
 	ldr r0, ov05_data_02135a98 @ =0x02147a8c
 	ldr r3, [r0]
 	ldr r0, ov05_data_02135a9c @ =0x00001314
@@ -6998,7 +6998,7 @@ DWCi_Auth_ParseResponse: @ 0x02135920
 	ldr r2, ov05_data_02135acc @ =0x0000117f
 	adds r2, r3, r2
 	movs r3, #9
-	bl ov05_func_0213666c
+	bl DWCi_Http_GetValue
 	ldr r0, ov05_data_02135a98 @ =0x02147a8c
 	ldr r3, [r0]
 	ldr r0, ov05_data_02135a9c @ =0x00001314
@@ -7007,7 +7007,7 @@ DWCi_Auth_ParseResponse: @ 0x02135920
 	ldr r2, ov05_data_02135ad0 @ =0x00001010
 	adds r2, r3, r2
 	movs r3, #0xf
-	bl ov05_func_0213666c
+	bl DWCi_Http_GetValue
 	ldr r0, ov05_data_02135a98 @ =0x02147a8c
 	ldr r3, [r0]
 	ldr r0, ov05_data_02135a9c @ =0x00001314
@@ -7099,7 +7099,7 @@ ov05_func_02135af8: @ 0x02135af8
 	ldr r0, ov05_data_02135c10 @ =0x00001314
 	ldr r0, [r1, r0]
 	movs r1, #0
-	bl ov05_func_021366e4
+	bl DWCi_Http_ParseResponse
 	cmp r0, #1
 	beq .Lov05_02135b26
 	ldr r2, ov05_data_02135c14 @ =0x00004e84
@@ -7440,7 +7440,7 @@ ov05_func_02135c3c: @ 0x02135c3c
 	ldr r1, [r4]
 	ldr r0, ov05_data_02135dfc @ =0x00001314
 	ldr r0, [r1, r0]
-	bl ov05_func_02136ddc
+	bl DWCi_Http_Free
 	ldr r0, [r4]
 	adds r0, r0, r7
 	bl OS_LockMutex
@@ -7519,7 +7519,7 @@ ov05_func_02135e24: @ 0x02135e24
 	str r2, [r1, #0x10]
 	ldr r2, ov05_data_02135ed0 @ =0x00001314
 	ldr r0, [r0, r2]
-	bl ov05_func_02137360
+	bl DWCi_Http_Init
 	cmp r0, #0
 	beq .Lov05_02135e5e
 	movs r0, #4
@@ -7699,8 +7699,8 @@ ov05_data_02135fa0: @ 0x02135fa0
 ov05_data_02135fa4: @ 0x02135fa4
 	.word 0x00001318
 
-	thumb_func_start ov05_func_02135fa8
-ov05_func_02135fa8: @ 0x02135fa8
+	thumb_func_start DWCi_Auth_Free
+DWCi_Auth_Free: @ 0x02135fa8
 	push {r4, lr}
 	ldr r0, ov05_data_02135fd4 @ =0x02147a8c
 	ldr r1, [r0]
@@ -7712,7 +7712,7 @@ ov05_func_02135fa8: @ 0x02135fa8
 	ldr r0, [r1, r0]
 	cmp r0, #0
 	beq .Lov05_02135fc2
-	bl ov05_func_02136ddc
+	bl DWCi_Http_Free
 .Lov05_02135fc2:
 	ldr r0, ov05_data_02135fe0 @ =0x02142ea0
 	ldr r1, ov05_data_02135fd4 @ =0x02147a8c
@@ -7845,8 +7845,8 @@ ov05_data_021360b8: @ 0x021360b8
 ov05_data_021360bc: @ 0x021360bc
 	.word ov05_func_02135c3c
 
-	thumb_func_start ov05_func_021360c0
-ov05_func_021360c0: @ 0x021360c0
+	thumb_func_start DWCi_Auth_Alloc
+DWCi_Auth_Alloc: @ 0x021360c0
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7983,7 +7983,7 @@ DWCi_Auth_BuildRequest: @ 0x021361a0
 	adds r0, r5, #0
 	ldr r1, ov05_data_021363bc @ =0x02142ecc
 	add r2, sp, #4
-	bl ov05_func_02136bf8
+	bl DWCi_Http_AddPostField
 	cmp r0, #0
 	beq .Lov05_021361d6
 	movs r0, #0
@@ -7996,7 +7996,7 @@ DWCi_Auth_BuildRequest: @ 0x021361a0
 	adds r0, r5, #0
 	ldr r1, ov05_data_021363c0 @ =0x02142ed4
 	adds r2, r4, #0
-	bl ov05_func_02136bf8
+	bl DWCi_Http_AddPostField
 	cmp r0, #0
 	beq .Lov05_021361f2
 	movs r0, #0
@@ -8011,7 +8011,7 @@ DWCi_Auth_BuildRequest: @ 0x021361a0
 	ldr r1, ov05_data_021363c4 @ =0x02142edc
 	adds r2, r4, #0
 	adds r2, #0xe
-	bl ov05_func_02136bf8
+	bl DWCi_Http_AddPostField
 	cmp r0, #0
 	beq .Lov05_02136212
 	movs r0, #0
@@ -8026,7 +8026,7 @@ DWCi_Auth_BuildRequest: @ 0x021361a0
 	ldr r1, ov05_data_021363c8 @ =0x02142ee4
 	adds r2, r4, #0
 	adds r2, #0x41
-	bl ov05_func_02136bf8
+	bl DWCi_Http_AddPostField
 	cmp r0, #0
 	beq .Lov05_02136232
 	movs r0, #0
@@ -8041,7 +8041,7 @@ DWCi_Auth_BuildRequest: @ 0x021361a0
 	ldr r1, ov05_data_021363cc @ =0x02142eec
 	adds r2, r4, #0
 	adds r2, #0x6f
-	bl ov05_func_02136bf8
+	bl DWCi_Http_AddPostField
 	cmp r0, #0
 	beq .Lov05_02136252
 	movs r0, #0
@@ -8056,7 +8056,7 @@ DWCi_Auth_BuildRequest: @ 0x021361a0
 	ldr r1, ov05_data_021363d0 @ =0x02142ef4
 	adds r2, r4, #0
 	adds r2, #0x15
-	bl ov05_func_02136bf8
+	bl DWCi_Http_AddPostField
 	cmp r0, #0
 	beq .Lov05_02136272
 	movs r0, #0
@@ -8071,7 +8071,7 @@ DWCi_Auth_BuildRequest: @ 0x021361a0
 	ldr r1, ov05_data_021363d4 @ =0x02142efc
 	adds r2, r4, #0
 	adds r2, #0x1a
-	bl ov05_func_02136bf8
+	bl DWCi_Http_AddPostField
 	cmp r0, #0
 	beq .Lov05_02136292
 	movs r0, #0
@@ -8086,7 +8086,7 @@ DWCi_Auth_BuildRequest: @ 0x021361a0
 	ldr r1, ov05_data_021363d8 @ =0x02142f04
 	adds r2, r4, #0
 	adds r2, #0x1d
-	bl ov05_func_02136bf8
+	bl DWCi_Http_AddPostField
 	cmp r0, #0
 	beq .Lov05_021362b2
 	movs r0, #0
@@ -8101,7 +8101,7 @@ DWCi_Auth_BuildRequest: @ 0x021361a0
 	ldr r1, ov05_data_021363dc @ =0x02142f0c
 	adds r2, r4, #0
 	adds r2, #0x1f
-	bl ov05_func_02136bf8
+	bl DWCi_Http_AddPostField
 	cmp r0, #0
 	beq .Lov05_021362d2
 	movs r0, #0
@@ -8116,7 +8116,7 @@ DWCi_Auth_BuildRequest: @ 0x021361a0
 	ldr r1, ov05_data_021363e0 @ =0x02142f14
 	adds r2, r4, #0
 	adds r2, #0x2c
-	bl ov05_func_02136bf8
+	bl DWCi_Http_AddPostField
 	cmp r0, #0
 	beq .Lov05_021362f2
 	movs r0, #0
@@ -8131,7 +8131,7 @@ DWCi_Auth_BuildRequest: @ 0x021361a0
 	ldr r1, ov05_data_021363e4 @ =0x02142f1c
 	adds r2, r4, #0
 	adds r2, #0x2f
-	bl ov05_func_02136bf8
+	bl DWCi_Http_AddPostField
 	cmp r0, #0
 	beq .Lov05_02136312
 	movs r0, #0
@@ -8146,7 +8146,7 @@ DWCi_Auth_BuildRequest: @ 0x021361a0
 	ldr r1, ov05_data_021363e8 @ =0x02142f24
 	adds r2, r4, #0
 	adds r2, #0x34
-	bl ov05_func_02136bf8
+	bl DWCi_Http_AddPostField
 	cmp r0, #0
 	beq .Lov05_02136332
 	movs r0, #0
@@ -8162,7 +8162,7 @@ DWCi_Auth_BuildRequest: @ 0x021361a0
 	adds r2, r4, #0
 	adds r2, #0x7e
 	lsls r3, r3, #1
-	bl ov05_func_02136bf8
+	bl DWCi_Http_AddPostField
 	cmp r0, #0
 	beq .Lov05_02136354
 	movs r0, #0
@@ -8179,7 +8179,7 @@ DWCi_Auth_BuildRequest: @ 0x021361a0
 	ldr r1, ov05_data_021363f0 @ =0x02142f34
 	adds r2, r4, #0
 	adds r2, #0x4e
-	bl ov05_func_02136bf8
+	bl DWCi_Http_AddPostField
 	cmp r0, #0
 	beq .Lov05_02136378
 	movs r0, #0

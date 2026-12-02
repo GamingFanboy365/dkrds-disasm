@@ -100,7 +100,7 @@ gpiProcessSearches: @ 0x0210c9d8
 	beq .Lov05_0210ca94
 	ldr r1, [r5]
 	adds r0, r7, #0
-	bl ov05_func_0210a350
+	bl gpiRemoveOperation
 .Lov05_0210ca94:
 	adds3 r6, r6, 1
 	adds3 r5, r5, 4
@@ -270,13 +270,13 @@ ov05_func_0210cb68: @ 0x0210cb68
 	add r6, sp, #8
 	adds r0, r5, #0
 	ldm r6!, {r1, r2}
-	bl ov05_func_02107998
+	bl gpiAddCallback
 	cmp r0, #0
 	bne .Lov05_0210cbf0
 .Lov05_0210cbe6:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl ov05_func_0210a350
+	bl gpiRemoveOperation
 	movs r0, #0
 .Lov05_0210cbf0:
 	add sp, #0x10
@@ -1273,10 +1273,10 @@ ov05_func_0210d370: @ 0x0210d370
 	cmp r0, r1
 	beq .Lov05_0210d38c
 	movs r1, #2
-	bl ov05_func_02105558
+	bl gsiShutdown
 	ldr r0, ov05_data_0210d3b0 @ =0x02143efc
 	ldr r0, [r0]
-	bl ov05_func_02105548
+	bl gsiCloseSocket
 .Lov05_0210d38c:
 	movs r1, #0
 	ldr r0, ov05_data_0210d3b0 @ =0x02143efc
@@ -2963,7 +2963,7 @@ gti2SocketErrorCallback: @ 0x0210dfac
 	cmp r0, #0
 	bne .Lov05_0210dff8
 	adds r0, r4, #0
-	bl ov05_func_0210fe88
+	bl gti2FreeSocket
 	movs r0, #0
 	pop {r4, pc}
 .Lov05_0210dff8:
@@ -3053,7 +3053,7 @@ gti2ConnectAttemptCallback: @ 0x0210e008
 	cmp r0, #0
 	bne .Lov05_0210e09c
 	adds r0, r5, #0
-	bl ov05_func_0210fe88
+	bl gti2FreeSocket
 	add sp, #0xc
 	movs r0, #0
 	pop {r4, r5, r6, r7, pc}
@@ -3131,7 +3131,7 @@ gti2ConnectedCallback: @ 0x0210e0b0
 	ldr r1, [r0, #0x1c]
 	cmp r1, #0
 	bne .Lov05_0210e128
-	bl ov05_func_0210fe88
+	bl gti2FreeSocket
 	movs r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov05_0210e128:
@@ -3205,7 +3205,7 @@ gti2ReceivedCallback: @ 0x0210e138
 	ldr r1, [r0, #0x1c]
 	cmp r1, #0
 	bne .Lov05_0210e1ae
-	bl ov05_func_0210fe88
+	bl gti2FreeSocket
 	movs r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov05_0210e1ae:
@@ -3268,7 +3268,7 @@ gti2ClosedCallback: @ 0x0210e1c0
 	ldr r1, [r0, #0x1c]
 	cmp r1, #0
 	bne .Lov05_0210e222
-	bl ov05_func_0210fe88
+	bl gti2FreeSocket
 	movs r0, #0
 	pop {r3, r4, r5, pc}
 .Lov05_0210e222:
@@ -3331,7 +3331,7 @@ gti2PingCallback: @ 0x0210e234
 	ldr r1, [r0, #0x1c]
 	cmp r1, #0
 	bne .Lov05_0210e296
-	bl ov05_func_0210fe88
+	bl gti2FreeSocket
 	movs r0, #0
 	pop {r3, r4, r5, pc}
 .Lov05_0210e296:
@@ -3415,7 +3415,7 @@ gti2SendFilterCallback: @ 0x0210e2a8
 	ldr r1, [r0, #0x1c]
 	cmp r1, #0
 	bne .Lov05_0210e334
-	bl ov05_func_0210fe88
+	bl gti2FreeSocket
 	add sp, #8
 	movs r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
@@ -3503,7 +3503,7 @@ gti2ReceiveFilterCallback: @ 0x0210e34c
 	ldr r1, [r0, #0x1c]
 	cmp r1, #0
 	bne .Lov05_0210e3d8
-	bl ov05_func_0210fe88
+	bl gti2FreeSocket
 	add sp, #8
 	movs r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
@@ -3605,7 +3605,7 @@ gti2DumpCallback: @ 0x0210e3f0
 	cmp r0, #0
 	bne .Lov05_0210e48e
 	adds r0, r5, #0
-	bl ov05_func_0210fe88
+	bl gti2FreeSocket
 	add sp, #0x10
 	movs r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
@@ -3683,7 +3683,7 @@ gti2UnrecognizedMessageCallback: @ 0x0210e4a0
 	cmp r0, #0
 	bne .Lov05_0210e51c
 	adds r0, r5, #0
-	bl ov05_func_0210fe88
+	bl gti2FreeSocket
 	add sp, #8
 	movs r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
@@ -4166,7 +4166,7 @@ ov05_func_0210e880: @ 0x0210e880
 	adds r4, r0, #0
 	bl ov05_func_0210ea24
 	adds r0, r4, #0
-	bl ov05_func_0210fe88
+	bl gti2FreeSocket
 	pop {r4, pc}
 
 	thumb_func_start ov05_func_0210e890
@@ -7018,7 +7018,7 @@ ov05_func_0210fd28: @ 0x0210fd28
 	adds r4, r1, #0
 	adds r5, r2, #0
 	adds r6, r3, #0
-	bl ov05_func_0210522c
+	bl SocketStartUp
 	cmp r6, #0
 	bne .Lov05_0210fd40
 	movs r6, #1
@@ -7093,7 +7093,7 @@ ov05_func_0210fd28: @ 0x0210fd28
 	movs r0, #2
 	adds r1, r0, #0
 	movs r2, #0
-	bl ov05_func_02105538
+	bl gsiSocket
 	movs r1, #0
 	mvns r1, r1
 	str r0, [r4]
@@ -7136,7 +7136,7 @@ ov05_func_0210fd28: @ 0x0210fd28
 	cmp r0, r1
 	bne .Lov05_0210fe4a
 	ldr r0, [r4]
-	bl ov05_func_02105548
+	bl gsiCloseSocket
 	ldr r0, [r4, #0xc]
 	bl TableFree
 	ldr r0, [r4, #0x10]
@@ -7178,8 +7178,8 @@ ov05_data_0210fe80: @ 0x0210fe80
 ov05_data_0210fe84: @ 0x0210fe84
 	.word ov05_func_0210fcf4
 
-	thumb_func_start ov05_func_0210fe88
-ov05_func_0210fe88: @ 0x0210fe88
+	thumb_func_start gti2FreeSocket
+gti2FreeSocket: @ 0x0210fe88
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x1c]
@@ -7190,7 +7190,7 @@ ov05_func_0210fe88: @ 0x0210fe88
 	pop {r4, pc}
 .Lov05_0210fe98:
 	ldr r0, [r4]
-	bl ov05_func_02105548
+	bl gsiCloseSocket
 	ldr r0, [r4, #0xc]
 	bl TableFree
 	ldr r0, [r4, #0x10]
@@ -7650,7 +7650,7 @@ ov05_func_0211020c: @ 0x0211020c
 	cmp r0, #0
 	beq .Lov05_0211022e
 	adds r0, r4, #0
-	bl ov05_func_0210fe88
+	bl gti2FreeSocket
 .Lov05_0211022e:
 	pop {r4, pc}
 
@@ -7815,7 +7815,7 @@ gt2StringToAddress: @ 0x021102a4
 	cmp r4, #0
 	beq .Lov05_02110378
 	adds r0, r4, #0
-	bl ov05_func_021056b0
+	bl gsiGetHostByName
 	movs r1, #0
 	mvns r1, r1
 	str r0, [sp, #8]
@@ -7932,7 +7932,7 @@ ov05_func_02110414: @ 0x02110414
 	mvns r1, r1
 	cmp r0, r1
 	beq .Lov05_02110426
-	bl ov05_func_02105548
+	bl gsiCloseSocket
 .Lov05_02110426:
 	movs r0, #0
 	mvns r0, r0
@@ -8446,7 +8446,7 @@ ov05_data_021107ec: @ 0x021107ec
 ov05_func_021107f0: @ 0x021107f0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov05_func_021056b0
+	bl gsiGetHostByName
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -8568,7 +8568,7 @@ ov05_func_0211088c: @ 0x0211088c
 	str r0, [r4, #0x3c]
 	movs r0, #2
 	adds r1, r0, #0
-	bl ov05_func_02105538
+	bl gsiSocket
 	str r0, [r4]
 	movs r2, #0
 	adds r0, r4, #0
@@ -8609,7 +8609,7 @@ ov05_func_02110910: @ 0x02110910
 	mvns r1, r1
 	cmp r0, r1
 	beq .Lov05_02110928
-	bl ov05_func_02105548
+	bl gsiCloseSocket
 .Lov05_02110928:
 	movs r0, #0
 	mvns r0, r0

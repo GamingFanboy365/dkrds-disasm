@@ -8251,7 +8251,7 @@ ov05_func_0212dbb8: @ 0x0212dbb8
 	cmp r0, #0
 	beq .Lov05_0212dbe2
 	bl ov05_func_02135fe4
-	bl ov05_func_02135fa8
+	bl DWCi_Auth_Free
 	ldr r1, ov05_data_0212dbec @ =0x02147304
 	movs r0, #0
 	ldr r1, [r1, #4]
@@ -8597,7 +8597,7 @@ ov05_func_0212dd78: @ 0x0212dd78
 	str r1, [r2, #0x2c]
 	add r0, sp, #0
 	adds r1, r4, #0
-	bl ov05_func_021360c0
+	bl DWCi_Auth_Alloc
 	add sp, #0x48
 	pop {r3, r4, r5, pc}
 ov05_data_0212de7c: @ 0x0212de7c

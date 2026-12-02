@@ -1877,7 +1877,7 @@ ov05_data_02119f68: @ 0x02119f68
 	cmp r4, #0
 	beq .Lov05_02119fda
 	adds r0, r4, #0
-	bl func_02062630
+	bl SOC_Close
 .Lov05_02119fda:
 	ldr r0, ov05_data_02119ff4 @ =0x02148d80
 	ldr r0, [r0]

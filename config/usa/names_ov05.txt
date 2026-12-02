@@ -149,3 +149,36 @@
 0x02101eb4 goastrdup               # strlen + gsimalloc + strcpy
 0x02107e80 gpiGetProfile           # TableLookup in the profile table (+0x428)
 0x0210620c gpiAppendKeyValue       # \key\value pair into the output buffer (+0x440)
+0x021021b8 gsiSocket               # SOC_Socket + error bookkeeping
+0x021021c8 gsiCloseSocket          # SOC_Close
+0x021021d8 gsiShutdown             # SOC_Shutdown
+0x02102220 gsiConnect              # SOC_Connect
+0x02101f04 SetSockBlocking         # SOC_Fcntl O_NONBLOCK
+0x02102354 time                    # nonport.c (assert names it): OS_GetTick -> seconds
+0x021015d4 FreeElement             # darray.c: element free callback
+0x02101620 SetElement              # darray.c: copy an element into its slot
+0x02101eac SocketStartUp           # empty on the DS
+0x021022ac gsiSend                 # SOC_Send + error bookkeeping
+0x02102330 gsiGetHostByName        # SOC_GetHostByName
+0x021076f0 gpiFreePeer             # shutdown/close the peer socket, free its buffers
+0x02104618 gpiAddCallback          # queues a callback (allocates the argument block)
+0x02106fd0 gpiRemoveOperation      # unlinks, then gpiDestroyOperation
+0x0210cb08 gti2FreeSocket          # closes the socket, frees its connection tables
+0x0210f1f0 SBRefStrHash            # creates the shared-string table on first use
+0x0210fe44 SBRefStr                # reference-counted shared string
+0x0210ddac qr2_buffer_add
+0x0210dd8c qr2_buffer_add_int      # sprintf + qr2_buffer_add
+0x02136ddc DWCi_Http_Free          # "FREE http->lowrecvbuf" / lowsendbuf
+0x02137360 DWCi_Http_Init          # "ALLOC http->lowrecvbuf" / lowsendbuf
+0x02136bf8 DWCi_Http_AddPostField  # "%s=" / "&%s="
+0x02136b38 DWCi_HttpBuffer_Init    # "ALLOC buf->buffer"
+0x02136b10 DWCi_HttpBuffer_Free    # "FREE buf->buffer"
+0x02136a98 DWCi_HttpBuffer_Grow    # "ALLOC newptr"
+0x021365ec DWCi_Http_FreeResult    # "FREE array_entry[i].label/value"
+0x021368c0 DWCi_Http_ParseResult   # "ALLOC result->entry[i].label/value"
+0x021366e4 DWCi_Http_ParseResponse # status line ("200"), headers, then the key=value body
+0x0213666c DWCi_Http_GetValue      # value for a label in a parsed result
+0x02137e4a DWCi_NetCheck_FreeRequest  # "FREE url" / data / wait
+0x02135fa8 DWCi_Auth_Free          # "FREE DWCauth"
+0x021360c0 DWCi_Auth_Alloc         # "ALLOC DWCauth"
+0x0213744c DWCi_NetCheck_SetStatus # stores the status under the net-check mutex
