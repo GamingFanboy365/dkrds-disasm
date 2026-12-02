@@ -5949,7 +5949,7 @@ ov02_func_020e7a98: @ 0x020e7a98
 	adds r0, r4, #0
 	movs r1, #0
 	lsls r2, r2, #8
-	bl func_02072f6c
+	bl GX_LoadBGPltt
 	ldr r0, ov02_data_020e7af0 @ =0x00000768
 	ldr r1, ov02_data_020e7af4 @ =0x027e0be4
 	adds r2, r5, r0
@@ -5963,7 +5963,7 @@ ov02_func_020e7a98: @ 0x020e7a98
 	adds r0, r4, #0
 	movs r1, #0
 	lsls r2, r2, #8
-	bl func_02072fa8
+	bl GXS_LoadBGPltt
 	ldr r0, ov02_data_020e7af8 @ =0x00000784
 	adds r1, r5, r0
 	ldr r0, ov02_data_020e7afc @ =0x027e0bcc

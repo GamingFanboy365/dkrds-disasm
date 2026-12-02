@@ -56,3 +56,6 @@
 0x020f4f18 thunk_Obj104_Draw
 0x020f50c0 Obj058_Draw
 0x020f53f0 thunk_Obj058_Draw
+# propagated from usa ov00 by fingerprint
+0x020f9068 Obj15E_GetSegments
+0x020f914c thunk_Obj15E_GetSegments

@@ -2962,7 +2962,7 @@ ov00_func_020e7850: @ 0x020e7850
 ov00_data_020e7864: @ 0x020e7864
 	.word 0xffffffb8
 ov00_data_020e7868: @ 0x020e7868
-	.word Object_GetBounds
+	.word Object_GetSegments
 
 	thumb_func_start ov00_func_020e786c
 ov00_func_020e786c: @ 0x020e786c

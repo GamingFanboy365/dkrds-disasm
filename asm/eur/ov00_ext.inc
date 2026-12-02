@@ -176,7 +176,7 @@
 	.thumb_set func_0200e6a4, 0x0200e6a5
 	.thumb_set Object_Ctor, 0x0200e6b1
 	.thumb_set Object_Dtor, 0x0200e765
-	.thumb_set Object_GetBounds, 0x0200e799
+	.thumb_set Object_GetSegments, 0x0200e799
 	.thumb_set Object_SetBounds, 0x0200e7c1
 	.thumb_set func_0200e848, 0x0200e849
 	.thumb_set func_0200e868, 0x0200e869

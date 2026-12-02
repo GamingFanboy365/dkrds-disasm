@@ -569,7 +569,7 @@ ov05_data_021220b4: @ 0x021220b4
 ov05_data_021220b8: @ 0x021220b8
 	.word ov05_data_021423ec
 ov05_data_021220bc: @ 0x021220bc
-	.word func_020718f4
+	.word GX_LoadOBJPltt
 ov05_data_021220c0: @ 0x021220c0
 	.word 0x04000010
 ov05_data_021220c4: @ 0x021220c4
@@ -1527,21 +1527,21 @@ ov05_data_0212284c: @ 0x0212284c
 ov05_data_02122850: @ 0x02122850
 	.word ov05_data_02142404
 ov05_data_02122854: @ 0x02122854
-	.word func_020718f4
+	.word GX_LoadOBJPltt
 ov05_data_02122858: @ 0x02122858
 	.word ov05_data_02142418
 ov05_data_0212285c: @ 0x0212285c
-	.word func_02071d9c
+	.word GX_LoadBG3Char
 ov05_data_02122860: @ 0x02122860
 	.word ov05_data_02142430
 ov05_data_02122864: @ 0x02122864
-	.word func_02071d24
+	.word GX_LoadBG2Char
 ov05_data_02122868: @ 0x02122868
-	.word func_0207187c
+	.word GX_LoadBGPltt
 ov05_data_0212286c: @ 0x0212286c
 	.word ov05_data_02142448
 ov05_data_02122870: @ 0x02122870
-	.word func_02071bbc
+	.word GX_LoadBG3Scr
 ov05_data_02122874: @ 0x02122874
 	.word 0x02147034
 ov05_data_02122878: @ 0x02122878
@@ -1897,15 +1897,15 @@ ov05_func_02122afc: @ 0x02122afc
 ov05_data_02122b48: @ 0x02122b48
 	.word ov05_data_0214245c
 ov05_data_02122b4c: @ 0x02122b4c
-	.word func_02071d24
+	.word GX_LoadBG2Char
 ov05_data_02122b50: @ 0x02122b50
 	.word ov05_data_02142474
 ov05_data_02122b54: @ 0x02122b54
-	.word func_0207187c
+	.word GX_LoadBGPltt
 ov05_data_02122b58: @ 0x02122b58
 	.word ov05_data_0214248c
 ov05_data_02122b5c: @ 0x02122b5c
-	.word func_02071b44
+	.word GX_LoadBG2Scr
 ov05_data_02122b60: @ 0x02122b60
 	.word 0x04001008
 ov05_data_02122b64: @ 0x02122b64
@@ -2283,7 +2283,7 @@ ov05_func_02122e08: @ 0x02122e08
 ov05_data_02122e4c: @ 0x02122e4c
 	.word ov05_data_021424a0
 ov05_data_02122e50: @ 0x02122e50
-	.word func_02071b44
+	.word GX_LoadBG2Scr
 ov05_data_02122e54: @ 0x02122e54
 	.word 0x04001008
 ov05_data_02122e58: @ 0x02122e58
@@ -2704,7 +2704,7 @@ ov05_func_02123158: @ 0x02123158
 ov05_data_0212319c: @ 0x0212319c
 	.word ov05_data_021424b4
 ov05_data_021231a0: @ 0x021231a0
-	.word func_02071b44
+	.word GX_LoadBG2Scr
 ov05_data_021231a4: @ 0x021231a4
 	.word 0x04001008
 ov05_data_021231a8: @ 0x021231a8
@@ -2924,7 +2924,7 @@ ov05_func_02123300: @ 0x02123300
 ov05_data_02123344: @ 0x02123344
 	.word ov05_data_021424c8
 ov05_data_02123348: @ 0x02123348
-	.word func_02071b44
+	.word GX_LoadBG2Scr
 ov05_data_0212334c: @ 0x0212334c
 	.word 0x04001008
 ov05_data_02123350: @ 0x02123350
@@ -3329,15 +3329,15 @@ ov05_func_02123628: @ 0x02123628
 ov05_data_0212367c: @ 0x0212367c
 	.word ov05_data_021424dc
 ov05_data_02123680: @ 0x02123680
-	.word func_02071d24
+	.word GX_LoadBG2Char
 ov05_data_02123684: @ 0x02123684
 	.word ov05_data_021424f4
 ov05_data_02123688: @ 0x02123688
-	.word func_0207187c
+	.word GX_LoadBGPltt
 ov05_data_0212368c: @ 0x0212368c
 	.word ov05_data_0214250c
 ov05_data_02123690: @ 0x02123690
-	.word func_02071b44
+	.word GX_LoadBG2Scr
 ov05_data_02123694: @ 0x02123694
 	.word 0x04001008
 ov05_data_02123698: @ 0x02123698
@@ -3794,15 +3794,15 @@ ov05_func_021239e4: @ 0x021239e4
 ov05_data_02123a38: @ 0x02123a38
 	.word ov05_data_02142520
 ov05_data_02123a3c: @ 0x02123a3c
-	.word func_02071d24
+	.word GX_LoadBG2Char
 ov05_data_02123a40: @ 0x02123a40
 	.word ov05_data_02142538
 ov05_data_02123a44: @ 0x02123a44
-	.word func_0207187c
+	.word GX_LoadBGPltt
 ov05_data_02123a48: @ 0x02123a48
 	.word ov05_data_02142550
 ov05_data_02123a4c: @ 0x02123a4c
-	.word func_02071b44
+	.word GX_LoadBG2Scr
 ov05_data_02123a50: @ 0x02123a50
 	.word 0x04001008
 ov05_data_02123a54: @ 0x02123a54
@@ -4467,7 +4467,7 @@ ov05_data_02123f64: @ 0x02123f64
 ov05_data_02123f68: @ 0x02123f68
 	.word ov05_data_02142564
 ov05_data_02123f6c: @ 0x02123f6c
-	.word func_020718f4
+	.word GX_LoadOBJPltt
 ov05_data_02123f70: @ 0x02123f70
 	.word ov05_func_0211c700
 ov05_data_02123f74: @ 0x02123f74
@@ -4977,19 +4977,19 @@ ov05_data_0212437c: @ 0x0212437c
 ov05_data_02124380: @ 0x02124380
 	.word ov05_data_0214257c
 ov05_data_02124384: @ 0x02124384
-	.word func_020718f4
+	.word GX_LoadOBJPltt
 ov05_data_02124388: @ 0x02124388
 	.word ov05_data_02142590
 ov05_data_0212438c: @ 0x0212438c
-	.word func_02071d24
+	.word GX_LoadBG2Char
 ov05_data_02124390: @ 0x02124390
 	.word ov05_data_021425a8
 ov05_data_02124394: @ 0x02124394
-	.word func_0207187c
+	.word GX_LoadBGPltt
 ov05_data_02124398: @ 0x02124398
 	.word ov05_data_021425c0
 ov05_data_0212439c: @ 0x0212439c
-	.word func_02071b44
+	.word GX_LoadBG2Scr
 ov05_data_021243a0: @ 0x021243a0
 	.word 0x02147054
 ov05_data_021243a4: @ 0x021243a4
@@ -5614,15 +5614,15 @@ ov05_data_021248a0: @ 0x021248a0
 ov05_data_021248a4: @ 0x021248a4
 	.word ov05_data_021425d4
 ov05_data_021248a8: @ 0x021248a8
-	.word func_02071d24
+	.word GX_LoadBG2Char
 ov05_data_021248ac: @ 0x021248ac
 	.word ov05_data_021425ec
 ov05_data_021248b0: @ 0x021248b0
-	.word func_0207187c
+	.word GX_LoadBGPltt
 ov05_data_021248b4: @ 0x021248b4
 	.word ov05_data_02142604
 ov05_data_021248b8: @ 0x021248b8
-	.word func_02071b44
+	.word GX_LoadBG2Scr
 ov05_data_021248bc: @ 0x021248bc
 	.word 0x02147064
 ov05_data_021248c0: @ 0x021248c0
@@ -6057,15 +6057,15 @@ ov05_func_02124bc8: @ 0x02124bc8
 ov05_data_02124c1c: @ 0x02124c1c
 	.word ov05_data_02142618
 ov05_data_02124c20: @ 0x02124c20
-	.word func_02071d24
+	.word GX_LoadBG2Char
 ov05_data_02124c24: @ 0x02124c24
 	.word ov05_data_02142630
 ov05_data_02124c28: @ 0x02124c28
-	.word func_0207187c
+	.word GX_LoadBGPltt
 ov05_data_02124c2c: @ 0x02124c2c
 	.word ov05_data_02142648
 ov05_data_02124c30: @ 0x02124c30
-	.word func_02071b44
+	.word GX_LoadBG2Scr
 ov05_data_02124c34: @ 0x02124c34
 	.word 0x04001008
 ov05_data_02124c38: @ 0x02124c38
@@ -6324,7 +6324,7 @@ ov05_func_02124e00: @ 0x02124e00
 ov05_data_02124e3c: @ 0x02124e3c
 	.word ov05_data_0214265c
 ov05_data_02124e40: @ 0x02124e40
-	.word func_02071b44
+	.word GX_LoadBG2Scr
 ov05_data_02124e44: @ 0x02124e44
 	.word 0x04001008
 ov05_data_02124e48: @ 0x02124e48
@@ -6533,7 +6533,7 @@ ov05_func_02124f9c: @ 0x02124f9c
 ov05_data_02124fd8: @ 0x02124fd8
 	.word ov05_data_02142670
 ov05_data_02124fdc: @ 0x02124fdc
-	.word func_02071b44
+	.word GX_LoadBG2Scr
 ov05_data_02124fe0: @ 0x02124fe0
 	.word 0x04001008
 ov05_data_02124fe4: @ 0x02124fe4
@@ -6739,7 +6739,7 @@ ov05_func_02125128: @ 0x02125128
 ov05_data_0212516c: @ 0x0212516c
 	.word ov05_data_02142684
 ov05_data_02125170: @ 0x02125170
-	.word func_02071b44
+	.word GX_LoadBG2Scr
 ov05_data_02125174: @ 0x02125174
 	.word 0x04001008
 ov05_data_02125178: @ 0x02125178
@@ -7066,15 +7066,15 @@ ov05_func_021253a8: @ 0x021253a8
 ov05_data_021253fc: @ 0x021253fc
 	.word ov05_data_02142698
 ov05_data_02125400: @ 0x02125400
-	.word func_02071d24
+	.word GX_LoadBG2Char
 ov05_data_02125404: @ 0x02125404
 	.word ov05_data_021426b0
 ov05_data_02125408: @ 0x02125408
-	.word func_0207187c
+	.word GX_LoadBGPltt
 ov05_data_0212540c: @ 0x0212540c
 	.word ov05_data_021426c8
 ov05_data_02125410: @ 0x02125410
-	.word func_02071b44
+	.word GX_LoadBG2Scr
 ov05_data_02125414: @ 0x02125414
 	.word 0x04001008
 ov05_data_02125418: @ 0x02125418
@@ -7599,15 +7599,15 @@ WFCUtil_ShowUsbConnector: @ 0x021257e4
 ov05_data_02125838: @ 0x02125838
 	.word ov05_data_021426dc
 ov05_data_0212583c: @ 0x0212583c
-	.word func_02071d24
+	.word GX_LoadBG2Char
 ov05_data_02125840: @ 0x02125840
 	.word ov05_data_021426f4
 ov05_data_02125844: @ 0x02125844
-	.word func_0207187c
+	.word GX_LoadBGPltt
 ov05_data_02125848: @ 0x02125848
 	.word ov05_data_0214270c
 ov05_data_0212584c: @ 0x0212584c
-	.word func_02071b44
+	.word GX_LoadBG2Scr
 ov05_data_02125850: @ 0x02125850
 	.word 0x04001008
 ov05_data_02125854: @ 0x02125854
@@ -7785,7 +7785,7 @@ ov05_func_02125988: @ 0x02125988
 	adds3 r0, r0, 4
 	movs r1, #0
 	ldr r2, ov05_data_021259c4 @ =0x00000600
-	bl func_02071b44
+	bl GX_LoadBG2Scr
 	movs r2, #0
 	ldr r0, ov05_data_021259bc @ =0x0214707c
 	ldr r1, [r0]

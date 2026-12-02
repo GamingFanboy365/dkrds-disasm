@@ -517,7 +517,7 @@ func_020752b8: @ 0x020752b8
 	bl func_020771d0
 	bl func_02073b70
 	bl func_020753a8
-	bl func_020739c4
+	bl OS_InitIrqTable
 	bl func_02073b44
 	bl func_02075658
 	bl func_020766bc
@@ -1240,7 +1240,7 @@ data_020758c0: @ 0x020758c0
 data_020758c4: @ 0x020758c4
 	.word 0x04000102
 data_020758c8: @ 0x020758c8
-	.word func_02073a8c
+	.word OSi_EnterDmaCallback
 data_020758cc: @ 0x020758cc
 	.word func_02075890
 
@@ -1327,7 +1327,7 @@ func_02075950: @ 0x02075950
 	sbcs r4, r1
 	ldr r1, data_020759ac @ =0x02075b84
 	movs r0, #1
-	bl func_02073a8c
+	bl OSi_EnterDmaCallback
 	movs r0, #0
 	movs r1, #0
 	subs r0, r5, r0

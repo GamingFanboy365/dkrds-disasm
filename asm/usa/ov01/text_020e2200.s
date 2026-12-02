@@ -3046,7 +3046,7 @@ ov01_func_020e3a64: @ 0x020e3a64
 ov01_data_020e3a78: @ 0x020e3a78
 	.word 0xffffffb8
 ov01_data_020e3a7c: @ 0x020e3a7c
-	.word Object_GetBounds
+	.word Object_GetSegments
 
 	thumb_func_start thunk_Obj0C3_Draw
 thunk_Obj0C3_Draw: @ 0x020e3a80

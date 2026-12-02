@@ -322,9 +322,9 @@ func_01ffc508: @ 0x01ffc508
 	bl MTX_Concat43
 	mov r0, r8
 	mov r1, r6
-	blx func_02070e90
+	blx G3B_LoadMtx43
 	mov r0, r8
-	blx func_02070e38
+	blx G3B_PushMtx
 	add r4, r4, #1
 	cmp r4, r7
 	add r5, r5, #0x30
@@ -351,9 +351,9 @@ func_01ffc508: @ 0x01ffc508
 	bl func_01ffb38c
 	mov r0, r8
 	mov r1, r4
-	blx func_02070e90
+	blx G3B_LoadMtx43
 	mov r0, r8
-	blx func_02070e38
+	blx G3B_PushMtx
 	add r6, r6, #0x30
 	add r5, r5, #1
 	cmp r5, r7
@@ -459,8 +459,8 @@ func_01ffc6e8: @ 0x01ffc6e8
 	subs r0, r3, r0
 	blx Math_Wrap
 	str r0, [sp, #4]
-	bl func_02071f30
-	bl func_02072058
+	bl GX_BeginLoadTex
+	bl GX_BeginLoadTexPltt
 	ldr r0, data_01ffc7b8 @ =0x0209da2c
 	ldr r0, [r0]
 	str r0, [sp]
@@ -509,8 +509,8 @@ func_01ffc6e8: @ 0x01ffc6e8
 .L01ffc768:
 	ldr r0, [sp]
 	bl func_0206fc78
-	bl func_02072028
-	bl func_020720bc
+	bl GX_EndLoadTex
+	bl GX_EndLoadTexPltt
 	ldr r0, data_01ffc7b0 @ =0x020add2c
 	strh r5, [r0]
 	ldr r0, [sp, #4]
@@ -1147,7 +1147,7 @@ func_01ffcc40: @ 0x01ffcc40
 	beq .L01ffccdc
 	mov r0, r8
 	mov r1, r5
-	bl func_020187c4
+	bl World_IsBoundsVisible
 	cmp r0, #0
 	bne .L01ffcd08
 .L01ffccdc:
@@ -1207,7 +1207,7 @@ func_01ffcd74: @ 0x01ffcd74
 .L01ffcd88:
 	ldr ip, [pc]
 	bx ip
-	.word func_02070f48
+	.word G3B_Vtx10
 
 	arm_func_start func_01ffcd94
 func_01ffcd94: @ 0x01ffcd94
@@ -1234,7 +1234,7 @@ func_01ffcd94: @ 0x01ffcd94
 	sub r1, r1, r4
 	sub r2, r2, r5
 	sub r3, r3, r6
-	blx func_02070f9c
+	blx G3B_VtxDiff
 	pop {r4, r5, r6, lr}
 	bx lr
 .L01ffcdfc:
@@ -1366,7 +1366,7 @@ func_01ffceac: @ 0x01ffceac
 	mov r0, r4
 	mov r2, r1
 	str r8, [sp, #8]
-	blx func_02070fc8
+	blx G3B_PolygonAttr
 	and r0, r7, #3
 	cmp r0, #1
 	mov r2, #0
@@ -1393,28 +1393,28 @@ func_01ffceac: @ 0x01ffceac
 	str r1, [sp, #0x10]
 	mov r2, #0
 	ldm r5, {r1, r3}
-	blx func_02070ff8
+	blx G3B_TexImageParam
 	ldr r2, [r5]
 	cmp r2, #0
 	cmpne r2, #7
 	beq .L01ffd008
 	ldr r1, [r5, #0x1c]
 	mov r0, r4
-	blx func_02071048
+	blx G3B_TexPlttBase
 .L01ffd008:
 	mov r0, r4
 	mov r1, #1
-	blx func_02070e20
+	blx G3B_MtxMode
 	mov r0, r4
-	blx func_02070e38
+	blx G3B_PushMtx
 	add r1, sp, #0x38
 	mov r0, r4
-	blx func_02070e90
+	blx G3B_LoadMtx43
 	ldr r2, [sp, #0x98]
 	mov r1, r6
 	mov r0, r4
 	mov r3, #0x1000
-	blx func_02070eb8
+	blx G3B_Scale
 	mov r0, r4
 	mov r1, #1
 	blx G3B_Begin
@@ -1539,20 +1539,20 @@ func_01ffd158: @ 0x01ffd158
 	mov r0, sl
 	str r1, [sp, #0x10]
 	ldm r5, {r1, r3}
-	blx func_02070ff8
+	blx G3B_TexImageParam
 	ldr r2, [r5]
 	cmp r2, #0
 	cmpne r2, #7
 	beq .L01ffd22c
 	mov r0, sl
 	ldr r1, [r5, #0x1c]
-	blx func_02071048
+	blx G3B_TexPlttBase
 .L01ffd22c:
 	mov r0, sl
 	mov r1, #1
-	blx func_02070e20
+	blx G3B_MtxMode
 	mov r0, sl
-	blx func_02070e38
+	blx G3B_PushMtx
 	ldrh r1, [sp, #0xd0]
 	mov r0, sl
 	blx G3B_Color
@@ -1644,7 +1644,7 @@ func_01ffd158: @ 0x01ffd158
 .L01ffd390:
 	mov r0, sl
 	add r1, sp, #0x78
-	blx func_02070e90
+	blx G3B_LoadMtx43
 	cmp fp, #0
 	ldrbne r6, [fp, r7]
 	ldreq r6, [sp, #0x38]
@@ -1656,7 +1656,7 @@ func_01ffd158: @ 0x01ffd158
 	mov r0, sl
 	mov r2, r1
 	mov r3, #3
-	blx func_02070fc8
+	blx G3B_PolygonAttr
 	mov r0, sl
 	mov r1, #1
 	blx G3B_Begin
@@ -1765,23 +1765,23 @@ func_01ffd4ec: @ 0x01ffd4ec
 	mov r0, sl
 	str r1, [sp, #0x10]
 	ldm r4, {r1, r3}
-	blx func_02070ff8
+	blx G3B_TexImageParam
 	ldr r2, [r4]
 	cmp r2, #0
 	cmpne r2, #7
 	beq .L01ffd588
 	ldr r1, [r4, #0x1c]
 	mov r0, sl
-	blx func_02071048
+	blx G3B_TexPlttBase
 .L01ffd588:
 	mov r0, sl
 	mov r1, #1
-	blx func_02070e20
+	blx G3B_MtxMode
 	mov r0, sl
-	blx func_02070e38
+	blx G3B_PushMtx
 	add r1, sp, #0x2c
 	mov r0, sl
-	blx func_02070e90
+	blx G3B_LoadMtx43
 	ldr r0, [sp, #0xa0]
 	mov r1, #0
 	tst r0, #2
@@ -1795,7 +1795,7 @@ func_01ffd4ec: @ 0x01ffd4ec
 	mov r2, r1
 	mov r3, #3
 	str r6, [sp, #8]
-	blx func_02070fc8
+	blx G3B_PolygonAttr
 	mov r0, sl
 	mov r1, #1
 	blx G3B_Begin
@@ -1990,7 +1990,7 @@ func_01ffd84c: @ 0x01ffd84c
 	bl VEC_Scale
 	mov r0, sl
 	mov r1, #2
-	blx func_02070e20
+	blx G3B_MtxMode
 	ldr r0, [r4, #8]
 	mov r2, #0
 	stm sp, {r0, r2}
@@ -2001,14 +2001,14 @@ func_01ffd84c: @ 0x01ffd84c
 	mov r0, sl
 	str r1, [sp, #0x10]
 	ldm r4, {r1, r3}
-	blx func_02070ff8
+	blx G3B_TexImageParam
 	ldr r2, [r4]
 	cmp r2, #0
 	cmpne r2, #7
 	beq .L01ffd900
 	ldr r1, [r4, #0x1c]
 	mov r0, sl
-	blx func_02071048
+	blx G3B_TexPlttBase
 .L01ffd900:
 	ldr r0, data_01ffdb08 @ =0x027e0b54
 	mov r1, #0
@@ -2024,7 +2024,7 @@ func_01ffd84c: @ 0x01ffd84c
 	moveq r3, #2
 	mov r0, sl
 	str r5, [sp, #8]
-	blx func_02070fc8
+	blx G3B_PolygonAttr
 	mov r0, sl
 	mov r1, #0
 	blx G3B_Begin
@@ -2079,17 +2079,17 @@ func_01ffd84c: @ 0x01ffd84c
 	str r3, [sp, #0x34]
 	str r2, [sp, #0x38]
 	str r1, [sp, #0x3c]
-	blx func_02070e38
+	blx G3B_PushMtx
 	mov r1, #0x40000
 	mov r0, sl
 	mov r2, r1
 	mov r3, r1
-	blx func_02070eb8
+	blx G3B_Scale
 	mov r1, r4
 	mov r2, r5
 	mov r3, r7
 	mov r0, sl
-	blx func_02070edc
+	blx G3B_Translate
 	add r0, sp, #0x70
 	add r1, sp, #0x40
 	add r2, sp, #0x34

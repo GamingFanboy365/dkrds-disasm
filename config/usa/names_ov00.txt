@@ -62,5 +62,5 @@
 0x020f26f8 thunk_Obj058_Draw  # this -= 0x48, then the draw method
 0x020e7f30 Obj0DA_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x020e7fc0 thunk_Obj0DA_Draw  # this -= 0x48, then the draw method
-0x020f6370 Obj15E_GetBounds  # the only class that overrides the bounds query (secondary vtable slot 1)
-0x020f6454 thunk_Obj15E_GetBounds
+0x020f6370 Obj15E_GetSegments  # the only class that overrides the bounds query (secondary vtable slot 1)
+0x020f6454 thunk_Obj15E_GetSegments

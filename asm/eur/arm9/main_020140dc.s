@@ -676,18 +676,18 @@ ObjPalette_LoadMain: @ 0x02014590
 	adds r5, r0, #0
 	cmp r1, #0
 	beq .L02014600
-	bl func_02073504
+	bl GX_BeginLoadOBJExtPltt
 	movs r2, #2
 	adds r0, r5, #0
 	lsls r1, r4, #9
 	lsls r2, r2, #8
-	bl func_02073534
-	bl func_02073578
+	bl GX_LoadOBJExtPltt
+	bl GX_EndLoadOBJExtPltt
 	b .L02014608
 .L02014600:
 	lsls r1, r4, #5
 	movs r2, #0x20
-	bl func_02072fe4
+	bl GX_LoadOBJPltt
 .L02014608:
 	adds r0, r4, #0
 .L0201460a:
@@ -754,18 +754,18 @@ ObjPalette_LoadSub: @ 0x02014614
 	adds r5, r0, #0
 	cmp r1, #0
 	beq .L02014696
-	bl func_020735a4
+	bl GXS_BeginLoadOBJExtPltt
 	movs r2, #2
 	adds r0, r5, #0
 	lsls r1, r4, #9
 	lsls r2, r2, #8
-	bl func_020735b4
-	bl func_020735f4
+	bl GXS_LoadOBJExtPltt
+	bl GXS_EndLoadOBJExtPltt
 	b .L0201469e
 .L02014696:
 	lsls r1, r4, #5
 	movs r2, #0x20
-	bl func_02073020
+	bl GXS_LoadOBJPltt
 .L0201469e:
 	adds r0, r4, #0
 .L020146a0:
@@ -978,13 +978,13 @@ func_02014738: @ 0x02014738
 	ldr r1, [sp, #4]
 	add r0, sp, #0xc
 	movs r2, #0x20
-	bl func_02072fe4
+	bl GX_LoadOBJPltt
 	b .L0201481a
 .L02014810:
 	ldr r1, [sp, #4]
 	add r0, sp, #0xc
 	movs r2, #0x20
-	bl func_02073020
+	bl GXS_LoadOBJPltt
 .L0201481a:
 	adds r0, r4, #0
 	bl func_02071368
@@ -1331,7 +1331,7 @@ func_020149ac: @ 0x020149ac
 	ldr r0, [sp, #4]
 	movs r1, #0
 	lsls r2, r2, #0xa
-	bl func_02073098
+	bl GXS_LoadOAM
 .L02014ad0:
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
@@ -1629,7 +1629,7 @@ func_02014cac: @ 0x02014cac
 	adds r0, r4, #0
 	movs r1, #0
 	lsls r2, r2, #0xa
-	bl func_0207305c
+	bl GX_LoadOAM
 .L02014ce4:
 	ldr r6, data_02014d28 @ =0x027e00c4
 	movs r4, #0
@@ -1645,7 +1645,7 @@ func_02014cac: @ 0x02014cac
 	ldrh r2, [r2, #4]
 	ldr r0, [r0, r5]
 	lsls r1, r1, #5
-	bl func_020730d4
+	bl GX_LoadOBJ
 	movs r0, #0
 	ldrsh r0, [r6, r0]
 	adds3 r4, r4, 1
@@ -1700,7 +1700,7 @@ func_02014d30: @ 0x02014d30
 	adds r0, r4, #0
 	movs r1, #0
 	lsls r2, r2, #0xa
-	bl func_02073098
+	bl GXS_LoadOAM
 .L02014d68:
 	ldr r6, data_02014dac @ =0x027e00bc
 	movs r4, #0
@@ -1716,7 +1716,7 @@ func_02014d30: @ 0x02014d30
 	ldrh r2, [r2, #4]
 	ldr r0, [r0, r5]
 	lsls r1, r1, #5
-	bl func_0207310c
+	bl GXS_LoadOBJ
 	movs r0, #0
 	ldrsh r0, [r6, r0]
 	adds3 r4, r4, 1
@@ -1771,7 +1771,7 @@ func_02014db4: @ 0x02014db4
 	adds r0, r4, #0
 	movs r1, #0
 	lsls r2, r2, #0xa
-	bl func_0207305c
+	bl GX_LoadOAM
 .L02014dec:
 	ldr r6, data_02014e30 @ =0x027e00bc
 	movs r4, #0
@@ -1787,7 +1787,7 @@ func_02014db4: @ 0x02014db4
 	ldrh r2, [r2, #4]
 	ldr r0, [r0, r5]
 	lsls r1, r1, #5
-	bl func_020730d4
+	bl GX_LoadOBJ
 	movs r0, #0
 	ldrsh r0, [r6, r0]
 	adds3 r4, r4, 1

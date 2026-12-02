@@ -7410,7 +7410,7 @@ func_0202383c: @ 0x0202383c
 	adds r0, r4, #0
 	adds r2, r1, #0
 	movs r3, #3
-	bl func_020726b8
+	bl G3B_PolygonAttr
 	ldr r0, [r6, #8]
 	movs r2, #0
 	str r0, [sp]
@@ -7425,7 +7425,7 @@ func_0202383c: @ 0x0202383c
 	ldr r1, [r6]
 	ldr r3, [r6, #4]
 	adds r0, r4, #0
-	bl func_020726e8
+	bl G3B_TexImageParam
 	ldr r2, [r6]
 	cmp r2, #0
 	beq .L02023894
@@ -7433,17 +7433,17 @@ func_0202383c: @ 0x0202383c
 	beq .L02023894
 	ldr r1, [r6, #0x1c]
 	adds r0, r4, #0
-	bl func_02072738
+	bl G3B_TexPlttBase
 .L02023894:
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_02072510
+	bl G3B_MtxMode
 	adds r0, r4, #0
-	bl func_02072528
+	bl G3B_PushMtx
 	adds r1, r5, #0
 	adds r0, r4, #0
 	adds r1, #0x94
-	bl func_02072594
+	bl G3B_MultMtx43
 	adds r0, r4, #0
 	movs r1, #3
 	bl G3B_Begin

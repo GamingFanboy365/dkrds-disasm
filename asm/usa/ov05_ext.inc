@@ -148,27 +148,27 @@
 	.thumb_set G2_GetBG0CharPtr, 0x02070965
 	.thumb_set G2x_SetBlendBrightness_, 0x02070ad9
 	.thumb_set G2x_ChangeBlendBrightness_, 0x02070b29
-	.thumb_set func_0207187c, 0x0207187d
-	.thumb_set func_020718b8, 0x020718b9
-	.thumb_set func_020718f4, 0x020718f5
-	.thumb_set func_02071930, 0x02071931
-	.thumb_set func_0207196c, 0x0207196d
-	.thumb_set func_020719a8, 0x020719a9
-	.thumb_set func_020719e4, 0x020719e5
-	.thumb_set func_02071a1c, 0x02071a1d
-	.thumb_set func_02071a90, 0x02071a91
-	.thumb_set func_02071acc, 0x02071acd
-	.thumb_set func_02071b08, 0x02071b09
-	.thumb_set func_02071b44, 0x02071b45
-	.thumb_set func_02071bbc, 0x02071bbd
-	.thumb_set func_02071c34, 0x02071c35
-	.thumb_set func_02071c70, 0x02071c71
-	.thumb_set func_02071cac, 0x02071cad
-	.thumb_set func_02071ce8, 0x02071ce9
-	.thumb_set func_02071d24, 0x02071d25
-	.thumb_set func_02071d9c, 0x02071d9d
+	.thumb_set GX_LoadBGPltt, 0x0207187d
+	.thumb_set GXS_LoadBGPltt, 0x020718b9
+	.thumb_set GX_LoadOBJPltt, 0x020718f5
+	.thumb_set GXS_LoadOBJPltt, 0x02071931
+	.thumb_set GX_LoadOAM, 0x0207196d
+	.thumb_set GXS_LoadOAM, 0x020719a9
+	.thumb_set GX_LoadOBJ, 0x020719e5
+	.thumb_set GXS_LoadOBJ, 0x02071a1d
+	.thumb_set GXS_LoadBG0Scr, 0x02071a91
+	.thumb_set GX_LoadBG1Scr, 0x02071acd
+	.thumb_set GXS_LoadBG1Scr, 0x02071b09
+	.thumb_set GX_LoadBG2Scr, 0x02071b45
+	.thumb_set GX_LoadBG3Scr, 0x02071bbd
+	.thumb_set GX_LoadBG0Char, 0x02071c35
+	.thumb_set GXS_LoadBG0Char, 0x02071c71
+	.thumb_set GX_LoadBG1Char, 0x02071cad
+	.thumb_set GXS_LoadBG1Char, 0x02071ce9
+	.thumb_set GX_LoadBG2Char, 0x02071d25
+	.thumb_set GX_LoadBG3Char, 0x02071d9d
 	.thumb_set OS_SetIrqFunction, 0x020722e5
-	.thumb_set func_02072340, 0x02072341
+	.thumb_set OS_GetIrqFunction, 0x02072341
 	.thumb_set OS_SetIrqMask, 0x020723cd
 	.thumb_set OS_EnableIrqMask, 0x020723ed
 	.thumb_set OS_DisableIrqMask, 0x02072411

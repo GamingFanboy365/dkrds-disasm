@@ -4917,7 +4917,7 @@ data_0200e498: @ 0x0200e498
 Error_SetupDisplay: @ 0x0200e49c
 	push {r3, lr}
 	blx OS_DisableInterrupts
-	bl func_02071164
+	bl GX_Init
 	bl func_020712a8
 	ldr r2, data_0200e4e4 @ =0x04001000
 	movs r0, #1
@@ -5345,8 +5345,8 @@ data_0200e790: @ 0x0200e790
 data_0200e794: @ 0x0200e794
 	.word 0x027e0bbc
 
-	thumb_func_start Object_GetBounds
-Object_GetBounds: @ 0x0200e798
+	thumb_func_start Object_GetSegments
+Object_GetSegments: @ 0x0200e798
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x70
@@ -5382,8 +5382,8 @@ Object_SetBounds: @ 0x0200e7c0
 	bl Bounds_SetCentered
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0200e7d8
-func_0200e7d8: @ 0x0200e7d8
+	thumb_func_start thunk_Object_GetSegments
+thunk_Object_GetSegments: @ 0x0200e7d8
 	push {r2}
 	ldr r2, data_0200e7ec @ =0xffffffb8
 	adds r0, r2, r0
@@ -5397,7 +5397,7 @@ func_0200e7d8: @ 0x0200e7d8
 data_0200e7ec: @ 0x0200e7ec
 	.word 0xffffffb8
 data_0200e7f0: @ 0x0200e7f0
-	.word Object_GetBounds
+	.word Object_GetSegments
 
 	thumb_func_start PlacementEntry_Spawn
 PlacementEntry_Spawn: @ 0x0200e7f4
@@ -7092,7 +7092,7 @@ func_0200f2ec: @ 0x0200f2ec
 	add r1, sp, #0x24
 	add r2, sp, #0x18
 	movs r3, #0
-	bl func_02072e8c
+	bl G3i_LookAt_
 	adds r3, r4, #0
 	add r6, sp, #0xac
 	adds r3, #0xc

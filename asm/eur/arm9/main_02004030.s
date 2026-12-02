@@ -909,12 +909,12 @@ Segment_Draw: @ 0x0200464c
 	blx Segment_GetUVs
 	mov r8, r0
 	mov r0, r5
-	blx func_02072528
+	blx G3B_PushMtx
 	mov r1, #0x40000
 	mov r0, r5
 	mov r2, r1
 	mov r3, r1
-	blx func_020725a8
+	blx G3B_Scale
 	ldr r1, [sp, #0x4c]
 	ldr r2, [sp, #0x4c]
 	ldr r3, [sp, #0x4c]
@@ -922,7 +922,7 @@ Segment_Draw: @ 0x0200464c
 	ldr r2, [r2, #0x34]
 	ldr r3, [r3, #0x38]
 	mov r0, r5
-	blx func_020725cc
+	blx G3B_Translate
 	ldr r0, [sp, #0x4c]
 	add r0, r0, #0x6c
 	str r0, [sp, #0x44]
@@ -1011,7 +1011,7 @@ Segment_Draw: @ 0x0200464c
 	ldr r3, [sp, #0x30]
 	mov r0, r5
 	mov r2, r1
-	blx func_020726b8
+	blx G3B_PolygonAttr
 	mov r0, r5
 	mov r1, #0
 	str r4, [sp, #0x40]
@@ -1053,13 +1053,13 @@ Segment_Draw: @ 0x0200464c
 	beq .L020048d0
 	mov r0, r5
 	mov r1, #3
-	blx func_02072510
+	blx G3B_MtxMode
 	ldr r1, [sp, #0x74]
 	mov r0, r5
-	blx func_02072554
+	blx G3B_RestoreMtx
 	mov r0, r5
 	mov r1, #2
-	blx func_02072510
+	blx G3B_MtxMode
 	mov r2, #1
 .L020048d0:
 	ldr r1, [sp, #0x5c]
@@ -1075,14 +1075,14 @@ Segment_Draw: @ 0x0200464c
 	str r1, [sp, #0x10]
 	ldr r1, [sp, #0x54]
 	ldr r3, [sp, #0x58]
-	blx func_020726e8
+	blx G3B_TexImageParam
 	ldr r2, [sp, #0x54]
 	cmp r2, #0
 	cmpne r2, #7
 	beq .L02004924
 	mov r0, r5
 	ldr r1, [sp, #0x70]
-	blx func_02072738
+	blx G3B_TexPlttBase
 .L02004924:
 	mov r0, r5
 	mov r1, #0
@@ -1677,7 +1677,7 @@ BgScreen_CreateLayers: @ 0x02004d98
 	ldr r0, [r0, #4]
 	movs r1, #0
 	lsls r2, r2, #8
-	bl func_02072f6c
+	bl GX_LoadBGPltt
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 .L02004e6e:
@@ -1686,7 +1686,7 @@ BgScreen_CreateLayers: @ 0x02004d98
 	ldr r0, [r0, #4]
 	movs r1, #0
 	lsls r2, r2, #8
-	bl func_02072fa8
+	bl GXS_LoadBGPltt
 .L02004e7c:
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
@@ -2780,21 +2780,21 @@ func_020055a8: @ 0x020055a8
 	movs r0, #0
 	bx lr
 data_0200560c: @ 0x0200560c
-	.word func_02073324
+	.word GX_LoadBG0Char
 data_02005610: @ 0x02005610
-	.word func_0207339c
+	.word GX_LoadBG1Char
 data_02005614: @ 0x02005614
-	.word func_02073414
+	.word GX_LoadBG2Char
 data_02005618: @ 0x02005618
-	.word func_0207348c
+	.word GX_LoadBG3Char
 data_0200561c: @ 0x0200561c
-	.word func_02073360
+	.word GXS_LoadBG0Char
 data_02005620: @ 0x02005620
-	.word func_020733d8
+	.word GXS_LoadBG1Char
 data_02005624: @ 0x02005624
-	.word func_02073450
+	.word GXS_LoadBG2Char
 data_02005628: @ 0x02005628
-	.word func_020734c8
+	.word GXS_LoadBG3Char
 
 	thumb_func_start BgLayer_WriteBgCnt
 BgLayer_WriteBgCnt: @ 0x0200562c
@@ -4066,11 +4066,11 @@ func_02005f34: @ 0x02005f34
 	adds r1, r0, #0
 	b .L02005fb6
 .L02005f6e:
-	blx func_02071e84
+	blx G2_GetBG2ScrPtr
 	adds r1, r0, #0
 	b .L02005fb6
 .L02005f76:
-	blx func_02071f6c
+	blx G2_GetBG3ScrPtr
 	adds r1, r0, #0
 	b .L02005fb6
 .L02005f7e:
@@ -5424,7 +5424,7 @@ func_020068ec: @ 0x020068ec
 	ldr r0, [r4, r0]
 	movs r1, #0
 	adds r2, r5, #0
-	bl func_02073144
+	bl GX_LoadBG0Scr
 	b .L020069d6
 .L0200694e:
 	movs r0, #0x1b
@@ -5432,7 +5432,7 @@ func_020068ec: @ 0x020068ec
 	ldr r0, [r4, r0]
 	movs r1, #0
 	adds r2, r5, #0
-	bl func_020731bc
+	bl GX_LoadBG1Scr
 	b .L020069d6
 .L0200695e:
 	movs r0, #0x1b
@@ -5440,7 +5440,7 @@ func_020068ec: @ 0x020068ec
 	ldr r0, [r4, r0]
 	movs r1, #0
 	adds r2, r5, #0
-	bl func_02073234
+	bl GX_LoadBG2Scr
 	b .L020069d6
 .L0200696e:
 	movs r0, #0x1b
@@ -5448,7 +5448,7 @@ func_020068ec: @ 0x020068ec
 	ldr r0, [r4, r0]
 	movs r1, #0
 	adds r2, r5, #0
-	bl func_020732ac
+	bl GX_LoadBG3Scr
 	b .L020069d6
 .L0200697e:
 	ldr r0, [r4, #0x4c]
@@ -5470,7 +5470,7 @@ func_020068ec: @ 0x020068ec
 	ldr r0, [r4, r0]
 	movs r1, #0
 	adds r2, r5, #0
-	bl func_02073180
+	bl GXS_LoadBG0Scr
 	b .L020069d6
 .L020069a8:
 	movs r0, #0x1b
@@ -5478,7 +5478,7 @@ func_020068ec: @ 0x020068ec
 	ldr r0, [r4, r0]
 	movs r1, #0
 	adds r2, r5, #0
-	bl func_020731f8
+	bl GXS_LoadBG1Scr
 	b .L020069d6
 .L020069b8:
 	movs r0, #0x1b
@@ -5486,7 +5486,7 @@ func_020068ec: @ 0x020068ec
 	ldr r0, [r4, r0]
 	movs r1, #0
 	adds r2, r5, #0
-	bl func_02073270
+	bl GXS_LoadBG2Scr
 	b .L020069d6
 .L020069c8:
 	movs r0, #0x1b
@@ -5494,7 +5494,7 @@ func_020068ec: @ 0x020068ec
 	ldr r0, [r4, r0]
 	movs r1, #0
 	adds r2, r5, #0
-	bl func_020732e8
+	bl GXS_LoadBG3Scr
 .L020069d6:
 	movs r0, #0x6d
 	movs r1, #0

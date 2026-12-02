@@ -5605,8 +5605,8 @@ FX_Mul32x64c: @ 0x0206fa54
 	adc r0, ip, #0
 	pop {r3, pc}
 
-	thumb_func_start func_0206fa74
-func_0206fa74: @ 0x0206fa74
+	thumb_func_start GX_Init
+GX_Init: @ 0x0206fa74
 	push {r4, r5, r6, lr}
 	ldr r0, data_0206fb1c @ =0x04000304
 	ldrh r2, [r0]
@@ -7079,8 +7079,8 @@ data_02070520: @ 0x02070520
 data_02070524: @ 0x02070524
 	.word 0x020d853c
 
-	thumb_func_start func_02070528
-func_02070528: @ 0x02070528
+	thumb_func_start GX_ResetBankForSubOBJExtPltt
+GX_ResetBankForSubOBJExtPltt: @ 0x02070528
 	ldr r2, data_02070538 @ =0x04001000
 	ldr r0, data_0207053c @ =0x7fffffff
 	ldr r1, [r2]
@@ -7454,8 +7454,8 @@ G2S_GetBG1ScrPtr: @ 0x02070778
 data_02070790: @ 0x02070790
 	.word 0x0400100a
 
-	arm_func_start func_02070794
-func_02070794: @ 0x02070794
+	arm_func_start G2_GetBG2ScrPtr
+G2_GetBG2ScrPtr: @ 0x02070794
 	mov r0, #0x4000000
 	ldr r1, [r0]
 	ldrh r3, [r0, #0xc]
@@ -7536,8 +7536,8 @@ G2S_GetBG2ScrPtr: @ 0x02070818
 data_02070878: @ 0x02070878
 	.word 0x04001000
 
-	arm_func_start func_0207087c
-func_0207087c: @ 0x0207087c
+	arm_func_start G2_GetBG3ScrPtr
+G2_GetBG3ScrPtr: @ 0x0207087c
 	mov r0, #0x4000000
 	ldr r1, [r0]
 	ldrh r3, [r0, #0xe]
@@ -7694,8 +7694,8 @@ G2S_GetBG1CharPtr: @ 0x020709cc
 data_020709e0: @ 0x020709e0
 	.word 0x0400100a
 
-	thumb_func_start func_020709e4
-func_020709e4: @ 0x020709e4
+	thumb_func_start G2_GetBG2CharPtr
+G2_GetBG2CharPtr: @ 0x020709e4
 	movs r2, #1
 	lsls r2, r2, #0x1a
 	ldr r1, [r2]
@@ -7756,8 +7756,8 @@ G2S_GetBG2CharPtr: @ 0x02070a20
 data_02070a48: @ 0x02070a48
 	.word 0x04001000
 
-	thumb_func_start func_02070a4c
-func_02070a4c: @ 0x02070a4c
+	thumb_func_start G2_GetBG3CharPtr
+G2_GetBG3CharPtr: @ 0x02070a4c
 	movs r2, #1
 	lsls r2, r2, #0x1a
 	ldr r1, [r2]

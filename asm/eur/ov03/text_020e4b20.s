@@ -6046,7 +6046,7 @@ ov03_func_020e79b8: @ 0x020e79b8
 ov03_data_020e79cc: @ 0x020e79cc
 	.word 0xffffffb8
 ov03_data_020e79d0: @ 0x020e79d0
-	.word Object_GetBounds
+	.word Object_GetSegments
 
 	thumb_func_start ov03_func_020e79d4
 ov03_func_020e79d4: @ 0x020e79d4

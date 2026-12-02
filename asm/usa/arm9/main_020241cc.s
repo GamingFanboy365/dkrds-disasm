@@ -5829,7 +5829,7 @@ func_02026f4c: @ 0x02026f4c
 	adds r2, r1, #0
 	adds r3, r1, #0
 	str r1, [sp, #0x10]
-	bl func_02070ff8
+	bl G3B_TexImageParam
 	movs r0, #1
 	str r0, [sp]
 	add r0, sp, #0x70
@@ -5842,12 +5842,12 @@ func_02026f4c: @ 0x02026f4c
 	str r0, [sp, #8]
 	adds r0, r5, #0
 	movs r3, #3
-	bl func_02070fc8
+	bl G3B_PolygonAttr
 	adds r0, r5, #0
 	movs r1, #1
-	bl func_02070e20
+	bl G3B_MtxMode
 	adds r0, r5, #0
-	bl func_02070e38
+	bl G3B_PushMtx
 	movs r0, #0
 	str r0, [sp, #0x24]
 	ldr r0, [sp, #0x94]
@@ -5869,7 +5869,7 @@ func_02026f4c: @ 0x02026f4c
 	blx func_02010ba4
 	adds r0, r5, #0
 	add r1, sp, #0x38
-	bl func_02070e90
+	bl G3B_LoadMtx43
 	adds r0, r5, #0
 	movs r1, #0
 	bl G3B_Begin
@@ -6122,15 +6122,15 @@ func_02027160: @ 0x02027160
 	adds r0, r5, #0
 	adds r3, r1, #0
 	str r1, [sp, #0x10]
-	bl func_02070ff8
+	bl G3B_TexImageParam
 	adds r0, r5, #0
-	bl func_02070e38
+	bl G3B_PushMtx
 	movs r1, #1
 	lsls r1, r1, #0x12
 	adds r0, r5, #0
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_02070eb8
+	bl G3B_Scale
 	blx func_01ffcd44
 	str r0, [sp, #0x18]
 	movs r0, #0
@@ -6199,7 +6199,7 @@ func_02027160: @ 0x02027160
 	adds r0, r5, #0
 	adds r2, r1, #0
 	str r1, [sp, #8]
-	bl func_02070fc8
+	bl G3B_PolygonAttr
 	adds r0, r5, #0
 	movs r1, #1
 	bl G3B_Begin

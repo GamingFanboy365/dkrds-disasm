@@ -167,7 +167,7 @@
 	.thumb_set func_0200e6a0, 0x0200e6a1
 	.thumb_set func_0200e6a4, 0x0200e6a5
 	.thumb_set Object_Dtor, 0x0200e765
-	.thumb_set Object_GetBounds, 0x0200e799
+	.thumb_set Object_GetSegments, 0x0200e799
 	.thumb_set Object_SetBounds, 0x0200e7c1
 	.thumb_set PlacementList_Init, 0x0200e895
 	.thumb_set func_0200e964, 0x0200e965
@@ -583,8 +583,8 @@
 	.thumb_set G2x_SetBlendBrightness_, 0x020721c9
 	.thumb_set func_020721e4, 0x020721e5
 	.thumb_set G3X_SetClearColor, 0x02072a41
-	.thumb_set func_02072f6c, 0x02072f6d
-	.thumb_set func_02072fa8, 0x02072fa9
+	.thumb_set GX_LoadBGPltt, 0x02072f6d
+	.thumb_set GXS_LoadBGPltt, 0x02072fa9
 	.set MI_Copy36B, 0x0207627c
 	.type MI_Copy36B, %function
 	.set MI_CpuFill8, 0x020762e8

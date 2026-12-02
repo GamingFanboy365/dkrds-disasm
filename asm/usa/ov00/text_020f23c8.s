@@ -8473,8 +8473,8 @@ ov00_data_020f6368: @ 0x020f6368
 ov00_data_020f636c: @ 0x020f636c
 	.word 0x027e0bb0
 
-	thumb_func_start ov00_func_020f6370
-ov00_func_020f6370: @ 0x020f6370
+	thumb_func_start Obj15E_GetSegments
+Obj15E_GetSegments: @ 0x020f6370
 	movs r0, #0
 	bx lr
 

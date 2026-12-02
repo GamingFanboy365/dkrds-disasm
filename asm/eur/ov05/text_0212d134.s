@@ -2139,7 +2139,7 @@ ov05_func_0212e0d0: @ 0x0212e0d0
 	ldrh r1, [r1]
 	lsls r1, r1, #5
 	adds r2, r5, #0
-	bl func_02073324
+	bl GX_LoadBG0Char
 	b .Lov05_0212e13a
 .Lov05_0212e112:
 	ldr r1, ov05_data_0212e14c @ =0x02142134
@@ -2159,7 +2159,7 @@ ov05_func_0212e0d0: @ 0x0212e0d0
 	ldrh r1, [r1, #2]
 	lsls r1, r1, #5
 	adds r2, r5, #0
-	bl func_02073360
+	bl GXS_LoadBG0Char
 .Lov05_0212e13a:
 	movs r0, #0
 	strb r0, [r4]
@@ -3726,7 +3726,7 @@ ov05_func_0212ec68: @ 0x0212ec68
 	movs r0, #1
 	bl OS_EnableIrqMask
 	movs r0, #1
-	bl func_02073a30
+	bl OS_GetIrqFunction
 	ldr r1, ov05_data_0212ecb4 @ =0x0214a488
 	str r0, [r1]
 	movs r0, #1
@@ -3947,13 +3947,13 @@ ov05_func_0212ee00: @ 0x0212ee00
 	ldr r0, [r0]
 	movs r1, #0
 	ldr r2, ov05_data_0212ee34 @ =0x00000400
-	bl func_0207305c
+	bl GX_LoadOAM
 	ldr r0, ov05_data_0212ee2c @ =0x0214a490
 	ldr r0, [r0]
 	ldr r2, ov05_data_0212ee34 @ =0x00000400
 	adds r0, r0, r2
 	movs r1, #0
-	bl func_02073098
+	bl GXS_LoadOAM
 	add sp, #4
 	pop {pc}
 ov05_data_0212ee2c: @ 0x0212ee2c

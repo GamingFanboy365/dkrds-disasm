@@ -5990,7 +5990,7 @@ ov03_func_020e501c: @ 0x020e501c
 ov03_data_020e5030: @ 0x020e5030
 	.word 0xffffffb8
 ov03_data_020e5034: @ 0x020e5034
-	.word Object_GetBounds
+	.word Object_GetSegments
 
 	thumb_func_start ov03_func_020e5038
 ov03_func_020e5038: @ 0x020e5038

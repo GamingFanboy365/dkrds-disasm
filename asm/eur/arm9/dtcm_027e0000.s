@@ -7,9 +7,9 @@ data_027e0004: @ 0x027e0004
 data_027e0008: @ 0x027e0008
 	.word 0x00007fff
 data_027e000c: @ 0x027e000c
-	.word func_02073908, func_02073908, func_02073908, func_02073994
-	.word func_020739a0, func_020739ac, func_020739b8, func_02073908
-	.word func_02073964, func_02073970, func_0207397c, func_02073988
+	.word func_02073908, func_02073908, func_02073908, OSi_IrqTimer0
+	.word OSi_IrqTimer1, OSi_IrqTimer2, OSi_IrqTimer3, func_02073908
+	.word OSi_IrqDma0, OSi_IrqDma1, OSi_IrqDma2, OSi_IrqDma3
 	.word func_02073908, func_02073908, func_02073908, func_02073908
 	.word func_02073908, func_02073908, func_02073908, func_02073908
 	.word func_02073908, func_02073908, 0x00000000, 0x00000000

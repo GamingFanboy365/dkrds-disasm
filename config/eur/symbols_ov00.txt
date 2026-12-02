@@ -466,7 +466,7 @@ ov00_func_020f8e98 0x020f8e98 thumb
 Obj15E_Init 0x020f8eec thumb
 ov00_func_020f8f6c 0x020f8f6c thumb
 ov00_func_020f8f70 0x020f8f70 thumb
-ov00_func_020f9068 0x020f9068 thumb
+Obj15E_GetSegments 0x020f9068 thumb
 ov00_func_020f906c 0x020f906c thumb
 ov00_func_020f90ac 0x020f90ac thumb
 ov00_func_020f90f0 0x020f90f0 thumb
@@ -474,7 +474,7 @@ ov00_func_020f90f4 0x020f90f4 thumb
 ov00_func_020f9100 0x020f9100 thumb
 ov00_func_020f9114 0x020f9114 thumb
 ov00_func_020f9130 0x020f9130 thumb
-ov00_func_020f914c 0x020f914c thumb
+thunk_Obj15E_GetSegments 0x020f914c thumb
 ov00_func_020f9168 0x020f9168 thumb
 ov00_func_020f9188 0x020f9188 thumb
 ov00_func_020f918c 0x020f918c thumb

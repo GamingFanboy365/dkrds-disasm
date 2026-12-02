@@ -129,7 +129,7 @@
 	.thumb_set func_0200e6b0, 0x0200e6b1
 	.thumb_set Object_Ctor, 0x0200e6bd
 	.thumb_set Object_Dtor, 0x0200e771
-	.thumb_set Object_GetBounds, 0x0200e7a5
+	.thumb_set Object_GetSegments, 0x0200e7a5
 	.thumb_set Object_SetBounds, 0x0200e7cd
 	.thumb_set func_0200e854, 0x0200e855
 	.thumb_set func_0200e874, 0x0200e875
@@ -585,14 +585,14 @@
 	.thumb_set G2x_SetBlendAlpha_, 0x02070abd
 	.thumb_set G2x_SetBlendBrightness_, 0x02070ad9
 	.thumb_set G2x_ChangeBlendBrightness_, 0x02070b29
-	.thumb_set func_02070e20, 0x02070e21
-	.thumb_set func_02070e38, 0x02070e39
+	.thumb_set G3B_MtxMode, 0x02070e21
+	.thumb_set G3B_PushMtx, 0x02070e39
 	.thumb_set G3B_PopMtx, 0x02070e4d
-	.thumb_set func_02070edc, 0x02070edd
+	.thumb_set G3B_Translate, 0x02070edd
 	.thumb_set G3B_Color, 0x02070f01
-	.thumb_set func_02070fc8, 0x02070fc9
-	.thumb_set func_02070ff8, 0x02070ff9
-	.thumb_set func_02071048, 0x02071049
+	.thumb_set G3B_PolygonAttr, 0x02070fc9
+	.thumb_set G3B_TexImageParam, 0x02070ff9
+	.thumb_set G3B_TexPlttBase, 0x02071049
 	.thumb_set G3B_Begin, 0x020710e9
 	.thumb_set G3B_End, 0x02071101
 	.thumb_set G3X_SetClearColor, 0x02071351

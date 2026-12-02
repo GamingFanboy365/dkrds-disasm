@@ -5969,7 +5969,7 @@ Game_Init: @ 0x0203f078
 	bl func_02019aa4
 	bl func_02075ad4
 	bl func_0206fa38
-	bl func_0206fa74
+	bl GX_Init
 	bl G3X_Init
 	movs r0, #3
 	bl func_0206fc78

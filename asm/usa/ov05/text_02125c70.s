@@ -2125,7 +2125,7 @@ ov05_func_02126bfc: @ 0x02126bfc
 	ldr r0, [r0]
 	movs r1, #0
 	ldr r2, ov05_data_02126c2c @ =0x00000600
-	bl func_02071b08
+	bl GXS_LoadBG1Scr
 	ldr r0, ov05_data_02126c28 @ =0x02147098
 	ldr r0, [r0]
 	bl ov05_func_0212a080

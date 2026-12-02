@@ -1225,7 +1225,7 @@
 0x0200e538 ObjectBase_DeletingDtor
 0x0200e598 Object_IsVisible       # radius byte +0x45 around the position, func_0205D87C
 0x0200e5b8 Object_SetPlacement    # (obj, placement record): type, record pointer (+0x14), radius (+0x45)
-0x0200e7a4 Object_GetBounds       # base vtable slot 8
+0x0200e7a4 Object_GetSegments     # bounds interface slot 1 (also base vtable slot 8): list of up to 4 world segments the box touches (+0x70), count 4
 0x0200ee70 ObjectManager_SpawnFromPlacement  # type = the record's s16 at +0
 0x0200e800 PlacementEntry_Spawn
 0x0200e814 PlacementEntry_Despawn
@@ -1295,3 +1295,88 @@
 0x02030ad0 Obj0F9_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x02032c94 thunk_Obj0F9_Draw  # this -= 0x48, then the draw method
 0x02033004 Obj14A_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x0200e7e4 thunk_Object_GetSegments  # bounds interface (+0x48) vtable slot 1: this -= 0x48, Object_GetSegments
+0x020187c4 World_IsBoundsVisible  # any of the bounds' world segments (slot 1) visible
+0x02018d90 World_DrawBoundsList   # slot 0 (Draw) of each entry
+# NitroSDK g3b.c, identified by the geometry command each one writes
+0x02070d68 G3BS_Direct3
+0x02070d9c G3BS_LoadMtx44         # op 0x16 + 16 words
+0x02070dc8 G3BS_LoadMtx43         # op 0x17 + 12 words
+0x02070df4 G3BS_MultMtx43         # op 0x19 + 12 words
+0x02070e20 G3B_MtxMode            # op 0x10
+0x02070e38 G3B_PushMtx            # op 0x11
+0x02070e64 G3B_RestoreMtx         # op 0x14
+0x02070e7c G3B_LoadMtx44
+0x02070e90 G3B_LoadMtx43
+0x02070ea4 G3B_MultMtx43
+0x02070eb8 G3B_Scale              # op 0x1B
+0x02070edc G3B_Translate          # op 0x1C
+0x02070f18 G3B_Normal             # op 0x21
+0x02070f48 G3B_Vtx10              # op 0x24
+0x02070f78 G3B_VtxYZ              # op 0x27
+0x02070f9c G3B_VtxDiff            # op 0x28
+0x02070fc8 G3B_PolygonAttr        # op 0x29
+0x02070ff8 G3B_TexImageParam      # op 0x2A
+0x02071048 G3B_TexPlttBase        # op 0x2B
+0x02071074 G3B_MaterialColorDiffAmb  # op 0x30
+0x020710a0 G3B_MaterialColorSpecEmi  # op 0x31
+0x020710cc G3B_LightColor         # op 0x33
+0x0206fa74 GX_Init                # DISPSTAT/DISPCNT/POWCNT setup, VRAM bank state reset, lock ID
+0x02071244 G3X_ResetMtxStack      # called by G3X_Init
+0x020712a8 G3X_ResetMtxStack_     # called by G3X_Reset
+# NitroSDK gx_load*.c (by destination: palette RAM 0x050000/200/400/600, OAM 0x070000/400, BG pointer helpers)
+0x02070794 G2_GetBG2ScrPtr
+0x0207087c G2_GetBG3ScrPtr
+0x020709e4 G2_GetBG2CharPtr
+0x02070a4c G2_GetBG3CharPtr
+0x0207187c GX_LoadBGPltt
+0x020718b8 GXS_LoadBGPltt
+0x020718f4 GX_LoadOBJPltt
+0x02071930 GXS_LoadOBJPltt
+0x0207196c GX_LoadOAM
+0x020719a8 GXS_LoadOAM
+0x020719e4 GX_LoadOBJ
+0x02071a1c GXS_LoadOBJ
+0x02071a54 GX_LoadBG0Scr
+0x02071a90 GXS_LoadBG0Scr
+0x02071acc GX_LoadBG1Scr
+0x02071b08 GXS_LoadBG1Scr
+0x02071b44 GX_LoadBG2Scr
+0x02071b80 GXS_LoadBG2Scr
+0x02071bbc GX_LoadBG3Scr
+0x02071bf8 GXS_LoadBG3Scr
+0x02071c34 GX_LoadBG0Char
+0x02071c70 GXS_LoadBG0Char
+0x02071cac GX_LoadBG1Char
+0x02071ce8 GXS_LoadBG1Char
+0x02071d24 GX_LoadBG2Char
+0x02071d60 GXS_LoadBG2Char
+0x02071d9c GX_LoadBG3Char
+0x02071dd8 GXS_LoadBG3Char
+0x02071e14 GX_BeginLoadOBJExtPltt
+0x02071e44 GX_LoadOBJExtPltt
+0x02071e88 GX_EndLoadOBJExtPltt
+0x02070528 GX_ResetBankForSubOBJExtPltt
+0x02071eb4 GXS_BeginLoadOBJExtPltt
+0x02071ec4 GXS_LoadOBJExtPltt
+0x02071f04 GXS_EndLoadOBJExtPltt
+0x02071f30 GX_BeginLoadTex
+0x02071f68 GX_LoadTex
+0x02072028 GX_EndLoadTex
+0x02072058 GX_BeginLoadTexPltt
+0x02072078 GX_LoadTexPltt
+0x020720bc GX_EndLoadTexPltt
+0x0207179c G3i_LookAt_
+# NitroSDK os_irqHandler.c / os_interrupt.c
+0x0207221c OSi_IrqCallback        # (index): DMA 0-3, timers 4-7; callback table 0x020D85B0 (12 bytes each)
+0x02072274 OSi_IrqDma0
+0x02072280 OSi_IrqDma1
+0x0207228c OSi_IrqDma2
+0x02072298 OSi_IrqDma3
+0x020722a4 OSi_IrqTimer0
+0x020722b0 OSi_IrqTimer1
+0x020722bc OSi_IrqTimer2
+0x020722c8 OSi_IrqTimer3
+0x020722d4 OS_InitIrqTable
+0x02072340 OS_GetIrqFunction
+0x0207239c OSi_EnterTimerCallback # (timer, callback, arg): IRQ callback table entries 4-7 (0x020D85B0)

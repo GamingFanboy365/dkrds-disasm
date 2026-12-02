@@ -5206,7 +5206,7 @@ data_0208c7bc: @ 0x0208c7bc
 data_0208c7c8: @ 0x0208c7c8
 	.word 0x40201008, 0x20100808, 0x40202010
 data_0208c7d4: @ 0x0208c7d4
-	.word func_02071f68, func_02072078
+	.word GX_LoadTex, GX_LoadTexPltt
 data_0208c7dc: @ 0x0208c7dc
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00080008, 0x00001000, 0x00019000, 0x0000a000
@@ -7318,15 +7318,15 @@ data_02093840: @ 0x02093840
 data_02093878: @ 0x02093878
 	.word func_0200e6b8, Object_Update, Object_VDtor, Object_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word Object_GetBounds, 0x00000000, 0x00000000
+	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020938a4: @ 0x020938a4
-	.word 0x00000000, func_0200e7e4, 0x00000000, 0x00000000
+	.word 0x00000000, thunk_Object_GetSegments, 0x00000000, 0x00000000
 data_020938b4: @ 0x020938b4
 	.word func_0200e6b8, func_0200ec28, ModelObject_Dtor, ModelObject_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word Object_GetBounds, 0x00000000, 0x00000000
+	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020938e0: @ 0x020938e0
-	.word func_0200ed04, func_0200e7e4, ModelObject_Draw
+	.word func_0200ed04, thunk_Object_GetSegments, ModelObject_Draw
 data_020938ec: @ 0x020938ec
 	.word 0x00000001, 0x00000000, 0x00000000
 data_020938f8: @ 0x020938f8
@@ -7334,41 +7334,41 @@ data_020938f8: @ 0x020938f8
 data_02093904: @ 0x02093904
 	.word 0x00000000, 0x00000000, func_0200f468, func_0200f474
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word Object_GetBounds, 0x00000000, 0x00000000
+	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02093930: @ 0x02093930
-	.word func_0200f488, func_0200e7e4, func_0200f4c8, func_0200f2f8
+	.word func_0200f488, thunk_Object_GetSegments, func_0200f4c8, func_0200f2f8
 	.word func_0200f444, 0x00000000, 0x00000000
 data_0209394c: @ 0x0209394c
 	.word 0x00000000, 0x00000000, func_0200f544, func_0200f550
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word Object_GetBounds, 0x00000000, 0x00000000
+	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02093978: @ 0x02093978
-	.word thunk_Obj0DB_Draw, func_0200e7e4, func_0200f4c8, Obj0DB_Draw
+	.word thunk_Obj0DB_Draw, thunk_Object_GetSegments, func_0200f4c8, Obj0DB_Draw
 	.word 0x00000000, 0x00000000
 data_02093990: @ 0x02093990
 	.word func_020181dc, func_0200f598, 0x00000000, 0x00000000
 data_020939a0: @ 0x020939a0
 	.word func_0200f738, func_0200f7ac, func_0200f638, func_0200f68c
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word Object_GetBounds, 0x00000000, 0x00000000
+	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020939cc: @ 0x020939cc
-	.word 0x00000000, func_0200e7e4, func_0200f4c8, 0x00000000
+	.word 0x00000000, thunk_Object_GetSegments, func_0200f4c8, 0x00000000
 	.word 0x00000000, func_0200f8a4, 0x00000000, func_0200f968
 	.word 0x00000000, 0x00000000
 data_020939f4: @ 0x020939f4
 	.word func_0200fa94, func_0200fa9c, func_0200fa68, func_0200fa74
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word Object_GetBounds, 0x00000000, 0x00000000
+	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02093a20: @ 0x02093a20
-	.word func_0200fac0, func_0200e7e4, func_0200f4c8, func_0200fab8
+	.word func_0200fac0, thunk_Object_GetSegments, func_0200f4c8, func_0200fab8
 	.word func_0200faa4, func_0200f8a4, 0x00000000, func_0200f968
 	.word 0x00000000, 0x00000000
 data_02093a48: @ 0x02093a48
 	.word func_0200fb70, func_0200fbc8, func_0200fb24, func_0200fb30
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word Object_GetBounds, 0x00000000, 0x00000000
+	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02093a74: @ 0x02093a74
-	.word func_0200fc60, func_0200e7e4, func_0200f4c8, func_0200fbd0
+	.word func_0200fc60, thunk_Object_GetSegments, func_0200f4c8, func_0200fbd0
 	.word func_0200fb50, func_0200f8a4, 0x00000000, func_0200f968
 	.word 0x00000000, 0x00000000
 data_02093a9c: @ 0x02093a9c

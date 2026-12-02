@@ -3039,7 +3039,7 @@ ov00_func_020ea284: @ 0x020ea284
 ov00_data_020ea298: @ 0x020ea298
 	.word 0xffffffb8
 ov00_data_020ea29c: @ 0x020ea29c
-	.word Object_GetBounds
+	.word Object_GetSegments
 
 	thumb_func_start ov00_func_020ea2a0
 ov00_func_020ea2a0: @ 0x020ea2a0

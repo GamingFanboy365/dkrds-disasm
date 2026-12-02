@@ -6483,7 +6483,7 @@ Obj0B3_Draw: @ 0x020f3ef0
 	add r0, sp, #0x4c
 	adds r2, r1, #0
 	movs r3, #3
-	bl func_020726b8
+	bl G3B_PolygonAttr
 	ldr r0, [sp, #0x30]
 	movs r2, #0
 	str r0, [sp]
@@ -6497,16 +6497,16 @@ Obj0B3_Draw: @ 0x020f3ef0
 	ldr r1, [sp, #0x28]
 	ldr r3, [sp, #0x2c]
 	add r0, sp, #0x4c
-	bl func_020726e8
+	bl G3B_TexImageParam
 	ldr r1, [sp, #0x44]
 	ldr r2, [sp, #0x28]
 	add r0, sp, #0x4c
-	bl func_02072738
+	bl G3B_TexPlttBase
 	add r0, sp, #0x4c
 	movs r1, #1
-	bl func_02072510
+	bl G3B_MtxMode
 	add r0, sp, #0x4c
-	bl func_02072528
+	bl G3B_PushMtx
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x14]
 	ldr r3, [sp, #0x14]
@@ -6514,7 +6514,7 @@ Obj0B3_Draw: @ 0x020f3ef0
 	ldr r2, [r2, #0x24]
 	ldr r3, [r3, #0x28]
 	add r0, sp, #0x4c
-	bl func_020725cc
+	bl G3B_Translate
 	add r0, sp, #0x4c
 	movs r1, #1
 	bl G3B_Begin

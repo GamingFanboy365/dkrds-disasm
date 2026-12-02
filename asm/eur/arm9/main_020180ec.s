@@ -1481,8 +1481,8 @@ World_RemoveBounds: @ 0x02018aa8
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	arm_func_start func_02018ad0
-func_02018ad0: @ 0x02018ad0
+	arm_func_start World_IsBoundsVisible
+World_IsBoundsVisible: @ 0x02018ad0
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r0, r1
@@ -2223,8 +2223,8 @@ func_0201904c: @ 0x0201904c
 data_02019098: @ 0x02019098
 	.word 0x00001555
 
-	thumb_func_start func_0201909c
-func_0201909c: @ 0x0201909c
+	thumb_func_start World_DrawBoundsList
+World_DrawBoundsList: @ 0x0201909c
 	push {r3, r4, r5, r6, r7, lr}
 	str r0, [sp]
 	adds r5, r1, #0
@@ -2329,7 +2329,7 @@ func_020190d4: @ 0x020190d4
 	ldr r2, [sp, #4]
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0201909c
+	bl World_DrawBoundsList
 	adds r0, r4, #0
 	bl ScratchStack_Free
 	add r0, sp, #8
@@ -2461,7 +2461,7 @@ func_02019258: @ 0x02019258
 	ldr r1, [r4]
 	ldr r3, [r4, #4]
 	adds r0, r5, #0
-	bl func_020726e8
+	bl G3B_TexImageParam
 	ldr r2, [r4]
 	cmp r2, #0
 	beq .L02019296
@@ -2469,7 +2469,7 @@ func_02019258: @ 0x02019258
 	beq .L02019296
 	ldr r1, [r4, #0x1c]
 	adds r0, r5, #0
-	bl func_02072738
+	bl G3B_TexPlttBase
 .L02019296:
 	ldr r0, [r4, #0x10]
 	lsls r6, r0, #0xc
@@ -2479,10 +2479,10 @@ func_02019258: @ 0x02019258
 	str r0, [sp, #0x1c]
 	lsls r4, r0, #1
 	adds r0, r5, #0
-	bl func_02072528
+	bl G3B_PushMtx
 	ldr r1, [sp, #0x14]
 	adds r0, r5, #0
-	bl func_02072580
+	bl G3B_LoadMtx43
 	movs r0, #1
 	str r0, [sp]
 	movs r0, #0x1f
@@ -2494,7 +2494,7 @@ func_02019258: @ 0x02019258
 	adds r0, r5, #0
 	adds r2, r1, #0
 	movs r3, #3
-	bl func_020726b8
+	bl G3B_PolygonAttr
 	ldr r1, [sp, #0x18]
 	adds r0, r5, #0
 	bl G3B_Color

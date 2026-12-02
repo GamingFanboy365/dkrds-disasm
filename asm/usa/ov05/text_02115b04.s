@@ -5506,7 +5506,7 @@ ov05_data_02118db8: @ 0x02118db8
 ov05_data_02118dbc: @ 0x02118dbc
 	.word ov05_data_02141a88
 ov05_data_02118dc0: @ 0x02118dc0
-	.word func_02071a90
+	.word GXS_LoadBG0Scr
 ov05_data_02118dc4: @ 0x02118dc4
 	.word 0x01920000
 ov05_data_02118dc8: @ 0x02118dc8
@@ -5925,7 +5925,7 @@ ov05_func_021190e0: @ 0x021190e0
 	ldr r0, [r0]
 	movs r1, #0
 	movs r2, #0xc0
-	bl func_02071acc
+	bl GX_LoadBG1Scr
 	movs r0, #1
 	adds r1, r4, #0
 	bl ov05_func_0212bf84
@@ -6038,11 +6038,11 @@ ov05_data_021191cc: @ 0x021191cc
 ov05_data_021191d0: @ 0x021191d0
 	.word ov05_data_02141cbc
 ov05_data_021191d4: @ 0x021191d4
-	.word func_02071cac
+	.word GX_LoadBG1Char
 ov05_data_021191d8: @ 0x021191d8
 	.word ov05_data_02141c6c
 ov05_data_021191dc: @ 0x021191dc
-	.word func_02071acc
+	.word GX_LoadBG1Scr
 
 	thumb_func_start ov05_func_021191e0
 ov05_func_021191e0: @ 0x021191e0

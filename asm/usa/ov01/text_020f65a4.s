@@ -53,7 +53,7 @@ ov01_func_020f6600: @ 0x020f6600
 	lsls r6, r1, #8
 	b .Lov01_020f62f2
 	.byte 0x00, 0x02
-	.word func_0200e668, func_0200e6ac, func_0200e6b0, Object_GetBounds
+	.word func_0200e668, func_0200e6ac, func_0200e6b0, Object_GetSegments
 	.word 0x00000000, 0x00000000
 ov01_data_020f6630: @ 0x020f6630
 	.word thunk_Obj0AF_Draw, ov01_func_020e3a64, func_0200f4c8, Obj0AF_Draw
@@ -91,14 +91,14 @@ ov01_data_020f66c0: @ 0x020f66c0
 ov01_data_020f66d0: @ 0x020f66d0
 	.word ov01_func_020ea048, ov01_func_020ea11c, ov01_func_020ea330, ov01_func_020ea3d8
 	.word func_0200e66c, ov01_func_020ea204, func_0200e6ac, func_0200e6b0
-	.word Object_GetBounds, 0x00000000, 0x00000000
+	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f66fc: @ 0x020f66fc
 	.word thunk_Obj061_Draw, ov01_func_020e3a64, Obj061_Draw, 0x00000000
 	.word 0x00000000
 ov01_data_020f6710: @ 0x020f6710
 	.word ov01_func_020eb680, ov01_func_020eb784, ov01_func_020eb830, ov01_func_020eb858
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word Object_GetBounds, 0x00000000, 0x00000000
+	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f673c: @ 0x020f673c
 	.word thunk_Obj084_Draw, ov01_func_020e3a64, func_0200f4c8, Obj084_Draw
 	.word 0x00000000, 0x00000000, ov01_func_020eb8a4, ov01_func_020eb8c8
@@ -107,7 +107,7 @@ ov01_data_020f673c: @ 0x020f673c
 ov01_data_020f677c: @ 0x020f677c
 	.word ov01_func_020eb944, ov01_func_020eb9a0, ov01_func_020eb9e0, ov01_func_020eba08
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word Object_GetBounds, 0x00000000, 0x00000000
+	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f67a8: @ 0x020f67a8
 	.word ov01_func_020eba38, ov01_func_020e3a64, func_0200f4c8, ov01_func_020eb9bc
 ov01_data_020f67b8: @ 0x020f67b8
@@ -146,21 +146,21 @@ ov01_data_020f6830: @ 0x020f6830
 ov01_data_020f6844: @ 0x020f6844
 	.word ov01_func_020ebacc, ov01_func_020ebb5c, ov01_func_020eba54, ov01_func_020eba8c
 	.word func_0200e66c, ov01_func_020ebba0, func_0200e6ac, func_0200e6b0
-	.word Object_GetBounds, 0x00000000, 0x00000000
+	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f6870: @ 0x020f6870
 	.word thunk_Obj107_Draw, ov01_func_020e3a64, func_0200f4c8, Obj107_Draw
 	.word 0x00000000, 0x00000000
 ov01_data_020f6888: @ 0x020f6888
 	.word Obj048_Init, ov01_func_020ebec8, ov01_func_020ebd20, ov01_func_020ebd64
 	.word func_0200e66c, ov01_func_020ebf00, func_0200e6ac, func_0200e6b0
-	.word Object_GetBounds, 0x00000000, 0x00000000
+	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f68b4: @ 0x020f68b4
 	.word thunk_Obj048_Draw, ov01_func_020e3a64, func_0200f4c8, Obj048_Draw
 	.word 0x00000000, 0x00000000
 ov01_data_020f68cc: @ 0x020f68cc
 	.word ov01_func_020ec160, ov01_func_020ec2d4, ov01_func_020ec0d8, ov01_func_020ec118
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word Object_GetBounds, 0x00000000, 0x00000000
+	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f68f8: @ 0x020f68f8
 	.word ov01_func_020ec7cc, ov01_func_020e3a64, func_0200f4c8, func_0200fab8
 	.word func_0200faa4, func_0200f8a4, ov01_func_020ec260, func_0200f968
@@ -168,7 +168,7 @@ ov01_data_020f68f8: @ 0x020f68f8
 ov01_data_020f6920: @ 0x020f6920
 	.word Obj0E7_Init, ov01_func_020ecbec, ov01_func_020ed2a8, ov01_func_020ed318
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word Object_GetBounds, 0x00000000, 0x00000000
+	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f694c: @ 0x020f694c
 	.word thunk_Obj0E7_Draw, ov01_func_020e3a64, func_0200f4c8, Obj0E7_Draw
 	.word ov01_func_020ecb00, func_0200f8a4, ov01_func_020ecaec, func_0200f968
@@ -176,12 +176,12 @@ ov01_data_020f694c: @ 0x020f694c
 ov01_data_020f6974: @ 0x020f6974
 	.word Obj10B_Init, ov01_func_020ed444, ov01_func_020ed484, ov01_func_020ed4c0
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word Object_GetBounds, 0x00000000, 0x00000000
+	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f69a0: @ 0x020f69a0
 	.word thunk_Obj10B_Draw, ov01_func_020e3a64, func_0200f4c8, Obj10B_Draw
 	.word 0x00000000, 0x00000000, ov01_func_020ed51c, ov01_func_020ed574
 	.word ov01_func_020ed7e4, ov01_func_020ed7f0, func_0200e66c, func_0200e668
-	.word func_0200e6ac, func_0200e6b0, Object_GetBounds, 0x00000000
+	.word func_0200e6ac, func_0200e6b0, Object_GetSegments, 0x00000000
 	.word 0x00000000, ov01_func_020e5f44, ov01_func_020e3a64, ov01_func_020ed66c
 	.word ov01_func_020ed700, func_02020768, func_02020820, func_02021038
 ov01_data_020f6a00: @ 0x020f6a00
@@ -277,13 +277,13 @@ ov01_data_020f6c0c: @ 0x020f6c0c
 ov01_data_020f6c34: @ 0x020f6c34
 	.word Obj0B4_Init, ov01_func_020efb18, ov01_func_020ef950, ov01_func_020ef9b0
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word Object_GetBounds, 0x00000000, 0x00000000
+	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f6c60: @ 0x020f6c60
 	.word ov01_func_020ec7cc, ov01_func_020e3a64, func_0200f4c8, func_0200fab8
 	.word func_0200faa4, func_0200f8a4, ov01_func_020efadc, func_0200f968
 	.word 0x00000000, 0x00000000, ov01_func_020f0170, func_020203c0
 	.word ov01_func_020f03e0, ov01_func_020f03ec, func_0200e66c, func_0200e668
-	.word func_0200e6ac, func_0200e6b0, Object_GetBounds, 0x00000000
+	.word func_0200e6ac, func_0200e6b0, Object_GetSegments, 0x00000000
 	.word 0x00000000, ov01_func_020e5f44, ov01_func_020e3a64, ov01_func_020f01c0
 	.word ov01_func_020f0208, func_02020768, func_02020820, func_02021038
 ov01_data_020f6cd0: @ 0x020f6cd0
@@ -299,19 +299,19 @@ ov01_data_020f6cf0: @ 0x020f6cf0
 ov01_data_020f6d00: @ 0x020f6d00
 	.word ov01_func_020f0a28, ov01_func_020f0b8c, ov01_func_020f09b0, ov01_func_020f09e8
 	.word func_0200e66c, ov01_func_020f0bbc, func_0200e6ac, func_0200e6b0
-	.word Object_GetBounds, 0x00000000, 0x00000000
+	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f6d2c: @ 0x020f6d2c
 	.word ov01_func_020ea02c, ov01_func_020e3a64, func_0200f4c8, Obj0DB_Draw
 	.word 0x00000000, 0x00000000
 ov01_data_020f6d44: @ 0x020f6d44
 	.word Obj04E_Init, ov01_func_020f05dc, ov01_func_020f0400, ov01_func_020f0438
 	.word func_0200e66c, ov01_func_020f05fc, func_0200e6ac, func_0200e6b0
-	.word Object_GetBounds, 0x00000000, 0x00000000
+	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f6d70: @ 0x020f6d70
 	.word ov01_func_020ea02c, ov01_func_020e3a64, func_0200f4c8, Obj0DB_Draw
 	.word 0x00000000, 0x00000000, ov01_func_020f0d38, ov01_func_020f0dac
 	.word ov01_func_020f10c8, ov01_func_020f10d4, func_0200e66c, func_0200e668
-	.word func_0200e6ac, func_0200e6b0, Object_GetBounds, 0x00000000
+	.word func_0200e6ac, func_0200e6b0, Object_GetSegments, 0x00000000
 	.word 0x00000000, ov01_func_020e5f44, ov01_func_020e3a64, ov01_func_020f0df8
 	.word ov01_func_020f0fcc, func_02020768, func_02020820, func_02021038
 	.word 0x00000000, 0x00000000
@@ -328,7 +328,7 @@ ov01_func_020f6ddc: @ 0x020f6ddc
 	lsls r7, r1, #8
 	b .Lov01_020f6ac6
 	.byte 0x00, 0x02
-	.word func_0200e668, func_0200e6ac, func_0200e6b0, Object_GetBounds
+	.word func_0200e668, func_0200e6ac, func_0200e6b0, Object_GetSegments
 	.word 0x00000000, 0x00000000
 ov01_data_020f6e04: @ 0x020f6e04
 	.word thunk_Obj0B3_Draw, ov01_func_020e3a64, Obj0B3_Draw
@@ -432,7 +432,7 @@ ov01_data_020f6f90: @ 0x020f6f90
 ov01_data_020f6fd0: @ 0x020f6fd0
 	.word Obj073_Init, ov01_func_020f1938, ov01_func_020f1644, ov01_func_020f16ac
 	.word func_0200e66c, ov01_func_020f1c4c, ov01_func_020f2250, func_0200e6b0
-	.word Object_GetBounds, 0x00000000, 0x00000000
+	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f6ffc: @ 0x020f6ffc
 	.word thunk_Obj073_Draw, ov01_func_020e3a64, ov01_func_020f1ccc, Obj073_Draw
 	.word func_0200faa4, func_0200f8a4, ov01_func_020f18f8, func_0200f968
@@ -471,7 +471,7 @@ ov01_data_020f706c: @ 0x020f706c
 	.short 0x4711 @ bx r2
 	.byte 0x0f, 0x02
 	.word ov01_func_020f4508, ov01_func_020f4570, func_0200e66c, ov01_func_020f4768
-	.word func_0200e6ac, func_0200e6b0, Object_GetBounds, 0x00000000
+	.word func_0200e6ac, func_0200e6b0, Object_GetSegments, 0x00000000
 	.word 0x00000000
 ov01_data_020f70a8: @ 0x020f70a8
 	.word ov01_func_020ec7cc, ov01_func_020e3a64, func_0200f4c8, func_0200fab8
@@ -508,7 +508,7 @@ ov01_data_020f713c: @ 0x020f713c
 ov01_data_020f7148: @ 0x020f7148
 	.word Obj0BC_Init, ov01_func_020f517c, ov01_func_020f4ef8, ov01_func_020f4f44
 	.word func_0200e66c, ov01_func_020f5348, func_0200e6ac, func_0200e6b0
-	.word Object_GetBounds, 0x00000000, 0x00000000
+	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f7174: @ 0x020f7174
 	.word ov01_func_020f5dd8, ov01_func_020e3a64, func_0200f4c8, ov01_func_020f5320
 	.word func_0200faa4, func_0200f8a4, ov01_func_020f50f4, func_0200f968

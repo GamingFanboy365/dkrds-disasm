@@ -284,8 +284,8 @@ G3BS_Direct2: @ 0x02070d44
 	str r3, [r0, #4]
 	bx lr
 
-	arm_func_start func_02070d68
-func_02070d68: @ 0x02070d68
+	arm_func_start G3BS_Direct3
+G3BS_Direct3: @ 0x02070d68
 	push {r3, lr}
 	mov ip, #0
 	str ip, [r0, #0x10]
@@ -300,8 +300,8 @@ func_02070d68: @ 0x02070d68
 	str ip, [r0, #8]
 	pop {r3, pc}
 
-	arm_func_start func_02070d9c
-func_02070d9c: @ 0x02070d9c
+	arm_func_start G3BS_LoadMtx44
+G3BS_LoadMtx44: @ 0x02070d9c
 	mov r3, r0
 	mov r0, #0
 	str r0, [r3, #0x10]
@@ -315,8 +315,8 @@ func_02070d9c: @ 0x02070d9c
 data_02070dc4: @ 0x02070dc4
 	.word MI_Copy64B
 
-	arm_func_start func_02070dc8
-func_02070dc8: @ 0x02070dc8
+	arm_func_start G3BS_LoadMtx43
+G3BS_LoadMtx43: @ 0x02070dc8
 	mov r3, r0
 	mov r0, #0
 	str r0, [r3, #0x10]
@@ -330,8 +330,8 @@ func_02070dc8: @ 0x02070dc8
 data_02070df0: @ 0x02070df0
 	.word MI_Copy48B
 
-	arm_func_start func_02070df4
-func_02070df4: @ 0x02070df4
+	arm_func_start G3BS_MultMtx43
+G3BS_MultMtx43: @ 0x02070df4
 	mov r3, r0
 	mov r0, #0
 	str r0, [r3, #0x10]
@@ -345,8 +345,8 @@ func_02070df4: @ 0x02070df4
 data_02070e1c: @ 0x02070e1c
 	.word MI_Copy48B
 
-	thumb_func_start func_02070e20
-func_02070e20: @ 0x02070e20
+	thumb_func_start G3B_MtxMode
+G3B_MtxMode: @ 0x02070e20
 	push {r4, lr}
 	adds r2, r1, #0
 	adds r4, r0, #0
@@ -358,8 +358,8 @@ func_02070e20: @ 0x02070e20
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02070e38
-func_02070e38: @ 0x02070e38
+	thumb_func_start G3B_PushMtx
+G3B_PushMtx: @ 0x02070e38
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x11
@@ -382,8 +382,8 @@ G3B_PopMtx: @ 0x02070e4c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02070e64
-func_02070e64: @ 0x02070e64
+	thumb_func_start G3B_RestoreMtx
+G3B_RestoreMtx: @ 0x02070e64
 	push {r4, lr}
 	adds r2, r1, #0
 	adds r4, r0, #0
@@ -395,41 +395,41 @@ func_02070e64: @ 0x02070e64
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02070e7c
-func_02070e7c: @ 0x02070e7c
+	thumb_func_start G3B_LoadMtx44
+G3B_LoadMtx44: @ 0x02070e7c
 	push {r4, lr}
 	adds r4, r0, #0
-	blx func_02070d9c
+	blx G3BS_LoadMtx44
 	adds r0, r4, #0
 	movs r1, #0x10
 	blx G3B_UpdateGXDLInfo
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02070e90
-func_02070e90: @ 0x02070e90
+	thumb_func_start G3B_LoadMtx43
+G3B_LoadMtx43: @ 0x02070e90
 	push {r4, lr}
 	adds r4, r0, #0
-	blx func_02070dc8
+	blx G3BS_LoadMtx43
 	adds r0, r4, #0
 	movs r1, #0xc
 	blx G3B_UpdateGXDLInfo
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02070ea4
-func_02070ea4: @ 0x02070ea4
+	thumb_func_start G3B_MultMtx43
+G3B_MultMtx43: @ 0x02070ea4
 	push {r4, lr}
 	adds r4, r0, #0
-	blx func_02070df4
+	blx G3BS_MultMtx43
 	adds r0, r4, #0
 	movs r1, #0xc
 	blx G3B_UpdateGXDLInfo
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02070eb8
-func_02070eb8: @ 0x02070eb8
+	thumb_func_start G3B_Scale
+G3B_Scale: @ 0x02070eb8
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r1, #0
@@ -439,7 +439,7 @@ func_02070eb8: @ 0x02070eb8
 	movs r1, #0x1b
 	adds r2, r6, #0
 	adds r3, r5, #0
-	blx func_02070d68
+	blx G3BS_Direct3
 	adds r0, r4, #0
 	movs r1, #3
 	blx G3B_UpdateGXDLInfo
@@ -447,8 +447,8 @@ func_02070eb8: @ 0x02070eb8
 	pop {r3, r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02070edc
-func_02070edc: @ 0x02070edc
+	thumb_func_start G3B_Translate
+G3B_Translate: @ 0x02070edc
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r6, r1, #0
@@ -458,7 +458,7 @@ func_02070edc: @ 0x02070edc
 	movs r1, #0x1c
 	adds r2, r6, #0
 	adds r3, r5, #0
-	blx func_02070d68
+	blx G3BS_Direct3
 	adds r0, r4, #0
 	movs r1, #3
 	blx G3B_UpdateGXDLInfo
@@ -479,8 +479,8 @@ G3B_Color: @ 0x02070f00
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02070f18
-func_02070f18: @ 0x02070f18
+	thumb_func_start G3B_Normal
+G3B_Normal: @ 0x02070f18
 	push {r4, r5, r6, lr}
 	asrs r3, r3, #3
 	lsls r3, r3, #0x16
@@ -504,8 +504,8 @@ func_02070f18: @ 0x02070f18
 data_02070f44: @ 0x02070f44
 	.word 0x000003ff
 
-	thumb_func_start func_02070f48
-func_02070f48: @ 0x02070f48
+	thumb_func_start G3B_Vtx10
+G3B_Vtx10: @ 0x02070f48
 	push {r4, r5, r6, lr}
 	asrs r3, r3, #6
 	lsls r3, r3, #0x16
@@ -529,8 +529,8 @@ func_02070f48: @ 0x02070f48
 data_02070f74: @ 0x02070f74
 	.word 0x000003ff
 
-	thumb_func_start func_02070f78
-func_02070f78: @ 0x02070f78
+	thumb_func_start G3B_VtxYZ
+G3B_VtxYZ: @ 0x02070f78
 	push {r4, lr}
 	adds r3, r1, #0
 	lsls r2, r2, #0x10
@@ -548,8 +548,8 @@ func_02070f78: @ 0x02070f78
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02070f9c
-func_02070f9c: @ 0x02070f9c
+	thumb_func_start G3B_VtxDiff
+G3B_VtxDiff: @ 0x02070f9c
 	push {r4, r5, r6, lr}
 	lsls r3, r3, #0x16
 	lsrs r6, r3, #2
@@ -571,8 +571,8 @@ func_02070f9c: @ 0x02070f9c
 data_02070fc4: @ 0x02070fc4
 	.word 0x000003ff
 
-	thumb_func_start func_02070fc8
-func_02070fc8: @ 0x02070fc8
+	thumb_func_start G3B_PolygonAttr
+G3B_PolygonAttr: @ 0x02070fc8
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r4, [sp, #0x1c]
 	adds r7, r1, #0
@@ -596,8 +596,8 @@ func_02070fc8: @ 0x02070fc8
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02070ff8
-func_02070ff8: @ 0x02070ff8
+	thumb_func_start G3B_TexImageParam
+G3B_TexImageParam: @ 0x02070ff8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r2, #0
@@ -637,8 +637,8 @@ func_02070ff8: @ 0x02070ff8
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02071048
-func_02071048: @ 0x02071048
+	thumb_func_start G3B_TexPlttBase
+G3B_TexPlttBase: @ 0x02071048
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r3, r1, #0
@@ -662,8 +662,8 @@ func_02071048: @ 0x02071048
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02071074
-func_02071074: @ 0x02071074
+	thumb_func_start G3B_MaterialColorDiffAmb
+G3B_MaterialColorDiffAmb: @ 0x02071074
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -687,8 +687,8 @@ func_02071074: @ 0x02071074
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020710a0
-func_020710a0: @ 0x020710a0
+	thumb_func_start G3B_MaterialColorSpecEmi
+G3B_MaterialColorSpecEmi: @ 0x020710a0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
@@ -712,8 +712,8 @@ func_020710a0: @ 0x020710a0
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020710cc
-func_020710cc: @ 0x020710cc
+	thumb_func_start G3B_LightColor
+G3B_LightColor: @ 0x020710cc
 	push {r4, lr}
 	adds r3, r1, #0
 	lsls r3, r3, #0x1e
@@ -806,7 +806,7 @@ G3X_Init: @ 0x02071114
 	lsls r0, r0, #0x1e
 	orrs r0, r2
 	str r0, [r1]
-	bl func_02071244
+	bl G3X_ResetMtxStack
 	ldr r1, data_020711c4 @ =0x04000350
 	movs r2, #0
 	ldr r0, data_020711c8 @ =0x00007fff
@@ -874,7 +874,7 @@ G3X_Reset: @ 0x020711d8
 	lsrs r0, r2, #0xe
 	orrs r0, r1
 	strh r0, [r2]
-	bl func_020712a8
+	bl G3X_ResetMtxStack_
 	ldr r0, data_0207121c @ =0x001f0080
 	ldr r1, data_02071220 @ =0x040004a4
 	str r0, [r1]
@@ -910,8 +910,8 @@ data_0207123c: @ 0x0207123c
 data_02071240: @ 0x02071240
 	.word 0x04000600
 
-	thumb_func_start func_02071244
-func_02071244: @ 0x02071244
+	thumb_func_start G3X_ResetMtxStack
+G3X_ResetMtxStack: @ 0x02071244
 	push {r4, lr}
 	sub sp, #8
 	ldr r2, data_0207129c @ =0x04000600
@@ -964,8 +964,8 @@ data_020712a0: @ 0x020712a0
 data_020712a4: @ 0x020712a4
 	.word 0x04000454
 
-	thumb_func_start func_020712a8
-func_020712a8: @ 0x020712a8
+	thumb_func_start G3X_ResetMtxStack_
+G3X_ResetMtxStack_: @ 0x020712a8
 	push {r4, lr}
 	sub sp, #8
 	ldr r2, data_020712f4 @ =0x04000600
@@ -1595,8 +1595,8 @@ data_02071794: @ 0x02071794
 data_02071798: @ 0x02071798
 	.word 0x04000290
 
-	thumb_func_start func_0207179c
-func_0207179c: @ 0x0207179c
+	thumb_func_start G3i_LookAt_
+G3i_LookAt_: @ 0x0207179c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x2c
 	adds r6, r0, #0
@@ -1706,8 +1706,8 @@ func_0207179c: @ 0x0207179c
 data_02071878: @ 0x02071878
 	.word 0x04000440
 
-	thumb_func_start func_0207187c
-func_0207187c: @ 0x0207187c
+	thumb_func_start GX_LoadBGPltt
+GX_LoadBGPltt: @ 0x0207187c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_020718b4 @ =0x0209da2c
@@ -1738,8 +1738,8 @@ func_0207187c: @ 0x0207187c
 data_020718b4: @ 0x020718b4
 	.word data_0209da2c
 
-	thumb_func_start func_020718b8
-func_020718b8: @ 0x020718b8
+	thumb_func_start GXS_LoadBGPltt
+GXS_LoadBGPltt: @ 0x020718b8
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_020718ec @ =0x0209da2c
@@ -1770,8 +1770,8 @@ data_020718ec: @ 0x020718ec
 data_020718f0: @ 0x020718f0
 	.word 0x05000400
 
-	thumb_func_start func_020718f4
-func_020718f4: @ 0x020718f4
+	thumb_func_start GX_LoadOBJPltt
+GX_LoadOBJPltt: @ 0x020718f4
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_02071928 @ =0x0209da2c
@@ -1802,8 +1802,8 @@ data_02071928: @ 0x02071928
 data_0207192c: @ 0x0207192c
 	.word 0x05000200
 
-	thumb_func_start func_02071930
-func_02071930: @ 0x02071930
+	thumb_func_start GXS_LoadOBJPltt
+GXS_LoadOBJPltt: @ 0x02071930
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_02071964 @ =0x0209da2c
@@ -1834,8 +1834,8 @@ data_02071964: @ 0x02071964
 data_02071968: @ 0x02071968
 	.word 0x05000600
 
-	thumb_func_start func_0207196c
-func_0207196c: @ 0x0207196c
+	thumb_func_start GX_LoadOAM
+GX_LoadOAM: @ 0x0207196c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_020719a4 @ =0x0209da2c
@@ -1866,8 +1866,8 @@ func_0207196c: @ 0x0207196c
 data_020719a4: @ 0x020719a4
 	.word data_0209da2c
 
-	thumb_func_start func_020719a8
-func_020719a8: @ 0x020719a8
+	thumb_func_start GXS_LoadOAM
+GXS_LoadOAM: @ 0x020719a8
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_020719dc @ =0x0209da2c
@@ -1898,8 +1898,8 @@ data_020719dc: @ 0x020719dc
 data_020719e0: @ 0x020719e0
 	.word 0x07000400
 
-	thumb_func_start func_020719e4
-func_020719e4: @ 0x020719e4
+	thumb_func_start GX_LoadOBJ
+GX_LoadOBJ: @ 0x020719e4
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_02071a18 @ =0x0209da2c
@@ -1928,8 +1928,8 @@ func_020719e4: @ 0x020719e4
 data_02071a18: @ 0x02071a18
 	.word data_0209da2c
 
-	thumb_func_start func_02071a1c
-func_02071a1c: @ 0x02071a1c
+	thumb_func_start GXS_LoadOBJ
+GXS_LoadOBJ: @ 0x02071a1c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_02071a50 @ =0x0209da2c
@@ -1958,8 +1958,8 @@ func_02071a1c: @ 0x02071a1c
 data_02071a50: @ 0x02071a50
 	.word data_0209da2c
 
-	thumb_func_start func_02071a54
-func_02071a54: @ 0x02071a54
+	thumb_func_start GX_LoadBG0Scr
+GX_LoadBG0Scr: @ 0x02071a54
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -1989,8 +1989,8 @@ func_02071a54: @ 0x02071a54
 data_02071a8c: @ 0x02071a8c
 	.word data_0209da2c
 
-	thumb_func_start func_02071a90
-func_02071a90: @ 0x02071a90
+	thumb_func_start GXS_LoadBG0Scr
+GXS_LoadBG0Scr: @ 0x02071a90
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -2020,8 +2020,8 @@ func_02071a90: @ 0x02071a90
 data_02071ac8: @ 0x02071ac8
 	.word data_0209da2c
 
-	thumb_func_start func_02071acc
-func_02071acc: @ 0x02071acc
+	thumb_func_start GX_LoadBG1Scr
+GX_LoadBG1Scr: @ 0x02071acc
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -2051,8 +2051,8 @@ func_02071acc: @ 0x02071acc
 data_02071b04: @ 0x02071b04
 	.word data_0209da2c
 
-	thumb_func_start func_02071b08
-func_02071b08: @ 0x02071b08
+	thumb_func_start GXS_LoadBG1Scr
+GXS_LoadBG1Scr: @ 0x02071b08
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -2082,13 +2082,13 @@ func_02071b08: @ 0x02071b08
 data_02071b40: @ 0x02071b40
 	.word data_0209da2c
 
-	thumb_func_start func_02071b44
-func_02071b44: @ 0x02071b44
+	thumb_func_start GX_LoadBG2Scr
+GX_LoadBG2Scr: @ 0x02071b44
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
 	adds r4, r2, #0
-	blx func_02070794
+	blx G2_GetBG2ScrPtr
 	adds r2, r0, #0
 	ldr r0, data_02071b7c @ =0x0209da2c
 	movs r1, #0
@@ -2113,8 +2113,8 @@ func_02071b44: @ 0x02071b44
 data_02071b7c: @ 0x02071b7c
 	.word data_0209da2c
 
-	thumb_func_start func_02071b80
-func_02071b80: @ 0x02071b80
+	thumb_func_start GXS_LoadBG2Scr
+GXS_LoadBG2Scr: @ 0x02071b80
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -2144,13 +2144,13 @@ func_02071b80: @ 0x02071b80
 data_02071bb8: @ 0x02071bb8
 	.word data_0209da2c
 
-	thumb_func_start func_02071bbc
-func_02071bbc: @ 0x02071bbc
+	thumb_func_start GX_LoadBG3Scr
+GX_LoadBG3Scr: @ 0x02071bbc
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
 	adds r4, r2, #0
-	blx func_0207087c
+	blx G2_GetBG3ScrPtr
 	adds r2, r0, #0
 	ldr r0, data_02071bf4 @ =0x0209da2c
 	movs r1, #0
@@ -2175,8 +2175,8 @@ func_02071bbc: @ 0x02071bbc
 data_02071bf4: @ 0x02071bf4
 	.word data_0209da2c
 
-	thumb_func_start func_02071bf8
-func_02071bf8: @ 0x02071bf8
+	thumb_func_start GXS_LoadBG3Scr
+GXS_LoadBG3Scr: @ 0x02071bf8
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -2206,8 +2206,8 @@ func_02071bf8: @ 0x02071bf8
 data_02071c30: @ 0x02071c30
 	.word data_0209da2c
 
-	thumb_func_start func_02071c34
-func_02071c34: @ 0x02071c34
+	thumb_func_start GX_LoadBG0Char
+GX_LoadBG0Char: @ 0x02071c34
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -2237,8 +2237,8 @@ func_02071c34: @ 0x02071c34
 data_02071c6c: @ 0x02071c6c
 	.word data_0209da2c
 
-	thumb_func_start func_02071c70
-func_02071c70: @ 0x02071c70
+	thumb_func_start GXS_LoadBG0Char
+GXS_LoadBG0Char: @ 0x02071c70
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -2268,8 +2268,8 @@ func_02071c70: @ 0x02071c70
 data_02071ca8: @ 0x02071ca8
 	.word data_0209da2c
 
-	thumb_func_start func_02071cac
-func_02071cac: @ 0x02071cac
+	thumb_func_start GX_LoadBG1Char
+GX_LoadBG1Char: @ 0x02071cac
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -2299,8 +2299,8 @@ func_02071cac: @ 0x02071cac
 data_02071ce4: @ 0x02071ce4
 	.word data_0209da2c
 
-	thumb_func_start func_02071ce8
-func_02071ce8: @ 0x02071ce8
+	thumb_func_start GXS_LoadBG1Char
+GXS_LoadBG1Char: @ 0x02071ce8
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -2330,13 +2330,13 @@ func_02071ce8: @ 0x02071ce8
 data_02071d20: @ 0x02071d20
 	.word data_0209da2c
 
-	thumb_func_start func_02071d24
-func_02071d24: @ 0x02071d24
+	thumb_func_start GX_LoadBG2Char
+GX_LoadBG2Char: @ 0x02071d24
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
 	adds r4, r2, #0
-	bl func_020709e4
+	bl G2_GetBG2CharPtr
 	adds r2, r0, #0
 	ldr r0, data_02071d5c @ =0x0209da2c
 	movs r1, #0
@@ -2361,8 +2361,8 @@ func_02071d24: @ 0x02071d24
 data_02071d5c: @ 0x02071d5c
 	.word data_0209da2c
 
-	thumb_func_start func_02071d60
-func_02071d60: @ 0x02071d60
+	thumb_func_start GXS_LoadBG2Char
+GXS_LoadBG2Char: @ 0x02071d60
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -2392,13 +2392,13 @@ func_02071d60: @ 0x02071d60
 data_02071d98: @ 0x02071d98
 	.word data_0209da2c
 
-	thumb_func_start func_02071d9c
-func_02071d9c: @ 0x02071d9c
+	thumb_func_start GX_LoadBG3Char
+GX_LoadBG3Char: @ 0x02071d9c
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
 	adds r4, r2, #0
-	bl func_02070a4c
+	bl G2_GetBG3CharPtr
 	adds r2, r0, #0
 	ldr r0, data_02071dd4 @ =0x0209da2c
 	movs r1, #0
@@ -2423,8 +2423,8 @@ func_02071d9c: @ 0x02071d9c
 data_02071dd4: @ 0x02071dd4
 	.word data_0209da2c
 
-	thumb_func_start func_02071dd8
-func_02071dd8: @ 0x02071dd8
+	thumb_func_start GXS_LoadBG3Char
+GXS_LoadBG3Char: @ 0x02071dd8
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -2454,8 +2454,8 @@ func_02071dd8: @ 0x02071dd8
 data_02071e10: @ 0x02071e10
 	.word data_0209da2c
 
-	thumb_func_start func_02071e14
-func_02071e14: @ 0x02071e14
+	thumb_func_start GX_BeginLoadOBJExtPltt
+GX_BeginLoadOBJExtPltt: @ 0x02071e14
 	push {r3, lr}
 	bl GX_ResetBankForOBJExtPltt
 	ldr r1, data_02071e38 @ =0x020d8544
@@ -2483,8 +2483,8 @@ data_02071e3c: @ 0x02071e3c
 data_02071e40: @ 0x02071e40
 	.word 0x06894000
 
-	thumb_func_start func_02071e44
-func_02071e44: @ 0x02071e44
+	thumb_func_start GX_LoadOBJExtPltt
+GX_LoadOBJExtPltt: @ 0x02071e44
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r4, r1, #0
@@ -2519,8 +2519,8 @@ data_02071e80: @ 0x02071e80
 data_02071e84: @ 0x02071e84
 	.word data_0209da2c
 
-	thumb_func_start func_02071e88
-func_02071e88: @ 0x02071e88
+	thumb_func_start GX_EndLoadOBJExtPltt
+GX_EndLoadOBJExtPltt: @ 0x02071e88
 	push {r3, lr}
 	ldr r0, data_02071eac @ =0x0209da2c
 	movs r1, #0
@@ -2543,18 +2543,18 @@ data_02071eac: @ 0x02071eac
 data_02071eb0: @ 0x02071eb0
 	.word 0x020d8544
 
-	thumb_func_start func_02071eb4
-func_02071eb4: @ 0x02071eb4
+	thumb_func_start GXS_BeginLoadOBJExtPltt
+GXS_BeginLoadOBJExtPltt: @ 0x02071eb4
 	push {r3, lr}
-	bl func_02070528
+	bl GX_ResetBankForSubOBJExtPltt
 	ldr r1, data_02071ec0 @ =0x020d8544
 	str r0, [r1, #0x18]
 	pop {r3, pc}
 data_02071ec0: @ 0x02071ec0
 	.word 0x020d8544
 
-	thumb_func_start func_02071ec4
-func_02071ec4: @ 0x02071ec4
+	thumb_func_start GXS_LoadOBJExtPltt
+GXS_LoadOBJExtPltt: @ 0x02071ec4
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r4, r1, #0
@@ -2587,8 +2587,8 @@ data_02071efc: @ 0x02071efc
 data_02071f00: @ 0x02071f00
 	.word 0x068a0000
 
-	thumb_func_start func_02071f04
-func_02071f04: @ 0x02071f04
+	thumb_func_start GXS_EndLoadOBJExtPltt
+GXS_EndLoadOBJExtPltt: @ 0x02071f04
 	push {r3, lr}
 	ldr r0, data_02071f28 @ =0x0209da2c
 	movs r1, #0
@@ -2611,8 +2611,8 @@ data_02071f28: @ 0x02071f28
 data_02071f2c: @ 0x02071f2c
 	.word 0x020d8544
 
-	thumb_func_start func_02071f30
-func_02071f30: @ 0x02071f30
+	thumb_func_start GX_BeginLoadTex
+GX_BeginLoadTex: @ 0x02071f30
 	push {r3, lr}
 	bl GX_ResetBankForTex
 	ldr r2, data_02071f58 @ =0x020d8560
@@ -2641,8 +2641,8 @@ data_02071f60: @ 0x02071f60
 data_02071f64: @ 0x02071f64
 	.word data_0209201c
 
-	thumb_func_start func_02071f68
-func_02071f68: @ 0x02071f68
+	thumb_func_start GX_LoadTex
+GX_LoadTex: @ 0x02071f68
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r3, r1, #0
@@ -2742,8 +2742,8 @@ data_02072020: @ 0x02072020
 data_02072024: @ 0x02072024
 	.word data_0209da2c
 
-	thumb_func_start func_02072028
-func_02072028: @ 0x02072028
+	thumb_func_start GX_EndLoadTex
+GX_EndLoadTex: @ 0x02072028
 	push {r3, lr}
 	ldr r0, data_02072050 @ =0x0209da2c
 	movs r1, #0
@@ -2768,8 +2768,8 @@ data_02072050: @ 0x02072050
 data_02072054: @ 0x02072054
 	.word 0x020d8560
 
-	thumb_func_start func_02072058
-func_02072058: @ 0x02072058
+	thumb_func_start GX_BeginLoadTexPltt
+GX_BeginLoadTexPltt: @ 0x02072058
 	push {r3, lr}
 	bl GX_ResetBankForTexPltt
 	ldr r1, data_02072070 @ =0x020d8560
@@ -2786,8 +2786,8 @@ data_02072070: @ 0x02072070
 data_02072074: @ 0x02072074
 	.word data_02092008
 
-	thumb_func_start func_02072078
-func_02072078: @ 0x02072078
+	thumb_func_start GX_LoadTexPltt
+GX_LoadTexPltt: @ 0x02072078
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r4, r1, #0
@@ -2822,8 +2822,8 @@ data_020720b4: @ 0x020720b4
 data_020720b8: @ 0x020720b8
 	.word data_0209da2c
 
-	thumb_func_start func_020720bc
-func_020720bc: @ 0x020720bc
+	thumb_func_start GX_EndLoadTexPltt
+GX_EndLoadTexPltt: @ 0x020720bc
 	push {r3, lr}
 	ldr r0, data_020720e0 @ =0x0209da2c
 	movs r1, #0
@@ -2950,8 +2950,8 @@ func_02072218: @ 0x02072218
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207221c
-func_0207221c: @ 0x0207221c
+	thumb_func_start OSi_IrqCallback
+OSi_IrqCallback: @ 0x0207221c
 	push {r3, r4, r5, lr}
 	ldr r1, data_0207225c @ =0x0209da30
 	lsls r2, r0, #1
@@ -2998,80 +2998,80 @@ data_0207226c: @ 0x0207226c
 data_02072270: @ 0x02072270
 	.word 0x020d8584
 
-	thumb_func_start func_02072274
-func_02072274: @ 0x02072274
+	thumb_func_start OSi_IrqDma0
+OSi_IrqDma0: @ 0x02072274
 	ldr r3, data_0207227c @ =0x0207221d
 	movs r0, #0
 	bx r3
 	.byte 0xc0, 0x46
 data_0207227c: @ 0x0207227c
-	.word func_0207221c
+	.word OSi_IrqCallback
 
-	thumb_func_start func_02072280
-func_02072280: @ 0x02072280
+	thumb_func_start OSi_IrqDma1
+OSi_IrqDma1: @ 0x02072280
 	ldr r3, data_02072288 @ =0x0207221d
 	movs r0, #1
 	bx r3
 	.byte 0xc0, 0x46
 data_02072288: @ 0x02072288
-	.word func_0207221c
+	.word OSi_IrqCallback
 
-	thumb_func_start func_0207228c
-func_0207228c: @ 0x0207228c
+	thumb_func_start OSi_IrqDma2
+OSi_IrqDma2: @ 0x0207228c
 	ldr r3, data_02072294 @ =0x0207221d
 	movs r0, #2
 	bx r3
 	.byte 0xc0, 0x46
 data_02072294: @ 0x02072294
-	.word func_0207221c
+	.word OSi_IrqCallback
 
-	thumb_func_start func_02072298
-func_02072298: @ 0x02072298
+	thumb_func_start OSi_IrqDma3
+OSi_IrqDma3: @ 0x02072298
 	ldr r3, data_020722a0 @ =0x0207221d
 	movs r0, #3
 	bx r3
 	.byte 0xc0, 0x46
 data_020722a0: @ 0x020722a0
-	.word func_0207221c
+	.word OSi_IrqCallback
 
-	thumb_func_start func_020722a4
-func_020722a4: @ 0x020722a4
+	thumb_func_start OSi_IrqTimer0
+OSi_IrqTimer0: @ 0x020722a4
 	ldr r3, data_020722ac @ =0x0207221d
 	movs r0, #4
 	bx r3
 	.byte 0xc0, 0x46
 data_020722ac: @ 0x020722ac
-	.word func_0207221c
+	.word OSi_IrqCallback
 
-	thumb_func_start func_020722b0
-func_020722b0: @ 0x020722b0
+	thumb_func_start OSi_IrqTimer1
+OSi_IrqTimer1: @ 0x020722b0
 	ldr r3, data_020722b8 @ =0x0207221d
 	movs r0, #5
 	bx r3
 	.byte 0xc0, 0x46
 data_020722b8: @ 0x020722b8
-	.word func_0207221c
+	.word OSi_IrqCallback
 
-	thumb_func_start func_020722bc
-func_020722bc: @ 0x020722bc
+	thumb_func_start OSi_IrqTimer2
+OSi_IrqTimer2: @ 0x020722bc
 	ldr r3, data_020722c4 @ =0x0207221d
 	movs r0, #6
 	bx r3
 	.byte 0xc0, 0x46
 data_020722c4: @ 0x020722c4
-	.word func_0207221c
+	.word OSi_IrqCallback
 
-	thumb_func_start func_020722c8
-func_020722c8: @ 0x020722c8
+	thumb_func_start OSi_IrqTimer3
+OSi_IrqTimer3: @ 0x020722c8
 	ldr r3, data_020722d0 @ =0x0207221d
 	movs r0, #7
 	bx r3
 	.byte 0xc0, 0x46
 data_020722d0: @ 0x020722d0
-	.word func_0207221c
+	.word OSi_IrqCallback
 
-	thumb_func_start func_020722d4
-func_020722d4: @ 0x020722d4
+	thumb_func_start OS_InitIrqTable
+OS_InitIrqTable: @ 0x020722d4
 	ldr r0, data_020722e0 @ =0x027e0c68
 	movs r1, #0
 	str r1, [r0, #4]
@@ -3135,8 +3135,8 @@ data_02072338: @ 0x02072338
 data_0207233c: @ 0x0207233c
 	.word 0x020d8580
 
-	thumb_func_start func_02072340
-func_02072340: @ 0x02072340
+	thumb_func_start OS_GetIrqFunction
+OS_GetIrqFunction: @ 0x02072340
 	push {r3, r4}
 	ldr r4, data_02072394 @ =0x027e000c
 	movs r3, #0
@@ -3188,8 +3188,8 @@ data_02072394: @ 0x02072394
 data_02072398: @ 0x02072398
 	.word 0x020d8580
 
-	thumb_func_start func_0207239c
-func_0207239c: @ 0x0207239c
+	thumb_func_start OSi_EnterDmaCallback
+OSi_EnterDmaCallback: @ 0x0207239c
 	push {r4, lr}
 	movs r3, #0xc
 	adds r4, r0, #0
@@ -6479,7 +6479,7 @@ func_02073bc8: @ 0x02073bc8
 	bl func_02075ad4
 	bl func_02072480
 	bl func_02073cb8
-	bl func_020722d4
+	bl OS_InitIrqTable
 	bl func_02072454
 	bl func_02073f68
 	bl func_02074fc0
@@ -7202,7 +7202,7 @@ data_020741d0: @ 0x020741d0
 data_020741d4: @ 0x020741d4
 	.word 0x04000102
 data_020741d8: @ 0x020741d8
-	.word func_0207239c
+	.word OSi_EnterDmaCallback
 data_020741dc: @ 0x020741dc
 	.word func_020741a0
 
@@ -7289,7 +7289,7 @@ func_02074260: @ 0x02074260
 	sbcs r4, r1
 	ldr r1, data_020742bc @ =0x02074494
 	movs r0, #1
-	bl func_0207239c
+	bl OSi_EnterDmaCallback
 	movs r0, #0
 	movs r1, #0
 	subs r0, r5, r0
