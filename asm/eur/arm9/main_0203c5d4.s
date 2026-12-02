@@ -7916,7 +7916,7 @@ Progress_CountFlags25: @ 0x0204006c
 .L02040084:
 	adds r0, #0x25
 	ldrb r0, [r0]
-	bl func_02081980
+	bl MATH_CountPopulation
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_02040090: @ 0x02040090

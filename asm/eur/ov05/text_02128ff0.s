@@ -603,7 +603,7 @@ ov05_func_02129444: @ 0x02129444
 	cmp r0, #2
 	beq .Lov05_02129490
 	ldr r0, ov05_data_021294b4 @ =0x021293b5
-	bl func_0207ca50
+	bl WM_Reset
 	cmp r0, #2
 	beq .Lov05_02129478
 	movs r0, #0
@@ -623,7 +623,7 @@ ov05_func_02129444: @ 0x02129444
 	bne .Lov05_02129478
 .Lov05_02129490:
 	ldr r0, ov05_data_021294b4 @ =0x021293b5
-	bl func_0207ca74
+	bl WM_End
 	cmp r0, #2
 	beq .Lov05_021294a0
 	movs r0, #0
@@ -685,7 +685,7 @@ ov05_func_021294e8: @ 0x021294e8
 	ldr r0, [r0]
 	ldr r1, ov05_data_02129574 @ =0x021293b5
 	movs r2, #3
-	bl func_0207ca18
+	bl WM_Initialize
 	cmp r0, #2
 	beq .Lov05_02129512
 	movs r0, #0
@@ -3603,7 +3603,7 @@ ov05_func_0212aa8c: @ 0x0212aa8c
 	cmp r0, #2
 	beq .Lov05_0212aad8
 	ldr r0, ov05_data_0212ab20 @ =0x0212aa0d
-	bl func_0207ca50
+	bl WM_Reset
 	cmp r0, #2
 	beq .Lov05_0212aac0
 	movs r0, #0
@@ -3623,7 +3623,7 @@ ov05_func_0212aa8c: @ 0x0212aa8c
 	bne .Lov05_0212aac0
 .Lov05_0212aad8:
 	ldr r0, ov05_data_0212ab20 @ =0x0212aa0d
-	bl func_0207ca74
+	bl WM_End
 	cmp r0, #2
 	beq .Lov05_0212aae8
 	movs r0, #0
@@ -3711,7 +3711,7 @@ ov05_func_0212ab58: @ 0x0212ab58
 	adds r0, r4, #0
 	ldr r1, ov05_data_0212ac3c @ =0x0212aa0d
 	movs r2, #3
-	bl func_0207ca18
+	bl WM_Initialize
 	cmp r0, #2
 	bne .Lov05_0212ac1c
 	ldr r5, ov05_data_0212ac2c @ =0x0214a420
@@ -5849,7 +5849,7 @@ ov05_func_0212bbcc: @ 0x0212bbcc
 	movs r0, #3
 	bl ov05_func_0212c81c
 	ldr r0, ov05_data_0212bc04 @ =0x0212c239
-	bl func_0207ca74
+	bl WM_End
 	cmp r0, #2
 	beq .Lov05_0212bbfa
 	movs r0, #9
@@ -6243,7 +6243,7 @@ ov05_func_0212bec0: @ 0x0212bec0
 	adds r0, #0x80
 	ldr r1, ov05_data_0212bef8 @ =0x0212be81
 	movs r2, #2
-	bl func_0207ca18
+	bl WM_Initialize
 	cmp r0, #2
 	beq .Lov05_0212beec
 	bl ov05_func_0212c808
@@ -6749,7 +6749,7 @@ ov05_func_0212c278: @ 0x0212c278
 	movs r0, #3
 	bl ov05_func_0212c81c
 	ldr r0, ov05_data_0212c29c @ =0x0212c259
-	bl func_0207ca50
+	bl WM_Reset
 	cmp r0, #2
 	beq .Lov05_0212c296
 	bl ov05_func_0212c808
@@ -6787,7 +6787,7 @@ ov05_func_0212c2bc: @ 0x0212c2bc
 	bl ov05_func_0212c81c
 	ldr r0, ov05_data_0212c2e8 @ =0x0212c2a1
 	movs r1, #0
-	bl func_0207cdd4
+	bl WM_Disconnect
 	cmp r0, #2
 	beq .Lov05_0212c2e0
 	bl ov05_func_0212c808
@@ -6831,7 +6831,7 @@ ov05_func_0212c314: @ 0x0212c314
 	movs r0, #3
 	bl ov05_func_0212c81c
 	ldr r0, ov05_data_0212c338 @ =0x0212c2ed
-	bl func_0207d134
+	bl WM_EndMP
 	cmp r0, #2
 	beq .Lov05_0212c332
 	bl ov05_func_0212c808
@@ -6902,7 +6902,7 @@ ov05_func_0212c39c: @ 0x0212c39c
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_0212c3bc @ =0x0212c381
-	bl func_0207cba4
+	bl WM_EndParent
 	cmp r0, #2
 	beq .Lov05_0212c3b4
 	bl ov05_func_0212c808
@@ -6958,7 +6958,7 @@ ov05_func_0212c400: @ 0x0212c400
 	movs r0, #3
 	bl ov05_func_0212c81c
 	ldr r0, ov05_data_0212c424 @ =0x0212c3c1
-	bl func_0207d134
+	bl WM_EndMP
 	cmp r0, #2
 	beq .Lov05_0212c41e
 	bl ov05_func_0212c808
@@ -7248,7 +7248,7 @@ ov05_func_0212c5d0: @ 0x0212c5d0
 	bne .Lov05_0212c64c
 	movs r0, #0
 	ldrh r1, [r5, #0x10]
-	bl func_0207cdd4
+	bl WM_Disconnect
 	cmp r0, #2
 	beq .Lov05_0212c69e
 	bl ov05_func_0212c808
@@ -7395,7 +7395,7 @@ ov05_func_0212c72c: @ 0x0212c72c
 	ldr r3, [r2]
 	ldr r2, ov05_data_0212c774 @ =0x000013c0
 	adds r2, r3, r2
-	bl func_0207dadc
+	bl WM_SetWEPKey
 	cmp r0, #2
 	beq .Lov05_0212c768
 	bl ov05_func_0212c808
@@ -7467,7 +7467,7 @@ ov05_func_0212c7d0: @ 0x0212c7d0
 	ldr r0, ov05_data_0212c800 @ =0x0212c781
 	ldr r1, ov05_data_0212c804 @ =0x0214a448
 	ldr r1, [r1]
-	bl func_0207ca9c
+	bl WM_SetParentParameter
 	cmp r0, #2
 	beq .Lov05_0212c7f8
 	bl ov05_func_0212c808

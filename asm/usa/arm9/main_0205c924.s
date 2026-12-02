@@ -2087,7 +2087,7 @@ Error_Communication: @ 0x0205d8a0
 	movs r1, #1
 	strb r1, [r0]
 	ldr r0, data_0205d918 @ =0x0205d895
-	bl func_0207b2a4
+	bl WM_Disable
 	cmp r0, #2
 	beq .L0205d8b8
 	ldr r0, data_0205d914 @ =0x020d2eec

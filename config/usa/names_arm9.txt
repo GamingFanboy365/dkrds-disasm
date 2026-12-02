@@ -1492,3 +1492,33 @@
 0x0207a6a8 CARD_IsPulledOut
 0x0207a6b4 CARD_TerminateForPulledOut
 0x0207a73c CARDi_SendtoPxi
+# NitroSDK WM (wireless manager): API wrappers by the WM API id each passes to WMi_SendCommand
+0x0207a954 WMi_SendCommand        # (api id, nparams, ...) -> ARM7 through the WM FIFO
+0x0207a908 WMi_GetSystemWork      # the WM work area (0x020DAFE0)
+0x0207a76c WM_Init
+0x0207b31c WM_Initialize          # id 0
+0x0207b354 WM_Reset               # id 1
+0x0207b378 WM_End                 # id 2
+0x0207b26c WM_Enable              # id 3
+0x0207b2a4 WM_Disable             # id 4
+0x0207b2cc WM_PowerOn             # id 5
+0x0207b2f4 WM_PowerOff            # id 6
+0x0207b3a0 WM_SetParentParameter  # id 7
+0x0207b460 WM_StartParent         # id 8
+0x0207b4a8 WM_EndParent           # id 9
+0x0207b62c WM_EndScan             # id 11
+0x0207b6d8 WM_Disconnect          # id 13
+0x0207b964 WMi_SetMPData          # id 15
+0x0207ba38 WM_EndMP               # id 16
+0x0207ba80 WM_StartDCF            # id 17
+0x0207bae4 WM_SetDCFData          # id 18
+0x0207bb60 WM_EndDCF              # id 19
+0x0207c3e0 WM_SetWEPKey           # id 20
+0x0207c474 WM_SetGameInfo         # id 24
+0x0207c4e4 WM_SetBeaconIndication # id 25
+0x0207c518 WM_SetLifeTime         # id 29
+0x0207c59c WM_SetEntry            # id 33
+0x0207c428 WM_SetWEPKeyEx         # id 39
+0x02080280 MATH_CountPopulation   # bit count (0x55555555 / 0x33333333 / 0x0F0F0F0F)
+0x0207fd5c CTRDG_Init             # PXI callbacks for the cartridge (GBA slot) library
+0x0207faf8 CTRDGi_InitCommon      # lock ID + work clear

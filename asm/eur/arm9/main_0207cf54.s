@@ -94,7 +94,7 @@ func_0207cff0: @ 0x0207cff0
 	bne .L0207d034
 	movs r0, #0x23
 	adds r1, r5, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r0, #0
 	add r1, sp, #0
 	movs r2, #0x20
@@ -137,8 +137,8 @@ func_0207d038: @ 0x0207d038
 	add sp, #0x1c
 	pop {r4, r5, pc}
 
-	thumb_func_start func_0207d060
-func_0207d060: @ 0x0207d060
+	thumb_func_start WMi_SetMPData
+WMi_SetMPData: @ 0x0207d060
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	str r0, [sp, #0x14]
@@ -234,7 +234,7 @@ func_0207d060: @ 0x0207d060
 	ldr r0, [sp, #0x18]
 	str r0, [sp, #0x10]
 	movs r0, #0xf
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207d12c
 	movs r0, #2
@@ -244,8 +244,8 @@ func_0207d060: @ 0x0207d060
 data_0207d130: @ 0x0207d130
 	.word 0x00000182
 
-	thumb_func_start func_0207d134
-func_0207d134: @ 0x0207d134
+	thumb_func_start WM_EndMP
+WM_EndMP: @ 0x0207d134
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl func_0207c118
@@ -269,10 +269,10 @@ func_0207d134: @ 0x0207d134
 .L0207d162:
 	movs r0, #0x10
 	adds r1, r4, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r0, #0x10
 	movs r1, #0
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207d178
 	movs r0, #2
@@ -280,8 +280,8 @@ func_0207d134: @ 0x0207d134
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207d17c
-func_0207d17c: @ 0x0207d17c
+	thumb_func_start WM_StartDCF
+WM_StartDCF: @ 0x0207d17c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r5, r1, #0
@@ -319,20 +319,20 @@ func_0207d17c: @ 0x0207d17c
 	blx DC_StoreRange
 	movs r0, #0x11
 	adds r1, r7, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r0, #0x11
 	movs r1, #2
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207d1de
 	movs r0, #2
 .L0207d1de:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0207d1e0
-func_0207d1e0: @ 0x0207d1e0
+	thumb_func_start WM_SetDCFData
+WM_SetDCFData: @ 0x0207d1e0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r7, r0, #0
@@ -370,7 +370,7 @@ func_0207d1e0: @ 0x0207d1e0
 	blx DC_StoreRange
 	movs r0, #0x12
 	adds r1, r7, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	ldr r0, [sp, #8]
 	add r1, sp, #0xc
 	movs r2, #6
@@ -381,7 +381,7 @@ func_0207d1e0: @ 0x0207d1e0
 	ldr r3, [sp, #0x10]
 	movs r0, #0x12
 	movs r1, #4
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207d252
 	movs r0, #2
@@ -392,8 +392,8 @@ func_0207d1e0: @ 0x0207d1e0
 data_0207d258: @ 0x0207d258
 	.word 0x000005e4
 
-	thumb_func_start func_0207d25c
-func_0207d25c: @ 0x0207d25c
+	thumb_func_start WM_EndDCF
+WM_EndDCF: @ 0x0207d25c
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl func_0207c118
@@ -416,10 +416,10 @@ func_0207d25c: @ 0x0207d25c
 .L0207d288:
 	movs r0, #0x13
 	adds r1, r4, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r0, #0x13
 	movs r1, #0
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207d29e
 	movs r0, #2
@@ -503,7 +503,7 @@ func_0207d2a0: @ 0x0207d2a0
 	lsrs r0, r0, #0x10
 	subs r1, #0xa
 	strh r0, [r5, r1]
-	bl func_02081980
+	bl MATH_CountPopulation
 	ldr r1, data_0207d440 @ =0x00000812
 	strh r0, [r5, r1]
 	ldr r2, [sp, #0xc]
@@ -582,7 +582,7 @@ func_0207d2a0: @ 0x0207d2a0
 	str r0, [sp, #8]
 	ldrh r3, [r5, r3]
 	ldr r0, data_0207d454 @ =0x0207d6f1
-	bl func_0207d060
+	bl WMi_SetMPData
 	cmp r0, #7
 	bne .L0207d3ee
 	movs r0, #2
@@ -791,7 +791,7 @@ func_0207d49c: @ 0x0207d49c
 	ldrh r3, [r5, r3]
 	ldr r0, data_0207d6d8 @ =0x0207d6f1
 	adds r2, r5, r2
-	bl func_0207d060
+	bl WMi_SetMPData
 	cmp r0, #7
 	bne .L0207d572
 	lsls r1, r6, #1
@@ -968,7 +968,7 @@ func_0207d49c: @ 0x0207d49c
 	str r0, [sp, #8]
 	ldrh r3, [r5, r3]
 	ldr r0, data_0207d6d8 @ =0x0207d6f1
-	bl func_0207d060
+	bl WMi_SetMPData
 	ldr r2, data_0207d6e8 @ =0x0000080a
 	ldrh r1, [r5, r2]
 	adds r3, r1, #1
@@ -1420,7 +1420,7 @@ func_0207d96c: @ 0x0207d96c
 	str r0, [sp, #8]
 	ldrh r3, [r4, r3]
 	ldr r0, data_0207da58 @ =0x0207d6f1
-	bl func_0207d060
+	bl WMi_SetMPData
 	cmp r0, #7
 	bne .L0207da34
 	lsls r0, r6, #1
@@ -1511,7 +1511,7 @@ func_0207daa0: @ 0x0207daa0
 	subs3 r0, r0, 1
 	ands r0, r1
 	adds r4, r2, #0
-	bl func_02081980
+	bl MATH_CountPopulation
 	movs r1, #0x81
 	lsls r1, r1, #4
 	ldrh r1, [r5, r1]
@@ -1539,8 +1539,8 @@ func_0207dad4: @ 0x0207dad4
 data_0207dad8: @ 0x0207dad8
 	.word func_0207d468
 
-	thumb_func_start func_0207dadc
-func_0207dadc: @ 0x0207dadc
+	thumb_func_start WM_SetWEPKey
+WM_SetWEPKey: @ 0x0207dadc
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -1566,20 +1566,20 @@ func_0207dadc: @ 0x0207dadc
 .L0207db08:
 	movs r0, #0x14
 	adds r1, r6, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r0, #0x14
 	movs r1, #2
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207db22
 	movs r0, #2
 .L0207db22:
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_0207db24
-func_0207db24: @ 0x0207db24
+	thumb_func_start WM_SetWEPKeyEx
+WM_SetWEPKeyEx: @ 0x0207db24
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r5, r1, #0
@@ -1606,21 +1606,21 @@ func_0207db24: @ 0x0207db24
 .L0207db52:
 	movs r0, #0x27
 	adds r1, r7, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r0, #0x27
 	movs r1, #3
 	adds r2, r5, #0
 	adds r3, r4, #0
 	str r6, [sp]
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207db6e
 	movs r0, #2
 .L0207db6e:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0207db70
-func_0207db70: @ 0x0207db70
+	thumb_func_start WM_SetGameInfo
+WM_SetGameInfo: @ 0x0207db70
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r7, r0, #0
@@ -1654,7 +1654,7 @@ func_0207db70: @ 0x0207db70
 	blx DC_StoreRange
 	movs r0, #0x18
 	adds r1, r7, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	str r6, [sp]
 	add r0, sp, #0x10
 	ldrh r1, [r0, #0x10]
@@ -1665,7 +1665,7 @@ func_0207db70: @ 0x0207db70
 	movs r1, #5
 	str r0, [sp, #8]
 	movs r0, #0x18
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207dbd6
 	movs r0, #2
@@ -1676,8 +1676,8 @@ func_0207db70: @ 0x0207db70
 data_0207dbdc: @ 0x0207dbdc
 	.word 0x020de3a0
 
-	thumb_func_start func_0207dbe0
-func_0207dbe0: @ 0x0207dbe0
+	thumb_func_start WM_SetBeaconIndication
+WM_SetBeaconIndication: @ 0x0207dbe0
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1693,19 +1693,19 @@ func_0207dbe0: @ 0x0207dbe0
 .L0207dbfa:
 	movs r0, #0x19
 	adds r1, r5, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r0, #0x19
 	movs r1, #1
 	adds r2, r4, #0
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207dc12
 	movs r0, #2
 .L0207dc12:
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0207dc14
-func_0207dc14: @ 0x0207dc14
+	thumb_func_start WM_SetLifeTime
+WM_SetLifeTime: @ 0x0207dc14
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -1717,7 +1717,7 @@ func_0207dc14: @ 0x0207dc14
 	bne .L0207dc4a
 	movs r0, #0x1d
 	adds r1, r5, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	str r4, [sp]
 	add r0, sp, #0x10
 	ldrh r0, [r0, #0x10]
@@ -1726,7 +1726,7 @@ func_0207dc14: @ 0x0207dc14
 	str r0, [sp, #4]
 	movs r0, #0x1d
 	adds r3, r7, #0
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207dc4a
 	movs r0, #2
@@ -1751,7 +1751,7 @@ func_0207dc50: @ 0x0207dc50
 	bne .L0207dc94
 	movs r0, #0x1e
 	adds r1, r7, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r0, #0x1e
 	add r1, sp, #0
 	strh r0, [r1]
@@ -1771,8 +1771,8 @@ func_0207dc50: @ 0x0207dc50
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0207dc98
-func_0207dc98: @ 0x0207dc98
+	thumb_func_start WM_SetEntry
+WM_SetEntry: @ 0x0207dc98
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1784,11 +1784,11 @@ func_0207dc98: @ 0x0207dc98
 	bne .L0207dcc4
 	movs r0, #0x21
 	adds r1, r5, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r0, #0x21
 	movs r1, #1
 	adds r2, r4, #0
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207dcc4
 	movs r0, #2
@@ -5235,7 +5235,7 @@ func_0207f610: @ 0x0207f610
 	movs r0, #0
 	movs r2, #0x70
 	adds r3, r4, #0
-	bl func_0207db70
+	bl WM_SetGameInfo
 	add sp, #8
 	movs r0, #0
 	pop {r4, pc}
@@ -5428,7 +5428,7 @@ func_0207f6c0: @ 0x0207f6c0
 	ldr r3, [sp, #8]
 	movs r0, #0
 	movs r2, #0x70
-	bl func_0207db70
+	bl WM_SetGameInfo
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 data_0207f7a8: @ 0x0207f7a8
@@ -5649,7 +5649,7 @@ func_0207f7e8: @ 0x0207f7e8
 	ldr r1, data_0207f990 @ =0x020de480
 	movs r0, #0
 	movs r2, #0x70
-	bl func_0207db70
+	bl WM_SetGameInfo
 	ldr r0, data_0207f968 @ =0x020de440
 	ldr r1, [r0, #0x10]
 	cmp r1, #1
@@ -5801,7 +5801,7 @@ func_0207fa38: @ 0x0207fa38
 	ldrh r2, [r3, #2]
 	ldrh r3, [r3]
 	ldr r0, data_0207fa64 @ =0x0207fa6d
-	bl func_0207dc14
+	bl WM_SetLifeTime
 	adds r1, r0, #0
 	movs r0, #0x1d
 	bl func_02080ca4
@@ -5892,7 +5892,7 @@ func_0207fa6c: @ 0x0207fa6c
 	ldr r1, data_0207fdf4 @ =0x020e3ee0
 	ldr r0, data_0207fdfc @ =0x0207fa6d
 	ldr r1, [r1, #8]
-	bl func_0207ca9c
+	bl WM_SetParentParameter
 	adds r1, r0, #0
 	movs r0, #7
 	bl func_02080ca4
@@ -5908,7 +5908,7 @@ func_0207fa6c: @ 0x0207fa6c
 	blx r2
 	ldr r0, data_0207fdfc @ =0x0207fa6d
 	movs r1, #1
-	bl func_0207dbe0
+	bl WM_SetBeaconIndication
 	adds r1, r0, #0
 	movs r0, #0x19
 	bl func_02080ca4
@@ -5932,7 +5932,7 @@ func_0207fa6c: @ 0x0207fa6c
 	ldr r1, data_0207fe00 @ =0x020a09b4
 	ldr r0, data_0207fdfc @ =0x0207fa6d
 	ldr r1, [r1, #0xc]
-	bl func_0207cb5c
+	bl WM_StartParent
 	adds r1, r0, #0
 	movs r0, #8
 	bl func_02080ca4
@@ -6270,7 +6270,7 @@ func_0207fa6c: @ 0x0207fa6c
 	subs3 r0, r0, 2
 	strh r2, [r1, r0]
 	ldr r0, data_0207fdfc @ =0x0207fa6d
-	bl func_0207ca74
+	bl WM_End
 	adds r1, r0, #0
 	movs r0, #2
 	bl func_02080ca4
@@ -6560,7 +6560,7 @@ func_0207ff60: @ 0x0207ff60
 	ldrh r2, [r3, #2]
 	ldrh r3, [r3]
 	ldr r0, data_02080290 @ =0x0207ff61
-	bl func_0207dc14
+	bl WM_SetLifeTime
 	adds r1, r0, #0
 	movs r0, #0x1d
 	bl func_02080ca4
@@ -7141,7 +7141,7 @@ data_020802a0: @ 0x020802a0
 	subs r0, r1, #2
 	strh r3, [r2, r0]
 	ldr r0, data_020804d0 @ =0x0207ff61
-	bl func_0207ca74
+	bl WM_End
 	adds r1, r0, #0
 	movs r0, #2
 	bl func_02080ca4
@@ -7564,7 +7564,7 @@ func_02080728: @ 0x02080728
 	ldrh r2, [r4]
 	ldr r0, [r4, #4]
 	ldr r1, [r1, r5]
-	bl func_0207ca18
+	bl WM_Initialize
 	cmp r0, #4
 	beq .L0208075a
 	cmp r0, #2
@@ -7816,7 +7816,7 @@ func_02080950: @ 0x02080950
 	ldr r1, [r0, #8]
 	ldr r0, data_02080978 @ =0x00000508
 	ldr r0, [r1, r0]
-	bl func_0207ca50
+	bl WM_Reset
 	adds r4, r0, #0
 	movs r0, #1
 	adds r1, r4, #0
@@ -7930,7 +7930,7 @@ func_02080a2c: @ 0x02080a2c
 	adds r5, r0, #0
 	ldr r0, data_02080b1c @ =0x0207fa6d
 	adds r1, r5, #0
-	bl func_0207cdd4
+	bl WM_Disconnect
 	cmp r5, #0
 	beq .L02080b18
 	cmp r5, #0x10
@@ -8088,7 +8088,7 @@ func_02080b4c: @ 0x02080b4c
 	movs r1, #3
 	str r1, [sp, #8]
 	movs r1, #0
-	bl func_0207d060
+	bl WMi_SetMPData
 	adds r4, r0, #0
 	movs r0, #0xf
 	adds r1, r4, #0

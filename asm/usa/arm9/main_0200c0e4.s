@@ -66,7 +66,7 @@ func_0200c0e4: @ 0x0200c0e4
 	movs r0, #0x2c
 	strh r0, [r2, #4]
 	ldr r0, data_0200c1ec @ =0x0200c295
-	bl func_0207b3a0
+	bl WM_SetParentParameter
 	ldr r1, data_0200c1e0 @ =0x020a2d00
 	cmp r0, #2
 	str r0, [r1, #0x4c]
@@ -371,7 +371,7 @@ func_0200c374: @ 0x0200c374
 	cmp r2, #0
 	beq .L0200c3ba
 	ldr r0, data_0200c3c4 @ =0x0200c3d1
-	bl func_0207ba38
+	bl WM_EndMP
 	ldr r1, data_0200c3c8 @ =0x020a2d00
 	cmp r0, #2
 	str r0, [r1, #0x4c]
@@ -382,7 +382,7 @@ func_0200c374: @ 0x0200c374
 	cmp r2, #0
 	beq .L0200c3ba
 	ldr r0, data_0200c3cc @ =0x0200c3f1
-	bl func_0207b4a8
+	bl WM_EndParent
 	ldr r1, data_0200c3c8 @ =0x020a2d00
 	cmp r0, #2
 	str r0, [r1, #0x4c]
@@ -548,7 +548,7 @@ func_0200c410: @ 0x0200c410
 	cmp r1, #0
 	beq .L0200c4fe
 	ldr r0, data_0200c524 @ =0x0200c675
-	bl func_0207b62c
+	bl WM_EndScan
 	ldr r1, data_0200c520 @ =0x020a2d00
 	cmp r0, #2
 	str r0, [r1, #0x4c]
@@ -997,7 +997,7 @@ func_0200c850: @ 0x0200c850
 	cmp r2, #0
 	beq .L0200c896
 	ldr r0, data_0200c8a0 @ =0x0200c8ad
-	bl func_0207ba38
+	bl WM_EndMP
 	ldr r1, data_0200c8a4 @ =0x020a2d00
 	cmp r0, #2
 	str r0, [r1, #0x4c]
@@ -1008,7 +1008,7 @@ func_0200c850: @ 0x0200c850
 	cmp r2, #0
 	beq .L0200c896
 	ldr r0, data_0200c8a8 @ =0x0200c8cd
-	bl func_0207b6d8
+	bl WM_Disconnect
 	ldr r1, data_0200c8a4 @ =0x020a2d00
 	cmp r0, #2
 	str r0, [r1, #0x4c]
@@ -1083,7 +1083,7 @@ func_0200c8ec: @ 0x0200c8ec
 	cmp r2, #0
 	beq .L0200c95a
 	ldr r0, data_0200c964 @ =0x0200c971
-	bl func_0207b2f4
+	bl WM_PowerOff
 	ldr r1, data_0200c968 @ =0x020a2d00
 	cmp r0, #2
 	str r0, [r1, #0x4c]
@@ -1092,7 +1092,7 @@ func_0200c8ec: @ 0x0200c8ec
 	pop {r3, pc}
 .L0200c920:
 	ldr r0, data_0200c96c @ =0x0200c991
-	bl func_0207b2a4
+	bl WM_Disable
 	ldr r1, data_0200c968 @ =0x020a2d00
 	cmp r0, #2
 	str r0, [r1, #0x4c]

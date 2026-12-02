@@ -7756,7 +7756,7 @@ ov02_func_020ec884: @ 0x020ec884
 	bl Progress_GetField00
 	ldr r1, ov02_data_020eca34 @ =0x00088888
 	ands r0, r1
-	bl func_02081980
+	bl MATH_CountPopulation
 	ldr r1, ov02_data_020eca1c @ =0x00000684
 	str r0, [r4, r1]
 .Lov02_020ec912:

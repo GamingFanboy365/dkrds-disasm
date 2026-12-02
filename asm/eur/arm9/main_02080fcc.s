@@ -312,8 +312,8 @@ func_020811b8: @ 0x020811b8
 data_020811f4: @ 0x020811f4
 	.word 0x020e3f24
 
-	thumb_func_start func_020811f8
-func_020811f8: @ 0x020811f8
+	thumb_func_start CTRDGi_InitCommon
+CTRDGi_InitCommon: @ 0x020811f8
 	push {r3, lr}
 	movs r0, #0
 	str r0, [sp]
@@ -647,8 +647,8 @@ func_02081424: @ 0x02081424
 data_02081458: @ 0x02081458
 	.word 0x020e3f38
 
-	thumb_func_start func_0208145c
-func_0208145c: @ 0x0208145c
+	thumb_func_start CTRDG_Init
+CTRDG_Init: @ 0x0208145c
 	push {r3, r4, r5, lr}
 	ldr r0, data_020814c0 @ =0x020e3f40
 	ldr r1, [r0, #8]
@@ -656,7 +656,7 @@ func_0208145c: @ 0x0208145c
 	bne .L020814be
 	movs r1, #1
 	str r1, [r0, #8]
-	bl func_020811f8
+	bl CTRDGi_InitCommon
 	ldr r0, data_020814c0 @ =0x020e3f40
 	movs r1, #0
 	str r1, [r0, #0xc]
@@ -1348,8 +1348,8 @@ func_02081950: @ 0x02081950
 	adds r0, r2, #0
 	bx lr
 
-	thumb_func_start func_02081980
-func_02081980: @ 0x02081980
+	thumb_func_start MATH_CountPopulation
+MATH_CountPopulation: @ 0x02081980
 	ldr r1, data_020819ac @ =0x55555555
 	lsrs r2, r0, #1
 	ands r1, r2

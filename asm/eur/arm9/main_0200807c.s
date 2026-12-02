@@ -3634,7 +3634,7 @@ func_02009a5c: @ 0x02009a5c
 	adds r2, r3, r2
 	lsls r3, r4, #0x10
 	lsrs r3, r3, #0x10
-	bl func_0207d060
+	bl WMi_SetMPData
 	cmp r0, #2
 	beq .L02009aaa
 	bl func_02009a40
@@ -8249,7 +8249,7 @@ NetSession_SetPlayerName: @ 0x0200bb48
 	ldr r0, data_0200bbcc @ =0x0200c285
 	ldr r1, data_0200bbd0 @ =0x020a5a40
 	ldr r3, [r3, #8]
-	bl func_0207db70
+	bl WM_SetGameInfo
 .L0200bbb4:
 	add sp, #8
 	pop {r3, r4, r5, pc}
@@ -8313,7 +8313,7 @@ NetSession_RemovePlayer: @ 0x0200bbd4
 	ldr r0, data_0200bc40 @ =0x0200c285
 	ldr r1, data_0200bc44 @ =0x020a5a40
 	ldr r3, [r3, #8]
-	bl func_0207db70
+	bl WM_SetGameInfo
 .L0200bc2a:
 	add sp, #8
 	pop {r3, r4, r5, pc}
@@ -8491,7 +8491,7 @@ func_0200bd2c: @ 0x0200bd2c
 	push {r3, lr}
 	ldr r0, data_0200bd4c @ =0x0200c26d
 	movs r1, #0
-	bl func_0207dc98
+	bl WM_SetEntry
 	ldr r1, data_0200bd50 @ =0x020a5a20
 	cmp r0, #2
 	str r0, [r1, #0x4c]
@@ -8561,7 +8561,7 @@ func_0200bd98: @ 0x0200bd98
 	ldr r0, data_0200bdcc @ =0x0200bdd5
 	lsrs r3, r3, #0x10
 	str r1, [sp, #8]
-	bl func_0207d060
+	bl WMi_SetMPData
 	cmp r0, #2
 	beq .L0200bdbe
 	add sp, #0xc
@@ -8702,7 +8702,7 @@ func_0200be38: @ 0x0200be38
 	bl func_0205eb8c
 .L0200be96:
 	ldr r0, data_0200bf50 @ =0x0200c015
-	bl func_0207ca50
+	bl WM_Reset
 	ldr r1, data_0200bf54 @ =0x020a5a20
 	cmp r0, #2
 	str r0, [r1, #0x4c]
@@ -8822,7 +8822,7 @@ func_0200bf5c: @ 0x0200bf5c
 .L0200bf7c:
 	ldr r0, data_0200bfcc @ =0x020a4020
 	movs r1, #1
-	bl func_0207be68
+	bl WM_Init
 	ldr r1, data_0200bfd0 @ =0x020a5a20
 	cmp r0, #0
 	str r0, [r1, #0x4c]
@@ -8835,7 +8835,7 @@ func_0200bf5c: @ 0x0200bf5c
 	pop {r3, pc}
 .L0200bf9a:
 	ldr r0, data_0200bfd4 @ =0x0200bfdd
-	bl func_0207c968
+	bl WM_Enable
 	ldr r1, data_0200bfd0 @ =0x020a5a20
 	cmp r0, #2
 	str r0, [r1, #0x4c]
@@ -8844,7 +8844,7 @@ func_0200bf5c: @ 0x0200bf5c
 	pop {r3, pc}
 .L0200bfae:
 	ldr r0, data_0200bfd8 @ =0x0200bff9
-	bl func_0207c9c8
+	bl WM_PowerOn
 	ldr r1, data_0200bfd0 @ =0x020a5a20
 	cmp r0, #2
 	str r0, [r1, #0x4c]

@@ -593,7 +593,7 @@
 	.type MI_CpuCopy8, %function
 	.thumb_set func_0207a548, 0x0207a549
 	.thumb_set func_0207dcc8, 0x0207dcc9
-	.thumb_set func_02081980, 0x02081981
+	.thumb_set MATH_CountPopulation, 0x02081981
 	.set _ll_mul, 0x0208ad54
 	.type _ll_mul, %function
 	.thumb_set func_0208c5f0, 0x0208c5f1

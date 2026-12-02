@@ -6313,8 +6313,8 @@ CARDi_SendtoPxi: @ 0x0207be38
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207be68
-func_0207be68: @ 0x0207be68
+	thumb_func_start WM_Init
+WM_Init: @ 0x0207be68
 	push {r3, lr}
 	movs r2, #0xf
 	lsls r2, r2, #8
@@ -6516,8 +6516,8 @@ func_0207bfbc: @ 0x0207bfbc
 data_0207c000: @ 0x0207c000
 	.word 0x020dd900
 
-	thumb_func_start func_0207c004
-func_0207c004: @ 0x0207c004
+	thumb_func_start WMi_GetSystemWork
+WMi_GetSystemWork: @ 0x0207c004
 	ldr r2, data_0207c010 @ =0x020dd900
 	lsls r0, r0, #2
 	ldr r2, [r2, #4]
@@ -6559,8 +6559,8 @@ func_0207c014: @ 0x0207c014
 data_0207c04c: @ 0x0207c04c
 	.word 0x020dd908
 
-	thumb_func_start func_0207c050
-func_0207c050: @ 0x0207c050
+	thumb_func_start WMi_SendCommand
+WMi_SendCommand: @ 0x0207c050
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
@@ -7801,8 +7801,8 @@ func_0207c920: @ 0x0207c920
 data_0207c964: @ 0x0207c964
 	.word data_020a09a4
 
-	thumb_func_start func_0207c968
-func_0207c968: @ 0x0207c968
+	thumb_func_start WM_Enable
+WM_Enable: @ 0x0207c968
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7813,7 +7813,7 @@ func_0207c968: @ 0x0207c968
 	bne .L0207c99c
 	movs r0, #3
 	adds r1, r4, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	bl func_0207c118
 	adds r3, r0, #0
 	ldr r0, [r3, #0x10]
@@ -7821,7 +7821,7 @@ func_0207c968: @ 0x0207c968
 	movs r0, #3
 	ldm r3, {r2, r3}
 	adds r1, r0, #0
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207c99c
 	movs r0, #2
@@ -7829,8 +7829,8 @@ func_0207c968: @ 0x0207c968
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start func_0207c9a0
-func_0207c9a0: @ 0x0207c9a0
+	thumb_func_start WM_Disable
+WM_Disable: @ 0x0207c9a0
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1
@@ -7840,18 +7840,18 @@ func_0207c9a0: @ 0x0207c9a0
 	bne .L0207c9c6
 	movs r0, #4
 	adds r1, r4, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r0, #4
 	movs r1, #0
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207c9c6
 	movs r0, #2
 .L0207c9c6:
 	pop {r4, pc}
 
-	thumb_func_start func_0207c9c8
-func_0207c9c8: @ 0x0207c9c8
+	thumb_func_start WM_PowerOn
+WM_PowerOn: @ 0x0207c9c8
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1
@@ -7861,18 +7861,18 @@ func_0207c9c8: @ 0x0207c9c8
 	bne .L0207c9ee
 	movs r0, #5
 	adds r1, r4, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r0, #5
 	movs r1, #0
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207c9ee
 	movs r0, #2
 .L0207c9ee:
 	pop {r4, pc}
 
-	thumb_func_start func_0207c9f0
-func_0207c9f0: @ 0x0207c9f0
+	thumb_func_start WM_PowerOff
+WM_PowerOff: @ 0x0207c9f0
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1
@@ -7882,28 +7882,28 @@ func_0207c9f0: @ 0x0207c9f0
 	bne .L0207ca16
 	movs r0, #6
 	adds r1, r4, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r0, #6
 	movs r1, #0
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207ca16
 	movs r0, #2
 .L0207ca16:
 	pop {r4, pc}
 
-	thumb_func_start func_0207ca18
-func_0207ca18: @ 0x0207ca18
+	thumb_func_start WM_Initialize
+WM_Initialize: @ 0x0207ca18
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r1, #0
 	adds r1, r2, #0
-	bl func_0207be68
+	bl WM_Init
 	cmp r0, #0
 	bne .L0207ca4a
 	movs r0, #0
 	adds r1, r4, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	bl func_0207c118
 	adds r3, r0, #0
 	ldr r0, [r3, #0x10]
@@ -7911,7 +7911,7 @@ func_0207ca18: @ 0x0207ca18
 	str r0, [sp]
 	ldm r3, {r2, r3}
 	movs r0, #0
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207ca4a
 	movs r0, #2
@@ -7920,8 +7920,8 @@ func_0207ca18: @ 0x0207ca18
 	pop {r3, r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207ca50
-func_0207ca50: @ 0x0207ca50
+	thumb_func_start WM_Reset
+WM_Reset: @ 0x0207ca50
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0207c138
@@ -7929,18 +7929,18 @@ func_0207ca50: @ 0x0207ca50
 	bne .L0207ca72
 	movs r0, #1
 	adds r1, r4, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r0, #1
 	movs r1, #0
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207ca72
 	movs r0, #2
 .L0207ca72:
 	pop {r4, pc}
 
-	thumb_func_start func_0207ca74
-func_0207ca74: @ 0x0207ca74
+	thumb_func_start WM_End
+WM_End: @ 0x0207ca74
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1
@@ -7950,18 +7950,18 @@ func_0207ca74: @ 0x0207ca74
 	bne .L0207ca9a
 	movs r0, #2
 	adds r1, r4, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r0, #2
 	movs r1, #0
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207ca9a
 	movs r0, #2
 .L0207ca9a:
 	pop {r4, pc}
 
-	thumb_func_start func_0207ca9c
-func_0207ca9c: @ 0x0207ca9c
+	thumb_func_start WM_SetParentParameter
+WM_SetParentParameter: @ 0x0207ca9c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -8019,7 +8019,7 @@ func_0207ca9c: @ 0x0207ca9c
 	bl func_0207cb2c
 	movs r0, #7
 	adds r1, r5, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	adds r0, r4, #0
 	movs r1, #0x40
 	blx DC_StoreRange
@@ -8032,7 +8032,7 @@ func_0207ca9c: @ 0x0207ca9c
 	movs r0, #7
 	movs r1, #1
 	adds r2, r4, #0
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207cb2a
 	movs r0, #2
@@ -8071,8 +8071,8 @@ func_0207cb2c: @ 0x0207cb2c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207cb5c
-func_0207cb5c: @ 0x0207cb5c
+	thumb_func_start WM_StartParent
+WM_StartParent: @ 0x0207cb5c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -8090,11 +8090,11 @@ func_0207cb5c: @ 0x0207cb5c
 	str r2, [r0, r1]
 	movs r0, #8
 	adds r1, r5, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r0, #8
 	movs r1, #1
 	adds r2, r4, #0
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207cb96
 	movs r0, #2
@@ -8108,10 +8108,10 @@ func_0207cb98: @ 0x0207cb98
 	bx r3
 	.byte 0xc0, 0x46
 data_0207cba0: @ 0x0207cba0
-	.word func_0207cb5c
+	.word WM_StartParent
 
-	thumb_func_start func_0207cba4
-func_0207cba4: @ 0x0207cba4
+	thumb_func_start WM_EndParent
+WM_EndParent: @ 0x0207cba4
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1
@@ -8121,10 +8121,10 @@ func_0207cba4: @ 0x0207cba4
 	bne .L0207cbca
 	movs r0, #9
 	adds r1, r4, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r0, #9
 	movs r1, #0
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207cbca
 	movs r0, #2
@@ -8169,7 +8169,7 @@ func_0207cbcc: @ 0x0207cbcc
 .L0207cc0a:
 	movs r0, #0xa
 	adds r1, r5, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r1, #0xa
 	add r0, sp, #0
 	strh r1, [r0]
@@ -8272,7 +8272,7 @@ func_0207cc50: @ 0x0207cc50
 .L0207ccca:
 	movs r0, #0x26
 	adds r1, r5, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r1, #0x26
 	add r0, sp, #0
 	strh r1, [r0]
@@ -8315,8 +8315,8 @@ func_0207cc50: @ 0x0207cc50
 data_0207cd24: @ 0x0207cd24
 	.word 0x0000fffe
 
-	thumb_func_start func_0207cd28
-func_0207cd28: @ 0x0207cd28
+	thumb_func_start WM_EndScan
+WM_EndScan: @ 0x0207cd28
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1
@@ -8326,10 +8326,10 @@ func_0207cd28: @ 0x0207cd28
 	bne .L0207cd4e
 	movs r0, #0xb
 	adds r1, r4, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r0, #0xb
 	movs r1, #0
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207cd4e
 	movs r0, #2
@@ -8368,7 +8368,7 @@ func_0207cd50: @ 0x0207cd50
 	str r1, [r0, r2]
 	movs r0, #0xc
 	adds r1, r7, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r1, #0xc
 	add r0, sp, #0
 	strh r1, [r0]
@@ -8402,8 +8402,8 @@ func_0207cd50: @ 0x0207cd50
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207cdd4
-func_0207cdd4: @ 0x0207cdd4
+	thumb_func_start WM_Disconnect
+WM_Disconnect: @ 0x0207cdd4
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -8460,12 +8460,12 @@ func_0207cdd4: @ 0x0207cdd4
 .L0207ce3c:
 	movs r0, #0xd
 	adds r1, r6, #0
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r1, #1
 	adds r2, r1, #0
 	lsls r2, r5
 	movs r0, #0xd
-	bl func_0207c050
+	bl WMi_SendCommand
 	cmp r0, #0
 	bne .L0207ce56
 	movs r0, #2
@@ -8566,7 +8566,7 @@ func_0207ce60: @ 0x0207ce60
 .L0207cf10:
 	ldr r1, [sp]
 	movs r0, #0xe
-	bl func_0207c004
+	bl WMi_GetSystemWork
 	movs r0, #0
 	add r1, sp, #8
 	movs r2, #0x30

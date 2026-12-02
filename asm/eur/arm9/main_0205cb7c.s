@@ -4297,7 +4297,7 @@ func_0205eb8c: @ 0x0205eb8c
 	movs r1, #1
 	strb r1, [r0]
 	ldr r0, data_0205ec94 @ =0x0205eb81
-	bl func_0207c9a0
+	bl WM_Disable
 	cmp r0, #2
 	beq .L0205eba4
 	ldr r0, data_0205ec90 @ =0x020d5818

@@ -3099,7 +3099,7 @@ func_0206ab48: @ 0x0206ab48
 	movs r1, #1
 	strb r1, [r0]
 	ldr r0, data_0206ab88 @ =0x02069fad
-	bl func_0207ca50
+	bl WM_Reset
 	cmp r0, #2
 	beq .L0206ab7a
 	movs r0, #0xb
@@ -3864,7 +3864,7 @@ func_0206b1ac: @ 0x0206b1ac
 	b .L0206b25e
 .L0206b216:
 	ldr r0, data_0206b27c @ =0x0206a211
-	bl func_0207d25c
+	bl WM_EndDCF
 	cmp r0, #2
 	beq .L0206b22a
 	cmp r0, #3
@@ -4057,7 +4057,7 @@ func_0206b280: @ 0x0206b280
 	ldr r0, data_0206b418 @ =0x0206a8ad
 	movs r2, #0x50
 	adds r3, r1, #0
-	bl func_0207dc14
+	bl WM_SetLifeTime
 	cmp r0, #2
 	beq .L0206b3aa
 	cmp r0, #3
@@ -4392,7 +4392,7 @@ func_0206b5e0: @ 0x0206b5e0
 	bx r3
 .L0206b630:
 	ldr r0, data_0206b690 @ =0x0206a8ad
-	bl func_0207c9f0
+	bl WM_PowerOff
 	cmp r0, #2
 	beq .L0206b644
 	cmp r0, #3
@@ -4498,7 +4498,7 @@ func_0206b698: @ 0x0206b698
 	ldr r1, [r0, r1]
 	lsls r1, r1, #0x10
 	lsrs r1, r1, #0x10
-	bl func_0207be68
+	bl WM_Init
 	cmp r0, #6
 	bhi .L0206b74a
 	adds r0, r0, r0
@@ -5333,7 +5333,7 @@ func_0206bd70: @ 0x0206bd70
 	adds r2, r4, r2
 	lsls r3, r6, #0x10
 	lsrs r3, r3, #0x10
-	bl func_0207d1e0
+	bl WM_SetDCFData
 	cmp r0, #8
 	bhi .L0206be2a
 	adds r0, r0, r0
@@ -5491,7 +5491,7 @@ func_0206bf50: @ 0x0206bf50
 	ldr r2, data_0206bfac @ =0x00000f00
 	adds r2, r4, r2
 	movs r3, #0
-	bl func_0207d1e0
+	bl WM_SetDCFData
 	cmp r0, #2
 	beq .L0206bf90
 	ldr r0, data_0206bfa0 @ =0x020d73dc

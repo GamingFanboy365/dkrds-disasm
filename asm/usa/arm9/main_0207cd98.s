@@ -2394,7 +2394,7 @@ func_0207df10: @ 0x0207df10
 	movs r0, #0
 	movs r2, #0x70
 	adds r3, r4, #0
-	bl func_0207c474
+	bl WM_SetGameInfo
 	add sp, #8
 	movs r0, #0
 	pop {r4, pc}
@@ -2587,7 +2587,7 @@ func_0207dfc0: @ 0x0207dfc0
 	ldr r3, [sp, #8]
 	movs r0, #0
 	movs r2, #0x70
-	bl func_0207c474
+	bl WM_SetGameInfo
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 data_0207e0a8: @ 0x0207e0a8
@@ -2808,7 +2808,7 @@ func_0207e0e8: @ 0x0207e0e8
 	ldr r1, data_0207e290 @ =0x020dbb60
 	movs r0, #0
 	movs r2, #0x70
-	bl func_0207c474
+	bl WM_SetGameInfo
 	ldr r0, data_0207e268 @ =0x020dbb20
 	ldr r1, [r0, #0x10]
 	cmp r1, #1
@@ -2960,7 +2960,7 @@ func_0207e338: @ 0x0207e338
 	ldrh r2, [r3, #2]
 	ldrh r3, [r3]
 	ldr r0, data_0207e364 @ =0x0207e36d
-	bl func_0207c518
+	bl WM_SetLifeTime
 	adds r1, r0, #0
 	movs r0, #0x1d
 	bl func_0207f5a4
@@ -3051,7 +3051,7 @@ func_0207e36c: @ 0x0207e36c
 	ldr r1, data_0207e6f4 @ =0x020e15c0
 	ldr r0, data_0207e6fc @ =0x0207e36d
 	ldr r1, [r1, #8]
-	bl func_0207b3a0
+	bl WM_SetParentParameter
 	adds r1, r0, #0
 	movs r0, #7
 	bl func_0207f5a4
@@ -3067,7 +3067,7 @@ func_0207e36c: @ 0x0207e36c
 	blx r2
 	ldr r0, data_0207e6fc @ =0x0207e36d
 	movs r1, #1
-	bl func_0207c4e4
+	bl WM_SetBeaconIndication
 	adds r1, r0, #0
 	movs r0, #0x19
 	bl func_0207f5a4
@@ -3091,7 +3091,7 @@ func_0207e36c: @ 0x0207e36c
 	ldr r1, data_0207e700 @ =0x0209dc7c
 	ldr r0, data_0207e6fc @ =0x0207e36d
 	ldr r1, [r1, #0xc]
-	bl func_0207b460
+	bl WM_StartParent
 	adds r1, r0, #0
 	movs r0, #8
 	bl func_0207f5a4
@@ -3429,7 +3429,7 @@ func_0207e36c: @ 0x0207e36c
 	subs3 r0, r0, 2
 	strh r2, [r1, r0]
 	ldr r0, data_0207e6fc @ =0x0207e36d
-	bl func_0207b378
+	bl WM_End
 	adds r1, r0, #0
 	movs r0, #2
 	bl func_0207f5a4
@@ -3719,7 +3719,7 @@ func_0207e860: @ 0x0207e860
 	ldrh r2, [r3, #2]
 	ldrh r3, [r3]
 	ldr r0, data_0207eb90 @ =0x0207e861
-	bl func_0207c518
+	bl WM_SetLifeTime
 	adds r1, r0, #0
 	movs r0, #0x1d
 	bl func_0207f5a4
@@ -4300,7 +4300,7 @@ data_0207eba0: @ 0x0207eba0
 	subs r0, r1, #2
 	strh r3, [r2, r0]
 	ldr r0, data_0207edd0 @ =0x0207e861
-	bl func_0207b378
+	bl WM_End
 	adds r1, r0, #0
 	movs r0, #2
 	bl func_0207f5a4
@@ -4723,7 +4723,7 @@ func_0207f028: @ 0x0207f028
 	ldrh r2, [r4]
 	ldr r0, [r4, #4]
 	ldr r1, [r1, r5]
-	bl func_0207b31c
+	bl WM_Initialize
 	cmp r0, #4
 	beq .L0207f05a
 	cmp r0, #2
@@ -4975,7 +4975,7 @@ func_0207f250: @ 0x0207f250
 	ldr r1, [r0, #8]
 	ldr r0, data_0207f278 @ =0x00000508
 	ldr r0, [r1, r0]
-	bl func_0207b354
+	bl WM_Reset
 	adds r4, r0, #0
 	movs r0, #1
 	adds r1, r4, #0
@@ -5089,7 +5089,7 @@ func_0207f32c: @ 0x0207f32c
 	adds r5, r0, #0
 	ldr r0, data_0207f41c @ =0x0207e36d
 	adds r1, r5, #0
-	bl func_0207b6d8
+	bl WM_Disconnect
 	cmp r5, #0
 	beq .L0207f418
 	cmp r5, #0x10
@@ -5247,7 +5247,7 @@ func_0207f44c: @ 0x0207f44c
 	movs r1, #3
 	str r1, [sp, #8]
 	movs r1, #0
-	bl func_0207b964
+	bl WMi_SetMPData
 	adds r4, r0, #0
 	movs r0, #0xf
 	adds r1, r4, #0
@@ -6189,8 +6189,8 @@ func_0207fab8: @ 0x0207fab8
 data_0207faf4: @ 0x0207faf4
 	.word 0x020e1604
 
-	thumb_func_start func_0207faf8
-func_0207faf8: @ 0x0207faf8
+	thumb_func_start CTRDGi_InitCommon
+CTRDGi_InitCommon: @ 0x0207faf8
 	push {r3, lr}
 	movs r0, #0
 	str r0, [sp]
@@ -6524,8 +6524,8 @@ func_0207fd24: @ 0x0207fd24
 data_0207fd58: @ 0x0207fd58
 	.word 0x020e1618
 
-	thumb_func_start func_0207fd5c
-func_0207fd5c: @ 0x0207fd5c
+	thumb_func_start CTRDG_Init
+CTRDG_Init: @ 0x0207fd5c
 	push {r3, r4, r5, lr}
 	ldr r0, data_0207fdc0 @ =0x020e1620
 	ldr r1, [r0, #8]
@@ -6533,7 +6533,7 @@ func_0207fd5c: @ 0x0207fd5c
 	bne .L0207fdbe
 	movs r1, #1
 	str r1, [r0, #8]
-	bl func_0207faf8
+	bl CTRDGi_InitCommon
 	ldr r0, data_0207fdc0 @ =0x020e1620
 	movs r1, #0
 	str r1, [r0, #0xc]
@@ -7225,8 +7225,8 @@ func_02080250: @ 0x02080250
 	adds r0, r2, #0
 	bx lr
 
-	thumb_func_start func_02080280
-func_02080280: @ 0x02080280
+	thumb_func_start MATH_CountPopulation
+MATH_CountPopulation: @ 0x02080280
 	ldr r1, data_020802ac @ =0x55555555
 	lsrs r2, r0, #1
 	ands r1, r2

@@ -6487,7 +6487,7 @@ OS_Init: @ 0x02073bc8
 	bl func_02074764
 	bl OS_InitThread
 	blx OS_InitReset
-	bl func_0207fd5c
+	bl CTRDG_Init
 	bl func_0207a4b0
 	bl PM_Init
 	pop {r3, pc}

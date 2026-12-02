@@ -276,22 +276,22 @@
 	.thumb_set func_0207b114, 0x0207b115
 	.thumb_set func_0207b15c, 0x0207b15d
 	.thumb_set func_0207b224, 0x0207b225
-	.thumb_set func_0207b31c, 0x0207b31d
-	.thumb_set func_0207b354, 0x0207b355
-	.thumb_set func_0207b378, 0x0207b379
-	.thumb_set func_0207b3a0, 0x0207b3a1
+	.thumb_set WM_Initialize, 0x0207b31d
+	.thumb_set WM_Reset, 0x0207b355
+	.thumb_set WM_End, 0x0207b379
+	.thumb_set WM_SetParentParameter, 0x0207b3a1
 	.thumb_set func_0207b49c, 0x0207b49d
-	.thumb_set func_0207b4a8, 0x0207b4a9
+	.thumb_set WM_EndParent, 0x0207b4a9
 	.thumb_set func_0207b554, 0x0207b555
-	.thumb_set func_0207b6d8, 0x0207b6d9
+	.thumb_set WM_Disconnect, 0x0207b6d9
 	.thumb_set func_0207b8b8, 0x0207b8b9
-	.thumb_set func_0207ba38, 0x0207ba39
+	.thumb_set WM_EndMP, 0x0207ba39
 	.thumb_set func_0207bba4, 0x0207bba5
 	.thumb_set func_0207bda0, 0x0207bda1
 	.thumb_set func_0207c368, 0x0207c369
 	.thumb_set func_0207c3c4, 0x0207c3c5
 	.thumb_set func_0207c3d8, 0x0207c3d9
-	.thumb_set func_0207c3e0, 0x0207c3e1
+	.thumb_set WM_SetWEPKey, 0x0207c3e1
 	.thumb_set func_0207c554, 0x0207c555
 	.thumb_set func_0207c5e8, 0x0207c5e9
 	.thumb_set func_0207c608, 0x0207c609
