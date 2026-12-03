@@ -2417,3 +2417,25 @@
 0x0206ca04 NNSi_G2dFontGetStringWidth
 0x02080ec4 MBi_IsTaskBusy
 0x02080ed4 MBi_SetTask
+# propagated from usa arm9 by fingerprint
+0x020819e8 MATHi_CRC8Update
+0x02081a40 MATHi_CRC16UpdateRev
+0x02081a98 MATHi_CRC32UpdateRev
+0x02081b70 abort
+0x02081b88 exit
+0x02081d44 __fwrite
+0x020821c4 printf_parse_format
+0x02082714 printf_longlong2str
+0x02082928 printf_double2hex
+0x02082c60 printf_round_decimal
+0x02082d18 printf_float2str
+0x020837e0 __FileWrite
+0x02083824 printf
+0x0208469c raise
+0x02085b34 fwide
+0x02085ba8 wprintf_parse_format
+0x02085f3c wprintf_long2str
+0x020860ec wprintf_longlong2str
+0x02086304 wprintf_double2hex
+0x020865a0 wprintf_round_decimal
+0x02086658 wprintf_float2str

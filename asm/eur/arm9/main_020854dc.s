@@ -743,8 +743,8 @@ atoi: @ 0x02085b28
 data_02085b30: @ 0x02085b30
 	.word strtol
 
-	thumb_func_start func_02085b34
-func_02085b34: @ 0x02085b34
+	thumb_func_start fwide
+fwide: @ 0x02085b34
 	cmp r0, #0
 	beq .L02085b40
 	ldr r3, [r0, #4]
@@ -820,8 +820,8 @@ func_02085b94: @ 0x02085b94
 .L02085ba6:
 	bx lr
 
-	thumb_func_start func_02085ba8
-func_02085ba8: @ 0x02085ba8
+	thumb_func_start wprintf_parse_format
+wprintf_parse_format: @ 0x02085ba8
 	push {r4, r5, r6, r7}
 	sub sp, #0x10
 	adds r3, r0, #0
@@ -1348,8 +1348,8 @@ data_02085f10: @ 0x02085f10
 data_02085f38: @ 0x02085f38
 	.word 0x0000ffff
 
-	thumb_func_start func_02085f3c
-func_02085f3c: @ 0x02085f3c
+	thumb_func_start wprintf_long2str
+wprintf_long2str: @ 0x02085f3c
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
@@ -1590,8 +1590,8 @@ func_02085f3c: @ 0x02085f3c
 data_020860e8: @ 0x020860e8
 	.word 0x000001fd
 
-	thumb_func_start func_020860ec
-func_020860ec: @ 0x020860ec
+	thumb_func_start wprintf_longlong2str
+wprintf_longlong2str: @ 0x020860ec
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x28
@@ -1884,8 +1884,8 @@ func_020860ec: @ 0x020860ec
 data_02086300: @ 0x02086300
 	.word 0x000001fd
 
-	thumb_func_start func_02086304
-func_02086304: @ 0x02086304
+	thumb_func_start wprintf_double2hex
+wprintf_double2hex: @ 0x02086304
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x60
@@ -2067,7 +2067,7 @@ func_02086304: @ 0x02086304
 	subs r0, r6, r0
 	adds r1, r4, #0
 	ldm r5!, {r2, r3}
-	bl func_02085f3c
+	bl wprintf_long2str
 	ldr r1, [sp, #0xc]
 	cmp r1, #0x61
 	bne .L0208647c
@@ -2237,8 +2237,8 @@ data_02086598: @ 0x02086598
 data_0208659c: @ 0x0208659c
 	.word 0x000007ff
 
-	thumb_func_start func_020865a0
-func_020865a0: @ 0x020865a0
+	thumb_func_start wprintf_round_decimal
+wprintf_round_decimal: @ 0x020865a0
 	push {r4, r5, r6, r7}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -2348,8 +2348,8 @@ func_020865a0: @ 0x020865a0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02086658
-func_02086658: @ 0x02086658
+	thumb_func_start wprintf_float2str
+wprintf_float2str: @ 0x02086658
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x1fc
@@ -2598,7 +2598,7 @@ func_02086658: @ 0x02086658
 	ble .L02086828
 	ldr r1, [sp, #4]
 	add r0, sp, #0x18
-	bl func_020865a0
+	bl wprintf_round_decimal
 .L02086828:
 	add r2, sp, #0x14
 	movs r1, #6
@@ -2659,7 +2659,7 @@ func_02086658: @ 0x02086658
 	cmp r2, r1
 	ble .L02086890
 	add r0, sp, #0x18
-	bl func_020865a0
+	bl wprintf_round_decimal
 .L02086890:
 	add r1, sp, #0x14
 	movs r0, #6
@@ -2825,7 +2825,7 @@ data_02086908: @ 0x02086908
 	subs r1, r1, r3
 	add r0, sp, #0x18
 	subs r1, r2, r1
-	bl func_020865a0
+	bl wprintf_round_decimal
 	add r1, sp, #0x14
 	movs r0, #6
 	ldrsh r0, [r1, r0]
@@ -3068,7 +3068,7 @@ __wpformatter: @ 0x02086adc
 	ldr r0, [sp, #0x1c]
 	add r1, sp
 	add r2, sp, #0x40
-	bl func_02085ba8
+	bl wprintf_parse_format
 	str r0, [sp, #0xc]
 	add r0, sp, #0x38
 	ldrh r1, [r0, #0xe]
@@ -3254,7 +3254,7 @@ __wpformatter: @ 0x02086adc
 	ldr r0, [sp, #0x28]
 	ldr r1, [sp, #0x2c]
 	add r2, sp
-	bl func_020860ec
+	bl wprintf_longlong2str
 	adds r4, r0, #0
 	beq .L02086dc4
 	b .L02086cf0
@@ -3271,7 +3271,7 @@ __wpformatter: @ 0x02086adc
 	ldr r0, [sp, #0x30]
 	ldm r4!, {r2, r3}
 	add r1, sp
-	bl func_02085f3c
+	bl wprintf_long2str
 	adds r4, r0, #0
 	beq .L02086dc4
 .L02086cf0:
@@ -3386,7 +3386,7 @@ __wpformatter: @ 0x02086adc
 	ldr r0, [sp, #0x28]
 	ldr r1, [sp, #0x2c]
 	add r2, sp
-	bl func_020860ec
+	bl wprintf_longlong2str
 	adds r4, r0, #0
 	bne .L02086dc6
 .L02086dc4:
@@ -3406,7 +3406,7 @@ __wpformatter: @ 0x02086adc
 	ldr r0, [sp, #0x30]
 	ldm r4!, {r2, r3}
 	add r1, sp
-	bl func_02085f3c
+	bl wprintf_long2str
 	adds r4, r0, #0
 	beq .L02086ed0
 .L02086de8:
@@ -3462,7 +3462,7 @@ __wpformatter: @ 0x02086adc
 	ldr r0, [sp, #0x20]
 	ldr r1, [sp, #0x24]
 	add r2, sp
-	bl func_02086658
+	bl wprintf_float2str
 	adds r4, r0, #0
 	beq .L02086ed0
 	ldr r0, data_02086e94 @ =0x0000044e
@@ -3527,7 +3527,7 @@ data_02086e94: @ 0x02086e94
 	ldr r0, [sp, #0x10]
 	ldr r1, [sp, #0x14]
 	add r2, sp
-	bl func_02086304
+	bl wprintf_double2hex
 	adds r4, r0, #0
 	bne .L02086ed2
 .L02086ed0:

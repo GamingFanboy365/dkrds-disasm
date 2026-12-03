@@ -1410,8 +1410,8 @@ MATHi_CRC8InitTable: @ 0x020819b8
 	pop {r4, r5, r6, r7}
 	bx lr
 
-	thumb_func_start func_020819e8
-func_020819e8: @ 0x020819e8
+	thumb_func_start MATHi_CRC8Update
+MATHi_CRC8Update: @ 0x020819e8
 	push {r3, r4, r5, r6}
 	movs r4, #0
 	ldrb r6, [r1]
@@ -1466,8 +1466,8 @@ MATHi_CRC16InitTableRev: @ 0x02081a0c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02081a40
-func_02081a40: @ 0x02081a40
+	thumb_func_start MATHi_CRC16UpdateRev
+MATHi_CRC16UpdateRev: @ 0x02081a40
 	push {r4, r5, r6, r7}
 	movs r5, #0
 	ldrh r7, [r1]
@@ -1522,8 +1522,8 @@ MATHi_CRC32InitTableRev: @ 0x02081a68
 	pop {r4, r5, r6, r7}
 	bx lr
 
-	thumb_func_start func_02081a98
-func_02081a98: @ 0x02081a98
+	thumb_func_start MATHi_CRC32UpdateRev
+MATHi_CRC32UpdateRev: @ 0x02081a98
 	push {r4, r5, r6, r7}
 	movs r5, #0
 	ldr r7, [r1]
@@ -1558,7 +1558,7 @@ MATH_CalcCRC8: @ 0x02081ac0
 	strb r2, [r1]
 	add r1, sp, #0
 	adds r2, r4, #0
-	bl func_020819e8
+	bl MATHi_CRC8Update
 	add r0, sp, #0
 	ldrb r0, [r0]
 	add sp, #4
@@ -1576,7 +1576,7 @@ MATH_CalcCRC16: @ 0x02081ae0
 	strh r2, [r1]
 	add r1, sp, #0
 	adds r2, r4, #0
-	bl func_02081a40
+	bl MATHi_CRC16UpdateRev
 	add r0, sp, #0
 	ldrh r0, [r0]
 	add sp, #4
@@ -1594,7 +1594,7 @@ MATH_CalcCRC32: @ 0x02081b00
 	str r1, [sp]
 	add r1, sp, #0
 	adds r2, r4, #0
-	bl func_02081a98
+	bl MATHi_CRC32UpdateRev
 	ldr r0, [sp]
 	mvns r0, r0
 	add sp, #4
@@ -1651,21 +1651,21 @@ func_02081b5c: @ 0x02081b5c
 	adds r0, r2, #0
 	bx lr
 
-	thumb_func_start func_02081b70
-func_02081b70: @ 0x02081b70
+	thumb_func_start abort
+abort: @ 0x02081b70
 	push {r3, lr}
 	movs r0, #1
-	bl func_0208469c
+	bl raise
 	ldr r1, data_02081b84 @ =0x020e45b4
 	movs r0, #1
 	str r0, [r1, #0xc]
-	bl func_02081b88
+	bl exit
 	pop {r3, pc}
 data_02081b84: @ 0x02081b84
 	.word 0x020e45b4
 
-	thumb_func_start func_02081b88
-func_02081b88: @ 0x02081b88
+	thumb_func_start exit
+exit: @ 0x02081b88
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02081bb0 @ =0x020e45b4
@@ -1846,8 +1846,8 @@ __msl_assertion_failed: @ 0x02081cb4
 	adds r1, r6, #0
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl func_02083824
-	bl func_02081b70
+	bl printf
+	bl abort
 	add sp, #4
 	pop {r3, r4, r5, r6, pc}
 data_02081cd4: @ 0x02081cd4
@@ -1918,8 +1918,8 @@ func_02081cf4: @ 0x02081cf4
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02081d44
-func_02081d44: @ 0x02081d44
+	thumb_func_start __fwrite
+__fwrite: @ 0x02081d44
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r5, r3, #0
@@ -1928,13 +1928,13 @@ func_02081d44: @ 0x02081d44
 	adds r0, r5, #0
 	movs r1, #0
 	adds r4, r2, #0
-	bl func_02085b34
+	bl fwide
 	cmp r0, #0
 	bne .L02081d66
 	movs r1, #0
 	adds r0, r5, #0
 	mvns r1, r1
-	bl func_02085b34
+	bl fwide
 .L02081d66:
 	ldr r0, [sp]
 	muls r4, r0, r4
@@ -2590,8 +2590,8 @@ __fill_mem: @ 0x02082150
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020821c4
-func_020821c4: @ 0x020821c4
+	thumb_func_start printf_parse_format
+printf_parse_format: @ 0x020821c4
 	push {r4, r5, r6, r7}
 	sub sp, #0x10
 	adds r3, r0, #0
@@ -3367,8 +3367,8 @@ func_02082568: @ 0x02082568
 data_02082710: @ 0x02082710
 	.word 0x000001fd
 
-	thumb_func_start func_02082714
-func_02082714: @ 0x02082714
+	thumb_func_start printf_longlong2str
+printf_longlong2str: @ 0x02082714
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x28
@@ -3659,8 +3659,8 @@ func_02082714: @ 0x02082714
 data_02082924: @ 0x02082924
 	.word 0x000001fd
 
-	thumb_func_start func_02082928
-func_02082928: @ 0x02082928
+	thumb_func_start printf_double2hex
+printf_double2hex: @ 0x02082928
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x60
@@ -4097,8 +4097,8 @@ data_02082c58: @ 0x02082c58
 data_02082c5c: @ 0x02082c5c
 	.word 0x000007ff
 
-	thumb_func_start func_02082c60
-func_02082c60: @ 0x02082c60
+	thumb_func_start printf_round_decimal
+printf_round_decimal: @ 0x02082c60
 	push {r4, r5, r6, r7}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -4208,8 +4208,8 @@ func_02082c60: @ 0x02082c60
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02082d18
-func_02082d18: @ 0x02082d18
+	thumb_func_start printf_float2str
+printf_float2str: @ 0x02082d18
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x40
@@ -4537,7 +4537,7 @@ func_02082d18: @ 0x02082d18
 	ble .L02082f72
 	ldr r1, [sp, #4]
 	add r0, sp, #0x18
-	bl func_02082c60
+	bl printf_round_decimal
 .L02082f72:
 	add r2, sp, #0x14
 	movs r1, #6
@@ -4598,7 +4598,7 @@ func_02082d18: @ 0x02082d18
 	cmp r2, r1
 	ble .L02082fda
 	add r0, sp, #0x18
-	bl func_02082c60
+	bl printf_round_decimal
 .L02082fda:
 	add r1, sp, #0x14
 	movs r0, #6
@@ -4762,7 +4762,7 @@ data_02083050: @ 0x02083050
 	subs r1, r1, r3
 	add r0, sp, #0x18
 	subs r1, r2, r1
-	bl func_02082c60
+	bl printf_round_decimal
 	add r1, sp, #0x14
 	movs r0, #6
 	ldrsh r0, [r1, r0]
@@ -4984,7 +4984,7 @@ __pformatter: @ 0x02083200
 	ldr r0, [sp, #0x1c]
 	add r1, sp, #0x26c
 	add r2, sp, #0x3c
-	bl func_020821c4
+	bl printf_parse_format
 	str r0, [sp, #0xc]
 	add r0, sp, #0x38
 	ldrb r1, [r0, #9]
@@ -5165,7 +5165,7 @@ __pformatter: @ 0x02083200
 	ldr r0, [sp, #0x28]
 	ldr r1, [sp, #0x2c]
 	add r2, sp, #0x24c
-	bl func_02082714
+	bl printf_longlong2str
 	adds r5, r0, #0
 	beq .L020833f8
 	b .L020833fa
@@ -5291,7 +5291,7 @@ __pformatter: @ 0x02083200
 	ldr r0, [sp, #0x28]
 	ldr r1, [sp, #0x2c]
 	add r2, sp, #0x24c
-	bl func_02082714
+	bl printf_longlong2str
 	adds r5, r0, #0
 	beq .L02083596
 	b .L020834de
@@ -5356,7 +5356,7 @@ __pformatter: @ 0x02083200
 	ldr r0, [sp, #0x20]
 	ldr r1, [sp, #0x24]
 	add r2, sp, #0x24c
-	bl func_02082d18
+	bl printf_float2str
 	adds r5, r0, #0
 	beq .L02083596
 	add r0, sp, #0x248
@@ -5404,7 +5404,7 @@ __pformatter: @ 0x02083200
 	ldr r0, [sp, #0x10]
 	ldr r1, [sp, #0x14]
 	add r2, sp, #0x24c
-	bl func_02082928
+	bl printf_double2hex
 	adds r5, r0, #0
 	bne .L02083598
 .L02083596:
@@ -5734,15 +5734,15 @@ data_020837d8: @ 0x020837d8
 data_020837dc: @ 0x020837dc
 	.word data_020a0d5c
 
-	thumb_func_start func_020837e0
-func_020837e0: @ 0x020837e0
+	thumb_func_start __FileWrite
+__FileWrite: @ 0x020837e0
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, r1, #0
 	movs r1, #1
 	adds r3, r5, #0
 	adds r4, r2, #0
-	bl func_02081d44
+	bl __fwrite
 	cmp r4, r0
 	beq .L020837f6
 	movs r5, #0
@@ -5774,14 +5774,14 @@ __StringWrite: @ 0x020837fc
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02083824
-func_02083824: @ 0x02083824
+	thumb_func_start printf
+printf: @ 0x02083824
 	push {r0, r1, r2, r3}
 	push {r4, lr}
 	movs r1, #0
 	ldr r0, data_020838bc @ =0x020a0a24
 	mvns r1, r1
-	bl func_02085b34
+	bl fwide
 	cmp r0, #0
 	blt .L02083842
 	movs r0, #0
@@ -5863,7 +5863,7 @@ data_020838c8: @ 0x020838c8
 data_020838cc: @ 0x020838cc
 	.word 0x020e46e8
 data_020838d0: @ 0x020838d0
-	.word func_020837e0
+	.word __FileWrite
 
 	thumb_func_start vsnprintf
 vsnprintf: @ 0x020838d4
@@ -7883,8 +7883,8 @@ func_02084680: @ 0x02084680
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0208469c
-func_0208469c: @ 0x0208469c
+	thumb_func_start raise
+raise: @ 0x0208469c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	cmp r5, #1
@@ -7964,7 +7964,7 @@ func_0208469c: @ 0x0208469c
 	cmp r4, #0
 	bne .L02084732
 	movs r0, #0
-	bl func_02081b88
+	bl exit
 .L02084732:
 	adds r0, r5, #0
 	blx r4

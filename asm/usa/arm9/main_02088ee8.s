@@ -3163,7 +3163,7 @@ func_0208b024: @ 0x0208b024
 	ldr r3, data_0208b028 @ =0x02080471
 	bx r3
 data_0208b028: @ 0x0208b028
-	.word func_02080470
+	.word abort
 
 	thumb_func_start func_0208b02c
 func_0208b02c: @ 0x0208b02c
@@ -3605,28 +3605,28 @@ data_0208b3dc: @ 0x0208b3dc
 	.word 0x00600fc0, 0x1c16004c, 0x8c002400, 0x00000000
 	.word 0x088d0860
 data_0208b3f0: @ 0x0208b3f0
-	.word func_02080470, 0x00000019, 0x00100080, func_02080488
+	.word abort, 0x00000019, 0x00100080, exit
 	.word 0x0000002d, 0x00100180, func_020804b4, 0x000000ad
 	.word 0x00200380, func_02080560, 0x00000011, 0x00100080
 	.word func_02080570, 0x0000003d, 0x00300f80, __msl_assertion_failed
 	.word 0x00000025, 0x00300780, func_020805f4, 0x0000004f
-	.word 0x00200780, func_02080644, 0x000001b1, 0x00600f80
+	.word 0x00200780, __fwrite, 0x000001b1, 0x00600f80
 	.word func_020807f4, 0x0000008b, 0x00100180, func_02080880
 	.word 0x00000011, 0x00100080, func_020808c8, 0x00000011
 	.word 0x00100080, func_020808d8, 0x00000057, 0x00300f80
 	.word func_02080930, 0x00000051, 0x00400f80, memset
-	.word 0x0000000d, 0x00100180, func_02080e68, 0x000001ad
-	.word 0x00900fa0, func_02081014, 0x00000215, 0x00a00fa0
-	.word func_02081228, 0x00000338, data_0208b2ec, func_02081618
+	.word 0x0000000d, 0x00100180, printf_long2str, 0x000001ad
+	.word 0x00900fa0, printf_longlong2str, 0x00000215, 0x00a00fa0
+	.word printf_double2hex, 0x00000338, data_0208b2ec, printf_float2str
 	.word 0x000004e9, 0x00d00fa0, __pformatter, 0x000005e0
-	.word data_0208b2f4, func_020820e0, 0x0000001b, 0x00200380
-	.word __StringWrite, 0x00000027, 0x00200380, func_02082124
+	.word data_0208b2f4, __FileWrite, 0x0000001b, 0x00200380
+	.word __StringWrite, 0x00000027, 0x00200380, printf
 	.word 0x000000b1, 0x003001a0, vsnprintf, 0x0000003d
 	.word 0x00300380, snprintf, 0x0000001b, 0x003001a0
 	.word sprintf, 0x0000001f, 0x003001a0, func_0208224c
 	.word 0x000000fb, 0x00700f80, func_020826b4, 0x0000084e
 	.word data_0208b2fc, func_02082f4c, 0x00000035, 0x00300180
-	.word func_02082f80, 0x0000001b, 0x003000a0, func_02082f9c
+	.word func_02082f80, 0x0000001b, 0x003000a0, raise
 	.word 0x000000b5, 0x00200380, func_02083298, 0x00000b44
 	.word data_0208b304, func_02083ddc, 0x0000008d, 0x00500f80
 	.word func_02083e68, 0x0000000d, 0x00100080, __strtoul
@@ -3634,9 +3634,9 @@ data_0208b3f0: @ 0x0208b3f0
 	.word 0x00900f80, strtoul, 0x0000005d, 0x00600380
 	.word strtol, 0x0000007d, 0x00600380, atoi
 	.word 0x0000000d, 0x00100080, func_02084488, 0x0000000d
-	.word 0x00100080, func_0208483c, 0x000001b1, 0x00900fa0
-	.word func_020849ec, 0x00000219, 0x00a00fa0, func_02084c04
-	.word 0x0000029c, data_0208b30c, func_02084f58, 0x00000484
+	.word 0x00100080, wprintf_long2str, 0x000001b1, 0x00900fa0
+	.word wprintf_longlong2str, 0x00000219, 0x00a00fa0, wprintf_double2hex
+	.word 0x0000029c, data_0208b30c, wprintf_float2str, 0x00000484
 	.word data_0208b314, __wpformatter, 0x000006d4, data_0208b31c
 	.word __wStringWrite, 0x00000027, 0x00200380, swprintf
 	.word 0x0000001b, 0x003001a0, vswprintf, 0x00000041
