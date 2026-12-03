@@ -6117,7 +6117,7 @@ DWCi_InitTransport: @ 0x0213538c
 	bl DWCs_HandleReliableMessage
 	pop {r4, pc}
 .Lov05_021353a8:
-	bl ov05_func_0213562c
+	bl DWCs_HandleUnreliableMessage
 .Lov05_021353ac:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -6414,25 +6414,25 @@ DWCs_HandleReliableMessage: @ 0x02135594
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl ov05_func_02135694
+	bl DWCs_RecvDataHeader
 	pop {r4, r5, r6, pc}
 .Lov05_021355d8:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl ov05_func_02135694
+	bl DWCs_RecvDataHeader
 	pop {r4, r5, r6, pc}
 .Lov05_021355e4:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl ov05_func_0213570c
+	bl DWCs_RecvDataBody
 	pop {r4, r5, r6, pc}
 .Lov05_021355f0:
 	adds r0, r4, #0
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl ov05_func_0213579c
+	bl DWCs_RecvSystemDataBody
 	pop {r4, r5, r6, pc}
 .Lov05_021355fc:
 	ldr r1, ov05_data_02135624 @ =0x02147a80
@@ -6461,8 +6461,8 @@ ov05_data_02135624: @ 0x02135624
 ov05_data_02135628: @ 0x02135628
 	.word 0xfffe82b6
 
-	thumb_func_start ov05_func_0213562c
-ov05_func_0213562c: @ 0x0213562c
+	thumb_func_start DWCs_HandleUnreliableMessage
+DWCs_HandleUnreliableMessage: @ 0x0213562c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r1, #0
 	adds r5, r2, #0
@@ -6515,8 +6515,8 @@ ov05_data_0213568c: @ 0x0213568c
 ov05_data_02135690: @ 0x02135690
 	.word 0x00000608
 
-	thumb_func_start ov05_func_02135694
-ov05_func_02135694: @ 0x02135694
+	thumb_func_start DWCs_RecvDataHeader
+DWCs_RecvDataHeader: @ 0x02135694
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r6, r1, #0
@@ -6580,8 +6580,8 @@ ov05_func_02135694: @ 0x02135694
 ov05_data_02135708: @ 0x02135708
 	.word 0x02147a80
 
-	thumb_func_start ov05_func_0213570c
-ov05_func_0213570c: @ 0x0213570c
+	thumb_func_start DWCs_RecvDataBody
+DWCs_RecvDataBody: @ 0x0213570c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r1, #0
 	ldr r1, ov05_data_0213578c @ =0x02147a80
@@ -6655,8 +6655,8 @@ ov05_data_02135794: @ 0x02135794
 ov05_data_02135798: @ 0x02135798
 	.word 0x00000608
 
-	thumb_func_start ov05_func_0213579c
-ov05_func_0213579c: @ 0x0213579c
+	thumb_func_start DWCs_RecvSystemDataBody
+DWCs_RecvSystemDataBody: @ 0x0213579c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0

@@ -295,7 +295,7 @@
 	.thumb_set WM_MeasureChannel, 0x0207c555
 	.thumb_set MB_CommSetParentStateCallback, 0x0207c5e9
 	.thumb_set MB_CommGetChildUser, 0x0207c609
-	.thumb_set func_0207c664, 0x0207c665
+	.thumb_set MB_CommIsBootable, 0x0207c665
 	.thumb_set MB_CommResponseRequest, 0x0207c69d
 	.thumb_set MB_GetSegmentLength, 0x0207d365
 	.thumb_set MB_ReadSegment, 0x0207d3b9
@@ -303,7 +303,7 @@
 	.thumb_set MB_Init, 0x0207ee25
 	.thumb_set MB_SetParentCommParam, 0x0207efc9
 	.thumb_set MB_StartParentFromIdle, 0x0207f235
-	.thumb_set func_0207f300, 0x0207f301
+	.thumb_set MB_EndToIdle, 0x0207f301
 	.thumb_set MB_DisconnectChild, 0x0207f32d
 	.thumb_set MATHi_CRC16InitTableRev, 0x0208030d
 	.thumb_set MATH_CalcCRC16, 0x020803e1

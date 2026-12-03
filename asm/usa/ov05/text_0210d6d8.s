@@ -25,8 +25,8 @@ ov05_func_0210d6d8: @ 0x0210d6d8
 ov05_data_0210d700: @ 0x0210d700
 	.word 0x021446f4
 
-	thumb_func_start ov05_func_0210d704
-ov05_func_0210d704: @ 0x0210d704
+	thumb_func_start SendConnectAck
+SendConnectAck: @ 0x0210d704
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r5, r0, #0
@@ -97,8 +97,8 @@ ov05_func_0210d704: @ 0x0210d704
 ov05_data_0210d78c: @ 0x0210d78c
 	.word ov05_data_02140fcc
 
-	thumb_func_start ov05_func_0210d790
-ov05_func_0210d790: @ 0x0210d790
+	thumb_func_start ProcessConnectPacket
+ProcessConnectPacket: @ 0x0210d790
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	ldrb r1, [r4, #0x13]
@@ -106,7 +106,7 @@ ov05_func_0210d790: @ 0x0210d790
 	cmp r1, #0
 	bne .Lov05_0210d7a2
 	adds r1, r2, #0
-	bl ov05_func_0210d704
+	bl SendConnectAck
 .Lov05_0210d7a2:
 	ldr r0, [r5, #0x10]
 	cmp r0, #2
@@ -158,8 +158,8 @@ ov05_func_0210d790: @ 0x0210d790
 .Lov05_0210d7fe:
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start ov05_func_0210d800
-ov05_func_0210d800: @ 0x0210d800
+	thumb_func_start ProcessPingPacket
+ProcessPingPacket: @ 0x0210d800
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r2, #0
@@ -348,12 +348,12 @@ ov05_func_0210d904: @ 0x0210d904
 	add r1, sp, #0x18
 	bne .Lov05_0210d970
 	adds r2, r7, #0
-	bl ov05_func_0210d790
+	bl ProcessConnectPacket
 	add sp, #0x2c
 	pop {r4, r5, r6, r7, pc}
 .Lov05_0210d970:
 	adds r2, r7, #0
-	bl ov05_func_0210d800
+	bl ProcessPingPacket
 	add sp, #0x2c
 	pop {r4, r5, r6, r7, pc}
 .Lov05_0210d97a:
@@ -3930,8 +3930,8 @@ ov05_data_0210f350: @ 0x0210f350
 ov05_data_0210f354: @ 0x0210f354
 	.word 0x02092cd4
 
-	thumb_func_start ov05_func_0210f358
-ov05_func_0210f358: @ 0x0210f358
+	thumb_func_start SBServerGetFloatValueA
+SBServerGetFloatValueA: @ 0x0210f358
 	push {r3, r4, r5, lr}
 	adds r5, r2, #0
 	movs r2, #0
@@ -5010,8 +5010,8 @@ ov05_func_0210fab4: @ 0x0210fab4
 ov05_data_0210fabc: @ 0x0210fabc
 	.word 0x000004ec
 
-	thumb_func_start ov05_func_0210fac0
-ov05_func_0210fac0: @ 0x0210fac0
+	thumb_func_start IntKeyCompare
+IntKeyCompare: @ 0x0210fac0
 	push {r3, r4, r5, lr}
 	ldr r5, [r1]
 	ldr r1, ov05_data_0210faf8 @ =0x02144a6c
@@ -5046,8 +5046,8 @@ ov05_data_0210fafc: @ 0x0210fafc
 ov05_data_0210fb00: @ 0x0210fb00
 	.word 0x0000049c
 
-	thumb_func_start ov05_func_0210fb04
-ov05_func_0210fb04: @ 0x0210fb04
+	thumb_func_start FloatKeyCompare
+FloatKeyCompare: @ 0x0210fb04
 	push {r4, r5, r6, lr}
 	ldr r4, [r1]
 	ldr r1, ov05_data_0210fb8c @ =0x02144a6c
@@ -5057,7 +5057,7 @@ ov05_func_0210fb04: @ 0x0210fb04
 	ldr r1, [r2, r1]
 	movs r2, #0
 	adds r3, r2, #0
-	bl ov05_func_0210f358
+	bl SBServerGetFloatValueA
 	adds r5, r1, #0
 	ldr r1, ov05_data_0210fb8c @ =0x02144a6c
 	adds r6, r0, #0
@@ -5067,7 +5067,7 @@ ov05_func_0210fb04: @ 0x0210fb04
 	ldr r1, [r2, r1]
 	movs r2, #0
 	adds r3, r2, #0
-	bl ov05_func_0210f358
+	bl SBServerGetFloatValueA
 	adds r2, r0, #0
 	adds r3, r1, #0
 	adds r0, r6, #0
@@ -5243,9 +5243,9 @@ SBServerListSort: @ 0x0210fc38
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov05_data_0210fc7c: @ 0x0210fc7c
-	.word ov05_func_0210fac0
+	.word IntKeyCompare
 ov05_data_0210fc80: @ 0x0210fc80
-	.word ov05_func_0210fb04
+	.word FloatKeyCompare
 ov05_data_0210fc84: @ 0x0210fc84
 	.word StrCaseKeyCompare
 ov05_data_0210fc88: @ 0x0210fc88

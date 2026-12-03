@@ -7032,7 +7032,7 @@ func_0200b20c: @ 0x0200b20c
 	ldr r0, data_0200b310 @ =0x0000c044
 	str r2, [r1, r0]
 .L0200b2c0:
-	bl func_020809d4
+	bl MB_End
 	b .L0200b2f6
 .L0200b2c6:
 	cmp r3, #0

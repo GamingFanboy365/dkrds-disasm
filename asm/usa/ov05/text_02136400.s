@@ -167,7 +167,7 @@ DWC_Auth_GetCalInfoFromWiFiInfo: @ 0x02136400
 	adds3 r4, r4, 1
 	cmp r4, #6
 	blt .Lov05_0213654e
-	bl ov05_func_021387e4
+	bl DWC_AC_GetApType
 	adds r3, r0, #0
 	adds r0, r7, #0
 	adds r0, #0x6f
@@ -190,7 +190,7 @@ DWC_Auth_GetCalInfoFromWiFiInfo: @ 0x02136400
 	adds r0, r4, #0
 	adds r1, r7, #0
 	adds r1, #0x72
-	bl ov05_func_0213a6dc
+	bl DWCi_AC_GetPostalCode
 	adds r0, r4, #0
 	adds r7, #0x4e
 	adds r1, r7, #0
@@ -4192,8 +4192,8 @@ DWC_Auth_Base64Encode: @ 0x021383bc
 ov05_data_021384c0: @ 0x021384c0
 	.word ov05_data_0214347c
 
-	thumb_func_start ov05_func_021384c4
-ov05_func_021384c4: @ 0x021384c4
+	thumb_func_start CheckDuplicate
+CheckDuplicate: @ 0x021384c4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r0, ov05_data_0213853c @ =0x02147b28
@@ -4272,20 +4272,20 @@ ov05_data_02138550: @ 0x02138550
 ov05_data_02138554: @ 0x02138554
 	.word 0x0000047a
 
-	thumb_func_start ov05_func_02138558
-ov05_func_02138558: @ 0x02138558
+	thumb_func_start Free_Disused
+Free_Disused: @ 0x02138558
 	push {lr}
 	sub sp, #4
 	movs r0, #8
 	ldr r1, ov05_data_02138578 @ =0x02147b34
 	ldr r1, [r1]
 	movs r2, #0xc
-	bl ov05_func_02138734
+	bl DWCi_AC_Free
 	movs r0, #0x10
 	ldr r1, ov05_data_0213857c @ =0x02147b28
 	ldr r1, [r1]
 	ldr r2, ov05_data_02138580 @ =0x00000d18
-	bl ov05_func_02138734
+	bl DWCi_AC_Free
 	add sp, #4
 	pop {pc}
 ov05_data_02138578: @ 0x02138578
@@ -4295,8 +4295,8 @@ ov05_data_0213857c: @ 0x0213857c
 ov05_data_02138580: @ 0x02138580
 	.word 0x00000d18
 
-	thumb_func_start ov05_func_02138584
-ov05_func_02138584: @ 0x02138584
+	thumb_func_start DWCi_ConvConnectAPType
+DWCi_ConvConnectAPType: @ 0x02138584
 	cmp r0, #2
 	bls .Lov05_0213858e
 	subs3 r0, r0, 3
@@ -4309,7 +4309,7 @@ ov05_func_02138584: @ 0x02138584
 ov05_func_02138590: @ 0x02138590
 	push {lr}
 	sub sp, #4
-	bl ov05_func_02138584
+	bl DWCi_ConvConnectAPType
 	ldr r1, ov05_data_021385a4 @ =0x02147b38
 	ldr r1, [r1]
 	strb r0, [r1, #0x17]
@@ -4319,8 +4319,8 @@ ov05_func_02138590: @ 0x02138590
 ov05_data_021385a4: @ 0x021385a4
 	.word 0x02147b38
 
-	thumb_func_start ov05_func_021385a8
-ov05_func_021385a8: @ 0x021385a8
+	thumb_func_start DWCi_AC_GetError
+DWCi_AC_GetError: @ 0x021385a8
 	ldr r0, ov05_data_021385b0 @ =0x02147b38
 	ldr r0, [r0]
 	ldr r0, [r0, #0xc]
@@ -4328,23 +4328,23 @@ ov05_func_021385a8: @ 0x021385a8
 ov05_data_021385b0: @ 0x021385b0
 	.word 0x02147b38
 
-	thumb_func_start ov05_func_021385b4
-ov05_func_021385b4: @ 0x021385b4
+	thumb_func_start DWCi_AC_SetError
+DWCi_AC_SetError: @ 0x021385b4
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
 	movs r0, #1
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r4, r0, #0
 	str r5, [r4, #0xc]
-	bl ov05_func_021385d0
+	bl DWCi_AC_GetPhase
 	strb r0, [r4, #0xa]
 	add sp, #4
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_021385d0
-ov05_func_021385d0: @ 0x021385d0
+	thumb_func_start DWCi_AC_GetPhase
+DWCi_AC_GetPhase: @ 0x021385d0
 	ldr r0, ov05_data_021385d8 @ =0x02147b38
 	ldr r0, [r0]
 	ldrb r0, [r0, #9]
@@ -4352,15 +4352,15 @@ ov05_func_021385d0: @ 0x021385d0
 ov05_data_021385d8: @ 0x021385d8
 	.word 0x02147b38
 
-	thumb_func_start ov05_func_021385dc
-ov05_func_021385dc: @ 0x021385dc
+	thumb_func_start DWCi_AC_SetPhase
+DWCi_AC_SetPhase: @ 0x021385dc
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #1
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r4, r0, #0
 	movs r0, #0x10
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r6, r0, #0
 	strb r5, [r4, #9]
 	cmp r5, #0x10
@@ -4373,7 +4373,7 @@ ov05_func_021385dc: @ 0x021385dc
 	bls .Lov05_0213861a
 	ldr r0, ov05_data_0213861c @ =0x00000d0d
 	ldrb r0, [r6, r0]
-	bl ov05_func_02138584
+	bl DWCi_ConvConnectAPType
 	strb r0, [r4, #0x15]
 	ldr r0, ov05_data_02138620 @ =0x00000d13
 	ldrb r0, [r6, r0]
@@ -4391,8 +4391,8 @@ ov05_data_02138620: @ 0x02138620
 ov05_data_02138624: @ 0x02138624
 	.word 0x00000444
 
-	thumb_func_start ov05_func_02138628
-ov05_func_02138628: @ 0x02138628
+	thumb_func_start DWCi_AC_GetMemPtr
+DWCi_AC_GetMemPtr: @ 0x02138628
 	movs r1, #1
 	adds r2, r0, #0
 	ands r2, r1
@@ -4451,18 +4451,18 @@ ov05_data_02138688: @ 0x02138688
 ov05_data_0213868c: @ 0x0213868c
 	.word 0x02147b28
 
-	thumb_func_start ov05_func_02138690
-ov05_func_02138690: @ 0x02138690
+	thumb_func_start DWCi_AC_FreeAll
+DWCi_AC_FreeAll: @ 0x02138690
 	push {r4, lr}
 	movs r0, #1
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r4, r0, #0
 	ldrb r1, [r4, #8]
 	movs r0, #0x10
 	ands r1, r0
 	cmp r1, #0
 	beq .Lov05_021386b8
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r1, r0, #0
 	ldrb r2, [r4, #8]
 	movs r0, #0x10
@@ -4477,7 +4477,7 @@ ov05_func_02138690: @ 0x02138690
 	ands r1, r0
 	cmp r1, #0
 	beq .Lov05_021386d6
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r1, r0, #0
 	ldrb r2, [r4, #8]
 	movs r0, #8
@@ -4492,7 +4492,7 @@ ov05_func_02138690: @ 0x02138690
 	ands r1, r0
 	cmp r1, #0
 	beq .Lov05_021386f4
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r1, r0, #0
 	ldrb r2, [r4, #8]
 	movs r0, #4
@@ -4507,7 +4507,7 @@ ov05_func_02138690: @ 0x02138690
 	ands r1, r0
 	cmp r1, #0
 	beq .Lov05_02138712
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r1, r0, #0
 	ldrb r2, [r4, #8]
 	movs r0, #2
@@ -4536,14 +4536,14 @@ ov05_data_0213872c: @ 0x0213872c
 ov05_data_02138730: @ 0x02138730
 	.word 0x00002300
 
-	thumb_func_start ov05_func_02138734
-ov05_func_02138734: @ 0x02138734
+	thumb_func_start DWCi_AC_Free
+DWCi_AC_Free: @ 0x02138734
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	adds r6, r2, #0
 	movs r0, #1
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r3, r0, #0
 	ldrb r0, [r3, #8]
 	adds r1, r0, #0
@@ -4561,14 +4561,14 @@ ov05_func_02138734: @ 0x02138734
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02138760
-ov05_func_02138760: @ 0x02138760
+	thumb_func_start DWCi_AC_Alloc
+DWCi_AC_Alloc: @ 0x02138760
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
 	adds r4, r1, #0
 	movs r0, #1
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r2, r0, #0
 	ldrb r0, [r2, #8]
 	adds r1, r0, #0
@@ -4595,7 +4595,7 @@ ov05_func_02138790: @ 0x02138790
 	adds r5, r0, #0
 	adds r4, r1, #0
 	movs r0, #0x10
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r2, r0, #0
 	adds r0, r4, #0
 	lsls r1, r5, #8
@@ -4609,7 +4609,7 @@ ov05_func_02138790: @ 0x02138790
 ov05_func_021387b0: @ 0x021387b0
 	push {lr}
 	sub sp, #4
-	bl ov05_func_021385d0
+	bl DWCi_AC_GetPhase
 	add r1, sp, #0
 	strb r0, [r1]
 	ldrb r0, [r1]
@@ -4618,25 +4618,25 @@ ov05_func_021387b0: @ 0x021387b0
 	cmp r0, #0x12
 	bne .Lov05_021387d0
 .Lov05_021387c6:
-	bl ov05_func_02138690
+	bl DWCi_AC_FreeAll
 	movs r0, #1
 	add sp, #4
 	pop {pc}
 .Lov05_021387d0:
 	add r0, sp, #0
-	bl ov05_func_021393c4
+	bl DWCi_AC_CloseNetwork
 	add r0, sp, #0
 	ldrb r0, [r0]
-	bl ov05_func_021385dc
+	bl DWCi_AC_SetPhase
 	movs r0, #0
 	add sp, #4
 	pop {pc}
 
-	thumb_func_start ov05_func_021387e4
-ov05_func_021387e4: @ 0x021387e4
+	thumb_func_start DWC_AC_GetApType
+DWC_AC_GetApType: @ 0x021387e4
 	push {r4, lr}
 	movs r4, #0xff
-	bl ov05_func_021385d0
+	bl DWCi_AC_GetPhase
 	cmp r0, #0xa
 	blo .Lov05_021387fa
 	cmp r0, #0x10
@@ -4651,11 +4651,11 @@ ov05_func_021387e4: @ 0x021387e4
 ov05_data_02138800: @ 0x02138800
 	.word 0x02147b38
 
-	thumb_func_start ov05_func_02138804
-ov05_func_02138804: @ 0x02138804
+	thumb_func_start DWC_AC_GetStatus
+DWC_AC_GetStatus: @ 0x02138804
 	push {lr}
 	sub sp, #4
-	bl ov05_func_021385d0
+	bl DWCi_AC_GetPhase
 	cmp r0, #1
 	bhi .Lov05_02138816
 	movs r0, #0
@@ -4704,19 +4704,19 @@ ov05_func_02138804: @ 0x02138804
 	add sp, #4
 	pop {pc}
 .Lov05_0213885c:
-	bl ov05_func_02139538
+	bl DWCi_AC_GetResult
 	add sp, #4
 	pop {pc}
 
-	thumb_func_start ov05_func_02138864
-ov05_func_02138864: @ 0x02138864
+	thumb_func_start DWC_AC_Process
+DWC_AC_Process: @ 0x02138864
 	push {r4, r5, lr}
 	sub sp, #4
-	bl ov05_func_021385d0
+	bl DWCi_AC_GetPhase
 	adds r5, r0, #0
 	cmp r5, #1
 	bne .Lov05_0213887a
-	bl ov05_func_02139fb0
+	bl DWCi_AC_Start
 	adds r5, r0, #0
 	b .Lov05_021388c4
 .Lov05_0213887a:
@@ -4724,50 +4724,50 @@ ov05_func_02138864: @ 0x02138864
 	bhs .Lov05_02138896
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
-	bl ov05_func_02139f34
+	bl DWCi_AC_SearchAP
 	adds r5, r0, #0
-	bl ov05_func_021385dc
+	bl DWCi_AC_SetPhase
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
 	b .Lov05_021388c4
 .Lov05_02138896:
 	cmp r5, #9
 	bhs .Lov05_021388a2
-	bl ov05_func_021392fc
+	bl DWCi_AC_ConnectAP
 	adds r5, r0, #0
 	b .Lov05_021388c4
 .Lov05_021388a2:
 	cmp r5, #0xa
 	bhs .Lov05_021388ae
-	bl ov05_func_021398b8
+	bl DWCi_AC_ConnectRetryAP
 	adds r5, r0, #0
 	b .Lov05_021388c4
 .Lov05_021388ae:
 	cmp r5, #0x10
 	bhs .Lov05_021388ba
-	bl ov05_func_0213a310
+	bl DWCi_AC_ConnectTest
 	adds r5, r0, #0
 	b .Lov05_021388c4
 .Lov05_021388ba:
 	cmp r5, #0x11
 	bne .Lov05_021388c4
-	bl ov05_func_02139570
+	bl DWCi_AC_Error
 	adds r5, r0, #0
 .Lov05_021388c4:
 	adds r0, r5, #0
-	bl ov05_func_021385dc
+	bl DWCi_AC_SetPhase
 	cmp r5, #0x10
 	bne .Lov05_021388de
-	bl ov05_func_021384c4
+	bl CheckDuplicate
 	adds r4, r0, #0
-	bl ov05_func_02138558
+	bl Free_Disused
 	adds r0, r4, #0
 	add sp, #4
 	pop {r4, r5, pc}
 .Lov05_021388de:
 	cmp r5, #0x12
 	bne .Lov05_021388ee
-	bl ov05_func_02138558
+	bl Free_Disused
 	movs r0, #0
 	mvns r0, r0
 	add sp, #4
@@ -4777,8 +4777,8 @@ ov05_func_02138864: @ 0x02138864
 	add sp, #4
 	pop {r4, r5, pc}
 
-	thumb_func_start ov05_func_021388f4
-ov05_func_021388f4: @ 0x021388f4
+	thumb_func_start DWC_AC_Create
+DWC_AC_Create: @ 0x021388f4
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r0, #1
@@ -4803,22 +4803,22 @@ ov05_func_021388f4: @ 0x021388f4
 	strb r0, [r1, #8]
 	movs r0, #0x10
 	ldr r1, ov05_data_021389f8 @ =0x00000d18
-	bl ov05_func_02138760
+	bl DWCi_AC_Alloc
 	ldr r1, ov05_data_021389fc @ =0x02147b28
 	str r0, [r1]
 	movs r0, #2
 	ldr r1, ov05_data_02138a00 @ =0x00002300
-	bl ov05_func_02138760
+	bl DWCi_AC_Alloc
 	ldr r1, ov05_data_02138a04 @ =0x02147b2c
 	str r0, [r1]
 	movs r0, #4
 	movs r1, #0x58
-	bl ov05_func_02138760
+	bl DWCi_AC_Alloc
 	ldr r1, ov05_data_02138a08 @ =0x02147b30
 	str r0, [r1]
 	movs r0, #8
 	movs r1, #0xc
-	bl ov05_func_02138760
+	bl DWCi_AC_Alloc
 	ldr r1, ov05_data_02138a0c @ =0x02147b34
 	str r0, [r1]
 	movs r0, #0
@@ -4890,7 +4890,7 @@ ov05_func_021388f4: @ 0x021388f4
 	cmp r0, #4
 	blt .Lov05_021389ee
 .Lov05_021389e6:
-	bl ov05_func_02138690
+	bl DWCi_AC_FreeAll
 	movs r0, #0
 	pop {r4, r5, r6, pc}
 .Lov05_021389ee:
@@ -4918,8 +4918,8 @@ ov05_data_02138a14: @ 0x02138a14
 ov05_data_02138a18: @ 0x02138a18
 	.word 0x00000d0c
 
-	thumb_func_start ov05_func_02138a1c
-ov05_func_02138a1c: @ 0x02138a1c
+	thumb_func_start SortList
+SortList: @ 0x02138a1c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xd4
 	adds r5, r0, #0
@@ -5007,8 +5007,8 @@ ov05_data_02138acc: @ 0x02138acc
 ov05_data_02138ad0: @ 0x02138ad0
 	.word 0x00000780
 
-	thumb_func_start ov05_func_02138ad4
-ov05_func_02138ad4: @ 0x02138ad4
+	thumb_func_start UpDateList
+UpDateList: @ 0x02138ad4
 	push {r4, r5, r6, lr}
 	ldr r4, ov05_data_02138b28 @ =0x00000444
 	adds r5, r3, r4
@@ -5058,8 +5058,8 @@ ov05_data_02138b28: @ 0x02138b28
 ov05_data_02138b2c: @ 0x02138b2c
 	.word 0x00000470
 
-	thumb_func_start ov05_func_02138b30
-ov05_func_02138b30: @ 0x02138b30
+	thumb_func_start SetDataListTail
+SetDataListTail: @ 0x02138b30
 	push {r4, r5, r6, lr}
 	ldr r4, ov05_data_02138b70 @ =0x0000046c
 	adds r4, r3, r4
@@ -5098,8 +5098,8 @@ ov05_data_02138b70: @ 0x02138b70
 ov05_data_02138b74: @ 0x02138b74
 	.word 0x00000bf0
 
-	thumb_func_start ov05_func_02138b78
-ov05_func_02138b78: @ 0x02138b78
+	thumb_func_start AddList
+AddList: @ 0x02138b78
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	str r0, [sp]
@@ -5157,7 +5157,7 @@ ov05_func_02138b78: @ 0x02138b78
 	lsrs r0, r0, #0x18
 	ldr r2, [sp, #4]
 	adds r3, r7, #0
-	bl ov05_func_02138b30
+	bl SetDataListTail
 	ldr r0, ov05_data_02138c0c @ =0x00000d12
 	adds r0, r7, r0
 	ldrb r1, [r0]
@@ -5172,7 +5172,7 @@ ov05_func_02138b78: @ 0x02138b78
 .Lov05_02138bfc:
 	ldr r2, [sp, #4]
 	adds r3, r7, #0
-	bl ov05_func_02138ad4
+	bl UpDateList
 .Lov05_02138c04:
 	ldr r0, [sp, #8]
 	add sp, #0xc
@@ -5183,8 +5183,8 @@ ov05_data_02138c0c: @ 0x02138c0c
 ov05_data_02138c10: @ 0x02138c10
 	.word 0x00000474
 
-	thumb_func_start ov05_func_02138c14
-ov05_func_02138c14: @ 0x02138c14
+	thumb_func_start CompareListDiff
+CompareListDiff: @ 0x02138c14
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	str r0, [sp]
@@ -5193,7 +5193,7 @@ ov05_func_02138c14: @ 0x02138c14
 	ldrh r1, [r1, #0xa]
 	cmp r1, #0x20
 	bne .Lov05_02138c2c
-	bl ov05_func_02138ce4
+	bl DWCi_AC_CheckNintendoSSID
 	cmp r0, #0
 	bgt .Lov05_02138c7c
 .Lov05_02138c2c:
@@ -5251,8 +5251,8 @@ ov05_data_02138c88: @ 0x02138c88
 ov05_data_02138c8c: @ 0x02138c8c
 	.word 0x00000445
 
-	thumb_func_start ov05_func_02138c90
-ov05_func_02138c90: @ 0x02138c90
+	thumb_func_start CompareList
+CompareList: @ 0x02138c90
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
@@ -5261,7 +5261,7 @@ ov05_func_02138c90: @ 0x02138c90
 	ldrh r1, [r7, #0xa]
 	cmp r1, #0x20
 	bne .Lov05_02138ca8
-	bl ov05_func_02138ce4
+	bl DWCi_AC_CheckNintendoSSID
 	cmp r0, #0
 	bgt .Lov05_02138ce0
 .Lov05_02138ca8:
@@ -5299,13 +5299,13 @@ ov05_func_02138c90: @ 0x02138c90
 	add sp, #4
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start ov05_func_02138ce4
-ov05_func_02138ce4: @ 0x02138ce4
+	thumb_func_start DWCi_AC_CheckNintendoSSID
+DWCi_AC_CheckNintendoSSID: @ 0x02138ce4
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
 	movs r0, #0x10
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r4, r0, #0
 	ldr r0, ov05_data_02138d60 @ =0x00000d0c
 	ldrb r0, [r4, r0]
@@ -5326,7 +5326,7 @@ ov05_func_02138ce4: @ 0x02138ce4
 	bne .Lov05_02138d24
 	adds r0, r5, #0
 	adds r0, #0xc
-	bl ov05_func_0213a6bc
+	bl DWCi_AC_CheckNintendoUsbAP
 	cmp r0, #1
 	bne .Lov05_02138d24
 	movs r0, #6
@@ -5352,7 +5352,7 @@ ov05_func_02138ce4: @ 0x02138ce4
 	bne .Lov05_02138d56
 	adds r5, #0xc
 	adds r0, r5, #0
-	bl ov05_func_0213a720
+	bl DWCi_AC_CheckNintendoShopAP
 	cmp r0, #1
 	bne .Lov05_02138d56
 	movs r0, #7
@@ -5367,21 +5367,21 @@ ov05_func_02138ce4: @ 0x02138ce4
 ov05_data_02138d60: @ 0x02138d60
 	.word 0x00000d0c
 
-	thumb_func_start ov05_func_02138d64
-ov05_func_02138d64: @ 0x02138d64
+	thumb_func_start DWCi_AC_GetBeacon
+DWCi_AC_GetBeacon: @ 0x02138d64
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
 	movs r0, #0
 	mvns r6, r0
 	movs r0, #0x10
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r4, r0, #0
 	movs r0, #1
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	movs r1, #1
 	strb r1, [r0, #0xb]
-	bl ov05_func_021385d0
+	bl DWCi_AC_GetPhase
 	cmp r0, #3
 	beq .Lov05_02138d94
 	cmp r0, #4
@@ -5401,7 +5401,7 @@ ov05_func_02138d64: @ 0x02138d64
 	bne .Lov05_02138dac
 .Lov05_02138da4:
 	ldrh r0, [r5, #0x36]
-	bl ov05_func_02139f0c
+	bl DWCi_AC_SetStealthChannel
 	b .Lov05_02138e4c
 .Lov05_02138dac:
 	cmp r1, #1
@@ -5410,13 +5410,13 @@ ov05_func_02138d64: @ 0x02138d64
 	bne .Lov05_02138dcc
 .Lov05_02138db4:
 	ldrh r0, [r5, #0x36]
-	bl ov05_func_02139f0c
+	bl DWCi_AC_SetStealthChannel
 	adds r0, r5, #0
 	ldr r1, ov05_data_02138e6c @ =0x00000d10
 	ldrb r1, [r4, r1]
 	ldr r2, ov05_data_02138e70 @ =0x00000300
 	adds r2, r4, r2
-	bl ov05_func_02138c90
+	bl CompareList
 	adds r6, r0, #0
 	b .Lov05_02138e4c
 .Lov05_02138dcc:
@@ -5425,7 +5425,7 @@ ov05_func_02138d64: @ 0x02138d64
 	ldrb r1, [r4, r1]
 	ldr r2, ov05_data_02138e70 @ =0x00000300
 	adds r2, r4, r2
-	bl ov05_func_02138c90
+	bl CompareList
 	adds r6, r0, #0
 	b .Lov05_02138e4c
 .Lov05_02138dde:
@@ -5441,7 +5441,7 @@ ov05_func_02138d64: @ 0x02138d64
 	lsrs r7, r0, #0x18
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl ov05_func_02138c14
+	bl CompareListDiff
 	adds r6, r0, #0
 	cmp r6, #0
 	blt .Lov05_02138e4c
@@ -5467,7 +5467,7 @@ ov05_func_02138d64: @ 0x02138d64
 	movs r2, #0x24
 	muls r3, r2, r3
 	adds r2, r6, r3
-	bl ov05_func_02138c90
+	bl CompareList
 	adds r6, r0, #0
 	cmp r6, #0
 	blt .Lov05_02138e4c
@@ -5490,9 +5490,9 @@ ov05_func_02138d64: @ 0x02138d64
 	adds r1, r5, #0
 	adds r2, r7, #0
 	adds r3, r4, #0
-	bl ov05_func_02138b78
+	bl AddList
 	adds r1, r4, #0
-	bl ov05_func_02138a1c
+	bl SortList
 .Lov05_02138e62:
 	add sp, #4
 	pop {r4, r5, r6, r7, pc}
@@ -5515,7 +5515,7 @@ ov05_func_02138e80: @ 0x02138e80
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x10
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	movs r1, #0
 	ldrsh r1, [r4, r1]
 	cmp r1, #5
@@ -5555,14 +5555,14 @@ ov05_func_02138e80: @ 0x02138e80
 	cmp r1, #7
 	bne .Lov05_02138ed2
 	ldr r0, [r4, #4]
-	bl ov05_func_02138d64
+	bl DWCi_AC_GetBeacon
 .Lov05_02138ed2:
 	pop {r4, pc}
 ov05_data_02138ed4: @ 0x02138ed4
 	.word 0x00000d14
 
-	thumb_func_start ov05_func_02138ed8
-ov05_func_02138ed8: @ 0x02138ed8
+	thumb_func_start GetWepKey
+GetWepKey: @ 0x02138ed8
 	push {r4, lr}
 	adds r4, r2, #0
 	cmp r1, #9
@@ -5628,7 +5628,7 @@ ov05_func_02138ed8: @ 0x02138ed8
 	muls r1, r0, r1
 	adds r0, r2, r1
 	adds r1, r4, #2
-	bl ov05_func_0213a6b0
+	bl DWCi_AC_GetNintendoUSBWepKey
 	b .Lov05_02138f6e
 .Lov05_02138f56:
 	movs r1, #2
@@ -5641,7 +5641,7 @@ ov05_func_02138ed8: @ 0x02138ed8
 	muls r1, r0, r1
 	adds r0, r2, r1
 	adds r1, r4, #2
-	bl ov05_func_0213a708
+	bl DWCi_AC_GetNintendoShopWepKey
 .Lov05_02138f6e:
 	ldrb r0, [r4]
 	cmp r0, #0
@@ -5658,8 +5658,8 @@ ov05_data_02138f80: @ 0x02138f80
 ov05_data_02138f84: @ 0x02138f84
 	.word 0x00000d13
 
-	thumb_func_start ov05_func_02138f88
-ov05_func_02138f88: @ 0x02138f88
+	thumb_func_start GetAuthMode
+GetAuthMode: @ 0x02138f88
 	ldr r1, ov05_data_02138f9c @ =0x00000d0b
 	ldrb r0, [r0, r1]
 	lsls r0, r0, #0x1c
@@ -5678,8 +5678,8 @@ ov05_data_02138fa0: @ 0x02138fa0
 ov05_data_02138fa4: @ 0x02138fa4
 	.word 0x00080000
 
-	thumb_func_start ov05_func_02138fa8
-ov05_func_02138fa8: @ 0x02138fa8
+	thumb_func_start GetPowerMode
+GetPowerMode: @ 0x02138fa8
 	ldr r1, ov05_data_02138fbc @ =0x00000d0b
 	ldrb r0, [r0, r1]
 	lsls r0, r0, #0x1e
@@ -5698,8 +5698,8 @@ ov05_data_02138fc0: @ 0x02138fc0
 ov05_data_02138fc4: @ 0x02138fc4
 	.word 0x00020000
 
-	thumb_func_start ov05_func_02138fc8
-ov05_func_02138fc8: @ 0x02138fc8
+	thumb_func_start GetConnectType
+GetConnectType: @ 0x02138fc8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -5725,7 +5725,7 @@ ov05_func_02138fc8: @ 0x02138fc8
 	cmp r0, #0x20
 	bne .Lov05_0213900e
 	ldr r0, [sp]
-	bl ov05_func_02138ce4
+	bl DWCi_AC_CheckNintendoSSID
 	str r0, [sp, #4]
 	cmp r0, #0
 	ble .Lov05_02139008
@@ -5739,7 +5739,7 @@ ov05_func_02138fc8: @ 0x02138fc8
 	cmp r0, #8
 	bne .Lov05_02139026
 	ldr r0, [sp]
-	bl ov05_func_02139800
+	bl DWCi_AC_CheckFreespot
 	str r0, [sp, #4]
 	cmp r0, #0
 	beq .Lov05_02139022
@@ -5878,8 +5878,8 @@ ov05_data_0213910c: @ 0x0213910c
 ov05_data_02139110: @ 0x02139110
 	.word 0x00000301
 
-	thumb_func_start ov05_func_02139114
-ov05_func_02139114: @ 0x02139114
+	thumb_func_start connect_ConnectAP
+connect_ConnectAP: @ 0x02139114
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	bl WCM_GetPhase
@@ -5893,7 +5893,7 @@ ov05_func_02139114: @ 0x02139114
 	cmp r0, #3
 	bne .Lov05_021391d2
 	adds r0, r5, #0
-	bl ov05_func_02138fa8
+	bl GetPowerMode
 	adds r6, r0, #0
 	ldr r0, ov05_data_021391f8 @ =0x00000d15
 	adds r1, r5, r0
@@ -5967,7 +5967,7 @@ ov05_func_02139114: @ 0x02139114
 	strb r2, [r1]
 .Lov05_021391ba:
 	adds r0, r5, #0
-	bl ov05_func_02138f88
+	bl GetAuthMode
 	adds r2, r0, #0
 	adds r0, r4, #0
 	ldr r1, ov05_data_02139208 @ =0x00000cb8
@@ -6011,8 +6011,8 @@ ov05_data_0213920c: @ 0x0213920c
 ov05_data_02139210: @ 0x02139210
 	.word 0x00000cb4
 
-	thumb_func_start ov05_func_02139214
-ov05_func_02139214: @ 0x02139214
+	thumb_func_start ConnectStart
+ConnectStart: @ 0x02139214
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -6023,7 +6023,7 @@ ov05_func_02139214: @ 0x02139214
 	movs r1, #0xc0
 	muls r2, r1, r2
 	adds r4, r3, r2
-	bl ov05_func_02138fc8
+	bl GetConnectType
 	ldr r1, ov05_data_021392e4 @ =0x00000d0d
 	strb r0, [r5, r1]
 	ldr r0, ov05_data_021392e8 @ =0x00000cb8
@@ -6036,7 +6036,7 @@ ov05_func_02139214: @ 0x02139214
 	ldrb r1, [r5, r1]
 	ldr r2, ov05_data_021392e8 @ =0x00000cb8
 	adds r2, r5, r2
-	bl ov05_func_02138ed8
+	bl GetWepKey
 	cmp r0, #0
 	beq .Lov05_021392a0
 	ldr r0, ov05_data_021392ec @ =0x00000d0b
@@ -6130,32 +6130,32 @@ ov05_data_021392f4: @ 0x021392f4
 ov05_data_021392f8: @ 0x021392f8
 	.word 0x00000d14
 
-	thumb_func_start ov05_func_021392fc
-ov05_func_021392fc: @ 0x021392fc
+	thumb_func_start DWCi_AC_ConnectAP
+DWCi_AC_ConnectAP: @ 0x021392fc
 	push {r4, lr}
-	bl ov05_func_021385d0
+	bl DWCi_AC_GetPhase
 	adds r4, r0, #0
 	movs r0, #0x10
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	cmp r4, #7
 	beq .Lov05_02139314
 	cmp r4, #8
 	beq .Lov05_0213931c
 	b .Lov05_02139322
 .Lov05_02139314:
-	bl ov05_func_02139214
+	bl ConnectStart
 	adds r4, r0, #0
 	b .Lov05_02139322
 .Lov05_0213931c:
-	bl ov05_func_02139114
+	bl connect_ConnectAP
 	adds r4, r0, #0
 .Lov05_02139322:
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02139328
-ov05_func_02139328: @ 0x02139328
+	thumb_func_start CloseSocket
+CloseSocket: @ 0x02139328
 	push {lr}
 	sub sp, #4
 	bl SOCL_CalmDown
@@ -6182,8 +6182,8 @@ ov05_func_02139328: @ 0x02139328
 	pop {pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02139358
-ov05_func_02139358: @ 0x02139358
+	thumb_func_start DisConnectAP
+DisConnectAP: @ 0x02139358
 	push {lr}
 	sub sp, #4
 	bl WCM_GetPhase
@@ -6229,7 +6229,7 @@ ov05_func_02139358: @ 0x02139358
 	b .Lov05_021393bc
 .Lov05_021393ae:
 	movs r0, #0
-	bl ov05_func_021385b4
+	bl DWCi_AC_SetError
 	movs r0, #0
 	mvns r0, r0
 	add sp, #4
@@ -6240,14 +6240,14 @@ ov05_func_02139358: @ 0x02139358
 	pop {pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_021393c4
-ov05_func_021393c4: @ 0x021393c4
+	thumb_func_start DWCi_AC_CloseNetwork
+DWCi_AC_CloseNetwork: @ 0x021393c4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4]
 	cmp r0, #0xa
 	bhi .Lov05_021393ee
-	bl ov05_func_02139358
+	bl DisConnectAP
 	cmp r0, #1
 	bne .Lov05_021393de
 	movs r0, #0
@@ -6274,7 +6274,7 @@ ov05_func_021393c4: @ 0x021393c4
 .Lov05_02139400:
 	cmp r0, #0x12
 	bhs .Lov05_02139410
-	bl ov05_func_02139328
+	bl CloseSocket
 	cmp r0, #1
 	bne .Lov05_02139410
 	movs r0, #0xa
@@ -6283,8 +6283,8 @@ ov05_func_021393c4: @ 0x021393c4
 	movs r0, #0
 	pop {r4, pc}
 
-	thumb_func_start ov05_func_02139414
-ov05_func_02139414: @ 0x02139414
+	thumb_func_start GetNotFoundInet
+GetNotFoundInet: @ 0x02139414
 	ldrb r1, [r0, #0x16]
 	cmp r1, #0xa
 	bhs .Lov05_0213943c
@@ -6401,8 +6401,8 @@ ov05_data_021394dc: @ 0x021394dc
 ov05_data_021394e0: @ 0x021394e0
 	.word 0xffff3030
 
-	thumb_func_start ov05_func_021394e4
-ov05_func_021394e4: @ 0x021394e4
+	thumb_func_start GetNotFoundAP
+GetNotFoundAP: @ 0x021394e4
 	ldrb r0, [r0, #0xb]
 	cmp r0, #0
 	bne .Lov05_021394ee
@@ -6417,15 +6417,15 @@ ov05_data_021394f4: @ 0x021394f4
 ov05_data_021394f8: @ 0x021394f8
 	.word 0xffff3865
 
-	thumb_func_start ov05_func_021394fc
-ov05_func_021394fc: @ 0x021394fc
+	thumb_func_start GetIrregularError
+GetIrregularError: @ 0x021394fc
 	movs r0, #5
 	mvns r0, r0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02139504
-ov05_func_02139504: @ 0x02139504
+	thumb_func_start GetProgramaError
+GetProgramaError: @ 0x02139504
 	cmp r0, #3
 	bhi .Lov05_02139534
 	adds r0, r0, r0
@@ -6458,42 +6458,42 @@ ov05_func_02139504: @ 0x02139504
 	movs r0, #0
 	bx lr
 
-	thumb_func_start ov05_func_02139538
-ov05_func_02139538: @ 0x02139538
+	thumb_func_start DWCi_AC_GetResult
+DWCi_AC_GetResult: @ 0x02139538
 	push {r4, lr}
 	movs r0, #1
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r4, r0, #0
-	bl ov05_func_021385a8
+	bl DWCi_AC_GetError
 	cmp r0, #4
 	bge .Lov05_02139550
-	bl ov05_func_02139504
+	bl GetProgramaError
 	pop {r4, pc}
 .Lov05_02139550:
 	cmp r0, #5
 	bge .Lov05_0213955a
-	bl ov05_func_021394fc
+	bl GetIrregularError
 	pop {r4, pc}
 .Lov05_0213955a:
 	cmp r0, #5
 	bne .Lov05_02139566
 	adds r0, r4, #0
-	bl ov05_func_021394e4
+	bl GetNotFoundAP
 	pop {r4, pc}
 .Lov05_02139566:
 	adds r0, r4, #0
-	bl ov05_func_02139414
+	bl GetNotFoundInet
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02139570
-ov05_func_02139570: @ 0x02139570
+	thumb_func_start DWCi_AC_Error
+DWCi_AC_Error: @ 0x02139570
 	push {lr}
 	sub sp, #4
 	movs r0, #1
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r0, #0xa
-	bl ov05_func_021393c4
+	bl DWCi_AC_CloseNetwork
 	cmp r0, #1
 	bne .Lov05_0213958a
 	movs r0, #0x12
@@ -6504,8 +6504,8 @@ ov05_func_02139570: @ 0x02139570
 	add sp, #4
 	pop {pc}
 
-	thumb_func_start ov05_func_02139590
-ov05_func_02139590: @ 0x02139590
+	thumb_func_start CheckDifferChannelStart
+CheckDifferChannelStart: @ 0x02139590
 	push {r4, r5}
 	movs r2, #0
 	adds r3, r2, #0
@@ -6540,8 +6540,8 @@ ov05_data_021395c4: @ 0x021395c4
 ov05_data_021395c8: @ 0x021395c8
 	.word 0x00000447
 
-	thumb_func_start ov05_func_021395cc
-ov05_func_021395cc: @ 0x021395cc
+	thumb_func_start MakeDifferChannelList
+MakeDifferChannelList: @ 0x021395cc
 	push {r4, r5, r6, r7}
 	sub sp, #8
 	str r0, [sp]
@@ -6605,8 +6605,8 @@ ov05_data_02139638: @ 0x02139638
 ov05_data_0213963c: @ 0x0213963c
 	.word 0x000004a6
 
-	thumb_func_start ov05_func_02139640
-ov05_func_02139640: @ 0x02139640
+	thumb_func_start MakeUserList
+MakeUserList: @ 0x02139640
 	push {r4, r5, r6, r7}
 	sub sp, #0x10
 	adds r7, r0, #0
@@ -6720,13 +6720,13 @@ ov05_data_02139700: @ 0x02139700
 ov05_data_02139704: @ 0x02139704
 	.word 0x00000100
 
-	thumb_func_start ov05_func_02139708
-ov05_func_02139708: @ 0x02139708
+	thumb_func_start MakeStealthList
+MakeStealthList: @ 0x02139708
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r1, ov05_data_021397a0 @ =0x00000300
 	adds r4, r6, r1
-	bl ov05_func_02139640
+	bl MakeUserList
 	adds r5, r0, #0
 	movs r0, #0x24
 	adds r1, r5, #0
@@ -6811,13 +6811,13 @@ ov05_data_021397ac: @ 0x021397ac
 ov05_data_021397b0: @ 0x021397b0
 	.word ov05_data_0213edf0
 
-	thumb_func_start ov05_func_021397b4
-ov05_func_021397b4: @ 0x021397b4
+	thumb_func_start MakeAroundList
+MakeAroundList: @ 0x021397b4
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r1, ov05_data_021397f4 @ =0x00000300
 	adds r4, r6, r1
-	bl ov05_func_02139640
+	bl MakeUserList
 	adds r5, r0, #0
 	movs r0, #0x24
 	adds r1, r5, #0
@@ -6852,12 +6852,12 @@ ov05_data_021397f8: @ 0x021397f8
 ov05_data_021397fc: @ 0x021397fc
 	.word ov05_data_0213ede8
 
-	thumb_func_start ov05_func_02139800
-ov05_func_02139800: @ 0x02139800
+	thumb_func_start DWCi_AC_CheckFreespot
+DWCi_AC_CheckFreespot: @ 0x02139800
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x10
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	ldr r1, ov05_data_02139834 @ =0x00000d0c
 	ldrb r0, [r0, r1]
 	lsls r0, r0, #0x1c
@@ -6885,13 +6885,13 @@ ov05_data_02139834: @ 0x02139834
 ov05_data_02139838: @ 0x02139838
 	.word ov05_data_0213ede8
 
-	thumb_func_start ov05_func_0213983c
-ov05_func_0213983c: @ 0x0213983c
+	thumb_func_start DWCi_AC_MakeSearchList
+DWCi_AC_MakeSearchList: @ 0x0213983c
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
 	movs r0, #0x10
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r4, r0, #0
 	cmp r5, #0
 	beq .Lov05_02139858
@@ -6907,16 +6907,16 @@ ov05_func_0213983c: @ 0x0213983c
 	ldr r2, ov05_data_021398ac @ =0x00000144
 	blx MIi_CpuClear32
 	adds r0, r4, #0
-	bl ov05_func_021397b4
+	bl MakeAroundList
 	ldr r1, ov05_data_021398b0 @ =0x00000d10
 	strb r0, [r4, r1]
 	b .Lov05_021398a0
 .Lov05_02139870:
-	bl ov05_func_021395cc
+	bl MakeDifferChannelList
 	ldr r1, ov05_data_021398b0 @ =0x00000d10
 	strb r0, [r4, r1]
 	adds r0, r4, #0
-	bl ov05_func_02139590
+	bl CheckDifferChannelStart
 	ldr r1, ov05_data_021398b4 @ =0x00000d0f
 	strb r0, [r4, r1]
 	b .Lov05_021398a0
@@ -6930,7 +6930,7 @@ ov05_func_0213983c: @ 0x0213983c
 	ldr r0, ov05_data_021398b4 @ =0x00000d0f
 	strb r1, [r4, r0]
 	adds r0, r4, #0
-	bl ov05_func_02139708
+	bl MakeStealthList
 	ldr r1, ov05_data_021398b0 @ =0x00000d10
 	strb r0, [r4, r1]
 .Lov05_021398a0:
@@ -6947,12 +6947,12 @@ ov05_data_021398b0: @ 0x021398b0
 ov05_data_021398b4: @ 0x021398b4
 	.word 0x00000d0f
 
-	thumb_func_start ov05_func_021398b8
-ov05_func_021398b8: @ 0x021398b8
+	thumb_func_start DWCi_AC_ConnectRetryAP
+DWCi_AC_ConnectRetryAP: @ 0x021398b8
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r0, #0x10
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r5, r0, #0
 	movs r4, #9
 	bl WCM_GetPhase
@@ -7001,7 +7001,7 @@ ov05_func_021398b8: @ 0x021398b8
 	cmp r4, #5
 	bhi .Lov05_02139948
 	adds r0, r4, #0
-	bl ov05_func_02139df4
+	bl DWCi_AC_SearchReStart
 	b .Lov05_02139948
 .Lov05_02139926:
 	bl WCM_EndSearchAsync
@@ -7012,12 +7012,12 @@ ov05_func_021398b8: @ 0x021398b8
 .Lov05_02139932:
 	bl WCM_TerminateAsync
 	movs r0, #4
-	bl ov05_func_021385b4
+	bl DWCi_AC_SetError
 	movs r4, #0x11
 	b .Lov05_02139948
 .Lov05_02139940:
 	movs r0, #0
-	bl ov05_func_021385b4
+	bl DWCi_AC_SetError
 	movs r4, #0x11
 .Lov05_02139948:
 	adds r0, r4, #0
@@ -7033,8 +7033,8 @@ ov05_data_02139958: @ 0x02139958
 ov05_data_0213995c: @ 0x0213995c
 	.word 0x00000444
 
-	thumb_func_start ov05_func_02139960
-ov05_func_02139960: @ 0x02139960
+	thumb_func_start ScanStart
+ScanStart: @ 0x02139960
 	push {r4, lr}
 	cmp r2, #0xc
 	ble .Lov05_02139968
@@ -7050,8 +7050,8 @@ ov05_func_02139960: @ 0x02139960
 ov05_data_02139978: @ 0x02139978
 	.word ov05_data_0213edfc
 
-	thumb_func_start ov05_func_0213997c
-ov05_func_0213997c: @ 0x0213997c
+	thumb_func_start CheckStartStealthSearch
+CheckStartStealthSearch: @ 0x0213997c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov05_data_021399b8 @ =0x00000d16
@@ -7059,11 +7059,11 @@ ov05_func_0213997c: @ 0x0213997c
 	cmp r0, #0
 	beq .Lov05_021399a0
 	movs r0, #2
-	bl ov05_func_0213983c
+	bl DWCi_AC_MakeSearchList
 	cmp r0, #0
 	beq .Lov05_021399a0
 	movs r0, #0
-	bl ov05_func_02139ebc
+	bl DWCi_AC_GetStealthChannel
 	ldr r1, ov05_data_021399bc @ =0x00000d11
 	strb r0, [r4, r1]
 	movs r0, #5
@@ -7076,7 +7076,7 @@ ov05_func_0213997c: @ 0x0213997c
 	cmp r0, #1
 	bhs .Lov05_021399b4
 	adds r0, r4, #0
-	bl ov05_func_02139cdc
+	bl SearchAround2ndLap
 	pop {r4, pc}
 .Lov05_021399b4:
 	movs r0, #6
@@ -7088,8 +7088,8 @@ ov05_data_021399bc: @ 0x021399bc
 ov05_data_021399c0: @ 0x021399c0
 	.word 0x00000d0b
 
-	thumb_func_start ov05_func_021399c4
-ov05_func_021399c4: @ 0x021399c4
+	thumb_func_start SearchEndCheck
+SearchEndCheck: @ 0x021399c4
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -7125,11 +7125,11 @@ ov05_func_021399c4: @ 0x021399c4
 	cmp r1, #0
 	bne .Lov05_02139a0a
 	movs r0, #5
-	bl ov05_func_021385b4
+	bl DWCi_AC_SetError
 	b .Lov05_02139a10
 .Lov05_02139a0a:
 	movs r0, #6
-	bl ov05_func_021385b4
+	bl DWCi_AC_SetError
 .Lov05_02139a10:
 	movs r0, #0x11
 	add sp, #4
@@ -7180,8 +7180,8 @@ ov05_data_02139a60: @ 0x02139a60
 ov05_data_02139a64: @ 0x02139a64
 	.word 0x00000d0e
 
-	thumb_func_start ov05_func_02139a68
-ov05_func_02139a68: @ 0x02139a68
+	thumb_func_start NextSearchCheck
+NextSearchCheck: @ 0x02139a68
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7204,14 +7204,14 @@ ov05_func_02139a68: @ 0x02139a68
 	beq .Lov05_02139aa6
 .Lov05_02139a8e:
 	movs r0, #1
-	bl ov05_func_0213983c
+	bl DWCi_AC_MakeSearchList
 	cmp r0, #0
 	beq .Lov05_02139a9c
 	movs r5, #4
 	b .Lov05_02139adc
 .Lov05_02139a9c:
 	adds r0, r4, #0
-	bl ov05_func_0213997c
+	bl CheckStartStealthSearch
 	adds r5, r0, #0
 	b .Lov05_02139adc
 .Lov05_02139aa6:
@@ -7221,14 +7221,14 @@ ov05_func_02139a68: @ 0x02139a68
 	lsrs r1, r1, #0x1c
 	cmp r1, #1
 	bhs .Lov05_02139aba
-	bl ov05_func_02139cdc
+	bl SearchAround2ndLap
 	adds r5, r0, #0
 	b .Lov05_02139adc
 .Lov05_02139aba:
 	movs r5, #6
 	b .Lov05_02139adc
 .Lov05_02139abe:
-	bl ov05_func_0213997c
+	bl CheckStartStealthSearch
 	adds r5, r0, #0
 	b .Lov05_02139adc
 .Lov05_02139ac6:
@@ -7238,14 +7238,14 @@ ov05_func_02139a68: @ 0x02139a68
 	lsrs r1, r1, #0x1c
 	cmp r1, #1
 	bhs .Lov05_02139ada
-	bl ov05_func_02139cdc
+	bl SearchAround2ndLap
 	adds r5, r0, #0
 	b .Lov05_02139adc
 .Lov05_02139ada:
 	movs r5, #6
 .Lov05_02139adc:
 	adds r0, r5, #0
-	bl ov05_func_02139df4
+	bl DWCi_AC_SearchReStart
 	adds r0, r5, #0
 	add sp, #4
 	pop {r4, r5, pc}
@@ -7256,8 +7256,8 @@ ov05_data_02139aec: @ 0x02139aec
 ov05_data_02139af0: @ 0x02139af0
 	.word 0x00000d0b
 
-	thumb_func_start ov05_func_02139af4
-ov05_func_02139af4: @ 0x02139af4
+	thumb_func_start SearchStealth
+SearchStealth: @ 0x02139af4
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7319,7 +7319,7 @@ ov05_func_02139af4: @ 0x02139af4
 	movs r2, #0
 	strb r2, [r0]
 	ldrb r0, [r1]
-	bl ov05_func_02139ebc
+	bl DWCi_AC_GetStealthChannel
 	ldr r1, ov05_data_02139bdc @ =0x00000d11
 	strb r0, [r4, r1]
 .Lov05_02139b78:
@@ -7332,7 +7332,7 @@ ov05_func_02139af4: @ 0x02139af4
 	strb r1, [r4, r0]
 	adds r0, r4, #0
 	movs r1, #5
-	bl ov05_func_02139a68
+	bl NextSearchCheck
 	add sp, #4
 	pop {r4, r5, pc}
 .Lov05_02139b92:
@@ -7352,7 +7352,7 @@ ov05_func_02139af4: @ 0x02139af4
 	ldr r2, ov05_data_02139bdc @ =0x00000d11
 	ldrsb r2, [r4, r2]
 	ldr r3, ov05_data_02139be8 @ =0x00300000
-	bl ov05_func_02139960
+	bl ScanStart
 .Lov05_02139bb8:
 	movs r0, #5
 	add sp, #4
@@ -7381,8 +7381,8 @@ ov05_data_02139be4: @ 0x02139be4
 ov05_data_02139be8: @ 0x02139be8
 	.word 0x00300000
 
-	thumb_func_start ov05_func_02139bec
-ov05_func_02139bec: @ 0x02139bec
+	thumb_func_start SearchDifferChannel
+SearchDifferChannel: @ 0x02139bec
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7454,7 +7454,7 @@ ov05_func_02139bec: @ 0x02139bec
 	strb r1, [r4, r0]
 	adds r0, r4, #0
 	movs r1, #4
-	bl ov05_func_02139a68
+	bl NextSearchCheck
 	add sp, #4
 	pop {r4, r5, r6, r7, pc}
 .Lov05_02139c80:
@@ -7478,7 +7478,7 @@ ov05_func_02139bec: @ 0x02139bec
 	ldrh r2, [r3, r2]
 	subs3 r2, r2, 1
 	ldr r3, ov05_data_02139cd8 @ =0x00300000
-	bl ov05_func_02139960
+	bl ScanStart
 .Lov05_02139cae:
 	movs r0, #4
 	add sp, #4
@@ -7504,8 +7504,8 @@ ov05_data_02139cd4: @ 0x02139cd4
 ov05_data_02139cd8: @ 0x02139cd8
 	.word 0x00300000
 
-	thumb_func_start ov05_func_02139cdc
-ov05_func_02139cdc: @ 0x02139cdc
+	thumb_func_start SearchAround2ndLap
+SearchAround2ndLap: @ 0x02139cdc
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7528,7 +7528,7 @@ ov05_func_02139cdc: @ 0x02139cdc
 	lsls r2, r5, #4
 	orrs r1, r2
 	strb r1, [r3]
-	bl ov05_func_0213983c
+	bl DWCi_AC_MakeSearchList
 	movs r1, #1
 	ldr r0, ov05_data_02139d20 @ =0x00000d11
 	strb r1, [r4, r0]
@@ -7542,8 +7542,8 @@ ov05_data_02139d1c: @ 0x02139d1c
 ov05_data_02139d20: @ 0x02139d20
 	.word 0x00000d11
 
-	thumb_func_start ov05_func_02139d24
-ov05_func_02139d24: @ 0x02139d24
+	thumb_func_start SearchAround
+SearchAround: @ 0x02139d24
 	push {r4, lr}
 	adds r4, r0, #0
 	bl OS_GetTick
@@ -7574,7 +7574,7 @@ ov05_func_02139d24: @ 0x02139d24
 	blt .Lov05_02139d6a
 	adds r0, r4, #0
 	movs r1, #3
-	bl ov05_func_02139a68
+	bl NextSearchCheck
 	pop {r4, pc}
 .Lov05_02139d6a:
 	bl OS_GetTick
@@ -7587,7 +7587,7 @@ ov05_func_02139d24: @ 0x02139d24
 	ldr r2, ov05_data_02139d98 @ =0x00000d11
 	ldrsb r2, [r4, r2]
 	ldr r3, ov05_data_02139da4 @ =0x00200000
-	bl ov05_func_02139960
+	bl ScanStart
 .Lov05_02139d84:
 	movs r0, #3
 	pop {r4, pc}
@@ -7608,8 +7608,8 @@ ov05_data_02139da0: @ 0x02139da0
 ov05_data_02139da4: @ 0x02139da4
 	.word 0x00200000
 
-	thumb_func_start ov05_func_02139da8
-ov05_func_02139da8: @ 0x02139da8
+	thumb_func_start SearchStart
+SearchStart: @ 0x02139da8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl OS_GetTick
@@ -7630,7 +7630,7 @@ ov05_func_02139da8: @ 0x02139da8
 	ldr r2, ov05_data_02139de4 @ =0x00000d11
 	ldrsb r2, [r4, r2]
 	ldr r3, ov05_data_02139df0 @ =0x00200000
-	bl ov05_func_02139960
+	bl ScanStart
 	movs r0, #3
 	pop {r4, pc}
 ov05_data_02139ddc: @ 0x02139ddc
@@ -7646,13 +7646,13 @@ ov05_data_02139dec: @ 0x02139dec
 ov05_data_02139df0: @ 0x02139df0
 	.word 0x00200000
 
-	thumb_func_start ov05_func_02139df4
-ov05_func_02139df4: @ 0x02139df4
+	thumb_func_start DWCi_AC_SearchReStart
+DWCi_AC_SearchReStart: @ 0x02139df4
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
 	movs r0, #0x10
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r4, r0, #0
 	cmp r5, #3
 	beq .Lov05_02139e12
@@ -7673,7 +7673,7 @@ ov05_func_02139df4: @ 0x02139df4
 	ldr r2, ov05_data_02139e9c @ =0x00000d11
 	ldrsb r2, [r4, r2]
 	ldr r3, ov05_data_02139ea0 @ =0x00200000
-	bl ov05_func_02139960
+	bl ScanStart
 	add sp, #4
 	pop {r4, r5, pc}
 .Lov05_02139e30:
@@ -7697,7 +7697,7 @@ ov05_func_02139df4: @ 0x02139df4
 	ldrh r2, [r3, r2]
 	subs3 r2, r2, 1
 	ldr r3, ov05_data_02139eb4 @ =0x00300000
-	bl ov05_func_02139960
+	bl ScanStart
 	add sp, #4
 	pop {r4, r5, pc}
 .Lov05_02139e62:
@@ -7717,7 +7717,7 @@ ov05_func_02139df4: @ 0x02139df4
 	ldr r2, ov05_data_02139e9c @ =0x00000d11
 	ldrsb r2, [r4, r2]
 	ldr r3, ov05_data_02139eb4 @ =0x00300000
-	bl ov05_func_02139960
+	bl ScanStart
 	add sp, #4
 	pop {r4, r5, pc}
 ov05_data_02139e8c: @ 0x02139e8c
@@ -7745,12 +7745,12 @@ ov05_data_02139eb4: @ 0x02139eb4
 ov05_data_02139eb8: @ 0x02139eb8
 	.word 0x00000304
 
-	thumb_func_start ov05_func_02139ebc
-ov05_func_02139ebc: @ 0x02139ebc
+	thumb_func_start DWCi_AC_GetStealthChannel
+DWCi_AC_GetStealthChannel: @ 0x02139ebc
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	movs r0, #0x10
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	ldr r1, ov05_data_02139f08 @ =0x00000d16
 	ldrh r1, [r0, r1]
 	cmp r1, #0
@@ -7791,12 +7791,12 @@ ov05_func_02139ebc: @ 0x02139ebc
 ov05_data_02139f08: @ 0x02139f08
 	.word 0x00000d16
 
-	thumb_func_start ov05_func_02139f0c
-ov05_func_02139f0c: @ 0x02139f0c
+	thumb_func_start DWCi_AC_SetStealthChannel
+DWCi_AC_SetStealthChannel: @ 0x02139f0c
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x10
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	cmp r4, #0xd
 	bls .Lov05_02139f1c
 	movs r4, #0xd
@@ -7814,14 +7814,14 @@ ov05_func_02139f0c: @ 0x02139f0c
 ov05_data_02139f30: @ 0x02139f30
 	.word 0x00000d16
 
-	thumb_func_start ov05_func_02139f34
-ov05_func_02139f34: @ 0x02139f34
+	thumb_func_start DWCi_AC_SearchAP
+DWCi_AC_SearchAP: @ 0x02139f34
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r0, #0x10
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r5, r0, #0
-	bl ov05_func_021385d0
+	bl DWCi_AC_GetPhase
 	adds r4, r0, #0
 	bl WCM_GetPhase
 	cmp r4, #2
@@ -7829,7 +7829,7 @@ ov05_func_02139f34: @ 0x02139f34
 	cmp r0, #3
 	bne .Lov05_02139f5c
 	adds r0, r5, #0
-	bl ov05_func_02139da8
+	bl SearchStart
 	adds r4, r0, #0
 	b .Lov05_02139faa
 .Lov05_02139f5c:
@@ -7837,7 +7837,7 @@ ov05_func_02139f34: @ 0x02139f34
 	bne .Lov05_02139f6c
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl ov05_func_021399c4
+	bl SearchEndCheck
 	adds r4, r0, #0
 	b .Lov05_02139faa
 .Lov05_02139f6c:
@@ -7848,42 +7848,42 @@ ov05_func_02139f34: @ 0x02139f34
 .Lov05_02139f74:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl ov05_func_021399c4
+	bl SearchEndCheck
 	adds r4, r0, #0
 	cmp r4, #7
 	beq .Lov05_02139faa
 	cmp r4, #3
 	bne .Lov05_02139f90
 	adds r0, r5, #0
-	bl ov05_func_02139d24
+	bl SearchAround
 	adds r4, r0, #0
 	b .Lov05_02139faa
 .Lov05_02139f90:
 	cmp r4, #4
 	bne .Lov05_02139f9e
 	adds r0, r5, #0
-	bl ov05_func_02139bec
+	bl SearchDifferChannel
 	adds r4, r0, #0
 	b .Lov05_02139faa
 .Lov05_02139f9e:
 	cmp r4, #5
 	bne .Lov05_02139faa
 	adds r0, r5, #0
-	bl ov05_func_02139af4
+	bl SearchStealth
 	adds r4, r0, #0
 .Lov05_02139faa:
 	adds r0, r4, #0
 	add sp, #4
 	pop {r4, r5, pc}
 
-	thumb_func_start ov05_func_02139fb0
-ov05_func_02139fb0: @ 0x02139fb0
+	thumb_func_start DWCi_AC_Start
+DWCi_AC_Start: @ 0x02139fb0
 	push {r4, lr}
 	sub sp, #0x10
 	bl WCM_GetPhase
 	adds r4, r0, #0
 	movs r0, #0x10
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	cmp r4, #1
 	bne .Lov05_02139ff2
 	ldr r1, ov05_data_0213a000 @ =0x00000d0a
@@ -7893,7 +7893,7 @@ ov05_func_02139fb0: @ 0x02139fb0
 	str r0, [sp, #4]
 	str r0, [sp, #8]
 	str r0, [sp, #0xc]
-	bl ov05_func_0213983c
+	bl DWCi_AC_MakeSearchList
 	add r0, sp, #0
 	ldr r1, ov05_data_0213a004 @ =0x02138e81
 	bl WCM_StartupAsync
@@ -7903,7 +7903,7 @@ ov05_func_02139fb0: @ 0x02139fb0
 	blt .Lov05_02139ff8
 .Lov05_02139fe6:
 	movs r0, #1
-	bl ov05_func_021385b4
+	bl DWCi_AC_SetError
 	movs r0, #0x11
 	add sp, #0x10
 	pop {r4, pc}
@@ -7921,8 +7921,8 @@ ov05_data_0213a000: @ 0x0213a000
 ov05_data_0213a004: @ 0x0213a004
 	.word ov05_func_02138e80
 
-	thumb_func_start ov05_func_0213a008
-ov05_func_0213a008: @ 0x0213a008
+	thumb_func_start CheckSetDNS
+CheckSetDNS: @ 0x0213a008
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7930,7 +7930,7 @@ ov05_func_0213a008: @ 0x0213a008
 	ldrb r0, [r4, r0]
 	cmp r0, #6
 	bhs .Lov05_0213a066
-	bl ov05_func_02138584
+	bl DWCi_ConvConnectAPType
 	lsls r0, r0, #8
 	adds r4, r4, r0
 	adds r0, r4, #0
@@ -7957,11 +7957,11 @@ ov05_func_0213a008: @ 0x0213a008
 	beq .Lov05_0213a066
 	adds r0, r4, #0
 	adds r0, #0xc8
-	bl ov05_func_0213a0b8
+	bl ConvAddress
 	str r0, [sp]
 	adds r4, #0xcc
 	adds r0, r4, #0
-	bl ov05_func_0213a0b8
+	bl ConvAddress
 	str r0, [sp, #4]
 	add r0, sp, #0
 	add r1, sp, #4
@@ -7973,8 +7973,8 @@ ov05_func_0213a008: @ 0x0213a008
 ov05_data_0213a06c: @ 0x0213a06c
 	.word 0x00000d0d
 
-	thumb_func_start ov05_func_0213a070
-ov05_func_0213a070: @ 0x0213a070
+	thumb_func_start ConvNetMask
+ConvNetMask: @ 0x0213a070
 	push {r4}
 	sub sp, #4
 	movs r1, #0x20
@@ -8014,8 +8014,8 @@ ov05_data_0213a0b0: @ 0x0213a0b0
 ov05_data_0213a0b4: @ 0x0213a0b4
 	.word 0x0000ff00
 
-	thumb_func_start ov05_func_0213a0b8
-ov05_func_0213a0b8: @ 0x0213a0b8
+	thumb_func_start ConvAddress
+ConvAddress: @ 0x0213a0b8
 	push {r4}
 	sub sp, #4
 	movs r1, #0
@@ -8055,8 +8055,8 @@ ov05_data_0213a0fc: @ 0x0213a0fc
 ov05_data_0213a100: @ 0x0213a100
 	.word 0x0000ff00
 
-	thumb_func_start ov05_func_0213a104
-ov05_func_0213a104: @ 0x0213a104
+	thumb_func_start MakeSOCConfig
+MakeSOCConfig: @ 0x0213a104
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -8073,7 +8073,7 @@ ov05_func_0213a104: @ 0x0213a104
 	ldrb r0, [r6, r0]
 	cmp r0, #6
 	bhs .Lov05_0213a182
-	bl ov05_func_02138584
+	bl DWCi_ConvConnectAPType
 	lsls r0, r0, #8
 	adds r5, r6, r0
 	adds r0, r5, #0
@@ -8085,24 +8085,24 @@ ov05_func_0213a104: @ 0x0213a104
 	str r0, [r4, #0xc]
 	adds r0, r5, #0
 	adds r0, #0xc0
-	bl ov05_func_0213a0b8
+	bl ConvAddress
 	str r0, [r4, #0x10]
 	adds r0, r5, #0
 	adds r0, #0xd0
 	ldrb r0, [r0]
-	bl ov05_func_0213a070
+	bl ConvNetMask
 	str r0, [r4, #0x14]
 	adds r0, r5, #0
 	adds r0, #0xc4
-	bl ov05_func_0213a0b8
+	bl ConvAddress
 	str r0, [r4, #0x18]
 	adds r0, r5, #0
 	adds r0, #0xc8
-	bl ov05_func_0213a0b8
+	bl ConvAddress
 	str r0, [r4, #0x1c]
 	adds r5, #0xcc
 	adds r0, r5, #0
-	bl ov05_func_0213a0b8
+	bl ConvAddress
 	str r0, [r4, #0x20]
 	pop {r4, r5, r6, pc}
 .Lov05_0213a172:
@@ -8121,8 +8121,8 @@ ov05_data_0213a184: @ 0x0213a184
 ov05_data_0213a188: @ 0x0213a188
 	.word 0x00000d0d
 
-	thumb_func_start ov05_func_0213a18c
-ov05_func_0213a18c: @ 0x0213a18c
+	thumb_func_start ConnectTestRetry
+ConnectTestRetry: @ 0x0213a18c
 	push {lr}
 	sub sp, #4
 	bl SOCL_CalmDown
@@ -8149,8 +8149,8 @@ ov05_func_0213a18c: @ 0x0213a18c
 	pop {pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0213a1bc
-ov05_func_0213a1bc: @ 0x0213a1bc
+	thumb_func_start ConnectTestEnd
+ConnectTestEnd: @ 0x0213a1bc
 	push {lr}
 	sub sp, #4
 	ldr r1, ov05_data_0213a1d0 @ =0x00000d0d
@@ -8163,12 +8163,12 @@ ov05_func_0213a1bc: @ 0x0213a1bc
 ov05_data_0213a1d0: @ 0x0213a1d0
 	.word 0x00000d0d
 
-	thumb_func_start ov05_func_0213a1d4
-ov05_func_0213a1d4: @ 0x0213a1d4
+	thumb_func_start ConnectTestProcess
+ConnectTestProcess: @ 0x0213a1d4
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #1
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r4, r0, #0
 	bl DWC_Netcheck_GetError
 	adds r6, r0, #0
@@ -8176,7 +8176,7 @@ ov05_func_0213a1d4: @ 0x0213a1d4
 	beq .Lov05_0213a21c
 	ldr r0, ov05_data_0213a220 @ =0x00000d0d
 	ldrb r0, [r5, r0]
-	bl ov05_func_02138584
+	bl DWCi_ConvConnectAPType
 	ldrb r1, [r4, #0x15]
 	cmp r1, r0
 	bne .Lov05_0213a1fe
@@ -8208,17 +8208,17 @@ ov05_data_0213a224: @ 0x0213a224
 ov05_data_0213a228: @ 0x0213a228
 	.word 0x00000444
 
-	thumb_func_start ov05_func_0213a22c
-ov05_func_0213a22c: @ 0x0213a22c
+	thumb_func_start ConnectTestCreate
+ConnectTestCreate: @ 0x0213a22c
 	push {lr}
 	sub sp, #4
 	movs r0, #8
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	bl DWC_Netcheck_Create
 	cmp r0, #0
 	beq .Lov05_0213a24a
 	movs r0, #3
-	bl ov05_func_021385b4
+	bl DWCi_AC_SetError
 	movs r0, #0x11
 	add sp, #4
 	pop {pc}
@@ -8227,15 +8227,15 @@ ov05_func_0213a22c: @ 0x0213a22c
 	add sp, #4
 	pop {pc}
 
-	thumb_func_start ov05_func_0213a250
-ov05_func_0213a250: @ 0x0213a250
+	thumb_func_start GetIPAddress
+GetIPAddress: @ 0x0213a250
 	push {r4, lr}
 	adds r4, r0, #0
 	bl SOC_GetHostID
 	cmp r0, #0
 	beq .Lov05_0213a276
 	adds r0, r4, #0
-	bl ov05_func_0213a008
+	bl CheckSetDNS
 	ldr r0, ov05_data_0213a2b8 @ =0x00000d0c
 	ldrb r0, [r4, r0]
 	lsls r0, r0, #0x1a
@@ -8293,20 +8293,20 @@ ov05_data_0213a2c8: @ 0x0213a2c8
 ov05_data_0213a2cc: @ 0x0213a2cc
 	.word 0x00000444
 
-	thumb_func_start ov05_func_0213a2d0
-ov05_func_0213a2d0: @ 0x0213a2d0
+	thumb_func_start ConnectTestStart
+ConnectTestStart: @ 0x0213a2d0
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #1
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r6, r0, #0
 	movs r0, #4
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r4, r0, #0
 	adds r0, r6, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl ov05_func_0213a104
+	bl MakeSOCConfig
 	movs r1, #4
 	ldr r0, ov05_data_0213a30c @ =0x020d2ef8
 	str r1, [r0]
@@ -8315,7 +8315,7 @@ ov05_func_0213a2d0: @ 0x0213a2d0
 	cmp r0, #0
 	beq .Lov05_0213a308
 	movs r0, #2
-	bl ov05_func_021385b4
+	bl DWCi_AC_SetError
 	movs r0, #0x11
 	pop {r4, r5, r6, pc}
 .Lov05_0213a308:
@@ -8324,14 +8324,14 @@ ov05_func_0213a2d0: @ 0x0213a2d0
 ov05_data_0213a30c: @ 0x0213a30c
 	.word 0x020d2ef8
 
-	thumb_func_start ov05_func_0213a310
-ov05_func_0213a310: @ 0x0213a310
+	thumb_func_start DWCi_AC_ConnectTest
+DWCi_AC_ConnectTest: @ 0x0213a310
 	push {r4, r5, lr}
 	sub sp, #4
-	bl ov05_func_021385d0
+	bl DWCi_AC_GetPhase
 	adds r4, r0, #0
 	movs r0, #0x10
-	bl ov05_func_02138628
+	bl DWCi_AC_GetMemPtr
 	adds r5, r0, #0
 	bl WCM_GetPhase
 	cmp r0, #9
@@ -8354,30 +8354,30 @@ ov05_func_0213a310: @ 0x0213a310
 	.short 0x0030 @ case 5 -> .Lov05_0213a370
 .Lov05_0213a34a:
 	adds r0, r5, #0
-	bl ov05_func_0213a2d0
+	bl ConnectTestStart
 	adds r4, r0, #0
 	b .Lov05_0213a3b8
 .Lov05_0213a354:
 	adds r0, r5, #0
-	bl ov05_func_0213a250
+	bl GetIPAddress
 	adds r4, r0, #0
 	b .Lov05_0213a3b8
 .Lov05_0213a35e:
-	bl ov05_func_0213a22c
+	bl ConnectTestCreate
 	adds r4, r0, #0
 	b .Lov05_0213a3b8
 .Lov05_0213a366:
 	adds r0, r5, #0
-	bl ov05_func_0213a1d4
+	bl ConnectTestProcess
 	adds r4, r0, #0
 	b .Lov05_0213a3b8
 .Lov05_0213a370:
 	adds r0, r5, #0
-	bl ov05_func_0213a1bc
+	bl ConnectTestEnd
 	adds r4, r0, #0
 	b .Lov05_0213a3b8
 .Lov05_0213a37a:
-	bl ov05_func_0213a18c
+	bl ConnectTestRetry
 	adds r4, r0, #0
 	b .Lov05_0213a3b8
 .Lov05_0213a382:
@@ -8388,11 +8388,11 @@ ov05_func_0213a310: @ 0x0213a310
 	cmp r4, #0xf
 	bne .Lov05_0213a3a8
 	adds r0, r5, #0
-	bl ov05_func_0213a1bc
+	bl ConnectTestEnd
 	adds r4, r0, #0
 	b .Lov05_0213a3b8
 .Lov05_0213a398:
-	bl ov05_func_0213a18c
+	bl ConnectTestRetry
 	adds r4, r0, #0
 	b .Lov05_0213a3b8
 .Lov05_0213a3a0:
@@ -8417,8 +8417,8 @@ ov05_data_0213a3c0: @ 0x0213a3c0
 ov05_data_0213a3c4: @ 0x0213a3c4
 	.word 0x00000444
 
-	thumb_func_start ov05_func_0213a3c8
-ov05_func_0213a3c8: @ 0x0213a3c8
+	thumb_func_start db64
+db64: @ 0x0213a3c8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	adds r7, r0, #0
@@ -8456,7 +8456,7 @@ ov05_func_0213a3c8: @ 0x0213a3c8
 .Lov05_0213a406:
 	adds r0, r6, r4
 	ldrb r0, [r7, r0]
-	bl ov05_func_0213a4b4
+	bl codetovalue
 	movs r1, #3
 	subs r2, r1, r4
 	movs r1, #6
@@ -8503,7 +8503,7 @@ ov05_func_0213a3c8: @ 0x0213a3c8
 	ldr r0, [sp, #8]
 	adds r0, r0, r4
 	ldrb r0, [r7, r0]
-	bl ov05_func_0213a4b4
+	bl codetovalue
 	movs r1, #3
 	subs r1, r1, r4
 	muls r1, r6, r1

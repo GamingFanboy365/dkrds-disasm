@@ -1843,7 +1843,7 @@ MB_CommGetChildUser: @ 0x0207dd04
 	cmp r0, #0
 	beq .L0207dd4c
 	adds r0, r5, #0
-	bl func_0207e9c8
+	bl IsChildAidValid
 	cmp r0, #0
 	beq .L0207dd4c
 	ldr r0, data_0207dd58 @ =0x020e3eec
@@ -1877,15 +1877,15 @@ data_0207dd58: @ 0x0207dd58
 data_0207dd5c: @ 0x0207dd5c
 	.word 0x00001772
 
-	thumb_func_start func_0207dd60
-func_0207dd60: @ 0x0207dd60
+	thumb_func_start MB_CommIsBootable
+MB_CommIsBootable: @ 0x0207dd60
 	push {r4, lr}
 	ldr r1, data_0207dd90 @ =0x020e3eec
 	adds r4, r0, #0
 	ldr r1, [r1]
 	cmp r1, #0
 	beq .L0207dd8a
-	bl func_0207e9c8
+	bl IsChildAidValid
 	cmp r0, #0
 	beq .L0207dd8a
 	ldr r0, data_0207dd90 @ =0x020e3eec
@@ -1954,7 +1954,7 @@ MB_CommResponseRequest: @ 0x0207dd98
 	cmp r0, #0
 	beq .L0207de14
 	adds r0, r6, #0
-	bl func_0207e9c8
+	bl IsChildAidValid
 	cmp r0, #0
 	beq .L0207de14
 	ldr r0, data_0207de20 @ =0x020e3eec
@@ -1987,13 +1987,13 @@ data_0207de24: @ 0x0207de24
 data_0207de28: @ 0x0207de28
 	.word 0x00001754
 
-	thumb_func_start func_0207de2c
-func_0207de2c: @ 0x0207de2c
+	thumb_func_start MBi_CommChangeParentState
+MBi_CommChangeParentState: @ 0x0207de2c
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	adds r6, r2, #0
-	bl func_0207e9c8
+	bl IsChildAidValid
 	cmp r0, #0
 	beq .L0207de4a
 	ldr r0, data_0207de58 @ =0x020e3eec
@@ -2007,7 +2007,7 @@ func_0207de2c: @ 0x0207de2c
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl func_0207de60
+	bl MBi_CommChangeParentStateCallbackOnly
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
 data_0207de58: @ 0x0207de58
@@ -2015,8 +2015,8 @@ data_0207de58: @ 0x0207de58
 data_0207de5c: @ 0x0207de5c
 	.word 0x000014e8
 
-	thumb_func_start func_0207de60
-func_0207de60: @ 0x0207de60
+	thumb_func_start MBi_CommChangeParentStateCallbackOnly
+MBi_CommChangeParentStateCallbackOnly: @ 0x0207de60
 	push {r4, lr}
 	ldr r3, data_0207de74 @ =0x020e3eec
 	ldr r4, [r3]
@@ -2033,8 +2033,8 @@ data_0207de74: @ 0x0207de74
 data_0207de78: @ 0x0207de78
 	.word 0x000014e4
 
-	thumb_func_start func_0207de7c
-func_0207de7c: @ 0x0207de7c
+	thumb_func_start MBi_CommParentCallback
+MBi_CommParentCallback: @ 0x0207de7c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r4, r1, #0
@@ -2085,7 +2085,7 @@ func_0207de7c: @ 0x0207de7c
 	movs r0, #0
 	movs r1, #1
 	adds r2, r4, #0
-	bl func_0207de2c
+	bl MBi_CommChangeParentState
 	b .L0207e130
 .L0207ded4:
 	ldrh r0, [r4, #0x10]
@@ -2095,7 +2095,7 @@ func_0207de7c: @ 0x0207de7c
 	bhs .L0207def2
 	movs r1, #2
 	adds r2, r4, #0
-	bl func_0207de2c
+	bl MBi_CommChangeParentState
 	b .L0207e130
 .L0207dee8:
 	ldrh r0, [r4, #0x10]
@@ -2234,12 +2234,12 @@ func_0207de7c: @ 0x0207de7c
 	bne .L0207dffa
 	movs r1, #9
 	movs r2, #0
-	bl func_0207de2c
+	bl MBi_CommChangeParentState
 .L0207dffa:
 	ldrh r0, [r4, #0x10]
 	movs r1, #3
 	adds r2, r4, #0
-	bl func_0207de2c
+	bl MBi_CommChangeParentState
 	ldr r1, data_0207e158 @ =0x020e3eec
 	movs r0, #0
 	ldr r2, [r1]
@@ -2252,10 +2252,10 @@ func_0207de7c: @ 0x0207de7c
 	b .L0207e130
 .L0207e018:
 	adds r0, r4, #0
-	bl func_0207e494
+	bl MBi_CommParentRecvData
 	b .L0207e130
 .L0207e020:
-	bl func_0207e858
+	bl MBi_CommParentSendData
 	b .L0207e130
 .L0207e026:
 	movs r4, #0
@@ -2282,7 +2282,7 @@ func_0207de7c: @ 0x0207de7c
 	ldr r6, data_0207e16c @ =0x00001d4e
 	adds r0, r0, r5
 	ldrh r2, [r2, r6]
-	bl func_0207f4e0
+	bl MB_UpdateGameInfoMember
 	ldr r0, data_0207e158 @ =0x020e3eec
 	movs r1, #0
 	ldr r0, [r0]
@@ -2334,12 +2334,12 @@ func_0207de7c: @ 0x0207de7c
 .L0207e0bc:
 	movs r0, #0
 	movs r1, #9
-	bl func_0207e9d8
+	bl MBi_CommCallParentError
 	b .L0207e130
 .L0207e0c6:
 	movs r0, #0
 	movs r1, #8
-	bl func_0207e9d8
+	bl MBi_CommCallParentError
 	b .L0207e130
 .L0207e0d0:
 	ldrh r0, [r4]
@@ -2384,12 +2384,12 @@ func_0207de7c: @ 0x0207de7c
 .L0207e11e:
 	movs r0, #0
 	movs r1, #9
-	bl func_0207e9d8
+	bl MBi_CommCallParentError
 	b .L0207e130
 .L0207e128:
 	movs r0, #0
 	movs r1, #8
-	bl func_0207e9d8
+	bl MBi_CommCallParentError
 .L0207e130:
 	cmp r7, #0x11
 	bne .L0207e156
@@ -2436,8 +2436,8 @@ data_0207e180: @ 0x0207e180
 data_0207e184: @ 0x0207e184
 	.word 0x000014e4
 
-	thumb_func_start func_0207e188
-func_0207e188: @ 0x0207e188
+	thumb_func_start MBi_CommParentRecvDataPerChild
+MBi_CommParentRecvDataPerChild: @ 0x0207e188
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x38
 	adds r4, r1, #0
@@ -2450,7 +2450,7 @@ func_0207e188: @ 0x0207e188
 	adds r0, #0xa
 	add r1, sp, #0x24
 	adds r2, r4, #0
-	bl func_020810b4
+	bl MBi_SetRecvBufferFromChild
 	ldr r1, data_0207e468 @ =0x020e3eec
 	ldr r6, data_0207e46c @ =0x000014e8
 	ldr r2, [r1]
@@ -2542,7 +2542,7 @@ func_0207e188: @ 0x0207e188
 	adds r0, r4, #0
 	movs r1, #0xa
 	add r2, sp, #8
-	bl func_0207de2c
+	bl MBi_CommChangeParentState
 .L0207e258:
 	cmp r5, #0xa
 	bne .L0207e318
@@ -2619,7 +2619,7 @@ func_0207e188: @ 0x0207e188
 	strh r2, [r1, r0]
 	adds r0, r4, #0
 	movs r1, #0xb
-	bl func_0207de2c
+	bl MBi_CommChangeParentState
 	add sp, #0x38
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207e2ec:
@@ -2685,7 +2685,7 @@ func_0207e188: @ 0x0207e188
 	strh r2, [r1, r0]
 	adds r0, r4, #0
 	movs r1, #5
-	bl func_0207de2c
+	bl MBi_CommChangeParentState
 	add sp, #0x38
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207e36a:
@@ -2694,7 +2694,7 @@ func_0207e188: @ 0x0207e188
 	strh r2, [r0, r1]
 	adds r0, r4, #0
 	movs r1, #4
-	bl func_0207de2c
+	bl MBi_CommChangeParentState
 	add sp, #0x38
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207e37c:
@@ -2703,7 +2703,7 @@ func_0207e188: @ 0x0207e188
 	adds r0, r4, #0
 	movs r1, #0xe
 	movs r2, #0
-	bl func_0207de2c
+	bl MBi_CommChangeParentState
 	add sp, #0x38
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207e38e:
@@ -2740,7 +2740,7 @@ func_0207e188: @ 0x0207e188
 	strh r5, [r0, r3]
 	adds r0, r4, #0
 	movs r1, #6
-	bl func_0207de2c
+	bl MBi_CommChangeParentState
 	add sp, #0x38
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207e3d8:
@@ -2758,7 +2758,7 @@ func_0207e188: @ 0x0207e188
 	ldrh r0, [r1, r0]
 	add r1, sp, #4
 	ldrh r1, [r1, #0x22]
-	bl func_0207e9bc
+	bl MBi_calc_nextsendblock
 	ldr r1, data_0207e468 @ =0x020e3eec
 	add sp, #0x38
 	ldr r2, [r1]
@@ -2795,7 +2795,7 @@ func_0207e188: @ 0x0207e188
 	adds r0, r4, #0
 	movs r1, #7
 	movs r2, #0
-	bl func_0207de2c
+	bl MBi_CommChangeParentState
 	add sp, #0x38
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207e446:
@@ -2811,7 +2811,7 @@ func_0207e188: @ 0x0207e188
 	strh r2, [r3, r0]
 	adds r0, r4, #0
 	movs r1, #8
-	bl func_0207de2c
+	bl MBi_CommChangeParentState
 .L0207e462:
 	add sp, #0x38
 	pop {r3, r4, r5, r6, r7, pc}
@@ -2839,8 +2839,8 @@ data_0207e48c: @ 0x0207e48c
 data_0207e490: @ 0x0207e490
 	.word 0x020de420
 
-	thumb_func_start func_0207e494
-func_0207e494: @ 0x0207e494
+	thumb_func_start MBi_CommParentRecvData
+MBi_CommParentRecvData: @ 0x0207e494
 	push {r3, r4, r5, r6, r7, lr}
 	movs r1, #0
 	ldr r4, data_0207e4f0 @ =0x020e3eec
@@ -2881,7 +2881,7 @@ func_0207e494: @ 0x0207e494
 	cmp r1, #0
 	beq .L0207e4e4
 	adds r1, r4, #0
-	bl func_0207e188
+	bl MBi_CommParentRecvDataPerChild
 .L0207e4e4:
 	adds r0, r4, #1
 	lsls r0, r0, #0x10
@@ -2902,8 +2902,8 @@ data_0207e500: @ 0x0207e500
 data_0207e504: @ 0x0207e504
 	.word 0x0000ffff
 
-	thumb_func_start func_0207e508
-func_0207e508: @ 0x0207e508
+	thumb_func_start MBi_CommParentSendMsg
+MBi_CommParentSendMsg: @ 0x0207e508
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r1, #0
@@ -2912,19 +2912,19 @@ func_0207e508: @ 0x0207e508
 	ldr r1, data_0207e52c @ =0x020e3eec
 	add r0, sp, #0
 	ldr r1, [r1]
-	bl func_02081060
+	bl MBi_MakeParentSendBuffer
 	ldr r2, data_0207e52c @ =0x020e3eec
 	movs r0, #6
 	ldr r2, [r2]
 	adds r1, r4, #0
-	bl func_0207f364
+	bl MBi_BlockHeaderEnd
 	add sp, #8
 	pop {r4, pc}
 data_0207e52c: @ 0x0207e52c
 	.word 0x020e3eec
 
-	thumb_func_start func_0207e530
-func_0207e530: @ 0x0207e530
+	thumb_func_start MBi_CommParentSendDLFileInfo
+MBi_CommParentSendDLFileInfo: @ 0x0207e530
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	movs r5, #0
@@ -3035,7 +3035,7 @@ func_0207e530: @ 0x0207e530
 	strb r2, [r0]
 	strh r4, [r0, #2]
 	add r0, sp, #0
-	bl func_02081060
+	bl MBi_MakeParentSendBuffer
 	adds r1, r0, #0
 	beq .L0207e61a
 	ldr r0, data_0207e62c @ =0x020e3eec
@@ -3052,7 +3052,7 @@ func_0207e530: @ 0x0207e530
 	movs r0, #0xea
 	ldr r2, [r2]
 	adds r1, r5, #0
-	bl func_0207f364
+	bl MBi_BlockHeaderEnd
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -3071,8 +3071,8 @@ data_0207e640: @ 0x0207e640
 data_0207e644: @ 0x0207e644
 	.word 0x00001788
 
-	thumb_func_start func_0207e648
-func_0207e648: @ 0x0207e648
+	thumb_func_start MBi_ReloadCache
+MBi_ReloadCache: @ 0x0207e648
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x4c
 	ldr r5, [r0, #0x14]
@@ -3120,8 +3120,8 @@ func_0207e648: @ 0x0207e648
 	pop {r3, r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207e6a8
-func_0207e6a8: @ 0x0207e6a8
+	thumb_func_start MBi_CommParentSendBlock
+MBi_CommParentSendBlock: @ 0x0207e6a8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	ldr r5, data_0207e82c @ =0x020e3eec
@@ -3175,7 +3175,7 @@ func_0207e6a8: @ 0x0207e6a8
 	movs r0, #0x15
 	pop {r4, r5, r6, r7, pc}
 .L0207e708:
-	bl func_0207e950
+	bl MBi_calc_sendblock
 	ldr r0, data_0207e82c @ =0x020e3eec
 	ldr r2, data_0207e844 @ =0x00001d2c
 	ldr r4, [r0]
@@ -3216,7 +3216,7 @@ func_0207e6a8: @ 0x0207e6a8
 	ldrh r0, [r3, r0]
 	strh r0, [r2, #4]
 	add r0, sp, #4
-	bl func_02081060
+	bl MBi_MakeParentSendBuffer
 	adds r2, r0, #0
 	add r0, sp, #4
 	ldrb r0, [r0, #0x14]
@@ -3318,7 +3318,7 @@ func_0207e6a8: @ 0x0207e6a8
 	adds r3, r2, r1
 	ldr r1, data_0207e840 @ =0x00001d4c
 	ldrh r1, [r3, r1]
-	bl func_0207f364
+	bl MBi_BlockHeaderEnd
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 data_0207e82c: @ 0x0207e82c
@@ -3342,10 +3342,10 @@ data_0207e84c: @ 0x0207e84c
 data_0207e850: @ 0x0207e850
 	.word 0x00007ce0
 data_0207e854: @ 0x0207e854
-	.word func_0207e648
+	.word MBi_ReloadCache
 
-	thumb_func_start func_0207e858
-func_0207e858: @ 0x0207e858
+	thumb_func_start MBi_CommParentSendData
+MBi_CommParentSendData: @ 0x0207e858
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	movs r0, #0
@@ -3429,43 +3429,43 @@ func_0207e858: @ 0x0207e858
 	cmp r1, #0
 	beq .L0207e8f8
 	movs r0, #5
-	bl func_0207e508
+	bl MBi_CommParentSendMsg
 	b .L0207e932
 .L0207e8f8:
 	ldrh r1, [r0]
 	cmp r1, #0
 	beq .L0207e906
 	movs r0, #1
-	bl func_0207e508
+	bl MBi_CommParentSendMsg
 	b .L0207e932
 .L0207e906:
 	ldrh r1, [r0, #8]
 	cmp r1, #0
 	beq .L0207e914
 	movs r0, #6
-	bl func_0207e508
+	bl MBi_CommParentSendMsg
 	b .L0207e932
 .L0207e914:
 	ldrh r1, [r0, #4]
 	cmp r1, #0
 	beq .L0207e922
 	movs r0, #2
-	bl func_0207e508
+	bl MBi_CommParentSendMsg
 	b .L0207e932
 .L0207e922:
 	ldrh r0, [r0, #2]
 	cmp r0, #0
 	beq .L0207e92e
-	bl func_0207e530
+	bl MBi_CommParentSendDLFileInfo
 	b .L0207e932
 .L0207e92e:
-	bl func_0207e6a8
+	bl MBi_CommParentSendBlock
 .L0207e932:
 	cmp r0, #0x15
 	bne .L0207e93e
 	ldr r1, data_0207e94c @ =0x0000ffff
 	movs r0, #0
-	bl func_0207e508
+	bl MBi_CommParentSendMsg
 .L0207e93e:
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
@@ -3477,8 +3477,8 @@ data_0207e948: @ 0x0207e948
 data_0207e94c: @ 0x0207e94c
 	.word 0x0000ffff
 
-	thumb_func_start func_0207e950
-func_0207e950: @ 0x0207e950
+	thumb_func_start MBi_calc_sendblock
+MBi_calc_sendblock: @ 0x0207e950
 	push {r3, r4}
 	ldr r1, data_0207e9a8 @ =0x020de420
 	ldr r2, [r1]
@@ -3536,8 +3536,8 @@ data_0207e9b4: @ 0x0207e9b4
 data_0207e9b8: @ 0x0207e9b8
 	.word 0x00001d48
 
-	thumb_func_start func_0207e9bc
-func_0207e9bc: @ 0x0207e9bc
+	thumb_func_start MBi_calc_nextsendblock
+MBi_calc_nextsendblock: @ 0x0207e9bc
 	cmp r1, r0
 	bhi .L0207e9c2
 	adds r1, r0, #0
@@ -3546,8 +3546,8 @@ func_0207e9bc: @ 0x0207e9bc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207e9c8
-func_0207e9c8: @ 0x0207e9c8
+	thumb_func_start IsChildAidValid
+IsChildAidValid: @ 0x0207e9c8
 	cmp r0, #1
 	blo .L0207e9d4
 	cmp r0, #0xf
@@ -3558,14 +3558,14 @@ func_0207e9c8: @ 0x0207e9c8
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_0207e9d8
-func_0207e9d8: @ 0x0207e9d8
+	thumb_func_start MBi_CommCallParentError
+MBi_CommCallParentError: @ 0x0207e9d8
 	push {r3, lr}
 	add r2, sp, #0
 	strh r1, [r2]
 	movs r1, #0xd
 	add r2, sp, #0
-	bl func_0207de60
+	bl MBi_CommChangeParentStateCallbackOnly
 	pop {r3, pc}
 
 	thumb_func_start func_0207e9e8
@@ -4021,7 +4021,7 @@ MB_ReadSegment: @ 0x0207eab8
 	str r0, [sp, #0x34]
 	add r0, sp, #0x28
 	lsls r2, r1, #1
-	bl func_0207edcc
+	bl MBi_ReadSegmentHeader
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq .L0207ed90
@@ -4033,7 +4033,7 @@ MB_ReadSegment: @ 0x0207eab8
 	adds r0, r5, #0
 	adds r2, r1, r2
 	adds r3, r7, #0
-	bl func_0207edcc
+	bl MBi_ReadSegmentHeader
 	adds r4, #8
 	ldr r0, [r4, #4]
 	cmp r0, #0
@@ -4071,8 +4071,8 @@ data_0207edc4: @ 0x0207edc4
 data_0207edc8: @ 0x0207edc8
 	.word 0xe12fff1e
 
-	thumb_func_start func_0207edcc
-func_0207edcc: @ 0x0207edcc
+	thumb_func_start MBi_ReadSegmentHeader
+MBi_ReadSegmentHeader: @ 0x0207edcc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #1
@@ -4130,7 +4130,7 @@ MB_RegisterFile: @ 0x0207ee20
 	str r0, [sp, #8]
 	blx OS_DisableInterrupts
 	str r0, [sp, #4]
-	bl func_02080c88
+	bl MBi_IsStarted
 	cmp r0, #0
 	bne .L0207ee46
 	ldr r0, [sp, #4]
@@ -4204,7 +4204,7 @@ MB_RegisterFile: @ 0x0207ee20
 	adds r6, r1, r0
 	ldr r1, [sp]
 	adds r0, r6, r4
-	bl func_0207eff4
+	bl MBi_MakeDownloadFileInfo
 	adds r0, r5, #0
 	adds r1, r6, r4
 	adds r0, #0x1c
@@ -4217,7 +4217,7 @@ MB_RegisterFile: @ 0x0207ee20
 	adds r0, r1, r0
 	adds r0, r0, r4
 	adds r1, r6, r4
-	bl func_0207f148
+	bl MBi_MakeBlockInfoTable
 	cmp r0, #0
 	bne .L0207eef4
 	ldr r0, [sp, #4]
@@ -4235,7 +4235,7 @@ MB_RegisterFile: @ 0x0207ee20
 	adds r0, r0, r4
 	adds r1, r5, #0
 	adds r2, r2, r3
-	bl func_0207f3bc
+	bl MBi_MakeGameInfo
 	ldr r2, data_0207efc4 @ =0x020e3eec
 	ldr r1, data_0207efe0 @ =0x00001d21
 	ldr r0, [r2]
@@ -4246,7 +4246,7 @@ MB_RegisterFile: @ 0x0207ee20
 	ldr r0, data_0207efdc @ =0x0000186c
 	adds r0, r1, r0
 	adds r0, r0, r4
-	bl func_0207f550
+	bl MB_AddGameInfo
 	ldr r1, data_0207efe4 @ =0x020de424
 	movs r5, #1
 	ldrb r0, [r1]
@@ -4292,21 +4292,21 @@ MB_RegisterFile: @ 0x0207ee20
 	ldr r0, [r0, #0x6c]
 	cmp r0, #0
 	beq .L0207efa0
-	bl func_02080ea4
+	bl MBi_IsTaskAvailable
 	cmp r0, #0
 	bne .L0207efa0
 	ldr r0, data_0207efc4 @ =0x020e3eec
 	ldr r1, [r0]
 	ldr r0, data_0207efec @ =0x00007ce0
 	adds r0, r1, r0
-	bl func_02080eb8
+	bl MBi_InitTaskInfo
 	ldr r0, data_0207efc4 @ =0x020e3eec
 	ldr r1, [r0]
 	ldr r0, data_0207eff0 @ =0x000074e0
 	adds r0, r1, r0
 	movs r1, #2
 	lsls r1, r1, #0xa
-	bl func_02080e48
+	bl MBi_InitTaskThread
 .L0207efa0:
 	ldr r1, data_0207efc4 @ =0x020e3eec
 	movs r3, #1
@@ -4350,8 +4350,8 @@ data_0207efec: @ 0x0207efec
 data_0207eff0: @ 0x0207eff0
 	.word 0x000074e0
 
-	thumb_func_start func_0207eff4
-func_0207eff4: @ 0x0207eff4
+	thumb_func_start MBi_MakeDownloadFileInfo
+MBi_MakeDownloadFileInfo: @ 0x0207eff4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	str r0, [sp]
@@ -4373,7 +4373,7 @@ func_0207eff4: @ 0x0207eff4
 	adds r1, r4, #0
 	adds r2, r5, #0
 	add r3, sp, #4
-	bl func_0207f044
+	bl MBi_SetSegmentInfo
 	adds3 r6, r6, 1
 	adds r5, #0x10
 	adds3 r4, r4, 4
@@ -4392,8 +4392,8 @@ func_0207eff4: @ 0x0207eff4
 data_0207f040: @ 0x0207f040
 	.word data_02094418
 
-	thumb_func_start func_0207f044
-func_0207f044: @ 0x0207f044
+	thumb_func_start MBi_SetSegmentInfo
+MBi_SetSegmentInfo: @ 0x0207f044
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, [r1]
 	adds r5, r2, #0
@@ -4535,8 +4535,8 @@ data_0207f140: @ 0x0207f140
 data_0207f144: @ 0x0207f144
 	.word 0x027ffe00
 
-	thumb_func_start func_0207f148
-func_0207f148: @ 0x0207f148
+	thumb_func_start MBi_MakeBlockInfoTable
+MBi_MakeBlockInfoTable: @ 0x0207f148
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r7, r0, #0
@@ -4587,7 +4587,7 @@ func_0207f148: @ 0x0207f148
 	lsrs r6, r0, #0x10
 	ldr r1, [r4, #4]
 	adds r0, r5, #0
-	bl func_0207f2d4
+	bl IsAbleToLoad
 	cmp r0, #0
 	bne .L0207f1b8
 	add sp, #0xc
@@ -4686,8 +4686,8 @@ data_0207f250: @ 0x0207f250
 data_0207f254: @ 0x0207f254
 	.word 0x00001318
 
-	thumb_func_start func_0207f258
-func_0207f258: @ 0x0207f258
+	thumb_func_start MBi_IsAbleToRecv
+MBi_IsAbleToRecv: @ 0x0207f258
 	lsls r3, r0, #2
 	ldr r0, data_0207f2c8 @ =0x02094418
 	ldr r0, [r0, r3]
@@ -4756,8 +4756,8 @@ data_0207f2cc: @ 0x0207f2cc
 data_0207f2d0: @ 0x0207f2d0
 	.word 0x027fff60
 
-	thumb_func_start func_0207f2d4
-func_0207f2d4: @ 0x0207f2d4
+	thumb_func_start IsAbleToLoad
+IsAbleToLoad: @ 0x0207f2d4
 	push {r4, lr}
 	ldr r3, data_0207f354 @ =0x02094418
 	lsls r4, r0, #2
@@ -4769,7 +4769,7 @@ func_0207f2d4: @ 0x0207f2d4
 	cmp r3, #2
 	bne .L0207f34a
 .L0207f2e8:
-	bl func_0207f258
+	bl MBi_IsAbleToRecv
 	pop {r4, pc}
 .L0207f2ee:
 	movs r0, #2
@@ -4839,8 +4839,8 @@ data_0207f35c: @ 0x0207f35c
 data_0207f360: @ 0x0207f360
 	.word 0x0380f000
 
-	thumb_func_start func_0207f364
-func_0207f364: @ 0x0207f364
+	thumb_func_start MBi_BlockHeaderEnd
+MBi_BlockHeaderEnd: @ 0x0207f364
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -4855,7 +4855,7 @@ func_0207f364: @ 0x0207f364
 	adds r0, r6, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02080b7c
+	bl MBi_SendMP
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
@@ -4888,8 +4888,8 @@ func_0207f38c: @ 0x0207f38c
 data_0207f3b8: @ 0x0207f3b8
 	.word 0x0000ffff
 
-	thumb_func_start func_0207f3bc
-func_0207f3bc: @ 0x0207f3bc
+	thumb_func_start MBi_MakeGameInfo
+MBi_MakeGameInfo: @ 0x0207f3bc
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r7, r2, #0
@@ -4951,7 +4951,7 @@ func_0207f3bc: @ 0x0207f3bc
 	ldr r0, data_0207f474 @ =0x00000236
 	strb r1, [r5, r0]
 	ldr r0, [r4, #4]
-	bl func_0207f538
+	bl mystrlen
 	lsls r2, r0, #1
 	movs r1, #0x8e
 	lsls r1, r1, #2
@@ -5039,8 +5039,8 @@ MBi_ReadIconInfo: @ 0x0207f478
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207f4e0
-func_0207f4e0: @ 0x0207f4e0
+	thumb_func_start MB_UpdateGameInfoMember
+MB_UpdateGameInfoMember: @ 0x0207f4e0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r0, r1, #0
@@ -5087,8 +5087,8 @@ data_0207f530: @ 0x0207f530
 data_0207f534: @ 0x0207f534
 	.word 0x000004b4
 
-	thumb_func_start func_0207f538
-func_0207f538: @ 0x0207f538
+	thumb_func_start mystrlen
+mystrlen: @ 0x0207f538
 	ldrh r1, [r0]
 	movs r2, #0
 	adds3 r0, r0, 2
@@ -5104,8 +5104,8 @@ func_0207f538: @ 0x0207f538
 	adds r0, r2, #0
 	bx lr
 
-	thumb_func_start func_0207f550
-func_0207f550: @ 0x0207f550
+	thumb_func_start MB_AddGameInfo
+MB_AddGameInfo: @ 0x0207f550
 	ldr r1, data_0207f578 @ =0x020de440
 	ldr r2, [r1, #0x18]
 	cmp r2, #0
@@ -5135,8 +5135,8 @@ data_0207f578: @ 0x0207f578
 data_0207f57c: @ 0x0207f57c
 	.word 0x000004bc
 
-	thumb_func_start func_0207f580
-func_0207f580: @ 0x0207f580
+	thumb_func_start MB_DeleteGameInfo
+MB_DeleteGameInfo: @ 0x0207f580
 	ldr r1, data_0207f594 @ =0x020de440
 	movs r3, #0
 	str r3, [r1, #0x18]
@@ -5152,10 +5152,10 @@ data_0207f594: @ 0x0207f594
 data_0207f598: @ 0x0207f598
 	.word 0x020de460
 data_0207f59c: @ 0x0207f59c
-	.word func_0207f5a0
+	.word MBi_ReadyBeaconSendStatus
 
-	thumb_func_start func_0207f5a0
-func_0207f5a0: @ 0x0207f5a0
+	thumb_func_start MBi_ReadyBeaconSendStatus
+MBi_ReadyBeaconSendStatus: @ 0x0207f5a0
 	ldr r0, data_0207f5b0 @ =0x020de460
 	movs r1, #0
 	strb r1, [r0, #5]
@@ -5253,7 +5253,7 @@ func_0207f610: @ 0x0207f610
 .L0207f650:
 	ldr r0, data_0207f670 @ =0x020de440
 	str r1, [r0, #0x1c]
-	bl func_0207f5a0
+	bl MBi_ReadyBeaconSendStatus
 	ldr r0, data_0207f670 @ =0x020de440
 	ldr r1, [r0, #0x1c]
 	ldr r0, data_0207f67c @ =0x000004b4
@@ -5793,7 +5793,7 @@ MBi_OnInitializeDone: @ 0x0207fa38
 	bl WM_SetIndCallback
 	adds r1, r0, #0
 	movs r0, #0x80
-	bl func_02080ca4
+	bl MBi_CheckWmErrcode
 	ldr r3, data_0207fa68 @ =0x020a09b4
 	ldrh r0, [r3, #4]
 	str r0, [sp]
@@ -5804,7 +5804,7 @@ MBi_OnInitializeDone: @ 0x0207fa38
 	bl WM_SetLifeTime
 	adds r1, r0, #0
 	movs r0, #0x1d
-	bl func_02080ca4
+	bl MBi_CheckWmErrcode
 	pop {r3, pc}
 data_0207fa64: @ 0x0207fa64
 	.word func_0207fa6c
@@ -5895,7 +5895,7 @@ func_0207fa6c: @ 0x0207fa6c
 	bl WM_SetParentParameter
 	adds r1, r0, #0
 	movs r0, #7
-	bl func_02080ca4
+	bl MBi_CheckWmErrcode
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 .L0207fb0c:
@@ -5911,7 +5911,7 @@ func_0207fa6c: @ 0x0207fa6c
 	bl WM_SetBeaconIndication
 	adds r1, r0, #0
 	movs r0, #0x19
-	bl func_02080ca4
+	bl MBi_CheckWmErrcode
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 .L0207fb2e:
@@ -5935,7 +5935,7 @@ func_0207fa6c: @ 0x0207fa6c
 	bl WM_StartParent
 	adds r1, r0, #0
 	movs r0, #8
-	bl func_02080ca4
+	bl MBi_CheckWmErrcode
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 .L0207fb5e:
@@ -6053,7 +6053,7 @@ func_0207fa6c: @ 0x0207fa6c
 	bl WM_StartMPEx
 	adds r1, r0, #0
 	movs r0, #0xe
-	bl func_02080ca4
+	bl MBi_CheckWmErrcode
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 .L0207fc3e:
@@ -6273,7 +6273,7 @@ func_0207fa6c: @ 0x0207fa6c
 	bl WM_End
 	adds r1, r0, #0
 	movs r0, #2
-	bl func_02080ca4
+	bl MBi_CheckWmErrcode
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 .L0207fdd8:
@@ -6449,8 +6449,8 @@ data_0207ff14: @ 0x0207ff14
 data_0207ff18: @ 0x0207ff18
 	.word 0x0000051c
 
-	thumb_func_start func_0207ff1c
-func_0207ff1c: @ 0x0207ff1c
+	thumb_func_start MBi_IsSendEnabled
+MBi_IsSendEnabled: @ 0x0207ff1c
 	push {r3, lr}
 	adds r1, r0, #0
 	ldrh r0, [r1, #2]
@@ -6489,8 +6489,8 @@ data_0207ff58: @ 0x0207ff58
 data_0207ff5c: @ 0x0207ff5c
 	.word 0x0000051c
 
-	thumb_func_start func_0207ff60
-func_0207ff60: @ 0x0207ff60
+	thumb_func_start conv_errcode
+conv_errcode: @ 0x0207ff60
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x28
 	adds r5, r0, #0
@@ -6563,7 +6563,7 @@ func_0207ff60: @ 0x0207ff60
 	bl WM_SetLifeTime
 	adds r1, r0, #0
 	movs r0, #0x1d
-	bl func_02080ca4
+	bl MBi_CheckWmErrcode
 	add sp, #0x28
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207fff2:
@@ -6614,7 +6614,7 @@ func_0207ff60: @ 0x0207ff60
 	bl WM_StartScan
 	adds r1, r0, #0
 	movs r0, #0xa
-	bl func_02080ca4
+	bl MBi_CheckWmErrcode
 	add sp, #0x28
 	pop {r3, r4, r5, r6, r7, pc}
 .L02080054:
@@ -6837,14 +6837,14 @@ func_0207ff60: @ 0x0207ff60
 	bl func_0207f998
 	cmp r0, #0
 	bne .L020801fe
-	bl func_02080984
+	bl MBi_CommEnd
 .L020801fe:
 	ldr r0, data_02080290 @ =0x0207ff61
 	ldr r1, data_0208029c @ =0x020e3f00
 	bl WM_StartScan
 	adds r1, r0, #0
 	movs r0, #0xa
-	bl func_02080ca4
+	bl MBi_CheckWmErrcode
 	add sp, #0x28
 	pop {r3, r4, r5, r6, r7, pc}
 .L02080212:
@@ -6868,14 +6868,14 @@ func_0207ff60: @ 0x0207ff60
 	bl func_0207f998
 	cmp r0, #0
 	bne .L0208023c
-	bl func_02080984
+	bl MBi_CommEnd
 .L0208023c:
 	ldr r0, data_02080290 @ =0x0207ff61
 	ldr r1, data_0208029c @ =0x020e3f00
 	bl WM_StartScan
 	adds r1, r0, #0
 	movs r0, #0xa
-	bl func_02080ca4
+	bl MBi_CheckWmErrcode
 	add sp, #0x28
 	pop {r3, r4, r5, r6, r7, pc}
 .L02080250:
@@ -6914,7 +6914,7 @@ data_02080288: @ 0x02080288
 data_0208028c: @ 0x0208028c
 	.word data_020a09b4
 data_02080290: @ 0x02080290
-	.word func_0207ff60
+	.word conv_errcode
 data_02080294: @ 0x02080294
 	.word 0x020e3f00
 data_02080298: @ 0x02080298
@@ -6929,7 +6929,7 @@ data_020802a0: @ 0x020802a0
 	bl WM_StartConnectEx
 	adds r1, r0, #0
 	movs r0, #0xc
-	bl func_02080ca4
+	bl MBi_CheckWmErrcode
 	add sp, #0x28
 	pop {r3, r4, r5, r6, r7, pc}
 .L020802b8:
@@ -7022,7 +7022,7 @@ data_020802a0: @ 0x020802a0
 	bl WM_StartMPEx
 	adds r1, r0, #0
 	movs r0, #0xe
-	bl func_02080ca4
+	bl MBi_CheckWmErrcode
 	add sp, #0x28
 	pop {r3, r4, r5, r6, r7, pc}
 .L0208036a:
@@ -7144,7 +7144,7 @@ data_020802a0: @ 0x020802a0
 	bl WM_End
 	adds r1, r0, #0
 	movs r0, #2
-	bl func_02080ca4
+	bl MBi_CheckWmErrcode
 	add sp, #0x28
 	pop {r3, r4, r5, r6, r7, pc}
 .L0208044a:
@@ -7214,13 +7214,13 @@ data_020804bc: @ 0x020804bc
 data_020804c0: @ 0x020804c0
 	.word 0x000005e2
 data_020804c4: @ 0x020804c4
-	.word func_0207ff1c
+	.word MBi_IsSendEnabled
 data_020804c8: @ 0x020804c8
 	.word 0x0000052c
 data_020804cc: @ 0x020804cc
 	.word 0x00000518
 data_020804d0: @ 0x020804d0
-	.word func_0207ff60
+	.word conv_errcode
 data_020804d4: @ 0x020804d4
 	.word 0x0000051c
 data_020804d8: @ 0x020804d8
@@ -7730,7 +7730,7 @@ MBi_StartParentCore: @ 0x020807bc
 	bics r1, r3
 	lsls r1, r1, #1
 	strh r1, [r4, r0]
-	bl func_0207f580
+	bl MB_DeleteGameInfo
 	bl MBi_StartCommon
 	adds r4, r0, #0
 	ldr r0, [sp]
@@ -7769,7 +7769,7 @@ data_02080904: @ 0x02080904
 data_02080908: @ 0x02080908
 	.word 0x00000524
 data_0208090c: @ 0x0208090c
-	.word func_0207de7c
+	.word MBi_CommParentCallback
 data_02080910: @ 0x02080910
 	.word func_0207fa6c
 data_02080914: @ 0x02080914
@@ -7820,7 +7820,7 @@ MBi_CallReset: @ 0x02080950
 	adds r4, r0, #0
 	movs r0, #1
 	adds r1, r4, #0
-	bl func_02080ca4
+	bl MBi_CheckWmErrcode
 	cmp r4, #2
 	bne .L0208096e
 	movs r4, #0
@@ -7840,8 +7840,8 @@ MBi_OnReset: @ 0x0208097c
 data_02080980: @ 0x02080980
 	.word MBi_CallReset
 
-	thumb_func_start func_02080984
-func_02080984: @ 0x02080984
+	thumb_func_start MBi_CommEnd
+MBi_CommEnd: @ 0x02080984
 	push {r3, r4, r5, lr}
 	movs r4, #1
 	blx OS_DisableInterrupts
@@ -7859,7 +7859,7 @@ func_02080984: @ 0x02080984
 	ldr r0, [r3, #8]
 	movs r1, #1
 	strh r1, [r0, r2]
-	bl func_02080ea4
+	bl MBi_IsTaskAvailable
 	cmp r0, #0
 	beq .L020809b8
 	ldr r0, data_020809d0 @ =0x0208097d
@@ -7880,8 +7880,8 @@ data_020809cc: @ 0x020809cc
 data_020809d0: @ 0x020809d0
 	.word MBi_OnReset
 
-	thumb_func_start func_020809d4
-func_020809d4: @ 0x020809d4
+	thumb_func_start MB_End
+MB_End: @ 0x020809d4
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
@@ -7893,7 +7893,7 @@ func_020809d4: @ 0x020809d4
 	beq .L020809ec
 	bl OS_Terminate
 .L020809ec:
-	bl func_02080984
+	bl MBi_CommEnd
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
 	pop {r4, pc}
@@ -7902,8 +7902,8 @@ data_020809f8: @ 0x020809f8
 data_020809fc: @ 0x020809fc
 	.word 0x00001320
 
-	thumb_func_start func_02080a00
-func_02080a00: @ 0x02080a00
+	thumb_func_start MB_EndToIdle
+MB_EndToIdle: @ 0x02080a00
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
@@ -7915,7 +7915,7 @@ func_02080a00: @ 0x02080a00
 	bne .L02080a18
 	bl OS_Terminate
 .L02080a18:
-	bl func_02080984
+	bl MBi_CommEnd
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
 	pop {r4, pc}
@@ -8073,8 +8073,8 @@ MBi_SetMaxScanTime: @ 0x02080b40
 data_02080b48: @ 0x02080b48
 	.word 0x020e3ee0
 
-	thumb_func_start func_02080b4c
-func_02080b4c: @ 0x02080b4c
+	thumb_func_start MBi_SetMPData
+MBi_SetMPData: @ 0x02080b4c
 	push {r3, r4, lr}
 	sub sp, #0xc
 	adds r4, r1, #0
@@ -8092,14 +8092,14 @@ func_02080b4c: @ 0x02080b4c
 	adds r4, r0, #0
 	movs r0, #0xf
 	adds r1, r4, #0
-	bl func_02080ca4
+	bl MBi_CheckWmErrcode
 	adds r0, r4, #0
 	add sp, #0xc
 	pop {r3, r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02080b7c
-func_02080b7c: @ 0x02080b7c
+	thumb_func_start MBi_SendMP
+MBi_SendMP: @ 0x02080b7c
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	lsls r0, r1, #0x10
@@ -8145,7 +8145,7 @@ func_02080b7c: @ 0x02080b7c
 	adds r1, r4, #0
 	adds r2, r5, #0
 	lsrs r3, r3, #0x10
-	bl func_02080b4c
+	bl MBi_SetMPData
 	cmp r0, #2
 	bne .L02080bde
 	ldr r1, data_02080c10 @ =0x020e3ee0
@@ -8164,7 +8164,7 @@ func_02080b7c: @ 0x02080b7c
 	adds r1, r4, #0
 	adds r2, r5, #0
 	movs r3, #0
-	bl func_02080b4c
+	bl MBi_SetMPData
 	cmp r0, #2
 	bne .L02080c02
 	ldr r1, data_02080c10 @ =0x020e3ee0
@@ -8191,7 +8191,7 @@ data_02080c18: @ 0x02080c18
 data_02080c1c: @ 0x02080c1c
 	.word 0x0000050c
 data_02080c20: @ 0x02080c20
-	.word func_0207ff60
+	.word conv_errcode
 
 	thumb_func_start func_02080c24
 func_02080c24: @ 0x02080c24
@@ -8260,8 +8260,8 @@ func_02080c3c: @ 0x02080c3c
 data_02080c84: @ 0x02080c84
 	.word 0x020e3ee0
 
-	thumb_func_start func_02080c88
-func_02080c88: @ 0x02080c88
+	thumb_func_start MBi_IsStarted
+MBi_IsStarted: @ 0x02080c88
 	ldr r0, data_02080c9c @ =0x020e3ee0
 	ldr r1, [r0, #8]
 	ldr r0, data_02080ca0 @ =0x0000050d
@@ -8278,8 +8278,8 @@ data_02080c9c: @ 0x02080c9c
 data_02080ca0: @ 0x02080ca0
 	.word 0x0000050d
 
-	thumb_func_start func_02080ca4
-func_02080ca4: @ 0x02080ca4
+	thumb_func_start MBi_CheckWmErrcode
+MBi_CheckWmErrcode: @ 0x02080ca4
 	push {r3, lr}
 	cmp r1, #2
 	beq .L02080cc2
@@ -8505,8 +8505,8 @@ MBi_TaskThread: @ 0x02080d7c
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02080e48
-func_02080e48: @ 0x02080e48
+	thumb_func_start MBi_InitTaskThread
+MBi_InitTaskThread: @ 0x02080e48
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -8520,7 +8520,7 @@ func_02080e48: @ 0x02080e48
 	str r5, [r0]
 	adds r0, r5, #0
 	adds r0, #0xc4
-	bl func_02080eb8
+	bl MBi_InitTaskInfo
 	adds r0, r5, #0
 	adds r3, r5, #0
 	movs r1, #0
@@ -8550,8 +8550,8 @@ data_02080e9c: @ 0x02080e9c
 data_02080ea0: @ 0x02080ea0
 	.word MBi_TaskThread
 
-	thumb_func_start func_02080ea4
-func_02080ea4: @ 0x02080ea4
+	thumb_func_start MBi_IsTaskAvailable
+MBi_IsTaskAvailable: @ 0x02080ea4
 	ldr r0, data_02080eb4 @ =0x020e3f20
 	ldr r0, [r0]
 	cmp r0, #0
@@ -8564,8 +8564,8 @@ func_02080ea4: @ 0x02080ea4
 data_02080eb4: @ 0x02080eb4
 	.word 0x020e3f20
 
-	thumb_func_start func_02080eb8
-func_02080eb8: @ 0x02080eb8
+	thumb_func_start MBi_InitTaskInfo
+MBi_InitTaskInfo: @ 0x02080eb8
 	ldr r3, data_02080ec0 @ =0x020762e8
 	movs r1, #0
 	movs r2, #0x20
@@ -8595,7 +8595,7 @@ func_02080ed4: @ 0x02080ed4
 	str r2, [sp]
 	adds r4, r3, #0
 	ldr r6, [r0]
-	bl func_02080ea4
+	bl MBi_IsTaskAvailable
 	cmp r0, #0
 	bne .L02080ef0
 	bl OS_Terminate

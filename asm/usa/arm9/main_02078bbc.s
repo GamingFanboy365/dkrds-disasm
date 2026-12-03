@@ -7942,7 +7942,7 @@ MB_CommGetChildUser: @ 0x0207c608
 	cmp r0, #0
 	beq .L0207c650
 	adds r0, r5, #0
-	bl func_0207d2c8
+	bl IsChildAidValid
 	cmp r0, #0
 	beq .L0207c650
 	ldr r0, data_0207c65c @ =0x020e15cc
@@ -7976,15 +7976,15 @@ data_0207c65c: @ 0x0207c65c
 data_0207c660: @ 0x0207c660
 	.word 0x00001772
 
-	thumb_func_start func_0207c664
-func_0207c664: @ 0x0207c664
+	thumb_func_start MB_CommIsBootable
+MB_CommIsBootable: @ 0x0207c664
 	push {r4, lr}
 	ldr r1, data_0207c694 @ =0x020e15cc
 	adds r4, r0, #0
 	ldr r1, [r1]
 	cmp r1, #0
 	beq .L0207c68e
-	bl func_0207d2c8
+	bl IsChildAidValid
 	cmp r0, #0
 	beq .L0207c68e
 	ldr r0, data_0207c694 @ =0x020e15cc
@@ -8053,7 +8053,7 @@ MB_CommResponseRequest: @ 0x0207c69c
 	cmp r0, #0
 	beq .L0207c718
 	adds r0, r6, #0
-	bl func_0207d2c8
+	bl IsChildAidValid
 	cmp r0, #0
 	beq .L0207c718
 	ldr r0, data_0207c724 @ =0x020e15cc
@@ -8086,13 +8086,13 @@ data_0207c728: @ 0x0207c728
 data_0207c72c: @ 0x0207c72c
 	.word 0x00001754
 
-	thumb_func_start func_0207c730
-func_0207c730: @ 0x0207c730
+	thumb_func_start MBi_CommChangeParentState
+MBi_CommChangeParentState: @ 0x0207c730
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	adds r6, r2, #0
-	bl func_0207d2c8
+	bl IsChildAidValid
 	cmp r0, #0
 	beq .L0207c74e
 	ldr r0, data_0207c75c @ =0x020e15cc
@@ -8106,7 +8106,7 @@ func_0207c730: @ 0x0207c730
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl func_0207c764
+	bl MBi_CommChangeParentStateCallbackOnly
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
 data_0207c75c: @ 0x0207c75c
@@ -8114,8 +8114,8 @@ data_0207c75c: @ 0x0207c75c
 data_0207c760: @ 0x0207c760
 	.word 0x000014e8
 
-	thumb_func_start func_0207c764
-func_0207c764: @ 0x0207c764
+	thumb_func_start MBi_CommChangeParentStateCallbackOnly
+MBi_CommChangeParentStateCallbackOnly: @ 0x0207c764
 	push {r4, lr}
 	ldr r3, data_0207c778 @ =0x020e15cc
 	ldr r4, [r3]
@@ -8132,8 +8132,8 @@ data_0207c778: @ 0x0207c778
 data_0207c77c: @ 0x0207c77c
 	.word 0x000014e4
 
-	thumb_func_start func_0207c780
-func_0207c780: @ 0x0207c780
+	thumb_func_start MBi_CommParentCallback
+MBi_CommParentCallback: @ 0x0207c780
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r4, r1, #0
@@ -8184,7 +8184,7 @@ func_0207c780: @ 0x0207c780
 	movs r0, #0
 	movs r1, #1
 	adds r2, r4, #0
-	bl func_0207c730
+	bl MBi_CommChangeParentState
 	b .L0207ca34
 .L0207c7d8:
 	ldrh r0, [r4, #0x10]
@@ -8194,7 +8194,7 @@ func_0207c780: @ 0x0207c780
 	bhs .L0207c7f6
 	movs r1, #2
 	adds r2, r4, #0
-	bl func_0207c730
+	bl MBi_CommChangeParentState
 	b .L0207ca34
 .L0207c7ec:
 	ldrh r0, [r4, #0x10]
@@ -8333,12 +8333,12 @@ func_0207c780: @ 0x0207c780
 	bne .L0207c8fe
 	movs r1, #9
 	movs r2, #0
-	bl func_0207c730
+	bl MBi_CommChangeParentState
 .L0207c8fe:
 	ldrh r0, [r4, #0x10]
 	movs r1, #3
 	adds r2, r4, #0
-	bl func_0207c730
+	bl MBi_CommChangeParentState
 	ldr r1, data_0207ca5c @ =0x020e15cc
 	movs r0, #0
 	ldr r2, [r1]
@@ -8351,10 +8351,10 @@ func_0207c780: @ 0x0207c780
 	b .L0207ca34
 .L0207c91c:
 	adds r0, r4, #0
-	bl func_0207cd98
+	bl MBi_CommParentRecvData
 	b .L0207ca34
 .L0207c924:
-	bl func_0207d158
+	bl MBi_CommParentSendData
 	b .L0207ca34
 .L0207c92a:
 	movs r4, #0
@@ -8381,7 +8381,7 @@ func_0207c780: @ 0x0207c780
 	ldr r6, data_0207ca70 @ =0x00001d4e
 	adds r0, r0, r5
 	ldrh r2, [r2, r6]
-	bl func_0207dde0
+	bl MB_UpdateGameInfoMember
 	ldr r0, data_0207ca5c @ =0x020e15cc
 	movs r1, #0
 	ldr r0, [r0]
@@ -8433,12 +8433,12 @@ func_0207c780: @ 0x0207c780
 .L0207c9c0:
 	movs r0, #0
 	movs r1, #9
-	bl func_0207d2d8
+	bl MBi_CommCallParentError
 	b .L0207ca34
 .L0207c9ca:
 	movs r0, #0
 	movs r1, #8
-	bl func_0207d2d8
+	bl MBi_CommCallParentError
 	b .L0207ca34
 .L0207c9d4:
 	ldrh r0, [r4]
@@ -8483,12 +8483,12 @@ func_0207c780: @ 0x0207c780
 .L0207ca22:
 	movs r0, #0
 	movs r1, #9
-	bl func_0207d2d8
+	bl MBi_CommCallParentError
 	b .L0207ca34
 .L0207ca2c:
 	movs r0, #0
 	movs r1, #8
-	bl func_0207d2d8
+	bl MBi_CommCallParentError
 .L0207ca34:
 	cmp r7, #0x11
 	bne .L0207ca5a
@@ -8535,8 +8535,8 @@ data_0207ca84: @ 0x0207ca84
 data_0207ca88: @ 0x0207ca88
 	.word 0x000014e4
 
-	thumb_func_start func_0207ca8c
-func_0207ca8c: @ 0x0207ca8c
+	thumb_func_start MBi_CommParentRecvDataPerChild
+MBi_CommParentRecvDataPerChild: @ 0x0207ca8c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x38
 	adds r4, r1, #0
@@ -8549,7 +8549,7 @@ func_0207ca8c: @ 0x0207ca8c
 	adds r0, #0xa
 	add r1, sp, #0x24
 	adds r2, r4, #0
-	bl func_0207f9b4
+	bl MBi_SetRecvBufferFromChild
 	ldr r1, data_0207cd6c @ =0x020e15cc
 	ldr r6, data_0207cd70 @ =0x000014e8
 	ldr r2, [r1]
@@ -8641,7 +8641,7 @@ func_0207ca8c: @ 0x0207ca8c
 	adds r0, r4, #0
 	movs r1, #0xa
 	add r2, sp, #8
-	bl func_0207c730
+	bl MBi_CommChangeParentState
 .L0207cb5c:
 	cmp r5, #0xa
 	bne .L0207cc1c
@@ -8718,7 +8718,7 @@ func_0207ca8c: @ 0x0207ca8c
 	strh r2, [r1, r0]
 	adds r0, r4, #0
 	movs r1, #0xb
-	bl func_0207c730
+	bl MBi_CommChangeParentState
 	add sp, #0x38
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207cbf0:
@@ -8784,7 +8784,7 @@ func_0207ca8c: @ 0x0207ca8c
 	strh r2, [r1, r0]
 	adds r0, r4, #0
 	movs r1, #5
-	bl func_0207c730
+	bl MBi_CommChangeParentState
 	add sp, #0x38
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207cc6e:
@@ -8793,7 +8793,7 @@ func_0207ca8c: @ 0x0207ca8c
 	strh r2, [r0, r1]
 	adds r0, r4, #0
 	movs r1, #4
-	bl func_0207c730
+	bl MBi_CommChangeParentState
 	add sp, #0x38
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207cc80:
@@ -8802,7 +8802,7 @@ func_0207ca8c: @ 0x0207ca8c
 	adds r0, r4, #0
 	movs r1, #0xe
 	movs r2, #0
-	bl func_0207c730
+	bl MBi_CommChangeParentState
 	add sp, #0x38
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207cc92:
@@ -8839,7 +8839,7 @@ func_0207ca8c: @ 0x0207ca8c
 	strh r5, [r0, r3]
 	adds r0, r4, #0
 	movs r1, #6
-	bl func_0207c730
+	bl MBi_CommChangeParentState
 	add sp, #0x38
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207ccdc:
@@ -8857,7 +8857,7 @@ func_0207ca8c: @ 0x0207ca8c
 	ldrh r0, [r1, r0]
 	add r1, sp, #4
 	ldrh r1, [r1, #0x22]
-	bl func_0207d2bc
+	bl MBi_calc_nextsendblock
 	ldr r1, data_0207cd6c @ =0x020e15cc
 	add sp, #0x38
 	ldr r2, [r1]
@@ -8894,7 +8894,7 @@ func_0207ca8c: @ 0x0207ca8c
 	adds r0, r4, #0
 	movs r1, #7
 	movs r2, #0
-	bl func_0207c730
+	bl MBi_CommChangeParentState
 	add sp, #0x38
 	pop {r3, r4, r5, r6, r7, pc}
 .L0207cd4a:
@@ -8910,7 +8910,7 @@ func_0207ca8c: @ 0x0207ca8c
 	strh r2, [r3, r0]
 	adds r0, r4, #0
 	movs r1, #8
-	bl func_0207c730
+	bl MBi_CommChangeParentState
 .L0207cd66:
 	add sp, #0x38
 	pop {r3, r4, r5, r6, r7, pc}

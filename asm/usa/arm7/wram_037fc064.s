@@ -18,7 +18,7 @@ arm7_func_037fc064: @ 0x037fc064
 	mov r1, r7
 	mov r2, r6
 	mov r3, r5
-	bl arm7_func_037fbf54
+	bl OSi_DoTryLockByWord
 	cmp r0, #0
 	bgt .Larm7_037fc080
 	pop {r4, r5, r6, r7, r8, lr}
@@ -30,8 +30,8 @@ arm7_func_037fc0ac: @ 0x037fc0ac
 	bx ip
 	.word arm7_func_03802890
 
-	arm_func_start arm7_func_037fc0b8
-arm7_func_037fc0b8: @ 0x037fc0b8
+	arm_func_start OS_InitLock
+OS_InitLock: @ 0x037fc0b8
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_037fc130 @ =0x038059b8
@@ -1181,18 +1181,18 @@ OS_InitMutex: @ 0x037fcf10
 	str r2, [r0, #0xc]
 	bx lr
 
-	arm_func_start arm7_func_037fcf2c
-arm7_func_037fcf2c: @ 0x037fcf2c
+	arm_func_start OS_Init
+OS_Init: @ 0x037fcf2c
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl arm7_func_037fd0a4
+	bl OS_InitArena
 	bl PXI_Init
-	bl arm7_func_037fc0b8
-	bl arm7_func_037fbdec
-	bl arm7_func_037fd86c
+	bl OS_InitLock
+	bl OS_InitIrqTable
+	bl OS_InitTick
 	bl OS_InitAlarm
 	bl OS_InitThread
-	bl arm7_func_037fe594
+	bl OS_InitReset
 	bl arm7_func_037fcf70
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -1317,8 +1317,8 @@ OS_GetArenaHi: @ 0x037fd090
 	ldr r0, [r0, #0xdc4]
 	bx lr
 
-	arm_func_start arm7_func_037fd0a4
-arm7_func_037fd0a4: @ 0x037fd0a4
+	arm_func_start OS_InitArena
+OS_InitArena: @ 0x037fd0a4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, arm7_data_037fd144 @ =0x03805b2c
@@ -1855,8 +1855,8 @@ arm7_data_037fd7cc: @ 0x037fd7cc
 arm7_data_037fd7d0: @ 0x037fd7d0
 	.word 0x04000214
 
-	arm_func_start arm7_func_037fd7d4
-arm7_func_037fd7d4: @ 0x037fd7d4
+	arm_func_start OSi_CountUpTick
+OSi_CountUpTick: @ 0x037fd7d4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r1, arm7_data_037fd848 @ =0x03805b60
@@ -1896,7 +1896,7 @@ arm7_data_037fd850: @ 0x037fd850
 arm7_data_037fd854: @ 0x037fd854
 	.word 0x04000100
 arm7_data_037fd858: @ 0x037fd858
-	.word arm7_func_037fd7d4
+	.word OSi_CountUpTick
 
 	arm_func_start arm7_func_037fd85c
 arm7_func_037fd85c: @ 0x037fd85c
@@ -1906,8 +1906,8 @@ arm7_func_037fd85c: @ 0x037fd85c
 arm7_data_037fd868: @ 0x037fd868
 	.word 0x03805b58
 
-	arm_func_start arm7_func_037fd86c
-arm7_func_037fd86c: @ 0x037fd86c
+	arm_func_start OS_InitTick
+OS_InitTick: @ 0x037fd86c
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_037fd8e8 @ =0x03805b58
@@ -1949,7 +1949,7 @@ arm7_data_037fd8f0: @ 0x037fd8f0
 arm7_data_037fd8f4: @ 0x037fd8f4
 	.word 0x04000100
 arm7_data_037fd8f8: @ 0x037fd8f8
-	.word arm7_func_037fd7d4
+	.word OSi_CountUpTick
 arm7_data_037fd8fc: @ 0x037fd8fc
 	.word 0x03805b5c
 
@@ -2432,7 +2432,7 @@ OSi_VAlarmHandler: @ 0x037fde68
 	bic r0, r0, #0x20
 	strh r0, [r5]
 	mov r0, r6
-	bl arm7_func_037fbc1c
+	bl OS_ResetRequestIrqMask
 .Larm7_037fdf4c:
 	ldr r7, [sl]
 	mov r0, sl
@@ -2849,23 +2849,23 @@ arm7_func_037fe480: @ 0x037fe480
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start arm7_func_037fe4a0
-arm7_func_037fe4a0: @ 0x037fe4a0
+	arm_func_start OS_ResetSystem
+OS_ResetSystem: @ 0x037fe4a0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0
-	bl arm7_func_037fe4f4
+	bl MI_StopDma
 	mov r0, #1
-	bl arm7_func_037fe4f4
+	bl MI_StopDma
 	mov r0, #2
-	bl arm7_func_037fe4f4
+	bl MI_StopDma
 	mov r0, #3
-	bl arm7_func_037fe4f4
+	bl MI_StopDma
 	mov r0, #0x40000
 	bl OS_SetIrqMask
 	mvn r0, #0
-	bl arm7_func_037fbc1c
-	bl arm7_func_037fe500
+	bl OS_ResetRequestIrqMask
+	bl SND_Shutdown
 	mov r0, #0x10
 	bl OSi_SendToPxi
 	bl OSi_DoResetSystem
@@ -2873,14 +2873,14 @@ arm7_func_037fe4a0: @ 0x037fe4a0
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start arm7_func_037fe4f4
-arm7_func_037fe4f4: @ 0x037fe4f4
+	arm_func_start MI_StopDma
+MI_StopDma: @ 0x037fe4f4
 	ldr ip, [pc]
 	bx ip
 	.word arm7_func_037fe614
 
-	arm_func_start arm7_func_037fe500
-arm7_func_037fe500: @ 0x037fe500
+	arm_func_start SND_Shutdown
+SND_Shutdown: @ 0x037fe500
 	ldr ip, [pc]
 	bx ip
 	.word arm7_func_037fed94
@@ -2938,8 +2938,8 @@ PXI_IsCallbackReady: @ 0x037fe584
 arm7_data_037fe590: @ 0x037fe590
 	.word 0x03805b8c
 
-	arm_func_start arm7_func_037fe594
-arm7_func_037fe594: @ 0x037fe594
+	arm_func_start OS_InitReset
+OS_InitReset: @ 0x037fe594
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_037fe5cc @ =0x03805b88
@@ -3290,8 +3290,8 @@ MI_CpuCopy8: @ 0x037fe814
 	strh r0, [r1]
 	bx lr
 
-	arm_func_start arm7_func_037fe944
-arm7_func_037fe944: @ 0x037fe944
+	arm_func_start MI_SwapWord
+MI_SwapWord: @ 0x037fe944
 	swp r0, r0, [r1]
 	bx lr
 
@@ -3640,7 +3640,7 @@ arm7_data_037febcc: @ 0x037febcc
 arm7_func_037febd0: @ 0x037febd0
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fbc1c
+	.word 0xe51ff004, OS_ResetRequestIrqMask
 
 	thumb_func_start arm7_func_037febdc
 arm7_func_037febdc: @ 0x037febdc

@@ -4278,7 +4278,7 @@ InitializeIntr: @ 0x027ebc00
 	ldm sp!, {lr}
 	bx lr
 arm7_data_027ebc28: @ 0x027ebc28
-	.word arm7_func_037f9454
+	.word WlIntr
 
 	arm_func_start CheckKeyTxEndMain
 CheckKeyTxEndMain: @ 0x027ebc2c
@@ -4349,8 +4349,8 @@ arm7_data_027ebcf8: @ 0x027ebcf8
 arm7_data_027ebcfc: @ 0x027ebcfc
 	.word 0x04808030
 
-	arm_func_start arm7_func_027ebd00
-arm7_func_027ebd00: @ 0x027ebd00
+	arm_func_start WlIntrRfWakeup
+WlIntrRfWakeup: @ 0x027ebd00
 	mov r1, #0x800
 	ldr r0, arm7_data_027ebd10 @ =0x04808010
 	strh r1, [r0]

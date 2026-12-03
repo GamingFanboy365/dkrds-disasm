@@ -4660,8 +4660,8 @@ ov05_func_0211837c: @ 0x0211837c
 ov05_data_02118760: @ 0x02118760
 	.word 0x02145a70
 
-	thumb_func_start ov05_func_02118764
-ov05_func_02118764: @ 0x02118764
+	thumb_func_start taskAnime
+taskAnime: @ 0x02118764
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r0, ov05_data_021187e8 @ =0x02146f24
@@ -4742,8 +4742,8 @@ ov05_data_02118800: @ 0x02118800
 ov05_data_02118804: @ 0x02118804
 	.word 0xfe00ff00
 
-	thumb_func_start ov05_func_02118808
-ov05_func_02118808: @ 0x02118808
+	thumb_func_start DWCi_ANIMElEnd
+DWCi_ANIMElEnd: @ 0x02118808
 	push {lr}
 	sub sp, #4
 	movs r0, #1
@@ -4762,8 +4762,8 @@ ov05_func_02118808: @ 0x02118808
 ov05_data_0211882c: @ 0x0211882c
 	.word 0x02146f24
 
-	thumb_func_start ov05_func_02118830
-ov05_func_02118830: @ 0x02118830
+	thumb_func_start DWCi_ANIMElInitEx
+DWCi_ANIMElInitEx: @ 0x02118830
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -4844,7 +4844,7 @@ ov05_data_021188cc: @ 0x021188cc
 ov05_data_021188d0: @ 0x021188d0
 	.word 0xfe00ff00
 ov05_data_021188d4: @ 0x021188d4
-	.word ov05_func_02118764
+	.word taskAnime
 
 	thumb_func_start taskRelease
 taskRelease: @ 0x021188d8
@@ -6044,8 +6044,8 @@ ov05_data_021191d8: @ 0x021191d8
 ov05_data_021191dc: @ 0x021191dc
 	.word GX_LoadBG1Scr
 
-	thumb_func_start ov05_func_021191e0
-ov05_func_021191e0: @ 0x021191e0
+	thumb_func_start taskRenew
+taskRenew: @ 0x021191e0
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r4, #0
@@ -6119,8 +6119,8 @@ ov05_data_0211926c: @ 0x0211926c
 ov05_data_02119270: @ 0x02119270
 	.word 0x00000800
 
-	thumb_func_start ov05_func_02119274
-ov05_func_02119274: @ 0x02119274
+	thumb_func_start DWCi_ICONlEnd
+DWCi_ICONlEnd: @ 0x02119274
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_0211929c @ =0x02146f78
@@ -6142,8 +6142,8 @@ ov05_func_02119274: @ 0x02119274
 ov05_data_0211929c: @ 0x0211929c
 	.word 0x02146f78
 
-	thumb_func_start ov05_func_021192a0
-ov05_func_021192a0: @ 0x021192a0
+	thumb_func_start DWCi_ICONlInit
+DWCi_ICONlInit: @ 0x021192a0
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -6215,10 +6215,10 @@ ov05_data_02119328: @ 0x02119328
 ov05_data_0211932c: @ 0x0211932c
 	.word 0x00000800
 ov05_data_02119330: @ 0x02119330
-	.word ov05_func_021191e0
+	.word taskRenew
 
-	thumb_func_start ov05_func_02119334
-ov05_func_02119334: @ 0x02119334
+	thumb_func_start keyboard_taskEnd5
+keyboard_taskEnd5: @ 0x02119334
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r1, r0, #0
@@ -6301,8 +6301,8 @@ ov05_data_021193d0: @ 0x021193d0
 ov05_data_021193d4: @ 0x021193d4
 	.word 0x00000104
 
-	thumb_func_start ov05_func_021193d8
-ov05_func_021193d8: @ 0x021193d8
+	thumb_func_start keyboard_taskEnd4
+keyboard_taskEnd4: @ 0x021193d8
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -6323,7 +6323,7 @@ ov05_func_021193d8: @ 0x021193d8
 	ldr r1, ov05_data_02119420 @ =0x0000011d
 	ldrb r0, [r0, r1]
 	movs r1, #0
-	bl ov05_func_021199d4
+	bl keyboard_disp
 	ldr r0, [sp, #4]
 	cmp r0, #0xc0
 	blt .Lov05_02119412
@@ -6341,10 +6341,10 @@ ov05_data_0211941c: @ 0x0211941c
 ov05_data_02119420: @ 0x02119420
 	.word 0x0000011d
 ov05_data_02119424: @ 0x02119424
-	.word ov05_func_02119334
+	.word keyboard_taskEnd5
 
-	thumb_func_start ov05_func_02119428
-ov05_func_02119428: @ 0x02119428
+	thumb_func_start keyboard_taskEnd3
+keyboard_taskEnd3: @ 0x02119428
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -6365,7 +6365,7 @@ ov05_func_02119428: @ 0x02119428
 	ldr r1, ov05_data_02119470 @ =0x0000011d
 	ldrb r0, [r0, r1]
 	movs r1, #1
-	bl ov05_func_021199d4
+	bl keyboard_disp
 	ldr r0, [sp, #4]
 	cmp r0, #0xc0
 	blt .Lov05_02119462
@@ -6383,10 +6383,10 @@ ov05_data_0211946c: @ 0x0211946c
 ov05_data_02119470: @ 0x02119470
 	.word 0x0000011d
 ov05_data_02119474: @ 0x02119474
-	.word ov05_func_021193d8
+	.word keyboard_taskEnd4
 
-	thumb_func_start ov05_func_02119478
-ov05_func_02119478: @ 0x02119478
+	thumb_func_start keyboard_taskEnd2
+keyboard_taskEnd2: @ 0x02119478
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -6409,7 +6409,7 @@ ov05_func_02119478: @ 0x02119478
 	ldr r1, ov05_data_021194c4 @ =0x0000011d
 	ldrb r0, [r0, r1]
 	movs r1, #2
-	bl ov05_func_021199d4
+	bl keyboard_disp
 	ldr r0, [sp, #4]
 	cmp r0, #0xc0
 	blt .Lov05_021194b6
@@ -6427,10 +6427,10 @@ ov05_data_021194c0: @ 0x021194c0
 ov05_data_021194c4: @ 0x021194c4
 	.word 0x0000011d
 ov05_data_021194c8: @ 0x021194c8
-	.word ov05_func_02119428
+	.word keyboard_taskEnd3
 
-	thumb_func_start ov05_func_021194cc
-ov05_func_021194cc: @ 0x021194cc
+	thumb_func_start keyboard_taskEnd1
+keyboard_taskEnd1: @ 0x021194cc
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -6453,7 +6453,7 @@ ov05_func_021194cc: @ 0x021194cc
 	ldr r1, ov05_data_02119518 @ =0x0000011d
 	ldrb r0, [r0, r1]
 	movs r1, #3
-	bl ov05_func_021199d4
+	bl keyboard_disp
 	ldr r0, [sp, #4]
 	cmp r0, #0xc0
 	blt .Lov05_0211950a
@@ -6471,10 +6471,10 @@ ov05_data_02119514: @ 0x02119514
 ov05_data_02119518: @ 0x02119518
 	.word 0x0000011d
 ov05_data_0211951c: @ 0x0211951c
-	.word ov05_func_02119478
+	.word keyboard_taskEnd2
 
-	thumb_func_start ov05_func_02119520
-ov05_func_02119520: @ 0x02119520
+	thumb_func_start keyboard_taskEnd0
+keyboard_taskEnd0: @ 0x02119520
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -6500,7 +6500,7 @@ ov05_func_02119520: @ 0x02119520
 	ldr r0, ov05_data_02119574 @ =0x0000011d
 	ldrb r0, [r1, r0]
 	movs r1, #4
-	bl ov05_func_021199d4
+	bl keyboard_disp
 	ldr r0, [sp, #4]
 	cmp r0, #0xc0
 	blt .Lov05_02119566
@@ -6518,10 +6518,10 @@ ov05_data_02119570: @ 0x02119570
 ov05_data_02119574: @ 0x02119574
 	.word 0x0000011d
 ov05_data_02119578: @ 0x02119578
-	.word ov05_func_021194cc
+	.word keyboard_taskEnd1
 
-	thumb_func_start ov05_func_0211957c
-ov05_func_0211957c: @ 0x0211957c
+	thumb_func_start keyboard_moveFocus
+keyboard_moveFocus: @ 0x0211957c
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r6, ov05_data_02119810 @ =0x02146f7c
@@ -6899,7 +6899,7 @@ ov05_data_0211981c: @ 0x0211981c
 	ldr r0, ov05_data_02119844 @ =0x00000121
 	strb r2, [r1, r0]
 .Lov05_02119836:
-	bl ov05_func_02119848
+	bl keyboard_dispFocus
 	movs r0, #8
 	bl DWCi_SNDlPlay
 	pop {r4, r5, r6, pc}
@@ -6907,8 +6907,8 @@ ov05_data_0211981c: @ 0x0211981c
 ov05_data_02119844: @ 0x02119844
 	.word 0x00000121
 
-	thumb_func_start ov05_func_02119848
-ov05_func_02119848: @ 0x02119848
+	thumb_func_start keyboard_dispFocus
+keyboard_dispFocus: @ 0x02119848
 	push {r4, lr}
 	ldr r0, ov05_data_021198cc @ =0x02146f7c
 	ldr r0, [r0]
@@ -6989,8 +6989,8 @@ ov05_data_021198d8: @ 0x021198d8
 ov05_data_021198dc: @ 0x021198dc
 	.word ov05_data_0213e496
 
-	thumb_func_start ov05_func_021198e0
-ov05_func_021198e0: @ 0x021198e0
+	thumb_func_start keyboard_changeColor
+keyboard_changeColor: @ 0x021198e0
 	push {r4, lr}
 	adds r3, r1, #0
 	cmp r0, #0
@@ -7066,8 +7066,8 @@ ov05_data_02119968: @ 0x02119968
 ov05_data_0211996c: @ 0x0211996c
 	.word ov05_data_0213e374
 
-	thumb_func_start ov05_func_02119970
-ov05_func_02119970: @ 0x02119970
+	thumb_func_start changePage
+changePage: @ 0x02119970
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
@@ -7087,7 +7087,7 @@ ov05_func_02119970: @ 0x02119970
 	lsls r2, r4, #2
 	adds r2, r7, r2
 	ldrh r2, [r2, #2]
-	bl ov05_func_021199d4
+	bl keyboard_disp
 	adds r4, #0xc
 	adds3 r5, r5, 1
 	cmp r5, #4
@@ -7105,10 +7105,10 @@ ov05_func_02119970: @ 0x02119970
 .Lov05_021199b2:
 	movs r0, #0x2f
 	ldr r1, [sp]
-	bl ov05_func_021198e0
+	bl keyboard_changeColor
 	movs r0, #0x30
 	ldr r1, [sp, #4]
-	bl ov05_func_021198e0
+	bl keyboard_changeColor
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -7119,8 +7119,8 @@ ov05_data_021199cc: @ 0x021199cc
 ov05_data_021199d0: @ 0x021199d0
 	.word ov05_data_0213e3d8
 
-	thumb_func_start ov05_func_021199d4
-ov05_func_021199d4: @ 0x021199d4
+	thumb_func_start keyboard_disp
+keyboard_disp: @ 0x021199d4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x34
 	str r0, [sp, #4]

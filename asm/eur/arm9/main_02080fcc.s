@@ -7,7 +7,7 @@ func_02080fcc: @ 0x02080fcc
 	adds r5, r0, #0
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
-	bl func_02080ea4
+	bl MBi_IsTaskAvailable
 	cmp r0, #0
 	beq .L02080fee
 
@@ -86,8 +86,8 @@ func_02081030: @ 0x02081030
 data_0208105c: @ 0x0208105c
 	.word 0x020e3f24
 
-	thumb_func_start func_02081060
-func_02081060: @ 0x02081060
+	thumb_func_start MBi_MakeParentSendBuffer
+MBi_MakeParentSendBuffer: @ 0x02081060
 	ldrb r3, [r0]
 	adds r2, r1, #0
 	adds3 r2, r2, 1
@@ -134,8 +134,8 @@ func_02081060: @ 0x02081060
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020810b4
-func_020810b4: @ 0x020810b4
+	thumb_func_start MBi_SetRecvBufferFromChild
+MBi_SetRecvBufferFromChild: @ 0x020810b4
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldrb r0, [r5]
@@ -151,7 +151,7 @@ func_020810b4: @ 0x020810b4
 	b .L0208114c
 .L020810ce:
 	adds r0, r6, #0
-	bl func_020811b8
+	bl IsGetAllRequestData
 	cmp r0, #0
 	beq .L020810e4
 	ldr r0, data_02081154 @ =0x020e3f24
@@ -176,7 +176,7 @@ func_020810b4: @ 0x020810b4
 	blx MI_CpuCopy8
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl func_02081158
+	bl MBi_ReceiveRequestDataPiece
 	adds r6, r0, #0
 	b .L02081150
 .L0208110a:
@@ -222,8 +222,8 @@ func_020810b4: @ 0x020810b4
 data_02081154: @ 0x02081154
 	.word 0x020e3f24
 
-	thumb_func_start func_02081158
-func_02081158: @ 0x02081158
+	thumb_func_start MBi_ReceiveRequestDataPiece
+MBi_ReceiveRequestDataPiece: @ 0x02081158
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r2, data_020811b4 @ =0x020e3f24
 	adds r6, r1, #0
@@ -261,7 +261,7 @@ func_02081158: @ 0x02081158
 	orrs r0, r3
 	str r0, [r2, r1]
 	adds r0, r6, #0
-	bl func_020811b8
+	bl IsGetAllRequestData
 	cmp r0, #0
 	beq .L020811b0
 	ldr r0, data_020811b4 @ =0x020e3f24
@@ -274,8 +274,8 @@ func_02081158: @ 0x02081158
 data_020811b4: @ 0x020811b4
 	.word 0x020e3f24
 
-	thumb_func_start func_020811b8
-func_020811b8: @ 0x020811b8
+	thumb_func_start IsGetAllRequestData
+IsGetAllRequestData: @ 0x020811b8
 	push {r3, r4}
 	ldr r3, data_020811f4 @ =0x020e3f24
 	movs r1, #0

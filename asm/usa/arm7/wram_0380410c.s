@@ -531,7 +531,7 @@ arm7_func_038046e0: @ 0x038046e0
 arm7_func_038046ec: @ 0x038046ec
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fbef4
+	.word 0xe51ff004, OS_LockCartridge
 
 	thumb_func_start arm7_func_038046f8
 arm7_func_038046f8: @ 0x038046f8
@@ -960,7 +960,7 @@ arm7_data_03804a04: @ 0x03804a04
 arm7_func_03804a08: @ 0x03804a08
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fbf34
+	.word 0xe51ff004, OS_TryLockByWord
 
 	thumb_func_start arm7_func_03804a14
 arm7_func_03804a14: @ 0x03804a14
@@ -1158,7 +1158,7 @@ arm7_data_03804b8c: @ 0x03804b8c
 arm7_func_03804b90: @ 0x03804b90
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fbf14
+	.word 0xe51ff004, OS_TryLockByWord_IrqAndFiq
 
 	thumb_func_start arm7_func_03804b9c
 arm7_func_03804b9c: @ 0x03804b9c
@@ -1350,7 +1350,7 @@ arm7_data_03804d04: @ 0x03804d04
 arm7_func_03804d08: @ 0x03804d08
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fd86c
+	.word 0xe51ff004, OS_InitTick
 
 	thumb_func_start arm7_func_03804d14
 arm7_func_03804d14: @ 0x03804d14

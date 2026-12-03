@@ -4485,7 +4485,7 @@ WMSPi_CommonInit: @ 0x027e7fcc
 	add r1, r4, #0x1f8
 	mov r2, #0x100
 	bl MIi_CpuClear16
-	bl arm7_func_027e08f0
+	bl WMSP_InitAlarm
 	ldr r0, arm7_data_027e8124 @ =0x0000071c
 	add r0, r4, r0
 	bl OS_InitMutex

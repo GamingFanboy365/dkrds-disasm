@@ -413,8 +413,8 @@ ov05_data_0212e1dc: @ 0x0212e1dc
 ov05_data_0212e1e0: @ 0x0212e1e0
 	.word ov05_data_02142c14
 
-	thumb_func_start ov05_func_0212e1e4
-ov05_func_0212e1e4: @ 0x0212e1e4
+	thumb_func_start DWC_GetFriendStatusDataSC
+DWC_GetFriendStatusDataSC: @ 0x0212e1e4
 	push {r4, r5, r6, lr}
 	sub sp, #0x100
 	adds r4, r3, #0
@@ -460,8 +460,8 @@ ov05_func_0212e1e4: @ 0x0212e1e4
 	add sp, #0x100
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start ov05_func_0212e240
-ov05_func_0212e240: @ 0x0212e240
+	thumb_func_start DWC_GetNumFriend
+DWC_GetNumFriend: @ 0x0212e240
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r7, r1, #0
@@ -490,8 +490,8 @@ ov05_func_0212e240: @ 0x0212e240
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0212e270
-ov05_func_0212e270: @ 0x0212e270
+	thumb_func_start DWC_SetOwnStatusData
+DWC_SetOwnStatusData: @ 0x0212e270
 	push {r3, r4, r5, lr}
 	sub sp, #0x100
 	adds r5, r0, #0

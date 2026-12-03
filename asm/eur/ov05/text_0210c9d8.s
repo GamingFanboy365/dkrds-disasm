@@ -1263,8 +1263,8 @@ ov05_data_0210d368: @ 0x0210d368
 ov05_data_0210d36c: @ 0x0210d36c
 	.word 0x00000153
 
-	thumb_func_start ov05_func_0210d370
-ov05_func_0210d370: @ 0x0210d370
+	thumb_func_start CloseStatsConnection
+CloseStatsConnection: @ 0x0210d370
 	push {r3, lr}
 	ldr r0, ov05_data_0210d3b0 @ =0x02143efc
 	movs r1, #0
@@ -1378,7 +1378,7 @@ ov05_func_0210d3d0: @ 0x0210d3d0
 	bl recv
 	cmp r0, #0
 	bgt .Lov05_0210d44a
-	bl ov05_func_0210d370
+	bl CloseStatsConnection
 	movs r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov05_0210d44a:
