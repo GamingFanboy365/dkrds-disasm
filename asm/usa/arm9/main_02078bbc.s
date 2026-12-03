@@ -356,8 +356,8 @@ func_02078de0: @ 0x02078de0
 data_02078e48: @ 0x02078e48
 	.word 0x00996a00
 
-	thumb_func_start func_02078e4c
-func_02078e4c: @ 0x02078e4c
+	thumb_func_start PM_ForceToPowerOff
+PM_ForceToPowerOff: @ 0x02078e4c
 	push {r3, lr}
 	ldr r0, data_02078e64 @ =0x02078aad
 	add r1, sp, #0
@@ -614,7 +614,7 @@ PM_GoSleepMode: @ 0x02078ee0
 	ldr r0, [sp, #4]
 	strh r0, [r1]
 	beq .L02079038
-	bl func_02078e4c
+	bl PM_ForceToPowerOff
 .L02079038:
 	ldr r0, data_02079044 @ =0x020da64c
 	ldr r0, [r0, #0x14]
@@ -3728,14 +3728,14 @@ CARD_TerminateForPulledOut: @ 0x0207a6b4
 	ands r0, r1
 	asrs r0, r0, #0xf
 	beq .L0207a6e2
-	bl func_02078e4c
+	bl PM_ForceToPowerOff
 	cmp r0, #4
 	bne .L0207a6dc
 	ldr r5, data_0207a6f8 @ =0x000a3a47
 .L0207a6ce:
 	adds r0, r5, #0
 	blx OS_SpinWait
-	bl func_02078e4c
+	bl PM_ForceToPowerOff
 	cmp r0, #4
 	beq .L0207a6ce
 .L0207a6dc:

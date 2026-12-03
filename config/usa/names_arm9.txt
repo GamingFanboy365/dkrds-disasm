@@ -2455,3 +2455,5 @@
 0x02084c04 wprintf_double2hex
 0x02084ea0 wprintf_round_decimal
 0x02084f58 wprintf_float2str
+# called at the same place as in the reference objects (tools/orderalign.py)
+0x02078e4c PM_ForceToPowerOff

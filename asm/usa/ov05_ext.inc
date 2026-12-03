@@ -257,7 +257,7 @@
 	.thumb_set TP_GetCalibratedPoint, 0x02078665
 	.thumb_set TP_WaitBusy, 0x02078715
 	.thumb_set TP_CheckError, 0x02078725
-	.thumb_set func_02078e4c, 0x02078e4d
+	.thumb_set PM_ForceToPowerOff, 0x02078e4d
 	.thumb_set PM_SetLCDPower, 0x020790f1
 	.thumb_set PMi_SendLEDPatternCommand, 0x0207914d
 	.thumb_set PM_GetLEDPattern, 0x02079199

@@ -3230,12 +3230,12 @@ ScanAP: @ 0x0211767c
 	ldr r0, [sp, #0x14]
 	cmp r0, #0
 	beq .Lov05_02117926
-	bl Free
+	bl atermset_Free
 .Lov05_02117926:
 	ldr r0, [sp, #0x18]
 	cmp r0, #0
 	beq .Lov05_02117930
-	bl Free
+	bl atermset_Free
 .Lov05_02117930:
 	adds r0, r4, #0
 	add sp, #0x9c
@@ -3252,7 +3252,7 @@ ov05_data_02117944: @ 0x02117944
 ov05_data_02117948: @ 0x02117948
 	.word 0x000ffb10
 ov05_data_0211794c: @ 0x0211794c
-	.word alarmCallback
+	.word atermset_alarmCallback
 ov05_data_02117950: @ 0x02117950
 	.word 0x02145a00
 ov05_data_02117954: @ 0x02117954
@@ -3565,8 +3565,8 @@ ov05_data_02117b9c: @ 0x02117b9c
 ov05_data_02117ba0: @ 0x02117ba0
 	.word 0x02145a14
 
-	thumb_func_start ConnectAP
-ConnectAP: @ 0x02117ba4
+	thumb_func_start atermset_ConnectAP
+atermset_ConnectAP: @ 0x02117ba4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x34
 	movs r5, #1
@@ -3732,7 +3732,7 @@ ov05_data_02117cd8: @ 0x02117cd8
 ov05_data_02117cdc: @ 0x02117cdc
 	.word 0x003fec42
 ov05_data_02117ce0: @ 0x02117ce0
-	.word alarmCallback
+	.word atermset_alarmCallback
 ov05_data_02117ce4: @ 0x02117ce4
 	.word ov05_data_021419c4
 ov05_data_02117ce8: @ 0x02117ce8
@@ -3902,8 +3902,8 @@ ov05_data_02117e18: @ 0x02117e18
 ov05_data_02117e1c: @ 0x02117e1c
 	.word AtermApc_callback
 
-	thumb_func_start alarmCallback
-alarmCallback: @ 0x02117e20
+	thumb_func_start atermset_alarmCallback
+atermset_alarmCallback: @ 0x02117e20
 	movs r1, #0
 	ldr r3, ov05_data_02117e28 @ =0x02117e2d
 	bx r3

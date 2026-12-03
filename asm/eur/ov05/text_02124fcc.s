@@ -225,7 +225,7 @@ drawColumnChar: @ 0x021250b4
 	bne .Lov05_021251be
 	adds r0, #0xc0
 	adds r1, r4, #0
-	bl drawAddress
+	bl scenesetlist_drawAddress
 	add sp, #0x28
 	pop {r4, r5, r6, pc}
 .Lov05_0212516a:
@@ -236,7 +236,7 @@ drawColumnChar: @ 0x021250b4
 	bne .Lov05_021251be
 	adds r0, #0xf0
 	adds r1, r4, #0
-	bl drawAddress
+	bl scenesetlist_drawAddress
 	add sp, #0x28
 	pop {r4, r5, r6, pc}
 .Lov05_02125180:
@@ -247,7 +247,7 @@ drawColumnChar: @ 0x021250b4
 	bne .Lov05_021251be
 	adds r0, #0xc4
 	adds r1, r4, #0
-	bl drawAddress
+	bl scenesetlist_drawAddress
 	add sp, #0x28
 	pop {r4, r5, r6, pc}
 .Lov05_02125196:
@@ -258,7 +258,7 @@ drawColumnChar: @ 0x021250b4
 	bne .Lov05_021251be
 	adds r0, #0xc8
 	adds r1, r4, #0
-	bl drawAddress
+	bl scenesetlist_drawAddress
 	add sp, #0x28
 	pop {r4, r5, r6, pc}
 .Lov05_021251ac:
@@ -269,7 +269,7 @@ drawColumnChar: @ 0x021250b4
 	bne .Lov05_021251be
 	adds r0, #0xcc
 	adds r1, r4, #0
-	bl drawAddress
+	bl scenesetlist_drawAddress
 .Lov05_021251be:
 	add sp, #0x28
 	pop {r4, r5, r6, pc}
@@ -324,7 +324,7 @@ drawWindow: @ 0x021251c4
 	ldr r0, [r0]
 	ldr r0, [r0, #0x14]
 	bl DWCi_FNTlRenewBg
-	bl setOffset
+	bl scenesetlist_setOffset
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
 ov05_data_02125234: @ 0x02125234
@@ -585,7 +585,7 @@ ov05_data_02125454: @ 0x02125454
 ov05_data_02125458: @ 0x02125458
 	.word DWCi_SceneSetTest
 ov05_data_0212545c: @ 0x0212545c
-	.word ov05_func_02125ef0
+	.word DWCi_SceneSetListSave
 ov05_data_02125460: @ 0x02125460
 	.word 0x0214a3a8
 ov05_data_02125464: @ 0x02125464
@@ -838,9 +838,9 @@ ov05_data_02125650: @ 0x02125650
 ov05_data_02125654: @ 0x02125654
 	.word 0x0214a3b0
 ov05_data_02125658: @ 0x02125658
-	.word taskUp
+	.word scenesetlist_taskUp
 ov05_data_0212565c: @ 0x0212565c
-	.word taskDown
+	.word scenesetlist_taskDown
 
 	thumb_func_start pushDnsAuto
 pushDnsAuto: @ 0x02125660
@@ -974,7 +974,7 @@ pushWinButton: @ 0x021256dc
 	cmp r0, #1
 	bhi .Lov05_0212579a
 	bl scenesetlist_dispPushButton
-	bl isCorrect
+	bl scenesetlist_isCorrect
 	cmp r0, #0
 	bne .Lov05_02125786
 	movs r0, #9
@@ -1017,7 +1017,7 @@ pushWinButton: @ 0x021256dc
 	movs r0, #0
 	movs r1, #1
 	bl dispObj
-	bl setOffset
+	bl scenesetlist_setOffset
 .Lov05_021257c6:
 	bl DWCi_SBlDisable
 	ldr r0, ov05_data_021257e0 @ =0x021254a1
@@ -1027,7 +1027,7 @@ pushWinButton: @ 0x021256dc
 ov05_data_021257d4: @ 0x021257d4
 	.word 0x0214a3b4
 ov05_data_021257d8: @ 0x021257d8
-	.word procError
+	.word scenesetlist_procError
 ov05_data_021257dc: @ 0x021257dc
 	.word ov05_data_02141d0c
 ov05_data_021257e0: @ 0x021257e0
@@ -1298,11 +1298,11 @@ ov05_data_021259f8: @ 0x021259f8
 ov05_data_021259fc: @ 0x021259fc
 	.word 0x0214a3b0
 ov05_data_02125a00: @ 0x02125a00
-	.word taskDown
+	.word scenesetlist_taskDown
 ov05_data_02125a04: @ 0x02125a04
 	.word 0x00000100
 ov05_data_02125a08: @ 0x02125a08
-	.word taskUp
+	.word scenesetlist_taskUp
 
 	thumb_func_start scenesetlist_procScene
 scenesetlist_procScene: @ 0x02125a0c
@@ -1714,14 +1714,14 @@ ov05_data_02125d58: @ 0x02125d58
 ov05_data_02125d5c: @ 0x02125d5c
 	.word 0x00000c00
 ov05_data_02125d60: @ 0x02125d60
-	.word taskVBlank
+	.word scenesetlist_taskVBlank
 ov05_data_02125d64: @ 0x02125d64
 	.word taskPushCount
 ov05_data_02125d68: @ 0x02125d68
 	.word scenesetlist_procInit
 
-	thumb_func_start ov05_func_02125d6c
-ov05_func_02125d6c: @ 0x02125d6c
+	thumb_func_start scenesetlistsav_endScene1
+scenesetlistsav_endScene1: @ 0x02125d6c
 	push {lr}
 	sub sp, #4
 	movs r0, #1
@@ -1751,8 +1751,8 @@ ov05_func_02125d6c: @ 0x02125d6c
 ov05_data_02125dac: @ 0x02125dac
 	.word ov05_func_02127734
 
-	thumb_func_start ov05_func_02125db0
-ov05_func_02125db0: @ 0x02125db0
+	thumb_func_start scenesetlistsav_endScene
+scenesetlistsav_endScene: @ 0x02125db0
 	push {lr}
 	sub sp, #4
 	movs r0, #3
@@ -1771,24 +1771,24 @@ ov05_func_02125db0: @ 0x02125db0
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02125dd8: @ 0x02125dd8
-	.word ov05_func_02125d6c
+	.word scenesetlistsav_endScene1
 
-	thumb_func_start ov05_func_02125ddc
-ov05_func_02125ddc: @ 0x02125ddc
+	thumb_func_start scenesetlistsav_draw
+scenesetlistsav_draw: @ 0x02125ddc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02125de0
-ov05_func_02125de0: @ 0x02125de0
+	thumb_func_start scenesetlistsav_input
+scenesetlistsav_input: @ 0x02125de0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02125de4
-ov05_func_02125de4: @ 0x02125de4
+	thumb_func_start scenesetlistsav_procScene
+scenesetlistsav_procScene: @ 0x02125de4
 	push {lr}
 	sub sp, #4
-	bl ov05_func_02125de0
-	bl ov05_func_02125ddc
+	bl scenesetlistsav_input
+	bl scenesetlistsav_draw
 	bl DWCi_WINlIsInit
 	cmp r0, #0
 	bne .Lov05_02125dfe
@@ -1799,10 +1799,10 @@ ov05_func_02125de4: @ 0x02125de4
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02125e04: @ 0x02125e04
-	.word ov05_func_02125db0
+	.word scenesetlistsav_endScene
 
-	thumb_func_start ov05_func_02125e08
-ov05_func_02125e08: @ 0x02125e08
+	thumb_func_start scenesetlistsav_procInit1
+scenesetlistsav_procInit1: @ 0x02125e08
 	push {lr}
 	sub sp, #4
 	movs r0, #1
@@ -1827,10 +1827,10 @@ ov05_func_02125e08: @ 0x02125e08
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02125e3c: @ 0x02125e3c
-	.word ov05_func_02125de4
+	.word scenesetlistsav_procScene
 
-	thumb_func_start ov05_func_02125e40
-ov05_func_02125e40: @ 0x02125e40
+	thumb_func_start scenesetlistsav_procInit
+scenesetlistsav_procInit: @ 0x02125e40
 	push {lr}
 	sub sp, #4
 	movs r0, #2
@@ -1855,10 +1855,10 @@ ov05_func_02125e40: @ 0x02125e40
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02125e78: @ 0x02125e78
-	.word ov05_func_02125e08
+	.word scenesetlistsav_procInit1
 
-	thumb_func_start ov05_func_02125e7c
-ov05_func_02125e7c: @ 0x02125e7c
+	thumb_func_start scenesetlistsav_initGraphics
+scenesetlistsav_initGraphics: @ 0x02125e7c
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_02125ec8 @ =0x021457dc
@@ -1915,11 +1915,11 @@ ov05_data_02125ee8: @ 0x02125ee8
 ov05_data_02125eec: @ 0x02125eec
 	.word 0x0400000c
 
-	thumb_func_start ov05_func_02125ef0
-ov05_func_02125ef0: @ 0x02125ef0
+	thumb_func_start DWCi_SceneSetListSave
+DWCi_SceneSetListSave: @ 0x02125ef0
 	push {lr}
 	sub sp, #4
-	bl ov05_func_02125e7c
+	bl scenesetlistsav_initGraphics
 	bl DWCi_HLlLoadSet
 	bl DWCi_SETTINGlSet
 	ldr r0, ov05_data_02125f0c @ =0x02125e41
@@ -1928,7 +1928,7 @@ ov05_func_02125ef0: @ 0x02125ef0
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02125f0c: @ 0x02125f0c
-	.word ov05_func_02125e40
+	.word scenesetlistsav_procInit
 
 	thumb_func_start ov05_func_02125f10
 ov05_func_02125f10: @ 0x02125f10
@@ -2072,7 +2072,7 @@ ov05_data_02126030: @ 0x02126030
 ov05_data_02126034: @ 0x02126034
 	.word ov05_func_02127c50
 ov05_data_02126038: @ 0x02126038
-	.word ov05_func_02126538
+	.word DWCi_SceneSetRakuButton1
 
 	thumb_func_start ov05_func_0212603c
 ov05_func_0212603c: @ 0x0212603c
@@ -2337,8 +2337,8 @@ ov05_data_02126230: @ 0x02126230
 ov05_data_02126234: @ 0x02126234
 	.word 0x00008000
 
-	thumb_func_start ov05_func_02126238
-ov05_func_02126238: @ 0x02126238
+	thumb_func_start scenesetrakubut_procError1
+scenesetrakubut_procError1: @ 0x02126238
 	push {lr}
 	sub sp, #4
 	bl DWCi_WINlIsInit
@@ -2351,10 +2351,10 @@ ov05_func_02126238: @ 0x02126238
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02126250: @ 0x02126250
-	.word ov05_func_021263d8
+	.word scenesetrakubut_endScene
 
-	thumb_func_start ov05_func_02126254
-ov05_func_02126254: @ 0x02126254
+	thumb_func_start scenesetrakubut_procError
+scenesetrakubut_procError: @ 0x02126254
 	push {lr}
 	sub sp, #4
 	bl DWCi_WINlGet
@@ -2369,10 +2369,10 @@ ov05_func_02126254: @ 0x02126254
 	add sp, #4
 	pop {pc}
 ov05_data_02126274: @ 0x02126274
-	.word ov05_func_02126238
+	.word scenesetrakubut_procError1
 
-	thumb_func_start ov05_func_02126278
-ov05_func_02126278: @ 0x02126278
+	thumb_func_start scenesetrakubut_checkRaku
+scenesetrakubut_checkRaku: @ 0x02126278
 	push {lr}
 	sub sp, #4
 	bl DWCi_RAKUlGetState
@@ -2435,12 +2435,12 @@ ov05_func_02126278: @ 0x02126278
 ov05_data_02126304: @ 0x02126304
 	.word 0x0214a3bc
 ov05_data_02126308: @ 0x02126308
-	.word ov05_func_021263d8
+	.word scenesetrakubut_endScene
 ov05_data_0212630c: @ 0x0212630c
-	.word ov05_func_02126254
+	.word scenesetrakubut_procError
 
-	thumb_func_start ov05_func_02126310
-ov05_func_02126310: @ 0x02126310
+	thumb_func_start scenesetrakubut_endScene2
+scenesetrakubut_endScene2: @ 0x02126310
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -2500,8 +2500,8 @@ ov05_data_0212638c: @ 0x0212638c
 ov05_data_02126390: @ 0x02126390
 	.word ov05_func_021266e0
 
-	thumb_func_start ov05_func_02126394
-ov05_func_02126394: @ 0x02126394
+	thumb_func_start scenesetrakubut_endScene1
+scenesetrakubut_endScene1: @ 0x02126394
 	push {lr}
 	sub sp, #4
 	movs r0, #1
@@ -2532,10 +2532,10 @@ ov05_func_02126394: @ 0x02126394
 ov05_data_021263d0: @ 0x021263d0
 	.word 0x0214a3bc
 ov05_data_021263d4: @ 0x021263d4
-	.word ov05_func_02126310
+	.word scenesetrakubut_endScene2
 
-	thumb_func_start ov05_func_021263d8
-ov05_func_021263d8: @ 0x021263d8
+	thumb_func_start scenesetrakubut_endScene
+scenesetrakubut_endScene: @ 0x021263d8
 	push {lr}
 	sub sp, #4
 	bl DWCi_BTNlDisable
@@ -2546,10 +2546,10 @@ ov05_func_021263d8: @ 0x021263d8
 	add sp, #4
 	pop {pc}
 ov05_data_021263f0: @ 0x021263f0
-	.word ov05_func_02126394
+	.word scenesetrakubut_endScene1
 
-	thumb_func_start ov05_func_021263f4
-ov05_func_021263f4: @ 0x021263f4
+	thumb_func_start scenesetrakubut_button
+scenesetrakubut_button: @ 0x021263f4
 	push {lr}
 	sub sp, #4
 	bl DWCi_BTNlGet
@@ -2564,15 +2564,15 @@ ov05_func_021263f4: @ 0x021263f4
 	add sp, #4
 	pop {pc}
 ov05_data_02126414: @ 0x02126414
-	.word ov05_func_021263d8
+	.word scenesetrakubut_endScene
 
-	thumb_func_start ov05_func_02126418
-ov05_func_02126418: @ 0x02126418
+	thumb_func_start scenesetrakubut_draw
+scenesetrakubut_draw: @ 0x02126418
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0212641c
-ov05_func_0212641c: @ 0x0212641c
+	thumb_func_start scenesetrakubut_input
+scenesetrakubut_input: @ 0x0212641c
 	push {lr}
 	sub sp, #4
 	movs r0, #2
@@ -2584,7 +2584,7 @@ ov05_func_0212641c: @ 0x0212641c
 	add sp, #4
 	pop {pc}
 .Lov05_02126434:
-	bl ov05_func_02126568
+	bl scenesetrakubut_DWCi_IsFold
 	cmp r0, #0
 	beq .Lov05_02126442
 	movs r0, #0
@@ -2594,22 +2594,22 @@ ov05_func_0212641c: @ 0x0212641c
 	pop {pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02126448
-ov05_func_02126448: @ 0x02126448
+	thumb_func_start scenesetrakubut_procScene
+scenesetrakubut_procScene: @ 0x02126448
 	push {lr}
 	sub sp, #4
 	movs r0, #0xa
 	bl OS_Sleep
-	bl ov05_func_02126278
-	bl ov05_func_0212641c
-	bl ov05_func_02126418
-	bl ov05_func_021263f4
+	bl scenesetrakubut_checkRaku
+	bl scenesetrakubut_input
+	bl scenesetrakubut_draw
+	bl scenesetrakubut_button
 	add sp, #4
 	pop {pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02126468
-ov05_func_02126468: @ 0x02126468
+	thumb_func_start scenesetrakubut_procInit2
+scenesetrakubut_procInit2: @ 0x02126468
 	push {lr}
 	sub sp, #4
 	bl DWCi_BTNlGet
@@ -2625,10 +2625,10 @@ ov05_func_02126468: @ 0x02126468
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02126488: @ 0x02126488
-	.word ov05_func_02126448
+	.word scenesetrakubut_procScene
 
-	thumb_func_start ov05_func_0212648c
-ov05_func_0212648c: @ 0x0212648c
+	thumb_func_start scenesetrakubut_procInit1
+scenesetrakubut_procInit1: @ 0x0212648c
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -2644,10 +2644,10 @@ ov05_func_0212648c: @ 0x0212648c
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_021264ac: @ 0x021264ac
-	.word ov05_func_02126468
+	.word scenesetrakubut_procInit2
 
-	thumb_func_start ov05_func_021264b0
-ov05_func_021264b0: @ 0x021264b0
+	thumb_func_start scenesetrakubut_procInit
+scenesetrakubut_procInit: @ 0x021264b0
 	push {lr}
 	sub sp, #4
 	movs r0, #2
@@ -2664,10 +2664,10 @@ ov05_func_021264b0: @ 0x021264b0
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_021264d4: @ 0x021264d4
-	.word ov05_func_0212648c
+	.word scenesetrakubut_procInit1
 
-	thumb_func_start ov05_func_021264d8
-ov05_func_021264d8: @ 0x021264d8
+	thumb_func_start scenesetrakubut_initGraphics
+scenesetrakubut_initGraphics: @ 0x021264d8
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_0212651c @ =0x02145834
@@ -2716,14 +2716,14 @@ ov05_data_02126530: @ 0x02126530
 ov05_data_02126534: @ 0x02126534
 	.word 0x0400000c
 
-	thumb_func_start ov05_func_02126538
-ov05_func_02126538: @ 0x02126538
+	thumb_func_start DWCi_SceneSetRakuButton1
+DWCi_SceneSetRakuButton1: @ 0x02126538
 	push {lr}
 	sub sp, #4
 	movs r1, #0
 	ldr r0, ov05_data_02126560 @ =0x0214a3bc
 	strb r1, [r0]
-	bl ov05_func_021264d8
+	bl scenesetrakubut_initGraphics
 	bl DWCi_HLlLoadSet
 	movs r0, #0x2a
 	bl DWCi_CMNlMsgDraw
@@ -2736,10 +2736,10 @@ ov05_func_02126538: @ 0x02126538
 ov05_data_02126560: @ 0x02126560
 	.word 0x0214a3bc
 ov05_data_02126564: @ 0x02126564
-	.word ov05_func_021264b0
+	.word scenesetrakubut_procInit
 
-	thumb_func_start ov05_func_02126568
-ov05_func_02126568: @ 0x02126568
+	thumb_func_start scenesetrakubut_DWCi_IsFold
+scenesetrakubut_DWCi_IsFold: @ 0x02126568
 	ldr r0, ov05_data_02126580 @ =0x027fffa8
 	ldrh r1, [r0]
 	ldr r0, ov05_data_02126584 @ =0x00008000
@@ -2812,7 +2812,7 @@ ov05_func_021265ac: @ 0x021265ac
 	add sp, #4
 	pop {pc}
 ov05_data_021265f8: @ 0x021265f8
-	.word ov05_func_02128370
+	.word DWCi_SceneSetTestConfirm
 
 	thumb_func_start ov05_func_021265fc
 ov05_func_021265fc: @ 0x021265fc
@@ -2958,8 +2958,8 @@ ov05_data_02126708: @ 0x02126708
 ov05_data_0212670c: @ 0x0212670c
 	.word ov05_func_02126658
 
-	thumb_func_start ov05_func_02126710
-ov05_func_02126710: @ 0x02126710
+	thumb_func_start scenesetrakurea_procError1
+scenesetrakurea_procError1: @ 0x02126710
 	push {lr}
 	sub sp, #4
 	bl DWCi_WINlIsInit
@@ -2972,10 +2972,10 @@ ov05_func_02126710: @ 0x02126710
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02126728: @ 0x02126728
-	.word ov05_func_02126888
+	.word scenesetrakurea_endScene
 
-	thumb_func_start ov05_func_0212672c
-ov05_func_0212672c: @ 0x0212672c
+	thumb_func_start scenesetrakurea_procError
+scenesetrakurea_procError: @ 0x0212672c
 	push {lr}
 	sub sp, #4
 	bl DWCi_WINlGet
@@ -2990,10 +2990,10 @@ ov05_func_0212672c: @ 0x0212672c
 	add sp, #4
 	pop {pc}
 ov05_data_0212674c: @ 0x0212674c
-	.word ov05_func_02126710
+	.word scenesetrakurea_procError1
 
-	thumb_func_start ov05_func_02126750
-ov05_func_02126750: @ 0x02126750
+	thumb_func_start scenesetrakurea_checkRaku
+scenesetrakurea_checkRaku: @ 0x02126750
 	push {lr}
 	sub sp, #4
 	bl DWCi_RAKUlGetState
@@ -3034,12 +3034,12 @@ ov05_func_02126750: @ 0x02126750
 ov05_data_021267a4: @ 0x021267a4
 	.word 0x0214a3c4
 ov05_data_021267a8: @ 0x021267a8
-	.word ov05_func_02126888
+	.word scenesetrakurea_endScene
 ov05_data_021267ac: @ 0x021267ac
-	.word ov05_func_0212672c
+	.word scenesetrakurea_procError
 
-	thumb_func_start ov05_func_021267b0
-ov05_func_021267b0: @ 0x021267b0
+	thumb_func_start scenesetrakurea_endScene2
+scenesetrakurea_endScene2: @ 0x021267b0
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -3102,8 +3102,8 @@ ov05_data_02126834: @ 0x02126834
 ov05_data_02126838: @ 0x02126838
 	.word ov05_func_021261e8
 
-	thumb_func_start ov05_func_0212683c
-ov05_func_0212683c: @ 0x0212683c
+	thumb_func_start scenesetrakurea_endScene1
+scenesetrakurea_endScene1: @ 0x0212683c
 	push {lr}
 	sub sp, #4
 	movs r0, #1
@@ -3139,10 +3139,10 @@ ov05_func_0212683c: @ 0x0212683c
 ov05_data_02126880: @ 0x02126880
 	.word 0x0214a3c4
 ov05_data_02126884: @ 0x02126884
-	.word ov05_func_021267b0
+	.word scenesetrakurea_endScene2
 
-	thumb_func_start ov05_func_02126888
-ov05_func_02126888: @ 0x02126888
+	thumb_func_start scenesetrakurea_endScene
+scenesetrakurea_endScene: @ 0x02126888
 	push {lr}
 	sub sp, #4
 	bl DWCi_BTNlDisable
@@ -3153,10 +3153,10 @@ ov05_func_02126888: @ 0x02126888
 	add sp, #4
 	pop {pc}
 ov05_data_021268a0: @ 0x021268a0
-	.word ov05_func_0212683c
+	.word scenesetrakurea_endScene1
 
-	thumb_func_start ov05_func_021268a4
-ov05_func_021268a4: @ 0x021268a4
+	thumb_func_start scenesetrakurea_button
+scenesetrakurea_button: @ 0x021268a4
 	push {lr}
 	sub sp, #4
 	bl DWCi_BTNlGet
@@ -3171,15 +3171,15 @@ ov05_func_021268a4: @ 0x021268a4
 	add sp, #4
 	pop {pc}
 ov05_data_021268c4: @ 0x021268c4
-	.word ov05_func_02126888
+	.word scenesetrakurea_endScene
 
-	thumb_func_start ov05_func_021268c8
-ov05_func_021268c8: @ 0x021268c8
+	thumb_func_start scenesetrakurea_draw
+scenesetrakurea_draw: @ 0x021268c8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_021268cc
-ov05_func_021268cc: @ 0x021268cc
+	thumb_func_start scenesetrakurea_input
+scenesetrakurea_input: @ 0x021268cc
 	push {lr}
 	sub sp, #4
 	movs r0, #2
@@ -3191,7 +3191,7 @@ ov05_func_021268cc: @ 0x021268cc
 	add sp, #4
 	pop {pc}
 .Lov05_021268e4:
-	bl ov05_func_02126a70
+	bl scenesetrakurea_DWCi_IsFold
 	cmp r0, #0
 	beq .Lov05_021268f2
 	movs r0, #0
@@ -3201,22 +3201,22 @@ ov05_func_021268cc: @ 0x021268cc
 	pop {pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_021268f8
-ov05_func_021268f8: @ 0x021268f8
+	thumb_func_start scenesetrakurea_procScene
+scenesetrakurea_procScene: @ 0x021268f8
 	push {lr}
 	sub sp, #4
 	movs r0, #0xa
 	bl OS_Sleep
-	bl ov05_func_02126750
-	bl ov05_func_021268cc
-	bl ov05_func_021268c8
-	bl ov05_func_021268a4
+	bl scenesetrakurea_checkRaku
+	bl scenesetrakurea_input
+	bl scenesetrakurea_draw
+	bl scenesetrakurea_button
 	add sp, #4
 	pop {pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02126918
-ov05_func_02126918: @ 0x02126918
+	thumb_func_start scenesetrakurea_procInit2
+scenesetrakurea_procInit2: @ 0x02126918
 	push {lr}
 	sub sp, #4
 	bl DWCi_BTNlGet
@@ -3232,10 +3232,10 @@ ov05_func_02126918: @ 0x02126918
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02126938: @ 0x02126938
-	.word ov05_func_021268f8
+	.word scenesetrakurea_procScene
 
-	thumb_func_start ov05_func_0212693c
-ov05_func_0212693c: @ 0x0212693c
+	thumb_func_start scenesetrakurea_procInit1
+scenesetrakurea_procInit1: @ 0x0212693c
 	push {lr}
 	sub sp, #4
 	movs r0, #1
@@ -3255,10 +3255,10 @@ ov05_func_0212693c: @ 0x0212693c
 	add sp, #4
 	pop {pc}
 ov05_data_02126968: @ 0x02126968
-	.word ov05_func_02126918
+	.word scenesetrakurea_procInit2
 
-	thumb_func_start ov05_func_0212696c
-ov05_func_0212696c: @ 0x0212696c
+	thumb_func_start scenesetrakurea_procInit
+scenesetrakurea_procInit: @ 0x0212696c
 	push {lr}
 	sub sp, #4
 	movs r0, #2
@@ -3283,10 +3283,10 @@ ov05_func_0212696c: @ 0x0212696c
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_021269a4: @ 0x021269a4
-	.word ov05_func_0212693c
+	.word scenesetrakurea_procInit1
 
-	thumb_func_start ov05_func_021269a8
-ov05_func_021269a8: @ 0x021269a8
+	thumb_func_start scenesetrakurea_initGraphics
+scenesetrakurea_initGraphics: @ 0x021269a8
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_021269fc @ =0x0214585c
@@ -3349,14 +3349,14 @@ ov05_data_02126a20: @ 0x02126a20
 ov05_data_02126a24: @ 0x02126a24
 	.word 0x0400000c
 
-	thumb_func_start ov05_func_02126a28
-ov05_func_02126a28: @ 0x02126a28
+	thumb_func_start DWCi_SceneSetRakuReady
+DWCi_SceneSetRakuReady: @ 0x02126a28
 	push {lr}
 	sub sp, #4
 	movs r1, #0
 	ldr r0, ov05_data_02126a68 @ =0x0214a3c4
 	strb r1, [r0]
-	bl ov05_func_021269a8
+	bl scenesetrakurea_initGraphics
 	bl DWCi_HLlLoadSet
 	movs r0, #0x37
 	movs r2, #0
@@ -3378,10 +3378,10 @@ ov05_func_02126a28: @ 0x02126a28
 ov05_data_02126a68: @ 0x02126a68
 	.word 0x0214a3c4
 ov05_data_02126a6c: @ 0x02126a6c
-	.word ov05_func_0212696c
+	.word scenesetrakurea_procInit
 
-	thumb_func_start ov05_func_02126a70
-ov05_func_02126a70: @ 0x02126a70
+	thumb_func_start scenesetrakurea_DWCi_IsFold
+scenesetrakurea_DWCi_IsFold: @ 0x02126a70
 	ldr r0, ov05_data_02126a88 @ =0x027fffa8
 	ldrh r1, [r0]
 	ldr r0, ov05_data_02126a8c @ =0x00008000
@@ -3400,8 +3400,8 @@ ov05_data_02126a88: @ 0x02126a88
 ov05_data_02126a8c: @ 0x02126a8c
 	.word 0x00008000
 
-	thumb_func_start ov05_func_02126a90
-ov05_func_02126a90: @ 0x02126a90
+	thumb_func_start scenesetsearch_procError1
+scenesetsearch_procError1: @ 0x02126a90
 	push {lr}
 	sub sp, #4
 	bl DWCi_WINlIsInit
@@ -3414,10 +3414,10 @@ ov05_func_02126a90: @ 0x02126a90
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02126aa8: @ 0x02126aa8
-	.word ov05_func_02126ba0
+	.word scenesetsearch_endScene
 
-	thumb_func_start ov05_func_02126aac
-ov05_func_02126aac: @ 0x02126aac
+	thumb_func_start scenesetsearch_procError
+scenesetsearch_procError: @ 0x02126aac
 	push {lr}
 	sub sp, #4
 	bl DWCi_WINlGet
@@ -3432,10 +3432,10 @@ ov05_func_02126aac: @ 0x02126aac
 	add sp, #4
 	pop {pc}
 ov05_data_02126acc: @ 0x02126acc
-	.word ov05_func_02126a90
+	.word scenesetsearch_procError1
 
-	thumb_func_start ov05_func_02126ad0
-ov05_func_02126ad0: @ 0x02126ad0
+	thumb_func_start scenesetsearch_endScene2
+scenesetsearch_endScene2: @ 0x02126ad0
 	push {lr}
 	sub sp, #4
 	movs r0, #1
@@ -3499,8 +3499,8 @@ ov05_data_02126b60: @ 0x02126b60
 ov05_data_02126b64: @ 0x02126b64
 	.word ov05_func_02122e30
 
-	thumb_func_start ov05_func_02126b68
-ov05_func_02126b68: @ 0x02126b68
+	thumb_func_start scenesetsearch_endScene1
+scenesetsearch_endScene1: @ 0x02126b68
 	push {lr}
 	sub sp, #4
 	movs r0, #1
@@ -3524,10 +3524,10 @@ ov05_func_02126b68: @ 0x02126b68
 	add sp, #4
 	pop {pc}
 ov05_data_02126b9c: @ 0x02126b9c
-	.word ov05_func_02126ad0
+	.word scenesetsearch_endScene2
 
-	thumb_func_start ov05_func_02126ba0
-ov05_func_02126ba0: @ 0x02126ba0
+	thumb_func_start scenesetsearch_endScene
+scenesetsearch_endScene: @ 0x02126ba0
 	push {lr}
 	sub sp, #4
 	bl DWCi_BTNlDisable
@@ -3538,10 +3538,10 @@ ov05_func_02126ba0: @ 0x02126ba0
 	add sp, #4
 	pop {pc}
 ov05_data_02126bb8: @ 0x02126bb8
-	.word ov05_func_02126b68
+	.word scenesetsearch_endScene1
 
-	thumb_func_start ov05_func_02126bbc
-ov05_func_02126bbc: @ 0x02126bbc
+	thumb_func_start scenesetsearch_button
+scenesetsearch_button: @ 0x02126bbc
 	push {lr}
 	sub sp, #4
 	bl DWCi_BTNlGet
@@ -3556,15 +3556,15 @@ ov05_func_02126bbc: @ 0x02126bbc
 	add sp, #4
 	pop {pc}
 ov05_data_02126bdc: @ 0x02126bdc
-	.word ov05_func_02126ba0
+	.word scenesetsearch_endScene
 
-	thumb_func_start ov05_func_02126be0
-ov05_func_02126be0: @ 0x02126be0
+	thumb_func_start scenesetsearch_draw
+scenesetsearch_draw: @ 0x02126be0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02126be4
-ov05_func_02126be4: @ 0x02126be4
+	thumb_func_start scenesetsearch_input
+scenesetsearch_input: @ 0x02126be4
 	push {lr}
 	sub sp, #4
 	movs r0, #2
@@ -3578,8 +3578,8 @@ ov05_func_02126be4: @ 0x02126be4
 	add sp, #4
 	pop {pc}
 
-	thumb_func_start ov05_func_02126c00
-ov05_func_02126c00: @ 0x02126c00
+	thumb_func_start isEnd
+isEnd: @ 0x02126c00
 	push {lr}
 	sub sp, #0xc
 	ldr r0, ov05_data_02126cac @ =0x0214a3cc
@@ -3666,23 +3666,23 @@ ov05_data_02126cb0: @ 0x02126cb0
 ov05_data_02126cb4: @ 0x02126cb4
 	.word 0x0214a3c8
 ov05_data_02126cb8: @ 0x02126cb8
-	.word ov05_func_02126aac
+	.word scenesetsearch_procError
 ov05_data_02126cbc: @ 0x02126cbc
-	.word ov05_func_02126ba0
+	.word scenesetsearch_endScene
 
-	thumb_func_start ov05_func_02126cc0
-ov05_func_02126cc0: @ 0x02126cc0
+	thumb_func_start scenesetsearch_procScene
+scenesetsearch_procScene: @ 0x02126cc0
 	push {lr}
 	sub sp, #4
-	bl ov05_func_02126be4
-	bl ov05_func_02126be0
-	bl ov05_func_02126bbc
-	bl ov05_func_02126c00
+	bl scenesetsearch_input
+	bl scenesetsearch_draw
+	bl scenesetsearch_button
+	bl isEnd
 	add sp, #4
 	pop {pc}
 
-	thumb_func_start ov05_func_02126cd8
-ov05_func_02126cd8: @ 0x02126cd8
+	thumb_func_start scenesetsearch_procInit2
+scenesetsearch_procInit2: @ 0x02126cd8
 	push {lr}
 	sub sp, #4
 	bl DWCi_BTNlGet
@@ -3698,10 +3698,10 @@ ov05_func_02126cd8: @ 0x02126cd8
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02126cf8: @ 0x02126cf8
-	.word ov05_func_02126cc0
+	.word scenesetsearch_procScene
 
-	thumb_func_start ov05_func_02126cfc
-ov05_func_02126cfc: @ 0x02126cfc
+	thumb_func_start scenesetsearch_procInit1
+scenesetsearch_procInit1: @ 0x02126cfc
 	push {lr}
 	sub sp, #4
 	movs r0, #1
@@ -3720,10 +3720,10 @@ ov05_func_02126cfc: @ 0x02126cfc
 	add sp, #4
 	pop {pc}
 ov05_data_02126d24: @ 0x02126d24
-	.word ov05_func_02126cd8
+	.word scenesetsearch_procInit2
 
-	thumb_func_start ov05_func_02126d28
-ov05_func_02126d28: @ 0x02126d28
+	thumb_func_start scenesetsearch_procInit
+scenesetsearch_procInit: @ 0x02126d28
 	push {lr}
 	sub sp, #4
 	movs r0, #2
@@ -3748,10 +3748,10 @@ ov05_func_02126d28: @ 0x02126d28
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02126d60: @ 0x02126d60
-	.word ov05_func_02126cfc
+	.word scenesetsearch_procInit1
 
-	thumb_func_start ov05_func_02126d64
-ov05_func_02126d64: @ 0x02126d64
+	thumb_func_start scenesetsearch_initGraphics
+scenesetsearch_initGraphics: @ 0x02126d64
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_02126db8 @ =0x021458a0
@@ -3814,8 +3814,8 @@ ov05_data_02126ddc: @ 0x02126ddc
 ov05_data_02126de0: @ 0x02126de0
 	.word 0x0400000c
 
-	thumb_func_start ov05_func_02126de4
-ov05_func_02126de4: @ 0x02126de4
+	thumb_func_start DWCi_SceneSetSearch
+DWCi_SceneSetSearch: @ 0x02126de4
 	push {lr}
 	sub sp, #4
 	movs r1, #0
@@ -3823,7 +3823,7 @@ ov05_func_02126de4: @ 0x02126de4
 	strh r1, [r0]
 	ldr r0, ov05_data_02126e34 @ =0x0214a3c8
 	strb r1, [r0]
-	bl ov05_func_02126d64
+	bl scenesetsearch_initGraphics
 	movs r0, #0x33
 	movs r2, #0
 	mvns r1, r2
@@ -3849,10 +3849,10 @@ ov05_data_02126e30: @ 0x02126e30
 ov05_data_02126e34: @ 0x02126e34
 	.word 0x0214a3c8
 ov05_data_02126e38: @ 0x02126e38
-	.word ov05_func_02126d28
+	.word scenesetsearch_procInit
 
-	thumb_func_start ov05_func_02126e3c
-ov05_func_02126e3c: @ 0x02126e3c
+	thumb_func_start scenesetselecta_dispPush
+scenesetselecta_dispPush: @ 0x02126e3c
 	push {r4, lr}
 	sub sp, #8
 	add r0, sp, #0
@@ -3919,8 +3919,8 @@ ov05_data_02126eb8: @ 0x02126eb8
 ov05_data_02126ebc: @ 0x02126ebc
 	.word 0x0214a3d4
 
-	thumb_func_start ov05_func_02126ec0
-ov05_func_02126ec0: @ 0x02126ec0
+	thumb_func_start procErase1
+procErase1: @ 0x02126ec0
 	push {lr}
 	sub sp, #4
 	bl DWCi_WINlIsInit
@@ -3934,10 +3934,10 @@ ov05_func_02126ec0: @ 0x02126ec0
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02126edc: @ 0x02126edc
-	.word ov05_func_02127518
+	.word scenesetselecta_procScene
 
-	thumb_func_start ov05_func_02126ee0
-ov05_func_02126ee0: @ 0x02126ee0
+	thumb_func_start procErase
+procErase: @ 0x02126ee0
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r0, ov05_data_02126fbc @ =0x0214a3d0
@@ -4047,10 +4047,10 @@ ov05_data_02126fc8: @ 0x02126fc8
 ov05_data_02126fcc: @ 0x02126fcc
 	.word ov05_data_02141e0a
 ov05_data_02126fd0: @ 0x02126fd0
-	.word ov05_func_02126ec0
+	.word procErase1
 
-	thumb_func_start ov05_func_02126fd4
-ov05_func_02126fd4: @ 0x02126fd4
+	thumb_func_start dispPushClear
+dispPushClear: @ 0x02126fd4
 	push {r4, r5, lr}
 	sub sp, #4
 	ldr r0, ov05_data_0212702c @ =0x0214a3d0
@@ -4100,8 +4100,8 @@ ov05_data_02127034: @ 0x02127034
 ov05_data_02127038: @ 0x02127038
 	.word ov05_data_02141e0a
 
-	thumb_func_start ov05_func_0212703c
-ov05_func_0212703c: @ 0x0212703c
+	thumb_func_start scenesetselecta_moveFocus
+scenesetselecta_moveFocus: @ 0x0212703c
 	push {r4, lr}
 	movs r2, #1
 	ldr r1, ov05_data_02127188 @ =0x0214a3d0
@@ -4293,7 +4293,7 @@ ov05_func_0212703c: @ 0x0212703c
 	beq .Lov05_02127186
 	movs r0, #8
 	bl DWCi_SNDlPlay
-	bl ov05_func_02127190
+	bl scenesetselecta_dispFocus
 .Lov05_02127186:
 	pop {r4, pc}
 ov05_data_02127188: @ 0x02127188
@@ -4301,8 +4301,8 @@ ov05_data_02127188: @ 0x02127188
 ov05_data_0212718c: @ 0x0212718c
 	.word 0x0214a3d4
 
-	thumb_func_start ov05_func_02127190
-ov05_func_02127190: @ 0x02127190
+	thumb_func_start scenesetselecta_dispFocus
+scenesetselecta_dispFocus: @ 0x02127190
 	push {r4, lr}
 	ldr r0, ov05_data_021271c8 @ =0x0214a3d0
 	ldrb r0, [r0]
@@ -4341,8 +4341,8 @@ ov05_data_021271d4: @ 0x021271d4
 ov05_data_021271d8: @ 0x021271d8
 	.word ov05_data_02141e5e
 
-	thumb_func_start ov05_func_021271dc
-ov05_func_021271dc: @ 0x021271dc
+	thumb_func_start scenesetselecta_endScene2
+scenesetselecta_endScene2: @ 0x021271dc
 	push {r4, r5, r6, lr}
 	movs r0, #1
 	bl DWCi_EFFlCheck
@@ -4479,8 +4479,8 @@ ov05_data_021272fc: @ 0x021272fc
 ov05_data_02127300: @ 0x02127300
 	.word ov05_func_021287a8
 
-	thumb_func_start ov05_func_02127304
-ov05_func_02127304: @ 0x02127304
+	thumb_func_start scenesetselecta_endScene1
+scenesetselecta_endScene1: @ 0x02127304
 	push {lr}
 	sub sp, #4
 	movs r0, #1
@@ -4525,10 +4525,10 @@ ov05_data_02127358: @ 0x02127358
 ov05_data_0212735c: @ 0x0212735c
 	.word 0x0214a3d0
 ov05_data_02127360: @ 0x02127360
-	.word ov05_func_021271dc
+	.word scenesetselecta_endScene2
 
-	thumb_func_start ov05_func_02127364
-ov05_func_02127364: @ 0x02127364
+	thumb_func_start scenesetselecta_endScene
+scenesetselecta_endScene: @ 0x02127364
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_0212738c @ =0x0214a3d4
@@ -4549,10 +4549,10 @@ ov05_func_02127364: @ 0x02127364
 ov05_data_0212738c: @ 0x0212738c
 	.word 0x0214a3d4
 ov05_data_02127390: @ 0x02127390
-	.word ov05_func_02127304
+	.word scenesetselecta_endScene1
 
-	thumb_func_start ov05_func_02127394
-ov05_func_02127394: @ 0x02127394
+	thumb_func_start scenesetselecta_button
+scenesetselecta_button: @ 0x02127394
 	push {r4, r5, lr}
 	sub sp, #4
 	bl DWCi_BTNlGet
@@ -4617,7 +4617,7 @@ ov05_func_02127394: @ 0x02127394
 	ldr r3, ov05_data_0212745c @ =0x02141de8
 	ldrsb r3, [r3, r4]
 	bl DWCi_WINlInitEx
-	bl ov05_func_02126fd4
+	bl dispPushClear
 	bl DWCi_BTNlDisable
 	ldr r0, ov05_data_02127460 @ =0x02126ee1
 	bl DWCi_ChangeScene
@@ -4630,7 +4630,7 @@ ov05_func_02127394: @ 0x02127394
 .Lov05_0212743a:
 	movs r0, #6
 	bl DWCi_SNDlPlay
-	bl ov05_func_02126e3c
+	bl scenesetselecta_dispPush
 .Lov05_02127444:
 	ldr r0, ov05_data_02127464 @ =0x02127365
 	bl DWCi_ChangeScene
@@ -4646,17 +4646,17 @@ ov05_data_02127458: @ 0x02127458
 ov05_data_0212745c: @ 0x0212745c
 	.word ov05_data_02141de8
 ov05_data_02127460: @ 0x02127460
-	.word ov05_func_02126ee0
+	.word procErase
 ov05_data_02127464: @ 0x02127464
-	.word ov05_func_02127364
+	.word scenesetselecta_endScene
 
-	thumb_func_start ov05_func_02127468
-ov05_func_02127468: @ 0x02127468
+	thumb_func_start scenesetselecta_draw
+scenesetselecta_draw: @ 0x02127468
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0212746c
-ov05_func_0212746c: @ 0x0212746c
+	thumb_func_start scenesetselecta_input
+scenesetselecta_input: @ 0x0212746c
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r4, #0
@@ -4670,7 +4670,7 @@ ov05_func_0212746c: @ 0x0212746c
 	bl DWCi_BTNlSet
 	ldr r0, ov05_data_02127514 @ =0x0214a3d0
 	strb r4, [r0]
-	bl ov05_func_02127190
+	bl scenesetselecta_dispFocus
 	add sp, #4
 	pop {r4, r5, pc}
 .Lov05_02127490:
@@ -4701,7 +4701,7 @@ ov05_func_0212746c: @ 0x0212746c
 	cmp r0, #0
 	beq .Lov05_021274d4
 	movs r0, #1
-	bl ov05_func_0212703c
+	bl scenesetselecta_moveFocus
 	add sp, #4
 	pop {r4, r5, pc}
 .Lov05_021274d4:
@@ -4710,7 +4710,7 @@ ov05_func_0212746c: @ 0x0212746c
 	cmp r0, #0
 	beq .Lov05_021274e8
 	movs r0, #3
-	bl ov05_func_0212703c
+	bl scenesetselecta_moveFocus
 	add sp, #4
 	pop {r4, r5, pc}
 .Lov05_021274e8:
@@ -4719,7 +4719,7 @@ ov05_func_0212746c: @ 0x0212746c
 	cmp r0, #0
 	beq .Lov05_021274fc
 	movs r0, #0
-	bl ov05_func_0212703c
+	bl scenesetselecta_moveFocus
 	add sp, #4
 	pop {r4, r5, pc}
 .Lov05_021274fc:
@@ -4728,7 +4728,7 @@ ov05_func_0212746c: @ 0x0212746c
 	cmp r0, #0
 	beq .Lov05_0212750c
 	movs r0, #2
-	bl ov05_func_0212703c
+	bl scenesetselecta_moveFocus
 .Lov05_0212750c:
 	add sp, #4
 	pop {r4, r5, pc}
@@ -4737,18 +4737,18 @@ ov05_data_02127510: @ 0x02127510
 ov05_data_02127514: @ 0x02127514
 	.word 0x0214a3d0
 
-	thumb_func_start ov05_func_02127518
-ov05_func_02127518: @ 0x02127518
+	thumb_func_start scenesetselecta_procScene
+scenesetselecta_procScene: @ 0x02127518
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0212746c
-	bl ov05_func_02127468
-	bl ov05_func_02127394
+	bl scenesetselecta_input
+	bl scenesetselecta_draw
+	bl scenesetselecta_button
 	add sp, #4
 	pop {pc}
 
-	thumb_func_start ov05_func_0212752c
-ov05_func_0212752c: @ 0x0212752c
+	thumb_func_start scenesetselecta_procInit2
+scenesetselecta_procInit2: @ 0x0212752c
 	push {lr}
 	sub sp, #4
 	bl DWCi_BTNlGet
@@ -4767,10 +4767,10 @@ ov05_func_0212752c: @ 0x0212752c
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02127554: @ 0x02127554
-	.word ov05_func_02127518
+	.word scenesetselecta_procScene
 
-	thumb_func_start ov05_func_02127558
-ov05_func_02127558: @ 0x02127558
+	thumb_func_start scenesetselecta_procInit1
+scenesetselecta_procInit1: @ 0x02127558
 	push {lr}
 	sub sp, #4
 	movs r0, #1
@@ -4789,10 +4789,10 @@ ov05_func_02127558: @ 0x02127558
 	add sp, #4
 	pop {pc}
 ov05_data_02127580: @ 0x02127580
-	.word ov05_func_0212752c
+	.word scenesetselecta_procInit2
 
-	thumb_func_start ov05_func_02127584
-ov05_func_02127584: @ 0x02127584
+	thumb_func_start scenesetselecta_procInit
+scenesetselecta_procInit: @ 0x02127584
 	push {lr}
 	sub sp, #4
 	movs r0, #2
@@ -4817,10 +4817,10 @@ ov05_func_02127584: @ 0x02127584
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_021275bc: @ 0x021275bc
-	.word ov05_func_02127558
+	.word scenesetselecta_procInit1
 
-	thumb_func_start ov05_func_021275c0
-ov05_func_021275c0: @ 0x021275c0
+	thumb_func_start initObj
+initObj: @ 0x021275c0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	movs r6, #0
@@ -5021,8 +5021,8 @@ ov05_func_02127734: @ 0x02127734
 	bl DWCi_COMMENTlDispEx
 	movs r0, #0
 	bl DWCi_CMNlStep
-	bl ov05_func_021275c0
-	bl ov05_func_02127190
+	bl initObj
+	bl scenesetselecta_dispFocus
 	ldr r0, ov05_data_02127778 @ =0x02127585
 	bl DWCi_ChangeScene
 	add sp, #4
@@ -5030,10 +5030,10 @@ ov05_func_02127734: @ 0x02127734
 ov05_data_02127774: @ 0x02127774
 	.word 0x0214a3d4
 ov05_data_02127778: @ 0x02127778
-	.word ov05_func_02127584
+	.word scenesetselecta_procInit
 
-	thumb_func_start ov05_func_0212777c
-ov05_func_0212777c: @ 0x0212777c
+	thumb_func_start scenesetselectw_dispPush
+scenesetselectw_dispPush: @ 0x0212777c
 	push {lr}
 	sub sp, #4
 	add r0, sp, #0
@@ -5064,8 +5064,8 @@ ov05_data_021277b0: @ 0x021277b0
 ov05_data_021277b4: @ 0x021277b4
 	.word 0x0214a3e4
 
-	thumb_func_start ov05_func_021277b8
-ov05_func_021277b8: @ 0x021277b8
+	thumb_func_start scenesetselectw_moveFocus
+scenesetselectw_moveFocus: @ 0x021277b8
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r1, ov05_data_02127850 @ =0x0214a3dc
@@ -5154,8 +5154,8 @@ ov05_data_02127864: @ 0x02127864
 ov05_data_02127868: @ 0x02127868
 	.word ov05_data_02141f1a
 
-	thumb_func_start ov05_func_0212786c
-ov05_func_0212786c: @ 0x0212786c
+	thumb_func_start scenesetselectw_endScene2
+scenesetselectw_endScene2: @ 0x0212786c
 	push {lr}
 	sub sp, #4
 	movs r0, #1
@@ -5253,16 +5253,16 @@ ov05_data_02127940: @ 0x02127940
 ov05_data_02127944: @ 0x02127944
 	.word 0x0214a3dc
 ov05_data_02127948: @ 0x02127948
-	.word ov05_func_02126de4
+	.word DWCi_SceneSetSearch
 ov05_data_0212794c: @ 0x0212794c
-	.word ov05_func_02121d68
+	.word DWCi_SceneSetAossButton
 ov05_data_02127950: @ 0x02127950
-	.word ov05_func_02126a28
+	.word DWCi_SceneSetRakuReady
 ov05_data_02127954: @ 0x02127954
 	.word ov05_func_02125c0c
 
-	thumb_func_start ov05_func_02127958
-ov05_func_02127958: @ 0x02127958
+	thumb_func_start scenesetselectw_endScene1
+scenesetselectw_endScene1: @ 0x02127958
 	push {lr}
 	sub sp, #4
 	movs r0, #1
@@ -5293,10 +5293,10 @@ ov05_func_02127958: @ 0x02127958
 ov05_data_02127994: @ 0x02127994
 	.word 0x0214a3e0
 ov05_data_02127998: @ 0x02127998
-	.word ov05_func_0212786c
+	.word scenesetselectw_endScene2
 
-	thumb_func_start ov05_func_0212799c
-ov05_func_0212799c: @ 0x0212799c
+	thumb_func_start scenesetselectw_endScene
+scenesetselectw_endScene: @ 0x0212799c
 	push {lr}
 	sub sp, #4
 	bl DWCi_BTNlDisable
@@ -5307,10 +5307,10 @@ ov05_func_0212799c: @ 0x0212799c
 	add sp, #4
 	pop {pc}
 ov05_data_021279b4: @ 0x021279b4
-	.word ov05_func_02127958
+	.word scenesetselectw_endScene1
 
-	thumb_func_start ov05_func_021279b8
-ov05_func_021279b8: @ 0x021279b8
+	thumb_func_start scenesetselectw_button
+scenesetselectw_button: @ 0x021279b8
 	push {lr}
 	sub sp, #4
 	bl DWCi_BTNlGet
@@ -5327,7 +5327,7 @@ ov05_func_021279b8: @ 0x021279b8
 .Lov05_021279d4:
 	movs r0, #6
 	bl DWCi_SNDlPlay
-	bl ov05_func_0212777c
+	bl scenesetselectw_dispPush
 	movs r1, #1
 	ldr r0, ov05_data_021279f0 @ =0x0214a3e0
 	strb r1, [r0]
@@ -5340,15 +5340,15 @@ ov05_func_021279b8: @ 0x021279b8
 ov05_data_021279f0: @ 0x021279f0
 	.word 0x0214a3e0
 ov05_data_021279f4: @ 0x021279f4
-	.word ov05_func_0212799c
+	.word scenesetselectw_endScene
 
-	thumb_func_start ov05_func_021279f8
-ov05_func_021279f8: @ 0x021279f8
+	thumb_func_start scenesetselectw_draw
+scenesetselectw_draw: @ 0x021279f8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_021279fc
-ov05_func_021279fc: @ 0x021279fc
+	thumb_func_start scenesetselectw_input
+scenesetselectw_input: @ 0x021279fc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	movs r5, #0
@@ -5431,7 +5431,7 @@ ov05_func_021279fc: @ 0x021279fc
 	cmp r0, #0
 	beq .Lov05_02127aba
 	movs r0, #1
-	bl ov05_func_021277b8
+	bl scenesetselectw_moveFocus
 	add sp, #4
 	pop {r4, r5, r6, r7, pc}
 .Lov05_02127aba:
@@ -5440,7 +5440,7 @@ ov05_func_021279fc: @ 0x021279fc
 	cmp r0, #0
 	beq .Lov05_02127ace
 	movs r0, #3
-	bl ov05_func_021277b8
+	bl scenesetselectw_moveFocus
 	add sp, #4
 	pop {r4, r5, r6, r7, pc}
 .Lov05_02127ace:
@@ -5449,7 +5449,7 @@ ov05_func_021279fc: @ 0x021279fc
 	cmp r0, #0
 	beq .Lov05_02127ae2
 	movs r0, #0
-	bl ov05_func_021277b8
+	bl scenesetselectw_moveFocus
 	add sp, #4
 	pop {r4, r5, r6, r7, pc}
 .Lov05_02127ae2:
@@ -5458,7 +5458,7 @@ ov05_func_021279fc: @ 0x021279fc
 	cmp r0, #0
 	beq .Lov05_02127af2
 	movs r0, #2
-	bl ov05_func_021277b8
+	bl scenesetselectw_moveFocus
 .Lov05_02127af2:
 	add sp, #4
 	pop {r4, r5, r6, r7, pc}
@@ -5476,18 +5476,18 @@ ov05_data_02127b08: @ 0x02127b08
 ov05_data_02127b0c: @ 0x02127b0c
 	.word ov05_data_02141f1a
 
-	thumb_func_start ov05_func_02127b10
-ov05_func_02127b10: @ 0x02127b10
+	thumb_func_start scenesetselectw_procScene
+scenesetselectw_procScene: @ 0x02127b10
 	push {lr}
 	sub sp, #4
-	bl ov05_func_021279fc
-	bl ov05_func_021279f8
-	bl ov05_func_021279b8
+	bl scenesetselectw_input
+	bl scenesetselectw_draw
+	bl scenesetselectw_button
 	add sp, #4
 	pop {pc}
 
-	thumb_func_start ov05_func_02127b24
-ov05_func_02127b24: @ 0x02127b24
+	thumb_func_start scenesetselectw_procInit2
+scenesetselectw_procInit2: @ 0x02127b24
 	push {lr}
 	sub sp, #4
 	bl DWCi_BTNlGet
@@ -5503,10 +5503,10 @@ ov05_func_02127b24: @ 0x02127b24
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02127b44: @ 0x02127b44
-	.word ov05_func_02127b10
+	.word scenesetselectw_procScene
 
-	thumb_func_start ov05_func_02127b48
-ov05_func_02127b48: @ 0x02127b48
+	thumb_func_start scenesetselectw_procInit1
+scenesetselectw_procInit1: @ 0x02127b48
 	push {lr}
 	sub sp, #4
 	movs r0, #1
@@ -5525,10 +5525,10 @@ ov05_func_02127b48: @ 0x02127b48
 	add sp, #4
 	pop {pc}
 ov05_data_02127b70: @ 0x02127b70
-	.word ov05_func_02127b24
+	.word scenesetselectw_procInit2
 
-	thumb_func_start ov05_func_02127b74
-ov05_func_02127b74: @ 0x02127b74
+	thumb_func_start scenesetselectw_procInit
+scenesetselectw_procInit: @ 0x02127b74
 	push {lr}
 	sub sp, #4
 	movs r0, #2
@@ -5553,7 +5553,7 @@ ov05_func_02127b74: @ 0x02127b74
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02127bac: @ 0x02127bac
-	.word ov05_func_02127b48
+	.word scenesetselectw_procInit1
 
 	thumb_func_start WFCUtil_ShowConnectionMethod
 WFCUtil_ShowConnectionMethod: @ 0x02127bb0
@@ -5733,7 +5733,7 @@ ov05_data_02127d1c: @ 0x02127d1c
 ov05_data_02127d20: @ 0x02127d20
 	.word ov05_data_02141f1a
 ov05_data_02127d24: @ 0x02127d24
-	.word ov05_func_02127b74
+	.word scenesetselectw_procInit
 
 	thumb_func_start ov05_func_02127d28
 ov05_func_02127d28: @ 0x02127d28
@@ -5842,7 +5842,7 @@ ov05_data_02127e00: @ 0x02127e00
 ov05_data_02127e04: @ 0x02127e04
 	.word ov05_func_02124410
 ov05_data_02127e08: @ 0x02127e08
-	.word ov05_func_021281d4
+	.word DWCi_SceneSetTestCompletet
 
 	thumb_func_start scenesettest_endScene1
 scenesettest_endScene1: @ 0x02127e0c
@@ -6158,10 +6158,10 @@ ov05_data_0212806c: @ 0x0212806c
 ov05_data_02128070: @ 0x02128070
 	.word DWCi_SceneEnd
 ov05_data_02128074: @ 0x02128074
-	.word ov05_func_021280ec
+	.word scenesettestcom_endScene
 
-	thumb_func_start ov05_func_02128078
-ov05_func_02128078: @ 0x02128078
+	thumb_func_start scenesettestcom_endScene1
+scenesettestcom_endScene1: @ 0x02128078
 	push {lr}
 	sub sp, #4
 	movs r0, #1
@@ -6211,8 +6211,8 @@ ov05_data_021280e4: @ 0x021280e4
 ov05_data_021280e8: @ 0x021280e8
 	.word ov05_func_0211fa80
 
-	thumb_func_start ov05_func_021280ec
-ov05_func_021280ec: @ 0x021280ec
+	thumb_func_start scenesettestcom_endScene
+scenesettestcom_endScene: @ 0x021280ec
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -6238,24 +6238,24 @@ ov05_func_021280ec: @ 0x021280ec
 	add sp, #4
 	pop {pc}
 ov05_data_02128124: @ 0x02128124
-	.word ov05_func_02128078
+	.word scenesettestcom_endScene1
 
-	thumb_func_start ov05_func_02128128
-ov05_func_02128128: @ 0x02128128
+	thumb_func_start scenesettestcom_draw
+scenesettestcom_draw: @ 0x02128128
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0212812c
-ov05_func_0212812c: @ 0x0212812c
+	thumb_func_start scenesettestcom_procScene
+scenesettestcom_procScene: @ 0x0212812c
 	push {lr}
 	sub sp, #4
 	bl ov05_func_0212802c
-	bl ov05_func_02128128
+	bl scenesettestcom_draw
 	add sp, #4
 	pop {pc}
 
-	thumb_func_start ov05_func_0212813c
-ov05_func_0212813c: @ 0x0212813c
+	thumb_func_start scenesettestcom_procInit1
+scenesettestcom_procInit1: @ 0x0212813c
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -6268,10 +6268,10 @@ ov05_func_0212813c: @ 0x0212813c
 	add sp, #4
 	pop {pc}
 ov05_data_02128154: @ 0x02128154
-	.word ov05_func_0212812c
+	.word scenesettestcom_procScene
 
-	thumb_func_start ov05_func_02128158
-ov05_func_02128158: @ 0x02128158
+	thumb_func_start scenesettestcom_procInit
+scenesettestcom_procInit: @ 0x02128158
 	push {lr}
 	sub sp, #4
 	movs r0, #2
@@ -6288,10 +6288,10 @@ ov05_func_02128158: @ 0x02128158
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_0212817c: @ 0x0212817c
-	.word ov05_func_0212813c
+	.word scenesettestcom_procInit1
 
-	thumb_func_start ov05_func_02128180
-ov05_func_02128180: @ 0x02128180
+	thumb_func_start scenesettestcom_initGraphics
+scenesettestcom_initGraphics: @ 0x02128180
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_021281bc @ =0x021459dc
@@ -6334,14 +6334,14 @@ ov05_data_021281cc: @ 0x021281cc
 ov05_data_021281d0: @ 0x021281d0
 	.word 0x0400000c
 
-	thumb_func_start ov05_func_021281d4
-ov05_func_021281d4: @ 0x021281d4
+	thumb_func_start DWCi_SceneSetTestCompletet
+DWCi_SceneSetTestCompletet: @ 0x021281d4
 	push {lr}
 	sub sp, #4
 	movs r1, #0
 	ldr r0, ov05_data_021281f4 @ =0x0214a3ec
 	strb r1, [r0]
-	bl ov05_func_02128180
+	bl scenesettestcom_initGraphics
 	movs r0, #0x2d
 	bl DWCi_CMNlMsgDraw
 	ldr r0, ov05_data_021281f8 @ =0x02128159
@@ -6352,7 +6352,7 @@ ov05_func_021281d4: @ 0x021281d4
 ov05_data_021281f4: @ 0x021281f4
 	.word 0x0214a3ec
 ov05_data_021281f8: @ 0x021281f8
-	.word ov05_func_02128158
+	.word scenesettestcom_procInit
 
 	thumb_func_start ov05_func_021281fc
 ov05_func_021281fc: @ 0x021281fc
@@ -6376,8 +6376,8 @@ ov05_func_021281fc: @ 0x021281fc
 ov05_data_02128224: @ 0x02128224
 	.word DWCi_SceneSetTest
 
-	thumb_func_start ov05_func_02128228
-ov05_func_02128228: @ 0x02128228
+	thumb_func_start scenesettestcon_endScene
+scenesettestcon_endScene: @ 0x02128228
 	push {lr}
 	sub sp, #4
 	bl DWCi_WINlIsInit
@@ -6397,22 +6397,22 @@ ov05_func_02128228: @ 0x02128228
 ov05_data_0212824c: @ 0x0212824c
 	.word ov05_func_021281fc
 
-	thumb_func_start ov05_func_02128250
-ov05_func_02128250: @ 0x02128250
+	thumb_func_start scenesettestcon_draw
+scenesettestcon_draw: @ 0x02128250
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02128254
-ov05_func_02128254: @ 0x02128254
+	thumb_func_start scenesettestcon_input
+scenesettestcon_input: @ 0x02128254
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02128258
-ov05_func_02128258: @ 0x02128258
+	thumb_func_start scenesettestcon_procScene
+scenesettestcon_procScene: @ 0x02128258
 	push {lr}
 	sub sp, #4
-	bl ov05_func_02128254
-	bl ov05_func_02128250
+	bl scenesettestcon_input
+	bl scenesettestcon_draw
 	bl DWCi_WINlGet
 	cmp r0, #0
 	bne .Lov05_02128282
@@ -6428,10 +6428,10 @@ ov05_func_02128258: @ 0x02128258
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02128288: @ 0x02128288
-	.word ov05_func_02128228
+	.word scenesettestcon_endScene
 
-	thumb_func_start ov05_func_0212828c
-ov05_func_0212828c: @ 0x0212828c
+	thumb_func_start scenesettestcon_procInit1
+scenesettestcon_procInit1: @ 0x0212828c
 	push {lr}
 	sub sp, #0x14
 	ldr r3, ov05_data_021282d8 @ =0x02141f60
@@ -6469,10 +6469,10 @@ ov05_func_0212828c: @ 0x0212828c
 ov05_data_021282d8: @ 0x021282d8
 	.word ov05_data_02141f60
 ov05_data_021282dc: @ 0x021282dc
-	.word ov05_func_02128258
+	.word scenesettestcon_procScene
 
-	thumb_func_start ov05_func_021282e0
-ov05_func_021282e0: @ 0x021282e0
+	thumb_func_start scenesettestcon_procInit
+scenesettestcon_procInit: @ 0x021282e0
 	push {lr}
 	sub sp, #4
 	movs r0, #2
@@ -6497,10 +6497,10 @@ ov05_func_021282e0: @ 0x021282e0
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02128318: @ 0x02128318
-	.word ov05_func_0212828c
+	.word scenesettestcon_procInit1
 
-	thumb_func_start ov05_func_0212831c
-ov05_func_0212831c: @ 0x0212831c
+	thumb_func_start scenesettestcon_initGraphics
+scenesettestcon_initGraphics: @ 0x0212831c
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_02128358 @ =0x021459f0
@@ -6543,15 +6543,15 @@ ov05_data_02128368: @ 0x02128368
 ov05_data_0212836c: @ 0x0212836c
 	.word 0x0400000c
 
-	thumb_func_start ov05_func_02128370
-ov05_func_02128370: @ 0x02128370
+	thumb_func_start DWCi_SceneSetTestConfirm
+DWCi_SceneSetTestConfirm: @ 0x02128370
 	push {lr}
 	sub sp, #4
 	bl DWCi_SEARCHlEnd
 	movs r0, #0
 	add r1, sp, #0
 	bl DWCi_GetParam2_
-	bl ov05_func_0212831c
+	bl scenesettestcon_initGraphics
 	movs r0, #0x31
 	movs r2, #0
 	mvns r1, r2
@@ -6571,7 +6571,7 @@ ov05_func_02128370: @ 0x02128370
 	add sp, #4
 	pop {pc}
 ov05_data_021283ac: @ 0x021283ac
-	.word ov05_func_021282e0
+	.word scenesettestcon_procInit
 
 	thumb_func_start ov05_func_021283b0
 ov05_func_021283b0: @ 0x021283b0
@@ -6627,7 +6627,7 @@ ov05_func_021283d4: @ 0x021283d4
 	add sp, #4
 	pop {pc}
 ov05_data_02128420: @ 0x02128420
-	.word ov05_func_02128370
+	.word DWCi_SceneSetTestConfirm
 
 	thumb_func_start ov05_func_02128424
 ov05_func_02128424: @ 0x02128424
@@ -7113,8 +7113,8 @@ ov05_data_021287dc: @ 0x021287dc
 ov05_data_021287e0: @ 0x021287e0
 	.word ov05_func_021286ec
 
-	thumb_func_start ov05_func_021287e4
-ov05_func_021287e4: @ 0x021287e4
+	thumb_func_start procBoth1
+procBoth1: @ 0x021287e4
 	push {lr}
 	sub sp, #4
 	bl DWCi_WINlIsInit
@@ -7146,14 +7146,14 @@ ov05_func_021287e4: @ 0x021287e4
 ov05_data_02128824: @ 0x02128824
 	.word 0x0214a3f8
 ov05_data_02128828: @ 0x02128828
-	.word ov05_func_02128a5c
+	.word scenesetusbread_endScene
 ov05_data_0212882c: @ 0x0212882c
-	.word ov05_func_021288b4
+	.word cbUsb
 ov05_data_02128830: @ 0x02128830
-	.word ov05_func_02128ae0
+	.word scenesetusbread_procScene
 
-	thumb_func_start ov05_func_02128834
-ov05_func_02128834: @ 0x02128834
+	thumb_func_start procBoth
+procBoth: @ 0x02128834
 	push {lr}
 	sub sp, #4
 	bl DWCi_WINlGet
@@ -7183,10 +7183,10 @@ ov05_func_02128834: @ 0x02128834
 ov05_data_0212886c: @ 0x0212886c
 	.word 0x0214a3f8
 ov05_data_02128870: @ 0x02128870
-	.word ov05_func_021287e4
+	.word procBoth1
 
-	thumb_func_start ov05_func_02128874
-ov05_func_02128874: @ 0x02128874
+	thumb_func_start procNotFound1
+procNotFound1: @ 0x02128874
 	push {lr}
 	sub sp, #4
 	bl DWCi_WINlIsInit
@@ -7199,10 +7199,10 @@ ov05_func_02128874: @ 0x02128874
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_0212888c: @ 0x0212888c
-	.word ov05_func_02128a5c
+	.word scenesetusbread_endScene
 
-	thumb_func_start ov05_func_02128890
-ov05_func_02128890: @ 0x02128890
+	thumb_func_start procNotFound
+procNotFound: @ 0x02128890
 	push {lr}
 	sub sp, #4
 	bl DWCi_WINlGet
@@ -7217,10 +7217,10 @@ ov05_func_02128890: @ 0x02128890
 	add sp, #4
 	pop {pc}
 ov05_data_021288b0: @ 0x021288b0
-	.word ov05_func_02128874
+	.word procNotFound1
 
-	thumb_func_start ov05_func_021288b4
-ov05_func_021288b4: @ 0x021288b4
+	thumb_func_start cbUsb
+cbUsb: @ 0x021288b4
 	push {lr}
 	sub sp, #4
 	ldr r1, ov05_data_02128954 @ =0x0214a3f8
@@ -7294,14 +7294,14 @@ ov05_func_021288b4: @ 0x021288b4
 ov05_data_02128954: @ 0x02128954
 	.word 0x0214a3f8
 ov05_data_02128958: @ 0x02128958
-	.word ov05_func_02128890
+	.word procNotFound
 ov05_data_0212895c: @ 0x0212895c
-	.word ov05_func_02128a5c
+	.word scenesetusbread_endScene
 ov05_data_02128960: @ 0x02128960
-	.word ov05_func_02128834
+	.word procBoth
 
-	thumb_func_start ov05_func_02128964
-ov05_func_02128964: @ 0x02128964
+	thumb_func_start scenesetusbread_endScene2
+scenesetusbread_endScene2: @ 0x02128964
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -7379,8 +7379,8 @@ ov05_data_02128a08: @ 0x02128a08
 ov05_data_02128a0c: @ 0x02128a0c
 	.word ov05_func_02128508
 
-	thumb_func_start ov05_func_02128a10
-ov05_func_02128a10: @ 0x02128a10
+	thumb_func_start scenesetusbread_endScene1
+scenesetusbread_endScene1: @ 0x02128a10
 	push {lr}
 	sub sp, #4
 	movs r0, #1
@@ -7415,10 +7415,10 @@ ov05_func_02128a10: @ 0x02128a10
 ov05_data_02128a54: @ 0x02128a54
 	.word 0x0214a3f8
 ov05_data_02128a58: @ 0x02128a58
-	.word ov05_func_02128964
+	.word scenesetusbread_endScene2
 
-	thumb_func_start ov05_func_02128a5c
-ov05_func_02128a5c: @ 0x02128a5c
+	thumb_func_start scenesetusbread_endScene
+scenesetusbread_endScene: @ 0x02128a5c
 	push {lr}
 	sub sp, #4
 	bl DWCi_BTNlDisable
@@ -7429,10 +7429,10 @@ ov05_func_02128a5c: @ 0x02128a5c
 	add sp, #4
 	pop {pc}
 ov05_data_02128a74: @ 0x02128a74
-	.word ov05_func_02128a10
+	.word scenesetusbread_endScene1
 
-	thumb_func_start ov05_func_02128a78
-ov05_func_02128a78: @ 0x02128a78
+	thumb_func_start scenesetusbread_button
+scenesetusbread_button: @ 0x02128a78
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_02128aa8 @ =0x0214a3f8
@@ -7457,15 +7457,15 @@ ov05_func_02128a78: @ 0x02128a78
 ov05_data_02128aa8: @ 0x02128aa8
 	.word 0x0214a3f8
 ov05_data_02128aac: @ 0x02128aac
-	.word ov05_func_02128a5c
+	.word scenesetusbread_endScene
 
-	thumb_func_start ov05_func_02128ab0
-ov05_func_02128ab0: @ 0x02128ab0
+	thumb_func_start scenesetusbread_draw
+scenesetusbread_draw: @ 0x02128ab0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02128ab4
-ov05_func_02128ab4: @ 0x02128ab4
+	thumb_func_start scenesetusbread_input
+scenesetusbread_input: @ 0x02128ab4
 	push {lr}
 	sub sp, #4
 	movs r0, #2
@@ -7487,18 +7487,18 @@ ov05_func_02128ab4: @ 0x02128ab4
 	pop {pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02128ae0
-ov05_func_02128ae0: @ 0x02128ae0
+	thumb_func_start scenesetusbread_procScene
+scenesetusbread_procScene: @ 0x02128ae0
 	push {lr}
 	sub sp, #4
-	bl ov05_func_02128ab4
-	bl ov05_func_02128ab0
-	bl ov05_func_02128a78
+	bl scenesetusbread_input
+	bl scenesetusbread_draw
+	bl scenesetusbread_button
 	add sp, #4
 	pop {pc}
 
-	thumb_func_start ov05_func_02128af4
-ov05_func_02128af4: @ 0x02128af4
+	thumb_func_start scenesetusbread_procInit2
+scenesetusbread_procInit2: @ 0x02128af4
 	push {lr}
 	sub sp, #4
 	bl DWCi_BTNlGet
@@ -7514,10 +7514,10 @@ ov05_func_02128af4: @ 0x02128af4
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02128b14: @ 0x02128b14
-	.word ov05_func_02128ae0
+	.word scenesetusbread_procScene
 
-	thumb_func_start ov05_func_02128b18
-ov05_func_02128b18: @ 0x02128b18
+	thumb_func_start scenesetusbread_procInit1
+scenesetusbread_procInit1: @ 0x02128b18
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -7533,10 +7533,10 @@ ov05_func_02128b18: @ 0x02128b18
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02128b38: @ 0x02128b38
-	.word ov05_func_02128af4
+	.word scenesetusbread_procInit2
 
-	thumb_func_start ov05_func_02128b3c
-ov05_func_02128b3c: @ 0x02128b3c
+	thumb_func_start scenesetusbread_procInit
+scenesetusbread_procInit: @ 0x02128b3c
 	push {lr}
 	sub sp, #4
 	movs r0, #2
@@ -7553,7 +7553,7 @@ ov05_func_02128b3c: @ 0x02128b3c
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02128b60: @ 0x02128b60
-	.word ov05_func_02128b18
+	.word scenesetusbread_procInit1
 
 	thumb_func_start WFCUtil_ShowUsbConnector
 WFCUtil_ShowUsbConnector: @ 0x02128b64
@@ -7661,9 +7661,9 @@ ov05_func_02128be4: @ 0x02128be4
 ov05_data_02128c44: @ 0x02128c44
 	.word 0x0214a3f8
 ov05_data_02128c48: @ 0x02128c48
-	.word ov05_func_021288b4
+	.word cbUsb
 ov05_data_02128c4c: @ 0x02128c4c
-	.word ov05_func_02128b3c
+	.word scenesetusbread_procInit
 
 	thumb_func_start ov05_func_02128c50
 ov05_func_02128c50: @ 0x02128c50

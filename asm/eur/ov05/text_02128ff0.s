@@ -2187,8 +2187,8 @@ DWCi_STEPlIsEnd: @ 0x02129fe8
 ov05_data_0212a004: @ 0x0212a004
 	.word 0x0214a41c
 
-	thumb_func_start taskEnd4
-taskEnd4: @ 0x0212a008
+	thumb_func_start step_taskEnd4
+step_taskEnd4: @ 0x0212a008
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	str r0, [sp]
@@ -2254,8 +2254,8 @@ ov05_data_0212a084: @ 0x0212a084
 ov05_data_0212a088: @ 0x0212a088
 	.word 0x00000100
 
-	thumb_func_start taskEnd3
-taskEnd3: @ 0x0212a08c
+	thumb_func_start step_taskEnd3
+step_taskEnd3: @ 0x0212a08c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	str r0, [sp]
@@ -2326,10 +2326,10 @@ ov05_data_0212a110: @ 0x0212a110
 ov05_data_0212a114: @ 0x0212a114
 	.word ov05_data_02141fec
 ov05_data_0212a118: @ 0x0212a118
-	.word taskEnd4
+	.word step_taskEnd4
 
-	thumb_func_start taskEnd2
-taskEnd2: @ 0x0212a11c
+	thumb_func_start step_taskEnd2
+step_taskEnd2: @ 0x0212a11c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	str r0, [sp]
@@ -2400,10 +2400,10 @@ ov05_data_0212a1a0: @ 0x0212a1a0
 ov05_data_0212a1a4: @ 0x0212a1a4
 	.word ov05_data_02141ff0
 ov05_data_0212a1a8: @ 0x0212a1a8
-	.word taskEnd3
+	.word step_taskEnd3
 
-	thumb_func_start taskEnd1
-taskEnd1: @ 0x0212a1ac
+	thumb_func_start step_taskEnd1
+step_taskEnd1: @ 0x0212a1ac
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	str r0, [sp]
@@ -2474,10 +2474,10 @@ ov05_data_0212a230: @ 0x0212a230
 ov05_data_0212a234: @ 0x0212a234
 	.word ov05_data_02141ff4
 ov05_data_0212a238: @ 0x0212a238
-	.word taskEnd2
+	.word step_taskEnd2
 
-	thumb_func_start taskEnd0
-taskEnd0: @ 0x0212a23c
+	thumb_func_start step_taskEnd0
+step_taskEnd0: @ 0x0212a23c
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -2528,7 +2528,7 @@ ov05_data_0212a29c: @ 0x0212a29c
 ov05_data_0212a2a0: @ 0x0212a2a0
 	.word ov05_data_02141ff8
 ov05_data_0212a2a4: @ 0x0212a2a4
-	.word taskEnd1
+	.word step_taskEnd1
 
 	thumb_func_start DWCi_STEPlGet
 DWCi_STEPlGet: @ 0x0212a2a8
@@ -2644,7 +2644,7 @@ DWCi_STEPlEnd: @ 0x0212a35c
 ov05_data_0212a380: @ 0x0212a380
 	.word 0x0214a41c
 ov05_data_0212a384: @ 0x0212a384
-	.word taskEnd0
+	.word step_taskEnd0
 
 	thumb_func_start taskBegin5
 taskBegin5: @ 0x0212a388

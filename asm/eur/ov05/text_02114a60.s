@@ -6209,8 +6209,8 @@ PutHex: @ 0x02117f98
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Free
-Free: @ 0x02117fd4
+	thumb_func_start atermset_Free
+atermset_Free: @ 0x02117fd4
 	push {lr}
 	sub sp, #4
 	ldr r1, ov05_data_02117fe4 @ =0x02148d7c
@@ -6288,8 +6288,8 @@ MD5Encode: @ 0x02118038
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start MD5_memset
-MD5_memset: @ 0x02118064
+	thumb_func_start atermset_MD5_memset
+atermset_MD5_memset: @ 0x02118064
 	movs r3, #0
 	cmp r2, #0
 	bls .Lov05_02118078
@@ -6305,8 +6305,8 @@ MD5_memset: @ 0x02118064
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start MD5_memcpy
-MD5_memcpy: @ 0x0211807c
+	thumb_func_start atermset_MD5_memcpy
+atermset_MD5_memcpy: @ 0x0211807c
 	push {r4}
 	sub sp, #4
 	movs r4, #0
@@ -6324,8 +6324,8 @@ MD5_memcpy: @ 0x0211807c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Decode
-Decode: @ 0x02118098
+	thumb_func_start atermset_Decode
+atermset_Decode: @ 0x02118098
 	push {r4, r5, r6, r7}
 	movs r6, #0
 	cmp r2, #0
@@ -6353,8 +6353,8 @@ Decode: @ 0x02118098
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Encode
-Encode: @ 0x021180c8
+	thumb_func_start atermset_Encode
+atermset_Encode: @ 0x021180c8
 	push {r4, r5}
 	movs r3, #0
 	cmp r2, #0
@@ -6382,8 +6382,8 @@ Encode: @ 0x021180c8
 	pop {r4, r5}
 	bx lr
 
-	thumb_func_start MD5Transform
-MD5Transform: @ 0x021180f8
+	thumb_func_start atermset_MD5Transform
+atermset_MD5Transform: @ 0x021180f8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x84
 	adds r5, r0, #0
@@ -6394,7 +6394,7 @@ MD5Transform: @ 0x021180f8
 	ldr r7, [r5, #0xc]
 	add r0, sp, #0x40
 	movs r2, #0x40
-	bl Decode
+	bl atermset_Decode
 	ldr r0, [sp, #0x40]
 	str r0, [sp, #4]
 	adds r1, r4, #0
@@ -7390,7 +7390,7 @@ ov05_data_02118598: @ 0x02118598
 	add r0, sp, #0x40
 	movs r1, #0
 	movs r2, #0x40
-	bl MD5_memset
+	bl atermset_MD5_memset
 	add sp, #0x84
 	pop {r4, r5, r6, r7}
 	pop {r3}
@@ -7463,7 +7463,7 @@ MY_MD5Final: @ 0x02118954
 	add r0, sp, #0
 	adds r1, #0x10
 	movs r2, #8
-	bl Encode
+	bl atermset_Encode
 	ldr r0, [r4, #0x10]
 	lsrs r1, r0, #3
 	movs r0, #0x3f
@@ -7487,11 +7487,11 @@ MY_MD5Final: @ 0x02118954
 	adds r0, r5, #0
 	adds r1, r4, #0
 	movs r2, #0x10
-	bl Encode
+	bl atermset_Encode
 	adds r0, r4, #0
 	movs r1, #0
 	movs r2, #0x58
-	bl MD5_memset
+	bl atermset_MD5_memset
 	add sp, #0xc
 	pop {r4, r5}
 	pop {r3}
@@ -7534,11 +7534,11 @@ MY_MD5Update: @ 0x021189b0
 	adds r0, r1, r0
 	adds r1, r7, #0
 	adds r2, r4, #0
-	bl MD5_memcpy
+	bl atermset_MD5_memcpy
 	adds r0, r5, #0
 	adds r1, r5, #0
 	adds r1, #0x18
-	bl MD5Transform
+	bl atermset_MD5Transform
 	adds r0, r4, #0
 	adds r0, #0x3f
 	cmp r0, r6
@@ -7546,7 +7546,7 @@ MY_MD5Update: @ 0x021189b0
 .Lov05_02118a04:
 	adds r0, r5, #0
 	adds r1, r7, r4
-	bl MD5Transform
+	bl atermset_MD5Transform
 	adds r4, #0x40
 	adds r0, r4, #0
 	adds r0, #0x3f
@@ -7562,7 +7562,7 @@ MY_MD5Update: @ 0x021189b0
 	adds r0, r5, r0
 	adds r1, r7, r4
 	subs r2, r6, r4
-	bl MD5_memcpy
+	bl atermset_MD5_memcpy
 	add sp, #4
 	pop {r4, r5, r6, r7}
 	pop {r3}

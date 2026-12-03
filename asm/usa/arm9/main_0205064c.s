@@ -8576,7 +8576,7 @@ func_020545b8: @ 0x020545b8
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq .L02054840
-	bl func_02078e4c
+	bl PM_ForceToPowerOff
 	pop {r3, r4, r5, pc}
 .L02054840:
 	bl func_0203e98c

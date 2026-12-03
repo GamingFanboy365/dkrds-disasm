@@ -6065,7 +6065,7 @@ ov02_func_020e9104: @ 0x020e9104
 .Lov02_020e91a4:
 	cmp r0, #2
 	bne .Lov02_020e91ac
-	bl func_02078e4c
+	bl PM_ForceToPowerOff
 .Lov02_020e91ac:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
