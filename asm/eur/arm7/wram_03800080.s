@@ -4712,15 +4712,15 @@ SPIi_CheckEntry: @ 0x038029f4
 	ldr r0, arm7_data_03802a08 @ =0x03807e9c
 	add r1, sp, #0
 	movs r2, #0
-	bl OS_JamMessage_veneer
+	bl OS_ReadMessage_veneer
 	add sp, #4
 	pop {r3}
 	bx r3
 arm7_data_03802a08: @ 0x03802a08
 	.word 0x03807e9c
 
-	thumb_func_start OS_JamMessage_veneer
-OS_JamMessage_veneer: @ 0x03802a0c
+	thumb_func_start OS_ReadMessage_veneer
+OS_ReadMessage_veneer: @ 0x03802a0c
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_ReadMessage

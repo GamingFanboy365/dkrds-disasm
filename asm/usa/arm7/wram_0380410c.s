@@ -473,7 +473,7 @@ CTRDGi_UnlockByProcessor: @ 0x0380467c
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .Larm7_0380468a
-	bl OS_UnLockCartridge
+	bl OS_UnLockCartridge_veneer
 .Larm7_0380468a:
 	ldr r0, [r4, #4]
 	bl OS_RestoreInterrupts_veneer
@@ -482,11 +482,11 @@ CTRDGi_UnlockByProcessor: @ 0x0380467c
 	bx r3
 	.byte 0xc0, 0x46
 
-	thumb_func_start OS_UnLockCartridge
-OS_UnLockCartridge: @ 0x03804698
+	thumb_func_start OS_UnLockCartridge_veneer
+OS_UnLockCartridge_veneer: @ 0x03804698
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fbe10
+	.word 0xe51ff004, OS_UnLockCartridge
 
 	thumb_func_start OS_TryLockCartridge
 OS_TryLockCartridge: @ 0x038046a4
@@ -728,7 +728,7 @@ arm7_func_03804848: @ 0x03804848
 	ldr r1, arm7_data_03804868 @ =0x03809168
 	ldr r2, arm7_data_0380486c @ =0x05000001
 	bl SVC_CpuSet
-	bl OS_GetLockID
+	bl OS_GetLockID_veneer
 	ldr r1, arm7_data_03804868 @ =0x03809168
 	strh r0, [r1, #2]
 	add sp, #4
@@ -739,11 +739,11 @@ arm7_data_03804868: @ 0x03804868
 arm7_data_0380486c: @ 0x0380486c
 	.word 0x05000001
 
-	thumb_func_start OS_GetLockID
-OS_GetLockID: @ 0x03804870
+	thumb_func_start OS_GetLockID_veneer
+OS_GetLockID_veneer: @ 0x03804870
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, arm7_func_037fbe1c
+	.word 0xe51ff004, OS_GetLockID
 
 	thumb_func_start arm7_func_0380487c
 arm7_func_0380487c: @ 0x0380487c
@@ -901,7 +901,7 @@ CTRDGi_IsNinLogoOfAgb: @ 0x03804994
 	ldr r0, arm7_data_03804a00 @ =0x08000000
 	adds r5, r0, #4
 	movs r4, #1
-	bl OS_GetLockID
+	bl OS_GetLockID_veneer
 	lsls r0, r0, #0x10
 	lsrs r7, r0, #0x10
 	adds r0, r7, #0
@@ -942,7 +942,7 @@ CTRDGi_IsNinLogoOfAgb: @ 0x03804994
 	blt .Larm7_038049b2
 .Larm7_038049e8:
 	adds r0, r7, #0
-	bl OS_UnLockCartridge
+	bl OS_UnLockCartridge_veneer
 	adds r0, r7, #0
 	bl arm7_func_03804a14
 	adds r0, r4, #0
@@ -1306,7 +1306,7 @@ arm7_func_03804c8c: @ 0x03804c8c
 	movs r1, #1
 	str r1, [r0]
 	bl arm7_func_03804848
-	bl OS_GetLockID
+	bl OS_GetLockID_veneer
 	movs r1, #2
 	mvns r1, r1
 	cmp r0, r1
@@ -1894,7 +1894,7 @@ WMSP_GetBuffer4Callback2Wm9: @ 0x0380576c
 	b .Larm7_03805790
 .Larm7_03805788:
 	mov r0, r5
-	bl arm7_func_037fc0ac
+	bl SVC_WaitByLoop_veneer
 .Larm7_03805790:
 	ldrh r0, [r4]
 	ands r1, r0, #1
@@ -1925,7 +1925,7 @@ WMSP_ReturnResult2Wm9: @ 0x038057c8
 	b .Larm7_038057ec
 .Larm7_038057e4:
 	mov r0, r6
-	bl arm7_func_037fc0ac
+	bl SVC_WaitByLoop_veneer
 .Larm7_038057ec:
 	mov r0, r5
 	mov r1, r7

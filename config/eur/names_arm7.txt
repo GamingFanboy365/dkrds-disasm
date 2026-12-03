@@ -775,7 +775,7 @@
 0x03802290 OS_Sleep_veneer
 0x038023ac OS_SleepThread_veneer
 0x038023b8 OS_WakeupThread_veneer
-0x03802a0c OS_JamMessage_veneer
+0x03802a0c OS_ReadMessage_veneer
 0x03802ce0 NVRAM_Init_veneer
 0x03802ee0 OS_SetPeriodicVAlarm_veneer
 0x03802eec OS_CancelVAlarms_veneer
@@ -921,9 +921,7 @@
 0x038043a8 MIC_ExecSampling8
 0x03804650 CTRDGi_SendtoPxi
 0x0380467c CTRDGi_UnlockByProcessor
-0x03804698 OS_UnLockCartridge
 0x038046a4 OS_TryLockCartridge
-0x03804870 OS_GetLockID
 0x03804994 CTRDGi_IsNinLogoOfAgb
 0x03804bec CTRDGi_InitModuleInfo
 # propagated from usa arm7 by fingerprint
@@ -956,3 +954,11 @@
 0x038028dc SVC_GetCRC16
 0x03802900 SVC_GetPitchTable
 0x03802904 SVC_GetVolumeTable
+
+# veneers (long-branch and Thumb-to-ARM stubs): the name goes to the target
+0x037fc0ac SVC_WaitByLoop_veneer
+0x037fe608 SVC_Halt_veneer
+0x037fbe10 OS_UnLockCartridge
+0x03804698 OS_UnLockCartridge_veneer
+0x037fbe1c OS_GetLockID
+0x03804870 OS_GetLockID_veneer

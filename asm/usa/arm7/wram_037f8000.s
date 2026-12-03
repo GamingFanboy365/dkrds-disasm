@@ -5006,14 +5006,14 @@ arm7_data_037fbe08: @ 0x037fbe08
 arm7_data_037fbe0c: @ 0x037fbe0c
 	.word 0x027ffc3c
 
-	arm_func_start arm7_func_037fbe10
-arm7_func_037fbe10: @ 0x037fbe10
+	arm_func_start OS_UnLockCartridge
+OS_UnLockCartridge: @ 0x037fbe10
 	ldr r1, [pc]
 	bx r1
 	.word OS_TryLockByWord_IrqAndFiq
 
-	arm_func_start arm7_func_037fbe1c
-arm7_func_037fbe1c: @ 0x037fbe1c
+	arm_func_start OS_GetLockID
+OS_GetLockID: @ 0x037fbe1c
 	ldr r3, arm7_data_037fbeac @ =0x027fffb8
 	ldr r1, [r3]
 	mov r2, #0

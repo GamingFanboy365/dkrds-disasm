@@ -557,7 +557,7 @@ WL_InitDriver: @ 0x027e8b78
 	mov r0, #0
 	ldr r2, arm7_data_027e8d40 @ =0x00000694
 	bl MIi_CpuClearFast
-	bl arm7_func_037fbe1c
+	bl OS_GetLockID
 	ldr r2, arm7_data_027e8d3c @ =0x0380fff4
 	ldr r1, [r2]
 	str r0, [r1, #0x314]

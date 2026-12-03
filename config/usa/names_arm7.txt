@@ -882,9 +882,7 @@
 0x03803a74 PMi_DoSleep  # pm_sleep.c
 0x03804650 CTRDGi_SendtoPxi  # ctrdg.c
 0x0380467c CTRDGi_UnlockByProcessor  # ctrdg.c
-0x03804698 OS_UnLockCartridge  # os_spinLock.c
 0x038046a4 OS_TryLockCartridge  # os_spinLock.c
-0x03804870 OS_GetLockID  # os_spinLock.c
 0x03804994 CTRDGi_IsNinLogoOfAgb  # ctrdg.c
 0x03804bec CTRDGi_InitModuleInfo  # ctrdg.c
 # aligned with reference objects of another build (tools/orderalign.py)
@@ -968,3 +966,11 @@
 0x03802900 SVC_GetPitchTable
 0x03802904 SVC_GetVolumeTable
 0x03801240 SND_SeqInit  # first in snd_seq.c, so last in its reversed block
+
+# veneers (long-branch and Thumb-to-ARM stubs): the name goes to the target
+0x037fc0ac SVC_WaitByLoop_veneer
+0x037fe608 SVC_Halt_veneer
+0x037fbe10 OS_UnLockCartridge
+0x03804698 OS_UnLockCartridge_veneer
+0x037fbe1c OS_GetLockID
+0x03804870 OS_GetLockID_veneer

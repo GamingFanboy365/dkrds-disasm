@@ -665,8 +665,8 @@ OS_SetIrqMask 0x037fbcc4 arm
 OSi_EnterTimerCallback 0x037fbcf8 arm
 arm7_func_037fbd44 0x037fbd44 arm
 OS_InitIrqTable 0x037fbdec arm
-arm7_func_037fbe10 0x037fbe10 arm
-arm7_func_037fbe1c 0x037fbe1c arm
+OS_UnLockCartridge 0x037fbe10 arm
+OS_GetLockID 0x037fbe1c arm
 arm7_func_037fbeb4 0x037fbeb4 arm
 arm7_func_037fbee4 0x037fbee4 arm
 arm7_func_037fbeec 0x037fbeec arm
@@ -677,7 +677,7 @@ OS_TryLockByWord 0x037fbf34 arm
 OSi_DoTryLockByWord 0x037fbf54 arm
 OSi_DoUnlockByWord 0x037fbfd8 arm
 arm7_func_037fc064 0x037fc064 arm
-arm7_func_037fc0ac 0x037fc0ac arm
+SVC_WaitByLoop_veneer 0x037fc0ac arm
 OS_InitLock 0x037fc0b8 arm
 arm7_func_037fc140 0x037fc140 arm
 arm7_func_037fc148 0x037fc148 arm
@@ -786,7 +786,7 @@ OS_InitReset 0x037fe594 arm
 PXI_SetFifoRecvCallback_veneer 0x037fe5d4 arm
 arm7_func_037fe5e0 0x037fe5e0 arm
 arm7_func_037fe5fc 0x037fe5fc arm
-arm7_func_037fe608 0x037fe608 arm
+SVC_Halt_veneer 0x037fe608 arm
 MI_StopDma 0x037fe614 thumb
 OS_DisableInterrupts_veneer 0x037fe670 thumb
 OS_RestoreInterrupts_veneer 0x037fe67c thumb
@@ -1010,7 +1010,7 @@ arm7_func_03802908 0x03802908 thumb
 arm7_func_03802940 0x03802940 thumb
 arm7_func_03802998 0x03802998 thumb
 SPIi_CheckEntry 0x038029f4 thumb
-OS_JamMessage_veneer 0x03802a0c thumb
+OS_ReadMessage_veneer 0x03802a0c thumb
 SPIi_SetEntry 0x03802a18 thumb
 SPIi_ReleaseException 0x03802ac0 thumb
 SPIi_GetException 0x03802ae8 thumb
@@ -1072,7 +1072,7 @@ arm7_func_038045e0 0x038045e0 thumb
 arm7_func_03804624 0x03804624 thumb
 CTRDGi_SendtoPxi 0x03804650 thumb
 CTRDGi_UnlockByProcessor 0x0380467c thumb
-OS_UnLockCartridge 0x03804698 thumb
+OS_UnLockCartridge_veneer 0x03804698 thumb
 OS_TryLockCartridge 0x038046a4 thumb
 arm7_func_038046e0 0x038046e0 thumb
 OS_LockCartridge_veneer 0x038046ec thumb
@@ -1081,7 +1081,7 @@ arm7_func_03804724 0x03804724 thumb
 arm7_func_03804754 0x03804754 thumb
 arm7_func_03804810 0x03804810 thumb
 arm7_func_03804848 0x03804848 thumb
-OS_GetLockID 0x03804870 thumb
+OS_GetLockID_veneer 0x03804870 thumb
 arm7_func_0380487c 0x0380487c thumb
 arm7_func_038048d4 0x038048d4 thumb
 arm7_func_038048f0 0x038048f0 thumb

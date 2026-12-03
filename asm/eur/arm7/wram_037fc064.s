@@ -12,7 +12,7 @@ arm7_func_037fc064: @ 0x037fc064
 	b .Larm7_037fc088
 .Larm7_037fc080:
 	mov r0, r4
-	bl arm7_func_037fc0ac
+	bl SVC_WaitByLoop_veneer
 .Larm7_037fc088:
 	mov r0, r8
 	mov r1, r7
@@ -24,8 +24,8 @@ arm7_func_037fc064: @ 0x037fc064
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
 
-	arm_func_start arm7_func_037fc0ac
-arm7_func_037fc0ac: @ 0x037fc0ac
+	arm_func_start SVC_WaitByLoop_veneer
+SVC_WaitByLoop_veneer: @ 0x037fc0ac
 	ldr ip, [pc]
 	bx ip
 	.word SVC_WaitByLoop
@@ -47,7 +47,7 @@ OS_InitLock: @ 0x037fc0b8
 	b .Larm7_037fc0f4
 .Larm7_037fc0ec:
 	mov r0, r5
-	bl arm7_func_037fc0ac
+	bl SVC_WaitByLoop_veneer
 .Larm7_037fc0f4:
 	ldrh r0, [r4, #4]
 	cmp r0, #0x7f
@@ -2844,7 +2844,7 @@ arm7_func_037fe480: @ 0x037fe480
 	sub sp, sp, #4
 	mov r1, #4
 	bl _s32_div_f
-	bl arm7_func_037fc0ac
+	bl SVC_WaitByLoop_veneer
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -2974,7 +2974,7 @@ arm7_func_037fe5e0: @ 0x037fe5e0
 	bl arm7_func_037fe5fc
 .Larm7_037fe5f0:
 	bl OS_DisableInterrupts
-	bl arm7_func_037fe608
+	bl SVC_Halt_veneer
 	b .Larm7_037fe5f0
 
 	arm_func_start arm7_func_037fe5fc
@@ -2983,8 +2983,8 @@ arm7_func_037fe5fc: @ 0x037fe5fc
 	bx ip
 	.word arm7_func_03804a34
 
-	arm_func_start arm7_func_037fe608
-arm7_func_037fe608: @ 0x037fe608
+	arm_func_start SVC_Halt_veneer
+SVC_Halt_veneer: @ 0x037fe608
 	ldr ip, [pc]
 	bx ip
 	.word SVC_Halt
