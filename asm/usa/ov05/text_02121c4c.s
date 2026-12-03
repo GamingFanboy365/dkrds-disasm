@@ -5797,7 +5797,7 @@ scenesettest_endScene2: @ 0x02124a14
 	push {r4, lr}
 	bl DWCi_SETTINGlGetMemMap
 	adds r4, r0, #0
-	bl ov05_func_021387b0
+	bl DWC_AC_Destroy
 	cmp r0, #0
 	beq .Lov05_02124a78
 	bl ov05_func_0213a748

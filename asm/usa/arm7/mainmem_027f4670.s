@@ -1341,7 +1341,7 @@ FLASH_MakeImage: @ 0x027f5914
 	ldr r0, arm7_data_027f5a00 @ =0x0380fff4
 	ldr r0, [r0]
 	ldr r0, [r0, #0x314]
-	bl SPI_Lock
+	bl SPI_Lock_veneer
 	bl FLASH_Wait
 	mov r0, #0
 	str r0, [sp]
@@ -1352,7 +1352,7 @@ FLASH_MakeImage: @ 0x027f5914
 	ldr r0, arm7_data_027f5a00 @ =0x0380fff4
 	ldr r0, [r0]
 	ldr r0, [r0, #0x314]
-	bl SPI_Unlock
+	bl SPI_Unlock_veneer
 	ldr r1, [sp]
 	cmp r1, #0xa4
 	blo .Larm7_027f5970
@@ -1381,7 +1381,7 @@ FLASH_MakeImage: @ 0x027f5914
 	str r0, [r1, #0x318]
 	ldr r0, [r2]
 	ldr r0, [r0, #0x314]
-	bl SPI_Lock
+	bl SPI_Lock_veneer
 	bl FLASH_Wait
 	mov r0, #0x2a
 	ldr r1, [sp]
@@ -1392,7 +1392,7 @@ FLASH_MakeImage: @ 0x027f5914
 	ldr r0, arm7_data_027f5a00 @ =0x0380fff4
 	ldr r0, [r0]
 	ldr r0, [r0, #0x314]
-	bl SPI_Unlock
+	bl SPI_Unlock_veneer
 	mov r0, #1
 .Larm7_027f59f4:
 	add sp, sp, #4
@@ -1403,17 +1403,17 @@ arm7_data_027f5a00: @ 0x027f5a00
 arm7_data_027f5a04: @ 0x027f5a04
 	.word 0x000001d6
 
-	arm_func_start SPI_Lock
-SPI_Lock: @ 0x027f5a08
+	arm_func_start SPI_Lock_veneer
+SPI_Lock_veneer: @ 0x027f5a08
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_03802bd0
+	.word SPI_Lock
 
-	arm_func_start SPI_Unlock
-SPI_Unlock: @ 0x027f5a14
+	arm_func_start SPI_Unlock_veneer
+SPI_Unlock_veneer: @ 0x027f5a14
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_03802b88
+	.word SPI_Unlock
 
 	arm_func_start FLASH_DirectRead
 FLASH_DirectRead: @ 0x027f5a20
@@ -1424,7 +1424,7 @@ FLASH_DirectRead: @ 0x027f5a20
 	ldr r0, arm7_data_027f5a6c @ =0x0380fff4
 	ldr r0, [r0]
 	ldr r0, [r0, #0x314]
-	bl SPI_Lock
+	bl SPI_Lock_veneer
 	bl FLASH_Wait
 	mov r0, r6
 	mov r1, r5
@@ -1433,7 +1433,7 @@ FLASH_DirectRead: @ 0x027f5a20
 	ldr r0, arm7_data_027f5a6c @ =0x0380fff4
 	ldr r0, [r0]
 	ldr r0, [r0, #0x314]
-	bl SPI_Unlock
+	bl SPI_Unlock_veneer
 	pop {r4, r5, r6, lr}
 	bx lr
 arm7_data_027f5a6c: @ 0x027f5a6c
@@ -1584,7 +1584,7 @@ NVRAM_ExecuteProcess: @ 0x027f5c20
 	bl OS_DisableInterrupts
 	mov r5, r0
 	mov r0, #1
-	bl arm7_func_027f5efc
+	bl SPIi_CheckException_veneer
 	cmp r0, #0
 	bne .Larm7_027f5c64
 	mov r0, r5
@@ -1593,11 +1593,11 @@ NVRAM_ExecuteProcess: @ 0x027f5c20
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #4
-	bl SPIi_ReturnResult
+	bl SPIi_ReturnResult_veneer
 	b .Larm7_027f5ef0
 .Larm7_027f5c64:
 	mov r0, #1
-	bl arm7_func_027f5f14
+	bl SPIi_GetException_veneer
 	mov r0, r5
 	bl OS_RestoreInterrupts
 	ldr r0, [r4, #4]
@@ -1637,9 +1637,9 @@ NVRAM_ExecuteProcess: @ 0x027f5c20
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #3
-	bl SPIi_ReturnResult
+	bl SPIi_ReturnResult_veneer
 	mov r0, #1
-	bl arm7_func_027f5f20
+	bl SPIi_ReleaseException_veneer
 	b .Larm7_027f5ef0
 .Larm7_027f5d08:
 	ldr r0, [r4, #8]
@@ -1655,9 +1655,9 @@ NVRAM_ExecuteProcess: @ 0x027f5c20
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #3
-	bl SPIi_ReturnResult
+	bl SPIi_ReturnResult_veneer
 	mov r0, #1
-	bl arm7_func_027f5f20
+	bl SPIi_ReleaseException_veneer
 	b .Larm7_027f5ef0
 .Larm7_027f5d48:
 	ldr r0, [r4, #8]
@@ -1673,9 +1673,9 @@ NVRAM_ExecuteProcess: @ 0x027f5c20
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #3
-	bl SPIi_ReturnResult
+	bl SPIi_ReturnResult_veneer
 	mov r0, #1
-	bl arm7_func_027f5f20
+	bl SPIi_ReleaseException_veneer
 	b .Larm7_027f5ef0
 .Larm7_027f5d88:
 	ldr r0, [r4, #8]
@@ -1693,9 +1693,9 @@ NVRAM_ExecuteProcess: @ 0x027f5c20
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #3
-	bl SPIi_ReturnResult
+	bl SPIi_ReturnResult_veneer
 	mov r0, #1
-	bl arm7_func_027f5f20
+	bl SPIi_ReleaseException_veneer
 	b .Larm7_027f5ef0
 .Larm7_027f5dd0:
 	ldr r0, [r4, #8]
@@ -1713,9 +1713,9 @@ NVRAM_ExecuteProcess: @ 0x027f5c20
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #3
-	bl SPIi_ReturnResult
+	bl SPIi_ReturnResult_veneer
 	mov r0, #1
-	bl arm7_func_027f5f20
+	bl SPIi_ReleaseException_veneer
 	b .Larm7_027f5ef0
 .Larm7_027f5e18:
 	ldr r0, [r4, #8]
@@ -1729,9 +1729,9 @@ NVRAM_ExecuteProcess: @ 0x027f5c20
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #3
-	bl SPIi_ReturnResult
+	bl SPIi_ReturnResult_veneer
 	mov r0, #1
-	bl arm7_func_027f5f20
+	bl SPIi_ReleaseException_veneer
 	b .Larm7_027f5ef0
 .Larm7_027f5e50:
 	ldr r0, [r4, #8]
@@ -1751,9 +1751,9 @@ NVRAM_ExecuteProcess: @ 0x027f5c20
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #3
-	bl SPIi_ReturnResult
+	bl SPIi_ReturnResult_veneer
 	mov r0, #1
-	bl arm7_func_027f5f20
+	bl SPIi_ReleaseException_veneer
 	b .Larm7_027f5ef0
 .Larm7_027f5e98:
 	bl NVRAM_ChipErase
@@ -1767,49 +1767,49 @@ NVRAM_ExecuteProcess: @ 0x027f5c20
 	b .Larm7_027f5ed4
 .Larm7_027f5eb4:
 	mov r0, #1
-	bl arm7_func_027f5f20
+	bl SPIi_ReleaseException_veneer
 	ldr r0, [r4, #4]
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #1
-	bl SPIi_ReturnResult
+	bl SPIi_ReturnResult_veneer
 	b .Larm7_027f5ef0
 .Larm7_027f5ed4:
 	ldr r0, [r4, #4]
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	mov r1, #0
-	bl SPIi_ReturnResult
+	bl SPIi_ReturnResult_veneer
 	mov r0, #1
-	bl arm7_func_027f5f20
+	bl SPIi_ReleaseException_veneer
 .Larm7_027f5ef0:
 	add sp, sp, #4
 	pop {r4, r5, lr}
 	bx lr
 
-	arm_func_start arm7_func_027f5efc
-arm7_func_027f5efc: @ 0x027f5efc
+	arm_func_start SPIi_CheckException_veneer
+SPIi_CheckException_veneer: @ 0x027f5efc
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_03802af8
+	.word SPIi_CheckException
 
-	arm_func_start SPIi_ReturnResult
-SPIi_ReturnResult: @ 0x027f5f08
+	arm_func_start SPIi_ReturnResult_veneer
+SPIi_ReturnResult_veneer: @ 0x027f5f08
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_03802b0c
+	.word SPIi_ReturnResult
 
-	arm_func_start arm7_func_027f5f14
-arm7_func_027f5f14: @ 0x027f5f14
+	arm_func_start SPIi_GetException_veneer
+SPIi_GetException_veneer: @ 0x027f5f14
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_03802ae8
+	.word SPIi_GetException
 
-	arm_func_start arm7_func_027f5f20
-arm7_func_027f5f20: @ 0x027f5f20
+	arm_func_start SPIi_ReleaseException_veneer
+SPIi_ReleaseException_veneer: @ 0x027f5f20
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_03802ac0
+	.word SPIi_ReleaseException
 
 	arm_func_start NVRAM_AnalyzeCommand
 NVRAM_AnalyzeCommand: @ 0x027f5f2c
@@ -1868,7 +1868,7 @@ NVRAM_AnalyzeCommand: @ 0x027f5f2c
 .Larm7_027f5ff0:
 	mov r0, r4
 	mov r1, #2
-	bl SPIi_ReturnResult
+	bl SPIi_ReturnResult_veneer
 	b .Larm7_027f60c0
 .Larm7_027f6000:
 	ldrh r3, [r1, #8]
@@ -1881,7 +1881,7 @@ NVRAM_AnalyzeCommand: @ 0x027f5f2c
 .Larm7_027f601c:
 	mov r0, r4
 	mov r1, #2
-	bl SPIi_ReturnResult
+	bl SPIi_ReturnResult_veneer
 	b .Larm7_027f60c0
 .Larm7_027f602c:
 	and r2, r0, #0xff
@@ -1902,7 +1902,7 @@ NVRAM_AnalyzeCommand: @ 0x027f5f2c
 .Larm7_027f6064:
 	mov r0, r4
 	mov r1, #2
-	bl SPIi_ReturnResult
+	bl SPIi_ReturnResult_veneer
 	b .Larm7_027f60c0
 .Larm7_027f6074:
 	and r2, r0, #0xff
@@ -1920,12 +1920,12 @@ NVRAM_AnalyzeCommand: @ 0x027f5f2c
 	mov r0, #1
 	mov r1, r4
 	mov r2, #3
-	bl SPIi_SetEntry
+	bl SPIi_SetEntry_veneer
 	cmp r0, #0
 	bne .Larm7_027f60c0
 	mov r0, r4
 	mov r1, #4
-	bl SPIi_ReturnResult
+	bl SPIi_ReturnResult_veneer
 .Larm7_027f60c0:
 	add sp, sp, #0xc
 	pop {r4, r5, lr}
@@ -1933,11 +1933,11 @@ NVRAM_AnalyzeCommand: @ 0x027f5f2c
 arm7_data_027f60cc: @ 0x027f60cc
 	.word 0x027f9a80
 
-	arm_func_start SPIi_SetEntry
-SPIi_SetEntry: @ 0x027f60d0
+	arm_func_start SPIi_SetEntry_veneer
+SPIi_SetEntry_veneer: @ 0x027f60d0
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_03802a18
+	.word SPIi_SetEntry
 
 	arm_func_start NVRAM_Init
 NVRAM_Init: @ 0x027f60dc
@@ -3198,7 +3198,7 @@ RtcReturnResult: @ 0x027f7144
 	mov r0, r5
 	mov r1, r6
 	mov r2, r4
-	bl PXI_SendWordByFifo
+	bl PXI_SendWordByFifo_veneer
 	cmp r0, #0
 	blt .Larm7_027f7164
 	pop {r4, r5, r6, lr}
@@ -3309,10 +3309,10 @@ RTC_Init: @ 0x027f72c0
 	mov r1, #0
 	ldr r0, arm7_data_027f7398 @ =0x027f9aa4
 	str r1, [r0, #0x1d4]
-	bl PXI_Init
+	bl PXI_Init_veneer
 	mov r0, #5
 	ldr r1, arm7_data_027f739c @ =0x027f7184
-	bl PXI_SetFifoRecvCallback
+	bl PXI_SetFifoRecvCallback_veneer
 	ldr r0, arm7_data_027f7398 @ =0x027f9aa4
 	ldr r1, arm7_data_027f73a0 @ =0x027f9ac4
 	mov r2, #4
@@ -3328,13 +3328,13 @@ RTC_Init: @ 0x027f72c0
 	ldr r0, arm7_data_027f73a4 @ =0x027f9ad4
 	bl OS_WakeupThreadDirect
 	mov r0, #0x8000
-	bl EXIi_SelectRcnt
+	bl EXIi_SelectRcnt_veneer
 	mov r0, #0x40
 	mov r1, #0
-	bl EXIi_SetBitRcnt0L
+	bl EXIi_SetBitRcnt0L_veneer
 	mov r0, #0x100
 	mov r1, r0
-	bl EXIi_SetBitRcnt0L
+	bl EXIi_SetBitRcnt0L_veneer
 	bl OS_DisableInterrupts
 	mov r4, r0
 	mov r0, #0x80
@@ -3365,17 +3365,17 @@ arm7_data_027f73ac: @ 0x027f73ac
 arm7_data_027f73b0: @ 0x027f73b0
 	.word RtcAlarmIntr
 
-	arm_func_start EXIi_SelectRcnt
-EXIi_SelectRcnt: @ 0x027f73b4
+	arm_func_start EXIi_SelectRcnt_veneer
+EXIi_SelectRcnt_veneer: @ 0x027f73b4
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_037febe8
+	.word EXIi_SelectRcnt
 
-	arm_func_start EXIi_SetBitRcnt0L
-EXIi_SetBitRcnt0L: @ 0x027f73c0
+	arm_func_start EXIi_SetBitRcnt0L_veneer
+EXIi_SetBitRcnt0L_veneer: @ 0x027f73c0
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_037febfc
+	.word EXIi_SetBitRcnt0L
 
 	arm_func_start RtcGpioTransfer
 RtcGpioTransfer: @ 0x027f73cc
@@ -3570,7 +3570,7 @@ RTC_WriteFree: @ 0x027f7670
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x8000
-	bl EXIi_SelectRcnt
+	bl EXIi_SelectRcnt_veneer
 	mov r0, #6
 	mov r1, #0x70
 	mov r2, r4
@@ -3584,7 +3584,7 @@ RTC_ReadFree: @ 0x027f769c
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x8000
-	bl EXIi_SelectRcnt
+	bl EXIi_SelectRcnt_veneer
 	mov r0, #0x86
 	mov r1, #0x70
 	mov r2, r4
@@ -3598,7 +3598,7 @@ RTC_WriteAdjust: @ 0x027f76c8
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x8000
-	bl EXIi_SelectRcnt
+	bl EXIi_SelectRcnt_veneer
 	mov r0, #6
 	mov r1, #0x30
 	mov r2, r4
@@ -3612,7 +3612,7 @@ RTC_ReadAdjust: @ 0x027f76f4
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x8000
-	bl EXIi_SelectRcnt
+	bl EXIi_SelectRcnt_veneer
 	mov r0, #0x86
 	mov r1, #0x30
 	mov r2, r4
@@ -3626,7 +3626,7 @@ RTC_WriteStatus2: @ 0x027f7720
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x8000
-	bl EXIi_SelectRcnt
+	bl EXIi_SelectRcnt_veneer
 	mov r0, #6
 	mov r1, #0x40
 	mov r2, r4
@@ -3640,7 +3640,7 @@ RTC_ReadStatus2: @ 0x027f774c
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x8000
-	bl EXIi_SelectRcnt
+	bl EXIi_SelectRcnt_veneer
 	mov r0, #0x86
 	mov r1, #0x40
 	mov r2, r4
@@ -3654,7 +3654,7 @@ RTC_WriteStatus1: @ 0x027f7778
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x8000
-	bl EXIi_SelectRcnt
+	bl EXIi_SelectRcnt_veneer
 	mov r0, #6
 	mov r1, #0
 	mov r2, r4
@@ -3668,7 +3668,7 @@ RTC_ReadStatus1: @ 0x027f77a4
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x8000
-	bl EXIi_SelectRcnt
+	bl EXIi_SelectRcnt_veneer
 	mov r0, #0x86
 	mov r1, #0
 	mov r2, r4
@@ -3826,7 +3826,7 @@ RTC_WriteTime: @ 0x027f79b0
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x8000
-	bl EXIi_SelectRcnt
+	bl EXIi_SelectRcnt_veneer
 	mov r0, #6
 	mov r1, #0x60
 	mov r2, r4
@@ -3840,7 +3840,7 @@ RTC_ReadTime: @ 0x027f79dc
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x8000
-	bl EXIi_SelectRcnt
+	bl EXIi_SelectRcnt_veneer
 	mov r0, #0x86
 	mov r1, #0x60
 	mov r2, r4
@@ -3854,7 +3854,7 @@ RTC_ReadDate: @ 0x027f7a08
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x8000
-	bl EXIi_SelectRcnt
+	bl EXIi_SelectRcnt_veneer
 	mov r0, #0x86
 	mov r1, #0x20
 	mov r2, r4
@@ -3868,7 +3868,7 @@ RTC_WriteDateTime: @ 0x027f7a34
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x8000
-	bl EXIi_SelectRcnt
+	bl EXIi_SelectRcnt_veneer
 	mov r0, #6
 	mov r1, #0x20
 	mov r2, r4
@@ -3882,7 +3882,7 @@ RTC_ReadDateTime: @ 0x027f7a60
 	push {r4, lr}
 	mov r4, r0
 	mov r0, #0x8000
-	bl EXIi_SelectRcnt
+	bl EXIi_SelectRcnt_veneer
 	mov r0, #0x86
 	mov r1, #0x20
 	mov r2, r4
@@ -3968,7 +3968,7 @@ RTC_Reset: @ 0x027f7b8c
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r0, #0x8000
-	bl EXIi_SelectRcnt
+	bl EXIi_SelectRcnt_veneer
 	ldrh r0, [sp]
 	bic r0, r0, #1
 	orr r0, r0, #1

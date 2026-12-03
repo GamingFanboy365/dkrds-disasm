@@ -5619,9 +5619,9 @@ MBi_TaskThread 0x0207f67c thumb
 MBi_InitTaskThread 0x0207f748 thumb
 MBi_IsTaskAvailable 0x0207f7a4 thumb
 MBi_InitTaskInfo 0x0207f7b8 thumb
-func_0207f7c4 0x0207f7c4 thumb
-func_0207f7d4 0x0207f7d4 thumb
-func_0207f8cc 0x0207f8cc thumb
+MBi_IsTaskBusy 0x0207f7c4 thumb
+MBi_SetTask 0x0207f7d4 thumb
+MBi_EndTaskThread 0x0207f8cc thumb
 func_0207f8fc 0x0207f8fc thumb
 func_0207f918 0x0207f918 thumb
 func_0207f930 0x0207f930 thumb

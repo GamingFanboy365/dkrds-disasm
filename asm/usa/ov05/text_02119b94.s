@@ -4531,8 +4531,8 @@ ov05_func_0211beb8: @ 0x0211beb8
 ov05_data_0211bebc: @ 0x0211bebc
 	.word DWCi_MOVStartDownloadandBootChild
 
-	thumb_func_start ov05_func_0211bec0
-ov05_func_0211bec0: @ 0x0211bec0
+	thumb_func_start DWCi_MOVlChangeCallback
+DWCi_MOVlChangeCallback: @ 0x0211bec0
 	ldr r1, ov05_data_0211becc @ =0x02146fb4
 	ldr r2, [r1]
 	ldr r1, ov05_data_0211bed0 @ =0x0001e298
@@ -4544,8 +4544,8 @@ ov05_data_0211becc: @ 0x0211becc
 ov05_data_0211bed0: @ 0x0211bed0
 	.word 0x0001e298
 
-	thumb_func_start ov05_func_0211bed4
-ov05_func_0211bed4: @ 0x0211bed4
+	thumb_func_start DWCi_MOVlIsEnd
+DWCi_MOVlIsEnd: @ 0x0211bed4
 	ldr r0, ov05_data_0211bee4 @ =0x02146fb4
 	ldr r0, [r0]
 	cmp r0, #0
@@ -4558,8 +4558,8 @@ ov05_func_0211bed4: @ 0x0211bed4
 ov05_data_0211bee4: @ 0x0211bee4
 	.word 0x02146fb4
 
-	thumb_func_start ov05_func_0211bee8
-ov05_func_0211bee8: @ 0x0211bee8
+	thumb_func_start move_taskEnd
+move_taskEnd: @ 0x0211bee8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl DWCi_MOVFinalize
@@ -4592,7 +4592,7 @@ ov05_func_0211bf10: @ 0x0211bf10
 	add sp, #4
 	pop {pc}
 ov05_data_0211bf24: @ 0x0211bf24
-	.word ov05_func_0211bee8
+	.word move_taskEnd
 
 	thumb_func_start ov05_func_0211bf28
 ov05_func_0211bf28: @ 0x0211bf28
@@ -7314,7 +7314,7 @@ ov05_func_0211d46c: @ 0x0211d46c
 	bl DWCi_SNDlPlay
 .Lov05_0211d4b0:
 	movs r0, #0
-	bl ov05_func_0211bec0
+	bl DWCi_MOVlChangeCallback
 	bl ov05_func_0211bf10
 	ldr r0, ov05_data_0211d4c8 @ =0x0211d53d
 	bl DWCi_ChangeScene
@@ -7333,7 +7333,7 @@ ov05_func_0211d4cc: @ 0x0211d4cc
 	bl DWCi_EFFlCheck
 	cmp r0, #0
 	bne .Lov05_0211d526
-	bl ov05_func_0211bed4
+	bl DWCi_MOVlIsEnd
 	cmp r0, #0
 	beq .Lov05_0211d526
 	bl DWCi_ICONlEnd
@@ -7422,7 +7422,7 @@ ov05_func_0211d574: @ 0x0211d574
 	cmp r0, #0
 	bne .Lov05_0211d58e
 	ldr r0, ov05_data_0211d594 @ =0x0211d46d
-	bl ov05_func_0211bec0
+	bl DWCi_MOVlChangeCallback
 	ldr r0, ov05_data_0211d598 @ =0x0211d565
 	bl DWCi_ChangeScene
 .Lov05_0211d58e:

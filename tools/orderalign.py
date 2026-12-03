@@ -256,7 +256,8 @@ def our_module(ver, modname):
                 continue
             m = re.match(r"\s+(bl|blx)\s+(\w+)$", ln)
             if m and cur and not re.match(r"^r\d+$|^lr$", m.group(2)):
-                calls[cur].append(m.group(2))
+                # a call through a veneer is a call to its target
+                calls[cur].append(re.sub(r"_veneer$", "", m.group(2)))
                 continue
             m = re.search(r"\bldr r\d+, \S+ @ =0x([0-9a-f]{8})$", ln)
             if m and cur:
@@ -273,6 +274,15 @@ def our_module(ver, modname):
         size = (syms[i + 1][0] - a) if i + 1 < len(syms) else 0
         res.append((a, n, size, calls.get(n, []), frozenset(strs.get(n, ()))))
     return res
+
+
+def lcs(a, b):
+    """Length of the longest common subsequence of two call lists."""
+    m = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i in range(len(a) - 1, -1, -1):
+        for j in range(len(b) - 1, -1, -1):
+            m[i][j] = m[i + 1][j + 1] + 1 if a[i] == b[j] else max(m[i + 1][j], m[i][j + 1])
+    return m[0][0]
 
 
 def similar_calls(oc, rc):
@@ -386,6 +396,14 @@ def main():
     for r in refs:
         if r[4] and refnames[r[2]] == 1:
             byfirst[len(r[4])].append(r)
+    known_ext = {f[1] for f in ours if not UNNAMED.match(f[1])}
+    for g in glob.glob(f"config/{ver}/symbols_*.txt"):
+        known_ext |= {ln.split()[0] for ln in open(g) if ln.strip() and not UNNAMED.match(ln.split()[0])}
+    byrare = collections.defaultdict(list)
+    for r in refs:
+        if refnames[r[2]] == 1:
+            for c in set(r[4]):
+                byrare[c].append(r)
     cand = collections.defaultdict(list)
     for i, f in enumerate(ours):
         if i in match or not UNNAMED.match(f[1]):
@@ -394,11 +412,40 @@ def main():
         if len(named) < 2 or not any(callers[a] <= 6 for a in named):
             continue
         hits = [r for r in byfirst[len(f[3])] if agrees(f[3], r[4]) and fits(f, r)]
+        if not hits:
+            # inlining: every named call of ours, in order, in the reference,
+            # and most of the reference's calls we could see named in ours
+            rare = min(named, key=lambda a: callers[a])
+            hits = [r for r in byrare.get(rare, ()) if fits(f, r) and lcs(named, r[4]) == len(named)
+                    and len(named) >= 0.6 * sum(1 for c in r[4] if c in known_ext)]
         if len(hits) == 1:
             cand[id(hits[0])].append((i, hits[0]))
     for l in cand.values():
         if len(l) == 1 and l[0][1] not in match.values():
             match[l[0][0]] = l[0][1]
+    # 2c. call-shape anchors: at least five calls with repeats, where the
+    #     pattern of repeated callees (and every named callee) is unique on
+    #     both sides
+    def key(calls, named):
+        first = {}
+        return tuple(c if named(c) else first.setdefault(c, len(first)) for c in calls)
+    def rich(calls):
+        return len(calls) >= 5 and len(set(calls)) <= len(calls) - 2
+    rk = collections.defaultdict(list)
+    for r in refs:
+        if refnames[r[2]] == 1 and rich(r[4]):
+            # in the reference every callee is named; only those our side
+            # could know count as named
+            rk[key(r[4], lambda c: c in known_ext)].append(r)
+    ok = collections.defaultdict(list)
+    for i, f in enumerate(ours):
+        if UNNAMED.match(f[1]) and i not in match and rich(f[3]):
+            ok[key(f[3], lambda c: not UNNAMED.match(c))].append(i)
+    taken_r = {id(r) for r in match.values()}
+    for k, il in ok.items():
+        rl = rk.get(k, [])
+        if len(il) == 1 and len(rl) == 1 and id(rl[0]) not in taken_r and fits(ours[il[0]], rl[0]):
+            match[il[0]] = rl[0]
     # 3. fill between anchors (per object; the game may lay an object out in
     #    reverse source order), then 4. follow calls, until nothing changes
     objrefs = collections.defaultdict(dict)

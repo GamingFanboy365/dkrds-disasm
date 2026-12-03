@@ -648,10 +648,10 @@ WMSP_Init: @ 0x027e0724
 	bne .Larm7_027e087c
 	bl OS_InitVAlarm
 .Larm7_027e087c:
-	bl PXI_Init
+	bl PXI_Init_veneer
 	mov r0, #0xa
 	ldr r1, arm7_data_027e08ec @ =0x027e0630
-	bl PXI_SetFifoRecvCallback
+	bl PXI_SetFifoRecvCallback_veneer
 	mov r0, #2
 	str r0, [r5, #0x18]
 	ldr r0, [r4, #0x14]
@@ -3439,7 +3439,7 @@ WMSP_Initialize: @ 0x027e2e3c
 	str r0, [r4, #8]
 	bl WMSPi_CommonInit
 	mov r0, #0xf
-	bl PM_SetLEDPattern
+	bl PM_SetLEDPattern_veneer
 	mov r1, #1
 	ldr r0, [r4]
 	strh r1, [r0]
@@ -3475,11 +3475,11 @@ WMSP_Initialize: @ 0x027e2e3c
 arm7_data_027e2ee8: @ 0x027e2ee8
 	.word 0x027f94f0
 
-	arm_func_start PM_SetLEDPattern
-PM_SetLEDPattern: @ 0x027e2eec
+	arm_func_start PM_SetLEDPattern_veneer
+PM_SetLEDPattern_veneer: @ 0x027e2eec
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_03803c14
+	.word PM_SetLEDPattern
 
 	arm_func_start req_Reset_WmspError
 req_Reset_WmspError: @ 0x027e2ef8
@@ -3843,7 +3843,7 @@ WMSP_End: @ 0x027e3378
 .Larm7_027e33d0:
 	mov r0, #1
 	strh r0, [r4]
-	bl PM_SetLEDPattern
+	bl PM_SetLEDPattern_veneer
 	mov r0, #0
 	strh r0, [r4]
 	bl WMSP_GetBuffer4Callback2Wm9

@@ -410,7 +410,7 @@ MBi_CommParentSendBlock: @ 0x0207cfa8
 	ldr r0, data_0207d150 @ =0x00007ce0
 	adds r6, r1, r0
 	adds r0, r6, #0
-	bl func_0207f7c4
+	bl MBi_IsTaskBusy
 	cmp r0, #0
 	bne .L0207d108
 	ldr r0, [r4]
@@ -460,7 +460,7 @@ MBi_CommParentSendBlock: @ 0x0207cfa8
 	movs r2, #0
 	movs r3, #4
 	str r4, [r6, #0x14]
-	bl func_0207f7d4
+	bl MBi_SetTask
 .L0207d108:
 	add sp, #0x1c
 	movs r0, #0x15
@@ -5022,7 +5022,7 @@ MBi_CommEnd: @ 0x0207f284
 	cmp r0, #0
 	beq .L0207f2b8
 	ldr r0, data_0207f2d0 @ =0x0207f27d
-	bl func_0207f8cc
+	bl MBi_EndTaskThread
 	b .L0207f2be
 .L0207f2b8:
 	bl MBi_CallReset
@@ -5732,8 +5732,8 @@ MBi_InitTaskInfo: @ 0x0207f7b8
 data_0207f7c0: @ 0x0207f7c0
 	.word MI_CpuFill8
 
-	thumb_func_start func_0207f7c4
-func_0207f7c4: @ 0x0207f7c4
+	thumb_func_start MBi_IsTaskBusy
+MBi_IsTaskBusy: @ 0x0207f7c4
 	ldr r0, [r0, #4]
 	lsls r0, r0, #0x1f
 	lsrs r0, r0, #0x1f
@@ -5744,8 +5744,8 @@ func_0207f7c4: @ 0x0207f7c4
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_0207f7d4
-func_0207f7d4: @ 0x0207f7d4
+	thumb_func_start MBi_SetTask
+MBi_SetTask: @ 0x0207f7d4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -5881,8 +5881,8 @@ func_0207f7d4: @ 0x0207f7d4
 data_0207f8c8: @ 0x0207f8c8
 	.word 0x020e1600
 
-	thumb_func_start func_0207f8cc
-func_0207f8cc: @ 0x0207f8cc
+	thumb_func_start MBi_EndTaskThread
+MBi_EndTaskThread: @ 0x0207f8cc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	blx OS_DisableInterrupts
@@ -5896,7 +5896,7 @@ func_0207f8cc: @ 0x0207f8cc
 	adds r2, r5, #0
 	adds r0, #0xc4
 	adds r3, r1, #0
-	bl func_0207f7d4
+	bl MBi_SetTask
 .L0207f8ee:
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts

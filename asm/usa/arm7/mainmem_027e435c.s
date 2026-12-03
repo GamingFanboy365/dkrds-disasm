@@ -2328,10 +2328,10 @@ arm7_func_027e6308: @ 0x027e6308
 arm7_data_027e6344: @ 0x027e6344
 	.word 0x027f94f0
 arm7_data_027e6348: @ 0x027e6348
-	.word arm7_func_027e634c
+	.word WmspParentAdjustVSync
 
-	arm_func_start arm7_func_027e634c
-arm7_func_027e634c: @ 0x027e634c
+	arm_func_start WmspParentAdjustVSync
+WmspParentAdjustVSync: @ 0x027e634c
 	push {r4, lr}
 	ldr r0, arm7_data_027e63ac @ =0x027f94f0
 	ldr r4, [r0, #0x550]
@@ -2351,7 +2351,7 @@ arm7_func_027e634c: @ 0x027e634c
 	add r0, r0, #1
 	strh r0, [r4, #0xdc]
 .Larm7_027e6390:
-	bl arm7_func_027e6714
+	bl WmspSetVTSF
 	ldrsh r0, [r4, #0x40]
 	ldr r1, arm7_data_027e63b4 @ =0x027e6308
 	mov r2, #5
@@ -2365,8 +2365,8 @@ arm7_data_027e63b0: @ 0x027e63b0
 arm7_data_027e63b4: @ 0x027e63b4
 	.word arm7_func_027e6308
 
-	arm_func_start arm7_func_027e63b8
-arm7_func_027e63b8: @ 0x027e63b8
+	arm_func_start WmspChildVAlarmMP
+WmspChildVAlarmMP: @ 0x027e63b8
 	push {r4, lr}
 	ldr r0, arm7_data_027e64b0 @ =0x027f94f0
 	ldr r4, [r0, #0x550]
@@ -2435,18 +2435,18 @@ arm7_func_027e63b8: @ 0x027e63b8
 arm7_data_027e64b0: @ 0x027e64b0
 	.word 0x027f94f0
 arm7_data_027e64b4: @ 0x027e64b4
-	.word arm7_func_027e6500
+	.word WmspChildAdjustVSync1
 arm7_data_027e64b8: @ 0x027e64b8
 	.word 0x00008001
 arm7_data_027e64bc: @ 0x027e64bc
 	.word 0x027f8578
 
-	arm_func_start arm7_func_027e64c0
-arm7_func_027e64c0: @ 0x027e64c0
+	arm_func_start WmspChildAdjustVSync2
+WmspChildAdjustVSync2: @ 0x027e64c0
 	push {r4, lr}
 	ldr r0, arm7_data_027e64f8 @ =0x027f94f0
 	ldr r4, [r0, #0x550]
-	bl arm7_func_027e6580
+	bl WmspExpendVRemain
 	ldr r0, [r4, #0xd8]
 	cmp r0, #0x7f
 	movhs r0, #0
@@ -2460,10 +2460,10 @@ arm7_func_027e64c0: @ 0x027e64c0
 arm7_data_027e64f8: @ 0x027e64f8
 	.word 0x027f94f0
 arm7_data_027e64fc: @ 0x027e64fc
-	.word arm7_func_027e63b8
+	.word WmspChildVAlarmMP
 
-	arm_func_start arm7_func_027e6500
-arm7_func_027e6500: @ 0x027e6500
+	arm_func_start WmspChildAdjustVSync1
+WmspChildAdjustVSync1: @ 0x027e6500
 	push {r4, lr}
 	ldr r0, arm7_data_027e6570 @ =0x027f94f0
 	ldr r4, [r0, #0x550]
@@ -2475,7 +2475,7 @@ arm7_func_027e6500: @ 0x027e6500
 	cmp r0, r1
 	beq .Larm7_027e6530
 	str r1, [r4, #0xd4]
-	bl arm7_func_027e6614
+	bl WmspCalcVRemain
 .Larm7_027e6530:
 	ldr r0, [r4, #0xd8]
 	cmp r0, #0x7f
@@ -2500,12 +2500,12 @@ arm7_data_027e6570: @ 0x027e6570
 arm7_data_027e6574: @ 0x027e6574
 	.word 0x0380fff0
 arm7_data_027e6578: @ 0x027e6578
-	.word arm7_func_027e64c0
+	.word WmspChildAdjustVSync2
 arm7_data_027e657c: @ 0x027e657c
-	.word arm7_func_027e63b8
+	.word WmspChildVAlarmMP
 
-	arm_func_start arm7_func_027e6580
-arm7_func_027e6580: @ 0x027e6580
+	arm_func_start WmspExpendVRemain
+WmspExpendVRemain: @ 0x027e6580
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_027e660c @ =0x027f94f0
@@ -2550,8 +2550,8 @@ arm7_data_027e660c: @ 0x027e660c
 arm7_data_027e6610: @ 0x027e6610
 	.word 0x04000006
 
-	arm_func_start arm7_func_027e6614
-arm7_func_027e6614: @ 0x027e6614
+	arm_func_start WmspCalcVRemain
+WmspCalcVRemain: @ 0x027e6614
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_027e66f4 @ =0x027f94f0
@@ -2629,8 +2629,8 @@ arm7_data_027e670c: @ 0x027e670c
 arm7_data_027e6710: @ 0x027e6710
 	.word 0x0000400e
 
-	arm_func_start arm7_func_027e6714
-arm7_func_027e6714: @ 0x027e6714
+	arm_func_start WmspSetVTSF
+WmspSetVTSF: @ 0x027e6714
 	ldr r0, arm7_data_027e675c @ =0x04000006
 	ldrh ip, [r0]
 	ldr r2, arm7_data_027e6760 @ =0x048080f8
@@ -2720,9 +2720,9 @@ arm7_data_027e6824: @ 0x027e6824
 arm7_data_027e6828: @ 0x027e6828
 	.word 0x03809368
 arm7_data_027e682c: @ 0x027e682c
-	.word arm7_func_027e634c
+	.word WmspParentAdjustVSync
 arm7_data_027e6830: @ 0x027e6830
-	.word arm7_func_027e6500
+	.word WmspChildAdjustVSync1
 
 	arm_func_start arm7_func_027e6834
 arm7_func_027e6834: @ 0x027e6834
@@ -4515,7 +4515,7 @@ WMSP_Enable: @ 0x027e8128
 	str r0, [r4, #8]
 	bl WMSPi_CommonInit
 	mov r0, #0xf
-	bl PM_SetLEDPattern
+	bl PM_SetLEDPattern_veneer
 	mov r1, #1
 	ldr r0, [r4]
 	strh r1, [r0]
@@ -4547,7 +4547,7 @@ WMSP_Disable: @ 0x027e8188
 	b .Larm7_027e81e4
 .Larm7_027e81bc:
 	mov r0, #1
-	bl PM_SetLEDPattern
+	bl PM_SetLEDPattern_veneer
 	mov r0, #0
 	strh r0, [r4]
 	bl WMSP_GetBuffer4Callback2Wm9

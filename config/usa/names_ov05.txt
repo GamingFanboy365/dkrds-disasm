@@ -1623,3 +1623,9 @@
 0x0213a6dc DWCi_AC_GetPostalCode  # shop_usb.o
 0x0213a708 DWCi_AC_GetNintendoShopWepKey  # shop_usb.o
 0x0213a720 DWCi_AC_CheckNintendoShopAP  # shop_usb.o
+# aligned with reference objects of another build (tools/orderalign.py)
+0x0211bec0 DWCi_MOVlChangeCallback  # move.o
+0x0211bed4 DWCi_MOVlIsEnd  # move.o
+0x0211bee8 move_taskEnd  # move.o
+0x021387b0 DWC_AC_Destroy  # dwc_ac.o
+0x02138e80 DWCi_AC_CallBackWCM  # callback.o

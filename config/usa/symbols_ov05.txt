@@ -833,9 +833,9 @@ DWCi_MSGlInit 0x0211bce8 thumb
 ov05_func_0211bd10 0x0211bd10 thumb
 ov05_func_0211bea4 0x0211bea4 thumb
 ov05_func_0211beb8 0x0211beb8 thumb
-ov05_func_0211bec0 0x0211bec0 thumb
-ov05_func_0211bed4 0x0211bed4 thumb
-ov05_func_0211bee8 0x0211bee8 thumb
+DWCi_MOVlChangeCallback 0x0211bec0 thumb
+DWCi_MOVlIsEnd 0x0211bed4 thumb
+move_taskEnd 0x0211bee8 thumb
 ov05_func_0211bf10 0x0211bf10 thumb
 ov05_func_0211bf28 0x0211bf28 thumb
 memFree 0x0211bfd4 thumb
@@ -1983,7 +1983,7 @@ DWCi_AC_FreeAll 0x02138690 thumb
 DWCi_AC_Free 0x02138734 thumb
 DWCi_AC_Alloc 0x02138760 thumb
 ov05_func_02138790 0x02138790 thumb
-ov05_func_021387b0 0x021387b0 thumb
+DWC_AC_Destroy 0x021387b0 thumb
 DWC_AC_GetApType 0x021387e4 thumb
 DWC_AC_GetStatus 0x02138804 thumb
 DWC_AC_Process 0x02138864 thumb
@@ -1996,7 +1996,7 @@ CompareListDiff 0x02138c14 thumb
 CompareList 0x02138c90 thumb
 DWCi_AC_CheckNintendoSSID 0x02138ce4 thumb
 DWCi_AC_GetBeacon 0x02138d64 thumb
-ov05_func_02138e80 0x02138e80 thumb
+DWCi_AC_CallBackWCM 0x02138e80 thumb
 GetWepKey 0x02138ed8 thumb
 GetAuthMode 0x02138f88 thumb
 GetPowerMode 0x02138fa8 thumb

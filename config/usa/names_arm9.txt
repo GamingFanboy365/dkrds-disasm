@@ -2402,3 +2402,7 @@
 0x0207f9b4 MBi_SetRecvBufferFromChild  # mb_block.c
 0x0207fa58 MBi_ReceiveRequestDataPiece  # mb_block.c
 0x0207fab8 IsGetAllRequestData  # mb_block.c
+# aligned with reference objects of another build (tools/orderalign.py)
+0x0207f7c4 MBi_IsTaskBusy  # mb_task.c
+0x0207f7d4 MBi_SetTask  # mb_task.c
+0x0207f8cc MBi_EndTaskThread  # mb_task.c

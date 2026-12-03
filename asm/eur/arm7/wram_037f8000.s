@@ -9,7 +9,7 @@ arm7_func_037f8000: @ 0x037f8000
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .Larm7_037f8010
-	bl arm7_func_03803c2c
+	bl PM_SelfBlinkProc
 .Larm7_037f8010:
 	add sp, #4
 	pop {r3}
@@ -189,7 +189,7 @@ arm7_func_037f8148: @ 0x037f8148
 	movs r0, #0x1d
 	movs r1, #1
 	add r2, sp, #0
-	bl arm7_func_037f8178
+	bl NVRAM_ReadDataBytes_veneer
 	add r0, sp, #0
 	ldrb r1, [r0]
 	cmp r1, #0xff
@@ -211,8 +211,8 @@ arm7_func_037f8148: @ 0x037f8148
 	bx r3
 	.byte 0xc0, 0x46
 
-	thumb_func_start arm7_func_037f8178
-arm7_func_037f8178: @ 0x037f8178
+	thumb_func_start NVRAM_ReadDataBytes_veneer
+NVRAM_ReadDataBytes_veneer: @ 0x037f8178
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, NVRAM_ReadDataBytes
@@ -225,18 +225,18 @@ arm7_func_037f8184: @ 0x037f8184
 	movs r0, #0x20
 	movs r1, #2
 	add r2, sp, #4
-	bl arm7_func_037f8178
+	bl NVRAM_ReadDataBytes_veneer
 	ldr r0, [sp, #4]
 	lsls r0, r0, #3
 	str r0, [sp, #4]
 	ldr r1, arm7_data_037f8274 @ =0x00000100
 	add r2, sp, #0x10
-	bl arm7_func_037f8178
+	bl NVRAM_ReadDataBytes_veneer
 	ldr r0, [sp, #4]
 	ldr r1, arm7_data_037f8274 @ =0x00000100
 	adds r0, r0, r1
 	add r2, sp, #0x110
-	bl arm7_func_037f8178
+	bl NVRAM_ReadDataBytes_veneer
 	add r0, sp, #0x10
 	bl arm7_func_037f801c
 	cmp r0, #3
@@ -245,7 +245,7 @@ arm7_func_037f8184: @ 0x037f8184
 	mvns r0, r0
 	ldr r1, arm7_data_037f8278 @ =0x027ffc80
 	movs r2, #0x74
-	bl arm7_func_037f8284
+	bl WLLIB_DmaClear32_veneer
 	b .Larm7_037f8238
 .Larm7_037f81c6:
 	cmp r0, #0
@@ -303,33 +303,33 @@ arm7_func_037f8184: @ 0x037f8184
 	adds r0, r1, r0
 	ldr r1, arm7_data_037f8278 @ =0x027ffc80
 	movs r2, #0x74
-	bl arm7_func_037f8290
+	bl MIi_CpuCopy32_veneer
 	b .Larm7_037f8238
 .Larm7_037f822e:
 	movs r0, #0
 	ldr r1, arm7_data_037f8278 @ =0x027ffc80
 	movs r2, #0x74
-	bl arm7_func_037f8284
+	bl WLLIB_DmaClear32_veneer
 .Larm7_037f8238:
 	movs r0, #0x36
 	movs r1, #6
 	add r2, sp, #8
-	bl arm7_func_037f8178
+	bl NVRAM_ReadDataBytes_veneer
 	ldr r4, arm7_data_037f8278 @ =0x027ffc80
 	adds r4, #0x74
 	add r0, sp, #8
 	adds r1, r4, #0
 	movs r2, #6
-	bl arm7_func_037f829c
+	bl MI_CpuCopy8_veneer
 	movs r0, #0x3c
 	movs r1, #2
 	add r2, sp, #0
-	bl arm7_func_037f8178
+	bl NVRAM_ReadDataBytes_veneer
 	add r0, sp, #0
 	ldrh r0, [r0]
 	lsls r0, r0, #0xf
 	lsrs r0, r0, #0x10
-	bl arm7_func_037f82a8
+	bl WMSP_GetAllowedChannel_veneer
 	strh r0, [r4, #6]
 	add sp, #0x1fc
 	add sp, #0x18
@@ -346,26 +346,26 @@ arm7_data_037f827c: @ 0x037f827c
 arm7_data_037f8280: @ 0x037f8280
 	.word 0xffffff60
 
-	thumb_func_start arm7_func_037f8284
-arm7_func_037f8284: @ 0x037f8284
+	thumb_func_start WLLIB_DmaClear32_veneer
+WLLIB_DmaClear32_veneer: @ 0x037f8284
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, WLLIB_DmaClear32
 
-	thumb_func_start arm7_func_037f8290
-arm7_func_037f8290: @ 0x037f8290
+	thumb_func_start MIi_CpuCopy32_veneer
+MIi_CpuCopy32_veneer: @ 0x037f8290
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, MIi_CpuCopy32
 
-	thumb_func_start arm7_func_037f829c
-arm7_func_037f829c: @ 0x037f829c
+	thumb_func_start MI_CpuCopy8_veneer
+MI_CpuCopy8_veneer: @ 0x037f829c
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, MI_CpuCopy8
 
-	thumb_func_start arm7_func_037f82a8
-arm7_func_037f82a8: @ 0x037f82a8
+	thumb_func_start WMSP_GetAllowedChannel_veneer
+WMSP_GetAllowedChannel_veneer: @ 0x037f82a8
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, WMSP_GetAllowedChannel
@@ -374,35 +374,35 @@ arm7_func_037f82a8: @ 0x037f82a8
 arm7_func_037f82b4: @ 0x037f82b4
 	push {r4, lr}
 	movs r0, #8
-	bl arm7_func_037f8334
+	bl OS_GetArenaHi_veneer
 	adds r4, r0, #0
 	movs r0, #8
-	bl arm7_func_037f8340
+	bl OS_GetArenaLo_veneer
 	adds r1, r0, #0
 	movs r0, #8
 	adds r2, r4, #0
 	movs r3, #1
-	bl arm7_func_037f834c
+	bl OS_SetCurrentHeap_veneer
 	adds r4, r0, #0
 	movs r0, #8
-	bl arm7_func_037f8334
+	bl OS_GetArenaHi_veneer
 	adds r2, r0, #0
 	adds r0, r4, #0
 	movs r1, #0
 	subs r2, r2, r4
-	bl arm7_func_037f8358
+	bl MI_CpuFill8_veneer
 	movs r0, #8
 	adds r1, r4, #0
-	bl arm7_func_037f8364
+	bl OS_SetArenaLo_veneer
 	movs r0, #8
-	bl arm7_func_037f8334
+	bl OS_GetArenaHi_veneer
 	adds r4, r0, #0
 	movs r0, #8
-	bl arm7_func_037f8340
+	bl OS_GetArenaLo_veneer
 	adds r1, r0, #0
 	movs r0, #8
 	adds r2, r4, #0
-	bl arm7_func_037f8370
+	bl OS_InitAlloc_veneer
 	adds r4, r0, #0
 	cmp r4, #0
 	bge .Larm7_037f830e
@@ -410,7 +410,7 @@ arm7_func_037f82b4: @ 0x037f82b4
 .Larm7_037f830e:
 	movs r0, #8
 	adds r1, r4, #0
-	bl arm7_func_037f8388
+	bl OS_FreeAllToHeap_veneer
 	movs r0, #8
 	adds r1, r4, #0
 	bl arm7_func_037f8394
@@ -426,38 +426,38 @@ arm7_func_037f82b4: @ 0x037f82b4
 arm7_data_037f8330: @ 0x037f8330
 	.word 0x00002100
 
-	thumb_func_start arm7_func_037f8334
-arm7_func_037f8334: @ 0x037f8334
+	thumb_func_start OS_GetArenaHi_veneer
+OS_GetArenaHi_veneer: @ 0x037f8334
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_GetArenaHi
 
-	thumb_func_start arm7_func_037f8340
-arm7_func_037f8340: @ 0x037f8340
+	thumb_func_start OS_GetArenaLo_veneer
+OS_GetArenaLo_veneer: @ 0x037f8340
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_GetArenaLo
 
-	thumb_func_start arm7_func_037f834c
-arm7_func_037f834c: @ 0x037f834c
+	thumb_func_start OS_SetCurrentHeap_veneer
+OS_SetCurrentHeap_veneer: @ 0x037f834c
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_SetCurrentHeap
 
-	thumb_func_start arm7_func_037f8358
-arm7_func_037f8358: @ 0x037f8358
+	thumb_func_start MI_CpuFill8_veneer
+MI_CpuFill8_veneer: @ 0x037f8358
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, MI_CpuFill8
 
-	thumb_func_start arm7_func_037f8364
-arm7_func_037f8364: @ 0x037f8364
+	thumb_func_start OS_SetArenaLo_veneer
+OS_SetArenaLo_veneer: @ 0x037f8364
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_SetArenaLo
 
-	thumb_func_start arm7_func_037f8370
-arm7_func_037f8370: @ 0x037f8370
+	thumb_func_start OS_InitAlloc_veneer
+OS_InitAlloc_veneer: @ 0x037f8370
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_InitAlloc
@@ -468,8 +468,8 @@ arm7_func_037f837c: @ 0x037f837c
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, arm7_func_037fe5e0
 
-	thumb_func_start arm7_func_037f8388
-arm7_func_037f8388: @ 0x037f8388
+	thumb_func_start OS_FreeAllToHeap_veneer
+OS_FreeAllToHeap_veneer: @ 0x037f8388
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_FreeAllToHeap
@@ -483,20 +483,20 @@ arm7_func_037f8394: @ 0x037f8394
 	thumb_func_start arm7_func_037f83a0
 arm7_func_037f83a0: @ 0x037f83a0
 	push {r4, lr}
-	bl arm7_func_037f8438
-	bl arm7_func_037f8444
+	bl OS_Init_veneer
+	bl OS_InitThread_veneer
 	bl arm7_func_037f8184
-	bl arm7_func_037fe94c
+	bl PXI_Init
 	bl arm7_func_037f82b4
 	adds r4, r0, #0
 	movs r0, #6
 	bl arm7_func_037ff4a0
-	bl arm7_func_037fec48
+	bl PAD_InitXYButton
 	movs r0, #1
 	ldr r1, arm7_data_037f842c @ =0x037f8001
 	bl arm7_func_037f8450
 	movs r0, #1
-	bl arm7_func_037f845c
+	bl OS_EnableIrqMask_veneer
 	ldr r2, arm7_data_037f8430 @ =0x04000004
 	ldrh r0, [r2]
 	ldrh r1, [r2]
@@ -507,27 +507,27 @@ arm7_func_037f83a0: @ 0x037f83a0
 	ldrh r0, [r1]
 	movs r0, #1
 	strh r0, [r1]
-	bl arm7_func_037f8468
+	bl OS_EnableInterrupts_veneer
 	movs r0, #0
 	mvns r0, r0
 	bl arm7_func_03801c24
 	movs r0, #0xf
-	bl arm7_func_03801c34
+	bl CARD_SetThreadPriority
 	movs r0, #0xc
-	bl arm7_func_037f8474
+	bl RTC_Init_veneer
 	adds r0, r4, #0
 	bl arm7_func_03803d74
 	movs r0, #2
-	bl arm7_func_03802c18
+	bl SPI_Init
 	movs r4, #0
 .Larm7_037f840a:
 	bl arm7_func_038028aa
-	bl arm7_func_037f8480
+	bl PXI_IsCallbackReady_veneer
 	cmp r0, #0
 	beq .Larm7_037f8420
 	adds r0, r4, #0
 	bl arm7_func_03804a34
-	bl arm7_func_037f848c
+	bl OS_ResetSystem_veneer
 .Larm7_037f8420:
 	bl arm7_func_038048f0
 	bl arm7_func_03802708
@@ -540,14 +540,14 @@ arm7_data_037f8430: @ 0x037f8430
 arm7_data_037f8434: @ 0x037f8434
 	.word 0x04000208
 
-	thumb_func_start arm7_func_037f8438
-arm7_func_037f8438: @ 0x037f8438
+	thumb_func_start OS_Init_veneer
+OS_Init_veneer: @ 0x037f8438
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_Init
 
-	thumb_func_start arm7_func_037f8444
-arm7_func_037f8444: @ 0x037f8444
+	thumb_func_start OS_InitThread_veneer
+OS_InitThread_veneer: @ 0x037f8444
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_InitThread
@@ -558,32 +558,32 @@ arm7_func_037f8450: @ 0x037f8450
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, arm7_func_037fbd44
 
-	thumb_func_start arm7_func_037f845c
-arm7_func_037f845c: @ 0x037f845c
+	thumb_func_start OS_EnableIrqMask_veneer
+OS_EnableIrqMask_veneer: @ 0x037f845c
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_EnableIrqMask
 
-	thumb_func_start arm7_func_037f8468
-arm7_func_037f8468: @ 0x037f8468
+	thumb_func_start OS_EnableInterrupts_veneer
+OS_EnableInterrupts_veneer: @ 0x037f8468
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_EnableInterrupts
 
-	thumb_func_start arm7_func_037f8474
-arm7_func_037f8474: @ 0x037f8474
+	thumb_func_start RTC_Init_veneer
+RTC_Init_veneer: @ 0x037f8474
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, RTC_Init
 
-	thumb_func_start arm7_func_037f8480
-arm7_func_037f8480: @ 0x037f8480
+	thumb_func_start PXI_IsCallbackReady_veneer
+PXI_IsCallbackReady_veneer: @ 0x037f8480
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, PXI_IsCallbackReady
 
-	thumb_func_start arm7_func_037f848c
-arm7_func_037f848c: @ 0x037f848c
+	thumb_func_start OS_ResetSystem_veneer
+OS_ResetSystem_veneer: @ 0x037f848c
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_ResetSystem

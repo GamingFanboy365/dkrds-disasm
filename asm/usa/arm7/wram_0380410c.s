@@ -78,7 +78,7 @@ arm7_func_0380410c: @ 0x0380410c
 .Larm7_038042c4:
 	adds r0, r4, #0
 	movs r1, #1
-	bl arm7_func_03802b0c
+	bl SPIi_ReturnResult
 .Larm7_038042cc:
 	add sp, #4
 	pop {r4, r5}
@@ -120,8 +120,8 @@ arm7_data_0380431c: @ 0x0380431c
 arm7_data_03804320: @ 0x03804320
 	.word 0x0400010e
 
-	thumb_func_start arm7_func_03804324
-arm7_func_03804324: @ 0x03804324
+	thumb_func_start MIC_ExecSampling12
+MIC_ExecSampling12: @ 0x03804324
 	ldr r1, arm7_data_03804394 @ =0x040001c0
 	movs r0, #0x80
 .Larm7_03804328:
@@ -193,8 +193,8 @@ arm7_data_038043a0: @ 0x038043a0
 arm7_data_038043a4: @ 0x038043a4
 	.word 0x00007ff8
 
-	thumb_func_start arm7_func_038043a8
-arm7_func_038043a8: @ 0x038043a8
+	thumb_func_start MIC_ExecSampling8
+MIC_ExecSampling8: @ 0x038043a8
 	ldr r1, arm7_data_03804418 @ =0x040001c0
 	movs r0, #0x80
 .Larm7_038043ac:
@@ -361,12 +361,12 @@ arm7_func_038045b0: @ 0x038045b0
 	ldr r0, arm7_data_038045d8 @ =0x0380442c
 	cmp r1, r0
 	bne .Larm7_038045ce
-	bl arm7_func_037fe670
+	bl OS_DisableInterrupts_veneer
 	ldr r1, arm7_data_038045dc @ =0x03809158
 	ldr r2, [r1, #0xc]
 	ldr r1, arm7_data_038045d4 @ =0x0380fffc
 	str r2, [r1]
-	bl arm7_func_037fe67c
+	bl OS_RestoreInterrupts_veneer
 .Larm7_038045ce:
 	add sp, #4
 	pop {r3}
@@ -395,11 +395,11 @@ arm7_func_038045e0: @ 0x038045e0
 	movs r1, #0x40
 	str r1, [r0, #8]
 	str r2, [r0, #0xc]
-	bl arm7_func_037fe670
+	bl OS_DisableInterrupts_veneer
 	ldr r2, arm7_data_03804618 @ =0x0380442c
 	ldr r1, arm7_data_03804614 @ =0x0380fffc
 	str r2, [r1]
-	bl arm7_func_037fe67c
+	bl OS_RestoreInterrupts_veneer
 .Larm7_0380460c:
 	add sp, #4
 	pop {r3}
@@ -441,8 +441,8 @@ arm7_func_03804624: @ 0x03804624
 arm7_data_0380464c: @ 0x0380464c
 	.word arm7_data_03805830
 
-	thumb_func_start arm7_func_03804650
-arm7_func_03804650: @ 0x03804650
+	thumb_func_start CTRDGi_SendtoPxi
+CTRDGi_SendtoPxi: @ 0x03804650
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -457,7 +457,7 @@ arm7_func_03804650: @ 0x03804650
 	adds r0, r6, #0
 	adds r1, r5, #0
 	adds r2, r7, #0
-	bl arm7_func_037fea2c
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bne .Larm7_0380465e
 	add sp, #4
@@ -466,35 +466,35 @@ arm7_func_03804650: @ 0x03804650
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start arm7_func_0380467c
-arm7_func_0380467c: @ 0x0380467c
+	thumb_func_start CTRDGi_UnlockByProcessor
+CTRDGi_UnlockByProcessor: @ 0x0380467c
 	push {r4, lr}
 	adds r4, r1, #0
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .Larm7_0380468a
-	bl arm7_func_03804698
+	bl OS_UnLockCartridge
 .Larm7_0380468a:
 	ldr r0, [r4, #4]
-	bl arm7_func_037fe67c
+	bl OS_RestoreInterrupts_veneer
 	pop {r4}
 	pop {r3}
 	bx r3
 	.byte 0xc0, 0x46
 
-	thumb_func_start arm7_func_03804698
-arm7_func_03804698: @ 0x03804698
+	thumb_func_start OS_UnLockCartridge
+OS_UnLockCartridge: @ 0x03804698
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, arm7_func_037fbe10
 
-	thumb_func_start arm7_func_038046a4
-arm7_func_038046a4: @ 0x038046a4
+	thumb_func_start OS_TryLockCartridge
+OS_TryLockCartridge: @ 0x038046a4
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl arm7_func_037fe670
+	bl OS_DisableInterrupts_veneer
 	str r0, [r4, #4]
 	ldr r0, arm7_data_038046dc @ =0x027fffe8
 	bl arm7_func_038046e0
@@ -505,7 +505,7 @@ arm7_func_038046a4: @ 0x038046a4
 	cmp r0, #0
 	bne .Larm7_038046ce
 	adds r0, r5, #0
-	bl arm7_func_038046ec
+	bl OS_LockCartridge_veneer
 	cmp r0, #0
 	bne .Larm7_038046d2
 .Larm7_038046ce:
@@ -527,8 +527,8 @@ arm7_func_038046e0: @ 0x038046e0
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, arm7_func_037fbee4
 
-	thumb_func_start arm7_func_038046ec
-arm7_func_038046ec: @ 0x038046ec
+	thumb_func_start OS_LockCartridge_veneer
+OS_LockCartridge_veneer: @ 0x038046ec
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_LockCartridge
@@ -609,11 +609,11 @@ arm7_func_03804754: @ 0x03804754
 	ldr r0, arm7_data_03804804 @ =0x03809168
 	ldrh r0, [r0, #2]
 	add r1, sp, #0
-	bl arm7_func_038046a4
+	bl OS_TryLockCartridge
 	cmp r0, #0
 	bne .Larm7_0380478e
 	ldr r0, [sp, #4]
-	bl arm7_func_037fe67c
+	bl OS_RestoreInterrupts_veneer
 	movs r0, r4
 	b .Larm7_038047f2
 .Larm7_0380478e:
@@ -666,7 +666,7 @@ arm7_func_03804754: @ 0x03804754
 	ldr r0, arm7_data_03804804 @ =0x03809168
 	ldrh r0, [r0, #2]
 	add r1, sp, #0
-	bl arm7_func_0380467c
+	bl CTRDGi_UnlockByProcessor
 	adds r0, r4, #0
 .Larm7_038047f2:
 	add sp, #0x10
@@ -728,7 +728,7 @@ arm7_func_03804848: @ 0x03804848
 	ldr r1, arm7_data_03804868 @ =0x03809168
 	ldr r2, arm7_data_0380486c @ =0x05000001
 	bl arm7_func_038028d0
-	bl arm7_func_03804870
+	bl OS_GetLockID
 	ldr r1, arm7_data_03804868 @ =0x03809168
 	strh r0, [r1, #2]
 	add sp, #4
@@ -739,8 +739,8 @@ arm7_data_03804868: @ 0x03804868
 arm7_data_0380486c: @ 0x0380486c
 	.word 0x05000001
 
-	thumb_func_start arm7_func_03804870
-arm7_func_03804870: @ 0x03804870
+	thumb_func_start OS_GetLockID
+OS_GetLockID: @ 0x03804870
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, arm7_func_037fbe1c
@@ -776,7 +776,7 @@ arm7_func_0380487c: @ 0x0380487c
 	adds r0, r4, #0
 	adds r1, r6, #0
 	adds r2, r7, #0
-	bl arm7_func_037fea2c
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bne .Larm7_038048a8
 	b .Larm7_038048c2
@@ -869,12 +869,12 @@ arm7_func_038048f0: @ 0x038048f0
 	b .Larm7_0380496a
 .Larm7_03804964:
 	adds r0, r4, #0
-	bl arm7_func_03802290
+	bl OS_Sleep_veneer
 .Larm7_0380496a:
 	adds r0, r6, #0
 	adds r1, r7, #0
 	adds r2, r5, #0
-	bl arm7_func_037fea2c
+	bl PXI_SendWordByFifo
 	cmp r0, #0
 	bne .Larm7_03804964
 .Larm7_03804978:
@@ -893,19 +893,19 @@ arm7_data_0380498c: @ 0x0380498c
 arm7_data_03804990: @ 0x03804990
 	.word arm7_data_0380593c
 
-	thumb_func_start arm7_func_03804994
-arm7_func_03804994: @ 0x03804994
+	thumb_func_start CTRDGi_IsNinLogoOfAgb
+CTRDGi_IsNinLogoOfAgb: @ 0x03804994
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
 	ldr r0, arm7_data_03804a00 @ =0x08000000
 	adds r5, r0, #4
 	movs r4, #1
-	bl arm7_func_03804870
+	bl OS_GetLockID
 	lsls r0, r0, #0x10
 	lsrs r7, r0, #0x10
 	adds r0, r7, #0
-	bl arm7_func_03804a08
+	bl OS_TryLockByWord_veneer
 	movs r3, #0
 	b .Larm7_038049e4
 .Larm7_038049b2:
@@ -942,7 +942,7 @@ arm7_func_03804994: @ 0x03804994
 	blt .Larm7_038049b2
 .Larm7_038049e8:
 	adds r0, r7, #0
-	bl arm7_func_03804698
+	bl OS_UnLockCartridge
 	adds r0, r7, #0
 	bl arm7_func_03804a14
 	adds r0, r4, #0
@@ -956,8 +956,8 @@ arm7_data_03804a00: @ 0x03804a00
 arm7_data_03804a04: @ 0x03804a04
 	.word 0x0000ffff
 
-	thumb_func_start arm7_func_03804a08
-arm7_func_03804a08: @ 0x03804a08
+	thumb_func_start OS_TryLockByWord_veneer
+OS_TryLockByWord_veneer: @ 0x03804a08
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_TryLockByWord
@@ -1008,7 +1008,7 @@ arm7_func_03804a34: @ 0x03804a34
 	cmp r0, #0
 	bne .Larm7_03804ac0
 .Larm7_03804a62:
-	bl arm7_func_037fe670
+	bl OS_DisableInterrupts_veneer
 	adds r6, r0, #0
 	ldr r0, arm7_data_03804b74 @ =0x03809170
 	ldr r0, [r0]
@@ -1027,7 +1027,7 @@ arm7_func_03804a34: @ 0x03804a34
 	bne .Larm7_03804a92
 	ldr r0, arm7_data_03804b7c @ =0x0380916c
 	ldrh r0, [r0]
-	bl arm7_func_038046ec
+	bl OS_LockCartridge_veneer
 	cmp r0, #0
 	bne .Larm7_03804aa8
 .Larm7_03804a92:
@@ -1038,7 +1038,7 @@ arm7_func_03804a34: @ 0x03804a34
 	bne .Larm7_03804aae
 	ldr r0, arm7_data_03804b7c @ =0x0380916c
 	ldrh r0, [r0]
-	bl arm7_func_03804b90
+	bl OS_TryLockByWord_IrqAndFiq_veneer
 	b .Larm7_03804aae
 .Larm7_03804aa8:
 	ldr r0, arm7_data_03804b80 @ =0x000080e8
@@ -1048,9 +1048,9 @@ arm7_func_03804a34: @ 0x03804a34
 	beq .Larm7_03804a76
 .Larm7_03804ab2:
 	ldr r0, arm7_data_03804b84 @ =0x0380919c
-	bl arm7_func_03801584
+	bl OS_CancelAlarm_veneer
 	adds r0, r6, #0
-	bl arm7_func_037fe67c
+	bl OS_RestoreInterrupts_veneer
 	b .Larm7_03804b6c
 .Larm7_03804ac0:
 	cmp r5, #0
@@ -1064,7 +1064,7 @@ arm7_func_03804a34: @ 0x03804a34
 	bne .Larm7_03804ae0
 	ldr r0, arm7_data_03804b7c @ =0x0380916c
 	ldrh r0, [r0]
-	bl arm7_func_038046ec
+	bl OS_LockCartridge_veneer
 	cmp r0, #0
 	bne .Larm7_03804b5e
 .Larm7_03804ae0:
@@ -1079,7 +1079,7 @@ arm7_func_03804a34: @ 0x03804a34
 	ldr r1, [r5, #8]
 	movs r2, #0
 	ldr r3, arm7_data_03804b88 @ =0x03804a35
-	bl arm7_func_03801624
+	bl OS_SetAlarm_veneer
 	movs r0, #0
 	str r0, [r5]
 	b .Larm7_03804b50
@@ -1099,7 +1099,7 @@ arm7_func_03804a34: @ 0x03804a34
 	ldr r1, [r1, #0x24]
 	movs r2, #0
 	ldr r3, arm7_data_03804b88 @ =0x03804a35
-	bl arm7_func_03801624
+	bl OS_SetAlarm_veneer
 	ldr r0, [r5]
 	adds3 r0, r0, 1
 	str r0, [r5]
@@ -1116,7 +1116,7 @@ arm7_func_03804a34: @ 0x03804a34
 	ldr r1, [r1, #0xc]
 	movs r2, #0
 	ldr r3, arm7_data_03804b88 @ =0x03804a35
-	bl arm7_func_03801624
+	bl OS_SetAlarm_veneer
 	ldr r0, [r5]
 	adds3 r0, r0, 1
 	str r0, [r5]
@@ -1125,7 +1125,7 @@ arm7_func_03804a34: @ 0x03804a34
 	bne .Larm7_03804b6c
 	ldr r0, arm7_data_03804b7c @ =0x0380916c
 	ldrh r0, [r0]
-	bl arm7_func_03804b90
+	bl OS_TryLockByWord_IrqAndFiq_veneer
 	b .Larm7_03804b6c
 .Larm7_03804b5e:
 	str r5, [sp]
@@ -1133,7 +1133,7 @@ arm7_func_03804a34: @ 0x03804a34
 	ldr r1, arm7_data_03804b8c @ =0x0000020b
 	movs r2, #0
 	ldr r3, arm7_data_03804b88 @ =0x03804a35
-	bl arm7_func_03801624
+	bl OS_SetAlarm_veneer
 .Larm7_03804b6c:
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -1154,8 +1154,8 @@ arm7_data_03804b88: @ 0x03804b88
 arm7_data_03804b8c: @ 0x03804b8c
 	.word 0x0000020b
 
-	thumb_func_start arm7_func_03804b90
-arm7_func_03804b90: @ 0x03804b90
+	thumb_func_start OS_TryLockByWord_IrqAndFiq_veneer
+OS_TryLockByWord_IrqAndFiq_veneer: @ 0x03804b90
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_TryLockByWord_IrqAndFiq
@@ -1210,8 +1210,8 @@ arm7_func_03804bc4: @ 0x03804bc4
 arm7_data_03804be8: @ 0x03804be8
 	.word 0x03809184
 
-	thumb_func_start arm7_func_03804bec
-arm7_func_03804bec: @ 0x03804bec
+	thumb_func_start CTRDGi_InitModuleInfo
+CTRDGi_InitModuleInfo: @ 0x03804bec
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r0, arm7_data_03804c68 @ =0x03809174
@@ -1226,7 +1226,7 @@ arm7_func_03804bec: @ 0x03804bec
 	cmp r0, #0
 	beq .Larm7_03804c60
 	ldr r0, arm7_data_03804c70 @ =0x00040000
-	bl arm7_func_03803bfc
+	bl OS_SetIrqMask_veneer
 	adds r5, r0, #0
 	ldr r1, arm7_data_03804c74 @ =0x04000208
 	ldrh r4, [r1]
@@ -1250,7 +1250,7 @@ arm7_func_03804bec: @ 0x03804bec
 	ldr r0, arm7_data_03804c84 @ =0x02000000
 	adds r0, r1, r0
 	adds3 r0, r0, 4
-	bl arm7_func_03804994
+	bl CTRDGi_IsNinLogoOfAgb
 	ldr r2, arm7_data_03804c88 @ =0x027ffc30
 	ldrb r1, [r2, #5]
 	movs r3, #1
@@ -1261,12 +1261,12 @@ arm7_func_03804bec: @ 0x03804bec
 	orrs r1, r0
 	strb r1, [r2, #5]
 	adds r0, r3, #0
-	bl arm7_func_03804650
+	bl CTRDGi_SendtoPxi
 	ldr r1, arm7_data_03804c74 @ =0x04000208
 	ldrh r0, [r1]
 	strh r4, [r1]
 	adds r0, r5, #0
-	bl arm7_func_03803bfc
+	bl OS_SetIrqMask_veneer
 .Larm7_03804c60:
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -1295,10 +1295,10 @@ arm7_data_03804c88: @ 0x03804c88
 arm7_func_03804c8c: @ 0x03804c8c
 	push {lr}
 	sub sp, #4
-	bl arm7_func_03804d08
-	bl arm7_func_03804d14
+	bl OS_InitTick_veneer
+	bl OS_InitAlarm_veneer
 	ldr r0, arm7_data_03804cec @ =0x0380919c
-	bl arm7_func_037fecc8
+	bl OS_CreateAlarm_veneer
 	ldr r0, arm7_data_03804cf0 @ =0x03809180
 	ldr r1, [r0]
 	cmp r1, #0
@@ -1306,27 +1306,27 @@ arm7_func_03804c8c: @ 0x03804c8c
 	movs r1, #1
 	str r1, [r0]
 	bl arm7_func_03804848
-	bl arm7_func_03804870
+	bl OS_GetLockID
 	movs r1, #2
 	mvns r1, r1
 	cmp r0, r1
 	beq .Larm7_03804ce6
 	ldr r1, arm7_data_03804cf4 @ =0x0380916c
 	strh r0, [r1]
-	bl arm7_func_037fe94c
+	bl PXI_Init
 	movs r0, #0xd
 	ldr r1, arm7_data_03804cf8 @ =0x03804bc5
-	bl arm7_func_037feae0
-	bl arm7_func_03804bec
+	bl PXI_SetFifoRecvCallback
+	bl CTRDGi_InitModuleInfo
 	movs r0, #0xd
 	ldr r1, arm7_data_03804cfc @ =0x03804ba9
-	bl arm7_func_037feae0
+	bl PXI_SetFifoRecvCallback
 	movs r0, #0x10
 	ldr r1, arm7_data_03804d00 @ =0x03804b9d
-	bl arm7_func_037feae0
+	bl PXI_SetFifoRecvCallback
 	movs r0, #0x11
 	ldr r1, arm7_data_03804d04 @ =0x0380487d
-	bl arm7_func_037feae0
+	bl PXI_SetFifoRecvCallback
 .Larm7_03804ce6:
 	add sp, #4
 	pop {r3}
@@ -1346,14 +1346,14 @@ arm7_data_03804d00: @ 0x03804d00
 arm7_data_03804d04: @ 0x03804d04
 	.word arm7_func_0380487c
 
-	thumb_func_start arm7_func_03804d08
-arm7_func_03804d08: @ 0x03804d08
+	thumb_func_start OS_InitTick_veneer
+OS_InitTick_veneer: @ 0x03804d08
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_InitTick
 
-	thumb_func_start arm7_func_03804d14
-arm7_func_03804d14: @ 0x03804d14
+	thumb_func_start OS_InitAlarm_veneer
+OS_InitAlarm_veneer: @ 0x03804d14
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_InitAlarm
@@ -1930,7 +1930,7 @@ WMSP_ReturnResult2Wm9: @ 0x038057c8
 	mov r0, r5
 	mov r1, r7
 	mov r2, r4
-	bl PXI_SendWordByFifo
+	bl PXI_SendWordByFifo_veneer
 	cmp r0, #0
 	blt .Larm7_038057e4
 	ldr r0, arm7_data_03805818 @ =0x027f9a18

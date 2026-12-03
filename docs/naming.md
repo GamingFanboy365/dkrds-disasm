@@ -146,6 +146,15 @@ functions in ARM9 and ARM7 (PM, CTRDG, WM internals, the ARM7 WL driver,
 1. Anchors: a reference function and one of ours that load the same
    non-empty set of string literals, unique on both sides; and functions
    whose names already agree.
+   Where nothing is named yet, two more kinds of seed: an unnamed
+   function whose calls agree with exactly one reference function (every
+   named callee in place, at least two of them and one rarely called;
+   with inlining, every named call of ours in order inside the
+   reference's), when no other function of ours agrees with it; and a
+   function with five or more calls whose pattern of repeated callees is
+   unique on both sides. Calls include function addresses loaded as
+   literals (callbacks, scene handlers), and a call through a veneer
+   counts as a call to its target.
 2. Between two anchors from the same object, functions are paired by
    position when both sides have the same count in between and every size
    fits (Thumb is roughly 0.3-1.25x the ARM size). Where the counts
@@ -175,3 +184,19 @@ reference name where the match holds: e.g. the earlier guesses
 `MD5_Update`/`SHA1_Update` are CPS's own `CPSi_md5_calc`/`CPSi_sha1_calc`,
 and `SOCLi_Read`/`SOCLi_Write` are `SOCL_ReadFrom`/`SOCL_WriteTo`. Static
 duplicates such as the several `initGraphics` keep their descriptive names.
+
+The SDK's multiboot-parent sample (`mbp.c`) also exists twice: inside
+libdwcutil as `dwc_mov_mbp.o` (`DWCi_MOV_MBP_*`, named in ov05) and as the
+game's own copy in ARM9 game code, which calls the game heap instead. That
+copy keeps the sample's `MBP_*` names and is not given the DWC ones.
+
+## 9. Veneers
+
+The linker reaches far or other-mode code through small stubs: `ldr ip,
+[pc]; bx ip; .word target` and, from Thumb, `bx pc; nop; ldr pc, [pc,
+#-4]; .word target`. The function name belongs to the target; the stub is
+`<name>_veneer`. Earlier passes had given a few stubs the name itself
+(`SPI_Lock`, `PXI_Init`, `SND_Shutdown`, ...); those names moved to the
+targets. One stub showed that the ARM7 function first called
+`OS_JamMessage` is `OS_ReadMessage` (no wakeup, no index modulo; `OS_JamMessage`
+is not linked).
