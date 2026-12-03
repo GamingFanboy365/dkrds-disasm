@@ -7578,8 +7578,8 @@ func_02068878: @ 0x02068878
 	.word 0xe272201f, 0x312fff1e, 0xe1c11213, 0xe2800001
 	.word 0xeafffff9, 0xe16f0f10, 0xe12fff1e
 
-	thumb_func_start func_020688bc
-func_020688bc: @ 0x020688bc
+	thumb_func_start WcmWmcbReset
+WcmWmcbReset: @ 0x020688bc
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	ldrh r0, [r0, #2]
@@ -7673,8 +7673,8 @@ data_02068acc: @ 0x02068acc
 data_02068ad0: @ 0x02068ad0
 	.word 0x00002260, 0x000008f5, 0x000008fb, 0x000022f8
 	.word 0x00002170, 0x00002264, 0x000c0000, 0x00030000
-	.word func_02068d80, 0x00002140, 0x0000091c, 0x00000925
-	.word 0x0000092d, 0x00000935, 0x0000093c, func_020691bc
+	.word WcmWmcbConnect, 0x00002140, 0x0000091c, 0x00000925
+	.word 0x0000092d, 0x00000935, 0x0000093c, WcmWmcbCommon
 	.word 0x0000094a, 0x00000953
 data_02068b18: @ 0x02068b18
 	.word 0x00000959

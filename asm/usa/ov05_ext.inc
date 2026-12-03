@@ -67,20 +67,20 @@
 	.thumb_set WCM_GetPhase, 0x02069909
 	.thumb_set WCM_TerminateAsync, 0x02069931
 	.thumb_set WCM_DisconnectAsync, 0x02069abd
-	.thumb_set func_02069b90, 0x02069b91
-	.thumb_set func_02069d30, 0x02069d31
-	.thumb_set func_02069ed0, 0x02069ed1
-	.thumb_set func_02069ef0, 0x02069ef1
-	.thumb_set func_02069fa8, 0x02069fa9
-	.thumb_set func_0206a134, 0x0206a135
-	.thumb_set func_0206a17c, 0x0206a17d
+	.thumb_set WCM_ConnectAsync, 0x02069b91
+	.thumb_set WCM_EndSearchAsync, 0x02069d31
+	.thumb_set WCM_SearchAsync, 0x02069ed1
+	.thumb_set WCM_CleanupAsync, 0x02069ef1
+	.thumb_set WCM_StartupAsync, 0x02069fa9
+	.thumb_set WCM_Finish, 0x0206a135
+	.thumb_set WCM_Init, 0x0206a17d
 	.thumb_set func_0206a494, 0x0206a495
 	.thumb_set func_0206a4e8, 0x0206a4e9
 	.thumb_set func_0206a550, 0x0206a551
 	.thumb_set func_0206a5a0, 0x0206a5a1
 	.thumb_set WCM_GetApEssid, 0x0206a7c9
 	.thumb_set WCM_GetApMacAddress, 0x0206a81d
-	.thumb_set func_0206a9f0, 0x0206a9f1
+	.thumb_set WCM_GetLinkLevel, 0x0206a9f1
 	.thumb_set MATH_MD5GetHash, 0x0206aa4d
 	.thumb_set MATH_MD5Update, 0x0206aa55
 	.thumb_set MATH_MD5Init, 0x0206aa5d
@@ -274,8 +274,8 @@
 	.thumb_set WM_GetLinkLevel, 0x0207b06d
 	.thumb_set WM_GetDispersionBeaconPeriod, 0x0207b0cd
 	.thumb_set WM_GetDispersionScanPeriod, 0x0207b115
-	.thumb_set func_0207b15c, 0x0207b15d
-	.thumb_set func_0207b224, 0x0207b225
+	.thumb_set WM_GetOtherElements, 0x0207b15d
+	.thumb_set WM_GetNextTgid, 0x0207b225
 	.thumb_set WM_Initialize, 0x0207b31d
 	.thumb_set WM_Reset, 0x0207b355
 	.thumb_set WM_End, 0x0207b379
@@ -293,18 +293,18 @@
 	.thumb_set WM_EndKeySharing, 0x0207c3d9
 	.thumb_set WM_SetWEPKey, 0x0207c3e1
 	.thumb_set WM_MeasureChannel, 0x0207c555
-	.thumb_set func_0207c5e8, 0x0207c5e9
-	.thumb_set func_0207c608, 0x0207c609
+	.thumb_set MB_CommSetParentStateCallback, 0x0207c5e9
+	.thumb_set MB_CommGetChildUser, 0x0207c609
 	.thumb_set func_0207c664, 0x0207c665
-	.thumb_set func_0207c69c, 0x0207c69d
-	.thumb_set func_0207d364, 0x0207d365
-	.thumb_set func_0207d3b8, 0x0207d3b9
-	.thumb_set func_0207d720, 0x0207d721
-	.thumb_set func_0207ee24, 0x0207ee25
-	.thumb_set func_0207efc8, 0x0207efc9
-	.thumb_set func_0207f234, 0x0207f235
+	.thumb_set MB_CommResponseRequest, 0x0207c69d
+	.thumb_set MB_GetSegmentLength, 0x0207d365
+	.thumb_set MB_ReadSegment, 0x0207d3b9
+	.thumb_set MB_RegisterFile, 0x0207d721
+	.thumb_set MB_Init, 0x0207ee25
+	.thumb_set MB_SetParentCommParam, 0x0207efc9
+	.thumb_set MB_StartParentFromIdle, 0x0207f235
 	.thumb_set func_0207f300, 0x0207f301
-	.thumb_set func_0207f32c, 0x0207f32d
+	.thumb_set MB_DisconnectChild, 0x0207f32d
 	.thumb_set MATHi_CRC16InitTableRev, 0x0208030d
 	.thumb_set MATH_CalcCRC16, 0x020803e1
 	.thumb_set func_020805ac, 0x020805ad

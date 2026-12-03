@@ -2512,8 +2512,8 @@ func_02069f68: @ 0x02069f68
 	.word 0xe272201f, 0x312fff1e, 0xe1c11213, 0xe2800001
 	.word 0xeafffff9, 0xe16f0f10, 0xe12fff1e
 
-	thumb_func_start func_02069fac
-func_02069fac: @ 0x02069fac
+	thumb_func_start WcmWmcbReset
+WcmWmcbReset: @ 0x02069fac
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	ldrh r0, [r0, #2]
@@ -2607,16 +2607,16 @@ data_0206a1bc: @ 0x0206a1bc
 data_0206a1c0: @ 0x0206a1c0
 	.word 0x00002260, 0x000008f5, 0x000008fb, 0x000022f8
 	.word 0x00002170, 0x00002264, 0x000c0000, 0x00030000
-	.word func_0206a470, 0x00002140, 0x0000091c, 0x00000925
-	.word 0x0000092d, 0x00000935, 0x0000093c, func_0206a8ac
+	.word WcmWmcbConnect, 0x00002140, 0x0000091c, 0x00000925
+	.word 0x0000092d, 0x00000935, 0x0000093c, WcmWmcbCommon
 	.word 0x0000094a, 0x00000953
 data_0206a208: @ 0x0206a208
 	.word 0x00000959
 data_0206a20c: @ 0x0206a20c
 	.word 0x00000960
 
-	thumb_func_start func_0206a210
-func_0206a210: @ 0x0206a210
+	thumb_func_start WcmWmcbEndDCF
+WcmWmcbEndDCF: @ 0x0206a210
 	push {lr}
 	sub sp, #4
 	ldrh r0, [r0, #2]
@@ -2655,14 +2655,14 @@ func_0206a210: @ 0x0206a210
 	pop {r3}
 	bx r3
 data_0206a2dc: @ 0x0206a2dc
-	.word 0x020d73cc, 0x00002260, func_0206a3c8
+	.word 0x020d73cc, 0x00002260, WcmWmcbDisconnect
 data_0206a2e8: @ 0x0206a2e8
 	.word 0x00002140, 0x000008b4, 0x000008c0
 data_0206a2f4: @ 0x0206a2f4
 	.word 0x000008d3
 
-	thumb_func_start func_0206a2f8
-func_0206a2f8: @ 0x0206a2f8
+	thumb_func_start WcmWmcbStartDCF
+WcmWmcbStartDCF: @ 0x0206a2f8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #2]
@@ -2710,7 +2710,7 @@ func_0206a2f8: @ 0x0206a2f8
 	asrs r0, r0, #8
 	lsls r0, r0, #0x18
 	lsrs r0, r0, #0x18
-	bl func_0206c004
+	bl WCMi_ShelterRssi
 	ldr r0, [r4, #8]
 	ldr r1, data_0206a3bc @ =0x00000620
 	blx DC_InvalidateRange
@@ -2763,8 +2763,8 @@ data_0206a3c0: @ 0x0206a3c0
 data_0206a3c4: @ 0x0206a3c4
 	.word 0x0000088c
 
-	thumb_func_start func_0206a3c8
-func_0206a3c8: @ 0x0206a3c8
+	thumb_func_start WcmWmcbDisconnect
+WcmWmcbDisconnect: @ 0x0206a3c8
 	push {lr}
 	sub sp, #4
 	ldrh r0, [r0, #2]
@@ -2805,8 +2805,8 @@ data_0206a464: @ 0x0206a464
 data_0206a46c: @ 0x0206a46c
 	.word 0x0000084f
 
-	thumb_func_start func_0206a470
-func_0206a470: @ 0x0206a470
+	thumb_func_start WcmWmcbConnect
+WcmWmcbConnect: @ 0x0206a470
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrh r0, [r4, #2]
@@ -2862,15 +2862,15 @@ func_0206a470: @ 0x0206a470
 	.byte 0xc0, 0x46
 data_0206a610: @ 0x0206a610
 	.word 0x020d73cc, 0x00002260, 0x00002282, 0x00002280
-	.word 0x000007d7, func_0206a2f8, 0x00001500, 0x00000620
+	.word 0x000007d7, WcmWmcbStartDCF, 0x00001500, 0x00000620
 data_0206a630: @ 0x0206a630
 	.word 0x00002140, 0x000007ed, 0x000007f6, 0x00000804
 	.word 0x000022f8
 data_0206a644: @ 0x0206a644
 	.word 0x0000081b
 
-	thumb_func_start func_0206a648
-func_0206a648: @ 0x0206a648
+	thumb_func_start WcmWmcbEndScan
+WcmWmcbEndScan: @ 0x0206a648
 	push {lr}
 	sub sp, #4
 	ldrh r0, [r0, #2]
@@ -2901,8 +2901,8 @@ func_0206a648: @ 0x0206a648
 data_0206a6a8: @ 0x0206a6a8
 	.word 0x00000793
 
-	thumb_func_start func_0206a6ac
-func_0206a6ac: @ 0x0206a6ac
+	thumb_func_start WcmWmcbScanEx
+WcmWmcbScanEx: @ 0x0206a6ac
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
@@ -2960,13 +2960,13 @@ func_0206a6ac: @ 0x0206a6ac
 	.word 0x020d73cc, 0x00002260, 0x00000704, 0x00002280
 	.word 0x00002288, 0x0000228c, 0x0000071a, 0x00002264
 	.word 0x00c00000, 0x00003ffe, 0x00002284, 0x00000728
-	.word 0x0000228e, func_0206a6ac, func_0206a648, 0x00000753
+	.word 0x0000228e, WcmWmcbScanEx, WcmWmcbEndScan, 0x00000753
 	.word 0x0000075c
 data_0206a8a8: @ 0x0206a8a8
 	.word 0x0000076d
 
-	thumb_func_start func_0206a8ac
-func_0206a8ac: @ 0x0206a8ac
+	thumb_func_start WcmWmcbCommon
+WcmWmcbCommon: @ 0x0206a8ac
 	push {r4, lr}
 	sub sp, #8
 	movs r1, #0x14
@@ -3033,10 +3033,10 @@ func_0206a8ac: @ 0x0206a8ac
 	pop {r3}
 	bx r3
 	.byte 0xc0, 0x46
-	.word func_0206a8ac, 0x00000663, 0x0000066c, 0x00000673
+	.word WcmWmcbCommon, 0x00000663, 0x0000066c, 0x00000673
 data_0206aaa8: @ 0x0206aaa8
 	.word 0x020d73cc, 0x00002250, 0x00002251, 0x00002200
-	.word 0x00002264, 0x000c0000, 0x00030000, func_0206a470
+	.word 0x00002264, 0x000c0000, 0x00030000, WcmWmcbConnect
 data_0206aac8: @ 0x0206aac8
 	.word 0x00002140
 data_0206aacc: @ 0x0206aacc
@@ -3044,8 +3044,8 @@ data_0206aacc: @ 0x0206aacc
 data_0206aadc: @ 0x0206aadc
 	.word 0x000006e8
 
-	thumb_func_start func_0206aae0
-func_0206aae0: @ 0x0206aae0
+	thumb_func_start WcmWmcbIndication
+WcmWmcbIndication: @ 0x0206aae0
 	push {lr}
 	sub sp, #4
 	ldrh r1, [r0, #2]
@@ -3118,7 +3118,7 @@ data_0206ab80: @ 0x0206ab80
 data_0206ab84: @ 0x0206ab84
 	.word 0x0000226b
 data_0206ab88: @ 0x0206ab88
-	.word func_02069fac
+	.word WcmWmcbReset
 data_0206ab8c: @ 0x0206ab8c
 	.word 0x00000610
 
@@ -3806,8 +3806,8 @@ WCM_TerminateAsync: @ 0x0206b020
 data_0206b194: @ 0x0206b194
 	.word 0x020d73cc
 data_0206b198: @ 0x0206b198
-	.word 0x00002260, 0x00002280, 0x0000226b, func_0206a8ac
-	.word func_02069fac
+	.word 0x00002260, 0x00002280, 0x0000226b, WcmWmcbCommon
+	.word WcmWmcbReset
 
 	thumb_func_start WCM_DisconnectAsync
 WCM_DisconnectAsync: @ 0x0206b1ac
@@ -3913,10 +3913,10 @@ data_0206b274: @ 0x0206b274
 data_0206b278: @ 0x0206b278
 	.word 0x00002280
 data_0206b27c: @ 0x0206b27c
-	.word func_0206a210
+	.word WcmWmcbEndDCF
 
-	thumb_func_start func_0206b280
-func_0206b280: @ 0x0206b280
+	thumb_func_start WCM_ConnectAsync
+WCM_ConnectAsync: @ 0x0206b280
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -4120,12 +4120,12 @@ data_0206b410: @ 0x0206b410
 data_0206b414: @ 0x0206b414
 	.word 0x0000ffff
 data_0206b418: @ 0x0206b418
-	.word func_0206a8ac
+	.word WcmWmcbCommon
 data_0206b41c: @ 0x0206b41c
 	.word 0x00002280
 
-	thumb_func_start func_0206b420
-func_0206b420: @ 0x0206b420
+	thumb_func_start WCM_EndSearchAsync
+WCM_EndSearchAsync: @ 0x0206b420
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
@@ -4190,8 +4190,8 @@ data_0206b498: @ 0x0206b498
 data_0206b49c: @ 0x0206b49c
 	.word 0x00002280
 
-	thumb_func_start func_0206b4a0
-func_0206b4a0: @ 0x0206b4a0
+	thumb_func_start WCM_BeginSearchAsync
+WCM_BeginSearchAsync: @ 0x0206b4a0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -4327,12 +4327,12 @@ data_0206b5b0: @ 0x0206b5b0
 data_0206b5b4: @ 0x0206b5b4
 	.word 0x00002284
 data_0206b5b8: @ 0x0206b5b8
-	.word func_0206a6ac
+	.word WcmWmcbScanEx
 data_0206b5bc: @ 0x0206b5bc
 	.word 0x00002280
 
-	thumb_func_start func_0206b5c0
-func_0206b5c0: @ 0x0206b5c0
+	thumb_func_start WCM_SearchAsync
+WCM_SearchAsync: @ 0x0206b5c0
 	push {lr}
 	sub sp, #4
 	cmp r0, #0
@@ -4340,18 +4340,18 @@ func_0206b5c0: @ 0x0206b5c0
 	cmp r1, #0
 	bne .L0206b5d6
 .L0206b5cc:
-	bl func_0206b420
+	bl WCM_EndSearchAsync
 	add sp, #4
 	pop {r3}
 	bx r3
 .L0206b5d6:
-	bl func_0206b4a0
+	bl WCM_BeginSearchAsync
 	add sp, #4
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206b5e0
-func_0206b5e0: @ 0x0206b5e0
+	thumb_func_start WCM_CleanupAsync
+WCM_CleanupAsync: @ 0x0206b5e0
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
@@ -4438,12 +4438,12 @@ data_0206b688: @ 0x0206b688
 data_0206b68c: @ 0x0206b68c
 	.word 0x00002260
 data_0206b690: @ 0x0206b690
-	.word func_0206a8ac
+	.word WcmWmcbCommon
 data_0206b694: @ 0x0206b694
 	.word 0x00002280
 
-	thumb_func_start func_0206b698
-func_0206b698: @ 0x0206b698
+	thumb_func_start WCM_StartupAsync
+WCM_StartupAsync: @ 0x0206b698
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -4539,10 +4539,10 @@ data_0206b80c: @ 0x0206b80c
 data_0206b810: @ 0x0206b810
 	.word 0x00002260
 data_0206b814: @ 0x0206b814
-	.word 0x0000226c, func_0206aae0, func_0206a8ac, 0x00002280
+	.word 0x0000226c, WcmWmcbIndication, WcmWmcbCommon, 0x00002280
 
-	thumb_func_start func_0206b824
-func_0206b824: @ 0x0206b824
+	thumb_func_start WCM_Finish
+WCM_Finish: @ 0x0206b824
 	push {lr}
 	sub sp, #4
 	blx OS_DisableInterrupts
@@ -4578,8 +4578,8 @@ data_0206b864: @ 0x0206b864
 data_0206b868: @ 0x0206b868
 	.word 0x00002260
 
-	thumb_func_start func_0206b86c
-func_0206b86c: @ 0x0206b86c
+	thumb_func_start WCM_Init
+WCM_Init: @ 0x0206b86c
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -5563,8 +5563,8 @@ data_0206bffc: @ 0x0206bffc
 data_0206c000: @ 0x0206c000
 	.word 0x020d73dc
 
-	thumb_func_start func_0206c004
-func_0206c004: @ 0x0206c004
+	thumb_func_start WCMi_ShelterRssi
+WCMi_ShelterRssi: @ 0x0206c004
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r1, #2
@@ -5615,11 +5615,11 @@ data_0206c05c: @ 0x0206c05c
 data_0206c060: @ 0x0206c060
 	.word 0x020d7400
 
-	thumb_func_start func_0206c064
-func_0206c064: @ 0x0206c064
+	thumb_func_start WcmGetLinkLevel
+WcmGetLinkLevel: @ 0x0206c064
 	push {lr}
 	sub sp, #4
-	bl func_0206c08c
+	bl WCMi_GetRssiAverage
 	movs r1, #0
 	cmp r0, #0x1c
 	blo .L0206c076
@@ -5640,8 +5640,8 @@ func_0206c064: @ 0x0206c064
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206c08c
-func_0206c08c: @ 0x0206c08c
+	thumb_func_start WCMi_GetRssiAverage
+WCMi_GetRssiAverage: @ 0x0206c08c
 	push {r4, lr}
 	movs r0, #0
 	ldr r1, data_0206c0d8 @ =0x020d73fc
@@ -5688,8 +5688,8 @@ data_0206c0d8: @ 0x0206c0d8
 data_0206c0dc: @ 0x0206c0dc
 	.word 0x020d7400
 
-	thumb_func_start func_0206c0e0
-func_0206c0e0: @ 0x0206c0e0
+	thumb_func_start WCM_GetLinkLevel
+WCM_GetLinkLevel: @ 0x0206c0e0
 	push {r4, r5, lr}
 	sub sp, #4
 	blx OS_DisableInterrupts
@@ -5702,7 +5702,7 @@ func_0206c0e0: @ 0x0206c0e0
 	ldr r0, [r0, r1]
 	cmp r0, #9
 	bne .L0206c102
-	bl func_0206c064
+	bl WcmGetLinkLevel
 	adds r4, r0, #0
 .L0206c102:
 	adds r0, r5, #0

@@ -940,8 +940,8 @@ data_02079250: @ 0x02079250
 data_02079254: @ 0x02079254
 	.word 0x020da660
 
-	thumb_func_start func_02079258
-func_02079258: @ 0x02079258
+	thumb_func_start PM_DeletePreSleepCallback
+PM_DeletePreSleepCallback: @ 0x02079258
 	ldr r3, data_02079260 @ =0x020791e9
 	adds r1, r0, #0
 	ldr r0, data_02079264 @ =0x020da658
@@ -951,8 +951,8 @@ data_02079260: @ 0x02079260
 data_02079264: @ 0x02079264
 	.word 0x020da658
 
-	thumb_func_start func_02079268
-func_02079268: @ 0x02079268
+	thumb_func_start PM_DeletePostSleepCallback
+PM_DeletePostSleepCallback: @ 0x02079268
 	ldr r3, data_02079270 @ =0x020791e9
 	adds r1, r0, #0
 	ldr r0, data_02079274 @ =0x020da660
@@ -5154,8 +5154,8 @@ WM_GetDispersionScanPeriod: @ 0x0207b114
 data_0207b158: @ 0x0207b158
 	.word 0x027ffc3c
 
-	thumb_func_start func_0207b15c
-func_0207b15c: @ 0x0207b15c
+	thumb_func_start WM_GetOtherElements
+WM_GetOtherElements: @ 0x0207b15c
 	push {r3, r4, r5, r6, r7}
 	sub sp, #0x84
 	adds r2, r0, #0
@@ -5267,8 +5267,8 @@ func_0207b15c: @ 0x0207b15c
 	pop {r3, r4, r5, r6, r7}
 	bx lr
 
-	thumb_func_start func_0207b224
-func_0207b224: @ 0x0207b224
+	thumb_func_start WM_GetNextTgid
+WM_GetNextTgid: @ 0x0207b224
 	push {lr}
 	sub sp, #0xc
 	ldr r0, data_0207b268 @ =0x0209dc6c
@@ -7914,8 +7914,8 @@ func_0207c5cc: @ 0x0207c5cc
 	mvns r0, r0
 	bx lr
 
-	thumb_func_start func_0207c5e8
-func_0207c5e8: @ 0x0207c5e8
+	thumb_func_start MB_CommSetParentStateCallback
+MB_CommSetParentStateCallback: @ 0x0207c5e8
 	push {r4, lr}
 	adds r4, r0, #0
 	blx OS_DisableInterrupts
@@ -7931,8 +7931,8 @@ data_0207c600: @ 0x0207c600
 data_0207c604: @ 0x0207c604
 	.word 0x000014e4
 
-	thumb_func_start func_0207c608
-func_0207c608: @ 0x0207c608
+	thumb_func_start MB_CommGetChildUser
+MB_CommGetChildUser: @ 0x0207c608
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	blx OS_DisableInterrupts
@@ -8007,8 +8007,8 @@ data_0207c694: @ 0x0207c694
 data_0207c698: @ 0x0207c698
 	.word 0x000014e8
 
-	thumb_func_start func_0207c69c
-func_0207c69c: @ 0x0207c69c
+	thumb_func_start MB_CommResponseRequest
+MB_CommResponseRequest: @ 0x0207c69c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0

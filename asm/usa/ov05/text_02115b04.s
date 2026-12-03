@@ -4117,7 +4117,7 @@ ov05_func_02117f50: @ 0x02117f50
 	ldr r0, ov05_data_0211802c @ =0x02145a2c
 	ldr r0, [r0]
 	ldr r1, ov05_data_02118040 @ =0x00002300
-	bl func_0206a17c
+	bl WCM_Init
 	cmp r0, #0
 	beq .Lov05_02117fd0
 	adds r0, r4, #0
@@ -4139,7 +4139,7 @@ ov05_func_02117f50: @ 0x02117f50
 	ldr r0, ov05_data_02118028 @ =0x021459f8
 	ldr r0, [r0]
 	ldr r1, ov05_data_02118044 @ =0x0211837d
-	bl func_02069fa8
+	bl WCM_StartupAsync
 	cmp r0, #3
 	beq .Lov05_02117ffc
 	adds r0, r4, #0
@@ -4243,7 +4243,7 @@ ov05_func_02118048: @ 0x02118048
 	ldr r1, [r1]
 	ldr r2, ov05_data_021180e8 @ =0x02145a48
 	ldr r2, [r2]
-	bl func_02069b90
+	bl WCM_ConnectAsync
 	cmp r0, #3
 	bne .Lov05_021180d6
 	movs r1, #8
@@ -4283,7 +4283,7 @@ ov05_func_021180f8: @ 0x021180f8
 	ldr r0, [r0]
 	cmp r0, #3
 	bne .Lov05_02118132
-	bl func_02069ef0
+	bl WCM_CleanupAsync
 	cmp r0, #3
 	beq .Lov05_0211811e
 	adds r0, r4, #0
@@ -4444,7 +4444,7 @@ ov05_func_021181a0: @ 0x021181a0
 	ldr r1, [r1]
 	ldr r2, ov05_data_0211828c @ =0x02145a50
 	ldr r2, [r2]
-	bl func_02069ed0
+	bl WCM_SearchAsync
 	cmp r0, #3
 	bne .Lov05_0211827c
 	movs r1, #6

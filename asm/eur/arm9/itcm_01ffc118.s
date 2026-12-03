@@ -4469,7 +4469,7 @@ func_01fffa94: @ 0x01fffa94
 	ldr r0, data_01fffac4 @ =0x04000208
 	mov r1, #0
 	strh r1, [r0]
-	bl func_01fffba8
+	bl OSi_ReloadRomData
 	bl func_01fffac8
 	pop {r3, pc}
 data_01fffac0: @ 0x01fffac0
@@ -4550,8 +4550,8 @@ func_01fffb94: @ 0x01fffb94
 	blt .L01fffb98
 	bx lr
 
-	arm_func_start func_01fffba8
-func_01fffba8: @ 0x01fffba8
+	arm_func_start OSi_ReloadRomData
+OSi_ReloadRomData: @ 0x01fffba8
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r1, data_01fffc48 @ =0x027ffc2c
 	ldr r4, [r1]
@@ -4560,7 +4560,7 @@ func_01fffba8: @ 0x01fffba8
 	mov r0, r4
 	add r1, r1, #0x1d4
 	mov r2, #0x160
-	bl func_01fffc50
+	bl OSi_ReadCardRom32
 .L01fffbcc:
 	ldr r0, data_01fffc4c @ =0x027ffe20
 	ldr r5, [r0]
@@ -4588,19 +4588,19 @@ func_01fffba8: @ 0x01fffba8
 	mov r0, r5
 	mov r1, r6
 	mov r2, r7
-	bl func_01fffc50
+	bl OSi_ReadCardRom32
 	mov r1, sb
 	mov r2, sl
 	add r0, r8, r4
-	bl func_01fffc50
+	bl OSi_ReadCardRom32
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 data_01fffc48: @ 0x01fffc48
 	.word 0x027ffc2c
 data_01fffc4c: @ 0x01fffc4c
 	.word 0x027ffe20
 
-	arm_func_start func_01fffc50
-func_01fffc50: @ 0x01fffc50
+	arm_func_start OSi_ReadCardRom32
+OSi_ReadCardRom32: @ 0x01fffc50
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	ldr r4, data_01fffd14 @ =0x027ffe60
 	ldr r3, data_01fffd18 @ =0x000001ff

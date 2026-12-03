@@ -4077,7 +4077,7 @@ func_02019db0: @ 0x02019db0
 	ldr r1, data_02019de0 @ =0x7fffffff
 	ldr r0, data_02019de4 @ =0x020d2980
 	str r1, [r0, #0x48]
-	bl func_020817fc
+	bl VIB_IsCartridgeEnabled
 	cmp r0, #0
 	beq .L02019dde
 	bl OS_InitTick
@@ -4099,7 +4099,7 @@ data_02019de4: @ 0x02019de4
 	thumb_func_start func_02019de8
 func_02019de8: @ 0x02019de8
 	push {r3, lr}
-	bl func_020817fc
+	bl VIB_IsCartridgeEnabled
 	cmp r0, #0
 	beq .L02019df6
 	movs r0, #1
@@ -4133,7 +4133,7 @@ func_02019dfc: @ 0x02019dfc
 .L02019e22:
 	ldr r1, data_02019e3c @ =0x7fffffff
 	str r1, [r0, #0x48]
-	bl func_020817dc
+	bl VIB_StopPulse
 .L02019e2a:
 	ldr r0, data_02019e34 @ =0x020d2980
 	ldr r1, [r0, #4]
@@ -4195,7 +4195,7 @@ func_02019e7c: @ 0x02019e7c
 	beq .L02019e8e
 	movs r1, #0
 	str r1, [r0, #4]
-	bl func_020817dc
+	bl VIB_StopPulse
 .L02019e8e:
 	pop {r3, pc}
 data_02019e90: @ 0x02019e90
@@ -7179,7 +7179,7 @@ func_0201b58c: @ 0x0201b58c
 	cmp r4, #0x10
 	blt .L0201b5ac
 	bl func_0201b5cc
-	bl func_0206dd14
+	bl NNS_SndUpdateDriverInfo
 	pop {r3, r4, r5, pc}
 data_0201b5c4: @ 0x0201b5c4
 	.word 0x020d2a78
@@ -7212,7 +7212,7 @@ data_0201b5e8: @ 0x0201b5e8
 func_0201b5ec: @ 0x0201b5ec
 	push {r3, lr}
 	bl NNS_SndMain
-	bl func_0206dd14
+	bl NNS_SndUpdateDriverInfo
 	pop {r3, pc}
 
 	thumb_func_start func_0201b5f8
@@ -7794,7 +7794,7 @@ func_0201b9e8: @ 0x0201b9e8
 data_0201b9f4: @ 0x0201b9f4
 	.word 0x020d2cbc
 data_0201b9f8: @ 0x0201b9f8
-	.word func_0206df50
+	.word NNS_SndWaveOutSetPan
 
 	thumb_func_start func_0201b9fc
 func_0201b9fc: @ 0x0201b9fc
@@ -7922,7 +7922,7 @@ func_0201ba2c: @ 0x0201ba2c
 	movs r0, #0xba
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
-	bl func_0206defc
+	bl NNS_SndWaveOutIsPlaying
 	cmp r0, #0
 	bne .L0201baf6
 	movs r0, #0xba

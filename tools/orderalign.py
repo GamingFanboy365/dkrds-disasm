@@ -371,15 +371,39 @@ def main():
     for i, f in enumerate(ours):
         if f[1] in refbyname:
             match[i] = refbyname[f[1]]
+    def fits(f, r):
+        if r[3] is None:
+            return True
+        return 0.3 * r[3] <= f[2] <= 1.25 * r[3] + 8
+    # 2b. call-list anchors: an unnamed function whose calls agree with
+    #     exactly one reference function (same length, every named callee in
+    #     the same place, at least two named callees and one of them not a
+    #     common helper), when no other unnamed function agrees with it
+    callers = collections.Counter(c for r in refs for c in set(r[4]))
+    def agrees(oc, rc):
+        return len(oc) == len(rc) and all(UNNAMED.match(a) or a == b for a, b in zip(oc, rc))
+    byfirst = collections.defaultdict(list)
+    for r in refs:
+        if r[4] and refnames[r[2]] == 1:
+            byfirst[len(r[4])].append(r)
+    cand = collections.defaultdict(list)
+    for i, f in enumerate(ours):
+        if i in match or not UNNAMED.match(f[1]):
+            continue
+        named = [a for a in f[3] if not UNNAMED.match(a)]
+        if len(named) < 2 or not any(callers[a] <= 6 for a in named):
+            continue
+        hits = [r for r in byfirst[len(f[3])] if agrees(f[3], r[4]) and fits(f, r)]
+        if len(hits) == 1:
+            cand[id(hits[0])].append((i, hits[0]))
+    for l in cand.values():
+        if len(l) == 1 and l[0][1] not in match.values():
+            match[l[0][0]] = l[0][1]
     # 3. fill between anchors (per object; the game may lay an object out in
     #    reverse source order), then 4. follow calls, until nothing changes
     objrefs = collections.defaultdict(dict)
     for r in refs:
         objrefs[r[0]][r[1]] = r
-    def fits(f, r):
-        if r[3] is None:
-            return True
-        return 0.3 * r[3] <= f[2] <= 1.25 * r[3] + 8
     def close(f, r, q):
         """Sizes agree closely (for pairs that have no calls to compare)."""
         if q is None or r[3] is None:

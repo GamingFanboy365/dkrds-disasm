@@ -796,8 +796,8 @@ func_0207d2e8: @ 0x0207d2e8
 data_0207d360: @ 0x0207d360
 	.word 0x027ffc40
 
-	thumb_func_start func_0207d364
-func_0207d364: @ 0x0207d364
+	thumb_func_start MB_GetSegmentLength
+MB_GetSegmentLength: @ 0x0207d364
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x60
 	movs r4, #0
@@ -843,8 +843,8 @@ func_0207d364: @ 0x0207d364
 data_0207d3b4: @ 0x0207d3b4
 	.word 0x027ffe00
 
-	thumb_func_start func_0207d3b8
-func_0207d3b8: @ 0x0207d3b8
+	thumb_func_start MB_ReadSegment
+MB_ReadSegment: @ 0x0207d3b8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x80
 	str r2, [sp, #4]
@@ -1279,8 +1279,8 @@ func_0207d6cc: @ 0x0207d6cc
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207d720
-func_0207d720: @ 0x0207d720
+	thumb_func_start MB_RegisterFile
+MB_RegisterFile: @ 0x0207d720
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -2064,7 +2064,7 @@ func_0207dcbc: @ 0x0207dcbc
 	ldr r0, [r4, #0xc]
 	adds r1, r5, #0
 	movs r2, #1
-	bl func_0207dd78
+	bl MBi_ReadIconInfo
 	cmp r0, #0
 	bne .L0207dce8
 	movs r6, #1
@@ -2075,7 +2075,7 @@ func_0207dcbc: @ 0x0207dcbc
 	ldr r0, [r4, #0x10]
 	adds r1, r5, #0
 	movs r2, #0
-	bl func_0207dd78
+	bl MBi_ReadIconInfo
 	cmp r0, #0
 	bne .L0207dcfc
 	movs r0, #1
@@ -2142,8 +2142,8 @@ data_0207dd70: @ 0x0207dd70
 data_0207dd74: @ 0x0207dd74
 	.word 0x00000236
 
-	thumb_func_start func_0207dd78
-func_0207dd78: @ 0x0207dd78
+	thumb_func_start MBi_ReadIconInfo
+MBi_ReadIconInfo: @ 0x0207dd78
 	push {r4, r5, r6, lr}
 	sub sp, #0x48
 	adds r6, r0, #0
@@ -2945,8 +2945,8 @@ data_0207e330: @ 0x0207e330
 data_0207e334: @ 0x0207e334
 	.word 0x0000052a
 
-	thumb_func_start func_0207e338
-func_0207e338: @ 0x0207e338
+	thumb_func_start MBi_OnInitializeDone
+MBi_OnInitializeDone: @ 0x0207e338
 	push {r3, lr}
 	ldr r0, data_0207e364 @ =0x0207e36d
 	bl WM_SetIndCallback
@@ -3030,7 +3030,7 @@ func_0207e36c: @ 0x0207e36c
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 .L0207e3d4:
-	bl func_0207e338
+	bl MBi_OnInitializeDone
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 .L0207e3dc:
@@ -4423,8 +4423,8 @@ func_0207edec: @ 0x0207edec
 data_0207ee20: @ 0x0207ee20
 	.word 0x027ffc3c
 
-	thumb_func_start func_0207ee24
-func_0207ee24: @ 0x0207ee24
+	thumb_func_start MB_Init
+MB_Init: @ 0x0207ee24
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r1, #0
@@ -4454,7 +4454,7 @@ func_0207ee24: @ 0x0207ee24
 	lsls r1, r1, #0x10
 	cmp r0, r1
 	bne .L0207ee62
-	bl func_0207b224
+	bl WM_GetNextTgid
 	str r0, [sp, #4]
 .L0207ee62:
 	blx OS_DisableInterrupts
@@ -4602,8 +4602,8 @@ data_0207ef7c: @ 0x0207ef7c
 data_0207ef80: @ 0x0207ef80
 	.word 0x0000050c
 
-	thumb_func_start func_0207ef84
-func_0207ef84: @ 0x0207ef84
+	thumb_func_start MBi_IsCommSizeValid
+MBi_IsCommSizeValid: @ 0x0207ef84
 	ldr r3, data_0207efc0 @ =0x000001fe
 	cmp r0, r3
 	bhi .L0207ef8e
@@ -4644,8 +4644,8 @@ data_0207efc0: @ 0x0207efc0
 data_0207efc4: @ 0x0207efc4
 	.word 0x000015e0
 
-	thumb_func_start func_0207efc8
-func_0207efc8: @ 0x0207efc8
+	thumb_func_start MB_SetParentCommParam
+MB_SetParentCommParam: @ 0x0207efc8
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -4664,7 +4664,7 @@ func_0207efc8: @ 0x0207efc8
 	adds r0, r5, #0
 	movs r1, #8
 	adds r2, r4, #0
-	bl func_0207ef84
+	bl MBi_IsCommSizeValid
 	cmp r0, #0
 	bne .L0207f000
 	adds r0, r6, #0
@@ -4692,8 +4692,8 @@ data_0207f020: @ 0x0207f020
 data_0207f024: @ 0x0207f024
 	.word 0x0000050d
 
-	thumb_func_start func_0207f028
-func_0207f028: @ 0x0207f028
+	thumb_func_start MBi_StartCommon
+MBi_StartCommon: @ 0x0207f028
 	push {r3, r4, r5, lr}
 	ldr r3, data_0207f0a8 @ =0x020e15c0
 	ldr r2, data_0207f0ac @ =0x00000528
@@ -4710,7 +4710,7 @@ func_0207f028: @ 0x0207f028
 	ldr r1, [r3, #8]
 	strh r0, [r1, r2]
 	movs r0, #0xa
-	bl func_0207f440
+	bl MBi_SetMaxScanTime
 	ldr r4, data_0207f0a8 @ =0x020e15c0
 	ldr r0, data_0207f0b0 @ =0x00001320
 	ldr r1, [r4, #0xc]
@@ -4753,7 +4753,7 @@ func_0207f028: @ 0x0207f028
 	ldr r0, data_0207f0b8 @ =0x0000050d
 	movs r2, #1
 	strb r2, [r1, r0]
-	bl func_0207e338
+	bl MBi_OnInitializeDone
 	movs r0, #0
 	pop {r3, r4, r5, pc}
 data_0207f0a8: @ 0x0207f0a8
@@ -4767,8 +4767,8 @@ data_0207f0b4: @ 0x0207f0b4
 data_0207f0b8: @ 0x0207f0b8
 	.word 0x0000050d
 
-	thumb_func_start func_0207f0bc
-func_0207f0bc: @ 0x0207f0bc
+	thumb_func_start MBi_StartParentCore
+MBi_StartParentCore: @ 0x0207f0bc
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	blx OS_DisableInterrupts
@@ -4791,7 +4791,7 @@ func_0207f0bc: @ 0x0207f0bc
 	movs r0, #0
 	blx MIi_CpuClear16
 	adds r0, r4, #0
-	bl func_0207c5e8
+	bl MB_CommSetParentStateCallback
 	ldr r2, data_0207f1dc @ =0x020e15c0
 	movs r0, #5
 	ldr r1, [r2, #8]
@@ -4890,7 +4890,7 @@ func_0207f0bc: @ 0x0207f0bc
 	lsls r1, r1, #1
 	strh r1, [r4, r0]
 	bl func_0207de80
-	bl func_0207f028
+	bl MBi_StartCommon
 	adds r4, r0, #0
 	ldr r0, [sp]
 	blx OS_RestoreInterrupts
@@ -4934,8 +4934,8 @@ data_0207f210: @ 0x0207f210
 data_0207f214: @ 0x0207f214
 	.word 0x000074c8
 
-	thumb_func_start func_0207f218
-func_0207f218: @ 0x0207f218
+	thumb_func_start MB_StartParent
+MB_StartParent: @ 0x0207f218
 	ldr r1, data_0207f228 @ =0x020e15c0
 	movs r3, #0
 	ldr r2, [r1, #0xc]
@@ -4949,10 +4949,10 @@ data_0207f228: @ 0x0207f228
 data_0207f22c: @ 0x0207f22c
 	.word 0x00001320
 data_0207f230: @ 0x0207f230
-	.word func_0207f0bc
+	.word MBi_StartParentCore
 
-	thumb_func_start func_0207f234
-func_0207f234: @ 0x0207f234
+	thumb_func_start MB_StartParentFromIdle
+MB_StartParentFromIdle: @ 0x0207f234
 	ldr r1, data_0207f244 @ =0x020e15c0
 	movs r3, #1
 	ldr r2, [r1, #0xc]
@@ -4966,10 +4966,10 @@ data_0207f244: @ 0x0207f244
 data_0207f248: @ 0x0207f248
 	.word 0x00001320
 data_0207f24c: @ 0x0207f24c
-	.word func_0207f0bc
+	.word MBi_StartParentCore
 
-	thumb_func_start func_0207f250
-func_0207f250: @ 0x0207f250
+	thumb_func_start MBi_CallReset
+MBi_CallReset: @ 0x0207f250
 	push {r4, lr}
 	ldr r0, data_0207f274 @ =0x020e15c0
 	ldr r1, [r0, #8]
@@ -4992,12 +4992,12 @@ data_0207f274: @ 0x0207f274
 data_0207f278: @ 0x0207f278
 	.word 0x00000508
 
-	thumb_func_start func_0207f27c
-func_0207f27c: @ 0x0207f27c
+	thumb_func_start MBi_OnReset
+MBi_OnReset: @ 0x0207f27c
 	ldr r3, data_0207f280 @ =0x0207f251
 	bx r3
 data_0207f280: @ 0x0207f280
-	.word func_0207f250
+	.word MBi_CallReset
 
 	thumb_func_start func_0207f284
 func_0207f284: @ 0x0207f284
@@ -5025,7 +5025,7 @@ func_0207f284: @ 0x0207f284
 	bl func_0207f8cc
 	b .L0207f2be
 .L0207f2b8:
-	bl func_0207f250
+	bl MBi_CallReset
 	adds r4, r0, #0
 .L0207f2be:
 	adds r0, r5, #0
@@ -5037,7 +5037,7 @@ data_0207f2c8: @ 0x0207f2c8
 data_0207f2cc: @ 0x0207f2cc
 	.word 0x00000526
 data_0207f2d0: @ 0x0207f2d0
-	.word func_0207f27c
+	.word MBi_OnReset
 
 	thumb_func_start func_0207f2d4
 func_0207f2d4: @ 0x0207f2d4
@@ -5083,8 +5083,8 @@ data_0207f324: @ 0x0207f324
 data_0207f328: @ 0x0207f328
 	.word 0x00001320
 
-	thumb_func_start func_0207f32c
-func_0207f32c: @ 0x0207f32c
+	thumb_func_start MB_DisconnectChild
+MB_DisconnectChild: @ 0x0207f32c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, data_0207f41c @ =0x0207e36d
@@ -5223,8 +5223,8 @@ data_0207f438: @ 0x0207f438
 data_0207f43c: @ 0x0207f43c
 	.word 0x000014e8
 
-	thumb_func_start func_0207f440
-func_0207f440: @ 0x0207f440
+	thumb_func_start MBi_SetMaxScanTime
+MBi_SetMaxScanTime: @ 0x0207f440
 	ldr r1, data_0207f448 @ =0x020e15c0
 	strh r0, [r1, #0x26]
 	bx lr
@@ -5559,8 +5559,8 @@ func_0207f61c: @ 0x0207f61c
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207f67c
-func_0207f67c: @ 0x0207f67c
+	thumb_func_start MBi_TaskThread
+MBi_TaskThread: @ 0x0207f67c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 .L0207f680:
@@ -5707,7 +5707,7 @@ func_0207f748: @ 0x0207f748
 data_0207f79c: @ 0x0207f79c
 	.word 0x020e1600
 data_0207f7a0: @ 0x0207f7a0
-	.word func_0207f67c
+	.word MBi_TaskThread
 
 	thumb_func_start func_0207f7a4
 func_0207f7a4: @ 0x0207f7a4
@@ -6571,9 +6571,9 @@ CTRDG_Init: @ 0x0207fd5c
 data_0207fdc0: @ 0x0207fdc0
 	.word 0x020e1620
 data_0207fdc4: @ 0x0207fdc4
-	.word func_0207ff24
+	.word CTRDGi_CallbackForInitModuleInfo
 data_0207fdc8: @ 0x0207fdc8
-	.word func_0207ff40
+	.word CTRDGi_PulledOutCallback
 data_0207fdcc: @ 0x0207fdcc
 	.word 0x020e1700
 data_0207fdd0: @ 0x0207fdd0
@@ -6747,8 +6747,8 @@ data_0207ff1c: @ 0x0207ff1c
 data_0207ff20: @ 0x0207ff20
 	.word 0x020e1644
 
-	thumb_func_start func_0207ff24
-func_0207ff24: @ 0x0207ff24
+	thumb_func_start CTRDGi_CallbackForInitModuleInfo
+CTRDGi_CallbackForInitModuleInfo: @ 0x0207ff24
 	push {r3, lr}
 	movs r0, #0x3f
 	ands r0, r1
@@ -6764,8 +6764,8 @@ func_0207ff24: @ 0x0207ff24
 data_0207ff3c: @ 0x0207ff3c
 	.word 0x020e161c
 
-	thumb_func_start func_0207ff40
-func_0207ff40: @ 0x0207ff40
+	thumb_func_start CTRDGi_PulledOutCallback
+CTRDGi_PulledOutCallback: @ 0x0207ff40
 	push {r3, lr}
 	movs r0, #0x3f
 	ands r0, r1
@@ -6783,7 +6783,7 @@ func_0207ff40: @ 0x0207ff40
 .L0207ff5c:
 	cmp r0, #0
 	beq .L0207ff64
-	bl func_0207ff84
+	bl CTRDG_TerminateForPulledOut
 .L0207ff64:
 	ldr r0, data_0207ff74 @ =0x020e1620
 	movs r1, #1
@@ -6797,8 +6797,8 @@ func_0207ff40: @ 0x0207ff40
 data_0207ff74: @ 0x0207ff74
 	.word 0x020e1620
 
-	thumb_func_start func_0207ff78
-func_0207ff78: @ 0x0207ff78
+	thumb_func_start CTRDG_SetPulledOutCallback
+CTRDG_SetPulledOutCallback: @ 0x0207ff78
 	ldr r1, data_0207ff80 @ =0x020e1620
 	str r0, [r1, #0x18]
 	bx lr
@@ -6806,8 +6806,8 @@ func_0207ff78: @ 0x0207ff78
 data_0207ff80: @ 0x0207ff80
 	.word 0x020e1620
 
-	thumb_func_start func_0207ff84
-func_0207ff84: @ 0x0207ff84
+	thumb_func_start CTRDG_TerminateForPulledOut
+CTRDG_TerminateForPulledOut: @ 0x0207ff84
 	push {r3, lr}
 	movs r0, #2
 	bl CTRDGi_SendtoPxi
@@ -6815,8 +6815,8 @@ func_0207ff84: @ 0x0207ff84
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0207ff94
-func_0207ff94: @ 0x0207ff94
+	thumb_func_start CTRDG_SendToARM7
+CTRDG_SendToARM7: @ 0x0207ff94
 	ldr r3, data_0207ffa0 @ =0x02075bf9
 	adds r1, r0, #0
 	movs r0, #0x10
@@ -6842,7 +6842,7 @@ func_0207ffb0: @ 0x0207ffb0
 	ldr r1, [r0]
 	cmp r1, #0
 	beq .L0207ffc0
-	bl func_020800fc
+	bl VIB_IsCartridgeEnabled
 	pop {r3, pc}
 .L0207ffc0:
 	movs r1, #1
@@ -6856,7 +6856,7 @@ func_0207ffb0: @ 0x0207ffb0
 	movs r2, #0x4c
 	blx MIi_CpuClearFast
 	ldr r0, data_02080000 @ =0x02080109
-	bl func_0207ff78
+	bl CTRDG_SetPulledOutCallback
 	ldr r1, data_02080004 @ =0x02080141
 	ldr r0, data_0207fff8 @ =0x020e1800
 	str r1, [r0, #4]
@@ -6875,9 +6875,9 @@ data_0207fff8: @ 0x0207fff8
 data_0207fffc: @ 0x0207fffc
 	.word 0x020e1820
 data_02080000: @ 0x02080000
-	.word func_02080108
+	.word VIBi_SleepCallback
 data_02080004: @ 0x02080004
-	.word func_02080140
+	.word VIBi_PulledOutCallbackCartridge
 data_02080008: @ 0x02080008
 	.word 0x020e1804
 
@@ -6885,10 +6885,10 @@ data_02080008: @ 0x02080008
 func_0208000c: @ 0x0208000c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
-	bl func_020800fc
+	bl VIB_IsCartridgeEnabled
 	cmp r0, #0
 	beq .L020800c4
-	bl func_020800dc
+	bl VIB_StopPulse
 	movs r0, #0
 	b .L02080030
 .L02080020:
@@ -6974,7 +6974,7 @@ func_0208000c: @ 0x0208000c
 	movs r1, #1
 	str r1, [r0, #0x5c]
 	ldr r0, data_020800d8 @ =0x020e1820
-	bl func_02080120
+	bl VIBi_MotorOnOff
 .L020800c4:
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -6989,8 +6989,8 @@ data_020800d4: @ 0x020800d4
 data_020800d8: @ 0x020800d8
 	.word 0x020e1820
 
-	thumb_func_start func_020800dc
-func_020800dc: @ 0x020800dc
+	thumb_func_start VIB_StopPulse
+VIB_StopPulse: @ 0x020800dc
 	push {r3, lr}
 	ldr r0, data_020800f4 @ =0x020e1800
 	ldr r1, [r0, #0x5c]
@@ -6999,7 +6999,7 @@ func_020800dc: @ 0x020800dc
 	movs r1, #0
 	str r1, [r0, #0x5c]
 	ldr r0, data_020800f8 @ =0x020e1820
-	bl func_02080120
+	bl VIBi_MotorOnOff
 .L020800f0:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -7008,8 +7008,8 @@ data_020800f4: @ 0x020800f4
 data_020800f8: @ 0x020800f8
 	.word 0x020e1820
 
-	thumb_func_start func_020800fc
-func_020800fc: @ 0x020800fc
+	thumb_func_start VIB_IsCartridgeEnabled
+VIB_IsCartridgeEnabled: @ 0x020800fc
 	ldr r3, data_02080104 @ =0x0207fb21
 	movs r0, #2
 	bx r3
@@ -7017,10 +7017,10 @@ func_020800fc: @ 0x020800fc
 data_02080104: @ 0x02080104
 	.word CTRDG_IsBitID
 
-	thumb_func_start func_02080108
-func_02080108: @ 0x02080108
+	thumb_func_start VIBi_SleepCallback
+VIBi_SleepCallback: @ 0x02080108
 	push {r3, lr}
-	bl func_020800dc
+	bl VIB_StopPulse
 	ldr r0, data_0208011c @ =0x020e1800
 	ldr r0, [r0, #0x68]
 	cmp r0, #0
@@ -7032,8 +7032,8 @@ func_02080108: @ 0x02080108
 data_0208011c: @ 0x0208011c
 	.word 0x020e1800
 
-	thumb_func_start func_02080120
-func_02080120: @ 0x02080120
+	thumb_func_start VIBi_MotorOnOff
+VIBi_MotorOnOff: @ 0x02080120
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x4c
@@ -7042,19 +7042,19 @@ func_02080120: @ 0x02080120
 	cmp r0, #1
 	bne .L02080138
 	adds r0, r4, #0
-	bl func_0207ff94
+	bl CTRDG_SendToARM7
 	pop {r4, pc}
 .L02080138:
 	movs r0, #0
-	bl func_0207ff94
+	bl CTRDG_SendToARM7
 	pop {r4, pc}
 
-	thumb_func_start func_02080140
-func_02080140: @ 0x02080140
+	thumb_func_start VIBi_PulledOutCallbackCartridge
+VIBi_PulledOutCallbackCartridge: @ 0x02080140
 	ldr r3, data_02080144 @ =0x020800dd
 	bx r3
 data_02080144: @ 0x02080144
-	.word func_020800dc
+	.word VIB_StopPulse
 
 	thumb_func_start CTRDGi_InitTaskThread
 CTRDGi_InitTaskThread: @ 0x02080148

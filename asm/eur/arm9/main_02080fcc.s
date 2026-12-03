@@ -694,9 +694,9 @@ CTRDG_Init: @ 0x0208145c
 data_020814c0: @ 0x020814c0
 	.word 0x020e3f40
 data_020814c4: @ 0x020814c4
-	.word func_02081624
+	.word CTRDGi_CallbackForInitModuleInfo
 data_020814c8: @ 0x020814c8
-	.word func_02081640
+	.word CTRDGi_PulledOutCallback
 data_020814cc: @ 0x020814cc
 	.word 0x020e4020
 data_020814d0: @ 0x020814d0
@@ -870,8 +870,8 @@ data_0208161c: @ 0x0208161c
 data_02081620: @ 0x02081620
 	.word 0x020e3f64
 
-	thumb_func_start func_02081624
-func_02081624: @ 0x02081624
+	thumb_func_start CTRDGi_CallbackForInitModuleInfo
+CTRDGi_CallbackForInitModuleInfo: @ 0x02081624
 	push {r3, lr}
 	movs r0, #0x3f
 	ands r0, r1
@@ -887,8 +887,8 @@ func_02081624: @ 0x02081624
 data_0208163c: @ 0x0208163c
 	.word 0x020e3f3c
 
-	thumb_func_start func_02081640
-func_02081640: @ 0x02081640
+	thumb_func_start CTRDGi_PulledOutCallback
+CTRDGi_PulledOutCallback: @ 0x02081640
 	push {r3, lr}
 	movs r0, #0x3f
 	ands r0, r1
@@ -906,7 +906,7 @@ func_02081640: @ 0x02081640
 .L0208165c:
 	cmp r0, #0
 	beq .L02081664
-	bl func_02081684
+	bl CTRDG_TerminateForPulledOut
 .L02081664:
 	ldr r0, data_02081674 @ =0x020e3f40
 	movs r1, #1
@@ -920,8 +920,8 @@ func_02081640: @ 0x02081640
 data_02081674: @ 0x02081674
 	.word 0x020e3f40
 
-	thumb_func_start func_02081678
-func_02081678: @ 0x02081678
+	thumb_func_start CTRDG_SetPulledOutCallback
+CTRDG_SetPulledOutCallback: @ 0x02081678
 	ldr r1, data_02081680 @ =0x020e3f40
 	str r0, [r1, #0x18]
 	bx lr
@@ -929,8 +929,8 @@ func_02081678: @ 0x02081678
 data_02081680: @ 0x02081680
 	.word 0x020e3f40
 
-	thumb_func_start func_02081684
-func_02081684: @ 0x02081684
+	thumb_func_start CTRDG_TerminateForPulledOut
+CTRDG_TerminateForPulledOut: @ 0x02081684
 	push {r3, lr}
 	movs r0, #2
 	bl CTRDGi_SendtoPxi
@@ -938,8 +938,8 @@ func_02081684: @ 0x02081684
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02081694
-func_02081694: @ 0x02081694
+	thumb_func_start CTRDG_SendToARM7
+CTRDG_SendToARM7: @ 0x02081694
 	ldr r3, data_020816a0 @ =0x020772f5
 	adds r1, r0, #0
 	movs r0, #0x10
@@ -965,7 +965,7 @@ func_020816b0: @ 0x020816b0
 	ldr r1, [r0]
 	cmp r1, #0
 	beq .L020816c0
-	bl func_020817fc
+	bl VIB_IsCartridgeEnabled
 	pop {r3, pc}
 .L020816c0:
 	movs r1, #1
@@ -979,7 +979,7 @@ func_020816b0: @ 0x020816b0
 	movs r2, #0x4c
 	blx MIi_CpuClearFast
 	ldr r0, data_02081700 @ =0x02081809
-	bl func_02081678
+	bl CTRDG_SetPulledOutCallback
 	ldr r1, data_02081704 @ =0x02081841
 	ldr r0, data_020816f8 @ =0x020e4120
 	str r1, [r0, #4]
@@ -998,9 +998,9 @@ data_020816f8: @ 0x020816f8
 data_020816fc: @ 0x020816fc
 	.word 0x020e4140
 data_02081700: @ 0x02081700
-	.word func_02081808
+	.word VIBi_SleepCallback
 data_02081704: @ 0x02081704
-	.word func_02081840
+	.word VIBi_PulledOutCallbackCartridge
 data_02081708: @ 0x02081708
 	.word 0x020e4124
 
@@ -1008,10 +1008,10 @@ data_02081708: @ 0x02081708
 func_0208170c: @ 0x0208170c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
-	bl func_020817fc
+	bl VIB_IsCartridgeEnabled
 	cmp r0, #0
 	beq .L020817c4
-	bl func_020817dc
+	bl VIB_StopPulse
 	movs r0, #0
 	b .L02081730
 .L02081720:
@@ -1097,7 +1097,7 @@ func_0208170c: @ 0x0208170c
 	movs r1, #1
 	str r1, [r0, #0x5c]
 	ldr r0, data_020817d8 @ =0x020e4140
-	bl func_02081820
+	bl VIBi_MotorOnOff
 .L020817c4:
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -1112,8 +1112,8 @@ data_020817d4: @ 0x020817d4
 data_020817d8: @ 0x020817d8
 	.word 0x020e4140
 
-	thumb_func_start func_020817dc
-func_020817dc: @ 0x020817dc
+	thumb_func_start VIB_StopPulse
+VIB_StopPulse: @ 0x020817dc
 	push {r3, lr}
 	ldr r0, data_020817f4 @ =0x020e4120
 	ldr r1, [r0, #0x5c]
@@ -1122,7 +1122,7 @@ func_020817dc: @ 0x020817dc
 	movs r1, #0
 	str r1, [r0, #0x5c]
 	ldr r0, data_020817f8 @ =0x020e4140
-	bl func_02081820
+	bl VIBi_MotorOnOff
 .L020817f0:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -1131,8 +1131,8 @@ data_020817f4: @ 0x020817f4
 data_020817f8: @ 0x020817f8
 	.word 0x020e4140
 
-	thumb_func_start func_020817fc
-func_020817fc: @ 0x020817fc
+	thumb_func_start VIB_IsCartridgeEnabled
+VIB_IsCartridgeEnabled: @ 0x020817fc
 	ldr r3, data_02081804 @ =0x02081221
 	movs r0, #2
 	bx r3
@@ -1140,10 +1140,10 @@ func_020817fc: @ 0x020817fc
 data_02081804: @ 0x02081804
 	.word CTRDG_IsBitID
 
-	thumb_func_start func_02081808
-func_02081808: @ 0x02081808
+	thumb_func_start VIBi_SleepCallback
+VIBi_SleepCallback: @ 0x02081808
 	push {r3, lr}
-	bl func_020817dc
+	bl VIB_StopPulse
 	ldr r0, data_0208181c @ =0x020e4120
 	ldr r0, [r0, #0x68]
 	cmp r0, #0
@@ -1155,8 +1155,8 @@ func_02081808: @ 0x02081808
 data_0208181c: @ 0x0208181c
 	.word 0x020e4120
 
-	thumb_func_start func_02081820
-func_02081820: @ 0x02081820
+	thumb_func_start VIBi_MotorOnOff
+VIBi_MotorOnOff: @ 0x02081820
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0x4c
@@ -1165,19 +1165,19 @@ func_02081820: @ 0x02081820
 	cmp r0, #1
 	bne .L02081838
 	adds r0, r4, #0
-	bl func_02081694
+	bl CTRDG_SendToARM7
 	pop {r4, pc}
 .L02081838:
 	movs r0, #0
-	bl func_02081694
+	bl CTRDG_SendToARM7
 	pop {r4, pc}
 
-	thumb_func_start func_02081840
-func_02081840: @ 0x02081840
+	thumb_func_start VIBi_PulledOutCallbackCartridge
+VIBi_PulledOutCallbackCartridge: @ 0x02081840
 	ldr r3, data_02081844 @ =0x020817dd
 	bx r3
 data_02081844: @ 0x02081844
-	.word func_020817dc
+	.word VIB_StopPulse
 
 	thumb_func_start CTRDGi_InitTaskThread
 CTRDGi_InitTaskThread: @ 0x02081848

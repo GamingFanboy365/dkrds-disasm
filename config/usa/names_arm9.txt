@@ -2266,3 +2266,94 @@
 0x02075a84 SND_GetWaveDataCount  # snd_bank.c
 0x02075a88 SND_SetWaveDataAddress  # snd_bank.c
 0x02075aa8 SND_GetWaveDataAddress  # snd_bank.c
+# aligned with reference objects of another build (tools/orderalign.py)
+0x01fffba8 OSi_ReloadRomData  # os_reset.c
+0x01fffc50 OSi_ReadCardRom32  # os_reset.c
+0x020688bc WcmWmcbReset  # system.c
+0x02068b20 WcmWmcbEndDCF  # system.c
+0x02068c08 WcmWmcbStartDCF  # system.c
+0x02068cd8 WcmWmcbDisconnect  # system.c
+0x02068d80 WcmWmcbConnect  # system.c
+0x02068f58 WcmWmcbEndScan  # system.c
+0x02068fbc WcmWmcbScanEx  # system.c
+0x020691bc WcmWmcbCommon  # system.c
+0x020693f0 WcmWmcbIndication  # system.c
+0x02069b90 WCM_ConnectAsync  # system.c
+0x02069d30 WCM_EndSearchAsync  # system.c
+0x02069db0 WCM_BeginSearchAsync  # system.c
+0x02069ed0 WCM_SearchAsync  # system.c
+0x02069ef0 WCM_CleanupAsync  # system.c
+0x02069fa8 WCM_StartupAsync  # system.c
+0x0206a134 WCM_Finish  # system.c
+0x0206a17c WCM_Init  # system.c
+0x0206a914 WCMi_ShelterRssi  # util.c
+0x0206a974 WcmGetLinkLevel  # util.c
+0x0206a99c WCMi_GetRssiAverage  # util.c
+0x0206c5f0 main_EndSleep  # main.c
+0x0206c5f8 main_BeginSleep  # main.c
+0x0206c624 NNS_SndUpdateDriverInfo  # main.c
+0x0206c80c NNS_SndWaveOutIsPlaying  # waveout.c
+0x0206c860 NNS_SndWaveOutSetPan  # waveout.c
+0x0206d154 ShutdownStrm  # stream.c
+0x0206d178 stream_ForceStopStrm  # stream.c
+0x0206d270 NNS_SndStrmFreeChannel  # stream.c
+0x0206d28c NNSi_SndCaptureEndSleep  # capture.c
+0x0206e4fc FreeCommandBuffer  # sndarc_stream.c
+0x0206e524 RemoveCommandByPlayer  # sndarc_stream.c
+0x0206e574 FreeChannel  # sndarc_stream.c
+0x0206e59c sndarc_stream_ShutdownPlayer  # sndarc_stream.c
+0x0206e5f4 sndarc_stream_ForceStopStrm  # sndarc_stream.c
+0x0206e66c FreePlayer  # sndarc_stream.c
+0x02075160 SND_SetChannelPan  # snd_interface.c
+0x02075210 SND_ReadDriverInfo  # snd_interface.c
+0x02076d70 FS_IsAvailable  # fs_file.c
+0x0207700c CARD_Init  # card_rom.c
+0x02079258 PM_DeletePreSleepCallback  # pm.c
+0x02079268 PM_DeletePostSleepCallback  # pm.c
+0x0207b15c WM_GetOtherElements  # wm_sync.c
+0x0207b224 WM_GetNextTgid  # wm_sync.c
+0x0207d364 MB_GetSegmentLength  # mb_fileinfo.c
+0x0207dd78 MBi_ReadIconInfo  # mb_gameinfo.c
+0x0207e338 MBi_OnInitializeDone  # mb_wm_base.c
+0x0207ef84 MBi_IsCommSizeValid  # mb_wm_base.c
+0x0207efc8 MB_SetParentCommParam  # mb_wm_base.c
+0x0207f028 MBi_StartCommon  # mb_wm_base.c
+0x0207f0bc MBi_StartParentCore  # mb_wm_base.c
+0x0207f218 MB_StartParent  # mb_wm_base.c
+0x0207f234 MB_StartParentFromIdle  # mb_wm_base.c
+0x0207f250 MBi_CallReset  # mb_wm_base.c
+0x0207f27c MBi_OnReset  # mb_wm_base.c
+0x0207f440 MBi_SetMaxScanTime  # mb_wm_base.c
+0x0207f67c MBi_TaskThread  # mb_task.c
+0x0207ff24 CTRDGi_CallbackForInitModuleInfo  # ctrdg_proc.c
+0x0207ff40 CTRDGi_PulledOutCallback  # ctrdg_proc.c
+0x0207ff78 CTRDG_SetPulledOutCallback  # ctrdg_proc.c
+0x0207ff84 CTRDG_TerminateForPulledOut  # ctrdg_proc.c
+0x0207ff94 CTRDG_SendToARM7  # ctrdg_proc.c
+# aligned with reference objects of another build (tools/orderalign.py)
+0x0200b5b0 ParentStateCallback  # mbp.c (see below)
+0x0206a9f0 WCM_GetLinkLevel  # util.c
+0x0207c5e8 MB_CommSetParentStateCallback  # mb_parent.c
+0x020800dc VIB_StopPulse  # ctrdg_vib.c
+0x020800fc VIB_IsCartridgeEnabled  # ctrdg_vib.c
+0x02080108 VIBi_SleepCallback  # ctrdg_vib.c
+0x02080120 VIBi_MotorOnOff  # ctrdg_vib.c
+0x02080140 VIBi_PulledOutCallbackCartridge  # ctrdg_vib.c
+# the SDK multiboot-parent sample (mbp.c), compiled into the game; mapped by
+# call order against the same sample inside libdwcutil (dwc_mov_mbp.o)
+0x0200b470 MBP_Init
+0x0200b51c MBP_RegistFile
+0x0200b738 MBP_GetChildState
+0x0200b828 MBP_AcceptChild
+0x0200b844 MBP_KickChild
+0x0200b888 MBP_StartDownload
+0x0200b8d0 MBP_StartDownloadAll
+0x0200b924 MBP_ChangeState
+0x0200b938 MBP_GetState
+# MB library functions the sample calls
+0x0207ee24 MB_Init
+0x0207d3b8 MB_ReadSegment
+0x0207d720 MB_RegisterFile
+0x0207c69c MB_CommResponseRequest
+0x0207c608 MB_CommGetChildUser
+0x0207f32c MB_DisconnectChild

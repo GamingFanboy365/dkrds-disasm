@@ -438,7 +438,7 @@ ov05_func_02129268: @ 0x02129268
 	strb r0, [r1]
 	add r0, sp, #0x24
 	adds r1, r6, #0
-	bl func_0207c858
+	bl WM_GetOtherElements
 	ldr r5, [sp, #0x20]
 	add r0, sp, #0x24
 	ldrb r6, [r0]
@@ -5119,7 +5119,7 @@ ov05_func_0212b54c: @ 0x0212b54c
 	adds r0, r4, #0
 	bl ov05_func_0212b9c4
 	adds r0, r4, #0
-	bl func_0207dd04
+	bl MB_CommGetChildUser
 	cmp r0, #0
 	beq .Lov05_0212b730
 	ldr r1, ov05_data_0212b734 @ =0x0214a428
@@ -5276,7 +5276,7 @@ ov05_func_0212b754: @ 0x0212b754
 	beq .Lov05_0212b7c6
 	adds r0, r4, #0
 	movs r1, #3
-	bl func_0207dd98
+	bl MB_CommResponseRequest
 	cmp r0, #0
 	bne .Lov05_0212b7c0
 	mvns r0, r5
@@ -5309,7 +5309,7 @@ ov05_func_0212b754: @ 0x0212b754
 	strh r1, [r2, #0xc]
 	blx OS_RestoreInterrupts
 	adds r0, r4, #0
-	bl func_02080a2c
+	bl MB_DisconnectChild
 	b .Lov05_0212b7c6
 .Lov05_0212b7c0:
 	orrs r7, r5
@@ -5429,7 +5429,7 @@ ov05_func_0212b830: @ 0x0212b830
 	strh r1, [r2, #0xc]
 	blx OS_RestoreInterrupts
 	adds r0, r5, #0
-	bl func_02080a2c
+	bl MB_DisconnectChild
 	b .Lov05_0212b8aa
 .Lov05_0212b8a4:
 	adds r0, r5, #0
@@ -5451,7 +5451,7 @@ ov05_func_0212b8bc: @ 0x0212b8bc
 	sub sp, #4
 	adds r4, r0, #0
 	movs r1, #2
-	bl func_0207dd98
+	bl MB_CommResponseRequest
 	cmp r0, #0
 	bne .Lov05_0212b91a
 	movs r0, #1
@@ -5487,7 +5487,7 @@ ov05_func_0212b8bc: @ 0x0212b8bc
 	strh r1, [r2, #0xc]
 	blx OS_RestoreInterrupts
 	adds r0, r4, #0
-	bl func_02080a2c
+	bl MB_DisconnectChild
 	add sp, #4
 	pop {r4, r5, pc}
 .Lov05_0212b91a:
@@ -5515,7 +5515,7 @@ ov05_func_0212b940: @ 0x0212b940
 	sub sp, #4
 	adds r4, r0, #0
 	movs r1, #0
-	bl func_0207dd98
+	bl MB_CommResponseRequest
 	cmp r0, #0
 	bne .Lov05_0212b99e
 	movs r0, #1
@@ -5551,7 +5551,7 @@ ov05_func_0212b940: @ 0x0212b940
 	strh r1, [r2, #0xc]
 	blx OS_RestoreInterrupts
 	adds r0, r4, #0
-	bl func_02080a2c
+	bl MB_DisconnectChild
 	add sp, #4
 	pop {r4, r5, pc}
 .Lov05_0212b99e:
@@ -5579,7 +5579,7 @@ ov05_func_0212b9c4: @ 0x0212b9c4
 	sub sp, #4
 	adds r5, r0, #0
 	movs r1, #1
-	bl func_0207dd98
+	bl MB_CommResponseRequest
 	cmp r0, #0
 	bne .Lov05_0212ba1e
 	movs r0, #1
@@ -5615,7 +5615,7 @@ ov05_func_0212b9c4: @ 0x0212b9c4
 	strh r1, [r2, #0xc]
 	blx OS_RestoreInterrupts
 	adds r0, r5, #0
-	bl func_02080a2c
+	bl MB_DisconnectChild
 .Lov05_0212ba1e:
 	add sp, #4
 	pop {r4, r5, pc}
@@ -5649,7 +5649,7 @@ ov05_func_0212ba28: @ 0x0212ba28
 	add r5, sp, #0
 .Lov05_0212ba54:
 	adds r0, r5, #0
-	bl func_0207ea64
+	bl MB_GetSegmentLength
 	cmp r0, #0
 	beq .Lov05_0212ba92
 	ldr r1, ov05_data_0212baa4 @ =0x0214a428
@@ -5664,7 +5664,7 @@ ov05_func_0212ba28: @ 0x0212ba28
 	beq .Lov05_0212ba92
 	adds r0, r5, #0
 	ldr r2, ov05_data_0212baac @ =0x00010000
-	bl func_0207eab8
+	bl MB_ReadSegment
 	cmp r0, #0
 	beq .Lov05_0212ba92
 	adds r0, r6, #0
@@ -5672,7 +5672,7 @@ ov05_func_0212ba28: @ 0x0212ba28
 	ldr r2, [r1]
 	ldr r1, ov05_data_0212baa8 @ =0x0001b144
 	ldr r1, [r2, r1]
-	bl func_0207ee20
+	bl MB_RegisterFile
 	cmp r0, #0
 	beq .Lov05_0212ba92
 	movs r4, #1
@@ -5702,7 +5702,7 @@ ov05_func_0212bab0: @ 0x0212bab0
 	movs r0, #2
 	bl ov05_func_0212b540
 	adds r0, r4, #0
-	bl func_02080934
+	bl MB_StartParentFromIdle
 	cmp r0, #0
 	beq .Lov05_0212bad2
 	movs r0, #7
@@ -5782,16 +5782,16 @@ ov05_func_0212bae4: @ 0x0212bae4
 	add r1, sp, #4
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl func_02080524
+	bl MB_Init
 	cmp r0, #0
 	beq .Lov05_0212bb6c
 	bl OS_Terminate
 .Lov05_0212bb6c:
 	ldr r0, ov05_data_0212bb90 @ =0x00000100
 	movs r1, #1
-	bl func_020806c8
+	bl MB_SetParentCommParam
 	ldr r0, ov05_data_0212bb94 @ =0x0212b54d
-	bl func_0207dce4
+	bl MB_CommSetParentStateCallback
 	movs r0, #1
 	bl ov05_func_0212b540
 	add sp, #0x78
@@ -8368,7 +8368,7 @@ ov05_data_0212ce7c: @ 0x0212ce7c
 ov05_data_0212ce80: @ 0x0212ce80
 	.word 0x00000a98
 ov05_data_0212ce84: @ 0x0212ce84
-	.word 0x00000a90, 0x4b012001, 0x46c04718, func_0207dd04
+	.word 0x00000a90, 0x4b012001, 0x46c04718, MB_CommGetChildUser
 
 	thumb_func_start ov05_func_0212ce94
 ov05_func_0212ce94: @ 0x0212ce94

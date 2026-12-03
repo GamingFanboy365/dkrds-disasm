@@ -2107,15 +2107,15 @@ func_0206dcd4: @ 0x0206dcd4
 	adds r0, r2, #0
 	bx lr
 
-	thumb_func_start func_0206dce0
-func_0206dce0: @ 0x0206dce0
+	thumb_func_start main_EndSleep
+main_EndSleep: @ 0x0206dce0
 	ldr r3, data_0206dce4 @ =0x0206e97d
 	bx r3
 data_0206dce4: @ 0x0206dce4
-	.word func_0206e97c
+	.word NNSi_SndCaptureEndSleep
 
-	thumb_func_start func_0206dce8
-func_0206dce8: @ 0x0206dce8
+	thumb_func_start main_BeginSleep
+main_BeginSleep: @ 0x0206dce8
 	push {r4, lr}
 	bl NNSi_SndCaptureBeginSleep
 	movs r0, #0
@@ -2134,8 +2134,8 @@ func_0206dce8: @ 0x0206dce8
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206dd14
-func_0206dd14: @ 0x0206dd14
+	thumb_func_start NNS_SndUpdateDriverInfo
+NNS_SndUpdateDriverInfo: @ 0x0206dd14
 	push {r4, lr}
 	ldr r0, data_0206ddb4 @ =0x020d7424
 	ldr r0, [r0]
@@ -2172,7 +2172,7 @@ func_0206dd14: @ 0x0206dd14
 	ldr r0, data_0206ddc4 @ =0x000011e0
 	muls r1, r0, r1
 	adds r0, r2, r1
-	bl func_0207690c
+	bl SND_ReadDriverInfo
 	bl SND_GetCurrentCommandTag
 	ldr r1, data_0206ddb8 @ =0x020d7428
 	str r0, [r1]
@@ -2203,7 +2203,7 @@ func_0206dd14: @ 0x0206dd14
 	bx r3
 .L0206dd98:
 	ldr r0, data_0206ddc0 @ =0x020d7460
-	bl func_0207690c
+	bl SND_ReadDriverInfo
 	bl SND_GetCurrentCommandTag
 	ldr r1, data_0206ddb8 @ =0x020d7428
 	str r0, [r1]
@@ -2284,11 +2284,11 @@ NNS_SndInit: @ 0x0206ddf0
 data_0206de40: @ 0x0206de40
 	.word 0x020d742c
 data_0206de44: @ 0x0206de44
-	.word func_0206dce8
+	.word main_BeginSleep
 data_0206de48: @ 0x0206de48
 	.word 0x020d7430
 data_0206de4c: @ 0x0206de4c
-	.word func_0206dce0
+	.word main_EndSleep
 data_0206de50: @ 0x0206de50
 	.word 0x020d743c
 data_0206de54: @ 0x0206de54
@@ -2392,8 +2392,8 @@ NNS_SndLockChannel: @ 0x0206debc
 data_0206def8: @ 0x0206def8
 	.word 0x020d9828
 
-	thumb_func_start func_0206defc
-func_0206defc: @ 0x0206defc
+	thumb_func_start NNS_SndWaveOutIsPlaying
+NNS_SndWaveOutIsPlaying: @ 0x0206defc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
@@ -2439,8 +2439,8 @@ func_0206defc: @ 0x0206defc
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206df50
-func_0206df50: @ 0x0206df50
+	thumb_func_start NNS_SndWaveOutSetPan
+NNS_SndWaveOutSetPan: @ 0x0206df50
 	push {lr}
 	sub sp, #4
 	ldr r2, [r0, #8]
@@ -2450,7 +2450,7 @@ func_0206df50: @ 0x0206df50
 	ldr r0, [r0]
 	lsls r2, r0
 	adds r0, r2, #0
-	bl func_0207685c
+	bl SND_SetChannelPan
 .L0206df66:
 	add sp, #4
 	pop {r3}
@@ -3691,8 +3691,8 @@ NNS_SndPlayerSetPlayableSeqCount: @ 0x0206e830
 data_0206e840: @ 0x0206e840
 	.word 0x020d9ddc
 
-	thumb_func_start func_0206e844
-func_0206e844: @ 0x0206e844
+	thumb_func_start ShutdownStrm
+ShutdownStrm: @ 0x0206e844
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x40]
@@ -3710,8 +3710,8 @@ func_0206e844: @ 0x0206e844
 data_0206e864: @ 0x0206e864
 	.word 0x020da244
 
-	thumb_func_start func_0206e868
-func_0206e868: @ 0x0206e868
+	thumb_func_start stream_ForceStopStrm
+stream_ForceStopStrm: @ 0x0206e868
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -3729,10 +3729,10 @@ func_0206e868: @ 0x0206e868
 	bl SND_StopTimer
 	adds r0, r4, #0
 	adds r0, #8
-	bl func_0207a954
+	bl PM_DeletePreSleepCallback
 	adds r0, r4, #0
 	adds r0, #0x14
-	bl func_0207a964
+	bl PM_DeletePostSleepCallback
 	ldr r1, [r4, #0x24]
 	movs r0, #2
 	bics r1, r0
@@ -3745,7 +3745,7 @@ func_0206e868: @ 0x0206e868
 	bl SND_WaitForCommandProc
 .L0206e8b2:
 	adds r0, r4, #0
-	bl func_0206e844
+	bl ShutdownStrm
 	add sp, #4
 	pop {r4, r5}
 	pop {r3}
@@ -3801,7 +3801,7 @@ NNS_SndStrmStop: @ 0x0206e90c
 	asrs r1, r1, #0x1f
 	cmp r1, #0
 	beq .L0206e91e
-	bl func_0206e868
+	bl stream_ForceStopStrm
 .L0206e91e:
 	add sp, #4
 	pop {r3}
@@ -3838,8 +3838,8 @@ NNS_SndStrmStart: @ 0x0206e924
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206e960
-func_0206e960: @ 0x0206e960
+	thumb_func_start NNS_SndStrmFreeChannel
+NNS_SndStrmFreeChannel: @ 0x0206e960
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x44]
@@ -3855,8 +3855,8 @@ func_0206e960: @ 0x0206e960
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206e97c
-func_0206e97c: @ 0x0206e97c
+	thumb_func_start NNSi_SndCaptureEndSleep
+NNSi_SndCaptureEndSleep: @ 0x0206e97c
 	push {r4, lr}
 	ldr r4, data_0206e9cc @ =0x020da2f4
 	ldr r0, [r4]
@@ -4763,7 +4763,7 @@ NNS_SndArcInit: @ 0x0206efa4
 	str r0, [r2]
 	adds r0, r5, #0
 	adds r0, #0x7c
-	bl func_0207846c
+	bl FS_IsAvailable
 	cmp r0, #0
 	beq .L0206effc
 	adds r0, r5, #0
@@ -6384,8 +6384,8 @@ NNS_SndArcPlayerSetup: @ 0x0206fb80
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206fbec
-func_0206fbec: @ 0x0206fbec
+	thumb_func_start FreeCommandBuffer
+FreeCommandBuffer: @ 0x0206fbec
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -6404,8 +6404,8 @@ func_0206fbec: @ 0x0206fbec
 data_0206fc10: @ 0x0206fc10
 	.word 0x020da38c
 
-	thumb_func_start func_0206fc14
-func_0206fc14: @ 0x0206fc14
+	thumb_func_start RemoveCommandByPlayer
+RemoveCommandByPlayer: @ 0x0206fc14
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -6430,7 +6430,7 @@ func_0206fc14: @ 0x0206fc14
 	adds r1, r4, #0
 	bl NNS_FndRemoveListObject
 	adds r0, r4, #0
-	bl func_0206fbec
+	bl FreeCommandBuffer
 .L0206fc4e:
 	adds r4, r6, #0
 	cmp r6, #0
@@ -6444,8 +6444,8 @@ func_0206fc14: @ 0x0206fc14
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206fc64
-func_0206fc64: @ 0x0206fc64
+	thumb_func_start FreeChannel
+FreeChannel: @ 0x0206fc64
 	push {lr}
 	sub sp, #4
 	ldr r1, data_0206fc88 @ =0x00000120
@@ -6458,7 +6458,7 @@ func_0206fc64: @ 0x0206fc64
 	ldr r1, [r1]
 	cmp r1, #0
 	bne .L0206fc80
-	bl func_0206e960
+	bl NNS_SndStrmFreeChannel
 .L0206fc80:
 	add sp, #4
 	pop {r3}
@@ -6467,8 +6467,8 @@ func_0206fc64: @ 0x0206fc64
 data_0206fc88: @ 0x0206fc88
 	.word 0x00000120
 
-	thumb_func_start func_0206fc8c
-func_0206fc8c: @ 0x0206fc8c
+	thumb_func_start sndarc_stream_ShutdownPlayer
+sndarc_stream_ShutdownPlayer: @ 0x0206fc8c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, data_0206fcd0 @ =0x00000110
@@ -6477,14 +6477,14 @@ func_0206fc8c: @ 0x0206fc8c
 	asrs r1, r1, #0x1f
 	cmp r1, #0
 	beq .L0206fcc8
-	bl func_0206fc64
+	bl FreeChannel
 	adds r0, r4, #0
 	ldr r1, data_0206fcd4 @ =0x00000164
 	ldr r1, [r4, r1]
 	blx r1
 	ldr r0, data_0206fcd8 @ =0x020da878
 	adds r1, r4, #0
-	bl func_0206fc14
+	bl RemoveCommandByPlayer
 	ldr r0, data_0206fcdc @ =0x020da388
 	ldr r1, [r0]
 	cmp r1, #0
@@ -6492,10 +6492,10 @@ func_0206fc8c: @ 0x0206fc8c
 	ldr r0, data_0206fce0 @ =0x000004e0
 	adds r0, r1, r0
 	adds r1, r4, #0
-	bl func_0206fc14
+	bl RemoveCommandByPlayer
 .L0206fcc2:
 	adds r0, r4, #0
-	bl func_0206fd5c
+	bl FreePlayer
 .L0206fcc8:
 	pop {r4}
 	pop {r3}
@@ -6512,8 +6512,8 @@ data_0206fcdc: @ 0x0206fcdc
 data_0206fce0: @ 0x0206fce0
 	.word 0x000004e0
 
-	thumb_func_start func_0206fce4
-func_0206fce4: @ 0x0206fce4
+	thumb_func_start sndarc_stream_ForceStopStrm
+sndarc_stream_ForceStopStrm: @ 0x0206fce4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0206fd48 @ =0x020da860
@@ -6547,7 +6547,7 @@ func_0206fce4: @ 0x0206fce4
 	blx r1
 .L0206fd24:
 	adds r0, r4, #0
-	bl func_0206fc8c
+	bl sndarc_stream_ShutdownPlayer
 	ldr r0, data_0206fd48 @ =0x020da860
 	bl OS_UnlockMutex
 	ldr r0, data_0206fd4c @ =0x020da388
@@ -6573,8 +6573,8 @@ data_0206fd54: @ 0x0206fd54
 data_0206fd58: @ 0x0206fd58
 	.word 0x0000016c
 
-	thumb_func_start func_0206fd5c
-func_0206fd5c: @ 0x0206fd5c
+	thumb_func_start FreePlayer
+FreePlayer: @ 0x0206fd5c
 	ldr r1, data_0206fd8c @ =0x0000014c
 	adds r1, r0, r1
 	ldr r3, [r1]
@@ -6623,7 +6623,7 @@ NNSi_SndArcStrmMain: @ 0x0206fd94
 	cmp r0, #0
 	bne .L0206fdb8
 	adds r0, r4, #0
-	bl func_0206fce4
+	bl sndarc_stream_ForceStopStrm
 	b .L0206fe3c
 .L0206fdb8:
 	lsls r0, r1, #0x1d
@@ -6687,7 +6687,7 @@ NNSi_SndArcStrmMain: @ 0x0206fd94
 	cmp r0, #0
 	beq .L0206fe3c
 	adds r0, r4, #0
-	bl func_0206fce4
+	bl sndarc_stream_ForceStopStrm
 .L0206fe3c:
 	ldr r0, data_0206fe6c @ =0x00000170
 	adds r4, r4, r0

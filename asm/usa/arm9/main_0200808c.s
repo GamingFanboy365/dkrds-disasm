@@ -6739,7 +6739,7 @@ func_0200b0cc: @ 0x0200b0cc
 	ldr r0, data_0200b0fc @ =0x020a0c6c
 	bl Net_SetSession
 	movs r0, #1
-	bl func_0200b924
+	bl MBP_ChangeState
 	pop {r4, pc}
 data_0200b0f0: @ 0x0200b0f0
 	.word 0x0000c144
@@ -6774,7 +6774,7 @@ func_0200b118: @ 0x0200b118
 	bx r3
 	.byte 0xc0, 0x46
 data_0200b120: @ 0x0200b120
-	.word func_0200b924
+	.word MBP_ChangeState
 
 	thumb_func_start func_0200b124
 func_0200b124: @ 0x0200b124
@@ -6783,7 +6783,7 @@ func_0200b124: @ 0x0200b124
 	bx r3
 	.byte 0xc0, 0x46
 data_0200b12c: @ 0x0200b12c
-	.word func_0200b924
+	.word MBP_ChangeState
 
 	thumb_func_start func_0200b130
 func_0200b130: @ 0x0200b130
@@ -6792,7 +6792,7 @@ func_0200b130: @ 0x0200b130
 	bx r3
 	.byte 0xc0, 0x46
 data_0200b138: @ 0x0200b138
-	.word func_0200b924
+	.word MBP_ChangeState
 
 	thumb_func_start func_0200b13c
 func_0200b13c: @ 0x0200b13c
@@ -6838,7 +6838,7 @@ func_0200b170: @ 0x0200b170
 	movs r5, #1
 .L0200b176:
 	adds r0, r5, #0
-	bl func_0200b738
+	bl MBP_GetChildState
 	cmp r0, #5
 	bne .L0200b182
 	adds3 r4, r4, 1
@@ -6999,21 +6999,21 @@ func_0200b254: @ 0x0200b254
 	cmp r3, #0
 	beq .L0200b292
 	movs r0, #1
-	bl func_0200b938
+	bl MBP_GetState
 .L0200b292:
 	bl func_0200b3bc
 	b .L0200b33e
 .L0200b298:
 	cmp r3, #0
 	beq .L0200b33e
-	bl func_0200b470
+	bl MBP_Init
 	b .L0200b33e
 .L0200b2a2:
 	cmp r3, #0
 	beq .L0200b33e
 	ldr r0, data_0200b348 @ =0x0000c020
 	ldr r0, [r1, r0]
-	bl func_0207f218
+	bl MB_StartParent
 	cmp r0, #0
 	beq .L0200b2b8
 	bl func_0200b918
@@ -7031,12 +7031,12 @@ func_0200b254: @ 0x0200b254
 	ldr r1, data_0200b34c @ =0x02093630
 	str r0, [r1, #8]
 	ldr r0, data_0200b354 @ =0x02093630
-	bl func_0200b51c
+	bl MBP_RegistFile
 	b .L0200b33e
 .L0200b2da:
 	cmp r3, #0
 	beq .L0200b33e
-	bl func_0200b8d0
+	bl MBP_StartDownloadAll
 	b .L0200b33e
 .L0200b2e4:
 	cmp r3, #0
@@ -7073,7 +7073,7 @@ func_0200b254: @ 0x0200b254
 	cmp r0, #0
 	bne .L0200b332
 	movs r0, #0
-	bl func_0200b924
+	bl MBP_ChangeState
 	b .L0200b33e
 .L0200b332:
 	adds r0, r4, #0
@@ -7106,7 +7106,7 @@ func_0200b35c: @ 0x0200b35c
 	bx r3
 	.byte 0xc0, 0x46
 data_0200b364: @ 0x0200b364
-	.word func_0200b924
+	.word MBP_ChangeState
 
 	thumb_func_start func_0200b368
 func_0200b368: @ 0x0200b368
@@ -7126,7 +7126,7 @@ func_0200b368: @ 0x0200b368
 	beq .L0200b3a0
 	adds r0, r4, #0
 	movs r1, #3
-	bl func_0207c69c
+	bl MB_CommResponseRequest
 	cmp r0, #0
 	bne .L0200b396
 	adds r0, r4, #0
@@ -7187,7 +7187,7 @@ func_0200b3bc: @ 0x0200b3bc
 	pop {r3, pc}
 .L0200b3fa:
 	movs r0, #2
-	bl func_0200b938
+	bl MBP_GetState
 	pop {r3, pc}
 .L0200b402:
 	cmp r2, #0
@@ -7205,7 +7205,7 @@ func_0200b3bc: @ 0x0200b3bc
 	cmp r0, #0
 	bne .L0200b460
 	movs r0, #3
-	bl func_0200b938
+	bl MBP_GetState
 	pop {r3, pc}
 .L0200b42a:
 	cmp r2, #0
@@ -7230,7 +7230,7 @@ func_0200b3bc: @ 0x0200b3bc
 	pop {r3, pc}
 .L0200b45a:
 	movs r0, #2
-	bl func_0200b924
+	bl MBP_ChangeState
 .L0200b460:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -7241,8 +7241,8 @@ data_0200b468: @ 0x0200b468
 data_0200b46c: @ 0x0200b46c
 	.word 0x0000c020
 
-	thumb_func_start func_0200b470
-func_0200b470: @ 0x0200b470
+	thumb_func_start MBP_Init
+MBP_Init: @ 0x0200b470
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x54
 	add r0, sp, #4
@@ -7303,15 +7303,15 @@ func_0200b470: @ 0x0200b470
 	adds r0, #0x20
 	adds r1, r4, r1
 	adds3 r3, r3, 1
-	bl func_0207ee24
+	bl MB_Init
 	movs r0, #1
 	lsls r0, r0, #8
 	movs r1, #7
-	bl func_0207efc8
+	bl MB_SetParentCommParam
 	ldr r0, data_0200b518 @ =0x0200b5b1
-	bl func_0207c5e8
+	bl MB_CommSetParentStateCallback
 	movs r0, #3
-	bl func_0200b924
+	bl MBP_ChangeState
 	add sp, #0x54
 	pop {r4, r5, r6, r7, pc}
 data_0200b508: @ 0x0200b508
@@ -7323,10 +7323,10 @@ data_0200b510: @ 0x0200b510
 data_0200b514: @ 0x0200b514
 	.word 0x00400274
 data_0200b518: @ 0x0200b518
-	.word func_0200b5b0
+	.word ParentStateCallback
 
-	thumb_func_start func_0200b51c
-func_0200b51c: @ 0x0200b51c
+	thumb_func_start MBP_RegistFile
+MBP_RegistFile: @ 0x0200b51c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x48
 	adds r6, r0, #0
@@ -7351,7 +7351,7 @@ func_0200b51c: @ 0x0200b51c
 	add r4, sp, #0
 .L0200b548:
 	adds r0, r4, #0
-	bl func_0207d364
+	bl MB_GetSegmentLength
 	adds r7, r0, #0
 	beq .L0200b596
 	movs r1, #0x27
@@ -7365,7 +7365,7 @@ func_0200b51c: @ 0x0200b51c
 	adds r0, r4, #0
 	ldr r1, [r1, r3]
 	adds r2, r7, #0
-	bl func_0207d3b8
+	bl MB_ReadSegment
 	cmp r0, #0
 	beq .L0200b586
 	ldr r1, data_0200b5a8 @ =0x020a0c6c
@@ -7373,7 +7373,7 @@ func_0200b51c: @ 0x0200b51c
 	ldr r2, [r1, #4]
 	ldr r1, data_0200b5ac @ =0x0000c044
 	ldr r1, [r2, r1]
-	bl func_0207d720
+	bl MB_RegisterFile
 	cmp r0, #0
 	beq .L0200b586
 	movs r5, #1
@@ -7400,8 +7400,8 @@ data_0200b5a8: @ 0x0200b5a8
 data_0200b5ac: @ 0x0200b5ac
 	.word 0x0000c044
 
-	thumb_func_start func_0200b5b0
-func_0200b5b0: @ 0x0200b5b0
+	thumb_func_start ParentStateCallback
+ParentStateCallback: @ 0x0200b5b0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	cmp r1, #0xe
@@ -7468,7 +7468,7 @@ func_0200b5b0: @ 0x0200b5b0
 	ldr r2, [r3]
 	cmp r2, #3
 	beq .L0200b632
-	bl func_0200b844
+	bl MBP_KickChild
 	pop {r3, r4, r5, r6, r7, pc}
 .L0200b632:
 	subs r6, r4, #1
@@ -7483,9 +7483,9 @@ func_0200b5b0: @ 0x0200b5b0
 	adds r6, r1, r5
 	subs r1, r3, #1
 	strb r2, [r6, r1]
-	bl func_0200b828
+	bl MBP_AcceptChild
 	adds r0, r4, #0
-	bl func_0207c608
+	bl MB_CommGetChildUser
 	cmp r0, #0
 	beq .L0200b71a
 	ldr r1, data_0200b71c @ =0x020a0c6c
@@ -7512,7 +7512,7 @@ func_0200b5b0: @ 0x0200b5b0
 	adds r4, r4, r2
 	adds r2, r3, #1
 	strb r1, [r4, r2]
-	bl func_0200b888
+	bl MBP_StartDownload
 	pop {r3, r4, r5, r6, r7, pc}
 .L0200b68e:
 	ldr r2, data_0200b71c @ =0x020a0c6c
@@ -7548,7 +7548,7 @@ func_0200b5b0: @ 0x0200b5b0
 	pop {r3, r4, r5, r6, r7, pc}
 .L0200b6ca:
 	movs r0, #0
-	bl func_0200b924
+	bl MBP_ChangeState
 	ldr r0, data_0200b71c @ =0x020a0c6c
 	ldr r1, [r0, #4]
 	ldr r0, data_0200b734 @ =0x0000c044
@@ -7604,8 +7604,8 @@ data_0200b730: @ 0x0200b730
 data_0200b734: @ 0x0200b734
 	.word 0x0000c044
 
-	thumb_func_start func_0200b738
-func_0200b738: @ 0x0200b738
+	thumb_func_start MBP_GetChildState
+MBP_GetChildState: @ 0x0200b738
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x24
 	adds r5, r0, #0
@@ -7728,17 +7728,17 @@ func_0200b818: @ 0x0200b818
 	adds r4, r0, #0
 	bl func_0200b7c4
 	adds r0, r4, #0
-	bl func_0207f32c
+	bl MB_DisconnectChild
 	pop {r4, pc}
 
-	thumb_func_start func_0200b828
-func_0200b828: @ 0x0200b828
+	thumb_func_start MBP_AcceptChild
+MBP_AcceptChild: @ 0x0200b828
 	push {r4, lr}
 	adds r4, r0, #0
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
 	movs r1, #1
-	bl func_0207c69c
+	bl MB_CommResponseRequest
 	cmp r0, #0
 	bne .L0200b842
 	lsls r0, r4, #0x10
@@ -7747,12 +7747,12 @@ func_0200b828: @ 0x0200b828
 .L0200b842:
 	pop {r4, pc}
 
-	thumb_func_start func_0200b844
-func_0200b844: @ 0x0200b844
+	thumb_func_start MBP_KickChild
+MBP_KickChild: @ 0x0200b844
 	push {r3, r4, r5, lr}
 	movs r1, #0
 	adds r4, r0, #0
-	bl func_0207c69c
+	bl MB_CommResponseRequest
 	cmp r0, #0
 	bne .L0200b85a
 	adds r0, r4, #0
@@ -7781,12 +7781,12 @@ data_0200b880: @ 0x0200b880
 data_0200b884: @ 0x0200b884
 	.word 0x0000c067
 
-	thumb_func_start func_0200b888
-func_0200b888: @ 0x0200b888
+	thumb_func_start MBP_StartDownload
+MBP_StartDownload: @ 0x0200b888
 	push {r3, r4, r5, lr}
 	movs r1, #2
 	adds r4, r0, #0
-	bl func_0207c69c
+	bl MB_CommResponseRequest
 	cmp r0, #0
 	bne .L0200b89e
 	adds r0, r4, #0
@@ -7817,8 +7817,8 @@ data_0200b8c8: @ 0x0200b8c8
 data_0200b8cc: @ 0x0200b8cc
 	.word 0x0000c068
 
-	thumb_func_start func_0200b8d0
-func_0200b8d0: @ 0x0200b8d0
+	thumb_func_start MBP_StartDownloadAll
+MBP_StartDownloadAll: @ 0x0200b8d0
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r6, data_0200b910 @ =0x020a0c6c
 	ldr r7, data_0200b914 @ =0x0000c042
@@ -7831,7 +7831,7 @@ func_0200b8d0: @ 0x0200b8d0
 	cmp r0, #0
 	beq .L0200b904
 	adds r0, r4, #0
-	bl func_0200b738
+	bl MBP_GetChildState
 	cmp r0, #1
 	bne .L0200b8f8
 	lsls r0, r4, #0x10
@@ -7843,7 +7843,7 @@ func_0200b8d0: @ 0x0200b8d0
 	bne .L0200b904
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
-	bl func_0200b888
+	bl MBP_StartDownload
 .L0200b904:
 	adds3 r4, r4, 1
 	adds r5, #0x24
@@ -7863,10 +7863,10 @@ func_0200b918: @ 0x0200b918
 	bx r3
 	.byte 0xc0, 0x46
 data_0200b920: @ 0x0200b920
-	.word func_0200b924
+	.word MBP_ChangeState
 
-	thumb_func_start func_0200b924
-func_0200b924: @ 0x0200b924
+	thumb_func_start MBP_ChangeState
+MBP_ChangeState: @ 0x0200b924
 	ldr r1, data_0200b934 @ =0x020a0c6c
 	movs r3, #1
 	ldr r2, [r1, #4]
@@ -7878,8 +7878,8 @@ func_0200b924: @ 0x0200b924
 data_0200b934: @ 0x0200b934
 	.word 0x020a0c6c
 
-	thumb_func_start func_0200b938
-func_0200b938: @ 0x0200b938
+	thumb_func_start MBP_GetState
+MBP_GetState: @ 0x0200b938
 	ldr r1, data_0200b948 @ =0x020a0c6c
 	movs r3, #1
 	ldr r2, [r1, #4]
@@ -7910,7 +7910,7 @@ func_0200b94c: @ 0x0200b94c
 	ldr r1, data_0200b994 @ =0x00400274
 	ldr r0, data_0200b998 @ =0x020a2200
 	str r1, [r0, #8]
-	bl func_0207b224
+	bl WM_GetNextTgid
 	ldr r1, data_0200b990 @ =0x020a2c00
 	str r0, [r1, #0x38]
 	movs r0, #1

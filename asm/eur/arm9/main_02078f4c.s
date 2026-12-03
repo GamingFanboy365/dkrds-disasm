@@ -3436,8 +3436,8 @@ data_0207a94c: @ 0x0207a94c
 data_0207a950: @ 0x0207a950
 	.word 0x020dcf80
 
-	thumb_func_start func_0207a954
-func_0207a954: @ 0x0207a954
+	thumb_func_start PM_DeletePreSleepCallback
+PM_DeletePreSleepCallback: @ 0x0207a954
 	ldr r3, data_0207a95c @ =0x0207a8e5
 	adds r1, r0, #0
 	ldr r0, data_0207a960 @ =0x020dcf78
@@ -3447,8 +3447,8 @@ data_0207a95c: @ 0x0207a95c
 data_0207a960: @ 0x0207a960
 	.word 0x020dcf78
 
-	thumb_func_start func_0207a964
-func_0207a964: @ 0x0207a964
+	thumb_func_start PM_DeletePostSleepCallback
+PM_DeletePostSleepCallback: @ 0x0207a964
 	ldr r3, data_0207a96c @ =0x0207a8e5
 	adds r1, r0, #0
 	ldr r0, data_0207a970 @ =0x020dcf80
@@ -7650,8 +7650,8 @@ WM_GetDispersionScanPeriod: @ 0x0207c810
 data_0207c854: @ 0x0207c854
 	.word 0x027ffc3c
 
-	thumb_func_start func_0207c858
-func_0207c858: @ 0x0207c858
+	thumb_func_start WM_GetOtherElements
+WM_GetOtherElements: @ 0x0207c858
 	push {r3, r4, r5, r6, r7}
 	sub sp, #0x84
 	adds r2, r0, #0
@@ -7763,8 +7763,8 @@ func_0207c858: @ 0x0207c858
 	pop {r3, r4, r5, r6, r7}
 	bx lr
 
-	thumb_func_start func_0207c920
-func_0207c920: @ 0x0207c920
+	thumb_func_start WM_GetNextTgid
+WM_GetNextTgid: @ 0x0207c920
 	push {lr}
 	sub sp, #0xc
 	ldr r0, data_0207c964 @ =0x020a09a4

@@ -77,7 +77,7 @@ ov05_func_02129e24: @ 0x02129e24
 	ldr r1, [r0]
 	ldr r0, ov05_data_02129e84 @ =0x00000a90
 	strb r2, [r1, r0]
-	bl func_0207b224
+	bl WM_GetNextTgid
 	ldr r2, ov05_data_02129e7c @ =0x021470cc
 	ldr r3, [r2]
 	ldr r1, ov05_data_02129e88 @ =0x00000648
@@ -5340,7 +5340,7 @@ ov05_func_0212c5d8: @ 0x0212c5d8
 	bx lr
 	.byte 0xc0, 0x46
 ov05_data_0212c5f0: @ 0x0212c5f0
-	.word 0x02147160, 0x47184b00, func_0206a9f0
+	.word 0x02147160, 0x47184b00, WCM_GetLinkLevel
 
 	thumb_func_start DWC_UpdateConnection
 DWC_UpdateConnection: @ 0x0212c5fc

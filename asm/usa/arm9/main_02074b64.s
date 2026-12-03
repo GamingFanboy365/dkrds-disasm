@@ -602,8 +602,8 @@ SND_SetChannelVolume: @ 0x02075148
 	bl SNDi_SetAlarmHandler
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_02075160
-func_02075160: @ 0x02075160
+	thumb_func_start SND_SetChannelPan
+SND_SetChannelPan: @ 0x02075160
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -702,8 +702,8 @@ SND_SetOutputSelector: @ 0x020751f4
 	add sp, #4
 	pop {r3, r4, r5, r6, pc}
 
-	thumb_func_start func_02075210
-func_02075210: @ 0x02075210
+	thumb_func_start SND_ReadDriverInfo
+SND_ReadDriverInfo: @ 0x02075210
 	push {r3, lr}
 	movs r2, #0
 	adds r1, r0, #0
@@ -4383,7 +4383,7 @@ FS_Init: @ 0x02076c24
 	bne .L02076c36
 	movs r2, #1
 	str r2, [r1]
-	bl func_0207700c
+	bl CARD_Init
 .L02076c36:
 	pop {r3, pc}
 data_02076c38: @ 0x02076c38
@@ -4565,8 +4565,8 @@ func_02076d20: @ 0x02076d20
 	adds r0, r4, #0
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02076d70
-func_02076d70: @ 0x02076d70
+	thumb_func_start FS_IsAvailable
+FS_IsAvailable: @ 0x02076d70
 	push {r3, r4, r5, lr}
 	sub sp, #0x48
 	adds r5, r0, #0
@@ -4660,7 +4660,7 @@ FS_OpenFile: @ 0x02076e10
 	sub sp, #8
 	adds r4, r0, #0
 	add r0, sp, #0
-	bl func_02076d70
+	bl FS_IsAvailable
 	cmp r0, #0
 	beq .L02076e34
 	add r3, sp, #0
@@ -4955,8 +4955,8 @@ func_02077008: @ 0x02077008
 	movs r0, #4
 	bx lr
 
-	thumb_func_start func_0207700c
-func_0207700c: @ 0x0207700c
+	thumb_func_start CARD_Init
+CARD_Init: @ 0x0207700c
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	ldr r1, data_020770bc @ =0x020da57c
