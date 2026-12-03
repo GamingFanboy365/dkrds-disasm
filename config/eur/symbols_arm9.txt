@@ -5402,8 +5402,8 @@ PMi_SetLEDAsync 0x0207a424 thumb
 PMi_SetLED 0x0207a454 thumb
 PM_SetBackLightAsync 0x0207a470 thumb
 PM_SetBackLight 0x0207a4c0 thumb
-func_0207a4dc 0x0207a4dc thumb
-func_0207a548 0x0207a548 thumb
+PM_ForceToPowerOffAsync 0x0207a4dc thumb
+PM_ForceToPowerOff 0x0207a548 thumb
 func_0207a564 0x0207a564 thumb
 PM_SetAmpGain 0x0207a574 thumb
 PM_GetAmpGain 0x0207a584 thumb

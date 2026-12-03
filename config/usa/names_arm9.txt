@@ -2457,3 +2457,4 @@
 0x02084f58 wprintf_float2str
 # called at the same place as in the reference objects (tools/orderalign.py)
 0x02078e4c PM_ForceToPowerOff
+0x02078de0 PM_ForceToPowerOffAsync  # pm.c

@@ -304,8 +304,8 @@ PM_SetBackLight: @ 0x02078dc4
 data_02078ddc: @ 0x02078ddc
 	.word PMi_DummyCallback
 
-	thumb_func_start func_02078de0
-func_02078de0: @ 0x02078de0
+	thumb_func_start PM_ForceToPowerOffAsync
+PM_ForceToPowerOffAsync: @ 0x02078de0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -361,7 +361,7 @@ PM_ForceToPowerOff: @ 0x02078e4c
 	push {r3, lr}
 	ldr r0, data_02078e64 @ =0x02078aad
 	add r1, sp, #0
-	bl func_02078de0
+	bl PM_ForceToPowerOffAsync
 	cmp r0, #0
 	bne .L02078e60
 	bl PMi_WaitBusy

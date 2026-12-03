@@ -2800,8 +2800,8 @@ PM_SetBackLight: @ 0x0207a4c0
 data_0207a4d8: @ 0x0207a4d8
 	.word PMi_DummyCallback
 
-	thumb_func_start func_0207a4dc
-func_0207a4dc: @ 0x0207a4dc
+	thumb_func_start PM_ForceToPowerOffAsync
+PM_ForceToPowerOffAsync: @ 0x0207a4dc
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -2852,12 +2852,12 @@ func_0207a4dc: @ 0x0207a4dc
 data_0207a544: @ 0x0207a544
 	.word 0x00996a00
 
-	thumb_func_start func_0207a548
-func_0207a548: @ 0x0207a548
+	thumb_func_start PM_ForceToPowerOff
+PM_ForceToPowerOff: @ 0x0207a548
 	push {r3, lr}
 	ldr r0, data_0207a560 @ =0x0207a1a9
 	add r1, sp, #0
-	bl func_0207a4dc
+	bl PM_ForceToPowerOffAsync
 	cmp r0, #0
 	bne .L0207a55c
 	bl PMi_WaitBusy
@@ -3110,7 +3110,7 @@ PM_GoSleepMode: @ 0x0207a5dc
 	ldr r0, [sp, #4]
 	strh r0, [r1]
 	beq .L0207a734
-	bl func_0207a548
+	bl PM_ForceToPowerOff
 .L0207a734:
 	ldr r0, data_0207a740 @ =0x020dcf6c
 	ldr r0, [r0, #0x14]
@@ -6224,14 +6224,14 @@ CARD_TerminateForPulledOut: @ 0x0207bdb0
 	ands r0, r1
 	asrs r0, r0, #0xf
 	beq .L0207bdde
-	bl func_0207a548
+	bl PM_ForceToPowerOff
 	cmp r0, #4
 	bne .L0207bdd8
 	ldr r5, data_0207bdf4 @ =0x000a3a47
 .L0207bdca:
 	adds r0, r5, #0
 	blx OS_SpinWait
-	bl func_0207a548
+	bl PM_ForceToPowerOff
 	cmp r0, #4
 	beq .L0207bdca
 .L0207bdd8:

@@ -1808,9 +1808,9 @@
 0x021230e8 scenesetrakubut_procInit2  # scenesetrakubut
 0x0212310c scenesetrakubut_procInit1  # scenesetrakubut
 0x02123130 scenesetrakubut_procInit  # scenesetrakubut
-0x02123158 scenesetrakubut_initGraphics  # scenesetrakubut
+0x02123158 scenesetrakubutton1_initGraphics  # scenesetrakubut
 0x021231b8 DWCi_SceneSetRakuButton1  # scenesetrakubut
-0x021231e8 scenesetrakubut_DWCi_IsFold  # scenesetrakubut
+0x021231e8 scenesetrakubutton1_DWCi_IsFold  # scenesetrakubut
 0x02123390 scenesetrakurea_procError1  # scenesetrakurea
 0x021233ac scenesetrakurea_procError  # scenesetrakurea
 0x021233d0 scenesetrakurea_checkRaku  # scenesetrakurea
@@ -1892,13 +1892,103 @@
 0x021254f4 procNotFound1  # scenesetusbread
 0x02125510 procNotFound  # scenesetusbread
 0x02125534 cbUsb  # scenesetusbread
-0x021255e4 scenesetusbread_endScene2  # scenesetusbread
-0x02125690 scenesetusbread_endScene1  # scenesetusbread
-0x021256dc scenesetusbread_endScene  # scenesetusbread
-0x021256f8 scenesetusbread_button  # scenesetusbread
-0x02125730 scenesetusbread_draw  # scenesetusbread
-0x02125734 scenesetusbread_input  # scenesetusbread
-0x02125760 scenesetusbread_procScene  # scenesetusbread
-0x02125774 scenesetusbread_procInit2  # scenesetusbread
-0x02125798 scenesetusbread_procInit1  # scenesetusbread
-0x021257bc scenesetusbread_procInit  # scenesetusbread
+0x021255e4 scenesetusbready1_endScene2  # scenesetusbread
+0x02125690 scenesetusbready1_endScene1  # scenesetusbread
+0x021256dc scenesetusbready1_endScene  # scenesetusbread
+0x021256f8 scenesetusbready1_button  # scenesetusbread
+0x02125730 scenesetusbready1_draw  # scenesetusbread
+0x02125734 scenesetusbready1_input  # scenesetusbread
+0x02125760 scenesetusbready1_procScene  # scenesetusbread
+0x02125774 scenesetusbready1_procInit2  # scenesetusbread
+0x02125798 scenesetusbready1_procInit1  # scenesetusbread
+0x021257bc scenesetusbready1_procInit  # scenesetusbread
+# aligned with reference objects of another build (tools/orderalign.py)
+0x021251bc scenesetusbready_endScene2  # scenesetusbready.o
+0x02125240 scenesetusbready_endScene1  # scenesetusbready.o
+0x02125284 scenesetusbready_endScene  # scenesetusbready.o
+0x021252a0 scenesetusbready_button  # scenesetusbready.o
+0x021252dc scenesetusbready_draw  # scenesetusbready.o
+0x021252e0 scenesetusbready_input  # scenesetusbready.o
+0x02125308 scenesetusbready_procScene  # scenesetusbready.o
+0x0212531c scenesetusbready_procInit2  # scenesetusbready.o
+0x02125340 scenesetusbready_procInit1  # scenesetusbready.o
+0x0212536c scenesetusbready_procInit  # scenesetusbready.o
+0x021253a8 scenesetusbready_initGraphics  # scenesetusbready.o
+0x02125428 DWCi_SceneSetUsbReady  # scenesetusbready.o
+# libdwcutil scenes between two aligned objects, paired in reverse source order (archive members sceneoptmovcomplete.o, sceneoptmovconfirm.o, sceneoptmovconfirm1.o)
+0x0211d654 sceneoptmovcomp_endScene2
+0x0211d680 sceneoptmovcomp_endScene1
+0x0211d6b4 sceneoptmovcomp_endScene
+0x0211d6d0 sceneoptmovcomp_button
+0x0211d6f0 sceneoptmovcomp_draw
+0x0211d6f4 sceneoptmovcomp_input
+0x0211d70c sceneoptmovcomp_procScene
+0x0211d720 sceneoptmovcomp_procInit2
+0x0211d744 sceneoptmovcomp_procInit1
+0x0211d768 sceneoptmovcomp_procInit
+0x0211d790 sceneoptmovcomp_initGraphics
+0x0211d7dc DWCi_SceneOptMovComplete
+0x0211d7f8 sceneoptmovconfirm_endScene2
+0x0211d834 sceneoptmovconfirm_endScene1
+0x0211d860 sceneoptmovconfirm_endScene
+0x0211d87c sceneoptmovconfirm_button
+0x0211d89c sceneoptmovconfirm_draw
+0x0211d8a0 sceneoptmovconfirm_input
+0x0211d8b8 sceneoptmovconfirm_procScene
+0x0211d8cc sceneoptmovconfirm_procInit2
+0x0211d8f0 sceneoptmovconfirm_procInit1
+0x0211d91c sceneoptmovconfirm_procInit
+0x0211d944 sceneoptmovconfirm_initGraphics
+0x0211d990 DWCi_SceneOptMovConfirm
+0x0211d9ac sceneoptmovconfirm1_endScene2
+0x0211da30 sceneoptmovconfirm1_endScene1
+0x0211da74 sceneoptmovconfirm1_endScene
+0x0211da90 sceneoptmovconfirm1_button
+0x0211dacc sceneoptmovconfirm1_draw
+0x0211dad0 sceneoptmovconfirm1_input
+0x0211daf8 sceneoptmovconfirm1_procScene
+0x0211db0c sceneoptmovconfirm1_procInit2
+0x0211db30 sceneoptmovconfirm1_procInit1
+0x0211db54 sceneoptmovconfirm1_procInit
+0x0211db90 sceneoptmovconfirm1_initGraphics
+0x0211dbf0 DWCi_SceneOptMovConfirm1
+# libdwcutil objects matched as a whole window of reversed calls (tools: see docs/naming.md 8)
+0x0211cc04 sceneoptinfo_endScene2  # sceneoptinfo
+0x0211cc54 sceneoptinfo_endScene1  # sceneoptinfo
+0x0211cc8c sceneoptinfo_endScene  # sceneoptinfo
+0x0211cca8 sceneoptinfo_button  # sceneoptinfo
+0x0211ccc8 sceneoptinfo_draw  # sceneoptinfo
+0x0211cccc sceneoptinfo_input  # sceneoptinfo
+0x0211cce4 sceneoptinfo_procScene  # sceneoptinfo
+0x0211ccf8 sceneoptinfo_procInit2  # sceneoptinfo
+0x0211cd1c sceneoptinfo_procInit1  # sceneoptinfo
+0x0211cd48 sceneoptinfo_procInit  # sceneoptinfo
+0x0211cd84 sceneoptinfo_drawInfo  # sceneoptinfo
+0x0211cf14 DWCi_SceneOptInfo  # sceneoptinfo
+0x02121090 DWCi_SceneSetError  # sceneseterror
+0x02122b90 scenesetrakubutton_procError1  # scenesetrakubutton
+0x02122bac scenesetrakubutton_procError  # scenesetrakubutton
+0x02122bd0 scenesetrakubutton_checkRaku  # scenesetrakubutton
+0x02122c30 scenesetrakubutton_endScene2  # scenesetrakubutton
+0x02122cbc scenesetrakubutton_endScene1  # scenesetrakubutton
+0x02122d08 scenesetrakubutton_endScene  # scenesetrakubutton
+0x02122d24 scenesetrakubutton_button  # scenesetrakubutton
+0x02122d48 scenesetrakubutton_draw  # scenesetrakubutton
+0x02122d4c scenesetrakubutton_input  # scenesetrakubutton
+0x02122d78 scenesetrakubutton_procScene  # scenesetrakubutton
+0x02122d98 scenesetrakubutton_procInit2  # scenesetrakubutton
+0x02122dbc scenesetrakubutton_procInit1  # scenesetrakubutton
+0x02122de0 scenesetrakubutton_procInit  # scenesetrakubutton
+0x02122e08 scenesetrakubutton_initGraphics  # scenesetrakubutton
+0x02122e68 DWCi_SceneSetRakuButton  # scenesetrakubutton
+0x02122e98 scenesetrakubutton_DWCi_IsFold  # scenesetrakubutton
+0x02124e7c scenesettestcon_endScene1  # scenesettestcon
+0x02125030 scenesetusbcomp_wait  # scenesetusbcomp
+0x02125054 scenesetusbcomp_endScene1  # scenesetusbcomp
+0x021250a4 scenesetusbcomp_endScene  # scenesetusbcomp
+0x021250d0 scenesetusbcomp_draw  # scenesetusbcomp
+0x021250d4 scenesetusbcomp_procScene  # scenesetusbcomp
+0x021250e4 scenesetusbcomp_procInit1  # scenesetusbcomp
+0x02125100 scenesetusbcomp_procInit  # scenesetusbcomp
+0x02125128 scenesetusbcomp_initGraphics  # scenesetusbcomp
+0x02125188 DWCi_SceneSetUsbComplete  # scenesetusbcomp

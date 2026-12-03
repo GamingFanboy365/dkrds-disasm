@@ -6333,7 +6333,7 @@ ov02_func_020ebd98: @ 0x020ebd98
 .Lov02_020ebe38:
 	cmp r0, #2
 	bne .Lov02_020ebe40
-	bl func_0207a548
+	bl PM_ForceToPowerOff
 .Lov02_020ebe40:
 	pop {r4, pc}
 	.byte 0xc0, 0x46

@@ -2439,3 +2439,6 @@
 0x02086304 wprintf_double2hex
 0x020865a0 wprintf_round_decimal
 0x02086658 wprintf_float2str
+# propagated from usa arm9 by fingerprint
+0x0207a4dc PM_ForceToPowerOffAsync
+0x0207a548 PM_ForceToPowerOff

@@ -1080,7 +1080,7 @@ func_0205129c: @ 0x0205129c
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq .L02051368
-	bl func_0207a548
+	bl PM_ForceToPowerOff
 	b .L02051372
 .L02051368:
 	ldr r3, data_0205138c @ =0x0209bd6c
