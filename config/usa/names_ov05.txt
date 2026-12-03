@@ -1952,7 +1952,7 @@
 0x0211db54 sceneoptmovconfirm1_procInit
 0x0211db90 sceneoptmovconfirm1_initGraphics
 0x0211dbf0 DWCi_SceneOptMovConfirm1
-# libdwcutil objects matched as a whole window of reversed calls (tools: see docs/naming.md 8)
+# libdwcutil objects matched as a whole window of reversed calls (docs/naming.md, section 8)
 0x0211cc04 sceneoptinfo_endScene2  # sceneoptinfo
 0x0211cc54 sceneoptinfo_endScene1  # sceneoptinfo
 0x0211cc8c sceneoptinfo_endScene  # sceneoptinfo

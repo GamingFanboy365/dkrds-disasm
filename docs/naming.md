@@ -190,6 +190,20 @@ libdwcutil as `dwc_mov_mbp.o` (`DWCi_MOV_MBP_*`, named in ov05) and as the
 game's own copy in ARM9 game code, which calls the game heap instead. That
 copy keeps the sample's `MBP_*` names and is not given the DWC ones.
 
+Objects with no anchor at all (the libdwcutil scenes share every call
+pattern and string) were matched as a whole: the object's functions in
+reverse source order slid over the unnamed functions of ov05, accepted
+where every pair's named calls agree (calls to the object's own functions
+count as wildcards; a length difference of up to two is allowed when our
+named calls appear in order in the reference) and only one window fits.
+This is only safe inside a library's own region: run over ARM9 it pairs
+game code with DWC objects, so it is not part of `orderalign.py`.
+
+Extracting a library with `ar x` loses members: archive names are cut to
+15 characters, so `sceneoptmovconfirm.o` and `sceneoptmovconfirm1.o`
+both become `sceneoptmovconf` and one overwrites the other. Extract each
+such member with `ar xN <count>` under its own name.
+
 ## 9. Veneers
 
 The linker reaches far or other-mode code through small stubs: `ldr ip,
