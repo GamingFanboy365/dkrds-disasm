@@ -2406,3 +2406,27 @@
 0x0207f7c4 MBi_IsTaskBusy  # mb_task.c
 0x0207f7d4 MBi_SetTask  # mb_task.c
 0x0207f8cc MBi_EndTaskThread  # mb_task.c
+# aligned with reference objects of another build (tools/orderalign.py)
+0x0205fe28 SOCLi_WriteCallBack  # socl_write.c
+0x02067e38 CPSi_char_from_big  # biginteger.o
+0x02067e68 CPSi_big_from_char  # biginteger.o
+0x02067ea4 CPSi_big_montpower  # biginteger.o
+0x02068000 CPSi_big_montmult  # biginteger.o
+0x020680c8 CPSi_big_modinv  # biginteger.o
+0x02068198 CPSi_big_power  # biginteger.o
+0x020682b0 CPSi_big_div  # biginteger.o
+0x02068460 CPSi_big_sqr  # biginteger.o
+0x02068548 CPSi_big_mult_small  # biginteger.o
+0x020685a8 CPSi_big_mult  # biginteger.o
+0x02068618 CPSi_big_add_part  # biginteger.o
+0x0206863c CPSi_big_compare  # biginteger.o
+0x0206867c CPSi_big_sub_small  # biginteger.o
+0x020686d4 CPSi_big_sub  # biginteger.o
+0x02068758 CPSi_big_negate  # biginteger.o
+0x02068780 CPSi_big_add_small  # biginteger.o
+0x020687c4 CPSi_big_add  # biginteger.o
+0x02068840 CPSi_big_sign  # biginteger.o
+# g2d_Font.c, laid out in reverse source order after NNS_G2dFontGetCharWidthsFromIndex
+0x0206b314 NNSi_G2dFontGetStringWidth
+0x0206b2cc NNSi_G2dFontGetTextHeight
+0x0206b270 NNSi_G2dFontGetTextWidth

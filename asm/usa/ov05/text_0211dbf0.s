@@ -644,7 +644,7 @@ ov05_func_0211e0c0: @ 0x0211e0c0
 	ldrb r0, [r0]
 	cmp r0, #1
 	bne .Lov05_0211e0ee
-	bl ov05_func_0211beb8
+	bl DWCi_MOVlAdmitChild
 	b .Lov05_0211e0f2
 .Lov05_0211e0ee:
 	bl ov05_func_0211bf10
@@ -859,7 +859,7 @@ ov05_data_0211e274: @ 0x0211e274
 ov05_func_0211e278: @ 0x0211e278
 	push {r4, r5, lr}
 	sub sp, #0x2c
-	bl ov05_func_0211bea4
+	bl DWCi_MOVlGetChild
 	adds r5, r0, #0
 	movs r0, #0
 	adds r1, r0, #0

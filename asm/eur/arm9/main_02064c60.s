@@ -3495,20 +3495,20 @@ send_client_key_exchange: @ 0x020665cc
 	ldr r1, [sp, #0x14]
 	adds r2, r7, #0
 	adds r3, r4, #0
-	bl func_02069558
+	bl CPSi_big_from_char
 	ldr r0, [sp, #0x10]
 	ldr r1, data_02066794 @ =0x00000598
 	adds r1, r6, r1
 	ldr r2, data_02066798 @ =0x000005a0
 	ldr r2, [r6, r2]
 	adds r3, r4, #0
-	bl func_02069558
+	bl CPSi_big_from_char
 	adds r0, r5, #0
 	ldr r1, data_0206679c @ =0x00000494
 	adds r1, r6, r1
 	adds r2, r7, #0
 	adds r3, r4, #0
-	bl func_02069558
+	bl CPSi_big_from_char
 	bl enter_computebound
 	str r0, [sp, #0x18]
 	str r5, [sp]
@@ -3516,7 +3516,7 @@ send_client_key_exchange: @ 0x020665cc
 	ldr r1, [sp, #0xc]
 	ldr r2, [sp, #0x10]
 	adds r3, r4, #0
-	bl func_02069888
+	bl CPSi_big_power
 	ldr r0, [sp, #0x18]
 	bl exit_computebound
 	adds r0, r7, #0
@@ -5546,17 +5546,17 @@ decrypt_premaster_secret: @ 0x0206778c
 	ldr r1, [sp, #0xc]
 	ldr r2, [r5]
 	adds r3, r4, #0
-	bl func_02069558
+	bl CPSi_big_from_char
 	adds r0, r6, #0
 	ldr r1, [r5, #0x1c]
 	ldr r2, [r5, #0x18]
 	adds r3, r4, #0
-	bl func_02069558
+	bl CPSi_big_from_char
 	ldr r0, [sp, #0x1c]
 	ldr r1, [r5, #0xc]
 	ldr r2, [r5, #8]
 	adds r3, r4, #0
-	bl func_02069558
+	bl CPSi_big_from_char
 	bl enter_computebound
 	str r0, [sp, #0x28]
 	ldr r0, [sp, #0x1c]
@@ -5565,69 +5565,69 @@ decrypt_premaster_secret: @ 0x0206778c
 	adds r1, r7, #0
 	adds r2, r6, #0
 	adds r3, r4, #0
-	bl func_02069594
+	bl CPSi_big_montpower
 	adds r0, r6, #0
 	ldr r1, [r5, #0x24]
 	ldr r2, [r5, #0x20]
 	adds r3, r4, #0
-	bl func_02069558
+	bl CPSi_big_from_char
 	ldr r0, [sp, #0x1c]
 	ldr r1, [r5, #0x14]
 	ldr r2, [r5, #0x10]
 	adds r3, r4, #0
-	bl func_02069558
+	bl CPSi_big_from_char
 	ldr r0, [sp, #0x1c]
 	str r0, [sp]
 	ldr r0, [sp, #0x18]
 	adds r1, r7, #0
 	adds r2, r6, #0
 	adds r3, r4, #0
-	bl func_02069594
+	bl CPSi_big_montpower
 	ldr r0, [sp, #0x28]
 	bl exit_computebound
 	adds r0, r7, #0
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x18]
 	adds r3, r4, #0
-	bl func_02069dc4
+	bl CPSi_big_sub
 	adds r0, r6, #0
 	ldr r1, [r5, #0x2c]
 	ldr r2, [r5, #0x28]
 	adds r3, r4, #0
-	bl func_02069558
+	bl CPSi_big_from_char
 	ldr r0, [sp, #0x10]
 	adds r1, r7, #0
 	adds r2, r6, #0
 	adds r3, r4, #0
-	bl func_02069c98
+	bl CPSi_big_mult
 	adds r0, r6, #0
 	ldr r1, [r5, #0x14]
 	ldr r2, [r5, #0x10]
 	adds r3, r4, #0
-	bl func_02069558
+	bl CPSi_big_from_char
 	adds r0, r7, #0
 	ldr r1, [sp, #0x10]
 	adds r2, r6, #0
 	adds r3, r4, #0
-	bl func_02069c98
+	bl CPSi_big_mult
 	ldr r0, [sp, #0x10]
 	adds r1, r7, #0
 	ldr r2, [sp, #0x18]
 	adds r3, r4, #0
-	bl func_02069eb4
+	bl CPSi_big_add
 	adds r0, r6, #0
 	ldr r1, [r5, #4]
 	ldr r2, [r5]
 	adds r3, r4, #0
-	bl func_02069558
+	bl CPSi_big_from_char
 	ldr r0, [sp, #0x10]
 	adds r1, r4, #0
-	bl func_02069f30
+	bl CPSi_big_sign
 	cmp r0, #0
 	bge .L020678cc
 	ldr r0, [sp, #0x10]
 	adds r1, r4, #0
-	bl func_02069e48
+	bl CPSi_big_negate
 	str r4, [sp]
 	ldr r0, [sp, #0x24]
 	str r0, [sp, #4]
@@ -5635,12 +5635,12 @@ decrypt_premaster_secret: @ 0x0206778c
 	ldr r1, [sp, #0x10]
 	adds r2, r6, #0
 	ldr r3, [sp, #0x20]
-	bl func_020699a0
+	bl CPSi_big_div
 	ldr r0, [sp, #0x20]
 	adds r1, r6, #0
 	movs r2, r0
 	adds r3, r4, #0
-	bl func_02069dc4
+	bl CPSi_big_sub
 	b .L020678de
 .L020678cc:
 	str r4, [sp]
@@ -5650,13 +5650,13 @@ decrypt_premaster_secret: @ 0x0206778c
 	ldr r1, [sp, #0x10]
 	adds r2, r6, #0
 	ldr r3, [sp, #0x20]
-	bl func_020699a0
+	bl CPSi_big_div
 .L020678de:
 	ldr r0, [sp, #8]
 	ldr r1, [sp, #0x20]
 	movs r2, #0x30
 	adds r3, r4, #0
-	bl func_02069528
+	bl CPSi_char_from_big
 	adds r0, r7, #0
 	ldr r1, data_02067900 @ =0x020d5a54
 	ldr r1, [r1]
@@ -6474,17 +6474,17 @@ validate_signature: @ 0x02067e80
 	ldr r2, data_02067fa8 @ =0x000005a8
 	ldr r2, [r6, r2]
 	ldr r3, [sp, #0x10]
-	bl func_02069558
+	bl CPSi_big_from_char
 	ldr r0, [sp, #4]
 	ldr r1, [r5, #0x10]
 	ldr r2, [r5, #0xc]
 	ldr r3, [sp, #0x10]
-	bl func_02069558
+	bl CPSi_big_from_char
 	ldr r0, [sp, #8]
 	ldr r1, [r5, #8]
 	ldr r2, [r5, #4]
 	ldr r3, [sp, #0x10]
-	bl func_02069558
+	bl CPSi_big_from_char
 	bl enter_computebound
 	str r0, [sp, #0x18]
 	ldr r0, [sp, #8]
@@ -6493,14 +6493,14 @@ validate_signature: @ 0x02067e80
 	adds r1, r4, #0
 	ldr r2, [sp, #4]
 	ldr r3, [sp, #0x10]
-	bl func_02069888
+	bl CPSi_big_power
 	ldr r0, [sp, #0x18]
 	bl exit_computebound
 	adds r0, r4, #0
 	adds r1, r7, #0
 	ldr r2, [r5, #4]
 	ldr r3, [sp, #0x10]
-	bl func_02069528
+	bl CPSi_char_from_big
 	movs r0, #0
 	str r0, [sp, #0xc]
 	ldr r0, [sp, #0x14]

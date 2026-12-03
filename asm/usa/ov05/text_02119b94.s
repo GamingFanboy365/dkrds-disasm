@@ -4367,8 +4367,8 @@ DWCi_MSGlInit: @ 0x0211bce8
 ov05_data_0211bd0c: @ 0x0211bd0c
 	.word 0x02146fb0
 
-	thumb_func_start ov05_func_0211bd10
-ov05_func_0211bd10: @ 0x0211bd10
+	thumb_func_start taskFramework
+taskFramework: @ 0x0211bd10
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -4511,8 +4511,8 @@ ov05_data_0211be98: @ 0x0211be98
 ov05_data_0211be9c: @ 0x0211be9c
 	.word 0x0001e298, 0x0001e280
 
-	thumb_func_start ov05_func_0211bea4
-ov05_func_0211bea4: @ 0x0211bea4
+	thumb_func_start DWCi_MOVlGetChild
+DWCi_MOVlGetChild: @ 0x0211bea4
 	ldr r0, ov05_data_0211beb0 @ =0x02146fb4
 	ldr r1, [r0]
 	ldr r0, ov05_data_0211beb4 @ =0x0001e280
@@ -4524,8 +4524,8 @@ ov05_data_0211beb0: @ 0x0211beb0
 ov05_data_0211beb4: @ 0x0211beb4
 	.word 0x0001e280
 
-	thumb_func_start ov05_func_0211beb8
-ov05_func_0211beb8: @ 0x0211beb8
+	thumb_func_start DWCi_MOVlAdmitChild
+DWCi_MOVlAdmitChild: @ 0x0211beb8
 	ldr r3, ov05_data_0211bebc @ =0x02129db5
 	bx r3
 ov05_data_0211bebc: @ 0x0211bebc
@@ -4672,7 +4672,7 @@ ov05_data_0211bfc4: @ 0x0211bfc4
 ov05_data_0211bfc8: @ 0x0211bfc8
 	.word 0x02146fbc
 ov05_data_0211bfcc: @ 0x0211bfcc
-	.word ov05_func_0211bd10
+	.word taskFramework
 ov05_data_0211bfd0: @ 0x0211bfd0
 	.word 0x0001e29c
 

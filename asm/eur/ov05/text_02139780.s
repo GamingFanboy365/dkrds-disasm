@@ -4605,8 +4605,8 @@ ov05_func_0213bb10: @ 0x0213bb10
 	add sp, #4
 	pop {r4, r5, pc}
 
-	thumb_func_start ov05_func_0213bb30
-ov05_func_0213bb30: @ 0x0213bb30
+	thumb_func_start DWC_AC_Destroy
+DWC_AC_Destroy: @ 0x0213bb30
 	push {lr}
 	sub sp, #4
 	bl DWCi_AC_GetPhase
@@ -5510,8 +5510,8 @@ ov05_data_0213c1f8: @ 0x0213c1f8
 ov05_data_0213c1fc: @ 0x0213c1fc
 	.word 0x00000447
 
-	thumb_func_start ov05_func_0213c200
-ov05_func_0213c200: @ 0x0213c200
+	thumb_func_start DWCi_AC_CallBackWCM
+DWCi_AC_CallBackWCM: @ 0x0213c200
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x10
@@ -7919,7 +7919,7 @@ DWCi_AC_Start: @ 0x0213d330
 ov05_data_0213d380: @ 0x0213d380
 	.word 0x00000d0a
 ov05_data_0213d384: @ 0x0213d384
-	.word ov05_func_0213c200
+	.word DWCi_AC_CallBackWCM
 
 	thumb_func_start CheckSetDNS
 CheckSetDNS: @ 0x0213d388

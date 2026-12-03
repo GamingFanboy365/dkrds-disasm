@@ -1579,7 +1579,7 @@ func_0206d908: @ 0x0206d908
 	ldr r0, [r5, #4]
 	ldr r1, [r5, #0xc]
 	ldr r2, [sp, #0x34]
-	bl func_0206c9bc
+	bl NNSi_G2dFontGetTextHeight
 	ldr r1, [sp, #0x28]
 	subs r0, r1, r0
 	adds r4, r4, r0
@@ -1592,7 +1592,7 @@ func_0206d908: @ 0x0206d908
 	ldr r0, [r5, #4]
 	ldr r1, [r5, #0xc]
 	ldr r2, [sp, #0x34]
-	bl func_0206c9bc
+	bl NNSi_G2dFontGetTextHeight
 	adds r6, r0, #0
 	ldr r0, [sp, #0x28]
 	adds3 r0, r0, 1
@@ -1639,7 +1639,7 @@ func_0206d984: @ 0x0206d984
 	ldr r1, [r7, #4]
 	ldr r2, [r7, #8]
 	ldr r3, [r7, #0xc]
-	bl func_0206c960
+	bl NNSi_G2dFontGetTextWidth
 	movs r0, #0x10
 	adds r1, r6, #0
 	ands r1, r0
@@ -1738,7 +1738,7 @@ func_0206da0c: @ 0x0206da0c
 	ldr r1, [r5, #8]
 	ldr r2, [sp, #0x18]
 	movs r3, #0
-	bl func_0206ca04
+	bl NNSi_G2dFontGetStringWidth
 	ldr r1, [sp, #8]
 	subs r0, r1, r0
 	adds r1, r4, r0
@@ -1750,7 +1750,7 @@ func_0206da0c: @ 0x0206da0c
 	ldr r1, [r5, #8]
 	ldr r2, [sp, #0x18]
 	movs r3, #0
-	bl func_0206ca04
+	bl NNSi_G2dFontGetStringWidth
 	adds3 r0, r0, 1
 	movs r1, #2
 	blx _s32_div_f

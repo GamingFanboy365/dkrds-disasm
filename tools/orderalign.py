@@ -423,9 +423,9 @@ def main():
     for l in cand.values():
         if len(l) == 1 and l[0][1] not in match.values():
             match[l[0][0]] = l[0][1]
-    # 2c. call-shape anchors: at least five calls with repeats, where the
-    #     pattern of repeated callees (and every named callee) is unique on
-    #     both sides
+    # 2c. call-shape anchors: at least five calls with repeats and at least
+    #     one named callee, where the pattern of repeated callees (and every
+    #     named callee) is unique on both sides
     def key(calls, named):
         first = {}
         return tuple(c if named(c) else first.setdefault(c, len(first)) for c in calls)
@@ -439,7 +439,8 @@ def main():
             rk[key(r[4], lambda c: c in known_ext)].append(r)
     ok = collections.defaultdict(list)
     for i, f in enumerate(ours):
-        if UNNAMED.match(f[1]) and i not in match and rich(f[3]):
+        if UNNAMED.match(f[1]) and i not in match and rich(f[3]) \
+                and any(not UNNAMED.match(c) for c in f[3]):
             ok[key(f[3], lambda c: not UNNAMED.match(c))].append(i)
     taken_r = {id(r) for r in match.values()}
     for k, il in ok.items():

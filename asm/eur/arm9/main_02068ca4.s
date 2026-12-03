@@ -1118,8 +1118,8 @@ CPSi_rc4_init: @ 0x020694d4
 data_02069524: @ 0x02069524
 	.word 0x00000100
 
-	thumb_func_start func_02069528
-func_02069528: @ 0x02069528
+	thumb_func_start CPSi_char_from_big
+CPSi_char_from_big: @ 0x02069528
 	push {r4}
 	sub sp, #4
 	subs r3, r2, #1
@@ -1148,8 +1148,8 @@ func_02069528: @ 0x02069528
 	pop {r4}
 	bx lr
 
-	thumb_func_start func_02069558
-func_02069558: @ 0x02069558
+	thumb_func_start CPSi_big_from_char
+CPSi_big_from_char: @ 0x02069558
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1183,8 +1183,8 @@ func_02069558: @ 0x02069558
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_02069594
-func_02069594: @ 0x02069594
+	thumb_func_start CPSi_big_montpower
+CPSi_big_montpower: @ 0x02069594
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x3c
 	str r0, [sp, #0x14]
@@ -1234,43 +1234,43 @@ func_02069594: @ 0x02069594
 	ldr r1, [sp, #0x20]
 	adds r2, r7, #0
 	adds r3, r6, #0
-	bl func_020697b8
+	bl CPSi_big_modinv
 	ldr r0, [sp, #0x2c]
 	ldr r1, [sp, #0x20]
 	ldr r2, [sp, #0x24]
 	adds r3, r6, #0
-	bl func_02069c98
+	bl CPSi_big_mult
 	ldr r0, [sp, #0x24]
 	ldr r1, [sp, #0x2c]
 	movs r2, #1
 	adds r3, r6, #0
-	bl func_02069d6c
+	bl CPSi_big_sub_small
 	str r6, [sp]
 	str r4, [sp, #4]
 	ldr r0, [sp, #0x24]
 	movs r1, r0
 	adds r2, r7, #0
 	movs r3, #0
-	bl func_020699a0
+	bl CPSi_big_div
 	ldr r0, [sp, #0x28]
 	ldr r1, [sp, #0x18]
 	ldr r2, [sp, #0x20]
 	adds r3, r6, #0
-	bl func_02069c98
+	bl CPSi_big_mult
 	str r6, [sp]
 	str r4, [sp, #4]
 	movs r0, #0
 	ldr r1, [sp, #0x28]
 	adds r2, r7, #0
 	movs r3, r1
-	bl func_020699a0
+	bl CPSi_big_div
 	str r6, [sp]
 	str r4, [sp, #4]
 	movs r0, #0
 	ldr r1, [sp, #0x20]
 	adds r2, r7, #0
 	ldr r3, [sp, #0x14]
-	bl func_020699a0
+	bl CPSi_big_div
 	movs r4, #0
 	lsls r0, r5, #4
 	str r0, [sp, #0x38]
@@ -1289,7 +1289,7 @@ func_02069594: @ 0x02069594
 	ldr r1, [sp, #0x34]
 	movs r2, #1
 	adds r3, r6, #0
-	bl func_020696f0
+	bl CPSi_big_montmult
 	adds r1, r4, #0
 	movs r0, #0xf
 	ands r1, r0
@@ -1316,7 +1316,7 @@ func_02069594: @ 0x02069594
 	ldr r1, [sp, #0x34]
 	ldr r2, [sp, #0x28]
 	adds r3, r6, #0
-	bl func_020696f0
+	bl CPSi_big_montmult
 .L020696ae:
 	adds3 r4, r4, 1
 	ldr r0, [sp, #0x38]
@@ -1335,7 +1335,7 @@ func_02069594: @ 0x02069594
 	ldr r1, [sp, #0x34]
 	movs r2, #0
 	adds r3, r6, #0
-	bl func_020696f0
+	bl CPSi_big_montmult
 	ldr r0, [sp, #0x20]
 	ldr r1, data_020696ec @ =0x020d5a54
 	ldr r1, [r1]
@@ -1353,8 +1353,8 @@ data_020696e8: @ 0x020696e8
 data_020696ec: @ 0x020696ec
 	.word 0x020d5a54
 
-	thumb_func_start func_020696f0
-func_020696f0: @ 0x020696f0
+	thumb_func_start CPSi_big_montmult
+CPSi_big_montmult: @ 0x020696f0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -1370,7 +1370,7 @@ func_020696f0: @ 0x020696f0
 	adds r0, r5, #0
 	ldr r1, [sp]
 	adds r2, r4, #0
-	bl func_02069b50
+	bl CPSi_big_sqr
 	b .L02069726
 .L02069716:
 	cmp r7, #0
@@ -1379,13 +1379,13 @@ func_020696f0: @ 0x020696f0
 	ldr r1, [sp]
 	adds r2, r7, #0
 	adds r3, r4, #0
-	bl func_02069c98
+	bl CPSi_big_mult
 .L02069726:
 	ldr r0, [sp, #0x2c]
 	adds r1, r5, #0
 	ldr r2, [sp, #0x28]
 	adds r3, r6, #0
-	bl func_02069c98
+	bl CPSi_big_mult
 	subs r0, r4, r6
 	lsls r0, r0, #1
 	str r0, [sp, #4]
@@ -1399,12 +1399,12 @@ func_020696f0: @ 0x020696f0
 	ldr r1, [sp, #0x2c]
 	ldr r2, [sp, #0x24]
 	adds r3, r4, #0
-	bl func_02069c98
+	bl CPSi_big_mult
 	adds r0, r5, #0
 	adds r1, r5, #0
 	ldr r2, [sp, #0x30]
 	adds r3, r4, #0
-	bl func_02069eb4
+	bl CPSi_big_add
 	adds r0, r5, #0
 	adds r1, r5, r7
 	ldr r2, [sp, #4]
@@ -1418,7 +1418,7 @@ func_020696f0: @ 0x020696f0
 	adds r0, r5, #0
 	ldr r1, [sp, #0x24]
 	adds r2, r4, #0
-	bl func_02069d2c
+	bl CPSi_big_compare
 	cmp r0, #0
 	beq .L02069790
 	cmp r0, #1
@@ -1441,15 +1441,15 @@ func_020696f0: @ 0x020696f0
 	adds r1, r5, #0
 	ldr r2, [sp, #0x24]
 	adds r3, r4, #0
-	bl func_02069dc4
+	bl CPSi_big_sub
 	add sp, #0xc
 	pop {r4, r5, r6, r7}
 	pop {r3}
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020697b8
-func_020697b8: @ 0x020697b8
+	thumb_func_start CPSi_big_modinv
+CPSi_big_modinv: @ 0x020697b8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	str r0, [sp, #8]
@@ -1481,7 +1481,7 @@ func_020697b8: @ 0x020697b8
 	strh r1, [r0, r4]
 	adds r0, r7, #0
 	adds r1, r6, #0
-	bl func_02069f30
+	bl CPSi_big_sign
 	cmp r0, #0
 	ble .L02069860
 .L02069802:
@@ -1492,7 +1492,7 @@ func_020697b8: @ 0x020697b8
 	ldr r1, [sp, #0x14]
 	adds r2, r7, #0
 	adds r3, r5, #0
-	bl func_020699a0
+	bl CPSi_big_div
 	adds r0, r7, #0
 	ldr r1, [sp, #0x14]
 	adds r2, r4, #0
@@ -1505,12 +1505,12 @@ func_020697b8: @ 0x020697b8
 	ldr r1, [sp, #0x10]
 	ldr r2, [sp, #0x18]
 	adds r3, r6, #0
-	bl func_02069c98
+	bl CPSi_big_mult
 	adds r0, r5, #0
 	ldr r1, [sp, #0x1c]
 	adds r2, r5, #0
 	adds r3, r6, #0
-	bl func_02069dc4
+	bl CPSi_big_sub
 	ldr r0, [sp, #0x18]
 	ldr r1, [sp, #0x1c]
 	adds r2, r4, #0
@@ -1521,7 +1521,7 @@ func_020697b8: @ 0x020697b8
 	blx MI_CpuCopy8
 	adds r0, r7, #0
 	adds r1, r6, #0
-	bl func_02069f30
+	bl CPSi_big_sign
 	cmp r0, #0
 	bgt .L02069802
 .L02069860:
@@ -1529,7 +1529,7 @@ func_020697b8: @ 0x020697b8
 	movs r1, r0
 	ldr r2, [sp, #0xc]
 	adds r3, r6, #0
-	bl func_02069eb4
+	bl CPSi_big_add
 	str r6, [sp]
 	ldr r0, [sp, #0x20]
 	str r0, [sp, #4]
@@ -1537,15 +1537,15 @@ func_020697b8: @ 0x020697b8
 	ldr r1, [sp, #0x1c]
 	ldr r2, [sp, #0xc]
 	ldr r3, [sp, #8]
-	bl func_020699a0
+	bl CPSi_big_div
 	add sp, #0x24
 	pop {r4, r5, r6, r7}
 	pop {r3}
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02069888
-func_02069888: @ 0x02069888
+	thumb_func_start CPSi_big_power
+CPSi_big_power: @ 0x02069888
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	adds r6, r0, #0
@@ -1615,7 +1615,7 @@ func_02069888: @ 0x02069888
 	ldr r0, [sp, #0x10]
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl func_02069b50
+	bl CPSi_big_sqr
 	ldr r0, [sp, #0x10]
 	adds r1, r6, #0
 	ldr r2, [sp, #0x18]
@@ -1629,7 +1629,7 @@ func_02069888: @ 0x02069888
 	adds r1, r6, #0
 	adds r2, r7, #0
 	adds r3, r6, #0
-	bl func_020699a0
+	bl CPSi_big_div
 .L02069934:
 	adds r1, r4, #0
 	movs r0, #0xf
@@ -1649,7 +1649,7 @@ func_02069888: @ 0x02069888
 	adds r1, r6, #0
 	ldr r2, [sp, #8]
 	adds r3, r5, #0
-	bl func_02069c98
+	bl CPSi_big_mult
 	ldr r0, [sp, #0x10]
 	adds r1, r6, #0
 	ldr r2, [sp, #0x18]
@@ -1663,7 +1663,7 @@ func_02069888: @ 0x02069888
 	adds r1, r6, #0
 	adds r2, r7, #0
 	adds r3, r6, #0
-	bl func_020699a0
+	bl CPSi_big_div
 .L0206997c:
 	adds3 r4, r4, 1
 	ldr r0, [sp, #0x1c]
@@ -1686,8 +1686,8 @@ data_02069998: @ 0x02069998
 data_0206999c: @ 0x0206999c
 	.word 0x020d5a54
 
-	thumb_func_start func_020699a0
-func_020699a0: @ 0x020699a0
+	thumb_func_start CPSi_big_div
+CPSi_big_div: @ 0x020699a0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x34
 	str r0, [sp]
@@ -1859,11 +1859,11 @@ func_020699a0: @ 0x020699a0
 	lsls r2, r4, #0x10
 	lsrs r2, r2, #0x10
 	adds r3, r5, #0
-	bl func_02069c38
+	bl CPSi_big_mult_small
 	adds r0, r7, #0
 	adds r1, r6, #0
 	adds r2, r5, #0
-	bl func_02069d2c
+	bl CPSi_big_compare
 	cmp r0, #0
 	bge .L02069b0a
 	subs3 r4, r4, 1
@@ -1873,7 +1873,7 @@ func_020699a0: @ 0x020699a0
 	adds r1, r7, #0
 	adds r2, r6, #0
 	adds r3, r5, #0
-	bl func_02069dc4
+	bl CPSi_big_sub
 	ldr r0, [sp, #0x1c]
 	strh r4, [r0]
 	ldr r0, [sp, #0x10]
@@ -1905,8 +1905,8 @@ func_020699a0: @ 0x020699a0
 data_02069b4c: @ 0x02069b4c
 	.word 0x0000ffff
 
-	thumb_func_start func_02069b50
-func_02069b50: @ 0x02069b50
+	thumb_func_start CPSi_big_sqr
+CPSi_big_sqr: @ 0x02069b50
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	str r0, [sp]
@@ -1985,19 +1985,19 @@ func_02069b50: @ 0x02069b50
 	lsls r1, r4, #1
 	adds r2, r7, #0
 	adds r3, r5, #0
-	bl func_02069d08
+	bl CPSi_big_add_part
 	b .L02069c04
 .L02069bec:
 	ldr r0, [sp]
 	adds r1, r4, #0
 	adds r2, r7, #0
 	adds r3, r5, #0
-	bl func_02069d08
+	bl CPSi_big_add_part
 	ldr r0, [sp]
 	adds r1, r4, #0
 	adds r2, r7, #0
 	adds r3, r5, #0
-	bl func_02069d08
+	bl CPSi_big_add_part
 .L02069c04:
 	ldr r0, [sp, #0x10]
 	adds3 r0, r0, 2
@@ -2029,8 +2029,8 @@ func_02069b50: @ 0x02069b50
 data_02069c34: @ 0x02069c34
 	.word 0x7fff8000
 
-	thumb_func_start func_02069c38
-func_02069c38: @ 0x02069c38
+	thumb_func_start CPSi_big_mult_small
+CPSi_big_mult_small: @ 0x02069c38
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	str r0, [sp]
@@ -2081,8 +2081,8 @@ func_02069c38: @ 0x02069c38
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02069c98
-func_02069c98: @ 0x02069c98
+	thumb_func_start CPSi_big_mult
+CPSi_big_mult: @ 0x02069c98
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	str r0, [sp]
@@ -2118,7 +2118,7 @@ func_02069c98: @ 0x02069c98
 	muls r1, r2, r1
 	adds r2, r6, r5
 	ldr r3, [sp, #8]
-	bl func_02069d08
+	bl CPSi_big_add_part
 	adds3 r4, r4, 2
 	adds3 r5, r5, 1
 .L02069ce8:
@@ -2141,8 +2141,8 @@ func_02069c98: @ 0x02069c98
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02069d08
-func_02069d08: @ 0x02069d08
+	thumb_func_start CPSi_big_add_part
+CPSi_big_add_part: @ 0x02069d08
 	push {r4}
 	sub sp, #4
 	lsls r4, r2, #1
@@ -2165,8 +2165,8 @@ func_02069d08: @ 0x02069d08
 	pop {r4}
 	bx lr
 
-	thumb_func_start func_02069d2c
-func_02069d2c: @ 0x02069d2c
+	thumb_func_start CPSi_big_compare
+CPSi_big_compare: @ 0x02069d2c
 	push {r4}
 	sub sp, #4
 	subs r4, r2, #1
@@ -2204,8 +2204,8 @@ func_02069d2c: @ 0x02069d2c
 	pop {r4}
 	bx lr
 
-	thumb_func_start func_02069d6c
-func_02069d6c: @ 0x02069d6c
+	thumb_func_start CPSi_big_sub_small
+CPSi_big_sub_small: @ 0x02069d6c
 	push {r4, r5, r6, r7}
 	sub sp, #8
 	str r0, [sp]
@@ -2255,8 +2255,8 @@ func_02069d6c: @ 0x02069d6c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02069dc4
-func_02069dc4: @ 0x02069dc4
+	thumb_func_start CPSi_big_sub
+CPSi_big_sub: @ 0x02069dc4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	str r0, [sp]
@@ -2327,8 +2327,8 @@ func_02069dc4: @ 0x02069dc4
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02069e48
-func_02069e48: @ 0x02069e48
+	thumb_func_start CPSi_big_negate
+CPSi_big_negate: @ 0x02069e48
 	push {r4, lr}
 	adds r3, r1, #0
 	movs r4, #0
@@ -2346,13 +2346,13 @@ func_02069e48: @ 0x02069e48
 .L02069e62:
 	adds r1, r0, #0
 	movs r2, #1
-	bl func_02069e70
+	bl CPSi_big_add_small
 	pop {r4}
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_02069e70
-func_02069e70: @ 0x02069e70
+	thumb_func_start CPSi_big_add_small
+CPSi_big_add_small: @ 0x02069e70
 	push {r4, r5, r6, r7}
 	movs r6, #0
 	cmp r3, #0
@@ -2392,8 +2392,8 @@ func_02069e70: @ 0x02069e70
 	pop {r4, r5, r6, r7}
 	bx lr
 
-	thumb_func_start func_02069eb4
-func_02069eb4: @ 0x02069eb4
+	thumb_func_start CPSi_big_add
+CPSi_big_add: @ 0x02069eb4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	str r0, [sp]
@@ -2459,8 +2459,8 @@ func_02069eb4: @ 0x02069eb4
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02069f30
-func_02069f30: @ 0x02069f30
+	thumb_func_start CPSi_big_sign
+CPSi_big_sign: @ 0x02069f30
 	push {lr}
 	sub sp, #4
 	subs r2, r1, #1
@@ -6917,8 +6917,8 @@ func_0206c92c: @ 0x0206c92c
 	pop {r4}
 	bx lr
 
-	thumb_func_start func_0206c960
-func_0206c960: @ 0x0206c960
+	thumb_func_start NNSi_G2dFontGetTextWidth
+NNSi_G2dFontGetTextWidth: @ 0x0206c960
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	str r0, [sp]
@@ -6938,7 +6938,7 @@ func_0206c960: @ 0x0206c960
 	adds r0, r5, #0
 	adds r1, r6, #0
 	adds r3, r7, #0
-	bl func_0206ca04
+	bl NNSi_G2dFontGetStringWidth
 	ldr r1, [sp, #8]
 	cmp r0, r1
 	ble .L0206c990
@@ -6968,8 +6968,8 @@ func_0206c960: @ 0x0206c960
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206c9bc
-func_0206c9bc: @ 0x0206c9bc
+	thumb_func_start NNSi_G2dFontGetTextHeight
+NNSi_G2dFontGetTextHeight: @ 0x0206c9bc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r7, r0, #0
@@ -7010,8 +7010,8 @@ func_0206c9bc: @ 0x0206c9bc
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206ca04
-func_0206ca04: @ 0x0206ca04
+	thumb_func_start NNSi_G2dFontGetStringWidth
+NNSi_G2dFontGetStringWidth: @ 0x0206ca04
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0

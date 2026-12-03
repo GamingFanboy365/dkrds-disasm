@@ -1629,3 +1629,10 @@
 0x0211bee8 move_taskEnd  # move.o
 0x021387b0 DWC_AC_Destroy  # dwc_ac.o
 0x02138e80 DWCi_AC_CallBackWCM  # callback.o
+# aligned with reference objects of another build (tools/orderalign.py)
+0x0210d880 ProcessInitPacket  # natneg.c
+0x0210d904 NNProcessData  # natneg.c
+0x0211bd10 taskFramework  # move.o
+0x0211bea4 DWCi_MOVlGetChild  # move.o
+0x0211beb8 DWCi_MOVlAdmitChild  # move.o
+0x0212eca4 DWCi_GPGetInfoCallback_RecvBuddyRequest  # dwc_friend.c

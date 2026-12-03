@@ -3251,7 +3251,7 @@ MBi_CommParentSendBlock: @ 0x0207e6a8
 	ldr r0, data_0207e850 @ =0x00007ce0
 	adds r6, r1, r0
 	adds r0, r6, #0
-	bl func_02080ec4
+	bl MBi_IsTaskBusy
 	cmp r0, #0
 	bne .L0207e808
 	ldr r0, [r4]
@@ -3301,7 +3301,7 @@ MBi_CommParentSendBlock: @ 0x0207e6a8
 	movs r2, #0
 	movs r3, #4
 	str r4, [r6, #0x14]
-	bl func_02080ed4
+	bl MBi_SetTask
 .L0207e808:
 	add sp, #0x1c
 	movs r0, #0x15
@@ -8573,8 +8573,8 @@ MBi_InitTaskInfo: @ 0x02080eb8
 data_02080ec0: @ 0x02080ec0
 	.word MI_CpuFill8
 
-	thumb_func_start func_02080ec4
-func_02080ec4: @ 0x02080ec4
+	thumb_func_start MBi_IsTaskBusy
+MBi_IsTaskBusy: @ 0x02080ec4
 	ldr r0, [r0, #4]
 	lsls r0, r0, #0x1f
 	lsrs r0, r0, #0x1f
@@ -8585,8 +8585,8 @@ func_02080ec4: @ 0x02080ec4
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_02080ed4
-func_02080ed4: @ 0x02080ed4
+	thumb_func_start MBi_SetTask
+MBi_SetTask: @ 0x02080ed4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0

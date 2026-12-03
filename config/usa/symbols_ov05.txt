@@ -387,8 +387,8 @@ ov05_func_0210d6d8 0x0210d6d8 thumb
 SendConnectAck 0x0210d704 thumb
 ProcessConnectPacket 0x0210d790 thumb
 ProcessPingPacket 0x0210d800 thumb
-ov05_func_0210d880 0x0210d880 thumb
-ov05_func_0210d904 0x0210d904 thumb
+ProcessInitPacket 0x0210d880 thumb
+NNProcessData 0x0210d904 thumb
 qr2_init_socketA 0x0210d9c8 thumb
 qr2_register_natneg_callback 0x0210db30 thumb
 qr2_register_clientmessage_callback 0x0210db44 thumb
@@ -830,9 +830,9 @@ DWCi_MSGlRelease 0x0211bc80 thumb
 DWCi_MSGlRead 0x0211bc9c thumb
 DWCi_MSGlEnd 0x0211bcd8 thumb
 DWCi_MSGlInit 0x0211bce8 thumb
-ov05_func_0211bd10 0x0211bd10 thumb
-ov05_func_0211bea4 0x0211bea4 thumb
-ov05_func_0211beb8 0x0211beb8 thumb
+taskFramework 0x0211bd10 thumb
+DWCi_MOVlGetChild 0x0211bea4 thumb
+DWCi_MOVlAdmitChild 0x0211beb8 thumb
 DWCi_MOVlChangeCallback 0x0211bec0 thumb
 DWCi_MOVlIsEnd 0x0211bed4 thumb
 move_taskEnd 0x0211bee8 thumb
@@ -1769,7 +1769,7 @@ DWCi_GPSendBuddyRequest 0x0212ea60 thumb
 DWCi_GetFriendBuddyStatus 0x0212ea84 thumb
 dwc_friend_DWCi_HandleGPError 0x0212eaf8 thumb
 ov05_func_0212eb4c 0x0212eb4c thumb
-ov05_func_0212eca4 0x0212eca4 thumb
+DWCi_GPGetInfoCallback_RecvBuddyRequest 0x0212eca4 thumb
 ov05_func_0212ed80 0x0212ed80 thumb
 ov05_func_0212ee88 0x0212ee88 thumb
 ov05_func_0212ee94 0x0212ee94 thumb

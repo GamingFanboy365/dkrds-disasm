@@ -839,7 +839,7 @@ DWCi_GPRecvBuddyRequestCallback: @ 0x0213185c
 ov05_data_02131880: @ 0x02131880
 	.word 0x0214a690
 ov05_data_02131884: @ 0x02131884
-	.word ov05_func_02132024
+	.word DWCi_GPGetInfoCallback_RecvBuddyRequest
 
 	thumb_func_start DWCi_GPRecvBuddyAuthCallback
 DWCi_GPRecvBuddyAuthCallback: @ 0x02131888
@@ -1878,8 +1878,8 @@ ov05_data_0213201c: @ 0x0213201c
 ov05_data_02132020: @ 0x02132020
 	.word 0x00000601
 
-	thumb_func_start ov05_func_02132024
-ov05_func_02132024: @ 0x02132024
+	thumb_func_start DWCi_GPGetInfoCallback_RecvBuddyRequest
+DWCi_GPGetInfoCallback_RecvBuddyRequest: @ 0x02132024
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x28
 	str r0, [sp]
@@ -4333,7 +4333,7 @@ DWCi_GT2UnrecognizedMessageCallback: @ 0x02133440
 	ldr r1, [sp, #0x18]
 	adds r0, r4, #0
 	add r2, sp, #0
-	bl ov05_func_02110c84
+	bl NNProcessData
 	b .Lov05_021334d4
 .Lov05_021334c4:
 	cmp r5, #0xfe

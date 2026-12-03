@@ -387,8 +387,8 @@ ov05_func_02110a58 0x02110a58 thumb
 SendConnectAck 0x02110a84 thumb
 ProcessConnectPacket 0x02110b10 thumb
 ProcessPingPacket 0x02110b80 thumb
-ov05_func_02110c00 0x02110c00 thumb
-ov05_func_02110c84 0x02110c84 thumb
+ProcessInitPacket 0x02110c00 thumb
+NNProcessData 0x02110c84 thumb
 qr2_init_socketA 0x02110d48 thumb
 qr2_register_natneg_callback 0x02110eb0 thumb
 qr2_register_clientmessage_callback 0x02110ec4 thumb
@@ -830,12 +830,12 @@ DWCi_MSGlRelease 0x0211f000 thumb
 DWCi_MSGlRead 0x0211f01c thumb
 DWCi_MSGlEnd 0x0211f058 thumb
 DWCi_MSGlInit 0x0211f068 thumb
-ov05_func_0211f090 0x0211f090 thumb
-ov05_func_0211f224 0x0211f224 thumb
-ov05_func_0211f238 0x0211f238 thumb
-ov05_func_0211f240 0x0211f240 thumb
-ov05_func_0211f254 0x0211f254 thumb
-ov05_func_0211f268 0x0211f268 thumb
+taskFramework 0x0211f090 thumb
+DWCi_MOVlGetChild 0x0211f224 thumb
+DWCi_MOVlAdmitChild 0x0211f238 thumb
+DWCi_MOVlChangeCallback 0x0211f240 thumb
+DWCi_MOVlIsEnd 0x0211f254 thumb
+move_taskEnd 0x0211f268 thumb
 ov05_func_0211f290 0x0211f290 thumb
 ov05_func_0211f2a8 0x0211f2a8 thumb
 memFree 0x0211f354 thumb
@@ -1769,7 +1769,7 @@ DWCi_GPSendBuddyRequest 0x02131de0 thumb
 DWCi_GetFriendBuddyStatus 0x02131e04 thumb
 dwc_friend_DWCi_HandleGPError 0x02131e78 thumb
 ov05_func_02131ecc 0x02131ecc thumb
-ov05_func_02132024 0x02132024 thumb
+DWCi_GPGetInfoCallback_RecvBuddyRequest 0x02132024 thumb
 ov05_func_02132100 0x02132100 thumb
 ov05_func_02132208 0x02132208 thumb
 ov05_func_02132214 0x02132214 thumb
@@ -1983,7 +1983,7 @@ DWCi_AC_FreeAll 0x0213ba10 thumb
 DWCi_AC_Free 0x0213bab4 thumb
 DWCi_AC_Alloc 0x0213bae0 thumb
 ov05_func_0213bb10 0x0213bb10 thumb
-ov05_func_0213bb30 0x0213bb30 thumb
+DWC_AC_Destroy 0x0213bb30 thumb
 DWC_AC_GetApType 0x0213bb64 thumb
 DWC_AC_GetStatus 0x0213bb84 thumb
 DWC_AC_Process 0x0213bbe4 thumb
@@ -1996,7 +1996,7 @@ CompareListDiff 0x0213bf94 thumb
 CompareList 0x0213c010 thumb
 DWCi_AC_CheckNintendoSSID 0x0213c064 thumb
 DWCi_AC_GetBeacon 0x0213c0e4 thumb
-ov05_func_0213c200 0x0213c200 thumb
+DWCi_AC_CallBackWCM 0x0213c200 thumb
 GetWepKey 0x0213c258 thumb
 GetAuthMode 0x0213c308 thumb
 GetPowerMode 0x0213c328 thumb

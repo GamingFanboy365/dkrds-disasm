@@ -225,8 +225,8 @@ ProcessPingPacket: @ 0x0210d800
 ov05_data_0210d87c: @ 0x0210d87c
 	.word 0x00001388
 
-	thumb_func_start ov05_func_0210d880
-ov05_func_0210d880: @ 0x0210d880
+	thumb_func_start ProcessInitPacket
+ProcessInitPacket: @ 0x0210d880
 	push {r3, r4, r5, lr}
 	adds r3, r1, #0
 	adds r4, r0, #0
@@ -296,8 +296,8 @@ ov05_func_0210d880: @ 0x0210d880
 ov05_data_0210d900: @ 0x0210d900
 	.word 0x00002710
 
-	thumb_func_start ov05_func_0210d904
-ov05_func_0210d904: @ 0x0210d904
+	thumb_func_start NNProcessData
+NNProcessData: @ 0x0210d904
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x2c
 	adds r5, r0, #0
@@ -391,7 +391,7 @@ ov05_func_0210d904: @ 0x0210d904
 	beq .Lov05_0210d9c2
 	add r1, sp, #0
 	adds r2, r7, #0
-	bl ov05_func_0210d880
+	bl ProcessInitPacket
 .Lov05_0210d9c2:
 	add sp, #0x2c
 	pop {r4, r5, r6, r7, pc}

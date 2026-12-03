@@ -124,7 +124,7 @@ ov05_func_02121054: @ 0x02121054
 	bl DWCi_EFFlCheck
 	cmp r0, #0
 	bne .Lov05_02121070
-	bl ov05_func_0211f254
+	bl DWCi_MOVlIsEnd
 	cmp r0, #0
 	beq .Lov05_02121070
 	ldr r0, ov05_data_02121074 @ =0x02121045
@@ -401,7 +401,7 @@ ov05_func_02121274: @ 0x02121274
 	mvns r1, r1
 	cmp r0, r1
 	beq .Lov05_02121296
-	bl ov05_func_0211f254
+	bl DWCi_MOVlIsEnd
 	cmp r0, #0
 	beq .Lov05_02121296
 	bl DWCi_BTNlEnable
@@ -566,7 +566,7 @@ ov05_func_021213b0: @ 0x021213b0
 	cmp r0, #0
 	bne .Lov05_021213cc
 .Lov05_021213c4:
-	bl ov05_func_0211f254
+	bl DWCi_MOVlIsEnd
 	cmp r0, #0
 	beq .Lov05_02121428
 .Lov05_021213cc:
@@ -644,7 +644,7 @@ ov05_func_02121440: @ 0x02121440
 	ldrb r0, [r0]
 	cmp r0, #1
 	bne .Lov05_0212146e
-	bl ov05_func_0211f238
+	bl DWCi_MOVlAdmitChild
 	b .Lov05_02121472
 .Lov05_0212146e:
 	bl ov05_func_0211f290
@@ -732,7 +732,7 @@ ov05_func_021214d0: @ 0x021214d0
 	bl DWCi_SNDlPlay
 .Lov05_02121506:
 	movs r0, #0
-	bl ov05_func_0211f240
+	bl DWCi_MOVlChangeCallback
 	bl DWCi_WINlEnd
 	ldr r0, ov05_data_02121520 @ =0x02121489
 	bl DWCi_ChangeScene
@@ -859,7 +859,7 @@ ov05_data_021215f4: @ 0x021215f4
 ov05_func_021215f8: @ 0x021215f8
 	push {r4, r5, lr}
 	sub sp, #0x2c
-	bl ov05_func_0211f224
+	bl DWCi_MOVlGetChild
 	adds r5, r0, #0
 	movs r0, #0
 	adds r1, r0, #0
@@ -899,7 +899,7 @@ ov05_func_021215f8: @ 0x021215f8
 	adds r0, r4, #0
 	bl DWCi_FNTlRenewBg
 	ldr r0, ov05_data_02121678 @ =0x021213a5
-	bl ov05_func_0211f240
+	bl DWCi_MOVlChangeCallback
 	ldr r0, ov05_data_0212167c @ =0x02121571
 	bl DWCi_ChangeScene
 	add sp, #0x2c
@@ -938,7 +938,7 @@ ov05_func_02121680: @ 0x02121680
 	bl DWCi_SNDlPlay
 .Lov05_021216a6:
 	movs r0, #0
-	bl ov05_func_0211f240
+	bl DWCi_MOVlChangeCallback
 	ldr r0, ov05_data_021216b8 @ =0x021217c1
 	bl DWCi_ChangeScene
 	pop {r4, pc}
@@ -971,7 +971,7 @@ ov05_func_021216bc: @ 0x021216bc
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne .Lov05_021216f4
-	bl ov05_func_0211f254
+	bl DWCi_MOVlIsEnd
 	cmp r0, #0
 	beq .Lov05_02121758
 .Lov05_021216f4:
@@ -1041,7 +1041,7 @@ ov05_func_0212176c: @ 0x0212176c
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne .Lov05_0212178a
-	bl ov05_func_0211f254
+	bl DWCi_MOVlIsEnd
 	cmp r0, #0
 	beq .Lov05_021217b4
 .Lov05_0212178a:

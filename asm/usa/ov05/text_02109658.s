@@ -8659,7 +8659,7 @@ NNThink: @ 0x0210d5b4
 	beq .Lov05_0210d616
 	adds r0, r6, #0
 	adds r2, r4, #0
-	bl ov05_func_0210d904
+	bl NNProcessData
 	ldr r0, [r5, #0x10]
 	cmp r0, #4
 	beq .Lov05_0210d616

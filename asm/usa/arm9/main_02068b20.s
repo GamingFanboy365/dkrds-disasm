@@ -4303,8 +4303,8 @@ func_0206b23c: @ 0x0206b23c
 	pop {r4}
 	bx lr
 
-	thumb_func_start func_0206b270
-func_0206b270: @ 0x0206b270
+	thumb_func_start NNSi_G2dFontGetTextWidth
+NNSi_G2dFontGetTextWidth: @ 0x0206b270
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	str r0, [sp]
@@ -4324,7 +4324,7 @@ func_0206b270: @ 0x0206b270
 	adds r0, r5, #0
 	adds r1, r6, #0
 	adds r3, r7, #0
-	bl func_0206b314
+	bl NNSi_G2dFontGetStringWidth
 	ldr r1, [sp, #8]
 	cmp r0, r1
 	ble .L0206b2a0
@@ -4354,8 +4354,8 @@ func_0206b270: @ 0x0206b270
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_0206b2cc
-func_0206b2cc: @ 0x0206b2cc
+	thumb_func_start NNSi_G2dFontGetTextHeight
+NNSi_G2dFontGetTextHeight: @ 0x0206b2cc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r7, r0, #0
@@ -4396,8 +4396,8 @@ func_0206b2cc: @ 0x0206b2cc
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206b314
-func_0206b314: @ 0x0206b314
+	thumb_func_start NNSi_G2dFontGetStringWidth
+NNSi_G2dFontGetStringWidth: @ 0x0206b314
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -6500,7 +6500,7 @@ func_0206c218: @ 0x0206c218
 	ldr r0, [r5, #4]
 	ldr r1, [r5, #0xc]
 	ldr r2, [sp, #0x34]
-	bl func_0206b2cc
+	bl NNSi_G2dFontGetTextHeight
 	ldr r1, [sp, #0x28]
 	subs r0, r1, r0
 	adds r4, r4, r0
@@ -6513,7 +6513,7 @@ func_0206c218: @ 0x0206c218
 	ldr r0, [r5, #4]
 	ldr r1, [r5, #0xc]
 	ldr r2, [sp, #0x34]
-	bl func_0206b2cc
+	bl NNSi_G2dFontGetTextHeight
 	adds r6, r0, #0
 	ldr r0, [sp, #0x28]
 	adds3 r0, r0, 1
@@ -6560,7 +6560,7 @@ func_0206c294: @ 0x0206c294
 	ldr r1, [r7, #4]
 	ldr r2, [r7, #8]
 	ldr r3, [r7, #0xc]
-	bl func_0206b270
+	bl NNSi_G2dFontGetTextWidth
 	movs r0, #0x10
 	adds r1, r6, #0
 	ands r1, r0
@@ -6659,7 +6659,7 @@ func_0206c31c: @ 0x0206c31c
 	ldr r1, [r5, #8]
 	ldr r2, [sp, #0x18]
 	movs r3, #0
-	bl func_0206b314
+	bl NNSi_G2dFontGetStringWidth
 	ldr r1, [sp, #8]
 	subs r0, r1, r0
 	adds r1, r4, r0
@@ -6671,7 +6671,7 @@ func_0206c31c: @ 0x0206c31c
 	ldr r1, [r5, #8]
 	ldr r2, [sp, #0x18]
 	movs r3, #0
-	bl func_0206b314
+	bl NNSi_G2dFontGetStringWidth
 	adds3 r0, r0, 1
 	movs r1, #2
 	blx _s32_div_f

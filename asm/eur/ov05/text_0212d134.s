@@ -5264,14 +5264,14 @@ DWC_CleanupInet: @ 0x0212f8d8
 	str r1, [r0]
 	pop {r4, pc}
 .Lov05_0212f8ee:
-	bl ov05_func_0213bb30
+	bl DWC_AC_Destroy
 	cmp r0, #0
 	bne .Lov05_0212f906
 	movs r4, #0xa
 .Lov05_0212f8f8:
 	adds r0, r4, #0
 	bl OS_Sleep
-	bl ov05_func_0213bb30
+	bl DWC_AC_Destroy
 	cmp r0, #0
 	beq .Lov05_0212f8f8
 .Lov05_0212f906:
@@ -5309,7 +5309,7 @@ DWC_CleanupInetAsync: @ 0x0212f914
 .Lov05_0212f938:
 	movs r0, #5
 	strh r0, [r2, #4]
-	bl ov05_func_0213bb30
+	bl DWC_AC_Destroy
 	cmp r0, #0
 	beq .Lov05_0212f94e
 	ldr r0, ov05_data_0212f954 @ =0x0214a4e0

@@ -1618,3 +1618,15 @@
 0x0213da5c DWCi_AC_GetPostalCode
 0x0213da88 DWCi_AC_GetNintendoShopWepKey
 0x0213daa0 DWCi_AC_CheckNintendoShopAP
+# propagated from usa ov05 by fingerprint
+0x02110c00 ProcessInitPacket
+0x02110c84 NNProcessData
+0x0211f090 taskFramework
+0x0211f224 DWCi_MOVlGetChild
+0x0211f238 DWCi_MOVlAdmitChild
+0x0211f240 DWCi_MOVlChangeCallback
+0x0211f254 DWCi_MOVlIsEnd
+0x0211f268 move_taskEnd
+0x02132024 DWCi_GPGetInfoCallback_RecvBuddyRequest
+0x0213bb30 DWC_AC_Destroy
+0x0213c200 DWCi_AC_CallBackWCM

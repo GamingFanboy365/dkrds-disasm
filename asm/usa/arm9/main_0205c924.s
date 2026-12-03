@@ -7131,8 +7131,8 @@ data_0205fe20: @ 0x0205fe20
 data_0205fe24: @ 0x0205fe24
 	.word 0x020d2f08
 
-	thumb_func_start func_0205fe28
-func_0205fe28: @ 0x0205fe28
+	thumb_func_start SOCLi_WriteCallBack
+SOCLi_WriteCallBack: @ 0x0205fe28
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r6, r0, #0
@@ -7406,7 +7406,7 @@ SOCLi_ExecWriteCommand: @ 0x0205ff08
 	pop {r3}
 	bx r3
 data_02060024: @ 0x02060024
-	.word func_0205fe28
+	.word SOCLi_WriteCallBack
 data_02060028: @ 0x02060028
 	.word 0x0000010c
 data_0206002c: @ 0x0206002c

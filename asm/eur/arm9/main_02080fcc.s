@@ -19,7 +19,7 @@ func_02080fde: @ 0x02080fde
 	adds r2, r5, #0
 	adds r0, #0xc4
 	adds r3, r1, #0
-	bl func_02080ed4
+	bl MBi_SetTask
 .L02080fee:
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts

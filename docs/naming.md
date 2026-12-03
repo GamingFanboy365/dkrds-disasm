@@ -151,9 +151,9 @@ functions in ARM9 and ARM7 (PM, CTRDG, WM internals, the ARM7 WL driver,
    named callee in place, at least two of them and one rarely called;
    with inlining, every named call of ours in order inside the
    reference's), when no other function of ours agrees with it; and a
-   function with five or more calls whose pattern of repeated callees is
-   unique on both sides. Calls include function addresses loaded as
-   literals (callbacks, scene handlers), and a call through a veneer
+   function with five or more calls, at least one of them named, whose
+   pattern of repeated callees is unique on both sides. Calls include
+   function addresses loaded as literals (callbacks, scene handlers), and a call through a veneer
    counts as a call to its target.
 2. Between two anchors from the same object, functions are paired by
    position when both sides have the same count in between and every size
