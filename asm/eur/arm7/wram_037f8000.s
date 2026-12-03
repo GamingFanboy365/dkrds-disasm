@@ -36,7 +36,7 @@ arm7_func_037f801c: @ 0x037f801c
 	ldr r0, arm7_data_037f8128 @ =0x0000ffff
 	adds r1, r4, #0
 	movs r2, #0x70
-	bl arm7_func_038028dc
+	bl SVC_GetCRC16
 	adds r1, r4, #0
 	adds r1, #0x72
 	ldrh r1, [r1]
@@ -51,7 +51,7 @@ arm7_func_037f801c: @ 0x037f801c
 	adds r1, r4, #0
 	adds r1, #0x74
 	movs r2, #0x8a
-	bl arm7_func_038028dc
+	bl SVC_GetCRC16
 	adds r1, r4, #0
 	adds r1, #0xfe
 	ldrh r1, [r1]
@@ -106,7 +106,7 @@ arm7_func_037f801c: @ 0x037f801c
 	ldr r0, arm7_data_037f8128 @ =0x0000ffff
 	adds r1, r6, #0
 	movs r2, #0x70
-	bl arm7_func_038028dc
+	bl SVC_GetCRC16
 	adds r1, r6, #0
 	adds r1, #0x72
 	ldrh r1, [r1]
@@ -490,7 +490,7 @@ arm7_func_037f83a0: @ 0x037f83a0
 	bl arm7_func_037f82b4
 	adds r4, r0, #0
 	movs r0, #6
-	bl arm7_func_037ff4a0
+	bl SND_Init
 	bl PAD_InitXYButton
 	movs r0, #1
 	ldr r1, arm7_data_037f842c @ =0x037f8001
@@ -521,7 +521,7 @@ arm7_func_037f83a0: @ 0x037f83a0
 	bl SPI_Init
 	movs r4, #0
 .Larm7_037f840a:
-	bl arm7_func_038028aa
+	bl SVC_Halt
 	bl PXI_IsCallbackReady_veneer
 	cmp r0, #0
 	beq .Larm7_037f8420

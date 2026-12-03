@@ -574,7 +574,7 @@ NoteOnCommandProc: @ 0x03800750
 	ldrh r1, [r5, #2]
 	adds r2, r7, #0
 	add r3, sp, #0xc
-	bl arm7_func_038013a0
+	bl SND_ReadInstData
 	cmp r0, #0
 	bne .Larm7_0380078a
 	b .Larm7_03800890
@@ -1983,8 +1983,8 @@ arm7_data_03801238: @ 0x03801238
 arm7_data_0380123c: @ 0x0380123c
 	.word 0x038061a0
 
-	thumb_func_start arm7_func_03801240
-arm7_func_03801240: @ 0x03801240
+	thumb_func_start SND_SeqInit
+SND_SeqInit: @ 0x03801240
 	push {r4, r5, r6, lr}
 	movs r6, #0
 	ldr r4, arm7_data_03801278 @ =0x038066e4
@@ -2020,8 +2020,8 @@ arm7_data_03801278: @ 0x03801278
 arm7_data_0380127c: @ 0x0380127c
 	.word 0x03806924
 
-	thumb_func_start arm7_func_03801280
-arm7_func_03801280: @ 0x03801280
+	thumb_func_start GetWaveData
+GetWaveData: @ 0x03801280
 	push {lr}
 	sub sp, #4
 	lsls r1, r1, #3
@@ -2039,14 +2039,14 @@ arm7_func_03801280: @ 0x03801280
 	b .Larm7_038012a2
 .Larm7_0380129c:
 	adds r1, r2, #0
-	bl arm7_func_0380136c
+	bl SND_GetWaveDataAddress
 .Larm7_038012a2:
 	add sp, #4
 	pop {r3}
 	bx r3
 
-	thumb_func_start arm7_func_038012a8
-arm7_func_038012a8: @ 0x038012a8
+	thumb_func_start SND_NoteOn
+SND_NoteOn: @ 0x038012a8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -2111,8 +2111,8 @@ arm7_func_038012a8: @ 0x038012a8
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start arm7_func_0380136c
-arm7_func_0380136c: @ 0x0380136c
+	thumb_func_start SND_GetWaveDataAddress
+SND_GetWaveDataAddress: @ 0x0380136c
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -2140,8 +2140,8 @@ arm7_func_0380136c: @ 0x0380136c
 arm7_data_0380139c: @ 0x0380139c
 	.word 0x02000000
 
-	thumb_func_start arm7_func_038013a0
-arm7_func_038013a0: @ 0x038013a0
+	thumb_func_start SND_ReadInstData
+SND_ReadInstData: @ 0x038013a0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -2404,8 +2404,8 @@ OS_SetAlarm_veneer: @ 0x03801624
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_SetAlarm
 
-	thumb_func_start arm7_func_03801630
-arm7_func_03801630: @ 0x03801630
+	thumb_func_start SND_SetupAlarm
+SND_SetupAlarm: @ 0x03801630
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r1, #0
@@ -2441,8 +2441,8 @@ arm7_func_03801630: @ 0x03801630
 arm7_data_03801670: @ 0x03801670
 	.word 0x03807124
 
-	thumb_func_start arm7_func_03801674
-arm7_func_03801674: @ 0x03801674
+	thumb_func_start SND_AlarmInit
+SND_AlarmInit: @ 0x03801674
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r5, #0
@@ -2469,8 +2469,8 @@ arm7_data_0380169c: @ 0x0380169c
 arm7_data_038016a0: @ 0x038016a0
 	.word 0x00000f81
 
-	thumb_func_start arm7_func_038016a4
-arm7_func_038016a4: @ 0x038016a4
+	thumb_func_start ReadDriverInfo
+ReadDriverInfo: @ 0x038016a4
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, arm7_data_038016e0 @ =0x038061a4
@@ -2492,7 +2492,7 @@ arm7_func_038016a4: @ 0x038016a4
 	cmp r4, #0x10
 	blt .Larm7_038016bc
 	movs r0, #0
-	bl SND_UnlockChannel
+	bl SND_GetLockedChannel
 	ldr r1, arm7_data_038016ec @ =0x000011c4
 	str r0, [r5, r1]
 	pop {r4, r5, r6}
@@ -2784,19 +2784,19 @@ SetChannelTimer: @ 0x0380189c
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start arm7_func_038018d0
-arm7_func_038018d0: @ 0x038018d0
+	thumb_func_start InitPXI
+InitPXI: @ 0x038018d0
 	movs r0, #7
 	ldr r1, arm7_data_038018d8 @ =0x038018e1
 	ldr r3, arm7_data_038018dc @ =0x037feae1
 	bx r3
 arm7_data_038018d8: @ 0x038018d8
-	.word arm7_func_038018e0
+	.word PxiFifoCallback
 arm7_data_038018dc: @ 0x038018dc
 	.word PXI_SetFifoRecvCallback
 
-	thumb_func_start arm7_func_038018e0
-arm7_func_038018e0: @ 0x038018e0
+	thumb_func_start PxiFifoCallback
+PxiFifoCallback: @ 0x038018e0
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r1, #0
@@ -2832,8 +2832,8 @@ OS_SendMessage_veneer: @ 0x0380191c
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_SendMessage
 
-	thumb_func_start arm7_func_03801928
-arm7_func_03801928: @ 0x03801928
+	thumb_func_start SND_CommandProc
+SND_CommandProc: @ 0x03801928
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x34
 	movs r4, #0x7f
@@ -2934,15 +2934,15 @@ arm7_data_03801bf0: @ 0x03801bf0
 arm7_data_03801bf4: @ 0x03801bf4
 	.word 0x03807324
 
-	thumb_func_start arm7_func_03801bf8
-arm7_func_03801bf8: @ 0x03801bf8
+	thumb_func_start SND_CommandInit
+SND_CommandInit: @ 0x03801bf8
 	push {lr}
 	sub sp, #4
 	ldr r0, arm7_data_03801c18 @ =0x03807324
 	ldr r1, arm7_data_03801c1c @ =0x03807344
 	movs r2, #8
 	bl OS_InitMessageQueue_veneer
-	bl arm7_func_038018d0
+	bl InitPXI
 	movs r1, #0
 	ldr r0, arm7_data_03801c20 @ =0x038061a0
 	str r1, [r0]
@@ -4317,7 +4317,7 @@ arm7_func_038026c0: @ 0x038026c0
 	b .Larm7_038026d4
 .Larm7_038026ce:
 	adds r0, r4, #0
-	bl arm7_func_03802890
+	bl SVC_WaitByLoop
 .Larm7_038026d4:
 	adds r0, r6, #0
 	adds r1, r5, #0
@@ -4561,34 +4561,34 @@ arm7_data_03802884: @ 0x03802884
 arm7_data_03802888: @ 0x03802888
 	.word arm7_func_03802834, 0x4770df00
 
-	thumb_func_start arm7_func_03802890
-arm7_func_03802890: @ 0x03802890
+	thumb_func_start SVC_WaitByLoop
+SVC_WaitByLoop: @ 0x03802890
 	svc #3
 	bx lr
 	.word 0x46944a02, 0xdf042200, 0x00004770, 0x04000000
 	.word 0xdf052200
 	.byte 0x70, 0x47
 
-	thumb_func_start arm7_func_038028aa
-arm7_func_038028aa: @ 0x038028aa
+	thumb_func_start SVC_Halt
+SVC_Halt: @ 0x038028aa
 	svc #6
 	bx lr
 
-	thumb_func_start arm7_func_038028ae
-arm7_func_038028ae: @ 0x038028ae
+	thumb_func_start SVC_Sleep
+SVC_Sleep: @ 0x038028ae
 	svc #7
 	bx lr
 	.byte 0x08, 0xdf, 0x70, 0x47
 
-	thumb_func_start arm7_func_038028b6
-arm7_func_038028b6: @ 0x038028b6
+	thumb_func_start SVC_SetSoundBias
+SVC_SetSoundBias: @ 0x038028b6
 	adds r1, r0, #0
 	movs r0, #1
 	svc #8
 	bx lr
 
-	thumb_func_start arm7_func_038028be
-arm7_func_038028be: @ 0x038028be
+	thumb_func_start SVC_ResetSoundBias
+SVC_ResetSoundBias: @ 0x038028be
 	adds r1, r0, #0
 	movs r0, #0
 	svc #8
@@ -4596,26 +4596,26 @@ arm7_func_038028be: @ 0x038028be
 	.byte 0x09, 0xdf
 	.word 0xdf094770, 0x47701c08
 
-	thumb_func_start arm7_func_038028d0
-arm7_func_038028d0: @ 0x038028d0
+	thumb_func_start SVC_CpuSet
+SVC_CpuSet: @ 0x038028d0
 	svc #0xb
 	bx lr
 	.word 0x4770df0c, 0x4770df0d
 
-	thumb_func_start arm7_func_038028dc
-arm7_func_038028dc: @ 0x038028dc
+	thumb_func_start SVC_GetCRC16
+SVC_GetCRC16: @ 0x038028dc
 	svc #0xe
 	bx lr
 	.word 0x4770df0f, 0x4770df10, 0x4770df11, 0x4770df12
 	.word 0x4770df13, 0x4770df14, 0x4770df15, 0x4770df1a
 
-	thumb_func_start arm7_func_03802900
-arm7_func_03802900: @ 0x03802900
+	thumb_func_start SVC_GetPitchTable
+SVC_GetPitchTable: @ 0x03802900
 	svc #0x1b
 	bx lr
 
-	thumb_func_start arm7_func_03802904
-arm7_func_03802904: @ 0x03802904
+	thumb_func_start SVC_GetVolumeTable
+SVC_GetVolumeTable: @ 0x03802904
 	svc #0x1c
 	bx lr
 
@@ -6728,7 +6728,7 @@ PMi_DoSleep: @ 0x03803a74
 	ldrh r0, [r1]
 	movs r0, #1
 	strh r0, [r1]
-	bl arm7_func_038028ae
+	bl SVC_Sleep
 	movs r0, #0
 	adds r1, r5, #0
 	bl arm7_func_038038f0

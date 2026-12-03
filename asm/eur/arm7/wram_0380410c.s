@@ -452,7 +452,7 @@ CTRDGi_SendtoPxi: @ 0x03804650
 	b .Larm7_03804664
 .Larm7_0380465e:
 	adds r0, r4, #0
-	bl arm7_func_03802890
+	bl SVC_WaitByLoop
 .Larm7_03804664:
 	adds r0, r6, #0
 	adds r1, r5, #0
@@ -727,7 +727,7 @@ arm7_func_03804848: @ 0x03804848
 	add r0, sp, #0
 	ldr r1, arm7_data_03804868 @ =0x03809168
 	ldr r2, arm7_data_0380486c @ =0x05000001
-	bl arm7_func_038028d0
+	bl SVC_CpuSet
 	bl OS_GetLockID
 	ldr r1, arm7_data_03804868 @ =0x03809168
 	strh r0, [r1, #2]
@@ -771,7 +771,7 @@ arm7_func_0380487c: @ 0x0380487c
 	b .Larm7_038048ae
 .Larm7_038048a8:
 	adds r0, r5, #0
-	bl arm7_func_03802890
+	bl SVC_WaitByLoop
 .Larm7_038048ae:
 	adds r0, r4, #0
 	adds r1, r6, #0
@@ -1237,7 +1237,7 @@ CTRDGi_InitModuleInfo: @ 0x03804bec
 	b .Larm7_03804c22
 .Larm7_03804c1c:
 	adds r0, r7, #0
-	bl arm7_func_03802890
+	bl SVC_WaitByLoop
 .Larm7_03804c22:
 	ldr r0, [r6, #0x10]
 	cmp r0, #1

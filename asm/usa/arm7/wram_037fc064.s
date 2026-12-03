@@ -28,7 +28,7 @@ arm7_func_037fc064: @ 0x037fc064
 arm7_func_037fc0ac: @ 0x037fc0ac
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_03802890
+	.word SVC_WaitByLoop
 
 	arm_func_start OS_InitLock
 OS_InitLock: @ 0x037fc0b8
@@ -2987,7 +2987,7 @@ arm7_func_037fe5fc: @ 0x037fe5fc
 arm7_func_037fe608: @ 0x037fe608
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_038028aa
+	.word SVC_Halt
 
 	thumb_func_start MI_StopDma
 MI_StopDma: @ 0x037fe614
@@ -3840,7 +3840,7 @@ arm7_func_037fed2c: @ 0x037fed2c
 	strh r1, [r2]
 	bl arm7_func_03803868
 	ldr r0, arm7_data_037fed58 @ =0x00000100
-	bl arm7_func_038028b6
+	bl SVC_SetSoundBias
 	ldr r0, arm7_data_037fed5c @ =0x0007ab80
 	bl arm7_func_037febdc
 	bl arm7_func_037fedd8
@@ -3860,7 +3860,7 @@ arm7_func_037fed60: @ 0x037fed60
 	sub sp, #4
 	bl SND_Disable
 	movs r0, #0x80
-	bl arm7_func_038028be
+	bl SVC_ResetSoundBias
 	ldr r0, arm7_data_037fed8c @ =0x00040000
 	bl arm7_func_037febdc
 	movs r0, #1
@@ -4438,8 +4438,8 @@ arm7_data_037ff178: @ 0x037ff178
 arm7_data_037ff17c: @ 0x037ff17c
 	.word 0x04000404
 
-	thumb_func_start arm7_func_037ff180
-arm7_func_037ff180: @ 0x037ff180
+	thumb_func_start SND_CalcRandom
+SND_CalcRandom: @ 0x037ff180
 	ldr r1, arm7_data_037ff198 @ =0x03805898
 	ldr r2, [r1]
 	ldr r0, arm7_data_037ff19c @ =0x0019660d
@@ -4459,8 +4459,8 @@ arm7_data_037ff19c: @ 0x037ff19c
 arm7_data_037ff1a0: @ 0x037ff1a0
 	.word 0x3c6ef35f
 
-	thumb_func_start arm7_func_037ff1a4
-arm7_func_037ff1a4: @ 0x037ff1a4
+	thumb_func_start SND_SinIdx
+SND_SinIdx: @ 0x037ff1a4
 	cmp r0, #0x20
 	bge .Larm7_037ff1ae
 	ldr r1, arm7_data_037ff1e0 @ =0x038053a8
@@ -4513,7 +4513,7 @@ SND_CalcChannelVolume: @ 0x037ff1e4
 .Larm7_037ff1f8:
 	ldr r0, arm7_data_037ff238 @ =0x000002d3
 	adds r0, r4, r0
-	bl arm7_func_03802904
+	bl SVC_GetVolumeTable
 	movs r1, #0xef
 	mvns r1, r1
 	cmp r4, r1
@@ -4571,7 +4571,7 @@ SND_CalcTimer: @ 0x037ff23c
 .Larm7_037ff258:
 	cmp r0, r1
 	bge .Larm7_037ff254
-	bl arm7_func_03802900
+	bl SVC_GetPitchTable
 	movs r1, #0
 	ldr r2, arm7_data_037ff2ec @ =0x00010000
 	adds r0, r0, r2
@@ -4672,9 +4672,9 @@ _ll_shl_veneer: @ 0x037ff30c
 SndThread: @ 0x037ff318
 	push {r4, r5, r6, lr}
 	bl SND_InitIntervalTimer
-	bl arm7_func_037fff24
-	bl arm7_func_03801240
-	bl arm7_func_03801674
+	bl SND_ExChannelInit
+	bl SND_SeqInit
+	bl SND_AlarmInit
 	bl arm7_func_037fedd8
 	movs r0, #0
 	adds r1, r0, #0
@@ -4697,13 +4697,13 @@ SndThread: @ 0x037ff318
 	adds r5, r6, #0
 .Larm7_037ff358:
 	bl SND_UpdateExChannel
-	bl arm7_func_03801928
+	bl SND_CommandProc
 	adds r0, r5, #0
 	bl SND_SeqMain
 	adds r0, r5, #0
 	bl SND_ExChannelMain
 	bl SND_UpdateSharedWork
-	bl arm7_func_037ff180
+	bl SND_CalcRandom
 	b .Larm7_037ff348
 	.byte 0x00, 0x00
 
@@ -4836,8 +4836,8 @@ OS_InitMessageQueue_veneer: @ 0x037ff448
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_InitMessageQueue
 
-	thumb_func_start arm7_func_037ff454
-arm7_func_037ff454: @ 0x037ff454
+	thumb_func_start SND_CreateThread
+SND_CreateThread: @ 0x037ff454
 	push {lr}
 	sub sp, #0xc
 	ldr r1, arm7_data_037ff478 @ =0x00000400
@@ -4875,8 +4875,8 @@ OS_WakeupThreadDirect_veneer: @ 0x037ff494
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_WakeupThreadDirect
 
-	thumb_func_start arm7_func_037ff4a0
-arm7_func_037ff4a0: @ 0x037ff4a0
+	thumb_func_start SND_Init
+SND_Init: @ 0x037ff4a0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, arm7_data_037ff4c0 @ =0x03805c68
@@ -4885,9 +4885,9 @@ arm7_func_037ff4a0: @ 0x037ff4a0
 	bne .Larm7_037ff4ba
 	movs r1, #1
 	str r1, [r0]
-	bl arm7_func_03801bf8
+	bl SND_CommandInit
 	adds r0, r4, #0
-	bl arm7_func_037ff454
+	bl SND_CreateThread
 .Larm7_037ff4ba:
 	pop {r4}
 	pop {r3}
@@ -4911,8 +4911,8 @@ SND_IsCaptureActive: @ 0x037ff4c4
 arm7_data_037ff4d8: @ 0x037ff4d8
 	.word 0x04000508
 
-	thumb_func_start arm7_func_037ff4dc
-arm7_func_037ff4dc: @ 0x037ff4dc
+	thumb_func_start SND_SetupCapture
+SND_SetupCapture: @ 0x037ff4dc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5257,7 +5257,7 @@ SND_UpdateLfo: @ 0x037ff734
 .Larm7_037ff74e:
 	ldrh r0, [r4, #8]
 	lsrs r0, r0, #8
-	bl arm7_func_037ff1a4
+	bl SND_SinIdx
 	ldrb r2, [r4, #3]
 	ldrb r1, [r4, #2]
 	muls r1, r0, r1
@@ -5329,8 +5329,8 @@ SND_InitLfoParam: @ 0x037ff7b0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start SND_GetLockedChannel
-SND_GetLockedChannel: @ 0x037ff7c4
+	thumb_func_start SND_InvalidateWave
+SND_InvalidateWave: @ 0x037ff7c4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -5375,8 +5375,8 @@ SND_GetLockedChannel: @ 0x037ff7c4
 arm7_data_037ff814: @ 0x037ff814
 	.word 0x038061a4
 
-	thumb_func_start SND_UnlockChannel
-SND_UnlockChannel: @ 0x037ff818
+	thumb_func_start SND_GetLockedChannel
+SND_GetLockedChannel: @ 0x037ff818
 	movs r1, #1
 	ands r0, r1
 	cmp r0, #0
@@ -6318,8 +6318,8 @@ arm7_data_037fff1c: @ 0x037fff1c
 arm7_data_037fff20: @ 0x037fff20
 	.word 0x04000403
 
-	thumb_func_start arm7_func_037fff24
-arm7_func_037fff24: @ 0x037fff24
+	thumb_func_start SND_ExChannelInit
+SND_ExChannelInit: @ 0x037fff24
 	push {r4, r5, r6, lr}
 	movs r2, #0
 	ldr r0, arm7_data_037fff5c @ =0x038061a4

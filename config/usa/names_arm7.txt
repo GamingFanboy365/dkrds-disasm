@@ -775,8 +775,6 @@
 0x037ff734 SND_UpdateLfo  # snd_exchannel.c
 0x037ff7a8 SND_StartLfo  # snd_exchannel.c
 0x037ff7b0 SND_InitLfoParam  # snd_exchannel.c
-0x037ff7c4 SND_GetLockedChannel  # snd_exchannel.c
-0x037ff818 SND_UnlockChannel  # snd_exchannel.c
 0x037ff858 SND_LockChannel  # snd_exchannel.c
 0x037ff904 SND_StopUnlockedChannel  # snd_exchannel.c
 0x037ff988 SND_FreeExChannel  # snd_exchannel.c
@@ -934,3 +932,39 @@
 0x037ff390 SNDi_LockMutex  # snd_main.c
 0x037ff394 SND_SendWakeupMessage  # snd_main.c
 0x037ff3a8 SND_WaitForIntervalTimer  # snd_main.c
+# snd_exchannel.c: SND_UnlockChannel (0x037ff834) is not split from the data
+# after SND_GetLockedChannel, which shifted the alignment by one
+0x037ff7c4 SND_InvalidateWave
+0x037ff818 SND_GetLockedChannel
+0x037fff24 SND_ExChannelInit
+# snd_util.c, snd_capture.c, snd_main.c (reverse source order)
+0x037ff180 SND_CalcRandom
+0x037ff1a4 SND_SinIdx
+0x037ff4dc SND_SetupCapture
+0x037ff454 SND_CreateThread
+0x037ff4a0 SND_Init
+# snd_bank.c
+0x03801280 GetWaveData
+0x038012a8 SND_NoteOn
+0x0380136c SND_GetWaveDataAddress
+0x038013a0 SND_ReadInstData
+# snd_alarm.c
+0x03801630 SND_SetupAlarm
+0x03801674 SND_AlarmInit
+# snd_command.c
+0x038016a4 ReadDriverInfo
+0x038018d0 InitPXI
+0x038018e0 PxiFifoCallback
+0x03801928 SND_CommandProc
+0x03801bf8 SND_CommandInit
+# BIOS calls (by SVC number)
+0x03802890 SVC_WaitByLoop
+0x038028aa SVC_Halt
+0x038028ae SVC_Sleep
+0x038028b6 SVC_SetSoundBias
+0x038028be SVC_ResetSoundBias
+0x038028d0 SVC_CpuSet
+0x038028dc SVC_GetCRC16
+0x03802900 SVC_GetPitchTable
+0x03802904 SVC_GetVolumeTable
+0x03801240 SND_SeqInit  # first in snd_seq.c, so last in its reversed block
