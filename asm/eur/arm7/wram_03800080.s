@@ -4337,7 +4337,7 @@ arm7_func_038026ec: @ 0x038026ec
 	sub sp, #4
 	movs r0, #0
 	bl arm7_func_03804a34
-	bl arm7_func_037fed60
+	bl SND_BeginSleep
 	bl arm7_func_03803d50
 	bl arm7_func_037f837c
 	add sp, #4
@@ -6370,8 +6370,8 @@ arm7_data_038037fc: @ 0x038037fc
 arm7_data_03803800: @ 0x03803800
 	.word 0x03808178
 
-	thumb_func_start arm7_func_03803804
-arm7_func_03803804: @ 0x03803804
+	thumb_func_start PMi_SendPxiCommand
+PMi_SendPxiCommand: @ 0x03803804
 	ldr r3, arm7_data_03803820 @ =0x0000ffff
 	ands r2, r3
 	ldr r3, arm7_data_03803824 @ =0x03c00000
@@ -6393,10 +6393,10 @@ arm7_data_03803824: @ 0x03803824
 arm7_data_03803828: @ 0x03803828
 	.word 0x003f0000
 arm7_data_0380382c: @ 0x0380382c
-	.word arm7_func_03803830
+	.word PMi_SendPxiData
 
-	thumb_func_start arm7_func_03803830
-arm7_func_03803830: @ 0x03803830
+	thumb_func_start PMi_SendPxiData
+PMi_SendPxiData: @ 0x03803830
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r4, #8
@@ -6412,38 +6412,38 @@ arm7_func_03803830: @ 0x03803830
 	pop {r3}
 	bx r3
 
-	thumb_func_start arm7_func_0380384c
-arm7_func_0380384c: @ 0x0380384c
+	thumb_func_start PMi_ResetControl
+PMi_ResetControl: @ 0x0380384c
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0
-	bl arm7_func_03803884
+	bl PMi_GetRegister
 	bics r0, r4
 	lsls r0, r0, #0x18
 	lsrs r1, r0, #0x18
 	movs r0, #0
-	bl arm7_func_038038f0
+	bl PMi_SetRegister
 	pop {r4}
 	pop {r3}
 	bx r3
 
-	thumb_func_start arm7_func_03803868
-arm7_func_03803868: @ 0x03803868
+	thumb_func_start PMi_SetControl
+PMi_SetControl: @ 0x03803868
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0
-	bl arm7_func_03803884
+	bl PMi_GetRegister
 	adds r1, r0, #0
 	orrs r1, r4
 	movs r0, #0
-	bl arm7_func_038038f0
+	bl PMi_SetRegister
 	pop {r4}
 	pop {r3}
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start arm7_func_03803884
-arm7_func_03803884: @ 0x03803884
+	thumb_func_start PMi_GetRegister
+PMi_GetRegister: @ 0x03803884
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, arm7_data_038038e8 @ =0x040001c0
@@ -6453,9 +6453,9 @@ arm7_func_03803884: @ 0x03803884
 	ands r2, r0
 	cmp r2, #0
 	bne .Larm7_0380388c
-	bl arm7_func_03803944
+	bl PMi_ChangeSpiModeTP
 	movs r0, #1
-	bl arm7_func_03803954
+	bl PMi_ChangeSpiMode
 	movs r0, #0x80
 	orrs r4, r0
 	lsls r1, r4, #0x18
@@ -6471,7 +6471,7 @@ arm7_func_03803884: @ 0x03803884
 	cmp r2, #0
 	bne .Larm7_038038b0
 	movs r0, #0
-	bl arm7_func_03803954
+	bl PMi_ChangeSpiMode
 	movs r1, #0
 	ldr r0, arm7_data_038038ec @ =0x040001c2
 	strh r1, [r0]
@@ -6499,8 +6499,8 @@ arm7_data_038038e8: @ 0x038038e8
 arm7_data_038038ec: @ 0x038038ec
 	.word 0x040001c2
 
-	thumb_func_start arm7_func_038038f0
-arm7_func_038038f0: @ 0x038038f0
+	thumb_func_start PMi_SetRegister
+PMi_SetRegister: @ 0x038038f0
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -6512,9 +6512,9 @@ arm7_func_038038f0: @ 0x038038f0
 	ands r2, r0
 	cmp r2, #0
 	bne .Larm7_038038fc
-	bl arm7_func_03803944
+	bl PMi_ChangeSpiModeTP
 	movs r0, #1
-	bl arm7_func_03803954
+	bl PMi_ChangeSpiMode
 	lsls r0, r5, #0x18
 	lsrs r1, r0, #0x18
 	movs r0, #0xff
@@ -6529,7 +6529,7 @@ arm7_func_038038f0: @ 0x038038f0
 	cmp r2, #0
 	bne .Larm7_0380391e
 	movs r0, #0
-	bl arm7_func_03803954
+	bl PMi_ChangeSpiMode
 	movs r0, #0xff
 	ands r4, r0
 	ldr r0, arm7_data_03803940 @ =0x040001c2
@@ -6543,8 +6543,8 @@ arm7_data_0380393c: @ 0x0380393c
 arm7_data_03803940: @ 0x03803940
 	.word 0x040001c2
 
-	thumb_func_start arm7_func_03803944
-arm7_func_03803944: @ 0x03803944
+	thumb_func_start PMi_ChangeSpiModeTP
+PMi_ChangeSpiModeTP: @ 0x03803944
 	ldr r1, arm7_data_0380394c @ =0x00008202
 	ldr r0, arm7_data_03803950 @ =0x040001c0
 	strh r1, [r0]
@@ -6554,8 +6554,8 @@ arm7_data_0380394c: @ 0x0380394c
 arm7_data_03803950: @ 0x03803950
 	.word 0x040001c0
 
-	thumb_func_start arm7_func_03803954
-arm7_func_03803954: @ 0x03803954
+	thumb_func_start PMi_ChangeSpiMode
+PMi_ChangeSpiMode: @ 0x03803954
 	lsls r1, r0, #0xb
 	ldr r0, arm7_data_03803960 @ =0x00008002
 	orrs r1, r0
@@ -6567,8 +6567,8 @@ arm7_data_03803960: @ 0x03803960
 arm7_data_03803964: @ 0x03803964
 	.word 0x040001c0
 
-	thumb_func_start arm7_func_03803968
-arm7_func_03803968: @ 0x03803968
+	thumb_func_start PMi_SetLED
+PMi_SetLED: @ 0x03803968
 	push {r4, lr}
 	adds r4, r0, #0
 	cmp r4, #1
@@ -6580,17 +6580,17 @@ arm7_func_03803968: @ 0x03803968
 	b .Larm7_03803998
 .Larm7_0380397a:
 	movs r0, #0x10
-	bl arm7_func_0380384c
+	bl PMi_ResetControl
 	b .Larm7_0380399c
 .Larm7_03803982:
 	movs r0, #0x30
-	bl arm7_func_03803868
+	bl PMi_SetControl
 	b .Larm7_0380399c
 .Larm7_0380398a:
 	movs r0, #0x20
-	bl arm7_func_0380384c
+	bl PMi_ResetControl
 	movs r0, #0x10
-	bl arm7_func_03803868
+	bl PMi_SetControl
 	b .Larm7_0380399c
 .Larm7_03803998:
 	bl arm7_func_037f837c
@@ -6604,8 +6604,8 @@ arm7_func_03803968: @ 0x03803968
 arm7_data_038039a8: @ 0x038039a8
 	.word arm7_data_038058a8
 
-	thumb_func_start arm7_func_038039ac
-arm7_func_038039ac: @ 0x038039ac
+	thumb_func_start PMi_SwitchUtilityProc
+PMi_SwitchUtilityProc: @ 0x038039ac
 	push {lr}
 	sub sp, #4
 	cmp r0, #0xf
@@ -6649,17 +6649,17 @@ PMi_DoSleep: @ 0x03803a74
 	bl OS_DisableIrqMask_veneer
 	str r0, [sp, #4]
 	movs r0, r4
-	bl arm7_func_03803884
+	bl PMi_GetRegister
 	adds r5, r0, #0
 	movs r0, #2
 	bl PM_SetLEDPattern
 	movs r0, #2
-	bl arm7_func_03803968
+	bl PMi_SetLED
 	movs r0, #2
-	bl arm7_func_03803968
-	bl arm7_func_037fed60
+	bl PMi_SetLED
+	bl SND_BeginSleep
 	movs r0, #1
-	bl arm7_func_0380384c
+	bl PMi_ResetControl
 	ldr r0, arm7_data_03803bc0 @ =0x03808170
 	ldrh r1, [r0]
 	movs r0, #1
@@ -6731,7 +6731,7 @@ PMi_DoSleep: @ 0x03803a74
 	bl SVC_Sleep
 	movs r0, #0
 	adds r1, r5, #0
-	bl arm7_func_038038f0
+	bl PMi_SetRegister
 	ldr r0, arm7_data_03803bc0 @ =0x03808170
 	ldrh r1, [r0]
 	movs r0, #0x20
@@ -6753,23 +6753,23 @@ PMi_DoSleep: @ 0x03803a74
 .Larm7_03803b6e:
 	movs r5, #5
 .Larm7_03803b70:
-	bl arm7_func_038039ac
+	bl PMi_SwitchUtilityProc
 	adds r0, r5, #0
-	bl arm7_func_038039ac
+	bl PMi_SwitchUtilityProc
 	cmp r4, #0
 	beq .Larm7_03803b82
 	ldr r0, arm7_data_03803bd8 @ =0x04000134
 	strh r6, [r0]
 .Larm7_03803b82:
 	movs r0, #1
-	bl arm7_func_03803868
-	bl arm7_func_037fed2c
+	bl PMi_SetControl
+	bl SND_EndSleep
 	movs r1, #0
 	ldr r0, arm7_data_03803bec @ =0x03808178
 	str r1, [r0, #0x20]
 	movs r0, #0x62
 	adds r2, r1, #0
-	bl arm7_func_03803804
+	bl PMi_SendPxiCommand
 	bl OS_DisableInterrupts_veneer
 	ldr r0, [sp, #4]
 	bl OS_SetIrqMask_veneer
@@ -7003,7 +7003,7 @@ arm7_func_03803d50: @ 0x03803d50
 	movs r0, #1
 	bl PM_SetLEDPattern
 	movs r0, #1
-	bl arm7_func_03803968
+	bl PMi_SetLED
 	add sp, #4
 	pop {r3}
 	bx r3

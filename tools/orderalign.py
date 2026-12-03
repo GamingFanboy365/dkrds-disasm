@@ -272,7 +272,9 @@ def our_module(ver, modname):
     res = []
     for i, (a, n) in enumerate(syms):
         size = (syms[i + 1][0] - a) if i + 1 < len(syms) else 0
-        res.append((a, n, size, calls.get(n, []), frozenset(strs.get(n, ()))))
+        # veneers are linker stubs, not functions of any object
+        if not n.endswith("_veneer"):
+            res.append((a, n, size, calls.get(n, []), frozenset(strs.get(n, ()))))
     return res
 
 

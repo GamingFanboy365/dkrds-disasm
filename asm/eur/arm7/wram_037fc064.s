@@ -3049,8 +3049,8 @@ OS_RestoreInterrupts_veneer: @ 0x037fe67c
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_RestoreInterrupts
 
-	thumb_func_start arm7_func_037fe688
-arm7_func_037fe688: @ 0x037fe688
+	thumb_func_start MI_WaitDma
+MI_WaitDma: @ 0x037fe688
 	push {r4, lr}
 	adds r4, r0, #0
 	bl OS_DisableInterrupts_veneer
@@ -3596,7 +3596,7 @@ PXI_InitFifo: @ 0x037feb30
 	lsls r0, r4, #8
 	strh r0, [r6]
 	ldr r0, arm7_data_037febcc @ =0x000003e8
-	bl arm7_func_037febdc
+	bl OS_SpinWait
 	ldrh r1, [r6]
 	movs r0, #0xf
 	ands r1, r0
@@ -3642,8 +3642,8 @@ OS_ResetRequestIrqMask_veneer: @ 0x037febd0
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, OS_ResetRequestIrqMask
 
-	thumb_func_start arm7_func_037febdc
-arm7_func_037febdc: @ 0x037febdc
+	thumb_func_start OS_SpinWait
+OS_SpinWait: @ 0x037febdc
 	bx pc
 	.byte 0xc0, 0x46
 	.word 0xe51ff004, arm7_func_037fe480
@@ -3829,8 +3829,8 @@ arm7_func_037fed20: @ 0x037fed20
 arm7_data_037fed28: @ 0x037fed28
 	.word 0x04000500
 
-	thumb_func_start arm7_func_037fed2c
-arm7_func_037fed2c: @ 0x037fed2c
+	thumb_func_start SND_EndSleep
+SND_EndSleep: @ 0x037fed2c
 	push {lr}
 	sub sp, #4
 	ldr r2, arm7_data_037fed54 @ =0x04000304
@@ -3838,12 +3838,12 @@ arm7_func_037fed2c: @ 0x037fed2c
 	movs r0, #1
 	orrs r1, r0
 	strh r1, [r2]
-	bl arm7_func_03803868
+	bl PMi_SetControl
 	ldr r0, arm7_data_037fed58 @ =0x00000100
 	bl SVC_SetSoundBias
 	ldr r0, arm7_data_037fed5c @ =0x0007ab80
-	bl arm7_func_037febdc
-	bl arm7_func_037fedd8
+	bl OS_SpinWait
+	bl SND_Enable
 	add sp, #4
 	pop {r3}
 	bx r3
@@ -3854,17 +3854,17 @@ arm7_data_037fed58: @ 0x037fed58
 arm7_data_037fed5c: @ 0x037fed5c
 	.word 0x0007ab80
 
-	thumb_func_start arm7_func_037fed60
-arm7_func_037fed60: @ 0x037fed60
+	thumb_func_start SND_BeginSleep
+SND_BeginSleep: @ 0x037fed60
 	push {lr}
 	sub sp, #4
 	bl SND_Disable
 	movs r0, #0x80
 	bl SVC_ResetSoundBias
 	ldr r0, arm7_data_037fed8c @ =0x00040000
-	bl arm7_func_037febdc
+	bl OS_SpinWait
 	movs r0, #1
-	bl arm7_func_0380384c
+	bl PMi_ResetControl
 	ldr r2, arm7_data_037fed90 @ =0x04000304
 	ldrh r1, [r2]
 	movs r0, #1
@@ -3918,8 +3918,8 @@ SND_Disable: @ 0x037fedc8
 arm7_data_037fedd4: @ 0x037fedd4
 	.word 0x04000501
 
-	thumb_func_start arm7_func_037fedd8
-arm7_func_037fedd8: @ 0x037fedd8
+	thumb_func_start SND_Enable
+SND_Enable: @ 0x037fedd8
 	ldr r2, arm7_data_037fede4 @ =0x04000501
 	ldrb r1, [r2]
 	movs r0, #0x80
@@ -4675,7 +4675,7 @@ SndThread: @ 0x037ff318
 	bl SND_ExChannelInit
 	bl SND_SeqInit
 	bl SND_AlarmInit
-	bl arm7_func_037fedd8
+	bl SND_Enable
 	movs r0, #0
 	adds r1, r0, #0
 	adds r2, r0, #0

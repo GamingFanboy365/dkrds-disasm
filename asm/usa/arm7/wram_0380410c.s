@@ -799,7 +799,7 @@ arm7_func_038048d4: @ 0x038048d4
 	sub sp, #4
 	movs r0, #0
 	bl arm7_func_03804a34
-	bl arm7_func_037fed60
+	bl SND_BeginSleep
 	bl arm7_func_03803d50
 	bl arm7_func_037f837c
 	add sp, #4
@@ -1042,7 +1042,7 @@ arm7_func_03804a34: @ 0x03804a34
 	b .Larm7_03804aae
 .Larm7_03804aa8:
 	ldr r0, arm7_data_03804b80 @ =0x000080e8
-	bl arm7_func_037febdc
+	bl OS_SpinWait
 .Larm7_03804aae:
 	cmp r4, #0
 	beq .Larm7_03804a76

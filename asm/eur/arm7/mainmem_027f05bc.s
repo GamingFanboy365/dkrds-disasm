@@ -3020,7 +3020,7 @@ arm7_data_027f2ea0: @ 0x027f2ea0
 arm7_func_027f2ea4: @ 0x027f2ea4
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_037fe688
+	.word MI_WaitDma
 
 	arm_func_start DefragTask
 DefragTask: @ 0x027f2eb0

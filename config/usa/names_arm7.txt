@@ -974,3 +974,20 @@
 0x03804698 OS_UnLockCartridge_veneer
 0x037fbe1c OS_GetLockID
 0x03804870 OS_GetLockID_veneer
+# aligned with reference objects of another build (tools/orderalign.py)
+0x037fe688 MI_WaitDma  # mi_dma.c
+0x037febdc OS_SpinWait  # os_system.c
+0x037fed2c SND_EndSleep  # snd_global.c
+0x037fed60 SND_BeginSleep  # snd_global.c
+0x037fedd8 SND_Enable  # snd_global.c
+0x03803804 PMi_SendPxiCommand  # pm_send.c
+0x03803830 PMi_SendPxiData  # pm_send.c
+0x0380384c PMi_ResetControl  # pm_pmic.c
+0x03803868 PMi_SetControl  # pm_pmic.c
+0x03803884 PMi_GetRegister  # pm_pmic.c
+0x038038f0 PMi_SetRegister  # pm_pmic.c
+0x03803944 PMi_ChangeSpiModeTP  # pm_pmic.c
+0x03803954 PMi_ChangeSpiMode  # pm_pmic.c
+0x038039ac PMi_SwitchUtilityProc  # pm_utility.c
+# aligned with reference objects of another build (tools/orderalign.py)
+0x03803968 PMi_SetLED  # pm_utility.c

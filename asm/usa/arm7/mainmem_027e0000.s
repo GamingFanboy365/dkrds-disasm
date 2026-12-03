@@ -556,7 +556,7 @@ arm7_data_027e0714: @ 0x027e0714
 arm7_func_027e0718: @ 0x027e0718
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_037fed60
+	.word SND_BeginSleep
 
 	arm_func_start WMSP_Init
 WMSP_Init: @ 0x027e0724

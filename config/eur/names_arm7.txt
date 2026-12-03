@@ -962,3 +962,19 @@
 0x03804698 OS_UnLockCartridge_veneer
 0x037fbe1c OS_GetLockID
 0x03804870 OS_GetLockID_veneer
+# propagated from usa arm7 by fingerprint
+0x037fe688 MI_WaitDma
+0x037febdc OS_SpinWait
+0x037fed2c SND_EndSleep
+0x037fed60 SND_BeginSleep
+0x037fedd8 SND_Enable
+0x03803804 PMi_SendPxiCommand
+0x03803830 PMi_SendPxiData
+0x0380384c PMi_ResetControl
+0x03803868 PMi_SetControl
+0x03803884 PMi_GetRegister
+0x038038f0 PMi_SetRegister
+0x03803944 PMi_ChangeSpiModeTP
+0x03803954 PMi_ChangeSpiMode
+0x03803968 PMi_SetLED
+0x038039ac PMi_SwitchUtilityProc
