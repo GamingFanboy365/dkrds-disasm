@@ -5785,7 +5785,7 @@ data_0202aa68: @ 0x0202aa68
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .L0202acf4
-	bl func_0202b520
+	bl .L0202b520
 .L0202acf4:
 	movs r2, #0x16
 	lsls r2, r2, #6
@@ -6609,7 +6609,7 @@ data_0202b0fc: @ 0x0202b0fc
 	bpl .L0202b3e6
 	movs r1, #0
 	str r1, [r5, r0]
-	b func_0202b520
+	b .L0202b520
 .L0202b37e:
 	adds r1, r2, #1
 	ldrsb r1, [r5, r1]
@@ -6667,7 +6667,7 @@ data_0202b0fc: @ 0x0202b0fc
 	cmp r0, #0
 	bne .L0202b3e8
 .L0202b3e6:
-	b func_0202b520
+	b .L0202b520
 .L0202b3e8:
 	movs r1, #0x56
 	lsls r1, r1, #2
@@ -6741,7 +6741,7 @@ data_0202b46c: @ 0x0202b46c
 	subs3 r1, r1, 1
 	ldrb r1, [r5, r1]
 	cmp r1, #0
-	beq func_0202b520
+	beq .L0202b520
 .L0202b47e:
 	cmp r2, #0
 	beq .L0202b48e
@@ -6821,9 +6821,7 @@ data_0202b46c: @ 0x0202b46c
 	add r0, sp, #0x14c
 	adds r2, r5, r2
 	bl VEC_Add
-
-	thumb_func_start func_0202b520
-func_0202b520: @ 0x0202b520
+.L0202b520:
 	movs r0, #0x56
 	lsls r0, r0, #2
 	adds r0, r5, r0

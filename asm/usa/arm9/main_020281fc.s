@@ -5273,7 +5273,7 @@ data_0202a73c: @ 0x0202a73c
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .L0202a9c8
-	bl func_0202b1f4
+	bl .L0202b1f4
 .L0202a9c8:
 	movs r2, #0x16
 	lsls r2, r2, #6
@@ -6097,7 +6097,7 @@ data_0202add0: @ 0x0202add0
 	bpl .L0202b0ba
 	movs r1, #0
 	str r1, [r5, r0]
-	b func_0202b1f4
+	b .L0202b1f4
 .L0202b052:
 	adds r1, r2, #1
 	ldrsb r1, [r5, r1]
@@ -6155,7 +6155,7 @@ data_0202add0: @ 0x0202add0
 	cmp r0, #0
 	bne .L0202b0bc
 .L0202b0ba:
-	b func_0202b1f4
+	b .L0202b1f4
 .L0202b0bc:
 	movs r1, #0x56
 	lsls r1, r1, #2
@@ -6229,7 +6229,7 @@ data_0202b140: @ 0x0202b140
 	subs3 r1, r1, 1
 	ldrb r1, [r5, r1]
 	cmp r1, #0
-	beq func_0202b1f4
+	beq .L0202b1f4
 .L0202b152:
 	cmp r2, #0
 	beq .L0202b162
@@ -6309,9 +6309,7 @@ data_0202b140: @ 0x0202b140
 	add r0, sp, #0x14c
 	adds r2, r5, r2
 	bl VEC_Add
-
-	thumb_func_start func_0202b1f4
-func_0202b1f4: @ 0x0202b1f4
+.L0202b1f4:
 	movs r0, #0x56
 	lsls r0, r0, #2
 	adds r0, r5, r0
@@ -7683,7 +7681,7 @@ func_0202bbd4: @ 0x0202bbd4
 data_0202bc44: @ 0x0202bc44
 	.word data_02097528
 data_0202bc48: @ 0x0202bc48
-	.word 0x02095e78
+	.word data_02095e78
 data_0202bc4c: @ 0x0202bc4c
 	.word data_0209653c
 data_0202bc50: @ 0x0202bc50

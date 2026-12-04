@@ -221,7 +221,7 @@ func_020202c0: @ 0x020202c0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_02020344: @ 0x02020344
-	.word 0x0209606c
+	.word data_0209606c
 data_02020348: @ 0x02020348
 	.word data_02096098
 data_0202034c: @ 0x0202034c
@@ -242,7 +242,7 @@ func_02020350: @ 0x02020350
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_0202036c: @ 0x0202036c
-	.word 0x0209606c
+	.word data_0209606c
 data_02020370: @ 0x02020370
 	.word data_02096098
 
@@ -262,7 +262,7 @@ func_02020374: @ 0x02020374
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02020394: @ 0x02020394
-	.word 0x0209606c
+	.word data_0209606c
 data_02020398: @ 0x02020398
 	.word data_02096098
 
@@ -281,7 +281,7 @@ func_0202039c: @ 0x0202039c
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_020203b8: @ 0x020203b8
-	.word 0x0209606c
+	.word data_0209606c
 data_020203bc: @ 0x020203bc
 	.word data_02096098
 
@@ -5820,7 +5820,7 @@ Obj11A_Dtor: @ 0x02022d04
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_02022d24: @ 0x02022d24
-	.word 0x02096380
+	.word data_02096380
 data_02022d28: @ 0x02022d28
 	.word data_020963ac
 
@@ -5842,7 +5842,7 @@ Obj11A_DeletingDtor: @ 0x02022d2c
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02022d50: @ 0x02022d50
-	.word 0x02096380
+	.word data_02096380
 data_02022d54: @ 0x02022d54
 	.word data_020963ac
 
@@ -8040,11 +8040,11 @@ Obj044_Ctor: @ 0x02023e18
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02023e5c: @ 0x02023e5c
-	.word 0x02096574
+	.word data_02096574
 data_02023e60: @ 0x02023e60
-	.word 0x020965a0
+	.word data_020965a0
 data_02023e64: @ 0x02023e64
-	.word 0x02095e78
+	.word data_02095e78
 data_02023e68: @ 0x02023e68
 	.word data_0209653c
 data_02023e6c: @ 0x02023e6c
@@ -8067,9 +8067,9 @@ func_02023e70: @ 0x02023e70
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_02023e90: @ 0x02023e90
-	.word 0x02096574
+	.word data_02096574
 data_02023e94: @ 0x02023e94
-	.word 0x020965a0
+	.word data_020965a0
 
 	thumb_func_start func_02023e98
 func_02023e98: @ 0x02023e98
@@ -8089,9 +8089,9 @@ func_02023e98: @ 0x02023e98
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02023ebc: @ 0x02023ebc
-	.word 0x02096574
+	.word data_02096574
 data_02023ec0: @ 0x02023ec0
-	.word 0x020965a0
+	.word data_020965a0
 
 	thumb_func_start func_02023ec4
 func_02023ec4: @ 0x02023ec4

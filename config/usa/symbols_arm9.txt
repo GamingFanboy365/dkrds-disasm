@@ -2274,7 +2274,6 @@ func_0202a3f8 0x0202a3f8 thumb
 func_0202a400 0x0202a400 thumb
 thunk_Obj0F7_Draw 0x0202a408 thumb
 func_0202a424 0x0202a424 thumb
-func_0202b1f4 0x0202b1f4 thumb
 func_0202b3b0 0x0202b3b0 thumb
 func_0202b3fc 0x0202b3fc thumb
 Obj068_Update 0x0202b4c0 thumb
@@ -3092,7 +3091,6 @@ func_020418d4 0x020418d4 thumb
 func_020418e0 0x020418e0 thumb
 func_020418f8 0x020418f8 thumb
 Character_DeclareAssets 0x0204197c thumb
-func_0204273a 0x0204273a thumb
 func_02042750 0x02042750 thumb
 func_02042860 0x02042860 thumb
 func_020428c4 0x020428c4 thumb
@@ -3326,7 +3324,6 @@ func_02046c28 0x02046c28 thumb
 RootScene_DeletingDtor 0x02046c60 thumb
 RootScene_OnVBlank 0x02046d04 thumb
 RootScene_Update 0x02046d20 thumb
-func_02047aa4 0x02047aa4 thumb
 func_02047cfc 0x02047cfc thumb
 func_02047d18 0x02047d18 thumb
 func_02047d2c 0x02047d2c thumb
@@ -3981,8 +3978,6 @@ BgScreen_GetLayer 0x0205a524 thumb
 BgTable_Find 0x0205a530 thumb
 BgScreen_Load 0x0205a558 thumb
 Object_CreateByType 0x0205a5e0 thumb
-func_0205b5d6 0x0205b5d6 thumb
-Obj085_Ctor 0x0205b5d8 thumb
 Obj110_Ctor 0x0205b5dc thumb
 Obj10F_Ctor 0x0205b638 thumb
 Obj10E_Ctor 0x0205b694 thumb
@@ -5699,7 +5694,6 @@ memcmp 0x02080a18 thumb
 __fill_mem 0x02080a50 thumb
 printf_parse_format 0x02080ac4 thumb
 printf_long2str 0x02080e68 thumb
-func_02080fde 0x02080fde thumb
 printf_longlong2str 0x02081014 thumb
 printf_double2hex 0x02081228 thumb
 printf_round_decimal 0x02081560 thumb
@@ -5716,8 +5710,6 @@ rand 0x02082348 thumb
 srand 0x02082370 thumb
 func_0208237c 0x0208237c thumb
 func_020826b4 0x020826b4 thumb
-func_020826de 0x020826de thumb
-func_02082ee2 0x02082ee2 thumb
 func_02082f04 0x02082f04 thumb
 func_02082f4c 0x02082f4c thumb
 func_02082f80 0x02082f80 thumb
@@ -5731,7 +5723,6 @@ strncmp 0x02083200 thumb
 strchr 0x02083228 thumb
 strstr 0x02083254 thumb
 func_02083298 0x02083298 thumb
-func_0208331a 0x0208331a thumb
 func_02083ddc 0x02083ddc thumb
 func_02083e68 0x02083e68 thumb
 __strtoul 0x02083e74 thumb
@@ -5864,8 +5855,3 @@ func_0208ba28 0x0208ba28 thumb
 func_0208ba5c 0x0208ba5c thumb
 func_0208bb48 0x0208bb48 thumb
 func_0208bb90 0x0208bb90 thumb
-func_02094018 0x02094018 thumb
-func_02094318 0x02094318 thumb
-func_02094802 0x02094802 thumb
-func_02096e90 0x02096e90 thumb
-func_02096ef4 0x02096ef4 thumb

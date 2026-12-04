@@ -480,7 +480,6 @@ ov01_func_020f4f14 0x020f4f14 thumb
 ov01_func_020f4f90 0x020f4f90 thumb
 ov01_func_020f50c0 0x020f50c0 thumb
 ov01_func_020f5794 0x020f5794 thumb
-ov01_func_020f6406 0x020f6406 thumb
 ov01_func_020f6468 0x020f6468 thumb
 ov01_func_020f64e4 0x020f64e4 thumb
 ov01_func_020f6598 0x020f6598 thumb

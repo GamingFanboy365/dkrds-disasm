@@ -1455,10 +1455,8 @@ ov07_func_02101e6c: @ 0x02101e6c
 	add r0, sp, #0x3c
 	ldrh r0, [r0, #6]
 	str r0, [sp, #0x38]
-	bl ov07_func_021028f6
-
-	thumb_func_start ov07_func_02101ee6
-ov07_func_02101ee6: @ 0x02101ee6
+	bl .Lov07_021028f6
+.Lov07_02101ee6:
 	ldr r0, ov07_data_02102178 @ =0x0000050c
 	ldr r0, [r4, r0]
 	cmp r0, #3
@@ -1526,7 +1524,7 @@ ov07_func_02101ee6: @ 0x02101ee6
 	ldr r0, ov07_data_02102188 @ =0x000004e4
 	movs r1, #0
 	str r1, [r2, r0]
-	bl ov07_func_021028f4
+	bl .Lov07_021028f4
 .Lov07_02101f70:
 	ldr r0, ov07_data_02102178 @ =0x0000050c
 	adds r5, r6, #0
@@ -2868,18 +2866,14 @@ ov07_data_02102770: @ 0x02102770
 	ldr r1, [sp, #0x24]
 	ldr r0, ov07_data_02102b04 @ =0x000004e4
 	str r1, [r2, r0]
-
-	thumb_func_start ov07_func_021028f4
-ov07_func_021028f4: @ 0x021028f4
+.Lov07_021028f4:
 	adds3 r6, r6, 1
-
-	thumb_func_start ov07_func_021028f6
-ov07_func_021028f6: @ 0x021028f6
+.Lov07_021028f6:
 	ldr r0, ov07_data_02102b08 @ =0x000004c4
 	ldrb r0, [r4, r0]
 	cmp r6, r0
 	bge .Lov07_02102902
-	bl ov07_func_02101ee6
+	bl .Lov07_02101ee6
 .Lov07_02102902:
 	ldr r0, ov07_data_02102b0c @ =0x027e0bb0
 	ldr r1, ov07_data_02102b10 @ =0x00000d0c
@@ -3526,10 +3520,8 @@ ov07_func_02102db0: @ 0x02102db0
 	add r0, sp, #0x2c
 	ldrh r0, [r0, #6]
 	str r0, [sp, #0x28]
-	bl ov07_func_021037f8
-
-	thumb_func_start ov07_func_02102df0
-ov07_func_02102df0: @ 0x02102df0
+	bl .Lov07_021037f8
+.Lov07_02102df0:
 	ldr r0, ov07_data_02103098 @ =0x0000050c
 	ldr r0, [r6, r0]
 	cmp r0, #3
@@ -3597,7 +3589,7 @@ ov07_func_02102df0: @ 0x02102df0
 	ldr r0, ov07_data_021030a8 @ =0x000004e4
 	movs r1, #0
 	str r1, [r2, r0]
-	bl ov07_func_021037f6
+	bl .Lov07_021037f6
 .Lov07_02102e7a:
 	ldr r0, ov07_data_02103098 @ =0x0000050c
 	adds r4, r5, #0
@@ -4933,18 +4925,14 @@ ov07_data_021036a8: @ 0x021036a8
 	ldr r1, [sp, #0x10]
 	ldr r0, ov07_data_02103904 @ =0x000004e4
 	str r1, [r2, r0]
-
-	thumb_func_start ov07_func_021037f6
-ov07_func_021037f6: @ 0x021037f6
+.Lov07_021037f6:
 	adds3 r5, r5, 1
-
-	thumb_func_start ov07_func_021037f8
-ov07_func_021037f8: @ 0x021037f8
+.Lov07_021037f8:
 	ldr r0, ov07_data_02103908 @ =0x000004c4
 	ldrb r0, [r6, r0]
 	cmp r5, r0
 	bge .Lov07_02103804
-	bl ov07_func_02102df0
+	bl .Lov07_02102df0
 .Lov07_02103804:
 	ldr r0, ov07_data_0210390c @ =0x027e0bb0
 	ldr r1, ov07_data_02103910 @ =0x00000d0c
@@ -5654,24 +5642,24 @@ ov07_func_02103d4c: @ 0x02103d4c
 	asrs r2, r2, #0x10
 	add pc, r2
 	.short 0x0034 @ case 0 -> .Lov07_02103d9a
-	.short 0x08e2 @ case 1 -> ov07_func_02104648
+	.short 0x08e2 @ case 1 -> .Lov07_02104648
 	.short 0x0056 @ case 2 -> .Lov07_02103dbc
 	.short 0x007e @ case 3 -> .Lov07_02103de4
-	.short 0x08e2 @ case 4 -> ov07_func_02104648
+	.short 0x08e2 @ case 4 -> .Lov07_02104648
 	.short 0x00c0 @ case 5 -> .Lov07_02103e26
 	.short 0x014a @ case 6 -> .Lov07_02103eb0
 	.short 0x01d4 @ case 7 -> .Lov07_02103f3a
 	.short 0x0262 @ case 8 -> .Lov07_02103fc8
 	.short 0x0306 @ case 9 -> .Lov07_0210406c
 	.short 0x032c @ case 10 -> .Lov07_02104092
-	.short 0x08e2 @ case 11 -> ov07_func_02104648
+	.short 0x08e2 @ case 11 -> .Lov07_02104648
 	.short 0x036e @ case 12 -> .Lov07_021040d4
 	.short 0x03f8 @ case 13 -> .Lov07_0210415e
 	.short 0x0482 @ case 14 -> .Lov07_021041e8
 	.short 0x0510 @ case 15 -> .Lov07_02104276
 	.short 0x05a0 @ case 16 -> .Lov07_02104306
 	.short 0x05c6 @ case 17 -> .Lov07_0210432c
-	.short 0x08e2 @ case 18 -> ov07_func_02104648
+	.short 0x08e2 @ case 18 -> .Lov07_02104648
 	.short 0x0608 @ case 19 -> .Lov07_0210436e
 	.short 0x06a4 @ case 20 -> .Lov07_0210440a
 	.short 0x072e @ case 21 -> .Lov07_02104494
@@ -5707,7 +5695,7 @@ ov07_func_02103d4c: @ 0x02103d4c
 	cmp r0, #0
 	beq .Lov07_02103dca
 .Lov07_02103dc6:
-	bl ov07_func_02104648
+	bl .Lov07_02104648
 .Lov07_02103dca:
 	adds r0, r1, #0
 	movs r2, #2
@@ -6045,7 +6033,7 @@ ov07_data_0210405c: @ 0x0210405c
 	ldrb r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov07_02104078
-	b ov07_func_02104648
+	b .Lov07_02104648
 .Lov07_02104078:
 	adds r0, r1, #0
 	movs r2, #3
@@ -6372,7 +6360,7 @@ ov07_data_0210405c: @ 0x0210405c
 	ldrb r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov07_02104312
-	b ov07_func_02104648
+	b .Lov07_02104648
 .Lov07_02104312:
 	adds r0, r1, #0
 	movs r2, #4
@@ -6766,7 +6754,7 @@ ov07_data_021043e0: @ 0x021043e0
 	adds r1, #0xc
 	ldrb r0, [r4, r1]
 	cmp r0, #4
-	bhi ov07_func_02104648
+	bhi .Lov07_02104648
 	adds r0, r0, r0
 	add r0, pc
 	ldrh r0, [r0, #6]
@@ -6783,9 +6771,7 @@ ov07_data_021043e0: @ 0x021043e0
 	movs r1, #9
 	lsls r0, r0, #4
 	str r1, [r4, r0]
-
-	thumb_func_start ov07_func_02104648
-ov07_func_02104648: @ 0x02104648
+.Lov07_02104648:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov07_data_0210464c: @ 0x0210464c

@@ -1038,7 +1038,7 @@ func_02024890: @ 0x02024890
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 data_02024a04: @ 0x02024a04
-	.word 0x02096668
+	.word data_02096668
 data_02024a08: @ 0x02024a08
 	.word 0x027e0c28
 data_02024a0c: @ 0x02024a0c
@@ -1551,7 +1551,7 @@ func_02024e1c: @ 0x02024e1c
 data_02024e2c: @ 0x02024e2c
 	.word 0x00000191
 data_02024e30: @ 0x02024e30
-	.word 0x02096658
+	.word data_02096658
 data_02024e34: @ 0x02024e34
 	.word Object_SetState
 
@@ -1724,7 +1724,7 @@ data_02024f90: @ 0x02024f90
 data_02024f94: @ 0x02024f94
 	.word 0x00000191
 data_02024f98: @ 0x02024f98
-	.word 0x02096650
+	.word data_02096650
 
 	thumb_func_start func_02024f9c
 func_02024f9c: @ 0x02024f9c
@@ -1780,7 +1780,7 @@ data_02024ffc: @ 0x02024ffc
 data_02025000: @ 0x02025000
 	.word 0x0000ffff
 data_02025004: @ 0x02025004
-	.word 0x02096648
+	.word data_02096648
 
 	thumb_func_start func_02025008
 func_02025008: @ 0x02025008
@@ -2393,7 +2393,7 @@ func_020254a0: @ 0x020254a0
 data_020254d0: @ 0x020254d0
 	.word 0x027e0bb4
 data_020254d4: @ 0x020254d4
-	.word 0x02096628
+	.word data_02096628
 
 	thumb_func_start Obj14F_Dtor
 Obj14F_Dtor: @ 0x020254d8
@@ -5044,7 +5044,7 @@ Obj057_Dtor: @ 0x02026940
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0202696c: @ 0x0202696c
-	.word 0x020968ac
+	.word data_020968ac
 data_02026970: @ 0x02026970
 	.word data_020968d8
 
@@ -5072,7 +5072,7 @@ Obj057_DeletingDtor: @ 0x02026974
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_020269a8: @ 0x020269a8
-	.word 0x020968ac
+	.word data_020968ac
 data_020269ac: @ 0x020269ac
 	.word data_020968d8
 

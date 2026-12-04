@@ -214,3 +214,21 @@ The linker reaches far or other-mode code through small stubs: `ldr ip,
 targets. One stub showed that the ARM7 function first called
 `OS_JamMessage` is `OS_ReadMessage` (no wakeup, no index modulo; `OS_JamMessage`
 is not linked).
+
+## 10. Function boundary fixes
+
+Thumb code uses `bl` as a long branch inside functions larger than the
+`b` range (about 2 KB), so the recursive descent sees those targets as
+function starts and splits one function into fragments. Signs of a false
+start: the address is not 4-aligned, the preceding instruction falls
+through, the first instruction is an epilogue, or every reference comes
+from the function just before it.
+
+- `config/<ver>/code_<module>.txt`: `<address> label` marks such a target as
+  a label inside the enclosing function (`<address> arm|thumb` in the same
+  file still adds an entry point).
+- `config/<ver>/data_<module>.txt`: `<start> <end>` marks a range that is
+  never decoded as code (tables and vtables whose bytes look like Thumb).
+
+A name must sit on the real function start: `gpiProcessSearch` and
+`DWCi_Netcheck_Thread` were first named on a fragment in the middle.

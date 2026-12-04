@@ -3988,7 +3988,7 @@ gpiProcessConnectionManager: @ 0x02106390
 	lsls r1, r1, #2
 	adds r0, r5, #0
 	adds r1, r4, r1
-	bl gpiSendLocalInfo
+	bl gpiAddLocalInfo
 	movs r0, #1
 	str r0, [sp]
 	ldr r0, ov05_data_021065a4 @ =0x02142654

@@ -2022,7 +2022,7 @@ ov02_func_020e9c00: @ 0x020e9c00
 	adds r7, r4, #0
 	cmp r2, #0xf
 	bls .Lov02_020e9c60
-	bl ov02_func_020ea892
+	bl .Lov02_020ea892
 .Lov02_020e9c60:
 	adds r2, r2, r2
 	add r2, pc
@@ -2631,7 +2631,7 @@ ov02_data_020e9fb4: @ 0x020e9fb4
 	movs r7, #1
 	b .Lov02_020ea140
 .Lov02_020ea13e:
-	b ov02_func_020ea892
+	b .Lov02_020ea892
 .Lov02_020ea140:
 	movs r0, #0x6a
 	lsls r0, r0, #4
@@ -3296,7 +3296,7 @@ ov02_data_020ea368: @ 0x020ea368
 	ldr r0, [sp, #0x1c]
 	cmp r0, #0
 	bne .Lov02_020ea6a0
-	b ov02_func_020ea892
+	b .Lov02_020ea892
 .Lov02_020ea6a0:
 	ldr r0, ov02_data_020ea6f4 @ =0x00000718
 	ldr r0, [r5, r0]
@@ -3555,9 +3555,7 @@ ov02_data_020ea78c: @ 0x020ea78c
 .Lov02_020ea88e:
 	ldr r0, ov02_data_020ea8c4 @ =0x000006f4
 	str r4, [r5, r0]
-
-	thumb_func_start ov02_func_020ea892
-ov02_func_020ea892: @ 0x020ea892
+.Lov02_020ea892:
 	add sp, #0xe4
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46

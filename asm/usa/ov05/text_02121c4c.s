@@ -1390,8 +1390,8 @@ ov05_data_0212272c: @ 0x0212272c
 ov05_data_02122730: @ 0x02122730
 	.word 0x0214702c
 
-	thumb_func_start WFCUtil_ShowConnectionList
-WFCUtil_ShowConnectionList: @ 0x02122734
+	thumb_func_start scenesetlist_initGraphics
+scenesetlist_initGraphics: @ 0x02122734
 	push {lr}
 	sub sp, #0x44
 	ldr r3, ov05_data_0212283c @ =0x0213e9fc
@@ -1555,8 +1555,8 @@ ov05_data_02122884: @ 0x02122884
 ov05_data_02122888: @ 0x02122888
 	.word 0x0400000e
 
-	thumb_func_start ov05_func_0212288c
-ov05_func_0212288c: @ 0x0212288c
+	thumb_func_start DWCi_SceneSetList
+DWCi_SceneSetList: @ 0x0212288c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	bl DWCi_SETTIGNlGet
@@ -1576,7 +1576,7 @@ ov05_func_0212288c: @ 0x0212288c
 	adds r0, #0x42
 	strb r1, [r0]
 	bl calcParam
-	bl WFCUtil_ShowConnectionList
+	bl scenesetlist_initGraphics
 	ldr r0, ov05_data_021229c8 @ =0x02147028
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -4475,7 +4475,7 @@ ov05_data_02123f74: @ 0x02123f74
 ov05_data_02123f78: @ 0x02123f78
 	.word DWCi_SceneSetSelectWay
 ov05_data_02123f7c: @ 0x02123f7c
-	.word ov05_func_0212288c
+	.word DWCi_SceneSetList
 ov05_data_02123f80: @ 0x02123f80
 	.word DWCi_SceneSetUsbReady
 
@@ -5259,7 +5259,7 @@ ov05_data_021245cc: @ 0x021245cc
 ov05_data_021245d0: @ 0x021245d0
 	.word DWCi_SceneSetRakuReady
 ov05_data_021245d4: @ 0x021245d4
-	.word ov05_func_0212288c
+	.word DWCi_SceneSetList
 
 	thumb_func_start scenesetselectw_endScene1
 scenesetselectw_endScene1: @ 0x021245d8
@@ -5735,8 +5735,8 @@ ov05_data_021249a0: @ 0x021249a0
 ov05_data_021249a4: @ 0x021249a4
 	.word scenesetselectw_procInit
 
-	thumb_func_start ov05_func_021249a8
-ov05_func_021249a8: @ 0x021249a8
+	thumb_func_start acFree
+acFree: @ 0x021249a8
 	adds r0, r1, #0
 	ldr r3, ov05_data_021249b0 @ =0x0212b315
 	bx r3
@@ -5744,8 +5744,8 @@ ov05_func_021249a8: @ 0x021249a8
 ov05_data_021249b0: @ 0x021249b0
 	.word DWCi_HEAPlFree2
 
-	thumb_func_start ov05_func_021249b4
-ov05_func_021249b4: @ 0x021249b4
+	thumb_func_start acAlloc
+acAlloc: @ 0x021249b4
 	adds r0, r1, #0
 	movs r1, #0x20
 	ldr r3, ov05_data_021249bc @ =0x0212b38d
@@ -5800,12 +5800,12 @@ scenesettest_endScene2: @ 0x02124a14
 	bl DWC_AC_Destroy
 	cmp r0, #0
 	beq .Lov05_02124a78
-	bl ov05_func_0213a748
+	bl DWCi_BACKUPlGetWifi
 	adds r1, r4, #0
 	adds r1, #0xf0
 	movs r2, #0xe
 	blx MI_CpuCopy8
-	bl ov05_func_0213a748
+	bl DWCi_BACKUPlGetWifi
 	ldr r1, ov05_data_02124a7c @ =0x000001f0
 	adds r1, r4, r1
 	movs r2, #0xe
@@ -5998,7 +5998,7 @@ initAc: @ 0x02124b58
 	adds r0, #0xf4
 	ldrb r0, [r0]
 	adds r1, r4, #0
-	bl ov05_func_02138790
+	bl DWCi_AC_InsertApInfo
 .Lov05_02124bae:
 	movs r0, #0
 	ldr r1, ov05_data_02124bc4 @ =0x021249c1
@@ -6121,8 +6121,8 @@ ov05_data_02124ca4: @ 0x02124ca4
 ov05_data_02124ca8: @ 0x02124ca8
 	.word scenesettest_procInit
 
-	thumb_func_start ov05_func_02124cac
-ov05_func_02124cac: @ 0x02124cac
+	thumb_func_start scenesettestcom_wait
+scenesettestcom_wait: @ 0x02124cac
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_02124cec @ =0x0214706c
@@ -6207,7 +6207,7 @@ scenesettestcom_endScene1: @ 0x02124cf8
 	add sp, #4
 	pop {pc}
 ov05_data_02124d64: @ 0x02124d64
-	.word ov05_func_0212288c
+	.word DWCi_SceneSetList
 ov05_data_02124d68: @ 0x02124d68
 	.word DWCi_SceneMenu
 
@@ -6249,7 +6249,7 @@ scenesettestcom_draw: @ 0x02124da8
 scenesettestcom_procScene: @ 0x02124dac
 	push {lr}
 	sub sp, #4
-	bl ov05_func_02124cac
+	bl scenesettestcom_wait
 	bl scenesettestcom_draw
 	add sp, #4
 	pop {pc}

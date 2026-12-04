@@ -5324,8 +5324,8 @@ DWC_CleanupInetAsync: @ 0x0212c594
 ov05_data_0212c5d4: @ 0x0212c5d4
 	.word 0x02147160
 
-	thumb_func_start ov05_func_0212c5d8
-ov05_func_0212c5d8: @ 0x0212c5d8
+	thumb_func_start DWCi_CheckDisconnected
+DWCi_CheckDisconnected: @ 0x0212c5d8
 	ldr r0, ov05_data_0212c5f0 @ =0x02147160
 	ldr r0, [r0]
 	cmp r0, #0
@@ -5346,7 +5346,7 @@ ov05_data_0212c5f0: @ 0x0212c5f0
 DWC_UpdateConnection: @ 0x0212c5fc
 	push {r3, lr}
 	bl DWC_ProcessInet
-	bl ov05_func_0212c5d8
+	bl DWCi_CheckDisconnected
 	cmp r0, #0
 	beq .Lov05_0212c628
 	bl DWC_AC_GetApType
@@ -5602,8 +5602,8 @@ ov05_data_0212c800: @ 0x0212c800
 ov05_data_0212c804: @ 0x0212c804
 	.word 0x00269ec3
 
-	thumb_func_start ov05_func_0212c808
-ov05_func_0212c808: @ 0x0212c808
+	thumb_func_start DWCi_WStrLen
+DWCi_WStrLen: @ 0x0212c808
 	ldrh r1, [r0]
 	movs r2, #0
 	cmp r1, #0
@@ -5763,7 +5763,7 @@ DWC_InitFriendsMatch: @ 0x0212c820
 	ldr r1, [r0]
 	ldr r0, ov05_data_0212c9c0 @ =0x000007d8
 	adds r0, r1, r0
-	bl ov05_func_02135364
+	bl DWCi_InitTransport
 	adds r0, r4, #0
 	bl strlen
 	movs r1, #1
@@ -6172,11 +6172,11 @@ DWC_LoginAsync: @ 0x0212cc44
 	movs r2, #0x34
 	blx MIi_CpuClear16
 	adds r0, r5, #0
-	bl ov05_func_0212c808
+	bl DWCi_WStrLen
 	cmp r0, #0x19
 	bhi .Lov05_0212cc9e
 	adds r0, r5, #0
-	bl ov05_func_0212c808
+	bl DWCi_WStrLen
 	adds r4, r0, #0
 	b .Lov05_0212cca0
 .Lov05_0212cc9e:
@@ -6376,7 +6376,7 @@ DWC_ConnectToFriendsAsync: @ 0x0212cdb4
 .Lov05_0212ce1c:
 	movs r7, #0
 	adds r4, r7, #0
-	bl ov05_func_0212e590
+	bl DWCi_GetFriendListLen
 	cmp r0, #0
 	ble .Lov05_0212ce3a
 	add r5, sp, #0x18
@@ -6385,16 +6385,16 @@ DWC_ConnectToFriendsAsync: @ 0x0212cdb4
 	lsls r0, r0, #0x18
 	strb r4, [r5, r4]
 	lsrs r4, r0, #0x18
-	bl ov05_func_0212e590
+	bl DWCi_GetFriendListLen
 	cmp r4, r0
 	blt .Lov05_0212ce2a
 .Lov05_0212ce3a:
 	movs r6, #0
-	bl ov05_func_0212e590
+	bl DWCi_GetFriendListLen
 	cmp r0, #0
 	ble .Lov05_0212ce8a
 .Lov05_0212ce44:
-	bl ov05_func_0212e590
+	bl DWCi_GetFriendListLen
 	subs r0, r0, r6
 	bl DWCi_GetMathRand32
 	adds r4, r0, #0
@@ -6404,7 +6404,7 @@ DWC_ConnectToFriendsAsync: @ 0x0212cdb4
 	add r0, sp, #0x58
 	strb r1, [r0, r6]
 	adds3 r7, r7, 1
-	bl ov05_func_0212e590
+	bl DWCi_GetFriendListLen
 	subs r0, r0, r6
 	subs3 r0, r0, 1
 	cmp r4, r0
@@ -6414,7 +6414,7 @@ DWC_ConnectToFriendsAsync: @ 0x0212cdb4
 	adds3 r4, r4, 1
 	strb r0, [r5]
 	adds3 r5, r5, 1
-	bl ov05_func_0212e590
+	bl DWCi_GetFriendListLen
 	subs r0, r0, r6
 	subs3 r0, r0, 1
 	cmp r4, r0
@@ -6423,7 +6423,7 @@ DWC_ConnectToFriendsAsync: @ 0x0212cdb4
 	adds r0, r6, #1
 	lsls r0, r0, #0x18
 	lsrs r6, r0, #0x18
-	bl ov05_func_0212e590
+	bl DWCi_GetFriendListLen
 	cmp r6, r0
 	blt .Lov05_0212ce44
 .Lov05_0212ce8a:
@@ -7713,7 +7713,7 @@ ov05_data_0212d7c4: @ 0x0212d7c4
 	thumb_func_start DWCi_GT2ReceivedCallback
 DWCi_GT2ReceivedCallback: @ 0x0212d7c8
 	push {r3, lr}
-	bl DWCi_InitTransport
+	bl DWCi_RecvCallback
 	pop {r3, pc}
 
 	thumb_func_start DWCi_GT2ClosedCallback
@@ -8563,7 +8563,7 @@ DWCi_RemoteLogin: @ 0x0212dd78
 	ldr r0, ov05_data_0212de7c @ =0x02147304
 	ldr r0, [r0, #4]
 	ldr r0, [r0, #0x10]
-	bl ov05_func_0212c808
+	bl DWCi_WStrLen
 	adds r2, r0, #0
 	ldr r0, ov05_data_0212de7c @ =0x02147304
 	lsls r2, r2, #1

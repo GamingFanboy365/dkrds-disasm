@@ -3296,7 +3296,7 @@ Character_DeclareAssets: @ 0x02041e34
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	add pc, r0
-	.short 0x0d34 @ case 0 -> func_02042bf2
+	.short 0x0d34 @ case 0 -> .L02042bf2
 	.short 0x01c4 @ case 1 -> .L02042082
 	.short 0x053a @ case 2 -> .L020423f8
 	.short 0x0018 @ case 3 -> .L02041ed6
@@ -3369,7 +3369,7 @@ Character_DeclareAssets: @ 0x02041e34
 	tst r0, r5
 	bne .L02041f5e
 .L02041f5a:
-	bl func_02042bf2
+	bl .L02042bf2
 .L02041f5e:
 	ldr r1, data_020421f4 @ =0x00000ee2
 	adds r0, r4, #0
@@ -3559,7 +3559,7 @@ Character_DeclareAssets: @ 0x02041e34
 	tst r0, r5
 	bne .L02042114
 .L02042110:
-	bl func_02042bf2
+	bl .L02042bf2
 .L02042114:
 	ldr r1, data_02042278 @ =0x00000eec
 	adds r0, r4, #0
@@ -3869,7 +3869,7 @@ data_020422ac: @ 0x020422ac
 	tst r0, r5
 	bne .L020423b0
 .L020423ac:
-	bl func_02042bf2
+	bl .L02042bf2
 .L020423b0:
 	ldr r1, data_0204266c @ =0x00000edb
 	adds r0, r4, #0
@@ -4058,7 +4058,7 @@ data_020422ac: @ 0x020422ac
 	tst r0, r5
 	bne .L02042562
 .L02042560:
-	b func_02042bf2
+	b .L02042bf2
 .L02042562:
 	ldr r1, data_020426f4 @ =0x00000f7c
 	adds r0, r4, #0
@@ -4291,7 +4291,7 @@ data_02042734: @ 0x02042734
 	movs r0, #2
 	tst r0, r5
 	bne .L02042748
-	b func_02042bf2
+	b .L02042bf2
 .L02042748:
 	ldr r1, data_02042aa8 @ =0x00000ed4
 	adds r0, r4, #0
@@ -4479,7 +4479,7 @@ data_02042734: @ 0x02042734
 	tst r0, r5
 	bne .L020428f8
 .L020428f6:
-	b func_02042bf2
+	b .L02042bf2
 .L020428f8:
 	ldr r1, data_02042b34 @ =0x00000ecd
 	adds r0, r4, #0
@@ -4661,7 +4661,7 @@ data_02042734: @ 0x02042734
 	tst r0, r5
 	bne .L02042a98
 .L02042a96:
-	b func_02042bf2
+	b .L02042bf2
 .L02042a98:
 	ldr r1, data_02042bb0 @ =0x00000f37
 	adds r0, r4, #0
@@ -4830,9 +4830,7 @@ data_02042bb4: @ 0x02042bb4
 	adds r0, r4, #0
 	movs r2, #0
 	bl AssetDeps_Add
-
-	thumb_func_start func_02042bf2
-func_02042bf2: @ 0x02042bf2
+.L02042bf2:
 	pop {r3, r4, r5, r6, r7, pc}
 data_02042bf4: @ 0x02042bf4
 	.word 0x00000f35

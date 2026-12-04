@@ -984,8 +984,8 @@ ov05_data_02136b74: @ 0x02136b74
 ov05_data_02136b78: @ 0x02136b78
 	.word ov05_data_02143108
 
-	thumb_func_start ov05_func_02136b7c
-ov05_func_02136b7c: @ 0x02136b7c
+	thumb_func_start DWCi_Http_CPSCallback
+DWCi_Http_CPSCallback: @ 0x02136b7c
 	ldr r1, ov05_data_02136b8c @ =0x00008000
 	adds r2, r0, #0
 	ands r2, r1
@@ -1617,7 +1617,7 @@ ov05_data_02137074: @ 0x02137074
 ov05_data_02137078: @ 0x02137078
 	.word 0x00000830
 ov05_data_0213707c: @ 0x0213707c
-	.word ov05_func_02136b7c
+	.word DWCi_Http_CPSCallback
 ov05_data_02137080: @ 0x02137080
 	.word 0x00000810
 ov05_data_02137084: @ 0x02137084
@@ -2110,8 +2110,8 @@ ov05_data_02137444: @ 0x02137444
 ov05_data_02137448: @ 0x02137448
 	.word 0x00001000
 
-	thumb_func_start DWCi_NetCheck_SetStatus
-DWCi_NetCheck_SetStatus: @ 0x0213744c
+	thumb_func_start DWCi_Netcheck_SetError
+DWCi_Netcheck_SetError: @ 0x0213744c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov05_data_02137470 @ =0x02147aa8
@@ -2135,8 +2135,8 @@ ov05_data_02137474: @ 0x02137474
 ov05_data_02137478: @ 0x02137478
 	.word 0x00001000
 
-	thumb_func_start ov05_func_0213747c
-ov05_func_0213747c: @ 0x0213747c
+	thumb_func_start DWCi_Netcheck_Thread
+DWCi_Netcheck_Thread: @ 0x0213747c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1fc
 	sub sp, #0xe0
@@ -2180,9 +2180,7 @@ ov05_func_0213747c: @ 0x0213747c
 	movs r0, #1
 	mvns r0, r0
 	str r0, [sp, #0x28]
-
-	thumb_func_start DWCi_NetCheck_Process
-DWCi_NetCheck_Process: @ 0x021374d2
+.Lov05_021374d2:
 	ldr r0, ov05_data_021377ec @ =0x02143248
 	ldr r1, [r0]
 	ldr r0, ov05_data_021377f0 @ =0x02147ab8
@@ -2209,8 +2207,8 @@ DWCi_NetCheck_Process: @ 0x021374d2
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #1
-	bl DWCi_NetCheck_SetStatus
-	bl DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	bl .Lov05_02137e4a
 .Lov05_02137512:
 	ldr r0, [r4]
 	bl DWC_Http_FinishHeader
@@ -2220,8 +2218,8 @@ DWCi_NetCheck_Process: @ 0x021374d2
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #1
-	bl DWCi_NetCheck_SetStatus
-	bl DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	bl .Lov05_02137e4a
 .Lov05_0213752e:
 	ldr r0, ov05_data_02137800 @ =0x020d8608
 	ldr r0, [r0, #4]
@@ -2259,8 +2257,8 @@ DWCi_NetCheck_Process: @ 0x021374d2
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #3
-	bl DWCi_NetCheck_SetStatus
-	bl DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	bl .Lov05_02137e4a
 .Lov05_02137580:
 	ldr r1, [sp, #0x2c]
 	bl DWC_Http_ParseResult
@@ -2270,8 +2268,8 @@ DWCi_NetCheck_Process: @ 0x021374d2
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #2
-	bl DWCi_NetCheck_SetStatus
-	bl DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	bl .Lov05_02137e4a
 .Lov05_0213759c:
 	ldr r0, [r4]
 	ldr r1, ov05_data_02137810 @ =0x021432f4
@@ -2283,8 +2281,8 @@ DWCi_NetCheck_Process: @ 0x021374d2
 	cmp r0, #0x22
 	bne .Lov05_021375bc
 	movs r0, #2
-	bl DWCi_NetCheck_SetStatus
-	bl DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	bl .Lov05_02137e4a
 .Lov05_021375bc:
 	cmp r7, #0xc8
 	bne .Lov05_021375c2
@@ -2343,8 +2341,8 @@ DWCi_NetCheck_Process: @ 0x021374d2
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #1
-	bl DWCi_NetCheck_SetStatus
-	bl DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	bl .Lov05_02137e4a
 .Lov05_02137636:
 	add r0, sp, #0x248
 	bl DWC_Auth_GetCalInfoFromNVRAM
@@ -2362,8 +2360,8 @@ DWCi_NetCheck_Process: @ 0x021374d2
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #8
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137660:
 	ldr r0, ov05_data_021377e8 @ =0x02147ab4
 	ldr r0, [r0]
@@ -2392,8 +2390,8 @@ DWCi_NetCheck_Process: @ 0x021374d2
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #8
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_021376a2:
 	ldr r0, ov05_data_0213783c @ =0x02143340
 	ldr r1, ov05_data_021377dc @ =0x02147aa8
@@ -2417,8 +2415,8 @@ DWCi_NetCheck_Process: @ 0x021374d2
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #1
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_021376d8:
 	ldr r0, ov05_data_02137800 @ =0x020d8608
 	ldr r0, [r0, #4]
@@ -2459,13 +2457,13 @@ DWCi_NetCheck_Process: @ 0x021374d2
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #3
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_0213772e:
 	bl DWC_Http_Destroy
 	movs r0, #7
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_0213773a:
 	ldr r0, [r4]
 	ldr r1, ov05_data_02137840 @ =0x00001a04
@@ -2475,8 +2473,8 @@ DWCi_NetCheck_Process: @ 0x021374d2
 	bne .Lov05_02137752
 	bl DWC_Http_Destroy
 	movs r0, #2
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137752:
 	movs r0, r1
 	bl strlen
@@ -2497,8 +2495,8 @@ DWCi_NetCheck_Process: @ 0x021374d2
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #4
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137782:
 	ldr r0, [sp, #4]
 	bl strlen
@@ -2512,8 +2510,8 @@ DWCi_NetCheck_Process: @ 0x021374d2
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #0xa
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_021377a4:
 	ldr r0, [r4]
 	bl DWC_Http_Destroy
@@ -2613,8 +2611,8 @@ ov05_data_02137850: @ 0x02137850
 	cmp r0, #0
 	beq .Lov05_02137870
 	movs r0, #5
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137870:
 	bl DWC_Auth_Join
 	bl DWC_Auth_GetError
@@ -2652,8 +2650,8 @@ ov05_data_02137850: @ 0x02137850
 	str r2, [r1, r0]
 	bl DWC_Auth_Destroy
 	movs r0, #0xb
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_021378c6:
 	ldr r2, [sp, #0x84]
 	ldr r0, ov05_data_02137b78 @ =0x02147aa8
@@ -2663,8 +2661,8 @@ ov05_data_02137850: @ 0x02137850
 .Lov05_021378d0:
 	bl DWC_Auth_Destroy
 	movs r0, #6
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_021378dc:
 	bl DWC_Auth_Destroy
 .Lov05_021378e0:
@@ -2676,8 +2674,8 @@ ov05_data_02137850: @ 0x02137850
 	ldr r0, ov05_data_02137b7c @ =0x00001004
 	str r2, [r1, r0]
 	movs r0, #0xb
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_021378f6:
 	ldr r2, [r6]
 	ldr r1, [sp, #0x38]
@@ -2713,8 +2711,8 @@ ov05_data_02137850: @ 0x02137850
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #1
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137944:
 	add r0, sp, #0x248
 	bl DWC_Auth_GetCalInfoFromNVRAM
@@ -2731,8 +2729,8 @@ ov05_data_02137850: @ 0x02137850
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #8
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_0213796c:
 	ldr r0, [r4]
 	ldr r1, ov05_data_02137ba0 @ =0x02143320
@@ -2758,8 +2756,8 @@ ov05_data_02137850: @ 0x02137850
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #8
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_021379a8:
 	ldr r0, ov05_data_02137bb0 @ =0x0214328c
 	ldr r2, [r6]
@@ -2780,8 +2778,8 @@ ov05_data_02137850: @ 0x02137850
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #1
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_021379d8:
 	ldr r0, ov05_data_02137bb4 @ =0x020d8608
 	ldr r0, [r0, #4]
@@ -2821,12 +2819,12 @@ ov05_data_02137850: @ 0x02137850
 	ldr r0, ov05_data_02137b7c @ =0x00001004
 	str r2, [r1, r0]
 	movs r0, #0xb
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137a2e:
 	movs r0, #3
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137a36:
 	movs r0, #0
 	mvns r2, r0
@@ -2839,8 +2837,8 @@ ov05_data_02137850: @ 0x02137850
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #3
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137a52:
 	ldr r1, [sp, #0x48]
 	bl DWC_Http_ParseResult
@@ -2850,8 +2848,8 @@ ov05_data_02137850: @ 0x02137850
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #2
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137a6c:
 	ldr r0, [r4]
 	ldr r1, ov05_data_02137bc4 @ =0x021432f4
@@ -2866,8 +2864,8 @@ ov05_data_02137850: @ 0x02137850
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #2
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137a92:
 	cmp r7, #0xc8
 	beq .Lov05_02137ac6
@@ -2887,12 +2885,12 @@ ov05_data_02137850: @ 0x02137850
 	ldr r0, ov05_data_02137b7c @ =0x00001004
 	str r2, [r1, r0]
 	movs r0, #0xb
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137abe:
 	movs r0, #2
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137ac6:
 	ldr r0, [r4]
 	ldr r1, ov05_data_02137bd0 @ =0x02143370
@@ -2905,8 +2903,8 @@ ov05_data_02137850: @ 0x02137850
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #9
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137ae6:
 	add r0, sp, #0x6c
 	bl atoi
@@ -2918,8 +2916,8 @@ ov05_data_02137850: @ 0x02137850
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #9
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137b04:
 	ldr r1, ov05_data_02137b80 @ =0x02147aac
 	ldr r1, [r1]
@@ -2933,8 +2931,8 @@ ov05_data_02137850: @ 0x02137850
 	ldr r0, ov05_data_02137b7c @ =0x00001004
 	str r2, [r1, r0]
 	movs r0, #0xb
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137b22:
 	cmp r0, #0x64
 	blt .Lov05_02137b36
@@ -2942,8 +2940,8 @@ ov05_data_02137850: @ 0x02137850
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #6
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137b36:
 	ldr r0, [r4]
 	ldr r1, ov05_data_02137bd4 @ =0x0214337c
@@ -2957,8 +2955,8 @@ ov05_data_02137850: @ 0x02137850
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #9
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137b58:
 	ldr r0, [r4]
 	ldr r1, ov05_data_02137bd8 @ =0x02143380
@@ -3029,8 +3027,8 @@ ov05_data_02137bd8: @ 0x02137bd8
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #9
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137bea:
 	ldr r0, [r4]
 	ldr r1, ov05_data_02137e80 @ =0x02143388
@@ -3048,8 +3046,8 @@ ov05_data_02137bd8: @ 0x02137bd8
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #4
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137c14:
 	ldr r0, ov05_data_02137e8c @ =0x021432b4
 	ldr r1, [sp, #0x14]
@@ -3062,8 +3060,8 @@ ov05_data_02137bd8: @ 0x02137bd8
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #4
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137c32:
 	ldr r0, [sp, #0x1c]
 	cmp r0, #0
@@ -3079,8 +3077,8 @@ ov05_data_02137bd8: @ 0x02137bd8
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #4
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137c56:
 	ldr r0, [r4]
 	ldr r1, ov05_data_02137e94 @ =0x0214337c
@@ -3093,8 +3091,8 @@ ov05_data_02137bd8: @ 0x02137bd8
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #9
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137c76:
 	ldr r2, [sp, #0x58]
 	ldr r1, [sp, #0xc]
@@ -3111,8 +3109,8 @@ ov05_data_02137bd8: @ 0x02137bd8
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #9
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137c9e:
 	ldr r2, [sp, #0x5c]
 	ldr r1, [sp, #0x10]
@@ -3133,8 +3131,8 @@ ov05_data_02137bd8: @ 0x02137bd8
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #9
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137cce:
 	ldr r2, [sp, #0x60]
 	ldr r1, [sp, #0x18]
@@ -3150,8 +3148,8 @@ ov05_data_02137bd8: @ 0x02137bd8
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #9
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137cf4:
 	ldr r0, ov05_data_02137ea0 @ =0x000003e8
 	muls r7, r0, r7
@@ -3187,8 +3185,8 @@ ov05_data_02137bd8: @ 0x02137bd8
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #1
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137d42:
 	ldr r0, [r4]
 	ldr r1, [sp, #0x10]
@@ -3199,8 +3197,8 @@ ov05_data_02137bd8: @ 0x02137bd8
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #8
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137d5e:
 	ldr r0, [r4]
 	bl DWC_Http_FinishHeader
@@ -3210,8 +3208,8 @@ ov05_data_02137bd8: @ 0x02137bd8
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #1
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137d78:
 	ldr r0, ov05_data_02137eb8 @ =0x020d8608
 	ldr r0, [r0, #4]
@@ -3249,8 +3247,8 @@ ov05_data_02137bd8: @ 0x02137bd8
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #3
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137dc8:
 	movs r1, #1
 	bl DWC_Http_ParseResult
@@ -3260,8 +3258,8 @@ ov05_data_02137bd8: @ 0x02137bd8
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #2
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137de2:
 	ldr r0, [r4]
 	ldr r1, ov05_data_02137ecc @ =0x00001a04
@@ -3271,8 +3269,8 @@ ov05_data_02137bd8: @ 0x02137bd8
 	bne .Lov05_02137dfa
 	bl DWC_Http_Destroy
 	movs r0, #2
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137dfa:
 	movs r0, r1
 	bl strlen
@@ -3293,8 +3291,8 @@ ov05_data_02137bd8: @ 0x02137bd8
 	ldr r0, [r0]
 	bl DWC_Http_Destroy
 	movs r0, #4
-	bl DWCi_NetCheck_SetStatus
-	b DWCi_NetCheck_FreeRequest
+	bl DWCi_Netcheck_SetError
+	b .Lov05_02137e4a
 .Lov05_02137e2a:
 	ldr r0, [sp, #8]
 	bl strlen
@@ -3306,10 +3304,8 @@ ov05_data_02137bd8: @ 0x02137bd8
 	bl DWC_Http_Destroy
 	adds r0, r7, #0
 	bl OS_Sleep
-	bl DWCi_NetCheck_Process
-
-	thumb_func_start DWCi_NetCheck_FreeRequest
-DWCi_NetCheck_FreeRequest: @ 0x02137e4a
+	bl .Lov05_021374d2
+.Lov05_02137e4a:
 	ldr r0, [sp, #0xc]
 	cmp r0, #0
 	beq .Lov05_02137e5a
@@ -3435,7 +3431,7 @@ ov05_data_02137f30: @ 0x02137f30
 ov05_data_02137f34: @ 0x02137f34
 	.word 0x00001000
 ov05_data_02137f38: @ 0x02137f38
-	.word ov05_func_0213747c
+	.word DWCi_Netcheck_Thread
 
 	thumb_func_start DWC_Netcheck_GetReturnCode
 DWC_Netcheck_GetReturnCode: @ 0x02137f3c
@@ -4305,8 +4301,8 @@ DWCi_ConvConnectAPType: @ 0x02138584
 .Lov05_0213858e:
 	bx lr
 
-	thumb_func_start ov05_func_02138590
-ov05_func_02138590: @ 0x02138590
+	thumb_func_start DWCi_AC_SetApType
+DWCi_AC_SetApType: @ 0x02138590
 	push {lr}
 	sub sp, #4
 	bl DWCi_ConvConnectAPType
@@ -4588,8 +4584,8 @@ DWCi_AC_Alloc: @ 0x02138760
 	add sp, #4
 	pop {r4, r5, pc}
 
-	thumb_func_start ov05_func_02138790
-ov05_func_02138790: @ 0x02138790
+	thumb_func_start DWCi_AC_InsertApInfo
+DWCi_AC_InsertApInfo: @ 0x02138790
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -8155,7 +8151,7 @@ ConnectTestEnd: @ 0x0213a1bc
 	sub sp, #4
 	ldr r1, ov05_data_0213a1d0 @ =0x00000d0d
 	ldrb r0, [r0, r1]
-	bl ov05_func_02138590
+	bl DWCi_AC_SetApType
 	movs r0, #0x10
 	add sp, #4
 	pop {pc}

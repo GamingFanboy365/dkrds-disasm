@@ -198,6 +198,7 @@ class Disasm:
         self.raw = set(raw)
         self.switch_tables = {}  # addr -> (count, kind)
         self.thumb_tables = {}   # table addr -> (count, base address for offsets)
+        self.not_funcs = set()   # bl/b targets that are labels inside a function (code_<module>.txt 'label')
         self.data_ranges = []    # [(start, end)] never decoded as code (config/<ver>/data_<module>.txt)
 
     def forced(self, a):
@@ -535,7 +536,7 @@ class Disasm:
         return f".L{self.m.prefix}{a:08x}"
 
 
-def analyse(mod, extra_seeds=(), raw=(), names=None, data_ranges=(), late_seeds=()):
+def analyse(mod, extra_seeds=(), raw=(), names=None, data_ranges=(), late_seeds=(), not_funcs=()):
     d = Disasm(mod, raw)
     d.names = names or {}
     d.data_ranges = list(data_ranges)
@@ -569,6 +570,10 @@ def analyse(mod, extra_seeds=(), raw=(), names=None, data_ranges=(), late_seeds=
             break
         d.run(more)
         d.sweep()
+    d.not_funcs = set(not_funcs)
+    for a in not_funcs:
+        if a in d.funcs:
+            d.labels[a] = d.funcs.pop(a)
     return d
 
 
@@ -599,6 +604,8 @@ class Emitter:
         """Name for absolute value v as seen from module d (or None)."""
         m = d.m
         t = v & ~1
+        if t in d.not_funcs:
+            return None
         if d.in_mod(t):
             if v & 1:
                 if t in d.code and d.code[t].thumb:
@@ -658,6 +665,8 @@ class Emitter:
                     continue
                 datawords[a] = v
                 t = v & ~1
+                if t in d.not_funcs:
+                    continue
                 if d.in_mod(t):
                     if v & 1:
                         if t in d.code and d.code[t].thumb and (t not in lab or lab[t][1] != "thumb"):
@@ -1057,8 +1066,22 @@ def load_seeds(ver, name):
     if os.path.exists(p):
         for ln in open(p):
             ln = ln.split("#", 1)[0].split()
-            if len(ln) >= 2:
+            if len(ln) >= 2 and ln[1] in ("arm", "thumb"):
                 out.append((int(ln[0], 16), ln[1] == "thumb"))
+    return out
+
+
+def load_not_funcs(ver, name):
+    """config/<ver>/code_<module>.txt: '<hex address> label' marks a `bl`
+    target that is a branch inside a function (Thumb long branch), not a
+    function start."""
+    p = f"config/{ver}/code_{name}.txt"
+    out = set()
+    if os.path.exists(p):
+        for ln in open(p):
+            ln = ln.split("#", 1)[0].split()
+            if len(ln) >= 2 and ln[1] == "label":
+                out.add(int(ln[0], 16))
     return out
 
 
@@ -1079,7 +1102,8 @@ def main():
     for m in mods:
         if m.name in ("arm9", "arm7"):
             d = analyse(m, load_seeds(ver, m.name), raw=load_raw(ver, m.name), names=load_names(ver, m.name),
-                        data_ranges=load_data_ranges(ver, m.name))
+                        data_ranges=load_data_ranges(ver, m.name),
+                        not_funcs=load_not_funcs(ver, m.name))
             dis[m.name] = d
             for t, th, kind, src in d.ext_refs:
                 ext_seeds.setdefault(t, th)
@@ -1094,7 +1118,7 @@ def main():
                 extra.append((t, th))
         dis[m.name] = analyse(m, load_seeds(ver, m.name), raw=load_raw(ver, m.name),
                               names=load_names(ver, m.name), data_ranges=load_data_ranges(ver, m.name),
-                              late_seeds=extra)
+                              late_seeds=extra, not_funcs=load_not_funcs(ver, m.name))
     # second pass: functions in the ARM9 static module that only overlays call
     if "arm9" in dis:
         md = dis["arm9"]

@@ -47,7 +47,7 @@
 0x02107be0 gpiPeerFinishTransferMessage
 0x02107dec gpiProfileListAdd
 0x02107fe4 gpiStartProfileSearch
-0x0210834c gpiProcessSearch
+0x0210832c gpiProcessSearch
 0x02109658 gpiProcessSearches
 0x02109880 strzcpy
 0x02109968 gpiValueForKey
@@ -98,7 +98,7 @@
 0x02104f94 gpiSendNewuser          # \newuser\\email\..\nick\..\passwordenc\ ...
 0x0210519c gpiProcessConnect       # login reply: \lc\1, \challenge\, \nur\, \userid\, \profileid\ ...
 0x02105738 gpiDisconnect           # sends \logout\\sesskey\
-0x02106174 gpiSendLocalInfo        # sends \updatepro\ / \updateui\
+0x02106174 gpiAddLocalInfo        # sends \updatepro\ / \updateui\
 0x0210626c gpiSetInfoi             # integer profile fields: zipcode, sex, icquin, cpubrandid, cpuspeed, memory ...
 0x02106574 gpiSetInfos             # string profile fields: nick, uniquenick, email, password, firstname, lastname ...
 0x02106a78 gpiSendGetInfo          # sends \getprofile\\sesskey\..\profileid\..\id\
@@ -124,7 +124,6 @@
 0x02135920 DWCi_Auth_FillResult # httpresult, returncd, token, locator, challenge, datetime
 0x021361a0 DWC_Auth_SetCalInfoToHttp  # sdkver, userid, passwd, bssid, apinfo, gamecd ..., "Nitro WiFi SDK/%d.%d" User-Agent
 0x021369a0 DWCi_Http_SetHostinfo  # "http://" / "https://"
-0x021374d2 DWCi_NetCheck_Process   # HotSpotResponse / Wayport handling for the connection test
 0x02137fd4 DWC_Netcheck_Destroy      # FREE DWChttp / DWCnetcheck bodies
 0x02138070 DWC_Netcheck_Create     # ALLOC DWCnetcheck / DWChttp
 0x0212a22c DWCi_ARClInit      # "rom:/dwc/utility.bin"
@@ -148,7 +147,7 @@
 0x021021a8 CheckRcode         # (result, failvalue): on error stores it for GOAGetLastError
 0x02101eb4 goastrdup               # strlen + gsimalloc + strcpy
 0x02107e80 gpiGetProfile           # TableLookup in the profile table (+0x428)
-0x0210620c gpiSendUserInfo       # \key\value pair into the output buffer (+0x440)
+0x0210620c gpiSendLocalInfo       # \key\value pair into the output buffer (+0x440)
 0x021021b8 socket               # SOC_Socket + error bookkeeping
 0x021021c8 closesocket          # SOC_Close
 0x021021d8 shutdown             # SOC_Shutdown
@@ -178,10 +177,9 @@
 0x021368c0 DWCi_Http_AddResult   # "ALLOC result->entry[i].label/value"
 0x021366e4 DWC_Http_ParseResult # status line ("200"), headers, then the key=value body
 0x0213666c DWC_Http_GetBase64DecodedResult      # value for a label in a parsed result
-0x02137e4a DWCi_NetCheck_FreeRequest  # "FREE url" / data / wait
 0x02135fa8 DWC_Auth_Destroy          # "FREE DWCauth"
 0x021360c0 DWC_Auth_Create         # "ALLOC DWCauth"
-0x0213744c DWCi_NetCheck_SetStatus # stores the status under the net-check mutex
+0x0213744c DWCi_Netcheck_SetError # stores the status under the net-check mutex
 # Nintendo Wi-Fi Connection settings utility (screens named after the layout file each one loads, char/<name>.nsc.l)
 0x0211c1f8 DWCi_SceneInit   # msg/usa.bmg, main cell/char/palette files
 0x0211c660 WFCUtil_ShowMainMenu    # jb2Menu
@@ -192,7 +190,7 @@
 0x021201ac WFCUtil_ShowEdit        # xb4Edit (keyboard)
 0x02120a58 WFCUtil_ShowEditAddress # xb4EditAddr
 0x02121030 WFCUtil_ShowError       # jb4Error
-0x02122734 WFCUtil_ShowConnectionList  # jb3List
+0x02122734 scenesetlist_initGraphics  # jb3List
 0x021242f8 WFCUtil_ShowAccessPointMenu # jb2Ap
 0x02124830 WFCUtil_ShowConnectionMethod # jb3Way
 0x021257e4 WFCUtil_ShowUsbConnector    # jb4Usb
@@ -339,7 +337,7 @@
 0x0210d470 NameToIp
 0x0210d50c NNBeginNegotiation
 0x0210d590 NNCancel
-0x0210d5b4 NNThink
+0x0210d5b4 NegotiateThink
 # qr2.c
 0x0210db6c qr2_think
 0x0210db94 qr2_check_queries       # select + recvfrom -> qr2_parse_queryA
@@ -1072,7 +1070,7 @@
 0x021352d4 DWCs_EncodeHeader  # dwc_transport.c
 0x021352f0 DWCs_DecodeHeader  # dwc_transport.c
 0x02135320 DWCs_GetRequiredHeaderSize  # dwc_transport.c
-0x0213538c DWCi_InitTransport  # dwc_transport.c
+0x0213538c DWCi_RecvCallback  # dwc_transport.c
 0x021353b4 DWCi_PingCallback  # dwc_transport.c
 0x021353e0 DWCi_TransportProcess  # dwc_transport.c
 0x021354f0 DWCi_ClearTransConnection  # dwc_transport.c
@@ -2048,3 +2046,73 @@
 0x021182ac atermset_APC_GetAPList
 0x021182f8 atermset_APCi_MoveIdleState
 0x0211837c atermset_APCi_Notify
+0x0210a038 IsStatsConnected
+0x0210a050 PersistThink
+0x0210a120 xcode_buf
+0x0210a6c8 ServerOpInt
+0x0210a708 ServerOpFloat
+0x0210a74c ServerOpString
+0x0210a784 TeamOpInt
+0x0210a7bc TeamOpFloat
+0x0210a7fc TeamOpString
+0x0210a834 PlayerOpInt
+0x0210a86c PlayerOpFloat
+0x0210a8ac PlayerOpString
+0x0210f1cc RefStringHash
+0x0210f1d8 RefStringCompare
+0x0210f398 SBServerHasPrivateAddress
+0x0210f3ac SBServerGetPrivateInetAddress
+0x0210f3b0 SBServerGetPrivateQueryPort
+0x0210f690 SBServerSetPrivateAddr
+0x0210f698 SBServerSetICMPIP
+0x0210f69c SBServerSetState
+0x0210f6a0 SBServerGetState
+0x0210f6b8 ListCallback
+0x0210f7f8 EngineCallback
+0x0210fa90 ServerBrowserGetServer
+0x0210fa9c ServerBrowserCount
+0x0210faa8 ServerBrowserSortA
+0x0210fab4 ServerBrowserGetMyPublicIPAddr
+0x02110a44 SBSetLastListErrorPtr
+0x0210623c gpiSendUserInfo
+0x02109740 gpiSendTransferReply
+0x021097a0 gpiHandleTransferMessage
+0x0210b6cc gt2GetLocalPort
+0x0210c944 gti2ConnectionHash
+0x0210c958 gti2ConnectionCompare
+0x0210d6d8 NNThink
+0x021117b0 aoss_Alloc
+0x021117d4 Rotate
+0x02111810 AddKey
+0x0211183c MakeKey
+0x02114084 Get_WLLA_SSID_PARAM
+0x0211bb84 checkParam
+0x0211bbd8 DWC_StartUtility
+0x0212288c DWCi_SceneSetList
+0x021249a8 acFree
+0x021249b4 acAlloc
+0x02124cac scenesettestcom_wait
+0x02129524 Parent_get_child_data_kind
+0x02129538 Parent_data_receive_progress
+0x021295e8 Parent_StepDataShare
+0x0212c5d8 DWCi_CheckDisconnected
+0x0212c808 DWCi_WStrLen
+0x0212e2c8 DWC_DeleteBuddyFriendData
+0x0212e328 DWC_SetBuddyFriendCallback
+0x0212e590 DWCi_GetFriendListLen
+0x0212eb4c DWCi_GPProfileSearchCallback
+0x0212ed80 DWCi_GPGetInfoCallback_RecvAuthMessage
+0x0212ee88 DWCi_GetPersCallbackLevel
+0x0212ee94 DWC_RegisterMatchingStatus
+0x02132278 DWCi_CheckResvCommand
+0x02132494 DWCi_ProcessResvOK
+0x021325e0 DWCi_MakeBackupServerData
+0x02135364 DWCi_InitTransport
+0x02136b7c DWCi_Http_CPSCallback
+0x0213747c DWCi_Netcheck_Thread
+0x02138590 DWCi_AC_SetApType
+0x02138790 DWCi_AC_InsertApInfo
+0x0213a748 DWCi_BACKUPlGetWifi
+0x0213ad74 DWCi_BACKUPlSetWiFi
+0x0213b010 initPage
+0x0213b034 dwc_bm_init_init

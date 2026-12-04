@@ -4507,7 +4507,7 @@ ov05_data_0212325c: @ 0x0212325c
 ov05_data_02123260: @ 0x02123260
 	.word GX_LoadOBJPltt
 ov05_data_02123264: @ 0x02123264
-	.word ov05_func_02125c0c
+	.word DWCi_SceneSetList
 ov05_data_02123268: @ 0x02123268
 	.word DWCi_SceneSetApList
 ov05_data_0212326c: @ 0x0212326c
@@ -5487,7 +5487,7 @@ ov05_data_021239ec: @ 0x021239ec
 ov05_data_021239f0: @ 0x021239f0
 	.word GX_LoadOBJPltt
 ov05_data_021239f4: @ 0x021239f4
-	.word ov05_func_02125c0c
+	.word DWCi_SceneSetList
 
 	thumb_func_start sceneseteditadd_endScene2
 sceneseteditadd_endScene2: @ 0x021239f8
@@ -6244,7 +6244,7 @@ sceneseterror_endScene2: @ 0x02123f70
 ov05_data_02123fec: @ 0x02123fec
 	.word DWCi_SceneSetSelectAp
 ov05_data_02123ff0: @ 0x02123ff0
-	.word ov05_func_02125c0c
+	.word DWCi_SceneSetList
 
 	thumb_func_start sceneseterror_endScene1
 sceneseterror_endScene1: @ 0x02123ff4

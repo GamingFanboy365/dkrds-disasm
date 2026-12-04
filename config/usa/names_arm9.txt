@@ -782,7 +782,6 @@
 0x02052668 Obj0F4_Dtor
 0x02052698 Obj0F4_DeletingDtor
 0x020527d0 Obj0F4_Update  # vtable 0x0209A250
-0x0205b5d8 Obj085_Ctor  # factory types 0x085, 0x10A, 0x116, 0x13B, 0x144
 0x0205b5dc Obj110_Ctor  # factory type 0x110
 0x0205b638 Obj10F_Ctor  # factory type 0x10F
 0x0205b694 Obj10E_Ctor  # factory type 0x10E

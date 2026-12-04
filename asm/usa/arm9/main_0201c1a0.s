@@ -577,7 +577,7 @@ data_0201c608: @ 0x0201c608
 data_0201c60c: @ 0x0201c60c
 	.word 0x020d00bc
 data_0201c610: @ 0x0201c610
-	.word 0x02095f48
+	.word data_02095f48
 data_0201c614: @ 0x0201c614
 	.word 0x020d042c
 data_0201c618: @ 0x0201c618
@@ -7414,11 +7414,11 @@ data_0201fa54: @ 0x0201fa54
 data_0201fa58: @ 0x0201fa58
 	.word data_02096014
 data_0201fa5c: @ 0x0201fa5c
-	.word 0x0209602c
+	.word data_0209602c
 data_0201fa60: @ 0x0201fa60
-	.word 0x02096040
+	.word data_02096040
 data_0201fa64: @ 0x0201fa64
-	.word 0x02096054
+	.word data_02096054
 
 	thumb_func_start Heap_AllocEx
 Heap_AllocEx: @ 0x0201fa68

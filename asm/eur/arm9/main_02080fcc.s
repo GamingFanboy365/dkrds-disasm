@@ -10,9 +10,6 @@ func_02080fcc: @ 0x02080fcc
 	bl MBi_IsTaskAvailable
 	cmp r0, #0
 	beq .L02080fee
-
-	thumb_func_start func_02080fde
-func_02080fde: @ 0x02080fde
 	ldr r0, data_02080ff8 @ =0x020e3f20
 	movs r1, #0
 	ldr r0, [r0]
@@ -6598,11 +6595,9 @@ func_02083db4: @ 0x02083db4
 	str r0, [sp, #0x50]
 	str r0, [sp, #0x4c]
 	cmp r4, #0
-	bne func_02083dde
-	bl func_020845e2
-
-	thumb_func_start func_02083dde
-func_02083dde: @ 0x02083dde
+	bne .L02083dde
+	bl .L020845e2
+.L02083dde:
 	movs r0, #1
 	cmp r4, #0
 	blt .L02083dea
@@ -6784,9 +6779,9 @@ func_02083dde: @ 0x02083dde
 	asrs r1, r1, #0x10
 	add pc, r1
 	.short 0x02a4 @ case 0 -> .L020841c6
-	.short 0x06c0 @ case 1 -> func_020845e2
-	.short 0x06c0 @ case 2 -> func_020845e2
-	.short 0x06c0 @ case 3 -> func_020845e2
+	.short 0x06c0 @ case 1 -> .L020845e2
+	.short 0x06c0 @ case 2 -> .L020845e2
+	.short 0x06c0 @ case 3 -> .L020845e2
 	.short 0x02a4 @ case 4 -> .L020841c6
 	.short 0x02a4 @ case 5 -> .L020841c6
 	.short 0x02a4 @ case 6 -> .L020841c6
@@ -6795,13 +6790,13 @@ func_02083dde: @ 0x02083dde
 	bne .L02083f34
 	b .L02084360
 .L02083f34:
-	b func_020845e2
+	b .L020845e2
 .L02083f36:
 	cmp r0, #0x58
 	bne .L02083f3c
 	b .L020840bc
 .L02083f3c:
-	b func_020845e2
+	b .L020845e2
 .L02083f3e:
 	cmp r0, #0x78
 	bgt .L02083f88
@@ -6819,32 +6814,32 @@ func_02083dde: @ 0x02083dde
 	.short 0x0270 @ case 2 -> .L020841c6
 	.short 0x0270 @ case 3 -> .L020841c6
 	.short 0x0270 @ case 4 -> .L020841c6
-	.short 0x068c @ case 5 -> func_020845e2
+	.short 0x068c @ case 5 -> .L020845e2
 	.short 0x003a @ case 6 -> .L02083f90
-	.short 0x068c @ case 7 -> func_020845e2
-	.short 0x068c @ case 8 -> func_020845e2
-	.short 0x068c @ case 9 -> func_020845e2
-	.short 0x068c @ case 10 -> func_020845e2
+	.short 0x068c @ case 7 -> .L020845e2
+	.short 0x068c @ case 8 -> .L020845e2
+	.short 0x068c @ case 9 -> .L020845e2
+	.short 0x068c @ case 10 -> .L020845e2
 	.short 0x0642 @ case 11 -> .L02084598
 	.short 0x015e @ case 12 -> .L020840b4
-	.short 0x068c @ case 13 -> func_020845e2
-	.short 0x068c @ case 14 -> func_020845e2
-	.short 0x068c @ case 15 -> func_020845e2
+	.short 0x068c @ case 13 -> .L020845e2
+	.short 0x068c @ case 14 -> .L020845e2
+	.short 0x068c @ case 15 -> .L020845e2
 	.short 0x045c @ case 16 -> .L020843b2
-	.short 0x068c @ case 17 -> func_020845e2
+	.short 0x068c @ case 17 -> .L020845e2
 	.short 0x0162 @ case 18 -> .L020840b8
-	.short 0x068c @ case 19 -> func_020845e2
-	.short 0x068c @ case 20 -> func_020845e2
+	.short 0x068c @ case 19 -> .L020845e2
+	.short 0x068c @ case 20 -> .L020845e2
 	.short 0x0166 @ case 21 -> .L020840bc
 .L02083f80:
 	cmp r0, #0x61
 	bne .L02083f86
 	b .L020841c6
 .L02083f86:
-	b func_020845e2
+	b .L020845e2
 .L02083f88:
 	cmp r0, #0xff
-	b func_020845e2
+	b .L020845e2
 .L02083f8c:
 	movs r0, #0xa
 	b .L02083f92
@@ -6899,7 +6894,7 @@ func_02083dde: @ 0x02083dde
 	ldr r0, [sp, #0xa0]
 	cmp r0, #0
 	bne .L02083ff0
-	b func_020845e2
+	b .L020845e2
 .L02083ff0:
 	movs r0, #1
 	str r0, [sp, #0x38]
@@ -7196,7 +7191,7 @@ data_020840d0: @ 0x020840d0
 	cmp r0, #0
 	bne .L020841f8
 .L020841f6:
-	b func_020845e2
+	b .L020845e2
 .L020841f8:
 	movs r0, #1
 	str r0, [sp, #0x38]
@@ -7445,7 +7440,7 @@ data_020840d0: @ 0x020840d0
 	cmp r0, #0
 	bne .L020843a8
 .L020843a6:
-	b func_020845e2
+	b .L020845e2
 .L020843a8:
 	movs r0, #1
 	str r0, [sp, #0x38]
@@ -7626,7 +7621,7 @@ data_0208449c: @ 0x0208449c
 	blx r5
 	ldr r0, [sp, #0xa0]
 	cmp r0, #0
-	beq func_020845e2
+	beq .L020845e2
 	movs r0, #1
 	str r0, [sp, #0x38]
 	ldr r0, [sp, #0x3c]
@@ -7767,11 +7762,9 @@ data_0208449c: @ 0x0208449c
 	movs r1, #0
 	ldrsb r4, [r0, r1]
 	cmp r4, #0
-	beq func_020845e2
-	bl func_02083dde
-
-	thumb_func_start func_020845e2
-func_020845e2: @ 0x020845e2
+	beq .L020845e2
+	bl .L02083dde
+.L020845e2:
 	adds r0, r6, #0
 	movs r1, #0
 	movs r2, #2
@@ -8407,9 +8400,7 @@ func_02084998: @ 0x02084998
 	ldrb r0, [r2, #4]
 	strb r0, [r3, #4]
 	b .L0208520e
-
-	thumb_func_start func_02084a1a
-func_02084a1a: @ 0x02084a1a
+.L02084a1a:
 	movs r3, #1
 	lsls r3, r3, #8
 	cmp r7, r3
@@ -9203,7 +9194,7 @@ data_02084fd8: @ 0x02084fd8
 	lsls r0, r0, #0xa
 	tst r0, r7
 	bne .L02085228
-	bl func_02084a1a
+	bl .L02084a1a
 .L02085228:
 	movs r0, #2
 	lsls r0, r0, #0xe

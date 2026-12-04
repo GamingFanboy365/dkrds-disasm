@@ -4984,7 +4984,7 @@ data_0202e89c: @ 0x0202e89c
 data_0202e8a0: @ 0x0202e8a0
 	.word data_020973c4
 data_0202e8a4: @ 0x0202e8a4
-	.word 0x02095e78
+	.word data_02095e78
 data_0202e8a8: @ 0x0202e8a8
 	.word data_02096558
 

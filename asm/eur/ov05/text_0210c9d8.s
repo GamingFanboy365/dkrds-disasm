@@ -72,7 +72,7 @@ gpiProcessSearches: @ 0x0210c9d8
 .Lov05_0210ca58:
 	ldr r1, [r5]
 	adds r0, r7, #0
-	bl ov05_func_0210b6ac
+	bl gpiProcessSearch
 	cmp r0, #0
 	beq .Lov05_0210ca68
 	ldr r1, [r5]
@@ -126,8 +126,8 @@ ov05_data_0210cab8: @ 0x0210cab8
 ov05_data_0210cabc: @ 0x0210cabc
 	.word 0x00000563
 
-	thumb_func_start ov05_func_0210cac0
-ov05_func_0210cac0: @ 0x0210cac0
+	thumb_func_start gpiSendTransferReply
+gpiSendTransferReply: @ 0x0210cac0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	adds r4, r0, #0
@@ -175,8 +175,8 @@ ov05_data_0210cb18: @ 0x0210cb18
 ov05_data_0210cb1c: @ 0x0210cb1c
 	.word ov05_data_02143cec
 
-	thumb_func_start ov05_func_0210cb20
-ov05_func_0210cb20: @ 0x0210cb20
+	thumb_func_start gpiHandleTransferMessage
+gpiHandleTransferMessage: @ 0x0210cb20
 	push {r3, r4, r5, lr}
 	sub sp, #0x50
 	adds r4, r1, #0
@@ -203,7 +203,7 @@ ov05_func_0210cb20: @ 0x0210cb20
 	add r1, sp, #4
 	adds r2, r4, #0
 	movs r3, #2
-	bl ov05_func_0210cac0
+	bl gpiSendTransferReply
 .Lov05_0210cb5c:
 	add sp, #0x50
 	pop {r3, r4, r5, pc}
@@ -1300,8 +1300,8 @@ ov05_data_0210d3b0: @ 0x0210d3b0
 ov05_data_0210d3b4: @ 0x0210d3b4
 	.word 0x02147610
 
-	thumb_func_start ov05_func_0210d3b8
-ov05_func_0210d3b8: @ 0x0210d3b8
+	thumb_func_start IsStatsConnected
+IsStatsConnected: @ 0x0210d3b8
 	ldr r0, ov05_data_0210d3cc @ =0x02143efc
 	ldr r1, [r0]
 	movs r0, #0
@@ -1316,8 +1316,8 @@ ov05_func_0210d3b8: @ 0x0210d3b8
 ov05_data_0210d3cc: @ 0x0210d3cc
 	.word ov05_data_02143efc
 
-	thumb_func_start ov05_func_0210d3d0
-ov05_func_0210d3d0: @ 0x0210d3d0
+	thumb_func_start PersistThink
+PersistThink: @ 0x0210d3d0
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, ov05_data_0210d498 @ =0x02143efc
 	movs r1, #0
@@ -1427,8 +1427,8 @@ ov05_data_0210d498: @ 0x0210d498
 ov05_data_0210d49c: @ 0x0210d49c
 	.word 0x02147610
 
-	thumb_func_start ov05_func_0210d4a0
-ov05_func_0210d4a0: @ 0x0210d4a0
+	thumb_func_start xcode_buf
+xcode_buf: @ 0x0210d4a0
 	push {r4, r5, r6, r7}
 	ldr r7, ov05_data_0210d4cc @ =0x02143efc
 	movs r3, #0
@@ -1955,7 +1955,7 @@ ProcessInBuffer: @ 0x0210d890
 	str r1, [r0, #8]
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl ov05_func_0210d4a0
+	bl xcode_buf
 	adds r0, r6, #0
 	adds r1, r7, #0
 	bl ProcessStatement
@@ -2109,7 +2109,7 @@ ClosePendingCallbacks: @ 0x0210d988
 	adds r0, r4, #0
 	movs r1, #0xf
 	str r6, [r7, #8]
-	bl ov05_func_0210d4a0
+	bl xcode_buf
 	movs r0, #0
 	movs r1, #0
 	str r0, [sp]
@@ -2179,8 +2179,8 @@ GetPlayerIndex: @ 0x0210da28
 ov05_data_0210da44: @ 0x0210da44
 	.word 0x02147610
 
-	thumb_func_start ov05_func_0210da48
-ov05_func_0210da48: @ 0x0210da48
+	thumb_func_start ServerOpInt
+ServerOpInt: @ 0x0210da48
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
@@ -2216,8 +2216,8 @@ ov05_func_0210da48: @ 0x0210da48
 ov05_data_0210da84: @ 0x0210da84
 	.word 0x02147610
 
-	thumb_func_start ov05_func_0210da88
-ov05_func_0210da88: @ 0x0210da88
+	thumb_func_start ServerOpFloat
+ServerOpFloat: @ 0x0210da88
 	push {r0, r1, r2, r3}
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
@@ -2255,8 +2255,8 @@ ov05_func_0210da88: @ 0x0210da88
 ov05_data_0210dac8: @ 0x0210dac8
 	.word 0x02147610
 
-	thumb_func_start ov05_func_0210dacc
-ov05_func_0210dacc: @ 0x0210dacc
+	thumb_func_start ServerOpString
+ServerOpString: @ 0x0210dacc
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r7, r1, #0
@@ -2288,8 +2288,8 @@ ov05_func_0210dacc: @ 0x0210dacc
 ov05_data_0210db00: @ 0x0210db00
 	.word 0x02147610
 
-	thumb_func_start ov05_func_0210db04
-ov05_func_0210db04: @ 0x0210db04
+	thumb_func_start TeamOpInt
+TeamOpInt: @ 0x0210db04
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x44
 	adds r4, r1, #0
@@ -2309,15 +2309,15 @@ ov05_func_0210db04: @ 0x0210db04
 	adds r0, r5, #0
 	adds r2, r6, #0
 	adds r3, r7, #0
-	bl ov05_func_0210da48
+	bl ServerOpInt
 	add sp, #0x44
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 ov05_data_0210db38: @ 0x0210db38
 	.word ov05_data_02143fe4
 
-	thumb_func_start ov05_func_0210db3c
-ov05_func_0210db3c: @ 0x0210db3c
+	thumb_func_start TeamOpFloat
+TeamOpFloat: @ 0x0210db3c
 	push {r4, r5, r6, lr}
 	sub sp, #0x50
 	adds r4, r1, #0
@@ -2341,15 +2341,15 @@ ov05_func_0210db3c: @ 0x0210db3c
 	str r0, [sp]
 	adds r0, r5, #0
 	adds r2, r6, #0
-	bl ov05_func_0210da88
+	bl ServerOpFloat
 	add sp, #0x50
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
 ov05_data_0210db78: @ 0x0210db78
 	.word ov05_data_02143fe4
 
-	thumb_func_start ov05_func_0210db7c
-ov05_func_0210db7c: @ 0x0210db7c
+	thumb_func_start TeamOpString
+TeamOpString: @ 0x0210db7c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x44
 	adds r4, r1, #0
@@ -2369,15 +2369,15 @@ ov05_func_0210db7c: @ 0x0210db7c
 	adds r0, r5, #0
 	adds r2, r6, #0
 	adds r3, r7, #0
-	bl ov05_func_0210dacc
+	bl ServerOpString
 	add sp, #0x44
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 ov05_data_0210dbb0: @ 0x0210dbb0
 	.word ov05_data_02143fe4
 
-	thumb_func_start ov05_func_0210dbb4
-ov05_func_0210dbb4: @ 0x0210dbb4
+	thumb_func_start PlayerOpInt
+PlayerOpInt: @ 0x0210dbb4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x44
 	adds r4, r1, #0
@@ -2397,15 +2397,15 @@ ov05_func_0210dbb4: @ 0x0210dbb4
 	adds r0, r5, #0
 	adds r2, r6, #0
 	adds r3, r7, #0
-	bl ov05_func_0210da48
+	bl ServerOpInt
 	add sp, #0x44
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 ov05_data_0210dbe8: @ 0x0210dbe8
 	.word ov05_data_02143fec
 
-	thumb_func_start ov05_func_0210dbec
-ov05_func_0210dbec: @ 0x0210dbec
+	thumb_func_start PlayerOpFloat
+PlayerOpFloat: @ 0x0210dbec
 	push {r4, r5, r6, lr}
 	sub sp, #0x50
 	adds r4, r1, #0
@@ -2429,15 +2429,15 @@ ov05_func_0210dbec: @ 0x0210dbec
 	str r0, [sp]
 	adds r0, r5, #0
 	adds r2, r6, #0
-	bl ov05_func_0210da88
+	bl ServerOpFloat
 	add sp, #0x50
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
 ov05_data_0210dc28: @ 0x0210dc28
 	.word ov05_data_02143fec
 
-	thumb_func_start ov05_func_0210dc2c
-ov05_func_0210dc2c: @ 0x0210dc2c
+	thumb_func_start PlayerOpString
+PlayerOpString: @ 0x0210dc2c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x44
 	adds r4, r1, #0
@@ -2457,7 +2457,7 @@ ov05_func_0210dc2c: @ 0x0210dc2c
 	adds r0, r5, #0
 	adds r2, r6, #0
 	adds r3, r7, #0
-	bl ov05_func_0210dacc
+	bl ServerOpString
 	add sp, #0x44
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -4420,8 +4420,8 @@ ov05_data_0210ea44: @ 0x0210ea44
 ov05_data_0210ea48: @ 0x0210ea48
 	.word gti2CloseAllConnectionsHardMap
 
-	thumb_func_start ov05_func_0210ea4c
-ov05_func_0210ea4c: @ 0x0210ea4c
+	thumb_func_start gt2GetLocalPort
+gt2GetLocalPort: @ 0x0210ea4c
 	ldrh r0, [r0, #8]
 	bx lr
 
@@ -6948,8 +6948,8 @@ gti2Send: @ 0x0210fcb0
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0210fcc4
-ov05_func_0210fcc4: @ 0x0210fcc4
+	thumb_func_start gti2ConnectionHash
+gti2ConnectionHash: @ 0x0210fcc4
 	push {r3, lr}
 	ldr r0, [r0]
 	ldr r2, [r0]
@@ -6960,8 +6960,8 @@ ov05_func_0210fcc4: @ 0x0210fcc4
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0210fcd8
-ov05_func_0210fcd8: @ 0x0210fcd8
+	thumb_func_start gti2ConnectionCompare
+gti2ConnectionCompare: @ 0x0210fcd8
 	ldr r3, [r0]
 	ldr r2, [r1]
 	ldr r0, [r3]
@@ -7172,9 +7172,9 @@ gti2CreateSocket: @ 0x0210fd28
 	pop {r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 ov05_data_0210fe7c: @ 0x0210fe7c
-	.word ov05_func_0210fcd8
+	.word gti2ConnectionCompare
 ov05_data_0210fe80: @ 0x0210fe80
-	.word ov05_func_0210fcc4
+	.word gti2ConnectionHash
 ov05_data_0210fe84: @ 0x0210fe84
 	.word gti2ConnectionFree
 
@@ -8619,8 +8619,8 @@ NNCancel: @ 0x02110910
 .Lov05_02110932:
 	pop {r4, pc}
 
-	thumb_func_start NNThink
-NNThink: @ 0x02110934
+	thumb_func_start NegotiateThink
+NegotiateThink: @ 0x02110934
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	movs r2, #8

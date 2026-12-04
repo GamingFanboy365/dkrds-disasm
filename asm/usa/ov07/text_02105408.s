@@ -384,7 +384,7 @@ ov07_func_021056b0: @ 0x021056b0
 	ldr r0, [r4, r3]
 	cmp r0, #0xd
 	bls .Lov07_021056ca
-	bl ov07_func_02106226
+	bl .Lov07_02106226
 .Lov07_021056ca:
 	adds r0, r0, r0
 	add r0, pc
@@ -392,9 +392,9 @@ ov07_func_021056b0: @ 0x021056b0
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	add pc, r0
-	.short 0x0b4e @ case 0 -> ov07_func_02106226
+	.short 0x0b4e @ case 0 -> .Lov07_02106226
 	.short 0x001a @ case 1 -> .Lov07_021056f2
-	.short 0x0b4e @ case 2 -> ov07_func_02106226
+	.short 0x0b4e @ case 2 -> .Lov07_02106226
 	.short 0x0168 @ case 3 -> .Lov07_02105840
 	.short 0x0a2e @ case 4 -> .Lov07_02106106
 	.short 0x087e @ case 5 -> .Lov07_02105f56
@@ -579,7 +579,7 @@ ov07_func_021056b0: @ 0x021056b0
 	cmp r0, #1
 	beq .Lov07_0210585e
 .Lov07_0210585a:
-	bl ov07_func_02106226
+	bl .Lov07_02106226
 .Lov07_0210585e:
 	ldr r1, ov07_data_02105a18 @ =0x000005a4
 	ldr r0, [r4, r1]
@@ -711,7 +711,7 @@ ov07_func_021056b0: @ 0x021056b0
 	cmp r1, #0
 	beq .Lov07_02105972
 .Lov07_0210596e:
-	bl ov07_func_02106226
+	bl .Lov07_02106226
 .Lov07_02105972:
 	bl ov07_func_021086b8
 	cmp r0, #3
@@ -942,7 +942,7 @@ ov07_data_02105a3c: @ 0x02105a3c
 	cmp r0, #1
 	beq .Lov07_02105b56
 .Lov07_02105b54:
-	b ov07_func_02106226
+	b .Lov07_02106226
 .Lov07_02105b56:
 	movs r0, #0x5b
 	lsls r0, r0, #4
@@ -1069,7 +1069,7 @@ ov07_data_02105a3c: @ 0x02105a3c
 	cmp r0, #0
 	beq .Lov07_02105c66
 .Lov07_02105c64:
-	b ov07_func_02106226
+	b .Lov07_02106226
 .Lov07_02105c66:
 	ldr r1, ov07_data_02105da0 @ =0x00000588
 	movs r0, #0
@@ -1258,7 +1258,7 @@ ov07_data_02105dac: @ 0x02105dac
 	cmp r0, #2
 	beq .Lov07_02105dfa
 .Lov07_02105df8:
-	b ov07_func_02106226
+	b .Lov07_02106226
 .Lov07_02105dfa:
 	movs r0, #0x5a
 	movs r1, #0
@@ -1471,7 +1471,7 @@ ov07_data_02105dac: @ 0x02105dac
 	ldr r1, [r2, #0x24]
 	cmp r1, #0
 	beq .Lov07_02105fc2
-	b ov07_func_02106226
+	b .Lov07_02106226
 .Lov07_02105fc2:
 	ldr r1, [r2, #0x2c]
 	cmp r1, #0
@@ -1625,7 +1625,7 @@ ov07_data_02105dac: @ 0x02105dac
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	bne .Lov07_021060fa
-	b ov07_func_02106226
+	b .Lov07_02106226
 .Lov07_021060fa:
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x10]
@@ -1701,13 +1701,13 @@ ov07_data_02106154: @ 0x02106154
 	ldr r0, [r4, r0]
 	bl func_02053790
 	cmp r0, #0
-	beq ov07_func_02106226
+	beq .Lov07_02106226
 	movs r1, #0x5b
 	lsls r1, r1, #4
 	ldr r2, [r4, r1]
 	ldr r0, [r2, #0x24]
 	cmp r0, #0
-	bne ov07_func_02106226
+	bne .Lov07_02106226
 	ldr r0, [r2, #0x2c]
 	cmp r0, #0
 	beq .Lov07_02106208
@@ -1772,9 +1772,7 @@ ov07_data_02106154: @ 0x02106154
 	movs r1, #0
 	lsls r0, r0, #4
 	str r1, [r4, r0]
-
-	thumb_func_start ov07_func_02106226
-ov07_func_02106226: @ 0x02106226
+.Lov07_02106226:
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46

@@ -366,8 +366,8 @@ DWCi_AC_CheckNintendoShopAP: @ 0x0213daa0
 ov05_data_0213dac4: @ 0x0213dac4
 	.word ov05_data_021474d0
 
-	thumb_func_start ov05_func_0213dac8
-ov05_func_0213dac8: @ 0x0213dac8
+	thumb_func_start DWCi_BACKUPlGetWifi
+DWCi_BACKUPlGetWifi: @ 0x0213dac8
 	ldr r0, ov05_data_0213dacc @ =0x0214aec8
 	bx lr
 ov05_data_0213dacc: @ 0x0213dacc
@@ -1215,8 +1215,8 @@ DWCi_BACKUPlConvMaskCidr: @ 0x0213e0c4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0213e0f4
-ov05_func_0213e0f4: @ 0x0213e0f4
+	thumb_func_start DWCi_BACKUPlSetWiFi
+DWCi_BACKUPlSetWiFi: @ 0x0213e0f4
 	ldr r1, ov05_data_0213e0fc @ =0x0214aec8
 	movs r2, #0xe
 	ldr r3, ov05_data_0213e100 @ =0x0207637c
@@ -1564,8 +1564,8 @@ ov05_data_0213e388: @ 0x0213e388
 ov05_data_0213e38c: @ 0x0213e38c
 	.word 0x00000300
 
-	thumb_func_start ov05_func_0213e390
-ov05_func_0213e390: @ 0x0213e390
+	thumb_func_start initPage
+initPage: @ 0x0213e390
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -1584,8 +1584,8 @@ ov05_func_0213e390: @ 0x0213e390
 ov05_data_0213e3b0: @ 0x0213e3b0
 	.word 0x00000100
 
-	thumb_func_start ov05_func_0213e3b4
-ov05_func_0213e3b4: @ 0x0213e3b4
+	thumb_func_start dwc_bm_init_init
+dwc_bm_init_init: @ 0x0213e3b4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -1814,7 +1814,7 @@ DWC_BM_Init: @ 0x0213e4c4
 	beq .Lov05_0213e586
 	adds r5, #0xf0
 	adds r0, r5, #0
-	bl ov05_func_0213e0f4
+	bl DWCi_BACKUPlSetWiFi
 	movs r0, #0
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
@@ -1831,7 +1831,7 @@ DWC_BM_Init: @ 0x0213e4c4
 	cmp r1, #0
 	bne .Lov05_0213e5b8
 	adds r0, r5, #0
-	bl ov05_func_0213e3b4
+	bl dwc_bm_init_init
 	adds r0, r5, #0
 	bl DWCi_BACKUPlWriteAll
 	cmp r0, #0
@@ -1858,7 +1858,7 @@ DWC_BM_Init: @ 0x0213e4c4
 	bne .Lov05_0213e5ea
 .Lov05_0213e5ce:
 	adds r0, r5, #0
-	bl ov05_func_0213e3b4
+	bl dwc_bm_init_init
 	adds r0, r5, #0
 	bl DWCi_BACKUPlWriteAll
 	cmp r0, #0
@@ -1877,7 +1877,7 @@ DWC_BM_Init: @ 0x0213e4c4
 	cmp r1, #0
 	bne .Lov05_0213e610
 	adds r0, r5, #0
-	bl ov05_func_0213e3b4
+	bl dwc_bm_init_init
 	adds r0, r5, #0
 	bl DWCi_BACKUPlWriteAll
 	cmp r0, #0
@@ -1894,7 +1894,7 @@ DWC_BM_Init: @ 0x0213e4c4
 	bne .Lov05_0213e636
 	adds r0, r5, #0
 	movs r1, #0
-	bl ov05_func_0213e390
+	bl initPage
 	ldr r0, ov05_data_0213e708 @ =0x000001f0
 	adds r0, r5, r0
 	adds r1, r5, #0
@@ -1913,7 +1913,7 @@ DWC_BM_Init: @ 0x0213e4c4
 	bne .Lov05_0213e65c
 	adds r0, r5, #0
 	movs r1, #1
-	bl ov05_func_0213e390
+	bl initPage
 	adds r0, r5, #0
 	adds r0, #0xf0
 	ldr r1, ov05_data_0213e708 @ =0x000001f0
@@ -1928,13 +1928,13 @@ DWC_BM_Init: @ 0x0213e4c4
 .Lov05_0213e65c:
 	adds r0, r5, #0
 	adds r0, #0xf0
-	bl ov05_func_0213e0f4
+	bl DWCi_BACKUPlSetWiFi
 	ldr r0, [sp, #0xc]
 	cmp r0, #0
 	bne .Lov05_0213e672
 	adds r0, r5, #0
 	movs r1, #2
-	bl ov05_func_0213e390
+	bl initPage
 .Lov05_0213e672:
 	ldr r0, [sp, #0x10]
 	cmp r0, #0
@@ -3206,7 +3206,7 @@ ov05_data_02141f1a: @ 0x02141f1a
 	.word 0x00620006, 0x00920056, 0x00620066, 0x009200b6
 	.word 0x006200c6, 0x009200ea
 ov05_data_02141f54: @ 0x02141f54
-	.word ov05_func_02127d34, ov05_func_02127d28, 0x00000103
+	.word acAlloc, acFree, 0x00000103
 ov05_data_02141f60: @ 0x02141f60
 	.word 0x0000002b, 0x0000002b, 0x00000049
 ov05_data_02141f6c: @ 0x02141f6c
@@ -4496,9 +4496,9 @@ ov05_data_02143ee0: @ 0x02143ee0
 ov05_data_02143efc: @ 0x02143efc
 	.word 0xffffffff, 0x00004e20, ov05_data_02143f48, BucketSet
 	.word BucketAdd, BucketSub, BucketMult, BucketDiv
-	.word BucketConcat, BucketAvg, ov05_func_0210da48, ov05_func_0210da88
-	.word ov05_func_0210dacc, ov05_func_0210db04, ov05_func_0210db3c, ov05_func_0210db7c
-	.word ov05_func_0210dbb4, ov05_func_0210dbec, ov05_func_0210dc2c
+	.word BucketConcat, BucketAvg, ServerOpInt, ServerOpFloat
+	.word ServerOpString, TeamOpInt, TeamOpFloat, TeamOpString
+	.word PlayerOpInt, PlayerOpFloat, PlayerOpString
 ov05_data_02143f48: @ 0x02143f48
 	.word 0x656d6100
 	.asciz "Spy3D"
@@ -4986,7 +4986,7 @@ ov05_data_02144c94: @ 0x02144c94
 ov05_data_02144c98: @ 0x02144c98
 	.word 0xffffffff
 ov05_data_02144c9c: @ 0x02144c9c
-	.word 0x01000000, ov05_func_02114b30, aoss_Free, 0x00000000
+	.word 0x01000000, aoss_Alloc, aoss_Free, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00001000, 0x00001000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000

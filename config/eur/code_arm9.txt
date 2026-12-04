@@ -17,3 +17,13 @@
 0x02000716 thumb
 0x02000784 thumb
 0x020820e0 thumb   # memchr (MSL, unreferenced)
+# <address> label: a Thumb `bl`/`b` long branch target inside a function, not a function start
+0x0202b520 label
+0x02042bf2 label
+0x02048304 label
+0x0205c8b2 label
+0x0205c8b4 label
+0x02083dde label
+0x020845e2 label
+0x02080fde label
+0x02084a1a label

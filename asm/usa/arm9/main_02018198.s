@@ -35,7 +35,7 @@ func_020181b0: @ 0x020181b0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_020181d8: @ 0x020181d8
-	.word 0x02095dd0
+	.word data_02095dd0
 
 	thumb_func_start func_020181dc
 func_020181dc: @ 0x020181dc
@@ -831,7 +831,7 @@ func_02018700: @ 0x02018700
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02018734: @ 0x02018734
-	.word 0x02095de0
+	.word data_02095de0
 data_02018738: @ 0x02018738
 	.word 0x0002aa8f
 
@@ -1108,7 +1108,7 @@ func_02018924: @ 0x02018924
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02018934: @ 0x02018934
-	.word 0x02095e00
+	.word data_02095e00
 
 	thumb_func_start func_02018938
 func_02018938: @ 0x02018938
@@ -1123,7 +1123,7 @@ func_02018938: @ 0x02018938
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02018950: @ 0x02018950
-	.word 0x02095e00
+	.word data_02095e00
 
 	thumb_func_start func_02018954
 func_02018954: @ 0x02018954
@@ -1141,7 +1141,7 @@ func_02018954: @ 0x02018954
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_02018974: @ 0x02018974
-	.word 0x02095e00
+	.word data_02095e00
 
 	thumb_func_start func_02018978
 func_02018978: @ 0x02018978
@@ -1566,7 +1566,7 @@ func_02018cbc: @ 0x02018cbc
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02018cd4: @ 0x02018cd4
-	.word 0x02095e20
+	.word data_02095e20
 
 	thumb_func_start func_02018cd8
 func_02018cd8: @ 0x02018cd8
@@ -1584,7 +1584,7 @@ func_02018cd8: @ 0x02018cd8
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_02018cf8: @ 0x02018cf8
-	.word 0x02095e20
+	.word data_02095e20
 
 	thumb_func_start func_02018cfc
 func_02018cfc: @ 0x02018cfc
@@ -1596,7 +1596,7 @@ func_02018cfc: @ 0x02018cfc
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02018d0c: @ 0x02018d0c
-	.word 0x02095e20
+	.word data_02095e20
 
 	thumb_func_start func_02018d10
 func_02018d10: @ 0x02018d10
@@ -2126,7 +2126,7 @@ func_02019130: @ 0x02019130
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0201914c: @ 0x0201914c
-	.word 0x02095e5c
+	.word data_02095e5c
 
 	thumb_func_start func_02019150
 func_02019150: @ 0x02019150
@@ -2424,7 +2424,7 @@ func_020193a4: @ 0x020193a4
 	bx lr
 	.byte 0xc0, 0x46
 data_020193b4: @ 0x020193b4
-	.word 0x02095ebc
+	.word data_02095ebc
 
 	thumb_func_start func_020193b8
 func_020193b8: @ 0x020193b8
@@ -2445,7 +2445,7 @@ func_020193b8: @ 0x020193b8
 	adds r0, r4, #0
 	pop {r4, pc}
 data_020193d8: @ 0x020193d8
-	.word 0x02095ebc
+	.word data_02095ebc
 
 	thumb_func_start func_020193dc
 func_020193dc: @ 0x020193dc
@@ -2469,7 +2469,7 @@ func_020193dc: @ 0x020193dc
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_02019404: @ 0x02019404
-	.word 0x02095ebc
+	.word data_02095ebc
 
 	thumb_func_start func_02019408
 func_02019408: @ 0x02019408
@@ -2490,7 +2490,7 @@ func_02019408: @ 0x02019408
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02019428: @ 0x02019428
-	.word 0x02095ebc
+	.word data_02095ebc
 
 	thumb_func_start func_0201942c
 func_0201942c: @ 0x0201942c
@@ -2540,7 +2540,7 @@ func_02019450: @ 0x02019450
 	strb r2, [r1]
 	bx lr
 data_02019468: @ 0x02019468
-	.word 0x02095e94
+	.word data_02095e94
 
 	thumb_func_start func_0201946c
 func_0201946c: @ 0x0201946c
@@ -2557,7 +2557,7 @@ func_0201946c: @ 0x0201946c
 	strb r2, [r1]
 	bx lr
 data_02019484: @ 0x02019484
-	.word 0x02095e94
+	.word data_02095e94
 
 	thumb_func_start func_02019488
 func_02019488: @ 0x02019488
@@ -2572,7 +2572,7 @@ func_02019488: @ 0x02019488
 	adds r0, r4, #0
 	pop {r4, pc}
 data_020194a0: @ 0x020194a0
-	.word 0x02095e94
+	.word data_02095e94
 
 	thumb_func_start func_020194a4
 func_020194a4: @ 0x020194a4
@@ -2590,7 +2590,7 @@ func_020194a4: @ 0x020194a4
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_020194c4: @ 0x020194c4
-	.word 0x02095e94
+	.word data_02095e94
 
 	thumb_func_start func_020194c8
 func_020194c8: @ 0x020194c8
@@ -2605,7 +2605,7 @@ func_020194c8: @ 0x020194c8
 	adds r0, r4, #0
 	pop {r4, pc}
 data_020194e0: @ 0x020194e0
-	.word 0x02095e94
+	.word data_02095e94
 
 	thumb_func_start func_020194e4
 func_020194e4: @ 0x020194e4
@@ -2822,7 +2822,7 @@ func_02019630: @ 0x02019630
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0201964c: @ 0x0201964c
-	.word 0x02095ea8
+	.word data_02095ea8
 
 	thumb_func_start func_02019650
 func_02019650: @ 0x02019650
@@ -4918,7 +4918,7 @@ func_0201a4a4: @ 0x0201a4a4
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_0201a504: @ 0x0201a504
-	.word 0x02095eec
+	.word data_02095eec
 
 	thumb_func_start func_0201a508
 func_0201a508: @ 0x0201a508
@@ -4967,7 +4967,7 @@ func_0201a508: @ 0x0201a508
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_0201a568: @ 0x0201a568
-	.word 0x02095eec
+	.word data_02095eec
 
 	thumb_func_start func_0201a56c
 func_0201a56c: @ 0x0201a56c
@@ -4986,7 +4986,7 @@ func_0201a56c: @ 0x0201a56c
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0201a58c: @ 0x0201a58c
-	.word 0x02095eec
+	.word data_02095eec
 
 	thumb_func_start func_0201a590
 func_0201a590: @ 0x0201a590
@@ -5160,13 +5160,13 @@ func_0201a68c: @ 0x0201a68c
 	adds r0, r4, #0
 	pop {r4, r5, r6, pc}
 data_0201a6e8: @ 0x0201a6e8
-	.word 0x02095f10
+	.word data_02095f10
 data_0201a6ec: @ 0x0201a6ec
 	.word data_0209329c
 data_0201a6f0: @ 0x0201a6f0
-	.word 0x02095f24
+	.word data_02095f24
 data_0201a6f4: @ 0x0201a6f4
-	.word 0x02095f40
+	.word data_02095f40
 
 	thumb_func_start func_0201a6f8
 func_0201a6f8: @ 0x0201a6f8
@@ -5192,9 +5192,9 @@ func_0201a6f8: @ 0x0201a6f8
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_0201a724: @ 0x0201a724
-	.word 0x02095f24
+	.word data_02095f24
 data_0201a728: @ 0x0201a728
-	.word 0x02095f40
+	.word data_02095f40
 
 	thumb_func_start func_0201a72c
 func_0201a72c: @ 0x0201a72c
@@ -5221,9 +5221,9 @@ func_0201a72c: @ 0x0201a72c
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0201a75c: @ 0x0201a75c
-	.word 0x02095f24
+	.word data_02095f24
 data_0201a760: @ 0x0201a760
-	.word 0x02095f40
+	.word data_02095f40
 
 	thumb_func_start func_0201a764
 func_0201a764: @ 0x0201a764

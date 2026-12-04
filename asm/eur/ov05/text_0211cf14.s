@@ -4154,8 +4154,8 @@ ov05_data_0211eefc: @ 0x0211eefc
 ov05_data_0211ef00: @ 0x0211ef00
 	.word 0x00000700
 
-	thumb_func_start ov05_func_0211ef04
-ov05_func_0211ef04: @ 0x0211ef04
+	thumb_func_start checkParam
+checkParam: @ 0x0211ef04
 	ldr r2, ov05_data_0211ef50 @ =0x0214a30c
 	strb r0, [r2]
 	ldr r2, ov05_data_0211ef54 @ =0x0214a318
@@ -4204,14 +4204,14 @@ ov05_data_0211ef50: @ 0x0211ef50
 ov05_data_0211ef54: @ 0x0211ef54
 	.word 0x0214a318
 
-	thumb_func_start ov05_func_0211ef58
-ov05_func_0211ef58: @ 0x0211ef58
+	thumb_func_start DWC_StartUtility
+DWC_StartUtility: @ 0x0211ef58
 	push {r4, r5, r6, lr}
 	ldr r3, ov05_data_0211efb8 @ =0x0214a314
 	str r0, [r3]
 	adds r0, r1, #0
 	adds r1, r2, #0
-	bl ov05_func_0211ef04
+	bl checkParam
 	cmp r0, #0
 	bne .Lov05_0211ef70
 	movs r0, #0

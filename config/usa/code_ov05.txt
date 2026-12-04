@@ -1,0 +1,11 @@
+# extra code entry points: <address> arm|thumb
+# <address> label: a Thumb `bl` long branch inside a function, not a function start
+# gpiProcessSearch (0x0210832c) long branches
+0x0210834c label
+0x02109622 label
+0x0210962c label
+0x02109640 label
+0x02132264 label
+0x021374d2 label
+0x02137e4a label
+0x0213221a label

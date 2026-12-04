@@ -5639,7 +5639,7 @@ Obj0EF_Ctor: @ 0x0204b468
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_0204b490: @ 0x0204b490
-	.word 0x0209b6a4
+	.word data_0209b6a4
 
 	thumb_func_start Obj0EF_Dtor
 Obj0EF_Dtor: @ 0x0204b494
@@ -5659,7 +5659,7 @@ Obj0EF_Dtor: @ 0x0204b494
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0204b4b8: @ 0x0204b4b8
-	.word 0x0209b6a4
+	.word data_0209b6a4
 
 	thumb_func_start Obj0EF_DeletingDtor
 Obj0EF_DeletingDtor: @ 0x0204b4bc
@@ -5682,7 +5682,7 @@ Obj0EF_DeletingDtor: @ 0x0204b4bc
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_0204b4e8: @ 0x0204b4e8
-	.word 0x0209b6a4
+	.word data_0209b6a4
 
 	thumb_func_start Obj0EF_Init
 Obj0EF_Init: @ 0x0204b4ec
@@ -5693,7 +5693,7 @@ Obj0EF_Init: @ 0x0204b4ec
 	ldr r3, data_0204b4fc @ =0x0200e55d
 	bx r3
 data_0204b4f8: @ 0x0204b4f8
-	.word 0x0209b694
+	.word data_0209b694
 data_0204b4fc: @ 0x0204b4fc
 	.word Object_SetState
 
@@ -5790,7 +5790,7 @@ data_0204b5a4: @ 0x0204b5a4
 data_0204b5a8: @ 0x0204b5a8
 	.word 0xfffff000
 data_0204b5ac: @ 0x0204b5ac
-	.word 0x0209b68c
+	.word data_0209b68c
 
 	thumb_func_start func_0204b5b0
 func_0204b5b0: @ 0x0204b5b0

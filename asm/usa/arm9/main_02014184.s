@@ -2912,7 +2912,7 @@ func_020155e4: @ 0x020155e4
 	bl Heap_Free
 	pop {r3, r4, r5, r6, r7, pc}
 data_02015684: @ 0x02015684
-	.word 0x02095cc4
+	.word data_02095cc4
 
 	thumb_func_start func_02015688
 func_02015688: @ 0x02015688
@@ -7519,9 +7519,9 @@ func_02017660: @ 0x02017660
 	str r1, [r0]
 	bx lr
 data_02017670: @ 0x02017670
-	.word 0x02095d80
+	.word data_02095d80
 data_02017674: @ 0x02017674
-	.word 0x02095d70
+	.word data_02095d70
 
 	thumb_func_start func_02017678
 func_02017678: @ 0x02017678
@@ -7574,7 +7574,7 @@ func_020176b4: @ 0x020176b4
 	str r1, [r0]
 	bx lr
 data_020176c4: @ 0x020176c4
-	.word 0x02095d80
+	.word data_02095d80
 data_020176c8: @ 0x020176c8
 	.word data_02095d50
 
@@ -7944,7 +7944,7 @@ VramAllocator_Ctor: @ 0x020178f8
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02017924: @ 0x02017924
-	.word 0x02095d90
+	.word data_02095d90
 
 	thumb_func_start func_02017928
 func_02017928: @ 0x02017928
@@ -7963,7 +7963,7 @@ func_02017928: @ 0x02017928
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_02017944: @ 0x02017944
-	.word 0x02095d90
+	.word data_02095d90
 
 	thumb_func_start func_02017948
 func_02017948: @ 0x02017948
@@ -7983,7 +7983,7 @@ func_02017948: @ 0x02017948
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02017968: @ 0x02017968
-	.word 0x02095d90
+	.word data_02095d90
 
 	thumb_func_start func_0201796c
 func_0201796c: @ 0x0201796c

@@ -17,7 +17,7 @@
 	.include "asm/usa/ov05/text_02125c70.s"
 	.include "asm/usa/ov05/text_02129db4.s"
 	.include "asm/usa/ov05/text_0212de9c.s"
-	.include "asm/usa/ov05/text_0213221a.s"
+	.include "asm/usa/ov05/text_02132278.s"
 	.include "asm/usa/ov05/text_02136400.s"
 	.include "asm/usa/ov05/text_0213a4b4.s"
 

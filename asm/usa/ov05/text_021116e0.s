@@ -119,8 +119,8 @@ aoss_Free: @ 0x02111798
 ov05_data_021117ac: @ 0x021117ac
 	.word 0x0214584c
 
-	thumb_func_start ov05_func_021117b0
-ov05_func_021117b0: @ 0x021117b0
+	thumb_func_start aoss_Alloc
+aoss_Alloc: @ 0x021117b0
 	push {lr}
 	sub sp, #4
 	cmp r1, #0
@@ -141,8 +141,8 @@ ov05_func_021117b0: @ 0x021117b0
 ov05_data_021117d0: @ 0x021117d0
 	.word 0x02145840
 
-	thumb_func_start ov05_func_021117d4
-ov05_func_021117d4: @ 0x021117d4
+	thumb_func_start Rotate
+Rotate: @ 0x021117d4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -170,8 +170,8 @@ ov05_func_021117d4: @ 0x021117d4
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_02111810
-ov05_func_02111810: @ 0x02111810
+	thumb_func_start AddKey
+AddKey: @ 0x02111810
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -196,8 +196,8 @@ ov05_func_02111810: @ 0x02111810
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0211183c
-ov05_func_0211183c: @ 0x0211183c
+	thumb_func_start MakeKey
+MakeKey: @ 0x0211183c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r6, r0, #0
@@ -282,15 +282,15 @@ CryptSeqNo: @ 0x02111888
 	adds r1, r6, #0
 	adds r2, r5, #0
 	ldr r3, [sp, #4]
-	bl ov05_func_0211183c
+	bl MakeKey
 	adds r0, r6, #0
 	adds r1, r7, #0
 	adds r2, r5, #0
-	bl ov05_func_02111810
+	bl AddKey
 	adds r0, r7, #0
 	adds r1, r5, #0
 	ldr r2, [sp, #0xc]
-	bl ov05_func_021117d4
+	bl Rotate
 	adds3 r4, r4, 1
 	cmp r4, #2
 	blt .Lov05_021118d2
@@ -5076,8 +5076,8 @@ Set_WLLA_LINK_STAT: @ 0x02114074
 ov05_data_02114080: @ 0x02114080
 	.word Set_WLLA_BSS_INFO
 
-	thumb_func_start ov05_func_02114084
-ov05_func_02114084: @ 0x02114084
+	thumb_func_start Get_WLLA_SSID_PARAM
+Get_WLLA_SSID_PARAM: @ 0x02114084
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0

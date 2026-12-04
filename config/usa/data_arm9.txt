@@ -1,0 +1,3 @@
+# address ranges never decoded as code: <start> <end> [comment]
+0x02094018 0x02096e98  # character conversion tables and vtables (.rodata/.data)
+0x02096ef4 0x02096efc  # vtable entry

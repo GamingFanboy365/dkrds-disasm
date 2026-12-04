@@ -158,7 +158,7 @@ data_0205ca44: @ 0x0205ca44
 data_0205ca48: @ 0x0205ca48
 	.word data_020960e8
 data_0205ca4c: @ 0x0205ca4c
-	.word 0x02095e78
+	.word data_02095e78
 data_0205ca50: @ 0x0205ca50
 	.word data_0209653c
 data_0205ca54: @ 0x0205ca54
@@ -225,11 +225,11 @@ Obj057_Ctor: @ 0x0205ca90
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_0205cad0: @ 0x0205cad0
-	.word 0x020968ac
+	.word data_020968ac
 data_0205cad4: @ 0x0205cad4
 	.word data_020968d8
 data_0205cad8: @ 0x0205cad8
-	.word 0x02095e78
+	.word data_02095e78
 data_0205cadc: @ 0x0205cadc
 	.word data_0209653c
 data_0205cae0: @ 0x0205cae0
@@ -391,7 +391,7 @@ data_0205cc04: @ 0x0205cc04
 data_0205cc08: @ 0x0205cc08
 	.word 0x00002fff
 data_0205cc0c: @ 0x0205cc0c
-	.word 0x02095e40
+	.word data_02095e40
 data_0205cc10: @ 0x0205cc10
 	.word data_0209d4dc
 data_0205cc14: @ 0x0205cc14
@@ -446,7 +446,7 @@ data_0205cc74: @ 0x0205cc74
 data_0205cc78: @ 0x0205cc78
 	.word 0x020f68b4
 data_0205cc7c: @ 0x0205cc7c
-	.word 0x02095e78
+	.word data_02095e78
 data_0205cc80: @ 0x0205cc80
 	.word data_0209653c
 data_0205cc84: @ 0x0205cc84
@@ -507,7 +507,7 @@ data_0205ccf0: @ 0x0205ccf0
 data_0205ccf4: @ 0x0205ccf4
 	.word 0x00002fff
 data_0205ccf8: @ 0x0205ccf8
-	.word 0x02095e40
+	.word data_02095e40
 data_0205ccfc: @ 0x0205ccfc
 	.word data_0209d4dc
 data_0205cd00: @ 0x0205cd00
@@ -568,7 +568,7 @@ data_0205cd68: @ 0x0205cd68
 data_0205cd6c: @ 0x0205cd6c
 	.word 0x020f6380
 data_0205cd70: @ 0x0205cd70
-	.word 0x02095e78
+	.word data_02095e78
 data_0205cd74: @ 0x0205cd74
 	.word data_0209653c
 data_0205cd78: @ 0x0205cd78
@@ -688,7 +688,7 @@ data_0205ce50: @ 0x0205ce50
 data_0205ce54: @ 0x0205ce54
 	.word 0x020f66fc
 data_0205ce58: @ 0x0205ce58
-	.word 0x02095e78
+	.word data_02095e78
 data_0205ce5c: @ 0x0205ce5c
 	.word data_0209653c
 data_0205ce60: @ 0x0205ce60
@@ -752,7 +752,7 @@ data_0205cecc: @ 0x0205cecc
 data_0205ced0: @ 0x0205ced0
 	.word 0x020f7174
 data_0205ced4: @ 0x0205ced4
-	.word 0x02095e78
+	.word data_02095e78
 data_0205ced8: @ 0x0205ced8
 	.word data_0209653c
 data_0205cedc: @ 0x0205cedc
@@ -835,7 +835,7 @@ data_0205cf74: @ 0x0205cf74
 data_0205cf78: @ 0x0205cf78
 	.word 0x00002fff
 data_0205cf7c: @ 0x0205cf7c
-	.word 0x02095e78
+	.word data_02095e78
 data_0205cf80: @ 0x0205cf80
 	.word data_0209653c
 data_0205cf84: @ 0x0205cf84
@@ -961,7 +961,7 @@ data_0205d068: @ 0x0205d068
 data_0205d06c: @ 0x0205d06c
 	.word 0x020f82e8
 data_0205d070: @ 0x0205d070
-	.word 0x02095e78
+	.word data_02095e78
 data_0205d074: @ 0x0205d074
 	.word data_0209653c
 data_0205d078: @ 0x0205d078
@@ -1014,7 +1014,7 @@ data_0205d0d0: @ 0x0205d0d0
 data_0205d0d4: @ 0x0205d0d4
 	.word 0x020f845c
 data_0205d0d8: @ 0x0205d0d8
-	.word 0x02095e78
+	.word data_02095e78
 data_0205d0dc: @ 0x0205d0dc
 	.word data_0209653c
 data_0205d0e0: @ 0x0205d0e0
@@ -1146,7 +1146,7 @@ Obj0E3_Ctor: @ 0x0205d158
 data_0205d1d0: @ 0x0205d1d0
 	.word 0x020ef9e0
 data_0205d1d4: @ 0x0205d1d4
-	.word 0x02095e78
+	.word data_02095e78
 data_0205d1d8: @ 0x0205d1d8
 	.word 0x020efa0c
 data_0205d1dc: @ 0x0205d1dc
@@ -1202,7 +1202,7 @@ data_0205d23c: @ 0x0205d23c
 data_0205d240: @ 0x0205d240
 	.word 0x020efb04
 data_0205d244: @ 0x0205d244
-	.word 0x02095e78
+	.word data_02095e78
 data_0205d248: @ 0x0205d248
 	.word data_0209653c
 data_0205d24c: @ 0x0205d24c
@@ -1241,7 +1241,7 @@ data_0205d288: @ 0x0205d288
 data_0205d28c: @ 0x0205d28c
 	.word 0x020efbf4
 data_0205d290: @ 0x0205d290
-	.word 0x02095e78
+	.word data_02095e78
 data_0205d294: @ 0x0205d294
 	.word data_0209653c
 data_0205d298: @ 0x0205d298
@@ -1280,7 +1280,7 @@ data_0205d2d4: @ 0x0205d2d4
 data_0205d2d8: @ 0x0205d2d8
 	.word 0x020efce4
 data_0205d2dc: @ 0x0205d2dc
-	.word 0x02095e78
+	.word data_02095e78
 data_0205d2e0: @ 0x0205d2e0
 	.word data_0209653c
 data_0205d2e4: @ 0x0205d2e4
@@ -1319,7 +1319,7 @@ data_0205d320: @ 0x0205d320
 data_0205d324: @ 0x0205d324
 	.word 0x020efdb0
 data_0205d328: @ 0x0205d328
-	.word 0x02095e78
+	.word data_02095e78
 data_0205d32c: @ 0x0205d32c
 	.word data_0209653c
 data_0205d330: @ 0x0205d330
@@ -1373,7 +1373,7 @@ data_0205d38c: @ 0x0205d38c
 data_0205d390: @ 0x0205d390
 	.word 0x020eff04
 data_0205d394: @ 0x0205d394
-	.word 0x02095e78
+	.word data_02095e78
 data_0205d398: @ 0x0205d398
 	.word data_0209653c
 data_0205d39c: @ 0x0205d39c
@@ -1500,7 +1500,7 @@ Obj156_Ctor: @ 0x0205d42c
 data_0205d488: @ 0x0205d488
 	.word data_02097528
 data_0205d48c: @ 0x0205d48c
-	.word 0x02095e78
+	.word data_02095e78
 data_0205d490: @ 0x0205d490
 	.word data_0209653c
 data_0205d494: @ 0x0205d494
@@ -1554,7 +1554,7 @@ data_0205d4f0: @ 0x0205d4f0
 data_0205d4f4: @ 0x0205d4f4
 	.word 0x020f0510
 data_0205d4f8: @ 0x0205d4f8
-	.word 0x02095e78
+	.word data_02095e78
 data_0205d4fc: @ 0x0205d4fc
 	.word data_0209653c
 data_0205d500: @ 0x0205d500
@@ -1593,7 +1593,7 @@ data_0205d53c: @ 0x0205d53c
 data_0205d540: @ 0x0205d540
 	.word 0x020f072c
 data_0205d544: @ 0x0205d544
-	.word 0x02095e78
+	.word data_02095e78
 data_0205d548: @ 0x0205d548
 	.word data_0209653c
 data_0205d54c: @ 0x0205d54c
@@ -1707,7 +1707,7 @@ data_0205d614: @ 0x0205d614
 data_0205d618: @ 0x0205d618
 	.word 0x020f0804
 data_0205d61c: @ 0x0205d61c
-	.word 0x02095e40
+	.word data_02095e40
 data_0205d620: @ 0x0205d620
 	.word data_0209d4dc
 data_0205d624: @ 0x0205d624
@@ -1781,7 +1781,7 @@ data_0205d698: @ 0x0205d698
 data_0205d69c: @ 0x0205d69c
 	.word data_02096918
 data_0205d6a0: @ 0x0205d6a0
-	.word 0x02096c60
+	.word data_02096c60
 data_0205d6a4: @ 0x0205d6a4
 	.word data_02096c8c
 
@@ -1797,7 +1797,7 @@ Obj11E_Ctor: @ 0x0205d6a8
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0205d6bc: @ 0x0205d6bc
-	.word 0x0209668c
+	.word data_0209668c
 data_0205d6c0: @ 0x0205d6c0
 	.word data_020966b8
 

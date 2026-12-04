@@ -6949,7 +6949,7 @@ ov00_func_020e81c0: @ 0x020e81c0
 	ldr r0, [r4, #8]
 	cmp r0, #5
 	bls .Lov00_020e81f6
-	bl ov00_func_020e89fc
+	bl .Lov00_020e89fc
 .Lov00_020e81f6:
 	adds r0, r0, r0
 	add r0, pc
@@ -6957,7 +6957,7 @@ ov00_func_020e81c0: @ 0x020e81c0
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	add pc, r0
-	.short 0x07f8 @ case 0 -> ov00_func_020e89fc
+	.short 0x07f8 @ case 0 -> .Lov00_020e89fc
 	.short 0x000a @ case 1 -> .Lov00_020e820e
 	.short 0x018c @ case 2 -> .Lov00_020e8390
 	.short 0x027a @ case 3 -> .Lov00_020e847e
@@ -7030,7 +7030,7 @@ ov00_func_020e81c0: @ 0x020e81c0
 	strb r1, [r0]
 	movs r0, #2
 	str r0, [r4, #8]
-	b ov00_func_020e89fc
+	b .Lov00_020e89fc
 .Lov00_020e8298:
 	movs r0, #0xd0
 	movs r1, #0x18
@@ -7096,7 +7096,7 @@ ov00_func_020e81c0: @ 0x020e81c0
 	ble .Lov00_020e8322
 	movs r0, #2
 	str r0, [r4, #8]
-	b ov00_func_020e89fc
+	b .Lov00_020e89fc
 .Lov00_020e8322:
 	cmp r5, #0
 	beq .Lov00_020e832e
@@ -7105,7 +7105,7 @@ ov00_func_020e81c0: @ 0x020e81c0
 	cmp r0, #0
 	beq .Lov00_020e8330
 .Lov00_020e832e:
-	b ov00_func_020e89fc
+	b .Lov00_020e89fc
 .Lov00_020e8330:
 	bl Net_IsConnected
 	cmp r0, #0
@@ -7157,7 +7157,7 @@ ov00_func_020e81c0: @ 0x020e81c0
 	blx r2
 	movs r0, #0
 	str r0, [r4, #0x20]
-	b ov00_func_020e89fc
+	b .Lov00_020e89fc
 .Lov00_020e8390:
 	cmp r5, #0
 	beq .Lov00_020e83f4
@@ -7283,7 +7283,7 @@ ov00_func_020e81c0: @ 0x020e81c0
 	ldrsh r0, [r4, r0]
 	adds3 r0, r0, 1
 	strh r0, [r4]
-	b ov00_func_020e89fc
+	b .Lov00_020e89fc
 .Lov00_020e847e:
 	cmp r5, #0
 	beq .Lov00_020e8496
@@ -7324,7 +7324,7 @@ ov00_func_020e81c0: @ 0x020e81c0
 	cmp r0, #0
 	bne .Lov00_020e84d0
 .Lov00_020e84ce:
-	b ov00_func_020e89fc
+	b .Lov00_020e89fc
 .Lov00_020e84d0:
 	movs r0, #0x1b
 	movs r1, #4
@@ -7332,7 +7332,7 @@ ov00_func_020e81c0: @ 0x020e81c0
 	bl Hud_Send
 	movs r0, #4
 	str r0, [r4, #8]
-	b ov00_func_020e89fc
+	b .Lov00_020e89fc
 .Lov00_020e84e0:
 	ldr r0, ov00_data_020e84f8 @ =0x027e0ba4
 	b .Lov00_020e8530
@@ -7720,7 +7720,7 @@ ov00_data_020e852c: @ 0x020e852c
 	ldrsh r0, [r4, r0]
 	adds3 r0, r0, 1
 	strh r0, [r4]
-	b ov00_func_020e89fc
+	b .Lov00_020e89fc
 .Lov00_020e8812:
 	cmp r5, #0
 	beq .Lov00_020e883e
@@ -7792,7 +7792,7 @@ ov00_data_020e852c: @ 0x020e852c
 	blx Fader_IsFading
 	cmp r0, #0
 	beq .Lov00_020e88a2
-	b ov00_func_020e89fc
+	b .Lov00_020e89fc
 .Lov00_020e88a2:
 	ldr r0, ov00_data_020e8934 @ =0x027e0ba4
 	ldr r1, [r4, #0x10]
@@ -7803,7 +7803,7 @@ ov00_data_020e852c: @ 0x020e852c
 	ldrsh r0, [r4, r0]
 	adds3 r0, r0, 1
 	strh r0, [r4]
-	b ov00_func_020e89fc
+	b .Lov00_020e89fc
 .Lov00_020e88ba:
 	cmp r0, #1
 	bne .Lov00_020e894e
@@ -7877,7 +7877,7 @@ ov00_data_020e8938: @ 0x020e8938
 	ldrsh r0, [r4, r0]
 	adds3 r0, r0, 1
 	strh r0, [r4]
-	b ov00_func_020e89fc
+	b .Lov00_020e89fc
 .Lov00_020e894e:
 	cmp r0, #2
 	bne .Lov00_020e89e8
@@ -7949,20 +7949,18 @@ ov00_data_020e8938: @ 0x020e8938
 	ldrsh r0, [r4, r0]
 	adds3 r0, r0, 1
 	strh r0, [r4]
-	b ov00_func_020e89fc
+	b .Lov00_020e89fc
 .Lov00_020e89e8:
 	ldr r0, [r4, #0x1c]
 	cmp r0, #0
-	bne ov00_func_020e89fc
+	bne .Lov00_020e89fc
 	ldr r0, [sp, #8]
 	blx Fader_IsFading
 	cmp r0, #0
-	bne ov00_func_020e89fc
+	bne .Lov00_020e89fc
 	movs r0, #6
 	str r0, [r4, #8]
-
-	thumb_func_start ov00_func_020e89fc
-ov00_func_020e89fc: @ 0x020e89fc
+.Lov00_020e89fc:
 	movs r0, #0
 	add sp, #0x24
 	pop {r4, r5, r6, r7, pc}

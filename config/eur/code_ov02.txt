@@ -1,0 +1,5 @@
+# extra code entry points: <address> arm|thumb
+# <address> label: a Thumb `bl`/`b` long branch target inside a function, not a function start
+0x020ea892 label
+0x020ef8f8 label
+0x020f0d9c label

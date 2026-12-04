@@ -40,7 +40,6 @@ ov00_func_020e80b8 0x020e80b8 thumb
 ov00_func_020e80c4 0x020e80c4 thumb
 ov00_func_020e8130 0x020e8130 thumb
 ov00_func_020e81c0 0x020e81c0 thumb
-ov00_func_020e89fc 0x020e89fc thumb
 ov00_func_020e8a20 0x020e8a20 thumb
 ov00_func_020e8bd0 0x020e8bd0 thumb
 ov00_func_020e8dc0 0x020e8dc0 thumb

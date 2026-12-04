@@ -7576,8 +7576,8 @@ ov05_data_0212951c: @ 0x0212951c
 ov05_data_02129520: @ 0x02129520
 	.word 0x000013b0
 
-	thumb_func_start ov05_func_02129524
-ov05_func_02129524: @ 0x02129524
+	thumb_func_start Parent_get_child_data_kind
+Parent_get_child_data_kind: @ 0x02129524
 	ldr r0, ov05_data_02129530 @ =0x021470cc
 	ldr r1, [r0]
 	ldr r0, ov05_data_02129534 @ =0x00000144
@@ -7589,8 +7589,8 @@ ov05_data_02129530: @ 0x02129530
 ov05_data_02129534: @ 0x02129534
 	.word 0x00000144
 
-	thumb_func_start ov05_func_02129538
-ov05_func_02129538: @ 0x02129538
+	thumb_func_start Parent_data_receive_progress
+Parent_data_receive_progress: @ 0x02129538
 	push {r4, r5, r6, r7}
 	sub sp, #8
 	movs r6, #0
@@ -7684,8 +7684,8 @@ ov05_data_021295e0: @ 0x021295e0
 ov05_data_021295e4: @ 0x021295e4
 	.word 0x00000202
 
-	thumb_func_start ov05_func_021295e8
-ov05_func_021295e8: @ 0x021295e8
+	thumb_func_start Parent_StepDataShare
+Parent_StepDataShare: @ 0x021295e8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r3, ov05_data_021296d4 @ =0x021470cc
@@ -7965,8 +7965,8 @@ _DWCi_MOV_MovUserID: @ 0x0212979c
 	ldr r3, [r4, r2]
 	lsls r2, r6, #6
 	adds r2, r3, r2
-	bl ov05_func_021295e8
-	bl ov05_func_02129538
+	bl Parent_StepDataShare
+	bl Parent_data_receive_progress
 	ldr r0, ov05_data_021298d8 @ =0x021470cc
 	ldr r2, [r0]
 	ldr r0, ov05_data_021298ec @ =0x00000a90
@@ -7983,14 +7983,14 @@ _DWCi_MOV_MovUserID: @ 0x0212979c
 	strb r0, [r1]
 	pop {r4, r5, r6, pc}
 .Lov05_02129820:
-	bl ov05_func_02129524
+	bl Parent_get_child_data_kind
 	cmp r0, #0x10
 	beq .Lov05_02129830
-	bl ov05_func_02129524
+	bl Parent_get_child_data_kind
 	cmp r0, #0x20
 	bne .Lov05_02129840
 .Lov05_02129830:
-	bl ov05_func_02129524
+	bl Parent_get_child_data_kind
 	movs r2, #0xa
 	ldr r0, ov05_data_021298d8 @ =0x021470cc
 	ldr r1, [r0]
@@ -7998,7 +7998,7 @@ _DWCi_MOV_MovUserID: @ 0x0212979c
 	strb r2, [r1, r0]
 	pop {r4, r5, r6, pc}
 .Lov05_02129840:
-	bl ov05_func_02129524
+	bl Parent_get_child_data_kind
 	cmp r0, #0x40
 	bne .Lov05_02129854
 	movs r2, #0xb
@@ -8008,7 +8008,7 @@ _DWCi_MOV_MovUserID: @ 0x0212979c
 	strb r2, [r1, r0]
 	pop {r4, r5, r6, pc}
 .Lov05_02129854:
-	bl ov05_func_02129524
+	bl Parent_get_child_data_kind
 	cmp r0, #0xff
 	bne .Lov05_02129868
 	movs r2, #0x1b
@@ -8018,7 +8018,7 @@ _DWCi_MOV_MovUserID: @ 0x0212979c
 	strb r2, [r1, r0]
 	pop {r4, r5, r6, pc}
 .Lov05_02129868:
-	bl ov05_func_02129524
+	bl Parent_get_child_data_kind
 	cmp r0, #0x50
 	bne .Lov05_0212987c
 	movs r2, #0x15
@@ -8028,7 +8028,7 @@ _DWCi_MOV_MovUserID: @ 0x0212979c
 	strb r2, [r1, r0]
 	pop {r4, r5, r6, pc}
 .Lov05_0212987c:
-	bl ov05_func_02129524
+	bl Parent_get_child_data_kind
 	cmp r0, #0x60
 	bne .Lov05_02129890
 	movs r2, #0x18
@@ -8038,7 +8038,7 @@ _DWCi_MOV_MovUserID: @ 0x0212979c
 	strb r2, [r1, r0]
 	pop {r4, r5, r6, pc}
 .Lov05_02129890:
-	bl ov05_func_02129524
+	bl Parent_get_child_data_kind
 	cmp r0, #0x70
 	bne .Lov05_021298a4
 	movs r2, #0x1b
@@ -8048,7 +8048,7 @@ _DWCi_MOV_MovUserID: @ 0x0212979c
 	strb r2, [r1, r0]
 	pop {r4, r5, r6, pc}
 .Lov05_021298a4:
-	bl ov05_func_02129524
+	bl Parent_get_child_data_kind
 	cmp r0, #0
 	bne .Lov05_021298b8
 	movs r2, #8
@@ -8058,7 +8058,7 @@ _DWCi_MOV_MovUserID: @ 0x0212979c
 	strb r2, [r1, r0]
 	pop {r4, r5, r6, pc}
 .Lov05_021298b8:
-	bl ov05_func_02129524
+	bl Parent_get_child_data_kind
 	cmp r0, #0xbd
 	bne .Lov05_021298cc
 	movs r2, #9

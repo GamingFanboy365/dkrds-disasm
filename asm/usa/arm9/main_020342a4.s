@@ -997,7 +997,7 @@ data_02034a8c: @ 0x02034a8c
 data_02034a90: @ 0x02034a90
 	.word data_02097d80
 data_02034a94: @ 0x02034a94
-	.word 0x02095e78
+	.word data_02095e78
 data_02034a98: @ 0x02034a98
 	.word data_0209653c
 data_02034a9c: @ 0x02034a9c

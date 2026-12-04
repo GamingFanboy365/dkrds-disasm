@@ -5992,7 +5992,7 @@ RootScene_Update: @ 0x0204757c
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	add pc, r0
-	.short 0x0cc4 @ case 0 -> func_02048304
+	.short 0x0cc4 @ case 0 -> .L02048304
 	.short 0x000e @ case 1 -> .L0204764e
 	.short 0x0294 @ case 2 -> .L020478d4
 	.short 0x041c @ case 3 -> .L02047a5c
@@ -6007,7 +6007,7 @@ RootScene_Update: @ 0x0204757c
 	cmp r0, #0
 	beq .L0204765c
 .L02047658:
-	bl func_02048304
+	bl .L02048304
 .L0204765c:
 	adds r0, r4, #0
 	movs r1, #0
@@ -6252,7 +6252,7 @@ RootScene_Update: @ 0x0204757c
 	adds r0, r4, #0
 	adds r0, #0xb8
 	str r1, [r0]
-	bl func_02048304
+	bl .L02048304
 .L02047844:
 	adds r0, r4, #0
 	movs r1, #3
@@ -6277,13 +6277,13 @@ RootScene_Update: @ 0x0204757c
 	ldrb r1, [r0, #3]
 	cmp r1, #0
 	bne .L02047876
-	bl func_02048304
+	bl .L02048304
 .L02047876:
 	movs r1, #0
 	strb r1, [r0, #3]
 	ldr r0, data_020478b8 @ =0x020d4e04
 	bl FS_StartOverlay
-	bl func_02048304
+	bl .L02048304
 data_02047884: @ 0x02047884
 	.word 0x027e0b84
 data_02047888: @ 0x02047888
@@ -6476,7 +6476,7 @@ data_020478d0: @ 0x020478d0
 .L02047a12:
 	cmp r7, #0
 	bne .L02047a1a
-	bl func_02048304
+	bl .L02048304
 .L02047a1a:
 	ldr r0, data_02047be4 @ =0x020d4db8
 	ldrb r1, [r0, #2]
@@ -6508,7 +6508,7 @@ data_020478d0: @ 0x020478d0
 	adds r0, r4, #0
 	adds r0, #0xb8
 	str r1, [r0]
-	bl func_02048304
+	bl .L02048304
 .L02047a5c:
 	bl func_0200e154
 	movs r5, #0
@@ -6844,7 +6844,7 @@ data_02047c3c: @ 0x02047c3c
 	adds r0, r4, #0
 	adds r0, #0xb8
 	str r1, [r0]
-	b func_02048304
+	b .L02048304
 .L02047d12:
 	adds r0, r4, #0
 	adds r0, #0x98
@@ -6873,7 +6873,7 @@ data_02047c3c: @ 0x02047c3c
 	adds r0, r4, #0
 	adds r0, #0xb8
 	str r1, [r0]
-	b func_02048304
+	b .L02048304
 .L02047d4a:
 	ldr r0, data_02047f88 @ =0x020d3540
 	ldr r0, [r0]
@@ -7217,7 +7217,7 @@ data_02047f94: @ 0x02047f94
 	adds r0, r4, #0
 	adds r0, #0xb8
 	str r1, [r0]
-	b func_02048304
+	b .L02048304
 .L02048002:
 	bl func_0200dff8
 	adds r1, r4, #0
@@ -7228,7 +7228,7 @@ data_02047f94: @ 0x02047f94
 	bl OS_IsThreadTerminated
 	cmp r0, #0
 	bne .L0204801a
-	b func_02048304
+	b .L02048304
 .L0204801a:
 	ldr r0, data_020482c0 @ =0x027e0b84
 	ldrb r0, [r0]
@@ -7250,7 +7250,7 @@ data_02047f94: @ 0x02047f94
 	adds r0, r4, #0
 	adds r0, #0xb8
 	str r1, [r0]
-	b func_02048304
+	b .L02048304
 .L02048042:
 	adds r0, r4, #0
 	movs r1, #5
@@ -7263,7 +7263,7 @@ data_02047f94: @ 0x02047f94
 	adds r0, r4, #0
 	adds r0, #0xb8
 	str r1, [r0]
-	b func_02048304
+	b .L02048304
 .L0204805a:
 	adds r0, r4, #0
 	adds r0, #0x98
@@ -7416,7 +7416,7 @@ data_02047f94: @ 0x02047f94
 .L0204819a:
 	cmp r6, #0
 	bne .L020481a0
-	b func_02048304
+	b .L02048304
 .L020481a0:
 	adds r0, r4, #0
 	movs r1, #6
@@ -7429,7 +7429,7 @@ data_02047f94: @ 0x02047f94
 	adds r0, r4, #0
 	adds r0, #0xb8
 	str r1, [r0]
-	b func_02048304
+	b .L02048304
 .L020481b8:
 	adds r0, r4, #0
 	adds r0, #0x98
@@ -7458,7 +7458,7 @@ data_02047f94: @ 0x02047f94
 	movs r1, #1
 	adds r0, #0x98
 	str r1, [r0]
-	b func_02048304
+	b .L02048304
 .L020481f4:
 	adds r0, r4, #0
 	adds r0, #0xbc
@@ -7476,13 +7476,13 @@ data_02047f94: @ 0x02047f94
 	adds r0, r4, #0
 	adds r0, #0xb8
 	str r1, [r0]
-	b func_02048304
+	b .L02048304
 .L02048218:
 	bl func_0200dff8
 	adds r1, r4, #0
 	adds r1, #0xb8
 	str r0, [r1]
-	b func_02048304
+	b .L02048304
 .L02048224:
 	adds r0, r4, #0
 	adds r0, #0x98
@@ -7510,15 +7510,15 @@ data_02047f94: @ 0x02047f94
 	ldr r0, data_020482c4 @ =0x027e0b78
 	ldrb r0, [r0]
 	cmp r0, #0
-	beq func_02048304
+	beq .L02048304
 	bl Net_IsConnected
 	cmp r0, #0
-	beq func_02048304
+	beq .L02048304
 	bl func_02009378
 	cmp r0, #0
-	bne func_02048304
+	bne .L02048304
 	bl func_02009364
-	b func_02048304
+	b .L02048304
 .L02048274:
 	ldr r0, data_020482c4 @ =0x027e0b78
 	ldrb r0, [r0]
@@ -7534,11 +7534,11 @@ data_02047f94: @ 0x02047f94
 .L02048290:
 	bl Net_IsConnected
 	cmp r0, #0
-	bne func_02048304
+	bne .L02048304
 	adds r0, r4, #0
 	blx Fader_IsFading
 	cmp r0, #0
-	bne func_02048304
+	bne .L02048304
 	bl func_0203ecf8
 	ldr r0, data_020482dc @ =0x020d3564
 	movs r1, #4
@@ -7577,18 +7577,16 @@ data_020482e4: @ 0x020482e4
 	str r1, [r0]
 	movs r0, #0xb
 	bl func_0203f990
-	b func_02048304
+	b .L02048304
 .L020482f2:
 	adds r0, r4, #0
 	blx Fader_IsFading
 	cmp r0, #0
-	bne func_02048304
+	bne .L02048304
 	ldr r0, data_020485bc @ =0x020d3540
 	ldr r0, [r0]
 	bl func_0203f990
-
-	thumb_func_start func_02048304
-func_02048304: @ 0x02048304
+.L02048304:
 	adds r0, r4, #0
 	adds r0, #0xa2
 	ldrb r0, [r0]

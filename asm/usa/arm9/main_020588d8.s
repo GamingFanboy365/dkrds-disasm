@@ -3901,7 +3901,7 @@ Object_CreateByType: @ 0x0205a5e0
 	ldr r1, data_0205a90c @ =0x0000015e
 	cmp r0, r1
 	bls .L0205a5ec
-	bl func_0205b5d6
+	bl .L0205b5d6
 .L0205a5ec:
 	adds r0, r0, r0
 	add r0, pc
@@ -3909,77 +3909,77 @@ Object_CreateByType: @ 0x0205a5e0
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	add pc, r0
-	.short 0x0fdc @ case 0 -> func_0205b5d6
-	.short 0x0fdc @ case 1 -> func_0205b5d6
+	.short 0x0fdc @ case 0 -> .L0205b5d6
+	.short 0x0fdc @ case 1 -> .L0205b5d6
 	.short 0x0956 @ case 2 -> .L0205af50
-	.short 0x0fdc @ case 3 -> func_0205b5d6
-	.short 0x0fdc @ case 4 -> func_0205b5d6
-	.short 0x0fdc @ case 5 -> func_0205b5d6
-	.short 0x0fdc @ case 6 -> func_0205b5d6
-	.short 0x0fdc @ case 7 -> func_0205b5d6
-	.short 0x0fdc @ case 8 -> func_0205b5d6
-	.short 0x0fdc @ case 9 -> func_0205b5d6
-	.short 0x0fdc @ case 10 -> func_0205b5d6
+	.short 0x0fdc @ case 3 -> .L0205b5d6
+	.short 0x0fdc @ case 4 -> .L0205b5d6
+	.short 0x0fdc @ case 5 -> .L0205b5d6
+	.short 0x0fdc @ case 6 -> .L0205b5d6
+	.short 0x0fdc @ case 7 -> .L0205b5d6
+	.short 0x0fdc @ case 8 -> .L0205b5d6
+	.short 0x0fdc @ case 9 -> .L0205b5d6
+	.short 0x0fdc @ case 10 -> .L0205b5d6
 	.short 0x07e2 @ case 11 -> .L0205addc
-	.short 0x0fdc @ case 12 -> func_0205b5d6
-	.short 0x0fdc @ case 13 -> func_0205b5d6
-	.short 0x0fdc @ case 14 -> func_0205b5d6
-	.short 0x0fdc @ case 15 -> func_0205b5d6
-	.short 0x0fdc @ case 16 -> func_0205b5d6
-	.short 0x0fdc @ case 17 -> func_0205b5d6
-	.short 0x0fdc @ case 18 -> func_0205b5d6
-	.short 0x0fdc @ case 19 -> func_0205b5d6
-	.short 0x0fdc @ case 20 -> func_0205b5d6
-	.short 0x0fdc @ case 21 -> func_0205b5d6
-	.short 0x0fdc @ case 22 -> func_0205b5d6
-	.short 0x0fdc @ case 23 -> func_0205b5d6
-	.short 0x0fdc @ case 24 -> func_0205b5d6
-	.short 0x0fdc @ case 25 -> func_0205b5d6
-	.short 0x0fdc @ case 26 -> func_0205b5d6
-	.short 0x0fdc @ case 27 -> func_0205b5d6
-	.short 0x0fdc @ case 28 -> func_0205b5d6
-	.short 0x0fdc @ case 29 -> func_0205b5d6
-	.short 0x0fdc @ case 30 -> func_0205b5d6
-	.short 0x0fdc @ case 31 -> func_0205b5d6
-	.short 0x0fdc @ case 32 -> func_0205b5d6
-	.short 0x0fdc @ case 33 -> func_0205b5d6
-	.short 0x0fdc @ case 34 -> func_0205b5d6
-	.short 0x0fdc @ case 35 -> func_0205b5d6
-	.short 0x0fdc @ case 36 -> func_0205b5d6
-	.short 0x0fdc @ case 37 -> func_0205b5d6
-	.short 0x0fdc @ case 38 -> func_0205b5d6
-	.short 0x0fdc @ case 39 -> func_0205b5d6
-	.short 0x0fdc @ case 40 -> func_0205b5d6
+	.short 0x0fdc @ case 12 -> .L0205b5d6
+	.short 0x0fdc @ case 13 -> .L0205b5d6
+	.short 0x0fdc @ case 14 -> .L0205b5d6
+	.short 0x0fdc @ case 15 -> .L0205b5d6
+	.short 0x0fdc @ case 16 -> .L0205b5d6
+	.short 0x0fdc @ case 17 -> .L0205b5d6
+	.short 0x0fdc @ case 18 -> .L0205b5d6
+	.short 0x0fdc @ case 19 -> .L0205b5d6
+	.short 0x0fdc @ case 20 -> .L0205b5d6
+	.short 0x0fdc @ case 21 -> .L0205b5d6
+	.short 0x0fdc @ case 22 -> .L0205b5d6
+	.short 0x0fdc @ case 23 -> .L0205b5d6
+	.short 0x0fdc @ case 24 -> .L0205b5d6
+	.short 0x0fdc @ case 25 -> .L0205b5d6
+	.short 0x0fdc @ case 26 -> .L0205b5d6
+	.short 0x0fdc @ case 27 -> .L0205b5d6
+	.short 0x0fdc @ case 28 -> .L0205b5d6
+	.short 0x0fdc @ case 29 -> .L0205b5d6
+	.short 0x0fdc @ case 30 -> .L0205b5d6
+	.short 0x0fdc @ case 31 -> .L0205b5d6
+	.short 0x0fdc @ case 32 -> .L0205b5d6
+	.short 0x0fdc @ case 33 -> .L0205b5d6
+	.short 0x0fdc @ case 34 -> .L0205b5d6
+	.short 0x0fdc @ case 35 -> .L0205b5d6
+	.short 0x0fdc @ case 36 -> .L0205b5d6
+	.short 0x0fdc @ case 37 -> .L0205b5d6
+	.short 0x0fdc @ case 38 -> .L0205b5d6
+	.short 0x0fdc @ case 39 -> .L0205b5d6
+	.short 0x0fdc @ case 40 -> .L0205b5d6
 	.short 0x0910 @ case 41 -> .L0205af0a
-	.short 0x0fdc @ case 42 -> func_0205b5d6
+	.short 0x0fdc @ case 42 -> .L0205b5d6
 	.short 0x098c @ case 43 -> .L0205af86
-	.short 0x0fdc @ case 44 -> func_0205b5d6
-	.short 0x0fdc @ case 45 -> func_0205b5d6
-	.short 0x0fdc @ case 46 -> func_0205b5d6
+	.short 0x0fdc @ case 44 -> .L0205b5d6
+	.short 0x0fdc @ case 45 -> .L0205b5d6
+	.short 0x0fdc @ case 46 -> .L0205b5d6
 	.short 0x089c @ case 47 -> .L0205ae96
 	.short 0x089c @ case 48 -> .L0205ae96
 	.short 0x089c @ case 49 -> .L0205ae96
 	.short 0x089c @ case 50 -> .L0205ae96
-	.short 0x0fdc @ case 51 -> func_0205b5d6
-	.short 0x0fdc @ case 52 -> func_0205b5d6
-	.short 0x0fdc @ case 53 -> func_0205b5d6
+	.short 0x0fdc @ case 51 -> .L0205b5d6
+	.short 0x0fdc @ case 52 -> .L0205b5d6
+	.short 0x0fdc @ case 53 -> .L0205b5d6
 	.short 0x0934 @ case 54 -> .L0205af2e
-	.short 0x0fdc @ case 55 -> func_0205b5d6
+	.short 0x0fdc @ case 55 -> .L0205b5d6
 	.short 0x09c2 @ case 56 -> .L0205afbc
-	.short 0x0fdc @ case 57 -> func_0205b5d6
+	.short 0x0fdc @ case 57 -> .L0205b5d6
 	.short 0x09b0 @ case 58 -> .L0205afaa
 	.short 0x09e2 @ case 59 -> .L0205afdc
 	.short 0x09f4 @ case 60 -> .L0205afee
 	.short 0x0a04 @ case 61 -> .L0205affe
 	.short 0x09d2 @ case 62 -> .L0205afcc
 	.short 0x0838 @ case 63 -> .L0205ae32
-	.short 0x0fdc @ case 64 -> func_0205b5d6
+	.short 0x0fdc @ case 64 -> .L0205b5d6
 	.short 0x0a64 @ case 65 -> .L0205b05e
 	.short 0x0c24 @ case 66 -> .L0205b21e
-	.short 0x0fdc @ case 67 -> func_0205b5d6
+	.short 0x0fdc @ case 67 -> .L0205b5d6
 	.short 0x0b00 @ case 68 -> .L0205b0fa
 	.short 0x0b12 @ case 69 -> .L0205b10c
-	.short 0x0fdc @ case 70 -> func_0205b5d6
+	.short 0x0fdc @ case 70 -> .L0205b5d6
 	.short 0x0806 @ case 71 -> .L0205ae00
 	.short 0x0b9c @ case 72 -> .L0205b196
 	.short 0x0b9c @ case 73 -> .L0205b196
@@ -4009,38 +4009,38 @@ Object_CreateByType: @ 0x0205a5e0
 	.short 0x0c14 @ case 97 -> .L0205b20e
 	.short 0x0910 @ case 98 -> .L0205af0a
 	.short 0x0910 @ case 99 -> .L0205af0a
-	.short 0x0fdc @ case 100 -> func_0205b5d6
-	.short 0x0fdc @ case 101 -> func_0205b5d6
-	.short 0x0fdc @ case 102 -> func_0205b5d6
-	.short 0x0fdc @ case 103 -> func_0205b5d6
+	.short 0x0fdc @ case 100 -> .L0205b5d6
+	.short 0x0fdc @ case 101 -> .L0205b5d6
+	.short 0x0fdc @ case 102 -> .L0205b5d6
+	.short 0x0fdc @ case 103 -> .L0205b5d6
 	.short 0x08ec @ case 104 -> .L0205aee6
-	.short 0x0fdc @ case 105 -> func_0205b5d6
-	.short 0x0fdc @ case 106 -> func_0205b5d6
-	.short 0x0fdc @ case 107 -> func_0205b5d6
-	.short 0x0fdc @ case 108 -> func_0205b5d6
-	.short 0x0fdc @ case 109 -> func_0205b5d6
-	.short 0x0fdc @ case 110 -> func_0205b5d6
-	.short 0x0fdc @ case 111 -> func_0205b5d6
-	.short 0x0fdc @ case 112 -> func_0205b5d6
-	.short 0x0fdc @ case 113 -> func_0205b5d6
-	.short 0x0fdc @ case 114 -> func_0205b5d6
+	.short 0x0fdc @ case 105 -> .L0205b5d6
+	.short 0x0fdc @ case 106 -> .L0205b5d6
+	.short 0x0fdc @ case 107 -> .L0205b5d6
+	.short 0x0fdc @ case 108 -> .L0205b5d6
+	.short 0x0fdc @ case 109 -> .L0205b5d6
+	.short 0x0fdc @ case 110 -> .L0205b5d6
+	.short 0x0fdc @ case 111 -> .L0205b5d6
+	.short 0x0fdc @ case 112 -> .L0205b5d6
+	.short 0x0fdc @ case 113 -> .L0205b5d6
+	.short 0x0fdc @ case 114 -> .L0205b5d6
 	.short 0x097a @ case 115 -> .L0205af74
 	.short 0x0c8e @ case 116 -> .L0205b288
 	.short 0x0ca0 @ case 117 -> .L0205b29a
-	.short 0x0fdc @ case 118 -> func_0205b5d6
-	.short 0x0fdc @ case 119 -> func_0205b5d6
-	.short 0x0fdc @ case 120 -> func_0205b5d6
-	.short 0x0fdc @ case 121 -> func_0205b5d6
-	.short 0x0fdc @ case 122 -> func_0205b5d6
-	.short 0x0fdc @ case 123 -> func_0205b5d6
-	.short 0x0fdc @ case 124 -> func_0205b5d6
-	.short 0x0fdc @ case 125 -> func_0205b5d6
-	.short 0x0fdc @ case 126 -> func_0205b5d6
-	.short 0x0fdc @ case 127 -> func_0205b5d6
-	.short 0x0fdc @ case 128 -> func_0205b5d6
-	.short 0x0fdc @ case 129 -> func_0205b5d6
-	.short 0x0fdc @ case 130 -> func_0205b5d6
-	.short 0x0fdc @ case 131 -> func_0205b5d6
+	.short 0x0fdc @ case 118 -> .L0205b5d6
+	.short 0x0fdc @ case 119 -> .L0205b5d6
+	.short 0x0fdc @ case 120 -> .L0205b5d6
+	.short 0x0fdc @ case 121 -> .L0205b5d6
+	.short 0x0fdc @ case 122 -> .L0205b5d6
+	.short 0x0fdc @ case 123 -> .L0205b5d6
+	.short 0x0fdc @ case 124 -> .L0205b5d6
+	.short 0x0fdc @ case 125 -> .L0205b5d6
+	.short 0x0fdc @ case 126 -> .L0205b5d6
+	.short 0x0fdc @ case 127 -> .L0205b5d6
+	.short 0x0fdc @ case 128 -> .L0205b5d6
+	.short 0x0fdc @ case 129 -> .L0205b5d6
+	.short 0x0fdc @ case 130 -> .L0205b5d6
+	.short 0x0fdc @ case 131 -> .L0205b5d6
 	.short 0x05b0 @ case 132 -> .L0205abaa
 	.short 0x058a @ case 133 -> .L0205ab84
 	.short 0x0838 @ case 134 -> .L0205ae32
@@ -4092,30 +4092,30 @@ Object_CreateByType: @ 0x0205a5e0
 	.short 0x0b78 @ case 180 -> .L0205b172
 	.short 0x0838 @ case 181 -> .L0205ae32
 	.short 0x0816 @ case 182 -> .L0205ae10
-	.short 0x0fdc @ case 183 -> func_0205b5d6
+	.short 0x0fdc @ case 183 -> .L0205b5d6
 	.short 0x0aa8 @ case 184 -> .L0205b0a2
-	.short 0x0fdc @ case 185 -> func_0205b5d6
+	.short 0x0fdc @ case 185 -> .L0205b5d6
 	.short 0x0ab8 @ case 186 -> .L0205b0b2
 	.short 0x0a74 @ case 187 -> .L0205b06e
 	.short 0x0c36 @ case 188 -> .L0205b230
-	.short 0x0fdc @ case 189 -> func_0205b5d6
-	.short 0x0fdc @ case 190 -> func_0205b5d6
+	.short 0x0fdc @ case 189 -> .L0205b5d6
+	.short 0x0fdc @ case 190 -> .L0205b5d6
 	.short 0x0bae @ case 191 -> .L0205b1a8
 	.short 0x07f4 @ case 192 -> .L0205adee
-	.short 0x0fdc @ case 193 -> func_0205b5d6
+	.short 0x0fdc @ case 193 -> .L0205b5d6
 	.short 0x0f00 @ case 194 -> .L0205b4fa
 	.short 0x0db6 @ case 195 -> .L0205b3b0
-	.short 0x0fdc @ case 196 -> func_0205b5d6
-	.short 0x0fdc @ case 197 -> func_0205b5d6
-	.short 0x0fdc @ case 198 -> func_0205b5d6
-	.short 0x0fdc @ case 199 -> func_0205b5d6
-	.short 0x0fdc @ case 200 -> func_0205b5d6
-	.short 0x0fdc @ case 201 -> func_0205b5d6
-	.short 0x0fdc @ case 202 -> func_0205b5d6
-	.short 0x0fdc @ case 203 -> func_0205b5d6
-	.short 0x0fdc @ case 204 -> func_0205b5d6
-	.short 0x0fdc @ case 205 -> func_0205b5d6
-	.short 0x0fdc @ case 206 -> func_0205b5d6
+	.short 0x0fdc @ case 196 -> .L0205b5d6
+	.short 0x0fdc @ case 197 -> .L0205b5d6
+	.short 0x0fdc @ case 198 -> .L0205b5d6
+	.short 0x0fdc @ case 199 -> .L0205b5d6
+	.short 0x0fdc @ case 200 -> .L0205b5d6
+	.short 0x0fdc @ case 201 -> .L0205b5d6
+	.short 0x0fdc @ case 202 -> .L0205b5d6
+	.short 0x0fdc @ case 203 -> .L0205b5d6
+	.short 0x0fdc @ case 204 -> .L0205b5d6
+	.short 0x0fdc @ case 205 -> .L0205b5d6
+	.short 0x0fdc @ case 206 -> .L0205b5d6
 	.short 0x0910 @ case 207 -> .L0205af0a
 	.short 0x0910 @ case 208 -> .L0205af0a
 	.short 0x0910 @ case 209 -> .L0205af0a
@@ -4129,8 +4129,8 @@ Object_CreateByType: @ 0x0205a5e0
 	.short 0x0c7c @ case 217 -> .L0205b276
 	.short 0x099e @ case 218 -> .L0205af98
 	.short 0x0f58 @ case 219 -> .L0205b552
-	.short 0x0fdc @ case 220 -> func_0205b5d6
-	.short 0x0fdc @ case 221 -> func_0205b5d6
+	.short 0x0fdc @ case 220 -> .L0205b5d6
+	.short 0x0fdc @ case 221 -> .L0205b5d6
 	.short 0x0e42 @ case 222 -> .L0205b43c
 	.short 0x0e54 @ case 223 -> .L0205b44e
 	.short 0x0c46 @ case 224 -> .L0205b240
@@ -4141,10 +4141,10 @@ Object_CreateByType: @ 0x0205a5e0
 	.short 0x0e1e @ case 229 -> .L0205b418
 	.short 0x0f46 @ case 230 -> .L0205b540
 	.short 0x0968 @ case 231 -> .L0205af62
-	.short 0x0fdc @ case 232 -> func_0205b5d6
-	.short 0x0fdc @ case 233 -> func_0205b5d6
-	.short 0x0fdc @ case 234 -> func_0205b5d6
-	.short 0x0fdc @ case 235 -> func_0205b5d6
+	.short 0x0fdc @ case 232 -> .L0205b5d6
+	.short 0x0fdc @ case 233 -> .L0205b5d6
+	.short 0x0fdc @ case 234 -> .L0205b5d6
+	.short 0x0fdc @ case 235 -> .L0205b5d6
 	.short 0x0762 @ case 236 -> .L0205ad5c
 	.short 0x05f2 @ case 237 -> .L0205abec
 	.short 0x0712 @ case 238 -> .L0205ad0c
@@ -4165,13 +4165,13 @@ Object_CreateByType: @ 0x0205a5e0
 	.short 0x0dc6 @ case 253 -> .L0205b3c0
 	.short 0x0dda @ case 254 -> .L0205b3d4
 	.short 0x0dea @ case 255 -> .L0205b3e4
-	.short 0x0fdc @ case 256 -> func_0205b5d6
+	.short 0x0fdc @ case 256 -> .L0205b5d6
 	.short 0x0426 @ case 257 -> .L0205aa20
 	.short 0x0438 @ case 258 -> .L0205aa32
 	.short 0x0448 @ case 259 -> .L0205aa42
 	.short 0x04f4 @ case 260 -> .L0205aaee
 	.short 0x04e4 @ case 261 -> .L0205aade
-	.short 0x0fdc @ case 262 -> func_0205b5d6
+	.short 0x0fdc @ case 262 -> .L0205b5d6
 	.short 0x0784 @ case 263 -> .L0205ad7e
 	.short 0x057a @ case 264 -> .L0205ab74
 	.short 0x0bc0 @ case 265 -> .L0205b1ba
@@ -4196,19 +4196,19 @@ Object_CreateByType: @ 0x0205a5e0
 	.short 0x0fbc @ case 284 -> .L0205b5b6
 	.short 0x04b0 @ case 285 -> .L0205aaaa
 	.short 0x0fcc @ case 286 -> .L0205b5c6
-	.short 0x0fdc @ case 287 -> func_0205b5d6
-	.short 0x0fdc @ case 288 -> func_0205b5d6
-	.short 0x0fdc @ case 289 -> func_0205b5d6
-	.short 0x0fdc @ case 290 -> func_0205b5d6
-	.short 0x0fdc @ case 291 -> func_0205b5d6
-	.short 0x0fdc @ case 292 -> func_0205b5d6
-	.short 0x0fdc @ case 293 -> func_0205b5d6
-	.short 0x0fdc @ case 294 -> func_0205b5d6
+	.short 0x0fdc @ case 287 -> .L0205b5d6
+	.short 0x0fdc @ case 288 -> .L0205b5d6
+	.short 0x0fdc @ case 289 -> .L0205b5d6
+	.short 0x0fdc @ case 290 -> .L0205b5d6
+	.short 0x0fdc @ case 291 -> .L0205b5d6
+	.short 0x0fdc @ case 292 -> .L0205b5d6
+	.short 0x0fdc @ case 293 -> .L0205b5d6
+	.short 0x0fdc @ case 294 -> .L0205b5d6
 	.short 0x0722 @ case 295 -> .L0205ad1c
 	.short 0x0732 @ case 296 -> .L0205ad2c
 	.short 0x0742 @ case 297 -> .L0205ad3c
 	.short 0x0752 @ case 298 -> .L0205ad4c
-	.short 0x0fdc @ case 299 -> func_0205b5d6
+	.short 0x0fdc @ case 299 -> .L0205b5d6
 	.short 0x0604 @ case 300 -> .L0205abfe
 	.short 0x0614 @ case 301 -> .L0205ac0e
 	.short 0x0cc4 @ case 302 -> .L0205b2be
@@ -4349,7 +4349,7 @@ data_0205a924: @ 0x0205a924
 	cmp r0, #0
 	bne .L0205a97a
 .L0205a976:
-	bl Obj085_Ctor
+	bl .L0205b5d8
 .L0205a97a:
 	bl func_0202c608
 	pop {r3, pc}
@@ -4467,7 +4467,7 @@ data_0205a924: @ 0x0205a924
 	cmp r0, #0
 	bne .L0205aa82
 .L0205aa7e:
-	bl Obj085_Ctor
+	bl .L0205b5d8
 .L0205aa82:
 	bl func_0205b914
 	pop {r3, pc}
@@ -4589,7 +4589,7 @@ data_0205a924: @ 0x0205a924
 	cmp r0, #0
 	bne .L0205ab94
 .L0205ab90:
-	bl Obj085_Ctor
+	bl .L0205b5d8
 .L0205ab94:
 	bl func_0205baac
 	pop {r3, pc}
@@ -4706,7 +4706,7 @@ data_0205a924: @ 0x0205a924
 	cmp r0, #0
 	bne .L0205ac9a
 .L0205ac96:
-	bl Obj085_Ctor
+	bl .L0205b5d8
 .L0205ac9a:
 	bl func_0205bc38
 	pop {r3, pc}
@@ -4823,7 +4823,7 @@ data_0205a924: @ 0x0205a924
 	cmp r0, #0
 	bne .L0205ada0
 .L0205ad9c:
-	bl Obj085_Ctor
+	bl .L0205b5d8
 .L0205ada0:
 	bl func_0205bec4
 	pop {r3, pc}
@@ -4939,7 +4939,7 @@ data_0205a924: @ 0x0205a924
 	cmp r0, #0
 	bne .L0205aea2
 .L0205aea0:
-	b Obj085_Ctor
+	b .L0205b5d8
 .L0205aea2:
 	bl func_0205c2e0
 	pop {r3, pc}
@@ -5063,7 +5063,7 @@ data_0205a924: @ 0x0205a924
 	cmp r0, #0
 	bne .L0205afb6
 .L0205afb4:
-	b Obj085_Ctor
+	b .L0205b5d8
 .L0205afb6:
 	bl func_0205c6d4
 	pop {r3, pc}
@@ -5184,7 +5184,7 @@ data_0205b028: @ 0x0205b028
 	cmp r0, #0
 	bne .L0205b0c0
 .L0205b0be:
-	b Obj085_Ctor
+	b .L0205b5d8
 .L0205b0c0:
 	bl func_0205c9e8
 	pop {r3, pc}
@@ -5302,7 +5302,7 @@ data_0205b028: @ 0x0205b028
 	cmp r0, #0
 	bne .L0205b1c6
 .L0205b1c4:
-	b Obj085_Ctor
+	b .L0205b5d8
 .L0205b1c6:
 	bl func_0205cd04
 	pop {r3, pc}
@@ -5420,7 +5420,7 @@ data_0205b028: @ 0x0205b028
 	cmp r0, #0
 	bne .L0205b2cc
 .L0205b2ca:
-	b Obj085_Ctor
+	b .L0205b5d8
 .L0205b2cc:
 	movs r1, #3
 	bl sym_020fe20c
@@ -5538,7 +5538,7 @@ data_0205b028: @ 0x0205b028
 	cmp r0, #0
 	bne .L0205b3ce
 .L0205b3cc:
-	b Obj085_Ctor
+	b .L0205b5d8
 .L0205b3ce:
 	bl sym_020ea88c
 	pop {r3, pc}
@@ -5657,7 +5657,7 @@ data_0205b4b8: @ 0x0205b4b8
 	cmp r0, #0
 	bne .L0205b4d0
 .L0205b4ce:
-	b Obj085_Ctor
+	b .L0205b5d8
 .L0205b4d0:
 	bl func_0205d4b0
 	pop {r3, pc}
@@ -5666,7 +5666,7 @@ data_0205b4b8: @ 0x0205b4b8
 	adds r0, r1, #0
 	bl operator_new
 	cmp r0, #0
-	beq Obj085_Ctor
+	beq .L0205b5d8
 	bl Obj0A7_Ctor
 	pop {r3, pc}
 .L0205b4e8:
@@ -5674,7 +5674,7 @@ data_0205b4b8: @ 0x0205b4b8
 	lsls r0, r0, #4
 	bl operator_new
 	cmp r0, #0
-	beq Obj085_Ctor
+	beq .L0205b5d8
 	bl sym_020ed7ac
 	pop {r3, pc}
 .L0205b4fa:
@@ -5682,7 +5682,7 @@ data_0205b4b8: @ 0x0205b4b8
 	lsls r0, r0, #4
 	bl operator_new
 	cmp r0, #0
-	beq Obj085_Ctor
+	beq .L0205b5d8
 	bl sym_020edfa0
 	pop {r3, pc}
 .L0205b50c:
@@ -5690,14 +5690,14 @@ data_0205b4b8: @ 0x0205b4b8
 	adds r0, r1, #0
 	bl operator_new
 	cmp r0, #0
-	beq Obj085_Ctor
+	beq .L0205b5d8
 	bl Obj158_Ctor
 	pop {r3, pc}
 .L0205b51e:
 	movs r0, #0xf4
 	bl operator_new
 	cmp r0, #0
-	beq Obj085_Ctor
+	beq .L0205b5d8
 	bl Obj159_Ctor
 	pop {r3, pc}
 .L0205b52e:
@@ -5705,7 +5705,7 @@ data_0205b4b8: @ 0x0205b4b8
 	adds r0, r1, #0
 	bl operator_new
 	cmp r0, #0
-	beq Obj085_Ctor
+	beq .L0205b5d8
 	bl Obj15A_Ctor
 	pop {r3, pc}
 .L0205b540:
@@ -5713,7 +5713,7 @@ data_0205b4b8: @ 0x0205b4b8
 	lsls r0, r0, #2
 	bl operator_new
 	cmp r0, #0
-	beq Obj085_Ctor
+	beq .L0205b5d8
 	bl Obj0E6_Ctor
 	pop {r3, pc}
 .L0205b552:
@@ -5721,7 +5721,7 @@ data_0205b4b8: @ 0x0205b4b8
 	adds r0, r1, #0
 	bl operator_new
 	cmp r0, #0
-	beq Obj085_Ctor
+	beq .L0205b5d8
 	bl Obj0DB_Ctor
 	pop {r3, pc}
 .L0205b564:
@@ -5729,58 +5729,54 @@ data_0205b4b8: @ 0x0205b4b8
 	adds r0, r1, #0
 	bl operator_new
 	cmp r0, #0
-	beq Obj085_Ctor
+	beq .L0205b5d8
 	bl Obj15B_Ctor
 	pop {r3, pc}
 .L0205b576:
 	movs r0, #0xe0
 	bl operator_new
 	cmp r0, #0
-	beq Obj085_Ctor
+	beq .L0205b5d8
 	bl Obj15C_Ctor
 	pop {r3, pc}
 .L0205b586:
 	movs r0, #0x50
 	bl operator_new
 	cmp r0, #0
-	beq Obj085_Ctor
+	beq .L0205b5d8
 	bl Obj150_Ctor
 	pop {r3, pc}
 .L0205b596:
 	movs r0, #0x94
 	bl operator_new
 	cmp r0, #0
-	beq Obj085_Ctor
+	beq .L0205b5d8
 	bl Obj0B3_Ctor
 	pop {r3, pc}
 .L0205b5a6:
 	movs r0, #0xd8
 	bl operator_new
 	cmp r0, #0
-	beq Obj085_Ctor
+	beq .L0205b5d8
 	bl sym_020e5308
 	pop {r3, pc}
 .L0205b5b6:
 	movs r0, #0xd4
 	bl operator_new
 	cmp r0, #0
-	beq Obj085_Ctor
+	beq .L0205b5d8
 	bl Obj11C_Ctor
 	pop {r3, pc}
 .L0205b5c6:
 	movs r0, #0xd4
 	bl operator_new
 	cmp r0, #0
-	beq Obj085_Ctor
+	beq .L0205b5d8
 	bl Obj11E_Ctor
 	pop {r3, pc}
-
-	thumb_func_start func_0205b5d6
-func_0205b5d6: @ 0x0205b5d6
+.L0205b5d6:
 	movs r0, #0
-
-	thumb_func_start Obj085_Ctor
-Obj085_Ctor: @ 0x0205b5d8
+.L0205b5d8:
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
@@ -6007,7 +6003,7 @@ Obj11A_Ctor: @ 0x0205b768
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0205b77c: @ 0x0205b77c
-	.word 0x02096380
+	.word data_02096380
 data_0205b780: @ 0x0205b780
 	.word data_020963ac
 
@@ -6216,9 +6212,9 @@ Obj113_Ctor: @ 0x0205b8dc
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0205b8f0: @ 0x0205b8f0
-	.word 0x02096330
+	.word data_02096330
 data_0205b8f4: @ 0x0205b8f4
-	.word 0x0209635c
+	.word data_0209635c
 
 	thumb_func_start Obj114_Ctor
 Obj114_Ctor: @ 0x0205b8f8
@@ -6359,7 +6355,7 @@ Obj14E_Ctor: @ 0x0205b9a0
 data_0205b9f0: @ 0x0205b9f0
 	.word data_02097528
 data_0205b9f4: @ 0x0205b9f4
-	.word 0x02095e78
+	.word data_02095e78
 data_0205b9f8: @ 0x0205b9f8
 	.word data_0209653c
 data_0205b9fc: @ 0x0205b9fc
@@ -6997,7 +6993,7 @@ data_0205beb0: @ 0x0205beb0
 data_0205beb4: @ 0x0205beb4
 	.word 0x020f6870
 data_0205beb8: @ 0x0205beb8
-	.word 0x02095e78
+	.word data_02095e78
 data_0205bebc: @ 0x0205bebc
 	.word data_0209653c
 data_0205bec0: @ 0x0205bec0
@@ -7060,7 +7056,7 @@ func_0205bec4: @ 0x0205bec4
 data_0205bf30: @ 0x0205bf30
 	.word data_02097528
 data_0205bf34: @ 0x0205bf34
-	.word 0x02095e78
+	.word data_02095e78
 data_0205bf38: @ 0x0205bf38
 	.word data_0209653c
 data_0205bf3c: @ 0x0205bf3c
@@ -7264,7 +7260,7 @@ Obj093_Ctor: @ 0x0205c054
 data_0205c0b0: @ 0x0205c0b0
 	.word data_02097528
 data_0205c0b4: @ 0x0205c0b4
-	.word 0x02095e78
+	.word data_02095e78
 data_0205c0b8: @ 0x0205c0b8
 	.word data_0209653c
 data_0205c0bc: @ 0x0205c0bc
@@ -7319,7 +7315,7 @@ Obj0A1_Ctor: @ 0x0205c0d8
 data_0205c11c: @ 0x0205c11c
 	.word data_02097528
 data_0205c120: @ 0x0205c120
-	.word 0x02095e78
+	.word data_02095e78
 data_0205c124: @ 0x0205c124
 	.word data_0209653c
 data_0205c128: @ 0x0205c128
@@ -7379,7 +7375,7 @@ data_0205c194: @ 0x0205c194
 data_0205c198: @ 0x0205c198
 	.word data_020977fc
 data_0205c19c: @ 0x0205c19c
-	.word 0x02095e40
+	.word data_02095e40
 data_0205c1a0: @ 0x0205c1a0
 	.word data_0209d4dc
 data_0205c1a4: @ 0x0205c1a4
@@ -7422,7 +7418,7 @@ data_0205c1e8: @ 0x0205c1e8
 data_0205c1ec: @ 0x0205c1ec
 	.word data_020977fc
 data_0205c1f0: @ 0x0205c1f0
-	.word 0x02095e40
+	.word data_02095e40
 data_0205c1f4: @ 0x0205c1f4
 	.word data_0209d4dc
 data_0205c1f8: @ 0x0205c1f8
@@ -7469,7 +7465,7 @@ data_0205c244: @ 0x0205c244
 data_0205c248: @ 0x0205c248
 	.word 0x020f6d70
 data_0205c24c: @ 0x0205c24c
-	.word 0x02095e78
+	.word data_02095e78
 data_0205c250: @ 0x0205c250
 	.word data_0209653c
 data_0205c254: @ 0x0205c254
@@ -7516,7 +7512,7 @@ data_0205c2a0: @ 0x0205c2a0
 data_0205c2a4: @ 0x0205c2a4
 	.word 0x020f6d2c
 data_0205c2a8: @ 0x0205c2a8
-	.word 0x02095e78
+	.word data_02095e78
 data_0205c2ac: @ 0x0205c2ac
 	.word data_0209653c
 data_0205c2b0: @ 0x0205c2b0
@@ -7597,7 +7593,7 @@ data_0205c338: @ 0x0205c338
 data_0205c33c: @ 0x0205c33c
 	.word 0x020f64fc
 data_0205c340: @ 0x0205c340
-	.word 0x02095e78
+	.word data_02095e78
 data_0205c344: @ 0x0205c344
 	.word data_0209653c
 data_0205c348: @ 0x0205c348
@@ -7644,7 +7640,7 @@ Obj094_Ctor: @ 0x0205c34c
 data_0205c398: @ 0x0205c398
 	.word data_02097528
 data_0205c39c: @ 0x0205c39c
-	.word 0x02095e78
+	.word data_02095e78
 data_0205c3a0: @ 0x0205c3a0
 	.word data_0209653c
 data_0205c3a4: @ 0x0205c3a4
@@ -7705,7 +7701,7 @@ Obj068_Ctor: @ 0x0205c3b4
 data_0205c410: @ 0x0205c410
 	.word data_02097528
 data_0205c414: @ 0x0205c414
-	.word 0x02095e78
+	.word data_02095e78
 data_0205c418: @ 0x0205c418
 	.word data_0209653c
 data_0205c41c: @ 0x0205c41c
@@ -7758,7 +7754,7 @@ data_0205c474: @ 0x0205c474
 data_0205c478: @ 0x0205c478
 	.word data_020981a0
 data_0205c47c: @ 0x0205c47c
-	.word 0x02095e78
+	.word data_02095e78
 data_0205c480: @ 0x0205c480
 	.word data_0209653c
 data_0205c484: @ 0x0205c484
@@ -7863,7 +7859,7 @@ data_0205c540: @ 0x0205c540
 data_0205c544: @ 0x0205c544
 	.word 0x020f7df8
 data_0205c548: @ 0x0205c548
-	.word 0x02095e78
+	.word data_02095e78
 data_0205c54c: @ 0x0205c54c
 	.word data_0209653c
 data_0205c550: @ 0x0205c550
@@ -7910,7 +7906,7 @@ data_0205c59c: @ 0x0205c59c
 data_0205c5a0: @ 0x0205c5a0
 	.word data_02096504
 data_0205c5a4: @ 0x0205c5a4
-	.word 0x02095e78
+	.word data_02095e78
 data_0205c5a8: @ 0x0205c5a8
 	.word data_0209653c
 data_0205c5ac: @ 0x0205c5ac
@@ -7965,7 +7961,7 @@ data_0205c608: @ 0x0205c608
 data_0205c60c: @ 0x0205c60c
 	.word 0x020f694c
 data_0205c610: @ 0x0205c610
-	.word 0x02095e78
+	.word data_02095e78
 data_0205c614: @ 0x0205c614
 	.word data_0209653c
 data_0205c618: @ 0x0205c618
@@ -8028,7 +8024,7 @@ data_0205c688: @ 0x0205c688
 data_0205c68c: @ 0x0205c68c
 	.word 0x00002fff
 data_0205c690: @ 0x0205c690
-	.word 0x02095e78
+	.word data_02095e78
 data_0205c694: @ 0x0205c694
 	.word data_0209653c
 data_0205c698: @ 0x0205c698
@@ -8227,7 +8223,7 @@ data_0205c7fc: @ 0x0205c7fc
 data_0205c800: @ 0x0205c800
 	.word 0x020f8350
 data_0205c804: @ 0x0205c804
-	.word 0x02095e78
+	.word data_02095e78
 data_0205c808: @ 0x0205c808
 	.word data_0209653c
 data_0205c80c: @ 0x0205c80c
@@ -8300,7 +8296,7 @@ data_0205c890: @ 0x0205c890
 data_0205c894: @ 0x0205c894
 	.word 0x020f8220
 data_0205c898: @ 0x0205c898
-	.word 0x02095e78
+	.word data_02095e78
 data_0205c89c: @ 0x0205c89c
 	.word data_02096558
 data_0205c8a0: @ 0x0205c8a0
@@ -8366,7 +8362,7 @@ data_0205c910: @ 0x0205c910
 data_0205c914: @ 0x0205c914
 	.word data_020967f0
 data_0205c918: @ 0x0205c918
-	.word 0x02095e78
+	.word data_02095e78
 data_0205c91c: @ 0x0205c91c
 	.word data_0209653c
 data_0205c920: @ 0x0205c920

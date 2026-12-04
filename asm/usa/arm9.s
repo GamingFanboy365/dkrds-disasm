@@ -40,7 +40,6 @@
 	.include "asm/usa/arm9/main_02080e68.s"
 	.include "asm/usa/arm9/main_02084ea0.s"
 	.include "asm/usa/arm9/main_02088ee8.s"
-	.include "asm/usa/arm9/main_02094018.s"
 
 	.section .itcm, "ax"
 	.include "asm/usa/arm9/itcm_01ff8000.s"
