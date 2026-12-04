@@ -360,4 +360,4 @@
 0x020e7348 CutAnimProp_Update
 0x020e737c CutBlinkProp2_Ctor  # vtable 0x020E9A78; unreferenced
 0x020e7398 CutBlinkProp2_Draw
-0x020e3120 CutsceneScene_NextFrameCallback  # callback: advances the compressed frame stream at +0x30
+0x020e3120 CutsceneScene_DecodeThread  # callback: advances the compressed frame stream at +0x30

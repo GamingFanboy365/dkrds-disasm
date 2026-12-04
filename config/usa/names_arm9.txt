@@ -294,8 +294,8 @@
 0x0200e500 ObjectBase_Ctor        # vtable 0x02093840, handle/type cleared, null state
 0x0200e544 ObjectBase_Dtor        # empty
 0x0200e5ac Object_SetIdentity     # (obj, type +0x0C, handle +0x10, priority +0x46)
-0x02018758 World_AddBounds        # (world, box, layer): inserts sorted by layer (+0x27)
-0x0201879c World_RemoveBounds
+0x02018758 WorldView_AddBounds        # (world, box, layer): inserts sorted by layer (+0x27)
+0x0201879c WorldView_RemoveBounds
 0x020188ac DList_Remove           # (list {head, tail}, node {.., prev +4, next +8})
 0x0200ef80 ObjectManager_Remove   # clears the per-type slot (types < 8), unlinks
 0x0200ef58 ObjectManager_DeleteAll
@@ -404,7 +404,7 @@
 0x02015788 WString_Ctor           # (this, src): heap copy (tag 0x12)
 0x02015840 WString_Dtor
 0x020153d4 Sprite_RemoveAndClear  # (Sprite **p): vfunc 4 (Sprite_Remove), *p = NULL
-0x0201537c Sprite_SetCenter       # (spr, x, y) in pixels, minus half of width (+0x54) / height (+0x5C); subclass vtable 0x02093AB8
+0x0201537c TextSprite_SetCenter       # (spr, x, y) in pixels, minus half of width (+0x54) / height (+0x5C); subclass vtable 0x02093AB8
 # batch: by string references
 0x0201c570 Sound_Init             # NNS_SndArcInit("sound_data.sdat"), loads the listed tunes, the SE archive and the reduced bank
 0x0206d8b4 NNS_SndArcInit         # (arc, path, heap, load symbols)
@@ -1156,8 +1156,8 @@
 0x02014810 Oam_PushSub            # sub screen (0x027E00DC)
 0x02014f34 TextSprite_Dtor
 0x02014f7c TextSprite_DeletingDtor
-0x02015398 Sprite_GetScaledWidth  # width (+0x54) times scale x (+0x14)
-0x020153ac Sprite_GetScaledHeight # height (+0x5C) times scale y (+0x16)
+0x02015398 TextSprite_GetScaledWidth  # width (+0x54) times scale x (+0x14)
+0x020153ac TextSprite_GetScaledHeight # height (+0x5C) times scale y (+0x16)
 0x020440b4 Sound_PlayFail         # SE 27 SE_fail
 0x020440c8 Sound_PlaySelect       # SE 44 SE_select
 # fader (per screen: target brightness +0x16/+0x18, current +0x1A/+0x1C, step +0x1E)
@@ -1294,8 +1294,8 @@
 0x02032c94 thunk_Obj0F9_Draw  # this -= 0x48, then the draw method
 0x02033004 Obj14A_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x0200e7e4 thunk_Object_GetSegments  # bounds interface (+0x48) vtable slot 1: this -= 0x48, Object_GetSegments
-0x020187c4 World_IsBoundsHidden   # 1 when the bounds has segments (slot 1) and none of them is in the visibility set
-0x02018d90 World_DrawBoundsList   # slot 0 (Draw) of each entry
+0x020187c4 WorldView_IsBoundsHidden   # 1 when the bounds has segments (slot 1) and none of them is in the visibility set
+0x02018d90 WorldView_DrawBoundsList   # slot 0 (Draw) of each entry
 # NitroSDK g3b.c, identified by the geometry command each one writes
 0x02070d68 G3CS_Direct3
 0x02070d9c G3CS_LoadMtx44         # op 0x16 + 16 words
@@ -2146,7 +2146,7 @@
 0x0206cfc8 NNS_SndPlayerSetTrackPitch  # player.c
 0x0206cfe0 NNS_SndPlayerSetTrackVolume  # player.c
 0x0206d004 NNS_SndPlayerSetChannelPriority  # player.c
-0x0206d01c NNS_SndPlayerSetPlayerPriority  # player.c
+0x0206d01c NNS_SndPlayerMoveVolume  # player.c
 0x0206d040 NNS_SndPlayerSetInitialVolume  # player.c
 0x0206d04c NNS_SndPlayerSetVolume  # player.c
 0x0206d094 NNS_SndHandleReleaseSeq  # player.c
@@ -2981,7 +2981,7 @@
 0x0200d870 LinkManager_Callback5
 0x0200e968 PlacementList_Callback1
 0x0200ed04 thunk_ModelObject_Draw
-0x0201532c TextSprite_Callback1
+0x0201532c TextSprite_DrawTyped
 0x02021af8 Obj093_State1
 0x02021afc Obj093_State2
 0x02021b38 Obj093_State3
@@ -3061,7 +3061,7 @@
 0x0205d730 Obj0E0_Callback1
 # thunks and address-taken handlers (tools/classnames.py)
 0x0200be6c NetSession_GetLinkLevel
-0x020153ec thunk_TextSprite_Callback1
+0x020153ec thunk_TextSprite_DrawTyped
 0x02024294 thunk_Obj044_Callback1
 0x020500c0 Obj0EC_State7
 #
@@ -3285,7 +3285,7 @@
 0x0200f968 TriggerObject_Vfunc48
 0x0200faa4 SimpleTrigger_Vfunc3C
 0x0200fb50 ModelTrigger_Vfunc3C
-0x02019448 Obj10D_Vfunc3C
+0x02019448 ZoneListener_OnExitFiltered
 0x02020768 ParticleSystem_UpdateParticles
 0x02020820 ParticleSystem_CopyParticle
 0x02021038 ParticleSystem_Draw
@@ -3611,7 +3611,7 @@
 0x0203cf64 Racer_GetCharacterAssetsForVehicle  # (vehicle 0/1/2) -> 0x0208CC2C/0x0208CB5C/0x0208CCFC: 16 bytes per character, s16 asset ids (model first)
 0x0203cf8c Racer_GetTrackSpeedScale  # factor (0xC7B-0x1333) by vehicle 0x027E0BD0 and scene (0x15-0x28, 0xC0-0xC3); higher set online/Adventure 2
 0x0203d4dc Racer_GetAiSpeedForRank  # (n 0-8): base (0x6200/0x5200/0x5E00 by vehicle) * Racer_GetTrackSpeedScale - (0xE00/0xB00) * n/8; for vfunc 0x40
-0x01ff84d0 World_TestSegmentBit  # (world, u32 mask[], i): bit i of the mask array; 1 when i >= segment count; from World_IsBoundsHidden
+0x01ff84d0 World_TestSegmentBit  # (world, u32 mask[], i): bit i of the mask array; 1 when i >= segment count; from WorldView_IsBoundsHidden
 0x01ff84fc Face_ContainsPoint2D  # (face, verts, point): 3 edge cross products on the plane picked by w2 bits 30-31, winding by w0 bit 0
 0x01ff8600 Face_OverlapsBox  # (face, verts, box min/max): min/max of the 3 vertices (<<6) against the box on x, y, z
 0x01ff868c Face_IntersectsSphere  # (face, verts, centre, radius): plane distance (s16 normal +2), projected point in face or edge dist^2 <= r^2
@@ -3710,7 +3710,7 @@
 0x01ffcae8 GeomBuffer_BeginFrame  # 0 if the last frame is still pending; ages DL cache slots (freed after 2 unused frames), resets back buffer
 0x01ffcb64 GeomBuffer_EndFrame  # DC_StoreAll, sets the pending flag (0x027E0B48+5) for the swap in GeomBuffer_SendFrame
 0x01ffcbe4 DLCache_Free  # (slot): Heap_Free buffer, owner's slot = -1, pushes the slot on the free list (head 0x020D0042)
-0x01ffcc40 World_CollectVisibleBounds  # (world, out[], &count): view * projection, visibility set and Bounds_IsInFrustum; flags +0x26 |= 3, max 180
+0x01ffcc40 WorldView_CollectVisibleBounds  # (world, out[], &count): view * projection, visibility set and Bounds_IsInFrustum; flags +0x26 |= 3, max 180
 0x01ffcd44 PolygonId_Next  # counter 0x01FFFF60 cycling 0..0x33, returns it + 0xC: polygon ID 12-63 for translucent polygons
 0x01ffcd74 G3C_VtxCompact  # (dl, x, y, z): G3C_Vtx10 when all low 6 bits are 0, else G3C_Vtx
 0x01ffcd94 G3C_VtxCompactRel  # (dl, x, y, z, prev xyz): Vtx10 if low 6 bits 0, VtxDiff if within 0x200 of the previous vertex, else Vtx
@@ -4035,7 +4035,7 @@
 0x0204eae4 NameTag_PlaceAtSlot  # (tag, slot): label pos = screen pos + offset table 0x02099EA8; +0x30 = left side
 0x0204eb14 NameTag_UpdateSpritePos  # moves text and icon sprites to the label position
 0x0204eb60 NameTag_DrawLeader  # emits G3B vertices of the pointer triangle from label to the object's screen pos
-0x0204ec24 NameTagList_Init  # clears hidden flag/count at 0x020D25B8, adds the draw hook 0x020D25C8 (World_AddBounds)
+0x0204ec24 NameTagList_Init  # clears hidden flag/count at 0x020D25B8, adds the draw hook 0x020D25C8 (WorldView_AddBounds)
 0x0204ec58 NameTagList_Shutdown  # releases all 8 tags, removes the draw hook; RaceScene / TokenTussleScene dtors
 0x0204ec8c NameTagList_Add  # (text, obj, icon, yOffset) into a free slot; RaceScene_CreateHud for online players' racers
 0x0204ecd4 NameTagList_RemoveForObject  # releases the tag tracking obj; Racer_Deactivate
@@ -5118,7 +5118,7 @@
 0x02010b90 Mtx_GetRow  # (mtx, out, row): copies row (12 bytes per row) to out
 0x02010ba4 Mtx43_PreTranslate  # (src, dst, v): dst = src with translation += v through the rotation (copies 3x3 when src != dst)
 0x02010c54 Mtx44_MultVec3W  # (v, mtx44, out xyz or NULL, &w or NULL): (v, 1) * mtx44, rounded
-0x02010de4 Mtx44_Concat  # (a, b, out): 4x4 product a*b; Bounds_IsInFrustum, World_CollectVisibleBounds
+0x02010de4 Mtx44_Concat  # (a, b, out): 4x4 product a*b; Bounds_IsInFrustum, WorldView_CollectVisibleBounds
 0x020110c4 Vec4x4_AddVec  # (vec4[4], xyz, w): adds (x, y, z, w) to each of four vec4s; Bounds_IsInFrustum corner rows
 0x0201112c Plane_FromPointNormal  # (plane, point, normal): plane.n = normal, plane.d (+0xC) = dot(point, normal)
 0x02011144 Plane_ClassifyPoint  # (plane, point): dot(n, p) vs d (+0xC): 2 in front, 1 behind, 0 on plane
@@ -5169,14 +5169,14 @@
 0x020184a4 Render_SetField68  # 0x027E0AE8+0x68 = arg; called by Render_ResetGeometry and the world draw setup
 0x020184b0 DLCache_FreeAllAndWait  # frees all 0x6E DLCache slots, then waits two vblanks
 0x0201b2ac Sound_ResetLoadedState  # 0x020D042C: BGM seq +0x3C, SE seqarc +0x40, bank +0x44 = -1, loaded-seq count +0x3A = 0
-0x0201b2c4 Sound_Update  # thunk to SeSlot_UpdateAll; called by the scene Update functions
+0x0201b2c4 Sound_UpdateSeSlots  # thunk to SeSlot_UpdateAll; called by the scene Update functions
 0x0201b2cc Sound_RunDriver  # NNS_SndMain + NNS_SndUpdateDriverInfo, once per frame from the scenes
 0x0201b2d8 SoundSlots_ClearAll  # clears the active flag of the 16 SE slots (0x020D0168) and 16 wave slots (0x020D03A0)
 0x0201b300 Bgm_Play  # (seq): only if seq is in the loaded list 0x020D045C; +0x3C = seq, StartSeq on handle 0x020D0158, prio 0x7F
 0x0201b350 Bgm_Stop  # (fade frames): NNS_SndPlayerStopSeq on the BGM handle if a BGM was started (+0x3C != -1)
 0x0201b370 Bgm_Pause  # (flag): NNS_SndPlayerPause on the BGM handle
 0x0201b390 Bgm_SetTempoRatio  # (ratio): NNS_SndPlayerSetTempoRatio(BGM handle, ratio >> 4)
-0x0201b3b4 Bgm_SetPlayerPriority  # NNS_SndPlayerSetPlayerPriority on the BGM handle
+0x0201b3b4 Bgm_SetPlayerPriority  # NNS_SndPlayerMoveVolume on the BGM handle
 0x0201b3d8 Sound_CountPlayingSeqByPlayer  # thunk to NNS_SndPlayerCountPlayingSeqByPlayerNo
 0x0201b3e0 Bgm_SetTrackVolume  # (track mask, volume): NNS_SndPlayerSetTrackVolume on the BGM handle
 0x0201b404 SeSlot_Play  # (se, volume, priority, loop) -> slot: free slot, StartSeqArcEx(player slot+16); fills the 0x24-byte slot
@@ -5248,3 +5248,323 @@
 0x0201cf00 SeLoaded_Restore  # (src): copies 0x40 bytes into the loaded-SE set
 0x0201cf10 SeLoaded_Set  # (se): sets bit se of the loaded-SE set
 0x0201cf34 SeLoaded_ClearAll  # clears the 16 words of the loaded-SE set
+0x020130ac Sprite_IsFlag10000Set  # flags +0x3C & 0x10000; SpriteList_Update/Cleanup unlink and delete such sprites like removed ones
+0x020131a0 Sprite_AdvanceFrameClamped  # (spr, fx delta): +0x40 frame += delta, clamps at first/last frame and sets +0x21 = 1 (ended)
+0x02013208 Sprite_Blink  # (spr, shown, hidden): counter +0x2E wraps; flag 0x200000 (not drawn) set while counter >= shown
+0x02013240 Sprite_AdvanceFrameLooped  # (spr, fx delta): +0x40 frame += delta, wraps around the animation's frame count
+0x0201354c Sprite_DrawAt  # (spr, x, y, flags): moves to pixel x,y, sets flags, Sprite_Update, restores pos/flags/+0x24
+0x020135ac Sprite_DrawAtAffine  # Sprite_DrawAt plus scale x/y + angle (Sprite_SetAffine), all restored afterwards
+0x02013634 Sprite_WriteOamNormal  # pushes one OAM entry per OBJ of the frame (h/v flip flags 1/2, palette +0x1C, prio +0x20)
+0x02013838 Sprite_WriteOamAffine  # rotated/scaled (<= 1.0) path: affine params via Oam_AddAffineMain/Sub, then the OBJ entries
+0x02013aa4 Sprite_WriteOamAffineDouble  # scale > 1 path (Sprite_Update sets flags 0xC0000): double-size affine OBJs, sin table
+0x02013dc4 Sprite_ApplyPendingPalette  # +0x0C pending palette asset (-1 none): release slot +0x1C, ObjPalette_LoadMain/Sub, store
+0x02013e7c Sprite_QueueFrameChars  # (spr, chars, size): one upload of the frame's char data to VRAM +0x10 (flag 0x1000: size from header)
+0x02013ec4 Sprite_GetBounds  # vtable 0x02093A9C slot 8, empty in the base (TextSprite returns 0,0,w,h)
+0x02013ef8 SpriteList_EmptyHook  # empty; Game_ChangeScene calls it with the global sprite list 0x027E0BB0
+0x02013fb4 SpriteList_MarkAllDirty  # Sprite_SetFlags(0x4000) on every sprite so each is rebuilt next update
+0x02013fd0 SpriteList_SetSpriteOrder  # (list, spr, order +0x1F, OBJ priority +0x20): re-sorts the sprite in the list by +0x1F
+0x02014254 SpriteList_AddTextIcon  # (list, text sprite): creates the inline icon sprite (+0xA4 asset, +0xB0 palette) into +0xA0
+0x02014518 ObjPalette_ResetAll  # 16 main + 16 sub OBJ palette slots: asset -1 (0x020AD8E8/8C8), refcount 0 (0x020AD8B8/8A8)
+0x020146d8 ObjPalette_GetAssetSub  # sub-screen slot asset (main table when Oam_IsCaptureMode)
+0x020146fc ObjPalette_RotateColors  # (slot, first, last, steps, screen): rotates 16-colour OBJ palette entries in place (colour cycling)
+0x0201482c Oam_CopyOffset  # ARM (src, count, dx, dy, dst): copies OAM entries adding dx/dy to the x (9 bit) / y (8 bit) fields
+0x02014878 Oam_RepushMovedMain  # (&spr+0x24, count, dx, dy): re-emits the sprite's previous OAM entries moved, main buffer 0x027E00D8
+0x020148b0 Oam_RepushMovedSub  # same for the sub buffer 0x027E00DC
+0x020148e8 Oam_SetDefaultPriority  # u16 0x027E00C4: OBJ priority new sprites get (+0x20)
+0x020148f4 Oam_SelectBuffer  # (i): main/sub OAM buffer i (tables 0x020AD908..) -> base/write/end pointers 0x027E00D0..E4
+0x0201495c Oam_SwapBuffers  # Oam_SelectBuffer(1 - current index 0x027E00A0); MenuScene/CutsceneScene
+0x02014970 Oam_Init  # (capture mode): OAM buffers, char upload queues, VRAM pools 4/5, OBJ mapping; mode 1 = sub bitmap OBJs
+0x02014abc Oam_Shutdown  # frees the OAM buffers and char upload queues allocated by Oam_Init
+0x02014afc Oam_FinishMain  # hides unused main OAM entries (0x200), resets affine count and write pointer, latches redraw flag
+0x02014b4c Oam_FinishSub  # same for the sub OAM buffer
+0x02014b88 Oam_IsCaptureMode  # byte 0x027E00A8 (Oam_Init argument): probably sub screen shown as captured bitmap OBJs
+0x02014b9c Oam_AddAffineMain  # (pa, pb, pc, pd) -> affine parameter index (counter 0x027E009C, max 31) in the main buffer
+0x02014bd8 Oam_AddAffineSub  # same for the sub buffer (counter 0x027E00AC)
+0x02014c14 Oam_QueueCharsMain  # (src, VRAM offset, size, flag): 12-byte entry in the main OBJ char upload queue 0x027E00C8
+0x02014c4c Oam_QueueCharsSub  # same for the sub queue 0x027E00CC
+0x02014c84 Oam_FlushMain  # GX_LoadOAM of the main buffer, then GX_LoadOBJ of every queued char upload
+0x02014d08 Oam_FlushSub  # GXS_LoadOAM / GXS_LoadOBJ for the sub buffer and queue
+0x02014d8c Oam_FlushSubToMain  # sub buffer and sub queue loaded into the main engine (MenuScene/CutsceneScene OnVBlank)
+0x02014e10 Oam_GetDefaultPriority  # u16 0x027E00C4 (Sprite_Ctor stores it in +0x20)
+0x02014e1c Oam_SetupMainMapping  # picks the OBJ 1D mapping boundary from VRAM pool 4 size, writes DISPCNT, shift -> 0x027E00A4
+0x02014e8c Oam_SetupSubMapping  # same from pool 5 into DISPCNT_SUB, shift -> 0x027E00B0
+0x02014ef0 Oam_RequestFullRedraw  # byte 0x027E00B8 = 1; Oam_FinishMain moves it to 0x027E00B4, making Sprite_Update rebuild all
+0x02014fcc TextSprite_SetIcon  # (ts, icon index, x, y): icon table 0x02093AF4 (asset, width, y offset, palette) -> +0xA0..+0xB4
+0x02014ff8 TextSprite_SetPosition  # vtable slot 0xC: Sprite_SetPosition, and moves the icon sprite +0xA0 to pos + (+0xA8, +0xAC)
+0x020150b8 TextSprite_DrawGlyph  # slot 0x14 (layout callback 0): space advances the pen +0x94, else blits the glyph's 8x8 tiles
+0x0201517c TextSprite_BlitGlyphTile  # ORs an 8-row glyph tile into the pixel buffer +0xB8 at pen x,y, then DC_StoreRange
+0x02015294 TextSprite_DrawIcon  # slot 0x18 (layout callback 1): TextSprite_SetIcon at the pen, pen x += icon width
+0x020152c8 TextSprite_GetBounds  # slot 8: (ts, &x, &y, &w, &h) = 0, 0, +0x54, +0x5C
+0x020152e0 TextSprite_DrawAll  # slot 0x1C: TextLayout_DrawAll, then queues the pixel buffer +0xB8 for upload to VRAM +0x10
+0x020153c0 TextIcon_GetWidth  # (char 0xF001..0xF00A): width from the icon table 0x02093AF8
+0x02015408 thunk_TextSprite_DrawAll  # TextLayout vtable 0x02093AE4 slot 2: this -= 0x44
+0x02015424 thunk_TextSprite_DrawIcon  # TextLayout vtable 0x02093AE4 slot 1: this -= 0x44
+0x02015440 thunk_TextSprite_DrawGlyph  # TextLayout vtable 0x02093AE4 slot 0: this -= 0x44
+0x0201545c Oam_GetObjWidth  # (shape << 2 | size) -> pixels, table 0x0208C7BC
+0x02015468 Oam_GetObjHeight  # same, table 0x0208C7C8
+0x02015474 SpriteData_CreateSingleObj  # (w, h, 8bpp, &pixels): heap sprite data with one centred w x h OBJ (PaintTile, MP pages)
+0x02015504 Oam_FindShapeSize  # (w, h) -> shape << 2 | size code from the two tables, -1 if none
+0x0201553c SpriteObj_Set  # (obj entry, dx, dy, w, h): position, size in 8x8 tiles (w*h/64), shape/size code
+0x0201555c SpriteAnim_GetFrameObjs  # (anim, frame) -> anim + frame[+2]: the frame's OBJ list
+0x02015564 SpriteData_GetAnim  # (data, i) -> data + [data + 8 + 4i]; data[2] = animation count
+0x02015570 SpriteAnim_GetFrame  # (anim, i) -> anim + 4 + 8i (8-byte frame entry); anim[0] = frame count
+0x02015588 Font_FindGlyph  # (font, char) -> 4-byte glyph entry (Math_BinarySearchU16 on the code table) or NULL
+0x020155a8 Font_CanDrawChar  # (char, font): true for space/NUL/tab/LF/0x0C/0x0D or a char with a glyph
+0x020155e4 BgScreen_LoadPanelTiles  # (screen, colour): 3 tiles (blank, solid, rounded corner; mask 0x02095CC4), 4/8bpp -> PanelBg_LoadTiles
+0x02015688 BgScreen_DrawPanelBox  # (x0, y0, x1, y1 pixels, screen, palette): PanelBg_SetTile tile 1 inside, tile 2 corners flipped
+0x02015758 BgScreen_ClearPanel  # PanelBg_Clear on the screen's panel layer
+0x02015764 BgScreen_FindPanelLayer  # (screen): first of its 4 layers (+4 array) with flag 0x80 (PanelBg) in byte +4
+0x020157ac WString_CtorSubst  # (this, src, insert): heap copy of src with each "XXXXX" replaced by insert
+0x02015854 WString_WordWrap  # (wstr, max width, font): turns spaces into LF so each line fits the width
+0x02015978 WString_SplitToFit  # (wstr, max width, font, rest dst): cuts at the last space that fits, copies the rest; 1 if cut
+0x02015a10 WString_Len  # WStr_Len of the held string
+0x02015a1c TextLayout_Ctor  # vtable 0x02095CE4; +0x55 = 2 (typing delay), +0x57 = 1
+0x02015a40 TextLayout_Dtor  # deletes the WString +4
+0x02015abc TextLayout_ReplaceMissingChars  # chars the font cannot draw (not icons 0xF001-0xF00A) -> font fallback char +0x0E
+0x02015b08 TextLayout_IsDone  # cursor +0x4C at NUL or 0x0C
+0x02015b1c TextLayout_Step  # one char: LF -> next line (+0x52 y, +0x50 indent), icon -> vfunc 4, else vfunc 0; 1 at end
+0x02015ba4 TextLayout_DrawAll  # vtable slot 8: TextLayout_Step until the end
+0x02015bb4 TextLayout_DrawTyped  # vtable slot 0xC: one TextLayout_Step every +0x55 frames (typewriter); 1 when done
+0x02015bec TextLayout_Measure  # line widths +0x1C[], max width +0x10, height +0x18 (icons via TextIcon_GetWidth)
+0x02015c88 TextLayout_GetLineIndent  # (layout, line, flags): 0x200 centre, 0x400 right alignment offset, else 0
+0x02015d9c WStr_FromU64  # (u64 value, dst): decimal digits using the hardware 64-bit divider
+0x0201cf48 Music_StopAndReset  # Music_Stop(0), clears pending request 0x02095F58 and current BGM seq (0x020D0468 = -1)
+0x0201cf68 Music_Request  # (seq, volume, fadeInFrames, fadeOutFrames): queues seq in 0x02095F58, stops current BGM with fade-out
+0x0201cf94 Music_Start  # (seq, volume, frames): resets 16 track faders 0x020D04B8, starts BGM seq, Music_MoveVolume
+0x0201cfdc Music_Stop  # (fadeFrames): Music_Request(-1, 0, 0, fade)
+0x0201cff0 Music_SetPaused  # (bool): stores flag 0x020D04B4 and pauses/unpauses the BGM player if a seq is set
+0x0201d010 Music_Update  # unless paused: Music_UpdateQueue + Music_UpdateTrackFades; scene Update functions
+0x0201d028 Music_IsStopped  # 1 when the BGM player has no seq playing (NNS_SndPlayerCountPlayingSeqByPlayerNo <= 0)
+0x0201d044 Music_HasPending  # pending request seq 0x02095F58 != -1
+0x0201d058 Music_MoveVolume  # thunk to 0x0201B3B4: (volume, frames) fade of the BGM player
+0x0201d060 Music_SetTrackVolume  # (trackMask, volume, frames): sets or fades per-track volume (faders 0x020D04B8, 0x10 each)
+0x0201d0d8 Music_SetTempo  # thunk to 0x0201B390: BGM NNS_SndPlayerSetTempoRatio(ratio >> 4)
+0x0201d0e0 MusicZone_Create  # (zones, x, z, radius, ..): 0x28 circle trigger + two TrackVolumeActions (all tracks 0 / mask to 0x7F)
+0x0201d178 MusicZone_CreateFromPlacements  # per placement of type 0x64: MusicZone_Create(pos, +0x18, track mask +0x14); scene ctors
+0x0201d1bc Music_UpdateQueue  # when the BGM stopped: starts the pending request 0x02095F58, else clears current seq
+0x0201d1f8 Music_UpdateTrackFades  # steps the 16 track volume faders 0x020D04B8 and applies NNS track volume
+0x0201d240 MusicChangeAction_Execute  # vtable 0x02095FA8 slot 2: Music_Request(+0x10 seq, +0x12, +0x14, +0x14)
+0x0201d254 TrackVolumeAction_Execute  # vtable 0x02095F88 slot 2: Music_SetTrackVolume(+0x10 mask, +0x12 vol, +0x14 frames)
+0x0201d264 MusicAction_Dtor  # vtable 0x02095F68 slot 0 (slot 2 null): base dtor 0x02019408
+0x0201d270 MusicAction_DeletingDtor  # vtable 0x02095F68 slot 1
+0x0201d284 TrackVolumeAction_Dtor  # vtable 0x02095F88 slot 0
+0x0201d290 TrackVolumeAction_DeletingDtor  # vtable 0x02095F88 slot 1
+0x0201d2a4 MusicChangeAction_Dtor  # vtable 0x02095FA8 slot 0
+0x0201d2b0 MusicChangeAction_DeletingDtor  # vtable 0x02095FA8 slot 1
+0x0201d2c4 Sound_IsInPausedGroup  # (handle): group bits (handle >> 16) & paused-group mask 0x020D05BC
+0x0201d2e8 Sound_IsInPausedOrMutedGroup  # (handle): group bits & (0x020D05BC | 0x020D05BA) masks
+0x0201d310 Sound_ScaleVolume  # (fx 0..1) * master volume 0x02095FD4 * 127 -> 0..127
+0x0201d338 SeOverride_FindFree  # first unused entry of the 6 x 8-byte SE replacement table 0x020D05C0 (+6 bit 0)
+0x0201d35c SeOverride_FindBySE  # (se): entry of 0x020D05C0 whose +4 == se, else 0
+0x0201d388 SoundRef_FindFree  # index of the first of the 20 x 0x30 3D refs 0x020D072C with handle +0x18 == 0, else -1
+0x0201d3c8 SoundRef_FindByChannel  # (channel handle): ref whose +0x1C matches, else 0
+0x0201d3ec SoundChannel_ClearAll  # zeroes the handles of the 2 x 16 channel table 0x020D062C (seq slots, wave channels)
+0x0201d414 SoundRef_ClearAll  # zeroes +0x18/+0x1C of all 20 refs 0x020D072C
+0x0201d434 Sound_NextSerial  # ++byte 0x020D05B8: serial put in bits 8-15 of new sound handles
+0x0201d444 Sound_DopplerFactor  # (lisPos, lisVel, srcPos, srcVel, scale, speed): (c - vL.dir)/(c - vS.dir)
+0x0201d4dc SoundRef_GetDopplerPitch  # (ref): if doppler on (0x02095FC0): ref vel (+0xC - +0) vs listener -> pitch + +0x24, clamped
+0x0201d548 SoundRef_Start  # (ref): Sound_PlaySEEx(+0x2C se, +0x20 vol, +0x2E prio, +0x24 pitch..), stores channel handle +0x1C
+0x0201d5a8 SoundRef_StopChannel  # (ref): stops the seq slot / wave channel in +0x1C, clears it and its channel table entry
+0x0201d5ec SoundRef_ApplyParams  # (ref, volume, pitch, pan): applies to its seq slot or wave channel
+0x0201d638 SoundRef_Compute3D  # (ref, earDir, outVol, outPitch, outPan): distance falloff, pan (flag 2), doppler (flag 4)
+0x0201d704 Sound_UpdateMasterVolume  # steps master volume 0x02095FD4 toward target +0x18 by +0x1C, marks dirty 0x020D05B9
+0x0201d72c Sound_Reset  # stops all, frees SE overrides, clears tables, listener; max dist 25 (0x271000 sq); scene ctors
+0x0201d9a4 Sound_PlayWave  # (wave, volume, ..): Sound_PlayWaveEx with pan 0x40; Obj0F3 (mic recording)
+0x0201d9b8 Sound_PlaySE3D  # (se, volume, priority, pos, flags): Sound_PlaySE3DEx; missile loop sounds, chain hit
+0x0201d9d8 Sound_PlaySEEx  # (se, vol, prio, pitch, pan, tempo, .., flags): seq-arc SE or SE override wave -> handle
+0x0201dadc Sound_PlayWaveEx  # (wave, vol, pitch, .., pan): wave-out channel via 0x0201BBE0, returns handle (kind 1)
+0x0201db3c Sound_PlaySE3DEx  # allocates a 3D ref 0x020D072C (se, vol, prio, pitch, pos, flags), starts it if in range
+0x0201dd88 Sound_StopAll  # stops the 16 seq SE slots and 16 wave channels, clears refs and channel table
+0x0201dd9c Sound_SetVolume  # (handle, volume fx): 3D ref +0x20 or applies to its slot/channel, stores in 0x020D0630
+0x0201de20 Sound_SetPan  # (handle, pan 0..127): non-3D handles only, track pan (-0x40) or wave pan
+0x0201de70 Sound_SetPitch  # (handle, pitch): 3D ref +0x24, or track pitch (>>2) / wave speed
+0x0201dec4 Sound_SetTempo  # (handle, ratio): seq SE slots only, NNS tempo ratio (>>4)
+0x0201df0c Sound_SetMasterVolume  # (vol 0..1, frames): sets target 0x02095FD8, step or immediate
+0x0201df54 Sound_GetMasterVolume  # returns 0x02095FD4
+0x0201df60 Sound_SetListener  # (pos, dir, snap): 0x020D05FC pos, 0x020D0608 flattened normalized dir; snap copies prev pos
+0x0201dfac Sound_SetMaxDistance  # (dist): 0x020D0620 dist, +0x70 dist squared, +0x6C 1/dist; BalloonChallengeScene_Ctor
+0x0201dfe4 Sound_GetListener  # (outPos, outDir): copies 0x020D05FC and 0x020D0608
+0x0201e004 Sound_SetPosition  # (handle, pos): copies pos into the 3D ref +0xC
+0x0201e024 Sound_RemoveFromGroup  # (handle, group): clears group bit (group-1) of its channel-table entry; Obj0EC_Open
+0x0201e080 Sound_IsInGroup  # (handle, group): handle bit 16 + (group-1)
+0x0201e0a4 Sound_PauseGroup  # (group): sets paused mask bit, pauses seq slots, stops wave channels, mutes 3D refs (0x20)
+0x0201e154 Sound_ResumeGroup  # (group): clears paused bit, unpauses seq slots / unmutes refs not in another paused group
+0x0201e1c8 SeOverride_Register  # (wave, se, copy): fills a 0x020D05C0 entry, optionally copies the wave to the heap
+0x0201e234 SeOverride_FreeAll  # frees heap-owned waves of the 6 entries, marks all unused (se -1); Game_ChangeScene
+0x0201e278 Sound_AttenuateByDistance  # (vol, posA, posB, maxDistSq, k): 0 beyond max, else vol * (1 - distSq*k)
+0x0201e2b0 Sound_AttenuateByCamera  # (vol, pos, **0x027E0BA8 view): distance to view+0x10 (probably camera), max 0x02095FD0, k 0x02095FC4
+0x0201e2cc SplinePath_Ctor  # clears node distance array +0x10 and sample array +0x30
+0x0201e2d4 SplinePath_Dtor  # SplinePath_Free, returns this
+0x0201e2e0 SplinePath_Free  # deletes arrays +0x10 and +0x30
+0x0201e304 SplinePath_InitFromPlacement  # (path, header, first placement, samples): node count, SplinePath_Build
+0x0201e324 SplinePath_InitById  # (path, id, placements, samples): placement type 0xC with +0x14 == id; Obj0A6/0A7/057
+0x0201e360 SplinePath_InitFromNodes  # (path, nodes +0xC, count +0x14, samples +0x2C) then SplinePath_Build
+0x0201e378 SplinePath_Build  # allocates (samples+1) x 0x34 sample array +0x30 and node distances +0x10, computes them
+0x0201e3b8 SplinePath_GetPosition  # (path, distance, outPos): sample position plus remainder along it; returns sample index
+0x0201e3fc SplinePath_GetTransform  # (path, dist, outPos, scale, mtx): lerped sample frame vectors -> matrix rows, scale
+0x0201e500 SplinePath_AdvanceFromSample  # (path, i, amount, pos): pos += amount * dir(sample i -> i+1, or last node)
+0x0201e57c SplinePath_GetCurrentNode  # (path, outSegment, outDist): +0x18 segment, its node distance; returns node +0x20
+0x0201e598 SplinePath_GetSegmentInfo  # (path, dist, outNode, outNext, outSeg, outSeg+1, outFraction along segment)
+0x0201e600 SplinePath_GetNodeDistance  # (path, i): node distance array +0x10 [i+1]
+0x0201e60c Spline_CatmullRom  # (_, t, t^2, t^3, p0, p1, p2, p3): Catmull-Rom basis weights, result / 2
+0x020184e0 Render_CalcDLSize  # (cmds, params, packed): packed ((cmds+3)/4 + params)*4 + 0x20, else (cmds+params)*4; model DL size
+0x020184f8 DrawBudget_Reset  # 0x020D0044: clears bytes +0x14..+0x16 then DrawBudget_BeginFrame; Game_ChangeScene
+0x02018510 DrawBudget_BeginFrame  # 0x020D0044: zeroes the five cost sums +0..+0x10, ++frame counter +0x18; scene Updates
+0x0201852c DrawBudget_IsKeyTurn  # (key, period): (LCG hash of key ^ frame counter) % period == 0; staggers updates over frames
+0x0201856c DrawBudget_ShouldUpdateTexAnim  # (a, b, key): level by dist^2 and budget +0 (table 0x0208C828: period 1/2/6), adds cost
+0x020185d0 TexAnim_SetFrameBudgeted  # (anim, tex, frame, a, b, key): frame change only if DrawBudget_ShouldUpdateTexAnim; racer wheels/fans
+0x0201860c DrawBudget_GetRacerModelLod  # (camPos, pos): 0/1/3 from table 0x0208C858 by dist^2 and budget +4; Obj0F7/8/9_Draw anim arg
+0x02018658 DrawBudget_ShouldDrawShadow  # (camPos, pos): 1 near / 0 far (table 0x0208C808, budget +0x10, cost +4); gates Racer_DrawShadow
+0x020186a4 DrawBudget_GetParticleScale  # (camPos, pos, key, maxDistSq): 1.0/0.7/0.5/0.2/0 (table 0x0208C88C), min level +0x15, cost +0xC
+0x02018700 WorldView_Ctor  # vtable 0x02095DE0: bounds list +0x48 empty, camera mtx +0x14 identity, fog off, fov +0x5C 0x2AA8F
+0x0201873c WorldView_SetWorld  # +4 = track world (segment visibility source); from func_02006f40 after World_Init
+0x02018740 WorldView_SetFov  # (view, fov): +0x5C; on change calls vtable 0x14 (UpdateProjection)
+0x02018754 WorldView_UpdateProjection  # vtable 0x02095DE0 slot 0x14: empty in the base class
+0x02018840 WorldView_DeletingDtor  # vtable 0x02095DE0 slot 1: DList_Clear(+0x48), operator_delete
+0x02018854 WorldView_Dtor  # vtable 0x02095DE0 slot 0: DList_Clear(+0x48)
+0x02018864 DList_PushBack  # (list {head, tail, s16 count +8}, node {prev +4, next +8}); WorldView_AddBounds
+0x02018880 DList_InsertBefore  # (list, node, before): DList_PushFront when before is null or the head; ++count
+0x020188f0 DList_Clear  # DList_Remove the head until the list is empty
+0x02018908 DList_PushFront  # (list, node): node becomes head (tail too if empty), ++count
+0x02018924 DualWorldView_Ctor  # WorldView_Ctor + vtable 0x02095E00 (two stacked 3D screens); FrontEndScene/CutsceneScene ctors
+0x02018938 DualWorldView_Dtor  # vtable 0x02095E00 slot 0: frees all DL cache slots (func_020184b0), DList_Clear(+0x48)
+0x02018954 DualWorldView_DeletingDtor  # vtable 0x02095E00 slot 1
+0x02018978 DualWorldView_Reset  # vtable 0x02095E00 slot 2 (this, x): resets geom buffers/DL cache, func_020184a4(x), fov 0x1C70A
+0x02018998 DualWorldView_UpdateProjection  # slot 0x14: perspective fov +0x5C/2, 4:3, 0.2..700 -> two offset projections +0xA8/+0xE8
+0x02018a10 DualWorldView_SetScreenOffset  # (this, a, b): +0x60/+0x64 (offsets for both projections), then UpdateProjection
+0x02018a20 DualWorldView_AssignScreens  # per bounds +0x26: clear bits 0-1; skip 0x10 hidden; 4 -> top (1), 8 -> bottom (2), else both
+0x02018ab4 DualWorldView_Draw  # slot 3: GeomBuffer frame, camera, view 1 proj +0xA8 / view 2 proj +0xE8, bounds Draw by mask
+0x02018c00 DualWorldView_SendFrame  # slot 4 (this, frame): odd/even frame swaps capture VRAM banks, GeomBuffer_SendFrame(1 or 2)
+0x02018cbc SingleWorldView_Dtor  # vtable 0x02095E20 slot 0: frees all DL cache slots (func_020184b0), DList_Clear(+0x48)
+0x02018cd8 SingleWorldView_DeletingDtor  # vtable 0x02095E20 slot 1
+0x02018cfc SingleWorldView_Ctor  # WorldView_Ctor + vtable 0x02095E20; Race/TokenTussle/BalloonChallenge/Hub scene ctors, Results
+0x02018d10 SingleWorldView_Reset  # slot 2 (this, x): 1-dot depth 0x96000, resets geom buffers, func_020184a4(x), fov 0x2AA8F
+0x02018d40 SingleWorldView_UpdateProjection  # slot 0x14: perspective 4:3, 0.5..600 into +0x60, x negated in mirror mode
+0x02018dc8 SingleWorldView_Draw  # slot 3: GeomBuffer frame, WorldView_CollectVisibleBounds, camera + proj +0x60, WorldView_DrawBoundsList
+0x02018e9c SingleWorldView_SendFrame  # slot 4 (this, frame): GeomBuffer_SendFrame(3) on even frames only
+0x02018ed4 Bounds_SetHidden  # (bounds, on): sets/clears flag 0x10 of +0x26 (skipped by DualWorldView_AssignScreens); auras
+0x02018ef8 Render_Reset3D  # clear colour white, two VBlanks of FIFO clear + SWAP_BUFFERS (0x04000540), G3X_Reset; Game_Init
+0x02018f4c Render_DrawTexturedQuad  # (mtx43, dl, tex {fmt, w, h, s, t, pltt}, colour): G3C quad -1..1 in XY; racer wheel/fan sprites
+0x02019040 CylinderCollider_SweepSphere  # vtable 0x02095E40 slot 2 (this, sphere): XZ sweep then y-range check; fx64 time or -1
+0x0201910c CylinderCollider_GetSize  # vtable 0x02095E40 slot 0: out s16[3] = {radius +0x3C, height +0x40, radius} >> 4
+0x02019120 CylinderCollider_Dispatch  # vtable 0x02095E40 slot 1: (this, other) -> other->vtable[1](other, this)
+0x02019130 Collider_Ctor  # abstract vtable 0x02095E5C, +4/+8 = 0, +0x24 = 1.0, Collider_ClearMask; Obj044/Trap/Missile/Racer ctors
+0x02019150 Collider_SetPosition  # (collider, vec): both points +0xC and +0x18 = vec
+0x0201916c Collider_AddToMask  # (collider, group): bit group-1 of the mask words at +0x38
+0x0201918c Collider_RemoveFromMask  # (collider, group): clears bit group-1 at +0x38; Racer_StartGhostRecording
+0x020191ac Collider_MaskHasGroup  # (collider, group): bit group-1 at +0x38; ColliderList_NotifyHit/TestPairs
+0x020191d0 Collider_ClearMask  # MIi_CpuClear32 of the 4 mask words at +0x38
+0x020191e0 ColliderList_Ctor  # list head/tail/count, LinkedList_Clear, +0xC/+0xE = 0, axis +0x10 = 2; scene ctors (0x027E0BE4)
+0x020192d4 LinkedList_Clear  # LinkedList_Remove the head until empty
+0x02019300 SphereCollider_SweepSphere  # vtable 0x02095E78 slot 2 (this, other): swept sphere test, time minus 0xA0/|v|, >= 0; or -1
+0x02019380 SphereCollider_GetSize  # vtable 0x02095E78 slot 0: out s16[3] = radius +0x3C >> 4 three times
+0x02019394 SphereCollider_Dispatch  # vtable 0x02095E78 slot 1: (this, other) -> other->vtable[2](other, this)
+0x020193a4 ZoneListener_Ctor  # vtable 0x02095EBC, +4/+8/+0xC = 0 (+8 enter filter, +0xC exit filter); hub zones
+0x020193b8 ZoneListener_Dtor  # vtable 0x02095EBC slot 0: operator_delete of the filters +8 and +0xC
+0x020193dc ZoneListener_DeletingDtor  # vtable 0x02095EBC slot 1
+0x02019408 ZoneListener_DtorBase  # same as the Dtor; called by the subclass dtors (func_0201d264 etc.)
+0x0201942c ZoneListener_SetEnterFilter  # (this, filter): replaces (deletes) the object at +8 tested by TriggerZone_NotifyEnter
+0x02019440 ZoneListener_OnExit  # vtable 0x02095EBC slot 0xC: empty (called when the exit filter +0xC passes or is absent)
+0x02019444 ZoneListener_OnEnter  # vtable 0x02095EBC slot 8: empty (called when the enter filter +8 passes or is absent)
+0x0201944c ZoneListener_OnEnterFiltered  # vtable 0x02095EBC slot 0x10: empty (enter filter +8 returned 0)
+0x02019450 TriggerZone_CtorBase  # same as TriggerZone_Ctor; used by TriggerCylinder_Ctor and ov01
+0x0201946c TriggerZone_Ctor  # vtable 0x02095E94, listener list +8, +0x20 = 0, enabled +0x24 = 1; 0x28 bytes
+0x02019488 TriggerZone_Dtor  # vtable 0x02095E94 slot 0: TriggerZone_DeleteListeners
+0x020194a4 TriggerZone_DeletingDtor  # vtable 0x02095E94 slot 1
+0x020194c8 TriggerZone_DtorBase  # same as the Dtor; called by TriggerCylinder dtors and ov01
+0x020194e4 TriggerZone_SetCircle  # (this, x, z, radius, arg): centre +0x10/+0x14, radius^2 +0x18, +0x20 = arg
+0x02019510 TriggerZone_DeleteListeners  # each listener's deleting dtor (slot 1), then clears the list +8
+0x02019534 TriggerZone_AddListener  # (this, listener): func_02019a0c(+8, listener)
+0x02019540 TriggerZone_DistSqXZ  # (this, x, z): (cx - x)^2 + (cz - z)^2 from centre +0x10/+0x14
+0x02019584 TriggerZone_Contains  # vtable 0x02095E94 slot 2 (this, pos): XZ distance^2 < +0x18
+0x020195a0 TriggerZone_NotifyEnter  # (this, obj): each listener: enter filter +8 fails -> slot 0x10, else slot 8 (OnEnter)
+0x020195dc TriggerZone_NotifyExit  # (this, obj): each listener: exit filter +0xC fails -> slot 0x14, else slot 0xC (OnExit)
+0x02019618 TriggerZone_GetListener  # (this, i): i-th node of the listener list +8, 0 if none
+0x02019630 TriggerCylinder_Ctor  # TriggerZone_CtorBase + vtable 0x02095EA8, y range full (INT_MIN..INT_MAX)
+0x02019650 TriggerCylinder_SetYRange  # (this, min, max): +0x28/+0x2C
+0x02019658 TriggerCylinder_Contains  # vtable 0x02095EA8 slot 2: min < pos.y < max and TriggerZone_Contains
+0x02019674 TriggerZoneSet_Ctor  # +0 used-id mask, +4 zone list, +0xC tracked-object list = 0; Race/Balloon/Hub/Boss scene ctors
+0x02019684 TriggerZoneSet_Dtor  # clears zone list (func_020196e8), tracked list (func_02019808), then both list heads
+0x020196a4 TriggerZoneSet_AllocZoneId  # first clear bit of the mask +0, set it, returns index (or -1 when all 32 used)
+0x020196d0 TriggerZoneSet_AddZone  # (this, zone): zone +0x1C = TriggerZoneSet_AllocZoneId, appended to the zone list +4
+0x0201d778 Sound_Update  # per frame: master volume, listener velocity, channel liveness, 3D refs by priority; scene Update
+0x020196e8 TriggerZoneSet_DeleteZones  # deletes every zone in list +4 (vfunc 4), clears used-id mask +0 and each watcher's inside-mask +4
+0x0201971c TriggerZoneSet_UpdateWatcher  # (set, watcher): per enabled zone (+0x24) tests obj+0x20 (vfunc 8); enter/exit callbacks on mask change
+0x020197ac TriggerZoneSet_FindWatcher  # (set, obj): node in list +0xC whose +8 == obj
+0x020197c4 TriggerZoneSet_AddWatcher  # (set, obj): new 0x10 node {next, zone mask, obj, remove flag} unless present; racers, Obj10EBase
+0x020197f8 TriggerZoneSet_RemoveWatcher  # (set, obj): sets the node's +0xC remove flag (deleted by TriggerZoneSet_Update)
+0x02019808 TriggerZoneSet_DeleteWatchers  # operator_delete on every node of list +0xC, then empties it
+0x02019828 TriggerZoneSet_Update  # per watcher: unlink+delete if flagged, else TriggerZoneSet_UpdateWatcher; scene Update
+0x02019860 TriggerZoneSet_FindZoneAt  # (set, x, z, radius): zone with the same centre (dist^2 0) and radius^2 (+0x18), or 0
+0x020198ac TriggerZoneSet_DisableZonesByTag  # zones with +0x20 == tag: +0x24 = 0 and their bit cleared in every watcher
+0x020198d8 TriggerZoneSet_EnableZonesByTag  # zones with +0x20 == tag: +0x24 = 1; Obj10EBase destructors
+0x020198f4 TriggerZoneSet_ClearZoneBit  # (set, zone): clears bit zone+0x1C in each watcher's mask +4
+0x0201991c WatcherList_Append  # singly linked {head, tail}, next at node+0
+0x0201992c WatcherList_Remove  # unlink node (next at +0) from {head, tail}
+0x0201997c WatcherList_RemoveAll  # WatcherList_Remove until empty
+0x02019994 ZoneList_Append  # singly linked {head, tail}, next at node+4 (zones of a TriggerZoneSet)
+0x020199a4 ZoneList_Remove  # unlink node (next at +4)
+0x020199f4 ZoneList_RemoveAll  # ZoneList_Remove until empty
+0x02019a0c ZoneListenerList_Append  # same list code, for the listener list at zone+8 (via 0x02019534)
+0x02019a1c ZoneListenerList_RemoveAll  # ZoneListenerList_Remove until empty; zone destructors
+0x02019a34 TriggerCylinder_Dtor  # vtable 0x02095EA8 slot 0 (zone subclass whose test also bounds y by +0x28/+0x2C)
+0x02019a40 TriggerCylinder_DeletingDtor  # vtable 0x02095EA8 slot 4
+0x02019a54 ZoneListenerList_Remove  # unlink node (next at +4)
+0x02019aa4 Rumble_Init  # Rumble_Disable, priority 0x7FFFFFFF; if Rumble Pak: OS tick/alarm, VIB_Init -> Rumble_Enable
+0x02019adc Rumble_Update  # VBlank: while frames +4 left starts the pulse once and counts down, else VIB_StopPulse
+0x02019b20 Rumble_Enable  # Rumble_Stop, state 0x020D0060 +0 = 1; RaceFinish_Dtor
+0x02019b34 Rumble_Disable  # Rumble_Stop, +0 = 0; RaceFinish_Ctor
+0x02019b48 Rumble_IsEnabled  # byte 0x020D0060 != 0
+0x02019b5c Rumble_Stop  # if enabled: frames +4 = 0, VIB_StopPulse
+0x02019b74 Rumble_Start  # (pattern, seconds, priority): if priority <= current, copies pulse pattern, frames = seconds*60
+0x02019bdc Rumble_PlayHit  # Rumble_Start pattern 0x0208C950 (6 pulses 15/25); Racer_Squash, Racer_Vfunc60, Racer_Vfunc14
+0x02019bf0 Rumble_PlayScrape  # Rumble_Start pattern 0x0208C914 (6 pulses 10/35); Racer_OnWallScrape, Racer_Vfunc14
+0x02019c04 Rumble_PlayBoost  # Rumble_Start pattern 0x0208C98C (on 5, off 35); Racer_UpdateBoost, magnet, float-up
+0x02019c18 Rumble_PlaySpin  # Rumble_Start pattern 0x0208C8D8 (on 3, off 40); Racer_StartSpin
+0x02019c2c CutAnimation_Ctor  # (this 0x94, data, world, root mtx): node buffers, props (+0xC) and models (+0x10), 3 chunk slots
+0x02019df0 CutAnimation_ScaleSpeed  # frame step +0x58 *= scale (Cutscene_GetAssetScale)
+0x02019e00 CutAnimation_Dtor  # frees chunk buffers +0x60/+0x7C, deletes props (ModelProp) and models (vfunc 4), node arrays
+0x02019e90 CutModelBase_DeletingDtor  # vtable 0x02095F10 slot 4 (base of CutModel)
+0x02019e9c CutAnimation_GetCamera  # (this, out mtx, out pos): matrix of camera node data+0xA, position +0x14; CutsceneScene_Update
+0x02019ecc CutAnimation_GetPropNode  # (this, prop, &mtx): node matrix of prop record (+6), returns record +4; ModelProp_Draw
+0x02019ef0 CutAnimation_GetFrame  # +0x54 >> 12
+0x02019ef8 CutAnimation_GetFramesLeft  # (frame count data+4 - frame) * 30 / rate data+2
+0x02019f14 CutAnimation_Update  # interpolates node keys (VEC_Lerp, Math_LerpAngle) -> matrices with parents, updates props/models
+0x0201a224 CutAnimation_ReadFrame  # node keys of a frame from a decoded chunk: copy at chunk start, else add deltas to prev
+0x0201a294 CutAnimation_DecodeAhead  # decodes chunks into the 3-slot ring (+0x5C) until it catches up with +0x80
+0x0201a344 CutAnimation_DecodeLoop  # endless CutAnimation_DecodeAhead; worker thread body (CutsceneScene_DecodeThread)
+0x0201a350 CutAnimation_DecodeChunk  # (this, chunk, slot): SVC_UncompressLZ8 + RL8, byte swap, de-interleaves the 9-word keys
+0x0201a508 ModelProp_Ctor2  # same body as ModelProp_Ctor; used by the cutscene prop factory 0x0205D7D4
+0x0201a68c CutModel_Ctor  # (this 0x88, anim, asset, mtx): vtables 0x02095F24/+4 0x02095F40, model +0x2C, matrix +0x54, bounds
+0x0201a6f8 CutModel_Dtor  # World_RemoveBounds(+4), ModelInstance_Release
+0x0201a72c CutModel_DeletingDtor
+0x0201a764 CutModel_Update  # vtable 0x02095F24 slot 8: empty
+0x0201a768 CutModel_Draw  # draws model at fixed matrix +0x54; texture offset +0x84 -= 0x3800 each draw (mask 0x1FFFF)
+0x0201a7f0 CutModel_Vfunc10  # returns 0
+0x0201a7f4 CutModelBase_Dtor  # vtable 0x02095F10 slot 0: empty
+0x0201a7f8 thunk_CutModel_Vfunc10  # this-adjusting thunk (bounds interface at +4)
+0x0201a814 thunk_CutModel_Draw  # this-adjusting thunk (bounds interface at +4)
+0x0201a830 CutAnimData_GetPropRecord  # data + data[+0x10] + i*8
+0x0201a83c CutAnimData_GetModelRecord  # data + data[+0x14] + i*0x34
+0x0201a848 CutAnimData_GetNodeParents  # data + data[+0x1C]: s16 parent index per node (-1 none)
+0x0201a850 CutAnimData_GetChunk  # walks the size-prefixed blocks at data + data[+0x18] to block i
+0x0201a870 Bits_FindHighestClear  # ARM: 31 - clz(~x), -1 when all set; used to claim a free bit of 0x020ADEAC+0x48
+0x0201a880 Bitmap_FindFreeRun  # ARM (count, words, nbits): probably first run of count clear bits -> bit index or -1
+0x0201a994 Bits_ReadBytes  # ARM (buf, bitpos, nbits, signed, out u8[], count): reads count fields, returns new bitpos
+0x0201aa4c BitStream_Init  # ARM (stream, buf): {buf, bitpos 0}; shared by BitWriter_Write and BitStream_Read
+0x0201aa5c BitStream_SetPos  # ARM: bitpos +4 = r1
+0x0201aa64 BitStream_Read  # ARM (stream, nbits, signed): advances +4; aligned fast path 0x01FFE658, else Bits_ReadAt
+0x0201aaac BitStream_GetByteLength  # ARM: (bitpos + 7) / 8
+0x0201aac0 CellMask_FromRange16  # ARM (min, max, origin, size): 16-cell bitmask covered by [min,max]; Segment_*OccupancyMask x
+0x0201ab34 CellMask_FromRange8  # ARM: same with 8 cells; Segment_*OccupancyMask y and z
+0x0201aba8 Line_ForEachPoint  # (x0, y0, x1, y1, callback, arg): Bresenham steps, callback(x, y, arg); track editor drawing
+0x0201ac68 Palette16_Find  # (pal {u16 colors[16], count +0x20}, colour) -> index or -1
+0x0201ac90 Palette16_Merge  # (pal, other): adds other's missing colours; 0 if more than 16
+0x0201acdc Palette16_Init  # (pal, colour): colour 0, count 1
+0x0201ace4 Palette16_FromTile  # (64 u16 pixels, pal, colour 0): collects the 8x8 tile's colours; 0 if more than 16
+0x0201ad28 Tile_Encode4bpp  # (64 u16 pixels, out 32 bytes, pal): pixel colours -> 4-bit palette indices
+0x0201ad60 Bitmap_ConvertToTiles  # u16 bitmap -> 4bpp tiles, map (pal<<12|tile), up to 16 palettes; TrackCanvas_ConvertToTiles
+0x0201b044 Bitmap_ToSprite  # u16 bitmap -> 4bpp sprite (0x02015474) with one 16-colour palette (0 0xFCFF); MakeThumbnail
+0x0201b198 Bitmap4bpp_ToSprite  # linear 4bpp bitmap -> 8x8-tiled sprite data (0x02015474); DataBrowser, BillboardPicker
+0x0201b208 Image_Build4bpp  # (pixels, w, h, &out, &size): heap block with header (format 3, w, h, size w*h/2) + copy
+0x0201b26c Sound_InitDriver  # MIC_Init, NNS_SndInit, handle 0x020D0158 + 16 SE slots 0x020D015C (0x24 each); Game_Init

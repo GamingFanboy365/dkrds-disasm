@@ -256,8 +256,8 @@
 0x0200ef4c ObjectManager_DeleteAll
 0x0200ef74 ObjectManager_Remove
 0x0200ef8c ObjectManager_FindByType
-0x02018a64 World_AddBounds
-0x02018aa8 World_RemoveBounds
+0x02018a64 WorldView_AddBounds
+0x02018aa8 WorldView_RemoveBounds
 0x0201ac40 Bits_ReadAt
 0x020448a0 Sound_PlaySelect1
 0x02082080 memcpy
@@ -354,7 +354,7 @@
 0x02010418 BSearch32
 0x020160d8 Text_Get
 # propagated from usa arm9 by fingerprint
-0x02015560 Sprite_SetCenter
+0x02015560 TextSprite_SetCenter
 0x020159d4 WString_Ctor
 0x02015a8c WString_Dtor
 0x02015f28 WStr_Copy
@@ -1179,8 +1179,8 @@
 0x02014708 ObjPalette_GetAsset
 0x02014830 Oam_PushMain
 0x0201484c Oam_PushSub
-0x0201557c Sprite_GetScaledWidth
-0x02015590 Sprite_GetScaledHeight
+0x0201557c TextSprite_GetScaledWidth
+0x02015590 TextSprite_GetScaledHeight
 0x02018580 Input_SetHandlerPriority
 0x0204193c Fader_Stop
 0x0204194c Fader_IsFading
@@ -1302,8 +1302,8 @@
 0x0205f960 thunk_Obj0E6_Draw
 # propagated from usa arm9 by fingerprint
 0x0200e7d8 thunk_Object_GetSegments
-0x02018ad0 World_IsBoundsHidden
-0x0201909c World_DrawBoundsList
+0x02018ad0 WorldView_IsBoundsHidden
+0x0201909c WorldView_DrawBoundsList
 # propagated from usa arm9 by fingerprint
 0x02071164 GX_Init
 0x02072458 G3CS_Direct3
@@ -2138,7 +2138,7 @@
 0x0206e6b8 NNS_SndPlayerSetTrackPitch
 0x0206e6d0 NNS_SndPlayerSetTrackVolume
 0x0206e6f4 NNS_SndPlayerSetChannelPriority
-0x0206e70c NNS_SndPlayerSetPlayerPriority
+0x0206e70c NNS_SndPlayerMoveVolume
 0x0206e730 NNS_SndPlayerSetInitialVolume
 0x0206e73c NNS_SndPlayerSetVolume
 0x0206e784 NNS_SndHandleReleaseSeq
@@ -2962,7 +2962,7 @@
 0x0200d81c LinkManager_Callback5
 0x0200e95c PlacementList_Callback1
 0x0200ecf8 thunk_ModelObject_Draw
-0x02015510 TextSprite_Callback1
+0x02015510 TextSprite_DrawTyped
 0x02021e24 Obj093_State1
 0x02021e28 Obj093_State2
 0x02021e64 Obj093_State3
@@ -3103,7 +3103,7 @@
 0x0200fbc4 ModelTrigger_Draw
 0x0200fc04 ModelTrigger_LoadModel
 0x0200fc54 thunk_ModelTrigger_Draw
-0x02019754 Obj10D_Vfunc3C
+0x02019754 ZoneListener_OnExitFiltered
 0x020205ec ParticleSystem_Ctor
 0x0202067c ParticleSystem_Dtor
 0x020206a0 ParticleSystem_DeletingDtor
@@ -3429,7 +3429,7 @@
 0x02014f64 TextSprite_Dtor
 0x02014fe8 TextSprite_DeletingDtor
 0x02015200 TextSprite_SetText
-0x02015638 thunk_TextSprite_Callback1
+0x02015638 thunk_TextSprite_DrawTyped
 0x0204eec0 Obj0ED_State1
 0x0204f2bc Obj0ED_State2
 0x02051ae4 Obj0F3_State1
@@ -3544,7 +3544,7 @@
 0x01ffcae8 GeomBuffer_BeginFrame
 0x01ffcb64 GeomBuffer_EndFrame
 0x01ffcbe4 DLCache_Free
-0x01ffcc40 World_CollectVisibleBounds
+0x01ffcc40 WorldView_CollectVisibleBounds
 0x01ffcd44 PolygonId_Next
 0x01ffcd74 G3C_VtxCompact
 0x01ffcd94 G3C_VtxCompactRel

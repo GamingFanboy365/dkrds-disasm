@@ -231,7 +231,7 @@
 0x020e58e4 CutsceneScene_SetSubtitles
 0x020e59c8 CutsceneScene_IsSubtitleDone
 0x020e59e0 CutsceneScene_ResumeThread
-0x020e5a64 CutsceneScene_NextFrameCallback
+0x020e5a64 CutsceneScene_DecodeThread
 0x020e5a74 CutsceneList_Clear
 0x020e5a8c CutsceneList_Remove
 0x020e5ad0 CutsceneDeps_Ctor
