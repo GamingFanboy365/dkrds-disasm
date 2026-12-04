@@ -125,9 +125,10 @@ strings, cross-version propagation) are described in
 2. Name game functions; map the scene table and level loader.
 3. Document `assets.bin` and the remaining formats.
 4. Asset extractor -- **available**: `make assets` (see the tools table). Skinned models are posed with one of their own animation clips and exported rigged with every clip that fits; sprites, meta-sprites, backgrounds, the demo video, the prototype's models and the Wi-Fi utility data all have exporters.
-5. Later: a mod that brings the game closer to the N64 original using
-   only the DS game's own assets (the N64 version is used for reference
-   only).
+5. Wiki articles on the findings.
+6. **Future to-do (not started, on hold)**: a mod that brings the game
+   closer to the N64 original using only the DS game's own assets (the
+   N64 version is used for reference only).
 
 ## Legal
 
