@@ -85,8 +85,8 @@
 	.type func_01ffdb14, %function
 	.set func_01ffdc68, 0x01ffdc68
 	.type func_01ffdc68, %function
-	.set func_01ffe748, 0x01ffe748
-	.type func_01ffe748, %function
+	.set Obj0F8_VfuncE0, 0x01ffe748
+	.type Obj0F8_VfuncE0, %function
 	.thumb_set Scene_IsRace, 0x01fff5fd
 	.thumb_set Scene_IsWishRace, 0x01fff649
 	.set SceneBase_OnVBlank, 0x01fff718
@@ -202,17 +202,17 @@
 	.thumb_set ObjectManager_FindByType, 0x0200efb9
 	.thumb_set ObjectManager_FindNext, 0x0200efe5
 	.thumb_set Obj0DB_Draw, 0x0200f4a5
-	.thumb_set func_0200f4c8, 0x0200f4c9
+	.thumb_set AnimObject_Draw, 0x0200f4c9
 	.thumb_set func_0200f810, 0x0200f811
-	.thumb_set func_0200f8a4, 0x0200f8a5
-	.thumb_set func_0200f968, 0x0200f969
+	.thumb_set TriggerObject_Vfunc40, 0x0200f8a5
+	.thumb_set TriggerObject_Vfunc48, 0x0200f969
 	.thumb_set func_0200f9c0, 0x0200f9c1
 	.thumb_set func_0200f9fc, 0x0200f9fd
-	.thumb_set func_0200fadc, 0x0200fadd
-	.thumb_set func_0200fb44, 0x0200fb45
-	.thumb_set func_0200fb50, 0x0200fb51
-	.thumb_set func_0200fb70, 0x0200fb71
-	.thumb_set func_0200fbc8, 0x0200fbc9
+	.thumb_set ModelTrigger_Ctor, 0x0200fadd
+	.thumb_set ModelTrigger_DtorBase, 0x0200fb45
+	.thumb_set ModelTrigger_Vfunc3C, 0x0200fb51
+	.thumb_set ModelTrigger_Init, 0x0200fb71
+	.thumb_set ModelTrigger_Update, 0x0200fbc9
 	.set Math_Clamp, 0x0200fec4
 	.type Math_Clamp, %function
 	.set Math_Wrap, 0x0200fee0
@@ -389,153 +389,153 @@
 	.thumb_set operator_new_array_tagged, 0x0201fe15
 	.thumb_set operator_delete, 0x0201fe25
 	.thumb_set operator_delete_array, 0x0201fe2d
-	.thumb_set func_0202039c, 0x0202039d
-	.thumb_set Obj042_Update, 0x020203c1
+	.thumb_set MeshObject_DtorBase, 0x0202039d
+	.thumb_set MeshObject_Update, 0x020203c1
 	.thumb_set func_020203e8, 0x020203e9
 	.thumb_set func_02020658, 0x02020659
-	.thumb_set func_02020768, 0x02020769
-	.thumb_set func_02020820, 0x02020821
+	.thumb_set MeshObject_Vfunc3C, 0x02020769
+	.thumb_set MeshObject_Vfunc40, 0x02020821
 	.thumb_set func_02020958, 0x02020959
 	.thumb_set func_02020968, 0x02020969
 	.thumb_set func_02020bd8, 0x02020bd9
 	.thumb_set func_02020f7c, 0x02020f7d
 	.thumb_set func_02020f94, 0x02020f95
-	.thumb_set func_02021038, 0x02021039
+	.thumb_set MeshObject_Vfunc44, 0x02021039
 	.thumb_set func_02026c9c, 0x02026c9d
 	.thumb_set func_020274b4, 0x020274b5
 	.thumb_set func_02027738, 0x02027739
-	.thumb_set func_02028e4c, 0x02028e4d
-	.thumb_set func_02028f28, 0x02028f29
-	.thumb_set func_02028f40, 0x02028f41
-	.thumb_set func_02028f70, 0x02028f71
-	.thumb_set func_02028fbc, 0x02028fbd
-	.thumb_set func_02029048, 0x02029049
-	.thumb_set func_020290a8, 0x020290a9
-	.thumb_set func_0202913c, 0x0202913d
+	.thumb_set Obj0F7_VfuncFC, 0x02028e4d
+	.thumb_set Obj0F7_VfuncA4, 0x02028f29
+	.thumb_set Obj0F7_Vfunc88, 0x02028f41
+	.thumb_set Obj0F7_Vfunc84, 0x02028f71
+	.thumb_set Obj0F7_Vfunc80, 0x02028fbd
+	.thumb_set Obj0F7_Vfunc58, 0x02029049
+	.thumb_set Obj0F7_Vfunc3C, 0x020290a9
+	.thumb_set Obj0F7_Vfunc7C, 0x0202913d
 	.thumb_set Obj0F7_Update, 0x02029205
-	.thumb_set func_0202943c, 0x0202943d
-	.thumb_set func_02029444, 0x02029445
-	.thumb_set func_02029468, 0x02029469
-	.thumb_set func_020296d8, 0x020296d9
-	.thumb_set func_0202971c, 0x0202971d
-	.thumb_set func_020297c8, 0x020297c9
-	.thumb_set func_02029c50, 0x02029c51
+	.thumb_set Obj0F7_VfuncCC, 0x0202943d
+	.thumb_set Obj0F7_Vfunc68, 0x02029445
+	.thumb_set Obj0F7_VfuncF0, 0x02029469
+	.thumb_set Obj0F7_Vfunc4C, 0x020296d9
+	.thumb_set Obj0F7_Vfunc50, 0x0202971d
+	.thumb_set Obj0F7_VfuncD4, 0x020297c9
+	.thumb_set Obj0F7_Vfunc14, 0x02029c51
 	.thumb_set func_02029d38, 0x02029d39
 	.thumb_set Obj0F7_Draw, 0x02029d9d
 	.thumb_set func_0202a0a8, 0x0202a0a9
-	.thumb_set func_0202a1bc, 0x0202a1bd
-	.thumb_set func_0202a1c4, 0x0202a1c5
-	.thumb_set func_0202a33c, 0x0202a33d
-	.thumb_set func_0202a344, 0x0202a345
+	.thumb_set Obj0F7_VfuncA0, 0x0202a1bd
+	.thumb_set Obj0F7_VfuncE0, 0x0202a1c5
+	.thumb_set Obj0F7_VfuncB8, 0x0202a33d
+	.thumb_set Obj0F7_VfuncEC, 0x0202a345
 	.thumb_set func_0202a370, 0x0202a371
-	.thumb_set func_0202a390, 0x0202a391
-	.thumb_set func_0202a424, 0x0202a425
-	.thumb_set func_0202bdd4, 0x0202bdd5
-	.thumb_set func_0202be60, 0x0202be61
-	.thumb_set func_0202be74, 0x0202be75
-	.thumb_set func_0202ca5c, 0x0202ca5d
-	.thumb_set func_0202ca9c, 0x0202ca9d
-	.thumb_set func_0202cab4, 0x0202cab5
-	.thumb_set func_0202cb34, 0x0202cb35
-	.thumb_set func_0202cb84, 0x0202cb85
+	.thumb_set Obj0F7_Vfunc54, 0x0202a391
+	.thumb_set Obj0F7_VfuncD0, 0x0202a425
+	.thumb_set Trap_ProbeGround, 0x0202bdd5
+	.thumb_set TrapList_Clear, 0x0202be61
+	.thumb_set TrapList_Age, 0x0202be75
+	.thumb_set Obj0F8_DtorBase, 0x0202ca5d
+	.thumb_set Obj0F8_VfuncA4, 0x0202ca9d
+	.thumb_set Obj0F8_Vfunc80, 0x0202cab5
+	.thumb_set Obj0F8_Vfunc84, 0x0202cb35
+	.thumb_set Obj0F8_Vfunc88, 0x0202cb85
 	.thumb_set Obj0F8_Draw, 0x0202cbb5
-	.thumb_set func_0202cce0, 0x0202cce1
-	.thumb_set func_0202ccec, 0x0202cced
-	.thumb_set func_0202cd4c, 0x0202cd4d
+	.thumb_set Obj0F8_VfuncFC, 0x0202cce1
+	.thumb_set Obj0F8_Vfunc58, 0x0202cced
+	.thumb_set Obj0F8_Vfunc7C, 0x0202cd4d
 	.thumb_set Obj0F8_Update, 0x0202ce19
-	.thumb_set func_0202ce20, 0x0202ce21
-	.thumb_set func_0202ce28, 0x0202ce29
-	.thumb_set func_0202ce30, 0x0202ce31
-	.thumb_set func_0202d0c4, 0x0202d0c5
-	.thumb_set func_0202d388, 0x0202d389
-	.thumb_set func_0202d414, 0x0202d415
-	.thumb_set func_0202d7dc, 0x0202d7dd
-	.thumb_set func_0202d990, 0x0202d991
-	.thumb_set func_0202d9c0, 0x0202d9c1
-	.thumb_set func_0202d9e8, 0x0202d9e9
-	.thumb_set func_0202dbb0, 0x0202dbb1
-	.thumb_set func_0202dbb8, 0x0202dbb9
+	.thumb_set Obj0F8_VfuncCC, 0x0202ce21
+	.thumb_set Obj0F8_VfuncF0, 0x0202ce29
+	.thumb_set Obj0F8_VfuncD0, 0x0202ce31
+	.thumb_set Obj0F8_VfuncD4, 0x0202d0c5
+	.thumb_set Obj0F8_VfuncDC, 0x0202d389
+	.thumb_set Obj0F8_VfuncD8, 0x0202d415
+	.thumb_set Obj0F8_Vfunc14, 0x0202d7dd
+	.thumb_set Obj0F8_Vfunc68, 0x0202d991
+	.thumb_set Obj0F8_VfuncC0, 0x0202d9c1
+	.thumb_set Obj0F8_VfuncA0, 0x0202d9e9
+	.thumb_set Obj0F8_VfuncB8, 0x0202dbb1
+	.thumb_set Obj0F8_VfuncBC, 0x0202dbb9
 	.thumb_set func_0202dbe4, 0x0202dbe5
-	.thumb_set func_0202e0ac, 0x0202e0ad
-	.thumb_set func_0202e0d8, 0x0202e0d9
-	.thumb_set func_0202e11c, 0x0202e11d
-	.thumb_set func_0202e120, 0x0202e121
-	.thumb_set func_0202e124, 0x0202e125
+	.thumb_set Obj0F8_VfuncEC, 0x0202e0ad
+	.thumb_set Obj0F8_VfuncE8, 0x0202e0d9
+	.thumb_set Obj0F8_Vfunc4C, 0x0202e11d
+	.thumb_set Obj0F8_Vfunc50, 0x0202e121
+	.thumb_set Obj0F8_Vfunc100, 0x0202e125
 	.thumb_set func_0202e210, 0x0202e211
-	.thumb_set func_0202e230, 0x0202e231
-	.thumb_set Obj08B_Init, 0x0202e275
-	.thumb_set func_0202e544, 0x0202e545
-	.thumb_set Obj08B_Draw, 0x0202e575
-	.thumb_set func_0202e90c, 0x0202e90d
-	.thumb_set func_0202e9b0, 0x0202e9b1
-	.thumb_set func_0202eacc, 0x0202eacd
-	.thumb_set func_0202eb80, 0x0202eb81
-	.thumb_set func_0202ebcc, 0x0202ebcd
-	.thumb_set func_0202eca0, 0x0202eca1
+	.thumb_set Obj0F8_Vfunc40, 0x0202e231
+	.thumb_set Obj02F_Init, 0x0202e275
+	.thumb_set Obj02F_DtorBase, 0x0202e545
+	.thumb_set Obj02F_Draw, 0x0202e575
+	.thumb_set Missile_DtorBase, 0x0202e90d
+	.thumb_set Missile_Launch, 0x0202e9b1
+	.thumb_set Missile_HandlePacket, 0x0202eacd
+	.thumb_set Missile_Init, 0x0202eb81
+	.thumb_set Missile_Update, 0x0202ebcd
+	.thumb_set Missile_Advance, 0x0202eca1
 	.thumb_set func_0202ecb8, 0x0202ecb9
-	.thumb_set func_0202ed34, 0x0202ed35
-	.thumb_set func_0202edcc, 0x0202edcd
-	.thumb_set func_0202ef74, 0x0202ef75
-	.thumb_set func_0202ef88, 0x0202ef89
-	.thumb_set func_0202f0bc, 0x0202f0bd
+	.thumb_set Missile_Explode, 0x0202ed35
+	.thumb_set Missile_Vfunc40, 0x0202edcd
+	.thumb_set Missile_RemoveCollider, 0x0202ef75
+	.thumb_set Missile_Vfunc14, 0x0202ef89
+	.thumb_set Missile_ReleaseTrail, 0x0202f0bd
 	.thumb_set Obj0A1_Init, 0x0202f8b1
-	.thumb_set func_0202fb74, 0x0202fb75
-	.thumb_set func_0202fe08, 0x0202fe09
+	.thumb_set Obj0A1_DtorBase, 0x0202fb75
+	.thumb_set Obj0A1_Vfunc1C, 0x0202fe09
 	.thumb_set func_0203090c, 0x0203090d
-	.thumb_set func_0203095c, 0x0203095d
-	.thumb_set func_02030974, 0x02030975
-	.thumb_set func_02030a8c, 0x02030a8d
-	.thumb_set func_02030ab0, 0x02030ab1
+	.thumb_set Obj0F9_VfuncA4, 0x0203095d
+	.thumb_set Obj0F9_Vfunc80, 0x02030975
+	.thumb_set Obj0F9_Vfunc84, 0x02030a8d
+	.thumb_set Obj0F9_Vfunc88, 0x02030ab1
 	.thumb_set Obj0F9_Draw, 0x02030ad1
-	.thumb_set func_02030c44, 0x02030c45
-	.thumb_set func_02030c4c, 0x02030c4d
-	.thumb_set func_02030c78, 0x02030c79
-	.thumb_set func_02030cc8, 0x02030cc9
+	.thumb_set Obj0F9_VfuncA0, 0x02030c45
+	.thumb_set Obj0F9_VfuncFC, 0x02030c4d
+	.thumb_set Obj0F9_Vfunc58, 0x02030c79
+	.thumb_set Obj0F9_Vfunc7C, 0x02030cc9
 	.thumb_set Obj0F9_Update, 0x02030d7d
-	.thumb_set func_02030d84, 0x02030d85
-	.thumb_set func_02030da8, 0x02030da9
-	.thumb_set func_02030db0, 0x02030db1
-	.thumb_set func_02031c48, 0x02031c49
-	.thumb_set func_02031e2c, 0x02031e2d
-	.thumb_set func_02031e50, 0x02031e51
-	.thumb_set func_02031eb0, 0x02031eb1
-	.thumb_set func_020320b0, 0x020320b1
+	.thumb_set Obj0F9_VfuncCC, 0x02030d85
+	.thumb_set Obj0F9_VfuncF0, 0x02030da9
+	.thumb_set Obj0F9_VfuncD0, 0x02030db1
+	.thumb_set Obj0F9_VfuncD4, 0x02031c49
+	.thumb_set Obj0F9_Vfunc14, 0x02031e2d
+	.thumb_set Obj0F9_VfuncE4, 0x02031e51
+	.thumb_set Obj0F9_Vfunc44, 0x02031eb1
+	.thumb_set Obj0F9_Vfunc68, 0x020320b1
 	.thumb_set func_020320d4, 0x020320d5
-	.thumb_set func_02032160, 0x02032161
-	.thumb_set func_02032180, 0x02032181
-	.thumb_set func_020321a0, 0x020321a1
-	.thumb_set func_020323b8, 0x020323b9
-	.thumb_set func_020323c0, 0x020323c1
-	.thumb_set func_02032624, 0x02032625
-	.thumb_set func_02032648, 0x02032649
+	.thumb_set Obj0F9_VfuncAC, 0x02032161
+	.thumb_set Obj0F9_VfuncA8, 0x02032181
+	.thumb_set Obj0F9_VfuncB0, 0x020321a1
+	.thumb_set Obj0F9_VfuncB8, 0x020323b9
+	.thumb_set Obj0F9_VfuncBC, 0x020323c1
+	.thumb_set Obj0F9_Vfunc60, 0x02032625
+	.thumb_set Obj0F9_Vfunc64, 0x02032649
 	.thumb_set func_02032674, 0x02032675
-	.thumb_set func_020328d0, 0x020328d1
-	.thumb_set func_020328e0, 0x020328e1
-	.thumb_set func_020328e4, 0x020328e5
-	.thumb_set func_02032928, 0x02032929
-	.thumb_set func_02032960, 0x02032961
-	.thumb_set func_02032964, 0x02032965
+	.thumb_set Obj0F9_VfuncC8, 0x020328d1
+	.thumb_set Obj0F9_VfuncDC, 0x020328e1
+	.thumb_set Obj0F9_VfuncE8, 0x020328e5
+	.thumb_set Obj0F9_VfuncEC, 0x02032929
+	.thumb_set Obj0F9_Vfunc4C, 0x02032961
+	.thumb_set Obj0F9_Vfunc50, 0x02032965
 	.thumb_set func_02032bf0, 0x02032bf1
-	.thumb_set func_02032c10, 0x02032c11
-	.thumb_set Obj0F9_Init, 0x020332d9
-	.thumb_set func_020335b0, 0x020335b1
-	.thumb_set func_020336cc, 0x020336cd
+	.thumb_set Obj0F9_Vfunc40, 0x02032c11
+	.thumb_set Collectible_Init, 0x020332d9
+	.thumb_set Collectible_CheckTouch, 0x020335b1
+	.thumb_set Collectible_DtorBase, 0x020336cd
 	.thumb_set func_020336d8, 0x020336d9
-	.thumb_set func_02033760, 0x02033761
+	.thumb_set Collectible_Vfunc14, 0x02033761
 	.thumb_set func_020337d4, 0x020337d5
 	.thumb_set func_020338cc, 0x020338cd
 	.thumb_set func_020340b4, 0x020340b5
 	.thumb_set func_0203411c, 0x0203411d
 	.thumb_set func_020342b8, 0x020342b9
 	.thumb_set func_02034ad8, 0x02034ad9
-	.thumb_set func_02034b18, 0x02034b19
-	.thumb_set func_02034fec, 0x02034fed
+	.thumb_set Racer_Init, 0x02034b19
+	.thumb_set Racer_Vfunc8C, 0x02034fed
 	.thumb_set func_02035bcc, 0x02035bcd
-	.thumb_set func_02035f10, 0x02035f11
+	.thumb_set Racer_VfuncF8, 0x02035f11
 	.thumb_set func_0203644c, 0x0203644d
 	.thumb_set func_02036494, 0x02036495
 	.thumb_set func_020364a8, 0x020364a9
-	.thumb_set func_020364e4, 0x020364e5
+	.thumb_set Racer_Vfunc1C, 0x020364e5
 	.thumb_set func_02036910, 0x02036911
 	.thumb_set func_0203691c, 0x0203691d
 	.thumb_set func_02036930, 0x02036931
@@ -543,10 +543,10 @@
 	.thumb_set func_02036a6c, 0x02036a6d
 	.thumb_set func_02036aa4, 0x02036aa5
 	.thumb_set func_02036b20, 0x02036b21
-	.thumb_set func_02036bf4, 0x02036bf5
-	.thumb_set func_02036d1c, 0x02036d1d
+	.thumb_set Racer_Vfunc60, 0x02036bf5
+	.thumb_set Racer_Vfunc64, 0x02036d1d
 	.thumb_set func_020371ac, 0x020371ad
-	.thumb_set func_0203874c, 0x0203874d
+	.thumb_set Racer_VfuncF4, 0x0203874d
 	.thumb_set func_020388c4, 0x020388c5
 	.thumb_set func_02038a1c, 0x02038a1d
 	.thumb_set func_02038a4c, 0x02038a4d
@@ -554,36 +554,36 @@
 	.thumb_set func_02038ebc, 0x02038ebd
 	.thumb_set func_02038fd4, 0x02038fd5
 	.thumb_set func_020393c0, 0x020393c1
-	.thumb_set func_020395f4, 0x020395f5
-	.thumb_set func_02039684, 0x02039685
+	.thumb_set Racer_Vfunc3C, 0x020395f5
+	.thumb_set Racer_Vfunc10, 0x02039685
 	.thumb_set func_020396a4, 0x020396a5
 	.thumb_set func_02039734, 0x02039735
 	.thumb_set func_02039f28, 0x02039f29
 	.thumb_set func_0203a0d8, 0x0203a0d9
-	.thumb_set func_0203a13c, 0x0203a13d
+	.thumb_set Racer_VfuncDC, 0x0203a13d
 	.thumb_set func_0203a4d8, 0x0203a4d9
-	.thumb_set func_0203a5e0, 0x0203a5e1
-	.thumb_set func_0203a618, 0x0203a619
-	.thumb_set func_0203a6b8, 0x0203a6b9
-	.thumb_set func_0203a9ac, 0x0203a9ad
+	.thumb_set Racer_VfuncE8, 0x0203a5e1
+	.thumb_set Racer_VfuncC0, 0x0203a619
+	.thumb_set Racer_VfuncD8, 0x0203a6b9
+	.thumb_set Racer_VfuncE4, 0x0203a9ad
 	.thumb_set func_0203ab94, 0x0203ab95
-	.thumb_set func_0203b6d0, 0x0203b6d1
-	.thumb_set func_0203b724, 0x0203b725
-	.thumb_set func_0203b778, 0x0203b779
-	.thumb_set func_0203b81c, 0x0203b81d
+	.thumb_set Racer_VfuncAC, 0x0203b6d1
+	.thumb_set Racer_VfuncA8, 0x0203b725
+	.thumb_set Racer_VfuncB4, 0x0203b779
+	.thumb_set Racer_VfuncB0, 0x0203b81d
 	.thumb_set func_0203ba34, 0x0203ba35
 	.thumb_set func_0203ba6c, 0x0203ba6d
-	.thumb_set func_0203ba8c, 0x0203ba8d
-	.thumb_set func_0203bddc, 0x0203bddd
-	.thumb_set func_0203bf30, 0x0203bf31
+	.thumb_set Racer_Vfunc6C, 0x0203ba8d
+	.thumb_set Racer_Vfunc70, 0x0203bddd
+	.thumb_set Racer_VfuncBC, 0x0203bf31
 	.thumb_set func_0203c024, 0x0203c025
 	.thumb_set func_0203c02c, 0x0203c02d
 	.thumb_set func_0203c040, 0x0203c041
 	.thumb_set func_0203c04c, 0x0203c04d
-	.thumb_set func_0203c058, 0x0203c059
-	.thumb_set func_0203c2a8, 0x0203c2a9
+	.thumb_set Racer_VfuncC8, 0x0203c059
+	.thumb_set Racer_Vfunc5C, 0x0203c2a9
 	.thumb_set func_0203cbd8, 0x0203cbd9
-	.thumb_set func_0203cc04, 0x0203cc05
+	.thumb_set Racer_Vfunc54, 0x0203cc05
 	.thumb_set func_0203ccec, 0x0203cced
 	.thumb_set func_0203d4dc, 0x0203d4dd
 	.thumb_set func_0203d9bc, 0x0203d9bd

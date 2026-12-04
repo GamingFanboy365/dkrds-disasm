@@ -8019,7 +8019,7 @@ ov01_data_020e8914: @ 0x020e8914
 Obj119_Dtor: @ 0x020e8918
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020206c8
+	bl MeshObject_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -8027,15 +8027,15 @@ Obj119_Dtor: @ 0x020e8918
 Obj119_DeletingDtor: @ 0x020e8924
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020206c8
+	bl MeshObject_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov01_func_020e8938
-ov01_func_020e8938: @ 0x020e8938
+	thumb_func_start thunk_MeshObject_Vfunc44_3
+thunk_MeshObject_Vfunc44_3: @ 0x020e8938
 	push {r2}
 	ldr r2, ov01_data_020e894c @ =0xffffffb8
 	adds r0, r2, r0
@@ -8049,7 +8049,7 @@ ov01_func_020e8938: @ 0x020e8938
 ov01_data_020e894c: @ 0x020e894c
 	.word 0xffffffb8
 ov01_data_020e8950: @ 0x020e8950
-	.word func_02021364
+	.word MeshObject_Vfunc44
 
 	thumb_func_start Obj0BF_Dtor
 Obj0BF_Dtor: @ 0x020e8954
@@ -8086,7 +8086,7 @@ Obj0BF_Dtor: @ 0x020e8954
 	adds r0, r4, r0
 	bl ObjectManager_Dtor
 	adds r0, r4, #0
-	bl func_0200fa7c
+	bl SimpleTrigger_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -8134,7 +8134,7 @@ Obj0BF_DeletingDtor: @ 0x020e89bc
 	adds r0, r4, r0
 	bl ObjectManager_Dtor
 	adds r0, r4, #0
-	bl func_0200fa7c
+	bl SimpleTrigger_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -8168,7 +8168,7 @@ Obj0BF_Init: @ 0x020e8a28
 	str r2, [sp]
 	bl Object_SetBounds
 	adds r0, r4, #0
-	bl func_0200fa88
+	bl SimpleTrigger_Init
 	movs r0, #1
 	movs r2, #0x21
 	movs r1, #3

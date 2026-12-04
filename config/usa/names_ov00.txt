@@ -171,7 +171,7 @@
 # thunks and address-taken handlers (tools/classnames.py)
 0x020e4580 RaceScene_State1
 0x020e7850 thunk_Object_GetSegments_2
-0x020e786c thunk_Obj08B_Draw_2
+0x020e786c thunk_Obj02F_Draw_2
 0x020e8474 thunk_Obj0DB_Draw_2
 0x020e8708 Obj0A0_State1
 0x020e8ce4 Obj14E_State1
@@ -223,4 +223,106 @@
 0x020e9cc4 thunk_Obj151_State1
 0x020ec970 thunk_Obj075_Callback1
 0x020f641c thunk_Obj15E_Callback1
+#
+# vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
+0x020e8934 Obj03A_Init
+0x020e8980 Obj03A_Update
+0x020e89e4 Obj03A_Dtor
+0x020e89f0 Obj03A_DeletingDtor
+0x020f28fc Obj03F_Dtor
+0x020f292c Obj03F_DeletingDtor
+0x020f2964 Obj03F_Init
+0x020f2ae4 Obj03F_Update
+# thunks and address-taken handlers (tools/classnames.py)
+0x020f2b0c Obj03F_Callback1
+0x020f3da0 Obj03F_Callback2
+#
+0x020e77a4 Obj08B_Init
+0x020e77bc Obj08B_Update
+0x020e7830 Obj08B_Dtor
+0x020e783c Obj08B_DeletingDtor
+# vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
+0x020e8270 Obj051_Update
+0x020e8420 Obj051_Dtor
+0x020e8448 Obj051_DeletingDtor
+0x020e86c4 Obj0A0_Update
+0x020e88c0 Obj0A0_Dtor
+0x020e88f8 Obj0A0_DeletingDtor
+0x020e9d50 Obj09D_Init
+0x020e9f58 Obj09D_Update
+0x020ea114 Obj09D_Dtor
+0x020ea148 Obj09D_DeletingDtor
+0x020f2d60 Obj0FA_Init
+0x020f3564 Obj0FA_Dtor
+0x020f3570 Obj0FA_DeletingDtor
+0x020f35a0 Obj0FC_Init
+0x020f3db8 Obj0FC_Dtor
+0x020f3dc4 Obj0FC_DeletingDtor
+0x020f3df4 Obj0FB_Init
+0x020f45c0 Obj0FB_Dtor
+0x020f45cc Obj0FB_DeletingDtor
+# thunks and address-taken handlers (tools/classnames.py)
+0x020e870c Obj0A0_State2
+0x020e875c Obj0A0_State3
+0x020e877c Obj0A0_State4
+0x020e9ce0 Obj09D_Callback1
+#
+# class-specific virtual methods (tools/vtslots.py): Vfunc<vtable offset>
+0x020e7974 Obj052_Vfunc14
+0x020e7f90 Obj0DA_Vfunc1C
+0x020e83b8 Obj051_Vfunc18
+0x020e87c4 Obj0A0_Vfunc18
+0x020e8a94 Obj14D_Vfunc48
+0x020e8d94 Obj14E_Vfunc14
+0x020e9f54 Obj09D_Vfunc14
+0x020ea184 Obj09D_Vfunc18
+0x020ea7e8 Obj074_Vfunc14
+0x020ea8d4 Obj074_Vfunc1C
+0x020ebeb0 Obj075_Vfunc14
+0x020ec034 Obj075_Vfunc1C
+0x020f1ecc Obj056_Vfunc44
+0x020f2688 Obj058_Vfunc44
+0x020f2ca4 Obj03F_Vfunc48
+0x020f3120 Obj0FA_Vfunc14
+0x020f3140 Obj0FA_Vfunc1C
+0x020f3518 Obj0FA_Vfunc78
+0x020f351c Obj0FA_Vfunc74
+0x020f3520 Obj0FA_Vfunc48
+0x020f3524 Obj0FA_Vfunc44
+0x020f3538 Obj0FA_Vfunc40
+0x020f367c Obj0FC_VfuncCC
+0x020f3970 Obj0FC_Vfunc14
+0x020f3990 Obj0FC_Vfunc1C
+0x020f3d78 Obj0FC_Vfunc9C
+0x020f3d80 Obj0FC_Vfunc98
+0x020f3d88 Obj0FC_Vfunc94
+0x020f3d90 Obj0FC_Vfunc90
+0x020f3d98 Obj0FC_Vfunc78
+0x020f3d9c Obj0FC_Vfunc74
+0x020f3dac Obj0FC_Vfunc100
+0x020f3ed0 Obj0FB_VfuncCC
+0x020f41a4 Obj0FB_Vfunc14
+0x020f41c4 Obj0FB_Vfunc1C
+0x020f45a0 Obj0FB_Vfunc9C
+0x020f45a8 Obj0FB_Vfunc98
+0x020f45b0 Obj0FB_Vfunc94
+0x020f45b8 Obj0FB_Vfunc90
+0x020f6490 Obj15D_Vfunc40
+0x020f6494 Obj15D_Vfunc44
+#
+# thunks and address-taken handlers (tools/classnames.py)
+0x020e8a04 thunk_MeshObject_Vfunc44_2
+0x020e97f8 thunk_Missile_Vfunc40_2
+0x020e9830 thunk_Obj14E_Vfunc14
+0x020f1f70 Obj056_State2
+0x020f24c4 Obj058_State2
+0x020f25e0 Obj058_State3
+0x020f261c Obj058_State4
+#
+# class-specific virtual methods (tools/vtslots.py): Vfunc<vtable offset>
+0x020f2e3c Obj0FA_VfuncCC
+0x020f3544 Obj0FA_Vfunc9C
+0x020f354c Obj0FA_Vfunc98
+0x020f3554 Obj0FA_Vfunc94
+0x020f355c Obj0FA_Vfunc90
 #

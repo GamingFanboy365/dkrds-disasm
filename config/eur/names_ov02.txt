@@ -86,11 +86,11 @@
 0x020f5e64 TrackEditorScene_Dtor  # vtable 0x021006D4: scene 0x8A LEVEL_FE_TRACK_EDITOR
 0x020f5f0c TrackEditorScene_DeletingDtor
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020edf60 Obj13C_Update
+0x020edf60 Obj13CBase_Update
 0x020ee2f0 Obj13C_Dtor
 0x020ee338 Obj13C_DeletingDtor
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020edf60 Obj13C_Update
+0x020edf60 Obj13CBase_Update
 0x020ee2f0 Obj13C_Dtor
 0x020ee338 Obj13C_DeletingDtor
 # propagated from usa ov02 by fingerprint
@@ -468,3 +468,32 @@
 0x020f55c0 FrontEndScene_MpOptionsCreateValue
 0x021000ac FrontEndScene_MainUpdate  # page 0: the main menu wheel
 0x02100370 FrontEndScene_ShowMainCaption  # ADVENTURE / CONTINUE ADVENTURE / "THIS OPTION IS LOCKED" ...
+# propagated from usa ov02 by fingerprint
+0x020ed42c thunk_AnimObject_DrawTransformed_2
+0x020eda2c Obj13BBase_Dtor
+0x020eda68 Obj13BBase_DeletingDtor
+0x020edaac Obj13BBase_DtorBase
+0x020edae8 Obj13BBase_Init
+0x020edb24 Obj13BBase_Update
+0x020edcdc Obj13BBase_Vfunc40
+0x020edd18 Obj13BBase_Vfunc44
+0x020edd1c Obj13BBase_Vfunc48
+0x020edd90 Obj13BBase_Callback1
+0x020edda8 Obj13B_Init
+0x020ede20 Obj13B_Update
+0x020edeac Obj13CBase_Init
+0x020edee0 Obj13CBase_Vfunc50
+0x020edfd8 Obj13CBase_Vfunc3C
+0x020ee074 Obj13CBase_Vfunc54
+0x020ee120 Obj13CBase_Dtor
+0x020ee170 Obj13CBase_DeletingDtor
+0x020ee1c4 Obj13CBase_DtorBase
+0x020ee3cc Obj13C_Vfunc3C
+0x020ee568 Obj13D_Vfunc3C
+0x020ee7dc Obj13E_Vfunc3C
+0x020eea44 Obj13B_Dtor
+0x020eea50 Obj13B_DeletingDtor
+0x020f493c WifiMenuItem_Show
+0x020f497c WifiMenuItem_Hide
+0x020e4d3c FrontEndScene_OptionsEnter
+0x020e56e8 FrontEndScene_OptionsRefreshValue

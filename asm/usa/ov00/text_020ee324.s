@@ -7498,7 +7498,7 @@ ov00_data_020f1e08: @ 0x020f1e08
 Obj056_Ctor: @ 0x020f1e0c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200fadc
+	bl ModelTrigger_Ctor
 	ldr r0, ov00_data_020f1e30 @ =0x020f8d7c
 	movs r1, #0x26
 	str r0, [r4]
@@ -7522,7 +7522,7 @@ ov00_data_020f1e34: @ 0x020f1e34
 Obj056_Dtor: @ 0x020f1e38
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200fb44
+	bl ModelTrigger_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -7530,7 +7530,7 @@ Obj056_Dtor: @ 0x020f1e38
 Obj056_DeletingDtor: @ 0x020f1e44
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200fb44
+	bl ModelTrigger_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -7555,7 +7555,7 @@ Obj056_Init: @ 0x020f1e58
 	ldr r1, ov00_data_020f1eb8 @ =0x0000060b
 	adds r2, #0x44
 	str r1, [r4, r2]
-	bl func_0200fb70
+	bl ModelTrigger_Init
 	movs r2, #0x1f
 	movs r1, #2
 	ldr r0, ov00_data_020f1ebc @ =0x00739000
@@ -7594,8 +7594,8 @@ ov00_data_020f1ec4: @ 0x020f1ec4
 ov00_data_020f1ec8: @ 0x020f1ec8
 	.word ov00_data_020f8d6c
 
-	thumb_func_start ov00_func_020f1ecc
-ov00_func_020f1ecc: @ 0x020f1ecc
+	thumb_func_start Obj056_Vfunc44
+Obj056_Vfunc44: @ 0x020f1ecc
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7676,8 +7676,8 @@ Obj056_State1: @ 0x020f1f64
 ov00_data_020f1f6c: @ 0x020f1f6c
 	.word func_0200f810
 
-	thumb_func_start ov00_func_020f1f70
-ov00_func_020f1f70: @ 0x020f1f70
+	thumb_func_start Obj056_State2
+Obj056_State2: @ 0x020f1f70
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ov00_func_020f1f90
@@ -8048,7 +8048,7 @@ ov00_data_020f2238: @ 0x020f2238
 Obj058_Ctor: @ 0x020f223c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200fadc
+	bl ModelTrigger_Ctor
 	ldr r0, ov00_data_020f228c @ =0x020f8e54
 	movs r1, #0x8e
 	str r0, [r4]
@@ -8115,7 +8115,7 @@ Obj058_Dtor: @ 0x020f229c
 	adds r0, r4, r0
 	bl Texture_FreeVram
 	adds r0, r4, #0
-	bl func_0200fb44
+	bl ModelTrigger_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 ov00_data_020f22cc: @ 0x020f22cc
@@ -8145,7 +8145,7 @@ Obj058_DeletingDtor: @ 0x020f22d4
 	adds r0, r4, r0
 	bl Texture_FreeVram
 	adds r0, r4, #0
-	bl func_0200fb44
+	bl ModelTrigger_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -8167,9 +8167,9 @@ Obj058_Init: @ 0x020f2314
 	str r2, [r4, r1]
 	adds3 r1, r1, 4
 	str r2, [r4, r1]
-	bl func_0200fb70
+	bl ModelTrigger_Init
 	adds r0, r4, #0
-	bl func_0200fb50
+	bl ModelTrigger_Vfunc3C
 	movs r1, #0x85
 	movs r2, #0x19
 	movs r0, #0

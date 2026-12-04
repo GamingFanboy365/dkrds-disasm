@@ -8699,7 +8699,7 @@ func_0200be38: @ 0x0200be38
 	ldrb r1, [r1, #4]
 	cmp r1, #0
 	beq .L0200be96
-	bl func_0205eb8c
+	bl Error_Communication
 .L0200be96:
 	ldr r0, data_0200bf50 @ =0x0200c015
 	bl WM_Reset
@@ -8778,7 +8778,7 @@ func_0200be38: @ 0x0200be38
 	cmp r0, #0
 	beq .L0200bf36
 	movs r0, #1
-	bl func_0205eb8c
+	bl Error_Communication
 .L0200bf36:
 	movs r0, #0
 	pop {r3, pc}

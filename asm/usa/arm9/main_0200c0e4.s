@@ -4939,8 +4939,8 @@ data_0200e52c: @ 0x0200e52c
 data_0200e530: @ 0x0200e530
 	.word data_0209313c
 
-	thumb_func_start func_0200e534
-func_0200e534: @ 0x0200e534
+	thumb_func_start ObjectBase_VDtor
+ObjectBase_VDtor: @ 0x0200e534
 	bx lr
 	.byte 0x00, 0x00
 
@@ -5172,8 +5172,8 @@ Object_Update: @ 0x0200e6b4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200e6b8
-func_0200e6b8: @ 0x0200e6b8
+	thumb_func_start Object_Init
+Object_Init: @ 0x0200e6b8
 	bx lr
 	.byte 0x00, 0x00
 
@@ -6948,8 +6948,8 @@ func_0200f2b8: @ 0x0200f2b8
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_0200f2c4
-func_0200f2c4: @ 0x0200f2c4
+	thumb_func_start AnimObject_Ctor
+AnimObject_Ctor: @ 0x0200f2c4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -6976,8 +6976,8 @@ data_0200f2f0: @ 0x0200f2f0
 data_0200f2f4: @ 0x0200f2f4
 	.word data_02093930
 
-	thumb_func_start func_0200f2f8
-func_0200f2f8: @ 0x0200f2f8
+	thumb_func_start AnimObject_DrawTransformed
+AnimObject_DrawTransformed: @ 0x0200f2f8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0xf0
 	ldr r3, data_0200f43c @ =0x0208c7b0
@@ -7131,8 +7131,8 @@ data_0200f43c: @ 0x0200f43c
 data_0200f440: @ 0x0200f440
 	.word data_0208c7a4
 
-	thumb_func_start func_0200f444
-func_0200f444: @ 0x0200f444
+	thumb_func_start AnimObject_Vfunc3C
+AnimObject_Vfunc3C: @ 0x0200f444
 	push {r3, lr}
 	sub sp, #8
 	movs r2, #0x55
@@ -7146,21 +7146,21 @@ func_0200f444: @ 0x0200f444
 	adds r3, r0, #0
 	adds r2, #0x78
 	adds r3, #0x9c
-	bl func_0200f4c8
+	bl AnimObject_Draw
 	add sp, #8
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200f468
-func_0200f468: @ 0x0200f468
+	thumb_func_start AnimObject_Dtor
+AnimObject_Dtor: @ 0x0200f468
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_0200f474
-func_0200f474: @ 0x0200f474
+	thumb_func_start AnimObject_DeletingDtor
+AnimObject_DeletingDtor: @ 0x0200f474
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Dtor
@@ -7170,8 +7170,8 @@ func_0200f474: @ 0x0200f474
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200f488
-func_0200f488: @ 0x0200f488
+	thumb_func_start thunk_AnimObject_DrawTransformed
+thunk_AnimObject_DrawTransformed: @ 0x0200f488
 	push {r2}
 	ldr r2, data_0200f49c @ =0xffffffb8
 	adds r0, r2, r0
@@ -7185,7 +7185,7 @@ func_0200f488: @ 0x0200f488
 data_0200f49c: @ 0x0200f49c
 	.word 0xffffffb8
 data_0200f4a0: @ 0x0200f4a0
-	.word func_0200f2f8
+	.word AnimObject_DrawTransformed
 
 	thumb_func_start Obj0DB_Draw
 Obj0DB_Draw: @ 0x0200f4a4
@@ -7208,8 +7208,8 @@ Obj0DB_Draw: @ 0x0200f4a4
 	add sp, #8
 	pop {r4, pc}
 
-	thumb_func_start func_0200f4c8
-func_0200f4c8: @ 0x0200f4c8
+	thumb_func_start AnimObject_Draw
+AnimObject_Draw: @ 0x0200f4c8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r5, r2, #0
@@ -7267,16 +7267,16 @@ func_0200f4c8: @ 0x0200f4c8
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200f544
-func_0200f544: @ 0x0200f544
+	thumb_func_start DrawObject_Dtor
+DrawObject_Dtor: @ 0x0200f544
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_0200f550
-func_0200f550: @ 0x0200f550
+	thumb_func_start DrawObject_DeletingDtor
+DrawObject_DeletingDtor: @ 0x0200f550
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Dtor
@@ -7326,8 +7326,8 @@ func_0200f598: @ 0x0200f598
 	blx r1
 	pop {r3, pc}
 
-	thumb_func_start func_0200f5a4
-func_0200f5a4: @ 0x0200f5a4
+	thumb_func_start TriggerObject_Ctor
+TriggerObject_Ctor: @ 0x0200f5a4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -7398,8 +7398,8 @@ data_0200f630: @ 0x0200f630
 data_0200f634: @ 0x0200f634
 	.word func_01fff80c
 
-	thumb_func_start func_0200f638
-func_0200f638: @ 0x0200f638
+	thumb_func_start TriggerObject_Dtor
+TriggerObject_Dtor: @ 0x0200f638
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0200f680 @ =0x020939a0
@@ -7442,8 +7442,8 @@ data_0200f684: @ 0x0200f684
 data_0200f688: @ 0x0200f688
 	.word 0x027e0be8
 
-	thumb_func_start func_0200f68c
-func_0200f68c: @ 0x0200f68c
+	thumb_func_start TriggerObject_DeletingDtor
+TriggerObject_DeletingDtor: @ 0x0200f68c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0200f6d8 @ =0x020939a0
@@ -7487,8 +7487,8 @@ data_0200f6dc: @ 0x0200f6dc
 data_0200f6e0: @ 0x0200f6e0
 	.word 0x027e0be8
 
-	thumb_func_start func_0200f6e4
-func_0200f6e4: @ 0x0200f6e4
+	thumb_func_start TriggerObject_DtorBase
+TriggerObject_DtorBase: @ 0x0200f6e4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0200f72c @ =0x020939a0
@@ -7531,8 +7531,8 @@ data_0200f730: @ 0x0200f730
 data_0200f734: @ 0x0200f734
 	.word 0x027e0be8
 
-	thumb_func_start func_0200f738
-func_0200f738: @ 0x0200f738
+	thumb_func_start TriggerObject_Init
+TriggerObject_Init: @ 0x0200f738
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, [r0]
@@ -7587,8 +7587,8 @@ func_0200f738: @ 0x0200f738
 data_0200f7a8: @ 0x0200f7a8
 	.word 0x027e0be8
 
-	thumb_func_start func_0200f7ac
-func_0200f7ac: @ 0x0200f7ac
+	thumb_func_start TriggerObject_Update
+TriggerObject_Update: @ 0x0200f7ac
 	push {r4, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -7719,8 +7719,8 @@ data_0200f89c: @ 0x0200f89c
 data_0200f8a0: @ 0x0200f8a0
 	.word 0x027e0bf4
 
-	thumb_func_start func_0200f8a4
-func_0200f8a4: @ 0x0200f8a4
+	thumb_func_start TriggerObject_Vfunc40
+TriggerObject_Vfunc40: @ 0x0200f8a4
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x54
 	adds r4, r1, #0
@@ -7819,8 +7819,8 @@ func_0200f8a4: @ 0x0200f8a4
 data_0200f964: @ 0x0200f964
 	.word 0x027e0bec
 
-	thumb_func_start func_0200f968
-func_0200f968: @ 0x0200f968
+	thumb_func_start TriggerObject_Vfunc48
+TriggerObject_Vfunc48: @ 0x0200f968
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -7947,11 +7947,11 @@ func_0200fa1c: @ 0x0200fa1c
 .L0200fa4a:
 	pop {r4, pc}
 
-	thumb_func_start func_0200fa4c
-func_0200fa4c: @ 0x0200fa4c
+	thumb_func_start SimpleTrigger_Ctor
+SimpleTrigger_Ctor: @ 0x0200fa4c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200f5a4
+	bl TriggerObject_Ctor
 	ldr r0, data_0200fa60 @ =0x020939f4
 	str r0, [r4]
 	ldr r0, data_0200fa64 @ =0x02093a20
@@ -7963,49 +7963,49 @@ data_0200fa60: @ 0x0200fa60
 data_0200fa64: @ 0x0200fa64
 	.word data_02093a20
 
-	thumb_func_start func_0200fa68
-func_0200fa68: @ 0x0200fa68
+	thumb_func_start SimpleTrigger_Dtor
+SimpleTrigger_Dtor: @ 0x0200fa68
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200f6e4
+	bl TriggerObject_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_0200fa74
-func_0200fa74: @ 0x0200fa74
+	thumb_func_start SimpleTrigger_DeletingDtor
+SimpleTrigger_DeletingDtor: @ 0x0200fa74
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200f6e4
+	bl TriggerObject_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200fa88
-func_0200fa88: @ 0x0200fa88
+	thumb_func_start SimpleTrigger_DtorBase
+SimpleTrigger_DtorBase: @ 0x0200fa88
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200f6e4
+	bl TriggerObject_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_0200fa94
-func_0200fa94: @ 0x0200fa94
+	thumb_func_start SimpleTrigger_Init
+SimpleTrigger_Init: @ 0x0200fa94
 	ldr r3, data_0200fa98 @ =0x0200f739
 	bx r3
 data_0200fa98: @ 0x0200fa98
-	.word func_0200f738
+	.word TriggerObject_Init
 
-	thumb_func_start func_0200fa9c
-func_0200fa9c: @ 0x0200fa9c
+	thumb_func_start SimpleTrigger_Update
+SimpleTrigger_Update: @ 0x0200fa9c
 	ldr r3, data_0200faa0 @ =0x0200f7ad
 	bx r3
 data_0200faa0: @ 0x0200faa0
-	.word func_0200f7ac
+	.word TriggerObject_Update
 
-	thumb_func_start func_0200faa4
-func_0200faa4: @ 0x0200faa4
+	thumb_func_start SimpleTrigger_Vfunc3C
+SimpleTrigger_Vfunc3C: @ 0x0200faa4
 	movs r2, #2
 	movs r1, #0x21
 	lsls r2, r2, #0xa
@@ -8041,11 +8041,11 @@ data_0200fad4: @ 0x0200fad4
 data_0200fad8: @ 0x0200fad8
 	.word func_0200fab8
 
-	thumb_func_start func_0200fadc
-func_0200fadc: @ 0x0200fadc
+	thumb_func_start ModelTrigger_Ctor
+ModelTrigger_Ctor: @ 0x0200fadc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200f5a4
+	bl TriggerObject_Ctor
 	ldr r0, data_0200fb1c @ =0x02093a48
 	movs r1, #0x87
 	str r0, [r4]
@@ -8079,35 +8079,35 @@ data_0200fb1c: @ 0x0200fb1c
 data_0200fb20: @ 0x0200fb20
 	.word data_02093a74
 
-	thumb_func_start func_0200fb24
-func_0200fb24: @ 0x0200fb24
+	thumb_func_start ModelTrigger_Dtor
+ModelTrigger_Dtor: @ 0x0200fb24
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200f6e4
+	bl TriggerObject_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_0200fb30
-func_0200fb30: @ 0x0200fb30
+	thumb_func_start ModelTrigger_DeletingDtor
+ModelTrigger_DeletingDtor: @ 0x0200fb30
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200f6e4
+	bl TriggerObject_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200fb44
-func_0200fb44: @ 0x0200fb44
+	thumb_func_start ModelTrigger_DtorBase
+ModelTrigger_DtorBase: @ 0x0200fb44
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200f6e4
+	bl TriggerObject_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_0200fb50
-func_0200fb50: @ 0x0200fb50
+	thumb_func_start ModelTrigger_Vfunc3C
+ModelTrigger_Vfunc3C: @ 0x0200fb50
 	movs r1, #0x23
 	lsls r1, r1, #4
 	ldr r2, [r0, r1]
@@ -8126,8 +8126,8 @@ func_0200fb50: @ 0x0200fb50
 	str r2, [r0, r1]
 	bx lr
 
-	thumb_func_start func_0200fb70
-func_0200fb70: @ 0x0200fb70
+	thumb_func_start ModelTrigger_Init
+ModelTrigger_Init: @ 0x0200fb70
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x8e
@@ -8165,18 +8165,18 @@ func_0200fb70: @ 0x0200fb70
 	adds r0, r2, r0
 	str r0, [r4, #0x24]
 	adds r0, r4, #0
-	bl func_0200f738
+	bl TriggerObject_Init
 	pop {r4, pc}
 
-	thumb_func_start func_0200fbc8
-func_0200fbc8: @ 0x0200fbc8
+	thumb_func_start ModelTrigger_Update
+ModelTrigger_Update: @ 0x0200fbc8
 	ldr r3, data_0200fbcc @ =0x0200f7ad
 	bx r3
 data_0200fbcc: @ 0x0200fbcc
-	.word func_0200f7ac
+	.word TriggerObject_Update
 
-	thumb_func_start func_0200fbd0
-func_0200fbd0: @ 0x0200fbd0
+	thumb_func_start ModelTrigger_Draw
+ModelTrigger_Draw: @ 0x0200fbd0
 	push {r4, r5, lr}
 	sub sp, #0x1c
 	adds r5, r0, #0
@@ -8208,8 +8208,8 @@ func_0200fbd0: @ 0x0200fbd0
 	add sp, #0x1c
 	pop {r4, r5, pc}
 
-	thumb_func_start func_0200fc10
-func_0200fc10: @ 0x0200fc10
+	thumb_func_start ModelTrigger_LoadModel
+ModelTrigger_LoadModel: @ 0x0200fc10
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -8248,8 +8248,8 @@ func_0200fc10: @ 0x0200fc10
 	bl Object_SetBounds
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0200fc60
-func_0200fc60: @ 0x0200fc60
+	thumb_func_start thunk_ModelTrigger_Draw
+thunk_ModelTrigger_Draw: @ 0x0200fc60
 	push {r2}
 	ldr r2, data_0200fc74 @ =0xffffffb8
 	adds r0, r2, r0
@@ -8263,7 +8263,7 @@ func_0200fc60: @ 0x0200fc60
 data_0200fc74: @ 0x0200fc74
 	.word 0xffffffb8
 data_0200fc78: @ 0x0200fc78
-	.word func_0200fbd0
+	.word ModelTrigger_Draw
 
 	thumb_func_start func_0200fc7c
 func_0200fc7c: @ 0x0200fc7c

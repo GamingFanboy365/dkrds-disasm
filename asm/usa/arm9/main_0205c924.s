@@ -5,7 +5,7 @@
 Obj041_Ctor: @ 0x0205c924
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205c938 @ =0x02096804
 	str r0, [r4]
 	ldr r0, data_0205c93c @ =0x02096830
@@ -106,8 +106,8 @@ Obj0B8_Ctor: @ 0x0205c9d4
 data_0205c9e4: @ 0x0205c9e4
 	.word data_02096420
 
-	thumb_func_start func_0205c9e8
-func_0205c9e8: @ 0x0205c9e8
+	thumb_func_start Obj0BA_Ctor
+Obj0BA_Ctor: @ 0x0205c9e8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -308,7 +308,7 @@ data_0205cb5c: @ 0x0205cb5c
 Obj0B4_Ctor: @ 0x0205cb60
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200fa4c
+	bl SimpleTrigger_Ctor
 	ldr r0, data_0205cb98 @ =0x020f6c34
 	str r0, [r4]
 	ldr r0, data_0205cb9c @ =0x020f6c60
@@ -343,7 +343,7 @@ data_0205cba0: @ 0x0205cba0
 Obj0AD_Ctor: @ 0x0205cba4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200fa4c
+	bl SimpleTrigger_Ctor
 	ldr r0, data_0205cc00 @ =0x020f68cc
 	str r0, [r4]
 	ldr r0, data_0205cc04 @ =0x020f68f8
@@ -456,7 +456,7 @@ data_0205cc84: @ 0x0205cc84
 Obj0BF_Ctor: @ 0x0205cc88
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200fa4c
+	bl SimpleTrigger_Ctor
 	ldr r0, data_0205ccec @ =0x020f62a4
 	str r0, [r4]
 	ldr r0, data_0205ccf0 @ =0x020f62d0
@@ -513,8 +513,8 @@ data_0205ccfc: @ 0x0205ccfc
 data_0205cd00: @ 0x0205cd00
 	.word data_0209d568
 
-	thumb_func_start func_0205cd04
-func_0205cd04: @ 0x0205cd04
+	thumb_func_start Obj109_Ctor
+Obj109_Ctor: @ 0x0205cd04
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ModelObject_Ctor
@@ -704,7 +704,7 @@ data_0205ce6c: @ 0x0205ce6c
 Obj042_Ctor: @ 0x0205ce70
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205ce84 @ =0x020f6c88
 	str r0, [r4]
 	ldr r0, data_0205ce88 @ =0x020f6cb4
@@ -720,7 +720,7 @@ data_0205ce88: @ 0x0205ce88
 Obj0BC_Ctor: @ 0x0205ce8c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200fa4c
+	bl SimpleTrigger_Ctor
 	ldr r0, data_0205cecc @ =0x020f7148
 	str r0, [r4]
 	ldr r0, data_0205ced0 @ =0x020f7174
@@ -762,7 +762,7 @@ data_0205cedc: @ 0x0205cedc
 Obj0E0_Ctor: @ 0x0205cee0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	bl func_0200fa4c
+	bl SimpleTrigger_Ctor
 	ldr r0, data_0205cf68 @ =0x020f707c
 	str r0, [r4]
 	ldr r0, data_0205cf6c @ =0x020f70a8
@@ -845,7 +845,7 @@ data_0205cf84: @ 0x0205cf84
 Obj05A_Ctor: @ 0x0205cf88
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205cf9c @ =0x020f6d88
 	str r0, [r4]
 	ldr r0, data_0205cfa0 @ =0x020f6db4
@@ -861,7 +861,7 @@ data_0205cfa0: @ 0x0205cfa0
 Obj05F_Ctor: @ 0x0205cfa4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200f5a4
+	bl TriggerObject_Ctor
 	ldr r0, data_0205cfe8 @ =0x020f6414
 	str r0, [r4]
 	ldr r0, data_0205cfec @ =0x020f6440
@@ -1518,11 +1518,11 @@ data_0205d4a8: @ 0x0205d4a8
 data_0205d4ac: @ 0x0205d4ac
 	.word 0x020effa4
 
-	thumb_func_start func_0205d4b0
-func_0205d4b0: @ 0x0205d4b0
+	thumb_func_start Obj0B2_Ctor
+Obj0B2_Ctor: @ 0x0205d4b0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200fa4c
+	bl SimpleTrigger_Ctor
 	ldr r0, data_0205d4f0 @ =0x020f04e4
 	str r0, [r4]
 	ldr r0, data_0205d4f4 @ =0x020f0510
@@ -1603,7 +1603,7 @@ data_0205d54c: @ 0x0205d54c
 Obj159_Ctor: @ 0x0205d550
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205d564 @ =0x0209d700
 	str r0, [r4]
 	ldr r0, data_0205d568 @ =0x0209d72c
@@ -1619,7 +1619,7 @@ data_0205d568: @ 0x0205d568
 Obj15A_Ctor: @ 0x0205d56c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202bbd4
+	bl Trap_Ctor
 	ldr r0, data_0205d588 @ =0x020f0770
 	ldr r1, data_0205d58c @ =0x020f07b8
 	str r0, [r4]
@@ -1717,7 +1717,7 @@ data_0205d624: @ 0x0205d624
 Obj15B_Ctor: @ 0x0205d628
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205d63c @ =0x020f081c
 	str r0, [r4]
 	ldr r0, data_0205d640 @ =0x020f0848
@@ -1765,7 +1765,7 @@ data_0205d678: @ 0x0205d678
 Obj11C_Ctor: @ 0x0205d67c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205d698 @ =0x020968ec
 	str r0, [r4]
 	ldr r0, data_0205d69c @ =0x02096918
@@ -1789,7 +1789,7 @@ data_0205d6a4: @ 0x0205d6a4
 Obj11E_Ctor: @ 0x0205d6a8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205d6bc @ =0x0209668c
 	str r0, [r4]
 	ldr r0, data_0205d6c0 @ =0x020966b8
@@ -1801,8 +1801,8 @@ data_0205d6bc: @ 0x0205d6bc
 data_0205d6c0: @ 0x0205d6c0
 	.word data_020966b8
 
-	thumb_func_start func_0205d6c4
-func_0205d6c4: @ 0x0205d6c4
+	thumb_func_start Obj152Base_DeletingDtor
+Obj152Base_DeletingDtor: @ 0x0205d6c4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Dtor
@@ -1812,21 +1812,21 @@ func_0205d6c4: @ 0x0205d6c4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205d6d8
-func_0205d6d8: @ 0x0205d6d8
+	thumb_func_start Obj152Base_Dtor
+Obj152Base_Dtor: @ 0x0205d6d8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_0205d6e4
-func_0205d6e4: @ 0x0205d6e4
+	thumb_func_start Obj152Base_Vfunc50
+Obj152Base_Vfunc50: @ 0x0205d6e4
 	str r1, [r0, #0x48]
 	bx lr
 
-	thumb_func_start func_0205d6e8
-func_0205d6e8: @ 0x0205d6e8
+	thumb_func_start Obj152Base_Vfunc3C
+Obj152Base_Vfunc3C: @ 0x0205d6e8
 	bx lr
 	.byte 0x00, 0x00
 
@@ -3602,7 +3602,7 @@ data_0205e480: @ 0x0205e480
 Obj159_Dtor: @ 0x0205e484
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202039c
+	bl MeshObject_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -3610,7 +3610,7 @@ Obj159_Dtor: @ 0x0205e484
 Obj159_DeletingDtor: @ 0x0205e490
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202039c
+	bl MeshObject_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0

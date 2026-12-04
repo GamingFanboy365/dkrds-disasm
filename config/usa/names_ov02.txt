@@ -464,3 +464,36 @@
 0x020e9104 ResultsScene_State3
 0x020ea360 ResultsScene_Callback1
 #
+# vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
+0x020eb02c Obj13B_Init
+0x020eb0a4 Obj13B_Update
+0x020ebcc8 Obj13B_Dtor
+0x020ebcd4 Obj13B_DeletingDtor
+# thunks and address-taken handlers (tools/classnames.py)
+0x020ea6c4 thunk_AnimObject_DrawTransformed_2
+#
+# vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
+0x020eacc4 Obj13BBase_Dtor
+0x020ead00 Obj13BBase_DeletingDtor
+0x020ead44 Obj13BBase_DtorBase
+0x020ead80 Obj13BBase_Init
+0x020eadbc Obj13BBase_Update
+0x020eb130 Obj13CBase_Init
+0x020eb1e4 Obj13CBase_Update
+0x020eb3a4 Obj13CBase_Dtor
+0x020eb3f4 Obj13CBase_DeletingDtor
+0x020eb448 Obj13CBase_DtorBase
+# thunks and address-taken handlers (tools/classnames.py)
+0x020eb014 Obj13BBase_Callback1
+#
+# class-specific virtual methods (tools/vtslots.py): Vfunc<vtable offset>
+0x020eaf60 Obj13BBase_Vfunc40
+0x020eaf9c Obj13BBase_Vfunc44
+0x020eafa0 Obj13BBase_Vfunc48
+0x020eb164 Obj13CBase_Vfunc50
+0x020eb25c Obj13CBase_Vfunc3C
+0x020eb2f8 Obj13CBase_Vfunc54
+0x020eb650 Obj13C_Vfunc3C
+0x020eb7ec Obj13D_Vfunc3C
+0x020eba60 Obj13E_Vfunc3C
+#

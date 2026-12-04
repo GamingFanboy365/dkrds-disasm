@@ -7923,7 +7923,7 @@ ov00_data_020f4b00: @ 0x020f4b00
 Obj056_Ctor: @ 0x020f4b04
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200fad0
+	bl ModelTrigger_Ctor
 	ldr r0, ov00_data_020f4b28 @ =0x020fba94
 	movs r1, #0x26
 	str r0, [r4]
@@ -7947,7 +7947,7 @@ ov00_data_020f4b2c: @ 0x020f4b2c
 Obj056_Dtor: @ 0x020f4b30
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200fb38
+	bl ModelTrigger_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -7955,7 +7955,7 @@ Obj056_Dtor: @ 0x020f4b30
 Obj056_DeletingDtor: @ 0x020f4b3c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200fb38
+	bl ModelTrigger_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -7980,7 +7980,7 @@ Obj056_Init: @ 0x020f4b50
 	ldr r1, ov00_data_020f4bb0 @ =0x0000060b
 	adds r2, #0x44
 	str r1, [r4, r2]
-	bl func_0200fb64
+	bl ModelTrigger_Init
 	movs r2, #0x1f
 	movs r1, #2
 	ldr r0, ov00_data_020f4bb4 @ =0x00739000
@@ -8019,8 +8019,8 @@ ov00_data_020f4bbc: @ 0x020f4bbc
 ov00_data_020f4bc0: @ 0x020f4bc0
 	.word ov00_data_020fba84
 
-	thumb_func_start ov00_func_020f4bc4
-ov00_func_020f4bc4: @ 0x020f4bc4
+	thumb_func_start Obj056_Vfunc44
+Obj056_Vfunc44: @ 0x020f4bc4
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -8101,8 +8101,8 @@ Obj056_State1: @ 0x020f4c5c
 ov00_data_020f4c64: @ 0x020f4c64
 	.word func_0200f804
 
-	thumb_func_start ov00_func_020f4c68
-ov00_func_020f4c68: @ 0x020f4c68
+	thumb_func_start Obj056_State2
+Obj056_State2: @ 0x020f4c68
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ov00_func_020f4c88

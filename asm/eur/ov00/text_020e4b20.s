@@ -600,7 +600,7 @@ ov00_data_020e4f6c: @ 0x020e4f6c
 	ldr r1, [r0]
 	ldr r1, [r1, #0x24]
 	blx r1
-	bl func_0202c18c
+	bl TrapList_Clear
 	adds r0, r5, #0
 	movs r1, #0
 	adds r0, #0xd4
@@ -1253,7 +1253,7 @@ RaceScene_Update: @ 0x020e5448
 	adds r0, r4, r0
 	adds r1, r4, r1
 	bl ObjectManager_Update
-	bl func_0202c1a0
+	bl TrapList_Age
 	ldr r0, ov00_data_020e57b0 @ =0x000005ec
 	adds r0, r4, r0
 	bl func_02019b34

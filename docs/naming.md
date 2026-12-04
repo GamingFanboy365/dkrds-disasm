@@ -83,13 +83,44 @@ them, every override can be named from its vtable:
   vtable is the last one its constructor stores at offset 0; a slot is
   only named when the function appears in no other vtable.
   `tools/vtnames.py <ver> --write` does this for every object vtable
-  (found by the base class's empty slots 4 and 6), taking the class from
-  an already named slot or from the one constructor that stores it.
+  (found by the base class's defaults in slots 4-7; a class that
+  overrides some of them is still recognised by its destructor pair and
+  the empty header that follows `GetSegments`), taking the class from
+  an already named slot or from the one constructor that stores it. A
+  vtable stored only by an unnamed constructor that subclass constructors
+  call is a base class and is named `<first subclass>Base`; `X_DtorBase`
+  is the non-virtual destructor the subclasses call, `X_Ctor2` a second
+  constructor.
+- **Class-specific object virtuals**: an object vtable is one block: the
+  primary part (11 words), the `+0x48` part (index 11 `Draw` thunk, 12
+  `GetSegments` thunk) and then the virtual methods the subclasses add,
+  which are called through the primary pointer (`ldr r1, [vtable, #0x5c]`
+  is index 23). `tools/vtslots.py <ver> --write` names every unnamed
+  function in indices 4-7 and 15+ `<Class>_Vfunc<offset>` (the hex byte
+  offset seen at the call sites). A function shared by several vtables
+  belongs to the class the others derive from (constructors call their
+  base's constructor, or store its vtable first when it is inlined);
+  siblings without such a class give it to the nearest class in the same
+  file, with a `B` suffix when a common base's own slot holds another
+  function. `--check` recomputes the existing names. Overlays share RAM
+  addresses, so vtables are keyed by module and address.
+- **Racers**: `Racer` (vtable `0x02097D54` USA) is the base of object
+  types 0xF7-0xFF; its vtable runs to offset 0xFC. **Missiles**:
+  `Missile` (base, plays `SE_fire_missile`), `SeekerMissile` (adds a
+  target racer). **Traps** (`Trap` and the mine/oil/bubble classes) have a
+  third interface at `+0xA4` whose slot 0 is `OnRacerHit`.
 - **Object draw methods**: the bounds interface at `+0x48` (registered
   with the world by `Object_Ctor`) has its own vtable; slot 0 is a
   compiler thunk (`this -= 0x48`, then jump) to the class's draw routine,
   e.g. `ModelObject_Draw`. Named `<Class>_Draw` / `thunk_<Class>_Draw`
   from the vtable each constructor stores at `+0x48`.
+- **Address-taken handlers** (`tools/classnames.py <ver> --write`):
+  this-adjusting thunks become `thunk_<target>`; functions stored in
+  member-function-pointer tables or loaded from a literal pool become
+  `<Class>_State<N>` (when the loader calls a `SetState` function) or
+  `<Class>_Callback<N>`, the class being that of the functions that take
+  the address. Run it on USA only and mirror the names: the numbering is
+  per build.
 - **Background layers**: see `BgLayer_*` in `names_arm9.txt`.
 
 ## 7. Library functions by structure

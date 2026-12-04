@@ -179,11 +179,11 @@
 	.thumb_set ObjectManager_FindByHandle, 0x0200ef8d
 	.thumb_set ObjectManager_FindByType, 0x0200efad
 	.thumb_set ObjectManager_FindNext, 0x0200efd9
-	.thumb_set func_0200f2b8, 0x0200f2b9
-	.thumb_set func_0200f2ec, 0x0200f2ed
-	.thumb_set func_0200f438, 0x0200f439
+	.thumb_set AnimObject_Ctor, 0x0200f2b9
+	.thumb_set AnimObject_DrawTransformed, 0x0200f2ed
+	.thumb_set AnimObject_Vfunc3C, 0x0200f439
 	.thumb_set Obj0DB_Draw, 0x0200f499
-	.thumb_set func_0200f4bc, 0x0200f4bd
+	.thumb_set AnimObject_Draw, 0x0200f4bd
 	.set Math_Clamp, 0x0200feb8
 	.type Math_Clamp, %function
 	.set Math_Wrap, 0x0200fed4

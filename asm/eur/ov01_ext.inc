@@ -155,19 +155,19 @@
 	.thumb_set ObjectManager_GetFirst, 0x0200f005
 	.thumb_set ObjectManager_FindNearest, 0x0200f009
 	.thumb_set Obj0DB_Draw, 0x0200f499
-	.thumb_set func_0200f4bc, 0x0200f4bd
-	.thumb_set func_0200f6d8, 0x0200f6d9
-	.thumb_set func_0200f72c, 0x0200f72d
-	.thumb_set func_0200f7a0, 0x0200f7a1
+	.thumb_set AnimObject_Draw, 0x0200f4bd
+	.thumb_set TriggerObject_DtorBase, 0x0200f6d9
+	.thumb_set TriggerObject_Init, 0x0200f72d
+	.thumb_set TriggerObject_Update, 0x0200f7a1
 	.thumb_set func_0200f804, 0x0200f805
-	.thumb_set func_0200f898, 0x0200f899
-	.thumb_set func_0200f95c, 0x0200f95d
+	.thumb_set TriggerObject_Vfunc40, 0x0200f899
+	.thumb_set TriggerObject_Vfunc48, 0x0200f95d
 	.thumb_set func_0200f9bc, 0x0200f9bd
 	.thumb_set func_0200fa10, 0x0200fa11
-	.thumb_set func_0200fa7c, 0x0200fa7d
-	.thumb_set func_0200fa88, 0x0200fa89
-	.thumb_set func_0200fa90, 0x0200fa91
-	.thumb_set func_0200fa98, 0x0200fa99
+	.thumb_set SimpleTrigger_DtorBase, 0x0200fa7d
+	.thumb_set SimpleTrigger_Init, 0x0200fa89
+	.thumb_set SimpleTrigger_Update, 0x0200fa91
+	.thumb_set SimpleTrigger_Vfunc3C, 0x0200fa99
 	.thumb_set func_0200faac, 0x0200faad
 	.set Math_Clamp, 0x0200feb8
 	.type Math_Clamp, %function
@@ -267,7 +267,7 @@
 	.thumb_set func_02019714, 0x02019715
 	.thumb_set func_02019738, 0x02019739
 	.thumb_set func_0201974c, 0x0201974d
-	.thumb_set func_02019754, 0x02019755
+	.thumb_set Obj10D_Vfunc3C, 0x02019755
 	.thumb_set func_02019758, 0x02019759
 	.thumb_set func_0201975c, 0x0201975d
 	.thumb_set func_02019778, 0x02019779
@@ -347,14 +347,14 @@
 	.thumb_set operator_new_array, 0x02020129
 	.thumb_set operator_delete, 0x02020151
 	.thumb_set operator_delete_array, 0x02020159
-	.thumb_set func_020206c8, 0x020206c9
-	.thumb_set Obj042_Update, 0x020206ed
+	.thumb_set MeshObject_DtorBase, 0x020206c9
+	.thumb_set MeshObject_Update, 0x020206ed
 	.thumb_set func_02020714, 0x02020715
 	.thumb_set func_02020984, 0x02020985
 	.thumb_set func_02020a30, 0x02020a31
-	.thumb_set func_02020a94, 0x02020a95
+	.thumb_set MeshObject_Vfunc3C, 0x02020a95
 	.thumb_set func_02020b40, 0x02020b41
-	.thumb_set func_02020b4c, 0x02020b4d
+	.thumb_set MeshObject_Vfunc40, 0x02020b4d
 	.thumb_set func_02020c84, 0x02020c85
 	.thumb_set func_02020c94, 0x02020c95
 	.thumb_set func_02020cd0, 0x02020cd1
@@ -366,18 +366,18 @@
 	.thumb_set func_020212f8, 0x020212f9
 	.thumb_set func_02021334, 0x02021335
 	.thumb_set func_02021350, 0x02021351
-	.thumb_set func_02021364, 0x02021365
+	.thumb_set MeshObject_Vfunc44, 0x02021365
 	.thumb_set func_020214d0, 0x020214d1
 	.thumb_set func_02021594, 0x02021595
 	.thumb_set func_020215c0, 0x020215c1
 	.thumb_set func_020216b0, 0x020216b1
 	.thumb_set func_020218a8, 0x020218a9
-	.thumb_set Obj115_Init, 0x02026ef5
-	.thumb_set Obj115_Update, 0x02026f9d
+	.thumb_set Obj116_Init, 0x02026ef5
+	.thumb_set Obj116_Update, 0x02026f9d
 	.thumb_set func_02026fc8, 0x02026fc9
 	.thumb_set func_02027064, 0x02027065
 	.thumb_set func_020271cc, 0x020271cd
-	.thumb_set Obj115_Draw, 0x02027215
+	.thumb_set Obj116_Draw, 0x02027215
 	.thumb_set func_020273e4, 0x020273e5
 	.thumb_set func_020273fc, 0x020273fd
 	.thumb_set func_02027400, 0x02027401

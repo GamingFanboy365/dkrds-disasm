@@ -4752,8 +4752,8 @@ func_0204ee74: @ 0x0204ee74
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204eec0
-func_0204eec0: @ 0x0204eec0
+	thumb_func_start Obj0ED_State1
+Obj0ED_State1: @ 0x0204eec0
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r1, data_0204efc4 @ =0x027e0be0
@@ -5293,8 +5293,8 @@ data_0204f278: @ 0x0204f278
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204f2bc
-func_0204f2bc: @ 0x0204f2bc
+	thumb_func_start Obj0ED_State2
+Obj0ED_State2: @ 0x0204f2bc
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, data_0204f3c4 @ =0x027e0be0
 	adds r6, r0, #0

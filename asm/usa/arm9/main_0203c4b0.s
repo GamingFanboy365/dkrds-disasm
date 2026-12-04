@@ -959,8 +959,8 @@ func_0203cbfc: @ 0x0203cbfc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0203cc04
-func_0203cc04: @ 0x0203cc04
+	thumb_func_start Racer_Vfunc54
+Racer_Vfunc54: @ 0x0203cc04
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	movs r5, #0
@@ -1385,8 +1385,8 @@ data_0203cf30: @ 0x0203cf30
 data_0203cf34: @ 0x0203cf34
 	.word 0xfffda257
 
-	thumb_func_start func_0203cf38
-func_0203cf38: @ 0x0203cf38
+	thumb_func_start thunk_Racer_VfuncC4
+thunk_Racer_VfuncC4: @ 0x0203cf38
 	push {r2}
 	ldr r2, data_0203cf4c @ =0xffffffb8
 	adds r0, r2, r0
@@ -1400,7 +1400,7 @@ func_0203cf38: @ 0x0203cf38
 data_0203cf4c: @ 0x0203cf4c
 	.word 0xffffffb8
 data_0203cf50: @ 0x0203cf50
-	.word func_0203ab18
+	.word Racer_VfuncC4
 
 	thumb_func_start func_0203cf54
 func_0203cf54: @ 0x0203cf54

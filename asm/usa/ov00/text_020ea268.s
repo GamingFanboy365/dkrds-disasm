@@ -714,8 +714,8 @@ ov00_data_020ea7e0: @ 0x020ea7e0
 ov00_data_020ea7e4: @ 0x020ea7e4
 	.word 0x027e0bec
 
-	thumb_func_start ov00_func_020ea7e8
-ov00_func_020ea7e8: @ 0x020ea7e8
+	thumb_func_start Obj074_Vfunc14
+Obj074_Vfunc14: @ 0x020ea7e8
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	ldr r1, [r1, #0x20]
@@ -826,8 +826,8 @@ ov00_data_020ea8cc: @ 0x020ea8cc
 ov00_data_020ea8d0: @ 0x020ea8d0
 	.word 0x0000ffff
 
-	thumb_func_start ov00_func_020ea8d4
-ov00_func_020ea8d4: @ 0x020ea8d4
+	thumb_func_start Obj074_Vfunc1C
+Obj074_Vfunc1C: @ 0x020ea8d4
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r4, r1, #0
@@ -3658,8 +3658,8 @@ ov00_data_020ebea8: @ 0x020ebea8
 ov00_data_020ebeac: @ 0x020ebeac
 	.word 0x027e0bec
 
-	thumb_func_start ov00_func_020ebeb0
-ov00_func_020ebeb0: @ 0x020ebeb0
+	thumb_func_start Obj075_Vfunc14
+Obj075_Vfunc14: @ 0x020ebeb0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r4, r1, #0
@@ -3844,8 +3844,8 @@ ov00_data_020ec02c: @ 0x020ec02c
 ov00_data_020ec030: @ 0x020ec030
 	.word 0x0000ffff
 
-	thumb_func_start ov00_func_020ec034
-ov00_func_020ec034: @ 0x020ec034
+	thumb_func_start Obj075_Vfunc1C
+Obj075_Vfunc1C: @ 0x020ec034
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -5723,7 +5723,7 @@ ov00_data_020ecdb8: @ 0x020ecdb8
 	bl ov00_func_020edf2c
 	adds r0, r4, #0
 	bl ov00_func_020ed458
-	bl func_0202be60
+	bl TrapList_Clear
 	bl func_0201d72c
 	ldr r0, ov00_data_020ed038 @ =0x000010fa
 	bl func_0200e2f0
@@ -6109,7 +6109,7 @@ TokenTussleScene_Update: @ 0x020ed12c
 	ldr r0, [r5, r0]
 	bl Minimap_Update
 .Lov00_020ed266:
-	bl func_0202be74
+	bl TrapList_Age
 	ldr r0, ov00_data_020ed430 @ =0x020d0cdc
 	bl func_020411c0
 	b .Lov00_020ed2ce

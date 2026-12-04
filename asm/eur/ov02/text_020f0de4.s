@@ -7633,8 +7633,8 @@ WifiMenuItem_Destroy: @ 0x020f4928
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov02_func_020f493c
-ov02_func_020f493c: @ 0x020f493c
+	thumb_func_start WifiMenuItem_Show
+WifiMenuItem_Show: @ 0x020f493c
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #4]
@@ -7666,8 +7666,8 @@ ov02_func_020f493c: @ 0x020f493c
 ov02_data_020f4978: @ 0x020f4978
 	.word ov02_data_02101dd0
 
-	thumb_func_start ov02_func_020f497c
-ov02_func_020f497c: @ 0x020f497c
+	thumb_func_start WifiMenuItem_Hide
+WifiMenuItem_Hide: @ 0x020f497c
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #4]

@@ -5,7 +5,8 @@ usage: tools/objects.py <ver>
 
 The factory (USA: func_0205A5E0, Object_CreateByType) is a Thumb switch on
 the object type; each case does `operator_new(size)` and calls the class
-constructor; cases without a class go to the default handler. Also lists
+constructor (directly, or behind a `bne` over the branch to the default
+handler); cases without a class go to the default handler. Also lists
 the constant types passed to the spawner (Object_Spawn). Note: the second
 list of a .lev manifest is a *different* ID space (it does not line up
 with the factory types), so it is not used here.
@@ -43,17 +44,26 @@ def main():
             i = labels.get(lab)
             size = ctor = None
             if i is not None:
-                calls = 0
-                for l in L[i + 1:i + 8]:
+                r0 = None
+                seen_new = False
+                for l in L[i + 1:i + 16]:
+                    m = re.match(r"^(\.?\w+):", l)
+                    if (m and m.group(1) in cases) or l.strip().startswith("pop "):
+                        break               # next case, or the end of this one
                     m = re.match(r"\s+ldr r0, \S+ @ =0x([0-9a-f]+)", l) or re.match(r"\s+movs r0, #(0x[0-9a-f]+|\d+)$", l)
-                    if m and size is None:
-                        size = int(m.group(1), 16) if "=" in l else int(m.group(1), 0)
-                    m = re.match(r"\s+bl (\S+)$", l)
                     if m:
-                        calls += 1
-                        if calls == 2:          # 1st call: operator new, 2nd: constructor
-                            ctor = m.group(1)
-                            break
+                        r0 = int(m.group(1), 16) if "=" in l else int(m.group(1), 0)
+                    m = re.match(r"\s+bl (\S+)$", l)
+                    if m and m.group(1).startswith(".L"):
+                        continue            # long branch to the default handler
+                    if m and m.group(1) == "operator_new":
+                        seen_new = True
+                        size = r0
+                    elif m and seen_new:    # first call after operator new: the constructor
+                        ctor = m.group(1)
+                        break
+                    elif m:
+                        r0 = None
             for t in types:
                 table[t] = (size, ctor)
         break

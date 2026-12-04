@@ -245,13 +245,13 @@ SpriteList_AddText: @ 0x020142b0
 	bl operator_new
 	adds r4, r0, #0
 	beq .L020142ca
-	bl func_02014f24
+	bl TextSprite_Ctor
 	adds r4, r0, #0
 .L020142ca:
 	ldr r1, [sp]
 	adds r0, r4, #0
 	adds r2, r5, #0
-	bl func_02015200
+	bl TextSprite_SetText
 	adds r0, r7, #0
 	adds r1, r4, #0
 	bl SpriteList_Link
@@ -1944,8 +1944,8 @@ func_02014f18: @ 0x02014f18
 data_02014f20: @ 0x02014f20
 	.word 0x027e00a0
 
-	thumb_func_start func_02014f24
-func_02014f24: @ 0x02014f24
+	thumb_func_start TextSprite_Ctor
+TextSprite_Ctor: @ 0x02014f24
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Sprite_CtorBase
@@ -1977,8 +1977,8 @@ data_02014f5c: @ 0x02014f5c
 data_02014f60: @ 0x02014f60
 	.word data_02095360
 
-	thumb_func_start func_02014f64
-func_02014f64: @ 0x02014f64
+	thumb_func_start TextSprite_Dtor
+TextSprite_Dtor: @ 0x02014f64
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, data_02014fe0 @ =0x02095334
@@ -2046,8 +2046,8 @@ data_02014fe0: @ 0x02014fe0
 data_02014fe4: @ 0x02014fe4
 	.word data_02095360
 
-	thumb_func_start func_02014fe8
-func_02014fe8: @ 0x02014fe8
+	thumb_func_start TextSprite_DeletingDtor
+TextSprite_DeletingDtor: @ 0x02014fe8
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, data_0201506c @ =0x02095334
@@ -2329,8 +2329,8 @@ func_020151a0: @ 0x020151a0
 .L020151fe:
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_02015200
-func_02015200: @ 0x02015200
+	thumb_func_start TextSprite_SetText
+TextSprite_SetText: @ 0x02015200
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x28
 	adds r5, r0, #0
@@ -2922,8 +2922,8 @@ func_020155d0: @ 0x020155d0
 .L02015636:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02015638
-func_02015638: @ 0x02015638
+	thumb_func_start thunk_TextSprite_Callback1
+thunk_TextSprite_Callback1: @ 0x02015638
 	push {r2}
 	ldr r2, data_0201564c @ =0xffffffbc
 	adds r0, r2, r0

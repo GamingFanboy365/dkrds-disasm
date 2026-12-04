@@ -4064,14 +4064,14 @@ WifiMainMenuState_Enter: @ 0x020fadac
 	adds r0, r1, r0
 	movs r1, #2
 	bl WifiMenu_GetItem
-	bl ov02_func_020f497c
+	bl WifiMenuItem_Hide
 	ldr r0, ov02_data_020fae80 @ =0x02104364
 	ldr r1, [r0]
 	ldr r0, ov02_data_020fae84 @ =0x00004924
 	adds r0, r1, r0
 	movs r1, #3
 	bl WifiMenu_GetItem
-	bl ov02_func_020f497c
+	bl WifiMenuItem_Hide
 	movs r0, #0
 	ldr r1, [r4, #8]
 	mvns r0, r0
@@ -4182,7 +4182,7 @@ WifiMainMenuState_Update: @ 0x020faea8
 	adds r0, r1, r0
 	movs r1, #3
 	bl WifiMenu_GetItem
-	bl ov02_func_020f493c
+	bl WifiMenuItem_Show
 	b .Lov02_020faf3e
 .Lov02_020faf2c:
 	ldr r0, ov02_data_020fb094 @ =0x02104364
@@ -4191,7 +4191,7 @@ WifiMainMenuState_Update: @ 0x020faea8
 	adds r0, r1, r0
 	movs r1, #3
 	bl WifiMenu_GetItem
-	bl ov02_func_020f497c
+	bl WifiMenuItem_Hide
 .Lov02_020faf3e:
 	bl func_0200955c
 	cmp r0, #0
@@ -4202,7 +4202,7 @@ WifiMainMenuState_Update: @ 0x020faea8
 	adds r0, r1, r0
 	movs r1, #2
 	bl WifiMenu_GetItem
-	bl ov02_func_020f493c
+	bl WifiMenuItem_Show
 	b .Lov02_020faf6c
 .Lov02_020faf5a:
 	ldr r0, ov02_data_020fb094 @ =0x02104364
@@ -4211,7 +4211,7 @@ WifiMainMenuState_Update: @ 0x020faea8
 	adds r0, r1, r0
 	movs r1, #2
 	bl WifiMenu_GetItem
-	bl ov02_func_020f497c
+	bl WifiMenuItem_Hide
 .Lov02_020faf6c:
 	ldr r0, ov02_data_020fb094 @ =0x02104364
 	ldr r0, [r0]

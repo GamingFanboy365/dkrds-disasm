@@ -4317,7 +4317,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205a976
-	bl func_0205b730
+	bl Obj0FC_Ctor
 	pop {r3, pc}
 .L0205a936:
 	adds r1, #0xa
@@ -4351,7 +4351,7 @@ data_0205a924: @ 0x0205a924
 .L0205a976:
 	bl .L0205b5d8
 .L0205a97a:
-	bl func_0202c608
+	bl Obj144_Ctor
 	pop {r3, pc}
 .L0205a980:
 	subs r1, #0x5a
@@ -4469,7 +4469,7 @@ data_0205a924: @ 0x0205a924
 .L0205aa7e:
 	bl .L0205b5d8
 .L0205aa82:
-	bl func_0205b914
+	bl Obj116_Ctor
 	pop {r3, pc}
 .L0205aa88:
 	subs r1, #0xe
@@ -4591,7 +4591,7 @@ data_0205a924: @ 0x0205a924
 .L0205ab90:
 	bl .L0205b5d8
 .L0205ab94:
-	bl func_0205baac
+	bl Obj085_Ctor
 	pop {r3, pc}
 .L0205ab9a:
 	movs r0, #0xd0
@@ -4708,7 +4708,7 @@ data_0205a924: @ 0x0205a924
 .L0205ac96:
 	bl .L0205b5d8
 .L0205ac9a:
-	bl func_0205bc38
+	bl Obj13B_Ctor
 	pop {r3, pc}
 .L0205aca0:
 	movs r0, #0x33
@@ -4825,7 +4825,7 @@ data_0205a924: @ 0x0205a924
 .L0205ad9c:
 	bl .L0205b5d8
 .L0205ada0:
-	bl func_0205bec4
+	bl Obj10A_Ctor
 	pop {r3, pc}
 .L0205ada6:
 	adds r1, #0x7e
@@ -4900,7 +4900,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aea0
-	bl func_0205c138
+	bl Obj03F_Ctor
 	pop {r3, pc}
 .L0205ae50:
 	movs r0, #0xb1
@@ -4908,7 +4908,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aea0
-	bl func_0205c1b0
+	bl Obj03F_Ctor2
 	pop {r3, pc}
 .L0205ae62:
 	adds r1, #0xae
@@ -4941,7 +4941,7 @@ data_0205a924: @ 0x0205a924
 .L0205aea0:
 	b .L0205b5d8
 .L0205aea2:
-	bl func_0205c2e0
+	bl Obj02F_Ctor
 	pop {r3, pc}
 .L0205aea8:
 	ldr r0, data_0205b024 @ =0x027e0bcc
@@ -4954,14 +4954,14 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205afb4
-	bl func_0205c2fc
+	bl Obj05B_Ctor
 	pop {r3, pc}
 .L0205aec6:
 	movs r0, #0xa4
 	bl operator_new
 	cmp r0, #0
 	beq .L0205afb4
-	bl func_0205c2e0
+	bl Obj02F_Ctor
 	pop {r3, pc}
 .L0205aed6:
 	movs r0, #0xfc
@@ -5065,7 +5065,7 @@ data_0205a924: @ 0x0205a924
 .L0205afb4:
 	b .L0205b5d8
 .L0205afb6:
-	bl func_0205c6d4
+	bl Obj03A_Ctor
 	pop {r3, pc}
 .L0205afbc:
 	movs r0, #0xcc
@@ -5122,7 +5122,7 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b0be
-	bl func_0205c810
+	bl Obj09D_Ctor
 	pop {r3, pc}
 .L0205b03a:
 	adds r1, #0x4a
@@ -5186,7 +5186,7 @@ data_0205b028: @ 0x0205b028
 .L0205b0be:
 	b .L0205b5d8
 .L0205b0c0:
-	bl func_0205c9e8
+	bl Obj0BA_Ctor
 	pop {r3, pc}
 .L0205b0c6:
 	subs r1, #0x12
@@ -5304,7 +5304,7 @@ data_0205b028: @ 0x0205b028
 .L0205b1c4:
 	b .L0205b5d8
 .L0205b1c6:
-	bl func_0205cd04
+	bl Obj109_Ctor
 	pop {r3, pc}
 .L0205b1cc:
 	movs r0, #0xe9
@@ -5659,7 +5659,7 @@ data_0205b4b8: @ 0x0205b4b8
 .L0205b4ce:
 	b .L0205b5d8
 .L0205b4d0:
-	bl func_0205d4b0
+	bl Obj0B2_Ctor
 	pop {r3, pc}
 .L0205b4d6:
 	adds r1, #0x52
@@ -5947,7 +5947,7 @@ data_0205b710: @ 0x0205b710
 Obj0FB_Ctor: @ 0x0205b714
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202c900
+	bl Obj0F8_Ctor2
 	ldr r0, data_0205b728 @ =0x020f9178
 	str r0, [r4]
 	ldr r0, data_0205b72c @ =0x020f91a4
@@ -5959,8 +5959,8 @@ data_0205b728: @ 0x0205b728
 data_0205b72c: @ 0x0205b72c
 	.word 0x020f91a4
 
-	thumb_func_start func_0205b730
-func_0205b730: @ 0x0205b730
+	thumb_func_start Obj0FC_Ctor
+Obj0FC_Ctor: @ 0x0205b730
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_02030560
@@ -5979,7 +5979,7 @@ data_0205b748: @ 0x0205b748
 Obj11B_Ctor: @ 0x0205b74c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205b760 @ =0x020973e8
 	str r0, [r4]
 	ldr r0, data_0205b764 @ =0x02097414
@@ -5995,7 +5995,7 @@ data_0205b764: @ 0x0205b764
 Obj11A_Ctor: @ 0x0205b768
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205b77c @ =0x02096380
 	str r0, [r4]
 	ldr r0, data_0205b780 @ =0x020963ac
@@ -6011,7 +6011,7 @@ data_0205b780: @ 0x0205b780
 Mine_Ctor: @ 0x0205b784
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202bbd4
+	bl Trap_Ctor
 	ldr r0, data_0205b7a0 @ =0x020972c0
 	ldr r1, data_0205b7a4 @ =0x02097308
 	str r0, [r4]
@@ -6033,7 +6033,7 @@ data_0205b7a8: @ 0x0205b7a8
 OilSlick_Ctor: @ 0x0205b7ac
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202bbd4
+	bl Trap_Ctor
 	ldr r0, data_0205b7c8 @ =0x020974c0
 	ldr r1, data_0205b7cc @ =0x02097508
 	str r0, [r4]
@@ -6055,7 +6055,7 @@ data_0205b7d0: @ 0x0205b7d0
 OilSlickB_Ctor: @ 0x0205b7d4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202bbd4
+	bl Trap_Ctor
 	ldr r0, data_0205b7f0 @ =0x02097458
 	ldr r1, data_0205b7f4 @ =0x020974a0
 	str r0, [r4]
@@ -6077,7 +6077,7 @@ data_0205b7f8: @ 0x0205b7f8
 BubbleTrap_Ctor: @ 0x0205b7fc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202bbd4
+	bl Trap_Ctor
 	ldr r0, data_0205b818 @ =0x02096cb0
 	ldr r1, data_0205b81c @ =0x02096cf8
 	str r0, [r4]
@@ -6099,7 +6099,7 @@ data_0205b820: @ 0x0205b820
 MineB_Ctor: @ 0x0205b824
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202bbd4
+	bl Trap_Ctor
 	ldr r0, data_0205b840 @ =0x02097838
 	ldr r1, data_0205b844 @ =0x02097880
 	str r0, [r4]
@@ -6136,7 +6136,7 @@ data_0205b864: @ 0x0205b864
 Obj14B_Ctor: @ 0x0205b868
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202c2fc
+	bl Obj143_Ctor2
 	ldr r0, data_0205b87c @ =0x0209676c
 	str r0, [r4]
 	ldr r0, data_0205b880 @ =0x02096798
@@ -6152,7 +6152,7 @@ data_0205b880: @ 0x0205b880
 Obj14F_Ctor: @ 0x0205b884
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202c178
+	bl Obj144Base_Ctor
 	ldr r0, data_0205b898 @ =0x020966dc
 	str r0, [r4]
 	ldr r0, data_0205b89c @ =0x02096708
@@ -6168,7 +6168,7 @@ data_0205b89c: @ 0x0205b89c
 Obj101_Ctor: @ 0x0205b8a0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020272c4
+	bl Obj101Base_Ctor
 	ldr r0, data_0205b8b0 @ =0x02096a28
 	str r0, [r4]
 	adds r0, r4, #0
@@ -6180,7 +6180,7 @@ data_0205b8b0: @ 0x0205b8b0
 Obj102_Ctor: @ 0x0205b8b4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020272c4
+	bl Obj101Base_Ctor
 	ldr r0, data_0205b8c4 @ =0x0209698c
 	str r0, [r4]
 	adds r0, r4, #0
@@ -6192,7 +6192,7 @@ data_0205b8c4: @ 0x0205b8c4
 Obj103_Ctor: @ 0x0205b8c8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020272c4
+	bl Obj101Base_Ctor
 	ldr r0, data_0205b8d8 @ =0x020969c0
 	str r0, [r4]
 	adds r0, r4, #0
@@ -6204,7 +6204,7 @@ data_0205b8d8: @ 0x0205b8d8
 Obj113_Ctor: @ 0x0205b8dc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205b8f0 @ =0x02096330
 	str r0, [r4]
 	ldr r0, data_0205b8f4 @ =0x0209635c
@@ -6220,7 +6220,7 @@ data_0205b8f4: @ 0x0205b8f4
 Obj114_Ctor: @ 0x0205b8f8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205b90c @ =0x020962c0
 	str r0, [r4]
 	ldr r0, data_0205b910 @ =0x020962ec
@@ -6232,11 +6232,11 @@ data_0205b90c: @ 0x0205b90c
 data_0205b910: @ 0x0205b910
 	.word data_020962ec
 
-	thumb_func_start func_0205b914
-func_0205b914: @ 0x0205b914
+	thumb_func_start Obj116_Ctor
+Obj116_Ctor: @ 0x0205b914
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205b928 @ =0x0209693c
 	str r0, [r4]
 	ldr r0, data_0205b92c @ =0x02096968
@@ -6252,7 +6252,7 @@ data_0205b92c: @ 0x0205b92c
 Obj117_Ctor: @ 0x0205b930
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205b944 @ =0x02096190
 	str r0, [r4]
 	ldr r0, data_0205b948 @ =0x020961bc
@@ -6268,7 +6268,7 @@ data_0205b948: @ 0x0205b948
 Obj118_Ctor: @ 0x0205b94c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205b960 @ =0x02096488
 	str r0, [r4]
 	ldr r0, data_0205b964 @ =0x020964b4
@@ -6284,7 +6284,7 @@ data_0205b964: @ 0x0205b964
 Obj11D_Ctor: @ 0x0205b968
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205b97c @ =0x02098bf4
 	str r0, [r4]
 	ldr r0, data_0205b980 @ =0x02098c20
@@ -6300,7 +6300,7 @@ data_0205b980: @ 0x0205b980
 Obj14D_Ctor: @ 0x0205b984
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202e818
+	bl Missile_Ctor
 	ldr r0, data_0205b998 @ =0x020f8098
 	str r0, [r4]
 	ldr r0, data_0205b99c @ =0x020f80c4
@@ -6393,7 +6393,7 @@ data_0205ba30: @ 0x0205ba30
 Obj115_Ctor: @ 0x0205ba34
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205ba50 @ =0x0209693c
 	str r0, [r4]
 	ldr r0, data_0205ba54 @ =0x02096968
@@ -6417,7 +6417,7 @@ data_0205ba5c: @ 0x0205ba5c
 Obj111_Ctor: @ 0x0205ba60
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200f2c4
+	bl AnimObject_Ctor
 	ldr r0, data_0205ba74 @ =0x02098c44
 	str r0, [r4]
 	ldr r0, data_0205ba78 @ =0x02098c70
@@ -6433,7 +6433,7 @@ data_0205ba78: @ 0x0205ba78
 Obj119_Ctor: @ 0x0205ba7c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205ba90 @ =0x020f616c
 	str r0, [r4]
 	ldr r0, data_0205ba94 @ =0x020f6198
@@ -6457,8 +6457,8 @@ Obj108_Ctor: @ 0x0205ba98
 data_0205baa8: @ 0x0205baa8
 	.word 0x020f6468
 
-	thumb_func_start func_0205baac
-func_0205baac: @ 0x0205baac
+	thumb_func_start Obj085_Ctor
+Obj085_Ctor: @ 0x0205baac
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -6490,7 +6490,7 @@ data_0205bae0: @ 0x0205bae0
 Obj10C_Ctor: @ 0x0205bae4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205baf8 @ =0x020f69b8
 	str r0, [r4]
 	ldr r0, data_0205bafc @ =0x020f69e4
@@ -6602,7 +6602,7 @@ data_0205bbb8: @ 0x0205bbb8
 Obj142_Ctor: @ 0x0205bbbc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200f2c4
+	bl AnimObject_Ctor
 	ldr r0, data_0205bbd0 @ =0x020ffd44
 	str r0, [r4]
 	ldr r0, data_0205bbd4 @ =0x020ffd70
@@ -6618,7 +6618,7 @@ data_0205bbd4: @ 0x0205bbd4
 Obj13A_Ctor: @ 0x0205bbd8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200f2c4
+	bl AnimObject_Ctor
 	ldr r0, data_0205bbec @ =0x020ffcfc
 	str r0, [r4]
 	ldr r0, data_0205bbf0 @ =0x020ffd28
@@ -6664,11 +6664,11 @@ data_0205bc30: @ 0x0205bc30
 data_0205bc34: @ 0x0205bc34
 	.word 0x00002fff
 
-	thumb_func_start func_0205bc38
-func_0205bc38: @ 0x0205bc38
+	thumb_func_start Obj13B_Ctor
+Obj13B_Ctor: @ 0x0205bc38
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200f2c4
+	bl AnimObject_Ctor
 	ldr r0, data_0205bc54 @ =0x020ffea4
 	str r0, [r4]
 	ldr r0, data_0205bc58 @ =0x020ffed0
@@ -6692,7 +6692,7 @@ data_0205bc60: @ 0x0205bc60
 Obj13C_Ctor: @ 0x0205bc64
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200f2c4
+	bl AnimObject_Ctor
 	ldr r0, data_0205bc94 @ =0x020ffea4
 	str r0, [r4]
 	ldr r0, data_0205bc98 @ =0x020ffed0
@@ -6729,7 +6729,7 @@ data_0205bca8: @ 0x0205bca8
 Obj13D_Ctor: @ 0x0205bcac
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200f2c4
+	bl AnimObject_Ctor
 	ldr r0, data_0205bcdc @ =0x020ffea4
 	str r0, [r4]
 	ldr r0, data_0205bce0 @ =0x020ffed0
@@ -6766,7 +6766,7 @@ data_0205bcf0: @ 0x0205bcf0
 Obj13E_Ctor: @ 0x0205bcf4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200f2c4
+	bl AnimObject_Ctor
 	ldr r0, data_0205bd24 @ =0x020ffea4
 	str r0, [r4]
 	ldr r0, data_0205bd28 @ =0x020ffed0
@@ -6803,7 +6803,7 @@ data_0205bd38: @ 0x0205bd38
 Obj13F_Ctor: @ 0x0205bd3c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200f2c4
+	bl AnimObject_Ctor
 	ldr r0, data_0205bd74 @ =0x020ffea4
 	str r0, [r4]
 	ldr r0, data_0205bd78 @ =0x020ffed0
@@ -6848,7 +6848,7 @@ data_0205bd90: @ 0x0205bd90
 Obj140_Ctor: @ 0x0205bd94
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200f2c4
+	bl AnimObject_Ctor
 	ldr r0, data_0205bdcc @ =0x020ffea4
 	str r0, [r4]
 	ldr r0, data_0205bdd0 @ =0x020ffed0
@@ -6893,7 +6893,7 @@ data_0205bde8: @ 0x0205bde8
 Obj141_Ctor: @ 0x0205bdec
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200f2c4
+	bl AnimObject_Ctor
 	ldr r0, data_0205be24 @ =0x020ffea4
 	str r0, [r4]
 	ldr r0, data_0205be28 @ =0x020ffed0
@@ -6999,8 +6999,8 @@ data_0205bebc: @ 0x0205bebc
 data_0205bec0: @ 0x0205bec0
 	.word data_02096558
 
-	thumb_func_start func_0205bec4
-func_0205bec4: @ 0x0205bec4
+	thumb_func_start Obj10A_Ctor
+Obj10A_Ctor: @ 0x0205bec4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ModelObject_Ctor
@@ -7327,11 +7327,11 @@ data_0205c130: @ 0x0205c130
 data_0205c134: @ 0x0205c134
 	.word data_02097588
 
-	thumb_func_start func_0205c138
-func_0205c138: @ 0x0205c138
+	thumb_func_start Obj03F_Ctor
+Obj03F_Ctor: @ 0x0205c138
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200fadc
+	bl ModelTrigger_Ctor
 	ldr r0, data_0205c194 @ =0x020977d0
 	str r0, [r4]
 	ldr r0, data_0205c198 @ =0x020977fc
@@ -7385,11 +7385,11 @@ data_0205c1a8: @ 0x0205c1a8
 data_0205c1ac: @ 0x0205c1ac
 	.word 0x020f8f34
 
-	thumb_func_start func_0205c1b0
-func_0205c1b0: @ 0x0205c1b0
+	thumb_func_start Obj03F_Ctor2
+Obj03F_Ctor2: @ 0x0205c1b0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200fadc
+	bl ModelTrigger_Ctor
 	ldr r0, data_0205c1e8 @ =0x020977d0
 	str r0, [r4]
 	ldr r0, data_0205c1ec @ =0x020977fc
@@ -7542,8 +7542,8 @@ data_0205c2d8: @ 0x0205c2d8
 data_0205c2dc: @ 0x0205c2dc
 	.word 0x020f7db8
 
-	thumb_func_start func_0205c2e0
-func_0205c2e0: @ 0x0205c2e0
+	thumb_func_start Obj02F_Ctor
+Obj02F_Ctor: @ 0x0205c2e0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -7558,8 +7558,8 @@ data_0205c2f4: @ 0x0205c2f4
 data_0205c2f8: @ 0x0205c2f8
 	.word data_020972ac
 
-	thumb_func_start func_0205c2fc
-func_0205c2fc: @ 0x0205c2fc
+	thumb_func_start Obj05B_Ctor
+Obj05B_Ctor: @ 0x0205c2fc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ModelObject_Ctor
@@ -7764,7 +7764,7 @@ data_0205c484: @ 0x0205c484
 Obj0AF_Ctor: @ 0x0205c488
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200fa4c
+	bl SimpleTrigger_Ctor
 	ldr r0, data_0205c4cc @ =0x020f6604
 	str r0, [r4]
 	ldr r0, data_0205c4d0 @ =0x020f6630
@@ -7916,7 +7916,7 @@ data_0205c5ac: @ 0x0205c5ac
 Obj0E7_Ctor: @ 0x0205c5b0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200f5a4
+	bl TriggerObject_Ctor
 	ldr r0, data_0205c608 @ =0x020f6920
 	str r0, [r4]
 	ldr r0, data_0205c60c @ =0x020f694c
@@ -7973,7 +7973,7 @@ data_0205c61c: @ 0x0205c61c
 Obj073_Ctor: @ 0x0205c620
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200fa4c
+	bl SimpleTrigger_Ctor
 	ldr r0, data_0205c684 @ =0x020f6fd0
 	str r0, [r4]
 	ldr r0, data_0205c688 @ =0x020f6ffc
@@ -8059,11 +8059,11 @@ data_0205c6cc: @ 0x0205c6cc
 data_0205c6d0: @ 0x0205c6d0
 	.word data_02096c18
 
-	thumb_func_start func_0205c6d4
-func_0205c6d4: @ 0x0205c6d4
+	thumb_func_start Obj03A_Ctor
+Obj03A_Ctor: @ 0x0205c6d4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205c6e8 @ =0x020f7fa0
 	str r0, [r4]
 	ldr r0, data_0205c6ec @ =0x020f7fcc
@@ -8079,7 +8079,7 @@ data_0205c6ec: @ 0x0205c6ec
 Obj038_Ctor: @ 0x0205c6f0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205c704 @ =0x020968ec
 	str r0, [r4]
 	ldr r0, data_0205c708 @ =0x02096918
@@ -8095,7 +8095,7 @@ data_0205c708: @ 0x0205c708
 Obj03E_Ctor: @ 0x0205c70c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205c728 @ =0x02096b9c
 	str r0, [r4]
 	ldr r0, data_0205c72c @ =0x02096bc8
@@ -8119,7 +8119,7 @@ data_0205c734: @ 0x0205c734
 Obj03B_Ctor: @ 0x0205c738
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205c754 @ =0x02096b9c
 	str r0, [r4]
 	ldr r0, data_0205c758 @ =0x02096bc8
@@ -8143,7 +8143,7 @@ data_0205c760: @ 0x0205c760
 Obj03C_Ctor: @ 0x0205c764
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205c780 @ =0x02096b9c
 	str r0, [r4]
 	ldr r0, data_0205c784 @ =0x02096bc8
@@ -8167,7 +8167,7 @@ data_0205c78c: @ 0x0205c78c
 Obj03D_Ctor: @ 0x0205c790
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020202c0
+	bl MeshObject_Ctor
 	ldr r0, data_0205c7ac @ =0x02096b9c
 	str r0, [r4]
 	ldr r0, data_0205c7b0 @ =0x02096bc8
@@ -8229,8 +8229,8 @@ data_0205c808: @ 0x0205c808
 data_0205c80c: @ 0x0205c80c
 	.word data_02096558
 
-	thumb_func_start func_0205c810
-func_0205c810: @ 0x0205c810
+	thumb_func_start Obj09D_Ctor
+Obj09D_Ctor: @ 0x0205c810
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	bl Object_Ctor

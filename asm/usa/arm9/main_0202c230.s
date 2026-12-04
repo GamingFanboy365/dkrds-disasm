@@ -74,7 +74,7 @@ func_0202c230: @ 0x0202c230
 	blx VEC_MultAdd
 	adds r0, r4, #0
 	add r1, sp, #0
-	bl func_0202ee40
+	bl Missile_GetGroundHeight
 	ldr r1, [sp, #4]
 	cmp r0, r1
 	ble .L0202c2f4
@@ -95,11 +95,11 @@ func_0202c230: @ 0x0202c230
 data_0202c2f8: @ 0x0202c2f8
 	.word 0x027e0bf0
 
-	thumb_func_start func_0202c2fc
-func_0202c2fc: @ 0x0202c2fc
+	thumb_func_start Obj143_Ctor2
+Obj143_Ctor2: @ 0x0202c2fc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202bf90
+	bl SeekerMissile_Ctor
 	ldr r0, data_0202c320 @ =0x020970b8
 	movs r1, #0
 	str r0, [r4]
@@ -123,7 +123,7 @@ data_0202c324: @ 0x0202c324
 Obj143_Ctor: @ 0x0202c328
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202bf90
+	bl SeekerMissile_Ctor
 	ldr r0, data_0202c34c @ =0x020970b8
 	movs r1, #0
 	str r0, [r4]
@@ -148,14 +148,14 @@ Obj143_Init: @ 0x0202c354
 	ldr r3, data_0202c358 @ =0x0202eb81
 	bx r3
 data_0202c358: @ 0x0202c358
-	.word func_0202eb80
+	.word Missile_Init
 
 	thumb_func_start Obj143_Update
 Obj143_Update: @ 0x0202c35c
 	ldr r3, data_0202c360 @ =0x0202ebcd
 	bx r3
 data_0202c360: @ 0x0202c360
-	.word func_0202ebcc
+	.word Missile_Update
 
 	thumb_func_start func_0202c364
 func_0202c364: @ 0x0202c364
@@ -304,8 +304,8 @@ data_0202c48c: @ 0x0202c48c
 data_0202c490: @ 0x0202c490
 	.word data_02096ff8
 
-	thumb_func_start func_0202c494
-func_0202c494: @ 0x0202c494
+	thumb_func_start Obj143_Vfunc48
+Obj143_Vfunc48: @ 0x0202c494
 	push {r3, r4, r5, lr}
 	sub sp, #0x30
 	movs r2, #0x15
@@ -321,10 +321,10 @@ func_0202c494: @ 0x0202c494
 	lsls r1, r1, #4
 	str r0, [r5, r1]
 	adds r0, r5, #0
-	bl func_0202c050
+	bl SeekerMissile_FindTarget
 	adds r4, r0, #0
 	adds r0, r5, #0
-	bl func_0202c098
+	bl SeekerMissile_GetTargetRacer
 	cmp r4, #0
 	beq .L0202c56c
 	cmp r0, #0
@@ -460,12 +460,12 @@ func_0202c5bc: @ 0x0202c5bc
 	str r1, [r4, r0]
 .L0202c5d6:
 	adds r0, r4, #0
-	bl func_0202ed34
+	bl Missile_Explode
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0202c5e0
-func_0202c5e0: @ 0x0202c5e0
+	thumb_func_start Obj143_Vfunc1C
+Obj143_Vfunc1C: @ 0x0202c5e0
 	push {r3, lr}
 	ldrb r3, [r1]
 	movs r2, #0x3f
@@ -481,16 +481,16 @@ func_0202c5e0: @ 0x0202c5e0
 	bl Object_SetState
 	pop {r3, pc}
 .L0202c5fe:
-	bl func_0202eacc
+	bl Missile_HandlePacket
 	pop {r3, pc}
 data_0202c604: @ 0x0202c604
 	.word data_02096fe8
 
-	thumb_func_start func_0202c608
-func_0202c608: @ 0x0202c608
+	thumb_func_start Obj144_Ctor
+Obj144_Ctor: @ 0x0202c608
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202c178
+	bl Obj144Base_Ctor
 	ldr r0, data_0202c630 @ =0x0209710c
 	movs r1, #0x17
 	str r0, [r4]
@@ -512,13 +512,13 @@ data_0202c630: @ 0x0202c630
 data_0202c634: @ 0x0202c634
 	.word data_02097138
 
-	thumb_func_start func_0202c638
-func_0202c638: @ 0x0202c638
+	thumb_func_start Obj144_Init
+Obj144_Init: @ 0x0202c638
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202eb80
+	bl Missile_Init
 	adds r0, r4, #0
-	bl func_0202c100
+	bl SeekerMissile_StartLoopSound
 	ldr r3, data_0202c654 @ =0x02096ff0
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -528,15 +528,15 @@ func_0202c638: @ 0x0202c638
 data_0202c654: @ 0x0202c654
 	.word data_02096ff0
 
-	thumb_func_start func_0202c658
-func_0202c658: @ 0x0202c658
+	thumb_func_start Obj144_Update
+Obj144_Update: @ 0x0202c658
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0202c1d0
 	adds r0, r4, #0
-	bl func_0202c148
+	bl SeekerMissile_UpdateLoopSound
 	adds r0, r4, #0
-	bl func_0202ebcc
+	bl Missile_Update
 	movs r0, #0x13
 	lsls r0, r0, #4
 	ldrh r1, [r4, r0]
@@ -549,8 +549,8 @@ func_0202c658: @ 0x0202c658
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0202c680
-func_0202c680: @ 0x0202c680
+	thumb_func_start Obj144_Vfunc48
+Obj144_Vfunc48: @ 0x0202c680
 	push {r3, r4, r5, lr}
 	sub sp, #0x20
 	adds r4, r0, #0
@@ -674,8 +674,8 @@ data_0202c77c: @ 0x0202c77c
 data_0202c780: @ 0x0202c780
 	.word data_02097008
 
-	thumb_func_start func_0202c784
-func_0202c784: @ 0x0202c784
+	thumb_func_start Obj144_Vfunc4C
+Obj144_Vfunc4C: @ 0x0202c784
 	push {r3, r4, r5, lr}
 	sub sp, #0x30
 	movs r1, #0x4e
@@ -773,16 +773,16 @@ func_0202c784: @ 0x0202c784
 func_0202c850: @ 0x0202c850
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202ed34
+	bl Missile_Explode
 	adds r0, r4, #0
 	bl Minimap_RemoveRacer
 	adds r0, r4, #0
-	bl func_0202c130
+	bl SeekerMissile_StopLoopSound
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0202c868
-func_0202c868: @ 0x0202c868
+	thumb_func_start Obj144_Vfunc1C
+Obj144_Vfunc1C: @ 0x0202c868
 	push {r4, lr}
 	ldrb r3, [r1]
 	movs r2, #0x3f
@@ -803,7 +803,7 @@ func_0202c868: @ 0x0202c868
 	bl Object_SetState
 	pop {r4, pc}
 .L0202c892:
-	bl func_0202eacc
+	bl Missile_HandlePacket
 	pop {r4, pc}
 data_0202c898: @ 0x0202c898
 	.word 0x027e0bb4
@@ -814,7 +814,7 @@ data_0202c89c: @ 0x0202c89c
 Obj143_Dtor: @ 0x0202c8a0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202c02c
+	bl SeekerMissile_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -822,56 +822,56 @@ Obj143_Dtor: @ 0x0202c8a0
 Obj143_DeletingDtor: @ 0x0202c8ac
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202c02c
+	bl SeekerMissile_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0202c8c0
-func_0202c8c0: @ 0x0202c8c0
+	thumb_func_start Obj144Base_Dtor
+Obj144Base_Dtor: @ 0x0202c8c0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202c02c
+	bl SeekerMissile_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_0202c8cc
-func_0202c8cc: @ 0x0202c8cc
+	thumb_func_start Obj144Base_DeletingDtor
+Obj144Base_DeletingDtor: @ 0x0202c8cc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202c02c
+	bl SeekerMissile_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0202c8e0
-func_0202c8e0: @ 0x0202c8e0
+	thumb_func_start Obj144_Dtor
+Obj144_Dtor: @ 0x0202c8e0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202c02c
+	bl SeekerMissile_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_0202c8ec
-func_0202c8ec: @ 0x0202c8ec
+	thumb_func_start Obj144_DeletingDtor
+Obj144_DeletingDtor: @ 0x0202c8ec
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202c02c
+	bl SeekerMissile_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0202c900
-func_0202c900: @ 0x0202c900
+	thumb_func_start Obj0F8_Ctor2
+Obj0F8_Ctor2: @ 0x0202c900
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020347d4
+	bl Racer_Ctor
 	ldr r0, data_0202c95c @ =0x02097174
 	movs r1, #0
 	str r0, [r4]
@@ -927,7 +927,7 @@ data_0202c968: @ 0x0202c968
 Obj0F8_Ctor: @ 0x0202c96c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020347d4
+	bl Racer_Ctor
 	ldr r0, data_0202c9c8 @ =0x02097174
 	movs r1, #0
 	str r0, [r4]
@@ -1042,8 +1042,8 @@ data_0202ca54: @ 0x0202ca54
 data_0202ca58: @ 0x0202ca58
 	.word 0x000008dc
 
-	thumb_func_start func_0202ca5c
-func_0202ca5c: @ 0x0202ca5c
+	thumb_func_start Obj0F8_DtorBase
+Obj0F8_DtorBase: @ 0x0202ca5c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0202ca90 @ =0x02097174
@@ -1073,8 +1073,8 @@ data_0202ca94: @ 0x0202ca94
 data_0202ca98: @ 0x0202ca98
 	.word 0x000008dc
 
-	thumb_func_start func_0202ca9c
-func_0202ca9c: @ 0x0202ca9c
+	thumb_func_start Obj0F8_VfuncA4
+Obj0F8_VfuncA4: @ 0x0202ca9c
 	movs r0, #1
 	lsls r0, r0, #0xc
 	str r0, [r1]
@@ -1088,8 +1088,8 @@ func_0202ca9c: @ 0x0202ca9c
 data_0202cab0: @ 0x0202cab0
 	.word 0x00000e66
 
-	thumb_func_start func_0202cab4
-func_0202cab4: @ 0x0202cab4
+	thumb_func_start Obj0F8_Vfunc80
+Obj0F8_Vfunc80: @ 0x0202cab4
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl func_0203cf54
@@ -1147,8 +1147,8 @@ data_0202cb2c: @ 0x0202cb2c
 data_0202cb30: @ 0x0202cb30
 	.word 0x000007e8
 
-	thumb_func_start func_0202cb34
-func_0202cb34: @ 0x0202cb34
+	thumb_func_start Obj0F8_Vfunc84
+Obj0F8_Vfunc84: @ 0x0202cb34
 	push {r4, r5, r6, lr}
 	movs r1, #0x99
 	adds r4, r0, #0
@@ -1158,7 +1158,7 @@ func_0202cb34: @ 0x0202cb34
 	movs r2, #0
 	adds3 r1, r1, 4
 	str r2, [r4, r1]
-	bl func_020350b4
+	bl Racer_Vfunc84
 	movs r1, #9
 	lsls r1, r1, #6
 	movs r2, #0x13
@@ -1189,11 +1189,11 @@ func_0202cb34: @ 0x0202cb34
 data_0202cb80: @ 0x0202cb80
 	.word 0x000004cd
 
-	thumb_func_start func_0202cb84
-func_0202cb84: @ 0x0202cb84
+	thumb_func_start Obj0F8_Vfunc88
+Obj0F8_Vfunc88: @ 0x0202cb84
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	bl func_02035194
+	bl Racer_Vfunc88
 	movs r0, #0x4a
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -1230,7 +1230,7 @@ Obj0F8_Draw: @ 0x0202cbb4
 	bne .L0202cbca
 	b .L0202ccd2
 .L0202cbca:
-	bl func_0203ab18
+	bl Racer_VfuncC4
 	ldr r0, data_0202ccd8 @ =0x000007d4
 	ldrb r0, [r5, r0]
 	cmp r0, #0
@@ -1354,8 +1354,8 @@ data_0202ccd8: @ 0x0202ccd8
 data_0202ccdc: @ 0x0202ccdc
 	.word 0x000006b4
 
-	thumb_func_start func_0202cce0
-func_0202cce0: @ 0x0202cce0
+	thumb_func_start Obj0F8_VfuncFC
+Obj0F8_VfuncFC: @ 0x0202cce0
 	ldr r0, data_0202cce8 @ =0x0209715c
 	lsls r1, r1, #2
 	ldr r0, [r0, r1]
@@ -1363,8 +1363,8 @@ func_0202cce0: @ 0x0202cce0
 data_0202cce8: @ 0x0202cce8
 	.word data_0209715c
 
-	thumb_func_start func_0202ccec
-func_0202ccec: @ 0x0202ccec
+	thumb_func_start Obj0F8_Vfunc58
+Obj0F8_Vfunc58: @ 0x0202ccec
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x18
@@ -1410,8 +1410,8 @@ func_0202ccec: @ 0x0202ccec
 data_0202cd48: @ 0x0202cd48
 	.word 0x027e0ba8
 
-	thumb_func_start func_0202cd4c
-func_0202cd4c: @ 0x0202cd4c
+	thumb_func_start Obj0F8_Vfunc7C
+Obj0F8_Vfunc7C: @ 0x0202cd4c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	bl func_0202d7e4
@@ -1516,24 +1516,24 @@ Obj0F8_Update: @ 0x0202ce18
 	ldr r3, data_0202ce1c @ =0x0203a2fd
 	bx r3
 data_0202ce1c: @ 0x0202ce1c
-	.word func_0203a2fc
+	.word Racer_Update
 
-	thumb_func_start func_0202ce20
-func_0202ce20: @ 0x0202ce20
+	thumb_func_start Obj0F8_VfuncCC
+Obj0F8_VfuncCC: @ 0x0202ce20
 	ldr r3, data_0202ce24 @ =0x02038751
 	bx r3
 data_0202ce24: @ 0x0202ce24
-	.word func_02038750
+	.word Racer_VfuncCC
 
-	thumb_func_start func_0202ce28
-func_0202ce28: @ 0x0202ce28
+	thumb_func_start Obj0F8_VfuncF0
+Obj0F8_VfuncF0: @ 0x0202ce28
 	ldr r3, data_0202ce2c @ =0x0203c111
 	bx r3
 data_0202ce2c: @ 0x0202ce2c
-	.word func_0203c110
+	.word Racer_VfuncF0
 
-	thumb_func_start func_0202ce30
-func_0202ce30: @ 0x0202ce30
+	thumb_func_start Obj0F8_VfuncD0
+Obj0F8_VfuncD0: @ 0x0202ce30
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x74
 	adds r4, r0, #0
@@ -1855,8 +1855,8 @@ data_0202d0bc: @ 0x0202d0bc
 data_0202d0c0: @ 0x0202d0c0
 	.word 0x000005bc
 
-	thumb_func_start func_0202d0c4
-func_0202d0c4: @ 0x0202d0c4
+	thumb_func_start Obj0F8_VfuncD4
+Obj0F8_VfuncD4: @ 0x0202d0c4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x38
 	adds r5, r0, #0
@@ -2206,8 +2206,8 @@ data_0202d380: @ 0x0202d380
 data_0202d384: @ 0x0202d384
 	.word 0x00000266
 
-	thumb_func_start func_0202d388
-func_0202d388: @ 0x0202d388
+	thumb_func_start Obj0F8_VfuncDC
+Obj0F8_VfuncDC: @ 0x0202d388
 	push {r3, r4, lr}
 	sub sp, #0x1c
 	movs r2, #0x69
@@ -2272,8 +2272,8 @@ func_0202d388: @ 0x0202d388
 	pop {r3, r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0202d414
-func_0202d414: @ 0x0202d414
+	thumb_func_start Obj0F8_VfuncD8
+Obj0F8_VfuncD8: @ 0x0202d414
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x2c
 	adds r5, r0, #0
@@ -2756,12 +2756,12 @@ data_0202d7d4: @ 0x0202d7d4
 data_0202d7d8: @ 0x0202d7d8
 	.word 0x00000e66
 
-	thumb_func_start func_0202d7dc
-func_0202d7dc: @ 0x0202d7dc
+	thumb_func_start Obj0F8_Vfunc14
+Obj0F8_Vfunc14: @ 0x0202d7dc
 	ldr r3, data_0202d7e0 @ =0x02039909
 	bx r3
 data_0202d7e0: @ 0x0202d7e0
-	.word func_02039908
+	.word Racer_Vfunc14
 
 	thumb_func_start func_0202d7e4
 func_0202d7e4: @ 0x0202d7e4
@@ -2981,11 +2981,11 @@ data_0202d988: @ 0x0202d988
 data_0202d98c: @ 0x0202d98c
 	.word 0x00000634
 
-	thumb_func_start func_0202d990
-func_0202d990: @ 0x0202d990
+	thumb_func_start Obj0F8_Vfunc68
+Obj0F8_Vfunc68: @ 0x0202d990
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02036d84
+	bl Racer_Vfunc68
 	movs r0, #0x6b
 	lsls r0, r0, #2
 	ldr r1, data_0202d9b8 @ =0xfffffb33
@@ -3005,8 +3005,8 @@ data_0202d9b8: @ 0x0202d9b8
 data_0202d9bc: @ 0x0202d9bc
 	.word 0x000004cd
 
-	thumb_func_start func_0202d9c0
-func_0202d9c0: @ 0x0202d9c0
+	thumb_func_start Obj0F8_VfuncC0
+Obj0F8_VfuncC0: @ 0x0202d9c0
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0
@@ -3027,8 +3027,8 @@ func_0202d9c0: @ 0x0202d9c0
 .L0202d9e6:
 	pop {r4, pc}
 
-	thumb_func_start func_0202d9e8
-func_0202d9e8: @ 0x0202d9e8
+	thumb_func_start Obj0F8_VfuncA0
+Obj0F8_VfuncA0: @ 0x0202d9e8
 	ldr r0, data_0202d9ec @ =0x0000030a
 	bx lr
 data_0202d9ec: @ 0x0202d9ec
@@ -3254,15 +3254,15 @@ func_0202db70: @ 0x0202db70
 data_0202dbac: @ 0x0202dbac
 	.word 0x0000059c
 
-	thumb_func_start func_0202dbb0
-func_0202dbb0: @ 0x0202dbb0
+	thumb_func_start Obj0F8_VfuncB8
+Obj0F8_VfuncB8: @ 0x0202dbb0
 	ldr r0, data_0202dbb4 @ =0x01fff7dc
 	bx lr
 data_0202dbb4: @ 0x0202dbb4
 	.word func_01fff7dc
 
-	thumb_func_start func_0202dbb8
-func_0202dbb8: @ 0x0202dbb8
+	thumb_func_start Obj0F8_VfuncBC
+Obj0F8_VfuncBC: @ 0x0202dbb8
 	push {r4, r5, lr}
 	sub sp, #0x14
 	ldr r4, data_0202dbe0 @ =0x000008ec
@@ -3278,7 +3278,7 @@ func_0202dbb8: @ 0x0202dbb8
 	ldr r4, [sp, #0x30]
 	str r5, [sp, #0xc]
 	str r4, [sp, #0x10]
-	bl func_0203bf30
+	bl Racer_VfuncBC
 	add sp, #0x14
 	pop {r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -3894,8 +3894,8 @@ data_0202e0a4: @ 0x0202e0a4
 data_0202e0a8: @ 0x0202e0a8
 	.word 0x00000333
 
-	thumb_func_start func_0202e0ac
-func_0202e0ac: @ 0x0202e0ac
+	thumb_func_start Obj0F8_VfuncEC
+Obj0F8_VfuncEC: @ 0x0202e0ac
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, r1, #0
@@ -3917,8 +3917,8 @@ func_0202e0ac: @ 0x0202e0ac
 data_0202e0d4: @ 0x0202e0d4
 	.word 0x000008fc
 
-	thumb_func_start func_0202e0d8
-func_0202e0d8: @ 0x0202e0d8
+	thumb_func_start Obj0F8_VfuncE8
+Obj0F8_VfuncE8: @ 0x0202e0d8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xf4
@@ -3953,18 +3953,18 @@ func_0202e0d8: @ 0x0202e0d8
 data_0202e118: @ 0x0202e118
 	.word 0x000004c4
 
-	thumb_func_start func_0202e11c
-func_0202e11c: @ 0x0202e11c
+	thumb_func_start Obj0F8_Vfunc4C
+Obj0F8_Vfunc4C: @ 0x0202e11c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0202e120
-func_0202e120: @ 0x0202e120
+	thumb_func_start Obj0F8_Vfunc50
+Obj0F8_Vfunc50: @ 0x0202e120
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0202e124
-func_0202e124: @ 0x0202e124
+	thumb_func_start Obj0F8_Vfunc100
+Obj0F8_Vfunc100: @ 0x0202e124
 	push {r3, r4, lr}
 	sub sp, #0x1c
 	adds r4, r0, #0
@@ -4105,36 +4105,36 @@ func_0202e210: @ 0x0202e210
 	str r2, [r0, r1]
 	bx lr
 
-	thumb_func_start func_0202e230
-func_0202e230: @ 0x0202e230
+	thumb_func_start Obj0F8_Vfunc40
+Obj0F8_Vfunc40: @ 0x0202e230
 	movs r2, #0x8f
 	lsls r2, r2, #4
 	str r1, [r0, r2]
 	bx lr
 
-	thumb_func_start func_0202e238
-func_0202e238: @ 0x0202e238
+	thumb_func_start Obj0F8_Vfunc9C
+Obj0F8_Vfunc9C: @ 0x0202e238
 	ldr r0, data_0202e23c @ =0x00000852
 	bx lr
 data_0202e23c: @ 0x0202e23c
 	.word 0x00000852
 
-	thumb_func_start func_0202e240
-func_0202e240: @ 0x0202e240
+	thumb_func_start Obj0F8_Vfunc98
+Obj0F8_Vfunc98: @ 0x0202e240
 	ldr r0, data_0202e244 @ =0x00000666
 	bx lr
 data_0202e244: @ 0x0202e244
 	.word 0x00000666
 
-	thumb_func_start func_0202e248
-func_0202e248: @ 0x0202e248
+	thumb_func_start Obj0F8_Vfunc94
+Obj0F8_Vfunc94: @ 0x0202e248
 	ldr r0, data_0202e24c @ =0x000004cd
 	bx lr
 data_0202e24c: @ 0x0202e24c
 	.word 0x000004cd
 
-	thumb_func_start func_0202e250
-func_0202e250: @ 0x0202e250
+	thumb_func_start Obj0F8_Vfunc90
+Obj0F8_Vfunc90: @ 0x0202e250
 	ldr r0, data_0202e254 @ =0x00000666
 	bx lr
 data_0202e254: @ 0x0202e254
@@ -4157,8 +4157,8 @@ data_0202e26c: @ 0x0202e26c
 data_0202e270: @ 0x0202e270
 	.word Obj0F8_Draw
 
-	thumb_func_start Obj08B_Init
-Obj08B_Init: @ 0x0202e274
+	thumb_func_start Obj02F_Init
+Obj02F_Init: @ 0x0202e274
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -4376,8 +4376,8 @@ data_0202e410: @ 0x0202e410
 data_0202e414: @ 0x0202e414
 	.word 0x0000089f
 
-	thumb_func_start Obj08B_Update
-Obj08B_Update: @ 0x0202e418
+	thumb_func_start Obj02F_Update
+Obj02F_Update: @ 0x0202e418
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -4478,8 +4478,8 @@ data_0202e4d4: @ 0x0202e4d4
 data_0202e4d8: @ 0x0202e4d8
 	.word 0x004c9000
 
-	thumb_func_start Obj08B_Dtor
-Obj08B_Dtor: @ 0x0202e4dc
+	thumb_func_start Obj02F_Dtor
+Obj02F_Dtor: @ 0x0202e4dc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0202e504 @ =0x02097280
@@ -4504,8 +4504,8 @@ data_0202e504: @ 0x0202e504
 data_0202e508: @ 0x0202e508
 	.word data_020972ac
 
-	thumb_func_start Obj08B_DeletingDtor
-Obj08B_DeletingDtor: @ 0x0202e50c
+	thumb_func_start Obj02F_DeletingDtor
+Obj02F_DeletingDtor: @ 0x0202e50c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0202e53c @ =0x02097280
@@ -4533,8 +4533,8 @@ data_0202e53c: @ 0x0202e53c
 data_0202e540: @ 0x0202e540
 	.word data_020972ac
 
-	thumb_func_start func_0202e544
-func_0202e544: @ 0x0202e544
+	thumb_func_start Obj02F_DtorBase
+Obj02F_DtorBase: @ 0x0202e544
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0202e56c @ =0x02097280
@@ -4559,8 +4559,8 @@ data_0202e56c: @ 0x0202e56c
 data_0202e570: @ 0x0202e570
 	.word data_020972ac
 
-	thumb_func_start Obj08B_Draw
-Obj08B_Draw: @ 0x0202e574
+	thumb_func_start Obj02F_Draw
+Obj02F_Draw: @ 0x0202e574
 	push {r4, r5, lr}
 	sub sp, #0x44
 	adds r5, r0, #0
@@ -4629,8 +4629,8 @@ data_0202e5f8: @ 0x0202e5f8
 data_0202e5fc: @ 0x0202e5fc
 	.word 0x00007fff
 
-	thumb_func_start thunk_Obj08B_Draw
-thunk_Obj08B_Draw: @ 0x0202e600
+	thumb_func_start thunk_Obj02F_Draw
+thunk_Obj02F_Draw: @ 0x0202e600
 	push {r2}
 	ldr r2, data_0202e614 @ =0xffffffb8
 	adds r0, r2, r0
@@ -4644,10 +4644,10 @@ thunk_Obj08B_Draw: @ 0x0202e600
 data_0202e614: @ 0x0202e614
 	.word 0xffffffb8
 data_0202e618: @ 0x0202e618
-	.word Obj08B_Draw
+	.word Obj02F_Draw
 
-	thumb_func_start func_0202e61c
-func_0202e61c: @ 0x0202e61c
+	thumb_func_start Mine_Init
+Mine_Init: @ 0x0202e61c
 	push {r4, lr}
 	movs r1, #2
 	adds r4, r0, #0
@@ -4655,7 +4655,7 @@ func_0202e61c: @ 0x0202e61c
 	str r1, [r4, #0x2c]
 	str r1, [r4, #0x30]
 	str r1, [r4, #0x34]
-	bl func_0202fe58
+	bl Obj094_Init
 	ldr r2, data_0202e658 @ =0x027e0ba8
 	movs r0, #1
 	ldr r2, [r2]
@@ -4672,7 +4672,7 @@ func_0202e61c: @ 0x0202e61c
 	bl Sound_PlaySE
 .L0202e64e:
 	adds r0, r4, #0
-	bl func_0202be94
+	bl TrapList_Add
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_0202e658: @ 0x0202e658
@@ -4731,7 +4731,7 @@ Mine_Update: @ 0x0202e65c
 	adds r0, #0xcc
 	str r1, [r0]
 	adds r0, r4, #0
-	bl func_0202bd1c
+	bl Trap_IsBelowWorld
 	cmp r0, #0
 	bne .L0202e6e8
 	bl Net_GetLocalPlayerId
@@ -4761,8 +4761,8 @@ data_0202e6f4: @ 0x0202e6f4
 data_0202e6f8: @ 0x0202e6f8
 	.word 0x027e0c28
 
-	thumb_func_start func_0202e6fc
-func_0202e6fc: @ 0x0202e6fc
+	thumb_func_start Mine_OnRacerHit
+Mine_OnRacerHit: @ 0x0202e6fc
 	push {r4, r5, r6, lr}
 	ldr r6, data_0202e744 @ =0x027e0c28
 	lsls r4, r1, #2
@@ -4829,7 +4829,7 @@ func_0202e748: @ 0x0202e748
 	adds r0, r4, #0
 	bl Object_Destroy
 	adds r0, r4, #0
-	bl func_0202bee8
+	bl TrapList_Remove
 	add sp, #8
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -4880,8 +4880,8 @@ data_0202e7d8: @ 0x0202e7d8
 data_0202e7dc: @ 0x0202e7dc
 	.word Mine_Update
 
-	thumb_func_start func_0202e7e0
-func_0202e7e0: @ 0x0202e7e0
+	thumb_func_start thunk_Mine_Init
+thunk_Mine_Init: @ 0x0202e7e0
 	push {r2}
 	ldr r2, data_0202e7f4 @ =0xffffff5c
 	adds r0, r2, r0
@@ -4895,10 +4895,10 @@ func_0202e7e0: @ 0x0202e7e0
 data_0202e7f4: @ 0x0202e7f4
 	.word 0xffffff5c
 data_0202e7f8: @ 0x0202e7f8
-	.word func_0202e61c
+	.word Mine_Init
 
-	thumb_func_start Mine_Init
-Mine_Init: @ 0x0202e7fc
+	thumb_func_start thunk_Mine_OnRacerHit
+thunk_Mine_OnRacerHit: @ 0x0202e7fc
 	push {r2}
 	ldr r2, data_0202e810 @ =0xffffff5c
 	adds r0, r2, r0
@@ -4912,10 +4912,10 @@ Mine_Init: @ 0x0202e7fc
 data_0202e810: @ 0x0202e810
 	.word 0xffffff5c
 data_0202e814: @ 0x0202e814
-	.word func_0202e6fc
+	.word Mine_OnRacerHit
 
-	thumb_func_start func_0202e818
-func_0202e818: @ 0x0202e818
+	thumb_func_start Missile_Ctor
+Missile_Ctor: @ 0x0202e818
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -4988,8 +4988,8 @@ data_0202e8a4: @ 0x0202e8a4
 data_0202e8a8: @ 0x0202e8a8
 	.word data_02096558
 
-	thumb_func_start func_0202e8ac
-func_0202e8ac: @ 0x0202e8ac
+	thumb_func_start Missile_Dtor
+Missile_Dtor: @ 0x0202e8ac
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0202e8d0 @ =0x02097398
@@ -5000,7 +5000,7 @@ func_0202e8ac: @ 0x0202e8ac
 	adds r0, #0xc8
 	bl ModelInstance_Release
 	adds r0, r4, #0
-	bl func_0202e964
+	bl Missile_StopLoopSound
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -5010,8 +5010,8 @@ data_0202e8d0: @ 0x0202e8d0
 data_0202e8d4: @ 0x0202e8d4
 	.word data_020973c4
 
-	thumb_func_start func_0202e8d8
-func_0202e8d8: @ 0x0202e8d8
+	thumb_func_start Missile_DeletingDtor
+Missile_DeletingDtor: @ 0x0202e8d8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0202e904 @ =0x02097398
@@ -5022,7 +5022,7 @@ func_0202e8d8: @ 0x0202e8d8
 	adds r0, #0xc8
 	bl ModelInstance_Release
 	adds r0, r4, #0
-	bl func_0202e964
+	bl Missile_StopLoopSound
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -5035,8 +5035,8 @@ data_0202e904: @ 0x0202e904
 data_0202e908: @ 0x0202e908
 	.word data_020973c4
 
-	thumb_func_start func_0202e90c
-func_0202e90c: @ 0x0202e90c
+	thumb_func_start Missile_DtorBase
+Missile_DtorBase: @ 0x0202e90c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0202e930 @ =0x02097398
@@ -5047,7 +5047,7 @@ func_0202e90c: @ 0x0202e90c
 	adds r0, #0xc8
 	bl ModelInstance_Release
 	adds r0, r4, #0
-	bl func_0202e964
+	bl Missile_StopLoopSound
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -5057,8 +5057,8 @@ data_0202e930: @ 0x0202e930
 data_0202e934: @ 0x0202e934
 	.word data_020973c4
 
-	thumb_func_start func_0202e938
-func_0202e938: @ 0x0202e938
+	thumb_func_start Missile_StartLoopSound
+Missile_StartLoopSound: @ 0x0202e938
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5082,8 +5082,8 @@ func_0202e938: @ 0x0202e938
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start func_0202e964
-func_0202e964: @ 0x0202e964
+	thumb_func_start Missile_StopLoopSound
+Missile_StopLoopSound: @ 0x0202e964
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #5
@@ -5096,8 +5096,8 @@ func_0202e964: @ 0x0202e964
 	str r1, [r4, r0]
 	pop {r4, pc}
 
-	thumb_func_start func_0202e97c
-func_0202e97c: @ 0x0202e97c
+	thumb_func_start Missile_UpdateLoopSound
+Missile_UpdateLoopSound: @ 0x0202e97c
 	push {r3, lr}
 	adds r1, r0, #0
 	movs r0, #5
@@ -5111,8 +5111,8 @@ func_0202e97c: @ 0x0202e97c
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0202e994
-func_0202e994: @ 0x0202e994
+	thumb_func_start Missile_LoadModel
+Missile_LoadModel: @ 0x0202e994
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xc8
@@ -5126,8 +5126,8 @@ func_0202e994: @ 0x0202e994
 data_0202e9ac: @ 0x0202e9ac
 	.word 0x3df99785
 
-	thumb_func_start func_0202e9b0
-func_0202e9b0: @ 0x0202e9b0
+	thumb_func_start Missile_Launch
+Missile_Launch: @ 0x0202e9b0
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	movs r5, #0x47
@@ -5219,8 +5219,8 @@ data_0202ea60: @ 0x0202ea60
 data_0202ea64: @ 0x0202ea64
 	.word Object_SetState
 
-	thumb_func_start func_0202ea68
-func_0202ea68: @ 0x0202ea68
+	thumb_func_start Missile_SetDirection
+Missile_SetDirection: @ 0x0202ea68
 	push {r4, lr}
 	adds r2, r0, #0
 	ldr r0, [r1, #8]
@@ -5274,8 +5274,8 @@ func_0202eaa0: @ 0x0202eaa0
 	blx VEC_Normalize
 	pop {r4, pc}
 
-	thumb_func_start func_0202eacc
-func_0202eacc: @ 0x0202eacc
+	thumb_func_start Missile_HandlePacket
+Missile_HandlePacket: @ 0x0202eacc
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r6, r1, #0
@@ -5368,14 +5368,14 @@ data_0202eb78: @ 0x0202eb78
 data_0202eb7c: @ 0x0202eb7c
 	.word data_02097338
 
-	thumb_func_start func_0202eb80
-func_0202eb80: @ 0x0202eb80
+	thumb_func_start Missile_Init
+Missile_Init: @ 0x0202eb80
 	push {r4, lr}
 	ldr r1, data_0202ebc0 @ =0x00000693
 	adds r4, r0, #0
-	bl func_0202e994
+	bl Missile_LoadModel
 	adds r0, r4, #0
-	bl func_0202ee64
+	bl Missile_InitCollider
 	ldr r3, data_0202ebc4 @ =0x02097320
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -5394,7 +5394,7 @@ func_0202eb80: @ 0x0202eb80
 	movs r3, #0
 	bl Sound_PlaySE
 	adds r0, r4, #0
-	bl func_0202e938
+	bl Missile_StartLoopSound
 	pop {r4, pc}
 data_0202ebc0: @ 0x0202ebc0
 	.word 0x00000693
@@ -5403,8 +5403,8 @@ data_0202ebc4: @ 0x0202ebc4
 data_0202ebc8: @ 0x0202ebc8
 	.word 0x027e0ba8
 
-	thumb_func_start func_0202ebcc
-func_0202ebcc: @ 0x0202ebcc
+	thumb_func_start Missile_Update
+Missile_Update: @ 0x0202ebcc
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r3, r4, #0
@@ -5424,7 +5424,7 @@ func_0202ebcc: @ 0x0202ebcc
 	adds r0, r4, r2
 	blx r1
 	adds r0, r4, #0
-	bl func_0202e97c
+	bl Missile_UpdateLoopSound
 	movs r0, #0x13
 	lsls r0, r0, #4
 	ldrh r2, [r4, r0]
@@ -5472,7 +5472,7 @@ func_0202ec14: @ 0x0202ec14
 	blx VEC_MultAdd
 	adds r0, r4, #0
 	add r1, sp, #0xc
-	bl func_0202ee40
+	bl Missile_GetGroundHeight
 	str r0, [sp, #0x10]
 	cmp r0, #0
 	bne .L0202ec5e
@@ -5515,8 +5515,8 @@ data_0202ec98: @ 0x0202ec98
 data_0202ec9c: @ 0x0202ec9c
 	.word 0x00000333
 
-	thumb_func_start func_0202eca0
-func_0202eca0: @ 0x0202eca0
+	thumb_func_start Missile_Advance
+Missile_Advance: @ 0x0202eca0
 	push {r3, lr}
 	movs r1, #0x4b
 	adds r2, r0, #0
@@ -5550,7 +5550,7 @@ func_0202ecb8: @ 0x0202ecb8
 	cmp r0, #2
 	bne .L0202ece6
 	adds r0, r4, #0
-	bl func_0202f060
+	bl Missile_SpawnTrail
 .L0202ece6:
 	adds r0, r4, #0
 	bl func_0202ec14
@@ -5578,17 +5578,17 @@ func_0202ecb8: @ 0x0202ecb8
 	adds r2, #0x20
 	bl func_0202eec4
 	adds r0, r4, #0
-	bl func_0202ee2c
+	bl Missile_UpdateBounds
 	adds r0, r4, #0
-	bl func_0202f0a4
+	bl Missile_UpdateTrail
 	add sp, #0xc
 	pop {r3, r4, pc}
 	.byte 0xc0, 0x46
 data_0202ed30: @ 0x0202ed30
 	.word 0x000004cd
 
-	thumb_func_start func_0202ed34
-func_0202ed34: @ 0x0202ed34
+	thumb_func_start Missile_Explode
+Missile_Explode: @ 0x0202ed34
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -5636,11 +5636,11 @@ func_0202ed34: @ 0x0202ed34
 	bl Sound_PlaySE
 .L0202ed98:
 	adds r0, r5, #0
-	bl func_0202ef74
+	bl Missile_RemoveCollider
 	adds r0, r5, #0
-	bl func_0202f0bc
+	bl Missile_ReleaseTrail
 	adds r0, r5, #0
-	bl func_0202e964
+	bl Missile_StopLoopSound
 	adds r0, r5, #0
 	bl Minimap_RemoveObject
 	adds r0, r5, #0
@@ -5657,8 +5657,8 @@ data_0202edc4: @ 0x0202edc4
 data_0202edc8: @ 0x0202edc8
 	.word 0x00271000
 
-	thumb_func_start func_0202edcc
-func_0202edcc: @ 0x0202edcc
+	thumb_func_start Missile_Vfunc40
+Missile_Vfunc40: @ 0x0202edcc
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -5702,8 +5702,8 @@ func_0202edcc: @ 0x0202edcc
 	add sp, #0x14
 	pop {r4, r5, pc}
 
-	thumb_func_start func_0202ee2c
-func_0202ee2c: @ 0x0202ee2c
+	thumb_func_start Missile_UpdateBounds
+Missile_UpdateBounds: @ 0x0202ee2c
 	push {r3, lr}
 	movs r2, #0xa
 	lsls r2, r2, #0xa
@@ -5714,14 +5714,14 @@ func_0202ee2c: @ 0x0202ee2c
 	bl Object_SetBounds
 	pop {r3, pc}
 
-	thumb_func_start func_0202ee40
-func_0202ee40: @ 0x0202ee40
+	thumb_func_start Missile_GetGroundHeight
+Missile_GetGroundHeight: @ 0x0202ee40
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r1, #0
 	adds r0, r4, #0
 	add r1, sp, #0
-	bl func_0202bdd4
+	bl Trap_ProbeGround
 	cmp r0, #0
 	beq .L0202ee5e
 	ldr r1, [sp]
@@ -5735,8 +5735,8 @@ func_0202ee40: @ 0x0202ee40
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start func_0202ee64
-func_0202ee64: @ 0x0202ee64
+	thumb_func_start Missile_InitCollider
+Missile_InitCollider: @ 0x0202ee64
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -5867,8 +5867,8 @@ data_0202ef6c: @ 0x0202ef6c
 data_0202ef70: @ 0x0202ef70
 	.word data_02097348
 
-	thumb_func_start func_0202ef74
-func_0202ef74: @ 0x0202ef74
+	thumb_func_start Missile_RemoveCollider
+Missile_RemoveCollider: @ 0x0202ef74
 	adds r1, r0, #0
 	ldr r0, data_0202ef80 @ =0x027e0be4
 	ldr r3, data_0202ef84 @ =0x02019219
@@ -5880,8 +5880,8 @@ data_0202ef80: @ 0x0202ef80
 data_0202ef84: @ 0x0202ef84
 	.word LinkedList_RemoveCounted
 
-	thumb_func_start func_0202ef88
-func_0202ef88: @ 0x0202ef88
+	thumb_func_start Missile_Vfunc14
+Missile_Vfunc14: @ 0x0202ef88
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	movs r2, #0x13
@@ -5990,8 +5990,8 @@ data_0202f058: @ 0x0202f058
 data_0202f05c: @ 0x0202f05c
 	.word data_02097340
 
-	thumb_func_start func_0202f060
-func_0202f060: @ 0x0202f060
+	thumb_func_start Missile_SpawnTrail
+Missile_SpawnTrail: @ 0x0202f060
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -6016,7 +6016,7 @@ func_0202f060: @ 0x0202f060
 	movs r1, #2
 	ldr r0, [r4]
 	lsls r1, r1, #0xc
-	bl func_0202f1fc
+	bl Obj11B_Enable
 .L0202f096:
 	add sp, #8
 	pop {r4, pc}
@@ -6026,8 +6026,8 @@ data_0202f09c: @ 0x0202f09c
 data_0202f0a0: @ 0x0202f0a0
 	.word 0x027e0bb4
 
-	thumb_func_start func_0202f0a4
-func_0202f0a4: @ 0x0202f0a4
+	thumb_func_start Missile_UpdateTrail
+Missile_UpdateTrail: @ 0x0202f0a4
 	push {r3, lr}
 	adds r3, r0, #0
 	adds r0, #0xc0
@@ -6041,15 +6041,15 @@ func_0202f0a4: @ 0x0202f0a4
 .L0202f0ba:
 	pop {r3, pc}
 
-	thumb_func_start func_0202f0bc
-func_0202f0bc: @ 0x0202f0bc
+	thumb_func_start Missile_ReleaseTrail
+Missile_ReleaseTrail: @ 0x0202f0bc
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xc0
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0202f0d2
-	bl func_0202f20c
+	bl Obj11B_Disable
 	movs r0, #0
 	adds r4, #0xc0
 	str r0, [r4]
@@ -6206,8 +6206,8 @@ data_0202f1f4: @ 0x0202f1f4
 data_0202f1f8: @ 0x0202f1f8
 	.word 0x027e0ba4
 
-	thumb_func_start func_0202f1fc
-func_0202f1fc: @ 0x0202f1fc
+	thumb_func_start Obj11B_Enable
+Obj11B_Enable: @ 0x0202f1fc
 	adds r2, r0, #0
 	adds r2, #0xd8
 	str r1, [r2]
@@ -6217,8 +6217,8 @@ func_0202f1fc: @ 0x0202f1fc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0202f20c
-func_0202f20c: @ 0x0202f20c
+	thumb_func_start Obj11B_Disable
+Obj11B_Disable: @ 0x0202f20c
 	movs r1, #0
 	adds r0, #0xd6
 	strb r1, [r0]
@@ -6367,7 +6367,7 @@ data_0202f330: @ 0x0202f330
 Obj11B_Dtor: @ 0x0202f334
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202039c
+	bl MeshObject_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -6375,15 +6375,15 @@ Obj11B_Dtor: @ 0x0202f334
 Obj11B_DeletingDtor: @ 0x0202f340
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202039c
+	bl MeshObject_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0202f354
-func_0202f354: @ 0x0202f354
+	thumb_func_start OilSlick_Init
+OilSlick_Init: @ 0x0202f354
 	push {r4, lr}
 	sub sp, #8
 	ldr r3, data_0202f3fc @ =0x02097430
@@ -6391,7 +6391,7 @@ func_0202f354: @ 0x0202f354
 	ldm r3!, {r1, r2}
 	bl Object_SetState
 	adds r0, r4, #0
-	bl func_0202fe58
+	bl Obj094_Init
 	movs r0, #1
 	ldr r1, [r4, #0x24]
 	lsls r0, r0, #0xc
@@ -6454,7 +6454,7 @@ func_0202f354: @ 0x0202f354
 	adds r1, #0xac
 	bl LinkedList_AppendCounted
 	adds r0, r4, #0
-	bl func_0202be94
+	bl TrapList_Add
 	add sp, #8
 	pop {r4, pc}
 data_0202f3fc: @ 0x0202f3fc
@@ -6563,8 +6563,8 @@ OilSlick_Update: @ 0x0202f460
 data_0202f4c4: @ 0x0202f4c4
 	.word 0x027e0c28
 
-	thumb_func_start func_0202f4c8
-func_0202f4c8: @ 0x0202f4c8
+	thumb_func_start OilSlick_OnRacerHit
+OilSlick_OnRacerHit: @ 0x0202f4c8
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -6649,36 +6649,36 @@ data_0202f568: @ 0x0202f568
 data_0202f56c: @ 0x0202f56c
 	.word 0x027e0bec
 
-	thumb_func_start func_0202f570
-func_0202f570: @ 0x0202f570
+	thumb_func_start OilSlick_State1
+OilSlick_State1: @ 0x0202f570
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0202f574
-func_0202f574: @ 0x0202f574
+	thumb_func_start OilSlick_State2
+OilSlick_State2: @ 0x0202f574
 	ldr r3, data_0202f578 @ =0x0202f57d
 	bx r3
 data_0202f578: @ 0x0202f578
-	.word func_0202f57c
+	.word OilSlick_Callback1
 
-	thumb_func_start func_0202f57c
-func_0202f57c: @ 0x0202f57c
+	thumb_func_start OilSlick_Callback1
+OilSlick_Callback1: @ 0x0202f57c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Destroy
 	adds r0, r4, #0
-	bl func_0202bee8
+	bl TrapList_Remove
 	pop {r4, pc}
 
-	thumb_func_start func_0202f58c
-func_0202f58c: @ 0x0202f58c
+	thumb_func_start OilSlickB_Init
+OilSlickB_Init: @ 0x0202f58c
 	push {r4, lr}
 	ldr r3, data_0202f604 @ =0x02097440
 	adds r4, r0, #0
 	ldm r3!, {r1, r2}
 	bl Object_SetState
 	adds r0, r4, #0
-	bl func_0202fe58
+	bl Obj094_Init
 	ldr r2, data_0202f608 @ =0x027e0ba8
 	movs r0, #1
 	ldr r2, [r2]
@@ -6720,7 +6720,7 @@ func_0202f58c: @ 0x0202f58c
 	adds r1, #0xac
 	bl LinkedList_AppendCounted
 	adds r0, r4, #0
-	bl func_0202be94
+	bl TrapList_Add
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_0202f604: @ 0x0202f604
@@ -6788,8 +6788,8 @@ OilSlickB_Update: @ 0x0202f614
 data_0202f678: @ 0x0202f678
 	.word 0x027e0c28
 
-	thumb_func_start func_0202f67c
-func_0202f67c: @ 0x0202f67c
+	thumb_func_start OilSlickB_OnRacerHit
+OilSlickB_OnRacerHit: @ 0x0202f67c
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -6843,25 +6843,25 @@ data_0202f6e0: @ 0x0202f6e0
 data_0202f6e4: @ 0x0202f6e4
 	.word data_02097438
 
-	thumb_func_start func_0202f6e8
-func_0202f6e8: @ 0x0202f6e8
+	thumb_func_start OilSlickB_State1
+OilSlickB_State1: @ 0x0202f6e8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0202f6ec
-func_0202f6ec: @ 0x0202f6ec
+	thumb_func_start OilSlickB_State2
+OilSlickB_State2: @ 0x0202f6ec
 	ldr r3, data_0202f6f0 @ =0x0202f6f5
 	bx r3
 data_0202f6f0: @ 0x0202f6f0
-	.word func_0202f6f4
+	.word OilSlickB_Callback1
 
-	thumb_func_start func_0202f6f4
-func_0202f6f4: @ 0x0202f6f4
+	thumb_func_start OilSlickB_Callback1
+OilSlickB_Callback1: @ 0x0202f6f4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Destroy
 	adds r0, r4, #0
-	bl func_0202bee8
+	bl TrapList_Remove
 	pop {r4, pc}
 
 	thumb_func_start OilSlick_Dtor
@@ -6965,8 +6965,8 @@ data_0202f7b0: @ 0x0202f7b0
 data_0202f7b4: @ 0x0202f7b4
 	.word OilSlick_Update
 
-	thumb_func_start func_0202f7b8
-func_0202f7b8: @ 0x0202f7b8
+	thumb_func_start thunk_OilSlick_Init
+thunk_OilSlick_Init: @ 0x0202f7b8
 	push {r2}
 	ldr r2, data_0202f7cc @ =0xffffff5c
 	adds r0, r2, r0
@@ -6980,10 +6980,10 @@ func_0202f7b8: @ 0x0202f7b8
 data_0202f7cc: @ 0x0202f7cc
 	.word 0xffffff5c
 data_0202f7d0: @ 0x0202f7d0
-	.word func_0202f354
+	.word OilSlick_Init
 
-	thumb_func_start OilSlick_Init
-OilSlick_Init: @ 0x0202f7d4
+	thumb_func_start thunk_OilSlick_OnRacerHit
+thunk_OilSlick_OnRacerHit: @ 0x0202f7d4
 	push {r2}
 	ldr r2, data_0202f7e8 @ =0xffffff5c
 	adds r0, r2, r0
@@ -6997,7 +6997,7 @@ OilSlick_Init: @ 0x0202f7d4
 data_0202f7e8: @ 0x0202f7e8
 	.word 0xffffff5c
 data_0202f7ec: @ 0x0202f7ec
-	.word func_0202f4c8
+	.word OilSlick_OnRacerHit
 
 	thumb_func_start thunk_OilSlickB_Update
 thunk_OilSlickB_Update: @ 0x0202f7f0
@@ -7016,8 +7016,8 @@ data_0202f804: @ 0x0202f804
 data_0202f808: @ 0x0202f808
 	.word OilSlickB_Update
 
-	thumb_func_start func_0202f80c
-func_0202f80c: @ 0x0202f80c
+	thumb_func_start thunk_OilSlickB_Init
+thunk_OilSlickB_Init: @ 0x0202f80c
 	push {r2}
 	ldr r2, data_0202f820 @ =0xffffff5c
 	adds r0, r2, r0
@@ -7031,10 +7031,10 @@ func_0202f80c: @ 0x0202f80c
 data_0202f820: @ 0x0202f820
 	.word 0xffffff5c
 data_0202f824: @ 0x0202f824
-	.word func_0202f58c
+	.word OilSlickB_Init
 
-	thumb_func_start OilSlickB_Init
-OilSlickB_Init: @ 0x0202f828
+	thumb_func_start thunk_OilSlickB_OnRacerHit
+thunk_OilSlickB_OnRacerHit: @ 0x0202f828
 	push {r2}
 	ldr r2, data_0202f83c @ =0xffffff5c
 	adds r0, r2, r0
@@ -7048,7 +7048,7 @@ OilSlickB_Init: @ 0x0202f828
 data_0202f83c: @ 0x0202f83c
 	.word 0xffffff5c
 data_0202f840: @ 0x0202f840
-	.word func_0202f67c
+	.word OilSlickB_OnRacerHit
 
 	thumb_func_start func_0202f844
 func_0202f844: @ 0x0202f844
@@ -7474,8 +7474,8 @@ data_0202fb6c: @ 0x0202fb6c
 data_0202fb70: @ 0x0202fb70
 	.word data_02097588
 
-	thumb_func_start func_0202fb74
-func_0202fb74: @ 0x0202fb74
+	thumb_func_start Obj0A1_DtorBase
+Obj0A1_DtorBase: @ 0x0202fb74
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0202fba8 @ =0x02097544
@@ -7603,8 +7603,8 @@ data_0202fc74: @ 0x0202fc74
 data_0202fc78: @ 0x0202fc78
 	.word 0x027e0bec
 
-	thumb_func_start func_0202fc7c
-func_0202fc7c: @ 0x0202fc7c
+	thumb_func_start Obj0A1_Vfunc14
+Obj0A1_Vfunc14: @ 0x0202fc7c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	ldr r6, data_0202fd1c @ =0x027e0c28
@@ -7802,8 +7802,8 @@ data_0202fe00: @ 0x0202fe00
 data_0202fe04: @ 0x0202fe04
 	.word 0x027e0ba8
 
-	thumb_func_start func_0202fe08
-func_0202fe08: @ 0x0202fe08
+	thumb_func_start Obj0A1_Vfunc1C
+Obj0A1_Vfunc1C: @ 0x0202fe08
 	push {r4, lr}
 	ldrb r3, [r1]
 	movs r2, #0x3f
@@ -7847,8 +7847,8 @@ func_0202fe38: @ 0x0202fe38
 .L0202fe56:
 	pop {r3, pc}
 
-	thumb_func_start func_0202fe58
-func_0202fe58: @ 0x0202fe58
+	thumb_func_start Obj094_Init
+Obj094_Init: @ 0x0202fe58
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r4, r0, #0

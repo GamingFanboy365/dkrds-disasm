@@ -25,8 +25,8 @@ ov01_func_020e6218: @ 0x020e6218
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov01_func_020e6244
-ov01_func_020e6244: @ 0x020e6244
+	thumb_func_start Obj0BF_Vfunc44
+Obj0BF_Vfunc44: @ 0x020e6244
 	push {r4, r5, r6, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -211,7 +211,7 @@ Obj0BF_Update: @ 0x020e6390
 	adds r1, r4, r1
 	bl Input_Read
 	adds r0, r4, #0
-	bl func_0200fa9c
+	bl SimpleTrigger_Update
 	movs r3, #0x9f
 	lsls r3, r3, #2
 	ldrb r0, [r4, r3]
@@ -960,8 +960,8 @@ ov01_data_020e6950: @ 0x020e6950
 ov01_data_020e6954: @ 0x020e6954
 	.word 0x027e0ba8
 
-	thumb_func_start ov01_func_020e6958
-ov01_func_020e6958: @ 0x020e6958
+	thumb_func_start Obj0BF_Vfunc14
+Obj0BF_Vfunc14: @ 0x020e6958
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x38
 	adds r5, r0, #0
@@ -2088,8 +2088,8 @@ Obj0BF_State4: @ 0x020e720c
 ov01_data_020e7210: @ 0x020e7210
 	.word Object_Destroy
 
-	thumb_func_start ov01_func_020e7214
-ov01_func_020e7214: @ 0x020e7214
+	thumb_func_start Obj109_Init
+Obj109_Init: @ 0x020e7214
 	push {r4, lr}
 	ldr r1, ov01_data_020e7284 @ =0x0000060b
 	adds r4, r0, #0
@@ -2147,8 +2147,8 @@ ov01_data_020e7284: @ 0x020e7284
 ov01_data_020e7288: @ 0x020e7288
 	.word 0x3df99785
 
-	thumb_func_start ov01_func_020e728c
-ov01_func_020e728c: @ 0x020e728c
+	thumb_func_start Obj109_Update
+Obj109_Update: @ 0x020e728c
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -2324,16 +2324,16 @@ ov01_func_020e73bc: @ 0x020e73bc
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov01_func_020e73ec
-ov01_func_020e73ec: @ 0x020e73ec
+	thumb_func_start Obj109_Dtor
+Obj109_Dtor: @ 0x020e73ec
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0200ec1c
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov01_func_020e73f8
-ov01_func_020e73f8: @ 0x020e73f8
+	thumb_func_start Obj109_DeletingDtor
+Obj109_DeletingDtor: @ 0x020e73f8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0200ec1c
@@ -2652,8 +2652,8 @@ ov01_data_020e7678: @ 0x020e7678
 ov01_data_020e767c: @ 0x020e767c
 	.word ov01_data_020f633c
 
-	thumb_func_start ov01_func_020e7680
-ov01_func_020e7680: @ 0x020e7680
+	thumb_func_start Obj05E_Vfunc14
+Obj05E_Vfunc14: @ 0x020e7680
 	bx lr
 	.byte 0x00, 0x00
 
@@ -4406,7 +4406,7 @@ Obj05F_Dtor: @ 0x020e83cc
 	adds r0, r4, r0
 	bl ObjectManager_Dtor
 	adds r0, r4, #0
-	bl func_0200f6e4
+	bl TriggerObject_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 ov01_data_020e8418: @ 0x020e8418
@@ -4447,7 +4447,7 @@ Obj05F_DeletingDtor: @ 0x020e8424
 	adds r0, r4, r0
 	bl ObjectManager_Dtor
 	adds r0, r4, #0
-	bl func_0200f6e4
+	bl TriggerObject_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -4464,7 +4464,7 @@ ov01_data_020e8480: @ 0x020e8480
 Obj05F_Init: @ 0x020e8484
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
-	bl func_0200f738
+	bl TriggerObject_Init
 	ldr r0, [r5, #0x14]
 	movs r1, #0x21
 	ldr r4, [r0, #0x14]
@@ -4548,8 +4548,8 @@ Obj05F_Draw: @ 0x020e8534
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov01_func_020e8538
-ov01_func_020e8538: @ 0x020e8538
+	thumb_func_start Obj05F_Vfunc3C
+Obj05F_Vfunc3C: @ 0x020e8538
 	movs r2, #2
 	movs r1, #0x21
 	lsls r2, r2, #0xa
@@ -4561,8 +4561,8 @@ ov01_func_020e8538: @ 0x020e8538
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov01_func_020e854c
-ov01_func_020e854c: @ 0x020e854c
+	thumb_func_start Obj05F_Vfunc44
+Obj05F_Vfunc44: @ 0x020e854c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0203f8a8
@@ -4632,7 +4632,7 @@ Obj05F_Update: @ 0x020e85c8
 	adds r1, r4, r1
 	bl Input_Read
 	adds r0, r4, #0
-	bl func_0200f7ac
+	bl TriggerObject_Update
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -5191,8 +5191,8 @@ ov01_data_020e89e0: @ 0x020e89e0
 ov01_data_020e89e4: @ 0x020e89e4
 	.word 0x027e0ba8
 
-	thumb_func_start ov01_func_020e89e8
-ov01_func_020e89e8: @ 0x020e89e8
+	thumb_func_start Obj05F_State2
+Obj05F_State2: @ 0x020e89e8
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5253,8 +5253,8 @@ ov01_data_020e8a58: @ 0x020e8a58
 ov01_data_020e8a5c: @ 0x020e8a5c
 	.word ov01_data_020f63e4
 
-	thumb_func_start ov01_func_020e8a60
-ov01_func_020e8a60: @ 0x020e8a60
+	thumb_func_start Obj05F_State3
+Obj05F_State3: @ 0x020e8a60
 	push {r3, r4, r5, lr}
 	sub sp, #0x18
 	adds r5, r0, #0
@@ -5466,8 +5466,8 @@ ov01_data_020e8c14: @ 0x020e8c14
 ov01_data_020e8c18: @ 0x020e8c18
 	.word ov01_data_020f63ec
 
-	thumb_func_start ov01_func_020e8c1c
-ov01_func_020e8c1c: @ 0x020e8c1c
+	thumb_func_start Obj05F_State4
+Obj05F_State4: @ 0x020e8c1c
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5555,8 +5555,8 @@ ov01_data_020e8cc4: @ 0x020e8cc4
 ov01_data_020e8cc8: @ 0x020e8cc8
 	.word ov01_data_020f63dc
 
-	thumb_func_start ov01_func_020e8ccc
-ov01_func_020e8ccc: @ 0x020e8ccc
+	thumb_func_start Obj05F_State5
+Obj05F_State5: @ 0x020e8ccc
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	movs r1, #0x2d
@@ -5891,8 +5891,8 @@ ov01_data_020e8f3c: @ 0x020e8f3c
 ov01_data_020e8f40: @ 0x020e8f40
 	.word Obj05F_Draw
 
-	thumb_func_start ov01_func_020e8f44
-ov01_func_020e8f44: @ 0x020e8f44
+	thumb_func_start Obj05B_Init
+Obj05B_Init: @ 0x020e8f44
 	push {r4, lr}
 	ldr r1, ov01_data_020e8ffc @ =0x00000475
 	adds r4, r0, #0
@@ -5986,8 +5986,8 @@ ov01_data_020e9008: @ 0x020e9008
 ov01_data_020e900c: @ 0x020e900c
 	.word ov01_data_020f64b8
 
-	thumb_func_start ov01_func_020e9010
-ov01_func_020e9010: @ 0x020e9010
+	thumb_func_start Obj05B_Update
+Obj05B_Update: @ 0x020e9010
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r3, r4, #0
@@ -6053,8 +6053,8 @@ ov01_func_020e9010: @ 0x020e9010
 ov01_data_020e9084: @ 0x020e9084
 	.word 0x027e0c28
 
-	thumb_func_start ov01_func_020e9088
-ov01_func_020e9088: @ 0x020e9088
+	thumb_func_start Obj05B_Dtor
+Obj05B_Dtor: @ 0x020e9088
 	push {r4, lr}
 	ldr r1, ov01_data_020e90b4 @ =0x020f64d0
 	adds r4, r0, #0
@@ -6078,8 +6078,8 @@ ov01_data_020e90b4: @ 0x020e90b4
 ov01_data_020e90b8: @ 0x020e90b8
 	.word ov01_data_020f64fc
 
-	thumb_func_start ov01_func_020e90bc
-ov01_func_020e90bc: @ 0x020e90bc
+	thumb_func_start Obj05B_DeletingDtor
+Obj05B_DeletingDtor: @ 0x020e90bc
 	push {r4, lr}
 	ldr r1, ov01_data_020e90f0 @ =0x020f64d0
 	adds r4, r0, #0
@@ -6106,8 +6106,8 @@ ov01_data_020e90f0: @ 0x020e90f0
 ov01_data_020e90f4: @ 0x020e90f4
 	.word ov01_data_020f64fc
 
-	thumb_func_start ov01_func_020e90f8
-ov01_func_020e90f8: @ 0x020e90f8
+	thumb_func_start Obj05B_Callback1
+Obj05B_Callback1: @ 0x020e90f8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x4c
 	adds r5, r0, #0
@@ -6231,13 +6231,13 @@ ov01_func_020e90f8: @ 0x020e90f8
 	add sp, #0x4c
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start ov01_func_020e91f8
-ov01_func_020e91f8: @ 0x020e91f8
+	thumb_func_start Obj05B_Vfunc14
+Obj05B_Vfunc14: @ 0x020e91f8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov01_func_020e91fc
-ov01_func_020e91fc: @ 0x020e91fc
+	thumb_func_start Obj05B_State1
+Obj05B_State1: @ 0x020e91fc
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0xec
@@ -6257,8 +6257,8 @@ ov01_func_020e91fc: @ 0x020e91fc
 ov01_data_020e9220: @ 0x020e9220
 	.word ov01_data_020f64b0
 
-	thumb_func_start ov01_func_020e9224
-ov01_func_020e9224: @ 0x020e9224
+	thumb_func_start Obj05B_State2
+Obj05B_State2: @ 0x020e9224
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -6825,27 +6825,27 @@ ov01_func_020e9630: @ 0x020e9630
 ov01_data_020e9674: @ 0x020e9674
 	.word 0x00000fd7
 
-	thumb_func_start ov01_func_020e9678
-ov01_func_020e9678: @ 0x020e9678
+	thumb_func_start Obj115_Dtor
+Obj115_Dtor: @ 0x020e9678
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202039c
+	bl MeshObject_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov01_func_020e9684
-ov01_func_020e9684: @ 0x020e9684
+	thumb_func_start Obj115_DeletingDtor
+Obj115_DeletingDtor: @ 0x020e9684
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202039c
+	bl MeshObject_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start thunk_Obj115_Draw_2
-thunk_Obj115_Draw_2: @ 0x020e9698
+	thumb_func_start thunk_Obj116_Draw_2
+thunk_Obj116_Draw_2: @ 0x020e9698
 	push {r2}
 	ldr r2, ov01_data_020e96ac @ =0xffffffb8
 	adds r0, r2, r0
@@ -6859,10 +6859,10 @@ thunk_Obj115_Draw_2: @ 0x020e9698
 ov01_data_020e96ac: @ 0x020e96ac
 	.word 0xffffffb8
 ov01_data_020e96b0: @ 0x020e96b0
-	.word Obj115_Draw
+	.word Obj116_Draw
 
-	thumb_func_start ov01_func_020e96b4
-ov01_func_020e96b4: @ 0x020e96b4
+	thumb_func_start thunk_Obj05B_Callback1
+thunk_Obj05B_Callback1: @ 0x020e96b4
 	push {r2}
 	ldr r2, ov01_data_020e96c8 @ =0xffffffb8
 	adds r0, r2, r0
@@ -6876,7 +6876,7 @@ ov01_func_020e96b4: @ 0x020e96b4
 ov01_data_020e96c8: @ 0x020e96c8
 	.word 0xffffffb8
 ov01_data_020e96cc: @ 0x020e96cc
-	.word ov01_func_020e90f8
+	.word Obj05B_Callback1
 
 	thumb_func_start ov01_func_020e96d0
 ov01_func_020e96d0: @ 0x020e96d0
@@ -6936,7 +6936,7 @@ Obj0AF_Dtor: @ 0x020e96e8
 	adds r0, r4, r0
 	bl ObjectManager_Dtor
 	adds r0, r4, #0
-	bl func_0200fa88
+	bl SimpleTrigger_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 ov01_data_020e9748: @ 0x020e9748
@@ -6990,7 +6990,7 @@ Obj0AF_DeletingDtor: @ 0x020e9758
 	adds r0, r4, r0
 	bl ObjectManager_Dtor
 	adds r0, r4, #0
-	bl func_0200fa88
+	bl SimpleTrigger_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -7030,7 +7030,7 @@ Obj0AF_Init: @ 0x020e97d0
 	adds r1, #8
 	adds r0, r4, #0
 	str r3, [r4, r1]
-	bl func_0200fa94
+	bl SimpleTrigger_Init
 	movs r1, #2
 	movs r0, #0x21
 	lsls r1, r1, #0xc
@@ -7128,8 +7128,8 @@ ov01_data_020e98d4: @ 0x020e98d4
 ov01_data_020e98d8: @ 0x020e98d8
 	.word ov01_data_020f65a8
 
-	thumb_func_start ov01_func_020e98dc
-ov01_func_020e98dc: @ 0x020e98dc
+	thumb_func_start Obj0AF_Vfunc44
+Obj0AF_Vfunc44: @ 0x020e98dc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0203f8a8
@@ -7186,7 +7186,7 @@ ov01_data_020e9940: @ 0x020e9940
 Obj0AF_Update: @ 0x020e9944
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200fa9c
+	bl SimpleTrigger_Update
 	movs r0, #0xe9
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -8307,8 +8307,8 @@ ov01_data_020ea1fc: @ 0x020ea1fc
 ov01_data_020ea200: @ 0x020ea200
 	.word 0x027e0c28
 
-	thumb_func_start ov01_func_020ea204
-ov01_func_020ea204: @ 0x020ea204
+	thumb_func_start Obj061_Vfunc14
+Obj061_Vfunc14: @ 0x020ea204
 	push {r3, lr}
 	ldr r1, ov01_data_020ea230 @ =0x027e0bc8
 	ldr r3, [r1]

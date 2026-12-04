@@ -1022,7 +1022,7 @@
 0x02042c34 KeyPickup_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x0205e28c Obj159_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x0205e068 Obj0E6_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x02026a78 Obj11C_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x02026a78 Obj038_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x0205099c Obj0F3_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x0204ab60 Obj0EF_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x0204d180 Obj0F2_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
@@ -1031,11 +1031,11 @@
 0x0204f200 Obj0EC_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020506a4 Obj0F5_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x0202f0d4 Obj11B_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x0202e7fc Mine_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x0202f7d4 OilSlick_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x0202f828 OilSlickB_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x02028e30 BubbleTrap_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x02034000 MineB_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x0202e7fc thunk_Mine_OnRacerHit  # this-adjusting thunk (interface at +0xA4)
+0x0202f7d4 thunk_OilSlick_OnRacerHit  # this-adjusting thunk (interface at +0xA4)
+0x0202f828 thunk_OilSlickB_OnRacerHit  # this-adjusting thunk (interface at +0xA4)
+0x02028e30 thunk_BubbleTrap_OnRacerHit  # this-adjusting thunk (interface at +0xA4)
+0x02034000 thunk_MineB_OnRacerHit  # this-adjusting thunk (interface at +0xA4)
 0x0202573c HomingMissile_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x02025534 Obj14B_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x02024808 Obj14F_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
@@ -1051,9 +1051,9 @@
 0x0204670c Obj12D_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020526cc Obj0F4_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x0205232c Obj047_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x02021c74 Obj093_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x0202e274 Obj08B_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x0202b8bc Obj068_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x02021c74 thunk_Obj093_OnRacerHit  # this-adjusting thunk (interface at +0xA4)
+0x0202e274 Obj02F_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x0202b8bc thunk_Obj068_OnRacerHit  # this-adjusting thunk (interface at +0xA4)
 0x02023c38 Obj002_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x0202863c Obj02B_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x02028074 Obj03E_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
@@ -1062,7 +1062,7 @@
 0x020284b8 Obj03D_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x02025cc8 Obj0A7_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x0202c354 Obj143_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x02033104 Obj14A_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x02033104 thunk_Obj14A_Draw  # this-adjusting thunk (interface at +0xA4)
 # background screens (a BgScreen holds up to 4 BgLayer objects at +4)
 0x02004e9c BgScreen_Init          # (screen, BG table id, engine): BgScreen_Load + BgScreen_CreateLayers
 0x02004d9c BgScreen_Dtor
@@ -1268,8 +1268,8 @@
 0x02033f90 thunk_MineB_Draw  # this -= 0x48, then the draw method
 0x0202218c Obj117_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x02022250 thunk_Obj117_Draw  # this -= 0x48, then the draw method
-0x02026ee8 Obj115_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x02027094 thunk_Obj115_Draw  # this -= 0x48, then the draw method
+0x02026ee8 Obj116_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x02027094 thunk_Obj116_Draw  # this -= 0x48, then the draw method
 0x02046a38 Obj13F_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x02046abc thunk_Obj13F_Draw  # this -= 0x48, then the draw method
 0x02046a44 Obj140_Draw  # secondary (+0x48) vtable slot 0 via thunk
@@ -1278,8 +1278,8 @@
 0x02046af4 thunk_Obj141_Draw  # this -= 0x48, then the draw method
 0x0202fbb4 Obj0A1_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x020304b8 thunk_Obj0A1_Draw  # this -= 0x48, then the draw method
-0x0202e574 Obj08B_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x0202e600 thunk_Obj08B_Draw  # this -= 0x48, then the draw method
+0x0202e574 Obj02F_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x0202e600 thunk_Obj02F_Draw  # this -= 0x48, then the draw method
 0x0203e030 Obj088_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x0203e148 thunk_Obj088_Draw  # this -= 0x48, then the draw method
 0x02023d94 Obj002_Draw  # secondary (+0x48) vtable slot 0 via thunk
@@ -1604,11 +1604,11 @@
 0x020256e8 HomingMissile_Dtor
 0x02025710 HomingMissile_DeletingDtor
 0x02025788 HomingMissile_Update
-0x0202e418 Obj08B_Update
-0x0202e4dc Obj08B_Dtor
-0x0202e50c Obj08B_DeletingDtor
+0x0202e418 Obj02F_Update
+0x0202e4dc Obj02F_Dtor
+0x0202e50c Obj02F_DeletingDtor
 0x0202f8b0 Obj0A1_Init
-0x020332d8 Obj0F9_Init
+0x020332d8 Collectible_Init
 0x02042cb8 KeyPickup_Update
 0x02042d74 KeyPickup_Dtor
 0x02042d80 KeyPickup_DeletingDtor
@@ -2884,7 +2884,7 @@
 0x02033f60 MineB_Dtor
 0x02033f74 MineB_DeletingDtor
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020203c0 Obj042_Update
+0x020203c0 MeshObject_Update
 0x0202e65c Mine_Update
 0x0202e794 Mine_Dtor
 0x0202e7a8 Mine_DeletingDtor
@@ -2912,10 +2912,10 @@
 0x02023ec4 Obj044_Init
 0x02023f10 Obj044_Update
 0x02025308 Obj11E_Init
-0x02026bc8 Obj115_Init
-0x02026c70 Obj115_Update
-0x02027074 Obj115_Dtor
-0x02027080 Obj115_DeletingDtor
+0x02026bc8 Obj116_Init
+0x02026c70 Obj116_Update
+0x02027074 Obj116_Dtor
+0x02027080 Obj116_DeletingDtor
 0x02028818 BubbleTrap_Update
 0x02028da8 BubbleTrap_Dtor
 0x02028dbc BubbleTrap_DeletingDtor
@@ -3082,3 +3082,398 @@
 0x0204cbd0 DataBrowser_Callback2
 0x0204cc24 DataBrowser_Callback3
 #
+0x0202c608 Obj144_Ctor  # factory type 0x144
+0x0205b914 Obj116_Ctor  # factory type 0x116
+0x0205baac Obj085_Ctor  # factory type 0x085
+0x0205bc38 Obj13B_Ctor  # factory type 0x13B
+0x0205bec4 Obj10A_Ctor  # factory type 0x10A
+0x0205c138 Obj03F_Ctor  # factory types 0x03F, 0x086, 0x087, 0x08C, 0x08D, 0x08F, 0x090, 0x091, 0x0A8, 0x0A9, 0x0AA, 0x0AB, 0x0AC, 0x0B0, 0x0B1, 0x0B5
+0x0205c2e0 Obj02F_Ctor  # factory types 0x02F, 0x030, 0x031, 0x032, 0x053, 0x08E
+0x0205c2fc Obj05B_Ctor  # factory type 0x05B
+0x0205c6d4 Obj03A_Ctor  # factory type 0x03A
+0x0205c810 Obj09D_Ctor  # factory type 0x09D
+0x0205c9e8 Obj0BA_Ctor  # factory type 0x0BA
+0x0205cd04 Obj109_Ctor  # factory type 0x109
+0x0205b730 Obj0FC_Ctor  # factory type 0x0FC (behind a condition)
+0x0205c1b0 Obj03F_Ctor2  # second constructor of the same class (the factory picks one of two)
+0x0205d4b0 Obj0B2_Ctor  # factory type 0x0B2
+# vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
+0x02022f38 Obj0BA_Init
+0x02023428 Obj0BA_Update
+0x02023724 Obj0BA_Dtor
+0x02023730 Obj0BA_DeletingDtor
+0x0202c638 Obj144_Init
+0x0202c658 Obj144_Update
+0x0202c8e0 Obj144_Dtor
+0x0202c8ec Obj144_DeletingDtor
+# thunks and address-taken handlers (tools/classnames.py)
+0x02023100 Obj0BA_State1
+0x0202329c Obj0BA_State2
+0x02023368 Obj0BA_State3
+#
+0x0200f2c4 AnimObject_Ctor  # Object with an animated ModelInstance (vtable 0x02093904, abstract)
+0x0200f2f8 AnimObject_DrawTransformed
+0x0200f468 AnimObject_Dtor
+0x0200f474 AnimObject_DeletingDtor
+0x0200f4c8 AnimObject_Draw
+0x0200f544 DrawObject_Dtor  # Object with the secondary draw vtable at +0x48 (vtable 0x0209394C, constructor inlined in the subclasses)
+0x0200f550 DrawObject_DeletingDtor
+0x0200f5a4 TriggerObject_Ctor  # Object with two trigger volumes registered with the manager at 0x027E0BE8 (vtable 0x020939A0)
+0x0200f638 TriggerObject_Dtor
+0x0200f68c TriggerObject_DeletingDtor
+0x0200f6e4 TriggerObject_DtorBase  # non-virtual copy for the subclasses
+0x0200f738 TriggerObject_Init
+0x0200f7ac TriggerObject_Update
+0x0200fa4c SimpleTrigger_Ctor  # TriggerObject subclass (vtable 0x020939F4)
+0x0200fa68 SimpleTrigger_Dtor
+0x0200fa74 SimpleTrigger_DeletingDtor
+0x0200fa88 SimpleTrigger_DtorBase
+0x0200fa94 SimpleTrigger_Init
+0x0200fa9c SimpleTrigger_Update
+0x0200fadc ModelTrigger_Ctor  # TriggerObject subclass drawn with a model (vtable 0x02093A48)
+0x0200fb24 ModelTrigger_Dtor
+0x0200fb30 ModelTrigger_DeletingDtor
+0x0200fb44 ModelTrigger_DtorBase
+0x0200fb70 ModelTrigger_Init
+0x0200fbc8 ModelTrigger_Update
+0x0200fbd0 ModelTrigger_Draw
+0x0200fc10 ModelTrigger_LoadModel
+0x020202c0 MeshObject_Ctor  # Object that builds its geometry from a model's meshes (vtable 0x0209606C, abstract)
+0x02020350 MeshObject_Dtor
+0x02020374 MeshObject_DeletingDtor
+0x0202039c MeshObject_DtorBase
+0x020203f8 MeshObject_AllocBuffers
+0x02020638 MeshObject_FreeBuffers
+0x0202bbd4 Trap_Ctor  # base of the dropped hazards (Mine, OilSlick, BubbleTrap, ...): vtable 0x02096F88, derived from Obj094
+0x0202bf0c Trap_Dtor
+0x0202bf20 Trap_DeletingDtor
+# vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
+0x020272c4 Obj101Base_Ctor
+0x02027310 Obj101Base_Dtor
+0x02027358 Obj101Base_DeletingDtor
+0x020273a8 Obj101Base_DtorBase
+0x02027414 Obj101Base_Init
+0x0202b61c Obj10A_Init
+0x0202b850 Obj10A_Dtor
+0x0202b874 Obj10A_DeletingDtor
+0x0202c178 Obj144Base_Ctor
+0x0202c1a8 Obj144Base_Init
+0x0202c1b0 Obj144Base_Update
+0x0202c8c0 Obj144Base_Dtor
+0x0202c8cc Obj144Base_DeletingDtor
+0x0202fe58 Obj094_Init
+0x020519f0 Obj0EE_Init
+0x02021a44 Obj093_OnRacerHit  # (object, racer index): a racer touched the object
+0x020288d8 BubbleTrap_OnRacerHit  # (object, racer index): a racer touched the object
+0x0202b52c Obj068_OnRacerHit  # (object, racer index): a racer touched the object
+0x0202e6fc Mine_OnRacerHit  # (object, racer index): a racer touched the object
+0x0202f4c8 OilSlick_OnRacerHit  # (object, racer index): a racer touched the object
+0x0202f67c OilSlickB_OnRacerHit  # (object, racer index): a racer touched the object
+0x02033e58 MineB_OnRacerHit  # (object, racer index): a racer touched the object
+# vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
+0x020218a8 Obj093_Init
+0x02028744 BubbleTrap_Init
+0x0202b3fc Obj068_Init
+0x0202e61c Mine_Init
+0x0202f354 OilSlick_Init
+0x0202f58c OilSlickB_Init
+0x02032d70 Obj14A_Init
+0x02033c04 MineB_Init
+# thunks and address-taken handlers (tools/classnames.py)
+0x0200f488 thunk_AnimObject_DrawTransformed
+0x0200fc60 thunk_ModelTrigger_Draw
+0x02021c58 thunk_Obj093_Init
+0x02028aec BubbleTrap_State1
+0x02028ba0 BubbleTrap_State2
+0x02028e14 thunk_BubbleTrap_Init
+0x0202b8a0 thunk_Obj068_Init
+0x0202b948 thunk_Obj10A_Init
+0x0202bf58 thunk_Obj094_Init
+0x0202e7e0 thunk_Mine_Init
+0x0202f570 OilSlick_State1
+0x0202f574 OilSlick_State2
+0x0202f57c OilSlick_Callback1
+0x0202f6e8 OilSlickB_State1
+0x0202f6ec OilSlickB_State2
+0x0202f6f4 OilSlickB_Callback1
+0x0202f7b8 thunk_OilSlick_Init
+0x0202f80c thunk_OilSlickB_Init
+0x02033fe4 thunk_MineB_Init
+0x02051d00 Obj0EE_State1
+0x02052028 Obj0EE_State2
+#
+# vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
+0x020284c0 Obj03BBase_Dtor
+0x020284cc Obj03BBase_DeletingDtor
+0x0205d6c4 Obj152Base_DeletingDtor
+0x0205d6d8 Obj152Base_Dtor
+0x02033610 Collectible_Update  # ModelTrigger subclass (vtable 0x020977D0): pickups shown on the minimap, base of Obj03F
+0x020336ac Collectible_Dtor
+0x020336b8 Collectible_DeletingDtor
+0x020336cc Collectible_DtorBase
+0x020335b0 Collectible_CheckTouch
+# thunks and address-taken handlers (tools/classnames.py)
+0x020339e4 Collectible_State1
+#
+0x02028c80 Obj11C_Init  # plays SE_bubbles
+0x0202bc6c Trap_CheckGround  # probes the ground under the trap; +0x102 = on water
+0x0202bd1c Trap_IsBelowWorld
+0x0202bdd4 Trap_ProbeGround  # (position, out height): 0 none, 1 ground, 2 water
+0x0202be60 TrapList_Clear  # the 16 dropped traps at 0x020D0B4C {object, age}
+0x0202be74 TrapList_Age
+0x0202be94 TrapList_Add  # replaces the oldest trap when all 16 slots are used
+0x0202bee8 TrapList_Remove
+0x0202bf90 SeekerMissile_Ctor  # vtable 0x02097068: Missile with a target (+0x158 racer handle, +0x144 best distance)
+0x0202bfe0 SeekerMissile_Dtor
+0x0202c004 SeekerMissile_DeletingDtor
+0x0202c02c SeekerMissile_DtorBase
+0x0202c050 SeekerMissile_FindTarget  # the racer whose handle is +0x158, else by object type
+0x0202c098 SeekerMissile_GetTargetRacer
+0x0202c0d0 SeekerMissile_SetField14C  # clamped to 0..1.0
+0x0202c0e8 SeekerMissile_SetField148  # clamped to 0..1.0
+0x0202c100 SeekerMissile_StartLoopSound  # SE_homing_missile_02
+0x0202c130 SeekerMissile_StopLoopSound
+0x0202c148 SeekerMissile_UpdateLoopSound
+0x0202c160 SeekerMissile_Advance  # position += direction * speed
+0x0202c2fc Obj143_Ctor2  # the constructor Obj14B derives from
+0x0202e818 Missile_Ctor  # vtable 0x02097398: base class of the fired weapons (types 0x143, 0x144, 0x14B, 0x14D, 0x14F)
+0x0202e8ac Missile_Dtor
+0x0202e8d8 Missile_DeletingDtor
+0x0202e90c Missile_DtorBase
+0x0202e938 Missile_StartLoopSound
+0x0202e964 Missile_StopLoopSound
+0x0202e97c Missile_UpdateLoopSound
+0x0202e994 Missile_LoadModel
+0x0202e9b0 Missile_Launch
+0x0202ea68 Missile_SetDirection
+0x0202eacc Missile_HandlePacket  # link packet type 0x2D
+0x0202eb80 Missile_Init  # model 0x693, collider, SE_fire_missile
+0x0202ebcc Missile_Update  # runs the state, destroys the missile after its lifetime
+0x0202eca0 Missile_Advance  # position += direction * speed
+0x0202ed34 Missile_Explode  # spawns object 0x11A, explosion sound by distance to the camera
+0x0202ee2c Missile_UpdateBounds
+0x0202ee40 Missile_GetGroundHeight
+0x0202ee64 Missile_InitCollider
+0x0202ef74 Missile_RemoveCollider
+0x0202f060 Missile_SpawnTrail  # object 0x11B, kept at +0xC0
+0x0202f0a4 Missile_UpdateTrail
+0x0202f0bc Missile_ReleaseTrail
+0x0202f1fc Obj11B_Enable
+0x0202f20c Obj11B_Disable
+0x0202e544 Obj02F_DtorBase
+0x0202fb74 Obj0A1_DtorBase
+0x0202ca5c Obj0F8_DtorBase
+0x0202c900 Obj0F8_Ctor2  # the constructor Obj0FB and Obj0FE derive from
+# vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
+0x02026560 Obj057_Init
+# thunks and address-taken handlers (tools/classnames.py)
+0x02026650 Obj057_State1
+0x02026654 Obj057_State2
+0x020266d0 Obj057_State3
+#
+0x0200e6b8 Object_Init  # default: empty
+0x0200e534 ObjectBase_VDtor
+0x020347d4 Racer_Ctor  # vtable 0x02097D54: base class of the racers (types 0xF7-0xFF)
+0x02034b18 Racer_Init
+0x0203a2fc Racer_Update
+0x02034304 Racer_Dtor
+0x0203449c Racer_DeletingDtor
+# class-specific virtual methods (tools/vtslots.py): Vfunc<vtable offset>
+0x01ffe748 Obj0F8_VfuncE0
+0x0200f444 AnimObject_Vfunc3C
+0x0200f8a4 TriggerObject_Vfunc40
+0x0200f968 TriggerObject_Vfunc48
+0x0200faa4 SimpleTrigger_Vfunc3C
+0x0200fb50 ModelTrigger_Vfunc3C
+0x02019448 Obj10D_Vfunc3C
+0x02020768 MeshObject_Vfunc3C
+0x02020820 MeshObject_Vfunc40
+0x02021038 MeshObject_Vfunc44
+0x020216bc Obj0A6_Vfunc14
+0x02023d10 Obj002_Vfunc14
+0x0202422c Obj044_Vfunc14
+0x02024368 Obj045_Vfunc18
+0x02024754 Obj0D8_Vfunc1C
+0x02024890 Obj14F_Vfunc44
+0x02024ba0 Obj14F_Vfunc48
+0x02024c44 Obj14F_Vfunc4C
+0x020254a0 Obj14F_Vfunc1C
+0x020255ac Obj14B_Vfunc4C
+0x020256ac Obj14B_Vfunc48
+0x02025d84 Obj0A7_Vfunc14
+0x02025ff4 Obj0A7_Vfunc18
+0x0202689c Obj057_Vfunc18
+0x02028a10 BubbleTrap_Vfunc1C
+0x02028e4c Obj0F7_VfuncFC
+0x02028f28 Obj0F7_VfuncA4
+0x02028f40 Obj0F7_Vfunc88
+0x02028f70 Obj0F7_Vfunc84
+0x02028fbc Obj0F7_Vfunc80
+0x02029048 Obj0F7_Vfunc58
+0x020290a8 Obj0F7_Vfunc3C
+0x0202913c Obj0F7_Vfunc7C
+0x0202943c Obj0F7_VfuncCC
+0x02029444 Obj0F7_Vfunc68
+0x02029468 Obj0F7_VfuncF0
+0x020296d8 Obj0F7_Vfunc4C
+0x0202971c Obj0F7_Vfunc50
+0x020297c8 Obj0F7_VfuncD4
+0x02029c50 Obj0F7_Vfunc14
+0x0202a1bc Obj0F7_VfuncA0
+0x0202a1c4 Obj0F7_VfuncE0
+0x0202a33c Obj0F7_VfuncB8
+0x0202a344 Obj0F7_VfuncEC
+0x0202a390 Obj0F7_Vfunc54
+0x0202a3bc Racer_Vfunc78
+0x0202a3c0 Racer_Vfunc74
+0x0202a3c4 Racer_Vfunc48
+0x0202a3c8 Racer_Vfunc44
+0x0202a3dc Obj0F7_Vfunc40
+0x0202a3e8 Obj0F7_Vfunc9C
+0x0202a3f0 Obj0F7_Vfunc98
+0x0202a3f8 Obj0F7_Vfunc94
+0x0202a400 Obj0F7_Vfunc90
+0x0202a424 Obj0F7_VfuncD0
+0x0202b524 Obj068_Vfunc14
+0x0202b680 Obj10A_Vfunc3C
+0x0202c494 Obj143_Vfunc48
+0x0202c5e0 Obj143_Vfunc1C
+0x0202c680 Obj144_Vfunc48
+0x0202c784 Obj144_Vfunc4C
+0x0202c868 Obj144_Vfunc1C
+0x0202ca9c Obj0F8_VfuncA4
+0x0202cab4 Obj0F8_Vfunc80
+0x0202cb34 Obj0F8_Vfunc84
+0x0202cb84 Obj0F8_Vfunc88
+0x0202cce0 Obj0F8_VfuncFC
+0x0202ccec Obj0F8_Vfunc58
+0x0202cd4c Obj0F8_Vfunc7C
+0x0202ce20 Obj0F8_VfuncCC
+0x0202ce28 Obj0F8_VfuncF0
+0x0202ce30 Obj0F8_VfuncD0
+0x0202d0c4 Obj0F8_VfuncD4
+0x0202d388 Obj0F8_VfuncDC
+0x0202d414 Obj0F8_VfuncD8
+0x0202d7dc Obj0F8_Vfunc14
+0x0202d990 Obj0F8_Vfunc68
+0x0202d9c0 Obj0F8_VfuncC0
+0x0202d9e8 Obj0F8_VfuncA0
+0x0202dbb0 Obj0F8_VfuncB8
+0x0202dbb8 Obj0F8_VfuncBC
+0x0202e0ac Obj0F8_VfuncEC
+0x0202e0d8 Obj0F8_VfuncE8
+0x0202e11c Obj0F8_Vfunc4C
+0x0202e120 Obj0F8_Vfunc50
+0x0202e124 Obj0F8_Vfunc100
+0x0202e230 Obj0F8_Vfunc40
+0x0202e238 Obj0F8_Vfunc9C
+0x0202e240 Obj0F8_Vfunc98
+0x0202e248 Obj0F8_Vfunc94
+0x0202e250 Obj0F8_Vfunc90
+0x0202edcc Missile_Vfunc40
+0x0202ef88 Missile_Vfunc14
+0x0202fc7c Obj0A1_Vfunc14
+0x0202fe08 Obj0A1_Vfunc1C
+0x020302a4 Obj094_Vfunc14
+0x02030354 Obj094_Vfunc3C
+0x02030400 Obj094_Vfunc1C
+0x0203095c Obj0F9_VfuncA4
+0x02030974 Obj0F9_Vfunc80
+0x02030a8c Obj0F9_Vfunc84
+0x02030ab0 Obj0F9_Vfunc88
+0x02030c44 Obj0F9_VfuncA0
+0x02030c4c Obj0F9_VfuncFC
+0x02030c78 Obj0F9_Vfunc58
+0x02030cc8 Obj0F9_Vfunc7C
+0x02030d84 Obj0F9_VfuncCC
+0x02030da8 Obj0F9_VfuncF0
+0x02030db0 Obj0F9_VfuncD0
+0x02031c48 Obj0F9_VfuncD4
+0x02031e2c Obj0F9_Vfunc14
+0x02031e50 Obj0F9_VfuncE4
+0x02031eb0 Obj0F9_Vfunc44
+0x020320b0 Obj0F9_Vfunc68
+0x02032160 Obj0F9_VfuncAC
+0x02032180 Obj0F9_VfuncA8
+0x020321a0 Obj0F9_VfuncB0
+0x020323b8 Obj0F9_VfuncB8
+0x020323c0 Obj0F9_VfuncBC
+0x02032624 Obj0F9_Vfunc60
+0x02032648 Obj0F9_Vfunc64
+0x020328d0 Obj0F9_VfuncC8
+0x020328e0 Obj0F9_VfuncDC
+0x020328e4 Obj0F9_VfuncE8
+0x02032928 Obj0F9_VfuncEC
+0x02032960 Obj0F9_Vfunc4C
+0x02032964 Obj0F9_Vfunc50
+0x02032c10 Obj0F9_Vfunc40
+0x02032c54 Obj0F9_Vfunc9C
+0x02032c5c Obj0F9_Vfunc98
+0x02032c64 Obj0F9_Vfunc94
+0x02032c6c Obj0F9_Vfunc90
+0x02032c74 Obj0F9_Vfunc78
+0x02032c78 Obj0F9_Vfunc74
+0x02032c7c Obj0F9_Vfunc104
+0x02032c88 Obj0F9_Vfunc100
+0x02033760 Collectible_Vfunc14
+0x02033914 Collectible_Vfunc4C
+0x02034fc0 Racer_Vfunc80
+0x02034fc4 Racer_Vfunc7C
+0x02034fec Racer_Vfunc8C
+0x020350b4 Racer_Vfunc84
+0x02035194 Racer_Vfunc88
+0x02035354 Racer_Vfunc94
+0x0203535c Racer_Vfunc98
+0x02035364 Racer_Vfunc90
+0x02035f10 Racer_VfuncF8
+0x020364e4 Racer_Vfunc1C
+0x02036bf4 Racer_Vfunc60
+0x02036d1c Racer_Vfunc64
+0x02036d84 Racer_Vfunc68
+0x0203874c Racer_VfuncF4
+0x02038750 Racer_VfuncCC
+0x020393bc Racer_VfuncD0
+0x020395f4 Racer_Vfunc3C
+0x02039684 Racer_Vfunc10
+0x02039908 Racer_Vfunc14
+0x0203a13c Racer_VfuncDC
+0x0203a4d4 Racer_VfuncD4
+0x0203a5e0 Racer_VfuncE8
+0x0203a618 Racer_VfuncC0
+0x0203a6b8 Racer_VfuncD8
+0x0203a914 Racer_VfuncA4
+0x0203a9ac Racer_VfuncE4
+0x0203a9f8 Racer_VfuncA0
+0x0203ab18 Racer_VfuncC4
+0x0203b6d0 Racer_VfuncAC
+0x0203b724 Racer_VfuncA8
+0x0203b778 Racer_VfuncB4
+0x0203b81c Racer_VfuncB0
+0x0203ba8c Racer_Vfunc6C
+0x0203bddc Racer_Vfunc70
+0x0203bf30 Racer_VfuncBC
+0x0203c058 Racer_VfuncC8
+0x0203c110 Racer_VfuncF0
+0x0203c2a8 Racer_Vfunc5C
+0x0203cc04 Racer_Vfunc54
+0x02052514 Obj047_Vfunc14
+0x0205251c Obj047_Vfunc1C
+0x0205d6e4 Obj152Base_Vfunc50
+0x0205d6e8 Obj152Base_Vfunc3C
+#
+# thunks and address-taken handlers (tools/classnames.py)
+0x01fff800 Obj0F8_Callback1
+0x02021188 thunk_MeshObject_Vfunc44
+0x02021c04 thunk_Obj094_Vfunc14
+0x020252bc Obj14F_Callback1
+0x020252c4 Obj14F_Callback2
+0x02025518 thunk_Missile_Vfunc40
+0x0202b8f4 thunk_Obj068_Vfunc14
+0x0202b964 thunk_Obj10A_Vfunc3C
+0x0202bf74 thunk_Obj094_Vfunc3C
+0x020304d4 thunk_Obj0A1_Vfunc14
+0x02038e54 Racer_Callback1
+0x0203cf38 thunk_Racer_VfuncC4
+#
+0x0205229c Obj0EEB_Dtor  # vtable 0x0209A18C: a subclass of Obj0EE that no constructor stores (unused)
+0x020522b8 Obj0EEB_DeletingDtor

@@ -2084,8 +2084,8 @@ func_02051ab4: @ 0x02051ab4
 	bl func_02043a7c
 	pop {r4, pc}
 
-	thumb_func_start func_02051ae4
-func_02051ae4: @ 0x02051ae4
+	thumb_func_start Obj0F3_State1
+Obj0F3_State1: @ 0x02051ae4
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	ldr r1, data_02051bec @ =0x027e0be0
@@ -2369,8 +2369,8 @@ data_02051d28: @ 0x02051d28
 data_02051d2c: @ 0x02051d2c
 	.word 0x00001523
 
-	thumb_func_start func_02051d30
-func_02051d30: @ 0x02051d30
+	thumb_func_start Obj0F3_State2
+Obj0F3_State2: @ 0x02051d30
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -2590,8 +2590,8 @@ data_02051ee8: @ 0x02051ee8
 data_02051eec: @ 0x02051eec
 	.word data_0209be3c
 
-	thumb_func_start func_02051ef0
-func_02051ef0: @ 0x02051ef0
+	thumb_func_start Obj0F3_State3
+Obj0F3_State3: @ 0x02051ef0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -2803,8 +2803,8 @@ data_020520a8: @ 0x020520a8
 data_020520ac: @ 0x020520ac
 	.word data_0209bddc
 
-	thumb_func_start func_020520b0
-func_020520b0: @ 0x020520b0
+	thumb_func_start Obj0F3_State4
+Obj0F3_State4: @ 0x020520b0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -3129,8 +3129,8 @@ data_02052320: @ 0x02052320
 data_02052324: @ 0x02052324
 	.word data_0209be64
 
-	thumb_func_start func_02052328
-func_02052328: @ 0x02052328
+	thumb_func_start Obj0F3_State5
+Obj0F3_State5: @ 0x02052328
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, data_020523cc @ =0x027e0be0
 	adds r6, r0, #0
@@ -3212,8 +3212,8 @@ data_020523cc: @ 0x020523cc
 data_020523d0: @ 0x020523d0
 	.word 0x027e0bcc
 
-	thumb_func_start func_020523d4
-func_020523d4: @ 0x020523d4
+	thumb_func_start Obj0F3_State6
+Obj0F3_State6: @ 0x020523d4
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, data_0205247c @ =0x027e0be0
 	adds r6, r0, #0
@@ -3825,8 +3825,8 @@ data_020528b4: @ 0x020528b4
 data_020528b8: @ 0x020528b8
 	.word 0x027e0c28
 
-	thumb_func_start func_020528bc
-func_020528bc: @ 0x020528bc
+	thumb_func_start Obj0EE_Init
+Obj0EE_Init: @ 0x020528bc
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -4264,8 +4264,8 @@ func_02052bc0: @ 0x02052bc0
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_02052bd0
-func_02052bd0: @ 0x02052bd0
+	thumb_func_start Obj0EE_State1
+Obj0EE_State1: @ 0x02052bd0
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -4661,8 +4661,8 @@ func_02052d78: @ 0x02052d78
 data_02052ef4: @ 0x02052ef4
 	.word 0x00000a02
 
-	thumb_func_start func_02052ef8
-func_02052ef8: @ 0x02052ef8
+	thumb_func_start Obj0EE_State2
+Obj0EE_State2: @ 0x02052ef8
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r1, r5, #0
@@ -5025,8 +5025,8 @@ func_02053190: @ 0x02053190
 .L020531a2:
 	pop {r4, pc}
 
-	thumb_func_start func_020531a4
-func_020531a4: @ 0x020531a4
+	thumb_func_start Obj0EEB_Dtor
+Obj0EEB_Dtor: @ 0x020531a4
 	push {r4, lr}
 	ldr r1, data_020531bc @ =0x0209bf68
 	adds r4, r0, #0
@@ -5040,8 +5040,8 @@ func_020531a4: @ 0x020531a4
 data_020531bc: @ 0x020531bc
 	.word data_0209bf68
 
-	thumb_func_start func_020531c0
-func_020531c0: @ 0x020531c0
+	thumb_func_start Obj0EEB_DeletingDtor
+Obj0EEB_DeletingDtor: @ 0x020531c0
 	push {r4, lr}
 	ldr r1, data_020531dc @ =0x0209bf68
 	adds r4, r0, #0
@@ -5351,15 +5351,15 @@ data_02053414: @ 0x02053414
 data_02053418: @ 0x02053418
 	.word 0x0000ffff
 
-	thumb_func_start func_0205341c
-func_0205341c: @ 0x0205341c
+	thumb_func_start Obj047_Vfunc14
+Obj047_Vfunc14: @ 0x0205341c
 	movs r1, #1
 	adds r0, #0x55
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start func_02053424
-func_02053424: @ 0x02053424
+	thumb_func_start Obj047_Vfunc1C
+Obj047_Vfunc1C: @ 0x02053424
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	ldrb r3, [r4]

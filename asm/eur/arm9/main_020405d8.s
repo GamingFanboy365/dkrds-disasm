@@ -5608,7 +5608,7 @@ data_02043258: @ 0x02043258
 Obj11D_Dtor: @ 0x0204325c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020206c8
+	bl MeshObject_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -5616,7 +5616,7 @@ Obj11D_Dtor: @ 0x0204325c
 Obj11D_DeletingDtor: @ 0x02043268
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020206c8
+	bl MeshObject_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0

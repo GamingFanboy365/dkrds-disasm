@@ -259,8 +259,8 @@ EsrbScene_DeletingDtor: @ 0x020e4d14
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov02_func_020e4d3c
-ov02_func_020e4d3c: @ 0x020e4d3c
+	thumb_func_start FrontEndScene_OptionsEnter
+FrontEndScene_OptionsEnter: @ 0x020e4d3c
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r1, ov02_data_020e4dac @ =0x02102744
@@ -1142,7 +1142,7 @@ FrontEndScene_OptionsHandleInput: @ 0x020e5360
 	ldr r1, ov02_data_020e56cc @ =0x000005e8
 	adds r0, r4, #0
 	ldr r1, [r4, r1]
-	bl ov02_func_020e56e8
+	bl FrontEndScene_OptionsRefreshValue
 	bl Sound_PlayPress
 .Lov02_020e5450:
 	ldr r0, ov02_data_020e56d8 @ =0x0000058c
@@ -1174,7 +1174,7 @@ FrontEndScene_OptionsHandleInput: @ 0x020e5360
 	ldr r1, ov02_data_020e56cc @ =0x000005e8
 	adds r0, r4, #0
 	ldr r1, [r4, r1]
-	bl ov02_func_020e56e8
+	bl FrontEndScene_OptionsRefreshValue
 	bl Sound_PlayPress
 .Lov02_020e5494:
 	movs r0, #0
@@ -1225,7 +1225,7 @@ FrontEndScene_OptionsHandleInput: @ 0x020e5360
 	ldr r1, ov02_data_020e56cc @ =0x000005e8
 	adds r0, r4, #0
 	ldr r1, [r4, r1]
-	bl ov02_func_020e56e8
+	bl FrontEndScene_OptionsRefreshValue
 	b .Lov02_020e5506
 .Lov02_020e54fc:
 	ldr r0, ov02_data_020e56cc @ =0x000005e8
@@ -1270,7 +1270,7 @@ FrontEndScene_OptionsHandleInput: @ 0x020e5360
 	ldr r1, ov02_data_020e56cc @ =0x000005e8
 	adds r0, r4, #0
 	ldr r1, [r4, r1]
-	bl ov02_func_020e56e8
+	bl FrontEndScene_OptionsRefreshValue
 	b .Lov02_020e5564
 .Lov02_020e555a:
 	ldr r0, ov02_data_020e56cc @ =0x000005e8
@@ -1314,7 +1314,7 @@ FrontEndScene_OptionsHandleInput: @ 0x020e5360
 	ldr r1, ov02_data_020e56cc @ =0x000005e8
 	adds r0, r4, #0
 	ldr r1, [r4, r1]
-	bl ov02_func_020e56e8
+	bl FrontEndScene_OptionsRefreshValue
 	b .Lov02_020e55bc
 .Lov02_020e55b2:
 	ldr r0, ov02_data_020e56cc @ =0x000005e8
@@ -1370,7 +1370,7 @@ FrontEndScene_OptionsHandleInput: @ 0x020e5360
 	ldr r1, ov02_data_020e56cc @ =0x000005e8
 	adds r0, r4, #0
 	ldr r1, [r4, r1]
-	bl ov02_func_020e56e8
+	bl FrontEndScene_OptionsRefreshValue
 	b .Lov02_020e56ae
 .Lov02_020e562a:
 	ldr r0, ov02_data_020e56cc @ =0x000005e8
@@ -1426,7 +1426,7 @@ FrontEndScene_OptionsHandleInput: @ 0x020e5360
 	ldr r1, ov02_data_020e56cc @ =0x000005e8
 	adds r0, r4, #0
 	ldr r1, [r4, r1]
-	bl ov02_func_020e56e8
+	bl FrontEndScene_OptionsRefreshValue
 	b .Lov02_020e56ae
 .Lov02_020e56a4:
 	ldr r0, ov02_data_020e56cc @ =0x000005e8
@@ -1466,8 +1466,8 @@ ov02_data_020e56e0: @ 0x020e56e0
 ov02_data_020e56e4: @ 0x020e56e4
 	.word 0x020d399c
 
-	thumb_func_start ov02_func_020e56e8
-ov02_func_020e56e8: @ 0x020e56e8
+	thumb_func_start FrontEndScene_OptionsRefreshValue
+FrontEndScene_OptionsRefreshValue: @ 0x020e56e8
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	cmp r1, #4

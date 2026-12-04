@@ -3021,8 +3021,8 @@ Bits_ReadVec3: @ 0x01ffe6b8
 	pop {r4, r6, r8, sb}
 	bx lr
 
-	arm_func_start func_01ffe748
-func_01ffe748: @ 0x01ffe748
+	arm_func_start Obj0F8_VfuncE0
+Obj0F8_VfuncE0: @ 0x01ffe748
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x13c
 	sub sp, sp, #0x800
@@ -4011,7 +4011,7 @@ data_01fff5e0: @ 0x01fff5e0
 data_01fff5e4: @ 0x01fff5e4
 	.word 0xfffff666
 data_01fff5e8: @ 0x01fff5e8
-	.word func_01fff800
+	.word Obj0F8_Callback1
 data_01fff5ec: @ 0x01fff5ec
 	.word func_01fff7f4
 data_01fff5f0: @ 0x01fff5f0
@@ -4239,8 +4239,8 @@ func_01fff7f4: @ 0x01fff7f4
 	movne r0, #1
 	bx lr
 
-	arm_func_start func_01fff800
-func_01fff800: @ 0x01fff800
+	arm_func_start Obj0F8_Callback1
+Obj0F8_Callback1: @ 0x01fff800
 	ands r0, r0, #0x20000
 	movne r0, #1
 	bx lr

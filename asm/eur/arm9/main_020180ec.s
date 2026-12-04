@@ -3076,8 +3076,8 @@ func_02019750: @ 0x02019750
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02019754
-func_02019754: @ 0x02019754
+	thumb_func_start Obj10D_Vfunc3C
+Obj10D_Vfunc3C: @ 0x02019754
 	bx lr
 	.byte 0x00, 0x00
 

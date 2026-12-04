@@ -7892,7 +7892,7 @@ Obj12F_Ctor: @ 0x020fe20c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl func_0200f2c4
+	bl AnimObject_Ctor
 	ldr r0, ov02_data_020fe25c @ =0x02100d4c
 	str r0, [r5]
 	ldr r0, ov02_data_020fe260 @ =0x02100d78
