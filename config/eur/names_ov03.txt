@@ -178,8 +178,8 @@
 0x020e77c8 Obj0DEBase_Vfunc14
 0x020e7830 Obj0DEBase_Vfunc40
 0x020e78dc Obj0DEBase_Update
-0x020e790c Obj0DEBase_Vfunc44
-0x020e79d4 thunk_Obj0E2_Vfunc44
+0x020e790c Obj0DEBase_Draw
+0x020e79d4 thunk_Obj0DEBase_Draw
 0x020e8138 Obj0E3_Vfunc14
 0x020e9018 Obj0E4_Vfunc14
 0x020e943c Obj0E4_State3

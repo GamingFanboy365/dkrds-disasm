@@ -195,7 +195,7 @@
 # class-specific virtual methods (tools/vtslots.py): Vfunc<vtable offset>
 0x020e2200 Obj155_Vfunc50
 0x020e4e94 Obj0DEBase_Vfunc40
-0x020e4f70 Obj0DEBase_Vfunc44
+0x020e4f70 Obj0DEBase_Draw
 0x020e579c Obj0E3_Vfunc14
 0x020e667c Obj0E4_Vfunc14
 0x020e73c4 Obj0E5_Vfunc14
@@ -232,7 +232,7 @@
 0x020ef090 Obj0DB_Vfunc14
 #
 # thunks and address-taken handlers (tools/classnames.py)
-0x020e5038 thunk_Obj0E2_Vfunc44
+0x020e5038 thunk_Obj0DEBase_Draw
 0x020e6e68 Obj0E4_State1
 0x020e6f90 Obj0E4_State2
 0x020e9280 Obj0DE_State2
@@ -319,3 +319,108 @@
 0x020eeef8 thunk_Obj094_Draw_3
 0x020eef30 thunk_Obj094_Draw_4
 #
+0x020e291c BossScene_ResetMinimap  # Minimap_Reset + Minimap_InitBackground on +0x67C (BossIntro_Update)
+0x020e2938 BossScene_BlackOutScreens  # (scene, main, sub): Fader_SetBrightness -16 on the main and/or sub screen
+0x020e2964 BossScene_UpdateSubScreenFade  # +0x734 phase 0-3: Fader_FadeInSub, Minimap_ResetCurrent; like RaceScene_UpdateSubScreenFade
+0x020e29c4 BossScene_FindBoss  # (scene, outIndex, outObj): first of types E3,E2,E4,E5,DE,DF (table 0x020EF87C) found
+0x020e29f8 BossScene_SetPlayerControlMode  # (scene, mode): Racer_SetControlMode on the local player's racer
+0x020e2a14 BossScene_SpawnObj0EC  # Object_Spawn(+0x28, 0xEC, 2) then BossScene_SetObj0ECEnabled(1)
+0x020e2a38 BossScene_SetObj0ECEnabled  # ObjectManager_FindByType(+0x28, 0xEC) -> Obj0EC_SetEnabled(obj, arg)
+0x020e2c90 BossScene_RunState  # pending state +0x5CC -> current +0x5C4 (entered flag +0x5D4), then calls it; Update
+0x020e3028 BossScene_GetEndCutscene  # (scene, playerWon): boss 0x84-0x89 -> win/lose cutscene 0x9E-0xA8, 0x95/0xBB, 0xB8/0xB4
+0x020e309c BossScene_GetHubScene  # boss scene 0x84-0x89 -> hub 0x79,0x7B,0x7A,0x7C,0x7E,0x7D
+0x020e30e0 BossScene_GetBeatenFlagForMode  # (scene, mode 0/1): Progress_SetFlags bit for beating this boss 1st/2nd time
+0x020e3178 BossScene_GetBeatenFlag110  # bosses 0x84-0x87 -> Progress flags110 bit 0x20..0x100 (race mode 2)
+0x020e31b0 BossScene_HasBeatenTwice  # Progress_HasFlags with the mode-1 (second race) bit of this boss
+0x020e3204 BossScene_HasBeatenFlag110  # Progress_HasFlags110 with BossScene_GetBeatenFlag110's bit
+0x020e32cc BossScene_SetState  # (scene, state member-function pointer) -> pending +0x5CC/+0x5D0
+0x020e32e4 BossScene_SetStateExit  # BossScene_SetState(Callback4 = exit state); called from ARM9 (quit)
+0x020e32f4 BossScene_SetNextScene  # +0x5C0 = scene id; called from ARM9 with the boss's hub scene
+0x020e34b4 BossScene_FindStartPlacement  # (scene, player): placement type 0xC1 with +0x14 == player in list +0x2C8
+0x020e34e0 BossScene_UpdateField658  # func_0201f058 + func_0201f034 on +0x658 (as RaceScene_PreUpdate on +0x764)
+0x020e34fc BossScene_InitHud  # Hud_Init, func_02055ea4, clears HUD state +0x6F8..+0x720 and element mask +0x64
+0x020e3540 BossScene_AddHudElements  # (scene, mask): +0x64 |= mask, creates HUD elements per bit (Hud_Create, text)
+0x020e36e8 BossScene_UpdateHud  # lap counter (SE_LapTwo/SE_FinalLap), wrong-way warning +0x714 (SE_WrongWay)
+0x020e3950 BossScene_HideWrongWay  # if mask +0x64 has 0x20 and +0x714 shown: Hud_Send(0xC, 4 hide), +0x714 = 0
+0x020e397c BossScene_HideHudElements  # (unused, mask): Hud_Send(id, 4) for each element bit; BossFinish_Update
+0x020e3a14 BossScene_IsBehindSidePlane  # (scene, a, b, pos): TrackPath_MakeSidePlane(+0x694) and Plane_ClassifyPoint == 1
+0x020e3a40 BossScene_UpdatePlayerProgress  # local racer: checkpoint +0x8A, lap +0x88, lap times, position vs boss
+0x020e3cdc BossScene_UpdateBossProgress  # boss +0x60: checkpoint +0x1F4, lap +0x1F0, lap times +0x1E4, progress
+0x020e4120 BossIntro_Ctor  # 0x34-byte object at scene+0x5D8 (BossScene_Callback1): step +4 = 1
+0x020e4134 BossIntro_Dtor  # step 5, deletes +0xC, func_02007850/02007820 on +0x10
+0x020e4180 BossIntro_Update  # countdown: spawns 0x101-0x103, SE_GetReady/SE_Go; 1 when done; like RaceIntro_Update
+0x020e482c BossFinish_Ctor  # 0x10-byte object at scene+0x5DC (BossScene_Callback3): step +4 = 1
+0x020e4838 BossFinish_Dtor  # deletes +0xC via its vtable +0x10
+0x020e4850 BossFinish_Update  # finish sequence: SE_Finish, HUD changes; returns 1 at step 3
+0x020e4984 BossRace_GetVehicleType  # (scene id 0x84-0x89) -> 0 car/1 hovercraft/2 plane; stored to 0x027E0BD0
+0x020e49c8 BossMessageBus_Ctor  # scene+0xAC (global 0x027E0BE8): vtable 0x020EF850, 64 buckets of 8, count +0x204
+0x020e49fc BossMessageBus_Dtor  # destroys the 64 buckets (BossListenerBucket_Dtor)
+0x020e4a14 BossListenerBucket_Ctor  # head/tail = 0
+0x020e4a1c BossListenerBucket_Dtor  # BossListenerBucket_Clear
+0x020e4a28 BossListenerBucket_Clear  # BossListenerBucket_Remove the head until empty
+0x020e4a40 BossColliderList_Clear  # BossLinkedList_Remove the head until empty; ColliderList at scene+0x308 in the Dtor
+0x020e4a58 BossMessageBus_Hash  # vtable 0x020EF850 slot 0: key & (+0x204 - 1); copy of MessageBus_Hash
+0x020e4a64 BossListenerBucket_Remove  # unlink listener (+0x10 next) from bucket (head, tail); copy of ListenerBucket_Remove
+0x020e4ab4 BossLinkedList_Remove  # doubly linked (+4 prev, +8 next) unlink, count s16 +8--; copy of LinkedList_Remove
+0x020e4af8 BossDeps_Ctor  # vtable 0x020EF8E8, AssetDeps_Build; called from ARM9 (like RaceDeps_Ctor)
+0x020e4b0c BossDeps_IsPlayerCharacter  # (deps, character): == local player's character (0x020D12A0 + id*0x48)
+0x020e4b2c BossDeps_Collect  # vtable slot 0: Vehicle_DeclareAssets(BossRace_GetVehicleType), Character_DeclareAssets
+0x020e4e38 Obj0DEBase_SendCommand  # (boss, cmd): 1 -> vfunc 0x54 (idle), 2 -> 0x4C, 3 -> 0x50 (run); intro/finish
+0x020e4e84 Obj0DEBase_OnPassedPlayer  # +0x78 = 8 (delayed Vfunc3C voice) when the player drops behind the boss
+0x020e4e8c Obj0DEBase_OnPassedByPlayer  # +0x78 = 8 (delayed Vfunc3C voice) when the player gets ahead of the boss
+0x020e4eb4 Obj0DEBase_FaceAlongPath  # yaw +0x3C = 0x40000 - atan2(+0x1B0, +0x1A8) from the path transform +0x190
+0x020e4ed0 Obj0DEBase_UpdateGroundShade  # (boss, collision): World_LerpSurfaceShade on model brightness +0xB4
+0x020e4f14 Obj0DEBase_StopVoice  # stops sound handle +0x1DC (set by the Vfunc3C voice lines)
+0x020e5054 Obj0E3_AnimNodeCallback  # Tricky: nodes 0xD,0xF,0x14,0x15 -> StoreFootPoint 0-3, node 0xC -> StoreNodeCPoint
+0x020e53c4 Obj0E3_GetAnimSpeed  # 0.8 for race modes 0-2 (+0x20C); AnimPlayer speed in Tricky's states
+0x020e53ec Obj0E3_InitColliders  # 2 colliders +0x260/+0x2A4 (type 0xB, groups 7/0x15) and +0x2E8, into 0x027E0BE4
+0x020e54c8 Obj0E3_SetColliderMode  # (obj, mode): toggles bit 0 of the two colliders' +0x288 and the third's +0x310
+0x020e5524 Obj0E3_StoreFootPoint  # (obj, i, mtx): node translation -> +0x224 + i*0xC, y - 0.3 (probably feet)
+0x020e5564 Obj0E3_StoreNodeCPoint  # (obj, mtx): node 0xC translation -> +0x254, y + 0.5
+0x020e559c Obj0E3_SetAnimNodeCallback  # latest anim timer -> +0x210, AnimTrack_SetNodeCallback(Obj0E3_AnimNodeCallback)
+0x020e55c4 Obj0E3_EmitFootDust  # Obj118 +0x370 between points +0x224/+0x230: SetBrightness, Emit
+0x020e5688 Obj0E3_StopCarveSound  # stops sound +0x21C (SE_carve_01 from Obj0E3_State3)
+0x020e56e4 Obj0E3_PlayRandomHitVoice  # random SE_Tricky_Hit_02/03 (table 0x020EF9C8) -> +0x1DC; Obj0E3_State2
+0x020e5734 Obj0E3_SnapToGround  # World_ProbeGround from 3.0 above, y += +0x378, shade -> +0x1C8
+0x020e57e4 Obj0E3_SetColliderStarts  # collider points +0x26C/+0x2B0 from foot points, before the state runs (Update)
+0x020e58cc Obj0E3_SetColliderEnds  # collider points +0x278/+0x2BC from foot points, after the state runs (Update)
+0x020e5a58 Obj0E3_StateIdle  # vtable +0x34 state (Obj0DEBase_Vfunc54): loops anim 0x4B9
+0x020e5a80 Obj0E3_StateRun  # vtable +0x38 state: anim 0x4B8, speed ramp +0x220, path +0xB0 += speed, SE_dino_step
+0x020e5f18 Obj0E3_CheckFinished  # lap +0x1F0 == laps +0x208 + 1: +0x204 = 1 (boss finished), state change
+0x020e5fe0 Obj0E4_AnimNodeCallback  # Bubbler: nodes 0xE/0xF -> Obj0E4_StoreNodePoint 0/1
+0x020e6320 Obj0E4_SetAnimNodeCallback  # latest anim timer -> +0x210, AnimTrack_SetNodeCallback(Obj0E4_AnimNodeCallback)
+0x020e6348 Obj0E4_StoreNodePoint  # (obj, i, mtx): +0x2C0 = 1, translation -> +0x2A8 + i*0xC (MTX_MultVec43 +0x190)
+0x020e6388 Obj0E4_EmitObj114  # Obj114 +0x2A4 at random points between +0x2A8 and +0x2B4, Obj114_Emit
+0x020e645c Obj0E4_StopBubbleSound  # stops sound +0x214 (SE_bubbles from Obj0E4_StateRun)
+0x020e64b8 Obj0E4_PlayRandomHitVoice  # random SE_Blubber_Hit_02/03 (table 0x020EFAB8) -> +0x1DC; Obj0E4_State1
+0x020e6508 Obj0E4_SnapToGround  # World_ProbeGround from above, ground shade (Obj0DEBase_UpdateGroundShade)
+0x020e6578 Obj0E4_GetProjectileSpeed  # (obj, type 0x156/0x157/0x15A): Rng_NextInRange, or fixed on path node 0xBE
+0x020e6614 Obj0E4_SpawnObjectAtOffset  # (obj, type, dy, dist): Object_Spawn at pos + dy, moved along the rotation row
+0x020e67bc Obj0E4_StateIdle  # vtable +0x34 state: loops anim 0xF1D
+0x020e67f0 Obj0E4_StateRun  # vtable +0x38 state: anim 0xF69, speed ramp, SE_bubbles by distance, ground snap
+0x020e69d0 Obj0E4_IsPlayerBehind  # near (<20): dot(player - boss, row) < 0; farther: random bit
+0x020e7024 Obj0E4_CheckFinished  # lap +0x1F0 == laps +0x208 + 1: stop sound, +0x204 = 1, idle state
+0x020e72c0 Obj0E5_GetAnimSpeed  # Smokey: 0.7 for race modes 0-2 (+0x20C)
+0x020e7318 Obj0E5_PlayRandomHitVoice  # random SE_Smokey_Hit_02/03 (table 0x020EFBB0) -> +0x1DC; Obj0E5_State3
+0x020e73e0 Obj0E5_ProbeGroundHeight  # (obj, collision): World_ProbeGround from 1.5 above -> ground y
+0x020e7424 Obj0E5_StepHeightLerp  # (obj, step): Math_Lerp(+0x24C, y, +0x250), +0x250 += step; Obj0E5_Update
+0x020e7448 Obj0E5_SpawnObj158  # flag +0x2AC: spawns 0x158 ahead of Smokey (probably fireball), aims by player
+0x020e75b0 Obj0E5_GetProjectileSpeed  # 12.0 on path node 0xBE (+0x14 == 1), else 16.0; Obj0E5_SpawnObj158
+0x020e7854 Obj0E5_StateIdle  # vtable +0x34 state: loops anim 0xFA4, +0x248 = 0
+0x020e7a20 Obj0E5_StateRun  # vtable +0x38 state: anim 0xFA2, path +0xB0 += speed, Obj0E5_CheckFinished
+0x020e7c2c Obj0E5_CheckFinished  # lap +0x1F0 == laps +0x208 + 1: idle state, +0x204 = 1; returns 1
+0x020e7c5c Obj0E2_AnimNodeCallback  # Bluey: node 9 -> Obj0E2_SetYawFromNode
+0x020e7f18 Obj0E2_GetAnimSpeed  # 0.5 for race modes 0-2 (+0x20C)
+0x020e7f44 Obj0E2_EmitObj118  # Obj118 +0x260 at Bluey's position: SetPosition, SetBrightness, Emit
+0x020e8018 Obj0E2_PlayRandomHitVoice  # random SE_Wally_Hit_02/03 (table 0x020EFCA8) -> +0x1DC; Obj0E2_State6
+0x020e8068 Obj0E2_SetAnimNodeCallback  # AnimTrack_SetNodeCallback(Obj0E2_AnimNodeCallback) on the latest anim timer
+0x020e8090 Obj0E2_SetYawFromNode  # (obj, mtx): yaw +0x3C = 0xD0885 - atan2(m[0x2C], m[0x24])
+0x020e80a8 Obj0E2_SnapToGround  # World_ProbeGround from above, ground shade (Obj0DEBase_UpdateGroundShade)
+0x020e8260 Obj0E2_StateIdle  # vtable +0x34 state: loops anim 0x106A
+0x020e8338 Obj0E2_StateRun  # vtable +0x38 state: anim 0x106E, speed ramp, path +0xB0, faces along path
+0x020e8768 Obj0E2_CheckFinished  # lap +0x1F0 == laps +0x208 + 1: +0x204 = 1, state change
+0x020e8830 Obj0DE_AnimNodeCallback  # Wizpig: nodes 0xD/0x10 -> Obj0DE_StoreNodePoint 0/1
+0x020e8afc Obj0DE_SetAnimNodeCallback  # AnimTrack_SetNodeCallback(Obj0DE_AnimNodeCallback) on the latest anim timer
+0x020e8b24 Obj0DE_StoreNodePoint  # (obj, i, mtx): +0x27C = 1, translation -> +0x264 + i*0xC
+0x020e8b64 Obj0DE_EmitObj118  # Obj118 +0x260 between node points +0x264/+0x270: SetBrightness, SetKind, Emit
+0x020e8cb4 Obj0DE_PlayRandomHitVoice  # random SE_Wizpig_Hit_02/03 (table 0x020EFD58) -> +0x1DC; Obj0DE_State2
