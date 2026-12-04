@@ -88,11 +88,11 @@ balloon-win / player-lose cutscenes list a full race set (82-137 effects).
 | kind | entries | used | unused |
 |---|---|---|---|
 | sequences | 126 | 116 (preloaded by some scene and played) | **10** |
-| `SEQ_SE` effects | 291 | 234 loaded and played by identified code; 17 loaded, player not found | **40** never loaded (one of them, `SE_pillow_hit`, is still called by code) |
+| `SEQ_SE` effects | 291 | 234 (loaded and played) | **57**: 40 never loaded (one of them, `SE_pillow_hit`, is still called by code), 17 loaded but never played |
 | banks | 66 | 55 | **11** (4 referenced by nothing, 7 only by unused tunes) |
-| `WAVE_SE` samples | 279 | 237 | **42** (3 in no effect's instrument, 39 only in never-loaded effects) |
+| `WAVE_SE` samples | 279 | 220 | **59** (3 in no effect's instrument, 39 only in never-loaded effects, 17 only in loaded-but-never-played effects) |
 | `WAVE_BGM` samples | 1004 | 981 | **23** (below; the unused tunes add none) |
-| players | 2 | `PLAYER_BGM` (player 0) | `PLAYER_SE` record not used as such (SE slots use players 16-31; tentative) |
+| players | 2 | -- (BGM plays on player 0, effects on players 16-31, all with SDK defaults) | **both records** (`PLAYER_BGM`, `PLAYER_SE`): `NNS_SndArcPlayerSetup` is never run on this archive |
 | groups | 1 | -- | **`GROUP_STATIC`** (empty; no group load in the code) |
 | streams | 0 | -- | -- |
 
@@ -104,7 +104,10 @@ any other constant except -1 and 68). Effect use: the second lists of the
 129 `.lev` files named by the scene table (all of them exist except the 20
 `reverse_btc_*` ones) give 251 distinct effects; their union was compared
 with (a) constants passed to `Sound_PlaySE`/`PlaySE3D`/`PlaySEEx`/`PlaySE3DEx`
-(278 call sites; a forward register evaluation resolves 233), (b) the
+(278 call sites, plus `SeSlot_Play`'s single caller `Sound_PlaySEEx`; a
+forward register evaluation resolves 233, and the other 42 game call sites
+were traced by hand to tables, placement fields or `RNG`-indexed constant
+sets -- see "Loaded but never played" in the effect notes), (b) the
 tables those calls index (listed below), (c) placement records of type
 `0x59` (`AmbientSoundEmitter`, effect at `+0x14`). Samples: each effect's
 program set (as `Seq_ScanPrograms` computes it) mapped through the
@@ -369,32 +372,34 @@ shared with live banks: the dead tunes add no unreachable sample to the
 ## Sound effects (`SEQ_SE`)
 
 All 291 records use bank 0 (`BANK_SE`), player 1, channel priority 96,
-player priority 64; no two share data. "Loaded by" counts the reachable
+player priority 64; no two share data. Only the bank is taken from the
+record: `SeSlot_Play` passes the player (`0x10 + slot`) and the player
+priority explicitly. "Loaded by" counts the reachable
 `.lev` lists that contain the ID (names given when 3 or fewer); "played
 by" is the code that passes the ID (constant or table, see above; a `+n`
-means more callers). "loaded; player not found" means the effect is
-loadable but no call site was resolved to it -- the call may compute the
-ID, so these are **not** proven unused. "never loaded" is proven: such an
-effect cannot sound in the retail game.
+means more callers). Both kinds of **unused** are proven: "never loaded"
+effects cannot sound because `Sound_PlaySEEx`/`PlaySE3DEx` refuse them;
+"loaded, never played" effects are loaded but no path that reaches
+`SeSlot_Play` can produce their ID (see the notes below the table).
 
 | # | name | loaded by (reachable `.lev`) | played by | status |
 |---|---|---|---|---|
-| 0 | `SE_accept_choice` | 87 levels | -- | loaded; player not found |
-| 1 | `SE_go_back` | level_fe_track_editor | -- | loaded; player not found |
+| 0 | `SE_accept_choice` | 87 levels (but race, battle, Wish Race, boss and cutscene scenes drop it again: only 29 keep it, see notes) | -- | **unused** (loaded, never played) |
+| 1 | `SE_go_back` | level_fe_track_editor | -- | **unused** (loaded, never played) |
 | 2 | `SE_start_record` | none (only sfxtestlevel) | -- | **unused** (never loaded) |
 | 3 | `SE_end_record` | none (only sfxtestlevel) | -- | **unused** (never loaded) |
 | 4 | `SE_text_click` | level_fe_track_editor | `TrackEditorScene_DrawToPoint` | used |
-| 5 | `SE_gen_but_01` | central_hub, taj_tent | -- | loaded; player not found |
+| 5 | `SE_gen_but_01` | central_hub, taj_tent | -- | **unused** (loaded, never played) |
 | 6 | `SE_gen_but_03` | 96 levels | `MagicLamp_StateRub`, `Racer_DiscardWeapon`, `Sound_PlayButton3`, +1 | used |
 | 7 | `SE_fire_weapon` | 67 levels | `CustomSound_GetDefaultSE`, `Racer_UseWeapon` | used |
 | 8 | `SE_hit_by_weapon` | 57 levels | `CustomSound_GetDefaultSE`, `Racer_ProcessHitFlags` | used |
-| 9 | `SE_win_race` | 8 levels | -- | loaded; player not found |
+| 9 | `SE_win_race` | 8 levels | -- | **unused** (loaded, never played) |
 | 10 | `SE_lose_race` | 33 levels | `CustomSound_GetDefaultSE` | used |
 | 11 | `SE_overtake` | 33 levels | `CustomSound_GetDefaultSE`, `RaceScene_UpdateRace` | used |
 | 12 | `SE_eng_01` | 66 levels | engine table 0x02096D20 | used |
 | 13 | `SE_idle_01` | none (only sfxtestlevel) | -- | **unused** (never loaded) |
 | 14 | `SE_skid_01` | 67 levels | `CarRacer_UpdateEngineSound` | used |
-| 15 | `SE_skid_02` | front_end_car | -- | loaded; player not found |
+| 15 | `SE_skid_02` | front_end_car | -- | **unused** (loaded, never played) |
 | 16 | `SE_chevy_eng_01` | none (only sfxtestlevel) | -- | **unused** (never loaded) |
 | 17 | `SE_chevy_eng_02` | 66 levels | engine table 0x02096D20 | used |
 | 18 | `SE_chevy_eng_03` | 67 levels | `CarStartBoost_Update`, `FrontEndScene_OptionsUpdate`, `RaceIntro_UpdateEngineSound`, +1 | used |
@@ -441,12 +446,12 @@ effect cannot sound in the retail game.
 | 59 | `SE_waterfall` | none (only sfxtestlevel) | -- | **unused** (never loaded) |
 | 60 | `SE_dino_roar` | 6 levels | AmbientSoundEmitter (placements) | used |
 | 61 | `SE_dino_step` | 64 levels | `Brontosaurus_Update`, `HubDoor_Update`, `MagnaMissile_Blast`, +2 | used |
-| 62 | `SE_ptero_cry` | 9 levels | -- | loaded; player not found |
+| 62 | `SE_ptero_cry` | 9 levels | -- | **unused** (loaded, never played) |
 | 63 | `SE_whale` | 4 levels | AmbientSoundEmitter (placements) | used |
 | 64 | `SE_ghost` | 4 levels | AmbientSoundEmitter (placements) | used |
 | 65 | `SE_scifi_ambi` | forward_star_city, level_balloon_win, level_playerlose | `Monorail_Activate` | used |
-| 66 | `SE_monorail` | forward_star_city, level_balloon_win, level_playerlose | -- | loaded; player not found |
-| 67 | `SE_stone_rumble` | 8 levels | -- | loaded; player not found |
+| 66 | `SE_monorail` | forward_star_city, level_balloon_win, level_playerlose | -- | **unused** (loaded, never played) |
+| 67 | `SE_stone_rumble` | 8 levels | -- | **unused** (loaded, never played) |
 | 68 | `SE_aval_01` | 8 levels | `BlueySnowball_UpdateRollSound`, `RollingSnowball_UpdateLoopSound` | used |
 | 69 | `SE_lava_flare` | 8 levels | `BillboardProp_Update`, `EliminationFlare_Init` | used |
 | 70 | `SE_elec_arc` | 6 levels | AmbientSoundEmitter (placements), `ElectricHazard_UpdateSound`, `ElectricZone_UpdateSound`, +1 | used |
@@ -514,7 +519,7 @@ effect cannot sound in the retail game.
 | 132 | `SE_BumperLaugh02` | 59 levels | voice table 0x020981E8 | used |
 | 133 | `SE_BumperLaugh03` | 59 levels | voice table 0x020981E8 | used |
 | 134 | `SE_HiImDiddy` | 62 levels | Character_GetInfo +0x18 | used |
-| 135 | `SE_DiddyScream` | level_fe_wishes | -- | loaded; player not found |
+| 135 | `SE_DiddyScream` | level_fe_wishes | -- | **unused** (loaded, never played) |
 | 136 | `SE_DiddyHit01` | 66 levels | voice table 0x020981E8 | used |
 | 137 | `SE_DiddyHit02` | 66 levels | voice table 0x020981E8 | used |
 | 138 | `SE_DiddyHit03` | 66 levels | voice table 0x020981E8 | used |
@@ -595,15 +600,15 @@ effect cannot sound in the retail game.
 | 213 | `SE_Taj_AllaKazoo` | central_hub | `Taj_PlayMagicWord` | used |
 | 214 | `SE_Taj_AllaKazaam` | central_hub | `Taj_PlayMagicWord` | used |
 | 215 | `SE_Taj_HelloThereImTaj` | 4 levels | Character_GetInfo +0x18 | used |
-| 216 | `SE_Taj_ComeWithMe` | central_hub | -- | loaded; player not found |
+| 216 | `SE_Taj_ComeWithMe` | central_hub | -- | **unused** (loaded, never played) |
 | 217 | `SE_Taj_SelectAVehicle` | central_hub | `Taj_StateMenu` | used |
-| 218 | `SE_Taj_SelectAChallenge` | central_hub | -- | loaded; player not found |
+| 218 | `SE_Taj_SelectAChallenge` | central_hub | -- | **unused** (loaded, never played) |
 | 219 | `SE_Taj_HowCanIHelpYou` | central_hub, taj_tent | `MagicLamp_StateRub`, `Taj_StateTalk` | used |
-| 220 | `SE_Taj_WelcomeIWill` | central_hub | -- | loaded; player not found |
+| 220 | `SE_Taj_WelcomeIWill` | central_hub | -- | **unused** (loaded, never played) |
 | 221 | `SE_hoverc_idle` | 66 levels | `HovercraftRacer_UpdateEngineSound` | used |
 | 222 | `SE_hoverc_blades` | 66 levels | `HovercraftRacer_UpdateEngineSound` | used |
 | 223 | `SE_horn_01` | 66 levels | `Racer_UseWeapon` | used |
-| 224 | `SE_by_plane_01` | 66 levels | -- | loaded; player not found |
+| 224 | `SE_by_plane_01` | 66 levels | -- | **unused** (loaded, never played) |
 | 225 | `SE_bat_pickup1` | 28 levels | pickup table 0x020F8414 | used |
 | 226 | `SE_bat_pickup2` | 28 levels | pickup table 0x020F8414 | used |
 | 227 | `SE_bat_pickup3` | 28 levels | pickup table 0x020F8414 | used |
@@ -614,11 +619,11 @@ effect cannot sound in the retail game.
 | 232 | `SE_Meandering_Mount` | level_fe_mp_track_select, level_track_select | track tables 0x020FF4B0 | used |
 | 233 | `SE_Splash_Down_Pass` | level_fe_mp_track_select, level_track_select | track tables 0x020FF4B0 | used |
 | 234 | `SE_Strangled_Shrine` | level_fe_mp_track_select, level_track_select | track tables 0x020FF4B0 | used |
-| 235 | `SE_Magna_Missile` | 24 levels | -- | loaded; player not found |
-| 236 | `SE_Boost_Vortex` | 48 levels | -- | loaded; player not found |
-| 237 | `SE_Trickster_Mine` | 31 levels | -- | loaded; player not found |
+| 235 | `SE_Magna_Missile` | 24 levels | -- | **unused** (loaded, never played) |
+| 236 | `SE_Boost_Vortex` | 48 levels | -- | **unused** (loaded, never played) |
+| 237 | `SE_Trickster_Mine` | 31 levels | -- | **unused** (loaded, never played) |
 | 238 | `SE_Rocket_Patrol` | none | -- | **unused** (never loaded) |
-| 239 | `SE_Stealth_Shield` | 26 levels | -- | loaded; player not found |
+| 239 | `SE_Stealth_Shield` | 26 levels | -- | **unused** (loaded, never played) |
 | 240 | `SE_Sorry_2_Break_The_Party_Worms` | none | -- | **unused** (never loaded) |
 | 241 | `SE_But_I_Had_2_Say_Goodbye` | none | -- | **unused** (never loaded) |
 | 242 | `SE_CU_Later_Worms` | none | -- | **unused** (never loaded) |
@@ -687,7 +692,9 @@ Notes on the effects:
   That entry's scene ID (`+0x14`) is 0, which is no scene, so whether it
   can actually be highlighted was not checked (tentative).
 - Character **screams** are loadable only for Diddy (`SE_DiddyScream`,
-  only in `LEVEL_FE_WISHES.lev`, no caller found); the other eight
+  only in `LEVEL_FE_WISHES.lev`) and even that one is never played: no
+  table or constant passes it (the voice table `0x020981E8` holds only the
+  hit and laugh lines); the other eight
   screams and `SE_TT_Scream` are only in `SFXTESTLEVEL.lev`.
 - **Six Wizpig taunts** (240-245: "Sorry to break the party, worms", "But I
   had to say goodbye", "See you later, worms", "You can't beat me", "Well
@@ -695,19 +702,55 @@ Notes on the effects:
   even `SFXTESTLEVEL` -- cut boss/cutscene dialogue.
 - Weapon names: `SE_Magna_Missile`, `SE_Boost_Vortex`, `SE_Trickster_Mine`
   and `SE_Stealth_Shield` (235-237, 239) are loaded by 24-48 track lists
-  (player not found; probably a computed ID), while **`SE_Rocket_Patrol`
+  but never played: there is no weapon-name table (none of 235-239 occurs
+  as a data word in any module) and no call site produces them; the weapon
+  code plays only effect sounds (`SE_fire_weapon`, `SE_horn_01`, missile,
+  mine and shield sounds). **`SE_Rocket_Patrol`
   (238)** is in no list.
 - Engines: only `SE_eng_01`, `SE_chevy_eng_02`, `SE_chevy_eng_03` (car
   table), `SE_ferr_rev_01` (race intro, options), `SE_skid_01`, the
   hovercraft (221, 222, 269, 278) and plane (270-272) sounds are used;
   `SE_idle_01`, `SE_chevy_eng_01`, `SE_chevy_acl_lp`, `SE_ferr_idle`,
   `SE_ferr_eng_01` are only in `SFXTESTLEVEL`. `SE_by_plane_01` (224) is
-  loaded everywhere planes may appear but no caller was found.
+  loaded everywhere planes may appear (`Vehicle_DeclareAssets` still
+  declares it as a plane sound) but never played: the plane engine table
+  `0x02097604` holds 270-272 (index `+0xD04` is 0-2) and the plane start
+  boost plays 270. `SE_skid_02` (15, only in `front_end_car`) is never
+  played either; the car code uses `SE_skid_01`.
 - `SE_crash_01`-`03` and `SE_metal_lathe` are in no reachable list
   (`SE_crash_03` only in `ARTUROTESTLEVEL`).
 - Announcer lines only in test manifests: `SE_Unlucky`, `SE_OK`,
   `SE_KeepGoing`, `SE_GoForIt`, `SE_DiddyKongRacing`, `SE_DoubleSpeed`,
   `SE_YouCanDoThis`, `SE_HiThereImTT`, `SE_TT_OT_01`-`03`.
+- **Loaded but never played (17)**: 0 `SE_accept_choice`, 1 `SE_go_back`,
+  5 `SE_gen_but_01`, 9 `SE_win_race`, 15 `SE_skid_02`, 62 `SE_ptero_cry`,
+  66 `SE_monorail`, 67 `SE_stone_rumble`, 135 `SE_DiddyScream`, 216
+  `SE_Taj_ComeWithMe`, 218 `SE_Taj_SelectAChallenge`, 220
+  `SE_Taj_WelcomeIWill`, 224 `SE_by_plane_01`, 235-237 and 239 (weapon
+  names). Proof: an effect can only start through `SeSlot_Play`
+  (`NNS_SndArcPlayerStartSeqArcEx` is called only by it and by
+  `SeSlot_UpdateAll`, which restarts a slot with its stored ID), whose only
+  caller is `Sound_PlaySEEx`; all 279 calls to `Sound_PlaySE`/`PlaySE3D`/
+  `PlaySEEx`/`PlaySE3DEx`/`SeSlot_Play` were followed. 233 pass a constant;
+  the other 42 game call sites take the ID from the tables listed above,
+  `AmbientSoundEmitter` placements (60, 63, 64, 70 in all placement
+  assets), `StartBoostMeter_UpdateSound` (18, 269, 270), the car/plane
+  engine tables, `CustomSound_GetDefaultSE` (7, 8, 205, 10, 11; a win plays
+  `SE_crowd`, a loss `SE_lose_race`, never `SE_win_race`), the Taj RNG
+  choices (211/219, 212-214), `ShapePuzzle_SetupReward` (26/27) and the
+  boss voice tables -- none of these sources yields any of the 17. Menu
+  sounds are 6, 27, 44, 285 and 286; 0 occurs only as a "no sound" default
+  that no path reaches (`CustomSound_GetDefaultSE` index > 4,
+  `Taj_PlayMagicWord` default, row 0 of the voice and character tables:
+  character 0 is no character). The same holds for EUR (same call sites,
+  same resolved IDs).
+- `SE_accept_choice` (0) is even dropped again in most scenes that list
+  it: `RaceDeps_Collect`, `BossDeps_Collect` and `CutsceneDeps_Collect`
+  loop over characters 0-12, character 0 is in no race, so its six voice
+  IDs -- all 0 -- go into the exclusion list. It stays loaded only in the
+  20 `btc_*` scenes (no deps object), the 7 hub scenes (`HubDeps_Collect`
+  loops 1-12) and `level_fe_track_editor` / `level_fe_wishes`: 29 of its
+  87 lists (tentative: assumes no player slot holds character 0).
 - `SFXTESTLEVEL.lev`'s list holds 229 entries, the last being `0xFFFF`.
 
 ## Wave archive samples
@@ -738,6 +781,15 @@ effect:
   Timber / Tiny / Tiptup screams, 174 `SE_Rocket_Patrol`, 188 / 24 / 44 /
   275 / 260 / 133 the six Wizpig taunts (240-245 in order), 37 / 38 / 39
   `SE_crash_01`-`03`, 152 `SE_metal_lathe`.
+- **17 more are loaded but never heard**: each of the 17 loaded but never
+  played effects has one sample that no played effect uses -- 0
+  `SE_accept_choice`, 106 `SE_go_back`, 101 `SE_gen_but_01`, 264
+  `SE_win_race`, 181 `SE_skid_02`, 171 `SE_ptero_cry`, 153 `SE_monorail`,
+  196 `SE_stone_rumble`, 55 `SE_DiddyScream`, 203 `SE_Taj_ComeWithMe`, 211
+  `SE_Taj_SelectAChallenge`, 213 `SE_Taj_WelcomeIWill`, 25 `SE_by_plane_01`,
+  148 `SE_Magna_Missile`, 14 `SE_Boost_Vortex`, 241 `SE_Trickster_Mine`, 195
+  `SE_Stealth_Shield`. They do go into the reduced bank of the scenes that
+  load the effect, but nothing triggers them.
 
 `WAVE_BGM` (1004 samples), checked by following the archive's own
 references (`tools/sdat.py <ver> unused` reproduces it):
@@ -757,9 +809,29 @@ references (`tools/sdat.py <ver> unused` reproduces it):
 
 | # | name | INFO record | use |
 |---|---|---|---|
-| player 0 | `PLAYER_BGM` | max 8 sequences, channel mask 0, heap 0 | all 126 sequences name it; `Bgm_Play` starts on player 0 |
-| player 1 | `PLAYER_SE` | max 16 sequences, channel mask 0, heap 0 | named by all 291 `SEQ_SE` records, but `SeSlot_Play` passes player `0x10 + slot` explicitly (tentative: whether the SDAT player record is applied at all -- `NNS_SndArcPlayerSetup` is only called from `DWCi_SNDlInit`) |
+| player 0 | `PLAYER_BGM` | max 8 sequences, channel mask 0, heap 0 | **record unused**: all 126 sequences name it, but `Bgm_Play` passes player 0 explicitly and the record is never applied (see below) |
+| player 1 | `PLAYER_SE` | max 16 sequences, channel mask 0, heap 0 | **record unused**: named by all 291 `SEQ_SE` records, but `SeSlot_Play` passes player `0x10 + slot` explicitly, nothing ever plays on player 1, and the record is never applied (see below) |
 | group 0 | `GROUP_STATIC` | **0 entries** | **unused** -- empty, and the code has no group load |
+
+The SDAT player block is read only by `NNS_SndArcGetPlayerInfo`, whose
+only caller is `NNS_SndArcPlayerSetup` (`0x0206E490`); that is called once,
+by `DWCi_SNDlInit` (ov05), for the Wi-Fi utility's own archive
+(`sound/sound_data.sdat.l`, loaded with `NNS_SndArcInitOnMemory`).
+`Sound_Init` opens `sound_data.sdat` with `NNS_SndArcInit` and never calls
+`PlayerSetup`, so neither record is applied. All 32 players keep what
+`NNSi_SndPlayerInit` (`0x0206CEEC`, via `NNS_SndInit` from
+`Sound_InitDriver`) gives them: 1 playable sequence, no player heap, volume
+127. Players 16-31 -- one per SE slot -- are never changed afterwards
+(`NNS_SndPlayerSetAllocatableChannel` and `NNS_SndPlayerCreateHeap` are only
+called by `PlayerSetup`). The only other setting is made by hand in
+`SoundTransfer_OnReceived` (`0x0201C628`, stage 5, after a wireless
+data-transfer client has received and relocated the host's sound heap):
+`NNS_SndPlayerSetPlayableSeqCount(0, 1)` and `(1, 16)` -- `PLAYER_SE`'s 16
+for player 1, which nothing plays on. The record fields player number and
+player priority are also ignored: `NNS_SndArcPlayerStartSeqArcEx` falls
+back to them only for negative arguments, and `SeSlot_Play` /
+`SeSlot_UpdateAll` always pass them (`Bgm_Play` likewise passes player 0
+and priority `0x7F` to `NNS_SndArcPlayerStartSeq`).
 
 No streams: the STRM block is empty and the SDK stream code linked into
 ARM9 (`NNSi_SndArcStrmMain` ...) is never started by game code.

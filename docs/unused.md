@@ -327,15 +327,22 @@ sound effect only if a reachable level's `.lev` list loads it, so
   22, 38, 59, 75, 90, 95, 116-118, 125 and the screams exist only in
   `SFXTESTLEVEL.lev`; 86, 98, 107, 108, 114, 277 also in other unreachable
   test manifests; 238, 240-245, 273, 274, 276 in no manifest at all.
-- **Effects loaded but with no identified player (17, tentative)**: 0
+- **Effects loaded but never played (17)**: 0
   `SE_accept_choice`, 1 `SE_go_back`, 5 `SE_gen_but_01`, 9 `SE_win_race`,
   15 `SE_skid_02`, 62 `SE_ptero_cry`, 66 `SE_monorail`, 67
   `SE_stone_rumble`, 135 `SE_DiddyScream`, 216 `SE_Taj_ComeWithMe`, 218
   `SE_Taj_SelectAChallenge`, 220 `SE_Taj_WelcomeIWill`, 224
   `SE_by_plane_01`, 235 `SE_Magna_Missile`, 236 `SE_Boost_Vortex`, 237
-  `SE_Trickster_Mine`, 239 `SE_Stealth_Shield`.
-- **`WAVE_SE` samples (42)**: 102, 263, 274 (in no effect's instruments)
-  and the 39 samples of never-loaded effects listed above.
+  `SE_Trickster_Mine`, 239 `SE_Stealth_Shield`. Proof: every path to
+  `SeSlot_Play` was followed (279 play calls, 233 constant, 42 traced to
+  tables, placements and RNG choices) and none produces these IDs.
+- **`WAVE_SE` samples (59)**: 102, 263, 274 (in no effect's instruments),
+  the 39 samples of never-loaded effects listed above, and the 17 samples
+  owned by the loaded-but-never-played effects (0, 14, 25, 55, 101, 106,
+  148, 153, 171, 181, 195, 196, 203, 211, 213, 241, 264).
+- **SDAT player records**: `PLAYER_BGM` and `PLAYER_SE` are never applied
+  (`NNS_SndArcPlayerSetup` only runs on the Wi-Fi utility's own archive);
+  BGM plays on player 0 and effects on players 16-31 with SDK defaults.
 - **`GROUP_STATIC`**: empty group.
 - **Code**: `MusicChangeAction` (zone-triggered music change, vtable
   `0x02095FA8` unreferenced).
