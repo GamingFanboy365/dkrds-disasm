@@ -219,8 +219,8 @@ ov02_data_020f0fb4: @ 0x020f0fb4
 ov02_data_020f0fb8: @ 0x020f0fb8
 	.word 0x00000129
 
-	thumb_func_start MpTrackPage_Callback1
-MpTrackPage_Callback1: @ 0x020f0fbc
+	thumb_func_start MpTrackPage_OnNavigateMsg
+MpTrackPage_OnNavigateMsg: @ 0x020f0fbc
 	ldrb r2, [r1, #1]
 	ldr r1, ov02_data_020f0fc4 @ =0x00004914
 	str r2, [r0, r1]
@@ -228,8 +228,8 @@ MpTrackPage_Callback1: @ 0x020f0fbc
 ov02_data_020f0fc4: @ 0x020f0fc4
 	.word 0x00004914
 
-	thumb_func_start MpTrackPage_Callback2
-MpTrackPage_Callback2: @ 0x020f0fc8
+	thumb_func_start MpTrackPage_OnTrackMsg
+MpTrackPage_OnTrackMsg: @ 0x020f0fc8
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	ldr r1, ov02_data_020f1034 @ =0x027e0b94
@@ -505,9 +505,9 @@ ov02_data_020f11f4: @ 0x020f11f4
 ov02_data_020f11f8: @ 0x020f11f8
 	.word 0x027e0bc0
 ov02_data_020f11fc: @ 0x020f11fc
-	.word MpVehiclePage_Callback1
+	.word MpVehiclePage_OnNavigateMsg
 ov02_data_020f1200: @ 0x020f1200
-	.word MpVehiclePage_Callback2
+	.word MpVehiclePage_OnVehicleMsg
 ov02_data_020f1204: @ 0x020f1204
 	.word 0x027e0b94
 ov02_data_020f1208: @ 0x020f1208
@@ -596,9 +596,9 @@ ov02_data_020f12b8: @ 0x020f12b8
 ov02_data_020f12bc: @ 0x020f12bc
 	.word 0x027e0bc0
 ov02_data_020f12c0: @ 0x020f12c0
-	.word MpVehiclePage_Callback1
+	.word MpVehiclePage_OnNavigateMsg
 ov02_data_020f12c4: @ 0x020f12c4
-	.word MpVehiclePage_Callback2
+	.word MpVehiclePage_OnVehicleMsg
 
 	thumb_func_start MpVehiclePage_SetupDisplay
 MpVehiclePage_SetupDisplay: @ 0x020f12c8
@@ -1407,8 +1407,8 @@ ov02_data_020f18f8: @ 0x020f18f8
 ov02_data_020f18fc: @ 0x020f18fc
 	.word 0x027e0bb4
 
-	thumb_func_start MpVehiclePage_Callback1
-MpVehiclePage_Callback1: @ 0x020f1900
+	thumb_func_start MpVehiclePage_OnNavigateMsg
+MpVehiclePage_OnNavigateMsg: @ 0x020f1900
 	ldrb r2, [r1, #1]
 	ldr r1, ov02_data_020f1908 @ =0x00004914
 	str r2, [r0, r1]
@@ -1416,8 +1416,8 @@ MpVehiclePage_Callback1: @ 0x020f1900
 ov02_data_020f1908: @ 0x020f1908
 	.word 0x00004914
 
-	thumb_func_start MpVehiclePage_Callback2
-MpVehiclePage_Callback2: @ 0x020f190c
+	thumb_func_start MpVehiclePage_OnVehicleMsg
+MpVehiclePage_OnVehicleMsg: @ 0x020f190c
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	ldr r1, ov02_data_020f1950 @ =0x027e0b94
@@ -4148,8 +4148,8 @@ LobbyPlayerList_ReleaseModel: @ 0x020f2e4c
 ov02_data_020f2e64: @ 0x020f2e64
 	.word 0x027e0ba4
 
-	thumb_func_start LobbyPlayerList_Vfunc0C
-LobbyPlayerList_Vfunc0C: @ 0x020f2e68
+	thumb_func_start LobbyPlayerList_SpawnModel
+LobbyPlayerList_SpawnModel: @ 0x020f2e68
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r5, r0, #0
@@ -4795,8 +4795,8 @@ LobbySync_HasAllPlayerInfo: @ 0x020f3338
 	movs r0, #1
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start LobbySync_Vfunc0C
-LobbySync_Vfunc0C: @ 0x020f3368
+	thumb_func_start LobbySync_DeletePlayerLists
+LobbySync_DeletePlayerLists: @ 0x020f3368
 	push {r4, r5, r6, lr}
 	movs r4, #0
 	adds r5, r0, #0
@@ -4889,7 +4889,7 @@ LobbySync_FillLocal: @ 0x020f338c
 	strb r0, [r6, r4]
 	ldr r0, ov02_data_020f3478 @ =0x020d3de8
 	movs r1, #0
-	bl Progress_GetField10E
+	bl Progress_GetHubVehicle
 	adds r1, r5, r4
 	adds r1, #0x3c
 	strb r0, [r1]
@@ -4941,8 +4941,8 @@ ov02_data_020f3474: @ 0x020f3474
 ov02_data_020f3478: @ 0x020f3478
 	.word 0x020d3de8
 
-	thumb_func_start LobbySync_Vfunc14
-LobbySync_Vfunc14: @ 0x020f347c
+	thumb_func_start LobbySync_ReleaseModels
+LobbySync_ReleaseModels: @ 0x020f347c
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r4, #0

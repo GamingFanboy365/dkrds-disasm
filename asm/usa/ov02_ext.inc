@@ -164,9 +164,9 @@
 	.thumb_set Object_StateJustEntered, 0x0200e549
 	.thumb_set Object_SetState, 0x0200e569
 	.thumb_set Object_Destroy, 0x0200e589
-	.thumb_set Object_Vfunc14, 0x0200e669
-	.thumb_set Object_Vfunc10, 0x0200e66d
-	.thumb_set Object_Vfunc18, 0x0200e6ad
+	.thumb_set Object_OnCollide, 0x0200e669
+	.thumb_set Object_OnColliderMoved, 0x0200e66d
+	.thumb_set Object_Activate, 0x0200e6ad
 	.thumb_set Object_HandleMessage, 0x0200e6b1
 	.thumb_set Object_Dtor, 0x0200e771
 	.thumb_set Object_GetSegments, 0x0200e7a5
@@ -181,7 +181,7 @@
 	.thumb_set ObjectManager_FindNext, 0x0200efe5
 	.thumb_set AnimObject_Ctor, 0x0200f2c5
 	.thumb_set AnimObject_DrawTransformed, 0x0200f2f9
-	.thumb_set AnimObject_Vfunc3C, 0x0200f445
+	.thumb_set AnimObject_DrawModel, 0x0200f445
 	.thumb_set DrawObject_Draw, 0x0200f4a5
 	.thumb_set AnimObject_Draw, 0x0200f4c9
 	.set Math_Clamp, 0x0200fec4
@@ -358,21 +358,21 @@
 	.thumb_set Progress_ResetAll, 0x0203f8d1
 	.thumb_set Progress_ResetGameData, 0x0203f921
 	.thumb_set Progress_SetNibble00, 0x0203fa0d
-	.thumb_set Progress_GetField00, 0x0203fab1
+	.thumb_set Progress_GetTrophyGrades, 0x0203fab1
 	.thumb_set Progress_IsWorldUnlocked, 0x0203fad5
 	.thumb_set Progress_CountFlags25, 0x0203fbdd
-	.thumb_set Progress_GetField22, 0x0203fc4d
+	.thumb_set Progress_GetIntroStage, 0x0203fc4d
 	.thumb_set Progress_HasFlag4000OrA2Started, 0x0203fd21
 	.thumb_set Progress_HasMiscFlags, 0x0203fd59
 	.thumb_set Progress_HasHubFlag, 0x0203fda1
 	.thumb_set Progress_GetRankF4, 0x0203ff15
 	.thumb_set Progress_HasBit2C, 0x0203ffe5
 	.thumb_set Progress_HasBit38, 0x02040019
-	.thumb_set Progress_GetField40, 0x0204003d
+	.thumb_set Progress_GetGameTime, 0x0204003d
 	.thumb_set Progress_IsAdventure2Started, 0x020401c9
 	.thumb_set Progress_SetCurrentHub, 0x020401d1
 	.thumb_set Progress_GetCurrentHub, 0x02040211
-	.thumb_set Progress_GetField10E, 0x02040261
+	.thumb_set Progress_GetHubVehicle, 0x02040261
 	.thumb_set Save_LoadSystemOrError, 0x02040445
 	.thumb_set Save_IsSystemLoaded, 0x020404b1
 	.thumb_set Save_LoadGameSlotAndApply, 0x02040541

@@ -7632,7 +7632,7 @@ CutStory_Run: @ 0x020e5c3c
 	beq .Lov04_020e5c66
 	ldr r0, ov04_data_020e5c90 @ =0x020d14bc
 	movs r1, #1
-	bl Progress_SetField22
+	bl Progress_SetIntroStage
 	ldr r0, ov04_data_020e5c94 @ =0x020d0c04
 	movs r1, #1
 	strb r1, [r0]

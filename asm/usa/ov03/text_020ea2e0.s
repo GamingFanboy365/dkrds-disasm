@@ -186,8 +186,8 @@ ov03_data_020ea444: @ 0x020ea444
 ov03_data_020ea448: @ 0x020ea448
 	.word 0x00000578
 
-	thumb_func_start BubblerMine_Callback1
-BubblerMine_Callback1: @ 0x020ea44c
+	thumb_func_start BubblerMine_OnCollide
+BubblerMine_OnCollide: @ 0x020ea44c
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -396,13 +396,13 @@ ov03_data_020ea5d4: @ 0x020ea5d4
 ov03_data_020ea5d8: @ 0x020ea5d8
 	.word ov03_data_020eff48
 
-	thumb_func_start BubblerMine_State1
-BubblerMine_State1: @ 0x020ea5dc
+	thumb_func_start BubblerMine_StateIdle
+BubblerMine_StateIdle: @ 0x020ea5dc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start BubblerMine_State2
-BubblerMine_State2: @ 0x020ea5e0
+	thumb_func_start BubblerMine_StateFlying
+BubblerMine_StateFlying: @ 0x020ea5e0
 	push {r4, r5, lr}
 	sub sp, #0x34
 	adds r5, r0, #0
@@ -572,8 +572,8 @@ ov03_data_020ea738: @ 0x020ea738
 ov03_data_020ea73c: @ 0x020ea73c
 	.word 0x00001333
 
-	thumb_func_start BubblerMine_State3
-BubblerMine_State3: @ 0x020ea740
+	thumb_func_start BubblerMine_StateDestroy
+BubblerMine_StateDestroy: @ 0x020ea740
 	ldr r3, ov03_data_020ea744 @ =0x0200e589
 	bx r3
 ov03_data_020ea744: @ 0x020ea744
@@ -674,8 +674,8 @@ ov03_data_020ea7f8: @ 0x020ea7f8
 ov03_data_020ea7fc: @ 0x020ea7fc
 	.word BubblerMine_Draw
 
-	thumb_func_start thunk_BubblerMine_Callback1
-thunk_BubblerMine_Callback1: @ 0x020ea800
+	thumb_func_start thunk_BubblerMine_OnCollide
+thunk_BubblerMine_OnCollide: @ 0x020ea800
 	push {r2}
 	ldr r2, ov03_data_020ea814 @ =0xffffff5c
 	adds r0, r2, r0
@@ -689,7 +689,7 @@ thunk_BubblerMine_Callback1: @ 0x020ea800
 ov03_data_020ea814: @ 0x020ea814
 	.word 0xffffff5c
 ov03_data_020ea818: @ 0x020ea818
-	.word BubblerMine_Callback1
+	.word BubblerMine_OnCollide
 
 	thumb_func_start thunk_BubblerMine_Draw_2
 thunk_BubblerMine_Draw_2: @ 0x020ea81c
@@ -961,8 +961,8 @@ ov03_data_020ea9f4: @ 0x020ea9f4
 ov03_data_020ea9f8: @ 0x020ea9f8
 	.word 0x0000107c
 
-	thumb_func_start BossRaceCar_VfuncF4
-BossRaceCar_VfuncF4: @ 0x020ea9fc
+	thumb_func_start BossRaceCar_UpdateControllerInput
+BossRaceCar_UpdateControllerInput: @ 0x020ea9fc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x5c
 	adds r5, r0, #0
@@ -1325,17 +1325,17 @@ ov03_data_020eacb4: @ 0x020eacb4
 ov03_data_020eacb8: @ 0x020eacb8
 	.word 0x000007fc
 
-	thumb_func_start TouchSteerControl_Vfunc24
-TouchSteerControl_Vfunc24: @ 0x020eacbc
+	thumb_func_start TouchSteerControl_IsAcceleratePressed
+TouchSteerControl_IsAcceleratePressed: @ 0x020eacbc
 	movs r0, #0
 	bx lr
 
-	thumb_func_start BossRaceCar_Vfunc14
-BossRaceCar_Vfunc14: @ 0x020eacc0
+	thumb_func_start BossRaceCar_OnCollide
+BossRaceCar_OnCollide: @ 0x020eacc0
 	ldr r3, ov03_data_020eacc4 @ =0x02029c51
 	bx r3
 ov03_data_020eacc4: @ 0x020eacc4
-	.word CarRacer_Vfunc14
+	.word CarRacer_OnCollide
 
 	thumb_func_start BossRaceCar_Update
 BossRaceCar_Update: @ 0x020eacc8
@@ -1373,18 +1373,18 @@ ov03_data_020ead00: @ 0x020ead00
 ov03_data_020ead04: @ 0x020ead04
 	.word 0x00001064
 
-	thumb_func_start BossRaceCar_Vfunc1C
-BossRaceCar_Vfunc1C: @ 0x020ead08
+	thumb_func_start BossRaceCar_HandleMessage
+BossRaceCar_HandleMessage: @ 0x020ead08
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start BossRaceHovercraft_Vfunc78
-BossRaceHovercraft_Vfunc78: @ 0x020ead0c
+	thumb_func_start BossRaceHovercraft_GetAiNodeIdMax
+BossRaceHovercraft_GetAiNodeIdMax: @ 0x020ead0c
 	movs r0, #0x63
 	bx lr
 
-	thumb_func_start BossRaceHovercraft_Vfunc74
-BossRaceHovercraft_Vfunc74: @ 0x020ead10
+	thumb_func_start BossRaceHovercraft_GetAiNodeIdMin
+BossRaceHovercraft_GetAiNodeIdMin: @ 0x020ead10
 	movs r0, #0
 	bx lr
 
@@ -1393,8 +1393,8 @@ BossRaceHovercraft_Vfunc48: @ 0x020ead14
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start BossRaceHovercraft_Vfunc44
-BossRaceHovercraft_Vfunc44: @ 0x020ead18
+	thumb_func_start BossRaceHovercraft_ClearVelocity
+BossRaceHovercraft_ClearVelocity: @ 0x020ead18
 	movs r2, #0x56
 	lsls r2, r2, #2
 	movs r3, #0
@@ -1406,8 +1406,8 @@ BossRaceHovercraft_Vfunc44: @ 0x020ead18
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start BossRaceCar_Vfunc40
-BossRaceCar_Vfunc40: @ 0x020ead2c
+	thumb_func_start BossRaceCar_SetAiSpeed
+BossRaceCar_SetAiSpeed: @ 0x020ead2c
 	ldr r2, ov03_data_020ead34 @ =0x00001030
 	str r1, [r0, r2]
 	bx lr
@@ -1415,29 +1415,29 @@ BossRaceCar_Vfunc40: @ 0x020ead2c
 ov03_data_020ead34: @ 0x020ead34
 	.word 0x00001030
 
-	thumb_func_start BossRaceCar_Vfunc9C
-BossRaceCar_Vfunc9C: @ 0x020ead38
+	thumb_func_start BossRaceCar_GetWorldSphereRadius
+BossRaceCar_GetWorldSphereRadius: @ 0x020ead38
 	ldr r0, ov03_data_020ead3c @ =0x00000785
 	bx lr
 ov03_data_020ead3c: @ 0x020ead3c
 	.word 0x00000785
 
-	thumb_func_start BossRaceCar_Vfunc98
-BossRaceCar_Vfunc98: @ 0x020ead40
+	thumb_func_start BossRaceCar_GetCollider534Radius
+BossRaceCar_GetCollider534Radius: @ 0x020ead40
 	ldr r0, ov03_data_020ead44 @ =0x00000666
 	bx lr
 ov03_data_020ead44: @ 0x020ead44
 	.word 0x00000666
 
-	thumb_func_start BossRaceCar_Vfunc94
-BossRaceCar_Vfunc94: @ 0x020ead48
+	thumb_func_start BossRaceCar_GetCollider4E4Radius
+BossRaceCar_GetCollider4E4Radius: @ 0x020ead48
 	ldr r0, ov03_data_020ead4c @ =0x000004cd
 	bx lr
 ov03_data_020ead4c: @ 0x020ead4c
 	.word 0x000004cd
 
-	thumb_func_start BossRaceCar_Vfunc90
-BossRaceCar_Vfunc90: @ 0x020ead50
+	thumb_func_start BossRaceCar_GetBodyColliderRadius
+BossRaceCar_GetBodyColliderRadius: @ 0x020ead50
 	ldr r0, ov03_data_020ead54 @ =0x00000666
 	bx lr
 ov03_data_020ead54: @ 0x020ead54
@@ -1603,8 +1603,8 @@ BossRaceHovercraft_SetSteerTarget: @ 0x020eae40
 ov03_data_020eae80: @ 0x020eae80
 	.word 0x00000918
 
-	thumb_func_start BossRaceHovercraft_VfuncF4
-BossRaceHovercraft_VfuncF4: @ 0x020eae84
+	thumb_func_start BossRaceHovercraft_UpdateControllerInput
+BossRaceHovercraft_UpdateControllerInput: @ 0x020eae84
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x5d
@@ -1823,8 +1823,8 @@ ov03_data_020eb008: @ 0x020eb008
 ov03_data_020eb00c: @ 0x020eb00c
 	.word 0x0000017b
 
-	thumb_func_start BossRaceHovercraft_Vfunc1C
-BossRaceHovercraft_Vfunc1C: @ 0x020eb010
+	thumb_func_start BossRaceHovercraft_HandleMessage
+BossRaceHovercraft_HandleMessage: @ 0x020eb010
 	bx lr
 	.byte 0x00, 0x00
 
@@ -2192,34 +2192,34 @@ ov03_data_020eb2cc: @ 0x020eb2cc
 ov03_data_020eb2d0: @ 0x020eb2d0
 	.word 0x000009c4
 
-	thumb_func_start TouchSteerControl_Vfunc3C
-TouchSteerControl_Vfunc3C: @ 0x020eb2d4
+	thumb_func_start TouchSteerControl_StartLockout
+TouchSteerControl_StartLockout: @ 0x020eb2d4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start BossRaceHovercraft_Vfunc9C
-BossRaceHovercraft_Vfunc9C: @ 0x020eb2d8
+	thumb_func_start BossRaceHovercraft_GetWorldSphereRadius
+BossRaceHovercraft_GetWorldSphereRadius: @ 0x020eb2d8
 	ldr r0, ov03_data_020eb2dc @ =0x00000852
 	bx lr
 ov03_data_020eb2dc: @ 0x020eb2dc
 	.word 0x00000852
 
-	thumb_func_start BossRaceHovercraft_Vfunc98
-BossRaceHovercraft_Vfunc98: @ 0x020eb2e0
+	thumb_func_start BossRaceHovercraft_GetCollider534Radius
+BossRaceHovercraft_GetCollider534Radius: @ 0x020eb2e0
 	ldr r0, ov03_data_020eb2e4 @ =0x00000666
 	bx lr
 ov03_data_020eb2e4: @ 0x020eb2e4
 	.word 0x00000666
 
-	thumb_func_start BossRaceHovercraft_Vfunc94
-BossRaceHovercraft_Vfunc94: @ 0x020eb2e8
+	thumb_func_start BossRaceHovercraft_GetCollider4E4Radius
+BossRaceHovercraft_GetCollider4E4Radius: @ 0x020eb2e8
 	ldr r0, ov03_data_020eb2ec @ =0x000004cd
 	bx lr
 ov03_data_020eb2ec: @ 0x020eb2ec
 	.word 0x000004cd
 
-	thumb_func_start BossRaceHovercraft_Vfunc90
-BossRaceHovercraft_Vfunc90: @ 0x020eb2f0
+	thumb_func_start BossRaceHovercraft_GetBodyColliderRadius
+BossRaceHovercraft_GetBodyColliderRadius: @ 0x020eb2f0
 	ldr r0, ov03_data_020eb2f4 @ =0x00000666
 	bx lr
 ov03_data_020eb2f4: @ 0x020eb2f4
@@ -2349,8 +2349,8 @@ BossRacePlane_Autopilot: @ 0x020eb394
 ov03_data_020eb3d8: @ 0x020eb3d8
 	.word 0x00000d84
 
-	thumb_func_start BossRacePlane_VfuncF4
-BossRacePlane_VfuncF4: @ 0x020eb3dc
+	thumb_func_start BossRacePlane_UpdateControllerInput
+BossRacePlane_UpdateControllerInput: @ 0x020eb3dc
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #0x5d
@@ -2570,8 +2570,8 @@ ov03_data_020eb564: @ 0x020eb564
 ov03_data_020eb568: @ 0x020eb568
 	.word 0x00000177
 
-	thumb_func_start BossRacePlane_Vfunc14
-BossRacePlane_Vfunc14: @ 0x020eb56c
+	thumb_func_start BossRacePlane_OnCollide
+BossRacePlane_OnCollide: @ 0x020eb56c
 	push {r4, lr}
 	ldr r2, [r1, #0x20]
 	adds r4, r0, #0
@@ -2637,7 +2637,7 @@ BossRacePlane_Vfunc14: @ 0x020eb56c
 	str r1, [r4, r0]
 	pop {r4, pc}
 .Lov03_020eb5ee:
-	bl PlaneRacer_Vfunc14
+	bl PlaneRacer_OnCollide
 .Lov03_020eb5f2:
 	pop {r4, pc}
 ov03_data_020eb5f4: @ 0x020eb5f4
@@ -2677,46 +2677,46 @@ ov03_data_020eb630: @ 0x020eb630
 ov03_data_020eb634: @ 0x020eb634
 	.word 0x027e0bb4
 
-	thumb_func_start BossRacePlane_Vfunc1C
-BossRacePlane_Vfunc1C: @ 0x020eb638
+	thumb_func_start BossRacePlane_HandleMessage
+BossRacePlane_HandleMessage: @ 0x020eb638
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start BossRacePlane_Vfunc9C
-BossRacePlane_Vfunc9C: @ 0x020eb63c
+	thumb_func_start BossRacePlane_GetWorldSphereRadius
+BossRacePlane_GetWorldSphereRadius: @ 0x020eb63c
 	movs r0, #2
 	lsls r0, r0, #0xa
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start BossRacePlane_Vfunc98
-BossRacePlane_Vfunc98: @ 0x020eb644
+	thumb_func_start BossRacePlane_GetCollider534Radius
+BossRacePlane_GetCollider534Radius: @ 0x020eb644
 	ldr r0, ov03_data_020eb648 @ =0x00000a66
 	bx lr
 ov03_data_020eb648: @ 0x020eb648
 	.word 0x00000a66
 
-	thumb_func_start BossRacePlane_Vfunc94
-BossRacePlane_Vfunc94: @ 0x020eb64c
+	thumb_func_start BossRacePlane_GetCollider4E4Radius
+BossRacePlane_GetCollider4E4Radius: @ 0x020eb64c
 	ldr r0, ov03_data_020eb650 @ =0x00000666
 	bx lr
 ov03_data_020eb650: @ 0x020eb650
 	.word 0x00000666
 
-	thumb_func_start BossRacePlane_Vfunc90
-BossRacePlane_Vfunc90: @ 0x020eb654
+	thumb_func_start BossRacePlane_GetBodyColliderRadius
+BossRacePlane_GetBodyColliderRadius: @ 0x020eb654
 	ldr r0, ov03_data_020eb658 @ =0x00000a66
 	bx lr
 ov03_data_020eb658: @ 0x020eb658
 	.word 0x00000a66
 
-	thumb_func_start BossRacePlane_Vfunc78
-BossRacePlane_Vfunc78: @ 0x020eb65c
+	thumb_func_start BossRacePlane_GetAiNodeIdMax
+BossRacePlane_GetAiNodeIdMax: @ 0x020eb65c
 	movs r0, #0xc8
 	bx lr
 
-	thumb_func_start BossRacePlane_Vfunc74
-BossRacePlane_Vfunc74: @ 0x020eb660
+	thumb_func_start BossRacePlane_GetAiNodeIdMin
+BossRacePlane_GetAiNodeIdMin: @ 0x020eb660
 	movs r0, #0x64
 	bx lr
 
@@ -3103,8 +3103,8 @@ ov03_data_020eb958: @ 0x020eb958
 ov03_data_020eb95c: @ 0x020eb95c
 	.word ov03_data_020f0318
 
-	thumb_func_start TouchPathControl_Vfunc50
-TouchPathControl_Vfunc50: @ 0x020eb960
+	thumb_func_start TouchPathControl_SetRaceMode
+TouchPathControl_SetRaceMode: @ 0x020eb960
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -3618,8 +3618,8 @@ ov03_data_020ebd00: @ 0x020ebd00
 ov03_data_020ebd04: @ 0x020ebd04
 	.word 0x00000397
 
-	thumb_func_start TouchPathControl_Vfunc24
-TouchPathControl_Vfunc24: @ 0x020ebd08
+	thumb_func_start TouchPathControl_IsAcceleratePressed
+TouchPathControl_IsAcceleratePressed: @ 0x020ebd08
 	ldr r1, [r0, #0x4c]
 	cmp r1, #1
 	bne .Lov03_020ebd22
@@ -4510,8 +4510,8 @@ ov03_data_020ec3a4: @ 0x020ec3a4
 ov03_data_020ec3a8: @ 0x020ec3a8
 	.word 0x020f08e4
 
-	thumb_func_start TouchPathControl_State2
-TouchPathControl_State2: @ 0x020ec3ac
+	thumb_func_start TouchPathControl_StateIdle
+TouchPathControl_StateIdle: @ 0x020ec3ac
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -4675,8 +4675,8 @@ ov03_data_020ec4f4: @ 0x020ec4f4
 ov03_data_020ec4f8: @ 0x020ec4f8
 	.word ov03_data_020f02f8
 
-	thumb_func_start TouchPathControl_State3
-TouchPathControl_State3: @ 0x020ec4fc
+	thumb_func_start TouchPathControl_StateDrawPath
+TouchPathControl_StateDrawPath: @ 0x020ec4fc
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -4790,8 +4790,8 @@ ov03_data_020ec5d8: @ 0x020ec5d8
 ov03_data_020ec5dc: @ 0x020ec5dc
 	.word ov03_data_020f0310
 
-	thumb_func_start TouchPathControl_State4
-TouchPathControl_State4: @ 0x020ec5e0
+	thumb_func_start TouchPathControl_StateButton
+TouchPathControl_StateButton: @ 0x020ec5e0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -4929,8 +4929,8 @@ ov03_data_020ec6e8: @ 0x020ec6e8
 ov03_data_020ec6ec: @ 0x020ec6ec
 	.word ov03_data_020f0328
 
-	thumb_func_start TouchPathControl_State5
-TouchPathControl_State5: @ 0x020ec6f0
+	thumb_func_start TouchPathControl_StateFlickMine
+TouchPathControl_StateFlickMine: @ 0x020ec6f0
 	push {r4, r5, lr}
 	sub sp, #0x1c
 	adds r5, r0, #0
@@ -5046,8 +5046,8 @@ ov03_data_020ec7d8: @ 0x020ec7d8
 ov03_data_020ec7dc: @ 0x020ec7dc
 	.word ov03_data_020f0330
 
-	thumb_func_start TouchPathControl_Vfunc28
-TouchPathControl_Vfunc28: @ 0x020ec7e0
+	thumb_func_start TouchPathControl_GetInput
+TouchPathControl_GetInput: @ 0x020ec7e0
 	push {r4, r5, r6, r7}
 	movs r4, #0xe5
 	lsls r4, r4, #2
@@ -5088,8 +5088,8 @@ TouchPathControl_Vfunc28: @ 0x020ec7e0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start TouchPathControl_Vfunc30
-TouchPathControl_Vfunc30: @ 0x020ec82c
+	thumb_func_start TouchPathControl_GetTappedObject
+TouchPathControl_GetTappedObject: @ 0x020ec82c
 	movs r1, #0xee
 	lsls r1, r1, #2
 	ldr r3, [r0, r1]
@@ -5099,8 +5099,8 @@ TouchPathControl_Vfunc30: @ 0x020ec82c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start TouchPathControl_Vfunc34
-TouchPathControl_Vfunc34: @ 0x020ec83c
+	thumb_func_start TouchPathControl_GetDoubleTappedObject
+TouchPathControl_GetDoubleTappedObject: @ 0x020ec83c
 	movs r1, #0xef
 	lsls r1, r1, #2
 	ldr r3, [r0, r1]
@@ -5110,8 +5110,8 @@ TouchPathControl_Vfunc34: @ 0x020ec83c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start TouchPathControl_Vfunc38
-TouchPathControl_Vfunc38: @ 0x020ec84c
+	thumb_func_start TouchPathControl_GetFlickedObject
+TouchPathControl_GetFlickedObject: @ 0x020ec84c
 	cmp r1, #0
 	beq .Lov03_020ec858
 	movs r3, #0x37
@@ -5135,8 +5135,8 @@ TouchPathControl_Vfunc38: @ 0x020ec84c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start TouchPathControl_Vfunc4C
-TouchPathControl_Vfunc4C: @ 0x020ec874
+	thumb_func_start TouchPathControl_Stop
+TouchPathControl_Stop: @ 0x020ec874
 	adds r1, r0, #0
 	movs r2, #1
 	adds r1, #0x47
@@ -5154,8 +5154,8 @@ ov03_data_020ec88c: @ 0x020ec88c
 ov03_data_020ec890: @ 0x020ec890
 	.word TouchPathControl_StopDrawSound
 
-	thumb_func_start TouchPathControl_Vfunc3C
-TouchPathControl_Vfunc3C: @ 0x020ec894
+	thumb_func_start TouchPathControl_StartLockout
+TouchPathControl_StartLockout: @ 0x020ec894
 	movs r1, #0xdf
 	movs r2, #0x4b
 	lsls r1, r1, #2
@@ -5165,8 +5165,8 @@ TouchPathControl_Vfunc3C: @ 0x020ec894
 	strb r2, [r0, r1]
 	bx lr
 
-	thumb_func_start TouchPathControl_Vfunc40
-TouchPathControl_Vfunc40: @ 0x020ec8a4
+	thumb_func_start TouchPathControl_Activate
+TouchPathControl_Activate: @ 0x020ec8a4
 	ldr r1, ov03_data_020ec8b0 @ =0x00000391
 	movs r2, #1
 	strb r2, [r0, r1]
@@ -5176,8 +5176,8 @@ TouchPathControl_Vfunc40: @ 0x020ec8a4
 ov03_data_020ec8b0: @ 0x020ec8b0
 	.word 0x00000391
 
-	thumb_func_start TouchPathControl_Vfunc48
-TouchPathControl_Vfunc48: @ 0x020ec8b4
+	thumb_func_start TouchPathControl_Deactivate
+TouchPathControl_Deactivate: @ 0x020ec8b4
 	ldr r1, ov03_data_020ec8c0 @ =0x00000391
 	movs r2, #0
 	strb r2, [r0, r1]
@@ -5187,18 +5187,18 @@ TouchPathControl_Vfunc48: @ 0x020ec8b4
 ov03_data_020ec8c0: @ 0x020ec8c0
 	.word 0x00000391
 
-	thumb_func_start TouchPathControl_Vfunc2C
-TouchPathControl_Vfunc2C: @ 0x020ec8c4
+	thumb_func_start TouchPathControl_GetVerticalAmount
+TouchPathControl_GetVerticalAmount: @ 0x020ec8c4
 	movs r0, #0
 	bx lr
 
-	thumb_func_start TouchPathControl_Vfunc44
-TouchPathControl_Vfunc44: @ 0x020ec8c8
+	thumb_func_start TouchPathControl_OnRaceStart
+TouchPathControl_OnRaceStart: @ 0x020ec8c8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start TouchPathControl_Vfunc20
-TouchPathControl_Vfunc20: @ 0x020ec8cc
+	thumb_func_start TouchPathControl_IsBrakePressed
+TouchPathControl_IsBrakePressed: @ 0x020ec8cc
 	ldr r1, ov03_data_020ec8d4 @ =0x00000392
 	ldrb r0, [r0, r1]
 	bx lr
@@ -5551,8 +5551,8 @@ TouchSteerControl_Update: @ 0x020ecb3c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start TouchSteerControl_State1
-TouchSteerControl_State1: @ 0x020ecb84
+	thumb_func_start TouchSteerControl_StateWaitTouch
+TouchSteerControl_StateWaitTouch: @ 0x020ecb84
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -5596,8 +5596,8 @@ TouchSteerControl_State1: @ 0x020ecb84
 ov03_data_020ecbd8: @ 0x020ecbd8
 	.word ov03_data_020f039c
 
-	thumb_func_start TouchSteerControl_State2
-TouchSteerControl_State2: @ 0x020ecbdc
+	thumb_func_start TouchSteerControl_StateSteer
+TouchSteerControl_StateSteer: @ 0x020ecbdc
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -5725,15 +5725,15 @@ TouchSteerControl_State2: @ 0x020ecbdc
 ov03_data_020eccd8: @ 0x020eccd8
 	.word ov03_data_020f0394
 
-	thumb_func_start TouchSteerControl_Vfunc28
-TouchSteerControl_Vfunc28: @ 0x020eccdc
+	thumb_func_start TouchSteerControl_GetInput
+TouchSteerControl_GetInput: @ 0x020eccdc
 	ldr r0, [r0, #0x6c]
 	str r0, [r3]
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start TouchSteerControl_Vfunc30
-TouchSteerControl_Vfunc30: @ 0x020ecce4
+	thumb_func_start TouchSteerControl_GetTappedObject
+TouchSteerControl_GetTappedObject: @ 0x020ecce4
 	adds r1, r0, #0
 	adds r1, #0xa5
 	ldrb r1, [r1]
@@ -5760,13 +5760,13 @@ TouchSteerControl_Vfunc30: @ 0x020ecce4
 .Lov03_020ecd0e:
 	bx lr
 
-	thumb_func_start TouchSteerControl_Vfunc38
-TouchSteerControl_Vfunc38: @ 0x020ecd10
+	thumb_func_start TouchSteerControl_GetFlickedObject
+TouchSteerControl_GetFlickedObject: @ 0x020ecd10
 	movs r0, #0
 	bx lr
 
-	thumb_func_start TouchSteerControl_Vfunc4C
-TouchSteerControl_Vfunc4C: @ 0x020ecd14
+	thumb_func_start TouchSteerControl_Stop
+TouchSteerControl_Stop: @ 0x020ecd14
 	adds r1, r0, #0
 	movs r2, #1
 	adds r1, #0x47
@@ -5776,37 +5776,37 @@ TouchSteerControl_Vfunc4C: @ 0x020ecd14
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start TouchSteerControl_Vfunc44
-TouchSteerControl_Vfunc44: @ 0x020ecd24
+	thumb_func_start TouchSteerControl_OnRaceStart
+TouchSteerControl_OnRaceStart: @ 0x020ecd24
 	movs r1, #1
 	adds r0, #0xa5
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start TouchSteerControl_Vfunc48
-TouchSteerControl_Vfunc48: @ 0x020ecd2c
+	thumb_func_start TouchSteerControl_Deactivate
+TouchSteerControl_Deactivate: @ 0x020ecd2c
 	movs r1, #0
 	adds r0, #0xa5
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start TouchSteerControl_Vfunc40
-TouchSteerControl_Vfunc40: @ 0x020ecd34
+	thumb_func_start TouchSteerControl_Activate
+TouchSteerControl_Activate: @ 0x020ecd34
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start TouchSteerControl_Vfunc34
-TouchSteerControl_Vfunc34: @ 0x020ecd38
+	thumb_func_start TouchSteerControl_GetDoubleTappedObject
+TouchSteerControl_GetDoubleTappedObject: @ 0x020ecd38
 	movs r0, #0
 	bx lr
 
-	thumb_func_start TouchSteerControl_Vfunc2C
-TouchSteerControl_Vfunc2C: @ 0x020ecd3c
+	thumb_func_start TouchSteerControl_GetVerticalAmount
+TouchSteerControl_GetVerticalAmount: @ 0x020ecd3c
 	ldr r0, [r0, #0x7c]
 	bx lr
 
-	thumb_func_start TouchSteerControl_Vfunc20
-TouchSteerControl_Vfunc20: @ 0x020ecd40
+	thumb_func_start TouchSteerControl_IsBrakePressed
+TouchSteerControl_IsBrakePressed: @ 0x020ecd40
 	movs r0, #0
 	bx lr
 
@@ -5878,13 +5878,13 @@ NullTouchControl_Update: @ 0x020ecd88
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start NullTouchControl_Callback1
-NullTouchControl_Callback1: @ 0x020ecdb4
+	thumb_func_start NullTouchControl_StateIdle
+NullTouchControl_StateIdle: @ 0x020ecdb4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start NullTouchControl_Vfunc28
-NullTouchControl_Vfunc28: @ 0x020ecdb8
+	thumb_func_start NullTouchControl_GetInput
+NullTouchControl_GetInput: @ 0x020ecdb8
 	movs r0, #0
 	str r0, [r1]
 	str r0, [r1, #4]
@@ -5914,35 +5914,35 @@ NullTouchControl_Vfunc38: @ 0x020ecdd4
 	adds r0, r2, #0
 	bx lr
 
-	thumb_func_start NullTouchControl_Vfunc4C
-NullTouchControl_Vfunc4C: @ 0x020ecde4
+	thumb_func_start NullTouchControl_Stop
+NullTouchControl_Stop: @ 0x020ecde4
 	movs r1, #1
 	adds r0, #0x47
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start NullTouchControl_Vfunc48
-NullTouchControl_Vfunc48: @ 0x020ecdec
+	thumb_func_start NullTouchControl_Deactivate
+NullTouchControl_Deactivate: @ 0x020ecdec
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start NullTouchControl_Vfunc44
-NullTouchControl_Vfunc44: @ 0x020ecdf0
+	thumb_func_start NullTouchControl_OnRaceStart
+NullTouchControl_OnRaceStart: @ 0x020ecdf0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start NullTouchControl_Vfunc40
-NullTouchControl_Vfunc40: @ 0x020ecdf4
+	thumb_func_start NullTouchControl_Activate
+NullTouchControl_Activate: @ 0x020ecdf4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start NullTouchControl_Vfunc30
-NullTouchControl_Vfunc30: @ 0x020ecdf8
+	thumb_func_start NullTouchControl_GetTappedObject
+NullTouchControl_GetTappedObject: @ 0x020ecdf8
 	movs r0, #0
 	bx lr
 
-	thumb_func_start NullTouchControl_Vfunc20
-NullTouchControl_Vfunc20: @ 0x020ecdfc
+	thumb_func_start NullTouchControl_IsBrakePressed
+NullTouchControl_IsBrakePressed: @ 0x020ecdfc
 	movs r0, #0
 	bx lr
 
@@ -6431,8 +6431,8 @@ ov03_data_020ed190: @ 0x020ed190
 ov03_data_020ed194: @ 0x020ed194
 	.word ov03_data_020f04d4
 
-	thumb_func_start BlueySnowball_Vfunc44
-BlueySnowball_Vfunc44: @ 0x020ed198
+	thumb_func_start BlueySnowball_OnTouched
+BlueySnowball_OnTouched: @ 0x020ed198
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -6487,8 +6487,8 @@ ov03_data_020ed1f8: @ 0x020ed1f8
 ov03_data_020ed1fc: @ 0x020ed1fc
 	.word 0x027e0bb4
 
-	thumb_func_start BlueySnowball_Vfunc14
-BlueySnowball_Vfunc14: @ 0x020ed200
+	thumb_func_start BlueySnowball_OnCollide
+BlueySnowball_OnCollide: @ 0x020ed200
 	bx lr
 	.byte 0x00, 0x00
 
@@ -6520,8 +6520,8 @@ BlueySnowball_Update: @ 0x020ed204
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start BlueySnowball_State1
-BlueySnowball_State1: @ 0x020ed238
+	thumb_func_start BlueySnowball_StateWaitActivate
+BlueySnowball_StateWaitActivate: @ 0x020ed238
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -6574,8 +6574,8 @@ BlueySnowball_State1: @ 0x020ed238
 ov03_data_020ed2a0: @ 0x020ed2a0
 	.word ov03_data_020f04cc
 
-	thumb_func_start BlueySnowball_State2
-BlueySnowball_State2: @ 0x020ed2a4
+	thumb_func_start BlueySnowball_StateRoll
+BlueySnowball_StateRoll: @ 0x020ed2a4
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -6880,8 +6880,8 @@ ov03_data_020ed518: @ 0x020ed518
 ov03_data_020ed51c: @ 0x020ed51c
 	.word ov03_data_020f0510
 
-	thumb_func_start BlueySnowball_Vfunc18
-BlueySnowball_Vfunc18: @ 0x020ed520
+	thumb_func_start BlueySnowball_Activate
+BlueySnowball_Activate: @ 0x020ed520
 	movs r1, #0x87
 	movs r2, #1
 	lsls r1, r1, #2
@@ -7475,8 +7475,8 @@ ov03_data_020ed9c0: @ 0x020ed9c0
 ov03_data_020ed9c4: @ 0x020ed9c4
 	.word ov03_data_020f0530
 
-	thumb_func_start BreakableWall_Vfunc18
-BreakableWall_Vfunc18: @ 0x020ed9c8
+	thumb_func_start BreakableWall_Activate
+BreakableWall_Activate: @ 0x020ed9c8
 	ldr r1, ov03_data_020ed9d0 @ =0x00000266
 	movs r2, #1
 	strb r2, [r0, r1]
@@ -7484,8 +7484,8 @@ BreakableWall_Vfunc18: @ 0x020ed9c8
 ov03_data_020ed9d0: @ 0x020ed9d0
 	.word 0x00000266
 
-	thumb_func_start BreakableWall_Vfunc14
-BreakableWall_Vfunc14: @ 0x020ed9d4
+	thumb_func_start BreakableWall_OnCollide
+BreakableWall_OnCollide: @ 0x020ed9d4
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r1, #0x20]
@@ -7580,8 +7580,8 @@ BreakableWall_SetTouchActive: @ 0x020eda50
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start BreakableWall_Vfunc44
-BreakableWall_Vfunc44: @ 0x020eda88
+	thumb_func_start BreakableWall_OnTouched
+BreakableWall_OnTouched: @ 0x020eda88
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -7638,8 +7638,8 @@ ov03_data_020edaec: @ 0x020edaec
 ov03_data_020edaf0: @ 0x020edaf0
 	.word ov03_data_020f0568
 
-	thumb_func_start BreakableWall_State1
-BreakableWall_State1: @ 0x020edaf4
+	thumb_func_start BreakableWall_StateWait
+BreakableWall_StateWait: @ 0x020edaf4
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -7769,8 +7769,8 @@ ov03_data_020edbec: @ 0x020edbec
 ov03_data_020edbf0: @ 0x020edbf0
 	.word ov03_data_020f0560
 
-	thumb_func_start BreakableWall_State2
-BreakableWall_State2: @ 0x020edbf4
+	thumb_func_start BreakableWall_StateLaunched
+BreakableWall_StateLaunched: @ 0x020edbf4
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x44
 	adds r5, r0, #0
@@ -8082,8 +8082,8 @@ ov03_data_020ede70: @ 0x020ede70
 ov03_data_020ede74: @ 0x020ede74
 	.word ov03_data_020f0548
 
-	thumb_func_start BreakableWall_State3
-BreakableWall_State3: @ 0x020ede78
+	thumb_func_start BreakableWall_StateBroken
+BreakableWall_StateBroken: @ 0x020ede78
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -8514,8 +8514,8 @@ ov03_data_020ee1b8: @ 0x020ee1b8
 ov03_data_020ee1bc: @ 0x020ee1bc
 	.word 0x00000113
 
-	thumb_func_start IceBlock_Vfunc40
-IceBlock_Vfunc40: @ 0x020ee1c0
+	thumb_func_start IceBlock_UpdateTouchCircle
+IceBlock_UpdateTouchCircle: @ 0x020ee1c0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	movs r3, #0x85
@@ -8594,8 +8594,8 @@ IceBlock_Vfunc40: @ 0x020ee1c0
 ov03_data_020ee258: @ 0x020ee258
 	.word 0x027e0bec
 
-	thumb_func_start IceBlock_Vfunc48
-IceBlock_Vfunc48: @ 0x020ee25c
+	thumb_func_start IceBlock_SetTouchEnabled
+IceBlock_SetTouchEnabled: @ 0x020ee25c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -8625,8 +8625,8 @@ IceBlock_Vfunc48: @ 0x020ee25c
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start IceBlock_Vfunc44
-IceBlock_Vfunc44: @ 0x020ee294
+	thumb_func_start IceBlock_OnTouched
+IceBlock_OnTouched: @ 0x020ee294
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Touch_JustTouched
@@ -8647,8 +8647,8 @@ IceBlock_Vfunc44: @ 0x020ee294
 ov03_data_020ee2b8: @ 0x020ee2b8
 	.word ov03_data_020f060c
 
-	thumb_func_start IceBlock_Vfunc14
-IceBlock_Vfunc14: @ 0x020ee2bc
+	thumb_func_start IceBlock_OnCollide
+IceBlock_OnCollide: @ 0x020ee2bc
 	push {r3, lr}
 	ldr r1, [r1, #0x20]
 	ldr r1, [r1, #0x30]
@@ -8662,8 +8662,8 @@ IceBlock_Vfunc14: @ 0x020ee2bc
 ov03_data_020ee2d0: @ 0x020ee2d0
 	.word ov03_data_020f0634
 
-	thumb_func_start IceBlock_State1
-IceBlock_State1: @ 0x020ee2d4
+	thumb_func_start IceBlock_StateWaitForRacer
+IceBlock_StateWaitForRacer: @ 0x020ee2d4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered

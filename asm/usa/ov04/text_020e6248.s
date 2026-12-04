@@ -4806,13 +4806,13 @@ ov04_data_020e9a2c: @ 0x020e9a2c
 	.byte 0, 0
 	.word 0x00000000, 0x00000000
 ov04_data_020e9a50: @ 0x020e9a50
-	.word CutBlinkProp_Draw, ModelProp_Vfunc04, ModelProp_Update, 0x00000000
+	.word CutBlinkProp_Draw, ModelProp_GetSegments, ModelProp_Update, 0x00000000
 	.word 0x00000000
 ov04_data_020e9a64: @ 0x020e9a64
-	.word ModelProp_Draw, ModelProp_Vfunc04, CutAnimProp_Update, 0x00000000
+	.word ModelProp_Draw, ModelProp_GetSegments, CutAnimProp_Update, 0x00000000
 	.word 0x00000000
 ov04_data_020e9a78: @ 0x020e9a78
-	.word CutBlinkProp2_Draw, ModelProp_Vfunc04, ModelProp_Update
+	.word CutBlinkProp2_Draw, ModelProp_GetSegments, ModelProp_Update
 ov04_data_020e9a84: @ 0x020e9a84
 	.word 0x000000d0, ov04_data_020e9ad4, 0x0000005b, 0x00000000
 	.word 0x00000000

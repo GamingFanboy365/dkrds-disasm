@@ -3021,8 +3021,8 @@ Bits_ReadVec3: @ 0x01ffe6b8
 	pop {r4, r6, r8, sb}
 	bx lr
 
-	arm_func_start Racer_VfuncE0
-Racer_VfuncE0: @ 0x01ffe748
+	arm_func_start Racer_MoveAndCollide
+Racer_MoveAndCollide: @ 0x01ffe748
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x13c
 	sub sp, sp, #0x800

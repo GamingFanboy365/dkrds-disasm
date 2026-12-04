@@ -90,6 +90,65 @@ def bank_samples(s, bank):
     return refs
 
 
+# --- sound-effect loading (docs/sound.md "How a scene picks its sound data") ---
+def lev_sound_ids(lev):
+    """Second list of a .lev manifest: the sound-effect IDs Sound_LoadScene loads."""
+    n = struct.unpack_from("<H", lev, 0)[0]
+    o = 2 + 2 * n
+    m = struct.unpack_from("<H", lev, o)[0]
+    return list(struct.unpack_from(f"<{m}H", lev, o + 2))
+
+def ssar_programs(ssar, index):
+    """Program numbers (0x81) used by sequence `index` of an SSAR file,
+    following open-track/jump/call like Seq_ScanPrograms (0x0201CCDC)."""
+    data_off, count = struct.unpack_from("<II", ssar, 0x18)
+    offs = [struct.unpack_from("<I", ssar, 0x20 + 12 * i)[0] for i in range(count)]
+    b, base = ssar[data_off:], min(offs)
+    progs, seen = set(), set()
+
+    def varint(p):
+        v = n = 0
+        while True:
+            c = b[p + n]; n += 1; v = v << 7 | c & 0x7F
+            if not c & 0x80:
+                return v, n
+
+    def u24(p):
+        return b[p] | b[p + 1] << 8 | b[p + 2] << 16
+
+    def scan(p):
+        if p in seen:
+            return 0
+        seen.add(p)
+        while True:
+            c = b[p]; p += 1
+            if 0x0C <= c <= 0x7F:                    # note: velocity, length
+                p += 1 + varint(p + 1)[1]
+            elif c in (0x80, 0x81):                  # rest / program change
+                v, n = varint(p); p += n
+                if c == 0x81:
+                    progs.add(v)
+            elif c == 0x93:                          # open track
+                scan(u24(p + 1)); p += 4
+            elif c == 0x94:                          # jump
+                return scan(u24(p))
+            elif c == 0x95:                          # call
+                if scan(u24(p)):
+                    return 1
+                p += 3
+            elif c in (0xC0, 0xC1) or c in range(0xC7, 0xD5) and c not in (0xC9, 0xCD):
+                p += 1
+            elif c in (0xE1, 0xE3, 0xFE):
+                p += 2
+            elif c == 0xFD:                          # return
+                return 0
+            elif c == 0xFF:                          # end of track
+                return 1
+
+    scan(offs[index] - base)
+    return sorted(progs)
+
+
 def main():
     s = Sdat(f"build/{sys.argv[1]}/extract/files/game/sound_data.sdat")
     kind = sys.argv[2] if len(sys.argv) > 2 else None

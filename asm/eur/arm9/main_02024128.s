@@ -601,8 +601,8 @@ ObjectCollider_CallOwnerVfunc10: @ 0x020245ac
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start thunk_LaserBolt_Callback1
-thunk_LaserBolt_Callback1: @ 0x020245c0
+	thumb_func_start thunk_LaserBolt_Draw
+thunk_LaserBolt_Draw: @ 0x020245c0
 	push {r2}
 	ldr r2, data_020245d4 @ =0xffffffb8
 	adds r0, r2, r0
@@ -1197,8 +1197,8 @@ data_02024a78: @ 0x02024a78
 data_02024a7c: @ 0x02024a7c
 	.word 0x0000099a
 
-	thumb_func_start FloatingLog_Vfunc1C
-FloatingLog_Vfunc1C: @ 0x02024a80
+	thumb_func_start FloatingLog_HandleMessage
+FloatingLog_HandleMessage: @ 0x02024a80
 	push {r4, lr}
 	sub sp, #8
 	ldrb r3, [r1]
@@ -1807,8 +1807,8 @@ data_02024f68: @ 0x02024f68
 data_02024f6c: @ 0x02024f6c
 	.word data_02097ff4
 
-	thumb_func_start MagnaMissile_Vfunc4C
-MagnaMissile_Vfunc4C: @ 0x02024f70
+	thumb_func_start MagnaMissile_StateAttached
+MagnaMissile_StateAttached: @ 0x02024f70
 	push {r4, lr}
 	sub sp, #0x18
 	movs r2, #0x4d
@@ -2923,8 +2923,8 @@ BlastShockwave_DeletingDtor: @ 0x02025830
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start thunk_Missile_Vfunc40
-thunk_Missile_Vfunc40: @ 0x02025844
+	thumb_func_start thunk_Missile_Draw
+thunk_Missile_Draw: @ 0x02025844
 	push {r2}
 	ldr r2, data_02025858 @ =0xffffffb8
 	adds r0, r2, r0
@@ -2938,7 +2938,7 @@ thunk_Missile_Vfunc40: @ 0x02025844
 data_02025858: @ 0x02025858
 	.word 0xffffffb8
 data_0202585c: @ 0x0202585c
-	.word Missile_Vfunc40
+	.word Missile_Draw
 
 	thumb_func_start SalvoRocket_Init
 SalvoRocket_Init: @ 0x02025860
@@ -4008,8 +4008,8 @@ data_020260a8: @ 0x020260a8
 data_020260ac: @ 0x020260ac
 	.word 0x027e0bec
 
-	thumb_func_start RollingSnowball_Vfunc14
-RollingSnowball_Vfunc14: @ 0x020260b0
+	thumb_func_start RollingSnowball_OnCollide
+RollingSnowball_OnCollide: @ 0x020260b0
 	bx lr
 	.byte 0x00, 0x00
 
@@ -4310,8 +4310,8 @@ data_02026318: @ 0x02026318
 data_0202631c: @ 0x0202631c
 	.word data_020981cc
 
-	thumb_func_start RollingSnowball_Vfunc18
-RollingSnowball_Vfunc18: @ 0x02026320
+	thumb_func_start RollingSnowball_Activate
+RollingSnowball_Activate: @ 0x02026320
 	movs r1, #1
 	adds r0, #0x78
 	strb r1, [r0]
@@ -4603,7 +4603,7 @@ SnowBurst_Init: @ 0x02026558
 	movs r1, #6
 	adds r0, r4, #0
 	lsls r1, r1, #0xa
-	bl ParticleSystem_SetFieldBC
+	bl ParticleSystem_SetParticleSize
 	ldr r0, data_020265a4 @ =0x000008dd
 	bl Asset_GetThunk
 	adds r1, r0, #0
@@ -5132,13 +5132,13 @@ LaserSpaceship_UpdateBounds: @ 0x02026964
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start LaserSpaceship_State1
-LaserSpaceship_State1: @ 0x0202697c
+	thumb_func_start LaserSpaceship_StateIdle
+LaserSpaceship_StateIdle: @ 0x0202697c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start LaserSpaceship_State2
-LaserSpaceship_State2: @ 0x02026980
+	thumb_func_start LaserSpaceship_StateFly
+LaserSpaceship_StateFly: @ 0x02026980
 	push {r4, lr}
 	adds r4, r0, #0
 	bl LaserSpaceship_FollowPath
@@ -5423,8 +5423,8 @@ LaserSpaceship_Update: @ 0x02026b78
 	str r0, [r4, r1]
 	pop {r4, pc}
 
-	thumb_func_start LaserSpaceship_Vfunc18
-LaserSpaceship_Vfunc18: @ 0x02026bc8
+	thumb_func_start LaserSpaceship_Activate
+LaserSpaceship_Activate: @ 0x02026bc8
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	ldr r5, data_02026c10 @ =0x02098250
@@ -5691,7 +5691,7 @@ SparkleBurst_Init: @ 0x02026da4
 	bl ParticleSystem_InitParticles
 	ldr r1, data_02026e1c @ =0x00000333
 	adds r0, r4, #0
-	bl ParticleSystem_SetFieldBC
+	bl ParticleSystem_SetParticleSize
 	ldr r0, data_02026e20 @ =0x000008d5
 	bl Asset_GetThunk
 	adds r1, r0, #0

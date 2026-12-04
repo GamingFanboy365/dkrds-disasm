@@ -55,15 +55,16 @@ count followed by that many `u16` values:
 
 1. asset IDs to load from `game/assets.bin` (USA max ID `0x1511`);
 2. **sound-effect IDs** (indices into `SEQ_SE`, see [`sound.md`](sound.md);
-   0-0x11E). Empty for menus and cutscenes. Track levels list the engine,
-   weapon, character hit/laugh and track-specific effects
+   0-0x11E). `Sound_LoadScene` reads this list (it reloads the `.lev`
+   file) and loads exactly these effects; an effect in no reachable list
+   can never play (see [`sound.md`](sound.md)). Track levels list the
+   engine, weapon, character hit/laugh and track-specific effects
    (`forward_ancient_lake.lev`: 142, among them `SE_dino_roar` and
-   `SE_splash`); `SFXTESTLEVEL.lev` lists 229. The loader itself skips this
-   list: `AssetSet_AddManifest` loads the file into the set (`+0x24`),
-   `AssetSet_ReadAll` walks only the first list, and the buffer is then
-   freed (`0x0200DD48`). The sounds a scene loads come from the code's own
-   declarations instead (`AssetDeps_Add` list 1, filtered in
-   `Sound_LoadScene`), which this list mirrors.
+   `SE_splash`); front-end manifests 7-41 (only `ESRB_SCREEN` has none);
+   27 of the 52 cutscenes list only `SE_egg_pickup` (the text-box sound),
+   5 none, and the boss / Wizpig / balloon-win / player-lose cutscenes a
+   full race set; `SFXTESTLEVEL.lev` lists 229. The asset loader
+   (`AssetSet_ReadAll`) walks only the first list.
 
 All 148 `.lev` files in USA and EUR parse exactly this way with no
 trailing bytes. Example: `LEVEL_TEXT_MENU.lev` = `01 00 0a 03 00 00`
@@ -107,11 +108,16 @@ level would need. So during development every asset also existed as a
 loose file named by its decimal ID; `game/2264.bin` and `game/2265.bin`
 are the two that remained in the shipped filesystem.
 
-Separately, game object classes declare what they need by calling
-`AssetDeps_Add(deps, id, list)` -- list 0 takes asset IDs, list 1
-sound-effect IDs -- 496 calls in USA, mirroring the two lists of a `.lev` file
-(the manifests were most likely generated from these declarations). At
-load time the set skips IDs already present in its parent's lists.
+Separately, the scene's deps object collects IDs with
+`AssetDeps_Add(deps, id, list)` -- list 0 asset IDs, list 1 sound-effect
+IDs; 496 calls in USA. These are **exclusion** lists: `AssetDeps_Lacks`
+returns 1 when an ID is *not* listed, and `AssetSet_ReadAll` /
+`Sound_LoadScene` load a manifest entry only then. The builders declare
+what the current race does not need: `RaceDeps_Collect` passes
+`Vehicle_DeclareAssets` the mask of vehicles not in use and declares the
+characters not racing (`Character_DeclareVoiceSounds` adds their voice
+lines), so one manifest per track serves every vehicle and character
+combination.
 
 Each stored entry normally starts with an 8-byte header:
 
@@ -138,7 +144,7 @@ Asset types (USA counts; usage from the level manifests):
 | `0x63` | 1 | a single asset loaded by every race, battle, boss and hub level |
 | `0x9A` | 44 | **level world geometry**: exactly one per playable level; the scene record's `+0x10` u16 is this ID (Ancient Lake -> `0x0216`) |
 
-### Inside the asset types (work in progress)
+### Inside the asset types
 
 `tools/assets.py <ver> classify` sorts unpacked assets into sub-formats.
 Established so far (USA counts):
@@ -892,7 +898,7 @@ something the game dispatches on. None of the 46 IDs is declared by
 coincidences. Spot-checked in context, they are struct offsets
 (`0x5E4`, `0x5DC`), jump-table entries, GameSpy/MSL constants in ov05,
 `BitReader`/track-editor offsets in ov00 (`0x90C`, `0x5E0`), a sound
-distance value in `HovercraftRacer_VfuncD4` (`0x4A9`) and an `FX_Mul`
+distance value in `HovercraftRacer_UpdateEngineSound` (`0x4A9`) and an `FX_Mul`
 factor (`0xF5C`). None is passed to an asset or animation call.
 
 Counts: 46 clips, 1,192 frames in all (5-121 per clip), 126,008 bytes
@@ -1447,9 +1453,9 @@ no fields beyond the header.
 
 | type | size | count | what | per-type fields (from `+0x14`) |
 |---|---|---|---|---|
-| `0x6D` | 36 | 2,430 | ground AI path node (read by `TrackPath_Load` `0x02054B9C`, copied into a 0x20-byte node) | `+0x14` s32 lane ID (0-2; cars and hovercraft pick IDs 0-99, `Racer_Vfunc74/78`); `+0x18` fx32 size (2.0, twice 1.0; no reader found for ground nodes); `+0x1C` s32 node kind (0 follow the same lane, 1 branch: `Racer_AIPickNextNode` picks a random kind-1 node of the next checkpoint, 2-5 switch to lane `lo + kind - 2`); `+0x20` u8 car speed cap, `+0x21` u8 hovercraft speed cap (255 = none; above `cap * 16 * scale` the AI brakes, `CarRacer_AISteerToward` / `HovercraftRacer_AISteerToward`); `+0x22` 0 |
+| `0x6D` | 36 | 2,430 | ground AI path node (read by `TrackPath_Load` `0x02054B9C`, copied into a 0x20-byte node) | `+0x14` s32 lane ID (0-2; cars and hovercraft pick IDs 0-99, `Racer_GetAiNodeIdMin/78`); `+0x18` fx32 size (2.0, twice 1.0; no reader found for ground nodes); `+0x1C` s32 node kind (0 follow the same lane, 1 branch: `Racer_AIPickNextNode` picks a random kind-1 node of the next checkpoint, 2-5 switch to lane `lo + kind - 2`); `+0x20` u8 car speed cap, `+0x21` u8 hovercraft speed cap (255 = none; above `cap * 16 * scale` the AI brakes, `CarRacer_AISteerToward` / `HovercraftRacer_AISteerToward`); `+0x22` 0 |
 | `0x01` | 20 | 1,699 | spline path control point, chained by links after a `0x0C` path header (`SplinePath_ResetWindow`) | none |
-| `0x70` | 36 | 1,640 | air AI path node (planes use IDs 100-200) | `+0x14` lane ID (100-102); `+0x18` fx32 height band (`PlaneRacer_Vfunc34` keeps the plane within y +/- size/2); `+0x1C` node kind as for `0x6D`; `+0x20` s32 plane speed cap (255 = none) |
+| `0x70` | 36 | 1,640 | air AI path node (planes use IDs 100-200) | `+0x14` lane ID (100-102); `+0x18` fx32 height band (`PlaneRacer_AISteerToward` keeps the plane within y +/- size/2); `+0x1C` node kind as for `0x6D`; `+0x20` s32 plane speed cap (255 = none) |
 | `0x37` | 28 | 1,452 | track checkpoint (`TrackPath_Load`); next links = following checkpoint + its AI nodes | `+0x14` s32 angle of the checkpoint plane; `+0x18` s32 1 = start (path is built from here until it returns to it), 2 = end (`TrackPath_CountToEndCheckpoint`, Tricky and Bluey boss lists only), else 0 |
 | `0x56` | 20 | 1,050 | `TouchBalloon` (50 per Balloon Touch Challenge) | none |
 | `0x92` | 20 | 357 | `Banana` (group 5) | none |
@@ -1463,7 +1469,7 @@ no fields beyond the header.
 | `0x0C` | 24 | 178 | spline path header (`SplinePath_InitById` `0x0201E324`); next links = control points | `+0x14` s32 path ID (0, 1 TT, 10 Taj, 20, 50-52 Taj rival courses, 100-105, 200-201, 700); objects name their path ID in their own record (e.g. `Brontosaurus`/`Pterodactyl`/`BlueySnowball` `+0x1C`, `SwimmingWhale`/`Monorail` `+0x18`) |
 | `0x88`, `0x8A`, `0x89` | 24 | 126, 68, 17 | `Zipper` (`Zipper_Init` `0x0203DE5C`) | `+0x14` yaw angle (object `+0x3C`) |
 | `0xB7` | 32 | 102 | ceiling box (`Racer_FindCeilingBox` `0x0203C8E8`) | `+0x14`/`+0x18`/`+0x1C` fx32 box size x/y/z, centred on the position. The reader steps with `PlacementList_NextIfType`, so all `0xB7` records of a list must be consecutive (true in all 20 lists) |
-| `0xC3` | 32 | 100 | Taj race course gate (`TajRaceChallenge_Vfunc3C`, Central Hub only), chained by next links | `+0x14` course ID on the first gate of a course (50-52), else 0 (the chain stops at the next non-zero); `+0x18` and `+0x1C` fx32 radii, squared into the object's `+0xB4`/`+0xB8` (4.0/8.0 and 20.0) |
+| `0xC3` | 32 | 100 | Taj race course gate (`TajRaceChallenge_StartChallenge`, Central Hub only), chained by next links | `+0x14` course ID on the first gate of a course (50-52), else 0 (the chain stops at the next non-zero); `+0x18` and `+0x1C` fx32 radii, squared into the object's `+0xB4`/`+0xB8` (4.0/8.0 and 20.0) |
 | `0x6B` | 36 | 84 | minimap calibration (`Minimap_Load` `0x02059250` reads the first two) | `+0x14`/`+0x18` pixel x/y up to 2,520 x 3,017 (the scrolling full-course map), `+0x1C`/`+0x20` pixel x/y within 256 x 192; with world x/z from the position. Two per list (four in `boss_wizpig2`, two of them unread) |
 | `0xBE` | 24 | 70 | boss path node (Bubbler, Smokey, Wizpig), chained | `+0x14` 0/1 (1: e.g. Smokey throws at 12.0 instead of 16.0, `SmokeyBoss_GetProjectileSpeed`) |
 | `0x24` | 36 | 67 | placed camera (`PlacedCamera_Ctor` `0x02008ED8`) | `+0x14` camera ID (cutscenes use 666, one per track/boss list; menus and hub mini-games 0-17); `+0x18`/`+0x1C`/`+0x20` rotation angles x/y/z |
@@ -1631,7 +1637,7 @@ The two streams have identical timing and differ only in size (about
 trailer (one per screen or two quality levels). The frame data itself uses
 Actimagine's proprietary codec and is not documented here.
 
-## Prototype: embedded car/track data
+## Prototype: embedded car/track data -- documented
 
 The May 2004 "TEST CAR" build (`proto`) has no file system: the car and the
 test track are linked into the ARM9 image (0x5D994 bytes at `0x02004000`,

@@ -71,8 +71,8 @@
 	.type DropShadow_Draw, %function
 	.set ColliderList_Solve, 0x01ffdc68
 	.type ColliderList_Solve, %function
-	.set Racer_VfuncE0, 0x01ffe748
-	.type Racer_VfuncE0, %function
+	.set Racer_MoveAndCollide, 0x01ffe748
+	.type Racer_MoveAndCollide, %function
 	.set SceneBase_OnVBlank, 0x01fff718
 	.type SceneBase_OnVBlank, %function
 	.set SceneBase_OnHBlank, 0x01fff76c
@@ -113,11 +113,11 @@
 	.thumb_set Object_StateJustEntered, 0x0200e53d
 	.thumb_set Object_SetState, 0x0200e55d
 	.thumb_set Object_Destroy, 0x0200e57d
-	.thumb_set Object_Vfunc14, 0x0200e65d
-	.thumb_set Object_Vfunc10, 0x0200e661
+	.thumb_set Object_OnCollide, 0x0200e65d
+	.thumb_set Object_OnColliderMoved, 0x0200e661
 	.thumb_set Object_InitCollider, 0x0200e665
 	.thumb_set Object_InitCollider2, 0x0200e681
-	.thumb_set Object_Vfunc18, 0x0200e6a1
+	.thumb_set Object_Activate, 0x0200e6a1
 	.thumb_set Object_HandleMessage, 0x0200e6a5
 	.thumb_set Object_Ctor, 0x0200e6b1
 	.thumb_set Object_Dtor, 0x0200e765
@@ -144,14 +144,14 @@
 	.thumb_set AnimObject_Draw, 0x0200f4bd
 	.thumb_set TriggerObject_Init, 0x0200f72d
 	.thumb_set TriggerObject_UpdateVisibility, 0x0200f805
-	.thumb_set TriggerObject_Vfunc40, 0x0200f899
-	.thumb_set TriggerObject_Vfunc48, 0x0200f95d
+	.thumb_set TriggerObject_UpdateTouchCircle, 0x0200f899
+	.thumb_set TriggerObject_SetTouchEnabled, 0x0200f95d
 	.thumb_set SimpleTrigger_DtorBase, 0x0200fa7d
 	.thumb_set SimpleTrigger_Update, 0x0200fa91
-	.thumb_set SimpleTrigger_Vfunc3C, 0x0200fa99
+	.thumb_set SimpleTrigger_SetupTouchCircle, 0x0200fa99
 	.thumb_set ModelTrigger_Ctor, 0x0200fad1
 	.thumb_set ModelTrigger_DtorBase, 0x0200fb39
-	.thumb_set ModelTrigger_Vfunc3C, 0x0200fb45
+	.thumb_set ModelTrigger_SetupTouchCircle, 0x0200fb45
 	.thumb_set ModelTrigger_Init, 0x0200fb65
 	.thumb_set ModelTrigger_Update, 0x0200fbbd
 	.set Math_Clamp, 0x0200feb8
@@ -283,7 +283,7 @@
 	.thumb_set ParticleSystem_UpdateParticles, 0x02020a95
 	.thumb_set ParticleSystem_KillParticle, 0x02020b41
 	.thumb_set ParticleSystem_CopyParticle, 0x02020b4d
-	.thumb_set ParticleSystem_SetFieldBC, 0x02020c85
+	.thumb_set ParticleSystem_SetParticleSize, 0x02020c85
 	.thumb_set ParticleSystem_SetParticlePos, 0x02020cb9
 	.thumb_set ParticleSystem_SetParticleVelocity, 0x02020ee1
 	.thumb_set ParticleSystem_RandomizeParticleRotation, 0x020211e1
@@ -296,155 +296,155 @@
 	.thumb_set SurfaceDust_Emit, 0x02023c71
 	.thumb_set StartBoostMeter_Start, 0x020277e1
 	.thumb_set StartBoostMeter_GetPowerLevel, 0x02027a65
-	.thumb_set CarRacer_VfuncFC, 0x02029179
+	.thumb_set CarRacer_GetWheelAttachIndex, 0x02029179
 	.thumb_set CarRacer_Ctor2, 0x02029185
-	.thumb_set CarRacer_VfuncA4, 0x02029255
-	.thumb_set CarRacer_Vfunc88, 0x0202926d
-	.thumb_set CarRacer_Vfunc84, 0x0202929d
-	.thumb_set CarRacer_Vfunc80, 0x020292e9
+	.thumb_set CarRacer_GetBoundsSize, 0x02029255
+	.thumb_set CarRacer_InitColliders, 0x0202926d
+	.thumb_set CarRacer_SpawnEffects, 0x0202929d
+	.thumb_set CarRacer_LoadModels, 0x020292e9
 	.thumb_set CarRacer_CreateCamera, 0x02029375
-	.thumb_set CarRacer_Vfunc3C, 0x020293d5
-	.thumb_set CarRacer_Vfunc7C, 0x02029469
+	.thumb_set CarRacer_ApplyStatModifiers, 0x020293d5
+	.thumb_set CarRacer_InitStats, 0x02029469
 	.thumb_set CarRacer_Update, 0x02029531
-	.thumb_set CarRacer_VfuncCC, 0x02029769
-	.thumb_set CarRacer_Vfunc68, 0x02029771
-	.thumb_set CarRacer_VfuncF0, 0x02029795
-	.thumb_set CarRacer_Vfunc4C, 0x02029a05
-	.thumb_set CarRacer_Vfunc50, 0x02029a49
-	.thumb_set CarRacer_VfuncD4, 0x02029af5
-	.thumb_set CarRacer_Vfunc14, 0x02029f7d
+	.thumb_set CarRacer_UpdateLogic, 0x02029769
+	.thumb_set CarRacer_StartSlip, 0x02029771
+	.thumb_set CarRacer_UpdateCharacterAnim, 0x02029795
+	.thumb_set CarRacer_ReleaseEngineSoundSlot, 0x02029a05
+	.thumb_set CarRacer_AcquireEngineSoundSlot, 0x02029a49
+	.thumb_set CarRacer_UpdateEngineSound, 0x02029af5
+	.thumb_set CarRacer_OnCollide, 0x02029f7d
 	.thumb_set CarRacer_DtorBase, 0x0202a065
 	.thumb_set CarRacer_Draw, 0x0202a0c9
 	.thumb_set CarRacer_AISteerToward, 0x0202a3d5
-	.thumb_set CarRacer_VfuncA0, 0x0202a4e9
-	.thumb_set CarRacer_VfuncE0, 0x0202a4f1
-	.thumb_set CarRacer_VfuncB8, 0x0202a669
-	.thumb_set CarRacer_VfuncEC, 0x0202a671
+	.thumb_set CarRacer_GetWheelRadius, 0x0202a4e9
+	.thumb_set CarRacer_MoveAndCollide, 0x0202a4f1
+	.thumb_set CarRacer_GetCollisionFilter, 0x0202a669
+	.thumb_set CarRacer_GetSteerAnimTime, 0x0202a671
 	.thumb_set CarRacer_SetFields1F8FromD4, 0x0202a69d
-	.thumb_set CarRacer_Vfunc54, 0x0202a6bd
-	.thumb_set CarRacer_VfuncD0, 0x0202a751
+	.thumb_set CarRacer_ResetEffects, 0x0202a6bd
+	.thumb_set CarRacer_UpdateVehiclePhysics, 0x0202a751
 	.thumb_set TrapList_Clear, 0x0202c18d
 	.thumb_set TrapList_Age, 0x0202c1a1
 	.thumb_set TrapList_Add, 0x0202c1c1
 	.thumb_set TrapList_Remove, 0x0202c215
 	.thumb_set HovercraftRacer_Ctor2, 0x0202cc2d
 	.thumb_set HovercraftRacer_DtorBase, 0x0202cd89
-	.thumb_set HovercraftRacer_VfuncA4, 0x0202cdc9
-	.thumb_set HovercraftRacer_Vfunc80, 0x0202cde1
-	.thumb_set HovercraftRacer_Vfunc84, 0x0202ce61
-	.thumb_set HovercraftRacer_Vfunc88, 0x0202ceb1
+	.thumb_set HovercraftRacer_GetBoundsSize, 0x0202cdc9
+	.thumb_set HovercraftRacer_LoadModels, 0x0202cde1
+	.thumb_set HovercraftRacer_SpawnEffects, 0x0202ce61
+	.thumb_set HovercraftRacer_InitColliders, 0x0202ceb1
 	.thumb_set HovercraftRacer_Draw, 0x0202cee1
-	.thumb_set HovercraftRacer_VfuncFC, 0x0202d00d
+	.thumb_set HovercraftRacer_GetWheelAttachIndex, 0x0202d00d
 	.thumb_set HovercraftRacer_CreateCamera, 0x0202d019
-	.thumb_set HovercraftRacer_Vfunc7C, 0x0202d079
+	.thumb_set HovercraftRacer_InitStats, 0x0202d079
 	.thumb_set HovercraftRacer_Update, 0x0202d145
-	.thumb_set HovercraftRacer_VfuncCC, 0x0202d14d
-	.thumb_set HovercraftRacer_VfuncF0, 0x0202d155
-	.thumb_set HovercraftRacer_VfuncD0, 0x0202d15d
-	.thumb_set HovercraftRacer_VfuncD4, 0x0202d3f1
-	.thumb_set HovercraftRacer_VfuncDC, 0x0202d6b5
-	.thumb_set HovercraftRacer_VfuncD8, 0x0202d741
-	.thumb_set HovercraftRacer_Vfunc14, 0x0202db09
-	.thumb_set HovercraftRacer_Vfunc68, 0x0202dcbd
-	.thumb_set HovercraftRacer_VfuncC0, 0x0202dced
-	.thumb_set HovercraftRacer_VfuncA0, 0x0202dd15
-	.thumb_set HovercraftRacer_VfuncB8, 0x0202dedd
-	.thumb_set HovercraftRacer_VfuncBC, 0x0202dee5
+	.thumb_set HovercraftRacer_UpdateLogic, 0x0202d14d
+	.thumb_set HovercraftRacer_UpdateCharacterAnim, 0x0202d155
+	.thumb_set HovercraftRacer_UpdateVehiclePhysics, 0x0202d15d
+	.thumb_set HovercraftRacer_UpdateEngineSound, 0x0202d3f1
+	.thumb_set HovercraftRacer_UpdateSurfaceDust, 0x0202d6b5
+	.thumb_set HovercraftRacer_UpdateSkidDust, 0x0202d741
+	.thumb_set HovercraftRacer_OnCollide, 0x0202db09
+	.thumb_set HovercraftRacer_StartSlip, 0x0202dcbd
+	.thumb_set HovercraftRacer_CalcSpeeds, 0x0202dced
+	.thumb_set HovercraftRacer_GetWheelRadius, 0x0202dd15
+	.thumb_set HovercraftRacer_GetCollisionFilter, 0x0202dedd
+	.thumb_set HovercraftRacer_SlideAlongWall, 0x0202dee5
 	.thumb_set HovercraftRacer_AISteerToward, 0x0202df11
-	.thumb_set HovercraftRacer_VfuncEC, 0x0202e3d9
+	.thumb_set HovercraftRacer_GetSteerAnimTime, 0x0202e3d9
 	.thumb_set HovercraftRacer_VfuncE8, 0x0202e405
-	.thumb_set HovercraftRacer_Vfunc4C, 0x0202e449
-	.thumb_set HovercraftRacer_Vfunc50, 0x0202e44d
-	.thumb_set HovercraftRacer_Vfunc100, 0x0202e451
+	.thumb_set HovercraftRacer_ReleaseEngineSoundSlot, 0x0202e449
+	.thumb_set HovercraftRacer_AcquireEngineSoundSlot, 0x0202e44d
+	.thumb_set HovercraftRacer_UpdateJump, 0x0202e451
 	.thumb_set HovercraftRacer_SetFields1F8FromD4, 0x0202e53d
-	.thumb_set HovercraftRacer_Vfunc40, 0x0202e55d
+	.thumb_set HovercraftRacer_SetAiSpeed, 0x0202e55d
 	.thumb_set TouchTrigger_Dtor, 0x0202fbad
 	.thumb_set TrackItem_Init, 0x02030185
 	.thumb_set TrackItem_Draw, 0x02030495
 	.thumb_set TrackItem_SetupCollider, 0x0203052d
-	.thumb_set TrackItem_Vfunc14, 0x020305d1
+	.thumb_set TrackItem_OnCollide, 0x020305d1
 	.thumb_set TrackItem_HandleMessage, 0x0203072d
 	.thumb_set PlaneRacer_DtorBase, 0x02030c39
-	.thumb_set PlaneRacer_VfuncA4, 0x02030c89
-	.thumb_set PlaneRacer_Vfunc80, 0x02030ca1
-	.thumb_set PlaneRacer_Vfunc84, 0x02030db9
-	.thumb_set PlaneRacer_Vfunc88, 0x02030ddd
+	.thumb_set PlaneRacer_GetBoundsSize, 0x02030c89
+	.thumb_set PlaneRacer_LoadModels, 0x02030ca1
+	.thumb_set PlaneRacer_SpawnEffects, 0x02030db9
+	.thumb_set PlaneRacer_InitColliders, 0x02030ddd
 	.thumb_set PlaneRacer_Draw, 0x02030dfd
-	.thumb_set PlaneRacer_VfuncA0, 0x02030f71
-	.thumb_set PlaneRacer_VfuncFC, 0x02030f79
+	.thumb_set PlaneRacer_GetWheelRadius, 0x02030f71
+	.thumb_set PlaneRacer_GetWheelAttachIndex, 0x02030f79
 	.thumb_set PlaneRacer_CreateCamera, 0x02030fa5
-	.thumb_set PlaneRacer_Vfunc7C, 0x02030ff5
+	.thumb_set PlaneRacer_InitStats, 0x02030ff5
 	.thumb_set PlaneRacer_Update, 0x020310a9
-	.thumb_set PlaneRacer_VfuncCC, 0x020310b1
-	.thumb_set PlaneRacer_VfuncF0, 0x020310d5
-	.thumb_set PlaneRacer_VfuncD0, 0x020310dd
-	.thumb_set PlaneRacer_VfuncD4, 0x02031f75
-	.thumb_set PlaneRacer_Vfunc14, 0x02032159
-	.thumb_set PlaneRacer_VfuncE4, 0x0203217d
-	.thumb_set PlaneRacer_Vfunc44, 0x020321dd
-	.thumb_set PlaneRacer_Vfunc68, 0x020323dd
-	.thumb_set PlaneRacer_VfuncAC, 0x0203248d
-	.thumb_set PlaneRacer_VfuncA8, 0x020324ad
-	.thumb_set PlaneRacer_VfuncB0, 0x020324cd
-	.thumb_set PlaneRacer_VfuncB8, 0x020326e5
-	.thumb_set PlaneRacer_VfuncBC, 0x020326ed
-	.thumb_set PlaneRacer_Vfunc60, 0x02032951
-	.thumb_set PlaneRacer_Vfunc64, 0x02032975
-	.thumb_set PlaneRacer_Vfunc34, 0x020329a1
-	.thumb_set PlaneRacer_VfuncC8, 0x02032bfd
-	.thumb_set PlaneRacer_VfuncDC, 0x02032c0d
-	.thumb_set PlaneRacer_VfuncE8, 0x02032c11
-	.thumb_set PlaneRacer_VfuncEC, 0x02032c55
-	.thumb_set PlaneRacer_Vfunc4C, 0x02032c8d
-	.thumb_set PlaneRacer_Vfunc50, 0x02032c91
-	.thumb_set PlaneRacer_Vfunc38, 0x02032f1d
-	.thumb_set PlaneRacer_Vfunc40, 0x02032f3d
+	.thumb_set PlaneRacer_UpdateLogic, 0x020310b1
+	.thumb_set PlaneRacer_UpdateCharacterAnim, 0x020310d5
+	.thumb_set PlaneRacer_UpdateVehiclePhysics, 0x020310dd
+	.thumb_set PlaneRacer_UpdateEngineSound, 0x02031f75
+	.thumb_set PlaneRacer_OnCollide, 0x02032159
+	.thumb_set PlaneRacer_CalcPitchRoll, 0x0203217d
+	.thumb_set PlaneRacer_ClearVelocity, 0x020321dd
+	.thumb_set PlaneRacer_StartSlip, 0x020323dd
+	.thumb_set PlaneRacer_CalcGroundAxes, 0x0203248d
+	.thumb_set PlaneRacer_CalcWheelAxes, 0x020324ad
+	.thumb_set PlaneRacer_UpdateSuspension, 0x020324cd
+	.thumb_set PlaneRacer_GetCollisionFilter, 0x020326e5
+	.thumb_set PlaneRacer_SlideAlongWall, 0x020326ed
+	.thumb_set PlaneRacer_StartHitLaunch, 0x02032951
+	.thumb_set PlaneRacer_UpdateHitLaunch, 0x02032975
+	.thumb_set PlaneRacer_AISteerToward, 0x020329a1
+	.thumb_set PlaneRacer_UpdateAttachedEffects, 0x02032bfd
+	.thumb_set PlaneRacer_UpdateSurfaceDust, 0x02032c0d
+	.thumb_set PlaneRacer_UpdateCollisionMass, 0x02032c11
+	.thumb_set PlaneRacer_GetSteerAnimTime, 0x02032c55
+	.thumb_set PlaneRacer_ReleaseEngineSoundSlot, 0x02032c8d
+	.thumb_set PlaneRacer_AcquireEngineSoundSlot, 0x02032c91
+	.thumb_set PlaneRacer_SetFields1F8FromD4, 0x02032f1d
+	.thumb_set PlaneRacer_SetAiSpeed, 0x02032f3d
 	.thumb_set PlaneRacer_AttachObj159, 0x02032f45
 	.thumb_set Racer_StartBoost, 0x020343e1
 	.thumb_set Racer_StartScaledBoost, 0x02034449
 	.thumb_set Racer_DecodeButtons, 0x020344a9
 	.thumb_set Racer_SetControlMode, 0x02034e05
 	.thumb_set Racer_Init, 0x02034e45
-	.thumb_set Racer_Vfunc8C, 0x02035319
+	.thumb_set Racer_InitAINavigation, 0x02035319
 	.thumb_set Racer_GetWeaponId, 0x02035ef9
-	.thumb_set Racer_VfuncF8, 0x0203623d
-	.thumb_set Racer_SetField880, 0x02036cad
-	.thumb_set Racer_Vfunc60, 0x02036f21
-	.thumb_set Racer_Vfunc64, 0x02037049
-	.thumb_set Racer_Vfunc3C, 0x02039921
-	.thumb_set Racer_Vfunc10, 0x020399b1
-	.thumb_set Racer_VfuncDC, 0x0203a469
-	.thumb_set Racer_VfuncE8, 0x0203a90d
-	.thumb_set Racer_VfuncC0, 0x0203a945
-	.thumb_set Racer_VfuncD8, 0x0203a9e5
-	.thumb_set Racer_VfuncE4, 0x0203acd9
-	.thumb_set Racer_VfuncAC, 0x0203b9fd
-	.thumb_set Racer_VfuncA8, 0x0203ba51
-	.thumb_set Racer_VfuncB4, 0x0203baa5
-	.thumb_set Racer_VfuncB0, 0x0203bb49
-	.thumb_set Racer_Vfunc6C, 0x0203bdb9
-	.thumb_set Racer_Vfunc70, 0x0203c109
-	.thumb_set Racer_VfuncBC, 0x0203c25d
+	.thumb_set Racer_UseWeapon, 0x0203623d
+	.thumb_set Racer_SetControlObject, 0x02036cad
+	.thumb_set Racer_StartHitLaunch, 0x02036f21
+	.thumb_set Racer_UpdateHitLaunch, 0x02037049
+	.thumb_set Racer_ApplyStatModifiers, 0x02039921
+	.thumb_set Racer_SetPositionFromCollider, 0x020399b1
+	.thumb_set Racer_UpdateSurfaceDust, 0x0203a469
+	.thumb_set Racer_UpdateCollisionMass, 0x0203a90d
+	.thumb_set Racer_CalcSpeeds, 0x0203a945
+	.thumb_set Racer_UpdateSkidDust, 0x0203a9e5
+	.thumb_set Racer_CalcPitchRoll, 0x0203acd9
+	.thumb_set Racer_CalcGroundAxes, 0x0203b9fd
+	.thumb_set Racer_CalcWheelAxes, 0x0203ba51
+	.thumb_set Racer_UpdateWheelSpring, 0x0203baa5
+	.thumb_set Racer_UpdateSuspension, 0x0203bb49
+	.thumb_set Racer_SendNetState, 0x0203bdb9
+	.thumb_set Racer_SendNetControls, 0x0203c109
+	.thumb_set Racer_SlideAlongWall, 0x0203c25d
 	.thumb_set Racer_SetEngineSoundEnabled, 0x0203c36d
-	.thumb_set Racer_VfuncC8, 0x0203c385
+	.thumb_set Racer_UpdateAttachedEffects, 0x0203c385
 	.thumb_set Racer_HasShield, 0x0203c419
-	.thumb_set Racer_Vfunc5C, 0x0203c5d5
-	.thumb_set Racer_Vfunc54, 0x0203cf31
+	.thumb_set Racer_PlayCharacterAnim, 0x0203c5d5
+	.thumb_set Racer_ResetEffects, 0x0203cf31
 	.thumb_set PlayerInfo_CopyVehicleLook, 0x0203ee55
 	.thumb_set World_SetCurrent, 0x0203f979
 	.thumb_set ColliderList_SetCurrent, 0x0203f985
 	.thumb_set Game_RequestScene, 0x0203f991
 	.thumb_set Pause_IsPaused, 0x0203fd39
 	.thumb_set Pause_HasFlags, 0x0203fd4d
-	.thumb_set Progress_AddField28, 0x0203fe25
+	.thumb_set Progress_AddCoins, 0x0203fe25
 	.thumb_set Progress_SetFlags, 0x020400fd
 	.thumb_set Progress_HasFlags, 0x0204011d
 	.thumb_set Progress_SetFlags110, 0x02040149
 	.thumb_set Progress_HasFlags110, 0x02040175
 	.thumb_set Progress_SetMiscFlags, 0x020401dd
 	.thumb_set Progress_HasMiscFlags, 0x020401ed
-	.thumb_set Progress_IncField66, 0x02040579
-	.thumb_set Progress_IncField68, 0x02040591
+	.thumb_set Progress_IncRaceWins, 0x02040579
+	.thumb_set Progress_IncRaceLosses, 0x02040591
 	.thumb_set Save_WriteCurrentSlot, 0x02040d1d
 	.thumb_set Save_RequestWriteSystem, 0x02040da1
 	.thumb_set SavingNotice_Update, 0x02041495

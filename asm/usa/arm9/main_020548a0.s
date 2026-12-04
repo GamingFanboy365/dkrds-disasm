@@ -8582,8 +8582,8 @@ HudWeaponIcon_SetDef: @ 0x0205865c
 	str r1, [r4]
 	pop {r4, pc}
 
-	thumb_func_start HudWeaponIcon_Vfunc24
-HudWeaponIcon_Vfunc24: @ 0x02058674
+	thumb_func_start HudWeaponIcon_SetAnchor
+HudWeaponIcon_SetAnchor: @ 0x02058674
 	push {r3, lr}
 	movs r1, #1
 	str r1, [sp]

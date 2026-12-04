@@ -146,6 +146,30 @@ them, every override can be named from its vtable:
   per build.
 - **Background layers**: see `BgLayer_*` in `names_arm9.txt`.
 
+The placeholder names these tools give (`_Vfunc<off>`, `_State<N>`,
+`_Callback<N>`, `_GetField<off>`) were then replaced by hand, reading each
+function and the code that calls the slot. The slot roles below hold
+across each family and every override uses the same method name:
+
+| family | slot | method |
+|---|---|---|
+| objects | `0x10` / `0x14` | `OnColliderMoved` (collider slot 4, after `ColliderList_Solve`) / `OnCollide` (collider slot 3, the contact) |
+| objects | `0x18` / `0x1C` | `Activate` (called by `ActivationZone_Update` on linked objects) / `HandleMessage` (link messages) |
+| `TriggerObject` | `0x3C`-`0x48` | `SetupTouchCircle`, `UpdateTouchCircle` (projects it, 1 when on screen), `OnTouched` (from `TriggerVolume_NotifyOwner`), `SetTouchEnabled(bool)` |
+| `Racer` | `0x40`-`0x54` | `SetAiSpeed`, `ClearVelocity`, -, `ReleaseEngineSoundSlot`, `AcquireEngineSoundSlot`, `ResetEffects` |
+| `Racer` | `0x5C`-`0x68` | `PlayCharacterAnim`, `StartHitLaunch`, `UpdateHitLaunch`, `StartSlip` (oil) |
+| `Racer` | `0x74`-`0x8C` | `GetAiNodeIdMin`/`Max` (0-99; planes 100-200), `InitStats`, `LoadModels`, `SpawnEffects`, `InitColliders`, AI path init |
+| `Racer` | `0x90`-`0xBC` | collider radii (`GetBodyColliderRadius`, `GetCollider4E4Radius`, `GetCollider534Radius`), `GetWorldSphereRadius`, `GetWheelRadius`, `GetBoundsSize`, `CalcWheelAxes`, `CalcGroundAxes`, `UpdateSuspension`, `UpdateWheelSpring`, `GetCollisionFilter`, `SlideAlongWall` |
+| `Racer` | `0xC0`-`0xFC` | `CalcSpeeds`, -, `UpdateAttachedEffects`, `UpdateLogic` (per frame: input/AI, items, hits, then `0xD0`/`0xE0`/`0xC8`), `UpdateVehiclePhysics`, `UpdateEngineSound`, `UpdateSkidDust`, `UpdateSurfaceDust`, `MoveAndCollide`, `CalcPitchRoll`, `UpdateCollisionMass`, `GetSteerAnimTime`, `UpdateCharacterAnim`, `UpdateControllerInput` (boss races), `UseWeapon`, `GetWheelAttachIndex` |
+| `BossRacer` | `0x34`-`0x54` | `StateIdle`, `StateRun`, `PlayOvertakeVoice`, `UpdatePathTransform`, -, `SetRaceMode`, `OnGetReady`, `StartRace`, `GoIdle` (the last three are `BossRacer_SendCommand` 2, 3, 1) |
+| `TouchControl` | `0x20`-`0x50` | `IsBrakePressed`, `IsAcceleratePressed`, `GetInput`, `GetVerticalAmount`, `GetTappedObject`, `GetDoubleTappedObject`, `GetFlickedObject`, `StartLockout`, `Activate`, `OnRaceStart`, `Deactivate`, `Stop`, `SetRaceMode` |
+
+Address-taken handlers that turned out not to be states were renamed by
+what they are: link-message handlers `<Class>_On<What>Msg`, animation node
+callbacks, `GridPicker` callbacks. About 20 placeholders remain where the
+slot is empty or never called (`Racer_Vfunc48`) or the field's meaning is
+unknown.
+
 ## 7. Library functions by structure
 
 Where no reference object was available, NitroSDK / NitroWiFi / MSL

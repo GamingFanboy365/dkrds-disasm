@@ -76,8 +76,8 @@ SlidingIceBlock_StopSlideSound: @ 0x020e8c0c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start SlidingIceBlock_Vfunc44
-SlidingIceBlock_Vfunc44: @ 0x020e8c38
+	thumb_func_start SlidingIceBlock_OnTouched
+SlidingIceBlock_OnTouched: @ 0x020e8c38
 	push {r4, r5, r6, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -1011,8 +1011,8 @@ ov01_data_020e9344: @ 0x020e9344
 ov01_data_020e9348: @ 0x020e9348
 	.word 0x027e0bf0
 
-	thumb_func_start SlidingIceBlock_Vfunc14
-SlidingIceBlock_Vfunc14: @ 0x020e934c
+	thumb_func_start SlidingIceBlock_OnCollide
+SlidingIceBlock_OnCollide: @ 0x020e934c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x38
 	adds r5, r0, #0
@@ -1220,8 +1220,8 @@ ov01_data_020e94d8: @ 0x020e94d8
 ov01_data_020e94dc: @ 0x020e94dc
 	.word ov01_data_020f8ccc
 
-	thumb_func_start SlidingIceBlock_State1
-SlidingIceBlock_State1: @ 0x020e94e0
+	thumb_func_start SlidingIceBlock_StateIdle
+SlidingIceBlock_StateIdle: @ 0x020e94e0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -1290,8 +1290,8 @@ ov01_data_020e9558: @ 0x020e9558
 ov01_data_020e955c: @ 0x020e955c
 	.word 0x0000069d
 
-	thumb_func_start SlidingIceBlock_State5
-SlidingIceBlock_State5: @ 0x020e9560
+	thumb_func_start SlidingIceBlock_StateZoomIn
+SlidingIceBlock_StateZoomIn: @ 0x020e9560
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -1368,8 +1368,8 @@ ov01_data_020e95f4: @ 0x020e95f4
 ov01_data_020e95f8: @ 0x020e95f8
 	.word ov01_data_020f8cc4
 
-	thumb_func_start SlidingIceBlock_State6
-SlidingIceBlock_State6: @ 0x020e95fc
+	thumb_func_start SlidingIceBlock_StateStartPuzzle
+SlidingIceBlock_StateStartPuzzle: @ 0x020e95fc
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -1444,8 +1444,8 @@ ov01_data_020e968c: @ 0x020e968c
 ov01_data_020e9690: @ 0x020e9690
 	.word ov01_data_020f8cb4
 
-	thumb_func_start SlidingIceBlock_State7
-SlidingIceBlock_State7: @ 0x020e9694
+	thumb_func_start SlidingIceBlock_StateWaitForTouch
+SlidingIceBlock_StateWaitForTouch: @ 0x020e9694
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -1490,8 +1490,8 @@ ov01_data_020e96e8: @ 0x020e96e8
 ov01_data_020e96ec: @ 0x020e96ec
 	.word ov01_data_020f8cac
 
-	thumb_func_start SlidingIceBlock_State8
-SlidingIceBlock_State8: @ 0x020e96f0
+	thumb_func_start SlidingIceBlock_StateFlick
+SlidingIceBlock_StateFlick: @ 0x020e96f0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -1624,8 +1624,8 @@ ov01_data_020e9804: @ 0x020e9804
 ov01_data_020e9808: @ 0x020e9808
 	.word ov01_data_020f8c9c
 
-	thumb_func_start SlidingIceBlock_State9
-SlidingIceBlock_State9: @ 0x020e980c
+	thumb_func_start SlidingIceBlock_StateFailed
+SlidingIceBlock_StateFailed: @ 0x020e980c
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -1702,8 +1702,8 @@ ov01_data_020e98a0: @ 0x020e98a0
 ov01_data_020e98a4: @ 0x020e98a4
 	.word ov01_data_020f8c8c
 
-	thumb_func_start SlidingIceBlock_State10
-SlidingIceBlock_State10: @ 0x020e98a8
+	thumb_func_start SlidingIceBlock_StateZoomOut
+SlidingIceBlock_StateZoomOut: @ 0x020e98a8
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -1802,8 +1802,8 @@ ov01_data_020e9960: @ 0x020e9960
 ov01_data_020e9964: @ 0x020e9964
 	.word ov01_data_020f8ca4
 
-	thumb_func_start SlidingIceBlock_State11
-SlidingIceBlock_State11: @ 0x020e9968
+	thumb_func_start SlidingIceBlock_StateEndPuzzle
+SlidingIceBlock_StateEndPuzzle: @ 0x020e9968
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -1965,13 +1965,13 @@ ov01_data_020e9aac: @ 0x020e9aac
 ov01_data_020e9ab0: @ 0x020e9ab0
 	.word ov01_data_020f8c74
 
-	thumb_func_start SlidingIceBlock_State2
-SlidingIceBlock_State2: @ 0x020e9ab4
+	thumb_func_start SlidingIceBlock_StateWaitForPath
+SlidingIceBlock_StateWaitForPath: @ 0x020e9ab4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start SlidingIceBlock_State12
-SlidingIceBlock_State12: @ 0x020e9ab8
+	thumb_func_start SlidingIceBlock_StateSuccess
+SlidingIceBlock_StateSuccess: @ 0x020e9ab8
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2086,8 +2086,8 @@ ov01_data_020e9b9c: @ 0x020e9b9c
 ov01_data_020e9ba0: @ 0x020e9ba0
 	.word 0x027e0bf0
 
-	thumb_func_start SlidingIceBlock_State3
-SlidingIceBlock_State3: @ 0x020e9ba4
+	thumb_func_start SlidingIceBlock_StateReleaseBalloon
+SlidingIceBlock_StateReleaseBalloon: @ 0x020e9ba4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -2132,8 +2132,8 @@ SlidingIceBlock_State3: @ 0x020e9ba4
 .Lov01_020e9bfe:
 	pop {r4, pc}
 
-	thumb_func_start SlidingIceBlock_State4
-SlidingIceBlock_State4: @ 0x020e9c00
+	thumb_func_start SlidingIceBlock_StateDestroy
+SlidingIceBlock_StateDestroy: @ 0x020e9c00
 	ldr r3, ov01_data_020e9c04 @ =0x0200e57d
 	bx r3
 ov01_data_020e9c04: @ 0x020e9c04
@@ -2256,7 +2256,7 @@ GoldenBalloonReveal_Update: @ 0x020e9c80
 	ldr r0, [r0]
 	bl Object_Spawn
 	ldr r0, ov01_data_020e9d20 @ =0x020d3de8
-	bl Progress_IncField26
+	bl Progress_IncUncollectedBalloons
 	movs r1, #1
 	ldr r0, ov01_data_020e9d20 @ =0x020d3de8
 	lsls r1, r1, #0x12
@@ -2703,8 +2703,8 @@ ov01_data_020ea06c: @ 0x020ea06c
 ov01_data_020ea070: @ 0x020ea070
 	.word ov01_data_020f8dfc
 
-	thumb_func_start TajRival_Vfunc14
-TajRival_Vfunc14: @ 0x020ea074
+	thumb_func_start TajRival_OnCollide
+TajRival_OnCollide: @ 0x020ea074
 	bx lr
 	.byte 0x00, 0x00
 
@@ -3310,8 +3310,8 @@ TajRival_FindPath: @ 0x020ea460
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start TajRival_SetField35C
-TajRival_SetField35C: @ 0x020ea560
+	thumb_func_start TajRival_SetTargetPlacement
+TajRival_SetTargetPlacement: @ 0x020ea560
 	movs r2, #0xd7
 	lsls r2, r2, #2
 	str r1, [r0, r2]
@@ -3464,8 +3464,8 @@ TajRival_TurnTowardHeading: @ 0x020ea608
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start TajRival_State1
-TajRival_State1: @ 0x020ea67c
+	thumb_func_start TajRival_StateWaitForStart
+TajRival_StateWaitForStart: @ 0x020ea67c
 	push {r3, r4, lr}
 	sub sp, #4
 	movs r1, #0x32
@@ -3533,8 +3533,8 @@ ov01_data_020ea6f8: @ 0x020ea6f8
 ov01_data_020ea6fc: @ 0x020ea6fc
 	.word ov01_data_020f8e04
 
-	thumb_func_start TajRival_State2
-TajRival_State2: @ 0x020ea700
+	thumb_func_start TajRival_StateRace
+TajRival_StateRace: @ 0x020ea700
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -3741,8 +3741,8 @@ ov01_data_020ea898: @ 0x020ea898
 ov01_data_020ea89c: @ 0x020ea89c
 	.word 0x027e0ba4
 
-	thumb_func_start TajRival_State3
-TajRival_State3: @ 0x020ea8a0
+	thumb_func_start TajRival_StateCollectTokens
+TajRival_StateCollectTokens: @ 0x020ea8a0
 	push {r4, r5, r6, lr}
 	sub sp, #0x28
 	adds r4, r0, #0
@@ -4599,8 +4599,8 @@ ShapePuzzle_Draw: @ 0x020eaf28
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ShapePuzzle_Vfunc3C
-ShapePuzzle_Vfunc3C: @ 0x020eaf2c
+	thumb_func_start ShapePuzzle_SetupTouchCircle
+ShapePuzzle_SetupTouchCircle: @ 0x020eaf2c
 	movs r2, #2
 	movs r1, #0x21
 	lsls r2, r2, #0xa
@@ -4612,8 +4612,8 @@ ShapePuzzle_Vfunc3C: @ 0x020eaf2c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ShapePuzzle_Vfunc44
-ShapePuzzle_Vfunc44: @ 0x020eaf40
+	thumb_func_start ShapePuzzle_OnTouched
+ShapePuzzle_OnTouched: @ 0x020eaf40
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Pause_IsPaused
@@ -5088,7 +5088,7 @@ ShapePuzzle_SetupReward: @ 0x020eb20c
 	cmp r0, #2
 	bne .Lov01_020eb2c4
 	ldr r0, ov01_data_020eb2e8 @ =0x020d3de8
-	bl Progress_IncField26
+	bl Progress_IncUncollectedBalloons
 .Lov01_020eb2c4:
 	movs r0, #0x1a
 	str r0, [sp]
@@ -5144,8 +5144,8 @@ ov01_data_020eb320: @ 0x020eb320
 ov01_data_020eb324: @ 0x020eb324
 	.word 0x027e0ba4
 
-	thumb_func_start ShapePuzzle_State1
-ShapePuzzle_State1: @ 0x020eb328
+	thumb_func_start ShapePuzzle_StateWaitForTouch
+ShapePuzzle_StateWaitForTouch: @ 0x020eb328
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, ov01_data_020eb3c8 @ =0x027e0c48
@@ -5242,8 +5242,8 @@ ov01_data_020eb3d4: @ 0x020eb3d4
 ov01_data_020eb3d8: @ 0x020eb3d8
 	.word 0x027e0bf0
 
-	thumb_func_start ShapePuzzle_State2
-ShapePuzzle_State2: @ 0x020eb3dc
+	thumb_func_start ShapePuzzle_StateZoomIn
+ShapePuzzle_StateZoomIn: @ 0x020eb3dc
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5304,8 +5304,8 @@ ov01_data_020eb44c: @ 0x020eb44c
 ov01_data_020eb450: @ 0x020eb450
 	.word ov01_data_020f8ea4
 
-	thumb_func_start ShapePuzzle_State3
-ShapePuzzle_State3: @ 0x020eb454
+	thumb_func_start ShapePuzzle_StateCarve
+ShapePuzzle_StateCarve: @ 0x020eb454
 	push {r3, r4, r5, lr}
 	sub sp, #0x18
 	adds r5, r0, #0
@@ -5517,8 +5517,8 @@ ov01_data_020eb608: @ 0x020eb608
 ov01_data_020eb60c: @ 0x020eb60c
 	.word ov01_data_020f8eac
 
-	thumb_func_start ShapePuzzle_State4
-ShapePuzzle_State4: @ 0x020eb610
+	thumb_func_start ShapePuzzle_StateZoomOut
+ShapePuzzle_StateZoomOut: @ 0x020eb610
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5606,8 +5606,8 @@ ov01_data_020eb6b8: @ 0x020eb6b8
 ov01_data_020eb6bc: @ 0x020eb6bc
 	.word ov01_data_020f8e9c
 
-	thumb_func_start ShapePuzzle_State5
-ShapePuzzle_State5: @ 0x020eb6c0
+	thumb_func_start ShapePuzzle_StateSpawnReward
+ShapePuzzle_StateSpawnReward: @ 0x020eb6c0
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	movs r1, #0x2d
@@ -5746,8 +5746,8 @@ ShapePuzzleCanvas_GetRegionAt: @ 0x020eb790
 	movs r0, #0
 	bx lr
 
-	thumb_func_start ShapePuzzleCanvas_Callback1
-ShapePuzzleCanvas_Callback1: @ 0x020eb7bc
+	thumb_func_start ShapePuzzleCanvas_BrushCallback
+ShapePuzzleCanvas_BrushCallback: @ 0x020eb7bc
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
@@ -5855,7 +5855,7 @@ ShapePuzzleCanvas_Init: @ 0x020eb844
 ov01_data_020eb88c: @ 0x020eb88c
 	.word 0x00000bd5
 ov01_data_020eb890: @ 0x020eb890
-	.word ShapePuzzleCanvas_Callback1
+	.word ShapePuzzleCanvas_BrushCallback
 ov01_data_020eb894: @ 0x020eb894
 	.word 0x020f9c68
 
@@ -6157,8 +6157,8 @@ ov01_data_020ebae4: @ 0x020ebae4
 ov01_data_020ebae8: @ 0x020ebae8
 	.word ov01_data_020f8fbc
 
-	thumb_func_start BlowOutTorch_Callback1
-BlowOutTorch_Callback1: @ 0x020ebaec
+	thumb_func_start BlowOutTorch_Draw
+BlowOutTorch_Draw: @ 0x020ebaec
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x4c
 	adds r5, r0, #0
@@ -6282,13 +6282,13 @@ BlowOutTorch_Callback1: @ 0x020ebaec
 	add sp, #0x4c
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start BlowOutTorch_Vfunc14
-BlowOutTorch_Vfunc14: @ 0x020ebbec
+	thumb_func_start BlowOutTorch_OnCollide
+BlowOutTorch_OnCollide: @ 0x020ebbec
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start BlowOutTorch_State1
-BlowOutTorch_State1: @ 0x020ebbf0
+	thumb_func_start BlowOutTorch_StateIdle
+BlowOutTorch_StateIdle: @ 0x020ebbf0
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0xec
@@ -6308,8 +6308,8 @@ BlowOutTorch_State1: @ 0x020ebbf0
 ov01_data_020ebc14: @ 0x020ebc14
 	.word ov01_data_020f8f70
 
-	thumb_func_start BlowOutTorch_State2
-BlowOutTorch_State2: @ 0x020ebc18
+	thumb_func_start BlowOutTorch_StateListenForBlow
+BlowOutTorch_StateListenForBlow: @ 0x020ebc18
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -6912,8 +6912,8 @@ ov01_data_020ec0a0: @ 0x020ec0a0
 ov01_data_020ec0a4: @ 0x020ec0a4
 	.word SparkStreaks_Draw
 
-	thumb_func_start thunk_BlowOutTorch_Callback1
-thunk_BlowOutTorch_Callback1: @ 0x020ec0a8
+	thumb_func_start thunk_BlowOutTorch_Draw
+thunk_BlowOutTorch_Draw: @ 0x020ec0a8
 	push {r2}
 	ldr r2, ov01_data_020ec0bc @ =0xffffffb8
 	adds r0, r2, r0
@@ -6927,7 +6927,7 @@ thunk_BlowOutTorch_Callback1: @ 0x020ec0a8
 ov01_data_020ec0bc: @ 0x020ec0bc
 	.word 0xffffffb8
 ov01_data_020ec0c0: @ 0x020ec0c0
-	.word BlowOutTorch_Callback1
+	.word BlowOutTorch_Draw
 
 	thumb_func_start Bits_MatchRequiredForbidden
 Bits_MatchRequiredForbidden: @ 0x020ec0c4
@@ -7179,8 +7179,8 @@ ov01_data_020ec2c8: @ 0x020ec2c8
 ov01_data_020ec2cc: @ 0x020ec2cc
 	.word ov01_data_020f9068
 
-	thumb_func_start CarveRock_Vfunc44
-CarveRock_Vfunc44: @ 0x020ec2d0
+	thumb_func_start CarveRock_OnTouched
+CarveRock_OnTouched: @ 0x020ec2d0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Pause_IsPaused
@@ -7463,8 +7463,8 @@ ov01_data_020ec4dc: @ 0x020ec4dc
 ov01_data_020ec4e0: @ 0x020ec4e0
 	.word ov01_data_020f9058
 
-	thumb_func_start CarveRock_State1
-CarveRock_State1: @ 0x020ec4e4
+	thumb_func_start CarveRock_StateIdle
+CarveRock_StateIdle: @ 0x020ec4e4
 	push {r4, lr}
 	ldr r1, ov01_data_020ec510 @ =0x027e0be0
 	adds r4, r0, #0
@@ -7492,8 +7492,8 @@ ov01_data_020ec510: @ 0x020ec510
 ov01_data_020ec514: @ 0x020ec514
 	.word 0x0000069d
 
-	thumb_func_start CarveRock_State3
-CarveRock_State3: @ 0x020ec518
+	thumb_func_start CarveRock_StateZoomIn
+CarveRock_StateZoomIn: @ 0x020ec518
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7545,8 +7545,8 @@ ov01_data_020ec57c: @ 0x020ec57c
 ov01_data_020ec580: @ 0x020ec580
 	.word ov01_data_020f9050
 
-	thumb_func_start CarveRock_State4
-CarveRock_State4: @ 0x020ec584
+	thumb_func_start CarveRock_StateCarving
+CarveRock_StateCarving: @ 0x020ec584
 	push {r4, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -7717,8 +7717,8 @@ ov01_data_020ec6f0: @ 0x020ec6f0
 ov01_data_020ec6f4: @ 0x020ec6f4
 	.word ov01_data_020f9020
 
-	thumb_func_start CarveRock_State5
-CarveRock_State5: @ 0x020ec6f8
+	thumb_func_start CarveRock_StateRumble
+CarveRock_StateRumble: @ 0x020ec6f8
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	bl Object_StateJustEntered
@@ -7823,8 +7823,8 @@ ov01_data_020ec7cc: @ 0x020ec7cc
 ov01_data_020ec7d0: @ 0x020ec7d0
 	.word 0x027e0c10
 
-	thumb_func_start CarveRock_State6
-CarveRock_State6: @ 0x020ec7d4
+	thumb_func_start CarveRock_StateExplode
+CarveRock_StateExplode: @ 0x020ec7d4
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7880,8 +7880,8 @@ ov01_data_020ec844: @ 0x020ec844
 ov01_data_020ec848: @ 0x020ec848
 	.word ov01_data_020f9030
 
-	thumb_func_start CarveRock_State7
-CarveRock_State7: @ 0x020ec84c
+	thumb_func_start CarveRock_StateExit
+CarveRock_StateExit: @ 0x020ec84c
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7966,8 +7966,8 @@ ov01_data_020ec8f0: @ 0x020ec8f0
 ov01_data_020ec8f4: @ 0x020ec8f4
 	.word ov01_data_020f9040
 
-	thumb_func_start CarveRock_State2
-CarveRock_State2: @ 0x020ec8f8
+	thumb_func_start CarveRock_StateCarved
+CarveRock_StateCarved: @ 0x020ec8f8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered

@@ -14,8 +14,8 @@ Taj_SyncCollider: @ 0x020f4cdc
 ov01_data_020f4cec: @ 0x020f4cec
 	.word Collider_SetPosition
 
-	thumb_func_start Taj_Vfunc18
-Taj_Vfunc18: @ 0x020f4cf0
+	thumb_func_start Taj_Activate
+Taj_Activate: @ 0x020f4cf0
 	push {r4, lr}
 	movs r1, #0xfd
 	adds r4, r0, #0
@@ -38,8 +38,8 @@ Taj_Vfunc18: @ 0x020f4cf0
 .Lov01_020f4d1a:
 	pop {r4, pc}
 
-	thumb_func_start Taj_State1
-Taj_State1: @ 0x020f4d1c
+	thumb_func_start Taj_StateWander
+Taj_StateWander: @ 0x020f4d1c
 	push {r4, lr}
 	sub sp, #8
 	ldr r1, ov01_data_020f4dfc @ =0x027e0be0
@@ -160,8 +160,8 @@ ov01_data_020f4e04: @ 0x020f4e04
 ov01_data_020f4e08: @ 0x020f4e08
 	.word 0x027e0c48
 
-	thumb_func_start Taj_State15
-Taj_State15: @ 0x020f4e0c
+	thumb_func_start Taj_StateWalkToTarget
+Taj_StateWalkToTarget: @ 0x020f4e0c
 	push {r4, r5, lr}
 	sub sp, #0x44
 	adds r4, r0, #0
@@ -287,8 +287,8 @@ ov01_data_020f4f0c: @ 0x020f4f0c
 ov01_data_020f4f10: @ 0x020f4f10
 	.word ov01_data_020f9988
 
-	thumb_func_start Taj_State16
-Taj_State16: @ 0x020f4f14
+	thumb_func_start Taj_StateFaceTarget
+Taj_StateFaceTarget: @ 0x020f4f14
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -349,8 +349,8 @@ ov01_data_020f4f88: @ 0x020f4f88
 ov01_data_020f4f8c: @ 0x020f4f8c
 	.word ov01_data_020f9978
 
-	thumb_func_start Taj_State2
-Taj_State2: @ 0x020f4f90
+	thumb_func_start Taj_StateStartTalk
+Taj_StateStartTalk: @ 0x020f4f90
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x30
 	adds r5, r0, #0
@@ -501,8 +501,8 @@ ov01_data_020f50b8: @ 0x020f50b8
 ov01_data_020f50bc: @ 0x020f50bc
 	.word ov01_data_020f9a20
 
-	thumb_func_start Taj_State3
-Taj_State3: @ 0x020f50c0
+	thumb_func_start Taj_StateTalk
+Taj_StateTalk: @ 0x020f50c0
 	push {r4, r5, r6, lr}
 	sub sp, #0x20
 	movs r6, #0
@@ -553,7 +553,7 @@ Taj_State3: @ 0x020f50c0
 	b .Lov01_020f53c4
 .Lov01_020f5122:
 	ldr r0, ov01_data_020f542c @ =0x020d3de8
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #4
 	bhi .Lov01_020f51ec
 	adds r0, r0, r0
@@ -580,7 +580,7 @@ Taj_State3: @ 0x020f50c0
 .Lov01_020f5154:
 	ldr r0, ov01_data_020f542c @ =0x020d3de8
 	movs r1, #4
-	bl Progress_SetField22
+	bl Progress_SetIntroStage
 	movs r1, #0xda
 	ldr r0, ov01_data_020f5438 @ =0x00000588
 	lsls r1, r1, #2
@@ -1125,7 +1125,7 @@ ov01_data_020f548c: @ 0x020f548c
 .Lov01_020f5568:
 	ldr r0, ov01_data_020f5774 @ =0x020d3de8
 	movs r1, #2
-	bl Progress_SetField22
+	bl Progress_SetIntroStage
 	movs r0, #0xd2
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -1338,7 +1338,7 @@ ov01_data_020f548c: @ 0x020f548c
 	movs r2, #4
 	bl Object_Spawn
 	ldr r0, ov01_data_020f5774 @ =0x020d3de8
-	bl Progress_IncField26
+	bl Progress_IncUncollectedBalloons
 	bl Game_AutoSave
 .Lov01_020f5720:
 	movs r0, #0x3b
@@ -1399,8 +1399,8 @@ ov01_data_020f578c: @ 0x020f578c
 ov01_data_020f5790: @ 0x020f5790
 	.word ov01_data_020f9948
 
-	thumb_func_start Taj_State4
-Taj_State4: @ 0x020f5794
+	thumb_func_start Taj_StateMenu
+Taj_StateMenu: @ 0x020f5794
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x48
 	adds r5, r0, #0
@@ -3066,8 +3066,8 @@ ov01_data_020f6460: @ 0x020f6460
 ov01_data_020f6464: @ 0x020f6464
 	.word ov01_data_020f9920
 
-	thumb_func_start Taj_State5
-Taj_State5: @ 0x020f6468
+	thumb_func_start Taj_StateEndTalk
+Taj_StateEndTalk: @ 0x020f6468
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -3132,8 +3132,8 @@ ov01_data_020f64dc: @ 0x020f64dc
 ov01_data_020f64e0: @ 0x020f64e0
 	.word ov01_data_020f9970
 
-	thumb_func_start Taj_State6
-Taj_State6: @ 0x020f64e4
+	thumb_func_start Taj_StateReleasePlayer
+Taj_StateReleasePlayer: @ 0x020f64e4
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	movs r0, #1
@@ -3222,8 +3222,8 @@ ov01_data_020f6590: @ 0x020f6590
 ov01_data_020f6594: @ 0x020f6594
 	.word ov01_data_020f9908
 
-	thumb_func_start Taj_State7
-Taj_State7: @ 0x020f6598
+	thumb_func_start Taj_StateTeleportToPath
+Taj_StateTeleportToPath: @ 0x020f6598
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -3281,8 +3281,8 @@ ov01_data_020f660c: @ 0x020f660c
 ov01_data_020f6610: @ 0x020f6610
 	.word ov01_data_020f9900
 
-	thumb_func_start Taj_State17
-Taj_State17: @ 0x020f6614
+	thumb_func_start Taj_StateTeleportToRacer
+Taj_StateTeleportToRacer: @ 0x020f6614
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	adds r5, r0, #0
@@ -3368,8 +3368,8 @@ ov01_data_020f66bc: @ 0x020f66bc
 ov01_data_020f66c0: @ 0x020f66c0
 	.word ov01_data_020f98f8
 
-	thumb_func_start Taj_State8
-Taj_State8: @ 0x020f66c4
+	thumb_func_start Taj_StateTeleportToChallenge
+Taj_StateTeleportToChallenge: @ 0x020f66c4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -3547,8 +3547,8 @@ ov01_data_020f682c: @ 0x020f682c
 ov01_data_020f6830: @ 0x020f6830
 	.word ov01_data_020f98f0
 
-	thumb_func_start Taj_State9
-Taj_State9: @ 0x020f6834
+	thumb_func_start Taj_StateFadeToChallenge
+Taj_StateFadeToChallenge: @ 0x020f6834
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -3690,8 +3690,8 @@ ov01_data_020f694c: @ 0x020f694c
 ov01_data_020f6950: @ 0x020f6950
 	.word 0x0000010f
 
-	thumb_func_start Taj_State10
-Taj_State10: @ 0x020f6954
+	thumb_func_start Taj_StateIntroDelay
+Taj_StateIntroDelay: @ 0x020f6954
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -3775,8 +3775,8 @@ ov01_data_020f69f8: @ 0x020f69f8
 ov01_data_020f69fc: @ 0x020f69fc
 	.word ov01_data_020f9910
 
-	thumb_func_start Taj_State11
-Taj_State11: @ 0x020f6a00
+	thumb_func_start Taj_StateTeleportToTent
+Taj_StateTeleportToTent: @ 0x020f6a00
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -3954,8 +3954,8 @@ ov01_data_020f6b68: @ 0x020f6b68
 ov01_data_020f6b6c: @ 0x020f6b6c
 	.word 0x027e0be0
 
-	thumb_func_start Taj_State12
-Taj_State12: @ 0x020f6b70
+	thumb_func_start Taj_StateExitToWishes
+Taj_StateExitToWishes: @ 0x020f6b70
 	push {r3, lr}
 	bl Object_StateJustEntered
 	cmp r0, #0
@@ -3970,8 +3970,8 @@ Taj_State12: @ 0x020f6b70
 ov01_data_020f6b88: @ 0x020f6b88
 	.word 0x027e0be0
 
-	thumb_func_start Taj_State13
-Taj_State13: @ 0x020f6b8c
+	thumb_func_start Taj_StateChangeVehicle
+Taj_StateChangeVehicle: @ 0x020f6b8c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -4257,7 +4257,7 @@ Taj_State13: @ 0x020f6b8c
 	ldr r0, ov01_data_020f6e44 @ =0x020d3de8
 	ldr r1, [r1]
 	ldr r2, [r2]
-	bl Progress_SetField10E
+	bl Progress_SetHubVehicle
 	bl Game_AutoSave
 .Lov01_020f6de2:
 	movs r0, #0xdb
@@ -4316,13 +4316,13 @@ ov01_data_020f6e48: @ 0x020f6e48
 ov01_data_020f6e4c: @ 0x020f6e4c
 	.word ov01_data_020f98d8
 
-	thumb_func_start Taj_State18
-Taj_State18: @ 0x020f6e50
+	thumb_func_start Taj_StateHidden
+Taj_StateHidden: @ 0x020f6e50
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Taj_State14
-Taj_State14: @ 0x020f6e54
+	thumb_func_start Taj_StateWatchChallenge
+Taj_StateWatchChallenge: @ 0x020f6e54
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -4736,8 +4736,8 @@ ov01_data_020f71ac: @ 0x020f71ac
 ov01_data_020f71b0: @ 0x020f71b0
 	.word 0x027e0bec
 
-	thumb_func_start TT_Vfunc44
-TT_Vfunc44: @ 0x020f71b4
+	thumb_func_start TT_OnTouched
+TT_OnTouched: @ 0x020f71b4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Pause_IsPaused
@@ -4794,8 +4794,8 @@ TT_Update: @ 0x020f71d0
 ov01_data_020f7224: @ 0x020f7224
 	.word 0x027e0c28
 
-	thumb_func_start TT_Vfunc14
-TT_Vfunc14: @ 0x020f7228
+	thumb_func_start TT_OnCollide
+TT_OnCollide: @ 0x020f7228
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	ldr r4, [r0, #0x18]
@@ -5084,8 +5084,8 @@ ov01_data_020f7440: @ 0x020f7440
 ov01_data_020f7444: @ 0x020f7444
 	.word ov01_data_020f9b1c
 
-	thumb_func_start TT_State1
-TT_State1: @ 0x020f7448
+	thumb_func_start TT_StateWalkPath
+TT_StateWalkPath: @ 0x020f7448
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	ldr r1, ov01_data_020f7528 @ =0x027e0be0
@@ -5210,8 +5210,8 @@ ov01_data_020f7530: @ 0x020f7530
 ov01_data_020f7534: @ 0x020f7534
 	.word 0x027e0bbc
 
-	thumb_func_start TT_State2
-TT_State2: @ 0x020f7538
+	thumb_func_start TT_StateWalkToTarget
+TT_StateWalkToTarget: @ 0x020f7538
 	push {r4, r5, lr}
 	sub sp, #0x44
 	adds r4, r0, #0
@@ -5340,8 +5340,8 @@ ov01_data_020f763c: @ 0x020f763c
 ov01_data_020f7640: @ 0x020f7640
 	.word 0x027e0bb8
 
-	thumb_func_start TT_State3
-TT_State3: @ 0x020f7644
+	thumb_func_start TT_StateTurn
+TT_StateTurn: @ 0x020f7644
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -5415,8 +5415,8 @@ ov01_data_020f76d4: @ 0x020f76d4
 ov01_data_020f76d8: @ 0x020f76d8
 	.word ov01_data_020f9afc
 
-	thumb_func_start TT_State4
-TT_State4: @ 0x020f76dc
+	thumb_func_start TT_StateStartTalk
+TT_StateStartTalk: @ 0x020f76dc
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x30
 	adds r5, r0, #0
@@ -5567,8 +5567,8 @@ ov01_data_020f7804: @ 0x020f7804
 ov01_data_020f7808: @ 0x020f7808
 	.word ov01_data_020f9af4
 
-	thumb_func_start TT_State5
-TT_State5: @ 0x020f780c
+	thumb_func_start TT_StateTalk
+TT_StateTalk: @ 0x020f780c
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -5640,8 +5640,8 @@ ov01_data_020f789c: @ 0x020f789c
 ov01_data_020f78a0: @ 0x020f78a0
 	.word ov01_data_020f9aec
 
-	thumb_func_start TT_State6
-TT_State6: @ 0x020f78a4
+	thumb_func_start TT_StateEndTalk
+TT_StateEndTalk: @ 0x020f78a4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -5684,8 +5684,8 @@ ov01_data_020f78ec: @ 0x020f78ec
 ov01_data_020f78f0: @ 0x020f78f0
 	.word ov01_data_020f9ae4
 
-	thumb_func_start TT_State7
-TT_State7: @ 0x020f78f4
+	thumb_func_start TT_StateFinishEncounter
+TT_StateFinishEncounter: @ 0x020f78f4
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #1
@@ -6026,8 +6026,8 @@ ov01_data_020f7bac: @ 0x020f7bac
 ov01_data_020f7bb0: @ 0x020f7bb0
 	.word ov01_data_020f9b98
 
-	thumb_func_start HubFrog_Vfunc44
-HubFrog_Vfunc44: @ 0x020f7bb4
+	thumb_func_start HubFrog_OnTouched
+HubFrog_OnTouched: @ 0x020f7bb4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -6752,8 +6752,8 @@ ov01_data_020f8124: @ 0x020f8124
 ov01_data_020f8128: @ 0x020f8128
 	.word 0x00001d48
 
-	thumb_func_start HubFrog_State1
-HubFrog_State1: @ 0x020f812c
+	thumb_func_start HubFrog_StateIdle
+HubFrog_StateIdle: @ 0x020f812c
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -6859,8 +6859,8 @@ ov01_data_020f81f0: @ 0x020f81f0
 ov01_data_020f81f4: @ 0x020f81f4
 	.word 0x0000069d
 
-	thumb_func_start HubFrog_State2
-HubFrog_State2: @ 0x020f81f8
+	thumb_func_start HubFrog_StateHop
+HubFrog_StateHop: @ 0x020f81f8
 	push {r4, r5, lr}
 	sub sp, #0x44
 	adds r4, r0, #0
@@ -6948,8 +6948,8 @@ ov01_data_020f82ac: @ 0x020f82ac
 ov01_data_020f82b0: @ 0x020f82b0
 	.word 0xbe60c000
 
-	thumb_func_start HubFrog_State3
-HubFrog_State3: @ 0x020f82b4
+	thumb_func_start HubFrog_StatePullBack
+HubFrog_StatePullBack: @ 0x020f82b4
 	push {r3, r4, r5, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -7137,8 +7137,8 @@ ov01_data_020f842c: @ 0x020f842c
 ov01_data_020f8430: @ 0x020f8430
 	.word ov01_data_020f9ba8
 
-	thumb_func_start HubFrog_State4
-HubFrog_State4: @ 0x020f8434
+	thumb_func_start HubFrog_StateFlung
+HubFrog_StateFlung: @ 0x020f8434
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x7c
 	adds r4, r0, #0
@@ -7479,8 +7479,8 @@ ov01_data_020f86f8: @ 0x020f86f8
 ov01_data_020f86fc: @ 0x020f86fc
 	.word 0x00001d48
 
-	thumb_func_start HubFrog_State5
-HubFrog_State5: @ 0x020f8700
+	thumb_func_start HubFrog_StateTransformed
+HubFrog_StateTransformed: @ 0x020f8700
 	push {r4, r5, lr}
 	sub sp, #0x44
 	adds r5, r0, #0
@@ -7754,14 +7754,14 @@ ov01_data_020f8a7c: @ 0x020f8a7c
 	.word 0x00000000, 0x00000000
 ov01_data_020f8a94: @ 0x020f8a94
 	.word TajRaceCheckpoint_Init, TajRaceCheckpoint_Update, TajRaceCheckpoint_Dtor, TajRaceCheckpoint_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f8ac0: @ 0x020f8ac0
 	.word thunk_TajRaceCheckpoint_Draw, thunk_Object_GetSegments_3, TajRaceCheckpoint_Draw, 0x00000000
 	.word 0x00000000
 ov01_data_020f8ad4: @ 0x020f8ad4
 	.word WizpigHeadStatue_Init, WizpigHeadStatue_Update, WizpigHeadStatue_Dtor, WizpigHeadStatue_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f8b00: @ 0x020f8b00
 	.word thunk_WizpigHeadStatue_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, WizpigHeadStatue_Draw
@@ -7775,7 +7775,7 @@ ov01_data_020f8b30: @ 0x020f8b30
 	.word DoorTrigger_OnEnterBlocked, ZoneListener_OnExitFiltered, 0x00000000, 0x00000000
 ov01_data_020f8b50: @ 0x020f8b50
 	.word HubDoor_Init, HubDoor_Update, HubDoor_Dtor, HubDoor_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f8b7c: @ 0x020f8b7c
 	.word thunk_HubDoor_Draw, thunk_Object_GetSegments_3, HubDoor_Draw, 0x00000000
@@ -7785,7 +7785,7 @@ ov01_data_020f8b90: @ 0x020f8b90
 	.word ZoneListener_OnEnterFiltered, ZoneListener_OnExitFiltered, 0x00000000, 0x00000000
 ov01_data_020f8bb0: @ 0x020f8bb0
 	.word RaceDoorMenu_Init, RaceDoorMenu_Update, RaceDoorMenu_Dtor, RaceDoorMenu_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word 0x00000000, 0x00000000
 ov01_data_020f8bd8: @ 0x020f8bd8
 	.word RaceMenuTrigger_Dtor, RaceMenuTrigger_DeletingDtor, RaceMenuTrigger_OnEnter, ZoneListener_OnExit
@@ -7797,215 +7797,215 @@ ov01_data_020f8c0c: @ 0x020f8c0c
 	.word MessageZoneTrigger_Dtor, MessageZoneTrigger_DeletingDtor, MessageZoneTrigger_OnEnter, MessageZoneTrigger_OnLeave
 	.word ZoneListener_OnEnterFiltered, ZoneListener_OnExitFiltered, 0x00000000, 0x00000000
 	.word TeleportSparkles_Init, TeleportSparkles_Update, TeleportSparkles_Dtor, TeleportSparkles_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000, thunk_ParticleSystem_Draw_3
 	.word thunk_Object_GetSegments_3, TeleportSparkles_InitParticle, TeleportSparkles_UpdateParticle, ParticleSystem_UpdateParticles
 	.word ParticleSystem_CopyParticle, ParticleSystem_Draw
 ov01_data_020f8c74: @ 0x020f8c74
-	.word SlidingIceBlock_State2, 0x00000000
+	.word SlidingIceBlock_StateWaitForPath, 0x00000000
 ov01_data_020f8c7c: @ 0x020f8c7c
-	.word SlidingIceBlock_State10, 0x00000000
+	.word SlidingIceBlock_StateZoomOut, 0x00000000
 ov01_data_020f8c84: @ 0x020f8c84
-	.word SlidingIceBlock_State11, 0x00000000
+	.word SlidingIceBlock_StateEndPuzzle, 0x00000000
 ov01_data_020f8c8c: @ 0x020f8c8c
-	.word SlidingIceBlock_State10, 0x00000000
+	.word SlidingIceBlock_StateZoomOut, 0x00000000
 ov01_data_020f8c94: @ 0x020f8c94
 	.word ExitButton_SlideOut, 0x00000000
 ov01_data_020f8c9c: @ 0x020f8c9c
-	.word SlidingIceBlock_State7, 0x00000000
+	.word SlidingIceBlock_StateWaitForTouch, 0x00000000
 ov01_data_020f8ca4: @ 0x020f8ca4
-	.word SlidingIceBlock_State11, 0x00000000
+	.word SlidingIceBlock_StateEndPuzzle, 0x00000000
 ov01_data_020f8cac: @ 0x020f8cac
-	.word SlidingIceBlock_State8, 0x00000000
+	.word SlidingIceBlock_StateFlick, 0x00000000
 ov01_data_020f8cb4: @ 0x020f8cb4
-	.word SlidingIceBlock_State7, 0x00000000
+	.word SlidingIceBlock_StateWaitForTouch, 0x00000000
 ov01_data_020f8cbc: @ 0x020f8cbc
-	.word SlidingIceBlock_State2, 0x00000000
+	.word SlidingIceBlock_StateWaitForPath, 0x00000000
 ov01_data_020f8cc4: @ 0x020f8cc4
-	.word SlidingIceBlock_State6, 0x00000000
+	.word SlidingIceBlock_StateStartPuzzle, 0x00000000
 ov01_data_020f8ccc: @ 0x020f8ccc
-	.word SlidingIceBlock_State10, 0x00000000
+	.word SlidingIceBlock_StateZoomOut, 0x00000000
 ov01_data_020f8cd4: @ 0x020f8cd4
-	.word SlidingIceBlock_State3, 0x00000000
+	.word SlidingIceBlock_StateReleaseBalloon, 0x00000000
 ov01_data_020f8cdc: @ 0x020f8cdc
-	.word SlidingIceBlock_State1, 0x00000000
+	.word SlidingIceBlock_StateIdle, 0x00000000
 ov01_data_020f8ce4: @ 0x020f8ce4
-	.word SlidingIceBlock_State2, 0x00000000
+	.word SlidingIceBlock_StateWaitForPath, 0x00000000
 ov01_data_020f8cec: @ 0x020f8cec
-	.word SlidingIceBlock_State8, 0x00000000
+	.word SlidingIceBlock_StateFlick, 0x00000000
 ov01_data_020f8cf4: @ 0x020f8cf4
-	.word SlidingIceBlock_State7, 0x00000000
+	.word SlidingIceBlock_StateWaitForTouch, 0x00000000
 ov01_data_020f8cfc: @ 0x020f8cfc
-	.word SlidingIceBlock_State7, 0x00000000
+	.word SlidingIceBlock_StateWaitForTouch, 0x00000000
 ov01_data_020f8d04: @ 0x020f8d04
-	.word SlidingIceBlock_State12, 0x00000000
+	.word SlidingIceBlock_StateSuccess, 0x00000000
 ov01_data_020f8d0c: @ 0x020f8d0c
-	.word SlidingIceBlock_State8, 0x00000000
+	.word SlidingIceBlock_StateFlick, 0x00000000
 ov01_data_020f8d14: @ 0x020f8d14
-	.word SlidingIceBlock_State7, 0x00000000
+	.word SlidingIceBlock_StateWaitForTouch, 0x00000000
 ov01_data_020f8d1c: @ 0x020f8d1c
-	.word SlidingIceBlock_State3, 0x00000000
+	.word SlidingIceBlock_StateReleaseBalloon, 0x00000000
 ov01_data_020f8d24: @ 0x020f8d24
-	.word SlidingIceBlock_State9, 0x00000000
+	.word SlidingIceBlock_StateFailed, 0x00000000
 ov01_data_020f8d2c: @ 0x020f8d2c
-	.word SlidingIceBlock_State7, 0x00000000
+	.word SlidingIceBlock_StateWaitForTouch, 0x00000000
 ov01_data_020f8d34: @ 0x020f8d34
-	.word SlidingIceBlock_State6, 0x00000000
+	.word SlidingIceBlock_StateStartPuzzle, 0x00000000
 ov01_data_020f8d3c: @ 0x020f8d3c
-	.word SlidingIceBlock_State5, 0x00000000
+	.word SlidingIceBlock_StateZoomIn, 0x00000000
 ov01_data_020f8d44: @ 0x020f8d44
-	.word SlidingIceBlock_State1, 0x00000000
+	.word SlidingIceBlock_StateIdle, 0x00000000
 ov01_data_020f8d4c: @ 0x020f8d4c
-	.word SlidingIceBlock_State1, 0x00000000
+	.word SlidingIceBlock_StateIdle, 0x00000000
 ov01_data_020f8d54: @ 0x020f8d54
-	.word SlidingIceBlock_State4, 0x00000000, 0x00000000, 0x00000000
+	.word SlidingIceBlock_StateDestroy, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f8d64: @ 0x020f8d64
 	.word SlidingIceBlock_Init, SlidingIceBlock_Update, SlidingIceBlock_Dtor, SlidingIceBlock_DeletingDtor
-	.word Object_Vfunc10, SlidingIceBlock_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, SlidingIceBlock_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f8d90: @ 0x020f8d90
 	.word thunk_SlidingIceBlock_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, SlidingIceBlock_Draw
-	.word SimpleTrigger_Vfunc3C, TriggerObject_Vfunc40, SlidingIceBlock_Vfunc44, TriggerObject_Vfunc48
+	.word SimpleTrigger_SetupTouchCircle, TriggerObject_UpdateTouchCircle, SlidingIceBlock_OnTouched, TriggerObject_SetTouchEnabled
 	.word 0x00000000, 0x00000000, GoldenBalloonReveal_Init, GoldenBalloonReveal_Update
-	.word GoldenBalloonReveal_Dtor, GoldenBalloonReveal_DeletingDtor, Object_Vfunc10, Object_Vfunc14
-	.word Object_Vfunc18, Object_HandleMessage, Object_GetSegments, 0x00000000
+	.word GoldenBalloonReveal_Dtor, GoldenBalloonReveal_DeletingDtor, Object_OnColliderMoved, Object_OnCollide
+	.word Object_Activate, Object_HandleMessage, Object_GetSegments, 0x00000000
 	.word 0x00000000, thunk_GoldenBalloonReveal_Draw, thunk_Object_GetSegments_3, GoldenBalloonReveal_Draw
 ov01_data_020f8df0: @ 0x020f8df0
 	.word 0xffffffff
 ov01_data_020f8df4: @ 0x020f8df4
-	.word TajRival_State2, 0x00000000
+	.word TajRival_StateRace, 0x00000000
 ov01_data_020f8dfc: @ 0x020f8dfc
-	.word TajRival_State1, 0x00000000
+	.word TajRival_StateWaitForStart, 0x00000000
 ov01_data_020f8e04: @ 0x020f8e04
-	.word TajRival_State3, 0x00000000, 0x00000000, 0x00000000
+	.word TajRival_StateCollectTokens, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f8e14: @ 0x020f8e14
 	.word TajRival_Init, TajRival_Update, TajRival_Dtor, TajRival_DeletingDtor
-	.word Object_Vfunc10, TajRival_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, TajRival_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f8e40: @ 0x020f8e40
 	.word thunk_TajRival_Draw, thunk_Object_GetSegments_3, TajRival_Draw, 0x00000000
 	.word 0x00000000
 ov01_data_020f8e54: @ 0x020f8e54
 	.word TajToken_Init, TajToken_Update, TajToken_Dtor, TajToken_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f8e80: @ 0x020f8e80
 	.word thunk_TajToken_Draw, thunk_Object_GetSegments_3, TajToken_Draw
 ov01_data_020f8e8c: @ 0x020f8e8c
 	.word ExitButton_SlideOut, 0x00000000
 ov01_data_020f8e94: @ 0x020f8e94
-	.word ShapePuzzle_State1, 0x00000000
+	.word ShapePuzzle_StateWaitForTouch, 0x00000000
 ov01_data_020f8e9c: @ 0x020f8e9c
-	.word ShapePuzzle_State1, 0x00000000
+	.word ShapePuzzle_StateWaitForTouch, 0x00000000
 ov01_data_020f8ea4: @ 0x020f8ea4
-	.word ShapePuzzle_State3, 0x00000000
+	.word ShapePuzzle_StateCarve, 0x00000000
 ov01_data_020f8eac: @ 0x020f8eac
-	.word ShapePuzzle_State4, 0x00000000
+	.word ShapePuzzle_StateZoomOut, 0x00000000
 ov01_data_020f8eb4: @ 0x020f8eb4
-	.word ShapePuzzle_State5, 0x00000000
+	.word ShapePuzzle_StateSpawnReward, 0x00000000
 ov01_data_020f8ebc: @ 0x020f8ebc
-	.word ShapePuzzle_State1, 0x00000000
+	.word ShapePuzzle_StateWaitForTouch, 0x00000000
 ov01_data_020f8ec4: @ 0x020f8ec4
-	.word ShapePuzzle_State2, 0x00000000, 0x00000000, 0x00000000
+	.word ShapePuzzle_StateZoomIn, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f8ed4: @ 0x020f8ed4
 	.word ShapePuzzle_Init, ShapePuzzle_Update, ShapePuzzle_Dtor, ShapePuzzle_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f8f00: @ 0x020f8f00
 	.word thunk_ShapePuzzle_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, ShapePuzzle_Draw
-	.word ShapePuzzle_Vfunc3C, TriggerObject_Vfunc40, ShapePuzzle_Vfunc44, TriggerObject_Vfunc48
+	.word ShapePuzzle_SetupTouchCircle, TriggerObject_UpdateTouchCircle, ShapePuzzle_OnTouched, TriggerObject_SetTouchEnabled
 	.word 0x00000000, 0x00000000, ShapePuzzleCanvas_Init, ShapePuzzleCanvas_Update
-	.word ShapePuzzleCanvas_Dtor, ShapePuzzleCanvas_DeletingDtor, Object_Vfunc10, Object_Vfunc14
-	.word Object_Vfunc18, Object_HandleMessage
+	.word ShapePuzzleCanvas_Dtor, ShapePuzzleCanvas_DeletingDtor, Object_OnColliderMoved, Object_OnCollide
+	.word Object_Activate, Object_HandleMessage
 ov01_data_020f8f48: @ 0x020f8f48
 	.word MicPrompt_SlideIn, 0x00000000
 ov01_data_020f8f50: @ 0x020f8f50
-	.word BlowOutTorch_State1, 0x00000000
+	.word BlowOutTorch_StateIdle, 0x00000000
 ov01_data_020f8f58: @ 0x020f8f58
-	.word BlowOutTorch_State1, 0x00000000
+	.word BlowOutTorch_StateIdle, 0x00000000
 ov01_data_020f8f60: @ 0x020f8f60
 	.word BlowOutTorch_FlameOut, 0x00000000
 ov01_data_020f8f68: @ 0x020f8f68
-	.word BlowOutTorch_State1, 0x00000000
+	.word BlowOutTorch_StateIdle, 0x00000000
 ov01_data_020f8f70: @ 0x020f8f70
-	.word BlowOutTorch_State2, 0x00000000
+	.word BlowOutTorch_StateListenForBlow, 0x00000000
 ov01_data_020f8f78: @ 0x020f8f78
-	.word BlowOutTorch_State1, 0x00000000
+	.word BlowOutTorch_StateIdle, 0x00000000
 ov01_data_020f8f80: @ 0x020f8f80
 	.word MicPrompt_SlideOut, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f8f90: @ 0x020f8f90
 	.word BlowOutTorch_Init, BlowOutTorch_Update, BlowOutTorch_Dtor, BlowOutTorch_DeletingDtor
-	.word Object_Vfunc10, BlowOutTorch_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, BlowOutTorch_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f8fbc: @ 0x020f8fbc
-	.word thunk_BlowOutTorch_Callback1, thunk_Object_GetSegments_3, BlowOutTorch_Callback1, 0x00000000
+	.word thunk_BlowOutTorch_Draw, thunk_Object_GetSegments_3, BlowOutTorch_Draw, 0x00000000
 	.word 0x00000000, SparkStreaks_Init, SparkStreaks_Update, EmberSparks_Dtor
-	.word EmberSparks_DeletingDtor, Object_Vfunc10, Object_Vfunc14, Object_Vfunc18
+	.word EmberSparks_DeletingDtor, Object_OnColliderMoved, Object_OnCollide, Object_Activate
 	.word Object_HandleMessage, Object_GetSegments, 0x00000000, 0x00000000
 	.word thunk_SparkStreaks_Draw_2, thunk_Object_GetSegments_3, SparkStreaks_InitParticle, EmberSparks_UpdateParticle
 	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, SparkStreaks_Draw
 ov01_data_020f9018: @ 0x020f9018
 	.word ExitButton_SlideOut, 0x00000000
 ov01_data_020f9020: @ 0x020f9020
-	.word CarveRock_State5, 0x00000000
+	.word CarveRock_StateRumble, 0x00000000
 ov01_data_020f9028: @ 0x020f9028
-	.word CarveRock_State2, 0x00000000
+	.word CarveRock_StateCarved, 0x00000000
 ov01_data_020f9030: @ 0x020f9030
-	.word CarveRock_State7, 0x00000000
+	.word CarveRock_StateExit, 0x00000000
 ov01_data_020f9038: @ 0x020f9038
-	.word CarveRock_State6, 0x00000000
+	.word CarveRock_StateExplode, 0x00000000
 ov01_data_020f9040: @ 0x020f9040
-	.word CarveRock_State1, 0x00000000
+	.word CarveRock_StateIdle, 0x00000000
 ov01_data_020f9048: @ 0x020f9048
-	.word CarveRock_State7, 0x00000000
+	.word CarveRock_StateExit, 0x00000000
 ov01_data_020f9050: @ 0x020f9050
-	.word CarveRock_State4, 0x00000000
+	.word CarveRock_StateCarving, 0x00000000
 ov01_data_020f9058: @ 0x020f9058
-	.word CarveRock_State2, 0x00000000
+	.word CarveRock_StateCarved, 0x00000000
 ov01_data_020f9060: @ 0x020f9060
-	.word CarveRock_State3, 0x00000000
+	.word CarveRock_StateZoomIn, 0x00000000
 ov01_data_020f9068: @ 0x020f9068
-	.word CarveRock_State1, 0x00000000
+	.word CarveRock_StateIdle, 0x00000000
 ov01_data_020f9070: @ 0x020f9070
-	.word CarveRock_State2, 0x00000000, 0x00000000, 0x00000000
+	.word CarveRock_StateCarved, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f9080: @ 0x020f9080
 	.word CarveRockStand_Init, CarveRockStand_Update, CarveRockStand_Dtor, CarveRockStand_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f90ac: @ 0x020f90ac
 	.word thunk_ElectricZone_Draw_3, thunk_Object_GetSegments_3, AnimObject_Draw, DrawObject_Draw
 	.word 0x00000000, 0x00000000
 ov01_data_020f90c4: @ 0x020f90c4
 	.word CarveRock_Init, CarveRock_Update, CarveRock_Dtor, CarveRock_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f90f0: @ 0x020f90f0
 	.word thunk_CarveRock_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, CarveRock_Draw
-	.word SimpleTrigger_Vfunc3C, TriggerObject_Vfunc40, CarveRock_Vfunc44, TriggerObject_Vfunc48
+	.word SimpleTrigger_SetupTouchCircle, TriggerObject_UpdateTouchCircle, CarveRock_OnTouched, TriggerObject_SetTouchEnabled
 ov01_data_020f9110: @ 0x020f9110
 	.word ScratchCardGame_Scratch, 0x00000000
 ov01_data_020f9118: @ 0x020f9118
 	.word ScratchCardGame_Scratch, 0x00000000
 ov01_data_020f9120: @ 0x020f9120
-	.word ScratchCardGame_State1, 0x00000000
+	.word ScratchCardGame_StateIdle, 0x00000000
 ov01_data_020f9128: @ 0x020f9128
-	.word ScratchCardGame_State5, 0x00000000
+	.word ScratchCardGame_StateDestroy, 0x00000000
 ov01_data_020f9130: @ 0x020f9130
-	.word ScratchCardGame_State3, 0x00000000
+	.word ScratchCardGame_StatePayout, 0x00000000
 ov01_data_020f9138: @ 0x020f9138
 	.word ScratchCardGame_Scratch, 0x00000000
 ov01_data_020f9140: @ 0x020f9140
 	.word ScratchCardGame_Close, 0x00000000
 ov01_data_020f9148: @ 0x020f9148
-	.word ScratchCardGame_State7, 0x00000000
+	.word ScratchCardGame_StatePickCard, 0x00000000
 ov01_data_020f9150: @ 0x020f9150
-	.word ScratchCardGame_State6, 0x00000000
+	.word ScratchCardGame_StateCollect, 0x00000000
 ov01_data_020f9158: @ 0x020f9158
 	.word ScratchCardGame_Close, 0x00000000
 ov01_data_020f9160: @ 0x020f9160
-	.word ScratchCardGame_State1, 0x00000000
+	.word ScratchCardGame_StateIdle, 0x00000000
 ov01_data_020f9168: @ 0x020f9168
-	.word ScratchCardGame_State1, 0x00000000
+	.word ScratchCardGame_StateIdle, 0x00000000
 ov01_data_020f9170: @ 0x020f9170
 	.word MicPrompt_SlideOut, 0x00000000
 ov01_data_020f9178: @ 0x020f9178
@@ -8014,34 +8014,34 @@ ov01_data_020f9180: @ 0x020f9180
 	.word ExitButton_SlideIn, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f9190: @ 0x020f9190
 	.word ScratchCardGame_Init, ScratchCardGame_Update, ScratchCardGame_Dtor, ScratchCardGame_DeletingDtor
-	.word Object_Vfunc10, ScratchCardGame_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, ScratchCardGame_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f91bc: @ 0x020f91bc
 	.word thunk_ScratchCardGame_Draw, thunk_Object_GetSegments_3, ScratchCardGame_Draw, 0x00000000
 	.word 0x00000000
 ov01_data_020f91d0: @ 0x020f91d0
 	.word LighthouseLaunch_Init, LighthouseLaunch_Update, LighthouseLaunch_Dtor, LighthouseLaunch_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f91fc: @ 0x020f91fc
 	.word thunk_LighthouseLaunch_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, LighthouseLaunch_Draw
 	.word 0x00000000, 0x00000000, TajFinishLine_Init, TajFinishLine_Update
-	.word TajFinishLine_Dtor, TajFinishLine_DeletingDtor, Object_Vfunc10, Object_Vfunc14
-	.word Object_Vfunc18, Object_HandleMessage, 0x00000000, 0x00000000
+	.word TajFinishLine_Dtor, TajFinishLine_DeletingDtor, Object_OnColliderMoved, Object_OnCollide
+	.word Object_Activate, Object_HandleMessage, 0x00000000, 0x00000000
 ov01_data_020f923c: @ 0x020f923c
 	.word Lighthouse_Init, Lighthouse_Update, Lighthouse_Dtor, Lighthouse_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f9268: @ 0x020f9268
 	.word thunk_Lighthouse_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, Lighthouse_Draw
 ov01_data_020f9278: @ 0x020f9278
 	.word 0x0000119a, 0x00002333
 ov01_data_020f9280: @ 0x020f9280
-	.word PalmCatapult_State5, 0x00000000
+	.word PalmCatapult_StateExit, 0x00000000
 ov01_data_020f9288: @ 0x020f9288
 	.word PalmCatapult_Aim, 0x00000000
 ov01_data_020f9290: @ 0x020f9290
-	.word PalmCatapult_State2, 0x00000000
+	.word PalmCatapult_StateCameraIn, 0x00000000
 ov01_data_020f9298: @ 0x020f9298
 	.word Coconut_Fly, 0x00000000
 ov01_data_020f92a0: @ 0x020f92a0
@@ -8049,63 +8049,63 @@ ov01_data_020f92a0: @ 0x020f92a0
 ov01_data_020f92a8: @ 0x020f92a8
 	.word HubCrackedWall_StateIdle, 0x00000000
 ov01_data_020f92b0: @ 0x020f92b0
-	.word PalmCatapult_State5, 0x00000000
+	.word PalmCatapult_StateExit, 0x00000000
 ov01_data_020f92b8: @ 0x020f92b8
-	.word PalmCatapult_State4, 0x00000000
+	.word PalmCatapult_StateWaitForAim, 0x00000000
 ov01_data_020f92c0: @ 0x020f92c0
-	.word Coconut_State2, 0x00000000
+	.word Coconut_StateDone, 0x00000000
 ov01_data_020f92c8: @ 0x020f92c8
-	.word PalmCatapult_State1, 0x00000000
+	.word PalmCatapult_StateIdle, 0x00000000
 ov01_data_020f92d0: @ 0x020f92d0
-	.word PalmCatapult_State4, 0x00000000
+	.word PalmCatapult_StateWaitForAim, 0x00000000
 ov01_data_020f92d8: @ 0x020f92d8
 	.word HubCrackedWall_StateBreak, 0x00000000
 ov01_data_020f92e0: @ 0x020f92e0
-	.word PalmCatapult_State1, 0x00000000
+	.word PalmCatapult_StateIdle, 0x00000000
 ov01_data_020f92e8: @ 0x020f92e8
-	.word Coconut_State2, 0x00000000
+	.word Coconut_StateDone, 0x00000000
 ov01_data_020f92f0: @ 0x020f92f0
 	.word 0x00000000, 0x00001000, 0x00000000, 0x00000000
 	.word 0x00000000
 ov01_data_020f9304: @ 0x020f9304
 	.word Coconut_Init, Coconut_Update, Coconut_Dtor, Coconut_DeletingDtor
-	.word Object_Vfunc10, Coconut_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Coconut_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f9330: @ 0x020f9330
 	.word thunk_Coconut_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, Coconut_Draw
 	.word 0x00000000, 0x00000000
 ov01_data_020f9348: @ 0x020f9348
 	.word HubCrackedWall_Init, HubCrackedWall_Update, HubCrackedWall_Dtor, HubCrackedWall_DeletingDtor
-	.word Object_Vfunc10, HubCrackedWall_OnHit, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, HubCrackedWall_OnHit, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f9374: @ 0x020f9374
 	.word thunk_HubCrackedWall_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, HubCrackedWall_Draw
 	.word 0x00000000, 0x00000000
 ov01_data_020f938c: @ 0x020f938c
 	.word PalmCatapult_Init, PalmCatapult_Update, PalmCatapult_Dtor, PalmCatapult_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f93b8: @ 0x020f93b8
 	.word thunk_SimpleTrigger_Draw_2, thunk_Object_GetSegments_3, AnimObject_Draw, SimpleTrigger_Draw
-	.word SimpleTrigger_Vfunc3C, TriggerObject_Vfunc40, PalmCatapult_Vfunc44, TriggerObject_Vfunc48
+	.word SimpleTrigger_SetupTouchCircle, TriggerObject_UpdateTouchCircle, PalmCatapult_OnTouched, TriggerObject_SetTouchEnabled
 	.word 0x00000000, 0x00000000
 ov01_data_020f93e0: @ 0x020f93e0
 	.word TrophyRaceEntrance_Init, TrophyRaceEntrance_Update, TrophyRaceEntrance_Dtor, TrophyRaceEntrance_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f940c: @ 0x020f940c
 	.word thunk_TrophyRaceEntrance_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, TrophyRaceEntrance_Draw
-	.word TrophyRaceEntrance_Vfunc3C, TriggerObject_Vfunc40, TrophyRaceEntrance_Vfunc44, TriggerObject_Vfunc48
+	.word TrophyRaceEntrance_SetupTouchCircle, TriggerObject_UpdateTouchCircle, TrophyRaceEntrance_OnTouched, TriggerObject_SetTouchEnabled
 	.word 0x00000000, 0x00000000
 ov01_data_020f9434: @ 0x020f9434
 	.word TrophyDisplay_Init, TrophyDisplay_Update, TrophyDisplay_Dtor, TrophyDisplay_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f9460: @ 0x020f9460
 	.word thunk_TrophyDisplay_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, TrophyDisplay_Draw
 	.word 0x00000000, 0x00000000, FutureFunLandWarp_Init, FutureFunLandWarp_Update
-	.word FutureFunLandWarp_Dtor, FutureFunLandWarp_DeletingDtor, Object_Vfunc10, Object_Vfunc14
-	.word Object_Vfunc18, Object_HandleMessage, Object_GetSegments, 0x00000000
+	.word FutureFunLandWarp_Dtor, FutureFunLandWarp_DeletingDtor, Object_OnColliderMoved, Object_OnCollide
+	.word Object_Activate, Object_HandleMessage, Object_GetSegments, 0x00000000
 	.word 0x00000000, thunk_ParticleSystem_Draw_3, thunk_Object_GetSegments_3, FutureFunLandWarp_InitParticle
 	.word FutureFunLandWarp_UpdateParticle, ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw
 ov01_data_020f94c0: @ 0x020f94c0
@@ -8115,94 +8115,94 @@ ov01_data_020f94c8: @ 0x020f94c8
 ov01_data_020f94d0: @ 0x020f94d0
 	.word HubScene_StateBeginExit, 0x00000000
 ov01_data_020f94d8: @ 0x020f94d8
-	.word TajChallenge_State4, 0x00000000
+	.word TajChallenge_StateLost, 0x00000000
 ov01_data_020f94e0: @ 0x020f94e0
-	.word TajChallenge_State6, 0x00000000
+	.word TajChallenge_StateRunning, 0x00000000
 ov01_data_020f94e8: @ 0x020f94e8
-	.word TajChallenge_State4, 0x00000000
+	.word TajChallenge_StateLost, 0x00000000
 ov01_data_020f94f0: @ 0x020f94f0
-	.word TajChallenge_State3, 0x00000000
+	.word TajChallenge_StateWon, 0x00000000
 ov01_data_020f94f8: @ 0x020f94f8
-	.word TajChallenge_State4, 0x00000000
+	.word TajChallenge_StateLost, 0x00000000
 ov01_data_020f9500: @ 0x020f9500
-	.word TajChallenge_State3, 0x00000000
+	.word TajChallenge_StateWon, 0x00000000
 ov01_data_020f9508: @ 0x020f9508
-	.word TajChallenge_State4, 0x00000000
+	.word TajChallenge_StateLost, 0x00000000
 ov01_data_020f9510: @ 0x020f9510
-	.word TajChallenge_State3, 0x00000000
+	.word TajChallenge_StateWon, 0x00000000
 ov01_data_020f9518: @ 0x020f9518
-	.word TajChallenge_State4, 0x00000000
+	.word TajChallenge_StateLost, 0x00000000
 ov01_data_020f9520: @ 0x020f9520
-	.word TajChallenge_State5, 0x00000000
+	.word TajChallenge_StateEnding, 0x00000000
 ov01_data_020f9528: @ 0x020f9528
-	.word TajChallenge_State5, 0x00000000
+	.word TajChallenge_StateEnding, 0x00000000
 ov01_data_020f9530: @ 0x020f9530
-	.word TajChallenge_State6, 0x00000000
+	.word TajChallenge_StateRunning, 0x00000000
 ov01_data_020f9538: @ 0x020f9538
-	.word TajChallenge_State2, 0x00000000
+	.word TajChallenge_StateCountdown, 0x00000000
 ov01_data_020f9540: @ 0x020f9540
-	.word TajChallenge_State1, 0x00000000, 0x00000000, 0x00000000
+	.word TajChallenge_StateIdle, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f9550: @ 0x020f9550
 	.word TajChallenge_Init, TajChallenge_Update, TajChallenge_Dtor, TajChallenge_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word 0x00000000, 0x00000000, 0x00000000, TajChallenge_CreateHud
 	.word TajChallenge_ShowHud, TajChallenge_HideHud, TajChallenge_RemoveHud, 0x00000000
 	.word 0x00000000
 ov01_data_020f9594: @ 0x020f9594
 	.word TajChallenge_Init, TajChallenge_Update, TajTargetChallenge_Dtor, TajTargetChallenge_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word TajTargetChallenge_UpdateChallenge, TajTargetChallenge_OnWin, TajTargetChallenge_UpdateEnding, TajTargetChallenge_CreateHud
-	.word TajTargetChallenge_ShowHud, TajTargetChallenge_HideHud, TajTargetChallenge_RemoveHud, TajTargetChallenge_Vfunc3C
+	.word TajTargetChallenge_ShowHud, TajTargetChallenge_HideHud, TajTargetChallenge_RemoveHud, TajTargetChallenge_StartChallenge
 	.word 0x00000000, 0x00000000
 ov01_data_020f95dc: @ 0x020f95dc
 	.word TajChallenge_Init, TajChallenge_Update, TajPickupChallenge_Dtor, TajPickupChallenge_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word TajPickupChallenge_UpdateChallenge, TajPickupChallenge_OnWin, TajPickupChallenge_UpdateEnding, TajPickupChallenge_CreateHud
-	.word TajPickupChallenge_ShowHud, TajPickupChallenge_HideHud, TajPickupChallenge_RemoveHud, TajPickupChallenge_Vfunc3C
+	.word TajPickupChallenge_ShowHud, TajPickupChallenge_HideHud, TajPickupChallenge_RemoveHud, TajPickupChallenge_StartChallenge
 	.word 0x00000000, 0x00000000
 ov01_data_020f9624: @ 0x020f9624
 	.word TajChallenge_Init, TajRaceChallenge_Update, TajRaceChallenge_Dtor, TajRaceChallenge_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word TajRaceChallenge_UpdateChallenge, TajRaceChallenge_OnWin, TajRaceChallenge_UpdateEnding, TajRaceChallenge_CreateHud
-	.word TajRaceChallenge_ShowHud, TajRaceChallenge_HideHud, TajRaceChallenge_RemoveHud, TajRaceChallenge_Vfunc3C
+	.word TajRaceChallenge_ShowHud, TajRaceChallenge_HideHud, TajRaceChallenge_RemoveHud, TajRaceChallenge_StartChallenge
 ov01_data_020f9664: @ 0x020f9664
 	.word ExitButton_SlideOut, 0x00000000
 ov01_data_020f966c: @ 0x020f966c
-	.word MagicLamp_State2, 0x00000000
+	.word MagicLamp_StateIdle, 0x00000000
 ov01_data_020f9674: @ 0x020f9674
-	.word MagicLamp_State8, 0x00000000
+	.word MagicLamp_StateEnterWishes, 0x00000000
 ov01_data_020f967c: @ 0x020f967c
-	.word MagicLamp_State7, 0x00000000
+	.word MagicLamp_StateFadeToWhite, 0x00000000
 ov01_data_020f9684: @ 0x020f9684
-	.word MagicLamp_State6, 0x00000000
+	.word MagicLamp_StateCloudToCamera, 0x00000000
 ov01_data_020f968c: @ 0x020f968c
-	.word MagicLamp_State5, 0x00000000
+	.word MagicLamp_StateShake, 0x00000000
 ov01_data_020f9694: @ 0x020f9694
-	.word MagicLamp_State9, 0x00000000
+	.word MagicLamp_StateCancel, 0x00000000
 ov01_data_020f969c: @ 0x020f969c
-	.word MagicLamp_State4, 0x00000000
+	.word MagicLamp_StateRub, 0x00000000
 ov01_data_020f96a4: @ 0x020f96a4
-	.word MagicLamp_State2, 0x00000000
+	.word MagicLamp_StateIdle, 0x00000000
 ov01_data_020f96ac: @ 0x020f96ac
-	.word MagicLamp_State3, 0x00000000
+	.word MagicLamp_StateStartCloseUp, 0x00000000
 ov01_data_020f96b4: @ 0x020f96b4
-	.word MagicLamp_State2, 0x00000000
+	.word MagicLamp_StateIdle, 0x00000000
 ov01_data_020f96bc: @ 0x020f96bc
-	.word MagicLamp_State1, 0x00000000, 0x00000000, 0x00000000
+	.word MagicLamp_StateIntroMessage, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f96cc: @ 0x020f96cc
 	.word LampRubSparkle_Init, LampRubSparkle_Update, LampRubSparkle_Dtor, LampRubSparkle_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word 0x00000000, 0x00000000
 ov01_data_020f96f4: @ 0x020f96f4
 	.word MagicLamp_Init, MagicLamp_Update, MagicLamp_Dtor, MagicLamp_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f9720: @ 0x020f9720
 	.word thunk_SimpleTrigger_Draw_2, thunk_Object_GetSegments_3, AnimObject_Draw, SimpleTrigger_Draw
-	.word SimpleTrigger_Vfunc3C, TriggerObject_Vfunc40, MagicLamp_Vfunc44, TriggerObject_Vfunc48
+	.word SimpleTrigger_SetupTouchCircle, TriggerObject_UpdateTouchCircle, MagicLamp_OnTouched, TriggerObject_SetTouchEnabled
 	.word 0x00000000, 0x00000000, LampCloud_Init, ParticleSystem_Update
-	.word LampCloud_Dtor, LampCloud_DeletingDtor, Object_Vfunc10, Object_Vfunc14
-	.word Object_Vfunc18, Object_HandleMessage, Object_GetSegments, 0x00000000
+	.word LampCloud_Dtor, LampCloud_DeletingDtor, Object_OnColliderMoved, Object_OnCollide
+	.word Object_Activate, Object_HandleMessage, Object_GetSegments, 0x00000000
 	.word 0x00000000, thunk_ParticleSystem_Draw_3, thunk_Object_GetSegments_3, LampCloud_InitParticle
 	.word LampCloud_UpdateParticle, ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw
 ov01_data_020f9790: @ 0x020f9790
@@ -8217,115 +8217,115 @@ ov01_data_020f97b0: @ 0x020f97b0
 	.word TentVase_StateWobble, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f97c0: @ 0x020f97c0
 	.word Cushion_Init, Cushion_Update, Cushion_Dtor, Cushion_DeletingDtor
-	.word Object_Vfunc10, Cushion_OnCollide, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Cushion_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f97ec: @ 0x020f97ec
 	.word thunk_ElectricZone_Draw_3, thunk_Object_GetSegments_3, AnimObject_Draw, DrawObject_Draw
 	.word 0x00000000, 0x00000000
 ov01_data_020f9804: @ 0x020f9804
 	.word TentVase_Init, TentVase_Update, TentVase_Dtor, TentVase_DeletingDtor
-	.word Object_Vfunc10, TentVase_OnHit, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, TentVase_OnHit, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f9830: @ 0x020f9830
 	.word thunk_ElectricZone_Draw_3, thunk_Object_GetSegments_3, AnimObject_Draw, DrawObject_Draw
 	.word 0x00000000, 0x00000000, TorchSmoke_Init, TorchSmoke_Update
-	.word TorchSmoke_Dtor, TorchSmoke_DeletingDtor, Object_Vfunc10, Object_Vfunc14
-	.word Object_Vfunc18, Object_HandleMessage, Object_GetSegments, 0x00000000
+	.word TorchSmoke_Dtor, TorchSmoke_DeletingDtor, Object_OnColliderMoved, Object_OnCollide
+	.word Object_Activate, Object_HandleMessage, Object_GetSegments, 0x00000000
 	.word 0x00000000, thunk_ParticleSystem_Draw_3, thunk_Object_GetSegments_3, TorchSmoke_InitParticle
 	.word TorchSmoke_UpdateParticle, ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw
 	.word 0x00000000, 0x00000000
 ov01_data_020f9898: @ 0x020f9898
 	.word GrassPatch_Init, GrassPatch_Update, GrassPatch_Dtor, GrassPatch_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f98c4: @ 0x020f98c4
 	.word thunk_GrassPatch_Draw, thunk_Object_GetSegments_3, GrassPatch_Draw
 ov01_data_020f98d0: @ 0x020f98d0
 	.word ExitButton_SlideOut, 0x00000000
 ov01_data_020f98d8: @ 0x020f98d8
-	.word Taj_State5, 0x00000000
+	.word Taj_StateEndTalk, 0x00000000
 ov01_data_020f98e0: @ 0x020f98e0
-	.word Taj_State8, 0x00000000
+	.word Taj_StateTeleportToChallenge, 0x00000000
 ov01_data_020f98e8: @ 0x020f98e8
-	.word TajChallenge_State6, 0x00000000
+	.word TajChallenge_StateRunning, 0x00000000
 ov01_data_020f98f0: @ 0x020f98f0
-	.word Taj_State9, 0x00000000
+	.word Taj_StateFadeToChallenge, 0x00000000
 ov01_data_020f98f8: @ 0x020f98f8
-	.word Taj_State15, 0x00000000
+	.word Taj_StateWalkToTarget, 0x00000000
 ov01_data_020f9900: @ 0x020f9900
-	.word Taj_State1, 0x00000000
+	.word Taj_StateWander, 0x00000000
 ov01_data_020f9908: @ 0x020f9908
-	.word Taj_State14, 0x00000000
+	.word Taj_StateWatchChallenge, 0x00000000
 ov01_data_020f9910: @ 0x020f9910
-	.word Taj_State2, 0x00000000
+	.word Taj_StateStartTalk, 0x00000000
 ov01_data_020f9918: @ 0x020f9918
-	.word Taj_State2, 0x00000000
+	.word Taj_StateStartTalk, 0x00000000
 ov01_data_020f9920: @ 0x020f9920
-	.word Taj_State5, 0x00000000
+	.word Taj_StateEndTalk, 0x00000000
 ov01_data_020f9928: @ 0x020f9928
-	.word Taj_State12, 0x00000000
+	.word Taj_StateExitToWishes, 0x00000000
 ov01_data_020f9930: @ 0x020f9930
-	.word Taj_State3, 0x00000000
+	.word Taj_StateTalk, 0x00000000
 ov01_data_020f9938: @ 0x020f9938
-	.word Taj_State5, 0x00000000
+	.word Taj_StateEndTalk, 0x00000000
 ov01_data_020f9940: @ 0x020f9940
-	.word Taj_State13, 0x00000000
+	.word Taj_StateChangeVehicle, 0x00000000
 ov01_data_020f9948: @ 0x020f9948
-	.word Taj_State5, 0x00000000
+	.word Taj_StateEndTalk, 0x00000000
 ov01_data_020f9950: @ 0x020f9950
-	.word Taj_State8, 0x00000000
+	.word Taj_StateTeleportToChallenge, 0x00000000
 ov01_data_020f9958: @ 0x020f9958
-	.word Taj_State13, 0x00000000
+	.word Taj_StateChangeVehicle, 0x00000000
 ov01_data_020f9960: @ 0x020f9960
-	.word Taj_State11, 0x00000000
+	.word Taj_StateTeleportToTent, 0x00000000
 ov01_data_020f9968: @ 0x020f9968
-	.word Taj_State7, 0x00000000
+	.word Taj_StateTeleportToPath, 0x00000000
 ov01_data_020f9970: @ 0x020f9970
-	.word Taj_State6, 0x00000000
+	.word Taj_StateReleasePlayer, 0x00000000
 ov01_data_020f9978: @ 0x020f9978
-	.word Taj_State2, 0x00000000
+	.word Taj_StateStartTalk, 0x00000000
 ov01_data_020f9980: @ 0x020f9980
-	.word Taj_State1, 0x00000000
+	.word Taj_StateWander, 0x00000000
 ov01_data_020f9988: @ 0x020f9988
-	.word Taj_State16, 0x00000000
+	.word Taj_StateFaceTarget, 0x00000000
 ov01_data_020f9990: @ 0x020f9990
-	.word Taj_State7, 0x00000000
+	.word Taj_StateTeleportToPath, 0x00000000
 ov01_data_020f9998: @ 0x020f9998
-	.word Taj_State14, 0x00000000
+	.word Taj_StateWatchChallenge, 0x00000000
 ov01_data_020f99a0: @ 0x020f99a0
-	.word Taj_State18, 0x00000000
+	.word Taj_StateHidden, 0x00000000
 ov01_data_020f99a8: @ 0x020f99a8
-	.word Taj_State17, 0x00000000
+	.word Taj_StateTeleportToRacer, 0x00000000
 ov01_data_020f99b0: @ 0x020f99b0
-	.word Taj_State15, 0x00000000
+	.word Taj_StateWalkToTarget, 0x00000000
 ov01_data_020f99b8: @ 0x020f99b8
-	.word Taj_State1, 0x00000000
+	.word Taj_StateWander, 0x00000000
 ov01_data_020f99c0: @ 0x020f99c0
-	.word Taj_State18, 0x00000000
+	.word Taj_StateHidden, 0x00000000
 ov01_data_020f99c8: @ 0x020f99c8
-	.word Taj_State17, 0x00000000
+	.word Taj_StateTeleportToRacer, 0x00000000
 ov01_data_020f99d0: @ 0x020f99d0
-	.word Taj_State8, 0x00000000
+	.word Taj_StateTeleportToChallenge, 0x00000000
 ov01_data_020f99d8: @ 0x020f99d8
-	.word Taj_State13, 0x00000000
+	.word Taj_StateChangeVehicle, 0x00000000
 ov01_data_020f99e0: @ 0x020f99e0
-	.word Taj_State2, 0x00000000
+	.word Taj_StateStartTalk, 0x00000000
 ov01_data_020f99e8: @ 0x020f99e8
-	.word Taj_State10, 0x00000000
+	.word Taj_StateIntroDelay, 0x00000000
 ov01_data_020f99f0: @ 0x020f99f0
-	.word Taj_State4, 0x00000000
+	.word Taj_StateMenu, 0x00000000
 ov01_data_020f99f8: @ 0x020f99f8
-	.word Taj_State3, 0x00000000
+	.word Taj_StateTalk, 0x00000000
 ov01_data_020f9a00: @ 0x020f9a00
-	.word Taj_State18, 0x00000000
+	.word Taj_StateHidden, 0x00000000
 ov01_data_020f9a08: @ 0x020f9a08
-	.word Taj_State1, 0x00000000
+	.word Taj_StateWander, 0x00000000
 ov01_data_020f9a10: @ 0x020f9a10
-	.word Taj_State10, 0x00000000
+	.word Taj_StateIntroDelay, 0x00000000
 ov01_data_020f9a18: @ 0x020f9a18
-	.word Taj_State4, 0x00000000
+	.word Taj_StateMenu, 0x00000000
 ov01_data_020f9a20: @ 0x020f9a20
-	.word Taj_State3, 0x00000000
+	.word Taj_StateTalk, 0x00000000
 ov01_data_020f9a28: @ 0x020f9a28
 	.word 0x09de09e3, 0x00000080, 0x00000060, 0x09df09e4
 	.word 0x00000030, 0x00000060, 0x09e009e5, 0x000000d0
@@ -8336,64 +8336,64 @@ ov01_data_020f9a50: @ 0x020f9a50
 	.incbin "build/eur/extract/overlay9/ov001.bin", 0x14f30, 0x40
 ov01_data_020f9a90: @ 0x020f9a90
 	.word Taj_Init, Taj_Update, Taj_Dtor, Taj_DeletingDtor
-	.word Object_Vfunc10, Taj_Vfunc14, Taj_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Taj_OnCollide, Taj_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f9abc: @ 0x020f9abc
 	.word thunk_Taj_Draw, thunk_Object_GetSegments_3, Taj_DrawModel, Taj_Draw
-	.word SimpleTrigger_Vfunc3C, TriggerObject_Vfunc40, Taj_Vfunc44, TriggerObject_Vfunc48
+	.word SimpleTrigger_SetupTouchCircle, TriggerObject_UpdateTouchCircle, Taj_OnTouched, TriggerObject_SetTouchEnabled
 ov01_data_020f9adc: @ 0x020f9adc
-	.word TT_State3, 0x00000000
+	.word TT_StateTurn, 0x00000000
 ov01_data_020f9ae4: @ 0x020f9ae4
-	.word TT_State7, 0x00000000
+	.word TT_StateFinishEncounter, 0x00000000
 ov01_data_020f9aec: @ 0x020f9aec
-	.word TT_State6, 0x00000000
+	.word TT_StateEndTalk, 0x00000000
 ov01_data_020f9af4: @ 0x020f9af4
-	.word TT_State5, 0x00000000
+	.word TT_StateTalk, 0x00000000
 ov01_data_020f9afc: @ 0x020f9afc
-	.word TT_State4, 0x00000000
+	.word TT_StateStartTalk, 0x00000000
 ov01_data_020f9b04: @ 0x020f9b04
-	.word TT_State2, 0x00000000
+	.word TT_StateWalkToTarget, 0x00000000
 ov01_data_020f9b0c: @ 0x020f9b0c
-	.word TT_State1, 0x00000000
+	.word TT_StateWalkPath, 0x00000000
 ov01_data_020f9b14: @ 0x020f9b14
-	.word TT_State3, 0x00000000
+	.word TT_StateTurn, 0x00000000
 ov01_data_020f9b1c: @ 0x020f9b1c
-	.word TT_State2, 0x00000000
+	.word TT_StateWalkToTarget, 0x00000000
 ov01_data_020f9b24: @ 0x020f9b24
-	.word TT_State1, 0x00000000
+	.word TT_StateWalkPath, 0x00000000
 ov01_data_020f9b2c: @ 0x020f9b2c
-	.word TT_State1, 0x00000000, 0x00000000, 0x00000000
+	.word TT_StateWalkPath, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f9b3c: @ 0x020f9b3c
 	.word TT_Init, TT_Update, TT_Dtor, TT_DeletingDtor
-	.word Object_Vfunc10, TT_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, TT_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f9b68: @ 0x020f9b68
 	.word thunk_SimpleTrigger_Draw_2, thunk_Object_GetSegments_3, AnimObject_Draw, SimpleTrigger_Draw
-	.word SimpleTrigger_Vfunc3C, TriggerObject_Vfunc40, TT_Vfunc44, TriggerObject_Vfunc48
+	.word SimpleTrigger_SetupTouchCircle, TriggerObject_UpdateTouchCircle, TT_OnTouched, TriggerObject_SetTouchEnabled
 ov01_data_020f9b88: @ 0x020f9b88
-	.word HubFrog_State3, 0x00000000
+	.word HubFrog_StatePullBack, 0x00000000
 ov01_data_020f9b90: @ 0x020f9b90
-	.word HubFrog_State2, 0x00000000
+	.word HubFrog_StateHop, 0x00000000
 ov01_data_020f9b98: @ 0x020f9b98
-	.word HubFrog_State1, 0x00000000
+	.word HubFrog_StateIdle, 0x00000000
 ov01_data_020f9ba0: @ 0x020f9ba0
-	.word HubFrog_State1, 0x00000000
+	.word HubFrog_StateIdle, 0x00000000
 ov01_data_020f9ba8: @ 0x020f9ba8
-	.word HubFrog_State4, 0x00000000
+	.word HubFrog_StateFlung, 0x00000000
 ov01_data_020f9bb0: @ 0x020f9bb0
-	.word HubFrog_State1, 0x00000000
+	.word HubFrog_StateIdle, 0x00000000
 ov01_data_020f9bb8: @ 0x020f9bb8
-	.word HubFrog_State5, 0x00000000
+	.word HubFrog_StateTransformed, 0x00000000
 ov01_data_020f9bc0: @ 0x020f9bc0
-	.word HubFrog_State1, 0x00000000
+	.word HubFrog_StateIdle, 0x00000000
 ov01_data_020f9bc8: @ 0x020f9bc8
-	.word HubFrog_State1, 0x00000000
+	.word HubFrog_StateIdle, 0x00000000
 ov01_data_020f9bd0: @ 0x020f9bd0
-	.word HubFrog_State1, 0x00000000
+	.word HubFrog_StateIdle, 0x00000000
 ov01_data_020f9bd8: @ 0x020f9bd8
-	.word HubFrog_State1, 0x00000000
+	.word HubFrog_StateIdle, 0x00000000
 ov01_data_020f9be0: @ 0x020f9be0
-	.word HubFrog_State4, 0x00000000
+	.word HubFrog_StateFlung, 0x00000000
 ov01_data_020f9be8: @ 0x020f9be8
 	.word 0x00000000, 0x00001000, 0x00000000, 0x00000000
 	.word 0x00000000
@@ -8401,9 +8401,9 @@ ov01_data_020f9bfc: @ 0x020f9bfc
 	.word WhiteTrail_BuildSegment, 0x00000000, 0x00000000
 ov01_data_020f9c08: @ 0x020f9c08
 	.word HubFrog_Init, HubFrog_Update, HubFrog_Dtor, HubFrog_DeletingDtor
-	.word Object_Vfunc10, HubFrog_OnHit, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, HubFrog_OnHit, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f9c34: @ 0x020f9c34
 	.word thunk_HubFrog_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, HubFrog_Draw
-	.word SimpleTrigger_Vfunc3C, TriggerObject_Vfunc40, HubFrog_Vfunc44, TriggerObject_Vfunc48
+	.word SimpleTrigger_SetupTouchCircle, TriggerObject_UpdateTouchCircle, HubFrog_OnTouched, TriggerObject_SetTouchEnabled
 	.word 0x00000000, 0x00000000, 0x00000000

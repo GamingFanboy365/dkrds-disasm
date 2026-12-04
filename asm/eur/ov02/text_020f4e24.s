@@ -5120,8 +5120,8 @@ TrackEditorScene_SetSubState: @ 0x020f751c
 ov02_data_020f7534: @ 0x020f7534
 	.word 0x00000dbc
 
-	thumb_func_start TrackEditorScene_State1
-TrackEditorScene_State1: @ 0x020f7538
+	thumb_func_start TrackEditorScene_SubStateIdle
+TrackEditorScene_SubStateIdle: @ 0x020f7538
 	bx lr
 	.byte 0x00, 0x00
 
@@ -5358,8 +5358,8 @@ TrackEditorScene_IsInCanvas: @ 0x020f76cc
 ov02_data_020f76f0: @ 0x020f76f0
 	.word 0x0000147c
 
-	thumb_func_start TrackEditorScene_State2
-TrackEditorScene_State2: @ 0x020f76f4
+	thumb_func_start TrackEditorScene_StateNewTrack
+TrackEditorScene_StateNewTrack: @ 0x020f76f4
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020f7874 @ =0x00000dd4
@@ -5574,8 +5574,8 @@ ov02_data_020f78a8: @ 0x020f78a8
 ov02_data_020f78ac: @ 0x020f78ac
 	.word ov02_data_02103914
 
-	thumb_func_start TrackEditorScene_State3
-TrackEditorScene_State3: @ 0x020f78b0
+	thumb_func_start TrackEditorScene_StateChooseDesigner
+TrackEditorScene_StateChooseDesigner: @ 0x020f78b0
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -5705,8 +5705,8 @@ ov02_data_020f79c4: @ 0x020f79c4
 ov02_data_020f79c8: @ 0x020f79c8
 	.word 0x00000767
 
-	thumb_func_start TrackEditorScene_State4
-TrackEditorScene_State4: @ 0x020f79cc
+	thumb_func_start TrackEditorScene_StateLoadPicker
+TrackEditorScene_StateLoadPicker: @ 0x020f79cc
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x4c
 	adds r5, r0, #0
@@ -5904,11 +5904,11 @@ ov02_data_020f7b54: @ 0x020f7b54
 ov02_data_020f7b58: @ 0x020f7b58
 	.word 0x0000ffff
 ov02_data_020f7b5c: @ 0x020f7b5c
-	.word TrackEditorScene_State7
+	.word TrackEditorScene_CreateTrackThumbnail
 ov02_data_020f7b60: @ 0x020f7b60
 	.word TrackEditorScene_State8
 ov02_data_020f7b64: @ 0x020f7b64
-	.word TrackEditorScene_State9
+	.word TrackEditorScene_OnTrackPicked
 ov02_data_020f7b68: @ 0x020f7b68
 	.word 0x00001474
 ov02_data_020f7b6c: @ 0x020f7b6c
@@ -5922,8 +5922,8 @@ ov02_data_020f7b78: @ 0x020f7b78
 ov02_data_020f7b7c: @ 0x020f7b7c
 	.word ov02_data_021038fc
 
-	thumb_func_start TrackEditorScene_State5
-TrackEditorScene_State5: @ 0x020f7b80
+	thumb_func_start TrackEditorScene_StateQuitFadeOut
+TrackEditorScene_StateQuitFadeOut: @ 0x020f7b80
 	push {r3, r4, r5, lr}
 	ldr r1, ov02_data_020f7c94 @ =0x00000dd4
 	adds r5, r0, #0
@@ -6077,8 +6077,8 @@ ov02_data_020f7cac: @ 0x020f7cac
 ov02_data_020f7cb0: @ 0x020f7cb0
 	.word 0x020d3558
 
-	thumb_func_start TrackEditorScene_State6
-TrackEditorScene_State6: @ 0x020f7cb4
+	thumb_func_start TrackEditorScene_StateRaceFadeOut
+TrackEditorScene_StateRaceFadeOut: @ 0x020f7cb4
 	push {r4, r5, lr}
 	sub sp, #0x2c
 	ldr r1, ov02_data_020f7eb0 @ =0x00000dd4
@@ -6364,8 +6364,8 @@ ov02_data_020f7ef0: @ 0x020f7ef0
 ov02_data_020f7ef4: @ 0x020f7ef4
 	.word 0x020d4300
 
-	thumb_func_start TrackEditorScene_State7
-TrackEditorScene_State7: @ 0x020f7ef8
+	thumb_func_start TrackEditorScene_CreateTrackThumbnail
+TrackEditorScene_CreateTrackThumbnail: @ 0x020f7ef8
 	push {r4, r5, lr}
 	sub sp, #0x2c
 	adds r4, r1, #0
@@ -6485,8 +6485,8 @@ ov02_data_020f7fdc: @ 0x020f7fdc
 ov02_data_020f7fe0: @ 0x020f7fe0
 	.word 0x00001444
 
-	thumb_func_start TrackEditorScene_State9
-TrackEditorScene_State9: @ 0x020f7fe4
+	thumb_func_start TrackEditorScene_OnTrackPicked
+TrackEditorScene_OnTrackPicked: @ 0x020f7fe4
 	push {r4, r5, lr}
 	sub sp, #0x2c
 	adds r5, r0, #0
@@ -6580,8 +6580,8 @@ ov02_data_020f80a4: @ 0x020f80a4
 ov02_data_020f80a8: @ 0x020f80a8
 	.word 0x0000ffff
 
-	thumb_func_start TrackEditorScene_State10
-TrackEditorScene_State10: @ 0x020f80ac
+	thumb_func_start TrackEditorScene_StateSavePrompt
+TrackEditorScene_StateSavePrompt: @ 0x020f80ac
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	ldr r1, ov02_data_020f8408 @ =0x00000dd4
@@ -7061,8 +7061,8 @@ ov02_data_020f84a4: @ 0x020f84a4
 ov02_data_020f84a8: @ 0x020f84a8
 	.word 0x00000dd4
 
-	thumb_func_start TrackEditorScene_State11
-TrackEditorScene_State11: @ 0x020f84ac
+	thumb_func_start TrackEditorScene_StateConfirmExit
+TrackEditorScene_StateConfirmExit: @ 0x020f84ac
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0xc
 	ldr r2, ov02_data_020f86f4 @ =0x00000dd4
@@ -7363,8 +7363,8 @@ ov02_data_020f871c: @ 0x020f871c
 ov02_data_020f8720: @ 0x020f8720
 	.word 0x00000dc4
 
-	thumb_func_start TrackEditorScene_State12
-TrackEditorScene_State12: @ 0x020f8724
+	thumb_func_start TrackEditorScene_StateNoSaveSpace
+TrackEditorScene_StateNoSaveSpace: @ 0x020f8724
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r1, ov02_data_020f8894 @ =0x00000dd4
@@ -7698,8 +7698,8 @@ TrackEditorScene_DrawLineCallback: @ 0x020f89bc
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start TrackEditorScene_State14
-TrackEditorScene_State14: @ 0x020f89d0
+	thumb_func_start TrackEditorScene_StateDrawTrack
+TrackEditorScene_StateDrawTrack: @ 0x020f89d0
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7872,8 +7872,8 @@ ov02_data_020f8b28: @ 0x020f8b28
 ov02_data_020f8b2c: @ 0x020f8b2c
 	.word 0x00000de8
 
-	thumb_func_start TrackEditorScene_State15
-TrackEditorScene_State15: @ 0x020f8b30
+	thumb_func_start TrackEditorScene_StateOutOfInk
+TrackEditorScene_StateOutOfInk: @ 0x020f8b30
 	push {r4, lr}
 	ldr r1, ov02_data_020f8b5c @ =0x00000dd4
 	adds r4, r0, #0
@@ -7901,8 +7901,8 @@ ov02_data_020f8b5c: @ 0x020f8b5c
 ov02_data_020f8b60: @ 0x020f8b60
 	.word 0x00001434
 
-	thumb_func_start TrackEditorScene_State16
-TrackEditorScene_State16: @ 0x020f8b64
+	thumb_func_start TrackEditorScene_StatePlaceStart
+TrackEditorScene_StatePlaceStart: @ 0x020f8b64
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020f8c44 @ =0x00000dd4
@@ -8023,8 +8023,8 @@ ov02_data_020f8c54: @ 0x020f8c54
 ov02_data_020f8c58: @ 0x020f8c58
 	.word 0x00001444
 
-	thumb_func_start TrackEditorScene_State17
-TrackEditorScene_State17: @ 0x020f8c5c
+	thumb_func_start TrackEditorScene_StateTrackComplete
+TrackEditorScene_StateTrackComplete: @ 0x020f8c5c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020f8ca4 @ =0x00000dd4

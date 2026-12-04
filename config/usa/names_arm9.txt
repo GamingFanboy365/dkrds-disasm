@@ -123,7 +123,7 @@
 0x02076f44 FS_ChangeDir           # called with "/game"
 0x02074e4c MI_UncompressHuffman
 0x02074f24 MI_UncompressRL8
-0x0200d8e4 AssetDeps_Contains     # (deps, id, list) -> nonzero if id already declared
+0x0200d8e4 AssetDeps_Lacks  # (deps, id, list) -> 1 if id is NOT in the list (BSearch32 < 0); deps lists are exclusions: AssetSet_ReadAll and Sound_LoadScene load an entry only then
 0x0200d920 AssetDeps_Add          # (deps, id, list): list 0 = asset ID, list 1 = sound-effect ID (Sound_LoadScene filters by it)
 0x0200dda8 AssetSet_Find          # (set, id) -> pointer to the asset data after its 8-byte header, or NULL
 0x0200e09c Asset_Get              # (id): level set, then ALWAYS_LOADED set, then a small keyed cache
@@ -459,7 +459,7 @@
 0x0203fc8c Progress_HasFlags      # (prog, mask): (flags +4 & mask) == mask
 0x0203f974 Progress_GetBalloons   # +0x23; 47 (all) when +0x64 is set
 0x0203f950 Progress_AddBalloon
-0x0203fc4c Progress_GetField22    # 4 when +0x64 is set
+0x0203fc4c Progress_GetIntroStage    # 4 when +0x64 is set
 0x0203f944 Progress_Clear         # zeroes 0x28 bytes
 0x020401c0 Progress_SetAdventure2Started
 0x020401c8 Progress_IsAdventure2Started
@@ -1075,18 +1075,18 @@
 0x02019204 LinkedList_AppendCounted  # LinkedList_Append + a second counter at +0x0C
 0x02019218 LinkedList_RemoveCounted
 # more progress-record accessors (callers pass 0x020D14BC); "A2" = Adventure 2 started, where most getters report everything done
-0x0203f994 Progress_AddField28    # clamped to 9999
-0x0203f9a8 Progress_SubField28    # clamped to 0
-0x0203f9b4 Progress_GetField28
-0x0203f9b8 Progress_SetField28
+0x0203f994 Progress_AddCoins    # clamped to 9999
+0x0203f9a8 Progress_SubCoins    # clamped to 0
+0x0203f9b4 Progress_GetCoins  # +0x28, the coin count ShopItem_Buy spends (HubCoin/Banana 0x10A add, max 9999); Racer_Init copies it
+0x0203f9b8 Progress_SetCoins  # sets +0x28 coin count; RaceScene_SaveResults, ScratchCardGame
 0x0203f9bc Progress_SetFlags24    # byte +0x24 (ignored in Adventure once A2 has started)
 0x0203f9e0 Progress_HasFlags24
 0x0203fa88 Progress_HasFlags00
-0x0203fab0 Progress_GetField00    # 0x88888 once A2 has started
+0x0203fab0 Progress_GetTrophyGrades    # 0x88888 once A2 has started
 0x0203fbb8 Progress_SetFlags25
 0x0203fbdc Progress_CountFlags25  # bit count of +0x25 (4 once A2 has started)
 0x0203fc04 Progress_HasFlags25
-0x0203fc30 Progress_SetField22
+0x0203fc30 Progress_SetIntroStage  # +0x22 = value (not after A2): CutStory 1, Taj_StateTalk 2/4, MagicLamp 3, WishesScene 4
 0x0203fc6c Progress_SetFlags      # +0x04, the word Progress_HasFlags tests
 0x0203fcb8 Progress_SetFlags110   # u16 +0x110 in Adventure, +0x112 in Adventure 2
 0x0203fce4 Progress_HasFlags110
@@ -1094,37 +1094,37 @@
 0x0203ffe4 Progress_HasBit2C
 0x02040000 Progress_SetBit38      # words at +0x38
 0x02040018 Progress_HasBit38
-0x02040034 Progress_AddField40
-0x0204003c Progress_GetField40
-0x02040040 Progress_AddField44
-0x02040048 Progress_GetField44
-0x0204004c Progress_AddField48
-0x02040054 Progress_GetField48
-0x02040058 Progress_AddField4C
-0x02040060 Progress_GetField4C
-0x02040064 Progress_AddField50
-0x0204006c Progress_GetField50
-0x02040070 Progress_AddField54
-0x02040078 Progress_GetField54
+0x02040034 Progress_AddGameTime  # +0x40 PlayTimer slot 0 ("GAME TIME")
+0x0204003c Progress_GetGameTime  # +0x40 PlayTimer slot 0; PauseMenu_ShowStatistics row "GAME TIME" (0xD27)
+0x02040040 Progress_AddRacingTime  # +0x44 PlayTimer slot 1 ("TIME RACING")
+0x02040048 Progress_GetRacingTime  # +0x44 PlayTimer slot 1; statistics row "TIME RACING" (0xD28)
+0x0204004c Progress_AddExploringTime  # +0x48 PlayTimer slot 2 ("TIME EXPLORING")
+0x02040054 Progress_GetExploringTime  # +0x48 PlayTimer slot 2; statistics row "TIME EXPLORING" (0xD29)
+0x02040058 Progress_AddCarTime  # +0x4C PlayTimer slot 3 ("TIME IN CAR")
+0x02040060 Progress_GetCarTime  # +0x4C PlayTimer slot 3; statistics row "TIME IN CAR" (0xD2A)
+0x02040064 Progress_AddHovercraftTime  # +0x50 PlayTimer slot 4 ("TIME IN HOVERCRAFT")
+0x0204006c Progress_GetHovercraftTime  # +0x50 PlayTimer slot 4; statistics row "TIME IN HOVERCRAFT" (0xD2B)
+0x02040070 Progress_AddPlaneTime  # +0x54 PlayTimer slot 5 ("TIME IN PLANE")
+0x02040078 Progress_GetPlaneTime  # +0x54 PlayTimer slot 5; statistics row "TIME IN PLANE" (0xD2C)
 0x0204007c Progress_AddCounter6C  # (prog, index, amount): 13 counters at +0x6C
 0x02040088 Progress_GetTopCounter6C  # index of the largest +0x6C counter
 0x020400b0 Progress_IncCounterA0  # (prog, index): 21 counters at +0xA0
 0x020400bc Progress_GetTopCounterA0
-0x020400e0 Progress_IncField66
-0x020400f0 Progress_GetField66
-0x020400f8 Progress_IncField68
-0x02040108 Progress_GetField68
+0x020400e0 Progress_IncRaceWins  # +0x66, incremented on 1st place (statistics screen)
+0x020400f0 Progress_GetRaceWins  # u16 +0x66, incremented on 1st place (RaceScene/TokenTussle results); "RACE WINS" (0xD2D)
+0x020400f8 Progress_IncRaceLosses  # +0x68 (statistics screen)
+0x02040108 Progress_GetRaceLosses  # u16 +0x68, incremented when not 1st; statistics row "RACE LOSSES" (0xD2E)
 0x02040110 Progress_SetFlags58
 0x02040118 Progress_HasFlags58
 0x02040128 Progress_SetFlags5C
 0x02040130 Progress_HasFlags5C
 0x02040140 Progress_SetFlags60
 0x02040148 Progress_HasFlags60
-0x02040158 Progress_GetField26
-0x02040178 Progress_IncField26
-0x0204019c Progress_DecField26
-0x02040240 Progress_SetField10E   # (prog, mode, value): +0x10E in Adventure, +0x10F in Adventure 2
-0x02040260 Progress_GetField10E
+0x02040158 Progress_GetUncollectedBalloons  # +0x26 (0 after A2): inc'd when a golden balloon appears, dec'd on collect; HubScene_Ctor respawns them
+0x02040178 Progress_IncUncollectedBalloons  # +0x26: golden balloons HubScene_Ctor still spawns
+0x0204019c Progress_DecUncollectedBalloons  # +0x26
+0x02040240 Progress_SetHubVehicle   # (prog, mode, value): +0x10E in Adventure, +0x10F in Adventure 2
+0x02040260 Progress_GetHubVehicle  # (prog, mode): +0x10E/+0x10F; hub 0x7E restores vehicle 0x027E0BD0 from it (HubScene_Ctor, warps)
 0x02040360 Progress_SetFlags20    # u16 +0x20
 0x02040380 Progress_HasFlags20
 0x020403a8 Progress_HubSceneMask  # hub scene 0x79..0x7C -> 1, 4, 8, 2
@@ -2866,7 +2866,7 @@
 0x0201a56c ModelProp_Dtor
 0x0201a590 ModelProp_Update  # vtable +0x08
 0x0201a614 ModelProp_Draw  # vtable +0x00
-0x0201a688 ModelProp_Vfunc04
+0x0201a688 ModelProp_GetSegments  # bounds vtable 0x02095EEC slot 1 (GetSegments): returns 0, like SkyDome_GetSegments
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
 0x0202e65c Mine_Update
 0x0202e794 Mine_Dtor
@@ -2969,17 +2969,17 @@
 0x02001720 MpHostPage_Shutdown
 0x02001798 MpHostPage_SetupDisplay
 # thunks and address-taken handlers (tools/classnames.py)
-0x02001f64 MpHostPage_Callback1
-0x02002004 MpHostPage_Callback2
-0x0200a740 WifiSession_Callback1
-0x0200b0c0 WifiSession_Callback2
+0x02001f64 MpHostPage_OnFriendDataMsg  # link msg 0x16: player msg+0x10 friend data msg+4 -> friend index map 0x020D0C9C, name; else Wifi_AddFriend
+0x02002004 MpHostPage_OnIconChunkMsg  # link msg 0x23: 16-byte chunk (5-bit index, 3-bit player) -> +0x4928 + player*0x200, bit in +0x5928; probably icon
+0x0200a740 WifiSession_GetLinkLevel  # Wi-Fi session vtable index 26 (base: NetSession_GetLinkLevel): tail-calls 0x0212C5F4 -> WCM_GetLinkLevel
+0x0200b0c0 WifiSession_OnBuddyFriend  # passed to DWC_SetBuddyFriendCallback in WifiSession_InitDWC: 0x020A0C20 +0xA = 1
 0x0200c2cc NetSession_OnSetGameInfo
-0x0200d674 LinkManager_Callback1
-0x0200d724 LinkManager_Callback2
-0x0200d7d4 LinkManager_Callback3
-0x0200d800 LinkManager_Callback4
-0x0200d870 LinkManager_Callback5
-0x0200e968 PlacementList_Callback1
+0x0200d674 LinkManager_OnPlayerNameMsg  # link msg 2: Net_SetPlayerName(msg+0x18, msg+2); host sends the other names to it and rebroadcasts
+0x0200d724 LinkManager_OnNameRequestMsg  # link msg 1: host sends every other player's name (msg 2) to sender msg[1], then its name to all
+0x0200d7d4 LinkManager_OnPlayerLeftMsg  # link msg 3 (queued by LinkManager_OnPlayerLeft): Net_RemovePlayer(msg[1])
+0x0200d800 LinkManager_OnClockSyncMsg  # link msg 5: host echoes its clock 0x027E0BAC; child sets clock = host + rtt/2, +0x4518 retry flag
+0x0200d870 LinkManager_OnSyncReadyMsg  # link msg 6: value == +0x4534 -> ack bit msg[1] in +0x452E; child: mask = all players
+0x0200e968 PlacementEntry_Ctor  # element ctor passed to __new_array by PlacementList_Init (0x14-byte entries): zeroes link fields +0/+4
 0x0200ed04 thunk_ModelObject_Draw
 0x0201532c TextSprite_DrawTyped
 0x02021af8 WeaponBalloon_Idle
@@ -2992,10 +2992,10 @@
 0x02023fc4 LaserBolt_StateExplode
 0x020240d8 LaserBolt_Draw
 0x02028df8 thunk_BubbleTrap_Update
-0x0202b5c0 Banana_State1
+0x0202b5c0 Banana_StateIdle  # empty state set by Banana_Init (table 0x02096E6C)
 0x0202b5c4 Banana_Collected
-0x0202b734 Banana_State3
-0x0202b810 Banana_State4
+0x0202b734 Banana_StateFall  # HubCoin_Init: gravity on velocity +0x100, World_ProbeGround; landed -> StateWaitDespawn; below world -> slot 0x3C
+0x0202b810 Banana_StateWaitDespawn  # timer +0x110 up to +0x114 (default 300 frames), then TrackItem_RemoveFromMinimap + Object_Destroy
 0x0202b92c thunk_Banana_Update
 0x0202bf3c thunk_TrackItem_Update
 0x0202e7c4 thunk_Mine_Update
@@ -3008,38 +3008,38 @@
 0x02033064 RacerAura_StateGrow
 0x020330b8 RacerAura_StateShrink
 0x02033100 RacerAura_StateIdle
-0x02033cfc MineB_State1
-0x02033d4c MineB_State2
+0x02033cfc MineB_StateFall  # Trap_FallToGround until landed (+0x100) -> StateChase, home position +0x104 = position
+0x02033d4c MineB_StateChase  # if +0x114: nearest racer within range in line of sight -> crawls to it (0x7B/frame), else back to home +0x104
 0x02033fac thunk_MineB_Draw_2
 0x02033fc8 thunk_MineB_Update
-0x0204684c LobbyVehicle_State1
-0x02046870 LobbyVehicle_State2
-0x02046884 LobbyVehicle_Callback1
-0x02046984 LobbyVehicle_State3
-0x02047cfc RootScene_Callback1
-0x02047d18 RootScene_Callback2
-0x02047d2c RootScene_Callback3
-0x02047d58 RootScene_Callback4
-0x02047d7c RootScene_Callback5
-0x0204d398 IconEditor_State1
-0x0204e35c NameEntry_State1
-0x0204e474 NameEntry_State2
-0x0204fc84 PauseMenu_State1
-0x0204fd28 PauseMenu_State2
-0x0204fe64 PauseMenu_State3
-0x02050020 PauseMenu_State4
-0x020501c8 PauseMenu_State5
-0x02050510 PauseMenu_State6
-0x02050d20 SoundRecorder_State1
-0x02050ef8 SoundRecorder_State2
-0x02051030 SoundRecorder_State3
-0x020511f4 SoundRecorder_State4
-0x02051478 SoundRecorder_State5
-0x0205151c SoundRecorder_State6
-0x020515b8 SoundRecorder_State7
-0x020515f4 SoundRecorder_State8
-0x02051630 SoundRecorder_State9
-0x0205175c SoundRecorder_State10
+0x0204684c LobbyVehicle_StateWait  # parked: when +0xBD (RequestLeave) is set -> StateDriveOut (0x02099208), clears +0xBD
+0x02046870 LobbyVehicle_StateDestroy  # on entry Object_Destroy; entered by StateDriveOut at the end of the path
+0x02046884 LobbyVehicle_StateDriveIn  # initial state (Init, 0x02099240): moves along spline +0x58 decelerating, at the end -> StateWait
+0x02046984 LobbyVehicle_StateDriveOut  # speed +0x50 grows by 8 to 0x19A, moves along the spline; path end -> StateDestroy
+0x02047cfc RootScene_GetOverlayInfoRecvBuffer  # DataTransfer type 7 alloc cb: FSOverlayInfo 0x020D24AC or 0x020D24D8 by 0x020D248C+2
+0x02047d18 RootScene_GetOverlayImageRecvBuffer  # DataTransfer type 8 alloc cb: ram address (+4) of the received overlay info
+0x02047d2c RootScene_OnOverlayImageReceived  # DataTransfer type 8 done cb: 0x020D248C+3 = 1 (first) or +1 = 1 (second, overlay != 6)
+0x02047d58 RootScene_LoadLevelThread  # OS_CreateThread entry in RootScene_Update: LevelAssets_ReadAll, then LevelAssets_Decompress
+0x02047d7c RootScene_DecompressLevelThread  # OS_CreateThread entry in RootScene_Update: tail-calls LevelAssets_Decompress
+0x0204d398 IconEditor_StateEdit  # only state: touch hit-tests tool/colour/brush buttons, then draw/erase/fill/pick on PaintCanvas +0x4C by tool +0xA4
+0x0204e35c NameEntry_StateOpen  # initial state (Init): BG layers, key sprites, ShowName, Fader_FadeInSub; fade done -> StateInput
+0x0204e474 NameEntry_StateInput  # touch (HandleTouch) and key-repeat input: backspace/space/confirm/characters
+0x0204fc84 PauseMenu_StateWaitForStart  # pmf 0x02099F98: START (+0x50 bit 8) -> PauseMenu_Open; also the state after StateDisconnect
+0x0204fd28 PauseMenu_StateOpen  # brightness, ProgressPanel, PauseMenu_BuildPage (online/offline text), -> StateSelect
+0x0204fe64 PauseMenu_StateSelect  # menu input: START -> StateClose, B -> parent page or StateClose, up/down cursor (key repeat), A -> SelectItem
+0x02050020 PauseMenu_StateClose  # Music_SetPaused(0), Sound_ResumeGroup, ClearMenu, deletes ProgressPanel -> StateResume
+0x020501c8 PauseMenu_StateResume  # fades back in, NameTagList_Unhide, then the chosen action (autopilot, scene change, StateDisconnect online)
+0x02050510 PauseMenu_StateDisconnect  # Net_Reset/Net_Shutdown until idle, then scene change (or PM power off) -> StateWaitForStart
+0x02050d20 SoundRecorder_StateFadeIn  # sub BG, 4 buttons, 2 waveform canvases, saved sound waveform; Fader_FadeInSub -> State2
+0x02050ef8 SoundRecorder_StateMain  # button touch: play -> State4, record -> State3, accept -> State5, delete -> State6 / discard
+0x02051030 SoundRecorder_StateRecord  # music down, Mic_StartRecording, plots samples; when done takes recording, draws waveform
+0x020511f4 SoundRecorder_StatePlay  # plays the new recording (Sound_PlayWave) or the saved/default sound; when finished -> State2
+0x02051478 SoundRecorder_StateFadeOutExit  # Fader_FadeOutSub, frees buttons, clears canvases, restores BG +0x64, done flag +0xF4
+0x0205151c SoundRecorder_StateFadeOutToDelete  # fade out, frees buttons/canvases, BG +0x64 -> State7 (delete confirmation)
+0x020515b8 SoundRecorder_StateFadeInDeletePrompt  # Fader_FadeInSub -> State9
+0x020515f4 SoundRecorder_StateFadeOutToMain  # Fader_FadeOutSub -> State1 (rebuilds the recorder screen)
+0x02051630 SoundRecorder_StateDeletePrompt  # YesNoPrompt text 0x149C: yes deletes the saved sound record (State10), no -> State8
+0x0205175c SoundRecorder_StateWaitDelete  # polls the save job +0x110 until done -> State8
 0x02053054 WishShop_Open
 0x020530b0 WishShop_Browse
 0x02055900 HudElement_HandleMessage
@@ -3055,15 +3055,15 @@
 0x020560d4 HudManager_CreateTimer
 0x020560f0 HudManager_CreateType0
 0x02056624 HudCounter_SetRange
-0x02058d30 Minimap_Callback1
-0x02058d80 Minimap_Callback2
+0x02058d30 Minimap_UpdateRacerMarkers  # draw mode pmf (table 0x0209BC30): racer marker list +0xAC: PlaceMarker, sprite when on the map area
+0x02058d80 Minimap_UpdateObjectMarkers  # draw mode pmf (table 0x0209BC30): object marker list +0xA0: PlaceMarker, sprite when on the map area
 0x0205d6fc ActivationZoneCollider_CallOwnerVfunc10
-0x0205d730 TT_Callback1
+0x0205d730 TT_CreateMessageBox  # slot 0 of the factory at TT +0x254 (vtable 0x0209D4D0): operator_new(0xCC) + MessageBox_Ctor
 # thunks and address-taken handlers (tools/classnames.py)
 0x0200be6c NetSession_GetLinkLevel
 0x020153ec thunk_TextSprite_DrawTyped
-0x02024294 thunk_LaserBolt_Callback1
-0x020500c0 PauseMenu_State7
+0x02024294 thunk_LaserBolt_Draw  # +0x48 vtable slot 0 thunk: this -= 0x48, jumps to 0x020240D8 = LaserBolt_Draw (old name was stale)
+0x020500c0 PauseMenu_StatePause  # set by PauseMenu_Open: saves fade, hides name tags, pauses music/sounds, fades, hides message boxes -> StateOpen
 #
 0x0204acb4 DataBrowser_Ctor  # browser for saved custom data: ERASE / FAVORITE / SEND / SEND ALL / PLAY SFX
 0x0204b388 DataBrowser_Dtor
@@ -3078,9 +3078,9 @@
 0x0204c18c DataBrowser_ChangeCategory
 0x0204c294 DataBrowser_ShowEntry
 # thunks and address-taken handlers (tools/classnames.py)
-0x0204cb4c DataBrowser_Callback1
-0x0204cbd0 DataBrowser_Callback2
-0x0204cc24 DataBrowser_Callback3
+0x0204cb4c DataBrowser_OnSendOffer  # receiver (mode 3) link msg 0x29 handler: SaveDir_HasRoom for the offered type, replies msg 0x2A; room -> state 7
+0x0204cbd0 DataBrowser_OnSendReply  # sender (mode 2) link msg 0x2A handler: accepted -> +0x110++, state 7; busy -> retry timer; else "no space"
+0x0204cc24 DataBrowser_AllocReceiveBuffer  # DataTransfer alloc callback (type 9): size -> 0x020D25AC+4, Heap_Alloc buffer -> +8
 #
 0x0202c608 TrackRocket_Ctor  # factory type 0x144
 0x0205b914 SparkStreaks_Ctor  # factory type 0x116
@@ -3183,24 +3183,24 @@
 0x0200f488 thunk_AnimObject_DrawTransformed
 0x0200fc60 thunk_ModelTrigger_Draw
 0x02021c58 thunk_WeaponBalloon_Init
-0x02028aec BubbleTrap_State1
-0x02028ba0 BubbleTrap_State2
+0x02028aec BubbleTrap_StateGrow  # state: scale +0x10C steps to 1.0, SE_bubbles volume, height; full size -> StateIdle
+0x02028ba0 BubbleTrap_StateIdle  # state: empty (waits for OnRacerHit)
 0x02028e14 thunk_BubbleTrap_Init
 0x0202b8a0 thunk_Banana_Init
 0x0202b948 thunk_HubCoin_Init
 0x0202bf58 thunk_TrackItem_Init
 0x0202e7e0 thunk_Mine_Init
-0x0202f570 OilSlick_State1
-0x0202f574 OilSlick_State2
+0x0202f570 OilSlick_StateIdle  # initial state (pmf 0x02097430, OilSlick_Init); empty
+0x0202f574 OilSlick_StateRemove  # state set by OilSlick_OnRacerHit (pmf 0x02097448): tail-calls OilSlick_Remove
 0x0202f57c OilSlick_Remove
-0x0202f6e8 OilSlickB_State1
-0x0202f6ec OilSlickB_State2
+0x0202f6e8 OilSlickB_StateIdle  # initial state (pmf 0x02097440, OilSlickB_Init); empty
+0x0202f6ec OilSlickB_StateRemove  # state set by OilSlickB_OnRacerHit (pmf 0x02097438): tail-calls OilSlickB_Remove
 0x0202f6f4 OilSlickB_Remove
 0x0202f7b8 thunk_OilSlick_Init
 0x0202f80c thunk_OilSlickB_Init
 0x02033fe4 thunk_MineB_Init
-0x02051d00 MessageBox_State1
-0x02052028 MessageBox_State2
+0x02051d00 MessageBox_StateOpen  # draws the panel box (rect +0x88..+0x94) with BgScreen_DrawPanelBox, +0xB6 = 1, -> StateShowPage
+0x02052028 MessageBox_StateShowPage  # typewriter page text; A/START/touch: finish page, NextPage or MessageBox_Close; SE on advance
 #
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
 0x020284c0 ShakeDebris_Dtor
@@ -3213,7 +3213,7 @@
 0x020336cc ShakeProp_DtorBase
 0x020335b0 ShakeProp_CheckTouch
 # thunks and address-taken handlers (tools/classnames.py)
-0x020339e4 ShakeProp_State1
+0x020339e4 ShakeProp_StateRub  # stylus rub: wobble angle from touch, SE_creak; every 5 rubs shake effect, after 10 HubCoin 0x10A + SE_success
 #
 0x02028c80 BubblePopSplash_Init  # plays SE_bubbles
 0x0202bc6c Trap_CheckGround  # probes the ground under the trap; +0x102 = on water
@@ -3267,8 +3267,8 @@
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
 0x02026560 LaserSpaceship_Init
 # thunks and address-taken handlers (tools/classnames.py)
-0x02026650 LaserSpaceship_State1
-0x02026654 LaserSpaceship_State2
+0x02026650 LaserSpaceship_StateIdle  # empty; set by Init (0x0209689C) and by StateFly at path end; Activate leaves it
+0x02026654 LaserSpaceship_StateFly  # FollowPath, +0x100 += 0x400; >5.0 and < +0x110 -> FireLasers state; past path end -> reset, StateIdle
 0x020266d0 LaserSpaceship_FireLasers
 #
 0x0200e6b8 Object_Init  # default: empty
@@ -3279,200 +3279,200 @@
 0x02034304 Racer_Dtor
 0x0203449c Racer_DeletingDtor
 # class-specific virtual methods (tools/vtslots.py): Vfunc<vtable offset>
-0x01ffe748 Racer_VfuncE0
-0x0200f444 AnimObject_Vfunc3C
-0x0200f8a4 TriggerObject_Vfunc40
-0x0200f968 TriggerObject_Vfunc48
-0x0200faa4 SimpleTrigger_Vfunc3C
-0x0200fb50 ModelTrigger_Vfunc3C
+0x01ffe748 Racer_MoveAndCollide  # slot 0xE0 (from 0xCC): sphere sweep, wall crash/scrape, ground rays, suspension, normal, pitch/roll
+0x0200f444 AnimObject_DrawModel  # +0x48 vtable slot 0x3C, called by AnimObject_DrawTransformed with matrices set: AnimObject_Draw(+0x78,+0x9C,+0x154,+0x6C)
+0x0200f8a4 TriggerObject_UpdateTouchCircle  # slot 0x40 (this, dist): project pos+(0,+0x214) to screen +0x200/+0x204, TouchCircle_Set +0x1B4; 1 if on screen
+0x0200f968 TriggerObject_SetTouchEnabled  # slot 0x48 (this, on): Touch_Add/RemoveTopArea +0x1B4, sprite +0x184 flag 0x40, flag +0x1E0 (as BreakableWall_SetTouchActive)
+0x0200faa4 SimpleTrigger_SetupTouchCircle  # trigger slot 0x3C (TriggerObject_Init): touch radius +0x210 = 0.5, height offset +0x214 = 1.0
+0x0200fb50 ModelTrigger_SetupTouchCircle  # TriggerObject slot 0x3C (TriggerObject_Init): +0x210 = max(+0x22C,+0x230) circle size, +0x214 = 1.0 height
 0x02019448 ZoneListener_OnExitFiltered
 0x02020768 ParticleSystem_UpdateParticles
 0x02020820 ParticleSystem_CopyParticle
 0x02021038 ParticleSystem_Draw
-0x020216bc RollingAsteroid_Vfunc14
+0x020216bc RollingAsteroid_OnCollide  # obj slot 0x14 (collider hit), empty override
 0x02023d10 Haystack_OnCollide
 0x0202422c LaserBolt_OnHit
 0x02024368 LaserEmitter_Activate
-0x02024754 FloatingLog_Vfunc1C
+0x02024754 FloatingLog_HandleMessage  # object slot 0x1C: link msg 0x15 -> 20-bit value at bit 10 into +0x3C; others Object_HandleMessage
 0x02024890 MagnaMissile_Launch
 0x02024ba0 MagnaMissile_StateHoming
-0x02024c44 MagnaMissile_Vfunc4C
+0x02024c44 MagnaMissile_StateAttached  # virtual state 0x4C (pmf 0x02096618, from StateHoming when close): rides target +0x170 1.8 up, HUD 0x22 timer
 0x020254a0 MagnaMissile_HandlePacket
 0x020255ac SalvoRocket_StateDocked
 0x020256ac SalvoRocket_StateHoming
-0x02025d84 RollingSnowball_Vfunc14
-0x02025ff4 RollingSnowball_Vfunc18
-0x0202689c LaserSpaceship_Vfunc18
-0x02028a10 BubbleTrap_Vfunc1C
-0x02028e4c CarRacer_VfuncFC
-0x02028f28 CarRacer_VfuncA4
-0x02028f40 CarRacer_Vfunc88
-0x02028f70 CarRacer_Vfunc84
-0x02028fbc CarRacer_Vfunc80
+0x02025d84 RollingSnowball_OnCollide  # obj slot 0x14 (collider hit), empty override
+0x02025ff4 RollingSnowball_Activate  # obj slot 0x18 (ActivationZone_Update calls it on linked objects): +0x78 = 1
+0x0202689c LaserSpaceship_Activate  # object slot 0x18 (ActivationZone_Update calls it on linked objects): StateIdle -> StateFly
+0x02028a10 BubbleTrap_HandleMessage  # slot 0x1C: link msg 0x10 (racer id) -> BubbleTrap_CaptureRacer, host relays it; else base
+0x02028e4c CarRacer_GetWheelAttachIndex  # slot 0xFC (i 0-3): attach-point index from table 0x02096D10; Racer_InitColliders
+0x02028f28 CarRacer_GetBoundsSize  # slot 0xA4: out (1.0, 0.75, 0.9) for Object_SetBounds in Racer_Update
+0x02028f40 CarRacer_InitColliders  # slot 0x88: Racer_InitColliders + collider +0x4A0 mask group 13, copies contact heights
+0x02028f70 CarRacer_SpawnEffects  # slot 0x84: Racer_SpawnEffects (0x116/0x117/0x114) + ExhaustPuffs 0x113 for the local player
+0x02028fbc CarRacer_LoadModels  # slot 0x80 (Racer_Init): character model +0x6B4, kart 0x513 +0x690, look, anim, textures
 0x02029048 CarRacer_CreateCamera
-0x020290a8 CarRacer_Vfunc3C
-0x0202913c CarRacer_Vfunc7C
-0x0202943c CarRacer_VfuncCC
-0x02029444 CarRacer_Vfunc68
-0x02029468 CarRacer_VfuncF0
-0x020296d8 CarRacer_Vfunc4C
-0x0202971c CarRacer_Vfunc50
-0x020297c8 CarRacer_VfuncD4
-0x02029c50 CarRacer_Vfunc14
-0x0202a1bc CarRacer_VfuncA0
-0x0202a1c4 CarRacer_VfuncE0
-0x0202a33c CarRacer_VfuncB8
-0x0202a344 CarRacer_VfuncEC
-0x0202a390 CarRacer_Vfunc54
-0x0202a3bc Racer_Vfunc78
-0x0202a3c0 Racer_Vfunc74
+0x020290a8 CarRacer_ApplyStatModifiers  # slot 0x3C (mods or default, cpu): accel +0x103C.. from stats +0xB4/+0xB8 scaled
+0x0202913c CarRacer_InitStats  # slot 0x7C (Racer_Init): wheel textures, top speed +0x1030 from stats/track scale, vfunc 0x3C
+0x0202943c CarRacer_UpdateLogic  # slot 0xCC: veneer to Racer_UpdateLogic (timers, input/AI, items, hits, boost, D0/E0/C8)
+0x02029444 CarRacer_StartSlip  # slot 0x68 (oil slick, hit flag 0x10): Racer_StartSlip timer + Racer_StartSpin(+-1.0)
+0x02029468 CarRacer_UpdateCharacterAnim  # slot 0xF0: airborne/landing anims 6/7 via vfunc 0x5C, AnimPlayer +0x708, Racer_UpdateCharacterAnim
+0x020296d8 CarRacer_ReleaseEngineSoundSlot  # slot 0x4C: frees its slot in 0x020D19E8 (+0x104C); paired with SetEngineSoundEnabled(0)
+0x0202971c CarRacer_AcquireEngineSoundSlot  # slot 0x50: local player slot 2, else random free one of 2 in 0x020D19E8
+0x020297c8 CarRacer_UpdateEngineSound  # slot 0xD4 (Racer_Update, scene SilenceRacers): engine/skid sounds by listener distance
+0x02029c50 CarRacer_OnCollide  # slot 0x14 (collider contact): veneer to Racer_OnCollide
+0x0202a1bc CarRacer_GetWheelRadius  # slot 0xA0: 0x214, subtracted from each contact point height (Racer_InitColliders)
+0x0202a1c4 CarRacer_MoveAndCollide  # slot 0xE0: Racer_MoveAndCollide (world sweep, wall crash) + rotation +0x38.. and roll +0x102C
+0x0202a33c CarRacer_GetCollisionFilter  # slot 0xB8: returns Collision_FilterCar, used by Racer_MoveAndCollide for the world sweep
+0x0202a344 CarRacer_GetSteerAnimTime  # slot 0xEC (Racer_UpdateCharacterAnim, anim state 0): (frames-1) * steer +0x1028
+0x0202a390 CarRacer_ResetEffects  # slot 0x54 (Racer_Teleport): Racer_ResetEffects (auras, shield, spin reset) + clears +0x102C/+0x8F4
+0x0202a3bc Racer_GetAiNodeIdMax  # slot 0x78: 0x63 (plane 0xC8); hi id passed to Racer_AIPickNextNode/AIFindNearestNode
+0x0202a3c0 Racer_GetAiNodeIdMin  # slot 0x74: 0 (plane 0x64); lo id of the AI path nodes this vehicle uses
 0x0202a3c4 Racer_Vfunc48
-0x0202a3c8 Racer_Vfunc44
-0x0202a3dc CarRacer_Vfunc40
-0x0202a3e8 CarRacer_Vfunc9C
-0x0202a3f0 CarRacer_Vfunc98
-0x0202a3f8 CarRacer_Vfunc94
-0x0202a400 CarRacer_Vfunc90
-0x0202a424 CarRacer_VfuncD0
-0x0202b524 Banana_Vfunc14
+0x0202a3c8 Racer_ClearVelocity  # slot 0x44: zeroes velocity +0x158..+0x160 (plane also +0xC84); Racer_Teleport
+0x0202a3dc CarRacer_SetAiSpeed  # slot 0x40: +0x1030 = arg; RaceScene_UpdateRace passes Racer_GetAiSpeedForRank
+0x0202a3e8 CarRacer_GetWorldSphereRadius  # slot 0x9C: 0x785; sphere radius for World_SweepSphereBetween in Racer_MoveAndCollide
+0x0202a3f0 CarRacer_GetCollider534Radius  # slot 0x98: 0x666; radius of collider +0x534 (Racer_InitColliders)
+0x0202a3f8 CarRacer_GetCollider4E4Radius  # slot 0x94: 0x4CD; radius of collider +0x4E4 (Racer_InitColliders)
+0x0202a400 CarRacer_GetBodyColliderRadius  # slot 0x90: 0x666; radius of type-7 collider +0x4A0 (Racer_InitColliders)
+0x0202a424 CarRacer_UpdateVehiclePhysics  # slot 0xD0 (empty in Racer; Racer_UpdateLogic): car driving physics from control flags
+0x0202b524 Banana_OnCollide  # slot 0x14 (collider hit): tail call to TrackItem_OnCollide (the TrackItem hit handler)
 0x0202b680 HubCoin_Collect
 0x0202c494 Rocket_StateHoming
 0x0202c5e0 Rocket_HandlePacket
 0x0202c680 TrackRocket_StateFollowTrack
 0x0202c784 TrackRocket_StateHoming
 0x0202c868 TrackRocket_HandlePacket
-0x0202ca9c HovercraftRacer_VfuncA4
-0x0202cab4 HovercraftRacer_Vfunc80
-0x0202cb34 HovercraftRacer_Vfunc84
-0x0202cb84 HovercraftRacer_Vfunc88
-0x0202cce0 HovercraftRacer_VfuncFC
+0x0202ca9c HovercraftRacer_GetBoundsSize  # racer slot 0xA4 (Racer_Update -> Object_SetBounds): 1.0, 1.5, 0.9 (same as car/plane)
+0x0202cab4 HovercraftRacer_LoadModels  # racer slot 0x80 (Racer_Init): vehicle model 0x56F +0x690, character model +0x6B4, look, AnimPlayer, shadow tex
+0x0202cb34 HovercraftRacer_SpawnEffects  # racer slot 0x84 (Racer_Init): base spawns 0x116/0x117 BoostFlame/SkidDust; hover tweaks BoostFlame/SkidDust
+0x0202cb84 HovercraftRacer_InitColliders  # racer slot 0x88 (Racer_Init): base wheel points + colliders, adds mask 0xD to +0x4A0, copies point 0 height
+0x0202cce0 HovercraftRacer_GetWheelAttachIndex  # racer slot 0xFC (i): attach-point index from table 0x0209715C (Racer_InitColliders wheel points)
 0x0202ccec HovercraftRacer_CreateCamera
-0x0202cd4c HovercraftRacer_Vfunc7C
-0x0202ce20 HovercraftRacer_VfuncCC
-0x0202ce28 HovercraftRacer_VfuncF0
-0x0202ce30 HovercraftRacer_VfuncD0
-0x0202d0c4 HovercraftRacer_VfuncD4
-0x0202d388 HovercraftRacer_VfuncDC
-0x0202d414 HovercraftRacer_VfuncD8
-0x0202d7dc HovercraftRacer_Vfunc14
-0x0202d990 HovercraftRacer_Vfunc68
-0x0202d9c0 HovercraftRacer_VfuncC0
-0x0202d9e8 HovercraftRacer_VfuncA0
-0x0202dbb0 HovercraftRacer_VfuncB8
-0x0202dbb8 HovercraftRacer_VfuncBC
-0x0202e0ac HovercraftRacer_VfuncEC
+0x0202cd4c HovercraftRacer_InitStats  # racer slot 0x7C (Racer_Init): fan texture, handling +0x8F0.. from stats * Racer_GetStatModifiers, track scale
+0x0202ce20 HovercraftRacer_UpdateLogic  # racer slot 0xCC (first call of Racer_Update): tail-calls Racer_UpdateLogic (input/AI, items, physics 0xD0, 0xE0)
+0x0202ce28 HovercraftRacer_UpdateCharacterAnim  # racer slot 0xF0: tail-calls Racer_UpdateCharacterAnim (anim mode +0x89C of AnimPlayer +0x708, vfunc 0x5C/0xEC)
+0x0202ce30 HovercraftRacer_UpdateVehiclePhysics  # racer slot 0xD0 (from Racer_UpdateLogic): steering, gravity/drag/lift/current forces, ClampSpeed
+0x0202d0c4 HovercraftRacer_UpdateEngineSound  # racer slot 0xD4: speed / +0x8F0 -> SE_hoverc_idle / SE_hoverc_blades / SE_hoover_01, by listener distance
+0x0202d388 HovercraftRacer_UpdateSurfaceDust  # racer slot 0xDC: Racer_UpdateSurfaceEffect slots 1-3 at the attach points +0x264/+0x268 (as Racer_UpdateSurfaceDust)
+0x0202d414 HovercraftRacer_UpdateSkidDust  # racer slot 0xD8: SkidDust +0x23C at attach points, spray colour/size by surface, SkidDust_Emit
+0x0202d7dc HovercraftRacer_OnCollide  # object slot 0x14 (collider callback): tail-calls Racer_OnCollide (squash, bumps, spin)
+0x0202d990 HovercraftRacer_StartSlip  # racer slot 0x68 (hit flag 0x10, oil): Racer_StartSlip (+0x824/+0x828 = frames), then random Racer_StartSpin
+0x0202d9c0 HovercraftRacer_CalcSpeeds  # racer slot 0xC0 (Racer_Update): +0xF4 = |velocity +0x158| (0 when zero)
+0x0202d9e8 HovercraftRacer_GetWheelRadius  # racer slot 0xA0: 0x30A, subtracted from each wheel attach point y in Racer_InitColliders (car 0x214)
+0x0202dbb0 HovercraftRacer_GetCollisionFilter  # racer slot 0xB8: returns Collision_FilterHovercraft (car/plane return their own filter)
+0x0202dbb8 HovercraftRacer_SlideAlongWall  # racer slot 0xBC (wall response in Racer_MoveAndCollide): +0x8EC = 1, then Racer_SlideAlongWall
+0x0202e0ac HovercraftRacer_GetSteerAnimTime  # racer slot 0xEC (timer): (frames-1) * (+0x8FC - yaw rate +0x8BC) / (2 * +0x8FC); Racer_UpdateCharacterAnim
 0x0202e0d8 HovercraftRacer_VfuncE8
-0x0202e11c HovercraftRacer_Vfunc4C
-0x0202e120 HovercraftRacer_Vfunc50
-0x0202e124 HovercraftRacer_Vfunc100
-0x0202e230 HovercraftRacer_Vfunc40
-0x0202e238 HovercraftRacer_Vfunc9C
-0x0202e240 HovercraftRacer_Vfunc98
-0x0202e248 HovercraftRacer_Vfunc94
-0x0202e250 HovercraftRacer_Vfunc90
-0x0202edcc Missile_Vfunc40
-0x0202ef88 Missile_Vfunc14
-0x0202fc7c BattleKey_Vfunc14
-0x0202fe08 BattleKey_Vfunc1C
-0x020302a4 TrackItem_Vfunc14
+0x0202e11c HovercraftRacer_ReleaseEngineSoundSlot  # racer slot 0x4C: empty (car frees its slot of the 2 shared engine sound slots 0x020D19E8)
+0x0202e120 HovercraftRacer_AcquireEngineSoundSlot  # racer slot 0x50: empty (car claims one of the 2 shared engine sound slots)
+0x0202e124 HovercraftRacer_UpdateJump  # slot 0x100 (UpdateSteering): grounded/on water, button +0x176, cooldown +0x8D8: hop, SE_hover_jump
+0x0202e230 HovercraftRacer_SetAiSpeed  # racer slot 0x40: +0x8F0 = value (InitStats sets it; RaceScene_UpdateRace passes Racer_GetAiSpeedForRank)
+0x0202e238 HovercraftRacer_GetWorldSphereRadius  # racer slot 0x9C: 0x852, sphere radius for World_SweepSphereBetween in Racer_MoveAndCollide (car 0x785)
+0x0202e240 HovercraftRacer_GetCollider534Radius  # racer slot 0x98: 0x666, radius of collider +0x534 (Racer_InitColliders)
+0x0202e248 HovercraftRacer_GetCollider4E4Radius  # racer slot 0x94: 0x4CD, radius of collider +0x4E4 (Racer_InitColliders)
+0x0202e250 HovercraftRacer_GetBodyColliderRadius  # racer slot 0x90: 0x666, radius of type-7 collider +0x4A0 (Racer_InitColliders)
+0x0202edcc Missile_Draw  # Missile slot 0x40 (target of thunk_Missile_Draw, +0x48 slot 0): ModelInstance_DrawAnimated + DLCache
+0x0202ef88 Missile_OnCollide  # object slot 0x14 (collider hit, as LaserBolt_OnHit): racer not owner/shielded -> hit flags +0x284, packet 0x2D, explode
+0x0202fc7c BattleKey_OnCollide  # slot 0x14: hit by the local player's racer -> slot 0x38 (BattleKey_OnRacerHit) + link msg 0x10 if connected
+0x0202fe08 BattleKey_HandleMessage  # slot 0x1C: msg 0x10 -> slot 0x38 OnRacerHit(player id from 3 bits), else Object_HandleMessage
+0x020302a4 TrackItem_OnCollide  # object slot 0x14: local racer whose handle owns the collider -> slot 0x3C (OnRacerHit); online msg 0x10
 0x02030354 TrackItem_OnRacerHit
 0x02030400 TrackItem_HandleMessage
-0x0203095c PlaneRacer_VfuncA4
-0x02030974 PlaneRacer_Vfunc80
-0x02030a8c PlaneRacer_Vfunc84
-0x02030ab0 PlaneRacer_Vfunc88
-0x02030c44 PlaneRacer_VfuncA0
-0x02030c4c PlaneRacer_VfuncFC
+0x0203095c PlaneRacer_GetBoundsSize  # racer slot 0xA4 (out x, y, z): 1.0, 1.5, 0.9; Racer_Update passes them to Object_SetBounds
+0x02030974 PlaneRacer_LoadModels  # racer slot 0x80 (Racer_Init): character model +0x6B4, plane model 0x56E +0x690, look, AnimPlayer, textures
+0x02030a8c PlaneRacer_SpawnEffects  # racer slot 0x84 (Racer_Init): breaks wing trails +0x8D8/+0xAA4, then base (SparkStreaks, BoostFlame, SkidDust)
+0x02030ab0 PlaneRacer_InitColliders  # racer slot 0x88 (Racer_Init): base (contact points, 3 colliders), then all 4 contact points get point 0's y
+0x02030c44 PlaneRacer_GetWheelRadius  # racer slot 0xA0: 0x2B8; Racer_InitColliders lowers each contact attach point (+0x5CC table) by it
+0x02030c4c PlaneRacer_GetWheelAttachIndex  # racer slot 0xFC (contact 0-3): model attach point 0xE/0xF/0xA/0xB; Racer_InitColliders contact points
 0x02030c78 PlaneRacer_CreateCamera
-0x02030cc8 PlaneRacer_Vfunc7C
-0x02030d84 PlaneRacer_VfuncCC
-0x02030da8 PlaneRacer_VfuncF0
-0x02030db0 PlaneRacer_VfuncD0
-0x02031c48 PlaneRacer_VfuncD4
-0x02031e2c PlaneRacer_Vfunc14
-0x02031e50 PlaneRacer_VfuncE4
-0x02031eb0 PlaneRacer_Vfunc44
-0x020320b0 PlaneRacer_Vfunc68
-0x02032160 PlaneRacer_VfuncAC
-0x02032180 PlaneRacer_VfuncA8
-0x020321a0 PlaneRacer_VfuncB0
-0x020323b8 PlaneRacer_VfuncB8
-0x020323c0 PlaneRacer_VfuncBC
-0x02032624 PlaneRacer_Vfunc60
-0x02032648 PlaneRacer_Vfunc64
-0x020328d0 PlaneRacer_VfuncC8
-0x020328e0 PlaneRacer_VfuncDC
-0x020328e4 PlaneRacer_VfuncE8
-0x02032928 PlaneRacer_VfuncEC
-0x02032960 PlaneRacer_Vfunc4C
-0x02032964 PlaneRacer_Vfunc50
-0x02032c10 PlaneRacer_Vfunc40
-0x02032c54 PlaneRacer_Vfunc9C
-0x02032c5c PlaneRacer_Vfunc98
-0x02032c64 PlaneRacer_Vfunc94
-0x02032c6c PlaneRacer_Vfunc90
-0x02032c74 PlaneRacer_Vfunc78
-0x02032c78 PlaneRacer_Vfunc74
-0x02032c7c PlaneRacer_Vfunc104
-0x02032c88 PlaneRacer_Vfunc100
-0x02033760 ShakeProp_Vfunc14
-0x02033914 ShakeProp_Vfunc4C
-0x02034fc0 Racer_Vfunc80
-0x02034fc4 Racer_Vfunc7C
-0x02034fec Racer_Vfunc8C
-0x020350b4 Racer_Vfunc84
-0x02035194 Racer_Vfunc88
-0x02035354 Racer_Vfunc94
-0x0203535c Racer_Vfunc98
-0x02035364 Racer_Vfunc90
-0x02035f10 Racer_VfuncF8
-0x020364e4 Racer_Vfunc1C
-0x02036bf4 Racer_Vfunc60
-0x02036d1c Racer_Vfunc64
-0x02036d84 Racer_Vfunc68
-0x0203874c Racer_VfuncF4
-0x02038750 Racer_VfuncCC
-0x020393bc Racer_VfuncD0
-0x020395f4 Racer_Vfunc3C
-0x02039684 Racer_Vfunc10
-0x02039908 Racer_Vfunc14
-0x0203a13c Racer_VfuncDC
-0x0203a4d4 Racer_VfuncD4
-0x0203a5e0 Racer_VfuncE8
-0x0203a618 Racer_VfuncC0
-0x0203a6b8 Racer_VfuncD8
-0x0203a914 Racer_VfuncA4
-0x0203a9ac Racer_VfuncE4
-0x0203a9f8 Racer_VfuncA0
+0x02030cc8 PlaneRacer_InitStats  # racer slot 0x7C (Racer_Init): +0xD40 top speed, +0xD44..+0xD4C from vehicle stats +0xB4 and GetStatModifiers
+0x02030d84 PlaneRacer_UpdateLogic  # racer slot 0xCC (first in Racer_Update): UpdateYawSpin, Racer_UpdateLogic (input/AI, items, hits..), +0x700 += +0xCF4
+0x02030da8 PlaneRacer_UpdateCharacterAnim  # racer slot 0xF0 (Racer_Update): tail-calls Racer_UpdateCharacterAnim (character anim state +0x89C, AnimPlayer +0x708)
+0x02030db0 PlaneRacer_UpdateVehiclePhysics  # racer slot 0xD0 (from Racer_UpdateLogic): control flags +0x174.. -> speed +0xC84, heading, climb, lift, wobble
+0x02031c48 PlaneRacer_UpdateEngineSound  # slot 0xD4: while +0x7E4 set, loops SE 0x02097604[+0xD04], volume by distance, probably pitch by speed
+0x02031e2c PlaneRacer_OnCollide  # object slot 0x14 (collider contact): tail-calls Racer_OnCollide (racer/weapon contact handling)
+0x02031e50 PlaneRacer_CalcPitchRoll  # racer slot 0xE4 (normal, yaw, &pitch, &roll) from Racer_MoveAndCollide; plane: only with ground contact
+0x02031eb0 PlaneRacer_ClearVelocity  # racer slot 0x44: zeroes velocity +0x158..+0x160 and speed +0xC84; Racer_Teleport, PalmCatapult_CheckTouch
+0x020320b0 PlaneRacer_StartSlip  # racer slot 0x68 (hit flag 0x10, oil: frames 180): base timers +0x824/+0x828, then own vfunc 0x60(0) hit reaction
+0x02032160 PlaneRacer_CalcGroundAxes  # racer slot 0xAC (points, outA, outB): p1-p0, p2-p3 of the 4 ground hit points; E0 crosses them -> +0x598
+0x02032180 PlaneRacer_CalcWheelAxes  # racer slot 0xA8 (points, outA, outB): p1-p0, p2-p3 of the 4 contact points; E0 -> normal for vfunc 0xE4 tilt
+0x020321a0 PlaneRacer_UpdateSuspension  # racer slot 0xB0 (points, out +0x5BC[4], a, b) from Racer_MoveAndCollide: per-contact lift by ground contact pattern
+0x020323b8 PlaneRacer_GetCollisionFilter  # racer slot 0xB8: Collision_FilterPlane; Racer_MoveAndCollide world sweep (CollisionResult_Init)
+0x020323c0 PlaneRacer_SlideAlongWall  # racer slot 0xBC, per world sweep hit in Racer_MoveAndCollide: removes velocity into the wall normal, VEC_ReflectScaled
+0x02032624 PlaneRacer_StartHitLaunch  # racer slot 0x60 (weapon hit, Racer_ProcessHitFlags); plane: no launch, +0xD08 = 30-frame window, rumble
+0x02032648 PlaneRacer_UpdateHitLaunch  # racer slot 0x64 (Racer_UpdateLogic): counts +0xD08 down; ground contact meanwhile -> PlaneRacer_StartYawSpin
+0x020328d0 PlaneRacer_UpdateAttachedEffects  # racer slot 0xC8 (Racer_UpdateLogic): base (BoostFlame to exhaust point), then PlaneRacer_UpdateWingTrails
+0x020328e0 PlaneRacer_UpdateSurfaceDust  # racer slot 0xDC (Racer_Update), empty; car/hovercraft emit SurfaceDust via Racer_UpdateSurfaceEffect
+0x020328e4 PlaneRacer_UpdateCollisionMass  # racer slot 0xE8: body collider mass +0x4C4 = stats[0] + clamp(speed/top speed); Racer_OnCollide m1*m2/(m1+m2)
+0x02032928 PlaneRacer_GetSteerAnimTime  # racer slot 0xEC (timer) from Racer_UpdateCharacterAnim anim state 0: frame from roll +0x16C (+-0x3CCC0) over the frame count
+0x02032960 PlaneRacer_ReleaseEngineSoundSlot  # racer slot 0x4C, empty; CarRacer's frees its engine sound slot 0x020D19E8 (BossRacer_SendCommand)
+0x02032964 PlaneRacer_AcquireEngineSoundSlot  # racer slot 0x50, empty; CarRacer's picks an engine sound slot/SE +0x104C (BossScene_SpawnObjects)
+0x02032c10 PlaneRacer_SetAiSpeed  # racer slot 0x40 (speed): +0xD40; RaceScene_UpdateRace passes Racer_GetAiSpeedForRank
+0x02032c54 PlaneRacer_GetWorldSphereRadius  # racer slot 0x9C: 0.5; radius of the World_SweepSphereBetween in Racer_MoveAndCollide
+0x02032c5c PlaneRacer_GetCollider534Radius  # racer slot 0x98: 0xA66; Racer_InitColliders radius of trigger collider +0x534 (group 4/6, flag 2)
+0x02032c64 PlaneRacer_GetCollider4E4Radius  # racer slot 0x94: 0x666; radius of trigger collider +0x4E4 (offset 0.5 above the body one)
+0x02032c6c PlaneRacer_GetBodyColliderRadius  # racer slot 0x90: 0xA66; radius of the solid body collider +0x4A0 (group 7, racer bumps)
+0x02032c74 PlaneRacer_GetAiNodeIdMax  # racer slot 0x78: 200; AI path node id range [vfunc 0x74, 0x78] (Racer_UpdateAI, Vfunc8C); base 0-99
+0x02032c78 PlaneRacer_GetAiNodeIdMin  # racer slot 0x74: 100; lower bound of the plane's AI path node ids (Racer_Respawn, Racer_UpdateAI)
+0x02032c7c PlaneRacer_GetForwardSpeed  # plane slot 0x104: returns +0xC84 (speed driven by UpdateVehiclePhysics, = |velocity| when re-synced)
+0x02032c88 PlaneRacer_SetForwardSpeed  # plane slot 0x100: +0xC84 = arg
+0x02033760 ShakeProp_OnCollide  # obj slot 0x14: racer (group 7) wobbles by impact speed, missile group 0x15 full; state {0x4C,1}
+0x02033914 ShakeProp_StateWobble  # vtable slot 0x4C state (ShakeTree_StateWobble overrides): SE_wood_wobble near view, decays +0x2AA
+0x02034fc0 Racer_LoadModels  # slot 0x80, empty; Racer_Init calls it; overrides init models +0x6B4/+0x690, look, anim, PlayCharacterAnim(0)
+0x02034fc4 Racer_InitStats  # slot 0x7C, empty; Racer_Init; overrides set handling from Racer_GetStatModifiers (+wheel/fan textures)
+0x02034fec Racer_InitAINavigation  # slot 0x8C: current/next AI path node (+0x1DC..), skill +0x8A8 from balloon count; Init/Teleport/autopilot
+0x020350b4 Racer_SpawnEffects  # slot 0x84 (Racer_Init): spawns SparkStreaks 0x116, BoostFlame 0x117, SkidDust 0x114 (car adds 0x113)
+0x02035194 Racer_InitColliders  # slot 0x88 (Racer_Init): wheel points (0xFC/0xA0), colliders +0x4E4/+0x534 (cat 4/6), +0x4A0 (cat 7)
+0x02035354 Racer_GetCollider4E4Radius  # slot 0x94: 0x4CD; size of collider +0x4E4 (Racer_InitColliders)
+0x0203535c Racer_GetCollider534Radius  # slot 0x98: 0x666; size of collider +0x534 (Racer_InitColliders)
+0x02035364 Racer_GetBodyColliderRadius  # slot 0x90: 0x666; size of body collider +0x4A0 (category 7, racer-racer bumps)
+0x02035f10 Racer_UseWeapon  # slot 0xF8: fires the held weapon by balloon colour +0x7FC (missile/boost/trap/shield/magnet), net packet
+0x020364e4 Racer_HandleMessage  # slot 0x1C (Object_HandleMessage): switch on packet type byte & 0x3F; weapon discard/upgrade, magnet
+0x02036bf4 Racer_StartHitLaunch  # slot 0x60 (hit flags 0xE/0x40, MagnaMissile_Blast): velocity up 0x7330, timer +0x82C=1.0, random spin
+0x02036d1c Racer_UpdateHitLaunch  # slot 0x64 (each frame from 0xCC): while +0x82C, decays horizontal velocity, counts the timer down
+0x02036d84 Racer_StartSlip  # slot 0x68 (hit flag 0x10, oil, SE_oil_spill): (time 180, dir) -> +0x824/+0x828; car/hover add a spin
+0x0203874c Racer_UpdateControllerInput  # slot 0xF4, empty: player input when +0x888 == 1 (control object +0x880; boss racers)
+0x02038750 Racer_UpdateLogic  # slot 0xCC (Racer_Update): input/AI, items, hits, squash, magnet, boost, vfuncs 0xD0/0xE0/0xC8
+0x020393bc Racer_UpdateVehiclePhysics  # slot 0xD0, empty (from 0xCC): overrides apply steering, drag, gravity and lift to velocity
+0x020395f4 Racer_ApplyStatModifiers  # slot 0x3C, empty: (mods, cpu) car override sets speeds from +0xB4/+0xB8; Start/StopAutopilot
+0x02039684 Racer_SetPositionFromCollider  # slot 0x10 (collider slot 4 after ColliderList_Solve): body +0x4A0 -> position = centre - +0x528
+0x02039908 Racer_OnCollide  # slot 0x14 (collider hit): by other's category: squash 0xD, racer bump 7 (masses), props, zippers
+0x0203a13c Racer_UpdateSurfaceDust  # slot 0xDC (Racer_Update): Racer_UpdateSurfaceEffect kinds 1-3 (+0x254..) at the two skid points
+0x0203a4d4 Racer_UpdateEngineSound  # slot 0xD4, empty; overrides play engine/skid sounds; RaceScene_SilenceRacers calls it after muting
+0x0203a5e0 Racer_UpdateCollisionMass  # slot 0xE8: body collider +0x4C4 (mass used in bumps) = stat base, rising to 9.0 above stat speed
+0x0203a618 Racer_CalcSpeeds  # slot 0xC0 (Racer_Update): +0xF4 = |velocity +0x158|, +0xF0 forward and +0xEC side speed
+0x0203a6b8 Racer_UpdateSkidDust  # slot 0xD8 (Racer_Update): attach points +0x264/+0x268 -> SkidDust +0x23C, SkidDust_Emit by contact
+0x0203a914 Racer_GetBoundsSize  # slot 0xA4: out 1.0, 1.5, 0.9; Racer_Update passes them to Object_SetBounds
+0x0203a9ac Racer_CalcPitchRoll  # slot 0xE4 (normal, heading, &pitch +0x168, &roll +0x16C): Atan2 after RotateY/RotateX
+0x0203a9f8 Racer_GetWheelRadius  # slot 0xA0: 0x429 (car 0x214); InitColliders lowers wheel attach points by it; probably wheel radius
 0x0203ab18 Racer_Draw
-0x0203b6d0 Racer_VfuncAC
-0x0203b724 Racer_VfuncA8
-0x0203b778 Racer_VfuncB4
-0x0203b81c Racer_VfuncB0
-0x0203ba8c Racer_Vfunc6C
-0x0203bddc Racer_Vfunc70
-0x0203bf30 Racer_VfuncBC
-0x0203c058 Racer_VfuncC8
-0x0203c110 Racer_VfuncF0
-0x0203c2a8 Racer_Vfunc5C
-0x0203cc04 Racer_Vfunc54
+0x0203b6d0 Racer_CalcGroundAxes  # slot 0xAC (4 ground points, out a, out b): edge sums; cross -> surface normal +0x598 (MoveAndCollide)
+0x0203b724 Racer_CalcWheelAxes  # slot 0xA8: same sums over the 4 wheel points; cross -> body up for Racer_CalcPitchRoll
+0x0203b778 Racer_UpdateWheelSpring  # slot 0xB4 (wheel i): spring toward contact distance +0x624[i], constants by vehicle 0x027E0BD0
+0x0203b81c Racer_UpdateSuspension  # slot 0xB0 (MoveAndCollide): 4 values +0x5BC by contacts +0x583/+0x586, vfunc 0xB4 per wheel
+0x0203ba8c Racer_SendNetState  # slot 0x6C (RaceSync_NetUpdate): link msg 9 (pos, heading) or 0xA (pos, velocity) + control flags
+0x0203bddc Racer_SendNetControls  # slot 0x70 (RaceSync_NetUpdate, half interval): link msg 0xB heading +0x164 and control flags
+0x0203bf30 Racer_SlideAlongWall  # slot 0xBC (MoveAndCollide per sweep hit): removes velocity into the wall normal, turn kick +0x578
+0x0203c058 Racer_UpdateAttachedEffects  # slot 0xC8 (end of 0xCC): BoostFlame +0x240 to attach point +0x244; plane adds wing trails
+0x0203c110 Racer_UpdateCharacterAnim  # slot 0xF0 (Racer_Update): AnimPlayer +0x708 state +0x89C, replays via Racer_PlayCharacterAnim
+0x0203c2a8 Racer_PlayCharacterAnim  # slot 0x5C (index 0-8): character anim asset from Racer_GetCharacterAssets, AnimPlayer_Play
+0x0203cc04 Racer_ResetEffects  # slot 0x54 (Racer_Teleport after StopMotion): fades auras, ends magnet link and shield, clears timers, camera
 0x02052514 ActivationZone_OnCollide
 0x0205251c ActivationZone_OnMessage
-0x0205d6e4 TouchControl_Vfunc50
-0x0205d6e8 TouchControl_Vfunc3C
+0x0205d6e4 TouchControl_SetRaceMode  # slot 0x50: +0x48 = mode; BossScene passes its race mode +0x70 (0 first race, 1 rematch, 2)
+0x0205d6e8 TouchControl_StartLockout  # slot 0x3C, empty in the base (TouchPathControl: 75-frame draw lockout after tapping mine 0x157)
 #
 # thunks and address-taken handlers (tools/classnames.py)
 0x01fff800 Collision_FilterRequire20000
 0x02021188 thunk_ParticleSystem_Draw
-0x02021c04 thunk_TrackItem_Vfunc14
+0x02021c04 thunk_TrackItem_OnCollide  # this -= 0xA4, then TrackItem_OnCollide (slot 0x14 = collision handler; +0xA4 vtable slot 4)
 0x020252bc MagnaMissileEffect_StateEnd
 0x020252c4 MagnaMissileEffect_ClearActive
-0x02025518 thunk_Missile_Vfunc40
-0x0202b8f4 thunk_Banana_Vfunc14
-0x0202b964 thunk_HubCoin_Vfunc3C
+0x02025518 thunk_Missile_Draw  # this -= 0x48, then Missile_Draw (GeomBuffer/ModelInstance draw; the missiles' draw routine)
+0x0202b8f4 thunk_Banana_OnCollide  # this -= 0xA4, then Banana_OnCollide (slot 0x14, tail-calls TrackItem_OnCollide); +0xA4 vtable slot 4
+0x0202b964 thunk_HubCoin_Collect  # this -= 0xA4, jumps to 0x0202B680 = HubCoin_Collect (+0xA4 vtable 0x02096EC4 slot 0)
 0x0202bf74 thunk_TrackItem_OnRacerHit
-0x020304d4 thunk_BattleKey_Vfunc14
-0x02038e54 Racer_VfuncC8Impl
+0x020304d4 thunk_BattleKey_OnCollide  # this -= 0x78, then BattleKey_OnCollide (slot 0x14 collision handler); +0x78 vtable slot 4
+0x02038e54 Racer_UpdateAttachedEffectsImpl  # places the BoostFlame object (+0x240) at attach point +0x244; body of slot 0xC8
 0x0203cf38 thunk_Racer_Draw
 #
 0x0205229c UnusedMessageBox_Dtor  # vtable 0x0209A18C: a subclass of MessageBox that no constructor stores (unused)
@@ -3505,9 +3505,9 @@
 0x020368e8 Racer_StopAutopilot  # info(+0xBC)+0x2C = 1, vfunc 0x3C(Racer_GetStatModifiers(info+0x3C), 0)
 0x02036910 Racer_CallStartAutopilot  # tail-calls Racer_StartAutopilot(racer, 0); RaceScene_StateRace uses it at the race end
 0x0203691c Racer_StopAutopilotUnlessA9Is1  # Racer_StopAutopilot unless byte +0xA9 == 1
-0x02036930 Racer_FinishTokenTussle  # Racer_StartAutopilot(0), control mode 5 (scene 0x83, +0x218 = 0) or 4; from TokenTussleScene_Callback3
+0x02036930 Racer_FinishTokenTussle  # Racer_StartAutopilot(0), control mode 5 (scene 0x83, +0x218 = 0) or 4; from TokenTussleScene_StateResults
 0x02036964 Racer_StartAutopilotToNode  # (racer, node): Racer_StartAutopilot(1), +0x1DC = node (path node slot of vfunc 0x8C), control mode 6
-0x02036980 Racer_SetField880  # (racer, obj): +0x880 = obj, +0x888 = 1; BossScene_SpawnObjects passes the object it spawned (or 0)
+0x02036980 Racer_SetControlObject  # (racer, obj): +0x880 = obj, +0x888 = 1; BossScene_SpawnObjects passes the object it spawned (or 0)
 0x02036990 Racer_UpdateEffect800  # calls vfunc 4 of the heap object at +0x800; deletes it and clears +0x800 when its +0x15 byte is 0
 0x020369c0 Racer_SetEffect800  # (racer, p): +0x800 = p; MagnaMissile/AutopilotPickup attach a 0x34-byte controller (ctor func_0203da84)
 0x020369c8 Racer_CreateAmmoHud  # local player and +0x806 clear: creates HUD element 0x15 at (0x28, 0xAF), sets +0x806
@@ -3517,7 +3517,7 @@
 0x02036aa4 Racer_FillGhostHeader  # fills rec(+0x1CC): track, 0x027E0BD0, info+0x34.., name; 0 if +0x19C bit 3; from RaceScene_SaveResults
 0x02036b20 Racer_SetupGhostPlayback  # (racer, rec): sets +0x1C8 bit 1, input stream plays back rec+0x4C, control scheme = rec+0x14
 0x02036d94 Racer_StartSpin  # (racer, amount): if +0x830 == 0: +0x830 = sign, +0x838 = amount, +0x83C = 1/amount; func_02019c18 if local
-0x02036df0 Racer_UpdateSpin  # advances +0x830 to 1.0 then 2.0: angle +0x1A8 out to +0x838 and back to 0; from Racer_VfuncE0
+0x02036df0 Racer_UpdateSpin  # advances +0x830 to 1.0 then 2.0: angle +0x1A8 out to +0x838 and back to 0; from Racer_MoveAndCollide
 0x02036eec Racer_StartFloatUp  # (racer, frames): +0x840 = frames, +0x844 = y + 2.5, +0x7E5 near-ground flag, boost timer cut to 1
 0x02036fac Racer_StartMagnet  # (racer, seek, b, range): +0x668 seek timer, +0x664 = b, +0x68C, state +0x670 = 1, target +0x674 = -1; probably magnet
 0x02036fe8 Racer_StartMagnetLink  # (racer, b, range, otherId): +0x664 = b, state +0x670 = 3, target +0x674 = otherId; from func_02037510 (kind 7)
@@ -3547,7 +3547,7 @@
 0x020393c0 Racer_UpdateSquash  # timer +0xAC: scale from tables 0x0208CAC4.., flat until 60, SE_un_squash, normal at 70
 0x0203946c Racer_UpdateBattleElimination  # scenes 0x81/0x82: 60 frames after lives ran out (+0x224) spawns EliminationFlare, hides racer
 0x020394f4 Racer_CheckFallOffTrack  # below collision floor - 5.0: respawn; Wish Race: no ground for 18 frames (+0x582): respawn
-0x020395f8 Racer_Squash  # starts or extends squash timer +0xAC; SE_squash, rumble if local; from Racer_Vfunc14
+0x020395f8 Racer_Squash  # starts or extends squash timer +0xAC; SE_squash, rumble if local; from Racer_OnCollide
 0x020396a4 Racer_SnapCollidersToPosition  # colliders +0x4E4 and +0x4A0 (current and previous) and +0x5A4/+0x5B0 = position
 0x02039720 Racer_ClearAngles  # zeroes +0x164, +0x168, +0x16C (+0x164 is the heading)
 0x02039734 Racer_Teleport  # (x, y, z, yaw): position, colliders, heading +0x164/+0x3C, camera reset, vfuncs 0x44/0x54/0x8C
@@ -3560,7 +3560,7 @@
 0x0203a4d8 Racer_EstimateRemainingTime  # (4.0 - progress +0x9C) * scene+0x608 / speed term from +0xB4, * 1.2; ov00 adds it to the race time if unfinished
 0x0203a51c Racer_UpdateCrowdSound  # +0x238 == 8, handle +0x894 free: SE_crowd; volume +0x898 fades in (step 0x19A), then out (0x1D), Sound_Stop
 0x0203a8b8 Racer_UpdateModelShade  # model shade lerps to 0.8^n for surface flags +0x588 bits 0x10/0x20/0x40; set on +0x6B4 and +0x690, kept +0x634
-0x0203a92c Racer_IsStepUpValid  # (collider, newY): ray collider+0xC -> +0; 1 if no hit or hit.y - 0x50 >= newY; Racer_VfuncE0, lift >= 0x800
+0x0203a92c Racer_IsStepUpValid  # (collider, newY): ray collider+0xC -> +0; 1 if no hit or hit.y - 0x50 >= newY; Racer_MoveAndCollide, lift >= 0x800
 0x0203aa00 Racer_LerpSurfaceDrag  # (racer, surface, t): table 0x02097CD4 (0x18 each): (e[4] << 12) + (e[8] - e[4]) * t
 0x0203aa1c Racer_GetSurfaceDrag  # (out, t): mean Racer_LerpSurfaceDrag of surfaces 2/3/4 (+0x588 bits 0x1000/0x2000/0x4000); 0 if none or 0x800
 0x0203aaa8 Racer_ApplyVehicleLook  # (look = info+0x34, vehicle): model +0x690 colour = 3 s16; shows only body part look[8] of 14 (func_0204124c)
@@ -3727,20 +3727,20 @@
 0x02030200 TrackItem_SetupCollider  # slot 0x38 (this, a, dy, b): collider +0xAC at pos with y+dy, mask bits 4 and 6, +0xD4 |= 2, list 0x027E0BE4
 0x02030274 TrackItem_SetColliderPosition  # (this, vec): copies vec to both collider points +0xB8 and +0xC4; from func_0202bd44 (trap ground snap)
 0x0203044c TrackItem_AddToMinimap  # Minimap_AddObject(this, s16 +0xF0, s16 +0xF2) unless either is -1; WeaponBalloon/Banana/TrackItem Init
-0x0203046c TrackItem_RemoveFromMinimap  # Minimap_RemoveObject unless s16 +0xF0 or +0xF2 is -1; from Banana_State4
+0x0203046c TrackItem_RemoveFromMinimap  # Minimap_RemoveObject unless s16 +0xF0 or +0xF2 is -1; from Banana_StateWaitDespawn
 0x02030544 thunk_BattleKey_OnRacerHit  # this -= 0x78, then func_0202fd2c; slot 0 of the +0x78 interface vtable
 0x02030560 PlaneRacer_Ctor2  # same body as PlaneRacer_Ctor; the constructor RemotePlane and BossRacePlane derive from
 0x0203090c PlaneRacer_DtorBase  # same body as PlaneRacer_Dtor (frees textures +0x8BC/+0x8C8, Sound_Stop); called by RemotePlane/BossRacePlane destructors
-0x02031c44 TouchControl_Vfunc2C  # returns 0; only reference is offset 0x2C of the TouchControl vtable 0x0209D584
-0x02031e34 PlaneRacer_HasGroundContact  # contact bytes +0x583 or +0x586 nonzero; from PlaneRacer_VfuncB0
+0x02031c44 TouchControl_GetVerticalAmount  # returns 0; only reference is offset 0x2C of the TouchControl vtable 0x0209D584
+0x02031e34 PlaneRacer_HasGroundContact  # contact bytes +0x583 or +0x586 nonzero; from PlaneRacer_UpdateSuspension
 0x02031ecc PlaneRacer_DrawPropeller  # billboard texture +0x8B0 (asset 0xDF4) at model attach point 2, 3-frame cycle +0xC74; probably the propeller
 0x02031fb0 PlaneRacer_DrawRetractingSprites  # 2 billboards (textures +0x8BC/+0x8C8) at attach points from 0x0208CA80, offset +0xC98, size +0xC9C
-0x020320c4 PlaneRacer_StartYawSpin  # +0xCA0 = 1 if it was 0; from PlaneRacer_Vfunc64 on ground contact within 30 frames of Vfunc60
+0x020320c4 PlaneRacer_StartYawSpin  # +0xCA0 = 1 if it was 0; from PlaneRacer_UpdateHitLaunch on ground contact within 30 frames of Vfunc60
 0x020320d4 PlaneRacer_UpdateYawSpin  # +0xCA0 += 0xA4 up to 1.0, +0xCA4 goes 0 -> full turn, heading +0x164 -= delta; +0xC84 steps to 0, then reset
-0x02032674 PlaneRacer_Vfunc34  # (target vec): AI steering: yaw error vs heading +0x164 and node height band -> control flags +0x174..+0x17E
+0x02032674 PlaneRacer_AISteerToward  # (target vec): AI steering: yaw error vs heading +0x164 and node height band -> control flags +0x174..+0x17E
 0x02032804 PlaneRacer_UpdateWingTrails  # local player: trails +0x8D4/+0xAA0 from attach points 13/12, reset if grounded or speed < 1.5; VfuncC8
 0x02032968 PlaneRacer_UpdateWobble  # no ground contact: two random-amplitude sine oscillations -> +0x7CC and +0xCF4; lerp to 0 otherwise
-0x02032bf0 PlaneRacer_Vfunc38  # +0x1F8 = low 20 bits of +0xD4 sign-extended, +0x1FC = about that / 8; slot 0x38 (Racer_UpdateDragObjectEffect)
+0x02032bf0 PlaneRacer_SetFields1F8FromD4  # +0x1F8 = low 20 bits of +0xD4 sign-extended, +0x1FC = about that / 8; slot 0x38 (Racer_UpdateDragObjectEffect)
 0x02032c18 PlaneRacer_AttachObj159  # spawns object 0x159 at y + 0.2 with obj+0xF0 = racer, +0xD50 = 50 (timer forcing flag +0x175); ElectricZone_OnContact
 0x02032ddc RacerAura_Setup  # (type 1-7, flag): model 0x696-0x698 (shield) / 0xCAD-0xCAF (magnet), step +0xD0, SE_force_field_01/02 or SE_magnet_weapon
 0x02032eb0 RacerAura_UpdateTransform  # (pos, rot): copies them, bounds radius 2.5, spin +0xCC += 0xA000, matrix +0x9C scaled by +0x2C; Racer auras
@@ -3752,14 +3752,14 @@
 0x02033144 SkidTrail_AddPoint  # (pos, normal): first call stores pos +0x1A0; else new segment, or moves the last one if short and same direction
 0x02033244 SkidTrail_SetSegment  # (trail, seg, pos, dir, normal): frame stamp, colour, edges pos +- cross(dir, normal) * 0x11F packed to s16
 0x020336d8 ShakeProp_Draw  # slot 0x38, target of the draw thunks: ModelTrigger_Draw then ground shadow (func_01ffdb14, size 0x1800)
-0x02033750 ShakeProp_SetField288Bit0  # +0x288 |= 1; ShakeProp_Vfunc14 calls it on a racer hit (collision type 7) in scene 0x84
+0x02033750 ShakeProp_SetField288Bit0  # +0x288 |= 1; ShakeProp_OnCollide calls it on a racer hit (collision type 7) in scene 0x84
 0x020337d4 ShakeProp_SpawnShakeEffect  # by own type spawns 0x3E (0x3F, 0x8D), 0x3B (0x40, 0xA8-0xAB) or 0x3C (0x8F, 0x90, 0xAC, 0xB0) at its position
 0x02033888 ShakeProp_CanSpawnReward  # 0 for types 0x86, 0x8C, 0x90, 0x91, else 1; gates object 0x10A + SE_success after 10 rubs in State1
 0x020338ac ShakeProp_SetWobbleAngle  # (angle): +0x24C = sin, +0x250 = cos; from the touch-rub state and the wobble decay (Vfunc4C)
-0x020338cc ShakeProp_State2  # state tables 0x02097790/98/C0: in a hub, vfunc 0x48(0) if touch lock 0x027E0BC8+0x69D set, else vfunc 0x48(1)
+0x020338cc ShakeProp_StateIdle  # state tables 0x02097790/98/C0: in a hub, vfunc 0x48(0) if touch lock 0x027E0BC8+0x69D set, else vfunc 0x48(1)
 0x02033be8 thunk_ShakeProp_Draw  # this -= 0x48, then func_020336d8
 0x02033ea4 MineB_Explode  # spawns 0x11A at its position, +0xD4 |= 1, Minimap_RemoveObject, Object_Destroy, TrapList_Remove; from OnRacerHit
-0x02028c10 BubbleTrap_State3  # state handler (pmf table 0x02096C30): veneer that jumps to BubbleTrap_Pop
+0x02028c10 BubbleTrap_StatePop  # state handler (pmf table 0x02096C30): veneer that jumps to BubbleTrap_Pop
 0x02028c18 BubbleTrap_Pop  # SE_bal_pop, spawns BubblePopSplash, destroy, minimap/TrapList remove, stops sound +0x118; also vtable slot 0x5C
 0x02028e58 CarRacer_Ctor2  # same body as CarRacer_Ctor (vtables 0x02096D4C/0x02096D78); called by RemoteCar_Ctor, BossRaceCar_Ctor
 0x0202922c CarRacer_UpdateSkidMarks  # local player: wheels on ground (+0x583) add points to the 4 trails +0x8F8 when braking/sliding/landing
@@ -3767,14 +3767,14 @@
 0x02029b4c CarRacer_UpdateObj113Emitter  # ExhaustPuffs at +0x250 (local player's): mode by contacts +0x624/+0x628, points from attach 7 and 6
 0x02029c58 CarRacer_AddWheelAngle  # (this, wheel, delta): +0x8E0[wheel] += delta
 0x02029d38 CarRacer_DtorBase  # same body as CarRacer_Dtor (sounds +0x1048/+0x1058, 4 textures +0x8B0); called by RemoteCar/BossRaceCar dtors
-0x02029f34 CarRacer_InitWheelTextures  # asset 0x501 into the 4 textures at +0x8B0, +0x644[i] = 1.0; from CarRacer_Vfunc7C
+0x02029f34 CarRacer_InitWheelTextures  # asset 0x501 into the 4 textures at +0x8B0, +0x644[i] = 1.0; from CarRacer_InitStats
 0x02029f90 CarRacer_DrawWheels  # 4 billboards at attach points of table 0x0208CA30: textures +0x8B0, frame from +0x8E0[i], scale +0x644[i]
 0x0202a0a8 CarRacer_AISteerToward  # vtable slot 0x34 (target): heading error vs +0x164 -> flags +0x174/+0x175 accel/brake, +0x17B/+0x17C turn
 0x0202a370 CarRacer_SetFields1F8FromD4  # vtable slot 0x38 (Racer_UpdateDragObjectEffect): +0x1F8 = +0xD4 (20-bit signed), +0x1FC = +0xD4 / 8
 0x0202b3b0 CarRacer_CalcOverspeedDecel  # no this: (speed, limit, range, decel, scale) -> -(decel*scale), cosine-eased below limit+range
 0x0202b510 Banana_DtorBase  # same body as Banana_Dtor (TouchTrigger_Dtor on +0xA4, func_0200ec1c); called by HubCoin dtors
 0x0202b650 HubCoin_Draw  # ModelObject_Draw; blinks during the last 120 frames before timer +0x110 reaches +0x114
-0x0202b728 HubCoin_SetVelocityXZ  # (this, vx, vz): +0x100 = vx, +0x108 = vz (velocity used by Banana_State3); from ShakeProp_State1
+0x0202b728 HubCoin_SetVelocityXZ  # (this, vx, vz): +0x100 = vx, +0x108 = vz (velocity used by Banana_StateFall); from ShakeProp_StateRub
 0x0202b8d8 thunk_HubCoin_Draw  # this -= 0x48, then HubCoin_Draw (slot 0 of the +0x48 vtable 0x02096EA8)
 0x0202b910 thunk_HubCoin_Draw_2  # this -= 0xA4, then HubCoin_Draw (slot 3 of the +0xA4 vtable 0x02096EC4)
 0x0202b980 RibbonTrail_Ctor2  # same body as RibbonTrail_Ctor; called from overlay 1
@@ -3817,7 +3817,7 @@
 # thunks and address-taken handlers (tools/classnames.py)
 0x02021be8 thunk_TrackItem_Draw
 0x02021c20 thunk_TrackItem_Draw_2
-0x02028ba4 BubbleTrap_State4
+0x02028ba4 BubbleTrap_StateHoldRacer  # state: follows captured racer (+0x104) while its float timer +0x840 runs; >= 100 frames -> pop
 #
 0x02053b94 RaceSync_Dtor  # vtable 0x0209A7B8; clears link handlers 9-0xC,0x10-0x15,0x17,0x18,0x24,0x25,0x2B-0x2D; SpriteList_Dtor(+0xC)
 0x02053cc0 RaceSync_RegisterHandlers  # vtable slot 0: LinkManager_SetHandler for the race messages (ctx this); deletes sprites +8/+0x18/+0x1C
@@ -3830,8 +3830,8 @@
 0x020545b8 RaceSync_Update  # per frame: vfunc 4, signal-strength sprite +8, link loss: error text 0x916-0x918, back to scene 9/0xD
 0x020548a0 RaceSync_CachePlayerNames  # Net_GetPlayerName of each connected player into 0x020D2E18 (0x16 bytes each); MP pages
 0x020548c8 RaceSync_OnMsg10  # link handler 0x10: forwards to the object with handle msg+4
-0x020548d4 RaceSync_OnMsg11  # link handler 0x11: forwards to racer (3-bit player id); Racer_Vfunc1C: weapon use/discard
-0x020548f0 RaceSync_OnMsg12  # link handler 0x12: forwards to racer (3-bit player id); Racer_Vfunc1C: position/rotation + weapon
+0x020548d4 RaceSync_OnMsg11  # link handler 0x11: forwards to racer (3-bit player id); Racer_HandleMessage: weapon use/discard
+0x020548f0 RaceSync_OnMsg12  # link handler 0x12: forwards to racer (3-bit player id); Racer_HandleMessage: position/rotation + weapon
 0x0205490c RaceSync_OnRaceResultMsg  # link handler 0x13: forwards to racer; packet holds lap, total time +0x94, lap times +0x7C..
 0x02054928 RaceSync_OnMsg14  # link handler 0x14: forwards to the object whose handle is 12 bits at bit 3
 0x02054944 RaceSync_OnMsg15  # link handler 0x15: forwards to the object whose handle is the first 10 bits
@@ -3843,7 +3843,7 @@
 0x02054a74 RaceSync_OnMissileMsg  # link handler 0x2D (Missile_HandlePacket): forwards to the object with handle msg+4
 0x02054a80 RaceSync_OnMsg25  # link handler 0x25: this+0x8C[msg[1]] = (s8)msg[2] (read by UpdateSendIntervals)
 0x02054a90 RaceSync_ForwardToObject  # (msg, handle): ObjectManager_FindByHandle then object vfunc 0x1C(msg)
-0x02054ab0 RaceSync_OnMsg2C  # link handler 0x2C: forwards to racer (3-bit player id); Racer_Vfunc1C: boost/shield by kind
+0x02054ab0 RaceSync_OnMsg2C  # link handler 0x2C: forwards to racer (3-bit player id); Racer_HandleMessage: boost/shield by kind
 0x02054acc Vec_IntersectLinesXZ  # (a, a2, b, b2, outX*, outZ*): XZ line intersection; 0 if |cross| < 0x333 (parallel)
 0x02054b84 TrackPath_Ctor  # clears +0 checkpoint array, +4 count, +8 total length; scene ctors (scene+0x600)
 0x02054b90 TrackPath_Dtor  # calls TrackPath_Free
@@ -4015,9 +4015,9 @@
 0x0204e25c NameEntry_Backspace  # removes last char of the name; Sound_PlayButton3, Sound_PlayFail when empty
 0x0204e2b0 NameEntry_AddSpace  # appends ' ' unless the name is empty (fail sound)
 0x0204e2d0 NameEntry_Confirm  # name empty -> fail sound; else NameEntry_Close + select sound
-0x0204e2ec NameEntry_Close  # unless +0x1D1 done: +0x56 = 0, state -> NameEntry_State3; also WishesScene_NameEntryUpdate
+0x0204e2ec NameEntry_Close  # unless +0x1D1 done: +0x56 = 0, state -> NameEntry_StateClose; also WishesScene_NameEntryUpdate
 0x0204e310 NameEntry_AddChar  # (this, ch): appends ch when name shorter than 10 chars, else fail sound
-0x0204e63c NameEntry_State3  # closing: fade out, remove key/button sprites, restore BG (+0x1D4), set +0x1D0 finished
+0x0204e63c NameEntry_StateClose  # closing: fade out, remove key/button sprites, restore BG (+0x1D4), set +0x1D0 finished
 0x0204e750 NameEntry_SetName  # tail call to NameEntry_ShowName; WishesScene_NameEntryEnter
 0x0204e758 NameEntry_GetName  # returns this+0x1B0 (entered name wstring); Wishes / Wifi name-entry states
 0x0204e760 NameEntry_SetLayout  # stores +0x1DC/+0x1E0/+0x1E4 (name text pos) and key table +0x1EC, button table +0x1F0
@@ -4040,10 +4040,10 @@
 0x0204ec8c NameTagList_Add  # (text, obj, icon, yOffset) into a free slot; RaceScene_CreateHud for online players' racers
 0x0204ecd4 NameTagList_RemoveForObject  # releases the tag tracking obj; Racer_Deactivate
 0x0204ed20 NameTagList_Update  # project, line-of-sight (one per frame), sort by depth, show nearest 2, place without overlap
-0x0204ef74 NameTagList_HideAll  # sets hidden flag and hides every tag; pause menu PauseMenu_State7
-0x0204efac NameTagList_Unhide  # clears the hidden flag when byte 0x02099E84 is set; PauseMenu_State5
+0x0204ef74 NameTagList_HideAll  # sets hidden flag and hides every tag; pause menu PauseMenu_StatePause
+0x0204efac NameTagList_Unhide  # clears the hidden flag when byte 0x02099E84 is set; PauseMenu_StateResume
 0x0204efc4 NameTagList_Draw  # draw hook vtable 0x02099E90 slot 0: ortho display list of the tags' leader triangles
-0x0204f0b8 NameTagList_Vfunc04  # draw hook vtable 0x02099E90 slot 1: returns 0
+0x0204f0b8 NameTagList_GetSegments  # draw hook vtable 0x02099E90 slot 1: returns 0
 0x0204f0bc NameTagList_StaticDtor  # registered global dtor: destroys the 8-tag array
 0x0204f0d4 BillboardSprite_Ctor  # sets +0 (model) = 0; member Missile+0x78 / Trap+0xFC later set up by func_02011194
 0x0204f39c PauseMenu_SetEnabled  # pause menu: (this, on): on -> +0x56 = 8, State1 (wait for START); off -> +0x56 = 0, State8
@@ -4060,7 +4060,7 @@
 0x0204f9c8 PauseMenu_SignalObj10E  # finds object 0x10E/0x110/0x10F (FindByHandle) and sets its +0xAC = 1; page 7 item 0
 0x0204fa0c PauseMenu_ShowStatistics  # page 5: 10 labels (text 0xD27..0xD30) with Progress +0x40..+0x54, +0x66, +0x68 values
 0x0204fc70 PauseMenu_SetSavedFade  # (this, target, step, screen): +0xC0[screen] = target, +0xC4 = step (restored on resume)
-0x0204fc80 PauseMenu_State8  # empty: pause disabled (PauseMenu_SetEnabled off); f_0203f734 compares against it
+0x0204fc80 PauseMenu_StateDisabled  # empty: pause disabled (PauseMenu_SetEnabled off); f_0203f734 compares against it
 0x0204fc98 PauseMenu_Open  # opens the pause menu unless func_0203f8a8: +0x56 = 0x2FFF, State7, sound 0x11E SE_select1
 0x02050604 PauseMenu_SetEnabledGlobal  # PauseMenu_SetEnabled on the instance at 0x020D27B0+4 if any; scene ctors/callbacks
 0x0205061c PauseMenu_GetInstance  # returns the pause menu instance pointer at 0x020D27B0+4 (set by PauseMenu_Ctor)
@@ -4085,7 +4085,7 @@
 0x02020704 ParticleSystem_EmitParticles  # (this, n): if +0xC2 or visible, inits up to n new particles (slot 0x34), +0xBA += n
 0x02020798 ParticleSystem_RemoveDeadParticles  # fills slots flagged in +0xB0 with live ones from the end (slot 0x40), shrinks +0xBA
 0x02020814 ParticleSystem_KillParticle  # +0xB0[i] = 1 (removed by ParticleSystem_RemoveDeadParticles)
-0x02020958 ParticleSystem_SetFieldBC  # s16 +0xBC (default 0x1000) passed to the particle draw; probably base particle size
+0x02020958 ParticleSystem_SetParticleSize  # s16 +0xBC (default 0x1000) passed to the particle draw; probably base particle size
 0x02020960 ParticleSystem_SetColor  # +0xBE RGB555 passed to the draw (default 0x7FFF; ExhaustPuffs swaps 0x7FFF/0x2108)
 0x02020968 ParticleSystem_SetParticleOffset  # (this, i, x, y, z): fx16 object-relative position array +0x90
 0x0202098c ParticleSystem_SetParticlePos  # (this, i, x, y, z): fx32 world position array +0x8C
@@ -4118,28 +4118,28 @@
 0x02021730 RollingAsteroid_InitPath  # path +0xCC from placement markers of type 5 after its own record
 0x0202174c RollingAsteroid_FollowPath  # samples path +0xCC at distance +0x100 into pos +0x20, distance += 0x214
 0x02021c90 Color_HueToRgb555  # hue 0..0xBF (0xC0 wraps) -> RGB555 rainbow colour; BoostFlame boost particles
-0x02021d08 BoostFlame_AllocParticles  # (this, n): ParticleSystem_InitParticles(flags 0x1BD, n); Racer_Vfunc84 (8 or 1)
+0x02021d08 BoostFlame_AllocParticles  # (this, n): ParticleSystem_InitParticles(flags 0x1BD, n); Racer_SpawnEffects (8 or 1)
 0x02021f3c BoostFlame_StartBoost  # (this, boost kind): +0x148 kind, +0x14C hue from table 0x020961DC, mode +0x140 = 1
 0x02021f58 BoostFlame_InitParticle  # slot 0x34: boost mode -> hue-cycled colour at pos; else grey puff jittered +-0x200
 0x0202209c BoostFlame_UpdateParticle  # slot 0x38: move, scale x1.15 up to 0x1666, xz damping 0.97, fade, kill at alpha 1
 0x02022338 SkidDust_Emit  # (this, colour, size, max size, alpha): distance-gated, emits 1 or 2 particles; racer vfunc D8
 0x0202243c SkidDust_InitParticle  # slot 0x34: at point +0xCC or +0xD8 (odd i), velocity from yaw, colour +0xF2, size +0xF6
 0x02022514 SkidDust_UpdateParticle  # slot 0x38: move, spin, scale x1.3 up to +0xF4, damping, fade (twice if +0xF9)
-0x020509b4 SoundRecorder_Vfunc20  # vtable 0x0209A0D0 +0x20: deletes YesNoPrompt +0x114, stops mic sampling, func_0201d058, Object_Destroy(this)
-0x020509f0 SoundRecorder_IsInState10  # state pmf +0x18 == SoundRecorder_State10 (waiting for the save to finish); from WishesScene_SoundRecorderUpdate
-0x02050bcc SoundRecorder_RequestExit  # unless +0xF5 (already leaving): Sound_PlayButton3, state SoundRecorder_State5 (fade out, sets +0xF4 done)
+0x020509b4 SoundRecorder_Close  # vtable 0x0209A0D0 +0x20: deletes YesNoPrompt +0x114, stops mic sampling, func_0201d058, Object_Destroy(this)
+0x020509f0 SoundRecorder_IsWaitingForDelete  # state pmf +0x18 == SoundRecorder_StateWaitDelete (waiting for the saved sound record to be deleted); from WishesScene_SoundRecorderUpdate
+0x02050bcc SoundRecorder_RequestExit  # unless +0xF5 (already leaving): Sound_PlayButton3, state SoundRecorder_StateFadeOutExit (fade out, sets +0xF4 done)
 0x02050bec SoundRecorder_CreateButtons  # 4 button sprites +0x54..+0x60 from table 0x0209A0F4 (id, x, y; also the touch rects of State2)
 0x02050c28 SoundRecorder_DrawWaveColumn  # (this, canvas 0/1, column, height): vertical bar around row 0x1F, colours from 0x0208D190, then flush
 0x02050cb8 SoundRecorder_PlotSample  # (this, s8 sample): height |s|*0x14>>7 at column +0xE9 (0-63 canvas +0x68, 64-127 canvas +0xA8), ++col
 0x02050cf0 SoundRecorder_ClearWaveform  # clears both 64x64 canvases +0x68/+0xA8, column +0xE9 = 0, flushes them
 0x02050e40 SoundRecorder_DrawSoundWaveform  # clears, then plots 128 samples spread over the decoded sound +0x108 (length +8)
 0x02051378 SoundRecorder_LoadSavedSound  # loads the saved sound of slot +0xF8 (id from save+0x50C table 0x020D19C8), decodes into +0x108
-0x020513ac SoundRecorder_IsInState5  # state == SoundRecorder_State5 (fading out to leave the recorder); from WishesScene_SoundRecorderUpdate
-0x020513f0 SoundRecorder_IsInState1  # state == SoundRecorder_State1 (fade-in / setup); from WishesScene_SoundRecorderUpdate
-0x02051434 SoundRecorder_IsInState8  # state == SoundRecorder_State8 (fade out then back to State1); from WishesScene_SoundRecorderUpdate
+0x020513ac SoundRecorder_IsFadingOutToExit  # state == SoundRecorder_StateFadeOutExit (fading out to leave the recorder); from WishesScene_SoundRecorderUpdate
+0x020513f0 SoundRecorder_IsFadingIn  # state == SoundRecorder_StateFadeIn (fade-in / setup); from WishesScene_SoundRecorderUpdate
+0x02051434 SoundRecorder_IsFadingOutToMain  # state == SoundRecorder_StateFadeOutToMain (fade out then back to State1); from WishesScene_SoundRecorderUpdate
 0x02051790 SoundRecorder_CopyRecording  # if a new recording +0x10C exists and was accepted (+0xF6): Heap_Alloc copy of it, else 0
 0x02051990 MessageBox_DtorBase  # MessageBox_Dtor body without delete; called by UnusedMessageBox_Dtor/DeletingDtor
-0x02051aa0 MessageBox_Close  # destroys text sprite +0x9C, state MessageBox_State3 (closes the window); MessageBox = typewriter message box
+0x02051aa0 MessageBox_Close  # destroys text sprite +0x9C, state MessageBox_StateClose (closes the window); MessageBox = typewriter message box
 0x02051acc MessageBox_SetText  # (this, text id): +0xC8 = id, then MessageBox_Paginate
 0x02051adc MessageBox_ShowText  # (this, text id): SetText; hidden (State4) -> State1 reopens window, else restart in State2
 0x02051bb0 MessageBox_NextPage  # (this, page): if page < count +0xC3: ++page +0xC2, then reopen (State1) or redisplay (State2)
@@ -4151,12 +4151,12 @@
 0x02051d4c MessageBox_FreePageTable  # delete[] page table +0xC4
 0x02051d64 MessageBox_Paginate  # text +0xC8 (with placeholder) wrapped to the rect: page count +0xC3, start/end table +0xC4, page 0
 0x02051ea8 MessageBox_CreatePageText  # text sprite +0x9C (SpriteList_AddTextAt) for page +0xC2, centred per +0xC0/+0xC1 flags
-0x02052168 MessageBox_Hide  # (PauseMenu_State7) removes sprites, closes window, remembers text +0xCA and input +0xBE, releases input
-0x020521c8 MessageBox_Restore  # (PauseMenu_State5) reopens window, recreates the page text if +0xCA, blend, recaptures input
+0x02052168 MessageBox_Hide  # (PauseMenu_StatePause) removes sprites, closes window, remembers text +0xCA and input +0xBE, releases input
+0x020521c8 MessageBox_Restore  # (PauseMenu_StateResume) reopens window, recreates the page text if +0xCA, blend, recaptures input
 0x0205222c MessageBox_SetBlend  # G2x_SetBlendAlpha on the sub (+0xA0 == 1, 0x04001050) or main engine, 0x14/0x0A
 0x02052264 MessageBox_SetSkipTyping  # +0xB5 = 1: State2 completes each page at once
-0x0205226c MessageBox_State3  # state 0x0209A17C: closes the window (func_02015758), then MessageBox_State4
-0x02052288 MessageBox_State4  # state 0x0209A12C: idle/hidden; on entry +0xB4 = 1
+0x0205226c MessageBox_StateClose  # state 0x0209A17C: closes the window (func_02015758), then MessageBox_StateClosed
+0x02052288 MessageBox_StateClosed  # state 0x0209A12C: idle/hidden; on entry +0xB4 = 1
 0x020522d8 UnusedMessageBox_PopItem  # removes the last of +0xCC entries (8 bytes at +0xD0: flag, sprite) and destroys its sprite
 0x0205230c UnusedMessageBox_ClearItems  # UnusedMessageBox_PopItem until count +0xCC is 0; from UnusedMessageBox dtors
 0x020525e8 ActivationZoneCollider_TestXZ  # collider vtable 0x0209D514 slot 2 (ActivationZone+0x5C): other XZ (+0xC,+0x14) within radius^2 +0x40 -> 1 else -1
@@ -4197,7 +4197,7 @@
 0x02058610 HudWeaponIcon_DestroySprites  # slot 0xC: deletes sprite +0x80 via vfunc 0x10, clears +0x80 and +0x57
 0x02058630 HudWeaponIcon_Reset  # slot 0x18: +0x80 = 0, shown ids +0x84/+0x88 and wanted ids +0x8C/+0x90 = -1, +0x64 = 2
 0x0205865c HudWeaponIcon_SetDef  # slot 0x20: base SetDef, shown sprite/palette ids +0x84/+0x88 = -1
-0x02058674 HudWeaponIcon_Vfunc24  # slot 0x24: base func_02055504 with mode 2 and last argument 1
+0x02058674 HudWeaponIcon_SetAnchor  # slot 0x24: base func_02055504 with mode 2 and last argument 1
 0x02058684 HudWeaponIcon_Refresh  # slot 4: flags 8/0x10 recreate sprite +0x80 when wanted ids differ (0 = none); 1 move, 2/4 affine
 0x02058788 HudWeaponIcon_HandleMessage  # slot 8: message 0 -> sprite/palette pair [value] of table 0x0209BBDC into +0x8C/+0x90, Hide
 0x020587b4 HudWeaponIcon_UpdateSize  # slot 0: 0x20 x 0x20
@@ -4243,7 +4243,7 @@
 0x0205a4d8 TrackEditor_ResetRaceCycle  # clears the two s16 at 0x020D2EE8 (count, index)
 0x0205a4e8 TrackEditor_NextRaceScene  # returns Wish Race scene 0x8B/0x8D/0x8C/0x8E (0x0208DAA8) by index, index wraps 0-3, count+1
 0x0205a518 TrackEditor_GetRaceCount  # s16 at 0x020D2EE8
-0x0205d6ec TouchControl_Vfunc24  # returns 0; only reference is offset 0x24 of the TouchControl vtable 0x0209D584
+0x0205d6ec TouchControl_IsAcceleratePressed  # returns 0; only reference is offset 0x24 of the TouchControl vtable 0x0209D584
 0x020227e4 ExhaustPuffs_SetMode  # (this, on): byte +0x100; on: model +0xF0/+0xF4 (asset 0xFEB), colour 0x7FFF; off: kills all, 0x9EE, 0x2108
 0x02022958 ExhaustPuffs_InitParticle  # vtable slot 0x34 (i): odd i from point +0xD8, even from +0xCC; vel +0xE4.. + 0x3D*sin/cos(yaw); life 31
 0x02022a04 ExhaustPuffs_UpdateParticle  # slot 0x38 (i): integrate, spin unless mode +0x100, scale *1.05 capped 0x199A/0x1333, drag 0xF5C
@@ -4281,7 +4281,7 @@
 0x020251c4 MagnaMissileEffect_Start  # vtable 0x02096668 slot 0 (RacerEffect subclass): +0x2C = 0, +0x18 = 2, next state slot 4, active
 0x020251e0 RacerEffect_SetActive  # vtable 0x0209815C slot 3: byte +0x15 = 1 (counterpart of RacerEffect_ClearActive)
 0x020251e8 MagnaMissileEffect_SetMissile  # +0x28 = handle of the MagnaMissile that owns this controller; from MagnaMissile_Launch
-0x020251ec MagnaMissileEffect_StateBegin  # slot 4: unless RaceScene_GetField8DC, marks the missile on the minimap; RaceScene_SetFlag8E0(1)
+0x020251ec MagnaMissileEffect_StateBegin  # slot 4: unless RaceScene_GetMinimapMode, marks the missile on the minimap; RaceScene_SetFlag8E0(1)
 0x0202524c MagnaMissileEffect_StateWaitTouch  # slot 5: missile gone -> end state; touch -> MagnaMissile_LockOnTarget, SE_success / SE_fail
 0x020253d4 BlastShockwave_InitParticle  # slot 0x34 (i): at object position, outward velocity 0x1EC at angle +0xC8 (+= +0xCC), life 31
 0x02025458 BlastShockwave_UpdateParticle  # slot 0x38 (i): integrate, scale *1.05; if +0xD0 bit 0: life countdown, release at 1
@@ -4291,7 +4291,7 @@
 0x02025934 HomingMissile_GetLaunchPoint  # (this, angle, out, mtx): position + mtx * (0x99A * sin/cos(angle) offset), from 0x0208DE00
 0x020259a4 HomingMissile_Fire  # from Racer_FireMissile: owner +0xF0, spawns the SalvoRocket fan (handles +0x70..), homing strength 1.0
 0x02025ad0 HomingMissile_AssignTargets  # hittable racers in range and in a missile's cone, line clear -> SalvoRocket_LaunchAtTarget
-0x02025ca0 HomingMissile_GetOwnerHandle  # returns (+0xF0)->+0x10; from Racer_VfuncF8
+0x02025ca0 HomingMissile_GetOwnerHandle  # returns (+0xF0)->+0x10; from Racer_UseWeapon
 0x02025ffc RollingSnowball_UpdateLoopSound  # volume by camera distance: > 0x143 plays/updates looped SE 0x44 (+0x1A8), else stops it
 0x02026078 RollingSnowball_UpdateScale  # scale +0x19C grows by 0x3D toward +0x1A0; derived sizes +0x13C..+0x154, bounds
 0x02026144 RollingSnowball_UpdateYaw  # yaw +0x3C from Math_Atan2(+0x128, +0x120) (path direction)
@@ -4359,13 +4359,13 @@
 0x0203d758 TargetScan_RacerInRange  # (self, racer, p): +0x8C == 0, hittable, in front, dist^2 < +0x10, line clear -> dist^2 or -1
 0x0203d7dc TargetScan_RacerInRangeBand  # (self, racer, p): not handle +0x18, hittable, in front, +0x14 < dist^2 < +0x10, line clear
 0x0203d864 TargetScan_ObjectOnSide  # (self, obj, p): plane side == +0x18, dist^2 < +0x14, cone +0x10 unless side 1, line clear
-0x0203d8f8 TargetScan_ObjectInRadius  # (self, obj, p): dist^2 if < p[0], else -1; MineB_State2
+0x0203d8f8 TargetScan_ObjectInRadius  # (self, obj, p): dist^2 if < p[0], else -1; MineB_StateChase
 0x0203d934 TargetScan_DirToNearerSide  # (self, racer, dir, out): unit vector to the nearer of the points 1.1 left/right of racer
 0x0203d9bc Vec_DirFromRotation  # (out, rx, ry, rz): -(row 2) of Mtx_FromRotation(order 3); missile/weapon directions
 0x0203d9e8 TargetScan_FindBestRacer  # (self, pred, params): the racer with the lowest positive pred(self, racer, params)
 0x0203da30 TargetScan_FindBoss  # (mgr, self, pred, params): first object of type 0xE3/E2/E4/E5/DE/DF (0x0208CDCC) passing pred
 0x0203da84 RacerEffect_Ctor  # vtable 0x0209815C; state +4 and next state +0xC from 0x0209313C, +0x14 = 1, +0x15 = 0, +0x1C = -1
-0x0203dab4 RacerEffect_Start  # (this, handle): +0x1C = handle, then vtable slot 0; MagnaMissile_Launch, AutopilotPickup_Vfunc14
+0x0203dab4 RacerEffect_Start  # (this, handle): +0x1C = handle, then vtable slot 0; MagnaMissile_Launch, AutopilotPickup_OnCollide
 0x0203dac0 RacerEffect_Update  # slot 1: if active +0x15: takes the next state +0xC (sets +0x14), calls the state member pointer
 # thunks and address-taken handlers (tools/classnames.py)
 0x02056550 HudCounter_DestroySprites
@@ -4452,7 +4452,7 @@
 0x0200d184 LinkManager_UpdateSend  # per frame: packs/retries send queue (retry 20), sends packets, type-5 heartbeat every 10
 0x02004244 AnimPlayer_SamplePose  # (player, outMtx, arg): 1 channel -> Anim_SamplePose; else samples oldest+next and Pose_Blend by blend t
 0x02004318 AnimPlayer_AdvanceWithMode  # (player, mode, speed): stores them on the newest channel, AnimTimer_Update per idle channel, blend
-0x02004418 AnimPlayer_ClearFinished  # clears the newest channel's timer word +4 (the value AnimPlayer_IsFinished returns); Racer_Vfunc5C
+0x02004418 AnimPlayer_ClearFinished  # clears the newest channel's timer word +4 (the value AnimPlayer_IsFinished returns); Racer_PlayCharacterAnim
 0x0200443c AnimPlayer_DropOldest  # (player, n): head index +0xAB advanced n times (mod 3), count +0xAA decremented; from AnimPlayer_Play
 0x02004474 Anim_ResetStub  # empty (bx lr); called by Game_ChangeScene among the global resets
 0x02004478 AnimTrack_SetClip  # (track, clip): +0x10 = clip, timer init with clip frame count (+0x1C), clears node callback
@@ -4546,12 +4546,12 @@
 0x01ffe5a8 ColliderList_SortByMin  # shell sort (gaps 3h+1) of entry pointers by interval min (+4)
 0x01ffe658 Bits_ReadEx  # (base, bitpos, n, unsigned): 64-bit load, n-bit field, sign-extended unless r3 == 1; from 0x0201A994
 0x01fff630 Scene_IsSilverCoinChallenge  # 0x3D-0x50 (Silver Coin challenge column of the track table) or 0xC8-0xCB
-0x01fff790 Collision_FilterRequire400  # range flags & 0x400 -> 1; DropShadow_Draw (CollisionResult_Init filter), Racer_Vfunc88
-0x01fff79c Collision_FilterCar  # range flags & 0x20500 == 0 -> 1; CarRacer_VfuncB8 (car), Racer_UpdateFloatUp
+0x01fff790 Collision_FilterRequire400  # range flags & 0x400 -> 1; DropShadow_Draw (CollisionResult_Init filter), Racer_InitColliders
+0x01fff79c Collision_FilterCar  # range flags & 0x20500 == 0 -> 1; CarRacer_GetCollisionFilter (car), Racer_UpdateFloatUp
 0x01fff7b4 Collision_FilterExclude100  # range flags & 0x100 == 0 -> 1; World_ProbeGround default, ShakeTree_Init, Coconut_Fly
-0x01fff7c4 Collision_FilterPlane  # range flags & 0xE0500 == 0 -> 1; PlaneRacer_VfuncB8 (plane)
-0x01fff7dc Collision_FilterHovercraft  # range flags & 0xA0500 == 0 -> 1; HovercraftRacer_VfuncB8 (hovercraft)
-0x01fff7f4 Collision_FilterRequire400Racer  # same test as 0x01FFF790 (flags & 0x400); Racer_VfuncE0, Racer_TeleportOntoTrack
+0x01fff7c4 Collision_FilterPlane  # range flags & 0xE0500 == 0 -> 1; PlaneRacer_GetCollisionFilter (plane)
+0x01fff7dc Collision_FilterHovercraft  # range flags & 0xA0500 == 0 -> 1; HovercraftRacer_GetCollisionFilter (hovercraft)
+0x01fff7f4 Collision_FilterRequire400Racer  # same test as 0x01FFF790 (flags & 0x400); Racer_MoveAndCollide, Racer_TeleportOntoTrack
 0x01fff80c Collision_FilterExcludeD0100  # range flags & 0xD0100 == 0 -> 1; TriggerObject_Ctor, 0x020089E8, 0x02048BC4
 0x02001000 MpMenuPage_SetState  # +0x4918 = r1; the state switched on in MpMenuPage_Update
 0x02003008 SaveFS_Mount  # identify flash 0x1202, page/total size to 0x0209E2A0, page 0 "DKR07" else formats it; +0x28 generation
@@ -4873,11 +4873,11 @@
 0x0200e2b0 AssetCache_Finish  # (heap): sorts the 15 entries, shrinks the buffer to its used size (or frees if empty)
 0x0200e2f0 AssetCache_Find  # (id) -> data, BSearch32 over the ids; last fallback of Asset_Get
 0x0200e5d4 Object_MatrixFromDirection  # (obj, dir, mtx): orientation matrix from dir (func_02010AA0), rows scaled by +0x2C/30/34
-0x0200e668 Object_Vfunc14  # base vtable slot 0x14, empty; collider slot 3 calls it on the owner
-0x0200e66c Object_Vfunc10  # base vtable slot 0x10, empty; collider slot 4 calls it (owner, collider, other)
+0x0200e668 Object_OnCollide  # base vtable slot 0x14, empty; collider slot 3 calls it on the owner
+0x0200e66c Object_OnColliderMoved  # base vtable slot 0x10, empty; collider slot 4 calls it (owner, collider, other)
 0x0200e670 Object_InitCollider  # (obj, collider, a, b): collider +0x40 owner, +0x2C type, +0x30 a, +0x3C b, centred on obj pos
 0x0200e68c Object_InitCollider2  # as Object_InitCollider but owner at +0x44 and a 5th arg at +0x40
-0x0200e6ac Object_Vfunc18  # base vtable slot 0x18, empty
+0x0200e6ac Object_Activate  # base vtable slot 0x18, empty
 0x0200e6b0 Object_HandleMessage  # base vtable slot 0x1C (link message), empty; overrides call it for unknown msg types
 0x0200e824 PlacementEntry_IsVisible  # spawned object: Object_IsVisible; else radius (rec+4) at rec+8..+10 via func_0205D87C
 0x0200e854 PlacementList_Ctor  # zeroes header and the three entry lists (+0x1C, +0x28, +0x34)
@@ -4989,7 +4989,7 @@
 0x0200871c CarCamera_Ctor  # (this, racer): base ctor func_020488E0, vtable 0x02093354, angle mode, racer +0x108; CarRacer_CreateCamera
 0x02008780 CarCamera_UpdateAngles  # vtable 0x02093354 slot 4: pitch +0x90, yaw +0x94, +0x98 from racer state -> angles +0x1C..+0x24
 0x02008944 CarCamera_GetTarget  # vtable 0x02093354 slot 0: returns the racer +0x108
-0x0200894c CarCamera_Vfunc14  # vtable 0x02093354 slot 5: empty
+0x0200894c CarCamera_ApplyAngles  # vtable 0x02093354 slot 5: empty
 0x02008950 CarCamera_Dtor  # slot 2: base destructor func_020489CC
 0x0200895c CarCamera_DeletingDtor  # slot 3: func_020489CC + operator_delete
 0x02008970 OrbitCamera_Ctor  # (this, obj, dist, yaw, pitch, s16 yaw step, world): vtable 0x02093374, target = obj position
@@ -5072,7 +5072,7 @@
 0x02018118 MessageKey_Ctor  # MessageKey_Set(key, 0, -1, -1)
 0x0201812c MessageKey_Set  # (key, id, a, b): +8 = id, +0 = a, +4 = b
 0x02018134 MessageKey_Matches  # (k1, k2): ids (+8) equal and a/b equal or -1 wildcard on either side
-0x02018180 MessageKey_CtorB  # same body as MessageKey_CtorA (MessageKey_Ctor + Set(0, -1, -1)); TouchBanana_State2
+0x02018180 MessageKey_CtorB  # same body as MessageKey_CtorA (MessageKey_Ctor + Set(0, -1, -1)); TouchBanana_StateDrag
 0x02018198 MessageKey_CtorA  # MessageKey_Ctor + Set(0, -1, -1); TriggerObject_Ctor, MenuWidget_Ctor, SelectCharacterModel_Ctor
 0x020181b0 MessageListener_Ctor  # vtable 0x02095DD0, key +4 (any), next +0x10 = 0, bus key +0x14/+0x18 = -2 (none)
 0x020181dc MessageListener_OnQuery  # vtable 0x02095DD0 slot 0: empty (MessageBus_Query calls it)
@@ -5129,7 +5129,7 @@
 0x020112c8 BillboardSprite_DrawRotated  # same with sin/cos args -> Billboard3D_DrawRotated
 0x02011304 thunk_ModelColliderList_Clear  # from Game_ChangeScene
 0x0201130c ModelColliderList_Clear  # s16 count at 0x020AD858 = 0
-0x02011318 ModelColliderList_SetSweeper  # (obj, vec or NULL): 0x020AD85C = obj, +8 vec; hits then recorded on colliders; Racer_VfuncE0
+0x02011318 ModelColliderList_SetSweeper  # (obj, vec or NULL): 0x020AD85C = obj, +8 vec; hits then recorded on colliders; Racer_MoveAndCollide
 0x02011334 ModelColliderList_Add  # (collider): appended to 0x020AD86C[count]; from ModelCollider_Update each frame
 0x02011350 ModelColliderList_Raycast  # (ray, results): ray bounds (func_02006a3c), ModelCollider_Raycast on each; World_Raycast*
 0x02011390 ModelColliderList_SweepSphere  # (sweep, results): bounds (func_020069f0), ModelCollider_SweepSphere each; World_SweepSphere
@@ -5162,11 +5162,11 @@
 0x02012be0 Mesh_GetVerticesSkinned  # mesh record + [+4], same code as Mesh_GetVertices; used by the skinned paths
 0x02012f84 Sprite_SetPriority  # byte +0x20 (OAM attr2 bits 10-11), sets dirty 0x4000 on change
 0x02012fa4 Sprite_GetAnimFrameCount  # first byte of animation +0x1D in data +0x18 (func_02015564); FrontEndPage frame = (f+1) % n
-0x02012fe8 Sprite_SetAnimation  # (spr, anim, frame): +0x1D anim, flags 0xC000, then Sprite_SetFrame; TouchBanana_State2
+0x02012fe8 Sprite_SetAnimation  # (spr, anim, frame): +0x1D anim, flags 0xC000, then Sprite_SetFrame; TouchBanana_StateDrag
 0x02013018 Sprite_SetFrameFx  # (spr, fx frame): +0x40, flags 0xC000 when the integer frame changes
 0x02013034 Sprite_SetFrame  # (spr, frame): Sprite_SetFrameFx(frame << 12)
 0x02018424 Render_ResetGeometry  # GeomBuffer_BeginFrame on both geometry buffers, 0x020D001C+0x26 = -1, frees all 0x6E DLCache slots
-0x020184a4 Render_SetField68  # 0x027E0AE8+0x68 = arg; called by Render_ResetGeometry and the world draw setup
+0x020184a4 Render_SetDLAllocFlags  # 0x027E0AE8+0x68 = arg; called by Render_ResetGeometry and the world draw setup
 0x020184b0 DLCache_FreeAllAndWait  # frees all 0x6E DLCache slots, then waits two vblanks
 0x0201b2ac Sound_ResetLoadedState  # 0x020D042C: BGM seq +0x3C, SE seqarc +0x40, bank +0x44 = -1, loaded-seq count +0x3A = 0
 0x0201b2c4 Sound_UpdateSeSlots  # thunk to SeSlot_UpdateAll; called by the scene Update functions
@@ -5205,7 +5205,7 @@
 0x0201b9a0 Mic_StopLevelMonitor  # MIC_StopAutoSampling, frees histogram +0x28, buffer +0x1C, clip +0x24, clears sampling flag +0x20
 0x0201b9e4 Mic_StartRecording  # (rate, size): one-shot signed 8-bit sampling into +0x1C, buffer-full -> Mic_OnRecordBufferFull
 0x0201ba74 Mic_GetRecordingBuffer  # sample buffer +0x1C while sampling (+0x20), else 0
-0x0201ba90 Mic_StopRecording  # stops sampling, size from MIC_GetLastSamplingAddress, Mic_FinishRecording; SoundRecorder_Vfunc20
+0x0201ba90 Mic_StopRecording  # stops sampling, size from MIC_GetLastSamplingAddress, Mic_FinishRecording; SoundRecorder_Close
 0x0201bae0 Mic_TakeRecording  # if not sampling: returns the clip +0x24 and clears it and the done flag +0x21
 0x0201bb04 Mic_GetLevelHistogram  # (&buf, &count): histogram +0x28 (|sample| counts) and its size +0x2C
 0x0201bb18 SoundClip_Clone  # (clip, data, free): new 0x10-byte header + data copy (data offset +0xD = 0x10); optionally frees both sources
@@ -5517,8 +5517,8 @@
 0x02019b48 Rumble_IsEnabled  # byte 0x020D0060 != 0
 0x02019b5c Rumble_Stop  # if enabled: frames +4 = 0, VIB_StopPulse
 0x02019b74 Rumble_Start  # (pattern, seconds, priority): if priority <= current, copies pulse pattern, frames = seconds*60
-0x02019bdc Rumble_PlayHit  # Rumble_Start pattern 0x0208C950 (6 pulses 15/25); Racer_Squash, Racer_Vfunc60, Racer_Vfunc14
-0x02019bf0 Rumble_PlayScrape  # Rumble_Start pattern 0x0208C914 (6 pulses 10/35); Racer_OnWallScrape, Racer_Vfunc14
+0x02019bdc Rumble_PlayHit  # Rumble_Start pattern 0x0208C950 (6 pulses 15/25); Racer_Squash, Racer_StartHitLaunch, Racer_OnCollide
+0x02019bf0 Rumble_PlayScrape  # Rumble_Start pattern 0x0208C914 (6 pulses 10/35); Racer_OnWallScrape, Racer_OnCollide
 0x02019c04 Rumble_PlayBoost  # Rumble_Start pattern 0x0208C98C (on 5, off 35); Racer_UpdateBoost, magnet, float-up
 0x02019c18 Rumble_PlaySpin  # Rumble_Start pattern 0x0208C8D8 (on 3, off 40); Racer_StartSpin
 0x02019c2c CutAnimation_Ctor  # (this 0x94, data, world, root mtx): node buffers, props (+0xC) and models (+0x10), 3 chunk slots
@@ -5540,9 +5540,9 @@
 0x0201a72c CutModel_DeletingDtor
 0x0201a764 CutModel_Update  # vtable 0x02095F24 slot 8: empty
 0x0201a768 CutModel_Draw  # draws model at fixed matrix +0x54; texture offset +0x84 -= 0x3800 each draw (mask 0x1FFFF)
-0x0201a7f0 CutModel_Vfunc10  # returns 0
+0x0201a7f0 CutModel_GetSegments  # returns 0
 0x0201a7f4 CutModelBase_Dtor  # vtable 0x02095F10 slot 0: empty
-0x0201a7f8 thunk_CutModel_Vfunc10  # this-adjusting thunk (bounds interface at +4)
+0x0201a7f8 thunk_CutModel_GetSegments  # this-adjusting thunk (bounds interface at +4)
 0x0201a814 thunk_CutModel_Draw  # this-adjusting thunk (bounds interface at +4)
 0x0201a830 CutAnimData_GetPropRecord  # data + data[+0x10] + i*8
 0x0201a83c CutAnimData_GetModelRecord  # data + data[+0x14] + i*0x34
@@ -5689,12 +5689,12 @@
 0x020461bc Character_RemoveAssets  # (deps, character 1-12, vehicle): AssetDeps_Remove of two character assets (vehicle 1 variant)
 0x020464b4 Vehicle_RemoveAssets  # (deps, vehicle 0-2): removes the assets Vehicle_DeclareAssets adds (0x513/0x501, ...)
 0x02046524 ResultsDeps_Collect  # vtable slot 0: AddCommon, then removes current vehicle/players' characters and trophy assets
-0x0204671c LobbyVehicle_SetVehicleCharacter  # vehicle +0x48 vfunc 0x50 (character id); LobbyPlayerList_Vfunc0C; probably character
+0x0204671c LobbyVehicle_SetVehicleCharacter  # vehicle +0x48 vfunc 0x50 (character id); LobbyPlayerList_SpawnModel; probably character
 0x02046728 LobbyVehicle_SpawnVehicle  # (this, vehicle 0-2): spawns object 0x13F/0x140/0x141 -> +0x48, state 0x020991F8
 0x0204678c LobbyVehicle_SetVehicleLook  # vehicle +0x48 vfunc 0x54 (VehicleLook*)
 0x02046798 LobbyVehicle_SetPath  # (this, slot): +0x4C, path points from table 0x02099250/0x02099260 -> +0xC0, func_0201e360
-0x0204683c LobbyVehicle_SetFieldBC  # +0xBC = 1 (LobbyPlayerList_Vfunc0C)
-0x02046844 LobbyVehicle_RequestLeave  # +0xBD = 1; LobbyVehicle_State1 then switches to State3 (drives out, then destroyed)
+0x0204683c LobbyVehicle_SetFieldBC  # +0xBC = 1 (LobbyPlayerList_SpawnModel)
+0x02046844 LobbyVehicle_RequestLeave  # +0xBD = 1; LobbyVehicle_StateWait then switches to State3 (drives out, then destroyed)
 0x02046b10 TrophyRace_Start  # (hub scene): race 0, return scene +8, cup = TrophyRace_CupFromHub, default vehicle; 1st scene
 0x02046b4c TrophyRace_CupFromHub  # hub scene 0x79-0x7D -> 0-4, 0 -> 5
 0x02046b8c TrophyRace_NextScene  # race +0xC += 1: next scene of cup table 0x02099878, return scene after 4; RaceScene
@@ -5703,8 +5703,8 @@
 0x02046bec TrophyRace_GetCup  # 0x020D247C +0
 0x02046bf8 TrophyRace_GetRaceIndex  # 0x020D247C +0xC
 0x02046c04 TrophyRace_GetReturnScene  # 0x020D247C +8
-0x02046c10 TrophyRace_SetField4  # 0x020D247C +4 (ov01)
-0x02046c1c TrophyRace_GetField4  # 0x020D247C +4 (TrophyRaceEntrance_Init)
+0x02046c10 TrophyRace_SetStartProgress  # 0x020D247C +4 (ov01)
+0x02046c1c TrophyRace_GetStartProgress  # 0x020D247C +4 (TrophyRaceEntrance_Init)
 0x02046c28 TrophyRace_GetCupTrackMask  # (cup): bit mask of its 4 tracks: 0xF, 0xF00, 0xF0, 0xF000, 0xF0000
 0x02048168 LevelWorld_Ctor  # 0x2C-byte object (scene +0xDC): World_Ctor then LevelWorld_InitTexScroll; race/hub/boss scenes
 0x02048180 LevelWorld_InitTexScroll  # registers bundle 0x81B; flags +0x29 for 5 texture hashes present; asset 0x10FF texture swap

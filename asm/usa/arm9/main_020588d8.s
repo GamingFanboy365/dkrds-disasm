@@ -579,8 +579,8 @@ Minimap_UpdateScroll: @ 0x02058c1c
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Minimap_Callback1
-Minimap_Callback1: @ 0x02058d30
+	thumb_func_start Minimap_UpdateRacerMarkers
+Minimap_UpdateRacerMarkers: @ 0x02058d30
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #0x5e
@@ -623,8 +623,8 @@ Minimap_Callback1: @ 0x02058d30
 .L02058d7e:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start Minimap_Callback2
-Minimap_Callback2: @ 0x02058d80
+	thumb_func_start Minimap_UpdateObjectMarkers
+Minimap_UpdateObjectMarkers: @ 0x02058d80
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #0x5e

@@ -121,11 +121,11 @@
 	.thumb_set Object_SetState, 0x0200e569
 	.thumb_set Object_Destroy, 0x0200e589
 	.thumb_set Object_MatrixFromDirection, 0x0200e5d5
-	.thumb_set Object_Vfunc14, 0x0200e669
-	.thumb_set Object_Vfunc10, 0x0200e66d
+	.thumb_set Object_OnCollide, 0x0200e669
+	.thumb_set Object_OnColliderMoved, 0x0200e66d
 	.thumb_set Object_InitCollider, 0x0200e671
 	.thumb_set Object_InitCollider2, 0x0200e68d
-	.thumb_set Object_Vfunc18, 0x0200e6ad
+	.thumb_set Object_Activate, 0x0200e6ad
 	.thumb_set Object_HandleMessage, 0x0200e6b1
 	.thumb_set Object_Ctor, 0x0200e6bd
 	.thumb_set Object_Dtor, 0x0200e771
@@ -160,14 +160,14 @@
 	.thumb_set TriggerObject_Init, 0x0200f739
 	.thumb_set TriggerObject_Update, 0x0200f7ad
 	.thumb_set TriggerObject_UpdateVisibility, 0x0200f811
-	.thumb_set TriggerObject_Vfunc40, 0x0200f8a5
-	.thumb_set TriggerObject_Vfunc48, 0x0200f969
+	.thumb_set TriggerObject_UpdateTouchCircle, 0x0200f8a5
+	.thumb_set TriggerObject_SetTouchEnabled, 0x0200f969
 	.thumb_set TriggerObject_CreateSprite, 0x0200f9c9
 	.thumb_set TriggerObject_UpdateSprite, 0x0200fa1d
 	.thumb_set SimpleTrigger_DtorBase, 0x0200fa89
 	.thumb_set SimpleTrigger_Init, 0x0200fa95
 	.thumb_set SimpleTrigger_Update, 0x0200fa9d
-	.thumb_set SimpleTrigger_Vfunc3C, 0x0200faa5
+	.thumb_set SimpleTrigger_SetupTouchCircle, 0x0200faa5
 	.thumb_set SimpleTrigger_Draw, 0x0200fab9
 	.set Math_Clamp, 0x0200fec4
 	.type Math_Clamp, %function
@@ -349,7 +349,7 @@
 	.thumb_set ParticleSystem_UpdateParticles, 0x02020769
 	.thumb_set ParticleSystem_KillParticle, 0x02020815
 	.thumb_set ParticleSystem_CopyParticle, 0x02020821
-	.thumb_set ParticleSystem_SetFieldBC, 0x02020959
+	.thumb_set ParticleSystem_SetParticleSize, 0x02020959
 	.thumb_set ParticleSystem_SetParticleOffset, 0x02020969
 	.thumb_set ParticleSystem_RandomizeParticleOffset, 0x020209a5
 	.thumb_set ParticleSystem_RandomizeParticleVelocityUp, 0x02020bd9
@@ -399,16 +399,16 @@
 	.thumb_set Pause_Request, 0x0203f885
 	.thumb_set Pause_IsPaused, 0x0203f8a9
 	.thumb_set Progress_GetBalloons, 0x0203f975
-	.thumb_set Progress_GetField28, 0x0203f9b5
-	.thumb_set Progress_SetField28, 0x0203f9b9
+	.thumb_set Progress_GetCoins, 0x0203f9b5
+	.thumb_set Progress_SetCoins, 0x0203f9b9
 	.thumb_set Progress_HasFlags24, 0x0203f9e1
 	.thumb_set Progress_HasFlags00, 0x0203fa89
-	.thumb_set Progress_GetField00, 0x0203fab1
+	.thumb_set Progress_GetTrophyGrades, 0x0203fab1
 	.thumb_set Progress_IsWorldUnlocked, 0x0203fad5
 	.thumb_set Progress_CountFlags25, 0x0203fbdd
 	.thumb_set Progress_HasFlags25, 0x0203fc05
-	.thumb_set Progress_SetField22, 0x0203fc31
-	.thumb_set Progress_GetField22, 0x0203fc4d
+	.thumb_set Progress_SetIntroStage, 0x0203fc31
+	.thumb_set Progress_GetIntroStage, 0x0203fc4d
 	.thumb_set Progress_SetFlags, 0x0203fc6d
 	.thumb_set Progress_HasFlags, 0x0203fc8d
 	.thumb_set Progress_SetFlags110, 0x0203fcb9
@@ -422,11 +422,11 @@
 	.thumb_set Progress_HasBit0C, 0x0203fe95
 	.thumb_set Progress_GetRankF4, 0x0203ff15
 	.thumb_set Progress_HasBit2CForAllTracks, 0x0203ffad
-	.thumb_set Progress_GetField26, 0x02040159
-	.thumb_set Progress_IncField26, 0x02040179
+	.thumb_set Progress_GetUncollectedBalloons, 0x02040159
+	.thumb_set Progress_IncUncollectedBalloons, 0x02040179
 	.thumb_set Progress_SetCurrentHub, 0x020401d1
-	.thumb_set Progress_SetField10E, 0x02040241
-	.thumb_set Progress_GetField10E, 0x02040261
+	.thumb_set Progress_SetHubVehicle, 0x02040241
+	.thumb_set Progress_GetHubVehicle, 0x02040261
 	.thumb_set Progress_HasFlags20, 0x02040381
 	.thumb_set Progress_HubSceneMask, 0x020403a9
 	.thumb_set Save_IsBusy, 0x02040871
@@ -498,8 +498,8 @@
 	.thumb_set TrophyRace_Start, 0x02046b11
 	.thumb_set TrophyRace_CupFromHub, 0x02046b4d
 	.thumb_set TrophyRace_GetDefaultVehicle, 0x02046bb9
-	.thumb_set TrophyRace_SetField4, 0x02046c11
-	.thumb_set TrophyRace_GetField4, 0x02046c1d
+	.thumb_set TrophyRace_SetStartProgress, 0x02046c11
+	.thumb_set TrophyRace_GetStartProgress, 0x02046c1d
 	.thumb_set TrophyRace_GetCupTrackMask, 0x02046c29
 	.thumb_set LevelWorld_Ctor, 0x02048169
 	.thumb_set LevelWorld_UpdateTexScroll, 0x020482b5

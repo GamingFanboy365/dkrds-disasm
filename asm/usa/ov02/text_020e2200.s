@@ -4564,7 +4564,7 @@ FrontEndScene_SaveDataCreateLabel: @ 0x020e4580
 	cmp r4, r1
 	bne .Lov02_020e4664
 	ldr r0, ov02_data_020e4790 @ =0x020d14bc
-	bl Progress_GetField40
+	bl Progress_GetGameTime
 .Lov02_020e4664:
 	adds r1, r7, #0
 	bl Time_FormatHMS

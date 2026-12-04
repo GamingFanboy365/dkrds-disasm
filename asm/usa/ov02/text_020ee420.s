@@ -56,9 +56,9 @@ ov02_data_020ee494: @ 0x020ee494
 ov02_data_020ee498: @ 0x020ee498
 	.word 0x027e0bbc
 ov02_data_020ee49c: @ 0x020ee49c
-	.word MpVehiclePage_Callback1
+	.word MpVehiclePage_OnNavigateMsg
 ov02_data_020ee4a0: @ 0x020ee4a0
-	.word MpVehiclePage_Callback2
+	.word MpVehiclePage_OnVehicleMsg
 
 	thumb_func_start MpVehiclePage_SetupDisplay
 MpVehiclePage_SetupDisplay: @ 0x020ee4a4
@@ -864,8 +864,8 @@ ov02_data_020eeacc: @ 0x020eeacc
 ov02_data_020eead0: @ 0x020eead0
 	.word 0x027e0bb0
 
-	thumb_func_start MpVehiclePage_Callback1
-MpVehiclePage_Callback1: @ 0x020eead4
+	thumb_func_start MpVehiclePage_OnNavigateMsg
+MpVehiclePage_OnNavigateMsg: @ 0x020eead4
 	ldrb r2, [r1, #1]
 	ldr r1, ov02_data_020eeadc @ =0x00004914
 	str r2, [r0, r1]
@@ -873,8 +873,8 @@ MpVehiclePage_Callback1: @ 0x020eead4
 ov02_data_020eeadc: @ 0x020eeadc
 	.word 0x00004914
 
-	thumb_func_start MpVehiclePage_Callback2
-MpVehiclePage_Callback2: @ 0x020eeae0
+	thumb_func_start MpVehiclePage_OnVehicleMsg
+MpVehiclePage_OnVehicleMsg: @ 0x020eeae0
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	ldr r1, ov02_data_020eeb24 @ =0x027e0ba0
@@ -3598,8 +3598,8 @@ LobbyPlayerList_ReleaseModel: @ 0x020f0010
 ov02_data_020f0028: @ 0x020f0028
 	.word 0x027e0bb4
 
-	thumb_func_start LobbyPlayerList_Vfunc0C
-LobbyPlayerList_Vfunc0C: @ 0x020f002c
+	thumb_func_start LobbyPlayerList_SpawnModel
+LobbyPlayerList_SpawnModel: @ 0x020f002c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r5, r0, #0
@@ -4245,8 +4245,8 @@ LobbySync_HasAllPlayerInfo: @ 0x020f04fc
 	movs r0, #1
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start LobbySync_Vfunc0C
-LobbySync_Vfunc0C: @ 0x020f052c
+	thumb_func_start LobbySync_DeletePlayerLists
+LobbySync_DeletePlayerLists: @ 0x020f052c
 	push {r4, r5, r6, lr}
 	movs r4, #0
 	adds r5, r0, #0
@@ -4339,7 +4339,7 @@ LobbySync_FillLocal: @ 0x020f0550
 	strb r0, [r6, r4]
 	ldr r0, ov02_data_020f063c @ =0x020d14bc
 	movs r1, #0
-	bl Progress_GetField10E
+	bl Progress_GetHubVehicle
 	adds r1, r5, r4
 	adds r1, #0x3c
 	strb r0, [r1]
@@ -4391,8 +4391,8 @@ ov02_data_020f0638: @ 0x020f0638
 ov02_data_020f063c: @ 0x020f063c
 	.word 0x020d14bc
 
-	thumb_func_start LobbySync_Vfunc14
-LobbySync_Vfunc14: @ 0x020f0640
+	thumb_func_start LobbySync_ReleaseModels
+LobbySync_ReleaseModels: @ 0x020f0640
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r4, #0

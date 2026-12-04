@@ -1346,8 +1346,8 @@ DataBrowser_UpdateSendMessage: @ 0x0204d480
 .L0204d4d6:
 	pop {r4, pc}
 
-	thumb_func_start DataBrowser_Callback1
-DataBrowser_Callback1: @ 0x0204d4d8
+	thumb_func_start DataBrowser_OnSendOffer
+DataBrowser_OnSendOffer: @ 0x0204d4d8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -1418,8 +1418,8 @@ data_0204d554: @ 0x0204d554
 data_0204d558: @ 0x0204d558
 	.word 0x020d4ed8
 
-	thumb_func_start DataBrowser_Callback2
-DataBrowser_Callback2: @ 0x0204d55c
+	thumb_func_start DataBrowser_OnSendReply
+DataBrowser_OnSendReply: @ 0x0204d55c
 	push {r4, lr}
 	ldr r2, [r1, #4]
 	adds r4, r0, #0
@@ -1466,8 +1466,8 @@ DataBrowser_Callback2: @ 0x0204d55c
 	strb r1, [r4, r0]
 	pop {r4, pc}
 
-	thumb_func_start DataBrowser_Callback3
-DataBrowser_Callback3: @ 0x0204d5b0
+	thumb_func_start DataBrowser_AllocReceiveBuffer
+DataBrowser_AllocReceiveBuffer: @ 0x0204d5b0
 	push {r3, lr}
 	ldr r0, data_0204d5c4 @ =0x020d4ed8
 	str r1, [r0, #4]
@@ -2432,8 +2432,8 @@ data_0204dd1c: @ 0x0204dd1c
 data_0204dd20: @ 0x0204dd20
 	.word data_0209b6d4
 
-	thumb_func_start IconEditor_State1
-IconEditor_State1: @ 0x0204dd24
+	thumb_func_start IconEditor_StateEdit
+IconEditor_StateEdit: @ 0x0204dd24
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -3237,7 +3237,7 @@ ProgressPanel_Init: @ 0x0204e33c
 	str r0, [r5, #8]
 	bl Sprite_SetFrame
 	ldr r0, data_0204e5bc @ =0x020d3de8
-	bl Progress_GetField28
+	bl Progress_GetCoins
 	add r1, sp, #0x1c
 	bl WStr_FromInt
 	movs r0, #0x18
@@ -4752,8 +4752,8 @@ NameEntry_AddChar: @ 0x0204ee74
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start NameEntry_State1
-NameEntry_State1: @ 0x0204eec0
+	thumb_func_start NameEntry_StateOpen
+NameEntry_StateOpen: @ 0x0204eec0
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r1, data_0204efc4 @ =0x027e0be0
@@ -4887,8 +4887,8 @@ data_0204efd4: @ 0x0204efd4
 data_0204efd8: @ 0x0204efd8
 	.word data_0209b7e0
 
-	thumb_func_start NameEntry_State2
-NameEntry_State2: @ 0x0204efdc
+	thumb_func_start NameEntry_StateInput
+NameEntry_StateInput: @ 0x0204efdc
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	bl Touch_JustTouched
@@ -5293,8 +5293,8 @@ data_0204f278: @ 0x0204f278
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start NameEntry_State3
-NameEntry_State3: @ 0x0204f2bc
+	thumb_func_start NameEntry_StateClose
+NameEntry_StateClose: @ 0x0204f2bc
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, data_0204f3c4 @ =0x027e0be0
 	adds r6, r0, #0
@@ -6744,8 +6744,8 @@ data_0204fd34: @ 0x0204fd34
 data_0204fd38: @ 0x0204fd38
 	.word 0x020d4f1c
 
-	thumb_func_start NameTagList_Vfunc04
-NameTagList_Vfunc04: @ 0x0204fd3c
+	thumb_func_start NameTagList_GetSegments
+NameTagList_GetSegments: @ 0x0204fd3c
 	movs r0, #0
 	bx lr
 
@@ -8106,7 +8106,7 @@ PauseMenu_ShowStatistics: @ 0x0205072c
 	cmp r0, #0xa
 	blt .L0205074a
 	ldr r0, data_02050988 @ =0x020d3de8
-	bl Progress_GetField40
+	bl Progress_GetGameTime
 	add r1, sp, #0x10
 	bl Time_FormatHMS
 	movs r0, #6
@@ -8127,7 +8127,7 @@ PauseMenu_ShowStatistics: @ 0x0205072c
 	adds r1, #0xf0
 	str r0, [r1]
 	ldr r0, data_02050988 @ =0x020d3de8
-	bl Progress_GetField44
+	bl Progress_GetRacingTime
 	add r1, sp, #0x10
 	bl Time_FormatHMS
 	movs r0, #0x15
@@ -8148,7 +8148,7 @@ PauseMenu_ShowStatistics: @ 0x0205072c
 	adds r1, #0xf4
 	str r0, [r1]
 	ldr r0, data_02050988 @ =0x020d3de8
-	bl Progress_GetField48
+	bl Progress_GetExploringTime
 	add r1, sp, #0x10
 	bl Time_FormatHMS
 	movs r0, #0x24
@@ -8169,7 +8169,7 @@ PauseMenu_ShowStatistics: @ 0x0205072c
 	adds r1, #0xf8
 	str r0, [r1]
 	ldr r0, data_02050988 @ =0x020d3de8
-	bl Progress_GetField4C
+	bl Progress_GetCarTime
 	add r1, sp, #0x10
 	bl Time_FormatHMS
 	movs r0, #0x33
@@ -8190,7 +8190,7 @@ PauseMenu_ShowStatistics: @ 0x0205072c
 	adds r1, #0xfc
 	str r0, [r1]
 	ldr r0, data_02050988 @ =0x020d3de8
-	bl Progress_GetField50
+	bl Progress_GetHovercraftTime
 	add r1, sp, #0x10
 	bl Time_FormatHMS
 	movs r0, #0x42
@@ -8211,7 +8211,7 @@ PauseMenu_ShowStatistics: @ 0x0205072c
 	lsls r1, r1, #8
 	str r0, [r5, r1]
 	ldr r0, data_02050988 @ =0x020d3de8
-	bl Progress_GetField54
+	bl Progress_GetPlaneTime
 	add r1, sp, #0x10
 	bl Time_FormatHMS
 	movs r0, #0x51
@@ -8232,7 +8232,7 @@ PauseMenu_ShowStatistics: @ 0x0205072c
 	lsls r1, r1, #2
 	str r0, [r5, r1]
 	ldr r0, data_02050988 @ =0x020d3de8
-	bl Progress_GetField66
+	bl Progress_GetRaceWins
 	add r1, sp, #0x18
 	adds r1, #2
 	bl WStr_FromInt
@@ -8255,7 +8255,7 @@ PauseMenu_ShowStatistics: @ 0x0205072c
 	lsls r1, r1, #2
 	str r0, [r5, r1]
 	ldr r0, data_02050988 @ =0x020d3de8
-	bl Progress_GetField68
+	bl Progress_GetRaceLosses
 	add r1, sp, #0x18
 	adds r1, #2
 	bl WStr_FromInt
@@ -8349,13 +8349,13 @@ PauseMenu_SetSavedFade: @ 0x02050990
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start PauseMenu_State8
-PauseMenu_State8: @ 0x020509a0
+	thumb_func_start PauseMenu_StateDisabled
+PauseMenu_StateDisabled: @ 0x020509a0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start PauseMenu_State1
-PauseMenu_State1: @ 0x020509a4
+	thumb_func_start PauseMenu_StateWaitForStart
+PauseMenu_StateWaitForStart: @ 0x020509a4
 	push {r3, lr}
 	adds r1, r0, #0
 	adds r1, #0x50

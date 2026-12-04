@@ -1924,8 +1924,8 @@ HudWeaponIcon_SetDef: @ 0x0205992c
 	str r1, [r4]
 	pop {r4, pc}
 
-	thumb_func_start HudWeaponIcon_Vfunc24
-HudWeaponIcon_Vfunc24: @ 0x02059944
+	thumb_func_start HudWeaponIcon_SetAnchor
+HudWeaponIcon_SetAnchor: @ 0x02059944
 	push {r3, lr}
 	movs r1, #1
 	str r1, [sp]
@@ -2821,8 +2821,8 @@ Minimap_UpdateScroll: @ 0x02059eec
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Minimap_Callback1
-Minimap_Callback1: @ 0x0205a000
+	thumb_func_start Minimap_UpdateRacerMarkers
+Minimap_UpdateRacerMarkers: @ 0x0205a000
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #0x5e
@@ -2865,8 +2865,8 @@ Minimap_Callback1: @ 0x0205a000
 .L0205a04e:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start Minimap_Callback2
-Minimap_Callback2: @ 0x0205a050
+	thumb_func_start Minimap_UpdateObjectMarkers
+Minimap_UpdateObjectMarkers: @ 0x0205a050
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #0x5e

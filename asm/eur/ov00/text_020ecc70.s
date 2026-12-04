@@ -54,8 +54,8 @@ ov00_data_020eccd8: @ 0x020eccd8
 ov00_data_020eccdc: @ 0x020eccdc
 	.word ov00_data_020faf38
 
-	thumb_func_start Brontosaurus_Vfunc18
-Brontosaurus_Vfunc18: @ 0x020ecce0
+	thumb_func_start Brontosaurus_Activate
+Brontosaurus_Activate: @ 0x020ecce0
 	movs r1, #1
 	adds r0, #0x78
 	strb r1, [r0]
@@ -893,8 +893,8 @@ ov00_data_020ed33c: @ 0x020ed33c
 ov00_data_020ed340: @ 0x020ed340
 	.word 0x027e0bbc
 
-	thumb_func_start BattleEgg_Vfunc14
-BattleEgg_Vfunc14: @ 0x020ed344
+	thumb_func_start BattleEgg_OnCollide
+BattleEgg_OnCollide: @ 0x020ed344
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	ldr r1, [r1, #0x20]
@@ -1005,8 +1005,8 @@ ov00_data_020ed428: @ 0x020ed428
 ov00_data_020ed42c: @ 0x020ed42c
 	.word 0x0000ffff
 
-	thumb_func_start BattleEgg_Vfunc1C
-BattleEgg_Vfunc1C: @ 0x020ed430
+	thumb_func_start BattleEgg_HandleMessage
+BattleEgg_HandleMessage: @ 0x020ed430
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r4, r1, #0
@@ -1513,8 +1513,8 @@ ov00_data_020ed804: @ 0x020ed804
 ov00_data_020ed808: @ 0x020ed808
 	.word 0x027e0bac
 
-	thumb_func_start BattleEgg_State1
-BattleEgg_State1: @ 0x020ed80c
+	thumb_func_start BattleEgg_StateIdle
+BattleEgg_StateIdle: @ 0x020ed80c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -1564,8 +1564,8 @@ BattleEgg_State1: @ 0x020ed80c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start BattleEgg_State2
-BattleEgg_State2: @ 0x020ed86c
+	thumb_func_start BattleEgg_StateCarried
+BattleEgg_StateCarried: @ 0x020ed86c
 	push {r3, r4, r5, lr}
 	sub sp, #0x18
 	adds r5, r0, #0
@@ -3837,8 +3837,8 @@ ov00_data_020eea04: @ 0x020eea04
 ov00_data_020eea08: @ 0x020eea08
 	.word 0x027e0bbc
 
-	thumb_func_start TussleToken_Vfunc14
-TussleToken_Vfunc14: @ 0x020eea0c
+	thumb_func_start TussleToken_OnCollide
+TussleToken_OnCollide: @ 0x020eea0c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r4, r1, #0
@@ -4023,8 +4023,8 @@ ov00_data_020eeb88: @ 0x020eeb88
 ov00_data_020eeb8c: @ 0x020eeb8c
 	.word 0x0000ffff
 
-	thumb_func_start TussleToken_Vfunc1C
-TussleToken_Vfunc1C: @ 0x020eeb90
+	thumb_func_start TussleToken_HandleMessage
+TussleToken_HandleMessage: @ 0x020eeb90
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -4313,8 +4313,8 @@ ov00_data_020eede4: @ 0x020eede4
 ov00_data_020eede8: @ 0x020eede8
 	.word ov00_data_020fb0ac
 
-	thumb_func_start TussleToken_Callback1
-TussleToken_Callback1: @ 0x020eedec
+	thumb_func_start TussleToken_ScatterDrop
+TussleToken_ScatterDrop: @ 0x020eedec
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	ldr r3, ov00_data_020eeeec @ =0x027e0c10
@@ -4443,8 +4443,8 @@ ov00_data_020eeefc: @ 0x020eeefc
 ov00_data_020eef00: @ 0x020eef00
 	.word 0x0000ffff
 
-	thumb_func_start TussleToken_Vfunc38
-TussleToken_Vfunc38: @ 0x020eef04
+	thumb_func_start TussleToken_FlyToBase
+TussleToken_FlyToBase: @ 0x020eef04
 	movs r2, #0x5e
 	lsls r2, r2, #2
 	ldr r3, ov00_data_020eef14 @ =0x020fb0a4
@@ -4520,8 +4520,8 @@ TussleToken_SaveCurPos: @ 0x020eef6c
 ov00_data_020eef88: @ 0x020eef88
 	.word TussleToken_UpdateBounds
 
-	thumb_func_start TussleToken_State1
-TussleToken_State1: @ 0x020eef8c
+	thumb_func_start TussleToken_StateIdle
+TussleToken_StateIdle: @ 0x020eef8c
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -4559,8 +4559,8 @@ TussleToken_State1: @ 0x020eef8c
 ov00_data_020eefd8: @ 0x020eefd8
 	.word 0x00000e91
 
-	thumb_func_start TussleToken_State2
-TussleToken_State2: @ 0x020eefdc
+	thumb_func_start TussleToken_StateOnGround
+TussleToken_StateOnGround: @ 0x020eefdc
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -4736,8 +4736,8 @@ ov00_data_020ef130: @ 0x020ef130
 ov00_data_020ef134: @ 0x020ef134
 	.word 0x00000708
 
-	thumb_func_start TussleToken_State3
-TussleToken_State3: @ 0x020ef138
+	thumb_func_start TussleToken_StateCarried
+TussleToken_StateCarried: @ 0x020ef138
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -4796,8 +4796,8 @@ ov00_data_020ef1a8: @ 0x020ef1a8
 ov00_data_020ef1ac: @ 0x020ef1ac
 	.word 0x00000666
 
-	thumb_func_start TussleToken_State4
-TussleToken_State4: @ 0x020ef1b0
+	thumb_func_start TussleToken_StateTossed
+TussleToken_StateTossed: @ 0x020ef1b0
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x34
 	adds r5, r0, #0
@@ -5039,8 +5039,8 @@ ov00_data_020ef398: @ 0x020ef398
 ov00_data_020ef39c: @ 0x020ef39c
 	.word ov00_data_020fb094
 
-	thumb_func_start TussleToken_Callback2
-TussleToken_Callback2: @ 0x020ef3a0
+	thumb_func_start TussleToken_StateFlyToBase
+TussleToken_StateFlyToBase: @ 0x020ef3a0
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl Object_StateJustEntered
@@ -5120,8 +5120,8 @@ ov00_data_020ef438: @ 0x020ef438
 ov00_data_020ef43c: @ 0x020ef43c
 	.word ov00_data_020fb08c
 
-	thumb_func_start TussleToken_State5
-TussleToken_State5: @ 0x020ef440
+	thumb_func_start TussleToken_StateDeposited
+TussleToken_StateDeposited: @ 0x020ef440
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -5180,8 +5180,8 @@ ov00_data_020ef4a8: @ 0x020ef4a8
 ov00_data_020ef4ac: @ 0x020ef4ac
 	.word TussleToken_Draw
 
-	thumb_func_start thunk_TussleToken_Vfunc38
-thunk_TussleToken_Vfunc38: @ 0x020ef4b0
+	thumb_func_start thunk_TussleToken_FlyToBase
+thunk_TussleToken_FlyToBase: @ 0x020ef4b0
 	push {r2}
 	ldr r2, ov00_data_020ef4c4 @ =0xffffff5c
 	adds r0, r2, r0
@@ -5195,10 +5195,10 @@ thunk_TussleToken_Vfunc38: @ 0x020ef4b0
 ov00_data_020ef4c4: @ 0x020ef4c4
 	.word 0xffffff5c
 ov00_data_020ef4c8: @ 0x020ef4c8
-	.word TussleToken_Vfunc38
+	.word TussleToken_FlyToBase
 
-	thumb_func_start thunk_TussleToken_Callback1
-thunk_TussleToken_Callback1: @ 0x020ef4cc
+	thumb_func_start thunk_TussleToken_ScatterDrop
+thunk_TussleToken_ScatterDrop: @ 0x020ef4cc
 	push {r2}
 	ldr r2, ov00_data_020ef4e0 @ =0xffffff5c
 	adds r0, r2, r0
@@ -5212,7 +5212,7 @@ thunk_TussleToken_Callback1: @ 0x020ef4cc
 ov00_data_020ef4e0: @ 0x020ef4e0
 	.word 0xffffff5c
 ov00_data_020ef4e4: @ 0x020ef4e4
-	.word TussleToken_Callback1
+	.word TussleToken_ScatterDrop
 
 	thumb_func_start TokenTussleScene_Ctor
 TokenTussleScene_Ctor: @ 0x020ef4e8
@@ -5990,19 +5990,19 @@ ov00_data_020efb60: @ 0x020efb60
 ov00_data_020efb64: @ 0x020efb64
 	.word 0x027e0bc0
 ov00_data_020efb68: @ 0x020efb68
-	.word TokenTussleScene_Callback6
+	.word TokenTussleScene_OnScoreTableMsg
 ov00_data_020efb6c: @ 0x020efb6c
-	.word TokenTussleScene_Callback7
+	.word TokenTussleScene_OnLifeLostOrDepositMsg
 ov00_data_020efb70: @ 0x020efb70
-	.word TokenTussleScene_Callback8
+	.word TokenTussleScene_OnRacerScoreMsg
 ov00_data_020efb74: @ 0x020efb74
-	.word TokenTussleScene_Callback9
+	.word TokenTussleScene_OnSpawnTokenMsg
 ov00_data_020efb78: @ 0x020efb78
-	.word TokenTussleScene_Callback10
+	.word TokenTussleScene_OnEggHatchMsg
 ov00_data_020efb7c: @ 0x020efb7c
-	.word TokenTussleScene_Callback11
+	.word TokenTussleScene_OnTokenStateMsg
 ov00_data_020efb80: @ 0x020efb80
-	.word TokenTussleScene_Callback12
+	.word TokenTussleScene_OnContinueMsg
 ov00_data_020efb84: @ 0x020efb84
 	.word 0x020d38bc
 ov00_data_020efb88: @ 0x020efb88
@@ -6673,8 +6673,8 @@ ov00_data_020f00c0: @ 0x020f00c0
 ov00_data_020f00c4: @ 0x020f00c4
 	.word 0x00000614
 
-	thumb_func_start TokenTussleScene_Callback1
-TokenTussleScene_Callback1: @ 0x020f00c8
+	thumb_func_start TokenTussleScene_StateIntro
+TokenTussleScene_StateIntro: @ 0x020f00c8
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x61
@@ -6733,8 +6733,8 @@ ov00_data_020f0138: @ 0x020f0138
 ov00_data_020f013c: @ 0x020f013c
 	.word ov00_data_020fb1b8
 
-	thumb_func_start TokenTussleScene_Callback2
-TokenTussleScene_Callback2: @ 0x020f0140
+	thumb_func_start TokenTussleScene_StatePlay
+TokenTussleScene_StatePlay: @ 0x020f0140
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x7c
 	movs r1, #0
@@ -7545,8 +7545,8 @@ ov00_data_020f0768: @ 0x020f0768
 ov00_data_020f076c: @ 0x020f076c
 	.word 0x027e0ba8
 
-	thumb_func_start TokenTussleScene_Callback3
-TokenTussleScene_Callback3: @ 0x020f0770
+	thumb_func_start TokenTussleScene_StateResults
+TokenTussleScene_StateResults: @ 0x020f0770
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -7910,11 +7910,11 @@ TokenTussleScene_Callback3: @ 0x020f0770
 	cmp r0, #0
 	bne .Lov00_020f0a6a
 	ldr r0, ov00_data_020f0ad8 @ =0x020d3de8
-	bl Progress_IncField66
+	bl Progress_IncRaceWins
 	b .Lov00_020f0a70
 .Lov00_020f0a6a:
 	ldr r0, ov00_data_020f0ad8 @ =0x020d3de8
-	bl Progress_IncField68
+	bl Progress_IncRaceLosses
 .Lov00_020f0a70:
 	adds r0, r5, #0
 	bl TokenTussleScene_SetStateExit
@@ -7971,8 +7971,8 @@ ov00_data_020f0ad4: @ 0x020f0ad4
 ov00_data_020f0ad8: @ 0x020f0ad8
 	.word 0x020d3de8
 
-	thumb_func_start TokenTussleScene_Callback4
-TokenTussleScene_Callback4: @ 0x020f0adc
+	thumb_func_start TokenTussleScene_StateBeginExit
+TokenTussleScene_StateBeginExit: @ 0x020f0adc
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -8030,8 +8030,8 @@ ov00_data_020f0b4c: @ 0x020f0b4c
 ov00_data_020f0b50: @ 0x020f0b50
 	.word ov00_data_020fb1a8
 
-	thumb_func_start TokenTussleScene_Callback5
-TokenTussleScene_Callback5: @ 0x020f0b54
+	thumb_func_start TokenTussleScene_StateExit
+TokenTussleScene_StateExit: @ 0x020f0b54
 	push {r4, lr}
 	adds r4, r0, #0
 	blx SceneBase_IsWipeActive

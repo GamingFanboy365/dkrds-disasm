@@ -959,8 +959,8 @@ RacerEffect_ClearActive: @ 0x0203cbfc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Racer_Vfunc54
-Racer_Vfunc54: @ 0x0203cc04
+	thumb_func_start Racer_ResetEffects
+Racer_ResetEffects: @ 0x0203cc04
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	movs r5, #0
@@ -7116,8 +7116,8 @@ Progress_GetBalloons: @ 0x0203f974
 data_0203f990: @ 0x0203f990
 	.word 0x020d0c2c
 
-	thumb_func_start Progress_AddField28
-Progress_AddField28: @ 0x0203f994
+	thumb_func_start Progress_AddCoins
+Progress_AddCoins: @ 0x0203f994
 	ldr r2, [r0, #0x28]
 	adds r2, r2, r1
 	ldr r1, data_0203f9a4 @ =0x0000270f
@@ -7130,8 +7130,8 @@ Progress_AddField28: @ 0x0203f994
 data_0203f9a4: @ 0x0203f9a4
 	.word 0x0000270f
 
-	thumb_func_start Progress_SubField28
-Progress_SubField28: @ 0x0203f9a8
+	thumb_func_start Progress_SubCoins
+Progress_SubCoins: @ 0x0203f9a8
 	ldr r2, [r0, #0x28]
 	subs r1, r2, r1
 	bpl .L0203f9b0
@@ -7140,13 +7140,13 @@ Progress_SubField28: @ 0x0203f9a8
 	str r1, [r0, #0x28]
 	bx lr
 
-	thumb_func_start Progress_GetField28
-Progress_GetField28: @ 0x0203f9b4
+	thumb_func_start Progress_GetCoins
+Progress_GetCoins: @ 0x0203f9b4
 	ldr r0, [r0, #0x28]
 	bx lr
 
-	thumb_func_start Progress_SetField28
-Progress_SetField28: @ 0x0203f9b8
+	thumb_func_start Progress_SetCoins
+Progress_SetCoins: @ 0x0203f9b8
 	str r1, [r0, #0x28]
 	bx lr
 
@@ -7297,8 +7297,8 @@ Progress_HasFlags00: @ 0x0203fa88
 data_0203faac: @ 0x0203faac
 	.word 0x020d0c2c
 
-	thumb_func_start Progress_GetField00
-Progress_GetField00: @ 0x0203fab0
+	thumb_func_start Progress_GetTrophyGrades
+Progress_GetTrophyGrades: @ 0x0203fab0
 	ldr r1, data_0203facc @ =0x020d0c2c
 	ldr r1, [r1]
 	cmp r1, #0
@@ -7508,8 +7508,8 @@ Progress_HasFlags25: @ 0x0203fc04
 data_0203fc2c: @ 0x0203fc2c
 	.word 0x020d0c2c
 
-	thumb_func_start Progress_SetField22
-Progress_SetField22: @ 0x0203fc30
+	thumb_func_start Progress_SetIntroStage
+Progress_SetIntroStage: @ 0x0203fc30
 	ldr r2, data_0203fc48 @ =0x020d0c2c
 	ldr r2, [r2]
 	cmp r2, #0
@@ -7527,8 +7527,8 @@ Progress_SetField22: @ 0x0203fc30
 data_0203fc48: @ 0x0203fc48
 	.word 0x020d0c2c
 
-	thumb_func_start Progress_GetField22
-Progress_GetField22: @ 0x0203fc4c
+	thumb_func_start Progress_GetIntroStage
+Progress_GetIntroStage: @ 0x0203fc4c
 	ldr r1, data_0203fc68 @ =0x020d0c2c
 	ldr r1, [r1]
 	cmp r1, #0
@@ -8155,75 +8155,75 @@ Progress_HasBit38: @ 0x02040018
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Progress_AddField40
-Progress_AddField40: @ 0x02040034
+	thumb_func_start Progress_AddGameTime
+Progress_AddGameTime: @ 0x02040034
 	ldr r2, [r0, #0x40]
 	adds r1, r2, r1
 	str r1, [r0, #0x40]
 	bx lr
 
-	thumb_func_start Progress_GetField40
-Progress_GetField40: @ 0x0204003c
+	thumb_func_start Progress_GetGameTime
+Progress_GetGameTime: @ 0x0204003c
 	ldr r0, [r0, #0x40]
 	bx lr
 
-	thumb_func_start Progress_AddField44
-Progress_AddField44: @ 0x02040040
+	thumb_func_start Progress_AddRacingTime
+Progress_AddRacingTime: @ 0x02040040
 	ldr r2, [r0, #0x44]
 	adds r1, r2, r1
 	str r1, [r0, #0x44]
 	bx lr
 
-	thumb_func_start Progress_GetField44
-Progress_GetField44: @ 0x02040048
+	thumb_func_start Progress_GetRacingTime
+Progress_GetRacingTime: @ 0x02040048
 	ldr r0, [r0, #0x44]
 	bx lr
 
-	thumb_func_start Progress_AddField48
-Progress_AddField48: @ 0x0204004c
+	thumb_func_start Progress_AddExploringTime
+Progress_AddExploringTime: @ 0x0204004c
 	ldr r2, [r0, #0x48]
 	adds r1, r2, r1
 	str r1, [r0, #0x48]
 	bx lr
 
-	thumb_func_start Progress_GetField48
-Progress_GetField48: @ 0x02040054
+	thumb_func_start Progress_GetExploringTime
+Progress_GetExploringTime: @ 0x02040054
 	ldr r0, [r0, #0x48]
 	bx lr
 
-	thumb_func_start Progress_AddField4C
-Progress_AddField4C: @ 0x02040058
+	thumb_func_start Progress_AddCarTime
+Progress_AddCarTime: @ 0x02040058
 	ldr r2, [r0, #0x4c]
 	adds r1, r2, r1
 	str r1, [r0, #0x4c]
 	bx lr
 
-	thumb_func_start Progress_GetField4C
-Progress_GetField4C: @ 0x02040060
+	thumb_func_start Progress_GetCarTime
+Progress_GetCarTime: @ 0x02040060
 	ldr r0, [r0, #0x4c]
 	bx lr
 
-	thumb_func_start Progress_AddField50
-Progress_AddField50: @ 0x02040064
+	thumb_func_start Progress_AddHovercraftTime
+Progress_AddHovercraftTime: @ 0x02040064
 	ldr r2, [r0, #0x50]
 	adds r1, r2, r1
 	str r1, [r0, #0x50]
 	bx lr
 
-	thumb_func_start Progress_GetField50
-Progress_GetField50: @ 0x0204006c
+	thumb_func_start Progress_GetHovercraftTime
+Progress_GetHovercraftTime: @ 0x0204006c
 	ldr r0, [r0, #0x50]
 	bx lr
 
-	thumb_func_start Progress_AddField54
-Progress_AddField54: @ 0x02040070
+	thumb_func_start Progress_AddPlaneTime
+Progress_AddPlaneTime: @ 0x02040070
 	ldr r2, [r0, #0x54]
 	adds r1, r2, r1
 	str r1, [r0, #0x54]
 	bx lr
 
-	thumb_func_start Progress_GetField54
-Progress_GetField54: @ 0x02040078
+	thumb_func_start Progress_GetPlaneTime
+Progress_GetPlaneTime: @ 0x02040078
 	ldr r0, [r0, #0x54]
 	bx lr
 
@@ -8294,8 +8294,8 @@ Progress_GetTopCounterA0: @ 0x020400bc
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start Progress_IncField66
-Progress_IncField66: @ 0x020400e0
+	thumb_func_start Progress_IncRaceWins
+Progress_IncRaceWins: @ 0x020400e0
 	adds r1, r0, #0
 	adds r1, #0x66
 	ldrh r1, [r1]
@@ -8305,15 +8305,15 @@ Progress_IncField66: @ 0x020400e0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Progress_GetField66
-Progress_GetField66: @ 0x020400f0
+	thumb_func_start Progress_GetRaceWins
+Progress_GetRaceWins: @ 0x020400f0
 	adds r0, #0x66
 	ldrh r0, [r0]
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Progress_IncField68
-Progress_IncField68: @ 0x020400f8
+	thumb_func_start Progress_IncRaceLosses
+Progress_IncRaceLosses: @ 0x020400f8
 	adds r1, r0, #0
 	adds r1, #0x68
 	ldrh r1, [r1]
@@ -8323,8 +8323,8 @@ Progress_IncField68: @ 0x020400f8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Progress_GetField68
-Progress_GetField68: @ 0x02040108
+	thumb_func_start Progress_GetRaceLosses
+Progress_GetRaceLosses: @ 0x02040108
 	adds r0, #0x68
 	ldrh r0, [r0]
 	bx lr
@@ -8387,8 +8387,8 @@ Progress_HasFlags60: @ 0x02040148
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Progress_GetField26
-Progress_GetField26: @ 0x02040158
+	thumb_func_start Progress_GetUncollectedBalloons
+Progress_GetUncollectedBalloons: @ 0x02040158
 	ldr r1, data_02040174 @ =0x020d0c2c
 	ldr r1, [r1]
 	cmp r1, #0
@@ -8407,8 +8407,8 @@ Progress_GetField26: @ 0x02040158
 data_02040174: @ 0x02040174
 	.word 0x020d0c2c
 
-	thumb_func_start Progress_IncField26
-Progress_IncField26: @ 0x02040178
+	thumb_func_start Progress_IncUncollectedBalloons
+Progress_IncUncollectedBalloons: @ 0x02040178
 	ldr r1, data_02040198 @ =0x020d0c2c
 	ldr r1, [r1]
 	cmp r1, #0
@@ -8430,8 +8430,8 @@ Progress_IncField26: @ 0x02040178
 data_02040198: @ 0x02040198
 	.word 0x020d0c2c
 
-	thumb_func_start Progress_DecField26
-Progress_DecField26: @ 0x0204019c
+	thumb_func_start Progress_DecUncollectedBalloons
+Progress_DecUncollectedBalloons: @ 0x0204019c
 	ldr r1, data_020401bc @ =0x020d0c2c
 	ldr r1, [r1]
 	cmp r1, #0
@@ -8536,8 +8536,8 @@ data_02040238: @ 0x02040238
 data_0204023c: @ 0x0204023c
 	.word 0x0000010d
 
-	thumb_func_start Progress_SetField10E
-Progress_SetField10E: @ 0x02040240
+	thumb_func_start Progress_SetHubVehicle
+Progress_SetHubVehicle: @ 0x02040240
 	cmp r1, #0
 	beq .L0204024a
 	cmp r1, #2
@@ -8557,8 +8557,8 @@ data_02040258: @ 0x02040258
 data_0204025c: @ 0x0204025c
 	.word 0x0000010f
 
-	thumb_func_start Progress_GetField10E
-Progress_GetField10E: @ 0x02040260
+	thumb_func_start Progress_GetHubVehicle
+Progress_GetHubVehicle: @ 0x02040260
 	cmp r1, #0
 	beq .L0204026a
 	cmp r1, #2

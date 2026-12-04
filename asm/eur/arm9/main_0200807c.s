@@ -1188,8 +1188,8 @@ CarCamera_GetTarget: @ 0x02008934
 	ldr r0, [r0, r1]
 	bx lr
 
-	thumb_func_start CarCamera_Vfunc14
-CarCamera_Vfunc14: @ 0x0200893c
+	thumb_func_start CarCamera_ApplyAngles
+CarCamera_ApplyAngles: @ 0x0200893c
 	bx lr
 	.byte 0x00, 0x00
 
@@ -5348,8 +5348,8 @@ WifiSession_SetCloseCallback: @ 0x0200a6e0
 data_0200a6e8: @ 0x0200a6e8
 	.word 0x020a1e80
 
-	thumb_func_start WifiSession_Callback1
-WifiSession_Callback1: @ 0x0200a6ec
+	thumb_func_start WifiSession_GetLinkLevel
+WifiSession_GetLinkLevel: @ 0x0200a6ec
 	ldr r3, data_0200a6f0 @ =0x0212f975
 	bx r3
 data_0200a6f0: @ 0x0200a6f0
@@ -6099,7 +6099,7 @@ data_0200ac34: @ 0x0200ac34
 data_0200ac38: @ 0x0200ac38
 	.word WifiSession_OnRecvTimeout
 data_0200ac3c: @ 0x0200ac3c
-	.word WifiSession_Callback2
+	.word WifiSession_OnBuddyFriend
 data_0200ac40: @ 0x0200ac40
 	.word WifiSession_OnUpdateServers
 
@@ -6682,8 +6682,8 @@ data_0200b064: @ 0x0200b064
 data_0200b068: @ 0x0200b068
 	.word 0x027e0bc0
 
-	thumb_func_start WifiSession_Callback2
-WifiSession_Callback2: @ 0x0200b06c
+	thumb_func_start WifiSession_OnBuddyFriend
+WifiSession_OnBuddyFriend: @ 0x0200b06c
 	ldr r0, data_0200b074 @ =0x020a3940
 	movs r1, #1
 	strb r1, [r0, #0xa]

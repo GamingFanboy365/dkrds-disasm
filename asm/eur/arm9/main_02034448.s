@@ -1632,7 +1632,7 @@ Racer_Init: @ 0x02034e44
 	cmp r0, r5
 	bne .L020350d6
 	ldr r0, data_020351e4 @ =0x020d3de8
-	bl Progress_GetField28
+	bl Progress_GetCoins
 	movs r1, #0x8d
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -1903,13 +1903,13 @@ data_020352e4: @ 0x020352e4
 data_020352e8: @ 0x020352e8
 	.word 0x020d4338
 
-	thumb_func_start Racer_Vfunc80
-Racer_Vfunc80: @ 0x020352ec
+	thumb_func_start Racer_LoadModels
+Racer_LoadModels: @ 0x020352ec
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Racer_Vfunc7C
-Racer_Vfunc7C: @ 0x020352f0
+	thumb_func_start Racer_InitStats
+Racer_InitStats: @ 0x020352f0
 	bx lr
 	.byte 0x00, 0x00
 
@@ -1933,8 +1933,8 @@ Racer_Destroy: @ 0x020352f4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Racer_Vfunc8C
-Racer_Vfunc8C: @ 0x02035318
+	thumb_func_start Racer_InitAINavigation
+Racer_InitAINavigation: @ 0x02035318
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -2033,8 +2033,8 @@ data_020353d8: @ 0x020353d8
 data_020353dc: @ 0x020353dc
 	.word 0x000008a8
 
-	thumb_func_start Racer_Vfunc84
-Racer_Vfunc84: @ 0x020353e0
+	thumb_func_start Racer_SpawnEffects
+Racer_SpawnEffects: @ 0x020353e0
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -2149,8 +2149,8 @@ data_020354b8: @ 0x020354b8
 data_020354bc: @ 0x020354bc
 	.word 0x00000117
 
-	thumb_func_start Racer_Vfunc88
-Racer_Vfunc88: @ 0x020354c0
+	thumb_func_start Racer_InitColliders
+Racer_InitColliders: @ 0x020354c0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #0
@@ -2369,22 +2369,22 @@ data_02035678: @ 0x02035678
 data_0203567c: @ 0x0203567c
 	.word 0x027e0bec
 
-	thumb_func_start Racer_Vfunc94
-Racer_Vfunc94: @ 0x02035680
+	thumb_func_start Racer_GetCollider4E4Radius
+Racer_GetCollider4E4Radius: @ 0x02035680
 	ldr r0, data_02035684 @ =0x000004cd
 	bx lr
 data_02035684: @ 0x02035684
 	.word 0x000004cd
 
-	thumb_func_start Racer_Vfunc98
-Racer_Vfunc98: @ 0x02035688
+	thumb_func_start Racer_GetCollider534Radius
+Racer_GetCollider534Radius: @ 0x02035688
 	ldr r0, data_0203568c @ =0x00000666
 	bx lr
 data_0203568c: @ 0x0203568c
 	.word 0x00000666
 
-	thumb_func_start Racer_Vfunc90
-Racer_Vfunc90: @ 0x02035690
+	thumb_func_start Racer_GetBodyColliderRadius
+Racer_GetBodyColliderRadius: @ 0x02035690
 	ldr r0, data_02035694 @ =0x00000666
 	bx lr
 data_02035694: @ 0x02035694
@@ -3888,8 +3888,8 @@ data_02036234: @ 0x02036234
 data_02036238: @ 0x02036238
 	.word 0x00000804
 
-	thumb_func_start Racer_VfuncF8
-Racer_VfuncF8: @ 0x0203623c
+	thumb_func_start Racer_UseWeapon
+Racer_UseWeapon: @ 0x0203623c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x5c
 	adds r4, r0, #0
@@ -4613,8 +4613,8 @@ Racer_UpdateShield: @ 0x020367d4
 data_0203680c: @ 0x0203680c
 	.word 0x0000065c
 
-	thumb_func_start Racer_Vfunc1C
-Racer_Vfunc1C: @ 0x02036810
+	thumb_func_start Racer_HandleMessage
+Racer_HandleMessage: @ 0x02036810
 	push {r4, r5, r6, lr}
 	sub sp, #0x30
 	adds r5, r1, #0
@@ -5188,8 +5188,8 @@ Racer_StartAutopilotToNode: @ 0x02036c90
 	bl Racer_SetControlMode
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start Racer_SetField880
-Racer_SetField880: @ 0x02036cac
+	thumb_func_start Racer_SetControlObject
+Racer_SetControlObject: @ 0x02036cac
 	movs r2, #0x22
 	lsls r2, r2, #6
 	str r1, [r0, r2]
@@ -5508,8 +5508,8 @@ data_02036f18: @ 0x02036f18
 data_02036f1c: @ 0x02036f1c
 	.word 0x0000059a
 
-	thumb_func_start Racer_Vfunc60
-Racer_Vfunc60: @ 0x02036f20
+	thumb_func_start Racer_StartHitLaunch
+Racer_StartHitLaunch: @ 0x02036f20
 	push {r3, r4, r5, r6, r7, lr}
 	movs r3, #0x56
 	adds r5, r0, #0
@@ -5651,8 +5651,8 @@ data_02037040: @ 0x02037040
 data_02037044: @ 0x02037044
 	.word 0x000004cd
 
-	thumb_func_start Racer_Vfunc64
-Racer_Vfunc64: @ 0x02037048
+	thumb_func_start Racer_UpdateHitLaunch
+Racer_UpdateHitLaunch: @ 0x02037048
 	push {r4, lr}
 	ldr r2, data_020370a8 @ =0x0000082c
 	adds r4, r0, #0
@@ -5705,8 +5705,8 @@ data_020370a8: @ 0x020370a8
 data_020370ac: @ 0x020370ac
 	.word 0x00000f5c
 
-	thumb_func_start Racer_Vfunc68
-Racer_Vfunc68: @ 0x020370b0
+	thumb_func_start Racer_StartSlip
+Racer_StartSlip: @ 0x020370b0
 	ldr r2, data_020370bc @ =0x00000824
 	str r1, [r0, r2]
 	adds3 r2, r2, 4

@@ -499,7 +499,7 @@ ov01_data_020e2614: @ 0x020e2614
 	ldr r1, ov01_data_020e280c @ =0x020d0c2c
 	ldr r0, ov01_data_020e2810 @ =0x020d14bc
 	ldr r1, [r1]
-	bl Progress_GetField10E
+	bl Progress_GetHubVehicle
 	ldr r1, ov01_data_020e2814 @ =0x027e0bd0
 	str r0, [r1]
 	b .Lov01_020e2658
@@ -560,7 +560,7 @@ ov01_data_020e2614: @ 0x020e2614
 	cmp r0, #0x7e
 	bne .Lov01_020e2774
 	ldr r0, ov01_data_020e2810 @ =0x020d14bc
-	bl Progress_GetField26
+	bl Progress_GetUncollectedBalloons
 	adds r7, r0, #0
 	beq .Lov01_020e26f8
 	movs r0, #1
@@ -1263,7 +1263,7 @@ HubScene_CreateHud: @ 0x020e2c28
 	bl Hud_Create
 	adds r4, r0, #0
 	ldr r0, ov01_data_020e2c94 @ =0x020d14bc
-	bl Progress_GetField28
+	bl Progress_GetCoins
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl HudCounter_SetValue
@@ -1865,7 +1865,7 @@ HubScene_SetupPlacements: @ 0x020e3158
 	cmp r4, #0x7e
 	bne .Lov01_020e31e4
 	adds r0, r7, #0
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #4
 	bge .Lov01_020e31d8
 	movs r0, #0x34
@@ -6176,7 +6176,7 @@ WarpTrigger_OnEnter: @ 0x020e5120
 	ldr r0, ov01_data_020e5250 @ =0x020d14bc
 	ldr r1, [r1]
 	ldr r2, [r2]
-	bl Progress_SetField10E
+	bl Progress_SetHubVehicle
 	ldr r0, ov01_data_020e5254 @ =0x020d0c04
 	movs r1, #1
 	strb r1, [r0]
@@ -6190,7 +6190,7 @@ WarpTrigger_OnEnter: @ 0x020e5120
 	ldr r1, ov01_data_020e524c @ =0x020d0c2c
 	ldr r0, ov01_data_020e5250 @ =0x020d14bc
 	ldr r1, [r1]
-	bl Progress_GetField10E
+	bl Progress_GetHubVehicle
 	ldr r1, ov01_data_020e5248 @ =0x027e0bd0
 	str r0, [r1]
 .Lov01_020e51cc:
@@ -7744,7 +7744,7 @@ TeleportSparkles_Init: @ 0x020e5da8
 	bl ParticleSystem_InitParticles
 	ldr r1, ov01_data_020e5e28 @ =0x00000333
 	adds r0, r4, #0
-	bl ParticleSystem_SetFieldBC
+	bl ParticleSystem_SetParticleSize
 	ldr r0, ov01_data_020e5e2c @ =0x000008d5
 	bl Asset_GetThunk
 	adds r1, r0, #0

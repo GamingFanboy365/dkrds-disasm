@@ -32,8 +32,8 @@ TajRaceChallenge_Update: @ 0x020ee2d4
 	bl ObjectManager_Update
 	pop {r4, pc}
 
-	thumb_func_start TajRaceChallenge_Vfunc3C
-TajRaceChallenge_Vfunc3C: @ 0x020ee2e8
+	thumb_func_start TajRaceChallenge_StartChallenge
+TajRaceChallenge_StartChallenge: @ 0x020ee2e8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r2, r0, #0
@@ -1394,8 +1394,8 @@ TajTargetChallenge_DeletingDtor: @ 0x020eed8c
 ov01_data_020eedbc: @ 0x020eedbc
 	.word ov01_data_020f6ad4
 
-	thumb_func_start TajTargetChallenge_Vfunc3C
-TajTargetChallenge_Vfunc3C: @ 0x020eedc0
+	thumb_func_start TajTargetChallenge_StartChallenge
+TajTargetChallenge_StartChallenge: @ 0x020eedc0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	bl TajChallenge_StartChallenge
@@ -1992,8 +1992,8 @@ TajTargetChallenge_DeactivateTargets: @ 0x020ef240
 	blt .Lov01_020ef248
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start TajPickupChallenge_Vfunc3C
-TajPickupChallenge_Vfunc3C: @ 0x020ef268
+	thumb_func_start TajPickupChallenge_StartChallenge
+TajPickupChallenge_StartChallenge: @ 0x020ef268
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -2284,7 +2284,7 @@ TajPickupChallenge_SpawnNextItem: @ 0x020ef428
 	adds r1, #0xb0
 	ldr r0, [r5, #0x68]
 	ldr r1, [r1]
-	bl TajRival_SetField35C
+	bl TajRival_SetTargetPlacement
 	adds r0, r5, #0
 	adds r0, #0xc0
 	ldr r0, [r0]
@@ -3024,7 +3024,7 @@ MagicLamp_Init: @ 0x020efa18
 	adds r0, r4, #0
 	bl TriggerObject_CreateSprite
 	ldr r0, ov01_data_020efad0 @ =0x020d14bc
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #3
 	bge .Lov01_020efaa8
 	ldr r3, ov01_data_020efad4 @ =0x020f6bfc
@@ -3060,8 +3060,8 @@ ov01_data_020efad4: @ 0x020efad4
 ov01_data_020efad8: @ 0x020efad8
 	.word ov01_data_020f6bf4
 
-	thumb_func_start MagicLamp_Vfunc44
-MagicLamp_Vfunc44: @ 0x020efadc
+	thumb_func_start MagicLamp_OnTouched
+MagicLamp_OnTouched: @ 0x020efadc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Pause_IsPaused
@@ -3317,8 +3317,8 @@ MagicLamp_CheckRubStroke: @ 0x020efbec
 ov01_data_020efcc8: @ 0x020efcc8
 	.word 0x027e0c10
 
-	thumb_func_start MagicLamp_State1
-MagicLamp_State1: @ 0x020efccc
+	thumb_func_start MagicLamp_StateIntroMessage
+MagicLamp_StateIntroMessage: @ 0x020efccc
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -3356,7 +3356,7 @@ MagicLamp_State1: @ 0x020efccc
 	beq .Lov01_020efd40
 	ldr r0, ov01_data_020efd50 @ =0x020d14bc
 	movs r1, #3
-	bl Progress_SetField22
+	bl Progress_SetIntroStage
 	bl Game_AutoSave
 	movs r0, #0x9b
 	lsls r0, r0, #2
@@ -3384,8 +3384,8 @@ ov01_data_020efd50: @ 0x020efd50
 ov01_data_020efd54: @ 0x020efd54
 	.word ov01_data_020f6be4
 
-	thumb_func_start MagicLamp_State2
-MagicLamp_State2: @ 0x020efd58
+	thumb_func_start MagicLamp_StateIdle
+MagicLamp_StateIdle: @ 0x020efd58
 	ldr r3, ov01_data_020efd60 @ =0x0200f811
 	movs r1, #0
 	bx r3
@@ -3393,8 +3393,8 @@ MagicLamp_State2: @ 0x020efd58
 ov01_data_020efd60: @ 0x020efd60
 	.word TriggerObject_UpdateVisibility
 
-	thumb_func_start MagicLamp_State3
-MagicLamp_State3: @ 0x020efd64
+	thumb_func_start MagicLamp_StateStartCloseUp
+MagicLamp_StateStartCloseUp: @ 0x020efd64
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -3449,8 +3449,8 @@ ov01_data_020efdc8: @ 0x020efdc8
 ov01_data_020efdcc: @ 0x020efdcc
 	.word ov01_data_020f6bdc
 
-	thumb_func_start MagicLamp_State4
-MagicLamp_State4: @ 0x020efdd0
+	thumb_func_start MagicLamp_StateRub
+MagicLamp_StateRub: @ 0x020efdd0
 	push {r4, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -3609,8 +3609,8 @@ ov01_data_020eff14: @ 0x020eff14
 ov01_data_020eff18: @ 0x020eff18
 	.word ov01_data_020f6bcc
 
-	thumb_func_start MagicLamp_State5
-MagicLamp_State5: @ 0x020eff1c
+	thumb_func_start MagicLamp_StateShake
+MagicLamp_StateShake: @ 0x020eff1c
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -3749,8 +3749,8 @@ ov01_data_020f0034: @ 0x020f0034
 ov01_data_020f0038: @ 0x020f0038
 	.word 0x027e0c10
 
-	thumb_func_start MagicLamp_State6
-MagicLamp_State6: @ 0x020f003c
+	thumb_func_start MagicLamp_StateCloudToCamera
+MagicLamp_StateCloudToCamera: @ 0x020f003c
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -3790,8 +3790,8 @@ ov01_data_020f0084: @ 0x020f0084
 ov01_data_020f0088: @ 0x020f0088
 	.word ov01_data_020f6bbc
 
-	thumb_func_start MagicLamp_State7
-MagicLamp_State7: @ 0x020f008c
+	thumb_func_start MagicLamp_StateFadeToWhite
+MagicLamp_StateFadeToWhite: @ 0x020f008c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -3837,8 +3837,8 @@ ov01_data_020f00e0: @ 0x020f00e0
 ov01_data_020f00e4: @ 0x020f00e4
 	.word ov01_data_020f6bb4
 
-	thumb_func_start MagicLamp_State8
-MagicLamp_State8: @ 0x020f00e8
+	thumb_func_start MagicLamp_StateEnterWishes
+MagicLamp_StateEnterWishes: @ 0x020f00e8
 	push {r3, lr}
 	bl Object_StateJustEntered
 	cmp r0, #0
@@ -3853,8 +3853,8 @@ MagicLamp_State8: @ 0x020f00e8
 ov01_data_020f0100: @ 0x020f0100
 	.word 0x027e0bc8
 
-	thumb_func_start MagicLamp_State9
-MagicLamp_State9: @ 0x020f0104
+	thumb_func_start MagicLamp_StateCancel
+MagicLamp_StateCancel: @ 0x020f0104
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -3920,7 +3920,7 @@ LampCloud_Init: @ 0x020f0170
 	bl ParticleSystem_InitParticles
 	ldr r1, ov01_data_020f01b8 @ =0x0000099a
 	adds r0, r4, #0
-	bl ParticleSystem_SetFieldBC
+	bl ParticleSystem_SetParticleSize
 	ldr r0, ov01_data_020f01bc @ =0x00000925
 	bl Asset_GetThunk
 	adds r1, r0, #0
@@ -4850,7 +4850,7 @@ ov01_data_020f08c8: @ 0x020f08c8
 ov01_data_020f08cc: @ 0x020f08cc
 	.word 0x000004cd
 ov01_data_020f08d0: @ 0x020f08d0
-	.word TentVase_State3
+	.word TentVase_AnimNodeCallback
 ov01_data_020f08d4: @ 0x020f08d4
 	.word 0x00000206
 ov01_data_020f08d8: @ 0x020f08d8
@@ -4858,8 +4858,8 @@ ov01_data_020f08d8: @ 0x020f08d8
 ov01_data_020f08dc: @ 0x020f08dc
 	.word ov01_data_020f6ce8
 
-	thumb_func_start TentVase_State3
-TentVase_State3: @ 0x020f08e0
+	thumb_func_start TentVase_AnimNodeCallback
+TentVase_AnimNodeCallback: @ 0x020f08e0
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x8c
 	adds r4, r2, #0
@@ -5420,7 +5420,7 @@ TorchSmoke_Init: @ 0x020f0d38
 	movs r1, #1
 	adds r0, r4, #0
 	lsls r1, r1, #0xc
-	bl ParticleSystem_SetFieldBC
+	bl ParticleSystem_SetParticleSize
 	ldr r0, ov01_data_020f0da8 @ =0x00000925
 	bl Asset_GetThunk
 	adds r1, r0, #0
@@ -6666,7 +6666,7 @@ Taj_Init: @ 0x020f1718
 	lsls r0, r0, #2
 	strb r1, [r4, r0]
 	ldr r0, ov01_data_020f18c8 @ =0x020d14bc
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #4
 	bge .Lov01_020f179a
 	ldr r0, ov01_data_020f18cc @ =0x027e0bc8
@@ -6854,8 +6854,8 @@ ov01_data_020f18f0: @ 0x020f18f0
 ov01_data_020f18f4: @ 0x020f18f4
 	.word Collision_FilterRequire400Unused
 
-	thumb_func_start Taj_Vfunc44
-Taj_Vfunc44: @ 0x020f18f8
+	thumb_func_start Taj_OnTouched
+Taj_OnTouched: @ 0x020f18f8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Pause_IsPaused
@@ -7308,8 +7308,8 @@ ov01_data_020f1c44: @ 0x020f1c44
 ov01_data_020f1c48: @ 0x020f1c48
 	.word ov01_data_020f6f00
 
-	thumb_func_start Taj_Vfunc14
-Taj_Vfunc14: @ 0x020f1c4c
+	thumb_func_start Taj_OnCollide
+Taj_OnCollide: @ 0x020f1c4c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -7721,7 +7721,7 @@ ov01_data_020f1f58: @ 0x020f1f58
 Taj_HasNewOffer: @ 0x020f1f5c
 	push {r3, lr}
 	ldr r0, ov01_data_020f1fd4 @ =0x020d14bc
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #2
 	blt .Lov01_020f1fcc
 	ldr r0, ov01_data_020f1fd4 @ =0x020d14bc
@@ -8105,8 +8105,8 @@ Taj_SyncCollider: @ 0x020f223c
 ov01_data_020f224c: @ 0x020f224c
 	.word Collider_SetPosition
 
-	thumb_func_start Taj_Vfunc18
-Taj_Vfunc18: @ 0x020f2250
+	thumb_func_start Taj_Activate
+Taj_Activate: @ 0x020f2250
 	push {r4, lr}
 	movs r1, #0xfd
 	adds r4, r0, #0
@@ -8129,8 +8129,8 @@ Taj_Vfunc18: @ 0x020f2250
 .Lov01_020f227a:
 	pop {r4, pc}
 
-	thumb_func_start Taj_State1
-Taj_State1: @ 0x020f227c
+	thumb_func_start Taj_StateWander
+Taj_StateWander: @ 0x020f227c
 	push {r4, lr}
 	sub sp, #8
 	ldr r1, ov01_data_020f235c @ =0x027e0bc8

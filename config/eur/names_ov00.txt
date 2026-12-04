@@ -121,7 +121,7 @@
 0x020ee850 TussleToken_Dtor
 0x020ee890 TussleToken_DeletingDtor
 # propagated from usa ov00 by fingerprint
-0x020e5848 RaceScene_GetField8DC
+0x020e5848 RaceScene_GetMinimapMode  # +0x8DC target sub-screen/minimap view (RaceScene_ResetMinimapView); MinimapTargetMarker_SetMinimapMode
 0x020e5854 RaceScene_SetFlag8E0
 0x020e585c RaceScene_ToggleSubScreen
 0x020e58f0 RaceScene_UpdateSubScreenFade
@@ -175,58 +175,58 @@
 0x020e7414 RaceScene_UpdateHud
 0x020e8a20 RaceIntro_CreateTitle  # track name and challenge description sprites
 # propagated from usa ov00 by fingerprint
-0x020e6ee8 RaceScene_State1
+0x020e6ee8 RaceScene_OnFinishContinueMessage  # link msg 7 handler: sub-type 5 sets +0x8D0 bit 0, which RaceFinish_Update sends and exits on
 0x020ea284 thunk_Object_GetSegments_2
 0x020ea2a0 thunk_BillboardProp_Draw_2
 0x020eaea8 thunk_ElectricZone_Draw_2
 0x020eb13c SurfacingWhale_Submerged
-0x020eb718 AutopilotPickup_State1
-0x020eb758 AutopilotPickup_State2
-0x020eb784 AutopilotPickup_State3
+0x020eb718 AutopilotPickup_StateAppear  # scale +0x110 steps to 1.0 (0xCD/frame), then State2 and collectable flag +0x119 = 1
+0x020eb758 AutopilotPickup_StateActive  # counts +0x114 to 500 frames, then StateVanish and +0x119 = 0 (no longer collectable)
+0x020eb784 AutopilotPickup_StateVanish  # scale +0x110 shrinks to 0, then destroys self and emitter +0x10C, stops sound +0x11C
 0x020ec3c4 thunk_AutopilotPickup_Update
 0x020ec3e0 thunk_AutopilotPickup_Init
 0x020ec70c BattleLifeToken_Drop
 0x020ec71c BattleLifeToken_StateFollow
 0x020ec760 BattleLifeToken_StateFall
 0x020ec804 thunk_ModelObject_Draw_2
-0x020ed80c BattleEgg_State1
-0x020ed86c BattleEgg_State2
+0x020ed80c BattleEgg_StateIdle  # set by BattleEgg_ResetToIdle: owner cleared, after 30 frames collider +0xA8 re-enabled at the egg
+0x020ed86c BattleEgg_StateCarried  # follows owner racer +0xEC (0.65 behind it, eased in); owner inactive (+0x1C8 bit 0 clear) -> StateFall
 0x020ed994 BattleEgg_StateFall
 0x020edfd4 Pterodactyl_Glide
 0x020ee000 Pterodactyl_Flap
 0x020ee028 Pterodactyl_EndFlap
-0x020eedec TussleToken_Callback1
-0x020eef8c TussleToken_State1
-0x020eefdc TussleToken_State2
-0x020ef138 TussleToken_State3
-0x020ef1b0 TussleToken_State4
-0x020ef3a0 TussleToken_Callback2
-0x020ef440 TussleToken_State5
-0x020f00c8 TokenTussleScene_Callback1
-0x020f0140 TokenTussleScene_Callback2
-0x020f0adc TokenTussleScene_Callback4
-0x020f0b54 TokenTussleScene_Callback5
-0x020f1d88 TokenTussleScene_Callback6
-0x020f1e48 TokenTussleScene_Callback7
-0x020f1eac TokenTussleScene_Callback8
-0x020f1f84 TokenTussleScene_Callback9
-0x020f1fd4 TokenTussleScene_Callback10
-0x020f1fe0 TokenTussleScene_Callback11
-0x020f1ffc TokenTussleScene_Callback12
+0x020eedec TussleToken_ScatterDrop  # CarryTrailNode slot 0 (Drop) via +0xA4 thunk: random angle +0x170 / speed +0x174, link packet 0x13, TussleToken_Drop
+0x020eef8c TussleToken_StateIdle  # at its placement: Minimap_AddRacer (0xE91), bounds shown, collider +0xC8 at position; set by ResetToPlacement
+0x020eefdc TussleToken_StateOnGround  # after landing: snaps to ground (World_ProbeGround), counter +0x110; after 0x708 frames back to placement
+0x020ef138 TussleToken_StateCarried  # follows its CarryTrailNode (+0xA4) behind owner +0x10C; owner lost -> destroy (Token Tussle) or reset
+0x020ef1b0 TussleToken_StateTossed  # set by TussleToken_Drop: velocity from angle +0x170 * 0x266, gravity -0x29, drag 0xFD7, bounces, lands -> StateOnGround
+0x020ef3a0 TussleToken_StateFlyToBase  # arc to target +0x178 (base placement x/z) over 47 frames, vy 0x3D7, gravity -0x29; then StateDeposited
+0x020ef440 TussleToken_StateDeposited  # Minimap_RemoveRacer, bounds hidden; after 0x708 frames TussleToken_ResetToPlacement
+0x020f00c8 TokenTussleScene_StateIntro  # creates/updates TokenTussleIntro (+0x618), engine sounds, path nodes; when done -> StatePlay
+0x020f0140 TokenTussleScene_StatePlay  # main battle: path nodes, rankings, spectator cam, link sends
+0x020f0adc TokenTussleScene_StateBeginExit  # Music_Stop, master volume, SilenceRacers, SceneBase_StartWipe, pause menu off -> StateExit
+0x020f0b54 TokenTussleScene_StateExit  # waits for wipe and music, fades volume, Game_RequestScene(+0x5FC)
+0x020f1d88 TokenTussleScene_OnScoreTableMsg  # link handler 0x1D: per racer 2-bit +0x8C, +0x220, +0x20C -> HUD 0x1C items 6/5; flags +0x77C..
+0x020f1e48 TokenTussleScene_OnLifeLostOrDepositMsg  # link handler 0x1E: scenes 0x81/0x82 -> racer msg (Racer_LoseBattleLife sends it); 0x83 DepositTokens
+0x020f1eac TokenTussleScene_OnRacerScoreMsg  # link handler 0x1F: racer[id] +0x220, +0x210, +0x224/+0x228/+0x22C (ranking fields), HUD 0x1C
+0x020f1f84 TokenTussleScene_OnSpawnTokenMsg  # link handler 0x1B: Token Tussle -> TokenTussleScene_SpawnToken(index, handle); else forward to object
+0x020f1fd4 TokenTussleScene_OnEggHatchMsg  # link handler 0x1C (sent when a BattleEgg hatches): forwards to the object with handle msg+4
+0x020f1fe0 TokenTussleScene_OnTokenStateMsg  # link handler 0x1A: forwards to the object by handle (TussleToken reads a position + state)
+0x020f1ffc TokenTussleScene_OnContinueMsg  # link handler 7: sub-code 5 -> +0x798 = 1 (StateResults sends 7/5 and moves on)
 0x020f37d8 BalloonChallengeScene_StateFadeIn
 0x020f384c BalloonChallengeScene_StateIntro
 0x020f3900 BalloonChallengeScene_StatePlay
 0x020f3c48 BalloonChallengeScene_StateResults
 0x020f3eac BalloonChallengeScene_StateExit
-0x020f4c5c TouchBalloon_State1
-0x020f51b0 TouchBanana_State1
+0x020f4c5c TouchBalloon_StateIdle  # tail-calls TriggerObject_UpdateVisibility
+0x020f51b0 TouchBanana_StateIdle  # tail-calls TriggerObject_UpdateVisibility
 0x020f627c thunk_CarRacer_Draw_2
 0x020f6ad0 thunk_PlaneRacer_Draw_2
 0x020f72d8 thunk_HovercraftRacer_Draw_2
 0x020f8e94 WishSceneryCluster_GetSegments
-0x020ec820 thunk_BattleLifeToken_State1
-0x020ef4cc thunk_TussleToken_Callback1
-0x020f0770 TokenTussleScene_Callback3
+0x020ec820 thunk_BattleLifeToken_Drop  # this -= 0xA4, jumps to 0x020E9BB0 = BattleLifeToken_Drop (CarryTrailNode slot 0; old name was wrong)
+0x020ef4cc thunk_TussleToken_ScatterDrop  # this -= 0xA4, then TussleToken_ScatterDrop (CarryTrailNode slot 0)
+0x020f0770 TokenTussleScene_StateResults  # PlayTimer_Stop, Racer_FinishTokenTussle, SE_crowd, OrbitCamera, BuildResults; then msg 7/5 and exit
 0x020f9114 thunk_WishSceneryCluster_GetSegments
 # propagated from usa ov00 by fingerprint
 0x020ea1d8 FloatingSmileyBall_Init
@@ -252,26 +252,26 @@
 0x020eb424 WaterFountain_DeletingDtor
 0x020eb438 thunk_ParticleSystem_Draw_2
 0x020eb4c8 AutopilotRocket_Deploy
-0x020eb7c8 AutopilotPickup_Vfunc14
-0x020ec354 thunk_Missile_Vfunc40_2
-0x020ec38c thunk_AutopilotPickup_Vfunc14
+0x020eb7c8 AutopilotPickup_OnCollide  # slot 0x14 (collider hit): local racer facing along +0xF0 (dot > 0.7) gets AutopilotEffect, StateVanish
+0x020ec354 thunk_Missile_Draw_2  # this -= 0x48, then Missile_Draw
+0x020ec38c thunk_AutopilotPickup_OnCollide  # this -= 0x78, then AutopilotPickup_OnCollide (slot 0x14 collision handler); +0x78 vtable slot 4
 0x020ec83c Brontosaurus_OnAnimNode
 0x020ec8ac Brontosaurus_Init
-0x020ecab0 Brontosaurus_Vfunc14
+0x020ecab0 Brontosaurus_OnCollide  # object slot 0x14 (collider contact): empty override
 0x020ecab4 Brontosaurus_Update
 0x020ecc70 Brontosaurus_Dtor
 0x020ecca4 Brontosaurus_DeletingDtor
-0x020ecce0 Brontosaurus_Vfunc18
-0x020ed344 BattleEgg_Vfunc14
-0x020ed430 BattleEgg_Vfunc1C
-0x020eea0c TussleToken_Vfunc14
-0x020eeb90 TussleToken_Vfunc1C
-0x020f4bc4 TouchBalloon_Vfunc44
-0x020f4c68 TouchBalloon_State2
-0x020f51bc TouchBanana_State2
+0x020ecce0 Brontosaurus_Activate  # object slot 0x18 (ActivationZone): +0x78 = 1, Update then follows its path
+0x020ed344 BattleEgg_OnCollide  # slot 0x14: if BattleEgg_CanBeTakenBy the hitting racer, host attaches it and sends link msg 0x10
+0x020ed430 BattleEgg_HandleMessage  # slot 0x1C link message: 0x10 pickup (host validates, AttachToRacer), 0x1B spawn new egg, 0x1C hatch
+0x020eea0c TussleToken_OnCollide  # slot 0x14 (contact): group 0xB -> bounce (VEC_ReflectScaled); racer -> pick-up (AttachToRacer / packet), SE_fail at 5
+0x020eeb90 TussleToken_HandleMessage  # slot 0x1C (overrides Object_HandleMessage): pick-up/drop link packets (Bits_ReadAt, AttachToRacer, position)
+0x020f4bc4 TouchBalloon_OnTouched  # TriggerObject slot 0x44: touchable +0x269 and touched: pop SE, pop sprite 0x727, StatePopped
+0x020f4c68 TouchBalloon_StatePopped  # TouchBalloon_UpdatePopSprite until the sprite is gone, then Object_Destroy
+0x020f51bc TouchBanana_StateDrag  # drag sprite 0x744 follows the stylus; released over BananaSack (query 0x105) -> Collect, else State4
 0x020f52d8 TouchBanana_Collect
-0x020f5314 TouchBanana_State4
-0x020f5380 TouchBanana_Vfunc44
+0x020f5314 TouchBanana_StateDrop  # frees drag sprite, Touch_AddTopArea, back to StateIdle, SparkleBurst 0x38 at its position
+0x020f5380 TouchBanana_OnTouched  # TriggerObject slot 0x44: touchable +0x274 -> destroys trigger sprite, StateDrag
 0x020f55f4 ShakeTree_Dtor
 0x020f5624 ShakeTree_DeletingDtor
 0x020f565c ShakeTree_Init
@@ -279,47 +279,47 @@
 0x020f5804 ShakeTree_StateWobble
 0x020f599c ShakeTree_SetTouchable
 0x020f5a58 RemoteCar_Init
-0x020f5e18 RemoteCar_Vfunc14
-0x020f5e38 RemoteCar_Vfunc1C
-0x020f6210 RemoteCar_Vfunc78
-0x020f6214 RemoteCar_Vfunc74
+0x020f5e18 RemoteCar_OnCollide  # obj slot 0x14 (collider hit): passes only other-collider groups 7 (racer body), 0xB, 0xD to CarRacer_OnCollide
+0x020f5e38 RemoteCar_HandleMessage  # obj slot 0x1C: link msgs 9/10/11 (remote racer state) read into +0x1060.., frame +0x10B0; else Racer_HandleMessage
+0x020f6210 RemoteCar_GetAiNodeIdMax  # racer slot 0x78: returns 99; hi id bound for Racer_AIPickNextNode/AIFindNearestNode (plane 200)
+0x020f6214 RemoteCar_GetAiNodeIdMin  # racer slot 0x74: returns 0; lo id bound / TrackPath_FindNode id in Racer_UpdateAI, Respawn (plane 100)
 0x020f6218 RemoteCar_Vfunc48
-0x020f621c RemoteCar_Vfunc44
-0x020f6230 RemoteCar_Vfunc40
+0x020f621c RemoteCar_ClearVelocity  # racer slot 0x44: velocity +0x158/+0x15C/+0x160 = 0 (copy of Racer_ClearVelocity); Racer_Teleport
+0x020f6230 RemoteCar_SetAiSpeed  # racer slot 0x40: +0x1030 = arg; RaceScene_UpdateRace passes Racer_GetAiSpeedForRank(rank)
 0x020f625c RemoteCar_Dtor
 0x020f6268 RemoteCar_DeletingDtor
 0x020f6298 RemotePlane_Init
-0x020f6374 RemotePlane_VfuncCC
-0x020f6668 RemotePlane_Vfunc14
-0x020f6688 RemotePlane_Vfunc1C
-0x020f6a70 RemotePlane_Vfunc9C
-0x020f6a78 RemotePlane_Vfunc98
-0x020f6a80 RemotePlane_Vfunc94
-0x020f6a88 RemotePlane_Vfunc90
-0x020f6a90 RemotePlane_Vfunc78
-0x020f6a94 RemotePlane_Vfunc74
+0x020f6374 RemotePlane_UpdateLogic  # racer slot 0xCC: as RemoteCar_UpdateLogic (packet frame +0xDB0), else PlaneRacer_UpdateLogic
+0x020f6668 RemotePlane_OnCollide  # obj slot 0x14: only groups 7/0xB/0xD reach PlaneRacer_OnCollide
+0x020f6688 RemotePlane_HandleMessage  # obj slot 0x1C: link msgs 9/10/11 into the +0xD54 block, as RemoteCar_HandleMessage
+0x020f6a70 RemotePlane_GetWorldSphereRadius  # racer slot 0x9C: 0x800 (world sweep sphere radius)
+0x020f6a78 RemotePlane_GetCollider534Radius  # racer slot 0x98: 0xA66 (trigger collider +0x534)
+0x020f6a80 RemotePlane_GetCollider4E4Radius  # racer slot 0x94: 0x666 (trigger collider +0x4E4)
+0x020f6a88 RemotePlane_GetBodyColliderRadius  # racer slot 0x90: 0xA66 (solid collider +0x4A0)
+0x020f6a90 RemotePlane_GetAiNodeIdMax  # racer slot 0x78: returns 200 (plane AI path node ids 100..200)
+0x020f6a94 RemotePlane_GetAiNodeIdMin  # racer slot 0x74: returns 100
 0x020f6a98 RemotePlane_Vfunc104
 0x020f6aa4 RemotePlane_Vfunc100
 0x020f6ab0 RemotePlane_Dtor
 0x020f6abc RemotePlane_DeletingDtor
 0x020f6aec RemoteHovercraft_Init
-0x020f6bc8 RemoteHovercraft_VfuncCC
-0x020f6e9c RemoteHovercraft_Vfunc14
-0x020f6ebc RemoteHovercraft_Vfunc1C
-0x020f7298 RemoteHovercraft_Vfunc9C
-0x020f72a0 RemoteHovercraft_Vfunc98
-0x020f72a8 RemoteHovercraft_Vfunc94
-0x020f72b0 RemoteHovercraft_Vfunc90
+0x020f6bc8 RemoteHovercraft_UpdateLogic  # racer slot 0xCC: as RemoteCar_UpdateLogic (packet frame +0x960), else HovercraftRacer_UpdateLogic
+0x020f6e9c RemoteHovercraft_OnCollide  # obj slot 0x14: only groups 7/0xB/0xD reach HovercraftRacer_OnCollide
+0x020f6ebc RemoteHovercraft_HandleMessage  # obj slot 0x1C: link msgs 9/10/11 into the +0x904 block, as RemoteCar_HandleMessage
+0x020f7298 RemoteHovercraft_GetWorldSphereRadius  # racer slot 0x9C: 0x852 (world sweep sphere radius)
+0x020f72a0 RemoteHovercraft_GetCollider534Radius  # racer slot 0x98: 0x666 (trigger collider +0x534)
+0x020f72a8 RemoteHovercraft_GetCollider4E4Radius  # racer slot 0x94: 0x4CD (trigger collider +0x4E4)
+0x020f72b0 RemoteHovercraft_GetBodyColliderRadius  # racer slot 0x90: 0x666 (solid collider +0x4A0)
 0x020f72b8 RemoteHovercraft_Dtor
 0x020f72c4 RemoteHovercraft_DeletingDtor
-0x020f9188 WishSceneryCluster_Vfunc40
-0x020f918c WishSceneryCluster_Vfunc44
+0x020f9188 CarryTrailNode_Drop  # was CarryTrailNode_Drop: empty slot 0 of CarryTrailNode base vtable 0x020F9324 (stored first by TussleToken/BattleLifeToken ctors at +0xA4)
+0x020f918c CarryTrailNode_Release  # was CarryTrailNode_Release: empty slot 1 (Release(arg), CarryTrail_ReleaseAll) of vtable 0x020F9324; BattleLifeToken keeps it
 # class-specific virtual methods (tools/vtslots.py): Vfunc<vtable offset>
-0x020f5b34 RemoteCar_VfuncCC
-0x020f623c RemoteCar_Vfunc9C
-0x020f6244 RemoteCar_Vfunc98
-0x020f624c RemoteCar_Vfunc94
-0x020f6254 RemoteCar_Vfunc90
+0x020f5b34 RemoteCar_UpdateLogic  # racer slot 0xCC (Racer_Update): base if autopilot or no packet 20 frames; else applies net state, effects
+0x020f623c RemoteCar_GetWorldSphereRadius  # racer slot 0x9C: 0x785; radius of World_SweepSphereBetween in Racer_MoveAndCollide
+0x020f6244 RemoteCar_GetCollider534Radius  # racer slot 0x98: 0x666; radius of trigger collider +0x534 (Racer_InitColliders)
+0x020f624c RemoteCar_GetCollider4E4Radius  # racer slot 0x94: 0x4CD; radius of trigger collider +0x4E4 (Racer_InitColliders)
+0x020f6254 RemoteCar_GetBodyColliderRadius  # racer slot 0x90: 0x666; radius of solid collider +0x4A0 (group 7) in Racer_InitColliders
 #
 # propagated from usa ov00 by fingerprint
 0x020f5a3c thunk_ShakeProp_Draw_2
@@ -391,11 +391,11 @@
 0x020ee434 TussleToken_AttachToRacer
 0x020eed48 TussleToken_UpdateBounds
 0x020eed60 TussleToken_Drop
-0x020eef04 TussleToken_Vfunc38
+0x020eef04 TussleToken_FlyToBase  # slot 0x38 and CarryTrailNode slot 1 (Release, arg = team base from TokenTussleScene_DepositTokens): +0x178, StateFlyToBase
 0x020eef1c TussleToken_ResetToPlacement
 0x020eef54 TussleToken_SavePrevPos
 0x020eef6c TussleToken_SaveCurPos
-0x020ef4b0 thunk_TussleToken_Vfunc38
+0x020ef4b0 thunk_TussleToken_FlyToBase  # this -= 0xA4, then TussleToken_FlyToBase (CarryTrailNode slot 1)
 0x020efbac TokenTussleScene_CollectBases
 0x020efbf4 TokenTussleScene_RemoveExtraEggs
 0x020efc50 TokenTussleScene_FreeIntroAndResultSprite
@@ -494,7 +494,7 @@
 0x020ec0bc AutopilotEffect_StateFail  # Racer_CutBoost, hides sprites, bar out; then AutopilotEffect_Finish
 0x020ec194 AutopilotEffect_StateEnd  # hides sprites, fades back, then AutopilotEffect_Finish
 0x020ec1c8 AutopilotEffect_Finish  # stops autopilot (unless +0xC1), Racer_ExpireShield, link msg 0x2C(4), deletes sprites, +0x15 = 0
-0x020ec284 AutopilotEffect_SetStateHideBar  # next state StateHideBar; AutopilotPickup_Vfunc14 when racer +0xC1 is set
+0x020ec284 AutopilotEffect_SetStateHideBar  # next state StateHideBar; AutopilotPickup_OnCollide when racer +0xC1 is set
 0x020f15c4 TokenTussleScene_SpawnNextToken  # random index != last +0x794 (of +0x790), count +0x7B0 <= 40, SpawnToken, msg 0x1B
 0x020f1704 TokenTussleScene_UpdateSpectatorCam  # after +0x784: camera +0x788 on racer, buttons cycle target +0x78C, link msg 0x25
 0x020f2620 TokenTussleIntro_Update  # 9 states: PathLookAtCamera fly-by, battle title (text 0xCF1..), MessageBox, SE_GetReady/SE_Go; 1 when done
@@ -518,8 +518,8 @@
 0x020ecf70 thunk_Brontosaurus_Draw
 0x020edba0 BattleEgg_StateInNest
 0x020edcc0 BattleEgg_StateHatch
-0x020eef04 TussleToken_Vfunc38
-0x020ef4b0 thunk_TussleToken_Vfunc38
+0x020eef04 TussleToken_FlyToBase  # slot 0x38 and CarryTrailNode slot 1 (Release, arg = team base from TokenTussleScene_DepositTokens): +0x178, StateFlyToBase
+0x020ef4b0 thunk_TussleToken_FlyToBase  # this -= 0xA4, then TussleToken_FlyToBase (CarryTrailNode slot 1)
 0x020f540c BananaSackListener_OnQuery
 0x020f5a30 ShakeTreeListener_OnMessage
 0x020f8e98 WishSceneryCluster_Draw

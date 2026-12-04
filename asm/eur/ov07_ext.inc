@@ -81,10 +81,10 @@
 	.thumb_set PlayerInfo_SetPlayerCharacter, 0x0203f029
 	.thumb_set Game_RequestScene, 0x0203f991
 	.thumb_set Progress_Clear, 0x0203fdd5
-	.thumb_set Progress_SubField28, 0x0203fe39
-	.thumb_set Progress_GetField28, 0x0203fe45
-	.thumb_set Progress_SetField22, 0x020400c1
-	.thumb_set Progress_GetField22, 0x020400dd
+	.thumb_set Progress_SubCoins, 0x0203fe39
+	.thumb_set Progress_GetCoins, 0x0203fe45
+	.thumb_set Progress_SetIntroStage, 0x020400c1
+	.thumb_set Progress_GetIntroStage, 0x020400dd
 	.thumb_set Progress_HasMiscFlags, 0x020401ed
 	.thumb_set Progress_SetFlags58, 0x020405a9
 	.thumb_set Progress_HasFlags58, 0x020405b1
@@ -199,13 +199,13 @@
 	.thumb_set IconEditor_ImportTiled, 0x0204dff1
 	.thumb_set IconEditor_ImportLinear, 0x0204e031
 	.thumb_set IconEditor_IsModified, 0x0204e179
-	.thumb_set SoundRecorder_IsInState10, 0x02051799
+	.thumb_set SoundRecorder_IsWaitingForDelete, 0x02051799
 	.thumb_set SoundRecorder_CancelPrompt, 0x020517dd
 	.thumb_set SoundRecorder_IsPromptClosed, 0x020517ed
 	.thumb_set SoundRecorder_RequestExit, 0x02051991
-	.thumb_set SoundRecorder_IsInState5, 0x0205225d
-	.thumb_set SoundRecorder_IsInState1, 0x020522a1
-	.thumb_set SoundRecorder_IsInState8, 0x020522e5
+	.thumb_set SoundRecorder_IsFadingOutToExit, 0x0205225d
+	.thumb_set SoundRecorder_IsFadingIn, 0x020522a1
+	.thumb_set SoundRecorder_IsFadingOutToMain, 0x020522e5
 	.thumb_set SoundRecorder_CopyRecording, 0x0205265d
 	.thumb_set WishShop_Back, 0x020537a5
 	.thumb_set YesNoPrompt_Ctor, 0x0205455d

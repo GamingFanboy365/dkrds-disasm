@@ -20,8 +20,8 @@ Progress_HasFlags60: @ 0x020405e0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Progress_GetField26
-Progress_GetField26: @ 0x020405f0
+	thumb_func_start Progress_GetUncollectedBalloons
+Progress_GetUncollectedBalloons: @ 0x020405f0
 	ldr r1, data_0204060c @ =0x020d355c
 	ldr r1, [r1]
 	cmp r1, #0
@@ -40,8 +40,8 @@ Progress_GetField26: @ 0x020405f0
 data_0204060c: @ 0x0204060c
 	.word 0x020d355c
 
-	thumb_func_start Progress_IncField26
-Progress_IncField26: @ 0x02040610
+	thumb_func_start Progress_IncUncollectedBalloons
+Progress_IncUncollectedBalloons: @ 0x02040610
 	ldr r1, data_02040630 @ =0x020d355c
 	ldr r1, [r1]
 	cmp r1, #0
@@ -63,8 +63,8 @@ Progress_IncField26: @ 0x02040610
 data_02040630: @ 0x02040630
 	.word 0x020d355c
 
-	thumb_func_start Progress_DecField26
-Progress_DecField26: @ 0x02040634
+	thumb_func_start Progress_DecUncollectedBalloons
+Progress_DecUncollectedBalloons: @ 0x02040634
 	ldr r1, data_02040654 @ =0x020d355c
 	ldr r1, [r1]
 	cmp r1, #0
@@ -169,8 +169,8 @@ data_020406d0: @ 0x020406d0
 data_020406d4: @ 0x020406d4
 	.word 0x0000010d
 
-	thumb_func_start Progress_SetField10E
-Progress_SetField10E: @ 0x020406d8
+	thumb_func_start Progress_SetHubVehicle
+Progress_SetHubVehicle: @ 0x020406d8
 	cmp r1, #0
 	beq .L020406e2
 	cmp r1, #2
@@ -190,8 +190,8 @@ data_020406f0: @ 0x020406f0
 data_020406f4: @ 0x020406f4
 	.word 0x0000010f
 
-	thumb_func_start Progress_GetField10E
-Progress_GetField10E: @ 0x020406f8
+	thumb_func_start Progress_GetHubVehicle
+Progress_GetHubVehicle: @ 0x020406f8
 	cmp r1, #0
 	beq .L02040702
 	cmp r1, #2
@@ -2271,32 +2271,32 @@ PlayTimer_Stop: @ 0x0204155c
 .L02041598:
 	ldr r0, data_020415f4 @ =0x020d3de8
 	adds r1, r4, #0
-	bl Progress_AddField40
+	bl Progress_AddGameTime
 	b .L020415ec
 .L020415a2:
 	ldr r0, data_020415f4 @ =0x020d3de8
 	adds r1, r4, #0
-	bl Progress_AddField44
+	bl Progress_AddRacingTime
 	b .L020415ec
 .L020415ac:
 	ldr r0, data_020415f4 @ =0x020d3de8
 	adds r1, r4, #0
-	bl Progress_AddField48
+	bl Progress_AddExploringTime
 	b .L020415ec
 .L020415b6:
 	ldr r0, data_020415f4 @ =0x020d3de8
 	adds r1, r4, #0
-	bl Progress_AddField4C
+	bl Progress_AddCarTime
 	b .L020415ec
 .L020415c0:
 	ldr r0, data_020415f4 @ =0x020d3de8
 	adds r1, r4, #0
-	bl Progress_AddField50
+	bl Progress_AddHovercraftTime
 	b .L020415ec
 .L020415ca:
 	ldr r0, data_020415f4 @ =0x020d3de8
 	adds r1, r4, #0
-	bl Progress_AddField54
+	bl Progress_AddPlaneTime
 	b .L020415ec
 .L020415d4:
 	bl Net_GetLocalPlayerId
@@ -5368,7 +5368,7 @@ SmokePuffBurst_Init: @ 0x02043070
 	movs r1, #1
 	adds r0, r4, #0
 	lsls r1, r1, #0xe
-	bl ParticleSystem_SetFieldBC
+	bl ParticleSystem_SetParticleSize
 	ldr r0, data_020430b8 @ =0x000009ee
 	bl Asset_GetThunk
 	adds r1, r0, #0
@@ -6051,7 +6051,7 @@ GoldenBalloon_Collect: @ 0x020435ac
 	ldr r0, data_02043630 @ =0x020d3de8
 	bl Progress_AddBalloon
 	ldr r0, data_02043630 @ =0x020d3de8
-	bl Progress_DecField26
+	bl Progress_DecUncollectedBalloons
 	bl Game_AutoSave
 	ldr r0, data_02043630 @ =0x020d3de8
 	bl Progress_GetBalloons
@@ -8160,7 +8160,7 @@ WishesScene_NameEntryEnter: @ 0x02044544
 	sub sp, #8
 	adds r4, r0, #0
 	ldr r0, data_02044590 @ =0x020d3de8
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #4
 	blt .L0204455c
 	adds r0, r4, #0
@@ -8209,7 +8209,7 @@ WishesScene_NameEntryUpdate: @ 0x020445a4
 	adds r5, r0, #0
 	bl sym_02107acc
 	ldr r0, data_02044844 @ =0x020d3de8
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #4
 	blt .L020445bc
 	bl Hud_Update
@@ -8231,7 +8231,7 @@ WishesScene_NameEntryUpdate: @ 0x020445a4
 	cmp r0, #0
 	beq .L02044604
 	ldr r0, data_02044844 @ =0x020d3de8
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #4
 	bge .L020445f0
 	bl Sound_PlayFail
@@ -8484,7 +8484,7 @@ WishesScene_NameEntryUpdate: @ 0x020445a4
 	cmp r0, #0
 	bne .L02044840
 	ldr r0, data_02044844 @ =0x020d3de8
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #4
 	bge .L02044826
 	adds r0, r5, #0

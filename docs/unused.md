@@ -274,10 +274,49 @@ not in any text table, unpacked asset or code module.
 
 ## Unused sound data
 
-See [`sound.md`](sound.md#unused-sound-data): two instrument banks for
-removed boss tunes (`BANK_BOSS_DEFEAT`, `BANK_BOSS_WIN`) plus two other
-unreferenced banks, and 23 music samples that no reachable instrument
-uses.
+Details and proofs in [`sound.md`](sound.md). A tune can only play if a
+scene definition preloads it (`Bgm_Play` refuses anything else), and a
+sound effect only if a reachable level's `.lev` list loads it, so
+"never loaded" below is proof of being unused.
+
+- **Sequences (10)**: `TUNE_BLANK` (0), `TUNE_BIG_DOOR` (8),
+  `TUNE_BOSS_TALK` (9), `TUNE_CONGA_PARTY2` (14), `TUNE_CONGA_1` (15),
+  `TUNE_END_SEQUENCE` (16), `TUNE_DOOR_CLSD` (83), `TUNE_FMV03_TAJ_TALK`
+  (88), plus the alias entries `TUNE_BEACH_02a` (96) and
+  `TUNE_WIZPIG_START2` (112). Proof: no `SceneDef` names them, and
+  `Bgm_Play` refuses sequences not preloaded from a `SceneDef`.
+- **Banks (11)**: never referenced -- `BANK_BGM` (1), `BANK_GENERIC` (7),
+  `BANK_BOSS_DEFEAT` (13), `BANK_BOSS_WIN` (16); only by unused tunes --
+  `BANK_BIG_DOOR` (9), `BANK_BOSS_TALK` (10), `BANK_CONGA_PARTY2` (17),
+  `BANK_CONGA_1` (18), `BANK_END_SEQUENCE` (19), `BANK_BLANK` (38),
+  `BANK_FMV03_TAJ_TALK` (51).
+- **Sound effects never loaded (40)**: 2 `SE_start_record`, 3
+  `SE_end_record`, 13 `SE_idle_01`, 16 `SE_chevy_eng_01`, 19
+  `SE_chevy_acl_lp`, 21 `SE_ferr_idle`, 22 `SE_ferr_eng_01`, 38
+  `SE_pillow_hit` (called by the unused cushion object), 59 `SE_waterfall`,
+  75 `SE_Unlucky`, 86 `SE_OK`, 90 `SE_KeepGoing`, 95 `SE_HiThereImTT`, 98
+  `SE_GoForIt`, 107 `SE_DiddyKongRacing`, 108 `SE_DoubleSpeed`, 114
+  `SE_YouCanDoThis`, 116-118 `SE_TT_OT_01`-`03`, 125 `SE_TT_Scream`, 127
+  `SE_BumperScream`, 143 `SE_DixieScream`, 151 `SE_DrumScream`, 159
+  `SE_KrunchScream`, 167 `SE_PipsiScream`, 175 `SE_TimberScream`, 183
+  `SE_TinyScream`, 191 `SE_TipTopScream`, 238 `SE_Rocket_Patrol`, 240-245
+  the six Wizpig taunts, 273 `SE_crash_01`, 274 `SE_crash_02`, 276
+  `SE_metal_lathe`, 277 `SE_crash_03`. Of these, 2, 3, 13, 16, 19, 21,
+  22, 38, 59, 75, 90, 95, 116-118, 125 and the screams exist only in
+  `SFXTESTLEVEL.lev`; 86, 98, 107, 108, 114, 277 also in other unreachable
+  test manifests; 238, 240-245, 273, 274, 276 in no manifest at all.
+- **Effects loaded but with no identified player (17, tentative)**: 0
+  `SE_accept_choice`, 1 `SE_go_back`, 5 `SE_gen_but_01`, 9 `SE_win_race`,
+  15 `SE_skid_02`, 62 `SE_ptero_cry`, 66 `SE_monorail`, 67
+  `SE_stone_rumble`, 135 `SE_DiddyScream`, 216 `SE_Taj_ComeWithMe`, 218
+  `SE_Taj_SelectAChallenge`, 220 `SE_Taj_WelcomeIWill`, 224
+  `SE_by_plane_01`, 235 `SE_Magna_Missile`, 236 `SE_Boost_Vortex`, 237
+  `SE_Trickster_Mine`, 239 `SE_Stealth_Shield`.
+- **`WAVE_SE` samples (42)**: 102, 263, 274 (in no effect's instruments)
+  and the 39 samples of never-loaded effects listed above.
+- **`GROUP_STATIC`**: empty group.
+- **Code**: `MusicChangeAction` (zone-triggered music change, vtable
+  `0x02095FA8` unreferenced).
 
 ## Overlay 6
 
@@ -319,7 +358,7 @@ annotated as they get named. Counts:
 | demo | arm7 | 9 / 1033 |
 | demo | arm9 | 18 / 714 |
 | proto | arm7 | 0 / 17 |
-| proto | arm9 | 13 / 271 |
+| proto | arm9 | 21 / 282 |
 <!-- unref:end -->
 
 Earlier revisions of this list named two error screens ("Communications
@@ -355,7 +394,7 @@ Nothing calls or points to these, so the decoder first left them as
   variants (`Collision_Filter*Unused`). The bit masks select which
   collision ranges a probe sees, so these are tests for surface
   combinations no object ended up using.
-- `MenuActor_EnterState44` (overlay 2, `0x020EAF48`): copies field
+- `MenuActor_EnterStateIdle` (overlay 2, `0x020EAF48`): copies field
   +0x194 to +0x20 and switches the object to the state at vtable
   offset 0x44.
 - Prototype soft-float compares (`0x020085B8`-`0x02008D73`): the May 2004

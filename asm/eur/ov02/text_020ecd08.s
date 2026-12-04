@@ -510,8 +510,8 @@ ov02_data_020ed0c0: @ 0x020ed0c0
 ov02_data_020ed0c4: @ 0x020ed0c4
 	.word 0x0000119d
 
-	thumb_func_start ResultsScene_Callback1
-ResultsScene_Callback1: @ 0x020ed0c8
+	thumb_func_start ResultsScene_OnChoiceMessage
+ResultsScene_OnChoiceMessage: @ 0x020ed0c8
 	ldrb r2, [r1, #1]
 	ldr r1, ov02_data_020ed0d0 @ =0x000006fc
 	str r2, [r0, r1]
@@ -1175,8 +1175,8 @@ ov02_data_020ed590: @ 0x020ed590
 ov02_data_020ed594: @ 0x020ed594
 	.word ov02_data_021031ec
 
-	thumb_func_start FrontEndKart_Callback1
-FrontEndKart_Callback1: @ 0x020ed598
+	thumb_func_start FrontEndKart_ExhaustNodeCallback
+FrontEndKart_ExhaustNodeCallback: @ 0x020ed598
 	push {r4, r5, lr}
 	sub sp, #0x64
 	adds r4, r2, #0
@@ -1600,7 +1600,7 @@ ov02_data_020ed8e4: @ 0x020ed8e4
 ov02_data_020ed8e8: @ 0x020ed8e8
 	.word 0x00000b33
 ov02_data_020ed8ec: @ 0x020ed8ec
-	.word FrontEndKart_Callback1
+	.word FrontEndKart_ExhaustNodeCallback
 
 	thumb_func_start FrontEndKart_Dtor
 FrontEndKart_Dtor: @ 0x020ed8f0
@@ -2096,8 +2096,8 @@ MenuActor_SetMessageEnabled: @ 0x020edca0
 .Lov02_020edcc2:
 	pop {r4, pc}
 
-	thumb_func_start MenuActor_EnterState44
-MenuActor_EnterState44: @ 0x020edcc4
+	thumb_func_start MenuActor_EnterStateIdle
+MenuActor_EnterStateIdle: @ 0x020edcc4
 	movs r1, #0x65
 	lsls r1, r1, #2
 	ldr r1, [r0, r1]
@@ -2205,8 +2205,8 @@ MenuActor_StateMoveOut: @ 0x020edd1c
 ov02_data_020edd8c: @ 0x020edd8c
 	.word ov02_data_02103284
 
-	thumb_func_start MenuActor_Callback1
-MenuActor_Callback1: @ 0x020edd90
+	thumb_func_start MenuActor_StateDone
+MenuActor_StateDone: @ 0x020edd90
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -2570,8 +2570,8 @@ PreviewVehicle_Draw: @ 0x020edfd8
 ov02_data_020ee070: @ 0x020ee070
 	.word 0x0000027a
 
-	thumb_func_start PreviewVehicle_Vfunc54
-PreviewVehicle_Vfunc54: @ 0x020ee074
+	thumb_func_start PreviewVehicle_SetVehicleLook
+PreviewVehicle_SetVehicleLook: @ 0x020ee074
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r3, #0xa2
@@ -3196,7 +3196,7 @@ PreviewHovercraft_Update: @ 0x020ee52c
 PreviewHovercraft_SetVehicleLook: @ 0x020ee550
 	push {r4, lr}
 	adds r4, r0, #0
-	bl PreviewVehicle_Vfunc54
+	bl PreviewVehicle_SetVehicleLook
 	adds r0, r4, #0
 	bl PreviewHovercraft_FreeTexture
 	adds r0, r4, #0
@@ -3944,11 +3944,11 @@ ov02_data_020eeb40: @ 0x020eeb40
 ov02_data_020eeb44: @ 0x020eeb44
 	.word 0x027e0bc0
 ov02_data_020eeb48: @ 0x020eeb48
-	.word MpJoinPage_Callback2
+	.word MpJoinPage_OnFriendDataMsg
 ov02_data_020eeb4c: @ 0x020eeb4c
-	.word MpJoinPage_Callback3
+	.word MpJoinPage_OnIconChunkMsg
 ov02_data_020eeb50: @ 0x020eeb50
-	.word MpJoinPage_Callback4
+	.word MpJoinPage_OnRaceOptionsMsg
 ov02_data_020eeb54: @ 0x020eeb54
 	.word 0x027e0ba4
 ov02_data_020eeb58: @ 0x020eeb58
@@ -4060,11 +4060,11 @@ ov02_data_020eec2c: @ 0x020eec2c
 ov02_data_020eec30: @ 0x020eec30
 	.word 0x027e0bc0
 ov02_data_020eec34: @ 0x020eec34
-	.word MpJoinPage_Callback2
+	.word MpJoinPage_OnFriendDataMsg
 ov02_data_020eec38: @ 0x020eec38
-	.word MpJoinPage_Callback3
+	.word MpJoinPage_OnIconChunkMsg
 ov02_data_020eec3c: @ 0x020eec3c
-	.word MpJoinPage_Callback4
+	.word MpJoinPage_OnRaceOptionsMsg
 ov02_data_020eec40: @ 0x020eec40
 	.word 0x027e0b88
 
@@ -4482,7 +4482,7 @@ ov02_data_020eef98: @ 0x020eef98
 ov02_data_020eef9c: @ 0x020eef9c
 	.word 0x00000916
 ov02_data_020eefa0: @ 0x020eefa0
-	.word MpJoinPage_Callback1
+	.word MpJoinPage_ScanFilter
 ov02_data_020eefa4: @ 0x020eefa4
 	.word 0x00000913
 ov02_data_020eefa8: @ 0x020eefa8
@@ -4910,7 +4910,7 @@ ov02_data_020ef2f8: @ 0x020ef2f8
 ov02_data_020ef2fc: @ 0x020ef2fc
 	.word 0x00004920
 ov02_data_020ef300: @ 0x020ef300
-	.word MpJoinPage_Callback1
+	.word MpJoinPage_ScanFilter
 ov02_data_020ef304: @ 0x020ef304
 	.word 0x000007c6
 ov02_data_020ef308: @ 0x020ef308
@@ -6083,8 +6083,8 @@ MpJoinPage_IsHostNew: @ 0x020efbc8
 ov02_data_020efc04: @ 0x020efc04
 	.word 0x00004920
 
-	thumb_func_start MpJoinPage_Callback1
-MpJoinPage_Callback1: @ 0x020efc08
+	thumb_func_start MpJoinPage_ScanFilter
+MpJoinPage_ScanFilter: @ 0x020efc08
 	push {r4, lr}
 	movs r2, #0x1a
 	ldrsh r2, [r0, r2]
@@ -6127,8 +6127,8 @@ MpJoinPage_Callback1: @ 0x020efc08
 ov02_data_020efc4c: @ 0x020efc4c
 	.word 0x027e0b9c
 
-	thumb_func_start MpJoinPage_Callback2
-MpJoinPage_Callback2: @ 0x020efc50
+	thumb_func_start MpJoinPage_OnFriendDataMsg
+MpJoinPage_OnFriendDataMsg: @ 0x020efc50
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	adds r5, r1, #0
@@ -6214,8 +6214,8 @@ ov02_data_020efcf4: @ 0x020efcf4
 ov02_data_020efcf8: @ 0x020efcf8
 	.word 0x027e0b9c
 
-	thumb_func_start MpJoinPage_Callback3
-MpJoinPage_Callback3: @ 0x020efcfc
+	thumb_func_start MpJoinPage_OnIconChunkMsg
+MpJoinPage_OnIconChunkMsg: @ 0x020efcfc
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	adds r5, r0, #0
@@ -6266,8 +6266,8 @@ ov02_data_020efd60: @ 0x020efd60
 ov02_data_020efd64: @ 0x020efd64
 	.word 0x00005948
 
-	thumb_func_start MpJoinPage_Callback4
-MpJoinPage_Callback4: @ 0x020efd68
+	thumb_func_start MpJoinPage_OnRaceOptionsMsg
+MpJoinPage_OnRaceOptionsMsg: @ 0x020efd68
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r2, [r1, #0xc]
@@ -7021,9 +7021,9 @@ ov02_data_020f0338: @ 0x020f0338
 ov02_data_020f033c: @ 0x020f033c
 	.word 0x027e0bc0
 ov02_data_020f0340: @ 0x020f0340
-	.word MpTrackPage_Callback1
+	.word MpTrackPage_OnNavigateMsg
 ov02_data_020f0344: @ 0x020f0344
-	.word MpTrackPage_Callback2
+	.word MpTrackPage_OnTrackMsg
 ov02_data_020f0348: @ 0x020f0348
 	.word 0x00004930
 ov02_data_020f034c: @ 0x020f034c
@@ -7101,9 +7101,9 @@ ov02_data_020f03e8: @ 0x020f03e8
 ov02_data_020f03ec: @ 0x020f03ec
 	.word 0x027e0bc0
 ov02_data_020f03f0: @ 0x020f03f0
-	.word MpTrackPage_Callback1
+	.word MpTrackPage_OnNavigateMsg
 ov02_data_020f03f4: @ 0x020f03f4
-	.word MpTrackPage_Callback2
+	.word MpTrackPage_OnTrackMsg
 ov02_data_020f03f8: @ 0x020f03f8
 	.word 0x027e0b8c
 

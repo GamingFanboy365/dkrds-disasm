@@ -358,13 +358,13 @@ data_02038744: @ 0x02038744
 data_02038748: @ 0x02038748
 	.word 0x00000177
 
-	thumb_func_start Racer_VfuncF4
-Racer_VfuncF4: @ 0x0203874c
+	thumb_func_start Racer_UpdateControllerInput
+Racer_UpdateControllerInput: @ 0x0203874c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Racer_VfuncCC
-Racer_VfuncCC: @ 0x02038750
+	thumb_func_start Racer_UpdateLogic
+Racer_UpdateLogic: @ 0x02038750
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020388b0 @ =0x00000828
@@ -1286,8 +1286,8 @@ data_02038e4c: @ 0x02038e4c
 data_02038e50: @ 0x02038e50
 	.word 0x00000666
 
-	thumb_func_start Racer_VfuncC8Impl
-Racer_VfuncC8Impl: @ 0x02038e54
+	thumb_func_start Racer_UpdateAttachedEffectsImpl
+Racer_UpdateAttachedEffectsImpl: @ 0x02038e54
 	push {r3, r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -1990,8 +1990,8 @@ data_020392f4: @ 0x020392f4
 data_020393b8: @ 0x020393b8
 	.word 0x027e0ba8
 
-	thumb_func_start Racer_VfuncD0
-Racer_VfuncD0: @ 0x020393bc
+	thumb_func_start Racer_UpdateVehiclePhysics
+Racer_UpdateVehiclePhysics: @ 0x020393bc
 	bx lr
 	.byte 0x00, 0x00
 
@@ -2286,8 +2286,8 @@ data_020395ec: @ 0x020395ec
 data_020395f0: @ 0x020395f0
 	.word 0x0000080c
 
-	thumb_func_start Racer_Vfunc3C
-Racer_Vfunc3C: @ 0x020395f4
+	thumb_func_start Racer_ApplyStatModifiers
+Racer_ApplyStatModifiers: @ 0x020395f4
 	bx lr
 	.byte 0x00, 0x00
 
@@ -2365,8 +2365,8 @@ data_0203967c: @ 0x0203967c
 data_02039680: @ 0x02039680
 	.word 0x000004cd
 
-	thumb_func_start Racer_Vfunc10
-Racer_Vfunc10: @ 0x02039684
+	thumb_func_start Racer_SetPositionFromCollider
+Racer_SetPositionFromCollider: @ 0x02039684
 	push {r4, lr}
 	movs r3, #0x4a
 	adds r4, r0, #0
@@ -2688,8 +2688,8 @@ data_02039900: @ 0x02039900
 data_02039904: @ 0x02039904
 	.word 0x027e0bd0
 
-	thumb_func_start Racer_Vfunc14
-Racer_Vfunc14: @ 0x02039908
+	thumb_func_start Racer_OnCollide
+Racer_OnCollide: @ 0x02039908
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x60
 	adds r5, r1, #0
@@ -3708,8 +3708,8 @@ Racer_PlayChainHitSE: @ 0x0203a0d8
 .L0203a13a:
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start Racer_VfuncDC
-Racer_VfuncDC: @ 0x0203a13c
+	thumb_func_start Racer_UpdateSurfaceDust
+Racer_UpdateSurfaceDust: @ 0x0203a13c
 	push {r3, r4, lr}
 	sub sp, #0x1c
 	adds r4, r0, #0
@@ -4163,8 +4163,8 @@ data_0203a4cc: @ 0x0203a4cc
 data_0203a4d0: @ 0x0203a4d0
 	.word 0x00000708
 
-	thumb_func_start Racer_VfuncD4
-Racer_VfuncD4: @ 0x0203a4d4
+	thumb_func_start Racer_UpdateEngineSound
+Racer_UpdateEngineSound: @ 0x0203a4d4
 	bx lr
 	.byte 0x00, 0x00
 
@@ -4299,8 +4299,8 @@ data_0203a5d8: @ 0x0203a5d8
 data_0203a5dc: @ 0x0203a5dc
 	.word 0x00000898
 
-	thumb_func_start Racer_VfuncE8
-Racer_VfuncE8: @ 0x0203a5e0
+	thumb_func_start Racer_UpdateCollisionMass
+Racer_UpdateCollisionMass: @ 0x0203a5e0
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, #0xb4
@@ -4330,8 +4330,8 @@ Racer_VfuncE8: @ 0x0203a5e0
 data_0203a614: @ 0x0203a614
 	.word 0x000004c4
 
-	thumb_func_start Racer_VfuncC0
-Racer_VfuncC0: @ 0x0203a618
+	thumb_func_start Racer_CalcSpeeds
+Racer_CalcSpeeds: @ 0x0203a618
 	push {r3, r4, lr}
 	sub sp, #0x4c
 	adds r4, r0, #0
@@ -4403,8 +4403,8 @@ data_0203a6b0: @ 0x0203a6b0
 data_0203a6b4: @ 0x0203a6b4
 	.word 0x0000058c
 
-	thumb_func_start Racer_VfuncD8
-Racer_VfuncD8: @ 0x0203a6b8
+	thumb_func_start Racer_UpdateSkidDust
+Racer_UpdateSkidDust: @ 0x0203a6b8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -4718,8 +4718,8 @@ data_0203a90c: @ 0x0203a90c
 data_0203a910: @ 0x0203a910
 	.word 0x00000634
 
-	thumb_func_start Racer_VfuncA4
-Racer_VfuncA4: @ 0x0203a914
+	thumb_func_start Racer_GetBoundsSize
+Racer_GetBoundsSize: @ 0x0203a914
 	movs r0, #1
 	lsls r0, r0, #0xc
 	str r0, [r1]
@@ -4798,8 +4798,8 @@ data_0203a9a4: @ 0x0203a9a4
 data_0203a9a8: @ 0x0203a9a8
 	.word 0x027e0bec
 
-	thumb_func_start Racer_VfuncE4
-Racer_VfuncE4: @ 0x0203a9ac
+	thumb_func_start Racer_CalcPitchRoll
+Racer_CalcPitchRoll: @ 0x0203a9ac
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	adds r5, r1, #0
@@ -4833,8 +4833,8 @@ Racer_VfuncE4: @ 0x0203a9ac
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start Racer_VfuncA0
-Racer_VfuncA0: @ 0x0203a9f8
+	thumb_func_start Racer_GetWheelRadius
+Racer_GetWheelRadius: @ 0x0203a9f8
 	ldr r0, data_0203a9fc @ =0x00000429
 	bx lr
 data_0203a9fc: @ 0x0203a9fc
@@ -6578,8 +6578,8 @@ data_0203b6c8: @ 0x0203b6c8
 data_0203b6cc: @ 0x0203b6cc
 	.word 0xffffb000
 
-	thumb_func_start Racer_VfuncAC
-Racer_VfuncAC: @ 0x0203b6d0
+	thumb_func_start Racer_CalcGroundAxes
+Racer_CalcGroundAxes: @ 0x0203b6d0
 	push {r4, r5, r6, lr}
 	sub sp, #0x18
 	adds r5, r1, #0
@@ -6617,8 +6617,8 @@ Racer_VfuncAC: @ 0x0203b6d0
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start Racer_VfuncA8
-Racer_VfuncA8: @ 0x0203b724
+	thumb_func_start Racer_CalcWheelAxes
+Racer_CalcWheelAxes: @ 0x0203b724
 	push {r4, r5, r6, lr}
 	sub sp, #0x18
 	adds r5, r1, #0
@@ -6656,8 +6656,8 @@ Racer_VfuncA8: @ 0x0203b724
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start Racer_VfuncB4
-Racer_VfuncB4: @ 0x0203b778
+	thumb_func_start Racer_UpdateWheelSpring
+Racer_UpdateWheelSpring: @ 0x0203b778
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, data_0203b7fc @ =0x027e0bd0
@@ -6741,8 +6741,8 @@ data_0203b814: @ 0x0203b814
 data_0203b818: @ 0x0203b818
 	.word 0x00000548
 
-	thumb_func_start Racer_VfuncB0
-Racer_VfuncB0: @ 0x0203b81c
+	thumb_func_start Racer_UpdateSuspension
+Racer_UpdateSuspension: @ 0x0203b81c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r4, r2, #0
@@ -7097,8 +7097,8 @@ Racer_CopyGhostNameToPlayer: @ 0x0203ba6c
 data_0203ba88: @ 0x0203ba88
 	.word 0x020d0ee0
 
-	thumb_func_start Racer_Vfunc6C
-Racer_Vfunc6C: @ 0x0203ba8c
+	thumb_func_start Racer_SendNetState
+Racer_SendNetState: @ 0x0203ba8c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x6c
 	adds r5, r0, #0
@@ -7545,8 +7545,8 @@ data_0203bdd4: @ 0x0203bdd4
 data_0203bdd8: @ 0x0203bdd8
 	.word 0x027e0ba4
 
-	thumb_func_start Racer_Vfunc70
-Racer_Vfunc70: @ 0x0203bddc
+	thumb_func_start Racer_SendNetControls
+Racer_SendNetControls: @ 0x0203bddc
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x44
 	adds r4, r2, #0
@@ -7731,8 +7731,8 @@ data_0203bf28: @ 0x0203bf28
 data_0203bf2c: @ 0x0203bf2c
 	.word 0x0000ffff
 
-	thumb_func_start Racer_VfuncBC
-Racer_VfuncBC: @ 0x0203bf30
+	thumb_func_start Racer_SlideAlongWall
+Racer_SlideAlongWall: @ 0x0203bf30
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r4, r2, #0
@@ -7888,12 +7888,12 @@ Racer_IsEngineSoundEnabled: @ 0x0203c04c
 data_0203c054: @ 0x0203c054
 	.word 0x000007e4
 
-	thumb_func_start Racer_VfuncC8
-Racer_VfuncC8: @ 0x0203c058
+	thumb_func_start Racer_UpdateAttachedEffects
+Racer_UpdateAttachedEffects: @ 0x0203c058
 	ldr r3, data_0203c05c @ =0x02038e55
 	bx r3
 data_0203c05c: @ 0x0203c05c
-	.word Racer_VfuncC8Impl
+	.word Racer_UpdateAttachedEffectsImpl
 
 	thumb_func_start SceneBase_EmptyHook
 SceneBase_EmptyHook: @ 0x0203c060
@@ -8002,8 +8002,8 @@ Racer_HasShield: @ 0x0203c0ec
 data_0203c10c: @ 0x0203c10c
 	.word 0x0000065c
 
-	thumb_func_start Racer_VfuncF0
-Racer_VfuncF0: @ 0x0203c110
+	thumb_func_start Racer_UpdateCharacterAnim
+Racer_UpdateCharacterAnim: @ 0x0203c110
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r5, data_0203c298 @ =0x00000708
 	adds r4, r0, #0
@@ -8212,8 +8212,8 @@ data_0203c2a0: @ 0x0203c2a0
 data_0203c2a4: @ 0x0203c2a4
 	.word 0x000008a4
 
-	thumb_func_start Racer_Vfunc5C
-Racer_Vfunc5C: @ 0x0203c2a8
+	thumb_func_start Racer_PlayCharacterAnim
+Racer_PlayCharacterAnim: @ 0x0203c2a8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	movs r5, #0

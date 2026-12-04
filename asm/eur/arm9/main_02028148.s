@@ -329,7 +329,7 @@ FallingCoconuts_Init: @ 0x020283a0
 	beq .L020283e4
 	ldr r1, data_020283e8 @ =0x00000666
 	adds r0, r4, #0
-	bl ParticleSystem_SetFieldBC
+	bl ParticleSystem_SetParticleSize
 	ldr r0, data_020283ec @ =0x000008db
 	bl Asset_GetThunk
 	adds r1, r0, #0
@@ -423,7 +423,7 @@ FallingLeaves_Init: @ 0x02028454
 	movs r1, #2
 	ldr r0, [sp]
 	lsls r1, r1, #0xa
-	bl ParticleSystem_SetFieldBC
+	bl ParticleSystem_SetParticleSize
 	ldr r0, data_02028518 @ =0x000008dc
 	bl Asset_GetThunk
 	adds r1, r0, #0
@@ -688,7 +688,7 @@ FallingSnow_Init: @ 0x02028670
 	movs r1, #2
 	adds r0, r4, #0
 	lsls r1, r1, #0xa
-	bl ParticleSystem_SetFieldBC
+	bl ParticleSystem_SetParticleSize
 	ldr r0, data_020286b8 @ =0x000008dd
 	bl Asset_GetThunk
 	adds r1, r0, #0
@@ -1598,8 +1598,8 @@ data_02028d34: @ 0x02028d34
 data_02028d38: @ 0x02028d38
 	.word 0x0000ffff
 
-	thumb_func_start BubbleTrap_Vfunc1C
-BubbleTrap_Vfunc1C: @ 0x02028d3c
+	thumb_func_start BubbleTrap_HandleMessage
+BubbleTrap_HandleMessage: @ 0x02028d3c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r4, r1, #0
@@ -1705,8 +1705,8 @@ data_02028e10: @ 0x02028e10
 data_02028e14: @ 0x02028e14
 	.word 0x0000ffff
 
-	thumb_func_start BubbleTrap_State1
-BubbleTrap_State1: @ 0x02028e18
+	thumb_func_start BubbleTrap_StateGrow
+BubbleTrap_StateGrow: @ 0x02028e18
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x43
@@ -1789,13 +1789,13 @@ data_02028ec4: @ 0x02028ec4
 data_02028ec8: @ 0x02028ec8
 	.word data_02098614
 
-	thumb_func_start BubbleTrap_State2
-BubbleTrap_State2: @ 0x02028ecc
+	thumb_func_start BubbleTrap_StateIdle
+BubbleTrap_StateIdle: @ 0x02028ecc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start BubbleTrap_State4
-BubbleTrap_State4: @ 0x02028ed0
+	thumb_func_start BubbleTrap_StateHoldRacer
+BubbleTrap_StateHoldRacer: @ 0x02028ed0
 	push {r3, r4, lr}
 	sub sp, #4
 	movs r2, #0x42
@@ -1851,8 +1851,8 @@ data_02028f34: @ 0x02028f34
 data_02028f38: @ 0x02028f38
 	.word data_0209860c
 
-	thumb_func_start BubbleTrap_State3
-BubbleTrap_State3: @ 0x02028f3c
+	thumb_func_start BubbleTrap_StatePop
+BubbleTrap_StatePop: @ 0x02028f3c
 	ldr r3, data_02028f40 @ =0x02028f45
 	bx r3
 data_02028f40: @ 0x02028f40
@@ -1951,7 +1951,7 @@ BubblePopSplash_Init: @ 0x02028fac
 	bl ParticleSystem_InitParticles
 	ldr r1, data_02029048 @ =0x00000333
 	adds r0, r4, #0
-	bl ParticleSystem_SetFieldBC
+	bl ParticleSystem_SetParticleSize
 	ldr r0, data_0202904c @ =0x00000feb
 	bl Asset_GetThunk
 	adds r1, r0, #0
@@ -2143,8 +2143,8 @@ data_02029170: @ 0x02029170
 data_02029174: @ 0x02029174
 	.word BubbleTrap_OnRacerHit
 
-	thumb_func_start CarRacer_VfuncFC
-CarRacer_VfuncFC: @ 0x02029178
+	thumb_func_start CarRacer_GetWheelAttachIndex
+CarRacer_GetWheelAttachIndex: @ 0x02029178
 	ldr r0, data_02029180 @ =0x020986ec
 	lsls r1, r1, #2
 	ldr r0, [r0, r1]
@@ -2260,8 +2260,8 @@ data_0202924c: @ 0x0202924c
 data_02029250: @ 0x02029250
 	.word 0x00001028
 
-	thumb_func_start CarRacer_VfuncA4
-CarRacer_VfuncA4: @ 0x02029254
+	thumb_func_start CarRacer_GetBoundsSize
+CarRacer_GetBoundsSize: @ 0x02029254
 	movs r0, #1
 	lsls r0, r0, #0xc
 	str r0, [r1]
@@ -2275,11 +2275,11 @@ CarRacer_VfuncA4: @ 0x02029254
 data_02029268: @ 0x02029268
 	.word 0x00000e66
 
-	thumb_func_start CarRacer_Vfunc88
-CarRacer_Vfunc88: @ 0x0202926c
+	thumb_func_start CarRacer_InitColliders
+CarRacer_InitColliders: @ 0x0202926c
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	bl Racer_Vfunc88
+	bl Racer_InitColliders
 	movs r0, #0x4a
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -2302,8 +2302,8 @@ CarRacer_Vfunc88: @ 0x0202926c
 	blt .L0202928a
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start CarRacer_Vfunc84
-CarRacer_Vfunc84: @ 0x0202929c
+	thumb_func_start CarRacer_SpawnEffects
+CarRacer_SpawnEffects: @ 0x0202929c
 	push {r4, lr}
 	sub sp, #8
 	movs r1, #0x99
@@ -2314,7 +2314,7 @@ CarRacer_Vfunc84: @ 0x0202929c
 	movs r2, #0
 	adds3 r1, r1, 4
 	str r2, [r4, r1]
-	bl Racer_Vfunc84
+	bl Racer_SpawnEffects
 	adds r0, r4, #0
 	bl Racer_IsLocalPlayer
 	cmp r0, #0
@@ -2341,8 +2341,8 @@ data_020292e0: @ 0x020292e0
 data_020292e4: @ 0x020292e4
 	.word 0x027e0ba4
 
-	thumb_func_start CarRacer_Vfunc80
-CarRacer_Vfunc80: @ 0x020292e8
+	thumb_func_start CarRacer_LoadModels
+CarRacer_LoadModels: @ 0x020292e8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Racer_GetCharacterAssets
@@ -2451,8 +2451,8 @@ CarRacer_CreateCamera: @ 0x02029374
 data_020293d0: @ 0x020293d0
 	.word 0x027e0bf0
 
-	thumb_func_start CarRacer_Vfunc3C
-CarRacer_Vfunc3C: @ 0x020293d4
+	thumb_func_start CarRacer_ApplyStatModifiers
+CarRacer_ApplyStatModifiers: @ 0x020293d4
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r2, #0
@@ -2529,8 +2529,8 @@ CarRacer_Vfunc3C: @ 0x020293d4
 data_02029464: @ 0x02029464
 	.word 0x0000103c
 
-	thumb_func_start CarRacer_Vfunc7C
-CarRacer_Vfunc7C: @ 0x02029468
+	thumb_func_start CarRacer_InitStats
+CarRacer_InitStats: @ 0x02029468
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	bl CarRacer_InitWheelTextures
@@ -2924,19 +2924,19 @@ data_02029760: @ 0x02029760
 data_02029764: @ 0x02029764
 	.word 0x000006d8
 
-	thumb_func_start CarRacer_VfuncCC
-CarRacer_VfuncCC: @ 0x02029768
+	thumb_func_start CarRacer_UpdateLogic
+CarRacer_UpdateLogic: @ 0x02029768
 	ldr r3, data_0202976c @ =0x02038a7d
 	bx r3
 data_0202976c: @ 0x0202976c
-	.word Racer_VfuncCC
+	.word Racer_UpdateLogic
 
-	thumb_func_start CarRacer_Vfunc68
-CarRacer_Vfunc68: @ 0x02029770
+	thumb_func_start CarRacer_StartSlip
+CarRacer_StartSlip: @ 0x02029770
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r2, #0
-	bl Racer_Vfunc68
+	bl Racer_StartSlip
 	cmp r4, #0
 	beq .L02029784
 	movs r1, #1
@@ -2952,8 +2952,8 @@ CarRacer_Vfunc68: @ 0x02029770
 data_02029790: @ 0x02029790
 	.word 0xfffff000
 
-	thumb_func_start CarRacer_VfuncF0
-CarRacer_VfuncF0: @ 0x02029794
+	thumb_func_start CarRacer_UpdateCharacterAnim
+CarRacer_UpdateCharacterAnim: @ 0x02029794
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r1, r5, #0
@@ -3015,7 +3015,7 @@ CarRacer_VfuncF0: @ 0x02029794
 	b .L0202980c
 .L02029806:
 	adds r0, r5, #0
-	bl Racer_VfuncF0
+	bl Racer_UpdateCharacterAnim
 .L0202980c:
 	cmp r4, #0
 	bne .L020297c8
@@ -3266,8 +3266,8 @@ data_020299fc: @ 0x020299fc
 data_02029a00: @ 0x02029a00
 	.word 0x00000175
 
-	thumb_func_start CarRacer_Vfunc4C
-CarRacer_Vfunc4C: @ 0x02029a04
+	thumb_func_start CarRacer_ReleaseEngineSoundSlot
+CarRacer_ReleaseEngineSoundSlot: @ 0x02029a04
 	push {r3, r4}
 	ldr r1, data_02029a38 @ =0x000007e4
 	ldrb r1, [r0, r1]
@@ -3306,8 +3306,8 @@ data_02029a40: @ 0x02029a40
 data_02029a44: @ 0x02029a44
 	.word 0x020d4310
 
-	thumb_func_start CarRacer_Vfunc50
-CarRacer_Vfunc50: @ 0x02029a48
+	thumb_func_start CarRacer_AcquireEngineSoundSlot
+CarRacer_AcquireEngineSoundSlot: @ 0x02029a48
 	push {r4, r5, r6, lr}
 	adds r4, r0, #0
 	ldr r5, [r4, #0x10]
@@ -3400,8 +3400,8 @@ data_02029aec: @ 0x02029aec
 data_02029af0: @ 0x02029af0
 	.word data_02098704
 
-	thumb_func_start CarRacer_VfuncD4
-CarRacer_VfuncD4: @ 0x02029af4
+	thumb_func_start CarRacer_UpdateEngineSound
+CarRacer_UpdateEngineSound: @ 0x02029af4
 	push {r4, r5, r6, lr}
 	sub sp, #0x40
 	adds r5, r0, #0
@@ -3989,12 +3989,12 @@ CarRacer_UpdateObj113Emitter: @ 0x02029e78
 data_02029f78: @ 0x02029f78
 	.word 0x00000628
 
-	thumb_func_start CarRacer_Vfunc14
-CarRacer_Vfunc14: @ 0x02029f7c
+	thumb_func_start CarRacer_OnCollide
+CarRacer_OnCollide: @ 0x02029f7c
 	ldr r3, data_02029f80 @ =0x02039c35
 	bx r3
 data_02029f80: @ 0x02029f80
-	.word Racer_Vfunc14
+	.word Racer_OnCollide
 
 	thumb_func_start CarRacer_AddWheelAngle
 CarRacer_AddWheelAngle: @ 0x02029f84
@@ -4673,18 +4673,18 @@ data_0202a4e0: @ 0x0202a4e0
 data_0202a4e4: @ 0x0202a4e4
 	.word 0x0000017b
 
-	thumb_func_start CarRacer_VfuncA0
-CarRacer_VfuncA0: @ 0x0202a4e8
+	thumb_func_start CarRacer_GetWheelRadius
+CarRacer_GetWheelRadius: @ 0x0202a4e8
 	movs r0, #0x85
 	lsls r0, r0, #2
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start CarRacer_VfuncE0
-CarRacer_VfuncE0: @ 0x0202a4f0
+	thumb_func_start CarRacer_MoveAndCollide
+CarRacer_MoveAndCollide: @ 0x0202a4f0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	blx Racer_VfuncE0
+	blx Racer_MoveAndCollide
 	movs r2, #0x5a
 	lsls r2, r2, #2
 	ldr r0, data_0202a638 @ =0x0000082c
@@ -4887,15 +4887,15 @@ data_0202a660: @ 0x0202a660
 data_0202a664: @ 0x0202a664
 	.word 0x00000333
 
-	thumb_func_start CarRacer_VfuncB8
-CarRacer_VfuncB8: @ 0x0202a668
+	thumb_func_start CarRacer_GetCollisionFilter
+CarRacer_GetCollisionFilter: @ 0x0202a668
 	ldr r0, data_0202a66c @ =0x01fff79c
 	bx lr
 data_0202a66c: @ 0x0202a66c
 	.word Collision_FilterCar
 
-	thumb_func_start CarRacer_VfuncEC
-CarRacer_VfuncEC: @ 0x0202a670
+	thumb_func_start CarRacer_GetSteerAnimTime
+CarRacer_GetSteerAnimTime: @ 0x0202a670
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -4935,11 +4935,11 @@ CarRacer_SetFields1F8FromD4: @ 0x0202a69c
 	str r2, [r0, r1]
 	bx lr
 
-	thumb_func_start CarRacer_Vfunc54
-CarRacer_Vfunc54: @ 0x0202a6bc
+	thumb_func_start CarRacer_ResetEffects
+CarRacer_ResetEffects: @ 0x0202a6bc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Racer_Vfunc54
+	bl Racer_ResetEffects
 	movs r3, #0
 	ldr r0, data_0202a6e0 @ =0x0000102c
 	adds r2, r3, #0
@@ -4960,13 +4960,13 @@ data_0202a6e0: @ 0x0202a6e0
 data_0202a6e4: @ 0x0202a6e4
 	.word 0x000008f4
 
-	thumb_func_start Racer_Vfunc78
-Racer_Vfunc78: @ 0x0202a6e8
+	thumb_func_start Racer_GetAiNodeIdMax
+Racer_GetAiNodeIdMax: @ 0x0202a6e8
 	movs r0, #0x63
 	bx lr
 
-	thumb_func_start Racer_Vfunc74
-Racer_Vfunc74: @ 0x0202a6ec
+	thumb_func_start Racer_GetAiNodeIdMin
+Racer_GetAiNodeIdMin: @ 0x0202a6ec
 	movs r0, #0
 	bx lr
 
@@ -4975,8 +4975,8 @@ Racer_Vfunc48: @ 0x0202a6f0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Racer_Vfunc44
-Racer_Vfunc44: @ 0x0202a6f4
+	thumb_func_start Racer_ClearVelocity
+Racer_ClearVelocity: @ 0x0202a6f4
 	movs r2, #0x56
 	lsls r2, r2, #2
 	movs r3, #0
@@ -4988,8 +4988,8 @@ Racer_Vfunc44: @ 0x0202a6f4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start CarRacer_Vfunc40
-CarRacer_Vfunc40: @ 0x0202a708
+	thumb_func_start CarRacer_SetAiSpeed
+CarRacer_SetAiSpeed: @ 0x0202a708
 	ldr r2, data_0202a710 @ =0x00001030
 	str r1, [r0, r2]
 	bx lr
@@ -4997,29 +4997,29 @@ CarRacer_Vfunc40: @ 0x0202a708
 data_0202a710: @ 0x0202a710
 	.word 0x00001030
 
-	thumb_func_start CarRacer_Vfunc9C
-CarRacer_Vfunc9C: @ 0x0202a714
+	thumb_func_start CarRacer_GetWorldSphereRadius
+CarRacer_GetWorldSphereRadius: @ 0x0202a714
 	ldr r0, data_0202a718 @ =0x00000785
 	bx lr
 data_0202a718: @ 0x0202a718
 	.word 0x00000785
 
-	thumb_func_start CarRacer_Vfunc98
-CarRacer_Vfunc98: @ 0x0202a71c
+	thumb_func_start CarRacer_GetCollider534Radius
+CarRacer_GetCollider534Radius: @ 0x0202a71c
 	ldr r0, data_0202a720 @ =0x00000666
 	bx lr
 data_0202a720: @ 0x0202a720
 	.word 0x00000666
 
-	thumb_func_start CarRacer_Vfunc94
-CarRacer_Vfunc94: @ 0x0202a724
+	thumb_func_start CarRacer_GetCollider4E4Radius
+CarRacer_GetCollider4E4Radius: @ 0x0202a724
 	ldr r0, data_0202a728 @ =0x000004cd
 	bx lr
 data_0202a728: @ 0x0202a728
 	.word 0x000004cd
 
-	thumb_func_start CarRacer_Vfunc90
-CarRacer_Vfunc90: @ 0x0202a72c
+	thumb_func_start CarRacer_GetBodyColliderRadius
+CarRacer_GetBodyColliderRadius: @ 0x0202a72c
 	ldr r0, data_0202a730 @ =0x00000666
 	bx lr
 data_0202a730: @ 0x0202a730
@@ -5042,8 +5042,8 @@ data_0202a748: @ 0x0202a748
 data_0202a74c: @ 0x0202a74c
 	.word CarRacer_Draw
 
-	thumb_func_start CarRacer_VfuncD0
-CarRacer_VfuncD0: @ 0x0202a750
+	thumb_func_start CarRacer_UpdateVehiclePhysics
+CarRacer_UpdateVehiclePhysics: @ 0x0202a750
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x17c
 	ldr r1, data_0202aa3c @ =0x00000598
@@ -7237,12 +7237,12 @@ Banana_DtorBase: @ 0x0202b83c
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Banana_Vfunc14
-Banana_Vfunc14: @ 0x0202b850
+	thumb_func_start Banana_OnCollide
+Banana_OnCollide: @ 0x0202b850
 	ldr r3, data_0202b854 @ =0x020305d1
 	bx r3
 data_0202b854: @ 0x0202b854
-	.word TrackItem_Vfunc14
+	.word TrackItem_OnCollide
 
 	thumb_func_start Banana_OnRacerHit
 Banana_OnRacerHit: @ 0x0202b858
@@ -7311,7 +7311,7 @@ Banana_OnRacerHit: @ 0x0202b858
 	bne .L0202b8da
 	ldr r0, data_0202b8e8 @ =0x020d3de8
 	movs r1, #1
-	bl Progress_AddField28
+	bl Progress_AddCoins
 .L0202b8da:
 	pop {r3, r4, r5, pc}
 data_0202b8dc: @ 0x0202b8dc
@@ -7323,8 +7323,8 @@ data_0202b8e4: @ 0x0202b8e4
 data_0202b8e8: @ 0x0202b8e8
 	.word 0x020d3de8
 
-	thumb_func_start Banana_State1
-Banana_State1: @ 0x0202b8ec
+	thumb_func_start Banana_StateIdle
+Banana_StateIdle: @ 0x0202b8ec
 	bx lr
 	.byte 0x00, 0x00
 
@@ -7477,12 +7477,12 @@ HubCoin_Collect: @ 0x0202b9ac
 .L0202ba08:
 	ldr r0, data_0202ba48 @ =0x020d3de8
 	movs r1, #1
-	bl Progress_AddField28
+	bl Progress_AddCoins
 	ldr r0, data_0202ba4c @ =0x020d3528
 	movs r1, #1
 	strb r1, [r0]
 	ldr r0, data_0202ba48 @ =0x020d3de8
-	bl Progress_GetField28
+	bl Progress_GetCoins
 	adds r2, r0, #0
 	movs r0, #0xb
 	movs r1, #0
@@ -7518,8 +7518,8 @@ HubCoin_SetVelocityXZ: @ 0x0202ba54
 	str r2, [r0, r3]
 	bx lr
 
-	thumb_func_start Banana_State3
-Banana_State3: @ 0x0202ba60
+	thumb_func_start Banana_StateFall
+Banana_StateFall: @ 0x0202ba60
 	push {r4, lr}
 	sub sp, #0x20
 	adds r4, r0, #0
@@ -7628,8 +7628,8 @@ data_0202bb34: @ 0x0202bb34
 data_0202bb38: @ 0x0202bb38
 	.word 0x027e0bbc
 
-	thumb_func_start Banana_State4
-Banana_State4: @ 0x0202bb3c
+	thumb_func_start Banana_StateWaitDespawn
+Banana_StateWaitDespawn: @ 0x0202bb3c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -7758,8 +7758,8 @@ data_0202bc18: @ 0x0202bc18
 data_0202bc1c: @ 0x0202bc1c
 	.word HubCoin_Draw
 
-	thumb_func_start thunk_Banana_Vfunc14
-thunk_Banana_Vfunc14: @ 0x0202bc20
+	thumb_func_start thunk_Banana_OnCollide
+thunk_Banana_OnCollide: @ 0x0202bc20
 	push {r2}
 	ldr r2, data_0202bc34 @ =0xffffff5c
 	adds r0, r2, r0
@@ -7773,7 +7773,7 @@ thunk_Banana_Vfunc14: @ 0x0202bc20
 data_0202bc34: @ 0x0202bc34
 	.word 0xffffff5c
 data_0202bc38: @ 0x0202bc38
-	.word Banana_Vfunc14
+	.word Banana_OnCollide
 
 	thumb_func_start thunk_HubCoin_Draw_2
 thunk_HubCoin_Draw_2: @ 0x0202bc3c
@@ -7826,8 +7826,8 @@ data_0202bc88: @ 0x0202bc88
 data_0202bc8c: @ 0x0202bc8c
 	.word HubCoin_Init
 
-	thumb_func_start thunk_HubCoin_Vfunc3C
-thunk_HubCoin_Vfunc3C: @ 0x0202bc90
+	thumb_func_start thunk_HubCoin_Collect
+thunk_HubCoin_Collect: @ 0x0202bc90
 	push {r2}
 	ldr r2, data_0202bca4 @ =0xffffff5c
 	adds r0, r2, r0

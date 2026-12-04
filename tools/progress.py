@@ -23,14 +23,14 @@ VERSIONS = [("usa", "USA (AWDE)"), ("eur", "Europe (AWDP)"),
 # Data formats found in the filesystems: 1.0 = fully documented,
 # 0.5 = structure known/partially documented, 0 = unknown.
 FORMATS = {
-    "usa": {"*.lev (level asset manifests)": 0.9, "assets.bin (container, textures, models, worlds, animations)": 0.9,
-            "sound_data.sdat (NitroSDK SDAT)": 0.5, "dwc/utility.bin": 0.8,
+    "usa": {"*.lev (level asset manifests)": 1.0, "assets.bin (container, textures, models, worlds, animations)": 0.95,
+            "sound_data.sdat (NitroSDK SDAT, contents catalogued)": 0.9, "dwc/utility.bin": 0.8,
             "2264.bin / 2265.bin (copies of assets 0x8D8/0x8D9)": 1.0},
-    "eur": {"*.lev (level asset manifests)": 0.9, "assets.bin (container, textures, models, worlds, animations)": 0.9,
-            "sound_data.sdat (NitroSDK SDAT)": 0.5, "dwc/utility.bin": 0.8,
+    "eur": {"*.lev (level asset manifests)": 1.0, "assets.bin (container, textures, models, worlds, animations)": 0.95,
+            "sound_data.sdat (NitroSDK SDAT, contents catalogued)": 0.9, "dwc/utility.bin": 0.8,
             "2264.bin / 2265.bin (copies of assets 0x8D8/0x8D9)": 1.0},
     "demo": {"embedded video stream (VXDS container documented, codec proprietary)": 0.5},
-    "proto": {"embedded car/track model data (root nodes documented)": 0.3},
+    "proto": {"embedded car/track model data (all records decoded; vehicle tuning values unknown)": 0.9},
 }
 
 W_MATCH, W_NAMED, W_FORMATS = 0.30, 0.50, 0.20

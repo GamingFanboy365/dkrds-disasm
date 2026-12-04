@@ -348,7 +348,7 @@ Sound_LoadScene: @ 0x0201c3f0
 	ldrsh r1, [r4, r1]
 	adds r0, r5, #0
 	movs r2, #1
-	bl AssetDeps_Contains
+	bl AssetDeps_Lacks
 	cmp r0, #0
 	beq .L0201c450
 .L0201c444:

@@ -8274,7 +8274,7 @@ data_02094bbc: @ 0x02094bbc
 	.word 0x00000000, 0x00000000
 data_02094bd4: @ 0x02094bd4
 	.word CarCamera_GetTarget, FollowCamera_Update, CarCamera_Dtor, CarCamera_DeletingDtor
-	.word CarCamera_UpdateAngles, CarCamera_Vfunc14, 0x00000000, 0x00000000
+	.word CarCamera_UpdateAngles, CarCamera_ApplyAngles, 0x00000000, 0x00000000
 data_02094bf4: @ 0x02094bf4
 	.word Camera_GetTarget, OrbitCamera_Update, OrbitCamera_Dtor, OrbitCamera_DeletingDtor
 	.word 0x00000000, 0x00000000
@@ -8324,7 +8324,7 @@ data_02094d78: @ 0x02094d78
 	.word WifiSession_GetPlayerCount, WifiSession_GetPlayerName, WifiSession_IsPlayerConnected, WifiSession_Send
 	.word WifiSession_SetCallback2C, WifiSession_SetRecvCallback, WifiSession_SetCloseCallback, WifiSession_HostServer
 	.word WifiSession_LockServer, WifiSession_CountJoinableServers, WifiSession_GetJoinableServer, WifiSession_IsDifferentServer
-	.word WifiSession_JoinServer, WifiSession_IsServerOpen, WifiSession_Callback1, 0x00000000
+	.word WifiSession_JoinServer, WifiSession_IsServerOpen, WifiSession_GetLinkLevel, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
@@ -8405,18 +8405,18 @@ data_020950a0: @ 0x020950a0
 	.word 0x00000000, 0x00000000
 data_020950bc: @ 0x020950bc
 	.word Object_Init, Object_Update, ObjectBase_VDtor, ObjectBase_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000
 data_020950f4: @ 0x020950f4
 	.word Object_Init, Object_Update, Object_VDtor, Object_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02095120: @ 0x02095120
 	.word 0x00000000, thunk_Object_GetSegments, 0x00000000, 0x00000000
 data_02095130: @ 0x02095130
 	.word Object_Init, ModelObject_Update, ModelObject_Dtor, ModelObject_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_0209515c: @ 0x0209515c
 	.word thunk_ModelObject_Draw, thunk_Object_GetSegments, ModelObject_Draw
@@ -8426,14 +8426,14 @@ data_02095174: @ 0x02095174
 	.word HashTable_Hash, 0x00000000, 0x00000000
 data_02095180: @ 0x02095180
 	.word 0x00000000, 0x00000000, AnimObject_Dtor, AnimObject_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020951ac: @ 0x020951ac
 	.word thunk_AnimObject_DrawTransformed, thunk_Object_GetSegments, AnimObject_Draw, AnimObject_DrawTransformed
-	.word AnimObject_Vfunc3C, 0x00000000, 0x00000000
+	.word AnimObject_DrawModel, 0x00000000, 0x00000000
 data_020951c8: @ 0x020951c8
 	.word 0x00000000, 0x00000000, DrawObject_Dtor, DrawObject_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020951f4: @ 0x020951f4
 	.word thunk_DrawObject_Draw, thunk_Object_GetSegments, AnimObject_Draw, DrawObject_Draw
@@ -8442,27 +8442,27 @@ data_0209520c: @ 0x0209520c
 	.word MessageListener_OnQuery, TriggerVolume_NotifyOwner, 0x00000000, 0x00000000
 data_0209521c: @ 0x0209521c
 	.word TriggerObject_Init, TriggerObject_Update, TriggerObject_Dtor, TriggerObject_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02095248: @ 0x02095248
 	.word 0x00000000, thunk_Object_GetSegments, AnimObject_Draw, 0x00000000
-	.word 0x00000000, TriggerObject_Vfunc40, 0x00000000, TriggerObject_Vfunc48
+	.word 0x00000000, TriggerObject_UpdateTouchCircle, 0x00000000, TriggerObject_SetTouchEnabled
 	.word 0x00000000, 0x00000000
 data_02095270: @ 0x02095270
 	.word SimpleTrigger_Init, SimpleTrigger_Update, SimpleTrigger_Dtor, SimpleTrigger_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_0209529c: @ 0x0209529c
 	.word thunk_SimpleTrigger_Draw, thunk_Object_GetSegments, AnimObject_Draw, SimpleTrigger_Draw
-	.word SimpleTrigger_Vfunc3C, TriggerObject_Vfunc40, 0x00000000, TriggerObject_Vfunc48
+	.word SimpleTrigger_SetupTouchCircle, TriggerObject_UpdateTouchCircle, 0x00000000, TriggerObject_SetTouchEnabled
 	.word 0x00000000, 0x00000000
 data_020952c4: @ 0x020952c4
 	.word ModelTrigger_Init, ModelTrigger_Update, ModelTrigger_Dtor, ModelTrigger_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020952f0: @ 0x020952f0
 	.word thunk_ModelTrigger_Draw, thunk_Object_GetSegments, AnimObject_Draw, ModelTrigger_Draw
-	.word ModelTrigger_Vfunc3C, TriggerObject_Vfunc40, 0x00000000, TriggerObject_Vfunc48
+	.word ModelTrigger_SetupTouchCircle, TriggerObject_UpdateTouchCircle, 0x00000000, TriggerObject_SetTouchEnabled
 	.word 0x00000000, 0x00000000
 data_02095318: @ 0x02095318
 	.word Sprite_Dtor, Sprite_DeletingDtor, Sprite_GetBounds, Sprite_SetPosition
@@ -9131,7 +9131,7 @@ data_02097898: @ 0x02097898
 	.word ZoneListener_OnEnterFiltered, ZoneListener_OnExitFiltered, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 data_020978c8: @ 0x020978c8
-	.word ModelProp_Draw, ModelProp_Vfunc04, ModelProp_Update, 0x00000000
+	.word ModelProp_Draw, ModelProp_GetSegments, ModelProp_Update, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000
 data_020978ec: @ 0x020978ec
@@ -9139,9 +9139,9 @@ data_020978ec: @ 0x020978ec
 	.word 0x00000000
 data_02097900: @ 0x02097900
 	.word CutModel_Dtor, CutModel_DeletingDtor, CutModel_Update, CutModel_Draw
-	.word CutModel_Vfunc10, 0x00000000, 0x00000000
+	.word CutModel_GetSegments, 0x00000000, 0x00000000
 data_0209791c: @ 0x0209791c
-	.word thunk_CutModel_Draw, thunk_CutModel_Vfunc10
+	.word thunk_CutModel_Draw, thunk_CutModel_GetSegments
 data_02097924: @ 0x02097924
 	.asciz "sound_data.sdat"
 data_02097934: @ 0x02097934
@@ -9178,7 +9178,7 @@ data_02097a30: @ 0x02097a30
 	.word 0x00000000, 0x00000000
 data_02097a48: @ 0x02097a48
 	.word 0x00000000, ParticleSystem_Update, ParticleSystem_Dtor, ParticleSystem_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02097a74: @ 0x02097a74
 	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, ParticleSystem_InitParticle, ParticleSystem_UpdateParticle
@@ -9186,7 +9186,7 @@ data_02097a74: @ 0x02097a74
 	.word 0x00000000
 data_02097a98: @ 0x02097a98
 	.word RollingAsteroid_Init, RollingAsteroid_Update, RollingAsteroid_Dtor, RollingAsteroid_DeletingDtor
-	.word Object_Vfunc10, RollingAsteroid_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, RollingAsteroid_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02097ac4: @ 0x02097ac4
 	.word thunk_RollingAsteroid_Draw, thunk_Object_GetSegments, RollingAsteroid_Draw
@@ -9204,17 +9204,17 @@ data_02097af8: @ 0x02097af8
 	.word WeaponBalloon_Idle, 0x00000000, 0x00000000, 0x00000000
 data_02097b08: @ 0x02097b08
 	.word WeaponBalloon_Init, WeaponBalloon_Update, WeaponBalloon_Dtor, WeaponBalloon_DeletingDtor
-	.word Object_Vfunc10, TrackItem_Vfunc14, Object_Vfunc18, TrackItem_HandleMessage
+	.word Object_OnColliderMoved, TrackItem_OnCollide, Object_Activate, TrackItem_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02097b34: @ 0x02097b34
 	.word thunk_TrackItem_Draw, thunk_Object_GetSegments, TrackItem_Draw, TrackItem_SetupCollider
 	.word WeaponBalloon_OnRacerHit, 0x00000000, 0x00000000
 data_02097b50: @ 0x02097b50
 	.word thunk_WeaponBalloon_OnRacerHit, thunk_WeaponBalloon_Init, thunk_WeaponBalloon_Update, thunk_TrackItem_Draw_2
-	.word thunk_TrackItem_Vfunc14, 0x00000000, 0x00000000
+	.word thunk_TrackItem_OnCollide, 0x00000000, 0x00000000
 data_02097b6c: @ 0x02097b6c
 	.word BoostFlame_Init, BoostFlame_Update, BoostFlame_Dtor, BoostFlame_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02097b98: @ 0x02097b98
 	.word thunk_BoostFlame_Draw, thunk_Object_GetSegments, BoostFlame_InitParticle, BoostFlame_UpdateParticle
@@ -9238,7 +9238,7 @@ data_02097bbc: @ 0x02097bbc
 	.word 0x00010000, 0x0000231f, 0x00000000, 0x00000000
 data_02097c9c: @ 0x02097c9c
 	.word SkidDust_Init, SkidDust_Update, SkidDust_Dtor, SkidDust_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02097cc8: @ 0x02097cc8
 	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, SkidDust_InitParticle, SkidDust_UpdateParticle
@@ -9253,7 +9253,7 @@ data_02097cfc: @ 0x02097cfc
 	.word ExhaustPuffs_StateIdle, 0x00000000, 0x00000000, 0x00000000
 data_02097d0c: @ 0x02097d0c
 	.word ExhaustPuffs_Init, ExhaustPuffs_Update, ExhaustPuffs_Dtor, ExhaustPuffs_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02097d38: @ 0x02097d38
 	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, ExhaustPuffs_InitParticle, ExhaustPuffs_UpdateParticle
@@ -9261,7 +9261,7 @@ data_02097d38: @ 0x02097d38
 	.word 0x00000000
 data_02097d5c: @ 0x02097d5c
 	.word WeaponExplosion_Init, WeaponExplosion_Update, WeaponExplosion_Dtor, WeaponExplosion_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02097d88: @ 0x02097d88
 	.word thunk_WeaponExplosion_Draw, thunk_Object_GetSegments, WeaponExplosion_InitParticle, WeaponExplosion_UpdateParticle
@@ -9284,18 +9284,18 @@ data_02097de0: @ 0x02097de0
 	.word 0x00000066, 0x00000000, 0x00000000
 data_02097dfc: @ 0x02097dfc
 	.word FishSchool_Init, FishSchool_Update, FishSchool_Dtor, FishSchool_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word 0x00000000, 0x00000000
 data_02097e24: @ 0x02097e24
 	.word JumpingFish_Init, JumpingFish_Update, JumpingFish_Dtor, JumpingFish_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02097e50: @ 0x02097e50
 	.word thunk_JumpingFish_Draw, thunk_Object_GetSegments, JumpingFish_Draw, 0x00000000
 	.word 0x00000000
 data_02097e64: @ 0x02097e64
 	.word SurfaceDust_Init, SurfaceDust_Update, SurfaceDust_Dtor, SurfaceDust_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02097e90: @ 0x02097e90
 	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, SurfaceDust_InitParticle, SurfaceDust_UpdateParticle
@@ -9303,7 +9303,7 @@ data_02097e90: @ 0x02097e90
 	.word 0x00000000
 data_02097eb4: @ 0x02097eb4
 	.word Haystack_Init, Haystack_Update, Haystack_Dtor, Haystack_DeletingDtor
-	.word Object_Vfunc10, Haystack_OnCollide, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Haystack_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02097ee0: @ 0x02097ee0
 	.word thunk_Haystack_Draw, thunk_Object_GetSegments, AnimObject_Draw, Haystack_Draw
@@ -9323,18 +9323,18 @@ data_02097f34: @ 0x02097f34
 	.word ObjectCollider_CallOwnerVfunc10, 0x00000000, 0x00000000
 data_02097f50: @ 0x02097f50
 	.word LaserBolt_Init, LaserBolt_Update, LaserBolt_Dtor, LaserBolt_DeletingDtor
-	.word Object_Vfunc10, LaserBolt_OnHit, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, LaserBolt_OnHit, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02097f7c: @ 0x02097f7c
-	.word thunk_LaserBolt_Callback1, thunk_Object_GetSegments, LaserBolt_Draw, 0x00000000
+	.word thunk_LaserBolt_Draw, thunk_Object_GetSegments, LaserBolt_Draw, 0x00000000
 	.word 0x00000000
 data_02097f90: @ 0x02097f90
 	.word LaserEmitter_Init, LaserEmitter_Update, LaserEmitter_Dtor, LaserEmitter_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, LaserEmitter_Activate, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, LaserEmitter_Activate, Object_HandleMessage
 	.word 0x00000000, 0x00000000
 data_02097fb8: @ 0x02097fb8
 	.word FloatingLog_Init, FloatingLog_Update, FloatingLog_Dtor, FloatingLog_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, FloatingLog_Vfunc1C
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, FloatingLog_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02097fe4: @ 0x02097fe4
 	.word thunk_FloatingLog_Draw, thunk_Object_GetSegments, AnimObject_Draw, FloatingLog_Draw
@@ -9357,7 +9357,7 @@ data_02098044: @ 0x02098044
 	.word 0x00000000
 data_02098068: @ 0x02098068
 	.word BlastShockwave_Init, BlastShockwave_Update, BlastShockwave_Dtor, BlastShockwave_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098094: @ 0x02098094
 	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, BlastShockwave_InitParticle, BlastShockwave_UpdateParticle
@@ -9365,38 +9365,38 @@ data_02098094: @ 0x02098094
 	.word 0x00000000
 data_020980b8: @ 0x020980b8
 	.word MagnaMissile_Init, MagnaMissile_Update, MagnaMissile_Dtor, MagnaMissile_DeletingDtor
-	.word Object_Vfunc10, Missile_Vfunc14, Object_Vfunc18, MagnaMissile_HandlePacket
+	.word Object_OnColliderMoved, Missile_OnCollide, Object_Activate, MagnaMissile_HandlePacket
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020980e4: @ 0x020980e4
-	.word thunk_Missile_Vfunc40, thunk_Object_GetSegments, MagnaMissile_StateFly, MagnaMissile_Explode
-	.word SeekerMissile_Advance, Missile_Vfunc40, MagnaMissile_Launch, MagnaMissile_StateHoming
-	.word MagnaMissile_Vfunc4C
+	.word thunk_Missile_Draw, thunk_Object_GetSegments, MagnaMissile_StateFly, MagnaMissile_Explode
+	.word SeekerMissile_Advance, Missile_Draw, MagnaMissile_Launch, MagnaMissile_StateHoming
+	.word MagnaMissile_StateAttached
 data_02098108: @ 0x02098108
 	.word 0x0000004c, 0x00000001
 data_02098110: @ 0x02098110
 	.word 0x00000048, 0x00000001, 0x00000000, 0x00000000
 data_02098120: @ 0x02098120
 	.word HomingMissile_Init, HomingMissile_Update, HomingMissile_Dtor, HomingMissile_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word 0x00000000, 0x00000000
 data_02098148: @ 0x02098148
 	.word SalvoRocket_Init, SalvoRocket_Update, SalvoRocket_Dtor, SalvoRocket_DeletingDtor
-	.word Object_Vfunc10, Missile_Vfunc14, Object_Vfunc18, Rocket_HandlePacket
+	.word Object_OnColliderMoved, Missile_OnCollide, Object_Activate, Rocket_HandlePacket
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098174: @ 0x02098174
-	.word thunk_Missile_Vfunc40, thunk_Object_GetSegments, Rocket_StateSeekTarget, SalvoRocket_Explode
-	.word SeekerMissile_Advance, Missile_Vfunc40, Missile_Launch, SalvoRocket_StateHoming
+	.word thunk_Missile_Draw, thunk_Object_GetSegments, Rocket_StateSeekTarget, SalvoRocket_Explode
+	.word SeekerMissile_Advance, Missile_Draw, Missile_Launch, SalvoRocket_StateHoming
 	.word SalvoRocket_StateDocked, 0x00000000, 0x00000000
 data_020981a0: @ 0x020981a0
 	.word RollingSnowball_Init, RollingSnowball_Update, RollingSnowball_Dtor, RollingSnowball_DeletingDtor
-	.word Object_Vfunc10, RollingSnowball_Vfunc14, RollingSnowball_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, RollingSnowball_OnCollide, RollingSnowball_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020981cc: @ 0x020981cc
 	.word thunk_RollingSnowball_Draw, thunk_Object_GetSegments, RollingSnowball_Draw, 0x00000000
 	.word 0x00000000
 data_020981e0: @ 0x020981e0
 	.word SnowBurst_Init, SnowBurst_Update, SnowBurst_Dtor, SnowBurst_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_0209820c: @ 0x0209820c
 	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, SnowBurst_InitParticle, SnowBurst_UpdateParticle
@@ -9404,29 +9404,29 @@ data_0209820c: @ 0x0209820c
 	.word 0x00000000
 data_02098230: @ 0x02098230
 	.word AmbientSoundEmitter_Init, AmbientSoundEmitter_Update, AmbientSoundEmitter_Dtor, AmbientSoundEmitter_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 data_02098250: @ 0x02098250
-	.word LaserSpaceship_State2, 0x00000000
+	.word LaserSpaceship_StateFly, 0x00000000
 data_02098258: @ 0x02098258
-	.word LaserSpaceship_State1, 0x00000000
+	.word LaserSpaceship_StateIdle, 0x00000000
 data_02098260: @ 0x02098260
-	.word LaserSpaceship_State2, 0x00000000
+	.word LaserSpaceship_StateFly, 0x00000000
 data_02098268: @ 0x02098268
-	.word LaserSpaceship_State1, 0x00000000
+	.word LaserSpaceship_StateIdle, 0x00000000
 data_02098270: @ 0x02098270
 	.word LaserSpaceship_FireLasers, 0x00000000
 data_02098278: @ 0x02098278
-	.word LaserSpaceship_State1, 0x00000000, 0x00000000, 0x00000000
+	.word LaserSpaceship_StateIdle, 0x00000000, 0x00000000, 0x00000000
 data_02098288: @ 0x02098288
 	.word LaserSpaceship_Init, LaserSpaceship_Update, LaserSpaceship_Dtor, LaserSpaceship_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, LaserSpaceship_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, LaserSpaceship_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020982b4: @ 0x020982b4
 	.word thunk_LaserSpaceship_Draw, thunk_Object_GetSegments, LaserSpaceship_Draw, 0x00000000
 	.word 0x00000000
 data_020982c8: @ 0x020982c8
 	.word SparkleBurst_Init, SparkleBurst_Update, SparkleBurst_Dtor, SparkleBurst_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020982f4: @ 0x020982f4
 	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, SparkleBurst_InitParticle, SparkleBurst_UpdateParticle
@@ -9434,7 +9434,7 @@ data_020982f4: @ 0x020982f4
 	.word 0x00000000
 data_02098318: @ 0x02098318
 	.word SparkStreaks_Init, SparkStreaks_Update, SparkStreaks_Dtor, SparkStreaks_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098344: @ 0x02098344
 	.word thunk_SparkStreaks_Draw, thunk_Object_GetSegments, SparkStreaks_InitParticle, SparkStreaks_UpdateParticle
@@ -9442,27 +9442,27 @@ data_02098344: @ 0x02098344
 	.word 0x00000000
 data_02098368: @ 0x02098368
 	.word PlaneStartBoost_Init, PlaneStartBoost_Update, PlaneStartBoost_Dtor, PlaneStartBoost_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word StartBoostMeter_UpdatePrompt, StartBoostMeter_UpdateMeter, PlaneStartBoost_RemoveSprites, 0x00000000
 	.word 0x00000000
 data_0209839c: @ 0x0209839c
 	.word HovercraftStartBoost_Init, HovercraftStartBoost_Update, HovercraftStartBoost_Dtor, HovercraftStartBoost_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word StartBoostMeter_UpdatePrompt, HovercraftStartBoost_UpdateMeter, HovercraftStartBoost_RemoveSprites, 0x00000000
 	.word 0x00000000
 data_020983d0: @ 0x020983d0
 	.word StartBoostMeter_Init, 0x00000000, StartBoostMeter_Dtor, StartBoostMeter_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word StartBoostMeter_UpdatePrompt, StartBoostMeter_UpdateMeter, StartBoostMeter_RemoveSprites, 0x00000000
 	.word 0x00000000
 data_02098404: @ 0x02098404
 	.word CarStartBoost_Init, CarStartBoost_Update, CarStartBoost_Dtor, CarStartBoost_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word CarStartBoost_UpdatePrompt, StartBoostMeter_UpdateMeter, CarStartBoost_RemoveSprites, 0x00000000
 	.word 0x00000000
 data_02098438: @ 0x02098438
 	.word FallingCoconuts_Init, FallingLeaves_Update, FallingCoconuts_Dtor, FallingCoconuts_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098464: @ 0x02098464
 	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, ShakeDebris_InitParticle, FallingCoconuts_UpdateParticle
@@ -9470,7 +9470,7 @@ data_02098464: @ 0x02098464
 	.word 0x00000000
 data_02098488: @ 0x02098488
 	.word FallingLeaves_Init, FallingLeaves_Update, FallingLeaves_Dtor, FallingLeaves_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020984b4: @ 0x020984b4
 	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, FallingLeaves_InitParticle, FallingLeaves_UpdateParticle
@@ -9478,7 +9478,7 @@ data_020984b4: @ 0x020984b4
 	.word 0x00000000
 data_020984d8: @ 0x020984d8
 	.word FallingSnow_Init, FallingLeaves_Update, FallingSnow_Dtor, FallingSnow_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098504: @ 0x02098504
 	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, FallingSnow_InitParticle, FallingSnow_UpdateParticle
@@ -9486,7 +9486,7 @@ data_02098504: @ 0x02098504
 	.word 0x00000000
 data_02098528: @ 0x02098528
 	.word UnusedShakeDebris_Init, FallingLeaves_Update, UnusedShakeDebris_Dtor, UnusedShakeDebris_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098554: @ 0x02098554
 	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, ShakeDebris_InitParticle, UnusedShakeDebris_UpdateParticle
@@ -9494,7 +9494,7 @@ data_02098554: @ 0x02098554
 	.word 0x00000000
 data_02098578: @ 0x02098578
 	.word 0x00000000, FallingLeaves_Update, ShakeDebris_Dtor, ShakeDebris_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020985a4: @ 0x020985a4
 	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, ShakeDebris_InitParticle, 0x00000000
@@ -9502,25 +9502,25 @@ data_020985a4: @ 0x020985a4
 	.word 0x00000000
 data_020985c8: @ 0x020985c8
 	.word WindmillSails_Init, WindmillSails_Update, WindmillSails_Dtor, WindmillSails_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020985f4: @ 0x020985f4
 	.word thunk_WindmillSails_Draw, thunk_Object_GetSegments, AnimObject_Draw, WindmillSails_Draw
 data_02098604: @ 0x02098604
-	.word BubbleTrap_State1, 0x00000000
+	.word BubbleTrap_StateGrow, 0x00000000
 data_0209860c: @ 0x0209860c
-	.word BubbleTrap_State3, 0x00000000
+	.word BubbleTrap_StatePop, 0x00000000
 data_02098614: @ 0x02098614
-	.word BubbleTrap_State2, 0x00000000
+	.word BubbleTrap_StateIdle, 0x00000000
 data_0209861c: @ 0x0209861c
-	.word BubbleTrap_State2, 0x00000000
+	.word BubbleTrap_StateIdle, 0x00000000
 data_02098624: @ 0x02098624
-	.word BubbleTrap_State2, 0x00000000
+	.word BubbleTrap_StateIdle, 0x00000000
 data_0209862c: @ 0x0209862c
-	.word BubbleTrap_State4, 0x00000000, 0x00000000, 0x00000000
+	.word BubbleTrap_StateHoldRacer, 0x00000000, 0x00000000, 0x00000000
 data_0209863c: @ 0x0209863c
 	.word BubblePopSplash_Init, BubblePopSplash_Update, BubblePopSplash_Dtor, BubblePopSplash_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098668: @ 0x02098668
 	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, SparkleBurst_InitParticle, SparkleBurst_UpdateParticle
@@ -9528,14 +9528,14 @@ data_02098668: @ 0x02098668
 	.word 0x00000000
 data_0209868c: @ 0x0209868c
 	.word BubbleTrap_Init, BubbleTrap_Update, BubbleTrap_Dtor, BubbleTrap_DeletingDtor
-	.word Object_Vfunc10, TrackItem_Vfunc14, Object_Vfunc18, BubbleTrap_Vfunc1C
+	.word Object_OnColliderMoved, TrackItem_OnCollide, Object_Activate, BubbleTrap_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020986b8: @ 0x020986b8
 	.word thunk_TrackItem_Draw, thunk_Object_GetSegments, TrackItem_Draw, TrackItem_SetupCollider
 	.word BubbleTrap_OnRacerHit, 0x00000000, 0x00000000
 data_020986d4: @ 0x020986d4
 	.word thunk_BubbleTrap_OnRacerHit, thunk_BubbleTrap_Init, thunk_BubbleTrap_Update, thunk_TrackItem_Draw_2
-	.word thunk_TrackItem_Vfunc14, BubbleTrap_Pop
+	.word thunk_TrackItem_OnCollide, BubbleTrap_Pop
 data_020986ec: @ 0x020986ec
 	.word 0x00000000, 0x00000001, 0x00000002, 0x00000003
 data_020986fc: @ 0x020986fc
@@ -9548,53 +9548,53 @@ data_02098704: @ 0x02098704
 	.word 0x00000000
 data_02098728: @ 0x02098728
 	.word Racer_Init, CarRacer_Update, CarRacer_Dtor, CarRacer_DeletingDtor
-	.word Racer_Vfunc10, CarRacer_Vfunc14, Object_Vfunc18, Racer_Vfunc1C
+	.word Racer_SetPositionFromCollider, CarRacer_OnCollide, Object_Activate, Racer_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098754: @ 0x02098754
 	.word thunk_CarRacer_Draw, thunk_Object_GetSegments, CarRacer_AISteerToward, CarRacer_SetFields1F8FromD4
-	.word CarRacer_Vfunc3C, CarRacer_Vfunc40, Racer_Vfunc44, Racer_Vfunc48
-	.word CarRacer_Vfunc4C, CarRacer_Vfunc50, CarRacer_Vfunc54, CarRacer_CreateCamera
-	.word Racer_Vfunc5C, Racer_Vfunc60, Racer_Vfunc64, CarRacer_Vfunc68
-	.word Racer_Vfunc6C, Racer_Vfunc70, Racer_Vfunc74, Racer_Vfunc78
-	.word CarRacer_Vfunc7C, CarRacer_Vfunc80, CarRacer_Vfunc84, CarRacer_Vfunc88
-	.word Racer_Vfunc8C, CarRacer_Vfunc90, CarRacer_Vfunc94, CarRacer_Vfunc98
-	.word CarRacer_Vfunc9C, CarRacer_VfuncA0, CarRacer_VfuncA4, Racer_VfuncA8
-	.word Racer_VfuncAC, Racer_VfuncB0, Racer_VfuncB4, CarRacer_VfuncB8
-	.word Racer_VfuncBC, Racer_VfuncC0, CarRacer_Draw, Racer_VfuncC8
-	.word CarRacer_VfuncCC, CarRacer_VfuncD0, CarRacer_VfuncD4, Racer_VfuncD8
-	.word Racer_VfuncDC, CarRacer_VfuncE0, Racer_VfuncE4, Racer_VfuncE8
-	.word CarRacer_VfuncEC, CarRacer_VfuncF0, Racer_VfuncF4, Racer_VfuncF8
-	.word CarRacer_VfuncFC
+	.word CarRacer_ApplyStatModifiers, CarRacer_SetAiSpeed, Racer_ClearVelocity, Racer_Vfunc48
+	.word CarRacer_ReleaseEngineSoundSlot, CarRacer_AcquireEngineSoundSlot, CarRacer_ResetEffects, CarRacer_CreateCamera
+	.word Racer_PlayCharacterAnim, Racer_StartHitLaunch, Racer_UpdateHitLaunch, CarRacer_StartSlip
+	.word Racer_SendNetState, Racer_SendNetControls, Racer_GetAiNodeIdMin, Racer_GetAiNodeIdMax
+	.word CarRacer_InitStats, CarRacer_LoadModels, CarRacer_SpawnEffects, CarRacer_InitColliders
+	.word Racer_InitAINavigation, CarRacer_GetBodyColliderRadius, CarRacer_GetCollider4E4Radius, CarRacer_GetCollider534Radius
+	.word CarRacer_GetWorldSphereRadius, CarRacer_GetWheelRadius, CarRacer_GetBoundsSize, Racer_CalcWheelAxes
+	.word Racer_CalcGroundAxes, Racer_UpdateSuspension, Racer_UpdateWheelSpring, CarRacer_GetCollisionFilter
+	.word Racer_SlideAlongWall, Racer_CalcSpeeds, CarRacer_Draw, Racer_UpdateAttachedEffects
+	.word CarRacer_UpdateLogic, CarRacer_UpdateVehiclePhysics, CarRacer_UpdateEngineSound, Racer_UpdateSkidDust
+	.word Racer_UpdateSurfaceDust, CarRacer_MoveAndCollide, Racer_CalcPitchRoll, Racer_UpdateCollisionMass
+	.word CarRacer_GetSteerAnimTime, CarRacer_UpdateCharacterAnim, Racer_UpdateControllerInput, Racer_UseWeapon
+	.word CarRacer_GetWheelAttachIndex
 data_02098828: @ 0x02098828
-	.word Banana_State4, 0x00000000
+	.word Banana_StateWaitDespawn, 0x00000000
 data_02098830: @ 0x02098830
 	.word Banana_Collected, 0x00000000
 data_02098838: @ 0x02098838
-	.word Banana_State3, 0x00000000
+	.word Banana_StateFall, 0x00000000
 data_02098840: @ 0x02098840
 	.word Banana_Collected, 0x00000000
 data_02098848: @ 0x02098848
-	.word Banana_State1, 0x00000000, 0x00000000, 0x00000000
+	.word Banana_StateIdle, 0x00000000, 0x00000000, 0x00000000
 data_02098858: @ 0x02098858
 	.word HubCoin_Init, Banana_Update, HubCoin_Dtor, HubCoin_DeletingDtor
-	.word Object_Vfunc10, Banana_Vfunc14, Object_Vfunc18, TrackItem_HandleMessage
+	.word Object_OnColliderMoved, Banana_OnCollide, Object_Activate, TrackItem_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098884: @ 0x02098884
 	.word thunk_HubCoin_Draw, thunk_Object_GetSegments, HubCoin_Draw, TrackItem_SetupCollider
 	.word HubCoin_Collect, 0x00000000, 0x00000000
 data_020988a0: @ 0x020988a0
-	.word thunk_HubCoin_Vfunc3C, thunk_HubCoin_Init, thunk_Banana_Update, thunk_HubCoin_Draw_2
-	.word thunk_Banana_Vfunc14, 0x00000000, 0x00000000
+	.word thunk_HubCoin_Collect, thunk_HubCoin_Init, thunk_Banana_Update, thunk_HubCoin_Draw_2
+	.word thunk_Banana_OnCollide, 0x00000000, 0x00000000
 data_020988bc: @ 0x020988bc
 	.word Banana_Init, Banana_Update, Banana_Dtor, Banana_DeletingDtor
-	.word Object_Vfunc10, Banana_Vfunc14, Object_Vfunc18, TrackItem_HandleMessage
+	.word Object_OnColliderMoved, Banana_OnCollide, Object_Activate, TrackItem_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020988e8: @ 0x020988e8
 	.word thunk_TrackItem_Draw, thunk_Object_GetSegments, TrackItem_Draw, TrackItem_SetupCollider
 	.word Banana_OnRacerHit, 0x00000000, 0x00000000
 data_02098904: @ 0x02098904
 	.word thunk_Banana_OnRacerHit, thunk_Banana_Init, thunk_Banana_Update, thunk_TrackItem_Draw_2
-	.word thunk_Banana_Vfunc14, 0x00000000, 0x00000000
+	.word thunk_Banana_OnCollide, 0x00000000, 0x00000000
 data_02098920: @ 0x02098920
 	.word RibbonTrail_BuildSegment, 0x00000000, 0x00000000, SphereCollider_GetSize
 	.word SphereCollider_Dispatch, SphereCollider_SweepSphere, ObjectCollider_CallOwnerVfunc14, ObjectCollider_CallOwnerVfunc10
@@ -9603,14 +9603,14 @@ data_02098920: @ 0x02098920
 	.word 0x00000000
 data_02098964: @ 0x02098964
 	.word TrackItem_Init, TrackItem_Update, Trap_Dtor, Trap_DeletingDtor
-	.word Object_Vfunc10, TrackItem_Vfunc14, Object_Vfunc18, TrackItem_HandleMessage
+	.word Object_OnColliderMoved, TrackItem_OnCollide, Object_Activate, TrackItem_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098990: @ 0x02098990
 	.word thunk_TrackItem_Draw, thunk_Object_GetSegments, TrackItem_Draw, TrackItem_SetupCollider
 	.word TrackItem_OnRacerHit, 0x00000000, 0x00000000
 data_020989ac: @ 0x020989ac
 	.word thunk_TrackItem_OnRacerHit, thunk_TrackItem_Init, thunk_TrackItem_Update, thunk_TrackItem_Draw_2
-	.word thunk_TrackItem_Vfunc14, 0x00000000
+	.word thunk_TrackItem_OnCollide, 0x00000000
 data_020989c4: @ 0x020989c4
 	.word 0x00000048, 0x00000001
 data_020989cc: @ 0x020989cc
@@ -9623,75 +9623,75 @@ data_020989e4: @ 0x020989e4
 	.word 0x0000004c, 0x00000001, 0x00000000, 0x00000000
 data_020989f4: @ 0x020989f4
 	.word TrackSeekerMissile_Init, TrackSeekerMissile_Update, TrackSeekerMissile_Dtor, TrackSeekerMissile_DeletingDtor
-	.word Object_Vfunc10, Missile_Vfunc14, Object_Vfunc18, Missile_HandlePacket
+	.word Object_OnColliderMoved, Missile_OnCollide, Object_Activate, Missile_HandlePacket
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098a20: @ 0x02098a20
-	.word thunk_Missile_Vfunc40, thunk_Object_GetSegments, Missile_StateFly, Missile_Explode
-	.word SeekerMissile_Advance, Missile_Vfunc40, Missile_Launch, 0x00000000
+	.word thunk_Missile_Draw, thunk_Object_GetSegments, Missile_StateFly, Missile_Explode
+	.word SeekerMissile_Advance, Missile_Draw, Missile_Launch, 0x00000000
 	.word 0x00000000
 data_02098a44: @ 0x02098a44
 	.word Missile_Init, Missile_Update, SeekerMissile_Dtor, SeekerMissile_DeletingDtor
-	.word Object_Vfunc10, Missile_Vfunc14, Object_Vfunc18, Missile_HandlePacket
+	.word Object_OnColliderMoved, Missile_OnCollide, Object_Activate, Missile_HandlePacket
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098a70: @ 0x02098a70
-	.word thunk_Missile_Vfunc40, thunk_Object_GetSegments, Missile_StateFly, Missile_Explode
-	.word SeekerMissile_Advance, Missile_Vfunc40, Missile_Launch, 0x00000000
+	.word thunk_Missile_Draw, thunk_Object_GetSegments, Missile_StateFly, Missile_Explode
+	.word SeekerMissile_Advance, Missile_Draw, Missile_Launch, 0x00000000
 	.word 0x00000000
 data_02098a94: @ 0x02098a94
 	.word Rocket_Init, Rocket_Update, Rocket_Dtor, Rocket_DeletingDtor
-	.word Object_Vfunc10, Missile_Vfunc14, Object_Vfunc18, Rocket_HandlePacket
+	.word Object_OnColliderMoved, Missile_OnCollide, Object_Activate, Rocket_HandlePacket
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098ac0: @ 0x02098ac0
-	.word thunk_Missile_Vfunc40, thunk_Object_GetSegments, Rocket_StateSeekTarget, Rocket_Explode
-	.word SeekerMissile_Advance, Missile_Vfunc40, Missile_Launch, Rocket_StateHoming
+	.word thunk_Missile_Draw, thunk_Object_GetSegments, Rocket_StateSeekTarget, Rocket_Explode
+	.word SeekerMissile_Advance, Missile_Draw, Missile_Launch, Rocket_StateHoming
 	.word 0x00000000, 0x00000000
 data_02098ae8: @ 0x02098ae8
 	.word TrackRocket_Init, TrackRocket_Update, TrackRocket_Dtor, TrackRocket_DeletingDtor
-	.word Object_Vfunc10, Missile_Vfunc14, Object_Vfunc18, TrackRocket_HandlePacket
+	.word Object_OnColliderMoved, Missile_OnCollide, Object_Activate, TrackRocket_HandlePacket
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098b14: @ 0x02098b14
-	.word thunk_Missile_Vfunc40, thunk_Object_GetSegments, Missile_StateFly, TrackRocket_Explode
-	.word SeekerMissile_Advance, Missile_Vfunc40, Missile_Launch, TrackRocket_StateFollowTrack
+	.word thunk_Missile_Draw, thunk_Object_GetSegments, Missile_StateFly, TrackRocket_Explode
+	.word SeekerMissile_Advance, Missile_Draw, Missile_Launch, TrackRocket_StateFollowTrack
 	.word TrackRocket_StateHoming
 data_02098b38: @ 0x02098b38
 	.word 0x00000000, 0x00000001, 0x00000002, 0x00000003
 	.word 0x00000000, 0x00000000
 data_02098b50: @ 0x02098b50
 	.word Racer_Init, HovercraftRacer_Update, HovercraftRacer_Dtor, HovercraftRacer_DeletingDtor
-	.word Racer_Vfunc10, HovercraftRacer_Vfunc14, Object_Vfunc18, Racer_Vfunc1C
+	.word Racer_SetPositionFromCollider, HovercraftRacer_OnCollide, Object_Activate, Racer_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098b7c: @ 0x02098b7c
 	.word thunk_HovercraftRacer_Draw, thunk_Object_GetSegments, HovercraftRacer_AISteerToward, HovercraftRacer_SetFields1F8FromD4
-	.word Racer_Vfunc3C, HovercraftRacer_Vfunc40, Racer_Vfunc44, Racer_Vfunc48
-	.word HovercraftRacer_Vfunc4C, HovercraftRacer_Vfunc50, Racer_Vfunc54, HovercraftRacer_CreateCamera
-	.word Racer_Vfunc5C, Racer_Vfunc60, Racer_Vfunc64, HovercraftRacer_Vfunc68
-	.word Racer_Vfunc6C, Racer_Vfunc70, Racer_Vfunc74, Racer_Vfunc78
-	.word HovercraftRacer_Vfunc7C, HovercraftRacer_Vfunc80, HovercraftRacer_Vfunc84, HovercraftRacer_Vfunc88
-	.word Racer_Vfunc8C, HovercraftRacer_Vfunc90, HovercraftRacer_Vfunc94, HovercraftRacer_Vfunc98
-	.word HovercraftRacer_Vfunc9C, HovercraftRacer_VfuncA0, HovercraftRacer_VfuncA4, Racer_VfuncA8
-	.word Racer_VfuncAC, Racer_VfuncB0, Racer_VfuncB4, HovercraftRacer_VfuncB8
-	.word HovercraftRacer_VfuncBC, HovercraftRacer_VfuncC0, HovercraftRacer_Draw, Racer_VfuncC8
-	.word HovercraftRacer_VfuncCC, HovercraftRacer_VfuncD0, HovercraftRacer_VfuncD4, HovercraftRacer_VfuncD8
-	.word HovercraftRacer_VfuncDC, Racer_VfuncE0, Racer_VfuncE4, HovercraftRacer_VfuncE8
-	.word HovercraftRacer_VfuncEC, HovercraftRacer_VfuncF0, Racer_VfuncF4, Racer_VfuncF8
-	.word HovercraftRacer_VfuncFC, HovercraftRacer_Vfunc100, 0x00000000, 0x00000000
+	.word Racer_ApplyStatModifiers, HovercraftRacer_SetAiSpeed, Racer_ClearVelocity, Racer_Vfunc48
+	.word HovercraftRacer_ReleaseEngineSoundSlot, HovercraftRacer_AcquireEngineSoundSlot, Racer_ResetEffects, HovercraftRacer_CreateCamera
+	.word Racer_PlayCharacterAnim, Racer_StartHitLaunch, Racer_UpdateHitLaunch, HovercraftRacer_StartSlip
+	.word Racer_SendNetState, Racer_SendNetControls, Racer_GetAiNodeIdMin, Racer_GetAiNodeIdMax
+	.word HovercraftRacer_InitStats, HovercraftRacer_LoadModels, HovercraftRacer_SpawnEffects, HovercraftRacer_InitColliders
+	.word Racer_InitAINavigation, HovercraftRacer_GetBodyColliderRadius, HovercraftRacer_GetCollider4E4Radius, HovercraftRacer_GetCollider534Radius
+	.word HovercraftRacer_GetWorldSphereRadius, HovercraftRacer_GetWheelRadius, HovercraftRacer_GetBoundsSize, Racer_CalcWheelAxes
+	.word Racer_CalcGroundAxes, Racer_UpdateSuspension, Racer_UpdateWheelSpring, HovercraftRacer_GetCollisionFilter
+	.word HovercraftRacer_SlideAlongWall, HovercraftRacer_CalcSpeeds, HovercraftRacer_Draw, Racer_UpdateAttachedEffects
+	.word HovercraftRacer_UpdateLogic, HovercraftRacer_UpdateVehiclePhysics, HovercraftRacer_UpdateEngineSound, HovercraftRacer_UpdateSkidDust
+	.word HovercraftRacer_UpdateSurfaceDust, Racer_MoveAndCollide, Racer_CalcPitchRoll, HovercraftRacer_VfuncE8
+	.word HovercraftRacer_GetSteerAnimTime, HovercraftRacer_UpdateCharacterAnim, Racer_UpdateControllerInput, Racer_UseWeapon
+	.word HovercraftRacer_GetWheelAttachIndex, HovercraftRacer_UpdateJump, 0x00000000, 0x00000000
 data_02098c5c: @ 0x02098c5c
 	.word BillboardProp_Init, BillboardProp_Update, BillboardProp_Dtor, BillboardProp_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098c88: @ 0x02098c88
 	.word thunk_BillboardProp_Draw, thunk_Object_GetSegments, BillboardProp_Draw, 0x00000000
 	.word 0x00000000
 data_02098c9c: @ 0x02098c9c
 	.word Mine_Init, Mine_Update, Mine_Dtor, Mine_DeletingDtor
-	.word Object_Vfunc10, TrackItem_Vfunc14, Object_Vfunc18, TrackItem_HandleMessage
+	.word Object_OnColliderMoved, TrackItem_OnCollide, Object_Activate, TrackItem_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098cc8: @ 0x02098cc8
 	.word thunk_TrackItem_Draw, thunk_Object_GetSegments, TrackItem_Draw, TrackItem_SetupCollider
 	.word Mine_OnRacerHit, 0x00000000, 0x00000000
 data_02098ce4: @ 0x02098ce4
 	.word thunk_Mine_OnRacerHit, thunk_Mine_Init, thunk_Mine_Update, thunk_TrackItem_Draw_2
-	.word thunk_TrackItem_Vfunc14, Mine_Explode
+	.word thunk_TrackItem_OnCollide, Mine_Explode
 data_02098cfc: @ 0x02098cfc
 	.word 0x00000034, 0x00000001
 data_02098d04: @ 0x02098d04
@@ -9712,70 +9712,70 @@ data_02098d2c: @ 0x02098d2c
 	.word 0x00000000, 0x00000000
 data_02098d74: @ 0x02098d74
 	.word Missile_Init, Missile_Update, Missile_Dtor, Missile_DeletingDtor
-	.word Object_Vfunc10, Missile_Vfunc14, Object_Vfunc18, Missile_HandlePacket
+	.word Object_OnColliderMoved, Missile_OnCollide, Object_Activate, Missile_HandlePacket
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098da0: @ 0x02098da0
-	.word thunk_Missile_Vfunc40, thunk_Object_GetSegments, Missile_StateFly, Missile_Explode
-	.word Missile_Advance, Missile_Vfunc40, Missile_Launch, 0x00000000
+	.word thunk_Missile_Draw, thunk_Object_GetSegments, Missile_StateFly, Missile_Explode
+	.word Missile_Advance, Missile_Draw, Missile_Launch, 0x00000000
 	.word 0x00000000
 data_02098dc4: @ 0x02098dc4
 	.word MissileSmokeTrail_Init, MissileSmokeTrail_Update, MissileSmokeTrail_Dtor, MissileSmokeTrail_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098df0: @ 0x02098df0
 	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, MissileSmokeTrail_InitParticle, MissileSmokeTrail_UpdateParticle
 	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw
 data_02098e0c: @ 0x02098e0c
-	.word OilSlick_State1, 0x00000000
+	.word OilSlick_StateIdle, 0x00000000
 data_02098e14: @ 0x02098e14
-	.word OilSlickB_State2, 0x00000000
+	.word OilSlickB_StateRemove, 0x00000000
 data_02098e1c: @ 0x02098e1c
-	.word OilSlickB_State1, 0x00000000
+	.word OilSlickB_StateIdle, 0x00000000
 data_02098e24: @ 0x02098e24
-	.word OilSlick_State2, 0x00000000, 0x00000000, 0x00000000
+	.word OilSlick_StateRemove, 0x00000000, 0x00000000, 0x00000000
 data_02098e34: @ 0x02098e34
 	.word OilSlickB_Init, OilSlickB_Update, OilSlickB_Dtor, OilSlickB_DeletingDtor
-	.word Object_Vfunc10, TrackItem_Vfunc14, Object_Vfunc18, TrackItem_HandleMessage
+	.word Object_OnColliderMoved, TrackItem_OnCollide, Object_Activate, TrackItem_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098e60: @ 0x02098e60
 	.word thunk_TrackItem_Draw, thunk_Object_GetSegments, TrackItem_Draw, TrackItem_SetupCollider
 	.word OilSlickB_OnRacerHit, 0x00000000, 0x00000000
 data_02098e7c: @ 0x02098e7c
 	.word thunk_OilSlickB_OnRacerHit, thunk_OilSlickB_Init, thunk_OilSlickB_Update, thunk_TrackItem_Draw_2
-	.word thunk_TrackItem_Vfunc14, OilSlickB_Remove, 0x00000000, 0x00000000
+	.word thunk_TrackItem_OnCollide, OilSlickB_Remove, 0x00000000, 0x00000000
 data_02098e9c: @ 0x02098e9c
 	.word OilSlick_Init, OilSlick_Update, OilSlick_Dtor, OilSlick_DeletingDtor
-	.word Object_Vfunc10, TrackItem_Vfunc14, Object_Vfunc18, TrackItem_HandleMessage
+	.word Object_OnColliderMoved, TrackItem_OnCollide, Object_Activate, TrackItem_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098ec8: @ 0x02098ec8
 	.word thunk_OilSlick_Draw, thunk_Object_GetSegments, OilSlick_Draw, TrackItem_SetupCollider
 	.word OilSlick_OnRacerHit, 0x00000000, 0x00000000
 data_02098ee4: @ 0x02098ee4
 	.word thunk_OilSlick_OnRacerHit, thunk_OilSlick_Init, thunk_OilSlick_Update, thunk_OilSlick_Draw_2
-	.word thunk_TrackItem_Vfunc14, OilSlick_Remove, 0x00000000, 0x00000000
+	.word thunk_TrackItem_OnCollide, OilSlick_Remove, 0x00000000, 0x00000000
 data_02098f04: @ 0x02098f04
 	.word TouchTrigger_OnRacerHit, TouchTrigger_Init, TouchTrigger_Update, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000
 data_02098f20: @ 0x02098f20
 	.word BattleKey_Init, BattleKey_Update, BattleKey_Dtor, BattleKey_DeletingDtor
-	.word Object_Vfunc10, BattleKey_Vfunc14, Object_Vfunc18, BattleKey_Vfunc1C
+	.word Object_OnColliderMoved, BattleKey_OnCollide, Object_Activate, BattleKey_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098f4c: @ 0x02098f4c
 	.word thunk_BattleKey_Draw, thunk_Object_GetSegments, BattleKey_Draw, BattleKey_OnRacerHit
 	.word 0x00000000, 0x00000000
 data_02098f64: @ 0x02098f64
 	.word thunk_BattleKey_OnRacerHit, thunk_BattleKey_Init, thunk_BattleKey_Update, thunk_BattleKey_Draw_2
-	.word thunk_BattleKey_Vfunc14, 0x00000000, 0x00000000
+	.word thunk_BattleKey_OnCollide, 0x00000000, 0x00000000
 data_02098f80: @ 0x02098f80
 	.word TrackItem_Init, TrackItem_Update, TrackItem_Dtor, TrackItem_DeletingDtor
-	.word Object_Vfunc10, TrackItem_Vfunc14, Object_Vfunc18, TrackItem_HandleMessage
+	.word Object_OnColliderMoved, TrackItem_OnCollide, Object_Activate, TrackItem_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02098fac: @ 0x02098fac
 	.word thunk_TrackItem_Draw, thunk_Object_GetSegments, TrackItem_Draw, TrackItem_SetupCollider
 	.word TrackItem_OnRacerHit, 0x00000000, 0x00000000
 data_02098fc8: @ 0x02098fc8
 	.word thunk_TrackItem_OnRacerHit, thunk_TrackItem_Init, thunk_TrackItem_Update, thunk_TrackItem_Draw_2
-	.word thunk_TrackItem_Vfunc14
+	.word thunk_TrackItem_OnCollide
 data_02098fdc: @ 0x02098fdc
 	.word 0x00000000
 data_02098fe0: @ 0x02098fe0
@@ -9787,23 +9787,23 @@ data_02098ff8: @ 0x02098ff8
 	.word 0x00000000
 data_0209900c: @ 0x0209900c
 	.word Racer_Init, PlaneRacer_Update, PlaneRacer_Dtor, PlaneRacer_DeletingDtor
-	.word Racer_Vfunc10, PlaneRacer_Vfunc14, Object_Vfunc18, Racer_Vfunc1C
+	.word Racer_SetPositionFromCollider, PlaneRacer_OnCollide, Object_Activate, Racer_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02099038: @ 0x02099038
-	.word thunk_PlaneRacer_Draw, thunk_Object_GetSegments, PlaneRacer_Vfunc34, PlaneRacer_Vfunc38
-	.word Racer_Vfunc3C, PlaneRacer_Vfunc40, PlaneRacer_Vfunc44, Racer_Vfunc48
-	.word PlaneRacer_Vfunc4C, PlaneRacer_Vfunc50, Racer_Vfunc54, PlaneRacer_CreateCamera
-	.word Racer_Vfunc5C, PlaneRacer_Vfunc60, PlaneRacer_Vfunc64, PlaneRacer_Vfunc68
-	.word Racer_Vfunc6C, Racer_Vfunc70, PlaneRacer_Vfunc74, PlaneRacer_Vfunc78
-	.word PlaneRacer_Vfunc7C, PlaneRacer_Vfunc80, PlaneRacer_Vfunc84, PlaneRacer_Vfunc88
-	.word Racer_Vfunc8C, PlaneRacer_Vfunc90, PlaneRacer_Vfunc94, PlaneRacer_Vfunc98
-	.word PlaneRacer_Vfunc9C, PlaneRacer_VfuncA0, PlaneRacer_VfuncA4, PlaneRacer_VfuncA8
-	.word PlaneRacer_VfuncAC, PlaneRacer_VfuncB0, Racer_VfuncB4, PlaneRacer_VfuncB8
-	.word PlaneRacer_VfuncBC, Racer_VfuncC0, PlaneRacer_Draw, PlaneRacer_VfuncC8
-	.word PlaneRacer_VfuncCC, PlaneRacer_VfuncD0, PlaneRacer_VfuncD4, Racer_VfuncD8
-	.word PlaneRacer_VfuncDC, Racer_VfuncE0, PlaneRacer_VfuncE4, PlaneRacer_VfuncE8
-	.word PlaneRacer_VfuncEC, PlaneRacer_VfuncF0, Racer_VfuncF4, Racer_VfuncF8
-	.word PlaneRacer_VfuncFC, PlaneRacer_Vfunc100, PlaneRacer_Vfunc104
+	.word thunk_PlaneRacer_Draw, thunk_Object_GetSegments, PlaneRacer_AISteerToward, PlaneRacer_SetFields1F8FromD4
+	.word Racer_ApplyStatModifiers, PlaneRacer_SetAiSpeed, PlaneRacer_ClearVelocity, Racer_Vfunc48
+	.word PlaneRacer_ReleaseEngineSoundSlot, PlaneRacer_AcquireEngineSoundSlot, Racer_ResetEffects, PlaneRacer_CreateCamera
+	.word Racer_PlayCharacterAnim, PlaneRacer_StartHitLaunch, PlaneRacer_UpdateHitLaunch, PlaneRacer_StartSlip
+	.word Racer_SendNetState, Racer_SendNetControls, PlaneRacer_GetAiNodeIdMin, PlaneRacer_GetAiNodeIdMax
+	.word PlaneRacer_InitStats, PlaneRacer_LoadModels, PlaneRacer_SpawnEffects, PlaneRacer_InitColliders
+	.word Racer_InitAINavigation, PlaneRacer_GetBodyColliderRadius, PlaneRacer_GetCollider4E4Radius, PlaneRacer_GetCollider534Radius
+	.word PlaneRacer_GetWorldSphereRadius, PlaneRacer_GetWheelRadius, PlaneRacer_GetBoundsSize, PlaneRacer_CalcWheelAxes
+	.word PlaneRacer_CalcGroundAxes, PlaneRacer_UpdateSuspension, Racer_UpdateWheelSpring, PlaneRacer_GetCollisionFilter
+	.word PlaneRacer_SlideAlongWall, Racer_CalcSpeeds, PlaneRacer_Draw, PlaneRacer_UpdateAttachedEffects
+	.word PlaneRacer_UpdateLogic, PlaneRacer_UpdateVehiclePhysics, PlaneRacer_UpdateEngineSound, Racer_UpdateSkidDust
+	.word PlaneRacer_UpdateSurfaceDust, Racer_MoveAndCollide, PlaneRacer_CalcPitchRoll, PlaneRacer_UpdateCollisionMass
+	.word PlaneRacer_GetSteerAnimTime, PlaneRacer_UpdateCharacterAnim, Racer_UpdateControllerInput, Racer_UseWeapon
+	.word PlaneRacer_GetWheelAttachIndex, PlaneRacer_SetForwardSpeed, PlaneRacer_GetForwardSpeed
 data_02099114: @ 0x02099114
 	.word RacerAura_StateIdle, 0x00000000
 data_0209911c: @ 0x0209911c
@@ -9812,46 +9812,46 @@ data_02099124: @ 0x02099124
 	.word RacerAura_StateGrow, 0x00000000, 0x00000000, 0x00000000
 data_02099134: @ 0x02099134
 	.word RacerAura_Init, RacerAura_Update, RacerAura_Dtor, RacerAura_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02099160: @ 0x02099160
 	.word thunk_RacerAura_Draw, thunk_Object_GetSegments, RacerAura_Draw
 data_0209916c: @ 0x0209916c
-	.word ShakeProp_State2, 0x00000000
+	.word ShakeProp_StateIdle, 0x00000000
 data_02099174: @ 0x02099174
-	.word ShakeProp_State2, 0x00000000
+	.word ShakeProp_StateIdle, 0x00000000
 data_0209917c: @ 0x0209917c
 	.word 0x0000004c, 0x00000001
 data_02099184: @ 0x02099184
 	.word 0x0000004c, 0x00000001
 data_0209918c: @ 0x0209918c
-	.word ShakeProp_State1, 0x00000000
+	.word ShakeProp_StateRub, 0x00000000
 data_02099194: @ 0x02099194
-	.word ShakeProp_State1, 0x00000000
+	.word ShakeProp_StateRub, 0x00000000
 data_0209919c: @ 0x0209919c
-	.word ShakeProp_State2, 0x00000000, 0x00000000, 0x00000000
+	.word ShakeProp_StateIdle, 0x00000000, 0x00000000, 0x00000000
 data_020991ac: @ 0x020991ac
 	.word ShakeProp_Init, ShakeProp_Update, ShakeProp_Dtor, ShakeProp_DeletingDtor
-	.word Object_Vfunc10, ShakeProp_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, ShakeProp_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020991d8: @ 0x020991d8
 	.word thunk_ShakeProp_Draw, thunk_Object_GetSegments, AnimObject_Draw, ShakeProp_Draw
-	.word ModelTrigger_Vfunc3C, TriggerObject_Vfunc40, ShakeProp_CheckTouch, TriggerObject_Vfunc48
-	.word ShakeProp_Vfunc4C
+	.word ModelTrigger_SetupTouchCircle, TriggerObject_UpdateTouchCircle, ShakeProp_CheckTouch, TriggerObject_SetTouchEnabled
+	.word ShakeProp_StateWobble
 data_020991fc: @ 0x020991fc
-	.word MineB_State2, 0x00000000
+	.word MineB_StateChase, 0x00000000
 data_02099204: @ 0x02099204
-	.word MineB_State1, 0x00000000, 0x00000000, 0x00000000
+	.word MineB_StateFall, 0x00000000, 0x00000000, 0x00000000
 data_02099214: @ 0x02099214
 	.word MineB_Init, MineB_Update, MineB_Dtor, MineB_DeletingDtor
-	.word Object_Vfunc10, TrackItem_Vfunc14, Object_Vfunc18, TrackItem_HandleMessage
+	.word Object_OnColliderMoved, TrackItem_OnCollide, Object_Activate, TrackItem_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02099240: @ 0x02099240
 	.word thunk_MineB_Draw, thunk_Object_GetSegments, MineB_Draw, TrackItem_SetupCollider
 	.word MineB_OnRacerHit, 0x00000000, 0x00000000
 data_0209925c: @ 0x0209925c
 	.word thunk_MineB_OnRacerHit, thunk_MineB_Init, thunk_MineB_Update, thunk_MineB_Draw_2
-	.word thunk_TrackItem_Vfunc14, MineB_Explode
+	.word thunk_TrackItem_OnCollide, MineB_Explode
 data_02099274: @ 0x02099274
 	.word 0x0000000b, 0x00000010, 0x00000007, 0x0000001a
 data_02099284: @ 0x02099284
@@ -9975,22 +9975,22 @@ data_02099710: @ 0x02099710
 	.word 0x0000001f, 0x0000001f, 0x00000000, 0x00000000
 data_02099730: @ 0x02099730
 	.word Racer_Init, Racer_Update, Racer_Dtor, Racer_DeletingDtor
-	.word Racer_Vfunc10, Racer_Vfunc14, Object_Vfunc18, Racer_Vfunc1C
+	.word Racer_SetPositionFromCollider, Racer_OnCollide, Object_Activate, Racer_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_0209975c: @ 0x0209975c
 	.word thunk_Racer_Draw, thunk_Object_GetSegments, 0x00000000, 0x00000000
-	.word Racer_Vfunc3C, 0x00000000, Racer_Vfunc44, Racer_Vfunc48
-	.word 0x00000000, 0x00000000, Racer_Vfunc54, 0x00000000
-	.word Racer_Vfunc5C, Racer_Vfunc60, Racer_Vfunc64, Racer_Vfunc68
-	.word Racer_Vfunc6C, Racer_Vfunc70, Racer_Vfunc74, Racer_Vfunc78
-	.word Racer_Vfunc7C, Racer_Vfunc80, Racer_Vfunc84, Racer_Vfunc88
-	.word Racer_Vfunc8C, Racer_Vfunc90, Racer_Vfunc94, Racer_Vfunc98
-	.word 0x00000000, Racer_VfuncA0, Racer_VfuncA4, Racer_VfuncA8
-	.word Racer_VfuncAC, Racer_VfuncB0, Racer_VfuncB4, 0x00000000
-	.word Racer_VfuncBC, Racer_VfuncC0, Racer_Draw, Racer_VfuncC8
-	.word Racer_VfuncCC, Racer_VfuncD0, Racer_VfuncD4, Racer_VfuncD8
-	.word Racer_VfuncDC, Racer_VfuncE0, Racer_VfuncE4, Racer_VfuncE8
-	.word 0x00000000, Racer_VfuncF0, Racer_VfuncF4, Racer_VfuncF8
+	.word Racer_ApplyStatModifiers, 0x00000000, Racer_ClearVelocity, Racer_Vfunc48
+	.word 0x00000000, 0x00000000, Racer_ResetEffects, 0x00000000
+	.word Racer_PlayCharacterAnim, Racer_StartHitLaunch, Racer_UpdateHitLaunch, Racer_StartSlip
+	.word Racer_SendNetState, Racer_SendNetControls, Racer_GetAiNodeIdMin, Racer_GetAiNodeIdMax
+	.word Racer_InitStats, Racer_LoadModels, Racer_SpawnEffects, Racer_InitColliders
+	.word Racer_InitAINavigation, Racer_GetBodyColliderRadius, Racer_GetCollider4E4Radius, Racer_GetCollider534Radius
+	.word 0x00000000, Racer_GetWheelRadius, Racer_GetBoundsSize, Racer_CalcWheelAxes
+	.word Racer_CalcGroundAxes, Racer_UpdateSuspension, Racer_UpdateWheelSpring, 0x00000000
+	.word Racer_SlideAlongWall, Racer_CalcSpeeds, Racer_Draw, Racer_UpdateAttachedEffects
+	.word Racer_UpdateLogic, Racer_UpdateVehiclePhysics, Racer_UpdateEngineSound, Racer_UpdateSkidDust
+	.word Racer_UpdateSurfaceDust, Racer_MoveAndCollide, Racer_CalcPitchRoll, Racer_UpdateCollisionMass
+	.word 0x00000000, Racer_UpdateCharacterAnim, Racer_UpdateControllerInput, Racer_UseWeapon
 	.word 0x00000000
 data_02099830: @ 0x02099830
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
@@ -10042,14 +10042,14 @@ data_02099980: @ 0x02099980
 	.word 0x00000800, 0x00000500, 0x00000000, 0x00000000
 data_02099b10: @ 0x02099b10
 	.word Object_Init, MinimapTargetMarker_Update, MinimapTargetMarker_Dtor, MinimapTargetMarker_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word 0x00000000, 0x00000000
 data_02099b38: @ 0x02099b38
 	.word 0x00000000, RacerEffect_Update, RacerEffect_ClearActive, RacerEffect_SetActive
 	.word 0x00000000, 0x00000000
 data_02099b50: @ 0x02099b50
 	.word Zipper_Init, Zipper_Update, Zipper_Dtor, Zipper_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_02099b7c: @ 0x02099b7c
 	.word thunk_Zipper_Draw, thunk_Object_GetSegments, Zipper_Draw, Zipper_GetBoostDirection
@@ -10171,7 +10171,7 @@ data_0209a080: @ 0x0209a080
 data_0209a08c: @ 0x0209a08c
 	.word 0x00000000
 data_0209a090: @ 0x0209a090
-	.word PauseMenu_State8, 0x00000000
+	.word PauseMenu_StateDisabled, 0x00000000
 data_0209a098: @ 0x0209a098
 	.asciz "The Game Card has been"
 	.byte 0
@@ -10323,7 +10323,7 @@ data_0209a73c: @ 0x0209a73c
 	.word 0x00000000, 0x00000000, 0x00000000
 data_0209a748: @ 0x0209a748
 	.word SmokePuffBurst_Init, SmokePuffBurst_Update, SmokePuffBurst_Dtor, SmokePuffBurst_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_0209a774: @ 0x0209a774
 	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, SmokePuffBurst_InitParticle, SmokePuffBurst_UpdateParticle
@@ -10331,21 +10331,21 @@ data_0209a774: @ 0x0209a774
 	.word 0x00000000
 data_0209a798: @ 0x0209a798
 	.word ChallengeArrow_Init, ChallengeArrow_Update, ChallengeArrow_Dtor, ChallengeArrow_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_0209a7c4: @ 0x0209a7c4
 	.word thunk_AnimObject_DrawTransformed, thunk_Object_GetSegments, AnimObject_Draw, AnimObject_DrawTransformed
-	.word AnimObject_Vfunc3C, 0x00000000, 0x00000000
+	.word AnimObject_DrawModel, 0x00000000, 0x00000000
 data_0209a7e0: @ 0x0209a7e0
 	.word GoldenBalloon_Init, GoldenBalloon_Update, GoldenBalloon_Dtor, GoldenBalloon_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_0209a80c: @ 0x0209a80c
 	.word thunk_GoldenBalloon_Draw, thunk_Object_GetSegments, GoldenBalloon_Draw, 0x00000000
 	.word 0x00000000
 data_0209a820: @ 0x0209a820
 	.word EliminationFlare_Init, EliminationFlare_Update, EliminationFlare_Dtor, EliminationFlare_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_0209a84c: @ 0x0209a84c
 	.word thunk_EliminationFlare_Draw, thunk_Object_GetSegments, EliminationFlare_Draw
@@ -10419,23 +10419,23 @@ data_0209ab60: @ 0x0209ab60
 	.word MessageListener_OnQuery, MenuWidgetTouch_OnPress, 0x00000000, 0x00000000
 data_0209ab70: @ 0x0209ab70
 	.word MenuWidget_Init, IconTextLabel_Update, IconTextLabel_Dtor, IconTextLabel_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word MenuWidget_OnPress, TextLabel_UpdateTouchRect, 0x00000000, 0x00000000
 data_0209aba0: @ 0x0209aba0
 	.word MenuWidget_Init, TextLabel_Update, TextLabel_Dtor, TextLabel_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word MenuWidget_OnPress, TextLabel_UpdateTouchRect, 0x00000000, 0x00000000
 data_0209abd0: @ 0x0209abd0
 	.word MenuWidget_Init, MenuWidget_Update, MenuWidget_Dtor, MenuWidget_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word MenuWidget_OnPress, MenuWidget_UpdateTouchRect, 0x00000000, 0x00000000
 data_0209ac00: @ 0x0209ac00
 	.word MenuWidget_Init, MenuDualIcon_Update, MenuDualIcon_Dtor, MenuDualIcon_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word MenuWidget_OnPress, MenuDualIcon_UpdateTouchRect, 0x00000000, 0x00000000
 data_0209ac30: @ 0x0209ac30
 	.word MenuWidget_Init, MenuIcon_Update, MenuIcon_Dtor, MenuIcon_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word MenuWidget_OnPress, MenuIcon_UpdateTouchRect, 0x00000000, 0x00000000
 data_0209ac60: @ 0x0209ac60
 	.word MenuScene_Dtor, MenuScene_DeletingDtor, MenuScene_Start, MenuScene_Update
@@ -10453,7 +10453,7 @@ data_0209aca8: @ 0x0209aca8
 data_0209acfc: @ 0x0209acfc
 	.word ResultsDeps_Collect, 0x00000000, 0x00000000, 0x00000000
 data_0209ad0c: @ 0x0209ad0c
-	.word LobbyVehicle_State1, 0x00000000
+	.word LobbyVehicle_StateWait, 0x00000000
 data_0209ad14: @ 0x0209ad14
 	.word data_0209afdc, 0x00000006
 data_0209ad1c: @ 0x0209ad1c
@@ -10461,29 +10461,29 @@ data_0209ad1c: @ 0x0209ad1c
 data_0209ad24: @ 0x0209ad24
 	.word data_0209b054, 0x00000006
 data_0209ad2c: @ 0x0209ad2c
-	.word LobbyVehicle_State2, 0x00000000
+	.word LobbyVehicle_StateDestroy, 0x00000000
 data_0209ad34: @ 0x0209ad34
 	.word data_0209af64, 0x00000006
 data_0209ad3c: @ 0x0209ad3c
-	.word LobbyVehicle_State1, 0x00000000
+	.word LobbyVehicle_StateWait, 0x00000000
 data_0209ad44: @ 0x0209ad44
-	.word LobbyVehicle_State2, 0x00000000
+	.word LobbyVehicle_StateDestroy, 0x00000000
 data_0209ad4c: @ 0x0209ad4c
 	.word 0x00000044, 0x00000001
 data_0209ad54: @ 0x0209ad54
 	.word data_0209b144, 0x00000006
 data_0209ad5c: @ 0x0209ad5c
-	.word LobbyVehicle_State3, 0x00000000
+	.word LobbyVehicle_StateDriveOut, 0x00000000
 data_0209ad64: @ 0x0209ad64
-	.word data_0209ae74, 0x00000006, LobbyVehicle_State1, 0x00000000
+	.word data_0209ae74, 0x00000006, LobbyVehicle_StateWait, 0x00000000
 data_0209ad74: @ 0x0209ad74
 	.word data_0209aeec, 0x00000006
 data_0209ad7c: @ 0x0209ad7c
-	.word data_0209b234, 0x00000006, LobbyVehicle_State2, 0x00000000
+	.word data_0209b234, 0x00000006, LobbyVehicle_StateDestroy, 0x00000000
 data_0209ad8c: @ 0x0209ad8c
 	.word data_0209b1bc, 0x00000006
 data_0209ad94: @ 0x0209ad94
-	.word LobbyVehicle_Callback1, 0x00000000
+	.word LobbyVehicle_StateDriveIn, 0x00000000
 data_0209ad9c: @ 0x0209ad9c
 	.word data_0209b0cc, 0x00000006
 data_0209ada4: @ 0x0209ada4
@@ -10494,7 +10494,7 @@ data_0209adb4: @ 0x0209adb4
 	.word 0x00000000, 0x00000000
 data_0209addc: @ 0x0209addc
 	.word LobbyVehicle_Init, LobbyVehicle_Update, LobbyVehicle_Dtor, LobbyVehicle_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 data_0209adfc: @ 0x0209adfc
 	.word 0x00000000, 0x00000000, 0x00006000, 0x00001333
 	.word 0x0000063d, 0x00000000, 0x00000000, 0x000042b8
@@ -10587,7 +10587,7 @@ data_0209b234: @ 0x0209b234
 	.word 0xffffe3ae, 0xffffd51f, 0x00000000, 0x00000000
 data_0209b2b4: @ 0x0209b2b4
 	.word 0x020ee501, 0x020ee52d, LobbyHovercraft_Dtor, LobbyHovercraft_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_0209b2e0: @ 0x0209b2e0
 	.word thunk_LobbyHovercraft_Draw, thunk_Object_GetSegments, AnimObject_Draw, LobbyHovercraft_Draw
@@ -10596,7 +10596,7 @@ data_0209b2e0: @ 0x0209b2e0
 	.word 0x00000000
 data_0209b314: @ 0x0209b314
 	.word 0x020ee745, 0x020ee7bd, LobbyPlane_Dtor, LobbyPlane_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_0209b340: @ 0x0209b340
 	.word thunk_LobbyPlane_Draw, thunk_Object_GetSegments, AnimObject_Draw, LobbyPlane_Draw
@@ -10605,7 +10605,7 @@ data_0209b340: @ 0x0209b340
 	.word 0x00000000
 data_0209b374: @ 0x0209b374
 	.word 0x020ee215, 0x020edf61, LobbyCar_Dtor, LobbyCar_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_0209b3a0: @ 0x0209b3a0
 	.word thunk_LobbyCar_Draw, thunk_Object_GetSegments, AnimObject_Draw, LobbyCar_Draw
@@ -10689,13 +10689,13 @@ data_0209b5f8: @ 0x0209b5f8
 	.word 0x00000000, 0x00000000
 data_0209b614: @ 0x0209b614
 	.word PlaneCamera_GetRacer, FollowCamera_Update, PlaneCamera_Dtor, PlaneCamera_DeletingDtor
-	.word PlaneCamera_UpdateAngles, CarCamera_Vfunc14, 0x00000000, 0x00000000
+	.word PlaneCamera_UpdateAngles, CarCamera_ApplyAngles, 0x00000000, 0x00000000
 data_0209b634: @ 0x0209b634
 	.word Camera_GetTarget, TrackCamera_Update, TrackCamera_Dtor, TrackCamera_DeletingDtor
 	.word 0x00000000, 0x00000000
 data_0209b64c: @ 0x0209b64c
 	.word Camera_GetTarget, FollowCamera_Update, FollowCamera_Dtor, FollowCamera_DeletingDtor
-	.word FollowCamera_UpdateAngles, CarCamera_Vfunc14, 0x00000000, 0x00000000
+	.word FollowCamera_UpdateAngles, CarCamera_ApplyAngles, 0x00000000, 0x00000000
 data_0209b66c: @ 0x0209b66c
 	.word GridPicker_GetNextTab, GridPicker_GetPrevTab, GridPicker_SetTabs, GridPicker_Update
 data_0209b67c: @ 0x0209b67c
@@ -10709,11 +10709,11 @@ data_0209b694: @ 0x0209b694
 	.word ExitButton_SlideIn, 0x00000000, 0x00000000, 0x00000000
 data_0209b6a4: @ 0x0209b6a4
 	.word ExitButton_Init, ExitButton_Update, ExitButton_Dtor, ExitButton_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 data_0209b6c4: @ 0x0209b6c4
 	.word 0x0000002f
 data_0209b6c8: @ 0x0209b6c8
-	.word IconEditor_State1, 0x00000000
+	.word IconEditor_StateEdit, 0x00000000
 data_0209b6d0: @ 0x0209b6d0
 	.word 0x000000f1
 data_0209b6d4: @ 0x0209b6d4
@@ -10727,7 +10727,7 @@ data_0209b6ec: @ 0x0209b6ec
 	.word 0x0000000e, 0x00000000, 0x00000000
 data_0209b718: @ 0x0209b718
 	.word IconEditor_Init, IconEditor_Update, IconEditor_Dtor, IconEditor_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 data_0209b738: @ 0x0209b738
 	.word 0x0000000e
 data_0209b73c: @ 0x0209b73c
@@ -10741,16 +10741,16 @@ data_0209b73c: @ 0x0209b73c
 	.word 0x0000007a, 0x00000000, 0x00000000
 data_0209b7b8: @ 0x0209b7b8
 	.word StylusCanvas_Init, StylusCanvas_Update, StylusCanvas_Dtor, StylusCanvas_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 data_0209b7d8: @ 0x0209b7d8
-	.word NameEntry_State3, 0x00000000
+	.word NameEntry_StateClose, 0x00000000
 data_0209b7e0: @ 0x0209b7e0
-	.word NameEntry_State2, 0x00000000
+	.word NameEntry_StateInput, 0x00000000
 data_0209b7e8: @ 0x0209b7e8
-	.word NameEntry_State1, 0x00000000, 0x00000000, 0x00000000
+	.word NameEntry_StateOpen, 0x00000000, 0x00000000, 0x00000000
 data_0209b7f8: @ 0x0209b7f8
 	.word NameEntry_Init, NameEntry_Update, NameEntry_Dtor, NameEntry_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 data_0209b818: @ 0x0209b818
 	.word 0x00000f6b, 0x0000002f, 0x000000a9, 0x00001136
 	.word 0x00000080, 0x000000a9, 0x00000f6c, 0x000000d4
@@ -10825,11 +10825,11 @@ data_0209bc20: @ 0x0209bc20
 	.word MicPrompt_SlideIn, 0x00000000, 0x00000000, 0x00000000
 data_0209bc30: @ 0x0209bc30
 	.word MicPrompt_Init, MicPrompt_Update, MicPrompt_Dtor, MicPrompt_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 data_0209bc50: @ 0x0209bc50
 	.word 0x00000001, 0x00000000, 0x00000000
 data_0209bc5c: @ 0x0209bc5c
-	.word NameTagList_Draw, NameTagList_Vfunc04, 0x00000000, 0x00000000
+	.word NameTagList_Draw, NameTagList_GetSegments, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000
 data_0209bc74: @ 0x0209bc74
 	.word 0x00000000
@@ -10839,159 +10839,159 @@ data_0209bc78: @ 0x0209bc78
 	.word 0xffffffec, 0x0000000a, 0x0000000a, 0xfffffff6
 	.word 0x0000000a
 data_0209bcac: @ 0x0209bcac
-	.word PauseMenu_State2, 0x00000000
+	.word PauseMenu_StateOpen, 0x00000000
 data_0209bcb4: @ 0x0209bcb4
-	.word PauseMenu_State6, 0x00000000
+	.word PauseMenu_StateDisconnect, 0x00000000
 data_0209bcbc: @ 0x0209bcbc
-	.word PauseMenu_State7, 0x00000000
+	.word PauseMenu_StatePause, 0x00000000
 data_0209bcc4: @ 0x0209bcc4
-	.word PauseMenu_State5, 0x00000000
+	.word PauseMenu_StateResume, 0x00000000
 data_0209bccc: @ 0x0209bccc
-	.word PauseMenu_State4, 0x00000000
+	.word PauseMenu_StateClose, 0x00000000
 data_0209bcd4: @ 0x0209bcd4
-	.word PauseMenu_State4, 0x00000000
+	.word PauseMenu_StateClose, 0x00000000
 data_0209bcdc: @ 0x0209bcdc
-	.word PauseMenu_State4, 0x00000000
+	.word PauseMenu_StateClose, 0x00000000
 data_0209bce4: @ 0x0209bce4
-	.word PauseMenu_State3, 0x00000000
+	.word PauseMenu_StateSelect, 0x00000000
 data_0209bcec: @ 0x0209bcec
-	.word PauseMenu_State1, 0x00000000
+	.word PauseMenu_StateWaitForStart, 0x00000000
 data_0209bcf4: @ 0x0209bcf4
-	.word PauseMenu_State7, 0x00000000
+	.word PauseMenu_StatePause, 0x00000000
 data_0209bcfc: @ 0x0209bcfc
-	.word PauseMenu_State8, 0x00000000
+	.word PauseMenu_StateDisabled, 0x00000000
 data_0209bd04: @ 0x0209bd04
-	.word PauseMenu_State4, 0x00000000
+	.word PauseMenu_StateClose, 0x00000000
 data_0209bd0c: @ 0x0209bd0c
-	.word PauseMenu_State4, 0x00000000
+	.word PauseMenu_StateClose, 0x00000000
 data_0209bd14: @ 0x0209bd14
-	.word PauseMenu_State4, 0x00000000
+	.word PauseMenu_StateClose, 0x00000000
 data_0209bd1c: @ 0x0209bd1c
-	.word PauseMenu_State4, 0x00000000
+	.word PauseMenu_StateClose, 0x00000000
 data_0209bd24: @ 0x0209bd24
-	.word PauseMenu_State4, 0x00000000
+	.word PauseMenu_StateClose, 0x00000000
 data_0209bd2c: @ 0x0209bd2c
-	.word PauseMenu_State4, 0x00000000
+	.word PauseMenu_StateClose, 0x00000000
 data_0209bd34: @ 0x0209bd34
-	.word PauseMenu_State4, 0x00000000
+	.word PauseMenu_StateClose, 0x00000000
 data_0209bd3c: @ 0x0209bd3c
-	.word PauseMenu_State4, 0x00000000
+	.word PauseMenu_StateClose, 0x00000000
 data_0209bd44: @ 0x0209bd44
-	.word PauseMenu_State8, 0x00000000
+	.word PauseMenu_StateDisabled, 0x00000000
 data_0209bd4c: @ 0x0209bd4c
-	.word PauseMenu_State1, 0x00000000
+	.word PauseMenu_StateWaitForStart, 0x00000000
 data_0209bd54: @ 0x0209bd54
-	.word PauseMenu_State8, 0x00000000
+	.word PauseMenu_StateDisabled, 0x00000000
 data_0209bd5c: @ 0x0209bd5c
-	.word PauseMenu_State1, 0x00000000
+	.word PauseMenu_StateWaitForStart, 0x00000000
 data_0209bd64: @ 0x0209bd64
-	.word PauseMenu_State1, 0x00000000
+	.word PauseMenu_StateWaitForStart, 0x00000000
 data_0209bd6c: @ 0x0209bd6c
-	.word PauseMenu_State1, 0x00000000
+	.word PauseMenu_StateWaitForStart, 0x00000000
 data_0209bd74: @ 0x0209bd74
 	.word 0x0d280d27, 0x0d2a0d29, 0x0d2c0d2b, 0x0d2e0d2d
 	.word 0x0d300d2f, 0x00000000, 0x00000000
 data_0209bd90: @ 0x0209bd90
 	.word PauseMenu_Init, PauseMenu_Update, PauseMenu_Dtor, PauseMenu_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 data_0209bdb0: @ 0x0209bdb0
 	.word 0x0000002d, 0x00000000, 0x00000000
 data_0209bdbc: @ 0x0209bdbc
 	.word ScrollSlider_Init, ScrollSlider_Update, ScrollSlider_Dtor, ScrollSlider_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 data_0209bddc: @ 0x0209bddc
-	.word SoundRecorder_State2, 0x00000000
+	.word SoundRecorder_StateMain, 0x00000000
 data_0209bde4: @ 0x0209bde4
 	.word 0x1520151f, 0x15221521
 data_0209bdec: @ 0x0209bdec
-	.word SoundRecorder_State8, 0x00000000
+	.word SoundRecorder_StateFadeOutToMain, 0x00000000
 data_0209bdf4: @ 0x0209bdf4
-	.word SoundRecorder_State8, 0x00000000
+	.word SoundRecorder_StateFadeOutToMain, 0x00000000
 data_0209bdfc: @ 0x0209bdfc
-	.word SoundRecorder_State8, 0x00000000
+	.word SoundRecorder_StateFadeOutToMain, 0x00000000
 data_0209be04: @ 0x0209be04
-	.word SoundRecorder_State9, 0x00000000
+	.word SoundRecorder_StateDeletePrompt, 0x00000000
 data_0209be0c: @ 0x0209be0c
-	.word SoundRecorder_State7, 0x00000000
+	.word SoundRecorder_StateFadeInDeletePrompt, 0x00000000
 data_0209be14: @ 0x0209be14
-	.word SoundRecorder_State10, 0x00000000
+	.word SoundRecorder_StateWaitDelete, 0x00000000
 data_0209be1c: @ 0x0209be1c
-	.word SoundRecorder_State1, 0x00000000
+	.word SoundRecorder_StateFadeIn, 0x00000000
 data_0209be24: @ 0x0209be24
-	.word SoundRecorder_State5, 0x00000000
+	.word SoundRecorder_StateFadeOutExit, 0x00000000
 data_0209be2c: @ 0x0209be2c
-	.word SoundRecorder_State2, 0x00000000
+	.word SoundRecorder_StateMain, 0x00000000
 data_0209be34: @ 0x0209be34
-	.word SoundRecorder_State1, 0x00000000
+	.word SoundRecorder_StateFadeIn, 0x00000000
 data_0209be3c: @ 0x0209be3c
-	.word SoundRecorder_State6, 0x00000000
+	.word SoundRecorder_StateFadeOutToDelete, 0x00000000
 data_0209be44: @ 0x0209be44
-	.word SoundRecorder_State5, 0x00000000
+	.word SoundRecorder_StateFadeOutExit, 0x00000000
 data_0209be4c: @ 0x0209be4c
-	.word SoundRecorder_State3, 0x00000000
+	.word SoundRecorder_StateRecord, 0x00000000
 data_0209be54: @ 0x0209be54
-	.word SoundRecorder_State4, 0x00000000
+	.word SoundRecorder_StatePlay, 0x00000000
 data_0209be5c: @ 0x0209be5c
-	.word SoundRecorder_State2, 0x00000000
+	.word SoundRecorder_StateMain, 0x00000000
 data_0209be64: @ 0x0209be64
-	.word SoundRecorder_State8, 0x00000000
+	.word SoundRecorder_StateFadeOutToMain, 0x00000000
 data_0209be6c: @ 0x0209be6c
-	.word SoundRecorder_State5, 0x00000000
+	.word SoundRecorder_StateFadeOutExit, 0x00000000
 data_0209be74: @ 0x0209be74
-	.word SoundRecorder_State3, 0x00000000
+	.word SoundRecorder_StateRecord, 0x00000000
 data_0209be7c: @ 0x0209be7c
-	.word SoundRecorder_State3, 0x00000000
+	.word SoundRecorder_StateRecord, 0x00000000
 data_0209be84: @ 0x0209be84
-	.word SoundRecorder_State8, 0x00000000
+	.word SoundRecorder_StateFadeOutToMain, 0x00000000
 data_0209be8c: @ 0x0209be8c
-	.word SoundRecorder_State10, 0x00000000
+	.word SoundRecorder_StateWaitDelete, 0x00000000
 data_0209be94: @ 0x0209be94
-	.word SoundRecorder_State10, 0x00000000
+	.word SoundRecorder_StateWaitDelete, 0x00000000
 data_0209be9c: @ 0x0209be9c
-	.word SoundRecorder_State1, 0x00000000, 0x00000000, 0x00000000
+	.word SoundRecorder_StateFadeIn, 0x00000000, 0x00000000, 0x00000000
 data_0209beac: @ 0x0209beac
 	.word SoundRecorder_Init, SoundRecorder_Update, SoundRecorder_Dtor, SoundRecorder_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
-	.word SoundRecorder_Vfunc20
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
+	.word SoundRecorder_Close
 data_0209bed0: @ 0x0209bed0
 	.word 0x0b7c0b7d, 0x00000074, 0x00000071, 0x0b7c0b7f
 	.word 0x00000049, 0x00000071, 0x151e151d, 0x00000074
 	.word 0x00000095, 0x151e151c, 0x00000049, 0x00000095
 data_0209bf00: @ 0x0209bf00
-	.word MessageBox_State1, 0x00000000
+	.word MessageBox_StateOpen, 0x00000000
 data_0209bf08: @ 0x0209bf08
-	.word MessageBox_State4, 0x00000000
+	.word MessageBox_StateClosed, 0x00000000
 data_0209bf10: @ 0x0209bf10
-	.word MessageBox_State2, 0x00000000
+	.word MessageBox_StateShowPage, 0x00000000
 data_0209bf18: @ 0x0209bf18
-	.word MessageBox_State2, 0x00000000
+	.word MessageBox_StateShowPage, 0x00000000
 data_0209bf20: @ 0x0209bf20
-	.word MessageBox_State1, 0x00000000
+	.word MessageBox_StateOpen, 0x00000000
 data_0209bf28: @ 0x0209bf28
-	.word MessageBox_State1, 0x00000000
+	.word MessageBox_StateOpen, 0x00000000
 data_0209bf30: @ 0x0209bf30
-	.word MessageBox_State4, 0x00000000
+	.word MessageBox_StateClosed, 0x00000000
 data_0209bf38: @ 0x0209bf38
-	.word MessageBox_State2, 0x00000000
+	.word MessageBox_StateShowPage, 0x00000000
 data_0209bf40: @ 0x0209bf40
-	.word MessageBox_State1, 0x00000000
+	.word MessageBox_StateOpen, 0x00000000
 data_0209bf48: @ 0x0209bf48
-	.word MessageBox_State1, 0x00000000
+	.word MessageBox_StateOpen, 0x00000000
 data_0209bf50: @ 0x0209bf50
-	.word MessageBox_State4, 0x00000000
+	.word MessageBox_StateClosed, 0x00000000
 data_0209bf58: @ 0x0209bf58
-	.word MessageBox_State3, 0x00000000, 0x00000000, 0x00000000
+	.word MessageBox_StateClose, 0x00000000, 0x00000000, 0x00000000
 data_0209bf68: @ 0x0209bf68
 	.word MessageBox_Init, MessageBox_Update, UnusedMessageBox_Dtor, UnusedMessageBox_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word 0x00000000, 0x00000000
 data_0209bf90: @ 0x0209bf90
 	.word MessageBox_Init, MessageBox_Update, MessageBox_Dtor, MessageBox_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word 0x00000000, 0x00000000
 data_0209bfb8: @ 0x0209bfb8
 	.word ActivationZone_Init, ActivationZone_Update, ActivationZone_Dtor, ActivationZone_DeletingDtor
-	.word Object_Vfunc10, ActivationZone_OnCollide, Object_Vfunc18, ActivationZone_OnMessage
+	.word Object_OnColliderMoved, ActivationZone_OnCollide, Object_Activate, ActivationZone_OnMessage
 data_0209bfd8: @ 0x0209bfd8
 	.word WishShop_ConfirmBuy, 0x00000000
 data_0209bfe0: @ 0x0209bfe0
@@ -11011,7 +11011,7 @@ data_0209c010: @ 0x0209c010
 	.word 0x12fb12fa, 0x00000000, 0x00000000
 data_0209c02c: @ 0x0209c02c
 	.word WishShop_Init, WishShop_Update, WishShop_Dtor, WishShop_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 data_0209c04c: @ 0x0209c04c
 	.word 0x00000002
 data_0209c050: @ 0x0209c050
@@ -11736,7 +11736,7 @@ data_0209e478: @ 0x0209e478
 data_0209e4a8: @ 0x0209e4a8
 	.word HudWeaponIcon_UpdateSize, HudWeaponIcon_Refresh, HudWeaponIcon_HandleMessage, HudWeaponIcon_DestroySprites
 	.word HudWeaponIcon_Dtor, HudWeaponIcon_DeletingDtor, HudWeaponIcon_Reset, HudElement_Update
-	.word HudWeaponIcon_SetDef, HudWeaponIcon_Vfunc24
+	.word HudWeaponIcon_SetDef, HudWeaponIcon_SetAnchor
 data_0209e4d0: @ 0x0209e4d0
 	.byte 0x00, 0x00
 data_0209e4d2: @ 0x0209e4d2
@@ -11747,8 +11747,8 @@ data_0209e4d2: @ 0x0209e4d2
 	.word 0x096e095f, 0x096f0960, 0x09700961, 0x09710962
 	.word 0x09720963, 0x09730964, 0x09740965, 0x09750966
 data_0209e524: @ 0x0209e524
-	.word Minimap_Callback2, 0x00000000, Minimap_Callback2, 0x00000000
-	.word Minimap_Callback1, 0x00000000
+	.word Minimap_UpdateObjectMarkers, 0x00000000, Minimap_UpdateObjectMarkers, 0x00000000
+	.word Minimap_UpdateRacerMarkers, 0x00000000
 data_0209e53c: @ 0x0209e53c
 	.word 0x0000ffff
 data_0209e540: @ 0x0209e540
@@ -12147,7 +12147,7 @@ data_0209e540: @ 0x0209e540
 data_0209fdb8: @ 0x0209fdb8
 	.word 0x00000000, 0x00000000, 0x00000000
 data_0209fdc4: @ 0x0209fdc4
-	.word TT_Callback1, 0x00000000, 0x00000000
+	.word TT_CreateMessageBox, 0x00000000, 0x00000000
 data_0209fdd0: @ 0x0209fdd0
 	.word CylinderCollider_GetSize, CylinderCollider_Dispatch, CylinderCollider_SweepSphere, CylinderCollider_CallOwnerVfunc14
 	.word CylinderCollider_CallOwnerVfunc10, 0x00000000, 0x00000000, ActivationZoneCollider_GetSize
@@ -12165,11 +12165,11 @@ data_0209fe5c: @ 0x0209fe5c
 	.word CylinderCollider_CallOwnerVfunc10, 0x00000000, 0x00000000
 data_0209fe78: @ 0x0209fe78
 	.word Object_Init, Object_Update, TouchControl_Dtor, TouchControl_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
-	.word 0x00000000, TouchControl_Vfunc24, 0x00000000, TouchControl_Vfunc2C
-	.word 0x00000000, 0x00000000, 0x00000000, TouchControl_Vfunc3C
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
+	.word 0x00000000, TouchControl_IsAcceleratePressed, 0x00000000, TouchControl_GetVerticalAmount
+	.word 0x00000000, 0x00000000, 0x00000000, TouchControl_StartLockout
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word TouchControl_Vfunc50
+	.word TouchControl_SetRaceMode
 data_0209fecc: @ 0x0209fecc
 	.word VisTest_Stub, VisTest_Never, VisTest_Always, VisTest_Stub
 data_0209fedc: @ 0x0209fedc
@@ -12351,14 +12351,14 @@ data_020a03d8: @ 0x020a03d8
 	.word 0x00000000, 0x00000000
 data_020a03f4: @ 0x020a03f4
 	.word ElectricHazard_Init, ElectricHazard_Update, ElectricHazard_Dtor, ElectricHazard_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020a0420: @ 0x020a0420
 	.word thunk_ElectricHazard_Draw, thunk_Object_GetSegments, AnimObject_Draw, ElectricHazard_Draw
 	.word 0x00000000, 0x00000000
 data_020a0438: @ 0x020a0438
 	.word ScorchSmoke_Init, ScorchSmoke_Update, ScorchSmoke_Dtor, ScorchSmoke_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_020a0464: @ 0x020a0464
 	.word thunk_ParticleSystem_Draw, thunk_Object_GetSegments, ScorchSmoke_InitParticle, ScorchSmoke_UpdateParticle

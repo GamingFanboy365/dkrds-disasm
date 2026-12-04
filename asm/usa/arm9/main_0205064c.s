@@ -438,8 +438,8 @@ SoundRecorder_Init: @ 0x0205099c
 data_020509b0: @ 0x020509b0
 	.word data_0209a008
 
-	thumb_func_start SoundRecorder_Vfunc20
-SoundRecorder_Vfunc20: @ 0x020509b4
+	thumb_func_start SoundRecorder_Close
+SoundRecorder_Close: @ 0x020509b4
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x45
@@ -466,8 +466,8 @@ SoundRecorder_Vfunc20: @ 0x020509b4
 data_020509ec: @ 0x020509ec
 	.word 0x020d1070
 
-	thumb_func_start SoundRecorder_IsInState10
-SoundRecorder_IsInState10: @ 0x020509f0
+	thumb_func_start SoundRecorder_IsWaitingForDelete
+SoundRecorder_IsWaitingForDelete: @ 0x020509f0
 	push {r4, r5}
 	sub sp, #8
 	ldr r2, [r0, #0x18]
@@ -904,8 +904,8 @@ SoundRecorder_ClearWaveform: @ 0x02050cf0
 	bl PaintTile_Flush
 	pop {r4, pc}
 
-	thumb_func_start SoundRecorder_State1
-SoundRecorder_State1: @ 0x02050d20
+	thumb_func_start SoundRecorder_StateFadeIn
+SoundRecorder_StateFadeIn: @ 0x02050d20
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	ldr r1, data_02050e24 @ =0x027e0bc8
@@ -1129,8 +1129,8 @@ SoundRecorder_DrawSoundWaveform: @ 0x02050e40
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start SoundRecorder_State2
-SoundRecorder_State2: @ 0x02050ef8
+	thumb_func_start SoundRecorder_StateMain
+SoundRecorder_StateMain: @ 0x02050ef8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -1283,8 +1283,8 @@ data_02051028: @ 0x02051028
 data_0205102c: @ 0x0205102c
 	.word data_0209a068
 
-	thumb_func_start SoundRecorder_State3
-SoundRecorder_State3: @ 0x02051030
+	thumb_func_start SoundRecorder_StateRecord
+SoundRecorder_StateRecord: @ 0x02051030
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -1498,8 +1498,8 @@ data_020511ec: @ 0x020511ec
 data_020511f0: @ 0x020511f0
 	.word data_0209a010
 
-	thumb_func_start SoundRecorder_State4
-SoundRecorder_State4: @ 0x020511f4
+	thumb_func_start SoundRecorder_StatePlay
+SoundRecorder_StatePlay: @ 0x020511f4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -1710,8 +1710,8 @@ SoundRecorder_LoadSavedSound: @ 0x02051378
 data_020513a8: @ 0x020513a8
 	.word 0x020d19c8
 
-	thumb_func_start SoundRecorder_IsInState5
-SoundRecorder_IsInState5: @ 0x020513ac
+	thumb_func_start SoundRecorder_IsFadingOutToExit
+SoundRecorder_IsFadingOutToExit: @ 0x020513ac
 	push {r4, r5}
 	sub sp, #8
 	ldr r2, [r0, #0x18]
@@ -1750,8 +1750,8 @@ data_020513e8: @ 0x020513e8
 data_020513ec: @ 0x020513ec
 	.word data_0209a050
 
-	thumb_func_start SoundRecorder_IsInState1
-SoundRecorder_IsInState1: @ 0x020513f0
+	thumb_func_start SoundRecorder_IsFadingIn
+SoundRecorder_IsFadingIn: @ 0x020513f0
 	push {r4, r5}
 	sub sp, #8
 	ldr r2, [r0, #0x18]
@@ -1790,8 +1790,8 @@ data_0205142c: @ 0x0205142c
 data_02051430: @ 0x02051430
 	.word data_0209a048
 
-	thumb_func_start SoundRecorder_IsInState8
-SoundRecorder_IsInState8: @ 0x02051434
+	thumb_func_start SoundRecorder_IsFadingOutToMain
+SoundRecorder_IsFadingOutToMain: @ 0x02051434
 	push {r4, r5}
 	sub sp, #8
 	ldr r2, [r0, #0x18]
@@ -1830,8 +1830,8 @@ data_02051470: @ 0x02051470
 data_02051474: @ 0x02051474
 	.word data_0209a090
 
-	thumb_func_start SoundRecorder_State5
-SoundRecorder_State5: @ 0x02051478
+	thumb_func_start SoundRecorder_StateFadeOutExit
+SoundRecorder_StateFadeOutExit: @ 0x02051478
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, data_02051514 @ =0x027e0bc8
 	adds r6, r0, #0
@@ -1910,8 +1910,8 @@ data_02051514: @ 0x02051514
 data_02051518: @ 0x02051518
 	.word 0x027e0bdc
 
-	thumb_func_start SoundRecorder_State6
-SoundRecorder_State6: @ 0x0205151c
+	thumb_func_start SoundRecorder_StateFadeOutToDelete
+SoundRecorder_StateFadeOutToDelete: @ 0x0205151c
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, data_020515ac @ =0x027e0bc8
 	adds r6, r0, #0
@@ -1984,8 +1984,8 @@ data_020515b0: @ 0x020515b0
 data_020515b4: @ 0x020515b4
 	.word data_0209a038
 
-	thumb_func_start SoundRecorder_State7
-SoundRecorder_State7: @ 0x020515b8
+	thumb_func_start SoundRecorder_StateFadeInDeletePrompt
+SoundRecorder_StateFadeInDeletePrompt: @ 0x020515b8
 	push {r3, r4, r5, lr}
 	ldr r1, data_020515ec @ =0x027e0bc8
 	adds r4, r0, #0
@@ -2014,8 +2014,8 @@ data_020515ec: @ 0x020515ec
 data_020515f0: @ 0x020515f0
 	.word data_0209a030
 
-	thumb_func_start SoundRecorder_State8
-SoundRecorder_State8: @ 0x020515f4
+	thumb_func_start SoundRecorder_StateFadeOutToMain
+SoundRecorder_StateFadeOutToMain: @ 0x020515f4
 	push {r3, r4, r5, lr}
 	ldr r1, data_02051628 @ =0x027e0bc8
 	adds r4, r0, #0
@@ -2044,8 +2044,8 @@ data_02051628: @ 0x02051628
 data_0205162c: @ 0x0205162c
 	.word data_0209a060
 
-	thumb_func_start SoundRecorder_State9
-SoundRecorder_State9: @ 0x02051630
+	thumb_func_start SoundRecorder_StateDeletePrompt
+SoundRecorder_StateDeletePrompt: @ 0x02051630
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x45
@@ -2191,8 +2191,8 @@ data_02051754: @ 0x02051754
 data_02051758: @ 0x02051758
 	.word data_0209a028
 
-	thumb_func_start SoundRecorder_State10
-SoundRecorder_State10: @ 0x0205175c
+	thumb_func_start SoundRecorder_StateWaitDelete
+SoundRecorder_StateWaitDelete: @ 0x0205175c
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x11
@@ -2951,8 +2951,8 @@ MessageBox_IsTypingDone: @ 0x02051cf0
 	movs r0, #0
 	bx lr
 
-	thumb_func_start MessageBox_State1
-MessageBox_State1: @ 0x02051d00
+	thumb_func_start MessageBox_StateOpen
+MessageBox_StateOpen: @ 0x02051d00
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -3348,8 +3348,8 @@ MessageBox_CreatePageText: @ 0x02051ea8
 data_02052024: @ 0x02052024
 	.word 0x00000a02
 
-	thumb_func_start MessageBox_State2
-MessageBox_State2: @ 0x02052028
+	thumb_func_start MessageBox_StateShowPage
+MessageBox_StateShowPage: @ 0x02052028
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r1, r5, #0
@@ -3654,8 +3654,8 @@ MessageBox_SetSkipTyping: @ 0x02052264
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start MessageBox_State3
-MessageBox_State3: @ 0x0205226c
+	thumb_func_start MessageBox_StateClose
+MessageBox_StateClose: @ 0x0205226c
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x98
@@ -3669,8 +3669,8 @@ MessageBox_State3: @ 0x0205226c
 data_02052284: @ 0x02052284
 	.word data_0209a12c
 
-	thumb_func_start MessageBox_State4
-MessageBox_State4: @ 0x02052288
+	thumb_func_start MessageBox_StateClosed
+MessageBox_StateClosed: @ 0x02052288
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -4322,7 +4322,7 @@ WishShop_Init: @ 0x020526cc
 	strb r1, [r0]
 	strb r1, [r0, #1]
 	ldr r0, data_020527c4 @ =0x020d14bc
-	bl Progress_GetField28
+	bl Progress_GetCoins
 	adds r2, r0, #0
 	movs r0, #0xb
 	movs r1, #0
@@ -5169,13 +5169,13 @@ ShopItem_Buy: @ 0x02052db8
 	ldr r1, data_02052dfc @ =0x0209a278
 	ldr r0, data_02052df8 @ =0x020d14bc
 	ldrh r1, [r1, r4]
-	bl Progress_SubField28
+	bl Progress_SubCoins
 	ldr r0, data_02052e00 @ =0x020d27b8
 	movs r1, #1
 	strb r1, [r0]
 	strb r1, [r0, #1]
 	ldr r0, data_02052df8 @ =0x020d14bc
-	bl Progress_GetField28
+	bl Progress_GetCoins
 	adds r2, r0, #0
 	movs r0, #0xb
 	movs r1, #0
@@ -5291,7 +5291,7 @@ WishShop_SelectItem: @ 0x02052e60
 	pop {r4, pc}
 .L02052ec0:
 	ldr r0, data_02052efc @ =0x020d14bc
-	bl Progress_GetField28
+	bl Progress_GetCoins
 	ldr r1, data_02052ef8 @ =0x0000017d
 	ldrb r2, [r4, r1]
 	adds3 r1, r1, 1

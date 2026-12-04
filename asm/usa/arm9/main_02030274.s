@@ -28,8 +28,8 @@ TrackItem_SetColliderPosition: @ 0x02030274
 	str r1, [r0]
 	bx lr
 
-	thumb_func_start TrackItem_Vfunc14
-TrackItem_Vfunc14: @ 0x020302a4
+	thumb_func_start TrackItem_OnCollide
+TrackItem_OnCollide: @ 0x020302a4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	ldr r6, data_02030344 @ =0x027e0c28
@@ -326,8 +326,8 @@ data_020304cc: @ 0x020304cc
 data_020304d0: @ 0x020304d0
 	.word BattleKey_Draw
 
-	thumb_func_start thunk_BattleKey_Vfunc14
-thunk_BattleKey_Vfunc14: @ 0x020304d4
+	thumb_func_start thunk_BattleKey_OnCollide
+thunk_BattleKey_OnCollide: @ 0x020304d4
 	push {r2}
 	ldr r2, data_020304e8 @ =0xffffff88
 	adds r0, r2, r0
@@ -341,7 +341,7 @@ thunk_BattleKey_Vfunc14: @ 0x020304d4
 data_020304e8: @ 0x020304e8
 	.word 0xffffff88
 data_020304ec: @ 0x020304ec
-	.word BattleKey_Vfunc14
+	.word BattleKey_OnCollide
 
 	thumb_func_start thunk_BattleKey_Draw_2
 thunk_BattleKey_Draw_2: @ 0x020304f0
@@ -917,8 +917,8 @@ data_02030954: @ 0x02030954
 data_02030958: @ 0x02030958
 	.word 0x000008c8
 
-	thumb_func_start PlaneRacer_VfuncA4
-PlaneRacer_VfuncA4: @ 0x0203095c
+	thumb_func_start PlaneRacer_GetBoundsSize
+PlaneRacer_GetBoundsSize: @ 0x0203095c
 	movs r0, #1
 	lsls r0, r0, #0xc
 	str r0, [r1]
@@ -932,8 +932,8 @@ PlaneRacer_VfuncA4: @ 0x0203095c
 data_02030970: @ 0x02030970
 	.word 0x00000e66
 
-	thumb_func_start PlaneRacer_Vfunc80
-PlaneRacer_Vfunc80: @ 0x02030974
+	thumb_func_start PlaneRacer_LoadModels
+PlaneRacer_LoadModels: @ 0x02030974
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl Racer_GetCharacterAssets
@@ -1059,8 +1059,8 @@ data_02030a84: @ 0x02030a84
 data_02030a88: @ 0x02030a88
 	.word 0x000008c8
 
-	thumb_func_start PlaneRacer_Vfunc84
-PlaneRacer_Vfunc84: @ 0x02030a8c
+	thumb_func_start PlaneRacer_SpawnEffects
+PlaneRacer_SpawnEffects: @ 0x02030a8c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02030aa8 @ =0x000008d8
@@ -1070,18 +1070,18 @@ PlaneRacer_Vfunc84: @ 0x02030a8c
 	adds r0, r4, r0
 	bl TrailStrip_Break
 	adds r0, r4, #0
-	bl Racer_Vfunc84
+	bl Racer_SpawnEffects
 	pop {r4, pc}
 data_02030aa8: @ 0x02030aa8
 	.word 0x000008d8
 data_02030aac: @ 0x02030aac
 	.word 0x00000aa4
 
-	thumb_func_start PlaneRacer_Vfunc88
-PlaneRacer_Vfunc88: @ 0x02030ab0
+	thumb_func_start PlaneRacer_InitColliders
+PlaneRacer_InitColliders: @ 0x02030ab0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	bl Racer_Vfunc88
+	bl Racer_InitColliders
 	movs r0, #0x5d
 	lsls r0, r0, #4
 	movs r3, #0
@@ -1269,15 +1269,15 @@ data_02030c3c: @ 0x02030c3c
 data_02030c40: @ 0x02030c40
 	.word 0x000006b4
 
-	thumb_func_start PlaneRacer_VfuncA0
-PlaneRacer_VfuncA0: @ 0x02030c44
+	thumb_func_start PlaneRacer_GetWheelRadius
+PlaneRacer_GetWheelRadius: @ 0x02030c44
 	movs r0, #0xae
 	lsls r0, r0, #2
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start PlaneRacer_VfuncFC
-PlaneRacer_VfuncFC: @ 0x02030c4c
+	thumb_func_start PlaneRacer_GetWheelAttachIndex
+PlaneRacer_GetWheelAttachIndex: @ 0x02030c4c
 	cmp r1, #3
 	bhi .L02030c74
 	adds r0, r1, r1
@@ -1350,8 +1350,8 @@ PlaneRacer_CreateCamera: @ 0x02030c78
 data_02030cc4: @ 0x02030cc4
 	.word 0x027e0ba8
 
-	thumb_func_start PlaneRacer_Vfunc7C
-PlaneRacer_Vfunc7C: @ 0x02030cc8
+	thumb_func_start PlaneRacer_InitStats
+PlaneRacer_InitStats: @ 0x02030cc8
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r1, r5, #0
@@ -1447,13 +1447,13 @@ PlaneRacer_Update: @ 0x02030d7c
 data_02030d80: @ 0x02030d80
 	.word Racer_Update
 
-	thumb_func_start PlaneRacer_VfuncCC
-PlaneRacer_VfuncCC: @ 0x02030d84
+	thumb_func_start PlaneRacer_UpdateLogic
+PlaneRacer_UpdateLogic: @ 0x02030d84
 	push {r4, lr}
 	adds r4, r0, #0
 	bl PlaneRacer_UpdateYawSpin
 	adds r0, r4, #0
-	bl Racer_VfuncCC
+	bl Racer_UpdateLogic
 	movs r1, #7
 	ldr r0, data_02030da4 @ =0x00000cf4
 	lsls r1, r1, #8
@@ -1466,15 +1466,15 @@ PlaneRacer_VfuncCC: @ 0x02030d84
 data_02030da4: @ 0x02030da4
 	.word 0x00000cf4
 
-	thumb_func_start PlaneRacer_VfuncF0
-PlaneRacer_VfuncF0: @ 0x02030da8
+	thumb_func_start PlaneRacer_UpdateCharacterAnim
+PlaneRacer_UpdateCharacterAnim: @ 0x02030da8
 	ldr r3, data_02030dac @ =0x0203c111
 	bx r3
 data_02030dac: @ 0x02030dac
-	.word Racer_VfuncF0
+	.word Racer_UpdateCharacterAnim
 
-	thumb_func_start PlaneRacer_VfuncD0
-PlaneRacer_VfuncD0: @ 0x02030db0
+	thumb_func_start PlaneRacer_UpdateVehiclePhysics
+PlaneRacer_UpdateVehiclePhysics: @ 0x02030db0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0xf0
 	movs r1, #0
@@ -3388,13 +3388,13 @@ data_02031c3c: @ 0x02031c3c
 data_02031c40: @ 0x02031c40
 	.word 0x00000cf8
 
-	thumb_func_start TouchControl_Vfunc2C
-TouchControl_Vfunc2C: @ 0x02031c44
+	thumb_func_start TouchControl_GetVerticalAmount
+TouchControl_GetVerticalAmount: @ 0x02031c44
 	movs r0, #0
 	bx lr
 
-	thumb_func_start PlaneRacer_VfuncD4
-PlaneRacer_VfuncD4: @ 0x02031c48
+	thumb_func_start PlaneRacer_UpdateEngineSound
+PlaneRacer_UpdateEngineSound: @ 0x02031c48
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x28
 	adds r5, r0, #0
@@ -3629,12 +3629,12 @@ data_02031e24: @ 0x02031e24
 data_02031e28: @ 0x02031e28
 	.word 0x00000cac
 
-	thumb_func_start PlaneRacer_Vfunc14
-PlaneRacer_Vfunc14: @ 0x02031e2c
+	thumb_func_start PlaneRacer_OnCollide
+PlaneRacer_OnCollide: @ 0x02031e2c
 	ldr r3, data_02031e30 @ =0x02039909
 	bx r3
 data_02031e30: @ 0x02031e30
-	.word Racer_Vfunc14
+	.word Racer_OnCollide
 
 	thumb_func_start PlaneRacer_HasGroundContact
 PlaneRacer_HasGroundContact: @ 0x02031e34
@@ -3655,8 +3655,8 @@ PlaneRacer_HasGroundContact: @ 0x02031e34
 data_02031e4c: @ 0x02031e4c
 	.word 0x00000583
 
-	thumb_func_start PlaneRacer_VfuncE4
-PlaneRacer_VfuncE4: @ 0x02031e50
+	thumb_func_start PlaneRacer_CalcPitchRoll
+PlaneRacer_CalcPitchRoll: @ 0x02031e50
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -3701,8 +3701,8 @@ PlaneRacer_VfuncE4: @ 0x02031e50
 data_02031eac: @ 0x02031eac
 	.word 0x00000586
 
-	thumb_func_start PlaneRacer_Vfunc44
-PlaneRacer_Vfunc44: @ 0x02031eb0
+	thumb_func_start PlaneRacer_ClearVelocity
+PlaneRacer_ClearVelocity: @ 0x02031eb0
 	movs r2, #0x56
 	lsls r2, r2, #2
 	movs r3, #0
@@ -3952,11 +3952,11 @@ data_020320a8: @ 0x020320a8
 data_020320ac: @ 0x020320ac
 	.word 0x00000634
 
-	thumb_func_start PlaneRacer_Vfunc68
-PlaneRacer_Vfunc68: @ 0x020320b0
+	thumb_func_start PlaneRacer_StartSlip
+PlaneRacer_StartSlip: @ 0x020320b0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Racer_Vfunc68
+	bl Racer_StartSlip
 	adds r0, r4, #0
 	ldr r2, [r0]
 	movs r1, #0
@@ -4050,8 +4050,8 @@ data_02032158: @ 0x02032158
 data_0203215c: @ 0x0203215c
 	.word 0x00000c84
 
-	thumb_func_start PlaneRacer_VfuncAC
-PlaneRacer_VfuncAC: @ 0x02032160
+	thumb_func_start PlaneRacer_CalcGroundAxes
+PlaneRacer_CalcGroundAxes: @ 0x02032160
 	push {r3, r4, r5, lr}
 	adds r5, r1, #0
 	adds r0, r5, #0
@@ -4067,8 +4067,8 @@ PlaneRacer_VfuncAC: @ 0x02032160
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start PlaneRacer_VfuncA8
-PlaneRacer_VfuncA8: @ 0x02032180
+	thumb_func_start PlaneRacer_CalcWheelAxes
+PlaneRacer_CalcWheelAxes: @ 0x02032180
 	push {r3, r4, r5, lr}
 	adds r5, r1, #0
 	adds r0, r5, #0
@@ -4084,8 +4084,8 @@ PlaneRacer_VfuncA8: @ 0x02032180
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start PlaneRacer_VfuncB0
-PlaneRacer_VfuncB0: @ 0x020321a0
+	thumb_func_start PlaneRacer_UpdateSuspension
+PlaneRacer_UpdateSuspension: @ 0x020321a0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x28
 	str r1, [sp, #4]
@@ -4385,15 +4385,15 @@ data_020323b0: @ 0x020323b0
 data_020323b4: @ 0x020323b4
 	.word data_0208ca88
 
-	thumb_func_start PlaneRacer_VfuncB8
-PlaneRacer_VfuncB8: @ 0x020323b8
+	thumb_func_start PlaneRacer_GetCollisionFilter
+PlaneRacer_GetCollisionFilter: @ 0x020323b8
 	ldr r0, data_020323bc @ =0x01fff7c4
 	bx lr
 data_020323bc: @ 0x020323bc
 	.word Collision_FilterPlane
 
-	thumb_func_start PlaneRacer_VfuncBC
-PlaneRacer_VfuncBC: @ 0x020323c0
+	thumb_func_start PlaneRacer_SlideAlongWall
+PlaneRacer_SlideAlongWall: @ 0x020323c0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x48
 	ldr r4, [sp, #0x60]
@@ -4681,8 +4681,8 @@ data_0203261c: @ 0x0203261c
 data_02032620: @ 0x02032620
 	.word 0xfffe6000
 
-	thumb_func_start PlaneRacer_Vfunc60
-PlaneRacer_Vfunc60: @ 0x02032624
+	thumb_func_start PlaneRacer_StartHitLaunch
+PlaneRacer_StartHitLaunch: @ 0x02032624
 	push {r4, lr}
 	ldr r1, data_02032640 @ =0x00000d08
 	movs r2, #0x1e
@@ -4701,8 +4701,8 @@ data_02032640: @ 0x02032640
 data_02032644: @ 0x02032644
 	.word 0x000004cd
 
-	thumb_func_start PlaneRacer_Vfunc64
-PlaneRacer_Vfunc64: @ 0x02032648
+	thumb_func_start PlaneRacer_UpdateHitLaunch
+PlaneRacer_UpdateHitLaunch: @ 0x02032648
 	push {r3, lr}
 	ldr r2, data_0203266c @ =0x00000d08
 	ldr r1, [r0, r2]
@@ -4726,8 +4726,8 @@ data_0203266c: @ 0x0203266c
 data_02032670: @ 0x02032670
 	.word 0x00000586
 
-	thumb_func_start PlaneRacer_Vfunc34
-PlaneRacer_Vfunc34: @ 0x02032674
+	thumb_func_start PlaneRacer_AISteerToward
+PlaneRacer_AISteerToward: @ 0x02032674
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -5037,22 +5037,22 @@ data_020328c8: @ 0x020328c8
 data_020328cc: @ 0x020328cc
 	.word 0x0000017b
 
-	thumb_func_start PlaneRacer_VfuncC8
-PlaneRacer_VfuncC8: @ 0x020328d0
+	thumb_func_start PlaneRacer_UpdateAttachedEffects
+PlaneRacer_UpdateAttachedEffects: @ 0x020328d0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Racer_VfuncC8
+	bl Racer_UpdateAttachedEffects
 	adds r0, r4, #0
 	bl PlaneRacer_UpdateWingTrails
 	pop {r4, pc}
 
-	thumb_func_start PlaneRacer_VfuncDC
-PlaneRacer_VfuncDC: @ 0x020328e0
+	thumb_func_start PlaneRacer_UpdateSurfaceDust
+PlaneRacer_UpdateSurfaceDust: @ 0x020328e0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start PlaneRacer_VfuncE8
-PlaneRacer_VfuncE8: @ 0x020328e4
+	thumb_func_start PlaneRacer_UpdateCollisionMass
+PlaneRacer_UpdateCollisionMass: @ 0x020328e4
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xf4
@@ -5087,8 +5087,8 @@ PlaneRacer_VfuncE8: @ 0x020328e4
 data_02032924: @ 0x02032924
 	.word 0x000004c4
 
-	thumb_func_start PlaneRacer_VfuncEC
-PlaneRacer_VfuncEC: @ 0x02032928
+	thumb_func_start PlaneRacer_GetSteerAnimTime
+PlaneRacer_GetSteerAnimTime: @ 0x02032928
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, r1, #0
@@ -5115,13 +5115,13 @@ PlaneRacer_VfuncEC: @ 0x02032928
 data_0203295c: @ 0x0203295c
 	.word 0x0003ccc0
 
-	thumb_func_start PlaneRacer_Vfunc4C
-PlaneRacer_Vfunc4C: @ 0x02032960
+	thumb_func_start PlaneRacer_ReleaseEngineSoundSlot
+PlaneRacer_ReleaseEngineSoundSlot: @ 0x02032960
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start PlaneRacer_Vfunc50
-PlaneRacer_Vfunc50: @ 0x02032964
+	thumb_func_start PlaneRacer_AcquireEngineSoundSlot
+PlaneRacer_AcquireEngineSoundSlot: @ 0x02032964
 	bx lr
 	.byte 0x00, 0x00
 
@@ -5449,8 +5449,8 @@ data_02032be8: @ 0x02032be8
 data_02032bec: @ 0x02032bec
 	.word 0x00000cf4
 
-	thumb_func_start PlaneRacer_Vfunc38
-PlaneRacer_Vfunc38: @ 0x02032bf0
+	thumb_func_start PlaneRacer_SetFields1F8FromD4
+PlaneRacer_SetFields1F8FromD4: @ 0x02032bf0
 	adds r1, r0, #0
 	adds r1, #0xd4
 	ldr r1, [r1]
@@ -5468,8 +5468,8 @@ PlaneRacer_Vfunc38: @ 0x02032bf0
 	str r2, [r0, r1]
 	bx lr
 
-	thumb_func_start PlaneRacer_Vfunc40
-PlaneRacer_Vfunc40: @ 0x02032c10
+	thumb_func_start PlaneRacer_SetAiSpeed
+PlaneRacer_SetAiSpeed: @ 0x02032c10
 	movs r2, #0x35
 	lsls r2, r2, #6
 	str r1, [r0, r2]
@@ -5507,46 +5507,46 @@ data_02032c4c: @ 0x02032c4c
 data_02032c50: @ 0x02032c50
 	.word 0x027e0bb4
 
-	thumb_func_start PlaneRacer_Vfunc9C
-PlaneRacer_Vfunc9C: @ 0x02032c54
+	thumb_func_start PlaneRacer_GetWorldSphereRadius
+PlaneRacer_GetWorldSphereRadius: @ 0x02032c54
 	movs r0, #2
 	lsls r0, r0, #0xa
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start PlaneRacer_Vfunc98
-PlaneRacer_Vfunc98: @ 0x02032c5c
+	thumb_func_start PlaneRacer_GetCollider534Radius
+PlaneRacer_GetCollider534Radius: @ 0x02032c5c
 	ldr r0, data_02032c60 @ =0x00000a66
 	bx lr
 data_02032c60: @ 0x02032c60
 	.word 0x00000a66
 
-	thumb_func_start PlaneRacer_Vfunc94
-PlaneRacer_Vfunc94: @ 0x02032c64
+	thumb_func_start PlaneRacer_GetCollider4E4Radius
+PlaneRacer_GetCollider4E4Radius: @ 0x02032c64
 	ldr r0, data_02032c68 @ =0x00000666
 	bx lr
 data_02032c68: @ 0x02032c68
 	.word 0x00000666
 
-	thumb_func_start PlaneRacer_Vfunc90
-PlaneRacer_Vfunc90: @ 0x02032c6c
+	thumb_func_start PlaneRacer_GetBodyColliderRadius
+PlaneRacer_GetBodyColliderRadius: @ 0x02032c6c
 	ldr r0, data_02032c70 @ =0x00000a66
 	bx lr
 data_02032c70: @ 0x02032c70
 	.word 0x00000a66
 
-	thumb_func_start PlaneRacer_Vfunc78
-PlaneRacer_Vfunc78: @ 0x02032c74
+	thumb_func_start PlaneRacer_GetAiNodeIdMax
+PlaneRacer_GetAiNodeIdMax: @ 0x02032c74
 	movs r0, #0xc8
 	bx lr
 
-	thumb_func_start PlaneRacer_Vfunc74
-PlaneRacer_Vfunc74: @ 0x02032c78
+	thumb_func_start PlaneRacer_GetAiNodeIdMin
+PlaneRacer_GetAiNodeIdMin: @ 0x02032c78
 	movs r0, #0x64
 	bx lr
 
-	thumb_func_start PlaneRacer_Vfunc104
-PlaneRacer_Vfunc104: @ 0x02032c7c
+	thumb_func_start PlaneRacer_GetForwardSpeed
+PlaneRacer_GetForwardSpeed: @ 0x02032c7c
 	ldr r1, data_02032c84 @ =0x00000c84
 	ldr r0, [r0, r1]
 	bx lr
@@ -5554,8 +5554,8 @@ PlaneRacer_Vfunc104: @ 0x02032c7c
 data_02032c84: @ 0x02032c84
 	.word 0x00000c84
 
-	thumb_func_start PlaneRacer_Vfunc100
-PlaneRacer_Vfunc100: @ 0x02032c88
+	thumb_func_start PlaneRacer_SetForwardSpeed
+PlaneRacer_SetForwardSpeed: @ 0x02032c88
 	ldr r2, data_02032c90 @ =0x00000c84
 	str r1, [r0, r2]
 	bx lr
@@ -6994,8 +6994,8 @@ ShakeProp_SetField288Bit0: @ 0x02033750
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ShakeProp_Vfunc14
-ShakeProp_Vfunc14: @ 0x02033760
+	thumb_func_start ShakeProp_OnCollide
+ShakeProp_OnCollide: @ 0x02033760
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	ldr r1, [r4, #0x20]
@@ -7192,8 +7192,8 @@ ShakeProp_SetWobbleAngle: @ 0x020338ac
 	str r0, [r5, r1]
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start ShakeProp_State2
-ShakeProp_State2: @ 0x020338cc
+	thumb_func_start ShakeProp_StateIdle
+ShakeProp_StateIdle: @ 0x020338cc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02033908 @ =0x027e0bcc
@@ -7231,8 +7231,8 @@ data_0203390c: @ 0x0203390c
 data_02033910: @ 0x02033910
 	.word 0x0000069d
 
-	thumb_func_start ShakeProp_Vfunc4C
-ShakeProp_Vfunc4C: @ 0x02033914
+	thumb_func_start ShakeProp_StateWobble
+ShakeProp_StateWobble: @ 0x02033914
 	push {r3, r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -7334,8 +7334,8 @@ data_020339dc: @ 0x020339dc
 data_020339e0: @ 0x020339e0
 	.word data_0208de00
 
-	thumb_func_start ShakeProp_State1
-ShakeProp_State1: @ 0x020339e4
+	thumb_func_start ShakeProp_StateRub
+ShakeProp_StateRub: @ 0x020339e4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -7731,8 +7731,8 @@ MineB_Update: @ 0x02033c54
 data_02033cf8: @ 0x02033cf8
 	.word 0x027e0c28
 
-	thumb_func_start MineB_State1
-MineB_State1: @ 0x02033cfc
+	thumb_func_start MineB_StateFall
+MineB_StateFall: @ 0x02033cfc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Trap_FallToGround
@@ -7774,8 +7774,8 @@ MineB_State1: @ 0x02033cfc
 data_02033d48: @ 0x02033d48
 	.word data_02097820
 
-	thumb_func_start MineB_State2
-MineB_State2: @ 0x02033d4c
+	thumb_func_start MineB_StateChase
+MineB_StateChase: @ 0x02033d4c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x34
 	movs r1, #0x45

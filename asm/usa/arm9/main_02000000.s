@@ -1460,9 +1460,9 @@ data_02001700: @ 0x02001700
 data_02001704: @ 0x02001704
 	.word 0x027e0bbc
 data_02001708: @ 0x02001708
-	.word MpHostPage_Callback1
+	.word MpHostPage_OnFriendDataMsg
 data_0200170c: @ 0x0200170c
-	.word MpHostPage_Callback2
+	.word MpHostPage_OnIconChunkMsg
 data_02001710: @ 0x02001710
 	.word 0x000010d5
 data_02001714: @ 0x02001714
@@ -1524,9 +1524,9 @@ data_02001788: @ 0x02001788
 data_0200178c: @ 0x0200178c
 	.word 0x027e0bbc
 data_02001790: @ 0x02001790
-	.word MpHostPage_Callback1
+	.word MpHostPage_OnFriendDataMsg
 data_02001794: @ 0x02001794
-	.word MpHostPage_Callback2
+	.word MpHostPage_OnIconChunkMsg
 
 	thumb_func_start MpHostPage_SetupDisplay
 MpHostPage_SetupDisplay: @ 0x02001798
@@ -2500,8 +2500,8 @@ data_02001f5c: @ 0x02001f5c
 data_02001f60: @ 0x02001f60
 	.word 0x027e0b9c
 
-	thumb_func_start MpHostPage_Callback1
-MpHostPage_Callback1: @ 0x02001f64
+	thumb_func_start MpHostPage_OnFriendDataMsg
+MpHostPage_OnFriendDataMsg: @ 0x02001f64
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	adds r5, r1, #0
@@ -2582,8 +2582,8 @@ data_02001ffc: @ 0x02001ffc
 data_02002000: @ 0x02002000
 	.word 0x027e0b9c
 
-	thumb_func_start MpHostPage_Callback2
-MpHostPage_Callback2: @ 0x02002004
+	thumb_func_start MpHostPage_OnIconChunkMsg
+MpHostPage_OnIconChunkMsg: @ 0x02002004
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	adds r5, r0, #0

@@ -1375,19 +1375,19 @@ ov00_data_020eedb4: @ 0x020eedb4
 ov00_data_020eedb8: @ 0x020eedb8
 	.word 0x027e0bbc
 ov00_data_020eedbc: @ 0x020eedbc
-	.word TokenTussleScene_Callback6
+	.word TokenTussleScene_OnScoreTableMsg
 ov00_data_020eedc0: @ 0x020eedc0
-	.word TokenTussleScene_Callback7
+	.word TokenTussleScene_OnLifeLostOrDepositMsg
 ov00_data_020eedc4: @ 0x020eedc4
-	.word TokenTussleScene_Callback8
+	.word TokenTussleScene_OnRacerScoreMsg
 ov00_data_020eedc8: @ 0x020eedc8
-	.word TokenTussleScene_Callback9
+	.word TokenTussleScene_OnSpawnTokenMsg
 ov00_data_020eedcc: @ 0x020eedcc
-	.word TokenTussleScene_Callback10
+	.word TokenTussleScene_OnEggHatchMsg
 ov00_data_020eedd0: @ 0x020eedd0
-	.word TokenTussleScene_Callback11
+	.word TokenTussleScene_OnTokenStateMsg
 ov00_data_020eedd4: @ 0x020eedd4
-	.word TokenTussleScene_Callback12
+	.word TokenTussleScene_OnContinueMsg
 ov00_data_020eedd8: @ 0x020eedd8
 	.word 0x0000079c
 ov00_data_020eeddc: @ 0x020eeddc
@@ -1567,19 +1567,19 @@ ov00_data_020eef70: @ 0x020eef70
 ov00_data_020eef74: @ 0x020eef74
 	.word 0x027e0bbc
 ov00_data_020eef78: @ 0x020eef78
-	.word TokenTussleScene_Callback6
+	.word TokenTussleScene_OnScoreTableMsg
 ov00_data_020eef7c: @ 0x020eef7c
-	.word TokenTussleScene_Callback7
+	.word TokenTussleScene_OnLifeLostOrDepositMsg
 ov00_data_020eef80: @ 0x020eef80
-	.word TokenTussleScene_Callback8
+	.word TokenTussleScene_OnRacerScoreMsg
 ov00_data_020eef84: @ 0x020eef84
-	.word TokenTussleScene_Callback9
+	.word TokenTussleScene_OnSpawnTokenMsg
 ov00_data_020eef88: @ 0x020eef88
-	.word TokenTussleScene_Callback10
+	.word TokenTussleScene_OnEggHatchMsg
 ov00_data_020eef8c: @ 0x020eef8c
-	.word TokenTussleScene_Callback11
+	.word TokenTussleScene_OnTokenStateMsg
 ov00_data_020eef90: @ 0x020eef90
-	.word TokenTussleScene_Callback12
+	.word TokenTussleScene_OnContinueMsg
 ov00_data_020eef94: @ 0x020eef94
 	.word 0x0000079c
 ov00_data_020eef98: @ 0x020eef98
@@ -1761,8 +1761,8 @@ ov00_data_020ef104: @ 0x020ef104
 ov00_data_020ef108: @ 0x020ef108
 	.word 0x0000ffff
 
-	thumb_func_start TokenTussleScene_Callback6
-TokenTussleScene_Callback6: @ 0x020ef10c
+	thumb_func_start TokenTussleScene_OnScoreTableMsg
+TokenTussleScene_OnScoreTableMsg: @ 0x020ef10c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r7, r1, #0
@@ -1856,8 +1856,8 @@ ov00_data_020ef1c4: @ 0x020ef1c4
 ov00_data_020ef1c8: @ 0x020ef1c8
 	.word 0x027e0c28
 
-	thumb_func_start TokenTussleScene_Callback7
-TokenTussleScene_Callback7: @ 0x020ef1cc
+	thumb_func_start TokenTussleScene_OnLifeLostOrDepositMsg
+TokenTussleScene_OnLifeLostOrDepositMsg: @ 0x020ef1cc
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, ov00_data_020ef228 @ =0x027e0bcc
@@ -1907,8 +1907,8 @@ ov00_data_020ef228: @ 0x020ef228
 ov00_data_020ef22c: @ 0x020ef22c
 	.word 0x027e0c28
 
-	thumb_func_start TokenTussleScene_Callback8
-TokenTussleScene_Callback8: @ 0x020ef230
+	thumb_func_start TokenTussleScene_OnRacerScoreMsg
+TokenTussleScene_OnRacerScoreMsg: @ 0x020ef230
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r6, r0, #0
@@ -2011,8 +2011,8 @@ ov00_data_020ef300: @ 0x020ef300
 ov00_data_020ef304: @ 0x020ef304
 	.word 0x0000077e
 
-	thumb_func_start TokenTussleScene_Callback9
-TokenTussleScene_Callback9: @ 0x020ef308
+	thumb_func_start TokenTussleScene_OnSpawnTokenMsg
+TokenTussleScene_OnSpawnTokenMsg: @ 0x020ef308
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, ov00_data_020ef354 @ =0x020d1a00
@@ -2050,8 +2050,8 @@ TokenTussleScene_Callback9: @ 0x020ef308
 ov00_data_020ef354: @ 0x020ef354
 	.word 0x020d1a00
 
-	thumb_func_start TokenTussleScene_Callback10
-TokenTussleScene_Callback10: @ 0x020ef358
+	thumb_func_start TokenTussleScene_OnEggHatchMsg
+TokenTussleScene_OnEggHatchMsg: @ 0x020ef358
 	ldr r3, ov00_data_020ef360 @ =0x020ef395
 	adds r0, r1, #0
 	ldr r1, [r1, #4]
@@ -2059,8 +2059,8 @@ TokenTussleScene_Callback10: @ 0x020ef358
 ov00_data_020ef360: @ 0x020ef360
 	.word TokenTussle_ForwardPacketToObject
 
-	thumb_func_start TokenTussleScene_Callback11
-TokenTussleScene_Callback11: @ 0x020ef364
+	thumb_func_start TokenTussleScene_OnTokenStateMsg
+TokenTussleScene_OnTokenStateMsg: @ 0x020ef364
 	push {r4, lr}
 	adds r4, r1, #0
 	movs r1, #0
@@ -2074,8 +2074,8 @@ TokenTussleScene_Callback11: @ 0x020ef364
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start TokenTussleScene_Callback12
-TokenTussleScene_Callback12: @ 0x020ef380
+	thumb_func_start TokenTussleScene_OnContinueMsg
+TokenTussleScene_OnContinueMsg: @ 0x020ef380
 	ldrb r1, [r1, #1]
 	cmp r1, #5
 	bne .Lov00_020ef38c
@@ -5923,7 +5923,7 @@ BalloonChallengeScene_StateResults: @ 0x020f0f9c
 	adds r1, r0, #0
 	beq .Lov00_020f11a2
 	ldr r0, ov00_data_020f11f8 @ =0x020d14bc
-	bl Progress_AddField28
+	bl Progress_AddCoins
 	movs r4, #1
 .Lov00_020f11a2:
 	movs r1, #2
@@ -7594,8 +7594,8 @@ ov00_data_020f1ec4: @ 0x020f1ec4
 ov00_data_020f1ec8: @ 0x020f1ec8
 	.word ov00_data_020f8d6c
 
-	thumb_func_start TouchBalloon_Vfunc44
-TouchBalloon_Vfunc44: @ 0x020f1ecc
+	thumb_func_start TouchBalloon_OnTouched
+TouchBalloon_OnTouched: @ 0x020f1ecc
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7667,8 +7667,8 @@ ov00_data_020f1f5c: @ 0x020f1f5c
 ov00_data_020f1f60: @ 0x020f1f60
 	.word 0x027e0bb0
 
-	thumb_func_start TouchBalloon_State1
-TouchBalloon_State1: @ 0x020f1f64
+	thumb_func_start TouchBalloon_StateIdle
+TouchBalloon_StateIdle: @ 0x020f1f64
 	ldr r3, ov00_data_020f1f6c @ =0x0200f811
 	movs r1, #0
 	bx r3
@@ -7676,8 +7676,8 @@ TouchBalloon_State1: @ 0x020f1f64
 ov00_data_020f1f6c: @ 0x020f1f6c
 	.word TriggerObject_UpdateVisibility
 
-	thumb_func_start TouchBalloon_State2
-TouchBalloon_State2: @ 0x020f1f70
+	thumb_func_start TouchBalloon_StatePopped
+TouchBalloon_StatePopped: @ 0x020f1f70
 	push {r4, lr}
 	adds r4, r0, #0
 	bl TouchBalloon_UpdatePopSprite
@@ -8169,7 +8169,7 @@ TouchBanana_Init: @ 0x020f2314
 	str r2, [r4, r1]
 	bl ModelTrigger_Init
 	adds r0, r4, #0
-	bl ModelTrigger_Vfunc3C
+	bl ModelTrigger_SetupTouchCircle
 	movs r1, #0x85
 	movs r2, #0x19
 	movs r0, #0

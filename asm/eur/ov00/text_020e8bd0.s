@@ -5209,7 +5209,7 @@ WaterFountain_Init: @ 0x020eb368
 	bl ParticleSystem_InitParticles
 	ldr r1, ov00_data_020eb3ac @ =0x00000666
 	adds r0, r4, #0
-	bl ParticleSystem_SetFieldBC
+	bl ParticleSystem_SetParticleSize
 	ldr r0, ov00_data_020eb3b0 @ =0x000008da
 	bl Asset_GetThunk
 	adds r1, r0, #0
@@ -5671,8 +5671,8 @@ AutopilotPickup_Update: @ 0x020eb6f0
 	bl AutopilotPickup_EmitParticles
 	pop {r4, pc}
 
-	thumb_func_start AutopilotPickup_State1
-AutopilotPickup_State1: @ 0x020eb718
+	thumb_func_start AutopilotPickup_StateAppear
+AutopilotPickup_StateAppear: @ 0x020eb718
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x11
@@ -5705,8 +5705,8 @@ ov00_data_020eb750: @ 0x020eb750
 ov00_data_020eb754: @ 0x020eb754
 	.word 0x00000119
 
-	thumb_func_start AutopilotPickup_State2
-AutopilotPickup_State2: @ 0x020eb758
+	thumb_func_start AutopilotPickup_StateActive
+AutopilotPickup_StateActive: @ 0x020eb758
 	push {r4, lr}
 	movs r1, #0x45
 	adds r4, r0, #0
@@ -5730,8 +5730,8 @@ ov00_data_020eb77c: @ 0x020eb77c
 ov00_data_020eb780: @ 0x020eb780
 	.word 0x00000119
 
-	thumb_func_start AutopilotPickup_State3
-AutopilotPickup_State3: @ 0x020eb784
+	thumb_func_start AutopilotPickup_StateVanish
+AutopilotPickup_StateVanish: @ 0x020eb784
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x11
@@ -5764,8 +5764,8 @@ AutopilotPickup_State3: @ 0x020eb784
 ov00_data_020eb7c4: @ 0x020eb7c4
 	.word 0x00000666
 
-	thumb_func_start AutopilotPickup_Vfunc14
-AutopilotPickup_Vfunc14: @ 0x020eb7c8
+	thumb_func_start AutopilotPickup_OnCollide
+AutopilotPickup_OnCollide: @ 0x020eb7c8
 	push {r4, r5, r6, lr}
 	sub sp, #0x20
 	adds r5, r0, #0
@@ -7275,8 +7275,8 @@ AutopilotPickup_DeletingDtor: @ 0x020ec340
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start thunk_Missile_Vfunc40_2
-thunk_Missile_Vfunc40_2: @ 0x020ec354
+	thumb_func_start thunk_Missile_Draw_2
+thunk_Missile_Draw_2: @ 0x020ec354
 	push {r2}
 	ldr r2, ov00_data_020ec368 @ =0xffffffb8
 	adds r0, r2, r0
@@ -7290,7 +7290,7 @@ thunk_Missile_Vfunc40_2: @ 0x020ec354
 ov00_data_020ec368: @ 0x020ec368
 	.word 0xffffffb8
 ov00_data_020ec36c: @ 0x020ec36c
-	.word Missile_Vfunc40
+	.word Missile_Draw
 
 	thumb_func_start thunk_AutopilotPickup_Draw
 thunk_AutopilotPickup_Draw: @ 0x020ec370
@@ -7309,8 +7309,8 @@ ov00_data_020ec384: @ 0x020ec384
 ov00_data_020ec388: @ 0x020ec388
 	.word AutopilotPickup_Draw
 
-	thumb_func_start thunk_AutopilotPickup_Vfunc14
-thunk_AutopilotPickup_Vfunc14: @ 0x020ec38c
+	thumb_func_start thunk_AutopilotPickup_OnCollide
+thunk_AutopilotPickup_OnCollide: @ 0x020ec38c
 	push {r2}
 	ldr r2, ov00_data_020ec3a0 @ =0xffffff88
 	adds r0, r2, r0
@@ -7324,7 +7324,7 @@ thunk_AutopilotPickup_Vfunc14: @ 0x020ec38c
 ov00_data_020ec3a0: @ 0x020ec3a0
 	.word 0xffffff88
 ov00_data_020ec3a4: @ 0x020ec3a4
-	.word AutopilotPickup_Vfunc14
+	.word AutopilotPickup_OnCollide
 
 	thumb_func_start thunk_AutopilotPickup_Draw_2
 thunk_AutopilotPickup_Draw_2: @ 0x020ec3a8
@@ -7949,8 +7949,8 @@ ov00_data_020ec818: @ 0x020ec818
 ov00_data_020ec81c: @ 0x020ec81c
 	.word ModelObject_Draw
 
-	thumb_func_start thunk_BattleLifeToken_State1
-thunk_BattleLifeToken_State1: @ 0x020ec820
+	thumb_func_start thunk_BattleLifeToken_Drop
+thunk_BattleLifeToken_Drop: @ 0x020ec820
 	push {r2}
 	ldr r2, ov00_data_020ec834 @ =0xffffff5c
 	adds r0, r2, r0
@@ -8269,8 +8269,8 @@ ov00_data_020ecaa8: @ 0x020ecaa8
 ov00_data_020ecaac: @ 0x020ecaac
 	.word Collision_FilterRequire400Unused
 
-	thumb_func_start Brontosaurus_Vfunc14
-Brontosaurus_Vfunc14: @ 0x020ecab0
+	thumb_func_start Brontosaurus_OnCollide
+Brontosaurus_OnCollide: @ 0x020ecab0
 	bx lr
 	.byte 0x00, 0x00
 

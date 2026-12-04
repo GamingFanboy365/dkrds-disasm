@@ -127,7 +127,7 @@ adventure-specific handling).
   (`Progress_Clear`, 0x28 bytes) and sets the byte at `+0x64`
   (`Progress_SetAdventure2Started`). From then on, whenever the mode is
   Adventure, the getters report a finished game: every flag test passes,
-  the balloon count reads 47 and `Progress_GetField22` reads 4, because
+  the balloon count reads 47 and `Progress_GetIntroStage` reads 4, because
   the Adventure 1 data itself has been overwritten.
 
 ## Startup and interrupts

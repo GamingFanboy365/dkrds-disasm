@@ -411,7 +411,7 @@ TouchBanana_Init: @ 0x020f500c
 	str r2, [r4, r1]
 	bl ModelTrigger_Init
 	adds r0, r4, #0
-	bl ModelTrigger_Vfunc3C
+	bl ModelTrigger_SetupTouchCircle
 	movs r1, #0x85
 	movs r2, #0x19
 	movs r0, #0
@@ -600,8 +600,8 @@ TouchBanana_IsDragged: @ 0x020f519c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start TouchBanana_State1
-TouchBanana_State1: @ 0x020f51b0
+	thumb_func_start TouchBanana_StateIdle
+TouchBanana_StateIdle: @ 0x020f51b0
 	ldr r3, ov00_data_020f51b8 @ =0x0200f805
 	movs r1, #0
 	bx r3
@@ -609,8 +609,8 @@ TouchBanana_State1: @ 0x020f51b0
 ov00_data_020f51b8: @ 0x020f51b8
 	.word TriggerObject_UpdateVisibility
 
-	thumb_func_start TouchBanana_State2
-TouchBanana_State2: @ 0x020f51bc
+	thumb_func_start TouchBanana_StateDrag
+TouchBanana_StateDrag: @ 0x020f51bc
 	push {r3, r4, lr}
 	sub sp, #0x2c
 	adds r4, r0, #0
@@ -775,8 +775,8 @@ TouchBanana_Collect: @ 0x020f52d8
 	bl Object_Destroy
 	pop {r4, pc}
 
-	thumb_func_start TouchBanana_State4
-TouchBanana_State4: @ 0x020f5314
+	thumb_func_start TouchBanana_StateDrop
+TouchBanana_StateDrop: @ 0x020f5314
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -830,8 +830,8 @@ ov00_data_020f5378: @ 0x020f5378
 ov00_data_020f537c: @ 0x020f537c
 	.word 0x027e0ba4
 
-	thumb_func_start TouchBanana_Vfunc44
-TouchBanana_Vfunc44: @ 0x020f5380
+	thumb_func_start TouchBanana_OnTouched
+TouchBanana_OnTouched: @ 0x020f5380
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Pause_IsPaused
@@ -1868,8 +1868,8 @@ ov00_data_020f5b2c: @ 0x020f5b2c
 ov00_data_020f5b30: @ 0x020f5b30
 	.word 0x00001098
 
-	thumb_func_start RemoteCar_VfuncCC
-RemoteCar_VfuncCC: @ 0x020f5b34
+	thumb_func_start RemoteCar_UpdateLogic
+RemoteCar_UpdateLogic: @ 0x020f5b34
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -1882,7 +1882,7 @@ RemoteCar_VfuncCC: @ 0x020f5b34
 	ldr r1, ov00_data_020f5ddc @ =0x000001d1
 	movs r2, #0
 	strb r2, [r4, r1]
-	bl CarRacer_VfuncCC
+	bl CarRacer_UpdateLogic
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 .Lov00_020f5b54:
@@ -1896,7 +1896,7 @@ RemoteCar_VfuncCC: @ 0x020f5b34
 	ldr r1, ov00_data_020f5ddc @ =0x000001d1
 	movs r2, #0
 	strb r2, [r4, r1]
-	bl CarRacer_VfuncCC
+	bl CarRacer_UpdateLogic
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 .Lov00_020f5b70:
@@ -2230,8 +2230,8 @@ ov00_data_020f5e10: @ 0x020f5e10
 ov00_data_020f5e14: @ 0x020f5e14
 	.word 0x000006d8
 
-	thumb_func_start RemoteCar_Vfunc14
-RemoteCar_Vfunc14: @ 0x020f5e18
+	thumb_func_start RemoteCar_OnCollide
+RemoteCar_OnCollide: @ 0x020f5e18
 	push {r3, lr}
 	ldr r2, [r1, #0x20]
 	ldr r2, [r2, #0x30]
@@ -2242,16 +2242,16 @@ RemoteCar_Vfunc14: @ 0x020f5e18
 	cmp r2, #0xd
 	bne .Lov00_020f5e34
 .Lov00_020f5e2a:
-	bl CarRacer_Vfunc14
+	bl CarRacer_OnCollide
 	pop {r3, pc}
 .Lov00_020f5e30:
-	bl CarRacer_Vfunc14
+	bl CarRacer_OnCollide
 .Lov00_020f5e34:
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start RemoteCar_Vfunc1C
-RemoteCar_Vfunc1C: @ 0x020f5e38
+	thumb_func_start RemoteCar_HandleMessage
+RemoteCar_HandleMessage: @ 0x020f5e38
 	push {r4, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -2773,7 +2773,7 @@ ov00_data_020f61d4: @ 0x020f61d4
 	strb r1, [r4, r0]
 	pop {r4, pc}
 .Lov00_020f61fe:
-	bl Racer_Vfunc1C
+	bl Racer_HandleMessage
 .Lov00_020f6202:
 	add sp, #0x18
 	pop {r4, pc}
@@ -2783,13 +2783,13 @@ ov00_data_020f6208: @ 0x020f6208
 ov00_data_020f620c: @ 0x020f620c
 	.word 0x0000108f
 
-	thumb_func_start RemoteCar_Vfunc78
-RemoteCar_Vfunc78: @ 0x020f6210
+	thumb_func_start RemoteCar_GetAiNodeIdMax
+RemoteCar_GetAiNodeIdMax: @ 0x020f6210
 	movs r0, #0x63
 	bx lr
 
-	thumb_func_start RemoteCar_Vfunc74
-RemoteCar_Vfunc74: @ 0x020f6214
+	thumb_func_start RemoteCar_GetAiNodeIdMin
+RemoteCar_GetAiNodeIdMin: @ 0x020f6214
 	movs r0, #0
 	bx lr
 
@@ -2798,8 +2798,8 @@ RemoteCar_Vfunc48: @ 0x020f6218
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start RemoteCar_Vfunc44
-RemoteCar_Vfunc44: @ 0x020f621c
+	thumb_func_start RemoteCar_ClearVelocity
+RemoteCar_ClearVelocity: @ 0x020f621c
 	movs r2, #0x56
 	lsls r2, r2, #2
 	movs r3, #0
@@ -2811,8 +2811,8 @@ RemoteCar_Vfunc44: @ 0x020f621c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start RemoteCar_Vfunc40
-RemoteCar_Vfunc40: @ 0x020f6230
+	thumb_func_start RemoteCar_SetAiSpeed
+RemoteCar_SetAiSpeed: @ 0x020f6230
 	ldr r2, ov00_data_020f6238 @ =0x00001030
 	str r1, [r0, r2]
 	bx lr
@@ -2820,29 +2820,29 @@ RemoteCar_Vfunc40: @ 0x020f6230
 ov00_data_020f6238: @ 0x020f6238
 	.word 0x00001030
 
-	thumb_func_start RemoteCar_Vfunc9C
-RemoteCar_Vfunc9C: @ 0x020f623c
+	thumb_func_start RemoteCar_GetWorldSphereRadius
+RemoteCar_GetWorldSphereRadius: @ 0x020f623c
 	ldr r0, ov00_data_020f6240 @ =0x00000785
 	bx lr
 ov00_data_020f6240: @ 0x020f6240
 	.word 0x00000785
 
-	thumb_func_start RemoteCar_Vfunc98
-RemoteCar_Vfunc98: @ 0x020f6244
+	thumb_func_start RemoteCar_GetCollider534Radius
+RemoteCar_GetCollider534Radius: @ 0x020f6244
 	ldr r0, ov00_data_020f6248 @ =0x00000666
 	bx lr
 ov00_data_020f6248: @ 0x020f6248
 	.word 0x00000666
 
-	thumb_func_start RemoteCar_Vfunc94
-RemoteCar_Vfunc94: @ 0x020f624c
+	thumb_func_start RemoteCar_GetCollider4E4Radius
+RemoteCar_GetCollider4E4Radius: @ 0x020f624c
 	ldr r0, ov00_data_020f6250 @ =0x000004cd
 	bx lr
 ov00_data_020f6250: @ 0x020f6250
 	.word 0x000004cd
 
-	thumb_func_start RemoteCar_Vfunc90
-RemoteCar_Vfunc90: @ 0x020f6254
+	thumb_func_start RemoteCar_GetBodyColliderRadius
+RemoteCar_GetBodyColliderRadius: @ 0x020f6254
 	ldr r0, ov00_data_020f6258 @ =0x00000666
 	bx lr
 ov00_data_020f6258: @ 0x020f6258
@@ -2997,8 +2997,8 @@ ov00_data_020f636c: @ 0x020f636c
 ov00_data_020f6370: @ 0x020f6370
 	.word 0x00000d8c
 
-	thumb_func_start RemotePlane_VfuncCC
-RemotePlane_VfuncCC: @ 0x020f6374
+	thumb_func_start RemotePlane_UpdateLogic
+RemotePlane_UpdateLogic: @ 0x020f6374
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -3011,7 +3011,7 @@ RemotePlane_VfuncCC: @ 0x020f6374
 	ldr r1, ov00_data_020f6634 @ =0x000001d1
 	movs r2, #0
 	strb r2, [r4, r1]
-	bl PlaneRacer_VfuncCC
+	bl PlaneRacer_UpdateLogic
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 .Lov00_020f6394:
@@ -3026,7 +3026,7 @@ RemotePlane_VfuncCC: @ 0x020f6374
 	ldr r1, ov00_data_020f6634 @ =0x000001d1
 	movs r2, #0
 	strb r2, [r4, r1]
-	bl PlaneRacer_VfuncCC
+	bl PlaneRacer_UpdateLogic
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 .Lov00_020f63b2:
@@ -3367,8 +3367,8 @@ ov00_data_020f6660: @ 0x020f6660
 ov00_data_020f6664: @ 0x020f6664
 	.word 0x000006d8
 
-	thumb_func_start RemotePlane_Vfunc14
-RemotePlane_Vfunc14: @ 0x020f6668
+	thumb_func_start RemotePlane_OnCollide
+RemotePlane_OnCollide: @ 0x020f6668
 	push {r3, lr}
 	ldr r2, [r1, #0x20]
 	ldr r2, [r2, #0x30]
@@ -3379,16 +3379,16 @@ RemotePlane_Vfunc14: @ 0x020f6668
 	cmp r2, #0xd
 	bne .Lov00_020f6684
 .Lov00_020f667a:
-	bl PlaneRacer_Vfunc14
+	bl PlaneRacer_OnCollide
 	pop {r3, pc}
 .Lov00_020f6680:
-	bl PlaneRacer_Vfunc14
+	bl PlaneRacer_OnCollide
 .Lov00_020f6684:
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start RemotePlane_Vfunc1C
-RemotePlane_Vfunc1C: @ 0x020f6688
+	thumb_func_start RemotePlane_HandleMessage
+RemotePlane_HandleMessage: @ 0x020f6688
 	push {r4, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -3918,7 +3918,7 @@ ov00_data_020f6a1c: @ 0x020f6a1c
 	str r0, [r4, r1]
 	pop {r4, pc}
 .Lov00_020f6a5c:
-	bl Racer_Vfunc1C
+	bl Racer_HandleMessage
 .Lov00_020f6a60:
 	add sp, #0x18
 	pop {r4, pc}
@@ -3929,41 +3929,41 @@ ov00_data_020f6a68: @ 0x020f6a68
 ov00_data_020f6a6c: @ 0x020f6a6c
 	.word 0x027e0ba8
 
-	thumb_func_start RemotePlane_Vfunc9C
-RemotePlane_Vfunc9C: @ 0x020f6a70
+	thumb_func_start RemotePlane_GetWorldSphereRadius
+RemotePlane_GetWorldSphereRadius: @ 0x020f6a70
 	movs r0, #2
 	lsls r0, r0, #0xa
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start RemotePlane_Vfunc98
-RemotePlane_Vfunc98: @ 0x020f6a78
+	thumb_func_start RemotePlane_GetCollider534Radius
+RemotePlane_GetCollider534Radius: @ 0x020f6a78
 	ldr r0, ov00_data_020f6a7c @ =0x00000a66
 	bx lr
 ov00_data_020f6a7c: @ 0x020f6a7c
 	.word 0x00000a66
 
-	thumb_func_start RemotePlane_Vfunc94
-RemotePlane_Vfunc94: @ 0x020f6a80
+	thumb_func_start RemotePlane_GetCollider4E4Radius
+RemotePlane_GetCollider4E4Radius: @ 0x020f6a80
 	ldr r0, ov00_data_020f6a84 @ =0x00000666
 	bx lr
 ov00_data_020f6a84: @ 0x020f6a84
 	.word 0x00000666
 
-	thumb_func_start RemotePlane_Vfunc90
-RemotePlane_Vfunc90: @ 0x020f6a88
+	thumb_func_start RemotePlane_GetBodyColliderRadius
+RemotePlane_GetBodyColliderRadius: @ 0x020f6a88
 	ldr r0, ov00_data_020f6a8c @ =0x00000a66
 	bx lr
 ov00_data_020f6a8c: @ 0x020f6a8c
 	.word 0x00000a66
 
-	thumb_func_start RemotePlane_Vfunc78
-RemotePlane_Vfunc78: @ 0x020f6a90
+	thumb_func_start RemotePlane_GetAiNodeIdMax
+RemotePlane_GetAiNodeIdMax: @ 0x020f6a90
 	movs r0, #0xc8
 	bx lr
 
-	thumb_func_start RemotePlane_Vfunc74
-RemotePlane_Vfunc74: @ 0x020f6a94
+	thumb_func_start RemotePlane_GetAiNodeIdMin
+RemotePlane_GetAiNodeIdMin: @ 0x020f6a94
 	movs r0, #0x64
 	bx lr
 
@@ -4134,8 +4134,8 @@ ov00_data_020f6bc0: @ 0x020f6bc0
 ov00_data_020f6bc4: @ 0x020f6bc4
 	.word 0x0000093c
 
-	thumb_func_start RemoteHovercraft_VfuncCC
-RemoteHovercraft_VfuncCC: @ 0x020f6bc8
+	thumb_func_start RemoteHovercraft_UpdateLogic
+RemoteHovercraft_UpdateLogic: @ 0x020f6bc8
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -4148,7 +4148,7 @@ RemoteHovercraft_VfuncCC: @ 0x020f6bc8
 	ldr r1, ov00_data_020f6e6c @ =0x000001d1
 	movs r2, #0
 	strb r2, [r4, r1]
-	bl HovercraftRacer_VfuncCC
+	bl HovercraftRacer_UpdateLogic
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 .Lov00_020f6be8:
@@ -4163,7 +4163,7 @@ RemoteHovercraft_VfuncCC: @ 0x020f6bc8
 	ldr r1, ov00_data_020f6e6c @ =0x000001d1
 	movs r2, #0
 	strb r2, [r4, r1]
-	bl HovercraftRacer_VfuncCC
+	bl HovercraftRacer_UpdateLogic
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 .Lov00_020f6c06:
@@ -4489,8 +4489,8 @@ ov00_data_020f6e94: @ 0x020f6e94
 ov00_data_020f6e98: @ 0x020f6e98
 	.word 0x000006d8
 
-	thumb_func_start RemoteHovercraft_Vfunc14
-RemoteHovercraft_Vfunc14: @ 0x020f6e9c
+	thumb_func_start RemoteHovercraft_OnCollide
+RemoteHovercraft_OnCollide: @ 0x020f6e9c
 	push {r3, lr}
 	ldr r2, [r1, #0x20]
 	ldr r2, [r2, #0x30]
@@ -4501,16 +4501,16 @@ RemoteHovercraft_Vfunc14: @ 0x020f6e9c
 	cmp r2, #0xd
 	bne .Lov00_020f6eb8
 .Lov00_020f6eae:
-	bl HovercraftRacer_Vfunc14
+	bl HovercraftRacer_OnCollide
 	pop {r3, pc}
 .Lov00_020f6eb4:
-	bl HovercraftRacer_Vfunc14
+	bl HovercraftRacer_OnCollide
 .Lov00_020f6eb8:
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start RemoteHovercraft_Vfunc1C
-RemoteHovercraft_Vfunc1C: @ 0x020f6ebc
+	thumb_func_start RemoteHovercraft_HandleMessage
+RemoteHovercraft_HandleMessage: @ 0x020f6ebc
 	push {r4, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -5035,7 +5035,7 @@ ov00_data_020f7250: @ 0x020f7250
 	strb r1, [r4, r0]
 	pop {r4, pc}
 .Lov00_020f7286:
-	bl Racer_Vfunc1C
+	bl Racer_HandleMessage
 .Lov00_020f728a:
 	add sp, #0x18
 	pop {r4, pc}
@@ -5045,29 +5045,29 @@ ov00_data_020f7290: @ 0x020f7290
 ov00_data_020f7294: @ 0x020f7294
 	.word 0x00000933
 
-	thumb_func_start RemoteHovercraft_Vfunc9C
-RemoteHovercraft_Vfunc9C: @ 0x020f7298
+	thumb_func_start RemoteHovercraft_GetWorldSphereRadius
+RemoteHovercraft_GetWorldSphereRadius: @ 0x020f7298
 	ldr r0, ov00_data_020f729c @ =0x00000852
 	bx lr
 ov00_data_020f729c: @ 0x020f729c
 	.word 0x00000852
 
-	thumb_func_start RemoteHovercraft_Vfunc98
-RemoteHovercraft_Vfunc98: @ 0x020f72a0
+	thumb_func_start RemoteHovercraft_GetCollider534Radius
+RemoteHovercraft_GetCollider534Radius: @ 0x020f72a0
 	ldr r0, ov00_data_020f72a4 @ =0x00000666
 	bx lr
 ov00_data_020f72a4: @ 0x020f72a4
 	.word 0x00000666
 
-	thumb_func_start RemoteHovercraft_Vfunc94
-RemoteHovercraft_Vfunc94: @ 0x020f72a8
+	thumb_func_start RemoteHovercraft_GetCollider4E4Radius
+RemoteHovercraft_GetCollider4E4Radius: @ 0x020f72a8
 	ldr r0, ov00_data_020f72ac @ =0x000004cd
 	bx lr
 ov00_data_020f72ac: @ 0x020f72ac
 	.word 0x000004cd
 
-	thumb_func_start RemoteHovercraft_Vfunc90
-RemoteHovercraft_Vfunc90: @ 0x020f72b0
+	thumb_func_start RemoteHovercraft_GetBodyColliderRadius
+RemoteHovercraft_GetBodyColliderRadius: @ 0x020f72b0
 	ldr r0, ov00_data_020f72b4 @ =0x00000666
 	bx lr
 ov00_data_020f72b4: @ 0x020f72b4

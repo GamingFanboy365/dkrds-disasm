@@ -1629,8 +1629,8 @@ data_0202cdc0: @ 0x0202cdc0
 data_0202cdc4: @ 0x0202cdc4
 	.word 0x000008dc
 
-	thumb_func_start HovercraftRacer_VfuncA4
-HovercraftRacer_VfuncA4: @ 0x0202cdc8
+	thumb_func_start HovercraftRacer_GetBoundsSize
+HovercraftRacer_GetBoundsSize: @ 0x0202cdc8
 	movs r0, #1
 	lsls r0, r0, #0xc
 	str r0, [r1]
@@ -1644,8 +1644,8 @@ HovercraftRacer_VfuncA4: @ 0x0202cdc8
 data_0202cddc: @ 0x0202cddc
 	.word 0x00000e66
 
-	thumb_func_start HovercraftRacer_Vfunc80
-HovercraftRacer_Vfunc80: @ 0x0202cde0
+	thumb_func_start HovercraftRacer_LoadModels
+HovercraftRacer_LoadModels: @ 0x0202cde0
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl Racer_GetCharacterAssets
@@ -1703,8 +1703,8 @@ data_0202ce58: @ 0x0202ce58
 data_0202ce5c: @ 0x0202ce5c
 	.word 0x000007e8
 
-	thumb_func_start HovercraftRacer_Vfunc84
-HovercraftRacer_Vfunc84: @ 0x0202ce60
+	thumb_func_start HovercraftRacer_SpawnEffects
+HovercraftRacer_SpawnEffects: @ 0x0202ce60
 	push {r4, r5, r6, lr}
 	movs r1, #0x99
 	adds r4, r0, #0
@@ -1714,7 +1714,7 @@ HovercraftRacer_Vfunc84: @ 0x0202ce60
 	movs r2, #0
 	adds3 r1, r1, 4
 	str r2, [r4, r1]
-	bl Racer_Vfunc84
+	bl Racer_SpawnEffects
 	movs r1, #9
 	lsls r1, r1, #6
 	movs r2, #0x13
@@ -1745,11 +1745,11 @@ HovercraftRacer_Vfunc84: @ 0x0202ce60
 data_0202ceac: @ 0x0202ceac
 	.word 0x000004cd
 
-	thumb_func_start HovercraftRacer_Vfunc88
-HovercraftRacer_Vfunc88: @ 0x0202ceb0
+	thumb_func_start HovercraftRacer_InitColliders
+HovercraftRacer_InitColliders: @ 0x0202ceb0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	bl Racer_Vfunc88
+	bl Racer_InitColliders
 	movs r0, #0x4a
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -1910,8 +1910,8 @@ data_0202d004: @ 0x0202d004
 data_0202d008: @ 0x0202d008
 	.word 0x000006b4
 
-	thumb_func_start HovercraftRacer_VfuncFC
-HovercraftRacer_VfuncFC: @ 0x0202d00c
+	thumb_func_start HovercraftRacer_GetWheelAttachIndex
+HovercraftRacer_GetWheelAttachIndex: @ 0x0202d00c
 	ldr r0, data_0202d014 @ =0x02098b38
 	lsls r1, r1, #2
 	ldr r0, [r0, r1]
@@ -1966,8 +1966,8 @@ HovercraftRacer_CreateCamera: @ 0x0202d018
 data_0202d074: @ 0x0202d074
 	.word 0x027e0bf0
 
-	thumb_func_start HovercraftRacer_Vfunc7C
-HovercraftRacer_Vfunc7C: @ 0x0202d078
+	thumb_func_start HovercraftRacer_InitStats
+HovercraftRacer_InitStats: @ 0x0202d078
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	bl HovercraftRacer_InitFanTexture
@@ -2074,22 +2074,22 @@ HovercraftRacer_Update: @ 0x0202d144
 data_0202d148: @ 0x0202d148
 	.word Racer_Update
 
-	thumb_func_start HovercraftRacer_VfuncCC
-HovercraftRacer_VfuncCC: @ 0x0202d14c
+	thumb_func_start HovercraftRacer_UpdateLogic
+HovercraftRacer_UpdateLogic: @ 0x0202d14c
 	ldr r3, data_0202d150 @ =0x02038a7d
 	bx r3
 data_0202d150: @ 0x0202d150
-	.word Racer_VfuncCC
+	.word Racer_UpdateLogic
 
-	thumb_func_start HovercraftRacer_VfuncF0
-HovercraftRacer_VfuncF0: @ 0x0202d154
+	thumb_func_start HovercraftRacer_UpdateCharacterAnim
+HovercraftRacer_UpdateCharacterAnim: @ 0x0202d154
 	ldr r3, data_0202d158 @ =0x0203c43d
 	bx r3
 data_0202d158: @ 0x0202d158
-	.word Racer_VfuncF0
+	.word Racer_UpdateCharacterAnim
 
-	thumb_func_start HovercraftRacer_VfuncD0
-HovercraftRacer_VfuncD0: @ 0x0202d15c
+	thumb_func_start HovercraftRacer_UpdateVehiclePhysics
+HovercraftRacer_UpdateVehiclePhysics: @ 0x0202d15c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x74
 	adds r4, r0, #0
@@ -2411,8 +2411,8 @@ data_0202d3e8: @ 0x0202d3e8
 data_0202d3ec: @ 0x0202d3ec
 	.word 0x000005bc
 
-	thumb_func_start HovercraftRacer_VfuncD4
-HovercraftRacer_VfuncD4: @ 0x0202d3f0
+	thumb_func_start HovercraftRacer_UpdateEngineSound
+HovercraftRacer_UpdateEngineSound: @ 0x0202d3f0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x38
 	adds r5, r0, #0
@@ -2762,8 +2762,8 @@ data_0202d6ac: @ 0x0202d6ac
 data_0202d6b0: @ 0x0202d6b0
 	.word 0x00000266
 
-	thumb_func_start HovercraftRacer_VfuncDC
-HovercraftRacer_VfuncDC: @ 0x0202d6b4
+	thumb_func_start HovercraftRacer_UpdateSurfaceDust
+HovercraftRacer_UpdateSurfaceDust: @ 0x0202d6b4
 	push {r3, r4, lr}
 	sub sp, #0x1c
 	movs r2, #0x69
@@ -2828,8 +2828,8 @@ HovercraftRacer_VfuncDC: @ 0x0202d6b4
 	pop {r3, r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start HovercraftRacer_VfuncD8
-HovercraftRacer_VfuncD8: @ 0x0202d740
+	thumb_func_start HovercraftRacer_UpdateSkidDust
+HovercraftRacer_UpdateSkidDust: @ 0x0202d740
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x2c
 	adds r5, r0, #0
@@ -3312,12 +3312,12 @@ data_0202db00: @ 0x0202db00
 data_0202db04: @ 0x0202db04
 	.word 0x00000e66
 
-	thumb_func_start HovercraftRacer_Vfunc14
-HovercraftRacer_Vfunc14: @ 0x0202db08
+	thumb_func_start HovercraftRacer_OnCollide
+HovercraftRacer_OnCollide: @ 0x0202db08
 	ldr r3, data_0202db0c @ =0x02039c35
 	bx r3
 data_0202db0c: @ 0x0202db0c
-	.word Racer_Vfunc14
+	.word Racer_OnCollide
 
 	thumb_func_start HovercraftRacer_InitFanTexture
 HovercraftRacer_InitFanTexture: @ 0x0202db10
@@ -3537,11 +3537,11 @@ data_0202dcb4: @ 0x0202dcb4
 data_0202dcb8: @ 0x0202dcb8
 	.word 0x00000634
 
-	thumb_func_start HovercraftRacer_Vfunc68
-HovercraftRacer_Vfunc68: @ 0x0202dcbc
+	thumb_func_start HovercraftRacer_StartSlip
+HovercraftRacer_StartSlip: @ 0x0202dcbc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Racer_Vfunc68
+	bl Racer_StartSlip
 	movs r0, #0x6b
 	lsls r0, r0, #2
 	ldr r1, data_0202dce4 @ =0xfffffb33
@@ -3561,8 +3561,8 @@ data_0202dce4: @ 0x0202dce4
 data_0202dce8: @ 0x0202dce8
 	.word 0x000004cd
 
-	thumb_func_start HovercraftRacer_VfuncC0
-HovercraftRacer_VfuncC0: @ 0x0202dcec
+	thumb_func_start HovercraftRacer_CalcSpeeds
+HovercraftRacer_CalcSpeeds: @ 0x0202dcec
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0
@@ -3583,8 +3583,8 @@ HovercraftRacer_VfuncC0: @ 0x0202dcec
 .L0202dd12:
 	pop {r4, pc}
 
-	thumb_func_start HovercraftRacer_VfuncA0
-HovercraftRacer_VfuncA0: @ 0x0202dd14
+	thumb_func_start HovercraftRacer_GetWheelRadius
+HovercraftRacer_GetWheelRadius: @ 0x0202dd14
 	ldr r0, data_0202dd18 @ =0x0000030a
 	bx lr
 data_0202dd18: @ 0x0202dd18
@@ -3810,15 +3810,15 @@ HovercraftRacer_CalcSlopeSinSq: @ 0x0202de9c
 data_0202ded8: @ 0x0202ded8
 	.word 0x0000059c
 
-	thumb_func_start HovercraftRacer_VfuncB8
-HovercraftRacer_VfuncB8: @ 0x0202dedc
+	thumb_func_start HovercraftRacer_GetCollisionFilter
+HovercraftRacer_GetCollisionFilter: @ 0x0202dedc
 	ldr r0, data_0202dee0 @ =0x01fff7dc
 	bx lr
 data_0202dee0: @ 0x0202dee0
 	.word Collision_FilterHovercraft
 
-	thumb_func_start HovercraftRacer_VfuncBC
-HovercraftRacer_VfuncBC: @ 0x0202dee4
+	thumb_func_start HovercraftRacer_SlideAlongWall
+HovercraftRacer_SlideAlongWall: @ 0x0202dee4
 	push {r4, r5, lr}
 	sub sp, #0x14
 	ldr r4, data_0202df0c @ =0x000008ec
@@ -3834,7 +3834,7 @@ HovercraftRacer_VfuncBC: @ 0x0202dee4
 	ldr r4, [sp, #0x30]
 	str r5, [sp, #0xc]
 	str r4, [sp, #0x10]
-	bl Racer_VfuncBC
+	bl Racer_SlideAlongWall
 	add sp, #0x14
 	pop {r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -4450,8 +4450,8 @@ data_0202e3d0: @ 0x0202e3d0
 data_0202e3d4: @ 0x0202e3d4
 	.word 0x00000333
 
-	thumb_func_start HovercraftRacer_VfuncEC
-HovercraftRacer_VfuncEC: @ 0x0202e3d8
+	thumb_func_start HovercraftRacer_GetSteerAnimTime
+HovercraftRacer_GetSteerAnimTime: @ 0x0202e3d8
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, r1, #0
@@ -4509,18 +4509,18 @@ HovercraftRacer_VfuncE8: @ 0x0202e404
 data_0202e444: @ 0x0202e444
 	.word 0x000004c4
 
-	thumb_func_start HovercraftRacer_Vfunc4C
-HovercraftRacer_Vfunc4C: @ 0x0202e448
+	thumb_func_start HovercraftRacer_ReleaseEngineSoundSlot
+HovercraftRacer_ReleaseEngineSoundSlot: @ 0x0202e448
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start HovercraftRacer_Vfunc50
-HovercraftRacer_Vfunc50: @ 0x0202e44c
+	thumb_func_start HovercraftRacer_AcquireEngineSoundSlot
+HovercraftRacer_AcquireEngineSoundSlot: @ 0x0202e44c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start HovercraftRacer_Vfunc100
-HovercraftRacer_Vfunc100: @ 0x0202e450
+	thumb_func_start HovercraftRacer_UpdateJump
+HovercraftRacer_UpdateJump: @ 0x0202e450
 	push {r3, r4, lr}
 	sub sp, #0x1c
 	adds r4, r0, #0
@@ -4661,36 +4661,36 @@ HovercraftRacer_SetFields1F8FromD4: @ 0x0202e53c
 	str r2, [r0, r1]
 	bx lr
 
-	thumb_func_start HovercraftRacer_Vfunc40
-HovercraftRacer_Vfunc40: @ 0x0202e55c
+	thumb_func_start HovercraftRacer_SetAiSpeed
+HovercraftRacer_SetAiSpeed: @ 0x0202e55c
 	movs r2, #0x8f
 	lsls r2, r2, #4
 	str r1, [r0, r2]
 	bx lr
 
-	thumb_func_start HovercraftRacer_Vfunc9C
-HovercraftRacer_Vfunc9C: @ 0x0202e564
+	thumb_func_start HovercraftRacer_GetWorldSphereRadius
+HovercraftRacer_GetWorldSphereRadius: @ 0x0202e564
 	ldr r0, data_0202e568 @ =0x00000852
 	bx lr
 data_0202e568: @ 0x0202e568
 	.word 0x00000852
 
-	thumb_func_start HovercraftRacer_Vfunc98
-HovercraftRacer_Vfunc98: @ 0x0202e56c
+	thumb_func_start HovercraftRacer_GetCollider534Radius
+HovercraftRacer_GetCollider534Radius: @ 0x0202e56c
 	ldr r0, data_0202e570 @ =0x00000666
 	bx lr
 data_0202e570: @ 0x0202e570
 	.word 0x00000666
 
-	thumb_func_start HovercraftRacer_Vfunc94
-HovercraftRacer_Vfunc94: @ 0x0202e574
+	thumb_func_start HovercraftRacer_GetCollider4E4Radius
+HovercraftRacer_GetCollider4E4Radius: @ 0x0202e574
 	ldr r0, data_0202e578 @ =0x000004cd
 	bx lr
 data_0202e578: @ 0x0202e578
 	.word 0x000004cd
 
-	thumb_func_start HovercraftRacer_Vfunc90
-HovercraftRacer_Vfunc90: @ 0x0202e57c
+	thumb_func_start HovercraftRacer_GetBodyColliderRadius
+HovercraftRacer_GetBodyColliderRadius: @ 0x0202e57c
 	ldr r0, data_0202e580 @ =0x00000666
 	bx lr
 data_0202e580: @ 0x0202e580
@@ -6213,8 +6213,8 @@ data_0202f0f0: @ 0x0202f0f0
 data_0202f0f4: @ 0x0202f0f4
 	.word 0x00271000
 
-	thumb_func_start Missile_Vfunc40
-Missile_Vfunc40: @ 0x0202f0f8
+	thumb_func_start Missile_Draw
+Missile_Draw: @ 0x0202f0f8
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -6436,8 +6436,8 @@ data_0202f2ac: @ 0x0202f2ac
 data_0202f2b0: @ 0x0202f2b0
 	.word LinkedList_RemoveCounted
 
-	thumb_func_start Missile_Vfunc14
-Missile_Vfunc14: @ 0x0202f2b4
+	thumb_func_start Missile_OnCollide
+Missile_OnCollide: @ 0x0202f2b4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	movs r2, #0x13
@@ -6622,7 +6622,7 @@ MissileSmokeTrail_Init: @ 0x0202f400
 	bl ParticleSystem_InitParticles
 	ldr r1, data_0202f44c @ =0x0000099a
 	adds r0, r4, #0
-	bl ParticleSystem_SetFieldBC
+	bl ParticleSystem_SetParticleSize
 	ldr r0, data_0202f450 @ =0x000009ee
 	bl Asset_GetThunk
 	adds r1, r0, #0
@@ -7205,13 +7205,13 @@ data_0202f894: @ 0x0202f894
 data_0202f898: @ 0x0202f898
 	.word 0x027e0bbc
 
-	thumb_func_start OilSlick_State1
-OilSlick_State1: @ 0x0202f89c
+	thumb_func_start OilSlick_StateIdle
+OilSlick_StateIdle: @ 0x0202f89c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start OilSlick_State2
-OilSlick_State2: @ 0x0202f8a0
+	thumb_func_start OilSlick_StateRemove
+OilSlick_StateRemove: @ 0x0202f8a0
 	ldr r3, data_0202f8a4 @ =0x0202f8a9
 	bx r3
 data_0202f8a4: @ 0x0202f8a4
@@ -7399,13 +7399,13 @@ data_0202fa0c: @ 0x0202fa0c
 data_0202fa10: @ 0x0202fa10
 	.word data_02098e14
 
-	thumb_func_start OilSlickB_State1
-OilSlickB_State1: @ 0x0202fa14
+	thumb_func_start OilSlickB_StateIdle
+OilSlickB_StateIdle: @ 0x0202fa14
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start OilSlickB_State2
-OilSlickB_State2: @ 0x0202fa18
+	thumb_func_start OilSlickB_StateRemove
+OilSlickB_StateRemove: @ 0x0202fa18
 	ldr r3, data_0202fa1c @ =0x0202fa21
 	bx r3
 data_0202fa1c: @ 0x0202fa1c
@@ -8159,8 +8159,8 @@ data_0202ffa0: @ 0x0202ffa0
 data_0202ffa4: @ 0x0202ffa4
 	.word 0x027e0bbc
 
-	thumb_func_start BattleKey_Vfunc14
-BattleKey_Vfunc14: @ 0x0202ffa8
+	thumb_func_start BattleKey_OnCollide
+BattleKey_OnCollide: @ 0x0202ffa8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	ldr r6, data_02030048 @ =0x027e0c48
@@ -8358,8 +8358,8 @@ data_0203012c: @ 0x0203012c
 data_02030130: @ 0x02030130
 	.word 0x027e0bf0
 
-	thumb_func_start BattleKey_Vfunc1C
-BattleKey_Vfunc1C: @ 0x02030134
+	thumb_func_start BattleKey_HandleMessage
+BattleKey_HandleMessage: @ 0x02030134
 	push {r4, lr}
 	ldrb r3, [r1]
 	movs r2, #0x3f

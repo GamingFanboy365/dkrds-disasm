@@ -54,7 +54,7 @@ WishesScene_SetEditorMessage: @ 0x02105424
 	b .Lov07_02105484
 .Lov07_02105460:
 	ldr r0, ov07_data_021054b4 @ =0x020d14bc
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #4
 	bge .Lov07_0210546e
 	ldr r5, ov07_data_021054b8 @ =0x00001221
@@ -429,7 +429,7 @@ WishesScene_IconPickerUpdate: @ 0x021056b0
 	beq .Lov07_0210576c
 	bl Sound_PlayButton3
 	ldr r0, ov07_data_02105a1c @ =0x020d14bc
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #4
 	bge .Lov07_0210573c
 	movs r0, #0xfa
@@ -487,11 +487,11 @@ WishesScene_IconPickerUpdate: @ 0x021056b0
 	subs r1, #0x18
 	str r0, [r4, r1]
 	ldr r0, ov07_data_02105a1c @ =0x020d14bc
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #4
 	bge .Lov07_0210580a
 	ldr r0, ov07_data_02105a1c @ =0x020d14bc
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #4
 	bge .Lov07_021057f8
 	ldr r1, ov07_data_02105a28 @ =0x00000584
@@ -507,7 +507,7 @@ WishesScene_IconPickerUpdate: @ 0x021056b0
 	movs r1, #4
 	strh r2, [r0, #0x34]
 	ldr r0, ov07_data_02105a1c @ =0x020d14bc
-	bl Progress_SetField22
+	bl Progress_SetIntroStage
 	bl Save_WriteCurrentSlot
 	movs r0, #0x35
 	movs r1, #0x7e
@@ -1081,12 +1081,12 @@ ov07_data_02105a3c: @ 0x02105a3c
 	mvns r1, r1
 	str r1, [r4, r0]
 	ldr r0, ov07_data_02105da4 @ =0x020d14bc
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #4
 	bge .Lov07_02105ca4
 	ldr r0, ov07_data_02105da4 @ =0x020d14bc
 	movs r1, #4
-	bl Progress_SetField22
+	bl Progress_SetIntroStage
 	bl Save_WriteCurrentSlot
 	movs r0, #0x35
 	movs r1, #0x7e
@@ -1380,7 +1380,7 @@ ov07_data_02105dac: @ 0x02105dac
 	movs r1, #0
 	str r1, [r4, r0]
 	ldr r0, ov07_data_02106138 @ =0x020d14bc
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #4
 	bge .Lov07_02105f26
 	ldr r0, ov07_data_0210613c @ =0x00000584
@@ -1389,7 +1389,7 @@ ov07_data_02105dac: @ 0x02105dac
 	strh r1, [r0, #0x34]
 	ldr r0, ov07_data_02106138 @ =0x020d14bc
 	movs r1, #4
-	bl Progress_SetField22
+	bl Progress_SetIntroStage
 	bl Save_WriteCurrentSlot
 	movs r0, #0x35
 	movs r1, #0x7e
@@ -2555,7 +2555,7 @@ CharacterSelectScene_Update: @ 0x02106834
 	cmp r0, #0
 	bne .Lov07_02106898
 	ldr r0, ov07_data_02106b18 @ =0x020d14bc
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #0
 	bne .Lov07_021068aa
 .Lov07_02106898:
@@ -2784,7 +2784,7 @@ CharacterSelectScene_Update: @ 0x02106834
 	cmp r0, #0
 	bne .Lov07_02106a6e
 	ldr r0, ov07_data_02106b18 @ =0x020d14bc
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #0
 	bne .Lov07_02106a6e
 .Lov07_02106a60:
@@ -2840,7 +2840,7 @@ CharacterSelectScene_Update: @ 0x02106834
 	b .Lov07_02106ae2
 .Lov07_02106ac6:
 	ldr r0, ov07_data_02106b18 @ =0x020d14bc
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #0
 	bne .Lov07_02106ada
 	movs r0, #0x35

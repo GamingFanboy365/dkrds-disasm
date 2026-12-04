@@ -119,14 +119,14 @@
 0x020f2a30 LobbyPlayerList_Dtor
 0x020f2a44 LobbyPlayerList_DeletingDtor
 0x020f2e08 LobbyPlayerList_Clear
-0x020f2e68 LobbyPlayerList_Vfunc0C
+0x020f2e68 LobbyPlayerList_SpawnModel  # vtable 0x02100220 slot 0xC: DestroyModel, spawns LobbyVehicle 0x12D (vehicle/character/look/path), handle +0x30
 0x020f2fd4 LobbySync_Ctor
 0x020f302c LobbySync_Dtor
 0x020f3058 LobbySync_DeletingDtor
 0x020f30c0 LobbySync_Send
-0x020f3368 LobbySync_Vfunc0C
+0x020f3368 LobbySync_DeletePlayerLists  # vtable 0x02100238 slot 0xC: deletes the 8 LobbyPlayerList entries +4..+0x20 (virtual dtor) and clears them
 0x020f338c LobbySync_FillLocal
-0x020f347c LobbySync_Vfunc14
+0x020f347c LobbySync_ReleaseModels  # vtable slot 0x14: LobbyPlayerList_ReleaseModel on every entry, then LobbySync_DisableModels
 0x020f3508 LobbySync_OnMessage
 0x020f36e8 FrontEndPage_Dtor
 0x020f3704 FrontEndPage_DeletingDtor
@@ -321,37 +321,37 @@
 0x020e9478 TrackSelectScene_DescriptorDtor
 0x020ed170 ResultsScene_DescriptorDtor
 0x020ed410 thunk_Object_GetSegments_4
-0x020ed598 FrontEndKart_Callback1
+0x020ed598 FrontEndKart_ExhaustNodeCallback  # AnimPlayer node callback (node 0): node matrix +0x1B0, ExhaustPuffs (+0x1AC) at attach points 0/1, yaw
 0x020ee550 PreviewHovercraft_SetVehicleLook
-0x020efc08 MpJoinPage_Callback1
-0x020efc50 MpJoinPage_Callback2
-0x020efcfc MpJoinPage_Callback3
-0x020efd68 MpJoinPage_Callback4
-0x020f0fbc MpTrackPage_Callback1
-0x020f0fc8 MpTrackPage_Callback2
-0x020f1900 MpVehiclePage_Callback1
-0x020f190c MpVehiclePage_Callback2
-0x020f7538 TrackEditorScene_State1
-0x020f76f4 TrackEditorScene_State2
-0x020f78b0 TrackEditorScene_State3
-0x020f79cc TrackEditorScene_State4
-0x020f7b80 TrackEditorScene_State5
-0x020f7cb4 TrackEditorScene_State6
-0x020f7ef8 TrackEditorScene_State7
+0x020efc08 MpJoinPage_ScanFilter  # NetSession_StartScan filter: 1 if beacon +0x1A in 0..4, +0x1C > 2 and +0x20 matches the link mode 0x027E0B9C
+0x020efc50 MpJoinPage_OnFriendDataMsg  # link msg 0x16: same as MpHostPage_OnFriendDataMsg (friend list 0x020D1A90 match or Wifi_AddFriend)
+0x020efcfc MpJoinPage_OnIconChunkMsg  # link msg 0x23: 16-byte chunk -> +0x4948 + player*0x200 + index*0x10, bit in +0x5948; probably icon
+0x020efd68 MpJoinPage_OnRaceOptionsMsg  # link msg 0x20: 0x020D1A00 = msg+0xC, RaceOptions_Copy(0x020D19EC, msg+1), +0x4916 = 1
+0x020f0fbc MpTrackPage_OnNavigateMsg  # link msg 7: +0x4914 = msg[1] (host page command; 3 = host pressed back -> scene 0xA)
+0x020f0fc8 MpTrackPage_OnTrackMsg  # link msg 0xD: track msg[1]: MpTrackPage_ShowTrack / final +0x495C / per-player vote +0x493C, sync ready
+0x020f1900 MpVehiclePage_OnNavigateMsg  # link msg 7: +0x4914 = msg[1] (host page command), same as MpTrackPage_OnNavigateMsg
+0x020f190c MpVehiclePage_OnVehicleMsg  # link msg 0xF: vehicle msg[1] -> 0x027E0BD0 + sprite, or +0x494C, or per-player +0x492C
+0x020f7538 TrackEditorScene_SubStateIdle  # empty; sub-state 0x0210048C installed by TrackEditorScene_Load (SetSubState)
+0x020f76f4 TrackEditorScene_StateNewTrack  # entry: ClearTrack, slider 0.5, draw/wait message (0x11F8/0x11F9/0x1082/0xF9E); touch -> draw
+0x020f78b0 TrackEditorScene_StateChooseDesigner  # online: LinkManager sync, host picks next connected active player (msg 0x28) -> NewTrack
+0x020f79cc TrackEditorScene_StateLoadPicker  # GridPicker of saved tracks +0x1474, text 0x124A "Select a track..."; back/close returns
+0x020f7b80 TrackEditorScene_StateQuitFadeOut  # fade out main/sub, music stop, net reset/shutdown (state of TrackEditorScene_Quit)
+0x020f7cb4 TrackEditorScene_StateRaceFadeOut  # fade out, sends track data (msg 0x26) online, then TrackEditor_NextRaceScene (StartRace)
+0x020f7ef8 TrackEditorScene_CreateTrackThumbnail  # GridPicker callback (ctx, record): TrackLayout_MakeThumbnail -> sprite 0x10EF, frees record
 0x020f7f3c TrackEditorScene_State8
-0x020f7fe4 TrackEditorScene_State9
-0x020f80ac TrackEditorScene_State10
-0x020f84ac TrackEditorScene_State11
-0x020f8724 TrackEditorScene_State12
+0x020f7fe4 TrackEditorScene_OnTrackPicked  # GridPicker callback (scene, id): SaveFS_LoadRecordById(5, id), LoadTrack, online msg 0x26
+0x020f80ac TrackEditorScene_StateSavePrompt  # "Save track?" Yes/No (0x124D) or, without space (+0xDDF), 0x14E2 with OK
+0x020f84ac TrackEditorScene_StateConfirmExit  # "Are you sure you wish to exit?" (0x14EC) Yes/No; Yes -> TrackEditorScene_Quit
+0x020f8724 TrackEditorScene_StateNoSaveSpace  # "no more space available to save tracks" (0x14E2) + OK, then back to previous state +0xDC4
 0x020f89bc TrackEditorScene_DrawLineCallback
-0x020f89d0 TrackEditorScene_State14
-0x020f8b30 TrackEditorScene_State15
-0x020f8b64 TrackEditorScene_State16
-0x020f8c5c TrackEditorScene_State17
+0x020f89d0 TrackEditorScene_StateDrawTrack  # stylus strokes in canvas -> Line_ForEachPoint(DrawLineCallback), online SendEditEvent
+0x020f8b30 TrackEditorScene_StateOutOfInk  # entry: text 0xFA0 "You have run out of ink!" + Sound_PlayFail (DrawToPoint when 0x55 pieces)
+0x020f8b64 TrackEditorScene_StatePlaceStart  # loop closed: text 0x1063/0x11FA, touch in canvas -> PlaceStartAt
+0x020f8c5c TrackEditorScene_StateTrackComplete  # entry: text 0xF9F "Well done! Press the check icon..." or 0x11FB (waiting, online)
 0x020f9c20 TrackEditorScene_OnTrackDataMsg
 0x020f9c80 TrackEditorScene_OnActivePlayerMsg
 0x020f9c8c TrackEditorScene_OnEditEventMsg
-0x020fbd30 WifiMatchmakingState_Callback1
+0x020fbd30 WifiMatchmakingState_OnFriendDataMsg  # link handler 0x16 (Enter/Leave): msg+4 friend data matched in list 0x020D1A90 or Wifi_AddFriend; 0x020D0C9C[player]
 0x02100354 FrontEndScene_MainLeave
 # propagated from usa ov02 by fingerprint
 0x020e4b60 EsrbScene_StateMain
@@ -411,10 +411,10 @@
 0x020ead78 ResultsScene_SetupDisplay
 0x020eaef4 ResultsScene_Shutdown
 0x020eb344 ResultsScene_StateMain
-0x020ebd80 ResultsScene_State2
-0x020ebd98 ResultsScene_State3
+0x020ebd80 ResultsScene_StateCreateRows  # ResultsScene_CreateRows, then state {0x2C,1} (StateSlideIn)
+0x020ebd98 ResultsScene_StateCloseNetwork  # waits until Net idle/disconnected (Net_Shutdown), then next scene 0xD or 9 + fade out; +0x700 2 powers off
 0x020ec1a0 ResultsScene_DrawStats
-0x020ed0c8 ResultsScene_Callback1
+0x020ed0c8 ResultsScene_OnChoiceMessage  # link msg type 8 handler: +0x6FC = packet byte 1 (host's option choice, sent from StateMain)
 0x020ed17c ResultsScene_Create
 0x020f1980 TrackSelectScene_InfoPageEnter
 0x020f1afc TrackSelectScene_InfoPageUpdate
@@ -460,7 +460,7 @@
 0x020e9650 ResultsScene_Load
 0x020e9c00 ResultsScene_CreateRows
 0x020eaf18 ResultsScene_StateSlideIn
-0x020eba18 ResultsScene_State1
+0x020eba18 ResultsScene_StateMessageBox  # hides rows, message Text_Get(0x020FFBFC[+0x6C4]) + options; 10 back to StateMain, 8 leaves by mode
 0x020f51a8 FrontEndScene_MpOptionsEnter  # page 4: weapons, AI players, mirrored tracks
 0x020f52dc FrontEndScene_MpOptionsLeave
 0x020f5338 FrontEndScene_MpOptionsHandleInput
@@ -478,13 +478,13 @@
 0x020edcdc MenuActor_StateMoveIn
 0x020edd18 MenuActor_StateIdle
 0x020edd1c MenuActor_StateMoveOut
-0x020edd90 MenuActor_Callback1
+0x020edd90 MenuActor_StateDone  # virtual state 0x4C (pmf 0x020FFE94) entered when StateMoveOut reaches its x: on entry +0x198 = 1
 0x020edda8 WishesTaj_Init
 0x020ede20 WishesTaj_Update
 0x020edeac PreviewVehicle_Init
 0x020edee0 PreviewVehicle_LoadModel
 0x020edfd8 PreviewVehicle_Draw
-0x020ee074 PreviewVehicle_Vfunc54
+0x020ee074 PreviewVehicle_SetVehicleLook  # slot 0x54 (like LobbyVehicle_SetVehicleLook): copies VehicleLook to +0x288, colour, shows body part
 0x020ee120 PreviewVehicle_Dtor
 0x020ee170 PreviewVehicle_DeletingDtor
 0x020ee1c4 PreviewVehicle_DtorBase
@@ -683,4 +683,4 @@
 0x020effd8 MpJoinEntry_Dtor
 0x020f0020 MpJoinEntry_DeletingDtor
 0x02101554 SelectCharacterModel_OnTouchMessage
-0x020edcc4 MenuActor_EnterState44  # unreferenced: +0x20 = +0x194, Object_SetState(this, Vfunc44 state)
+0x020edcc4 MenuActor_EnterStateIdle  # unreferenced: +0x20 = +0x194, Object_SetState(this, Vfunc44 state)

@@ -854,7 +854,7 @@ ov00_data_020e4f6c: @ 0x020e4f6c
 	cmp r0, #0
 	bne .Lov00_020e52ac
 	ldr r0, ov00_data_020e5314 @ =0x020d3de8
-	bl Progress_GetField28
+	bl Progress_GetCoins
 	ldr r1, ov00_data_020e5318 @ =0x027e0c48
 	ldr r2, [r1]
 	movs r1, #0x8d
@@ -1102,7 +1102,7 @@ ov00_data_020e5424: @ 0x020e5424
 ov00_data_020e5428: @ 0x020e5428
 	.word 0x027e0bc0
 ov00_data_020e542c: @ 0x020e542c
-	.word RaceScene_State1
+	.word RaceScene_OnFinishContinueMessage
 ov00_data_020e5430: @ 0x020e5430
 	.word 0x000008c4
 ov00_data_020e5434: @ 0x020e5434
@@ -1598,8 +1598,8 @@ ov00_data_020e5840: @ 0x020e5840
 ov00_data_020e5844: @ 0x020e5844
 	.word 0x000008d8
 
-	thumb_func_start RaceScene_GetField8DC
-RaceScene_GetField8DC: @ 0x020e5848
+	thumb_func_start RaceScene_GetMinimapMode
+RaceScene_GetMinimapMode: @ 0x020e5848
 	ldr r1, ov00_data_020e5850 @ =0x000008dc
 	ldr r0, [r0, r1]
 	bx lr
@@ -2230,11 +2230,11 @@ RaceScene_StateRace: @ 0x020e5c80
 	cmp r0, #0
 	bne .Lov00_020e5d00
 	ldr r0, ov00_data_020e5eec @ =0x020d3de8
-	bl Progress_IncField66
+	bl Progress_IncRaceWins
 	b .Lov00_020e5d06
 .Lov00_020e5d00:
 	ldr r0, ov00_data_020e5eec @ =0x020d3de8
-	bl Progress_IncField68
+	bl Progress_IncRaceLosses
 .Lov00_020e5d06:
 	ldr r0, ov00_data_020e5ef0 @ =0x020d352a
 	ldrb r0, [r0]
@@ -2689,7 +2689,7 @@ RaceScene_SaveResults: @ 0x020e5f20
 	cmp r0, #0
 	bne .Lov00_020e60ca
 	ldr r0, ov00_data_020e6190 @ =0x020d3de8
-	bl Progress_GetField28
+	bl Progress_GetCoins
 	ldr r1, ov00_data_020e617c @ =0x027e0c48
 	ldr r2, [r1]
 	movs r1, #0x8d
@@ -2698,7 +2698,7 @@ RaceScene_SaveResults: @ 0x020e5f20
 	cmp r0, r1
 	beq .Lov00_020e60ca
 	ldr r0, ov00_data_020e6190 @ =0x020d3de8
-	bl Progress_SetField28
+	bl Progress_SetCoins
 	movs r6, #1
 .Lov00_020e60ca:
 	ldr r0, ov00_data_020e61a0 @ =0x027e0b88
@@ -3105,7 +3105,7 @@ ov00_data_020e6430: @ 0x020e6430
 ov00_data_020e6434: @ 0x020e6434
 	.word 0x027e0bc0
 ov00_data_020e6438: @ 0x020e6438
-	.word RaceScene_State1
+	.word RaceScene_OnFinishContinueMessage
 ov00_data_020e643c: @ 0x020e643c
 	.word 0x000008e4
 ov00_data_020e6440: @ 0x020e6440
@@ -3344,7 +3344,7 @@ ov00_data_020e663c: @ 0x020e663c
 ov00_data_020e6640: @ 0x020e6640
 	.word 0x027e0bc0
 ov00_data_020e6644: @ 0x020e6644
-	.word RaceScene_State1
+	.word RaceScene_OnFinishContinueMessage
 ov00_data_020e6648: @ 0x020e6648
 	.word 0x000008e4
 ov00_data_020e664c: @ 0x020e664c
@@ -4489,8 +4489,8 @@ RaceScene_SilenceRacers: @ 0x020e6eb8
 ov00_data_020e6ee4: @ 0x020e6ee4
 	.word 0x027e0c48
 
-	thumb_func_start RaceScene_State1
-RaceScene_State1: @ 0x020e6ee8
+	thumb_func_start RaceScene_OnFinishContinueMessage
+RaceScene_OnFinishContinueMessage: @ 0x020e6ee8
 	ldrb r1, [r1, #1]
 	cmp r1, #5
 	bne .Lov00_020e6efe

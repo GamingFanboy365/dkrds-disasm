@@ -5489,7 +5489,7 @@ ov02_data_020fb9e0: @ 0x020fb9e0
 ov02_data_020fb9e4: @ 0x020fb9e4
 	.word 0x027e0bc0
 ov02_data_020fb9e8: @ 0x020fb9e8
-	.word WifiMatchmakingState_Callback1
+	.word WifiMatchmakingState_OnFriendDataMsg
 
 	thumb_func_start WifiMatchmakingState_Enter
 WifiMatchmakingState_Enter: @ 0x020fb9ec
@@ -5552,7 +5552,7 @@ ov02_data_020fba68: @ 0x020fba68
 ov02_data_020fba6c: @ 0x020fba6c
 	.word 0x027e0bc0
 ov02_data_020fba70: @ 0x020fba70
-	.word WifiMatchmakingState_Callback1
+	.word WifiMatchmakingState_OnFriendDataMsg
 
 	thumb_func_start WifiMatchmakingState_Update
 WifiMatchmakingState_Update: @ 0x020fba74
@@ -5888,8 +5888,8 @@ ov02_data_020fbd28: @ 0x020fbd28
 ov02_data_020fbd2c: @ 0x020fbd2c
 	.word 0x0000012d
 
-	thumb_func_start WifiMatchmakingState_Callback1
-WifiMatchmakingState_Callback1: @ 0x020fbd30
+	thumb_func_start WifiMatchmakingState_OnFriendDataMsg
+WifiMatchmakingState_OnFriendDataMsg: @ 0x020fbd30
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	adds r5, r1, #0

@@ -2121,15 +2121,15 @@ data_0200d03c: @ 0x0200d03c
 data_0200d040: @ 0x0200d040
 	.word 0x027e0bbc
 data_0200d044: @ 0x0200d044
-	.word LinkManager_Callback4
+	.word LinkManager_OnClockSyncMsg
 data_0200d048: @ 0x0200d048
-	.word LinkManager_Callback2
+	.word LinkManager_OnNameRequestMsg
 data_0200d04c: @ 0x0200d04c
-	.word LinkManager_Callback1
+	.word LinkManager_OnPlayerNameMsg
 data_0200d050: @ 0x0200d050
-	.word LinkManager_Callback3
+	.word LinkManager_OnPlayerLeftMsg
 data_0200d054: @ 0x0200d054
-	.word LinkManager_Callback5
+	.word LinkManager_OnSyncReadyMsg
 
 	thumb_func_start LinkManager_Dtor
 LinkManager_Dtor: @ 0x0200d058
@@ -2164,15 +2164,15 @@ LinkManager_Dtor: @ 0x0200d058
 data_0200d09c: @ 0x0200d09c
 	.word 0x027e0bbc
 data_0200d0a0: @ 0x0200d0a0
-	.word LinkManager_Callback4
+	.word LinkManager_OnClockSyncMsg
 data_0200d0a4: @ 0x0200d0a4
-	.word LinkManager_Callback2
+	.word LinkManager_OnNameRequestMsg
 data_0200d0a8: @ 0x0200d0a8
-	.word LinkManager_Callback1
+	.word LinkManager_OnPlayerNameMsg
 data_0200d0ac: @ 0x0200d0ac
-	.word LinkManager_Callback3
+	.word LinkManager_OnPlayerLeftMsg
 data_0200d0b0: @ 0x0200d0b0
-	.word LinkManager_Callback5
+	.word LinkManager_OnSyncReadyMsg
 
 	thumb_func_start LinkManager_DispatchReceived
 LinkManager_DispatchReceived: @ 0x0200d0b4
@@ -2922,8 +2922,8 @@ LinkManager_OnPlayerLeft: @ 0x0200d624
 data_0200d670: @ 0x0200d670
 	.word 0x027e0bbc
 
-	thumb_func_start LinkManager_Callback1
-LinkManager_Callback1: @ 0x0200d674
+	thumb_func_start LinkManager_OnPlayerNameMsg
+LinkManager_OnPlayerNameMsg: @ 0x0200d674
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x38
 	str r0, [sp]
@@ -3009,8 +3009,8 @@ data_0200d71c: @ 0x0200d71c
 data_0200d720: @ 0x0200d720
 	.word 0x0000ffff
 
-	thumb_func_start LinkManager_Callback2
-LinkManager_Callback2: @ 0x0200d724
+	thumb_func_start LinkManager_OnNameRequestMsg
+LinkManager_OnNameRequestMsg: @ 0x0200d724
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x38
 	str r0, [sp]
@@ -3096,8 +3096,8 @@ data_0200d7cc: @ 0x0200d7cc
 data_0200d7d0: @ 0x0200d7d0
 	.word 0x0000ffff
 
-	thumb_func_start LinkManager_Callback3
-LinkManager_Callback3: @ 0x0200d7d4
+	thumb_func_start LinkManager_OnPlayerLeftMsg
+LinkManager_OnPlayerLeftMsg: @ 0x0200d7d4
 	push {r3, lr}
 	ldr r0, data_0200d7e8 @ =0x027e0bbc
 	ldr r0, [r0]
@@ -3124,8 +3124,8 @@ LinkManager_RequestClockSync: @ 0x0200d7ec
 data_0200d7fc: @ 0x0200d7fc
 	.word 0x00004518
 
-	thumb_func_start LinkManager_Callback4
-LinkManager_Callback4: @ 0x0200d800
+	thumb_func_start LinkManager_OnClockSyncMsg
+LinkManager_OnClockSyncMsg: @ 0x0200d800
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_0200d860 @ =0x027e0bbc
@@ -3187,8 +3187,8 @@ data_0200d868: @ 0x0200d868
 data_0200d86c: @ 0x0200d86c
 	.word 0x00004518
 
-	thumb_func_start LinkManager_Callback5
-LinkManager_Callback5: @ 0x0200d870
+	thumb_func_start LinkManager_OnSyncReadyMsg
+LinkManager_OnSyncReadyMsg: @ 0x0200d870
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_0200d8b4 @ =0x027e0bbc
@@ -3251,8 +3251,8 @@ AssetDeps_Dtor: @ 0x0200d8c0
 data_0200d8e0: @ 0x0200d8e0
 	.word data_02093800
 
-	thumb_func_start AssetDeps_Contains
-AssetDeps_Contains: @ 0x0200d8e4
+	thumb_func_start AssetDeps_Lacks
+AssetDeps_Lacks: @ 0x0200d8e4
 	push {r4, lr}
 	adds r3, r1, #0
 	movs r1, #0
@@ -3600,7 +3600,7 @@ AssetSet_ReadAll: @ 0x0200db0c
 	beq .L0200db68
 	ldr r1, [sp]
 	movs r2, #0
-	bl AssetDeps_Contains
+	bl AssetDeps_Lacks
 	cmp r0, #0
 	beq .L0200dbf2
 .L0200db68:
@@ -3712,7 +3712,7 @@ AssetSet_ReadAll: @ 0x0200db0c
 	beq .L0200dc42
 	adds r1, r6, #0
 	movs r2, #0
-	bl AssetDeps_Contains
+	bl AssetDeps_Lacks
 	cmp r0, #0
 	beq .L0200dc54
 .L0200dc42:
@@ -5138,13 +5138,13 @@ Object_MatrixFromDirection: @ 0x0200e5d4
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Object_Vfunc14
-Object_Vfunc14: @ 0x0200e668
+	thumb_func_start Object_OnCollide
+Object_OnCollide: @ 0x0200e668
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Object_Vfunc10
-Object_Vfunc10: @ 0x0200e66c
+	thumb_func_start Object_OnColliderMoved
+Object_OnColliderMoved: @ 0x0200e66c
 	bx lr
 	.byte 0x00, 0x00
 
@@ -5182,8 +5182,8 @@ Object_InitCollider2: @ 0x0200e68c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Object_Vfunc18
-Object_Vfunc18: @ 0x0200e6ac
+	thumb_func_start Object_Activate
+Object_Activate: @ 0x0200e6ac
 	bx lr
 	.byte 0x00, 0x00
 
@@ -5571,10 +5571,10 @@ PlacementList_Init: @ 0x0200e8a0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 data_0200e964: @ 0x0200e964
-	.word PlacementList_Callback1
+	.word PlacementEntry_Ctor
 
-	thumb_func_start PlacementList_Callback1
-PlacementList_Callback1: @ 0x0200e968
+	thumb_func_start PlacementEntry_Ctor
+PlacementEntry_Ctor: @ 0x0200e968
 	movs r1, #0
 	str r1, [r0, #4]
 	str r1, [r0]
@@ -7156,8 +7156,8 @@ data_0200f43c: @ 0x0200f43c
 data_0200f440: @ 0x0200f440
 	.word data_0208c7a4
 
-	thumb_func_start AnimObject_Vfunc3C
-AnimObject_Vfunc3C: @ 0x0200f444
+	thumb_func_start AnimObject_DrawModel
+AnimObject_DrawModel: @ 0x0200f444
 	push {r3, lr}
 	sub sp, #8
 	movs r2, #0x55
@@ -7744,8 +7744,8 @@ data_0200f89c: @ 0x0200f89c
 data_0200f8a0: @ 0x0200f8a0
 	.word 0x027e0bf4
 
-	thumb_func_start TriggerObject_Vfunc40
-TriggerObject_Vfunc40: @ 0x0200f8a4
+	thumb_func_start TriggerObject_UpdateTouchCircle
+TriggerObject_UpdateTouchCircle: @ 0x0200f8a4
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x54
 	adds r4, r1, #0
@@ -7844,8 +7844,8 @@ TriggerObject_Vfunc40: @ 0x0200f8a4
 data_0200f964: @ 0x0200f964
 	.word 0x027e0bec
 
-	thumb_func_start TriggerObject_Vfunc48
-TriggerObject_Vfunc48: @ 0x0200f968
+	thumb_func_start TriggerObject_SetTouchEnabled
+TriggerObject_SetTouchEnabled: @ 0x0200f968
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -8029,8 +8029,8 @@ SimpleTrigger_Update: @ 0x0200fa9c
 data_0200faa0: @ 0x0200faa0
 	.word TriggerObject_Update
 
-	thumb_func_start SimpleTrigger_Vfunc3C
-SimpleTrigger_Vfunc3C: @ 0x0200faa4
+	thumb_func_start SimpleTrigger_SetupTouchCircle
+SimpleTrigger_SetupTouchCircle: @ 0x0200faa4
 	movs r2, #2
 	movs r1, #0x21
 	lsls r2, r2, #0xa
@@ -8131,8 +8131,8 @@ ModelTrigger_DtorBase: @ 0x0200fb44
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ModelTrigger_Vfunc3C
-ModelTrigger_Vfunc3C: @ 0x0200fb50
+	thumb_func_start ModelTrigger_SetupTouchCircle
+ModelTrigger_SetupTouchCircle: @ 0x0200fb50
 	movs r1, #0x23
 	lsls r1, r1, #4
 	ldr r2, [r0, r1]

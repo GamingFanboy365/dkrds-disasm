@@ -1013,7 +1013,7 @@ Render_ResetGeometry: @ 0x02018730
 	cmp r4, #0x6e
 	blt .L0201877c
 	movs r0, #0
-	bl Render_SetField68
+	bl Render_SetDLAllocFlags
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 data_02018798: @ 0x02018798
@@ -1029,8 +1029,8 @@ data_020187a8: @ 0x020187a8
 data_020187ac: @ 0x020187ac
 	.word 0x0001e938
 
-	thumb_func_start Render_SetField68
-Render_SetField68: @ 0x020187b0
+	thumb_func_start Render_SetDLAllocFlags
+Render_SetDLAllocFlags: @ 0x020187b0
 	ldr r1, data_020187b8 @ =0x027e0ae8
 	str r0, [r1, #0x68]
 	bx lr
@@ -1711,7 +1711,7 @@ DualWorldView_Reset: @ 0x02018c84
 	adds r5, r0, #0
 	bl Render_ResetGeometry
 	adds r0, r4, #0
-	bl Render_SetField68
+	bl Render_SetDLAllocFlags
 	ldr r1, data_02018ca0 @ =0x0001c70a
 	adds r0, r5, #0
 	bl WorldView_SetFov
@@ -2169,7 +2169,7 @@ SingleWorldView_Reset: @ 0x0201901c
 	bl G3X_SetDisp1DotDepth
 	bl Render_ResetGeometry
 	adds r0, r4, #0
-	bl Render_SetField68
+	bl Render_SetDLAllocFlags
 	ldr r1, data_02019048 @ =0x0002aa8f
 	adds r0, r5, #0
 	bl WorldView_SetFov
@@ -5680,8 +5680,8 @@ ModelProp_Draw: @ 0x0201a934
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ModelProp_Vfunc04
-ModelProp_Vfunc04: @ 0x0201a9a8
+	thumb_func_start ModelProp_GetSegments
+ModelProp_GetSegments: @ 0x0201a9a8
 	movs r0, #0
 	bx lr
 
@@ -5868,8 +5868,8 @@ CutModel_Draw: @ 0x0201aa88
 data_0201ab0c: @ 0x0201ab0c
 	.word 0x0001ffff
 
-	thumb_func_start CutModel_Vfunc10
-CutModel_Vfunc10: @ 0x0201ab10
+	thumb_func_start CutModel_GetSegments
+CutModel_GetSegments: @ 0x0201ab10
 	movs r0, #0
 	bx lr
 
@@ -5878,8 +5878,8 @@ CutModelBase_Dtor: @ 0x0201ab14
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start thunk_CutModel_Vfunc10
-thunk_CutModel_Vfunc10: @ 0x0201ab18
+	thumb_func_start thunk_CutModel_GetSegments
+thunk_CutModel_GetSegments: @ 0x0201ab18
 	push {r2}
 	ldr r2, data_0201ab2c @ =0xfffffffc
 	adds r0, r2, r0
@@ -5893,7 +5893,7 @@ thunk_CutModel_Vfunc10: @ 0x0201ab18
 data_0201ab2c: @ 0x0201ab2c
 	.word 0xfffffffc
 data_0201ab30: @ 0x0201ab30
-	.word CutModel_Vfunc10
+	.word CutModel_GetSegments
 
 	thumb_func_start thunk_CutModel_Draw
 thunk_CutModel_Draw: @ 0x0201ab34

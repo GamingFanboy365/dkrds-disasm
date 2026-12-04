@@ -99,7 +99,7 @@
 	.thumb_set ModelProp_Ctor, 0x0201a7c5
 	.thumb_set ModelProp_Update, 0x0201a8b1
 	.thumb_set ModelProp_Draw, 0x0201a935
-	.thumb_set ModelProp_Vfunc04, 0x0201a9a9
+	.thumb_set ModelProp_GetSegments, 0x0201a9a9
 	.thumb_set Sound_UpdateSeSlots, 0x0201b5e5
 	.thumb_set Sound_RunDriver, 0x0201b5ed
 	.thumb_set Music_Start, 0x0201d2c1
@@ -125,7 +125,7 @@
 	.thumb_set ColliderList_SetCurrent, 0x0203f985
 	.thumb_set Game_RequestScene, 0x0203f991
 	.thumb_set Progress_GetBalloons, 0x0203fe05
-	.thumb_set Progress_SetField22, 0x020400c1
+	.thumb_set Progress_SetIntroStage, 0x020400c1
 	.thumb_set Progress_SetFlags, 0x020400fd
 	.thumb_set Progress_HasFlags, 0x0204011d
 	.thumb_set Progress_GetCurrentHub, 0x020406a9

@@ -4516,8 +4516,8 @@ LobbyVehicle_RequestLeave: @ 0x02046844
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start LobbyVehicle_State1
-LobbyVehicle_State1: @ 0x0204684c
+	thumb_func_start LobbyVehicle_StateWait
+LobbyVehicle_StateWait: @ 0x0204684c
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -4537,8 +4537,8 @@ LobbyVehicle_State1: @ 0x0204684c
 data_0204686c: @ 0x0204686c
 	.word data_02099208
 
-	thumb_func_start LobbyVehicle_State2
-LobbyVehicle_State2: @ 0x02046870
+	thumb_func_start LobbyVehicle_StateDestroy
+LobbyVehicle_StateDestroy: @ 0x02046870
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -4549,8 +4549,8 @@ LobbyVehicle_State2: @ 0x02046870
 .L02046882:
 	pop {r4, pc}
 
-	thumb_func_start LobbyVehicle_Callback1
-LobbyVehicle_Callback1: @ 0x02046884
+	thumb_func_start LobbyVehicle_StateDriveIn
+LobbyVehicle_StateDriveIn: @ 0x02046884
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -4678,8 +4678,8 @@ data_0204697c: @ 0x0204697c
 data_02046980: @ 0x02046980
 	.word data_020991e8
 
-	thumb_func_start LobbyVehicle_State3
-LobbyVehicle_State3: @ 0x02046984
+	thumb_func_start LobbyVehicle_StateDriveOut
+LobbyVehicle_StateDriveOut: @ 0x02046984
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5068,8 +5068,8 @@ TrophyRace_GetReturnScene: @ 0x02046c04
 data_02046c0c: @ 0x02046c0c
 	.word 0x020d247c
 
-	thumb_func_start TrophyRace_SetField4
-TrophyRace_SetField4: @ 0x02046c10
+	thumb_func_start TrophyRace_SetStartProgress
+TrophyRace_SetStartProgress: @ 0x02046c10
 	ldr r1, data_02046c18 @ =0x020d247c
 	str r0, [r1, #4]
 	bx lr
@@ -5077,8 +5077,8 @@ TrophyRace_SetField4: @ 0x02046c10
 data_02046c18: @ 0x02046c18
 	.word 0x020d247c
 
-	thumb_func_start TrophyRace_GetField4
-TrophyRace_GetField4: @ 0x02046c1c
+	thumb_func_start TrophyRace_GetStartProgress
+TrophyRace_GetStartProgress: @ 0x02046c1c
 	ldr r0, data_02046c24 @ =0x020d247c
 	ldr r0, [r0, #4]
 	bx lr
@@ -6018,11 +6018,11 @@ data_0204738c: @ 0x0204738c
 data_02047390: @ 0x02047390
 	.word 0x027e0b98
 data_02047394: @ 0x02047394
-	.word RootScene_Callback1
+	.word RootScene_GetOverlayInfoRecvBuffer
 data_02047398: @ 0x02047398
-	.word RootScene_Callback2
+	.word RootScene_GetOverlayImageRecvBuffer
 data_0204739c: @ 0x0204739c
-	.word RootScene_Callback3
+	.word RootScene_OnOverlayImageReceived
 data_020473a0: @ 0x020473a0
 	.word data_02099938
 data_020473a4: @ 0x020473a4
@@ -6862,7 +6862,7 @@ data_02047734: @ 0x02047734
 data_02047a54: @ 0x02047a54
 	.word data_020986b0
 data_02047a58: @ 0x02047a58
-	.word RootScene_Callback4
+	.word RootScene_LoadLevelThread
 data_02047a5c: @ 0x02047a5c
 	.word 0x027e0b98
 data_02047a60: @ 0x02047a60
@@ -6878,7 +6878,7 @@ data_02047a70: @ 0x02047a70
 data_02047a74: @ 0x02047a74
 	.word SoundTransfer_OnReceived
 data_02047a78: @ 0x02047a78
-	.word RootScene_Callback5
+	.word RootScene_DecompressLevelThread
 data_02047a7c: @ 0x02047a7c
 	.word 0x020d0c40
 data_02047a80: @ 0x02047a80
@@ -7205,8 +7205,8 @@ data_02047cf4: @ 0x02047cf4
 data_02047cf8: @ 0x02047cf8
 	.word data_0208cfb4
 
-	thumb_func_start RootScene_Callback1
-RootScene_Callback1: @ 0x02047cfc
+	thumb_func_start RootScene_GetOverlayInfoRecvBuffer
+RootScene_GetOverlayInfoRecvBuffer: @ 0x02047cfc
 	ldr r0, data_02047d0c @ =0x020d248c
 	ldrb r0, [r0, #2]
 	cmp r0, #0
@@ -7223,8 +7223,8 @@ data_02047d10: @ 0x02047d10
 data_02047d14: @ 0x02047d14
 	.word 0x020d24d8
 
-	thumb_func_start RootScene_Callback2
-RootScene_Callback2: @ 0x02047d18
+	thumb_func_start RootScene_GetOverlayImageRecvBuffer
+RootScene_GetOverlayImageRecvBuffer: @ 0x02047d18
 	ldr r0, data_02047d28 @ =0x020d248c
 	ldrb r1, [r0, #2]
 	cmp r1, #0
@@ -7237,8 +7237,8 @@ RootScene_Callback2: @ 0x02047d18
 data_02047d28: @ 0x02047d28
 	.word 0x020d248c
 
-	thumb_func_start RootScene_Callback3
-RootScene_Callback3: @ 0x02047d2c
+	thumb_func_start RootScene_OnOverlayImageReceived
+RootScene_OnOverlayImageReceived: @ 0x02047d2c
 	ldr r1, data_02047d4c @ =0x020d248c
 	ldrb r0, [r1, #2]
 	cmp r0, #0
@@ -7264,8 +7264,8 @@ data_02047d50: @ 0x02047d50
 data_02047d54: @ 0x02047d54
 	.word 0x00000006
 
-	thumb_func_start RootScene_Callback4
-RootScene_Callback4: @ 0x02047d58
+	thumb_func_start RootScene_LoadLevelThread
+RootScene_LoadLevelThread: @ 0x02047d58
 	push {r3, lr}
 	bl LevelAssets_ReadAll
 	ldr r0, data_02047d74 @ =0x027e0b88
@@ -7285,8 +7285,8 @@ data_02047d74: @ 0x02047d74
 data_02047d78: @ 0x02047d78
 	.word 0x027e0b80
 
-	thumb_func_start RootScene_Callback5
-RootScene_Callback5: @ 0x02047d7c
+	thumb_func_start RootScene_DecompressLevelThread
+RootScene_DecompressLevelThread: @ 0x02047d7c
 	ldr r3, data_02047d80 @ =0x0200dffd
 	bx r3
 data_02047d80: @ 0x02047d80

@@ -671,8 +671,8 @@ DataBrowser_UpdateSendMessage: @ 0x0204caf4
 .L0204cb4a:
 	pop {r4, pc}
 
-	thumb_func_start DataBrowser_Callback1
-DataBrowser_Callback1: @ 0x0204cb4c
+	thumb_func_start DataBrowser_OnSendOffer
+DataBrowser_OnSendOffer: @ 0x0204cb4c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -743,8 +743,8 @@ data_0204cbc8: @ 0x0204cbc8
 data_0204cbcc: @ 0x0204cbcc
 	.word 0x020d25ac
 
-	thumb_func_start DataBrowser_Callback2
-DataBrowser_Callback2: @ 0x0204cbd0
+	thumb_func_start DataBrowser_OnSendReply
+DataBrowser_OnSendReply: @ 0x0204cbd0
 	push {r4, lr}
 	ldr r2, [r1, #4]
 	adds r4, r0, #0
@@ -791,8 +791,8 @@ DataBrowser_Callback2: @ 0x0204cbd0
 	strb r1, [r4, r0]
 	pop {r4, pc}
 
-	thumb_func_start DataBrowser_Callback3
-DataBrowser_Callback3: @ 0x0204cc24
+	thumb_func_start DataBrowser_AllocReceiveBuffer
+DataBrowser_AllocReceiveBuffer: @ 0x0204cc24
 	push {r3, lr}
 	ldr r0, data_0204cc38 @ =0x020d25ac
 	str r1, [r0, #4]
@@ -1757,8 +1757,8 @@ data_0204d390: @ 0x0204d390
 data_0204d394: @ 0x0204d394
 	.word data_02099b34
 
-	thumb_func_start IconEditor_State1
-IconEditor_State1: @ 0x0204d398
+	thumb_func_start IconEditor_StateEdit
+IconEditor_StateEdit: @ 0x0204d398
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -2562,7 +2562,7 @@ ProgressPanel_Init: @ 0x0204d9b0
 	str r0, [r5, #8]
 	bl Sprite_SetFrame
 	ldr r0, data_0204dc30 @ =0x020d14bc
-	bl Progress_GetField28
+	bl Progress_GetCoins
 	add r1, sp, #0x1c
 	bl WStr_FromInt
 	movs r0, #0x18
@@ -3831,8 +3831,8 @@ NameEntry_AddChar: @ 0x0204e310
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start NameEntry_State1
-NameEntry_State1: @ 0x0204e35c
+	thumb_func_start NameEntry_StateOpen
+NameEntry_StateOpen: @ 0x0204e35c
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r1, data_0204e45c @ =0x027e0bc8
@@ -3964,8 +3964,8 @@ data_0204e46c: @ 0x0204e46c
 data_0204e470: @ 0x0204e470
 	.word data_02099c38
 
-	thumb_func_start NameEntry_State2
-NameEntry_State2: @ 0x0204e474
+	thumb_func_start NameEntry_StateInput
+NameEntry_StateInput: @ 0x0204e474
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl Touch_JustTouched
@@ -4213,8 +4213,8 @@ NameEntry_State2: @ 0x0204e474
 data_0204e638: @ 0x0204e638
 	.word 0x027e0c48
 
-	thumb_func_start NameEntry_State3
-NameEntry_State3: @ 0x0204e63c
+	thumb_func_start NameEntry_StateClose
+NameEntry_StateClose: @ 0x0204e63c
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, data_0204e744 @ =0x027e0bc8
 	adds r6, r0, #0
@@ -5662,8 +5662,8 @@ data_0204f0b0: @ 0x0204f0b0
 data_0204f0b4: @ 0x0204f0b4
 	.word 0x020d25f0
 
-	thumb_func_start NameTagList_Vfunc04
-NameTagList_Vfunc04: @ 0x0204f0b8
+	thumb_func_start NameTagList_GetSegments
+NameTagList_GetSegments: @ 0x0204f0b8
 	movs r0, #0
 	bx lr
 
@@ -6947,7 +6947,7 @@ PauseMenu_ShowStatistics: @ 0x0204fa0c
 	cmp r0, #0xa
 	blt .L0204fa2a
 	ldr r0, data_0204fc68 @ =0x020d14bc
-	bl Progress_GetField40
+	bl Progress_GetGameTime
 	add r1, sp, #0x10
 	bl Time_FormatHMS
 	movs r0, #6
@@ -6968,7 +6968,7 @@ PauseMenu_ShowStatistics: @ 0x0204fa0c
 	adds r1, #0xf0
 	str r0, [r1]
 	ldr r0, data_0204fc68 @ =0x020d14bc
-	bl Progress_GetField44
+	bl Progress_GetRacingTime
 	add r1, sp, #0x10
 	bl Time_FormatHMS
 	movs r0, #0x15
@@ -6989,7 +6989,7 @@ PauseMenu_ShowStatistics: @ 0x0204fa0c
 	adds r1, #0xf4
 	str r0, [r1]
 	ldr r0, data_0204fc68 @ =0x020d14bc
-	bl Progress_GetField48
+	bl Progress_GetExploringTime
 	add r1, sp, #0x10
 	bl Time_FormatHMS
 	movs r0, #0x24
@@ -7010,7 +7010,7 @@ PauseMenu_ShowStatistics: @ 0x0204fa0c
 	adds r1, #0xf8
 	str r0, [r1]
 	ldr r0, data_0204fc68 @ =0x020d14bc
-	bl Progress_GetField4C
+	bl Progress_GetCarTime
 	add r1, sp, #0x10
 	bl Time_FormatHMS
 	movs r0, #0x33
@@ -7031,7 +7031,7 @@ PauseMenu_ShowStatistics: @ 0x0204fa0c
 	adds r1, #0xfc
 	str r0, [r1]
 	ldr r0, data_0204fc68 @ =0x020d14bc
-	bl Progress_GetField50
+	bl Progress_GetHovercraftTime
 	add r1, sp, #0x10
 	bl Time_FormatHMS
 	movs r0, #0x42
@@ -7052,7 +7052,7 @@ PauseMenu_ShowStatistics: @ 0x0204fa0c
 	lsls r1, r1, #8
 	str r0, [r5, r1]
 	ldr r0, data_0204fc68 @ =0x020d14bc
-	bl Progress_GetField54
+	bl Progress_GetPlaneTime
 	add r1, sp, #0x10
 	bl Time_FormatHMS
 	movs r0, #0x51
@@ -7073,7 +7073,7 @@ PauseMenu_ShowStatistics: @ 0x0204fa0c
 	lsls r1, r1, #2
 	str r0, [r5, r1]
 	ldr r0, data_0204fc68 @ =0x020d14bc
-	bl Progress_GetField66
+	bl Progress_GetRaceWins
 	add r1, sp, #0x18
 	adds r1, #2
 	bl WStr_FromInt
@@ -7096,7 +7096,7 @@ PauseMenu_ShowStatistics: @ 0x0204fa0c
 	lsls r1, r1, #2
 	str r0, [r5, r1]
 	ldr r0, data_0204fc68 @ =0x020d14bc
-	bl Progress_GetField68
+	bl Progress_GetRaceLosses
 	add r1, sp, #0x18
 	adds r1, #2
 	bl WStr_FromInt
@@ -7190,13 +7190,13 @@ PauseMenu_SetSavedFade: @ 0x0204fc70
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start PauseMenu_State8
-PauseMenu_State8: @ 0x0204fc80
+	thumb_func_start PauseMenu_StateDisabled
+PauseMenu_StateDisabled: @ 0x0204fc80
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start PauseMenu_State1
-PauseMenu_State1: @ 0x0204fc84
+	thumb_func_start PauseMenu_StateWaitForStart
+PauseMenu_StateWaitForStart: @ 0x0204fc84
 	push {r3, lr}
 	adds r1, r0, #0
 	adds r1, #0x50
@@ -7283,8 +7283,8 @@ data_0204fd20: @ 0x0204fd20
 data_0204fd24: @ 0x0204fd24
 	.word 0x0000011e
 
-	thumb_func_start PauseMenu_State2
-PauseMenu_State2: @ 0x0204fd28
+	thumb_func_start PauseMenu_StateOpen
+PauseMenu_StateOpen: @ 0x0204fd28
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl Object_StateJustEntered
@@ -7429,8 +7429,8 @@ data_0204fe5c: @ 0x0204fe5c
 data_0204fe60: @ 0x0204fe60
 	.word data_02099f18
 
-	thumb_func_start PauseMenu_State3
-PauseMenu_State3: @ 0x0204fe64
+	thumb_func_start PauseMenu_StateSelect
+PauseMenu_StateSelect: @ 0x0204fe64
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -7647,8 +7647,8 @@ data_02050018: @ 0x02050018
 data_0205001c: @ 0x0205001c
 	.word data_02099f48
 
-	thumb_func_start PauseMenu_State4
-PauseMenu_State4: @ 0x02050020
+	thumb_func_start PauseMenu_StateClose
+PauseMenu_StateClose: @ 0x02050020
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -7728,8 +7728,8 @@ PauseMenu_State4: @ 0x02050020
 data_020500bc: @ 0x020500bc
 	.word data_02099ef8
 
-	thumb_func_start PauseMenu_State7
-PauseMenu_State7: @ 0x020500c0
+	thumb_func_start PauseMenu_StatePause
+PauseMenu_StatePause: @ 0x020500c0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -7852,8 +7852,8 @@ data_020501c0: @ 0x020501c0
 data_020501c4: @ 0x020501c4
 	.word data_02099ee0
 
-	thumb_func_start PauseMenu_State5
-PauseMenu_State5: @ 0x020501c8
+	thumb_func_start PauseMenu_StateResume
+PauseMenu_StateResume: @ 0x020501c8
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -8267,8 +8267,8 @@ data_02050508: @ 0x02050508
 data_0205050c: @ 0x0205050c
 	.word data_02099f80
 
-	thumb_func_start PauseMenu_State6
-PauseMenu_State6: @ 0x02050510
+	thumb_func_start PauseMenu_StateDisconnect
+PauseMenu_StateDisconnect: @ 0x02050510
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered

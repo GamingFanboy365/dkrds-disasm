@@ -104,7 +104,7 @@ WishesScene_Load: @ 0x021047bc
 	adds r4, r0, #0
 	bl MenuScene_Load
 	ldr r0, ov07_data_02104af8 @ =0x020d3de8
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #4
 	bge .Lov07_021047ea
 	movs r1, #0xf3
@@ -931,7 +931,7 @@ WishesScene_EnterPage: @ 0x02104dbc
 	movs r2, #0x14
 	bl Hud_Create
 	ldr r0, ov07_data_02104f98 @ =0x020d3de8
-	bl Progress_GetField28
+	bl Progress_GetCoins
 	adds r2, r0, #0
 	movs r0, #0xb
 	movs r1, #0
@@ -5599,9 +5599,9 @@ ov07_data_02106fc0: @ 0x02106fc0
 	ldr r1, ov07_data_021070bc @ =0x00000524
 	ldr r0, ov07_data_021070b4 @ =0x020d3de8
 	ldrh r1, [r4, r1]
-	bl Progress_SubField28
+	bl Progress_SubCoins
 	ldr r0, ov07_data_021070b4 @ =0x020d3de8
-	bl Progress_GetField28
+	bl Progress_GetCoins
 	adds r2, r0, #0
 	movs r0, #0xb
 	movs r1, #0
@@ -5621,7 +5621,7 @@ WishesScene_CheckPrice: @ 0x021070c0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov07_data_021070e0 @ =0x020d3de8
-	bl Progress_GetField28
+	bl Progress_GetCoins
 	ldr r1, ov07_data_021070e4 @ =0x00000524
 	ldrh r2, [r4, r1]
 	cmp r0, r2
@@ -7822,22 +7822,22 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 	ldr r1, [r0, r1]
 	cmp r1, #0
 	bne .Lov07_02108252
-	bl SoundRecorder_IsInState10
+	bl SoundRecorder_IsWaitingForDelete
 	cmp r0, #0
 	bne .Lov07_02108252
 	ldr r0, ov07_data_021084a4 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl SoundRecorder_IsInState5
+	bl SoundRecorder_IsFadingOutToExit
 	cmp r0, #0
 	bne .Lov07_021081de
 	ldr r0, ov07_data_021084a4 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl SoundRecorder_IsInState1
+	bl SoundRecorder_IsFadingIn
 	cmp r0, #0
 	bne .Lov07_021081de
 	ldr r0, ov07_data_021084a4 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl SoundRecorder_IsInState8
+	bl SoundRecorder_IsFadingOutToMain
 	cmp r0, #0
 	bne .Lov07_021081de
 	ldr r1, [sp, #0x14]

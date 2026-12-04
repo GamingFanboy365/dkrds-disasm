@@ -2134,15 +2134,15 @@ ov02_data_02102f3c: @ 0x02102f3c
 ov02_data_02102f44: @ 0x02102f44
 	.word 0x00000030, 0x00000001
 ov02_data_02102f4c: @ 0x02102f4c
-	.word ResultsScene_State1, 0x00000000
+	.word ResultsScene_StateMessageBox, 0x00000000
 ov02_data_02102f54: @ 0x02102f54
 	.word 0x0000003c, 0x00000001
 ov02_data_02102f5c: @ 0x02102f5c
-	.word ResultsScene_State1, 0x00000000
+	.word ResultsScene_StateMessageBox, 0x00000000
 ov02_data_02102f64: @ 0x02102f64
 	.word 0x0000003c, 0x00000001
 ov02_data_02102f6c: @ 0x02102f6c
-	.word ResultsScene_State1, 0x00000000
+	.word ResultsScene_StateMessageBox, 0x00000000
 ov02_data_02102f74: @ 0x02102f74
 	.word 0x0000003c, 0x00000001
 ov02_data_02102f7c: @ 0x02102f7c
@@ -2150,29 +2150,29 @@ ov02_data_02102f7c: @ 0x02102f7c
 ov02_data_02102f84: @ 0x02102f84
 	.word 0x0000002c, 0x00000001
 ov02_data_02102f8c: @ 0x02102f8c
-	.word ResultsScene_State3, 0x00000000
+	.word ResultsScene_StateCloseNetwork, 0x00000000
 ov02_data_02102f94: @ 0x02102f94
 	.word 0x0000003c, 0x00000001
 ov02_data_02102f9c: @ 0x02102f9c
-	.word ResultsScene_State3, 0x00000000
+	.word ResultsScene_StateCloseNetwork, 0x00000000
 ov02_data_02102fa4: @ 0x02102fa4
-	.word ResultsScene_State1, 0x00000000
+	.word ResultsScene_StateMessageBox, 0x00000000
 ov02_data_02102fac: @ 0x02102fac
 	.word 0x0000003c, 0x00000001
 ov02_data_02102fb4: @ 0x02102fb4
 	.word 0x00000030, 0x00000001
 ov02_data_02102fbc: @ 0x02102fbc
-	.word ResultsScene_State2, 0x00000000
+	.word ResultsScene_StateCreateRows, 0x00000000
 ov02_data_02102fc4: @ 0x02102fc4
 	.word 0x0000003c, 0x00000001
 ov02_data_02102fcc: @ 0x02102fcc
-	.word ResultsScene_State1, 0x00000000
+	.word ResultsScene_StateMessageBox, 0x00000000
 ov02_data_02102fd4: @ 0x02102fd4
-	.word ResultsScene_State1, 0x00000000
+	.word ResultsScene_StateMessageBox, 0x00000000
 ov02_data_02102fdc: @ 0x02102fdc
-	.word ResultsScene_State1, 0x00000000
+	.word ResultsScene_StateMessageBox, 0x00000000
 ov02_data_02102fe4: @ 0x02102fe4
-	.word ResultsScene_State1, 0x00000000
+	.word ResultsScene_StateMessageBox, 0x00000000
 ov02_data_02102fec: @ 0x02102fec
 	.word 0x0000003c, 0x00000001
 ov02_data_02102ff4: @ 0x02102ff4
@@ -2203,33 +2203,33 @@ ov02_data_021030b4: @ 0x021030b4
 	.word 0x00000020
 ov02_data_021030b8: @ 0x021030b8
 	.word 0x0000002d, 0x00000000, 0x00000000, FrontEndLogo_Init
-	.word FrontEndLogo_Update, FrontEndLogo_Dtor, FrontEndLogo_DeletingDtor, Object_Vfunc10
-	.word Object_Vfunc14, Object_Vfunc18, Object_HandleMessage, 0x00000000
+	.word FrontEndLogo_Update, FrontEndLogo_Dtor, FrontEndLogo_DeletingDtor, Object_OnColliderMoved
+	.word Object_OnCollide, Object_Activate, Object_HandleMessage, 0x00000000
 	.word 0x00000000
 ov02_data_021030ec: @ 0x021030ec
 	.word TrackEditorTT_Init, TrackEditorTT_Update, TrackEditorTT_Dtor, TrackEditorTT_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_02103118: @ 0x02103118
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
-	.word AnimObject_Vfunc3C, 0x00000000, 0x00000000
+	.word AnimObject_DrawModel, 0x00000000, 0x00000000
 ov02_data_02103134: @ 0x02103134
 	.word ResultsTrophy_Init, ResultsTrophy_Update, ResultsTrophy_Dtor, ResultsTrophy_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_02103160: @ 0x02103160
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
-	.word AnimObject_Vfunc3C, 0x00000000, 0x00000000
+	.word AnimObject_DrawModel, 0x00000000, 0x00000000
 ov02_data_0210317c: @ 0x0210317c
 	.word FrontEndKart_Init, FrontEndKart_Update, FrontEndKart_Dtor, FrontEndKart_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_021031a8: @ 0x021031a8
 	.word thunk_FrontEndKart_Draw, thunk_Object_GetSegments_4, AnimObject_Draw, DrawObject_Draw
 	.word 0x00000000, 0x00000000
 ov02_data_021031c0: @ 0x021031c0
 	.word FrontEndBackdrop_Init, FrontEndBackdrop_Update, FrontEndBackdrop_Dtor, FrontEndBackdrop_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_021031ec: @ 0x021031ec
 	.word thunk_FrontEndBackdrop_Draw, thunk_Object_GetSegments_4, AnimObject_Draw, FrontEndBackdrop_Draw
@@ -2255,53 +2255,53 @@ ov02_data_02103284: @ 0x02103284
 	.word 0x0000004c, 0x00000001, 0x00000000, 0x00000000
 ov02_data_02103294: @ 0x02103294
 	.word MenuActor_Init, MenuActor_Update, MenuActor_Dtor, MenuActor_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_021032c0: @ 0x021032c0
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
-	.word AnimObject_Vfunc3C, MenuActor_StateMoveIn, MenuActor_StateIdle, MenuActor_StateMoveOut
-	.word MenuActor_Callback1, 0x00000000, 0x00000000
+	.word AnimObject_DrawModel, MenuActor_StateMoveIn, MenuActor_StateIdle, MenuActor_StateMoveOut
+	.word MenuActor_StateDone, 0x00000000, 0x00000000
 ov02_data_021032ec: @ 0x021032ec
 	.word PreviewHovercraft_Init, PreviewHovercraft_Update, PreviewHovercraft_Dtor, PreviewHovercraft_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_02103318: @ 0x02103318
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
 	.word PreviewHovercraft_Draw, MenuActor_StateMoveIn, MenuActor_StateIdle, MenuActor_StateMoveOut
-	.word MenuActor_Callback1, PreviewVehicle_LoadModel, PreviewHovercraft_SetVehicleLook, 0x00000000
+	.word MenuActor_StateDone, PreviewVehicle_LoadModel, PreviewHovercraft_SetVehicleLook, 0x00000000
 	.word 0x00000000
 ov02_data_0210334c: @ 0x0210334c
 	.word PreviewCar_Init, PreviewVehicle_Update, PreviewCar_Dtor, PreviewCar_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_02103378: @ 0x02103378
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
 	.word PreviewCar_Draw, MenuActor_StateMoveIn, MenuActor_StateIdle, MenuActor_StateMoveOut
-	.word MenuActor_Callback1, PreviewVehicle_LoadModel, PreviewVehicle_Vfunc54, 0x00000000
+	.word MenuActor_StateDone, PreviewVehicle_LoadModel, PreviewVehicle_SetVehicleLook, 0x00000000
 	.word 0x00000000
 ov02_data_021033ac: @ 0x021033ac
 	.word PreviewVehicle_Init, PreviewVehicle_Update, PreviewVehicle_Dtor, PreviewVehicle_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_021033d8: @ 0x021033d8
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
 	.word PreviewVehicle_Draw, MenuActor_StateMoveIn, MenuActor_StateIdle, MenuActor_StateMoveOut
-	.word MenuActor_Callback1, PreviewVehicle_LoadModel, PreviewVehicle_Vfunc54, 0x00000000
+	.word MenuActor_StateDone, PreviewVehicle_LoadModel, PreviewVehicle_SetVehicleLook, 0x00000000
 	.word 0x00000000
 ov02_data_0210340c: @ 0x0210340c
 	.word PreviewPlane_Init, PreviewPlane_Update, PreviewPlane_Dtor, PreviewPlane_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_02103438: @ 0x02103438
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
 	.word PreviewPlane_Draw, MenuActor_StateMoveIn, MenuActor_StateIdle, MenuActor_StateMoveOut
-	.word MenuActor_Callback1, PreviewVehicle_LoadModel, PreviewVehicle_Vfunc54, 0x00000000
+	.word MenuActor_StateDone, PreviewVehicle_LoadModel, PreviewVehicle_SetVehicleLook, 0x00000000
 	.word 0x00000000, WishesTaj_Init, WishesTaj_Update, WishesTaj_Dtor
-	.word WishesTaj_DeletingDtor, Object_Vfunc10, Object_Vfunc14, Object_Vfunc18
+	.word WishesTaj_DeletingDtor, Object_OnColliderMoved, Object_OnCollide, Object_Activate
 	.word Object_HandleMessage, Object_GetSegments, 0x00000000, 0x00000000
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
-	.word AnimObject_Vfunc3C, MenuActor_StateMoveIn, MenuActor_StateIdle, MenuActor_StateMoveOut
-	.word MenuActor_Callback1
+	.word AnimObject_DrawModel, MenuActor_StateMoveIn, MenuActor_StateIdle, MenuActor_StateMoveOut
+	.word MenuActor_StateDone
 ov02_data_021034bc: @ 0x021034bc
 	.word 0x0ff00ff1, 0x0ff40ff3
 	.byte 0xf2, 0x0f
@@ -2348,11 +2348,11 @@ ov02_data_021035f0: @ 0x021035f0
 	.word MpHostPage_Dtor, MpHostPage_DeletingDtor, MpHostPage_Start, MpHostPage_Update
 	.word MpHostPage_Shutdown, MpHostPage_SetupDisplay, 0x00000000, 0x00000000
 ov02_data_02103610: @ 0x02103610
-	.word LobbyPlayerList_Dtor, LobbyPlayerList_DeletingDtor, LobbyPlayerList_Refresh, LobbyPlayerList_Vfunc0C
+	.word LobbyPlayerList_Dtor, LobbyPlayerList_DeletingDtor, LobbyPlayerList_Refresh, LobbyPlayerList_SpawnModel
 	.word 0x00000000, 0x00000000
 ov02_data_02103628: @ 0x02103628
-	.word LobbySync_Dtor, LobbySync_DeletingDtor, LobbySync_Send, LobbySync_Vfunc0C
-	.word LobbySync_FillLocal, LobbySync_Vfunc14, 0x00000000, 0x00000000
+	.word LobbySync_Dtor, LobbySync_DeletingDtor, LobbySync_Send, LobbySync_DeletePlayerLists
+	.word LobbySync_FillLocal, LobbySync_ReleaseModels, 0x00000000, 0x00000000
 ov02_data_02103648: @ 0x02103648
 	.word FrontEndPage_Dtor, FrontEndPage_DeletingDtor, FrontEndPage_Start, FrontEndPage_Update
 	.word FrontEndPage_Shutdown, 0x00000000, 0x00000000, 0x00000000
@@ -2410,96 +2410,96 @@ ov02_data_02103840: @ 0x02103840
 ov02_data_02103860: @ 0x02103860
 	.word 0xffffffff
 ov02_data_02103864: @ 0x02103864
-	.word TrackEditorScene_State5, 0x00000000
+	.word TrackEditorScene_StateQuitFadeOut, 0x00000000
 ov02_data_0210386c: @ 0x0210386c
-	.word TrackEditorScene_State17, 0x00000000
+	.word TrackEditorScene_StateTrackComplete, 0x00000000
 ov02_data_02103874: @ 0x02103874
-	.word TrackEditorScene_State4, 0x00000000
+	.word TrackEditorScene_StateLoadPicker, 0x00000000
 ov02_data_0210387c: @ 0x0210387c
-	.word TrackEditorScene_State1, 0x00000000
+	.word TrackEditorScene_SubStateIdle, 0x00000000
 ov02_data_02103884: @ 0x02103884
 	.word 0x00000030, 0x00000001
 ov02_data_0210388c: @ 0x0210388c
-	.word TrackEditorScene_State6, 0x00000000
+	.word TrackEditorScene_StateRaceFadeOut, 0x00000000
 ov02_data_02103894: @ 0x02103894
-	.word TrackEditorScene_State14, 0x00000000
+	.word TrackEditorScene_StateDrawTrack, 0x00000000
 ov02_data_0210389c: @ 0x0210389c
-	.word TrackEditorScene_State6, 0x00000000
+	.word TrackEditorScene_StateRaceFadeOut, 0x00000000
 ov02_data_021038a4: @ 0x021038a4
-	.word TrackEditorScene_State17, 0x00000000
+	.word TrackEditorScene_StateTrackComplete, 0x00000000
 ov02_data_021038ac: @ 0x021038ac
-	.word TrackEditorScene_State2, 0x00000000
+	.word TrackEditorScene_StateNewTrack, 0x00000000
 ov02_data_021038b4: @ 0x021038b4
-	.word TrackEditorScene_State2, 0x00000000
+	.word TrackEditorScene_StateNewTrack, 0x00000000
 ov02_data_021038bc: @ 0x021038bc
-	.word TrackEditorScene_State11, 0x00000000
+	.word TrackEditorScene_StateConfirmExit, 0x00000000
 ov02_data_021038c4: @ 0x021038c4
-	.word TrackEditorScene_State12, 0x00000000
+	.word TrackEditorScene_StateNoSaveSpace, 0x00000000
 ov02_data_021038cc: @ 0x021038cc
-	.word TrackEditorScene_State14, 0x00000000
+	.word TrackEditorScene_StateDrawTrack, 0x00000000
 ov02_data_021038d4: @ 0x021038d4
-	.word TrackEditorScene_State3, 0x00000000
+	.word TrackEditorScene_StateChooseDesigner, 0x00000000
 ov02_data_021038dc: @ 0x021038dc
-	.word TrackEditorScene_State15
+	.word TrackEditorScene_StateOutOfInk
 ov02_data_021038e0: @ 0x021038e0
 	.word 0x00000000
 ov02_data_021038e4: @ 0x021038e4
-	.word TrackEditorScene_State15, 0x00000000
+	.word TrackEditorScene_StateOutOfInk, 0x00000000
 ov02_data_021038ec: @ 0x021038ec
-	.word TrackEditorScene_State16, 0x00000000
+	.word TrackEditorScene_StatePlaceStart, 0x00000000
 ov02_data_021038f4: @ 0x021038f4
-	.word TrackEditorScene_State14, 0x00000000
+	.word TrackEditorScene_StateDrawTrack, 0x00000000
 ov02_data_021038fc: @ 0x021038fc
-	.word TrackEditorScene_State17, 0x00000000
+	.word TrackEditorScene_StateTrackComplete, 0x00000000
 ov02_data_02103904: @ 0x02103904
-	.word TrackEditorScene_State2, 0x00000000
+	.word TrackEditorScene_StateNewTrack, 0x00000000
 ov02_data_0210390c: @ 0x0210390c
-	.word TrackEditorScene_State2, 0x00000000
+	.word TrackEditorScene_StateNewTrack, 0x00000000
 ov02_data_02103914: @ 0x02103914
-	.word TrackEditorScene_State14, 0x00000000
+	.word TrackEditorScene_StateDrawTrack, 0x00000000
 ov02_data_0210391c: @ 0x0210391c
-	.word TrackEditorScene_State14, 0x00000000
+	.word TrackEditorScene_StateDrawTrack, 0x00000000
 ov02_data_02103924: @ 0x02103924
-	.word TrackEditorScene_State12, 0x00000000
+	.word TrackEditorScene_StateNoSaveSpace, 0x00000000
 ov02_data_0210392c: @ 0x0210392c
-	.word TrackEditorScene_State17, 0x00000000
+	.word TrackEditorScene_StateTrackComplete, 0x00000000
 ov02_data_02103934: @ 0x02103934
-	.word TrackEditorScene_State2, 0x00000000
+	.word TrackEditorScene_StateNewTrack, 0x00000000
 ov02_data_0210393c: @ 0x0210393c
-	.word TrackEditorScene_State10, 0x00000000
+	.word TrackEditorScene_StateSavePrompt, 0x00000000
 ov02_data_02103944: @ 0x02103944
-	.word TrackEditorScene_State10, 0x00000000
+	.word TrackEditorScene_StateSavePrompt, 0x00000000
 ov02_data_0210394c: @ 0x0210394c
-	.word TrackEditorScene_State11, 0x00000000
+	.word TrackEditorScene_StateConfirmExit, 0x00000000
 ov02_data_02103954: @ 0x02103954
-	.word TrackEditorScene_State12, 0x00000000
+	.word TrackEditorScene_StateNoSaveSpace, 0x00000000
 ov02_data_0210395c: @ 0x0210395c
-	.word TrackEditorScene_State10
+	.word TrackEditorScene_StateSavePrompt
 ov02_data_02103960: @ 0x02103960
 	.word 0x00000000
 ov02_data_02103964: @ 0x02103964
-	.word TrackEditorScene_State4, 0x00000000
+	.word TrackEditorScene_StateLoadPicker, 0x00000000
 ov02_data_0210396c: @ 0x0210396c
-	.word TrackEditorScene_State2, 0x00000000
+	.word TrackEditorScene_StateNewTrack, 0x00000000
 ov02_data_02103974: @ 0x02103974
-	.word TrackEditorScene_State17, 0x00000000
+	.word TrackEditorScene_StateTrackComplete, 0x00000000
 ov02_data_0210397c: @ 0x0210397c
-	.word TrackEditorScene_State4, 0x00000000
+	.word TrackEditorScene_StateLoadPicker, 0x00000000
 ov02_data_02103984: @ 0x02103984
-	.word TrackEditorScene_State2, 0x00000000
+	.word TrackEditorScene_StateNewTrack, 0x00000000
 ov02_data_0210398c: @ 0x0210398c
-	.word TrackEditorScene_State10, 0x00000000
+	.word TrackEditorScene_StateSavePrompt, 0x00000000
 ov02_data_02103994: @ 0x02103994
-	.word TrackEditorScene_State11, 0x00000000
+	.word TrackEditorScene_StateConfirmExit, 0x00000000
 ov02_data_0210399c: @ 0x0210399c
-	.word TrackEditorScene_State5, 0x00000000, TrackEditorScene_State10, 0x00000000
-	.word TrackEditorScene_State4, 0x00000000
+	.word TrackEditorScene_StateQuitFadeOut, 0x00000000, TrackEditorScene_StateSavePrompt, 0x00000000
+	.word TrackEditorScene_StateLoadPicker, 0x00000000
 ov02_data_021039b4: @ 0x021039b4
-	.word TrackEditorScene_State5, 0x00000000
+	.word TrackEditorScene_StateQuitFadeOut, 0x00000000
 ov02_data_021039bc: @ 0x021039bc
-	.word TrackEditorScene_State12, 0x00000000
+	.word TrackEditorScene_StateNoSaveSpace, 0x00000000
 ov02_data_021039c4: @ 0x021039c4
-	.word TrackEditorScene_State11, 0x00000000
+	.word TrackEditorScene_StateConfirmExit, 0x00000000
 ov02_data_021039cc: @ 0x021039cc
 	.word 0x0000008a, ov02_data_02103b04, 0x00000003, 0x00000000
 	.word 0x00000000
@@ -2655,11 +2655,11 @@ ov02_data_021040bc: @ 0x021040bc
 	.word MessageListener_OnQuery, SelectCharacterModel_OnTouchMessage, 0x00000000, 0x00000000
 ov02_data_021040cc: @ 0x021040cc
 	.word SelectCharacterModel_Init, SelectCharacterModel_Update, SelectCharacterModel_Dtor, SelectCharacterModel_DeletingDtor
-	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Object_OnColliderMoved, Object_OnCollide, Object_Activate, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_021040f8: @ 0x021040f8
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
-	.word AnimObject_Vfunc3C
+	.word AnimObject_DrawModel
 ov02_data_0210410c: @ 0x0210410c
 	.word 0x00000002, 0x00000136, 0x00320039, 0xffffcc00
 	.word 0x0014002d, 0x05011b16, 0x00000005, 0x00000001

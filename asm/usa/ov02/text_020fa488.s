@@ -5762,7 +5762,7 @@ FrontEndScene_ShowMainCaption: @ 0x020fcff4
 	cmp r1, #0
 	bne .Lov02_020fd1b8
 	ldr r0, ov02_data_020fd344 @ =0x020d14bc
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #1
 	blt .Lov02_020fd192
 	ldr r0, ov02_data_020fd350 @ =0x00000627
@@ -6425,7 +6425,7 @@ FrontEndScene_MainHandleInput: @ 0x020fd64c
 	cmp r0, #0
 	bne .Lov02_020fd70a
 	ldr r0, ov02_data_020fd810 @ =0x020d14bc
-	bl Progress_GetField40
+	bl Progress_GetGameTime
 	adds r4, r0, #0
 	ldr r0, ov02_data_020fd814 @ =0x020d0cdc
 	movs r1, #0
@@ -6437,7 +6437,7 @@ FrontEndScene_MainHandleInput: @ 0x020fd64c
 	bl PlayTimer_Stop
 .Lov02_020fd6fa:
 	ldr r0, ov02_data_020fd810 @ =0x020d14bc
-	bl Progress_GetField40
+	bl Progress_GetGameTime
 	subs r0, r0, r4
 	cmp r0, #0x78
 	bls .Lov02_020fd70a
@@ -6799,7 +6799,7 @@ FrontEndScene_ApplyMenuChoice: @ 0x020fd86c
 	ldr r0, ov02_data_020fdbd8 @ =0x027e0b90
 	strb r1, [r0]
 	ldr r0, ov02_data_020fdbbc @ =0x020d14bc
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #0
 	bne .Lov02_020fd9de
 	movs r0, #0x35
@@ -6834,7 +6834,7 @@ FrontEndScene_ApplyMenuChoice: @ 0x020fd86c
 .Lov02_020fda10:
 	ldr r0, ov02_data_020fdbbc @ =0x020d14bc
 	movs r1, #0
-	bl Progress_GetField10E
+	bl Progress_GetHubVehicle
 	ldr r1, ov02_data_020fdbdc @ =0x027e0bd0
 	str r0, [r1]
 	b .Lov02_020fda2c
@@ -6900,7 +6900,7 @@ FrontEndScene_ApplyMenuChoice: @ 0x020fd86c
 .Lov02_020fda98:
 	ldr r0, ov02_data_020fdbbc @ =0x020d14bc
 	movs r1, #2
-	bl Progress_GetField10E
+	bl Progress_GetHubVehicle
 	ldr r1, ov02_data_020fdbdc @ =0x027e0bd0
 	str r0, [r1]
 	b .Lov02_020fdab4

@@ -1073,8 +1073,8 @@ ParticleSystem_CopyParticle: @ 0x02020820
 	pop {r4, r5, r6, r7}
 	bx lr
 
-	thumb_func_start ParticleSystem_SetFieldBC
-ParticleSystem_SetFieldBC: @ 0x02020958
+	thumb_func_start ParticleSystem_SetParticleSize
+ParticleSystem_SetParticleSize: @ 0x02020958
 	adds r0, #0xbc
 	strh r1, [r0]
 	bx lr
@@ -2884,8 +2884,8 @@ data_020216b4: @ 0x020216b4
 data_020216b8: @ 0x020216b8
 	.word 0x027e0be4
 
-	thumb_func_start RollingAsteroid_Vfunc14
-RollingAsteroid_Vfunc14: @ 0x020216bc
+	thumb_func_start RollingAsteroid_OnCollide
+RollingAsteroid_OnCollide: @ 0x020216bc
 	bx lr
 	.byte 0x00, 0x00
 
@@ -3594,8 +3594,8 @@ data_02021bfc: @ 0x02021bfc
 data_02021c00: @ 0x02021c00
 	.word TrackItem_Draw
 
-	thumb_func_start thunk_TrackItem_Vfunc14
-thunk_TrackItem_Vfunc14: @ 0x02021c04
+	thumb_func_start thunk_TrackItem_OnCollide
+thunk_TrackItem_OnCollide: @ 0x02021c04
 	push {r2}
 	ldr r2, data_02021c18 @ =0xffffff5c
 	adds r0, r2, r0
@@ -3609,7 +3609,7 @@ thunk_TrackItem_Vfunc14: @ 0x02021c04
 data_02021c18: @ 0x02021c18
 	.word 0xffffff5c
 data_02021c1c: @ 0x02021c1c
-	.word TrackItem_Vfunc14
+	.word TrackItem_OnCollide
 
 	thumb_func_start thunk_TrackItem_Draw_2
 thunk_TrackItem_Draw_2: @ 0x02021c20
@@ -3770,7 +3770,7 @@ BoostFlame_Init: @ 0x02021d18
 	bl ParticleSystem_InitParticles
 	ldr r1, data_02021d94 @ =0x0000099a
 	adds r0, r4, #0
-	bl ParticleSystem_SetFieldBC
+	bl ParticleSystem_SetParticleSize
 	ldr r0, data_02021d98 @ =0x00000bb4
 	bl Asset_GetThunk
 	adds r1, r0, #0
@@ -4452,7 +4452,7 @@ SkidDust_Init: @ 0x0202226c
 	movs r1, #1
 	adds r0, r4, #0
 	lsls r1, r1, #0xc
-	bl ParticleSystem_SetFieldBC
+	bl ParticleSystem_SetParticleSize
 	ldr r0, data_02022304 @ =0x000009ee
 	bl Asset_GetThunk
 	adds r1, r0, #0
@@ -4907,7 +4907,7 @@ ExhaustPuffs_Init: @ 0x020225f8
 	bl ParticleSystem_InitParticles
 	ldr r1, data_020226bc @ =0x00000266
 	adds r0, r4, #0
-	bl ParticleSystem_SetFieldBC
+	bl ParticleSystem_SetParticleSize
 	movs r0, #1
 	movs r1, #0
 	lsls r0, r0, #8
@@ -7243,7 +7243,7 @@ SurfaceDust_SetKind: @ 0x020237d0
 	movs r1, #0xea
 	ldrsh r1, [r5, r1]
 	adds r0, r5, #0
-	bl ParticleSystem_SetFieldBC
+	bl ParticleSystem_SetParticleSize
 	movs r0, #0xea
 	ldrsh r1, [r5, r0]
 	adds r0, r5, #0
@@ -7373,7 +7373,7 @@ SurfaceDust_Update: @ 0x020238e8
 	strh r2, [r0]
 	ldrsh r1, [r4, r1]
 	adds r0, r4, #0
-	bl ParticleSystem_SetFieldBC
+	bl ParticleSystem_SetParticleSize
 .L0202393e:
 	add sp, #4
 	pop {r3, r4, pc}

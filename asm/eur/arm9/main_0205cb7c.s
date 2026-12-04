@@ -4030,18 +4030,18 @@ TouchControl_Dtor: @ 0x0205e9c4
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start TouchControl_Vfunc50
-TouchControl_Vfunc50: @ 0x0205e9d0
+	thumb_func_start TouchControl_SetRaceMode
+TouchControl_SetRaceMode: @ 0x0205e9d0
 	str r1, [r0, #0x48]
 	bx lr
 
-	thumb_func_start TouchControl_Vfunc3C
-TouchControl_Vfunc3C: @ 0x0205e9d4
+	thumb_func_start TouchControl_StartLockout
+TouchControl_StartLockout: @ 0x0205e9d4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start TouchControl_Vfunc24
-TouchControl_Vfunc24: @ 0x0205e9d8
+	thumb_func_start TouchControl_IsAcceleratePressed
+TouchControl_IsAcceleratePressed: @ 0x0205e9d8
 	movs r0, #0
 	bx lr
 
@@ -4089,8 +4089,8 @@ CylinderCollider_CallOwnerVfunc10: @ 0x0205ea08
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start TT_Callback1
-TT_Callback1: @ 0x0205ea1c
+	thumb_func_start TT_CreateMessageBox
+TT_CreateMessageBox: @ 0x0205ea1c
 	push {r3, lr}
 	movs r0, #0xd0
 	bl operator_new
@@ -6091,7 +6091,7 @@ ScorchSmoke_Init: @ 0x0205f97c
 	movs r1, #1
 	adds r0, r4, #0
 	lsls r1, r1, #0xc
-	bl ParticleSystem_SetFieldBC
+	bl ParticleSystem_SetParticleSize
 	ldr r0, data_0205f9e4 @ =0x00000925
 	bl Asset_GetThunk
 	adds r1, r0, #0

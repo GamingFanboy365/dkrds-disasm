@@ -5717,9 +5717,9 @@ DataBrowser_Ctor: @ 0x0204acb4
 data_0204b090: @ 0x0204b090
 	.word 0x027e0bbc
 data_0204b094: @ 0x0204b094
-	.word DataBrowser_Callback2
+	.word DataBrowser_OnSendReply
 data_0204b098: @ 0x0204b098
-	.word DataBrowser_Callback1
+	.word DataBrowser_OnSendOffer
 data_0204b09c: @ 0x0204b09c
 	.word 0x027e0bb4
 data_0204b0a0: @ 0x0204b0a0
@@ -6271,9 +6271,9 @@ DataBrowser_Dtor: @ 0x0204b388
 data_0204b524: @ 0x0204b524
 	.word 0x027e0bbc
 data_0204b528: @ 0x0204b528
-	.word DataBrowser_Callback2
+	.word DataBrowser_OnSendReply
 data_0204b52c: @ 0x0204b52c
-	.word DataBrowser_Callback1
+	.word DataBrowser_OnSendOffer
 data_0204b530: @ 0x0204b530
 	.word 0x027e0c48
 
@@ -6846,7 +6846,7 @@ data_0204b998: @ 0x0204b998
 data_0204b99c: @ 0x0204b99c
 	.word 0x0000ffff
 data_0204b9a0: @ 0x0204b9a0
-	.word DataBrowser_Callback3
+	.word DataBrowser_AllocReceiveBuffer
 data_0204b9a4: @ 0x0204b9a4
 	.word 0x020d25ac
 .L0204b9a8:

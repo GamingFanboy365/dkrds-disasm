@@ -95,212 +95,212 @@
 0x020ed164 BubblerMine_DeletingDtor
 # propagated from usa ov03 by fingerprint
 # propagated from usa ov03 by fingerprint
-0x020e5630 BossScene_Callback1
-0x020e56c0 BossScene_Callback2
-0x020e571c BossScene_Callback3
-0x020e5b64 BossScene_Callback4
+0x020e5630 BossScene_StateIntro  # state: creates BossIntro (+0x5D8), wipe, runs BossIntro_Update until done, then StateRace
+0x020e56c0 BossScene_StateRace  # state: boss/player progress; result +0x724 = 1 player finished (+0xA9) / 2 boss (+0x204) -> Finish
+0x020e571c BossScene_StateFinish  # state: stops play timer, BossFinish object, boss idle, beaten flags, end cutscene/hub scene
+0x020e5b64 BossScene_StateExit  # state: music stop/master volume fade, wipe, then Game_RequestScene (BossScene_SetStateExit)
 0x020e79b8 thunk_Object_GetSegments_5
-0x020e87d8 TrickyBoss_State1
-0x020ea444 SmokeyBoss_State1
-0x020ea49c SmokeyBoss_State2
-0x020ea4e8 SmokeyBoss_State3
-0x020ea56c SmokeyBoss_State4
-0x020eb00c BlueyBoss_State1
-0x020eb0d8 BlueyBoss_State2
-0x020ebb08 WizpigBoss_State1
-0x020ec820 WizpigRocketBoss_State1
-0x020ec878 WizpigRocketBoss_State2
-0x020ec8d8 WizpigRocketBoss_State3
-0x020ec9a8 WizpigRocketBoss_State4
-0x020eca44 WizpigRocketBoss_State5
-0x020ecde8 BubblerMine_Callback1
+0x020e87d8 TrickyBoss_StateFinishSlowDown  # set by CheckFinished after the last lap: speed scaled by +0x220 (1.0 -0.05/frame), then idle
+0x020ea444 SmokeyBoss_StateBeginDescent  # entered when height drops during Run: keeps flying until anim frame passes +0x258 -> State2
+0x020ea49c SmokeyBoss_StateDescend  # anim 0xF64 (descending while flying), advances path +0xB0 by speed +0x1CC
+0x020ea4e8 SmokeyBoss_StateHit  # (from OnCollide) anim 0xF65, random hit voice, speed lerps down over 20 frames -> State4
+0x020ea56c SmokeyBoss_StateRecover  # run anim 0xFA2 at reduced speed for ~33 frames, then the run state (vtable +0x38)
+0x020eb00c BlueyBoss_StateRunOut  # set by BlueyBoss_CheckFinished after the last lap: keeps running on the path, slowing, then StateFinished
+0x020eb0d8 BlueyBoss_StateFinished  # plays end anim 0x106B (after StateRunOut / StateStopFacingPlayer)
+0x020ebb08 WizpigBoss_StateJump  # set at jump nodes (StateRun): anim 0x47 then 0x11C1, lerp start +0x294 -> target +0x2A0 with Math_LerpSinHalf arc
+0x020ec820 WizpigRocketBoss_StateStartGlide  # set by Update when descending in StateRun: path advance, waits for the anim loop count to change, then StateGlide
+0x020ec878 WizpigRocketBoss_StateGlide  # anim 0x1198, RocketExhaust_Stop, advances along path; Update returns to StateRun when climbing
+0x020ec8d8 WizpigRocketBoss_StateShockRing  # on racer contact (group 7): anim 0x13BB, exhaust off, spawns WizpigShockRing 0x15C (+0xDC = this); then StateRun
+0x020ec9a8 WizpigRocketBoss_StateHit  # on missile (group 0x15): anim 0x13BC, exhaust off, random hit voice, slows; then StateRecover
+0x020eca44 WizpigRocketBoss_StateRecover  # anim 0x12D8, ramp +0x2C4 += 0xA4 to 1.0; then StateRun
+0x020ecde8 BubblerMine_OnCollide  # object slot 0x14: local racer -> vfunc 0x3C OnRacerHit; explodes unless already State3
 0x020ece48 BubblerMine_OnRacerHit
-0x020ecf78 BubblerMine_State1
-0x020ecf7c BubblerMine_State2
-0x020ed0dc BubblerMine_State3
-0x020ed19c thunk_BubblerMine_Callback1
+0x020ecf78 BubblerMine_StateIdle  # state: empty (floating, waits for BubblerMine_Launch)
+0x020ecf7c BubblerMine_StateFlying  # state: velocity +0x100 with gravity; lands on water -> idle; wall hit -> bounce
+0x020ed0dc BubblerMine_StateDestroy  # state: tail-calls Object_Destroy (set by BubblerMine_Explode)
+0x020ed19c thunk_BubblerMine_OnCollide  # this -= 0xA4, then BubblerMine_OnCollide (primary slot 0x14 collision handler: local racer -> Explode)
 0x020ed1d4 thunk_BubblerMine_Update
 0x020ed6f4 thunk_CarRacer_Draw_3
 0x020ee038 thunk_PlaneRacer_Draw_3
 0x020ee054 TouchPathControl_AddLinePoint
-0x020eed48 TouchPathControl_State2
-0x020eee98 TouchPathControl_State3
-0x020eef7c TouchPathControl_State4
-0x020ef08c TouchPathControl_State5
-0x020ef520 TouchSteerControl_State1
-0x020ef578 TouchSteerControl_State2
-0x020ef750 NullTouchControl_Callback1
-0x020f0490 BreakableWall_State1
-0x020f0590 BreakableWall_State2
-0x020f0814 BreakableWall_State3
-0x020f0c70 IceBlock_State1
-0x020f0cb0 IceBlock_State2
-0x020f0d70 IceBlock_State3
-0x020f0e1c IceBlock_State4
-0x020f0e28 IceBlock_State5
-0x020f0e98 IceBlock_State6
-0x020f1124 SmokeyFireball_State1
+0x020eed48 TouchPathControl_StateIdle  # tap/double-tap minimap objects (+0x3B8/+0x3BC); hold -> StateButton, mine 0x156 -> State5, else draw
+0x020eee98 TouchPathControl_StateDrawPath  # while held: stylus points into the 80-point ring (AddPathPoint/Line_ForEachPoint), SE_carve_01
+0x020eef7c TouchPathControl_StateButton  # stylus on the button: held still >20 frames -> brake +0x392, flick in one direction -> +0x393
+0x020ef08c TouchPathControl_StateFlickMine  # drag from mine 0x156: distance +0x370, angle +0x374 (map coords), obj +0x3C0 -> GetFlickedObject
+0x020ef520 TouchSteerControl_StateWaitTouch  # on touch: pos +0x64/+0x68; wheel tap after race start (+0xA5) -> +0xA4, timer +0xA0; -> State2
+0x020ef578 TouchSteerControl_StateSteer  # while held: input bits +0x6C from stylus zones (8/0x20 up/down + amount +0x7C, 0x40/0x10 + +0x80)
+0x020ef750 NullTouchControl_StateIdle  # only state (pmf 0x020F0408, set by NullTouchControl_Init); empty
+0x020f0490 BreakableWall_StateWait  # state: back at home pos +0x27C, touch off; random delay +0x278; when activated (+0x266) -> launch
+0x020f0590 BreakableWall_StateLaunched  # state: arcs toward local racer pos + vel*35 (ground probe); lands -> break sound, wait
+0x020f0814 BreakableWall_StateBroken  # state: 11-frame timer +0x278, clears +0x265 on touch release, then StateWait
+0x020f0c70 IceBlock_StateWaitForRacer  # touch off; waits until the player racer's track segment +0x8A + 1 == block segment +0x2C8
+0x020f0cb0 IceBlock_StateShake  # touch on; offsets x/z by the camera right vector, alternating sides, for 10 frames -> StateFall
+0x020f0d70 IceBlock_StateFall  # from home +0x2CC drops 0x733 per frame until the drop height +0x2D8 -> StateLanded
+0x020f0e1c IceBlock_StateLanded  # only TriggerObject_UpdateVisibility(this, 0)
+0x020f0e28 IceBlock_StateSmash  # touch off, collider removed, IceBlock_PlaySmashSound, blinks 10 frames -> StateDestroy
+0x020f0e98 IceBlock_StateDestroy  # tail-calls Object_Destroy
+0x020f1124 SmokeyFireball_StateWaitLaunch  # empty initial state (Init); SmokeyFireball_Launch switches to StateFly
 0x020f1128 SmokeyFireball_StateFly
-0x020f1290 SmokeyFireball_State3
-0x020f12d0 SmokeyFireball_State4
-0x020f1368 SmokeyFireball_State5
-0x020f168c BubblerBubbleTrap_State1
-0x020f1764 BubblerBubbleTrap_State2
-0x020f1768 BubblerBubbleTrap_State3
-0x020f17c4 BubblerBubbleTrap_State4
+0x020f1290 SmokeyFireball_StateLinger  # after it stops flying: counts +0xA8 to 500 frames -> State4
+0x020f12d0 SmokeyFireball_StateShrink  # scale +0xA8 from 1.0 down 0x29/frame, collision off below 0.5, at 0.1 -> State5
+0x020f1368 SmokeyFireball_StateDestroy  # removes its collider from list 0x027E0BE4, Object_Destroy
+0x020f168c BubblerBubbleTrap_StateGrow  # state: grows +0x10C to 1.0 while drifting (velocity +0x114 *0.9); slow and full -> idle
+0x020f1764 BubblerBubbleTrap_StateIdle  # state: empty (waits for OnRacerHit)
+0x020f1768 BubblerBubbleTrap_StateHoldRacer  # state: follows captured racer while its +0x840 float timer runs; >= 50 frames -> pop
+0x020f17c4 BubblerBubbleTrap_StatePop  # state: SE_bal_pop (camera-attenuated), BubblerBubbleTrap_Pop
 0x020f18e8 thunk_BubblerBubbleTrap_Update
 0x020f1904 thunk_BubblerBubbleTrap_Init
 0x020f199c ElectricZone_UpdateSound
 0x020f1ab4 ElectricZone_Draw
-0x020f20c4 RocketExhaust_Callback1
-0x020e859c TrickyBoss_State2
-0x020e867c TrickyBoss_State3
-0x020e8764 TrickyBoss_State4
-0x020ea228 SmokeyBoss_Callback1
-0x020ea2ac SmokeyBoss_State5
-0x020ea330 SmokeyBoss_State6
-0x020eac30 BlueyBoss_State3
-0x020eac60 BlueyBoss_State4
-0x020eac90 BlueyBoss_State5
-0x020ead64 BlueyBoss_State6
-0x020eae48 BlueyBoss_State7
-0x020eaeb8 BlueyBoss_State8
-0x020ec694 WizpigRocketBoss_Callback1
-0x020ec72c WizpigRocketBoss_State6
+0x020f20c4 RocketExhaust_Draw  # particle vtable draw slot (+0x48 thunk): Billboard3D_DrawBatch of particles, model +0xC8 when +0x148 == 1
+0x020e859c TrickyBoss_StateHit  # from OnCollide type 0x15: anim 0x4B7, hurt minimap icon 0xD24, hit voice, hop (+0x378), -> State3
+0x020e867c TrickyBoss_StateSkid  # anim 0xF1F, speed factor +0x220 0.5 falling, SE_carve_01 pitch down, foot dust; stopped -> State4
+0x020e8764 TrickyBoss_StateRecover  # anim 0x4BA, minimap icon back to 0xD22, ~25 frames (+0x374 += 0xA4) -> StateRun
+0x020ea228 SmokeyBoss_StateRaceStart  # set by StartRace: anim 0xF66, speed factor +0x254 ramps to 1.0, path advance -> State5
+0x020ea2ac SmokeyBoss_StatePreTakeOff  # anim 0xFA5 with the same speed ramp; when it ends -> State6
+0x020ea330 SmokeyBoss_StateTakeOff  # anim 0xFA3, height mode +0x248 = 1 (Update lerps up to the flight path); then run state
+0x020eac30 BlueyBoss_StateStartDelay  # from BlueyBoss_StartRace: waits 50 frames (+0x218) then the vtable 0x38 run state
+0x020eac60 BlueyBoss_StateWaitTaunt  # from BlueyBoss_OnGetReady (race mode 2): waits 45 frames then StateTaunt
+0x020eac90 BlueyBoss_StateTaunt  # anim 0x1495 and SE_evil_laugh_02
+0x020ead64 BlueyBoss_StateSpinOut  # from OnHit: hit anim 0x106C, minimap icon 0x1067, random hit voice, spins and slows, -> StateRecover
+0x020eae48 BlueyBoss_StateRecover  # anim 0x106F, minimap icon back to 0x1066, ramps +0x268 to 1.0, then vtable 0x38 run state
+0x020eaeb8 BlueyBoss_StateStopFacingPlayer  # from OnOvertake in race mode 2: anim 0x1070, done flag +0x204, slows and turns to racer 0
+0x020ec694 WizpigRocketBoss_StateLaunch  # set by StartRun: anim 0x13BB, RocketExhaust_Start, speed ramps to +0x1CC; anim done -> StateTakeOff
+0x020ec72c WizpigRocketBoss_StateTakeOff  # anim 0x1198, height mode +0x218 = 1 (rise via LerpHeight), exhaust off, speed ramp; anim done -> StateRun
 0x020f1ad8 thunk_ElectricZone_Draw
-0x020f2178 thunk_RocketExhaust_Callback1
+0x020f2178 thunk_RocketExhaust_Draw  # this -= 0x48, then RocketExhaust_Draw (its draw: Billboard3D_DrawBatch)
 # propagated from usa ov03 by fingerprint
 0x020e76bc BossRacer_Ctor
 0x020e76f0 BossRacer_Dtor
 0x020e771c BossRacer_DeletingDtor
 0x020e774c BossRacer_DtorBase
 0x020e7778 BossRacer_Init
-0x020e77c8 BossRacer_Vfunc14
-0x020e7830 BossRacer_Vfunc40
+0x020e77c8 BossRacer_OnCollide  # slot 0x14 (collider contact callback): empty in the base
+0x020e7830 BossRacer_UpdatePathTransform  # slot 0x40: SplinePath_GetTransform(path +0x7C, dist +0xB0) -> pos, scale +0x2C, mtx +0x190
 0x020e78dc BossRacer_Update
 0x020e790c BossRacer_Draw
 0x020e79d4 thunk_BossRacer_Draw
-0x020e8138 TrickyBoss_Vfunc14
-0x020e9018 BubblerBoss_Vfunc14
-0x020e943c BubblerBoss_State3
-0x020e9588 BubblerBoss_State4
-0x020e9658 BubblerBoss_State5
-0x020e9744 BubblerBoss_State6
-0x020e9804 BubblerBoss_State1
-0x020e992c BubblerBoss_State2
-0x020e9d60 SmokeyBoss_Vfunc14
-0x020ea860 BlueyBoss_Vfunc48
-0x020ea95c BlueyBoss_Vfunc3C
-0x020eaaa4 BlueyBoss_Vfunc14
-0x020eaac4 BlueyBoss_Vfunc4C
-0x020eaae0 BlueyBoss_Vfunc50
-0x020eaafc BlueyBoss_Vfunc54
-0x020eb7a4 WizpigBoss_Vfunc14
-0x020ebc1c WizpigBoss_State2
-0x020ebd18 WizpigBoss_State3
-0x020ec288 WizpigRocketBoss_Vfunc14
-0x020ecb2c WizpigShockRing_Vfunc14
+0x020e8138 TrickyBoss_OnCollide  # object slot 0x14: type 7 (racer) at speed > 9.0 -> local racer +0x284 |= 0x40 (spin); 0x15 -> StateHit
+0x020e9018 BubblerBoss_OnCollide  # slot 0x14: other collider type 0x15, or 0xE in race mode 2 -> spin-out state (State1)
+0x020e943c BubblerBoss_StateThrowMine  # state: anim 0xF67, spawns BubblerMine 0x156/0x157 (alternating), BubblerMine_Launch
+0x020e9588 BubblerBoss_StateDropMine  # state: anim 0xF67, spawns Mine 0x147 at water height behind it, then back to run
+0x020e9658 BubblerBoss_StateThrowBubble  # state: anim 0xF67, spawns BubblerBubbleTrap 0x15A, BubblerBubbleTrap_SetVelocity
+0x020e9744 BubblerBoss_StateDropBubbleTrap  # state: anim 0xF67, spawns BubbleTrap 0x148 behind it, then back to run
+0x020e9804 BubblerBoss_StateSpinOut  # state: anim 0xF1C, hit voice, spins +0x2C4 for ~20 frames while slowing, then StateRecover
+0x020e992c BubblerBoss_StateRecover  # state: anim 0xF68, +0x2C8 ramps to 1.0, then StateRun (vfunc 0x38)
+0x020e9d60 SmokeyBoss_OnCollide  # object slot 0x14: other collider type +0x30 == 0x15 (not 7) -> StateHit
+0x020ea860 BlueyBoss_SetRaceMode  # slot 0x48 (BossRacer_SetRaceMode stores +0x20C): top speed +0x1CC = placement speed * 0.5 * per-mode factor
+0x020ea95c BlueyBoss_PlayOvertakeVoice  # slot 0x3C, BossRacer_Update after +0x78 delay (passed / passed by player): SE_evil_laugh_02 or SE_Wally_Hit_01
+0x020eaaa4 BlueyBoss_OnCollide  # slot 0x14: hit by collider group 0x15 -> StateSpinOut (groups 4 and 7 ignored)
+0x020eaac4 BlueyBoss_OnGetReady  # slot 0x4C, BossRacer_SendCommand 2 (countdown): race mode 2 -> StateWaitTaunt
+0x020eaae0 BlueyBoss_StartRace  # slot 0x50, BossRacer_SendCommand 3 (Go): StateStartDelay, Rumble_PlayScrape
+0x020eaafc BlueyBoss_GoIdle  # slot 0x54, BossRacer_SendCommand 1: unless finished (+0x204), the vtable 0x34 idle state
+0x020eb7a4 WizpigBoss_OnCollide  # slot 0x14 (contact): other collider group 0xE (mine) or 0x15 (missile) -> StateHit
+0x020ebc1c WizpigBoss_StateHit  # anim 0x3DB, random hit voice, slows along path; then StateRecover
+0x020ebd18 WizpigBoss_StateRecover  # anim 0x3DC, minimap icon re-added, ramp +0x284 += 0xA4; then StateRun
+0x020ec288 WizpigRocketBoss_OnCollide  # slot 0x14 (contact): group 7 (racer) -> StateShockRing unless already in it; group 0x15 (missile) -> StateHit
+0x020ecb2c WizpigShockRing_OnCollide  # slot 0x14 override, empty
 0x020ed1f0 thunk_BubblerMine_Init
 0x020ed228 BossRaceCar_Ctor
 0x020ed244 BossRaceCar_Dtor
 0x020ed250 BossRaceCar_DeletingDtor
 0x020ed264 BossRaceCar_Init
-0x020ed65c BossRaceCar_Vfunc14
+0x020ed65c BossRaceCar_OnCollide  # slot 0x14: tail call to CarRacer_OnCollide
 0x020ed664 BossRaceCar_Update
-0x020ed6a4 BossRaceCar_Vfunc1C
+0x020ed6a4 BossRaceCar_HandleMessage  # slot 0x1C link message: empty override
 0x020ed6b0 BossRaceHovercraft_Vfunc48
 0x020ed74c BossRaceHovercraft_Init
-0x020ed9ac BossRaceHovercraft_Vfunc1C
-0x020edc70 TouchSteerControl_Vfunc3C
+0x020ed9ac BossRaceHovercraft_HandleMessage  # slot 0x1C link message: empty override
+0x020edc70 TouchSteerControl_StartLockout  # slot 0x3C: empty (shared with NullTouchControl)
 0x020edcb0 BossRacePlane_Init
-0x020edf08 BossRacePlane_Vfunc14
-0x020edfd4 BossRacePlane_Vfunc1C
+0x020edf08 BossRacePlane_OnCollide  # slot 0x14 (collider contact): type 0x1A in scene 0x89 -> vfunc 0x60, anim 2, obj 0x159, flash; else PlaneRacer
+0x020edfd4 BossRacePlane_HandleMessage  # slot 0x1C (link message handler, Object_HandleMessage slot): empty override
 0x020ee018 BossRacePlane_Dtor
 0x020ee024 BossRacePlane_DeletingDtor
-0x020ef780 NullTouchControl_Vfunc4C
-0x020ef788 NullTouchControl_Vfunc48
-0x020ef78c NullTouchControl_Vfunc44
-0x020ef790 NullTouchControl_Vfunc40
+0x020ef780 NullTouchControl_Stop  # controller slot 0x4C: +0x47 = 1 (Update stops); BossScene_StateFinish calls it at the race end
+0x020ef788 NullTouchControl_Deactivate  # controller slot 0x48, empty; reverse of slots 0x40/0x44 in the sibling controllers (clear the same flags)
+0x020ef78c NullTouchControl_OnRaceStart  # controller slot 0x44, empty; BossIntro_Update calls it at the start (TouchSteerControl sets active +0xA5)
+0x020ef790 NullTouchControl_Activate  # controller slot 0x40, empty; BossIntro_Update calls it mid-countdown (TouchPathControl shows its button there)
 0x020efa58 BlueySnowball_Init
-0x020efb34 BlueySnowball_Vfunc44
-0x020efb9c BlueySnowball_Vfunc14
+0x020efb34 BlueySnowball_OnTouched  # TriggerObject slot 0x44 (TriggerVolume_NotifyOwner): on stylus tap spawns SnowBurst 0x41, counts taps +0x34C
+0x020efb9c BlueySnowball_OnCollide  # slot 0x14 (collider hit): empty override
 0x020efba0 BlueySnowball_Update
-0x020efbd4 BlueySnowball_State1
-0x020efc40 BlueySnowball_State2
+0x020efbd4 BlueySnowball_StateWaitActivate  # disables touch (slot 0x48(0)), grows on the path start; +0x21C set by Activate -> StateRoll
+0x020efc40 BlueySnowball_StateRoll  # enables touch (slot 0x48(1)), follows the path with ground probe (BlueySnowball_RollAlongPath)
 0x020efe44 BlueySnowball_Dtor
 0x020efe7c BlueySnowball_DeletingDtor
-0x020efebc BlueySnowball_Vfunc18
-0x020f0364 BreakableWall_Vfunc18
-0x020f0370 BreakableWall_Vfunc14
-0x020f0b5c IceBlock_Vfunc40
-0x020f0bf8 IceBlock_Vfunc48
-0x020f0c30 IceBlock_Vfunc44
-0x020f0c58 IceBlock_Vfunc14
-0x020f1088 SmokeyFireball_Vfunc14
-0x020f18b0 thunk_TrackItem_Vfunc14_2
+0x020efebc BlueySnowball_Activate  # slot 0x18 (ActivationZone_Update calls it on linked objects): +0x21C = 1 (start rolling)
+0x020f0364 BreakableWall_Activate  # object slot 0x18 (called by ActivationZone_Update on linked objects): +0x266 = 1
+0x020f0370 BreakableWall_OnCollide  # slot 0x14: local racer collider -> break sound, racer hit flag +0x284 |= 2, StateWait
+0x020f0b5c IceBlock_UpdateTouchCircle  # TriggerObject slot 0x40: projects to screen, TouchRect_SetRect (mirrored), returns 1 when on screen
+0x020f0bf8 IceBlock_SetTouchEnabled  # TriggerObject slot 0x48 (bool): adds/removes tap area +0x260, stores +0x1E0
+0x020f0c30 IceBlock_OnTouched  # TriggerObject slot 0x44: on Touch_JustTouched sets +0x2AC bit 0, StateSmash
+0x020f0c58 IceBlock_OnCollide  # object slot 0x14 (collider callback): other collider type +0x30 == 7 (racer +0x4A0) -> StateSmash
+0x020f1088 SmokeyFireball_OnCollide  # object slot 0x14: if it hit the local player: racer +0x284 |= 0x40, rumble; SE_flame_out, destroy
+0x020f18b0 thunk_TrackItem_OnCollide_2  # this -= 0xA4, then TrackItem_OnCollide
 0x020f1a2c ElectricZone_OnContact
-0x020e4b20 TouchSteerControl_Vfunc50
+0x020e4b20 TouchSteerControl_SetRaceMode  # slot 0x50: +0x48 = mode (shared with NullTouchControl)
 0x020ecc7c BubblerMine_Init
 # class-specific virtual methods (tools/vtslots.py): Vfunc<vtable offset>
-0x020e77cc BossRacer_Vfunc48
-0x020e77fc BossRacer_Vfunc54
-0x020e780c BossRacer_Vfunc4C
-0x020e7810 BossRacer_Vfunc50
-0x020e7d10 TrickyBoss_Vfunc48
-0x020e8050 TrickyBoss_Vfunc3C
-0x020e8348 TrickyBoss_Vfunc54
-0x020e8c7c BubblerBoss_Vfunc48
-0x020e8e24 BubblerBoss_Vfunc3C
-0x020e9050 BubblerBoss_Vfunc54
-0x020e9c1c SmokeyBoss_Vfunc48
-0x020e9c84 SmokeyBoss_Vfunc3C
-0x020e9d04 SmokeyBoss_Vfunc40
-0x020e9f88 SmokeyBoss_Vfunc50
-0x020eb480 WizpigBoss_Vfunc48
-0x020eb5f0 WizpigBoss_Vfunc3C
-0x020ec0c0 WizpigRocketBoss_Vfunc48
-0x020ec0d4 WizpigRocketBoss_Vfunc3C
-0x020ec1fc WizpigRocketBoss_Vfunc40
-0x020ec354 WizpigRocketBoss_Vfunc50
-0x020ed398 BossRaceCar_VfuncF4
-0x020ed6a8 BossRaceHovercraft_Vfunc78
-0x020ed6ac BossRaceHovercraft_Vfunc74
-0x020ed6b4 BossRaceHovercraft_Vfunc44
-0x020ed6c8 BossRaceCar_Vfunc40
-0x020ed6d4 BossRaceCar_Vfunc9C
-0x020ed6dc BossRaceCar_Vfunc98
-0x020ed6e4 BossRaceCar_Vfunc94
-0x020ed6ec BossRaceCar_Vfunc90
-0x020ed820 BossRaceHovercraft_VfuncF4
-0x020edc74 BossRaceHovercraft_Vfunc9C
-0x020edc7c BossRaceHovercraft_Vfunc98
-0x020edc84 BossRaceHovercraft_Vfunc94
-0x020edc8c BossRaceHovercraft_Vfunc90
-0x020edd78 BossRacePlane_VfuncF4
-0x020edfd8 BossRacePlane_Vfunc9C
-0x020edfe0 BossRacePlane_Vfunc98
-0x020edfe8 BossRacePlane_Vfunc94
-0x020edff0 BossRacePlane_Vfunc90
-0x020edff8 BossRacePlane_Vfunc78
-0x020edffc BossRacePlane_Vfunc74
+0x020e77cc BossRacer_SetRaceMode  # slot 0x48: +0x20C = mode (BossScene +0x70: 0/1/2, cf. GetBeatenFlagForMode); overrides set speed
+0x020e77fc BossRacer_GoIdle  # slot 0x54: SetState(vfunc 0x34 StateIdle); SendCommand 1 (intro, BossScene_StateFinish)
+0x020e780c BossRacer_OnGetReady  # slot 0x4C: empty; SendCommand 2 from BossIntro_Update at the "get ready" step (SE 0x64)
+0x020e7810 BossRacer_StartRace  # slot 0x50: SetState(vfunc 0x38 StateRun); SendCommand 3 at the race start
+0x020e7d10 TrickyBoss_SetRaceMode  # slot 0x48: BossRacer_SetRaceMode (+0x20C = mode) then speed +0x1CC by mode (0x252/0x266/0x214) * 0.8
+0x020e8050 TrickyBoss_PlayOvertakeVoice  # slot 0x3C (BossRacer_Update after pass, arg +0x1F6): 0 SE_evil_laugh_01, else SE_Tricky_Hit_01
+0x020e8348 TrickyBoss_GoIdle  # slot 0x54 (BossRacer_SendCommand 1): virtual StateIdle unless finished (+0x204)
+0x020e8c7c BubblerBoss_SetRaceMode  # slot 0x48: BossRacer_SetRaceMode, speed +0x1CC = 0x571/0x59A/0x548 for mode 0/1/2
+0x020e8e24 BubblerBoss_PlayOvertakeVoice  # slot 0x3C (BossRacer_Update, arg +0x1F6): 0 SE_evil_laugh_03, 1 SE_Blubber_Hit_01
+0x020e9050 BubblerBoss_GoIdle  # slot 0x54: idle state {0x34} unless finished (+0x204)
+0x020e9c1c SmokeyBoss_SetRaceMode  # BossRacer slot 0x48 (level 0-2 from BossScene +0x70): BossRacer_SetRaceMode, speed +0x1CC 0x5C3/0x63D/0x571
+0x020e9c84 SmokeyBoss_PlayOvertakeVoice  # BossRacer slot 0x3C (delayed after a pass, arg +0x1F6): 0 SE_evil_laugh_04, 1 SE_Smokey_Hit_01
+0x020e9d04 SmokeyBoss_UpdatePathTransform  # BossRacer slot 0x40: SplinePath_GetTransform(+0x7C at +0xB0) into +0x210, scale; landing at end
+0x020e9f88 SmokeyBoss_StartRace  # BossRacer slot 0x50 (BossRacer_SendCommand 3 from BossIntro countdown): state StateRaceStart
+0x020eb480 WizpigBoss_SetRaceMode  # BossRacer slot 0x48 (mode from BossScene_Ctor): BossRacer_SetRaceMode (+0x20C = mode), speed +0x1CC = 0x589
+0x020eb5f0 WizpigBoss_PlayOvertakeVoice  # BossRacer slot 0x3C (delayed call from BossRacer_Update): arg 0 random SE_Wizpig_Laugh_01-03, else SE_Wizpig_Hit_01
+0x020ec0c0 WizpigRocketBoss_SetRaceMode  # BossRacer slot 0x48: BossRacer_SetRaceMode (+0x20C = mode), speed +0x1CC = 0x600
+0x020ec0d4 WizpigRocketBoss_PlayOvertakeVoice  # BossRacer slot 0x3C: arg 0 random SE_Wizpig_Laugh_01-03 (table 0x020EFE84), else SE_Wizpig_Hit_01
+0x020ec1fc WizpigRocketBoss_UpdatePathTransform  # BossRacer slot 0x40: SplinePath_GetTransform at +0xB0 into +0x2C8; final lap past +0x210 -> mode 3, anim 0x13B8
+0x020ec354 WizpigRocketBoss_StartRace  # BossRacer slot 0x50 (SendCommand 3; base sets the StateRun slot): Object_SetState(StateLaunch)
+0x020ed398 BossRaceCar_UpdateControllerInput  # slot 0xF4 (Racer_UpdateLogic when +0x888 == 1): steer from controller +0x880 slot 0x28, else buttons
+0x020ed6a8 BossRaceHovercraft_GetAiNodeIdMax  # slot 0x78: 99; Racer_InitAINavigation/UpdateAI pass it as the id range end to Racer_AIPickNextNode
+0x020ed6ac BossRaceHovercraft_GetAiNodeIdMin  # slot 0x74: 0; TrackPath_FindNode/Racer_AIPickNextNode node id range start (planes 100)
+0x020ed6b4 BossRaceHovercraft_ClearVelocity  # slot 0x44 (Racer_Teleport, BossIntro): velocity +0x158/+0x15C/+0x160 = 0
+0x020ed6c8 BossRaceCar_SetAiSpeed  # slot 0x40 (RaceScene passes Racer_GetAiSpeedForRank): stores +0x1030 as CarRacer does
+0x020ed6d4 BossRaceCar_GetWorldSphereRadius  # slot 0x9C: 0x785; Racer_MoveAndCollide sphere radius for World_SweepSphereBetween
+0x020ed6dc BossRaceCar_GetCollider534Radius  # slot 0x98: 0x666; Racer_InitColliders radius of sphere collider +0x534
+0x020ed6e4 BossRaceCar_GetCollider4E4Radius  # slot 0x94: 0x4CD; Racer_InitColliders radius of sphere collider +0x4E4 (group 4/6)
+0x020ed6ec BossRaceCar_GetBodyColliderRadius  # slot 0x90: 0x666; Racer_InitColliders radius of sphere collider +0x4A0 (group 7)
+0x020ed820 BossRaceHovercraft_UpdateControllerInput  # slot 0xF4: controller +0x880 -> BossRaceHovercraft_AIControl or steer buttons
+0x020edc74 BossRaceHovercraft_GetWorldSphereRadius  # slot 0x9C: 0x852; World_SweepSphereBetween radius in Racer_MoveAndCollide
+0x020edc7c BossRaceHovercraft_GetCollider534Radius  # slot 0x98: 0x666; radius of sphere collider +0x534 (Racer_InitColliders)
+0x020edc84 BossRaceHovercraft_GetCollider4E4Radius  # slot 0x94: 0x4CD; radius of sphere collider +0x4E4 (Racer_InitColliders)
+0x020edc8c BossRaceHovercraft_GetBodyColliderRadius  # slot 0x90: 0x666; radius of sphere collider +0x4A0 (Racer_InitColliders)
+0x020edd78 BossRacePlane_UpdateControllerInput  # slot 0xF4 (Racer_UpdateLogic when +0x888): reads flags from control object +0x880 vfunc 0x28 -> +0x174..
+0x020edfd8 BossRacePlane_GetWorldSphereRadius  # slot 0x9C: 0.5; sphere radius for World_SweepSphereBetween in Racer_MoveAndCollide
+0x020edfe0 BossRacePlane_GetCollider534Radius  # slot 0x98: 0xA66; radius of collider +0x534 (Racer_InitColliders InitColliders)
+0x020edfe8 BossRacePlane_GetCollider4E4Radius  # slot 0x94: 0x666; radius of collider +0x4E4 (Racer_InitColliders InitColliders)
+0x020edff0 BossRacePlane_GetBodyColliderRadius  # slot 0x90: 0xA66; radius of type-7 collider +0x4A0 (Racer_InitColliders InitColliders)
+0x020edff8 BossRacePlane_GetAiNodeIdMax  # slot 0x78: 200; upper path-node id for Racer_AIPickNextNode (Racer_InitAINavigation/UpdateAI)
+0x020edffc BossRacePlane_GetAiNodeIdMin  # slot 0x74: 100; lower path-node id for Racer_AIPickNextNode (Racer_InitAINavigation/UpdateAI)
 0x020ee000 BossRacePlane_Vfunc104
 0x020ee00c BossRacePlane_Vfunc100
-0x020ee2fc TouchPathControl_Vfunc50
-0x020ef210 TouchPathControl_Vfunc4C
-0x020ef230 TouchPathControl_Vfunc3C
-0x020ef240 TouchPathControl_Vfunc40
-0x020ef250 TouchPathControl_Vfunc48
-0x020ef264 TouchPathControl_Vfunc44
-0x020ef6b0 TouchSteerControl_Vfunc4C
-0x020ef6c0 TouchSteerControl_Vfunc44
-0x020ef6c8 TouchSteerControl_Vfunc48
-0x020ef6d0 TouchSteerControl_Vfunc40
-0x020f0424 BreakableWall_Vfunc44
-0x020f15e0 BubblerBubbleTrap_Vfunc3C
+0x020ee2fc TouchPathControl_SetRaceMode  # slot 0x50: +0x48 = mode; +0x4C button mode (tracks 0x84/0x86 only if mode != 0), button sprites
+0x020ef210 TouchPathControl_Stop  # slot 0x4C (BossScene_StateFinish, race end): +0x47 = 1 (states stop), panel hidden, StopDrawSound
+0x020ef230 TouchPathControl_StartLockout  # slot 0x3C (tapped mine 0x157): +0x37C = 75, +0x395 = 1: bar flashes, StateIdle won't start drawing
+0x020ef240 TouchPathControl_Activate  # slot 0x40 (BossIntro_Update countdown): +0x391 panel shown, +0x397 button enabled
+0x020ef250 TouchPathControl_Deactivate  # slot 0x48: clears +0x391/+0x397 (inverse of Activate); no caller found
+0x020ef264 TouchPathControl_OnRaceStart  # slot 0x44 (BossIntro_Update at GO, with boss command 3): empty here
+0x020ef6b0 TouchSteerControl_Stop  # slot 0x4C (race end): +0x47 = 1 (states stop), input bits +0x6C = 0
+0x020ef6c0 TouchSteerControl_OnRaceStart  # slot 0x44 (at GO): +0xA5 = 1: wheel tap sets +0xA4; downward hold no longer counts as self tap
+0x020ef6c8 TouchSteerControl_Deactivate  # slot 0x48: +0xA5 = 0 (undoes OnRaceStart); no caller found
+0x020ef6d0 TouchSteerControl_Activate  # slot 0x40 (countdown): empty here
+0x020f0424 BreakableWall_OnTouched  # TriggerObject slot 0x44 (TriggerVolume_NotifyOwner): new touch -> loud break, StateBroken
+0x020f15e0 BubblerBubbleTrap_OnRacerHit  # slot 0x3C (+0xA4 slot 0 via thunk): full size -> racer +0x284 |= 0x20, HoldRacer
 0x020f17f4 BubblerBubbleTrap_Pop
 #
 # propagated from usa ov03 by fingerprint
-0x020f1920 thunk_BubblerBubbleTrap_Vfunc3C
+0x020f1920 thunk_BubblerBubbleTrap_OnRacerHit  # this -= 0xA4, then BubblerBubbleTrap_OnRacerHit (slot 0x3C = OnRacerHit; +0xA4 slot 0)
 # propagated from usa ov03 by fingerprint
 0x020f1894 thunk_TrackItem_Draw_3
 0x020f18cc thunk_TrackItem_Draw_4
@@ -431,7 +431,7 @@
 0x020ed29c BossRaceCar_SteerToward
 0x020ed30c BossRaceCar_ResetSteerTarget
 0x020ed354 BossRaceCar_SetSteerTarget
-0x020ed658 TouchSteerControl_Vfunc24
+0x020ed658 TouchSteerControl_IsAcceleratePressed  # slot 0x24: returns 0 (shared with NullTouchControl)
 0x020ed78c BossRaceHovercraft_ResetSteerTarget
 0x020ed7dc BossRaceHovercraft_SetSteerTarget
 0x020ed8d4 BossRaceHovercraft_DecodeSteerButtons
@@ -447,7 +447,7 @@
 0x020ee4f4 TouchPathControl_IsTouchNearButton
 0x020ee53c TouchPathControl_IsTouchOnButton
 0x020ee590 TouchPathControl_UpdateButtonAnim
-0x020ee6a4 TouchPathControl_Vfunc24
+0x020ee6a4 TouchPathControl_IsAcceleratePressed  # slot 0x24: button mode +0x4C == 1 -> flick flag +0x393 (+0x3D0 = 200), else always 1
 0x020ee6c8 TouchPathControl_SlideButtonSprite
 0x020ee734 TouchPathControl_UpdateBlink
 0x020ee7bc TouchPathControl_SlideBarSprites
@@ -461,25 +461,25 @@
 0x020eec00 TouchPathControl_StopDrawSound
 0x020eec2c TouchPathControl_PlayScrapeSound
 0x020eec64 TouchPathControl_StopScrapeSound
-0x020ef17c TouchPathControl_Vfunc28
-0x020ef1c8 TouchPathControl_Vfunc30
-0x020ef1d8 TouchPathControl_Vfunc34
-0x020ef1e8 TouchPathControl_Vfunc38
-0x020ef260 TouchPathControl_Vfunc2C
-0x020ef268 TouchPathControl_Vfunc20
+0x020ef17c TouchPathControl_GetInput  # slot 0x28 (this, outA, outB, outFlags): flags +0x398; once after +0x394 the stroke points
+0x020ef1c8 TouchPathControl_GetTappedObject  # slot 0x30: returns and clears +0x3B8 (single-tapped minimap object, FilterTappable)
+0x020ef1d8 TouchPathControl_GetDoubleTappedObject  # slot 0x34: returns and clears +0x3BC (double tap within 15 frames / 15 px)
+0x020ef1e8 TouchPathControl_GetFlickedObject  # slot 0x38 (&dist, &angle): +0x370, +0x374, returns/clears +0x3C0; hovercraft BubblerMine_Launch
+0x020ef260 TouchPathControl_GetVerticalAmount  # slot 0x2C: returns 0 (shared with NullTouchControl)
+0x020ef268 TouchPathControl_IsBrakePressed  # slot 0x20: byte +0x392 (stylus held on the button); racers set brake flag +0x175
 0x020ef378 TouchSteerControl_IsTouchOnWheel
 0x020ef39c TouchSteerControl_UpdateSprites
-0x020ef678 TouchSteerControl_Vfunc28
-0x020ef680 TouchSteerControl_Vfunc30
-0x020ef6ac TouchSteerControl_Vfunc38
-0x020ef6d4 TouchSteerControl_Vfunc34
-0x020ef6d8 TouchSteerControl_Vfunc2C
-0x020ef6dc TouchSteerControl_Vfunc20
-0x020ef754 NullTouchControl_Vfunc28
+0x020ef678 TouchSteerControl_GetInput  # slot 0x28: *outFlags = +0x6C (BossRacePlane_UpdateControllerInput: 0x10/0x40 turn, 0x80, 8/0x20)
+0x020ef680 TouchSteerControl_GetTappedObject  # slot 0x30: this when down-zone held (bit 0x20) before +0xA5, or once after wheel tap +0xA4
+0x020ef6ac TouchSteerControl_GetFlickedObject  # slot 0x38: returns 0
+0x020ef6d4 TouchSteerControl_GetDoubleTappedObject  # slot 0x34: returns 0
+0x020ef6d8 TouchSteerControl_GetVerticalAmount  # slot 0x2C: returns +0x7C (0..1.0 from vertical stylus offset, StateSteer)
+0x020ef6dc TouchSteerControl_IsBrakePressed  # slot 0x20: returns 0
+0x020ef754 NullTouchControl_GetInput  # controller slot 0x28 (this, outA, outB, outFlags): zeroes both vectors and flags; BossRaceCar_UpdateControllerInput reads them
 0x020ef760 NullTouchControl_Vfunc34
 0x020ef770 NullTouchControl_Vfunc38
-0x020ef794 NullTouchControl_Vfunc30
-0x020ef798 NullTouchControl_Vfunc20
+0x020ef794 NullTouchControl_GetTappedObject  # controller slot 0x30: returns 0; TouchPathControl's returns+clears the tapped object (BossRaceHovercraft AI)
+0x020ef798 NullTouchControl_IsBrakePressed  # controller slot 0x20: returns 0; TouchPathControl's returns +0x392 (stylus held on the button)
 0x020ef79c BossProgressBar_Reset
 0x020ef7b0 BossProgressBar_Destroy
 0x020ef7f8 BossProgressBar_Create
@@ -538,25 +538,25 @@
 0x020ed0e4 BubblerMine_Draw
 0x020ed180 thunk_BubblerMine_Draw
 0x020ed1b8 thunk_BubblerMine_Draw_2
-0x020ed658 TouchSteerControl_Vfunc24
-0x020ee6a4 TouchPathControl_Vfunc24
-0x020ef17c TouchPathControl_Vfunc28
-0x020ef1c8 TouchPathControl_Vfunc30
-0x020ef1d8 TouchPathControl_Vfunc34
-0x020ef1e8 TouchPathControl_Vfunc38
-0x020ef260 TouchPathControl_Vfunc2C
-0x020ef268 TouchPathControl_Vfunc20
-0x020ef678 TouchSteerControl_Vfunc28
-0x020ef680 TouchSteerControl_Vfunc30
-0x020ef6ac TouchSteerControl_Vfunc38
-0x020ef6d4 TouchSteerControl_Vfunc34
-0x020ef6d8 TouchSteerControl_Vfunc2C
-0x020ef6dc TouchSteerControl_Vfunc20
-0x020ef754 NullTouchControl_Vfunc28
+0x020ed658 TouchSteerControl_IsAcceleratePressed  # slot 0x24: returns 0 (shared with NullTouchControl)
+0x020ee6a4 TouchPathControl_IsAcceleratePressed  # slot 0x24: button mode +0x4C == 1 -> flick flag +0x393 (+0x3D0 = 200), else always 1
+0x020ef17c TouchPathControl_GetInput  # slot 0x28 (this, outA, outB, outFlags): flags +0x398; once after +0x394 the stroke points
+0x020ef1c8 TouchPathControl_GetTappedObject  # slot 0x30: returns and clears +0x3B8 (single-tapped minimap object, FilterTappable)
+0x020ef1d8 TouchPathControl_GetDoubleTappedObject  # slot 0x34: returns and clears +0x3BC (double tap within 15 frames / 15 px)
+0x020ef1e8 TouchPathControl_GetFlickedObject  # slot 0x38 (&dist, &angle): +0x370, +0x374, returns/clears +0x3C0; hovercraft BubblerMine_Launch
+0x020ef260 TouchPathControl_GetVerticalAmount  # slot 0x2C: returns 0 (shared with NullTouchControl)
+0x020ef268 TouchPathControl_IsBrakePressed  # slot 0x20: byte +0x392 (stylus held on the button); racers set brake flag +0x175
+0x020ef678 TouchSteerControl_GetInput  # slot 0x28: *outFlags = +0x6C (BossRacePlane_UpdateControllerInput: 0x10/0x40 turn, 0x80, 8/0x20)
+0x020ef680 TouchSteerControl_GetTappedObject  # slot 0x30: this when down-zone held (bit 0x20) before +0xA5, or once after wheel tap +0xA4
+0x020ef6ac TouchSteerControl_GetFlickedObject  # slot 0x38: returns 0
+0x020ef6d4 TouchSteerControl_GetDoubleTappedObject  # slot 0x34: returns 0
+0x020ef6d8 TouchSteerControl_GetVerticalAmount  # slot 0x2C: returns +0x7C (0..1.0 from vertical stylus offset, StateSteer)
+0x020ef6dc TouchSteerControl_IsBrakePressed  # slot 0x20: returns 0
+0x020ef754 NullTouchControl_GetInput  # controller slot 0x28 (this, outA, outB, outFlags): zeroes both vectors and flags; BossRaceCar_UpdateControllerInput reads them
 0x020ef760 NullTouchControl_Vfunc34
 0x020ef770 NullTouchControl_Vfunc38
-0x020ef794 NullTouchControl_Vfunc30
-0x020ef798 NullTouchControl_Vfunc20
+0x020ef794 NullTouchControl_GetTappedObject  # controller slot 0x30: returns 0; TouchPathControl's returns+clears the tapped object (BossRaceHovercraft AI)
+0x020ef798 NullTouchControl_IsBrakePressed  # controller slot 0x20: returns 0; TouchPathControl's returns +0x392 (stylus held on the button)
 0x020ef79c BossProgressBar_Reset
 0x020ef7b0 BossProgressBar_Destroy
 0x020ef7f8 BossProgressBar_Create

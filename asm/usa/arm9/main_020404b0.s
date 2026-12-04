@@ -1715,32 +1715,32 @@ PlayTimer_Stop: @ 0x020410a4
 .L020410e0:
 	ldr r0, data_0204113c @ =0x020d14bc
 	adds r1, r4, #0
-	bl Progress_AddField40
+	bl Progress_AddGameTime
 	b .L02041134
 .L020410ea:
 	ldr r0, data_0204113c @ =0x020d14bc
 	adds r1, r4, #0
-	bl Progress_AddField44
+	bl Progress_AddRacingTime
 	b .L02041134
 .L020410f4:
 	ldr r0, data_0204113c @ =0x020d14bc
 	adds r1, r4, #0
-	bl Progress_AddField48
+	bl Progress_AddExploringTime
 	b .L02041134
 .L020410fe:
 	ldr r0, data_0204113c @ =0x020d14bc
 	adds r1, r4, #0
-	bl Progress_AddField4C
+	bl Progress_AddCarTime
 	b .L02041134
 .L02041108:
 	ldr r0, data_0204113c @ =0x020d14bc
 	adds r1, r4, #0
-	bl Progress_AddField50
+	bl Progress_AddHovercraftTime
 	b .L02041134
 .L02041112:
 	ldr r0, data_0204113c @ =0x020d14bc
 	adds r1, r4, #0
-	bl Progress_AddField54
+	bl Progress_AddPlaneTime
 	b .L02041134
 .L0204111c:
 	bl Net_GetLocalPlayerId
@@ -4482,7 +4482,7 @@ SmokePuffBurst_Init: @ 0x020428c8
 	movs r1, #1
 	adds r0, r4, #0
 	lsls r1, r1, #0xe
-	bl ParticleSystem_SetFieldBC
+	bl ParticleSystem_SetParticleSize
 	ldr r0, data_02042910 @ =0x000009ee
 	bl Asset_GetThunk
 	adds r1, r0, #0
@@ -5165,7 +5165,7 @@ GoldenBalloon_Collect: @ 0x02042e04
 	ldr r0, data_02042e88 @ =0x020d14bc
 	bl Progress_AddBalloon
 	ldr r0, data_02042e88 @ =0x020d14bc
-	bl Progress_DecField26
+	bl Progress_DecUncollectedBalloons
 	bl Game_AutoSave
 	ldr r0, data_02042e88 @ =0x020d14bc
 	bl Progress_GetBalloons
@@ -7274,7 +7274,7 @@ WishesScene_NameEntryEnter: @ 0x02043d9c
 	sub sp, #8
 	adds r4, r0, #0
 	ldr r0, data_02043de8 @ =0x020d14bc
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #4
 	blt .L02043db4
 	adds r0, r4, #0
@@ -7323,7 +7323,7 @@ WishesScene_NameEntryUpdate: @ 0x02043dfc
 	adds r5, r0, #0
 	bl sym_02104730
 	ldr r0, data_02044030 @ =0x020d14bc
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #4
 	blt .L02043e14
 	bl Hud_Update
@@ -7345,7 +7345,7 @@ WishesScene_NameEntryUpdate: @ 0x02043dfc
 	cmp r0, #0
 	beq .L02043e5c
 	ldr r0, data_02044030 @ =0x020d14bc
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #4
 	bge .L02043e48
 	bl Sound_PlayFail
@@ -7545,7 +7545,7 @@ WishesScene_NameEntryUpdate: @ 0x02043dfc
 	cmp r0, #0
 	bne .L0204402a
 	ldr r0, data_02044030 @ =0x020d14bc
-	bl Progress_GetField22
+	bl Progress_GetIntroStage
 	cmp r0, #4
 	bge .L02044010
 	adds r0, r5, #0

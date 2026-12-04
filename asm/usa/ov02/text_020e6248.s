@@ -978,7 +978,7 @@ ov02_data_020e69bc: @ 0x020e69bc
 ov02_data_020e69c0: @ 0x020e69c0
 	.word 0x027e0bbc
 ov02_data_020e69c4: @ 0x020e69c4
-	.word ResultsScene_Callback1
+	.word ResultsScene_OnChoiceMessage
 ov02_data_020e69c8: @ 0x020e69c8
 	.word 0x027e0b9c
 ov02_data_020e69cc: @ 0x020e69cc
@@ -1064,7 +1064,7 @@ ov02_data_020e6a74: @ 0x020e6a74
 ov02_data_020e6a78: @ 0x020e6a78
 	.word 0x027e0bbc
 ov02_data_020e6a7c: @ 0x020e6a7c
-	.word ResultsScene_Callback1
+	.word ResultsScene_OnChoiceMessage
 ov02_data_020e6a80: @ 0x020e6a80
 	.word 0x027e0b9c
 ov02_data_020e6a84: @ 0x020e6a84
@@ -1755,7 +1755,7 @@ ov02_data_020e6de0: @ 0x020e6de0
 ov02_data_020e6fac: @ 0x020e6fac
 	.word 0x027e0bbc
 ov02_data_020e6fb0: @ 0x020e6fb0
-	.word ResultsScene_Callback1
+	.word ResultsScene_OnChoiceMessage
 ov02_data_020e6fb4: @ 0x020e6fb4
 	.word 0x027e0b9c
 ov02_data_020e6fb8: @ 0x020e6fb8
@@ -5546,8 +5546,8 @@ ov02_data_020e8d84: @ 0x020e8d84
 ov02_data_020e8d88: @ 0x020e8d88
 	.word 0x020d0c64
 
-	thumb_func_start ResultsScene_State1
-ResultsScene_State1: @ 0x020e8d8c
+	thumb_func_start ResultsScene_StateMessageBox
+ResultsScene_StateMessageBox: @ 0x020e8d8c
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -5971,8 +5971,8 @@ ov02_data_020e90e4: @ 0x020e90e4
 ov02_data_020e90e8: @ 0x020e90e8
 	.word ov02_data_020ffb7c
 
-	thumb_func_start ResultsScene_State2
-ResultsScene_State2: @ 0x020e90ec
+	thumb_func_start ResultsScene_StateCreateRows
+ResultsScene_StateCreateRows: @ 0x020e90ec
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ResultsScene_CreateRows
@@ -5984,8 +5984,8 @@ ResultsScene_State2: @ 0x020e90ec
 ov02_data_020e9100: @ 0x020e9100
 	.word ov02_data_020ffb74
 
-	thumb_func_start ResultsScene_State3
-ResultsScene_State3: @ 0x020e9104
+	thumb_func_start ResultsScene_StateCloseNetwork
+ResultsScene_StateCloseNetwork: @ 0x020e9104
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Net_IsConnected
@@ -7408,7 +7408,7 @@ ResultsScene_UpdateTrophyProgress: @ 0x020e9b6c
 	bl TrophyRace_GetCupTrackMask
 	adds r5, r0, #0
 	ldr r0, ov02_data_020e9d14 @ =0x020d14bc
-	bl Progress_GetField00
+	bl Progress_GetTrophyGrades
 	adds r7, r6, #0
 	ands r0, r5
 	ands r7, r5
@@ -7427,7 +7427,7 @@ ResultsScene_UpdateTrophyProgress: @ 0x020e9b6c
 	tst r0, r7
 	beq .Lov02_020e9bfa
 	ldr r0, ov02_data_020e9d14 @ =0x020d14bc
-	bl Progress_GetField00
+	bl Progress_GetTrophyGrades
 	ldr r1, ov02_data_020e9d1c @ =0x00088888
 	ands r0, r1
 	bl MATH_CountPopulation

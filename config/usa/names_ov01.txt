@@ -60,10 +60,10 @@
 0x020ed38c thunk_TrophyRaceEntrance_Draw  # this -= 0x48, then the draw method
 0x020f1d90 Taj_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x020f44ec thunk_Taj_Draw  # this -= 0x48, then the draw method
-0x020f200c Taj_MoveMenuItems  # Taj menu helper (Taj_State4): moves item sprites +0x388[] by dx, places +0x39C, returns a compare
+0x020f200c Taj_MoveMenuItems  # Taj menu helper (Taj_StateMenu): moves item sprites +0x388[] by dx, places +0x39C, returns a compare
 0x020e4c78 HubDoor_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x020e4eec thunk_HubDoor_Draw  # this -= 0x48, then the draw method
-0x020e2c28 HubScene_CreateHud     # Hud_Init + balloon/coin counters (Progress_GetBalloons, Progress_GetField28)
+0x020e2c28 HubScene_CreateHud     # Hud_Init + balloon/coin counters (Progress_GetBalloons, Progress_GetCoins)
 0x020e322c HubScene_SpawnObjects  # ObjectManager_SpawnFromPlacement over the hub's placement list
 0x020e3158 HubScene_SetupPlacements  # walks placement types, gated by progress flags
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
@@ -179,71 +179,71 @@
 0x020e2a98 HubScene_StateEnter  # state: SceneBase_StartWipe (wipe in), then -> HubScene_StateMain (pmf 0x020F5F78)
 0x020e2abc HubScene_StateMain  # state: first frame (+0x624) shows the balloon count HUD (Hud_Send 0x1F) if any balloons
 0x020e3a64 thunk_Object_GetSegments_3
-0x020e6aec SlidingIceBlock_State1
-0x020e70c0 SlidingIceBlock_State2
-0x020e71b0 SlidingIceBlock_State3
-0x020e720c SlidingIceBlock_State4
-0x020e7c88 TajRival_State1
-0x020e7d0c TajRival_State2
-0x020e7eac TajRival_State3
-0x020e8934 ShapePuzzle_State1
-0x020e8dc8 ShapePuzzleCanvas_Callback1
+0x020e6aec SlidingIceBlock_StateIdle  # touch circle on while player near (TriggerObject_UpdateVisibility); waits for OnTouched
+0x020e70c0 SlidingIceBlock_StateWaitForPath  # empty; set after a solve, Update moves the block along the goal path (modes 2-4) -> State3
+0x020e71b0 SlidingIceBlock_StateReleaseBalloon  # anim +0x9C; after 300 frames GoldenBalloonReveal_StartRising; destroys itself at anim end
+0x020e720c SlidingIceBlock_StateDestroy  # tail-calls Object_Destroy; set by Init when the puzzle's progress flag is already set
+0x020e7c88 TajRival_StateWaitForStart  # sits at path start until go flag +0x320, then State2 (race modes 0-2) or State3 (mode 4 pickup)
+0x020e7d0c TajRival_StateRace  # follows the race spline path (SplinePath_GetTransform) with speed/banking (TajRival_UpdateBanking)
+0x020e7eac TajRival_StateCollectTokens  # pickup challenge AI: sub-states +0x398, TajRival_FindPath to target +0x35C, brake decel
+0x020e8934 ShapePuzzle_StateWaitForTouch  # touch circle on (vfunc 0x48) while player in range, visible, no reward nearby
+0x020e8dc8 ShapePuzzleCanvas_BrushCallback  # paint brush callback (+0x98): colour by GetRegionAt (random shade outside), StampBrush
 0x020e9698 thunk_SparkStreaks_Draw_2
-0x020e9af0 CarveRock_State1
-0x020e9f04 CarveRock_State2
+0x020e9af0 CarveRock_StateIdle  # touch enabled (vfunc 0x48(1)) + TriggerObject_UpdateVisibility unless busy flag 0x027E0BC8+0x69D
+0x020e9f04 CarveRock_StateCarved  # done state (also from Init when progress flag 8 set): removes input handler, hides part 1, releases model
 0x020ea02c thunk_ElectricZone_Draw_3
-0x020ea488 ScratchCardGame_State1
+0x020ea488 ScratchCardGame_StateIdle  # initial state (Init, after Close): yaw +0x3C += +0x13C, SparkleBurst 0x38 every 32 frames
 0x020ea9d8 ScratchCardGame_Scratch
-0x020eab34 ScratchCardGame_State3
+0x020eab34 ScratchCardGame_StatePayout  # after a card is scratched: bananas fly off (SE_banana_loop), dust/blow; B/exit: SE_cash_register
 0x020eae48 ScratchCardGame_Close
-0x020eaf38 ScratchCardGame_State5
+0x020eaf38 ScratchCardGame_StateDestroy  # ScratchCardGame_StopScratchSound, Object_Destroy; set from StatePayout
 0x020ebbb0 Coconut_Fly
-0x020ebcec Coconut_State2
+0x020ebcec Coconut_StateDone  # sets done byte +0x1D4 (PalmCatapult then destroys it); entered on ground hit (Coconut_Fly) or collision
 0x020ebf10 HubCrackedWall_StateIdle
-0x020ec374 PalmCatapult_State1
-0x020efccc MagicLamp_State1
-0x020efd58 MagicLamp_State2
+0x020ec374 PalmCatapult_StateIdle  # initial state (pmf 0x020F6808, Init; also after StateExit): TriggerObject_UpdateVisibility(0)
+0x020efccc MagicLamp_StateIntroMessage  # first visit (Progress field22 < 3): MessageBox 0xEE text 0x586; closed -> field22 = 3, autosave, StateIdle
+0x020efd58 MagicLamp_StateIdle  # TriggerObject_UpdateVisibility(this, 0): waits for the lamp's touch prompt
 0x020f0634 TentVase_StateIdle
-0x020f227c Taj_State1
-0x020f24f0 Taj_State2
-0x020f2620 Taj_State3
-0x020f2cf0 Taj_State4
-0x020f39a8 Taj_State5
-0x020f3a24 Taj_State6
-0x020f3ad8 Taj_State7
-0x020f3c04 Taj_State8
-0x020f3d74 Taj_State9
-0x020f3e94 Taj_State10
-0x020f3f40 Taj_State11
-0x020f40b0 Taj_State12
-0x020f40cc Taj_State13
-0x020f4394 Taj_State14
-0x020f4988 TT_State1
-0x020f566c HubFrog_State1
-0x020f5738 HubFrog_State2
-0x020f57f4 HubFrog_State3
-0x020f5974 HubFrog_State4
-0x020f5c40 HubFrog_State5
+0x020f227c Taj_StateWander  # follows his spline path (Taj_FollowPath), ground probe; racer near/touch flags -> Taj_BeginEncounter(0)
+0x020f24f0 Taj_StateStartTalk  # racer control mode 1 + vfunc 0x44, FixedCamera between Taj and racer (CameraDirector_SetCamera) -> State3
+0x020f2620 Taj_StateTalk  # MessageBox text chosen by progress (field22, flags, balloons); exits to menu/challenge/vehicle/tent/end
+0x020f2cf0 Taj_StateMenu  # touch menu (item sprites, Taj_MoveMenuItems/DrawItemFrames, SE_Taj_SelectAVehicle) -> challenge/vehicle/wishes/end
+0x020f39a8 Taj_StateEndTalk  # racer vfunc 0x58(1); waits for camera transition (+0x5C) to end, puff 0x5C unless +0x3B2 -> State6
+0x020f3a24 Taj_StateReleasePlayer  # pause menu on, input prio 0xB, racer +0x180 = 0, busy 0x69D = 0, walk-back target -> State7 or State14
+0x020f3ad8 Taj_StateTeleportToPath  # puff 0x5C, jumps to a point on his path (Taj_FollowPath), SyncCollider, puff -> State1 (wander)
+0x020f3c04 Taj_StateTeleportToChallenge  # Taj_PlayMagicWord, anim 0x83A, TeleportSparkles, racer hidden + SE_teleport; after 100 frames -> State9
+0x020f3d74 Taj_StateFadeToChallenge  # fades both screens out, spawns 0x10E/0x10F/0x110 by +0x3AC, calls its StartChallenge (0x3C), HideForChallenge
+0x020f3e94 Taj_StateIntroDelay  # Taj_Init state when intro not done (field22 < 4): idle anim, locks input/racer, 60 frames -> State2
+0x020f3f40 Taj_StateTeleportToTent  # magic word + sparkles, racer hidden, SE_teleport; frame 90 HubScene_ExitToScene(0x7F taj_tent)
+0x020f40b0 Taj_StateExitToWishes  # on entry HubScene_ExitToScene(0x11, LEVEL_FE_WISHES per docs/scenes.md); from the menu
+0x020f40cc Taj_StateChangeVehicle  # magic word + sparkles, HubScene_DestroyPlayer/SpawnObjects (new vehicle), Progress_SetHubVehicle, autosave
+0x020f4394 Taj_StateWatchChallenge  # stands by during a challenge facing the racer; racer close and challenge not running -> State2 (talk)
+0x020f4988 TT_StateWalkPath  # anim 0x5F3, follows the hub spline path on the ground, touch circle on; can start the encounter
+0x020f566c HubFrog_StateIdle  # random countdown +0x228 then StateHop; touch enabled when not busy (vfunc 0x48 + UpdateVisibility)
+0x020f5738 HubFrog_StateHop  # random yaw, hop anim 0x52E, jump velocity +0x21C, SE_croak; HubFrog_MoveAirborne (lands -> Idle)
+0x020f57f4 HubFrog_StatePullBack  # stylus drag from the touch point: stretch scale and aim yaw; release or 150 frames -> StateFlung
+0x020f5974 HubFrog_StateFlung  # launched along the aim; lands near +0x2E0 (misc flag unset) -> HubFrog_SwapModel, StateTransformed
+0x020f5c40 HubFrog_StateTransformed  # FixedLookAtCamera on it; frame 40 hop + SE_DrumHit01 (probably now Drumstick); landed -> player vfunc 0x58(1)
 # thunks and address-taken handlers (tools/classnames.py)
-0x020e6b6c SlidingIceBlock_State5
-0x020e6c08 SlidingIceBlock_State6
-0x020e6ca0 SlidingIceBlock_State7
-0x020e6cfc SlidingIceBlock_State8
-0x020e6e18 SlidingIceBlock_State9
-0x020e6eb4 SlidingIceBlock_State10
-0x020e6f74 SlidingIceBlock_State11
-0x020e70c4 SlidingIceBlock_State12
-0x020e9b24 CarveRock_State3
-0x020e9b90 CarveRock_State4
-0x020e9d04 CarveRock_State5
-0x020e9de0 CarveRock_State6
-0x020e9e58 CarveRock_State7
-0x020ea4e4 ScratchCardGame_State6
-0x020ea6e4 ScratchCardGame_State7
-0x020f236c Taj_State15
-0x020f2474 Taj_State16
-0x020f3b54 Taj_State17
-0x020f4390 Taj_State18
+0x020e6b6c SlidingIceBlock_StateZoomIn  # PlacedLookAtCamera 0xC, minimap marker 0x11E4; after transition and stylus up -> State6
+0x020e6c08 SlidingIceBlock_StateStartPuzzle  # spawns exit button 0xEF, touch on, range +0x1F0; first touch -> State7
+0x020e6ca0 SlidingIceBlock_StateWaitForTouch  # touch flag +0x27D: stores stylus start point +0x29C, -> State8 (flick)
+0x020e6cfc SlidingIceBlock_StateFlick  # stylus drag > ~31 px within 10 frames: adds velocity +0x294/+0x298 by camera yaw
+0x020e6e18 SlidingIceBlock_StateFailed  # unless at start: EliminationFlare 0x5C at block, hides balloon; after 5 frames -> State10
+0x020e6eb4 SlidingIceBlock_StateZoomOut  # stops slide sound, look-at camera 0xB/0xC by camera zone +0x284; after transition -> State11
+0x020e6f74 SlidingIceBlock_StateEndPuzzle  # restores camera, waits exit button, frees racer; if active resets block to start -> idle
+0x020e70c4 SlidingIceBlock_StateSuccess  # PlacedCamera 0x11, touch off, goal spline path 0x14, SE_success; after 250 frames ends puzzle
+0x020e9b24 CarveRock_StateZoomIn  # enter: saves camera, PlacedCamera close-up; waits for stylus release -> StateCarving
+0x020e9b90 CarveRock_StateCarving  # spawns ExitButton 0xF0 / StylusCanvas 0xEF; strokes mark grid; complete -> SE_success, Rumble; exit -> SE_fail
+0x020e9d04 CarveRock_StateRumble  # SE_rock_rumble, 30 frames of random position jitter (+0x404), then StateExplode
+0x020e9de0 CarveRock_StateExplode  # SE_rock_explode, anim 0x894 to the end, hides part 1, then StateExit
+0x020e9e58 CarveRock_StateExit  # restores camera, clears busy flag; ExitButton done: success -> progress flag 8 + save, StateCarved; else Idle
+0x020ea4e4 ScratchCardGame_StateCollect  # SE_key_01/SE_card_spin, leaves collider list, flies to the camera spinning; then StatePickCard
+0x020ea6e4 ScratchCardGame_StatePickCard  # 3 card sprites + canvases, ExitButton; B/exit SE_fail -> Close; touched card -> +0x224, Scratch
+0x020f236c Taj_StateWalkToTarget  # turns to and walks toward +0x31C (racer, or saved spot when +0x366) until within +0x32C -> State16
+0x020f2474 Taj_StateFaceTarget  # Taj_TurnTowardYaw (saved yaw when returning +0x366); done -> State1 (returning) or State2 (talk)
+0x020f3b54 Taj_StateTeleportToRacer  # puff 0x5C, moves to the Taj (0x73) placement nearest the racer, puff -> State15 (walk to racer)
+0x020f4390 Taj_StateHidden  # empty; set by Taj_HideForChallenge while the challenge runs without him
 #
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
 0x020e7214 GoldenBalloonReveal_Init
@@ -259,12 +259,12 @@
 0x020eb9e0 Lighthouse_Dtor
 0x020eba08 Lighthouse_DeletingDtor
 # thunks and address-taken handlers (tools/classnames.py)
-0x020e90f8 BlowOutTorch_Callback1
-0x020e91fc BlowOutTorch_State1
-0x020e9224 BlowOutTorch_State2
+0x020e90f8 BlowOutTorch_Draw  # +0x48 vtable slot 0 via thunk (draw slot 0x34): flame Billboard3D + animated model, DL cache
+0x020e91fc BlowOutTorch_StateIdle  # damps the flame swing; racer within 2.0 (+0xEC, set by Update) -> StateListenForBlow
+0x020e9224 BlowOutTorch_StateListenForBlow  # spawns MicPrompt 0xF1; mic level (Mic_GetLoudBinPeak) swings flame; 6+ loud frames -> FlameOut
 #
 # thunks and address-taken handlers (tools/classnames.py)
-0x020e96b4 thunk_BlowOutTorch_Callback1
+0x020e96b4 thunk_BlowOutTorch_Draw  # this -= 0x48, then BlowOutTorch_Draw (its draw routine, also primary slot 0x34)
 #
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
 0x020ed804 TajChallenge_Init
@@ -273,14 +273,14 @@
 0x020eda0c TajChallenge_DeletingDtor
 0x020eda94 TajChallenge_DtorBase
 # thunks and address-taken handlers (tools/classnames.py)
-0x020edb14 TajChallenge_State1
+0x020edb14 TajChallenge_StateIdle  # empty; initial state set by TajChallenge_Init until StartChallenge
 0x020ee2d0 TajChallenge_RemoveHud  # vtable slot 0x38, empty in the base
 #
 # thunks and address-taken handlers (tools/classnames.py)
-0x020edb18 TajChallenge_State2
-0x020edda0 TajChallenge_State3
-0x020edfc8 TajChallenge_State4
-0x020ee1c4 TajChallenge_State5
+0x020edb18 TajChallenge_StateCountdown  # fade in, SE_GetReady/SE_Go, Music_Request, RaceStartBoost_Init -> State6 (running)
+0x020edda0 TajChallenge_StateWon  # set when the player wins (e.g. 10 tokens): win music, SE_crowd/SE_Finish, after ~90 frames -> State5
+0x020edfc8 TajChallenge_StateLost  # set when the rival wins: lose sprite, hides HUD, Taj placed at the rival, Taj_ReturnFromChallenge(0)
+0x020ee1c4 TajChallenge_StateEnding  # after the win: vfunc 0x24 (OnWin) unless exiting, 0x34 HideHud, fades crowd sound, vfunc 0x28 each frame
 #
 0x020e9678 EmberSparks_Dtor
 0x020e9684 EmberSparks_DeletingDtor
@@ -289,67 +289,67 @@
 0x020f16ac Taj_DeletingDtor
 0x020f1938 Taj_Update
 # class-specific virtual methods (tools/vtslots.py): Vfunc<vtable offset>
-0x020e6244 SlidingIceBlock_Vfunc44
-0x020e6958 SlidingIceBlock_Vfunc14
-0x020e7680 TajRival_Vfunc14
-0x020e91f8 BlowOutTorch_Vfunc14
-0x020e98dc CarveRock_Vfunc44
-0x020ea204 ScratchCardGame_Vfunc14
-0x020ebba0 Coconut_Vfunc14
+0x020e6244 SlidingIceBlock_OnTouched  # trigger slot 0x44: first touch takes hub busy flag/locks racer; idle -> State5, sets +0x27D
+0x020e6958 SlidingIceBlock_OnCollide  # object slot 0x14 (collider hit): unless State2/State3, reflects velocity off the hit normal
+0x020e7680 TajRival_OnCollide  # object slot 0x14, empty override
+0x020e91f8 BlowOutTorch_OnCollide  # slot 0x14 (collider hit): empty override
+0x020e98dc CarveRock_OnTouched  # TriggerObject slot 0x44 (touch area tapped): busy flag, player vfunc 0x44, touch off, StateZoomIn
+0x020ea204 ScratchCardGame_OnCollide  # obj slot 0x14: once (touch lock 0x027E0BC8+0x69D unset): lock, +0xFC |= 1, StateCollect
+0x020ebba0 Coconut_OnCollide  # object slot 0x14 (collider callback): Object_SetState(StateDone); same shape as HubCrackedWall_OnHit
 0x020ebf00 HubCrackedWall_OnHit
 0x020f05fc TentVase_OnHit
 0x020f0bbc Cushion_OnCollide
-0x020f1c4c Taj_Vfunc14
-0x020f2250 Taj_Vfunc18
-0x020f4768 TT_Vfunc14
-0x020f50f4 HubFrog_Vfunc44
+0x020f1c4c Taj_OnCollide  # object slot 0x14 (collider hit): while wandering (State1) and no cooldown +0x364 -> Taj_BeginEncounter(0)
+0x020f2250 Taj_Activate  # object slot 0x18 (ActivationZone_Update calls it): once (+0x3F4), if Taj_HasNewOffer -> BeginEncounter(1)
+0x020f4768 TT_OnCollide  # object slot 0x14: in StateWalkPath with cooldown +0x354 clear -> TT_BeginEncounter
+0x020f50f4 HubFrog_OnTouched  # TriggerObject slot 0x44: tapped while StateIdle and not busy -> touch off (vfunc 0x48(0)), StatePullBack
 0x020f5348 HubFrog_OnHit
 #
 # thunks and address-taken handlers (tools/classnames.py)
 0x020e5f44 thunk_ParticleSystem_Draw_3
 0x020ebf14 HubCrackedWall_StateBreak
 0x020f0638 TentVase_StateWobble
-0x020f08e0 TentVase_State3
+0x020f08e0 TentVase_AnimNodeCallback  # (node, mtx, vase) via AnimPlayer_SetNodeCallback: node +0x1FC offset/rotate + ground probe, +0x200 Z wobble
 0x020f0c70 Cushion_StateSlide
-0x020f4a78 TT_State2
-0x020f4b84 TT_State3
-0x020f4c1c TT_State4
-0x020f4d4c TT_State5
-0x020f4de4 TT_State6
-0x020f4e34 TT_State7
+0x020f4a78 TT_StateWalkToTarget  # turns toward and walks to target +0x324 (0x80/0xA0 per frame); when close -> StateTurn
+0x020f4b84 TT_StateTurn  # anim 0x5EF, turns to +0x330; returning: back on path -> State1 or walk; else -> State4 (talk)
+0x020f4c1c TT_StateStartTalk  # FixedCamera framing TT and the player (ground probed), camera transition -> State5
+0x020f4d4c TT_StateTalk  # spawns MessageBox 0xEE with text +0x358, blend alpha; when closed destroys it -> State6
+0x020f4de4 TT_StateEndTalk  # local racer vfunc 0x58(1); waits for the camera transition -> State7
+0x020f4e34 TT_StateFinishEncounter  # pause/input back, racer +0x180 = 0, cooldown +0x354 = 150, return to saved spot -> StateTurn
 #
 # thunks and address-taken handlers (tools/classnames.py)
 0x020f0c6c Cushion_StateIdle
 #
 # class-specific virtual methods (tools/vtslots.py): Vfunc<vtable offset>
-0x020e8538 ShapePuzzle_Vfunc3C
-0x020e854c ShapePuzzle_Vfunc44
-0x020ec260 PalmCatapult_Vfunc44
-0x020ecaec TrophyRaceEntrance_Vfunc44
-0x020ecb00 TrophyRaceEntrance_Vfunc3C
-0x020ee2e8 TajRaceChallenge_Vfunc3C
-0x020eedc0 TajTargetChallenge_Vfunc3C
-0x020ef268 TajPickupChallenge_Vfunc3C
-0x020efadc MagicLamp_Vfunc44
-0x020f18f8 Taj_Vfunc44
-0x020f46f4 TT_Vfunc44
+0x020e8538 ShapePuzzle_SetupTouchCircle  # trigger slot 0x3C (TriggerObject_Init): touch radius +0x210 = 0.5, height offset +0x214 = 1.0
+0x020e854c ShapePuzzle_OnTouched  # trigger slot 0x44 (touch message via TriggerVolume): takes hub busy flag, locks racer, State2
+0x020ec260 PalmCatapult_OnTouched  # trigger slot 0x44 (as ShakeProp_CheckTouch): on touch stops player racer (vfunc 0x44, mode 1) -> StateCameraIn
+0x020ecaec TrophyRaceEntrance_OnTouched  # TriggerObject slot 0x44 (TriggerVolume_NotifyOwner on the touch message): if not paused, TrophyRaceEntrance_Activate
+0x020ecb00 TrophyRaceEntrance_SetupTouchCircle  # TriggerObject slot 0x3C (first call of TriggerObject_Init): touch size +0x210 = 2.0, height +0x214 = 0.3
+0x020ee2e8 TajRaceChallenge_StartChallenge  # slot 0x3C: TajChallenge_StartChallenge, spawns checkpoints 0xC3 along placement links
+0x020eedc0 TajTargetChallenge_StartChallenge  # slot 0x3C: TajChallenge_StartChallenge, resets the 8 BlowOutTorch (0x5B) and adds them to the minimap
+0x020ef268 TajPickupChallenge_StartChallenge  # slot 0x3C: TajChallenge_StartChallenge, counts token placements 0xA5, ChallengeArrow, SpawnNextItem
+0x020efadc MagicLamp_OnTouched  # TriggerObject slot 0x44 (TriggerVolume_NotifyOwner): new touch -> +0x262 = 0x2FFF, hide prompt (vfunc 0x48), StateStartCloseUp
+0x020f18f8 Taj_OnTouched  # TriggerObject slot 0x44 (as ShakeProp_CheckTouch): not paused, no cooldown, touched -> Taj_BeginEncounter(0)
+0x020f46f4 TT_OnTouched  # trigger slot 0x44: if not paused and just touched -> TT_BeginEncounter
 #
 # thunks and address-taken handlers (tools/classnames.py)
-0x020e89e8 ShapePuzzle_State2
-0x020e8a60 ShapePuzzle_State3
-0x020e8c1c ShapePuzzle_State4
-0x020e8ccc ShapePuzzle_State5
-0x020ec388 PalmCatapult_State2
+0x020e89e8 ShapePuzzle_StateZoomIn  # saves camera +0x268, PlacedCamera 10 transition; when done -> State3 (carve)
+0x020e8a60 ShapePuzzle_StateCarve  # spawns canvas 0x108 + exit button 0xEF; marks stylus cells/strokes; on exit MatchPattern, reward
+0x020e8c1c ShapePuzzle_StateZoomOut  # restores camera +0x268, waits canvas closed, frees racer; matched -> State5 else idle
+0x020e8ccc ShapePuzzle_StateSpawnReward  # every 2nd frame Object_Spawn(+0x2C4) near itself (random offset) until count +0x2CC = 0
+0x020ec388 PalmCatapult_StateCameraIn  # entry: PlacedCamera from placement, CameraDirector_SetCamera; when the camera settles -> StateWaitForAim
 0x020ec3f8 PalmCatapult_Aim
-0x020ec5bc PalmCatapult_State4
-0x020ec6b4 PalmCatapult_State5
-0x020efd64 MagicLamp_State3
-0x020efdd0 MagicLamp_State4
-0x020eff1c MagicLamp_State5
-0x020f003c MagicLamp_State6
-0x020f008c MagicLamp_State7
-0x020f00e8 MagicLamp_State8
-0x020f0104 MagicLamp_State9
+0x020ec5bc PalmCatapult_StateWaitForAim  # entry: spawns ExitButton 0xEF (+0x2C8); sine wobble; touch -> PalmCatapult_Aim, exit pressed -> StateExit
+0x020ec6b4 PalmCatapult_StateExit  # control mode +0x180 = 0, camera back, ExitButton slides out, pull eases to 0; then back to StateIdle
+0x020efd64 MagicLamp_StateStartCloseUp  # on entry PlacedCamera via CameraDirector_SetCamera; stylus released -> StateRub
+0x020efdd0 MagicLamp_StateRub  # exit button 0xEF; rub strokes (sparkles 0x112, rub sound); done -> SE_Taj_HowCanIHelpYou, StateShake; B/exit -> StateCancel
+0x020eff1c MagicLamp_StateShake  # SE_rock_rumble, spawns LampCloud 0x42, random position jitter for 60 frames (+0x274) -> StateCloudToCamera
+0x020f003c MagicLamp_StateCloudToCamera  # LampCloud_SetTarget(camera pos - 1.6 y), MoveToTarget until arrived -> StateFadeToWhite
+0x020f008c MagicLamp_StateFadeToWhite  # blend brightness +0x288 += 0xB33 up to 16.0 (0x04000050) -> StateEnterWishes
+0x020f00e8 MagicLamp_StateEnterWishes  # on entry HubScene_ExitToScene(hub, 0x11 = wishes scene, 1)
+0x020f0104 MagicLamp_StateCancel  # leaves the close-up: racer vfunc 0x58(1), waits camera/exit button, shows prompt (vfunc 0x48(1)) -> StateIdle
 #
 0x020e2ae4 HubScene_StateBeginExit  # state (pmf 0x020F5F68): PauseMenu off, music fade, racer engine off + vfunc D4, -> StateExit
 0x020e2b24 HubScene_StateExit  # state: wipe out (type +0x69C), waits for HubVoice and music fade, Game_RequestScene(+0x610)
@@ -438,7 +438,7 @@
 0x020e77dc TajRival_InitPath  # path follower +0x78 on path placement 0x32/0x33/0x34 chosen by 0x020F6330
 0x020e7820 TajRival_UpdateBanking  # (this, targetYaw): yaw +0x3C, lean +0x324 with random sway, anim frame + roll matrix
 0x020e7a6c TajRival_FindPath  # PathFinder_FindPath, copies the path to a new buffer (+0x354), restarts the path follower
-0x020e7b6c TajRival_SetField35C  # +0x35C = arg; s16 +0x398: 1 -> 4, 2/3 -> 0 (called from TajPickupChallenge code)
+0x020e7b6c TajRival_SetTargetPlacement  # +0x35C = arg; s16 +0x398: 1 -> 4, 2/3 -> 0 (called from TajPickupChallenge code)
 0x020e7b9c TajRival_ComputeBrakeDecel  # +0x39C = -v^2 / (2 * distance to the next path node)
 0x020e7c14 TajRival_TurnTowardHeading  # yaw +0x3C += -/+5.0 toward +0x368; returns 1 when within 3.0
 0x020e8394 TajToken_SetDone  # +0xA4 = flag; 1 removes both minimap icons (Update then counts +0xA8 and destroys it)
@@ -456,10 +456,10 @@
 0x020e934c BlowOutTorch_FlameOut  # state (0x020F64A0): SE_flame_out, spawns 0x5A above, timer +0xEE = 1800
 0x020e93e0 BlowOutTorch_UpdateSwing  # amplitude +0xF4, phase +0x108 += 0x4000: sin/cos into +0x9C/+0xA0
 0x020e942c BlowOutTorch_DampSwing  # amplitude +0xF4 -= 0x30 (min 0); scale +0x114 steps toward 1.0
-0x020e947c Mic_GetLoudBinPeak  # Mic_GetLevelHistogram: max count over bins >= 100, minus 35 (r0 unused); BlowOutTorch_State2 blow level
+0x020e947c Mic_GetLoudBinPeak  # Mic_GetLevelHistogram: max count over bins >= 100, minus 35 (r0 unused); BlowOutTorch_StateListenForBlow blow level
 0x020e94b8 BlowOutTorch_EmitParticles  # spawns EmberSparks (0x115) into +0x110 once at pos y+0xB33 (+0xD8/E0/E8 params), SparkStreaks_Emit 5..14 random
 0x020e9580 BlowOutTorch_Reset  # (this, active): +0x118 = active, clears +0xF0/+0xF4, MicPrompt +0x10C slides out, State1; from TajTargetChallenge
-0x020e95d4 BlowOutTorch_AddToMinimap  # Minimap_AddObject 0x1284/0x1285 + AddObjectType5 0xC9C/0xC9D, marks markers +0x38; from TajTargetChallenge_Vfunc3C
+0x020e95d4 BlowOutTorch_AddToMinimap  # Minimap_AddObject 0x1284/0x1285 + AddObjectType5 0xC9C/0xC9D, marks markers +0x38; from TajTargetChallenge_StartChallenge
 0x020e9620 BlowOutTorch_RemoveFromMinimap  # Minimap_RemoveObject + Minimap_RemoveObjectType5
 0x020e9630 EmberSparks_UpdateParticle  # vtable slot 0x38 (i): ParticleSystem_MoveParticle, velocity * 0xFD7 drag, SparkStreaks_AgeParticle (no gravity)
 0x020e96d0 Bits_MatchRequiredForbidden  # (required, forbidden, mask): 1 if all required bits set in mask and no forbidden bit
@@ -498,7 +498,7 @@
 0x020ed700 FutureFunLandWarp_UpdateParticle  # slot 0x38 (i): velocity * 0x10A4, size * 0xF33, re-init when size < 0x19A or offset sign flips
 0x020ed8a4 TajChallenge_StartChallenge  # vtable 0x3C base: start point 0x64/0x66, Racer_Teleport, spawns TajRival (not mode 3), State2
 0x020ed94c TajRaceChallenge_HasRacerCrossedLine  # TajFinishLine_IsCrossedBy(+0x6C, racer +0x48 position, racer +0x158 / 16, 1.0)
-0x020edd18 TajChallenge_State6  # racing: control mode 3, slides sprite +0x64 to (300,96), timer +0x80, vfunc 0x20; also at 0x020F6E28
+0x020edd18 TajChallenge_StateRunning  # racing: control mode 3, slides sprite +0x64 to (300,96), timer +0x80, vfunc 0x20; also at 0x020F6E28
 0x020ee2c4 TajChallenge_CreateHud  # vtable slot 0x2C, empty (TajChallenge_Init calls it)
 0x020ee2c8 TajChallenge_ShowHud  # vtable slot 0x30, empty
 0x020ee2cc TajChallenge_HideHud  # vtable slot 0x34, empty
@@ -532,7 +532,7 @@
 0x020f01c0 LampCloud_InitParticle  # vtable slot 0x34 (i): offset 0, random upward velocity, random alpha, size 0x99A
 0x020f0208 LampCloud_UpdateParticle  # slot 0x38 (i): y velocity -0x21/frame, size x1.01 up to 2.0, xz speed x1.02 (cap 0x666), random turn
 0x020f0374 LampCloud_SetTarget  # (this, x, y, z): +0xC8 target, +0xD4 = normalised direction * 0x19A
-0x020f03b4 LampCloud_MoveToTarget  # position += +0xD4, returns 1 within 4.0 of +0xC8; MagicLamp_State6 moves the cloud to the camera
+0x020f03b4 LampCloud_MoveToTarget  # position += +0xD4, returns 1 within 4.0 of +0xC8; MagicLamp_StateCloudToCamera moves the cloud to the camera
 0x020f0c4c Cushion_Stop  # clears velocity +0x1C8..+0x1D0, state = Cushion_StateIdle (empty)
 0x020f0df8 TorchSmoke_InitParticle  # vtable slot 0x34 (i): random offset (0x4CD), random velocity * 0.2, sin/cos ring placement
 0x020f0fcc TorchSmoke_UpdateParticle  # slot 0x38 (i): rises, xz drag, shrinks x0.98; fades/killed after 1000 frames or high

@@ -274,8 +274,8 @@ ov01_data_020ea480: @ 0x020ea480
 ov01_data_020ea484: @ 0x020ea484
 	.word PaintCanvas_Dtor
 
-	thumb_func_start ScratchCardGame_State1
-ScratchCardGame_State1: @ 0x020ea488
+	thumb_func_start ScratchCardGame_StateIdle
+ScratchCardGame_StateIdle: @ 0x020ea488
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -322,8 +322,8 @@ ov01_data_020ea4dc: @ 0x020ea4dc
 ov01_data_020ea4e0: @ 0x020ea4e0
 	.word 0x027e0bb4
 
-	thumb_func_start ScratchCardGame_State6
-ScratchCardGame_State6: @ 0x020ea4e4
+	thumb_func_start ScratchCardGame_StateCollect
+ScratchCardGame_StateCollect: @ 0x020ea4e4
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x24
 	adds r5, r0, #0
@@ -560,8 +560,8 @@ ov01_data_020ea6dc: @ 0x020ea6dc
 ov01_data_020ea6e0: @ 0x020ea6e0
 	.word ov01_data_020f6688
 
-	thumb_func_start ScratchCardGame_State7
-ScratchCardGame_State7: @ 0x020ea6e4
+	thumb_func_start ScratchCardGame_StatePickCard
+ScratchCardGame_StatePickCard: @ 0x020ea6e4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	adds r5, r0, #0
@@ -1088,8 +1088,8 @@ ov01_data_020eab2c: @ 0x020eab2c
 ov01_data_020eab30: @ 0x020eab30
 	.word ov01_data_020f6670
 
-	thumb_func_start ScratchCardGame_State3
-ScratchCardGame_State3: @ 0x020eab34
+	thumb_func_start ScratchCardGame_StatePayout
+ScratchCardGame_StatePayout: @ 0x020eab34
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	adds r5, r0, #0
@@ -1178,7 +1178,7 @@ ScratchCardGame_State3: @ 0x020eab34
 	strh r1, [r5, r0]
 .Lov01_020eabd4:
 	ldr r0, ov01_data_020eae28 @ =0x020d14bc
-	bl Progress_GetField28
+	bl Progress_GetCoins
 	movs r1, #0x8e
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -1388,7 +1388,7 @@ ScratchCardGame_State3: @ 0x020eab34
 	ldm r3!, {r1, r2}
 	bl Object_SetState
 	ldr r0, ov01_data_020eae28 @ =0x020d14bc
-	bl Progress_GetField28
+	bl Progress_GetCoins
 	movs r1, #0x8e
 	lsls r1, r1, #2
 	ldr r3, [r5, r1]
@@ -1414,9 +1414,9 @@ ScratchCardGame_State3: @ 0x020eab34
 	ldrh r1, [r5, r1]
 	ldr r0, ov01_data_020eae28 @ =0x020d14bc
 	adds r1, r2, r1
-	bl Progress_SetField28
+	bl Progress_SetCoins
 	ldr r0, ov01_data_020eae28 @ =0x020d14bc
-	bl Progress_GetField28
+	bl Progress_GetCoins
 	adds r2, r0, #0
 	movs r0, #0xb
 	movs r1, #0
@@ -1584,8 +1584,8 @@ ov01_data_020eaf30: @ 0x020eaf30
 ov01_data_020eaf34: @ 0x020eaf34
 	.word ov01_data_020f6660
 
-	thumb_func_start ScratchCardGame_State5
-ScratchCardGame_State5: @ 0x020eaf38
+	thumb_func_start ScratchCardGame_StateDestroy
+ScratchCardGame_StateDestroy: @ 0x020eaf38
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ScratchCardGame_StopScratchSound
@@ -2308,7 +2308,7 @@ ScratchCardGame_UpdateBananas: @ 0x020eb43c
 	cmp r0, #0
 	bge .Lov01_020eb4b0
 	ldr r0, ov01_data_020eb5c4 @ =0x020d14bc
-	bl Progress_GetField28
+	bl Progress_GetCoins
 	movs r3, #0xf1
 	adds r6, r0, #0
 	ldr r2, [sp, #4]
@@ -3264,8 +3264,8 @@ Coconut_Update: @ 0x020ebb5c
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start Coconut_Vfunc14
-Coconut_Vfunc14: @ 0x020ebba0
+	thumb_func_start Coconut_OnCollide
+Coconut_OnCollide: @ 0x020ebba0
 	ldr r3, ov01_data_020ebba8 @ =0x020f6800
 	ldm r3!, {r1, r2}
 	ldr r3, ov01_data_020ebbac @ =0x0200e569
@@ -3378,7 +3378,7 @@ Coconut_Fly: @ 0x020ebbb0
 	movs r1, #1
 	lsls r1, r1, #0xc
 	adds r5, r0, #0
-	bl ParticleSystem_SetFieldBC
+	bl ParticleSystem_SetParticleSize
 	ldr r6, ov01_data_020ebce4 @ =0x020f5ec4
 	add r3, sp, #8
 	ldm r6!, {r0, r1}
@@ -3426,8 +3426,8 @@ ov01_data_020ebce4: @ 0x020ebce4
 ov01_data_020ebce8: @ 0x020ebce8
 	.word ov01_data_020f6828
 
-	thumb_func_start Coconut_State2
-Coconut_State2: @ 0x020ebcec
+	thumb_func_start Coconut_StateDone
+Coconut_StateDone: @ 0x020ebcec
 	movs r1, #0x75
 	movs r2, #1
 	lsls r1, r1, #2
@@ -4110,8 +4110,8 @@ ov01_data_020ec258: @ 0x020ec258
 ov01_data_020ec25c: @ 0x020ec25c
 	.word 0x00000262
 
-	thumb_func_start PalmCatapult_Vfunc44
-PalmCatapult_Vfunc44: @ 0x020ec260
+	thumb_func_start PalmCatapult_OnTouched
+PalmCatapult_OnTouched: @ 0x020ec260
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Pause_IsPaused
@@ -4252,8 +4252,8 @@ PalmCatapult_SetPullAnimTime: @ 0x020ec358
 	blx AnimTimer_SetTime
 	pop {r4, pc}
 
-	thumb_func_start PalmCatapult_State1
-PalmCatapult_State1: @ 0x020ec374
+	thumb_func_start PalmCatapult_StateIdle
+PalmCatapult_StateIdle: @ 0x020ec374
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -4263,8 +4263,8 @@ PalmCatapult_State1: @ 0x020ec374
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start PalmCatapult_State2
-PalmCatapult_State2: @ 0x020ec388
+	thumb_func_start PalmCatapult_StateCameraIn
+PalmCatapult_StateCameraIn: @ 0x020ec388
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl Object_StateJustEntered
@@ -4539,8 +4539,8 @@ ov01_data_020ec5b4: @ 0x020ec5b4
 ov01_data_020ec5b8: @ 0x020ec5b8
 	.word ov01_data_020f6810
 
-	thumb_func_start PalmCatapult_State4
-PalmCatapult_State4: @ 0x020ec5bc
+	thumb_func_start PalmCatapult_StateWaitForAim
+PalmCatapult_StateWaitForAim: @ 0x020ec5bc
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -4663,8 +4663,8 @@ ov01_data_020ec6ac: @ 0x020ec6ac
 ov01_data_020ec6b0: @ 0x020ec6b0
 	.word ov01_data_020f67c8
 
-	thumb_func_start PalmCatapult_State5
-PalmCatapult_State5: @ 0x020ec6b4
+	thumb_func_start PalmCatapult_StateExit
+PalmCatapult_StateExit: @ 0x020ec6b4
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -4890,56 +4890,56 @@ TrophyRaceEntrance_Init: @ 0x020ec7e8
 	.short 0x0068 @ case 4 -> .Lov01_020ec8c2
 .Lov01_020ec862:
 	ldr r0, ov01_data_020ec9ec @ =0x020d14bc
-	bl Progress_GetField00
+	bl Progress_GetTrophyGrades
 	movs r1, #0xf
 	adds r5, r0, #0
 	ands r5, r1
-	bl TrophyRace_GetField4
+	bl TrophyRace_GetStartProgress
 	movs r1, #0xf
 	ands r1, r0
 	b .Lov01_020ec8da
 .Lov01_020ec878:
 	ldr r0, ov01_data_020ec9ec @ =0x020d14bc
-	bl Progress_GetField00
+	bl Progress_GetTrophyGrades
 	movs r1, #0xf
 	lsls r1, r1, #8
 	adds r5, r0, #0
 	ands r5, r1
-	bl TrophyRace_GetField4
+	bl TrophyRace_GetStartProgress
 	movs r1, #0xf
 	lsls r1, r1, #8
 	ands r1, r0
 	b .Lov01_020ec8da
 .Lov01_020ec892:
 	ldr r0, ov01_data_020ec9ec @ =0x020d14bc
-	bl Progress_GetField00
+	bl Progress_GetTrophyGrades
 	movs r1, #0xf0
 	adds r5, r0, #0
 	ands r5, r1
-	bl TrophyRace_GetField4
+	bl TrophyRace_GetStartProgress
 	movs r1, #0xf0
 	ands r1, r0
 	b .Lov01_020ec8da
 .Lov01_020ec8a8:
 	ldr r0, ov01_data_020ec9ec @ =0x020d14bc
-	bl Progress_GetField00
+	bl Progress_GetTrophyGrades
 	movs r1, #0xf
 	lsls r1, r1, #0xc
 	adds r5, r0, #0
 	ands r5, r1
-	bl TrophyRace_GetField4
+	bl TrophyRace_GetStartProgress
 	movs r1, #0xf
 	lsls r1, r1, #0xc
 	ands r1, r0
 	b .Lov01_020ec8da
 .Lov01_020ec8c2:
 	ldr r0, ov01_data_020ec9ec @ =0x020d14bc
-	bl Progress_GetField00
+	bl Progress_GetTrophyGrades
 	movs r1, #0xf
 	lsls r1, r1, #0x10
 	adds r5, r0, #0
 	ands r5, r1
-	bl TrophyRace_GetField4
+	bl TrophyRace_GetStartProgress
 	movs r1, #0xf
 	lsls r1, r1, #0x10
 	ands r1, r0
@@ -5219,8 +5219,8 @@ ov01_data_020ecae4: @ 0x020ecae4
 ov01_data_020ecae8: @ 0x020ecae8
 	.word 0x027e0bb4
 
-	thumb_func_start TrophyRaceEntrance_Vfunc44
-TrophyRaceEntrance_Vfunc44: @ 0x020ecaec
+	thumb_func_start TrophyRaceEntrance_OnTouched
+TrophyRaceEntrance_OnTouched: @ 0x020ecaec
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Pause_IsPaused
@@ -5231,8 +5231,8 @@ TrophyRaceEntrance_Vfunc44: @ 0x020ecaec
 .Lov01_020ecafe:
 	pop {r4, pc}
 
-	thumb_func_start TrophyRaceEntrance_Vfunc3C
-TrophyRaceEntrance_Vfunc3C: @ 0x020ecb00
+	thumb_func_start TrophyRaceEntrance_SetupTouchCircle
+TrophyRaceEntrance_SetupTouchCircle: @ 0x020ecb00
 	movs r2, #2
 	movs r1, #0x21
 	lsls r2, r2, #0xc
@@ -5707,8 +5707,8 @@ TrophyRaceEntrance_UpdatePrompt: @ 0x020eccf0
 	adds r6, r0, #0
 	bl Game_ClearRacePoints
 	ldr r0, ov01_data_020ecfc4 @ =0x020d14bc
-	bl Progress_GetField00
-	bl TrophyRace_SetField4
+	bl Progress_GetTrophyGrades
+	bl TrophyRace_SetStartProgress
 	bl TrophyRace_GetDefaultVehicle
 	ldr r1, ov01_data_020ecfc8 @ =0x027e0bd0
 	movs r2, #0
@@ -6542,7 +6542,7 @@ FutureFunLandWarp_Init: @ 0x020ed51c
 	bl ParticleSystem_InitParticles
 	ldr r1, ov01_data_020ed56c @ =0x00000666
 	adds r0, r4, #0
-	bl ParticleSystem_SetFieldBC
+	bl ParticleSystem_SetParticleSize
 	ldr r0, ov01_data_020ed570 @ =0x00000fef
 	bl Asset_GetThunk
 	adds r1, r0, #0
@@ -7298,13 +7298,13 @@ ov01_data_020edb0c: @ 0x020edb0c
 ov01_data_020edb10: @ 0x020edb10
 	.word 0x027e0c48
 
-	thumb_func_start TajChallenge_State1
-TajChallenge_State1: @ 0x020edb14
+	thumb_func_start TajChallenge_StateIdle
+TajChallenge_StateIdle: @ 0x020edb14
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start TajChallenge_State2
-TajChallenge_State2: @ 0x020edb18
+	thumb_func_start TajChallenge_StateCountdown
+TajChallenge_StateCountdown: @ 0x020edb18
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7544,8 +7544,8 @@ ov01_data_020edd10: @ 0x020edd10
 ov01_data_020edd14: @ 0x020edd14
 	.word ov01_data_020f6a70
 
-	thumb_func_start TajChallenge_State6
-TajChallenge_State6: @ 0x020edd18
+	thumb_func_start TajChallenge_StateRunning
+TajChallenge_StateRunning: @ 0x020edd18
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r4, [r5, #0x48]
@@ -7612,8 +7612,8 @@ TajChallenge_State6: @ 0x020edd18
 	blx r1
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start TajChallenge_State3
-TajChallenge_State3: @ 0x020edda0
+	thumb_func_start TajChallenge_StateWon
+TajChallenge_StateWon: @ 0x020edda0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	bl Object_StateJustEntered
@@ -7892,8 +7892,8 @@ ov01_data_020edfc0: @ 0x020edfc0
 ov01_data_020edfc4: @ 0x020edfc4
 	.word ov01_data_020f6a60
 
-	thumb_func_start TajChallenge_State4
-TajChallenge_State4: @ 0x020edfc8
+	thumb_func_start TajChallenge_StateLost
+TajChallenge_StateLost: @ 0x020edfc8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -8148,8 +8148,8 @@ ov01_data_020ee1bc: @ 0x020ee1bc
 ov01_data_020ee1c0: @ 0x020ee1c0
 	.word 0x0000ffff
 
-	thumb_func_start TajChallenge_State5
-TajChallenge_State5: @ 0x020ee1c4
+	thumb_func_start TajChallenge_StateEnding
+TajChallenge_StateEnding: @ 0x020ee1c4
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	movs r5, #0
