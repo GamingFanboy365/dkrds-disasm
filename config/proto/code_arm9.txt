@@ -2,3 +2,20 @@
 # <address> label: not a function start
 0x02010000 label  # inside Mtx43_Concat (runs to 0x0201038F)
 0x02010100 label  # inside Mtx43_Concat
+# soft-float compare library kept by the prototype's link (USA/EUR strip all but _deq/_dls); none is called
+0x020085b8 arm
+0x020085dc arm
+0x02008604 arm
+0x02008694 arm
+0x02008724 arm
+0x02008834 arm
+0x02008920 arm
+0x020089a8 arm
+0x02008a10 arm
+0x02008a98 arm
+0x02008b20 arm
+0x02008b88 arm
+0x02008bd8 arm
+0x02008c28 arm
+0x02008d0c arm
+0x02008d44 arm

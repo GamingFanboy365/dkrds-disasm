@@ -1,12 +1,20 @@
 # module address name -- functions with no static reference (dead-code candidates)
 arm9 0x02004000 _start
-arm9 0x02008500 __fcmp_nan_ret_r2
-arm9 0x0200852c __fcmp_nan_ret_ne
 arm9 0x02008558 __fcmp_nan_ret_hi
 arm9 0x02008588 __fcmp_nan_ret_eq
-arm9 0x02008c5c __dcmp_nan_ret_ne
-arm9 0x02008c94 __dcmp_nan_ret_hi
-arm9 0x02008cd0 __dcmp_nan_ret_eq
+arm9 0x020085b8 __fcmp_qnan_ret_r2
+arm9 0x020085dc __fcmp_qnan_ret_ne
+arm9 0x02008604 _dcmp4
+arm9 0x02008694 _dcmpe4
+arm9 0x02008724 _dneq
+arm9 0x02008834 _dcmpeq
+arm9 0x02008920 _dleq
+arm9 0x020089a8 _dcmple
+arm9 0x02008a10 _dgr
+arm9 0x02008a98 _dgeq
+arm9 0x02008b20 _dcmpge
+arm9 0x02008b88 _dun
+arm9 0x02008bd8 _dord
 arm9 0x02008df8 _ll_mod
 arm9 0x02008e08 _ll_sdiv
 arm9 0x0200941c __fp_status

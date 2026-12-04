@@ -5017,3 +5017,27 @@ data_02008240: @ 0x02008240
 	.word 0xe1530081, 0x3a00003c, 0xe3a00000, 0xe12fff1e
 	.word 0xe3a034ff, 0xe1530080, 0xe3a02000, 0x3a000031
 	.word 0xe1530081, 0x3a000034, 0xe3a00001, 0xe12fff1e
+.L02008500:
+	push {r0, r1, r2, r3, lr}
+	bl __rt_fp_status_addr
+	mov ip, r0
+	pop {r0, r1, r2, r3, lr}
+	ldr r3, [ip]
+	tst r3, #0x100
+	bne .L02008d7c
+	orr r3, r3, #1
+	str r3, [ip]
+	mov r0, r2
+	bx lr
+.L0200852c:
+	push {r0, r1, r2, r3, lr}
+	bl __rt_fp_status_addr
+	mov ip, r0
+	pop {r0, r1, r2, r3, lr}
+	ldr r3, [ip]
+	tst r3, #0x100
+	bne .L02008d7c
+	orr r3, r3, #1
+	str r3, [ip]
+	movs r2, #1
+	bx lr

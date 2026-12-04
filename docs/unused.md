@@ -335,6 +335,12 @@ Nothing calls or points to these, so the decoder first left them as
 - `MenuActor_EnterState44` (overlay 2, `0x020EAF48`): copies field
   +0x194 to +0x20 and switches the object to the state at vtable
   offset 0x44.
+- Prototype soft-float compares (`0x020085B8`-`0x02008D73`): the May 2004
+  build links the whole double-compare set of the floating-point library
+  (`_dcmp4`, `_dcmpe4`, `_dneq`, `_dcmpeq`, `_dleq`, `_dcmple`, `_dgr`,
+  `_dgeq`, `_dcmpge`, `_dun`, `_dord`, their NaN tails and two float
+  quiet-NaN tails), although the car test only calls `_deq` and `_dls`.
+  Retail builds strip the rest at link time.
 
 ## Prototype-only content
 

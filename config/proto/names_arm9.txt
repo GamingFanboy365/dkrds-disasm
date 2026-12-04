@@ -273,3 +273,19 @@
 0x02012504 Vehicle_SimulateModel1  # second physics step (0xA34 B); same tables, VehModel1_FxDiv
 0x02012f38 VehModel1_FxDiv  # (a, b): (a<<8) / (b>>8) through VehModel1_DivRem, 0 when b>>8 == 0
 0x02012f6c VehModel1_DivRem  # (a, b, *q, *r): hardware divide, quotient and remainder
+0x020085b8 __fcmp_qnan_ret_r2  # float-compare quiet-NaN tail (unreferenced): signalling NaN -> __fcmp_nan_ret_r2, else returns r2
+0x020085dc __fcmp_qnan_ret_ne  # float-compare quiet-NaN tail (unreferenced): signalling NaN -> __fcmp_nan_ret_ne, else flags Z=0
+0x02008604 _dcmp4  # unused: double compare -> 0 equal, 1 less, 2 greater, 3 unordered; only signalling NaNs raise invalid
+0x02008694 _dcmpe4  # unused: as _dcmp4 but any NaN raises invalid
+0x02008724 _dneq  # unused: double a != b -> 1 (NaN -> 1); only signalling NaNs raise invalid
+0x02008834 _dcmpeq  # unused: double equality compare returning flags (Z=1 equal); NaN -> Z=0, only signalling NaNs raise
+0x02008920 _dleq  # unused: double a <= b -> 1; any NaN raises invalid and returns 0
+0x020089a8 _dcmple  # unused: double compare returning flags for <=/< (ls/lo); any NaN raises invalid, flags C=1 Z=0 (false)
+0x02008a10 _dgr  # unused: double a > b -> 1; any NaN raises invalid and returns 0
+0x02008a98 _dgeq  # unused: double a >= b -> 1; any NaN raises invalid and returns 0
+0x02008b20 _dcmpge  # unused (tentative name): as _dcmple but NaN gives flags Z=1 C=0, so hs/hi test false
+0x02008b88 _dun  # unused: 1 if a or b is NaN (unordered), else 0; only signalling NaNs raise invalid
+0x02008bd8 _dord  # unused (tentative name): 1 if neither a nor b is NaN, else 0; only signalling NaNs raise invalid
+0x02008c28 __dcmp_nan_ret_ip  # double-compare NaN tail: invalid flag (or trap), returns the result pushed in ip
+0x02008d0c __dcmp_qnan_ret_ip  # double-compare NaN tail: quiet NaN returns ip; signalling NaN -> __dcmp_nan_ret_ip
+0x02008d44 __dcmp_qnan_ret_ne  # double-compare NaN tail: quiet NaN returns flags Z=0; signalling NaN -> __dcmp_nan_ret_ne
