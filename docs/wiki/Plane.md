@@ -47,7 +47,6 @@ In [Battle Mode](Battle_Mode.md) the plane is the only vehicle in [Fire Mountain
 
 ### Boosts
 - Fly through the octagonal **air rings** for a boost. They only appear when you race in the plane, on 14 tracks.
-  Ground zippers work too if you skim over them.
 - Let go of the accelerator as you pass through a zipper for a bigger boost.
 - **Start boost:** before a race the touch screen says "SPIN". Draw quick circles around the propeller with the stylus;
   the faster and smoother you circle, the fuller the meter and the longer your boost at the start.
