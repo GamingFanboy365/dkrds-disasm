@@ -259,16 +259,16 @@
 0x020114e0 Vehicle_CopyTuning  # (veh, dst): copies 0x34 bytes from params(+0)->+0x10 to dst (0x02062374)
 0x02011554 Vehicle_OnBoundsChanged  # empty stub called by Vehicle_SetBounds
 0x02011558 Vehicle_SetBounds  # (veh, w, l, h): half-extent box +0x164..+0x178, max half +0x17C
-0x020115a8 Vehicle_GetSpeed  # returns +0x28 (probably speed; NitroMain scales camera distance with it)
+0x020115a8 Vehicle_GetSpeed  # returns +0x28, the speed along the direction of travel (position units per frame); NitroMain scales camera distance with it
 0x020115b0 Vehicle_GetYaw  # *out = +0x18; NitroMain uses >>10 as the car's Y rotation
 0x020115bc Vehicle_GetPosition  # *out = vec +0xC..+0x14
 0x020115d8 Vehicle_SetModel  # (veh, mode) -> +0x43; +4 = Vehicle_UpdateModel1 for 1, else Vehicle_UpdateModel0
-0x02011620 Vehicle_Init  # (veh, params, x): Vehicle_ResetState, zeroes pos, +0x88=0x10000; model from tuning +0x2C bit 0
+0x02011620 Vehicle_Init  # (veh, params, x): Vehicle_ResetState, zeroes pos, +0x88=0x10000; tuning +0x2C bit 0 -> Vehicle_SetModel(2), which is model 0 as well
 0x020116a8 Vehicle_ResetState  # clears motion fields (+0x20..+0x7C, +0x180..+0x1B1), copies 0x98 B +0xC -> +0x1B4, +0x48=0x168
-0x020117a4 Vehicle_SetFields6CTo7C  # (veh, v): +0x6C, +0x70, +0x74, +0x78, +0x7C = v
+0x020117a4 Vehicle_SetGroundHeight  # (veh, h): sets +0x6C..+0x7C; +0x7C is the floor both Simulate fns clamp height +0x14 to; +0x6C..+0x78 are never read
 0x020117bc Vehicle_SimulateModel0  # large physics step (0xC98 B); tables 0x0204DC1C/0x0204DE1C, VehModel0_IntDiv/FxDiv
-0x02012454 VehModel0_IntDiv  # (a, b): (a>>4)/(b>>4) <<4 via hardware divider, 0 when b == 0
-0x02012484 VehModel0_FxDiv  # (a, b): (a<<8) / (b>>8) through VehModel0_DivRem, 0 when b>>8 == 0
+0x02012454 VehModel0_IntDiv  # (a, b): (a>>4)/(b>>4) <<4 via hardware divider = 16*a/b, 0 when b == 0 (16x a 16.16 ratio)
+0x02012484 VehModel0_FxDiv  # (a, b): (a<<8) / (b>>8) through VehModel0_DivRem = 2^20*a/b, 0 when b>>8 == 0 (16x a 16.16 ratio)
 0x020124b8 VehModel0_DivRem  # (a, b, *q, *r): hardware divide of a>>4 by b>>4, results <<4
 0x02012504 Vehicle_SimulateModel1  # second physics step (0xA34 B); same tables, VehModel1_FxDiv
 0x02012f38 VehModel1_FxDiv  # (a, b): (a<<8) / (b>>8) through VehModel1_DivRem, 0 when b>>8 == 0

@@ -272,7 +272,7 @@ Vehicle_GetPosition 0x020115bc arm
 Vehicle_SetModel 0x020115d8 arm
 Vehicle_Init 0x02011620 arm
 Vehicle_ResetState 0x020116a8 arm
-Vehicle_SetFields6CTo7C 0x020117a4 arm
+Vehicle_SetGroundHeight 0x020117a4 arm
 Vehicle_SimulateModel0 0x020117bc arm
 VehModel0_IntDiv 0x02012454 arm
 VehModel0_FxDiv 0x02012484 arm

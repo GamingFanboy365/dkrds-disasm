@@ -698,8 +698,8 @@ Vehicle_ResetState: @ 0x020116a8
 data_020117a0: @ 0x020117a0
 	.word 0x000001b1
 
-	arm_func_start Vehicle_SetFields6CTo7C
-Vehicle_SetFields6CTo7C: @ 0x020117a4
+	arm_func_start Vehicle_SetGroundHeight
+Vehicle_SetGroundHeight: @ 0x020117a4
 	str r1, [r0, #0x6c]
 	str r1, [r0, #0x70]
 	str r1, [r0, #0x74]

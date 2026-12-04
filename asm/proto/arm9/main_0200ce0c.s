@@ -1969,7 +1969,7 @@ NitroMain: @ 0x0200e810
 	bl Vehicle_SetModel
 	add r0, sp, #0x1c4
 	mov r1, #0
-	bl Vehicle_SetFields6CTo7C
+	bl Vehicle_SetGroundHeight
 	ldr r0, data_0200eee0 @ =0x02062250
 	mov r1, #0
 	str r1, [r0]

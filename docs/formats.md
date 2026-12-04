@@ -2283,14 +2283,78 @@ Checks:
 | `0x02012FB8` | 0x60 | SDK texture VRAM table, 16 × 6 bytes (`GX_BeginLoadTex`) |
 | `0x02013018` | 0x4000 | 4096 × (s16 sin, s16 cos), 1.0 = 4096. Exactly `round(4096·sin/cos(2πi/4096))` for all entries (`Mtx43_Rot*`, camera in `NitroMain`) |
 | `0x02017018` | 0x100 | MSL ctype table (`printf_parse_format`) |
-| `0x0201C1BC` | 0x14 | vehicle params passed to `Car_Init`: char[16] `"TEST CAR"`, then a pointer to the tuning block |
-| `0x0201C1D0` | 0x34 | vehicle tuning, 13 s32: 28672, 8192, 360448, 163840, 675, 509, 90, 158, 0, 16384, 25600, 0, 16384. Copied each step by `Vehicle_CopyTuning`; `+0x2C` bit 0 selects physics model 1 in `Vehicle_Init`. Field meanings not decoded |
+| `0x0201C1BC` | 0x14 | vehicle params passed to `Car_Init`: char[16] name `"TEST CAR"` (padded with 7 spaces, then NUL; never read), then a pointer to the tuning block (read by `Vehicle_Init` and `Vehicle_CopyTuning`) |
+| `0x0201C1D0` | 0x34 | vehicle tuning, 13 s32; see "Vehicle tuning" below |
 | `0x02031FF8` | 4+4 | START latch, clear-colour index (5) (`CarTest_UpdateClearColor`) |
 | `0x02032000` | 12 | clear colours u16[6]: black, grey `0x294A`, white, red, green, blue `0x7C00` |
 | `0x0203200C` | 12+12 | camera look-at target (0, 0, 1.0), overwritten every frame; camera up (0, 1.0, 0) |
 | `0x02032024` | 0xA0 | `Intersection not found` and the four `End addr for car/track image (palette) %x` strings |
 | `0x0204DC1C` | 0xA00 | physics sine table: 1280 s16, 1024 steps per turn, 1.0 = 0x4000 (max error 1). Index `angle>>16`; `0x0204DE1C` (+256 entries) is used as cosine (`Vehicle_SimulateModel0/1`) |
 | `0x02061990` | 4 | static-initialiser table (just the NULL terminator) |
+
+### Vehicle tuning (0x34 bytes at `0x0201C1D0`)
+
+`Vehicle_UpdateModel0` calls `Vehicle_CopyTuning` every step. It copies the
+block to `0x02062374` and passes the copy to `Vehicle_SimulateModel0`. If
+the vehicle's scale `+0x88` is not 1.0 (16.16), the step first multiplies
+`+0x00`..`+0x1C` and `+0x30` of the copy by it. Only `Vehicle_Init` writes
+`+0x88`, and it writes `0x10000`, so the scaling never runs. The copy is
+redone every step, so the scaling would not compound.
+
+`NitroMain` calls `Vehicle_Update(veh, throttle, steer, flags 0, dt 1)`
+once per frame:
+- throttle: A = `+0x10000`, B = `-0x10000`, else 0;
+- steer: Left = `+0x10000`, Right = `-0x10000`, else 0.
+
+The step keeps two yaw angles. The facing `+0x18` is what
+`Vehicle_GetYaw` returns and what is drawn. The direction of travel `+0x1C`
+is the angle the velocity uses. Angles use 2^26 units per turn: the top 10
+bits index the 1024-step physics sine table, and `NitroMain` takes `>>10`
+as the 16-bit draw angle. Speed `+0x28` is in position units per frame:
+position `+= speed·sin/cos(travel)` each frame. `NitroMain` draws the car
+at position `>>4`, so 16 position units are one fx32 LSB (1.0 = 0x1000) of
+the car's draw translation.
+
+| offset | value | meaning (`Vehicle_SimulateModel0`) |
+|---|---|---|
+| `+0x00` | 28672 (`0x7000`) | top forward speed: forward speed is clamped to `[0, this]`. Also the steering reference: the forward turn rate is `steer · 16·min(speed, this/4) / this` (16.16), so full input reaches `0x40000`/frame (1.41°) at speed 7168. The grip rate falls from `+0x08` to `+0x0C` between speed 0 and `this/16`. The slide term below divides by `this/2` |
+| `+0x04` | 8192 (`0x2000`) | top reverse speed: reverse speed is clamped to `[-this, 0]`. Reverse turn rate is `steer · 16·speed / this` with the sign inverted. It reaches the `+0x08` limit at speed -2816 |
+| `+0x08` | 360448 (`0x58000`, 1.93°/frame) | maximum turn rate. It clamps the steer input and the resulting facing change per frame. It is also the grip rate at a standstill. Full forward input stops at `0x40000`, so with these values the limit bites only in reverse |
+| `+0x0C` | 163840 (`0x28000`, 0.88°/frame) | grip, the rate at which the direction of travel turns towards the facing at speed 1792 and above. Slip angles up to this value are not corrected at all (dead zone). Model 0 only |
+| `+0x10` | 675 | acceleration, per frame: throttle is clamped to this in the direction of motion. 0 to top speed takes 43 frames. The same value drives B from a standstill and in reverse |
+| `+0x14` | 509 | braking deceleration, per frame: B while moving forward, or A while reversing. Top speed to 0 takes 57 frames |
+| `+0x18` | 90 | rolling drag, per frame, applied only with no throttle and no slide: coasting from top speed takes 319 frames |
+| `+0x1C` | 158 | sliding friction, per frame: while the car slides, the throttle is cancelled and speed drops by this. The step also uses ×4 for the tipped-over state and ×2 as the decay of the push `+0x184`, but nothing can trigger either in this build |
+| `+0x20` | 0 | never read |
+| `+0x24` | 16384 (`0x4000`) | never read |
+| `+0x28` | 25600 (`0x6400`) | never read |
+| `+0x2C` | 0 | flags. Bit 0 = steering not scaled by speed: the steer input, clamped to ±`+0x08`, is the turn rate even at a standstill. With bit 0 set, `Vehicle_Init` calls `Vehicle_SetModel(2)`, which also selects model 0. Other bits are never read |
+| `+0x30` | 16384 (`0x4000`, 0.25 in 16.16) | slide oversteer gain. While sliding, the facing turns further by `g` and the direction of travel by `g/2` each frame, where `g ≈ slip · speed/+0x00 · this / 2^19`. At top speed `g` is about slip/27 with these values (integer truncation makes it larger than slip/32). The feedback is positive, so the slide becomes a spin. Model 0 only |
+
+The car slides when the slip angle (facing minus travel, `+0x20`) exceeds a
+hard-coded `0x3C0000` (21.1°). Flags bit 4 would force a slide and double
+the steering, but `NitroMain` passes flags 0. While sliding:
+- steering is halved;
+- the grip rate is divided by `16·|slip|/0x280000`;
+- holding B at speed adds `(|slip| - rate)/16` to the grip rate.
+
+With these values, holding full steer at top speed turns the facing at
+0x40000 and the travel at 0x28000 per frame. The slip grows by 0x18000 per
+frame and passes the threshold after about 40 frames, and the car then
+spins out.
+
+Gravity is not in the block. It is a constant `0x4CCC00` per frame,
+subtracted from the vertical velocity `+0x38` while airborne. Height `+0x14`
+is clamped to the floor `+0x7C`, which `NitroMain` sets to 0. The track
+height from `Track_GetGroundHeight` is used only for drawing.
+
+`Vehicle_SimulateModel1` reads `+0x00`-`+0x14`, `+0x18`, `+0x1C` and `+0x2C`
+in the same way. It only scales `+0x0C` and `+0x30` and never uses them:
+there is no slip, and the travel direction equals the facing. Its divide
+is true 16.16 (model 0's helper returns 16× too much), so its forward turn
+rate is 1/16 of model 0's (at most `0x4000`/frame). Nothing selects model 1:
+`Vehicle_SetModel` is called only with 0 (`NitroMain`, `Vehicle_Init`) or 2
+(`Vehicle_Init`, tuning bit 0), and both pick model 0.
 
 ### Region map `0x02012FA8-0x02061994`
 
@@ -2368,8 +2432,20 @@ display-list, collision and texel data. Nothing points there.
 - **Clear colours:** colours 0-4 are unreachable. `CarTest_UpdateClearColor`
   resets the index when it is above 5 but never increments it, so the
   background is always entry 5, blue `0x7C00`.
-- **Model 1 tuning bit:** `+0x2C` bit 0 of the tuning block is 0, and
-  `NitroMain` forces `Vehicle_SetModel(0)` anyway.
+- **Physics model 1 is unreachable:** `Vehicle_SetModel` is only called
+  with 0 or 2, and both pick model 0. Tuning `+0x2C` bit 0, which is 0, only
+  turns off speed-scaled steering. `Vehicle_SimulateModel1` is a simpler,
+  slip-free variant.
+- **Unused tuning:** `+0x20`, `+0x24` and `+0x28` (0, 0x4000, 0x6400) are
+  copied but never read. The vehicle scale `+0x88` is always 1.0, so the
+  scaling never runs.
+- **Dead physics paths:** the tipped-over state, the push `+0x184`, the
+  jump `+0x188`, the yaw kick `+0x18C`, the position kicks
+  `+0x190`-`+0x198` and flags bit 4 are all present. Nothing in the
+  prototype sets them: they are only zeroed or decayed.
+- **Yaw wrap:** both models wrap the facing and travel angles by
+  `0x3FF0000` instead of `0x4000000`. Each wrap therefore jumps 1/1024 of
+  a turn.
 - **All-zero textures in .bss:** car textures 2 (`Didcarblue`) and 6
   (`DidRed`) are 16×16 4-colour arrays of zeroes. The linker placed them in
   .bss at `0x020622B0` / `0x02062270`, so the image holds no texels for them.
