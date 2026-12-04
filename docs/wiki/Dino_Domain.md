@@ -78,6 +78,8 @@ all 50 for gold. Your first bronze on each track wins a Golden Balloon.
 - **A placement with no object**: the hub's object list has one record of type `0x0D`, which no code creates or
   reads.
 - The four tracks each had a **reverse Balloon Touch Challenge** that was cut (their level files are missing).
+- **Placeholder Japanese name**: the leftover Japanese track-name list gives real names for the twelve tracks of the
+  first three worlds, but all three world names are just the filler text "パパパパパ".
 
 ## Technical details
 
@@ -85,7 +87,8 @@ For ROM hackers and the curious (USA addresses):
 
 - **Scene `0x79`** (`dino_domain.lev`, ARM9 def `0x0208D210`): `+0x08` tune 1 `TUNE_LOBBY`, world `0x0153`, sky
   `0x0465`, placements `0x00ED`. Hub world: 4 segments, 2,487 triangles, 1,426 vertices, 29 textures. Announcer
-  `SE_dino_domain` (284, `HubVoice_PlaySceneName`). Name text `0xEF3`.
+  `SE_dino_domain` (284, `HubVoice_PlaySceneName`). Name text `0xEF3`. The hub also holds a `TT` (`0xE0`) record,
+  three `BillboardProp`s (`0x53`) and seven `0x65`/`0x66` warp-zone pairs.
 - **Entrance:** Central Hub door `0xAE`/`0xD0` linked to warp zone row 20 (`0x79`): `+0x1C` = 1.
 - **Track doors:** four `0xD6` `HubDoor`s; each one's `0x65` warp zone holds the track-table row (0-3) at `+0x14`.
   `+0x1C` = race balloons, `+0x20` = BTC balloons (`HubDoor_Init`, `HubDoor_SetupBalloonCountDigits`).
@@ -97,7 +100,7 @@ For ROM hackers and the curious (USA addresses):
   key, `BattleKey` `0xA1`) is set and flags25 bit 1 (T.T. freed here, `Progress_HubSceneMask`) is not.
 - **Boss:** `Hub_GetBossScene(0x79)` = `0x84` (`boss_tricky.lev`); `BossRace_GetVehicleType` = 0 (car). The boss
   door needs `Hub_GetTracksCompleted` all-races; the rematch needs all four BTC bits as well; first visits go
-  through cutscene `0x9D` (`LEVEL_TRICKYBOSS_BEFORERACE`); `0x9E`/`0x9F` are the win/lose scenes. Boss music
+  through cutscene `0x9D` (`LEVEL_TRICKYBOSS_BEFORERACE`); `0x9E`/`0x9F` are `LEVEL_TRICKYBOSS_WIN`/`_LOSE`. Boss music
   `TUNE_BOSS` (5) / `TUNE_BOSS_FINISH` (107).
 - **Trophy Race:** cup 0 in `0x02099878` = scenes `0x15`, `0x16`, `0x17`, `0x18`; entrance `TrophyRaceEntrance`
   `0xE7`; vehicles from `TrophyRace_GetDefaultVehicle`.
