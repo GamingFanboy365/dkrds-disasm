@@ -1066,7 +1066,7 @@ HubScene_StateBeginExit: @ 0x020e2ae4
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0
-	bl Obj0EC_SetEnabledGlobal
+	bl PauseMenu_SetEnabledGlobal
 	movs r0, #0x1e
 	bl Music_Stop
 	ldr r0, ov01_data_020e2b1c @ =0x027e0c28
@@ -1123,7 +1123,7 @@ HubScene_StateExit: @ 0x020e2b24
 	cmp r0, #0
 	beq .Lov01_020e2b66
 	movs r1, #0
-	bl Obj0EC_SetEnabled
+	bl PauseMenu_SetEnabled
 .Lov01_020e2b66:
 	ldr r0, ov01_data_020e2bdc @ =0x0000069e
 	movs r1, #0
@@ -3284,8 +3284,8 @@ ov01_data_020e3c2c: @ 0x020e3c2c
 ov01_data_020e3c30: @ 0x020e3c30
 	.word Obj0D5_Draw
 
-	thumb_func_start Obj029_Ctor
-Obj029_Ctor: @ 0x020e3c34
+	thumb_func_start HubDoor_Ctor
+HubDoor_Ctor: @ 0x020e3c34
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -3337,8 +3337,8 @@ ov01_data_020e3c94: @ 0x020e3c94
 ov01_data_020e3c98: @ 0x020e3c98
 	.word ov01_data_020f60bc
 
-	thumb_func_start Obj029_Dtor
-Obj029_Dtor: @ 0x020e3c9c
+	thumb_func_start HubDoor_Dtor
+HubDoor_Dtor: @ 0x020e3c9c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020e3cbc @ =0x020f6090
@@ -3358,8 +3358,8 @@ ov01_data_020e3cbc: @ 0x020e3cbc
 ov01_data_020e3cc0: @ 0x020e3cc0
 	.word ov01_data_020f60bc
 
-	thumb_func_start Obj029_DeletingDtor
-Obj029_DeletingDtor: @ 0x020e3cc4
+	thumb_func_start HubDoor_DeletingDtor
+HubDoor_DeletingDtor: @ 0x020e3cc4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020e3ce8 @ =0x020f6090
@@ -3518,8 +3518,8 @@ BossScene_GetBeatenFlags: @ 0x020e3d68
 ov01_data_020e3df0: @ 0x020e3df0
 	.word 0x020d14bc
 
-	thumb_func_start Obj029_Init
-Obj029_Init: @ 0x020e3df4
+	thumb_func_start HubDoor_Init
+HubDoor_Init: @ 0x020e3df4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x2c
 	adds r4, r0, #0
@@ -3571,7 +3571,7 @@ Obj029_Init: @ 0x020e3df4
 .Lov01_020e3e52:
 	ldr r1, [sp, #0x20]
 	adds r0, r4, #0
-	bl Obj029_GetDestinationScene
+	bl HubDoor_GetDestinationScene
 	movs r1, #0x26
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -4236,11 +4236,11 @@ ov01_data_020e417c: @ 0x020e417c
 .Lov01_020e4328:
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl Obj029_SetupBalloonCountDigits
+	bl HubDoor_SetupBalloonCountDigits
 	ldr r1, [sp, #0x1c]
 	ldr r2, [sp, #0x20]
 	adds r0, r4, #0
-	bl Obj029_CreateZones
+	bl HubDoor_CreateZones
 .Lov01_020e433a:
 	add sp, #0x2c
 	pop {r4, r5, r6, r7, pc}
@@ -4266,8 +4266,8 @@ ov01_data_020e4360: @ 0x020e4360
 ov01_data_020e4364: @ 0x020e4364
 	.word 0x0004599a
 
-	thumb_func_start Obj029_GetDestinationScene
-Obj029_GetDestinationScene: @ 0x020e4368
+	thumb_func_start HubDoor_GetDestinationScene
+HubDoor_GetDestinationScene: @ 0x020e4368
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	ldr r0, [r0, #0xc]
@@ -4562,8 +4562,8 @@ ov01_data_020e4580: @ 0x020e4580
 ov01_data_020e4584: @ 0x020e4584
 	.word 0x020d14bc
 
-	thumb_func_start Obj029_CreateZones
-Obj029_CreateZones: @ 0x020e4588
+	thumb_func_start HubDoor_CreateZones
+HubDoor_CreateZones: @ 0x020e4588
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	adds r5, r0, #0
@@ -5108,8 +5108,8 @@ ov01_data_020e49e8: @ 0x020e49e8
 ov01_data_020e49ec: @ 0x020e49ec
 	.word 0x027e0bcc
 
-	thumb_func_start Obj029_SetupBalloonCountDigits
-Obj029_SetupBalloonCountDigits: @ 0x020e49f0
+	thumb_func_start HubDoor_SetupBalloonCountDigits
+HubDoor_SetupBalloonCountDigits: @ 0x020e49f0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0x84
@@ -5276,8 +5276,8 @@ ov01_data_020e4b3c: @ 0x020e4b3c
 ov01_data_020e4b40: @ 0x020e4b40
 	.word 0xe73a5fec
 
-	thumb_func_start Obj029_Update
-Obj029_Update: @ 0x020e4b44
+	thumb_func_start HubDoor_Update
+HubDoor_Update: @ 0x020e4b44
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x8f
@@ -5439,8 +5439,8 @@ Obj029_Update: @ 0x020e4b44
 	bl Object_GetMatrix
 	pop {r4, pc}
 
-	thumb_func_start Obj029_Draw
-Obj029_Draw: @ 0x020e4c78
+	thumb_func_start HubDoor_Draw
+HubDoor_Draw: @ 0x020e4c78
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -5486,8 +5486,8 @@ Obj029_Draw: @ 0x020e4c78
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj029_Open
-Obj029_Open: @ 0x020e4cdc
+	thumb_func_start HubDoor_Open
+HubDoor_Open: @ 0x020e4cdc
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x8f
@@ -5518,8 +5518,8 @@ Obj029_Open: @ 0x020e4cdc
 .Lov01_020e4d12:
 	pop {r4, pc}
 
-	thumb_func_start Obj029_Close
-Obj029_Close: @ 0x020e4d14
+	thumb_func_start HubDoor_Close
+HubDoor_Close: @ 0x020e4d14
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x8f
@@ -5550,8 +5550,8 @@ Obj029_Close: @ 0x020e4d14
 .Lov01_020e4d4a:
 	pop {r4, pc}
 
-	thumb_func_start Obj029_ShowMessage
-Obj029_ShowMessage: @ 0x020e4d4c
+	thumb_func_start HubDoor_ShowMessage
+HubDoor_ShowMessage: @ 0x020e4d4c
 	push {r3, r4, lr}
 	sub sp, #0x1c
 	adds r4, r0, #0
@@ -5580,11 +5580,11 @@ Obj029_ShowMessage: @ 0x020e4d4c
 	adds r1, #0x80
 	ldr r0, [r4, #0x7c]
 	ldr r1, [r1]
-	bl Obj0EE_SetText
+	bl MessageBox_SetText
 	ldr r0, [r4, #0x7c]
-	bl Obj0EE_ReleaseInput
+	bl MessageBox_ReleaseInput
 	ldr r0, [r4, #0x7c]
-	bl Obj0EE_SetSkipTyping
+	bl MessageBox_SetSkipTyping
 	adds r0, r4, #0
 	adds r0, #0x80
 	ldr r0, [r0]
@@ -5635,7 +5635,7 @@ Obj029_ShowMessage: @ 0x020e4d4c
 	bl WStr_FromInt
 	ldr r0, [r4, #0x7c]
 	add r1, sp, #8
-	bl Obj0EE_SetPlaceholderText
+	bl MessageBox_SetPlaceholderText
 	bl Sound_PlayFail
 	b .Lov01_020e4e00
 .Lov01_020e4dfc:
@@ -5662,8 +5662,8 @@ ov01_data_020e4e20: @ 0x020e4e20
 ov01_data_020e4e24: @ 0x020e4e24
 	.word 0x04001050
 
-	thumb_func_start Obj029_HideMessage
-Obj029_HideMessage: @ 0x020e4e28
+	thumb_func_start HubDoor_HideMessage
+HubDoor_HideMessage: @ 0x020e4e28
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x7c]
@@ -5704,7 +5704,7 @@ DoorTrigger_OnEnter: @ 0x020e4e5c
 	ldr r1, [r1, #0x10]
 	ldr r0, [r0]
 	bl ObjectManager_FindByHandle
-	bl Obj029_Open
+	bl HubDoor_Open
 	pop {r3, pc}
 ov01_data_020e4e70: @ 0x020e4e70
 	.word 0x027e0bb4
@@ -5717,7 +5717,7 @@ DoorTrigger_OnEnterBlocked: @ 0x020e4e74
 	ldr r1, [r1, #0x10]
 	ldr r0, [r0]
 	bl ObjectManager_FindByHandle
-	bl Obj029_ShowMessage
+	bl HubDoor_ShowMessage
 	pop {r3, pc}
 ov01_data_020e4e88: @ 0x020e4e88
 	.word 0x027e0bb4
@@ -5731,9 +5731,9 @@ DoorTrigger_OnLeave: @ 0x020e4e8c
 	ldr r0, [r0]
 	bl ObjectManager_FindByHandle
 	adds r4, r0, #0
-	bl Obj029_Close
+	bl HubDoor_Close
 	adds r0, r4, #0
-	bl Obj029_HideMessage
+	bl HubDoor_HideMessage
 	pop {r4, pc}
 ov01_data_020e4ea8: @ 0x020e4ea8
 	.word 0x027e0bb4
@@ -5779,8 +5779,8 @@ DoorTrigger_DeletingDtor: @ 0x020e4ed8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start thunk_Obj029_Draw
-thunk_Obj029_Draw: @ 0x020e4eec
+	thumb_func_start thunk_HubDoor_Draw
+thunk_HubDoor_Draw: @ 0x020e4eec
 	push {r2}
 	ldr r2, ov01_data_020e4f00 @ =0xffffffb8
 	adds r0, r2, r0
@@ -5794,7 +5794,7 @@ thunk_Obj029_Draw: @ 0x020e4eec
 ov01_data_020e4f00: @ 0x020e4f00
 	.word 0xffffffb8
 ov01_data_020e4f04: @ 0x020e4f04
-	.word Obj029_Draw
+	.word HubDoor_Draw
 
 	thumb_func_start HubVoice_PlaySceneName
 HubVoice_PlaySceneName: @ 0x020e4f08
@@ -6128,7 +6128,7 @@ WarpTrigger_OnEnter: @ 0x020e5120
 	movs r1, #0xec
 	bl ObjectManager_FindByType
 	movs r1, #0
-	bl Obj0EC_SetEnabled
+	bl PauseMenu_SetEnabled
 	ldr r0, ov01_data_020e5244 @ =0x020d0c24
 	movs r1, #0
 	str r1, [r0]
@@ -6287,7 +6287,7 @@ RaceMenuTrigger_OnEnter: @ 0x020e5270
 	adds r0, r5, #0
 	bl ObjectManager_FindByType
 	movs r1, #0
-	bl Obj0EC_SetEnabled
+	bl PauseMenu_SetEnabled
 	ldr r0, ov01_data_020e52f8 @ =0x027e0bc4
 	ldr r1, ov01_data_020e52fc @ =0x027e0c28
 	ldr r0, [r0]
@@ -6315,21 +6315,21 @@ RaceMenuTrigger_OnEnter: @ 0x020e5270
 	beq .Lov01_020e52d0
 	adds r0, r5, #0
 	movs r1, #2
-	bl Obj10D_SetupOptions
+	bl RaceDoorMenu_SetupOptions
 	b .Lov01_020e52e6
 .Lov01_020e52d0:
 	adds r0, r5, #0
 	movs r1, #1
-	bl Obj10D_SetupOptions
+	bl RaceDoorMenu_SetupOptions
 	ldr r0, [r4, #0x10]
 	bl Track_FromScene
 	adds r1, r0, #0
 	adds r0, r5, #0
-	bl Obj10D_SetTrack
+	bl RaceDoorMenu_SetTrack
 .Lov01_020e52e6:
 	ldr r1, [r4, #0x14]
 	adds r0, r5, #0
-	bl Obj10D_SetAutopilotNode
+	bl RaceDoorMenu_SetAutopilotNode
 	add sp, #8
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -6344,8 +6344,8 @@ ov01_data_020e5300: @ 0x020e5300
 ov01_data_020e5304: @ 0x020e5304
 	.word 0x020d0c24
 
-	thumb_func_start Obj10D_Ctor
-Obj10D_Ctor: @ 0x020e5308
+	thumb_func_start RaceDoorMenu_Ctor
+RaceDoorMenu_Ctor: @ 0x020e5308
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -6397,8 +6397,8 @@ ov01_data_020e536c: @ 0x020e536c
 ov01_data_020e5370: @ 0x020e5370
 	.word 0x00002fff
 
-	thumb_func_start Obj10D_Dtor
-Obj10D_Dtor: @ 0x020e5374
+	thumb_func_start RaceDoorMenu_Dtor
+RaceDoorMenu_Dtor: @ 0x020e5374
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020e53a8 @ =0x020f60f0
@@ -6425,8 +6425,8 @@ Obj10D_Dtor: @ 0x020e5374
 ov01_data_020e53a8: @ 0x020e53a8
 	.word ov01_data_020f60f0
 
-	thumb_func_start Obj10D_DeletingDtor
-Obj10D_DeletingDtor: @ 0x020e53ac
+	thumb_func_start RaceDoorMenu_DeletingDtor
+RaceDoorMenu_DeletingDtor: @ 0x020e53ac
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020e53e4 @ =0x020f60f0
@@ -6454,8 +6454,8 @@ Obj10D_DeletingDtor: @ 0x020e53ac
 ov01_data_020e53e4: @ 0x020e53e4
 	.word ov01_data_020f60f0
 
-	thumb_func_start Obj10D_Init
-Obj10D_Init: @ 0x020e53e8
+	thumb_func_start RaceDoorMenu_Init
+RaceDoorMenu_Init: @ 0x020e53e8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -6505,8 +6505,8 @@ ov01_data_020e5448: @ 0x020e5448
 ov01_data_020e544c: @ 0x020e544c
 	.word 0x0000019a
 
-	thumb_func_start Obj10D_Update
-Obj10D_Update: @ 0x020e5450
+	thumb_func_start RaceDoorMenu_Update
+RaceDoorMenu_Update: @ 0x020e5450
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r5, r0, #0
@@ -7035,7 +7035,7 @@ ov01_data_020e57b4: @ 0x020e57b4
 	adds r0, #0x8c
 	str r1, [r0]
 	adds r0, r5, #0
-	bl Obj10D_StartSelected
+	bl RaceDoorMenu_StartSelected
 	ldr r0, ov01_data_020e58ac @ =0x027e0c28
 	movs r1, #1
 	ldr r0, [r0]
@@ -7055,8 +7055,8 @@ ov01_data_020e57b4: @ 0x020e57b4
 ov01_data_020e58ac: @ 0x020e58ac
 	.word 0x027e0c28
 
-	thumb_func_start Obj10D_StartSelected
-Obj10D_StartSelected: @ 0x020e58b0
+	thumb_func_start RaceDoorMenu_StartSelected
+RaceDoorMenu_StartSelected: @ 0x020e58b0
 	push {r4, r5, r6, lr}
 	sub sp, #0x40
 	adds r5, r0, #0
@@ -7259,15 +7259,15 @@ ov01_data_020e5a34: @ 0x020e5a34
 ov01_data_020e5a38: @ 0x020e5a38
 	.word 0x027e0ba8
 
-	thumb_func_start Obj10D_SetTrack
-Obj10D_SetTrack: @ 0x020e5a3c
+	thumb_func_start RaceDoorMenu_SetTrack
+RaceDoorMenu_SetTrack: @ 0x020e5a3c
 	adds r0, #0xcc
 	str r1, [r0]
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj10D_SetAutopilotNode
-Obj10D_SetAutopilotNode: @ 0x020e5a44
+	thumb_func_start RaceDoorMenu_SetAutopilotNode
+RaceDoorMenu_SetAutopilotNode: @ 0x020e5a44
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -7323,8 +7323,8 @@ Obj10D_SetAutopilotNode: @ 0x020e5a44
 .Lov01_020e5aaa:
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start Obj10D_SetupOptions
-Obj10D_SetupOptions: @ 0x020e5aac
+	thumb_func_start RaceDoorMenu_SetupOptions
+RaceDoorMenu_SetupOptions: @ 0x020e5aac
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7671,13 +7671,13 @@ MessageZone_ShowText: @ 0x020e5d34
 	bl Object_Spawn
 	str r0, [r4, #0x2c]
 	ldr r1, [r4, #0x30]
-	bl Obj0EE_ShowText
+	bl MessageBox_ShowText
 	ldr r0, [r4, #0x2c]
-	bl Obj0EE_ReleaseInput
+	bl MessageBox_ReleaseInput
 	ldr r0, [r4, #0x2c]
-	bl Obj0EE_SetSkipTyping
+	bl MessageBox_SetSkipTyping
 	ldr r0, [r4, #0x2c]
-	bl Obj0EE_SetBlend
+	bl MessageBox_SetBlend
 .Lov01_020e5d6c:
 	add sp, #8
 	pop {r4, pc}

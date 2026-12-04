@@ -700,12 +700,12 @@
 	.thumb_set NameTagList_Shutdown, 0x0204ec59
 	.thumb_set NameTagList_Add, 0x0204ec8d
 	.thumb_set NameTagList_Update, 0x0204ed21
-	.thumb_set Obj0EC_SetEnabled, 0x0204f39d
-	.thumb_set Obj0EC_SetSavedFade, 0x0204fc71
-	.thumb_set Obj0EC_SetEnabledGlobal, 0x02050605
-	.thumb_set Obj0EC_GetInstance, 0x0205061d
-	.thumb_set Obj0EE_SetText, 0x02051acd
-	.thumb_set Obj0EE_ReleaseInput, 0x02051ccd
+	.thumb_set PauseMenu_SetEnabled, 0x0204f39d
+	.thumb_set PauseMenu_SetSavedFade, 0x0204fc71
+	.thumb_set PauseMenu_SetEnabledGlobal, 0x02050605
+	.thumb_set PauseMenu_GetInstance, 0x0205061d
+	.thumb_set MessageBox_SetText, 0x02051acd
+	.thumb_set MessageBox_ReleaseInput, 0x02051ccd
 	.thumb_set RaceSync_Ctor, 0x02053b51
 	.thumb_set RaceSync_Dtor, 0x02053b95
 	.thumb_set RaceSync_PopDropMessage, 0x02054521

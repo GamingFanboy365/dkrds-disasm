@@ -168,10 +168,10 @@
 	.thumb_set ProgressPanel_Init, 0x0204d9b1
 	.thumb_set ProgressPanel_Dtor, 0x0204dc61
 	.thumb_set ProgressPanel_SetBalloonCount, 0x0204dd29
-	.thumb_set Obj0EE_SetText, 0x02051acd
-	.thumb_set Obj0EE_SetRect, 0x02051c95
-	.thumb_set Obj0EE_ReleaseInput, 0x02051ccd
-	.thumb_set Obj0EE_IsTypingDone, 0x02051cf1
+	.thumb_set MessageBox_SetText, 0x02051acd
+	.thumb_set MessageBox_SetRect, 0x02051c95
+	.thumb_set MessageBox_ReleaseInput, 0x02051ccd
+	.thumb_set MessageBox_IsTypingDone, 0x02051cf1
 	.set MTX_Identity43_, 0x0206eb04
 	.type MTX_Identity43_, %function
 	.thumb_set MTX_RotY43_, 0x0206ec79

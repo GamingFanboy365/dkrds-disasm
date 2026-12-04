@@ -6816,7 +6816,7 @@ Game_OnPreSleep: @ 0x0203f734
 	bl Music_MoveVolume
 	bl Sound_RunDriver
 	adds r0, r4, #0
-	bl Obj0EC_Open
+	bl PauseMenu_Open
 .L0203f794:
 	bl Rumble_IsEnabled
 	ldr r1, data_0203f7b0 @ =0x020d0c04

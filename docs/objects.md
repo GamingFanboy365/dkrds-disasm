@@ -65,47 +65,47 @@ descriptive name (`Mine_Ctor`, `OilSlick_Ctor`, `HomingMissile_Ctor`,
 
 ## Identified classes
 
-Roles found while naming (the classes keep their `ObjNNN` names in the
-symbol files; "probably" marks an inference from sounds and texts only).
+Roles found while naming; classes with a known role are renamed from
+`ObjNNN` to a descriptive name (the table gives both; "probably" marks an inference from sounds and texts only).
 
-| type | module | role |
-|---|---|---|
-| `0x029` | ov01 | hub rock door; opens with all of a world's balloons (text `0x5A4`) |
-| `0x042` | ov01 | cloud particles sent toward the camera by the magic lamp |
-| `0x056` | ov00 | Balloon Touch Challenge balloon (50, popped by touch) |
-| `0x058` / `0x105` | ov00 | item dragged with the stylus onto a target (`SE_banana`; probably a banana) / its drop target |
-| `0x05B` | ov01 | target with a flame that you blow out with the microphone (`SE_flame_out`) |
-| `0x05D` | ov01 | finish-line plane of a Taj challenge race |
-| `0x05E` | ov01 | rival racer of Taj's challenges (follows paths 0x32-0x34) |
-| `0x05F` / `0x108` | ov01 | draw-a-shape puzzle (64-cell touch mask, 3 shapes; rewards include a key) / its paint canvas |
-| `0x061` | ov01 | probably scratch cards: three paint canvases, dust blown away with the microphone |
-| `0x073` | ov01 | Taj (vehicle and challenge menus) |
-| `0x074` | ov00 | battle-mode egg (`SE_egg_fall`, hatches after 900 frames in a nest) |
-| `0x075` | ov00 | Token Tussle token (10 to win) |
-| `0x0AD` / `0x107` | ov01 | probably a slingshot / its shot |
-| `0x0AF` | ov01 | rock you carve a shape into on an 8x8 touch grid |
-| `0x0B2` | ov03 | rolling object on a spline path that grows (`SE_aval_01`; probably a snowball) |
-| `0x0B4` | ov01 | Taj's magic lamp (rub it six times; text `0x586`) |
-| `0x0C2` | ov03 | ice block (`SE_ice_smash`) |
-| `0x0DE` | ov03 | Wizpig (on foot) |
-| `0x0DF` / `0x15B` | ov03 | Wizpig's rocket race / its exhaust jet |
-| `0x0E0` | ov01 | T.T. (ghost times; text `0xBDA`) |
-| `0x0E1` | ov03 | breakable wall (`SE_wall_debris`) |
-| `0x0E2` | ov03 | Bluey (`boss_wally`, `SE_Wally_Hit`) |
-| `0x0E3` | ov03 | Tricky (`SE_Tricky_Hit`) |
-| `0x0E4` / `0x156` / `0x157` / `0x15A` | ov03 | Bubbler (`SE_Blubber_Hit`) / its mines / trap balloon |
-| `0x0E5` / `0x158` | ov03 | Smokey (`SE_Smokey_Hit`) / its projectile |
-| `0x0E6` | ARM9 | electric hazard (`SE_elec_arc`) |
-| `0x0E7` / `0x10B` | ov01 | trophy-race entrance (YES/NO, text `0xE8F`) / the trophy model |
-| `0x0EF` | ARM9 | corner button that slides in, waits for a touch and slides out |
-| `0x0F2` | ARM9 | icon/billboard paint editor |
-| `0x0FA` / `0x0FB` / `0x0FC` | ov00 | another player's car / hovercraft / plane in network races (`Racer_GetObjectType`) |
-| `0x10C` | ov01 | warp to scene `0x7D` |
-| `0x10D` | ov01 | race-door menu (Race, Balloon Touch Challenge, Boss 1st/2nd time, Boss Touch Challenge) |
-| `0x10E` / `0x10F` / `0x110` | ov01 | Taj challenges: lap race / reach 8 targets in 1800 frames / first to 10 pickups (base `Obj10EBase`) |
-| `0x111` | ov01 | arrow pointing at the next challenge target |
-| `0x12D` | ARM9 | vehicle shown in the multiplayer lobby |
-| `0x12F` | ov02 | character model on the character-select screen |
-| `0x14E` | ov00 | autopilot pickup: a timing bar where a tap in the zone gives a boost |
-| `0x152` / `0x154` / `0x155` | ov03 | touch-screen racer controllers: draw a path on the minimap / dummy / drag-to-steer pad |
-| `0x15D` | ov00 | Wish Race scenery placed by the track builder |
+| type | module | class | role |
+|---|---|---|---|
+| `0x029` | ov01 | `HubDoor` | hub rock door; opens with all of a world's balloons (text `0x5A4`) |
+| `0x042` | ov01 | `Obj042` | cloud particles sent toward the camera by the magic lamp |
+| `0x056` | ov00 | `TouchBalloon` | Balloon Touch Challenge balloon (50, popped by touch) |
+| `0x058` / `0x105` | ov00 | `Obj058` / `Obj105` | item dragged with the stylus onto a target (`SE_banana`; probably a banana) / its drop target |
+| `0x05B` | ov01 | `Obj05B` | target with a flame that you blow out with the microphone (`SE_flame_out`) |
+| `0x05D` | ov01 | `Obj05D` | finish-line plane of a Taj challenge race |
+| `0x05E` | ov01 | `Obj05E` | rival racer of Taj's challenges (follows paths 0x32-0x34) |
+| `0x05F` / `0x108` | ov01 | `ShapePuzzle` / `Obj108` | draw-a-shape puzzle (64-cell touch mask, 3 shapes; rewards include a key) / its paint canvas |
+| `0x061` | ov01 | `Obj061` | probably scratch cards: three paint canvases, dust blown away with the microphone |
+| `0x073` | ov01 | `Taj` | Taj (vehicle and challenge menus) |
+| `0x074` | ov00 | `BattleEgg` | battle-mode egg (`SE_egg_fall`, hatches after 900 frames in a nest) |
+| `0x075` | ov00 | `TussleToken` | Token Tussle token (10 to win) |
+| `0x0AD` / `0x107` | ov01 | `Obj0AD` / `Obj107` | probably a slingshot / its shot |
+| `0x0AF` | ov01 | `CarveRock` | rock you carve a shape into on an 8x8 touch grid |
+| `0x0B2` | ov03 | `Obj0B2` | rolling object on a spline path that grows (`SE_aval_01`; probably a snowball) |
+| `0x0B4` | ov01 | `MagicLamp` | Taj's magic lamp (rub it six times; text `0x586`) |
+| `0x0C2` | ov03 | `IceBlock` | ice block (`SE_ice_smash`) |
+| `0x0DE` | ov03 | `WizpigBoss` | Wizpig (on foot) |
+| `0x0DF` / `0x15B` | ov03 | `WizpigRocketBoss` / `RocketExhaust` | Wizpig's rocket race / its exhaust jet |
+| `0x0E0` | ov01 | `TT` | T.T. (ghost times; text `0xBDA`) |
+| `0x0E1` | ov03 | `BreakableWall` | breakable wall (`SE_wall_debris`) |
+| `0x0E2` | ov03 | `BlueyBoss` | Bluey (`boss_wally`, `SE_Wally_Hit`) |
+| `0x0E3` | ov03 | `TrickyBoss` | Tricky (`SE_Tricky_Hit`) |
+| `0x0E4` / `0x156` / `0x157` / `0x15A` | ov03 | `BubblerBoss` / `Obj156` / `Obj157` / `Obj15A` | Bubbler (`SE_Blubber_Hit`) / its mines / trap balloon |
+| `0x0E5` / `0x158` | ov03 | `SmokeyBoss` / `Obj158` | Smokey (`SE_Smokey_Hit`) / its projectile |
+| `0x0E6` | ARM9 | `ElectricHazard` | electric hazard (`SE_elec_arc`) |
+| `0x0E7` / `0x10B` | ov01 | `TrophyRaceEntrance` / `Obj10B` | trophy-race entrance (YES/NO, text `0xE8F`) / the trophy model |
+| `0x0EF` | ARM9 | `Obj0EF` | corner button that slides in, waits for a touch and slides out |
+| `0x0F2` | ARM9 | `IconEditor` | icon/billboard paint editor |
+| `0x0FA` / `0x0FB` / `0x0FC` | ov00 | `RemoteCar` / `RemoteHovercraft` / `RemotePlane` | another player's car / hovercraft / plane in network races (`Racer_GetObjectType`) |
+| `0x10C` | ov01 | `Obj10C` | warp to scene `0x7D` |
+| `0x10D` | ov01 | `RaceDoorMenu` | race-door menu (Race, Balloon Touch Challenge, Boss 1st/2nd time, Boss Touch Challenge) |
+| `0x10E` / `0x10F` / `0x110` | ov01 | `TajRaceChallenge` / `TajTargetChallenge` / `TajPickupChallenge` | Taj challenges: lap race / reach 8 targets in 1800 frames / first to 10 pickups (base `TajChallenge`) |
+| `0x111` | ov01 | `Obj111` | arrow pointing at the next challenge target |
+| `0x12D` | ARM9 | `LobbyVehicle` | vehicle shown in the multiplayer lobby |
+| `0x12F` | ov02 | `SelectCharacterModel` | character model on the character-select screen |
+| `0x14E` | ov00 | `AutopilotPickup` | autopilot pickup: a timing bar where a tap in the zone gives a boost |
+| `0x152` / `0x154` / `0x155` | ov03 | `TouchPathControl` / `NullTouchControl` / `TouchSteerControl` | touch-screen racer controllers: draw a path on the minimap / dummy / drag-to-steer pad |
+| `0x15D` | ov00 | `Obj15D` | Wish Race scenery placed by the track builder |

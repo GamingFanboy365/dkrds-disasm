@@ -1029,8 +1029,8 @@ RaceStartBoost_PlaySound: @ 0x0204cdb0
 data_0204cde0: @ 0x0204cde0
 	.word 0x027e0ba8
 
-	thumb_func_start Obj0F2_Ctor
-Obj0F2_Ctor: @ 0x0204cde4
+	thumb_func_start IconEditor_Ctor
+IconEditor_Ctor: @ 0x0204cde4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -1088,8 +1088,8 @@ Obj0F2_Ctor: @ 0x0204cde4
 data_0204ce54: @ 0x0204ce54
 	.word data_02099b78
 
-	thumb_func_start Obj0F2_Dtor
-Obj0F2_Dtor: @ 0x0204ce58
+	thumb_func_start IconEditor_Dtor
+IconEditor_Dtor: @ 0x0204ce58
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0204cf18 @ =0x02099b78
@@ -1190,8 +1190,8 @@ data_0204cf18: @ 0x0204cf18
 data_0204cf1c: @ 0x0204cf1c
 	.word 0x027e0bdc
 
-	thumb_func_start Obj0F2_DeletingDtor
-Obj0F2_DeletingDtor: @ 0x0204cf20
+	thumb_func_start IconEditor_DeletingDtor
+IconEditor_DeletingDtor: @ 0x0204cf20
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0204cfe4 @ =0x02099b78
@@ -1293,8 +1293,8 @@ data_0204cfe4: @ 0x0204cfe4
 data_0204cfe8: @ 0x0204cfe8
 	.word 0x027e0bdc
 
-	thumb_func_start Obj0F2_SetupCanvas
-Obj0F2_SetupCanvas: @ 0x0204cfec
+	thumb_func_start IconEditor_SetupCanvas
+IconEditor_SetupCanvas: @ 0x0204cfec
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -1353,21 +1353,21 @@ Obj0F2_SetupCanvas: @ 0x0204cfec
 	adds r0, #0x4c
 	bl PaintCanvas_Fill
 	adds r0, r4, #0
-	bl Obj0F2_GetImageSize
+	bl IconEditor_GetImageSize
 	movs r1, #0x2e
 	bl Heap_Alloc
 	adds r1, r4, #0
 	adds r1, #0x94
 	str r0, [r1]
 	adds r0, r4, #0
-	bl Obj0F2_GetImageSize
+	bl IconEditor_GetImageSize
 	movs r1, #0x2e
 	bl Heap_Alloc
 	adds r1, r4, #0
 	adds r1, #0x98
 	str r0, [r1]
 	adds r0, r4, #0
-	bl Obj0F2_GetImageSize
+	bl IconEditor_GetImageSize
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r0, #0x98
@@ -1487,8 +1487,8 @@ data_0204d178: @ 0x0204d178
 data_0204d17c: @ 0x0204d17c
 	.word data_02099b34
 
-	thumb_func_start Obj0F2_Init
-Obj0F2_Init: @ 0x0204d180
+	thumb_func_start IconEditor_Init
+IconEditor_Init: @ 0x0204d180
 	push {r4, lr}
 	ldr r1, data_0204d1c4 @ =0x027e0bdc
 	adds r4, r0, #0
@@ -1523,8 +1523,8 @@ data_0204d1c4: @ 0x0204d1c4
 data_0204d1c8: @ 0x0204d1c8
 	.word data_02099b28
 
-	thumb_func_start Obj0F2_Update
-Obj0F2_Update: @ 0x0204d1cc
+	thumb_func_start IconEditor_Update
+IconEditor_Update: @ 0x0204d1cc
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r3, r4, #0
@@ -1549,15 +1549,15 @@ Obj0F2_Update: @ 0x0204d1cc
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0F2_SetDone
-Obj0F2_SetDone: @ 0x0204d1f8
+	thumb_func_start IconEditor_SetDone
+IconEditor_SetDone: @ 0x0204d1f8
 	movs r1, #1
 	adds r0, #0x48
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start Obj0F2_OnToolButton
-Obj0F2_OnToolButton: @ 0x0204d200
+	thumb_func_start IconEditor_OnToolButton
+IconEditor_OnToolButton: @ 0x0204d200
 	push {r4, lr}
 	adds r4, r0, #0
 	cmp r1, #9
@@ -1664,11 +1664,11 @@ Obj0F2_OnToolButton: @ 0x0204d200
 	bl Sound_PlayPress
 	b .L0204d346
 .L0204d2d8:
-	bl Obj0F2_Undo
+	bl IconEditor_Undo
 	bl Sound_PlayPress
 	b .L0204d346
 .L0204d2e2:
-	bl Obj0F2_SaveUndo
+	bl IconEditor_SaveUndo
 	adds r0, r4, #0
 	adds r0, #0x4c
 	movs r1, #0
@@ -1676,7 +1676,7 @@ Obj0F2_OnToolButton: @ 0x0204d200
 	bl Sound_PlayPress
 	b .L0204d346
 .L0204d2f6:
-	bl Obj0F2_IsModified
+	bl IconEditor_IsModified
 	cmp r0, #0
 	beq .L0204d30c
 	adds r0, r4, #0
@@ -1757,8 +1757,8 @@ data_0204d390: @ 0x0204d390
 data_0204d394: @ 0x0204d394
 	.word data_02099b34
 
-	thumb_func_start Obj0F2_State1
-Obj0F2_State1: @ 0x0204d398
+	thumb_func_start IconEditor_State1
+IconEditor_State1: @ 0x0204d398
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -1782,7 +1782,7 @@ Obj0F2_State1: @ 0x0204d398
 	beq .L0204d3d2
 	adds r0, r4, #0
 	movs r1, #6
-	bl Obj0F2_OnToolButton
+	bl IconEditor_OnToolButton
 	b .L0204d4cc
 .L0204d3d2:
 	movs r5, #0
@@ -1834,7 +1834,7 @@ Obj0F2_State1: @ 0x0204d398
 	bne .L0204d43a
 	adds r0, r4, #0
 	movs r1, #1
-	bl Obj0F2_OnToolButton
+	bl IconEditor_OnToolButton
 	b .L0204d4cc
 .L0204d43a:
 	bl Sound_PlayPress
@@ -1867,7 +1867,7 @@ Obj0F2_State1: @ 0x0204d398
 	beq .L0204d476
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Obj0F2_OnToolButton
+	bl IconEditor_OnToolButton
 	b .L0204d4cc
 .L0204d476:
 	adds3 r5, r5, 1
@@ -1887,7 +1887,7 @@ Obj0F2_State1: @ 0x0204d398
 	beq .L0204d49c
 	adds r0, r4, #0
 	movs r1, #5
-	bl Obj0F2_OnToolButton
+	bl IconEditor_OnToolButton
 	b .L0204d4cc
 .L0204d49c:
 	movs r5, #0
@@ -1908,7 +1908,7 @@ Obj0F2_State1: @ 0x0204d398
 	beq .L0204d4c6
 	adds r0, r4, #0
 	adds r1, r5, #7
-	bl Obj0F2_OnToolButton
+	bl IconEditor_OnToolButton
 	b .L0204d4cc
 .L0204d4c6:
 	adds3 r5, r5, 1
@@ -1934,7 +1934,7 @@ Obj0F2_State1: @ 0x0204d398
 	cmp r0, #0
 	bne .L0204d4f4
 	adds r0, r4, #0
-	bl Obj0F2_SaveUndo
+	bl IconEditor_SaveUndo
 .L0204d4f4:
 	adds r0, r4, #0
 	adds r0, #0xa4
@@ -1954,7 +1954,7 @@ Obj0F2_State1: @ 0x0204d398
 .L0204d512:
 	adds r0, r4, #0
 	movs r1, #0
-	bl Obj0F2_UpdateDrawSound
+	bl IconEditor_UpdateDrawSound
 	adds r0, r4, #0
 	ldr r1, [sp, #0x10]
 	ldr r2, [sp, #0xc]
@@ -1964,7 +1964,7 @@ Obj0F2_State1: @ 0x0204d398
 .L0204d528:
 	adds r0, r4, #0
 	movs r1, #0
-	bl Obj0F2_UpdateDrawSound
+	bl IconEditor_UpdateDrawSound
 	adds r0, r4, #0
 	ldr r1, [sp, #0x10]
 	ldr r2, [sp, #0xc]
@@ -1974,7 +1974,7 @@ Obj0F2_State1: @ 0x0204d398
 .L0204d53e:
 	adds r0, r4, #0
 	movs r1, #1
-	bl Obj0F2_UpdateDrawSound
+	bl IconEditor_UpdateDrawSound
 	bl Touch_JustTouched
 	cmp r0, #0
 	beq .L0204d5d2
@@ -1995,7 +1995,7 @@ Obj0F2_State1: @ 0x0204d398
 .L0204d56e:
 	adds r0, r4, #0
 	movs r1, #1
-	bl Obj0F2_UpdateDrawSound
+	bl IconEditor_UpdateDrawSound
 	bl Touch_JustTouched
 	cmp r0, #0
 	beq .L0204d5d2
@@ -2054,8 +2054,8 @@ data_0204d5e4: @ 0x0204d5e4
 data_0204d5e8: @ 0x0204d5e8
 	.word data_02099b30
 
-	thumb_func_start Obj0F2_GetImageSize
-Obj0F2_GetImageSize: @ 0x0204d5ec
+	thumb_func_start IconEditor_GetImageSize
+IconEditor_GetImageSize: @ 0x0204d5ec
 	adds r0, #0xac
 	ldr r0, [r0]
 	movs r1, #0
@@ -2080,13 +2080,13 @@ Obj0F2_GetImageSize: @ 0x0204d5ec
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0F2_ExportTiled
-Obj0F2_ExportTiled: @ 0x0204d614
+	thumb_func_start IconEditor_ExportTiled
+IconEditor_ExportTiled: @ 0x0204d614
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
 	adds r4, r2, #0
-	bl Obj0F2_GetImageSize
+	bl IconEditor_GetImageSize
 	adds r7, r0, #0
 	cmp r4, r7
 	bhs .L0204d62a
@@ -2102,13 +2102,13 @@ Obj0F2_ExportTiled: @ 0x0204d614
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0F2_ExportLinear
-Obj0F2_ExportLinear: @ 0x0204d63c
+	thumb_func_start IconEditor_ExportLinear
+IconEditor_ExportLinear: @ 0x0204d63c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
 	adds r4, r2, #0
-	bl Obj0F2_GetImageSize
+	bl IconEditor_GetImageSize
 	adds r7, r0, #0
 	cmp r4, r7
 	bhs .L0204d652
@@ -2124,14 +2124,14 @@ Obj0F2_ExportLinear: @ 0x0204d63c
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0F2_ImportTiled
-Obj0F2_ImportTiled: @ 0x0204d664
+	thumb_func_start IconEditor_ImportTiled
+IconEditor_ImportTiled: @ 0x0204d664
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	str r1, [sp]
 	adds r4, r2, #0
 	adds r6, r3, #0
-	bl Obj0F2_GetImageSize
+	bl IconEditor_GetImageSize
 	adds r7, r0, #0
 	cmp r4, r7
 	bls .L0204d67a
@@ -2153,18 +2153,18 @@ Obj0F2_ImportTiled: @ 0x0204d664
 	bl PaintCanvas_SavePacked
 .L0204d69a:
 	adds r0, r5, #0
-	bl Obj0F2_SaveUndo
+	bl IconEditor_SaveUndo
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0F2_ImportLinear
-Obj0F2_ImportLinear: @ 0x0204d6a4
+	thumb_func_start IconEditor_ImportLinear
+IconEditor_ImportLinear: @ 0x0204d6a4
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
 	adds r4, r2, #0
 	adds r7, r3, #0
-	bl Obj0F2_GetImageSize
+	bl IconEditor_GetImageSize
 	str r0, [sp]
 	cmp r4, r0
 	bls .L0204d6ba
@@ -2185,11 +2185,11 @@ Obj0F2_ImportLinear: @ 0x0204d6a4
 	blx MI_CpuCopy8
 .L0204d6d8:
 	adds r0, r5, #0
-	bl Obj0F2_SaveUndo
+	bl IconEditor_SaveUndo
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start Obj0F2_SaveUndo
-Obj0F2_SaveUndo: @ 0x0204d6e0
+	thumb_func_start IconEditor_SaveUndo
+IconEditor_SaveUndo: @ 0x0204d6e0
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -2197,7 +2197,7 @@ Obj0F2_SaveUndo: @ 0x0204d6e0
 	ldr r1, [r1]
 	cmp r1, #0
 	beq .L0204d700
-	bl Obj0F2_GetImageSize
+	bl IconEditor_GetImageSize
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r4, #0x94
@@ -2208,8 +2208,8 @@ Obj0F2_SaveUndo: @ 0x0204d6e0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0F2_Undo
-Obj0F2_Undo: @ 0x0204d704
+	thumb_func_start IconEditor_Undo
+IconEditor_Undo: @ 0x0204d704
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -2217,7 +2217,7 @@ Obj0F2_Undo: @ 0x0204d704
 	ldr r1, [r1]
 	cmp r1, #0
 	beq .L0204d724
-	bl Obj0F2_GetImageSize
+	bl IconEditor_GetImageSize
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r4, #0x94
@@ -2228,8 +2228,8 @@ Obj0F2_Undo: @ 0x0204d704
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0F2_UpdateDrawSound
-Obj0F2_UpdateDrawSound: @ 0x0204d728
+	thumb_func_start IconEditor_UpdateDrawSound
+IconEditor_UpdateDrawSound: @ 0x0204d728
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -2322,11 +2322,11 @@ Obj0F2_UpdateDrawSound: @ 0x0204d728
 data_0204d7e8: @ 0x0204d7e8
 	.word 0xfffff000
 
-	thumb_func_start Obj0F2_IsModified
-Obj0F2_IsModified: @ 0x0204d7ec
+	thumb_func_start IconEditor_IsModified
+IconEditor_IsModified: @ 0x0204d7ec
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
-	bl Obj0F2_GetImageSize
+	bl IconEditor_GetImageSize
 	movs r1, #0x2e
 	adds r6, r0, #0
 	bl Heap_Alloc
@@ -3026,8 +3026,8 @@ ProgressPanel_SetBalloonCount: @ 0x0204dd28
 	add sp, #0x14
 	pop {r3, r4, pc}
 
-	thumb_func_start Obj0ED_Dtor
-Obj0ED_Dtor: @ 0x0204dd5c
+	thumb_func_start NameEntry_Dtor
+NameEntry_Dtor: @ 0x0204dd5c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r0, data_0204de08 @ =0x02099c7c
@@ -3124,8 +3124,8 @@ data_0204de08: @ 0x0204de08
 data_0204de0c: @ 0x0204de0c
 	.word 0x027e0c48
 
-	thumb_func_start Obj0ED_DeletingDtor
-Obj0ED_DeletingDtor: @ 0x0204de10
+	thumb_func_start NameEntry_DeletingDtor
+NameEntry_DeletingDtor: @ 0x0204de10
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r0, data_0204dec4 @ =0x02099c7c
@@ -3225,8 +3225,8 @@ data_0204dec4: @ 0x0204dec4
 data_0204dec8: @ 0x0204dec8
 	.word 0x027e0c48
 
-	thumb_func_start Obj0ED_Init
-Obj0ED_Init: @ 0x0204decc
+	thumb_func_start NameEntry_Init
+NameEntry_Init: @ 0x0204decc
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -3271,7 +3271,7 @@ Obj0ED_Init: @ 0x0204decc
 	str r0, [sp, #4]
 	adds r0, r4, #0
 	movs r3, #0x18
-	bl Obj0ED_SetLayout
+	bl NameEntry_SetLayout
 	movs r1, #0x6b
 	lsls r1, r1, #2
 	movs r2, #0
@@ -3301,8 +3301,8 @@ data_0204df58: @ 0x0204df58
 data_0204df5c: @ 0x0204df5c
 	.word data_02099c48
 
-	thumb_func_start Obj0ED_Update
-Obj0ED_Update: @ 0x0204df60
+	thumb_func_start NameEntry_Update
+NameEntry_Update: @ 0x0204df60
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x18
@@ -3322,8 +3322,8 @@ Obj0ED_Update: @ 0x0204df60
 	blx r1
 	pop {r4, pc}
 
-	thumb_func_start Obj0ED_CreateKeySprites
-Obj0ED_CreateKeySprites: @ 0x0204df80
+	thumb_func_start NameEntry_CreateKeySprites
+NameEntry_CreateKeySprites: @ 0x0204df80
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	movs r7, #0
@@ -3464,8 +3464,8 @@ Obj0ED_CreateKeySprites: @ 0x0204df80
 data_0204e094: @ 0x0204e094
 	.word 0x027e0bb0
 
-	thumb_func_start Obj0ED_ShowName
-Obj0ED_ShowName: @ 0x0204e098
+	thumb_func_start NameEntry_ShowName
+NameEntry_ShowName: @ 0x0204e098
 	push {r3, r4, r5, lr}
 	sub sp, #0x20
 	adds r4, r1, #0
@@ -3539,8 +3539,8 @@ Obj0ED_ShowName: @ 0x0204e098
 data_0204e128: @ 0x0204e128
 	.word 0x027e0bb0
 
-	thumb_func_start Obj0ED_DrawKeyBackgrounds
-Obj0ED_DrawKeyBackgrounds: @ 0x0204e12c
+	thumb_func_start NameEntry_DrawKeyBackgrounds
+NameEntry_DrawKeyBackgrounds: @ 0x0204e12c
 	push {r3, r4, r5, r6, r7, lr}
 	movs r7, #0x73
 	adds r5, r0, #0
@@ -3582,8 +3582,8 @@ Obj0ED_DrawKeyBackgrounds: @ 0x0204e12c
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0ED_HandleTouch
-Obj0ED_HandleTouch: @ 0x0204e17c
+	thumb_func_start NameEntry_HandleTouch
+NameEntry_HandleTouch: @ 0x0204e17c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -3624,7 +3624,7 @@ Obj0ED_HandleTouch: @ 0x0204e17c
 	cmp r4, #2
 	bne .L0204e1f8
 	adds r0, r5, #0
-	bl Obj0ED_Confirm
+	bl NameEntry_Confirm
 	movs r0, #0x7a
 	movs r1, #0x26
 	lsls r0, r0, #2
@@ -3632,7 +3632,7 @@ Obj0ED_HandleTouch: @ 0x0204e17c
 	b .L0204e1f8
 .L0204e1da:
 	adds r0, r5, #0
-	bl Obj0ED_Backspace
+	bl NameEntry_Backspace
 	movs r0, #0x7a
 	movs r1, #0x24
 	lsls r0, r0, #2
@@ -3640,7 +3640,7 @@ Obj0ED_HandleTouch: @ 0x0204e17c
 	b .L0204e1f8
 .L0204e1ea:
 	adds r0, r5, #0
-	bl Obj0ED_AddSpace
+	bl NameEntry_AddSpace
 	movs r0, #0x7a
 	movs r1, #0x25
 	lsls r0, r0, #2
@@ -3691,15 +3691,15 @@ Obj0ED_HandleTouch: @ 0x0204e17c
 	beq .L0204e256
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl Obj0ED_AddChar
+	bl NameEntry_AddChar
 	bl Sound_PlayPress
 .L0204e256:
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0ED_Backspace
-Obj0ED_Backspace: @ 0x0204e25c
+	thumb_func_start NameEntry_Backspace
+NameEntry_Backspace: @ 0x0204e25c
 	push {r3, r4, lr}
 	sub sp, #0x3c
 	adds r4, r0, #0
@@ -3724,7 +3724,7 @@ Obj0ED_Backspace: @ 0x0204e25c
 	add r1, sp, #0
 	strh r2, [r1, r0]
 	adds r0, r4, #0
-	bl Obj0ED_ShowName
+	bl NameEntry_ShowName
 	bl Sound_PlayButton3
 	add sp, #0x3c
 	pop {r3, r4, pc}
@@ -3738,8 +3738,8 @@ Obj0ED_Backspace: @ 0x0204e25c
 	pop {r3, r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0ED_AddSpace
-Obj0ED_AddSpace: @ 0x0204e2b0
+	thumb_func_start NameEntry_AddSpace
+NameEntry_AddSpace: @ 0x0204e2b0
 	push {r3, lr}
 	movs r1, #0x1b
 	lsls r1, r1, #4
@@ -3750,13 +3750,13 @@ Obj0ED_AddSpace: @ 0x0204e2b0
 	pop {r3, pc}
 .L0204e2c2:
 	movs r1, #0x20
-	bl Obj0ED_AddChar
+	bl NameEntry_AddChar
 	bl Sound_PlayPress
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0ED_Confirm
-Obj0ED_Confirm: @ 0x0204e2d0
+	thumb_func_start NameEntry_Confirm
+NameEntry_Confirm: @ 0x0204e2d0
 	push {r3, lr}
 	movs r1, #0x1b
 	lsls r1, r1, #4
@@ -3766,12 +3766,12 @@ Obj0ED_Confirm: @ 0x0204e2d0
 	bl Sound_PlayFail
 	pop {r3, pc}
 .L0204e2e2:
-	bl Obj0ED_Close
+	bl NameEntry_Close
 	bl Sound_PlaySelect
 	pop {r3, pc}
 
-	thumb_func_start Obj0ED_Close
-Obj0ED_Close: @ 0x0204e2ec
+	thumb_func_start NameEntry_Close
+NameEntry_Close: @ 0x0204e2ec
 	push {r3, lr}
 	ldr r1, data_0204e308 @ =0x000001d1
 	ldrb r1, [r0, r1]
@@ -3791,8 +3791,8 @@ data_0204e308: @ 0x0204e308
 data_0204e30c: @ 0x0204e30c
 	.word data_02099c40
 
-	thumb_func_start Obj0ED_AddChar
-Obj0ED_AddChar: @ 0x0204e310
+	thumb_func_start NameEntry_AddChar
+NameEntry_AddChar: @ 0x0204e310
 	push {r4, r5, lr}
 	sub sp, #0x3c
 	adds r5, r0, #0
@@ -3822,7 +3822,7 @@ Obj0ED_AddChar: @ 0x0204e310
 	lsls r0, r0, #1
 	strh r2, [r1, r0]
 	adds r0, r5, #0
-	bl Obj0ED_ShowName
+	bl NameEntry_ShowName
 	add sp, #0x3c
 	pop {r4, r5, pc}
 .L0204e352:
@@ -3831,8 +3831,8 @@ Obj0ED_AddChar: @ 0x0204e310
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0ED_State1
-Obj0ED_State1: @ 0x0204e35c
+	thumb_func_start NameEntry_State1
+NameEntry_State1: @ 0x0204e35c
 	push {r4, r5, lr}
 	sub sp, #0xc
 	ldr r1, data_0204e45c @ =0x027e0bc8
@@ -3868,7 +3868,7 @@ Obj0ED_State1: @ 0x0204e35c
 	bl BgScreen_WriteScroll
 .L0204e3a8:
 	adds r0, r5, #0
-	bl Obj0ED_CreateKeySprites
+	bl NameEntry_CreateKeySprites
 	movs r0, #0x76
 	lsls r0, r0, #2
 	ldrb r1, [r5, r0]
@@ -3924,7 +3924,7 @@ Obj0ED_State1: @ 0x0204e35c
 	strh r1, [r0]
 	adds r0, r5, #0
 	add r1, sp, #8
-	bl Obj0ED_ShowName
+	bl NameEntry_ShowName
 .L0204e426:
 	adds r0, r4, #0
 	movs r1, #0
@@ -3936,7 +3936,7 @@ Obj0ED_State1: @ 0x0204e35c
 	cmp r0, #0
 	bne .L0204e43e
 	adds r0, r5, #0
-	bl Obj0ED_DrawKeyBackgrounds
+	bl NameEntry_DrawKeyBackgrounds
 .L0204e43e:
 	adds r0, r4, #0
 	blx Fader_Update
@@ -3964,15 +3964,15 @@ data_0204e46c: @ 0x0204e46c
 data_0204e470: @ 0x0204e470
 	.word data_02099c38
 
-	thumb_func_start Obj0ED_State2
-Obj0ED_State2: @ 0x0204e474
+	thumb_func_start NameEntry_State2
+NameEntry_State2: @ 0x0204e474
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl Touch_JustTouched
 	cmp r0, #0
 	beq .L0204e486
 	adds r0, r5, #0
-	bl Obj0ED_HandleTouch
+	bl NameEntry_HandleTouch
 .L0204e486:
 	adds r1, r5, #0
 	ldr r0, data_0204e638 @ =0x027e0c48
@@ -4174,19 +4174,19 @@ Obj0ED_State2: @ 0x0204e474
 	cmp r4, #0x24
 	bne .L0204e5f4
 	adds r0, r5, #0
-	bl Obj0ED_Backspace
+	bl NameEntry_Backspace
 	b .L0204e622
 .L0204e5f4:
 	cmp r4, #0x26
 	bne .L0204e600
 	adds r0, r5, #0
-	bl Obj0ED_Confirm
+	bl NameEntry_Confirm
 	b .L0204e622
 .L0204e600:
 	cmp r4, #0x25
 	bne .L0204e60c
 	adds r0, r5, #0
-	bl Obj0ED_AddSpace
+	bl NameEntry_AddSpace
 	b .L0204e622
 .L0204e60c:
 	movs r1, #0x7b
@@ -4196,7 +4196,7 @@ Obj0ED_State2: @ 0x0204e474
 	muls r1, r4, r1
 	ldrh r1, [r2, r1]
 	adds r0, r5, #0
-	bl Obj0ED_AddChar
+	bl NameEntry_AddChar
 	bl Sound_PlayPress
 .L0204e622:
 	movs r0, #0x7a
@@ -4207,14 +4207,14 @@ Obj0ED_State2: @ 0x0204e474
 	cmp r0, #0
 	bne .L0204e636
 	adds r0, r5, #0
-	bl Obj0ED_DrawKeyBackgrounds
+	bl NameEntry_DrawKeyBackgrounds
 .L0204e636:
 	pop {r3, r4, r5, pc}
 data_0204e638: @ 0x0204e638
 	.word 0x027e0c48
 
-	thumb_func_start Obj0ED_State3
-Obj0ED_State3: @ 0x0204e63c
+	thumb_func_start NameEntry_State3
+NameEntry_State3: @ 0x0204e63c
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, data_0204e744 @ =0x027e0bc8
 	adds r6, r0, #0
@@ -4237,7 +4237,7 @@ Obj0ED_State3: @ 0x0204e63c
 	cmp r0, #0
 	beq .L0204e66e
 	adds r0, r6, #0
-	bl Obj0ED_DrawKeyBackgrounds
+	bl NameEntry_DrawKeyBackgrounds
 .L0204e66e:
 	adds r0, r4, #0
 	blx Fader_Update
@@ -4357,22 +4357,22 @@ data_0204e748: @ 0x0204e748
 data_0204e74c: @ 0x0204e74c
 	.word 0x027e0bdc
 
-	thumb_func_start Obj0ED_SetName
-Obj0ED_SetName: @ 0x0204e750
+	thumb_func_start NameEntry_SetName
+NameEntry_SetName: @ 0x0204e750
 	ldr r3, data_0204e754 @ =0x0204e099
 	bx r3
 data_0204e754: @ 0x0204e754
-	.word Obj0ED_ShowName
+	.word NameEntry_ShowName
 
-	thumb_func_start Obj0ED_GetName
-Obj0ED_GetName: @ 0x0204e758
+	thumb_func_start NameEntry_GetName
+NameEntry_GetName: @ 0x0204e758
 	movs r1, #0x1b
 	lsls r1, r1, #4
 	adds r0, r0, r1
 	bx lr
 
-	thumb_func_start Obj0ED_SetLayout
-Obj0ED_SetLayout: @ 0x0204e760
+	thumb_func_start NameEntry_SetLayout
+NameEntry_SetLayout: @ 0x0204e760
 	push {r3, r4}
 	movs r4, #0x77
 	lsls r4, r4, #2
@@ -5688,8 +5688,8 @@ BillboardSprite_Ctor: @ 0x0204f0d4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0EC_Ctor
-Obj0EC_Ctor: @ 0x0204f0dc
+	thumb_func_start PauseMenu_Ctor
+PauseMenu_Ctor: @ 0x0204f0dc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -5763,8 +5763,8 @@ data_0204f170: @ 0x0204f170
 data_0204f174: @ 0x0204f174
 	.word 0x020d27b0
 
-	thumb_func_start Obj0EC_Dtor
-Obj0EC_Dtor: @ 0x0204f178
+	thumb_func_start PauseMenu_Dtor
+PauseMenu_Dtor: @ 0x0204f178
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0204f1ac @ =0x02099fbc
@@ -5794,8 +5794,8 @@ data_0204f1b0: @ 0x0204f1b0
 data_0204f1b4: @ 0x0204f1b4
 	.word 0x020d27b0
 
-	thumb_func_start Obj0EC_DeletingDtor
-Obj0EC_DeletingDtor: @ 0x0204f1b8
+	thumb_func_start PauseMenu_DeletingDtor
+PauseMenu_DeletingDtor: @ 0x0204f1b8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0204f1f4 @ =0x02099fbc
@@ -5828,8 +5828,8 @@ data_0204f1f8: @ 0x0204f1f8
 data_0204f1fc: @ 0x0204f1fc
 	.word 0x020d27b0
 
-	thumb_func_start Obj0EC_Init
-Obj0EC_Init: @ 0x0204f200
+	thumb_func_start PauseMenu_Init
+PauseMenu_Init: @ 0x0204f200
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -5923,8 +5923,8 @@ data_0204f2ac: @ 0x0204f2ac
 data_0204f2b0: @ 0x0204f2b0
 	.word data_02099f90
 
-	thumb_func_start Obj0EC_Update
-Obj0EC_Update: @ 0x0204f2b4
+	thumb_func_start PauseMenu_Update
+PauseMenu_Update: @ 0x0204f2b4
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -5941,7 +5941,7 @@ Obj0EC_Update: @ 0x0204f2b4
 	cmp r1, r0
 	beq .L0204f2e6
 	adds r0, r4, #0
-	bl Obj0EC_BuildPage
+	bl PauseMenu_BuildPage
 	adds r0, r4, #0
 	adds r0, #0xb7
 	ldrb r1, [r0]
@@ -6047,8 +6047,8 @@ data_0204f394: @ 0x0204f394
 data_0204f398: @ 0x0204f398
 	.word data_02099f20
 
-	thumb_func_start Obj0EC_SetEnabled
-Obj0EC_SetEnabled: @ 0x0204f39c
+	thumb_func_start PauseMenu_SetEnabled
+PauseMenu_SetEnabled: @ 0x0204f39c
 	push {r3, lr}
 	cmp r1, #0
 	beq .L0204f3b4
@@ -6075,8 +6075,8 @@ data_0204f3c8: @ 0x0204f3c8
 data_0204f3cc: @ 0x0204f3cc
 	.word data_02099f70
 
-	thumb_func_start Obj0EC_AddMenuItem
-Obj0EC_AddMenuItem: @ 0x0204f3d0
+	thumb_func_start PauseMenu_AddMenuItem
+PauseMenu_AddMenuItem: @ 0x0204f3d0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r0, r1, #0
@@ -6120,7 +6120,7 @@ Obj0EC_AddMenuItem: @ 0x0204f3d0
 .L0204f426:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl Obj0EC_GetItemY
+	bl PauseMenu_GetItemY
 	adds r2, r0, #0
 	adds r0, r6, #0
 	adds r0, #0x94
@@ -6139,8 +6139,8 @@ Obj0EC_AddMenuItem: @ 0x0204f3d0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0EC_ClearMenu
-Obj0EC_ClearMenu: @ 0x0204f450
+	thumb_func_start PauseMenu_ClearMenu
+PauseMenu_ClearMenu: @ 0x0204f450
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r0, #0xb4
@@ -6236,8 +6236,8 @@ Obj0EC_ClearMenu: @ 0x0204f450
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0EC_GetItemY
-Obj0EC_GetItemY: @ 0x0204f4fc
+	thumb_func_start PauseMenu_GetItemY
+PauseMenu_GetItemY: @ 0x0204f4fc
 	adds r2, r0, #0
 	adds r2, #0xb6
 	ldrb r2, [r2]
@@ -6268,8 +6268,8 @@ Obj0EC_GetItemY: @ 0x0204f4fc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0EC_DrawItemBackgrounds
-Obj0EC_DrawItemBackgrounds: @ 0x0204f530
+	thumb_func_start PauseMenu_DrawItemBackgrounds
+PauseMenu_DrawItemBackgrounds: @ 0x0204f530
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -6306,7 +6306,7 @@ Obj0EC_DrawItemBackgrounds: @ 0x0204f530
 .L0204f572:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl Obj0EC_GetItemY
+	bl PauseMenu_GetItemY
 	adds r2, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xa4
@@ -6327,8 +6327,8 @@ Obj0EC_DrawItemBackgrounds: @ 0x0204f530
 data_0204f59c: @ 0x0204f59c
 	.word 0x00000d0b
 
-	thumb_func_start Obj0EC_SelectItem
-Obj0EC_SelectItem: @ 0x0204f5a0
+	thumb_func_start PauseMenu_SelectItem
+PauseMenu_SelectItem: @ 0x0204f5a0
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r2, r4, #0
@@ -6365,11 +6365,11 @@ Obj0EC_SelectItem: @ 0x0204f5a0
 	pop {r4, pc}
 .L0204f5e2:
 	movs r1, #2
-	bl Obj0EC_RequestPage
+	bl PauseMenu_RequestPage
 	pop {r4, pc}
 .L0204f5ea:
 	movs r1, #1
-	bl Obj0EC_RequestPage
+	bl PauseMenu_RequestPage
 	pop {r4, pc}
 .L0204f5f2:
 	cmp r1, #0
@@ -6386,11 +6386,11 @@ Obj0EC_SelectItem: @ 0x0204f5a0
 	pop {r4, pc}
 .L0204f60a:
 	movs r1, #5
-	bl Obj0EC_RequestPage
+	bl PauseMenu_RequestPage
 	pop {r4, pc}
 .L0204f612:
 	movs r1, #6
-	bl Obj0EC_RequestPage
+	bl PauseMenu_RequestPage
 	pop {r4, pc}
 .L0204f61a:
 	cmp r1, #3
@@ -6415,15 +6415,15 @@ Obj0EC_SelectItem: @ 0x0204f5a0
 	pop {r4, pc}
 .L0204f63e:
 	movs r1, #7
-	bl Obj0EC_RequestPage
+	bl PauseMenu_RequestPage
 	pop {r4, pc}
 .L0204f646:
 	movs r1, #5
-	bl Obj0EC_RequestPage
+	bl PauseMenu_RequestPage
 	pop {r4, pc}
 .L0204f64e:
 	movs r1, #6
-	bl Obj0EC_RequestPage
+	bl PauseMenu_RequestPage
 	pop {r4, pc}
 .L0204f656:
 	adds r4, #0xba
@@ -6431,11 +6431,11 @@ Obj0EC_SelectItem: @ 0x0204f5a0
 	cmp r1, #0
 	beq .L0204f666
 	movs r1, #4
-	bl Obj0EC_RequestPage
+	bl PauseMenu_RequestPage
 	pop {r4, pc}
 .L0204f666:
 	movs r1, #3
-	bl Obj0EC_RequestPage
+	bl PauseMenu_RequestPage
 	pop {r4, pc}
 .L0204f66e:
 	cmp r1, #0
@@ -6456,7 +6456,7 @@ Obj0EC_SelectItem: @ 0x0204f5a0
 	pop {r4, pc}
 .L0204f68e:
 	movs r1, #0
-	bl Obj0EC_RequestPage
+	bl PauseMenu_RequestPage
 	pop {r4, pc}
 .L0204f696:
 	cmp r1, #0
@@ -6484,7 +6484,7 @@ Obj0EC_SelectItem: @ 0x0204f5a0
 .L0204f6c4:
 	adds r0, r4, #0
 	movs r1, #0
-	bl Obj0EC_RequestPage
+	bl PauseMenu_RequestPage
 	pop {r4, pc}
 .L0204f6ce:
 	cmp r1, #0
@@ -6506,11 +6506,11 @@ Obj0EC_SelectItem: @ 0x0204f5a0
 	cmp r1, #0
 	beq .L0204f6f8
 	movs r1, #4
-	bl Obj0EC_RequestPage
+	bl PauseMenu_RequestPage
 	pop {r4, pc}
 .L0204f6f8:
 	movs r1, #3
-	bl Obj0EC_RequestPage
+	bl PauseMenu_RequestPage
 	pop {r4, pc}
 .L0204f700:
 	cmp r1, #0
@@ -6519,7 +6519,7 @@ Obj0EC_SelectItem: @ 0x0204f5a0
 	beq .L0204f71a
 	pop {r4, pc}
 .L0204f70a:
-	bl Obj0EC_SignalObj10E
+	bl PauseMenu_SignalObj10E
 	ldr r3, data_0204f750 @ =0x02099f30
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -6531,11 +6531,11 @@ Obj0EC_SelectItem: @ 0x0204f5a0
 	cmp r1, #0
 	beq .L0204f72a
 	movs r1, #4
-	bl Obj0EC_RequestPage
+	bl PauseMenu_RequestPage
 	pop {r4, pc}
 .L0204f72a:
 	movs r1, #3
-	bl Obj0EC_RequestPage
+	bl PauseMenu_RequestPage
 .L0204f730:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -6556,14 +6556,14 @@ data_0204f74c: @ 0x0204f74c
 data_0204f750: @ 0x0204f750
 	.word data_02099f30
 
-	thumb_func_start Obj0EC_UpdateCursorPos
-Obj0EC_UpdateCursorPos: @ 0x0204f754
+	thumb_func_start PauseMenu_UpdateCursorPos
+PauseMenu_UpdateCursorPos: @ 0x0204f754
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
 	adds r1, #0xb5
 	ldrb r1, [r1]
-	bl Obj0EC_GetItemY
+	bl PauseMenu_GetItemY
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r0, #0xa8
@@ -6578,7 +6578,7 @@ Obj0EC_UpdateCursorPos: @ 0x0204f754
 	adds r1, #0xb5
 	ldrb r1, [r1]
 	adds r0, r4, #0
-	bl Obj0EC_GetItemY
+	bl PauseMenu_GetItemY
 	adds r2, r0, #0
 	adds r4, #0xac
 	ldr r0, [r4]
@@ -6591,8 +6591,8 @@ Obj0EC_UpdateCursorPos: @ 0x0204f754
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0EC_SetCursor
-Obj0EC_SetCursor: @ 0x0204f798
+	thumb_func_start PauseMenu_SetCursor
+PauseMenu_SetCursor: @ 0x0204f798
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0xb5
@@ -6635,14 +6635,14 @@ Obj0EC_SetCursor: @ 0x0204f798
 	bl Sprite_SetFlags
 .L0204f7ee:
 	adds r0, r4, #0
-	bl Obj0EC_UpdateCursorPos
+	bl PauseMenu_UpdateCursorPos
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 data_0204f7f8: @ 0x0204f7f8
 	.word 0x00000d0c
 
-	thumb_func_start Obj0EC_BuildPage
-Obj0EC_BuildPage: @ 0x0204f7fc
+	thumb_func_start PauseMenu_BuildPage
+PauseMenu_BuildPage: @ 0x0204f7fc
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r2, r4, #0
@@ -6666,7 +6666,7 @@ Obj0EC_BuildPage: @ 0x0204f7fc
 	.short 0x0086 @ case 7 -> .L0204f89e
 .L0204f826:
 	ldr r1, data_0204f8fc @ =0x00000ce5
-	bl Obj0EC_AddMenuItem
+	bl PauseMenu_AddMenuItem
 	bl Net_IsConnected
 	cmp r0, #0
 	bne .L0204f844
@@ -6676,18 +6676,18 @@ Obj0EC_BuildPage: @ 0x0204f7fc
 	bne .L0204f844
 	ldr r1, data_0204f904 @ =0x000012ea
 	adds r0, r4, #0
-	bl Obj0EC_AddMenuItem
+	bl PauseMenu_AddMenuItem
 .L0204f844:
 	ldr r1, data_0204f908 @ =0x00000ce7
 	adds r0, r4, #0
-	bl Obj0EC_AddMenuItem
+	bl PauseMenu_AddMenuItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl Obj0EC_SetCursor
+	bl PauseMenu_SetCursor
 	pop {r4, pc}
 .L0204f856:
 	ldr r1, data_0204f8fc @ =0x00000ce5
-	bl Obj0EC_AddMenuItem
+	bl PauseMenu_AddMenuItem
 	adds r0, r4, #0
 	adds r0, #0xba
 	ldrb r0, [r0]
@@ -6695,26 +6695,26 @@ Obj0EC_BuildPage: @ 0x0204f7fc
 	beq .L0204f86e
 	ldr r1, data_0204f90c @ =0x000014cb
 	adds r0, r4, #0
-	bl Obj0EC_AddMenuItem
+	bl PauseMenu_AddMenuItem
 .L0204f86e:
 	ldr r1, data_0204f910 @ =0x00000ce6
 	adds r0, r4, #0
-	bl Obj0EC_AddMenuItem
+	bl PauseMenu_AddMenuItem
 	ldr r1, data_0204f908 @ =0x00000ce7
 	adds r0, r4, #0
-	bl Obj0EC_AddMenuItem
+	bl PauseMenu_AddMenuItem
 	adds r0, r4, #0
 	movs r1, #0
-	bl Obj0EC_SetCursor
+	bl PauseMenu_SetCursor
 	pop {r4, pc}
 .L0204f888:
 	ldr r1, data_0204f8fc @ =0x00000ce5
-	bl Obj0EC_AddMenuItem
+	bl PauseMenu_AddMenuItem
 	adds r0, r4, #0
-	bl Obj0EC_ShowStatistics
+	bl PauseMenu_ShowStatistics
 	adds r0, r4, #0
 	movs r1, #0
-	bl Obj0EC_SetCursor
+	bl PauseMenu_SetCursor
 	pop {r4, pc}
 .L0204f89e:
 	ldr r1, data_0204f900 @ =0x027e0b8c
@@ -6722,7 +6722,7 @@ Obj0EC_BuildPage: @ 0x0204f7fc
 	cmp r1, #0
 	beq .L0204f8ae
 	ldr r1, data_0204f914 @ =0x00000f86
-	bl Obj0EC_ShowPrompt
+	bl PauseMenu_ShowPrompt
 	b .L0204f8e2
 .L0204f8ae:
 	adds r1, r4, #0
@@ -6731,13 +6731,13 @@ Obj0EC_BuildPage: @ 0x0204f7fc
 	cmp r1, #7
 	bne .L0204f8c0
 	ldr r1, data_0204f918 @ =0x000014ef
-	bl Obj0EC_ShowPrompt
+	bl PauseMenu_ShowPrompt
 	b .L0204f8e2
 .L0204f8c0:
 	cmp r1, #2
 	bne .L0204f8cc
 	ldr r1, data_0204f91c @ =0x00001484
-	bl Obj0EC_ShowPrompt
+	bl PauseMenu_ShowPrompt
 	b .L0204f8e2
 .L0204f8cc:
 	ldr r1, data_0204f920 @ =0x027e0b98
@@ -6745,21 +6745,21 @@ Obj0EC_BuildPage: @ 0x0204f7fc
 	cmp r1, #0
 	beq .L0204f8dc
 	ldr r1, data_0204f924 @ =0x00000f83
-	bl Obj0EC_ShowPrompt
+	bl PauseMenu_ShowPrompt
 	b .L0204f8e2
 .L0204f8dc:
 	ldr r1, data_0204f928 @ =0x00000f85
-	bl Obj0EC_ShowPrompt
+	bl PauseMenu_ShowPrompt
 .L0204f8e2:
 	ldr r1, data_0204f92c @ =0x00000ce8
 	adds r0, r4, #0
-	bl Obj0EC_AddMenuItem
+	bl PauseMenu_AddMenuItem
 	ldr r1, data_0204f930 @ =0x00000ce9
 	adds r0, r4, #0
-	bl Obj0EC_AddMenuItem
+	bl PauseMenu_AddMenuItem
 	adds r0, r4, #0
 	movs r1, #1
-	bl Obj0EC_SetCursor
+	bl PauseMenu_SetCursor
 .L0204f8fa:
 	pop {r4, pc}
 data_0204f8fc: @ 0x0204f8fc
@@ -6791,8 +6791,8 @@ data_0204f92c: @ 0x0204f92c
 data_0204f930: @ 0x0204f930
 	.word 0x00000ce9
 
-	thumb_func_start Obj0EC_RequestPage
-Obj0EC_RequestPage: @ 0x0204f934
+	thumb_func_start PauseMenu_RequestPage
+PauseMenu_RequestPage: @ 0x0204f934
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xb7
@@ -6811,11 +6811,11 @@ Obj0EC_RequestPage: @ 0x0204f934
 	str r1, [r0]
 .L0204f954:
 	adds r0, r4, #0
-	bl Obj0EC_ClearMenu
+	bl PauseMenu_ClearMenu
 	pop {r4, pc}
 
-	thumb_func_start Obj0EC_ShowPrompt
-Obj0EC_ShowPrompt: @ 0x0204f95c
+	thumb_func_start PauseMenu_ShowPrompt
+PauseMenu_ShowPrompt: @ 0x0204f95c
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #4
@@ -6865,8 +6865,8 @@ Obj0EC_ShowPrompt: @ 0x0204f95c
 data_0204f9c4: @ 0x0204f9c4
 	.word 0x00000202
 
-	thumb_func_start Obj0EC_SignalObj10E
-Obj0EC_SignalObj10E: @ 0x0204f9c8
+	thumb_func_start PauseMenu_SignalObj10E
+PauseMenu_SignalObj10E: @ 0x0204f9c8
 	push {r3, lr}
 	ldr r0, data_0204fa00 @ =0x027e0bb4
 	ldr r1, data_0204fa04 @ =0x0000010e
@@ -6902,8 +6902,8 @@ data_0204fa04: @ 0x0204fa04
 data_0204fa08: @ 0x0204fa08
 	.word 0x0000010f
 
-	thumb_func_start Obj0EC_ShowStatistics
-Obj0EC_ShowStatistics: @ 0x0204fa0c
+	thumb_func_start PauseMenu_ShowStatistics
+PauseMenu_ShowStatistics: @ 0x0204fa0c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x2c
 	adds r5, r0, #0
@@ -7179,8 +7179,8 @@ data_0204fc68: @ 0x0204fc68
 data_0204fc6c: @ 0x0204fc6c
 	.word data_02099fdc
 
-	thumb_func_start Obj0EC_SetSavedFade
-Obj0EC_SetSavedFade: @ 0x0204fc70
+	thumb_func_start PauseMenu_SetSavedFade
+PauseMenu_SetSavedFade: @ 0x0204fc70
 	lsls r3, r3, #1
 	adds r3, r0, r3
 	adds r3, #0xc0
@@ -7190,13 +7190,13 @@ Obj0EC_SetSavedFade: @ 0x0204fc70
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0EC_State8
-Obj0EC_State8: @ 0x0204fc80
+	thumb_func_start PauseMenu_State8
+PauseMenu_State8: @ 0x0204fc80
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0EC_State1
-Obj0EC_State1: @ 0x0204fc84
+	thumb_func_start PauseMenu_State1
+PauseMenu_State1: @ 0x0204fc84
 	push {r3, lr}
 	adds r1, r0, #0
 	adds r1, #0x50
@@ -7204,12 +7204,12 @@ Obj0EC_State1: @ 0x0204fc84
 	movs r1, #8
 	tst r1, r2
 	beq .L0204fc96
-	bl Obj0EC_Open
+	bl PauseMenu_Open
 .L0204fc96:
 	pop {r3, pc}
 
-	thumb_func_start Obj0EC_Open
-Obj0EC_Open: @ 0x0204fc98
+	thumb_func_start PauseMenu_Open
+PauseMenu_Open: @ 0x0204fc98
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -7283,8 +7283,8 @@ data_0204fd20: @ 0x0204fd20
 data_0204fd24: @ 0x0204fd24
 	.word 0x0000011e
 
-	thumb_func_start Obj0EC_State2
-Obj0EC_State2: @ 0x0204fd28
+	thumb_func_start PauseMenu_State2
+PauseMenu_State2: @ 0x0204fd28
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl Object_StateJustEntered
@@ -7339,12 +7339,12 @@ Obj0EC_State2: @ 0x0204fd28
 	beq .L0204fda4
 	adds r0, r5, #0
 	movs r1, #4
-	bl Obj0EC_BuildPage
+	bl PauseMenu_BuildPage
 	b .L0204fe36
 .L0204fda4:
 	adds r0, r5, #0
 	movs r1, #3
-	bl Obj0EC_BuildPage
+	bl PauseMenu_BuildPage
 	b .L0204fe36
 .L0204fdae:
 	bl Oam_GetDefaultPriority
@@ -7376,7 +7376,7 @@ Obj0EC_State2: @ 0x0204fd28
 	bl TextSprite_SetCenter
 	adds r0, r5, #0
 	movs r1, #1
-	bl Obj0EC_BuildPage
+	bl PauseMenu_BuildPage
 	b .L0204fe30
 .L0204fdfa:
 	ldr r0, data_0204fe5c @ =0x00000cec
@@ -7401,7 +7401,7 @@ Obj0EC_State2: @ 0x0204fd28
 	bl TextSprite_SetCenter
 	adds r0, r5, #0
 	movs r1, #0
-	bl Obj0EC_BuildPage
+	bl PauseMenu_BuildPage
 .L0204fe30:
 	adds r0, r4, #0
 	bl Oam_SetDefaultPriority
@@ -7418,7 +7418,7 @@ Obj0EC_State2: @ 0x0204fd28
 	ldm r3!, {r1, r2}
 	bl Object_SetState
 	adds r0, r5, #0
-	bl Obj0EC_DrawItemBackgrounds
+	bl PauseMenu_DrawItemBackgrounds
 	pop {r3, r4, r5, pc}
 data_0204fe54: @ 0x0204fe54
 	.word 0x027e0bc8
@@ -7429,8 +7429,8 @@ data_0204fe5c: @ 0x0204fe5c
 data_0204fe60: @ 0x0204fe60
 	.word data_02099f18
 
-	thumb_func_start Obj0EC_State3
-Obj0EC_State3: @ 0x0204fe64
+	thumb_func_start PauseMenu_State3
+PauseMenu_State3: @ 0x0204fe64
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -7488,7 +7488,7 @@ Obj0EC_State3: @ 0x0204fe64
 .L0204fed4:
 	adds r0, r4, #0
 	movs r1, #0
-	bl Obj0EC_RequestPage
+	bl PauseMenu_RequestPage
 	b .L0205000a
 .L0204fede:
 	adds r0, r4, #0
@@ -7498,12 +7498,12 @@ Obj0EC_State3: @ 0x0204fe64
 	beq .L0204fef2
 	adds r0, r4, #0
 	movs r1, #4
-	bl Obj0EC_RequestPage
+	bl PauseMenu_RequestPage
 	b .L0205000a
 .L0204fef2:
 	adds r0, r4, #0
 	movs r1, #3
-	bl Obj0EC_RequestPage
+	bl PauseMenu_RequestPage
 	b .L0205000a
 .L0204fefc:
 	adds r0, r4, #0
@@ -7534,7 +7534,7 @@ Obj0EC_State3: @ 0x0204fe64
 	ldrb r1, [r1]
 	adds r0, r4, #0
 	subs3 r1, r1, 1
-	bl Obj0EC_SetCursor
+	bl PauseMenu_SetCursor
 	b .L0205000a
 .L0204ff3a:
 	adds r0, r4, #0
@@ -7569,7 +7569,7 @@ Obj0EC_State3: @ 0x0204fe64
 	ldrb r1, [r1]
 	adds r0, r4, #0
 	adds3 r1, r1, 1
-	bl Obj0EC_SetCursor
+	bl PauseMenu_SetCursor
 	b .L0205000a
 .L0204ff80:
 	adds r0, r4, #0
@@ -7583,7 +7583,7 @@ Obj0EC_State3: @ 0x0204fe64
 	adds r1, #0xb5
 	ldrb r1, [r1]
 	adds r0, r4, #0
-	bl Obj0EC_SelectItem
+	bl PauseMenu_SelectItem
 	b .L0205000a
 .L0204ff9e:
 	bl Touch_JustTouched
@@ -7603,7 +7603,7 @@ Obj0EC_State3: @ 0x0204fe64
 .L0204ffbe:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Obj0EC_GetItemY
+	bl PauseMenu_GetItemY
 	str r6, [sp]
 	str r7, [sp, #4]
 	adds r3, r0, #0
@@ -7621,13 +7621,13 @@ Obj0EC_State3: @ 0x0204fe64
 	bl Sound_PlaySelect1
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Obj0EC_SelectItem
+	bl PauseMenu_SelectItem
 	b .L0204fffe
 .L0204fff2:
 	bl Sound_PlayPress
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl Obj0EC_SetCursor
+	bl PauseMenu_SetCursor
 .L0204fffe:
 	adds r0, r4, #0
 	adds r0, #0xb4
@@ -7637,7 +7637,7 @@ Obj0EC_State3: @ 0x0204fe64
 	blt .L0204ffbe
 .L0205000a:
 	adds r0, r4, #0
-	bl Obj0EC_DrawItemBackgrounds
+	bl PauseMenu_DrawItemBackgrounds
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 data_02050014: @ 0x02050014
@@ -7647,8 +7647,8 @@ data_02050018: @ 0x02050018
 data_0205001c: @ 0x0205001c
 	.word data_02099f48
 
-	thumb_func_start Obj0EC_State4
-Obj0EC_State4: @ 0x02050020
+	thumb_func_start PauseMenu_State4
+PauseMenu_State4: @ 0x02050020
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -7686,7 +7686,7 @@ Obj0EC_State4: @ 0x02050020
 	str r1, [r0]
 .L02050068:
 	adds r0, r4, #0
-	bl Obj0EC_ClearMenu
+	bl PauseMenu_ClearMenu
 	adds r0, r4, #0
 	adds r0, #0xb0
 	ldr r0, [r0]
@@ -7728,8 +7728,8 @@ Obj0EC_State4: @ 0x02050020
 data_020500bc: @ 0x020500bc
 	.word data_02099ef8
 
-	thumb_func_start Obj0EC_State7
-Obj0EC_State7: @ 0x020500c0
+	thumb_func_start PauseMenu_State7
+PauseMenu_State7: @ 0x020500c0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -7830,7 +7830,7 @@ Obj0EC_State7: @ 0x020500c0
 	beq .L020501aa
 	ldr r5, data_020501c0 @ =0x027e0bb4
 .L0205019c:
-	bl Obj0EE_Hide
+	bl MessageBox_Hide
 	ldr r0, [r5]
 	bl ObjectManager_FindNext
 	cmp r0, #0
@@ -7852,8 +7852,8 @@ data_020501c0: @ 0x020501c0
 data_020501c4: @ 0x020501c4
 	.word data_02099ee0
 
-	thumb_func_start Obj0EC_State5
-Obj0EC_State5: @ 0x020501c8
+	thumb_func_start PauseMenu_State5
+PauseMenu_State5: @ 0x020501c8
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -8197,7 +8197,7 @@ Obj0EC_State5: @ 0x020501c8
 	beq .L0205048e
 	ldr r5, data_02050504 @ =0x027e0bb4
 .L02050480:
-	bl Obj0EE_Restore
+	bl MessageBox_Restore
 	ldr r0, [r5]
 	bl ObjectManager_FindNext
 	cmp r0, #0
@@ -8267,8 +8267,8 @@ data_02050508: @ 0x02050508
 data_0205050c: @ 0x0205050c
 	.word data_02099f80
 
-	thumb_func_start Obj0EC_State6
-Obj0EC_State6: @ 0x02050510
+	thumb_func_start PauseMenu_State6
+PauseMenu_State6: @ 0x02050510
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -8390,23 +8390,23 @@ data_020505fc: @ 0x020505fc
 data_02050600: @ 0x02050600
 	.word data_02099f98
 
-	thumb_func_start Obj0EC_SetEnabledGlobal
-Obj0EC_SetEnabledGlobal: @ 0x02050604
+	thumb_func_start PauseMenu_SetEnabledGlobal
+PauseMenu_SetEnabledGlobal: @ 0x02050604
 	push {r3, lr}
 	adds r1, r0, #0
 	ldr r0, data_02050618 @ =0x020d27b0
 	ldr r0, [r0, #4]
 	cmp r0, #0
 	beq .L02050614
-	bl Obj0EC_SetEnabled
+	bl PauseMenu_SetEnabled
 .L02050614:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_02050618: @ 0x02050618
 	.word 0x020d27b0
 
-	thumb_func_start Obj0EC_GetInstance
-Obj0EC_GetInstance: @ 0x0205061c
+	thumb_func_start PauseMenu_GetInstance
+PauseMenu_GetInstance: @ 0x0205061c
 	ldr r0, data_02050624 @ =0x020d27b0
 	ldr r0, [r0, #4]
 	bx lr

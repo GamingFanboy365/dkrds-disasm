@@ -483,8 +483,8 @@
 	.thumb_set AssetDeps_EmptyHook, 0x020428c5
 	.thumb_set LevelWorld_Ctor, 0x02048169
 	.thumb_set LevelWorld_UpdateTexScroll, 0x020482b5
-	.thumb_set Obj0EC_SetEnabled, 0x0204f39d
-	.thumb_set Obj0EC_SetSavedFade, 0x0204fc71
+	.thumb_set PauseMenu_SetEnabled, 0x0204f39d
+	.thumb_set PauseMenu_SetSavedFade, 0x0204fc71
 	.thumb_set TrackPath_Ctor, 0x02054b85
 	.thumb_set TrackPath_Dtor, 0x02054b91
 	.thumb_set TrackPath_Load, 0x02054b9d

@@ -7878,17 +7878,17 @@ FrontEndScene_Create: @ 0x020fe1e8
 ov02_data_020fe1fc: @ 0x020fe1fc
 	.word 0x0000106c
 
-	thumb_func_start Obj12F_OnTouchMessage
-Obj12F_OnTouchMessage: @ 0x020fe200
+	thumb_func_start SelectCharacterModel_OnTouchMessage
+SelectCharacterModel_OnTouchMessage: @ 0x020fe200
 	ldr r3, ov02_data_020fe208 @ =0x020fe5d1
 	ldr r0, [r0, #0x1c]
 	bx r3
 	.byte 0xc0, 0x46
 ov02_data_020fe208: @ 0x020fe208
-	.word Obj12F_SetTouched
+	.word SelectCharacterModel_SetTouched
 
-	thumb_func_start Obj12F_Ctor
-Obj12F_Ctor: @ 0x020fe20c
+	thumb_func_start SelectCharacterModel_Ctor
+SelectCharacterModel_Ctor: @ 0x020fe20c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -7932,17 +7932,17 @@ ov02_data_020fe260: @ 0x020fe260
 ov02_data_020fe264: @ 0x020fe264
 	.word ov02_data_02100d3c
 
-	thumb_func_start Obj12F_Init
-Obj12F_Init: @ 0x020fe268
+	thumb_func_start SelectCharacterModel_Init
+SelectCharacterModel_Init: @ 0x020fe268
 	push {r4, lr}
 	movs r1, #0x76
 	adds r4, r0, #0
 	movs r2, #0
 	lsls r1, r1, #2
 	strb r2, [r4, r1]
-	bl Obj12F_LoadModel
+	bl SelectCharacterModel_LoadModel
 	adds r0, r4, #0
-	bl Obj12F_AddTouchListener
+	bl SelectCharacterModel_AddTouchListener
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl ModelInstance_GetAnimTextureCount
@@ -7961,8 +7961,8 @@ Obj12F_Init: @ 0x020fe268
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj12F_Update
-Obj12F_Update: @ 0x020fe2a4
+	thumb_func_start SelectCharacterModel_Update
+SelectCharacterModel_Update: @ 0x020fe2a4
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -8122,15 +8122,15 @@ ov02_data_020fe3e0: @ 0x020fe3e0
 ov02_data_020fe3e4: @ 0x020fe3e4
 	.word 0x027e0c10
 
-	thumb_func_start Obj12F_Dtor
-Obj12F_Dtor: @ 0x020fe3e8
+	thumb_func_start SelectCharacterModel_Dtor
+SelectCharacterModel_Dtor: @ 0x020fe3e8
 	push {r4, lr}
 	ldr r1, ov02_data_020fe40c @ =0x02100d4c
 	adds r4, r0, #0
 	str r1, [r4]
 	ldr r1, ov02_data_020fe410 @ =0x02100d78
 	str r1, [r4, #0x48]
-	bl Obj12F_RemoveTouchListener
+	bl SelectCharacterModel_RemoveTouchListener
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl ModelInstance_Release
@@ -8144,15 +8144,15 @@ ov02_data_020fe40c: @ 0x020fe40c
 ov02_data_020fe410: @ 0x020fe410
 	.word ov02_data_02100d78
 
-	thumb_func_start Obj12F_DeletingDtor
-Obj12F_DeletingDtor: @ 0x020fe414
+	thumb_func_start SelectCharacterModel_DeletingDtor
+SelectCharacterModel_DeletingDtor: @ 0x020fe414
 	push {r4, lr}
 	ldr r1, ov02_data_020fe43c @ =0x02100d4c
 	adds r4, r0, #0
 	str r1, [r4]
 	ldr r1, ov02_data_020fe440 @ =0x02100d78
 	str r1, [r4, #0x48]
-	bl Obj12F_RemoveTouchListener
+	bl SelectCharacterModel_RemoveTouchListener
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl ModelInstance_Release
@@ -8167,8 +8167,8 @@ ov02_data_020fe43c: @ 0x020fe43c
 ov02_data_020fe440: @ 0x020fe440
 	.word ov02_data_02100d78
 
-	thumb_func_start Obj12F_LoadModel
-Obj12F_LoadModel: @ 0x020fe444
+	thumb_func_start SelectCharacterModel_LoadModel
+SelectCharacterModel_LoadModel: @ 0x020fe444
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0

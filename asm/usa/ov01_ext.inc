@@ -514,18 +514,18 @@
 	.thumb_set Obj0F0_ClearCanvas, 0x0204d9a5
 	.thumb_set Obj0F1_State1, 0x0204e861
 	.thumb_set Obj0F1_State3, 0x0204e8a5
-	.thumb_set Obj0EC_SetEnabled, 0x0204f39d
-	.thumb_set Obj0EC_SetEnabledGlobal, 0x02050605
-	.thumb_set Obj0EC_GetInstance, 0x0205061d
-	.thumb_set Obj0EE_Close, 0x02051aa1
-	.thumb_set Obj0EE_SetText, 0x02051acd
-	.thumb_set Obj0EE_ShowText, 0x02051add
-	.thumb_set Obj0EE_SetPlaceholderText, 0x02051cb5
-	.thumb_set Obj0EE_ReleaseInput, 0x02051ccd
-	.thumb_set Obj0EE_CaptureInput, 0x02051cdd
-	.thumb_set Obj0EE_IsTypingDone, 0x02051cf1
-	.thumb_set Obj0EE_SetBlend, 0x0205222d
-	.thumb_set Obj0EE_SetSkipTyping, 0x02052265
+	.thumb_set PauseMenu_SetEnabled, 0x0204f39d
+	.thumb_set PauseMenu_SetEnabledGlobal, 0x02050605
+	.thumb_set PauseMenu_GetInstance, 0x0205061d
+	.thumb_set MessageBox_Close, 0x02051aa1
+	.thumb_set MessageBox_SetText, 0x02051acd
+	.thumb_set MessageBox_ShowText, 0x02051add
+	.thumb_set MessageBox_SetPlaceholderText, 0x02051cb5
+	.thumb_set MessageBox_ReleaseInput, 0x02051ccd
+	.thumb_set MessageBox_CaptureInput, 0x02051cdd
+	.thumb_set MessageBox_IsTypingDone, 0x02051cf1
+	.thumb_set MessageBox_SetBlend, 0x0205222d
+	.thumb_set MessageBox_SetSkipTyping, 0x02052265
 	.thumb_set TrackPath_Ctor, 0x02054b85
 	.thumb_set TrackPath_Dtor, 0x02054b91
 	.thumb_set HudElement_SetPriority, 0x02055571

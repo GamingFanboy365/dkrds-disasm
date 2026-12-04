@@ -1275,8 +1275,8 @@ ov00_data_020f2d58: @ 0x020f2d58
 ov00_data_020f2d5c: @ 0x020f2d5c
 	.word ShakeProp_Draw
 
-	thumb_func_start Obj0FA_Init
-Obj0FA_Init: @ 0x020f2d60
+	thumb_func_start RemoteCar_Init
+RemoteCar_Init: @ 0x020f2d60
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Racer_Init
@@ -1319,8 +1319,8 @@ ov00_data_020f2dac: @ 0x020f2dac
 ov00_data_020f2db0: @ 0x020f2db0
 	.word 0x00001098
 
-	thumb_func_start Obj0FA_ApplyNetPosition
-Obj0FA_ApplyNetPosition: @ 0x020f2db4
+	thumb_func_start RemoteCar_ApplyNetPosition
+RemoteCar_ApplyNetPosition: @ 0x020f2db4
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1388,8 +1388,8 @@ ov00_data_020f2e34: @ 0x020f2e34
 ov00_data_020f2e38: @ 0x020f2e38
 	.word 0x00001098
 
-	thumb_func_start Obj0FA_VfuncCC
-Obj0FA_VfuncCC: @ 0x020f2e3c
+	thumb_func_start RemoteCar_VfuncCC
+RemoteCar_VfuncCC: @ 0x020f2e3c
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -1495,7 +1495,7 @@ Obj0FA_VfuncCC: @ 0x020f2e3c
 	adds r1, r4, r2
 	adds r2, #0x34
 	ldrb r2, [r4, r2]
-	bl Obj0FA_ApplyNetPosition
+	bl RemoteCar_ApplyNetPosition
 	ldr r0, ov00_data_020f30f4 @ =0x00001094
 	movs r1, #0
 	strb r1, [r4, r0]
@@ -1750,8 +1750,8 @@ ov00_data_020f3118: @ 0x020f3118
 ov00_data_020f311c: @ 0x020f311c
 	.word 0x000006d8
 
-	thumb_func_start Obj0FA_Vfunc14
-Obj0FA_Vfunc14: @ 0x020f3120
+	thumb_func_start RemoteCar_Vfunc14
+RemoteCar_Vfunc14: @ 0x020f3120
 	push {r3, lr}
 	ldr r2, [r1, #0x20]
 	ldr r2, [r2, #0x30]
@@ -1770,8 +1770,8 @@ Obj0FA_Vfunc14: @ 0x020f3120
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0FA_Vfunc1C
-Obj0FA_Vfunc1C: @ 0x020f3140
+	thumb_func_start RemoteCar_Vfunc1C
+RemoteCar_Vfunc1C: @ 0x020f3140
 	push {r4, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -2303,23 +2303,23 @@ ov00_data_020f3510: @ 0x020f3510
 ov00_data_020f3514: @ 0x020f3514
 	.word 0x0000108f
 
-	thumb_func_start Obj0FA_Vfunc78
-Obj0FA_Vfunc78: @ 0x020f3518
+	thumb_func_start RemoteCar_Vfunc78
+RemoteCar_Vfunc78: @ 0x020f3518
 	movs r0, #0x63
 	bx lr
 
-	thumb_func_start Obj0FA_Vfunc74
-Obj0FA_Vfunc74: @ 0x020f351c
+	thumb_func_start RemoteCar_Vfunc74
+RemoteCar_Vfunc74: @ 0x020f351c
 	movs r0, #0
 	bx lr
 
-	thumb_func_start Obj0FA_Vfunc48
-Obj0FA_Vfunc48: @ 0x020f3520
+	thumb_func_start RemoteCar_Vfunc48
+RemoteCar_Vfunc48: @ 0x020f3520
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0FA_Vfunc44
-Obj0FA_Vfunc44: @ 0x020f3524
+	thumb_func_start RemoteCar_Vfunc44
+RemoteCar_Vfunc44: @ 0x020f3524
 	movs r2, #0x56
 	lsls r2, r2, #2
 	movs r3, #0
@@ -2331,8 +2331,8 @@ Obj0FA_Vfunc44: @ 0x020f3524
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0FA_Vfunc40
-Obj0FA_Vfunc40: @ 0x020f3538
+	thumb_func_start RemoteCar_Vfunc40
+RemoteCar_Vfunc40: @ 0x020f3538
 	ldr r2, ov00_data_020f3540 @ =0x00001030
 	str r1, [r0, r2]
 	bx lr
@@ -2340,44 +2340,44 @@ Obj0FA_Vfunc40: @ 0x020f3538
 ov00_data_020f3540: @ 0x020f3540
 	.word 0x00001030
 
-	thumb_func_start Obj0FA_Vfunc9C
-Obj0FA_Vfunc9C: @ 0x020f3544
+	thumb_func_start RemoteCar_Vfunc9C
+RemoteCar_Vfunc9C: @ 0x020f3544
 	ldr r0, ov00_data_020f3548 @ =0x00000785
 	bx lr
 ov00_data_020f3548: @ 0x020f3548
 	.word 0x00000785
 
-	thumb_func_start Obj0FA_Vfunc98
-Obj0FA_Vfunc98: @ 0x020f354c
+	thumb_func_start RemoteCar_Vfunc98
+RemoteCar_Vfunc98: @ 0x020f354c
 	ldr r0, ov00_data_020f3550 @ =0x00000666
 	bx lr
 ov00_data_020f3550: @ 0x020f3550
 	.word 0x00000666
 
-	thumb_func_start Obj0FA_Vfunc94
-Obj0FA_Vfunc94: @ 0x020f3554
+	thumb_func_start RemoteCar_Vfunc94
+RemoteCar_Vfunc94: @ 0x020f3554
 	ldr r0, ov00_data_020f3558 @ =0x000004cd
 	bx lr
 ov00_data_020f3558: @ 0x020f3558
 	.word 0x000004cd
 
-	thumb_func_start Obj0FA_Vfunc90
-Obj0FA_Vfunc90: @ 0x020f355c
+	thumb_func_start RemoteCar_Vfunc90
+RemoteCar_Vfunc90: @ 0x020f355c
 	ldr r0, ov00_data_020f3560 @ =0x00000666
 	bx lr
 ov00_data_020f3560: @ 0x020f3560
 	.word 0x00000666
 
-	thumb_func_start Obj0FA_Dtor
-Obj0FA_Dtor: @ 0x020f3564
+	thumb_func_start RemoteCar_Dtor
+RemoteCar_Dtor: @ 0x020f3564
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Obj0F7_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj0FA_DeletingDtor
-Obj0FA_DeletingDtor: @ 0x020f3570
+	thumb_func_start RemoteCar_DeletingDtor
+RemoteCar_DeletingDtor: @ 0x020f3570
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Obj0F7_DtorBase
@@ -2404,8 +2404,8 @@ ov00_data_020f3598: @ 0x020f3598
 ov00_data_020f359c: @ 0x020f359c
 	.word Obj0F7_Draw
 
-	thumb_func_start Obj0FC_Init
-Obj0FC_Init: @ 0x020f35a0
+	thumb_func_start RemotePlane_Init
+RemotePlane_Init: @ 0x020f35a0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Racer_Init
@@ -2448,8 +2448,8 @@ ov00_data_020f35ec: @ 0x020f35ec
 ov00_data_020f35f0: @ 0x020f35f0
 	.word 0x00000d8c
 
-	thumb_func_start Obj0FC_ApplyNetPosition
-Obj0FC_ApplyNetPosition: @ 0x020f35f4
+	thumb_func_start RemotePlane_ApplyNetPosition
+RemotePlane_ApplyNetPosition: @ 0x020f35f4
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -2517,8 +2517,8 @@ ov00_data_020f3674: @ 0x020f3674
 ov00_data_020f3678: @ 0x020f3678
 	.word 0x00000d8c
 
-	thumb_func_start Obj0FC_VfuncCC
-Obj0FC_VfuncCC: @ 0x020f367c
+	thumb_func_start RemotePlane_VfuncCC
+RemotePlane_VfuncCC: @ 0x020f367c
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -2625,7 +2625,7 @@ Obj0FC_VfuncCC: @ 0x020f367c
 	adds r1, r4, r2
 	adds r2, #0x34
 	ldrb r2, [r4, r2]
-	bl Obj0FC_ApplyNetPosition
+	bl RemotePlane_ApplyNetPosition
 	b .Lov00_020f3766
 .Lov00_020f3754:
 	adds r0, r2, #5
@@ -2887,8 +2887,8 @@ ov00_data_020f3968: @ 0x020f3968
 ov00_data_020f396c: @ 0x020f396c
 	.word 0x000006d8
 
-	thumb_func_start Obj0FC_Vfunc14
-Obj0FC_Vfunc14: @ 0x020f3970
+	thumb_func_start RemotePlane_Vfunc14
+RemotePlane_Vfunc14: @ 0x020f3970
 	push {r3, lr}
 	ldr r2, [r1, #0x20]
 	ldr r2, [r2, #0x30]
@@ -2907,8 +2907,8 @@ Obj0FC_Vfunc14: @ 0x020f3970
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0FC_Vfunc1C
-Obj0FC_Vfunc1C: @ 0x020f3990
+	thumb_func_start RemotePlane_Vfunc1C
+RemotePlane_Vfunc1C: @ 0x020f3990
 	push {r4, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -3449,46 +3449,46 @@ ov00_data_020f3d70: @ 0x020f3d70
 ov00_data_020f3d74: @ 0x020f3d74
 	.word 0x027e0ba4
 
-	thumb_func_start Obj0FC_Vfunc9C
-Obj0FC_Vfunc9C: @ 0x020f3d78
+	thumb_func_start RemotePlane_Vfunc9C
+RemotePlane_Vfunc9C: @ 0x020f3d78
 	movs r0, #2
 	lsls r0, r0, #0xa
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0FC_Vfunc98
-Obj0FC_Vfunc98: @ 0x020f3d80
+	thumb_func_start RemotePlane_Vfunc98
+RemotePlane_Vfunc98: @ 0x020f3d80
 	ldr r0, ov00_data_020f3d84 @ =0x00000a66
 	bx lr
 ov00_data_020f3d84: @ 0x020f3d84
 	.word 0x00000a66
 
-	thumb_func_start Obj0FC_Vfunc94
-Obj0FC_Vfunc94: @ 0x020f3d88
+	thumb_func_start RemotePlane_Vfunc94
+RemotePlane_Vfunc94: @ 0x020f3d88
 	ldr r0, ov00_data_020f3d8c @ =0x00000666
 	bx lr
 ov00_data_020f3d8c: @ 0x020f3d8c
 	.word 0x00000666
 
-	thumb_func_start Obj0FC_Vfunc90
-Obj0FC_Vfunc90: @ 0x020f3d90
+	thumb_func_start RemotePlane_Vfunc90
+RemotePlane_Vfunc90: @ 0x020f3d90
 	ldr r0, ov00_data_020f3d94 @ =0x00000a66
 	bx lr
 ov00_data_020f3d94: @ 0x020f3d94
 	.word 0x00000a66
 
-	thumb_func_start Obj0FC_Vfunc78
-Obj0FC_Vfunc78: @ 0x020f3d98
+	thumb_func_start RemotePlane_Vfunc78
+RemotePlane_Vfunc78: @ 0x020f3d98
 	movs r0, #0xc8
 	bx lr
 
-	thumb_func_start Obj0FC_Vfunc74
-Obj0FC_Vfunc74: @ 0x020f3d9c
+	thumb_func_start RemotePlane_Vfunc74
+RemotePlane_Vfunc74: @ 0x020f3d9c
 	movs r0, #0x64
 	bx lr
 
-	thumb_func_start Obj0FC_Vfunc104
-Obj0FC_Vfunc104: @ 0x020f3da0
+	thumb_func_start RemotePlane_Vfunc104
+RemotePlane_Vfunc104: @ 0x020f3da0
 	ldr r1, ov00_data_020f3da8 @ =0x00000c84
 	ldr r0, [r0, r1]
 	bx lr
@@ -3496,8 +3496,8 @@ Obj0FC_Vfunc104: @ 0x020f3da0
 ov00_data_020f3da8: @ 0x020f3da8
 	.word 0x00000c84
 
-	thumb_func_start Obj0FC_Vfunc100
-Obj0FC_Vfunc100: @ 0x020f3dac
+	thumb_func_start RemotePlane_Vfunc100
+RemotePlane_Vfunc100: @ 0x020f3dac
 	ldr r2, ov00_data_020f3db4 @ =0x00000c84
 	str r1, [r0, r2]
 	bx lr
@@ -3505,16 +3505,16 @@ Obj0FC_Vfunc100: @ 0x020f3dac
 ov00_data_020f3db4: @ 0x020f3db4
 	.word 0x00000c84
 
-	thumb_func_start Obj0FC_Dtor
-Obj0FC_Dtor: @ 0x020f3db8
+	thumb_func_start RemotePlane_Dtor
+RemotePlane_Dtor: @ 0x020f3db8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Obj0F9_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj0FC_DeletingDtor
-Obj0FC_DeletingDtor: @ 0x020f3dc4
+	thumb_func_start RemotePlane_DeletingDtor
+RemotePlane_DeletingDtor: @ 0x020f3dc4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Obj0F9_DtorBase
@@ -3541,8 +3541,8 @@ ov00_data_020f3dec: @ 0x020f3dec
 ov00_data_020f3df0: @ 0x020f3df0
 	.word Obj0F9_Draw
 
-	thumb_func_start Obj0FB_Init
-Obj0FB_Init: @ 0x020f3df4
+	thumb_func_start RemoteHovercraft_Init
+RemoteHovercraft_Init: @ 0x020f3df4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Racer_Init
@@ -3585,8 +3585,8 @@ ov00_data_020f3e40: @ 0x020f3e40
 ov00_data_020f3e44: @ 0x020f3e44
 	.word 0x0000093c
 
-	thumb_func_start Obj0FB_ApplyNetPosition
-Obj0FB_ApplyNetPosition: @ 0x020f3e48
+	thumb_func_start RemoteHovercraft_ApplyNetPosition
+RemoteHovercraft_ApplyNetPosition: @ 0x020f3e48
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -3654,8 +3654,8 @@ ov00_data_020f3ec8: @ 0x020f3ec8
 ov00_data_020f3ecc: @ 0x020f3ecc
 	.word 0x0000093c
 
-	thumb_func_start Obj0FB_VfuncCC
-Obj0FB_VfuncCC: @ 0x020f3ed0
+	thumb_func_start RemoteHovercraft_VfuncCC
+RemoteHovercraft_VfuncCC: @ 0x020f3ed0
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -3762,7 +3762,7 @@ Obj0FB_VfuncCC: @ 0x020f3ed0
 	adds r1, r4, r2
 	adds r2, #0x34
 	ldrb r2, [r4, r2]
-	bl Obj0FB_ApplyNetPosition
+	bl RemoteHovercraft_ApplyNetPosition
 	b .Lov00_020f3fba
 .Lov00_020f3fa8:
 	adds r0, r2, #5
@@ -4009,8 +4009,8 @@ ov00_data_020f419c: @ 0x020f419c
 ov00_data_020f41a0: @ 0x020f41a0
 	.word 0x000006d8
 
-	thumb_func_start Obj0FB_Vfunc14
-Obj0FB_Vfunc14: @ 0x020f41a4
+	thumb_func_start RemoteHovercraft_Vfunc14
+RemoteHovercraft_Vfunc14: @ 0x020f41a4
 	push {r3, lr}
 	ldr r2, [r1, #0x20]
 	ldr r2, [r2, #0x30]
@@ -4029,8 +4029,8 @@ Obj0FB_Vfunc14: @ 0x020f41a4
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0FB_Vfunc1C
-Obj0FB_Vfunc1C: @ 0x020f41c4
+	thumb_func_start RemoteHovercraft_Vfunc1C
+RemoteHovercraft_Vfunc1C: @ 0x020f41c4
 	push {r4, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -4565,44 +4565,44 @@ ov00_data_020f4598: @ 0x020f4598
 ov00_data_020f459c: @ 0x020f459c
 	.word 0x00000933
 
-	thumb_func_start Obj0FB_Vfunc9C
-Obj0FB_Vfunc9C: @ 0x020f45a0
+	thumb_func_start RemoteHovercraft_Vfunc9C
+RemoteHovercraft_Vfunc9C: @ 0x020f45a0
 	ldr r0, ov00_data_020f45a4 @ =0x00000852
 	bx lr
 ov00_data_020f45a4: @ 0x020f45a4
 	.word 0x00000852
 
-	thumb_func_start Obj0FB_Vfunc98
-Obj0FB_Vfunc98: @ 0x020f45a8
+	thumb_func_start RemoteHovercraft_Vfunc98
+RemoteHovercraft_Vfunc98: @ 0x020f45a8
 	ldr r0, ov00_data_020f45ac @ =0x00000666
 	bx lr
 ov00_data_020f45ac: @ 0x020f45ac
 	.word 0x00000666
 
-	thumb_func_start Obj0FB_Vfunc94
-Obj0FB_Vfunc94: @ 0x020f45b0
+	thumb_func_start RemoteHovercraft_Vfunc94
+RemoteHovercraft_Vfunc94: @ 0x020f45b0
 	ldr r0, ov00_data_020f45b4 @ =0x000004cd
 	bx lr
 ov00_data_020f45b4: @ 0x020f45b4
 	.word 0x000004cd
 
-	thumb_func_start Obj0FB_Vfunc90
-Obj0FB_Vfunc90: @ 0x020f45b8
+	thumb_func_start RemoteHovercraft_Vfunc90
+RemoteHovercraft_Vfunc90: @ 0x020f45b8
 	ldr r0, ov00_data_020f45bc @ =0x00000666
 	bx lr
 ov00_data_020f45bc: @ 0x020f45bc
 	.word 0x00000666
 
-	thumb_func_start Obj0FB_Dtor
-Obj0FB_Dtor: @ 0x020f45c0
+	thumb_func_start RemoteHovercraft_Dtor
+RemoteHovercraft_Dtor: @ 0x020f45c0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Obj0F8_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj0FB_DeletingDtor
-Obj0FB_DeletingDtor: @ 0x020f45cc
+	thumb_func_start RemoteHovercraft_DeletingDtor
+RemoteHovercraft_DeletingDtor: @ 0x020f45cc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Obj0F8_DtorBase

@@ -192,19 +192,19 @@
 	.thumb_set DataBrowser_Update, 0x0204b609
 	.thumb_set DataBrowser_IsBusy, 0x0204bab9
 	.thumb_set DataBrowser_SetMode, 0x0204bea9
-	.thumb_set Obj0F2_SetupCanvas, 0x0204cfed
-	.thumb_set Obj0F2_SetDone, 0x0204d1f9
-	.thumb_set Obj0F2_ExportTiled, 0x0204d615
-	.thumb_set Obj0F2_ExportLinear, 0x0204d63d
-	.thumb_set Obj0F2_ImportTiled, 0x0204d665
-	.thumb_set Obj0F2_ImportLinear, 0x0204d6a5
-	.thumb_set Obj0F2_IsModified, 0x0204d7ed
-	.thumb_set Obj0F3_IsInState10, 0x020509f1
-	.thumb_set Obj0F3_RequestExit, 0x02050bcd
-	.thumb_set Obj0F3_IsInState5, 0x020513ad
-	.thumb_set Obj0F3_IsInState1, 0x020513f1
-	.thumb_set Obj0F3_IsInState8, 0x02051435
-	.thumb_set Obj0F3_CopyRecording, 0x02051791
+	.thumb_set IconEditor_SetupCanvas, 0x0204cfed
+	.thumb_set IconEditor_SetDone, 0x0204d1f9
+	.thumb_set IconEditor_ExportTiled, 0x0204d615
+	.thumb_set IconEditor_ExportLinear, 0x0204d63d
+	.thumb_set IconEditor_ImportTiled, 0x0204d665
+	.thumb_set IconEditor_ImportLinear, 0x0204d6a5
+	.thumb_set IconEditor_IsModified, 0x0204d7ed
+	.thumb_set SoundRecorder_IsInState10, 0x020509f1
+	.thumb_set SoundRecorder_RequestExit, 0x02050bcd
+	.thumb_set SoundRecorder_IsInState5, 0x020513ad
+	.thumb_set SoundRecorder_IsInState1, 0x020513f1
+	.thumb_set SoundRecorder_IsInState8, 0x02051435
+	.thumb_set SoundRecorder_CopyRecording, 0x02051791
 	.thumb_set Obj0F4_Back, 0x0205289d
 	.thumb_set YesNoPrompt_Ctor, 0x0205364d
 	.thumb_set YesNoPrompt_Dtor, 0x02053741

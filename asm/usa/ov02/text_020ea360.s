@@ -1498,7 +1498,7 @@ Obj13BBase_UpdateMessageBox: @ 0x020eae10
 	movs r1, #0x5c
 	movs r2, #8
 	movs r3, #0xf8
-	bl Obj0EE_SetRect
+	bl MessageBox_SetRect
 	b .Lov02_020eae9e
 .Lov02_020eae8e:
 	movs r0, #0xba
@@ -1507,7 +1507,7 @@ Obj13BBase_UpdateMessageBox: @ 0x020eae10
 	movs r1, #8
 	movs r2, #0x70
 	movs r3, #0xf8
-	bl Obj0EE_SetRect
+	bl MessageBox_SetRect
 .Lov02_020eae9e:
 	movs r0, #0x62
 	lsls r0, r0, #2
@@ -1520,13 +1520,13 @@ Obj13BBase_UpdateMessageBox: @ 0x020eae10
 	adds r1, #0xb0
 	strb r2, [r1]
 	ldr r0, [r4, r0]
-	bl Obj0EE_ReleaseInput
+	bl MessageBox_ReleaseInput
 	movs r1, #0x62
 	lsls r1, r1, #2
 	ldr r0, [r4, r1]
 	adds3 r1, r1, 4
 	ldr r1, [r4, r1]
-	bl Obj0EE_SetText
+	bl MessageBox_SetText
 	movs r0, #0x62
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -1542,7 +1542,7 @@ Obj13BBase_UpdateMessageBox: @ 0x020eae10
 	ldr r1, [r4, r1]
 	cmp r1, r2
 	beq .Lov02_020eaee6
-	bl Obj0EE_ShowText
+	bl MessageBox_ShowText
 .Lov02_020eaee6:
 	add sp, #0x10
 	pop {r4, r5, r6, pc}
@@ -1627,7 +1627,7 @@ Obj13BBase_Vfunc48: @ 0x020eafa0
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov02_020eafba
-	bl Obj0EE_Close
+	bl MessageBox_Close
 .Lov02_020eafba:
 	movs r0, #0x62
 	lsls r0, r0, #2

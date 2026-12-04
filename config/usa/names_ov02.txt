@@ -26,10 +26,10 @@
 0x020fc95c FrontEndScene_Ctor
 0x020fe1e8 FrontEndScene_Create
 # object classes whose constructor lives in this overlay (factory types)
-0x020fe20c Obj12F_Ctor  # factory types 0x12F, 0x130, 0x131, 0x132, 0x133, 0x134, 0x135, 0x136, 0x137, 0x138, 0x139
-0x020fe2a4 Obj12F_Update  # vtable 0x02100D4C
-0x020fe3e8 Obj12F_Dtor
-0x020fe414 Obj12F_DeletingDtor
+0x020fe20c SelectCharacterModel_Ctor  # factory types 0x12F, 0x130, 0x131, 0x132, 0x133, 0x134, 0x135, 0x136, 0x137, 0x138, 0x139
+0x020fe2a4 SelectCharacterModel_Update  # vtable 0x02100D4C
+0x020fe3e8 SelectCharacterModel_Dtor
+0x020fe414 SelectCharacterModel_DeletingDtor
 0x020e22c0 EsrbScene_Shutdown
 0x020f6724 TrackEditorScene_OnVBlank
 0x020fcc4c FrontEndScene_Update
@@ -40,7 +40,7 @@
 0x020eb9c8 Obj13E_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020ea7bc Obj00B_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020ea8e8 Obj0C0_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020fe268 Obj12F_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020fe268 SelectCharacterModel_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 # object draw methods (secondary +0x48 vtable slot 0, reached through a this-adjusting thunk)
 0x020eac00 Obj00B_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x020eac8c thunk_Obj00B_Draw  # this -= 0x48, then the draw method
@@ -517,8 +517,8 @@
 0x020f45b4 TrackEditorScene_SetSubState  # second state pmf +0xDBC/+0xDC0, entered flag +0xDD5; run each frame by StateMain before +0xDCC
 0x020f45d4 TrackEditorScene_SetSlider  # +0x1424 = clamp(v, 0, 1.0); knob object +0x574 at y lerp(0x76, 0x3C); track data byte 1 = v >> 4
 0x020f4618 TrackEditorScene_ShowMessage  # (this, text id, capture input): +0xD8C s16 text id, +0xD8E flag
-0x020f4628 TrackEditorScene_UpdateMessageBox  # spawns/updates the Obj0EE text box +0xD88 for text +0xD8C; destroys it when id <= 0 or fading
-0x020f4710 TrackEditorScene_IsMessageDone  # Obj0EE_IsTypingDone(+0xD88), 0 when no box
+0x020f4628 TrackEditorScene_UpdateMessageBox  # spawns/updates the MessageBox text box +0xD88 for text +0xD8C; destroys it when id <= 0 or fading
+0x020f4710 TrackEditorScene_IsMessageDone  # MessageBox_IsTypingDone(+0xD88), 0 when no box
 0x020f4728 TrackEditorScene_CloseMessage  # text id +0xD8C = -1, Object_Destroy(+0xD88)
 0x020f4750 TrackEditorScene_IsInCanvas  # (x, y): x in [+0x147C + 0x1E, +0x147C + 0x9A), y in [0x1E, 0x9A)
 0x020f4fc4 TrackEditorScene_LoadTrack  # (this, data): DecodeCells -> points +0xE04, count +0x10B4 (loop closed), draws start, slider = byte 1
@@ -553,16 +553,16 @@
 0x020fd86c FrontEndScene_ApplyMenuChoice  # when +0x54C set: switch on menu +0x528 (0-9) / item: game mode globals, progress, PlayTimer_Start
 0x020fe060 FrontEndScene_SetPageCamera  # +0x548 = 0x4CD; PlacedCamera id 1 -> CameraDirector_SetCamera(0x027E0BA8, mode 1)
 0x020fe0a4 FrontEndScene_SetMainCamera  # +0x548 = 1.0; PlacedCamera id 0 -> CameraDirector_SetCamera; page 0 in EnterPage
-0x020fe200 Obj12F_OnTouchMessage  # listener vtable 0x02100D3C slot 1: forwards the owner (+0x1C) to Obj12F_SetTouched
-0x020fe444 Obj12F_LoadModel  # Character_GetInfo(+0x1FC): model asset, AnimPlayer idle anim, scale; type 0x139 scaled by 0x59A
-0x020fe4d8 Obj12F_AddTouchListener  # SetupTouchArea, listener +0x1AC (owner +0x1C8) on bus 0x027E0BE8, +0x1DB = 1
-0x020fe514 Obj12F_RemoveTouchListener  # if +0x1DB: MessageBus_RemoveListener, Touch_RemoveTapArea(+0x188)
+0x020fe200 SelectCharacterModel_OnTouchMessage  # listener vtable 0x02100D3C slot 1: forwards the owner (+0x1C) to SelectCharacterModel_SetTouched
+0x020fe444 SelectCharacterModel_LoadModel  # Character_GetInfo(+0x1FC): model asset, AnimPlayer idle anim, scale; type 0x139 scaled by 0x59A
+0x020fe4d8 SelectCharacterModel_AddTouchListener  # SetupTouchArea, listener +0x1AC (owner +0x1C8) on bus 0x027E0BE8, +0x1DB = 1
+0x020fe514 SelectCharacterModel_RemoveTouchListener  # if +0x1DB: MessageBus_RemoveListener, Touch_RemoveTapArea(+0x188)
 0x020fe548 CharacterGrid_GetSlot  # (character): entry of table 0x02100D8C (13 x 0x1C: id, object type, pos, touch rect)
-0x020fe568 Obj12F_SetupTouchArea  # touch rect +0x188 from the character's slot rect (+0x10..+0x15) +-4, message, Touch_AddTapArea
-0x020fe5d0 Obj12F_SetTouched  # +0x1D8 = 1, +0x1D9 = 1, +0x1DA = 0
-0x020fe5e4 Obj12F_PlaySelectAnim  # AnimPlayer_PlayId(info +4 anim, mode 3/4 by info +0x1C); MpCharacterPage_Update
-0x020fe61c Obj12F_TakeTouched  # returns +0x1D8 and clears it
-0x020fe640 Obj12F_SetHighlight  # (this, on, apply): +0x1E4 = on; apply -> +0x1E0 = on ? 1.0 : 0x666
+0x020fe568 SelectCharacterModel_SetupTouchArea  # touch rect +0x188 from the character's slot rect (+0x10..+0x15) +-4, message, Touch_AddTapArea
+0x020fe5d0 SelectCharacterModel_SetTouched  # +0x1D8 = 1, +0x1D9 = 1, +0x1DA = 0
+0x020fe5e4 SelectCharacterModel_PlaySelectAnim  # AnimPlayer_PlayId(info +4 anim, mode 3/4 by info +0x1C); MpCharacterPage_Update
+0x020fe61c SelectCharacterModel_TakeTouched  # returns +0x1D8 and clears it
+0x020fe640 SelectCharacterModel_SetHighlight  # (this, on, apply): +0x1E4 = on; apply -> +0x1E0 = on ? 1.0 : 0x666
 0x020fe664 CharacterGrid_HandleKeys  # (models[13], &keys, &character): D-pad step via CharacterGrid_Step, skips locked (null model)
 0x020fe758 CharacterGrid_Step  # (keys, &character): 4x3 grid of table 0x02100D8C, left/right/up/down with wrap
 0x020fe7c4 CharacterGrid_SpawnModels  # (models, labels): spawns the slot object types for chars 1-12, "???" label (0x129) if locked
@@ -627,8 +627,8 @@
 0x020ea958 Obj0C0_SetIntro  # (this, play): mode +0x188 = 1 (intro anim 0x601, then 2) or 2, then Update; FrontEndScene_Load
 0x020eabdc Obj0C0_Nop  # empty; FrontEndScene_Load passes Obj0C0 +0x534 and a byte of table 0x020FEBDC
 0x020eabe0 Obj0C0_IsIntroDone  # mode +0x188 == 2 or AnimPlayer +0x9C finished; FrontEndScene_MainUpdate
-0x020eae10 Obj13BBase_UpdateMessageBox  # outside state 0x020FFE84 with +0x190 set: spawns Obj0EE box +0x188, text +0x18C
-0x020eaf24 Obj13BBase_SetMessageEnabled  # (this, on): +0x190 = on; off destroys the Obj0EE message box +0x188
+0x020eae10 Obj13BBase_UpdateMessageBox  # outside state 0x020FFE84 with +0x190 set: spawns MessageBox box +0x188, text +0x18C
+0x020eaf24 Obj13BBase_SetMessageEnabled  # (this, on): +0x190 = on; off destroys the MessageBox message box +0x188
 0x020eb4c8 Obj13C_LoadTextures  # asset 0x501 into textures +0x2A0/+0x2AC/+0x2B8/+0x2C4, 4 attach points (table 0x020FEA34)
 0x020eb608 Obj13C_DtorBase  # unreferenced copy of Obj13C_Dtor (frees the 4 textures, Obj13CBase_DtorBase)
 0x020eb678 Obj13C_DrawBillboards  # 4 Billboard3D_Draw at the attach points +0x2D0.., sizes 0x51F/0x452, angle from camera
@@ -661,7 +661,7 @@
 0x020ef150 TrackSelectScene_InfoPageUpdateVehicleSprite  # sprite +0x7B0 from table 0x02100188 for vehicle 0x027E0BD0
 0x020efb68 OptionsMsg_Init  # (pkt, mode, options): type 0x20, +1 = 4 option bytes, +8 = 0, +0xC = mode; unreferenced
 0x020f0000 LobbyPlayerList_Destroy  # LobbyPlayerList_ReleaseModel then LobbyPlayerList_Clear; both destructors
-0x020f0010 LobbyPlayerList_ReleaseModel  # Obj12D_RequestLeave on the object with handle +0x30 (drives out)
+0x020f0010 LobbyPlayerList_ReleaseModel  # LobbyVehicle_RequestLeave on the object with handle +0x30 (drives out)
 0x020f0124 LobbyPlayerList_DestroyModel  # Object_Destroy of the object with handle +0x30, handle = -1
 0x020f0148 LobbyPlayerList_SetIcon  # (this, id): +0x44 = id (sprite pair table 0x0208CB28); deletes old sprite +0x34 on change
 0x020f0168 LobbyPlayerList_SetChosen  # (this, on): +0x4D = 1, +0x4C = on (check sprite 0xDD3 +0x38 frame), redraw on change

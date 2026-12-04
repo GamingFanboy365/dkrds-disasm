@@ -6664,7 +6664,7 @@ RaceScene_SetObj0ECEnabled: @ 0x020e569c
 	cmp r0, #0
 	beq .Lov00_020e56b2
 	adds r1, r4, #0
-	bl Obj0EC_SetEnabled
+	bl PauseMenu_SetEnabled
 .Lov00_020e56b2:
 	pop {r4, pc}
 
@@ -7889,7 +7889,7 @@ ov00_data_020e5fac: @ 0x020e5fac
 	ldr r2, ov00_data_020e608c @ =0x00000333
 	movs r1, #0
 	movs r3, #1
-	bl Obj0EC_SetSavedFade
+	bl PauseMenu_SetSavedFade
 	b .Lov00_020e604a
 .Lov00_020e6038:
 	ldr r0, [sp, #8]

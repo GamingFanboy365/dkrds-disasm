@@ -5344,7 +5344,7 @@ Obj14D_Vfunc48: @ 0x020e8a94
 	adds r2, #0x18
 	ldrb r2, [r4, r2]
 	adds r5, r0, #0
-	bl Obj14E_Place
+	bl AutopilotPickup_Place
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov00_020e8b76
@@ -5429,8 +5429,8 @@ ov00_data_020e8b98: @ 0x020e8b98
 ov00_data_020e8b9c: @ 0x020e8b9c
 	.word 0x0000ffff
 
-	thumb_func_start Obj14E_Init
-Obj14E_Init: @ 0x020e8ba0
+	thumb_func_start AutopilotPickup_Init
+AutopilotPickup_Init: @ 0x020e8ba0
 	push {r4, lr}
 	sub sp, #8
 	movs r1, #0x11
@@ -5528,8 +5528,8 @@ ov00_data_020e8c64: @ 0x020e8c64
 ov00_data_020e8c68: @ 0x020e8c68
 	.word ov00_data_020f8070
 
-	thumb_func_start Obj14E_EmitParticles
-Obj14E_EmitParticles: @ 0x020e8c6c
+	thumb_func_start AutopilotPickup_EmitParticles
+AutopilotPickup_EmitParticles: @ 0x020e8c6c
 	push {r3, r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -5570,8 +5570,8 @@ Obj14E_EmitParticles: @ 0x020e8c6c
 	pop {r3, r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj14E_Update
-Obj14E_Update: @ 0x020e8cbc
+	thumb_func_start AutopilotPickup_Update
+AutopilotPickup_Update: @ 0x020e8cbc
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r3, r4, #0
@@ -5591,11 +5591,11 @@ Obj14E_Update: @ 0x020e8cbc
 	adds r0, r4, r2
 	blx r1
 	adds r0, r4, #0
-	bl Obj14E_EmitParticles
+	bl AutopilotPickup_EmitParticles
 	pop {r4, pc}
 
-	thumb_func_start Obj14E_State1
-Obj14E_State1: @ 0x020e8ce4
+	thumb_func_start AutopilotPickup_State1
+AutopilotPickup_State1: @ 0x020e8ce4
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x11
@@ -5628,8 +5628,8 @@ ov00_data_020e8d1c: @ 0x020e8d1c
 ov00_data_020e8d20: @ 0x020e8d20
 	.word 0x00000119
 
-	thumb_func_start Obj14E_State2
-Obj14E_State2: @ 0x020e8d24
+	thumb_func_start AutopilotPickup_State2
+AutopilotPickup_State2: @ 0x020e8d24
 	push {r4, lr}
 	movs r1, #0x45
 	adds r4, r0, #0
@@ -5653,8 +5653,8 @@ ov00_data_020e8d48: @ 0x020e8d48
 ov00_data_020e8d4c: @ 0x020e8d4c
 	.word 0x00000119
 
-	thumb_func_start Obj14E_State3
-Obj14E_State3: @ 0x020e8d50
+	thumb_func_start AutopilotPickup_State3
+AutopilotPickup_State3: @ 0x020e8d50
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x11
@@ -5687,8 +5687,8 @@ Obj14E_State3: @ 0x020e8d50
 ov00_data_020e8d90: @ 0x020e8d90
 	.word 0x00000666
 
-	thumb_func_start Obj14E_Vfunc14
-Obj14E_Vfunc14: @ 0x020e8d94
+	thumb_func_start AutopilotPickup_Vfunc14
+AutopilotPickup_Vfunc14: @ 0x020e8d94
 	push {r4, r5, r6, lr}
 	sub sp, #0x20
 	adds r5, r0, #0
@@ -5781,7 +5781,7 @@ Obj14E_Vfunc14: @ 0x020e8d94
 	cmp r0, #0
 	beq .Lov00_020e8e58
 	adds r0, r6, #0
-	bl Obj14EEffect_SetStateHideBar
+	bl AutopilotEffect_SetStateHideBar
 .Lov00_020e8e58:
 	ldr r3, ov00_data_020e8ec8 @ =0x020f8058
 	adds r0, r5, #0
@@ -5842,8 +5842,8 @@ ov00_data_020e8ecc: @ 0x020e8ecc
 ov00_data_020e8ed0: @ 0x020e8ed0
 	.word 0x0000ffff
 
-	thumb_func_start Obj14E_OnRacerHit
-Obj14E_OnRacerHit: @ 0x020e8ed4
+	thumb_func_start AutopilotPickup_OnRacerHit
+AutopilotPickup_OnRacerHit: @ 0x020e8ed4
 	ldr r3, ov00_data_020e8edc @ =0x020f8050
 	ldm r3!, {r1, r2}
 	ldr r3, ov00_data_020e8ee0 @ =0x0200e569
@@ -5853,8 +5853,8 @@ ov00_data_020e8edc: @ 0x020e8edc
 ov00_data_020e8ee0: @ 0x020e8ee0
 	.word Object_SetState
 
-	thumb_func_start Obj14E_Place
-Obj14E_Place: @ 0x020e8ee4
+	thumb_func_start AutopilotPickup_Place
+AutopilotPickup_Place: @ 0x020e8ee4
 	push {r3, r4, lr}
 	sub sp, #0x2c
 	ldr r3, [r1]
@@ -5975,8 +5975,8 @@ ov00_data_020e8fd0: @ 0x020e8fd0
 ov00_data_020e8fd4: @ 0x020e8fd4
 	.word 0x00000733
 
-	thumb_func_start Obj14E_Draw
-Obj14E_Draw: @ 0x020e8fd8
+	thumb_func_start AutopilotPickup_Draw
+AutopilotPickup_Draw: @ 0x020e8fd8
 	push {r4, r5, lr}
 	sub sp, #0x44
 	adds r5, r0, #0
@@ -6045,8 +6045,8 @@ Obj14E_Draw: @ 0x020e8fd8
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj14EEffect_Start
-Obj14EEffect_Start: @ 0x020e9068
+	thumb_func_start AutopilotEffect_Start
+AutopilotEffect_Start: @ 0x020e9068
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -6141,7 +6141,7 @@ Obj14EEffect_Start: @ 0x020e9068
 	movs r1, #2
 	bl Sprite_SetFlags
 	adds r0, r4, #0
-	bl Obj14EEffect_GetRacer
+	bl AutopilotEffect_GetRacer
 	movs r1, #6
 	adds r5, r0, #0
 	bl Racer_StartBoost
@@ -6242,15 +6242,15 @@ ov00_data_020e9210: @ 0x020e9210
 ov00_data_020e9214: @ 0x020e9214
 	.word 0x027e0bc8
 
-	thumb_func_start Obj14EEffect_SetActive
-Obj14EEffect_SetActive: @ 0x020e9218
+	thumb_func_start AutopilotEffect_SetActive
+AutopilotEffect_SetActive: @ 0x020e9218
 	movs r1, #1
 	strb r1, [r0, #0x15]
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj14EEffect_Update
-Obj14EEffect_Update: @ 0x020e9220
+	thumb_func_start AutopilotEffect_Update
+AutopilotEffect_Update: @ 0x020e9220
 	push {r4, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -6311,8 +6311,8 @@ ov00_data_020e9290: @ 0x020e9290
 ov00_data_020e9294: @ 0x020e9294
 	.word 0x04000050
 
-	thumb_func_start Obj14EEffect_StateShowBar
-Obj14EEffect_StateShowBar: @ 0x020e9298
+	thumb_func_start AutopilotEffect_StateShowBar
+AutopilotEffect_StateShowBar: @ 0x020e9298
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x5e
@@ -6423,8 +6423,8 @@ ov00_data_020e9364: @ 0x020e9364
 ov00_data_020e9368: @ 0x020e9368
 	.word ov00_data_020f7fe8
 
-	thumb_func_start Obj14EEffect_StateTiming
-Obj14EEffect_StateTiming: @ 0x020e936c
+	thumb_func_start AutopilotEffect_StateTiming
+AutopilotEffect_StateTiming: @ 0x020e936c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x54]
@@ -6449,7 +6449,7 @@ Obj14EEffect_StateTiming: @ 0x020e936c
 	strh r1, [r0]
 .Lov00_020e9398:
 	adds r0, r4, #0
-	bl Obj14EEffect_GetRacer
+	bl AutopilotEffect_GetRacer
 	adds r0, r4, #0
 	adds r0, #0x5c
 	ldrh r0, [r0]
@@ -6530,11 +6530,11 @@ Obj14EEffect_StateTiming: @ 0x020e936c
 ov00_data_020e9438: @ 0x020e9438
 	.word ov00_data_020f7fe8
 
-	thumb_func_start Obj14EEffect_StateSuccess
-Obj14EEffect_StateSuccess: @ 0x020e943c
+	thumb_func_start AutopilotEffect_StateSuccess
+AutopilotEffect_StateSuccess: @ 0x020e943c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
-	bl Obj14EEffect_GetRacer
+	bl AutopilotEffect_GetRacer
 	adds r4, r0, #0
 	ldrb r0, [r5, #0x14]
 	cmp r0, #0
@@ -6660,11 +6660,11 @@ ov00_data_020e9538: @ 0x020e9538
 ov00_data_020e953c: @ 0x020e953c
 	.word 0x027e0ba8
 
-	thumb_func_start Obj14EEffect_StateHideBar
-Obj14EEffect_StateHideBar: @ 0x020e9540
+	thumb_func_start AutopilotEffect_StateHideBar
+AutopilotEffect_StateHideBar: @ 0x020e9540
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj14EEffect_GetRacer
+	bl AutopilotEffect_GetRacer
 	movs r0, #0x5e
 	ldrsh r1, [r4, r0]
 	subs r0, #0x64
@@ -6708,14 +6708,14 @@ Obj14EEffect_StateHideBar: @ 0x020e9540
 ov00_data_020e9598: @ 0x020e9598
 	.word 0x0000019a
 
-	thumb_func_start Obj14EEffect_StateFail
-Obj14EEffect_StateFail: @ 0x020e959c
+	thumb_func_start AutopilotEffect_StateFail
+AutopilotEffect_StateFail: @ 0x020e959c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r1, [r4, #0x14]
 	cmp r1, #0
 	beq .Lov00_020e95c6
-	bl Obj14EEffect_GetRacer
+	bl AutopilotEffect_GetRacer
 	bl Racer_CutBoost
 	ldr r0, [r4, #0x2c]
 	movs r1, #0x40
@@ -6763,18 +6763,18 @@ Obj14EEffect_StateFail: @ 0x020e959c
 	cmp r0, #0
 	bne .Lov00_020e9614
 	adds r0, r4, #0
-	bl Obj14EEffect_Finish
+	bl AutopilotEffect_Finish
 .Lov00_020e9614:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov00_data_020e9618: @ 0x020e9618
 	.word 0x0000019a
 
-	thumb_func_start Obj14EEffect_StateWaitBoost
-Obj14EEffect_StateWaitBoost: @ 0x020e961c
+	thumb_func_start AutopilotEffect_StateWaitBoost
+AutopilotEffect_StateWaitBoost: @ 0x020e961c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj14EEffect_GetRacer
+	bl AutopilotEffect_GetRacer
 	movs r1, #0x5e
 	ldrsh r2, [r4, r1]
 	subs r1, #0x64
@@ -6813,8 +6813,8 @@ ov00_data_020e9660: @ 0x020e9660
 ov00_data_020e9664: @ 0x020e9664
 	.word ov00_data_020f7fe8
 
-	thumb_func_start Obj14EEffect_StateEnd
-Obj14EEffect_StateEnd: @ 0x020e9668
+	thumb_func_start AutopilotEffect_StateEnd
+AutopilotEffect_StateEnd: @ 0x020e9668
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x24]
@@ -6833,27 +6833,27 @@ Obj14EEffect_StateEnd: @ 0x020e9668
 	pop {r4, pc}
 .Lov00_020e968c:
 	adds r0, r4, #0
-	bl Obj14EEffect_Finish
+	bl AutopilotEffect_Finish
 	pop {r4, pc}
 
-	thumb_func_start Obj14EEffect_Finish
-Obj14EEffect_Finish: @ 0x020e9694
+	thumb_func_start AutopilotEffect_Finish
+AutopilotEffect_Finish: @ 0x020e9694
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #2
 	bl Pause_HasFlags
 	cmp r0, #0
 	beq .Lov00_020e96b4
-	bl Obj0EC_GetInstance
+	bl PauseMenu_GetInstance
 	cmp r0, #0
 	beq .Lov00_020e96b4
 	movs r1, #0
 	ldr r2, ov00_data_020e9748 @ =0x00000333
 	adds r3, r1, #0
-	bl Obj0EC_SetSavedFade
+	bl PauseMenu_SetSavedFade
 .Lov00_020e96b4:
 	adds r0, r5, #0
-	bl Obj14EEffect_GetRacer
+	bl AutopilotEffect_GetRacer
 	adds r4, r0, #0
 	adds r1, r4, #0
 	adds r1, #0xc1
@@ -6929,8 +6929,8 @@ ov00_data_020e9750: @ 0x020e9750
 ov00_data_020e9754: @ 0x020e9754
 	.word 0x027e0bc8
 
-	thumb_func_start Obj14EEffect_RequestEnd
-Obj14EEffect_RequestEnd: @ 0x020e9758
+	thumb_func_start AutopilotEffect_RequestEnd
+AutopilotEffect_RequestEnd: @ 0x020e9758
 	ldr r1, ov00_data_020e9764 @ =0x020f7fe8
 	ldr r2, [r1, #0x20]
 	ldr r1, [r1, #0x24]
@@ -6940,8 +6940,8 @@ Obj14EEffect_RequestEnd: @ 0x020e9758
 ov00_data_020e9764: @ 0x020e9764
 	.word ov00_data_020f7fe8
 
-	thumb_func_start Obj14EEffect_SetStateHideBar
-Obj14EEffect_SetStateHideBar: @ 0x020e9768
+	thumb_func_start AutopilotEffect_SetStateHideBar
+AutopilotEffect_SetStateHideBar: @ 0x020e9768
 	ldr r1, ov00_data_020e9774 @ =0x020f7fe8
 	ldr r2, [r1, #0x18]
 	ldr r1, [r1, #0x1c]
@@ -6951,8 +6951,8 @@ Obj14EEffect_SetStateHideBar: @ 0x020e9768
 ov00_data_020e9774: @ 0x020e9774
 	.word ov00_data_020f7fe8
 
-	thumb_func_start Obj14EEffect_SetStateShowBar
-Obj14EEffect_SetStateShowBar: @ 0x020e9778
+	thumb_func_start AutopilotEffect_SetStateShowBar
+AutopilotEffect_SetStateShowBar: @ 0x020e9778
 	ldr r1, ov00_data_020e9784 @ =0x020f7fe8
 	ldr r2, [r1, #0x10]
 	ldr r1, [r1, #0x14]
@@ -6962,8 +6962,8 @@ Obj14EEffect_SetStateShowBar: @ 0x020e9778
 ov00_data_020e9784: @ 0x020e9784
 	.word ov00_data_020f7fe8
 
-	thumb_func_start Obj14EEffect_GetRacer
-Obj14EEffect_GetRacer: @ 0x020e9788
+	thumb_func_start AutopilotEffect_GetRacer
+AutopilotEffect_GetRacer: @ 0x020e9788
 	push {r3, r4}
 	ldr r4, ov00_data_020e97b4 @ =0x027e0c28
 	movs r3, #0
@@ -7010,16 +7010,16 @@ Obj14D_DeletingDtor: @ 0x020e97c4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj14E_Dtor
-Obj14E_Dtor: @ 0x020e97d8
+	thumb_func_start AutopilotPickup_Dtor
+AutopilotPickup_Dtor: @ 0x020e97d8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Obj0A1_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj14E_DeletingDtor
-Obj14E_DeletingDtor: @ 0x020e97e4
+	thumb_func_start AutopilotPickup_DeletingDtor
+AutopilotPickup_DeletingDtor: @ 0x020e97e4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Obj0A1_DtorBase
@@ -7046,8 +7046,8 @@ ov00_data_020e980c: @ 0x020e980c
 ov00_data_020e9810: @ 0x020e9810
 	.word Missile_Vfunc40
 
-	thumb_func_start thunk_Obj14E_Draw
-thunk_Obj14E_Draw: @ 0x020e9814
+	thumb_func_start thunk_AutopilotPickup_Draw
+thunk_AutopilotPickup_Draw: @ 0x020e9814
 	push {r2}
 	ldr r2, ov00_data_020e9828 @ =0xffffffb8
 	adds r0, r2, r0
@@ -7061,10 +7061,10 @@ thunk_Obj14E_Draw: @ 0x020e9814
 ov00_data_020e9828: @ 0x020e9828
 	.word 0xffffffb8
 ov00_data_020e982c: @ 0x020e982c
-	.word Obj14E_Draw
+	.word AutopilotPickup_Draw
 
-	thumb_func_start thunk_Obj14E_Vfunc14
-thunk_Obj14E_Vfunc14: @ 0x020e9830
+	thumb_func_start thunk_AutopilotPickup_Vfunc14
+thunk_AutopilotPickup_Vfunc14: @ 0x020e9830
 	push {r2}
 	ldr r2, ov00_data_020e9844 @ =0xffffff88
 	adds r0, r2, r0
@@ -7078,10 +7078,10 @@ thunk_Obj14E_Vfunc14: @ 0x020e9830
 ov00_data_020e9844: @ 0x020e9844
 	.word 0xffffff88
 ov00_data_020e9848: @ 0x020e9848
-	.word Obj14E_Vfunc14
+	.word AutopilotPickup_Vfunc14
 
-	thumb_func_start thunk_Obj14E_Draw_2
-thunk_Obj14E_Draw_2: @ 0x020e984c
+	thumb_func_start thunk_AutopilotPickup_Draw_2
+thunk_AutopilotPickup_Draw_2: @ 0x020e984c
 	push {r2}
 	ldr r2, ov00_data_020e9860 @ =0xffffff88
 	adds r0, r2, r0
@@ -7095,10 +7095,10 @@ thunk_Obj14E_Draw_2: @ 0x020e984c
 ov00_data_020e9860: @ 0x020e9860
 	.word 0xffffff88
 ov00_data_020e9864: @ 0x020e9864
-	.word Obj14E_Draw
+	.word AutopilotPickup_Draw
 
-	thumb_func_start thunk_Obj14E_Update
-thunk_Obj14E_Update: @ 0x020e9868
+	thumb_func_start thunk_AutopilotPickup_Update
+thunk_AutopilotPickup_Update: @ 0x020e9868
 	push {r2}
 	ldr r2, ov00_data_020e987c @ =0xffffff88
 	adds r0, r2, r0
@@ -7112,10 +7112,10 @@ thunk_Obj14E_Update: @ 0x020e9868
 ov00_data_020e987c: @ 0x020e987c
 	.word 0xffffff88
 ov00_data_020e9880: @ 0x020e9880
-	.word Obj14E_Update
+	.word AutopilotPickup_Update
 
-	thumb_func_start thunk_Obj14E_Init
-thunk_Obj14E_Init: @ 0x020e9884
+	thumb_func_start thunk_AutopilotPickup_Init
+thunk_AutopilotPickup_Init: @ 0x020e9884
 	push {r2}
 	ldr r2, ov00_data_020e9898 @ =0xffffff88
 	adds r0, r2, r0
@@ -7129,10 +7129,10 @@ thunk_Obj14E_Init: @ 0x020e9884
 ov00_data_020e9898: @ 0x020e9898
 	.word 0xffffff88
 ov00_data_020e989c: @ 0x020e989c
-	.word Obj14E_Init
+	.word AutopilotPickup_Init
 
-	thumb_func_start thunk_Obj14E_OnRacerHit
-thunk_Obj14E_OnRacerHit: @ 0x020e98a0
+	thumb_func_start thunk_AutopilotPickup_OnRacerHit
+thunk_AutopilotPickup_OnRacerHit: @ 0x020e98a0
 	push {r2}
 	ldr r2, ov00_data_020e98b4 @ =0xffffff88
 	adds r0, r2, r0
@@ -7146,7 +7146,7 @@ thunk_Obj14E_OnRacerHit: @ 0x020e98a0
 ov00_data_020e98b4: @ 0x020e98b4
 	.word 0xffffff88
 ov00_data_020e98b8: @ 0x020e98b8
-	.word Obj14E_OnRacerHit
+	.word AutopilotPickup_OnRacerHit
 
 	thumb_func_start Obj0D9_Init
 Obj0D9_Init: @ 0x020e98bc

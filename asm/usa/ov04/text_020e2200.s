@@ -1362,7 +1362,7 @@ ov04_data_020e2d30: @ 0x020e2d30
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov04_020e2d4e
-	bl Obj0EE_IsTypingDone
+	bl MessageBox_IsTypingDone
 	cmp r0, #0
 	bne .Lov04_020e2d4e
 	ldr r0, ov04_data_020e2de0 @ =0x000004a4
@@ -1407,7 +1407,7 @@ ov04_data_020e2d30: @ 0x020e2d30
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov04_020e2da6
-	bl Obj0EE_IsTypingDone
+	bl MessageBox_IsTypingDone
 	cmp r0, #0
 	beq .Lov04_020e2da6
 	ldr r0, ov04_data_020e2de8 @ =0x0000048c
@@ -1434,7 +1434,7 @@ ov04_data_020e2d30: @ 0x020e2d30
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov04_020e2dda
-	bl Obj0EE_IsTypingDone
+	bl MessageBox_IsTypingDone
 	cmp r0, #0
 	beq .Lov04_020e2dda
 	adds r0, r4, #0
@@ -1756,7 +1756,7 @@ CutsceneScene_ShowSubtitle: @ 0x020e2ff4
 	str r2, [r0]
 	ldr r0, [r5, r1]
 	adds r1, r4, #0
-	bl Obj0EE_SetText
+	bl MessageBox_SetText
 	movs r0, #0x9d
 	str r0, [sp]
 	ldr r0, ov04_data_020e307c @ =0x000004a4
@@ -1764,7 +1764,7 @@ CutsceneScene_ShowSubtitle: @ 0x020e2ff4
 	ldr r0, [r5, r0]
 	movs r2, #0x23
 	movs r3, #0xd0
-	bl Obj0EE_SetRect
+	bl MessageBox_SetRect
 	ldr r1, ov04_data_020e307c @ =0x000004a4
 	movs r2, #1
 	ldr r3, [r5, r1]
@@ -1777,7 +1777,7 @@ CutsceneScene_ShowSubtitle: @ 0x020e2ff4
 	adds r0, #0xb2
 	strb r2, [r0]
 	ldr r0, [r5, r1]
-	bl Obj0EE_ReleaseInput
+	bl MessageBox_ReleaseInput
 .Lov04_020e3076:
 	add sp, #8
 	pop {r3, r4, r5, pc}
@@ -1794,7 +1794,7 @@ CutsceneScene_IsSubtitleDone: @ 0x020e3084
 	ldr r0, [r0, r1]
 	cmp r0, #0
 	beq .Lov04_020e3094
-	bl Obj0EE_IsTypingDone
+	bl MessageBox_IsTypingDone
 	pop {r3, pc}
 .Lov04_020e3094:
 	movs r0, #1

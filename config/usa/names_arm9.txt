@@ -738,55 +738,55 @@
 0x02044a6c IconTextLabel_Dtor
 0x02044a9c IconTextLabel_DeletingDtor
 0x02044ae4 IconTextLabel_Update  # vtable 0x0209901C
-0x020466ac Obj12D_Dtor
-0x020466d8 Obj12D_DeletingDtor
-0x020467f8 Obj12D_Update  # vtable 0x02099288
+0x020466ac LobbyVehicle_Dtor
+0x020466d8 LobbyVehicle_DeletingDtor
+0x020467f8 LobbyVehicle_Update  # vtable 0x02099288
 0x0204aadc Obj0EF_Ctor  # factory type 0x0EF
 0x0204ab08 Obj0EF_Dtor
 0x0204ab30 Obj0EF_DeletingDtor
 0x0204ab74 Obj0EF_Update  # vtable 0x02099B04
-0x0204cde4 Obj0F2_Ctor  # factory type 0x0F2
-0x0204ce58 Obj0F2_Dtor
-0x0204cf20 Obj0F2_DeletingDtor
-0x0204d1cc Obj0F2_Update  # vtable 0x02099B78
+0x0204cde4 IconEditor_Ctor  # factory type 0x0F2
+0x0204ce58 IconEditor_Dtor
+0x0204cf20 IconEditor_DeletingDtor
+0x0204d1cc IconEditor_Update  # vtable 0x02099B78
 0x0204d850 Obj0F0_Ctor  # factory type 0x0F0
 0x0204d874 Obj0F0_Dtor
 0x0204d8ac Obj0F0_DeletingDtor
 0x0204d968 Obj0F0_Update  # vtable 0x02099C18
-0x0204dd5c Obj0ED_Dtor
-0x0204de10 Obj0ED_DeletingDtor
-0x0204df60 Obj0ED_Update  # vtable 0x02099C7C
+0x0204dd5c NameEntry_Dtor
+0x0204de10 NameEntry_DeletingDtor
+0x0204df60 NameEntry_Update  # vtable 0x02099C7C
 0x0204e784 Obj0F1_Ctor  # factory type 0x0F1
 0x0204e7a8 Obj0F1_Dtor
 0x0204e7d0 Obj0F1_DeletingDtor
 0x0204e834 Obj0F1_Update  # vtable 0x02099E64
-0x0204f0dc Obj0EC_Ctor  # factory type 0x0EC
-0x0204f178 Obj0EC_Dtor
-0x0204f1b8 Obj0EC_DeletingDtor
-0x0204f2b4 Obj0EC_Update  # vtable 0x02099FBC
+0x0204f0dc PauseMenu_Ctor  # factory type 0x0EC
+0x0204f178 PauseMenu_Dtor
+0x0204f1b8 PauseMenu_DeletingDtor
+0x0204f2b4 PauseMenu_Update  # vtable 0x02099FBC
 0x02050628 Obj0F5_Ctor  # factory types 0x0F5, 0x0F6
 0x0205064c Obj0F5_Dtor
 0x02050674 Obj0F5_DeletingDtor
 0x02050720 Obj0F5_Update  # vtable 0x02099FE8
-0x020507f0 Obj0F3_Ctor  # factory type 0x0F3
-0x02050870 Obj0F3_Dtor
-0x02050904 Obj0F3_DeletingDtor
-0x02050a34 Obj0F3_Update  # vtable 0x0209A0D0
-0x020517cc Obj0EE_Ctor  # factory type 0x0EE
-0x020518cc Obj0EE_Dtor
-0x0205192c Obj0EE_DeletingDtor
-0x02051a20 Obj0EE_Update  # vtable 0x0209A1B4
+0x020507f0 SoundRecorder_Ctor  # factory type 0x0F3
+0x02050870 SoundRecorder_Dtor
+0x02050904 SoundRecorder_DeletingDtor
+0x02050a34 SoundRecorder_Update  # vtable 0x0209A0D0
+0x020517cc MessageBox_Ctor  # factory type 0x0EE
+0x020518cc MessageBox_Dtor
+0x0205192c MessageBox_DeletingDtor
+0x02051a20 MessageBox_Update  # vtable 0x0209A1B4
 0x02052414 Obj047_Update  # vtable 0x0209A1DC
 0x0205258c Obj047_Dtor
 0x020525b8 Obj047_DeletingDtor
 0x02052668 Obj0F4_Dtor
 0x02052698 Obj0F4_DeletingDtor
 0x020527d0 Obj0F4_Update  # vtable 0x0209A250
-0x0205b5dc Obj110_Ctor  # factory type 0x110
-0x0205b638 Obj10F_Ctor  # factory type 0x10F
-0x0205b694 Obj10E_Ctor  # factory type 0x10E
-0x0205b6f8 Obj0FA_Ctor  # factory type 0x0FA
-0x0205b714 Obj0FB_Ctor  # factory type 0x0FB
+0x0205b5dc TajPickupChallenge_Ctor  # factory type 0x110
+0x0205b638 TajTargetChallenge_Ctor  # factory type 0x10F
+0x0205b694 TajRaceChallenge_Ctor  # factory type 0x10E
+0x0205b6f8 RemoteCar_Ctor  # factory type 0x0FA
+0x0205b714 RemoteHovercraft_Ctor  # factory type 0x0FB
 0x0205b74c Obj11B_Ctor  # factory type 0x11B
 0x0205b768 Obj11A_Ctor  # factory type 0x11A
 0x0205b868 Obj14B_Ctor  # factory type 0x14B
@@ -800,7 +800,7 @@
 0x0205b94c Obj118_Ctor  # factory type 0x118
 0x0205b968 Obj11D_Ctor  # factory type 0x11D
 0x0205b984 Obj14D_Ctor  # factory type 0x14D
-0x0205b9a0 Obj14E_Ctor  # factory type 0x14E
+0x0205b9a0 AutopilotPickup_Ctor  # factory type 0x14E
 0x0205ba18 Obj104_Ctor  # factory type 0x104
 0x0205ba34 Obj115_Ctor  # factory type 0x115
 0x0205ba60 Obj111_Ctor  # factory type 0x111
@@ -808,9 +808,9 @@
 0x0205ba98 Obj108_Ctor  # factory type 0x108
 0x0205bae4 Obj10C_Ctor  # factory type 0x10C
 0x0205bb00 Obj084_Ctor  # factory type 0x084
-0x0205bb38 Obj0ED_Ctor  # factory type 0x0ED
+0x0205bb38 NameEntry_Ctor  # factory type 0x0ED
 0x0205bb8c Obj12C_Ctor  # factory type 0x12C
-0x0205bba0 Obj12D_Ctor  # factory type 0x12D
+0x0205bba0 LobbyVehicle_Ctor  # factory type 0x12D
 0x0205bbbc Obj142_Ctor  # factory type 0x142
 0x0205bbd8 Obj13A_Ctor  # factory type 0x13A
 0x0205bbf4 Obj0F4_Ctor  # factory type 0x0F4
@@ -836,12 +836,12 @@
 0x0205c34c Obj094_Ctor  # factory types 0x094, 0x095, 0x096, 0x097, 0x098, 0x099
 0x0205c3b4 Obj068_Ctor  # factory types 0x068, 0x092
 0x0205c438 Obj088_Ctor  # factory types 0x088, 0x089, 0x08A
-0x0205c488 Obj0AF_Ctor  # factory type 0x0AF
+0x0205c488 CarveRock_Ctor  # factory type 0x0AF
 0x0205c4d8 Obj036_Ctor  # factory type 0x036
 0x0205c504 Obj052_Ctor  # factory types 0x052, 0x055
 0x0205c554 Obj002_Ctor  # factory types 0x002, 0x054
-0x0205c5b0 Obj0E7_Ctor  # factory type 0x0E7
-0x0205c620 Obj073_Ctor  # factory type 0x073
+0x0205c5b0 TrophyRaceEntrance_Ctor  # factory type 0x0E7
+0x0205c620 Taj_Ctor  # factory type 0x073
 0x0205c69c Obj02B_Ctor  # factory type 0x02B
 0x0205c6f0 Obj038_Ctor  # factory type 0x038
 0x0205c70c Obj03E_Ctor  # factory type 0x03E
@@ -863,7 +863,7 @@
 0x0205caf8 Obj059_Ctor  # factory type 0x059
 0x0205cb0c Obj0A5_Ctor  # factory type 0x0A5
 0x0205cb28 Obj0D5_Ctor  # factory type 0x0D5
-0x0205cb60 Obj0B4_Ctor  # factory type 0x0B4
+0x0205cb60 MagicLamp_Ctor  # factory type 0x0B4
 0x0205cba4 Obj0AD_Ctor  # factory type 0x0AD
 0x0205cc18 Obj048_Ctor  # factory types 0x048, 0x049, 0x04A
 0x0205cc88 Obj0BF_Ctor  # factory type 0x0BF
@@ -873,38 +873,38 @@
 0x0205cdc8 Obj061_Ctor  # factory type 0x061
 0x0205ce70 Obj042_Ctor  # factory type 0x042
 0x0205ce8c Obj0BC_Ctor  # factory type 0x0BC
-0x0205cee0 Obj0E0_Ctor  # factory type 0x0E0
+0x0205cee0 TT_Ctor  # factory type 0x0E0
 0x0205cf88 Obj05A_Ctor  # factory type 0x05A
-0x0205cfa4 Obj05F_Ctor  # factory type 0x05F
+0x0205cfa4 ShapePuzzle_Ctor  # factory type 0x05F
 0x0205cff4 Obj0D9_Ctor  # factory type 0x0D9
-0x0205d02c Obj074_Ctor  # factory type 0x074
-0x0205d07c Obj075_Ctor  # factory type 0x075
+0x0205d02c BattleEgg_Ctor  # factory type 0x074
+0x0205d07c TussleToken_Ctor  # factory type 0x075
 0x0205d0e4 Obj151_Ctor  # factory type 0x151
 0x0205d118 Obj0C3_Ctor  # factory type 0x0C3
 0x0205d134 Obj0FF_Ctor  # factory type 0x0FF
-0x0205d158 Obj0E3_Ctor  # factory type 0x0E3
-0x0205d1e4 Obj0E4_Ctor  # factory type 0x0E4
-0x0205d250 Obj0E5_Ctor  # factory type 0x0E5
-0x0205d29c Obj0E2_Ctor  # factory type 0x0E2
-0x0205d2e8 Obj0DE_Ctor  # factory type 0x0DE
-0x0205d334 Obj0DF_Ctor  # factory type 0x0DF
-0x0205d3a0 Obj152_Ctor  # factory types 0x152, 0x153
-0x0205d3d4 Obj154_Ctor  # factory type 0x154
-0x0205d3f8 Obj155_Ctor  # factory type 0x155
+0x0205d158 TrickyBoss_Ctor  # factory type 0x0E3
+0x0205d1e4 BubblerBoss_Ctor  # factory type 0x0E4
+0x0205d250 SmokeyBoss_Ctor  # factory type 0x0E5
+0x0205d29c BlueyBoss_Ctor  # factory type 0x0E2
+0x0205d2e8 WizpigBoss_Ctor  # factory type 0x0DE
+0x0205d334 WizpigRocketBoss_Ctor  # factory type 0x0DF
+0x0205d3a0 TouchPathControl_Ctor  # factory types 0x152, 0x153
+0x0205d3d4 NullTouchControl_Ctor  # factory type 0x154
+0x0205d3f8 TouchSteerControl_Ctor  # factory type 0x155
 0x0205d42c Obj156_Ctor  # factory types 0x156, 0x157
 0x0205d504 Obj158_Ctor  # factory type 0x158
 0x0205d550 Obj159_Ctor  # factory type 0x159
 0x0205d56c Obj15A_Ctor  # factory type 0x15A
-0x0205d594 Obj0E6_Ctor  # factory type 0x0E6
+0x0205d594 ElectricHazard_Ctor  # factory type 0x0E6
 0x0205d5cc Obj0DB_Ctor  # factory type 0x0DB
-0x0205d628 Obj15B_Ctor  # factory type 0x15B
+0x0205d628 RocketExhaust_Ctor  # factory type 0x15B
 0x0205d644 Obj15C_Ctor  # factory type 0x15C
 0x0205d660 Obj0B3_Ctor  # factory type 0x0B3
 0x0205d67c Obj11C_Ctor  # factory type 0x11C
 0x0205d6a8 Obj11E_Ctor  # factory type 0x11E
-0x0205e010 Obj0E6_Dtor
-0x0205e038 Obj0E6_DeletingDtor
-0x0205e23c Obj0E6_Update  # vtable 0x0209D6BC
+0x0205e010 ElectricHazard_Dtor
+0x0205e038 ElectricHazard_DeletingDtor
+0x0205e23c ElectricHazard_Update  # vtable 0x0209D6BC
 0x0205e2f8 Obj159_Update  # vtable 0x0209D700
 0x0205e484 Obj159_Dtor
 0x0205e490 Obj159_DeletingDtor
@@ -1021,14 +1021,14 @@
 0x02042ee0 Obj05C_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x02042c34 KeyPickup_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x0205e28c Obj159_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x0205e068 Obj0E6_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x0205e068 ElectricHazard_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x02026a78 Obj038_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x0205099c Obj0F3_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x0205099c SoundRecorder_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x0204ab60 Obj0EF_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x0204d180 Obj0F2_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x0204d180 IconEditor_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x0204d924 Obj0F0_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x0204e800 Obj0F1_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x0204f200 Obj0EC_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x0204f200 PauseMenu_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020506a4 Obj0F5_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x0202f0d4 Obj11B_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x0202e7fc thunk_Mine_OnRacerHit  # this-adjusting thunk (interface at +0xA4)
@@ -1047,8 +1047,8 @@
 0x02023770 Obj118_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020428c8 Obj11D_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x02042ad4 Obj111_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x0204decc Obj0ED_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x0204670c Obj12D_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x0204decc NameEntry_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x0204670c LobbyVehicle_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020526cc Obj0F4_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x0205232c Obj047_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x02021c74 thunk_Obj093_OnRacerHit  # this-adjusting thunk (interface at +0xA4)
@@ -1254,8 +1254,8 @@
 0x0204307c thunk_Obj05C_Draw  # this -= 0x48, then the draw method
 0x02042d94 KeyPickup_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x02042ec4 thunk_KeyPickup_Draw  # this -= 0x48, then the draw method
-0x0205e26c Obj0E6_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x0205e270 thunk_Obj0E6_Draw  # this -= 0x48, then the draw method
+0x0205e26c ElectricHazard_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x0205e270 thunk_ElectricHazard_Draw  # this -= 0x48, then the draw method
 0x0200f4a4 DrawObject_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x0200f564 thunk_DrawObject_Draw  # this -= 0x48, then the draw method
 0x02029d9c Obj0F7_Draw  # secondary (+0x48) vtable slot 0 via thunk
@@ -3012,34 +3012,34 @@
 0x02033d4c MineB_State2
 0x02033fac thunk_MineB_Draw_2
 0x02033fc8 thunk_MineB_Update
-0x0204684c Obj12D_State1
-0x02046870 Obj12D_State2
-0x02046884 Obj12D_Callback1
-0x02046984 Obj12D_State3
+0x0204684c LobbyVehicle_State1
+0x02046870 LobbyVehicle_State2
+0x02046884 LobbyVehicle_Callback1
+0x02046984 LobbyVehicle_State3
 0x02047cfc RootScene_Callback1
 0x02047d18 RootScene_Callback2
 0x02047d2c RootScene_Callback3
 0x02047d58 RootScene_Callback4
 0x02047d7c RootScene_Callback5
-0x0204d398 Obj0F2_State1
-0x0204e35c Obj0ED_State1
-0x0204e474 Obj0ED_State2
-0x0204fc84 Obj0EC_State1
-0x0204fd28 Obj0EC_State2
-0x0204fe64 Obj0EC_State3
-0x02050020 Obj0EC_State4
-0x020501c8 Obj0EC_State5
-0x02050510 Obj0EC_State6
-0x02050d20 Obj0F3_State1
-0x02050ef8 Obj0F3_State2
-0x02051030 Obj0F3_State3
-0x020511f4 Obj0F3_State4
-0x02051478 Obj0F3_State5
-0x0205151c Obj0F3_State6
-0x020515b8 Obj0F3_State7
-0x020515f4 Obj0F3_State8
-0x02051630 Obj0F3_State9
-0x0205175c Obj0F3_State10
+0x0204d398 IconEditor_State1
+0x0204e35c NameEntry_State1
+0x0204e474 NameEntry_State2
+0x0204fc84 PauseMenu_State1
+0x0204fd28 PauseMenu_State2
+0x0204fe64 PauseMenu_State3
+0x02050020 PauseMenu_State4
+0x020501c8 PauseMenu_State5
+0x02050510 PauseMenu_State6
+0x02050d20 SoundRecorder_State1
+0x02050ef8 SoundRecorder_State2
+0x02051030 SoundRecorder_State3
+0x020511f4 SoundRecorder_State4
+0x02051478 SoundRecorder_State5
+0x0205151c SoundRecorder_State6
+0x020515b8 SoundRecorder_State7
+0x020515f4 SoundRecorder_State8
+0x02051630 SoundRecorder_State9
+0x0205175c SoundRecorder_State10
 0x02053054 Obj0F4_State1
 0x020530b0 Obj0F4_State2
 0x02055900 HudElement_HandleMessage
@@ -3058,12 +3058,12 @@
 0x02058d30 Minimap_Callback1
 0x02058d80 Minimap_Callback2
 0x0205d6fc Obj047Collider_CallOwnerVfunc10
-0x0205d730 Obj0E0_Callback1
+0x0205d730 TT_Callback1
 # thunks and address-taken handlers (tools/classnames.py)
 0x0200be6c NetSession_GetLinkLevel
 0x020153ec thunk_TextSprite_DrawTyped
 0x02024294 thunk_Obj044_Callback1
-0x020500c0 Obj0EC_State7
+0x020500c0 PauseMenu_State7
 #
 0x0204acb4 DataBrowser_Ctor  # browser for saved custom data: ERASE / FAVORITE / SEND / SEND ALL / PLAY SFX
 0x0204b388 DataBrowser_Dtor
@@ -3094,7 +3094,7 @@
 0x0205c810 Obj09D_Ctor  # factory type 0x09D
 0x0205c9e8 Obj0BA_Ctor  # factory type 0x0BA
 0x0205cd04 Obj109_Ctor  # factory type 0x109
-0x0205b730 Obj0FC_Ctor  # factory type 0x0FC (behind a condition)
+0x0205b730 RemotePlane_Ctor  # factory type 0x0FC (behind a condition)
 0x0205c1b0 Obj03F_Ctor2  # second constructor of the same class (the factory picks one of two)
 0x0205d4b0 Obj0B2_Ctor  # factory type 0x0B2
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
@@ -3162,7 +3162,7 @@
 0x0202c8c0 Obj144Base_Dtor
 0x0202c8cc Obj144Base_DeletingDtor
 0x0202fe58 Obj094_Init
-0x020519f0 Obj0EE_Init
+0x020519f0 MessageBox_Init
 0x02021a44 Obj093_OnRacerHit  # (object, racer index): a racer touched the object
 0x020288d8 BubbleTrap_OnRacerHit  # (object, racer index): a racer touched the object
 0x0202b52c Obj068_OnRacerHit  # (object, racer index): a racer touched the object
@@ -3199,14 +3199,14 @@
 0x0202f7b8 thunk_OilSlick_Init
 0x0202f80c thunk_OilSlickB_Init
 0x02033fe4 thunk_MineB_Init
-0x02051d00 Obj0EE_State1
-0x02052028 Obj0EE_State2
+0x02051d00 MessageBox_State1
+0x02052028 MessageBox_State2
 #
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
 0x020284c0 Obj03BBase_Dtor
 0x020284cc Obj03BBase_DeletingDtor
-0x0205d6c4 Obj152Base_DeletingDtor
-0x0205d6d8 Obj152Base_Dtor
+0x0205d6c4 TouchControl_DeletingDtor
+0x0205d6d8 TouchControl_Dtor
 0x02033610 ShakeProp_Update  # ModelTrigger subclass (vtable 0x020977D0): hub prop shaken with the stylus (reward after 10 rubs), base of Obj03F
 0x020336ac ShakeProp_Dtor
 0x020336b8 ShakeProp_DeletingDtor
@@ -3263,7 +3263,7 @@
 0x0202e544 Obj02F_DtorBase
 0x0202fb74 Obj0A1_DtorBase
 0x0202ca5c Obj0F8_DtorBase
-0x0202c900 Obj0F8_Ctor2  # the constructor Obj0FB and Obj0FE derive from
+0x0202c900 Obj0F8_Ctor2  # the constructor RemoteHovercraft and Obj0FE derive from
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
 0x02026560 Obj057_Init
 # thunks and address-taken handlers (tools/classnames.py)
@@ -3458,8 +3458,8 @@
 0x0203cc04 Racer_Vfunc54
 0x02052514 Obj047_Vfunc14
 0x0205251c Obj047_Vfunc1C
-0x0205d6e4 Obj152Base_Vfunc50
-0x0205d6e8 Obj152Base_Vfunc3C
+0x0205d6e4 TouchControl_Vfunc50
+0x0205d6e8 TouchControl_Vfunc3C
 #
 # thunks and address-taken handlers (tools/classnames.py)
 0x01fff800 Collision_FilterRequire20000
@@ -3475,7 +3475,7 @@
 0x02038e54 Racer_VfuncC8Impl
 0x0203cf38 thunk_Racer_Draw
 #
-0x0205229c Obj0EEB_Dtor  # vtable 0x0209A18C: a subclass of Obj0EE that no constructor stores (unused)
+0x0205229c Obj0EEB_Dtor  # vtable 0x0209A18C: a subclass of MessageBox that no constructor stores (unused)
 0x020522b8 Obj0EEB_DeletingDtor
 0x0203401c Racer_GetStatModifiers  # (racer, kind 0-13) -> 0x18-byte s16 modifier block from table 0x02097C70[info(+0xBC)->0x24]; for vfunc 0x3C
 0x020340b4 Racer_StartBoost  # (racer, kind): +0x808 = &0x02097FA4[kind*0x1C], +0x80C timer = def[4], +0x84C = kind, vfunc 0x5C(1)
@@ -3509,7 +3509,7 @@
 0x02036964 Racer_StartAutopilotToNode  # (racer, node): Racer_StartAutopilot(1), +0x1DC = node (path node slot of vfunc 0x8C), control mode 6
 0x02036980 Racer_SetField880  # (racer, obj): +0x880 = obj, +0x888 = 1; BossScene_SpawnObjects passes the object it spawned (or 0)
 0x02036990 Racer_UpdateEffect800  # calls vfunc 4 of the heap object at +0x800; deletes it and clears +0x800 when its +0x15 byte is 0
-0x020369c0 Racer_SetEffect800  # (racer, p): +0x800 = p; Obj14F/Obj14E attach a 0x34-byte controller (ctor func_0203da84)
+0x020369c0 Racer_SetEffect800  # (racer, p): +0x800 = p; Obj14F/AutopilotPickup attach a 0x34-byte controller (ctor func_0203da84)
 0x020369c8 Racer_CreateAmmoHud  # local player and +0x806 clear: creates HUD element 0x15 at (0x28, 0xAF), sets +0x806
 0x02036a00 Racer_RemoveAmmoHud  # local player and +0x806 set: Hud_Remove(0x15), clears +0x806
 0x02036a2c Racer_ShowAmmoHud  # (racer, count): local player: creates HUD 0x15 if needed, sends it count (msg 0) and show (msg 3)
@@ -3655,7 +3655,7 @@
 0x01ffa63c WaterPatch_GetDetailMode  # (patch, pos): 0 if pos is over 7.0 outside the patch rect (cells 1.2), else 2 if x-dominant, 1
 0x01ffa748 WaterPatch_Draw  # (patch, camPos, .., geom buffer): far = one textured quad, near = height grid from the wave sim as strips
 0x01ffb0cc Object_GetRotationXYZ  # (obj, &x, &y, &z) from +0x38
-0x01ffb0e0 Object_GetYawToPoint  # (obj, point): yaw of (pos - point) via Math_Atan2 helper func_01ffbe28; used by Obj073 states
+0x01ffb0e0 Object_GetYawToPoint  # (obj, point): yaw of (pos - point) via Math_Atan2 helper func_01ffbe28; used by Taj states
 0x01ffb1bc Math_LerpSinQuarter  # (a, b, t): Math_Lerp with t replaced by sin(t * 90 deg) from the table 0x0208DE00 (ease out)
 0x01ffb1e4 Math_LerpSinHalf  # (a, b, t): Math_Lerp with t replaced by sin(t * 180 deg): a -> b -> a
 0x01ffb2d0 Math_ModFast  # (x, n): x & (n-1) when n is a power of two, else hardware remainder
@@ -3729,9 +3729,9 @@
 0x0203044c Obj094_AddToMinimap  # Minimap_AddObject(this, s16 +0xF0, s16 +0xF2) unless either is -1; Obj093/Obj068/Obj094 Init
 0x0203046c Obj094_RemoveFromMinimap  # Minimap_RemoveObject unless s16 +0xF0 or +0xF2 is -1; from Obj068_State4
 0x02030544 thunk_Obj0A1_OnRacerHit  # this -= 0x78, then func_0202fd2c; slot 0 of the +0x78 interface vtable
-0x02030560 Obj0F9_Ctor2  # same body as Obj0F9_Ctor; the constructor Obj0FC and Obj0FF derive from
-0x0203090c Obj0F9_DtorBase  # same body as Obj0F9_Dtor (frees textures +0x8BC/+0x8C8, Sound_Stop); called by Obj0FC/Obj0FF destructors
-0x02031c44 Obj152Base_Vfunc2C  # returns 0; only reference is offset 0x2C of the Obj152Base vtable 0x0209D584
+0x02030560 Obj0F9_Ctor2  # same body as Obj0F9_Ctor; the constructor RemotePlane and Obj0FF derive from
+0x0203090c Obj0F9_DtorBase  # same body as Obj0F9_Dtor (frees textures +0x8BC/+0x8C8, Sound_Stop); called by RemotePlane/Obj0FF destructors
+0x02031c44 TouchControl_Vfunc2C  # returns 0; only reference is offset 0x2C of the TouchControl vtable 0x0209D584
 0x02031e34 Obj0F9_HasGroundContact  # contact bytes +0x583 or +0x586 nonzero; from Obj0F9_VfuncB0
 0x02031ecc Obj0F9_DrawPropeller  # billboard texture +0x8B0 (asset 0xDF4) at model attach point 2, 3-frame cycle +0xC74; probably the propeller
 0x02031fb0 Obj0F9_DrawRetractingSprites  # 2 billboards (textures +0x8BC/+0x8C8) at attach points from 0x0208CA80, offset +0xC98, size +0xC9C
@@ -3761,12 +3761,12 @@
 0x02033ea4 MineB_Explode  # spawns 0x11A at its position, +0xD4 |= 1, Minimap_RemoveObject, Object_Destroy, TrapList_Remove; from OnRacerHit
 0x02028c10 BubbleTrap_State3  # state handler (pmf table 0x02096C30): veneer that jumps to BubbleTrap_Pop
 0x02028c18 BubbleTrap_Pop  # SE_bal_pop, spawns Obj11C, destroy, minimap/TrapList remove, stops sound +0x118; also vtable slot 0x5C
-0x02028e58 Obj0F7_Ctor2  # same body as Obj0F7_Ctor (vtables 0x02096D4C/0x02096D78); called by Obj0FA_Ctor, Obj0FD_Ctor
+0x02028e58 Obj0F7_Ctor2  # same body as Obj0F7_Ctor (vtables 0x02096D4C/0x02096D78); called by RemoteCar_Ctor, Obj0FD_Ctor
 0x0202922c Obj0F7_UpdateSkidMarks  # local player: wheels on ground (+0x583) add points to the 4 trails +0x8F8 when braking/sliding/landing
 0x020294f8 Obj0F7_UpdateWheels  # per wheel: +0x644 eases 1.0..1.5 by contact +0x624; spin +0x8E0 from speed +0xF0, accel +0x174, brake +0x175
 0x02029b4c Obj0F7_UpdateObj113Emitter  # Obj113 at +0x250 (local player's): mode by contacts +0x624/+0x628, points from attach 7 and 6
 0x02029c58 Obj0F7_AddWheelAngle  # (this, wheel, delta): +0x8E0[wheel] += delta
-0x02029d38 Obj0F7_DtorBase  # same body as Obj0F7_Dtor (sounds +0x1048/+0x1058, 4 textures +0x8B0); called by Obj0FA/Obj0FD dtors
+0x02029d38 Obj0F7_DtorBase  # same body as Obj0F7_Dtor (sounds +0x1048/+0x1058, 4 textures +0x8B0); called by RemoteCar/Obj0FD dtors
 0x02029f34 Obj0F7_InitWheelTextures  # asset 0x501 into the 4 textures at +0x8B0, +0x644[i] = 1.0; from Obj0F7_Vfunc7C
 0x02029f90 Obj0F7_DrawWheels  # 4 billboards at attach points of table 0x0208CA30: textures +0x8B0, frame from +0x8E0[i], scale +0x644[i]
 0x0202a0a8 Obj0F7_AISteerToward  # vtable slot 0x34 (target): heading error vs +0x164 -> flags +0x174/+0x175 accel/brake, +0x17B/+0x17C turn
@@ -4004,23 +4004,23 @@
 0x020436ac PaintCanvas_FillCell  # (canvas, x, y): PaintTile_FillCell in the current colour +0x38
 0x020436dc PaintCanvas_GetPixel  # (canvas, x, y): Tiled4bpp_GetPixel in the tile; used by the flood fill func_02043818
 0x02043714 PaintCanvas_PlotPixel  # (canvas, x, y): colour +0x38; if +0x42 set, does not overwrite colour +0x3A
-0x0204d9a4 Obj0F0_ClearCanvas  # fills the touch-paint canvas at +0x54 with colour 0 (func_02043608); Obj0F0 on touch release; Obj0AF too
+0x0204d9a4 Obj0F0_ClearCanvas  # fills the touch-paint canvas at +0x54 with colour 0 (func_02043608); Obj0F0 on touch release; CarveRock too
 0x0204d9b0 ProgressPanel_Init  # (panel, spriteList, prio): adventure-progress sprites: balloons, +0x28 count, 4+4 slot icons, 4x4 medals
 0x0204dc60 ProgressPanel_Dtor  # removes the panel's sprites (+0x8..+0x14, +0x18/+0x28/+0x38/+0x48/+0x58 arrays); returns this
 0x0204dd28 ProgressPanel_SetBalloonCount  # (panel, n): recreates the number text at +0x14 (0x87,0xA0); CutBalloonWin_Run
-0x0204df80 Obj0ED_CreateKeySprites  # name-entry keyboard: 3 button labels (table +0x1F0, Text_Get) and 36 key chars (+0x1EC)
-0x0204e098 Obj0ED_ShowName  # (this, wstr): copies name to +0x1B0, text sprite +0x1AC padded with '-' to 10 chars
-0x0204e12c Obj0ED_DrawKeyBackgrounds  # stamps sprite +0x1CC at each button pos and +0x1C8 at each key pos (func_0201354c)
-0x0204e17c Obj0ED_HandleTouch  # touch hit-test: buttons 0 backspace / 1 space / 2 confirm, else key char -> AddChar
-0x0204e25c Obj0ED_Backspace  # removes last char of the name; Sound_PlayButton3, Sound_PlayFail when empty
-0x0204e2b0 Obj0ED_AddSpace  # appends ' ' unless the name is empty (fail sound)
-0x0204e2d0 Obj0ED_Confirm  # name empty -> fail sound; else Obj0ED_Close + select sound
-0x0204e2ec Obj0ED_Close  # unless +0x1D1 done: +0x56 = 0, state -> Obj0ED_State3; also WishesScene_NameEntryUpdate
-0x0204e310 Obj0ED_AddChar  # (this, ch): appends ch when name shorter than 10 chars, else fail sound
-0x0204e63c Obj0ED_State3  # closing: fade out, remove key/button sprites, restore BG (+0x1D4), set +0x1D0 finished
-0x0204e750 Obj0ED_SetName  # tail call to Obj0ED_ShowName; WishesScene_NameEntryEnter
-0x0204e758 Obj0ED_GetName  # returns this+0x1B0 (entered name wstring); Wishes / Wifi name-entry states
-0x0204e760 Obj0ED_SetLayout  # stores +0x1DC/+0x1E0/+0x1E4 (name text pos) and key table +0x1EC, button table +0x1F0
+0x0204df80 NameEntry_CreateKeySprites  # name-entry keyboard: 3 button labels (table +0x1F0, Text_Get) and 36 key chars (+0x1EC)
+0x0204e098 NameEntry_ShowName  # (this, wstr): copies name to +0x1B0, text sprite +0x1AC padded with '-' to 10 chars
+0x0204e12c NameEntry_DrawKeyBackgrounds  # stamps sprite +0x1CC at each button pos and +0x1C8 at each key pos (func_0201354c)
+0x0204e17c NameEntry_HandleTouch  # touch hit-test: buttons 0 backspace / 1 space / 2 confirm, else key char -> AddChar
+0x0204e25c NameEntry_Backspace  # removes last char of the name; Sound_PlayButton3, Sound_PlayFail when empty
+0x0204e2b0 NameEntry_AddSpace  # appends ' ' unless the name is empty (fail sound)
+0x0204e2d0 NameEntry_Confirm  # name empty -> fail sound; else NameEntry_Close + select sound
+0x0204e2ec NameEntry_Close  # unless +0x1D1 done: +0x56 = 0, state -> NameEntry_State3; also WishesScene_NameEntryUpdate
+0x0204e310 NameEntry_AddChar  # (this, ch): appends ch when name shorter than 10 chars, else fail sound
+0x0204e63c NameEntry_State3  # closing: fade out, remove key/button sprites, restore BG (+0x1D4), set +0x1D0 finished
+0x0204e750 NameEntry_SetName  # tail call to NameEntry_ShowName; WishesScene_NameEntryEnter
+0x0204e758 NameEntry_GetName  # returns this+0x1B0 (entered name wstring); Wishes / Wifi name-entry states
+0x0204e760 NameEntry_SetLayout  # stores +0x1DC/+0x1E0/+0x1E4 (name text pos) and key table +0x1EC, button table +0x1F0
 0x0204e860 Obj0F1_State1  # slide-in: sprite +0x54 (0xB41) moves up 2px/frame to y 0xAE, then State2; Obj0F1 spawned by Obj05B/Obj061
 0x0204e8a0 Obj0F1_State2  # empty (shown, idle)
 0x0204e8a4 Obj0F1_State3  # slide-out: sprite moves down to y 0xCE then +0x58 = 1; set on Obj0F1 by Obj05B/Obj061 (ov01)
@@ -4040,30 +4040,30 @@
 0x0204ec8c NameTagList_Add  # (text, obj, icon, yOffset) into a free slot; RaceScene_CreateHud for online players' racers
 0x0204ecd4 NameTagList_RemoveForObject  # releases the tag tracking obj; Racer_Deactivate
 0x0204ed20 NameTagList_Update  # project, line-of-sight (one per frame), sort by depth, show nearest 2, place without overlap
-0x0204ef74 NameTagList_HideAll  # sets hidden flag and hides every tag; pause menu Obj0EC_State7
-0x0204efac NameTagList_Unhide  # clears the hidden flag when byte 0x02099E84 is set; Obj0EC_State5
+0x0204ef74 NameTagList_HideAll  # sets hidden flag and hides every tag; pause menu PauseMenu_State7
+0x0204efac NameTagList_Unhide  # clears the hidden flag when byte 0x02099E84 is set; PauseMenu_State5
 0x0204efc4 NameTagList_Draw  # draw hook vtable 0x02099E90 slot 0: ortho display list of the tags' leader triangles
 0x0204f0b8 NameTagList_Vfunc04  # draw hook vtable 0x02099E90 slot 1: returns 0
 0x0204f0bc NameTagList_StaticDtor  # registered global dtor: destroys the 8-tag array
 0x0204f0d4 BillboardSprite_Ctor  # sets +0 (model) = 0; member Missile+0x78 / Trap+0xFC later set up by func_02011194
-0x0204f39c Obj0EC_SetEnabled  # pause menu: (this, on): on -> +0x56 = 8, State1 (wait for START); off -> +0x56 = 0, State8
-0x0204f3d0 Obj0EC_AddMenuItem  # (this, textId): text sprite into +0x94[+0xB4++], recentres all items
-0x0204f450 Obj0EC_ClearMenu  # removes item, cursor (+0xA8/+0xAC) and statistics (+0xC8/+0xF0 x10) sprites
-0x0204f4fc Obj0EC_GetItemY  # (this, idx): y of menu item idx, centred on item count (0xAD on page 5)
-0x0204f530 Obj0EC_DrawItemBackgrounds  # creates sprite +0xA4 (0xD0B) once and stamps it behind every menu item
-0x0204f5a0 Obj0EC_SelectItem  # (this, idx): per page (+0xB6) action: sub-page via RequestPage or exit states (State4)
-0x0204f754 Obj0EC_UpdateCursorPos  # puts cursor arrow sprites +0xA8/+0xAC at x 0x28/0xD8 on item +0xB5
-0x0204f798 Obj0EC_SetCursor  # (this, idx): +0xB5 = idx, creates the two arrow sprites (0xD0C) if needed
-0x0204f7fc Obj0EC_BuildPage  # (this, page): items by page (text 0xCE5.., 0x12EA, 0x14CB; Yes/No 0xCE8/0xCE9 + prompt)
-0x0204f934 Obj0EC_RequestPage  # (this, page): pending page +0xB7 (built by Update), removes prompt +0xB0, ClearMenu
-0x0204f95c Obj0EC_ShowPrompt  # (this, textId): word-wrapped question text at +0xB0 centred at (0x80,0x32)
-0x0204f9c8 Obj0EC_SignalObj10E  # finds object 0x10E/0x110/0x10F (FindByHandle) and sets its +0xAC = 1; page 7 item 0
-0x0204fa0c Obj0EC_ShowStatistics  # page 5: 10 labels (text 0xD27..0xD30) with Progress +0x40..+0x54, +0x66, +0x68 values
-0x0204fc70 Obj0EC_SetSavedFade  # (this, target, step, screen): +0xC0[screen] = target, +0xC4 = step (restored on resume)
-0x0204fc80 Obj0EC_State8  # empty: pause disabled (Obj0EC_SetEnabled off); f_0203f734 compares against it
-0x0204fc98 Obj0EC_Open  # opens the pause menu unless func_0203f8a8: +0x56 = 0x2FFF, State7, sound 0x11E SE_select1
-0x02050604 Obj0EC_SetEnabledGlobal  # Obj0EC_SetEnabled on the instance at 0x020D27B0+4 if any; scene ctors/callbacks
-0x0205061c Obj0EC_GetInstance  # returns the pause menu instance pointer at 0x020D27B0+4 (set by Obj0EC_Ctor)
+0x0204f39c PauseMenu_SetEnabled  # pause menu: (this, on): on -> +0x56 = 8, State1 (wait for START); off -> +0x56 = 0, State8
+0x0204f3d0 PauseMenu_AddMenuItem  # (this, textId): text sprite into +0x94[+0xB4++], recentres all items
+0x0204f450 PauseMenu_ClearMenu  # removes item, cursor (+0xA8/+0xAC) and statistics (+0xC8/+0xF0 x10) sprites
+0x0204f4fc PauseMenu_GetItemY  # (this, idx): y of menu item idx, centred on item count (0xAD on page 5)
+0x0204f530 PauseMenu_DrawItemBackgrounds  # creates sprite +0xA4 (0xD0B) once and stamps it behind every menu item
+0x0204f5a0 PauseMenu_SelectItem  # (this, idx): per page (+0xB6) action: sub-page via RequestPage or exit states (State4)
+0x0204f754 PauseMenu_UpdateCursorPos  # puts cursor arrow sprites +0xA8/+0xAC at x 0x28/0xD8 on item +0xB5
+0x0204f798 PauseMenu_SetCursor  # (this, idx): +0xB5 = idx, creates the two arrow sprites (0xD0C) if needed
+0x0204f7fc PauseMenu_BuildPage  # (this, page): items by page (text 0xCE5.., 0x12EA, 0x14CB; Yes/No 0xCE8/0xCE9 + prompt)
+0x0204f934 PauseMenu_RequestPage  # (this, page): pending page +0xB7 (built by Update), removes prompt +0xB0, ClearMenu
+0x0204f95c PauseMenu_ShowPrompt  # (this, textId): word-wrapped question text at +0xB0 centred at (0x80,0x32)
+0x0204f9c8 PauseMenu_SignalObj10E  # finds object 0x10E/0x110/0x10F (FindByHandle) and sets its +0xAC = 1; page 7 item 0
+0x0204fa0c PauseMenu_ShowStatistics  # page 5: 10 labels (text 0xD27..0xD30) with Progress +0x40..+0x54, +0x66, +0x68 values
+0x0204fc70 PauseMenu_SetSavedFade  # (this, target, step, screen): +0xC0[screen] = target, +0xC4 = step (restored on resume)
+0x0204fc80 PauseMenu_State8  # empty: pause disabled (PauseMenu_SetEnabled off); f_0203f734 compares against it
+0x0204fc98 PauseMenu_Open  # opens the pause menu unless func_0203f8a8: +0x56 = 0x2FFF, State7, sound 0x11E SE_select1
+0x02050604 PauseMenu_SetEnabledGlobal  # PauseMenu_SetEnabled on the instance at 0x020D27B0+4 if any; scene ctors/callbacks
+0x0205061c PauseMenu_GetInstance  # returns the pause menu instance pointer at 0x020D27B0+4 (set by PauseMenu_Ctor)
 0x02041078 PlayTimer_Init  # all 7 slots = -1, frame counter = 1; called on 0x020D0CDC from static init
 0x0201fed8 Heap_InitRegion  # (start, end, nBins, binDefs 8B each): clears region, +0 end, 0xC-byte bins (first, next, max)
 0x0201ff4c HeapBin_Alloc  # (heap, bin, size, align, tag): best-fit free block, splits if >0x100 left, flags 1, clears data
@@ -4125,38 +4125,38 @@
 0x02022338 Obj114_Emit  # (this, colour, size, max size, alpha): distance-gated, emits 1 or 2 particles; racer vfunc D8
 0x0202243c Obj114_InitParticle  # slot 0x34: at point +0xCC or +0xD8 (odd i), velocity from yaw, colour +0xF2, size +0xF6
 0x02022514 Obj114_UpdateParticle  # slot 0x38: move, spin, scale x1.3 up to +0xF4, damping, fade (twice if +0xF9)
-0x020509b4 Obj0F3_Vfunc20  # vtable 0x0209A0D0 +0x20: deletes YesNoPrompt +0x114, stops mic sampling, func_0201d058, Object_Destroy(this)
-0x020509f0 Obj0F3_IsInState10  # state pmf +0x18 == Obj0F3_State10 (waiting for the save to finish); from WishesScene_SoundRecorderUpdate
-0x02050bcc Obj0F3_RequestExit  # unless +0xF5 (already leaving): Sound_PlayButton3, state Obj0F3_State5 (fade out, sets +0xF4 done)
-0x02050bec Obj0F3_CreateButtons  # 4 button sprites +0x54..+0x60 from table 0x0209A0F4 (id, x, y; also the touch rects of State2)
-0x02050c28 Obj0F3_DrawWaveColumn  # (this, canvas 0/1, column, height): vertical bar around row 0x1F, colours from 0x0208D190, then flush
-0x02050cb8 Obj0F3_PlotSample  # (this, s8 sample): height |s|*0x14>>7 at column +0xE9 (0-63 canvas +0x68, 64-127 canvas +0xA8), ++col
-0x02050cf0 Obj0F3_ClearWaveform  # clears both 64x64 canvases +0x68/+0xA8, column +0xE9 = 0, flushes them
-0x02050e40 Obj0F3_DrawSoundWaveform  # clears, then plots 128 samples spread over the decoded sound +0x108 (length +8)
-0x02051378 Obj0F3_LoadSavedSound  # loads the saved sound of slot +0xF8 (id from save+0x50C table 0x020D19C8), decodes into +0x108
-0x020513ac Obj0F3_IsInState5  # state == Obj0F3_State5 (fading out to leave the recorder); from WishesScene_SoundRecorderUpdate
-0x020513f0 Obj0F3_IsInState1  # state == Obj0F3_State1 (fade-in / setup); from WishesScene_SoundRecorderUpdate
-0x02051434 Obj0F3_IsInState8  # state == Obj0F3_State8 (fade out then back to State1); from WishesScene_SoundRecorderUpdate
-0x02051790 Obj0F3_CopyRecording  # if a new recording +0x10C exists and was accepted (+0xF6): Heap_Alloc copy of it, else 0
-0x02051990 Obj0EE_DtorBase  # Obj0EE_Dtor body without delete; called by Obj0EEB_Dtor/DeletingDtor
-0x02051aa0 Obj0EE_Close  # destroys text sprite +0x9C, state Obj0EE_State3 (closes the window); Obj0EE = typewriter message box
-0x02051acc Obj0EE_SetText  # (this, text id): +0xC8 = id, then Obj0EE_Paginate
-0x02051adc Obj0EE_ShowText  # (this, text id): SetText; hidden (State4) -> State1 reopens window, else restart in State2
-0x02051bb0 Obj0EE_NextPage  # (this, page): if page < count +0xC3: ++page +0xC2, then reopen (State1) or redisplay (State2)
-0x02051c94 Obj0EE_SetRect  # (this, x0, y0, x1, y1) -> window rect +0x88..+0x94 (ctor: 0x30,0x14,0xD0,0xB0)
-0x02051cb4 Obj0EE_SetPlaceholderText  # (this, wstr): +0xBA = 1, copies wstr to +0xA4; it replaces "XXXXXX" in the text
-0x02051ccc Obj0EE_ReleaseInput  # input handler claim mask +0x62 = 0, +0xBC = 1 (State2 ignores A/Start/touch)
-0x02051cdc Obj0EE_CaptureInput  # input handler claim mask +0x62 = 0x2FFF (all keys), +0xBC = 0
-0x02051cf0 Obj0EE_IsTypingDone  # 1 when +0xB6 is clear (current page fully typed); CutsceneScene_IsSubtitleDone uses it
-0x02051d4c Obj0EE_FreePageTable  # delete[] page table +0xC4
-0x02051d64 Obj0EE_Paginate  # text +0xC8 (with placeholder) wrapped to the rect: page count +0xC3, start/end table +0xC4, page 0
-0x02051ea8 Obj0EE_CreatePageText  # text sprite +0x9C (SpriteList_AddTextAt) for page +0xC2, centred per +0xC0/+0xC1 flags
-0x02052168 Obj0EE_Hide  # (Obj0EC_State7) removes sprites, closes window, remembers text +0xCA and input +0xBE, releases input
-0x020521c8 Obj0EE_Restore  # (Obj0EC_State5) reopens window, recreates the page text if +0xCA, blend, recaptures input
-0x0205222c Obj0EE_SetBlend  # G2x_SetBlendAlpha on the sub (+0xA0 == 1, 0x04001050) or main engine, 0x14/0x0A
-0x02052264 Obj0EE_SetSkipTyping  # +0xB5 = 1: State2 completes each page at once
-0x0205226c Obj0EE_State3  # state 0x0209A17C: closes the window (func_02015758), then Obj0EE_State4
-0x02052288 Obj0EE_State4  # state 0x0209A12C: idle/hidden; on entry +0xB4 = 1
+0x020509b4 SoundRecorder_Vfunc20  # vtable 0x0209A0D0 +0x20: deletes YesNoPrompt +0x114, stops mic sampling, func_0201d058, Object_Destroy(this)
+0x020509f0 SoundRecorder_IsInState10  # state pmf +0x18 == SoundRecorder_State10 (waiting for the save to finish); from WishesScene_SoundRecorderUpdate
+0x02050bcc SoundRecorder_RequestExit  # unless +0xF5 (already leaving): Sound_PlayButton3, state SoundRecorder_State5 (fade out, sets +0xF4 done)
+0x02050bec SoundRecorder_CreateButtons  # 4 button sprites +0x54..+0x60 from table 0x0209A0F4 (id, x, y; also the touch rects of State2)
+0x02050c28 SoundRecorder_DrawWaveColumn  # (this, canvas 0/1, column, height): vertical bar around row 0x1F, colours from 0x0208D190, then flush
+0x02050cb8 SoundRecorder_PlotSample  # (this, s8 sample): height |s|*0x14>>7 at column +0xE9 (0-63 canvas +0x68, 64-127 canvas +0xA8), ++col
+0x02050cf0 SoundRecorder_ClearWaveform  # clears both 64x64 canvases +0x68/+0xA8, column +0xE9 = 0, flushes them
+0x02050e40 SoundRecorder_DrawSoundWaveform  # clears, then plots 128 samples spread over the decoded sound +0x108 (length +8)
+0x02051378 SoundRecorder_LoadSavedSound  # loads the saved sound of slot +0xF8 (id from save+0x50C table 0x020D19C8), decodes into +0x108
+0x020513ac SoundRecorder_IsInState5  # state == SoundRecorder_State5 (fading out to leave the recorder); from WishesScene_SoundRecorderUpdate
+0x020513f0 SoundRecorder_IsInState1  # state == SoundRecorder_State1 (fade-in / setup); from WishesScene_SoundRecorderUpdate
+0x02051434 SoundRecorder_IsInState8  # state == SoundRecorder_State8 (fade out then back to State1); from WishesScene_SoundRecorderUpdate
+0x02051790 SoundRecorder_CopyRecording  # if a new recording +0x10C exists and was accepted (+0xF6): Heap_Alloc copy of it, else 0
+0x02051990 MessageBox_DtorBase  # MessageBox_Dtor body without delete; called by Obj0EEB_Dtor/DeletingDtor
+0x02051aa0 MessageBox_Close  # destroys text sprite +0x9C, state MessageBox_State3 (closes the window); MessageBox = typewriter message box
+0x02051acc MessageBox_SetText  # (this, text id): +0xC8 = id, then MessageBox_Paginate
+0x02051adc MessageBox_ShowText  # (this, text id): SetText; hidden (State4) -> State1 reopens window, else restart in State2
+0x02051bb0 MessageBox_NextPage  # (this, page): if page < count +0xC3: ++page +0xC2, then reopen (State1) or redisplay (State2)
+0x02051c94 MessageBox_SetRect  # (this, x0, y0, x1, y1) -> window rect +0x88..+0x94 (ctor: 0x30,0x14,0xD0,0xB0)
+0x02051cb4 MessageBox_SetPlaceholderText  # (this, wstr): +0xBA = 1, copies wstr to +0xA4; it replaces "XXXXXX" in the text
+0x02051ccc MessageBox_ReleaseInput  # input handler claim mask +0x62 = 0, +0xBC = 1 (State2 ignores A/Start/touch)
+0x02051cdc MessageBox_CaptureInput  # input handler claim mask +0x62 = 0x2FFF (all keys), +0xBC = 0
+0x02051cf0 MessageBox_IsTypingDone  # 1 when +0xB6 is clear (current page fully typed); CutsceneScene_IsSubtitleDone uses it
+0x02051d4c MessageBox_FreePageTable  # delete[] page table +0xC4
+0x02051d64 MessageBox_Paginate  # text +0xC8 (with placeholder) wrapped to the rect: page count +0xC3, start/end table +0xC4, page 0
+0x02051ea8 MessageBox_CreatePageText  # text sprite +0x9C (SpriteList_AddTextAt) for page +0xC2, centred per +0xC0/+0xC1 flags
+0x02052168 MessageBox_Hide  # (PauseMenu_State7) removes sprites, closes window, remembers text +0xCA and input +0xBE, releases input
+0x020521c8 MessageBox_Restore  # (PauseMenu_State5) reopens window, recreates the page text if +0xCA, blend, recaptures input
+0x0205222c MessageBox_SetBlend  # G2x_SetBlendAlpha on the sub (+0xA0 == 1, 0x04001050) or main engine, 0x14/0x0A
+0x02052264 MessageBox_SetSkipTyping  # +0xB5 = 1: State2 completes each page at once
+0x0205226c MessageBox_State3  # state 0x0209A17C: closes the window (func_02015758), then MessageBox_State4
+0x02052288 MessageBox_State4  # state 0x0209A12C: idle/hidden; on entry +0xB4 = 1
 0x020522d8 Obj0EEB_PopItem  # removes the last of +0xCC entries (8 bytes at +0xD0: flag, sprite) and destroys its sprite
 0x0205230c Obj0EEB_ClearItems  # Obj0EEB_PopItem until count +0xCC is 0; from Obj0EEB dtors
 0x020525e8 Obj047Collider_TestXZ  # collider vtable 0x0209D514 slot 2 (Obj047+0x5C): other XZ (+0xC,+0x14) within radius^2 +0x40 -> 1 else -1
@@ -4207,7 +4207,7 @@
 0x020595a4 Minimap_SetFollowObject  # (map, obj, smooth): +0xC0 = obj's marker (old in +0xC4); 0 snaps view +0xC8..+0xDC to it
 0x02059634 Minimap_CenterLayerOn  # (map, layer, world pos): map position +0xC8/+0xCC, layer scroll = pos - (0x80, 0x60), min 0
 0x02059700 Minimap_DeleteAllMarkerEntries  # frees every MinimapMarker of list +0xB8, unlinks them, SpriteList_RemoveAll(this, 1)
-0x020597ec Minimap_FindObjectAt  # (map, x, y, radius): object of the first on-screen marker (+0x20/+0x24) within radius; Obj152
+0x020597ec Minimap_FindObjectAt  # (map, x, y, radius): object of the first on-screen marker (+0x20/+0x24) within radius; TouchPathControl
 0x02059984 Minimap_WorldToScreen  # static (pos, out xy): global map's Minimap_WorldToMap minus Minimap_GetOffset
 0x020599d0 MinimapList_Unlink  # (list, node): singly linked list (next at +0), pair of MinimapIconList_Append; no delete
 0x02059a20 MinimapList_UnlinkAll  # MinimapList_Unlink of the head until empty
@@ -4243,7 +4243,7 @@
 0x0205a4d8 TrackEditor_ResetRaceCycle  # clears the two s16 at 0x020D2EE8 (count, index)
 0x0205a4e8 TrackEditor_NextRaceScene  # returns Wish Race scene 0x8B/0x8D/0x8C/0x8E (0x0208DAA8) by index, index wraps 0-3, count+1
 0x0205a518 TrackEditor_GetRaceCount  # s16 at 0x020D2EE8
-0x0205d6ec Obj152Base_Vfunc24  # returns 0; only reference is offset 0x24 of the Obj152Base vtable 0x0209D584
+0x0205d6ec TouchControl_Vfunc24  # returns 0; only reference is offset 0x24 of the TouchControl vtable 0x0209D584
 0x020227e4 Obj113_SetMode  # (this, on): byte +0x100; on: model +0xF0/+0xF4 (asset 0xFEB), colour 0x7FFF; off: kills all, 0x9EE, 0x2108
 0x02022958 Obj113_InitParticle  # vtable slot 0x34 (i): odd i from point +0xD8, even from +0xCC; vel +0xE4.. + 0x3D*sin/cos(yaw); life 31
 0x02022a04 Obj113_UpdateParticle  # slot 0x38 (i): integrate, spin unless mode +0x100, scale *1.05 capped 0x199A/0x1333, drag 0xF5C
@@ -4320,7 +4320,7 @@
 0x020273f0 Obj101Base_RemoveSprites  # vtable slot 0x28: SpriteList_RemoveAll, clears prompt +0xBC and the 18 meter sprites +0x54
 0x0202747c Obj101Base_ReadInput  # Input_Read(0x027E0C48, +0xC4)
 0x02027490 Obj101Base_UpdateSprites  # SpriteList_Update, or remove all if func_0203f8a8()
-0x020274b4 Obj101Base_Start  # +0xD8 = 1, fades the screen (or the paused fade via Obj0EC); from RaceIntro_Update
+0x020274b4 Obj101Base_Start  # +0xD8 = 1, fades the screen (or the paused fade via PauseMenu); from RaceIntro_Update
 0x020274fc Obj101Base_SetPromptText  # +0xC2 = text id (0x1183 "SPIN", 0x1182 "BLOW")
 0x02027504 Obj101Base_UpdatePrompt  # vtable slot 0x20: creates the prompt text sprite +0xBC at (0x80, 0x60), blinks it while +0xC0
 0x020275e0 Obj101Base_CreateMeter  # (this, y): 18 meter sprites (0x43A) at +0x54.. if missing
@@ -4348,7 +4348,7 @@
 0x02028390 Obj03C_InitParticle  # slot 0x34 (i): random x/z offset +-2.0 at height +0xC8, random velocity
 0x0202846c Obj03C_UpdateParticle  # slot 0x38 (i): gravity +0xCC, integrate, stops at y 0 (velocity zeroed)
 0x020284bc Obj03D_UpdateParticle  # slot 0x38: empty
-0x02028560 Weapon_GetNameText  # (weapon 1-20): text id 0x12B3 "Missile" .. 0x12C6 "Magna Msl."; Obj0EC_ShowStatistics
+0x02028560 Weapon_GetNameText  # (weapon 1-20): text id 0x12B3 "Missile" .. 0x12C6 "Magna Msl."; PauseMenu_ShowStatistics
 0x020287d0 BubbleTrap_SetFloatHeight  # (this, flag): Trap_CheckGround; height +0x110 = y or ground + size +0x114 / 2
 0x0202886c BubbleTrap_CaptureRacer  # (this, racer i): unless invulnerable/+0xC1/shield: racer +0x284 |= 0x20, +0x28C, state 4
 0x0203d598 Obj150_SetMinimapMode  # +0x48 = mode (0 object icon, 1 racer icon); from Obj14F_Vfunc44
@@ -4365,7 +4365,7 @@
 0x0203d9e8 TargetScan_FindBestRacer  # (self, pred, params): the racer with the lowest positive pred(self, racer, params)
 0x0203da30 TargetScan_FindBoss  # (mgr, self, pred, params): first object of type 0xE3/E2/E4/E5/DE/DF (0x0208CDCC) passing pred
 0x0203da84 RacerEffect_Ctor  # vtable 0x0209815C; state +4 and next state +0xC from 0x0209313C, +0x14 = 1, +0x15 = 0, +0x1C = -1
-0x0203dab4 RacerEffect_Start  # (this, handle): +0x1C = handle, then vtable slot 0; Obj14F_Vfunc44, Obj14E_Vfunc14
+0x0203dab4 RacerEffect_Start  # (this, handle): +0x1C = handle, then vtable slot 0; Obj14F_Vfunc44, AutopilotPickup_Vfunc14
 0x0203dac0 RacerEffect_Update  # slot 1: if active +0x15: takes the next state +0xC (sets +0x14), calls the state member pointer
 # thunks and address-taken handlers (tools/classnames.py)
 0x02056550 HudCounter_DestroySprites
@@ -4693,7 +4693,7 @@
 0x02016028 Text_GetWidth  # (wstr, font id): Font_Get then Text_Measure, returns the widest line in pixels
 0x02016048 Text_GetHeight  # (wstr, font id): Font_Get then Text_Measure, returns total height (line height font+0x11 per line)
 0x02016068 Text_Measure  # (wstr, font, &w, &h): sums glyph advances (+2) per line, icons 0xF001-0xF00A via table; max w, sum h
-0x020160ec WStr_CountLineBreaks  # (wstr): number of 0x0A / 0x0C characters (Obj0EE_Paginate)
+0x020160ec WStr_CountLineBreaks  # (wstr): number of 0x0A / 0x0C characters (MessageBox_Paginate)
 0x0201610c WStr_FindLineStart  # (wstr, n): index just after the n-th 0x0A/0x0C line break, -1 if fewer
 0x02016140 WChar_ToUpper  # (c): 'a'..'z' -> 'A'..'Z', else unchanged
 0x02016158 Texture_ResetAll  # Game_ChangeScene: zeroes counters 0x020ADD2C, clears both hash tables, registers default, 8 identity tex mtx
@@ -5073,7 +5073,7 @@
 0x0201812c MessageKey_Set  # (key, id, a, b): +8 = id, +0 = a, +4 = b
 0x02018134 MessageKey_Matches  # (k1, k2): ids (+8) equal and a/b equal or -1 wildcard on either side
 0x02018180 MessageKey_CtorB  # same body as MessageKey_CtorA (MessageKey_Ctor + Set(0, -1, -1)); Obj058_State2
-0x02018198 MessageKey_CtorA  # MessageKey_Ctor + Set(0, -1, -1); TriggerObject_Ctor, MenuWidget_Ctor, Obj12F_Ctor
+0x02018198 MessageKey_CtorA  # MessageKey_Ctor + Set(0, -1, -1); TriggerObject_Ctor, MenuWidget_Ctor, SelectCharacterModel_Ctor
 0x020181b0 MessageListener_Ctor  # vtable 0x02095DD0, key +4 (any), next +0x10 = 0, bus key +0x14/+0x18 = -2 (none)
 0x020181dc MessageListener_OnQuery  # vtable 0x02095DD0 slot 0: empty (MessageBus_Query calls it)
 0x020181e0 MessageListener_OnMessage  # vtable 0x02095DD0 slot 4: empty (MessageBus_Broadcast; MenuWidgetTouch_OnPress)
@@ -5205,7 +5205,7 @@
 0x0201b9a0 Mic_StopLevelMonitor  # MIC_StopAutoSampling, frees histogram +0x28, buffer +0x1C, clip +0x24, clears sampling flag +0x20
 0x0201b9e4 Mic_StartRecording  # (rate, size): one-shot signed 8-bit sampling into +0x1C, buffer-full -> Mic_OnRecordBufferFull
 0x0201ba74 Mic_GetRecordingBuffer  # sample buffer +0x1C while sampling (+0x20), else 0
-0x0201ba90 Mic_StopRecording  # stops sampling, size from MIC_GetLastSamplingAddress, Mic_FinishRecording; Obj0F3_Vfunc20
+0x0201ba90 Mic_StopRecording  # stops sampling, size from MIC_GetLastSamplingAddress, Mic_FinishRecording; SoundRecorder_Vfunc20
 0x0201bae0 Mic_TakeRecording  # if not sampling: returns the clip +0x24 and clears it and the done flag +0x21
 0x0201bb04 Mic_GetLevelHistogram  # (&buf, &count): histogram +0x28 (|sample| counts) and its size +0x2C
 0x0201bb18 SoundClip_Clone  # (clip, data, free): new 0x10-byte header + data copy (data offset +0xD = 0x10); optionally frees both sources
@@ -5369,7 +5369,7 @@
 0x0201d638 SoundRef_Compute3D  # (ref, earDir, outVol, outPitch, outPan): distance falloff, pan (flag 2), doppler (flag 4)
 0x0201d704 Sound_UpdateMasterVolume  # steps master volume 0x02095FD4 toward target +0x18 by +0x1C, marks dirty 0x020D05B9
 0x0201d72c Sound_Reset  # stops all, frees SE overrides, clears tables, listener; max dist 25 (0x271000 sq); scene ctors
-0x0201d9a4 Sound_PlayWave  # (wave, volume, ..): Sound_PlayWaveEx with pan 0x40; Obj0F3 (mic recording)
+0x0201d9a4 Sound_PlayWave  # (wave, volume, ..): Sound_PlayWaveEx with pan 0x40; SoundRecorder (mic recording)
 0x0201d9b8 Sound_PlaySE3D  # (se, volume, priority, pos, flags): Sound_PlaySE3DEx; missile loop sounds, chain hit
 0x0201d9d8 Sound_PlaySEEx  # (se, vol, prio, pitch, pan, tempo, .., flags): seq-arc SE or SE override wave -> handle
 0x0201dadc Sound_PlayWaveEx  # (wave, vol, pitch, .., pan): wave-out channel via 0x0201BBE0, returns handle (kind 1)
@@ -5385,7 +5385,7 @@
 0x0201dfac Sound_SetMaxDistance  # (dist): 0x020D0620 dist, +0x70 dist squared, +0x6C 1/dist; BalloonChallengeScene_Ctor
 0x0201dfe4 Sound_GetListener  # (outPos, outDir): copies 0x020D05FC and 0x020D0608
 0x0201e004 Sound_SetPosition  # (handle, pos): copies pos into the 3D ref +0xC
-0x0201e024 Sound_RemoveFromGroup  # (handle, group): clears group bit (group-1) of its channel-table entry; Obj0EC_Open
+0x0201e024 Sound_RemoveFromGroup  # (handle, group): clears group bit (group-1) of its channel-table entry; PauseMenu_Open
 0x0201e080 Sound_IsInGroup  # (handle, group): handle bit 16 + (group-1)
 0x0201e0a4 Sound_PauseGroup  # (group): sets paused mask bit, pauses seq slots, stops wave channels, mutes 3D refs (0x20)
 0x0201e154 Sound_ResumeGroup  # (group): clears paused bit, unpauses seq slots / unmutes refs not in another paused group
@@ -5491,13 +5491,13 @@
 0x020196e8 TriggerZoneSet_DeleteZones  # deletes every zone in list +4 (vfunc 4), clears used-id mask +0 and each watcher's inside-mask +4
 0x0201971c TriggerZoneSet_UpdateWatcher  # (set, watcher): per enabled zone (+0x24) tests obj+0x20 (vfunc 8); enter/exit callbacks on mask change
 0x020197ac TriggerZoneSet_FindWatcher  # (set, obj): node in list +0xC whose +8 == obj
-0x020197c4 TriggerZoneSet_AddWatcher  # (set, obj): new 0x10 node {next, zone mask, obj, remove flag} unless present; racers, Obj10EBase
+0x020197c4 TriggerZoneSet_AddWatcher  # (set, obj): new 0x10 node {next, zone mask, obj, remove flag} unless present; racers, TajChallenge
 0x020197f8 TriggerZoneSet_RemoveWatcher  # (set, obj): sets the node's +0xC remove flag (deleted by TriggerZoneSet_Update)
 0x02019808 TriggerZoneSet_DeleteWatchers  # operator_delete on every node of list +0xC, then empties it
 0x02019828 TriggerZoneSet_Update  # per watcher: unlink+delete if flagged, else TriggerZoneSet_UpdateWatcher; scene Update
 0x02019860 TriggerZoneSet_FindZoneAt  # (set, x, z, radius): zone with the same centre (dist^2 0) and radius^2 (+0x18), or 0
 0x020198ac TriggerZoneSet_DisableZonesByTag  # zones with +0x20 == tag: +0x24 = 0 and their bit cleared in every watcher
-0x020198d8 TriggerZoneSet_EnableZonesByTag  # zones with +0x20 == tag: +0x24 = 1; Obj10EBase destructors
+0x020198d8 TriggerZoneSet_EnableZonesByTag  # zones with +0x20 == tag: +0x24 = 1; TajChallenge destructors
 0x020198f4 TriggerZoneSet_ClearZoneBit  # (set, zone): clears bit zone+0x1C in each watcher's mask +4
 0x0201991c WatcherList_Append  # singly linked {head, tail}, next at node+0
 0x0201992c WatcherList_Remove  # unlink node (next at +0) from {head, tail}
@@ -5689,12 +5689,12 @@
 0x020461bc Character_RemoveAssets  # (deps, character 1-12, vehicle): AssetDeps_Remove of two character assets (vehicle 1 variant)
 0x020464b4 Vehicle_RemoveAssets  # (deps, vehicle 0-2): removes the assets Vehicle_DeclareAssets adds (0x513/0x501, ...)
 0x02046524 ResultsDeps_Collect  # vtable slot 0: AddCommon, then removes current vehicle/players' characters and trophy assets
-0x0204671c Obj12D_SetVehicleCharacter  # vehicle +0x48 vfunc 0x50 (character id); LobbyPlayerList_Vfunc0C; probably character
-0x02046728 Obj12D_SpawnVehicle  # (this, vehicle 0-2): spawns object 0x13F/0x140/0x141 -> +0x48, state 0x020991F8
-0x0204678c Obj12D_SetVehicleLook  # vehicle +0x48 vfunc 0x54 (VehicleLook*)
-0x02046798 Obj12D_SetPath  # (this, slot): +0x4C, path points from table 0x02099250/0x02099260 -> +0xC0, func_0201e360
-0x0204683c Obj12D_SetFieldBC  # +0xBC = 1 (LobbyPlayerList_Vfunc0C)
-0x02046844 Obj12D_RequestLeave  # +0xBD = 1; Obj12D_State1 then switches to State3 (drives out, then destroyed)
+0x0204671c LobbyVehicle_SetVehicleCharacter  # vehicle +0x48 vfunc 0x50 (character id); LobbyPlayerList_Vfunc0C; probably character
+0x02046728 LobbyVehicle_SpawnVehicle  # (this, vehicle 0-2): spawns object 0x13F/0x140/0x141 -> +0x48, state 0x020991F8
+0x0204678c LobbyVehicle_SetVehicleLook  # vehicle +0x48 vfunc 0x54 (VehicleLook*)
+0x02046798 LobbyVehicle_SetPath  # (this, slot): +0x4C, path points from table 0x02099250/0x02099260 -> +0xC0, func_0201e360
+0x0204683c LobbyVehicle_SetFieldBC  # +0xBC = 1 (LobbyPlayerList_Vfunc0C)
+0x02046844 LobbyVehicle_RequestLeave  # +0xBD = 1; LobbyVehicle_State1 then switches to State3 (drives out, then destroyed)
 0x02046b10 TrophyRace_Start  # (hub scene): race 0, return scene +8, cup = TrophyRace_CupFromHub, default vehicle; 1st scene
 0x02046b4c TrophyRace_CupFromHub  # hub scene 0x79-0x7D -> 0-4, 0 -> 5
 0x02046b8c TrophyRace_NextScene  # race +0xC += 1: next scene of cup table 0x02099878, return scene after 4; RaceScene
@@ -5704,7 +5704,7 @@
 0x02046bf8 TrophyRace_GetRaceIndex  # 0x020D247C +0xC
 0x02046c04 TrophyRace_GetReturnScene  # 0x020D247C +8
 0x02046c10 TrophyRace_SetField4  # 0x020D247C +4 (ov01)
-0x02046c1c TrophyRace_GetField4  # 0x020D247C +4 (Obj0E7_Init)
+0x02046c1c TrophyRace_GetField4  # 0x020D247C +4 (TrophyRaceEntrance_Init)
 0x02046c28 TrophyRace_GetCupTrackMask  # (cup): bit mask of its 4 tracks: 0xF, 0xF00, 0xF0, 0xF000, 0xF0000
 0x02048168 LevelWorld_Ctor  # 0x2C-byte object (scene +0xDC): World_Ctor then LevelWorld_InitTexScroll; race/hub/boss scenes
 0x02048180 LevelWorld_InitTexScroll  # registers bundle 0x81B; flags +0x29 for 5 texture hashes present; asset 0x10FF texture swap
@@ -5749,7 +5749,7 @@
 0x0203f608 World_SetCurrent  # stores the world pointer 0x027E0BEC (used with World_AddBounds); scene ctors/dtors
 0x0203f614 ColliderList_SetCurrent  # stores the collider list pointer 0x027E0BE4; race/hub/boss scene ctors
 0x0203f670 Game_RequestSoftReset  # on L+R+START+SELECT: game +7 = 1 unless download play (0x027FFC40==2) or 0x027E0B84/9C set
-0x0203f734 Game_OnPreSleep  # PM pre-sleep callback (lid closed): mutes, opens the Obj0EC pause menu if in play
+0x0203f734 Game_OnPreSleep  # PM pre-sleep callback (lid closed): mutes, opens the PauseMenu pause menu if in play
 0x0203f7b4 Game_OnPostSleep  # PM post-sleep callback: restores volume (profile +0), resumes if game +5
 0x0203f7d8 Game_AutoSave  # Save_WriteCurrentSlot in Adventure 2, or Adventure before A2 started; key/balloon pickups
 0x0203f800 Game_GetViewFocusPos  # (out vec): local racer pos if it is the camera target of view 0x027E0BA8, else camera pos
@@ -5848,20 +5848,20 @@
 0x0204cc6c RaceStartBoost_UpdateCountdown  # (this, frames to GO): press < 7 -> boost kind 0xB, < 3 -> 0xC; held at 7..49 -> failed +0x18
 0x0204ccc0 RaceStartBoost_Apply  # at GO: Racer_StartBoost(+0x1C kind) + sound, or nothing if failed; done +0x20, removes handler
 0x0204cd10 RaceStartBoost_UpdateAfterGo  # (this, frames since GO): press within 3 frames -> kind 0xB and apply; done at 3
-0x0204cd90 RaceStartBoost_Dtor  # removes the input handler if still registered; Obj10EBase destructors
+0x0204cd90 RaceStartBoost_Dtor  # removes the input handler if still registered; TajChallenge destructors
 0x0204cdb0 RaceStartBoost_PlaySound  # (this, perfect): SE_zipper_big (0x38) or SE_zipper_01 (0x2E), volume by camera distance
-0x0204cfec Obj0F2_SetupCanvas  # (this, size mode, ..): 64/32/16 px canvas, undo +0x94 / original +0x98 buffers, tool sprites
-0x0204d1f8 Obj0F2_SetDone  # +0x48 = 1; WishesScene icon/billboard editor update
-0x0204d200 Obj0F2_OnToolButton  # (this, button): 0-3 tool +0xA0/+0xA4, 4 undo, 5 clear, 6 OK if modified (+0x48), 7-9 brush +0x9E
-0x0204d5ec Obj0F2_GetImageSize  # 4bpp bytes for size mode +0xAC: 0 -> 0x800 (64x64), 1 -> 0x200, 2 -> 0x80
-0x0204d614 Obj0F2_ExportTiled  # (this, buf, size): canvas -> tiled 4bpp (func_02043CE8); returns size, 0 if buffer too small
-0x0204d63c Obj0F2_ExportLinear  # (this, buf, size): canvas -> packed 4bpp rows (func_02043C6C); returns size or 0
-0x0204d664 Obj0F2_ImportTiled  # (this, buf, size, keep): tiled 4bpp -> canvas; keep: also snapshot to original +0x98; SaveUndo
-0x0204d6a4 Obj0F2_ImportLinear  # (this, buf, size, keep): packed 4bpp -> canvas; keep: copies buf to +0x98; SaveUndo
-0x0204d6e0 Obj0F2_SaveUndo  # canvas -> undo buffer +0x94 (packed 4bpp)
-0x0204d704 Obj0F2_Undo  # undo buffer +0x94 -> canvas
-0x0204d728 Obj0F2_UpdateDrawSound  # while drawing (touch, +0xC8): looped SE_carve_01 (+0xCC), pitch/volume by stroke speed; else stops
-0x0204d7ec Obj0F2_IsModified  # exports canvas and compares with original +0x98 (Mem_EqualSized); 1 if different
+0x0204cfec IconEditor_SetupCanvas  # (this, size mode, ..): 64/32/16 px canvas, undo +0x94 / original +0x98 buffers, tool sprites
+0x0204d1f8 IconEditor_SetDone  # +0x48 = 1; WishesScene icon/billboard editor update
+0x0204d200 IconEditor_OnToolButton  # (this, button): 0-3 tool +0xA0/+0xA4, 4 undo, 5 clear, 6 OK if modified (+0x48), 7-9 brush +0x9E
+0x0204d5ec IconEditor_GetImageSize  # 4bpp bytes for size mode +0xAC: 0 -> 0x800 (64x64), 1 -> 0x200, 2 -> 0x80
+0x0204d614 IconEditor_ExportTiled  # (this, buf, size): canvas -> tiled 4bpp (func_02043CE8); returns size, 0 if buffer too small
+0x0204d63c IconEditor_ExportLinear  # (this, buf, size): canvas -> packed 4bpp rows (func_02043C6C); returns size or 0
+0x0204d664 IconEditor_ImportTiled  # (this, buf, size, keep): tiled 4bpp -> canvas; keep: also snapshot to original +0x98; SaveUndo
+0x0204d6a4 IconEditor_ImportLinear  # (this, buf, size, keep): packed 4bpp -> canvas; keep: copies buf to +0x98; SaveUndo
+0x0204d6e0 IconEditor_SaveUndo  # canvas -> undo buffer +0x94 (packed 4bpp)
+0x0204d704 IconEditor_Undo  # undo buffer +0x94 -> canvas
+0x0204d728 IconEditor_UpdateDrawSound  # while drawing (touch, +0xC8): looped SE_carve_01 (+0xCC), pitch/volume by stroke speed; else stops
+0x0204d7ec IconEditor_IsModified  # exports canvas and compares with original +0x98 (Mem_EqualSized); 1 if different
 0x0204d82c Obj0F0_CtorBase  # Obj0F0 constructor copy (vtable 0x02099C18, sprite list +0x48, canvas +0x54) called by Obj108_Ctor
 0x0204d8ec Obj0F0_DtorBase  # Obj0F0 destructor copy called by Obj108_Dtor / Obj108_DeletingDtor
 0x020554c8 HudElement_DeletingDtor  # vtable 0x0209A7D0 slot 0x14: operator_delete
@@ -5956,8 +5956,8 @@
 0x0205de38 SaveFS_FindFreeSlotChecked  # SaveFS_FindFreeSlot, SaveFS_HandleError on failure
 0x0205de4c SaveDir_ReadRecordChecked  # SaveDir_ReadRecord, SaveFS_HandleError on failure
 0x0205de60 SaveFS_HandleError  # by SaveFS_GetStatus: 3-8 Error_CardRead; 9/0xD erase/delete + Error_SaveCorrupt; 10-12 Save_RequestDeleteGameSlot
-0x0205e0ec Obj0E6_CheckShock  # touched +0x2C2, cooldown +0x310 > 10, local racer: racer +0x284 |= 0x40, Obj159 sparks, rumble, flash
-0x0205e18c Obj0E6_UpdateSound  # cooldown +0x310 += 1; SE_elec_arc loop (+0x30C) volume 1.0/0.4 by distance, stopped when quiet
+0x0205e0ec ElectricHazard_CheckShock  # touched +0x2C2, cooldown +0x310 > 10, local racer: racer +0x284 |= 0x40, Obj159 sparks, rumble, flash
+0x0205e18c ElectricHazard_UpdateSound  # cooldown +0x310 += 1; SE_elec_arc loop (+0x30C) volume 1.0/0.4 by distance, stopped when quiet
 0x0205e334 Obj159_InitParticle  # slot 0x34 (i): size 0xCCD or 0x800 (+0xE8), random offset 0x4CD / velocity, life 31
 0x0205e418 Obj159_UpdateParticle  # slot 0x38 (i): age +0xC8, fade, kill at life 1, velocity y += 1, drag 0xFD7, move
 0x0205e9a4 DWCi_Acc_ClearDirtyFlag  # clears bit 0 of +0x20 and recomputes the CRC32 of the 0x3C-byte user data into +0x3C

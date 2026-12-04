@@ -7297,7 +7297,7 @@ WishesScene_NameEntryEnter: @ 0x02043d9c
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	ldr r1, data_02043df8 @ =0x020d1266
-	bl Obj0ED_SetName
+	bl NameEntry_SetName
 	movs r0, #0x53
 	movs r1, #0
 	lsls r0, r0, #4
@@ -7354,7 +7354,7 @@ WishesScene_NameEntryUpdate: @ 0x02043dfc
 	bl Sound_PlayButton3
 	ldr r0, data_02044034 @ =0x00000534
 	ldr r0, [r5, r0]
-	bl Obj0ED_Close
+	bl NameEntry_Close
 	movs r0, #0x53
 	movs r1, #1
 	lsls r0, r0, #4
@@ -7523,7 +7523,7 @@ WishesScene_NameEntryUpdate: @ 0x02043dfc
 	ldrb r1, [r5, r1]
 	cmp r1, #0
 	bne .L02043fc0
-	bl Obj0ED_GetName
+	bl NameEntry_GetName
 	ldr r1, data_02044048 @ =0x020d1266
 	bl WStr_Copy
 	bl Save_WriteCurrentSlot

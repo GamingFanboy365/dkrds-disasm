@@ -8602,7 +8602,7 @@ data_020986a4: @ 0x020986a4
 data_020986b0: @ 0x020986b0
 	.word 0x00000000
 data_020986b4: @ 0x020986b4
-	.word Obj0EC_State8, 0x00000000
+	.word PauseMenu_State8, 0x00000000
 data_020986bc: @ 0x020986bc
 	.asciz "The Game Card has been"
 	.byte 0
@@ -8836,7 +8836,7 @@ data_02099154: @ 0x02099154
 data_020991a8: @ 0x020991a8
 	.word ResultsDeps_Collect, 0x00000000, 0x00000000, 0x00000000
 data_020991b8: @ 0x020991b8
-	.word Obj12D_State1, 0x00000000
+	.word LobbyVehicle_State1, 0x00000000
 data_020991c0: @ 0x020991c0
 	.word data_02099488, 0x00000006
 data_020991c8: @ 0x020991c8
@@ -8844,29 +8844,29 @@ data_020991c8: @ 0x020991c8
 data_020991d0: @ 0x020991d0
 	.word data_02099500, 0x00000006
 data_020991d8: @ 0x020991d8
-	.word Obj12D_State2, 0x00000000
+	.word LobbyVehicle_State2, 0x00000000
 data_020991e0: @ 0x020991e0
 	.word data_02099410, 0x00000006
 data_020991e8: @ 0x020991e8
-	.word Obj12D_State1, 0x00000000
+	.word LobbyVehicle_State1, 0x00000000
 data_020991f0: @ 0x020991f0
-	.word Obj12D_State2, 0x00000000
+	.word LobbyVehicle_State2, 0x00000000
 data_020991f8: @ 0x020991f8
 	.word 0x00000044, 0x00000001
 data_02099200: @ 0x02099200
 	.word data_020995f0, 0x00000006
 data_02099208: @ 0x02099208
-	.word Obj12D_State3, 0x00000000
+	.word LobbyVehicle_State3, 0x00000000
 data_02099210: @ 0x02099210
-	.word data_02099320, 0x00000006, Obj12D_State1, 0x00000000
+	.word data_02099320, 0x00000006, LobbyVehicle_State1, 0x00000000
 data_02099220: @ 0x02099220
 	.word data_02099398, 0x00000006
 data_02099228: @ 0x02099228
-	.word data_020996e0, 0x00000006, Obj12D_State2, 0x00000000
+	.word data_020996e0, 0x00000006, LobbyVehicle_State2, 0x00000000
 data_02099238: @ 0x02099238
 	.word data_02099668, 0x00000006
 data_02099240: @ 0x02099240
-	.word Obj12D_Callback1, 0x00000000
+	.word LobbyVehicle_Callback1, 0x00000000
 data_02099248: @ 0x02099248
 	.word data_02099578, 0x00000006
 data_02099250: @ 0x02099250
@@ -8876,7 +8876,7 @@ data_02099260: @ 0x02099260
 	.word data_02099200, data_020991d0, data_02099210, data_02099248
 	.word 0x00000000, 0x00000000
 data_02099288: @ 0x02099288
-	.word Obj12D_Init, Obj12D_Update, Obj12D_Dtor, Obj12D_DeletingDtor
+	.word LobbyVehicle_Init, LobbyVehicle_Update, LobbyVehicle_Dtor, LobbyVehicle_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 data_020992a8: @ 0x020992a8
 	.word 0x00000000, 0x00000000, 0x00006000, 0x00001333
@@ -9082,7 +9082,7 @@ data_02099b04: @ 0x02099b04
 data_02099b24: @ 0x02099b24
 	.word 0x0000002f
 data_02099b28: @ 0x02099b28
-	.word Obj0F2_State1, 0x00000000
+	.word IconEditor_State1, 0x00000000
 data_02099b30: @ 0x02099b30
 	.word 0x000000f1
 data_02099b34: @ 0x02099b34
@@ -9095,7 +9095,7 @@ data_02099b4c: @ 0x02099b4c
 	.word 0x0000000e, 0x000000a8, 0x0000000e, 0x000000c7
 	.word 0x0000000e, 0x00000000, 0x00000000
 data_02099b78: @ 0x02099b78
-	.word Obj0F2_Init, Obj0F2_Update, Obj0F2_Dtor, Obj0F2_DeletingDtor
+	.word IconEditor_Init, IconEditor_Update, IconEditor_Dtor, IconEditor_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 data_02099b98: @ 0x02099b98
 	.word 0x0000000e
@@ -9112,17 +9112,17 @@ data_02099c18: @ 0x02099c18
 	.word Obj0F0_Init, Obj0F0_Update, Obj0F0_Dtor, Obj0F0_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 data_02099c38: @ 0x02099c38
-	.word Obj0ED_State2, 0x00000000
+	.word NameEntry_State2, 0x00000000
 data_02099c40: @ 0x02099c40
-	.word Obj0ED_State3, 0x00000000
+	.word NameEntry_State3, 0x00000000
 data_02099c48: @ 0x02099c48
-	.word Obj0ED_State1, 0x00000000
+	.word NameEntry_State1, 0x00000000
 data_02099c50: @ 0x02099c50
 	.word 0x00000f6b, 0x0000002f, 0x000000a9, 0x00001136
 	.word 0x00000080, 0x000000a9, 0x00000f6c, 0x000000d4
 	.word 0x000000a9, 0x00000000, 0x00000000
 data_02099c7c: @ 0x02099c7c
-	.word Obj0ED_Init, Obj0ED_Update, Obj0ED_Dtor, Obj0ED_DeletingDtor
+	.word NameEntry_Init, NameEntry_Update, NameEntry_Dtor, NameEntry_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 data_02099c9c: @ 0x02099c9c
 	.word 0x00000031, 0x00000028, 0x00000054, 0x00000032
@@ -9172,58 +9172,58 @@ data_02099eac: @ 0x02099eac
 	.word 0xffffffec, 0x0000000a, 0x0000000a, 0xfffffff6
 	.word 0x0000000a
 data_02099ee0: @ 0x02099ee0
-	.word Obj0EC_State2, 0x00000000
+	.word PauseMenu_State2, 0x00000000
 data_02099ee8: @ 0x02099ee8
-	.word Obj0EC_State6, 0x00000000
+	.word PauseMenu_State6, 0x00000000
 data_02099ef0: @ 0x02099ef0
-	.word Obj0EC_State7, 0x00000000
+	.word PauseMenu_State7, 0x00000000
 data_02099ef8: @ 0x02099ef8
-	.word Obj0EC_State5, 0x00000000
+	.word PauseMenu_State5, 0x00000000
 data_02099f00: @ 0x02099f00
-	.word Obj0EC_State4, 0x00000000
+	.word PauseMenu_State4, 0x00000000
 data_02099f08: @ 0x02099f08
-	.word Obj0EC_State4, 0x00000000
+	.word PauseMenu_State4, 0x00000000
 data_02099f10: @ 0x02099f10
-	.word Obj0EC_State4, 0x00000000
+	.word PauseMenu_State4, 0x00000000
 data_02099f18: @ 0x02099f18
-	.word Obj0EC_State3, 0x00000000
+	.word PauseMenu_State3, 0x00000000
 data_02099f20: @ 0x02099f20
-	.word Obj0EC_State8, 0x00000000
+	.word PauseMenu_State8, 0x00000000
 data_02099f28: @ 0x02099f28
-	.word Obj0EC_State8, 0x00000000
+	.word PauseMenu_State8, 0x00000000
 data_02099f30: @ 0x02099f30
-	.word Obj0EC_State4, 0x00000000
+	.word PauseMenu_State4, 0x00000000
 data_02099f38: @ 0x02099f38
-	.word Obj0EC_State4, 0x00000000
+	.word PauseMenu_State4, 0x00000000
 data_02099f40: @ 0x02099f40
-	.word Obj0EC_State4, 0x00000000
+	.word PauseMenu_State4, 0x00000000
 data_02099f48: @ 0x02099f48
-	.word Obj0EC_State4, 0x00000000
+	.word PauseMenu_State4, 0x00000000
 data_02099f50: @ 0x02099f50
-	.word Obj0EC_State4, 0x00000000
+	.word PauseMenu_State4, 0x00000000
 data_02099f58: @ 0x02099f58
-	.word Obj0EC_State4, 0x00000000
+	.word PauseMenu_State4, 0x00000000
 data_02099f60: @ 0x02099f60
-	.word Obj0EC_State4, 0x00000000
+	.word PauseMenu_State4, 0x00000000
 data_02099f68: @ 0x02099f68
-	.word Obj0EC_State4, 0x00000000
+	.word PauseMenu_State4, 0x00000000
 data_02099f70: @ 0x02099f70
-	.word Obj0EC_State8, 0x00000000
+	.word PauseMenu_State8, 0x00000000
 data_02099f78: @ 0x02099f78
-	.word Obj0EC_State1, 0x00000000
+	.word PauseMenu_State1, 0x00000000
 data_02099f80: @ 0x02099f80
-	.word Obj0EC_State1, 0x00000000
+	.word PauseMenu_State1, 0x00000000
 data_02099f88: @ 0x02099f88
-	.word Obj0EC_State1, 0x00000000
+	.word PauseMenu_State1, 0x00000000
 data_02099f90: @ 0x02099f90
-	.word Obj0EC_State1, 0x00000000
+	.word PauseMenu_State1, 0x00000000
 data_02099f98: @ 0x02099f98
-	.word Obj0EC_State1, 0x00000000
+	.word PauseMenu_State1, 0x00000000
 data_02099fa0: @ 0x02099fa0
 	.word 0x0d280d27, 0x0d2a0d29, 0x0d2c0d2b, 0x0d2e0d2d
 	.word 0x0d300d2f, 0x00000000, 0x00000000
 data_02099fbc: @ 0x02099fbc
-	.word Obj0EC_Init, Obj0EC_Update, Obj0EC_Dtor, Obj0EC_DeletingDtor
+	.word PauseMenu_Init, PauseMenu_Update, PauseMenu_Dtor, PauseMenu_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 data_02099fdc: @ 0x02099fdc
 	.word 0x0000002d, 0x00000000, 0x00000000
@@ -9231,91 +9231,91 @@ data_02099fe8: @ 0x02099fe8
 	.word Obj0F5_Init, Obj0F5_Update, Obj0F5_Dtor, Obj0F5_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 data_0209a008: @ 0x0209a008
-	.word Obj0F3_State1, 0x00000000
+	.word SoundRecorder_State1, 0x00000000
 data_0209a010: @ 0x0209a010
-	.word Obj0F3_State2, 0x00000000
+	.word SoundRecorder_State2, 0x00000000
 data_0209a018: @ 0x0209a018
-	.word Obj0F3_State8, 0x00000000
+	.word SoundRecorder_State8, 0x00000000
 data_0209a020: @ 0x0209a020
-	.word Obj0F3_State8, 0x00000000
+	.word SoundRecorder_State8, 0x00000000
 data_0209a028: @ 0x0209a028
-	.word Obj0F3_State8, 0x00000000
+	.word SoundRecorder_State8, 0x00000000
 data_0209a030: @ 0x0209a030
-	.word Obj0F3_State9, 0x00000000
+	.word SoundRecorder_State9, 0x00000000
 data_0209a038: @ 0x0209a038
-	.word Obj0F3_State7, 0x00000000
+	.word SoundRecorder_State7, 0x00000000
 data_0209a040: @ 0x0209a040
-	.word Obj0F3_State10, 0x00000000
+	.word SoundRecorder_State10, 0x00000000
 data_0209a048: @ 0x0209a048
-	.word Obj0F3_State1, 0x00000000
+	.word SoundRecorder_State1, 0x00000000
 data_0209a050: @ 0x0209a050
-	.word Obj0F3_State5, 0x00000000
+	.word SoundRecorder_State5, 0x00000000
 data_0209a058: @ 0x0209a058
-	.word Obj0F3_State2, 0x00000000
+	.word SoundRecorder_State2, 0x00000000
 data_0209a060: @ 0x0209a060
-	.word Obj0F3_State1, 0x00000000
+	.word SoundRecorder_State1, 0x00000000
 data_0209a068: @ 0x0209a068
-	.word Obj0F3_State6, 0x00000000
+	.word SoundRecorder_State6, 0x00000000
 data_0209a070: @ 0x0209a070
-	.word Obj0F3_State5, 0x00000000
+	.word SoundRecorder_State5, 0x00000000
 data_0209a078: @ 0x0209a078
-	.word Obj0F3_State3, 0x00000000
+	.word SoundRecorder_State3, 0x00000000
 data_0209a080: @ 0x0209a080
-	.word Obj0F3_State4, 0x00000000
+	.word SoundRecorder_State4, 0x00000000
 data_0209a088: @ 0x0209a088
-	.word Obj0F3_State2, 0x00000000
+	.word SoundRecorder_State2, 0x00000000
 data_0209a090: @ 0x0209a090
-	.word Obj0F3_State8, 0x00000000
+	.word SoundRecorder_State8, 0x00000000
 data_0209a098: @ 0x0209a098
-	.word Obj0F3_State5, 0x00000000
+	.word SoundRecorder_State5, 0x00000000
 data_0209a0a0: @ 0x0209a0a0
-	.word Obj0F3_State3, 0x00000000
+	.word SoundRecorder_State3, 0x00000000
 data_0209a0a8: @ 0x0209a0a8
-	.word Obj0F3_State3, 0x00000000
+	.word SoundRecorder_State3, 0x00000000
 data_0209a0b0: @ 0x0209a0b0
-	.word Obj0F3_State8, 0x00000000
+	.word SoundRecorder_State8, 0x00000000
 data_0209a0b8: @ 0x0209a0b8
-	.word Obj0F3_State10, 0x00000000
+	.word SoundRecorder_State10, 0x00000000
 data_0209a0c0: @ 0x0209a0c0
-	.word Obj0F3_State10, 0x00000000, 0x00000000, 0x00000000
+	.word SoundRecorder_State10, 0x00000000, 0x00000000, 0x00000000
 data_0209a0d0: @ 0x0209a0d0
-	.word Obj0F3_Init, Obj0F3_Update, Obj0F3_Dtor, Obj0F3_DeletingDtor
+	.word SoundRecorder_Init, SoundRecorder_Update, SoundRecorder_Dtor, SoundRecorder_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
-	.word Obj0F3_Vfunc20
+	.word SoundRecorder_Vfunc20
 data_0209a0f4: @ 0x0209a0f4
 	.word 0x0b7c0b7d, 0x000000a6, 0x00000072, 0x0b7c0b7f
 	.word 0x0000005a, 0x00000072, 0x0b3c0b3f, 0x000000bb
 	.word 0x000000aa, 0x0b3c0b3e, 0x00000045, 0x000000aa
 data_0209a124: @ 0x0209a124
-	.word Obj0EE_State1, 0x00000000
+	.word MessageBox_State1, 0x00000000
 data_0209a12c: @ 0x0209a12c
-	.word Obj0EE_State4, 0x00000000
+	.word MessageBox_State4, 0x00000000
 data_0209a134: @ 0x0209a134
-	.word Obj0EE_State2, 0x00000000
+	.word MessageBox_State2, 0x00000000
 data_0209a13c: @ 0x0209a13c
-	.word Obj0EE_State2, 0x00000000
+	.word MessageBox_State2, 0x00000000
 data_0209a144: @ 0x0209a144
-	.word Obj0EE_State1, 0x00000000
+	.word MessageBox_State1, 0x00000000
 data_0209a14c: @ 0x0209a14c
-	.word Obj0EE_State1, 0x00000000
+	.word MessageBox_State1, 0x00000000
 data_0209a154: @ 0x0209a154
-	.word Obj0EE_State4, 0x00000000
+	.word MessageBox_State4, 0x00000000
 data_0209a15c: @ 0x0209a15c
-	.word Obj0EE_State2, 0x00000000
+	.word MessageBox_State2, 0x00000000
 data_0209a164: @ 0x0209a164
-	.word Obj0EE_State1, 0x00000000
+	.word MessageBox_State1, 0x00000000
 data_0209a16c: @ 0x0209a16c
-	.word Obj0EE_State1, 0x00000000
+	.word MessageBox_State1, 0x00000000
 data_0209a174: @ 0x0209a174
-	.word Obj0EE_State4, 0x00000000
+	.word MessageBox_State4, 0x00000000
 data_0209a17c: @ 0x0209a17c
-	.word Obj0EE_State3, 0x00000000, 0x00000000, 0x00000000
+	.word MessageBox_State3, 0x00000000, 0x00000000, 0x00000000
 data_0209a18c: @ 0x0209a18c
-	.word Obj0EE_Init, Obj0EE_Update, Obj0EEB_Dtor, Obj0EEB_DeletingDtor
+	.word MessageBox_Init, MessageBox_Update, Obj0EEB_Dtor, Obj0EEB_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word 0x00000000, 0x00000000
 data_0209a1b4: @ 0x0209a1b4
-	.word Obj0EE_Init, Obj0EE_Update, Obj0EE_Dtor, Obj0EE_DeletingDtor
+	.word MessageBox_Init, MessageBox_Update, MessageBox_Dtor, MessageBox_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word 0x00000000, 0x00000000
 data_0209a1dc: @ 0x0209a1dc
@@ -10281,7 +10281,7 @@ data_0209bc4c: @ 0x0209bc4c
 data_0209d4c4: @ 0x0209d4c4
 	.word 0x00000000, 0x00000000, 0x00000000
 data_0209d4d0: @ 0x0209d4d0
-	.word Obj0E0_Callback1, 0x00000000, 0x00000000
+	.word TT_Callback1, 0x00000000, 0x00000000
 data_0209d4dc: @ 0x0209d4dc
 	.word CylinderCollider_GetSize, CylinderCollider_Dispatch, CylinderCollider_SweepSphere, CylinderCollider_CallOwnerVfunc14
 	.word CylinderCollider_CallOwnerVfunc10, 0x00000000, 0x00000000, Obj047Collider_GetSize
@@ -10298,12 +10298,12 @@ data_0209d568: @ 0x0209d568
 	.word CylinderCollider_GetSize, CylinderCollider_Dispatch, CylinderCollider_SweepSphere, CylinderCollider_CallOwnerVfunc14
 	.word CylinderCollider_CallOwnerVfunc10, 0x00000000, 0x00000000
 data_0209d584: @ 0x0209d584
-	.word Object_Init, Object_Update, Obj152Base_Dtor, Obj152Base_DeletingDtor
+	.word Object_Init, Object_Update, TouchControl_Dtor, TouchControl_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
-	.word 0x00000000, Obj152Base_Vfunc24, 0x00000000, Obj152Base_Vfunc2C
-	.word 0x00000000, 0x00000000, 0x00000000, Obj152Base_Vfunc3C
+	.word 0x00000000, TouchControl_Vfunc24, 0x00000000, TouchControl_Vfunc2C
+	.word 0x00000000, 0x00000000, 0x00000000, TouchControl_Vfunc3C
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word Obj152Base_Vfunc50
+	.word TouchControl_Vfunc50
 data_0209d5d8: @ 0x0209d5d8
 	.word VisTest_Stub, VisTest_Never, VisTest_Always, VisTest_Stub
 data_0209d5e8: @ 0x0209d5e8
@@ -10333,11 +10333,11 @@ data_0209d698: @ 0x0209d698
 	.byte 0
 	.word 0x00000000, 0x00000000
 data_0209d6bc: @ 0x0209d6bc
-	.word Obj0E6_Init, Obj0E6_Update, Obj0E6_Dtor, Obj0E6_DeletingDtor
+	.word ElectricHazard_Init, ElectricHazard_Update, ElectricHazard_Dtor, ElectricHazard_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 data_0209d6e8: @ 0x0209d6e8
-	.word thunk_Obj0E6_Draw, thunk_Object_GetSegments, AnimObject_Draw, Obj0E6_Draw
+	.word thunk_ElectricHazard_Draw, thunk_Object_GetSegments, AnimObject_Draw, ElectricHazard_Draw
 	.word 0x00000000, 0x00000000
 data_0209d700: @ 0x0209d700
 	.word Obj159_Init, Obj159_Update, Obj159_Dtor, Obj159_DeletingDtor

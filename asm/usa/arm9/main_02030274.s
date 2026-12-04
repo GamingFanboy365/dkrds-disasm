@@ -3388,8 +3388,8 @@ data_02031c3c: @ 0x02031c3c
 data_02031c40: @ 0x02031c40
 	.word 0x00000cf8
 
-	thumb_func_start Obj152Base_Vfunc2C
-Obj152Base_Vfunc2C: @ 0x02031c44
+	thumb_func_start TouchControl_Vfunc2C
+TouchControl_Vfunc2C: @ 0x02031c44
 	movs r0, #0
 	bx lr
 

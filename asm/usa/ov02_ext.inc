@@ -482,12 +482,12 @@
 	.thumb_set PagedMenuScene_LeavePage, 0x020457b9
 	.thumb_set MenuScene_SpawnIcon, 0x02045889
 	.thumb_set Object_ReleaseHandle, 0x02045975
-	.thumb_set Obj12D_SetVehicleCharacter, 0x0204671d
-	.thumb_set Obj12D_SpawnVehicle, 0x02046729
-	.thumb_set Obj12D_SetVehicleLook, 0x0204678d
-	.thumb_set Obj12D_SetPath, 0x02046799
-	.thumb_set Obj12D_SetFieldBC, 0x0204683d
-	.thumb_set Obj12D_RequestLeave, 0x02046845
+	.thumb_set LobbyVehicle_SetVehicleCharacter, 0x0204671d
+	.thumb_set LobbyVehicle_SpawnVehicle, 0x02046729
+	.thumb_set LobbyVehicle_SetVehicleLook, 0x0204678d
+	.thumb_set LobbyVehicle_SetPath, 0x02046799
+	.thumb_set LobbyVehicle_SetFieldBC, 0x0204683d
+	.thumb_set LobbyVehicle_RequestLeave, 0x02046845
 	.thumb_set TrophyRace_Start, 0x02046b11
 	.thumb_set TrophyRace_GetDefaultVehicle, 0x02046bb9
 	.thumb_set TrophyRace_IsFinished, 0x02046bd9
@@ -504,15 +504,15 @@
 	.thumb_set DataBrowser_Update, 0x0204b609
 	.thumb_set DataBrowser_IsBusy, 0x0204bab9
 	.thumb_set DataBrowser_SetMode, 0x0204bea9
-	.thumb_set Obj0ED_GetName, 0x0204e759
-	.thumb_set Obj0ED_SetLayout, 0x0204e761
-	.thumb_set Obj0EE_Close, 0x02051aa1
-	.thumb_set Obj0EE_SetText, 0x02051acd
-	.thumb_set Obj0EE_ShowText, 0x02051add
-	.thumb_set Obj0EE_SetRect, 0x02051c95
-	.thumb_set Obj0EE_ReleaseInput, 0x02051ccd
-	.thumb_set Obj0EE_CaptureInput, 0x02051cdd
-	.thumb_set Obj0EE_IsTypingDone, 0x02051cf1
+	.thumb_set NameEntry_GetName, 0x0204e759
+	.thumb_set NameEntry_SetLayout, 0x0204e761
+	.thumb_set MessageBox_Close, 0x02051aa1
+	.thumb_set MessageBox_SetText, 0x02051acd
+	.thumb_set MessageBox_ShowText, 0x02051add
+	.thumb_set MessageBox_SetRect, 0x02051c95
+	.thumb_set MessageBox_ReleaseInput, 0x02051ccd
+	.thumb_set MessageBox_CaptureInput, 0x02051cdd
+	.thumb_set MessageBox_IsTypingDone, 0x02051cf1
 	.thumb_set RaceSync_CachePlayerNames, 0x020548a1
 	.thumb_set TrackLayout_GetPieceType, 0x02059af9
 	.thumb_set TrackPiece_IsGroupA, 0x02059b45

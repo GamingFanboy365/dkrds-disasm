@@ -4279,8 +4279,8 @@ data_020466a4: @ 0x020466a4
 data_020466a8: @ 0x020466a8
 	.word 0x020ff6f0
 
-	thumb_func_start Obj12D_Dtor
-Obj12D_Dtor: @ 0x020466ac
+	thumb_func_start LobbyVehicle_Dtor
+LobbyVehicle_Dtor: @ 0x020466ac
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020466d4 @ =0x02099288
@@ -4300,8 +4300,8 @@ Obj12D_Dtor: @ 0x020466ac
 data_020466d4: @ 0x020466d4
 	.word data_02099288
 
-	thumb_func_start Obj12D_DeletingDtor
-Obj12D_DeletingDtor: @ 0x020466d8
+	thumb_func_start LobbyVehicle_DeletingDtor
+LobbyVehicle_DeletingDtor: @ 0x020466d8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02046708 @ =0x02099288
@@ -4324,8 +4324,8 @@ Obj12D_DeletingDtor: @ 0x020466d8
 data_02046708: @ 0x02046708
 	.word data_02099288
 
-	thumb_func_start Obj12D_Init
-Obj12D_Init: @ 0x0204670c
+	thumb_func_start LobbyVehicle_Init
+LobbyVehicle_Init: @ 0x0204670c
 	ldr r3, data_02046714 @ =0x02099240
 	ldm r3!, {r1, r2}
 	ldr r3, data_02046718 @ =0x0200e569
@@ -4335,8 +4335,8 @@ data_02046714: @ 0x02046714
 data_02046718: @ 0x02046718
 	.word Object_SetState
 
-	thumb_func_start Obj12D_SetVehicleCharacter
-Obj12D_SetVehicleCharacter: @ 0x0204671c
+	thumb_func_start LobbyVehicle_SetVehicleCharacter
+LobbyVehicle_SetVehicleCharacter: @ 0x0204671c
 	push {r3, lr}
 	ldr r0, [r0, #0x48]
 	ldr r2, [r0]
@@ -4344,8 +4344,8 @@ Obj12D_SetVehicleCharacter: @ 0x0204671c
 	blx r2
 	pop {r3, pc}
 
-	thumb_func_start Obj12D_SpawnVehicle
-Obj12D_SpawnVehicle: @ 0x02046728
+	thumb_func_start LobbyVehicle_SpawnVehicle
+LobbyVehicle_SpawnVehicle: @ 0x02046728
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -4399,8 +4399,8 @@ data_02046784: @ 0x02046784
 data_02046788: @ 0x02046788
 	.word data_020991f8
 
-	thumb_func_start Obj12D_SetVehicleLook
-Obj12D_SetVehicleLook: @ 0x0204678c
+	thumb_func_start LobbyVehicle_SetVehicleLook
+LobbyVehicle_SetVehicleLook: @ 0x0204678c
 	push {r3, lr}
 	ldr r0, [r0, #0x48]
 	ldr r2, [r0]
@@ -4408,8 +4408,8 @@ Obj12D_SetVehicleLook: @ 0x0204678c
 	blx r2
 	pop {r3, pc}
 
-	thumb_func_start Obj12D_SetPath
-Obj12D_SetPath: @ 0x02046798
+	thumb_func_start LobbyVehicle_SetPath
+LobbyVehicle_SetPath: @ 0x02046798
 	push {r4, r5, r6, lr}
 	adds r2, r0, #0
 	ldr r0, data_020467ec @ =0x020d1a00
@@ -4462,8 +4462,8 @@ data_020467f0: @ 0x020467f0
 data_020467f4: @ 0x020467f4
 	.word data_02099260
 
-	thumb_func_start Obj12D_Update
-Obj12D_Update: @ 0x020467f8
+	thumb_func_start LobbyVehicle_Update
+LobbyVehicle_Update: @ 0x020467f8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r3, r4, #0
@@ -4502,22 +4502,22 @@ Obj12D_Update: @ 0x020467f8
 data_02046838: @ 0x02046838
 	.word 0x00000191
 
-	thumb_func_start Obj12D_SetFieldBC
-Obj12D_SetFieldBC: @ 0x0204683c
+	thumb_func_start LobbyVehicle_SetFieldBC
+LobbyVehicle_SetFieldBC: @ 0x0204683c
 	movs r1, #1
 	adds r0, #0xbc
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start Obj12D_RequestLeave
-Obj12D_RequestLeave: @ 0x02046844
+	thumb_func_start LobbyVehicle_RequestLeave
+LobbyVehicle_RequestLeave: @ 0x02046844
 	movs r1, #1
 	adds r0, #0xbd
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start Obj12D_State1
-Obj12D_State1: @ 0x0204684c
+	thumb_func_start LobbyVehicle_State1
+LobbyVehicle_State1: @ 0x0204684c
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -4537,8 +4537,8 @@ Obj12D_State1: @ 0x0204684c
 data_0204686c: @ 0x0204686c
 	.word data_02099208
 
-	thumb_func_start Obj12D_State2
-Obj12D_State2: @ 0x02046870
+	thumb_func_start LobbyVehicle_State2
+LobbyVehicle_State2: @ 0x02046870
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -4549,8 +4549,8 @@ Obj12D_State2: @ 0x02046870
 .L02046882:
 	pop {r4, pc}
 
-	thumb_func_start Obj12D_Callback1
-Obj12D_Callback1: @ 0x02046884
+	thumb_func_start LobbyVehicle_Callback1
+LobbyVehicle_Callback1: @ 0x02046884
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -4678,8 +4678,8 @@ data_0204697c: @ 0x0204697c
 data_02046980: @ 0x02046980
 	.word data_020991e8
 
-	thumb_func_start Obj12D_State3
-Obj12D_State3: @ 0x02046984
+	thumb_func_start LobbyVehicle_State3
+LobbyVehicle_State3: @ 0x02046984
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0

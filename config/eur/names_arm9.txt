@@ -736,17 +736,17 @@
 0x02045284 IconTextLabel_Dtor
 0x020452b4 IconTextLabel_DeletingDtor
 0x020452fc IconTextLabel_Update
-0x02046f08 Obj12D_Dtor
-0x02046f34 Obj12D_DeletingDtor
-0x02047054 Obj12D_Update
+0x02046f08 LobbyVehicle_Dtor
+0x02046f34 LobbyVehicle_DeletingDtor
+0x02047054 LobbyVehicle_Update
 0x0204b468 Obj0EF_Ctor
 0x0204b494 Obj0EF_Dtor
 0x0204b4bc Obj0EF_DeletingDtor
 0x0204b500 Obj0EF_Update
-0x0204d770 Obj0F2_Ctor
-0x0204d7e4 Obj0F2_Dtor
-0x0204d8ac Obj0F2_DeletingDtor
-0x0204db58 Obj0F2_Update
+0x0204d770 IconEditor_Ctor
+0x0204d7e4 IconEditor_Dtor
+0x0204d8ac IconEditor_DeletingDtor
+0x0204db58 IconEditor_Update
 0x0204e1dc Obj0F0_Ctor
 0x0204e200 Obj0F0_Dtor
 0x0204e238 Obj0F0_DeletingDtor
@@ -755,28 +755,28 @@
 0x0204f42c Obj0F1_Dtor
 0x0204f454 Obj0F1_DeletingDtor
 0x0204f4b8 Obj0F1_Update
-0x0204fd60 Obj0EC_Ctor
-0x0204fdfc Obj0EC_Dtor
-0x0204fe3c Obj0EC_DeletingDtor
+0x0204fd60 PauseMenu_Ctor
+0x0204fdfc PauseMenu_Dtor
+0x0204fe3c PauseMenu_DeletingDtor
 0x020513b4 Obj0F5_Ctor
 0x020513d8 Obj0F5_Dtor
 0x02051400 Obj0F5_DeletingDtor
 0x020514ac Obj0F5_Update
-0x02052698 Obj0EE_Ctor
-0x02052798 Obj0EE_Dtor
-0x020527f8 Obj0EE_DeletingDtor
-0x020528ec Obj0EE_Update
+0x02052698 MessageBox_Ctor
+0x02052798 MessageBox_Dtor
+0x020527f8 MessageBox_DeletingDtor
+0x020528ec MessageBox_Update
 0x0205331c Obj047_Update
 0x02053494 Obj047_Dtor
 0x020534c0 Obj047_DeletingDtor
 0x02053570 Obj0F4_Dtor
 0x020535a0 Obj0F4_DeletingDtor
 0x020536d8 Obj0F4_Update
-0x0205c8b8 Obj110_Ctor
-0x0205c914 Obj10F_Ctor
-0x0205c970 Obj10E_Ctor
-0x0205c9d4 Obj0FA_Ctor
-0x0205c9f0 Obj0FB_Ctor
+0x0205c8b8 TajPickupChallenge_Ctor
+0x0205c914 TajTargetChallenge_Ctor
+0x0205c970 TajRaceChallenge_Ctor
+0x0205c9d4 RemoteCar_Ctor
+0x0205c9f0 RemoteHovercraft_Ctor
 0x0205ca28 Obj11B_Ctor
 0x0205ca44 Obj11A_Ctor
 0x0205cb44 Obj14B_Ctor
@@ -790,7 +790,7 @@
 0x0205cc28 Obj118_Ctor
 0x0205cc44 Obj11D_Ctor
 0x0205cc60 Obj14D_Ctor
-0x0205cc7c Obj14E_Ctor
+0x0205cc7c AutopilotPickup_Ctor
 0x0205ccf4 Obj104_Ctor
 0x0205cd10 Obj115_Ctor
 0x0205cd3c Obj111_Ctor
@@ -799,7 +799,7 @@
 0x0205cdc0 Obj10C_Ctor
 0x0205cddc Obj084_Ctor
 0x0205ce78 Obj12C_Ctor
-0x0205ce8c Obj12D_Ctor
+0x0205ce8c LobbyVehicle_Ctor
 0x0205cea8 Obj142_Ctor
 0x0205cec4 Obj13A_Ctor
 0x0205cee0 Obj0F4_Ctor
@@ -825,12 +825,12 @@
 0x0205d638 Obj094_Ctor
 0x0205d6a0 Obj068_Ctor
 0x0205d724 Obj088_Ctor
-0x0205d774 Obj0AF_Ctor
+0x0205d774 CarveRock_Ctor
 0x0205d7c4 Obj036_Ctor
 0x0205d7f0 Obj052_Ctor
 0x0205d840 Obj002_Ctor
-0x0205d89c Obj0E7_Ctor
-0x0205d90c Obj073_Ctor
+0x0205d89c TrophyRaceEntrance_Ctor
+0x0205d90c Taj_Ctor
 0x0205d988 Obj02B_Ctor
 0x0205d9dc Obj038_Ctor
 0x0205d9f8 Obj03E_Ctor
@@ -852,7 +852,7 @@
 0x0205dde4 Obj059_Ctor
 0x0205ddf8 Obj0A5_Ctor
 0x0205de14 Obj0D5_Ctor
-0x0205de4c Obj0B4_Ctor
+0x0205de4c MagicLamp_Ctor
 0x0205de90 Obj0AD_Ctor
 0x0205df04 Obj048_Ctor
 0x0205df74 Obj0BF_Ctor
@@ -862,38 +862,38 @@
 0x0205e0b4 Obj061_Ctor
 0x0205e15c Obj042_Ctor
 0x0205e178 Obj0BC_Ctor
-0x0205e1cc Obj0E0_Ctor
+0x0205e1cc TT_Ctor
 0x0205e274 Obj05A_Ctor
-0x0205e290 Obj05F_Ctor
+0x0205e290 ShapePuzzle_Ctor
 0x0205e2e0 Obj0D9_Ctor
-0x0205e318 Obj074_Ctor
-0x0205e368 Obj075_Ctor
+0x0205e318 BattleEgg_Ctor
+0x0205e368 TussleToken_Ctor
 0x0205e3d0 Obj151_Ctor
 0x0205e404 Obj0C3_Ctor
 0x0205e420 Obj0FF_Ctor
-0x0205e444 Obj0E3_Ctor
-0x0205e4d0 Obj0E4_Ctor
-0x0205e53c Obj0E5_Ctor
-0x0205e588 Obj0E2_Ctor
-0x0205e5d4 Obj0DE_Ctor
-0x0205e620 Obj0DF_Ctor
-0x0205e68c Obj152_Ctor
-0x0205e6c0 Obj154_Ctor
-0x0205e6e4 Obj155_Ctor
+0x0205e444 TrickyBoss_Ctor
+0x0205e4d0 BubblerBoss_Ctor
+0x0205e53c SmokeyBoss_Ctor
+0x0205e588 BlueyBoss_Ctor
+0x0205e5d4 WizpigBoss_Ctor
+0x0205e620 WizpigRocketBoss_Ctor
+0x0205e68c TouchPathControl_Ctor
+0x0205e6c0 NullTouchControl_Ctor
+0x0205e6e4 TouchSteerControl_Ctor
 0x0205e718 Obj156_Ctor
 0x0205e7f0 Obj158_Ctor
 0x0205e83c Obj159_Ctor
 0x0205e858 Obj15A_Ctor
-0x0205e880 Obj0E6_Ctor
+0x0205e880 ElectricHazard_Ctor
 0x0205e8b8 Obj0DB_Ctor
-0x0205e914 Obj15B_Ctor
+0x0205e914 RocketExhaust_Ctor
 0x0205e930 Obj15C_Ctor
 0x0205e94c Obj0B3_Ctor
 0x0205e968 Obj11C_Ctor
 0x0205e994 Obj11E_Ctor
-0x0205f700 Obj0E6_Dtor
-0x0205f728 Obj0E6_DeletingDtor
-0x0205f92c Obj0E6_Update
+0x0205f700 ElectricHazard_Dtor
+0x0205f728 ElectricHazard_DeletingDtor
+0x0205f92c ElectricHazard_Update
 0x0205f9e8 Obj159_Update
 0x0205fb74 Obj159_Dtor
 0x0205fb80 Obj159_DeletingDtor
@@ -919,15 +919,15 @@
 0x02043460 KeyPickup_Update
 0x0204351c KeyPickup_Dtor
 0x02043528 KeyPickup_DeletingDtor
-0x0204e6e8 Obj0ED_Dtor
-0x0204e79c Obj0ED_DeletingDtor
-0x0204e8f0 Obj0ED_Update
-0x0204ff38 Obj0EC_Update
-0x0205157c Obj0F3_Ctor
-0x020515fc Obj0F3_Dtor
-0x0205169c Obj0F3_DeletingDtor
-0x020517f8 Obj0F3_Update
-0x0205ce14 Obj0ED_Ctor
+0x0204e6e8 NameEntry_Dtor
+0x0204e79c NameEntry_DeletingDtor
+0x0204e8f0 NameEntry_Update
+0x0204ff38 PauseMenu_Update
+0x0205157c SoundRecorder_Ctor
+0x020515fc SoundRecorder_Dtor
+0x0205169c SoundRecorder_DeletingDtor
+0x020517f8 SoundRecorder_Update
+0x0205ce14 NameEntry_Ctor
 # propagated from usa arm9 by fingerprint
 0x02009448 Net_SetPlayerName
 0x02009460 Net_RemovePlayer
@@ -1070,17 +1070,17 @@
 0x0204327c Obj111_Init
 0x020433dc KeyPickup_Init
 0x02043688 Obj05C_Init
-0x02046f68 Obj12D_Init
+0x02046f68 LobbyVehicle_Init
 0x0204b4ec Obj0EF_Init
-0x0204db0c Obj0F2_Init
+0x0204db0c IconEditor_Init
 0x0204e2b0 Obj0F0_Init
 0x0204f484 Obj0F1_Init
-0x0204fe84 Obj0EC_Init
+0x0204fe84 PauseMenu_Init
 0x02051430 Obj0F5_Init
-0x02051744 Obj0F3_Init
+0x02051744 SoundRecorder_Init
 0x02053234 Obj047_Init
 0x020535d4 Obj0F4_Init
-0x0205f758 Obj0E6_Init
+0x0205f758 ElectricHazard_Init
 0x0205f97c Obj159_Init
 # propagated from usa arm9 by fingerprint
 0x02004d8c BgScreen_Dtor
@@ -1298,8 +1298,8 @@
 0x02057080 HudList_Append
 0x0205709c HudList_Remove
 0x020570e0 HudList_Clear
-0x0205f95c Obj0E6_Draw
-0x0205f960 thunk_Obj0E6_Draw
+0x0205f95c ElectricHazard_Draw
+0x0205f960 thunk_ElectricHazard_Draw
 # propagated from usa arm9 by fingerprint
 0x0200e7d8 thunk_Object_GetSegments
 0x02018ad0 WorldView_IsBoundsHidden
@@ -2866,7 +2866,7 @@
 0x02040fd4 Save_Deserialize  # checks version 0x30DC8, restores language (first field) and two settings blocks
 0x020445a4 WishesScene_NameEntryUpdate
 0x02045834 MenuScene_CreateCaptionAt  # TextLabel +0x34, second line +0x38 when the text wraps
-0x0204e858 Obj0ED_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x0204e858 NameEntry_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
 0x02022924 Obj113_Init
 0x02022e08 Obj11A_Init
@@ -2877,23 +2877,15 @@
 0x0202f8b8 OilSlickB_Init
 0x02033f30 MineB_Init
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x02022924 Obj113_Init
-0x02022e08 Obj11A_Init
 0x0202419c Obj044_Dtor
 0x020241c4 Obj044_DeletingDtor
 0x020241f0 Obj044_Init
 0x0202423c Obj044_Update
-0x02025634 Obj11E_Init
 0x020273a0 Obj116_Dtor
 0x020273ac Obj116_DeletingDtor
-0x02028a70 BubbleTrap_Init
-0x0202e948 Mine_Init
-0x0202f680 OilSlick_Init
-0x0202f8b8 OilSlickB_Init
 0x02033034 Obj14A_Dtor
 0x02033064 Obj14A_DeletingDtor
 0x020330ac Obj14A_Update
-0x02033f30 MineB_Init
 0x0203e1bc Obj088_Init
 0x0203e328 Obj088_Update
 0x0203e32c Obj088_Dtor
@@ -2993,23 +2985,23 @@
 0x02034078 MineB_State2
 0x020342d8 thunk_MineB_Draw_2
 0x020342f4 thunk_MineB_Update
-0x020470a8 Obj12D_State1
-0x020470cc Obj12D_State2
-0x020470e0 Obj12D_Callback1
-0x020471e0 Obj12D_State3
+0x020470a8 LobbyVehicle_State1
+0x020470cc LobbyVehicle_State2
+0x020470e0 LobbyVehicle_Callback1
+0x020471e0 LobbyVehicle_State3
 0x020485e8 RootScene_Callback1
 0x02048604 RootScene_Callback2
 0x02048618 RootScene_Callback3
 0x02048644 RootScene_Callback4
 0x02048668 RootScene_Callback5
-0x0204dd24 Obj0F2_State1
-0x020509a4 Obj0EC_State1
-0x02050ac4 Obj0EC_State2
-0x02050c00 Obj0EC_State3
-0x0205129c Obj0EC_State6
-0x02052488 Obj0F3_State7
-0x020524c4 Obj0F3_State8
-0x02052628 Obj0F3_State10
+0x0204dd24 IconEditor_State1
+0x020509a4 PauseMenu_State1
+0x02050ac4 PauseMenu_State2
+0x02050c00 PauseMenu_State3
+0x0205129c PauseMenu_State6
+0x02052488 SoundRecorder_State7
+0x020524c4 SoundRecorder_State8
+0x02052628 SoundRecorder_State10
 0x02053f64 Obj0F4_State1
 0x02053fc0 Obj0F4_State2
 0x02056928 HudElement_HandleMessage
@@ -3028,14 +3020,14 @@
 0x0205a000 Minimap_Callback1
 0x0205a050 Minimap_Callback2
 0x0205e9e8 Obj047Collider_CallOwnerVfunc10
-0x0205ea1c Obj0E0_Callback1
+0x0205ea1c TT_Callback1
 0x02001f84 MpHostPage_Callback1
 0x0200be24 NetSession_GetLinkLevel
 0x020245c0 thunk_Obj044_Callback1
-0x02050dbc Obj0EC_State4
-0x02050e94 Obj0EC_State7
-0x02050f9c Obj0EC_State5
-0x02052500 Obj0F3_State9
+0x02050dbc PauseMenu_State4
+0x02050e94 PauseMenu_State7
+0x02050f9c PauseMenu_State5
+0x02052500 SoundRecorder_State9
 # propagated from usa arm9 by fingerprint
 0x0204b640 DataBrowser_Ctor
 0x0204bd14 DataBrowser_Dtor
@@ -3408,19 +3400,19 @@
 0x0203c5d4 Racer_Vfunc5C
 0x0203cf30 Racer_Vfunc54
 0x0203d264 thunk_Racer_Draw
-0x020528bc Obj0EE_Init
-0x02052bd0 Obj0EE_State1
+0x020528bc MessageBox_Init
+0x02052bd0 MessageBox_State1
 0x020531a4 Obj0EEB_Dtor
 0x020531c0 Obj0EEB_DeletingDtor
 0x0205341c Obj047_Vfunc14
 0x02053424 Obj047_Vfunc1C
-0x0205ca0c Obj0FC_Ctor
+0x0205ca0c RemotePlane_Ctor
 0x0205d49c Obj03F_Ctor2
 0x0205e79c Obj0B2_Ctor
-0x0205e9b0 Obj152Base_DeletingDtor
-0x0205e9c4 Obj152Base_Dtor
-0x0205e9d0 Obj152Base_Vfunc50
-0x0205e9d4 Obj152Base_Vfunc3C
+0x0205e9b0 TouchControl_DeletingDtor
+0x0205e9c4 TouchControl_Dtor
+0x0205e9d0 TouchControl_Vfunc50
+0x0205e9d4 TouchControl_Vfunc3C
 0x02021bd4 Obj093_Init
 0x02028fac Obj11C_Init  # plays SE_bubbles
 0x0202b728 Obj068_Init
@@ -3430,15 +3422,15 @@
 0x02014fe8 TextSprite_DeletingDtor
 0x02015200 TextSprite_SetText
 0x02015638 thunk_TextSprite_DrawTyped
-0x0204eec0 Obj0ED_State1
-0x0204f2bc Obj0ED_State2
-0x02051ae4 Obj0F3_State1
-0x02051d30 Obj0F3_State2
-0x02051ef0 Obj0F3_State3
-0x020520b0 Obj0F3_State4
-0x02052328 Obj0F3_State5
-0x020523d4 Obj0F3_State6
-0x02052ef8 Obj0EE_State2
+0x0204eec0 NameEntry_State1
+0x0204f2bc NameEntry_State3
+0x02051ae4 SoundRecorder_State1
+0x02051d30 SoundRecorder_State2
+0x02051ef0 SoundRecorder_State3
+0x020520b0 SoundRecorder_State4
+0x02052328 SoundRecorder_State5
+0x020523d4 SoundRecorder_State6
+0x02052ef8 MessageBox_State2
 0x02002024 MpHostPage_Callback2
 0x0203fa44 Error_CardRemoved  # the Game Card has been removed (one text per language)
 0x0205eb8c Error_Communication
@@ -3623,7 +3615,7 @@
 0x02030870 thunk_Obj0A1_OnRacerHit
 0x0203088c Obj0F9_Ctor2
 0x02030c38 Obj0F9_DtorBase
-0x02031f70 Obj152Base_Vfunc2C
+0x02031f70 TouchControl_Vfunc2C
 0x02032160 Obj0F9_HasGroundContact
 0x020321f8 Obj0F9_DrawPropeller
 0x020322dc Obj0F9_DrawRetractingSprites
@@ -4058,45 +4050,45 @@
 0x0204fd3c NameTagList_Vfunc04
 0x0204fd40 NameTagList_StaticDtor
 0x0204fd58 BillboardSprite_Ctor
-0x020500d0 Obj0EC_AddMenuItem
-0x02050150 Obj0EC_ClearMenu
-0x020501fc Obj0EC_GetItemY
-0x02050230 Obj0EC_DrawItemBackgrounds
-0x020502a0 Obj0EC_SelectItem
-0x02050454 Obj0EC_UpdateCursorPos
-0x02050498 Obj0EC_SetCursor
-0x020504fc Obj0EC_BuildPage
-0x0205067c Obj0EC_ShowPrompt
-0x020506e8 Obj0EC_SignalObj10E
-0x0205072c Obj0EC_ShowStatistics
-0x02050990 Obj0EC_SetSavedFade
-0x020509a0 Obj0EC_State8
-0x02051390 Obj0EC_SetEnabledGlobal
-0x020513a8 Obj0EC_GetInstance
-0x0205175c Obj0F3_Vfunc20
-0x02051798 Obj0F3_IsInState10
-0x0205225c Obj0F3_IsInState5
-0x020522a0 Obj0F3_IsInState1
-0x020522e4 Obj0F3_IsInState8
-0x0205265c Obj0F3_CopyRecording
-0x0205285c Obj0EE_DtorBase
-0x0205296c Obj0EE_Close
-0x02052998 Obj0EE_SetText
-0x020529a8 Obj0EE_ShowText
-0x02052b64 Obj0EE_SetRect
-0x02052b84 Obj0EE_SetPlaceholderText
-0x02052b9c Obj0EE_ReleaseInput
-0x02052bac Obj0EE_CaptureInput
-0x02052bc0 Obj0EE_IsTypingDone
-0x02052c1c Obj0EE_FreePageTable
-0x02052c34 Obj0EE_Paginate
-0x02052d78 Obj0EE_CreatePageText
-0x02053070 Obj0EE_Hide
-0x020530d0 Obj0EE_Restore
-0x02053134 Obj0EE_SetBlend
-0x0205316c Obj0EE_SetSkipTyping
-0x02053174 Obj0EE_State3
-0x02053190 Obj0EE_State4
+0x020500d0 PauseMenu_AddMenuItem
+0x02050150 PauseMenu_ClearMenu
+0x020501fc PauseMenu_GetItemY
+0x02050230 PauseMenu_DrawItemBackgrounds
+0x020502a0 PauseMenu_SelectItem
+0x02050454 PauseMenu_UpdateCursorPos
+0x02050498 PauseMenu_SetCursor
+0x020504fc PauseMenu_BuildPage
+0x0205067c PauseMenu_ShowPrompt
+0x020506e8 PauseMenu_SignalObj10E
+0x0205072c PauseMenu_ShowStatistics
+0x02050990 PauseMenu_SetSavedFade
+0x020509a0 PauseMenu_State8
+0x02051390 PauseMenu_SetEnabledGlobal
+0x020513a8 PauseMenu_GetInstance
+0x0205175c SoundRecorder_Vfunc20
+0x02051798 SoundRecorder_IsInState10
+0x0205225c SoundRecorder_IsInState5
+0x020522a0 SoundRecorder_IsInState1
+0x020522e4 SoundRecorder_IsInState8
+0x0205265c SoundRecorder_CopyRecording
+0x0205285c MessageBox_DtorBase
+0x0205296c MessageBox_Close
+0x02052998 MessageBox_SetText
+0x020529a8 MessageBox_ShowText
+0x02052b64 MessageBox_SetRect
+0x02052b84 MessageBox_SetPlaceholderText
+0x02052b9c MessageBox_ReleaseInput
+0x02052bac MessageBox_CaptureInput
+0x02052bc0 MessageBox_IsTypingDone
+0x02052c1c MessageBox_FreePageTable
+0x02052c34 MessageBox_Paginate
+0x02052d78 MessageBox_CreatePageText
+0x02053070 MessageBox_Hide
+0x020530d0 MessageBox_Restore
+0x02053134 MessageBox_SetBlend
+0x0205316c MessageBox_SetSkipTyping
+0x02053174 MessageBox_State3
+0x02053190 MessageBox_State4
 0x020531e0 Obj0EEB_PopItem
 0x02053214 Obj0EEB_ClearItems
 0x020534f0 Obj047Collider_TestXZ
@@ -4297,22 +4289,22 @@
 0x0205b7b4 TrackEditor_ResetRaceCycle
 0x0205b7c4 TrackEditor_NextRaceScene
 0x0205b7f4 TrackEditor_GetRaceCount
-0x0205e9d8 Obj152Base_Vfunc24
-0x0204ed88 Obj0ED_Backspace  # removes last char of the name; Sound_PlayButton3, Sound_PlayFail when empty
-0x0204eddc Obj0ED_AddSpace  # appends ' ' unless the name is empty (fail sound)
-0x0204edfc Obj0ED_Confirm  # name empty -> fail sound; else Obj0ED_Close + select sound
-0x0204ee50 Obj0ED_Close  # unless +0x1D1 done: +0x56 = 0, state -> Obj0ED_State3; also WishesScene_NameEntryUpdate
-0x0204ee74 Obj0ED_AddChar  # (this, ch): appends ch when name shorter than 10 chars, else fail sound
-0x0204f3d4 Obj0ED_SetName  # tail call to Obj0ED_ShowName; WishesScene_NameEntryEnter
-0x0204f3dc Obj0ED_GetName  # returns this+0x1B0 (entered name wstring); Wishes / Wifi name-entry states
-0x0204f3e4 Obj0ED_SetLayout  # stores +0x1DC/+0x1E0/+0x1E4 (name text pos) and key table +0x1EC, button table +0x1F0
-0x02051990 Obj0F3_RequestExit  # unless +0xF5 (already leaving): Sound_PlayButton3, state Obj0F3_State5 (fade out, sets +0xF4 done)
-0x020519b0 Obj0F3_CreateButtons  # 4 button sprites +0x54..+0x60 from table 0x0209A0F4 (id, x, y; also the touch rects of State2)
-0x020519ec Obj0F3_DrawWaveColumn  # (this, canvas 0/1, column, height): vertical bar around row 0x1F, colours from 0x0208D190, then flush
-0x02051a7c Obj0F3_PlotSample  # (this, s8 sample): height |s|*0x14>>7 at column +0xE9 (0-63 canvas +0x68, 64-127 canvas +0xA8), ++col
-0x02051ab4 Obj0F3_ClearWaveform  # clears both 64x64 canvases +0x68/+0xA8, column +0xE9 = 0, flushes them
-0x02052228 Obj0F3_LoadSavedSound  # loads the saved sound of slot +0xF8 (id from save+0x50C table 0x020D19C8), decodes into +0x108
-0x02052a7c Obj0EE_NextPage  # (this, page): if page < count +0xC3: ++page +0xC2, then reopen (State1) or redisplay (State2)
+0x0205e9d8 TouchControl_Vfunc24
+0x0204ed88 NameEntry_Backspace  # removes last char of the name; Sound_PlayButton3, Sound_PlayFail when empty
+0x0204eddc NameEntry_AddSpace  # appends ' ' unless the name is empty (fail sound)
+0x0204edfc NameEntry_NextCharPage  # EUR only: keyboard page +0x1AC + 1 (0..8, wraps), NameEntry_CreateKeySprites(this, 0)
+0x0204ee50 NameEntry_Close  # unless +0x1D1 done: +0x56 = 0, state -> NameEntry_State3; also WishesScene_NameEntryUpdate
+0x0204ee74 NameEntry_AddChar  # (this, ch): appends ch when name shorter than 10 chars, else fail sound
+0x0204f3d4 NameEntry_SetName  # tail call to NameEntry_ShowName; WishesScene_NameEntryEnter
+0x0204f3dc NameEntry_GetName  # returns this+0x1B0 (entered name wstring); Wishes / Wifi name-entry states
+0x0204f3e4 NameEntry_SetLayout  # stores +0x1DC/+0x1E0/+0x1E4 (name text pos) and key table +0x1EC, button table +0x1F0
+0x02051990 SoundRecorder_RequestExit  # unless +0xF5 (already leaving): Sound_PlayButton3, state SoundRecorder_State5 (fade out, sets +0xF4 done)
+0x020519b0 SoundRecorder_CreateButtons  # 4 button sprites +0x54..+0x60 from table 0x0209A0F4 (id, x, y; also the touch rects of State2)
+0x020519ec SoundRecorder_DrawWaveColumn  # (this, canvas 0/1, column, height): vertical bar around row 0x1F, colours from 0x0208D190, then flush
+0x02051a7c SoundRecorder_PlotSample  # (this, s8 sample): height |s|*0x14>>7 at column +0xE9 (0-63 canvas +0x68, 64-127 canvas +0xA8), ++col
+0x02051ab4 SoundRecorder_ClearWaveform  # clears both 64x64 canvases +0x68/+0xA8, column +0xE9 = 0, flushes them
+0x02052228 SoundRecorder_LoadSavedSound  # loads the saved sound of slot +0xF8 (id from save+0x50C table 0x020D19C8), decodes into +0x108
+0x02052a7c MessageBox_NextPage  # (this, page): if page < count +0xC3: ++page +0xC2, then reopen (State1) or redisplay (State2)
 0x02053928 Obj0F4_LayoutList  # per row: name (or "???" 0x125B), price (hidden if owned), coin icon, owned mark; cursor
 0x0205455c YesNoPrompt_Ctor  # 0x4C-byte popup: input handler at +0, labels 0x81F (+0x1C) / 0x820 (+0x20), frame 0x828 +0x14
 0x020546bc YesNoPrompt_Update  # slide in / wait / slide out (+0x24); result +0x2C 1 = first button or A, 2 = second or B
@@ -4323,75 +4315,10 @@
 0x02059458 HudCoinStack_Dtor  # vtable 0x0209BB54 (HUD type 8, id 0xF): count from racer +0x238 (Obj068 pickups, max 8)
 0x02059474 HudCoinStack_DeletingDtor
 0x02059498 HudCoinStack_Reset  # slot 0x18: empty
-0x0204eb0c Obj0ED_ShowName  # (this, wstr): copies name to +0x1B0, text sprite +0x1AC padded with '-' to 10 chars
-0x0204ebb0 Obj0ED_DrawKeyBackgrounds  # stamps sprite +0x1CC at each button pos and +0x1C8 at each key pos (func_0201354c)
-0x0204ec28 Obj0ED_HandleTouch  # touch hit-test: buttons 0 backspace / 1 space / 2 confirm, else key char -> AddChar
-0x020209bc ParticleSystem_InitParticle
-0x020209f8 ParticleSystem_UpdateParticle
-0x02022284 Obj117_InitParticle
-0x020223c8 Obj117_UpdateParticle
-0x02022768 Obj114_InitParticle
-0x02022840 Obj114_UpdateParticle
-0x02022c84 Obj113_InitParticle
-0x02022d30 Obj113_UpdateParticle
-0x020230f8 Obj11A_InitParticle
-0x0202315c Obj11A_UpdateParticle
-0x020237b0 Obj0BA_Draw
-0x02023a70 thunk_Obj0BA_Draw
-0x02023d74 Obj118_InitParticle
-0x02023f1c Obj118_UpdateParticle
-0x020245a0 ObjectCollider_CallOwnerVfunc14
-0x020245ac ObjectCollider_CallOwnerVfunc10
-0x02024da4 Obj14F_StateFly
-0x02025038 Obj14F_Explode
-0x020254f0 Obj14FEffect_Start
-0x0202550c RacerEffect_SetActive
-0x02025518 Obj14FEffect_StateBegin
-0x02025578 Obj14FEffect_StateWaitTouch
-0x02025700 Obj11E_InitParticle
-0x02025784 Obj11E_UpdateParticle
-0x02025a04 Obj14B_Explode
-0x020265d4 Obj041_InitParticle
-0x020265f8 Obj041_UpdateParticle
-0x02026cdc Obj057_Draw
-0x02026d88 thunk_Obj057_Draw
-0x02026e60 Obj038_InitParticle
-0x02026e84 Obj038_UpdateParticle
-0x02027064 Obj116_InitParticle
-0x02027170 Obj116_UpdateParticle
-0x0202771c Obj101Base_RemoveSprites
-0x02027830 Obj101Base_UpdatePrompt
-0x0202795c Obj101Base_UpdateMeter
-0x02027ac8 Obj101_RemoveSprites
-0x02027d04 Obj101_UpdatePrompt
-0x02027d5c Obj102_RemoveSprites
-0x02028078 Obj103_RemoveSprites
-0x020281e4 Obj103_UpdateMeter
-0x02028320 Obj03BBase_InitParticle
-0x020283f0 Obj03E_UpdateParticle
-0x02028528 Obj03B_InitParticle
-0x020285c0 Obj03B_UpdateParticle
-0x020286bc Obj03C_InitParticle
-0x02028798 Obj03C_UpdateParticle
-0x020287e8 Obj03D_UpdateParticle
-0x0203ddec RacerEffect_Update
-0x02043134 Obj11D_InitParticle
-0x020431e8 Obj11D_UpdateParticle
-0x0204efdc Obj0ED_State3
-0x0204f4e4 Obj0F1_State1
-0x0204f524 Obj0F1_State2
-0x0204f528 Obj0F1_State3
-0x0204fc48 NameTagList_Draw
-0x0204fd3c NameTagList_Vfunc04
-0x0205175c Obj0F3_Vfunc20
-0x02053174 Obj0EE_State3
-0x02053190 Obj0EE_State4
-0x020534f0 Obj047Collider_TestXZ
-0x0205354c Obj047Collider_GetSize
-0x02053560 Obj047Collider_Dispatch
-0x02054160 Obj0F4_State3
-0x020544d4 Obj0F4_State4
-0x0205e9d8 Obj152Base_Vfunc24
+0x0204eb0c NameEntry_ShowName  # (this, wstr): copies name to +0x1B0, text sprite +0x1AC padded with '-' to 10 chars
+0x0204ebb0 NameEntry_DrawKeyBackgrounds  # stamps sprite +0x1CC at each button pos and +0x1C8 at each key pos (func_0201354c)
+0x0204ec28 NameEntry_HandleTouch  # touch hit-test: buttons 0 backspace / 1 space / 2 confirm, else key char -> AddChar
+0x0204efdc NameEntry_State2
 # propagated from usa arm9 by fingerprint
 0x01ffd158 Billboard3D_DrawBatch
 0x01ffd4ec Billboard3D_DrawBatchFlat
@@ -5763,12 +5690,12 @@
 0x02046a18 Character_RemoveAssets
 0x02046d10 Vehicle_RemoveAssets
 0x02046d80 ResultsDeps_Collect
-0x02046f78 Obj12D_SetVehicleCharacter
-0x02046f84 Obj12D_SpawnVehicle
-0x02046fe8 Obj12D_SetVehicleLook
-0x02046ff4 Obj12D_SetPath
-0x02047098 Obj12D_SetFieldBC
-0x020470a0 Obj12D_RequestLeave
+0x02046f78 LobbyVehicle_SetVehicleCharacter
+0x02046f84 LobbyVehicle_SpawnVehicle
+0x02046fe8 LobbyVehicle_SetVehicleLook
+0x02046ff4 LobbyVehicle_SetPath
+0x02047098 LobbyVehicle_SetFieldBC
+0x020470a0 LobbyVehicle_RequestLeave
 0x0204736c TrophyRace_Start
 0x020473a8 TrophyRace_CupFromHub
 0x020473e8 TrophyRace_NextScene
@@ -5843,18 +5770,18 @@
 0x0204d69c RaceStartBoost_UpdateAfterGo
 0x0204d71c RaceStartBoost_Dtor
 0x0204d73c RaceStartBoost_PlaySound
-0x0204d978 Obj0F2_SetupCanvas
-0x0204db84 Obj0F2_SetDone
-0x0204db8c Obj0F2_OnToolButton
-0x0204df78 Obj0F2_GetImageSize
-0x0204dfa0 Obj0F2_ExportTiled
-0x0204dfc8 Obj0F2_ExportLinear
-0x0204dff0 Obj0F2_ImportTiled
-0x0204e030 Obj0F2_ImportLinear
-0x0204e06c Obj0F2_SaveUndo
-0x0204e090 Obj0F2_Undo
-0x0204e0b4 Obj0F2_UpdateDrawSound
-0x0204e178 Obj0F2_IsModified
+0x0204d978 IconEditor_SetupCanvas
+0x0204db84 IconEditor_SetDone
+0x0204db8c IconEditor_OnToolButton
+0x0204df78 IconEditor_GetImageSize
+0x0204dfa0 IconEditor_ExportTiled
+0x0204dfc8 IconEditor_ExportLinear
+0x0204dff0 IconEditor_ImportTiled
+0x0204e030 IconEditor_ImportLinear
+0x0204e06c IconEditor_SaveUndo
+0x0204e090 IconEditor_Undo
+0x0204e0b4 IconEditor_UpdateDrawSound
+0x0204e178 IconEditor_IsModified
 0x0204e1b8 Obj0F0_CtorBase
 0x0204e278 Obj0F0_DtorBase
 0x020564f0 HudElement_DeletingDtor
@@ -5948,8 +5875,8 @@
 0x0205f1f4 SaveFS_FindFreeSlotChecked
 0x0205f208 SaveDir_ReadRecordChecked
 0x0205f21c SaveFS_HandleError
-0x0205f7dc Obj0E6_CheckShock
-0x0205f87c Obj0E6_UpdateSound
+0x0205f7dc ElectricHazard_CheckShock
+0x0205f87c ElectricHazard_UpdateSound
 0x0205fa24 Obj159_InitParticle
 0x0205fb08 Obj159_UpdateParticle
 0x02060094 DWCi_Acc_ClearDirtyFlag
@@ -5983,144 +5910,13 @@
 0x02041024 Save_Serialize  # (out size): allocates the 0xDC8-byte buffer: version 0x30DC8, language, 0x020D15D4 (0x400), 0x020D1A50
 0x02048a6c LevelWorld_InitTexScroll  # registers bundle 0x81B; flags +0x29 for 5 texture hashes present; asset 0x10FF texture swap
 0x0205ee14 DownloadPlay_OnStartMessage  # link handler 0x20: sets 0x020D2EF0, copies parent settings, Progress_PutMiscFlags
-0x02005118 BgLayer_StreamTiles
-0x020057c4 BgLayer_CalcEdgeTiles
-0x02005934 BgLayer_BuildTopRow
-0x02005974 BgLayer_BuildBottomRow
-0x020059c0 BgLayer_BuildLeftColumn
-0x02005a00 BgLayer_BuildRightColumn
-0x02005a4c BgLayer_StepUp
-0x02005ad0 BgLayer_StepDown
-0x02005b54 BgLayer_StepLeft
-0x02005bd8 BgLayer_StepRight
-0x02005e54 BgLayer_CopyRowToVram
-0x02005ebc BgLayer_CopyColumnToVram
-0x02006094 ScrollBg_CalcEdgeTiles
-0x0200610c ScrollBg_BuildTopRow
-0x0200615c ScrollBg_BuildBottomRow
-0x020061ac ScrollBg_BuildLeftColumn
-0x020061fc ScrollBg_BuildRightColumn
-0x02006250 ScrollBg_StepUp
-0x02006284 ScrollBg_StepDown
-0x020062b8 ScrollBg_StepLeft
-0x020062ec ScrollBg_StepRight
-0x02006648 ScrollBg_CopyRowToVram
-0x02006698 ScrollBg_CopyColumnToVram
-0x020066e8 ScrollBg_Dtor
-0x020066f4 ScrollBg_DeletingDtor
-0x020068e8 PanelBg_StreamTiles
-0x020068ec PanelBg_WriteScroll
-0x02006e48 SegmentBounds_Dtor
-0x02006e4c SegmentBounds_DeletingDtor
-0x02006ea4 SkyDome_Draw
-0x02006f1c SkyDome_GetSegments
-0x020073e4 WaterSegmentBounds_Draw
-0x02007428 WaterSegmentBounds_Dtor
-0x02007454 WaterSegmentBounds_DeletingDtor
-0x02007484 WaterSegmentBounds_GetWaveHeight
-0x020077f8 Camera_GetTarget
-0x02008338 Camera_LookAt
-0x02008450 Camera_BuildFromAngles
-0x0200893c CarCamera_Vfunc14
-0x02009b90 WifiSession_GetType
-0x02009b94 WifiSession_Shutdown
-0x02009c34 WifiSession_Update
-0x02009dd4 WifiSession_CloseConnections
-0x02009e68 WifiSession_IsIdle
-0x02009e7c WifiSession_IsHost
-0x02009e90 WifiSession_IsClient
-0x02009fa0 WifiSession_Send
-0x0200a16c WifiSession_HostServer
-0x0200a234 WifiSession_JoinServer
-0x0200a268 WifiSession_LockServer
-0x0200a6c8 WifiSession_SetCallback2C
-0x0200a6d4 WifiSession_SetRecvCallback
-0x0200a6e0 WifiSession_SetCloseCallback
-0x0200a724 WifiSession_CountJoinableServers
-0x0200a760 WifiSession_GetJoinableServer
-0x0200a7a8 WifiSession_IsDifferentServer
-0x0200a7b8 WifiSession_IsServerOpen
-0x0200ba40 NetSession_Connect
-0x0200bafc NetSession_GetFoundParentCount
-0x0200bb08 NetSession_GetFoundParent
-0x0200bd58 NetSession_IsJoinableParent
-0x0200c588 NetSession_IsDifferentParent
-0x0200e0d4 AssetShare_OnReceived
-0x0200e108 AssetShare_GetRecvBuffer
-0x0200e65c Object_Vfunc14
-0x0200e660 Object_Vfunc10
-0x0200e6a0 Object_Vfunc18
-0x0200e6a4 Object_HandleMessage
-0x0200f240 HashTable_Hash
-0x0200f58c TriggerVolume_NotifyOwner
-0x0200faac SimpleTrigger_Draw
-0x0200fab4 thunk_SimpleTrigger_Draw
-0x02013ec0 Sprite_GetBounds
 0x020151a0 TextSprite_SetPosition
 0x0201529c TextSprite_DrawGlyph
-0x02015478 TextSprite_DrawIcon
-0x020154ac TextSprite_GetBounds
-0x020154c4 TextSprite_DrawAll
 0x02015654 thunk_TextSprite_DrawAll
 0x02015670 thunk_TextSprite_DrawIcon
 0x0201568c thunk_TextSprite_DrawGlyph
-0x02018418 MessageBus_Hash
-0x020184e8 MessageListener_OnQuery
-0x020184ec MessageListener_OnMessage
-0x0201934c CylinderCollider_SweepSphere
-0x02019418 CylinderCollider_GetSize
-0x0201942c CylinderCollider_Dispatch
-0x0201960c SphereCollider_SweepSphere
-0x0201968c SphereCollider_GetSize
-0x020196a0 SphereCollider_Dispatch
-0x0201974c ZoneListener_OnExit
-0x02019758 ZoneListener_OnEnterFiltered
-0x02019890 TriggerZone_Contains
-0x0201b818 SeSlot_SetVolume
-0x0201b9c0 WaveSlot_SetVolume
-0x0201ba14 WaveSlot_IsActive
-0x0201c954 SoundTransfer_OnReceived
-0x0201cac4 SoundTransfer_AllocBuffer
-0x0203e490 Obj088_Vfunc38
-0x0203fbc4 Game_OnPreSleep
-0x0203fc44 Game_OnPostSleep
-0x0203fcf4 Input_Dtor
-0x0203fd04 PlayerInfo_Ctor
-0x0204147c SavingNotice_Dtor
-0x02046d80 ResultsDeps_Collect
-0x0204925c TrackCamera_Dtor
-0x02049260 TrackCamera_DeletingDtor
-0x0204930c FollowCamera_Dtor
-0x02049330 FollowCamera_DeletingDtor
-0x020497c0 FollowCamera_Update
-0x02049a94 FollowCamera_UpdateAngles
-0x0204b52c Obj0EF_State1
-0x0204b608 Obj0EF_State3
-0x020564f0 HudElement_DeletingDtor
-0x020573f4 HudNotice_DestroySprites
-0x02057454 HudNotice_Refresh
-0x020574b0 HudNotice_HandleMessage
-0x020575f0 HudNotice_UpdateSize
-0x020576f0 HudCounter_SetDef
-0x02057b68 HudCounter_HandleMessage
-0x02057bb8 HudFraction_Dtor
-0x02057bd4 HudFraction_DeletingDtor
-0x02057bf8 HudFraction_DestroySprites
-0x02057c44 HudFraction_Reset
-0x02057fd0 HudSplitBanner_Dtor
-0x02057fec HudSplitBanner_DeletingDtor
-0x02058010 HudSplitBanner_DestroySprites
-0x02058048 HudSplitBanner_Reset
 0x02058908 HudRacerRow_DestroySprites
 0x020592ac HudPosition_Refresh
-0x0205e9fc CylinderCollider_CallOwnerVfunc14
-0x0205ea08 CylinderCollider_CallOwnerVfunc10
-0x0205eb5c VisTest_Stub
-0x0205eb60 VisTest_Always
-0x0205eb64 VisTest_Never
-0x0205fa24 Obj159_InitParticle
-0x0205fb08 Obj159_UpdateParticle
-0x0208d290 TrackScenes_StaticInit
 # propagated from usa arm9 by fingerprint
 0x0208b734 __DecodeSignedNumber
 0x0208b794 __DecodeUnsignedNumber
@@ -6162,7 +5958,32 @@
 0x02014250 SpriteList_AddTextIcon  # USA counterpart (same position between the named neighbours)
 0x020414fc SavingNotice_SetPosition  # USA counterpart (same position between the named neighbours)
 0x02042d7c AssetDeps_EmptyHook  # USA counterpart (same position between the named neighbours)
-0x0204e910 Obj0ED_CreateKeySprites  # USA counterpart (same position between the named neighbours)
-0x02050038 Obj0EC_SetEnabled  # USA counterpart (same position between the named neighbours)
-0x02050634 Obj0EC_RequestPage  # USA counterpart (same position between the named neighbours)
-0x020509b8 Obj0EC_Open  # USA counterpart (same position between the named neighbours)
+0x0204e910 NameEntry_CreateKeySprites  # USA counterpart (same position between the named neighbours)
+0x02050038 PauseMenu_SetEnabled  # USA counterpart (same position between the named neighbours)
+0x02050634 PauseMenu_RequestPage  # USA counterpart (same position between the named neighbours)
+0x020509b8 PauseMenu_Open  # USA counterpart (same position between the named neighbours)
+0x02002000 MpHostPage_Callback1Tail  # not a real function: last 0x24 bytes of MpHostPage_Callback1 (same 0xA0 size as USA), split by a stray data word
+0x02015074 TextSprite_SetIcon  # USA counterpart (called by TextSprite_DrawIcon); EUR appends icon #(+0xA6)++ to the 0x18-byte array +0xA0
+0x0201511c TextSprite_AllocIcons  # EUR only: counts icon chars 0xF001-0xF00C in text +0x48 -> +0xA4, new[] 0x18 each -> +0xA0; from SetText
+0x020155d0 TextSprite_SetIconsFlag40  # EUR only: (ts, on) Sprite_SetFlags/ClearFlags 0x40 on every icon sprite of +0xA0 (count +0xA6)
+0x020163cc Text_TruncateToWidth  # EUR only: (wstr, font id, max px) sums glyph/icon widths, cuts string at first char past max, ret 1
+0x02016ccc TextureBundle_FindPaletteByHash  # EUR only: (bundle, hash) skips the textures, scans palette headers for hash; 0 if none
+0x02019de8 Rumble_IsPakInserted  # EUR only: VIB_IsCartridgeEnabled() != 0; FrontEndScene_OptionsEnter/OptionsCreateValue
+0x0201bbac Mic_Open  # USA counterpart (same callers Sound_InitDriver/SoundRecorder_Init/Obj103_Init/HubScene_Ctor): Mic_OpenWithGain(3)
+0x0201bbb8 Mic_OpenWithGain  # EUR only: (gain) PM_SetAmp(on), PM_SetAmpGain(gain), allocs 0x30-byte mic state (0x020D29CC+8)
+0x0203de40 RacerEffect_IsInState  # EUR only: (effect, state pmf by value) 1 if current state +4/+8 equals it; AutopilotEffect_CreateSprites
+0x0204ee18 NameEntry_PrevCharPage  # EUR only: keyboard page +0x1AC-- (wraps 0 -> 8), NameEntry_CreateKeySprites(this, 0); twin of 0x0204edfc
+0x0204ee34 NameEntry_Confirm  # USA counterpart (name empty -> fail sound, else NameEntry_Close + select); name now misplaced on 0x0204edfc
+0x020517dc SoundRecorder_CancelPrompt  # EUR only: YesNoPrompt_Cancel(+0x11C); WishesScene_SoundRecorderUpdate on the back button
+0x020517ec SoundRecorder_IsPromptClosed  # EUR only: byte +0x64 of yes/no prompt +0x11C (set by YesNoPrompt_Close); SoundRecorderUpdate
+0x02051c08 SoundRecorder_DrawSoundWaveform  # USA counterpart: same size 0xB8, callers State1/State3, PaintTile_Fill + PlotSample loop
+0x02051cc0 SoundRecorder_UpdateGainIcon  # EUR only: when mic gain 0x020D3570+4 != +0x58, respawns icon obj 0x127 +0x54 (sprite table 0x0209BDE4)
+0x02053058 MessageBox_IsLastPage  # EUR only: 1 when page +0xC2 >= page count +0xC3 - 1; TrophyRaceEntrance_UpdatePrompt
+0x020569ac Hud_GetGoSpriteAssetId  # EUR only: by language 0x020D3570: 0x8F7 (USA "Go" sprite, SE_Go) or 0x1534-0x1537
+0x020569f8 Hud_GetFinalLapDefId  # EUR only: HUD def id 0x15-0x19 by language; RaceScene_UpdateHud sends it with SE_FinalLap (USA 0x11)
+0x02056a30 Hud_GetWrongWayDefId  # EUR only: HUD def id 0xC-0x10 by language; sent with SE_WrongWay/NoNoNoWrongWay (USA 0xC)
+0x02056a68 Hud_GetLapTwoDefId  # EUR only: HUD def id 0x1C-0x20 by language; sent with SE_LapTwo (USA 0x14)
+0x02056aa0 Hud_GetReadySpriteAssetId  # EUR only: by language: 0x8F6 (USA "Get Ready" sprite, SE_GetReady) or 0x1530-0x1533
+0x0205920c HudPosition_GetSuffixSprite  # EUR only: (place, &asset, &pal): English 0x8F8-0x8FB (+0xB pal), else 0x1563-0x1567, pal 0x906
+0x020593d4 HudPosition_GetNumberOffsetX  # EUR only: (place-1) s8 x offset of the place number from per-language tables 0x0209E3E4..
+0x02059420 HudPosition_GetSuffixOffsetY  # EUR only: suffix y offset by language (0, 0, 6, 5, 5); HudPosition_Refresh, ResultsScene

@@ -6525,7 +6525,7 @@ Obj101Base_Start: @ 0x020274b4
 	movs r1, #0
 	lsls r2, r2, #0xc
 	movs r3, #1
-	bl Obj0EC_SetSavedFade
+	bl PauseMenu_SetSavedFade
 	pop {r3, pc}
 .L020274dc:
 	ldr r0, data_020274f8 @ =0x027e0bc8

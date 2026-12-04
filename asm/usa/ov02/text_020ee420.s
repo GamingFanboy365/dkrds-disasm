@@ -2481,7 +2481,7 @@ MpCharacterPage_Update: @ 0x020ef510
 	ldr r0, [r1, r0]
 	cmp r0, #0
 	beq .Lov02_020ef7c2
-	bl Obj12F_TakeTouched
+	bl SelectCharacterModel_TakeTouched
 	cmp r0, #0
 	beq .Lov02_020ef7c2
 	ldr r3, ov02_data_020ef860 @ =0x00004978
@@ -2597,7 +2597,7 @@ ov02_data_020ef868: @ 0x020ef868
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	ldr r0, [r0, r1]
-	bl Obj12F_PlaySelectAnim
+	bl SelectCharacterModel_PlaySelectAnim
 	ldr r0, ov02_data_020efa14 @ =0x00004978
 	ldr r0, [r4, r0]
 	bl Character_GetInfo
@@ -2629,7 +2629,7 @@ ov02_data_020ef868: @ 0x020ef868
 	beq .Lov02_020ef8c6
 	movs r1, #0
 	adds r2, r1, #0
-	bl Obj12F_SetHighlight
+	bl SelectCharacterModel_SetHighlight
 .Lov02_020ef8c6:
 	adds3 r5, r5, 1
 	cmp r5, #0xd
@@ -3592,7 +3592,7 @@ LobbyPlayerList_ReleaseModel: @ 0x020f0010
 	bl ObjectManager_FindByHandle
 	cmp r0, #0
 	beq .Lov02_020f0026
-	bl Obj12D_RequestLeave
+	bl LobbyVehicle_RequestLeave
 .Lov02_020f0026:
 	pop {r3, pc}
 ov02_data_020f0028: @ 0x020f0028
@@ -3624,16 +3624,16 @@ LobbyPlayerList_Vfunc0C: @ 0x020f002c
 .Lov02_020f005a:
 	adds r0, r4, #0
 	movs r1, #0
-	bl Obj12D_SpawnVehicle
+	bl LobbyVehicle_SpawnVehicle
 	ldr r1, [r5, #8]
 	adds r0, r4, #0
 	adds3 r1, r1, 1
-	bl Obj12D_SetVehicleCharacter
+	bl LobbyVehicle_SetVehicleCharacter
 	add r0, sp, #8
 	bl VehicleLook_Ctor
 	adds r0, r4, #0
 	add r1, sp, #8
-	bl Obj12D_SetVehicleLook
+	bl LobbyVehicle_SetVehicleLook
 	b .Lov02_020f00f2
 .Lov02_020f007c:
 	ldr r1, [r5, #8]
@@ -3660,10 +3660,10 @@ LobbyPlayerList_Vfunc0C: @ 0x020f002c
 .Lov02_020f00a0:
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl Obj12D_SpawnVehicle
+	bl LobbyVehicle_SpawnVehicle
 	adds r0, r4, #0
 	adds r1, r7, #0
-	bl Obj12D_SetVehicleCharacter
+	bl LobbyVehicle_SetVehicleCharacter
 	cmp r6, #0
 	beq .Lov02_020f00be
 	cmp r6, #1
@@ -3678,7 +3678,7 @@ LobbyPlayerList_Vfunc0C: @ 0x020f002c
 	muls r1, r2, r1
 	adds r0, r4, #0
 	adds r1, r3, r1
-	bl Obj12D_SetVehicleLook
+	bl LobbyVehicle_SetVehicleLook
 	b .Lov02_020f00f2
 .Lov02_020f00d0:
 	ldr r2, [r5, #8]
@@ -3687,7 +3687,7 @@ LobbyPlayerList_Vfunc0C: @ 0x020f002c
 	muls r1, r2, r1
 	adds r0, r4, #0
 	adds r1, r3, r1
-	bl Obj12D_SetVehicleLook
+	bl LobbyVehicle_SetVehicleLook
 	b .Lov02_020f00f2
 .Lov02_020f00e2:
 	ldr r2, [r5, #8]
@@ -3696,13 +3696,13 @@ LobbyPlayerList_Vfunc0C: @ 0x020f002c
 	muls r1, r2, r1
 	adds r0, r4, #0
 	adds r1, r3, r1
-	bl Obj12D_SetVehicleLook
+	bl LobbyVehicle_SetVehicleLook
 .Lov02_020f00f2:
 	ldr r1, [r5, #8]
 	adds r0, r4, #0
-	bl Obj12D_SetPath
+	bl LobbyVehicle_SetPath
 	adds r0, r4, #0
-	bl Obj12D_SetFieldBC
+	bl LobbyVehicle_SetFieldBC
 	ldr r0, [r4, #0x10]
 	str r0, [r5, #0x30]
 	add sp, #0x1c

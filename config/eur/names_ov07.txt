@@ -96,3 +96,4 @@
 0x021080b0 WishesScene_Create
 0x021080f0 WishesScene_SoundRecorderEnter
 0x02108150 WishesScene_SoundRecorderUpdate
+0x02108674 WishesScene_ShowSavingText  # EUR only: text 0xCC7 ("Saving..") + sprite 0xD60 at +0x5C4/+0x5C0, 16 px up for lang 2/4; was inline in USA

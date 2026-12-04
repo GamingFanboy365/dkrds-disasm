@@ -958,7 +958,7 @@ TokenTussleScene_SpawnToken: @ 0x020eea14
 	cmp r0, #0
 	beq .Lov00_020eea54
 	str r4, [r0, #0x14]
-	bl Obj075_ResetToPlacement
+	bl TussleToken_ResetToPlacement
 	b .Lov00_020eea60
 .Lov00_020eea54:
 	ldr r0, ov00_data_020eea6c @ =0x027e0bb4
@@ -3171,13 +3171,13 @@ TokenTussleIntro_Update: @ 0x020ef9a4
 	strb r1, [r0]
 	ldr r0, [r4, #0x1c]
 	adds r1, r7, #0
-	bl Obj0EE_SetText
+	bl MessageBox_SetText
 	ldr r0, [r4, #0x1c]
 	movs r1, #1
 	adds r0, #0xb5
 	strb r1, [r0]
 	ldr r0, [r4, #0x1c]
-	bl Obj0EE_ReleaseInput
+	bl MessageBox_ReleaseInput
 	ldr r0, ov00_data_020efd7c @ =0x027e0bdc
 	ldr r1, [r0]
 	ldr r0, [r4, #0x1c]
@@ -3616,7 +3616,7 @@ ov00_data_020efd8c: @ 0x020efd8c
 	movs r1, #1
 	bl PlayTimer_Start
 	movs r0, #1
-	bl Obj0EC_SetEnabledGlobal
+	bl PauseMenu_SetEnabledGlobal
 	movs r0, #7
 	str r0, [r4, #4]
 	b .Lov00_020eff6e
@@ -4052,7 +4052,7 @@ BalloonChallengeScene_Ctor: @ 0x020effc0
 	str r3, [sp, #4]
 	bl Object_Spawn
 	movs r0, #0
-	bl Obj0EC_SetEnabledGlobal
+	bl PauseMenu_SetEnabledGlobal
 	ldr r0, ov00_data_020f03a0 @ =0x0000071c
 	movs r2, #0
 	str r2, [r5, r0]
@@ -5712,7 +5712,7 @@ BalloonChallengeScene_StateResults: @ 0x020f0f9c
 	movs r1, #4
 	bl Hud_Send
 	movs r0, #0
-	bl Obj0EC_SetEnabledGlobal
+	bl PauseMenu_SetEnabledGlobal
 	adds r0, r5, #0
 	adds r0, #0x64
 	movs r1, #0x58
@@ -5994,7 +5994,7 @@ BalloonChallengeScene_StateExit: @ 0x020f1200
 	str r1, [sp]
 	blx SceneBase_StartWipe
 	movs r0, #0
-	bl Obj0EC_SetEnabledGlobal
+	bl PauseMenu_SetEnabledGlobal
 .Lov00_020f1230:
 	adds r0, r4, #0
 	bl BalloonChallengeScene_DrawPoppedIcons
@@ -6634,7 +6634,7 @@ BalloonIntro_Update: @ 0x020f16fc
 	bl Object_Spawn
 	ldr r1, ov00_data_020f18f4 @ =0x0000110f
 	str r0, [r5, #0x10]
-	bl Obj0EE_SetText
+	bl MessageBox_SetText
 	ldr r0, [r5, #0x10]
 	movs r1, #0
 	adds r0, #0xa0
@@ -6689,7 +6689,7 @@ BalloonIntro_Update: @ 0x020f16fc
 	movs r2, #0xb2
 	bl Hud_Create
 	movs r0, #1
-	bl Obj0EC_SetEnabledGlobal
+	bl PauseMenu_SetEnabledGlobal
 	ldr r1, ov00_data_020f18ec @ =0x00000f5c
 	adds r0, r4, #0
 	bl PathCamera_SetProgress
@@ -7494,8 +7494,8 @@ BalloonChallengeScene_Create: @ 0x020f1df4
 ov00_data_020f1e08: @ 0x020f1e08
 	.word 0x00000724
 
-	thumb_func_start Obj056_Ctor
-Obj056_Ctor: @ 0x020f1e0c
+	thumb_func_start TouchBalloon_Ctor
+TouchBalloon_Ctor: @ 0x020f1e0c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ModelTrigger_Ctor
@@ -7518,16 +7518,16 @@ ov00_data_020f1e30: @ 0x020f1e30
 ov00_data_020f1e34: @ 0x020f1e34
 	.word ov00_data_020f8da8
 
-	thumb_func_start Obj056_Dtor
-Obj056_Dtor: @ 0x020f1e38
+	thumb_func_start TouchBalloon_Dtor
+TouchBalloon_Dtor: @ 0x020f1e38
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ModelTrigger_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj056_DeletingDtor
-Obj056_DeletingDtor: @ 0x020f1e44
+	thumb_func_start TouchBalloon_DeletingDtor
+TouchBalloon_DeletingDtor: @ 0x020f1e44
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ModelTrigger_DtorBase
@@ -7537,8 +7537,8 @@ Obj056_DeletingDtor: @ 0x020f1e44
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj056_Init
-Obj056_Init: @ 0x020f1e58
+	thumb_func_start TouchBalloon_Init
+TouchBalloon_Init: @ 0x020f1e58
 	push {r3, r4, r5, lr}
 	movs r5, #0x12
 	movs r2, #0x7d
@@ -7594,8 +7594,8 @@ ov00_data_020f1ec4: @ 0x020f1ec4
 ov00_data_020f1ec8: @ 0x020f1ec8
 	.word ov00_data_020f8d6c
 
-	thumb_func_start Obj056_Vfunc44
-Obj056_Vfunc44: @ 0x020f1ecc
+	thumb_func_start TouchBalloon_Vfunc44
+TouchBalloon_Vfunc44: @ 0x020f1ecc
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7667,8 +7667,8 @@ ov00_data_020f1f5c: @ 0x020f1f5c
 ov00_data_020f1f60: @ 0x020f1f60
 	.word 0x027e0bb0
 
-	thumb_func_start Obj056_State1
-Obj056_State1: @ 0x020f1f64
+	thumb_func_start TouchBalloon_State1
+TouchBalloon_State1: @ 0x020f1f64
 	ldr r3, ov00_data_020f1f6c @ =0x0200f811
 	movs r1, #0
 	bx r3
@@ -7676,11 +7676,11 @@ Obj056_State1: @ 0x020f1f64
 ov00_data_020f1f6c: @ 0x020f1f6c
 	.word TriggerObject_UpdateVisibility
 
-	thumb_func_start Obj056_State2
-Obj056_State2: @ 0x020f1f70
+	thumb_func_start TouchBalloon_State2
+TouchBalloon_State2: @ 0x020f1f70
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj056_UpdatePopSprite
+	bl TouchBalloon_UpdatePopSprite
 	movs r0, #0x26
 	movs r1, #0
 	lsls r0, r0, #4
@@ -7694,8 +7694,8 @@ Obj056_State2: @ 0x020f1f70
 .Lov00_020f1f8e:
 	pop {r4, pc}
 
-	thumb_func_start Obj056_UpdatePopSprite
-Obj056_UpdatePopSprite: @ 0x020f1f90
+	thumb_func_start TouchBalloon_UpdatePopSprite
+TouchBalloon_UpdatePopSprite: @ 0x020f1f90
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x99
@@ -7759,8 +7759,8 @@ Obj056_UpdatePopSprite: @ 0x020f1f90
 .Lov00_020f200a:
 	pop {r4, pc}
 
-	thumb_func_start Obj056_Draw
-Obj056_Draw: @ 0x020f200c
+	thumb_func_start TouchBalloon_Draw
+TouchBalloon_Draw: @ 0x020f200c
 	push {r4, r5, lr}
 	sub sp, #0x1fc
 	sub sp, #0x20
@@ -7835,8 +7835,8 @@ ov00_data_020f20a4: @ 0x020f20a4
 ov00_data_020f20a8: @ 0x020f20a8
 	.word 0x027e0bec
 
-	thumb_func_start thunk_Obj056_Draw
-thunk_Obj056_Draw: @ 0x020f20ac
+	thumb_func_start thunk_TouchBalloon_Draw
+thunk_TouchBalloon_Draw: @ 0x020f20ac
 	push {r2}
 	ldr r2, ov00_data_020f20c0 @ =0xffffffb8
 	adds r0, r2, r0
@@ -7850,7 +7850,7 @@ thunk_Obj056_Draw: @ 0x020f20ac
 ov00_data_020f20c0: @ 0x020f20c0
 	.word 0xffffffb8
 ov00_data_020f20c4: @ 0x020f20c4
-	.word Obj056_Draw
+	.word TouchBalloon_Draw
 
 	thumb_func_start Obj104_Dtor
 Obj104_Dtor: @ 0x020f20c8

@@ -24,10 +24,10 @@
 0x02101510 FrontEndScene_DeletingDtor
 0x0210153c FrontEndScene_Create
 # propagated from usa ov02 by fingerprint
-0x02101560 Obj12F_Ctor
-0x021015f8 Obj12F_Update
-0x0210173c Obj12F_Dtor
-0x02101768 Obj12F_DeletingDtor
+0x02101560 SelectCharacterModel_Ctor
+0x021015f8 SelectCharacterModel_Update
+0x0210173c SelectCharacterModel_Dtor
+0x02101768 SelectCharacterModel_DeletingDtor
 # propagated from usa ov02 by fingerprint
 0x020e4be0 EsrbScene_Shutdown
 0x020ed2a8 Obj13A_Init
@@ -39,7 +39,7 @@
 0x020ee744 Obj13E_Init
 0x020f96a0 TrackEditorScene_OnVBlank
 0x020fffc8 FrontEndScene_Update
-0x021015bc Obj12F_Init
+0x021015bc SelectCharacterModel_Init
 # propagated from usa ov02 by fingerprint
 0x020ed968 Obj00B_Draw
 0x020ed9f4 thunk_Obj00B_Draw
@@ -645,16 +645,16 @@
 0x02100bc0 FrontEndScene_ApplyMenuChoice
 0x021013b4 FrontEndScene_SetPageCamera
 0x021013f8 FrontEndScene_SetMainCamera
-0x02101554 Obj12F_OnTouchMessage
-0x02101798 Obj12F_LoadModel
-0x0210182c Obj12F_AddTouchListener
-0x02101868 Obj12F_RemoveTouchListener
+0x02101554 SelectCharacterModel_OnTouchMessage
+0x02101798 SelectCharacterModel_LoadModel
+0x0210182c SelectCharacterModel_AddTouchListener
+0x02101868 SelectCharacterModel_RemoveTouchListener
 0x0210189c CharacterGrid_GetSlot
-0x021018bc Obj12F_SetupTouchArea
-0x02101924 Obj12F_SetTouched
-0x02101938 Obj12F_PlaySelectAnim
-0x02101970 Obj12F_TakeTouched
-0x02101994 Obj12F_SetHighlight
+0x021018bc SelectCharacterModel_SetupTouchArea
+0x02101924 SelectCharacterModel_SetTouched
+0x02101938 SelectCharacterModel_PlaySelectAnim
+0x02101970 SelectCharacterModel_TakeTouched
+0x02101994 SelectCharacterModel_SetHighlight
 0x021019b8 CharacterGrid_HandleKeys
 0x02101aac CharacterGrid_Step
 0x02101b18 CharacterGrid_SpawnModels
@@ -672,14 +672,14 @@
 0x020ec138 ResultsScene_AddPlaceLabel  # (this, place, x, y, ...): SpriteList_AddNumberAt + suffix sprite 0x8F8-0x8FB (st/nd/rd/th)
 0x020eca60 ResultsScene_AddOption  # (this, list, index, ...): new ResultsOption (0x24 bytes) appended to the list, positioned
 0x020ecc44 ResultsScene_SlideOptions  # option column x +0x6B8 slides to 0x80 (0xB8 in trophy races) or to -0x80 when +0x6BC set
-0x020edb78 Obj13BBase_UpdateMessageBox  # outside state 0x020FFE84 with +0x190 set: spawns Obj0EE box +0x188, text +0x18C
+0x020edb78 Obj13BBase_UpdateMessageBox  # outside state 0x020FFE84 with +0x190 set: spawns MessageBox box +0x188, text +0x18C
 0x020efe10 MpJoinEntry_Init  # (this, host, slot): vtable 0x021000F8, host copy +4, name text, slot number, icon sprites
 0x020f0de4 MpTrackPage_ShowTrack  # track +0x4930 changed: Sound_PlayPress, preview sprites +0x491C/+0x4920, name label
 0x020f6320 TrackEditorScene_UpdateButtons  # side-panel buttons by mode (+0x1434, +0x1444): sprites 0xFA8/0xFA9 at +0x57C/+0x580 + tap areas
-0x020f7590 TrackEditorScene_UpdateMessageBox  # spawns/updates the Obj0EE text box +0xD88 for text +0xD8C; destroys it when id <= 0 or fading
+0x020f7590 TrackEditorScene_UpdateMessageBox  # spawns/updates the MessageBox text box +0xD88 for text +0xD8C; destroys it when id <= 0 or fading
 0x02101ce4 CornerCursor_Update  # (cursor, x, y, w, h): corners around the rect, bounce u16 +0 cycles 0-3 every other frame
 0x020e67d8 HostEntry_DeletingDtor
 0x020e67e4 HostEntry_Dtor
 0x020effd8 MpJoinEntry_Dtor
 0x020f0020 MpJoinEntry_DeletingDtor
-0x02101554 Obj12F_OnTouchMessage
+0x02101554 SelectCharacterModel_OnTouchMessage

@@ -211,8 +211,8 @@ Obj0F5_Update: @ 0x02050720
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start Obj0F3_Ctor
-Obj0F3_Ctor: @ 0x020507f0
+	thumb_func_start SoundRecorder_Ctor
+SoundRecorder_Ctor: @ 0x020507f0
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -276,8 +276,8 @@ data_02050868: @ 0x02050868
 data_0205086c: @ 0x0205086c
 	.word PaintTile_Dtor
 
-	thumb_func_start Obj0F3_Dtor
-Obj0F3_Dtor: @ 0x02050870
+	thumb_func_start SoundRecorder_Dtor
+SoundRecorder_Dtor: @ 0x02050870
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020508fc @ =0x0209a0d0
@@ -350,8 +350,8 @@ data_020508fc: @ 0x020508fc
 data_02050900: @ 0x02050900
 	.word PaintTile_Dtor
 
-	thumb_func_start Obj0F3_DeletingDtor
-Obj0F3_DeletingDtor: @ 0x02050904
+	thumb_func_start SoundRecorder_DeletingDtor
+SoundRecorder_DeletingDtor: @ 0x02050904
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02050994 @ =0x0209a0d0
@@ -425,8 +425,8 @@ data_02050994: @ 0x02050994
 data_02050998: @ 0x02050998
 	.word PaintTile_Dtor
 
-	thumb_func_start Obj0F3_Init
-Obj0F3_Init: @ 0x0205099c
+	thumb_func_start SoundRecorder_Init
+SoundRecorder_Init: @ 0x0205099c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Mic_Open
@@ -438,8 +438,8 @@ Obj0F3_Init: @ 0x0205099c
 data_020509b0: @ 0x020509b0
 	.word data_0209a008
 
-	thumb_func_start Obj0F3_Vfunc20
-Obj0F3_Vfunc20: @ 0x020509b4
+	thumb_func_start SoundRecorder_Vfunc20
+SoundRecorder_Vfunc20: @ 0x020509b4
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x45
@@ -466,8 +466,8 @@ Obj0F3_Vfunc20: @ 0x020509b4
 data_020509ec: @ 0x020509ec
 	.word 0x020d1070
 
-	thumb_func_start Obj0F3_IsInState10
-Obj0F3_IsInState10: @ 0x020509f0
+	thumb_func_start SoundRecorder_IsInState10
+SoundRecorder_IsInState10: @ 0x020509f0
 	push {r4, r5}
 	sub sp, #8
 	ldr r2, [r0, #0x18]
@@ -506,8 +506,8 @@ data_02050a2c: @ 0x02050a2c
 data_02050a30: @ 0x02050a30
 	.word data_0209a0c0
 
-	thumb_func_start Obj0F3_Update
-Obj0F3_Update: @ 0x02050a34
+	thumb_func_start SoundRecorder_Update
+SoundRecorder_Update: @ 0x02050a34
 	push {r4, r5, r6, lr}
 	sub sp, #0x28
 	adds r4, r0, #0
@@ -724,8 +724,8 @@ data_02050bc4: @ 0x02050bc4
 data_02050bc8: @ 0x02050bc8
 	.word data_0209a0a0
 
-	thumb_func_start Obj0F3_RequestExit
-Obj0F3_RequestExit: @ 0x02050bcc
+	thumb_func_start SoundRecorder_RequestExit
+SoundRecorder_RequestExit: @ 0x02050bcc
 	push {r3, lr}
 	adds r1, r0, #0
 	adds r1, #0xf5
@@ -742,8 +742,8 @@ Obj0F3_RequestExit: @ 0x02050bcc
 data_02050be8: @ 0x02050be8
 	.word data_0209a098
 
-	thumb_func_start Obj0F3_CreateButtons
-Obj0F3_CreateButtons: @ 0x02050bec
+	thumb_func_start SoundRecorder_CreateButtons
+SoundRecorder_CreateButtons: @ 0x02050bec
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	ldr r4, data_02050c20 @ =0x0209a0f4
@@ -775,8 +775,8 @@ data_02050c20: @ 0x02050c20
 data_02050c24: @ 0x02050c24
 	.word 0x027e0bb0
 
-	thumb_func_start Obj0F3_DrawWaveColumn
-Obj0F3_DrawWaveColumn: @ 0x02050c28
+	thumb_func_start SoundRecorder_DrawWaveColumn
+SoundRecorder_DrawWaveColumn: @ 0x02050c28
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x30
 	str r3, [sp, #0xc]
@@ -850,8 +850,8 @@ Obj0F3_DrawWaveColumn: @ 0x02050c28
 data_02050cb4: @ 0x02050cb4
 	.word data_0208d190
 
-	thumb_func_start Obj0F3_PlotSample
-Obj0F3_PlotSample: @ 0x02050cb8
+	thumb_func_start SoundRecorder_PlotSample
+SoundRecorder_PlotSample: @ 0x02050cb8
 	push {r4, lr}
 	asrs r2, r1, #0x1f
 	eors r1, r2
@@ -867,11 +867,11 @@ Obj0F3_PlotSample: @ 0x02050cb8
 	bls .L02050cdc
 	movs r1, #1
 	subs r2, #0x40
-	bl Obj0F3_DrawWaveColumn
+	bl SoundRecorder_DrawWaveColumn
 	b .L02050ce2
 .L02050cdc:
 	movs r1, #0
-	bl Obj0F3_DrawWaveColumn
+	bl SoundRecorder_DrawWaveColumn
 .L02050ce2:
 	adds r0, r4, #0
 	adds r0, #0xe9
@@ -881,8 +881,8 @@ Obj0F3_PlotSample: @ 0x02050cb8
 	strb r0, [r4]
 	pop {r4, pc}
 
-	thumb_func_start Obj0F3_ClearWaveform
-Obj0F3_ClearWaveform: @ 0x02050cf0
+	thumb_func_start SoundRecorder_ClearWaveform
+SoundRecorder_ClearWaveform: @ 0x02050cf0
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x68
@@ -904,8 +904,8 @@ Obj0F3_ClearWaveform: @ 0x02050cf0
 	bl PaintTile_Flush
 	pop {r4, pc}
 
-	thumb_func_start Obj0F3_State1
-Obj0F3_State1: @ 0x02050d20
+	thumb_func_start SoundRecorder_State1
+SoundRecorder_State1: @ 0x02050d20
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	ldr r1, data_02050e24 @ =0x027e0bc8
@@ -934,7 +934,7 @@ Obj0F3_State1: @ 0x02050d20
 	ldr r0, [r0]
 	bl BgScreen_WriteScroll
 	adds r0, r4, #0
-	bl Obj0F3_CreateButtons
+	bl SoundRecorder_CreateButtons
 	movs r1, #0x40
 	adds r0, r4, #0
 	adds r0, #0x68
@@ -990,20 +990,20 @@ Obj0F3_State1: @ 0x02050d20
 	cmp r2, r1
 	beq .L02050de8
 	adds r0, r4, #0
-	bl Obj0F3_LoadSavedSound
+	bl SoundRecorder_LoadSavedSound
 	adds r0, r4, #0
-	bl Obj0F3_DrawSoundWaveform
+	bl SoundRecorder_DrawSoundWaveform
 	b .L02050dfc
 .L02050de8:
 	cmp r0, #0
 	beq .L02050df4
 	adds r0, r4, #0
-	bl Obj0F3_DrawSoundWaveform
+	bl SoundRecorder_DrawSoundWaveform
 	b .L02050dfc
 .L02050df4:
 	adds r0, r4, #0
 	movs r1, #1
-	bl Obj0F3_ClearWaveform
+	bl SoundRecorder_ClearWaveform
 .L02050dfc:
 	adds r0, r5, #0
 	movs r1, #0
@@ -1038,8 +1038,8 @@ data_02050e38: @ 0x02050e38
 data_02050e3c: @ 0x02050e3c
 	.word data_0209a088
 
-	thumb_func_start Obj0F3_DrawSoundWaveform
-Obj0F3_DrawSoundWaveform: @ 0x02050e40
+	thumb_func_start SoundRecorder_DrawSoundWaveform
+SoundRecorder_DrawSoundWaveform: @ 0x02050e40
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	str r0, [sp]
@@ -1108,7 +1108,7 @@ Obj0F3_DrawSoundWaveform: @ 0x02050e40
 	orrs r3, r2
 	movs r1, #0
 	ldrsb r1, [r3, r1]
-	bl Obj0F3_PlotSample
+	bl SoundRecorder_PlotSample
 	ldr r0, [sp, #4]
 	adds r0, r0, r4
 	str r0, [sp, #4]
@@ -1129,8 +1129,8 @@ Obj0F3_DrawSoundWaveform: @ 0x02050e40
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start Obj0F3_State2
-Obj0F3_State2: @ 0x02050ef8
+	thumb_func_start SoundRecorder_State2
+SoundRecorder_State2: @ 0x02050ef8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -1235,7 +1235,7 @@ Obj0F3_State2: @ 0x02050ef8
 	bl Sound_PlaySelect1
 	adds r0, r4, #0
 	movs r1, #1
-	bl Obj0F3_ClearWaveform
+	bl SoundRecorder_ClearWaveform
 	movs r0, #0x42
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -1283,8 +1283,8 @@ data_02051028: @ 0x02051028
 data_0205102c: @ 0x0205102c
 	.word data_0209a068
 
-	thumb_func_start Obj0F3_State3
-Obj0F3_State3: @ 0x02051030
+	thumb_func_start SoundRecorder_State3
+SoundRecorder_State3: @ 0x02051030
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -1337,7 +1337,7 @@ Obj0F3_State3: @ 0x02051030
 	bl Sprite_SetFrame
 	adds r0, r4, #0
 	movs r1, #0
-	bl Obj0F3_ClearWaveform
+	bl SoundRecorder_ClearWaveform
 .L020510a6:
 	bl Mic_IsRecordingDone
 	cmp r0, #0
@@ -1354,7 +1354,7 @@ Obj0F3_State3: @ 0x02051030
 	lsls r1, r1, #2
 	str r0, [r4, r1]
 	adds r0, r4, #0
-	bl Obj0F3_DrawSoundWaveform
+	bl SoundRecorder_DrawSoundWaveform
 	b .L02051140
 .L020510d0:
 	adds r0, r4, #0
@@ -1367,14 +1367,14 @@ Obj0F3_State3: @ 0x02051030
 	cmp r1, r0
 	beq .L020510f0
 	adds r0, r4, #0
-	bl Obj0F3_LoadSavedSound
+	bl SoundRecorder_LoadSavedSound
 	adds r0, r4, #0
-	bl Obj0F3_DrawSoundWaveform
+	bl SoundRecorder_DrawSoundWaveform
 	b .L020510f8
 .L020510f0:
 	adds r0, r4, #0
 	movs r1, #1
-	bl Obj0F3_ClearWaveform
+	bl SoundRecorder_ClearWaveform
 .L020510f8:
 	ldr r0, [r4, #0x48]
 	cmp r0, #0
@@ -1471,7 +1471,7 @@ Obj0F3_State3: @ 0x02051030
 	orrs r2, r1
 	movs r1, #0
 	ldrsb r1, [r2, r1]
-	bl Obj0F3_PlotSample
+	bl SoundRecorder_PlotSample
 	ldr r0, [r5]
 	ldr r1, [r5, #4]
 	adds r0, r0, r6
@@ -1498,8 +1498,8 @@ data_020511ec: @ 0x020511ec
 data_020511f0: @ 0x020511f0
 	.word data_0209a010
 
-	thumb_func_start Obj0F3_State4
-Obj0F3_State4: @ 0x020511f4
+	thumb_func_start SoundRecorder_State4
+SoundRecorder_State4: @ 0x020511f4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -1547,7 +1547,7 @@ Obj0F3_State4: @ 0x020511f4
 	cmp r1, #0
 	bne .L0205125e
 	adds r0, r4, #0
-	bl Obj0F3_LoadSavedSound
+	bl SoundRecorder_LoadSavedSound
 .L0205125e:
 	movs r0, #0x42
 	lsls r0, r0, #2
@@ -1685,8 +1685,8 @@ data_02051370: @ 0x02051370
 data_02051374: @ 0x02051374
 	.word data_0209a058
 
-	thumb_func_start Obj0F3_LoadSavedSound
-Obj0F3_LoadSavedSound: @ 0x02051378
+	thumb_func_start SoundRecorder_LoadSavedSound
+SoundRecorder_LoadSavedSound: @ 0x02051378
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r1, r5, #0
@@ -1710,8 +1710,8 @@ Obj0F3_LoadSavedSound: @ 0x02051378
 data_020513a8: @ 0x020513a8
 	.word 0x020d19c8
 
-	thumb_func_start Obj0F3_IsInState5
-Obj0F3_IsInState5: @ 0x020513ac
+	thumb_func_start SoundRecorder_IsInState5
+SoundRecorder_IsInState5: @ 0x020513ac
 	push {r4, r5}
 	sub sp, #8
 	ldr r2, [r0, #0x18]
@@ -1750,8 +1750,8 @@ data_020513e8: @ 0x020513e8
 data_020513ec: @ 0x020513ec
 	.word data_0209a050
 
-	thumb_func_start Obj0F3_IsInState1
-Obj0F3_IsInState1: @ 0x020513f0
+	thumb_func_start SoundRecorder_IsInState1
+SoundRecorder_IsInState1: @ 0x020513f0
 	push {r4, r5}
 	sub sp, #8
 	ldr r2, [r0, #0x18]
@@ -1790,8 +1790,8 @@ data_0205142c: @ 0x0205142c
 data_02051430: @ 0x02051430
 	.word data_0209a048
 
-	thumb_func_start Obj0F3_IsInState8
-Obj0F3_IsInState8: @ 0x02051434
+	thumb_func_start SoundRecorder_IsInState8
+SoundRecorder_IsInState8: @ 0x02051434
 	push {r4, r5}
 	sub sp, #8
 	ldr r2, [r0, #0x18]
@@ -1830,8 +1830,8 @@ data_02051470: @ 0x02051470
 data_02051474: @ 0x02051474
 	.word data_0209a090
 
-	thumb_func_start Obj0F3_State5
-Obj0F3_State5: @ 0x02051478
+	thumb_func_start SoundRecorder_State5
+SoundRecorder_State5: @ 0x02051478
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, data_02051514 @ =0x027e0bc8
 	adds r6, r0, #0
@@ -1910,8 +1910,8 @@ data_02051514: @ 0x02051514
 data_02051518: @ 0x02051518
 	.word 0x027e0bdc
 
-	thumb_func_start Obj0F3_State6
-Obj0F3_State6: @ 0x0205151c
+	thumb_func_start SoundRecorder_State6
+SoundRecorder_State6: @ 0x0205151c
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, data_020515ac @ =0x027e0bc8
 	adds r6, r0, #0
@@ -1984,8 +1984,8 @@ data_020515b0: @ 0x020515b0
 data_020515b4: @ 0x020515b4
 	.word data_0209a038
 
-	thumb_func_start Obj0F3_State7
-Obj0F3_State7: @ 0x020515b8
+	thumb_func_start SoundRecorder_State7
+SoundRecorder_State7: @ 0x020515b8
 	push {r3, r4, r5, lr}
 	ldr r1, data_020515ec @ =0x027e0bc8
 	adds r4, r0, #0
@@ -2014,8 +2014,8 @@ data_020515ec: @ 0x020515ec
 data_020515f0: @ 0x020515f0
 	.word data_0209a030
 
-	thumb_func_start Obj0F3_State8
-Obj0F3_State8: @ 0x020515f4
+	thumb_func_start SoundRecorder_State8
+SoundRecorder_State8: @ 0x020515f4
 	push {r3, r4, r5, lr}
 	ldr r1, data_02051628 @ =0x027e0bc8
 	adds r4, r0, #0
@@ -2044,8 +2044,8 @@ data_02051628: @ 0x02051628
 data_0205162c: @ 0x0205162c
 	.word data_0209a060
 
-	thumb_func_start Obj0F3_State9
-Obj0F3_State9: @ 0x02051630
+	thumb_func_start SoundRecorder_State9
+SoundRecorder_State9: @ 0x02051630
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x45
@@ -2191,8 +2191,8 @@ data_02051754: @ 0x02051754
 data_02051758: @ 0x02051758
 	.word data_0209a028
 
-	thumb_func_start Obj0F3_State10
-Obj0F3_State10: @ 0x0205175c
+	thumb_func_start SoundRecorder_State10
+SoundRecorder_State10: @ 0x0205175c
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x11
@@ -2218,8 +2218,8 @@ Obj0F3_State10: @ 0x0205175c
 data_0205178c: @ 0x0205178c
 	.word data_0209a018
 
-	thumb_func_start Obj0F3_CopyRecording
-Obj0F3_CopyRecording: @ 0x02051790
+	thumb_func_start SoundRecorder_CopyRecording
+SoundRecorder_CopyRecording: @ 0x02051790
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #0x43
@@ -2249,8 +2249,8 @@ Obj0F3_CopyRecording: @ 0x02051790
 	movs r0, #0
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start Obj0EE_Ctor
-Obj0EE_Ctor: @ 0x020517cc
+	thumb_func_start MessageBox_Ctor
+MessageBox_Ctor: @ 0x020517cc
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2363,7 +2363,7 @@ Obj0EE_Ctor: @ 0x020517cc
 	movs r1, #0x30
 	movs r2, #0x14
 	movs r3, #0xd0
-	bl Obj0EE_SetRect
+	bl MessageBox_SetRect
 	adds r0, r4, #0
 	add sp, #4
 	pop {r3, r4, pc}
@@ -2375,8 +2375,8 @@ data_020518c4: @ 0x020518c4
 data_020518c8: @ 0x020518c8
 	.word 0x027e0be0
 
-	thumb_func_start Obj0EE_Dtor
-Obj0EE_Dtor: @ 0x020518cc
+	thumb_func_start MessageBox_Dtor
+MessageBox_Dtor: @ 0x020518cc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02051924 @ =0x0209a1b4
@@ -2399,7 +2399,7 @@ Obj0EE_Dtor: @ 0x020518cc
 	str r1, [r0]
 .L020518f6:
 	adds r0, r4, #0
-	bl Obj0EE_FreePageTable
+	bl MessageBox_FreePageTable
 	adds r1, r4, #0
 	ldr r0, data_02051928 @ =0x027e0c48
 	adds r1, #0x54
@@ -2421,8 +2421,8 @@ data_02051924: @ 0x02051924
 data_02051928: @ 0x02051928
 	.word 0x027e0c48
 
-	thumb_func_start Obj0EE_DeletingDtor
-Obj0EE_DeletingDtor: @ 0x0205192c
+	thumb_func_start MessageBox_DeletingDtor
+MessageBox_DeletingDtor: @ 0x0205192c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02051988 @ =0x0209a1b4
@@ -2445,7 +2445,7 @@ Obj0EE_DeletingDtor: @ 0x0205192c
 	str r1, [r0]
 .L02051956:
 	adds r0, r4, #0
-	bl Obj0EE_FreePageTable
+	bl MessageBox_FreePageTable
 	adds r1, r4, #0
 	ldr r0, data_0205198c @ =0x027e0c48
 	adds r1, #0x54
@@ -2468,8 +2468,8 @@ data_02051988: @ 0x02051988
 data_0205198c: @ 0x0205198c
 	.word 0x027e0c48
 
-	thumb_func_start Obj0EE_DtorBase
-Obj0EE_DtorBase: @ 0x02051990
+	thumb_func_start MessageBox_DtorBase
+MessageBox_DtorBase: @ 0x02051990
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020519e8 @ =0x0209a1b4
@@ -2492,7 +2492,7 @@ Obj0EE_DtorBase: @ 0x02051990
 	str r1, [r0]
 .L020519ba:
 	adds r0, r4, #0
-	bl Obj0EE_FreePageTable
+	bl MessageBox_FreePageTable
 	adds r1, r4, #0
 	ldr r0, data_020519ec @ =0x027e0c48
 	adds r1, #0x54
@@ -2514,8 +2514,8 @@ data_020519e8: @ 0x020519e8
 data_020519ec: @ 0x020519ec
 	.word 0x027e0c48
 
-	thumb_func_start Obj0EE_Init
-Obj0EE_Init: @ 0x020519f0
+	thumb_func_start MessageBox_Init
+MessageBox_Init: @ 0x020519f0
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -2539,8 +2539,8 @@ data_02051a18: @ 0x02051a18
 data_02051a1c: @ 0x02051a1c
 	.word data_0209a124
 
-	thumb_func_start Obj0EE_Update
-Obj0EE_Update: @ 0x02051a20
+	thumb_func_start MessageBox_Update
+MessageBox_Update: @ 0x02051a20
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -2610,8 +2610,8 @@ Obj0EE_Update: @ 0x02051a20
 data_02051a9c: @ 0x02051a9c
 	.word 0x027e0c48
 
-	thumb_func_start Obj0EE_Close
-Obj0EE_Close: @ 0x02051aa0
+	thumb_func_start MessageBox_Close
+MessageBox_Close: @ 0x02051aa0
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x9c
@@ -2635,8 +2635,8 @@ Obj0EE_Close: @ 0x02051aa0
 data_02051ac8: @ 0x02051ac8
 	.word data_0209a17c
 
-	thumb_func_start Obj0EE_SetText
-Obj0EE_SetText: @ 0x02051acc
+	thumb_func_start MessageBox_SetText
+MessageBox_SetText: @ 0x02051acc
 	adds r2, r0, #0
 	adds r2, #0xc8
 	ldr r3, data_02051ad8 @ =0x02051d65
@@ -2644,10 +2644,10 @@ Obj0EE_SetText: @ 0x02051acc
 	bx r3
 	.byte 0xc0, 0x46
 data_02051ad8: @ 0x02051ad8
-	.word Obj0EE_Paginate
+	.word MessageBox_Paginate
 
-	thumb_func_start Obj0EE_ShowText
-Obj0EE_ShowText: @ 0x02051adc
+	thumb_func_start MessageBox_ShowText
+MessageBox_ShowText: @ 0x02051adc
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -2655,7 +2655,7 @@ Obj0EE_ShowText: @ 0x02051adc
 	movs r3, #0
 	adds r2, #0xb4
 	strb r3, [r2]
-	bl Obj0EE_SetText
+	bl MessageBox_SetText
 	ldr r5, data_02051b9c @ =0x0209a124
 	ldr r2, [r4, #0x18]
 	ldr r0, [r4, #0x1c]
@@ -2759,8 +2759,8 @@ data_02051ba8: @ 0x02051ba8
 data_02051bac: @ 0x02051bac
 	.word data_0209a15c
 
-	thumb_func_start Obj0EE_NextPage
-Obj0EE_NextPage: @ 0x02051bb0
+	thumb_func_start MessageBox_NextPage
+MessageBox_NextPage: @ 0x02051bb0
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -2881,8 +2881,8 @@ data_02051c8c: @ 0x02051c8c
 data_02051c90: @ 0x02051c90
 	.word data_0209a13c
 
-	thumb_func_start Obj0EE_SetRect
-Obj0EE_SetRect: @ 0x02051c94
+	thumb_func_start MessageBox_SetRect
+MessageBox_SetRect: @ 0x02051c94
 	push {r3, r4}
 	adds r4, r0, #0
 	adds r4, #0x88
@@ -2900,8 +2900,8 @@ Obj0EE_SetRect: @ 0x02051c94
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0EE_SetPlaceholderText
-Obj0EE_SetPlaceholderText: @ 0x02051cb4
+	thumb_func_start MessageBox_SetPlaceholderText
+MessageBox_SetPlaceholderText: @ 0x02051cb4
 	adds r3, r0, #0
 	movs r2, #1
 	adds r0, #0xba
@@ -2915,8 +2915,8 @@ Obj0EE_SetPlaceholderText: @ 0x02051cb4
 data_02051cc8: @ 0x02051cc8
 	.word WStr_Copy
 
-	thumb_func_start Obj0EE_ReleaseInput
-Obj0EE_ReleaseInput: @ 0x02051ccc
+	thumb_func_start MessageBox_ReleaseInput
+MessageBox_ReleaseInput: @ 0x02051ccc
 	adds r1, r0, #0
 	movs r2, #0
 	adds r1, #0x62
@@ -2926,8 +2926,8 @@ Obj0EE_ReleaseInput: @ 0x02051ccc
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start Obj0EE_CaptureInput
-Obj0EE_CaptureInput: @ 0x02051cdc
+	thumb_func_start MessageBox_CaptureInput
+MessageBox_CaptureInput: @ 0x02051cdc
 	adds r1, r0, #0
 	ldr r2, data_02051cec @ =0x00002fff
 	adds r1, #0x62
@@ -2939,8 +2939,8 @@ Obj0EE_CaptureInput: @ 0x02051cdc
 data_02051cec: @ 0x02051cec
 	.word 0x00002fff
 
-	thumb_func_start Obj0EE_IsTypingDone
-Obj0EE_IsTypingDone: @ 0x02051cf0
+	thumb_func_start MessageBox_IsTypingDone
+MessageBox_IsTypingDone: @ 0x02051cf0
 	adds r0, #0xb6
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -2951,8 +2951,8 @@ Obj0EE_IsTypingDone: @ 0x02051cf0
 	movs r0, #0
 	bx lr
 
-	thumb_func_start Obj0EE_State1
-Obj0EE_State1: @ 0x02051d00
+	thumb_func_start MessageBox_State1
+MessageBox_State1: @ 0x02051d00
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -2990,8 +2990,8 @@ Obj0EE_State1: @ 0x02051d00
 data_02051d48: @ 0x02051d48
 	.word data_0209a134
 
-	thumb_func_start Obj0EE_FreePageTable
-Obj0EE_FreePageTable: @ 0x02051d4c
+	thumb_func_start MessageBox_FreePageTable
+MessageBox_FreePageTable: @ 0x02051d4c
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xc4
@@ -3005,11 +3005,11 @@ Obj0EE_FreePageTable: @ 0x02051d4c
 .L02051d62:
 	pop {r4, pc}
 
-	thumb_func_start Obj0EE_Paginate
-Obj0EE_Paginate: @ 0x02051d64
+	thumb_func_start MessageBox_Paginate
+MessageBox_Paginate: @ 0x02051d64
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
-	bl Obj0EE_FreePageTable
+	bl MessageBox_FreePageTable
 	adds r0, r5, #0
 	movs r1, #0
 	adds r0, #0xc2
@@ -3158,8 +3158,8 @@ Obj0EE_Paginate: @ 0x02051d64
 .L02051ea6:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start Obj0EE_CreatePageText
-Obj0EE_CreatePageText: @ 0x02051ea8
+	thumb_func_start MessageBox_CreatePageText
+MessageBox_CreatePageText: @ 0x02051ea8
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -3348,8 +3348,8 @@ Obj0EE_CreatePageText: @ 0x02051ea8
 data_02052024: @ 0x02052024
 	.word 0x00000a02
 
-	thumb_func_start Obj0EE_State2
-Obj0EE_State2: @ 0x02052028
+	thumb_func_start MessageBox_State2
+MessageBox_State2: @ 0x02052028
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r1, r5, #0
@@ -3379,7 +3379,7 @@ Obj0EE_State2: @ 0x02052028
 	adds r0, #0xb6
 	strb r1, [r0]
 	adds r0, r5, #0
-	bl Obj0EE_CreatePageText
+	bl MessageBox_CreatePageText
 .L02052064:
 	adds r0, r5, #0
 	adds r0, #0xbc
@@ -3428,7 +3428,7 @@ Obj0EE_State2: @ 0x02052028
 	lsls r1, r1, #0x18
 	adds r0, r5, #0
 	lsrs r1, r1, #0x18
-	bl Obj0EE_NextPage
+	bl MessageBox_NextPage
 	pop {r3, r4, r5, pc}
 .L020520c6:
 	adds r0, r5, #0
@@ -3437,7 +3437,7 @@ Obj0EE_State2: @ 0x02052028
 	cmp r0, #0
 	bne .L02052162
 	adds r0, r5, #0
-	bl Obj0EE_Close
+	bl MessageBox_Close
 	pop {r3, r4, r5, pc}
 .L020520d8:
 	adds r0, r5, #0
@@ -3516,8 +3516,8 @@ Obj0EE_State2: @ 0x02052028
 data_02052164: @ 0x02052164
 	.word 0x00000b33
 
-	thumb_func_start Obj0EE_Hide
-Obj0EE_Hide: @ 0x02052168
+	thumb_func_start MessageBox_Hide
+MessageBox_Hide: @ 0x02052168
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0
@@ -3562,12 +3562,12 @@ Obj0EE_Hide: @ 0x02052168
 	adds r0, #0xbe
 	strb r1, [r0]
 	adds r0, r4, #0
-	bl Obj0EE_ReleaseInput
+	bl MessageBox_ReleaseInput
 .L020521c6:
 	pop {r4, pc}
 
-	thumb_func_start Obj0EE_Restore
-Obj0EE_Restore: @ 0x020521c8
+	thumb_func_start MessageBox_Restore
+MessageBox_Restore: @ 0x020521c8
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -3601,24 +3601,24 @@ Obj0EE_Restore: @ 0x020521c8
 	cmp r0, #0
 	beq .L02052210
 	adds r0, r4, #0
-	bl Obj0EE_CreatePageText
+	bl MessageBox_CreatePageText
 .L02052210:
 	adds r0, r4, #0
-	bl Obj0EE_SetBlend
+	bl MessageBox_SetBlend
 	adds r0, r4, #0
 	adds r0, #0xbe
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq .L02052226
 	adds r0, r4, #0
-	bl Obj0EE_CaptureInput
+	bl MessageBox_CaptureInput
 .L02052226:
 	add sp, #8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0EE_SetBlend
-Obj0EE_SetBlend: @ 0x0205222c
+	thumb_func_start MessageBox_SetBlend
+MessageBox_SetBlend: @ 0x0205222c
 	push {r3, lr}
 	adds r0, #0xa0
 	ldr r0, [r0]
@@ -3647,15 +3647,15 @@ data_0205225c: @ 0x0205225c
 data_02052260: @ 0x02052260
 	.word 0x04000050
 
-	thumb_func_start Obj0EE_SetSkipTyping
-Obj0EE_SetSkipTyping: @ 0x02052264
+	thumb_func_start MessageBox_SetSkipTyping
+MessageBox_SetSkipTyping: @ 0x02052264
 	movs r1, #1
 	adds r0, #0xb5
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start Obj0EE_State3
-Obj0EE_State3: @ 0x0205226c
+	thumb_func_start MessageBox_State3
+MessageBox_State3: @ 0x0205226c
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x98
@@ -3669,8 +3669,8 @@ Obj0EE_State3: @ 0x0205226c
 data_02052284: @ 0x02052284
 	.word data_0209a12c
 
-	thumb_func_start Obj0EE_State4
-Obj0EE_State4: @ 0x02052288
+	thumb_func_start MessageBox_State4
+MessageBox_State4: @ 0x02052288
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -3690,7 +3690,7 @@ Obj0EEB_Dtor: @ 0x0205229c
 	str r1, [r4]
 	bl Obj0EEB_ClearItems
 	adds r0, r4, #0
-	bl Obj0EE_DtorBase
+	bl MessageBox_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -3705,7 +3705,7 @@ Obj0EEB_DeletingDtor: @ 0x020522b8
 	str r1, [r4]
 	bl Obj0EEB_ClearItems
 	adds r0, r4, #0
-	bl Obj0EE_DtorBase
+	bl MessageBox_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0

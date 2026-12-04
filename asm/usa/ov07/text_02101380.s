@@ -7800,22 +7800,22 @@ WishesScene_SoundRecorderUpdate: @ 0x02104da8
 	ldr r1, [r0, r1]
 	cmp r1, #0
 	bne .Lov07_02104e3e
-	bl Obj0F3_IsInState10
+	bl SoundRecorder_IsInState10
 	cmp r0, #0
 	bne .Lov07_02104e3e
 	ldr r0, ov07_data_02105124 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl Obj0F3_IsInState5
+	bl SoundRecorder_IsInState5
 	cmp r0, #0
 	bne .Lov07_02104e32
 	ldr r0, ov07_data_02105124 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl Obj0F3_IsInState1
+	bl SoundRecorder_IsInState1
 	cmp r0, #0
 	bne .Lov07_02104e32
 	ldr r0, ov07_data_02105124 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl Obj0F3_IsInState8
+	bl SoundRecorder_IsInState8
 	cmp r0, #0
 	bne .Lov07_02104e32
 	ldr r1, [sp, #0x14]
@@ -7826,7 +7826,7 @@ WishesScene_SoundRecorderUpdate: @ 0x02104da8
 	beq .Lov07_02104e32
 	ldr r0, ov07_data_02105124 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl Obj0F3_RequestExit
+	bl SoundRecorder_RequestExit
 .Lov07_02104e32:
 	ldr r0, ov07_data_02105124 @ =0x000005b8
 	ldr r0, [r4, r0]
@@ -7854,7 +7854,7 @@ WishesScene_SoundRecorderUpdate: @ 0x02104da8
 	blx Fader_FadeInSub
 	ldr r0, ov07_data_02105124 @ =0x000005b8
 	ldr r0, [r4, r0]
-	bl Obj0F3_CopyRecording
+	bl SoundRecorder_CopyRecording
 	ldr r1, ov07_data_0210512c @ =0x000005bc
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
@@ -8386,7 +8386,7 @@ WishesScene_IconEditorEnter: @ 0x02105294
 	str r0, [r5, r2]
 	ldr r0, [r5, r2]
 	adds r2, #0x82
-	bl Obj0F2_SetupCanvas
+	bl IconEditor_SetupCanvas
 	ldr r0, ov07_data_02105348 @ =0x00000584
 	ldr r1, [r5, r0]
 	movs r0, #0
@@ -8405,7 +8405,7 @@ WishesScene_IconEditorEnter: @ 0x02105294
 	movs r2, #2
 	ldr r0, [r5, r0]
 	lsls r2, r2, #8
-	bl Obj0F2_ImportTiled
+	bl IconEditor_ImportTiled
 	adds r0, r4, #0
 	bl SaveRecord_GetHeader
 	bl Heap_Free
@@ -8423,7 +8423,7 @@ WishesScene_IconEditorEnter: @ 0x02105294
 	movs r2, #2
 	lsls r2, r2, #8
 	movs r3, #0
-	bl Obj0F2_ImportTiled
+	bl IconEditor_ImportTiled
 	movs r0, #0x16
 	lsls r0, r0, #6
 	ldr r0, [r5, r0]
@@ -8468,7 +8468,7 @@ WishesScene_IconEditorUpdate: @ 0x02105350
 	ldr r0, ov07_data_021053f8 @ =0x0000059c
 	movs r4, #1
 	ldr r0, [r5, r0]
-	bl Obj0F2_SetDone
+	bl IconEditor_SetDone
 .Lov07_0210537c:
 	ldr r0, ov07_data_021053fc @ =0x00000578
 	ldr r1, [r5, r0]
@@ -8481,7 +8481,7 @@ WishesScene_IconEditorUpdate: @ 0x02105350
 	ldrb r1, [r1]
 	cmp r1, #1
 	bne .Lov07_021053f2
-	bl Obj0F2_IsModified
+	bl IconEditor_IsModified
 	cmp r0, #0
 	bne .Lov07_021053a2
 	ldr r0, ov07_data_02105400 @ =0x0000057c
@@ -8503,7 +8503,7 @@ WishesScene_IconEditorUpdate: @ 0x02105350
 	movs r2, #2
 	ldr r1, [sp]
 	lsls r2, r2, #8
-	bl Obj0F2_ExportTiled
+	bl IconEditor_ExportTiled
 	cmp r4, #1
 	ldr r0, ov07_data_02105400 @ =0x0000057c
 	bne .Lov07_021053d0

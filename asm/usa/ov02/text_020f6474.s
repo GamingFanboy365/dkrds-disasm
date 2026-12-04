@@ -7187,7 +7187,7 @@ WifiNameEntryState_Enter: @ 0x020f9d40
 	str r0, [sp, #4]
 	ldr r0, [r4, #8]
 	movs r3, #0xd
-	bl Obj0ED_SetLayout
+	bl NameEntry_SetLayout
 	movs r0, #0
 	str r0, [r4, #0xc]
 	add sp, #8
@@ -7398,7 +7398,7 @@ WifiUserNameState_Enter: @ 0x020f9ed8
 	str r0, [sp, #4]
 	ldr r0, [r4, #8]
 	movs r3, #0xd
-	bl Obj0ED_SetLayout
+	bl NameEntry_SetLayout
 	movs r0, #0
 	str r0, [r4, #0xc]
 	movs r1, #1
@@ -7551,7 +7551,7 @@ WifiUserNameState_Update: @ 0x020f9f54
 	ldrb r1, [r0, r1]
 	cmp r1, #0
 	beq .Lov02_020fa0ba
-	bl Obj0ED_GetName
+	bl NameEntry_GetName
 	ldr r1, ov02_data_020fa10c @ =0x020d1266
 	bl WStr_Copy
 	ldr r0, ov02_data_020fa10c @ =0x020d1266
@@ -7708,7 +7708,7 @@ WifiFriendNameState_Enter: @ 0x020fa160
 	str r0, [sp, #4]
 	ldr r0, [r4, #8]
 	movs r3, #0xd
-	bl Obj0ED_SetLayout
+	bl NameEntry_SetLayout
 	movs r0, #0
 	str r0, [r4, #0xc]
 	movs r1, #1
@@ -7864,7 +7864,7 @@ WifiFriendNameState_Update: @ 0x020fa1c8
 	ldrb r1, [r0, r1]
 	cmp r1, #0
 	beq .Lov02_020fa352
-	bl Obj0ED_GetName
+	bl NameEntry_GetName
 	adds r1, r0, #0
 	ldr r0, [r5, #0x14]
 	bl Wifi_GetFriendName
