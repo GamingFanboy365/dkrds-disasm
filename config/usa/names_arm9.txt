@@ -5906,7 +5906,7 @@
 0x02056904 HudCounter_Add  # (this, n): value +0x88 += n, capped at max +0x9C if clamp +0x99; dirty +0x54
 0x0205694c HudCounter_Subtract  # (this, n): value +0x88 -= n, floored at min +0xA0 if clamp +0x98; dirty +0x54
 0x02056994 HudCounter_SetValue  # (this, v): value +0x88 clamped to min +0xA0 / max +0x9C when enabled; dirty +0x54
-0x020569f8 HudCounter_GetValue  # returns +0x88; BalloonChallengeScene_Callback4
+0x020569f8 HudCounter_GetValue  # returns +0x88; BalloonChallengeScene_StateResults
 0x02056a00 HudCounter_HandleMessage  # slot 8: msg 0 SetValue, 1 Add, 2 Subtract
 0x02056a28 HudFraction_Ctor  # HudElement_Ctor, vtable 0x0209B9CC (HUD type 1, id 8), clears sprites +0xAC/+0xB0/+0x80
 0x02056a50 HudFraction_Dtor  # DestroySprites then HudCounter_DtorBase

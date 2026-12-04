@@ -213,21 +213,21 @@
 0x020f1fd4 TokenTussleScene_Callback10
 0x020f1fe0 TokenTussleScene_Callback11
 0x020f1ffc TokenTussleScene_Callback12
-0x020f37d8 BalloonChallengeScene_Callback1
-0x020f384c BalloonChallengeScene_Callback2
-0x020f3900 BalloonChallengeScene_Callback3
-0x020f3c48 BalloonChallengeScene_Callback4
-0x020f3eac BalloonChallengeScene_Callback5
+0x020f37d8 BalloonChallengeScene_StateFadeIn
+0x020f384c BalloonChallengeScene_StateIntro
+0x020f3900 BalloonChallengeScene_StatePlay
+0x020f3c48 BalloonChallengeScene_StateResults
+0x020f3eac BalloonChallengeScene_StateExit
 0x020f4c5c Obj056_State1
 0x020f51b0 Obj058_State1
 0x020f627c thunk_Obj0F7_Draw_2
 0x020f6ad0 thunk_Obj0F9_Draw_2
 0x020f72d8 thunk_Obj0F8_Draw_2
-0x020f8e94 Obj15E_Callback1
+0x020f8e94 Obj15D_GetSegments
 0x020ec820 thunk_Obj151_State1
 0x020ef4cc thunk_Obj075_Callback1
 0x020f0770 TokenTussleScene_Callback3
-0x020f9114 thunk_Obj15E_Callback1
+0x020f9114 thunk_Obj15D_GetSegments
 # propagated from usa ov00 by fingerprint
 0x020ea1d8 Obj08B_Init
 0x020ea1f0 Obj08B_Update
@@ -298,7 +298,7 @@
 0x020f6a88 Obj0FC_Vfunc90
 0x020f6a90 Obj0FC_Vfunc78
 0x020f6a94 Obj0FC_Vfunc74
-0x020f6a98 Obj03F_Callback2
+0x020f6a98 Obj0FC_Vfunc104
 0x020f6aa4 Obj0FC_Vfunc100
 0x020f6ab0 Obj0FC_Dtor
 0x020f6abc Obj0FC_DeletingDtor
