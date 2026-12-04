@@ -891,6 +891,18 @@ def _pose_fit(m, mats):
     return (float(e.mean()) if len(e) else 0.0, float(np.linalg.norm(allp.max(0) - allp.min(0))))
 
 
+# Models whose automatic pick (pair_clips) fits the rig but starts in an
+# extreme pose: the 16-node talking-head puppets (head and two hands) have
+# many clips that all fit, and frame 0 of their talking/waving clips makes
+# a poor still. Each is posed with one of its short neutral clips instead.
+POSE_CLIPS = {0x0534: 0x054F,   # Timber head
+              0x0D46: 0x0ECA,   # Timber head (second model)
+              0x09DA: 0x09D4,   # Dixie head
+              0x0D41: 0x0EB5,   # Dixie head (second model)
+              0x0F25: 0x0F34,
+              0x0F27: 0x0F34}
+
+
 def pair_clips(entries, use, cands_out=None):
     """Skinned model id -> animation clip id to pose it with (frame 0).
 
@@ -980,6 +992,10 @@ def main():
                 pass
     clipcands = {}
     clipmap = pair_clips(entries, use, clipcands)
+    for mid, cid in POSE_CLIPS.items():
+        if mid in clipmap and cid in clipcands.get(mid, []):
+            clipmap[mid] = cid
+            clipcands[mid] = [cid] + [c for c in clipcands[mid] if c != cid]
     sprpal = sprite_palette_table(ver, a, [(e[0], e[2], e[3]) for e in entries])
     sprite_rows = []
     counts = {}
