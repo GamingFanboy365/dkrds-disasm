@@ -869,25 +869,197 @@ exactly what the formats need (512 bytes for 256 colours, 64 for A3I5's
 32, 32 for 16 colours, 16 for A5I3's 8). Texture name hashes never occur
 inside other assets, so bundles hold textures that code asks for by name.
 
-Type `0x17` -- **dead format** (46 assets, none loaded by a live level;
-see `unused.md`). Unused fields are filled with `0xCC` bytes -- the
-pattern Microsoft's debug C runtime uses for uninitialised memory, so the
-converter that wrote them was a debug build of a Windows tool. Observed
-header:
+Type `0x17` -- **dead skeletal animation clips** (46 assets, USA and EUR;
+none loadable by a live level). The payload is byte-for-byte the type-`0x2E`
+clip layout (same header, parent table, codec-2 bitstream and three
+codebooks). It differs only in three header fields that the writer left
+uninitialised: they hold `0xCC` bytes, the fill pattern of Microsoft's
+debug C runtime. Every clip belongs to a playable or hub character, and
+almost all of them sit in the same ID runs as that character's live
+character-select clips. They look like extra select-screen and hub
+animations that were exported once, never re-exported in the clean
+`0x2E` form, and left out of every manifest.
 
-| offset | value | meaning (tentative) |
+**No code handles type `0x17`.** In fact no code reads the asset-type
+halfword (`+0x02` of the 8-byte entry header) of any asset:
+`AssetSet_ReadAll` (`0x0200DB0C`) reads only the unpacked size,
+`AssetSet_Decompress` (`0x0200DC6C`) only the compression flags and the
+size, and `AssetSet_Find` (`0x0200DDA8`) / `Asset_Get` (`0x0200E09C`) return
+a pointer past the header. So "type `0x17`" is a build-tool tag, not
+something the game dispatches on. None of the 46 IDs is declared by
+`AssetDeps_Add`, and none is in the `Character_GetInfo` table (below). The
+`id-in-code` notes in `config/usa/asset_usage.txt` for 21 of them are
+coincidences. Spot-checked in context, they are struct offsets
+(`0x5E4`, `0x5DC`), jump-table entries, GameSpy/MSL constants in ov05,
+`BitReader`/track-editor offsets in ov00 (`0x90C`, `0x5E0`), a sound
+distance value in `HovercraftRacer_VfuncD4` (`0x4A9`) and an `FX_Mul`
+factor (`0xF5C`). None is passed to an asset or animation call.
+
+Counts: 46 clips, 1,192 frames in all (5-121 per clip), 126,008 bytes
+stored, 149,708 unpacked. 31 are stored raw, 13 LZ77 and 2 Huffman (all
+275 `0x2E` clips are raw). `0x04BE`, `0x04C3`, `0x04C4` and `0x04C5` are
+listed only by the unused manifests `ROBTESTLEVEL`, `ALL_TRACKS_1` and
+`ALL_TRACKS_2`; the other 42 are in no manifest. EUR has the same 46 IDs
+with byte-identical payloads.
+
+#### Header (same layout as type `0x2E`)
+
+| offset | type | type `0x2E` | type `0x17` |
+|---|---|---|---|
+| `+0x00` | u32 | `2` | **`0xCCCCCCCA`**: only the low 3 bits (codec = 2) were written, and the rest is `0xCC` fill. Bit 15 is therefore set, which `Anim_DecodeFrame` reads as "no scale track" |
+| `+0x04` | u32 | 0 or `0x89` | 0 (34) or `0x89` (12); see note |
+| `+0x08` | fx32 | length in seconds | same |
+| `+0x0C`, `+0x14` | u32 | node count (equal) | same (13-36) |
+| `+0x10` | u32 | `0x44`, parent table offset | same |
+| `+0x18` | u32 | 0 | **`0xCCCCCCCC`** (never written) |
+| `+0x1C` | u32 | frame count | same |
+| `+0x20` | u32 | `4 + nodes x 36` | same |
+| `+0x24` | u32 | bitstream offset = `0x44 + 2 x nodes`, rounded up to 4 | same |
+| `+0x28` | u16 | bits per frame = `nodes x (ia + ib + ic)` | same |
+| `+0x2A`..`+0x34` | 6 x u16 | codebook widths / index widths (A, B, C) | same |
+| `+0x36` | u16 | 0 (padding) | **`0xCCCC`** (never written) |
+| `+0x38`, `+0x3C`, `+0x40` | u32 | offsets of codebooks A, B, C, relative to the bitstream | same |
+| `+0x44` | u16[nodes] | parent table, `0xFFFF` = root | same |
+
+Everything after the header is as in type `0x2E`: codec 2, frame *f* at
+bit `f x bpf`, per node an A index (translation), a B index (rotation) and
+a C index (scale, 0 = identity). The codebooks are packed signed
+three-component vectors.
+
+**Notes on the header**
+
+- The `0xCC` bytes are **only** these 9 header bytes (`+0x01..+0x03`,
+  `+0x18..+0x1B`, `+0x36..+0x37`) in all 46 clips: 414 of the 715 `0xCC`
+  bytes in the type. The other 301 are ordinary data values (type `0x2E` has
+  1,066 such bytes as well). All real padding is zero, as in `0x2E`: after
+  an odd-length parent table, after the bitstream and after each codebook.
+  The earlier description "data padded with `0xCC`" overstated this.
+- **The engine would mis-decode these clips as stored.** `Anim_DecodeFrame`
+  (`0x01FF8000`) takes bit 15 of the `+0x00` halfword as "no scale index in
+  the stream". Every `0x17` clip still has scale indices: `ic` is 1-3 in all
+  46, and bits per frame includes them. So after the first node of each frame,
+  every index would be read from the wrong bit position. Masking `+0x00` to
+  its low 3 bits makes all 46 decode cleanly (checks below).
+- `+0x04` (unknown, read by no animation function seen) is `0x89` exactly
+  when the length field is `round((frames + 1) / 60 x 4096)` instead of the
+  usual `round((frames - 1) / 60 x 4096)`. That holds for all 46 `0x17`
+  clips (12 x `0x89`) and all 275 `0x2E` clips (9 x `0x89`), so it is
+  probably an exporter option (e.g. a looping flag that adds a wrap-around
+  span). The meaning is tentative.
+- For the 15 compressed `0x17` entries, the decompressed payload is 1-3
+  bytes shorter than the entry header's unpacked size, which is rounded up
+  to 4. The compressor was given the unpadded clip. No `0x2E` entry shows
+  this, because all of them are stored raw.
+- Corrections for the `0x2E` section, found while checking: `+0x20` is not
+  always `0x418`. It is `4 + nodes x 36` in every clip, 36 nodes giving
+  `0x514`, so 29 is not an engine maximum. In `Anim_DecodeFrame`, `+0x20` is
+  also the frame stride of the uncompressed codec 0 (frame pointer =
+  clip + `[+0x24]` + frame x `[+0x20]`). Codec 1 reads three plain bit-packed
+  vectors per node with widths `+0x2A`, `+0x2C`, `+0x2E`. No asset uses codecs 0
+  or 1. In `tools/assets.py` `animation()`, the local names `rot`/`tr` are
+  swapped relative to the docs; the docs are right. Codebook A values
+  are constant per skeleton and mirror left/right (e.g. `(807, -293, 0)` /
+  `(-807, -293, 0)`), so they are bone offsets.
+
+#### Checks
+
+With `+0x00` masked to 2, all 46 clips pass the same checks as the 275
+`0x2E` clips. Run with the same script, all 275 `0x2E` clips pass as well:
+
+- node count at `+0x0C` = `+0x14`
+- parent table at `0x44`
+- `+0x20` = `4 + 36 x nodes`
+- `+0x24` = the end of the parent table rounded to 4
+- bits per frame = `nodes x (ia + ib + ic)`
+- the bitstream ends exactly where codebook A starts (rounded to 4)
+- codebook A ends exactly at B and B exactly at C (rounded to 4)
+- codebook C ends at the entry's unpacked size
+- every index of every frame lies inside its codebook
+- every parent index is smaller than its node's own index
+
+`tools/assets.py` `animation()` decodes all of them once the mode word is
+masked.
+
+#### Which character each clip belongs to
+
+The live character-select table `Character_GetInfo` (`0x02098D04`,
+`0x34` bytes per character 1-12) has `+0x00` model, `+0x02` idle clip
+(played by `SelectCharacterModel_LoadModel`), `+0x04` select clip
+(`SelectCharacterModel_PlaySelectAnim`) and `+0x06` a third clip (read by
+`MpCharacterPage_Update`). Characters were matched three ways:
+
+1. **Parent table**: identical to the character's live `0x2E` clips.
+2. **Bone offsets**: frame-0 codebook-A translations equal the live clips'
+   for nearly every node (all of them in most clips). The few differences
+   are translation-animated nodes.
+3. **Model fit**: the `_pose_fit` test of `tools/extract_assets.py` (mean
+   cross-node edge length divided by the bounding-box diagonal). Frame 0 of
+   every clip holds its character's model together as tightly as that
+   character's live clips do: 0.07-0.11, against 0.18-0.26 for the other
+   model with the same node count. For example, Bumper's clips score 0.11 on
+   Bumper `0x04CA` and 0.18-0.20 on Timber `0x05EB`, and Timber's clips do
+   the reverse.
+
+| character (live model; live select clips) | nodes | type-`0x17` clips (frames) |
 |---|---|---|
-| `+0x00` | `0xCCCCCCCA` | uninitialised |
-| `+0x08` | `0x06EF` / `0x1000` / `0x2000` | scale or size (fx32?) |
-| `+0x0C`, `+0x14` | 23 or 29 | node count (the skeleton sizes of the racer models) |
-| `+0x10` | `0x44` | offset of the first table (header size) |
-| `+0x1C` | 21-121 | count of a second table |
-| `+0x20` | `0x340` / `0x418` | offset of that table |
-| `+0x24` | `0x74` / `0x80` | grows with the node count |
-| `+0x28`.. | u16 values | small counts (e.g. `0x12B, 0x0C, 5, 0x13, 7, 0x0E, 1`) |
+| Bumper (`0x04CA`; `0x04A4`, `0x04A3`, `0x04A6`) | 23 | `0x04A2` (27), `0x04A5` (121), `0x04A7` (61), `0x04A8` (61) |
+| Diddy (`0x04CB`; `0x04AB`, `0x04AA`, `0x04AD`) | 29 | `0x04A9` (21), `0x04AC` (121), `0x04AE` (61), `0x04AF` (61) |
+| Tiptup (`0x04CC`; `0x04B2`, `0x04B1`, `0x04B4`) | 13 | `0x04B0` (25), `0x04B3` (121), `0x04B5` (41), `0x04B6` (61) |
+| Drumstick (`0x1429`, also `0x05CC`; `0x05CF`, `0x05CE`, `0x05D1`) | 27 | `0x05CD` (5), `0x05D0` (13), `0x05D2` (7), `0x05D3` (9) |
+| Krunch (`0x05D4`; `0x05D8`, `0x05D7`, `0x05DA`) | 20 | `0x05D6` (5), `0x05D9` (15), `0x05DB` (7), `0x05DC` (9) |
+| Pipsy (`0x05D5`; `0x05DF`, `0x05DE`, `0x05E1`) | 18 | `0x05DD` (5), `0x05E0` (13), `0x05E2` (5), `0x05E3` (9) |
+| Timber (`0x05EB`; `0x05E6`, `0x05E5`, `0x05E8`) | 23 | `0x05E4` (5), `0x05E7` (9), `0x05E9` (7), `0x05EA` (9) |
+| T.T. (`0x05EC`; `0x05EF`, `0x05EE`, `0x05F1`; hub clip `0x05F3`) | 15 | `0x04C5` (9), `0x05ED` (5), `0x05F0` (9), `0x05F2` (7) |
+| Dixie (`0x12A6`, also `0x05F5`; `0x064F`, `0x05F6`, `0x0651`) | 22 | `0x0650` (9), `0x0652` (7), `0x0653` (9), `0x090C` (5) |
+| Tiny (`0x05F4`; `0x05F9`, `0x05F8`, `0x06E4`) | 24 | `0x0657` (9), `0x06E2` (9), `0x06E3` (7), `0x090D` (5) |
+| Taj (`0xF20` select, `0x032A` hub, `0x0E15` cutscenes; hub clips `0x04BC`-`0x04C0`, `0x083A`, `0x0BB3`; select `0x0F56`, `0x0F57`) | 26 | `0x04BE` (121), `0x0E21` (31), `0x0E27` (21) |
+| T.T. with one extra bone (tentative) | 16 | `0x04C3` (5), `0x04C4` (5) |
+| robed Wizpig's 36-node rig (tentative) | 36 | `0x0F5C` (5) |
 
-The rest is not decoded; with no live use it matters only as unused
-content.
+Ten of the twelve racers (all except Taj and Wizpig) have exactly four
+dead clips beside their three live select clips. The ID runs interleave
+the two types: for example, Bumper is `0x04A2` dead, `0x04A3`/`0x04A4` live,
+`0x04A5` dead, `0x04A6` live, `0x04A7`/`0x04A8` dead. So each character
+once had about seven select-screen animations, of which three shipped.
+For Bumper, Diddy and Tiptup (the first run, `0x04A2`-`0x04B6`) the dead
+clips are long: 21-121 frames, up to 2 s, and each has a 121-frame clip.
+For the later characters they are short 5-15-frame clips, matching the
+short live ones (5-9 frames).
+
+Odd cases:
+
+- **`0x04C5` duplicates live `0x05EF`** (T.T.'s idle clip). Both are 9 frames
+  with identical decoded poses for every node and frame, but the bytes
+  differ, with other codebook widths and order: the same animation exported
+  twice. `0x04C5` is the one in the test manifests, next to Taj's hub clip
+  `0x04BE`.
+- **`0x04C3`, `0x04C4`** use T.T.'s skeleton with one node inserted. Their
+  parent table is T.T.'s 15-node table with an extra node 13 whose parent is
+  node 9, and all other bone offsets equal T.T.'s. With node 13 removed,
+  they fit T.T.'s model `0x05EC` (also `0x0333`, `0x0F80`) at 0.090/0.091,
+  as well as the live `0x05EF` does (0.088). No 16-node model in the archive
+  has this rig, and the six live 16-node models (boss-race cast) score
+  0.20-0.23. So this is an earlier T.T. rig with one extra bone on one side,
+  possibly a held prop (tentative). Neither clip would play correctly on the
+  shipped 15-node model.
+- **`0x0F5C`** (36 nodes) has no live clip with its parent table. It
+  shares 34 of its 35 non-root bone offsets with the 36-node clips
+  `0x03DD`/`0x03DE`, which the Wizpig levels load alongside robed Wizpig
+  `0x0339` (the "rig mismatch" noted for cutscene `0x0E17`). The order of
+  nodes 12-16 differs, and node 5's offset differs slightly. It sits next to
+  Wizpig's select clips `0x0F58`/`0x0F59`, which use a 31-node rig. No model
+  has 36 nodes, and it fits none well (0.16-0.20), so the character is
+  tentatively robed Wizpig.
+- `0x0E21`/`0x0E27` (Taj) sit far from the other Taj clips, between world
+  `0x0E1E` and models `0x0E28`+. Taj's `0x04BE` sits in the middle of his
+  live hub clips `0x04BC`-`0x04C0`, and the test manifests list it, so it was
+  probably once a hub animation.
+- Dixie's and Tiny's fourth clips, `0x090C` and `0x090D`, are also out of
+  their runs (both 5 frames, between unrelated type-`0x00` assets).
+In `classify()`, type `0x17` can be reported as "animation clip (dead,
+unloadable)". `tools/extract_assets.py` could pair these clips with the
+models in the table above, so that they appear in the rigged glTF exports as
+the unused select-screen animations.
 
 ### Backgrounds
 
@@ -1091,7 +1263,7 @@ of its model, which is why each course loads ~170 of them.
 | `+0x0C`, `+0x14` | skeleton node count (always equal) |
 | `+0x10` | offset of the parent table (`0x44`): u16 per node, `0xFFFF` = root |
 | `+0x1C` | frame count |
-| `+0x20` | `0x418` = size of one decoded frame buffer (4 + 29 nodes x 36 bytes; 29 is the engine's maximum) |
+| `+0x20` | size of one decoded frame buffer, `4 + 36 x nodes` (`0x418` for the 29-node racers; 36-node clips exist); also the frame stride of the uncompressed codec 0 (codecs 0 and 1 exist in the code, no asset uses them) |
 | `+0x24` | offset of the frame bitstream |
 | `+0x28` | u16 bits per frame (= nodes x (ia + ib + ic)) |
 | `+0x2A`, `+0x2C` | codebook A: component width, index width |

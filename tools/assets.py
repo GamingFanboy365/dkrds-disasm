@@ -512,6 +512,24 @@ def billboard_summary(body, model):
             "texture": (t["format"], t["width"], t["height"]), "model": m}
 
 
+# --- type 0x17: dead animation clips (docs/formats.md) ---
+def dead_animation(b):
+    """Type 0x17: a type-0x2E clip whose writer left header fields
+    uninitialised (0xCC). +0x00 holds 0xCCCCCCCA: keep only the codec bits
+    (bit 15 would otherwise mean "no scale track", but the stream has scale
+    indices). +0x18 and +0x36 are unused. Returns animation()'s dict plus
+    the raw header extras."""
+    import struct
+    raw_mode, flags4 = struct.unpack_from("<II", b, 0)
+    fixed = bytearray(b)
+    struct.pack_into("<I", fixed, 0, raw_mode & 7)
+    clip = animation(bytes(fixed))
+    clip["raw_mode"] = raw_mode            # 0xCCCCCCCA in all 46
+    clip["flags4"] = flags4                # 0 or 0x89 (0x89 <=> length = (frames+1)/60)
+    clip["length_fx"] = struct.unpack_from("<I", b, 8)[0]
+    return clip
+
+
 def is_text(body):
     n = len(body)
     if n < 8:
@@ -554,6 +572,8 @@ def classify(typ, body):
         return "texture-bundle"
     if typ == 0x2E:
         return "animation"
+    if typ == 0x17:
+        return "animation-dead"
     if typ != 0x00:
         return f"type{typ:02x}"
     if n >= 4:

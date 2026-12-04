@@ -89,10 +89,16 @@ Highlights:
   colours only), with every segment always visible -- a plain test layout
   rather than a finished track. Every other
   type-`0x9A` asset belongs to a real track, hub, battle arena or boss.
-- **Type `0x17` is dead**: none of its 46 assets is loaded by a live
-  level; 4 are listed by `ROBTESTLEVEL`/`ALL_TRACKS_*`, the rest by no
-  manifest. Their data is padded with `0xCC` bytes, as if written by an
-  older, debug-built converter.
+- **Type `0x17` is dead**: 46 skeletal animation clips in the type-`0x2E`
+  layout, with header fields left as `0xCC` by a debug-built exporter;
+  none is loaded by a live level (4 are listed by `ROBTESTLEVEL` /
+  `ALL_TRACKS_*`, the rest by no manifest). Four per racer (Bumper,
+  Diddy, Tiptup, Drumstick, Krunch, Pipsy, Timber, T.T., Dixie, Tiny),
+  sitting next to each racer's three shipped character-select clips, so
+  about seven select-screen animations per character were made and three
+  shipped; three for Taj; two for a T.T. rig with an extra bone (a held
+  prop?) that no shipped model has; one for a robed Wizpig rig; and
+  `0x04C5`, a second export of T.T.'s idle `0x05EF`. See `formats.md`.
 - Assets only reachable through unused levels: 4 in `wish_race_test`
   (type `0x18`), 4 in `LEVEL_INTRO_PART2`, 4 in `LEVEL_DL_MINIGAMES`
   (including the headerless `0x08D8`/`0x08D9`, which also exist as the
