@@ -15,19 +15,19 @@ CutsceneScene_Ctor: @ 0x020e2200
 	movs r0, #0x42
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004d88
+	bl BgScreen_Ctor
 	movs r0, #0x49
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004d88
+	bl BgScreen_Ctor
 	movs r0, #5
 	lsls r0, r0, #6
 	adds r0, r4, r0
-	bl func_0200ed20
+	bl ObjectManager_Ctor
 	movs r0, #0x5e
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200e854
+	bl PlacementList_Ctor
 	movs r1, #0x1e
 	lsls r1, r1, #4
 	movs r2, #0
@@ -44,11 +44,11 @@ CutsceneScene_Ctor: @ 0x020e2200
 	adds r1, #0x10
 	strh r2, [r4, r0]
 	adds r0, r4, r1
-	bl func_020191e0
+	bl ColliderList_Ctor
 	movs r0, #0xfe
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020077cc
+	bl CameraDirector_Ctor
 	ldr r0, ov04_data_020e24f0 @ =0x020d19f8
 	movs r1, #0
 	str r1, [r0]
@@ -58,9 +58,9 @@ CutsceneScene_Ctor: @ 0x020e2200
 	cmp r0, #0
 	beq .Lov04_020e228e
 	movs r0, #3
-	bl func_02017c74
+	bl Vram_SetupLayout
 	movs r0, #1
-	bl func_02014970
+	bl Oam_Init
 	b .Lov04_020e22f6
 .Lov04_020e228e:
 	movs r0, #0
@@ -101,7 +101,7 @@ CutsceneScene_Ctor: @ 0x020e2200
 	movs r1, #0xa
 	bl VramPool_Init
 	movs r0, #0
-	bl func_02014970
+	bl Oam_Init
 .Lov04_020e22f6:
 	adds r1, r4, #0
 	ldr r0, ov04_data_020e24f4 @ =0x027e0bb0
@@ -213,7 +213,7 @@ CutsceneScene_Ctor: @ 0x020e2200
 	ldr r1, ov04_data_020e2520 @ =0x020d1070
 	movs r2, #0x1e
 	ldrb r1, [r1]
-	bl func_0201cf94
+	bl Music_Start
 	adds r0, r4, #0
 	bl Cutscene_IsIntroOrCredits
 	cmp r0, #0
@@ -223,13 +223,13 @@ CutsceneScene_Ctor: @ 0x020e2200
 	bl operator_new
 	adds r5, r0, #0
 	beq .Lov04_020e2400
-	bl func_02018924
+	bl DualWorldView_Ctor
 	adds r5, r0, #0
 .Lov04_020e2400:
 	adds r0, r5, #0
 	movs r1, #0x80
 	movs r2, #0x8d
-	bl func_02018a10
+	bl DualWorldView_SetScreenOffset
 	str r5, [r4, #0x34]
 	b .Lov04_020e241e
 .Lov04_020e240e:
@@ -237,13 +237,13 @@ CutsceneScene_Ctor: @ 0x020e2200
 	bl operator_new
 	cmp r0, #0
 	beq .Lov04_020e241c
-	bl func_02018cfc
+	bl SingleWorldView_Ctor
 .Lov04_020e241c:
 	str r0, [r4, #0x34]
 .Lov04_020e241e:
 	ldr r0, ov04_data_020e2524 @ =0x021013a0
 	ldr r1, ov04_data_020e2528 @ =0x00043c00
-	bl func_0201fd00
+	bl Heap_CreateInBufferSimple
 	adds r1, r0, #0
 	ldr r0, [r4, #0x34]
 	ldr r2, [r0]
@@ -254,7 +254,7 @@ CutsceneScene_Ctor: @ 0x020e2200
 	adds r0, #0x54
 	strb r1, [r0]
 	ldr r0, [r4, #0x34]
-	bl func_0203f608
+	bl World_SetCurrent
 	movs r1, #5
 	lsls r1, r1, #6
 	ldr r0, ov04_data_020e252c @ =0x027e0bb4
@@ -272,7 +272,7 @@ CutsceneScene_Ctor: @ 0x020e2200
 	adds r1, #0xb0
 	str r2, [r0]
 	adds r0, r4, r1
-	bl func_0203f614
+	bl ColliderList_SetCurrent
 	movs r0, #0xfe
 	lsls r0, r0, #2
 	adds r2, r4, r0
@@ -517,7 +517,7 @@ CutsceneScene_Dtor: @ 0x020e25fc
 	beq .Lov04_020e2648
 	beq .Lov04_020e2644
 	adds r0, r5, #0
-	bl func_02019e00
+	bl CutAnimation_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov04_020e2644:
@@ -529,7 +529,7 @@ CutsceneScene_Dtor: @ 0x020e25fc
 	beq .Lov04_020e2660
 	beq .Lov04_020e265c
 	adds r0, r5, #0
-	bl func_02006f98
+	bl World_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov04_020e265c:
@@ -562,13 +562,13 @@ CutsceneScene_Dtor: @ 0x020e25fc
 	adds r0, r4, r0
 	bl BgScreen_DestroyLayers
 	bl VramPool_DestroyAll
-	bl func_02014abc
+	bl Oam_Shutdown
 	movs r0, #0
 	blx MirrorMode_Set
 	movs r0, #0xfe
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020077e8
+	bl CameraDirector_Dtor
 	movs r0, #0x1f
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -576,11 +576,11 @@ CutsceneScene_Dtor: @ 0x020e25fc
 	movs r0, #0x6e
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201ef10
+	bl WaveSimList_Dtor
 	movs r0, #0x5e
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200e874
+	bl PlacementList_Dtor
 	movs r0, #5
 	lsls r0, r0, #6
 	adds r0, r4, r0
@@ -635,7 +635,7 @@ CutsceneScene_DeletingDtor: @ 0x020e2704
 	beq .Lov04_020e2750
 	beq .Lov04_020e274c
 	adds r0, r5, #0
-	bl func_02019e00
+	bl CutAnimation_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov04_020e274c:
@@ -647,7 +647,7 @@ CutsceneScene_DeletingDtor: @ 0x020e2704
 	beq .Lov04_020e2768
 	beq .Lov04_020e2764
 	adds r0, r5, #0
-	bl func_02006f98
+	bl World_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov04_020e2764:
@@ -680,13 +680,13 @@ CutsceneScene_DeletingDtor: @ 0x020e2704
 	adds r0, r4, r0
 	bl BgScreen_DestroyLayers
 	bl VramPool_DestroyAll
-	bl func_02014abc
+	bl Oam_Shutdown
 	movs r0, #0
 	blx MirrorMode_Set
 	movs r0, #0xfe
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020077e8
+	bl CameraDirector_Dtor
 	movs r0, #0x1f
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -694,11 +694,11 @@ CutsceneScene_DeletingDtor: @ 0x020e2704
 	movs r0, #0x6e
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201ef10
+	bl WaveSimList_Dtor
 	movs r0, #0x5e
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200e874
+	bl PlacementList_Dtor
 	movs r0, #5
 	lsls r0, r0, #6
 	adds r0, r4, r0
@@ -756,7 +756,7 @@ CutsceneScene_BaseDtor: @ 0x020e2814
 	beq .Lov04_020e2860
 	beq .Lov04_020e285c
 	adds r0, r5, #0
-	bl func_02019e00
+	bl CutAnimation_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov04_020e285c:
@@ -768,7 +768,7 @@ CutsceneScene_BaseDtor: @ 0x020e2814
 	beq .Lov04_020e2878
 	beq .Lov04_020e2874
 	adds r0, r5, #0
-	bl func_02006f98
+	bl World_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov04_020e2874:
@@ -801,13 +801,13 @@ CutsceneScene_BaseDtor: @ 0x020e2814
 	adds r0, r4, r0
 	bl BgScreen_DestroyLayers
 	bl VramPool_DestroyAll
-	bl func_02014abc
+	bl Oam_Shutdown
 	movs r0, #0
 	blx MirrorMode_Set
 	movs r0, #0xfe
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020077e8
+	bl CameraDirector_Dtor
 	movs r0, #0x1f
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -815,11 +815,11 @@ CutsceneScene_BaseDtor: @ 0x020e2814
 	movs r0, #0x6e
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201ef10
+	bl WaveSimList_Dtor
 	movs r0, #0x5e
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200e874
+	bl PlacementList_Dtor
 	movs r0, #5
 	lsls r0, r0, #6
 	adds r0, r4, r0
@@ -858,17 +858,17 @@ CutsceneScene_Update: @ 0x020e291c
 	adds r0, r5, #0
 	bl CutsceneScene_ResumeThread
 	ldr r4, [r5, #0x10]
-	bl func_02014b88
+	bl Oam_IsCaptureMode
 	cmp r0, #0
 	bne .Lov04_020e2946
-	bl func_02014c84
-	bl func_02014d08
+	bl Oam_FlushMain
+	bl Oam_FlushSub
 .Lov04_020e2946:
 	adds r0, r5, #0
 	blx Fader_Update
-	bl func_0201b2c4
-	bl func_02018510
-	bl func_0201d010
+	bl Sound_UpdateSeSlots
+	bl DrawBudget_BeginFrame
+	bl Music_Update
 	adds r0, r5, #0
 	ldr r1, [r0]
 	ldr r1, [r1, #0x20]
@@ -881,27 +881,27 @@ CutsceneScene_Update: @ 0x020e291c
 	ldr r0, [r5, #0x30]
 	cmp r0, #0
 	beq .Lov04_020e2976
-	bl func_02019f14
+	bl CutAnimation_Update
 .Lov04_020e2976:
 	movs r0, #0x6e
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	bl func_0201f058
+	bl WaveSimList_AddRandomRipples
 	movs r0, #0x6e
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	bl func_0201f034
+	bl WaveSimList_Update
 	ldr r0, [r5, #0x38]
 	cmp r0, #0
 	beq .Lov04_020e2994
-	bl func_020482b4
+	bl LevelWorld_UpdateTexScroll
 .Lov04_020e2994:
 	ldr r0, [r5, #0x30]
 	cmp r0, #0
 	beq .Lov04_020e29b4
 	add r1, sp, #0x10
 	add r2, sp, #4
-	bl func_02019e9c
+	bl CutAnimation_GetCamera
 	add r0, sp, #0x10
 	str r0, [sp]
 	ldr r0, [r5, #0x34]
@@ -912,24 +912,24 @@ CutsceneScene_Update: @ 0x020e291c
 	ldr r6, [r6, #0xc]
 	blx r6
 .Lov04_020e29b4:
-	bl func_02014b88
+	bl Oam_IsCaptureMode
 	cmp r0, #0
 	beq .Lov04_020e29c4
 	adds r0, r5, #0
 	adds r0, #0x3c
-	bl func_02013fb4
+	bl SpriteList_MarkAllDirty
 .Lov04_020e29c4:
 	adds r0, r5, #0
 	adds r0, #0x3c
 	bl SpriteList_Update
-	bl func_02014afc
-	bl func_02014b4c
-	bl func_02014b88
+	bl Oam_FinishMain
+	bl Oam_FinishSub
+	bl Oam_IsCaptureMode
 	cmp r0, #0
 	beq .Lov04_020e29e0
-	bl func_0201495c
+	bl Oam_SwapBuffers
 .Lov04_020e29e0:
-	bl func_0201b2cc
+	bl Sound_RunDriver
 	ldr r0, [r5, #0x10]
 	cmp r0, r4
 	bne .Lov04_020e29f0
@@ -1044,7 +1044,7 @@ CutsceneScene_UpdateInput: @ 0x020e29f4
 	cmp r6, #0
 	beq .Lov04_020e2ac8
 	adds r0, r6, #0
-	bl func_02019e00
+	bl CutAnimation_Dtor
 	adds r0, r6, #0
 	bl operator_delete
 .Lov04_020e2ac8:
@@ -1080,7 +1080,7 @@ CutsceneScene_UpdateInput: @ 0x020e29f4
 	ldr r2, [r4, #0x34]
 	adds r0, r6, #0
 	adds r3, r4, r3
-	bl func_02019c2c
+	bl CutAnimation_Ctor
 	adds r6, r0, #0
 .Lov04_020e2b12:
 	adds r0, r6, #0
@@ -1106,7 +1106,7 @@ CutsceneScene_UpdateInput: @ 0x020e29f4
 	bl Cutscene_GetAssetScale
 	adds r1, r0, #0
 	ldr r0, [r4, #0x30]
-	bl func_02019df0
+	bl CutAnimation_ScaleSpeed
 	movs r0, #0x4a
 	lsls r0, r0, #4
 	ldr r1, [r4, r0]
@@ -1172,7 +1172,7 @@ CutsceneScene_UpdateInput: @ 0x020e29f4
 	cmp r0, #0
 	bne .Lov04_020e2bd6
 	ldr r0, [r4, #0x30]
-	bl func_02019ef8
+	bl CutAnimation_GetFramesLeft
 	cmp r0, #0xf
 	bge .Lov04_020e2bd6
 	movs r0, #0x49
@@ -1261,7 +1261,7 @@ CutsceneScene_UpdateInput: @ 0x020e29f4
 	cmp r5, #0
 	beq .Lov04_020e2cda
 	movs r0, #0xf
-	bl func_0201cfdc
+	bl Music_Stop
 	b .Lov04_020e2cda
 .Lov04_020e2c7e:
 	cmp r5, #0
@@ -1270,7 +1270,7 @@ CutsceneScene_UpdateInput: @ 0x020e29f4
 	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov04_020e2c98
-	bl func_0201d028
+	bl Music_IsStopped
 	cmp r0, #0
 	beq .Lov04_020e2c98
 	movs r0, #1
@@ -1355,7 +1355,7 @@ ov04_data_020e2d24: @ 0x020e2d24
 ov04_data_020e2d28: @ 0x020e2d28
 	.word 0x000004a8
 ov04_data_020e2d2c: @ 0x020e2d2c
-	.word CutsceneScene_NextFrameCallback
+	.word CutsceneScene_DecodeThread
 ov04_data_020e2d30: @ 0x020e2d30
 	.word 0x00000111
 .Lov04_020e2d34:
@@ -1534,7 +1534,7 @@ CutsceneScene_LoadWorld: @ 0x020e2df8
 	adds r0, r5, r1
 	subs r1, #0x40
 	adds r1, r5, r1
-	bl func_0201ee44
+	bl WaveSimList_Init
 	movs r0, #0x2c
 	bl operator_new
 	adds r6, r0, #0
@@ -1549,7 +1549,7 @@ CutsceneScene_LoadWorld: @ 0x020e2df8
 	ldr r1, [r5, #0x34]
 	ldr r3, [sp, #8]
 	adds r0, r6, #0
-	bl func_02048168
+	bl LevelWorld_Ctor
 	adds r6, r0, #0
 .Lov04_020e2eae:
 	str r6, [r5, #0x38]
@@ -1557,7 +1557,7 @@ CutsceneScene_LoadWorld: @ 0x020e2df8
 	beq .Lov04_020e2ebc
 	ldr r0, [r5, #0x38]
 	adds r1, r4, #0
-	bl func_020070fc
+	bl Fog_Apply
 .Lov04_020e2ebc:
 	ldr r1, [r5, #0x38]
 	ldr r0, ov04_data_020e2f30 @ =0x027e0bf4
@@ -1575,13 +1575,13 @@ CutsceneScene_LoadWorld: @ 0x020e2df8
 	lsls r2, r2, #2
 	ldr r1, ov04_data_020e2f38 @ =0x0000029a
 	adds r2, r5, r2
-	bl func_02008ed8
+	bl PlacedCamera_Ctor
 	adds r4, r0, #0
 .Lov04_020e2ee4:
 	ldr r1, ov04_data_020e2f3c @ =0x0000045c
 	adds r0, r4, #0
 	adds r1, r5, r1
-	bl func_0200832c
+	bl Camera_GetViewMatrix
 	ldr r1, ov04_data_020e2f3c @ =0x0000045c
 	adds r0, r5, r1
 	adds r1, r5, r1
@@ -1823,7 +1823,7 @@ CutsceneScene_ResumeThread: @ 0x020e309c
 CutsceneScene_OnVBlank: @ 0x020e30bc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
-	bl func_02014b88
+	bl Oam_IsCaptureMode
 	cmp r0, #0
 	beq .Lov04_020e30ec
 	ldr r0, ov04_data_020e3118 @ =0x0209da2c
@@ -1835,10 +1835,10 @@ CutsceneScene_OnVBlank: @ 0x020e30bc
 	movs r0, #1
 	tst r0, r1
 	beq .Lov04_020e30e2
-	bl func_02014c84
+	bl Oam_FlushMain
 	b .Lov04_020e30e6
 .Lov04_020e30e2:
-	bl func_02014d8c
+	bl Oam_FlushSubToMain
 .Lov04_020e30e6:
 	adds r0, r4, #0
 	bl GX_SetDefaultDMA
@@ -1868,13 +1868,13 @@ ov04_data_020e3118: @ 0x020e3118
 ov04_data_020e311c: @ 0x020e311c
 	.word 0x020d8608
 
-	thumb_func_start CutsceneScene_NextFrameCallback
-CutsceneScene_NextFrameCallback: @ 0x020e3120
+	thumb_func_start CutsceneScene_DecodeThread
+CutsceneScene_DecodeThread: @ 0x020e3120
 	push {r3, lr}
 	ldr r0, [r0, #0x30]
 	cmp r0, #0
 	beq .Lov04_020e312c
-	bl func_0201a344
+	bl CutAnimation_DecodeLoop
 .Lov04_020e312c:
 	pop {r3, pc}
 	.byte 0x00, 0x00
@@ -2397,7 +2397,7 @@ CutBalloonWin_Run: @ 0x020e3528
 	str r1, [r0]
 	ldr r0, ov04_data_020e3590 @ =0x020d0c14
 	ldr r0, [r0]
-	bl func_02040ec8
+	bl Scene_GetHub
 	cmp r0, #0x7a
 	bne .Lov04_020e3556
 	ldr r1, ov04_data_020e358c @ =0x027e0bd0
@@ -2409,7 +2409,7 @@ CutBalloonWin_Run: @ 0x020e3528
 	ldr r0, [r4, #0x30]
 	cmp r0, #0
 	beq .Lov04_020e3584
-	bl func_02019ef0
+	bl CutAnimation_GetFrame
 	cmp r0, #0x9c
 	ble .Lov04_020e3584
 	ldr r0, ov04_data_020e3594 @ =0x020d14bc
@@ -2569,7 +2569,7 @@ CutBalloonWin_Create: @ 0x020e35d8
 	ldr r0, ov04_data_020e36cc @ =0x020d14bc
 	lsls r1, r1, #0x12
 	bl Progress_SetFlags
-	bl func_02040884
+	bl Save_WriteCurrentSlot
 .Lov04_020e36b0:
 	adds r0, r4, #0
 	ldr r1, [r0]
@@ -3229,7 +3229,7 @@ ov04_data_020e3aa0: @ 0x020e3aa0
 	ldr r0, ov04_data_020e3c04 @ =0xffeb3434
 	ldr r3, [r4, r3]
 	adds r2, r1, #0
-	bl func_020167e4
+	bl Texture_SetScroll
 	ldr r1, ov04_data_020e3c08 @ =0x000004cc
 	movs r0, #0xe
 	ldr r2, [r4, r1]
@@ -3700,7 +3700,7 @@ CutActor_Ctor: @ 0x020e3e3c
 	str r5, [r0, #0x18]
 	ldr r0, ov04_data_020e3f44 @ =0x027e0bd0
 	ldr r0, [r0]
-	bl func_0203eae8
+	bl PlayerInfo_CopyVehicleLook
 	ldr r0, ov04_data_020e3f58 @ =0x027e0bb4
 	ldr r1, ov04_data_020e3f40 @ =0x020d127c
 	ldr r0, [r0]
@@ -4160,7 +4160,7 @@ CutDinokey_Run: @ 0x020e4258
 	ldr r1, ov04_data_020e428c @ =0x027e0bcc
 	ldr r0, ov04_data_020e4290 @ =0x020d14bc
 	ldr r1, [r1]
-	bl func_02040320
+	bl Progress_ClearPendingCutscene
 	cmp r0, #0
 	beq .Lov04_020e4280
 	ldr r0, ov04_data_020e4294 @ =0x020d0c04
@@ -4260,7 +4260,7 @@ CutBeachkey_Run: @ 0x020e4314
 	ldr r1, ov04_data_020e4348 @ =0x027e0bcc
 	ldr r0, ov04_data_020e434c @ =0x020d14bc
 	ldr r1, [r1]
-	bl func_02040320
+	bl Progress_ClearPendingCutscene
 	cmp r0, #0
 	beq .Lov04_020e433c
 	ldr r0, ov04_data_020e4350 @ =0x020d0c04
@@ -4360,7 +4360,7 @@ CutIcekey_Run: @ 0x020e43d0
 	ldr r1, ov04_data_020e4404 @ =0x027e0bcc
 	ldr r0, ov04_data_020e4408 @ =0x020d14bc
 	ldr r1, [r1]
-	bl func_02040320
+	bl Progress_ClearPendingCutscene
 	cmp r0, #0
 	beq .Lov04_020e43f8
 	ldr r0, ov04_data_020e440c @ =0x020d0c04
@@ -4460,7 +4460,7 @@ CutDragonkey_Run: @ 0x020e448c
 	ldr r1, ov04_data_020e44c0 @ =0x027e0bcc
 	ldr r0, ov04_data_020e44c4 @ =0x020d14bc
 	ldr r1, [r1]
-	bl func_02040320
+	bl Progress_ClearPendingCutscene
 	cmp r0, #0
 	beq .Lov04_020e44b4
 	ldr r0, ov04_data_020e44c8 @ =0x020d0c04
@@ -5042,7 +5042,7 @@ CutTrickybossLose_Run: @ 0x020e48cc
 	cmp r0, #3
 	beq .Lov04_020e4906
 	ldr r0, ov04_data_020e4918 @ =0x020d14bc
-	bl func_02040410
+	bl Progress_GetAmuletCutscene
 	bl Game_RequestScene
 	pop {r3, pc}
 .Lov04_020e4906:
@@ -5505,7 +5505,7 @@ CutWallybossLose_Run: @ 0x020e4c48
 	cmp r0, #3
 	beq .Lov04_020e4c84
 	ldr r0, ov04_data_020e4c94 @ =0x020d14bc
-	bl func_02040410
+	bl Progress_GetAmuletCutscene
 	bl Game_RequestScene
 	pop {r3, pc}
 .Lov04_020e4c84:
@@ -5970,7 +5970,7 @@ CutBubblerbossLose_Run: @ 0x020e4fcc
 	cmp r0, #3
 	beq .Lov04_020e5006
 	ldr r0, ov04_data_020e5018 @ =0x020d14bc
-	bl func_02040410
+	bl Progress_GetAmuletCutscene
 	bl Game_RequestScene
 	pop {r3, pc}
 .Lov04_020e5006:
@@ -6433,7 +6433,7 @@ CutSmokeybossLose_Run: @ 0x020e5348
 	cmp r0, #3
 	beq .Lov04_020e5384
 	ldr r0, ov04_data_020e5394 @ =0x020d14bc
-	bl func_02040410
+	bl Progress_GetAmuletCutscene
 	bl Game_RequestScene
 	pop {r3, pc}
 .Lov04_020e5384:
@@ -6583,7 +6583,7 @@ CutTtAmuletPart1_Run: @ 0x020e5480
 	ldr r1, ov04_data_020e54a8 @ =0x020d0c2c
 	ldr r0, ov04_data_020e54ac @ =0x020d14bc
 	ldr r1, [r1]
-	bl func_02040210
+	bl Progress_GetCurrentHub
 	bl Game_RequestScene
 .Lov04_020e54a2:
 	pop {r3, pc}
@@ -6678,7 +6678,7 @@ CutTtAmuletPart2_Run: @ 0x020e5534
 	ldr r1, ov04_data_020e555c @ =0x020d0c2c
 	ldr r0, ov04_data_020e5560 @ =0x020d14bc
 	ldr r1, [r1]
-	bl func_02040210
+	bl Progress_GetCurrentHub
 	bl Game_RequestScene
 .Lov04_020e5556:
 	pop {r3, pc}
@@ -6773,7 +6773,7 @@ CutTtAmuletPart3_Run: @ 0x020e55e8
 	ldr r1, ov04_data_020e5610 @ =0x020d0c2c
 	ldr r0, ov04_data_020e5614 @ =0x020d14bc
 	ldr r1, [r1]
-	bl func_02040210
+	bl Progress_GetCurrentHub
 	bl Game_RequestScene
 .Lov04_020e560a:
 	pop {r3, pc}
@@ -6868,7 +6868,7 @@ CutTtAmuletPart4_Run: @ 0x020e569c
 	ldr r1, ov04_data_020e56c4 @ =0x020d0c2c
 	ldr r0, ov04_data_020e56c8 @ =0x020d14bc
 	ldr r1, [r1]
-	bl func_02040210
+	bl Progress_GetCurrentHub
 	bl Game_RequestScene
 .Lov04_020e56be:
 	pop {r3, pc}
@@ -6963,7 +6963,7 @@ CutWizpigAmuletPart1_Run: @ 0x020e5750
 	ldr r1, ov04_data_020e5778 @ =0x020d0c2c
 	ldr r0, ov04_data_020e577c @ =0x020d14bc
 	ldr r1, [r1]
-	bl func_02040210
+	bl Progress_GetCurrentHub
 	bl Game_RequestScene
 .Lov04_020e5772:
 	pop {r3, pc}
@@ -7058,7 +7058,7 @@ CutWizpigAmuletPart2_Run: @ 0x020e5804
 	ldr r1, ov04_data_020e582c @ =0x020d0c2c
 	ldr r0, ov04_data_020e5830 @ =0x020d14bc
 	ldr r1, [r1]
-	bl func_02040210
+	bl Progress_GetCurrentHub
 	bl Game_RequestScene
 .Lov04_020e5826:
 	pop {r3, pc}
@@ -7153,7 +7153,7 @@ CutWizpigAmuletPart3_Run: @ 0x020e58b8
 	ldr r1, ov04_data_020e58e0 @ =0x020d0c2c
 	ldr r0, ov04_data_020e58e4 @ =0x020d14bc
 	ldr r1, [r1]
-	bl func_02040210
+	bl Progress_GetCurrentHub
 	bl Game_RequestScene
 .Lov04_020e58da:
 	pop {r3, pc}
@@ -7248,7 +7248,7 @@ CutWizpigAmuletPart4_Run: @ 0x020e596c
 	ldr r1, ov04_data_020e5994 @ =0x020d0c2c
 	ldr r0, ov04_data_020e5998 @ =0x020d14bc
 	ldr r1, [r1]
-	bl func_02040210
+	bl Progress_GetCurrentHub
 	bl Game_RequestScene
 .Lov04_020e598e:
 	pop {r3, pc}
@@ -8222,7 +8222,7 @@ CutPlayerlose_Run: @ 0x020e60a0
 	str r1, [r0]
 	ldr r0, ov04_data_020e60dc @ =0x020d0c14
 	ldr r0, [r0]
-	bl func_02040ec8
+	bl Scene_GetHub
 	cmp r0, #0x7a
 	bne .Lov04_020e60cc
 	ldr r1, ov04_data_020e60d8 @ =0x027e0bd0
@@ -8349,7 +8349,7 @@ CutPlayerlose_Create: @ 0x020e611c
 	ldr r0, ov04_data_020e61dc @ =0x020d14bc
 	lsls r1, r1, #0x14
 	bl Progress_SetFlags
-	bl func_02040884
+	bl Save_WriteCurrentSlot
 .Lov04_020e61c0:
 	adds r0, r4, #0
 	ldr r1, [r0]

@@ -1168,8 +1168,8 @@ SOCL_ReadFrom: @ 0x02061334
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_02061444
-func_02061444: @ 0x02061444
+	thumb_func_start SOCLi_CopyWriteData
+SOCLi_CopyWriteData: @ 0x02061444
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r7, r0, #0
@@ -1219,8 +1219,8 @@ func_02061444: @ 0x02061444
 	pop {r3}
 	bx r3
 
-	thumb_func_start func_020614a0
-func_020614a0: @ 0x020614a0
+	thumb_func_start SOCLi_TrimToMssMultiple
+SOCLi_TrimToMssMultiple: @ 0x020614a0
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -1344,7 +1344,7 @@ SOCLi_WriteCallBack: @ 0x02061518
 .L0206157a:
 	ldr r1, [r7, #0x48]
 	subs r0, r1, r0
-	bl func_020614a0
+	bl SOCLi_TrimToMssMultiple
 	str r0, [sp, #4]
 	b .L0206158c
 .L02061586:
@@ -1355,7 +1355,7 @@ SOCLi_WriteCallBack: @ 0x02061518
 	adds r0, r5, #0
 	ldr r1, [sp, #4]
 	adds r2, r6, #0
-	bl func_02061444
+	bl SOCLi_CopyWriteData
 	adds r1, r0, #0
 	cmp r1, #0
 	ble .L020615d4

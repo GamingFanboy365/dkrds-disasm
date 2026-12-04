@@ -884,7 +884,7 @@ Minimap_CreateMarkerSprite: @ 0x02058f40
 	bl SpriteList_AddAt
 	movs r1, #2
 	str r0, [r4, #4]
-	bl func_02012f84
+	bl Sprite_SetPriority
 .L02058f6a:
 	adds r1, r5, #0
 	adds r1, #0x38
@@ -914,7 +914,7 @@ Minimap_CreateMarkerSprite: @ 0x02058f40
 	ldr r0, [r4, #4]
 	ldr r1, [r5, #0x20]
 	ldr r2, [r5, #0x24]
-	bl func_020135ac
+	bl Sprite_DrawAtAffine
 	ldr r0, [r4, #0x14]
 	adds3 r0, r0, 1
 	str r0, [r4, #0x14]
@@ -3429,7 +3429,7 @@ TrackCanvas_DrawCell: @ 0x0205a0dc
 	bne .L0205a200
 	mov r0, r6
 	mov r2, sl
-	bl func_020100c0
+	bl Color_Blend555
 	orr r0, r0, #0x8000
 	strh r0, [r5]
 .L0205a200:
@@ -3576,7 +3576,7 @@ TrackCanvas_ConvertToTiles: @ 0x0205a390
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
 	ldr r2, [r4, #8]
-	bl func_0201ad60
+	bl Bitmap_ConvertToTiles
 	add sp, #0x10
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -3689,7 +3689,7 @@ TrackCanvas_MakeThumbnail: @ 0x0205a440
 	add r0, sp, #8
 	adds r2, r1, #0
 	adds r3, r4, #0
-	bl func_0201b044
+	bl Bitmap_ToSprite
 	add sp, #0x1fc
 	add sp, #0x1fc
 	add sp, #0x1fc
@@ -5915,7 +5915,7 @@ Obj10E_Ctor: @ 0x0205b694
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0xb0
-	bl func_0200ed20
+	bl ObjectManager_Ctor
 	movs r0, #0
 	str r0, [r4, #0x4c]
 	adds r0, r4, #0
@@ -6126,7 +6126,7 @@ HomingMissile_Ctor: @ 0x0205b84c
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0xb8
-	bl func_0200ed20
+	bl ObjectManager_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0205b864: @ 0x0205b864
@@ -6321,7 +6321,7 @@ Obj14E_Ctor: @ 0x0205b9a0
 	str r0, [r4, #0x78]
 	adds r0, r4, #0
 	adds r0, #0x80
-	bl func_02019130
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205b9f4 @ =0x02095e78
 	adds r0, #0x80
@@ -6449,7 +6449,7 @@ data_0205ba94: @ 0x0205ba94
 Obj108_Ctor: @ 0x0205ba98
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0204d82c
+	bl Obj0F0_CtorBase
 	ldr r0, data_0205baa8 @ =0x020f6468
 	str r0, [r4]
 	adds r0, r4, #0
@@ -6473,7 +6473,7 @@ Obj085_Ctor: @ 0x0205baac
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020113d0
+	bl ModelCollider_ResetMotion
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -6518,7 +6518,7 @@ Obj084_Ctor: @ 0x0205bb00
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020113d0
+	bl ModelCollider_ResetMotion
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -6553,16 +6553,16 @@ Obj0ED_Ctor: @ 0x0205bb38
 	strh r1, [r0]
 	adds r0, r4, #0
 	adds r0, #0x5c
-	bl func_020183b4
+	bl KeyRepeat_Ctor
 	adds r0, r4, #0
 	adds r0, #0x6c
-	bl func_020183b4
+	bl KeyRepeat_Ctor
 	adds r0, r4, #0
 	adds r0, #0x7c
-	bl func_020183b4
+	bl KeyRepeat_Ctor
 	adds r0, r4, #0
 	adds r0, #0x8c
-	bl func_020183b4
+	bl KeyRepeat_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -6592,7 +6592,7 @@ Obj12D_Ctor: @ 0x0205bba0
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x58
-	bl func_0201e2cc
+	bl SplinePath_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0205bbb8: @ 0x0205bbb8
@@ -6652,10 +6652,10 @@ Obj0F4_Ctor: @ 0x0205bbf4
 	strh r1, [r0]
 	adds r0, r4, #0
 	adds r0, #0x5c
-	bl func_020183b4
+	bl KeyRepeat_Ctor
 	adds r0, r4, #0
 	adds r0, #0x6c
-	bl func_020183b4
+	bl KeyRepeat_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -6965,7 +6965,7 @@ Obj107_Ctor: @ 0x0205be60
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02019130
+	bl Collider_Ctor
 	movs r1, #0x61
 	ldr r0, data_0205beb8 @ =0x02095e78
 	lsls r1, r1, #2
@@ -7010,7 +7010,7 @@ Obj10A_Ctor: @ 0x0205bec4
 	str r1, [r0]
 	adds r0, r4, #0
 	adds r0, #0xac
-	bl func_02019130
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205bf34 @ =0x02095e78
 	adds r0, #0xac
@@ -7201,7 +7201,7 @@ Obj047_Ctor: @ 0x0205c030
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x5c
-	bl func_02019130
+	bl Collider_Ctor
 	ldr r0, data_0205c050 @ =0x0209d514
 	str r0, [r4, #0x5c]
 	adds r0, r4, #0
@@ -7222,7 +7222,7 @@ Obj093_Ctor: @ 0x0205c054
 	str r1, [r0]
 	adds r0, r4, #0
 	adds r0, #0xac
-	bl func_02019130
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205c0b4 @ =0x02095e78
 	adds r0, #0xac
@@ -7287,7 +7287,7 @@ Obj0A1_Ctor: @ 0x0205c0d8
 	str r0, [r4, #0x78]
 	adds r0, r4, #0
 	adds r0, #0x80
-	bl func_02019130
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205c120 @ =0x02095e78
 	adds r0, #0x80
@@ -7339,7 +7339,7 @@ Obj03F_Ctor: @ 0x0205c138
 	movs r0, #0x26
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02019130
+	bl Collider_Ctor
 	movs r1, #0x26
 	ldr r0, data_0205c19c @ =0x02095e40
 	lsls r1, r1, #4
@@ -7362,11 +7362,11 @@ Obj03F_Ctor: @ 0x0205c138
 	movs r0, #0xb9
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02018198
+	bl MessageKey_CtorA
 	movs r0, #0x2f
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_020176b4
+	bl TouchCircle_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -7397,7 +7397,7 @@ Obj03F_Ctor2: @ 0x0205c1b0
 	movs r0, #0x26
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02019130
+	bl Collider_Ctor
 	movs r1, #0x26
 	ldr r0, data_0205c1f0 @ =0x02095e40
 	lsls r1, r1, #4
@@ -7440,7 +7440,7 @@ Obj04E_Ctor: @ 0x0205c1fc
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02019130
+	bl Collider_Ctor
 	movs r1, #0x61
 	ldr r0, data_0205c24c @ =0x02095e78
 	lsls r1, r1, #2
@@ -7487,7 +7487,7 @@ Obj04B_Ctor: @ 0x0205c258
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02019130
+	bl Collider_Ctor
 	movs r1, #0x61
 	ldr r0, data_0205c2a8 @ =0x02095e78
 	lsls r1, r1, #2
@@ -7569,7 +7569,7 @@ Obj05B_Ctor: @ 0x0205c2fc
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xa8
-	bl func_02019130
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205c340 @ =0x02095e78
 	adds r0, #0xa8
@@ -7610,7 +7610,7 @@ Obj094_Ctor: @ 0x0205c34c
 	str r1, [r0]
 	adds r0, r4, #0
 	adds r0, #0xac
-	bl func_02019130
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205c39c @ =0x02095e78
 	adds r0, #0xac
@@ -7663,7 +7663,7 @@ Obj068_Ctor: @ 0x0205c3b4
 	str r1, [r0]
 	adds r0, r4, #0
 	adds r0, #0xac
-	bl func_02019130
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205c414 @ =0x02095e78
 	adds r0, #0xac
@@ -7730,7 +7730,7 @@ Obj088_Ctor: @ 0x0205c438
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xe4
-	bl func_02019130
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205c47c @ =0x02095e78
 	adds r0, #0xe4
@@ -7772,11 +7772,11 @@ Obj0AF_Ctor: @ 0x0205c488
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020113d0
+	bl ModelCollider_ResetMotion
 	movs r0, #0xe9
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ed20
+	bl ObjectManager_Ctor
 	movs r1, #0x3e
 	lsls r1, r1, #4
 	movs r2, #0
@@ -7835,7 +7835,7 @@ Obj052_Ctor: @ 0x0205c504
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x94
-	bl func_02019130
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205c548 @ =0x02095e78
 	adds r0, #0x94
@@ -7881,7 +7881,7 @@ Obj002_Ctor: @ 0x0205c554
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02019130
+	bl Collider_Ctor
 	movs r1, #0x61
 	ldr r0, data_0205c5a4 @ =0x02095e78
 	lsls r1, r1, #2
@@ -7924,7 +7924,7 @@ Obj0E7_Ctor: @ 0x0205c5b0
 	movs r0, #0x99
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02019130
+	bl Collider_Ctor
 	movs r1, #0x99
 	ldr r0, data_0205c610 @ =0x02095e78
 	lsls r1, r1, #2
@@ -7981,7 +7981,7 @@ Obj073_Ctor: @ 0x0205c620
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ed20
+	bl ObjectManager_Ctor
 	movs r1, #0x96
 	lsls r1, r1, #2
 	movs r2, #0
@@ -7998,7 +7998,7 @@ Obj073_Ctor: @ 0x0205c620
 	adds r1, #0x10
 	strh r2, [r4, r0]
 	adds r0, r4, r1
-	bl func_02019130
+	bl Collider_Ctor
 	movs r1, #0x9a
 	ldr r0, data_0205c690 @ =0x02095e78
 	lsls r1, r1, #2
@@ -8013,7 +8013,7 @@ Obj073_Ctor: @ 0x0205c620
 	str r0, [r4, r1]
 	adds r1, #0x4c
 	adds r0, r4, r1
-	bl func_0201e2cc
+	bl SplinePath_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -8046,7 +8046,7 @@ Obj02B_Ctor: @ 0x0205c69c
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020113d0
+	bl ModelCollider_ResetMotion
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -8198,11 +8198,11 @@ Obj09E_Ctor: @ 0x0205c7bc
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_0201e2cc
+	bl SplinePath_Ctor
 	movs r0, #0x7e
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02019130
+	bl Collider_Ctor
 	movs r1, #0x7e
 	ldr r0, data_0205c804 @ =0x02095e78
 	lsls r1, r1, #2
@@ -8240,7 +8240,7 @@ Obj09D_Ctor: @ 0x0205c810
 	str r0, [r5, #0x48]
 	adds r0, r5, #0
 	adds r0, #0x7c
-	bl func_0201e2cc
+	bl SplinePath_Ctor
 	movs r0, #0x93
 	lsls r0, r0, #2
 	adds r4, r5, r0
@@ -8250,7 +8250,7 @@ Obj09D_Ctor: @ 0x0205c810
 	adds r6, r5, r0
 .L0205c836:
 	adds r0, r4, #0
-	bl func_02019130
+	bl Collider_Ctor
 	str r7, [r4]
 	movs r0, #1
 	str r0, [r4, #0x34]
@@ -8260,7 +8260,7 @@ Obj09D_Ctor: @ 0x0205c810
 	cmp r4, r6
 	blo .L0205c836
 	adds r0, r6, #0
-	bl func_02019130
+	bl Collider_Ctor
 	movs r1, #0xd7
 	ldr r0, data_0205c898 @ =0x02095e78
 	lsls r1, r1, #2
@@ -8275,7 +8275,7 @@ Obj09D_Ctor: @ 0x0205c810
 	str r0, [r5, r1]
 	adds r1, #0x44
 	adds r0, r5, r1
-	bl func_02019130
+	bl Collider_Ctor
 	movs r1, #0x3a
 	ldr r0, data_0205c898 @ =0x02095e78
 	lsls r1, r1, #4
@@ -8337,11 +8337,11 @@ Obj0A7_Ctor: @ 0x0205c8d0
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x7c
-	bl func_0201e2cc
+	bl SplinePath_Ctor
 	movs r0, #0x56
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02019130
+	bl Collider_Ctor
 	movs r1, #0x56
 	ldr r0, data_0205c918 @ =0x02095e78
 	lsls r1, r1, #2

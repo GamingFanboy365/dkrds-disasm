@@ -16,24 +16,24 @@ BossScene_Ctor: @ 0x020e2204
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x28
-	bl func_0200ed20
+	bl ObjectManager_Ctor
 	adds r0, r4, #0
 	adds r0, #0x74
-	bl func_0200ed20
+	bl ObjectManager_Ctor
 	adds r0, r4, #0
 	adds r0, #0xac
-	bl ov03_func_020e49c8
+	bl BossMessageBus_Ctor
 	movs r0, #0xb2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200e854
+	bl PlacementList_Ctor
 	movs r0, #0xc2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020191e0
+	bl ColliderList_Ctor
 	ldr r0, ov03_data_020e25a8 @ =0x00000514
 	adds r0, r4, r0
-	bl func_02018cfc
+	bl SingleWorldView_Ctor
 	ldr r0, ov03_data_020e25ac @ =0x000005b4
 	adds r0, r4, r0
 	bl SpriteList_Init
@@ -52,11 +52,11 @@ BossScene_Ctor: @ 0x020e2204
 	adds r1, #0x10
 	strh r2, [r4, r0]
 	adds r0, r4, r1
-	bl func_020077cc
+	bl CameraDirector_Ctor
 	movs r0, #0x1a
 	lsls r0, r0, #6
 	adds r0, r4, r0
-	bl func_02019674
+	bl TriggerZoneSet_Ctor
 	ldr r0, ov03_data_020e25b8 @ =0x00000694
 	adds r0, r4, r0
 	bl TrackPath_Ctor
@@ -133,7 +133,7 @@ BossScene_Ctor: @ 0x020e2204
 	movs r1, #4
 	bl VramPool_Init
 	movs r0, #0
-	bl func_02014970
+	bl Oam_Init
 	adds r1, r4, #0
 	ldr r0, ov03_data_020e25d4 @ =0x027e0bb4
 	adds r1, #0x74
@@ -151,7 +151,7 @@ BossScene_Ctor: @ 0x020e2204
 	blx MirrorMode_Set
 	ldr r0, ov03_data_020e25e4 @ =0x021013a0
 	ldr r1, ov03_data_020e25e8 @ =0x00043c00
-	bl func_0201fd00
+	bl Heap_CreateInBufferSimple
 	adds r1, r0, #0
 	ldr r0, ov03_data_020e25a8 @ =0x00000514
 	adds r0, r4, r0
@@ -163,11 +163,11 @@ BossScene_Ctor: @ 0x020e2204
 	strb r1, [r4, r0]
 	subs r0, #0x54
 	adds r0, r4, r0
-	bl func_0203f608
+	bl World_SetCurrent
 	movs r0, #0xc2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0203f614
+	bl ColliderList_SetCurrent
 	ldr r1, ov03_data_020e25f0 @ =0x000005f4
 	ldr r0, ov03_data_020e25f4 @ =0x027e0ba8
 	adds r2, r4, r1
@@ -205,9 +205,9 @@ BossScene_Ctor: @ 0x020e2204
 	str r1, [r0]
 	ldr r0, ov03_data_020e260c @ =0x00000658
 	adds r0, r4, r0
-	bl func_0201ee44
+	bl WaveSimList_Init
 	movs r0, #0x21
-	bl func_0201fd90
+	bl Heap_TagStub
 	movs r0, #0x2c
 	bl operator_new
 	adds r6, r0, #0
@@ -223,7 +223,7 @@ BossScene_Ctor: @ 0x020e2204
 	ldr r3, [r5, #0x10]
 	adds r0, r6, #0
 	adds r1, r4, r1
-	bl func_02048168
+	bl LevelWorld_Ctor
 	adds r6, r0, #0
 .Lov03_020e2406:
 	movs r0, #0x51
@@ -234,7 +234,7 @@ BossScene_Ctor: @ 0x020e2204
 	cmp r1, #0
 	beq .Lov03_020e241a
 	ldr r0, [r4, r0]
-	bl func_020070fc
+	bl Fog_Apply
 .Lov03_020e241a:
 	movs r0, #0x51
 	lsls r0, r0, #4
@@ -276,7 +276,7 @@ BossScene_Ctor: @ 0x020e2204
 	movs r1, #1
 	adds r0, r4, #0
 	adds r2, r1, #0
-	bl ov03_func_020e2938
+	bl BossScene_BlackOutScreens
 	ldr r0, ov03_data_020e2624 @ =0x0400000e
 	movs r1, #0x43
 	ldrh r2, [r0]
@@ -352,7 +352,7 @@ BossScene_Ctor: @ 0x020e2204
 	ldr r1, ov03_data_020e2640 @ =0x020d1070
 	movs r2, #0
 	ldrb r1, [r1]
-	bl func_0201cf94
+	bl Music_Start
 	b .Lov03_020e2530
 .Lov03_020e250e:
 	ldr r0, ov03_data_020e2640 @ =0x020d1070
@@ -365,12 +365,12 @@ BossScene_Ctor: @ 0x020e2204
 	movs r0, #8
 	ldrsh r0, [r2, r0]
 	movs r2, #0
-	bl func_0201cf94
+	bl Music_Start
 	movs r0, #2
 	lsls r0, r0, #0xa
-	bl func_0201d0d8
+	bl Music_SetTempo
 .Lov03_020e2530:
-	bl func_0201d72c
+	bl Sound_Reset
 	bl Touch_Init
 	movs r1, #0x5e
 	lsls r1, r1, #4
@@ -399,7 +399,7 @@ BossScene_Ctor: @ 0x020e2204
 	ldr r5, [r0, #0x18]
 .Lov03_020e256a:
 	movs r0, #0x1b
-	bl func_0201fd90
+	bl Heap_TagStub
 	movs r0, #0x61
 	lsls r0, r0, #2
 	bl operator_new
@@ -545,7 +545,7 @@ ov03_data_020e264c: @ 0x020e264c
 	movs r1, #0
 	adds r0, r4, #0
 	str r1, [r4, #0x70]
-	bl ov03_func_020e30e0
+	bl BossScene_GetBeatenFlagForMode
 	adds r1, r0, #0
 	ldr r0, ov03_data_020e28d0 @ =0x020d14bc
 	bl Progress_HasFlags
@@ -606,7 +606,7 @@ ov03_data_020e264c: @ 0x020e264c
 	adds r1, r4, #0
 	adds r0, r4, r0
 	adds r1, #0x74
-	bl func_0200e970
+	bl PlacementList_SpawnVisible
 	ldr r0, [r4, #0x70]
 	cmp r0, #0
 	bne .Lov03_020e271e
@@ -616,7 +616,7 @@ ov03_data_020e264c: @ 0x020e264c
 	adds r0, r4, r0
 	adds r1, #0x74
 	movs r2, #0x6a
-	bl func_0200e9ec
+	bl PlacementList_SpawnGroup
 .Lov03_020e271e:
 	ldr r0, [r4, #0x70]
 	cmp r0, #1
@@ -627,14 +627,14 @@ ov03_data_020e264c: @ 0x020e264c
 	adds r0, r4, r0
 	adds r1, #0x74
 	movs r2, #0x6a
-	bl func_0200e9ec
+	bl PlacementList_SpawnGroup
 	movs r0, #0xb2
 	lsls r0, r0, #2
 	adds r1, r4, #0
 	adds r0, r4, r0
 	adds r1, #0x74
 	movs r2, #0x68
-	bl func_0200e9ec
+	bl PlacementList_SpawnGroup
 	b .Lov03_020e276a
 .Lov03_020e2746:
 	cmp r0, #2
@@ -645,21 +645,21 @@ ov03_data_020e264c: @ 0x020e264c
 	adds r0, r4, r0
 	adds r1, #0x74
 	movs r2, #0x68
-	bl func_0200e9ec
+	bl PlacementList_SpawnGroup
 	movs r0, #0xb2
 	lsls r0, r0, #2
 	adds r1, r4, #0
 	adds r0, r4, r0
 	adds r1, #0x74
 	movs r2, #0x69
-	bl func_0200e9ec
+	bl PlacementList_SpawnGroup
 .Lov03_020e276a:
 	adds r1, r4, #0
 	adds r2, r4, #0
 	adds r0, r4, #0
 	adds r1, #0x6c
 	adds r2, #0x60
-	bl ov03_func_020e29c4
+	bl BossScene_FindBoss
 	ldr r0, [r4, #0x70]
 	cmp r0, #2
 	bne .Lov03_020e2782
@@ -756,7 +756,7 @@ ov03_data_020e264c: @ 0x020e264c
 	ldr r0, ov03_data_020e2900 @ =0x000006f4
 	str r1, [r4, r0]
 	adds r0, r4, #0
-	bl ov03_func_020e2a14
+	bl BossScene_SpawnObj0EC
 	ldr r0, ov03_data_020e28e8 @ =0x027e0bcc
 	movs r5, #0x31
 	ldr r0, [r0]
@@ -768,10 +768,10 @@ ov03_data_020e264c: @ 0x020e264c
 	orrs r5, r0
 .Lov03_020e284c:
 	adds r0, r4, #0
-	bl ov03_func_020e34fc
+	bl BossScene_InitHud
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl ov03_func_020e3540
+	bl BossScene_AddHudElements
 	bl Net_GetLocalPlayerId
 	adds r1, r0, #0
 	ldr r0, ov03_data_020e2908 @ =0x027e0bd8
@@ -787,9 +787,9 @@ ov03_data_020e264c: @ 0x020e264c
 	ldr r3, ov03_data_020e2910 @ =0x020ef828
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl ov03_func_020e32cc
+	bl BossScene_SetState
 	adds r0, r4, #0
-	bl ov03_func_020e2c90
+	bl BossScene_RunState
 	ldr r0, ov03_data_020e2914 @ =0x020d0cdc
 	movs r1, #6
 	bl PlayTimer_Start
@@ -866,8 +866,8 @@ ov03_data_020e2914: @ 0x020e2914
 ov03_data_020e2918: @ 0x020e2918
 	.word 0x027e0bd0
 
-	thumb_func_start ov03_func_020e291c
-ov03_func_020e291c: @ 0x020e291c
+	thumb_func_start BossScene_ResetMinimap
+BossScene_ResetMinimap: @ 0x020e291c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_020e2934 @ =0x0000067c
@@ -881,8 +881,8 @@ ov03_func_020e291c: @ 0x020e291c
 ov03_data_020e2934: @ 0x020e2934
 	.word 0x0000067c
 
-	thumb_func_start ov03_func_020e2938
-ov03_func_020e2938: @ 0x020e2938
+	thumb_func_start BossScene_BlackOutScreens
+BossScene_BlackOutScreens: @ 0x020e2938
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r2, #0
@@ -906,8 +906,8 @@ ov03_func_020e2938: @ 0x020e2938
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020e2964
-ov03_func_020e2964: @ 0x020e2964
+	thumb_func_start BossScene_UpdateSubScreenFade
+BossScene_UpdateSubScreenFade: @ 0x020e2964
 	push {r4, lr}
 	ldr r1, ov03_data_020e29bc @ =0x00000734
 	adds r4, r0, #0
@@ -957,8 +957,8 @@ ov03_data_020e29bc: @ 0x020e29bc
 ov03_data_020e29c0: @ 0x020e29c0
 	.word 0x000004cd
 
-	thumb_func_start ov03_func_020e29c4
-ov03_func_020e29c4: @ 0x020e29c4
+	thumb_func_start BossScene_FindBoss
+BossScene_FindBoss: @ 0x020e29c4
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r5, ov03_data_020e29f0 @ =0x020ef87c
 	ldr r6, ov03_data_020e29f4 @ =0x027e0bb4
@@ -987,8 +987,8 @@ ov03_data_020e29f0: @ 0x020e29f0
 ov03_data_020e29f4: @ 0x020e29f4
 	.word 0x027e0bb4
 
-	thumb_func_start ov03_func_020e29f8
-ov03_func_020e29f8: @ 0x020e29f8
+	thumb_func_start BossScene_SetPlayerControlMode
+BossScene_SetPlayerControlMode: @ 0x020e29f8
 	push {r4, lr}
 	adds r4, r1, #0
 	bl Net_GetLocalPlayerId
@@ -1002,8 +1002,8 @@ ov03_func_020e29f8: @ 0x020e29f8
 ov03_data_020e2a10: @ 0x020e2a10
 	.word 0x027e0c28
 
-	thumb_func_start ov03_func_020e2a14
-ov03_func_020e2a14: @ 0x020e2a14
+	thumb_func_start BossScene_SpawnObj0EC
+BossScene_SpawnObj0EC: @ 0x020e2a14
 	push {r4, lr}
 	sub sp, #8
 	movs r3, #0
@@ -1016,13 +1016,13 @@ ov03_func_020e2a14: @ 0x020e2a14
 	bl Object_Spawn
 	adds r0, r4, #0
 	movs r1, #1
-	bl ov03_func_020e2a38
+	bl BossScene_SetObj0ECEnabled
 	add sp, #8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020e2a38
-ov03_func_020e2a38: @ 0x020e2a38
+	thumb_func_start BossScene_SetObj0ECEnabled
+BossScene_SetObj0ECEnabled: @ 0x020e2a38
 	push {r4, lr}
 	adds r4, r1, #0
 	adds r0, #0x28
@@ -1054,19 +1054,19 @@ BossScene_Update: @ 0x020e2a50
 	beq .Lov03_020e2a74
 	bl Minimap_OnVBlank
 .Lov03_020e2a74:
-	bl func_02014afc
-	bl func_02014b4c
-	bl func_02014c84
-	bl func_02014d08
-	bl func_02018510
-	bl func_0201130c
+	bl Oam_FinishMain
+	bl Oam_FinishSub
+	bl Oam_FlushMain
+	bl Oam_FlushSub
+	bl DrawBudget_BeginFrame
+	bl ModelColliderList_Clear
 	movs r0, #0x51
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_020482b4
-	bl func_0201b2c4
-	bl func_0201d010
-	bl func_0201d778
+	bl LevelWorld_UpdateTexScroll
+	bl Sound_UpdateSeSlots
+	bl Music_Update
+	bl Sound_Update
 	adds r0, r4, #0
 	blx SceneBase_UpdateWipe
 	adds r0, r4, #0
@@ -1083,11 +1083,11 @@ BossScene_Update: @ 0x020e2a50
 	adds r0, #0x28
 	movs r1, #0
 	bl ObjectManager_Update
-	bl func_0203f8a8
+	bl Pause_IsPaused
 	cmp r0, #0
 	bne .Lov03_020e2b52
 	adds r0, r4, #0
-	bl ov03_func_020e2c90
+	bl BossScene_RunState
 	movs r0, #0x6a
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -1099,7 +1099,7 @@ BossScene_Update: @ 0x020e2a50
 	cmp r0, #0
 	bne .Lov03_020e2af4
 	adds r0, r4, #0
-	bl ov03_func_020e36e8
+	bl BossScene_UpdateHud
 .Lov03_020e2af4:
 	bl Hud_Update
 	ldr r0, [r4, #0x68]
@@ -1111,14 +1111,14 @@ BossScene_Update: @ 0x020e2a50
 	adds r1, r4, #0
 	adds r0, r4, r0
 	adds r1, #0x74
-	bl func_0200e970
+	bl PlacementList_SpawnVisible
 	movs r0, #0xb2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200e9b0
+	bl PlacementList_DespawnHidden
 .Lov03_020e2b18:
 	adds r0, r4, #0
-	bl ov03_func_020e34e0
+	bl BossScene_UpdateField658
 	movs r1, #0xb2
 	adds r0, r4, #0
 	lsls r1, r1, #2
@@ -1126,10 +1126,10 @@ BossScene_Update: @ 0x020e2a50
 	adds r1, r4, r1
 	bl ObjectManager_Update
 	adds r0, r4, #0
-	bl ov03_func_020e2964
+	bl BossScene_UpdateSubScreenFade
 	ldr r0, ov03_data_020e2c70 @ =0x027e0be4
 	ldr r0, [r0]
-	blx func_01ffdc68
+	blx ColliderList_Solve
 	ldr r0, ov03_data_020e2c64 @ =0x0000067c
 	ldr r0, [r4, r0]
 	cmp r0, #0
@@ -1175,7 +1175,7 @@ BossScene_Update: @ 0x020e2a50
 	ldr r0, ov03_data_020e2c74 @ =0x020d0cdc
 	bl PlayTimer_Pause
 .Lov03_020e2b9c:
-	bl func_0203f8a8
+	bl Pause_IsPaused
 	cmp r0, #0
 	bne .Lov03_020e2bb8
 	add r0, sp, #0x40
@@ -1185,7 +1185,7 @@ BossScene_Update: @ 0x020e2a50
 	ldr r0, [r0]
 	add r2, sp, #8
 	add r3, sp, #4
-	bl func_02007984
+	bl CameraDirector_Update
 	b .Lov03_020e2be4
 .Lov03_020e2bb8:
 	ldr r0, ov03_data_020e2c80 @ =0x027e0ba8
@@ -1223,7 +1223,7 @@ BossScene_Update: @ 0x020e2a50
 	ldr r0, ov03_data_020e2c80 @ =0x027e0ba8
 	ldr r0, [r0]
 	ldr r0, [r0]
-	bl func_020084a8
+	bl Camera_GetEyeAndTarget
 	add r0, sp, #0x1c
 	add r1, sp, #0x28
 	add r2, sp, #0x10
@@ -1231,7 +1231,7 @@ BossScene_Update: @ 0x020e2a50
 	add r0, sp, #0x28
 	add r1, sp, #0x10
 	movs r2, #0
-	bl func_0201df60
+	bl Sound_SetListener
 	add r0, sp, #0x40
 	str r0, [sp]
 	ldr r0, ov03_data_020e2c84 @ =0x027e0bec
@@ -1244,8 +1244,8 @@ BossScene_Update: @ 0x020e2a50
 	blx r5
 	ldr r0, ov03_data_020e2c88 @ =0x020d0c64
 	movs r1, #1
-	bl func_02040ff8
-	bl func_0203f8a8
+	bl SavingNotice_Update
+	bl Pause_IsPaused
 	cmp r0, #0
 	ldr r0, ov03_data_020e2c8c @ =0x000005b4
 	beq .Lov03_020e2c40
@@ -1259,8 +1259,8 @@ BossScene_Update: @ 0x020e2a50
 	movs r0, #0x51
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_020482b4
-	bl func_0201b2cc
+	bl LevelWorld_UpdateTexScroll
+	bl Sound_RunDriver
 	ldr r0, [r4, #0x10]
 	cmp r0, r7
 	bne .Lov03_020e2c5e
@@ -1292,8 +1292,8 @@ ov03_data_020e2c88: @ 0x020e2c88
 ov03_data_020e2c8c: @ 0x020e2c8c
 	.word 0x000005b4
 
-	thumb_func_start ov03_func_020e2c90
-ov03_func_020e2c90: @ 0x020e2c90
+	thumb_func_start BossScene_RunState
+BossScene_RunState: @ 0x020e2c90
 	push {r4, r5, r6, lr}
 	ldr r5, ov03_data_020e2d08 @ =0x000005d4
 	adds r4, r0, #0
@@ -1376,12 +1376,12 @@ BossScene_Callback1: @ 0x020e2d10
 	adds3 r0, r0, 4
 	str r1, [r4, r0]
 	movs r0, #0x2a
-	bl func_0201fd90
+	bl Heap_TagStub
 	movs r0, #0x34
 	bl operator_new
 	cmp r0, #0
 	beq .Lov03_020e2d36
-	bl ov03_func_020e4120
+	bl BossIntro_Ctor
 .Lov03_020e2d36:
 	ldr r1, ov03_data_020e2d94 @ =0x000005d8
 	movs r3, #0
@@ -1393,13 +1393,13 @@ BossScene_Callback1: @ 0x020e2d10
 	blx SceneBase_StartWipe
 .Lov03_020e2d48:
 	adds r0, r4, #0
-	bl ov03_func_020e3cdc
+	bl BossScene_UpdateBossProgress
 	adds r0, r4, #0
-	bl ov03_func_020e3a40
+	bl BossScene_UpdatePlayerProgress
 	ldr r0, ov03_data_020e2d94 @ =0x000005d8
 	adds r1, r4, #0
 	ldr r0, [r4, r0]
-	bl ov03_func_020e4180
+	bl BossIntro_Update
 	cmp r0, #0
 	beq .Lov03_020e2d8e
 	ldr r0, ov03_data_020e2d94 @ =0x000005d8
@@ -1407,7 +1407,7 @@ BossScene_Callback1: @ 0x020e2d10
 	cmp r5, #0
 	beq .Lov03_020e2d76
 	adds r0, r5, #0
-	bl ov03_func_020e4134
+	bl BossIntro_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov03_020e2d76:
@@ -1420,7 +1420,7 @@ BossScene_Callback1: @ 0x020e2d10
 	ldr r3, ov03_data_020e2d9c @ =0x020ef820
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl ov03_func_020e32cc
+	bl BossScene_SetState
 .Lov03_020e2d8e:
 	pop {r3, r4, r5, pc}
 ov03_data_020e2d90: @ 0x020e2d90
@@ -1436,9 +1436,9 @@ ov03_data_020e2d9c: @ 0x020e2d9c
 BossScene_Callback2: @ 0x020e2da0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov03_func_020e3cdc
+	bl BossScene_UpdateBossProgress
 	adds r0, r4, #0
-	bl ov03_func_020e3a40
+	bl BossScene_UpdatePlayerProgress
 	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020e2df0 @ =0x027e0c28
@@ -1469,7 +1469,7 @@ BossScene_Callback2: @ 0x020e2da0
 	ldr r3, ov03_data_020e2df8 @ =0x020ef840
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
-	bl ov03_func_020e32cc
+	bl BossScene_SetState
 .Lov03_020e2dec:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -1495,23 +1495,23 @@ BossScene_Callback3: @ 0x020e2dfc
 	movs r1, #1
 	bl PlayTimer_Stop
 	movs r0, #0x2a
-	bl func_0201fd90
+	bl Heap_TagStub
 	movs r0, #0x10
 	bl operator_new
 	cmp r0, #0
 	beq .Lov03_020e2e2a
-	bl ov03_func_020e482c
+	bl BossFinish_Ctor
 .Lov03_020e2e2a:
 	ldr r1, ov03_data_020e3004 @ =0x000005dc
 	str r0, [r5, r1]
 	adds r0, r5, #0
-	bl ov03_func_020e3950
+	bl BossScene_HideWrongWay
 	adds r0, r5, #0
 	movs r1, #2
-	bl ov03_func_020e29f8
+	bl BossScene_SetPlayerControlMode
 	ldr r0, [r5, #0x60]
 	movs r1, #1
-	bl ov03_func_020e4e38
+	bl Obj0DEBase_SendCommand
 	ldr r0, ov03_data_020e3008 @ =0x00000728
 	ldr r0, [r5, r0]
 	cmp r0, #0
@@ -1523,7 +1523,7 @@ BossScene_Callback3: @ 0x020e2dfc
 	ldr r0, ov03_data_020e3004 @ =0x000005dc
 	adds r1, r5, #0
 	ldr r0, [r5, r0]
-	bl ov03_func_020e4850
+	bl BossFinish_Update
 	cmp r0, #0
 	bne .Lov03_020e2e62
 	b .Lov03_020e2ff8
@@ -1533,7 +1533,7 @@ BossScene_Callback3: @ 0x020e2dfc
 	cmp r4, #0
 	beq .Lov03_020e2e76
 	adds r0, r4, #0
-	bl ov03_func_020e4838
+	bl BossFinish_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 .Lov03_020e2e76:
@@ -1541,7 +1541,7 @@ BossScene_Callback3: @ 0x020e2dfc
 	movs r1, #0
 	str r1, [r5, r0]
 	movs r0, #0x1e
-	bl func_0201cfdc
+	bl Music_Stop
 	ldr r0, ov03_data_020e300c @ =0x020d0c24
 	movs r1, #0
 	str r1, [r0]
@@ -1549,7 +1549,7 @@ BossScene_Callback3: @ 0x020e2dfc
 	cmp r0, #2
 	bne .Lov03_020e2ee8
 	adds r0, r5, #0
-	bl ov03_func_020e3204
+	bl BossScene_HasBeatenFlag110
 	cmp r0, #0
 	ldr r0, ov03_data_020e3010 @ =0x00000724
 	beq .Lov03_020e2eba
@@ -1559,10 +1559,10 @@ BossScene_Callback3: @ 0x020e2dfc
 	ldr r0, ov03_data_020e3014 @ =0x020d14bc
 	movs r1, #1
 	bl Progress_AddField28
-	bl func_02040884
+	bl Save_WriteCurrentSlot
 .Lov03_020e2eac:
 	adds r0, r5, #0
-	bl ov03_func_020e309c
+	bl BossScene_GetHubScene
 	movs r1, #0x17
 	lsls r1, r1, #6
 	str r0, [r5, r1]
@@ -1574,7 +1574,7 @@ BossScene_Callback3: @ 0x020e2dfc
 	ldr r0, ov03_data_020e3014 @ =0x020d14bc
 	movs r1, #0x64
 	bl Progress_AddField28
-	bl func_02040884
+	bl Save_WriteCurrentSlot
 .Lov03_020e2ecc:
 	ldr r0, ov03_data_020e3010 @ =0x00000724
 	ldr r0, [r5, r0]
@@ -1586,18 +1586,18 @@ BossScene_Callback3: @ 0x020e2dfc
 	movs r1, #0
 .Lov03_020e2eda:
 	adds r0, r5, #0
-	bl ov03_func_020e3028
+	bl BossScene_GetEndCutscene
 	movs r1, #0x17
 	lsls r1, r1, #6
 	str r0, [r5, r1]
 	b .Lov03_020e2f1a
 .Lov03_020e2ee8:
 	adds r0, r5, #0
-	bl ov03_func_020e31b0
+	bl BossScene_HasBeatenTwice
 	cmp r0, #0
 	beq .Lov03_020e2f00
 	adds r0, r5, #0
-	bl ov03_func_020e309c
+	bl BossScene_GetHubScene
 	movs r1, #0x17
 	lsls r1, r1, #6
 	str r0, [r5, r1]
@@ -1613,7 +1613,7 @@ BossScene_Callback3: @ 0x020e2dfc
 	movs r1, #0
 .Lov03_020e2f0e:
 	adds r0, r5, #0
-	bl ov03_func_020e3028
+	bl BossScene_GetEndCutscene
 	movs r1, #0x17
 	lsls r1, r1, #6
 	str r0, [r5, r1]
@@ -1628,7 +1628,7 @@ BossScene_Callback3: @ 0x020e2dfc
 	cmp r1, #2
 	bne .Lov03_020e2f4e
 	adds r0, r5, #0
-	bl ov03_func_020e3178
+	bl BossScene_GetBeatenFlag110
 	adds r4, r0, #0
 	ldr r0, ov03_data_020e3014 @ =0x020d14bc
 	adds r1, r4, #0
@@ -1645,7 +1645,7 @@ BossScene_Callback3: @ 0x020e2dfc
 	b .Lov03_020e2f6c
 .Lov03_020e2f4e:
 	adds r0, r5, #0
-	bl ov03_func_020e30e0
+	bl BossScene_GetBeatenFlagForMode
 	adds r4, r0, #0
 	ldr r0, ov03_data_020e3014 @ =0x020d14bc
 	adds r1, r4, #0
@@ -1696,7 +1696,7 @@ BossScene_Callback3: @ 0x020e2dfc
 	ldr r0, ov03_data_020e3020 @ =0x020d19f0
 	movs r1, #0xce
 	str r1, [r0]
-	bl func_02040908
+	bl Save_RequestWriteSystem
 	b .Lov03_020e2fe2
 .Lov03_020e2fbe:
 	cmp r0, #2
@@ -1713,9 +1713,9 @@ BossScene_Callback3: @ 0x020e2dfc
 	ldr r0, ov03_data_020e3020 @ =0x020d19f0
 	movs r1, #0xcf
 	str r1, [r0]
-	bl func_02040908
+	bl Save_RequestWriteSystem
 .Lov03_020e2fe2:
-	bl func_02040884
+	bl Save_WriteCurrentSlot
 	b .Lov03_020e2fee
 .Lov03_020e2fe8:
 	ldr r0, ov03_data_020e3014 @ =0x020d14bc
@@ -1724,7 +1724,7 @@ BossScene_Callback3: @ 0x020e2dfc
 	ldr r3, ov03_data_020e3024 @ =0x020ef838
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
-	bl ov03_func_020e32cc
+	bl BossScene_SetState
 .Lov03_020e2ff8:
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -1751,8 +1751,8 @@ ov03_data_020e3020: @ 0x020e3020
 ov03_data_020e3024: @ 0x020e3024
 	.word ov03_data_020ef838
 
-	thumb_func_start ov03_func_020e3028
-ov03_func_020e3028: @ 0x020e3028
+	thumb_func_start BossScene_GetEndCutscene
+BossScene_GetEndCutscene: @ 0x020e3028
 	ldr r0, ov03_data_020e3098 @ =0x027e0bcc
 	ldr r0, [r0]
 	subs r0, #0x84
@@ -1825,8 +1825,8 @@ ov03_func_020e3028: @ 0x020e3028
 ov03_data_020e3098: @ 0x020e3098
 	.word 0x027e0bcc
 
-	thumb_func_start ov03_func_020e309c
-ov03_func_020e309c: @ 0x020e309c
+	thumb_func_start BossScene_GetHubScene
+BossScene_GetHubScene: @ 0x020e309c
 	ldr r0, ov03_data_020e30dc @ =0x027e0bcc
 	ldr r0, [r0]
 	subs r0, #0x84
@@ -1869,8 +1869,8 @@ ov03_func_020e309c: @ 0x020e309c
 ov03_data_020e30dc: @ 0x020e30dc
 	.word 0x027e0bcc
 
-	thumb_func_start ov03_func_020e30e0
-ov03_func_020e30e0: @ 0x020e30e0
+	thumb_func_start BossScene_GetBeatenFlagForMode
+BossScene_GetBeatenFlagForMode: @ 0x020e30e0
 	cmp r1, #0
 	bne .Lov03_020e3126
 	ldr r0, ov03_data_020e3174 @ =0x027e0bcc
@@ -1962,8 +1962,8 @@ ov03_func_020e30e0: @ 0x020e30e0
 ov03_data_020e3174: @ 0x020e3174
 	.word 0x027e0bcc
 
-	thumb_func_start ov03_func_020e3178
-ov03_func_020e3178: @ 0x020e3178
+	thumb_func_start BossScene_GetBeatenFlag110
+BossScene_GetBeatenFlag110: @ 0x020e3178
 	ldr r0, ov03_data_020e31ac @ =0x027e0bcc
 	ldr r0, [r0]
 	subs r0, #0x84
@@ -1998,8 +1998,8 @@ ov03_func_020e3178: @ 0x020e3178
 ov03_data_020e31ac: @ 0x020e31ac
 	.word 0x027e0bcc
 
-	thumb_func_start ov03_func_020e31b0
-ov03_func_020e31b0: @ 0x020e31b0
+	thumb_func_start BossScene_HasBeatenTwice
+BossScene_HasBeatenTwice: @ 0x020e31b0
 	ldr r0, ov03_data_020e31f8 @ =0x027e0bcc
 	ldr r0, [r0]
 	subs r0, #0x84
@@ -2050,8 +2050,8 @@ ov03_data_020e31fc: @ 0x020e31fc
 ov03_data_020e3200: @ 0x020e3200
 	.word 0x020d14bc
 
-	thumb_func_start ov03_func_020e3204
-ov03_func_020e3204: @ 0x020e3204
+	thumb_func_start BossScene_HasBeatenFlag110
+BossScene_HasBeatenFlag110: @ 0x020e3204
 	ldr r0, ov03_data_020e3238 @ =0x027e0bcc
 	ldr r0, [r0]
 	subs r0, #0x84
@@ -2100,10 +2100,10 @@ BossScene_Callback4: @ 0x020e3244
 	cmp r1, #0
 	beq .Lov03_020e3286
 	movs r0, #0x1e
-	bl func_0201cfdc
+	bl Music_Stop
 	movs r0, #0
 	movs r1, #0x1e
-	bl func_0201df0c
+	bl Sound_SetMasterVolume
 	movs r2, #0
 	adds r0, r4, #0
 	movs r1, #1
@@ -2124,24 +2124,24 @@ BossScene_Callback4: @ 0x020e3244
 	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .Lov03_020e32be
-	bl func_0201d028
+	bl Music_IsStopped
 	cmp r0, #1
 	bne .Lov03_020e32be
-	bl func_0201df54
+	bl Sound_GetMasterVolume
 	cmp r0, #0
 	bne .Lov03_020e32be
 	movs r0, #0x17
 	lsls r0, r0, #6
 	ldr r0, [r4, r0]
 	bl Game_RequestScene
-	bl func_0201dd88
+	bl Sound_StopAll
 	ldr r0, ov03_data_020e32c8 @ =0x020d1070
 	movs r1, #0x20
 	ldrb r0, [r0, #1]
 	lsls r0, r0, #0xc
 	blx FX_Mul
 	movs r1, #0
-	bl func_0201df0c
+	bl Sound_SetMasterVolume
 .Lov03_020e32be:
 	add sp, #4
 	pop {r3, r4, pc}
@@ -2151,8 +2151,8 @@ ov03_data_020e32c4: @ 0x020e32c4
 ov03_data_020e32c8: @ 0x020e32c8
 	.word 0x020d1070
 
-	thumb_func_start ov03_func_020e32cc
-ov03_func_020e32cc: @ 0x020e32cc
+	thumb_func_start BossScene_SetState
+BossScene_SetState: @ 0x020e32cc
 	push {r0, r1, r2, r3}
 	ldr r3, [sp, #4]
 	ldr r1, ov03_data_020e32e0 @ =0x000005cc
@@ -2166,8 +2166,8 @@ ov03_func_020e32cc: @ 0x020e32cc
 ov03_data_020e32e0: @ 0x020e32e0
 	.word 0x000005cc
 
-	thumb_func_start ov03_func_020e32e4
-ov03_func_020e32e4: @ 0x020e32e4
+	thumb_func_start BossScene_SetStateExit
+BossScene_SetStateExit: @ 0x020e32e4
 	ldr r3, ov03_data_020e32ec @ =0x020ef830
 	ldm r3!, {r1, r2}
 	ldr r3, ov03_data_020e32f0 @ =0x020e32cd
@@ -2175,10 +2175,10 @@ ov03_func_020e32e4: @ 0x020e32e4
 ov03_data_020e32ec: @ 0x020e32ec
 	.word ov03_data_020ef830
 ov03_data_020e32f0: @ 0x020e32f0
-	.word ov03_func_020e32cc
+	.word BossScene_SetState
 
-	thumb_func_start ov03_func_020e32f4
-ov03_func_020e32f4: @ 0x020e32f4
+	thumb_func_start BossScene_SetNextScene
+BossScene_SetNextScene: @ 0x020e32f4
 	movs r2, #0x17
 	lsls r2, r2, #6
 	str r1, [r0, r2]
@@ -2293,7 +2293,7 @@ BossScene_SpawnObjects: @ 0x020e3320
 	strb r1, [r0, r5]
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl ov03_func_020e34b4
+	bl BossScene_FindStartPlacement
 	movs r1, #0
 	ldrsh r2, [r0, r1]
 	ldr r1, ov03_data_020e3488 @ =0x020d127c
@@ -2330,7 +2330,7 @@ BossScene_SpawnObjects: @ 0x020e3320
 	strh r1, [r0, r5]
 	ldr r0, [sp, #0x10]
 	adds r1, r7, #0
-	bl func_0203eae8
+	bl PlayerInfo_CopyVehicleLook
 	ldr r1, ov03_data_020e3488 @ =0x020d127c
 	adds r0, r6, #0
 	adds r0, #0x74
@@ -2412,8 +2412,8 @@ ov03_data_020e34ac: @ 0x020e34ac
 ov03_data_020e34b0: @ 0x020e34b0
 	.word 0x027e0c28
 
-	thumb_func_start ov03_func_020e34b4
-ov03_func_020e34b4: @ 0x020e34b4
+	thumb_func_start BossScene_FindStartPlacement
+BossScene_FindStartPlacement: @ 0x020e34b4
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #0xb2
@@ -2437,30 +2437,30 @@ ov03_func_020e34b4: @ 0x020e34b4
 .Lov03_020e34de:
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start ov03_func_020e34e0
-ov03_func_020e34e0: @ 0x020e34e0
+	thumb_func_start BossScene_UpdateField658
+BossScene_UpdateField658: @ 0x020e34e0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_020e34f8 @ =0x00000658
 	adds r0, r4, r0
-	bl func_0201f058
+	bl WaveSimList_AddRandomRipples
 	ldr r0, ov03_data_020e34f8 @ =0x00000658
 	adds r0, r4, r0
-	bl func_0201f034
+	bl WaveSimList_Update
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov03_data_020e34f8: @ 0x020e34f8
 	.word 0x00000658
 
-	thumb_func_start ov03_func_020e34fc
-ov03_func_020e34fc: @ 0x020e34fc
+	thumb_func_start BossScene_InitHud
+BossScene_InitHud: @ 0x020e34fc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Hud_Init
 	movs r0, #3
 	movs r1, #0
 	movs r2, #0xcd
-	bl func_02055ea4
+	bl Hud_SetDefaultAnim
 	ldr r1, ov03_data_020e353c @ =0x000006f8
 	movs r2, #1
 	str r2, [r4, r1]
@@ -2487,8 +2487,8 @@ ov03_func_020e34fc: @ 0x020e34fc
 ov03_data_020e353c: @ 0x020e353c
 	.word 0x000006f8
 
-	thumb_func_start ov03_func_020e3540
-ov03_func_020e3540: @ 0x020e3540
+	thumb_func_start BossScene_AddHudElements
+BossScene_AddHudElements: @ 0x020e3540
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -2506,10 +2506,10 @@ ov03_func_020e3540: @ 0x020e3540
 	movs r1, #0x37
 	movs r2, #0x12
 	movs r3, #0
-	bl func_02055e68
+	bl Hud_CreateDefault
 	movs r1, #1
 	adds r6, r0, #0
-	bl func_02055570
+	bl HudElement_SetPriority
 	movs r0, #3
 	lsls r0, r0, #0xa
 	str r0, [r6, #0x70]
@@ -2523,10 +2523,10 @@ ov03_func_020e3540: @ 0x020e3540
 	movs r1, #0x2a
 	movs r2, #0xa
 	movs r3, #0
-	bl func_02055e68
+	bl Hud_CreateDefault
 	adds r6, r0, #0
 	movs r1, #0
-	bl func_02055570
+	bl HudElement_SetPriority
 	adds r0, r6, #0
 	ldr r2, ov03_data_020e36d8 @ =0x000006ec
 	ldr r3, [r0]
@@ -2536,7 +2536,7 @@ ov03_func_020e3540: @ 0x020e3540
 	blx r3
 	adds r0, r6, #0
 	movs r1, #1
-	bl func_02056994
+	bl HudCounter_SetValue
 .Lov03_020e35a8:
 	movs r0, #4
 	tst r0, r4
@@ -2547,7 +2547,7 @@ ov03_func_020e3540: @ 0x020e3540
 	movs r1, #0xc
 	movs r2, #0xa
 	movs r3, #0
-	bl func_02055e68
+	bl Hud_CreateDefault
 	adds r5, r0, #0
 	ldr r0, ov03_data_020e36dc @ =0x00000fbf
 	movs r1, #0
@@ -2565,7 +2565,7 @@ ov03_func_020e3540: @ 0x020e3540
 	movs r1, #0xbe
 	adds r2, r0, #0
 	movs r3, #0
-	bl func_02055e68
+	bl Hud_CreateDefault
 .Lov03_020e35e6:
 	movs r0, #0x10
 	tst r0, r4
@@ -2576,7 +2576,7 @@ ov03_func_020e3540: @ 0x020e3540
 	movs r1, #0x6e
 	movs r2, #0xe
 	movs r3, #0
-	bl func_02055e68
+	bl Hud_CreateDefault
 .Lov03_020e35fc:
 	movs r0, #0x20
 	tst r0, r4
@@ -2587,7 +2587,7 @@ ov03_func_020e3540: @ 0x020e3540
 	movs r1, #0x80
 	movs r2, #0x60
 	movs r3, #0
-	bl func_02055e68
+	bl Hud_CreateDefault
 .Lov03_020e3612:
 	movs r0, #0x40
 	tst r0, r4
@@ -2638,7 +2638,7 @@ ov03_func_020e3540: @ 0x020e3540
 	movs r2, #0xa6
 	bl Hud_Create
 	movs r1, #1
-	bl func_02055530
+	bl HudElement_SetSlideSpin
 .Lov03_020e367a:
 	movs r0, #2
 	lsls r0, r0, #8
@@ -2650,7 +2650,7 @@ ov03_func_020e3540: @ 0x020e3540
 	movs r1, #0xe2
 	movs r2, #0xa0
 	movs r3, #1
-	bl func_02055e68
+	bl Hud_CreateDefault
 .Lov03_020e3692:
 	movs r0, #1
 	lsls r0, r0, #0xa
@@ -2662,7 +2662,7 @@ ov03_func_020e3540: @ 0x020e3540
 	movs r1, #0xa
 	movs r2, #0x46
 	movs r3, #0
-	bl func_02055e68
+	bl Hud_CreateDefault
 .Lov03_020e36aa:
 	movs r0, #2
 	lsls r0, r0, #0xa
@@ -2695,8 +2695,8 @@ ov03_data_020e36e0: @ 0x020e36e0
 ov03_data_020e36e4: @ 0x020e36e4
 	.word ov03_data_020ef8dc
 
-	thumb_func_start ov03_func_020e36e8
-ov03_func_020e36e8: @ 0x020e36e8
+	thumb_func_start BossScene_UpdateHud
+BossScene_UpdateHud: @ 0x020e36e8
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl Net_GetLocalPlayerId
@@ -2889,7 +2889,7 @@ ov03_func_020e36e8: @ 0x020e36e8
 	strb r3, [r5, r2]
 	adds3 r1, r1, 4
 	ldrb r1, [r5, r1]
-	bl func_0205554c
+	bl HudElement_SetRefreshEnabled
 	b .Lov03_020e3898
 .Lov03_020e3872:
 	adds r2, r1, #4
@@ -2901,7 +2901,7 @@ ov03_func_020e36e8: @ 0x020e36e8
 	strb r3, [r5, r2]
 	adds3 r1, r1, 4
 	ldrb r1, [r5, r1]
-	bl func_0205554c
+	bl HudElement_SetRefreshEnabled
 	b .Lov03_020e3898
 .Lov03_020e388a:
 	adds r2, r1, #4
@@ -2909,7 +2909,7 @@ ov03_func_020e36e8: @ 0x020e36e8
 	strb r3, [r5, r2]
 	adds3 r1, r1, 4
 	ldrb r1, [r5, r1]
-	bl func_0205554c
+	bl HudElement_SetRefreshEnabled
 .Lov03_020e3898:
 	movs r2, #0x88
 	ldrsh r2, [r4, r2]
@@ -3003,8 +3003,8 @@ ov03_data_020e3948: @ 0x020e3948
 ov03_data_020e394c: @ 0x020e394c
 	.word 0x000005d8
 
-	thumb_func_start ov03_func_020e3950
-ov03_func_020e3950: @ 0x020e3950
+	thumb_func_start BossScene_HideWrongWay
+BossScene_HideWrongWay: @ 0x020e3950
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x64]
@@ -3028,8 +3028,8 @@ ov03_func_020e3950: @ 0x020e3950
 ov03_data_020e3978: @ 0x020e3978
 	.word 0x00000714
 
-	thumb_func_start ov03_func_020e397c
-ov03_func_020e397c: @ 0x020e397c
+	thumb_func_start BossScene_HideHudElements
+BossScene_HideHudElements: @ 0x020e397c
 	push {r4, lr}
 	adds r4, r1, #0
 	movs r0, #0x10
@@ -3106,8 +3106,8 @@ ov03_func_020e397c: @ 0x020e397c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020e3a14
-ov03_func_020e3a14: @ 0x020e3a14
+	thumb_func_start BossScene_IsBehindSidePlane
+BossScene_IsBehindSidePlane: @ 0x020e3a14
 	push {r4, lr}
 	sub sp, #0x10
 	adds r4, r3, #0
@@ -3117,7 +3117,7 @@ ov03_func_020e3a14: @ 0x020e3a14
 	bl TrackPath_MakeSidePlane
 	add r0, sp, #0
 	adds r1, r4, #0
-	bl func_02011144
+	bl Plane_ClassifyPoint
 	cmp r0, #1
 	bne .Lov03_020e3a36
 	add sp, #0x10
@@ -3130,8 +3130,8 @@ ov03_func_020e3a14: @ 0x020e3a14
 ov03_data_020e3a3c: @ 0x020e3a3c
 	.word 0x00000694
 
-	thumb_func_start ov03_func_020e3a40
-ov03_func_020e3a40: @ 0x020e3a40
+	thumb_func_start BossScene_UpdatePlayerProgress
+BossScene_UpdatePlayerProgress: @ 0x020e3a40
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	bl Net_GetLocalPlayerId
@@ -3155,7 +3155,7 @@ ov03_func_020e3a40: @ 0x020e3a40
 	adds r1, r7, #0
 	adds r2, r6, #0
 	adds r3, #0x20
-	bl ov03_func_020e3a14
+	bl BossScene_IsBehindSidePlane
 	cmp r0, #0
 	beq .Lov03_020e3a84
 	movs r0, #0x81
@@ -3396,10 +3396,10 @@ ov03_func_020e3a40: @ 0x020e3a40
 	cmp r1, #1
 	ldr r0, [r5, #0x60]
 	bne .Lov03_020e3c4e
-	bl ov03_func_020e4e84
+	bl Obj0DEBase_OnPassedPlayer
 	b .Lov03_020e3c52
 .Lov03_020e3c4e:
-	bl ov03_func_020e4e8c
+	bl Obj0DEBase_OnPassedByPlayer
 .Lov03_020e3c52:
 	adds r0, r4, #0
 	adds r0, #0xa0
@@ -3475,8 +3475,8 @@ ov03_data_020e3cd4: @ 0x020e3cd4
 ov03_data_020e3cd8: @ 0x020e3cd8
 	.word 0x0000071c
 
-	thumb_func_start ov03_func_020e3cdc
-ov03_func_020e3cdc: @ 0x020e3cdc
+	thumb_func_start BossScene_UpdateBossProgress
+BossScene_UpdateBossProgress: @ 0x020e3cdc
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #0x7d
@@ -3655,7 +3655,7 @@ BossScene_Dtor: @ 0x020e3e28
 	beq .Lov03_020e3e4c
 	beq .Lov03_020e3e46
 	adds r0, r5, #0
-	bl ov03_func_020e4134
+	bl BossIntro_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov03_020e3e46:
@@ -3669,7 +3669,7 @@ BossScene_Dtor: @ 0x020e3e28
 	beq .Lov03_020e3e68
 	beq .Lov03_020e3e62
 	adds r0, r5, #0
-	bl ov03_func_020e4838
+	bl BossFinish_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov03_020e3e62:
@@ -3691,14 +3691,14 @@ BossScene_Dtor: @ 0x020e3e28
 	bl ObjectManager_DeleteAll
 	ldr r0, ov03_data_020e3f7c @ =0x027e0ba8
 	ldr r0, [r0]
-	bl func_0200780c
+	bl CameraDirector_DeleteCamera
 	movs r0, #0x51
 	lsls r0, r0, #4
 	ldr r5, [r4, r0]
 	cmp r5, #0
 	beq .Lov03_020e3ea6
 	adds r0, r5, #0
-	bl func_02006f98
+	bl World_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov03_020e3ea6:
@@ -3732,10 +3732,10 @@ BossScene_Dtor: @ 0x020e3e28
 	movs r1, #0
 	str r1, [r4, r0]
 .Lov03_020e3ee6:
-	bl func_02014abc
+	bl Oam_Shutdown
 	bl VramPool_DestroyAll
 	movs r0, #0
-	bl func_0201cf48
+	bl Music_StopAndReset
 	ldr r2, ov03_data_020e3f8c @ =0x04000304
 	ldrh r1, [r2]
 	lsrs r0, r2, #0xb
@@ -3749,30 +3749,30 @@ BossScene_Dtor: @ 0x020e3e28
 	movs r0, #0x1a
 	lsls r0, r0, #6
 	adds r0, r4, r0
-	bl func_02019684
+	bl TriggerZoneSet_Dtor
 	ldr r0, ov03_data_020e3f94 @ =0x00000658
 	adds r0, r4, r0
-	bl func_0201ef10
+	bl WaveSimList_Dtor
 	ldr r0, ov03_data_020e3f98 @ =0x000005f4
 	adds r0, r4, r0
-	bl func_020077e8
+	bl CameraDirector_Dtor
 	ldr r0, ov03_data_020e3f80 @ =0x000005b4
 	adds r0, r4, r0
 	bl SpriteList_Dtor
 	ldr r0, ov03_data_020e3f9c @ =0x00000514
 	adds r0, r4, r0
-	bl func_02018cbc
+	bl SingleWorldView_Dtor
 	movs r0, #0xc2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl ov03_func_020e4a40
+	bl BossColliderList_Clear
 	movs r0, #0xb2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200e874
+	bl PlacementList_Dtor
 	adds r0, r4, #0
 	adds r0, #0xac
-	bl ov03_func_020e49fc
+	bl BossMessageBus_Dtor
 	adds r0, r4, #0
 	adds r0, #0x74
 	bl ObjectManager_Dtor
@@ -3822,7 +3822,7 @@ BossScene_DeletingDtor: @ 0x020e3fa0
 	beq .Lov03_020e3fc4
 	beq .Lov03_020e3fbe
 	adds r0, r5, #0
-	bl ov03_func_020e4134
+	bl BossIntro_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov03_020e3fbe:
@@ -3836,7 +3836,7 @@ BossScene_DeletingDtor: @ 0x020e3fa0
 	beq .Lov03_020e3fe0
 	beq .Lov03_020e3fda
 	adds r0, r5, #0
-	bl ov03_func_020e4838
+	bl BossFinish_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov03_020e3fda:
@@ -3858,14 +3858,14 @@ BossScene_DeletingDtor: @ 0x020e3fa0
 	bl ObjectManager_DeleteAll
 	ldr r0, ov03_data_020e40fc @ =0x027e0ba8
 	ldr r0, [r0]
-	bl func_0200780c
+	bl CameraDirector_DeleteCamera
 	movs r0, #0x51
 	lsls r0, r0, #4
 	ldr r5, [r4, r0]
 	cmp r5, #0
 	beq .Lov03_020e401e
 	adds r0, r5, #0
-	bl func_02006f98
+	bl World_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov03_020e401e:
@@ -3899,10 +3899,10 @@ BossScene_DeletingDtor: @ 0x020e3fa0
 	movs r1, #0
 	str r1, [r4, r0]
 .Lov03_020e405e:
-	bl func_02014abc
+	bl Oam_Shutdown
 	bl VramPool_DestroyAll
 	movs r0, #0
-	bl func_0201cf48
+	bl Music_StopAndReset
 	ldr r2, ov03_data_020e410c @ =0x04000304
 	ldrh r1, [r2]
 	lsrs r0, r2, #0xb
@@ -3916,30 +3916,30 @@ BossScene_DeletingDtor: @ 0x020e3fa0
 	movs r0, #0x1a
 	lsls r0, r0, #6
 	adds r0, r4, r0
-	bl func_02019684
+	bl TriggerZoneSet_Dtor
 	ldr r0, ov03_data_020e4114 @ =0x00000658
 	adds r0, r4, r0
-	bl func_0201ef10
+	bl WaveSimList_Dtor
 	ldr r0, ov03_data_020e4118 @ =0x000005f4
 	adds r0, r4, r0
-	bl func_020077e8
+	bl CameraDirector_Dtor
 	ldr r0, ov03_data_020e4100 @ =0x000005b4
 	adds r0, r4, r0
 	bl SpriteList_Dtor
 	ldr r0, ov03_data_020e411c @ =0x00000514
 	adds r0, r4, r0
-	bl func_02018cbc
+	bl SingleWorldView_Dtor
 	movs r0, #0xc2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl ov03_func_020e4a40
+	bl BossColliderList_Clear
 	movs r0, #0xb2
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200e874
+	bl PlacementList_Dtor
 	adds r0, r4, #0
 	adds r0, #0xac
-	bl ov03_func_020e49fc
+	bl BossMessageBus_Dtor
 	adds r0, r4, #0
 	adds r0, #0x74
 	bl ObjectManager_Dtor
@@ -3980,8 +3980,8 @@ ov03_data_020e4118: @ 0x020e4118
 ov03_data_020e411c: @ 0x020e411c
 	.word 0x00000514
 
-	thumb_func_start ov03_func_020e4120
-ov03_func_020e4120: @ 0x020e4120
+	thumb_func_start BossIntro_Ctor
+BossIntro_Ctor: @ 0x020e4120
 	adds r1, r0, #0
 	movs r2, #0
 	adds r1, #0x20
@@ -3993,8 +3993,8 @@ ov03_func_020e4120: @ 0x020e4120
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020e4134
-ov03_func_020e4134: @ 0x020e4134
+	thumb_func_start BossIntro_Dtor
+BossIntro_Dtor: @ 0x020e4134
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -4019,11 +4019,11 @@ ov03_func_020e4134: @ 0x020e4134
 	ldr r0, [r0]
 	ldr r1, [r4, #0x14]
 	adds r3, r2, #0
-	bl func_02007850
+	bl CameraDirector_SetCamera
 	ldr r0, ov03_data_020e417c @ =0x027e0ba8
 	ldr r1, [r4, #0x10]
 	ldr r0, [r0]
-	bl func_02007820
+	bl CameraDirector_DestroyCamera
 	movs r0, #0
 	str r0, [r4, #0x10]
 .Lov03_020e4174:
@@ -4034,8 +4034,8 @@ ov03_func_020e4134: @ 0x020e4134
 ov03_data_020e417c: @ 0x020e417c
 	.word 0x027e0ba8
 
-	thumb_func_start ov03_func_020e4180
-ov03_func_020e4180: @ 0x020e4180
+	thumb_func_start BossIntro_Update
+BossIntro_Update: @ 0x020e4180
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r1, #0
@@ -4089,10 +4089,10 @@ ov03_func_020e4180: @ 0x020e4180
 	beq .Lov03_020e42b2
 	adds r0, r5, #0
 	movs r1, #1
-	bl ov03_func_020e29f8
+	bl BossScene_SetPlayerControlMode
 	ldr r0, [r5, #0x60]
 	movs r1, #1
-	bl ov03_func_020e4e38
+	bl Obj0DEBase_SendCommand
 	ldr r0, [r5, #0x70]
 	cmp r0, #2
 	beq .Lov03_020e4260
@@ -4138,9 +4138,9 @@ ov03_func_020e4180: @ 0x020e4180
 	movs r2, #0
 .Lov03_020e4234:
 	adds r0, r5, #0
-	bl ov03_func_020e2938
+	bl BossScene_BlackOutScreens
 	movs r0, #0x7b
-	bl func_0201fd90
+	bl Heap_TagStub
 	movs r3, #0
 	str r3, [sp]
 	str r3, [sp, #4]
@@ -4157,7 +4157,7 @@ ov03_func_020e4180: @ 0x020e4180
 	blx Fader_SetTarget
 .Lov03_020e4260:
 	movs r0, #0x18
-	bl func_0201fd90
+	bl Heap_TagStub
 	movs r0, #0xd0
 	bl operator_new
 	adds r5, r0, #0
@@ -4174,7 +4174,7 @@ ov03_func_020e4180: @ 0x020e4180
 	str r1, [sp, #4]
 	adds r0, r5, #0
 	movs r1, #0xa
-	bl func_02008d40
+	bl PathLookAtCamera_Ctor
 	adds r5, r0, #0
 .Lov03_020e4290:
 	ldr r0, ov03_data_020e4490 @ =0x027e0ba8
@@ -4188,14 +4188,14 @@ ov03_func_020e4180: @ 0x020e4180
 	str r1, [sp]
 	ldr r0, [r0]
 	ldr r1, [r4, #0x10]
-	bl func_02007850
+	bl CameraDirector_SetCamera
 	ldr r0, [r4, #0x10]
 	ldr r1, ov03_data_020e4488 @ =0x000001c3
 	adds r0, #0xc8
 	str r1, [r0]
 .Lov03_020e42b2:
 	ldr r0, [r4, #0x10]
-	bl func_02008c74
+	bl PathCamera_GetProgress
 	movs r1, #1
 	lsls r1, r1, #0xc
 	cmp r0, r1
@@ -4230,7 +4230,7 @@ ov03_func_020e4180: @ 0x020e4180
 	ldr r0, [r0]
 	ldr r1, [r4, #0x14]
 	adds r3, r2, #0
-	bl func_02007850
+	bl CameraDirector_SetCamera
 	ldr r1, [r4, #0x10]
 	cmp r1, #0
 	bne .Lov03_020e4306
@@ -4239,7 +4239,7 @@ ov03_func_020e4180: @ 0x020e4180
 .Lov03_020e4306:
 	ldr r0, ov03_data_020e4490 @ =0x027e0ba8
 	ldr r0, [r0]
-	bl func_02007820
+	bl CameraDirector_DestroyCamera
 	movs r0, #0
 	str r0, [r4, #0x10]
 	b .Lov03_020e47f6
@@ -4256,11 +4256,11 @@ ov03_func_020e4180: @ 0x020e4180
 	ldr r0, [r0]
 	movs r2, #1
 	movs r3, #0x52
-	bl func_02007850
+	bl CameraDirector_SetCamera
 	ldr r0, ov03_data_020e4490 @ =0x027e0ba8
 	ldr r1, [r4, #0x10]
 	ldr r0, [r0]
-	bl func_02007820
+	bl CameraDirector_DestroyCamera
 	movs r0, #0
 	str r0, [r4, #0x10]
 .Lov03_020e433e:
@@ -4300,7 +4300,7 @@ ov03_func_020e4180: @ 0x020e4180
 	movs r2, #0
 	ldr r0, [r0]
 	adds r3, r2, #0
-	bl func_02007850
+	bl CameraDirector_SetCamera
 .Lov03_020e4388:
 	movs r0, #0
 	ldrsh r0, [r4, r0]
@@ -4351,7 +4351,7 @@ ov03_func_020e4180: @ 0x020e4180
 	cmp r0, #0
 	bne .Lov03_020e4436
 	movs r0, #4
-	bl func_0203f8bc
+	bl Pause_HasFlags
 	cmp r0, #0
 	bne .Lov03_020e4436
 	movs r0, #0x60
@@ -4378,7 +4378,7 @@ ov03_func_020e4180: @ 0x020e4180
 .Lov03_020e4420:
 	ldr r0, [r5, #0x60]
 	movs r1, #2
-	bl ov03_func_020e4e38
+	bl Obj0DEBase_SendCommand
 	movs r1, #1
 	movs r0, #0x64
 	lsls r1, r1, #0xc
@@ -4393,7 +4393,7 @@ ov03_func_020e4180: @ 0x020e4180
 	cmp r0, #0xc8
 	blo .Lov03_020e444c
 	movs r0, #4
-	bl func_0203f8bc
+	bl Pause_HasFlags
 	cmp r0, #0
 	beq .Lov03_020e444e
 .Lov03_020e444c:
@@ -4521,13 +4521,13 @@ ov03_data_020e44ac: @ 0x020e44ac
 	ldrb r1, [r1]
 	movs r2, #0
 	movs r3, #0xf
-	bl func_0201cf68
+	bl Music_Request
 	b .Lov03_020e4556
 .Lov03_020e454c:
 	ldr r0, ov03_data_020e47fc @ =0x020d1070
 	movs r1, #0x1e
 	ldrb r0, [r0]
-	bl func_0201d058
+	bl Music_MoveVolume
 .Lov03_020e4556:
 	ldr r0, [r5, #0x70]
 	cmp r0, #2
@@ -4544,10 +4544,10 @@ ov03_data_020e44ac: @ 0x020e44ac
 .Lov03_020e4572:
 	adds r0, r5, #0
 	movs r1, #3
-	bl ov03_func_020e29f8
+	bl BossScene_SetPlayerControlMode
 	ldr r0, [r5, #0x60]
 	movs r1, #3
-	bl ov03_func_020e4e38
+	bl Obj0DEBase_SendCommand
 	ldr r0, ov03_data_020e4804 @ =0x00000728
 	ldr r0, [r5, r0]
 	cmp r0, #0
@@ -4609,7 +4609,7 @@ ov03_data_020e44ac: @ 0x020e44ac
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, #0x20
-	bl func_0201e2b0
+	bl Sound_AttenuateByCamera
 	adds r1, r0, #0
 	lsls r0, r6, #0x10
 	asrs r0, r0, #0x10
@@ -4692,7 +4692,7 @@ ov03_data_020e44ac: @ 0x020e44ac
 	adds r0, r5, #0
 	blx Fader_SetStep
 	movs r0, #2
-	bl func_0203f8bc
+	bl Pause_HasFlags
 	cmp r0, #0
 	bne .Lov03_020e46ac
 	movs r3, #1
@@ -4758,7 +4758,7 @@ ov03_data_020e44ac: @ 0x020e44ac
 	lsls r1, r1, #0xc
 	blx Math_StepToward
 	str r0, [r4, #0x18]
-	bl func_0201d0d8
+	bl Music_SetTempo
 	ldr r0, [r5, #0x70]
 	cmp r0, #2
 	beq .Lov03_020e47d6
@@ -4784,7 +4784,7 @@ ov03_data_020e44ac: @ 0x020e44ac
 	cmp r0, #1
 	bne .Lov03_020e476a
 	adds r0, r5, #0
-	bl ov03_func_020e291c
+	bl BossScene_ResetMinimap
 	movs r0, #0
 	ldrsh r0, [r4, r0]
 	adds3 r0, r0, 1
@@ -4802,7 +4802,7 @@ ov03_data_020e44ac: @ 0x020e44ac
 	orrs r0, r1
 	str r0, [r2]
 	movs r0, #2
-	bl func_0203f8bc
+	bl Pause_HasFlags
 	cmp r0, #0
 	ldr r1, ov03_data_020e4818 @ =0x00000333
 	beq .Lov03_020e47b4
@@ -4887,8 +4887,8 @@ ov03_data_020e4824: @ 0x020e4824
 ov03_data_020e4828: @ 0x020e4828
 	.word 0x00000734
 
-	thumb_func_start ov03_func_020e482c
-ov03_func_020e482c: @ 0x020e482c
+	thumb_func_start BossFinish_Ctor
+BossFinish_Ctor: @ 0x020e482c
 	movs r1, #0
 	str r1, [r0, #8]
 	movs r1, #1
@@ -4896,8 +4896,8 @@ ov03_func_020e482c: @ 0x020e482c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020e4838
-ov03_func_020e4838: @ 0x020e4838
+	thumb_func_start BossFinish_Dtor
+BossFinish_Dtor: @ 0x020e4838
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -4912,8 +4912,8 @@ ov03_func_020e4838: @ 0x020e4838
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov03_func_020e4850
-ov03_func_020e4850: @ 0x020e4850
+	thumb_func_start BossFinish_Update
+BossFinish_Update: @ 0x020e4850
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -4932,21 +4932,21 @@ ov03_func_020e4850: @ 0x020e4850
 	movs r1, #0
 	strh r1, [r4]
 	adds r0, r5, #0
-	bl ov03_func_020e2a38
+	bl BossScene_SetObj0ECEnabled
 	ldr r1, ov03_data_020e4968 @ =0x020d1070
 	ldr r0, [r5, #0x68]
 	movs r3, #0x1e
 	ldrsh r0, [r0, r3]
 	ldrb r1, [r1]
 	movs r2, #0
-	bl func_0201cf68
+	bl Music_Request
 	ldr r0, ov03_data_020e496c @ =0x00000724
 	ldr r0, [r5, r0]
 	cmp r0, #1
 	bne .Lov03_020e48d8
 	adds r0, r5, #0
 	movs r1, #0x10
-	bl ov03_func_020e3540
+	bl BossScene_AddHudElements
 	bl Net_GetLocalPlayerId
 	adds r2, r0, #0
 	lsls r3, r2, #2
@@ -5001,7 +5001,7 @@ ov03_func_020e4850: @ 0x020e4850
 .Lov03_020e4904:
 	ldr r1, [r5, #0x64]
 	adds r0, r4, #0
-	bl ov03_func_020e397c
+	bl BossScene_HideHudElements
 .Lov03_020e490c:
 	ldr r0, ov03_data_020e496c @ =0x00000724
 	ldr r0, [r5, r0]
@@ -5068,8 +5068,8 @@ ov03_data_020e497c: @ 0x020e497c
 ov03_data_020e4980: @ 0x020e4980
 	.word 0x00002fff
 
-	thumb_func_start ov03_func_020e4984
-ov03_func_020e4984: @ 0x020e4984
+	thumb_func_start BossRace_GetVehicleType
+BossRace_GetVehicleType: @ 0x020e4984
 	subs r0, #0x84
 	cmp r0, #5
 	bhi .Lov03_020e49be
@@ -5111,8 +5111,8 @@ ov03_func_020e4984: @ 0x020e4984
 ov03_data_020e49c4: @ 0x020e49c4
 	.word 0x020d0c24
 
-	thumb_func_start ov03_func_020e49c8
-ov03_func_020e49c8: @ 0x020e49c8
+	thumb_func_start BossMessageBus_Ctor
+BossMessageBus_Ctor: @ 0x020e49c8
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5135,41 +5135,41 @@ ov03_func_020e49c8: @ 0x020e49c8
 ov03_data_020e49f0: @ 0x020e49f0
 	.word ov03_data_020ef850
 ov03_data_020e49f4: @ 0x020e49f4
-	.word ov03_func_020e4a14
+	.word BossListenerBucket_Ctor
 ov03_data_020e49f8: @ 0x020e49f8
-	.word ov03_func_020e4a1c
+	.word BossListenerBucket_Dtor
 
-	thumb_func_start ov03_func_020e49fc
-ov03_func_020e49fc: @ 0x020e49fc
+	thumb_func_start BossMessageBus_Dtor
+BossMessageBus_Dtor: @ 0x020e49fc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r3, ov03_data_020e4a10 @ =0x020e4a1d
 	adds r0, r4, #4
 	movs r1, #0x40
 	movs r2, #8
-	bl func_0208afc0
+	bl __destroy_array
 	adds r0, r4, #0
 	pop {r4, pc}
 ov03_data_020e4a10: @ 0x020e4a10
-	.word ov03_func_020e4a1c
+	.word BossListenerBucket_Dtor
 
-	thumb_func_start ov03_func_020e4a14
-ov03_func_020e4a14: @ 0x020e4a14
+	thumb_func_start BossListenerBucket_Ctor
+BossListenerBucket_Ctor: @ 0x020e4a14
 	movs r1, #0
 	str r1, [r0]
 	str r1, [r0, #4]
 	bx lr
 
-	thumb_func_start ov03_func_020e4a1c
-ov03_func_020e4a1c: @ 0x020e4a1c
+	thumb_func_start BossListenerBucket_Dtor
+BossListenerBucket_Dtor: @ 0x020e4a1c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov03_func_020e4a28
+	bl BossListenerBucket_Clear
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov03_func_020e4a28
-ov03_func_020e4a28: @ 0x020e4a28
+	thumb_func_start BossListenerBucket_Clear
+BossListenerBucket_Clear: @ 0x020e4a28
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4]
@@ -5177,15 +5177,15 @@ ov03_func_020e4a28: @ 0x020e4a28
 	beq .Lov03_020e4a3e
 .Lov03_020e4a32:
 	adds r0, r4, #0
-	bl ov03_func_020e4a64
+	bl BossListenerBucket_Remove
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .Lov03_020e4a32
 .Lov03_020e4a3e:
 	pop {r4, pc}
 
-	thumb_func_start ov03_func_020e4a40
-ov03_func_020e4a40: @ 0x020e4a40
+	thumb_func_start BossColliderList_Clear
+BossColliderList_Clear: @ 0x020e4a40
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4]
@@ -5193,15 +5193,15 @@ ov03_func_020e4a40: @ 0x020e4a40
 	beq .Lov03_020e4a56
 .Lov03_020e4a4a:
 	adds r0, r4, #0
-	bl ov03_func_020e4ab4
+	bl BossLinkedList_Remove
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .Lov03_020e4a4a
 .Lov03_020e4a56:
 	pop {r4, pc}
 
-	thumb_func_start ov03_func_020e4a58
-ov03_func_020e4a58: @ 0x020e4a58
+	thumb_func_start BossMessageBus_Hash
+BossMessageBus_Hash: @ 0x020e4a58
 	movs r2, #0x81
 	lsls r2, r2, #2
 	ldr r0, [r0, r2]
@@ -5209,8 +5209,8 @@ ov03_func_020e4a58: @ 0x020e4a58
 	ands r0, r1
 	bx lr
 
-	thumb_func_start ov03_func_020e4a64
-ov03_func_020e4a64: @ 0x020e4a64
+	thumb_func_start BossListenerBucket_Remove
+BossListenerBucket_Remove: @ 0x020e4a64
 	ldr r2, [r0, #4]
 	ldr r3, [r0]
 	cmp r3, r2
@@ -5260,8 +5260,8 @@ ov03_func_020e4a64: @ 0x020e4a64
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020e4ab4
-ov03_func_020e4ab4: @ 0x020e4ab4
+	thumb_func_start BossLinkedList_Remove
+BossLinkedList_Remove: @ 0x020e4ab4
 	ldr r3, [r0, #4]
 	ldr r2, [r0]
 	cmp r2, r3
@@ -5301,8 +5301,8 @@ ov03_func_020e4ab4: @ 0x020e4ab4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020e4af8
-ov03_func_020e4af8: @ 0x020e4af8
+	thumb_func_start BossDeps_Ctor
+BossDeps_Ctor: @ 0x020e4af8
 	push {r4, lr}
 	ldr r1, ov03_data_020e4b08 @ =0x020ef8e8
 	adds r4, r0, #0
@@ -5313,8 +5313,8 @@ ov03_func_020e4af8: @ 0x020e4af8
 ov03_data_020e4b08: @ 0x020e4b08
 	.word ov03_data_020ef8e8
 
-	thumb_func_start ov03_func_020e4b0c
-ov03_func_020e4b0c: @ 0x020e4b0c
+	thumb_func_start BossDeps_IsPlayerCharacter
+BossDeps_IsPlayerCharacter: @ 0x020e4b0c
 	push {r4, lr}
 	adds r4, r1, #0
 	bl Net_GetLocalPlayerId
@@ -5332,13 +5332,13 @@ ov03_func_020e4b0c: @ 0x020e4b0c
 ov03_data_020e4b28: @ 0x020e4b28
 	.word 0x020d12a0
 
-	thumb_func_start ov03_func_020e4b2c
-ov03_func_020e4b2c: @ 0x020e4b2c
+	thumb_func_start BossDeps_Collect
+BossDeps_Collect: @ 0x020e4b2c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, ov03_data_020e4ccc @ =0x020d0c30
 	ldr r0, [r0]
-	bl ov03_func_020e4984
+	bl BossRace_GetVehicleType
 	ldr r1, ov03_data_020e4cd0 @ =0x027e0bd0
 	str r0, [r1]
 	movs r1, #1
@@ -5355,7 +5355,7 @@ ov03_func_020e4b2c: @ 0x020e4b2c
 .Lov03_020e4b54:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl ov03_func_020e4b0c
+	bl BossDeps_IsPlayerCharacter
 	cmp r0, #0
 	beq .Lov03_020e4b6e
 	adds r0, r5, #0
@@ -5570,7 +5570,7 @@ Obj0DEBase_Ctor: @ 0x020e4d20
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x7c
-	bl func_0201e2cc
+	bl SplinePath_Ctor
 	movs r1, #0
 	movs r0, #0x1e
 	mvns r1, r1
@@ -5597,7 +5597,7 @@ Obj0DEBase_Dtor: @ 0x020e4d54
 	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	adds r0, #0x7c
-	bl func_0201e2d4
+	bl SplinePath_Dtor
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -5619,7 +5619,7 @@ Obj0DEBase_DeletingDtor: @ 0x020e4d80
 	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	adds r0, #0x7c
-	bl func_0201e2d4
+	bl SplinePath_Dtor
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -5642,7 +5642,7 @@ Obj0DEBase_DtorBase: @ 0x020e4db0
 	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	adds r0, #0x7c
-	bl func_0201e2d4
+	bl SplinePath_Dtor
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -5707,8 +5707,8 @@ Obj0DEBase_Vfunc48: @ 0x020e4e30
 	str r1, [r0, r2]
 	bx lr
 
-	thumb_func_start ov03_func_020e4e38
-ov03_func_020e4e38: @ 0x020e4e38
+	thumb_func_start Obj0DEBase_SendCommand
+Obj0DEBase_SendCommand: @ 0x020e4e38
 	push {r3, lr}
 	cmp r1, #1
 	beq .Lov03_020e4e48
@@ -5760,15 +5760,15 @@ ov03_data_020e4e7c: @ 0x020e4e7c
 ov03_data_020e4e80: @ 0x020e4e80
 	.word Object_SetState
 
-	thumb_func_start ov03_func_020e4e84
-ov03_func_020e4e84: @ 0x020e4e84
+	thumb_func_start Obj0DEBase_OnPassedPlayer
+Obj0DEBase_OnPassedPlayer: @ 0x020e4e84
 	movs r1, #8
 	str r1, [r0, #0x78]
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020e4e8c
-ov03_func_020e4e8c: @ 0x020e4e8c
+	thumb_func_start Obj0DEBase_OnPassedByPlayer
+Obj0DEBase_OnPassedByPlayer: @ 0x020e4e8c
 	movs r1, #8
 	str r1, [r0, #0x78]
 	bx lr
@@ -5789,11 +5789,11 @@ Obj0DEBase_Vfunc40: @ 0x020e4e94
 	adds r1, #0xb0
 	adds r2, #0x20
 	adds r3, #0x2c
-	bl func_0201e3fc
+	bl SplinePath_GetTransform
 	pop {r3, pc}
 
-	thumb_func_start ov03_func_020e4eb4
-ov03_func_020e4eb4: @ 0x020e4eb4
+	thumb_func_start Obj0DEBase_FaceAlongPath
+Obj0DEBase_FaceAlongPath: @ 0x020e4eb4
 	push {r4, lr}
 	movs r1, #0x1b
 	adds r4, r0, #0
@@ -5808,8 +5808,8 @@ ov03_func_020e4eb4: @ 0x020e4eb4
 	str r0, [r4, #0x3c]
 	pop {r4, pc}
 
-	thumb_func_start ov03_func_020e4ed0
-ov03_func_020e4ed0: @ 0x020e4ed0
+	thumb_func_start Obj0DEBase_UpdateGroundShade
+Obj0DEBase_UpdateGroundShade: @ 0x020e4ed0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -5817,7 +5817,7 @@ ov03_func_020e4ed0: @ 0x020e4ed0
 	adds r5, r0, #0
 	adds r0, r4, #0
 	adds r0, #0xb4
-	bl func_02011f4c
+	bl ModelInstance_GetBrightness
 	adds r2, r0, #0
 	ldr r0, ov03_data_020e4f08 @ =0x00000333
 	ldr r3, ov03_data_020e4f0c @ =0x00000ccd
@@ -5825,13 +5825,13 @@ ov03_func_020e4ed0: @ 0x020e4ed0
 	ldr r0, ov03_data_020e4f10 @ =0x027e0bf4
 	adds r1, r5, #0
 	ldr r0, [r0]
-	bl func_02007128
+	bl World_LerpSurfaceShade
 	adds r5, r0, #0
 	adds r4, #0xb4
 	lsls r1, r5, #0x10
 	adds r0, r4, #0
 	asrs r1, r1, #0x10
-	bl func_02011f40
+	bl ModelInstance_SetBrightness
 	adds r0, r5, #0
 	pop {r3, r4, r5, pc}
 ov03_data_020e4f08: @ 0x020e4f08
@@ -5841,8 +5841,8 @@ ov03_data_020e4f0c: @ 0x020e4f0c
 ov03_data_020e4f10: @ 0x020e4f10
 	.word 0x027e0bf4
 
-	thumb_func_start ov03_func_020e4f14
-ov03_func_020e4f14: @ 0x020e4f14
+	thumb_func_start Obj0DEBase_StopVoice
+Obj0DEBase_StopVoice: @ 0x020e4f14
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x77
@@ -5894,8 +5894,8 @@ Obj0DEBase_Update: @ 0x020e4f40
 ov03_data_020e4f6c: @ 0x020e4f6c
 	.word 0x000001f6
 
-	thumb_func_start Obj0DEBase_Vfunc44
-Obj0DEBase_Vfunc44: @ 0x020e4f70
+	thumb_func_start Obj0DEBase_Draw
+Obj0DEBase_Draw: @ 0x020e4f70
 	push {r4, r5, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1a8
@@ -5907,7 +5907,7 @@ Obj0DEBase_Vfunc44: @ 0x020e4f70
 	lsls r0, r0, #6
 	ldr r0, [r5, r0]
 	add r1, sp, #0x14
-	bl func_020162e0
+	bl TexEntry_GetDrawParams
 	movs r1, #0xf
 	add r0, sp, #0x14
 	strh r1, [r0, #0x3c]
@@ -5928,7 +5928,7 @@ Obj0DEBase_Vfunc44: @ 0x020e4f70
 	add r1, sp, #0x4c
 	ldr r0, [r0, #4]
 	adds r3, #0x20
-	blx func_01ffdb14
+	blx DropShadow_Draw
 	add r0, sp, #0x38
 	str r0, [sp]
 	movs r0, #0
@@ -5942,7 +5942,7 @@ Obj0DEBase_Vfunc44: @ 0x020e4f70
 	adds r1, #0xd8
 	adds r2, r4, #0
 	adds r3, r5, r3
-	bl func_020120c4
+	bl ModelInstance_DrawPosed
 	add r0, sp, #0x38
 	bl GeomBuffer_EndDL
 	movs r0, #0x6c
@@ -5992,8 +5992,8 @@ ov03_data_020e5030: @ 0x020e5030
 ov03_data_020e5034: @ 0x020e5034
 	.word Object_GetSegments
 
-	thumb_func_start thunk_Obj0E2_Vfunc44
-thunk_Obj0E2_Vfunc44: @ 0x020e5038
+	thumb_func_start thunk_Obj0DEBase_Draw
+thunk_Obj0DEBase_Draw: @ 0x020e5038
 	push {r2}
 	ldr r2, ov03_data_020e504c @ =0xffffffb8
 	adds r0, r2, r0
@@ -6007,10 +6007,10 @@ thunk_Obj0E2_Vfunc44: @ 0x020e5038
 ov03_data_020e504c: @ 0x020e504c
 	.word 0xffffffb8
 ov03_data_020e5050: @ 0x020e5050
-	.word Obj0DEBase_Vfunc44
+	.word Obj0DEBase_Draw
 
-	thumb_func_start ov03_func_020e5054
-ov03_func_020e5054: @ 0x020e5054
+	thumb_func_start Obj0E3_AnimNodeCallback
+Obj0E3_AnimNodeCallback: @ 0x020e5054
 	push {r3, lr}
 	subs r0, #0xc
 	adds r3, r1, #0
@@ -6036,29 +6036,29 @@ ov03_func_020e5054: @ 0x020e5054
 	adds r0, r2, #0
 	movs r1, #0
 	adds r2, r3, #0
-	bl ov03_func_020e5524
+	bl Obj0E3_StoreFootPoint
 	pop {r3, pc}
 .Lov03_020e508a:
 	adds r0, r2, #0
 	movs r1, #1
 	adds r2, r3, #0
-	bl ov03_func_020e5524
+	bl Obj0E3_StoreFootPoint
 	pop {r3, pc}
 .Lov03_020e5096:
 	adds r0, r2, #0
 	movs r1, #2
 	adds r2, r3, #0
-	bl ov03_func_020e5524
+	bl Obj0E3_StoreFootPoint
 	pop {r3, pc}
 .Lov03_020e50a2:
 	adds r0, r2, #0
 	movs r1, #3
 	adds r2, r3, #0
-	bl ov03_func_020e5524
+	bl Obj0E3_StoreFootPoint
 	pop {r3, pc}
 .Lov03_020e50ae:
 	adds r0, r2, #0
-	bl ov03_func_020e5564
+	bl Obj0E3_StoreNodeCPoint
 .Lov03_020e50b4:
 	pop {r3, pc}
 	.byte 0x00, 0x00
@@ -6230,7 +6230,7 @@ Obj0E3_Init: @ 0x020e51ac
 	adds r0, #0x7c
 	movs r1, #0
 	movs r3, #0xa
-	bl func_0201e324
+	bl SplinePath_InitById
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xb0
@@ -6280,7 +6280,7 @@ Obj0E3_Init: @ 0x020e51ac
 	adds r1, #0x5c
 	adds r0, r4, #0
 	str r2, [r4, r1]
-	bl ov03_func_020e53ec
+	bl Obj0E3_InitColliders
 	movs r1, #0x19
 	lsls r1, r1, #4
 	adds r0, r4, #0
@@ -6321,7 +6321,7 @@ Obj0E3_Init: @ 0x020e51ac
 	adds r3, r1, #0
 	bl Object_SetScale
 	adds r0, r4, #0
-	bl ov03_func_020e5734
+	bl Obj0E3_SnapToGround
 	ldr r1, ov03_data_020e5360 @ =0x00000d22
 	movs r3, #1
 	adds r0, r4, #0
@@ -6437,8 +6437,8 @@ ov03_data_020e53bc: @ 0x020e53bc
 ov03_data_020e53c0: @ 0x020e53c0
 	.word 0x00000266
 
-	thumb_func_start ov03_func_020e53c4
-ov03_func_020e53c4: @ 0x020e53c4
+	thumb_func_start Obj0E3_GetAnimSpeed
+Obj0E3_GetAnimSpeed: @ 0x020e53c4
 	movs r1, #0x83
 	lsls r1, r1, #2
 	ldr r0, [r0, r1]
@@ -6464,8 +6464,8 @@ ov03_func_020e53c4: @ 0x020e53c4
 ov03_data_020e53e8: @ 0x020e53e8
 	.word 0x00000ccd
 
-	thumb_func_start ov03_func_020e53ec
-ov03_func_020e53ec: @ 0x020e53ec
+	thumb_func_start Obj0E3_InitColliders
+Obj0E3_InitColliders: @ 0x020e53ec
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	movs r0, #0x26
@@ -6486,7 +6486,7 @@ ov03_func_020e53ec: @ 0x020e53ec
 	adds r0, r7, #0
 	adds r1, r4, #0
 	movs r2, #0xb
-	bl func_0200e670
+	bl Object_InitCollider
 	movs r0, #0xa2
 	lsls r0, r0, #2
 	ldr r1, [r5, r0]
@@ -6497,10 +6497,10 @@ ov03_func_020e53ec: @ 0x020e53ec
 	str r1, [r5, r0]
 	adds r0, r4, #0
 	movs r1, #7
-	bl func_0201916c
+	bl Collider_AddToMask
 	adds r0, r4, #0
 	movs r1, #0x15
-	bl func_0201916c
+	bl Collider_AddToMask
 	ldr r0, ov03_data_020e54c4 @ =0x027e0be4
 	adds r1, r4, #0
 	ldr r0, [r0]
@@ -6517,7 +6517,7 @@ ov03_func_020e53ec: @ 0x020e53ec
 	adds r1, r7, r1
 	movs r2, #0xb
 	lsls r3, r3, #0xc
-	bl func_0200e670
+	bl Object_InitCollider
 	movs r1, #0x31
 	lsls r1, r1, #4
 	ldr r2, [r7, r1]
@@ -6527,7 +6527,7 @@ ov03_func_020e53ec: @ 0x020e53ec
 	subs r1, #0x28
 	adds r0, r7, r1
 	movs r1, #0x15
-	bl func_0201916c
+	bl Collider_AddToMask
 	ldr r0, ov03_data_020e54c4 @ =0x027e0be4
 	movs r1, #0xba
 	lsls r1, r1, #2
@@ -6540,7 +6540,7 @@ ov03_func_020e53ec: @ 0x020e53ec
 	adds r0, r7, #0
 	adds r1, r7, r1
 	movs r2, #0xb
-	bl func_0200e670
+	bl Object_InitCollider
 	movs r1, #0xd5
 	lsls r1, r1, #2
 	ldr r2, [r7, r1]
@@ -6550,7 +6550,7 @@ ov03_func_020e53ec: @ 0x020e53ec
 	subs r1, #0x28
 	adds r0, r7, r1
 	movs r1, #0x15
-	bl func_0201916c
+	bl Collider_AddToMask
 	ldr r0, ov03_data_020e54c4 @ =0x027e0be4
 	movs r1, #0xcb
 	lsls r1, r1, #2
@@ -6559,7 +6559,7 @@ ov03_func_020e53ec: @ 0x020e53ec
 	bl LinkedList_AppendCounted
 	adds r0, r7, #0
 	movs r1, #1
-	bl ov03_func_020e54c8
+	bl Obj0E3_SetColliderMode
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 ov03_data_020e54bc: @ 0x020e54bc
@@ -6569,8 +6569,8 @@ ov03_data_020e54c0: @ 0x020e54c0
 ov03_data_020e54c4: @ 0x020e54c4
 	.word 0x027e0be4
 
-	thumb_func_start ov03_func_020e54c8
-ov03_func_020e54c8: @ 0x020e54c8
+	thumb_func_start Obj0E3_SetColliderMode
+Obj0E3_SetColliderMode: @ 0x020e54c8
 	push {r3, r4, r5, r6}
 	cmp r1, #0
 	bne .Lov03_020e54f8
@@ -6621,8 +6621,8 @@ ov03_func_020e54c8: @ 0x020e54c8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020e5524
-ov03_func_020e5524: @ 0x020e5524
+	thumb_func_start Obj0E3_StoreFootPoint
+Obj0E3_StoreFootPoint: @ 0x020e5524
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r4, r1, #0
@@ -6655,8 +6655,8 @@ ov03_func_020e5524: @ 0x020e5524
 ov03_data_020e5560: @ 0x020e5560
 	.word 0x000004cd
 
-	thumb_func_start ov03_func_020e5564
-ov03_func_020e5564: @ 0x020e5564
+	thumb_func_start Obj0E3_StoreNodeCPoint
+Obj0E3_StoreNodeCPoint: @ 0x020e5564
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r2, #0x95
@@ -6685,28 +6685,28 @@ ov03_func_020e5564: @ 0x020e5564
 	str r0, [r4, r1]
 	pop {r4, pc}
 
-	thumb_func_start ov03_func_020e559c
-ov03_func_020e559c: @ 0x020e559c
+	thumb_func_start Obj0E3_SetAnimNodeCallback
+Obj0E3_SetAnimNodeCallback: @ 0x020e559c
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xd8
-	bl func_02004114
+	bl AnimPlayer_GetLatestTimer
 	movs r1, #0x21
 	lsls r1, r1, #4
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	ldr r1, ov03_data_020e55c0 @ =0x020e5055
 	adds r2, r4, #0
-	bl func_02004490
+	bl AnimTrack_SetNodeCallback
 	adds r4, #0xd8
 	adds r0, r4, #0
-	bl func_02004100
+	bl AnimPlayer_ResetNodeMask
 	pop {r4, pc}
 ov03_data_020e55c0: @ 0x020e55c0
-	.word ov03_func_020e5054
+	.word Obj0E3_AnimNodeCallback
 
-	thumb_func_start ov03_func_020e55c4
-ov03_func_020e55c4: @ 0x020e55c4
+	thumb_func_start Obj0E3_EmitFootDust
+Obj0E3_EmitFootDust: @ 0x020e55c4
 	push {r4, r5, r6, lr}
 	sub sp, #0x30
 	adds r5, r0, #0
@@ -6800,8 +6800,8 @@ ov03_func_020e55c4: @ 0x020e55c4
 	add sp, #0x30
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start ov03_func_020e5688
-ov03_func_020e5688: @ 0x020e5688
+	thumb_func_start Obj0E3_StopCarveSound
+Obj0E3_StopCarveSound: @ 0x020e5688
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x87
@@ -6829,7 +6829,7 @@ Obj0E3_Vfunc3C: @ 0x020e56b4
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl ov03_func_020e4f14
+	bl Obj0DEBase_StopVoice
 	cmp r5, #0
 	bne .Lov03_020e56c6
 	ldr r0, ov03_data_020e56dc @ =0x0000011f
@@ -6851,11 +6851,11 @@ ov03_data_020e56dc: @ 0x020e56dc
 ov03_data_020e56e0: @ 0x020e56e0
 	.word 0x00000101
 
-	thumb_func_start ov03_func_020e56e4
-ov03_func_020e56e4: @ 0x020e56e4
+	thumb_func_start Obj0E3_PlayRandomHitVoice
+Obj0E3_PlayRandomHitVoice: @ 0x020e56e4
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	bl ov03_func_020e4f14
+	bl Obj0DEBase_StopVoice
 	ldr r3, ov03_data_020e572c @ =0x027e0c10
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
@@ -6891,8 +6891,8 @@ ov03_data_020e572c: @ 0x020e572c
 ov03_data_020e5730: @ 0x020e5730
 	.word ov03_data_020ef9c8
 
-	thumb_func_start ov03_func_020e5734
-ov03_func_020e5734: @ 0x020e5734
+	thumb_func_start Obj0E3_SnapToGround
+Obj0E3_SnapToGround: @ 0x020e5734
 	push {r4, lr}
 	sub sp, #0x50
 	adds r4, r0, #0
@@ -6935,7 +6935,7 @@ ov03_func_020e5734: @ 0x020e5734
 	str r1, [r4, r0]
 	adds r0, r4, #0
 	add r1, sp, #8
-	bl ov03_func_020e4ed0
+	bl Obj0DEBase_UpdateGroundShade
 	movs r1, #0x72
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -6984,8 +6984,8 @@ ov03_data_020e57dc: @ 0x020e57dc
 ov03_data_020e57e0: @ 0x020e57e0
 	.word ov03_data_020ef9b8
 
-	thumb_func_start ov03_func_020e57e4
-ov03_func_020e57e4: @ 0x020e57e4
+	thumb_func_start Obj0E3_SetColliderStarts
+Obj0E3_SetColliderStarts: @ 0x020e57e4
 	push {r3, r4, lr}
 	sub sp, #0xc
 	movs r1, #0x23
@@ -7099,8 +7099,8 @@ ov03_func_020e57e4: @ 0x020e57e4
 ov03_data_020e58c8: @ 0x020e58c8
 	.word 0x000004cd
 
-	thumb_func_start ov03_func_020e58cc
-ov03_func_020e58cc: @ 0x020e58cc
+	thumb_func_start Obj0E3_SetColliderEnds
+Obj0E3_SetColliderEnds: @ 0x020e58cc
 	push {r3, r4, lr}
 	sub sp, #0xc
 	movs r1, #0x23
@@ -7234,7 +7234,7 @@ Obj0E3_Update: @ 0x020e59c8
 	adds r4, r0, #0
 	bl Obj0DEBase_Update
 	adds r0, r4, #0
-	bl ov03_func_020e57e4
+	bl Obj0E3_SetColliderStarts
 	adds r3, r4, #0
 	adds r3, #0x18
 	ldr r1, [r3, #4]
@@ -7291,9 +7291,9 @@ Obj0E3_Update: @ 0x020e59c8
 	adds r1, #0x20
 	bl Object_SetBounds
 	adds r0, r4, #0
-	bl ov03_func_020e58cc
+	bl Obj0E3_SetColliderEnds
 	adds r0, r4, #0
-	bl ov03_func_020e5f18
+	bl Obj0E3_CheckFinished
 	add sp, #0xc
 	pop {r4, r5, pc}
 ov03_data_020e5a50: @ 0x020e5a50
@@ -7301,8 +7301,8 @@ ov03_data_020e5a50: @ 0x020e5a50
 ov03_data_020e5a54: @ 0x020e5a54
 	.word ov03_data_020ef9a8
 
-	thumb_func_start ov03_func_020e5a58
-ov03_func_020e5a58: @ 0x020e5a58
+	thumb_func_start Obj0E3_StateIdle
+Obj0E3_StateIdle: @ 0x020e5a58
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7323,8 +7323,8 @@ ov03_func_020e5a58: @ 0x020e5a58
 	add sp, #8
 	pop {r4, pc}
 
-	thumb_func_start ov03_func_020e5a80
-ov03_func_020e5a80: @ 0x020e5a80
+	thumb_func_start Obj0E3_StateRun
+Obj0E3_StateRun: @ 0x020e5a80
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7332,7 +7332,7 @@ ov03_func_020e5a80: @ 0x020e5a80
 	cmp r0, #0
 	beq .Lov03_020e5ac0
 	adds r0, r4, #0
-	bl ov03_func_020e53c4
+	bl Obj0E3_GetAnimSpeed
 	movs r2, #1
 	movs r1, #0x22
 	lsls r2, r2, #0xc
@@ -7348,10 +7348,10 @@ ov03_func_020e5a80: @ 0x020e5a80
 	movs r3, #0
 	bl AnimPlayer_PlayId
 	adds r0, r4, #0
-	bl ov03_func_020e559c
+	bl Obj0E3_SetAnimNodeCallback
 	adds r0, r4, #0
 	movs r1, #0
-	bl ov03_func_020e54c8
+	bl Obj0E3_SetColliderMode
 .Lov03_020e5ac0:
 	adds r0, r4, #0
 	ldr r1, [r0]
@@ -7391,7 +7391,7 @@ ov03_func_020e5a80: @ 0x020e5a80
 	adds r5, r0, #0
 .Lov03_020e5b08:
 	adds r0, r4, #0
-	bl ov03_func_020e53c4
+	bl Obj0E3_GetAnimSpeed
 	movs r1, #0x22
 	lsls r1, r1, #4
 	ldr r1, [r4, r1]
@@ -7400,7 +7400,7 @@ ov03_func_020e5a80: @ 0x020e5a80
 	adds r0, r4, #0
 	adds r0, #0xd8
 	movs r1, #3
-	bl func_02004318
+	bl AnimPlayer_AdvanceWithMode
 	adds r0, r4, #0
 	adds r0, #0xb0
 	ldr r0, [r0]
@@ -7409,13 +7409,13 @@ ov03_func_020e5a80: @ 0x020e5a80
 	adds r0, #0xb0
 	str r1, [r0]
 	adds r0, r4, #0
-	bl ov03_func_020e5734
+	bl Obj0E3_SnapToGround
 	adds r0, r4, #0
-	bl ov03_func_020e4eb4
+	bl Obj0DEBase_FaceAlongPath
 	movs r0, #0x21
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	blx func_02003ed8
+	blx AnimTimer_GetTime
 	adds r5, r0, #0
 	movs r1, #0x85
 	movs r0, #0x22
@@ -7448,7 +7448,7 @@ ov03_func_020e5a80: @ 0x020e5a80
 	adds r0, r4, #0
 	lsls r1, r1, #0xa
 	movs r2, #1
-	bl ov03_func_020e55c4
+	bl Obj0E3_EmitFootDust
 	movs r1, #0x86
 	lsls r1, r1, #2
 	ldrb r3, [r4, r1]
@@ -7495,7 +7495,7 @@ ov03_func_020e5a80: @ 0x020e5a80
 	adds r1, r4, #0
 	adds r2, #0x10
 	lsls r3, r3, #0x12
-	bl func_0201e278
+	bl Sound_AttenuateByDistance
 	asrs r1, r0, #1
 	cmp r1, #0
 	ble .Lov03_020e5bf4
@@ -7533,10 +7533,10 @@ Obj0E3_State2: @ 0x020e5c00
 	movs r2, #5
 	bl AnimPlayer_PlayId
 	adds r0, r4, #0
-	bl ov03_func_020e559c
+	bl Obj0E3_SetAnimNodeCallback
 	adds r0, r4, #0
 	movs r1, #1
-	bl ov03_func_020e54c8
+	bl Obj0E3_SetColliderMode
 	movs r0, #0xc6
 	movs r1, #0xd
 	lsls r0, r0, #2
@@ -7550,9 +7550,9 @@ Obj0E3_State2: @ 0x020e5c00
 	str r3, [sp]
 	bl Minimap_AddObject
 	adds r0, r4, #0
-	bl ov03_func_020e5688
+	bl Obj0E3_StopCarveSound
 	adds r0, r4, #0
-	bl ov03_func_020e56e4
+	bl Obj0E3_PlayRandomHitVoice
 .Lov03_020e5c60:
 	adds r0, r4, #0
 	ldr r1, [r0]
@@ -7584,9 +7584,9 @@ Obj0E3_State2: @ 0x020e5c00
 	lsls r1, r1, #2
 	str r0, [r4, r1]
 	adds r0, r4, #0
-	bl ov03_func_020e5734
+	bl Obj0E3_SnapToGround
 	adds r0, r4, #0
-	bl ov03_func_020e4eb4
+	bl Obj0DEBase_FaceAlongPath
 	movs r0, #0xdd
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
@@ -7634,7 +7634,7 @@ Obj0E3_State3: @ 0x020e5ce0
 	movs r3, #0
 	bl AnimPlayer_PlayId
 	adds r0, r4, #0
-	bl ov03_func_020e559c
+	bl Obj0E3_SetAnimNodeCallback
 	movs r1, #2
 	movs r0, #0x22
 	lsls r1, r1, #0xa
@@ -7666,7 +7666,7 @@ Obj0E3_State3: @ 0x020e5ce0
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	ldr r1, ov03_data_020e5dc0 @ =0xffffdb00
-	bl func_0201de70
+	bl Sound_SetPitch
 .Lov03_020e5d4c:
 	adds r0, r4, #0
 	ldr r1, [r0]
@@ -7697,16 +7697,16 @@ Obj0E3_State3: @ 0x020e5ce0
 	adds r0, #0xb0
 	str r1, [r0]
 	adds r0, r4, #0
-	bl ov03_func_020e5734
+	bl Obj0E3_SnapToGround
 	adds r0, r4, #0
-	bl ov03_func_020e4eb4
+	bl Obj0DEBase_FaceAlongPath
 	movs r0, #0x22
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	bne .Lov03_020e5daa
 	adds r0, r4, #0
-	bl ov03_func_020e5688
+	bl Obj0E3_StopCarveSound
 	ldr r3, ov03_data_020e5dc4 @ =0x020ef998
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -7716,7 +7716,7 @@ Obj0E3_State3: @ 0x020e5ce0
 	adds r0, r4, #0
 	lsls r1, r1, #0xc
 	movs r2, #0
-	bl ov03_func_020e55c4
+	bl Obj0E3_EmitFootDust
 	add sp, #8
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -7746,7 +7746,7 @@ Obj0E3_State4: @ 0x020e5dc8
 	movs r3, #0
 	bl AnimPlayer_PlayId
 	adds r0, r4, #0
-	bl ov03_func_020e559c
+	bl Obj0E3_SetAnimNodeCallback
 	movs r0, #0xdd
 	movs r1, #0
 	lsls r0, r0, #2
@@ -7788,7 +7788,7 @@ ov03_data_020e5e38: @ 0x020e5e38
 Obj0E3_State1: @ 0x020e5e3c
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
-	bl ov03_func_020e53c4
+	bl Obj0E3_GetAnimSpeed
 	adds r6, r0, #0
 	adds r0, r5, #0
 	bl Object_StateJustEntered
@@ -7801,7 +7801,7 @@ Obj0E3_State1: @ 0x020e5e3c
 	str r1, [r5, r0]
 	adds r0, r5, #0
 	movs r1, #1
-	bl ov03_func_020e54c8
+	bl Obj0E3_SetColliderMode
 	movs r0, #0xc6
 	movs r1, #0xb
 	lsls r0, r0, #2
@@ -7852,7 +7852,7 @@ Obj0E3_State1: @ 0x020e5e3c
 	adds r0, r5, #0
 	adds r0, #0xd8
 	movs r1, #3
-	bl func_02004318
+	bl AnimPlayer_AdvanceWithMode
 	adds r0, r5, #0
 	adds r0, #0xb0
 	ldr r0, [r0]
@@ -7861,9 +7861,9 @@ Obj0E3_State1: @ 0x020e5e3c
 	adds r0, #0xb0
 	str r1, [r0]
 	adds r0, r5, #0
-	bl ov03_func_020e5734
+	bl Obj0E3_SnapToGround
 	adds r0, r5, #0
-	bl ov03_func_020e4eb4
+	bl Obj0DEBase_FaceAlongPath
 	movs r0, #0x22
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
@@ -7893,8 +7893,8 @@ Obj0E3_State1: @ 0x020e5e3c
 ov03_data_020e5f14: @ 0x020e5f14
 	.word ov03_data_020ef988
 
-	thumb_func_start ov03_func_020e5f18
-ov03_func_020e5f18: @ 0x020e5f18
+	thumb_func_start Obj0E3_CheckFinished
+Obj0E3_CheckFinished: @ 0x020e5f18
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r5, r0, #0
@@ -8004,8 +8004,8 @@ ov03_data_020e5fd8: @ 0x020e5fd8
 ov03_data_020e5fdc: @ 0x020e5fdc
 	.word ov03_data_020ef968
 
-	thumb_func_start ov03_func_020e5fe0
-ov03_func_020e5fe0: @ 0x020e5fe0
+	thumb_func_start Obj0E4_AnimNodeCallback
+Obj0E4_AnimNodeCallback: @ 0x020e5fe0
 	push {r3, lr}
 	adds r3, r1, #0
 	cmp r0, #0xe
@@ -8017,13 +8017,13 @@ ov03_func_020e5fe0: @ 0x020e5fe0
 	adds r0, r2, #0
 	movs r1, #0
 	adds r2, r3, #0
-	bl ov03_func_020e6348
+	bl Obj0E4_StoreNodePoint
 	pop {r3, pc}
 .Lov03_020e5ffa:
 	adds r0, r2, #0
 	movs r1, #1
 	adds r2, r3, #0
-	bl ov03_func_020e6348
+	bl Obj0E4_StoreNodePoint
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
@@ -8168,7 +8168,7 @@ Obj0E4_Init: @ 0x020e60c8
 	adds r0, #0x7c
 	movs r1, #0
 	movs r3, #0xa
-	bl func_0201e324
+	bl SplinePath_InitById
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xb0
@@ -8220,7 +8220,7 @@ Obj0E4_Init: @ 0x020e60c8
 	adds r0, r4, #0
 	adds r1, r4, r1
 	movs r2, #0xb
-	bl func_0200e670
+	bl Object_InitCollider
 	movs r1, #0x91
 	lsls r1, r1, #2
 	ldr r2, [r4, r1]
@@ -8230,12 +8230,12 @@ Obj0E4_Init: @ 0x020e60c8
 	subs r1, #0x28
 	adds r0, r4, r1
 	movs r1, #0x15
-	bl func_0201916c
+	bl Collider_AddToMask
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r1, #0xe
-	bl func_0201916c
+	bl Collider_AddToMask
 	ldr r0, ov03_data_020e62c4 @ =0x027e0be4
 	movs r1, #0x87
 	lsls r1, r1, #2
@@ -8248,7 +8248,7 @@ Obj0E4_Init: @ 0x020e60c8
 	adds r0, r4, #0
 	adds r1, r4, r1
 	movs r2, #0xd
-	bl func_0200e670
+	bl Object_InitCollider
 	movs r1, #0xa2
 	lsls r1, r1, #2
 	ldr r2, [r4, r1]
@@ -8277,7 +8277,7 @@ Obj0E4_Init: @ 0x020e60c8
 	subs3 r0, r0, 4
 	str r1, [r4, r0]
 	adds r0, r4, #0
-	bl ov03_func_020e6508
+	bl Obj0E4_SnapToGround
 	ldr r0, [r4, #0x24]
 	movs r1, #0x45
 	str r0, [sp]

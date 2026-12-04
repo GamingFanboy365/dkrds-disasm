@@ -57,8 +57,8 @@ data_0204cae0: @ 0x0204cae0
 data_0204cae4: @ 0x0204cae4
 	.word data_0208e904
 
-	thumb_func_start func_0204cae8
-func_0204cae8: @ 0x0204cae8
+	thumb_func_start DataBrowser_SelectCategoryByType
+DataBrowser_SelectCategoryByType: @ 0x0204cae8
 	push {r4, r5, r6, lr}
 	movs r2, #0
 	mvns r2, r2
@@ -82,13 +82,13 @@ func_0204cae8: @ 0x0204cae8
 .L0204cb0a:
 	movs r1, #0
 	str r2, [r0, #0x7c]
-	bl DataBrowser_ChangeEntry
+	bl DataBrowser_ChangeCategory
 	pop {r4, r5, r6, pc}
 data_0204cb14: @ 0x0204cb14
 	.word data_0208e900
 
-	thumb_func_start DataBrowser_ChangeEntry
-DataBrowser_ChangeEntry: @ 0x0204cb18
+	thumb_func_start DataBrowser_ChangeCategory
+DataBrowser_ChangeCategory: @ 0x0204cb18
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r6, data_0204cbb8 @ =0x0208e900
 	adds r5, r0, #0
@@ -123,7 +123,7 @@ DataBrowser_ChangeEntry: @ 0x0204cb18
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0204cb66
-	bl func_02003900
+	bl SaveDir_Free
 	adds r0, r5, #0
 	movs r1, #0
 	adds r0, #0x84
@@ -135,7 +135,7 @@ DataBrowser_ChangeEntry: @ 0x0204cb18
 	muls r2, r0, r2
 	ldr r0, data_0204cbb8 @ =0x0208e900
 	ldr r0, [r0, r2]
-	bl func_0205f1e0
+	bl SaveDir_LoadChecked
 	adds r1, r5, #0
 	adds r1, #0x84
 	str r0, [r1]
@@ -159,7 +159,7 @@ DataBrowser_ChangeEntry: @ 0x0204cb18
 	strb r1, [r0]
 	adds r0, r5, #0
 	movs r1, #1
-	bl func_0204cfcc
+	bl DataBrowser_ChangeRecord
 	adds r0, r5, #0
 	bl DataBrowser_SetCaption
 	adds r0, r5, #0
@@ -169,8 +169,8 @@ DataBrowser_ChangeEntry: @ 0x0204cb18
 data_0204cbb8: @ 0x0204cbb8
 	.word data_0208e900
 
-	thumb_func_start func_0204cbbc
-func_0204cbbc: @ 0x0204cbbc
+	thumb_func_start DataBrowser_UpdateButtonFlags
+DataBrowser_UpdateButtonFlags: @ 0x0204cbbc
 	push {r4, lr}
 	adds r1, r0, #0
 	adds r1, #0x84
@@ -242,7 +242,7 @@ DataBrowser_ShowEntry: @ 0x0204cc20
 	adds r2, r4, #0
 	ldr r1, [r1]
 	adds r2, #0xf8
-	bl func_02003cc4
+	bl SaveFS_LoadRecordAt
 	adds r1, r4, #0
 	adds r1, #0xf4
 	str r0, [r1]
@@ -338,7 +338,7 @@ DataBrowser_ShowEntry: @ 0x0204cc20
 	ldr r0, [r0]
 	adds r2, r1, #0
 	add r3, sp, #8
-	bl func_0201b4b8
+	bl Bitmap4bpp_ToSprite
 	movs r0, #0x59
 	str r0, [sp]
 	movs r0, #1
@@ -544,7 +544,7 @@ DataBrowser_ShowEntry: @ 0x0204cc20
 	ldr r1, [r4, #0x14]
 	bl MenuWidget_SetSlide
 	ldr r0, [r5]
-	bl func_020412c0
+	bl Track_GetNameTextId
 	movs r1, #0
 	bl Text_Get
 	adds r1, r0, #0
@@ -574,7 +574,7 @@ DataBrowser_ShowEntry: @ 0x0204cc20
 	ldr r1, [r4, #0x14]
 	bl MenuWidget_SetSlide
 	ldr r0, [r5, #4]
-	bl func_0203e82c
+	bl Character_GetNameText
 	movs r1, #0
 	bl Text_Get
 	adds r1, r0, #0
@@ -631,14 +631,14 @@ DataBrowser_ShowEntry: @ 0x0204cc20
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0204cf86
-	bl func_02014e38
+	bl Oam_GetDefaultPriority
 	adds r3, r0, #0
 	ldr r0, data_0204cf90 @ =0x027e0bb4
 	adds r4, #0xb4
 	ldr r0, [r0]
 	ldr r1, [r4]
 	movs r2, #0x64
-	bl func_02013fcc
+	bl SpriteList_SetSpriteOrder
 .L0204cf86:
 	add sp, #0x24
 	pop {r4, r5, pc}
@@ -676,8 +676,8 @@ data_0204cfc4: @ 0x0204cfc4
 data_0204cfc8: @ 0x0204cfc8
 	.word 0x000005c1
 
-	thumb_func_start func_0204cfcc
-func_0204cfcc: @ 0x0204cfcc
+	thumb_func_start DataBrowser_ChangeRecord
+DataBrowser_ChangeRecord: @ 0x0204cfcc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -710,14 +710,14 @@ func_0204cfcc: @ 0x0204cfcc
 	adds r0, r5, #0
 	bl DataBrowser_ShowEntry
 	adds r0, r5, #0
-	bl func_0204d03c
+	bl DataBrowser_ShowCounter
 .L0204d016:
 	adds r0, r5, #0
-	bl func_0204d28c
+	bl DataBrowser_UpdateFavoriteIcon
 	adds r0, r5, #0
-	bl func_0204cbbc
+	bl DataBrowser_UpdateButtonFlags
 	adds r0, r5, #0
-	bl func_0204d210
+	bl DataBrowser_IsCurrentFavorite
 	cmp r0, #0
 	beq .L0204d034
 	adds r0, r5, #0
@@ -729,8 +729,8 @@ func_0204cfcc: @ 0x0204cfcc
 	bl DataBrowser_RefreshButtons
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0204d03c
-func_0204d03c: @ 0x0204d03c
+	thumb_func_start DataBrowser_ShowCounter
+DataBrowser_ShowCounter: @ 0x0204d03c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -827,8 +827,8 @@ data_0204d110: @ 0x0204d110
 data_0204d114: @ 0x0204d114
 	.word 0x00000129
 
-	thumb_func_start func_0204d118
-func_0204d118: @ 0x0204d118
+	thumb_func_start DataBrowser_SelectRecordById
+DataBrowser_SelectRecordById: @ 0x0204d118
 	push {r4, r5, r6, lr}
 	adds r3, r0, #0
 	adds r3, #0x84
@@ -849,7 +849,7 @@ func_0204d118: @ 0x0204d118
 	adds r1, #0x8c
 	str r2, [r1]
 	movs r1, #1
-	bl func_0204cfcc
+	bl DataBrowser_ChangeRecord
 	pop {r4, r5, r6, pc}
 .L0204d144:
 	adds3 r2, r2, 1
@@ -858,8 +858,8 @@ func_0204d118: @ 0x0204d118
 	blo .L0204d126
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_0204d14c
-func_0204d14c: @ 0x0204d14c
+	thumb_func_start DataBrowser_PlaySound
+DataBrowser_PlaySound: @ 0x0204d14c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, #0x84
@@ -873,7 +873,7 @@ func_0204d14c: @ 0x0204d14c
 	adds r1, #0x8c
 	ldr r1, [r1]
 	movs r2, #0
-	bl func_0205f208
+	bl SaveDir_ReadRecordChecked
 	ldr r2, [r5, #0x7c]
 	movs r1, #0xc
 	adds r3, r2, #0
@@ -883,30 +883,30 @@ func_0204d14c: @ 0x0204d14c
 	ldr r1, [r1, r3]
 	cmp r1, #2
 	bne .L0204d19c
-	bl func_0201c5f8
+	bl SoundClip_Unpack
 	str r0, [r5, #4]
 	movs r0, #0
 	adds r1, r0, #0
-	bl func_0201d384
+	bl Music_MoveVolume
 	movs r1, #1
 	ldr r0, [r5, #4]
 	lsls r1, r1, #0xc
 	movs r2, #3
-	bl func_0201dcd0
+	bl Sound_PlayWave
 	str r0, [r5, #8]
 	movs r0, #2
 	str r0, [r5]
 .L0204d19c:
 	adds r0, r4, #0
-	bl func_0200364c
+	bl SaveRecord_GetHeader
 	bl Heap_Free
 .L0204d1a6:
 	pop {r3, r4, r5, pc}
 data_0204d1a8: @ 0x0204d1a8
 	.word data_0208e900
 
-	thumb_func_start func_0204d1ac
-func_0204d1ac: @ 0x0204d1ac
+	thumb_func_start DataBrowser_ConfirmErase
+DataBrowser_ConfirmErase: @ 0x0204d1ac
 	adds r1, r0, #0
 	adds r1, #0x84
 	ldr r1, [r1]
@@ -921,8 +921,8 @@ func_0204d1ac: @ 0x0204d1ac
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204d1c4
-func_0204d1c4: @ 0x0204d1c4
+	thumb_func_start DataBrowser_SetCurrentFavorite
+DataBrowser_SetCurrentFavorite: @ 0x0204d1c4
 	push {r4, lr}
 	adds r1, r0, #0
 	adds r1, #0x84
@@ -946,7 +946,7 @@ func_0204d1c4: @ 0x0204d1c4
 	ldr r1, data_0204d20c @ =0x0208e900
 	ldrh r2, [r2, #8]
 	ldr r1, [r1, r4]
-	bl func_0204d274
+	bl DataBrowser_SetFavoriteId
 	pop {r4, pc}
 .L0204d1f8:
 	ldr r1, [r0, #0x7c]
@@ -956,13 +956,13 @@ func_0204d1c4: @ 0x0204d1c4
 	ldr r1, data_0204d20c @ =0x0208e900
 	subs r2, #0xd
 	ldr r1, [r1, r3]
-	bl func_0204d274
+	bl DataBrowser_SetFavoriteId
 	pop {r4, pc}
 data_0204d20c: @ 0x0204d20c
 	.word data_0208e900
 
-	thumb_func_start func_0204d210
-func_0204d210: @ 0x0204d210
+	thumb_func_start DataBrowser_IsCurrentFavorite
+DataBrowser_IsCurrentFavorite: @ 0x0204d210
 	adds r1, r0, #0
 	adds r1, #0x84
 	ldr r2, [r1]
@@ -1019,8 +1019,8 @@ data_0204d26c: @ 0x0204d26c
 data_0204d270: @ 0x0204d270
 	.word 0x020d3b5c
 
-	thumb_func_start func_0204d274
-func_0204d274: @ 0x0204d274
+	thumb_func_start DataBrowser_SetFavoriteId
+DataBrowser_SetFavoriteId: @ 0x0204d274
 	cmp r1, #1
 	beq .L0204d27e
 	cmp r1, #6
@@ -1036,8 +1036,8 @@ func_0204d274: @ 0x0204d274
 data_0204d288: @ 0x0204d288
 	.word 0x020d3b5c
 
-	thumb_func_start func_0204d28c
-func_0204d28c: @ 0x0204d28c
+	thumb_func_start DataBrowser_UpdateFavoriteIcon
+DataBrowser_UpdateFavoriteIcon: @ 0x0204d28c
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -1045,7 +1045,7 @@ func_0204d28c: @ 0x0204d28c
 	ldr r1, [r1]
 	cmp r1, #3
 	beq .L0204d2ba
-	bl func_0204d210
+	bl DataBrowser_IsCurrentFavorite
 	cmp r0, #0
 	ldr r0, [r4, #0x30]
 	beq .L0204d2b0
@@ -1062,8 +1062,8 @@ func_0204d28c: @ 0x0204d28c
 .L0204d2ba:
 	pop {r4, pc}
 
-	thumb_func_start func_0204d2bc
-func_0204d2bc: @ 0x0204d2bc
+	thumb_func_start DataBrowser_ShowReceiveMessage
+DataBrowser_ShowReceiveMessage: @ 0x0204d2bc
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -1168,8 +1168,8 @@ data_0204d380: @ 0x0204d380
 data_0204d384: @ 0x0204d384
 	.word 0x00001149
 
-	thumb_func_start func_0204d388
-func_0204d388: @ 0x0204d388
+	thumb_func_start DataBrowser_ShowSendMessage
+DataBrowser_ShowSendMessage: @ 0x0204d388
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -1251,8 +1251,8 @@ data_0204d420: @ 0x0204d420
 data_0204d424: @ 0x0204d424
 	.word 0x00001237
 
-	thumb_func_start func_0204d428
-func_0204d428: @ 0x0204d428
+	thumb_func_start DataBrowser_UpdateReceiveMessage
+DataBrowser_UpdateReceiveMessage: @ 0x0204d428
 	push {r4, lr}
 	movs r1, #1
 	adds r4, r0, #0
@@ -1266,7 +1266,7 @@ func_0204d428: @ 0x0204d428
 	cmp r1, #0
 	bne .L0204d450
 	movs r1, #0
-	bl func_0204d2bc
+	bl DataBrowser_ShowReceiveMessage
 	b .L0204d450
 .L0204d448:
 	adds3 r2, r2, 1
@@ -1298,8 +1298,8 @@ func_0204d428: @ 0x0204d428
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204d480
-func_0204d480: @ 0x0204d480
+	thumb_func_start DataBrowser_UpdateSendMessage
+DataBrowser_UpdateSendMessage: @ 0x0204d480
 	push {r4, lr}
 	movs r1, #1
 	adds r4, r0, #0
@@ -1313,7 +1313,7 @@ func_0204d480: @ 0x0204d480
 	cmp r1, #0
 	bne .L0204d4a8
 	movs r1, #0
-	bl func_0204d388
+	bl DataBrowser_ShowSendMessage
 	b .L0204d4a8
 .L0204d4a0:
 	adds3 r2, r2, 1
@@ -1363,7 +1363,7 @@ DataBrowser_Callback1: @ 0x0204d4d8
 	bne .L0204d4f4
 	movs r0, #4
 .L0204d4f4:
-	bl func_0205ef90
+	bl SaveDir_HasRoom
 	cmp r0, #0
 	beq .L0204d500
 	movs r4, #1
@@ -1382,7 +1382,7 @@ DataBrowser_Callback1: @ 0x0204d4d8
 	add r0, sp, #0
 	movs r1, #0x2a
 	movs r2, #0
-	bl func_0204c42c
+	bl LinkMsg_InitHeader
 	ldr r0, data_0204d550 @ =0x027e0bc0
 	ldr r3, data_0204d554 @ =0x0000ffff
 	ldr r0, [r0]
@@ -1407,7 +1407,7 @@ DataBrowser_Callback1: @ 0x0204d4d8
 	bne .L0204d54c
 	adds r0, r5, #0
 	movs r1, #2
-	bl func_0204d2bc
+	bl DataBrowser_ShowReceiveMessage
 .L0204d54c:
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
@@ -1458,7 +1458,7 @@ DataBrowser_Callback2: @ 0x0204d55c
 	b .L0204d5a6
 .L0204d5a0:
 	movs r1, #2
-	bl func_0204d388
+	bl DataBrowser_ShowSendMessage
 .L0204d5a6:
 	movs r0, #0x45
 	movs r1, #0
@@ -1480,8 +1480,8 @@ DataBrowser_Callback3: @ 0x0204d5b0
 data_0204d5c4: @ 0x0204d5c4
 	.word 0x020d4ed8
 
-	thumb_func_start func_0204d5c8
-func_0204d5c8: @ 0x0204d5c8
+	thumb_func_start RaceStartBoost_Init
+RaceStartBoost_Init: @ 0x0204d5c8
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1506,8 +1506,8 @@ func_0204d5c8: @ 0x0204d5c8
 data_0204d5f4: @ 0x0204d5f4
 	.word 0x027e0c28
 
-	thumb_func_start func_0204d5f8
-func_0204d5f8: @ 0x0204d5f8
+	thumb_func_start RaceStartBoost_UpdateCountdown
+RaceStartBoost_UpdateCountdown: @ 0x0204d5f8
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1552,8 +1552,8 @@ func_0204d5f8: @ 0x0204d5f8
 data_0204d648: @ 0x0204d648
 	.word 0x027e0c28
 
-	thumb_func_start func_0204d64c
-func_0204d64c: @ 0x0204d64c
+	thumb_func_start RaceStartBoost_Apply
+RaceStartBoost_Apply: @ 0x0204d64c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #0x18]
@@ -1581,7 +1581,7 @@ func_0204d64c: @ 0x0204d64c
 	movs r1, #0
 .L0204d67e:
 	adds r0, r4, #0
-	bl func_0204d73c
+	bl RaceStartBoost_PlaySound
 	adds r0, r4, #0
 	movs r1, #1
 	adds r0, #0x20
@@ -1595,8 +1595,8 @@ func_0204d64c: @ 0x0204d64c
 data_0204d698: @ 0x0204d698
 	.word 0x027e0c28
 
-	thumb_func_start func_0204d69c
-func_0204d69c: @ 0x0204d69c
+	thumb_func_start RaceStartBoost_UpdateAfterGo
+RaceStartBoost_UpdateAfterGo: @ 0x0204d69c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, #0x20
@@ -1624,7 +1624,7 @@ func_0204d69c: @ 0x0204d69c
 	movs r0, #0xb
 	str r0, [r5, #0x1c]
 	adds r0, r5, #0
-	bl func_0204d64c
+	bl RaceStartBoost_Apply
 	adds r0, r5, #0
 	movs r1, #1
 	adds r0, #0x20
@@ -1658,8 +1658,8 @@ func_0204d69c: @ 0x0204d69c
 data_0204d718: @ 0x0204d718
 	.word 0x027e0c28
 
-	thumb_func_start func_0204d71c
-func_0204d71c: @ 0x0204d71c
+	thumb_func_start RaceStartBoost_Dtor
+RaceStartBoost_Dtor: @ 0x0204d71c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0204d738 @ =0x027e0c28
@@ -1676,8 +1676,8 @@ func_0204d71c: @ 0x0204d71c
 data_0204d738: @ 0x0204d738
 	.word 0x027e0c28
 
-	thumb_func_start func_0204d73c
-func_0204d73c: @ 0x0204d73c
+	thumb_func_start RaceStartBoost_PlaySound
+RaceStartBoost_PlaySound: @ 0x0204d73c
 	push {r4, lr}
 	adds r2, r0, #0
 	movs r4, #0x2e
@@ -1692,7 +1692,7 @@ func_0204d73c: @ 0x0204d73c
 	lsls r0, r0, #0xc
 	ldr r2, [r2]
 	adds r1, #0x20
-	bl func_0201e5dc
+	bl Sound_AttenuateByCamera
 	adds r1, r0, #0
 	lsls r0, r4, #0x10
 	asrs r0, r0, #0x10
@@ -1968,8 +1968,8 @@ data_0204d970: @ 0x0204d970
 data_0204d974: @ 0x0204d974
 	.word 0x027e0bcc
 
-	thumb_func_start func_0204d978
-func_0204d978: @ 0x0204d978
+	thumb_func_start Obj0F2_SetupCanvas
+Obj0F2_SetupCanvas: @ 0x0204d978
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -2028,21 +2028,21 @@ func_0204d978: @ 0x0204d978
 	adds r0, #0x4c
 	bl PaintCanvas_Fill
 	adds r0, r4, #0
-	bl func_0204df78
+	bl Obj0F2_GetImageSize
 	movs r1, #0x2e
 	bl Heap_Alloc
 	adds r1, r4, #0
 	adds r1, #0x94
 	str r0, [r1]
 	adds r0, r4, #0
-	bl func_0204df78
+	bl Obj0F2_GetImageSize
 	movs r1, #0x2e
 	bl Heap_Alloc
 	adds r1, r4, #0
 	adds r1, #0x98
 	str r0, [r1]
 	adds r0, r4, #0
-	bl func_0204df78
+	bl Obj0F2_GetImageSize
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r0, #0x98
@@ -2224,15 +2224,15 @@ Obj0F2_Update: @ 0x0204db58
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204db84
-func_0204db84: @ 0x0204db84
+	thumb_func_start Obj0F2_SetDone
+Obj0F2_SetDone: @ 0x0204db84
 	movs r1, #1
 	adds r0, #0x48
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start func_0204db8c
-func_0204db8c: @ 0x0204db8c
+	thumb_func_start Obj0F2_OnToolButton
+Obj0F2_OnToolButton: @ 0x0204db8c
 	push {r4, lr}
 	adds r4, r0, #0
 	cmp r1, #9
@@ -2339,11 +2339,11 @@ func_0204db8c: @ 0x0204db8c
 	bl Sound_PlayPress
 	b .L0204dcd2
 .L0204dc64:
-	bl func_0204e090
+	bl Obj0F2_Undo
 	bl Sound_PlayPress
 	b .L0204dcd2
 .L0204dc6e:
-	bl func_0204e06c
+	bl Obj0F2_SaveUndo
 	adds r0, r4, #0
 	adds r0, #0x4c
 	movs r1, #0
@@ -2351,7 +2351,7 @@ func_0204db8c: @ 0x0204db8c
 	bl Sound_PlayPress
 	b .L0204dcd2
 .L0204dc82:
-	bl func_0204e178
+	bl Obj0F2_IsModified
 	cmp r0, #0
 	beq .L0204dc98
 	adds r0, r4, #0
@@ -2457,7 +2457,7 @@ Obj0F2_State1: @ 0x0204dd24
 	beq .L0204dd5e
 	adds r0, r4, #0
 	movs r1, #6
-	bl func_0204db8c
+	bl Obj0F2_OnToolButton
 	b .L0204de58
 .L0204dd5e:
 	movs r5, #0
@@ -2509,7 +2509,7 @@ Obj0F2_State1: @ 0x0204dd24
 	bne .L0204ddc6
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_0204db8c
+	bl Obj0F2_OnToolButton
 	b .L0204de58
 .L0204ddc6:
 	bl Sound_PlayPress
@@ -2542,7 +2542,7 @@ Obj0F2_State1: @ 0x0204dd24
 	beq .L0204de02
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl func_0204db8c
+	bl Obj0F2_OnToolButton
 	b .L0204de58
 .L0204de02:
 	adds3 r5, r5, 1
@@ -2562,7 +2562,7 @@ Obj0F2_State1: @ 0x0204dd24
 	beq .L0204de28
 	adds r0, r4, #0
 	movs r1, #5
-	bl func_0204db8c
+	bl Obj0F2_OnToolButton
 	b .L0204de58
 .L0204de28:
 	movs r5, #0
@@ -2583,7 +2583,7 @@ Obj0F2_State1: @ 0x0204dd24
 	beq .L0204de52
 	adds r0, r4, #0
 	adds r1, r5, #7
-	bl func_0204db8c
+	bl Obj0F2_OnToolButton
 	b .L0204de58
 .L0204de52:
 	adds3 r5, r5, 1
@@ -2609,7 +2609,7 @@ Obj0F2_State1: @ 0x0204dd24
 	cmp r0, #0
 	bne .L0204de80
 	adds r0, r4, #0
-	bl func_0204e06c
+	bl Obj0F2_SaveUndo
 .L0204de80:
 	adds r0, r4, #0
 	adds r0, #0xa4
@@ -2629,27 +2629,27 @@ Obj0F2_State1: @ 0x0204dd24
 .L0204de9e:
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_0204e0b4
+	bl Obj0F2_UpdateDrawSound
 	adds r0, r4, #0
 	ldr r1, [sp, #0x10]
 	ldr r2, [sp, #0xc]
 	adds r0, #0x4c
-	bl func_02044114
+	bl PaintCanvas_TouchDraw
 	b .L0204df5e
 .L0204deb4:
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_0204e0b4
+	bl Obj0F2_UpdateDrawSound
 	adds r0, r4, #0
 	ldr r1, [sp, #0x10]
 	ldr r2, [sp, #0xc]
 	adds r0, #0x4c
-	bl func_020442b8
+	bl PaintCanvas_TouchErase
 	b .L0204df5e
 .L0204deca:
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_0204e0b4
+	bl Obj0F2_UpdateDrawSound
 	bl Touch_JustTouched
 	cmp r0, #0
 	beq .L0204df5e
@@ -2657,7 +2657,7 @@ Obj0F2_State1: @ 0x0204dd24
 	ldr r1, [sp, #0x10]
 	ldr r2, [sp, #0xc]
 	adds r0, #0x4c
-	bl func_020442cc
+	bl PaintCanvas_FillAt
 	cmp r0, #0
 	beq .L0204df5e
 	movs r1, #3
@@ -2670,7 +2670,7 @@ Obj0F2_State1: @ 0x0204dd24
 .L0204defa:
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_0204e0b4
+	bl Obj0F2_UpdateDrawSound
 	bl Touch_JustTouched
 	cmp r0, #0
 	beq .L0204df5e
@@ -2679,7 +2679,7 @@ Obj0F2_State1: @ 0x0204dd24
 	ldr r2, [sp, #0xc]
 	adds r0, #0x4c
 	add r3, sp, #8
-	bl func_02044304
+	bl PaintCanvas_PickColour
 	cmp r0, #0
 	beq .L0204df5e
 	add r1, sp, #8
@@ -2729,8 +2729,8 @@ data_0204df70: @ 0x0204df70
 data_0204df74: @ 0x0204df74
 	.word data_0209b6d0
 
-	thumb_func_start func_0204df78
-func_0204df78: @ 0x0204df78
+	thumb_func_start Obj0F2_GetImageSize
+Obj0F2_GetImageSize: @ 0x0204df78
 	adds r0, #0xac
 	ldr r0, [r0]
 	movs r1, #0
@@ -2755,13 +2755,13 @@ func_0204df78: @ 0x0204df78
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204dfa0
-func_0204dfa0: @ 0x0204dfa0
+	thumb_func_start Obj0F2_ExportTiled
+Obj0F2_ExportTiled: @ 0x0204dfa0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
 	adds r4, r2, #0
-	bl func_0204df78
+	bl Obj0F2_GetImageSize
 	adds r7, r0, #0
 	cmp r4, r7
 	bhs .L0204dfb6
@@ -2772,18 +2772,18 @@ func_0204dfa0: @ 0x0204dfa0
 	adds r0, r5, #0
 	adds r1, r6, #0
 	adds r2, r4, #0
-	bl func_02044490
+	bl PaintCanvas_SaveTiled4bpp
 	adds r0, r7, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204dfc8
-func_0204dfc8: @ 0x0204dfc8
+	thumb_func_start Obj0F2_ExportLinear
+Obj0F2_ExportLinear: @ 0x0204dfc8
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
 	adds r4, r2, #0
-	bl func_0204df78
+	bl Obj0F2_GetImageSize
 	adds r7, r0, #0
 	cmp r4, r7
 	bhs .L0204dfde
@@ -2794,19 +2794,19 @@ func_0204dfc8: @ 0x0204dfc8
 	adds r0, r5, #0
 	adds r1, r6, #0
 	adds r2, r4, #0
-	bl func_02044414
+	bl PaintCanvas_SavePacked
 	adds r0, r7, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204dff0
-func_0204dff0: @ 0x0204dff0
+	thumb_func_start Obj0F2_ImportTiled
+Obj0F2_ImportTiled: @ 0x0204dff0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	str r1, [sp]
 	adds r4, r2, #0
 	adds r6, r3, #0
-	bl func_0204df78
+	bl Obj0F2_GetImageSize
 	adds r7, r0, #0
 	cmp r4, r7
 	bls .L0204e006
@@ -2816,7 +2816,7 @@ func_0204dff0: @ 0x0204dff0
 	ldr r1, [sp]
 	adds r0, #0x4c
 	adds r2, r4, #0
-	bl func_02044340
+	bl PaintCanvas_LoadTiled4bpp
 	cmp r6, #0
 	beq .L0204e026
 	adds r1, r5, #0
@@ -2825,21 +2825,21 @@ func_0204dff0: @ 0x0204dff0
 	ldr r1, [r1]
 	adds r0, #0x4c
 	adds r2, r7, #0
-	bl func_02044414
+	bl PaintCanvas_SavePacked
 .L0204e026:
 	adds r0, r5, #0
-	bl func_0204e06c
+	bl Obj0F2_SaveUndo
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204e030
-func_0204e030: @ 0x0204e030
+	thumb_func_start Obj0F2_ImportLinear
+Obj0F2_ImportLinear: @ 0x0204e030
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
 	adds r4, r2, #0
 	adds r7, r3, #0
-	bl func_0204df78
+	bl Obj0F2_GetImageSize
 	str r0, [sp]
 	cmp r4, r0
 	bls .L0204e046
@@ -2849,7 +2849,7 @@ func_0204e030: @ 0x0204e030
 	adds r0, #0x4c
 	adds r1, r6, #0
 	adds r2, r4, #0
-	bl func_020443a0
+	bl PaintCanvas_LoadPacked
 	cmp r7, #0
 	beq .L0204e064
 	adds r1, r5, #0
@@ -2860,11 +2860,11 @@ func_0204e030: @ 0x0204e030
 	blx MI_CpuCopy8
 .L0204e064:
 	adds r0, r5, #0
-	bl func_0204e06c
+	bl Obj0F2_SaveUndo
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0204e06c
-func_0204e06c: @ 0x0204e06c
+	thumb_func_start Obj0F2_SaveUndo
+Obj0F2_SaveUndo: @ 0x0204e06c
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -2872,19 +2872,19 @@ func_0204e06c: @ 0x0204e06c
 	ldr r1, [r1]
 	cmp r1, #0
 	beq .L0204e08c
-	bl func_0204df78
+	bl Obj0F2_GetImageSize
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r4, #0x94
 	ldr r1, [r4]
 	adds r0, #0x4c
-	bl func_02044414
+	bl PaintCanvas_SavePacked
 .L0204e08c:
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204e090
-func_0204e090: @ 0x0204e090
+	thumb_func_start Obj0F2_Undo
+Obj0F2_Undo: @ 0x0204e090
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -2892,19 +2892,19 @@ func_0204e090: @ 0x0204e090
 	ldr r1, [r1]
 	cmp r1, #0
 	beq .L0204e0b0
-	bl func_0204df78
+	bl Obj0F2_GetImageSize
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r4, #0x94
 	ldr r1, [r4]
 	adds r0, #0x4c
-	bl func_020443a0
+	bl PaintCanvas_LoadPacked
 .L0204e0b0:
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204e0b4
-func_0204e0b4: @ 0x0204e0b4
+	thumb_func_start Obj0F2_UpdateDrawSound
+Obj0F2_UpdateDrawSound: @ 0x0204e0b4
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -2921,7 +2921,7 @@ func_0204e0b4: @ 0x0204e0b4
 	bne .L0204e14c
 	add r0, sp, #0
 	add r1, sp, #4
-	bl func_020175cc
+	bl Touch_GetDelta
 	ldr r0, [sp]
 	ldr r2, [sp, #4]
 	adds r1, r0, #0
@@ -2959,7 +2959,7 @@ func_0204e0b4: @ 0x0204e0b4
 	adds r0, r4, #0
 	adds r0, #0xcc
 	ldr r0, [r0]
-	bl func_0201e19c
+	bl Sound_SetPitch
 	lsls r0, r5, #0xa
 	asrs r0, r0, #0xc
 	adds r0, #0xa
@@ -2972,7 +2972,7 @@ func_0204e0b4: @ 0x0204e0b4
 	adds r4, #0xcc
 	adds r1, r0, #0
 	ldr r0, [r4]
-	bl func_0201e0c8
+	bl Sound_SetVolume
 	b .L0204e16e
 .L0204e14c:
 	adds r0, r4, #0
@@ -2997,11 +2997,11 @@ func_0204e0b4: @ 0x0204e0b4
 data_0204e174: @ 0x0204e174
 	.word 0xfffff000
 
-	thumb_func_start func_0204e178
-func_0204e178: @ 0x0204e178
+	thumb_func_start Obj0F2_IsModified
+Obj0F2_IsModified: @ 0x0204e178
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
-	bl func_0204df78
+	bl Obj0F2_GetImageSize
 	movs r1, #0x2e
 	adds r6, r0, #0
 	bl Heap_Alloc
@@ -3010,13 +3010,13 @@ func_0204e178: @ 0x0204e178
 	adds r0, #0x4c
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl func_02044414
+	bl PaintCanvas_SavePacked
 	adds r5, #0x98
 	ldr r0, [r5]
 	adds r1, r6, #0
 	adds r2, r4, #0
 	adds r3, r6, #0
-	bl func_020106ec
+	bl Mem_EqualSized
 	adds r5, r0, #0
 	adds r0, r4, #0
 	bl Heap_Free
@@ -3028,8 +3028,8 @@ func_0204e178: @ 0x0204e178
 	movs r0, #0
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_0204e1b8
-func_0204e1b8: @ 0x0204e1b8
+	thumb_func_start Obj0F0_CtorBase
+Obj0F0_CtorBase: @ 0x0204e1b8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -3119,8 +3119,8 @@ Obj0F0_DeletingDtor: @ 0x0204e238
 data_0204e274: @ 0x0204e274
 	.word data_0209b7b8
 
-	thumb_func_start func_0204e278
-func_0204e278: @ 0x0204e278
+	thumb_func_start Obj0F0_DtorBase
+Obj0F0_DtorBase: @ 0x0204e278
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0204e2ac @ =0x0209b7b8
@@ -3192,7 +3192,7 @@ Obj0F0_Update: @ 0x0204e2f4
 	ldr r1, [sp, #4]
 	ldr r2, [sp]
 	adds r0, #0x54
-	bl func_02044114
+	bl PaintCanvas_TouchDraw
 	bl Touch_IsDown
 	cmp r0, #0
 	bne .L0204e31c
@@ -3235,7 +3235,7 @@ ProgressPanel_Init: @ 0x0204e33c
 	bl SpriteList_AddAt
 	movs r1, #4
 	str r0, [r5, #8]
-	bl func_02013030
+	bl Sprite_SetFrame
 	ldr r0, data_0204e5bc @ =0x020d3de8
 	bl Progress_GetField28
 	add r1, sp, #0x1c
@@ -3286,7 +3286,7 @@ ProgressPanel_Init: @ 0x0204e33c
 	strh r2, [r0, #0xc]
 	strh r1, [r0, #0xe]
 	ldr r0, data_0204e5bc @ =0x020d3de8
-	bl func_02040870
+	bl Progress_CountAmuletPieces
 	cmp r0, #0
 	ble .L0204e408
 	add r6, sp, #0x14
@@ -3307,7 +3307,7 @@ ProgressPanel_Init: @ 0x0204e33c
 	adds3 r6, r6, 2
 	adds3 r7, r7, 4
 	adds3 r4, r4, 1
-	bl func_02040870
+	bl Progress_CountAmuletPieces
 	cmp r4, r0
 	blt .L0204e3e0
 .L0204e408:
@@ -4050,7 +4050,7 @@ func_0204e910: @ 0x0204e910
 	blx r1
 	adds r0, r5, #0
 	movs r1, #0
-	bl func_02012f80
+	bl Sprite_SetPriority
 	ldr r1, [r5, #0x30]
 	ldr r2, [r5, #0x54]
 	asrs r1, r1, #0xc
@@ -4124,7 +4124,7 @@ func_0204e910: @ 0x0204e910
 	blx r1
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_02012f80
+	bl Sprite_SetPriority
 	ldr r1, [r4, #0x30]
 	ldr r2, [r4, #0x54]
 	asrs r1, r1, #0xc
@@ -4151,10 +4151,10 @@ func_0204e910: @ 0x0204e910
 	cmp r7, #5
 	blt .L0204e9b6
 .L0204ea3a:
-	bl func_02014e38
+	bl Oam_GetDefaultPriority
 	str r0, [sp, #0x10]
 	movs r0, #0
-	bl func_02014924
+	bl Oam_SetDefaultPriority
 	movs r0, #0
 	ldr r5, [sp, #8]
 	str r0, [sp, #0xc]
@@ -4214,7 +4214,7 @@ func_0204e910: @ 0x0204e910
 	blx r1
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_02012f80
+	bl Sprite_SetPriority
 	ldr r1, [r4, #0x30]
 	ldr r2, [r4, #0x54]
 	asrs r1, r1, #0xc
@@ -4244,7 +4244,7 @@ func_0204e910: @ 0x0204e910
 	cmp r0, #0x25
 	blt .L0204ea50
 	ldr r0, [sp, #0x10]
-	bl func_02014924
+	bl Oam_SetDefaultPriority
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -4322,7 +4322,7 @@ Obj0ED_ShowName: @ 0x0204eb0c
 	ldr r2, [r5, r2]
 	movs r1, #0x80
 	adds r2, #8
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 	movs r0, #0x59
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
@@ -4352,7 +4352,7 @@ Obj0ED_DrawKeyBackgrounds: @ 0x0204ebb0
 	ldr r1, [r2, #4]
 	ldr r0, [r5, r7]
 	ldr r2, [r2, #8]
-	bl func_02013548
+	bl Sprite_DrawAt
 	adds3 r4, r4, 1
 	adds r6, #0xc
 	cmp r4, #3
@@ -4372,7 +4372,7 @@ Obj0ED_DrawKeyBackgrounds: @ 0x0204ebb0
 	ldr r1, [r2, #4]
 	ldr r0, [r5, r7]
 	ldr r2, [r2, #8]
-	bl func_02013548
+	bl Sprite_DrawAt
 	adds3 r4, r4, 1
 	adds r6, #0xc
 	cmp r4, #5
@@ -4391,7 +4391,7 @@ Obj0ED_DrawKeyBackgrounds: @ 0x0204ebb0
 	ldr r1, [r1, r4]
 	ldr r2, [r2, #4]
 	movs r3, #0
-	bl func_02013548
+	bl Sprite_DrawAt
 	adds3 r6, r6, 1
 	adds r4, #8
 	cmp r6, #0x25
@@ -4814,7 +4814,7 @@ Obj0ED_State1: @ 0x0204eec0
 	str r0, [r5, r1]
 	ldr r0, [r5, r1]
 	movs r1, #1
-	bl func_02012f80
+	bl Sprite_SetPriority
 	movs r0, #0x69
 	lsls r0, r0, #2
 	ldr r3, [r5, r0]
@@ -4834,7 +4834,7 @@ Obj0ED_State1: @ 0x0204eec0
 	str r0, [r5, r1]
 	ldr r0, [r5, r1]
 	movs r1, #1
-	bl func_02012f80
+	bl Sprite_SetPriority
 .L0204ef74:
 	movs r0, #0x59
 	lsls r0, r0, #2
@@ -5792,7 +5792,7 @@ NameTag_UpdateSprites: @ 0x0204f5dc
 	ldr r0, [r0]
 	movs r2, #0x96
 	movs r3, #0
-	bl func_02013fcc
+	bl SpriteList_SetSpriteOrder
 	movs r0, #0x10
 	ldrsh r1, [r4, r0]
 	cmp r1, #0
@@ -5808,7 +5808,7 @@ NameTag_UpdateSprites: @ 0x0204f5dc
 	ldr r0, [r0]
 	movs r2, #0x96
 	movs r3, #0
-	bl func_02013fcc
+	bl SpriteList_SetSpriteOrder
 	movs r1, #2
 	lsls r1, r1, #0xa
 	ldr r0, [r4, #0xc]
@@ -5851,7 +5851,7 @@ NameTag_Project: @ 0x0204f684
 	adds r0, r1, #0
 	ldr r1, [r1, #0x44]
 	adds r0, #0x14
-	bl func_0201098c
+	bl Math_ProjectToScreen
 	strb r0, [r4, #5]
 	ldrb r0, [r4, #5]
 	cmp r0, #0
@@ -5938,7 +5938,7 @@ NameTag_Overlaps: @ 0x0204f6e8
 	subs r1, r3, #2
 	adds r2, r0, r2
 	adds r3, #0xf
-	bl func_0201060c
+	bl Math_RectsOverlap
 	add sp, #0x10
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
@@ -6132,7 +6132,7 @@ NameTagList_Init: @ 0x0204f8a8
 	ldr r1, data_0204f8d4 @ =0x020d4ef4
 	ldr r0, [r0]
 	movs r2, #4
-	bl World_AddBounds
+	bl WorldView_AddBounds
 	ldr r1, data_0204f8d8 @ =0x020d4f04
 	movs r0, #8
 	ldrb r2, [r1, #0x16]
@@ -6168,7 +6168,7 @@ NameTagList_Shutdown: @ 0x0204f8dc
 	ldr r0, data_0204f908 @ =0x027e0bbc
 	ldr r1, data_0204f90c @ =0x020d4ef4
 	ldr r0, [r0]
-	bl World_RemoveBounds
+	bl WorldView_RemoveBounds
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 data_0204f904: @ 0x0204f904
@@ -6756,7 +6756,7 @@ NameTagList_StaticDtor: @ 0x0204fd40
 	ldr r3, data_0204fd54 @ =0x0204f569
 	movs r1, #8
 	movs r2, #0x38
-	bl func_0208c6c0
+	bl __destroy_array
 	pop {r3, pc}
 data_0204fd50: @ 0x0204fd50
 	.word 0x020d4f1c
@@ -6792,10 +6792,10 @@ Obj0EC_Ctor: @ 0x0204fd60
 	strh r1, [r0]
 	adds r0, r4, #0
 	adds r0, #0x5c
-	bl func_020186c0
+	bl KeyRepeat_Ctor
 	adds r0, r4, #0
 	adds r0, #0x6c
-	bl func_020186c0
+	bl KeyRepeat_Ctor
 	adds r0, r4, #0
 	adds r0, #0x7c
 	bl SpriteList_Init
@@ -7044,7 +7044,7 @@ Obj0EC_Update: @ 0x0204ff38
 	pop {r4, r5, r6, pc}
 .L0204ff82:
 	movs r0, #4
-	bl func_0203fd4c
+	bl Pause_HasFlags
 	cmp r0, #0
 	bne .L02050020
 	adds r3, r4, #0
@@ -7123,7 +7123,7 @@ Obj0EC_Update: @ 0x0204ff38
 	movs r0, #1
 	orrs r0, r1
 	movs r1, #0
-	bl func_0203fd14
+	bl Pause_Request
 	adds r4, #0x7c
 	adds r0, r4, #0
 	bl SpriteList_Update
@@ -7156,9 +7156,9 @@ func_02050038: @ 0x02050038
 	pop {r4, pc}
 .L02050050:
 	movs r0, #0
-	bl func_0201d31c
+	bl Music_SetPaused
 	movs r0, #1
-	bl func_0201e480
+	bl Sound_ResumeGroup
 	adds r0, r4, #0
 	ldr r3, data_020500cc @ =0x0209bd44
 	movs r1, #0
@@ -7237,7 +7237,7 @@ Obj0EC_AddMenuItem: @ 0x020500d0
 	bl SpriteList_AddText
 	movs r1, #0
 	adds r4, r0, #0
-	bl func_02012f80
+	bl Sprite_SetPriority
 	adds r0, r5, #0
 	adds r0, #0xb4
 	ldrb r0, [r0]
@@ -7270,7 +7270,7 @@ Obj0EC_AddMenuItem: @ 0x020500d0
 	ldr r0, [r0]
 	adds r1, r7, #0
 	adds3 r2, r2, 2
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 	adds r0, r5, #0
 	adds r0, #0xb4
 	ldrb r0, [r0]
@@ -7456,7 +7456,7 @@ Obj0EC_DrawItemBackgrounds: @ 0x02050230
 	ldr r0, [r0]
 	adds r1, r6, #0
 	adds r3, r7, #0
-	bl func_02013548
+	bl Sprite_DrawAt
 	adds r0, r5, #0
 	adds r0, #0xb4
 	ldrb r0, [r0]
@@ -7993,7 +7993,7 @@ Obj0EC_ShowPrompt: @ 0x0205067c
 	adds r0, r4, #0
 	movs r1, #0xd8
 	movs r2, #2
-	bl func_02015aa0
+	bl WString_WordWrap
 	adds r3, r5, #0
 	adds r3, #0x90
 	ldr r6, [r3]
@@ -8011,7 +8011,7 @@ Obj0EC_ShowPrompt: @ 0x0205067c
 	ldr r0, [r5]
 	movs r1, #0x80
 	movs r2, #0x32
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 	cmp r4, #0
 	beq .L020506e0
 	adds r0, r4, #0
@@ -8108,7 +8108,7 @@ Obj0EC_ShowStatistics: @ 0x0205072c
 	ldr r0, data_02050988 @ =0x020d3de8
 	bl Progress_GetField40
 	add r1, sp, #0x10
-	bl func_020161cc
+	bl Time_FormatHMS
 	movs r0, #6
 	str r0, [sp]
 	adds r0, r5, #0
@@ -8129,7 +8129,7 @@ Obj0EC_ShowStatistics: @ 0x0205072c
 	ldr r0, data_02050988 @ =0x020d3de8
 	bl Progress_GetField44
 	add r1, sp, #0x10
-	bl func_020161cc
+	bl Time_FormatHMS
 	movs r0, #0x15
 	str r0, [sp]
 	adds r0, r5, #0
@@ -8150,7 +8150,7 @@ Obj0EC_ShowStatistics: @ 0x0205072c
 	ldr r0, data_02050988 @ =0x020d3de8
 	bl Progress_GetField48
 	add r1, sp, #0x10
-	bl func_020161cc
+	bl Time_FormatHMS
 	movs r0, #0x24
 	str r0, [sp]
 	adds r0, r5, #0
@@ -8171,7 +8171,7 @@ Obj0EC_ShowStatistics: @ 0x0205072c
 	ldr r0, data_02050988 @ =0x020d3de8
 	bl Progress_GetField4C
 	add r1, sp, #0x10
-	bl func_020161cc
+	bl Time_FormatHMS
 	movs r0, #0x33
 	str r0, [sp]
 	adds r0, r5, #0
@@ -8192,7 +8192,7 @@ Obj0EC_ShowStatistics: @ 0x0205072c
 	ldr r0, data_02050988 @ =0x020d3de8
 	bl Progress_GetField50
 	add r1, sp, #0x10
-	bl func_020161cc
+	bl Time_FormatHMS
 	movs r0, #0x42
 	str r0, [sp]
 	adds r0, r5, #0
@@ -8213,7 +8213,7 @@ Obj0EC_ShowStatistics: @ 0x0205072c
 	ldr r0, data_02050988 @ =0x020d3de8
 	bl Progress_GetField54
 	add r1, sp, #0x10
-	bl func_020161cc
+	bl Time_FormatHMS
 	movs r0, #0x51
 	str r0, [sp]
 	adds r0, r5, #0
@@ -8279,7 +8279,7 @@ Obj0EC_ShowStatistics: @ 0x0205072c
 	str r0, [r5, r1]
 	ldr r0, data_02050988 @ =0x020d3de8
 	bl Progress_GetTopCounter6C
-	bl func_0203e82c
+	bl Character_GetNameText
 	movs r1, #0
 	bl Text_Get
 	adds r1, r0, #0
@@ -8374,7 +8374,7 @@ func_020509b8: @ 0x020509b8
 	movs r6, #0
 	adds r5, r0, #0
 	adds r4, r6, #0
-	bl func_0203fd38
+	bl Pause_IsPaused
 	cmp r0, #0
 	bne .L02050a04
 	ldr r1, [r5, #0x18]
@@ -8462,7 +8462,7 @@ func_020509b8: @ 0x020509b8
 	cmp r0, #0
 	beq .L02050a70
 	movs r1, #1
-	bl func_0201e350
+	bl Sound_RemoveFromGroup
 .L02050a70:
 	ldr r6, data_02050abc @ =0x020d354c
 	movs r4, #0

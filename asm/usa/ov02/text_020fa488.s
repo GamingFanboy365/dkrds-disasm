@@ -7,10 +7,10 @@ WifiFriendRosterState_Enter: @ 0x020fa488
 	sub sp, #0x48
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl func_0200aa64
+	bl Wifi_GetFriendCount
 	cmp r0, #0
 	bne .Lov02_020fa520
-	bl func_02009e2c
+	bl WifiSession_IsOnline
 	cmp r0, #0
 	beq .Lov02_020fa4a4
 	ldr r5, ov02_data_020fa800 @ =0x021010a4
@@ -86,10 +86,10 @@ WifiFriendRosterState_Enter: @ 0x020fa488
 	str r1, [r0, #0x44]
 	cmp r2, #5
 	blt .Lov02_020fa524
-	bl func_02009e2c
+	bl WifiSession_IsOnline
 	cmp r0, #0
 	bne .Lov02_020fa53c
-	bl func_0200aefc
+	bl Wifi_ResetFriendStatus
 .Lov02_020fa53c:
 	adds r4, r5, #0
 	adds r4, #0xbc
@@ -104,7 +104,7 @@ WifiFriendRosterState_Enter: @ 0x020fa488
 	ldr r0, [r0]
 	cmp r0, #0
 	ble .Lov02_020fa564
-	bl func_0200aa64
+	bl Wifi_GetFriendCount
 	adds r1, r5, #0
 	adds r1, #0xbc
 	ldr r2, [r1]
@@ -157,11 +157,11 @@ WifiFriendRosterState_Enter: @ 0x020fa488
 	ldr r0, ov02_data_020fa81c @ =0x027e0be0
 	movs r1, #1
 	ldr r0, [r0]
-	bl func_02004f48
+	bl BgScreen_GetBgLayer
 	movs r2, #0x1e
 	movs r1, #0
 	lsls r2, r2, #6
-	bl func_02005370
+	bl BgLayer_SetScrollOffset
 	ldr r0, ov02_data_020fa814 @ =0x02100fe4
 	ldr r0, [r0]
 	bl FrontEndPage_CreateBackButton
@@ -309,7 +309,7 @@ WifiFriendRosterState_Enter: @ 0x020fa488
 	ldr r0, [r0]
 	movs r1, #1
 	bl MenuSpinner_SetEnabled
-	bl func_0200aa64
+	bl Wifi_GetFriendCount
 	cmp r0, #0
 	bne .Lov02_020fa730
 	adds r0, r5, #0
@@ -322,18 +322,18 @@ WifiFriendRosterState_Enter: @ 0x020fa488
 .Lov02_020fa730:
 	movs r4, #0
 	adds r7, r4, #0
-	bl func_02009e2c
+	bl WifiSession_IsOnline
 	cmp r0, #0
 	bne .Lov02_020fa73e
 	movs r7, #1
 .Lov02_020fa73e:
 	cmp r7, #0
 	beq .Lov02_020fa74a
-	bl func_0200aab8
+	bl Wifi_FriendIterFirstRaw
 	str r0, [sp, #8]
 	b .Lov02_020fa90c
 .Lov02_020fa74a:
-	bl func_0200aa74
+	bl Wifi_FriendIterFirst
 	str r0, [sp, #8]
 	b .Lov02_020fa90c
 .Lov02_020fa752:
@@ -388,7 +388,7 @@ WifiFriendRosterState_Enter: @ 0x020fa488
 	ldr r1, [r1, #8]
 	adds r1, #0xb8
 	str r0, [r1]
-	bl func_0200ab44
+	bl Wifi_FriendIterGetIndex
 	ldr r1, ov02_data_020fa83c @ =0x020d1c10
 	lsls r0, r0, #6
 	adds r0, r1, r0
@@ -403,7 +403,7 @@ WifiFriendRosterState_Enter: @ 0x020fa488
 	str r0, [r1, #0x1c]
 	cmp r7, #0
 	beq .Lov02_020fa840
-	bl func_0200ab44
+	bl Wifi_FriendIterGetIndex
 	adds r1, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xbc
@@ -476,7 +476,7 @@ ov02_data_020fa83c: @ 0x020fa83c
 .Lov02_020fa866:
 	ldr r0, [sp, #0xc]
 	lsls r6, r0, #2
-	bl func_0200ab44
+	bl Wifi_FriendIterGetIndex
 	lsls r1, r0, #6
 	ldr r0, ov02_data_020fabe0 @ =0x020d1a50
 	adds r0, r0, r1
@@ -496,7 +496,7 @@ ov02_data_020fa83c: @ 0x020fa83c
 	ldr r1, [r1, #8]
 	adds r1, r1, r6
 	str r0, [r1, #0x18]
-	bl func_0200ab44
+	bl Wifi_FriendIterGetIndex
 	lsls r1, r0, #6
 	ldr r0, ov02_data_020fabe0 @ =0x020d1a50
 	adds r0, r0, r1
@@ -548,11 +548,11 @@ ov02_data_020fa83c: @ 0x020fa83c
 .Lov02_020fa8f8:
 	cmp r7, #0
 	beq .Lov02_020fa904
-	bl func_0200ab50
+	bl Wifi_FriendIterNextRaw
 	str r0, [sp, #8]
 	b .Lov02_020fa90a
 .Lov02_020fa904:
-	bl func_0200ab00
+	bl Wifi_FriendIterNext
 	str r0, [sp, #8]
 .Lov02_020fa90a:
 	adds3 r4, r4, 1
@@ -627,7 +627,7 @@ ov02_data_020fa83c: @ 0x020fa83c
 	cmp r6, #5
 	blt .Lov02_020fa92a
 	movs r6, #0
-	bl func_02009e2c
+	bl WifiSession_IsOnline
 	cmp r0, #0
 	bne .Lov02_020fa9a4
 	movs r6, #1
@@ -703,7 +703,7 @@ ov02_data_020fa83c: @ 0x020fa83c
 	beq .Lov02_020faa4c
 	add r0, sp, #0x18
 	adds r1, r3, #0
-	bl func_0200a82c
+	bl Wifi_FriendKeyToString
 	ldr r0, [r5, #0x5c]
 	add r1, sp, #0x18
 	movs r2, #2
@@ -746,7 +746,7 @@ ov02_data_020fa83c: @ 0x020fa83c
 	ldr r2, [r1, #4]
 	ldr r1, ov02_data_020fabf8 @ =0x0000ffe0
 	adds r1, r2, r1
-	bl func_02040984
+	bl Save_ReadEntry
 	adds r1, r5, #0
 	adds r1, #0xb4
 	str r0, [r1]
@@ -784,7 +784,7 @@ ov02_data_020fa83c: @ 0x020fa83c
 	adds r0, r5, #0
 	adds r0, #0xb4
 	ldr r0, [r0]
-	bl func_0200365c
+	bl SaveRecord_GetHeader
 	bl Heap_Free
 	b .Lov02_020fab0a
 .Lov02_020faaf2:
@@ -891,7 +891,7 @@ ov02_data_020fa83c: @ 0x020fa83c
 	adds r0, #0xac
 	ldr r0, [r0]
 	bl MenuSpinner_SetLeftVisible
-	bl func_0200aa64
+	bl Wifi_GetFriendCount
 	adds r1, r5, #0
 	adds r1, #0xbc
 	ldr r1, [r1]
@@ -958,7 +958,7 @@ WifiFriendRosterState_Update: @ 0x020fac28
 	adds r1, r5, #0
 	adds r1, #0xb0
 	str r0, [r1]
-	bl func_02014e10
+	bl Oam_GetDefaultPriority
 	adds r3, r0, #0
 	ldr r0, ov02_data_020fafa4 @ =0x027e0bb0
 	adds r1, r5, #0
@@ -966,7 +966,7 @@ WifiFriendRosterState_Update: @ 0x020fac28
 	ldr r0, [r0]
 	ldr r1, [r1]
 	movs r2, #0x50
-	bl func_02013fd0
+	bl SpriteList_SetSpriteOrder
 	movs r0, #0
 	strb r0, [r5, #4]
 .Lov02_020fac62:
@@ -1095,7 +1095,7 @@ WifiFriendRosterState_Update: @ 0x020fac28
 	movs r4, #0
 	adds r0, #0xb8
 	str r4, [r0]
-	bl func_02009e2c
+	bl WifiSession_IsOnline
 	cmp r0, #0
 	bne .Lov02_020fad70
 	movs r4, #1
@@ -1173,7 +1173,7 @@ WifiFriendRosterState_Update: @ 0x020fac28
 	add r0, sp, #0x12c
 	adds r0, #2
 	adds r1, r3, #0
-	bl func_0200a82c
+	bl Wifi_FriendKeyToString
 	add r1, sp, #0x12c
 	ldr r0, [r5, #0x5c]
 	adds r1, #2
@@ -1217,7 +1217,7 @@ WifiFriendRosterState_Update: @ 0x020fac28
 	ldr r2, [r1, #4]
 	ldr r1, ov02_data_020fafc0 @ =0x0000ffe0
 	adds r1, r2, r1
-	bl func_02040984
+	bl Save_ReadEntry
 	adds r1, r5, #0
 	adds r1, #0xb4
 	str r0, [r1]
@@ -1255,7 +1255,7 @@ WifiFriendRosterState_Update: @ 0x020fac28
 	adds r0, r5, #0
 	adds r0, #0xb4
 	ldr r0, [r0]
-	bl func_0200365c
+	bl SaveRecord_GetHeader
 	bl Heap_Free
 	b .Lov02_020faeda
 .Lov02_020faec2:
@@ -1391,7 +1391,7 @@ ov02_data_020fafc8: @ 0x020fafc8
 	.word 0x00001084
 .Lov02_020fafcc:
 	movs r6, #0
-	bl func_02009e2c
+	bl WifiSession_IsOnline
 	cmp r0, #0
 	bne .Lov02_020fafd8
 	movs r6, #1
@@ -1467,7 +1467,7 @@ ov02_data_020fafc8: @ 0x020fafc8
 	beq .Lov02_020fb080
 	add r0, sp, #0x100
 	adds r1, r3, #0
-	bl func_0200a82c
+	bl Wifi_FriendKeyToString
 	ldr r0, [r5, #0x5c]
 	add r1, sp, #0x100
 	movs r2, #2
@@ -1510,7 +1510,7 @@ ov02_data_020fafc8: @ 0x020fafc8
 	ldr r2, [r1, #4]
 	ldr r1, ov02_data_020fb39c @ =0x0000ffe0
 	adds r1, r2, r1
-	bl func_02040984
+	bl Save_ReadEntry
 	adds r1, r5, #0
 	adds r1, #0xb4
 	str r0, [r1]
@@ -1548,7 +1548,7 @@ ov02_data_020fafc8: @ 0x020fafc8
 	adds r0, r5, #0
 	adds r0, #0xb4
 	ldr r0, [r0]
-	bl func_0200365c
+	bl SaveRecord_GetHeader
 	bl Heap_Free
 	b .Lov02_020fb13e
 .Lov02_020fb126:
@@ -1674,7 +1674,7 @@ ov02_data_020fafc8: @ 0x020fafc8
 	cmp r1, #0
 	beq .Lov02_020fb208
 	movs r6, #0
-	bl func_02009e2c
+	bl WifiSession_IsOnline
 	cmp r0, #0
 	bne .Lov02_020fb22a
 	movs r6, #1
@@ -1752,7 +1752,7 @@ ov02_data_020fafc8: @ 0x020fafc8
 	add r0, sp, #0xd0
 	adds r0, #2
 	adds r1, r3, #0
-	bl func_0200a82c
+	bl Wifi_FriendKeyToString
 	add r1, sp, #0xd0
 	ldr r0, [r5, #0x5c]
 	adds r1, #2
@@ -1796,7 +1796,7 @@ ov02_data_020fafc8: @ 0x020fafc8
 	ldr r2, [r1, #4]
 	ldr r1, ov02_data_020fb39c @ =0x0000ffe0
 	adds r1, r2, r1
-	bl func_02040984
+	bl Save_ReadEntry
 	adds r1, r5, #0
 	adds r1, #0xb4
 	str r0, [r1]
@@ -1834,7 +1834,7 @@ ov02_data_020fafc8: @ 0x020fafc8
 	adds r0, r5, #0
 	adds r0, #0xb4
 	ldr r0, [r0]
-	bl func_0200365c
+	bl SaveRecord_GetHeader
 	bl Heap_Free
 	b .Lov02_020fb3b8
 .Lov02_020fb37c:
@@ -1958,7 +1958,7 @@ ov02_data_020fb3ac: @ 0x020fb3ac
 	adds r1, #0xb8
 	str r0, [r1]
 	movs r6, #0
-	bl func_02009e2c
+	bl WifiSession_IsOnline
 	cmp r0, #0
 	bne .Lov02_020fb47c
 	movs r6, #1
@@ -2034,7 +2034,7 @@ ov02_data_020fb3ac: @ 0x020fb3ac
 	beq .Lov02_020fb524
 	add r0, sp, #0xa4
 	adds r1, r3, #0
-	bl func_0200a82c
+	bl Wifi_FriendKeyToString
 	ldr r0, [r5, #0x5c]
 	add r1, sp, #0xa4
 	movs r2, #2
@@ -2077,7 +2077,7 @@ ov02_data_020fb3ac: @ 0x020fb3ac
 	ldr r2, [r1, #4]
 	ldr r1, ov02_data_020fb750 @ =0x0000ffe0
 	adds r1, r2, r1
-	bl func_02040984
+	bl Save_ReadEntry
 	adds r1, r5, #0
 	adds r1, #0xb4
 	str r0, [r1]
@@ -2115,7 +2115,7 @@ ov02_data_020fb3ac: @ 0x020fb3ac
 	adds r0, r5, #0
 	adds r0, #0xb4
 	ldr r0, [r0]
-	bl func_0200365c
+	bl SaveRecord_GetHeader
 	bl Heap_Free
 	b .Lov02_020fb5e2
 .Lov02_020fb5ca:
@@ -2254,7 +2254,7 @@ ov02_data_020fb3ac: @ 0x020fb3ac
 	bne .Lov02_020fb6f2
 	bl Sound_PlayPress
 	movs r6, #0
-	bl func_02009e2c
+	bl WifiSession_IsOnline
 	cmp r0, #0
 	bne .Lov02_020fb6e8
 	movs r6, #1
@@ -2349,7 +2349,7 @@ ov02_data_020fb75c: @ 0x020fb75c
 	add r0, sp, #0x74
 	adds r0, #2
 	adds r1, r3, #0
-	bl func_0200a82c
+	bl Wifi_FriendKeyToString
 	add r1, sp, #0x74
 	ldr r0, [r5, #0x5c]
 	adds r1, #2
@@ -2393,7 +2393,7 @@ ov02_data_020fb75c: @ 0x020fb75c
 	ldr r2, [r1, #4]
 	ldr r1, ov02_data_020fbaec @ =0x0000ffe0
 	adds r1, r2, r1
-	bl func_02040984
+	bl Save_ReadEntry
 	adds r1, r5, #0
 	adds r1, #0xb4
 	str r0, [r1]
@@ -2431,7 +2431,7 @@ ov02_data_020fb75c: @ 0x020fb75c
 	adds r0, r5, #0
 	adds r0, #0xb4
 	ldr r0, [r0]
-	bl func_0200365c
+	bl SaveRecord_GetHeader
 	bl Heap_Free
 	b .Lov02_020fb872
 .Lov02_020fb85a:
@@ -2529,7 +2529,7 @@ ov02_data_020fb75c: @ 0x020fb75c
 	ldrsb r0, [r2, r0]
 	movs r2, #0xf
 	adds r3, r1, #0
-	bl func_020146fc
+	bl ObjPalette_RotateColors
 	adds r0, r5, #0
 	adds r0, #0xb8
 	ldr r2, [r0]
@@ -2562,7 +2562,7 @@ ov02_data_020fb75c: @ 0x020fb75c
 	adds r1, r3, r1
 	adds3 r2, r2, 7
 	movs r3, #1
-	bl func_0201354c
+	bl Sprite_DrawAt
 	adds r0, r5, #0
 	adds r0, #0xb8
 	ldr r2, [r0]
@@ -2577,7 +2577,7 @@ ov02_data_020fb75c: @ 0x020fb75c
 	subs r1, r3, r1
 	adds r2, #0x1f
 	movs r3, #2
-	bl func_0201354c
+	bl Sprite_DrawAt
 	adds r0, r5, #0
 	adds r0, #0xb8
 	ldr r2, [r0]
@@ -2592,7 +2592,7 @@ ov02_data_020fb75c: @ 0x020fb75c
 	adds r1, r3, r1
 	adds r2, #0x1f
 	movs r3, #3
-	bl func_0201354c
+	bl Sprite_DrawAt
 	adds r0, r5, #0
 	adds r0, #0xc0
 	ldr r0, [r0]
@@ -2621,7 +2621,7 @@ ov02_data_020fb75c: @ 0x020fb75c
 	ldr r0, ov02_data_020fbb0c @ =0x027e0bdc
 	movs r1, #1
 	ldr r0, [r0]
-	bl func_02004f48
+	bl BgScreen_GetBgLayer
 	adds r1, r5, #0
 	adds r1, #0xc4
 	ldr r1, [r1]
@@ -2631,7 +2631,7 @@ ov02_data_020fb75c: @ 0x020fb75c
 	movs r2, #0x1b
 	lsrs r1, r1, #0x18
 	lsls r2, r2, #6
-	bl func_02005370
+	bl BgLayer_SetScrollOffset
 	adds r0, r5, #0
 	adds r7, r5, #0
 	str r0, [sp, #0x3c]
@@ -2706,18 +2706,18 @@ ov02_data_020fb75c: @ 0x020fb75c
 	bl Sprite_ClearFlags
 	movs r4, #0
 	adds r7, r4, #0
-	bl func_02009e2c
+	bl WifiSession_IsOnline
 	cmp r0, #0
 	bne .Lov02_020fba9c
 	movs r7, #1
 .Lov02_020fba9c:
 	cmp r7, #0
 	beq .Lov02_020fbaa8
-	bl func_0200aab8
+	bl Wifi_FriendIterFirstRaw
 	str r0, [sp, #8]
 	b .Lov02_020fbc56
 .Lov02_020fbaa8:
-	bl func_0200aa74
+	bl Wifi_FriendIterFirst
 	str r0, [sp, #8]
 	b .Lov02_020fbc56
 .Lov02_020fbab0:
@@ -2795,7 +2795,7 @@ ov02_data_020fbb0c: @ 0x020fbb0c
 	ldr r1, [r1, #8]
 	adds r1, #0xb8
 	str r0, [r1]
-	bl func_0200ab44
+	bl Wifi_FriendIterGetIndex
 	ldr r1, ov02_data_020fbebc @ =0x020d1c10
 	lsls r0, r0, #6
 	adds r0, r1, r0
@@ -2810,7 +2810,7 @@ ov02_data_020fbb0c: @ 0x020fbb0c
 	str r0, [r1, #0x1c]
 	cmp r7, #0
 	beq .Lov02_020fbb8a
-	bl func_0200ab44
+	bl Wifi_FriendIterGetIndex
 	adds r1, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xbc
@@ -2851,7 +2851,7 @@ ov02_data_020fbb0c: @ 0x020fbb0c
 .Lov02_020fbbb0:
 	ldr r0, [sp, #0xc]
 	lsls r6, r0, #2
-	bl func_0200ab44
+	bl Wifi_FriendIterGetIndex
 	lsls r1, r0, #6
 	ldr r0, ov02_data_020fbec0 @ =0x020d1a50
 	adds r0, r0, r1
@@ -2871,7 +2871,7 @@ ov02_data_020fbb0c: @ 0x020fbb0c
 	ldr r1, [r1, #8]
 	adds r1, r1, r6
 	str r0, [r1, #0x18]
-	bl func_0200ab44
+	bl Wifi_FriendIterGetIndex
 	lsls r1, r0, #6
 	ldr r0, ov02_data_020fbec0 @ =0x020d1a50
 	adds r0, r0, r1
@@ -2923,11 +2923,11 @@ ov02_data_020fbb0c: @ 0x020fbb0c
 .Lov02_020fbc42:
 	cmp r7, #0
 	beq .Lov02_020fbc4e
-	bl func_0200ab50
+	bl Wifi_FriendIterNextRaw
 	str r0, [sp, #8]
 	b .Lov02_020fbc54
 .Lov02_020fbc4e:
-	bl func_0200ab00
+	bl Wifi_FriendIterNext
 	str r0, [sp, #8]
 .Lov02_020fbc54:
 	adds3 r4, r4, 1
@@ -2949,7 +2949,7 @@ ov02_data_020fbb0c: @ 0x020fbb0c
 	movs r4, #0
 	adds r0, #0xb8
 	str r4, [r0]
-	bl func_02009e2c
+	bl WifiSession_IsOnline
 	cmp r0, #0
 	bne .Lov02_020fbc80
 	movs r4, #1
@@ -3025,7 +3025,7 @@ ov02_data_020fbb0c: @ 0x020fbb0c
 	beq .Lov02_020fbd28
 	add r0, sp, #0x48
 	adds r1, r3, #0
-	bl func_0200a82c
+	bl Wifi_FriendKeyToString
 	ldr r0, [r5, #0x5c]
 	add r1, sp, #0x48
 	movs r2, #2
@@ -3068,7 +3068,7 @@ ov02_data_020fbb0c: @ 0x020fbb0c
 	ldr r2, [r1, #4]
 	ldr r1, ov02_data_020fbed4 @ =0x0000ffe0
 	adds r1, r2, r1
-	bl func_02040984
+	bl Save_ReadEntry
 	adds r1, r5, #0
 	adds r1, #0xb4
 	str r0, [r1]
@@ -3106,7 +3106,7 @@ ov02_data_020fbb0c: @ 0x020fbb0c
 	adds r0, r5, #0
 	adds r0, #0xb4
 	ldr r0, [r0]
-	bl func_0200365c
+	bl SaveRecord_GetHeader
 	bl Heap_Free
 	b .Lov02_020fbde6
 .Lov02_020fbdce:
@@ -3214,7 +3214,7 @@ ov02_data_020fbb0c: @ 0x020fbb0c
 	adds r0, #0xac
 	ldr r0, [r0]
 	bl MenuSpinner_SetLeftVisible
-	bl func_0200aa64
+	bl Wifi_GetFriendCount
 	adds r1, r5, #0
 	adds r1, #0xbc
 	ldr r1, [r1]
@@ -3644,7 +3644,7 @@ ov02_data_020fbee0: @ 0x020fbee0
 	adds r2, r1, #0
 	movs r3, #0
 	bl FrontEndPage_SetTextById
-	bl func_02009e2c
+	bl WifiSession_IsOnline
 	cmp r0, #0
 	beq .Lov02_020fc23e
 	ldr r0, ov02_data_020fc254 @ =0x02100fe4
@@ -3804,8 +3804,8 @@ WifiSetupUtilityState_Update: @ 0x020fc2b0
 	ldr r0, ov02_data_020fc384 @ =0x02100fe4
 	ldr r0, [r0]
 	bl WifiPage_RestoreDisplay
-	bl func_02009b80
-	bl func_02009adc
+	bl Wifi_ClearDWCInitResult
+	bl Wifi_RunDWCInit
 	ldr r0, ov02_data_020fc384 @ =0x02100fe4
 	movs r2, #0x1e
 	ldr r0, [r0]
@@ -3817,7 +3817,7 @@ WifiSetupUtilityState_Update: @ 0x020fc2b0
 	ldrsh r0, [r1, r0]
 	ldr r1, ov02_data_020fc398 @ =0x020d1070
 	ldrb r1, [r1]
-	bl func_0201cf94
+	bl Music_Start
 	ldr r0, ov02_data_020fc384 @ =0x02100fe4
 	ldr r2, [r6, #8]
 	ldr r0, [r0]
@@ -3908,14 +3908,14 @@ WifiTaskState_Enter: @ 0x020fc400
 	movs r2, #0
 	bl WifiPage_GotoState
 	ldr r0, [r5, #0xc]
-	bl func_0200a9ac
+	bl Wifi_DeleteFriend
 	ldr r1, [r5, #0xc]
 	ldr r0, ov02_data_020fc45c @ =0x020d15d4
 	lsls r1, r1, #0x18
 	asrs r1, r1, #0x18
-	bl func_0203e230
+	bl TimeRecords_ClearHolder
 	movs r0, #1
-	bl func_0205de24
+	bl SaveDir_LoadChecked
 	str r0, [r5, #0x10]
 	movs r4, #0
 	ldr r6, ov02_data_020fc460 @ =0x0000ffe0
@@ -3930,7 +3930,7 @@ WifiTaskState_Enter: @ 0x020fc400
 	adds r1, r1, r6
 	cmp r2, r1
 	bne .Lov02_020fc448
-	bl func_0205ddd4
+	bl SaveFS_BeginDeleteRecordChecked
 	str r0, [r5, #0x14]
 .Lov02_020fc448:
 	adds3 r4, r4, 1
@@ -3958,15 +3958,15 @@ WifiTaskState_Update: @ 0x020fc464
 	beq .Lov02_020fc482
 	adds r0, r4, #0
 	adds r0, #0x14
-	bl func_0205dde8
+	bl SaveJob_PollChecked
 	cmp r0, #0
 	beq .Lov02_020fc498
-	bl func_0200326c
+	bl SaveFS_GetStatus
 	cmp r0, #2
 	bne .Lov02_020fc498
 .Lov02_020fc482:
 	ldr r0, [r4, #0x10]
-	bl func_02003910
+	bl SaveDir_Free
 	ldr r0, ov02_data_020fc49c @ =0x02100fe4
 	ldr r2, [r4, #8]
 	ldr r0, [r0]
@@ -4500,13 +4500,13 @@ FrontEndScene_CreateMainIcon: @ 0x020fc640
 	adds r0, r5, #0
 	adds r0, #0xa0
 	ldr r4, [r0]
-	bl func_02014e10
+	bl Oam_GetDefaultPriority
 	adds r3, r0, #0
 	ldr r0, ov02_data_020fc7bc @ =0x027e0bb0
 	adds r1, r4, #0
 	ldr r0, [r0]
 	movs r2, #0x50
-	bl func_02013fd0
+	bl SpriteList_SetSpriteOrder
 	lsls r0, r7, #2
 	adds r1, r6, r0
 	ldr r0, ov02_data_020fc7c0 @ =0x00000558
@@ -4582,8 +4582,8 @@ FrontEndScene_SelectMainIcon: @ 0x020fc7c4
 ov02_data_020fc82c: @ 0x020fc82c
 	.word 0x0000056c
 
-	thumb_func_start ov02_func_020fc830
-ov02_func_020fc830: @ 0x020fc830
+	thumb_func_start FrontEndScene_CycleCursorColors
+FrontEndScene_CycleCursorColors: @ 0x020fc830
 	push {r3, lr}
 	ldr r1, ov02_data_020fc850 @ =0x0000056c
 	ldr r0, [r0, r1]
@@ -4597,14 +4597,14 @@ ov02_func_020fc830: @ 0x020fc830
 	ldrsb r0, [r2, r0]
 	movs r2, #0xf
 	adds r3, r1, #0
-	bl func_020146fc
+	bl ObjPalette_RotateColors
 .Lov02_020fc84e:
 	pop {r3, pc}
 ov02_data_020fc850: @ 0x020fc850
 	.word 0x0000056c
 
-	thumb_func_start ov02_func_020fc854
-ov02_func_020fc854: @ 0x020fc854
+	thumb_func_start FrontEndScene_HitTestMainIcons
+FrontEndScene_HitTestMainIcons: @ 0x020fc854
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r5, r0, #0
@@ -4684,8 +4684,8 @@ ov02_func_020fc854: @ 0x020fc854
 ov02_data_020fc8ec: @ 0x020fc8ec
 	.word 0x00000000
 
-	thumb_func_start ov02_func_020fc8f0
-ov02_func_020fc8f0: @ 0x020fc8f0
+	thumb_func_start FrontEndScene_GetEntrySelection
+FrontEndScene_GetEntrySelection: @ 0x020fc8f0
 	push {r3, r4}
 	cmp r1, #0
 	bne .Lov02_020fc908
@@ -4756,7 +4756,7 @@ FrontEndScene_Ctor: @ 0x020fc95c
 	movs r0, #0xfb
 	lsls r0, r0, #2
 	adds r0, r7, r0
-	bl func_02018924
+	bl DualWorldView_Ctor
 	ldr r0, ov02_data_020fca54 @ =0x000006c8
 	adds r6, r7, r0
 	ldr r0, ov02_data_020fca58 @ =0x00000cec
@@ -4808,14 +4808,14 @@ FrontEndScene_Ctor: @ 0x020fc95c
 	lsls r1, r1, #2
 	adds r0, r7, #0
 	adds r1, r7, r1
-	bl func_02044fe4
+	bl MenuScene_SetWorldView
 	movs r0, #0xfb
 	movs r1, #0x80
 	lsls r0, r0, #2
 	adds r2, r1, #0
 	adds r0, r7, r0
 	adds r2, #0x9a
-	bl func_02018a10
+	bl DualWorldView_SetScreenOffset
 	ldr r0, ov02_data_020fca60 @ =0x04000050
 	movs r1, #1
 	movs r2, #0
@@ -4887,17 +4887,17 @@ FrontEndScene_Load: @ 0x020fca70
 	sub sp, #0x44
 	adds r5, r0, #0
 	bl PagedMenuScene_Load
-	bl func_0203ea9c
+	bl Game_ResetRaceOptions
 	ldr r1, ov02_data_020fcc20 @ =0x027e0bb4
 	movs r0, #0xa5
 	lsls r0, r0, #2
 	ldr r1, [r1]
 	adds r0, r5, r0
-	bl func_0200e970
+	bl PlacementList_SpawnVisible
 	movs r0, #0xa5
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	bl func_0200e9b0
+	bl PlacementList_DespawnHidden
 	adds r0, r5, #0
 	adds r0, #0x3c
 	movs r1, #0xc0
@@ -4936,7 +4936,7 @@ FrontEndScene_Load: @ 0x020fca70
 	ldr r0, ov02_data_020fcc24 @ =0x00000534
 	adds r1, r4, #0
 	ldr r0, [r5, r0]
-	bl ov02_func_020ea958
+	bl Obj0C0_SetIntro
 	movs r0, #0
 	movs r1, #0x53
 	mvns r0, r0
@@ -4957,7 +4957,7 @@ FrontEndScene_Load: @ 0x020fca70
 	adds r1, #0x10
 	ldrb r1, [r5, r1]
 	ldr r0, [r5, r0]
-	bl ov02_func_020eabdc
+	bl Obj0C0_Nop
 	movs r3, #0
 	str r3, [sp]
 	ldr r0, ov02_data_020fcc20 @ =0x027e0bb4
@@ -4983,13 +4983,13 @@ FrontEndScene_Load: @ 0x020fca70
 	ldr r0, [r5, r0]
 	adds r0, #0xa0
 	ldr r6, [r0]
-	bl func_02014e10
+	bl Oam_GetDefaultPriority
 	adds r3, r0, #0
 	ldr r0, ov02_data_020fcc44 @ =0x027e0bb0
 	adds r1, r6, #0
 	ldr r0, [r0]
 	movs r2, #0x51
-	bl func_02013fd0
+	bl SpriteList_SetSpriteOrder
 	movs r0, #0xf1
 	movs r1, #0
 	lsls r0, r0, #2
@@ -5004,7 +5004,7 @@ FrontEndScene_Load: @ 0x020fca70
 	lsls r2, r2, #2
 	movs r1, #1
 	adds r2, r5, r2
-	bl func_02008ed8
+	bl PlacedCamera_Ctor
 	adds r1, r0, #0
 .Lov02_020fcb82:
 	movs r2, #0
@@ -5012,7 +5012,7 @@ FrontEndScene_Load: @ 0x020fca70
 	str r2, [sp]
 	ldr r0, [r0]
 	adds r3, r2, #0
-	bl func_02007850
+	bl CameraDirector_SetCamera
 	add r0, sp, #0x14
 	str r0, [sp]
 	ldr r0, ov02_data_020fcc48 @ =0x027e0ba8
@@ -5020,7 +5020,7 @@ FrontEndScene_Load: @ 0x020fca70
 	ldr r0, [r0]
 	add r2, sp, #0xc
 	add r3, sp, #8
-	bl func_02007984
+	bl CameraDirector_Update
 	movs r0, #0x90
 	bl operator_new
 	adds r1, r0, #0
@@ -5029,7 +5029,7 @@ FrontEndScene_Load: @ 0x020fca70
 	lsls r2, r2, #2
 	movs r1, #0
 	adds r2, r5, r2
-	bl func_02008ed8
+	bl PlacedCamera_Ctor
 	adds r1, r0, #0
 .Lov02_020fcbba:
 	movs r0, #0
@@ -5038,7 +5038,7 @@ FrontEndScene_Load: @ 0x020fca70
 	movs r2, #1
 	ldr r0, [r0]
 	movs r3, #0x60
-	bl func_02007850
+	bl CameraDirector_SetCamera
 	b .Lov02_020fcbf2
 .Lov02_020fcbcc:
 	movs r0, #0x90
@@ -5049,7 +5049,7 @@ FrontEndScene_Load: @ 0x020fca70
 	lsls r2, r2, #2
 	movs r1, #0
 	adds r2, r5, r2
-	bl func_02008ed8
+	bl PlacedCamera_Ctor
 	adds r1, r0, #0
 .Lov02_020fcbe4:
 	movs r2, #0
@@ -5057,7 +5057,7 @@ FrontEndScene_Load: @ 0x020fca70
 	str r2, [sp]
 	ldr r0, [r0]
 	adds r3, r2, #0
-	bl func_02007850
+	bl CameraDirector_SetCamera
 .Lov02_020fcbf2:
 	cmp r4, #0
 	bne .Lov02_020fcc0a
@@ -5113,11 +5113,11 @@ FrontEndScene_Update: @ 0x020fcc4c
 	lsls r0, r0, #2
 	ldr r1, [r1]
 	adds r0, r4, r0
-	bl func_0200e970
+	bl PlacementList_SpawnVisible
 	movs r0, #0xa5
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200e9b0
+	bl PlacementList_DespawnHidden
 	adds r0, r4, #0
 	bl FrontEndScene_UpdateFade
 	adds r0, r4, #0
@@ -5127,7 +5127,7 @@ FrontEndScene_Update: @ 0x020fcc4c
 	cmp r0, #0
 	beq .Lov02_020fcc82
 	adds r0, r4, #0
-	bl ov02_func_020fd86c
+	bl FrontEndScene_ApplyMenuChoice
 .Lov02_020fcc82:
 	ldr r0, ov02_data_020fcca4 @ =0x0000054c
 	movs r2, #0xa
@@ -5136,10 +5136,10 @@ FrontEndScene_Update: @ 0x020fcc4c
 	strb r1, [r4, r0]
 	ldr r0, ov02_data_020fcca8 @ =0x020d0c64
 	movs r1, #0x55
-	bl func_02041060
+	bl SavingNotice_SetPosition
 	ldr r0, ov02_data_020fcca8 @ =0x020d0c64
 	movs r1, #1
-	bl func_02040ff8
+	bl SavingNotice_Update
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov02_data_020fcca0: @ 0x020fcca0
@@ -5149,8 +5149,8 @@ ov02_data_020fcca4: @ 0x020fcca4
 ov02_data_020fcca8: @ 0x020fcca8
 	.word 0x020d0c64
 
-	thumb_func_start ov02_func_020fccac
-ov02_func_020fccac: @ 0x020fccac
+	thumb_func_start FrontEndScene_SetMainBlend
+FrontEndScene_SetMainBlend: @ 0x020fccac
 	push {r3, lr}
 	movs r0, #0x10
 	blx FX_Mul
@@ -5166,8 +5166,8 @@ ov02_func_020fccac: @ 0x020fccac
 ov02_data_020fccc8: @ 0x020fccc8
 	.word 0x04000050
 
-	thumb_func_start ov02_func_020fcccc
-ov02_func_020fcccc: @ 0x020fcccc
+	thumb_func_start FrontEndScene_DestroyMainIcons
+FrontEndScene_DestroyMainIcons: @ 0x020fcccc
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, ov02_data_020fcd10 @ =0x00000558
 	movs r6, #0
@@ -5204,8 +5204,8 @@ ov02_func_020fcccc: @ 0x020fcccc
 ov02_data_020fcd10: @ 0x020fcd10
 	.word 0x00000558
 
-	thumb_func_start ov02_func_020fcd14
-ov02_func_020fcd14: @ 0x020fcd14
+	thumb_func_start FrontEndScene_IsLocalPage
+FrontEndScene_IsLocalPage: @ 0x020fcd14
 	cmp r1, #1
 	beq .Lov02_020fcd26
 	cmp r1, #2
@@ -5247,7 +5247,7 @@ FrontEndScene_MainUpdate: @ 0x020fcd30
 	ldrb r1, [r4, r1]
 	cmp r1, #0
 	beq .Lov02_020fcdbe
-	bl ov02_func_020fcccc
+	bl FrontEndScene_DestroyMainIcons
 	ldr r1, ov02_data_020fcfa4 @ =0x00000528
 	movs r0, #0x5c
 	ldr r2, [r4, r1]
@@ -5259,7 +5259,7 @@ FrontEndScene_MainUpdate: @ 0x020fcd30
 	strb r0, [r4, r1]
 	adds r0, r4, #0
 	movs r1, #0
-	bl ov02_func_020fccac
+	bl FrontEndScene_SetMainBlend
 	ldr r1, ov02_data_020fcfac @ =0x00000578
 	movs r2, #0
 	str r2, [r4, r1]
@@ -5294,7 +5294,7 @@ FrontEndScene_MainUpdate: @ 0x020fcd30
 	ldr r0, [r0]
 	bl Sprite_ClearFlags
 .Lov02_020fcdbe:
-	bl func_02040870
+	bl Save_IsBusy
 	cmp r0, #0
 	bne .Lov02_020fcde0
 	ldr r2, ov02_data_020fcfac @ =0x00000578
@@ -5306,7 +5306,7 @@ FrontEndScene_MainUpdate: @ 0x020fcd30
 	bne .Lov02_020fcdec
 	subs r2, #0x44
 	ldr r0, [r4, r2]
-	bl ov02_func_020eabe0
+	bl Obj0C0_IsIntroDone
 	cmp r0, #0
 	bne .Lov02_020fcde2
 .Lov02_020fcde0:
@@ -5363,7 +5363,7 @@ FrontEndScene_MainUpdate: @ 0x020fcd30
 	subs r1, #0x4c
 	ldr r1, [r4, r1]
 	ldr r2, [r2]
-	bl ov02_func_020fc8f0
+	bl FrontEndScene_GetEntrySelection
 	adds r1, r0, #0
 	adds r0, r4, #0
 	bl FrontEndScene_SelectMainIcon
@@ -5389,7 +5389,7 @@ FrontEndScene_MainUpdate: @ 0x020fcd30
 	ldr r1, ov02_data_020fcfb8 @ =0x00000574
 	adds r0, r4, #0
 	ldr r1, [r4, r1]
-	bl ov02_func_020fccac
+	bl FrontEndScene_SetMainBlend
 	b .Lov02_020fcf9c
 .Lov02_020fce80:
 	ldr r2, ov02_data_020fcfc4 @ =0x0000054c
@@ -5453,7 +5453,7 @@ FrontEndScene_MainUpdate: @ 0x020fcd30
 	cmp r1, r0
 	beq .Lov02_020fcf9c
 	adds r0, r4, #0
-	bl ov02_func_020fcccc
+	bl FrontEndScene_DestroyMainIcons
 	b .Lov02_020fcf9c
 .Lov02_020fcf02:
 	ldr r0, ov02_data_020fcfd0 @ =0x0000052c
@@ -5463,7 +5463,7 @@ FrontEndScene_MainUpdate: @ 0x020fcd30
 	str r2, [r4, r0]
 	ldr r1, [r4, r1]
 	adds r0, r4, #0
-	bl ov02_func_020fcd14
+	bl FrontEndScene_IsLocalPage
 	cmp r0, #0
 	beq .Lov02_020fcf50
 	adds r0, r4, #0
@@ -5533,10 +5533,10 @@ FrontEndScene_MainUpdate: @ 0x020fcd30
 	ldr r1, ov02_data_020fcfb8 @ =0x00000574
 	adds r0, r4, #0
 	ldr r1, [r4, r1]
-	bl ov02_func_020fccac
+	bl FrontEndScene_SetMainBlend
 .Lov02_020fcf9c:
 	adds r0, r4, #0
-	bl ov02_func_020fc830
+	bl FrontEndScene_CycleCursorColors
 	pop {r4, pc}
 ov02_data_020fcfa4: @ 0x020fcfa4
 	.word 0x00000528
@@ -5639,7 +5639,7 @@ FrontEndScene_ShowMainCaption: @ 0x020fcff4
 	cmp r0, #2
 	bne .Lov02_020fd072
 	ldr r0, ov02_data_020fd344 @ =0x020d14bc
-	bl func_0203fd20
+	bl Progress_HasFlag4000OrA2Started
 	cmp r0, #0
 	beq .Lov02_020fd088
 .Lov02_020fd072:
@@ -5799,7 +5799,7 @@ FrontEndScene_ShowMainCaption: @ 0x020fcff4
 	cmp r1, r0
 	bne .Lov02_020fd288
 	ldr r0, ov02_data_020fd344 @ =0x020d14bc
-	bl func_0203fd20
+	bl Progress_HasFlag4000OrA2Started
 	cmp r0, #0
 	bne .Lov02_020fd1fa
 	ldr r0, ov02_data_020fd348 @ =0x02100d30
@@ -6025,7 +6025,7 @@ ov02_data_020fd36c: @ 0x020fd36c
 	adds r0, #0x48
 	ldr r0, [r4, r0]
 	str r0, [sp, #0xc]
-	bl func_02040a48
+	bl Save_HasGameSlot
 	adds r7, r0, #0
 	ldr r0, ov02_data_020fd500 @ =0x00000c6c
 	movs r1, #0
@@ -6051,7 +6051,7 @@ ov02_data_020fd36c: @ 0x020fd36c
 	ldr r0, [sp, #0xc]
 	adds r1, r6, #0
 	adds r2, r5, #1
-	bl func_02040d54
+	bl SaveSlot_ReadName
 	ldr r0, ov02_data_020fd504 @ =0x0000145a
 	movs r1, #0
 	bl Text_Get
@@ -6209,7 +6209,7 @@ FrontEndScene_CreateMainIcons: @ 0x020fd524
 	ldr r1, [r6, r0]
 	cmp r1, #0
 	bne .Lov02_020fd55c
-	bl func_02040a7c
+	bl Save_GetGameSlotMask
 	cmp r5, #3
 	blt .Lov02_020fd53c
 	b .Lov02_020fd63e
@@ -6244,7 +6244,7 @@ FrontEndScene_CreateMainIcons: @ 0x020fd524
 	cmp r4, #1
 	bne .Lov02_020fd584
 	ldr r0, ov02_data_020fd648 @ =0x020d14bc
-	bl func_0203fd20
+	bl Progress_HasFlag4000OrA2Started
 	cmp r0, #0
 	bne .Lov02_020fd584
 	movs r4, #2
@@ -6263,7 +6263,7 @@ FrontEndScene_CreateMainIcons: @ 0x020fd524
 	cmp r4, #0x23
 	bne .Lov02_020fd5aa
 	ldr r0, ov02_data_020fd648 @ =0x020d14bc
-	bl func_0203fd20
+	bl Progress_HasFlag4000OrA2Started
 	cmp r0, #0
 	bne .Lov02_020fd5aa
 	movs r4, #0x24
@@ -6441,7 +6441,7 @@ FrontEndScene_MainHandleInput: @ 0x020fd64c
 	subs r0, r0, r4
 	cmp r0, #0x78
 	bls .Lov02_020fd70a
-	bl func_02040884
+	bl Save_WriteCurrentSlot
 .Lov02_020fd70a:
 	ldr r1, ov02_data_020fd808 @ =0x00000528
 	adds r0, r5, #0
@@ -6451,7 +6451,7 @@ FrontEndScene_MainHandleInput: @ 0x020fd64c
 	muls r3, r1, r3
 	ldr r1, ov02_data_020fd80c @ =0x020febe0
 	ldr r1, [r1, r3]
-	bl ov02_func_020fd820
+	bl FrontEndScene_GoToMenu
 	bl Sound_PlayButton3
 	add sp, #8
 	pop {r4, r5, r6, pc}
@@ -6462,7 +6462,7 @@ FrontEndScene_MainHandleInput: @ 0x020fd64c
 	ldr r1, [sp, #4]
 	ldr r2, [sp]
 	adds r0, r5, #0
-	bl ov02_func_020fc854
+	bl FrontEndScene_HitTestMainIcons
 	adds r4, r0, #0
 .Lov02_020fd73a:
 	movs r0, #0
@@ -6552,7 +6552,7 @@ FrontEndScene_MainHandleInput: @ 0x020fd64c
 	lsls r2, r2, #2
 	ldr r1, [r2, r1]
 	adds r0, r5, #0
-	bl ov02_func_020fd820
+	bl FrontEndScene_GoToMenu
 	add sp, #8
 	pop {r4, r5, r6, pc}
 .Lov02_020fd7ee:
@@ -6581,8 +6581,8 @@ ov02_data_020fd818: @ 0x020fd818
 ov02_data_020fd81c: @ 0x020fd81c
 	.word ov02_data_020febe4
 
-	thumb_func_start ov02_func_020fd820
-ov02_func_020fd820: @ 0x020fd820
+	thumb_func_start FrontEndScene_GoToMenu
+FrontEndScene_GoToMenu: @ 0x020fd820
 	ldr r3, ov02_data_020fd840 @ =0x0000054c
 	movs r2, #1
 	strb r2, [r0, r3]
@@ -6625,8 +6625,8 @@ FrontEndScene_GoBack: @ 0x020fd84c
 ov02_data_020fd868: @ 0x020fd868
 	.word ov02_data_02100c58
 
-	thumb_func_start ov02_func_020fd86c
-ov02_func_020fd86c: @ 0x020fd86c
+	thumb_func_start FrontEndScene_ApplyMenuChoice
+FrontEndScene_ApplyMenuChoice: @ 0x020fd86c
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020fdbac @ =0x00000528
@@ -6662,7 +6662,7 @@ ov02_func_020fd86c: @ 0x020fd86c
 	ldr r0, [r4, r0]
 	ldr r1, ov02_data_020fdbb0 @ =0x020d0c10
 	str r0, [r1]
-	bl func_02040a48
+	bl Save_HasGameSlot
 	ldr r1, ov02_data_020fdbb4 @ =0x0210135c
 	strb r0, [r1]
 .Lov02_020fd8b6:
@@ -6675,7 +6675,7 @@ ov02_func_020fd86c: @ 0x020fd86c
 	cmp r0, #0
 	bne .Lov02_020fd8e8
 	movs r0, #8
-	bl func_0205de24
+	bl SaveDir_LoadChecked
 	ldr r1, [r0, #8]
 	cmp r1, #1
 	bne .Lov02_020fd8d6
@@ -6684,21 +6684,21 @@ ov02_func_020fd86c: @ 0x020fd86c
 .Lov02_020fd8d6:
 	movs r5, #0
 .Lov02_020fd8d8:
-	bl func_02003910
+	bl SaveDir_Free
 	cmp r5, #0
 	bne .Lov02_020fd8e8
-	bl func_02040908
+	bl Save_RequestWriteSystem
 	movs r5, #1
 	b .Lov02_020fdf02
 .Lov02_020fd8e8:
 	movs r5, #0
-	bl func_02040870
+	bl Save_IsBusy
 	cmp r0, #0
 	bne .Lov02_020fd924
-	bl func_0203e824
+	bl Profile_SetDefaults
 	ldr r0, ov02_data_020fdbbc @ =0x020d14bc
-	bl func_0203f920
-	bl func_02040884
+	bl Progress_ResetGameData
+	bl Save_WriteCurrentSlot
 	adds r5, r0, #0
 	ldr r0, ov02_data_020fdbc0 @ =0x020d0cdc
 	movs r1, #0
@@ -6706,13 +6706,13 @@ ov02_func_020fd86c: @ 0x020fd86c
 	ldr r0, ov02_data_020fdbc4 @ =0x020d1070
 	movs r1, #0
 	ldrb r0, [r0]
-	bl func_0201d058
+	bl Music_MoveVolume
 	ldr r0, ov02_data_020fdbc4 @ =0x020d1070
 	movs r1, #0x7f
 	ldrb r0, [r0, #1]
 	bl FX_Div
 	movs r1, #0
-	bl func_0201df0c
+	bl Sound_SetMasterVolume
 .Lov02_020fd924:
 	cmp r5, #0
 	bne .Lov02_020fd92c
@@ -6724,8 +6724,8 @@ ov02_func_020fd86c: @ 0x020fd86c
 .Lov02_020fd930:
 	ldr r0, ov02_data_020fdbb0 @ =0x020d0c10
 	ldr r0, [r0]
-	bl func_02040540
-	bl func_02040aec
+	bl Save_LoadGameSlotAndApply
+	bl Progress_ValidateSoundIds
 	ldr r0, ov02_data_020fdbc0 @ =0x020d0cdc
 	movs r1, #0
 	bl PlayTimer_Start
@@ -6773,13 +6773,13 @@ ov02_func_020fd86c: @ 0x020fd86c
 	cmp r0, #0
 	bne .Lov02_020fd9a0
 	ldr r0, ov02_data_020fdbbc @ =0x020d14bc
-	bl func_0203fd20
+	bl Progress_HasFlag4000OrA2Started
 	cmp r0, #0
 	beq .Lov02_020fd9a2
 .Lov02_020fd9a0:
 	b .Lov02_020fdf02
 .Lov02_020fd9a2:
-	bl func_0203ea9c
+	bl Game_ResetRaceOptions
 	ldr r0, ov02_data_020fdbd0 @ =0x020d0c14
 	movs r1, #0
 	str r1, [r0]
@@ -6792,7 +6792,7 @@ ov02_func_020fd86c: @ 0x020fd86c
 	str r1, [r4, r0]
 	b .Lov02_020fdf02
 .Lov02_020fd9bc:
-	bl func_0203ea9c
+	bl Game_ResetRaceOptions
 	ldr r0, ov02_data_020fdbd0 @ =0x020d0c14
 	movs r1, #0
 	str r1, [r0]
@@ -6808,10 +6808,10 @@ ov02_func_020fd86c: @ 0x020fd86c
 	str r1, [r4, r0]
 	b .Lov02_020fda2c
 .Lov02_020fd9de:
-	bl func_0203ec64
+	bl PlayerInfo_LoadCharacters
 	ldr r0, ov02_data_020fdbbc @ =0x020d14bc
 	movs r1, #0
-	bl func_02040210
+	bl Progress_GetCurrentHub
 	movs r1, #0x35
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -6863,9 +6863,9 @@ ov02_func_020fd86c: @ 0x020fd86c
 	beq .Lov02_020fdabe
 	ldr r0, ov02_data_020fdbb0 @ =0x020d0c10
 	ldr r0, [r0]
-	bl func_02040540
-	bl func_0203ec64
-	bl func_0203ea9c
+	bl Save_LoadGameSlotAndApply
+	bl PlayerInfo_LoadCharacters
+	bl Game_ResetRaceOptions
 	ldr r0, ov02_data_020fdbcc @ =0x027e0b70
 	movs r1, #1
 	strb r1, [r0]
@@ -6874,10 +6874,10 @@ ov02_func_020fd86c: @ 0x020fd86c
 	str r1, [r0]
 	ldr r0, ov02_data_020fdbe0 @ =0x020d1250
 	ldrb r0, [r0, #0x10]
-	bl func_0203ecbc
+	bl PlayerInfo_SetPlayerCharacter
 	ldr r0, ov02_data_020fdbbc @ =0x020d14bc
 	movs r1, #2
-	bl func_02040210
+	bl Progress_GetCurrentHub
 	movs r1, #0x35
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -6921,11 +6921,11 @@ ov02_func_020fd86c: @ 0x020fd86c
 	b .Lov02_020fdf02
 .Lov02_020fdabe:
 	ldr r0, ov02_data_020fdbbc @ =0x020d14bc
-	bl func_0203fd20
+	bl Progress_HasFlag4000OrA2Started
 	cmp r0, #0
 	beq .Lov02_020fdb50
-	bl func_0203ec64
-	bl func_0203ea9c
+	bl PlayerInfo_LoadCharacters
+	bl Game_ResetRaceOptions
 	ldr r0, ov02_data_020fdbcc @ =0x027e0b70
 	movs r1, #1
 	strb r1, [r0]
@@ -6947,7 +6947,7 @@ ov02_func_020fd86c: @ 0x020fd86c
 	bl Progress_HasMiscFlags
 	cmp r0, #0
 	beq .Lov02_020fdb50
-	bl func_0203ea9c
+	bl Game_ResetRaceOptions
 	movs r1, #0
 	ldr r0, ov02_data_020fdbd4 @ =0x0000052c
 	mvns r1, r1
@@ -6988,7 +6988,7 @@ ov02_func_020fd86c: @ 0x020fd86c
 	b .Lov02_020fdf02
 .Lov02_020fdb46:
 	ldr r0, ov02_data_020fdbbc @ =0x020d14bc
-	bl func_0203fd20
+	bl Progress_HasFlag4000OrA2Started
 	cmp r0, #0
 	bne .Lov02_020fdb52
 .Lov02_020fdb50:
@@ -7639,11 +7639,11 @@ FrontEndScene_EnterPage: @ 0x020fdf40
 	cmp r0, #0
 	bne .Lov02_020fe03c
 	adds r0, r4, #0
-	bl ov02_func_020fe0a4
+	bl FrontEndScene_SetMainCamera
 	pop {r3, r4, r5, pc}
 .Lov02_020fe03c:
 	adds r0, r4, #0
-	bl ov02_func_020fe060
+	bl FrontEndScene_SetPageCamera
 	pop {r3, r4, r5, pc}
 ov02_data_020fe044: @ 0x020fe044
 	.word ov02_data_02100c28
@@ -7660,8 +7660,8 @@ ov02_data_020fe058: @ 0x020fe058
 ov02_data_020fe05c: @ 0x020fe05c
 	.word ov02_data_02100c50
 
-	thumb_func_start ov02_func_020fe060
-ov02_func_020fe060: @ 0x020fe060
+	thumb_func_start FrontEndScene_SetPageCamera
+FrontEndScene_SetPageCamera: @ 0x020fe060
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, ov02_data_020fe09c @ =0x000004cd
@@ -7677,7 +7677,7 @@ ov02_func_020fe060: @ 0x020fe060
 	lsls r2, r2, #2
 	movs r1, #1
 	adds r2, r4, r2
-	bl func_02008ed8
+	bl PlacedCamera_Ctor
 	adds r1, r0, #0
 .Lov02_020fe086:
 	movs r0, #0
@@ -7687,7 +7687,7 @@ ov02_func_020fe060: @ 0x020fe060
 	adds r3, r2, #0
 	ldr r0, [r0]
 	adds r3, #0xff
-	bl func_02007850
+	bl CameraDirector_SetCamera
 	add sp, #4
 	pop {r3, r4, pc}
 ov02_data_020fe09c: @ 0x020fe09c
@@ -7695,8 +7695,8 @@ ov02_data_020fe09c: @ 0x020fe09c
 ov02_data_020fe0a0: @ 0x020fe0a0
 	.word 0x027e0ba8
 
-	thumb_func_start ov02_func_020fe0a4
-ov02_func_020fe0a4: @ 0x020fe0a4
+	thumb_func_start FrontEndScene_SetMainCamera
+FrontEndScene_SetMainCamera: @ 0x020fe0a4
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7712,7 +7712,7 @@ ov02_func_020fe0a4: @ 0x020fe0a4
 	lsls r2, r2, #2
 	movs r1, #0
 	adds r2, r4, r2
-	bl func_02008ed8
+	bl PlacedCamera_Ctor
 	adds r1, r0, #0
 .Lov02_020fe0ca:
 	movs r0, #0
@@ -7722,7 +7722,7 @@ ov02_func_020fe0a4: @ 0x020fe0a4
 	adds r3, r2, #0
 	ldr r0, [r0]
 	adds r3, #0xff
-	bl func_02007850
+	bl CameraDirector_SetCamera
 	add sp, #4
 	pop {r3, r4, pc}
 ov02_data_020fe0e0: @ 0x020fe0e0
@@ -7763,12 +7763,12 @@ FrontEndScene_UpdateFade: @ 0x020fe0e8
 	bne .Lov02_020fe132
 	subs r0, #0x30
 	ldr r0, [r5, r0]
-	bl ov02_func_020ea4e4
+	bl Obj12C_SlideIn
 	pop {r3, r4, r5, pc}
 .Lov02_020fe132:
 	subs r0, #0x30
 	ldr r0, [r5, r0]
-	bl ov02_func_020ea4ec
+	bl Obj12C_SlideOut
 .Lov02_020fe13a:
 	pop {r3, r4, r5, pc}
 ov02_data_020fe13c: @ 0x020fe13c
@@ -7834,7 +7834,7 @@ FrontEndScene_Dtor: @ 0x020fe1a4
 	movs r0, #0xfb
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02018938
+	bl DualWorldView_Dtor
 	adds r0, r4, #0
 	bl MenuScene_BaseDtor
 	adds r0, r4, #0
@@ -7847,7 +7847,7 @@ FrontEndScene_DeletingDtor: @ 0x020fe1bc
 	movs r0, #0xfb
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02018938
+	bl DualWorldView_Dtor
 	adds r0, r4, #0
 	bl MenuScene_BaseDtor
 	adds r0, r4, #0
@@ -7878,14 +7878,14 @@ FrontEndScene_Create: @ 0x020fe1e8
 ov02_data_020fe1fc: @ 0x020fe1fc
 	.word 0x0000106c
 
-	thumb_func_start ov02_func_020fe200
-ov02_func_020fe200: @ 0x020fe200
+	thumb_func_start Obj12F_OnTouchMessage
+Obj12F_OnTouchMessage: @ 0x020fe200
 	ldr r3, ov02_data_020fe208 @ =0x020fe5d1
 	ldr r0, [r0, #0x1c]
 	bx r3
 	.byte 0xc0, 0x46
 ov02_data_020fe208: @ 0x020fe208
-	.word ov02_func_020fe5d0
+	.word Obj12F_SetTouched
 
 	thumb_func_start Obj12F_Ctor
 Obj12F_Ctor: @ 0x020fe20c
@@ -7900,18 +7900,18 @@ Obj12F_Ctor: @ 0x020fe20c
 	movs r0, #0x62
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	bl func_02017660
+	bl TouchRect_Ctor
 	movs r0, #0x6b
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	bl func_020181b0
+	bl MessageListener_Ctor
 	movs r0, #0x6b
 	ldr r1, ov02_data_020fe264 @ =0x02100d3c
 	lsls r0, r0, #2
 	str r1, [r5, r0]
 	adds r0, #0x20
 	adds r0, r5, r0
-	bl func_02018198
+	bl MessageKey_CtorA
 	movs r1, #0x7f
 	lsls r1, r1, #2
 	adds r0, r1, #0
@@ -7940,9 +7940,9 @@ Obj12F_Init: @ 0x020fe268
 	movs r2, #0
 	lsls r1, r1, #2
 	strb r2, [r4, r1]
-	bl ov02_func_020fe444
+	bl Obj12F_LoadModel
 	adds r0, r4, #0
-	bl ov02_func_020fe4d8
+	bl Obj12F_AddTouchListener
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl ModelInstance_GetAnimTextureCount
@@ -7951,12 +7951,12 @@ Obj12F_Init: @ 0x020fe268
 	adds r0, r4, #0
 	adds r0, #0x78
 	movs r1, #0
-	bl func_02011e04
+	bl ModelInstance_GetAnimTextureFrames
 	adds r1, r0, #0
 	movs r0, #0x7b
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02003ec4
+	bl AnimTimer_Init
 .Lov02_020fe2a0:
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -8053,7 +8053,7 @@ Obj12F_Update: @ 0x020fe2a4
 	adds r0, #0x78
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_02011f30
+	bl ModelInstance_SetColor
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl ModelInstance_GetAnimTextureCount
@@ -8077,13 +8077,13 @@ Obj12F_Update: @ 0x020fe2a4
 	movs r0, #0x7b
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	blx func_02003ed8
+	blx AnimTimer_GetTime
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r0, #0x78
 	movs r1, #0
 	asrs r2, r2, #0xc
-	bl func_02011e14
+	bl ModelInstance_SetAnimTextureFrame
 	movs r0, #0x1f
 	lsls r0, r0, #4
 	ldrh r1, [r4, r0]
@@ -8130,7 +8130,7 @@ Obj12F_Dtor: @ 0x020fe3e8
 	str r1, [r4]
 	ldr r1, ov02_data_020fe410 @ =0x02100d78
 	str r1, [r4, #0x48]
-	bl ov02_func_020fe514
+	bl Obj12F_RemoveTouchListener
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl ModelInstance_Release
@@ -8152,7 +8152,7 @@ Obj12F_DeletingDtor: @ 0x020fe414
 	str r1, [r4]
 	ldr r1, ov02_data_020fe440 @ =0x02100d78
 	str r1, [r4, #0x48]
-	bl ov02_func_020fe514
+	bl Obj12F_RemoveTouchListener
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl ModelInstance_Release
@@ -8167,8 +8167,8 @@ ov02_data_020fe43c: @ 0x020fe43c
 ov02_data_020fe440: @ 0x020fe440
 	.word ov02_data_02100d78
 
-	thumb_func_start ov02_func_020fe444
-ov02_func_020fe444: @ 0x020fe444
+	thumb_func_start Obj12F_LoadModel
+Obj12F_LoadModel: @ 0x020fe444
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0

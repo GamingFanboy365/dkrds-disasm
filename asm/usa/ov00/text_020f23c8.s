@@ -8,7 +8,7 @@ Obj058_Draw: @ 0x020f23c8
 	sub sp, #0x44
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl func_0203f8a8
+	bl Pause_IsPaused
 	cmp r0, #0
 	bne .Lov00_020f23ee
 	movs r0, #0x26
@@ -33,7 +33,7 @@ Obj058_Draw: @ 0x020f23c8
 	cmp r1, r0
 	bne .Lov00_020f244e
 	movs r0, #8
-	blx func_01ffd838
+	blx Decal_GetDLSize
 	adds r1, r5, #0
 	adds r1, #0x6c
 	add r2, sp, #0x5c
@@ -42,7 +42,7 @@ Obj058_Draw: @ 0x020f23c8
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
 	add r1, sp, #0x38
-	bl func_020162e0
+	bl TexEntry_GetDrawParams
 	adds r3, r5, #0
 	movs r0, #8
 	add r1, sp, #0x70
@@ -60,7 +60,7 @@ Obj058_Draw: @ 0x020f23c8
 	ldr r0, [r0]
 	adds r3, #0x20
 	ldr r0, [r0, #4]
-	blx func_01ffdb14
+	blx DropShadow_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x5c
@@ -74,7 +74,7 @@ Obj058_Draw: @ 0x020f23c8
 	subs3 r2, r2, 4
 	ldrh r2, [r5, r2]
 	add r1, sp, #0x14
-	bl func_02016c30
+	bl Texture_SetFrame
 	movs r3, #0x23
 	lsls r3, r3, #4
 	ldr r0, [r5, r3]
@@ -106,8 +106,8 @@ ov00_data_020f249c: @ 0x020f249c
 ov00_data_020f24a0: @ 0x020f24a0
 	.word 0x027e0bec
 
-	thumb_func_start ov00_func_020f24a4
-ov00_func_020f24a4: @ 0x020f24a4
+	thumb_func_start Obj058_IsDragged
+Obj058_IsDragged: @ 0x020f24a4
 	movs r1, #0x97
 	lsls r1, r1, #2
 	ldr r0, [r0, r1]
@@ -127,7 +127,7 @@ Obj058_State1: @ 0x020f24b8
 	bx r3
 	.byte 0xc0, 0x46
 ov00_data_020f24c0: @ 0x020f24c0
-	.word func_0200f810
+	.word TriggerObject_UpdateVisibility
 
 	thumb_func_start Obj058_State2
 Obj058_State2: @ 0x020f24c4
@@ -162,14 +162,14 @@ Obj058_State2: @ 0x020f24c4
 	adds3 r2, r2, 4
 	ldrh r2, [r4, r2]
 	movs r1, #0
-	bl func_02012fe8
+	bl Sprite_SetAnimation
 	movs r0, #0x87
 	movs r1, #0
 	lsls r0, r0, #2
 	strb r1, [r4, r0]
 	subs r0, #0x68
 	adds r0, r4, r0
-	bl func_02017394
+	bl Touch_RemoveTopArea
 	movs r0, #0x1e
 	movs r1, #0
 	lsls r0, r0, #4
@@ -198,12 +198,12 @@ Obj058_State2: @ 0x020f24c4
 	movs r1, #1
 	ldr r0, [r4, r0]
 	lsls r1, r1, #0xc
-	bl func_02013240
+	bl Sprite_AdvanceFrameLooped
 	add sp, #0x2c
 	pop {r3, r4, pc}
 .Lov00_020f255c:
 	add r0, sp, #0x18
-	bl func_02018180
+	bl MessageKey_CtorB
 	movs r0, #0x97
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -219,11 +219,11 @@ Obj058_State2: @ 0x020f24c4
 	ldr r3, [r3]
 	add r0, sp, #0x18
 	movs r1, #2
-	bl func_0201812c
+	bl MessageKey_Set
 	ldr r0, ov00_data_020f25d0 @ =0x027e0be8
 	add r1, sp, #0x18
 	ldr r0, [r0]
-	bl func_02017ed0
+	bl MessageBus_Query
 	ldrb r0, [r0, #0x1c]
 	cmp r0, #1
 	bne .Lov00_020f25a4
@@ -319,7 +319,7 @@ Obj058_State4: @ 0x020f261c
 	strb r1, [r4, r0]
 	subs r0, #0x68
 	adds r0, r4, r0
-	bl func_02017374
+	bl Touch_AddTopArea
 	movs r0, #0x1e
 	ldr r3, ov00_data_020f2680 @ =0x020f8e14
 	movs r1, #1
@@ -354,7 +354,7 @@ ov00_data_020f2684: @ 0x020f2684
 Obj058_Vfunc44: @ 0x020f2688
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0203f8a8
+	bl Pause_IsPaused
 	cmp r0, #0
 	bne .Lov00_020f26ae
 	movs r0, #0x9d
@@ -363,7 +363,7 @@ Obj058_Vfunc44: @ 0x020f2688
 	cmp r0, #0
 	beq .Lov00_020f26ae
 	adds r0, r4, #0
-	bl func_0200f9fc
+	bl TriggerObject_DestroySprite
 	ldr r3, ov00_data_020f26b0 @ =0x020f8e3c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -373,8 +373,8 @@ Obj058_Vfunc44: @ 0x020f2688
 ov00_data_020f26b0: @ 0x020f26b0
 	.word ov00_data_020f8e3c
 
-	thumb_func_start ov00_func_020f26b4
-ov00_func_020f26b4: @ 0x020f26b4
+	thumb_func_start Obj058_ForceDrop
+Obj058_ForceDrop: @ 0x020f26b4
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	ldr r2, [r0, #0x18]
@@ -429,15 +429,15 @@ ov00_data_020f270c: @ 0x020f270c
 ov00_data_020f2710: @ 0x020f2710
 	.word Obj058_Draw
 
-	thumb_func_start ov00_func_020f2714
-ov00_func_020f2714: @ 0x020f2714
+	thumb_func_start Obj105Listener_OnQuery
+Obj105Listener_OnQuery: @ 0x020f2714
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r2, r1, #0
 	ldr r1, [r2, #0xc]
 	ldr r0, [r4, #0x20]
 	ldr r2, [r2, #0x10]
-	bl ov00_func_020f28c4
+	bl Obj105_ContainsPoint
 	strb r0, [r4, #0x1c]
 	adds r0, r4, #0
 	pop {r4, pc}
@@ -452,7 +452,7 @@ Obj105_Ctor: @ 0x020f272c
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x48
-	bl func_020181b0
+	bl MessageListener_Ctor
 	ldr r0, ov00_data_020f2760 @ =0x020f8ea8
 	movs r1, #3
 	str r0, [r4, #0x48]
@@ -486,7 +486,7 @@ Obj105_Dtor: @ 0x020f2764
 	adds r1, r4, #0
 	ldr r0, [r0]
 	adds r1, #0x48
-	bl func_02017f74
+	bl MessageBus_RemoveListener
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
@@ -511,7 +511,7 @@ Obj105_DeletingDtor: @ 0x020f2794
 	adds r1, r4, #0
 	ldr r0, [r0]
 	adds r1, #0x48
-	bl func_02017f74
+	bl MessageBus_RemoveListener
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
@@ -532,13 +532,13 @@ Obj105_Init: @ 0x020f27c8
 	ldr r3, [r4, #0x10]
 	movs r1, #2
 	adds r0, #0x4c
-	bl func_0201812c
+	bl MessageKey_Set
 	adds r1, r4, #0
 	ldr r0, ov00_data_020f2828 @ =0x027e0be8
 	str r4, [r4, #0x68]
 	ldr r0, [r0]
 	adds r1, #0x48
-	bl func_02017f54
+	bl MessageBus_AddListener
 	ldr r0, [r4, #0x20]
 	str r0, [r4, #0x70]
 	cmp r0, #0x80
@@ -657,8 +657,8 @@ Obj105_Update: @ 0x020f2834
 ov00_data_020f28c0: @ 0x020f28c0
 	.word 0x0000019a
 
-	thumb_func_start ov00_func_020f28c4
-ov00_func_020f28c4: @ 0x020f28c4
+	thumb_func_start Obj105_ContainsPoint
+Obj105_ContainsPoint: @ 0x020f28c4
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -703,7 +703,7 @@ Obj03F_Dtor: @ 0x020f28fc
 	beq .Lov00_020f291a
 	subs r0, #0x44
 	adds r0, r4, r0
-	bl func_02017394
+	bl Touch_RemoveTopArea
 .Lov00_020f291a:
 	adds r0, r4, #0
 	bl ShakeProp_DtorBase
@@ -729,7 +729,7 @@ Obj03F_DeletingDtor: @ 0x020f292c
 	beq .Lov00_020f294a
 	subs r0, #0x44
 	adds r0, r4, r0
-	bl func_02017394
+	bl Touch_RemoveTopArea
 .Lov00_020f294a:
 	adds r0, r4, #0
 	bl ShakeProp_DtorBase
@@ -889,7 +889,7 @@ Obj03F_Init: @ 0x020f2964
 	ldr r3, [r4, #0x10]
 	adds r0, r4, r0
 	movs r1, #2
-	bl func_0201812c
+	bl MessageKey_Set
 	movs r1, #0x2e
 	lsls r1, r1, #4
 	str r4, [r4, r1]
@@ -897,14 +897,14 @@ Obj03F_Init: @ 0x020f2964
 	subs r1, #0x1c
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02017f54
+	bl MessageBus_AddListener
 	movs r0, #0xb9
 	lsls r0, r0, #2
 	ldr r2, [r4, #0xc]
 	ldr r3, [r4, #0x10]
 	adds r0, r4, r0
 	movs r1, #2
-	bl func_0201812c
+	bl MessageKey_Set
 	movs r2, #0x2f
 	ldr r1, ov00_data_020f2ad8 @ =0x027e0be8
 	lsls r2, r2, #4
@@ -912,10 +912,10 @@ Obj03F_Init: @ 0x020f2964
 	subs r2, #0xc
 	ldr r1, [r1]
 	adds r2, r4, r2
-	bl func_02017560
+	bl TouchArea_SetMessage
 	ldr r1, ov00_data_020f2adc @ =0x01fff7b4
 	adds r0, r4, #0
-	bl func_0200f9c0
+	bl TriggerObject_SetLineFilter
 	ldr r3, ov00_data_020f2ae0 @ =0x020f8ee8
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -932,7 +932,7 @@ ov00_data_020f2ad4: @ 0x020f2ad4
 ov00_data_020f2ad8: @ 0x020f2ad8
 	.word 0x027e0be8
 ov00_data_020f2adc: @ 0x020f2adc
-	.word func_01fff7b4
+	.word Collision_FilterExclude100
 ov00_data_020f2ae0: @ 0x020f2ae0
 	.word ov00_data_020f8ee8
 
@@ -940,7 +940,7 @@ ov00_data_020f2ae0: @ 0x020f2ae0
 Obj03F_Update: @ 0x020f2ae4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov00_func_020f2bbc
+	bl Obj03F_UpdateTouchable
 	adds r3, r4, #0
 	adds r3, #0x18
 	ldr r1, [r3, #4]
@@ -975,7 +975,7 @@ Obj03F_Callback1: @ 0x020f2b0c
 	lsls r1, r1, #0xc
 	movs r2, #3
 	adds r3, #0x20
-	bl func_0201d9b8
+	bl Sound_PlaySE3D
 	movs r0, #0xaa
 	lsls r0, r0, #2
 	movs r1, #0
@@ -1048,8 +1048,8 @@ ov00_data_020f2bb4: @ 0x020f2bb4
 ov00_data_020f2bb8: @ 0x020f2bb8
 	.word 0x0208de00
 
-	thumb_func_start ov00_func_020f2bbc
-ov00_func_020f2bbc: @ 0x020f2bbc
+	thumb_func_start Obj03F_UpdateTouchable
+Obj03F_UpdateTouchable: @ 0x020f2bbc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -1072,7 +1072,7 @@ ov00_func_020f2bbc: @ 0x020f2bbc
 	cmp r4, #0
 	beq .Lov00_020f2bee
 	adds r0, r5, #0
-	bl ov00_func_020f2c34
+	bl Obj03F_UpdateTouchCircle
 	adds r6, r0, #0
 .Lov00_020f2bee:
 	cmp r6, #0
@@ -1111,8 +1111,8 @@ ov00_data_020f2c2c: @ 0x020f2c2c
 ov00_data_020f2c30: @ 0x020f2c30
 	.word 0x027e0bf4
 
-	thumb_func_start ov00_func_020f2c34
-ov00_func_020f2c34: @ 0x020f2c34
+	thumb_func_start Obj03F_UpdateTouchCircle
+Obj03F_UpdateTouchCircle: @ 0x020f2c34
 	push {r4, r5, lr}
 	sub sp, #0x14
 	movs r3, #0x32
@@ -1142,7 +1142,7 @@ ov00_func_020f2c34: @ 0x020f2c34
 	ldr r1, [r1, #0x44]
 	adds r0, #0x14
 	adds r3, r5, r3
-	bl func_02010998
+	bl Math_ProjectToScreen
 	cmp r0, #0
 	beq .Lov00_020f2c98
 	movs r3, #0x2f
@@ -1157,7 +1157,7 @@ ov00_func_020f2c34: @ 0x020f2c34
 	ldr r1, [r5, r1]
 	ldr r2, [r5, r2]
 	ldr r3, [r5, r3]
-	bl func_020176cc
+	bl TouchCircle_Set
 	add sp, #0x14
 	movs r0, #1
 	pop {r4, r5, pc}
@@ -1182,7 +1182,7 @@ Obj03F_Vfunc48: @ 0x020f2ca4
 	bne .Lov00_020f2cd2
 	subs r0, #0x44
 	adds r0, r5, r0
-	bl func_02017374
+	bl Touch_AddTopArea
 	b .Lov00_020f2cd2
 .Lov00_020f2cc0:
 	movs r0, #0xcd
@@ -1192,7 +1192,7 @@ Obj03F_Vfunc48: @ 0x020f2ca4
 	beq .Lov00_020f2cd2
 	subs r0, #0x44
 	adds r0, r5, r0
-	bl func_02017394
+	bl Touch_RemoveTopArea
 .Lov00_020f2cd2:
 	movs r0, #0xcd
 	lsls r0, r0, #2
@@ -1200,11 +1200,11 @@ Obj03F_Vfunc48: @ 0x020f2ca4
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov00_func_020f2cdc
-ov00_func_020f2cdc: @ 0x020f2cdc
+	thumb_func_start Obj03F_OnTouchMessage
+Obj03F_OnTouchMessage: @ 0x020f2cdc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0203f8a8
+	bl Pause_IsPaused
 	cmp r0, #0
 	bne .Lov00_020f2d16
 	ldr r0, ov00_data_020f2d18 @ =0x020f9a8c
@@ -1235,11 +1235,11 @@ ov00_data_020f2d18: @ 0x020f2d18
 ov00_data_020f2d1c: @ 0x020f2d1c
 	.word ov00_data_020f8ed8
 
-	thumb_func_start ov00_func_020f2d20
-ov00_func_020f2d20: @ 0x020f2d20
+	thumb_func_start Obj03FListener_Ctor
+Obj03FListener_Ctor: @ 0x020f2d20
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020181b0
+	bl MessageListener_Ctor
 	ldr r0, ov00_data_020f2d34 @ =0x020f8ef8
 	str r0, [r4]
 	movs r0, #0
@@ -1249,14 +1249,14 @@ ov00_func_020f2d20: @ 0x020f2d20
 ov00_data_020f2d34: @ 0x020f2d34
 	.word ov00_data_020f8ef8
 
-	thumb_func_start ov00_func_020f2d38
-ov00_func_020f2d38: @ 0x020f2d38
+	thumb_func_start Obj03FListener_OnMessage
+Obj03FListener_OnMessage: @ 0x020f2d38
 	ldr r3, ov00_data_020f2d40 @ =0x020f2cdd
 	ldr r0, [r0, #0x1c]
 	bx r3
 	.byte 0xc0, 0x46
 ov00_data_020f2d40: @ 0x020f2d40
-	.word ov00_func_020f2cdc
+	.word Obj03F_OnTouchMessage
 
 	thumb_func_start thunk_ShakeProp_Draw_2
 thunk_ShakeProp_Draw_2: @ 0x020f2d44
@@ -1319,8 +1319,8 @@ ov00_data_020f2dac: @ 0x020f2dac
 ov00_data_020f2db0: @ 0x020f2db0
 	.word 0x00001098
 
-	thumb_func_start ov00_func_020f2db4
-ov00_func_020f2db4: @ 0x020f2db4
+	thumb_func_start Obj0FA_ApplyNetPosition
+Obj0FA_ApplyNetPosition: @ 0x020f2db4
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1343,7 +1343,7 @@ ov00_func_020f2db4: @ 0x020f2db4
 	bl Racer_SnapCollidersToPosition
 	ldr r0, ov00_data_020f2e34 @ =0x027e0ba8
 	ldr r0, [r0]
-	bl func_020077f4
+	bl CameraDirector_GetCameraTarget
 	cmp r0, r5
 	bne .Lov00_020f2df0
 	adds r0, r5, #0
@@ -1495,7 +1495,7 @@ Obj0FA_VfuncCC: @ 0x020f2e3c
 	adds r1, r4, r2
 	adds r2, #0x34
 	ldrb r2, [r4, r2]
-	bl ov00_func_020f2db4
+	bl Obj0FA_ApplyNetPosition
 	ldr r0, ov00_data_020f30f4 @ =0x00001094
 	movs r1, #0
 	strb r1, [r4, r0]
@@ -1792,46 +1792,46 @@ Obj0FA_Vfunc1C: @ 0x020f3140
 .Lov00_020f3160:
 	add r0, sp, #0x10
 	adds3 r1, r1, 1
-	blx func_0201aa4c
+	blx BitStream_Init
 	add r0, sp, #0x10
 	movs r1, #3
-	blx func_0201aa5c
+	blx BitStream_SetPos
 	add r0, sp, #0x10
 	movs r1, #9
 	movs r2, #0x14
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f3490 @ =0x00001060
 	movs r2, #0x14
 	str r0, [r4, r1]
 	add r0, sp, #0x10
 	movs r1, #9
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f3494 @ =0x00001068
 	movs r2, #0x13
 	str r0, [r4, r1]
 	add r0, sp, #0x10
 	movs r1, #8
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f3498 @ =0x00001064
 	movs r2, #1
 	str r0, [r4, r1]
 	add r0, sp, #0x10
 	movs r1, #0xa
-	blx func_0201aa64
+	blx BitStream_Read
 	lsls r1, r0, #0xa
 	ldr r0, ov00_data_020f349c @ =0x0000107c
 	movs r2, #1
 	str r1, [r4, r0]
 	add r0, sp, #0x10
 	movs r1, #0xa
-	blx func_0201aa64
+	blx BitStream_Read
 	lsls r1, r0, #0xa
 	ldr r0, ov00_data_020f34a0 @ =0x00001078
 	movs r2, #1
 	str r1, [r4, r0]
 	add r0, sp, #0x10
 	movs r1, #0xa
-	blx func_0201aa64
+	blx BitStream_Read
 	lsls r1, r0, #0xa
 	movs r0, #0x42
 	lsls r0, r0, #6
@@ -1839,13 +1839,13 @@ Obj0FA_Vfunc1C: @ 0x020f3140
 	add r0, sp, #0x10
 	movs r1, #4
 	movs r2, #0
-	blx func_0201aa64
+	blx BitStream_Read
 	ldr r1, ov00_data_020f34a4 @ =0x00001084
 	movs r2, #0
 	str r0, [r4, r1]
 	add r0, sp, #0x10
 	movs r1, #9
-	blx func_0201aa64
+	blx BitStream_Read
 	ldr r1, ov00_data_020f34a8 @ =0x00001089
 	movs r3, #1
 	adds r2, r0, #0
@@ -1967,56 +1967,56 @@ Obj0FA_Vfunc1C: @ 0x020f3140
 .Lov00_020f32a8:
 	add r0, sp, #8
 	adds3 r1, r1, 1
-	blx func_0201aa4c
+	blx BitStream_Init
 	add r0, sp, #8
 	movs r1, #3
-	blx func_0201aa5c
+	blx BitStream_SetPos
 	add r0, sp, #8
 	movs r1, #9
 	movs r2, #0x14
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f3490 @ =0x00001060
 	movs r2, #0x14
 	str r0, [r4, r1]
 	add r0, sp, #8
 	movs r1, #9
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f3494 @ =0x00001068
 	movs r2, #0x13
 	str r0, [r4, r1]
 	add r0, sp, #8
 	movs r1, #8
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f3498 @ =0x00001064
 	movs r2, #0xd
 	str r0, [r4, r1]
 	add r0, sp, #8
 	movs r1, #2
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f34d4 @ =0x0000106c
 	movs r2, #0xd
 	str r0, [r4, r1]
 	add r0, sp, #8
 	movs r1, #2
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f34d8 @ =0x00001070
 	movs r2, #0xd
 	str r0, [r4, r1]
 	add r0, sp, #8
 	movs r1, #2
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f34dc @ =0x00001074
 	movs r2, #0
 	str r0, [r4, r1]
 	add r0, sp, #8
 	movs r1, #4
-	blx func_0201aa64
+	blx BitStream_Read
 	ldr r1, ov00_data_020f34a4 @ =0x00001084
 	movs r2, #0
 	str r0, [r4, r1]
 	add r0, sp, #8
 	movs r1, #9
-	blx func_0201aa64
+	blx BitStream_Read
 	ldr r1, ov00_data_020f34a8 @ =0x00001089
 	movs r3, #1
 	adds r2, r0, #0
@@ -2138,21 +2138,21 @@ Obj0FA_Vfunc1C: @ 0x020f3140
 .Lov00_020f33e8:
 	add r0, sp, #0
 	adds3 r1, r1, 1
-	blx func_0201aa4c
+	blx BitStream_Init
 	add r0, sp, #0
 	movs r1, #3
-	blx func_0201aa5c
+	blx BitStream_SetPos
 	add r0, sp, #0
 	movs r1, #0xa
 	movs r2, #1
-	blx func_0201aa64
+	blx BitStream_Read
 	lsls r1, r0, #0xa
 	ldr r0, ov00_data_020f349c @ =0x0000107c
 	movs r2, #0
 	str r1, [r4, r0]
 	add r0, sp, #0
 	movs r1, #8
-	blx func_0201aa64
+	blx BitStream_Read
 	ldr r1, ov00_data_020f34a8 @ =0x00001089
 	movs r3, #1
 	adds r2, r0, #0
@@ -2448,8 +2448,8 @@ ov00_data_020f35ec: @ 0x020f35ec
 ov00_data_020f35f0: @ 0x020f35f0
 	.word 0x00000d8c
 
-	thumb_func_start ov00_func_020f35f4
-ov00_func_020f35f4: @ 0x020f35f4
+	thumb_func_start Obj0FC_ApplyNetPosition
+Obj0FC_ApplyNetPosition: @ 0x020f35f4
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -2472,7 +2472,7 @@ ov00_func_020f35f4: @ 0x020f35f4
 	bl Racer_SnapCollidersToPosition
 	ldr r0, ov00_data_020f3674 @ =0x027e0ba8
 	ldr r0, [r0]
-	bl func_020077f4
+	bl CameraDirector_GetCameraTarget
 	cmp r0, r5
 	bne .Lov00_020f3630
 	adds r0, r5, #0
@@ -2625,7 +2625,7 @@ Obj0FC_VfuncCC: @ 0x020f367c
 	adds r1, r4, r2
 	adds r2, #0x34
 	ldrb r2, [r4, r2]
-	bl ov00_func_020f35f4
+	bl Obj0FC_ApplyNetPosition
 	b .Lov00_020f3766
 .Lov00_020f3754:
 	adds r0, r2, #5
@@ -2929,32 +2929,32 @@ Obj0FC_Vfunc1C: @ 0x020f3990
 .Lov00_020f39b0:
 	add r0, sp, #0x10
 	adds3 r1, r1, 1
-	blx func_0201aa4c
+	blx BitStream_Init
 	add r0, sp, #0x10
 	movs r1, #3
-	blx func_0201aa5c
+	blx BitStream_SetPos
 	add r0, sp, #0x10
 	movs r1, #9
 	movs r2, #0x14
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f3ce0 @ =0x00000d54
 	movs r2, #0x14
 	str r0, [r4, r1]
 	add r0, sp, #0x10
 	movs r1, #9
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f3ce4 @ =0x00000d5c
 	movs r2, #0x13
 	str r0, [r4, r1]
 	add r0, sp, #0x10
 	movs r1, #8
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f3ce8 @ =0x00000d58
 	movs r2, #1
 	str r0, [r4, r1]
 	add r0, sp, #0x10
 	movs r1, #0xa
-	blx func_0201aa64
+	blx BitStream_Read
 	lsls r1, r0, #0xa
 	movs r0, #0xd7
 	lsls r0, r0, #4
@@ -2962,27 +2962,27 @@ Obj0FC_Vfunc1C: @ 0x020f3990
 	add r0, sp, #0x10
 	movs r1, #0xa
 	movs r2, #1
-	blx func_0201aa64
+	blx BitStream_Read
 	lsls r1, r0, #0xa
 	ldr r0, ov00_data_020f3cec @ =0x00000d6c
 	movs r2, #1
 	str r1, [r4, r0]
 	add r0, sp, #0x10
 	movs r1, #0xa
-	blx func_0201aa64
+	blx BitStream_Read
 	lsls r1, r0, #0xa
 	ldr r0, ov00_data_020f3cf0 @ =0x00000d74
 	movs r2, #0
 	str r1, [r4, r0]
 	add r0, sp, #0x10
 	movs r1, #4
-	blx func_0201aa64
+	blx BitStream_Read
 	ldr r1, ov00_data_020f3cf4 @ =0x00000d78
 	movs r2, #0
 	str r0, [r4, r1]
 	add r0, sp, #0x10
 	movs r1, #9
-	blx func_0201aa64
+	blx BitStream_Read
 	ldr r1, ov00_data_020f3cf8 @ =0x00000d7d
 	movs r3, #1
 	adds r2, r0, #0
@@ -3105,57 +3105,57 @@ Obj0FC_Vfunc1C: @ 0x020f3990
 .Lov00_020f3afa:
 	add r0, sp, #8
 	adds3 r1, r1, 1
-	blx func_0201aa4c
+	blx BitStream_Init
 	add r0, sp, #8
 	movs r1, #3
-	blx func_0201aa5c
+	blx BitStream_SetPos
 	add r0, sp, #8
 	movs r1, #9
 	movs r2, #0x14
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f3ce0 @ =0x00000d54
 	movs r2, #0x14
 	str r0, [r4, r1]
 	add r0, sp, #8
 	movs r1, #9
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f3ce4 @ =0x00000d5c
 	movs r2, #0x13
 	str r0, [r4, r1]
 	add r0, sp, #8
 	movs r1, #8
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f3ce8 @ =0x00000d58
 	movs r2, #0xd
 	str r0, [r4, r1]
 	add r0, sp, #8
 	movs r1, #2
-	bl func_02011174
+	bl BitReader_ReadFx
 	movs r1, #0xd6
 	lsls r1, r1, #4
 	str r0, [r4, r1]
 	add r0, sp, #8
 	movs r1, #2
 	movs r2, #0xd
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f3d20 @ =0x00000d64
 	movs r2, #0xd
 	str r0, [r4, r1]
 	add r0, sp, #8
 	movs r1, #2
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f3d24 @ =0x00000d68
 	movs r2, #0
 	str r0, [r4, r1]
 	add r0, sp, #8
 	movs r1, #4
-	blx func_0201aa64
+	blx BitStream_Read
 	ldr r1, ov00_data_020f3cf4 @ =0x00000d78
 	movs r2, #0
 	str r0, [r4, r1]
 	add r0, sp, #8
 	movs r1, #9
-	blx func_0201aa64
+	blx BitStream_Read
 	ldr r1, ov00_data_020f3cf8 @ =0x00000d7d
 	movs r3, #1
 	adds r2, r0, #0
@@ -3278,14 +3278,14 @@ Obj0FC_Vfunc1C: @ 0x020f3990
 .Lov00_020f3c3e:
 	add r0, sp, #0
 	adds3 r1, r1, 1
-	blx func_0201aa4c
+	blx BitStream_Init
 	add r0, sp, #0
 	movs r1, #3
-	blx func_0201aa5c
+	blx BitStream_SetPos
 	add r0, sp, #0
 	movs r1, #0xa
 	movs r2, #1
-	blx func_0201aa64
+	blx BitStream_Read
 	lsls r1, r0, #0xa
 	movs r0, #0xd7
 	lsls r0, r0, #4
@@ -3293,7 +3293,7 @@ Obj0FC_Vfunc1C: @ 0x020f3990
 	add r0, sp, #0
 	movs r1, #8
 	movs r2, #0
-	blx func_0201aa64
+	blx BitStream_Read
 	ldr r1, ov00_data_020f3cf8 @ =0x00000d7d
 	movs r3, #1
 	adds r2, r0, #0
@@ -3487,8 +3487,8 @@ Obj0FC_Vfunc74: @ 0x020f3d9c
 	movs r0, #0x64
 	bx lr
 
-	thumb_func_start Obj03F_Callback2
-Obj03F_Callback2: @ 0x020f3da0
+	thumb_func_start Obj0FC_Vfunc104
+Obj0FC_Vfunc104: @ 0x020f3da0
 	ldr r1, ov00_data_020f3da8 @ =0x00000c84
 	ldr r0, [r0, r1]
 	bx lr
@@ -3585,8 +3585,8 @@ ov00_data_020f3e40: @ 0x020f3e40
 ov00_data_020f3e44: @ 0x020f3e44
 	.word 0x0000093c
 
-	thumb_func_start ov00_func_020f3e48
-ov00_func_020f3e48: @ 0x020f3e48
+	thumb_func_start Obj0FB_ApplyNetPosition
+Obj0FB_ApplyNetPosition: @ 0x020f3e48
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -3609,7 +3609,7 @@ ov00_func_020f3e48: @ 0x020f3e48
 	bl Racer_SnapCollidersToPosition
 	ldr r0, ov00_data_020f3ec8 @ =0x027e0ba8
 	ldr r0, [r0]
-	bl func_020077f4
+	bl CameraDirector_GetCameraTarget
 	cmp r0, r5
 	bne .Lov00_020f3e84
 	adds r0, r5, #0
@@ -3762,7 +3762,7 @@ Obj0FB_VfuncCC: @ 0x020f3ed0
 	adds r1, r4, r2
 	adds r2, #0x34
 	ldrb r2, [r4, r2]
-	bl ov00_func_020f3e48
+	bl Obj0FB_ApplyNetPosition
 	b .Lov00_020f3fba
 .Lov00_020f3fa8:
 	adds r0, r2, #5
@@ -4051,32 +4051,32 @@ Obj0FB_Vfunc1C: @ 0x020f41c4
 .Lov00_020f41e4:
 	add r0, sp, #0x10
 	adds3 r1, r1, 1
-	blx func_0201aa4c
+	blx BitStream_Init
 	add r0, sp, #0x10
 	movs r1, #3
-	blx func_0201aa5c
+	blx BitStream_SetPos
 	add r0, sp, #0x10
 	movs r1, #9
 	movs r2, #0x14
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f4514 @ =0x00000904
 	movs r2, #0x14
 	str r0, [r4, r1]
 	add r0, sp, #0x10
 	movs r1, #9
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f4518 @ =0x0000090c
 	movs r2, #0x13
 	str r0, [r4, r1]
 	add r0, sp, #0x10
 	movs r1, #8
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f451c @ =0x00000908
 	movs r2, #1
 	str r0, [r4, r1]
 	add r0, sp, #0x10
 	movs r1, #0xa
-	blx func_0201aa64
+	blx BitStream_Read
 	lsls r1, r0, #0xa
 	movs r0, #0x92
 	lsls r0, r0, #4
@@ -4084,27 +4084,27 @@ Obj0FB_Vfunc1C: @ 0x020f41c4
 	add r0, sp, #0x10
 	movs r1, #0xa
 	movs r2, #1
-	blx func_0201aa64
+	blx BitStream_Read
 	lsls r1, r0, #0xa
 	ldr r0, ov00_data_020f4520 @ =0x0000091c
 	movs r2, #1
 	str r1, [r4, r0]
 	add r0, sp, #0x10
 	movs r1, #0xa
-	blx func_0201aa64
+	blx BitStream_Read
 	lsls r1, r0, #0xa
 	ldr r0, ov00_data_020f4524 @ =0x00000924
 	movs r2, #0
 	str r1, [r4, r0]
 	add r0, sp, #0x10
 	movs r1, #4
-	blx func_0201aa64
+	blx BitStream_Read
 	ldr r1, ov00_data_020f4528 @ =0x00000928
 	movs r2, #0
 	str r0, [r4, r1]
 	add r0, sp, #0x10
 	movs r1, #9
-	blx func_0201aa64
+	blx BitStream_Read
 	ldr r1, ov00_data_020f452c @ =0x0000092d
 	movs r3, #1
 	adds r2, r0, #0
@@ -4227,57 +4227,57 @@ Obj0FB_Vfunc1C: @ 0x020f41c4
 .Lov00_020f432e:
 	add r0, sp, #8
 	adds3 r1, r1, 1
-	blx func_0201aa4c
+	blx BitStream_Init
 	add r0, sp, #8
 	movs r1, #3
-	blx func_0201aa5c
+	blx BitStream_SetPos
 	add r0, sp, #8
 	movs r1, #9
 	movs r2, #0x14
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f4514 @ =0x00000904
 	movs r2, #0x14
 	str r0, [r4, r1]
 	add r0, sp, #8
 	movs r1, #9
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f4518 @ =0x0000090c
 	movs r2, #0x13
 	str r0, [r4, r1]
 	add r0, sp, #8
 	movs r1, #8
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f451c @ =0x00000908
 	movs r2, #0xd
 	str r0, [r4, r1]
 	add r0, sp, #8
 	movs r1, #2
-	bl func_02011174
+	bl BitReader_ReadFx
 	movs r1, #0x91
 	lsls r1, r1, #4
 	str r0, [r4, r1]
 	add r0, sp, #8
 	movs r1, #2
 	movs r2, #0xd
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f4554 @ =0x00000914
 	movs r2, #0xd
 	str r0, [r4, r1]
 	add r0, sp, #8
 	movs r1, #2
-	bl func_02011174
+	bl BitReader_ReadFx
 	ldr r1, ov00_data_020f4558 @ =0x00000918
 	movs r2, #0
 	str r0, [r4, r1]
 	add r0, sp, #8
 	movs r1, #4
-	blx func_0201aa64
+	blx BitStream_Read
 	ldr r1, ov00_data_020f4528 @ =0x00000928
 	movs r2, #0
 	str r0, [r4, r1]
 	add r0, sp, #8
 	movs r1, #9
-	blx func_0201aa64
+	blx BitStream_Read
 	ldr r1, ov00_data_020f452c @ =0x0000092d
 	movs r3, #1
 	adds r2, r0, #0
@@ -4400,14 +4400,14 @@ Obj0FB_Vfunc1C: @ 0x020f41c4
 .Lov00_020f4472:
 	add r0, sp, #0
 	adds3 r1, r1, 1
-	blx func_0201aa4c
+	blx BitStream_Init
 	add r0, sp, #0
 	movs r1, #3
-	blx func_0201aa5c
+	blx BitStream_SetPos
 	add r0, sp, #0
 	movs r1, #0xa
 	movs r2, #1
-	blx func_0201aa64
+	blx BitStream_Read
 	lsls r1, r0, #0xa
 	movs r0, #0x92
 	lsls r0, r0, #4
@@ -4415,7 +4415,7 @@ Obj0FB_Vfunc1C: @ 0x020f41c4
 	add r0, sp, #0
 	movs r1, #8
 	movs r2, #0
-	blx func_0201aa64
+	blx BitStream_Read
 	ldr r1, ov00_data_020f452c @ =0x0000092d
 	movs r3, #1
 	adds r2, r0, #0
@@ -4629,8 +4629,8 @@ ov00_data_020f45f4: @ 0x020f45f4
 ov00_data_020f45f8: @ 0x020f45f8
 	.word Obj0F8_Draw
 
-	thumb_func_start ov00_func_020f45fc
-ov00_func_020f45fc: @ 0x020f45fc
+	thumb_func_start WishTrack_Build
+WishTrack_Build: @ 0x020f45fc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1fc
@@ -4661,7 +4661,7 @@ ov00_func_020f45fc: @ 0x020f45fc
 	str r0, [sp, #0x18]
 	adds r0, r4, #0
 	add r1, sp
-	bl ov00_func_020f5c24
+	bl WishTrack_DecodePath
 	cmp r0, #0
 	bne .Lov00_020f464e
 	add sp, #0x1fc
@@ -4860,7 +4860,7 @@ ov00_func_020f45fc: @ 0x020f45fc
 	bl operator_delete_array
 	ldr r0, ov00_data_020f49a4 @ =0x00000734
 	add r0, sp
-	bl ov00_func_020f5734
+	bl WishTrack_BuildWorld
 	str r0, [sp, #0xac]
 	ldr r0, ov00_data_020f49b4 @ =0x000006ec
 	add r0, sp
@@ -4985,19 +4985,19 @@ ov00_func_020f45fc: @ 0x020f45fc
 	str r0, [sp, #0x30]
 	bics r0, r1
 	str r0, [sp, #0x30]
-	bl ov00_func_020f55cc
+	bl WishTrack_FindPieceInfo
 	str r0, [sp, #0x68]
 	ldr r0, [sp, #0xac]
 	movs r1, #0
 	bl World_GetSegment
 	adds r4, r0, #0
 	adds r0, r5, #0
-	bl ov00_func_020f528c
+	bl WishTrack_GetPieceYaw
 	adds r6, r0, #0
 	ldr r0, [sp, #0xac]
 	adds r1, r4, #0
 	add r2, sp, #0x1d8
-	bl ov00_func_020f5278
+	bl WishTrack_GetSegmentOrigin
 	ldr r0, [sp, #0x70]
 	movs r4, #0
 	adds r5, r0, #4
@@ -5010,7 +5010,7 @@ ov00_func_020f45fc: @ 0x020f45fc
 	ldrsb r1, [r2, r1]
 	add r2, sp, #0x1d8
 	add r3, sp, #0x1cc
-	bl ov00_func_020f5608
+	bl WishTrack_GetPiecePoint
 	movs r0, #0xc1
 	strh r0, [r5]
 	strh r7, [r5, #2]
@@ -5043,7 +5043,7 @@ ov00_func_020f45fc: @ 0x020f45fc
 	adds r1, r0, #0
 	ldr r0, [sp, #0xac]
 	add r2, sp, #0x1c0
-	bl ov00_func_020f5278
+	bl WishTrack_GetSegmentOrigin
 	movs r0, #0x6b
 	strh r0, [r4]
 	movs r0, #0
@@ -5122,7 +5122,7 @@ ov00_data_020f49c0: @ 0x020f49c0
 	add r0, sp
 	add r2, sp, #0x248
 	adds r3, r7, #0
-	bl ov00_func_020f51a4
+	bl WishTrack_FindSpotBeside
 	cmp r0, #0
 	beq .Lov00_020f4a4e
 	adds r2, r7, #0
@@ -5270,33 +5270,33 @@ ov00_data_020f49c0: @ 0x020f49c0
 	ldr r0, [r1, #0x24]
 	lsls r4, r0, #1
 	adds r0, r7, #0
-	bl ov00_func_020f55cc
+	bl WishTrack_FindPieceInfo
 	str r0, [sp, #0xb8]
 	adds r0, r4, #0
-	bl ov00_func_020f55cc
+	bl WishTrack_FindPieceInfo
 	str r0, [sp, #0xbc]
 	ldr r0, [sp, #0xac]
 	ldr r1, [sp, #0xb0]
 	add r2, sp, #0x1a8
-	bl ov00_func_020f5278
+	bl WishTrack_GetSegmentOrigin
 	ldr r0, [sp, #0xac]
 	ldr r1, [sp, #0xb4]
 	add r2, sp, #0x19c
-	bl ov00_func_020f5278
+	bl WishTrack_GetSegmentOrigin
 	ldr r2, [sp, #0xb8]
 	movs r1, #2
 	ldrsb r1, [r2, r1]
 	adds r0, r7, #0
 	add r2, sp, #0x1a8
 	add r3, sp, #0x190
-	bl ov00_func_020f5608
+	bl WishTrack_GetPiecePoint
 	ldr r2, [sp, #0xbc]
 	movs r1, #2
 	ldrsb r1, [r2, r1]
 	adds r0, r4, #0
 	add r2, sp, #0x19c
 	add r3, sp, #0x184
-	bl ov00_func_020f5608
+	bl WishTrack_GetPiecePoint
 	movs r0, #0
 	str r0, [sp, #0x16c]
 	movs r0, #1
@@ -5529,38 +5529,38 @@ ov00_data_020f4d30: @ 0x020f4d30
 	lsls r5, r1, #1
 	lsls r7, r0, #1
 	adds r0, r5, #0
-	bl ov00_func_020f55cc
+	bl WishTrack_FindPieceInfo
 	adds r6, r0, #0
 	adds r0, r7, #0
-	bl ov00_func_020f55cc
+	bl WishTrack_FindPieceInfo
 	str r0, [sp, #0xd4]
 	ldr r0, [sp, #0xac]
 	ldr r1, [sp, #0xcc]
 	add r2, sp, #0x148
-	bl ov00_func_020f5278
+	bl WishTrack_GetSegmentOrigin
 	ldr r0, [sp, #0xac]
 	ldr r1, [sp, #0xd0]
 	add r2, sp, #0x13c
-	bl ov00_func_020f5278
+	bl WishTrack_GetSegmentOrigin
 	movs r1, #1
 	ldrsb r1, [r6, r1]
 	adds r0, r5, #0
 	add r2, sp, #0x148
 	add r3, sp, #0x1f4
-	bl ov00_func_020f5608
+	bl WishTrack_GetPiecePoint
 	movs r1, #3
 	ldrsb r1, [r6, r1]
 	adds r0, r5, #0
 	add r2, sp, #0x148
 	add r3, sp, #0x200
-	bl ov00_func_020f5608
+	bl WishTrack_GetPiecePoint
 	ldr r1, [sp, #0xd4]
 	movs r2, #2
 	ldrsb r1, [r1, r2]
 	adds r0, r7, #0
 	add r2, sp, #0x13c
 	add r3, sp, #0x20c
-	bl ov00_func_020f5608
+	bl WishTrack_GetPiecePoint
 	add r0, sp, #0x1f4
 	add r1, sp, #0x20c
 	blx VEC_DistanceSq
@@ -5593,7 +5593,7 @@ ov00_data_020f4d30: @ 0x020f4d30
 	ldr r0, ov00_data_020f5138 @ =0x0000056c
 	add r0, sp
 	ldr r0, [r0, #0x74]
-	bl ov00_func_020f528c
+	bl WishTrack_GetPieceYaw
 	ldr r1, [sp, #0x6c]
 	str r0, [r4, #0x14]
 	str r1, [sp, #0x44]
@@ -5666,13 +5666,13 @@ ov00_data_020f4d30: @ 0x020f4d30
 	lsls r0, r0, #1
 	str r0, [sp, #0x50]
 	adds r0, r6, #0
-	bl ov00_func_020f55cc
+	bl WishTrack_FindPieceInfo
 	adds r7, r0, #0
 	ldr r0, [sp, #0x54]
-	bl ov00_func_020f55cc
+	bl WishTrack_FindPieceInfo
 	str r0, [sp, #0xd8]
 	ldr r0, [sp, #0x50]
-	bl ov00_func_020f55cc
+	bl WishTrack_FindPieceInfo
 	str r0, [sp, #0xdc]
 	ldr r0, [sp, #0xac]
 	ldr r1, [sp, #0x5c]
@@ -5688,61 +5688,61 @@ ov00_data_020f4d30: @ 0x020f4d30
 	ldr r0, [sp, #0xac]
 	ldr r1, [sp, #0xe0]
 	add r2, sp, #0x130
-	bl ov00_func_020f5278
+	bl WishTrack_GetSegmentOrigin
 	ldr r0, [sp, #0xac]
 	adds r1, r4, #0
 	add r2, sp, #0x124
-	bl ov00_func_020f5278
+	bl WishTrack_GetSegmentOrigin
 	ldr r0, [sp, #0xac]
 	adds r1, r4, #0
 	add r2, sp, #0x118
-	bl ov00_func_020f5278
+	bl WishTrack_GetSegmentOrigin
 	movs r1, #1
 	ldrsb r1, [r7, r1]
 	adds r0, r6, #0
 	add r2, sp, #0x130
 	add r3, sp, #0x1f4
-	bl ov00_func_020f5608
+	bl WishTrack_GetPiecePoint
 	movs r1, #2
 	ldrsb r1, [r7, r1]
 	adds r0, r6, #0
 	add r2, sp, #0x130
 	add r3, sp, #0x200
-	bl ov00_func_020f5608
+	bl WishTrack_GetPiecePoint
 	movs r1, #3
 	ldrsb r1, [r7, r1]
 	adds r0, r6, #0
 	add r2, sp, #0x130
 	add r3, sp, #0x20c
-	bl ov00_func_020f5608
+	bl WishTrack_GetPiecePoint
 	ldr r1, [sp, #0xd8]
 	movs r2, #1
 	ldrsb r1, [r1, r2]
 	ldr r0, [sp, #0x54]
 	add r2, sp, #0x124
 	add r3, sp, #0x218
-	bl ov00_func_020f5608
+	bl WishTrack_GetPiecePoint
 	ldr r1, [sp, #0xd8]
 	movs r2, #2
 	ldrsb r1, [r1, r2]
 	ldr r0, [sp, #0x54]
 	add r2, sp, #0x124
 	add r3, sp, #0x224
-	bl ov00_func_020f5608
+	bl WishTrack_GetPiecePoint
 	ldr r1, [sp, #0xd8]
 	movs r2, #3
 	ldrsb r1, [r1, r2]
 	ldr r0, [sp, #0x54]
 	add r2, sp, #0x124
 	add r3, sp, #0x230
-	bl ov00_func_020f5608
+	bl WishTrack_GetPiecePoint
 	ldr r1, [sp, #0xdc]
 	movs r2, #2
 	ldrsb r1, [r1, r2]
 	ldr r0, [sp, #0x50]
 	add r2, sp, #0x118
 	add r3, sp, #0x23c
-	bl ov00_func_020f5608
+	bl WishTrack_GetPiecePoint
 	add r0, sp, #0x1f4
 	add r1, sp, #0x224
 	blx VEC_DistanceSq
@@ -6027,8 +6027,8 @@ ov00_data_020f513c: @ 0x020f513c
 ov00_data_020f5140: @ 0x020f5140
 	.word 0x00000734
 
-	thumb_func_start ov00_func_020f5144
-ov00_func_020f5144: @ 0x020f5144
+	thumb_func_start WishTrack_Free
+WishTrack_Free: @ 0x020f5144
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4]
@@ -6046,8 +6046,8 @@ ov00_func_020f5144: @ 0x020f5144
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov00_func_020f5170
-ov00_func_020f5170: @ 0x020f5170
+	thumb_func_start WishTrack_IsNearPath
+WishTrack_IsNearPath: @ 0x020f5170
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r0, [r6]
@@ -6077,8 +6077,8 @@ ov00_func_020f5170: @ 0x020f5170
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov00_func_020f51a4
-ov00_func_020f51a4: @ 0x020f51a4
+	thumb_func_start WishTrack_FindSpotBeside
+WishTrack_FindSpotBeside: @ 0x020f51a4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x34
 	str r0, [sp]
@@ -6111,7 +6111,7 @@ ov00_func_020f51a4: @ 0x020f51a4
 .Lov00_020f51dc:
 	add r1, sp, #0x24
 	add r2, sp, #0x20
-	bl ov00_func_020f5d2c
+	bl HexGrid_GetDirOffset
 	movs r1, #2
 	ldr r0, [sp, #0x24]
 	lsls r1, r1, #0xc
@@ -6137,7 +6137,7 @@ ov00_func_020f51a4: @ 0x020f51a4
 	ldr r0, [sp]
 	adds r1, r7, #0
 	lsls r2, r2, #0xc
-	bl ov00_func_020f5170
+	bl WishTrack_IsNearPath
 	cmp r0, #0
 	beq .Lov00_020f5228
 	movs r0, #1
@@ -6188,8 +6188,8 @@ ov00_func_020f51a4: @ 0x020f51a4
 	add sp, #0x34
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start ov00_func_020f5278
-ov00_func_020f5278: @ 0x020f5278
+	thumb_func_start WishTrack_GetSegmentOrigin
+WishTrack_GetSegmentOrigin: @ 0x020f5278
 	push {r3, r4}
 	ldr r4, [r1, #0x2c]
 	ldr r3, [r1, #0x28]
@@ -6201,8 +6201,8 @@ ov00_func_020f5278: @ 0x020f5278
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov00_func_020f528c
-ov00_func_020f528c: @ 0x020f528c
+	thumb_func_start WishTrack_GetPieceYaw
+WishTrack_GetPieceYaw: @ 0x020f528c
 	movs r1, #1
 	adds r2, r0, #0
 	bics r2, r1
@@ -6276,8 +6276,8 @@ ov00_func_020f528c: @ 0x020f528c
 ov00_data_020f5300: @ 0x020f5300
 	.word 0x000fffff
 
-	thumb_func_start ov00_func_020f5304
-ov00_func_020f5304: @ 0x020f5304
+	thumb_func_start WishTrack_CountSlopeablesAfter
+WishTrack_CountSlopeablesAfter: @ 0x020f5304
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldr r0, [r7]
@@ -6290,7 +6290,7 @@ ov00_func_020f5304: @ 0x020f5304
 	adds r5, r7, r0
 .Lov00_020f5318:
 	ldr r0, [r5, #0x14]
-	bl ov00_func_020f5e9c
+	bl WishTrack_CanSlope
 	cmp r0, #0
 	beq .Lov00_020f5324
 	adds3 r6, r6, 1
@@ -6305,8 +6305,8 @@ ov00_func_020f5304: @ 0x020f5304
 	adds r0, r6, #0
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start ov00_func_020f5334
-ov00_func_020f5334: @ 0x020f5334
+	thumb_func_start WishTrack_GetSlopeChance
+WishTrack_GetSlopeChance: @ 0x020f5334
 	push {r3, r4, r5, lr}
 	adds r4, r3, #0
 	adds r5, r1, #0
@@ -6315,7 +6315,7 @@ ov00_func_020f5334: @ 0x020f5334
 	eors r1, r3
 	subs r4, r1, r3
 	adds r1, r2, #0
-	bl ov00_func_020f5304
+	bl WishTrack_CountSlopeablesAfter
 	adds r1, r0, #0
 	bne .Lov00_020f5352
 	movs r0, #1
@@ -6349,8 +6349,8 @@ ov00_func_020f5334: @ 0x020f5334
 ov00_data_020f5380: @ 0x020f5380
 	.word 0x00000ccd
 
-	thumb_func_start ov00_func_020f5384
-ov00_func_020f5384: @ 0x020f5384
+	thumb_func_start WishTrack_GenerateHeights
+WishTrack_GenerateHeights: @ 0x020f5384
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -6375,14 +6375,14 @@ ov00_func_020f5384: @ 0x020f5384
 	movs r7, #0
 	str r4, [r0, #0xc]
 	ldr r0, [r0, #0x14]
-	bl ov00_func_020f5e9c
+	bl WishTrack_CanSlope
 	cmp r0, #0
 	beq .Lov00_020f5466
 	ldr r1, ov00_data_020f5548 @ =0x00000333
 	ldr r2, [sp, #4]
 	adds r0, r5, #0
 	adds r3, r4, #0
-	bl ov00_func_020f5334
+	bl WishTrack_GetSlopeChance
 	ldr r1, ov00_data_020f554c @ =0x5d588b65
 	adds r2, r6, #0
 	muls r2, r1, r2
@@ -6520,7 +6520,7 @@ ov00_func_020f5384: @ 0x020f5384
 	cmp r0, #0
 	ble .Lov00_020f54c6
 	ldr r0, [r4, #0x14]
-	bl ov00_func_020f5d9c
+	bl WishTrack_GetRisingPiece
 	str r0, [r4, #0x14]
 .Lov00_020f54c6:
 	ldr r2, [r5]
@@ -6546,7 +6546,7 @@ ov00_func_020f5384: @ 0x020f5384
 	subs r0, r1, r0
 	bpl .Lov00_020f54f8
 	ldr r0, [r4, #0x14]
-	bl ov00_func_020f5e1c
+	bl WishTrack_GetFallingPiece
 	str r0, [r4, #0x14]
 .Lov00_020f54f8:
 	ldr r2, [r5]
@@ -6606,8 +6606,8 @@ ov00_data_020f5554: @ 0x020f5554
 ov00_data_020f5558: @ 0x020f5558
 	.word 0x7fffffff
 
-	thumb_func_start ov00_func_020f555c
-ov00_func_020f555c: @ 0x020f555c
+	thumb_func_start WishTrack_GetPieceModel
+WishTrack_GetPieceModel: @ 0x020f555c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r5, r1, #0
@@ -6670,14 +6670,14 @@ ov00_data_020f55c4: @ 0x020f55c4
 ov00_data_020f55c8: @ 0x020f55c8
 	.word ov00_data_020f71c4
 
-	thumb_func_start ov00_func_020f55cc
-ov00_func_020f55cc: @ 0x020f55cc
+	thumb_func_start WishTrack_FindPieceInfo
+WishTrack_FindPieceInfo: @ 0x020f55cc
 	push {r3, r4, lr}
 	sub sp, #4
 	asrs r0, r0, #1
 	add r1, sp, #0
 	movs r2, #0
-	bl ov00_func_020f555c
+	bl WishTrack_GetPieceModel
 	movs r2, #0
 	ldr r3, ov00_data_020f5604 @ =0x020f7118
 	ldr r4, [sp]
@@ -6704,8 +6704,8 @@ ov00_func_020f55cc: @ 0x020f55cc
 ov00_data_020f5604: @ 0x020f5604
 	.word ov00_data_020f7118
 
-	thumb_func_start ov00_func_020f5608
-ov00_func_020f5608: @ 0x020f5608
+	thumb_func_start WishTrack_GetPiecePoint
+WishTrack_GetPiecePoint: @ 0x020f5608
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x4c
 	adds r4, r0, #0
@@ -6719,7 +6719,7 @@ ov00_func_020f5608: @ 0x020f5608
 	str r0, [r3]
 	asrs r0, r4, #1
 	add r2, sp, #0x1c
-	bl ov00_func_020f555c
+	bl WishTrack_GetPieceModel
 	ldr r0, ov00_data_020f5678 @ =0x00000851
 	bl Asset_GetThunk
 	ldr r1, [sp]
@@ -6728,12 +6728,12 @@ ov00_func_020f5608: @ 0x020f5608
 	adds r7, r0, #0
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl func_020077c0
+	bl World_GetPoint
 	adds r6, r0, #0
 	adds r0, r4, #0
 	adds r1, r7, #0
 	add r2, sp, #0x10
-	bl ov00_func_020f5278
+	bl WishTrack_GetSegmentOrigin
 	ldr r2, [r6, #8]
 	ldr r1, [r6, #4]
 	ldr r0, [r6]
@@ -6757,8 +6757,8 @@ ov00_func_020f5608: @ 0x020f5608
 ov00_data_020f5678: @ 0x020f5678
 	.word 0x00000851
 
-	thumb_func_start ov00_func_020f567c
-ov00_func_020f567c: @ 0x020f567c
+	thumb_func_start WishTrack_TransformVerts
+WishTrack_TransformVerts: @ 0x020f567c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x6c
 	adds r4, r0, #0
@@ -6769,7 +6769,7 @@ ov00_func_020f567c: @ 0x020f567c
 	ldr r2, [r4, #0x34]
 	ldr r3, [r4, #0x38]
 	add r0, sp, #0x3c
-	bl func_02010a50
+	bl Mtx43_FromTranslation
 	add r0, sp, #0x3c
 	adds r1, r7, #0
 	add r2, sp, #0xc
@@ -6781,7 +6781,7 @@ ov00_func_020f567c: @ 0x020f567c
 	rsbs r1, r1, #0
 	rsbs r2, r2, #0
 	rsbs r3, r3, #0
-	bl func_02010a50
+	bl Mtx43_FromTranslation
 	add r0, sp, #0xc
 	add r1, sp, #0x3c
 	adds r2, r0, #0
@@ -6817,8 +6817,8 @@ ov00_func_020f567c: @ 0x020f567c
 	add sp, #0x6c
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start ov00_func_020f56f4
-ov00_func_020f56f4: @ 0x020f56f4
+	thumb_func_start WishTrack_FixFaces
+WishTrack_FixFaces: @ 0x020f56f4
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r2, #0
 	adds r5, r0, #0
@@ -6839,11 +6839,11 @@ ov00_func_020f56f4: @ 0x020f56f4
 	bne .Lov00_020f571c
 .Lov00_020f5716:
 	adds r0, r5, #0
-	bl func_02004b2c
+	bl Face_FlipWinding
 .Lov00_020f571c:
 	ldr r1, [sp]
 	adds r0, r5, #0
-	bl func_02004b4c
+	bl Face_ComputeNormal
 	adds3 r4, r4, 1
 	adds r5, #0x14
 	cmp r4, r6
@@ -6854,8 +6854,8 @@ ov00_func_020f56f4: @ 0x020f56f4
 ov00_data_020f5730: @ 0x020f5730
 	.word 0xfffff000
 
-	thumb_func_start ov00_func_020f5734
-ov00_func_020f5734: @ 0x020f5734
+	thumb_func_start WishTrack_BuildWorld
+WishTrack_BuildWorld: @ 0x020f5734
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1fc
 	sub sp, #0x110
@@ -6865,7 +6865,7 @@ ov00_func_020f5734: @ 0x020f5734
 	movs r4, #0
 	str r0, [sp, #0x44]
 	adds r0, r4, #0
-	bl func_0201fd0c
+	bl Heap_GetLargestFree
 	movs r1, #0x29
 	bl Heap_Alloc
 	str r0, [sp, #0x40]
@@ -6986,7 +6986,7 @@ ov00_func_020f5734: @ 0x020f5734
 	ldr r0, [sp, #0x3c]
 	add r1, sp, #0x8c
 	movs r2, #0
-	bl ov00_func_020f555c
+	bl WishTrack_GetPieceModel
 	ldr r0, [sp, #0x44]
 	ldr r1, [sp, #0x8c]
 	bl World_GetSegment
@@ -7094,7 +7094,7 @@ ov00_func_020f5734: @ 0x020f5734
 	add r1, sp, #0x88
 	add r2, sp, #0xc0
 	str r0, [sp, #0x2c]
-	bl ov00_func_020f555c
+	bl WishTrack_GetPieceModel
 	ldr r0, [sp, #0x40]
 	ldr r1, [sp, #0x88]
 	adds r5, r0, r4
@@ -7295,7 +7295,7 @@ ov00_data_020f598c: @ 0x020f598c
 	ldr r0, [sp, #0x28]
 	add r1, sp, #0x84
 	add r2, sp, #0x90
-	bl ov00_func_020f555c
+	bl WishTrack_GetPieceModel
 	ldr r0, [sp, #0x44]
 	ldr r1, [sp, #0x84]
 	bl World_GetSegment
@@ -7352,7 +7352,7 @@ ov00_data_020f598c: @ 0x020f598c
 	adds r0, r5, #0
 	adds r1, r1, r4
 	add r3, sp, #0x90
-	bl ov00_func_020f567c
+	bl WishTrack_TransformVerts
 	adds r2, r5, #0
 	adds r2, #0x6e
 	ldr r0, [sp, #0x40]
@@ -7361,7 +7361,7 @@ ov00_data_020f598c: @ 0x020f598c
 	adds r0, r0, r6
 	adds r1, r1, r4
 	add r3, sp, #0x90
-	bl ov00_func_020f56f4
+	bl WishTrack_FixFaces
 	adds r0, r5, #0
 	bl Segment_GetUVs
 	ldr r1, [sp, #0x40]
@@ -7392,7 +7392,7 @@ ov00_data_020f598c: @ 0x020f598c
 	ldr r0, [sp, #0x44]
 	bl World_GetTextureBundle
 	adds r6, r0, #0
-	bl func_02016a04
+	bl TextureBundle_GetSize
 	adds r5, r0, #0
 	ldr r0, [sp, #0x40]
 	ldr r1, [sp, #0x40]
@@ -7424,7 +7424,7 @@ ov00_data_020f598c: @ 0x020f598c
 	str r1, [sp, #0x50]
 	ldr r1, [r4, #0x10]
 	adds r5, r4, r1
-	bl func_02004cc8
+	bl Segment_ComputeBounds
 	movs r0, #0
 	str r0, [r4, #0x74]
 	adds r6, r0, #0
@@ -7470,13 +7470,13 @@ ov00_data_020f598c: @ 0x020f598c
 	ldr r0, [sp, #0x40]
 	ldr r1, [sp, #4]
 	movs r2, #0
-	bl func_0201faf4
+	bl Heap_Realloc
 	add sp, #0x1fc
 	add sp, #0x110
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start ov00_func_020f5c24
-ov00_func_020f5c24: @ 0x020f5c24
+	thumb_func_start WishTrack_DecodePath
+WishTrack_DecodePath: @ 0x020f5c24
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x170
 	str r0, [sp]
@@ -7549,7 +7549,7 @@ ov00_func_020f5c24: @ 0x020f5c24
 	add r2, sp, #0xc
 	str r1, [r4, #0x10]
 	add r1, sp, #0x10
-	bl ov00_func_020f5d2c
+	bl HexGrid_GetDirOffset
 	ldr r1, [sp, #0x18]
 	ldr r0, [sp, #0x10]
 	adds3 r7, r7, 3
@@ -7594,7 +7594,7 @@ ov00_func_020f5c24: @ 0x020f5c24
 	blt .Lov00_020f5ce6
 .Lov00_020f5d06:
 	adds r0, r5, #0
-	bl ov00_func_020f5384
+	bl WishTrack_GenerateHeights
 	ldr r0, [r5]
 	movs r1, #0
 	cmp r0, #0
@@ -7614,8 +7614,8 @@ ov00_func_020f5c24: @ 0x020f5c24
 	add sp, #0x170
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start ov00_func_020f5d2c
-ov00_func_020f5d2c: @ 0x020f5d2c
+	thumb_func_start HexGrid_GetDirOffset
+HexGrid_GetDirOffset: @ 0x020f5d2c
 	cmp r0, #5
 	bhi .Lov00_020f5d8c
 	adds r0, r0, r0
@@ -7680,8 +7680,8 @@ ov00_data_020f5d94: @ 0x020f5d94
 ov00_data_020f5d98: @ 0x020f5d98
 	.word 0xfffff000
 
-	thumb_func_start ov00_func_020f5d9c
-ov00_func_020f5d9c: @ 0x020f5d9c
+	thumb_func_start WishTrack_GetRisingPiece
+WishTrack_GetRisingPiece: @ 0x020f5d9c
 	cmp r0, #0x1b
 	bhi .Lov00_020f5e14
 	adds r0, r0, r0
@@ -7760,8 +7760,8 @@ ov00_func_020f5d9c: @ 0x020f5d9c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov00_func_020f5e1c
-ov00_func_020f5e1c: @ 0x020f5e1c
+	thumb_func_start WishTrack_GetFallingPiece
+WishTrack_GetFallingPiece: @ 0x020f5e1c
 	cmp r0, #0x1b
 	bhi .Lov00_020f5e94
 	adds r0, r0, r0
@@ -7840,8 +7840,8 @@ ov00_func_020f5e1c: @ 0x020f5e1c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov00_func_020f5e9c
-ov00_func_020f5e9c: @ 0x020f5e9c
+	thumb_func_start WishTrack_CanSlope
+WishTrack_CanSlope: @ 0x020f5e9c
 	cmp r0, #0x1b
 	bhi .Lov00_020f5ee8
 	adds r0, r0, r0
@@ -8151,7 +8151,7 @@ Obj15D_Init: @ 0x020f5eec
 	adds r1, r0, #0
 	ldr r0, [sp, #0x10]
 	movs r2, #4
-	bl func_02011194
+	bl BillboardSprite_SetModel
 	adds r1, r5, #0
 	ldr r0, [sp, #0x18]
 	adds r1, #0x90
@@ -8216,13 +8216,13 @@ ov00_data_020f6194: @ 0x020f6194
 ov00_data_020f6198: @ 0x020f6198
 	.word ov00_data_020f9290
 
-	thumb_func_start Obj15E_Callback1
-Obj15E_Callback1: @ 0x020f619c
+	thumb_func_start Obj15D_GetSegments
+Obj15D_GetSegments: @ 0x020f619c
 	movs r0, #0
 	bx lr
 
-	thumb_func_start ov00_func_020f61a0
-ov00_func_020f61a0: @ 0x020f61a0
+	thumb_func_start Obj15D_Draw
+Obj15D_Draw: @ 0x020f61a0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	adds r7, r0, #0
@@ -8249,7 +8249,7 @@ ov00_func_020f61a0: @ 0x020f61a0
 	adds r0, r5, #0
 	add r2, sp, #0xc
 	adds r3, r6, #0
-	bl func_020112c8
+	bl BillboardSprite_DrawRotated
 	movs r0, #0x15
 	lsls r0, r0, #4
 	ldr r0, [r7, r0]
@@ -8339,8 +8339,8 @@ Obj15E_Update: @ 0x020f6274
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov00_func_020f6278
-ov00_func_020f6278: @ 0x020f6278
+	thumb_func_start Obj15E_AddMinimapIcon
+Obj15E_AddMinimapIcon: @ 0x020f6278
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -8362,7 +8362,7 @@ ov00_func_020f6278: @ 0x020f6278
 	str r0, [r5, r1]
 	ldr r0, [r5, r1]
 	movs r1, #2
-	bl func_02012f84
+	bl Sprite_SetPriority
 	movs r1, #0x56
 	ldr r0, [r5, #0x3c]
 	lsls r1, r1, #0xc
@@ -8442,7 +8442,7 @@ ov00_func_020f6278: @ 0x020f6278
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
 	adds r1, r4, #0
-	bl func_02013034
+	bl Sprite_SetFrame
 	movs r0, #0x61
 	lsls r0, r0, #2
 	movs r1, #2

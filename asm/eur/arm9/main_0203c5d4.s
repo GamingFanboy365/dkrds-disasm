@@ -119,12 +119,12 @@ Racer_Vfunc5C: @ 0x0203c5d4
 .L0203c6aa:
 	ldr r0, data_0203c6ec @ =0x00000708
 	adds r0, r4, r0
-	bl func_02004408
+	bl AnimPlayer_ClearFinished
 	b .L0203c6bc
 .L0203c6b4:
 	ldr r0, data_0203c6ec @ =0x00000708
 	adds r0, r4, r0
-	bl func_02004408
+	bl AnimPlayer_ClearFinished
 .L0203c6bc:
 	ldr r0, data_0203c6e8 @ =0x0000089c
 	str r7, [r4, r0]
@@ -397,7 +397,7 @@ Racer_OnWallCrash: @ 0x0203c864
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, #0x20
-	bl func_0201e5dc
+	bl Sound_AttenuateByCamera
 	adds r7, r0, #0
 	cmp r7, #0
 	ble .L0203c8fa
@@ -406,7 +406,7 @@ Racer_OnWallCrash: @ 0x0203c864
 	ldr r0, [r0]
 	movs r1, #1
 	ldr r0, [r0, #0x24]
-	bl func_0203e8c8
+	bl Character_GetRandomVoiceSound
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	adds r1, r7, #0
@@ -707,7 +707,7 @@ Racer_OnWallScrape: @ 0x0203c9f4
 	ble .L0203cb48
 	ldr r0, data_0203cb8c @ =0x0000019a
 	movs r1, #1
-	bl func_02019efc
+	bl Rumble_PlayHit
 	b .L0203cb66
 .L0203cb48:
 	lsrs r0, r1, #1
@@ -715,7 +715,7 @@ Racer_OnWallScrape: @ 0x0203c9f4
 	ble .L0203cb58
 	ldr r0, data_0203cb8c @ =0x0000019a
 	movs r1, #2
-	bl func_02019f10
+	bl Rumble_PlayScrape
 	b .L0203cb66
 .L0203cb58:
 	lsrs r0, r1, #2
@@ -723,7 +723,7 @@ Racer_OnWallScrape: @ 0x0203c9f4
 	ble .L0203cb66
 	ldr r0, data_0203cb8c @ =0x0000019a
 	movs r1, #3
-	bl func_02019f24
+	bl Rumble_PlayBoost
 .L0203cb66:
 	ldr r0, [sp, #8]
 	cmp r0, #0
@@ -1054,7 +1054,7 @@ Racer_GetHeightAboveGround: @ 0x0203cd94
 	ldr r0, [r0]
 	ldr r2, [sp, #0x30]
 	lsls r3, r3, #0x1c
-	bl func_02007160
+	bl World_GetWaterHeight
 	cmp r5, #0
 	beq .L0203ce20
 	add r0, sp, #0x1c
@@ -1092,7 +1092,7 @@ Racer_GetHeightAboveGround: @ 0x0203cd94
 	add sp, #0x7c
 	pop {r3, r4, r5, r6, pc}
 data_0203ce3c: @ 0x0203ce3c
-	.word func_01fff7f4
+	.word Collision_FilterRequire400Racer
 data_0203ce40: @ 0x0203ce40
 	.word 0x027e0bbc
 data_0203ce44: @ 0x0203ce44
@@ -1115,7 +1115,7 @@ Racer_ToggleScrapeSound: @ 0x0203ce4c
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, #0x20
-	bl func_0201e5dc
+	bl Sound_AttenuateByCamera
 	ldr r1, data_0203ceb4 @ =0x00000548
 	blx FX_Mul
 	ldr r2, data_0203ceb8 @ =0x000007d8
@@ -1325,7 +1325,7 @@ Racer_SetUpgradeToken: @ 0x0203cfc4
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, #0x20
-	bl func_0201e5dc
+	bl Sound_AttenuateByCamera
 	adds r7, r0, #0
 	beq .L0203d00c
 	ldr r6, [r5, #0x10]
@@ -2775,7 +2775,7 @@ TargetScan_RacerInCone: @ 0x0203d950
 	bl Object_GetPositionXYZ
 	adds r0, r4, #0
 	add r1, sp, #0x18
-	bl func_02011138
+	bl Plane_ClassifyPoint
 	cmp r0, #2
 	bne .L0203d9e6
 	add r0, sp, #0x18
@@ -2841,7 +2841,7 @@ TargetScan_ObjectInCone: @ 0x0203d9f4
 	bl Object_GetPositionXYZ
 	adds r0, r5, #0
 	add r1, sp, #0x18
-	bl func_02011138
+	bl Plane_ClassifyPoint
 	cmp r0, #2
 	bne .L0203da76
 	add r0, sp, #0x18
@@ -2915,7 +2915,7 @@ TargetScan_RacerInRange: @ 0x0203da84
 	adds r1, r4, #0
 	adds r0, r6, #0
 	adds r1, #0x20
-	bl func_02011138
+	bl Plane_ClassifyPoint
 	cmp r0, #2
 	bne .L0203dafa
 	adds r0, r4, #0
@@ -2981,7 +2981,7 @@ TargetScan_RacerInRangeBand: @ 0x0203db08
 	adds r1, r5, #0
 	adds r0, r4, #0
 	adds r1, #0x20
-	bl func_02011138
+	bl Plane_ClassifyPoint
 	cmp r0, #2
 	bne .L0203db84
 	adds r0, r5, #0
@@ -3043,7 +3043,7 @@ TargetScan_ObjectOnSide: @ 0x0203db90
 	bl Object_GetPositionXYZ
 	adds r0, r5, #0
 	add r1, sp, #0xc
-	bl func_02011138
+	bl Plane_ClassifyPoint
 	ldr r1, [r5, #0x18]
 	cmp r1, r0
 	bne .L0203dc16
@@ -3422,8 +3422,8 @@ func_0203de40: @ 0x0203de40
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0203de74
-func_0203de74: @ 0x0203de74
+	thumb_func_start PartBillboard_SetupObject
+PartBillboard_SetupObject: @ 0x0203de74
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xb4
 	adds r4, r1, #0
@@ -3515,8 +3515,8 @@ func_0203de74: @ 0x0203de74
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	arm_func_start func_0203df2c
-func_0203df2c: @ 0x0203df2c
+	arm_func_start PartBillboard_Place
+PartBillboard_Place: @ 0x0203df2c
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xe4
 	mov sl, r0
@@ -3740,7 +3740,7 @@ Obj088_Init: @ 0x0203e1bc
 	adds r0, r5, #0
 	adds r0, #0x78
 	movs r2, #4
-	bl func_02011188
+	bl BillboardSprite_SetModel
 	ldr r1, [r5, #0x24]
 	ldr r0, data_0203e30c @ =0x000004cd
 	movs r3, #0
@@ -3829,7 +3829,7 @@ Obj088_Init: @ 0x0203e1bc
 	adds r1, r5, #0
 	adds r0, r5, #0
 	adds r1, #0xe4
-	bl func_0200e664
+	bl Object_InitCollider
 	movs r1, #0x43
 	lsls r1, r1, #2
 	ldr r2, [r5, r1]
@@ -3860,7 +3860,7 @@ data_0203e30c: @ 0x0203e30c
 data_0203e310: @ 0x0203e310
 	.word 0x027e0bbc
 data_0203e314: @ 0x0203e314
-	.word func_0205eecc
+	.word Collision_FilterRequire400Obj088
 data_0203e318: @ 0x0203e318
 	.word 0x0000199a
 data_0203e31c: @ 0x0203e31c
@@ -3950,7 +3950,7 @@ Obj088_Draw: @ 0x0203e390
 	adds r0, #0x90
 	add r1, sp, #0x34
 	movs r2, #0
-	bl func_0201213c
+	bl TexMtx_LoadTranslation
 	adds r0, r5, #0
 	adds r4, #0xc
 	adds r2, r5, #0
@@ -3959,7 +3959,7 @@ Obj088_Draw: @ 0x0203e390
 	adds r2, #0xb4
 	add r3, sp, #0x34
 	bl ModelInstance_DrawAnimated
-	bl func_0203fd38
+	bl Pause_IsPaused
 	cmp r0, #0
 	bne .L0203e3ec
 	movs r1, #0x4a
@@ -3984,7 +3984,7 @@ Obj088_Draw: @ 0x0203e390
 	cmp r0, #0x88
 	bne .L0203e458
 	movs r0, #0xa
-	blx func_01ffd838
+	blx Decal_GetDLSize
 	adds r1, r5, #0
 	adds r1, #0x6c
 	add r2, sp, #0x34
@@ -3993,7 +3993,7 @@ Obj088_Draw: @ 0x0203e390
 	adds r0, #0x80
 	ldr r0, [r0]
 	add r1, sp, #0x10
-	bl func_020165a8
+	bl TexEntry_GetDrawParams
 	adds r0, r5, #0
 	adds r0, #0x20
 	str r0, [sp]
@@ -4015,7 +4015,7 @@ Obj088_Draw: @ 0x0203e390
 	ldrsh r2, [r5, r2]
 	ldr r0, [r0, #4]
 	ldr r3, [r3]
-	blx func_01ffd794
+	blx Decal_DrawWithYaw
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x34
@@ -4048,8 +4048,8 @@ data_0203e488: @ 0x0203e488
 data_0203e48c: @ 0x0203e48c
 	.word 0x027e0bbc
 
-	thumb_func_start func_0203e490
-func_0203e490: @ 0x0203e490
+	thumb_func_start Obj088_Vfunc38
+Obj088_Vfunc38: @ 0x0203e490
 	adds r3, r0, #0
 	adds r3, #0xb4
 	adds r2, r1, #0
@@ -4087,10 +4087,10 @@ NitroStartUp: @ 0x0203e4c4
 	adds r1, r0, #0
 	bx r3
 data_0203e4cc: @ 0x0203e4cc
-	.word func_0201fbec
+	.word Heap_InitSystem
 
-	thumb_func_start func_0203e4d0
-func_0203e4d0: @ 0x0203e4d0
+	thumb_func_start TimeRecords_Reset
+TimeRecords_Reset: @ 0x0203e4d0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	movs r4, #0
@@ -4110,64 +4110,64 @@ func_0203e4d0: @ 0x0203e4d0
 .L0203e4ea:
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_0203e700
+	bl TimeRecords_GetDefaultCourseTime
 	str r0, [sp]
 	adds r0, r6, #0
 	adds r1, r4, #0
 	movs r2, #0
 	adds r3, r5, #0
 	str r7, [sp, #4]
-	bl func_0203e5f0
+	bl TimeRecords_SetCourse
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_0203e700
+	bl TimeRecords_GetDefaultCourseTime
 	str r0, [sp]
 	adds r0, r6, #0
 	adds r1, r4, #0
 	movs r2, #1
 	adds r3, r5, #0
 	str r7, [sp, #4]
-	bl func_0203e5f0
+	bl TimeRecords_SetCourse
 	adds r0, r4, #0
 	movs r1, #2
-	bl func_0203e700
+	bl TimeRecords_GetDefaultCourseTime
 	str r0, [sp]
 	adds r0, r6, #0
 	adds r1, r4, #0
 	movs r2, #2
 	adds r3, r5, #0
 	str r7, [sp, #4]
-	bl func_0203e5f0
+	bl TimeRecords_SetCourse
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_0203e740
+	bl TimeRecords_GetDefaultLapTime
 	str r0, [sp]
 	adds r0, r6, #0
 	adds r1, r4, #0
 	movs r2, #0
 	adds r3, r5, #0
 	str r7, [sp, #4]
-	bl func_0203e670
+	bl TimeRecords_SetLap
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_0203e740
+	bl TimeRecords_GetDefaultLapTime
 	str r0, [sp]
 	adds r0, r6, #0
 	adds r1, r4, #0
 	movs r2, #1
 	adds r3, r5, #0
 	str r7, [sp, #4]
-	bl func_0203e670
+	bl TimeRecords_SetLap
 	adds r0, r4, #0
 	movs r1, #2
-	bl func_0203e740
+	bl TimeRecords_GetDefaultLapTime
 	str r0, [sp]
 	adds r0, r6, #0
 	adds r1, r4, #0
 	movs r2, #2
 	adds r3, r5, #0
 	str r7, [sp, #4]
-	bl func_0203e670
+	bl TimeRecords_SetLap
 	ldr r0, [sp, #8]
 	adds3 r0, r0, 1
 	str r0, [sp, #8]
@@ -4180,8 +4180,8 @@ func_0203e4d0: @ 0x0203e4d0
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0203e590
-func_0203e590: @ 0x0203e590
+	thumb_func_start TimeRecords_ClearHolder
+TimeRecords_ClearHolder: @ 0x0203e590
 	push {r3, r4, r5, r6, r7, lr}
 	str r0, [sp]
 	movs r0, #0
@@ -4237,8 +4237,8 @@ func_0203e590: @ 0x0203e590
 .L0203e5ee:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0203e5f0
-func_0203e5f0: @ 0x0203e5f0
+	thumb_func_start TimeRecords_SetCourse
+TimeRecords_SetCourse: @ 0x0203e5f0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r2, #0
@@ -4253,7 +4253,7 @@ func_0203e5f0: @ 0x0203e5f0
 	adds r1, r2, r1
 	strh r3, [r0, r1]
 	ldr r0, [sp, #0x1c]
-	bl func_0203e780
+	bl TimeRecords_PlayerToHolder
 	movs r1, #6
 	muls r1, r4, r1
 	adds r2, r5, r1
@@ -4265,8 +4265,8 @@ func_0203e5f0: @ 0x0203e5f0
 	strb r0, [r2, r1]
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0203e624
-func_0203e624: @ 0x0203e624
+	thumb_func_start TimeRecords_GetCourseTime
+TimeRecords_GetCourseTime: @ 0x0203e624
 	push {r3, r4}
 	movs r4, #0xc
 	muls r4, r1, r4
@@ -4278,8 +4278,8 @@ func_0203e624: @ 0x0203e624
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start func_0203e638
-func_0203e638: @ 0x0203e638
+	thumb_func_start TimeRecords_GetCourseIcon
+TimeRecords_GetCourseIcon: @ 0x0203e638
 	push {r4, lr}
 	movs r4, #6
 	muls r4, r1, r4
@@ -4291,11 +4291,11 @@ func_0203e638: @ 0x0203e638
 	lsls r0, r0, #4
 	ldrsb r0, [r1, r0]
 	movs r1, #0
-	bl func_0203e7c8
+	bl TimeRecords_HolderToIcon
 	pop {r4, pc}
 
-	thumb_func_start func_0203e654
-func_0203e654: @ 0x0203e654
+	thumb_func_start TimeRecords_GetCourseIconFrom
+TimeRecords_GetCourseIconFrom: @ 0x0203e654
 	push {r4, lr}
 	movs r4, #6
 	muls r4, r1, r4
@@ -4307,11 +4307,11 @@ func_0203e654: @ 0x0203e654
 	lsls r0, r0, #4
 	ldrsb r0, [r1, r0]
 	ldr r1, [sp, #8]
-	bl func_0203e7c8
+	bl TimeRecords_HolderToIcon
 	pop {r4, pc}
 
-	thumb_func_start func_0203e670
-func_0203e670: @ 0x0203e670
+	thumb_func_start TimeRecords_SetLap
+TimeRecords_SetLap: @ 0x0203e670
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r1, #0
 	movs r1, #0xc
@@ -4329,7 +4329,7 @@ func_0203e670: @ 0x0203e670
 	lsls r1, r1, #4
 	strh r0, [r2, r1]
 	ldr r0, [sp, #0x1c]
-	bl func_0203e780
+	bl TimeRecords_PlayerToHolder
 	movs r1, #6
 	muls r1, r4, r1
 	adds r2, r5, r1
@@ -4342,8 +4342,8 @@ func_0203e670: @ 0x0203e670
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0203e6ac
-func_0203e6ac: @ 0x0203e6ac
+	thumb_func_start TimeRecords_GetLapTime
+TimeRecords_GetLapTime: @ 0x0203e6ac
 	push {r3, r4}
 	movs r4, #0xc
 	muls r4, r1, r4
@@ -4359,8 +4359,8 @@ func_0203e6ac: @ 0x0203e6ac
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0203e6c8
-func_0203e6c8: @ 0x0203e6c8
+	thumb_func_start TimeRecords_GetLapIcon
+TimeRecords_GetLapIcon: @ 0x0203e6c8
 	push {r4, lr}
 	movs r4, #6
 	muls r4, r1, r4
@@ -4372,11 +4372,11 @@ func_0203e6c8: @ 0x0203e6c8
 	lsls r0, r0, #2
 	ldrsb r0, [r1, r0]
 	movs r1, #0
-	bl func_0203e7c8
+	bl TimeRecords_HolderToIcon
 	pop {r4, pc}
 
-	thumb_func_start func_0203e6e4
-func_0203e6e4: @ 0x0203e6e4
+	thumb_func_start TimeRecords_GetLapIconFrom
+TimeRecords_GetLapIconFrom: @ 0x0203e6e4
 	push {r4, lr}
 	movs r4, #6
 	muls r4, r1, r4
@@ -4388,11 +4388,11 @@ func_0203e6e4: @ 0x0203e6e4
 	lsls r0, r0, #2
 	ldrsb r0, [r1, r0]
 	ldr r1, [sp, #8]
-	bl func_0203e7c8
+	bl TimeRecords_HolderToIcon
 	pop {r4, pc}
 
-	thumb_func_start func_0203e700
-func_0203e700: @ 0x0203e700
+	thumb_func_start TimeRecords_GetDefaultCourseTime
+TimeRecords_GetDefaultCourseTime: @ 0x0203e700
 	cmp r1, #0
 	bne .L0203e70e
 	movs r1, #6
@@ -4429,8 +4429,8 @@ data_0203e738: @ 0x0203e738
 data_0203e73c: @ 0x0203e73c
 	.word 0x00008c64
 
-	thumb_func_start func_0203e740
-func_0203e740: @ 0x0203e740
+	thumb_func_start TimeRecords_GetDefaultLapTime
+TimeRecords_GetDefaultLapTime: @ 0x0203e740
 	cmp r1, #0
 	bne .L0203e74e
 	movs r1, #6
@@ -4467,8 +4467,8 @@ data_0203e778: @ 0x0203e778
 data_0203e77c: @ 0x0203e77c
 	.word 0x00008c64
 
-	thumb_func_start func_0203e780
-func_0203e780: @ 0x0203e780
+	thumb_func_start TimeRecords_PlayerToHolder
+TimeRecords_PlayerToHolder: @ 0x0203e780
 	push {r3, r4, r5, lr}
 	movs r4, #0
 	adds r5, r0, #0
@@ -4506,8 +4506,8 @@ data_0203e7c0: @ 0x0203e7c0
 data_0203e7c4: @ 0x0203e7c4
 	.word 0x020d35a8
 
-	thumb_func_start func_0203e7c8
-func_0203e7c8: @ 0x0203e7c8
+	thumb_func_start TimeRecords_HolderToIcon
+TimeRecords_HolderToIcon: @ 0x0203e7c8
 	push {r4, lr}
 	sub sp, #8
 	movs r2, #0
@@ -4548,7 +4548,7 @@ func_0203e7c8: @ 0x0203e7c8
 	pop {r4, pc}
 .L0203e80e:
 	add r0, sp, #0
-	bl func_0204111c
+	bl Save_GetOtherSlotIconsNoCount
 	lsls r1, r4, #1
 	add r0, sp, #0
 	ldrh r0, [r0, r1]
@@ -4562,8 +4562,8 @@ data_0203e824: @ 0x0203e824
 data_0203e828: @ 0x0203e828
 	.word 0x020d3b5c
 
-	thumb_func_start func_0203e82c
-func_0203e82c: @ 0x0203e82c
+	thumb_func_start Character_GetNameText
+Character_GetNameText: @ 0x0203e82c
 	cmp r0, #0xc
 	bhi .L0203e888
 	adds r0, r0, r0
@@ -4648,8 +4648,8 @@ data_0203e8b0: @ 0x0203e8b0
 data_0203e8b4: @ 0x0203e8b4
 	.word 0x00000f52
 
-	thumb_func_start func_0203e8b8
-func_0203e8b8: @ 0x0203e8b8
+	thumb_func_start Character_GetVoiceSounds
+Character_GetVoiceSounds: @ 0x0203e8b8
 	movs r1, #0x18
 	ldr r2, data_0203e8c4 @ =0x02099bc4
 	muls r1, r0, r1
@@ -4659,8 +4659,8 @@ func_0203e8b8: @ 0x0203e8b8
 data_0203e8c4: @ 0x0203e8c4
 	.word data_02099bc4
 
-	thumb_func_start func_0203e8c8
-func_0203e8c8: @ 0x0203e8c8
+	thumb_func_start Character_GetRandomVoiceSound
+Character_GetRandomVoiceSound: @ 0x0203e8c8
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	cmp r1, #1
@@ -4747,8 +4747,8 @@ Scene_IsBoss: @ 0x0203e958
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0203e968
-func_0203e968: @ 0x0203e968
+	thumb_func_start Scene_IsBoss87Or89InMode3
+Scene_IsBoss87Or89InMode3: @ 0x0203e968
 	ldr r1, data_0203e984 @ =0x020d3528
 	ldr r1, [r1, #0xc]
 	cmp r1, #3
@@ -4872,8 +4872,8 @@ Scene_IsMultiplayerMenu: @ 0x0203ea00
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0203ea24
-func_0203ea24: @ 0x0203ea24
+	thumb_func_start Scene_IsCutscene
+Scene_IsCutscene: @ 0x0203ea24
 	subs r0, #0x90
 	cmp r0, #0x40
 	bls .L0203ea2c
@@ -5102,16 +5102,16 @@ func_0203ea24: @ 0x0203ea24
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0203eb84
-func_0203eb84: @ 0x0203eb84
+	thumb_func_start Profile_SetDefaults
+Profile_SetDefaults: @ 0x0203eb84
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x50
 	movs r0, #4
-	bl func_0201c704
+	bl Sound_LevelToVolume
 	ldr r1, data_0203ec18 @ =0x020d3988
 	strb r0, [r1, #0x14]
 	movs r0, #4
-	bl func_0201c704
+	bl Sound_LevelToVolume
 	ldr r1, data_0203ec18 @ =0x020d3988
 	movs r2, #1
 	strb r0, [r1, #0x15]
@@ -5135,7 +5135,7 @@ func_0203eb84: @ 0x0203eb84
 	add r4, sp, #0
 .L0203ebc4:
 	ldrh r0, [r4, #4]
-	bl func_020163b4
+	bl WChar_ToUpper
 	ldr r1, data_0203ec2c @ =0x000001f6
 	adds3 r6, r6, 1
 	strh r0, [r5, r1]
@@ -5197,8 +5197,8 @@ data_0203ec3c: @ 0x0203ec3c
 data_0203ec40: @ 0x0203ec40
 	.word 0x020d3b88
 
-	thumb_func_start func_0203ec44
-func_0203ec44: @ 0x0203ec44
+	thumb_func_start Game_InitLanguage
+Game_InitLanguage: @ 0x0203ec44
 	push {r3, lr}
 	sub sp, #0x50
 	ldr r0, data_0203ecb0 @ =0x020d3528
@@ -5207,7 +5207,7 @@ func_0203ec44: @ 0x0203ec44
 	bne .L0203ecac
 	add r0, sp, #0
 	bl OS_GetOwnerInfo
-	bl func_020411e4
+	bl Game_SetRegionId
 	ldr r1, data_0203ecb0 @ =0x020d3528
 	ldr r0, [r1, #0x40]
 	cmp r0, #3
@@ -5262,16 +5262,16 @@ func_0203ec44: @ 0x0203ec44
 data_0203ecb0: @ 0x0203ecb0
 	.word 0x020d3528
 
-	thumb_func_start func_0203ecb4
-func_0203ecb4: @ 0x0203ecb4
+	thumb_func_start Game_InitSessionDefaults
+Game_InitSessionDefaults: @ 0x0203ecb4
 	push {r3, lr}
 	sub sp, #0x50
 	add r0, sp, #0
 	bl OS_GetOwnerInfo
-	bl func_0203ec44
-	bl func_0203ede0
+	bl Game_InitLanguage
+	bl Game_ClearRacePoints
 	ldr r0, data_0203ece4 @ =0x020d3de8
-	bl func_0203fd70
+	bl Progress_ResetSystemData
 	ldr r0, data_0203ece8 @ =0x027e0ba0
 	movs r1, #0
 	strb r1, [r0]
@@ -5295,8 +5295,8 @@ data_0203ecf0: @ 0x0203ecf0
 data_0203ecf4: @ 0x0203ecf4
 	.word 0x020d3528
 
-	thumb_func_start func_0203ecf8
-func_0203ecf8: @ 0x0203ecf8
+	thumb_func_start Game_ResetMatchState
+Game_ResetMatchState: @ 0x0203ecf8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x44
 	ldr r1, data_0203edb0 @ =0x027e0b84
@@ -5316,8 +5316,8 @@ func_0203ecf8: @ 0x0203ecf8
 	strb r0, [r1]
 	ldr r1, data_0203edcc @ =0x027e0b88
 	strb r0, [r1]
-	bl func_0203ede0
-	bl func_0203edf4
+	bl Game_ClearRacePoints
+	bl Game_ClearTrophyScores
 	movs r0, #0
 	str r0, [sp, #4]
 	ldr r0, data_0203edd0 @ =0x020d35a8
@@ -5410,8 +5410,8 @@ data_0203edd8: @ 0x0203edd8
 data_0203eddc: @ 0x0203eddc
 	.word 0x020d376c
 
-	thumb_func_start func_0203ede0
-func_0203ede0: @ 0x0203ede0
+	thumb_func_start Game_ClearRacePoints
+Game_ClearRacePoints: @ 0x0203ede0
 	movs r1, #0
 	ldr r2, data_0203edf0 @ =0x020d35c8
 	adds r0, r1, #0
@@ -5424,8 +5424,8 @@ func_0203ede0: @ 0x0203ede0
 data_0203edf0: @ 0x0203edf0
 	.word 0x020d35c8
 
-	thumb_func_start func_0203edf4
-func_0203edf4: @ 0x0203edf4
+	thumb_func_start Game_ClearTrophyScores
+Game_ClearTrophyScores: @ 0x0203edf4
 	movs r1, #0
 	ldr r2, data_0203ee04 @ =0x020d35e8
 	adds r0, r1, #0
@@ -5438,8 +5438,8 @@ func_0203edf4: @ 0x0203edf4
 data_0203ee04: @ 0x0203ee04
 	.word 0x020d35e8
 
-	thumb_func_start func_0203ee08
-func_0203ee08: @ 0x0203ee08
+	thumb_func_start Game_ResetRaceOptions
+Game_ResetRaceOptions: @ 0x0203ee08
 	ldr r0, data_0203ee1c @ =0x020d3528
 	movs r1, #0
 	strb r1, [r0, #2]
@@ -5459,13 +5459,13 @@ data_0203ee24: @ 0x0203ee24
 data_0203ee28: @ 0x0203ee28
 	.word 0x027e0b88
 
-	thumb_func_start func_0203ee2c
-func_0203ee2c: @ 0x0203ee2c
+	thumb_func_start PlayerInfo_InitAll
+PlayerInfo_InitAll: @ 0x0203ee2c
 	push {r3, lr}
 	ldr r0, data_0203ee4c @ =0x020d3528
 	movs r1, #8
 	str r1, [r0, #0x24]
-	bl func_0203efd0
+	bl PlayerInfo_LoadCharacters
 	ldr r2, data_0203ee50 @ =0x020d3ba8
 	movs r1, #0
 	movs r0, #3
@@ -5482,8 +5482,8 @@ data_0203ee4c: @ 0x0203ee4c
 data_0203ee50: @ 0x0203ee50
 	.word 0x020d3ba8
 
-	thumb_func_start func_0203ee54
-func_0203ee54: @ 0x0203ee54
+	thumb_func_start PlayerInfo_CopyVehicleLook
+PlayerInfo_CopyVehicleLook: @ 0x0203ee54
 	push {r4, lr}
 	adds r4, r1, #0
 	cmp r0, #0
@@ -5606,8 +5606,8 @@ data_0203ef34: @ 0x0203ef34
 data_0203ef38: @ 0x0203ef38
 	.word 0x020d3ae8
 
-	thumb_func_start func_0203ef3c
-func_0203ef3c: @ 0x0203ef3c
+	thumb_func_start PlayerInfo_RandomizeOpponentCharacters
+PlayerInfo_RandomizeOpponentCharacters: @ 0x0203ef3c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	ldr r0, data_0203efc4 @ =0x020d3ba8
@@ -5688,8 +5688,8 @@ data_0203efc8: @ 0x0203efc8
 data_0203efcc: @ 0x0203efcc
 	.word 0x027e0c10
 
-	thumb_func_start func_0203efd0
-func_0203efd0: @ 0x0203efd0
+	thumb_func_start PlayerInfo_LoadCharacters
+PlayerInfo_LoadCharacters: @ 0x0203efd0
 	push {r3, lr}
 	ldr r2, data_0203eff8 @ =0x020d399c
 	ldr r3, data_0203effc @ =0x020d3ba8
@@ -5708,7 +5708,7 @@ func_0203efd0: @ 0x0203efd0
 	bne .L0203eff6
 	ldr r0, data_0203f004 @ =0x020d3b88
 	ldrb r0, [r0, #4]
-	bl func_0203f028
+	bl PlayerInfo_SetPlayerCharacter
 .L0203eff6:
 	pop {r3, pc}
 data_0203eff8: @ 0x0203eff8
@@ -5720,8 +5720,8 @@ data_0203f000: @ 0x0203f000
 data_0203f004: @ 0x0203f004
 	.word 0x020d3b88
 
-	thumb_func_start func_0203f008
-func_0203f008: @ 0x0203f008
+	thumb_func_start PlayerInfo_SaveCharacters
+PlayerInfo_SaveCharacters: @ 0x0203f008
 	ldr r2, data_0203f020 @ =0x020d3ba8
 	ldr r3, data_0203f024 @ =0x020d399c
 	movs r1, #0
@@ -5740,8 +5740,8 @@ data_0203f020: @ 0x0203f020
 data_0203f024: @ 0x0203f024
 	.word 0x020d399c
 
-	thumb_func_start func_0203f028
-func_0203f028: @ 0x0203f028
+	thumb_func_start PlayerInfo_SetPlayerCharacter
+PlayerInfo_SetPlayerCharacter: @ 0x0203f028
 	push {r4, r5, r6, r7}
 	ldr r1, data_0203f09c @ =0x020d3ba8
 	movs r4, #0
@@ -5842,8 +5842,8 @@ data_0203f0c8: @ 0x0203f0c8
 data_0203f0cc: @ 0x0203f0cc
 	.word 0x027ffc20
 
-	thumb_func_start func_0203f0d0
-func_0203f0d0: @ 0x0203f0d0
+	thumb_func_start PlayerName_Init
+PlayerName_Init: @ 0x0203f0d0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x50
 	adds r7, r0, #0
@@ -5910,7 +5910,7 @@ func_0203f0d0: @ 0x0203f0d0
 	adds r5, r1, r0
 .L0203f158:
 	ldrh r0, [r4, #4]
-	bl func_020163b4
+	bl WChar_ToUpper
 	strh r0, [r5]
 	add r0, sp, #0
 	ldrh r0, [r0, #0x18]
@@ -5936,7 +5936,7 @@ func_0203f0d0: @ 0x0203f0d0
 	muls r1, r0, r1
 	ldr r0, data_0203f1b4 @ =0x020d3bcc
 	ldr r0, [r0, r1]
-	bl func_0203e82c
+	bl Character_GetNameText
 	movs r1, #0
 	bl Text_Get
 	movs r1, #0x16
@@ -5957,8 +5957,8 @@ data_0203f1b0: @ 0x0203f1b0
 data_0203f1b4: @ 0x0203f1b4
 	.word 0x020d3bcc
 
-	thumb_func_start func_0203f1b8
-func_0203f1b8: @ 0x0203f1b8
+	thumb_func_start Character_GetPortraitAssets
+Character_GetPortraitAssets: @ 0x0203f1b8
 	cmp r0, #0xc
 	bhi .L0203f25a
 	adds r0, r0, r0
@@ -6107,8 +6107,8 @@ data_0203f2bc: @ 0x0203f2bc
 data_0203f2c0: @ 0x0203f2c0
 	.word 0x000011be
 
-	thumb_func_start func_0203f2c4
-func_0203f2c4: @ 0x0203f2c4
+	thumb_func_start TrackRecords_UpdateFromRace
+TrackRecords_UpdateFromRace: @ 0x0203f2c4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	ldr r0, data_0203f3cc @ =0x020d3528
@@ -6126,7 +6126,7 @@ func_0203f2c4: @ 0x0203f2c4
 	ldrb r3, [r3]
 	ldr r0, data_0203f3d8 @ =0x020d3f00
 	ldr r2, [r2]
-	bl func_0203e624
+	bl TimeRecords_GetCourseTime
 	ldr r3, data_0203f3d0 @ =0x027e0b74
 	ldr r1, data_0203f3cc @ =0x020d3528
 	ldr r2, data_0203f3d4 @ =0x027e0bdc
@@ -6135,7 +6135,7 @@ func_0203f2c4: @ 0x0203f2c4
 	ldr r0, data_0203f3d8 @ =0x020d3f00
 	ldr r1, [r1, #0x38]
 	ldr r2, [r2]
-	bl func_0203e6ac
+	bl TimeRecords_GetLapTime
 	adds r4, r0, #0
 	movs r0, #0
 	ldr r7, data_0203f3dc @ =0x0209a080
@@ -6208,7 +6208,7 @@ func_0203f2c4: @ 0x0203f2c4
 	ldr r0, data_0203f3d8 @ =0x020d3f00
 	ldr r1, [r1, #0x38]
 	ldr r2, [r2]
-	bl func_0203e5f0
+	bl TimeRecords_SetCourse
 .L0203f38a:
 	ldr r0, data_0203f3dc @ =0x0209a080
 	ldr r1, [r0, #4]
@@ -6225,7 +6225,7 @@ func_0203f2c4: @ 0x0203f2c4
 	ldr r0, data_0203f3d8 @ =0x020d3f00
 	ldr r1, [r1, #0x38]
 	ldr r2, [r2]
-	bl func_0203e670
+	bl TimeRecords_SetLap
 .L0203f3ac:
 	ldr r1, data_0203f3dc @ =0x0209a080
 	movs r0, #0
@@ -6271,7 +6271,7 @@ Game_Init: @ 0x0203f3e4
 	bl OS_InitTick
 	bl OS_InitAlarm
 	bl RTC_Init
-	bl func_02019db0
+	bl Rumble_Init
 	bl PXI_Init
 	bl FX_Init
 	bl GX_Init
@@ -6301,7 +6301,7 @@ Game_Init: @ 0x0203f3e4
 	blx OS_EnableITCM
 	blx OS_EnableDTCM
 	bl VramPool_ResetAll
-	bl func_0201b58c
+	bl Sound_InitDriver
 	ldr r1, data_0203f6a4 @ =0x01fff66c
 	movs r0, #1
 	bl OS_SetIrqFunction
@@ -6339,8 +6339,8 @@ Game_Init: @ 0x0203f3e4
 	strb r2, [r1, #3]
 	strb r2, [r0]
 	strb r2, [r1]
-	bl func_0203eb84
-	bl func_0203ecb4
+	bl Profile_SetDefaults
+	bl Game_InitSessionDefaults
 	ldr r0, data_0203f6d0 @ =0x027ffc40
 	ldrh r0, [r0]
 	cmp r0, #2
@@ -6352,37 +6352,37 @@ Game_Init: @ 0x0203f3e4
 .L0203f4cc:
 	cmp r0, #0
 	beq .L0203f4d6
-	bl func_0205eccc
+	bl DownloadPlay_JoinParent
 	b .L0203f4f2
 .L0203f4d6:
-	bl func_0200de94
+	bl Game_InitFileSystem
 	bl Assets_LoadAlwaysLoaded
 	ldr r1, data_0203f6d4 @ =0x00000005
 	movs r0, #0
 	bl FS_LoadOverlay
-	bl func_02009acc
-	bl func_0200a68c
-	bl func_0205f12c
+	bl Wifi_RunDWCInit
+	bl Wifi_CreateUserData
+	bl SaveFS_MountChecked
 .L0203f4f2:
 	ldr r0, data_0203f6d8 @ =0x020d3988
 	movs r1, #0
 	ldrb r0, [r0, #0x14]
-	bl func_0201d384
+	bl Music_MoveVolume
 	ldr r0, data_0203f6d8 @ =0x020d3988
 	movs r1, #0x20
 	ldrb r0, [r0, #0x15]
 	lsls r0, r0, #0xc
 	blx FX_Mul
 	movs r1, #0
-	bl func_0201e238
+	bl Sound_SetMasterVolume
 	ldr r0, data_0203f6dc @ =0x027e0ba8
 	movs r1, #0
 	str r1, [r0]
 	ldr r0, data_0203f6e0 @ =0x027e0bac
 	str r1, [r0]
 	ldr r0, data_0203f6e4 @ =0x020d3de8
-	bl func_0203fdb0
-	bl func_0203ee2c
+	bl Progress_ResetGameData
+	bl PlayerInfo_InitAll
 	ldr r0, data_0203f6bc @ =0x020d3528
 	movs r1, #0
 	strb r1, [r0, #2]
@@ -6422,12 +6422,12 @@ Game_Init: @ 0x0203f3e4
 	ands r1, r0
 	cmp r1, r0
 	bne .L0203f578
-	bl func_0203f9e0
+	bl Game_RequestSoftReset
 .L0203f578:
 	ldrb r0, [r4, #3]
 	cmp r0, #0
 	beq .L0203f5dc
-	bl func_02040d08
+	bl Save_IsBusy
 	cmp r0, #0
 	bne .L0203f5dc
 	bl GX_DispOff
@@ -6435,40 +6435,40 @@ Game_Init: @ 0x0203f3e4
 	ldr r0, data_0203f6fc @ =0xfffeffff
 	ands r0, r1
 	str r0, [r5]
-	bl func_02009310
+	bl Net_GetSessionType
 	cmp r0, #2
 	beq .L0203f5ce
-	bl func_02009310
+	bl Net_GetSessionType
 	cmp r0, #4
 	beq .L0203f5ce
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .L0203f5ce
-	bl func_02009378
+	bl Net_IsIdle
 	cmp r0, #0
 	bne .L0203f5ce
-	bl func_02009364
-	bl func_02009378
+	bl Net_Reset
+	bl Net_IsIdle
 	cmp r0, #0
 	bne .L0203f5ce
 .L0203f5be:
-	bl func_02009340
+	bl Net_Update
 	bl OS_WaitVBlankIntr
-	bl func_02009378
+	bl Net_IsIdle
 	cmp r0, #0
 	beq .L0203f5be
 .L0203f5ce:
 	movs r0, #0
 	str r0, [r6]
-	bl func_02019204
+	bl Render_Reset3D
 	movs r0, #0
 	blx OS_ResetSystem
 .L0203f5dc:
-	bl func_0203fd28
+	bl Pause_Update
 	ldr r0, [r7]
 	cmp r0, #0
 	beq .L0203f5ea
-	bl func_0200d064
+	bl LinkManager_DispatchReceived
 .L0203f5ea:
 	ldr r0, [r6]
 	ldr r1, [r0]
@@ -6477,18 +6477,18 @@ Game_Init: @ 0x0203f3e4
 	ldr r0, [r7]
 	cmp r0, #0
 	beq .L0203f5fc
-	bl func_0200d134
+	bl LinkManager_UpdateSend
 .L0203f5fc:
 	ldr r0, data_0203f6dc @ =0x027e0ba8
 	ldr r0, [r0]
 	adds r1, r0, #1
 	ldr r0, data_0203f6dc @ =0x027e0ba8
 	str r1, [r0]
-	bl func_02040d08
+	bl Save_IsBusy
 	cmp r0, #0
 	beq .L0203f614
 	movs r0, #0
-	bl func_02040b7c
+	bl Save_Update
 .L0203f614:
 	ldr r0, data_0203f700 @ =0x027fffa8
 	ldrh r1, [r0]
@@ -6497,7 +6497,7 @@ Game_Init: @ 0x0203f3e4
 	ands r0, r1
 	asrs r0, r0, #0xf
 	beq .L0203f656
-	bl func_02040d08
+	bl Save_IsBusy
 	cmp r0, #0
 	bne .L0203f672
 	bl Net_IsConnected
@@ -6505,13 +6505,13 @@ Game_Init: @ 0x0203f3e4
 	beq .L0203f64a
 	movs r0, #0
 	bl PM_SetLCDPower
-	bl func_02019e68
+	bl Rumble_IsEnabled
 	cmp r0, #0
 	beq .L0203f644
 	movs r0, #1
 	strb r0, [r4, #1]
 .L0203f644:
-	bl func_02019e54
+	bl Rumble_Disable
 	b .L0203f672
 .L0203f64a:
 	movs r1, #0
@@ -6528,7 +6528,7 @@ Game_Init: @ 0x0203f3e4
 	ldrb r0, [r4, #1]
 	cmp r0, #0
 	beq .L0203f672
-	bl func_02019e40
+	bl Rumble_Enable
 	movs r0, #0
 	strb r0, [r4, #1]
 .L0203f672:
@@ -6569,11 +6569,11 @@ data_0203f6b0: @ 0x0203f6b0
 data_0203f6b4: @ 0x0203f6b4
 	.word Game_OnCardPulledOut
 data_0203f6b8: @ 0x0203f6b8
-	.word func_0203fbc4
+	.word Game_OnPreSleep
 data_0203f6bc: @ 0x0203f6bc
 	.word 0x020d3528
 data_0203f6c0: @ 0x0203f6c0
-	.word func_0203fc44
+	.word Game_OnPostSleep
 data_0203f6c4: @ 0x0203f6c4
 	.word 0x020d3590
 data_0203f6c8: @ 0x0203f6c8
@@ -6633,7 +6633,7 @@ Game_ChangeScene: @ 0x0203f704
 	ldr r0, data_0203f938 @ =0x020d3de8
 	ldr r1, [r1, #0x34]
 	movs r2, #0
-	bl func_020403ec
+	bl Progress_HasAnyRankF4From
 	cmp r0, #0
 	beq .L0203f756
 	movs r1, #2
@@ -6643,25 +6643,25 @@ Game_ChangeScene: @ 0x0203f704
 	ldr r0, data_0203f934 @ =0x020d3528
 	movs r1, #0xd0
 	str r1, [r0, #0x14]
-	bl func_02040d58
+	bl Save_DeferWriteCurrentSlot
 .L0203f756:
 	ldr r0, data_0203f934 @ =0x020d3528
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq .L0203f768
-	bl func_02040d58
+	bl Save_DeferWriteCurrentSlot
 	ldr r0, data_0203f934 @ =0x020d3528
 	movs r1, #0
 	strb r1, [r0]
 .L0203f768:
-	bl func_02040dcc
-	bl func_02040d08
+	bl Save_FlushDeferred
+	bl Save_IsBusy
 	cmp r0, #0
 	beq .L0203f780
 	movs r4, #0
 .L0203f776:
 	adds r0, r4, #0
-	bl func_02040b7c
+	bl Save_Update
 	cmp r0, #0
 	beq .L0203f776
 .L0203f780:
@@ -6675,7 +6675,7 @@ Game_ChangeScene: @ 0x0203f704
 	ldrh r0, [r2]
 	movs r0, #1
 	strh r0, [r2]
-	bl func_02019204
+	bl Render_Reset3D
 	cmp r4, #0
 	beq .L0203f7b0
 	adds r0, r4, #0
@@ -6693,17 +6693,17 @@ Game_ChangeScene: @ 0x0203f704
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0203f7bc
-	bl func_02013ef4
+	bl SpriteList_EmptyHook
 .L0203f7bc:
 	ldr r0, data_0203f948 @ =0x027e0ba4
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0203f7c8
-	bl func_0200ed38
+	bl Game_ClearGlobalHashTable
 .L0203f7c8:
 	ldr r0, data_0203f94c @ =0x020d3584
-	bl func_02041520
-	bl func_02017e20
+	bl SavingNotice_Reset
+	bl Vram_ResetAndClear
 	ldr r1, data_0203f944 @ =0x027e0bb4
 	movs r0, #0
 	str r0, [r1]
@@ -6723,22 +6723,22 @@ Game_ChangeScene: @ 0x0203f704
 	str r0, [r1]
 	ldr r1, data_0203f968 @ =0x027e0bd0
 	str r0, [r1]
-	bl func_02016420
-	bl func_02018804
-	bl func_02004464
-	bl func_020112f8
-	bl func_020038ec
+	bl Texture_ResetAll
+	bl DrawBudget_Reset
+	bl Anim_ResetStub
+	bl thunk_ModelColliderList_Clear
+	bl SaveFS_ResetCache
 	ldr r0, data_0203f930 @ =0x027e0bd8
 	ldr r0, [r0]
 	cmp r0, #1
 	beq .L0203f87a
-	bl func_0201e560
+	bl SeOverride_FreeAll
 	ldr r0, data_0203f96c @ =0x0209a080
 	ldr r0, [r0, #0xc]
 	cmp r0, #0
 	beq .L0203f82e
-	bl func_0201c6bc
-	bl func_0200e02c
+	bl Sound_UnloadScene
+	bl LevelAssets_Unload
 	ldr r0, data_0203f96c @ =0x0209a080
 	movs r1, #0
 	str r1, [r0, #0xc]
@@ -6774,7 +6774,7 @@ Game_ChangeScene: @ 0x0203f704
 	ldr r1, data_0203f934 @ =0x020d3528
 	ldr r0, data_0203f938 @ =0x020d3de8
 	ldr r1, [r1, #0x18]
-	bl func_02040778
+	bl Progress_GetPendingCutscene
 	cmp r0, #0
 	beq .L0203f87a
 	ldr r1, data_0203f934 @ =0x020d3528
@@ -6798,7 +6798,7 @@ Game_ChangeScene: @ 0x0203f704
 	str r0, [r1, #0x38]
 	movs r0, #0
 	str r0, [r1, #0x14]
-	bl func_0201fb8c
+	bl ScratchStack_Shutdown
 	ldr r1, data_0203f970 @ =0x027e0bc0
 	ldr r4, [r1]
 	cmp r4, #0
@@ -6810,16 +6810,16 @@ Game_ChangeScene: @ 0x0203f704
 	movs r0, #0
 	str r0, [r1]
 	adds r0, r4, #0
-	bl func_020200e0
+	bl Heap_UnlockBlock
 	cmp r4, #0
 	beq .L0203f8cc
 	adds r0, r4, #0
-	bl func_0200d008
+	bl LinkManager_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 .L0203f8cc:
 	movs r0, #0
-	bl func_0201fc6c
+	bl Heap_FreeUnlocked
 	ldr r0, data_0203f970 @ =0x027e0bc0
 	ldr r0, [r0]
 	cmp r0, #0
@@ -6837,12 +6837,12 @@ Game_ChangeScene: @ 0x0203f704
 .L0203f8f4:
 	ldr r1, data_0203f970 @ =0x027e0bc0
 	str r0, [r1]
-	bl func_020200c0
+	bl Heap_LockBlock
 .L0203f8fc:
 	movs r0, #2
 	lsls r0, r0, #0xc
 	movs r1, #0
-	bl func_0201fb44
+	bl ScratchStack_Init
 	ldr r0, data_0203f930 @ =0x027e0bd8
 	ldr r0, [r0]
 	bl Scene_CallVirtual0ById
@@ -6900,8 +6900,8 @@ data_0203f970: @ 0x0203f970
 data_0203f974: @ 0x0203f974
 	.word 0x00004540
 
-	thumb_func_start func_0203f978
-func_0203f978: @ 0x0203f978
+	thumb_func_start World_SetCurrent
+World_SetCurrent: @ 0x0203f978
 	ldr r1, data_0203f980 @ =0x027e0bbc
 	str r0, [r1]
 	bx lr
@@ -6909,8 +6909,8 @@ func_0203f978: @ 0x0203f978
 data_0203f980: @ 0x0203f980
 	.word 0x027e0bbc
 
-	thumb_func_start func_0203f984
-func_0203f984: @ 0x0203f984
+	thumb_func_start ColliderList_SetCurrent
+ColliderList_SetCurrent: @ 0x0203f984
 	ldr r1, data_0203f98c @ =0x027e0bec
 	str r0, [r1]
 	bx lr
@@ -6968,8 +6968,8 @@ data_0203f9d8: @ 0x0203f9d8
 data_0203f9dc: @ 0x0203f9dc
 	.word 0x00003ff8
 
-	thumb_func_start func_0203f9e0
-func_0203f9e0: @ 0x0203f9e0
+	thumb_func_start Game_RequestSoftReset
+Game_RequestSoftReset: @ 0x0203f9e0
 	ldr r0, data_0203fa1c @ =0x027e0b7c
 	ldrb r1, [r0]
 	ldr r0, data_0203fa20 @ =0x027ffc40
@@ -7210,8 +7210,8 @@ data_0203fbbc: @ 0x0203fbbc
 data_0203fbc0: @ 0x0203fbc0
 	.word data_0209a264
 
-	thumb_func_start func_0203fbc4
-func_0203fbc4: @ 0x0203fbc4
+	thumb_func_start Game_OnPreSleep
+Game_OnPreSleep: @ 0x0203fbc4
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	ldr r0, data_0203fc34 @ =0x027e0bb0
@@ -7254,15 +7254,15 @@ func_0203fbc4: @ 0x0203fbc4
 	beq .L0203fc24
 	movs r0, #0
 	adds r1, r0, #0
-	bl func_0201d384
-	bl func_0201b5ec
+	bl Music_MoveVolume
+	bl Sound_RunDriver
 	adds r0, r4, #0
 	bl func_020509b8
 .L0203fc24:
-	bl func_02019e68
+	bl Rumble_IsEnabled
 	ldr r1, data_0203fc40 @ =0x020d3528
 	strb r0, [r1, #5]
-	bl func_02019e54
+	bl Rumble_Disable
 	add sp, #8
 	pop {r3, r4, r5, pc}
 data_0203fc34: @ 0x0203fc34
@@ -7274,18 +7274,18 @@ data_0203fc3c: @ 0x0203fc3c
 data_0203fc40: @ 0x0203fc40
 	.word 0x020d3528
 
-	thumb_func_start func_0203fc44
-func_0203fc44: @ 0x0203fc44
+	thumb_func_start Game_OnPostSleep
+Game_OnPostSleep: @ 0x0203fc44
 	push {r3, lr}
 	ldr r0, data_0203fc60 @ =0x020d3988
 	movs r1, #0
 	ldrb r0, [r0, #0x14]
-	bl func_0201d384
+	bl Music_MoveVolume
 	ldr r0, data_0203fc64 @ =0x020d3528
 	ldrb r0, [r0, #5]
 	cmp r0, #0
 	beq .L0203fc5c
-	bl func_02019e40
+	bl Rumble_Enable
 .L0203fc5c:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -7294,8 +7294,8 @@ data_0203fc60: @ 0x0203fc60
 data_0203fc64: @ 0x0203fc64
 	.word 0x020d3528
 
-	thumb_func_start func_0203fc68
-func_0203fc68: @ 0x0203fc68
+	thumb_func_start Game_AutoSave
+Game_AutoSave: @ 0x0203fc68
 	push {r3, lr}
 	ldr r0, data_0203fc88 @ =0x020d3528
 	ldr r0, [r0, #0x34]
@@ -7308,7 +7308,7 @@ func_0203fc68: @ 0x0203fc68
 	cmp r0, #0
 	bne .L0203fc84
 .L0203fc80:
-	bl func_02040d1c
+	bl Save_WriteCurrentSlot
 .L0203fc84:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
@@ -7317,8 +7317,8 @@ data_0203fc88: @ 0x0203fc88
 data_0203fc8c: @ 0x0203fc8c
 	.word 0x020d3de8
 
-	thumb_func_start func_0203fc90
-func_0203fc90: @ 0x0203fc90
+	thumb_func_start Game_GetViewFocusPos
+Game_GetViewFocusPos: @ 0x0203fc90
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl Net_GetLocalPlayerId
@@ -7329,7 +7329,7 @@ func_0203fc90: @ 0x0203fc90
 	beq .L0203fcc2
 	ldr r0, data_0203fcf0 @ =0x027e0bf0
 	ldr r0, [r0]
-	bl func_020077e4
+	bl CameraDirector_GetCameraTarget
 	cmp r4, r0
 	bne .L0203fcc2
 	adds r1, r4, #0
@@ -7369,18 +7369,18 @@ data_0203fcec: @ 0x0203fcec
 data_0203fcf0: @ 0x0203fcf0
 	.word 0x027e0bf0
 
-	thumb_func_start func_0203fcf4
-func_0203fcf4: @ 0x0203fcf4
+	thumb_func_start Input_Dtor
+Input_Dtor: @ 0x0203fcf4
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x14
-	bl func_0201868c
+	bl InputHandlerList_Clear
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0203fd04
-func_0203fd04: @ 0x0203fd04
+	thumb_func_start PlayerInfo_Ctor
+PlayerInfo_Ctor: @ 0x0203fd04
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x34
@@ -7389,8 +7389,8 @@ func_0203fd04: @ 0x0203fd04
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0203fd14
-func_0203fd14: @ 0x0203fd14
+	thumb_func_start Pause_Request
+Pause_Request: @ 0x0203fd14
 	ldr r2, data_0203fd24 @ =0x020d4d3c
 	ldr r3, [r2, #4]
 	orrs r0, r3
@@ -7403,8 +7403,8 @@ func_0203fd14: @ 0x0203fd14
 data_0203fd24: @ 0x0203fd24
 	.word 0x020d4d3c
 
-	thumb_func_start func_0203fd28
-func_0203fd28: @ 0x0203fd28
+	thumb_func_start Pause_Update
+Pause_Update: @ 0x0203fd28
 	ldr r0, data_0203fd34 @ =0x020d4d3c
 	ldr r1, [r0, #4]
 	str r1, [r0]
@@ -7414,8 +7414,8 @@ func_0203fd28: @ 0x0203fd28
 data_0203fd34: @ 0x0203fd34
 	.word 0x020d4d3c
 
-	thumb_func_start func_0203fd38
-func_0203fd38: @ 0x0203fd38
+	thumb_func_start Pause_IsPaused
+Pause_IsPaused: @ 0x0203fd38
 	ldr r0, data_0203fd48 @ =0x020d4d3c
 	ldr r0, [r0]
 	cmp r0, #0
@@ -7428,8 +7428,8 @@ func_0203fd38: @ 0x0203fd38
 data_0203fd48: @ 0x0203fd48
 	.word 0x020d4d3c
 
-	thumb_func_start func_0203fd4c
-func_0203fd4c: @ 0x0203fd4c
+	thumb_func_start Pause_HasFlags
+Pause_HasFlags: @ 0x0203fd4c
 	ldr r1, data_0203fd5c @ =0x020d4d3c
 	ldr r1, [r1]
 	tst r0, r1
@@ -7442,17 +7442,17 @@ func_0203fd4c: @ 0x0203fd4c
 data_0203fd5c: @ 0x0203fd5c
 	.word 0x020d4d3c
 
-	thumb_func_start func_0203fd60
-func_0203fd60: @ 0x0203fd60
+	thumb_func_start Progress_ResetAll
+Progress_ResetAll: @ 0x0203fd60
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0203fd70
+	bl Progress_ResetSystemData
 	adds r0, r4, #0
-	bl func_0203fdb0
+	bl Progress_ResetGameData
 	pop {r4, pc}
 
-	thumb_func_start func_0203fd70
-func_0203fd70: @ 0x0203fd70
+	thumb_func_start Progress_ResetSystemData
+Progress_ResetSystemData: @ 0x0203fd70
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x46
@@ -7465,7 +7465,7 @@ func_0203fd70: @ 0x0203fd70
 	movs r0, #0x46
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0203e4d0
+	bl TimeRecords_Reset
 	ldr r3, data_0203fda4 @ =0x020d3de8
 	ldr r1, data_0203fda8 @ =0x0000ffff
 	ldr r0, data_0203fdac @ =0x0000050c
@@ -7485,8 +7485,8 @@ data_0203fda8: @ 0x0203fda8
 data_0203fdac: @ 0x0203fdac
 	.word 0x0000050c
 
-	thumb_func_start func_0203fdb0
-func_0203fdb0: @ 0x0203fdb0
+	thumb_func_start Progress_ResetGameData
+Progress_ResetGameData: @ 0x0203fdb0
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x28
@@ -7641,8 +7641,8 @@ Progress_HasFlags24: @ 0x0203fe70
 data_0203fe98: @ 0x0203fe98
 	.word 0x020d355c
 
-	thumb_func_start func_0203fe9c
-func_0203fe9c: @ 0x0203fe9c
+	thumb_func_start Progress_SetNibble00
+Progress_SetNibble00: @ 0x0203fe9c
 	ldr r2, data_0203ff08 @ =0x020d355c
 	ldr r2, [r2]
 	cmp r2, #0
@@ -7760,8 +7760,8 @@ data_0203ff5c: @ 0x0203ff5c
 data_0203ff60: @ 0x0203ff60
 	.word 0x00088888
 
-	thumb_func_start func_0203ff64
-func_0203ff64: @ 0x0203ff64
+	thumb_func_start Progress_IsWorldUnlocked
+Progress_IsWorldUnlocked: @ 0x0203ff64
 	push {r4, lr}
 	ldr r0, data_02040038 @ =0x020d3e48
 	adds r4, r1, #0
@@ -8102,8 +8102,8 @@ data_020401ac: @ 0x020401ac
 data_020401b0: @ 0x020401b0
 	.word 0x00000112
 
-	thumb_func_start func_020401b4
-func_020401b4: @ 0x020401b4
+	thumb_func_start Progress_HasFlag4000OrA2Started
+Progress_HasFlag4000OrA2Started: @ 0x020401b4
 	push {r3, lr}
 	movs r1, #1
 	ldr r0, data_020401d4 @ =0x020d3de8
@@ -8368,8 +8368,8 @@ Progress_HasBit0C: @ 0x0204032c
 data_02040354: @ 0x02040354
 	.word 0x020d355c
 
-	thumb_func_start func_02040358
-func_02040358: @ 0x02040358
+	thumb_func_start Progress_SetRankF4
+Progress_SetRankF4: @ 0x02040358
 	push {r3, r4, r5, r6}
 	cmp r1, #0
 	bne .L02040362
@@ -8420,8 +8420,8 @@ func_02040358: @ 0x02040358
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020403ac
-func_020403ac: @ 0x020403ac
+	thumb_func_start Progress_GetRankF4
+Progress_GetRankF4: @ 0x020403ac
 	push {r3, r4}
 	cmp r1, #0
 	bne .L020403b6
@@ -8460,8 +8460,8 @@ func_020403ac: @ 0x020403ac
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start func_020403ec
-func_020403ec: @ 0x020403ec
+	thumb_func_start Progress_HasAnyRankF4From
+Progress_HasAnyRankF4From: @ 0x020403ec
 	cmp r1, #0
 	bne .L020403f4
 	movs r3, #0
@@ -8516,8 +8516,8 @@ Progress_SetBit2C: @ 0x0204042c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02040444
-func_02040444: @ 0x02040444
+	thumb_func_start Progress_HasBit2CForAllTracks
+Progress_HasBit2CForAllTracks: @ 0x02040444
 	push {r3, r4, r5, r6, r7, lr}
 	str r0, [sp]
 	movs r6, #0

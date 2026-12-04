@@ -38,28 +38,28 @@ ov03_data_020e6318: @ 0x020e6318
 ov03_data_020e631c: @ 0x020e631c
 	.word 0x00000548
 
-	thumb_func_start ov03_func_020e6320
-ov03_func_020e6320: @ 0x020e6320
+	thumb_func_start Obj0E4_SetAnimNodeCallback
+Obj0E4_SetAnimNodeCallback: @ 0x020e6320
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xd8
-	bl func_02004114
+	bl AnimPlayer_GetLatestTimer
 	movs r1, #0x21
 	lsls r1, r1, #4
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	ldr r1, ov03_data_020e6344 @ =0x020e5fe1
 	adds r2, r4, #0
-	bl func_02004490
+	bl AnimTrack_SetNodeCallback
 	adds r4, #0xd8
 	adds r0, r4, #0
-	bl func_02004100
+	bl AnimPlayer_ResetNodeMask
 	pop {r4, pc}
 ov03_data_020e6344: @ 0x020e6344
-	.word ov03_func_020e5fe0
+	.word Obj0E4_AnimNodeCallback
 
-	thumb_func_start ov03_func_020e6348
-ov03_func_020e6348: @ 0x020e6348
+	thumb_func_start Obj0E4_StoreNodePoint
+Obj0E4_StoreNodePoint: @ 0x020e6348
 	push {r3, r4, r5, r6, r7, lr}
 	movs r5, #0xb
 	lsls r5, r5, #6
@@ -92,8 +92,8 @@ ov03_func_020e6348: @ 0x020e6348
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020e6388
-ov03_func_020e6388: @ 0x020e6388
+	thumb_func_start Obj0E4_EmitObj114
+Obj0E4_EmitObj114: @ 0x020e6388
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	ldr r3, ov03_data_020e6450 @ =0x027e0c10
@@ -196,8 +196,8 @@ ov03_data_020e6454: @ 0x020e6454
 ov03_data_020e6458: @ 0x020e6458
 	.word 0x00000e66
 
-	thumb_func_start ov03_func_020e645c
-ov03_func_020e645c: @ 0x020e645c
+	thumb_func_start Obj0E4_StopBubbleSound
+Obj0E4_StopBubbleSound: @ 0x020e645c
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x85
@@ -225,7 +225,7 @@ Obj0E4_Vfunc3C: @ 0x020e6488
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl ov03_func_020e4f14
+	bl Obj0DEBase_StopVoice
 	cmp r5, #0
 	bne .Lov03_020e649a
 	ldr r0, ov03_data_020e64b0 @ =0x00000121
@@ -247,11 +247,11 @@ ov03_data_020e64b0: @ 0x020e64b0
 ov03_data_020e64b4: @ 0x020e64b4
 	.word 0x0000010a
 
-	thumb_func_start ov03_func_020e64b8
-ov03_func_020e64b8: @ 0x020e64b8
+	thumb_func_start Obj0E4_PlayRandomHitVoice
+Obj0E4_PlayRandomHitVoice: @ 0x020e64b8
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	bl ov03_func_020e4f14
+	bl Obj0DEBase_StopVoice
 	ldr r3, ov03_data_020e6500 @ =0x027e0c10
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
@@ -287,8 +287,8 @@ ov03_data_020e6500: @ 0x020e6500
 ov03_data_020e6504: @ 0x020e6504
 	.word ov03_data_020efab8
 
-	thumb_func_start ov03_func_020e6508
-ov03_func_020e6508: @ 0x020e6508
+	thumb_func_start Obj0E4_SnapToGround
+Obj0E4_SnapToGround: @ 0x020e6508
 	push {r4, lr}
 	sub sp, #0x50
 	adds r4, r0, #0
@@ -333,7 +333,7 @@ ov03_func_020e6508: @ 0x020e6508
 	str r1, [r4, r0]
 	adds r0, r4, #0
 	add r1, sp, #8
-	bl ov03_func_020e4ed0
+	bl Obj0DEBase_UpdateGroundShade
 	movs r1, #0x72
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -344,8 +344,8 @@ ov03_data_020e6570: @ 0x020e6570
 ov03_data_020e6574: @ 0x020e6574
 	.word 0x00000ccd
 
-	thumb_func_start ov03_func_020e6578
-ov03_func_020e6578: @ 0x020e6578
+	thumb_func_start Obj0E4_GetProjectileSpeed
+Obj0E4_GetProjectileSpeed: @ 0x020e6578
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	movs r3, #0
@@ -358,7 +358,7 @@ ov03_func_020e6578: @ 0x020e6578
 	ldr r1, [r2]
 	adds r0, #0x7c
 	add r2, sp, #0xc
-	bl func_0201e598
+	bl SplinePath_GetSegmentInfo
 	ldr r1, [sp, #0xc]
 	movs r0, #0
 	ldrsh r0, [r1, r0]
@@ -394,7 +394,7 @@ ov03_func_020e6578: @ 0x020e6578
 	ldr r0, ov03_data_020e6610 @ =0x027e0c10
 	adds r1, r6, #0
 	adds r2, r4, #0
-	bl func_02010688
+	bl Rng_NextInRange
 	add sp, #0x10
 	pop {r4, r5, r6, pc}
 .Lov03_020e65da:
@@ -432,8 +432,8 @@ ov03_data_020e660c: @ 0x020e660c
 ov03_data_020e6610: @ 0x020e6610
 	.word 0x027e0c10
 
-	thumb_func_start ov03_func_020e6614
-ov03_func_020e6614: @ 0x020e6614
+	thumb_func_start Obj0E4_SpawnObjectAtOffset
+Obj0E4_SpawnObjectAtOffset: @ 0x020e6614
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x50
 	adds r7, r1, #0
@@ -645,14 +645,14 @@ Obj0E4_Update: @ 0x020e66d0
 	adds r1, #0x8c
 	strb r0, [r4, r1]
 	adds r0, r4, #0
-	bl ov03_func_020e7024
+	bl Obj0E4_CheckFinished
 	add sp, #4
 	pop {r3, r4, pc}
 ov03_data_020e67b8: @ 0x020e67b8
 	.word 0x00000b33
 
-	thumb_func_start ov03_func_020e67bc
-ov03_func_020e67bc: @ 0x020e67bc
+	thumb_func_start Obj0E4_StateIdle
+Obj0E4_StateIdle: @ 0x020e67bc
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -670,7 +670,7 @@ ov03_func_020e67bc: @ 0x020e67bc
 	movs r3, #0
 	bl AnimPlayer_PlayId
 	adds r0, r4, #0
-	bl ov03_func_020e6320
+	bl Obj0E4_SetAnimNodeCallback
 .Lov03_020e67e6:
 	add sp, #8
 	pop {r4, pc}
@@ -678,8 +678,8 @@ ov03_func_020e67bc: @ 0x020e67bc
 ov03_data_020e67ec: @ 0x020e67ec
 	.word 0x00000f1d
 
-	thumb_func_start ov03_func_020e67f0
-ov03_func_020e67f0: @ 0x020e67f0
+	thumb_func_start Obj0E4_StateRun
+Obj0E4_StateRun: @ 0x020e67f0
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -719,7 +719,7 @@ ov03_func_020e67f0: @ 0x020e67f0
 	movs r3, #0
 	bl AnimPlayer_PlayId
 	adds r0, r4, #0
-	bl ov03_func_020e6320
+	bl Obj0E4_SetAnimNodeCallback
 .Lov03_020e683e:
 	adds r0, r4, #0
 	ldr r1, [r0]
@@ -781,7 +781,7 @@ ov03_func_020e67f0: @ 0x020e67f0
 	adds r1, #0x20
 	adds r2, #0x10
 	lsls r3, r3, #0x12
-	bl func_0201e278
+	bl Sound_AttenuateByDistance
 	asrs r1, r0, #1
 	cmp r1, #0
 	ble .Lov03_020e68d6
@@ -794,19 +794,19 @@ ov03_func_020e67f0: @ 0x020e67f0
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	ldr r1, ov03_data_020e69b4 @ =0xfffff800
-	bl func_0201de70
+	bl Sound_SetPitch
 .Lov03_020e68d6:
 	adds r0, r4, #0
-	bl ov03_func_020e6508
+	bl Obj0E4_SnapToGround
 	adds r0, r4, #0
-	bl ov03_func_020e4eb4
+	bl Obj0DEBase_FaceAlongPath
 	movs r0, #0xb
 	lsls r0, r0, #6
 	ldrb r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov03_020e68f2
 	adds r0, r4, #0
-	bl ov03_func_020e6388
+	bl Obj0E4_EmitObj114
 .Lov03_020e68f2:
 	movs r0, #0xb3
 	lsls r0, r0, #2
@@ -919,8 +919,8 @@ ov03_data_020e69c8: @ 0x020e69c8
 ov03_data_020e69cc: @ 0x020e69cc
 	.word ov03_data_020efa70
 
-	thumb_func_start ov03_func_020e69d0
-ov03_func_020e69d0: @ 0x020e69d0
+	thumb_func_start Obj0E4_IsPlayerBehind
+Obj0E4_IsPlayerBehind: @ 0x020e69d0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r5, r0, #0
@@ -998,7 +998,7 @@ ov03_func_020e69d0: @ 0x020e69d0
 	lsrs r0, r0, #0xc
 	adds r0, r5, r0
 	add r1, sp, #4
-	blx func_02010b90
+	blx Mtx_GetRow
 	add r0, sp, #0x10
 	add r1, sp, #4
 	blx VEC_DotProduct
@@ -1032,7 +1032,7 @@ Obj0E4_State3: @ 0x020e6aa0
 	cmp r0, #0
 	beq .Lov03_020e6b6e
 	adds r0, r5, #0
-	bl ov03_func_020e645c
+	bl Obj0E4_StopBubbleSound
 	movs r0, #3
 	str r0, [sp]
 	movs r0, #2
@@ -1046,12 +1046,12 @@ Obj0E4_State3: @ 0x020e6aa0
 	bl AnimPlayer_PlayId
 	adds r0, r5, #0
 	adds r0, #0xd8
-	bl func_02004114
+	bl AnimPlayer_GetLatestTimer
 	movs r1, #0x21
 	lsls r1, r1, #4
 	str r0, [r5, r1]
 	adds r0, r5, #0
-	bl ov03_func_020e6320
+	bl Obj0E4_SetAnimNodeCallback
 	ldr r0, ov03_data_020e6bc8 @ =0x020f0880
 	ldr r1, [r0]
 	adds3 r1, r1, 1
@@ -1071,24 +1071,24 @@ Obj0E4_State3: @ 0x020e6aa0
 	ldr r0, [r0]
 	ldr r2, [r5, #0x28]
 	ldr r3, [r5, #0x24]
-	bl func_02007170
+	bl World_GetWaterHeight
 	adds r3, r0, #0
 	ldr r2, [r5, #0x24]
 	adds r0, r5, #0
 	subs r2, r3, r2
 	ldr r3, ov03_data_020e6bdc @ =0xfffff000
 	adds r1, r4, #0
-	bl ov03_func_020e6614
+	bl Obj0E4_SpawnObjectAtOffset
 	str r0, [sp, #8]
 	adds r0, r5, #0
-	bl ov03_func_020e69d0
+	bl Obj0E4_IsPlayerBehind
 	cmp r0, #0
 	bne .Lov03_020e6b32
 	movs r6, #1
 	adds r0, r5, #0
 	adds r1, r4, #0
 	lsls r6, r6, #0x10
-	bl ov03_func_020e6578
+	bl Obj0E4_GetProjectileSpeed
 	adds r4, r0, #0
 	b .Lov03_020e6b38
 .Lov03_020e6b32:
@@ -1119,7 +1119,7 @@ Obj0E4_State3: @ 0x020e6aa0
 	ldr r0, [sp, #8]
 	adds r1, r4, #0
 	subs r2, r3, r2
-	bl ov03_func_020ea554
+	bl Obj156_Launch
 .Lov03_020e6b6e:
 	adds r0, r5, #0
 	ldr r1, [r0]
@@ -1136,18 +1136,18 @@ Obj0E4_State3: @ 0x020e6aa0
 	adds r0, #0xb0
 	str r1, [r0]
 	adds r0, r5, #0
-	bl ov03_func_020e6508
+	bl Obj0E4_SnapToGround
 	adds r0, r5, #0
-	bl ov03_func_020e4eb4
+	bl Obj0DEBase_FaceAlongPath
 	movs r0, #0x21
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
-	blx func_02003ee8
+	blx AnimTimer_GetFrameCount
 	adds r4, r0, #0
 	movs r0, #0x21
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
-	blx func_02003ed8
+	blx AnimTimer_GetTime
 	asrs r1, r0, #0xc
 	subs r0, r4, #1
 	cmp r1, r0
@@ -1190,7 +1190,7 @@ Obj0E4_State4: @ 0x020e6bec
 	cmp r0, #0
 	beq .Lov03_020e6c4e
 	adds r0, r5, #0
-	bl ov03_func_020e645c
+	bl Obj0E4_StopBubbleSound
 	movs r0, #3
 	str r0, [sp]
 	movs r0, #2
@@ -1204,12 +1204,12 @@ Obj0E4_State4: @ 0x020e6bec
 	bl AnimPlayer_PlayId
 	adds r0, r5, #0
 	adds r0, #0xd8
-	bl func_02004114
+	bl AnimPlayer_GetLatestTimer
 	movs r1, #0x21
 	lsls r1, r1, #4
 	str r0, [r5, r1]
 	adds r0, r5, #0
-	bl ov03_func_020e6320
+	bl Obj0E4_SetAnimNodeCallback
 	ldr r0, ov03_data_020e6ca8 @ =0x7fffffff
 	str r0, [sp]
 	ldr r0, ov03_data_020e6cac @ =0x027e0bf4
@@ -1217,14 +1217,14 @@ Obj0E4_State4: @ 0x020e6bec
 	ldr r0, [r0]
 	ldr r2, [r5, #0x28]
 	ldr r3, [r5, #0x24]
-	bl func_02007170
+	bl World_GetWaterHeight
 	adds r3, r0, #0
 	ldr r2, [r5, #0x24]
 	ldr r1, ov03_data_020e6cb0 @ =0x00000147
 	subs r2, r3, r2
 	ldr r3, ov03_data_020e6cb4 @ =0xfffff000
 	adds r0, r5, #0
-	bl ov03_func_020e6614
+	bl Obj0E4_SpawnObjectAtOffset
 .Lov03_020e6c4e:
 	adds r0, r5, #0
 	ldr r1, [r0]
@@ -1241,18 +1241,18 @@ Obj0E4_State4: @ 0x020e6bec
 	adds r0, #0xb0
 	str r1, [r0]
 	adds r0, r5, #0
-	bl ov03_func_020e6508
+	bl Obj0E4_SnapToGround
 	adds r0, r5, #0
-	bl ov03_func_020e4eb4
+	bl Obj0DEBase_FaceAlongPath
 	movs r0, #0x21
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
-	blx func_02003ee8
+	blx AnimTimer_GetFrameCount
 	adds r4, r0, #0
 	movs r0, #0x21
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
-	blx func_02003ed8
+	blx AnimTimer_GetTime
 	asrs r1, r0, #0xc
 	subs r0, r4, #1
 	cmp r1, r0
@@ -1287,7 +1287,7 @@ Obj0E4_State5: @ 0x020e6cbc
 	cmp r0, #0
 	beq .Lov03_020e6d3c
 	adds r0, r5, #0
-	bl ov03_func_020e645c
+	bl Obj0E4_StopBubbleSound
 	movs r0, #3
 	str r0, [sp]
 	movs r0, #2
@@ -1301,12 +1301,12 @@ Obj0E4_State5: @ 0x020e6cbc
 	bl AnimPlayer_PlayId
 	adds r0, r5, #0
 	adds r0, #0xd8
-	bl func_02004114
+	bl AnimPlayer_GetLatestTimer
 	movs r1, #0x21
 	lsls r1, r1, #4
 	str r0, [r5, r1]
 	adds r0, r5, #0
-	bl ov03_func_020e6320
+	bl Obj0E4_SetAnimNodeCallback
 	ldr r0, ov03_data_020e6d94 @ =0x020f0880
 	ldr r2, ov03_data_020e6d98 @ =0x00000ccd
 	ldr r1, [r0]
@@ -1315,16 +1315,16 @@ Obj0E4_State5: @ 0x020e6cbc
 	str r1, [r0]
 	ldr r1, ov03_data_020e6da0 @ =0x0000015a
 	adds r0, r5, #0
-	bl ov03_func_020e6614
+	bl Obj0E4_SpawnObjectAtOffset
 	adds r6, r0, #0
 	adds r0, r5, #0
-	bl ov03_func_020e69d0
+	bl Obj0E4_IsPlayerBehind
 	cmp r0, #0
 	bne .Lov03_020e6d2a
 	ldr r1, ov03_data_020e6da0 @ =0x0000015a
 	adds r0, r5, #0
 	movs r4, #0
-	bl ov03_func_020e6578
+	bl Obj0E4_GetProjectileSpeed
 	adds r1, r0, #0
 	b .Lov03_020e6d32
 .Lov03_020e6d2a:
@@ -1336,7 +1336,7 @@ Obj0E4_State5: @ 0x020e6cbc
 	ldr r2, [r5, #0x3c]
 	adds r0, r6, #0
 	subs r2, r4, r2
-	bl ov03_func_020eecb0
+	bl Obj15A_SetVelocity
 .Lov03_020e6d3c:
 	adds r0, r5, #0
 	ldr r1, [r0]
@@ -1353,18 +1353,18 @@ Obj0E4_State5: @ 0x020e6cbc
 	adds r0, #0xb0
 	str r1, [r0]
 	adds r0, r5, #0
-	bl ov03_func_020e6508
+	bl Obj0E4_SnapToGround
 	adds r0, r5, #0
-	bl ov03_func_020e4eb4
+	bl Obj0DEBase_FaceAlongPath
 	movs r0, #0x21
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
-	blx func_02003ee8
+	blx AnimTimer_GetFrameCount
 	adds r4, r0, #0
 	movs r0, #0x21
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
-	blx func_02003ed8
+	blx AnimTimer_GetTime
 	asrs r1, r0, #0xc
 	subs r0, r4, #1
 	cmp r1, r0
@@ -1398,7 +1398,7 @@ Obj0E4_State6: @ 0x020e6da8
 	cmp r0, #0
 	beq .Lov03_020e6dfe
 	adds r0, r5, #0
-	bl ov03_func_020e645c
+	bl Obj0E4_StopBubbleSound
 	movs r0, #3
 	str r0, [sp]
 	movs r0, #2
@@ -1412,12 +1412,12 @@ Obj0E4_State6: @ 0x020e6da8
 	bl AnimPlayer_PlayId
 	adds r0, r5, #0
 	adds r0, #0xd8
-	bl func_02004114
+	bl AnimPlayer_GetLatestTimer
 	movs r1, #0x21
 	lsls r1, r1, #4
 	str r0, [r5, r1]
 	adds r0, r5, #0
-	bl ov03_func_020e6320
+	bl Obj0E4_SetAnimNodeCallback
 	ldr r0, ov03_data_020e6e58 @ =0x020f0880
 	ldr r2, ov03_data_020e6e5c @ =0x00000ccd
 	ldr r1, [r0]
@@ -1427,7 +1427,7 @@ Obj0E4_State6: @ 0x020e6da8
 	movs r1, #0x52
 	adds r0, r5, #0
 	lsls r1, r1, #2
-	bl ov03_func_020e6614
+	bl Obj0E4_SpawnObjectAtOffset
 .Lov03_020e6dfe:
 	adds r0, r5, #0
 	ldr r1, [r0]
@@ -1444,18 +1444,18 @@ Obj0E4_State6: @ 0x020e6da8
 	adds r0, #0xb0
 	str r1, [r0]
 	adds r0, r5, #0
-	bl ov03_func_020e6508
+	bl Obj0E4_SnapToGround
 	adds r0, r5, #0
-	bl ov03_func_020e4eb4
+	bl Obj0DEBase_FaceAlongPath
 	movs r0, #0x21
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
-	blx func_02003ee8
+	blx AnimTimer_GetFrameCount
 	adds r4, r0, #0
 	movs r0, #0x21
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
-	blx func_02003ed8
+	blx AnimTimer_GetTime
 	asrs r1, r0, #0xc
 	subs r0, r4, #1
 	cmp r1, r0
@@ -1503,7 +1503,7 @@ Obj0E4_State1: @ 0x020e6e68
 	movs r2, #3
 	bl AnimPlayer_PlayId
 	adds r0, r5, #0
-	bl ov03_func_020e6320
+	bl Obj0E4_SetAnimNodeCallback
 	movs r1, #0x91
 	lsls r1, r1, #2
 	ldr r2, [r5, r1]
@@ -1526,9 +1526,9 @@ Obj0E4_State1: @ 0x020e6e68
 	str r3, [sp]
 	bl Minimap_AddObject
 	adds r0, r5, #0
-	bl ov03_func_020e645c
+	bl Obj0E4_StopBubbleSound
 	adds r0, r5, #0
-	bl ov03_func_020e64b8
+	bl Obj0E4_PlayRandomHitVoice
 .Lov03_020e6ed6:
 	adds r0, r5, #0
 	ldr r1, [r0]
@@ -1579,9 +1579,9 @@ Obj0E4_State1: @ 0x020e6e68
 	adds r2, r5, r2
 	blx MTX_Concat43
 	adds r0, r5, #0
-	bl ov03_func_020e6508
+	bl Obj0E4_SnapToGround
 	adds r0, r5, #0
-	bl ov03_func_020e4eb4
+	bl Obj0DEBase_FaceAlongPath
 	movs r1, #0xb1
 	lsls r1, r1, #2
 	ldr r2, [r5, r1]
@@ -1635,7 +1635,7 @@ Obj0E4_State2: @ 0x020e6f90
 	movs r3, #0
 	bl AnimPlayer_PlayId
 	adds r0, r4, #0
-	bl ov03_func_020e6320
+	bl Obj0E4_SetAnimNodeCallback
 	movs r1, #0xb2
 	movs r0, #0
 	lsls r1, r1, #2
@@ -1689,8 +1689,8 @@ ov03_data_020e701c: @ 0x020e701c
 ov03_data_020e7020: @ 0x020e7020
 	.word ov03_data_020efaa0
 
-	thumb_func_start ov03_func_020e7024
-ov03_func_020e7024: @ 0x020e7024
+	thumb_func_start Obj0E4_CheckFinished
+Obj0E4_CheckFinished: @ 0x020e7024
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	movs r1, #0x1f
@@ -1702,7 +1702,7 @@ ov03_func_020e7024: @ 0x020e7024
 	adds3 r1, r1, 1
 	cmp r2, r1
 	bne .Lov03_020e7076
-	bl ov03_func_020e645c
+	bl Obj0E4_StopBubbleSound
 	movs r0, #0x81
 	movs r2, #1
 	lsls r0, r0, #2
@@ -1835,7 +1835,7 @@ Obj0E5_Init: @ 0x020e7100
 	adds r0, #0x7c
 	movs r1, #0
 	movs r3, #0xa
-	bl func_0201e324
+	bl SplinePath_InitById
 	adds r0, r5, #0
 	movs r1, #0
 	adds r0, #0xb0
@@ -1903,7 +1903,7 @@ Obj0E5_Init: @ 0x020e7100
 	adds r0, r5, #0
 	adds r1, r5, r1
 	movs r2, #0xb
-	bl func_0200e670
+	bl Object_InitCollider
 	movs r1, #0xa1
 	lsls r1, r1, #2
 	ldr r2, [r5, r1]
@@ -1913,7 +1913,7 @@ Obj0E5_Init: @ 0x020e7100
 	subs r1, #0x28
 	adds r0, r5, r1
 	movs r1, #0x15
-	bl func_0201916c
+	bl Collider_AddToMask
 	ldr r0, ov03_data_020e7268 @ =0x027e0be4
 	movs r1, #0x97
 	lsls r1, r1, #2
@@ -2016,8 +2016,8 @@ ov03_data_020e72b8: @ 0x020e72b8
 ov03_data_020e72bc: @ 0x020e72bc
 	.word 0x00000571
 
-	thumb_func_start ov03_func_020e72c0
-ov03_func_020e72c0: @ 0x020e72c0
+	thumb_func_start Obj0E5_GetAnimSpeed
+Obj0E5_GetAnimSpeed: @ 0x020e72c0
 	movs r1, #0x83
 	lsls r1, r1, #2
 	ldr r0, [r0, r1]
@@ -2048,7 +2048,7 @@ Obj0E5_Vfunc3C: @ 0x020e72e8
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl ov03_func_020e4f14
+	bl Obj0DEBase_StopVoice
 	cmp r5, #0
 	bne .Lov03_020e72fa
 	ldr r0, ov03_data_020e7310 @ =0x00000122
@@ -2070,11 +2070,11 @@ ov03_data_020e7310: @ 0x020e7310
 ov03_data_020e7314: @ 0x020e7314
 	.word 0x00000107
 
-	thumb_func_start ov03_func_020e7318
-ov03_func_020e7318: @ 0x020e7318
+	thumb_func_start Obj0E5_PlayRandomHitVoice
+Obj0E5_PlayRandomHitVoice: @ 0x020e7318
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	bl ov03_func_020e4f14
+	bl Obj0DEBase_StopVoice
 	ldr r3, ov03_data_020e7360 @ =0x027e0c10
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
@@ -2126,7 +2126,7 @@ Obj0E5_Vfunc40: @ 0x020e7368
 	adds r1, #0xb0
 	adds r2, #0x20
 	movs r3, #0
-	bl func_0201e3fc
+	bl SplinePath_GetTransform
 	ldr r0, [r4, #0x34]
 	movs r1, #0x21
 	str r0, [sp]
@@ -2175,8 +2175,8 @@ Obj0E5_Vfunc14: @ 0x020e73c4
 ov03_data_020e73dc: @ 0x020e73dc
 	.word ov03_data_020efba0
 
-	thumb_func_start ov03_func_020e73e0
-ov03_func_020e73e0: @ 0x020e73e0
+	thumb_func_start Obj0E5_ProbeGroundHeight
+Obj0E5_ProbeGroundHeight: @ 0x020e73e0
 	push {lr}
 	sub sp, #0x14
 	ldr r2, [r0, #0x20]
@@ -2212,8 +2212,8 @@ ov03_func_020e73e0: @ 0x020e73e0
 ov03_data_020e7420: @ 0x020e7420
 	.word 0x027e0bec
 
-	thumb_func_start ov03_func_020e7424
-ov03_func_020e7424: @ 0x020e7424
+	thumb_func_start Obj0E5_StepHeightLerp
+Obj0E5_StepHeightLerp: @ 0x020e7424
 	push {r3, r4, r5, lr}
 	movs r2, #0x93
 	adds r5, r0, #0
@@ -2232,8 +2232,8 @@ ov03_func_020e7424: @ 0x020e7424
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020e7448
-ov03_func_020e7448: @ 0x020e7448
+	thumb_func_start Obj0E5_SpawnObj158
+Obj0E5_SpawnObj158: @ 0x020e7448
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x44
 	movs r1, #0xab
@@ -2356,7 +2356,7 @@ ov03_func_020e7448: @ 0x020e7448
 	lsrs r0, r0, #0xc
 	adds r0, r5, r0
 	add r1, sp, #0x14
-	blx func_02010b90
+	blx Mtx_GetRow
 	add r0, sp, #0x38
 	add r1, sp, #0x14
 	blx VEC_DotProduct
@@ -2368,7 +2368,7 @@ ov03_func_020e7448: @ 0x020e7448
 	movs r4, #0
 .Lov03_020e755e:
 	adds r0, r5, #0
-	bl ov03_func_020e75b0
+	bl Obj0E5_GetProjectileSpeed
 	cmp r4, #0
 	bne .Lov03_020e756a
 	rsbs r0, r0, #0
@@ -2392,7 +2392,7 @@ ov03_func_020e7448: @ 0x020e7448
 	blx VEC_RotateY
 	ldr r0, [sp, #8]
 	add r1, sp, #0x20
-	bl ov03_func_020ee764
+	bl Obj158_Launch
 .Lov03_020e7598:
 	add sp, #0x44
 	pop {r4, r5, r6, r7, pc}
@@ -2407,8 +2407,8 @@ ov03_data_020e75a8: @ 0x020e75a8
 ov03_data_020e75ac: @ 0x020e75ac
 	.word 0x027e0c10
 
-	thumb_func_start ov03_func_020e75b0
-ov03_func_020e75b0: @ 0x020e75b0
+	thumb_func_start Obj0E5_GetProjectileSpeed
+Obj0E5_GetProjectileSpeed: @ 0x020e75b0
 	push {r3, lr}
 	sub sp, #0x10
 	movs r3, #0
@@ -2420,7 +2420,7 @@ ov03_func_020e75b0: @ 0x020e75b0
 	ldr r1, [r1]
 	adds r0, #0x7c
 	add r2, sp, #0xc
-	bl func_0201e598
+	bl SplinePath_GetSegmentInfo
 	ldr r1, [sp, #0xc]
 	movs r0, #0
 	ldrsh r0, [r1, r0]
@@ -2497,7 +2497,7 @@ Obj0E5_Update: @ 0x020e75fc
 	ldr r1, [r1, #0x40]
 	blx r1
 	adds r0, r4, #0
-	bl ov03_func_020e4eb4
+	bl Obj0DEBase_FaceAlongPath
 	add r0, sp, #0x24
 	movs r1, #1
 	movs r2, #0
@@ -2520,7 +2520,7 @@ Obj0E5_Update: @ 0x020e75fc
 .Lov03_020e767e:
 	adds r0, r4, #0
 	add r1, sp, #0x24
-	bl ov03_func_020e73e0
+	bl Obj0E5_ProbeGroundHeight
 	movs r1, #0x6e
 	str r0, [r4, #0x24]
 	lsls r1, r1, #2
@@ -2532,7 +2532,7 @@ Obj0E5_Update: @ 0x020e75fc
 .Lov03_020e7696:
 	adds r0, r4, #0
 	movs r1, #0xcd
-	bl ov03_func_020e7424
+	bl Obj0E5_StepHeightLerp
 	movs r1, #0x6e
 	str r0, [r4, #0x24]
 	lsls r1, r1, #2
@@ -2684,11 +2684,11 @@ Obj0E5_Update: @ 0x020e75fc
 .Lov03_020e77aa:
 	adds r0, r4, #0
 	add r1, sp, #0x24
-	bl ov03_func_020e73e0
+	bl Obj0E5_ProbeGroundHeight
 	str r0, [r4, #0x24]
 	adds r0, r4, #0
 	movs r1, #0x66
-	bl ov03_func_020e7424
+	bl Obj0E5_StepHeightLerp
 	movs r1, #0x6e
 	str r0, [r4, #0x24]
 	lsls r1, r1, #2
@@ -2705,7 +2705,7 @@ Obj0E5_Update: @ 0x020e75fc
 .Lov03_020e77d6:
 	adds r0, r4, #0
 	add r1, sp, #0x24
-	bl ov03_func_020e4ed0
+	bl Obj0DEBase_UpdateGroundShade
 	movs r1, #0x72
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -2726,7 +2726,7 @@ Obj0E5_Update: @ 0x020e75fc
 	adds r1, #0x20
 	bl Object_SetBounds
 	adds r0, r4, #0
-	bl ov03_func_020e7448
+	bl Obj0E5_SpawnObj158
 	movs r0, #0x9d
 	ldr r1, [r4, #0x20]
 	lsls r0, r0, #2
@@ -2763,8 +2763,8 @@ ov03_data_020e784c: @ 0x020e784c
 ov03_data_020e7850: @ 0x020e7850
 	.word ov03_data_020efb68
 
-	thumb_func_start ov03_func_020e7854
-ov03_func_020e7854: @ 0x020e7854
+	thumb_func_start Obj0E5_StateIdle
+Obj0E5_StateIdle: @ 0x020e7854
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -2938,7 +2938,7 @@ Obj0E5_State6: @ 0x020e7994
 	cmp r0, #0
 	beq .Lov03_020e79c4
 	adds r0, r4, #0
-	bl ov03_func_020e72c0
+	bl Obj0E5_GetAnimSpeed
 	movs r1, #2
 	str r1, [sp]
 	str r0, [sp, #4]
@@ -3000,8 +3000,8 @@ ov03_data_020e7a18: @ 0x020e7a18
 ov03_data_020e7a1c: @ 0x020e7a1c
 	.word ov03_data_020efb50
 
-	thumb_func_start ov03_func_020e7a20
-ov03_func_020e7a20: @ 0x020e7a20
+	thumb_func_start Obj0E5_StateRun
+Obj0E5_StateRun: @ 0x020e7a20
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -3009,7 +3009,7 @@ ov03_func_020e7a20: @ 0x020e7a20
 	cmp r0, #0
 	beq .Lov03_020e7a48
 	adds r0, r4, #0
-	bl ov03_func_020e72c0
+	bl Obj0E5_GetAnimSpeed
 	movs r1, #3
 	str r1, [sp]
 	str r0, [sp, #4]
@@ -3021,7 +3021,7 @@ ov03_func_020e7a20: @ 0x020e7a20
 	bl AnimPlayer_PlayId
 .Lov03_020e7a48:
 	adds r0, r4, #0
-	bl ov03_func_020e7c2c
+	bl Obj0E5_CheckFinished
 	cmp r0, #0
 	bne .Lov03_020e7aa0
 	adds r0, r4, #0
@@ -3074,7 +3074,7 @@ Obj0E5_State1: @ 0x020e7aa8
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, #0xd8
-	bl func_02004114
+	bl AnimPlayer_GetLatestTimer
 	adds r4, r0, #0
 	adds r0, r5, #0
 	bl Object_StateJustEntered
@@ -3086,7 +3086,7 @@ Obj0E5_State1: @ 0x020e7aa8
 	str r1, [r5, r0]
 .Lov03_020e7ac6:
 	adds r0, r5, #0
-	bl ov03_func_020e7c2c
+	bl Obj0E5_CheckFinished
 	cmp r0, #0
 	bne .Lov03_020e7af8
 	adds r0, r5, #0
@@ -3123,7 +3123,7 @@ Obj0E5_State2: @ 0x020e7b00
 	cmp r0, #0
 	beq .Lov03_020e7b28
 	adds r0, r4, #0
-	bl ov03_func_020e72c0
+	bl Obj0E5_GetAnimSpeed
 	movs r1, #2
 	str r1, [sp]
 	str r0, [sp, #4]
@@ -3135,7 +3135,7 @@ Obj0E5_State2: @ 0x020e7b00
 	bl AnimPlayer_PlayId
 .Lov03_020e7b28:
 	adds r0, r4, #0
-	bl ov03_func_020e7c2c
+	bl Obj0E5_CheckFinished
 	cmp r0, #0
 	bne .Lov03_020e7b44
 	adds r0, r4, #0
@@ -3175,10 +3175,10 @@ Obj0E5_State3: @ 0x020e7b4c
 	adds r3, r2, #0
 	bl AnimPlayer_PlayId
 	adds r0, r4, #0
-	bl ov03_func_020e7318
+	bl Obj0E5_PlayRandomHitVoice
 .Lov03_020e7b7c:
 	adds r0, r4, #0
-	bl ov03_func_020e7c2c
+	bl Obj0E5_CheckFinished
 	cmp r0, #0
 	bne .Lov03_020e7bc2
 	movs r2, #0x73
@@ -3266,8 +3266,8 @@ ov03_data_020e7c24: @ 0x020e7c24
 ov03_data_020e7c28: @ 0x020e7c28
 	.word ov03_data_020efb38
 
-	thumb_func_start ov03_func_020e7c2c
-ov03_func_020e7c2c: @ 0x020e7c2c
+	thumb_func_start Obj0E5_CheckFinished
+Obj0E5_CheckFinished: @ 0x020e7c2c
 	push {r4, lr}
 	movs r1, #0x1f
 	adds r4, r0, #0
@@ -3293,13 +3293,13 @@ ov03_func_020e7c2c: @ 0x020e7c2c
 ov03_data_020e7c58: @ 0x020e7c58
 	.word ov03_data_020efb30
 
-	thumb_func_start ov03_func_020e7c5c
-ov03_func_020e7c5c: @ 0x020e7c5c
+	thumb_func_start Obj0E2_AnimNodeCallback
+Obj0E2_AnimNodeCallback: @ 0x020e7c5c
 	push {r3, lr}
 	cmp r0, #9
 	bne .Lov03_020e7c68
 	adds r0, r2, #0
-	bl ov03_func_020e8090
+	bl Obj0E2_SetYawFromNode
 .Lov03_020e7c68:
 	pop {r3, pc}
 	.byte 0x00, 0x00
@@ -3434,7 +3434,7 @@ Obj0E2_Init: @ 0x020e7d10
 	adds r0, #0x7c
 	movs r1, #0
 	movs r3, #0xa
-	bl func_0201e324
+	bl SplinePath_InitById
 	adds r0, r5, #0
 	movs r1, #0
 	adds r0, #0xb0
@@ -3482,7 +3482,7 @@ Obj0E2_Init: @ 0x020e7d10
 	adds r0, r5, #0
 	adds r1, r5, r1
 	movs r2, #0xb
-	bl func_0200e670
+	bl Object_InitCollider
 	movs r1, #0x91
 	lsls r1, r1, #2
 	ldr r2, [r5, r1]
@@ -3492,7 +3492,7 @@ Obj0E2_Init: @ 0x020e7d10
 	subs r1, #0x28
 	adds r0, r5, r1
 	movs r1, #0x15
-	bl func_0201916c
+	bl Collider_AddToMask
 	ldr r0, ov03_data_020e7ea8 @ =0x027e0be4
 	movs r1, #0x87
 	lsls r1, r1, #2
@@ -3509,7 +3509,7 @@ Obj0E2_Init: @ 0x020e7d10
 	lsls r0, r0, #2
 	str r1, [r5, r0]
 	adds r0, r5, #0
-	bl ov03_func_020e80a8
+	bl Obj0E2_SnapToGround
 	ldr r0, [r5, #0x24]
 	movs r1, #0x46
 	str r0, [sp]
@@ -3629,8 +3629,8 @@ ov03_data_020e7f10: @ 0x020e7f10
 ov03_data_020e7f14: @ 0x020e7f14
 	.word 0x0000051f
 
-	thumb_func_start ov03_func_020e7f18
-ov03_func_020e7f18: @ 0x020e7f18
+	thumb_func_start Obj0E2_GetAnimSpeed
+Obj0E2_GetAnimSpeed: @ 0x020e7f18
 	movs r1, #0x83
 	lsls r1, r1, #2
 	ldr r0, [r0, r1]
@@ -3658,8 +3658,8 @@ ov03_func_020e7f18: @ 0x020e7f18
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020e7f44
-ov03_func_020e7f44: @ 0x020e7f44
+	thumb_func_start Obj0E2_EmitObj118
+Obj0E2_EmitObj118: @ 0x020e7f44
 	push {r3, r4, r5, lr}
 	sub sp, #0x18
 	adds r5, r0, #0
@@ -3743,7 +3743,7 @@ Obj0E2_Vfunc3C: @ 0x020e7fc0
 	bl Object_SetState
 	pop {r3, r4, r5, pc}
 .Lov03_020e7fec:
-	bl ov03_func_020e4f14
+	bl Obj0DEBase_StopVoice
 	cmp r4, #0
 	bne .Lov03_020e7ffa
 	movs r0, #0x12
@@ -3766,11 +3766,11 @@ Obj0E2_Vfunc3C: @ 0x020e7fc0
 ov03_data_020e8014: @ 0x020e8014
 	.word ov03_data_020efc98
 
-	thumb_func_start ov03_func_020e8018
-ov03_func_020e8018: @ 0x020e8018
+	thumb_func_start Obj0E2_PlayRandomHitVoice
+Obj0E2_PlayRandomHitVoice: @ 0x020e8018
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	bl ov03_func_020e4f14
+	bl Obj0DEBase_StopVoice
 	ldr r3, ov03_data_020e8060 @ =0x027e0c10
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
@@ -3806,28 +3806,28 @@ ov03_data_020e8060: @ 0x020e8060
 ov03_data_020e8064: @ 0x020e8064
 	.word ov03_data_020efca8
 
-	thumb_func_start ov03_func_020e8068
-ov03_func_020e8068: @ 0x020e8068
+	thumb_func_start Obj0E2_SetAnimNodeCallback
+Obj0E2_SetAnimNodeCallback: @ 0x020e8068
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xd8
-	bl func_02004114
+	bl AnimPlayer_GetLatestTimer
 	movs r1, #0x21
 	lsls r1, r1, #4
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	ldr r1, ov03_data_020e808c @ =0x020e7c5d
 	adds r2, r4, #0
-	bl func_02004490
+	bl AnimTrack_SetNodeCallback
 	adds r4, #0xd8
 	adds r0, r4, #0
-	bl func_02004100
+	bl AnimPlayer_ResetNodeMask
 	pop {r4, pc}
 ov03_data_020e808c: @ 0x020e808c
-	.word ov03_func_020e7c5c
+	.word Obj0E2_AnimNodeCallback
 
-	thumb_func_start ov03_func_020e8090
-ov03_func_020e8090: @ 0x020e8090
+	thumb_func_start Obj0E2_SetYawFromNode
+Obj0E2_SetYawFromNode: @ 0x020e8090
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r1, #0x2c]
@@ -3840,8 +3840,8 @@ ov03_func_020e8090: @ 0x020e8090
 ov03_data_020e80a4: @ 0x020e80a4
 	.word 0x000d0885
 
-	thumb_func_start ov03_func_020e80a8
-ov03_func_020e80a8: @ 0x020e80a8
+	thumb_func_start Obj0E2_SnapToGround
+Obj0E2_SnapToGround: @ 0x020e80a8
 	push {r4, lr}
 	sub sp, #0x50
 	adds r4, r0, #0
@@ -3879,7 +3879,7 @@ ov03_func_020e80a8: @ 0x020e80a8
 	str r1, [r4, r0]
 	adds r0, r4, #0
 	add r1, sp, #8
-	bl ov03_func_020e4ed0
+	bl Obj0DEBase_UpdateGroundShade
 	movs r1, #0x72
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -3933,7 +3933,7 @@ Obj0E2_Vfunc50: @ 0x020e8144
 	bl Object_SetState
 	ldr r0, ov03_data_020e815c @ =0x0000019a
 	movs r1, #1
-	bl func_02019bf0
+	bl Rumble_PlayScrape
 	pop {r3, pc}
 ov03_data_020e8158: @ 0x020e8158
 	.word ov03_data_020efc80
@@ -4024,7 +4024,7 @@ Obj0E2_Update: @ 0x020e817c
 	cmp r2, #0
 	beq .Lov03_020e81fc
 	adds r0, r4, #0
-	bl ov03_func_020e80a8
+	bl Obj0E2_SnapToGround
 .Lov03_020e81fc:
 	adds r0, r4, #0
 	adds r0, #0xd8
@@ -4064,7 +4064,7 @@ Obj0E2_Update: @ 0x020e817c
 	cmp r0, #2
 	beq .Lov03_020e8250
 	adds r0, r4, #0
-	bl ov03_func_020e8768
+	bl Obj0E2_CheckFinished
 .Lov03_020e8250:
 	add sp, #0xc
 	pop {r4, r5, pc}
@@ -4075,8 +4075,8 @@ ov03_data_020e8258: @ 0x020e8258
 ov03_data_020e825c: @ 0x020e825c
 	.word ov03_data_020efc70
 
-	thumb_func_start ov03_func_020e8260
-ov03_func_020e8260: @ 0x020e8260
+	thumb_func_start Obj0E2_StateIdle
+Obj0E2_StateIdle: @ 0x020e8260
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -4094,7 +4094,7 @@ ov03_func_020e8260: @ 0x020e8260
 	movs r3, #0
 	bl AnimPlayer_PlayId
 	adds r0, r4, #0
-	bl ov03_func_020e8068
+	bl Obj0E2_SetAnimNodeCallback
 .Lov03_020e828a:
 	add sp, #8
 	pop {r4, pc}
@@ -4174,7 +4174,7 @@ Obj0E2_State5: @ 0x020e82f4
 	movs r3, #0
 	bl AnimPlayer_PlayId
 	adds r0, r4, #0
-	bl ov03_func_020e8068
+	bl Obj0E2_SetAnimNodeCallback
 	movs r0, #0x12
 	movs r1, #1
 	lsls r0, r0, #4
@@ -4190,8 +4190,8 @@ ov03_data_020e8330: @ 0x020e8330
 ov03_data_020e8334: @ 0x020e8334
 	.word 0x00001495
 
-	thumb_func_start ov03_func_020e8338
-ov03_func_020e8338: @ 0x020e8338
+	thumb_func_start Obj0E2_StateRun
+Obj0E2_StateRun: @ 0x020e8338
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -4199,7 +4199,7 @@ ov03_func_020e8338: @ 0x020e8338
 	cmp r0, #0
 	beq .Lov03_020e8368
 	adds r0, r4, #0
-	bl ov03_func_020e7f18
+	bl Obj0E2_GetAnimSpeed
 	movs r1, #1
 	movs r2, #0x85
 	lsls r1, r1, #0xc
@@ -4258,7 +4258,7 @@ ov03_func_020e8338: @ 0x020e8338
 	adds r0, #0xb0
 	str r1, [r0]
 	adds r0, r4, #0
-	bl ov03_func_020e4eb4
+	bl Obj0DEBase_FaceAlongPath
 	add sp, #8
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -4295,7 +4295,7 @@ Obj0E2_State6: @ 0x020e83c8
 	str r3, [sp]
 	bl Minimap_AddObject
 	adds r0, r5, #0
-	bl ov03_func_020e8018
+	bl Obj0E2_PlayRandomHitVoice
 .Lov03_020e8410:
 	adds r0, r5, #0
 	ldr r1, [r0]
@@ -4337,7 +4337,7 @@ Obj0E2_State6: @ 0x020e83c8
 	adds r2, r5, r2
 	blx MTX_Concat43
 	adds r0, r5, #0
-	bl ov03_func_020e4eb4
+	bl Obj0DEBase_FaceAlongPath
 	movs r1, #0x99
 	lsls r1, r1, #2
 	ldr r2, [r5, r1]
@@ -4474,7 +4474,7 @@ Obj0E2_State8: @ 0x020e851c
 	adds r1, #0xb0
 	adds r2, #0x20
 	movs r4, #0
-	bl func_0201e3b8
+	bl SplinePath_GetPosition
 	movs r0, #0x85
 	lsls r0, r0, #2
 	ldr r1, [r5, r0]
@@ -4581,10 +4581,10 @@ Obj0E2_State8: @ 0x020e851c
 	adds r1, r5, r1
 	bl Object_GetMatrix
 	adds r0, r5, #0
-	bl ov03_func_020e4eb4
+	bl Obj0DEBase_FaceAlongPath
 	adds r0, r5, #0
 	movs r1, #1
-	bl ov03_func_020e7f44
+	bl Obj0E2_EmitObj118
 	add sp, #0x14
 	pop {r4, r5, pc}
 ov03_data_020e8664: @ 0x020e8664
@@ -4598,7 +4598,7 @@ ov03_data_020e866c: @ 0x020e866c
 Obj0E2_State1: @ 0x020e8670
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
-	bl ov03_func_020e7f18
+	bl Obj0E2_GetAnimSpeed
 	adds r6, r0, #0
 	adds r0, r5, #0
 	bl Object_StateJustEntered
@@ -4655,7 +4655,7 @@ Obj0E2_State1: @ 0x020e8670
 	adds r0, r5, #0
 	adds r0, #0xd8
 	movs r1, #3
-	bl func_02004318
+	bl AnimPlayer_AdvanceWithMode
 	adds r0, r5, #0
 	adds r0, #0xb0
 	ldr r0, [r0]
@@ -4664,9 +4664,9 @@ Obj0E2_State1: @ 0x020e8670
 	adds r0, #0xb0
 	str r1, [r0]
 	adds r0, r5, #0
-	bl ov03_func_020e80a8
+	bl Obj0E2_SnapToGround
 	adds r0, r5, #0
-	bl ov03_func_020e4eb4
+	bl Obj0DEBase_FaceAlongPath
 	movs r0, #0x85
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
@@ -4720,8 +4720,8 @@ Obj0E2_State2: @ 0x020e873c
 ov03_data_020e8764: @ 0x020e8764
 	.word 0x0000106b
 
-	thumb_func_start ov03_func_020e8768
-ov03_func_020e8768: @ 0x020e8768
+	thumb_func_start Obj0E2_CheckFinished
+Obj0E2_CheckFinished: @ 0x020e8768
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r5, r0, #0
@@ -4831,8 +4831,8 @@ ov03_data_020e8828: @ 0x020e8828
 ov03_data_020e882c: @ 0x020e882c
 	.word ov03_data_020efc20
 
-	thumb_func_start ov03_func_020e8830
-ov03_func_020e8830: @ 0x020e8830
+	thumb_func_start Obj0DE_AnimNodeCallback
+Obj0DE_AnimNodeCallback: @ 0x020e8830
 	push {r3, lr}
 	adds r3, r1, #0
 	cmp r0, #0xd
@@ -4844,13 +4844,13 @@ ov03_func_020e8830: @ 0x020e8830
 	adds r0, r2, #0
 	movs r1, #0
 	adds r2, r3, #0
-	bl ov03_func_020e8b24
+	bl Obj0DE_StoreNodePoint
 	pop {r3, pc}
 .Lov03_020e884a:
 	adds r0, r2, #0
 	movs r1, #1
 	adds r2, r3, #0
-	bl ov03_func_020e8b24
+	bl Obj0DE_StoreNodePoint
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
@@ -4969,7 +4969,7 @@ Obj0DE_Init: @ 0x020e88fc
 	adds r0, #0x7c
 	movs r1, #0
 	movs r3, #0xa
-	bl func_0201e324
+	bl SplinePath_InitById
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xb0
@@ -5022,7 +5022,7 @@ Obj0DE_Init: @ 0x020e88fc
 	adds r1, r4, r1
 	movs r2, #0xd
 	lsls r3, r3, #0xc
-	bl func_0200e670
+	bl Object_InitCollider
 	movs r1, #9
 	lsls r1, r1, #6
 	ldr r2, [r4, r1]
@@ -5032,17 +5032,17 @@ Obj0DE_Init: @ 0x020e88fc
 	subs r1, #0x28
 	adds r0, r4, r1
 	movs r1, #7
-	bl func_0201916c
+	bl Collider_AddToMask
 	movs r0, #0x86
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r1, #0x15
-	bl func_0201916c
+	bl Collider_AddToMask
 	movs r0, #0x86
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r1, #0xe
-	bl func_0201916c
+	bl Collider_AddToMask
 	ldr r0, ov03_data_020e8ac8 @ =0x027e0be4
 	movs r1, #0x86
 	lsls r1, r1, #2
@@ -5174,28 +5174,28 @@ Obj0DE_Vfunc48: @ 0x020e8ae4
 ov03_data_020e8af8: @ 0x020e8af8
 	.word 0x00000589
 
-	thumb_func_start ov03_func_020e8afc
-ov03_func_020e8afc: @ 0x020e8afc
+	thumb_func_start Obj0DE_SetAnimNodeCallback
+Obj0DE_SetAnimNodeCallback: @ 0x020e8afc
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xd8
-	bl func_02004114
+	bl AnimPlayer_GetLatestTimer
 	movs r1, #0x21
 	lsls r1, r1, #4
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	ldr r1, ov03_data_020e8b20 @ =0x020e8831
 	adds r2, r4, #0
-	bl func_02004490
+	bl AnimTrack_SetNodeCallback
 	adds r4, #0xd8
 	adds r0, r4, #0
-	bl func_02004100
+	bl AnimPlayer_ResetNodeMask
 	pop {r4, pc}
 ov03_data_020e8b20: @ 0x020e8b20
-	.word ov03_func_020e8830
+	.word Obj0DE_AnimNodeCallback
 
-	thumb_func_start ov03_func_020e8b24
-ov03_func_020e8b24: @ 0x020e8b24
+	thumb_func_start Obj0DE_StoreNodePoint
+Obj0DE_StoreNodePoint: @ 0x020e8b24
 	push {r3, r4, r5, r6, r7, lr}
 	movs r5, #0x9f
 	lsls r5, r5, #2
@@ -5228,8 +5228,8 @@ ov03_func_020e8b24: @ 0x020e8b24
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020e8b64
-ov03_func_020e8b64: @ 0x020e8b64
+	thumb_func_start Obj0DE_EmitObj118
+Obj0DE_EmitObj118: @ 0x020e8b64
 	push {r4, r5, r6, lr}
 	sub sp, #0x18
 	adds r5, r0, #0
@@ -5351,7 +5351,7 @@ Obj0DE_Vfunc3C: @ 0x020e8c54
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl ov03_func_020e4f14
+	bl Obj0DEBase_StopVoice
 	cmp r5, #0
 	bne .Lov03_020e8c94
 	ldr r3, ov03_data_020e8cac @ =0x027e0c10
@@ -5395,11 +5395,11 @@ ov03_data_020e8cac: @ 0x020e8cac
 ov03_data_020e8cb0: @ 0x020e8cb0
 	.word ov03_data_020efd70
 
-	thumb_func_start ov03_func_020e8cb4
-ov03_func_020e8cb4: @ 0x020e8cb4
+	thumb_func_start Obj0DE_PlayRandomHitVoice
+Obj0DE_PlayRandomHitVoice: @ 0x020e8cb4
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	bl ov03_func_020e4f14
+	bl Obj0DEBase_StopVoice
 	ldr r3, ov03_data_020e8cfc @ =0x027e0c10
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
@@ -5435,8 +5435,8 @@ ov03_data_020e8cfc: @ 0x020e8cfc
 ov03_data_020e8d00: @ 0x020e8d00
 	.word ov03_data_020efd58
 
-	thumb_func_start ov03_func_020e8d04
-ov03_func_020e8d04: @ 0x020e8d04
+	thumb_func_start Obj0DE_CheckJumpNode
+Obj0DE_CheckJumpNode: @ 0x020e8d04
 	push {r3, r4, lr}
 	sub sp, #0x1c
 	adds r4, r0, #0
@@ -5453,7 +5453,7 @@ ov03_func_020e8d04: @ 0x020e8d04
 	adds r0, #0x7c
 	add r2, sp, #0x18
 	add r3, sp, #0x14
-	bl func_0201e598
+	bl SplinePath_GetSegmentInfo
 	ldr r1, [sp, #0x18]
 	movs r0, #0
 	ldrsh r0, [r1, r0]
@@ -5465,7 +5465,7 @@ ov03_func_020e8d04: @ 0x020e8d04
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x10]
 	adds r0, r4, #0
-	bl ov03_func_020e8d50
+	bl Obj0DE_SetupJump
 	add sp, #0x1c
 	movs r0, #1
 	pop {r3, r4, pc}
@@ -5475,14 +5475,14 @@ ov03_func_020e8d04: @ 0x020e8d04
 	pop {r3, r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020e8d50
-ov03_func_020e8d50: @ 0x020e8d50
+	thumb_func_start Obj0DE_SetupJump
+Obj0DE_SetupJump: @ 0x020e8d50
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
 	adds r0, #0x7c
 	adds r1, r2, #0
-	bl func_0201e600
+	bl SplinePath_GetNodeDistance
 	adds r1, r5, #0
 	adds r1, #0xb0
 	adds r4, r0, #0
@@ -5513,7 +5513,7 @@ ov03_func_020e8d50: @ 0x020e8d50
 	adds r1, r5, r2
 	adds r0, r5, #0
 	adds r2, r5, r2
-	bl ov03_func_020e8e28
+	bl Obj0DE_ProbeGround
 	cmp r0, #0
 	beq .Lov03_020e8dba
 	movs r1, #0xa5
@@ -5548,7 +5548,7 @@ ov03_func_020e8d50: @ 0x020e8d50
 	adds r0, r5, #0
 	adds r2, r5, r2
 	movs r3, #0
-	bl ov03_func_020e8e28
+	bl Obj0DE_ProbeGround
 	cmp r0, #0
 	bne .Lov03_020e8df0
 	movs r0, #0xa9
@@ -5588,8 +5588,8 @@ Obj0DE_Vfunc14: @ 0x020e8e08
 ov03_data_020e8e24: @ 0x020e8e24
 	.word ov03_data_020efd40
 
-	thumb_func_start ov03_func_020e8e28
-ov03_func_020e8e28: @ 0x020e8e28
+	thumb_func_start Obj0DE_ProbeGround
+Obj0DE_ProbeGround: @ 0x020e8e28
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -5706,7 +5706,7 @@ Obj0DE_Update: @ 0x020e8e8c
 	adds r0, r4, #0
 	adds r1, #0x20
 	adds r3, r2, #0
-	bl ov03_func_020e8e28
+	bl Obj0DE_ProbeGround
 	b .Lov03_020e8f3c
 .Lov03_020e8f0e:
 	adds r1, r4, #0
@@ -5714,7 +5714,7 @@ Obj0DE_Update: @ 0x020e8e8c
 	adds r1, #0x20
 	add r2, sp, #0x14
 	movs r3, #1
-	bl ov03_func_020e8e28
+	bl Obj0DE_ProbeGround
 	cmp r0, #0
 	beq .Lov03_020e8f2c
 	ldr r0, [sp, #0x14]
@@ -5735,7 +5735,7 @@ Obj0DE_Update: @ 0x020e8e8c
 .Lov03_020e8f3c:
 	ldr r1, ov03_data_020e8fcc @ =0x020f0888
 	adds r0, r4, #0
-	bl ov03_func_020e4ed0
+	bl Obj0DEBase_UpdateGroundShade
 	movs r1, #0x72
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -5810,8 +5810,8 @@ ov03_data_020e8fcc: @ 0x020e8fcc
 ov03_data_020e8fd0: @ 0x020e8fd0
 	.word ov03_data_020efd30
 
-	thumb_func_start ov03_func_020e8fd4
-ov03_func_020e8fd4: @ 0x020e8fd4
+	thumb_func_start Obj0DE_StateIdle
+Obj0DE_StateIdle: @ 0x020e8fd4
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -5836,8 +5836,8 @@ ov03_func_020e8fd4: @ 0x020e8fd4
 ov03_data_020e9000: @ 0x020e9000
 	.word 0x000011bc
 
-	thumb_func_start ov03_func_020e9004
-ov03_func_020e9004: @ 0x020e9004
+	thumb_func_start Obj0DE_StateRun
+Obj0DE_StateRun: @ 0x020e9004
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -5864,10 +5864,10 @@ ov03_func_020e9004: @ 0x020e9004
 	lsls r0, r0, #2
 	str r1, [r5, r0]
 	adds r0, r5, #0
-	bl ov03_func_020e8afc
+	bl Obj0DE_SetAnimNodeCallback
 .Lov03_020e9040:
 	adds r0, r5, #0
-	bl ov03_func_020e93f4
+	bl Obj0DE_CheckFinished
 	cmp r0, #0
 	beq .Lov03_020e904c
 	b .Lov03_020e9152
@@ -5918,9 +5918,9 @@ ov03_func_020e9004: @ 0x020e9004
 	adds r0, r5, #0
 	adds r0, #0xd8
 	movs r1, #3
-	bl func_02004318
+	bl AnimPlayer_AdvanceWithMode
 	adds r0, r5, #0
-	bl ov03_func_020e8d04
+	bl Obj0DE_CheckJumpNode
 	cmp r0, #0
 	bne .Lov03_020e90c6
 	adds r0, r5, #0
@@ -5940,7 +5940,7 @@ ov03_func_020e9004: @ 0x020e9004
 	bl Object_SetState
 .Lov03_020e90d4:
 	adds r0, r5, #0
-	bl ov03_func_020e4eb4
+	bl Obj0DEBase_FaceAlongPath
 	movs r0, #0x9f
 	lsls r0, r0, #2
 	ldrb r0, [r5, r0]
@@ -5948,12 +5948,12 @@ ov03_func_020e9004: @ 0x020e9004
 	beq .Lov03_020e90ec
 	adds r0, r5, #0
 	movs r1, #0
-	bl ov03_func_020e8b64
+	bl Obj0DE_EmitObj118
 .Lov03_020e90ec:
 	movs r0, #0x21
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
-	blx func_02003ed8
+	blx AnimTimer_GetTime
 	cmp r0, #0
 	blt .Lov03_020e9102
 	movs r1, #1
@@ -5987,7 +5987,7 @@ ov03_func_020e9004: @ 0x020e9004
 	adds r1, r5, #0
 	adds r2, #0x10
 	lsls r3, r3, #0x12
-	bl func_0201e278
+	bl Sound_AttenuateByDistance
 	asrs r1, r0, #1
 	cmp r1, #0
 	ble .Lov03_020e9152
@@ -6042,7 +6042,7 @@ Obj0DE_State1: @ 0x020e916c
 	ldr r0, ov03_data_020e9270 @ =0x020f0884
 	strb r1, [r0]
 	adds r0, r4, #0
-	bl ov03_func_020e8afc
+	bl Obj0DE_SetAnimNodeCallback
 	movs r0, #0x9f
 	lsls r0, r0, #2
 	ldrb r0, [r4, r0]
@@ -6050,7 +6050,7 @@ Obj0DE_State1: @ 0x020e916c
 	beq .Lov03_020e91b6
 	adds r0, r4, #0
 	movs r1, #1
-	bl ov03_func_020e8b64
+	bl Obj0DE_EmitObj118
 .Lov03_020e91b6:
 	movs r0, #0x92
 	movs r1, #0xb
@@ -6138,7 +6138,7 @@ Obj0DE_State1: @ 0x020e916c
 	adds r1, r4, r1
 	bl Object_GetMatrix
 	adds r0, r4, #0
-	bl ov03_func_020e4eb4
+	bl Obj0DEBase_FaceAlongPath
 	add sp, #8
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -6179,12 +6179,12 @@ Obj0DE_State2: @ 0x020e9280
 	lsls r0, r0, #2
 	str r1, [r5, r0]
 	adds r0, r5, #0
-	bl ov03_func_020e8afc
+	bl Obj0DE_SetAnimNodeCallback
 	adds r0, r5, #0
-	bl ov03_func_020e8cb4
+	bl Obj0DE_PlayRandomHitVoice
 .Lov03_020e92c2:
 	adds r0, r5, #0
-	bl ov03_func_020e93f4
+	bl Obj0DE_CheckFinished
 	cmp r0, #0
 	bne .Lov03_020e936c
 	adds r0, r5, #0
@@ -6236,7 +6236,7 @@ Obj0DE_State2: @ 0x020e9280
 	adds r2, r5, r2
 	blx MTX_Concat43
 	adds r0, r5, #0
-	bl ov03_func_020e4eb4
+	bl Obj0DEBase_FaceAlongPath
 	movs r1, #0xa
 	lsls r1, r1, #6
 	ldr r2, [r5, r1]
@@ -6296,7 +6296,7 @@ Obj0DE_State3: @ 0x020e937c
 	subs r0, #0x3c
 	str r1, [r4, r0]
 	adds r0, r4, #0
-	bl ov03_func_020e8afc
+	bl Obj0DE_SetAnimNodeCallback
 	adds r0, r4, #0
 	bl Minimap_RemoveObject
 	ldr r1, ov03_data_020e93ec @ =0x000011bd
@@ -6328,8 +6328,8 @@ ov03_data_020e93ec: @ 0x020e93ec
 ov03_data_020e93f0: @ 0x020e93f0
 	.word ov03_data_020efd28
 
-	thumb_func_start ov03_func_020e93f4
-ov03_func_020e93f4: @ 0x020e93f4
+	thumb_func_start Obj0DE_CheckFinished
+Obj0DE_CheckFinished: @ 0x020e93f4
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x1f
@@ -6367,13 +6367,13 @@ ov03_func_020e93f4: @ 0x020e93f4
 ov03_data_020e9438: @ 0x020e9438
 	.word ov03_data_020efd20
 
-	thumb_func_start ov03_func_020e943c
-ov03_func_020e943c: @ 0x020e943c
+	thumb_func_start Obj0DF_AnimNodeCallback
+Obj0DF_AnimNodeCallback: @ 0x020e943c
 	push {r3, lr}
 	cmp r0, #0x18
 	bne .Lov03_020e9448
 	adds r0, r2, #0
-	bl ov03_func_020e97e8
+	bl Obj0DF_StoreNodePoint
 .Lov03_020e9448:
 	pop {r3, pc}
 	.byte 0x00, 0x00
@@ -6499,7 +6499,7 @@ Obj0DF_Init: @ 0x020e950c
 	adds r0, #0x7c
 	movs r1, #0
 	movs r3, #0xa
-	bl func_0201e324
+	bl SplinePath_InitById
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xb0
@@ -6571,7 +6571,7 @@ Obj0DF_Init: @ 0x020e950c
 	adds r0, r4, #0
 	adds r1, r4, r1
 	movs r2, #0x1a
-	bl func_0200e670
+	bl Object_InitCollider
 	movs r1, #0xa9
 	lsls r1, r1, #2
 	ldr r2, [r4, r1]
@@ -6581,12 +6581,12 @@ Obj0DF_Init: @ 0x020e950c
 	subs r1, #0x28
 	adds r0, r4, r1
 	movs r1, #0x15
-	bl func_0201916c
+	bl Collider_AddToMask
 	movs r0, #0x9f
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r1, #7
-	bl func_0201916c
+	bl Collider_AddToMask
 	ldr r0, ov03_data_020e96fc @ =0x027e0be4
 	movs r1, #0x9f
 	lsls r1, r1, #2
@@ -6599,7 +6599,7 @@ Obj0DF_Init: @ 0x020e950c
 	adds r0, r4, #0
 	adds r1, r4, r1
 	movs r2, #0xb
-	bl func_0200e670
+	bl Object_InitCollider
 	movs r1, #0x26
 	lsls r1, r1, #4
 	ldr r2, [r4, r1]
@@ -6609,7 +6609,7 @@ Obj0DF_Init: @ 0x020e950c
 	subs r1, #0x28
 	adds r0, r4, r1
 	movs r1, #0x15
-	bl func_0201916c
+	bl Collider_AddToMask
 	ldr r0, ov03_data_020e96fc @ =0x027e0be4
 	movs r1, #0x8e
 	lsls r1, r1, #2
@@ -6676,7 +6676,7 @@ Obj0DF_Init: @ 0x020e950c
 	str r3, [r0, r2]
 	ldr r0, [r4, r1]
 	movs r1, #8
-	bl ov03_func_020ef158
+	bl Obj15B_InitParticles
 	movs r0, #0xbe
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
@@ -6736,7 +6736,7 @@ Obj0DF_Vfunc3C: @ 0x020e9738
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r5, r1, #0
-	bl ov03_func_020e4f14
+	bl Obj0DEBase_StopVoice
 	cmp r5, #0
 	bne .Lov03_020e9778
 	ldr r3, ov03_data_020e9790 @ =0x027e0c10
@@ -6780,11 +6780,11 @@ ov03_data_020e9790: @ 0x020e9790
 ov03_data_020e9794: @ 0x020e9794
 	.word ov03_data_020efe84
 
-	thumb_func_start ov03_func_020e9798
-ov03_func_020e9798: @ 0x020e9798
+	thumb_func_start Obj0DF_PlayRandomHitVoice
+Obj0DF_PlayRandomHitVoice: @ 0x020e9798
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	bl ov03_func_020e4f14
+	bl Obj0DEBase_StopVoice
 	ldr r3, ov03_data_020e97e0 @ =0x027e0c10
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
@@ -6820,8 +6820,8 @@ ov03_data_020e97e0: @ 0x020e97e0
 ov03_data_020e97e4: @ 0x020e97e4
 	.word ov03_data_020efddc
 
-	thumb_func_start ov03_func_020e97e8
-ov03_func_020e97e8: @ 0x020e97e8
+	thumb_func_start Obj0DF_StoreNodePoint
+Obj0DF_StoreNodePoint: @ 0x020e97e8
 	push {r4, lr}
 	adds r2, r0, #0
 	movs r3, #0x8b
@@ -6844,28 +6844,28 @@ ov03_func_020e97e8: @ 0x020e97e8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020e9814
-ov03_func_020e9814: @ 0x020e9814
+	thumb_func_start Obj0DF_SetAnimNodeCallback
+Obj0DF_SetAnimNodeCallback: @ 0x020e9814
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xd8
-	bl func_02004114
+	bl AnimPlayer_GetLatestTimer
 	movs r1, #0x85
 	lsls r1, r1, #2
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	ldr r1, ov03_data_020e9838 @ =0x020e943d
 	adds r2, r4, #0
-	bl func_02004490
+	bl AnimTrack_SetNodeCallback
 	adds r4, #0xd8
 	adds r0, r4, #0
-	bl func_02004100
+	bl AnimPlayer_ResetNodeMask
 	pop {r4, pc}
 ov03_data_020e9838: @ 0x020e9838
-	.word ov03_func_020e943c
+	.word Obj0DF_AnimNodeCallback
 
-	thumb_func_start ov03_func_020e983c
-ov03_func_020e983c: @ 0x020e983c
+	thumb_func_start Obj0DF_UpdateExhaust
+Obj0DF_UpdateExhaust: @ 0x020e983c
 	push {r4, lr}
 	movs r1, #0xbe
 	adds r4, r0, #0
@@ -6873,7 +6873,7 @@ ov03_func_020e983c: @ 0x020e983c
 	ldr r0, [r4, r1]
 	subs r1, #0x30
 	adds r1, r4, r1
-	bl ov03_func_020ef210
+	bl Obj15B_UpdateTransform
 	movs r0, #0xbe
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -6899,7 +6899,7 @@ Obj0DF_Vfunc40: @ 0x020e9860
 	adds r1, #0xb0
 	adds r2, #0x20
 	movs r3, #0
-	bl func_0201e3fc
+	bl SplinePath_GetTransform
 	ldr r0, [r4, #0x34]
 	movs r1, #0x19
 	str r0, [sp]
@@ -6943,7 +6943,7 @@ Obj0DF_Vfunc40: @ 0x020e9860
 	movs r3, #0
 	bl AnimPlayer_PlayId
 	adds r0, r4, #0
-	bl ov03_func_020e9814
+	bl Obj0DF_SetAnimNodeCallback
 .Lov03_020e98de:
 	add sp, #8
 	pop {r4, pc}
@@ -7009,8 +7009,8 @@ ov03_data_020e9948: @ 0x020e9948
 ov03_data_020e994c: @ 0x020e994c
 	.word ov03_data_020efe5c
 
-	thumb_func_start ov03_func_020e9950
-ov03_func_020e9950: @ 0x020e9950
+	thumb_func_start Obj0DF_GetGroundHeight
+Obj0DF_GetGroundHeight: @ 0x020e9950
 	push {lr}
 	sub sp, #0x14
 	ldr r2, [r0, #0x20]
@@ -7046,8 +7046,8 @@ ov03_func_020e9950: @ 0x020e9950
 ov03_data_020e9990: @ 0x020e9990
 	.word 0x027e0bec
 
-	thumb_func_start ov03_func_020e9994
-ov03_func_020e9994: @ 0x020e9994
+	thumb_func_start Obj0DF_LerpHeight
+Obj0DF_LerpHeight: @ 0x020e9994
 	push {r3, r4, r5, lr}
 	movs r2, #0x87
 	adds r5, r0, #0
@@ -7140,7 +7140,7 @@ Obj0DF_Update: @ 0x020e99c8
 	ldr r1, [r1, #0x40]
 	blx r1
 	adds r0, r4, #0
-	bl ov03_func_020e4eb4
+	bl Obj0DEBase_FaceAlongPath
 	add r0, sp, #0x2c
 	movs r1, #1
 	movs r2, #0
@@ -7163,7 +7163,7 @@ Obj0DF_Update: @ 0x020e99c8
 .Lov03_020e9a6c:
 	adds r0, r4, #0
 	add r1, sp, #0x2c
-	bl ov03_func_020e9950
+	bl Obj0DF_GetGroundHeight
 	movs r1, #0x6e
 	str r0, [r4, #0x24]
 	lsls r1, r1, #2
@@ -7179,7 +7179,7 @@ Obj0DF_Update: @ 0x020e99c8
 .Lov03_020e9a8c:
 	adds r0, r4, #0
 	movs r1, #0xcd
-	bl ov03_func_020e9994
+	bl Obj0DF_LerpHeight
 	movs r1, #0x6e
 	str r0, [r4, #0x24]
 	lsls r1, r1, #2
@@ -7362,11 +7362,11 @@ Obj0DF_Update: @ 0x020e99c8
 .Lov03_020e9bd8:
 	adds r0, r4, #0
 	add r1, sp, #0x2c
-	bl ov03_func_020e9950
+	bl Obj0DF_GetGroundHeight
 	str r0, [r4, #0x24]
 	adds r0, r4, #0
 	movs r1, #0x66
-	bl ov03_func_020e9994
+	bl Obj0DF_LerpHeight
 	movs r1, #0x6e
 	str r0, [r4, #0x24]
 	lsls r1, r1, #2
@@ -7387,7 +7387,7 @@ Obj0DF_Update: @ 0x020e99c8
 .Lov03_020e9c0c:
 	adds r0, r4, #0
 	add r1, sp, #0x2c
-	bl ov03_func_020e4ed0
+	bl Obj0DEBase_UpdateGroundShade
 	movs r1, #0x72
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -7408,7 +7408,7 @@ Obj0DF_Update: @ 0x020e99c8
 	adds r1, #0x20
 	bl Object_SetBounds
 	adds r0, r4, #0
-	bl ov03_func_020e983c
+	bl Obj0DF_UpdateExhaust
 	movs r0, #0xa5
 	ldr r1, [r4, #0x20]
 	lsls r0, r0, #2
@@ -7466,8 +7466,8 @@ ov03_data_020e9cac: @ 0x020e9cac
 ov03_data_020e9cb0: @ 0x020e9cb0
 	.word ov03_data_020efe1c
 
-	thumb_func_start ov03_func_020e9cb4
-ov03_func_020e9cb4: @ 0x020e9cb4
+	thumb_func_start Obj0DF_StateIdle
+Obj0DF_StateIdle: @ 0x020e9cb4
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7486,14 +7486,14 @@ ov03_func_020e9cb4: @ 0x020e9cb4
 	movs r3, #0
 	bl AnimPlayer_PlayId
 	adds r0, r4, #0
-	bl ov03_func_020e9814
+	bl Obj0DF_SetAnimNodeCallback
 	movs r0, #0x86
 	movs r1, #0
 	lsls r0, r0, #2
 	str r1, [r4, r0]
 	adds r0, #0xe0
 	ldr r0, [r4, r0]
-	bl ov03_func_020ef4c0
+	bl Obj15B_Stop
 .Lov03_020e9cf0:
 	add sp, #8
 	pop {r4, pc}
@@ -7523,11 +7523,11 @@ Obj0DF_Callback1: @ 0x020e9cf8
 	movs r3, #0
 	bl AnimPlayer_PlayId
 	adds r0, r4, #0
-	bl ov03_func_020e9814
+	bl Obj0DF_SetAnimNodeCallback
 	movs r0, #0xbe
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl ov03_func_020ef430
+	bl Obj15B_Start
 .Lov03_020e9d34:
 	movs r0, #0x89
 	lsls r0, r0, #2
@@ -7596,14 +7596,14 @@ Obj0DF_State6: @ 0x020e9d90
 	movs r3, #0
 	bl AnimPlayer_PlayId
 	adds r0, r4, #0
-	bl ov03_func_020e9814
+	bl Obj0DF_SetAnimNodeCallback
 	movs r0, #0x86
 	movs r1, #1
 	lsls r0, r0, #2
 	str r1, [r4, r0]
 	adds r0, #0xe0
 	ldr r0, [r4, r0]
-	bl ov03_func_020ef4c0
+	bl Obj15B_Stop
 .Lov03_020e9dca:
 	movs r1, #0x73
 	lsls r1, r1, #2
@@ -7653,8 +7653,8 @@ ov03_data_020e9e20: @ 0x020e9e20
 ov03_data_020e9e24: @ 0x020e9e24
 	.word ov03_data_020efe0c
 
-	thumb_func_start ov03_func_020e9e28
-ov03_func_020e9e28: @ 0x020e9e28
+	thumb_func_start Obj0DF_StateRun
+Obj0DF_StateRun: @ 0x020e9e28
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7672,14 +7672,14 @@ ov03_func_020e9e28: @ 0x020e9e28
 	movs r3, #0
 	bl AnimPlayer_PlayId
 	adds r0, r4, #0
-	bl ov03_func_020e9814
+	bl Obj0DF_SetAnimNodeCallback
 	movs r0, #0xbe
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl ov03_func_020ef430
+	bl Obj15B_Start
 .Lov03_020e9e5c:
 	adds r0, r4, #0
-	bl ov03_func_020ea10c
+	bl Obj0DF_CheckFinished
 	cmp r0, #0
 	bne .Lov03_020e9e78
 	adds r0, r4, #0
@@ -7704,7 +7704,7 @@ Obj0DF_State1: @ 0x020e9e84
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, #0xd8
-	bl func_02004114
+	bl AnimPlayer_GetLatestTimer
 	adds r4, r0, #0
 	adds r0, r5, #0
 	bl Object_StateJustEntered
@@ -7716,7 +7716,7 @@ Obj0DF_State1: @ 0x020e9e84
 	str r1, [r5, r0]
 .Lov03_020e9ea2:
 	adds r0, r5, #0
-	bl ov03_func_020ea10c
+	bl Obj0DF_CheckFinished
 	cmp r0, #0
 	bne .Lov03_020e9ed4
 	adds r0, r5, #0
@@ -7763,15 +7763,15 @@ Obj0DF_State2: @ 0x020e9edc
 	movs r3, #0
 	bl AnimPlayer_PlayId
 	adds r0, r4, #0
-	bl ov03_func_020e9814
+	bl Obj0DF_SetAnimNodeCallback
 	movs r0, #0xbe
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	movs r1, #0
-	bl ov03_func_020ef4c0
+	bl Obj15B_Stop
 .Lov03_020e9f12:
 	adds r0, r4, #0
-	bl ov03_func_020ea10c
+	bl Obj0DF_CheckFinished
 	cmp r0, #0
 	bne .Lov03_020e9f2e
 	adds r0, r4, #0
@@ -7814,12 +7814,12 @@ Obj0DF_State3: @ 0x020e9f3c
 	movs r2, #5
 	bl AnimPlayer_PlayId
 	adds r0, r4, #0
-	bl ov03_func_020e9814
+	bl Obj0DF_SetAnimNodeCallback
 	movs r0, #0xbe
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	movs r1, #0
-	bl ov03_func_020ef4c0
+	bl Obj15B_Stop
 	movs r0, #0xab
 	movs r1, #0xb
 	lsls r0, r0, #2
@@ -7839,7 +7839,7 @@ Obj0DF_State3: @ 0x020e9f3c
 	str r4, [r0]
 .Lov03_020e9f9c:
 	adds r0, r4, #0
-	bl ov03_func_020ea10c
+	bl Obj0DF_CheckFinished
 	cmp r0, #0
 	bne .Lov03_020e9ffa
 	movs r2, #0x73
@@ -7916,21 +7916,21 @@ Obj0DF_State4: @ 0x020ea00c
 	movs r2, #5
 	bl AnimPlayer_PlayId
 	adds r0, r4, #0
-	bl ov03_func_020e9814
+	bl Obj0DF_SetAnimNodeCallback
 	movs r0, #0xbe
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	movs r1, #1
-	bl ov03_func_020ef4c0
+	bl Obj15B_Stop
 	adds r0, r4, #0
-	bl ov03_func_020e9798
+	bl Obj0DF_PlayRandomHitVoice
 	movs r0, #0xab
 	movs r1, #0xb
 	lsls r0, r0, #2
 	str r1, [r4, r0]
 .Lov03_020ea056:
 	adds r0, r4, #0
-	bl ov03_func_020ea10c
+	bl Obj0DF_CheckFinished
 	cmp r0, #0
 	bne .Lov03_020ea09c
 	movs r2, #0x73
@@ -7988,7 +7988,7 @@ Obj0DF_State5: @ 0x020ea0a8
 	movs r3, #0
 	bl AnimPlayer_PlayId
 	adds r0, r4, #0
-	bl ov03_func_020e9814
+	bl Obj0DF_SetAnimNodeCallback
 	movs r0, #0xb1
 	movs r1, #0
 	lsls r0, r0, #2
@@ -8020,8 +8020,8 @@ ov03_data_020ea104: @ 0x020ea104
 ov03_data_020ea108: @ 0x020ea108
 	.word ov03_data_020efdec
 
-	thumb_func_start ov03_func_020ea10c
-ov03_func_020ea10c: @ 0x020ea10c
+	thumb_func_start Obj0DF_CheckFinished
+Obj0DF_CheckFinished: @ 0x020ea10c
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x1f
@@ -8036,7 +8036,7 @@ ov03_func_020ea10c: @ 0x020ea10c
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	movs r1, #0
-	bl ov03_func_020ef4c0
+	bl Obj15B_Stop
 	ldr r3, ov03_data_020ea144 @ =0x020efde4
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}

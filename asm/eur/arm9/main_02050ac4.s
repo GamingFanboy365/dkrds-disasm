@@ -65,10 +65,10 @@ Obj0EC_State2: @ 0x02050ac4
 	bl Obj0EC_BuildPage
 	b .L02050bd2
 .L02050b4a:
-	bl func_02014e38
+	bl Oam_GetDefaultPriority
 	adds r4, r0, #0
 	movs r0, #0
-	bl func_02014924
+	bl Oam_SetDefaultPriority
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .L02050b96
@@ -91,7 +91,7 @@ Obj0EC_State2: @ 0x02050ac4
 	ldr r0, [r0]
 	movs r1, #0x80
 	movs r2, #0x60
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 	adds r0, r5, #0
 	movs r1, #1
 	bl Obj0EC_BuildPage
@@ -116,13 +116,13 @@ Obj0EC_State2: @ 0x02050ac4
 	ldr r0, [r0]
 	movs r1, #0x80
 	movs r2, #0x60
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 	adds r0, r5, #0
 	movs r1, #0
 	bl Obj0EC_BuildPage
 .L02050bcc:
 	adds r0, r4, #0
-	bl func_02014924
+	bl Oam_SetDefaultPriority
 .L02050bd2:
 	adds r0, r5, #0
 	adds r0, #0xb6
@@ -373,9 +373,9 @@ Obj0EC_State4: @ 0x02050dbc
 	cmp r0, #0
 	beq .L02050dd4
 	movs r0, #0
-	bl func_0201d31c
+	bl Music_SetPaused
 	movs r0, #1
-	bl func_0201e480
+	bl Sound_ResumeGroup
 .L02050dd4:
 	adds r0, r4, #0
 	adds r0, #0x88
@@ -519,9 +519,9 @@ Obj0EC_State7: @ 0x02050e94
 	strh r0, [r1]
 	bl NameTagList_HideAll
 	movs r0, #1
-	bl func_0201d31c
+	bl Music_SetPaused
 	movs r0, #1
-	bl func_0201e3d0
+	bl Sound_PauseGroup
 .L02050efe:
 	ldr r0, data_02050f8c @ =0x027e0be0
 	ldr r1, data_02050f90 @ =0x00000333
@@ -782,7 +782,7 @@ Obj0EC_State5: @ 0x02050f9c
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq .L0205111e
-	bl func_02047460
+	bl TrophyRace_GetReturnScene
 	adds r1, r0, #0
 	b .L0205114c
 .L0205111e:
@@ -934,7 +934,7 @@ Obj0EC_State5: @ 0x02050f9c
 	adds r0, r6, #0
 	bl sym_020e5c04
 .L0205123c:
-	bl func_02014f18
+	bl Oam_RequestFullRedraw
 	adds r0, r4, #0
 	adds r0, #0xb8
 	ldrb r0, [r0]
@@ -989,26 +989,26 @@ Obj0EC_State6: @ 0x0205129c
 	cmp r0, #0
 	beq .L020512b8
 	movs r0, #0
-	bl func_0200be2c
-	bl func_02009364
+	bl NetSession_SetDisconnectIsError
+	bl Net_Reset
 	ldr r0, data_02051378 @ =0x020d573d
 	movs r1, #0
 	strb r1, [r0]
 .L020512b8:
-	bl func_02009378
+	bl Net_IsIdle
 	cmp r0, #0
 	beq .L020512cc
 	ldr r0, data_0205137c @ =0x027e0b9c
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne .L020512cc
-	bl func_0200932c
+	bl Net_Shutdown
 .L020512cc:
 	ldr r0, data_0205137c @ =0x027e0b9c
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq .L020512da
-	bl func_02009378
+	bl Net_IsIdle
 	b .L020512e8
 .L020512da:
 	bl Net_IsConnected
@@ -1088,7 +1088,7 @@ Obj0EC_State6: @ 0x0205129c
 	ldm r3!, {r1, r2}
 	bl Object_SetState
 .L02051372:
-	bl func_0203ecf8
+	bl Game_ResetMatchState
 .L02051376:
 	pop {r3, r4, r5, pc}
 data_02051378: @ 0x02051378
@@ -1222,13 +1222,13 @@ Obj0F5_Init: @ 0x02051430
 	adds r0, #0x48
 	bl SpriteList_AddAt
 	str r0, [r5, #0x54]
-	bl func_02014e38
+	bl Oam_GetDefaultPriority
 	adds r3, r0, #0
 	adds r0, r5, #0
 	ldr r1, [r5, #0x54]
 	adds r0, #0x48
 	movs r2, #0x96
-	bl func_02013fcc
+	bl SpriteList_SetSpriteOrder
 	ldr r0, [r5, #0x24]
 	adds r1, r6, #0
 	str r0, [sp]
@@ -1492,7 +1492,7 @@ Obj0F3_Dtor: @ 0x020515fc
 	adds r0, #0x70
 	movs r1, #2
 	movs r2, #0x40
-	bl func_0208c6c0
+	bl __destroy_array
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
@@ -1572,7 +1572,7 @@ Obj0F3_DeletingDtor: @ 0x0205169c
 	adds r0, #0x70
 	movs r1, #2
 	movs r2, #0x40
-	bl func_0208c6c0
+	bl __destroy_array
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
@@ -1613,12 +1613,12 @@ Obj0F3_Vfunc20: @ 0x0205175c
 	adds r0, r5, #0
 	bl operator_delete
 .L02051778:
-	bl func_0201bdbc
-	bl func_0201bbdc
+	bl Mic_StopRecording
+	bl Mic_Close
 	ldr r0, data_02051794 @ =0x020d399c
 	movs r1, #0xa
 	ldrb r0, [r0]
-	bl func_0201d384
+	bl Music_MoveVolume
 	adds r0, r4, #0
 	bl Object_Destroy
 	pop {r3, r4, r5, pc}
@@ -2622,12 +2622,12 @@ Obj0F3_State3: @ 0x02051ef0
 .L02051f2a:
 	movs r0, #0
 	adds r1, r0, #0
-	bl func_0201d384
+	bl Music_MoveVolume
 	movs r0, #0x7d
 	lsls r0, r0, #6
 	lsls r1, r0, #1
-	bl func_0201bd10
-	bl func_0201bda0
+	bl Mic_StartRecording
+	bl Mic_GetRecordingBuffer
 	movs r2, #0
 	lsrs r1, r0, #0x14
 	lsls r2, r2, #0xc
@@ -2641,22 +2641,22 @@ Obj0F3_State3: @ 0x02051ef0
 	str r2, [r0]
 	ldr r0, [r4, #0x60]
 	movs r1, #1
-	bl func_02013030
+	bl Sprite_SetFrame
 	adds r0, r4, #0
 	movs r1, #0
 	bl Obj0F3_ClearWaveform
 .L02051f66:
-	bl func_0201c6ac
+	bl Mic_IsRecordingDone
 	cmp r0, #0
 	beq .L0205201e
-	bl func_0201be0c
+	bl Mic_TakeRecording
 	movs r1, #0x45
 	lsls r1, r1, #2
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	cmp r0, #0
 	beq .L02051f90
-	bl func_0201c5f8
+	bl SoundClip_Unpack
 	movs r1, #0x11
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -2719,10 +2719,10 @@ Obj0F3_State3: @ 0x02051ef0
 	ldr r0, data_020520a8 @ =0x020d399c
 	movs r1, #0xa
 	ldrb r0, [r0]
-	bl func_0201d384
+	bl Music_MoveVolume
 	ldr r0, [r4, #0x60]
 	movs r1, #0
-	bl func_02013030
+	bl Sprite_SetFrame
 	ldr r3, data_020520ac @ =0x0209bddc
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -2812,7 +2812,7 @@ Obj0F3_State4: @ 0x020520b0
 	beq .L02052138
 	movs r0, #0
 	adds r1, r0, #0
-	bl func_0201d384
+	bl Music_MoveVolume
 	movs r0, #0x41
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -2830,7 +2830,7 @@ Obj0F3_State4: @ 0x020520b0
 	ldr r2, data_0205221c @ =0x0000ffff
 	cmp r3, r2
 	bne .L02052110
-	bl func_02040f50
+	bl CustomSound_GetDefaultSE
 	movs r1, #1
 	lsls r1, r1, #0xc
 	movs r2, #3
@@ -2860,14 +2860,14 @@ Obj0F3_State4: @ 0x020520b0
 	ldr r0, [r4, r0]
 	lsls r1, r1, #0xc
 	movs r2, #3
-	bl func_0201dcd0
+	bl Sound_PlayWave
 	movs r1, #0x41
 	lsls r1, r1, #2
 	str r0, [r4, r1]
 .L02052130:
 	ldr r0, [r4, #0x5c]
 	movs r1, #1
-	bl func_02013030
+	bl Sprite_SetFrame
 .L02052138:
 	movs r0, #0x41
 	lsls r0, r0, #2
@@ -2893,10 +2893,10 @@ Obj0F3_State4: @ 0x020520b0
 	ldr r0, data_02052220 @ =0x020d399c
 	movs r1, #0x1e
 	ldrb r0, [r0]
-	bl func_0201d384
+	bl Music_MoveVolume
 	ldr r0, [r4, #0x5c]
 	movs r1, #0
-	bl func_02013030
+	bl Sprite_SetFrame
 	ldr r3, data_02052224 @ =0x0209be2c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -2932,7 +2932,7 @@ Obj0F3_State4: @ 0x020520b0
 	subs r0, #8
 	ldr r0, [r4, r0]
 	ldr r1, [r4, r1]
-	bl func_0201e0c8
+	bl Sound_SetVolume
 	movs r0, #0x43
 	lsls r0, r0, #2
 	movs r1, #1
@@ -2957,7 +2957,7 @@ Obj0F3_State4: @ 0x020520b0
 	subs r0, #8
 	ldr r0, [r4, r0]
 	ldr r1, [r4, r1]
-	bl func_0201e0c8
+	bl Sound_SetVolume
 	movs r0, #0x43
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
@@ -2996,14 +2996,14 @@ Obj0F3_LoadSavedSound: @ 0x02052228
 	ldr r1, data_02052258 @ =0x020d42f4
 	ldrh r1, [r1, r2]
 	add r2, sp, #0
-	bl func_02003d54
+	bl SaveFS_LoadRecordById
 	adds r4, r0, #0
-	bl func_0201c5f8
+	bl SoundClip_Unpack
 	movs r1, #0x11
 	lsls r1, r1, #4
 	str r0, [r5, r1]
 	adds r0, r4, #0
-	bl func_0200364c
+	bl SaveRecord_GetHeader
 	bl Heap_Free
 	pop {r3, r4, r5, pc}
 data_02052258: @ 0x02052258
@@ -3438,7 +3438,7 @@ Obj0F3_State9: @ 0x02052500
 	str r1, [r5, r0]
 .L020525a0:
 	movs r0, #2
-	bl func_0205f1e0
+	bl SaveDir_LoadChecked
 	movs r1, #1
 	lsls r1, r1, #8
 	ldr r1, [r5, r1]
@@ -3446,11 +3446,11 @@ Obj0F3_State9: @ 0x02052500
 	lsls r2, r1, #1
 	ldr r1, data_02052614 @ =0x020d42f4
 	ldrh r1, [r1, r2]
-	bl func_02003d84
+	bl SaveDir_FindById
 	ldr r1, [r4, #0xc]
 	lsls r0, r0, #5
 	adds r0, r1, r0
-	bl func_0205f190
+	bl SaveFS_BeginDeleteRecordChecked
 	movs r1, #0x46
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -3461,7 +3461,7 @@ Obj0F3_State9: @ 0x02052500
 	ldr r0, data_02052614 @ =0x020d42f4
 	strh r2, [r0, r1]
 	adds r0, r4, #0
-	bl func_02003900
+	bl SaveDir_Free
 	ldr r3, data_02052620 @ =0x0209be14
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
@@ -3509,10 +3509,10 @@ Obj0F3_State10: @ 0x02052628
 	movs r0, #0x46
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0205f1a4
+	bl SaveJob_PollChecked
 	cmp r0, #0
 	beq .L02052654
-	bl func_02003268
+	bl SaveFS_GetStatus
 	cmp r0, #2
 	bne .L02052654
 	movs r0, #0x46
@@ -3543,7 +3543,7 @@ Obj0F3_CopyRecording: @ 0x0205265c
 	ldrb r1, [r1]
 	cmp r1, #0
 	beq .L02052694
-	bl func_0201c4cc
+	bl SoundClip_GetTotalSize
 	movs r1, #0x11
 	adds r6, r0, #0
 	bl Heap_Alloc
@@ -3586,10 +3586,10 @@ Obj0EE_Ctor: @ 0x02052698
 	strh r1, [r0]
 	adds r0, r4, #0
 	adds r0, #0x68
-	bl func_020186c0
+	bl KeyRepeat_Ctor
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_020186c0
+	bl KeyRepeat_Ctor
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xb1
@@ -3695,7 +3695,7 @@ Obj0EE_Dtor: @ 0x02052798
 	adds r0, r4, #0
 	adds r0, #0x98
 	ldr r0, [r0]
-	bl func_020159a4
+	bl BgScreen_ClearPanel
 	adds r0, r4, #0
 	adds r0, #0x9c
 	ldr r0, [r0]
@@ -3741,7 +3741,7 @@ Obj0EE_DeletingDtor: @ 0x020527f8
 	adds r0, r4, #0
 	adds r0, #0x98
 	ldr r0, [r0]
-	bl func_020159a4
+	bl BgScreen_ClearPanel
 	adds r0, r4, #0
 	adds r0, #0x9c
 	ldr r0, [r0]
@@ -3788,7 +3788,7 @@ Obj0EE_DtorBase: @ 0x0205285c
 	adds r0, r4, #0
 	adds r0, #0x98
 	ldr r0, [r0]
-	bl func_020159a4
+	bl BgScreen_ClearPanel
 	adds r0, r4, #0
 	adds r0, #0x9c
 	ldr r0, [r0]
@@ -4288,7 +4288,7 @@ Obj0EE_State1: @ 0x02052bd0
 	ldr r1, [r1]
 	ldr r2, [r2]
 	ldr r3, [r3]
-	bl func_020158d4
+	bl BgScreen_DrawPanelBox
 	adds r0, r4, #0
 	ldr r3, data_02052c18 @ =0x0209bf10
 	movs r1, #1
@@ -4345,7 +4345,7 @@ Obj0EE_Paginate: @ 0x02052c34
 	adds r2, r5, #0
 	ldr r0, [sp]
 	adds r2, #0xa4
-	bl func_020159f8
+	bl WString_CtorSubst
 	str r0, [sp]
 	b .L02052c94
 .L02052c74:
@@ -4373,10 +4373,10 @@ Obj0EE_Paginate: @ 0x02052c34
 	subs r1, r2, r1
 	subs r1, #0x10
 	movs r2, #2
-	bl func_02015aa0
+	bl WString_WordWrap
 	ldr r0, [sp]
 	ldr r0, [r0]
-	bl func_02016360
+	bl WStr_CountLineBreaks
 	adds r4, r0, #0
 	movs r0, #2
 	bl Font_Get
@@ -4423,7 +4423,7 @@ Obj0EE_Paginate: @ 0x02052c34
 .L02052d12:
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl func_02016380
+	bl WStr_FindLineStart
 	adds r2, r0, #0
 	adds r0, r5, #0
 	adds r0, #0xc4
@@ -4492,7 +4492,7 @@ Obj0EE_CreatePageText: @ 0x02052d78
 	adds r1, r0, #0
 	adds r0, r4, #0
 	adds r2, #0xa4
-	bl func_020159f8
+	bl WString_CtorSubst
 	adds r4, r0, #0
 	b .L02052dc8
 .L02052daa:
@@ -4519,7 +4519,7 @@ Obj0EE_CreatePageText: @ 0x02052d78
 	subs r1, r2, r1
 	subs r1, #0x10
 	movs r2, #2
-	bl func_02015aa0
+	bl WString_WordWrap
 	adds r0, r5, #0
 	adds r0, #0xc3
 	ldrb r0, [r0]
@@ -4604,7 +4604,7 @@ Obj0EE_CreatePageText: @ 0x02052d78
 	ldr r0, [r0]
 	ldr r1, [sp, #0xc]
 	ldr r2, [sp, #8]
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 	adds r0, r5, #0
 	adds r0, #0x9c
 	ldr r0, [r0]
@@ -4647,7 +4647,7 @@ Obj0EE_CreatePageText: @ 0x02052d78
 	adds r0, #0x9c
 	ldr r0, [r0]
 	movs r1, #0
-	bl func_02012f80
+	bl Sprite_SetPriority
 	adds r0, r5, #0
 	adds r0, #0xb2
 	adds r5, #0x9c
@@ -4772,7 +4772,7 @@ Obj0EE_State2: @ 0x02052ef8
 	adds r0, #0x9c
 	ldr r0, [r0]
 	adds r0, #0x44
-	bl func_02015d7c
+	bl TextLayout_IsDone
 	cmp r0, #0
 	bne .L02052ff0
 	adds r0, r5, #0
@@ -4887,7 +4887,7 @@ Obj0EE_Hide: @ 0x02053070
 	adds r0, r4, #0
 	adds r0, #0x98
 	ldr r0, [r0]
-	bl func_020159a4
+	bl BgScreen_ClearPanel
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xbf
@@ -4933,7 +4933,7 @@ Obj0EE_Restore: @ 0x020530d0
 	ldr r1, [r1]
 	ldr r2, [r2]
 	ldr r3, [r3]
-	bl func_020158d4
+	bl BgScreen_DrawPanelBox
 	adds r0, r4, #0
 	movs r1, #1
 	adds r0, #0xbf
@@ -5003,7 +5003,7 @@ Obj0EE_State3: @ 0x02053174
 	adds r4, r0, #0
 	adds r0, #0x98
 	ldr r0, [r0]
-	bl func_020159a4
+	bl BgScreen_ClearPanel
 	ldr r3, data_0205318c @ =0x0209bf08
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -5116,7 +5116,7 @@ Obj047_Init: @ 0x02053234
 	adds r7, r0, #0
 	ldr r0, [r5, #0x14]
 	adds r1, r7, #0
-	bl func_0201f0fc
+	bl Placement_GetNextLinkCount
 	str r0, [r5, #0x48]
 	movs r0, #0
 	str r0, [r5, #0x50]
@@ -5141,7 +5141,7 @@ Obj047_Init: @ 0x02053234
 	ldr r0, [r5, #0x14]
 	adds r1, r4, #0
 	adds r2, r7, #0
-	bl func_0201f140
+	bl Placement_GetNextLink
 	ldr r1, [r5, #0x4c]
 	adds3 r4, r4, 1
 	str r0, [r1, r6]
@@ -5166,11 +5166,11 @@ Obj047_Init: @ 0x02053234
 	adds r0, r5, #0
 	adds r0, #0x5c
 	movs r1, #4
-	bl func_02019478
+	bl Collider_AddToMask
 	adds r0, r5, #0
 	adds r0, #0x5c
 	movs r1, #6
-	bl func_02019478
+	bl Collider_AddToMask
 	adds r0, r5, #0
 	adds r0, #0x98
 	asrs r1, r4, #0x1f
@@ -5194,7 +5194,7 @@ Obj047_Init: @ 0x02053234
 	adds r1, r5, #0
 	adds r0, #0x5c
 	adds r1, #0x20
-	bl func_0201945c
+	bl Collider_SetPosition
 	adds r0, r5, #0
 	adds r0, #0x84
 	ldr r1, [r0]
@@ -5414,7 +5414,7 @@ Obj047_Vfunc1C: @ 0x02053424
 	strh r0, [r5]
 	pop {r3, r4, r5, pc}
 .L0205348e:
-	bl func_0200e6a4
+	bl Object_HandleMessage
 	pop {r3, r4, r5, pc}
 
 	thumb_func_start Obj047_Dtor
@@ -5654,12 +5654,12 @@ Obj0F4_Init: @ 0x020535d4
 	adds r0, #0x5c
 	movs r1, #0x10
 	movs r2, #8
-	bl func_020186d0
+	bl KeyRepeat_Init
 	adds r0, r7, #0
 	adds r0, #0x6c
 	movs r1, #0x10
 	movs r2, #8
-	bl func_020186d0
+	bl KeyRepeat_Init
 	ldr r0, data_020536c8 @ =0x020d50e4
 	movs r1, #0
 	strb r1, [r0]
@@ -5736,25 +5736,25 @@ Obj0F4_Update: @ 0x020536d8
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq .L02053710
-	bl func_02040d08
+	bl Save_IsBusy
 	cmp r0, #0
 	bne .L02053710
 	ldr r0, data_0205372c @ =0x020d50e4
 	movs r1, #0
 	strb r1, [r0]
-	bl func_02040d1c
+	bl Save_WriteCurrentSlot
 .L02053710:
 	ldr r0, data_0205372c @ =0x020d50e4
 	ldrb r0, [r0, #1]
 	cmp r0, #0
 	beq .L0205372a
-	bl func_02040d08
+	bl Save_IsBusy
 	cmp r0, #0
 	bne .L0205372a
 	ldr r0, data_0205372c @ =0x020d50e4
 	movs r1, #0
 	strb r1, [r0, #1]
-	bl func_02040da0
+	bl Save_RequestWriteSystem
 .L0205372a:
 	pop {r4, pc}
 data_0205372c: @ 0x0205372c
@@ -6112,7 +6112,7 @@ Obj0F4_LayoutList: @ 0x02053928
 	blx r1
 	ldr r0, [sp, #0x14]
 	movs r1, #0
-	bl func_02012f80
+	bl Sprite_SetPriority
 	adds r1, r4, #0
 	ldr r0, [sp, #0x14]
 	adds r1, #0x80
@@ -6154,7 +6154,7 @@ Obj0F4_LayoutList: @ 0x02053928
 	bl SpriteList_AddTextAt
 	adds r7, r0, #0
 	movs r1, #0
-	bl func_02012f80
+	bl Sprite_SetPriority
 	adds r0, r7, #0
 	ldr r1, [r0]
 	ldr r1, [r1, #0x1c]
@@ -6217,7 +6217,7 @@ Obj0F4_LayoutList: @ 0x02053928
 	subs r1, #0xa
 	adds3 r2, r2, 3
 	movs r3, #0
-	bl func_02013548
+	bl Sprite_DrawAt
 .L02053aa2:
 	ldr r0, [sp, #0xc]
 	adds r2, r6, #4
@@ -6229,7 +6229,7 @@ Obj0F4_LayoutList: @ 0x02053928
 	lsls r0, r0, #4
 	ldr r0, [r1, r0]
 	movs r1, #0x1c
-	bl func_02013548
+	bl Sprite_DrawAt
 	ldr r0, [sp, #0x18]
 	bl ShopItem_IsAvailable
 	cmp r0, #0
@@ -6245,7 +6245,7 @@ Obj0F4_LayoutList: @ 0x02053928
 	movs r1, #0xcc
 	adds r2, r6, #0
 	movs r3, #0
-	bl func_02013548
+	bl Sprite_DrawAt
 	b .L02053b12
 .L02053ae2:
 	adds r0, r4, #0
@@ -6347,7 +6347,7 @@ Obj0F4_LayoutList: @ 0x02053928
 	ldrsb r0, [r2, r0]
 	movs r2, #0xf
 	adds r3, r1, #0
-	bl func_02014738
+	bl ObjPalette_RotateColors
 	ldr r0, data_02053c38 @ =0xfffff000
 	movs r3, #0x52
 	str r0, [sp]
@@ -6368,7 +6368,7 @@ Obj0F4_LayoutList: @ 0x02053928
 	movs r1, #0xd
 	adds r2, #0x11
 	lsls r3, r3, #0xc
-	bl func_020135a8
+	bl Sprite_DrawAtAffine
 	movs r1, #0xd1
 	movs r0, #1
 	lsls r0, r0, #0xc
@@ -6390,7 +6390,7 @@ Obj0F4_LayoutList: @ 0x02053928
 	ldr r0, [r5, r0]
 	ldr r3, data_02053c38 @ =0xfffff000
 	subs r2, #0xa
-	bl func_020135a8
+	bl Sprite_DrawAtAffine
 	movs r1, #0xd1
 	ldr r3, data_02053c38 @ =0xfffff000
 	adds r2, r1, #0
@@ -6410,7 +6410,7 @@ Obj0F4_LayoutList: @ 0x02053928
 	muls r4, r5, r4
 	adds r2, r2, r4
 	adds r2, #0x11
-	bl func_020135a8
+	bl Sprite_DrawAtAffine
 	add sp, #0x40
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -6469,7 +6469,7 @@ ShopItem_IsAvailable: @ 0x02053c40
 	pop {r4, pc}
 .L02053c88:
 	ldr r0, data_02053cc0 @ =0x020d3de8
-	bl func_020401b4
+	bl Progress_HasFlag4000OrA2Started
 	pop {r4, pc}
 .L02053c90:
 	ldr r0, data_02053cc0 @ =0x020d3de8
@@ -6559,7 +6559,7 @@ ShopItem_IsOwned: @ 0x02053d14
 	b .L02053d5a
 .L02053d32:
 	ldr r0, data_02053d6c @ =0x020d3de8
-	bl func_020401b4
+	bl Progress_HasFlag4000OrA2Started
 	pop {r3, pc}
 .L02053d3a:
 	movs r1, #2
@@ -7149,7 +7149,7 @@ Obj0F4_State3: @ 0x02054160
 	adds r0, r4, #0
 	movs r1, #0xd8
 	movs r2, #2
-	bl func_02015aa0
+	bl WString_WordWrap
 	ldr r0, data_020544b4 @ =0x027e0bb4
 	ldr r1, [r4]
 	ldr r0, [r0]
@@ -7238,13 +7238,13 @@ Obj0F4_State3: @ 0x02054160
 	blx r3
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_02012f80
+	bl Sprite_SetPriority
 	movs r0, #0x53
 	lsls r0, r0, #2
 	str r4, [r5, r0]
 	ldr r0, [r4, #0x54]
 	movs r1, #0
-	bl func_020448f4
+	bl TextFrame_GetAssetForWidth
 	adds r1, r0, #0
 	movs r0, #0x8d
 	str r0, [sp]
@@ -7288,13 +7288,13 @@ Obj0F4_State3: @ 0x02054160
 	blx r3
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_02012f80
+	bl Sprite_SetPriority
 	movs r0, #0x15
 	lsls r0, r0, #4
 	str r4, [r5, r0]
 	ldr r0, [r4, #0x54]
 	movs r1, #0
-	bl func_020448f4
+	bl TextFrame_GetAssetForWidth
 	adds r1, r0, #0
 	movs r0, #0x8d
 	str r0, [sp]
@@ -7334,12 +7334,12 @@ Obj0F4_State3: @ 0x02054160
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
 	movs r1, #0
-	bl func_02012f80
+	bl Sprite_SetPriority
 	movs r0, #0x5b
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
 	movs r1, #0
-	bl func_02012f80
+	bl Sprite_SetPriority
 	movs r1, #0
 	movs r0, #0x67
 	mvns r1, r1
@@ -7865,7 +7865,7 @@ YesNoPrompt_Update: @ 0x020546bc
 	ldr r0, [r4, #0x18]
 	movs r1, #0x80
 	subs r2, r2, r3
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 	b .L02054768
 .L02054756:
 	ldr r2, [r4, #0x38]
@@ -7930,10 +7930,10 @@ YesNoPrompt_Update: @ 0x020546bc
 	cmp r0, #0
 	beq .L02054870
 	ldr r0, [r4, #0x1c]
-	bl Sprite_GetScaledWidth
+	bl TextSprite_GetScaledWidth
 	adds r5, r0, #0
 	ldr r0, [r4, #0x1c]
-	bl Sprite_GetScaledHeight
+	bl TextSprite_GetScaledHeight
 	asrs r3, r0, #1
 	asrs r0, r5, #1
 	adds3 r0, r0, 5
@@ -7966,10 +7966,10 @@ YesNoPrompt_Update: @ 0x020546bc
 	ldr r0, [r4, #0x20]
 	cmp r0, #0
 	beq .L020548a8
-	bl Sprite_GetScaledWidth
+	bl TextSprite_GetScaledWidth
 	adds r5, r0, #0
 	ldr r0, [r4, #0x20]
-	bl Sprite_GetScaledHeight
+	bl TextSprite_GetScaledHeight
 	asrs r3, r0, #1
 	asrs r0, r5, #1
 	adds3 r0, r0, 5
@@ -8033,10 +8033,10 @@ YesNoPrompt_Update: @ 0x020546bc
 	ldr r1, [r4, #0x24]
 	cmp r1, r0
 	bne .L020548f6
-	bl Sprite_GetScaledWidth
+	bl TextSprite_GetScaledWidth
 	adds r5, r0, #0
 	ldr r0, [r4, #0x1c]
-	bl Sprite_GetScaledHeight
+	bl TextSprite_GetScaledHeight
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r0, #0x48
@@ -8069,10 +8069,10 @@ YesNoPrompt_Update: @ 0x020546bc
 	ldr r0, [r4, #0x20]
 	cmp r1, r0
 	bne .L02054920
-	bl Sprite_GetScaledWidth
+	bl TextSprite_GetScaledWidth
 	adds r5, r0, #0
 	ldr r0, [r4, #0x20]
-	bl Sprite_GetScaledHeight
+	bl TextSprite_GetScaledHeight
 	adds r2, r0, #0
 	str r2, [sp]
 	adds r0, r4, #0
@@ -8157,7 +8157,7 @@ YesNoPrompt_Update: @ 0x020546bc
 	ldr r0, [r4, #0x18]
 	movs r1, #0x80
 	subs r2, r2, r3
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 	b .L020549ca
 .L020549b8:
 	ldr r2, [r4, #0x38]
@@ -8208,10 +8208,10 @@ YesNoPrompt_SetMessage: @ 0x020549fc
 	add r0, sp, #8
 	movs r1, #0xa0
 	movs r2, #5
-	bl func_02015aa0
+	bl WString_WordWrap
 	ldr r0, [sp, #8]
 	movs r1, #5
-	bl func_020162bc
+	bl Text_GetHeight
 	adds r6, r0, #0
 	adds r1, r6, #0
 	adds r1, #0x38

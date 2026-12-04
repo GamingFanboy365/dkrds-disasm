@@ -18,10 +18,10 @@ AnimPlayer_Init: @ 0x02004040
 	bx r3
 	.byte 0xc0, 0x46
 data_0200405c: @ 0x0200405c
-	.word func_02004060
+	.word AnimPlayer_SetNodeCallback
 
-	thumb_func_start func_02004060
-func_02004060: @ 0x02004060
+	thumb_func_start AnimPlayer_SetNodeCallback
+AnimPlayer_SetNodeCallback: @ 0x02004060
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -53,7 +53,7 @@ func_02004060: @ 0x02004060
 	adds r0, #0x18
 	adds r1, r6, #0
 	adds r2, r7, #0
-	bl func_02004490
+	bl AnimTrack_SetNodeCallback
 	movs r0, #0xaa
 	ldrsb r0, [r5, r0]
 	adds3 r4, r4, 1
@@ -62,8 +62,8 @@ func_02004060: @ 0x02004060
 .L020040a6:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_020040a8
-func_020040a8: @ 0x020040a8
+	thumb_func_start AnimPlayer_ApplyNodeMask
+AnimPlayer_ApplyNodeMask: @ 0x020040a8
 	push {r4, r5, r6, r7}
 	movs r1, #0xaa
 	ldrsb r1, [r0, r1]
@@ -99,8 +99,8 @@ func_020040a8: @ 0x020040a8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020040e4
-func_020040e4: @ 0x020040e4
+	thumb_func_start AnimPlayer_SetNodeMaskBit
+AnimPlayer_SetNodeMaskBit: @ 0x020040e4
 	adds r2, r0, #0
 	adds r2, #0xb4
 	ldr r3, [r2]
@@ -114,10 +114,10 @@ func_020040e4: @ 0x020040e4
 	bx r3
 	.byte 0xc0, 0x46
 data_020040fc: @ 0x020040fc
-	.word func_020040a8
+	.word AnimPlayer_ApplyNodeMask
 
-	thumb_func_start func_02004100
-func_02004100: @ 0x02004100
+	thumb_func_start AnimPlayer_ResetNodeMask
+AnimPlayer_ResetNodeMask: @ 0x02004100
 	movs r2, #0
 	adds r1, r0, #0
 	ldr r3, data_02004110 @ =0x020040a9
@@ -127,10 +127,10 @@ func_02004100: @ 0x02004100
 	bx r3
 	.byte 0xc0, 0x46
 data_02004110: @ 0x02004110
-	.word func_020040a8
+	.word AnimPlayer_ApplyNodeMask
 
-	thumb_func_start func_02004114
-func_02004114: @ 0x02004114
+	thumb_func_start AnimPlayer_GetLatestTimer
+AnimPlayer_GetLatestTimer: @ 0x02004114
 	movs r1, #0xab
 	ldrsb r2, [r0, r1]
 	movs r1, #0xaa
@@ -150,8 +150,8 @@ func_02004114: @ 0x02004114
 	adds r0, #0x18
 	bx lr
 
-	thumb_func_start func_02004134
-func_02004134: @ 0x02004134
+	thumb_func_start AnimPlayer_PopOldestTrack
+AnimPlayer_PopOldestTrack: @ 0x02004134
 	movs r1, #0xaa
 	ldrsb r1, [r0, r1]
 	cmp r1, #0
@@ -207,14 +207,14 @@ AnimPlayer_Play: @ 0x02004160
 	cmp r0, #3
 	bne .L02004198
 	adds r0, r5, #0
-	bl func_02004134
+	bl AnimPlayer_PopOldestTrack
 .L02004198:
 	cmp r6, #0
 	bne .L020041a6
 	movs r1, #0xaa
 	ldrsb r1, [r5, r1]
 	adds r0, r5, #0
-	bl func_0200443c
+	bl AnimPlayer_DropOldest
 .L020041a6:
 	movs r0, #0xab
 	ldrsb r1, [r5, r0]
@@ -234,7 +234,7 @@ AnimPlayer_Play: @ 0x02004160
 	adds r0, r4, #0
 	adds r0, #0x18
 	adds r1, r7, #0
-	bl func_02004478
+	bl AnimTrack_SetClip
 	ldr r0, [sp, #0x18]
 	adds r1, r5, #0
 	str r0, [r4, #0x10]
@@ -247,7 +247,7 @@ AnimPlayer_Play: @ 0x02004160
 	ldr r1, [r1]
 	ldr r2, [r2]
 	adds r0, #0x18
-	bl func_02004490
+	bl AnimTrack_SetNodeCallback
 	adds r0, r5, #0
 	adds r0, #0xb4
 	ldr r0, [r0]
@@ -298,8 +298,8 @@ AnimPlayer_PlayId: @ 0x0200421c
 	add sp, #8
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_02004244
-func_02004244: @ 0x02004244
+	thumb_func_start AnimPlayer_SamplePose
+AnimPlayer_SamplePose: @ 0x02004244
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -394,7 +394,7 @@ func_02004244: @ 0x02004244
 	ldr r2, [sp, #4]
 	adds r0, r4, #0
 	adds r1, r7, #0
-	bl func_02004498
+	bl Pose_Blend
 	ldr r0, [sp, #0x10]
 	cmp r4, r0
 	beq .L0200430c
@@ -407,8 +407,8 @@ func_02004244: @ 0x02004244
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02004318
-func_02004318: @ 0x02004318
+	thumb_func_start AnimPlayer_AdvanceWithMode
+AnimPlayer_AdvanceWithMode: @ 0x02004318
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #0xab
@@ -507,7 +507,7 @@ func_02004318: @ 0x02004318
 	str r2, [r1]
 	str r0, [r1, #4]
 	adds r0, r5, #0
-	bl func_02004134
+	bl AnimPlayer_PopOldestTrack
 .L020043ce:
 	pop {r3, r4, r5, r6, r7, pc}
 
@@ -534,7 +534,7 @@ AnimPlayer_Advance: @ 0x020043d0
 	ldr r2, [r2, #0x14]
 	bx r3
 data_020043f4: @ 0x020043f4
-	.word func_02004318
+	.word AnimPlayer_AdvanceWithMode
 
 	thumb_func_start AnimPlayer_IsFinished
 AnimPlayer_IsFinished: @ 0x020043f8
@@ -557,8 +557,8 @@ AnimPlayer_IsFinished: @ 0x020043f8
 	ldrh r0, [r0, #0x1c]
 	bx lr
 
-	thumb_func_start func_02004418
-func_02004418: @ 0x02004418
+	thumb_func_start AnimPlayer_ClearFinished
+AnimPlayer_ClearFinished: @ 0x02004418
 	movs r1, #0xab
 	ldrsb r2, [r0, r1]
 	movs r1, #0xaa
@@ -580,8 +580,8 @@ func_02004418: @ 0x02004418
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200443c
-func_0200443c: @ 0x0200443c
+	thumb_func_start AnimPlayer_DropOldest
+AnimPlayer_DropOldest: @ 0x0200443c
 	push {r4, r5, r6, r7}
 	movs r2, #0xab
 	ldrsb r3, [r0, r2]
@@ -615,33 +615,33 @@ func_0200443c: @ 0x0200443c
 	pop {r4, r5, r6, r7}
 	bx lr
 
-	thumb_func_start func_02004474
-func_02004474: @ 0x02004474
+	thumb_func_start Anim_ResetStub
+Anim_ResetStub: @ 0x02004474
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02004478
-func_02004478: @ 0x02004478
+	thumb_func_start AnimTrack_SetClip
+AnimTrack_SetClip: @ 0x02004478
 	push {r4, lr}
 	adds r4, r0, #0
 	str r1, [r4, #0x10]
 	ldr r1, [r1, #0x1c]
-	bl func_02003ec4
+	bl AnimTimer_Init
 	movs r1, #0
 	adds r0, r4, #0
 	adds r2, r1, #0
-	bl func_02004490
+	bl AnimTrack_SetNodeCallback
 	pop {r4, pc}
 
-	thumb_func_start func_02004490
-func_02004490: @ 0x02004490
+	thumb_func_start AnimTrack_SetNodeCallback
+AnimTrack_SetNodeCallback: @ 0x02004490
 	str r1, [r0, #0x14]
 	str r2, [r0, #0x18]
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02004498
-func_02004498: @ 0x02004498
+	thumb_func_start Pose_Blend
+Pose_Blend: @ 0x02004498
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, [sp, #0x18]
@@ -657,7 +657,7 @@ func_02004498: @ 0x02004498
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl func_02010b34
+	bl Mtx43_Lerp
 	adds r0, r7, #0
 	adds r6, #0x30
 	adds r4, #0x30
@@ -668,8 +668,8 @@ func_02004498: @ 0x02004498
 .L020044c6:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_020044c8
-func_020044c8: @ 0x020044c8
+	thumb_func_start AnimClip_GetParentTable
+AnimClip_GetParentTable: @ 0x020044c8
 	ldr r1, [r0, #0x10]
 	adds r0, r0, r1
 	bx lr
@@ -697,7 +697,7 @@ World_Init: @ 0x020044d0
 	ldr r1, [r5, #4]
 	adds r0, r4, #0
 	adds r1, #8
-	bl func_02016a4c
+	bl TextureBundle_GetNameHashes
 	movs r6, #1
 	cmp r7, #1
 	ble .L02004522
@@ -725,7 +725,7 @@ World_Init: @ 0x020044d0
 	movs r1, #4
 	movs r3, #7
 	str r2, [sp]
-	bl func_0201fd3c
+	bl Heap_AllocRemaining
 	adds r7, r0, #0
 	ldr r0, [sp, #4]
 	movs r4, #0
@@ -748,7 +748,7 @@ World_Init: @ 0x020044d0
 	adds r0, r5, #0
 	movs r2, #1
 	adds r3, r7, #0
-	bl func_02004adc
+	bl World_BuildSegmentDL
 	str r0, [r6, #0x20]
 	ldr r0, [sp, #4]
 	adds3 r4, r4, 1
@@ -762,8 +762,8 @@ World_Init: @ 0x020044d0
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02004584
-func_02004584: @ 0x02004584
+	thumb_func_start World_Shutdown
+World_Shutdown: @ 0x02004584
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r0, [r6]
@@ -777,7 +777,7 @@ func_02004584: @ 0x02004584
 	ldr r0, [r6, #4]
 	adds r1, r7, #0
 	ldr r0, [r0, r5]
-	bl func_02016af4
+	bl Texture_Release
 	ldr r0, [r6]
 	adds3 r4, r4, 1
 	ldr r0, [r0, #0x18]
@@ -791,8 +791,8 @@ func_02004584: @ 0x02004584
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020045b8
-func_020045b8: @ 0x020045b8
+	thumb_func_start World_CallGetSegmentCount
+World_CallGetSegmentCount: @ 0x020045b8
 	ldr r3, data_020045c0 @ =0x02007771
 	ldr r0, [r0]
 	bx r3
@@ -800,8 +800,8 @@ func_020045b8: @ 0x020045b8
 data_020045c0: @ 0x020045c0
 	.word World_GetSegmentCount
 
-	thumb_func_start func_020045c4
-func_020045c4: @ 0x020045c4
+	thumb_func_start World_IsSegmentVisibleFrom
+World_IsSegmentVisibleFrom: @ 0x020045c4
 	push {r4, lr}
 	ldr r0, [r0]
 	adds r4, r2, #0
@@ -826,15 +826,15 @@ func_020045c4: @ 0x020045c4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020045f0
-func_020045f0: @ 0x020045f0
+	thumb_func_start World_GetMinY
+World_GetMinY: @ 0x020045f0
 	ldr r0, [r0]
 	ldr r0, [r0, #0x2c]
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020045f8
-func_020045f8: @ 0x020045f8
+	thumb_func_start World_GetSegmentIndexAt
+World_GetSegmentIndexAt: @ 0x020045f8
 	push {r3, lr}
 	sub sp, #0x10
 	movs r3, #1
@@ -852,11 +852,11 @@ func_020045f8: @ 0x020045f8
 	add sp, #0x10
 	pop {r3, pc}
 
-	thumb_func_start func_02004618
-func_02004618: @ 0x02004618
+	thumb_func_start World_GetVisibilityAt
+World_GetVisibilityAt: @ 0x02004618
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020045f8
+	bl World_GetSegmentIndexAt
 	adds r1, r0, #0
 	movs r0, #0
 	mvns r0, r0
@@ -870,8 +870,8 @@ func_02004618: @ 0x02004618
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02004638
-func_02004638: @ 0x02004638
+	thumb_func_start World_GetSegmentBox
+World_GetSegmentBox: @ 0x02004638
 	push {r4, lr}
 	ldr r0, [r0]
 	adds r4, r2, #0
@@ -1045,7 +1045,7 @@ Segment_Draw: @ 0x0200465c
 	str r2, [sp, #0x3c]
 	add r0, r0, r2, lsl #3
 	ldr r0, [r0, #4]
-	blx func_020162e0
+	blx TexEntry_GetDrawParams
 	ldr r1, [sp, #0x74]
 	ldr r0, [sp, #0x50]
 	mov r2, #0
@@ -1201,8 +1201,8 @@ data_02004ad4: @ 0x02004ad4
 data_02004ad8: @ 0x02004ad8
 	.word 0x000003ff
 
-	thumb_func_start func_02004adc
-func_02004adc: @ 0x02004adc
+	thumb_func_start World_BuildSegmentDL
+World_BuildSegmentDL: @ 0x02004adc
 	push {r4, r5, lr}
 	sub sp, #0x14
 	ldr r2, [sp, #0x20]
@@ -1221,16 +1221,16 @@ func_02004adc: @ 0x02004adc
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02004b04
-func_02004b04: @ 0x02004b04
+	thumb_func_start World_GetSegmentDLSize
+World_GetSegmentDLSize: @ 0x02004b04
 	push {r3, lr}
 	ldr r0, [r0]
 	bl World_GetSegment
 	ldr r0, [r0, #0x20]
 	pop {r3, pc}
 
-	thumb_func_start func_02004b10
-func_02004b10: @ 0x02004b10
+	thumb_func_start Face_SwapPackedIndices
+Face_SwapPackedIndices: @ 0x02004b10
 	ldr r1, data_02004b24 @ =0x000003ff
 	lsrs r2, r0, #0x14
 	ands r2, r1
@@ -1246,24 +1246,24 @@ data_02004b24: @ 0x02004b24
 data_02004b28: @ 0x02004b28
 	.word 0xc00ffc00
 
-	thumb_func_start func_02004b2c
-func_02004b2c: @ 0x02004b2c
+	thumb_func_start Face_FlipWinding
+Face_FlipWinding: @ 0x02004b2c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
-	bl func_02004b10
+	bl Face_SwapPackedIndices
 	str r0, [r4, #8]
 	ldr r0, [r4, #0x10]
-	bl func_02004b10
+	bl Face_SwapPackedIndices
 	str r0, [r4, #0x10]
 	ldr r0, [r4, #0xc]
-	bl func_02004b10
+	bl Face_SwapPackedIndices
 	str r0, [r4, #0xc]
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02004b4c
-func_02004b4c: @ 0x02004b4c
+	thumb_func_start Face_ComputeNormal
+Face_ComputeNormal: @ 0x02004b4c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x50
 	adds r5, r0, #0
@@ -1453,8 +1453,8 @@ data_02004cc0: @ 0x02004cc0
 data_02004cc4: @ 0x02004cc4
 	.word 0x1fffffff
 
-	thumb_func_start func_02004cc8
-func_02004cc8: @ 0x02004cc8
+	thumb_func_start Segment_ComputeBounds
+Segment_ComputeBounds: @ 0x02004cc8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x30
 	adds r5, r0, #0
@@ -1549,8 +1549,8 @@ func_02004cc8: @ 0x02004cc8
 data_02004d84: @ 0x02004d84
 	.word 0x7fffffff
 
-	thumb_func_start func_02004d88
-func_02004d88: @ 0x02004d88
+	thumb_func_start BgScreen_Ctor
+BgScreen_Ctor: @ 0x02004d88
 	movs r2, #0
 	adds r3, r0, #0
 	adds r1, r2, #0
@@ -1592,7 +1592,7 @@ BgScreen_CreateLayers: @ 0x02004da8
 	tst r0, r1
 	beq .L02004e44
 	movs r0, #0x2d
-	bl func_0201fd90
+	bl Heap_TagStub
 	ldrb r0, [r6]
 	movs r1, #0x80
 	tst r1, r0
@@ -1763,8 +1763,8 @@ BgScreen_DestroyLayers: @ 0x02004ee4
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02004f08
-func_02004f08: @ 0x02004f08
+	thumb_func_start BgScreen_UpdateLayers
+BgScreen_UpdateLayers: @ 0x02004f08
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	movs r4, #0
@@ -1805,8 +1805,8 @@ BgScreen_WriteScroll: @ 0x02004f2c
 	blt .L02004f32
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_02004f48
-func_02004f48: @ 0x02004f48
+	thumb_func_start BgScreen_GetBgLayer
+BgScreen_GetBgLayer: @ 0x02004f48
 	lsls r1, r1, #2
 	adds r0, r0, r1
 	ldr r0, [r0, #4]
@@ -1861,8 +1861,8 @@ BgLayer_DeletingDtor: @ 0x02004f80
 data_02004f98: @ 0x02004f98
 	.word data_02093194
 
-	thumb_func_start func_02004f9c
-func_02004f9c: @ 0x02004f9c
+	thumb_func_start BgLayer_DtorBase
+BgLayer_DtorBase: @ 0x02004f9c
 	push {r4, lr}
 	ldr r1, data_02004fb0 @ =0x02093194
 	adds r4, r0, #0
@@ -2017,7 +2017,7 @@ BgLayer_Setup: @ 0x02004fb4
 	blx r1
 	ldrb r1, [r4, #5]
 	adds r0, r4, #0
-	bl func_02005384
+	bl BgLayer_SetPriority
 	movs r0, #0x61
 	movs r1, #0
 	lsls r0, r0, #2
@@ -2026,8 +2026,8 @@ BgLayer_Setup: @ 0x02004fb4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020050c8
-func_020050c8: @ 0x020050c8
+	thumb_func_start BgLayer_CalcScroll
+BgLayer_CalcScroll: @ 0x020050c8
 	push {r3, r4}
 	ldr r3, [r0, #0x14]
 	muls r3, r1, r3
@@ -2059,7 +2059,7 @@ func_020050c8: @ 0x020050c8
 BgLayer_Update: @ 0x020050fc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020050c8
+	bl BgLayer_CalcScroll
 	movs r0, #0x61
 	lsls r0, r0, #2
 	ldrb r0, [r4, r0]
@@ -2070,7 +2070,7 @@ BgLayer_Update: @ 0x020050fc
 	ldr r1, [r1, #0x30]
 	blx r1
 	adds r0, r4, #0
-	bl func_020058d0
+	bl BgLayer_DrawFullScreen
 	pop {r4, pc}
 .L0200511e:
 	adds r0, r4, #0
@@ -2079,8 +2079,8 @@ BgLayer_Update: @ 0x020050fc
 	blx r1
 	pop {r4, pc}
 
-	thumb_func_start func_02005128
-func_02005128: @ 0x02005128
+	thumb_func_start BgLayer_StreamTiles
+BgLayer_StreamTiles: @ 0x02005128
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	movs r1, #0
@@ -2400,19 +2400,19 @@ data_02005368: @ 0x02005368
 data_0200536c: @ 0x0200536c
 	.word 0x0400101c
 
-	thumb_func_start func_02005370
-func_02005370: @ 0x02005370
+	thumb_func_start BgLayer_SetScrollOffset
+BgLayer_SetScrollOffset: @ 0x02005370
 	push {r4, lr}
 	adds r4, r0, #0
 	strh r1, [r4, #0x18]
 	strh r2, [r4, #0x1a]
-	bl func_020050c8
+	bl BgLayer_CalcScroll
 	adds r0, r4, #0
-	bl func_020058d0
+	bl BgLayer_DrawFullScreen
 	pop {r4, pc}
 
-	thumb_func_start func_02005384
-func_02005384: @ 0x02005384
+	thumb_func_start BgLayer_SetPriority
+BgLayer_SetPriority: @ 0x02005384
 	push {r3, r4}
 	ldr r2, [r0, #0x50]
 	cmp r2, #0
@@ -2610,11 +2610,11 @@ BgLayer_UploadTiles: @ 0x020054c0
 	cmp r2, #0x20
 	bne .L020054ee
 	movs r2, #0xf
-	bl VramPool_Load
+	bl VramPool_AllocAligned
 	b .L020054f4
 .L020054ee:
 	movs r2, #0x10
-	bl VramPool_Load
+	bl VramPool_AllocAligned
 .L020054f4:
 	str r0, [r4, #0x2c]
 	ldr r1, [r4, #0x2c]
@@ -2640,7 +2640,7 @@ BgLayer_UploadTiles: @ 0x020054c0
 	ldr r2, [r4, #0x2c]
 	adds r0, r4, #0
 	muls r3, r5, r3
-	bl func_020055a0
+	bl BgLayer_LoadChar
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
@@ -2702,13 +2702,13 @@ BgLayer_FreeVram: @ 0x02005530
 .L0200559e:
 	pop {r4, pc}
 
-	thumb_func_start func_020055a0
-func_020055a0: @ 0x020055a0
+	thumb_func_start BgLayer_LoadChar
+BgLayer_LoadChar: @ 0x020055a0
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	adds r4, r2, #0
 	adds r6, r3, #0
-	bl func_020055b8
+	bl BgLayer_GetLoadCharFunc
 	adds r3, r0, #0
 	adds r0, r5, #0
 	adds r1, r4, #0
@@ -2716,8 +2716,8 @@ func_020055a0: @ 0x020055a0
 	blx r3
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_020055b8
-func_020055b8: @ 0x020055b8
+	thumb_func_start BgLayer_GetLoadCharFunc
+BgLayer_GetLoadCharFunc: @ 0x020055b8
 	ldr r1, [r0, #0x50]
 	cmp r1, #0
 	beq .L020055c4
@@ -3015,8 +3015,8 @@ data_020057cc: @ 0x020057cc
 data_020057d0: @ 0x020057d0
 	.word 0x0400100e
 
-	thumb_func_start func_020057d4
-func_020057d4: @ 0x020057d4
+	thumb_func_start BgLayer_CalcEdgeTiles
+BgLayer_CalcEdgeTiles: @ 0x020057d4
 	push {r4, lr}
 	movs r1, #0x5f
 	adds r4, r0, #0
@@ -3140,8 +3140,8 @@ func_020057d4: @ 0x020057d4
 	str r0, [r4, r2]
 	pop {r4, pc}
 
-	thumb_func_start func_020058d0
-func_020058d0: @ 0x020058d0
+	thumb_func_start BgLayer_DrawFullScreen
+BgLayer_DrawFullScreen: @ 0x020058d0
 	push {r3, r4, r5, r6, r7, lr}
 	movs r1, #6
 	adds r5, r0, #0
@@ -3203,8 +3203,8 @@ func_020058d0: @ 0x020058d0
 .L02005942:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02005944
-func_02005944: @ 0x02005944
+	thumb_func_start BgLayer_BuildTopRow
+BgLayer_BuildTopRow: @ 0x02005944
 	push {r4, lr}
 	sub sp, #8
 	movs r3, #0x66
@@ -3224,20 +3224,20 @@ func_02005944: @ 0x02005944
 	ldr r1, [r4, r1]
 	ldr r2, [r4, r2]
 	ldr r3, [r4, r3]
-	bl func_02005c6c
+	bl BgLayer_BuildRow
 	movs r2, #0x5d
 	lsls r2, r2, #2
 	ldr r1, [r4, r2]
 	adds3 r2, r2, 4
 	ldr r2, [r4, r2]
 	adds r0, r4, #0
-	bl func_02005fcc
+	bl BgLayer_GetScreenEntryPtr
 	str r0, [r4, #0x54]
 	add sp, #8
 	pop {r4, pc}
 
-	thumb_func_start func_02005984
-func_02005984: @ 0x02005984
+	thumb_func_start BgLayer_BuildBottomRow
+BgLayer_BuildBottomRow: @ 0x02005984
 	push {r4, lr}
 	sub sp, #8
 	movs r3, #0x66
@@ -3257,7 +3257,7 @@ func_02005984: @ 0x02005984
 	ldr r1, [r4, r1]
 	ldr r2, [r4, r2]
 	ldr r3, [r4, r3]
-	bl func_02005c6c
+	bl BgLayer_BuildRow
 	movs r3, #0x5d
 	lsls r3, r3, #2
 	adds r2, r3, #4
@@ -3269,14 +3269,14 @@ func_02005984: @ 0x02005984
 	lsls r3, r3, #3
 	adds r0, r4, #0
 	adds r2, r2, r3
-	bl func_02005fcc
+	bl BgLayer_GetScreenEntryPtr
 	str r0, [r4, #0x54]
 	add sp, #8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020059d0
-func_020059d0: @ 0x020059d0
+	thumb_func_start BgLayer_BuildLeftColumn
+BgLayer_BuildLeftColumn: @ 0x020059d0
 	push {r4, lr}
 	sub sp, #8
 	movs r3, #0x66
@@ -3296,20 +3296,20 @@ func_020059d0: @ 0x020059d0
 	ldr r1, [r4, r1]
 	ldr r2, [r4, r2]
 	ldr r3, [r4, r3]
-	bl func_02005d5c
+	bl BgLayer_BuildColumn
 	movs r2, #0x5d
 	lsls r2, r2, #2
 	ldr r1, [r4, r2]
 	adds3 r2, r2, 4
 	ldr r2, [r4, r2]
 	adds r0, r4, #0
-	bl func_02005fcc
+	bl BgLayer_GetScreenEntryPtr
 	str r0, [r4, #0x58]
 	add sp, #8
 	pop {r4, pc}
 
-	thumb_func_start func_02005a10
-func_02005a10: @ 0x02005a10
+	thumb_func_start BgLayer_BuildRightColumn
+BgLayer_BuildRightColumn: @ 0x02005a10
 	push {r4, lr}
 	sub sp, #8
 	movs r3, #0x67
@@ -3328,7 +3328,7 @@ func_02005a10: @ 0x02005a10
 	ldr r1, [r4, r1]
 	ldr r2, [r4, r2]
 	ldr r3, [r4, r3]
-	bl func_02005d5c
+	bl BgLayer_BuildColumn
 	movs r2, #0x5d
 	lsls r2, r2, #2
 	adds r3, r2, #0
@@ -3341,14 +3341,14 @@ func_02005a10: @ 0x02005a10
 	ldr r2, [r4, r2]
 	adds r0, r4, #0
 	adds r1, r1, r3
-	bl func_02005fcc
+	bl BgLayer_GetScreenEntryPtr
 	str r0, [r4, #0x58]
 	add sp, #8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02005a5c
-func_02005a5c: @ 0x02005a5c
+	thumb_func_start BgLayer_StepUp
+BgLayer_StepUp: @ 0x02005a5c
 	push {r3, r4}
 	movs r3, #0x1a
 	lsls r3, r3, #4
@@ -3418,8 +3418,8 @@ func_02005a5c: @ 0x02005a5c
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start func_02005ae0
-func_02005ae0: @ 0x02005ae0
+	thumb_func_start BgLayer_StepDown
+BgLayer_StepDown: @ 0x02005ae0
 	push {r3, r4}
 	movs r3, #0x1a
 	lsls r3, r3, #4
@@ -3489,8 +3489,8 @@ func_02005ae0: @ 0x02005ae0
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start func_02005b64
-func_02005b64: @ 0x02005b64
+	thumb_func_start BgLayer_StepLeft
+BgLayer_StepLeft: @ 0x02005b64
 	push {r3, r4}
 	movs r3, #0x66
 	lsls r3, r3, #2
@@ -3560,8 +3560,8 @@ func_02005b64: @ 0x02005b64
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start func_02005be8
-func_02005be8: @ 0x02005be8
+	thumb_func_start BgLayer_StepRight
+BgLayer_StepRight: @ 0x02005be8
 	push {r3, r4}
 	movs r3, #0x66
 	lsls r3, r3, #2
@@ -3631,8 +3631,8 @@ func_02005be8: @ 0x02005be8
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start func_02005c6c
-func_02005c6c: @ 0x02005c6c
+	thumb_func_start BgLayer_BuildRow
+BgLayer_BuildRow: @ 0x02005c6c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, [sp, #0x1c]
@@ -3763,8 +3763,8 @@ func_02005c6c: @ 0x02005c6c
 .L02005d5a:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02005d5c
-func_02005d5c: @ 0x02005d5c
+	thumb_func_start BgLayer_BuildColumn
+BgLayer_BuildColumn: @ 0x02005d5c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -3907,8 +3907,8 @@ func_02005d5c: @ 0x02005d5c
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02005e64
-func_02005e64: @ 0x02005e64
+	thumb_func_start BgLayer_CopyRowToVram
+BgLayer_CopyRowToVram: @ 0x02005e64
 	push {r4, r5, r6, r7}
 	movs r2, #0x5d
 	lsls r2, r2, #2
@@ -3966,8 +3966,8 @@ func_02005e64: @ 0x02005e64
 	pop {r4, r5, r6, r7}
 	bx lr
 
-	thumb_func_start func_02005ecc
-func_02005ecc: @ 0x02005ecc
+	thumb_func_start BgLayer_CopyColumnToVram
+BgLayer_CopyColumnToVram: @ 0x02005ecc
 	push {r4, r5, r6, r7}
 	movs r3, #0x5e
 	lsls r3, r3, #2
@@ -4033,8 +4033,8 @@ func_02005ecc: @ 0x02005ecc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02005f44
-func_02005f44: @ 0x02005f44
+	thumb_func_start BgLayer_GetScreenBase
+BgLayer_GetScreenBase: @ 0x02005f44
 	push {r3, lr}
 	ldr r2, [r0, #0x50]
 	movs r1, #0
@@ -4107,13 +4107,13 @@ func_02005f44: @ 0x02005f44
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02005fcc
-func_02005fcc: @ 0x02005fcc
+	thumb_func_start BgLayer_GetScreenEntryPtr
+BgLayer_GetScreenEntryPtr: @ 0x02005fcc
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
 	adds r4, r2, #0
-	bl func_02005f44
+	bl BgLayer_GetScreenBase
 	cmp r5, #0
 	bge .L02005fde
 	adds3 r5, r5, 7
@@ -4195,11 +4195,11 @@ ScrollBg_UploadTiles: @ 0x02006040
 	cmp r2, #0x20
 	bne .L0200606e
 	movs r2, #0xf
-	bl VramPool_Load
+	bl VramPool_AllocAligned
 	b .L02006074
 .L0200606e:
 	movs r2, #0x10
-	bl VramPool_Load
+	bl VramPool_AllocAligned
 .L02006074:
 	str r0, [r4, #0x2c]
 	ldr r1, [r4, #0x2c]
@@ -4224,11 +4224,11 @@ ScrollBg_UploadTiles: @ 0x02006040
 data_020060a0: @ 0x020060a0
 	.word 0x00000339
 
-	thumb_func_start func_020060a4
-func_020060a4: @ 0x020060a4
+	thumb_func_start ScrollBg_CalcEdgeTiles
+ScrollBg_CalcEdgeTiles: @ 0x020060a4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020057d4
+	bl BgLayer_CalcEdgeTiles
 	movs r0, #0x5f
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
@@ -4282,8 +4282,8 @@ func_020060a4: @ 0x020060a4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200611c
-func_0200611c: @ 0x0200611c
+	thumb_func_start ScrollBg_BuildTopRow
+ScrollBg_BuildTopRow: @ 0x0200611c
 	push {r4, lr}
 	sub sp, #0x10
 	movs r3, #0x66
@@ -4317,14 +4317,14 @@ func_0200611c: @ 0x0200611c
 	adds3 r2, r2, 4
 	ldr r2, [r4, r2]
 	adds r0, r4, #0
-	bl func_02005fcc
+	bl BgLayer_GetScreenEntryPtr
 	str r0, [r4, #0x54]
 	add sp, #0x10
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200616c
-func_0200616c: @ 0x0200616c
+	thumb_func_start ScrollBg_BuildBottomRow
+ScrollBg_BuildBottomRow: @ 0x0200616c
 	push {r4, lr}
 	sub sp, #0x10
 	movs r3, #0x66
@@ -4359,13 +4359,13 @@ func_0200616c: @ 0x0200616c
 	ldr r2, [r4, r2]
 	adds r0, r4, #0
 	adds r2, #0xc0
-	bl func_02005fcc
+	bl BgLayer_GetScreenEntryPtr
 	str r0, [r4, #0x54]
 	add sp, #0x10
 	pop {r4, pc}
 
-	thumb_func_start func_020061bc
-func_020061bc: @ 0x020061bc
+	thumb_func_start ScrollBg_BuildLeftColumn
+ScrollBg_BuildLeftColumn: @ 0x020061bc
 	push {r4, lr}
 	sub sp, #0x10
 	movs r3, #0x66
@@ -4399,14 +4399,14 @@ func_020061bc: @ 0x020061bc
 	adds3 r2, r2, 4
 	ldr r2, [r4, r2]
 	adds r0, r4, #0
-	bl func_02005fcc
+	bl BgLayer_GetScreenEntryPtr
 	str r0, [r4, #0x58]
 	add sp, #0x10
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200620c
-func_0200620c: @ 0x0200620c
+	thumb_func_start ScrollBg_BuildRightColumn
+ScrollBg_BuildRightColumn: @ 0x0200620c
 	push {r4, lr}
 	sub sp, #0x10
 	movs r3, #0x67
@@ -4442,17 +4442,17 @@ func_0200620c: @ 0x0200620c
 	ldr r2, [r4, r2]
 	adds r0, r4, #0
 	adds r1, r3, r1
-	bl func_02005fcc
+	bl BgLayer_GetScreenEntryPtr
 	str r0, [r4, #0x58]
 	add sp, #0x10
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02006260
-func_02006260: @ 0x02006260
+	thumb_func_start ScrollBg_StepUp
+ScrollBg_StepUp: @ 0x02006260
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02005a5c
+	bl BgLayer_StepUp
 	movs r0, #0xaf
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
@@ -4478,11 +4478,11 @@ func_02006260: @ 0x02006260
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02006294
-func_02006294: @ 0x02006294
+	thumb_func_start ScrollBg_StepDown
+ScrollBg_StepDown: @ 0x02006294
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02005ae0
+	bl BgLayer_StepDown
 	movs r0, #0xaf
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
@@ -4508,11 +4508,11 @@ func_02006294: @ 0x02006294
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020062c8
-func_020062c8: @ 0x020062c8
+	thumb_func_start ScrollBg_StepLeft
+ScrollBg_StepLeft: @ 0x020062c8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02005b64
+	bl BgLayer_StepLeft
 	movs r0, #0xad
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
@@ -4538,11 +4538,11 @@ func_020062c8: @ 0x020062c8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020062fc
-func_020062fc: @ 0x020062fc
+	thumb_func_start ScrollBg_StepRight
+ScrollBg_StepRight: @ 0x020062fc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02005be8
+	bl BgLayer_StepRight
 	movs r0, #0xad
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
@@ -5002,13 +5002,13 @@ ScrollBg_FillColumn: @ 0x020064bc
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02006658
-func_02006658: @ 0x02006658
+	thumb_func_start ScrollBg_CopyRowToVram
+ScrollBg_CopyRowToVram: @ 0x02006658
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
-	bl func_02005e64
+	bl BgLayer_CopyRowToVram
 	adds r0, r6, #0
-	bl func_020055b8
+	bl BgLayer_GetLoadCharFunc
 	adds r7, r0, #0
 	movs r0, #0x59
 	lsls r0, r0, #2
@@ -5045,13 +5045,13 @@ func_02006658: @ 0x02006658
 data_020066a4: @ 0x020066a4
 	.word 0x000003ff
 
-	thumb_func_start func_020066a8
-func_020066a8: @ 0x020066a8
+	thumb_func_start ScrollBg_CopyColumnToVram
+ScrollBg_CopyColumnToVram: @ 0x020066a8
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
-	bl func_02005ecc
+	bl BgLayer_CopyColumnToVram
 	adds r0, r6, #0
-	bl func_020055b8
+	bl BgLayer_GetLoadCharFunc
 	adds r7, r0, #0
 	movs r0, #0x5a
 	lsls r0, r0, #2
@@ -5088,27 +5088,27 @@ func_020066a8: @ 0x020066a8
 data_020066f4: @ 0x020066f4
 	.word 0x000003ff
 
-	thumb_func_start func_020066f8
-func_020066f8: @ 0x020066f8
+	thumb_func_start ScrollBg_Dtor
+ScrollBg_Dtor: @ 0x020066f8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02004f9c
+	bl BgLayer_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_02006704
-func_02006704: @ 0x02006704
+	thumb_func_start ScrollBg_DeletingDtor
+ScrollBg_DeletingDtor: @ 0x02006704
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02004f9c
+	bl BgLayer_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02006718
-func_02006718: @ 0x02006718
+	thumb_func_start PanelBg_Dtor
+PanelBg_Dtor: @ 0x02006718
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02006734 @ =0x02093244
@@ -5118,14 +5118,14 @@ func_02006718: @ 0x02006718
 	ldr r0, [r4, r0]
 	bl Heap_Free
 	adds r0, r4, #0
-	bl func_02004f9c
+	bl BgLayer_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02006734: @ 0x02006734
 	.word data_02093244
 
-	thumb_func_start func_02006738
-func_02006738: @ 0x02006738
+	thumb_func_start PanelBg_DeletingDtor
+PanelBg_DeletingDtor: @ 0x02006738
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0200675c @ =0x02093244
@@ -5135,7 +5135,7 @@ func_02006738: @ 0x02006738
 	ldr r0, [r4, r0]
 	bl Heap_Free
 	adds r0, r4, #0
-	bl func_02004f9c
+	bl BgLayer_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -5144,8 +5144,8 @@ func_02006738: @ 0x02006738
 data_0200675c: @ 0x0200675c
 	.word data_02093244
 
-	thumb_func_start func_02006760
-func_02006760: @ 0x02006760
+	thumb_func_start PanelBg_Setup
+PanelBg_Setup: @ 0x02006760
 	push {r4, lr}
 	adds r4, r0, #0
 	str r2, [r4, #0x4c]
@@ -5260,7 +5260,7 @@ func_02006760: @ 0x02006760
 	blx r1
 	ldrb r1, [r4, #5]
 	adds r0, r4, #0
-	bl func_02005384
+	bl BgLayer_SetPriority
 	movs r0, #0x16
 	lsls r0, r0, #4
 	ldr r1, [r4, r0]
@@ -5276,8 +5276,8 @@ func_02006760: @ 0x02006760
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02006854
-func_02006854: @ 0x02006854
+	thumb_func_start PanelBg_SetTile
+PanelBg_SetTile: @ 0x02006854
 	push {r3, r4, r5, r6}
 	movs r4, #0x6a
 	lsls r4, r4, #2
@@ -5299,8 +5299,8 @@ func_02006854: @ 0x02006854
 	pop {r3, r4, r5, r6}
 	bx lr
 
-	thumb_func_start func_0200687c
-func_0200687c: @ 0x0200687c
+	thumb_func_start PanelBg_LoadTiles
+PanelBg_LoadTiles: @ 0x0200687c
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r3, [r4, #0x40]
@@ -5315,12 +5315,12 @@ func_0200687c: @ 0x0200687c
 	ldr r1, [r1, #0x30]
 	blx r1
 	adds r0, r4, #0
-	bl func_020068a0
+	bl PanelBg_Clear
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020068a0
-func_020068a0: @ 0x020068a0
+	thumb_func_start PanelBg_Clear
+PanelBg_Clear: @ 0x020068a0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #0x16
@@ -5343,7 +5343,7 @@ func_020068a0: @ 0x020068a0
 	adds r1, r4, #0
 	adds r2, r6, #0
 	movs r3, #0
-	bl func_02006854
+	bl PanelBg_SetTile
 	ldr r0, [r5, r7]
 	adds3 r4, r4, 1
 	cmp r4, r0
@@ -5359,11 +5359,11 @@ func_020068a0: @ 0x020068a0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020068e4
-func_020068e4: @ 0x020068e4
+	thumb_func_start PanelBg_Update
+PanelBg_Update: @ 0x020068e4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020050c8
+	bl BgLayer_CalcScroll
 	adds r0, r4, #0
 	ldr r1, [r0]
 	ldr r1, [r1, #0x48]
@@ -5371,13 +5371,13 @@ func_020068e4: @ 0x020068e4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020068f8
-func_020068f8: @ 0x020068f8
+	thumb_func_start PanelBg_StreamTiles
+PanelBg_StreamTiles: @ 0x020068f8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020068fc
-func_020068fc: @ 0x020068fc
+	thumb_func_start PanelBg_WriteScroll
+PanelBg_WriteScroll: @ 0x020068fc
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl BgLayer_WriteScroll
@@ -5503,8 +5503,8 @@ func_020068fc: @ 0x020068fc
 .L020069ee:
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_020069f0
-func_020069f0: @ 0x020069f0
+	thumb_func_start Sweep_GetBounds
+Sweep_GetBounds: @ 0x020069f0
 	push {r4, r5, lr}
 	sub sp, #0x24
 	adds r5, r0, #0
@@ -5524,7 +5524,7 @@ func_020069f0: @ 0x020069f0
 	ldr r0, [r5, #0x14]
 	str r0, [sp, #0x20]
 	add r0, sp, #0xc
-	bl func_0200fd68
+	bl AABB_FromPoints
 	ldr r1, [r5, #0x24]
 	add r0, sp, #0
 	blx VEC_Fill
@@ -5540,8 +5540,8 @@ func_020069f0: @ 0x020069f0
 	add sp, #0x24
 	pop {r4, r5, pc}
 
-	thumb_func_start func_02006a3c
-func_02006a3c: @ 0x02006a3c
+	thumb_func_start Ray_GetBounds
+Ray_GetBounds: @ 0x02006a3c
 	push {r3, lr}
 	sub sp, #0x18
 	adds r2, r1, #0
@@ -5559,13 +5559,13 @@ func_02006a3c: @ 0x02006a3c
 	movs r1, #2
 	str r0, [sp, #0x14]
 	add r0, sp, #0
-	bl func_0200fd68
+	bl AABB_FromPoints
 	add sp, #0x18
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	arm_func_start func_02006a68
-func_02006a68: @ 0x02006a68
+	arm_func_start World_FindSegmentsAlongSweep
+World_FindSegmentsAlongSweep: @ 0x02006a68
 	push {r4, r5, r6, lr}
 	sub sp, sp, #8
 	ldr lr, [r0]
@@ -5581,13 +5581,13 @@ func_02006a68: @ 0x02006a68
 	mov r3, r5
 	add r0, lr, ip
 	str r4, [sp, #4]
-	bl func_02006ab4
+	bl World_FindSegmentsInTreeSwept
 	ldr r0, [r4, #4]
 	add sp, sp, #8
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_02006ab4
-func_02006ab4: @ 0x02006ab4
+	arm_func_start World_FindSegmentsInTreeSwept
+World_FindSegmentsInTreeSwept: @ 0x02006ab4
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x18
 	ldr sb, [sp, #0x40]
@@ -5629,14 +5629,14 @@ func_02006ab4: @ 0x02006ab4
 	mov r2, r5
 	mov r3, r4
 	str r8, [sp, #4]
-	bl func_02006ab4
+	bl World_FindSegmentsInTreeSwept
 	str sb, [sp]
 	mov r1, fp
 	mov r2, r5
 	mov r3, r4
 	add r0, sl, r6, lsl #1
 	str r8, [sp, #4]
-	bl func_02006ab4
+	bl World_FindSegmentsInTreeSwept
 	add sp, sp, #0x18
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L02006b7c:
@@ -5646,14 +5646,14 @@ func_02006ab4: @ 0x02006ab4
 	mov r2, r5
 	mov r3, r4
 	str r8, [sp, #4]
-	bl func_02006ab4
+	bl World_FindSegmentsInTreeSwept
 	str sb, [sp]
 	mov r1, fp
 	mov r2, r5
 	mov r3, r4
 	sub r0, sl, r6, lsl #1
 	str r8, [sp, #4]
-	bl func_02006ab4
+	bl World_FindSegmentsInTreeSwept
 	add sp, sp, #0x18
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L02006bbc:
@@ -5712,8 +5712,8 @@ func_02006ab4: @ 0x02006ab4
 	add sp, sp, #0x18
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_02006c8c
-func_02006c8c: @ 0x02006c8c
+	arm_func_start World_FindSegmentsInSphere
+World_FindSegmentsInSphere: @ 0x02006c8c
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	ldr lr, [r0]
@@ -5728,13 +5728,13 @@ func_02006c8c: @ 0x02006c8c
 	mov r3, r5
 	add r0, lr, ip
 	str r4, [sp]
-	bl func_02006cd4
+	bl World_FindSegmentsInTreeSphere
 	ldr r0, [r4, #4]
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 
-	arm_func_start func_02006cd4
-func_02006cd4: @ 0x02006cd4
+	arm_func_start World_FindSegmentsInTreeSphere
+World_FindSegmentsInTreeSphere: @ 0x02006cd4
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x14
 	ldr r8, [sp, #0x38]
@@ -5765,13 +5765,13 @@ func_02006cd4: @ 0x02006cd4
 	mov r2, r5
 	mov r3, sb
 	str r8, [sp]
-	bl func_02006cd4
+	bl World_FindSegmentsInTreeSphere
 	mov r1, fp
 	mov r2, r5
 	mov r3, sb
 	add r0, sl, r4, lsl #1
 	str r8, [sp]
-	bl func_02006cd4
+	bl World_FindSegmentsInTreeSphere
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L02006d6c:
@@ -5817,8 +5817,8 @@ func_02006cd4: @ 0x02006cd4
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	thumb_func_start func_02006e08
-func_02006e08: @ 0x02006e08
+	thumb_func_start SegmentBounds_CtorBase
+SegmentBounds_CtorBase: @ 0x02006e08
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -5833,14 +5833,14 @@ func_02006e08: @ 0x02006e08
 	ldrsh r1, [r4, r1]
 	ldr r0, [r4, #0x2c]
 	adds r2, #0xc
-	bl func_02004638
+	bl World_GetSegmentBox
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02006e2c: @ 0x02006e2c
 	.word data_020932bc
 
-	thumb_func_start func_02006e30
-func_02006e30: @ 0x02006e30
+	thumb_func_start SegmentBounds_Ctor
+SegmentBounds_Ctor: @ 0x02006e30
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -5855,32 +5855,32 @@ func_02006e30: @ 0x02006e30
 	ldrsh r1, [r4, r1]
 	ldr r0, [r4, #0x2c]
 	adds r2, #0xc
-	bl func_02004638
+	bl World_GetSegmentBox
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02006e54: @ 0x02006e54
 	.word data_020932bc
 
-	thumb_func_start func_02006e58
-func_02006e58: @ 0x02006e58
+	thumb_func_start SegmentBounds_Dtor
+SegmentBounds_Dtor: @ 0x02006e58
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02006e5c
-func_02006e5c: @ 0x02006e5c
+	thumb_func_start SegmentBounds_DeletingDtor
+SegmentBounds_DeletingDtor: @ 0x02006e5c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_02006e68
-func_02006e68: @ 0x02006e68
+	thumb_func_start SegmentBounds_DtorBase
+SegmentBounds_DtorBase: @ 0x02006e68
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02006e6c
-func_02006e6c: @ 0x02006e6c
+	thumb_func_start SkyDome_Ctor
+SkyDome_Ctor: @ 0x02006e6c
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -5905,8 +5905,8 @@ func_02006e6c: @ 0x02006e6c
 data_02006e98: @ 0x02006e98
 	.word data_020932ac
 
-	thumb_func_start func_02006e9c
-func_02006e9c: @ 0x02006e9c
+	thumb_func_start SkyDome_Dtor
+SkyDome_Dtor: @ 0x02006e9c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02006eb0 @ =0x020932ac
@@ -5919,8 +5919,8 @@ func_02006e9c: @ 0x02006e9c
 data_02006eb0: @ 0x02006eb0
 	.word data_020932ac
 
-	thumb_func_start func_02006eb4
-func_02006eb4: @ 0x02006eb4
+	thumb_func_start SkyDome_Draw
+SkyDome_Draw: @ 0x02006eb4
 	push {r3, r4, r5, lr}
 	sub sp, #0x48
 	adds r4, r1, #0
@@ -5937,7 +5937,7 @@ func_02006eb4: @ 0x02006eb4
 	add r0, sp, #4
 	ldr r2, [r4]
 	adds r1, r0, #0
-	bl func_02010a68
+	bl Mtx43_AddTranslation
 	add r0, sp, #0x34
 	bl GeomBuffer_BeginDL
 	adds r0, r5, #0
@@ -5974,23 +5974,23 @@ func_02006eb4: @ 0x02006eb4
 	add sp, #0x48
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_02006f2c
-func_02006f2c: @ 0x02006f2c
+	thumb_func_start SkyDome_GetSegments
+SkyDome_GetSegments: @ 0x02006f2c
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_02006f30
-func_02006f30: @ 0x02006f30
+	thumb_func_start World_Ctor
+World_Ctor: @ 0x02006f30
 	push {r3, r4, r5, lr}
 	ldr r4, [sp, #0x10]
 	adds r5, r0, #0
 	str r4, [sp]
-	bl func_02006f40
+	bl World_Load
 	adds r0, r5, #0
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_02006f40
-func_02006f40: @ 0x02006f40
+	thumb_func_start World_Load
+World_Load: @ 0x02006f40
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	adds r5, r0, #0
@@ -5999,7 +5999,7 @@ func_02006f40: @ 0x02006f40
 	str r4, [r5, #0x14]
 	bl World_Init
 	adds r0, r5, #0
-	bl func_020045b8
+	bl World_CallGetSegmentCount
 	strh r0, [r5, #8]
 	movs r0, #8
 	ldrsh r0, [r5, r0]
@@ -6008,7 +6008,7 @@ func_02006f40: @ 0x02006f40
 	str r0, [r5, #0xc]
 	ldr r1, [sp, #0x10]
 	adds r0, r5, #0
-	bl func_02007034
+	bl World_CreateSegmentBounds
 	cmp r6, #0
 	ble .L02006f8c
 	movs r0, #0x4c
@@ -6016,22 +6016,22 @@ func_02006f40: @ 0x02006f40
 	cmp r0, #0
 	beq .L02006f80
 	adds r1, r6, #0
-	bl func_02006e6c
+	bl SkyDome_Ctor
 .L02006f80:
 	str r0, [r5, #0x10]
 	ldr r0, [r5, #0x14]
 	ldr r1, [r5, #0x10]
 	movs r2, #1
-	bl World_AddBounds
+	bl WorldView_AddBounds
 .L02006f8c:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl func_0201873c
+	bl WorldView_SetWorld
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02006f98
-func_02006f98: @ 0x02006f98
+	thumb_func_start World_Dtor
+World_Dtor: @ 0x02006f98
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #8
@@ -6045,7 +6045,7 @@ func_02006f98: @ 0x02006f98
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r7, #0
-	bl func_02006ff4
+	bl World_SetSegmentBounds
 	ldrsh r0, [r5, r6]
 	adds3 r4, r4, 1
 	cmp r4, r0
@@ -6059,12 +6059,12 @@ func_02006f98: @ 0x02006f98
 	cmp r1, #0
 	beq .L02006fe8
 	ldr r0, [r5, #0x14]
-	bl World_RemoveBounds
+	bl WorldView_RemoveBounds
 	ldr r4, [r5, #0x10]
 	cmp r4, #0
 	beq .L02006fe4
 	adds r0, r4, #0
-	bl func_02006e9c
+	bl SkyDome_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 .L02006fe4:
@@ -6072,13 +6072,13 @@ func_02006f98: @ 0x02006f98
 	str r0, [r5, #0x10]
 .L02006fe8:
 	adds r0, r5, #0
-	bl func_02004584
+	bl World_Shutdown
 	adds r0, r5, #0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02006ff4
-func_02006ff4: @ 0x02006ff4
+	thumb_func_start World_SetSegmentBounds
+World_SetSegmentBounds: @ 0x02006ff4
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]
@@ -6088,7 +6088,7 @@ func_02006ff4: @ 0x02006ff4
 	cmp r1, #0
 	beq .L0200701e
 	ldr r0, [r5, #0x14]
-	bl World_RemoveBounds
+	bl WorldView_RemoveBounds
 	ldr r0, [r5, #0xc]
 	ldr r0, [r0, r4]
 	cmp r0, #0
@@ -6109,12 +6109,12 @@ func_02006ff4: @ 0x02006ff4
 	beq .L02007032
 	ldr r0, [r5, #0x14]
 	movs r2, #2
-	bl World_AddBounds
+	bl WorldView_AddBounds
 .L02007032:
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_02007034
-func_02007034: @ 0x02007034
+	thumb_func_start World_CreateSegmentBounds
+World_CreateSegmentBounds: @ 0x02007034
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -6149,13 +6149,13 @@ func_02007034: @ 0x02007034
 	ldr r3, [sp]
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_0200730c
+	bl WaterSegmentBounds_Ctor
 	adds r7, r0, #0
 .L02007082:
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r7, #0
-	bl func_02006ff4
+	bl World_SetSegmentBounds
 	lsls r1, r6, #2
 	ldr r0, [sp, #4]
 	adds3 r6, r6, 1
@@ -6170,12 +6170,12 @@ func_02007034: @ 0x02007034
 	beq .L020070ae
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02006e30
+	bl SegmentBounds_Ctor
 	adds r2, r0, #0
 .L020070ae:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02006ff4
+	bl World_SetSegmentBounds
 .L020070b6:
 	movs r0, #8
 	ldrsh r0, [r5, r0]
@@ -6197,12 +6197,12 @@ func_02007034: @ 0x02007034
 	beq .L020070e2
 	adds r1, r5, #0
 	adds r2, r6, #0
-	bl func_02006e30
+	bl SegmentBounds_Ctor
 	adds r2, r0, #0
 .L020070e2:
 	adds r0, r5, #0
 	adds r1, r6, #0
-	bl func_02006ff4
+	bl World_SetSegmentBounds
 	ldrsh r0, [r5, r4]
 	adds3 r6, r6, 1
 	cmp r6, r0
@@ -6213,8 +6213,8 @@ func_02007034: @ 0x02007034
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_020070fc
-func_020070fc: @ 0x020070fc
+	thumb_func_start Fog_Apply
+Fog_Apply: @ 0x020070fc
 	push {r4, lr}
 	adds r4, r1, #0
 	adds r0, r4, #0
@@ -6236,8 +6236,8 @@ func_020070fc: @ 0x020070fc
 data_02007124: @ 0x02007124
 	.word 0x04000358
 
-	thumb_func_start func_02007128
-func_02007128: @ 0x02007128
+	thumb_func_start World_LerpSurfaceShade
+World_LerpSurfaceShade: @ 0x02007128
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	movs r1, #1
@@ -6274,8 +6274,8 @@ func_02007128: @ 0x02007128
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02007170
-func_02007170: @ 0x02007170
+	thumb_func_start World_GetWaterHeight
+World_GetWaterHeight: @ 0x02007170
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x44
 	adds r7, r1, #0
@@ -6493,14 +6493,14 @@ data_02007304: @ 0x02007304
 data_02007308: @ 0x02007308
 	.word 0x00000d55
 
-	thumb_func_start func_0200730c
-func_0200730c: @ 0x0200730c
+	thumb_func_start WaterSegmentBounds_Ctor
+WaterSegmentBounds_Ctor: @ 0x0200730c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
 	str r2, [sp, #4]
 	str r3, [sp, #8]
-	bl func_02006e08
+	bl SegmentBounds_CtorBase
 	ldr r0, data_020073e8 @ =0x020932d8
 	movs r1, #0x28
 	str r0, [r5]
@@ -6533,14 +6533,14 @@ func_0200730c: @ 0x0200730c
 	blt .L0200733e
 .L02007354:
 	movs r0, #0x22
-	bl func_0201fd90
+	bl Heap_TagStub
 	ldr r0, data_020073ec @ =0x020074e9
 	movs r1, #0x28
 	str r0, [sp]
 	ldr r0, [r5, #0x34]
 	movs r2, #8
 	movs r3, #0
-	bl func_0208add0
+	bl __new_array
 	str r0, [r5, #0x30]
 	movs r6, #0
 	str r6, [r5, #0x34]
@@ -6567,7 +6567,7 @@ func_0200730c: @ 0x0200730c
 	ldr r1, [r5, #0x2c]
 	ldr r3, [sp, #4]
 	adds r2, r6, #0
-	bl func_020074ec
+	bl WaterPatch_Init
 	ldr r0, [sp, #0xc]
 	ldr r0, [r0]
 	adds r1, r0, #1
@@ -6608,12 +6608,12 @@ func_0200730c: @ 0x0200730c
 data_020073e8: @ 0x020073e8
 	.word data_020932d8
 data_020073ec: @ 0x020073ec
-	.word func_020074e8
+	.word WaterPatch_Ctor
 data_020073f0: @ 0x020073f0
 	.word 0x00001333
 
-	thumb_func_start func_020073f4
-func_020073f4: @ 0x020073f4
+	thumb_func_start WaterSegmentBounds_Draw
+WaterSegmentBounds_Draw: @ 0x020073f4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r5, r0, #0
@@ -6647,8 +6647,8 @@ func_020073f4: @ 0x020073f4
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02007438
-func_02007438: @ 0x02007438
+	thumb_func_start WaterSegmentBounds_Dtor
+WaterSegmentBounds_Dtor: @ 0x02007438
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0200745c @ =0x020932d8
@@ -6661,17 +6661,17 @@ func_02007438: @ 0x02007438
 	movs r0, #0
 	str r0, [r4, #0x30]
 	adds r0, r4, #0
-	bl func_02006e68
+	bl SegmentBounds_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_0200745c: @ 0x0200745c
 	.word data_020932d8
 data_02007460: @ 0x02007460
-	.word func_020074e8
+	.word WaterPatch_Ctor
 
-	thumb_func_start func_02007464
-func_02007464: @ 0x02007464
+	thumb_func_start WaterSegmentBounds_DeletingDtor
+WaterSegmentBounds_DeletingDtor: @ 0x02007464
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0200748c @ =0x020932d8
@@ -6684,7 +6684,7 @@ func_02007464: @ 0x02007464
 	movs r0, #0
 	str r0, [r4, #0x30]
 	adds r0, r4, #0
-	bl func_02006e68
+	bl SegmentBounds_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -6692,10 +6692,10 @@ func_02007464: @ 0x02007464
 data_0200748c: @ 0x0200748c
 	.word data_020932d8
 data_02007490: @ 0x02007490
-	.word func_020074e8
+	.word WaterPatch_Ctor
 
-	thumb_func_start func_02007494
-func_02007494: @ 0x02007494
+	thumb_func_start WaterSegmentBounds_GetWaveHeight
+WaterSegmentBounds_GetWaveHeight: @ 0x02007494
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r7, r1, #0
@@ -6721,7 +6721,7 @@ func_02007494: @ 0x02007494
 	ldr r3, [sp, #4]
 	adds r0, r0, r4
 	adds r1, r7, #0
-	bl func_020076c4
+	bl WaterPatch_SampleHeight
 	cmp r0, #0
 	beq .L020074d6
 	add sp, #8
@@ -6739,13 +6739,13 @@ func_02007494: @ 0x02007494
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020074e8
-func_020074e8: @ 0x020074e8
+	thumb_func_start WaterPatch_Ctor
+WaterPatch_Ctor: @ 0x020074e8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020074ec
-func_020074ec: @ 0x020074ec
+	thumb_func_start WaterPatch_Init
+WaterPatch_Init: @ 0x020074ec
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	strh r2, [r5, #0xc]
@@ -6755,26 +6755,26 @@ func_020074ec: @ 0x020074ec
 	adds r4, r0, #0
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0200753c
+	bl WaterPatch_ComputeBaseHeight
 	adds r2, r5, #0
 	ldr r0, [sp, #0x10]
 	adds r1, r4, #0
 	adds r2, #8
-	bl func_0201ef5c
+	bl WaveSimList_FindForSegment
 	str r0, [r5, #4]
 	cmp r0, #0
 	beq .L02007524
 	adds r0, r5, #0
-	bl func_02007528
+	bl WaterPatch_ScaleBaseHeight
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl FaceRange_ComputeBounds
+	bl WaterPatch_ComputeBounds
 .L02007524:
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02007528
-func_02007528: @ 0x02007528
+	thumb_func_start WaterPatch_ScaleBaseHeight
+WaterPatch_ScaleBaseHeight: @ 0x02007528
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #8]
@@ -6785,8 +6785,8 @@ func_02007528: @ 0x02007528
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200753c
-func_0200753c: @ 0x0200753c
+	thumb_func_start WaterPatch_ComputeBaseHeight
+WaterPatch_ComputeBaseHeight: @ 0x0200753c
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r0, #0
@@ -6820,8 +6820,8 @@ func_0200753c: @ 0x0200753c
 data_0200757c: @ 0x0200757c
 	.word 0x000003ff
 
-	thumb_func_start FaceRange_ComputeBounds
-FaceRange_ComputeBounds: @ 0x02007580
+	thumb_func_start WaterPatch_ComputeBounds
+WaterPatch_ComputeBounds: @ 0x02007580
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x40
 	str r0, [sp]
@@ -6979,8 +6979,8 @@ data_020076bc: @ 0x020076bc
 data_020076c0: @ 0x020076c0
 	.word 0x000003ff
 
-	thumb_func_start func_020076c4
-func_020076c4: @ 0x020076c4
+	thumb_func_start WaterPatch_SampleHeight
+WaterPatch_SampleHeight: @ 0x020076c4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	adds r4, r0, #0
@@ -7001,7 +7001,7 @@ func_020076c4: @ 0x020076c4
 	stm r2!, {r0, r1}
 	mov r0, ip
 	add r1, sp, #0x18
-	bl func_0200fe14
+	bl AABB_ContainsPointXZ
 	cmp r0, #0
 	beq .L02007766
 	ldr r2, data_0200776c @ =0x00035555
@@ -7036,7 +7036,7 @@ func_020076c4: @ 0x020076c4
 	ldr r0, [r4, #4]
 	adds r1, r5, r1
 	adds r2, r3, r2
-	blx func_0201f478
+	blx WaveSim_GetHeight
 	adds r3, r0, #0
 	ldr r0, [r4, #8]
 	ldr r2, [r4, #0x14]
@@ -7119,8 +7119,8 @@ World_GetTextureBundle: @ 0x020077ac
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020077b4
-func_020077b4: @ 0x020077b4
+	thumb_func_start World_GetTextureFlagPtr
+World_GetTextureFlagPtr: @ 0x020077b4
 	ldr r2, [r0, #8]
 	adds r2, r0, r2
 	lsls r0, r1, #1
@@ -7128,8 +7128,8 @@ func_020077b4: @ 0x020077b4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020077c0
-func_020077c0: @ 0x020077c0
+	thumb_func_start World_GetPoint
+World_GetPoint: @ 0x020077c0
 	ldr r2, [r0, #0x28]
 	adds r2, r0, r2
 	movs r0, #0xc
@@ -7137,8 +7137,8 @@ func_020077c0: @ 0x020077c0
 	adds r0, r2, r0
 	bx lr
 
-	thumb_func_start func_020077cc
-func_020077cc: @ 0x020077cc
+	thumb_func_start CameraDirector_Ctor
+CameraDirector_Ctor: @ 0x020077cc
 	ldr r1, data_020077e4 @ =0x0209313c
 	ldr r2, [r1]
 	ldr r1, [r1, #4]
@@ -7154,16 +7154,16 @@ func_020077cc: @ 0x020077cc
 data_020077e4: @ 0x020077e4
 	.word data_0209313c
 
-	thumb_func_start func_020077e8
-func_020077e8: @ 0x020077e8
+	thumb_func_start CameraDirector_Dtor
+CameraDirector_Dtor: @ 0x020077e8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0200780c
+	bl CameraDirector_DeleteCamera
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_020077f4
-func_020077f4: @ 0x020077f4
+	thumb_func_start CameraDirector_GetCameraTarget
+CameraDirector_GetCameraTarget: @ 0x020077f4
 	push {r3, lr}
 	ldr r0, [r0]
 	cmp r0, #0
@@ -7176,13 +7176,13 @@ func_020077f4: @ 0x020077f4
 	movs r0, #0
 	pop {r3, pc}
 
-	thumb_func_start func_02007808
-func_02007808: @ 0x02007808
+	thumb_func_start Camera_GetTarget
+Camera_GetTarget: @ 0x02007808
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_0200780c
-func_0200780c: @ 0x0200780c
+	thumb_func_start CameraDirector_DeleteCamera
+CameraDirector_DeleteCamera: @ 0x0200780c
 	push {r3, lr}
 	adds r1, r0, #0
 	adds r1, #0x58
@@ -7190,12 +7190,12 @@ func_0200780c: @ 0x0200780c
 	cmp r1, #0
 	bne .L0200781e
 	ldr r1, [r0]
-	bl func_02007820
+	bl CameraDirector_DestroyCamera
 .L0200781e:
 	pop {r3, pc}
 
-	thumb_func_start func_02007820
-func_02007820: @ 0x02007820
+	thumb_func_start CameraDirector_DestroyCamera
+CameraDirector_DestroyCamera: @ 0x02007820
 	push {r3, lr}
 	adds r2, r0, #0
 	adds r2, #0x58
@@ -7217,16 +7217,16 @@ func_02007820: @ 0x02007820
 .L02007842:
 	pop {r3, pc}
 
-	thumb_func_start func_02007844
-func_02007844: @ 0x02007844
+	thumb_func_start Camera_DeletingDtor
+Camera_DeletingDtor: @ 0x02007844
 	push {r4, lr}
 	adds r4, r0, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_02007850
-func_02007850: @ 0x02007850
+	thumb_func_start CameraDirector_SetCamera
+CameraDirector_SetCamera: @ 0x02007850
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -7256,13 +7256,13 @@ func_02007850: @ 0x02007850
 	beq .L02007964
 	cmp r4, #0
 	beq .L0200788a
-	bl func_02007a74
+	bl CameraDirector_BeginTransition
 .L0200788a:
 	str r7, [r5, #0x24]
 	add r0, sp, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02007bf0
+	bl CameraDirector_GetTransitionFunc
 	ldr r1, [sp]
 	ldr r0, [sp, #4]
 	str r1, [r5, #0x5c]
@@ -7388,8 +7388,8 @@ data_0200797c: @ 0x0200797c
 data_02007980: @ 0x02007980
 	.word data_0209313c
 
-	thumb_func_start func_02007984
-func_02007984: @ 0x02007984
+	thumb_func_start CameraDirector_Update
+CameraDirector_Update: @ 0x02007984
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -7466,7 +7466,7 @@ func_02007984: @ 0x02007984
 	ldr r0, [r5]
 	adds r1, r4, #0
 	adds r2, r6, #0
-	bl func_0200830c
+	bl Camera_BuildMatrix
 	ldr r3, [r5]
 	ldr r6, [sp, #0x20]
 	adds r3, #0x34
@@ -7504,8 +7504,8 @@ func_02007984: @ 0x02007984
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02007a5c
-func_02007a5c: @ 0x02007a5c
+	thumb_func_start CameraDirector_UpdateCamera
+CameraDirector_UpdateCamera: @ 0x02007a5c
 	push {r4, lr}
 	adds r4, r1, #0
 	adds r0, r4, #0
@@ -7515,11 +7515,11 @@ func_02007a5c: @ 0x02007a5c
 	movs r1, #0
 	adds r0, r4, #0
 	adds r2, r1, #0
-	bl func_0200830c
+	bl Camera_BuildMatrix
 	pop {r4, pc}
 
-	thumb_func_start func_02007a74
-func_02007a74: @ 0x02007a74
+	thumb_func_start CameraDirector_BeginTransition
+CameraDirector_BeginTransition: @ 0x02007a74
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x5c]
@@ -7682,7 +7682,7 @@ func_02007a74: @ 0x02007a74
 	adds r1, r5, #0
 	adds r0, r2, #0
 	adds r1, #0x14
-	bl func_0200851c
+	bl Camera_GetAngles
 .L02007ba4:
 	ldr r1, [r5, #4]
 	movs r0, #4
@@ -7725,8 +7725,8 @@ data_02007be8: @ 0x02007be8
 data_02007bec: @ 0x02007bec
 	.word data_0209332c
 
-	thumb_func_start func_02007bf0
-func_02007bf0: @ 0x02007bf0
+	thumb_func_start CameraDirector_GetTransitionFunc
+CameraDirector_GetTransitionFunc: @ 0x02007bf0
 	cmp r2, #5
 	bhi .L02007c54
 	adds r1, r2, r2
@@ -7795,8 +7795,8 @@ data_02007c60: @ 0x02007c60
 data_02007c64: @ 0x02007c64
 	.word data_020932ec
 
-	thumb_func_start func_02007c68
-func_02007c68: @ 0x02007c68
+	thumb_func_start CameraDirector_TransitionLinear
+CameraDirector_TransitionLinear: @ 0x02007c68
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #4]
@@ -7934,8 +7934,8 @@ data_02007d6c: @ 0x02007d6c
 data_02007d70: @ 0x02007d70
 	.word data_0209313c
 
-	thumb_func_start func_02007d74
-func_02007d74: @ 0x02007d74
+	thumb_func_start CameraDirector_TransitionEaseOut
+CameraDirector_TransitionEaseOut: @ 0x02007d74
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0x20]
@@ -8083,8 +8083,8 @@ data_02007e8c: @ 0x02007e8c
 data_02007e90: @ 0x02007e90
 	.word data_0209313c
 
-	thumb_func_start func_02007e94
-func_02007e94: @ 0x02007e94
+	thumb_func_start CameraDirector_TransitionOrbit
+CameraDirector_TransitionOrbit: @ 0x02007e94
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r5, r0, #0

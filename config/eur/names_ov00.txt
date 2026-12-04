@@ -510,8 +510,6 @@
 0x020ebba4 Obj14EEffect_SetActive
 0x020ebd04 Obj14EEffect_Update
 0x020ebd7c Obj14EEffect_StateShowBar
-0x020ebe5c Obj14EEffect_StateFail
-0x020ec148 Obj14EEffect_StateTiming
 0x020ec274 Obj14EEffect_RequestEnd
 0x020ec370 thunk_Obj14E_Draw
 0x020ec3a8 thunk_Obj14E_Draw_2

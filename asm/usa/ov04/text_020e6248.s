@@ -227,7 +227,7 @@ CutCredits_Run: @ 0x020e6248
 	adds r1, r4, r1
 	ldr r0, [r1, r0]
 	movs r1, #0x80
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 	ldr r0, ov04_data_020e659c @ =0x000004d4
 	ldr r1, [r4, r0]
 	adds r0, #0x14
@@ -972,7 +972,7 @@ ov04_data_020e6944: @ 0x020e6944
 	ldr r0, ov04_data_020e69f0 @ =0xffeb3434
 	ldr r3, [r4, r3]
 	adds r2, r1, #0
-	bl func_020167e4
+	bl Texture_SetScroll
 	movs r1, #0x4d
 	lsls r1, r1, #4
 	movs r0, #0xe
@@ -1962,7 +1962,7 @@ CutTtUnlocked_Run: @ 0x020e70f0
 	ldr r1, ov04_data_020e7124 @ =0x027e0bcc
 	ldr r0, ov04_data_020e7128 @ =0x020d14bc
 	ldr r1, [r1]
-	bl func_02040320
+	bl Progress_ClearPendingCutscene
 	cmp r0, #0
 	beq .Lov04_020e7118
 	ldr r0, ov04_data_020e712c @ =0x020d0c04
@@ -2290,13 +2290,13 @@ CutAnimProp_Update: @ 0x020e7348
 	blx AnimTimer_Update
 	adds r0, r4, #0
 	adds r0, #0x58
-	blx func_02003ed8
+	blx AnimTimer_GetTime
 	adds r2, r0, #0
 	adds r4, #0x28
 	adds r0, r4, #0
 	movs r1, #0
 	asrs r2, r2, #0xc
-	bl func_02011e14
+	bl ModelInstance_SetAnimTextureFrame
 .Lov04_020e737a:
 	pop {r4, pc}
 
@@ -2354,7 +2354,7 @@ CutSilvercoinUnlocked_Run: @ 0x020e73c0
 	ldr r1, ov04_data_020e73e8 @ =0x020d0c2c
 	ldr r0, ov04_data_020e73ec @ =0x020d14bc
 	ldr r1, [r1]
-	bl func_02040210
+	bl Progress_GetCurrentHub
 	bl Game_RequestScene
 .Lov04_020e73e2:
 	pop {r3, pc}

@@ -73,7 +73,7 @@ Obj094_Draw: @ 0x02030494
 	cmp r1, r0
 	bne .L02030516
 	movs r0, #8
-	blx func_01ffd838
+	blx Decal_GetDLSize
 	adds r1, r4, #0
 	adds r1, #0x6c
 	add r2, sp, #0x38
@@ -82,7 +82,7 @@ Obj094_Draw: @ 0x02030494
 	adds r0, #0xa8
 	ldr r0, [r0]
 	add r1, sp, #0x14
-	bl func_020165a8
+	bl TexEntry_GetDrawParams
 	adds r3, r4, #0
 	movs r1, #8
 	add r0, sp, #0x14
@@ -101,7 +101,7 @@ Obj094_Draw: @ 0x02030494
 	add r1, sp, #0x4c
 	ldr r0, [r0, #4]
 	adds r3, #0x20
-	blx func_01ffdb14
+	blx DropShadow_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r4, r0]
 	add r1, sp, #0x38
@@ -128,7 +128,7 @@ Obj094_SetupCollider: @ 0x0203052c
 	adds r4, r2, #0
 	adds r1, #0xac
 	adds r2, r6, #0
-	bl func_0200e664
+	bl Object_InitCollider
 	ldr r0, [r5, #0x24]
 	adds r3, r5, #0
 	ldr r2, [r5, #0x20]
@@ -154,11 +154,11 @@ Obj094_SetupCollider: @ 0x0203052c
 	adds r0, r5, #0
 	adds r0, #0xac
 	movs r1, #4
-	bl func_02019478
+	bl Collider_AddToMask
 	adds r0, r5, #0
 	adds r0, #0xac
 	movs r1, #6
-	bl func_02019478
+	bl Collider_AddToMask
 	adds r0, r5, #0
 	adds r0, #0xd4
 	ldr r1, [r0]
@@ -417,7 +417,7 @@ Obj094_Vfunc1C: @ 0x0203072c
 	blx r2
 	pop {r3, r4, r5, pc}
 .L0203076e:
-	bl func_0200e6a4
+	bl Object_HandleMessage
 .L02030772:
 	pop {r3, r4, r5, pc}
 data_02030774: @ 0x02030774
@@ -466,7 +466,7 @@ Obj094_Dtor: @ 0x020307b4
 	adds r0, #0xa4
 	bl TouchTrigger_Dtor
 	adds r0, r4, #0
-	bl func_0200ec10
+	bl ModelObject_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -477,7 +477,7 @@ Obj094_DeletingDtor: @ 0x020307c8
 	adds r0, #0xa4
 	bl TouchTrigger_Dtor
 	adds r0, r4, #0
-	bl func_0200ec10
+	bl ModelObject_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -1295,7 +1295,7 @@ Obj0F9_Draw: @ 0x02030dfc
 	adds r1, r5, #0
 	adds r0, r4, #0
 	adds r1, #0x20
-	bl func_02018964
+	bl DrawBudget_ShouldDrawShadow
 	cmp r0, #0
 	beq .L02030e3a
 	adds r0, r5, #0
@@ -1374,7 +1374,7 @@ Obj0F9_Draw: @ 0x02030dfc
 	adds r1, r5, #0
 	adds r0, r4, #0
 	adds r1, #0x20
-	bl func_02018918
+	bl DrawBudget_GetRacerModelLod
 	add r1, sp, #8
 	str r1, [sp]
 	ldr r3, data_02030f6c @ =0x000006b4
@@ -1387,7 +1387,7 @@ Obj0F9_Draw: @ 0x02030dfc
 	adds r1, r5, r1
 	adds r2, r4, #0
 	adds r3, r5, r3
-	bl func_020120b8
+	bl ModelInstance_DrawPosed
 	add r0, sp, #8
 	bl GeomBuffer_EndDL
 	movs r1, #0x1f
@@ -1488,7 +1488,7 @@ Obj0F9_Vfunc58: @ 0x02030fa4
 	adds r6, r0, #0
 	movs r0, #0x18
 	adds r5, r1, #0
-	bl func_020200bc
+	bl Heap_TagStub
 	cmp r5, #0
 	beq .L02030fba
 	movs r4, #0xcd
@@ -1509,7 +1509,7 @@ Obj0F9_Vfunc58: @ 0x02030fa4
 	adds r1, r0, #0
 	beq .L02030fda
 	adds r1, r6, #0
-	bl func_02048d34
+	bl PlaneCamera_Ctor
 	adds r1, r0, #0
 .L02030fda:
 	movs r0, #0
@@ -1518,7 +1518,7 @@ Obj0F9_Vfunc58: @ 0x02030fa4
 	adds r2, r5, #0
 	ldr r0, [r0]
 	adds r3, r4, #0
-	bl func_02007840
+	bl CameraDirector_SetCamera
 	add sp, #4
 	pop {r3, r4, r5, r6, pc}
 	.byte 0xc0, 0x46
@@ -3609,7 +3609,7 @@ Obj0F9_VfuncD4: @ 0x02031f74
 	add r0, sp, #0x1c
 	add r1, sp, #0x10
 	ldr r7, data_0203213c @ =0x0000050a
-	bl func_0201e310
+	bl Sound_GetListener
 	ldr r4, [r5, #0x10]
 	bl Net_GetLocalPlayerId
 	cmp r4, r0
@@ -3634,7 +3634,7 @@ Obj0F9_VfuncD4: @ 0x02031f74
 	adds r1, #0x20
 	add r2, sp, #0x1c
 	adds r3, r4, #0
-	bl func_0201e5a4
+	bl Sound_AttenuateByDistance
 	ldr r1, data_02032130 @ =0x00000d04
 	ldr r1, [r5, r1]
 	lsls r2, r1, #2
@@ -3760,12 +3760,12 @@ Obj0F9_VfuncD4: @ 0x02031f74
 	adds r0, #0x64
 	ldr r0, [r5, r0]
 	ldr r1, [r5, r1]
-	bl func_0201e19c
+	bl Sound_SetPitch
 	movs r0, #0xd1
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
 	adds r1, r7, #0
-	bl func_0201e0c8
+	bl Sound_SetVolume
 	add sp, #0x28
 	pop {r3, r4, r5, r6, r7, pc}
 .L02032114:
@@ -3919,7 +3919,7 @@ Obj0F9_DrawPropeller: @ 0x020321f8
 	ldr r0, [r5, #0x28]
 	str r0, [sp, #0x8c]
 	adds r0, r4, #0
-	bl func_0203de74
+	bl PartBillboard_SetupObject
 	movs r0, #0
 	str r0, [sp, #0x44]
 	ldr r0, data_020322d0 @ =0x00000666
@@ -3947,8 +3947,8 @@ Obj0F9_DrawPropeller: @ 0x020321f8
 	add r0, sp, #0x78
 	add r1, sp, #0x2c
 	movs r2, #3
-	blx func_0203df2c
-	bl func_0203fd38
+	blx PartBillboard_Place
+	bl Pause_IsPaused
 	cmp r0, #0
 	bne .L02032282
 	ldr r0, data_020322d4 @ =0x00000c74
@@ -3978,7 +3978,7 @@ Obj0F9_DrawPropeller: @ 0x020321f8
 	lsls r0, r0, #4
 	ldr r2, [sp, #0x44]
 	adds r0, r5, r0
-	bl func_020188dc
+	bl TexAnim_SetFrameBudgeted
 	ldr r1, data_020322d8 @ =0x00000634
 	movs r0, #0x1f
 	ldr r1, [r5, r1]
@@ -3993,7 +3993,7 @@ Obj0F9_DrawPropeller: @ 0x020321f8
 	adds r1, r6, #0
 	add r2, sp, #8
 	lsrs r3, r3, #0x10
-	bl func_02019258
+	bl Render_DrawTexturedQuad
 	add sp, #0x104
 	pop {r3, r4, r5, r6, pc}
 	.byte 0xc0, 0x46
@@ -4028,7 +4028,7 @@ Obj0F9_DrawRetractingSprites: @ 0x020322dc
 	adds r2, r0, #0
 	adds r2, #0xc
 	movs r3, #3
-	bl func_0203de74
+	bl PartBillboard_SetupObject
 	movs r1, #0
 	ldr r0, data_020323c4 @ =0x00000c9c
 	str r1, [sp, #0x64]
@@ -4077,7 +4077,7 @@ Obj0F9_DrawRetractingSprites: @ 0x020322dc
 	add r0, sp, #0x98
 	add r1, sp, #0x4c
 	movs r2, #3
-	blx func_0203df2c
+	blx PartBillboard_Place
 	add r0, sp, #0x58
 	str r0, [sp]
 	ldr r0, [r4, #0x10]
@@ -4087,7 +4087,7 @@ Obj0F9_DrawRetractingSprites: @ 0x020322dc
 	ldr r2, [sp, #0x64]
 	adds r0, r6, #0
 	add r1, sp, #0x1c
-	bl func_020188dc
+	bl TexAnim_SetFrameBudgeted
 	ldr r1, data_020323d8 @ =0x00000634
 	movs r0, #0x1f
 	ldr r1, [r4, r1]
@@ -4104,7 +4104,7 @@ Obj0F9_DrawRetractingSprites: @ 0x020322dc
 	add r0, sp, #0x68
 	add r2, sp, #0x1c
 	lsrs r3, r3, #0x10
-	bl func_02019258
+	bl Render_DrawTexturedQuad
 	ldr r0, [sp, #0x10]
 	adds3 r5, r5, 4
 	adds3 r0, r0, 1
@@ -4565,7 +4565,7 @@ Obj0F9_VfuncB8: @ 0x020326e4
 	ldr r0, data_020326e8 @ =0x01fff7c4
 	bx lr
 data_020326e8: @ 0x020326e8
-	.word func_01fff7c4
+	.word Collision_FilterPlane
 
 	thumb_func_start Obj0F9_VfuncBC
 Obj0F9_VfuncBC: @ 0x020326ec
@@ -4715,7 +4715,7 @@ Obj0F9_VfuncBC: @ 0x020326ec
 	blx Math_Atan2
 	adds r1, r0, #0
 	adds r0, r7, #0
-	bl func_020106b4
+	bl Math_AngleDelta
 	rsbs r0, r0, #0
 	ldr r0, data_0203293c @ =0x00000578
 	bmi .L0203283c
@@ -4821,7 +4821,7 @@ Obj0F9_VfuncBC: @ 0x020326ec
 	blx Math_Atan2
 	adds r1, r0, #0
 	adds r0, r6, #0
-	bl func_020106b4
+	bl Math_AngleDelta
 	cmp r0, #0
 	ldr r0, data_02032948 @ =0x0000057c
 	blt .L0203291e
@@ -4868,7 +4868,7 @@ Obj0F9_Vfunc60: @ 0x02032950
 	bne .L0203296a
 	ldr r0, data_02032970 @ =0x000004cd
 	movs r1, #1
-	bl func_02019efc
+	bl Rumble_PlayHit
 .L0203296a:
 	pop {r4, pc}
 data_0203296c: @ 0x0203296c
@@ -5267,7 +5267,7 @@ Obj0F9_VfuncEC: @ 0x02032c54
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, r1, #0
-	blx func_02003ed8
+	blx AnimTimer_GetFrameCount
 	subs r4, r0, #1
 	bpl .L02032c64
 	movs r4, #0
@@ -5896,7 +5896,7 @@ Obj14A_Update: @ 0x020330ac
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, #0x20
-	bl func_0201e5dc
+	bl Sound_AttenuateByCamera
 	adds r1, r4, #0
 	adds r1, #0xd8
 	ldr r1, [r1]
@@ -5904,7 +5904,7 @@ Obj14A_Update: @ 0x020330ac
 	adds r4, #0xdc
 	adds r1, r0, #0
 	ldr r0, [r4]
-	bl func_0201e0c8
+	bl Sound_SetVolume
 .L02033100:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -5987,7 +5987,7 @@ Obj14A_Setup: @ 0x02033108
 	adds r0, r4, #0
 	adds r0, #0x78
 	adds r1, r6, #0
-	bl func_02011f20
+	bl ModelInstance_SetAlpha
 	movs r0, #0
 	str r0, [r4, #0x2c]
 	ldr r2, data_020331d8 @ =0x027e0bf0
@@ -5997,7 +5997,7 @@ Obj14A_Setup: @ 0x02033108
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, #0x20
-	bl func_0201e5dc
+	bl Sound_AttenuateByCamera
 	adds r1, r0, #0
 	lsls r0, r5, #0x10
 	asrs r0, r0, #0x10
@@ -6826,17 +6826,17 @@ ShakeProp_Init: @ 0x02033604
 	adds r1, r4, r1
 	movs r2, #0xb
 	str r7, [sp]
-	bl func_0200e680
+	bl Object_InitCollider2
 	movs r0, #0x26
 	lsls r0, r0, #4
 	adds r0, r4, r0
 	movs r1, #7
-	bl func_02019478
+	bl Collider_AddToMask
 	movs r0, #0x26
 	lsls r0, r0, #4
 	adds r0, r4, r0
 	movs r1, #0x15
-	bl func_02019478
+	bl Collider_AddToMask
 	movs r1, #0xa2
 	lsls r1, r1, #2
 	ldr r2, [r4, r1]
@@ -6851,7 +6851,7 @@ ShakeProp_Init: @ 0x02033604
 	adds r0, r4, r1
 	adds r1, r4, #0
 	adds r1, #0x20
-	bl func_0201945c
+	bl Collider_SetPosition
 	ldr r0, data_020338d0 @ =0x027e0bec
 	movs r1, #0x26
 	lsls r1, r1, #4
@@ -6944,7 +6944,7 @@ data_020338d8: @ 0x020338d8
 ShakeProp_CheckTouch: @ 0x020338dc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0203fd38
+	bl Pause_IsPaused
 	cmp r0, #0
 	bne .L02033926
 	ldr r0, data_02033928 @ =0x027e0bd8
@@ -7114,7 +7114,7 @@ ShakeProp_Draw: @ 0x02033a04
 	cmp r1, r0
 	bne .L02033a6a
 	movs r0, #8
-	blx func_01ffd838
+	blx Decal_GetDLSize
 	adds r1, r4, #0
 	adds r1, #0x6c
 	add r2, sp, #0x38
@@ -7123,7 +7123,7 @@ ShakeProp_Draw: @ 0x02033a04
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	add r1, sp, #0x14
-	bl func_020165a8
+	bl TexEntry_GetDrawParams
 	adds r3, r4, #0
 	movs r1, #8
 	add r0, sp, #0x14
@@ -7143,7 +7143,7 @@ ShakeProp_Draw: @ 0x02033a04
 	add r1, sp, #0x4c
 	ldr r0, [r0, #4]
 	adds r3, #0x20
-	blx func_01ffdb14
+	blx DropShadow_Draw
 	movs r0, #0x6c
 	ldrsh r0, [r4, r0]
 	add r1, sp, #0x38
@@ -7396,7 +7396,7 @@ ShakeProp_State2: @ 0x02033bf8
 	blx r2
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_0200f804
+	bl TriggerObject_UpdateVisibility
 .L02033c32:
 	pop {r4, pc}
 data_02033c34: @ 0x02033c34
@@ -7420,7 +7420,7 @@ ShakeProp_Vfunc4C: @ 0x02033c40
 	cmp r0, #0
 	bne .L02033c9a
 	add r0, sp, #0
-	bl func_0203fc90
+	bl Game_GetViewFocusPos
 	cmp r0, #0
 	beq .L02033c9a
 	adds r1, r4, #0
@@ -7438,7 +7438,7 @@ ShakeProp_Vfunc4C: @ 0x02033c40
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, #0x20
-	bl func_0201e5dc
+	bl Sound_AttenuateByCamera
 	adds r1, r0, #0
 	movs r0, #0x24
 	movs r2, #3
@@ -7800,7 +7800,7 @@ MineB_Init: @ 0x02033f30
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, #0x20
-	bl func_0201e5dc
+	bl Sound_AttenuateByCamera
 	adds r1, r0, #0
 	beq .L02033f6e
 	movs r0, #0x34
@@ -8177,7 +8177,7 @@ MineB_Draw: @ 0x0203421c
 	adds r0, #0xa8
 	ldr r0, [r0]
 	add r1, sp, #0x14
-	bl func_020165a8
+	bl TexEntry_GetDrawParams
 	movs r1, #8
 	add r0, sp, #0x14
 	strh r1, [r0, #0x3c]
@@ -8198,7 +8198,7 @@ MineB_Draw: @ 0x0203421c
 	add r1, sp, #0x4c
 	ldr r0, [r0, #4]
 	adds r3, r4, #0
-	blx func_01ffdb14
+	blx DropShadow_Draw
 	add r0, sp, #0x38
 	bl GeomBuffer_EndDL
 .L0203427c:
@@ -8218,7 +8218,7 @@ MineB_Dtor: @ 0x0203428c
 	adds r0, #0xa4
 	bl TouchTrigger_Dtor
 	adds r0, r4, #0
-	bl func_0200ec10
+	bl ModelObject_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -8229,7 +8229,7 @@ MineB_DeletingDtor: @ 0x020342a0
 	adds r0, #0xa4
 	bl TouchTrigger_Dtor
 	adds r0, r4, #0
-	bl func_0200ec10
+	bl ModelObject_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0

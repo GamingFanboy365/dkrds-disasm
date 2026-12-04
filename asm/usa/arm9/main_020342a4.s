@@ -665,7 +665,7 @@ Racer_Ctor: @ 0x020347d4
 	movs r0, #0x4a
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02019130
+	bl Collider_Ctor
 	movs r1, #0x4a
 	ldr r0, data_02034a94 @ =0x02095e78
 	lsls r1, r1, #4
@@ -680,7 +680,7 @@ Racer_Ctor: @ 0x020347d4
 	str r0, [r4, r1]
 	adds r1, #0x44
 	adds r0, r4, r1
-	bl func_02019130
+	bl Collider_Ctor
 	ldr r0, data_02034a94 @ =0x02095e78
 	ldr r1, data_02034aa0 @ =0x000004e4
 	movs r2, #1
@@ -694,7 +694,7 @@ Racer_Ctor: @ 0x020347d4
 	str r0, [r4, r1]
 	adds r1, #0x50
 	adds r0, r4, r1
-	bl func_02019130
+	bl Collider_Ctor
 	ldr r0, data_02034a94 @ =0x02095e78
 	ldr r2, data_02034aa4 @ =0x00000534
 	movs r6, #1
@@ -1273,12 +1273,12 @@ Racer_Init: @ 0x02034b18
 .L02034c8a:
 	ldr r0, data_02034e3c @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_0203e6c4
+	bl Scene_IsCutscene
 	cmp r0, #0
 	bne .L02034cf0
 	ldr r0, data_02034e3c @ =0x027e0bcc
 	ldr r0, [r0]
-	bl func_0203e608
+	bl Scene_IsBoss87Or89InMode3
 	cmp r0, #0
 	bne .L02034cf0
 	ldr r0, [r4, #0x10]
@@ -1431,7 +1431,7 @@ Racer_Init: @ 0x02034b18
 .L02034dd8:
 	cmp r1, #0
 	beq .L02034de6
-	bl Net_GetConnectedMask
+	bl Net_GetHostPlayerId
 	ldr r1, data_02034ebc @ =0x000008ac
 	str r0, [r4, r1]
 	b .L02034dec
@@ -1595,7 +1595,7 @@ data_02034ed0: @ 0x02034ed0
 	ldr r0, data_02034fac @ =0x027e0bcc
 	str r3, [r4, r1]
 	ldr r0, [r0]
-	bl func_0203e6c4
+	bl Scene_IsCutscene
 	cmp r0, #0
 	bne .L02034f44
 	ldr r5, [r4, #0x10]
@@ -1991,7 +1991,7 @@ Racer_Vfunc88: @ 0x02035194
 	adds r0, r5, #0
 	adds r1, r5, r1
 	adds r2, r4, #0
-	bl func_0200e670
+	bl Object_InitCollider
 	adds r0, r5, #0
 	ldr r1, [r0]
 	adds r1, #0x98
@@ -2002,7 +2002,7 @@ Racer_Vfunc88: @ 0x02035194
 	adds r0, r5, #0
 	adds r1, r5, r1
 	adds r2, r4, #0
-	bl func_0200e670
+	bl Object_InitCollider
 	adds r0, r5, #0
 	ldr r1, [r0]
 	adds r1, #0x90
@@ -2014,7 +2014,7 @@ Racer_Vfunc88: @ 0x02035194
 	adds r0, r5, #0
 	adds r1, r5, r1
 	movs r2, #7
-	bl func_0200e670
+	bl Object_InitCollider
 	ldr r4, data_0203533c @ =0x020978a8
 	ldr r7, data_02035338 @ =0x00000534
 	movs r6, #0
@@ -2022,10 +2022,10 @@ Racer_Vfunc88: @ 0x02035194
 	ldr r0, data_02035334 @ =0x000004e4
 	ldr r1, [r4]
 	adds r0, r5, r0
-	bl func_0201916c
+	bl Collider_AddToMask
 	ldr r1, [r4]
 	adds r0, r5, r7
-	bl func_0201916c
+	bl Collider_AddToMask
 	adds3 r6, r6, 1
 	adds3 r4, r4, 4
 	cmp r6, #4
@@ -2037,7 +2037,7 @@ Racer_Vfunc88: @ 0x02035194
 .L0203527e:
 	ldr r1, [r4]
 	adds r0, r5, r7
-	bl func_0201916c
+	bl Collider_AddToMask
 	adds3 r6, r6, 1
 	adds3 r4, r4, 4
 	cmp r6, #4
@@ -2121,7 +2121,7 @@ data_02035328: @ 0x02035328
 data_0203532c: @ 0x0203532c
 	.word 0x00000624
 data_02035330: @ 0x02035330
-	.word func_01fff790
+	.word Collision_FilterRequire400
 data_02035334: @ 0x02035334
 	.word 0x000004e4
 data_02035338: @ 0x02035338
@@ -2693,7 +2693,7 @@ Racer_UseBoostWeapon: @ 0x020356c0
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, #0x20
-	bl func_0201e2b0
+	bl Sound_AttenuateByCamera
 	adds r1, r0, #0
 	lsls r0, r5, #0x10
 	asrs r0, r0, #0x10
@@ -3123,7 +3123,7 @@ Racer_UseMagnet: @ 0x02035a9c
 	bl Progress_IncCounterA0
 	ldr r0, data_02035bbc @ =0x00000333
 	movs r1, #1
-	bl func_02019c04
+	bl Rumble_PlayBoost
 	b .L02035ba0
 .L02035b0a:
 	movs r3, #0x19
@@ -3146,7 +3146,7 @@ Racer_UseMagnet: @ 0x02035a9c
 	bl Progress_IncCounterA0
 	ldr r0, data_02035bbc @ =0x00000333
 	movs r1, #1
-	bl func_02019c04
+	bl Rumble_PlayBoost
 	b .L02035ba0
 .L02035b40:
 	movs r3, #0xe1
@@ -3169,7 +3169,7 @@ Racer_UseMagnet: @ 0x02035a9c
 	bl Progress_IncCounterA0
 	ldr r0, data_02035bbc @ =0x00000333
 	movs r1, #1
-	bl func_02019c04
+	bl Rumble_PlayBoost
 	b .L02035ba0
 .L02035b76:
 	str r1, [sp]
@@ -3452,7 +3452,7 @@ Racer_CollectBalloon: @ 0x02035cd0
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, #0x20
-	bl func_0201e2b0
+	bl Sound_AttenuateByCamera
 	ldr r2, data_02035e5c @ =0x000007fc
 	adds r1, r0, #0
 	ldr r0, [r4, r2]
@@ -3710,38 +3710,38 @@ Racer_VfuncF8: @ 0x02035f10
 	add r1, sp, #0x44
 	add r0, sp, #0x2c
 	adds r1, #3
-	blx func_0201aa4c
+	blx BitStream_Init
 	add r0, sp, #0x2c
 	adds r1, r4, #0
 	movs r2, #0x20
-	blx BitWriter_Write
+	blx BitStream_Write
 	ldr r1, [r6, #0x20]
 	add r0, sp, #0x2c
 	movs r2, #9
 	movs r3, #0x14
-	bl func_02011164
+	bl BitWriter_WriteFx
 	ldr r1, [r5, #8]
 	add r0, sp, #0x2c
 	movs r2, #9
 	movs r3, #0x14
-	bl func_02011164
+	bl BitWriter_WriteFx
 	ldr r1, [r5, #4]
 	add r0, sp, #0x2c
 	movs r2, #9
 	movs r3, #0x14
-	bl func_02011164
+	bl BitWriter_WriteFx
 	add r0, sp, #0x2c
 	movs r1, #0
 	movs r2, #8
-	blx BitWriter_Write
+	blx BitStream_Write
 	add r0, sp, #0x2c
 	movs r1, #0
 	movs r2, #0xc
-	blx BitWriter_Write
+	blx BitStream_Write
 	add r0, sp, #0x2c
 	movs r1, #0
 	movs r2, #0x20
-	blx BitWriter_Write
+	blx BitStream_Write
 	ldr r0, data_0203625c @ =0x027e0bbc
 	add r1, sp, #0x44
 	ldr r0, [r0]
@@ -3961,53 +3961,53 @@ Racer_VfuncF8: @ 0x02035f10
 	add r1, sp, #0x34
 	add r0, sp, #0x24
 	adds r1, #1
-	blx func_0201aa4c
+	blx BitStream_Init
 	add r0, sp, #0x24
 	adds r1, r5, #0
 	movs r2, #3
-	blx BitWriter_Write
+	blx BitStream_Write
 	ldr r1, [sp, #8]
 	add r0, sp, #0x24
 	movs r2, #3
-	blx BitWriter_Write
+	blx BitStream_Write
 	add r0, sp, #0x24
 	adds r1, r7, #0
 	movs r2, #2
-	blx BitWriter_Write
+	blx BitStream_Write
 	ldr r1, [r4, #0x20]
 	add r0, sp, #0x24
 	movs r2, #9
 	movs r3, #0x14
-	bl func_02011164
+	bl BitWriter_WriteFx
 	ldr r1, [r4, #0x28]
 	add r0, sp, #0x24
 	movs r2, #9
 	movs r3, #0x14
-	bl func_02011164
+	bl BitWriter_WriteFx
 	ldr r1, [r4, #0x24]
 	add r0, sp, #0x24
 	movs r2, #7
 	movs r3, #0x11
-	bl func_02011164
+	bl BitWriter_WriteFx
 	ldr r1, [r4, #0x3c]
 	add r0, sp, #0x24
 	asrs r1, r1, #8
 	movs r2, #0xc
-	blx BitWriter_Write
+	blx BitStream_Write
 	ldr r1, [r4, #0x38]
 	add r0, sp, #0x24
 	asrs r1, r1, #8
 	movs r2, #0xc
-	blx BitWriter_Write
+	blx BitStream_Write
 	ldr r1, [r4, #0x40]
 	add r0, sp, #0x24
 	asrs r1, r1, #8
 	movs r2, #0xc
-	blx BitWriter_Write
+	blx BitStream_Write
 	add r0, sp, #0x24
 	adds r1, r6, #0
 	movs r2, #0x20
-	blx BitWriter_Write
+	blx BitStream_Write
 	ldr r0, data_0203625c @ =0x027e0bbc
 	ldr r3, data_02036260 @ =0x0000ffff
 	ldr r0, [r0]
@@ -4036,19 +4036,19 @@ Racer_VfuncF8: @ 0x02035f10
 	add r1, sp, #0x10
 	add r0, sp, #0x1c
 	adds r1, #3
-	blx func_0201aa4c
+	blx BitStream_Init
 	add r0, sp, #0x1c
 	adds r1, r5, #0
 	movs r2, #3
-	blx BitWriter_Write
+	blx BitStream_Write
 	add r0, sp, #0x1c
 	adds r1, r7, #0
 	movs r2, #3
-	blx BitWriter_Write
+	blx BitStream_Write
 	add r0, sp, #0x1c
 	adds r1, r6, #0
 	movs r2, #2
-	blx BitWriter_Write
+	blx BitStream_Write
 	ldr r0, data_0203625c @ =0x027e0bbc
 	add r1, sp, #0x10
 	ldr r0, [r0]
@@ -4147,19 +4147,19 @@ data_0203627c: @ 0x0203627c
 	add r1, sp, #0x10
 	add r0, sp, #0x14
 	adds r1, #1
-	blx func_0201aa4c
+	blx BitStream_Init
 	add r0, sp, #0x14
 	adds r1, r5, #0
 	movs r2, #3
-	blx BitWriter_Write
+	blx BitStream_Write
 	add r0, sp, #0x14
 	movs r1, #0
 	movs r2, #3
-	blx BitWriter_Write
+	blx BitStream_Write
 	add r0, sp, #0x14
 	movs r1, #0
 	movs r2, #2
-	blx BitWriter_Write
+	blx BitStream_Write
 	ldr r0, data_02036364 @ =0x027e0bbc
 	ldr r3, data_02036368 @ =0x0000ffff
 	ldr r0, [r0]
@@ -4174,7 +4174,7 @@ data_0203627c: @ 0x0203627c
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, r4, #0
-	bl func_0201e2b0
+	bl Sound_AttenuateByCamera
 	adds r1, r0, #0
 	beq .L02036358
 	movs r0, #0xdf
@@ -4267,19 +4267,19 @@ Racer_DiscardWeapon: @ 0x02036370
 	add r1, sp, #0
 	add r0, sp, #4
 	adds r1, #1
-	blx func_0201aa4c
+	blx BitStream_Init
 	add r0, sp, #4
 	adds r1, r4, #0
 	movs r2, #3
-	blx BitWriter_Write
+	blx BitStream_Write
 	add r0, sp, #4
 	movs r1, #0
 	movs r2, #3
-	blx BitWriter_Write
+	blx BitStream_Write
 	movs r1, #2
 	add r0, sp, #4
 	adds r2, r1, #0
-	blx BitWriter_Write
+	blx BitStream_Write
 	ldr r0, data_02036444 @ =0x027e0bbc
 	ldr r3, data_02036448 @ =0x0000ffff
 	ldr r0, [r0]
@@ -4556,47 +4556,47 @@ Racer_Vfunc1C: @ 0x020364e4
 	adds r1, r5, #1
 	str r0, [r2]
 	add r0, sp, #0x10
-	blx func_0201aa4c
+	blx BitStream_Init
 	add r0, sp, #0x10
 	movs r1, #8
-	blx func_0201aa5c
+	blx BitStream_SetPos
 	add r0, sp, #0x10
 	movs r1, #9
 	movs r2, #0x14
-	bl func_02011174
+	bl BitReader_ReadFx
 	str r0, [r4, #0x20]
 	add r0, sp, #0x10
 	movs r1, #9
 	movs r2, #0x14
-	bl func_02011174
+	bl BitReader_ReadFx
 	str r0, [r4, #0x28]
 	add r0, sp, #0x10
 	movs r1, #7
 	movs r2, #0x11
-	bl func_02011174
+	bl BitReader_ReadFx
 	str r0, [r4, #0x24]
 	add r0, sp, #8
 	adds r1, r5, #1
-	blx func_0201aa4c
+	blx BitStream_Init
 	add r0, sp, #8
 	movs r1, #0x41
-	blx func_0201aa5c
+	blx BitStream_SetPos
 	add r0, sp, #8
 	movs r1, #0xc
 	movs r2, #0
-	blx func_0201aa64
+	blx BitStream_Read
 	lsls r0, r0, #8
 	str r0, [r4, #0x3c]
 	add r0, sp, #8
 	movs r1, #0xc
 	movs r2, #0
-	blx func_0201aa64
+	blx BitStream_Read
 	lsls r0, r0, #8
 	str r0, [r4, #0x38]
 	add r0, sp, #8
 	movs r1, #0xc
 	movs r2, #0
-	blx func_0201aa64
+	blx BitStream_Read
 	lsls r0, r0, #8
 	str r0, [r4, #0x40]
 	adds r0, r5, #1
@@ -4694,7 +4694,7 @@ Racer_Vfunc1C: @ 0x020364e4
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, #0x20
-	bl func_0201e2b0
+	bl Sound_AttenuateByCamera
 	movs r1, #3
 	adds r6, r0, #0
 	adds r0, r5, #1
@@ -4755,24 +4755,24 @@ Racer_Vfunc1C: @ 0x020364e4
 .L020367f0:
 	add r0, sp, #0
 	adds r1, r5, #1
-	blx func_0201aa4c
+	blx BitStream_Init
 	add r0, sp, #0
 	movs r1, #0x20
-	blx func_0201aa5c
+	blx BitStream_SetPos
 	add r0, sp, #0
 	movs r1, #9
 	movs r2, #0x14
-	bl func_02011174
+	bl BitReader_ReadFx
 	adds r5, r0, #0
 	add r0, sp, #0
 	movs r1, #9
 	movs r2, #0x14
-	bl func_02011174
+	bl BitReader_ReadFx
 	adds r6, r0, #0
 	add r0, sp, #0
 	movs r1, #9
 	movs r2, #0x14
-	bl func_02011174
+	bl BitReader_ReadFx
 	adds r2, r0, #0
 	movs r0, #0x82
 	lsls r0, r0, #2
@@ -4796,7 +4796,7 @@ Racer_Vfunc1C: @ 0x020364e4
 .L0203684e:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl func_0200e6b0
+	bl Object_HandleMessage
 .L02036856:
 	add sp, #0x30
 	pop {r4, r5, r6, pc}
@@ -5020,9 +5020,9 @@ Racer_CreateAmmoHud: @ 0x020369c8
 	movs r1, #0x28
 	movs r2, #0xaf
 	str r3, [sp]
-	bl func_02055e68
+	bl Hud_CreateDefault
 	movs r1, #0
-	bl func_02055570
+	bl HudElement_SetPriority
 	ldr r0, data_020369fc @ =0x00000806
 	movs r1, #1
 	strb r1, [r4, r0]
@@ -5114,7 +5114,7 @@ Racer_StartGhostRecording: @ 0x02036a6c
 	movs r0, #0x4a
 	lsls r0, r0, #4
 	adds r0, r5, r0
-	bl func_0201918c
+	bl Collider_RemoveFromMask
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
@@ -5212,47 +5212,47 @@ Racer_SetupGhostPlayback: @ 0x02036b20
 	movs r0, #0x4a
 	lsls r0, r0, #4
 	adds r0, r5, r0
-	bl func_020191d0
+	bl Collider_ClearMask
 	ldr r0, data_02036be4 @ =0x000004e4
 	adds r0, r5, r0
-	bl func_020191d0
+	bl Collider_ClearMask
 	ldr r0, data_02036be8 @ =0x00000534
 	adds r0, r5, r0
-	bl func_020191d0
+	bl Collider_ClearMask
 	ldr r0, data_02036be4 @ =0x000004e4
 	movs r1, #8
 	adds r0, r5, r0
-	bl func_0201916c
+	bl Collider_AddToMask
 	ldr r0, data_02036be4 @ =0x000004e4
 	movs r1, #9
 	adds r0, r5, r0
-	bl func_0201916c
+	bl Collider_AddToMask
 	ldr r0, data_02036be4 @ =0x000004e4
 	movs r1, #0xa
 	adds r0, r5, r0
-	bl func_0201916c
+	bl Collider_AddToMask
 	ldr r0, data_02036be8 @ =0x00000534
 	movs r1, #8
 	adds r0, r5, r0
-	bl func_0201916c
+	bl Collider_AddToMask
 	ldr r0, data_02036be8 @ =0x00000534
 	movs r1, #9
 	adds r0, r5, r0
-	bl func_0201916c
+	bl Collider_AddToMask
 	ldr r0, data_02036be8 @ =0x00000534
 	movs r1, #0xa
 	adds r0, r5, r0
-	bl func_0201916c
+	bl Collider_AddToMask
 	movs r0, #0x4a
 	lsls r0, r0, #4
 	adds r0, r5, r0
 	movs r1, #0xb
-	bl func_0201916c
+	bl Collider_AddToMask
 	movs r1, #0x69
 	lsls r1, r1, #4
 	adds r0, r5, r1
 	subs r1, #0xf6
-	bl func_02011f2c
+	bl ModelInstance_SetAlpha
 	movs r1, #0
 	adds r0, r5, #0
 	mvns r1, r1
@@ -5261,7 +5261,7 @@ Racer_SetupGhostPlayback: @ 0x02036b20
 	ldr r0, data_02036bec @ =0x000006b4
 	ldr r1, data_02036bf0 @ =0x0000059a
 	adds r0, r5, r0
-	bl func_02011f2c
+	bl ModelInstance_SetAlpha
 	movs r1, #0
 	movs r0, #0x1f
 	mvns r1, r1
@@ -5395,7 +5395,7 @@ Racer_Vfunc60: @ 0x02036bf4
 	adds r0, r5, r1
 	rsbs r1, r7, #0
 	adds r2, r7, #0
-	bl func_02010688
+	bl Rng_NextInRange
 	adds r1, r0, #0
 	adds r0, r5, #0
 	movs r2, #1
@@ -5407,7 +5407,7 @@ Racer_Vfunc60: @ 0x02036bf4
 	bne .L02036d06
 	ldr r0, data_02036d18 @ =0x000004cd
 	movs r1, #1
-	bl func_02019bdc
+	bl Rumble_PlayHit
 .L02036d06:
 	pop {r3, r4, r5, r6, r7, pc}
 data_02036d08: @ 0x02036d08
@@ -5530,7 +5530,7 @@ Racer_StartSpin: @ 0x02036d94
 	movs r0, #1
 	lsls r0, r0, #0xc
 	movs r1, #5
-	bl func_02019c18
+	bl Rumble_PlaySpin
 .L02036de8:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -5693,7 +5693,7 @@ Racer_StartFloatUp: @ 0x02036eec
 	ldr r0, [r0]
 	ldr r2, [r5, #0x28]
 	lsls r3, r3, #0x1c
-	bl func_02007170
+	bl World_GetWaterHeight
 	ldr r1, [r5, #0x24]
 	subs r0, r0, r1
 	asrs r1, r0, #0x1f
@@ -5758,7 +5758,7 @@ Racer_StartFloatUp: @ 0x02036eec
 	beq .L02036f94
 	ldr r0, data_02036fa8 @ =0x0000019a
 	movs r1, #2
-	bl func_02019c04
+	bl Rumble_PlayBoost
 .L02036f94:
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -5990,7 +5990,7 @@ Racer_UpdateAuras: @ 0x020370cc
 	ldr r1, data_020371a8 @ =0x00000655
 	adds r0, r6, #0
 	ldrb r1, [r5, r1]
-	bl func_02018ed4
+	bl Bounds_SetHidden
 	ldr r0, data_020371a8 @ =0x00000655
 	ldrb r0, [r5, r0]
 	cmp r0, #1
@@ -6009,7 +6009,7 @@ Racer_UpdateAuras: @ 0x020370cc
 .L02037164:
 	adds r0, r6, #0
 	movs r1, #1
-	bl func_02018ed4
+	bl Bounds_SetHidden
 	b .L02037196
 .L0203716e:
 	movs r0, #0x27
@@ -6019,7 +6019,7 @@ Racer_UpdateAuras: @ 0x020370cc
 	bne .L02037180
 	adds r0, r6, #0
 	movs r1, #0
-	bl func_02018ed4
+	bl Bounds_SetHidden
 .L02037180:
 	movs r0, #0x9b
 	lsls r0, r0, #2
@@ -6152,7 +6152,7 @@ Racer_UpdateMagnet: @ 0x020371ac
 	add r0, sp, #0x28
 	adds r1, #0x20
 	add r2, sp, #0x1c
-	bl func_0201112c
+	bl Plane_FromPointNormal
 	ldr r1, data_020374dc @ =0x0203d865
 	adds r0, r4, #0
 	add r2, sp, #0x28
@@ -6291,7 +6291,7 @@ Racer_UpdateMagnet: @ 0x020371ac
 	add r0, sp, #0x28
 	adds r1, #0x20
 	add r2, sp, #0x10
-	bl func_0201112c
+	bl Plane_FromPointNormal
 	movs r0, #0
 	str r0, [sp, #0x38]
 	adds r0, r4, #0
@@ -6498,7 +6498,7 @@ Racer_StartMagnetPull: @ 0x02037510
 	bne .L02037544
 	ldr r0, data_02037564 @ =0x0000019a
 	movs r1, #3
-	bl func_02019c04
+	bl Rumble_PlayBoost
 .L02037544:
 	cmp r6, #7
 	bne .L0203755a
@@ -7036,7 +7036,7 @@ Racer_UpdateAI: @ 0x02037784
 	tst r0, r1
 	bne .L02037982
 	add r0, sp, #0x10
-	bl func_0203f800
+	bl Game_GetViewFocusPos
 	cmp r0, #0
 	beq .L02037982
 	movs r0, #0x77

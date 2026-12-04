@@ -29,7 +29,7 @@ Obj044_Ctor: @ 0x02024144
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xf4
-	bl func_0201943c
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_02024190 @ =0x02097854
 	adds r0, #0xf4
@@ -119,7 +119,7 @@ Obj044_Init: @ 0x020241f0
 	adds r0, r4, #0
 	adds r0, #0xcc
 	movs r2, #4
-	bl func_02011188
+	bl BillboardSprite_SetModel
 	movs r1, #2
 	adds r0, r4, #0
 	lsls r1, r1, #0xc
@@ -268,7 +268,7 @@ Obj044_OrientAlong: @ 0x02024320
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0x9c
-	bl func_02010a94
+	bl Mtx33_FromDirection
 	movs r0, #1
 	ldr r5, [r4, #0x2c]
 	lsls r0, r0, #0xc
@@ -387,7 +387,7 @@ Obj044_Callback1: @ 0x02024404
 	adds r1, r5, #0
 	add r2, sp, #0
 	adds r3, #0x20
-	bl func_02011288
+	bl BillboardSprite_Draw
 	adds r0, r4, #0
 	adds r5, #0xc
 	adds r2, r4, #0
@@ -451,27 +451,27 @@ Obj044_InitCollider: @ 0x02024488
 	adds r0, r4, #0
 	adds r1, #0xf4
 	movs r2, #0x1a
-	bl func_0200e664
+	bl Object_InitCollider
 	b .L020244b4
 .L020244a8:
 	adds r1, r4, #0
 	adds r0, r4, #0
 	adds r1, #0xf4
 	movs r2, #0x1b
-	bl func_0200e664
+	bl Object_InitCollider
 .L020244b4:
 	adds r0, r4, #0
 	adds r0, #0xf4
 	movs r1, #4
-	bl func_02019478
+	bl Collider_AddToMask
 	adds r0, r4, #0
 	adds r0, #0xf4
 	movs r1, #6
-	bl func_02019478
+	bl Collider_AddToMask
 	adds r0, r4, #0
 	adds r0, #0xf4
 	movs r1, #5
-	bl func_02019478
+	bl Collider_AddToMask
 	movs r1, #0x47
 	lsls r1, r1, #2
 	ldr r2, [r4, r1]
@@ -524,7 +524,7 @@ Obj044_CheckWallHit: @ 0x020244f8
 	pop {r3, r4, pc}
 	.byte 0xc0, 0x46
 data_02024538: @ 0x02024538
-	.word func_0205eef4
+	.word Collision_FilterExclude100Obj044
 data_0202453c: @ 0x0202453c
 	.word 0x027e0bbc
 data_02024540: @ 0x02024540
@@ -566,7 +566,7 @@ Obj044_Vfunc14: @ 0x02024558
 	lsls r1, r1, #0xc
 	movs r2, #3
 	adds r3, #0x20
-	bl func_0201dce4
+	bl Sound_PlaySE3D
 	ldr r3, data_0202459c @ =0x02097f00
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -683,7 +683,7 @@ Obj045_Update: @ 0x02024618
 	lsls r0, r0, #0xb
 	adds r1, #0x20
 	adds r2, #0x10
-	bl func_0201e5a4
+	bl Sound_AttenuateByDistance
 	adds r1, r0, #0
 	cmp r1, #0
 	ble .L02024674
@@ -757,7 +757,7 @@ Obj0D8_Init: @ 0x020246d4
 	movs r1, #0x3a
 	adds r0, r4, r0
 	lsls r1, r1, #4
-	bl func_020113dc
+	bl ModelCollider_Init
 	adds r0, r4, #0
 	movs r1, #3
 	adds r0, #0x46
@@ -856,7 +856,7 @@ Obj0D8_Update: @ 0x02024770
 	ldr r1, data_02024870 @ =0x00001333
 	adds3 r0, r0, 4
 	str r1, [r4, r0]
-	bl func_02009398
+	bl Net_IsHost
 	cmp r0, #0
 	beq .L0202483e
 	ldr r0, data_02024874 @ =0x027e0bac
@@ -877,15 +877,15 @@ Obj0D8_Update: @ 0x02024770
 	add r1, sp, #8
 	add r0, sp, #0
 	adds r1, #1
-	blx func_0201ad6c
+	blx BitStream_Init
 	ldr r1, [r4, #0x10]
 	add r0, sp, #0
 	movs r2, #0xa
-	blx BitWriter_Write
+	blx BitStream_Write
 	ldr r1, [r4, #0x3c]
 	add r0, sp, #0
 	movs r2, #0x14
-	blx BitWriter_Write
+	blx BitStream_Write
 	ldr r0, data_02024878 @ =0x027e0bc0
 	ldr r3, data_0202487c @ =0x0000ffff
 	ldr r0, [r0]
@@ -936,7 +936,7 @@ Obj0D8_Update: @ 0x02024770
 	adds r1, #0x2c
 	adds r2, #0x38
 	adds r3, #0x20
-	bl func_020117fc
+	bl ModelCollider_Update
 	ldr r0, data_0202488c @ =0x000002c2
 	movs r1, #0
 	strb r1, [r4, r0]
@@ -1209,19 +1209,19 @@ Obj0D8_Vfunc1C: @ 0x02024a80
 	bne .L02024ab0
 	add r0, sp, #0
 	adds3 r1, r1, 1
-	blx func_0201ad6c
+	blx BitStream_Init
 	add r0, sp, #0
 	movs r1, #0xa
-	blx func_0201ad7c
+	blx BitStream_SetPos
 	add r0, sp, #0
 	movs r1, #0x14
 	movs r2, #0
-	blx func_0201ad84
+	blx BitStream_Read
 	add sp, #8
 	str r0, [r4, #0x3c]
 	pop {r4, pc}
 .L02024ab0:
-	bl func_0200e6a4
+	bl Object_HandleMessage
 	add sp, #8
 	pop {r4, pc}
 
@@ -1237,7 +1237,7 @@ Obj0D8_Dtor: @ 0x02024ab8
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020117c8
+	bl ModelCollider_Release
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -1259,7 +1259,7 @@ Obj0D8_DeletingDtor: @ 0x02024ae4
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020117c8
+	bl ModelCollider_Release
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -1306,7 +1306,7 @@ Obj14F_Init: @ 0x02024b34
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, #0x20
-	bl func_0201e5dc
+	bl Sound_AttenuateByCamera
 	adds r1, r0, #0
 	movs r0, #0x2f
 	movs r2, #3
@@ -1447,7 +1447,7 @@ Obj14F_Vfunc44: @ 0x02024bbc
 	movs r1, #0x4b
 	asrs r0, r0, #0xc
 	lsls r1, r1, #2
-	bl func_0201d384
+	bl Music_MoveVolume
 	movs r1, #1
 	str r1, [sp]
 	movs r0, #0
@@ -1470,7 +1470,7 @@ Obj14F_Vfunc44: @ 0x02024bbc
 	lsls r1, r1, #2
 	ldr r1, [r5, r1]
 	adds r0, r4, #0
-	bl func_02057afc
+	bl HudCounter_SetValue
 	adds r0, r6, #0
 	bl sym_020e5848
 	cmp r0, #0
@@ -1599,7 +1599,7 @@ Obj14F_StateFly: @ 0x02024da4
 	add r0, sp, #0
 	adds r1, #0x20
 	adds r2, r4, r2
-	bl func_02011120
+	bl Plane_FromPointNormal
 	movs r0, #0x19
 	lsls r0, r0, #0x10
 	str r0, [sp, #0x10]
@@ -1756,7 +1756,7 @@ Obj14F_Vfunc48: @ 0x02024ecc
 	ldrh r1, [r4, r1]
 	asrs r0, r0, #0xc
 	subs r1, r2, r1
-	bl func_0201d384
+	bl Music_MoveVolume
 .L02024f06:
 	ldr r3, data_02024f6c @ =0x02097ff4
 	adds r0, r4, #0
@@ -1882,7 +1882,7 @@ Obj14F_Vfunc4C: @ 0x02024f70
 	adds r0, r4, #0
 	adds r1, r4, r1
 	adds r2, #0xec
-	bl func_0200e5c8
+	bl Object_MatrixFromDirection
 	adds r2, r4, #0
 	adds r0, r4, #0
 	add r1, sp, #0xc
@@ -1930,7 +1930,7 @@ Obj14F_Explode: @ 0x02025038
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, #0x20
-	bl func_0201e5dc
+	bl Sound_AttenuateByCamera
 	adds r1, r0, #0
 	beq .L02025084
 	movs r0, #0x1f
@@ -1941,7 +1941,7 @@ Obj14F_Explode: @ 0x02025038
 	ldr r0, data_02025140 @ =0x020d399c
 	movs r1, #0x3c
 	ldrb r0, [r0]
-	bl func_0201d384
+	bl Music_MoveVolume
 	adds r0, r4, #0
 	bl Missile_RemoveCollider
 	adds r0, r4, #0
@@ -2180,7 +2180,7 @@ Obj14F_Blast: @ 0x02025164
 	blx FX_Mul
 	asrs r0, r0, #0xc
 	movs r1, #0
-	bl func_0201d384
+	bl Music_MoveVolume
 .L02025284:
 	cmp r4, #0
 	beq .L02025294
@@ -2584,7 +2584,7 @@ Obj14FEffect_StateWaitTouch: @ 0x02025578
 	cmp r0, #0
 	beq .L020255de
 	movs r0, #2
-	bl func_0203fd4c
+	bl Pause_HasFlags
 	cmp r0, #0
 	bne .L020255de
 	adds r0, r4, #0
@@ -2669,7 +2669,7 @@ Obj11E_Init: @ 0x02025634
 	ldr r3, data_020256c0 @ =0x7fffffff
 	adds r0, #0x28
 	adds r1, #0x20
-	bl func_020189b0
+	bl DrawBudget_GetParticleScale
 	adds r2, r0, #0
 	ldr r1, data_020256c4 @ =0x00000333
 	movs r0, #0x12
@@ -3042,7 +3042,7 @@ Obj14B_Vfunc4C: @ 0x020258d8
 	adds r0, r4, #0
 	adds r1, r4, r1
 	adds r2, #0xec
-	bl func_0200e5c8
+	bl Object_MatrixFromDirection
 	adds r0, r4, #0
 	bl Missile_UpdateBounds
 	add sp, #0xc
@@ -3092,7 +3092,7 @@ Obj14B_LaunchAtTarget: @ 0x02025934
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, #0x20
-	bl func_0201e5dc
+	bl Sound_AttenuateByCamera
 	adds r1, r0, #0
 	movs r0, #0x2f
 	movs r2, #3
@@ -3268,7 +3268,7 @@ HomingMissile_Update: @ 0x02025ab4
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, #0x20
-	bl func_0201e5dc
+	bl Sound_AttenuateByCamera
 	adds r1, r0, #0
 	cmp r1, #0
 	ble .L02025b1a
@@ -3277,7 +3277,7 @@ HomingMissile_Update: @ 0x02025ab4
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	beq .L02025b08
-	bl func_0201e0c8
+	bl Sound_SetVolume
 	b .L02025b30
 .L02025b08:
 	movs r0, #0x31
@@ -3759,10 +3759,10 @@ HomingMissile_AssignTargets: @ 0x02025dfc
 	add r0, sp, #0x54
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02011120
+	bl Plane_FromPointNormal
 	ldr r1, [sp, #0x2c]
 	add r0, sp, #0x54
-	bl func_02011138
+	bl Plane_ClassifyPoint
 	cmp r0, #2
 	bne .L02025efc
 	ldr r0, [sp, #0x2c]
@@ -3981,7 +3981,7 @@ Obj0A7_Init: @ 0x02025ff4
 	adds r0, r4, #0
 	adds r1, r4, r1
 	movs r2, #0xd
-	bl func_0200e664
+	bl Object_InitCollider
 	ldr r0, data_020260ac @ =0x027e0bec
 	movs r1, #0x56
 	lsls r1, r1, #2
@@ -4040,7 +4040,7 @@ Obj0A7_Update: @ 0x020260b4
 	adds r1, #0xb0
 	adds r2, #0x20
 	adds r3, #0x2c
-	bl func_0201e728
+	bl SplinePath_GetTransform
 	adds r0, r4, #0
 	adds r0, #0x78
 	ldrb r0, [r0]
@@ -4108,7 +4108,7 @@ Obj0A7_Update: @ 0x020260b4
 	movs r1, #7
 	adds r0, r5, #0
 	ands r1, r2
-	bl func_02013030
+	bl Sprite_SetFrame
 .L02026182:
 	adds r1, r4, #0
 	adds r1, #0x8c
@@ -4170,7 +4170,7 @@ Obj0A7_Update: @ 0x020260b4
 	adds r1, #0x20
 	adds r2, #0x10
 	lsls r3, r3, #0x12
-	bl func_0201e5a4
+	bl Sound_AttenuateByDistance
 	adds r1, r0, #0
 	ldr r0, data_020262a8 @ =0x00000143
 	cmp r1, r0
@@ -4184,7 +4184,7 @@ Obj0A7_Update: @ 0x020260b4
 	movs r0, #0x1f
 	movs r2, #2
 	str r3, [sp, #0xc]
-	bl func_0201dd04
+	bl Sound_PlaySEEx
 .L02026222:
 	movs r0, #1
 	ldr r1, [r4, #0x24]
@@ -4272,7 +4272,7 @@ Obj0A7_Dtor: @ 0x020262b0
 	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	adds r0, #0x7c
-	bl func_0201e600
+	bl SplinePath_Dtor
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -4297,7 +4297,7 @@ Obj0A7_DeletingDtor: @ 0x020262e4
 	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	adds r0, #0x7c
-	bl func_0201e600
+	bl SplinePath_Dtor
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -4334,7 +4334,7 @@ Obj0A7_UpdateLoopSound: @ 0x02026328
 	adds r1, #0x20
 	adds r2, #0x10
 	lsls r3, r3, #0x12
-	bl func_0201e5a4
+	bl Sound_AttenuateByDistance
 	adds r1, r0, #0
 	ldr r0, data_020263a0 @ =0x00000143
 	cmp r1, r0
@@ -4343,7 +4343,7 @@ Obj0A7_UpdateLoopSound: @ 0x02026328
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02026362
-	bl func_0201e0c8
+	bl Sound_SetVolume
 	add sp, #0x10
 	pop {r4, pc}
 .L02026362:
@@ -4356,7 +4356,7 @@ Obj0A7_UpdateLoopSound: @ 0x02026328
 	movs r0, #0x44
 	movs r2, #2
 	str r3, [sp, #0xc]
-	bl func_0201dd04
+	bl Sound_PlaySEEx
 	movs r1, #0x6a
 	lsls r1, r1, #2
 	add sp, #0x10
@@ -4506,7 +4506,7 @@ Obj0A7_InitPath: @ 0x02026490
 	ldr r2, [r2]
 	adds r0, #0x7c
 	movs r3, #0xa
-	bl func_0201e650
+	bl SplinePath_InitById
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_020264a8: @ 0x020264a8
@@ -4525,7 +4525,7 @@ Obj0A7_Draw: @ 0x020264ac
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
 	add r1, sp, #0x14
-	bl func_020165a8
+	bl TexEntry_GetDrawParams
 	movs r1, #0xa
 	add r0, sp, #0x14
 	strh r1, [r0, #0x3c]
@@ -4546,7 +4546,7 @@ Obj0A7_Draw: @ 0x020264ac
 	add r1, sp, #0x4c
 	ldr r0, [r0, #4]
 	adds r3, #0x20
-	blx func_01ffdb14
+	blx DropShadow_Draw
 	movs r2, #0x42
 	adds r0, r5, #0
 	adds r4, #0xc
@@ -4564,7 +4564,7 @@ Obj0A7_Draw: @ 0x020264ac
 	cmp r1, r0
 	bne .L02026544
 	movs r0, #0xa
-	blx func_01ffd838
+	blx Decal_GetDLSize
 	adds r1, r5, #0
 	adds r1, #0xf4
 	ldr r1, [r1]
@@ -4916,7 +4916,7 @@ Obj059_Update: @ 0x02026754
 	lsls r0, r0, #0xc
 	adds r1, #0x20
 	adds r2, #0x10
-	bl func_0201e5a4
+	bl Sound_AttenuateByDistance
 	adds r7, r0, #0
 	ldr r0, data_02026888 @ =0x00000143
 	cmp r7, r0
@@ -4970,7 +4970,7 @@ Obj059_Update: @ 0x02026754
 	movs r0, #0x58
 	ldrsh r0, [r5, r0]
 	adds r1, r7, #0
-	bl func_0201dd04
+	bl Sound_PlaySEEx
 	str r0, [r5, #0x4c]
 .L02026838:
 	ldr r0, [r5, #0x4c]
@@ -4992,7 +4992,7 @@ Obj059_Update: @ 0x02026754
 	lsls r0, r0, #0xc
 	adds r1, #0x20
 	adds r2, #0x10
-	bl func_0201e5a4
+	bl Sound_AttenuateByDistance
 	adds r1, r0, #0
 	ldr r0, data_02026888 @ =0x00000143
 	cmp r1, r0
@@ -5004,7 +5004,7 @@ Obj059_Update: @ 0x02026754
 	str r0, [r5, #0x4c]
 	pop {r3, r4, r5, r6, r7, pc}
 .L02026878:
-	bl func_0201e0c8
+	bl Sound_SetVolume
 .L0202687c:
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
@@ -5060,7 +5060,7 @@ Obj057_Init: @ 0x0202688c
 	adds r1, r4, r1
 	movs r2, #0xb
 	lsls r3, r3, #0xc
-	bl func_0200e664
+	bl Object_InitCollider
 	ldr r0, data_02026958 @ =0x027e0bdc
 	ldr r0, [r0]
 	cmp r0, #2
@@ -5069,7 +5069,7 @@ Obj057_Init: @ 0x0202688c
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r1, #7
-	bl func_02019478
+	bl Collider_AddToMask
 .L02026908:
 	ldr r0, data_0202695c @ =0x027e0bd8
 	ldr r0, [r0]
@@ -5352,7 +5352,7 @@ Obj057_State3: @ 0x020269fc
 	lsls r0, r0, #0xc
 	adds r1, r5, #0
 	adds r2, #0x10
-	bl func_0201e5a4
+	bl Sound_AttenuateByDistance
 	adds r1, r0, #0
 	cmp r1, #0
 	ble .L02026b56
@@ -5480,7 +5480,7 @@ Obj057_InitPath: @ 0x02026c1c
 	ldr r2, [r2]
 	adds r0, #0xcc
 	movs r3, #5
-	bl func_0201e650
+	bl SplinePath_InitById
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_02026c34: @ 0x02026c34
@@ -5502,13 +5502,13 @@ Obj057_FollowPath: @ 0x02026c38
 	adds r1, r4, r1
 	adds r2, #0x20
 	adds r3, #0x2c
-	bl func_0201e728
+	bl SplinePath_GetTransform
 	adds r0, r4, #0
 	adds r4, #0x38
 	adds r0, #0x9c
 	adds r1, r4, #0
 	movs r2, #2
-	blx func_02010b84
+	blx Mtx_GetRow
 	add sp, #4
 	pop {r3, r4, pc}
 	.byte 0x00, 0x00
@@ -5528,7 +5528,7 @@ Obj057_Dtor: @ 0x02026c6c
 	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	adds r0, #0xcc
-	bl func_0201e600
+	bl SplinePath_Dtor
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -5553,7 +5553,7 @@ Obj057_DeletingDtor: @ 0x02026ca0
 	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	adds r0, #0xcc
-	bl func_0201e600
+	bl SplinePath_Dtor
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -5580,7 +5580,7 @@ Obj057_Draw: @ 0x02026cdc
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
 	add r1, sp, #0x14
-	bl func_020165a8
+	bl TexEntry_GetDrawParams
 	adds r3, r5, #0
 	movs r1, #0x14
 	add r0, sp, #0x14
@@ -5600,7 +5600,7 @@ Obj057_Draw: @ 0x02026cdc
 	add r1, sp, #0x4c
 	ldr r0, [r0, #4]
 	adds r3, #0x20
-	blx func_01ffdb14
+	blx DropShadow_Draw
 	adds r0, r5, #0
 	adds r4, #0xc
 	adds r2, r5, #0
@@ -5617,7 +5617,7 @@ Obj057_Draw: @ 0x02026cdc
 	cmp r1, r0
 	bne .L02026d72
 	movs r0, #0x14
-	blx func_01ffd838
+	blx Decal_GetDLSize
 	adds r1, r5, #0
 	adds r1, #0x88
 	ldr r1, [r1]
@@ -5675,7 +5675,7 @@ Obj038_Init: @ 0x02026da4
 	ldr r3, data_02026e18 @ =0x7fffffff
 	adds r0, #0x28
 	adds r1, #0x20
-	bl func_020189b0
+	bl DrawBudget_GetParticleScale
 	adds r1, r0, #0
 	movs r0, #0x1e
 	blx FX_Mul
@@ -5955,7 +5955,7 @@ Obj116_Emit: @ 0x02026fc8
 	ldr r3, data_02027060 @ =0x7fffffff
 	adds r0, #0x28
 	adds r1, #0x20
-	bl func_020189b0
+	bl DrawBudget_GetParticleScale
 	adds r1, r0, #0
 	adds r0, r4, #0
 	blx FX_Mul
@@ -6356,7 +6356,7 @@ Obj116_DrawStreaks: @ 0x02027278
 	ldr r0, [sp, #0x14]
 	ldr r2, [sp, #0x20]
 	add r1, sp, #0x38
-	blx func_02010b98
+	blx Mtx43_PreTranslate
 	adds r0, r5, #0
 	add r1, sp, #0x38
 	bl G3C_LoadMtx43
@@ -6762,7 +6762,7 @@ Obj101Base_Ctor: @ 0x020275f0
 	bl SpriteList_Init
 	adds r0, r4, #0
 	adds r0, #0x9c
-	bl func_02004d78
+	bl BgScreen_Ctor
 	adds r0, r4, #0
 	movs r1, #0
 	adds r0, #0xc8
@@ -6983,7 +6983,7 @@ data_020277b8: @ 0x020277b8
 Obj101Base_UpdateSprites: @ 0x020277bc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0203fd38
+	bl Pause_IsPaused
 	cmp r0, #0
 	bne .L020277d2
 	adds r4, #0x48
@@ -7005,7 +7005,7 @@ Obj101Base_Start: @ 0x020277e0
 	adds r0, #0xd8
 	strb r1, [r0]
 	movs r0, #2
-	bl func_0203fd4c
+	bl Pause_HasFlags
 	cmp r0, #0
 	beq .L02027808
 	ldr r0, data_02027824 @ =0x027e0be0
@@ -7080,7 +7080,7 @@ Obj101Base_UpdatePrompt: @ 0x02027830
 	ldr r0, [r0]
 	movs r1, #0x80
 	movs r2, #0x60
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 	adds r0, r4, #0
 	adds r0, #0xbc
 	ldr r0, [r0]
@@ -7093,7 +7093,7 @@ Obj101Base_UpdatePrompt: @ 0x02027830
 	ldr r1, [r1]
 	adds r0, #0x48
 	adds r3, r2, #0
-	bl func_02013fcc
+	bl SpriteList_SetSpriteOrder
 .L020278a2:
 	adds r0, r4, #0
 	adds r0, #0xc0
@@ -7175,13 +7175,13 @@ Obj101Base_CreateMeter: @ 0x0202790c
 	bl SpriteList_AddAt
 	str r0, [r5, #0x54]
 	adds r1, r4, #0
-	bl func_02013030
+	bl Sprite_SetFrame
 	ldr r0, [r5, #0x54]
 	movs r1, #0x40
 	bl Sprite_SetFlags
 	ldr r0, [r5, #0x54]
 	movs r1, #2
-	bl func_02012f80
+	bl Sprite_SetPriority
 .L0202794c:
 	adds3 r4, r4, 1
 	adds3 r5, r5, 4
@@ -7248,7 +7248,7 @@ Obj101Base_UpdateSound: @ 0x02027994
 	asrs r0, r0, #0x10
 	movs r2, #3
 	adds r3, r4, #0
-	bl func_0201dd04
+	bl Sound_PlaySEEx
 	adds r1, r5, #0
 	adds r1, #0xdc
 	str r0, [r1]
@@ -7281,13 +7281,13 @@ Obj101Base_UpdateSound: @ 0x02027994
 	ldr r1, data_02027a20 @ =0x00000b33
 	ldr r0, [r0]
 	adds r1, r7, r1
-	bl func_0201e0c8
+	bl Sound_SetVolume
 	adds r0, r5, #0
 	adds r0, #0xdc
 	adds r5, #0xe0
 	ldr r0, [r0]
 	ldr r1, [r5]
-	bl func_0201e19c
+	bl Sound_SetPitch
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 data_02027a20: @ 0x02027a20
@@ -7402,7 +7402,7 @@ Obj101_Update: @ 0x02027ae0
 	sub sp, #8
 	adds r5, r0, #0
 	movs r0, #2
-	bl func_0203fd4c
+	bl Pause_HasFlags
 	cmp r0, #0
 	beq .L02027af2
 	b .L02027c4e
@@ -7500,7 +7500,7 @@ Obj101_Update: @ 0x02027ae0
 	ldr r1, [r1]
 	adds r0, #0x48
 	adds r3, r2, #0
-	bl func_02013fcc
+	bl SpriteList_SetSpriteOrder
 	adds r1, r5, #0
 	adds r1, #0xf0
 	adds r0, r5, #0
@@ -7508,7 +7508,7 @@ Obj101_Update: @ 0x02027ae0
 	ldr r1, [r1]
 	adds r0, #0x48
 	adds r3, r2, #0
-	bl func_02013fcc
+	bl SpriteList_SetSpriteOrder
 .L02027bd0:
 	adds r0, r5, #0
 	adds r0, #0xd8
@@ -7544,12 +7544,12 @@ Obj101_Update: @ 0x02027ae0
 	adds r0, #0xe4
 	ldr r0, [r0]
 	adds r1, r4, #0
-	bl func_0201323c
+	bl Sprite_AdvanceFrameLooped
 	adds r0, r5, #0
 	adds r0, #0xe8
 	ldr r0, [r0]
 	adds r1, r4, #0
-	bl func_0201323c
+	bl Sprite_AdvanceFrameLooped
 	ldr r0, [r5, #0x54]
 	cmp r0, #0
 	bne .L02027c34
@@ -7676,7 +7676,7 @@ Obj101_UpdatePrompt: @ 0x02027d04
 	beq .L02027d1c
 	movs r1, #0x73
 	movs r2, #0x64
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 .L02027d1c:
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -7725,7 +7725,7 @@ Obj102_Update: @ 0x02027d6c
 	sub sp, #8
 	adds r4, r0, #0
 	movs r0, #2
-	bl func_0203fd4c
+	bl Pause_HasFlags
 	cmp r0, #0
 	beq .L02027d7e
 	b .L02027ec4
@@ -7819,7 +7819,7 @@ Obj102_Update: @ 0x02027d6c
 	ldr r1, [r1]
 	adds r0, #0x48
 	adds r3, r2, #0
-	bl func_02013fcc
+	bl SpriteList_SetSpriteOrder
 	adds r1, r4, #0
 	adds r1, #0xec
 	adds r0, r4, #0
@@ -7827,7 +7827,7 @@ Obj102_Update: @ 0x02027d6c
 	ldr r1, [r1]
 	adds r0, #0x48
 	adds r3, r2, #0
-	bl func_02013fcc
+	bl SpriteList_SetSpriteOrder
 .L02027e52:
 	adds r0, r4, #0
 	adds r0, #0xd8
@@ -7863,7 +7863,7 @@ Obj102_Update: @ 0x02027d6c
 	adds r0, r4, #0
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl func_0201323c
+	bl Sprite_AdvanceFrameLooped
 	ldr r0, [r4, #0x54]
 	cmp r0, #0
 	bne .L02027eaa
@@ -8070,7 +8070,7 @@ Obj103_Init: @ 0x02027fe4
 	bl func_0201bbac
 	movs r0, #0xfa
 	lsls r0, r0, #4
-	bl func_0201bbf8
+	bl Mic_StartLevelMonitor
 	movs r0, #0
 	adds r4, #0xe8
 	str r0, [r4]
@@ -8084,8 +8084,8 @@ Obj103_Dtor: @ 0x02028034
 	adds r4, r0, #0
 	ldr r0, data_02028050 @ =0x0209839c
 	str r0, [r4]
-	bl func_0201bccc
-	bl func_0201bbdc
+	bl Mic_StopLevelMonitor
+	bl Mic_Close
 	adds r0, r4, #0
 	bl Obj101Base_DtorBase
 	adds r0, r4, #0
@@ -8100,8 +8100,8 @@ Obj103_DeletingDtor: @ 0x02028054
 	adds r4, r0, #0
 	ldr r0, data_02028074 @ =0x0209839c
 	str r0, [r4]
-	bl func_0201bccc
-	bl func_0201bbdc
+	bl Mic_StopLevelMonitor
+	bl Mic_Close
 	adds r0, r4, #0
 	bl Obj101Base_DtorBase
 	adds r0, r4, #0
@@ -8127,7 +8127,7 @@ Obj103_Update: @ 0x02028088
 	sub sp, #8
 	adds r4, r0, #0
 	movs r0, #2
-	bl func_0203fd4c
+	bl Pause_HasFlags
 	cmp r0, #0
 	bne .L02028132
 	adds r0, r4, #0
@@ -8157,7 +8157,7 @@ Obj103_Update: @ 0x02028088
 	ldrb r2, [r1, #0x1f]
 	adds r0, #0x48
 	movs r3, #2
-	bl func_02013fcc
+	bl SpriteList_SetSpriteOrder
 .L020280d6:
 	adds r0, r4, #0
 	adds r0, #0xd8
@@ -8181,7 +8181,7 @@ Obj103_Update: @ 0x02028088
 	adds r0, r4, #0
 	adds r0, #0xe4
 	ldr r0, [r0]
-	bl func_0201323c
+	bl Sprite_AdvanceFrameLooped
 	ldr r0, [r4, #0x54]
 	cmp r0, #0
 	bne .L02028118

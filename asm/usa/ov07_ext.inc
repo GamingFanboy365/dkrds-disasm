@@ -5,18 +5,18 @@
 	.type Math_StepToward, %function
 	.set SceneBase_OnHBlank, 0x01fff76c
 	.type SceneBase_OnHBlank, %function
-	.thumb_set func_0200326c, 0x0200326d
-	.thumb_set func_0200365c, 0x0200365d
-	.thumb_set func_02003910, 0x02003911
-	.thumb_set func_02003d64, 0x02003d65
-	.thumb_set func_02003d94, 0x02003d95
-	.thumb_set func_02004d88, 0x02004d89
+	.thumb_set SaveFS_GetStatus, 0x0200326d
+	.thumb_set SaveRecord_GetHeader, 0x0200365d
+	.thumb_set SaveDir_Free, 0x02003911
+	.thumb_set SaveFS_LoadRecordById, 0x02003d65
+	.thumb_set SaveDir_FindById, 0x02003d95
+	.thumb_set BgScreen_Ctor, 0x02004d89
 	.thumb_set BgScreen_Dtor, 0x02004d9d
 	.thumb_set BgScreen_Init, 0x02004e9d
 	.thumb_set BgScreen_Update, 0x02004ebd
 	.thumb_set BgScreen_WriteScroll, 0x02004f2d
-	.thumb_set func_02004f48, 0x02004f49
-	.thumb_set func_02005370, 0x02005371
+	.thumb_set BgScreen_GetBgLayer, 0x02004f49
+	.thumb_set BgLayer_SetScrollOffset, 0x02005371
 	.thumb_set Object_Destroy, 0x0200e589
 	.thumb_set Object_Spawn, 0x0200eeed
 	.thumb_set ObjectManager_DeleteAll, 0x0200ef59
@@ -24,30 +24,30 @@
 	.type Math_Clamp, %function
 	.thumb_set Math_PointInRect, 0x020105ed
 	.thumb_set Sprite_SetFlags, 0x02012f35
-	.thumb_set func_02012f84, 0x02012f85
+	.thumb_set Sprite_SetPriority, 0x02012f85
 	.thumb_set Sprite_SetAffine, 0x02012fb5
-	.thumb_set func_02013240, 0x02013241
-	.thumb_set func_0201354c, 0x0201354d
+	.thumb_set Sprite_AdvanceFrameLooped, 0x02013241
+	.thumb_set Sprite_DrawAt, 0x0201354d
 	.thumb_set DeleteAndClear, 0x02013ec9
-	.thumb_set func_02013fd0, 0x02013fd1
+	.thumb_set SpriteList_SetSpriteOrder, 0x02013fd1
 	.thumb_set SpriteList_Add, 0x020140e1
 	.thumb_set SpriteList_AddFromData, 0x02014185
 	.thumb_set SpriteList_AddAt, 0x02014239
 	.thumb_set SpriteList_AddTextAt, 0x020143b9
-	.thumb_set func_020148e8, 0x020148e9
-	.thumb_set func_02014970, 0x02014971
-	.thumb_set func_02014e10, 0x02014e11
-	.thumb_set Sprite_SetCenter, 0x0201537d
-	.thumb_set func_02015474, 0x02015475
-	.thumb_set func_020155e4, 0x020155e5
+	.thumb_set Oam_SetDefaultPriority, 0x020148e9
+	.thumb_set Oam_Init, 0x02014971
+	.thumb_set Oam_GetDefaultPriority, 0x02014e11
+	.thumb_set TextSprite_SetCenter, 0x0201537d
+	.thumb_set SpriteData_CreateSingleObj, 0x02015475
+	.thumb_set BgScreen_LoadPanelTiles, 0x020155e5
 	.thumb_set WString_Ctor, 0x02015789
 	.thumb_set WString_Dtor, 0x02015841
-	.thumb_set func_02015854, 0x02015855
+	.thumb_set WString_WordWrap, 0x02015855
 	.thumb_set WStr_Copy, 0x02015cb5
 	.thumb_set WStr_Cat, 0x02015cf1
 	.thumb_set WStr_FromInt, 0x02015d41
 	.thumb_set Text_Get, 0x02015e65
-	.thumb_set func_02016028, 0x02016029
+	.thumb_set Text_GetWidth, 0x02016029
 	.thumb_set Touch_IsDown, 0x020172a9
 	.thumb_set Touch_JustTouched, 0x020172b5
 	.thumb_set VramPool_ResetAll, 0x02017aed
@@ -58,14 +58,14 @@
 	.thumb_set Input_RemoveHandler, 0x0201825d
 	.thumb_set Input_HasHandler, 0x02018269
 	.thumb_set Input_Read, 0x0201829d
-	.thumb_set func_020183b4, 0x020183b5
+	.thumb_set KeyRepeat_Ctor, 0x020183b5
 	.thumb_set KeyRepeat_Update, 0x020183d1
-	.thumb_set func_02018cbc, 0x02018cbd
-	.thumb_set func_02018cfc, 0x02018cfd
-	.thumb_set func_0201b198, 0x0201b199
-	.thumb_set func_0201c1a0, 0x0201c1a1
-	.thumb_set func_0201cfdc, 0x0201cfdd
-	.thumb_set func_0201d028, 0x0201d029
+	.thumb_set SingleWorldView_Dtor, 0x02018cbd
+	.thumb_set SingleWorldView_Ctor, 0x02018cfd
+	.thumb_set Bitmap4bpp_ToSprite, 0x0201b199
+	.thumb_set SoundClip_GetTotalSize, 0x0201c1a1
+	.thumb_set Music_Stop, 0x0201cfdd
+	.thumb_set Music_IsStopped, 0x0201d029
 	.thumb_set Sound_PlaySE, 0x0201d989
 	.thumb_set Sound_IsPlaying, 0x0201dcc9
 	.thumb_set Sound_Stop, 0x0201dd29
@@ -74,11 +74,11 @@
 	.thumb_set operator_new, 0x0201fdd5
 	.thumb_set operator_new_tagged, 0x0201fded
 	.thumb_set operator_delete, 0x0201fe25
-	.thumb_set func_0203e4cc, 0x0203e4cd
-	.thumb_set func_0203eac0, 0x0203eac1
-	.thumb_set func_0203ebd0, 0x0203ebd1
-	.thumb_set func_0203ec9c, 0x0203ec9d
-	.thumb_set func_0203ecbc, 0x0203ecbd
+	.thumb_set Character_GetNameText, 0x0203e4cd
+	.thumb_set PlayerInfo_InitAll, 0x0203eac1
+	.thumb_set PlayerInfo_RandomizeOpponentCharacters, 0x0203ebd1
+	.thumb_set PlayerInfo_SaveCharacters, 0x0203ec9d
+	.thumb_set PlayerInfo_SetPlayerCharacter, 0x0203ecbd
 	.thumb_set Game_RequestScene, 0x0203f621
 	.thumb_set Progress_Clear, 0x0203f945
 	.thumb_set Progress_SubField28, 0x0203f9a9
@@ -94,17 +94,17 @@
 	.thumb_set Progress_HasFlags60, 0x02040149
 	.thumb_set Progress_SetAdventure2Started, 0x020401c1
 	.thumb_set Progress_IsAdventure2Started, 0x020401c9
-	.thumb_set func_02040870, 0x02040871
-	.thumb_set func_02040884, 0x02040885
-	.thumb_set func_020408c0, 0x020408c1
-	.thumb_set func_02040908, 0x02040909
-	.thumb_set func_02040934, 0x02040935
-	.thumb_set func_02040984, 0x02040985
-	.thumb_set func_0204099c, 0x0204099d
-	.thumb_set func_02040c8c, 0x02040c8d
-	.thumb_set func_02040c9c, 0x02040c9d
-	.thumb_set func_02040ff8, 0x02040ff9
-	.thumb_set func_02041060, 0x02041061
+	.thumb_set Save_IsBusy, 0x02040871
+	.thumb_set Save_WriteCurrentSlot, 0x02040885
+	.thumb_set Save_DeferWriteCurrentSlot, 0x020408c1
+	.thumb_set Save_RequestWriteSystem, 0x02040909
+	.thumb_set Save_FlushDeferred, 0x02040935
+	.thumb_set Save_ReadEntry, 0x02040985
+	.thumb_set Save_BeginWriteEntry, 0x0204099d
+	.thumb_set Save_GetOtherSlotIcons, 0x02040c8d
+	.thumb_set Save_GetOtherSlotBillboards, 0x02040c9d
+	.thumb_set SavingNotice_Update, 0x02040ff9
+	.thumb_set SavingNotice_SetPosition, 0x02041061
 	.set SceneBase_OnVCount, 0x02041320
 	.type SceneBase_OnVCount, %function
 	.set SceneBase_StartWipe, 0x02041324
@@ -134,7 +134,7 @@
 	.thumb_set Sound_PlayButton3, 0x020440a1
 	.thumb_set Sound_PlayFail, 0x020440b5
 	.thumb_set Sound_PlaySelect, 0x020440c9
-	.thumb_set func_020440dc, 0x020440dd
+	.thumb_set TextFrame_GetAssetForWidth, 0x020440dd
 	.thumb_set MenuWidget_SetSlide, 0x02044325
 	.thumb_set MenuIcon_ReleaseHandle, 0x02044469
 	.thumb_set TextLabel_UpdateSpritePos, 0x020447f5
@@ -150,7 +150,7 @@
 	.thumb_set MenuScene_Shutdown, 0x02044d21
 	.thumb_set MenuScene_BaseDtor, 0x02044e15
 	.thumb_set MenuScene_OnVBlank, 0x02044f85
-	.thumb_set func_02044fe4, 0x02044fe5
+	.thumb_set MenuScene_SetWorldView, 0x02044fe5
 	.thumb_set MenuScene_CreateCaptionAt, 0x0204501d
 	.thumb_set MenuScene_CreateBackButton, 0x0204512d
 	.thumb_set MenuScene_PollInput, 0x02045189
@@ -178,27 +178,27 @@
 	.thumb_set GridPicker_Dtor, 0x02049221
 	.thumb_set GridPicker_Setup, 0x020492bd
 	.thumb_set GridPicker_Update, 0x02049699
-	.thumb_set func_0204a56c, 0x0204a56d
-	.thumb_set func_0204a58c, 0x0204a58d
+	.thumb_set GridPicker_Hide, 0x0204a56d
+	.thumb_set GridPicker_Show, 0x0204a58d
 	.thumb_set GridPicker_SetItems, 0x0204a5ad
-	.thumb_set func_0204a690, 0x0204a691
-	.thumb_set GridPicker_IsTabEnabled, 0x0204a6fd
-	.thumb_set func_0204a70c, 0x0204a70d
-	.thumb_set func_0204a730, 0x0204a731
+	.thumb_set GridPicker_IsSelectionEnabled, 0x0204a691
+	.thumb_set GridPicker_GetTabItemCount, 0x0204a6fd
+	.thumb_set GridPicker_IsClosed, 0x0204a70d
+	.thumb_set GridPicker_IsActive, 0x0204a731
 	.thumb_set GridPicker_SetTabs, 0x0204a8ed
-	.thumb_set func_0204aa28, 0x0204aa29
+	.thumb_set GridPicker_RebuildTabs, 0x0204aa29
 	.thumb_set DataBrowser_Ctor, 0x0204acb5
 	.thumb_set DataBrowser_Dtor, 0x0204b389
 	.thumb_set DataBrowser_Update, 0x0204b609
 	.thumb_set DataBrowser_IsBusy, 0x0204bab9
 	.thumb_set DataBrowser_SetMode, 0x0204bea9
-	.thumb_set func_0204cfec, 0x0204cfed
-	.thumb_set func_0204d1f8, 0x0204d1f9
-	.thumb_set func_0204d614, 0x0204d615
-	.thumb_set func_0204d63c, 0x0204d63d
-	.thumb_set func_0204d664, 0x0204d665
-	.thumb_set func_0204d6a4, 0x0204d6a5
-	.thumb_set func_0204d7ec, 0x0204d7ed
+	.thumb_set Obj0F2_SetupCanvas, 0x0204cfed
+	.thumb_set Obj0F2_SetDone, 0x0204d1f9
+	.thumb_set Obj0F2_ExportTiled, 0x0204d615
+	.thumb_set Obj0F2_ExportLinear, 0x0204d63d
+	.thumb_set Obj0F2_ImportTiled, 0x0204d665
+	.thumb_set Obj0F2_ImportLinear, 0x0204d6a5
+	.thumb_set Obj0F2_IsModified, 0x0204d7ed
 	.thumb_set Obj0F3_IsInState10, 0x020509f1
 	.thumb_set Obj0F3_RequestExit, 0x02050bcd
 	.thumb_set Obj0F3_IsInState5, 0x020513ad
@@ -220,10 +220,10 @@
 	.thumb_set Hud_Get, 0x02055d8d
 	.thumb_set Hud_Send, 0x02055d99
 	.thumb_set Hud_Create, 0x02055ddd
-	.thumb_set func_0205db80, 0x0205db81
-	.thumb_set func_0205ddd4, 0x0205ddd5
-	.thumb_set func_0205dde8, 0x0205dde9
-	.thumb_set func_0205de24, 0x0205de25
+	.thumb_set SaveRecord_GetTypeSize, 0x0205db81
+	.thumb_set SaveFS_BeginDeleteRecordChecked, 0x0205ddd5
+	.thumb_set SaveJob_PollChecked, 0x0205dde9
+	.thumb_set SaveDir_LoadChecked, 0x0205de25
 	.set FX_Mul, 0x0206fa3c
 	.type FX_Mul, %function
 	.thumb_set GX_DispOn, 0x0206fbb9

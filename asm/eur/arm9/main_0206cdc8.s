@@ -3499,8 +3499,8 @@ NNS_SndPlayerSetChannelPriority: @ 0x0206e6f4
 	pop {r3}
 	bx r3
 
-	thumb_func_start NNS_SndPlayerSetPlayerPriority
-NNS_SndPlayerSetPlayerPriority: @ 0x0206e70c
+	thumb_func_start NNS_SndPlayerMoveVolume
+NNS_SndPlayerMoveVolume: @ 0x0206e70c
 	push {lr}
 	sub sp, #4
 	ldr r0, [r0]

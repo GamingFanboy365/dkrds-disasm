@@ -18,7 +18,7 @@ Obj156_Init: @ 0x020ecc7c
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, #0x20
-	bl func_0201e5dc
+	bl Sound_AttenuateByCamera
 	adds r1, r0, #0
 	movs r0, #0x34
 	movs r2, #3
@@ -31,7 +31,7 @@ Obj156_Init: @ 0x020ecc7c
 	movs r1, #1
 	blx CollisionResult_Init
 	adds r0, r4, #0
-	bl ov03_func_020ecce0
+	bl Obj156_InitCollider
 	adds r0, r4, #0
 	ldr r3, ov03_data_020eccdc @ =0x020f28d8
 	movs r1, #0
@@ -48,15 +48,15 @@ ov03_data_020eccd8: @ 0x020eccd8
 ov03_data_020eccdc: @ 0x020eccdc
 	.word ov03_data_020f28d8
 
-	thumb_func_start ov03_func_020ecce0
-ov03_func_020ecce0: @ 0x020ecce0
+	thumb_func_start Obj156_InitCollider
+Obj156_InitCollider: @ 0x020ecce0
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
 	ldr r3, ov03_data_020ecd5c @ =0x00000666
 	adds r1, #0xac
 	movs r2, #0xe
-	bl func_0200e664
+	bl Object_InitCollider
 	adds r0, r4, #0
 	ldr r2, [r4, #0x20]
 	ldr r3, [r4, #0x24]
@@ -83,15 +83,15 @@ ov03_func_020ecce0: @ 0x020ecce0
 	adds r0, r4, #0
 	adds r0, #0xac
 	movs r1, #4
-	bl func_02019478
+	bl Collider_AddToMask
 	adds r0, r4, #0
 	adds r0, #0xac
 	movs r1, #7
-	bl func_02019478
+	bl Collider_AddToMask
 	adds r0, r4, #0
 	adds r0, #0xac
 	movs r1, #0xb
-	bl func_02019478
+	bl Collider_AddToMask
 	adds r0, r4, #0
 	adds r0, #0xd4
 	ldr r1, [r0]
@@ -169,7 +169,7 @@ Obj156_Update: @ 0x020ecd68
 	cmp r5, #0
 	beq .Lov03_020ecdcc
 	adds r0, r4, #0
-	bl ov03_func_020ece88
+	bl Obj156_Explode
 .Lov03_020ecdcc:
 	adds r0, r4, #0
 	adds r0, #0xfc
@@ -228,7 +228,7 @@ Obj156_Callback1: @ 0x020ecde8
 	cmp r2, #0
 	beq .Lov03_020ece3a
 	adds r0, r4, #0
-	bl ov03_func_020ece88
+	bl Obj156_Explode
 .Lov03_020ece3a:
 	add sp, #8
 	pop {r3, r4, r5, pc}
@@ -267,13 +267,13 @@ Obj156_OnRacerHit: @ 0x020ece48
 	str r3, [r0, r1]
 .Lov03_020ece7c:
 	adds r0, r5, #0
-	bl ov03_func_020ece88
+	bl Obj156_Explode
 	pop {r4, r5, r6, pc}
 ov03_data_020ece84: @ 0x020ece84
 	.word 0x027e0c48
 
-	thumb_func_start ov03_func_020ece88
-ov03_func_020ece88: @ 0x020ece88
+	thumb_func_start Obj156_Explode
+Obj156_Explode: @ 0x020ece88
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -310,8 +310,8 @@ ov03_data_020ececc: @ 0x020ececc
 ov03_data_020eced0: @ 0x020eced0
 	.word ov03_data_020f28f8
 
-	thumb_func_start ov03_func_020eced4
-ov03_func_020eced4: @ 0x020eced4
+	thumb_func_start Obj156_ExplodeWithSound
+Obj156_ExplodeWithSound: @ 0x020eced4
 	push {r4, lr}
 	movs r1, #1
 	adds r4, r0, #0
@@ -321,12 +321,12 @@ ov03_func_020eced4: @ 0x020eced4
 	movs r3, #0
 	bl Sound_PlaySE
 	adds r0, r4, #0
-	bl ov03_func_020ece88
+	bl Obj156_Explode
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020ecef0
-ov03_func_020ecef0: @ 0x020ecef0
+	thumb_func_start Obj156_Launch
+Obj156_Launch: @ 0x020ecef0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -437,7 +437,7 @@ Obj156_State2: @ 0x020ecf7c
 	ldr r1, [r5, #0x20]
 	ldr r0, [r0]
 	ldr r2, [r5, #0x28]
-	bl func_02007160
+	bl World_GetWaterHeight
 	adds r4, r0, #0
 	movs r0, #9
 	lsls r0, r0, #0x1c
@@ -579,8 +579,8 @@ Obj156_State3: @ 0x020ed0dc
 ov03_data_020ed0e0: @ 0x020ed0e0
 	.word Object_Destroy
 
-	thumb_func_start ov03_func_020ed0e4
-ov03_func_020ed0e4: @ 0x020ed0e4
+	thumb_func_start Obj156_Draw
+Obj156_Draw: @ 0x020ed0e4
 	push {r4, r5, lr}
 	sub sp, #0x1fc
 	sub sp, #0x20
@@ -592,7 +592,7 @@ ov03_func_020ed0e4: @ 0x020ed0e4
 	adds r0, #0xa8
 	ldr r0, [r0]
 	add r1, sp, #0x14
-	bl func_020165a8
+	bl TexEntry_GetDrawParams
 	adds r3, r5, #0
 	movs r1, #8
 	add r0, sp, #0x14
@@ -611,7 +611,7 @@ ov03_func_020ed0e4: @ 0x020ed0e4
 	add r1, sp, #0x4c
 	ldr r0, [r0, #4]
 	adds r3, #0x20
-	blx func_01ffdb14
+	blx DropShadow_Draw
 	add r0, sp, #0x38
 	bl GeomBuffer_EndDL
 	adds r0, r5, #0
@@ -639,7 +639,7 @@ Obj156_Dtor: @ 0x020ed150
 	adds r0, #0xa4
 	bl TouchTrigger_Dtor
 	adds r0, r4, #0
-	bl func_0200ec10
+	bl ModelObject_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -650,15 +650,15 @@ Obj156_DeletingDtor: @ 0x020ed164
 	adds r0, #0xa4
 	bl TouchTrigger_Dtor
 	adds r0, r4, #0
-	bl func_0200ec10
+	bl ModelObject_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020ed180
-ov03_func_020ed180: @ 0x020ed180
+	thumb_func_start thunk_Obj156_Draw
+thunk_Obj156_Draw: @ 0x020ed180
 	push {r2}
 	ldr r2, ov03_data_020ed194 @ =0xffffffb8
 	adds r0, r2, r0
@@ -672,7 +672,7 @@ ov03_func_020ed180: @ 0x020ed180
 ov03_data_020ed194: @ 0x020ed194
 	.word 0xffffffb8
 ov03_data_020ed198: @ 0x020ed198
-	.word ov03_func_020ed0e4
+	.word Obj156_Draw
 
 	thumb_func_start thunk_Obj156_Callback1
 thunk_Obj156_Callback1: @ 0x020ed19c
@@ -691,8 +691,8 @@ ov03_data_020ed1b0: @ 0x020ed1b0
 ov03_data_020ed1b4: @ 0x020ed1b4
 	.word Obj156_Callback1
 
-	thumb_func_start ov03_func_020ed1b8
-ov03_func_020ed1b8: @ 0x020ed1b8
+	thumb_func_start thunk_Obj156_Draw_2
+thunk_Obj156_Draw_2: @ 0x020ed1b8
 	push {r2}
 	ldr r2, ov03_data_020ed1cc @ =0xffffff5c
 	adds r0, r2, r0
@@ -706,7 +706,7 @@ ov03_func_020ed1b8: @ 0x020ed1b8
 ov03_data_020ed1cc: @ 0x020ed1cc
 	.word 0xffffff5c
 ov03_data_020ed1d0: @ 0x020ed1d0
-	.word ov03_func_020ed0e4
+	.word Obj156_Draw
 
 	thumb_func_start thunk_Obj156_Update
 thunk_Obj156_Update: @ 0x020ed1d4
@@ -800,7 +800,7 @@ Obj0FD_Init: @ 0x020ed264
 	adds r4, r0, #0
 	bl Racer_Init
 	adds r0, r4, #0
-	bl ov03_func_020ed30c
+	bl Obj0FD_ResetSteerTarget
 	ldr r1, ov03_data_020ed294 @ =0x00001078
 	movs r2, #0
 	adds r0, r1, #0
@@ -823,8 +823,8 @@ ov03_data_020ed294: @ 0x020ed294
 ov03_data_020ed298: @ 0x020ed298
 	.word 0x00000884
 
-	thumb_func_start ov03_func_020ed29c
-ov03_func_020ed29c: @ 0x020ed29c
+	thumb_func_start Obj0FD_SteerToward
+Obj0FD_SteerToward: @ 0x020ed29c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x59
@@ -888,8 +888,8 @@ ov03_data_020ed304: @ 0x020ed304
 ov03_data_020ed308: @ 0x020ed308
 	.word 0x0000017b
 
-	thumb_func_start ov03_func_020ed30c
-ov03_func_020ed30c: @ 0x020ed30c
+	thumb_func_start Obj0FD_ResetSteerTarget
+Obj0FD_ResetSteerTarget: @ 0x020ed30c
 	push {r4, lr}
 	movs r1, #0x59
 	adds r4, r0, #0
@@ -909,7 +909,7 @@ ov03_func_020ed30c: @ 0x020ed30c
 	ldrsh r2, [r3, r2]
 	ldrsh r1, [r3, r1]
 	rsbs r2, r2, #0
-	bl ov03_func_020ed354
+	bl Obj0FD_SetSteerTarget
 	ldr r0, ov03_data_020ed350 @ =0x00001074
 	adds r1, r0, #0
 	ldr r2, [r4, r0]
@@ -926,8 +926,8 @@ ov03_data_020ed34c: @ 0x020ed34c
 ov03_data_020ed350: @ 0x020ed350
 	.word 0x00001074
 
-	thumb_func_start ov03_func_020ed354
-ov03_func_020ed354: @ 0x020ed354
+	thumb_func_start Obj0FD_SetSteerTarget
+Obj0FD_SetSteerTarget: @ 0x020ed354
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, r1, #0
@@ -1141,14 +1141,14 @@ Obj0FD_VfuncF4: @ 0x020ed398
 	ldr r1, [sp, #0x14]
 	ldr r2, [sp, #0x1c]
 	adds r0, r5, #0
-	bl ov03_func_020ed354
+	bl Obj0FD_SetSteerTarget
 	b .Lov03_020ed51a
 .Lov03_020ed508:
 	ldr r0, [r5, r0]
 	cmp r0, #3
 	bne .Lov03_020ed51a
 	adds r0, r5, #0
-	bl ov03_func_020ed30c
+	bl Obj0FD_ResetSteerTarget
 	ldr r0, ov03_data_020ed630 @ =0x00000884
 	movs r1, #0
 	str r1, [r5, r0]
@@ -1192,7 +1192,7 @@ Obj0FD_VfuncF4: @ 0x020ed398
 	subs r1, #0x49
 	str r1, [r5, r0]
 	adds r0, r5, #0
-	bl ov03_func_020ed30c
+	bl Obj0FD_ResetSteerTarget
 .Lov03_020ed566:
 	ldr r0, ov03_data_020ed640 @ =0x00001060
 	movs r1, #0x4b
@@ -1224,7 +1224,7 @@ Obj0FD_VfuncF4: @ 0x020ed398
 	ldr r1, ov03_data_020ed648 @ =0x00001074
 	adds r0, r5, #0
 	adds r1, r5, r1
-	bl ov03_func_020ed29c
+	bl Obj0FD_SteerToward
 .Lov03_020ed5a0:
 	movs r1, #0x61
 	lsls r1, r1, #2
@@ -1325,8 +1325,8 @@ ov03_data_020ed650: @ 0x020ed650
 ov03_data_020ed654: @ 0x020ed654
 	.word 0x000007fc
 
-	thumb_func_start ov03_func_020ed658
-ov03_func_020ed658: @ 0x020ed658
+	thumb_func_start Obj155_Vfunc24
+Obj155_Vfunc24: @ 0x020ed658
 	movs r0, #0
 	bx lr
 
@@ -1505,7 +1505,7 @@ Obj0FE_Init: @ 0x020ed74c
 	adds r0, r4, r0
 	blx VEC_Zero
 	adds r0, r4, #0
-	bl ov03_func_020ed78c
+	bl Obj0FE_ResetSteerTarget
 	ldr r2, ov03_data_020ed788 @ =0x0000091c
 	movs r1, #0
 	adds r0, r2, #0
@@ -1526,8 +1526,8 @@ Obj0FE_Init: @ 0x020ed74c
 ov03_data_020ed788: @ 0x020ed788
 	.word 0x0000091c
 
-	thumb_func_start ov03_func_020ed78c
-ov03_func_020ed78c: @ 0x020ed78c
+	thumb_func_start Obj0FE_ResetSteerTarget
+Obj0FE_ResetSteerTarget: @ 0x020ed78c
 	push {r4, lr}
 	movs r1, #0x59
 	adds r4, r0, #0
@@ -1547,7 +1547,7 @@ ov03_func_020ed78c: @ 0x020ed78c
 	ldrsh r2, [r3, r2]
 	ldrsh r1, [r3, r1]
 	rsbs r2, r2, #0
-	bl ov03_func_020ed7dc
+	bl Obj0FE_SetSteerTarget
 	movs r0, #0x91
 	lsls r0, r0, #4
 	adds r1, r0, #0
@@ -1568,8 +1568,8 @@ ov03_func_020ed78c: @ 0x020ed78c
 ov03_data_020ed7d8: @ 0x020ed7d8
 	.word 0x0208f668
 
-	thumb_func_start ov03_func_020ed7dc
-ov03_func_020ed7dc: @ 0x020ed7dc
+	thumb_func_start Obj0FE_SetSteerTarget
+Obj0FE_SetSteerTarget: @ 0x020ed7dc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, r1, #0
@@ -1638,7 +1638,7 @@ Obj0FE_VfuncF4: @ 0x020ed820
 	cmp r0, #0
 	bne .Lov03_020ed86a
 	adds r0, r4, #0
-	bl ov03_func_020ed9b0
+	bl Obj0FE_AIControl
 	pop {r4, pc}
 .Lov03_020ed86a:
 	adds r2, #8
@@ -1651,7 +1651,7 @@ Obj0FE_VfuncF4: @ 0x020ed820
 	adds3 r2, r2, 2
 	ldrh r2, [r4, r2]
 	adds r0, r4, #0
-	bl ov03_func_020ed8d4
+	bl Obj0FE_DecodeSteerButtons
 .Lov03_020ed884:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -1698,8 +1698,8 @@ Obj0FE_Update: @ 0x020ed88c
 ov03_data_020ed8d0: @ 0x020ed8d0
 	.word 0x00000884
 
-	thumb_func_start ov03_func_020ed8d4
-ov03_func_020ed8d4: @ 0x020ed8d4
+	thumb_func_start Obj0FE_DecodeSteerButtons
+Obj0FE_DecodeSteerButtons: @ 0x020ed8d4
 	push {r4, r5, r6, lr}
 	movs r1, #0x5d
 	adds r5, r0, #0
@@ -1771,8 +1771,8 @@ ov03_func_020ed8d4: @ 0x020ed8d4
 ov03_data_020ed948: @ 0x020ed948
 	.word 0x0000017b
 
-	thumb_func_start ov03_func_020ed94c
-ov03_func_020ed94c: @ 0x020ed94c
+	thumb_func_start Obj0FE_SteerToward
+Obj0FE_SteerToward: @ 0x020ed94c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x59
@@ -1828,8 +1828,8 @@ Obj0FE_Vfunc1C: @ 0x020ed9ac
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020ed9b0
-ov03_func_020ed9b0: @ 0x020ed9b0
+	thumb_func_start Obj0FE_AIControl
+Obj0FE_AIControl: @ 0x020ed9b0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x64
 	adds r5, r0, #0
@@ -1982,14 +1982,14 @@ ov03_func_020ed9b0: @ 0x020ed9b0
 	ldr r1, [sp, #0x1c]
 	ldr r2, [sp, #0x24]
 	adds r0, r5, #0
-	bl ov03_func_020ed7dc
+	bl Obj0FE_SetSteerTarget
 	b .Lov03_020edafe
 .Lov03_020edaec:
 	ldr r0, [r5, r0]
 	cmp r0, #3
 	bne .Lov03_020edafe
 	adds r0, r5, #0
-	bl ov03_func_020ed78c
+	bl Obj0FE_ResetSteerTarget
 	ldr r0, ov03_data_020edc40 @ =0x00000884
 	movs r1, #0
 	str r1, [r5, r0]
@@ -2001,7 +2001,7 @@ ov03_func_020ed9b0: @ 0x020ed9b0
 	adds r1, #0x8c
 	adds r0, r5, #0
 	adds r1, r5, r1
-	bl ov03_func_020ed94c
+	bl Obj0FE_SteerToward
 .Lov03_020edb10:
 	movs r0, #0x22
 	lsls r0, r0, #6
@@ -2058,7 +2058,7 @@ ov03_func_020ed9b0: @ 0x020ed9b0
 	cmp r0, #0
 	beq .Lov03_020edb76
 	adds r0, r5, #0
-	bl ov03_func_020ed78c
+	bl Obj0FE_ResetSteerTarget
 .Lov03_020edb76:
 	movs r1, #0x61
 	lsls r1, r1, #2
@@ -2096,13 +2096,13 @@ ov03_func_020ed9b0: @ 0x020ed9b0
 	ldr r1, [r1, #0x3c]
 	blx r1
 	adds r0, r4, #0
-	bl ov03_func_020eced4
+	bl Obj156_ExplodeWithSound
 	b .Lov03_020edbca
 .Lov03_020edbc0:
 	adds3 r1, r1, 3
 	cmp r2, r1
 	bne .Lov03_020edbca
-	bl ov03_func_020f17b0
+	bl Obj15A_PopLoud
 .Lov03_020edbca:
 	movs r0, #0x22
 	lsls r0, r0, #6
@@ -2163,7 +2163,7 @@ ov03_func_020ed9b0: @ 0x020ed9b0
 	bne .Lov03_020edc3c
 	ldr r1, ov03_data_020edc6c @ =0x000009c4
 	ldr r2, [sp, #0x10]
-	bl ov03_func_020ecef0
+	bl Obj156_Launch
 .Lov03_020edc3c:
 	add sp, #0x64
 	pop {r4, r5, r6, r7, pc}
@@ -2307,8 +2307,8 @@ ov03_data_020edd28: @ 0x020edd28
 ov03_data_020edd2c: @ 0x020edd2c
 	.word 0x00000d54
 
-	thumb_func_start ov03_func_020edd30
-ov03_func_020edd30: @ 0x020edd30
+	thumb_func_start Obj0FF_Autopilot
+Obj0FF_Autopilot: @ 0x020edd30
 	push {r3, lr}
 	ldr r2, ov03_data_020edd74 @ =0x00000d84
 	ldrb r1, [r0, r2]
@@ -2370,7 +2370,7 @@ Obj0FF_VfuncF4: @ 0x020edd78
 	b .Lov03_020edeee
 .Lov03_020edd9c:
 	adds r0, r5, #0
-	bl ov03_func_020edd30
+	bl Obj0FF_Autopilot
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov03_020edda4:
 	movs r0, #0xd5
@@ -2602,7 +2602,7 @@ Obj0FF_Vfunc14: @ 0x020edf08
 	ldr r2, [r2, #0x5c]
 	blx r2
 	adds r0, r4, #0
-	bl ov03_func_020edf98
+	bl Obj0FF_AttachObj159
 	movs r0, #0xa2
 	movs r1, #0x96
 	lsls r0, r0, #2
@@ -2645,8 +2645,8 @@ ov03_data_020edf90: @ 0x020edf90
 ov03_data_020edf94: @ 0x020edf94
 	.word 0x027e0be0
 
-	thumb_func_start ov03_func_020edf98
-ov03_func_020edf98: @ 0x020edf98
+	thumb_func_start Obj0FF_AttachObj159
+Obj0FF_AttachObj159: @ 0x020edf98
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -2774,8 +2774,8 @@ ov03_data_020ee04c: @ 0x020ee04c
 ov03_data_020ee050: @ 0x020ee050
 	.word Obj0F9_Draw
 
-	thumb_func_start Obj152_State1
-Obj152_State1: @ 0x020ee054
+	thumb_func_start Obj152_AddLinePoint
+Obj152_AddLinePoint: @ 0x020ee054
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r3, r1, #0
@@ -2783,7 +2783,7 @@ Obj152_State1: @ 0x020ee054
 	adds r2, r3, #0
 	adds r1, r4, #0
 	movs r3, #0
-	bl ov03_func_020ee40c
+	bl Obj152_AddPathPoint
 	pop {r4, pc}
 
 	thumb_func_start Obj152_Dtor
@@ -2876,7 +2876,7 @@ Obj152_Init: @ 0x020ee0e4
 	cmp r0, #0x50
 	blt .Lov03_020ee104
 	adds r0, r4, #0
-	bl ov03_func_020ee3b8
+	bl Obj152_ResetLastTouchPos
 	movs r0, #0xf3
 	movs r1, #0
 	lsls r0, r0, #2
@@ -3205,8 +3205,8 @@ ov03_data_020ee3b0: @ 0x020ee3b0
 ov03_data_020ee3b4: @ 0x020ee3b4
 	.word 0x00000eed
 
-	thumb_func_start ov03_func_020ee3b8
-ov03_func_020ee3b8: @ 0x020ee3b8
+	thumb_func_start Obj152_ResetLastTouchPos
+Obj152_ResetLastTouchPos: @ 0x020ee3b8
 	movs r2, #9
 	movs r1, #0x33
 	mvns r2, r2
@@ -3216,8 +3216,8 @@ ov03_func_020ee3b8: @ 0x020ee3b8
 	strh r2, [r0, r1]
 	bx lr
 
-	thumb_func_start ov03_func_020ee3c8
-ov03_func_020ee3c8: @ 0x020ee3c8
+	thumb_func_start Obj152_RingIndexPrev
+Obj152_RingIndexPrev: @ 0x020ee3c8
 	ldr r0, [r1]
 	subs3 r0, r0, 1
 	str r0, [r1]
@@ -3228,8 +3228,8 @@ ov03_func_020ee3c8: @ 0x020ee3c8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020ee3d8
-ov03_func_020ee3d8: @ 0x020ee3d8
+	thumb_func_start Obj152_RingIndexNext
+Obj152_RingIndexNext: @ 0x020ee3d8
 	ldr r0, [r1]
 	adds3 r0, r0, 1
 	str r0, [r1]
@@ -3240,8 +3240,8 @@ ov03_func_020ee3d8: @ 0x020ee3d8
 .Lov03_020ee3e6:
 	bx lr
 
-	thumb_func_start ov03_func_020ee3e8
-ov03_func_020ee3e8: @ 0x020ee3e8
+	thumb_func_start Obj152_GetPathPointCount
+Obj152_GetPathPointCount: @ 0x020ee3e8
 	adds r1, r0, #0
 	adds r1, #0xa8
 	adds r0, #0xac
@@ -3263,8 +3263,8 @@ ov03_func_020ee3e8: @ 0x020ee3e8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020ee40c
-ov03_func_020ee40c: @ 0x020ee40c
+	thumb_func_start Obj152_AddPathPoint
+Obj152_AddPathPoint: @ 0x020ee40c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -3283,7 +3283,7 @@ ov03_func_020ee40c: @ 0x020ee40c
 	str r1, [r0, #4]
 .Lov03_020ee42c:
 	adds r0, r5, #0
-	bl ov03_func_020ee3e8
+	bl Obj152_GetPathPointCount
 	cmp r0, #0x4f
 	bge .Lov03_020ee4ea
 	ldr r2, ov03_data_020ee4f0 @ =0x020f3270
@@ -3339,7 +3339,7 @@ ov03_func_020ee40c: @ 0x020ee40c
 	add r1, sp, #4
 	str r0, [sp, #4]
 	adds r0, r5, #0
-	bl ov03_func_020ee3c8
+	bl Obj152_RingIndexPrev
 	ldr r0, [sp, #4]
 	adds r1, r5, #0
 	adds r1, #0xb0
@@ -3357,7 +3357,7 @@ ov03_func_020ee40c: @ 0x020ee40c
 	adds r1, r5, #0
 	adds r0, r5, #0
 	adds r1, #0xac
-	bl ov03_func_020ee3d8
+	bl Obj152_RingIndexNext
 	adds r0, r5, #0
 	adds r0, #0xac
 	ldr r1, [r0]
@@ -3369,7 +3369,7 @@ ov03_func_020ee40c: @ 0x020ee40c
 	adds r0, r5, #0
 	adds r5, #0xa8
 	adds r1, r5, #0
-	bl ov03_func_020ee3d8
+	bl Obj152_RingIndexNext
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov03_020ee4e0:
@@ -3385,8 +3385,8 @@ ov03_func_020ee40c: @ 0x020ee40c
 ov03_data_020ee4f0: @ 0x020ee4f0
 	.word 0x020f3270
 
-	thumb_func_start ov03_func_020ee4f4
-ov03_func_020ee4f4: @ 0x020ee4f4
+	thumb_func_start Obj152_IsTouchNearButton
+Obj152_IsTouchNearButton: @ 0x020ee4f4
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -3425,8 +3425,8 @@ ov03_func_020ee4f4: @ 0x020ee4f4
 ov03_data_020ee538: @ 0x020ee538
 	.word 0x00002341
 
-	thumb_func_start ov03_func_020ee53c
-ov03_func_020ee53c: @ 0x020ee53c
+	thumb_func_start Obj152_IsTouchOnButton
+Obj152_IsTouchOnButton: @ 0x020ee53c
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -3472,8 +3472,8 @@ ov03_func_020ee53c: @ 0x020ee53c
 ov03_data_020ee58c: @ 0x020ee58c
 	.word 0x00000397
 
-	thumb_func_start ov03_func_020ee590
-ov03_func_020ee590: @ 0x020ee590
+	thumb_func_start Obj152_UpdateButtonAnim
+Obj152_UpdateButtonAnim: @ 0x020ee590
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Net_GetLocalPlayerId
@@ -3490,7 +3490,7 @@ ov03_func_020ee590: @ 0x020ee590
 .Lov03_020ee5ac:
 	ldr r0, [r4, #0x68]
 	rsbs r1, r1, #0
-	bl func_0201323c
+	bl Sprite_AdvanceFrameLooped
 	movs r0, #0xe
 	lsls r0, r0, #6
 	ldr r1, [r4, r0]
@@ -3618,8 +3618,8 @@ ov03_data_020ee69c: @ 0x020ee69c
 ov03_data_020ee6a0: @ 0x020ee6a0
 	.word 0x00000397
 
-	thumb_func_start ov03_func_020ee6a4
-ov03_func_020ee6a4: @ 0x020ee6a4
+	thumb_func_start Obj152_Vfunc24
+Obj152_Vfunc24: @ 0x020ee6a4
 	ldr r1, [r0, #0x4c]
 	cmp r1, #1
 	bne .Lov03_020ee6be
@@ -3641,8 +3641,8 @@ ov03_func_020ee6a4: @ 0x020ee6a4
 ov03_data_020ee6c4: @ 0x020ee6c4
 	.word 0x00000393
 
-	thumb_func_start ov03_func_020ee6c8
-ov03_func_020ee6c8: @ 0x020ee6c8
+	thumb_func_start Obj152_SlideButtonSprite
+Obj152_SlideButtonSprite: @ 0x020ee6c8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_020ee72c @ =0x00000391
@@ -3700,8 +3700,8 @@ ov03_data_020ee72c: @ 0x020ee72c
 ov03_data_020ee730: @ 0x020ee730
 	.word 0xfffff000
 
-	thumb_func_start ov03_func_020ee734
-ov03_func_020ee734: @ 0x020ee734
+	thumb_func_start Obj152_UpdateBlink
+Obj152_UpdateBlink: @ 0x020ee734
 	push {r4, lr}
 	ldr r1, ov03_data_020ee7b0 @ =0x00000395
 	adds r4, r0, #0
@@ -3772,8 +3772,8 @@ ov03_data_020ee7b4: @ 0x020ee7b4
 ov03_data_020ee7b8: @ 0x020ee7b8
 	.word 0x00001379
 
-	thumb_func_start ov03_func_020ee7bc
-ov03_func_020ee7bc: @ 0x020ee7bc
+	thumb_func_start Obj152_SlideBarSprites
+Obj152_SlideBarSprites: @ 0x020ee7bc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_020ee82c @ =0x00000391
@@ -3839,8 +3839,8 @@ ov03_data_020ee830: @ 0x020ee830
 ov03_data_020ee834: @ 0x020ee834
 	.word 0x00000106
 
-	thumb_func_start ov03_func_020ee838
-ov03_func_020ee838: @ 0x020ee838
+	thumb_func_start Obj152_StartPopEffect
+Obj152_StartPopEffect: @ 0x020ee838
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
 	movs r1, #0x36
@@ -3889,8 +3889,8 @@ ov03_func_020ee838: @ 0x020ee838
 ov03_data_020ee890: @ 0x020ee890
 	.word 0x027e0c48
 
-	thumb_func_start ov03_func_020ee894
-ov03_func_020ee894: @ 0x020ee894
+	thumb_func_start Obj152_UpdatePopEffect
+Obj152_UpdatePopEffect: @ 0x020ee894
 	push {r3, r4, r5, r6, r7, lr}
 	movs r1, #0x36
 	adds r5, r0, #0
@@ -3900,7 +3900,7 @@ ov03_func_020ee894: @ 0x020ee894
 	lsls r3, r3, #0xc
 	cmp r2, r3
 	blt .Lov03_020ee8ac
-	bl ov03_func_020eec64
+	bl Obj152_StopScrapeSound
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov03_020ee8ac:
 	adds r0, r1, #0
@@ -3947,7 +3947,7 @@ ov03_func_020ee894: @ 0x020ee894
 	adds r0, r2, r0
 	str r0, [r5, r1]
 	adds r0, r5, #0
-	bl ov03_func_020eec2c
+	bl Obj152_PlayScrapeSound
 	movs r0, #0x36
 	lsls r0, r0, #4
 	ldr r1, [r5, r0]
@@ -3973,8 +3973,8 @@ ov03_func_020ee894: @ 0x020ee894
 ov03_data_020ee93c: @ 0x020ee93c
 	.word 0x00000666
 
-	thumb_func_start ov03_func_020ee940
-ov03_func_020ee940: @ 0x020ee940
+	thumb_func_start Obj152_FilterTappable
+Obj152_FilterTappable: @ 0x020ee940
 	cmp r1, #0
 	bne .Lov03_020ee948
 	movs r0, #0
@@ -3999,8 +3999,8 @@ ov03_func_020ee940: @ 0x020ee940
 ov03_data_020ee964: @ 0x020ee964
 	.word 0x00000157
 
-	thumb_func_start ov03_func_020ee968
-ov03_func_020ee968: @ 0x020ee968
+	thumb_func_start Obj152_FilterObj156
+Obj152_FilterObj156: @ 0x020ee968
 	cmp r1, #0
 	bne .Lov03_020ee970
 	movs r0, #0
@@ -4018,8 +4018,8 @@ ov03_func_020ee968: @ 0x020ee968
 ov03_data_020ee980: @ 0x020ee980
 	.word 0x00000156
 
-	thumb_func_start ov03_func_020ee984
-ov03_func_020ee984: @ 0x020ee984
+	thumb_func_start Obj152_ErasePathFrom
+Obj152_ErasePathFrom: @ 0x020ee984
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r1, #0
 	adds r5, r0, #0
@@ -4034,7 +4034,7 @@ ov03_func_020ee984: @ 0x020ee984
 	adds r0, #0xb7
 	strb r6, [r0]
 	adds r0, r5, #0
-	bl ov03_func_020ee3d8
+	bl Obj152_RingIndexNext
 	ldr r0, [sp]
 	lsls r1, r0, #3
 	adds r2, r5, r1
@@ -4054,8 +4054,8 @@ ov03_func_020ee984: @ 0x020ee984
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020ee9c4
-ov03_func_020ee9c4: @ 0x020ee9c4
+	thumb_func_start Obj152_DrawPath
+Obj152_DrawPath: @ 0x020ee9c4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x30
 	movs r1, #0
@@ -4111,7 +4111,7 @@ ov03_func_020ee9c4: @ 0x020ee9c4
 	ldr r0, [r0, #0x70]
 	adds r1, #0x80
 	adds r2, #0x60
-	bl func_02013548
+	bl Sprite_DrawAt
 	ldrb r0, [r4, #4]
 	cmp r0, #1
 	bne .Lov03_020eea52
@@ -4169,7 +4169,7 @@ ov03_func_020ee9c4: @ 0x020ee9c4
 	bne .Lov03_020eeaa6
 	ldr r1, [sp, #4]
 	adds r0, r5, #0
-	bl ov03_func_020ee984
+	bl Obj152_ErasePathFrom
 .Lov03_020eeaa6:
 	ldrb r0, [r4, #4]
 	cmp r0, #2
@@ -4187,7 +4187,7 @@ ov03_func_020ee9c4: @ 0x020ee9c4
 	str r6, [sp, #0x20]
 .Lov03_020eeac2:
 	adds r0, r5, #0
-	bl ov03_func_020ee3e8
+	bl Obj152_GetPathPointCount
 	cmp r0, #0x3c
 	ble .Lov03_020eead4
 	movs r0, #6
@@ -4208,7 +4208,7 @@ ov03_func_020ee9c4: @ 0x020ee9c4
 	add r1, sp, #0x18
 	str r0, [sp, #0x18]
 	adds r0, r5, #0
-	bl ov03_func_020ee3d8
+	bl Obj152_RingIndexNext
 	ldr r0, [sp, #0x18]
 	lsls r1, r0, #3
 	adds r0, r5, r1
@@ -4232,11 +4232,11 @@ ov03_func_020ee9c4: @ 0x020ee9c4
 	str r1, [r5, r0]
 	ldr r1, [sp, #0x14]
 	adds r0, r5, #0
-	bl ov03_func_020ee3d8
+	bl Obj152_RingIndexNext
 .Lov03_020eeb20:
 	adds r0, r5, #0
 	add r1, sp, #0x2c
-	bl ov03_func_020ee3d8
+	bl Obj152_RingIndexNext
 	adds r1, r5, #0
 	adds r1, #0xac
 	ldr r0, [sp, #0x2c]
@@ -4288,8 +4288,8 @@ ov03_data_020eeb88: @ 0x020eeb88
 ov03_data_020eeb8c: @ 0x020eeb8c
 	.word 0x027e0bd4
 
-	thumb_func_start ov03_func_020eeb90
-ov03_func_020eeb90: @ 0x020eeb90
+	thumb_func_start Obj152_UpdateDrawSound
+Obj152_UpdateDrawSound: @ 0x020eeb90
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0xf1
@@ -4324,7 +4324,7 @@ ov03_func_020eeb90: @ 0x020eeb90
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
-	bl func_0201e19c
+	bl Sound_SetPitch
 	lsls r0, r4, #0xa
 	asrs r0, r0, #0xc
 	movs r1, #0
@@ -4337,13 +4337,13 @@ ov03_func_020eeb90: @ 0x020eeb90
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
-	bl func_0201e0c8
+	bl Sound_SetVolume
 	pop {r3, r4, r5, pc}
 ov03_data_020eebfc: @ 0x020eebfc
 	.word 0xffffeb00
 
-	thumb_func_start ov03_func_020eec00
-ov03_func_020eec00: @ 0x020eec00
+	thumb_func_start Obj152_StopDrawSound
+Obj152_StopDrawSound: @ 0x020eec00
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0xf1
@@ -4366,8 +4366,8 @@ ov03_func_020eec00: @ 0x020eec00
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020eec2c
-ov03_func_020eec2c: @ 0x020eec2c
+	thumb_func_start Obj152_PlayScrapeSound
+Obj152_PlayScrapeSound: @ 0x020eec2c
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0xf2
@@ -4390,14 +4390,14 @@ ov03_func_020eec2c: @ 0x020eec2c
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	ldr r1, ov03_data_020eec60 @ =0xfffffe00
-	bl func_0201e19c
+	bl Sound_SetPitch
 .Lov03_020eec5e:
 	pop {r4, pc}
 ov03_data_020eec60: @ 0x020eec60
 	.word 0xfffffe00
 
-	thumb_func_start ov03_func_020eec64
-ov03_func_020eec64: @ 0x020eec64
+	thumb_func_start Obj152_StopScrapeSound
+Obj152_StopScrapeSound: @ 0x020eec64
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0xf2
@@ -4466,16 +4466,16 @@ Obj152_Update: @ 0x020eec90
 	cmp r0, #1
 	bne .Lov03_020eecf2
 	adds r0, r4, #0
-	bl ov03_func_020ee590
+	bl Obj152_UpdateButtonAnim
 	adds r0, r4, #0
-	bl ov03_func_020ee894
+	bl Obj152_UpdatePopEffect
 	adds r0, r4, #0
-	bl ov03_func_020ee6c8
+	bl Obj152_SlideButtonSprite
 .Lov03_020eecf2:
 	adds r0, r4, #0
-	bl ov03_func_020ee734
+	bl Obj152_UpdateBlink
 	adds r0, r4, #0
-	bl ov03_func_020ee7bc
+	bl Obj152_SlideBarSprites
 	ldr r0, ov03_data_020eed3c @ =0x027e0bd4
 	ldr r1, ov03_data_020eed40 @ =0x020f3280
 	ldr r0, [r0]
@@ -4500,7 +4500,7 @@ Obj152_Update: @ 0x020eec90
 	adds r0, #0x90
 	bl SpriteList_Update
 	adds r0, r4, #0
-	bl ov03_func_020ee9c4
+	bl Obj152_DrawPath
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov03_data_020eed3c: @ 0x020eed3c
@@ -4596,7 +4596,7 @@ Obj152_State2: @ 0x020eed48
 	str r0, [r4, r1]
 	ldr r1, [r4, r1]
 	adds r0, r4, #0
-	bl ov03_func_020ee940
+	bl Obj152_FilterTappable
 	movs r1, #0xee
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -4617,7 +4617,7 @@ Obj152_State2: @ 0x020eed48
 	cmp r0, #0
 	beq .Lov03_020eee7c
 	adds r0, r4, #0
-	bl ov03_func_020ee53c
+	bl Obj152_IsTouchOnButton
 	cmp r0, #0
 	beq .Lov03_020eee42
 	ldr r3, ov03_data_020eee88 @ =0x020f2cc0
@@ -4637,7 +4637,7 @@ Obj152_State2: @ 0x020eed48
 	lsls r1, r1, #2
 	ldr r1, [r4, r1]
 	adds r0, r4, #0
-	bl ov03_func_020ee968
+	bl Obj152_FilterObj156
 	cmp r0, #0
 	beq .Lov03_020eee60
 	ldr r3, ov03_data_020eee8c @ =0x020f2ca0
@@ -4648,7 +4648,7 @@ Obj152_State2: @ 0x020eed48
 	pop {r4, pc}
 .Lov03_020eee60:
 	adds r0, r4, #0
-	bl ov03_func_020ee4f4
+	bl Obj152_IsTouchNearButton
 	cmp r0, #0
 	bne .Lov03_020eee7c
 	ldr r0, ov03_data_020eee90 @ =0x00000395
@@ -4695,13 +4695,13 @@ Obj152_State3: @ 0x020eee98
 	cmp r5, #0
 	beq .Lov03_020eeebe
 	adds r0, r4, #0
-	bl ov03_func_020ee3b8
+	bl Obj152_ResetLastTouchPos
 .Lov03_020eeebe:
 	bl Touch_IsDown
 	cmp r0, #0
 	beq .Lov03_020eef4a
 	adds r0, r4, #0
-	bl ov03_func_020ee3e8
+	bl Obj152_GetPathPointCount
 	cmp r0, #0x4f
 	bge .Lov03_020eef40
 	add r0, sp, #0x14
@@ -4735,7 +4735,7 @@ Obj152_State3: @ 0x020eee98
 	adds r0, r4, #0
 	adds r2, r7, #0
 	movs r3, #1
-	bl ov03_func_020ee40c
+	bl Obj152_AddPathPoint
 	b .Lov03_020eef28
 .Lov03_020eef16:
 	ldr r0, ov03_data_020eef74 @ =0x020ee055
@@ -4745,7 +4745,7 @@ Obj152_State3: @ 0x020eee98
 	mov r1, ip
 	adds r3, r7, #0
 	str r4, [sp, #4]
-	bl func_0201aec8
+	bl Line_ForEachPoint
 .Lov03_020eef28:
 	movs r0, #0x33
 	ldr r1, [sp, #0x14]
@@ -4756,17 +4756,17 @@ Obj152_State3: @ 0x020eee98
 	strh r1, [r4, r0]
 	ldr r1, [sp, #8]
 	adds r0, r4, #0
-	bl ov03_func_020eeb90
+	bl Obj152_UpdateDrawSound
 	b .Lov03_020eef52
 .Lov03_020eef40:
 	adds r0, r4, #0
 	movs r6, #1
-	bl ov03_func_020eec00
+	bl Obj152_StopDrawSound
 	b .Lov03_020eef52
 .Lov03_020eef4a:
 	adds r0, r4, #0
 	movs r6, #1
-	bl ov03_func_020eec00
+	bl Obj152_StopDrawSound
 .Lov03_020eef52:
 	cmp r6, #0
 	beq .Lov03_020eef66
@@ -4786,7 +4786,7 @@ ov03_data_020eef6c: @ 0x020eef6c
 ov03_data_020eef70: @ 0x020eef70
 	.word 0x020f3270
 ov03_data_020eef74: @ 0x020eef74
-	.word Obj152_State1
+	.word Obj152_AddLinePoint
 ov03_data_020eef78: @ 0x020eef78
 	.word ov03_data_020f2cb0
 
@@ -4839,7 +4839,7 @@ Obj152_State4: @ 0x020eef7c
 	cmp r7, #5
 	bgt .Lov03_020ef00c
 	adds r0, r5, #0
-	bl ov03_func_020ee53c
+	bl Obj152_IsTouchOnButton
 	cmp r0, #0
 	beq .Lov03_020ef00c
 	ldr r0, ov03_data_020ef078 @ =0x027e0bac
@@ -4858,7 +4858,7 @@ Obj152_State4: @ 0x020eef7c
 	ldr r1, [sp]
 	ldr r2, [sp, #4]
 	adds r0, r5, #0
-	bl ov03_func_020ee838
+	bl Obj152_StartPopEffect
 	b .Lov03_020ef016
 .Lov03_020ef00c:
 	ldr r0, ov03_data_020ef078 @ =0x027e0bac
@@ -5046,8 +5046,8 @@ ov03_data_020ef174: @ 0x020ef174
 ov03_data_020ef178: @ 0x020ef178
 	.word ov03_data_020f2cd0
 
-	thumb_func_start ov03_func_020ef17c
-ov03_func_020ef17c: @ 0x020ef17c
+	thumb_func_start Obj152_Vfunc28
+Obj152_Vfunc28: @ 0x020ef17c
 	push {r4, r5, r6, r7}
 	movs r4, #0xe5
 	lsls r4, r4, #2
@@ -5088,8 +5088,8 @@ ov03_func_020ef17c: @ 0x020ef17c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020ef1c8
-ov03_func_020ef1c8: @ 0x020ef1c8
+	thumb_func_start Obj152_Vfunc30
+Obj152_Vfunc30: @ 0x020ef1c8
 	movs r1, #0xee
 	lsls r1, r1, #2
 	ldr r3, [r0, r1]
@@ -5099,8 +5099,8 @@ ov03_func_020ef1c8: @ 0x020ef1c8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020ef1d8
-ov03_func_020ef1d8: @ 0x020ef1d8
+	thumb_func_start Obj152_Vfunc34
+Obj152_Vfunc34: @ 0x020ef1d8
 	movs r1, #0xef
 	lsls r1, r1, #2
 	ldr r3, [r0, r1]
@@ -5110,8 +5110,8 @@ ov03_func_020ef1d8: @ 0x020ef1d8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020ef1e8
-ov03_func_020ef1e8: @ 0x020ef1e8
+	thumb_func_start Obj152_Vfunc38
+Obj152_Vfunc38: @ 0x020ef1e8
 	cmp r1, #0
 	beq .Lov03_020ef1f4
 	movs r3, #0x37
@@ -5152,7 +5152,7 @@ Obj152_Vfunc4C: @ 0x020ef210
 ov03_data_020ef228: @ 0x020ef228
 	.word 0x00000391
 ov03_data_020ef22c: @ 0x020ef22c
-	.word ov03_func_020eec00
+	.word Obj152_StopDrawSound
 
 	thumb_func_start Obj152_Vfunc3C
 Obj152_Vfunc3C: @ 0x020ef230
@@ -5187,8 +5187,8 @@ Obj152_Vfunc48: @ 0x020ef250
 ov03_data_020ef25c: @ 0x020ef25c
 	.word 0x00000391
 
-	thumb_func_start ov03_func_020ef260
-ov03_func_020ef260: @ 0x020ef260
+	thumb_func_start Obj152_Vfunc2C
+Obj152_Vfunc2C: @ 0x020ef260
 	movs r0, #0
 	bx lr
 
@@ -5197,8 +5197,8 @@ Obj152_Vfunc44: @ 0x020ef264
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020ef268
-ov03_func_020ef268: @ 0x020ef268
+	thumb_func_start Obj152_Vfunc20
+Obj152_Vfunc20: @ 0x020ef268
 	ldr r1, ov03_data_020ef270 @ =0x00000392
 	ldrb r0, [r0, r1]
 	bx lr
@@ -5307,7 +5307,7 @@ Obj155_Init: @ 0x020ef2dc
 	adds r0, #0xa0
 	str r1, [r0]
 	ldr r0, [r4, #0x4c]
-	bl func_02012fa0
+	bl Sprite_GetAnimFrameCount
 	asrs r0, r0, #1
 	str r0, [r4, #0x60]
 	adds r0, r4, #0
@@ -5330,8 +5330,8 @@ ov03_data_020ef370: @ 0x020ef370
 ov03_data_020ef374: @ 0x020ef374
 	.word ov03_data_020f2d44
 
-	thumb_func_start ov03_func_020ef378
-ov03_func_020ef378: @ 0x020ef378
+	thumb_func_start Obj155_IsTouchOnWheel
+Obj155_IsTouchOnWheel: @ 0x020ef378
 	ldr r3, [r0, #0x64]
 	ldr r2, [r0, #0x68]
 	subs r3, #0x80
@@ -5352,8 +5352,8 @@ ov03_func_020ef378: @ 0x020ef378
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020ef39c
-ov03_func_020ef39c: @ 0x020ef39c
+	thumb_func_start Obj155_UpdateSprites
+Obj155_UpdateSprites: @ 0x020ef39c
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -5406,7 +5406,7 @@ ov03_func_020ef39c: @ 0x020ef39c
 	adds r1, #0x78
 	strh r0, [r1]
 	ldr r0, [r4, #0x4c]
-	bl func_02012fa0
+	bl Sprite_GetAnimFrameCount
 	asrs r0, r0, #1
 	lsls r5, r0, #0xc
 	ldr r1, [r4, #0x6c]
@@ -5434,10 +5434,10 @@ ov03_func_020ef39c: @ 0x020ef39c
 	str r0, [r4, #0x60]
 	ldr r0, [r4, #0x4c]
 	ldr r1, [r4, #0x60]
-	bl func_02013030
+	bl Sprite_SetFrame
 	ldr r0, [r4, #0x50]
 	ldr r1, [r4, #0x60]
-	bl func_02013030
+	bl Sprite_SetFrame
 	adds r0, r4, #0
 	adds r0, #0xa0
 	ldr r0, [r0]
@@ -5455,7 +5455,7 @@ ov03_func_020ef39c: @ 0x020ef39c
 	movs r0, #0
 	str r0, [sp, #8]
 	ldr r0, [r4, #0x50]
-	bl func_020135a8
+	bl Sprite_DrawAtAffine
 .Lov03_020ef46e:
 	movs r3, #1
 	lsls r3, r3, #0xc
@@ -5469,7 +5469,7 @@ ov03_func_020ef39c: @ 0x020ef39c
 	movs r0, #0
 	str r0, [sp, #8]
 	ldr r0, [r4, #0x4c]
-	bl func_020135a8
+	bl Sprite_DrawAtAffine
 	movs r0, #0x78
 	ldrsh r1, [r4, r0]
 	cmp r1, #0
@@ -5484,7 +5484,7 @@ ov03_func_020ef39c: @ 0x020ef39c
 	ldr r0, [r4, #0x4c]
 	movs r1, #0x80
 	movs r2, #0xaf
-	bl func_020135a8
+	bl Sprite_DrawAtAffine
 	add sp, #0xc
 	pop {r4, r5, pc}
 .Lov03_020ef4ae:
@@ -5500,7 +5500,7 @@ ov03_func_020ef39c: @ 0x020ef39c
 	ldr r3, ov03_data_020ef4d4 @ =0xfffff000
 	movs r1, #0x7e
 	movs r2, #0xaf
-	bl func_020135a8
+	bl Sprite_DrawAtAffine
 	add sp, #0xc
 	pop {r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -5535,7 +5535,7 @@ Obj155_Update: @ 0x020ef4d8
 	blx r1
 .Lov03_020ef500:
 	adds r0, r4, #0
-	bl ov03_func_020ef39c
+	bl Obj155_UpdateSprites
 	adds r0, r4, #0
 	adds r0, #0xa0
 	ldr r0, [r0]
@@ -5575,7 +5575,7 @@ Obj155_State1: @ 0x020ef520
 	cmp r0, #0
 	beq .Lov03_020ef568
 	adds r0, r4, #0
-	bl ov03_func_020ef378
+	bl Obj155_IsTouchOnWheel
 	cmp r0, #0
 	beq .Lov03_020ef568
 	adds r0, r4, #0
@@ -5725,15 +5725,15 @@ Obj155_State2: @ 0x020ef578
 ov03_data_020ef674: @ 0x020ef674
 	.word ov03_data_020f2d34
 
-	thumb_func_start ov03_func_020ef678
-ov03_func_020ef678: @ 0x020ef678
+	thumb_func_start Obj155_Vfunc28
+Obj155_Vfunc28: @ 0x020ef678
 	ldr r0, [r0, #0x6c]
 	str r0, [r3]
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020ef680
-ov03_func_020ef680: @ 0x020ef680
+	thumb_func_start Obj155_Vfunc30
+Obj155_Vfunc30: @ 0x020ef680
 	adds r1, r0, #0
 	adds r1, #0xa5
 	ldrb r1, [r1]
@@ -5760,8 +5760,8 @@ ov03_func_020ef680: @ 0x020ef680
 .Lov03_020ef6aa:
 	bx lr
 
-	thumb_func_start ov03_func_020ef6ac
-ov03_func_020ef6ac: @ 0x020ef6ac
+	thumb_func_start Obj155_Vfunc38
+Obj155_Vfunc38: @ 0x020ef6ac
 	movs r0, #0
 	bx lr
 
@@ -5795,18 +5795,18 @@ Obj155_Vfunc40: @ 0x020ef6d0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020ef6d4
-ov03_func_020ef6d4: @ 0x020ef6d4
+	thumb_func_start Obj155_Vfunc34
+Obj155_Vfunc34: @ 0x020ef6d4
 	movs r0, #0
 	bx lr
 
-	thumb_func_start ov03_func_020ef6d8
-ov03_func_020ef6d8: @ 0x020ef6d8
+	thumb_func_start Obj155_Vfunc2C
+Obj155_Vfunc2C: @ 0x020ef6d8
 	ldr r0, [r0, #0x7c]
 	bx lr
 
-	thumb_func_start ov03_func_020ef6dc
-ov03_func_020ef6dc: @ 0x020ef6dc
+	thumb_func_start Obj155_Vfunc20
+Obj155_Vfunc20: @ 0x020ef6dc
 	movs r0, #0
 	bx lr
 
@@ -5883,8 +5883,8 @@ Obj154_Callback1: @ 0x020ef750
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020ef754
-ov03_func_020ef754: @ 0x020ef754
+	thumb_func_start Obj154_Vfunc28
+Obj154_Vfunc28: @ 0x020ef754
 	movs r0, #0
 	str r0, [r1]
 	str r0, [r1, #4]
@@ -5892,8 +5892,8 @@ ov03_func_020ef754: @ 0x020ef754
 	str r0, [r3]
 	bx lr
 
-	thumb_func_start ov03_func_020ef760
-ov03_func_020ef760: @ 0x020ef760
+	thumb_func_start Obj154_Vfunc34
+Obj154_Vfunc34: @ 0x020ef760
 	adds r1, r0, #0
 	adds r1, #0x80
 	ldr r2, [r1]
@@ -5903,8 +5903,8 @@ ov03_func_020ef760: @ 0x020ef760
 	adds r0, r2, #0
 	bx lr
 
-	thumb_func_start ov03_func_020ef770
-ov03_func_020ef770: @ 0x020ef770
+	thumb_func_start Obj154_Vfunc38
+Obj154_Vfunc38: @ 0x020ef770
 	adds r1, r0, #0
 	adds r1, #0x84
 	ldr r2, [r1]
@@ -5936,18 +5936,18 @@ Obj154_Vfunc40: @ 0x020ef790
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020ef794
-ov03_func_020ef794: @ 0x020ef794
+	thumb_func_start Obj154_Vfunc30
+Obj154_Vfunc30: @ 0x020ef794
 	movs r0, #0
 	bx lr
 
-	thumb_func_start ov03_func_020ef798
-ov03_func_020ef798: @ 0x020ef798
+	thumb_func_start Obj154_Vfunc20
+Obj154_Vfunc20: @ 0x020ef798
 	movs r0, #0
 	bx lr
 
-	thumb_func_start ov03_func_020ef79c
-ov03_func_020ef79c: @ 0x020ef79c
+	thumb_func_start BossProgressBar_Reset
+BossProgressBar_Reset: @ 0x020ef79c
 	movs r1, #1
 	movs r2, #0
 	strb r1, [r0, #4]
@@ -5960,8 +5960,8 @@ ov03_func_020ef79c: @ 0x020ef79c
 	blt .Lov03_020ef7a4
 	bx lr
 
-	thumb_func_start ov03_func_020ef7b0
-ov03_func_020ef7b0: @ 0x020ef7b0
+	thumb_func_start BossProgressBar_Destroy
+BossProgressBar_Destroy: @ 0x020ef7b0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	ldrb r0, [r7, #4]
@@ -6002,8 +6002,8 @@ ov03_func_020ef7b0: @ 0x020ef7b0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020ef7f8
-ov03_func_020ef7f8: @ 0x020ef7f8
+	thumb_func_start BossProgressBar_Create
+BossProgressBar_Create: @ 0x020ef7f8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -6051,7 +6051,7 @@ ov03_func_020ef7f8: @ 0x020ef7f8
 .Lov03_020ef856:
 	ldr r0, [r4, #0x38]
 	adds r1, r7, #0
-	bl func_02012f80
+	bl Sprite_SetPriority
 	adds3 r6, r6, 1
 	adds3 r4, r4, 4
 	cmp r6, #3
@@ -6067,7 +6067,7 @@ ov03_func_020ef7f8: @ 0x020ef7f8
 	adds r0, r5, #0
 	add r2, sp, #0xc
 	add r3, sp, #8
-	bl ov03_func_020ef8ec
+	bl BossProgressBar_GetMarkerPos
 	ldr r0, [sp, #8]
 	str r0, [sp]
 	movs r0, #1
@@ -6083,10 +6083,10 @@ ov03_func_020ef7f8: @ 0x020ef7f8
 	ldrsh r2, [r4, r2]
 	ldr r0, [r7]
 	movs r3, #0
-	bl func_02013fcc
+	bl SpriteList_SetSpriteOrder
 	ldr r0, [r4, #0x1c]
 	movs r1, #0
-	bl func_02012f80
+	bl Sprite_SetPriority
 	ldr r0, [r5, #0x44]
 	adds3 r6, r6, 1
 	adds r4, #0x18
@@ -6104,8 +6104,8 @@ ov03_data_020ef8c0: @ 0x020ef8c0
 ov03_data_020ef8c4: @ 0x020ef8c4
 	.word 0x000008f2
 
-	thumb_func_start ov03_func_020ef8c8
-ov03_func_020ef8c8: @ 0x020ef8c8
+	thumb_func_start BossProgressBar_DrawBar
+BossProgressBar_DrawBar: @ 0x020ef8c8
 	push {r3, r4, r5, r6, r7, lr}
 	movs r4, #0
 	ldr r5, ov03_data_020ef8e8 @ =0x020f2e0c
@@ -6116,7 +6116,7 @@ ov03_func_020ef8c8: @ 0x020ef8c8
 	ldr r1, [r5]
 	ldr r2, [r5, #4]
 	adds r3, r7, #0
-	bl func_02013548
+	bl Sprite_DrawAt
 	adds3 r4, r4, 1
 	adds r5, #8
 	cmp r4, #5
@@ -6125,8 +6125,8 @@ ov03_func_020ef8c8: @ 0x020ef8c8
 ov03_data_020ef8e8: @ 0x020ef8e8
 	.word ov03_data_020f2e0c
 
-	thumb_func_start ov03_func_020ef8ec
-ov03_func_020ef8ec: @ 0x020ef8ec
+	thumb_func_start BossProgressBar_GetMarkerPos
+BossProgressBar_GetMarkerPos: @ 0x020ef8ec
 	push {r4, r5, r6, lr}
 	adds r6, r1, #0
 	movs r0, #3
@@ -6143,8 +6143,8 @@ ov03_func_020ef8ec: @ 0x020ef8ec
 	str r0, [r4]
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start ov03_func_020ef90c
-ov03_func_020ef90c: @ 0x020ef90c
+	thumb_func_start BossProgressBar_AddMarker
+BossProgressBar_AddMarker: @ 0x020ef90c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -6176,7 +6176,7 @@ ov03_func_020ef90c: @ 0x020ef90c
 	bne .Lov03_020ef97e
 	add r2, sp, #0xc
 	add r3, sp, #8
-	bl ov03_func_020ef8ec
+	bl BossProgressBar_GetMarkerPos
 	ldr r0, [sp, #8]
 	adds r1, r5, #0
 	str r0, [sp]
@@ -6198,7 +6198,7 @@ ov03_func_020ef90c: @ 0x020ef90c
 	adds r0, r4, r1
 	ldr r0, [r0, #0x1c]
 	movs r1, #0
-	bl func_02012f80
+	bl Sprite_SetPriority
 .Lov03_020ef97e:
 	ldr r0, [r4, #0x44]
 	adds3 r0, r0, 1
@@ -6210,8 +6210,8 @@ ov03_func_020ef90c: @ 0x020ef90c
 ov03_data_020ef98c: @ 0x020ef98c
 	.word 0x027e0bb4
 
-	thumb_func_start ov03_func_020ef990
-ov03_func_020ef990: @ 0x020ef990
+	thumb_func_start BossProgressBar_RemoveMarker
+BossProgressBar_RemoveMarker: @ 0x020ef990
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x18
@@ -6230,8 +6230,8 @@ ov03_func_020ef990: @ 0x020ef990
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020ef9b0
-ov03_func_020ef9b0: @ 0x020ef9b0
+	thumb_func_start BossProgressBar_SetProgress
+BossProgressBar_SetProgress: @ 0x020ef9b0
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x18
@@ -6251,13 +6251,13 @@ ov03_func_020ef9b0: @ 0x020ef9b0
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020ef9d4
-ov03_func_020ef9d4: @ 0x020ef9d4
+	thumb_func_start BossProgressBar_SetMarkerPriorityA
+BossProgressBar_SetMarkerPriorityA: @ 0x020ef9d4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020ef9d8
-ov03_func_020ef9d8: @ 0x020ef9d8
+	thumb_func_start BossProgressBar_SetMarkerPriorityB
+BossProgressBar_SetMarkerPriorityB: @ 0x020ef9d8
 	push {r3, lr}
 	movs r2, #0x18
 	adds r3, r1, #0
@@ -6272,15 +6272,15 @@ ov03_func_020ef9d8: @ 0x020ef9d8
 	ldr r1, [r1, #0x1c]
 	ldr r0, [r0]
 	movs r3, #0
-	bl func_02013fcc
+	bl SpriteList_SetSpriteOrder
 .Lov03_020ef9f8:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 ov03_data_020ef9fc: @ 0x020ef9fc
 	.word 0x027e0bb4
 
-	thumb_func_start ov03_func_020efa00
-ov03_func_020efa00: @ 0x020efa00
+	thumb_func_start BossProgressBar_Update
+BossProgressBar_Update: @ 0x020efa00
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -6305,7 +6305,7 @@ ov03_func_020efa00: @ 0x020efa00
 	adds r0, r6, #0
 	add r2, sp, #4
 	add r3, sp, #0
-	bl ov03_func_020ef8ec
+	bl BossProgressBar_GetMarkerPos
 	ldr r0, [r5, #0x1c]
 	ldr r1, [sp, #4]
 	ldr r3, [r0]
@@ -6363,7 +6363,7 @@ Obj0B2_Init: @ 0x020efa58
 	lsls r1, r1, #2
 	str r0, [r4, r1]
 	adds r0, r4, #0
-	bl ov03_func_020f0030
+	bl Obj0B2_InitPath
 	movs r0, #0x87
 	movs r1, #0
 	lsls r0, r0, #2
@@ -6399,7 +6399,7 @@ Obj0B2_Init: @ 0x020efa58
 	adds r0, r4, #0
 	adds r1, r4, r1
 	movs r2, #0xd
-	bl func_0200e664
+	bl Object_InitCollider
 	ldr r0, ov03_data_020efb2c @ =0x027e0bec
 	movs r1, #0xbf
 	lsls r1, r1, #2
@@ -6542,9 +6542,9 @@ Obj0B2_State1: @ 0x020efbd4
 	ldr r2, [r2, #0x48]
 	blx r2
 	adds r0, r4, #0
-	bl ov03_func_020f0050
+	bl Obj0B2_GetPathTransform
 	adds r0, r4, #0
-	bl ov03_func_020eff48
+	bl Obj0B2_Grow
 	movs r3, #0xbe
 	lsls r3, r3, #2
 	ldr r0, [r4, r3]
@@ -6589,7 +6589,7 @@ Obj0B2_State2: @ 0x020efc40
 	blx r2
 .Lov03_020efc58:
 	adds r0, r4, #0
-	bl ov03_func_020f0050
+	bl Obj0B2_GetPathTransform
 	movs r0, #2
 	ldr r1, [r4, #0x24]
 	lsls r0, r0, #0xc
@@ -6626,7 +6626,7 @@ Obj0B2_State2: @ 0x020efc40
 	lsls r0, r0, #2
 	str r1, [r4, r0]
 	adds r0, r4, #0
-	bl ov03_func_020efcd0
+	bl Obj0B2_RollAlongPath
 	movs r3, #0xbe
 	lsls r3, r3, #2
 	ldr r0, [r4, r3]
@@ -6646,17 +6646,17 @@ Obj0B2_State2: @ 0x020efc40
 ov03_data_020efccc: @ 0x020efccc
 	.word 0x027e0bbc
 
-	thumb_func_start ov03_func_020efcd0
-ov03_func_020efcd0: @ 0x020efcd0
+	thumb_func_start Obj0B2_RollAlongPath
+Obj0B2_RollAlongPath: @ 0x020efcd0
 	push {r3, r4, r5, lr}
 	sub sp, #0x40
 	adds r4, r0, #0
 	movs r1, #0
-	bl func_0200f804
+	bl TriggerObject_UpdateVisibility
 	adds r0, r4, #0
-	bl ov03_func_020eff48
+	bl Obj0B2_Grow
 	adds r0, r4, #0
-	bl ov03_func_020f0010
+	bl Obj0B2_UpdateYaw
 	movs r1, #0x95
 	lsls r1, r1, #2
 	adds r0, r1, #0
@@ -6696,7 +6696,7 @@ ov03_func_020efcd0: @ 0x020efcd0
 	adds r2, r4, r2
 	blx MTX_Concat43
 	adds r0, r4, #0
-	bl ov03_func_020efec8
+	bl Obj0B2_UpdateRollSound
 	movs r0, #0x35
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -6712,7 +6712,7 @@ ov03_func_020efcd0: @ 0x020efcd0
 	movs r1, #7
 	adds r0, r5, #0
 	ands r1, r2
-	bl func_02013030
+	bl Sprite_SetFrame
 .Lov03_020efd66:
 	movs r2, #0x95
 	lsls r2, r2, #2
@@ -6770,7 +6770,7 @@ ov03_func_020efcd0: @ 0x020efcd0
 	adds r1, #0x20
 	adds r2, #0x10
 	lsls r3, r3, #0x12
-	bl func_0201e5a4
+	bl Sound_AttenuateByDistance
 	adds r1, r0, #0
 	ldr r0, ov03_data_020efe3c @ =0x00000143
 	cmp r1, r0
@@ -6784,7 +6784,7 @@ ov03_func_020efcd0: @ 0x020efcd0
 	movs r0, #0x1f
 	movs r2, #2
 	str r3, [sp, #0xc]
-	bl func_0201dd04
+	bl Sound_PlaySEEx
 	b .Lov03_020efe08
 .Lov03_020efdfc:
 	movs r1, #1
@@ -6840,7 +6840,7 @@ Obj0B2_Dtor: @ 0x020efe44
 	movs r0, #0x22
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_0201e600
+	bl SplinePath_Dtor
 	adds r0, r4, #0
 	bl SimpleTrigger_DtorBase
 	adds r0, r4, #0
@@ -6867,7 +6867,7 @@ Obj0B2_DeletingDtor: @ 0x020efe7c
 	movs r0, #0x22
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_0201e600
+	bl SplinePath_Dtor
 	adds r0, r4, #0
 	bl SimpleTrigger_DtorBase
 	adds r0, r4, #0
@@ -6889,8 +6889,8 @@ Obj0B2_Vfunc18: @ 0x020efebc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020efec8
-ov03_func_020efec8: @ 0x020efec8
+	thumb_func_start Obj0B2_UpdateRollSound
+Obj0B2_UpdateRollSound: @ 0x020efec8
 	push {r4, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -6906,7 +6906,7 @@ ov03_func_020efec8: @ 0x020efec8
 	adds r1, #0x20
 	adds r2, #0x10
 	lsls r3, r3, #0x12
-	bl func_0201e5a4
+	bl Sound_AttenuateByDistance
 	adds r1, r0, #0
 	ldr r0, ov03_data_020eff44 @ =0x00000143
 	cmp r1, r0
@@ -6916,7 +6916,7 @@ ov03_func_020efec8: @ 0x020efec8
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov03_020eff04
-	bl func_0201e0c8
+	bl Sound_SetVolume
 	add sp, #0x10
 	pop {r4, pc}
 .Lov03_020eff04:
@@ -6929,7 +6929,7 @@ ov03_func_020efec8: @ 0x020efec8
 	movs r0, #0x44
 	movs r2, #2
 	str r3, [sp, #0xc]
-	bl func_0201dd04
+	bl Sound_PlaySEEx
 	movs r1, #0xd2
 	lsls r1, r1, #2
 	add sp, #0x10
@@ -6955,8 +6955,8 @@ ov03_data_020eff40: @ 0x020eff40
 ov03_data_020eff44: @ 0x020eff44
 	.word 0x00000143
 
-	thumb_func_start ov03_func_020eff48
-ov03_func_020eff48: @ 0x020eff48
+	thumb_func_start Obj0B2_Grow
+Obj0B2_Grow: @ 0x020eff48
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0xd
@@ -7050,8 +7050,8 @@ ov03_data_020f0008: @ 0x020f0008
 ov03_data_020f000c: @ 0x020f000c
 	.word 0x00000666
 
-	thumb_func_start ov03_func_020f0010
-ov03_func_020f0010: @ 0x020f0010
+	thumb_func_start Obj0B2_UpdateYaw
+Obj0B2_UpdateYaw: @ 0x020f0010
 	push {r4, lr}
 	movs r1, #0xb3
 	adds r4, r0, #0
@@ -7068,8 +7068,8 @@ ov03_func_020f0010: @ 0x020f0010
 	str r0, [r4, #0x3c]
 	pop {r4, pc}
 
-	thumb_func_start ov03_func_020f0030
-ov03_func_020f0030: @ 0x020f0030
+	thumb_func_start Obj0B2_InitPath
+Obj0B2_InitPath: @ 0x020f0030
 	push {r3, lr}
 	adds r1, r0, #0
 	movs r0, #0x22
@@ -7081,13 +7081,13 @@ ov03_func_020f0030: @ 0x020f0030
 	ldr r2, ov03_data_020f004c @ =0x027e0bc8
 	movs r3, #0xa
 	ldr r2, [r2]
-	bl func_0201e650
+	bl SplinePath_InitById
 	pop {r3, pc}
 ov03_data_020f004c: @ 0x020f004c
 	.word 0x027e0bc8
 
-	thumb_func_start ov03_func_020f0050
-ov03_func_020f0050: @ 0x020f0050
+	thumb_func_start Obj0B2_GetPathTransform
+Obj0B2_GetPathTransform: @ 0x020f0050
 	push {r3, lr}
 	movs r1, #0xab
 	adds r3, r0, #0
@@ -7102,12 +7102,12 @@ ov03_func_020f0050: @ 0x020f0050
 	adds r1, r3, r1
 	adds r2, #0x20
 	adds r3, #0x2c
-	bl func_0201e728
+	bl SplinePath_GetTransform
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020f0074
-ov03_func_020f0074: @ 0x020f0074
+	thumb_func_start Obj0B2_Draw
+Obj0B2_Draw: @ 0x020f0074
 	push {r4, r5, lr}
 	sub sp, #0x1fc
 	sub sp, #0x90
@@ -7124,7 +7124,7 @@ ov03_func_020f0074: @ 0x020f0074
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
 	add r1, sp, #0x14
-	bl func_020165a8
+	bl TexEntry_GetDrawParams
 	movs r1, #0xa
 	add r0, sp, #0x14
 	strh r1, [r0, #0x3c]
@@ -7145,7 +7145,7 @@ ov03_func_020f0074: @ 0x020f0074
 	add r1, sp, #0x4c
 	ldr r0, [r0, #4]
 	adds r3, #0x20
-	blx func_01ffdb14
+	blx DropShadow_Draw
 	movs r2, #0xa2
 	lsls r2, r2, #2
 	adds r0, r5, r2
@@ -7163,7 +7163,7 @@ ov03_func_020f0074: @ 0x020f0074
 	cmp r1, r0
 	bne .Lov03_020f0118
 	movs r0, #0xa
-	blx func_01ffd838
+	blx Decal_GetDLSize
 	movs r1, #0xa6
 	lsls r1, r1, #2
 	ldr r1, [r5, r1]
@@ -7193,8 +7193,8 @@ ov03_func_020f0074: @ 0x020f0074
 ov03_data_020f0128: @ 0x020f0128
 	.word 0x027e0bbc
 
-	thumb_func_start ov03_func_020f012c
-ov03_func_020f012c: @ 0x020f012c
+	thumb_func_start thunk_Obj0B2_Draw
+thunk_Obj0B2_Draw: @ 0x020f012c
 	push {r2}
 	ldr r2, ov03_data_020f0140 @ =0xffffffb8
 	adds r0, r2, r0
@@ -7208,7 +7208,7 @@ ov03_func_020f012c: @ 0x020f012c
 ov03_data_020f0140: @ 0x020f0140
 	.word 0xffffffb8
 ov03_data_020f0144: @ 0x020f0144
-	.word ov03_func_020f0074
+	.word Obj0B2_Draw
 
 	thumb_func_start Obj0E1_Ctor
 Obj0E1_Ctor: @ 0x020f0148
@@ -7222,7 +7222,7 @@ Obj0E1_Ctor: @ 0x020f0148
 	movs r0, #0xab
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0xab
 	ldr r0, ov03_data_020f0194 @ =0x02097854
 	lsls r1, r1, #2
@@ -7404,7 +7404,7 @@ Obj0E1_Init: @ 0x020f021c
 	adds r0, r4, #0
 	adds r1, r4, r1
 	movs r2, #0x1a
-	bl func_0200e664
+	bl Object_InitCollider
 	movs r1, #0xae
 	ldr r0, [r4, #0x20]
 	lsls r1, r1, #2
@@ -7431,17 +7431,17 @@ Obj0E1_Init: @ 0x020f021c
 	str r2, [r4, r0]
 	adds r0, r4, r1
 	movs r1, #4
-	bl func_02019478
+	bl Collider_AddToMask
 	movs r0, #0xab
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r1, #7
-	bl func_02019478
+	bl Collider_AddToMask
 	movs r0, #0xab
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r1, #0xb
-	bl func_02019478
+	bl Collider_AddToMask
 	movs r1, #0xb5
 	lsls r1, r1, #2
 	ldr r2, [r4, r1]
@@ -7495,7 +7495,7 @@ Obj0E1_Vfunc14: @ 0x020f0370
 	bne .Lov03_020f03ae
 	adds r0, r4, #0
 	movs r1, #0
-	bl ov03_func_020f03b8
+	bl Obj0E1_PlayBreakSound
 	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020f03b0 @ =0x027e0c48
@@ -7520,8 +7520,8 @@ ov03_data_020f03b0: @ 0x020f03b0
 ov03_data_020f03b4: @ 0x020f03b4
 	.word ov03_data_020f2ed8
 
-	thumb_func_start ov03_func_020f03b8
-ov03_func_020f03b8: @ 0x020f03b8
+	thumb_func_start Obj0E1_PlayBreakSound
+Obj0E1_PlayBreakSound: @ 0x020f03b8
 	push {r4, lr}
 	adds r2, r0, #0
 	cmp r1, #0
@@ -7537,7 +7537,7 @@ ov03_func_020f03b8: @ 0x020f03b8
 	ldr r2, [r2]
 	lsls r0, r4, #0xa
 	ldr r2, [r2]
-	bl func_0201e5dc
+	bl Sound_AttenuateByCamera
 	adds r1, r0, #0
 .Lov03_020f03da:
 	movs r0, #0x1f
@@ -7549,8 +7549,8 @@ ov03_func_020f03b8: @ 0x020f03b8
 ov03_data_020f03e8: @ 0x020f03e8
 	.word 0x027e0bf0
 
-	thumb_func_start ov03_func_020f03ec
-ov03_func_020f03ec: @ 0x020f03ec
+	thumb_func_start Obj0E1_SetTouchActive
+Obj0E1_SetTouchActive: @ 0x020f03ec
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -7562,7 +7562,7 @@ ov03_func_020f03ec: @ 0x020f03ec
 	bne .Lov03_020f041a
 	subs r0, #0x2c
 	adds r0, r5, r0
-	bl func_02017680
+	bl Touch_AddTopArea
 	b .Lov03_020f041a
 .Lov03_020f0408:
 	movs r0, #0x1e
@@ -7572,7 +7572,7 @@ ov03_func_020f03ec: @ 0x020f03ec
 	beq .Lov03_020f041a
 	subs r0, #0x2c
 	adds r0, r5, r0
-	bl func_020176a0
+	bl Touch_RemoveTopArea
 .Lov03_020f041a:
 	movs r0, #0x1e
 	lsls r0, r0, #4
@@ -7617,7 +7617,7 @@ Obj0E1_Vfunc44: @ 0x020f0424
 	beq .Lov03_020f0480
 	adds r0, r5, #0
 	movs r1, #1
-	bl ov03_func_020f03b8
+	bl Obj0E1_PlayBreakSound
 	movs r0, #0x9a
 	movs r1, #1
 	lsls r0, r0, #2
@@ -7647,7 +7647,7 @@ Obj0E1_State1: @ 0x020f0490
 	beq .Lov03_020f0560
 	adds r0, r4, #0
 	movs r1, #0
-	bl ov03_func_020f03ec
+	bl Obj0E1_SetTouchActive
 	movs r2, #0x87
 	lsls r2, r2, #2
 	movs r1, #0
@@ -7781,7 +7781,7 @@ Obj0E1_State2: @ 0x020f0590
 .Lov03_020f05a0:
 	adds r0, r5, #0
 	movs r1, #1
-	bl ov03_func_020f03ec
+	bl Obj0E1_SetTouchActive
 	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov03_data_020f07fc @ =0x027e0c48
@@ -7990,7 +7990,7 @@ Obj0E1_State2: @ 0x020f0590
 	str r0, [r5, #0x24]
 	adds r0, r5, #0
 	movs r1, #0
-	bl func_0200f804
+	bl TriggerObject_UpdateVisibility
 	ldr r0, [r5, #0x20]
 	movs r3, #0
 	str r0, [sp, #8]
@@ -8018,7 +8018,7 @@ Obj0E1_State2: @ 0x020f0590
 	bpl .Lov03_020f07a2
 	adds r0, r5, #0
 	movs r1, #0
-	bl ov03_func_020f03b8
+	bl Obj0E1_PlayBreakSound
 	ldr r3, ov03_data_020f080c @ =0x020f2ef0
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
@@ -8141,7 +8141,7 @@ Obj0E1_Draw: @ 0x020f085c
 	subs3 r2, r2, 4
 	ldrh r2, [r5, r2]
 	add r1, sp, #0x14
-	bl func_02016f3c
+	bl Texture_SetFrame
 	movs r3, #0x23
 	lsls r3, r3, #4
 	ldr r0, [r5, r3]
@@ -8162,7 +8162,7 @@ Obj0E1_Draw: @ 0x020f085c
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
 	add r1, sp, #0x14
-	bl func_020165a8
+	bl TexEntry_GetDrawParams
 	adds r5, #0x20
 	movs r1, #8
 	add r0, sp, #0x14
@@ -8181,7 +8181,7 @@ Obj0E1_Draw: @ 0x020f085c
 	add r1, sp, #0x4c
 	ldr r0, [r0, #4]
 	adds r3, r5, #0
-	blx func_01ffdb14
+	blx DropShadow_Draw
 	add r0, sp, #0x38
 	bl GeomBuffer_EndDL
 .Lov03_020f08e2:
@@ -8193,8 +8193,8 @@ ov03_data_020f08e8: @ 0x020f08e8
 ov03_data_020f08ec: @ 0x020f08ec
 	.word 0x027e0bbc
 
-	thumb_func_start ov03_func_020f08f0
-ov03_func_020f08f0: @ 0x020f08f0
+	thumb_func_start Obj0E1Collider_Dispatch
+Obj0E1Collider_Dispatch: @ 0x020f08f0
 	push {r3, lr}
 	adds r2, r0, #0
 	adds r0, r1, #0
@@ -8204,8 +8204,8 @@ ov03_func_020f08f0: @ 0x020f08f0
 	blx r2
 	pop {r3, pc}
 
-	thumb_func_start ov03_func_020f0900
-ov03_func_020f0900: @ 0x020f0900
+	thumb_func_start Obj0E1Collider_CallOwnerVfunc14
+Obj0E1Collider_CallOwnerVfunc14: @ 0x020f0900
 	push {r3, lr}
 	ldr r0, [r0, #0x40]
 	ldr r2, [r0]
@@ -8213,8 +8213,8 @@ ov03_func_020f0900: @ 0x020f0900
 	blx r2
 	pop {r3, pc}
 
-	thumb_func_start ov03_func_020f090c
-ov03_func_020f090c: @ 0x020f090c
+	thumb_func_start Obj0E1Collider_CallOwnerVfunc10
+Obj0E1Collider_CallOwnerVfunc10: @ 0x020f090c
 	push {r3, lr}
 	adds r3, r0, #0
 	ldr r0, [r3, #0x40]
@@ -8255,11 +8255,11 @@ Obj0C2_Ctor: @ 0x020f093c
 	movs r0, #0x26
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_0201796c
+	bl TouchRect_Ctor
 	movs r0, #0xa1
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0xa1
 	ldr r0, ov03_data_020f0984 @ =0x02097854
 	lsls r1, r1, #2
@@ -8374,7 +8374,7 @@ Obj0C2_Init: @ 0x020f09e4
 	ldr r1, [r1]
 	adds r0, r4, r0
 	adds r2, r4, r2
-	bl func_0201786c
+	bl TouchArea_SetMessage
 	movs r1, #0xb3
 	ldr r3, [r4, #0x28]
 	ldr r2, [r4, #0x24]
@@ -8403,7 +8403,7 @@ Obj0C2_Init: @ 0x020f09e4
 	adds r1, r4, r1
 	movs r2, #0x1b
 	lsls r3, r3, #0xc
-	bl func_0200e664
+	bl Object_InitCollider
 	movs r0, #0x29
 	ldr r3, [r4, #0x20]
 	ldr r5, [r4, #0x24]
@@ -8429,7 +8429,7 @@ Obj0C2_Init: @ 0x020f09e4
 	str r2, [r4, r1]
 	adds r0, r4, r0
 	movs r1, #7
-	bl func_02019478
+	bl Collider_AddToMask
 	movs r1, #0xab
 	lsls r1, r1, #2
 	ldr r2, [r4, r1]
@@ -8491,8 +8491,8 @@ ov03_data_020f0b28: @ 0x020f0b28
 ov03_data_020f0b2c: @ 0x020f0b2c
 	.word ov03_data_020f2fa4
 
-	thumb_func_start ov03_func_020f0b30
-ov03_func_020f0b30: @ 0x020f0b30
+	thumb_func_start Obj0C2_PlaySmashSound
+Obj0C2_PlaySmashSound: @ 0x020f0b30
 	push {r3, lr}
 	ldr r2, ov03_data_020f0b54 @ =0x027e0bf0
 	adds r1, r0, #0
@@ -8501,7 +8501,7 @@ ov03_func_020f0b30: @ 0x020f0b30
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, #0x20
-	bl func_0201e5dc
+	bl Sound_AttenuateByCamera
 	adds r1, r0, #0
 	ldr r0, ov03_data_020f0b58 @ =0x00000113
 	movs r2, #3
@@ -8544,7 +8544,7 @@ Obj0C2_Vfunc40: @ 0x020f0b5c
 	ldr r1, [r1, #0x44]
 	adds r0, #0x14
 	adds r3, r5, r3
-	bl func_0201098c
+	bl Math_ProjectToScreen
 	cmp r0, #0
 	beq .Lov03_020f0bee
 	movs r2, #0x83
@@ -8572,7 +8572,7 @@ Obj0C2_Vfunc40: @ 0x020f0b5c
 	adds r0, r5, r0
 	adds r1, r6, r4
 	adds r2, r7, #0
-	bl func_02017984
+	bl TouchRect_SetRect
 	b .Lov03_020f0be8
 .Lov03_020f0bd6:
 	movs r0, #0x26
@@ -8582,7 +8582,7 @@ Obj0C2_Vfunc40: @ 0x020f0b5c
 	adds r0, r5, r0
 	adds r3, r6, r4
 	str r7, [sp]
-	bl func_02017984
+	bl TouchRect_SetRect
 .Lov03_020f0be8:
 	add sp, #0x1c
 	movs r0, #1
@@ -8607,7 +8607,7 @@ Obj0C2_Vfunc48: @ 0x020f0bf8
 	bne .Lov03_020f0c26
 	adds r0, #0x80
 	adds r0, r5, r0
-	bl func_02017660
+	bl Touch_AddTapArea
 	b .Lov03_020f0c26
 .Lov03_020f0c14:
 	movs r0, #0x1e
@@ -8617,7 +8617,7 @@ Obj0C2_Vfunc48: @ 0x020f0bf8
 	beq .Lov03_020f0c26
 	adds r0, #0x80
 	adds r0, r5, r0
-	bl func_02017690
+	bl Touch_RemoveTapArea
 .Lov03_020f0c26:
 	movs r0, #0x1e
 	lsls r0, r0, #4

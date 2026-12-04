@@ -18,7 +18,7 @@ CutsceneScene_ShowSubtitle 0x020e2ff4 thumb
 CutsceneScene_IsSubtitleDone 0x020e3084 thumb
 CutsceneScene_ResumeThread 0x020e309c thumb
 CutsceneScene_OnVBlank 0x020e30bc thumb
-CutsceneScene_NextFrameCallback 0x020e3120 thumb
+CutsceneScene_DecodeThread 0x020e3120 thumb
 CutsceneList_Clear 0x020e3130 thumb
 CutsceneList_Remove 0x020e3148 thumb
 CutsceneDeps_Ctor 0x020e318c thumb

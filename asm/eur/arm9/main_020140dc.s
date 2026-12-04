@@ -27,7 +27,7 @@ SpriteList_Add: @ 0x020140dc
 	bl Sprite_SetScreen
 	cmp r6, #0
 	beq .L0201411c
-	bl func_02014bc8
+	bl Oam_IsCaptureMode
 	cmp r0, #0
 	beq .L0201412c
 .L0201411c:
@@ -54,7 +54,7 @@ SpriteList_Add: @ 0x020140dc
 .L02014148:
 	cmp r6, #0
 	beq .L02014154
-	bl func_02014bc8
+	bl Oam_IsCaptureMode
 	cmp r0, #0
 	beq .L02014168
 .L02014154:
@@ -113,7 +113,7 @@ SpriteList_AddFromData: @ 0x02014180
 	ldr r0, [sp, #0x1c]
 	cmp r0, #0
 	beq .L020141d0
-	bl func_02014bc8
+	bl Oam_IsCaptureMode
 	cmp r0, #0
 	beq .L020141e0
 .L020141d0:
@@ -141,7 +141,7 @@ SpriteList_AddFromData: @ 0x02014180
 	ldr r0, [sp, #0x1c]
 	cmp r0, #0
 	beq .L0201420a
-	bl func_02014bc8
+	bl Oam_IsCaptureMode
 	cmp r0, #0
 	beq .L0201421e
 .L0201420a:
@@ -260,7 +260,7 @@ SpriteList_AddText: @ 0x020142b0
 	bl Sprite_SetScreen
 	cmp r6, #0
 	beq .L020142f0
-	bl func_02014bc8
+	bl Oam_IsCaptureMode
 	cmp r0, #0
 	beq .L02014300
 .L020142f0:
@@ -302,7 +302,7 @@ SpriteList_AddText: @ 0x020142b0
 	blx DC_StoreRange
 	cmp r6, #0
 	beq .L02014354
-	bl func_02014bc8
+	bl Oam_IsCaptureMode
 	cmp r0, #0
 	beq .L0201436e
 .L02014354:
@@ -593,8 +593,8 @@ SpriteList_Append: @ 0x02014538
 	strh r1, [r0, #8]
 	bx lr
 
-	thumb_func_start func_02014554
-func_02014554: @ 0x02014554
+	thumb_func_start ObjPalette_ResetAll
+ObjPalette_ResetAll: @ 0x02014554
 	push {r3, r4, r5, r6}
 	movs r2, #0
 	ldr r3, data_02014580 @ =0x020b0608
@@ -702,7 +702,7 @@ ObjPalette_LoadSub: @ 0x02014614
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	str r1, [sp]
-	bl func_02014bc8
+	bl Oam_IsCaptureMode
 	cmp r0, #0
 	beq .L0201462c
 	ldr r1, [sp]
@@ -802,7 +802,7 @@ data_020146cc: @ 0x020146cc
 ObjPalette_Release: @ 0x020146d0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02014bc8
+	bl Oam_IsCaptureMode
 	cmp r0, #0
 	beq .L020146e4
 	adds r0, r4, #0
@@ -838,11 +838,11 @@ ObjPalette_GetAsset: @ 0x02014708
 data_02014710: @ 0x02014710
 	.word 0x020b0608
 
-	thumb_func_start func_02014714
-func_02014714: @ 0x02014714
+	thumb_func_start ObjPalette_GetAssetSub
+ObjPalette_GetAssetSub: @ 0x02014714
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02014bc8
+	bl Oam_IsCaptureMode
 	cmp r0, #0
 	beq .L02014728
 	ldr r0, data_02014730 @ =0x020b0608
@@ -859,8 +859,8 @@ data_02014730: @ 0x02014730
 data_02014734: @ 0x02014734
 	.word 0x020b05e8
 
-	thumb_func_start func_02014738
-func_02014738: @ 0x02014738
+	thumb_func_start ObjPalette_RotateColors
+ObjPalette_RotateColors: @ 0x02014738
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x2c
 	adds r6, r0, #0
@@ -869,7 +869,7 @@ func_02014738: @ 0x02014738
 	adds r5, r2, #0
 	str r3, [sp]
 	str r0, [sp, #0x40]
-	bl func_02014bc8
+	bl Oam_IsCaptureMode
 	cmp r0, #0
 	beq .L02014754
 	movs r0, #0
@@ -1031,8 +1031,8 @@ Oam_PushSub: @ 0x0201484c
 data_02014864: @ 0x02014864
 	.word 0x027e00e0
 
-	arm_func_start func_02014868
-func_02014868: @ 0x02014868
+	arm_func_start Oam_CopyOffset
+Oam_CopyOffset: @ 0x02014868
 	push {r4, r5, r6}
 	mvn r4, #0
 	and r3, r3, r4, lsr #24
@@ -1054,8 +1054,8 @@ func_02014868: @ 0x02014868
 	pop {r4, r5, r6}
 	bx lr
 
-	thumb_func_start func_020148b4
-func_020148b4: @ 0x020148b4
+	thumb_func_start Oam_RepushMovedMain
+Oam_RepushMovedMain: @ 0x020148b4
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_020148e4 @ =0x027e00dc
@@ -1063,7 +1063,7 @@ func_020148b4: @ 0x020148b4
 	ldr r0, [r0]
 	str r0, [sp]
 	ldr r0, [r5]
-	blx func_02014868
+	blx Oam_CopyOffset
 	ldr r1, data_020148e4 @ =0x027e00dc
 	ldr r0, data_020148e8 @ =0x027e00d4
 	ldr r2, [r1]
@@ -1084,8 +1084,8 @@ data_020148e4: @ 0x020148e4
 data_020148e8: @ 0x020148e8
 	.word 0x027e00d4
 
-	thumb_func_start func_020148ec
-func_020148ec: @ 0x020148ec
+	thumb_func_start Oam_RepushMovedSub
+Oam_RepushMovedSub: @ 0x020148ec
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_02014918 @ =0x027e00e0
@@ -1093,7 +1093,7 @@ func_020148ec: @ 0x020148ec
 	ldr r0, [r0]
 	str r0, [sp]
 	ldr r0, [r5]
-	blx func_02014868
+	blx Oam_CopyOffset
 	ldr r1, data_02014918 @ =0x027e00e0
 	ldr r0, data_0201491c @ =0x027e00d8
 	ldr r2, [r1]
@@ -1114,8 +1114,8 @@ data_0201491c: @ 0x0201491c
 data_02014920: @ 0x02014920
 	.word 0x07000400
 
-	thumb_func_start func_02014924
-func_02014924: @ 0x02014924
+	thumb_func_start Oam_SetDefaultPriority
+Oam_SetDefaultPriority: @ 0x02014924
 	ldr r1, data_0201492c @ =0x027e00c0
 	strh r0, [r1]
 	bx lr
@@ -1123,8 +1123,8 @@ func_02014924: @ 0x02014924
 data_0201492c: @ 0x0201492c
 	.word 0x027e00c0
 
-	thumb_func_start func_02014930
-func_02014930: @ 0x02014930
+	thumb_func_start Oam_SelectBuffer
+Oam_SelectBuffer: @ 0x02014930
 	push {r3, r4}
 	ldr r1, data_0201496c @ =0x027e009c
 	lsls r2, r0, #2
@@ -1178,8 +1178,8 @@ data_02014990: @ 0x02014990
 data_02014994: @ 0x02014994
 	.word 0x027e00e4
 
-	thumb_func_start func_02014998
-func_02014998: @ 0x02014998
+	thumb_func_start Oam_SwapBuffers
+Oam_SwapBuffers: @ 0x02014998
 	ldr r0, data_020149a4 @ =0x027e009c
 	ldr r3, data_020149a8 @ =0x02014931
 	ldrb r1, [r0]
@@ -1189,15 +1189,15 @@ func_02014998: @ 0x02014998
 data_020149a4: @ 0x020149a4
 	.word 0x027e009c
 data_020149a8: @ 0x020149a8
-	.word func_02014930
+	.word Oam_SelectBuffer
 
-	thumb_func_start func_020149ac
-func_020149ac: @ 0x020149ac
+	thumb_func_start Oam_Init
+Oam_Init: @ 0x020149ac
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r4, r0, #0
 	movs r0, #1
-	bl func_02014924
+	bl Oam_SetDefaultPriority
 	ldr r0, data_02014ad4 @ =0x027e00c4
 	movs r1, #0
 	strh r1, [r0]
@@ -1243,7 +1243,7 @@ func_020149ac: @ 0x020149ac
 	strb r0, [r1]
 	ldr r1, data_02014af0 @ =0x027e00a4
 	strb r0, [r1]
-	bl func_02014930
+	bl Oam_SelectBuffer
 	movs r0, #4
 	bl VramPool_Reset
 	movs r0, #5
@@ -1256,10 +1256,10 @@ func_020149ac: @ 0x020149ac
 	movs r5, #0
 .L02014a32:
 	adds r0, r5, #0
-	bl func_02014e44
+	bl Oam_SetupMainMapping
 	adds r0, r5, #0
-	bl func_02014eb4
-	bl func_02014554
+	bl Oam_SetupSubMapping
+	bl ObjPalette_ResetAll
 	cmp r4, #0
 	beq .L02014ad0
 	ldr r0, data_02014ae4 @ =0x020b0628
@@ -1356,8 +1356,8 @@ data_02014af4: @ 0x02014af4
 data_02014af8: @ 0x02014af8
 	.word 0xc0000c00
 
-	thumb_func_start func_02014afc
-func_02014afc: @ 0x02014afc
+	thumb_func_start Oam_Shutdown
+Oam_Shutdown: @ 0x02014afc
 	push {r3, lr}
 	ldr r0, data_02014b30 @ =0x020b0628
 	ldr r0, [r0, #8]
@@ -1388,8 +1388,8 @@ data_02014b34: @ 0x02014b34
 data_02014b38: @ 0x02014b38
 	.word 0x027e00c8
 
-	thumb_func_start func_02014b3c
-func_02014b3c: @ 0x02014b3c
+	thumb_func_start Oam_FinishMain
+Oam_FinishMain: @ 0x02014b3c
 	ldr r0, data_02014b74 @ =0x027e00dc
 	ldr r2, [r0]
 	ldr r0, data_02014b78 @ =0x027e00cc
@@ -1433,8 +1433,8 @@ data_02014b84: @ 0x02014b84
 data_02014b88: @ 0x02014b88
 	.word 0x027e00a4
 
-	thumb_func_start func_02014b8c
-func_02014b8c: @ 0x02014b8c
+	thumb_func_start Oam_FinishSub
+Oam_FinishSub: @ 0x02014b8c
 	ldr r0, data_02014bb8 @ =0x027e00e0
 	ldr r2, [r0]
 	ldr r0, data_02014bbc @ =0x027e00e4
@@ -1468,8 +1468,8 @@ data_02014bc0: @ 0x02014bc0
 data_02014bc4: @ 0x02014bc4
 	.word 0x027e00d8
 
-	thumb_func_start func_02014bc8
-func_02014bc8: @ 0x02014bc8
+	thumb_func_start Oam_IsCaptureMode
+Oam_IsCaptureMode: @ 0x02014bc8
 	ldr r0, data_02014bd8 @ =0x027e00b4
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -1482,8 +1482,8 @@ func_02014bc8: @ 0x02014bc8
 data_02014bd8: @ 0x02014bd8
 	.word 0x027e00b4
 
-	thumb_func_start func_02014bdc
-func_02014bdc: @ 0x02014bdc
+	thumb_func_start Oam_AddAffineMain
+Oam_AddAffineMain: @ 0x02014bdc
 	push {r4, r5, r6, r7}
 	ldr r4, data_02014c10 @ =0x027e00b8
 	ldrb r5, [r4]
@@ -1516,8 +1516,8 @@ data_02014c10: @ 0x02014c10
 data_02014c14: @ 0x02014c14
 	.word 0x027e00d4
 
-	thumb_func_start func_02014c18
-func_02014c18: @ 0x02014c18
+	thumb_func_start Oam_AddAffineSub
+Oam_AddAffineSub: @ 0x02014c18
 	push {r4, r5, r6, r7}
 	ldr r4, data_02014c4c @ =0x027e00ac
 	ldrb r5, [r4]
@@ -1550,8 +1550,8 @@ data_02014c4c: @ 0x02014c4c
 data_02014c50: @ 0x02014c50
 	.word 0x027e00d8
 
-	thumb_func_start func_02014c54
-func_02014c54: @ 0x02014c54
+	thumb_func_start Oam_QueueCharsMain
+Oam_QueueCharsMain: @ 0x02014c54
 	push {r4, r5, r6, r7}
 	ldr r6, data_02014c78 @ =0x027e00c4
 	movs r5, #0
@@ -1575,8 +1575,8 @@ data_02014c78: @ 0x02014c78
 data_02014c7c: @ 0x02014c7c
 	.word 0x027e00c8
 
-	thumb_func_start func_02014c80
-func_02014c80: @ 0x02014c80
+	thumb_func_start Oam_QueueCharsSub
+Oam_QueueCharsSub: @ 0x02014c80
 	push {r4, r5, r6, r7}
 	ldr r6, data_02014ca4 @ =0x027e00bc
 	movs r5, #0
@@ -1600,8 +1600,8 @@ data_02014ca4: @ 0x02014ca4
 data_02014ca8: @ 0x02014ca8
 	.word 0x027e00d0
 
-	thumb_func_start func_02014cac
-func_02014cac: @ 0x02014cac
+	thumb_func_start Oam_FlushMain
+Oam_FlushMain: @ 0x02014cac
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, data_02014d18 @ =0x027e00b4
 	ldrb r0, [r0]
@@ -1671,8 +1671,8 @@ data_02014d28: @ 0x02014d28
 data_02014d2c: @ 0x02014d2c
 	.word 0x027e00c8
 
-	thumb_func_start func_02014d30
-func_02014d30: @ 0x02014d30
+	thumb_func_start Oam_FlushSub
+Oam_FlushSub: @ 0x02014d30
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, data_02014d9c @ =0x027e00b4
 	ldrb r0, [r0]
@@ -1742,8 +1742,8 @@ data_02014dac: @ 0x02014dac
 data_02014db0: @ 0x02014db0
 	.word 0x027e00d0
 
-	thumb_func_start func_02014db4
-func_02014db4: @ 0x02014db4
+	thumb_func_start Oam_FlushSubToMain
+Oam_FlushSubToMain: @ 0x02014db4
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, data_02014e20 @ =0x027e00b4
 	ldrb r0, [r0]
@@ -1813,8 +1813,8 @@ data_02014e30: @ 0x02014e30
 data_02014e34: @ 0x02014e34
 	.word 0x027e00d0
 
-	thumb_func_start func_02014e38
-func_02014e38: @ 0x02014e38
+	thumb_func_start Oam_GetDefaultPriority
+Oam_GetDefaultPriority: @ 0x02014e38
 	ldr r1, data_02014e40 @ =0x027e00c0
 	movs r0, #0
 	ldrsh r0, [r1, r0]
@@ -1822,8 +1822,8 @@ func_02014e38: @ 0x02014e38
 data_02014e40: @ 0x02014e40
 	.word 0x027e00c0
 
-	thumb_func_start func_02014e44
-func_02014e44: @ 0x02014e44
+	thumb_func_start Oam_SetupMainMapping
+Oam_SetupMainMapping: @ 0x02014e44
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #4
@@ -1882,8 +1882,8 @@ data_02014eac: @ 0x02014eac
 data_02014eb0: @ 0x02014eb0
 	.word 0x027e00b0
 
-	thumb_func_start func_02014eb4
-func_02014eb4: @ 0x02014eb4
+	thumb_func_start Oam_SetupSubMapping
+Oam_SetupSubMapping: @ 0x02014eb4
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #5
@@ -1935,8 +1935,8 @@ data_02014f10: @ 0x02014f10
 data_02014f14: @ 0x02014f14
 	.word 0x027e00a8
 
-	thumb_func_start func_02014f18
-func_02014f18: @ 0x02014f18
+	thumb_func_start Oam_RequestFullRedraw
+Oam_RequestFullRedraw: @ 0x02014f18
 	ldr r0, data_02014f20 @ =0x027e00a0
 	movs r1, #1
 	strb r1, [r0]
@@ -1951,7 +1951,7 @@ TextSprite_Ctor: @ 0x02014f24
 	bl Sprite_CtorBase
 	adds r0, r4, #0
 	adds r0, #0x44
-	bl func_02015c84
+	bl TextLayout_Ctor
 	ldr r0, data_02014f5c @ =0x02095334
 	movs r1, #0
 	str r0, [r4]
@@ -2036,7 +2036,7 @@ TextSprite_Dtor: @ 0x02014f64
 	bl Heap_Free
 	adds r0, r5, #0
 	adds r0, #0x44
-	bl func_02015ca0
+	bl TextLayout_Dtor
 	adds r0, r5, #0
 	bl Sprite_BaseDtor
 	adds r0, r5, #0
@@ -2105,7 +2105,7 @@ TextSprite_DeletingDtor: @ 0x02014fe8
 	bl Heap_Free
 	adds r0, r5, #0
 	adds r0, #0x44
-	bl func_02015ca0
+	bl TextLayout_Dtor
 	adds r0, r5, #0
 	bl Sprite_BaseDtor
 	adds r0, r5, #0
@@ -2276,8 +2276,8 @@ func_0201511c: @ 0x0201511c
 data_0201519c: @ 0x0201519c
 	.word 0x0000f00d
 
-	thumb_func_start func_020151a0
-func_020151a0: @ 0x020151a0
+	thumb_func_start TextSprite_SetPosition
+TextSprite_SetPosition: @ 0x020151a0
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	bl Sprite_SetPosition
@@ -2409,8 +2409,8 @@ data_02015294: @ 0x02015294
 data_02015298: @ 0x02015298
 	.word 0x020b0648
 
-	thumb_func_start func_0201529c
-func_0201529c: @ 0x0201529c
+	thumb_func_start TextSprite_DrawGlyph
+TextSprite_DrawGlyph: @ 0x0201529c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r4, r1, #0
@@ -2418,7 +2418,7 @@ func_0201529c: @ 0x0201529c
 	adds r5, r0, #0
 	adds r0, r2, #0
 	str r2, [sp, #0x10]
-	bl func_020157d4
+	bl Font_FindGlyph
 	str r0, [sp, #0xc]
 	ldrh r0, [r4]
 	cmp r0, #0x20
@@ -2479,7 +2479,7 @@ func_0201529c: @ 0x0201529c
 	adds r1, r7, #0
 	asrs r2, r2, #0x10
 	asrs r3, r3, #0x10
-	bl func_02015360
+	bl TextSprite_BlitGlyphTile
 	adds r4, #8
 	lsls r0, r4, #0x10
 	lsrs r4, r0, #0x10
@@ -2512,8 +2512,8 @@ func_0201529c: @ 0x0201529c
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02015360
-func_02015360: @ 0x02015360
+	thumb_func_start TextSprite_BlitGlyphTile
+TextSprite_BlitGlyphTile: @ 0x02015360
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	str r0, [sp]
@@ -2665,8 +2665,8 @@ func_02015360: @ 0x02015360
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02015478
-func_02015478: @ 0x02015478
+	thumb_func_start TextSprite_DrawIcon
+TextSprite_DrawIcon: @ 0x02015478
 	push {r4, r5, r6, lr}
 	ldr r3, data_020154a8 @ =0x02095370
 	lsls r2, r1, #4
@@ -2693,8 +2693,8 @@ func_02015478: @ 0x02015478
 data_020154a8: @ 0x020154a8
 	.word data_02095370
 
-	thumb_func_start func_020154ac
-func_020154ac: @ 0x020154ac
+	thumb_func_start TextSprite_GetBounds
+TextSprite_GetBounds: @ 0x020154ac
 	push {r3, r4}
 	movs r4, #0
 	str r4, [r1]
@@ -2708,12 +2708,12 @@ func_020154ac: @ 0x020154ac
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020154c4
-func_020154c4: @ 0x020154c4
+	thumb_func_start TextSprite_DrawAll
+TextSprite_DrawAll: @ 0x020154c4
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x44
-	bl func_02015e18
+	bl TextLayout_DrawAll
 	ldr r0, [r4, #0x28]
 	cmp r0, #1
 	bne .L020154d8
@@ -2733,7 +2733,7 @@ func_020154c4: @ 0x020154c4
 	ldrsh r2, [r3, r2]
 	ldr r0, [r0]
 	movs r3, #0
-	bl func_02014c80
+	bl Oam_QueueCharsSub
 	pop {r4, pc}
 .L020154f6:
 	adds r0, r4, #0
@@ -2745,16 +2745,16 @@ func_020154c4: @ 0x020154c4
 	ldrsh r2, [r3, r2]
 	ldr r0, [r0]
 	movs r3, #0
-	bl func_02014c54
+	bl Oam_QueueCharsMain
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start TextSprite_Callback1
-TextSprite_Callback1: @ 0x02015510
+	thumb_func_start TextSprite_DrawTyped
+TextSprite_DrawTyped: @ 0x02015510
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, #0x44
-	bl func_02015e28
+	bl TextLayout_DrawTyped
 	adds r4, r0, #0
 	ldr r0, [r5, #0x28]
 	cmp r0, #1
@@ -2775,7 +2775,7 @@ TextSprite_Callback1: @ 0x02015510
 	ldrsh r2, [r3, r2]
 	ldr r0, [r0]
 	movs r3, #0
-	bl func_02014c80
+	bl Oam_QueueCharsSub
 	b .L0201555a
 .L02015544:
 	adds r0, r5, #0
@@ -2787,14 +2787,14 @@ TextSprite_Callback1: @ 0x02015510
 	ldrsh r2, [r3, r2]
 	ldr r0, [r0]
 	movs r3, #0
-	bl func_02014c54
+	bl Oam_QueueCharsMain
 .L0201555a:
 	adds r0, r4, #0
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Sprite_SetCenter
-Sprite_SetCenter: @ 0x02015560
+	thumb_func_start TextSprite_SetCenter
+TextSprite_SetCenter: @ 0x02015560
 	push {r3, lr}
 	ldr r3, [r0, #0x54]
 	asrs r3, r3, #1
@@ -2810,8 +2810,8 @@ Sprite_SetCenter: @ 0x02015560
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Sprite_GetScaledWidth
-Sprite_GetScaledWidth: @ 0x0201557c
+	thumb_func_start TextSprite_GetScaledWidth
+TextSprite_GetScaledWidth: @ 0x0201557c
 	push {r3, lr}
 	adds r2, r0, #0
 	movs r1, #0x14
@@ -2822,8 +2822,8 @@ Sprite_GetScaledWidth: @ 0x0201557c
 	asrs r0, r0, #0xc
 	pop {r3, pc}
 
-	thumb_func_start Sprite_GetScaledHeight
-Sprite_GetScaledHeight: @ 0x02015590
+	thumb_func_start TextSprite_GetScaledHeight
+TextSprite_GetScaledHeight: @ 0x02015590
 	push {r3, lr}
 	adds r2, r0, #0
 	movs r1, #0x16
@@ -2834,8 +2834,8 @@ Sprite_GetScaledHeight: @ 0x02015590
 	asrs r0, r0, #0xc
 	pop {r3, pc}
 
-	thumb_func_start func_020155a4
-func_020155a4: @ 0x020155a4
+	thumb_func_start TextIcon_GetWidth
+TextIcon_GetWidth: @ 0x020155a4
 	ldr r1, data_020155b0 @ =0x0000f001
 	subs r0, r0, r1
 	lsls r1, r0, #4
@@ -2922,8 +2922,8 @@ func_020155d0: @ 0x020155d0
 .L02015636:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start thunk_TextSprite_Callback1
-thunk_TextSprite_Callback1: @ 0x02015638
+	thumb_func_start thunk_TextSprite_DrawTyped
+thunk_TextSprite_DrawTyped: @ 0x02015638
 	push {r2}
 	ldr r2, data_0201564c @ =0xffffffbc
 	adds r0, r2, r0
@@ -2937,10 +2937,10 @@ thunk_TextSprite_Callback1: @ 0x02015638
 data_0201564c: @ 0x0201564c
 	.word 0xffffffbc
 data_02015650: @ 0x02015650
-	.word TextSprite_Callback1
+	.word TextSprite_DrawTyped
 
-	thumb_func_start func_02015654
-func_02015654: @ 0x02015654
+	thumb_func_start thunk_TextSprite_DrawAll
+thunk_TextSprite_DrawAll: @ 0x02015654
 	push {r2}
 	ldr r2, data_02015668 @ =0xffffffbc
 	adds r0, r2, r0
@@ -2954,10 +2954,10 @@ func_02015654: @ 0x02015654
 data_02015668: @ 0x02015668
 	.word 0xffffffbc
 data_0201566c: @ 0x0201566c
-	.word func_020154c4
+	.word TextSprite_DrawAll
 
-	thumb_func_start func_02015670
-func_02015670: @ 0x02015670
+	thumb_func_start thunk_TextSprite_DrawIcon
+thunk_TextSprite_DrawIcon: @ 0x02015670
 	push {r2}
 	ldr r2, data_02015684 @ =0xffffffbc
 	adds r0, r2, r0
@@ -2971,10 +2971,10 @@ func_02015670: @ 0x02015670
 data_02015684: @ 0x02015684
 	.word 0xffffffbc
 data_02015688: @ 0x02015688
-	.word func_02015478
+	.word TextSprite_DrawIcon
 
-	thumb_func_start func_0201568c
-func_0201568c: @ 0x0201568c
+	thumb_func_start thunk_TextSprite_DrawGlyph
+thunk_TextSprite_DrawGlyph: @ 0x0201568c
 	push {r2}
 	ldr r2, data_020156a0 @ =0xffffffbc
 	adds r0, r2, r0
@@ -2988,10 +2988,10 @@ func_0201568c: @ 0x0201568c
 data_020156a0: @ 0x020156a0
 	.word 0xffffffbc
 data_020156a4: @ 0x020156a4
-	.word func_0201529c
+	.word TextSprite_DrawGlyph
 
-	thumb_func_start func_020156a8
-func_020156a8: @ 0x020156a8
+	thumb_func_start Oam_GetObjWidth
+Oam_GetObjWidth: @ 0x020156a8
 	ldr r1, data_020156b0 @ =0x0208df1c
 	ldrsb r0, [r1, r0]
 	bx lr
@@ -2999,8 +2999,8 @@ func_020156a8: @ 0x020156a8
 data_020156b0: @ 0x020156b0
 	.word data_0208df1c
 
-	thumb_func_start func_020156b4
-func_020156b4: @ 0x020156b4
+	thumb_func_start Oam_GetObjHeight
+Oam_GetObjHeight: @ 0x020156b4
 	ldr r1, data_020156bc @ =0x0208df28
 	ldrsb r0, [r1, r0]
 	bx lr
@@ -3008,8 +3008,8 @@ func_020156b4: @ 0x020156b4
 data_020156bc: @ 0x020156bc
 	.word data_0208df28
 
-	thumb_func_start func_020156c0
-func_020156c0: @ 0x020156c0
+	thumb_func_start SpriteData_CreateSingleObj
+SpriteData_CreateSingleObj: @ 0x020156c0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r6, r0, #0
@@ -3064,7 +3064,7 @@ func_020156c0: @ 0x020156c0
 	rsbs r2, r2, #0
 	adds r3, r6, #0
 	str r5, [sp]
-	bl func_02015788
+	bl SpriteObj_Set
 	ldr r0, [sp, #8]
 	movs r1, #0
 	strh r1, [r0, #6]
@@ -3085,8 +3085,8 @@ Sprite_GetAssetData: @ 0x0201573c
 	bl Asset_GetThunk
 	pop {r3, pc}
 
-	thumb_func_start func_02015750
-func_02015750: @ 0x02015750
+	thumb_func_start Oam_FindShapeSize
+Oam_FindShapeSize: @ 0x02015750
 	push {r4, r5, r6, r7}
 	movs r2, #0
 	ldr r3, data_02015780 @ =0x0208df1c
@@ -3118,8 +3118,8 @@ data_02015780: @ 0x02015780
 data_02015784: @ 0x02015784
 	.word data_0208df28
 
-	thumb_func_start func_02015788
-func_02015788: @ 0x02015788
+	thumb_func_start SpriteObj_Set
+SpriteObj_Set: @ 0x02015788
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	strh r1, [r5]
@@ -3127,7 +3127,7 @@ func_02015788: @ 0x02015788
 	ldr r1, [sp, #0x10]
 	strh r2, [r5, #2]
 	adds r0, r4, #0
-	bl func_02015750
+	bl Oam_FindShapeSize
 	strb r0, [r5, #5]
 	ldr r0, [sp, #0x10]
 	muls r0, r4, r0
@@ -3136,15 +3136,15 @@ func_02015788: @ 0x02015788
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020157a8
-func_020157a8: @ 0x020157a8
+	thumb_func_start SpriteAnim_GetFrameObjs
+SpriteAnim_GetFrameObjs: @ 0x020157a8
 	ldrh r1, [r1, #2]
 	adds r0, r0, r1
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020157b0
-func_020157b0: @ 0x020157b0
+	thumb_func_start SpriteData_GetAnim
+SpriteData_GetAnim: @ 0x020157b0
 	lsls r1, r1, #2
 	adds r1, r0, r1
 	ldr r1, [r1, #8]
@@ -3152,8 +3152,8 @@ func_020157b0: @ 0x020157b0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020157bc
-func_020157bc: @ 0x020157bc
+	thumb_func_start SpriteAnim_GetFrame
+SpriteAnim_GetFrame: @ 0x020157bc
 	adds r2, r0, #4
 	lsls r0, r1, #3
 	adds r0, r2, r0
@@ -3170,8 +3170,8 @@ Font_Get: @ 0x020157c4
 data_020157d0: @ 0x020157d0
 	.word data_020955f8
 
-	thumb_func_start func_020157d4
-func_020157d4: @ 0x020157d4
+	thumb_func_start Font_FindGlyph
+Font_FindGlyph: @ 0x020157d4
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r2, r1, #0
@@ -3189,8 +3189,8 @@ func_020157d4: @ 0x020157d4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020157f4
-func_020157f4: @ 0x020157f4
+	thumb_func_start Font_CanDrawChar
+Font_CanDrawChar: @ 0x020157f4
 	push {r3, lr}
 	adds r2, r0, #0
 	cmp r2, #0x20
@@ -3213,7 +3213,7 @@ func_020157f4: @ 0x020157f4
 .L02015818:
 	adds r0, r1, #0
 	adds r1, r2, #0
-	bl func_020157d4
+	bl Font_FindGlyph
 	cmp r0, #0
 	beq .L02015828
 	movs r0, #1
@@ -3224,11 +3224,11 @@ func_020157f4: @ 0x020157f4
 data_0201582c: @ 0x0201582c
 	.word 0x0000fff4
 
-	thumb_func_start func_02015830
-func_02015830: @ 0x02015830
+	thumb_func_start BgScreen_LoadPanelTiles
+BgScreen_LoadPanelTiles: @ 0x02015830
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r1, #0
-	bl func_020159b0
+	bl BgScreen_FindPanelLayer
 	ldrb r1, [r0, #4]
 	str r0, [sp]
 	movs r0, #0x20
@@ -3300,15 +3300,15 @@ func_02015830: @ 0x02015830
 	ldr r0, [sp]
 	adds r1, r5, #0
 	movs r2, #3
-	bl func_0200686c
+	bl PanelBg_LoadTiles
 	adds r0, r5, #0
 	bl Heap_Free
 	pop {r3, r4, r5, r6, r7, pc}
 data_020158d0: @ 0x020158d0
 	.word data_020976a0
 
-	thumb_func_start func_020158d4
-func_020158d4: @ 0x020158d4
+	thumb_func_start BgScreen_DrawPanelBox
+BgScreen_DrawPanelBox: @ 0x020158d4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	str r0, [sp]
@@ -3318,7 +3318,7 @@ func_020158d4: @ 0x020158d4
 	ldr r0, [sp, #0x28]
 	adds r6, r2, #0
 	str r3, [sp, #8]
-	bl func_020159b0
+	bl BgScreen_FindPanelLayer
 	adds r7, r0, #0
 	ldr r0, [sp]
 	asrs r6, r6, #3
@@ -3355,7 +3355,7 @@ func_020158d4: @ 0x020158d4
 	adds r0, r7, #0
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl func_02006844
+	bl PanelBg_SetTile
 	adds3 r4, r4, 1
 	cmp r4, r6
 	blt .L02015926
@@ -3373,7 +3373,7 @@ func_020158d4: @ 0x020158d4
 	ldr r2, [sp, #4]
 	adds r0, r7, #0
 	lsrs r3, r3, #0x10
-	bl func_02006844
+	bl PanelBg_SetTile
 	ldr r4, data_02015998 @ =0x00000402
 	ldr r3, [sp, #0x2c]
 	ldr r2, [sp, #4]
@@ -3382,7 +3382,7 @@ func_020158d4: @ 0x020158d4
 	adds r0, r7, #0
 	subs r1, r6, #1
 	lsrs r3, r3, #0x10
-	bl func_02006844
+	bl PanelBg_SetTile
 	ldr r2, [sp, #8]
 	ldr r4, data_0201599c @ =0x00000802
 	ldr r3, [sp, #0x2c]
@@ -3392,7 +3392,7 @@ func_020158d4: @ 0x020158d4
 	adds r0, r7, #0
 	subs3 r2, r2, 1
 	lsrs r3, r3, #0x10
-	bl func_02006844
+	bl PanelBg_SetTile
 	ldr r2, [sp, #8]
 	ldr r4, data_020159a0 @ =0x00000c02
 	ldr r3, [sp, #0x2c]
@@ -3402,7 +3402,7 @@ func_020158d4: @ 0x020158d4
 	subs r1, r6, #1
 	subs3 r2, r2, 1
 	lsrs r3, r3, #0x10
-	bl func_02006844
+	bl PanelBg_SetTile
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 data_02015998: @ 0x02015998
@@ -3412,15 +3412,15 @@ data_0201599c: @ 0x0201599c
 data_020159a0: @ 0x020159a0
 	.word 0x00000c02
 
-	thumb_func_start func_020159a4
-func_020159a4: @ 0x020159a4
+	thumb_func_start BgScreen_ClearPanel
+BgScreen_ClearPanel: @ 0x020159a4
 	push {r3, lr}
-	bl func_020159b0
-	bl func_02006890
+	bl BgScreen_FindPanelLayer
+	bl PanelBg_Clear
 	pop {r3, pc}
 
-	thumb_func_start func_020159b0
-func_020159b0: @ 0x020159b0
+	thumb_func_start BgScreen_FindPanelLayer
+BgScreen_FindPanelLayer: @ 0x020159b0
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -3428,7 +3428,7 @@ func_020159b0: @ 0x020159b0
 .L020159b8:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_02004f38
+	bl BgScreen_GetBgLayer
 	cmp r0, #0
 	beq .L020159ca
 	ldrb r1, [r0, #4]
@@ -3460,8 +3460,8 @@ WString_Ctor: @ 0x020159d4
 	adds r0, r5, #0
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_020159f8
-func_020159f8: @ 0x020159f8
+	thumb_func_start WString_CtorSubst
+WString_CtorSubst: @ 0x020159f8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -3557,8 +3557,8 @@ WString_Dtor: @ 0x02015a8c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02015aa0
-func_02015aa0: @ 0x02015aa0
+	thumb_func_start WString_WordWrap
+WString_WordWrap: @ 0x02015aa0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1fc
@@ -3594,12 +3594,12 @@ func_02015aa0: @ 0x02015aa0
 	blo .L02015b02
 	ldr r1, [sp, #0x10]
 	adds r0, r6, #0
-	bl func_020157d4
+	bl Font_FindGlyph
 	cmp r0, #0
 	bne .L02015af8
 	ldrh r1, [r6, #0x12]
 	adds r0, r6, #0
-	bl func_020157d4
+	bl Font_FindGlyph
 .L02015af8:
 	ldrh r1, [r0, #2]
 	ldrb r0, [r6, #0x16]
@@ -3646,12 +3646,12 @@ func_02015aa0: @ 0x02015aa0
 .L02015b44:
 	ldrh r1, [r5]
 	adds r0, r6, #0
-	bl func_020157d4
+	bl Font_FindGlyph
 	cmp r0, #0
 	bne .L02015b58
 	ldrh r1, [r6, #0x12]
 	adds r0, r6, #0
-	bl func_020157d4
+	bl Font_FindGlyph
 .L02015b58:
 	ldrh r1, [r0, #2]
 	ldrb r0, [r6, #0x16]
@@ -3722,8 +3722,8 @@ func_02015aa0: @ 0x02015aa0
 data_02015bd4: @ 0x02015bd4
 	.word 0x00000420
 
-	thumb_func_start func_02015bd8
-func_02015bd8: @ 0x02015bd8
+	thumb_func_start WString_SplitToFit
+WString_SplitToFit: @ 0x02015bd8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	str r0, [sp]
@@ -3741,13 +3741,13 @@ func_02015bd8: @ 0x02015bd8
 	ldrh r5, [r0, r6]
 	ldr r0, [sp, #0xc]
 	adds r1, r5, #0
-	bl func_020157d4
+	bl Font_FindGlyph
 	cmp r0, #0
 	bne .L02015c0c
 	ldr r0, [sp, #0xc]
 	adds r1, r0, #0
 	ldrh r1, [r1, #0x12]
-	bl func_020157d4
+	bl Font_FindGlyph
 .L02015c0c:
 	ldrh r0, [r0, #2]
 	adds r7, r7, r0
@@ -3809,8 +3809,8 @@ func_02015bd8: @ 0x02015bd8
 	b .L02015bf0
 	.word 0xbdf8b004
 
-	thumb_func_start func_02015c78
-func_02015c78: @ 0x02015c78
+	thumb_func_start WString_Len
+WString_Len: @ 0x02015c78
 	ldr r3, data_02015c80 @ =0x02015f4d
 	ldr r0, [r0]
 	bx r3
@@ -3818,8 +3818,8 @@ func_02015c78: @ 0x02015c78
 data_02015c80: @ 0x02015c80
 	.word WStr_Len
 
-	thumb_func_start func_02015c84
-func_02015c84: @ 0x02015c84
+	thumb_func_start TextLayout_Ctor
+TextLayout_Ctor: @ 0x02015c84
 	ldr r1, data_02015c9c @ =0x020976c0
 	movs r2, #2
 	str r1, [r0]
@@ -3835,8 +3835,8 @@ func_02015c84: @ 0x02015c84
 data_02015c9c: @ 0x02015c9c
 	.word data_020976c0
 
-	thumb_func_start func_02015ca0
-func_02015ca0: @ 0x02015ca0
+	thumb_func_start TextLayout_Dtor
+TextLayout_Dtor: @ 0x02015ca0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, data_02015cc4 @ =0x020976c0
@@ -3876,16 +3876,16 @@ TextLayout_Init: @ 0x02015cc8
 	str r0, [r5, #0xc]
 	adds r0, r5, #0
 	str r4, [r5, #8]
-	bl func_02015d1c
+	bl TextLayout_ReplaceMissingChars
 	adds r0, r5, #0
-	bl func_02015e60
+	bl TextLayout_Measure
 	ldr r0, [r5, #4]
 	movs r1, #0
 	ldr r0, [r0]
 	str r0, [r5, #0x4c]
 	ldr r2, [r5, #8]
 	adds r0, r5, #0
-	bl func_02015efc
+	bl TextLayout_GetLineIndent
 	adds r1, r5, #0
 	adds r1, #0x50
 	strh r0, [r1]
@@ -3897,8 +3897,8 @@ TextLayout_Init: @ 0x02015cc8
 	strb r1, [r5]
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_02015d1c
-func_02015d1c: @ 0x02015d1c
+	thumb_func_start TextLayout_ReplaceMissingChars
+TextLayout_ReplaceMissingChars: @ 0x02015d1c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #4]
@@ -3914,11 +3914,11 @@ func_02015d1c: @ 0x02015d1c
 .L02015d34:
 	ldrh r0, [r4]
 	ldr r1, [r5, #0xc]
-	bl func_020157f4
+	bl Font_CanDrawChar
 	cmp r0, #0
 	bne .L02015d5a
 	ldrh r0, [r4]
-	bl func_0201628c
+	bl WChar_IsLineBreak
 	cmp r0, #0
 	bne .L02015d5a
 	ldrh r0, [r4]
@@ -3952,8 +3952,8 @@ func_02015d1c: @ 0x02015d1c
 data_02015d78: @ 0x02015d78
 	.word 0x0000f001
 
-	thumb_func_start func_02015d7c
-func_02015d7c: @ 0x02015d7c
+	thumb_func_start TextLayout_IsDone
+TextLayout_IsDone: @ 0x02015d7c
 	ldr r0, [r0, #0x4c]
 	movs r1, #1
 	ldrh r0, [r0]
@@ -3966,8 +3966,8 @@ func_02015d7c: @ 0x02015d7c
 	adds r0, r1, #0
 	bx lr
 
-	thumb_func_start func_02015d90
-func_02015d90: @ 0x02015d90
+	thumb_func_start TextLayout_Step
+TextLayout_Step: @ 0x02015d90
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x4c]
@@ -4007,7 +4007,7 @@ func_02015d90: @ 0x02015d90
 	ldrb r1, [r1]
 	ldr r2, [r4, #8]
 	adds r0, r4, #0
-	bl func_02015efc
+	bl TextLayout_GetLineIndent
 	adds r1, r4, #0
 	adds r1, #0x50
 	strh r0, [r1]
@@ -4041,19 +4041,19 @@ func_02015d90: @ 0x02015d90
 data_02015e14: @ 0x02015e14
 	.word 0x0000f001
 
-	thumb_func_start func_02015e18
-func_02015e18: @ 0x02015e18
+	thumb_func_start TextLayout_DrawAll
+TextLayout_DrawAll: @ 0x02015e18
 	push {r4, lr}
 	adds r4, r0, #0
 .L02015e1c:
 	adds r0, r4, #0
-	bl func_02015d90
+	bl TextLayout_Step
 	cmp r0, #0
 	beq .L02015e1c
 	pop {r4, pc}
 
-	thumb_func_start func_02015e28
-func_02015e28: @ 0x02015e28
+	thumb_func_start TextLayout_DrawTyped
+TextLayout_DrawTyped: @ 0x02015e28
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -4061,7 +4061,7 @@ func_02015e28: @ 0x02015e28
 	ldrb r1, [r1]
 	cmp r1, #0
 	bne .L02015e50
-	bl func_02015d90
+	bl TextLayout_Step
 	cmp r0, #0
 	beq .L02015e42
 	movs r0, #1
@@ -4084,8 +4084,8 @@ func_02015e28: @ 0x02015e28
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02015e60
-func_02015e60: @ 0x02015e60
+	thumb_func_start TextLayout_Measure
+TextLayout_Measure: @ 0x02015e60
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	str r0, [sp]
@@ -4142,14 +4142,14 @@ func_02015e60: @ 0x02015e60
 	cmp r1, r0
 	bhs .L02015ed4
 	adds r0, r1, #0
-	bl func_020155a4
+	bl TextIcon_GetWidth
 	adds r0, r5, r0
 	lsls r0, r0, #0x10
 	lsrs r5, r0, #0x10
 	b .L02015ee4
 .L02015ed4:
 	adds r0, r6, #0
-	bl func_020157d4
+	bl Font_FindGlyph
 	ldrh r0, [r0, #2]
 	str r0, [sp, #0xc]
 	adds r0, r5, r0
@@ -4170,8 +4170,8 @@ func_02015e60: @ 0x02015e60
 data_02015ef8: @ 0x02015ef8
 	.word 0x0000f001
 
-	thumb_func_start func_02015efc
-func_02015efc: @ 0x02015efc
+	thumb_func_start TextLayout_GetLineIndent
+TextLayout_GetLineIndent: @ 0x02015efc
 	movs r3, #6
 	lsls r3, r3, #8
 	tst r3, r2
@@ -4318,7 +4318,7 @@ WStr_FromInt: @ 0x02015fb4
 .L02015fe8:
 	ldr r1, [r4]
 	adds r0, r5, #0
-	blx func_02010544
+	blx Math_DivQuotientBelow10
 	ldr r1, [r4]
 	subs3 r4, r4, 4
 	muls r1, r0, r1
@@ -4337,8 +4337,8 @@ WStr_FromInt: @ 0x02015fb4
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02016010
-func_02016010: @ 0x02016010
+	thumb_func_start WStr_FromU64
+WStr_FromU64: @ 0x02016010
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0xb4
 	str r0, [sp]
@@ -4508,7 +4508,7 @@ Time_Format: @ 0x02016138
 	movs r1, #0xe1
 	adds r0, r4, #0
 	lsls r1, r1, #4
-	blx func_02010580
+	blx Math_DivQuotientBelow60
 	adds r6, r0, #0
 	movs r0, #0xe1
 	lsls r0, r0, #4
@@ -4516,7 +4516,7 @@ Time_Format: @ 0x02016138
 	subs r4, r4, r0
 	adds r0, r4, #0
 	movs r1, #0x3c
-	blx func_02010580
+	blx Math_DivQuotientBelow60
 	adds r7, r0, #0
 	movs r0, #0x3c
 	muls r0, r7, r0
@@ -4527,7 +4527,7 @@ Time_Format: @ 0x02016138
 	adds r4, r0, #0
 	adds r0, r6, #0
 	movs r1, #0xa
-	blx func_02010544
+	blx Math_DivQuotientBelow10
 	adds r2, r0, #0
 	movs r1, #0xa
 	muls r2, r1, r2
@@ -4539,7 +4539,7 @@ Time_Format: @ 0x02016138
 	movs r0, #0x3a
 	strb r0, [r5, #2]
 	adds r0, r7, #0
-	blx func_02010544
+	blx Math_DivQuotientBelow10
 	adds r1, r0, #0
 	adds r1, #0x30
 	strb r1, [r5, #3]
@@ -4552,7 +4552,7 @@ Time_Format: @ 0x02016138
 	movs r0, #0x3a
 	strb r0, [r5, #5]
 	adds r0, r4, #0
-	blx func_02010544
+	blx Math_DivQuotientBelow10
 	adds r1, r0, #0
 	adds r1, #0x30
 	strb r1, [r5, #6]
@@ -4567,8 +4567,8 @@ Time_Format: @ 0x02016138
 data_020161c8: @ 0x020161c8
 	.word 0x00034bbf
 
-	thumb_func_start func_020161cc
-func_020161cc: @ 0x020161cc
+	thumb_func_start Time_FormatHMS
+Time_FormatHMS: @ 0x020161cc
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -4589,7 +4589,7 @@ func_020161cc: @ 0x020161cc
 	subs r5, r5, r0
 	adds r0, r5, #0
 	movs r1, #0x3c
-	blx func_02010580
+	blx Math_DivQuotientBelow60
 	movs r1, #0x3c
 	muls r1, r0, r1
 	subs r5, r5, r1
@@ -4598,14 +4598,14 @@ func_020161cc: @ 0x020161cc
 	bls .L02016230
 	adds r0, r6, #0
 	movs r1, #0x64
-	blx func_02010544
+	blx Math_DivQuotientBelow10
 	movs r1, #0x64
 	adds r7, r0, #0
 	muls r7, r1, r7
 	str r0, [sp, #4]
 	subs r0, r6, r7
 	movs r1, #0xa
-	blx func_02010544
+	blx Math_DivQuotientBelow10
 	movs r1, #0xa
 	muls r1, r0, r1
 	subs r1, r6, r1
@@ -4619,7 +4619,7 @@ func_020161cc: @ 0x020161cc
 .L02016230:
 	adds r0, r6, #0
 	movs r1, #0xa
-	blx func_02010544
+	blx Math_DivQuotientBelow10
 	movs r1, #0xa
 	muls r1, r0, r1
 	subs r2, r6, r1
@@ -4632,7 +4632,7 @@ func_020161cc: @ 0x020161cc
 	strb r0, [r4, #2]
 	ldr r0, [sp]
 	movs r1, #0xa
-	blx func_02010544
+	blx Math_DivQuotientBelow10
 	adds r1, r0, #0
 	adds r1, #0x30
 	strb r1, [r4, #3]
@@ -4646,7 +4646,7 @@ func_020161cc: @ 0x020161cc
 	movs r0, #0x3a
 	strb r0, [r4, #5]
 	adds r0, r5, #0
-	blx func_02010544
+	blx Math_DivQuotientBelow10
 	adds r1, r0, #0
 	adds r1, #0x30
 	strb r1, [r4, #6]
@@ -4662,8 +4662,8 @@ func_020161cc: @ 0x020161cc
 data_02016288: @ 0x02016288
 	.word 0x0036ee7f
 
-	thumb_func_start func_0201628c
-func_0201628c: @ 0x0201628c
+	thumb_func_start WChar_IsLineBreak
+WChar_IsLineBreak: @ 0x0201628c
 	cmp r0, #0xc
 	beq .L02016294
 	cmp r0, #0xa
@@ -4675,8 +4675,8 @@ func_0201628c: @ 0x0201628c
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_0201629c
-func_0201629c: @ 0x0201629c
+	thumb_func_start Text_GetWidth
+Text_GetWidth: @ 0x0201629c
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -4687,13 +4687,13 @@ func_0201629c: @ 0x0201629c
 	adds r0, r4, #0
 	add r2, sp, #0
 	str r3, [sp]
-	bl func_020162dc
+	bl Text_Measure
 	ldr r0, [sp]
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start func_020162bc
-func_020162bc: @ 0x020162bc
+	thumb_func_start Text_GetHeight
+Text_GetHeight: @ 0x020162bc
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -4704,13 +4704,13 @@ func_020162bc: @ 0x020162bc
 	adds r0, r4, #0
 	add r3, sp, #0
 	str r2, [sp]
-	bl func_020162dc
+	bl Text_Measure
 	ldr r0, [sp]
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start func_020162dc
-func_020162dc: @ 0x020162dc
+	thumb_func_start Text_Measure
+Text_Measure: @ 0x020162dc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r1, #0
@@ -4741,17 +4741,17 @@ func_020162dc: @ 0x020162dc
 	cmp r1, r0
 	bhs .L0201631a
 	adds r0, r1, #0
-	bl func_020155a4
+	bl TextIcon_GetWidth
 	adds r4, r4, r0
 	b .L02016330
 .L0201631a:
 	adds r0, r5, #0
-	bl func_020157d4
+	bl Font_FindGlyph
 	cmp r0, #0
 	bne .L0201632c
 	ldrh r1, [r5, #0x12]
 	adds r0, r5, #0
-	bl func_020157d4
+	bl Font_FindGlyph
 .L0201632c:
 	ldrh r0, [r0, #2]
 	adds r4, r4, r0
@@ -4786,8 +4786,8 @@ func_020162dc: @ 0x020162dc
 data_0201635c: @ 0x0201635c
 	.word 0x0000f001
 
-	thumb_func_start func_02016360
-func_02016360: @ 0x02016360
+	thumb_func_start WStr_CountLineBreaks
+WStr_CountLineBreaks: @ 0x02016360
 	ldrh r1, [r0]
 	movs r2, #0
 	cmp r1, #0
@@ -4809,8 +4809,8 @@ func_02016360: @ 0x02016360
 	adds r0, r2, #0
 	bx lr
 
-	thumb_func_start func_02016380
-func_02016380: @ 0x02016380
+	thumb_func_start WStr_FindLineStart
+WStr_FindLineStart: @ 0x02016380
 	push {r3, r4}
 	ldrh r2, [r0]
 	movs r3, #0
@@ -4842,8 +4842,8 @@ func_02016380: @ 0x02016380
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start func_020163b4
-func_020163b4: @ 0x020163b4
+	thumb_func_start WChar_ToUpper
+WChar_ToUpper: @ 0x020163b4
 	cmp r0, #0x61
 	blt .L020163c8
 	cmp r0, #0x7a
@@ -4879,12 +4879,12 @@ func_020163cc: @ 0x020163cc
 	cmp r1, r0
 	bhs .L020163fa
 	adds r0, r1, #0
-	bl func_020155a4
+	bl TextIcon_GetWidth
 	adds r4, r4, r0
 	b .L02016404
 .L020163fa:
 	adds r0, r7, #0
-	bl func_020157d4
+	bl Font_FindGlyph
 	ldrh r0, [r0, #2]
 	adds r4, r4, r0
 .L02016404:
@@ -4905,17 +4905,17 @@ func_020163cc: @ 0x020163cc
 data_0201641c: @ 0x0201641c
 	.word 0x0000f001
 
-	thumb_func_start func_02016420
-func_02016420: @ 0x02016420
+	thumb_func_start Texture_ResetAll
+Texture_ResetAll: @ 0x02016420
 	push {r3, r4, r5, lr}
 	ldr r0, data_02016460 @ =0x020b064c
 	movs r1, #0
 	strh r1, [r0, #6]
 	strh r1, [r0]
 	ldr r0, data_02016464 @ =0x020b0700
-	bl func_02017208
+	bl TexTable_Clear
 	ldr r0, data_02016468 @ =0x020b066c
-	bl func_02017148
+	bl PalTable_Clear
 	ldr r0, data_02016460 @ =0x020b064c
 	movs r1, #0
 	strh r1, [r0, #4]
@@ -4949,8 +4949,8 @@ data_02016470: @ 0x02016470
 data_02016474: @ 0x02016474
 	.word 0x020b0818
 
-	thumb_func_start func_02016478
-func_02016478: @ 0x02016478
+	thumb_func_start Texture_QueueUpload
+Texture_QueueUpload: @ 0x02016478
 	push {r4, r5, r6, r7}
 	ldr r6, data_020164b4 @ =0x020b064c
 	movs r4, #6
@@ -4990,12 +4990,12 @@ data_020164b8: @ 0x020164b8
 data_020164bc: @ 0x020164bc
 	.word 0x0000015d
 
-	thumb_func_start func_020164c0
-func_020164c0: @ 0x020164c0
+	thumb_func_start TexMtx_AllocSlot
+TexMtx_AllocSlot: @ 0x020164c0
 	push {r3, lr}
 	ldr r0, data_020164e4 @ =0x020b07cc
 	ldr r0, [r0, #0x48]
-	blx func_0201ab90
+	blx Bits_FindHighestClear
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -5013,8 +5013,8 @@ func_020164c0: @ 0x020164c0
 data_020164e4: @ 0x020164e4
 	.word 0x020b07cc
 
-	thumb_func_start func_020164e8
-func_020164e8: @ 0x020164e8
+	thumb_func_start TexMtx_FreeSlot
+TexMtx_FreeSlot: @ 0x020164e8
 	ldr r1, data_020164f8 @ =0x020b07cc
 	movs r2, #1
 	ldr r3, [r1, #0x48]
@@ -5026,8 +5026,8 @@ func_020164e8: @ 0x020164e8
 data_020164f8: @ 0x020164f8
 	.word 0x020b07cc
 
-	thumb_func_start func_020164fc
-func_020164fc: @ 0x020164fc
+	thumb_func_start TexMtx_LoadIntoDL
+TexMtx_LoadIntoDL: @ 0x020164fc
 	push {r4, lr}
 	movs r1, #3
 	adds r4, r0, #0
@@ -5042,8 +5042,8 @@ func_020164fc: @ 0x020164fc
 data_02016518: @ 0x02016518
 	.word 0x020b0818
 
-	thumb_func_start func_0201651c
-func_0201651c: @ 0x0201651c
+	thumb_func_start TexParams_Unpack
+TexParams_Unpack: @ 0x0201651c
 	movs r2, #7
 	adds r3, r0, #0
 	ands r3, r2
@@ -5071,15 +5071,15 @@ func_0201651c: @ 0x0201651c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02016550
-func_02016550: @ 0x02016550
+	thumb_func_start TexHeader_PackParams
+TexHeader_PackParams: @ 0x02016550
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldrh r0, [r5, #0x10]
-	bl func_02017050
+	bl Tex_WidthToSizeCode
 	adds r4, r0, #0
 	ldrh r0, [r5, #0x12]
-	bl func_020170ac
+	bl Tex_HeightToSizeCode
 	ldrh r2, [r5, #0xa]
 	ldrh r1, [r5, #8]
 	lsls r0, r0, #5
@@ -5092,13 +5092,13 @@ func_02016550: @ 0x02016550
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02016578
-func_02016578: @ 0x02016578
+	thumb_func_start TexEntry_Init
+TexEntry_Init: @ 0x02016578
 	push {r4, lr}
 	adds r4, r0, #0
 	str r1, [r4, #0xc]
 	adds r0, r1, #0
-	bl func_02016550
+	bl TexHeader_PackParams
 	strh r0, [r4, #0x16]
 	movs r1, #0
 	ldr r0, data_02016594 @ =0x0000ffff
@@ -5110,8 +5110,8 @@ func_02016578: @ 0x02016578
 data_02016594: @ 0x02016594
 	.word 0x0000ffff
 
-	thumb_func_start func_02016598
-func_02016598: @ 0x02016598
+	thumb_func_start TexEntry_ClearIfUnused
+TexEntry_ClearIfUnused: @ 0x02016598
 	movs r1, #0x1a
 	ldrsh r1, [r0, r1]
 	cmp r1, #0
@@ -5122,13 +5122,13 @@ func_02016598: @ 0x02016598
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020165a8
-func_020165a8: @ 0x020165a8
+	thumb_func_start TexEntry_GetDrawParams
+TexEntry_GetDrawParams: @ 0x020165a8
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldrh r0, [r5, #0x16]
 	adds r4, r1, #0
-	bl func_0201651c
+	bl TexParams_Unpack
 	movs r0, #0x18
 	ldrsb r0, [r5, r0]
 	str r0, [r4, #0x20]
@@ -5145,8 +5145,8 @@ func_020165a8: @ 0x020165a8
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020165d0
-func_020165d0: @ 0x020165d0
+	thumb_func_start TexEntry_Acquire
+TexEntry_Acquire: @ 0x020165d0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	movs r1, #0x1a
@@ -5172,7 +5172,7 @@ func_020165d0: @ 0x020165d0
 	movs r0, #4
 	tst r0, r1
 	beq .L02016606
-	bl func_020164c0
+	bl TexMtx_AllocSlot
 	strb r0, [r4, #0x18]
 .L02016606:
 	ldr r1, [r4, #0xc]
@@ -5208,7 +5208,7 @@ func_020165d0: @ 0x020165d0
 	orrs r1, r0
 	adds r0, r2, #0
 	orrs r0, r3
-	bl func_02016dd4
+	bl Palette_Find
 	str r0, [r4, #0x10]
 	cmp r0, #0
 	bne .L02016666
@@ -5238,7 +5238,7 @@ func_020165d0: @ 0x020165d0
 	adds r0, #0x14
 	lsls r2, r2, #4
 	movs r3, #0
-	bl func_02016478
+	bl Texture_QueueUpload
 .L0201668a:
 	ldrh r1, [r4, #0x14]
 	movs r0, #0
@@ -5260,8 +5260,8 @@ func_020165d0: @ 0x020165d0
 data_020166a8: @ 0x020166a8
 	.word 0x0000ffff
 
-	thumb_func_start func_020166ac
-func_020166ac: @ 0x020166ac
+	thumb_func_start TexEntry_Release
+TexEntry_Release: @ 0x020166ac
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x1a
@@ -5289,7 +5289,7 @@ func_020166ac: @ 0x020166ac
 	orrs r1, r0
 	adds r0, r2, #0
 	orrs r0, r3
-	bl func_02016e2c
+	bl Palette_Release
 	movs r0, #0
 	str r0, [r4, #0x10]
 .L020166ea:
@@ -5305,7 +5305,7 @@ func_020166ac: @ 0x020166ac
 	subs r1, #0x19
 	cmp r0, r1
 	beq .L02016708
-	bl func_020164e8
+	bl TexMtx_FreeSlot
 .L02016708:
 	ldr r0, data_02016710 @ =0x0000ffff
 	strh r0, [r4, #0x14]
@@ -5315,8 +5315,8 @@ func_020166ac: @ 0x020166ac
 data_02016710: @ 0x02016710
 	.word 0x0000ffff
 
-	thumb_func_start func_02016714
-func_02016714: @ 0x02016714
+	thumb_func_start TexEntry_SetData
+TexEntry_SetData: @ 0x02016714
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -5329,25 +5329,25 @@ func_02016714: @ 0x02016714
 	ble .L02016730
 	movs r1, #1
 	strh r1, [r5, #0x1a]
-	bl func_020166ac
+	bl TexEntry_Release
 .L02016730:
 	adds r0, r6, #0
 	str r6, [r5, #0xc]
-	bl func_02016550
+	bl TexHeader_PackParams
 	strh r0, [r5, #0x16]
 	cmp r4, #0
 	ble .L02016748
 	movs r0, #0
 	strh r0, [r5, #0x1a]
 	adds r0, r5, #0
-	bl func_020165d0
+	bl TexEntry_Acquire
 .L02016748:
 	strh r4, [r5, #0x1a]
 .L0201674a:
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_0201674c
-func_0201674c: @ 0x0201674c
+	thumb_func_start TexEntry_SetMatrix
+TexEntry_SetMatrix: @ 0x0201674c
 	push {r3, r4}
 	adds r2, r1, #0
 	movs r1, #0x18
@@ -5366,8 +5366,8 @@ func_0201674c: @ 0x0201674c
 data_02016768: @ 0x02016768
 	.word 0x020b0818
 
-	thumb_func_start func_0201676c
-func_0201676c: @ 0x0201676c
+	thumb_func_start PalEntry_Init
+PalEntry_Init: @ 0x0201676c
 	str r1, [r0, #0xc]
 	movs r1, #0
 	strh r1, [r0, #0x12]
@@ -5377,8 +5377,8 @@ func_0201676c: @ 0x0201676c
 data_02016778: @ 0x02016778
 	.word 0x0000ffff
 
-	thumb_func_start func_0201677c
-func_0201677c: @ 0x0201677c
+	thumb_func_start PalEntry_ClearIfUnused
+PalEntry_ClearIfUnused: @ 0x0201677c
 	movs r1, #0x12
 	ldrsh r1, [r0, r1]
 	cmp r1, #0
@@ -5389,8 +5389,8 @@ func_0201677c: @ 0x0201677c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0201678c
-func_0201678c: @ 0x0201678c
+	thumb_func_start PalEntry_Acquire
+PalEntry_Acquire: @ 0x0201678c
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x12
@@ -5420,7 +5420,7 @@ func_0201678c: @ 0x0201678c
 	cmp r1, r0
 	beq .L020167cc
 	adds r0, r4, #0
-	bl func_02016810
+	bl PalEntry_Upload
 	b .L020167d0
 .L020167cc:
 	movs r0, #0
@@ -5436,8 +5436,8 @@ func_0201678c: @ 0x0201678c
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_020167e0
-func_020167e0: @ 0x020167e0
+	thumb_func_start PalEntry_SetData
+PalEntry_SetData: @ 0x020167e0
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -5450,7 +5450,7 @@ func_020167e0: @ 0x020167e0
 	ble .L020167fc
 	movs r1, #1
 	strh r1, [r5, #0x12]
-	bl func_0201682c
+	bl PalEntry_Release
 .L020167fc:
 	str r6, [r5, #0xc]
 	cmp r4, #0
@@ -5458,14 +5458,14 @@ func_020167e0: @ 0x020167e0
 	movs r0, #0
 	strh r0, [r5, #0x12]
 	adds r0, r5, #0
-	bl func_0201678c
+	bl PalEntry_Acquire
 .L0201680c:
 	strh r4, [r5, #0x12]
 .L0201680e:
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_02016810
-func_02016810: @ 0x02016810
+	thumb_func_start PalEntry_Upload
+PalEntry_Upload: @ 0x02016810
 	push {r3, lr}
 	ldrh r1, [r0, #0x10]
 	movs r2, #0
@@ -5477,12 +5477,12 @@ func_02016810: @ 0x02016810
 	adds r0, r2, #0
 	ldrh r2, [r2, #4]
 	adds r0, #8
-	bl func_02016478
+	bl Texture_QueueUpload
 .L0201682a:
 	pop {r3, pc}
 
-	thumb_func_start func_0201682c
-func_0201682c: @ 0x0201682c
+	thumb_func_start PalEntry_Release
+PalEntry_Release: @ 0x0201682c
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x12
@@ -5523,7 +5523,7 @@ Texture_Register: @ 0x02016858
 	ldr r0, data_020168f0 @ =0x020b0700
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02017230
+	bl TexTable_Find
 	cmp r0, #0
 	bne .L0201688a
 	movs r2, #0
@@ -5531,7 +5531,7 @@ Texture_Register: @ 0x02016858
 	ldr r0, data_020168f0 @ =0x020b0700
 	ands r2, r4
 	ands r1, r5
-	bl func_02017230
+	bl TexTable_Find
 .L0201688a:
 	cmp r0, #0
 	bne .L020168ea
@@ -5574,7 +5574,7 @@ Texture_Register: @ 0x02016858
 	ldr r0, data_020168fc @ =0x020b2188
 	adds r1, r7, #0
 	adds r0, r0, r6
-	bl func_02016578
+	bl TexEntry_Init
 	ldr r1, data_02016900 @ =0x020b218c
 	adds r0, r1, r6
 	str r5, [r1, r6]
@@ -5582,7 +5582,7 @@ Texture_Register: @ 0x02016858
 	str r4, [r0, #4]
 	ldr r0, data_020168f0 @ =0x020b0700
 	adds r1, r1, r6
-	bl func_020171c8
+	bl TexTable_Insert
 .L020168ea:
 	pop {r3, r4, r5, r6, r7, pc}
 data_020168ec: @ 0x020168ec
@@ -5598,8 +5598,8 @@ data_020168fc: @ 0x020168fc
 data_02016900: @ 0x02016900
 	.word 0x020b218c
 
-	thumb_func_start func_02016904
-func_02016904: @ 0x02016904
+	thumb_func_start Texture_Unregister
+Texture_Unregister: @ 0x02016904
 	push {r4, r5, r6, lr}
 	ldrh r2, [r0, #0xa]
 	ldr r5, [r0]
@@ -5614,7 +5614,7 @@ func_02016904: @ 0x02016904
 	ldr r0, data_02016954 @ =0x020b0700
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02017230
+	bl TexTable_Find
 	adds r6, r0, #0
 	bne .L02016936
 	movs r2, #0
@@ -5622,19 +5622,19 @@ func_02016904: @ 0x02016904
 	ldr r0, data_02016954 @ =0x020b0700
 	ands r2, r4
 	ands r1, r5
-	bl func_02017230
+	bl TexTable_Find
 	adds r6, r0, #0
 .L02016936:
 	cmp r6, #0
 	beq .L0201694e
 	adds r0, r6, #0
-	bl func_02016598
+	bl TexEntry_ClearIfUnused
 	ldr r0, [r6, #0xc]
 	cmp r0, #0
 	bne .L0201694e
 	ldr r0, data_02016954 @ =0x020b0700
 	adds r1, r6, #0
-	bl func_020171e8
+	bl TexTable_Remove
 .L0201694e:
 	pop {r4, r5, r6, pc}
 data_02016950: @ 0x02016950
@@ -5642,15 +5642,15 @@ data_02016950: @ 0x02016950
 data_02016954: @ 0x02016954
 	.word 0x020b0700
 
-	thumb_func_start func_02016958
-func_02016958: @ 0x02016958
+	thumb_func_start Texture_IsRegistered
+Texture_IsRegistered: @ 0x02016958
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	ldr r0, data_02016988 @ =0x020b0700
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02017230
+	bl TexTable_Find
 	cmp r0, #0
 	bne .L0201697a
 	movs r2, #0
@@ -5658,7 +5658,7 @@ func_02016958: @ 0x02016958
 	ldr r0, data_02016988 @ =0x020b0700
 	ands r2, r4
 	ands r1, r5
-	bl func_02017230
+	bl TexTable_Find
 .L0201697a:
 	cmp r0, #0
 	beq .L02016982
@@ -5671,8 +5671,8 @@ func_02016958: @ 0x02016958
 data_02016988: @ 0x02016988
 	.word 0x020b0700
 
-	thumb_func_start func_0201698c
-func_0201698c: @ 0x0201698c
+	thumb_func_start Texture_ReplaceData
+Texture_ReplaceData: @ 0x0201698c
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -5680,7 +5680,7 @@ func_0201698c: @ 0x0201698c
 	ldr r0, data_020169b8 @ =0x020b0700
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02017230
+	bl TexTable_Find
 	cmp r0, #0
 	bne .L020169b0
 	movs r2, #0
@@ -5688,16 +5688,16 @@ func_0201698c: @ 0x0201698c
 	ldr r0, data_020169b8 @ =0x020b0700
 	ands r2, r4
 	ands r1, r5
-	bl func_02017230
+	bl TexTable_Find
 .L020169b0:
 	adds r1, r6, #0
-	bl func_02016714
+	bl TexEntry_SetData
 	pop {r4, r5, r6, pc}
 data_020169b8: @ 0x020169b8
 	.word 0x020b0700
 
-	thumb_func_start func_020169bc
-func_020169bc: @ 0x020169bc
+	thumb_func_start Texture_ReplacePalette
+Texture_ReplacePalette: @ 0x020169bc
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -5705,7 +5705,7 @@ func_020169bc: @ 0x020169bc
 	ldr r0, data_02016a10 @ =0x020b0700
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02017230
+	bl TexTable_Find
 	cmp r0, #0
 	bne .L020169e0
 	movs r2, #0
@@ -5713,7 +5713,7 @@ func_020169bc: @ 0x020169bc
 	ldr r0, data_02016a10 @ =0x020b0700
 	ands r2, r4
 	ands r1, r5
-	bl func_02017230
+	bl TexTable_Find
 .L020169e0:
 	ldr r0, [r0, #0xc]
 	ldr r4, [r0, #4]
@@ -5723,7 +5723,7 @@ func_020169bc: @ 0x020169bc
 	ldr r0, data_02016a14 @ =0x020b066c
 	adds r1, r4, #0
 	adds r2, r5, #0
-	bl func_02017170
+	bl PalTable_Find
 	cmp r0, #0
 	bne .L02016a06
 	adds r2, r5, #0
@@ -5731,10 +5731,10 @@ func_020169bc: @ 0x020169bc
 	ldr r0, data_02016a14 @ =0x020b066c
 	ands r2, r5
 	ands r1, r4
-	bl func_02017170
+	bl PalTable_Find
 .L02016a06:
 	adds r1, r6, #0
-	bl func_020167e0
+	bl PalEntry_SetData
 .L02016a0c:
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
@@ -5743,8 +5743,8 @@ data_02016a10: @ 0x02016a10
 data_02016a14: @ 0x02016a14
 	.word 0x020b066c
 
-	thumb_func_start func_02016a18
-func_02016a18: @ 0x02016a18
+	thumb_func_start Texture_ReplaceDataAndPalette
+Texture_ReplaceDataAndPalette: @ 0x02016a18
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -5753,7 +5753,7 @@ func_02016a18: @ 0x02016a18
 	adds r1, r5, #0
 	adds r2, r4, #0
 	adds r7, r3, #0
-	bl func_02017230
+	bl TexTable_Find
 	cmp r0, #0
 	bne .L02016a3e
 	movs r2, #0
@@ -5761,7 +5761,7 @@ func_02016a18: @ 0x02016a18
 	ldr r0, data_02016a5c @ =0x020b0700
 	ands r2, r4
 	ands r1, r5
-	bl func_02017230
+	bl TexTable_Find
 .L02016a3e:
 	ldr r0, [r0, #0xc]
 	adds r1, r4, #0
@@ -5769,33 +5769,33 @@ func_02016a18: @ 0x02016a18
 	adds r2, r6, #0
 	str r0, [r6, #4]
 	adds r0, r5, #0
-	bl func_0201698c
+	bl Texture_ReplaceData
 	adds r0, r5, #0
 	adds r1, r4, #0
 	adds r2, r7, #0
-	bl func_020169bc
+	bl Texture_ReplacePalette
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 data_02016a5c: @ 0x02016a5c
 	.word 0x020b0700
 
-	thumb_func_start func_02016a60
-func_02016a60: @ 0x02016a60
+	thumb_func_start Texture_ReplaceFromBundle
+Texture_ReplaceFromBundle: @ 0x02016a60
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	adds r0, r2, #0
 	adds r1, r3, #0
-	bl func_02016ca8
+	bl TextureBundle_GetTexture
 	adds r2, r0, #0
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0201698c
+	bl Texture_ReplaceData
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02016a7c
-func_02016a7c: @ 0x02016a7c
+	thumb_func_start Texture_SetMatrix
+Texture_SetMatrix: @ 0x02016a7c
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -5803,7 +5803,7 @@ func_02016a7c: @ 0x02016a7c
 	ldr r0, data_02016aa8 @ =0x020b0700
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02017230
+	bl TexTable_Find
 	cmp r0, #0
 	bne .L02016aa0
 	movs r2, #0
@@ -5811,16 +5811,16 @@ func_02016a7c: @ 0x02016a7c
 	ldr r0, data_02016aa8 @ =0x020b0700
 	ands r2, r4
 	ands r1, r5
-	bl func_02017230
+	bl TexTable_Find
 .L02016aa0:
 	adds r1, r6, #0
-	bl func_0201674c
+	bl TexEntry_SetMatrix
 	pop {r4, r5, r6, pc}
 data_02016aa8: @ 0x02016aa8
 	.word 0x020b0700
 
-	thumb_func_start func_02016aac
-func_02016aac: @ 0x02016aac
+	thumb_func_start Texture_SetScroll
+Texture_SetScroll: @ 0x02016aac
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x40
 	adds r6, r0, #0
@@ -5836,7 +5836,7 @@ func_02016aac: @ 0x02016aac
 	adds r0, r6, #0
 	adds r1, r7, #0
 	add r2, sp, #0
-	bl func_02016a7c
+	bl Texture_SetMatrix
 	add sp, #0x40
 	pop {r3, r4, r5, r6, r7, pc}
 
@@ -5857,7 +5857,7 @@ Palette_Register: @ 0x02016ad4
 	ldr r0, data_02016b68 @ =0x020b066c
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02017170
+	bl PalTable_Find
 	cmp r0, #0
 	bne .L02016b06
 	movs r2, #0
@@ -5865,7 +5865,7 @@ Palette_Register: @ 0x02016ad4
 	ldr r0, data_02016b68 @ =0x020b066c
 	ands r2, r4
 	ands r1, r5
-	bl func_02017170
+	bl PalTable_Find
 .L02016b06:
 	cmp r0, #0
 	bne .L02016b64
@@ -5907,7 +5907,7 @@ Palette_Register: @ 0x02016ad4
 	ldr r0, data_02016b70 @ =0x020b0a18
 	adds r1, r7, #0
 	adds r0, r0, r6
-	bl func_0201676c
+	bl PalEntry_Init
 	ldr r1, data_02016b74 @ =0x020b0a1c
 	adds r0, r1, r6
 	str r5, [r1, r6]
@@ -5915,7 +5915,7 @@ Palette_Register: @ 0x02016ad4
 	str r4, [r0, #4]
 	ldr r0, data_02016b68 @ =0x020b066c
 	adds r1, r1, r6
-	bl func_02017108
+	bl PalTable_Insert
 .L02016b64:
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -5928,8 +5928,8 @@ data_02016b70: @ 0x02016b70
 data_02016b74: @ 0x02016b74
 	.word 0x020b0a1c
 
-	thumb_func_start func_02016b78
-func_02016b78: @ 0x02016b78
+	thumb_func_start Palette_Unregister
+Palette_Unregister: @ 0x02016b78
 	push {r4, r5, r6, lr}
 	ldrh r2, [r0, #6]
 	ldr r5, [r0]
@@ -5944,7 +5944,7 @@ func_02016b78: @ 0x02016b78
 	ldr r0, data_02016bc4 @ =0x020b066c
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02017170
+	bl PalTable_Find
 	adds r6, r0, #0
 	bne .L02016baa
 	movs r2, #0
@@ -5952,19 +5952,19 @@ func_02016b78: @ 0x02016b78
 	ldr r0, data_02016bc4 @ =0x020b066c
 	ands r2, r4
 	ands r1, r5
-	bl func_02017170
+	bl PalTable_Find
 	adds r6, r0, #0
 .L02016baa:
 	cmp r6, #0
 	beq .L02016bc2
 	adds r0, r6, #0
-	bl func_0201677c
+	bl PalEntry_ClearIfUnused
 	ldr r0, [r6, #0xc]
 	cmp r0, #0
 	bne .L02016bc2
 	ldr r0, data_02016bc4 @ =0x020b066c
 	adds r1, r6, #0
-	bl func_02017128
+	bl PalTable_Remove
 .L02016bc2:
 	pop {r4, r5, r6, pc}
 data_02016bc4: @ 0x02016bc4
@@ -6032,8 +6032,8 @@ TextureBundle_Register: @ 0x02016bc8
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02016c38
-func_02016c38: @ 0x02016c38
+	thumb_func_start TextureBundle_Unregister
+TextureBundle_Unregister: @ 0x02016c38
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r6, r1, #0
@@ -6050,7 +6050,7 @@ func_02016c38: @ 0x02016c38
 	adds r5, r4, #0
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl func_02016904
+	bl Texture_Unregister
 	movs r0, #1
 	ldrh r1, [r5, #0xa]
 	lsls r0, r0, #0xe
@@ -6079,7 +6079,7 @@ func_02016c38: @ 0x02016c38
 .L02016c88:
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl func_02016b78
+	bl Palette_Unregister
 	ldrh r0, [r4, #4]
 	adds r0, #8
 	adds r0, r4, r0
@@ -6094,8 +6094,8 @@ func_02016c38: @ 0x02016c38
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02016ca8
-func_02016ca8: @ 0x02016ca8
+	thumb_func_start TextureBundle_GetTexture
+TextureBundle_GetTexture: @ 0x02016ca8
 	adds r2, r1, #0
 	adds3 r0, r0, 4
 	subs3 r1, r1, 1
@@ -6124,7 +6124,7 @@ func_02016ccc: @ 0x02016ccc
 	adds r4, r1, #0
 	ldrh r1, [r5]
 	subs3 r1, r1, 1
-	bl func_02016ca8
+	bl TextureBundle_GetTexture
 	ldrh r1, [r0, #0xe]
 	ldrh r2, [r5, #2]
 	lsls r1, r1, #4
@@ -6156,8 +6156,8 @@ func_02016ccc: @ 0x02016ccc
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02016d10
-func_02016d10: @ 0x02016d10
+	thumb_func_start TextureBundle_GetSize
+TextureBundle_GetSize: @ 0x02016d10
 	push {r4, r5}
 	ldrh r4, [r0]
 	adds r1, r0, #4
@@ -6199,8 +6199,8 @@ func_02016d10: @ 0x02016d10
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02016d58
-func_02016d58: @ 0x02016d58
+	thumb_func_start TextureBundle_GetNameHashes
+TextureBundle_GetNameHashes: @ 0x02016d58
 	push {r3, r4}
 	ldrh r2, [r0]
 	adds r4, r0, #4
@@ -6240,41 +6240,41 @@ Texture_Find: @ 0x02016d84
 	ldr r0, data_02016dd0 @ =0x020b0700
 	adds r1, r6, #0
 	adds r2, r4, #0
-	bl func_02017230
+	bl TexTable_Find
 	cmp r0, #0
 	bne .L02016dae
 	ldr r0, data_02016dd0 @ =0x020b0700
 	adds r1, r6, #0
 	adds r2, r4, #0
-	bl func_02017230
+	bl TexTable_Find
 .L02016dae:
 	cmp r0, #0
 	bne .L02016dca
 	ldr r0, data_02016dd0 @ =0x020b0700
 	adds r1, r5, #0
 	adds r2, r7, #0
-	bl func_02017230
+	bl TexTable_Find
 	cmp r0, #0
 	bne .L02016dca
 	ldr r0, data_02016dd0 @ =0x020b0700
 	adds r1, r6, #0
 	adds r2, r4, #0
-	bl func_02017230
+	bl TexTable_Find
 .L02016dca:
-	bl func_020165d0
+	bl TexEntry_Acquire
 	pop {r3, r4, r5, r6, r7, pc}
 data_02016dd0: @ 0x02016dd0
 	.word 0x020b0700
 
-	thumb_func_start func_02016dd4
-func_02016dd4: @ 0x02016dd4
+	thumb_func_start Palette_Find
+Palette_Find: @ 0x02016dd4
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	ldr r0, data_02016dfc @ =0x020b066c
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02017170
+	bl PalTable_Find
 	cmp r0, #0
 	bne .L02016df6
 	movs r2, #0
@@ -6282,22 +6282,22 @@ func_02016dd4: @ 0x02016dd4
 	ldr r0, data_02016dfc @ =0x020b066c
 	ands r2, r4
 	ands r1, r5
-	bl func_02017170
+	bl PalTable_Find
 .L02016df6:
-	bl func_0201678c
+	bl PalEntry_Acquire
 	pop {r3, r4, r5, pc}
 data_02016dfc: @ 0x02016dfc
 	.word 0x020b066c
 
-	thumb_func_start func_02016e00
-func_02016e00: @ 0x02016e00
+	thumb_func_start Texture_Release
+Texture_Release: @ 0x02016e00
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	ldr r0, data_02016e28 @ =0x020b0700
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02017230
+	bl TexTable_Find
 	cmp r0, #0
 	bne .L02016e22
 	movs r2, #0
@@ -6305,22 +6305,22 @@ func_02016e00: @ 0x02016e00
 	ldr r0, data_02016e28 @ =0x020b0700
 	ands r2, r4
 	ands r1, r5
-	bl func_02017230
+	bl TexTable_Find
 .L02016e22:
-	bl func_020166ac
+	bl TexEntry_Release
 	pop {r3, r4, r5, pc}
 data_02016e28: @ 0x02016e28
 	.word 0x020b0700
 
-	thumb_func_start func_02016e2c
-func_02016e2c: @ 0x02016e2c
+	thumb_func_start Palette_Release
+Palette_Release: @ 0x02016e2c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
 	ldr r0, data_02016e54 @ =0x020b066c
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_02017170
+	bl PalTable_Find
 	cmp r0, #0
 	bne .L02016e4e
 	movs r2, #0
@@ -6328,15 +6328,15 @@ func_02016e2c: @ 0x02016e2c
 	ldr r0, data_02016e54 @ =0x020b066c
 	ands r2, r4
 	ands r1, r5
-	bl func_02017170
+	bl PalTable_Find
 .L02016e4e:
-	bl func_0201682c
+	bl PalEntry_Release
 	pop {r3, r4, r5, pc}
 data_02016e54: @ 0x02016e54
 	.word 0x020b066c
 
-	thumb_func_start func_02016e58
-func_02016e58: @ 0x02016e58
+	thumb_func_start TextureBundle_FindPalette
+TextureBundle_FindPalette: @ 0x02016e58
 	push {r3, r4}
 	ldr r2, [r1, #4]
 	cmp r2, #0
@@ -6389,7 +6389,7 @@ Texture_Init: @ 0x02016e94
 .L02016eae:
 	strh r0, [r4]
 	adds r0, r5, #0
-	bl func_02016550
+	bl TexHeader_PackParams
 	strh r0, [r4, #6]
 	cmp r7, #0
 	beq .L02016ec4
@@ -6427,7 +6427,7 @@ Texture_Init: @ 0x02016e94
 	beq .L02016f04
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl func_02016e58
+	bl TextureBundle_FindPalette
 	str r0, [r5, #4]
 .L02016f04:
 	ldrh r1, [r5, #0xa]
@@ -6445,13 +6445,13 @@ Texture_Init: @ 0x02016e94
 .L02016f1a:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02016f1c
-func_02016f1c: @ 0x02016f1c
+	thumb_func_start Texture_GetDrawParams
+Texture_GetDrawParams: @ 0x02016f1c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldrh r0, [r5, #6]
 	adds r4, r1, #0
-	bl func_0201651c
+	bl TexParams_Unpack
 	movs r0, #4
 	ldrsh r0, [r5, r0]
 	lsls r0, r0, #4
@@ -6463,8 +6463,8 @@ func_02016f1c: @ 0x02016f1c
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02016f3c
-func_02016f3c: @ 0x02016f3c
+	thumb_func_start Texture_SetFrame
+Texture_SetFrame: @ 0x02016f3c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
@@ -6489,7 +6489,7 @@ func_02016f3c: @ 0x02016f3c
 	ldr r0, data_02017004 @ =0x020b0700
 	adds r1, r4, #0
 	movs r2, #0
-	bl func_02017230
+	bl TexTable_Find
 	cmp r0, #0
 	bne .L02016f86
 	movs r2, #0
@@ -6499,14 +6499,14 @@ func_02016f3c: @ 0x02016f3c
 	adds r1, r4, #0
 	ldr r0, data_02017004 @ =0x020b0700
 	ands r1, r3
-	bl func_02017230
+	bl TexTable_Find
 .L02016f86:
 	cmp r0, #0
 	beq .L02017000
 	cmp r6, #0
 	beq .L02017000
 	adds r1, r6, #0
-	bl func_020165a8
+	bl TexEntry_GetDrawParams
 	pop {r3, r4, r5, r6, r7, pc}
 .L02016f96:
 	movs r0, #2
@@ -6531,7 +6531,7 @@ func_02016f3c: @ 0x02016f3c
 	ldrsh r1, [r4, r1]
 	adds r0, #0x14
 	lsls r2, r2, #4
-	bl func_02016478
+	bl Texture_QueueUpload
 	ldr r5, [r5, #4]
 	cmp r5, #0
 	beq .L02016ff2
@@ -6552,7 +6552,7 @@ func_02016f3c: @ 0x02016f3c
 	ldrh r2, [r5, #4]
 	adds r0, #8
 	movs r3, #1
-	bl func_02016478
+	bl Texture_QueueUpload
 .L02016ff2:
 	strh r7, [r4]
 .L02016ff4:
@@ -6560,15 +6560,15 @@ func_02016f3c: @ 0x02016f3c
 	beq .L02017000
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl func_02016f1c
+	bl Texture_GetDrawParams
 .L02017000:
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 data_02017004: @ 0x02017004
 	.word 0x020b0700
 
-	thumb_func_start func_02017008
-func_02017008: @ 0x02017008
+	thumb_func_start Texture_GetFrameCount
+Texture_GetFrameCount: @ 0x02017008
 	ldr r0, [r0, #8]
 	ldrh r0, [r0]
 	bx lr
@@ -6609,8 +6609,8 @@ Texture_FreeVram: @ 0x02017010
 .L0201704e:
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_02017050
-func_02017050: @ 0x02017050
+	thumb_func_start Tex_WidthToSizeCode
+Tex_WidthToSizeCode: @ 0x02017050
 	cmp r0, #0x40
 	bhi .L02017068
 	bhs .L02017096
@@ -6670,8 +6670,8 @@ func_02017050: @ 0x02017050
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020170ac
-func_020170ac: @ 0x020170ac
+	thumb_func_start Tex_HeightToSizeCode
+Tex_HeightToSizeCode: @ 0x020170ac
 	cmp r0, #0x40
 	bhi .L020170c4
 	bhs .L020170f2
@@ -6731,8 +6731,8 @@ func_020170ac: @ 0x020170ac
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02017108
-func_02017108: @ 0x02017108
+	thumb_func_start PalTable_Insert
+PalTable_Insert: @ 0x02017108
 	push {r3, r4, r5, lr}
 	ldr r3, [r0]
 	adds r4, r1, #0
@@ -6745,12 +6745,12 @@ func_02017108: @ 0x02017108
 	lsls r0, r0, #3
 	adds r0, r1, r0
 	adds r1, r4, #0
-	bl func_020172f0
+	bl PalBucket_PushFront
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02017128
-func_02017128: @ 0x02017128
+	thumb_func_start PalTable_Remove
+PalTable_Remove: @ 0x02017128
 	push {r3, r4, r5, lr}
 	ldr r3, [r0]
 	adds r4, r1, #0
@@ -6763,12 +6763,12 @@ func_02017128: @ 0x02017128
 	lsls r0, r0, #3
 	adds r0, r1, r0
 	adds r1, r4, #0
-	bl func_02017300
+	bl PalBucket_Remove
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02017148
-func_02017148: @ 0x02017148
+	thumb_func_start PalTable_Clear
+PalTable_Clear: @ 0x02017148
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r0, #0x84
@@ -6779,7 +6779,7 @@ func_02017148: @ 0x02017148
 	adds r5, r6, #4
 .L02017158:
 	adds r0, r5, #0
-	bl func_02017350
+	bl PalBucket_Clear
 	adds r0, r6, #0
 	adds r0, #0x84
 	ldr r0, [r0]
@@ -6791,8 +6791,8 @@ func_02017148: @ 0x02017148
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02017170
-func_02017170: @ 0x02017170
+	thumb_func_start PalTable_Find
+PalTable_Find: @ 0x02017170
 	push {r4, r5, r6, lr}
 	ldr r3, [r0]
 	adds r5, r0, #0
@@ -6841,8 +6841,8 @@ func_02017170: @ 0x02017170
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020171c8
-func_020171c8: @ 0x020171c8
+	thumb_func_start TexTable_Insert
+TexTable_Insert: @ 0x020171c8
 	push {r3, r4, r5, lr}
 	ldr r3, [r0]
 	adds r4, r1, #0
@@ -6855,12 +6855,12 @@ func_020171c8: @ 0x020171c8
 	lsls r0, r0, #3
 	adds r0, r1, r0
 	adds r1, r4, #0
-	bl func_02017278
+	bl TexBucket_PushFront
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020171e8
-func_020171e8: @ 0x020171e8
+	thumb_func_start TexTable_Remove
+TexTable_Remove: @ 0x020171e8
 	push {r3, r4, r5, lr}
 	ldr r3, [r0]
 	adds r4, r1, #0
@@ -6873,12 +6873,12 @@ func_020171e8: @ 0x020171e8
 	lsls r0, r0, #3
 	adds r0, r1, r0
 	adds r1, r4, #0
-	bl func_02017288
+	bl TexBucket_Remove
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02017208
-func_02017208: @ 0x02017208
+	thumb_func_start TexTable_Clear
+TexTable_Clear: @ 0x02017208
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	movs r0, #0x41
@@ -6892,7 +6892,7 @@ func_02017208: @ 0x02017208
 	lsls r7, r7, #2
 .L0201721e:
 	adds r0, r5, #0
-	bl func_020172d8
+	bl TexBucket_Clear
 	ldr r0, [r6, r7]
 	adds3 r4, r4, 1
 	adds r5, #8
@@ -6901,8 +6901,8 @@ func_02017208: @ 0x02017208
 .L0201722e:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02017230
-func_02017230: @ 0x02017230
+	thumb_func_start TexTable_Find
+TexTable_Find: @ 0x02017230
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r3, [r0]
 	adds r5, r0, #0
@@ -6943,8 +6943,8 @@ func_02017230: @ 0x02017230
 .L02017276:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02017278
-func_02017278: @ 0x02017278
+	thumb_func_start TexBucket_PushFront
+TexBucket_PushFront: @ 0x02017278
 	ldr r2, [r0]
 	cmp r2, #0
 	beq .L02017282
@@ -6956,8 +6956,8 @@ func_02017278: @ 0x02017278
 	str r1, [r0]
 	bx lr
 
-	thumb_func_start func_02017288
-func_02017288: @ 0x02017288
+	thumb_func_start TexBucket_Remove
+TexBucket_Remove: @ 0x02017288
 	ldr r2, [r0, #4]
 	ldr r3, [r0]
 	cmp r3, r2
@@ -7007,8 +7007,8 @@ func_02017288: @ 0x02017288
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020172d8
-func_020172d8: @ 0x020172d8
+	thumb_func_start TexBucket_Clear
+TexBucket_Clear: @ 0x020172d8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4]
@@ -7016,15 +7016,15 @@ func_020172d8: @ 0x020172d8
 	beq .L020172ee
 .L020172e2:
 	adds r0, r4, #0
-	bl func_02017288
+	bl TexBucket_Remove
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .L020172e2
 .L020172ee:
 	pop {r4, pc}
 
-	thumb_func_start func_020172f0
-func_020172f0: @ 0x020172f0
+	thumb_func_start PalBucket_PushFront
+PalBucket_PushFront: @ 0x020172f0
 	ldr r2, [r0]
 	cmp r2, #0
 	beq .L020172fa
@@ -7036,8 +7036,8 @@ func_020172f0: @ 0x020172f0
 	str r1, [r0]
 	bx lr
 
-	thumb_func_start func_02017300
-func_02017300: @ 0x02017300
+	thumb_func_start PalBucket_Remove
+PalBucket_Remove: @ 0x02017300
 	ldr r2, [r0, #4]
 	ldr r3, [r0]
 	cmp r3, r2
@@ -7087,8 +7087,8 @@ func_02017300: @ 0x02017300
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02017350
-func_02017350: @ 0x02017350
+	thumb_func_start PalBucket_Clear
+PalBucket_Clear: @ 0x02017350
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4]
@@ -7096,15 +7096,15 @@ func_02017350: @ 0x02017350
 	beq .L02017366
 .L0201735a:
 	adds r0, r4, #0
-	bl func_02017300
+	bl PalBucket_Remove
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .L0201735a
 .L02017366:
 	pop {r4, pc}
 
-	thumb_func_start func_02017368
-func_02017368: @ 0x02017368
+	thumb_func_start PalTable_Hash
+PalTable_Hash: @ 0x02017368
 	adds r0, #0x84
 	ldr r0, [r0]
 	subs3 r0, r0, 1
@@ -7112,8 +7112,8 @@ func_02017368: @ 0x02017368
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02017374
-func_02017374: @ 0x02017374
+	thumb_func_start TexTable_Hash
+TexTable_Hash: @ 0x02017374
 	movs r2, #0x41
 	lsls r2, r2, #2
 	ldr r0, [r0, r2]
@@ -7121,16 +7121,16 @@ func_02017374: @ 0x02017374
 	ands r0, r1
 	bx lr
 
-	thumb_func_start func_02017380
-func_02017380: @ 0x02017380
+	thumb_func_start TexTable_Dtor
+TexTable_Dtor: @ 0x02017380
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02017438
+	bl TexTable_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_0201738c
-func_0201738c: @ 0x0201738c
+	thumb_func_start TexEntry_Ctor
+TexEntry_Ctor: @ 0x0201738c
 	movs r1, #0
 	str r1, [r0]
 	subs r2, r1, #2
@@ -7140,16 +7140,16 @@ func_0201738c: @ 0x0201738c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0201739c
-func_0201739c: @ 0x0201739c
+	thumb_func_start PalTable_Dtor
+PalTable_Dtor: @ 0x0201739c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020173ec
+	bl PalTable_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_020173a8
-func_020173a8: @ 0x020173a8
+	thumb_func_start PalEntry_Ctor
+PalEntry_Ctor: @ 0x020173a8
 	movs r1, #0
 	str r1, [r0]
 	subs r2, r1, #2
@@ -7159,8 +7159,8 @@ func_020173a8: @ 0x020173a8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020173b8
-func_020173b8: @ 0x020173b8
+	thumb_func_start PalTable_Ctor
+PalTable_Ctor: @ 0x020173b8
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7183,26 +7183,26 @@ func_020173b8: @ 0x020173b8
 data_020173e0: @ 0x020173e0
 	.word data_02097720
 data_020173e4: @ 0x020173e4
-	.word func_02017464
+	.word PalBucket_Ctor
 data_020173e8: @ 0x020173e8
-	.word func_0201746c
+	.word PalBucket_Dtor
 
-	thumb_func_start func_020173ec
-func_020173ec: @ 0x020173ec
+	thumb_func_start PalTable_DtorBase
+PalTable_DtorBase: @ 0x020173ec
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r3, data_02017400 @ =0x0201746d
 	adds r0, r4, #4
 	movs r1, #0x10
 	movs r2, #8
-	bl func_0208c6c0
+	bl __destroy_array
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02017400: @ 0x02017400
-	.word func_0201746c
+	.word PalBucket_Dtor
 
-	thumb_func_start func_02017404
-func_02017404: @ 0x02017404
+	thumb_func_start TexTable_Ctor
+TexTable_Ctor: @ 0x02017404
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7225,51 +7225,51 @@ func_02017404: @ 0x02017404
 data_0201742c: @ 0x0201742c
 	.word data_020976fc
 data_02017430: @ 0x02017430
-	.word func_02017450
+	.word TexBucket_Ctor
 data_02017434: @ 0x02017434
-	.word func_02017458
+	.word TexBucket_Dtor
 
-	thumb_func_start func_02017438
-func_02017438: @ 0x02017438
+	thumb_func_start TexTable_DtorBase
+TexTable_DtorBase: @ 0x02017438
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r3, data_0201744c @ =0x02017459
 	adds r0, r4, #4
 	movs r1, #0x20
 	movs r2, #8
-	bl func_0208c6c0
+	bl __destroy_array
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0201744c: @ 0x0201744c
-	.word func_02017458
+	.word TexBucket_Dtor
 
-	thumb_func_start func_02017450
-func_02017450: @ 0x02017450
+	thumb_func_start TexBucket_Ctor
+TexBucket_Ctor: @ 0x02017450
 	movs r1, #0
 	str r1, [r0]
 	str r1, [r0, #4]
 	bx lr
 
-	thumb_func_start func_02017458
-func_02017458: @ 0x02017458
+	thumb_func_start TexBucket_Dtor
+TexBucket_Dtor: @ 0x02017458
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020172d8
+	bl TexBucket_Clear
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_02017464
-func_02017464: @ 0x02017464
+	thumb_func_start PalBucket_Ctor
+PalBucket_Ctor: @ 0x02017464
 	movs r1, #0
 	str r1, [r0]
 	str r1, [r0, #4]
 	bx lr
 
-	thumb_func_start func_0201746c
-func_0201746c: @ 0x0201746c
+	thumb_func_start PalBucket_Dtor
+PalBucket_Dtor: @ 0x0201746c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02017350
+	bl PalBucket_Clear
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -7291,17 +7291,17 @@ Touch_Init: @ 0x02017478
 data_02017498: @ 0x02017498
 	.word 0x020b3f10
 
-	thumb_func_start func_0201749c
-func_0201749c: @ 0x0201749c
+	thumb_func_start Touch_ClearListeners
+Touch_ClearListeners: @ 0x0201749c
 	push {r3, lr}
 	ldr r0, data_020174b8 @ =0x020b3f30
-	bl func_02017bc4
+	bl TapAreaList_Clear
 	ldr r0, data_020174bc @ =0x020b3f40
-	bl func_02017b34
+	bl TopAreaList_Clear
 	ldr r0, data_020174c0 @ =0x020b3f50
-	bl func_02017abc
+	bl DragAreaList_Clear
 	ldr r0, data_020174c4 @ =0x020b3f60
-	bl func_02017a60
+	bl TouchList50_Clear
 	pop {r3, pc}
 data_020174b8: @ 0x020174b8
 	.word 0x020b3f30
@@ -7402,12 +7402,12 @@ Touch_Update: @ 0x020174dc
 	ldrb r0, [r0, #0x1d]
 	cmp r0, #0
 	bne .L0201757e
-	bl func_020176b0
+	bl Touch_FirstDragHit
 	cmp r0, #0
 	beq .L0201757e
 .L02017572:
-	bl func_02017874
-	bl func_020176f8
+	bl TouchArea_Fire
+	bl Touch_NextDragHit
 	cmp r0, #0
 	bne .L02017572
 .L0201757e:
@@ -7415,19 +7415,19 @@ Touch_Update: @ 0x020174dc
 	ldrb r0, [r0, #0x1d]
 	cmp r0, #0
 	beq .L020175a6
-	bl func_02017740
+	bl Touch_FirstTapHit
 	cmp r0, #0
 	beq .L0201759a
 .L0201758e:
-	bl func_02017874
-	bl func_02017788
+	bl TouchArea_Fire
+	bl Touch_NextTapHit
 	cmp r0, #0
 	bne .L0201758e
 .L0201759a:
-	bl func_020177fc
+	bl Touch_FindTopHit
 	cmp r0, #0
 	beq .L020175a6
-	bl func_02017874
+	bl TouchArea_Fire
 .L020175a6:
 	ldr r0, data_020175b0 @ =0x020b3f10
 	ldrb r0, [r0, #0x1c]
@@ -7455,8 +7455,8 @@ Touch_JustTouched: @ 0x020175c0
 data_020175c8: @ 0x020175c8
 	.word 0x020b3f10
 
-	thumb_func_start func_020175cc
-func_020175cc: @ 0x020175cc
+	thumb_func_start Touch_GetDelta
+Touch_GetDelta: @ 0x020175cc
 	cmp r0, #0
 	beq .L020175d4
 	movs r2, #0
@@ -7546,63 +7546,63 @@ Touch_GetPos: @ 0x02017620
 data_0201765c: @ 0x0201765c
 	.word 0x020b3f10
 
-	thumb_func_start func_02017660
-func_02017660: @ 0x02017660
+	thumb_func_start Touch_AddTapArea
+Touch_AddTapArea: @ 0x02017660
 	ldr r3, data_02017668 @ =0x02017b4d
 	adds r1, r0, #0
 	ldr r0, data_0201766c @ =0x020b3f30
 	bx r3
 data_02017668: @ 0x02017668
-	.word func_02017b4c
+	.word TapAreaList_PushFront
 data_0201766c: @ 0x0201766c
 	.word 0x020b3f30
 
-	thumb_func_start func_02017670
-func_02017670: @ 0x02017670
+	thumb_func_start Touch_HasTapArea
+Touch_HasTapArea: @ 0x02017670
 	ldr r3, data_02017678 @ =0x02017b69
 	adds r1, r0, #0
 	ldr r0, data_0201767c @ =0x020b3f30
 	bx r3
 data_02017678: @ 0x02017678
-	.word func_02017b68
+	.word TapAreaList_Contains
 data_0201767c: @ 0x0201767c
 	.word 0x020b3f30
 
-	thumb_func_start func_02017680
-func_02017680: @ 0x02017680
+	thumb_func_start Touch_AddTopArea
+Touch_AddTopArea: @ 0x02017680
 	ldr r3, data_02017688 @ =0x02017ad5
 	adds r1, r0, #0
 	ldr r0, data_0201768c @ =0x020b3f40
 	bx r3
 data_02017688: @ 0x02017688
-	.word func_02017ad4
+	.word TopAreaList_PushFront
 data_0201768c: @ 0x0201768c
 	.word 0x020b3f40
 
-	thumb_func_start func_02017690
-func_02017690: @ 0x02017690
+	thumb_func_start Touch_RemoveTapArea
+Touch_RemoveTapArea: @ 0x02017690
 	ldr r3, data_02017698 @ =0x02017b81
 	adds r1, r0, #0
 	ldr r0, data_0201769c @ =0x020b3f30
 	bx r3
 data_02017698: @ 0x02017698
-	.word func_02017b80
+	.word TapAreaList_Remove
 data_0201769c: @ 0x0201769c
 	.word 0x020b3f30
 
-	thumb_func_start func_020176a0
-func_020176a0: @ 0x020176a0
+	thumb_func_start Touch_RemoveTopArea
+Touch_RemoveTopArea: @ 0x020176a0
 	ldr r3, data_020176a8 @ =0x02017af1
 	adds r1, r0, #0
 	ldr r0, data_020176ac @ =0x020b3f40
 	bx r3
 data_020176a8: @ 0x020176a8
-	.word func_02017af0
+	.word TopAreaList_Remove
 data_020176ac: @ 0x020176ac
 	.word 0x020b3f40
 
-	thumb_func_start func_020176b0
-func_020176b0: @ 0x020176b0
+	thumb_func_start Touch_FirstDragHit
+Touch_FirstDragHit: @ 0x020176b0
 	push {r3, r4, r5, lr}
 	ldr r4, data_020176f4 @ =0x020b3f10
 	ldr r0, [r4, #0x40]
@@ -7643,8 +7643,8 @@ func_020176b0: @ 0x020176b0
 data_020176f4: @ 0x020176f4
 	.word 0x020b3f10
 
-	thumb_func_start func_020176f8
-func_020176f8: @ 0x020176f8
+	thumb_func_start Touch_NextDragHit
+Touch_NextDragHit: @ 0x020176f8
 	push {r3, r4, r5, lr}
 	ldr r4, data_0201773c @ =0x020b3f10
 	ldr r0, [r4, #0x4c]
@@ -7685,8 +7685,8 @@ func_020176f8: @ 0x020176f8
 data_0201773c: @ 0x0201773c
 	.word 0x020b3f10
 
-	thumb_func_start func_02017740
-func_02017740: @ 0x02017740
+	thumb_func_start Touch_FirstTapHit
+Touch_FirstTapHit: @ 0x02017740
 	push {r3, r4, r5, lr}
 	ldr r4, data_02017784 @ =0x020b3f10
 	ldr r0, [r4, #0x20]
@@ -7727,8 +7727,8 @@ func_02017740: @ 0x02017740
 data_02017784: @ 0x02017784
 	.word 0x020b3f10
 
-	thumb_func_start func_02017788
-func_02017788: @ 0x02017788
+	thumb_func_start Touch_NextTapHit
+Touch_NextTapHit: @ 0x02017788
 	push {r3, r4, r5, lr}
 	ldr r4, data_020177d8 @ =0x020b3f10
 	ldr r0, [r4, #0x2c]
@@ -7776,11 +7776,11 @@ func_02017788: @ 0x02017788
 data_020177d8: @ 0x020177d8
 	.word 0x020b3f10
 
-	thumb_func_start func_020177dc
-func_020177dc: @ 0x020177dc
+	thumb_func_start Touch_IsTapAreaHit
+Touch_IsTapAreaHit: @ 0x020177dc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02017740
+	bl Touch_FirstTapHit
 	cmp r0, #0
 	beq .L020177f8
 .L020177e8:
@@ -7789,15 +7789,15 @@ func_020177dc: @ 0x020177dc
 	movs r0, #1
 	pop {r4, pc}
 .L020177f0:
-	bl func_02017788
+	bl Touch_NextTapHit
 	cmp r0, #0
 	bne .L020177e8
 .L020177f8:
 	movs r0, #0
 	pop {r4, pc}
 
-	thumb_func_start func_020177fc
-func_020177fc: @ 0x020177fc
+	thumb_func_start Touch_FindTopHit
+Touch_FindTopHit: @ 0x020177fc
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	ldr r4, data_02017850 @ =0x020b3f10
@@ -7847,8 +7847,8 @@ func_020177fc: @ 0x020177fc
 data_02017850: @ 0x02017850
 	.word 0x020b3f10
 
-	thumb_func_start func_02017854
-func_02017854: @ 0x02017854
+	thumb_func_start TouchArea_SetCoords
+TouchArea_SetCoords: @ 0x02017854
 	str r1, [r0, #0xc]
 	str r2, [r0, #0x10]
 	ldr r2, data_02017868 @ =0xfffffff0
@@ -7862,15 +7862,15 @@ func_02017854: @ 0x02017854
 data_02017868: @ 0x02017868
 	.word 0xfffffff0
 
-	thumb_func_start func_0201786c
-func_0201786c: @ 0x0201786c
+	thumb_func_start TouchArea_SetMessage
+TouchArea_SetMessage: @ 0x0201786c
 	str r1, [r0, #8]
 	str r2, [r0, #4]
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02017874
-func_02017874: @ 0x02017874
+	thumb_func_start TouchArea_Fire
+TouchArea_Fire: @ 0x02017874
 	push {r3, lr}
 	ldr r2, [r0, #8]
 	cmp r2, #0
@@ -7879,13 +7879,13 @@ func_02017874: @ 0x02017874
 	cmp r1, #0
 	beq .L02017888
 	adds r0, r2, #0
-	bl func_0201822c
+	bl MessageBus_Broadcast
 .L02017888:
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0201788c
-func_0201788c: @ 0x0201788c
+	thumb_func_start TouchLine_SetCoords
+TouchLine_SetCoords: @ 0x0201788c
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	add r6, sp, #8
@@ -7893,15 +7893,15 @@ func_0201788c: @ 0x0201788c
 	ldrsh r5, [r6, r5]
 	adds r4, r0, #0
 	str r5, [sp]
-	bl func_02017854
+	bl TouchArea_SetCoords
 	movs r0, #0
 	adds r4, #0x2c
 	strb r0, [r4]
 	add sp, #4
 	pop {r3, r4, r5, r6, pc}
 
-	thumb_func_start func_020178a8
-func_020178a8: @ 0x020178a8
+	thumb_func_start TouchLine_HitTest
+TouchLine_HitTest: @ 0x020178a8
 	push {r4, r5, r6, r7}
 	sub sp, #0x10
 	adds r4, r1, #0
@@ -8012,8 +8012,8 @@ func_020178a8: @ 0x020178a8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0201796c
-func_0201796c: @ 0x0201796c
+	thumb_func_start TouchRect_Ctor
+TouchRect_Ctor: @ 0x0201796c
 	ldr r1, data_0201797c @ =0x0209775c
 	str r1, [r0]
 	movs r1, #0
@@ -8027,8 +8027,8 @@ data_0201797c: @ 0x0201797c
 data_02017980: @ 0x02017980
 	.word data_0209774c
 
-	thumb_func_start func_02017984
-func_02017984: @ 0x02017984
+	thumb_func_start TouchRect_SetRect
+TouchRect_SetRect: @ 0x02017984
 	str r1, [r0, #0xc]
 	str r2, [r0, #0x10]
 	ldr r1, [sp]
@@ -8036,8 +8036,8 @@ func_02017984: @ 0x02017984
 	str r1, [r0, #0x18]
 	bx lr
 
-	thumb_func_start func_02017990
-func_02017990: @ 0x02017990
+	thumb_func_start TouchRect_HitTest
+TouchRect_HitTest: @ 0x02017990
 	ldr r1, [r0, #0xc]
 	cmp r3, r1
 	blt .L0201799c
@@ -8067,8 +8067,8 @@ func_02017990: @ 0x02017990
 data_020179bc: @ 0x020179bc
 	.word 0xfffffff0
 
-	thumb_func_start func_020179c0
-func_020179c0: @ 0x020179c0
+	thumb_func_start TouchCircle_Ctor
+TouchCircle_Ctor: @ 0x020179c0
 	ldr r1, data_020179d0 @ =0x0209775c
 	str r1, [r0]
 	movs r1, #0
@@ -8082,8 +8082,8 @@ data_020179d0: @ 0x020179d0
 data_020179d4: @ 0x020179d4
 	.word data_0209772c
 
-	thumb_func_start func_020179d8
-func_020179d8: @ 0x020179d8
+	thumb_func_start TouchCircle_Set
+TouchCircle_Set: @ 0x020179d8
 	str r1, [r0, #0xc]
 	adds r1, r3, #0
 	str r2, [r0, #0x10]
@@ -8093,8 +8093,8 @@ func_020179d8: @ 0x020179d8
 	str r1, [r0, #0x28]
 	bx lr
 
-	thumb_func_start func_020179e8
-func_020179e8: @ 0x020179e8
+	thumb_func_start TouchCircle_HitTest
+TouchCircle_HitTest: @ 0x020179e8
 	push {r3, r4}
 	ldr r2, data_02017a18 @ =0xfffffff8
 	movs r1, #0x10
@@ -8123,8 +8123,8 @@ func_020179e8: @ 0x020179e8
 data_02017a18: @ 0x02017a18
 	.word 0xfffffff8
 
-	thumb_func_start func_02017a1c
-func_02017a1c: @ 0x02017a1c
+	thumb_func_start TouchList50_Remove
+TouchList50_Remove: @ 0x02017a1c
 	ldr r3, [r0, #4]
 	ldr r2, [r0]
 	cmp r2, r3
@@ -8164,8 +8164,8 @@ func_02017a1c: @ 0x02017a1c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02017a60
-func_02017a60: @ 0x02017a60
+	thumb_func_start TouchList50_Clear
+TouchList50_Clear: @ 0x02017a60
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4]
@@ -8173,15 +8173,15 @@ func_02017a60: @ 0x02017a60
 	beq .L02017a76
 .L02017a6a:
 	adds r0, r4, #0
-	bl func_02017a1c
+	bl TouchList50_Remove
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .L02017a6a
 .L02017a76:
 	pop {r4, pc}
 
-	thumb_func_start func_02017a78
-func_02017a78: @ 0x02017a78
+	thumb_func_start DragAreaList_Remove
+DragAreaList_Remove: @ 0x02017a78
 	ldr r3, [r0, #4]
 	ldr r2, [r0]
 	cmp r2, r3
@@ -8221,8 +8221,8 @@ func_02017a78: @ 0x02017a78
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02017abc
-func_02017abc: @ 0x02017abc
+	thumb_func_start DragAreaList_Clear
+DragAreaList_Clear: @ 0x02017abc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4]
@@ -8230,15 +8230,15 @@ func_02017abc: @ 0x02017abc
 	beq .L02017ad2
 .L02017ac6:
 	adds r0, r4, #0
-	bl func_02017a78
+	bl DragAreaList_Remove
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .L02017ac6
 .L02017ad2:
 	pop {r4, pc}
 
-	thumb_func_start func_02017ad4
-func_02017ad4: @ 0x02017ad4
+	thumb_func_start TopAreaList_PushFront
+TopAreaList_PushFront: @ 0x02017ad4
 	ldr r2, [r0]
 	cmp r2, #0
 	beq .L02017ae2
@@ -8256,8 +8256,8 @@ func_02017ad4: @ 0x02017ad4
 	strh r1, [r0, #8]
 	bx lr
 
-	thumb_func_start func_02017af0
-func_02017af0: @ 0x02017af0
+	thumb_func_start TopAreaList_Remove
+TopAreaList_Remove: @ 0x02017af0
 	ldr r3, [r0, #4]
 	ldr r2, [r0]
 	cmp r2, r3
@@ -8297,8 +8297,8 @@ func_02017af0: @ 0x02017af0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02017b34
-func_02017b34: @ 0x02017b34
+	thumb_func_start TopAreaList_Clear
+TopAreaList_Clear: @ 0x02017b34
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4]
@@ -8306,15 +8306,15 @@ func_02017b34: @ 0x02017b34
 	beq .L02017b4a
 .L02017b3e:
 	adds r0, r4, #0
-	bl func_02017af0
+	bl TopAreaList_Remove
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .L02017b3e
 .L02017b4a:
 	pop {r4, pc}
 
-	thumb_func_start func_02017b4c
-func_02017b4c: @ 0x02017b4c
+	thumb_func_start TapAreaList_PushFront
+TapAreaList_PushFront: @ 0x02017b4c
 	ldr r2, [r0]
 	cmp r2, #0
 	beq .L02017b5a
@@ -8332,8 +8332,8 @@ func_02017b4c: @ 0x02017b4c
 	strh r1, [r0, #8]
 	bx lr
 
-	thumb_func_start func_02017b68
-func_02017b68: @ 0x02017b68
+	thumb_func_start TapAreaList_Contains
+TapAreaList_Contains: @ 0x02017b68
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L02017b7c
@@ -8350,8 +8350,8 @@ func_02017b68: @ 0x02017b68
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_02017b80
-func_02017b80: @ 0x02017b80
+	thumb_func_start TapAreaList_Remove
+TapAreaList_Remove: @ 0x02017b80
 	ldr r3, [r0, #4]
 	ldr r2, [r0]
 	cmp r2, r3
@@ -8391,8 +8391,8 @@ func_02017b80: @ 0x02017b80
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02017bc4
-func_02017bc4: @ 0x02017bc4
+	thumb_func_start TapAreaList_Clear
+TapAreaList_Clear: @ 0x02017bc4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4]
@@ -8400,28 +8400,28 @@ func_02017bc4: @ 0x02017bc4
 	beq .L02017bda
 .L02017bce:
 	adds r0, r4, #0
-	bl func_02017b80
+	bl TapAreaList_Remove
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .L02017bce
 .L02017bda:
 	pop {r4, pc}
 
-	thumb_func_start func_02017bdc
-func_02017bdc: @ 0x02017bdc
+	thumb_func_start TouchAreaLists_Dtor
+TouchAreaLists_Dtor: @ 0x02017bdc
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x44
-	bl func_02017a60
+	bl TouchList50_Clear
 	adds r0, r4, #0
 	adds r0, #0x34
-	bl func_02017abc
+	bl DragAreaList_Clear
 	adds r0, r4, #0
 	adds r0, #0x24
-	bl func_02017b34
+	bl TopAreaList_Clear
 	adds r0, r4, #0
 	adds r0, #0x14
-	bl func_02017bc4
+	bl TapAreaList_Clear
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -8433,11 +8433,11 @@ VramAllocator_Ctor: @ 0x02017c04
 	adds r4, r0, #0
 	str r3, [r4]
 	str r2, [r4, #4]
-	bl func_02017c90
+	bl VramAllocator_SizeToBlocks
 	str r0, [r4, #8]
 	ldr r1, [r4, #8]
 	adds r0, r4, #0
-	bl func_02017ca4
+	bl VramAllocator_BitmapWords
 	lsls r0, r0, #2
 	bl operator_new_array
 	str r0, [r4, #0xc]
@@ -8450,8 +8450,8 @@ VramAllocator_Ctor: @ 0x02017c04
 data_02017c30: @ 0x02017c30
 	.word data_0209776c
 
-	thumb_func_start func_02017c34
-func_02017c34: @ 0x02017c34
+	thumb_func_start VramAllocator_Dtor
+VramAllocator_Dtor: @ 0x02017c34
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02017c50 @ =0x0209776c
@@ -8469,8 +8469,8 @@ func_02017c34: @ 0x02017c34
 data_02017c50: @ 0x02017c50
 	.word data_0209776c
 
-	thumb_func_start func_02017c54
-func_02017c54: @ 0x02017c54
+	thumb_func_start VramAllocator_DeletingDtor
+VramAllocator_DeletingDtor: @ 0x02017c54
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02017c74 @ =0x0209776c
@@ -8489,12 +8489,12 @@ func_02017c54: @ 0x02017c54
 data_02017c74: @ 0x02017c74
 	.word data_0209776c
 
-	thumb_func_start func_02017c78
-func_02017c78: @ 0x02017c78
+	thumb_func_start VramAllocator_Reset
+VramAllocator_Reset: @ 0x02017c78
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #8]
-	bl func_02017ca4
+	bl VramAllocator_BitmapWords
 	lsls r2, r0, #2
 	ldr r1, [r4, #0xc]
 	movs r0, #0
@@ -8502,8 +8502,8 @@ func_02017c78: @ 0x02017c78
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02017c90
-func_02017c90: @ 0x02017c90
+	thumb_func_start VramAllocator_SizeToBlocks
+VramAllocator_SizeToBlocks: @ 0x02017c90
 	ldr r3, [r0, #4]
 	movs r2, #1
 	lsls r2, r3
@@ -8516,8 +8516,8 @@ func_02017c90: @ 0x02017c90
 .L02017ca2:
 	bx lr
 
-	thumb_func_start func_02017ca4
-func_02017ca4: @ 0x02017ca4
+	thumb_func_start VramAllocator_BitmapWords
+VramAllocator_BitmapWords: @ 0x02017ca4
 	movs r2, #0x1f
 	asrs r0, r1, #5
 	tst r1, r2
@@ -8526,8 +8526,8 @@ func_02017ca4: @ 0x02017ca4
 .L02017cae:
 	bx lr
 
-	thumb_func_start func_02017cb0
-func_02017cb0: @ 0x02017cb0
+	thumb_func_start VramAllocator_MarkBlocks
+VramAllocator_MarkBlocks: @ 0x02017cb0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	mov lr, r0
@@ -8580,8 +8580,8 @@ func_02017cb0: @ 0x02017cb0
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02017d0c
-func_02017d0c: @ 0x02017d0c
+	thumb_func_start VramAllocator_FindFreeInWindow
+VramAllocator_FindFreeInWindow: @ 0x02017d0c
 	push {r3, r4, r5, lr}
 	lsls r3, r2
 	adds r5, r0, #0
@@ -8599,7 +8599,7 @@ func_02017d0c: @ 0x02017d0c
 	lsls r1, r1, #2
 	adds r1, r3, r1
 	subs r2, r2, r4
-	blx func_0201aba0
+	blx Bitmap_FindFreeRun
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -8609,13 +8609,13 @@ func_02017d0c: @ 0x02017d0c
 	adds r0, r1, #0
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_02017d40
-func_02017d40: @ 0x02017d40
+	thumb_func_start VramAllocator_AllocAligned
+VramAllocator_AllocAligned: @ 0x02017d40
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
 	adds r6, r2, #0
-	bl func_02017c90
+	bl VramAllocator_SizeToBlocks
 	str r0, [sp]
 	ldr r1, [r5, #8]
 	ldr r0, [r5, #4]
@@ -8630,7 +8630,7 @@ func_02017d40: @ 0x02017d40
 	adds r0, r5, #0
 	adds r2, r6, #0
 	adds r3, r4, #0
-	bl func_02017d0c
+	bl VramAllocator_FindFreeInWindow
 	movs r1, #0
 	mvns r1, r1
 	str r0, [sp, #4]
@@ -8640,7 +8640,7 @@ func_02017d40: @ 0x02017d40
 	ldr r2, [sp]
 	adds r0, r5, #0
 	movs r3, #1
-	bl func_02017cb0
+	bl VramAllocator_MarkBlocks
 	ldr r0, [sp, #4]
 	ldr r1, [r5, #4]
 	add sp, #8
@@ -8656,15 +8656,15 @@ func_02017d40: @ 0x02017d40
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02017d98
-func_02017d98: @ 0x02017d98
+	thumb_func_start VramAllocator_Alloc
+VramAllocator_Alloc: @ 0x02017d98
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
-	bl func_02017c90
+	bl VramAllocator_SizeToBlocks
 	ldr r1, [r5, #0xc]
 	ldr r2, [r5, #8]
 	adds r6, r0, #0
-	blx func_0201aba0
+	blx Bitmap_FindFreeRun
 	adds r4, r0, #0
 	movs r0, #0
 	mvns r0, r0
@@ -8674,40 +8674,40 @@ func_02017d98: @ 0x02017d98
 	adds r1, r4, #0
 	adds r2, r6, #0
 	movs r3, #1
-	bl func_02017cb0
+	bl VramAllocator_MarkBlocks
 	ldr r1, [r5, #4]
 	adds r0, r4, #0
 	lsls r0, r1
 .L02017dc6:
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_02017dc8
-func_02017dc8: @ 0x02017dc8
+	thumb_func_start VramAllocator_Free
+VramAllocator_Free: @ 0x02017dc8
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r0, #0
 	adds r1, r2, #0
-	bl func_02017c90
+	bl VramAllocator_SizeToBlocks
 	adds r2, r0, #0
 	ldr r3, [r5, #4]
 	adds r1, r4, #0
 	asrs r1, r3
 	adds r0, r5, #0
 	movs r3, #0
-	bl func_02017cb0
+	bl VramAllocator_MarkBlocks
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02017de8
-func_02017de8: @ 0x02017de8
+	thumb_func_start VramAllocatorBase_DeletingDtor
+VramAllocatorBase_DeletingDtor: @ 0x02017de8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_02017df4
-func_02017df4: @ 0x02017df4
+	thumb_func_start VramAllocatorBase_Dtor
+VramAllocatorBase_Dtor: @ 0x02017df4
 	bx lr
 	.byte 0x00, 0x00
 
@@ -8734,8 +8734,8 @@ data_02017e18: @ 0x02017e18
 data_02017e1c: @ 0x02017e1c
 	.word 0x020b3f74
 
-	thumb_func_start func_02017e20
-func_02017e20: @ 0x02017e20
+	thumb_func_start Vram_ResetAndClear
+Vram_ResetAndClear: @ 0x02017e20
 	push {r3, lr}
 	bl Vram_ResetBanks
 	movs r1, #0x1a
@@ -8922,8 +8922,8 @@ data_02017f78: @ 0x02017f78
 data_02017f7c: @ 0x02017f7c
 	.word 0x020b3f74
 
-	thumb_func_start func_02017f80
-func_02017f80: @ 0x02017f80
+	thumb_func_start Vram_SetupLayout
+Vram_SetupLayout: @ 0x02017f80
 	push {r3, lr}
 	cmp r0, #3
 	bls .L02017f88

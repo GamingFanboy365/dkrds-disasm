@@ -589,8 +589,8 @@ data_02000c18: @ 0x02000c18
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 
-	thumb_func_start func_02001000
-func_02001000: @ 0x02001000
+	thumb_func_start MpMenuPage_SetState
+MpMenuPage_SetState: @ 0x02001000
 	ldr r2, data_02001008 @ =0x00004918
 	str r1, [r0, r2]
 	bx lr
@@ -722,7 +722,7 @@ MpMenuPage_Update: @ 0x020010c0
 	bl Sound_PlayButton3
 	adds r0, r4, #0
 	movs r1, #0xc
-	bl func_02001000
+	bl MpMenuPage_SetState
 	add sp, #0x44
 	pop {r3, r4, r5, r6, pc}
 .L02001102:
@@ -732,7 +732,7 @@ MpMenuPage_Update: @ 0x020010c0
 	beq .L02001116
 	adds r0, r4, #0
 	movs r1, #0xc
-	bl func_02001000
+	bl MpMenuPage_SetState
 	add sp, #0x44
 	pop {r3, r4, r5, r6, pc}
 .L02001116:
@@ -764,13 +764,13 @@ MpMenuPage_Update: @ 0x020010c0
 .L02001146:
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_02001000
+	bl MpMenuPage_SetState
 	add sp, #0x44
 	pop {r3, r4, r5, r6, pc}
 .L02001152:
 	cmp r5, #0
 	beq .L0200116a
-	bl func_02014bc8
+	bl Oam_IsCaptureMode
 	adds r3, r0, #0
 	movs r0, #0
 	str r0, [sp]
@@ -794,7 +794,7 @@ MpMenuPage_Update: @ 0x020010c0
 	bl G2x_SetBlendAlpha_
 	adds r0, r4, #0
 	movs r1, #3
-	bl func_02001000
+	bl MpMenuPage_SetState
 	add sp, #0x44
 	pop {r3, r4, r5, r6, pc}
 .L02001196:
@@ -808,7 +808,7 @@ MpMenuPage_Update: @ 0x020010c0
 	adds r2, r1, #0
 	movs r3, #0
 	bl sym_020f3a80
-	bl func_02014bc8
+	bl Oam_IsCaptureMode
 	movs r2, #0
 	str r2, [sp]
 	adds r3, r0, #0
@@ -816,7 +816,7 @@ MpMenuPage_Update: @ 0x020010c0
 	movs r1, #1
 	blx SceneBase_StartWipe
 	movs r0, #0x1e
-	bl func_0201d308
+	bl Music_Stop
 .L020011c6:
 	ldr r0, [r4, #0xc]
 	blx SceneBase_UpdateWipe
@@ -824,7 +824,7 @@ MpMenuPage_Update: @ 0x020010c0
 	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .L0200123e
-	bl func_0201d354
+	bl Music_IsStopped
 	cmp r0, #0
 	beq .L0200123e
 	ldr r0, data_020013d8 @ =0x00004914
@@ -870,11 +870,11 @@ MpMenuPage_Update: @ 0x020010c0
 .L0200122c:
 	movs r0, #8
 .L0200122e:
-	bl func_0200b078
+	bl DlPlaySession_Begin
 	add sp, #0x44
 	pop {r3, r4, r5, r6, pc}
 .L02001236:
-	bl func_02009398
+	bl Net_IsHost
 	cmp r0, #0
 	bne .L02001240
 .L0200123e:
@@ -882,12 +882,12 @@ MpMenuPage_Update: @ 0x020010c0
 .L02001240:
 	adds r0, r4, #0
 	bl sym_020f3ce4
-	bl func_0200bc74
+	bl NetSession_GetChannel
 	ldr r1, data_020013ec @ =0x00004910
 	str r0, [r4, r1]
 	adds r0, r4, #0
 	movs r1, #4
-	bl func_02001000
+	bl MpMenuPage_SetState
 	add sp, #0x44
 	pop {r3, r4, r5, r6, pc}
 .L0200125a:
@@ -901,7 +901,7 @@ MpMenuPage_Update: @ 0x020010c0
 	adds r6, #0x44
 .L0200126c:
 	adds r0, r5, #0
-	bl func_0200b1f4
+	bl MBP_GetChildInfo
 	adds r2, r0, #0
 	adds r2, #0x22
 	ldrb r2, [r2]
@@ -938,7 +938,7 @@ MpMenuPage_Update: @ 0x020010c0
 	bl Sound_PlaySelect1
 	adds r0, r4, #0
 	movs r1, #5
-	bl func_02001000
+	bl MpMenuPage_SetState
 	b .L020012d8
 .L020012c6:
 	cmp r0, #0
@@ -961,7 +961,7 @@ MpMenuPage_Update: @ 0x020010c0
 .L020012e8:
 	cmp r5, #0
 	beq .L0200131e
-	bl func_0200b0d0
+	bl DlPlaySession_StartDownload
 	ldr r1, data_020013f4 @ =0x000007c8
 	adds r0, r4, #0
 	movs r2, #1
@@ -987,7 +987,7 @@ MpMenuPage_Update: @ 0x020010c0
 	adds r6, #0x44
 .L02001324:
 	adds r0, r5, #0
-	bl func_0200b1f4
+	bl MBP_GetChildInfo
 	adds r2, r0, #0
 	adds r2, #0x22
 	ldrb r2, [r2]
@@ -997,22 +997,22 @@ MpMenuPage_Update: @ 0x020010c0
 	adds3 r5, r5, 1
 	cmp r5, #7
 	blt .L02001324
-	bl func_0200b11c
+	bl MBP_CountDownloadedChildren
 	adds r5, r0, #0
 	bl Net_GetPlayerCount
 	cmp r5, r0
 	bne .L02001366
-	bl func_0200b11c
+	bl MBP_CountDownloadedChildren
 	cmp r0, #0
 	bne .L0200135e
 	adds r0, r4, #0
 	movs r1, #0xb
-	bl func_02001000
+	bl MpMenuPage_SetState
 	b .L02001366
 .L0200135e:
 	adds r0, r4, #0
 	movs r1, #6
-	bl func_02001000
+	bl MpMenuPage_SetState
 .L02001366:
 	adds r4, #0x44
 	adds r0, r4, #0
@@ -1032,19 +1032,19 @@ MpMenuPage_Update: @ 0x020010c0
 	movs r2, #0x78
 	movs r3, #0
 	bl sym_020f3a80
-	bl func_02009364
+	bl Net_Reset
 .L02001390:
-	bl func_02009378
+	bl Net_IsIdle
 	cmp r0, #0
 	beq .L0200139c
-	bl func_0200932c
+	bl Net_Shutdown
 .L0200139c:
 	bl Net_IsConnected
 	cmp r0, #0
 	bne .L020013b0
 	adds r0, r4, #0
 	movs r1, #3
-	bl func_02001000
+	bl MpMenuPage_SetState
 	add sp, #0x44
 	pop {r3, r4, r5, r6, pc}
 .L020013b0:
@@ -1059,7 +1059,7 @@ MpMenuPage_Update: @ 0x020010c0
 .L020013c0:
 	cmp r5, #0
 	beq .L0200140a
-	bl func_0200b11c
+	bl MBP_CountDownloadedChildren
 	ldr r1, data_020013fc @ =0x00004908
 	b .L02001400
 data_020013cc: @ 0x020013cc
@@ -1090,7 +1090,7 @@ data_020013fc: @ 0x020013fc
 	.word 0x00004908
 .L02001400:
 	str r0, [r4, r1]
-	bl func_0200b0dc
+	bl DlPlaySession_StartBoot
 	add sp, #0x44
 	pop {r3, r4, r5, r6, pc}
 .L0200140a:
@@ -1099,20 +1099,20 @@ data_020013fc: @ 0x020013fc
 	bne .L020014d8
 	adds r0, r4, #0
 	movs r1, #7
-	bl func_02001000
+	bl MpMenuPage_SetState
 	add sp, #0x44
 	pop {r3, r4, r5, r6, pc}
 .L0200141e:
 	cmp r5, #0
 	beq .L02001426
-	bl func_0200932c
+	bl Net_Shutdown
 .L02001426:
 	bl Net_IsConnected
 	cmp r0, #0
 	bne .L020014d8
 	adds r0, r4, #0
 	movs r1, #8
-	bl func_02001000
+	bl MpMenuPage_SetState
 	add sp, #0x44
 	pop {r3, r4, r5, r6, pc}
 .L0200143a:
@@ -1120,13 +1120,13 @@ data_020013fc: @ 0x020013fc
 	beq .L02001448
 	movs r0, #0
 	bl Net_SetSession
-	bl func_0200b904
+	bl NetSession_Setup
 .L02001448:
-	bl func_02009378
+	bl Net_IsIdle
 	cmp r0, #0
 	beq .L02001496
 	add r0, sp, #0x18
-	bl func_02009498
+	bl Net_GetLocalPlayerName
 	ldr r0, data_020015e4 @ =0x020d432c
 	ldr r1, [r0]
 	add r0, sp, #4
@@ -1157,16 +1157,16 @@ data_020013fc: @ 0x020013fc
 	str r2, [r1]
 	ldr r1, data_020015f4 @ =0x00004910
 	ldr r1, [r4, r1]
-	bl func_0200b9a8
+	bl NetSession_StartHostOnChannel
 	add sp, #0x44
 	pop {r3, r4, r5, r6, pc}
 .L02001496:
-	bl func_02009398
+	bl Net_IsHost
 	cmp r0, #0
 	beq .L020014d8
 	adds r0, r4, #0
 	movs r1, #9
-	bl func_02001000
+	bl MpMenuPage_SetState
 	add sp, #0x44
 	pop {r3, r4, r5, r6, pc}
 .L020014aa:
@@ -1201,41 +1201,41 @@ data_020013fc: @ 0x020013fc
 	ble .L020014ee
 	adds r0, r4, #0
 	movs r1, #0xa
-	bl func_02001000
+	bl MpMenuPage_SetState
 	add sp, #0x44
 	pop {r3, r4, r5, r6, pc}
 .L020014ee:
 	adds r0, r4, #0
 	movs r1, #0xb
-	bl func_02001000
+	bl MpMenuPage_SetState
 	add sp, #0x44
 	pop {r3, r4, r5, r6, pc}
 .L020014fa:
 	cmp r5, #0
 	beq .L0200150e
-	bl func_02009548
-	bl func_020095e4
+	bl Net_CloseEntry
+	bl DataTransfer_Begin
 	movs r0, #1
-	bl func_0200e080
+	bl AssetShare_Send
 	b .L02001594
 .L0200150e:
-	bl func_020096d0
+	bl DataTransfer_IsBusy
 	cmp r0, #0
 	bne .L02001526
-	bl func_02009700
+	bl DataTransfer_GetDoneCount
 	cmp r0, #1
 	bne .L02001526
 	movs r0, #3
-	bl func_0200e080
+	bl AssetShare_Send
 	b .L02001594
 .L02001526:
-	bl func_020096d0
+	bl DataTransfer_IsBusy
 	cmp r0, #0
 	bne .L02001594
-	bl func_02009700
+	bl DataTransfer_GetDoneCount
 	cmp r0, #2
 	bne .L02001594
-	bl func_0200932c
+	bl Net_Shutdown
 	movs r0, #0x2e
 	add r1, sp, #4
 	strb r0, [r1]
@@ -1277,18 +1277,18 @@ data_020013fc: @ 0x020013fc
 	strb r1, [r0]
 	adds r0, r4, #0
 	movs r1, #2
-	bl func_02001000
+	bl MpMenuPage_SetState
 .L02001594:
 	bl Net_GetPlayerCount
 	cmp r0, #0
 	bne .L020015e0
 	adds r0, r4, #0
 	movs r1, #7
-	bl func_02001000
-	bl func_02009310
+	bl MpMenuPage_SetState
+	bl Net_GetSessionType
 	cmp r0, #3
 	bne .L020015e0
-	bl func_0200932c
+	bl Net_Shutdown
 	add sp, #0x44
 	pop {r3, r4, r5, r6, pc}
 .L020015b4:
@@ -1300,7 +1300,7 @@ data_020013fc: @ 0x020013fc
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .L020015ca
-	bl func_0200932c
+	bl Net_Shutdown
 .L020015ca:
 	bl Net_IsConnected
 	cmp r0, #0
@@ -1309,7 +1309,7 @@ data_020013fc: @ 0x020013fc
 	bl Net_SetSession
 	adds r0, r4, #0
 	movs r1, #2
-	bl func_02001000
+	bl MpMenuPage_SetState
 .L020015e0:
 	add sp, #0x44
 	pop {r3, r4, r5, r6, pc}
@@ -1363,7 +1363,7 @@ MpHostPage_Start: @ 0x0200161c
 	ldr r1, data_02001714 @ =0x020d399c
 	movs r2, #0x1e
 	ldrb r1, [r1]
-	bl func_0201d2c0
+	bl Music_Start
 	adds r0, r4, #0
 	movs r1, #4
 	bl sym_020f3f48
@@ -1416,7 +1416,7 @@ MpHostPage_Start: @ 0x0200161c
 	ldr r0, data_02001720 @ =0x027e0bc0
 	movs r1, #1
 	ldr r0, [r0]
-	bl func_0200d304
+	bl LinkManager_BeginSync
 	ldr r0, data_0200172c @ =0x000010d5
 	movs r1, #0
 	bl Text_Get
@@ -1570,7 +1570,7 @@ MpHostPage_Update: @ 0x020017c0
 	beq .L02001800
 	movs r0, #0
 	adds r1, r0, #0
-	bl func_0200a5fc
+	bl Wifi_GetLastError
 	cmp r0, #0
 	beq .L02001800
 	ldr r0, data_02001ae4 @ =0x00004908
@@ -1621,7 +1621,7 @@ MpHostPage_Update: @ 0x020017c0
 	movs r2, #1
 	movs r3, #0
 	bl sym_020f39a4
-	bl func_02014bc8
+	bl Oam_IsCaptureMode
 	adds r3, r0, #0
 	movs r0, #0
 	str r0, [sp]
@@ -1665,7 +1665,7 @@ MpHostPage_Update: @ 0x020017c0
 	movs r1, #0x40
 	ldr r0, [r4, r0]
 	bl Sprite_SetFlags
-	bl func_02014bc8
+	bl Oam_IsCaptureMode
 	movs r2, #0
 	str r2, [sp]
 	adds r3, r0, #0
@@ -1673,7 +1673,7 @@ MpHostPage_Update: @ 0x020017c0
 	movs r1, #1
 	blx SceneBase_StartWipe
 	movs r0, #0x1e
-	bl func_0201d308
+	bl Music_Stop
 .L020018ca:
 	ldr r0, [r4, #0xc]
 	blx SceneBase_UpdateWipe
@@ -1681,7 +1681,7 @@ MpHostPage_Update: @ 0x020017c0
 	blx SceneBase_IsWipeActive
 	cmp r0, #0
 	bne .L02001998
-	bl func_0201d354
+	bl Music_IsStopped
 	cmp r0, #0
 	beq .L02001998
 	ldr r0, data_02001ae4 @ =0x00004908
@@ -1723,14 +1723,14 @@ MpHostPage_Update: @ 0x020017c0
 	bl Net_IsConnected
 	cmp r0, #0
 	bne .L02001990
-	bl func_0200b904
+	bl NetSession_Setup
 	b .L02001990
 .L02001930:
-	bl func_02009378
+	bl Net_IsIdle
 	cmp r0, #0
 	beq .L02001990
 	add r0, sp, #0x68
-	bl func_02009498
+	bl Net_GetLocalPlayerName
 	ldr r0, data_02001afc @ =0x020d432c
 	ldr r1, [r0]
 	add r0, sp, #0x68
@@ -1775,9 +1775,9 @@ MpHostPage_Update: @ 0x020017c0
 	strh r1, [r0, #0x1c]
 .L0200198a:
 	add r0, sp, #0x68
-	bl func_02009534
+	bl Net_StartHost
 .L02001990:
-	bl func_02009398
+	bl Net_IsHost
 	cmp r0, #0
 	bne .L0200199a
 .L02001998:
@@ -1820,8 +1820,8 @@ MpHostPage_Update: @ 0x020017c0
 	str r2, [r0, r1]
 	cmp r3, #8
 	blt .L020019d8
-	bl func_0203ede0
-	bl func_0203edf4
+	bl Game_ClearRacePoints
+	bl Game_ClearTrophyScores
 	ldr r0, data_02001b10 @ =0x020d3564
 	movs r1, #0
 	str r1, [r0]
@@ -1895,7 +1895,7 @@ MpHostPage_Update: @ 0x020017c0
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq .L02001b60
-	bl func_0200a6a0
+	bl WifiSession_IsHostMatchBusy
 	ldr r1, data_02001b2c @ =0x0000491c
 	ldr r2, [r4, r1]
 	cmp r0, r2
@@ -1904,7 +1904,7 @@ MpHostPage_Update: @ 0x020017c0
 	cmp r0, #0
 	ldr r0, [r4, #0x10]
 	beq .L02001b34
-	bl func_020159a4
+	bl BgScreen_ClearPanel
 	ldr r0, [r4, #0x10]
 	ldr r2, data_02001af0 @ =0x00004918
 	str r0, [sp]
@@ -1915,7 +1915,7 @@ MpHostPage_Update: @ 0x020017c0
 	ldr r2, [r2, #0x54]
 	movs r3, #0x28
 	adds r2, #0x20
-	bl func_020158d4
+	bl BgScreen_DrawPanelBox
 	movs r0, #1
 	lsls r0, r0, #0x1a
 	movs r1, #0x1f
@@ -1982,7 +1982,7 @@ data_02001b2c: @ 0x02001b2c
 data_02001b30: @ 0x02001b30
 	.word 0xffffe0ff
 .L02001b34:
-	bl func_020159a4
+	bl BgScreen_ClearPanel
 	movs r0, #1
 	lsls r0, r0, #0x1a
 	movs r1, #0x1f
@@ -2011,7 +2011,7 @@ data_02001b30: @ 0x02001b30
 	cmp r1, #0x3c
 	bls .L02001c3e
 	str r2, [r4, r0]
-	bl func_020093d8
+	bl Net_GetPlayerMask
 	cmp r0, #0
 	beq .L02001c3e
 	ldr r1, data_02001e8c @ =0x020d432c
@@ -2034,8 +2034,8 @@ data_02001b30: @ 0x02001b30
 	movs r1, #0x40
 	bl Sprite_SetFlags
 	ldr r0, [r4, #0x10]
-	bl func_020159a4
-	bl func_02009548
+	bl BgScreen_ClearPanel
+	bl Net_CloseEntry
 	ldr r1, data_02001e9c @ =0x000007c8
 	adds r0, r4, #0
 	movs r2, #1
@@ -2049,7 +2049,7 @@ data_02001b30: @ 0x02001b30
 	bl sym_020f3a0c
 	ldr r0, data_02001e94 @ =0x027e0bc0
 	ldr r0, [r0]
-	bl func_0200d318
+	bl LinkManager_SendSyncReady
 	adds r0, r4, #0
 	bl sym_020f3d54
 .L02001bd4:
@@ -2061,7 +2061,7 @@ data_02001b30: @ 0x02001b30
 	bl sym_0213053c
 	tst r0, r6
 	beq .L02001bf4
-	bl func_020093d8
+	bl Net_GetPlayerMask
 	mvns r0, r0
 	tst r0, r6
 	beq .L02001bf4
@@ -2100,7 +2100,7 @@ data_02001b30: @ 0x02001b30
 	ldr r0, data_02001e94 @ =0x027e0bc0
 	movs r1, #1
 	ldr r0, [r0]
-	bl func_0200d3cc
+	bl LinkManager_IsSyncDone
 	cmp r0, #0
 	bne .L02001c40
 .L02001c3e:
@@ -2124,7 +2124,7 @@ data_02001b30: @ 0x02001b30
 	ldr r1, data_02001eac @ =0x020d3b5c
 	movs r0, #1
 	ldrh r1, [r1, #0x34]
-	bl func_02040e1c
+	bl Save_ReadEntry
 	adds r7, r0, #0
 	beq .L02001c9c
 	adds r5, r7, #0
@@ -2144,7 +2144,7 @@ data_02001b30: @ 0x02001b30
 	movs r1, #0
 	str r1, [r4, r0]
 	adds r0, r7, #0
-	bl func_0200364c
+	bl SaveRecord_GetHeader
 	bl Heap_Free
 	b .L02001ca4
 .L02001c9c:
@@ -2154,7 +2154,7 @@ data_02001b30: @ 0x02001b30
 	str r1, [r4, r0]
 .L02001ca4:
 	add r0, sp, #0x3c
-	bl func_0200a828
+	bl Wifi_CreateExchangeToken
 	cmp r0, #0
 	beq .L02001cda
 	bl Net_GetLocalPlayerIdUnchecked
@@ -2181,7 +2181,7 @@ data_02001b30: @ 0x02001b30
 	ldr r0, data_02001e94 @ =0x027e0bc0
 	movs r1, #0xa
 	ldr r0, [r0]
-	bl func_0200d304
+	bl LinkManager_BeginSync
 .L02001ce8:
 	ldr r0, data_02001eb8 @ =0x00004924
 	movs r5, #0
@@ -2195,7 +2195,7 @@ data_02001b30: @ 0x02001b30
 	bl sym_0213053c
 	tst r0, r6
 	beq .L02001d10
-	bl func_020093d8
+	bl Net_GetPlayerMask
 	mvns r0, r0
 	tst r0, r6
 	beq .L02001d10
@@ -2205,7 +2205,7 @@ data_02001b30: @ 0x02001b30
 	adds3 r5, r5, 1
 	cmp r5, #8
 	blt .L02001cf4
-	bl func_02040d08
+	bl Save_IsBusy
 	cmp r0, #0
 	bne .L02001d98
 	movs r5, #0
@@ -2237,7 +2237,7 @@ data_02001b30: @ 0x02001b30
 	adds r1, r0, #0
 	add r3, sp, #0x10
 	str r2, [sp, #0x10]
-	bl func_020156c0
+	bl SpriteData_CreateSingleObj
 	str r0, [sp, #0xc]
 	ldr r0, data_02001eb0 @ =0x00004928
 	movs r2, #2
@@ -2259,7 +2259,7 @@ data_02001b30: @ 0x02001b30
 	movs r0, #1
 	lsls r2, r2, #4
 	lsrs r3, r3, #0x10
-	bl func_02040e34
+	bl Save_BeginWriteEntry
 	ldr r0, data_02001ebc @ =0x00005928
 	movs r1, #0
 	str r1, [r7, r0]
@@ -2368,7 +2368,7 @@ data_02001b30: @ 0x02001b30
 	bge .L02001e62
 	movs r6, #0
 .L02001e62:
-	bl func_02040d08
+	bl Save_IsBusy
 	cmp r0, #0
 	bne .L02001ee8
 	ldr r0, data_02001eb4 @ =0x00005948
@@ -2431,16 +2431,16 @@ data_02001ed4: @ 0x02001ed4
 	ldrb r1, [r0, r1]
 	cmp r1, #0
 	bne .L02001ee8
-	bl func_0200d318
-	bl func_02040da0
+	bl LinkManager_SendSyncReady
+	bl Save_RequestWriteSystem
 .L02001ee8:
-	bl func_02040d08
+	bl Save_IsBusy
 	cmp r0, #0
 	bne .L02001f6e
 	ldr r0, data_02001f74 @ =0x027e0bc0
 	movs r1, #1
 	ldr r0, [r0]
-	bl func_0200d3cc
+	bl LinkManager_IsSyncDone
 	cmp r0, #0
 	beq .L02001f6e
 	ldr r0, data_02001f78 @ =0x0000490c
@@ -2469,13 +2469,13 @@ data_02001ed4: @ 0x02001ed4
 	ldr r0, data_02001f7c @ =0x00004908
 	movs r1, #1
 	strb r1, [r4, r0]
-	bl func_02009364
+	bl Net_Reset
 .L02001f34:
 	ldr r0, data_02001f80 @ =0x027e0b9c
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq .L02001f4c
-	bl func_02009398
+	bl Net_IsHost
 	cmp r0, #0
 	bne .L02001f4c
 	ldr r0, data_02001f78 @ =0x0000490c
@@ -2487,10 +2487,10 @@ data_02001ed4: @ 0x02001ed4
 	ldrb r0, [r0]
 	cmp r0, #0
 	bne .L02001f60
-	bl func_02009378
+	bl Net_IsIdle
 	cmp r0, #0
 	beq .L02001f60
-	bl func_0200932c
+	bl Net_Shutdown
 .L02001f60:
 	bl Net_IsConnected
 	cmp r0, #0
@@ -2571,7 +2571,7 @@ MpHostPage_Callback1: @ 0x02001f84
 	adds r0, r5, #4
 	add r1, sp, #8
 	add r2, sp, #4
-	bl func_0200a89c
+	bl Wifi_AddFriend
 	cmp r0, #0
 
 	thumb_func_start func_02002000
@@ -2655,8 +2655,8 @@ data_0200208c: @ 0x0200208c
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020020fe
-func_020020fe: @ 0x020020fe
+	thumb_func_start Padding_020020fe
+Padding_020020fe: @ 0x020020fe
 	movs r0, r0
 	movs r0, r0
 	movs r0, r0
@@ -4586,8 +4586,8 @@ NitroMain: @ 0x02003000
 data_02003004: @ 0x02003004
 	.word Game_Init
 
-	thumb_func_start func_02003008
-func_02003008: @ 0x02003008
+	thumb_func_start SaveFS_Mount
+SaveFS_Mount: @ 0x02003008
 	push {r3, r4, r5, lr}
 	movs r0, #1
 	ldr r1, data_02003128 @ =0x0003f104
@@ -4657,17 +4657,17 @@ func_02003008: @ 0x02003008
 	movs r0, #0
 	ldr r2, [r2]
 	adds r1, r5, #0
-	bl func_02003b74
+	bl SaveFS_CardRead
 	cmp r0, #0
 	bne .L020030a6
-	bl func_02003b44
+	bl SaveFS_GetCardResult
 	ldr r1, data_0200312c @ =0x020a0fc0
 	str r0, [r1, #0xc]
 	b .L020030fe
 .L020030a6:
 	ldr r1, data_02003138 @ =0x02094a04
 	adds r0, r5, #0
-	bl func_02003c4c
+	bl Str_Compare
 	cmp r0, #0
 	beq .L020030f2
 	movs r3, #0
@@ -4683,17 +4683,17 @@ func_02003008: @ 0x02003008
 	blo .L020030ba
 	ldr r1, data_02003138 @ =0x02094a04
 	adds r0, r5, #0
-	bl func_02003c9c
+	bl Str_Copy
 	ldr r0, data_0200313c @ =0x494b5245
 	ldr r2, data_0200312c @ =0x020a0fc0
 	str r0, [r5, #8]
 	ldr r2, [r2]
 	movs r0, #0
 	adds r1, r5, #0
-	bl func_02003b90
+	bl SaveFS_CardWrite
 	cmp r0, #0
 	bne .L020030ea
-	bl func_02003b44
+	bl SaveFS_GetCardResult
 	ldr r1, data_0200312c @ =0x020a0fc0
 	str r0, [r1, #0xc]
 	b .L020030fe
@@ -4744,8 +4744,8 @@ data_02003138: @ 0x02003138
 data_0200313c: @ 0x0200313c
 	.word 0x494b5245
 
-	thumb_func_start func_02003140
-func_02003140: @ 0x02003140
+	thumb_func_start SaveFS_Repair
+SaveFS_Repair: @ 0x02003140
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	ldr r0, data_02003264 @ =0x020a0fc0
@@ -4757,7 +4757,7 @@ func_02003140: @ 0x02003140
 	str r0, [sp, #8]
 .L02003152:
 	ldr r0, [sp, #8]
-	bl func_020037c8
+	bl SaveDir_Load
 	adds r4, r0, #0
 	movs r0, #0
 	str r0, [sp, #4]
@@ -4776,7 +4776,7 @@ func_02003140: @ 0x02003140
 	adds r0, #0xc
 	movs r1, #0x14
 	adds r6, r7, #0
-	bl func_0200391c
+	bl Checksum16_Verify
 	cmp r0, #0
 	bne .L02003184
 	movs r6, #1
@@ -4786,7 +4786,7 @@ func_02003140: @ 0x02003140
 	ldr r1, [sp, #4]
 	adds r0, r4, #0
 	add r2, sp, #0x14
-	bl func_02003ce4
+	bl SaveDir_ReadRecord
 	cmp r0, #0
 	bne .L0200319a
 	movs r6, #1
@@ -4805,7 +4805,7 @@ func_02003140: @ 0x02003140
 	ldrh r1, [r5, #0x10]
 	adds r0, r4, #0
 	adds r2, r5, #0
-	bl func_02003db0
+	bl SaveDir_FindOtherById
 	adds r1, r0, #0
 	movs r0, #0
 	mvns r0, r0
@@ -4813,7 +4813,7 @@ func_02003140: @ 0x02003140
 	beq .L020031e6
 	adds r0, r4, #0
 	movs r2, #0
-	bl func_02003ce4
+	bl SaveDir_ReadRecord
 	cmp r0, #0
 	beq .L020031e6
 	ldr r2, [r5, #4]
@@ -4844,7 +4844,7 @@ func_02003140: @ 0x02003140
 	add r1, sp, #0x10
 	adds r0, #0x10
 	movs r2, #4
-	bl func_02003b90
+	bl SaveFS_CardWrite
 	adds r6, r0, #0
 	lsls r0, r5, #0x10
 	lsrs r0, r0, #0x10
@@ -4854,7 +4854,7 @@ func_02003140: @ 0x02003140
 	blx OS_ReleaseLockID
 	cmp r6, #0
 	bne .L0200322a
-	bl func_02003b44
+	bl SaveFS_GetCardResult
 	ldr r1, data_02003264 @ =0x020a0fc0
 	str r0, [r1, #0xc]
 	b .L0200324c
@@ -4870,7 +4870,7 @@ func_02003140: @ 0x02003140
 	blo .L02003168
 .L0200323c:
 	adds r0, r4, #0
-	bl func_02003900
+	bl SaveDir_Free
 	ldr r0, [sp, #8]
 	adds3 r0, r0, 1
 	str r0, [sp, #8]
@@ -4892,8 +4892,8 @@ func_02003140: @ 0x02003140
 data_02003264: @ 0x02003264
 	.word 0x020a0fc0
 
-	thumb_func_start func_02003268
-func_02003268: @ 0x02003268
+	thumb_func_start SaveFS_GetStatus
+SaveFS_GetStatus: @ 0x02003268
 	ldr r0, data_02003270 @ =0x020a0fc0
 	ldr r0, [r0, #0xc]
 	bx lr
@@ -4901,13 +4901,13 @@ func_02003268: @ 0x02003268
 data_02003270: @ 0x02003270
 	.word 0x020a0fc0
 
-	thumb_func_start func_02003274
-func_02003274: @ 0x02003274
+	thumb_func_start SaveFS_ReturnTrue
+SaveFS_ReturnTrue: @ 0x02003274
 	movs r0, #1
 	bx lr
 
-	thumb_func_start func_02003278
-func_02003278: @ 0x02003278
+	thumb_func_start SaveFS_BeginWriteRecord
+SaveFS_BeginWriteRecord: @ 0x02003278
 	push {r3, r4, r5, r6, r7, lr}
 	str r0, [sp]
 	adds r5, r1, #0
@@ -4916,7 +4916,7 @@ func_02003278: @ 0x02003278
 	adds r6, r2, #0
 	adds r7, r3, #0
 	str r1, [r0, #0xc]
-	bl func_020032dc
+	bl SaveJob_Alloc
 	adds r4, r0, #0
 	cmp r6, #0
 	bne .L0200329a
@@ -4931,17 +4931,17 @@ func_02003278: @ 0x02003278
 	movs r1, #0x14
 	str r0, [r5, #0xc]
 	adds r0, r5, #4
-	bl func_02003930
+	bl Checksum16
 	strh r0, [r5, #2]
 	movs r0, #0
 	str r0, [r4, #0x24]
 	str r0, [r4, #0x20]
 	ldr r0, [sp]
-	bl func_0205f1f4
+	bl SaveFS_FindFreeSlotChecked
 	adds r1, r5, #0
 	adds r2, r6, #0
 	adds r3, r4, #0
-	bl func_0200333c
+	bl SaveJob_QueueRecord
 	cmp r0, #0
 	beq .L020032ce
 	ldr r0, [r4]
@@ -4950,14 +4950,14 @@ func_02003278: @ 0x02003278
 	pop {r3, r4, r5, r6, r7, pc}
 .L020032ce:
 	adds r0, r4, #0
-	bl func_0200397c
+	bl SaveJob_Free
 	movs r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 data_020032d8: @ 0x020032d8
 	.word 0x020a0fc0
 
-	thumb_func_start func_020032dc
-func_020032dc: @ 0x020032dc
+	thumb_func_start SaveJob_Alloc
+SaveJob_Alloc: @ 0x020032dc
 	push {r4, lr}
 	movs r0, #0x4c
 	movs r1, #8
@@ -5002,14 +5002,14 @@ func_020032dc: @ 0x020032dc
 	pop {r4, pc}
 .L0200332e:
 	adds r0, r4, #0
-	bl func_0200397c
+	bl SaveJob_Free
 	movs r0, #0
 	pop {r4, pc}
 data_02003338: @ 0x02003338
 	.word 0x020a0fc0
 
-	thumb_func_start func_0200333c
-func_0200333c: @ 0x0200333c
+	thumb_func_start SaveJob_QueueRecord
+SaveJob_QueueRecord: @ 0x0200333c
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r1, #0
@@ -5022,14 +5022,14 @@ func_0200333c: @ 0x0200333c
 	movs r0, #0
 	pop {r4, r5, r6, pc}
 .L02003352:
-	bl func_020039bc
+	bl SaveJob_AddWrite
 	cmp r0, #0
 	bne .L0200335e
 	movs r0, #0
 	pop {r4, r5, r6, pc}
 .L0200335e:
 	adds r0, r4, #0
-	bl func_02003a2c
+	bl SaveJob_AddFlush
 	cmp r0, #0
 	bne .L0200336c
 	movs r0, #0
@@ -5039,14 +5039,14 @@ func_0200333c: @ 0x0200333c
 	adds r1, r6, #0
 	movs r2, #0x18
 	adds r3, r4, #0
-	bl func_020039bc
+	bl SaveJob_AddWrite
 	cmp r0, #0
 	bne .L02003380
 	movs r0, #0
 	pop {r4, r5, r6, pc}
 .L02003380:
 	adds r0, r4, #0
-	bl func_02003a00
+	bl SaveJob_AddFinish
 	cmp r0, #0
 	beq .L0200338e
 	movs r0, #1
@@ -5058,8 +5058,8 @@ func_0200333c: @ 0x0200333c
 data_02003394: @ 0x02003394
 	.word 0x020a0fc0
 
-	thumb_func_start func_02003398
-func_02003398: @ 0x02003398
+	thumb_func_start SaveJob_StepCopy
+SaveJob_StepCopy: @ 0x02003398
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -5075,7 +5075,7 @@ func_02003398: @ 0x02003398
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 .L020033b6:
-	bl func_02003b44
+	bl SaveFS_GetCardResult
 	cmp r0, #2
 	beq .L020033c8
 	ldr r1, data_020034c4 @ =0x020a0fc0
@@ -5101,10 +5101,10 @@ func_02003398: @ 0x02003398
 	str r0, [r5, #0x28]
 	ldr r1, [r5, #0x34]
 	ldr r2, [r2]
-	bl func_02003b74
+	bl SaveFS_CardRead
 	cmp r0, #0
 	bne .L020033fe
-	bl func_02003b44
+	bl SaveFS_GetCardResult
 	ldr r1, data_020034c4 @ =0x020a0fc0
 	add sp, #8
 	str r0, [r1, #0xc]
@@ -5141,10 +5141,10 @@ func_02003398: @ 0x02003398
 	str r0, [r5, #0x28]
 	ldr r1, [r5, #0x34]
 	ldr r2, [r2]
-	bl func_02003b74
+	bl SaveFS_CardRead
 	cmp r0, #0
 	bne .L02003466
-	bl func_02003b44
+	bl SaveFS_GetCardResult
 	ldr r1, data_020034c4 @ =0x020a0fc0
 	add sp, #8
 	str r0, [r1, #0xc]
@@ -5156,7 +5156,7 @@ func_02003398: @ 0x02003398
 	ldr r1, [r5, #0x34]
 	ldr r2, [r2]
 	adds r3, r5, #0
-	bl func_02003b18
+	bl SaveJob_WritePageAsync
 	ldr r1, data_020034c4 @ =0x020a0fc0
 	movs r0, #1
 	str r0, [r1, #0xc]
@@ -5215,8 +5215,8 @@ func_02003398: @ 0x02003398
 data_020034c4: @ 0x020034c4
 	.word 0x020a0fc0
 
-	thumb_func_start func_020034c8
-func_020034c8: @ 0x020034c8
+	thumb_func_start SaveJob_Update
+SaveJob_Update: @ 0x020034c8
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r4, [r5]
@@ -5239,7 +5239,7 @@ func_020034c8: @ 0x020034c8
 	beq .L0200354a
 .L020034f2:
 	adds r0, r4, #0
-	bl func_02003398
+	bl SaveJob_StepCopy
 	cmp r0, #0
 	bne .L02003528
 	ldr r0, data_020035c0 @ =0x020a0fc0
@@ -5259,7 +5259,7 @@ func_020034c8: @ 0x020034c8
 	.short 0x0008 @ case 4 -> .L0200351a
 .L0200351a:
 	adds r0, r4, #0
-	bl func_0200397c
+	bl SaveJob_Free
 	movs r0, #0
 	pop {r3, r4, r5, r6, r7, pc}
 .L02003524:
@@ -5278,7 +5278,7 @@ func_020034c8: @ 0x020034c8
 	cmp r1, r0
 	bne .L0200354a
 	adds r0, r4, #0
-	bl func_0200397c
+	bl SaveJob_Free
 	movs r0, #0
 	str r0, [r5]
 	movs r0, #1
@@ -5311,14 +5311,14 @@ func_020034c8: @ 0x020034c8
 	ldr r1, [r2, #4]
 	ldr r2, [r2, #0xc]
 	adds r3, r4, #0
-	bl func_02003aec
+	bl SaveJob_StartCopy
 	b .L020035ae
 .L02003582:
 	ldr r0, [r4, #0x28]
 	ldr r1, [r4, #0x34]
 	ldr r2, [r7]
 	adds r3, r4, #0
-	bl func_02003b18
+	bl SaveJob_WritePageAsync
 	b .L020035ae
 .L02003590:
 	ldr r0, [r4, #0x48]
@@ -5335,7 +5335,7 @@ func_020034c8: @ 0x020034c8
 	ldr r1, [r4, #0x34]
 	ldr r2, [r7]
 	adds r3, r4, #0
-	bl func_02003b18
+	bl SaveJob_WritePageAsync
 .L020035ae:
 	ldr r0, [r4, #0x30]
 	cmp r0, #0
@@ -5350,21 +5350,21 @@ func_020034c8: @ 0x020034c8
 data_020035c0: @ 0x020035c0
 	.word 0x020a0fc0
 
-	thumb_func_start func_020035c4
-func_020035c4: @ 0x020035c4
+	thumb_func_start SaveFS_BeginDeleteRecord
+SaveFS_BeginDeleteRecord: @ 0x020035c4
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_020035f8 @ =0x020a0fc0
 	movs r1, #2
 	str r1, [r0, #0xc]
-	bl func_020032dc
+	bl SaveJob_Alloc
 	adds r4, r0, #0
 	movs r0, #0
 	str r0, [r4, #0x24]
 	str r0, [r4, #0x20]
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_020035fc
+	bl SaveJob_QueueDelete
 	cmp r0, #0
 	beq .L020035ee
 	ldr r0, [r4]
@@ -5373,14 +5373,14 @@ func_020035c4: @ 0x020035c4
 	pop {r3, r4, r5, pc}
 .L020035ee:
 	adds r0, r4, #0
-	bl func_0200397c
+	bl SaveJob_Free
 	movs r0, #0
 	pop {r3, r4, r5, pc}
 data_020035f8: @ 0x020035f8
 	.word 0x020a0fc0
 
-	thumb_func_start func_020035fc
-func_020035fc: @ 0x020035fc
+	thumb_func_start SaveJob_QueueDelete
+SaveJob_QueueDelete: @ 0x020035fc
 	push {r4, lr}
 	ldr r0, [r0]
 	adds r4, r1, #0
@@ -5388,21 +5388,21 @@ func_020035fc: @ 0x020035fc
 	adds r0, #0x10
 	movs r2, #4
 	adds r3, r4, #0
-	bl func_020039bc
+	bl SaveJob_AddWrite
 	cmp r0, #0
 	bne .L02003616
 	movs r0, #0
 	pop {r4, pc}
 .L02003616:
 	adds r0, r4, #0
-	bl func_02003a2c
+	bl SaveJob_AddFlush
 	cmp r0, #0
 	bne .L02003624
 	movs r0, #0
 	pop {r4, pc}
 .L02003624:
 	adds r0, r4, #0
-	bl func_02003a00
+	bl SaveJob_AddFinish
 	cmp r0, #0
 	bne .L02003638
 	ldr r0, data_02003640 @ =0x020a0fc0
@@ -5418,20 +5418,20 @@ data_0200363c: @ 0x0200363c
 data_02003640: @ 0x02003640
 	.word 0x020a0fc0
 
-	thumb_func_start func_02003644
-func_02003644: @ 0x02003644
+	thumb_func_start thunk_SaveJob_Update
+thunk_SaveJob_Update: @ 0x02003644
 	ldr r3, data_02003648 @ =0x020034c9
 	bx r3
 data_02003648: @ 0x02003648
-	.word func_020034c8
+	.word SaveJob_Update
 
-	thumb_func_start func_0200364c
-func_0200364c: @ 0x0200364c
+	thumb_func_start SaveRecord_GetHeader
+SaveRecord_GetHeader: @ 0x0200364c
 	subs r0, #0x18
 	bx lr
 
-	thumb_func_start func_02003650
-func_02003650: @ 0x02003650
+	thumb_func_start SaveFS_ReadAt
+SaveFS_ReadAt: @ 0x02003650
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r7, r1, #0
@@ -5447,10 +5447,10 @@ func_02003650: @ 0x02003650
 	adds r0, r6, #0
 	adds r1, r5, #0
 	adds r2, r7, #0
-	bl func_02003b74
+	bl SaveFS_CardRead
 	cmp r0, #0
 	bne .L02003682
-	bl func_02003b44
+	bl SaveFS_GetCardResult
 	ldr r1, data_020036a0 @ =0x020a0fc0
 	str r0, [r1, #0xc]
 .L02003682:
@@ -5471,8 +5471,8 @@ func_02003650: @ 0x02003650
 data_020036a0: @ 0x020036a0
 	.word 0x020a0fc0
 
-	thumb_func_start func_020036a4
-func_020036a4: @ 0x020036a4
+	thumb_func_start SaveJob_GetProgress
+SaveJob_GetProgress: @ 0x020036a4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020036c4 @ =0x020a0fc0
@@ -5490,8 +5490,8 @@ func_020036a4: @ 0x020036a4
 data_020036c4: @ 0x020036c4
 	.word 0x020a0fc0
 
-	thumb_func_start func_020036c8
-func_020036c8: @ 0x020036c8
+	thumb_func_start SaveRecord_Pack
+SaveRecord_Pack: @ 0x020036c8
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r2, #0
 	adds r5, r0, #0
@@ -5523,8 +5523,8 @@ func_020036c8: @ 0x020036c8
 data_02003704: @ 0x02003704
 	.word 0x020a0fc0
 
-	thumb_func_start func_02003708
-func_02003708: @ 0x02003708
+	thumb_func_start SaveFS_GetTypeLayout
+SaveFS_GetTypeLayout: @ 0x02003708
 	cmp r0, #8
 	bhi .L020037ac
 	adds r0, r0, r0
@@ -5632,8 +5632,8 @@ data_020037c0: @ 0x020037c0
 data_020037c4: @ 0x020037c4
 	.word 0x00000818
 
-	thumb_func_start func_020037c8
-func_020037c8: @ 0x020037c8
+	thumb_func_start SaveDir_Load
+SaveDir_Load: @ 0x020037c8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	adds r4, r0, #0
@@ -5653,7 +5653,7 @@ func_020037c8: @ 0x020037c8
 	add r1, sp, #8
 	add r2, sp, #4
 	add r3, sp, #0
-	bl func_02003708
+	bl SaveFS_GetTypeLayout
 	str r4, [r5]
 	movs r0, #0
 	str r0, [r5, #4]
@@ -5674,7 +5674,7 @@ func_020037c8: @ 0x020037c8
 .L02003816:
 	movs r1, #0x18
 	add r2, sp, #0xc
-	bl func_0205f1b8
+	bl SaveFS_ReadAtChecked
 	adds r2, r0, #0
 	ldr r1, [r2, #0xc]
 	ldr r0, [r7, #0x28]
@@ -5735,14 +5735,14 @@ func_020037c8: @ 0x020037c8
 data_0200388c: @ 0x0200388c
 	.word 0x020a0fc0
 
-	thumb_func_start func_02003890
-func_02003890: @ 0x02003890
+	thumb_func_start SaveFS_FindFreeSlot
+SaveFS_FindFreeSlot: @ 0x02003890
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	add r1, sp, #8
 	add r2, sp, #4
 	add r3, sp, #0
-	bl func_02003708
+	bl SaveFS_GetTypeLayout
 	ldr r0, [sp]
 	movs r5, #0
 	cmp r0, #0
@@ -5755,7 +5755,7 @@ func_02003890: @ 0x02003890
 .L020038b0:
 	adds r1, r7, #0
 	add r2, sp, #0xc
-	bl func_0205f1b8
+	bl SaveFS_ReadAtChecked
 	ldr r2, [r0, #0xc]
 	ldr r1, [r4, #0x28]
 	cmp r2, r1
@@ -5786,10 +5786,10 @@ func_02003890: @ 0x02003890
 data_020038e8: @ 0x020038e8
 	.word 0x020a0fc0
 
-	thumb_func_start func_020038ec
-func_020038ec: @ 0x020038ec
+	thumb_func_start SaveFS_ResetCache
+SaveFS_ResetCache: @ 0x020038ec
 	push {r3, lr}
-	bl func_02003948
+	bl SaveFS_FreeCacheBuffers
 	ldr r0, data_020038fc @ =0x020a0fc0
 	movs r1, #0
 	str r1, [r0, #8]
@@ -5798,8 +5798,8 @@ func_020038ec: @ 0x020038ec
 data_020038fc: @ 0x020038fc
 	.word 0x020a0fc0
 
-	thumb_func_start func_02003900
-func_02003900: @ 0x02003900
+	thumb_func_start SaveDir_Free
+SaveDir_Free: @ 0x02003900
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -5814,11 +5814,11 @@ func_02003900: @ 0x02003900
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200391c
-func_0200391c: @ 0x0200391c
+	thumb_func_start Checksum16_Verify
+Checksum16_Verify: @ 0x0200391c
 	push {r4, lr}
 	adds r4, r2, #0
-	bl func_02003930
+	bl Checksum16
 	cmp r4, r0
 	bne .L0200392c
 	movs r0, #1
@@ -5827,8 +5827,8 @@ func_0200391c: @ 0x0200391c
 	movs r0, #0
 	pop {r4, pc}
 
-	thumb_func_start func_02003930
-func_02003930: @ 0x02003930
+	thumb_func_start Checksum16
+Checksum16: @ 0x02003930
 	movs r3, #0
 	cmp r1, #0
 	beq .L02003944
@@ -5844,8 +5844,8 @@ func_02003930: @ 0x02003930
 	adds r0, r3, #0
 	bx lr
 
-	thumb_func_start func_02003948
-func_02003948: @ 0x02003948
+	thumb_func_start SaveFS_FreeCacheBuffers
+SaveFS_FreeCacheBuffers: @ 0x02003948
 	push {r3, lr}
 	ldr r0, data_02003978 @ =0x020a0fc0
 	ldr r0, [r0, #0x1c]
@@ -5873,8 +5873,8 @@ func_02003948: @ 0x02003948
 data_02003978: @ 0x02003978
 	.word 0x020a0fc0
 
-	thumb_func_start func_0200397c
-func_0200397c: @ 0x0200397c
+	thumb_func_start SaveJob_Free
+SaveJob_Free: @ 0x0200397c
 	push {r4, lr}
 	adds r4, r0, #0
 	beq .L020039b8
@@ -5907,15 +5907,15 @@ func_0200397c: @ 0x0200397c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_020039bc
-func_020039bc: @ 0x020039bc
+	thumb_func_start SaveJob_AddWrite
+SaveJob_AddWrite: @ 0x020039bc
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r3, #0
 	adds r6, r0, #0
 	adds r0, r4, #0
 	adds r7, r1, #0
 	adds r5, r2, #0
-	bl func_02003a58
+	bl SaveJob_ReserveOp
 	cmp r0, #0
 	bne .L020039d4
 	movs r0, #0
@@ -5944,11 +5944,11 @@ func_020039bc: @ 0x020039bc
 	movs r0, #1
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02003a00
-func_02003a00: @ 0x02003a00
+	thumb_func_start SaveJob_AddFinish
+SaveJob_AddFinish: @ 0x02003a00
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02003a58
+	bl SaveJob_ReserveOp
 	cmp r0, #0
 	bne .L02003a10
 	movs r0, #0
@@ -5969,11 +5969,11 @@ func_02003a00: @ 0x02003a00
 	movs r0, #1
 	pop {r4, pc}
 
-	thumb_func_start func_02003a2c
-func_02003a2c: @ 0x02003a2c
+	thumb_func_start SaveJob_AddFlush
+SaveJob_AddFlush: @ 0x02003a2c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02003a58
+	bl SaveJob_ReserveOp
 	cmp r0, #0
 	bne .L02003a3c
 	movs r0, #0
@@ -5994,8 +5994,8 @@ func_02003a2c: @ 0x02003a2c
 	movs r0, #1
 	pop {r4, pc}
 
-	thumb_func_start func_02003a58
-func_02003a58: @ 0x02003a58
+	thumb_func_start SaveJob_ReserveOp
+SaveJob_ReserveOp: @ 0x02003a58
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r0, [r6]
@@ -6074,8 +6074,8 @@ func_02003a58: @ 0x02003a58
 data_02003ae8: @ 0x02003ae8
 	.word 0x020a0fc0
 
-	thumb_func_start func_02003aec
-func_02003aec: @ 0x02003aec
+	thumb_func_start SaveJob_StartCopy
+SaveJob_StartCopy: @ 0x02003aec
 	str r0, [r3, #0x10]
 	ldr r0, data_02003b10 @ =0x020a0fc0
 	str r2, [r3, #0x14]
@@ -6097,10 +6097,10 @@ func_02003aec: @ 0x02003aec
 data_02003b10: @ 0x02003b10
 	.word 0x020a0fc0
 data_02003b14: @ 0x02003b14
-	.word func_02003398
+	.word SaveJob_StepCopy
 
-	thumb_func_start func_02003b18
-func_02003b18: @ 0x02003b18
+	thumb_func_start SaveJob_WritePageAsync
+SaveJob_WritePageAsync: @ 0x02003b18
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r4, r3, #0
@@ -6123,8 +6123,8 @@ func_02003b18: @ 0x02003b18
 	add sp, #0x14
 	pop {r4, r5, pc}
 
-	thumb_func_start func_02003b44
-func_02003b44: @ 0x02003b44
+	thumb_func_start SaveFS_GetCardResult
+SaveFS_GetCardResult: @ 0x02003b44
 	push {r3, lr}
 	bl CARD_GetResultCode
 	cmp r0, #5
@@ -6152,8 +6152,8 @@ func_02003b44: @ 0x02003b44
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02003b74
-func_02003b74: @ 0x02003b74
+	thumb_func_start SaveFS_CardRead
+SaveFS_CardRead: @ 0x02003b74
 	push {r3, r4, lr}
 	sub sp, #0x14
 	movs r3, #0
@@ -6168,8 +6168,8 @@ func_02003b74: @ 0x02003b74
 	add sp, #0x14
 	pop {r3, r4, pc}
 
-	thumb_func_start func_02003b90
-func_02003b90: @ 0x02003b90
+	thumb_func_start SaveFS_CardWrite
+SaveFS_CardWrite: @ 0x02003b90
 	push {r3, r4, lr}
 	sub sp, #0x14
 	movs r3, #0
@@ -6188,8 +6188,8 @@ func_02003b90: @ 0x02003b90
 	add sp, #0x14
 	pop {r3, r4, pc}
 
-	thumb_func_start func_02003bb4
-func_02003bb4: @ 0x02003bb4
+	thumb_func_start SaveFS_EraseAll
+SaveFS_EraseAll: @ 0x02003bb4
 	push {r4, lr}
 	sub sp, #0x100
 	ldr r0, data_02003c44 @ =0x020a0fc0
@@ -6213,10 +6213,10 @@ func_02003bb4: @ 0x02003bb4
 	movs r0, #0
 	ldr r2, [r2]
 	add r1, sp, #0
-	bl func_02003b74
+	bl SaveFS_CardRead
 	cmp r0, #0
 	bne .L02003bf8
-	bl func_02003b44
+	bl SaveFS_GetCardResult
 	ldr r1, data_02003c44 @ =0x020a0fc0
 	str r0, [r1, #0xc]
 	b .L02003c20
@@ -6229,10 +6229,10 @@ func_02003bb4: @ 0x02003bb4
 	str r0, [sp, #8]
 	ldr r2, [r2]
 	movs r0, #0
-	bl func_02003b90
+	bl SaveFS_CardWrite
 	cmp r0, #0
 	bne .L02003c1a
-	bl func_02003b44
+	bl SaveFS_GetCardResult
 	ldr r1, data_02003c44 @ =0x020a0fc0
 	str r0, [r1, #0xc]
 	b .L02003c20
@@ -6263,8 +6263,8 @@ data_02003c44: @ 0x02003c44
 data_02003c48: @ 0x02003c48
 	.word 0x00001202
 
-	thumb_func_start func_02003c4c
-func_02003c4c: @ 0x02003c4c
+	thumb_func_start Str_Compare
+Str_Compare: @ 0x02003c4c
 	push {r3, r4}
 	movs r4, #0
 	b .L02003c58
@@ -6314,8 +6314,8 @@ func_02003c4c: @ 0x02003c4c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02003c9c
-func_02003c9c: @ 0x02003c9c
+	thumb_func_start Str_Copy
+Str_Copy: @ 0x02003c9c
 	push {r4, r5}
 	movs r3, #0
 	ldrsb r3, [r1, r3]
@@ -6339,24 +6339,24 @@ func_02003c9c: @ 0x02003c9c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02003cc4
-func_02003cc4: @ 0x02003cc4
+	thumb_func_start SaveFS_LoadRecordAt
+SaveFS_LoadRecordAt: @ 0x02003cc4
 	push {r4, r5, r6, lr}
 	adds r5, r1, #0
 	adds r4, r2, #0
-	bl func_0205f1e0
+	bl SaveDir_LoadChecked
 	adds r6, r0, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_0205f208
+	bl SaveDir_ReadRecordChecked
 	adds r4, r0, #0
 	adds r0, r6, #0
-	bl func_02003900
+	bl SaveDir_Free
 	adds r0, r4, #0
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_02003ce4
-func_02003ce4: @ 0x02003ce4
+	thumb_func_start SaveDir_ReadRecord
+SaveDir_ReadRecord: @ 0x02003ce4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -6369,7 +6369,7 @@ func_02003ce4: @ 0x02003ce4
 	str r0, [sp, #0xc]
 	ldr r0, [r7, #0xc]
 	adds r6, r2, #0
-	bl func_0205ef3c
+	bl SaveRecord_GetTypeSize
 	str r0, [sp, #0x10]
 	str r0, [sp]
 	adds r0, #0x18
@@ -6381,14 +6381,14 @@ func_02003ce4: @ 0x02003ce4
 	ldr r0, [sp, #0xc]
 	ldr r0, [r1, r0]
 	ldr r1, [sp]
-	bl func_0205f1b8
+	bl SaveFS_ReadAtChecked
 	ldr r2, [r7, #4]
 	str r0, [sp, #4]
 	adds r0, #0x18
 	ldrh r2, [r2]
 	ldr r1, [sp, #0x10]
 	str r0, [sp, #4]
-	bl func_0200391c
+	bl Checksum16_Verify
 	cmp r0, #0
 	bne .L02003d42
 	ldr r0, data_02003d50 @ =0x020a0fc0
@@ -6412,15 +6412,15 @@ func_02003ce4: @ 0x02003ce4
 data_02003d50: @ 0x02003d50
 	.word 0x020a0fc0
 
-	thumb_func_start func_02003d54
-func_02003d54: @ 0x02003d54
+	thumb_func_start SaveFS_LoadRecordById
+SaveFS_LoadRecordById: @ 0x02003d54
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	adds r6, r2, #0
-	bl func_0205f1e0
+	bl SaveDir_LoadChecked
 	adds r1, r4, #0
 	adds r5, r0, #0
-	bl func_02003d84
+	bl SaveDir_FindById
 	movs r4, #0
 	adds r1, r0, #0
 	subs r0, r4, #1
@@ -6428,16 +6428,16 @@ func_02003d54: @ 0x02003d54
 	beq .L02003d7a
 	adds r0, r5, #0
 	adds r2, r6, #0
-	bl func_0205f208
+	bl SaveDir_ReadRecordChecked
 	adds r4, r0, #0
 .L02003d7a:
 	adds r0, r5, #0
-	bl func_02003900
+	bl SaveDir_Free
 	adds r0, r4, #0
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_02003d84
-func_02003d84: @ 0x02003d84
+	thumb_func_start SaveDir_FindById
+SaveDir_FindById: @ 0x02003d84
 	push {r3, r4}
 	ldr r4, [r0, #8]
 	movs r2, #0
@@ -6464,8 +6464,8 @@ func_02003d84: @ 0x02003d84
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02003db0
-func_02003db0: @ 0x02003db0
+	thumb_func_start SaveDir_FindOtherById
+SaveDir_FindOtherById: @ 0x02003db0
 	push {r4, r5, r6, r7}
 	ldr r6, [r0, #8]
 	movs r3, #0
@@ -6498,8 +6498,8 @@ func_02003db0: @ 0x02003db0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02003de8
-func_02003de8: @ 0x02003de8
+	thumb_func_start SaveDir_GetFreeId
+SaveDir_GetFreeId: @ 0x02003de8
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #8]
@@ -6531,7 +6531,7 @@ func_02003de8: @ 0x02003de8
 	blo .L02003e0c
 .L02003e20:
 	adds r0, r5, #0
-	blx func_020104f0
+	blx Array_FindUnusedU32
 	adds r4, r0, #0
 	adds r0, r5, #0
 	bl operator_delete_array
@@ -6539,8 +6539,8 @@ func_02003de8: @ 0x02003de8
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02003e34
-func_02003e34: @ 0x02003e34
+	thumb_func_start SaveFS_IsNewRecord
+SaveFS_IsNewRecord: @ 0x02003e34
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	str r0, [sp]
@@ -6548,10 +6548,10 @@ func_02003e34: @ 0x02003e34
 	adds r0, r1, #0
 	adds r1, r2, #0
 	str r2, [sp, #8]
-	bl func_02003930
+	bl Checksum16
 	str r0, [sp, #0xc]
 	ldr r0, [sp]
-	bl func_0205f1e0
+	bl SaveDir_LoadChecked
 	movs r4, #0
 	adds r6, r0, #0
 	str r4, [sp, #0x10]
@@ -6570,13 +6570,13 @@ func_02003e34: @ 0x02003e34
 	ldr r0, [sp]
 	adds r1, r4, #0
 	add r2, sp, #0x14
-	bl func_02003cc4
+	bl SaveFS_LoadRecordAt
 	adds r7, r0, #0
 	ldr r0, [sp, #4]
 	ldr r1, [sp, #8]
 	ldr r3, [sp, #0x14]
 	adds r2, r7, #0
-	bl func_020106ec
+	bl Mem_EqualSized
 	subs r7, #0x18
 	str r0, [sp, #0x10]
 	adds r0, r7, #0
@@ -6592,7 +6592,7 @@ func_02003e34: @ 0x02003e34
 	blo .L02003e5c
 .L02003e9c:
 	adds r0, r6, #0
-	bl func_02003900
+	bl SaveDir_Free
 	ldr r0, [sp, #0x10]
 	cmp r0, #0
 	bne .L02003eae
@@ -6604,8 +6604,8 @@ func_02003e34: @ 0x02003e34
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02003eb4
-func_02003eb4: @ 0x02003eb4
+	thumb_func_start AnimTimer_Init
+AnimTimer_Init: @ 0x02003eb4
 	movs r2, #0
 	strh r2, [r0, #2]
 	str r2, [r0, #8]
@@ -6617,18 +6617,18 @@ func_02003eb4: @ 0x02003eb4
 	bx lr
 	.byte 0x00, 0x00
 
-	arm_func_start func_02003ec8
-func_02003ec8: @ 0x02003ec8
+	arm_func_start AnimTimer_GetTime
+AnimTimer_GetTime: @ 0x02003ec8
 	ldr r0, [r0, #8]
 	bx lr
 
-	arm_func_start func_02003ed0
-func_02003ed0: @ 0x02003ed0
+	arm_func_start AnimTimer_SetTime
+AnimTimer_SetTime: @ 0x02003ed0
 	str r1, [r0, #8]
 	bx lr
 
-	arm_func_start func_02003ed8
-func_02003ed8: @ 0x02003ed8
+	arm_func_start AnimTimer_GetFrameCount
+AnimTimer_GetFrameCount: @ 0x02003ed8
 	ldrh r0, [r0, #6]
 	bx lr
 

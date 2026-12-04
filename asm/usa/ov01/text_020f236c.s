@@ -47,7 +47,7 @@ Obj073_State15: @ 0x020f236c
 	lsls r1, r1, #2
 	str r0, [r4, r1]
 	adds r0, r4, #0
-	bl ov01_func_020f1e04
+	bl Obj073_TurnTowardYaw
 	ldr r0, ov01_data_020f2464 @ =0x00000366
 	ldrb r0, [r4, r0]
 	cmp r0, #0
@@ -65,7 +65,7 @@ Obj073_State15: @ 0x020f236c
 	add r0, sp, #8
 	add r1, sp, #0x38
 	movs r2, #2
-	blx func_02010b90
+	blx Mtx_GetRow
 	add r1, sp, #0x38
 	rsbs r0, r5, #0
 	adds r2, r1, #0
@@ -158,7 +158,7 @@ Obj073_State16: @ 0x020f2474
 	str r0, [r4, r1]
 .Lov01_020f24ac:
 	adds r0, r4, #0
-	bl ov01_func_020f1e04
+	bl Obj073_TurnTowardYaw
 	cmp r0, #0
 	beq .Lov01_020f24d4
 	ldr r0, ov01_data_020f24e4 @ =0x00000366
@@ -312,7 +312,7 @@ Obj073_State2: @ 0x020f24f0
 	ldr r1, [sp, #0x18]
 	ldr r2, [sp, #0x1c]
 	ldr r3, [sp, #0x20]
-	bl func_02008e98
+	bl FixedCamera_Ctor
 	adds r1, r0, #0
 .Lov01_020f25ea:
 	movs r0, #0
@@ -321,7 +321,7 @@ Obj073_State2: @ 0x020f24f0
 	movs r2, #3
 	ldr r0, [r0]
 	movs r3, #0xcd
-	bl func_02007850
+	bl CameraDirector_SetCamera
 .Lov01_020f25fa:
 	ldr r3, ov01_data_020f261c @ =0x020f6f60
 	adds r0, r5, #0
@@ -882,7 +882,7 @@ ov01_data_020f29e8: @ 0x020f29e8
 	lsls r1, r1, #2
 	str r0, [r4, r1]
 	adds r0, r4, #0
-	bl ov01_func_020f1e04
+	bl Obj073_TurnTowardYaw
 	movs r2, #0xd2
 	lsls r2, r2, #2
 	ldr r6, [r4, r2]
@@ -1178,7 +1178,7 @@ ov01_data_020f29e8: @ 0x020f29e8
 	bl Object_Spawn
 	ldr r0, ov01_data_020f2cd0 @ =0x020d14bc
 	bl Progress_IncField26
-	bl func_0203f7d8
+	bl Game_AutoSave
 .Lov01_020f2c7c:
 	movs r0, #0x3b
 	movs r1, #0
@@ -1285,7 +1285,7 @@ Obj073_State4: @ 0x020f2cf0
 	lsls r1, r1, #2
 	str r0, [r5, r1]
 	adds r0, r5, #0
-	bl ov01_func_020f1e04
+	bl Obj073_TurnTowardYaw
 	movs r4, #0
 	movs r0, #0x97
 	str r4, [sp, #0xc]
@@ -1373,7 +1373,7 @@ Obj073_State4: @ 0x020f2cf0
 	blx r3
 	adds r0, r6, #0
 	movs r1, #0
-	bl func_02012f84
+	bl Sprite_SetPriority
 	adds r0, r6, #0
 	ldr r1, [r0]
 	ldr r1, [r1, #0x1c]
@@ -1456,7 +1456,7 @@ Obj073_State4: @ 0x020f2cf0
 	lsls r1, r1, #0xc
 	blx r3
 	adds r0, r5, #0
-	bl ov01_func_020f1fd8
+	bl Obj073_DrawRowFrames
 	movs r0, #0xe7
 	lsls r0, r0, #2
 	ldr r1, [r5, r0]
@@ -1489,7 +1489,7 @@ Obj073_State4: @ 0x020f2cf0
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
 	movs r1, #0
-	bl func_02012f84
+	bl Sprite_SetPriority
 	movs r0, #0x28
 	str r0, [sp]
 	movs r0, #0
@@ -1505,7 +1505,7 @@ Obj073_State4: @ 0x020f2cf0
 	str r0, [r5, r1]
 	ldr r0, [r5, r1]
 	movs r1, #0
-	bl func_02012f84
+	bl Sprite_SetPriority
 	movs r0, #0xea
 	movs r1, #0
 	lsls r0, r0, #2
@@ -1659,7 +1659,7 @@ Obj073_State4: @ 0x020f2cf0
 	blx r3
 .Lov01_020f303e:
 	adds r0, r5, #0
-	bl ov01_func_020f1fd8
+	bl Obj073_DrawRowFrames
 	bl .Lov01_020f3946
 ov01_data_020f3048: @ 0x020f3048
 	.word 0x027e0c48
@@ -1751,7 +1751,7 @@ ov01_data_020f3078: @ 0x020f3078
 	lsls r1, r1, #0xc
 	blx r3
 	adds r0, r5, #0
-	bl ov01_func_020f1fd8
+	bl Obj073_DrawRowFrames
 	movs r0, #0xde
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
@@ -1891,7 +1891,7 @@ ov01_data_020f3078: @ 0x020f3078
 	adds r0, r1, #0
 	ldr r0, [r7, r0]
 	movs r1, #0
-	bl func_02012f84
+	bl Sprite_SetPriority
 	ldr r0, [sp, #0x18]
 	adds r4, #0xc
 	adds3 r0, r0, 1
@@ -1930,7 +1930,7 @@ ov01_data_020f3078: @ 0x020f3078
 	adds r0, r5, #0
 	ldr r2, [r2, #0x5c]
 	movs r1, #8
-	bl Obj056_Draw
+	bl Obj073_MoveMenuItems
 	cmp r0, #0
 	beq .Lov01_020f3266
 	movs r0, #0xea
@@ -1942,7 +1942,7 @@ ov01_data_020f3078: @ 0x020f3078
 	str r1, [r5, r0]
 .Lov01_020f3266:
 	adds r0, r5, #0
-	bl ov01_func_020f2090
+	bl Obj073_DrawItemFrames
 	b .Lov01_020f3946
 .Lov01_020f326e:
 	subs r0, #0xc4
@@ -2122,7 +2122,7 @@ ov01_data_020f3078: @ 0x020f3078
 	bl Sprite_SetAffine
 .Lov01_020f33d2:
 	adds r0, r5, #0
-	bl ov01_func_020f2090
+	bl Obj073_DrawItemFrames
 	b .Lov01_020f3946
 .Lov01_020f33da:
 	adds r1, r0, #4
@@ -2170,7 +2170,7 @@ ov01_data_020f3420: @ 0x020f3420
 	adds r0, r5, #0
 	mvns r1, r1
 	subs r2, r3, r2
-	bl Obj056_Draw
+	bl Obj073_MoveMenuItems
 	cmp r0, #0
 	beq .Lov01_020f3490
 	movs r6, #0
@@ -2222,7 +2222,7 @@ ov01_data_020f3420: @ 0x020f3420
 	b .Lov01_020f3946
 .Lov01_020f3490:
 	adds r0, r5, #0
-	bl ov01_func_020f2090
+	bl Obj073_DrawItemFrames
 	b .Lov01_020f3946
 .Lov01_020f3498:
 	adds3 r0, r0, 4
@@ -2318,7 +2318,7 @@ ov01_data_020f3420: @ 0x020f3420
 	adds r0, r1, #0
 	ldr r0, [r7, r0]
 	movs r1, #0
-	bl func_02012f84
+	bl Sprite_SetPriority
 	ldr r0, [sp, #0x1c]
 	adds r4, #0xc
 	adds3 r0, r0, 1
@@ -2354,12 +2354,12 @@ ov01_data_020f3420: @ 0x020f3420
 	bl Sprite_SetFlags
 .Lov01_020f359c:
 	adds r0, r5, #0
-	bl ov01_func_020f2090
+	bl Obj073_DrawItemFrames
 	ldr r2, ov01_data_020f3794 @ =0x020f6f90
 	adds r0, r5, #0
 	ldr r2, [r2]
 	movs r1, #8
-	bl Obj056_Draw
+	bl Obj073_MoveMenuItems
 	cmp r0, #0
 	bne .Lov01_020f35b4
 	b .Lov01_020f3946
@@ -2653,7 +2653,7 @@ ov01_data_020f3798: @ 0x020f3798
 	bl Sprite_SetAffine
 .Lov01_020f37d8:
 	adds r0, r5, #0
-	bl ov01_func_020f2090
+	bl Obj073_DrawItemFrames
 	b .Lov01_020f3946
 .Lov01_020f37e0:
 	adds r1, r0, #4
@@ -2681,7 +2681,7 @@ ov01_data_020f3798: @ 0x020f3798
 	adds r0, r5, #0
 	mvns r1, r1
 	subs r2, r3, r2
-	bl Obj056_Draw
+	bl Obj073_MoveMenuItems
 	cmp r0, #0
 	beq .Lov01_020f3882
 	movs r6, #0
@@ -2742,7 +2742,7 @@ ov01_data_020f3798: @ 0x020f3798
 	b .Lov01_020f3946
 .Lov01_020f3882:
 	adds r0, r5, #0
-	bl ov01_func_020f2090
+	bl Obj073_DrawItemFrames
 	b .Lov01_020f3946
 .Lov01_020f388a:
 	adds r1, r0, #4
@@ -3082,9 +3082,9 @@ Obj073_State7: @ 0x020f3ad8
 	lsls r1, r1, #2
 	str r0, [r4, r1]
 	adds r0, r4, #0
-	bl ov01_func_020f1dc0
+	bl Obj073_FollowPath
 	adds r0, r4, #0
-	bl ov01_func_020f223c
+	bl Obj073_SyncCollider
 	ldr r0, [r4, #0x24]
 	movs r1, #0x5c
 	str r0, [sp]
@@ -3168,7 +3168,7 @@ Obj073_State17: @ 0x020f3b54
 	str r0, [r5, #0x28]
 	str r7, [r5, #0x3c]
 	adds r0, r5, #0
-	bl ov01_func_020f223c
+	bl Obj073_SyncCollider
 	ldr r0, [r5, #0x24]
 	movs r1, #0x5c
 	str r0, [sp]
@@ -3202,7 +3202,7 @@ Obj073_State8: @ 0x020f3c04
 	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .Lov01_020f3c36
-	bl ov01_func_020f15e8
+	bl Obj073_PlayMagicWord
 	movs r0, #2
 	str r0, [sp]
 	movs r0, #5
@@ -3295,7 +3295,7 @@ Obj073_State8: @ 0x020f3c04
 	ldr r0, [r5, r0]
 	movs r1, #1
 	adds r0, #0x48
-	bl func_02018ed4
+	bl Bounds_SetHidden
 	movs r1, #1
 	movs r0, #0xd1
 	lsls r1, r1, #0xc
@@ -3415,7 +3415,7 @@ Obj073_State9: @ 0x020f3d74
 	movs r1, #0
 	adds r0, r5, #0
 	adds r0, #0x48
-	bl func_02018ed4
+	bl Bounds_SetHidden
 	adds r0, r5, #0
 	ldr r2, [r0]
 	movs r1, #0
@@ -3485,7 +3485,7 @@ Obj073_State9: @ 0x020f3d74
 	blx r1
 .Lov01_020f3e52:
 	adds r0, r4, #0
-	bl ov01_func_020f20d8
+	bl Obj073_HideForChallenge
 .Lov01_020f3e58:
 	movs r1, #0xee
 	lsls r1, r1, #2
@@ -3609,7 +3609,7 @@ Obj073_State11: @ 0x020f3f40
 	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .Lov01_020f3f72
-	bl ov01_func_020f15e8
+	bl Obj073_PlayMagicWord
 	movs r0, #2
 	str r0, [sp]
 	movs r0, #5
@@ -3702,7 +3702,7 @@ Obj073_State11: @ 0x020f3f40
 	ldr r0, [r5, r0]
 	movs r1, #1
 	adds r0, #0x48
-	bl func_02018ed4
+	bl Bounds_SetHidden
 	movs r1, #1
 	movs r0, #0xd1
 	lsls r1, r1, #0xc
@@ -3759,7 +3759,7 @@ Obj073_State11: @ 0x020f3f40
 	movs r1, #0x7f
 	ldr r0, [r0]
 	movs r2, #0
-	bl ov01_func_020e2c08
+	bl HubScene_ExitToScene
 .Lov01_020f408c:
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
@@ -3790,7 +3790,7 @@ Obj073_State12: @ 0x020f40b0
 	movs r1, #0x11
 	ldr r0, [r0]
 	movs r2, #0
-	bl ov01_func_020e2c08
+	bl HubScene_ExitToScene
 .Lov01_020f40c6:
 	pop {r3, pc}
 ov01_data_020f40c8: @ 0x020f40c8
@@ -3804,7 +3804,7 @@ Obj073_State13: @ 0x020f40cc
 	bl Object_StateJustEntered
 	cmp r0, #0
 	beq .Lov01_020f40fe
-	bl ov01_func_020f15e8
+	bl Obj073_PlayMagicWord
 	movs r0, #2
 	str r0, [sp]
 	movs r0, #5
@@ -3967,7 +3967,7 @@ Obj073_State13: @ 0x020f40cc
 	blx VEC_Zero
 	ldr r0, ov01_data_020f4374 @ =0x027e0bc8
 	ldr r0, [r0]
-	bl ov01_func_020e3308
+	bl HubScene_DestroyPlayer
 	movs r1, #1
 	movs r0, #0xd1
 	lsls r1, r1, #0xc
@@ -4084,7 +4084,7 @@ Obj073_State13: @ 0x020f40cc
 	ldr r1, [r1]
 	ldr r2, [r2]
 	bl Progress_SetField10E
-	bl func_0203f7d8
+	bl Game_AutoSave
 .Lov01_020f4322:
 	movs r0, #0xdb
 	lsls r0, r0, #2
@@ -4215,7 +4215,7 @@ Obj073_State14: @ 0x020f4394
 	lsls r1, r1, #2
 	str r0, [r4, r1]
 	adds r0, r4, #0
-	bl ov01_func_020f1e04
+	bl Obj073_TurnTowardYaw
 	ldr r1, ov01_data_020f44dc @ =0x000003b3
 	ldrb r0, [r4, r1]
 	cmp r0, #0
@@ -4364,7 +4364,7 @@ Obj0E0_Dtor: @ 0x020f4508
 	movs r0, #0xaf
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201e2d4
+	bl SplinePath_Dtor
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -4412,7 +4412,7 @@ Obj0E0_DeletingDtor: @ 0x020f4570
 	movs r0, #0xaf
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201e2d4
+	bl SplinePath_Dtor
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -4466,7 +4466,7 @@ Obj0E0_Init: @ 0x020f45dc
 	ldm r3!, {r1, r2}
 	bl Object_SetState
 	adds r0, r4, #0
-	bl ov01_func_020f47b8
+	bl Obj0E0_InitPath
 	ldr r0, ov01_data_020f46e0 @ =0x027e0c28
 	movs r1, #0xd2
 	ldr r0, [r0]
@@ -4495,19 +4495,19 @@ Obj0E0_Init: @ 0x020f45dc
 	movs r3, #2
 	bl Minimap_AddObject
 	adds r0, r4, #0
-	bl func_0200f9c8
+	bl TriggerObject_CreateSprite
 	movs r1, #0x9e
 	lsls r1, r1, #2
 	ldr r3, ov01_data_020f46ec @ =0x000004cd
 	adds r0, r4, #0
 	adds r1, r4, r1
 	movs r2, #0xb
-	bl func_0200e670
+	bl Object_InitCollider
 	movs r0, #0x9e
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r1, #7
-	bl func_0201916c
+	bl Collider_AddToMask
 	movs r1, #0x2a
 	lsls r1, r1, #4
 	ldr r2, [r4, r1]
@@ -4526,7 +4526,7 @@ Obj0E0_Init: @ 0x020f45dc
 	str r0, [sp, #0xc]
 	adds r0, r4, r1
 	add r1, sp, #8
-	bl func_02019150
+	bl Collider_SetPosition
 	ldr r0, ov01_data_020f46f0 @ =0x027e0be4
 	movs r1, #0x9e
 	lsls r1, r1, #2
@@ -4566,14 +4566,14 @@ ov01_data_020f46f0: @ 0x020f46f0
 Obj0E0_Vfunc44: @ 0x020f46f4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0203f8a8
+	bl Pause_IsPaused
 	cmp r0, #0
 	bne .Lov01_020f470e
 	bl Touch_JustTouched
 	cmp r0, #0
 	beq .Lov01_020f470e
 	adds r0, r4, #0
-	bl ov01_func_020f488c
+	bl Obj0E0_BeginEncounter
 .Lov01_020f470e:
 	pop {r4, pc}
 
@@ -4656,7 +4656,7 @@ Obj0E0_Vfunc14: @ 0x020f4768
 .Lov01_020f47a2:
 	cmp r5, #0
 	beq .Lov01_020f47aa
-	bl ov01_func_020f488c
+	bl Obj0E0_BeginEncounter
 .Lov01_020f47aa:
 	add sp, #8
 	pop {r4, r5, r6, pc}
@@ -4666,8 +4666,8 @@ ov01_data_020f47b0: @ 0x020f47b0
 ov01_data_020f47b4: @ 0x020f47b4
 	.word ov01_data_020f7064
 
-	thumb_func_start ov01_func_020f47b8
-ov01_func_020f47b8: @ 0x020f47b8
+	thumb_func_start Obj0E0_InitPath
+Obj0E0_InitPath: @ 0x020f47b8
 	push {r3, lr}
 	ldr r2, ov01_data_020f47d0 @ =0x027e0bc0
 	movs r1, #0xaf
@@ -4676,14 +4676,14 @@ ov01_func_020f47b8: @ 0x020f47b8
 	ldr r2, [r2]
 	movs r1, #1
 	movs r3, #0xa
-	bl func_0201e324
+	bl SplinePath_InitById
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 ov01_data_020f47d0: @ 0x020f47d0
 	.word 0x027e0bc0
 
-	thumb_func_start ov01_func_020f47d4
-ov01_func_020f47d4: @ 0x020f47d4
+	thumb_func_start Obj0E0_FollowPath
+Obj0E0_FollowPath: @ 0x020f47d4
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -4700,7 +4700,7 @@ ov01_func_020f47d4: @ 0x020f47d4
 	adds r1, r4, r1
 	adds r2, #0x20
 	adds r3, #0x2c
-	bl func_0201e3fc
+	bl SplinePath_GetTransform
 	movs r1, #0x5b
 	lsls r1, r1, #2
 	ldr r0, [r4, r1]
@@ -4717,8 +4717,8 @@ ov01_func_020f47d4: @ 0x020f47d4
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start ov01_func_020f4818
-ov01_func_020f4818: @ 0x020f4818
+	thumb_func_start Obj0E0_TurnTowardYaw
+Obj0E0_TurnTowardYaw: @ 0x020f4818
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r0, #0x33
@@ -4782,8 +4782,8 @@ ov01_func_020f4818: @ 0x020f4818
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov01_func_020f488c
-ov01_func_020f488c: @ 0x020f488c
+	thumb_func_start Obj0E0_BeginEncounter
+Obj0E0_BeginEncounter: @ 0x020f488c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, ov01_data_020f4954 @ =0x027e0bc8
@@ -4834,7 +4834,7 @@ ov01_func_020f488c: @ 0x020f488c
 	adds r2, #0xc
 	str r0, [r5, r2]
 	ldr r0, ov01_data_020f496c @ =0x020d14bc
-	bl func_0203ffac
+	bl Progress_HasBit2CForAllTracks
 	cmp r0, #0
 	beq .Lov01_020f4906
 	movs r0, #0xd6
@@ -4933,7 +4933,7 @@ Obj0E0_State1: @ 0x020f4988
 	blx r2
 	adds r0, r5, #0
 	movs r1, #0
-	bl func_0200f810
+	bl TriggerObject_UpdateVisibility
 .Lov01_020f49b4:
 	adds r0, r5, #0
 	bl Object_StateJustEntered
@@ -4952,7 +4952,7 @@ Obj0E0_State1: @ 0x020f4988
 	bl AnimPlayer_PlayId
 .Lov01_020f49d6:
 	adds r0, r5, #0
-	bl ov01_func_020f47d4
+	bl Obj0E0_FollowPath
 	movs r0, #1
 	ldr r1, [r5, #0x24]
 	lsls r0, r0, #0xc
@@ -5015,7 +5015,7 @@ Obj0E0_State1: @ 0x020f4988
 	bne .Lov01_020f4a56
 .Lov01_020f4a50:
 	adds r0, r5, #0
-	bl ov01_func_020f488c
+	bl Obj0E0_BeginEncounter
 .Lov01_020f4a56:
 	movs r0, #0xd5
 	lsls r0, r0, #2
@@ -5081,7 +5081,7 @@ Obj0E0_State2: @ 0x020f4a78
 	lsls r1, r1, #4
 	str r0, [r4, r1]
 	adds r0, r4, #0
-	bl ov01_func_020f4818
+	bl Obj0E0_TurnTowardYaw
 	ldr r0, ov01_data_020f4b74 @ =0x00000356
 	ldrb r0, [r4, r0]
 	cmp r0, #0
@@ -5099,7 +5099,7 @@ Obj0E0_State2: @ 0x020f4a78
 	add r0, sp, #8
 	add r1, sp, #0x38
 	movs r2, #2
-	blx func_02010b90
+	blx Mtx_GetRow
 	add r1, sp, #0x38
 	rsbs r0, r5, #0
 	adds r2, r1, #0
@@ -5186,7 +5186,7 @@ Obj0E0_State3: @ 0x020f4b84
 	bl AnimPlayer_PlayId
 .Lov01_020f4ba8:
 	adds r0, r4, #0
-	bl ov01_func_020f4818
+	bl Obj0E0_TurnTowardYaw
 	cmp r0, #0
 	beq .Lov01_020f4bf2
 	ldr r1, ov01_data_020f4c0c @ =0x00000356
@@ -5363,7 +5363,7 @@ Obj0E0_State4: @ 0x020f4c1c
 	ldr r1, [sp, #0x18]
 	ldr r2, [sp, #0x1c]
 	ldr r3, [sp, #0x20]
-	bl func_02008e98
+	bl FixedCamera_Ctor
 	adds r1, r0, #0
 .Lov01_020f4d16:
 	movs r0, #0
@@ -5372,7 +5372,7 @@ Obj0E0_State4: @ 0x020f4c1c
 	movs r2, #3
 	ldr r0, [r0]
 	movs r3, #0xcd
-	bl func_02007850
+	bl CameraDirector_SetCamera
 .Lov01_020f4d26:
 	ldr r3, ov01_data_020f4d48 @ =0x020f7034
 	adds r0, r5, #0
@@ -5701,7 +5701,7 @@ Obj0BC_Init: @ 0x020f4f98
 	lsls r0, r0, #4
 	str r1, [r5, r0]
 	adds r0, r5, #0
-	bl func_0200f9c8
+	bl TriggerObject_CreateSprite
 	adds r0, r5, #0
 	ldr r1, ov01_data_020f50d8 @ =0x0000033d
 	adds r0, #0x78
@@ -5808,18 +5808,18 @@ Obj0BC_Init: @ 0x020f4f98
 	adds r0, r5, #0
 	movs r2, #0x11
 	adds r3, #0x97
-	bl func_0200e670
+	bl Object_InitCollider
 	movs r0, #0xa7
 	lsls r0, r0, #2
 	adds r1, r5, #0
 	adds r0, r5, r0
 	adds r1, #0x20
-	bl func_02019150
+	bl Collider_SetPosition
 	movs r0, #0xa7
 	lsls r0, r0, #2
 	adds r0, r5, r0
 	movs r1, #4
-	bl func_0201916c
+	bl Collider_AddToMask
 	movs r1, #0xb1
 	lsls r1, r1, #2
 	ldr r2, [r5, r1]
@@ -5858,7 +5858,7 @@ Obj0BC_Vfunc44: @ 0x020f50f4
 	sub sp, #8
 	adds r5, r0, #0
 	movs r4, #0
-	bl func_0203f8a8
+	bl Pause_IsPaused
 	cmp r0, #0
 	bne .Lov01_020f514a
 	bl Touch_JustTouched
@@ -5942,7 +5942,7 @@ Obj0BC_Update: @ 0x020f517c
 	str r1, [r4, r2]
 	bl SimpleTrigger_Update
 	adds r0, r4, #0
-	bl ov01_func_020f5444
+	bl Obj0BC_UpdateSquash
 	ldr r5, ov01_data_020f52f0 @ =0x020f70c8
 	ldr r2, [r4, #0x18]
 	ldr r0, [r4, #0x1c]
@@ -5994,7 +5994,7 @@ Obj0BC_Update: @ 0x020f517c
 	ldrb r0, [r4, r1]
 	cmp r0, #0
 	beq .Lov01_020f5222
-	bl func_02040870
+	bl Save_IsBusy
 	cmp r0, #0
 	bne .Lov01_020f5222
 	ldr r0, ov01_data_020f52f8 @ =0x020d0c14
@@ -6004,7 +6004,7 @@ Obj0BC_Update: @ 0x020f517c
 	movs r1, #0x9b
 	ldr r0, [r0]
 	movs r2, #0
-	bl ov01_func_020e2c08
+	bl HubScene_ExitToScene
 	ldr r0, ov01_data_020f5300 @ =0x000002ed
 	movs r1, #0
 	strb r1, [r4, r0]
@@ -6078,7 +6078,7 @@ Obj0BC_Update: @ 0x020f517c
 	ldr r0, [r0]
 	ldr r2, [r4, #0x28]
 	lsls r3, r3, #0x1c
-	bl func_02007170
+	bl World_GetWaterHeight
 	ldr r1, ov01_data_020f5318 @ =0x000004bc
 	str r0, [r4, r1]
 .Lov01_020f52ae:
@@ -6101,7 +6101,7 @@ Obj0BC_Update: @ 0x020f517c
 	ldr r0, ov01_data_020f531c @ =0x027e0bec
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	bl func_020045f0
+	bl World_GetMinY
 	movs r1, #5
 	lsls r1, r1, #0xc
 	ldr r2, [r4, #0x24]
@@ -6139,12 +6139,12 @@ ov01_data_020f5318: @ 0x020f5318
 ov01_data_020f531c: @ 0x020f531c
 	.word 0x027e0bec
 
-	thumb_func_start ov01_func_020f5320
-ov01_func_020f5320: @ 0x020f5320
+	thumb_func_start Obj0BC_Draw
+Obj0BC_Draw: @ 0x020f5320
 	push {r3, r4, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
-	bl func_0200fab8
+	bl SimpleTrigger_Draw
 	add r0, sp, #0
 	bl GeomBuffer_BeginDL
 	movs r0, #0xbd
@@ -6192,7 +6192,7 @@ Obj0BC_Vfunc14: @ 0x020f5348
 .Lov01_020f5380:
 	cmp r4, #0
 	bne .Lov01_020f5388
-	bl ov01_func_020f5394
+	bl Obj0BC_Squash
 .Lov01_020f5388:
 	add sp, #8
 	pop {r3, r4, r5, pc}
@@ -6201,8 +6201,8 @@ ov01_data_020f538c: @ 0x020f538c
 ov01_data_020f5390: @ 0x020f5390
 	.word ov01_data_020f7108
 
-	thumb_func_start ov01_func_020f5394
-ov01_func_020f5394: @ 0x020f5394
+	thumb_func_start Obj0BC_Squash
+Obj0BC_Squash: @ 0x020f5394
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -6247,7 +6247,7 @@ ov01_func_020f5394: @ 0x020f5394
 	adds r1, #0x20
 	adds r2, #0x10
 	lsls r3, r3, #0x10
-	bl func_0201e278
+	bl Sound_AttenuateByDistance
 	adds r1, r0, #0
 	cmp r1, #0
 	ble .Lov01_020f53fa
@@ -6264,7 +6264,7 @@ ov01_func_020f5394: @ 0x020f5394
 	ldr r0, ov01_data_020f5430 @ =0x020d14bc
 	movs r1, #0x80
 	bl Progress_SetMiscFlags
-	bl func_02040908
+	bl Save_RequestWriteSystem
 	ldr r0, ov01_data_020f5434 @ =0x020f71b0
 	movs r1, #0
 	strb r1, [r0]
@@ -6275,7 +6275,7 @@ ov01_func_020f5394: @ 0x020f5394
 	ldr r1, ov01_data_020f5440 @ =0x027e0c28
 	ldr r0, [r0]
 	ldr r1, [r1]
-	bl func_020197f8
+	bl TriggerZoneSet_RemoveWatcher
 .Lov01_020f5428:
 	add sp, #4
 	pop {r3, r4, pc}
@@ -6292,8 +6292,8 @@ ov01_data_020f543c: @ 0x020f543c
 ov01_data_020f5440: @ 0x020f5440
 	.word 0x027e0c28
 
-	thumb_func_start ov01_func_020f5444
-ov01_func_020f5444: @ 0x020f5444
+	thumb_func_start Obj0BC_UpdateSquash
+Obj0BC_UpdateSquash: @ 0x020f5444
 	push {r3, r4, lr}
 	sub sp, #4
 	movs r1, #0xa6
@@ -6342,7 +6342,7 @@ ov01_func_020f5444: @ 0x020f5444
 	adds r1, #0x20
 	adds r2, #0x10
 	lsls r3, r3, #0x10
-	bl func_0201e278
+	bl Sound_AttenuateByDistance
 	adds r1, r0, #0
 	cmp r1, #0
 	ble .Lov01_020f54ca
@@ -6380,8 +6380,8 @@ ov01_data_020f54e0: @ 0x020f54e0
 ov01_data_020f54e4: @ 0x020f54e4
 	.word 0x027e0ba8
 
-	thumb_func_start ov01_func_020f54e8
-ov01_func_020f54e8: @ 0x020f54e8
+	thumb_func_start Obj0BC_SwapModel
+Obj0BC_SwapModel: @ 0x020f54e8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x78
@@ -6413,8 +6413,8 @@ ov01_data_020f5520: @ 0x020f5520
 ov01_data_020f5524: @ 0x020f5524
 	.word 0x020f71b0
 
-	thumb_func_start ov01_func_020f5528
-ov01_func_020f5528: @ 0x020f5528
+	thumb_func_start Obj0BC_MoveAirborne
+Obj0BC_MoveAirborne: @ 0x020f5528
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x34
 	movs r1, #0x87
@@ -6658,7 +6658,7 @@ Obj0BC_State1: @ 0x020f566c
 	blx r2
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_0200f810
+	bl TriggerObject_UpdateVisibility
 .Lov01_020f570a:
 	movs r1, #0xa6
 	lsls r1, r1, #2
@@ -6729,7 +6729,7 @@ Obj0BC_State2: @ 0x020f5738
 	add r0, sp, #8
 	add r1, sp, #0x38
 	movs r2, #2
-	blx func_02010b90
+	blx Mtx_GetRow
 	movs r0, #0xcc
 	add r1, sp, #0x38
 	mvns r0, r0
@@ -6753,7 +6753,7 @@ Obj0BC_State2: @ 0x020f5738
 	lsls r1, r1, #0xa
 	movs r2, #2
 	adds r3, #0x20
-	bl func_0201d9b8
+	bl Sound_PlaySE3D
 	adds r0, r4, #0
 	ldr r2, [r0]
 	movs r1, #0
@@ -6761,7 +6761,7 @@ Obj0BC_State2: @ 0x020f5738
 	blx r2
 .Lov01_020f57d8:
 	adds r0, r4, #0
-	bl ov01_func_020f5528
+	bl Obj0BC_MoveAirborne
 	add sp, #0x44
 	pop {r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -6822,7 +6822,7 @@ Obj0BC_State3: @ 0x020f57f4
 	lsls r1, r1, #0xa
 	movs r2, #4
 	subs r3, #0x60
-	bl func_0201db3c
+	bl Sound_PlaySE3DEx
 .Lov01_020f5858:
 	movs r0, #0x8a
 	lsls r0, r0, #2
@@ -7063,7 +7063,7 @@ Obj0BC_State4: @ 0x020f5974
 	movs r0, #0xc7
 	movs r2, #4
 	lsls r3, r3, #4
-	bl func_0201db3c
+	bl Sound_PlaySE3DEx
 .Lov01_020f5a4e:
 	movs r1, #0x87
 	adds r0, r4, #0
@@ -7082,7 +7082,7 @@ Obj0BC_State4: @ 0x020f5974
 	adds r0, r4, #0
 	adds r1, r4, r1
 	adds r2, r4, r2
-	bl func_0200e5d4
+	bl Object_MatrixFromDirection
 	adds r0, r4, #0
 	adds r0, #0x9c
 	bl AnimPlayer_Advance
@@ -7240,7 +7240,7 @@ Obj0BC_State4: @ 0x020f5974
 	cmp r0, #0
 	bne .Lov01_020f5bcc
 	adds r0, r4, #0
-	bl ov01_func_020f54e8
+	bl Obj0BC_SwapModel
 	ldr r3, ov01_data_020f5c34 @ =0x020f70f8
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -7332,7 +7332,7 @@ Obj0BC_State5: @ 0x020f5c40
 	lsls r3, r3, #0xc
 	adds r1, r5, #0
 	adds r3, r4, r3
-	bl func_02008fc4
+	bl FixedLookAtCamera_Ctor
 	adds r1, r0, #0
 .Lov01_020f5c7c:
 	movs r0, #0
@@ -7341,7 +7341,7 @@ Obj0BC_State5: @ 0x020f5c40
 	movs r2, #3
 	ldr r0, [r0]
 	movs r3, #0x29
-	bl func_02007850
+	bl CameraDirector_SetCamera
 .Lov01_020f5c8c:
 	movs r0, #0x8a
 	lsls r0, r0, #2
@@ -7371,7 +7371,7 @@ Obj0BC_State5: @ 0x020f5c40
 	add r0, sp, #8
 	add r1, sp, #0x38
 	movs r2, #2
-	blx func_02010b90
+	blx Mtx_GetRow
 	add r1, sp, #0x38
 	ldr r0, ov01_data_020f5d2c @ =0xfffff99a
 	adds r2, r1, #0
@@ -7400,7 +7400,7 @@ Obj0BC_State5: @ 0x020f5c40
 	cmp r0, #0x28
 	bls .Lov01_020f5d1a
 	adds r0, r5, #0
-	bl ov01_func_020f5528
+	bl Obj0BC_MoveAirborne
 	cmp r0, #0
 	beq .Lov01_020f5d1a
 	ldr r0, ov01_data_020f5d30 @ =0x027e0c28
@@ -7424,8 +7424,8 @@ ov01_data_020f5d2c: @ 0x020f5d2c
 ov01_data_020f5d30: @ 0x020f5d30
 	.word 0x027e0c28
 
-	thumb_func_start ov01_func_020f5d34
-ov01_func_020f5d34: @ 0x020f5d34
+	thumb_func_start WhiteTrail_Ctor
+WhiteTrail_Ctor: @ 0x020f5d34
 	push {r4, lr}
 	adds r4, r0, #0
 	bl RibbonTrail_Ctor2
@@ -7447,8 +7447,8 @@ ov01_data_020f5d5c: @ 0x020f5d5c
 ov01_data_020f5d60: @ 0x020f5d60
 	.word 0x00007fff
 
-	thumb_func_start ov01_func_020f5d64
-ov01_func_020f5d64: @ 0x020f5d64
+	thumb_func_start WhiteTrail_BuildSegment
+WhiteTrail_BuildSegment: @ 0x020f5d64
 	push {r4, r5, lr}
 	sub sp, #0x24
 	adds r5, r1, #0
@@ -7500,8 +7500,8 @@ ov01_data_020f5dd0: @ 0x020f5dd0
 ov01_data_020f5dd4: @ 0x020f5dd4
 	.word 0x00000333
 
-	thumb_func_start ov01_func_020f5dd8
-ov01_func_020f5dd8: @ 0x020f5dd8
+	thumb_func_start thunk_Obj0BC_Draw
+thunk_Obj0BC_Draw: @ 0x020f5dd8
 	push {r2}
 	ldr r2, ov01_data_020f5dec @ =0xffffffb8
 	adds r0, r2, r0
@@ -7515,7 +7515,7 @@ ov01_func_020f5dd8: @ 0x020f5dd8
 ov01_data_020f5dec: @ 0x020f5dec
 	.word 0xffffffb8
 ov01_data_020f5df0: @ 0x020f5df0
-	.word ov01_func_020f5320
+	.word Obj0BC_Draw
 ov01_data_020f5df4: @ 0x020f5df4
 	.word 0x0000119a, 0x00001333, 0x000014cd, 0x00001800
 	.word 0x000014cd, 0x0000119a, 0x00000e66, 0x00000b33
@@ -7562,70 +7562,70 @@ ov01_data_020f5f2c: @ 0x020f5f2c
 	.word 0x00000dc3, 0x00000f0a, 0x00000000, 0x00000000
 	.word 0x00000000
 ov01_data_020f5f60: @ 0x020f5f60
-	.word HubScene_Callback1, 0x00000000
+	.word HubScene_StateEnter, 0x00000000
 ov01_data_020f5f68: @ 0x020f5f68
-	.word ov01_func_020e2ae4, 0x00000000
+	.word HubScene_StateBeginExit, 0x00000000
 ov01_data_020f5f70: @ 0x020f5f70
-	.word ov01_func_020e2b24, 0x00000000
+	.word HubScene_StateExit, 0x00000000
 ov01_data_020f5f78: @ 0x020f5f78
-	.word HubScene_Callback2, 0x00000000, 0x00000000, 0x00000000
+	.word HubScene_StateMain, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f5f88: @ 0x020f5f88
-	.word ov01_func_020e3414, 0x00000000, 0x00000000
+	.word NodeHash_Hash, 0x00000000, 0x00000000
 ov01_data_020f5f94: @ 0x020f5f94
 	.word HubScene_Dtor, HubScene_DeletingDtor, SceneBase_Start, HubScene_Update
 	.word SceneBase_Shutdown, HubScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word 0x00000000, 0x00000000
 ov01_data_020f5fbc: @ 0x020f5fbc
-	.word ov01_func_020e34dc, 0x00000000, 0x00000000, 0x00000000
+	.word HubDeps_Collect, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000
 ov01_data_020f5fd4: @ 0x020f5fd4
 	.word Obj0C3_Init, Obj0C3_Update, Obj0C3_Dtor, Obj0C3_DeletingDtor
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f6000: @ 0x020f6000
 	.word thunk_Obj0C3_Draw, thunk_Object_GetSegments_3, Obj0C3_Draw, 0x00000000
 	.word 0x00000000
 ov01_data_020f6014: @ 0x020f6014
 	.word Obj0D5_Init, Obj0D5_Update, Obj0D5_Dtor, Obj0D5_DeletingDtor
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f6040: @ 0x020f6040
 	.word thunk_Obj0D5_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, Obj0D5_Draw
 	.word 0x00000000, 0x00000000
 ov01_data_020f6058: @ 0x020f6058
-	.word ov01_func_020e4eac, 0x00000000, 0x00000000
+	.word BalloonCountCondition_Test, 0x00000000, 0x00000000
 ov01_data_020f6064: @ 0x020f6064
-	.word ov01_func_020e4ec8, 0x00000000, 0x00000000
+	.word NeverCondition_Test, 0x00000000, 0x00000000
 ov01_data_020f6070: @ 0x020f6070
-	.word ov01_func_020e4ecc, ov01_func_020e4ed8, ov01_func_020e4e5c, ov01_func_020e4e8c
-	.word ov01_func_020e4e74, Obj10D_Vfunc3C, 0x00000000, 0x00000000
+	.word DoorTrigger_Dtor, DoorTrigger_DeletingDtor, DoorTrigger_OnEnter, DoorTrigger_OnLeave
+	.word DoorTrigger_OnEnterBlocked, ZoneListener_OnExitFiltered, 0x00000000, 0x00000000
 ov01_data_020f6090: @ 0x020f6090
 	.word Obj029_Init, Obj029_Update, Obj029_Dtor, Obj029_DeletingDtor
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f60bc: @ 0x020f60bc
 	.word thunk_Obj029_Draw, thunk_Object_GetSegments_3, Obj029_Draw, 0x00000000
 	.word 0x00000000
 ov01_data_020f60d0: @ 0x020f60d0
-	.word ov01_func_020e5060, ov01_func_020e5080, ov01_func_020e5120, func_02019440
-	.word func_0201944c, Obj10D_Vfunc3C, 0x00000000, 0x00000000
+	.word WarpTrigger_Dtor, WarpTrigger_DeletingDtor, WarpTrigger_OnEnter, ZoneListener_OnExit
+	.word ZoneListener_OnEnterFiltered, ZoneListener_OnExitFiltered, 0x00000000, 0x00000000
 ov01_data_020f60f0: @ 0x020f60f0
 	.word Obj10D_Init, Obj10D_Update, Obj10D_Dtor, Obj10D_DeletingDtor
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word 0x00000000, 0x00000000
 ov01_data_020f6118: @ 0x020f6118
-	.word ov01_func_020e5c7c, ov01_func_020e5c88, ov01_func_020e5270, func_02019440
-	.word func_0201944c, Obj10D_Vfunc3C, 0x00000000, 0x00000000
+	.word RaceMenuTrigger_Dtor, RaceMenuTrigger_DeletingDtor, RaceMenuTrigger_OnEnter, ZoneListener_OnExit
+	.word ZoneListener_OnEnterFiltered, ZoneListener_OnExitFiltered, 0x00000000, 0x00000000
 ov01_data_020f6138: @ 0x020f6138
-	.word ov01_func_020e5cf4, ov01_func_020e5d10, func_02019584, 0x00000000
+	.word MessageZone_Dtor, MessageZone_DeletingDtor, TriggerZone_Contains, 0x00000000
 	.word 0x00000000
 ov01_data_020f614c: @ 0x020f614c
-	.word ov01_func_020e5d88, ov01_func_020e5d94, ov01_func_020e5c9c, ov01_func_020e5ca8
-	.word func_0201944c, Obj10D_Vfunc3C, 0x00000000, 0x00000000
+	.word MessageZoneTrigger_Dtor, MessageZoneTrigger_DeletingDtor, MessageZoneTrigger_OnEnter, MessageZoneTrigger_OnLeave
+	.word ZoneListener_OnEnterFiltered, ZoneListener_OnExitFiltered, 0x00000000, 0x00000000
 	.word Obj119_Init, Obj119_Update, Obj119_Dtor, Obj119_DeletingDtor
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000, thunk_ParticleSystem_Draw_3
-	.word thunk_Object_GetSegments_3, ov01_func_020e5e70, ov01_func_020e5ecc, ParticleSystem_UpdateParticles
+	.word thunk_Object_GetSegments_3, Obj119_InitParticle, Obj119_UpdateParticle, ParticleSystem_UpdateParticles
 	.word ParticleSystem_CopyParticle, ParticleSystem_Draw
 ov01_data_020f61b4: @ 0x020f61b4
 	.word Obj0BF_State2, 0x00000000
@@ -7636,7 +7636,7 @@ ov01_data_020f61c4: @ 0x020f61c4
 ov01_data_020f61cc: @ 0x020f61cc
 	.word Obj0BF_State10, 0x00000000
 ov01_data_020f61d4: @ 0x020f61d4
-	.word func_0204ac7c, 0x00000000
+	.word Obj0EF_State3, 0x00000000
 ov01_data_020f61dc: @ 0x020f61dc
 	.word Obj0BF_State7, 0x00000000
 ov01_data_020f61e4: @ 0x020f61e4
@@ -7687,15 +7687,15 @@ ov01_data_020f6294: @ 0x020f6294
 	.word Obj0BF_State4, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f62a4: @ 0x020f62a4
 	.word Obj0BF_Init, Obj0BF_Update, Obj0BF_Dtor, Obj0BF_DeletingDtor
-	.word func_0200e66c, Obj0BF_Vfunc14, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Obj0BF_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f62d0: @ 0x020f62d0
 	.word thunk_Obj0BF_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, Obj0BF_Draw
 	.word SimpleTrigger_Vfunc3C, TriggerObject_Vfunc40, Obj0BF_Vfunc44, TriggerObject_Vfunc48
 	.word 0x00000000, 0x00000000, Obj109_Init, Obj109_Update
-	.word Obj109_Dtor, Obj109_DeletingDtor, func_0200e66c, func_0200e668
-	.word func_0200e6ac, func_0200e6b0, Object_GetSegments, 0x00000000
-	.word 0x00000000, ov01_func_020e740c, thunk_Object_GetSegments_3, ov01_func_020e7340
+	.word Obj109_Dtor, Obj109_DeletingDtor, Object_Vfunc10, Object_Vfunc14
+	.word Object_Vfunc18, Object_HandleMessage, Object_GetSegments, 0x00000000
+	.word 0x00000000, thunk_Obj109_Draw, thunk_Object_GetSegments_3, Obj109_Draw
 ov01_data_020f6330: @ 0x020f6330
 	.word 0xffffffff
 ov01_data_020f6334: @ 0x020f6334
@@ -7706,19 +7706,19 @@ ov01_data_020f6344: @ 0x020f6344
 	.word Obj05E_State3, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f6354: @ 0x020f6354
 	.word Obj05E_Init, Obj05E_Update, Obj05E_Dtor, Obj05E_DeletingDtor
-	.word func_0200e66c, Obj05E_Vfunc14, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Obj05E_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f6380: @ 0x020f6380
 	.word thunk_Obj05E_Draw, thunk_Object_GetSegments_3, Obj05E_Draw, 0x00000000
 	.word 0x00000000
 ov01_data_020f6394: @ 0x020f6394
 	.word Obj0A5_Init, Obj0A5_Update, Obj0A5_Dtor, Obj0A5_DeletingDtor
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f63c0: @ 0x020f63c0
 	.word thunk_Obj0A5_Draw, thunk_Object_GetSegments_3, Obj0A5_Draw
 ov01_data_020f63cc: @ 0x020f63cc
-	.word func_0204ac7c, 0x00000000
+	.word Obj0EF_State3, 0x00000000
 ov01_data_020f63d4: @ 0x020f63d4
 	.word Obj05F_State1, 0x00000000
 ov01_data_020f63dc: @ 0x020f63dc
@@ -7735,14 +7735,14 @@ ov01_data_020f6404: @ 0x020f6404
 	.word Obj05F_State2, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f6414: @ 0x020f6414
 	.word Obj05F_Init, Obj05F_Update, Obj05F_Dtor, Obj05F_DeletingDtor
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f6440: @ 0x020f6440
 	.word thunk_Obj05F_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, Obj05F_Draw
 	.word Obj05F_Vfunc3C, TriggerObject_Vfunc40, Obj05F_Vfunc44, TriggerObject_Vfunc48
 	.word 0x00000000, 0x00000000, Obj108_Init, Obj108_Update
-	.word Obj108_Dtor, Obj108_DeletingDtor, func_0200e66c, func_0200e668
-	.word func_0200e6ac, func_0200e6b0
+	.word Obj108_Dtor, Obj108_DeletingDtor, Object_Vfunc10, Object_Vfunc14
+	.word Object_Vfunc18, Object_HandleMessage
 ov01_data_020f6488: @ 0x020f6488
 	.word Obj0F1_State1, 0x00000000
 ov01_data_020f6490: @ 0x020f6490
@@ -7750,7 +7750,7 @@ ov01_data_020f6490: @ 0x020f6490
 ov01_data_020f6498: @ 0x020f6498
 	.word Obj05B_State1, 0x00000000
 ov01_data_020f64a0: @ 0x020f64a0
-	.word ov01_func_020e934c, 0x00000000
+	.word Obj05B_State3, 0x00000000
 ov01_data_020f64a8: @ 0x020f64a8
 	.word Obj05B_State1, 0x00000000
 ov01_data_020f64b0: @ 0x020f64b0
@@ -7761,17 +7761,17 @@ ov01_data_020f64c0: @ 0x020f64c0
 	.word Obj0F1_State3, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f64d0: @ 0x020f64d0
 	.word Obj05B_Init, Obj05B_Update, Obj05B_Dtor, Obj05B_DeletingDtor
-	.word func_0200e66c, Obj05B_Vfunc14, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Obj05B_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f64fc: @ 0x020f64fc
 	.word thunk_Obj05B_Callback1, thunk_Object_GetSegments_3, Obj05B_Callback1, 0x00000000
 	.word 0x00000000, Obj116_Init, Obj116_Update, Obj115_Dtor
-	.word Obj115_DeletingDtor, func_0200e66c, func_0200e668, func_0200e6ac
-	.word func_0200e6b0, Object_GetSegments, 0x00000000, 0x00000000
-	.word thunk_Obj116_Draw_2, thunk_Object_GetSegments_3, Obj116_InitParticle, ov01_func_020e9630
+	.word Obj115_DeletingDtor, Object_Vfunc10, Object_Vfunc14, Object_Vfunc18
+	.word Object_HandleMessage, Object_GetSegments, 0x00000000, 0x00000000
+	.word thunk_Obj116_Draw_2, thunk_Object_GetSegments_3, Obj116_InitParticle, Obj115_UpdateParticle
 	.word ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, Obj116_Draw
 ov01_data_020f6558: @ 0x020f6558
-	.word func_0204ac7c, 0x00000000
+	.word Obj0EF_State3, 0x00000000
 ov01_data_020f6560: @ 0x020f6560
 	.word Obj0AF_State5, 0x00000000
 ov01_data_020f6568: @ 0x020f6568
@@ -7796,14 +7796,14 @@ ov01_data_020f65b0: @ 0x020f65b0
 	.word Obj0AF_State2, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f65c0: @ 0x020f65c0
 	.word Obj036_Init, Obj036_Update, Obj036_Dtor, Obj036_DeletingDtor
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f65ec: @ 0x020f65ec
-	.word thunk_Obj0DB_Draw_3, thunk_Object_GetSegments_3, AnimObject_Draw, Obj0DB_Draw
+	.word thunk_Obj0DB_Draw_3, thunk_Object_GetSegments_3, AnimObject_Draw, DrawObject_Draw
 	.word 0x00000000, 0x00000000
 ov01_data_020f6604: @ 0x020f6604
 	.word Obj0AF_Init, Obj0AF_Update, Obj0AF_Dtor, Obj0AF_DeletingDtor
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f6630: @ 0x020f6630
 	.word thunk_Obj0AF_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, Obj0AF_Draw
@@ -7835,31 +7835,31 @@ ov01_data_020f66a8: @ 0x020f66a8
 ov01_data_020f66b0: @ 0x020f66b0
 	.word Obj0F1_State3, 0x00000000
 ov01_data_020f66b8: @ 0x020f66b8
-	.word func_0204ac7c, 0x00000000
+	.word Obj0EF_State3, 0x00000000
 ov01_data_020f66c0: @ 0x020f66c0
-	.word func_0204aba0, 0x00000000, 0x00000000, 0x00000000
+	.word Obj0EF_State1, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f66d0: @ 0x020f66d0
 	.word Obj061_Init, Obj061_Update, Obj061_Dtor, Obj061_DeletingDtor
-	.word func_0200e66c, Obj061_Vfunc14, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Obj061_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f66fc: @ 0x020f66fc
 	.word thunk_Obj061_Draw, thunk_Object_GetSegments_3, Obj061_Draw, 0x00000000
 	.word 0x00000000
 ov01_data_020f6710: @ 0x020f6710
 	.word Obj084_Init, Obj084_Update, Obj084_Dtor, Obj084_DeletingDtor
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f673c: @ 0x020f673c
 	.word thunk_Obj084_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, Obj084_Draw
 	.word 0x00000000, 0x00000000, Obj05D_Init, Obj05D_Update
-	.word Obj05D_Dtor, Obj05D_DeletingDtor, func_0200e66c, func_0200e668
-	.word func_0200e6ac, func_0200e6b0, 0x00000000, 0x00000000
+	.word Obj05D_Dtor, Obj05D_DeletingDtor, Object_Vfunc10, Object_Vfunc14
+	.word Object_Vfunc18, Object_HandleMessage, 0x00000000, 0x00000000
 ov01_data_020f677c: @ 0x020f677c
 	.word Obj085_Init, Obj085_Update, Obj085_Dtor, Obj085_DeletingDtor
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f67a8: @ 0x020f67a8
-	.word ov01_func_020eba38, thunk_Object_GetSegments_3, AnimObject_Draw, ov01_func_020eb9bc
+	.word thunk_Obj085_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, Obj085_Draw
 ov01_data_020f67b8: @ 0x020f67b8
 	.word 0x0000119a, 0x00002333
 ov01_data_020f67c0: @ 0x020f67c0
@@ -7871,7 +7871,7 @@ ov01_data_020f67d0: @ 0x020f67d0
 ov01_data_020f67d8: @ 0x020f67d8
 	.word Obj107_State1, 0x00000000
 ov01_data_020f67e0: @ 0x020f67e0
-	.word func_0204ac7c, 0x00000000
+	.word Obj0EF_State3, 0x00000000
 ov01_data_020f67e8: @ 0x020f67e8
 	.word Obj048_State1, 0x00000000
 ov01_data_020f67f0: @ 0x020f67f0
@@ -7895,29 +7895,29 @@ ov01_data_020f6830: @ 0x020f6830
 	.word 0x00000000
 ov01_data_020f6844: @ 0x020f6844
 	.word Obj107_Init, Obj107_Update, Obj107_Dtor, Obj107_DeletingDtor
-	.word func_0200e66c, Obj107_Vfunc14, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Obj107_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f6870: @ 0x020f6870
 	.word thunk_Obj107_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, Obj107_Draw
 	.word 0x00000000, 0x00000000
 ov01_data_020f6888: @ 0x020f6888
 	.word Obj048_Init, Obj048_Update, Obj048_Dtor, Obj048_DeletingDtor
-	.word func_0200e66c, Obj048_Vfunc14, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Obj048_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f68b4: @ 0x020f68b4
 	.word thunk_Obj048_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, Obj048_Draw
 	.word 0x00000000, 0x00000000
 ov01_data_020f68cc: @ 0x020f68cc
 	.word Obj0AD_Init, Obj0AD_Update, Obj0AD_Dtor, Obj0AD_DeletingDtor
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f68f8: @ 0x020f68f8
-	.word ov01_func_020ec7cc, thunk_Object_GetSegments_3, AnimObject_Draw, func_0200fab8
+	.word thunk_SimpleTrigger_Draw_2, thunk_Object_GetSegments_3, AnimObject_Draw, SimpleTrigger_Draw
 	.word SimpleTrigger_Vfunc3C, TriggerObject_Vfunc40, Obj0AD_Vfunc44, TriggerObject_Vfunc48
 	.word 0x00000000, 0x00000000
 ov01_data_020f6920: @ 0x020f6920
 	.word Obj0E7_Init, Obj0E7_Update, Obj0E7_Dtor, Obj0E7_DeletingDtor
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f694c: @ 0x020f694c
 	.word thunk_Obj0E7_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, Obj0E7_Draw
@@ -7925,25 +7925,25 @@ ov01_data_020f694c: @ 0x020f694c
 	.word 0x00000000, 0x00000000
 ov01_data_020f6974: @ 0x020f6974
 	.word Obj10B_Init, Obj10B_Update, Obj10B_Dtor, Obj10B_DeletingDtor
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f69a0: @ 0x020f69a0
 	.word thunk_Obj10B_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, Obj10B_Draw
 	.word 0x00000000, 0x00000000, Obj10C_Init, Obj10C_Update
-	.word Obj10C_Dtor, Obj10C_DeletingDtor, func_0200e66c, func_0200e668
-	.word func_0200e6ac, func_0200e6b0, Object_GetSegments, 0x00000000
-	.word 0x00000000, thunk_ParticleSystem_Draw_3, thunk_Object_GetSegments_3, ov01_func_020ed66c
-	.word ov01_func_020ed700, ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw
+	.word Obj10C_Dtor, Obj10C_DeletingDtor, Object_Vfunc10, Object_Vfunc14
+	.word Object_Vfunc18, Object_HandleMessage, Object_GetSegments, 0x00000000
+	.word 0x00000000, thunk_ParticleSystem_Draw_3, thunk_Object_GetSegments_3, Obj10C_InitParticle
+	.word Obj10C_UpdateParticle, ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw
 ov01_data_020f6a00: @ 0x020f6a00
-	.word ov01_func_020e934c, 0x00000000
+	.word Obj05B_State3, 0x00000000
 ov01_data_020f6a08: @ 0x020f6a08
-	.word ov01_func_020e2b24, 0x00000000
+	.word HubScene_StateExit, 0x00000000
 ov01_data_020f6a10: @ 0x020f6a10
-	.word ov01_func_020e2ae4, 0x00000000
+	.word HubScene_StateBeginExit, 0x00000000
 ov01_data_020f6a18: @ 0x020f6a18
 	.word Obj10EBase_State4, 0x00000000
 ov01_data_020f6a20: @ 0x020f6a20
-	.word ov01_func_020edd18, 0x00000000
+	.word Obj10EBase_State6, 0x00000000
 ov01_data_020f6a28: @ 0x020f6a28
 	.word Obj10EBase_State4, 0x00000000
 ov01_data_020f6a30: @ 0x020f6a30
@@ -7963,36 +7963,36 @@ ov01_data_020f6a60: @ 0x020f6a60
 ov01_data_020f6a68: @ 0x020f6a68
 	.word Obj10EBase_State5, 0x00000000
 ov01_data_020f6a70: @ 0x020f6a70
-	.word ov01_func_020edd18, 0x00000000
+	.word Obj10EBase_State6, 0x00000000
 ov01_data_020f6a78: @ 0x020f6a78
 	.word Obj10EBase_State2, 0x00000000
 ov01_data_020f6a80: @ 0x020f6a80
 	.word Obj10EBase_State1, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f6a90: @ 0x020f6a90
 	.word Obj10EBase_Init, Obj10EBase_Update, Obj10EBase_Dtor, Obj10EBase_DeletingDtor
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word 0x00000000, 0x00000000, 0x00000000, ov01_func_020ee2c4
-	.word ov01_func_020ee2c8, ov01_func_020ee2cc, Obj10EBase_Callback1, 0x00000000
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word 0x00000000, 0x00000000, 0x00000000, Obj10EBase_CreateHud
+	.word Obj10EBase_ShowHud, Obj10EBase_HideHud, Obj10EBase_RemoveHud, 0x00000000
 	.word 0x00000000
 ov01_data_020f6ad4: @ 0x020f6ad4
 	.word Obj10EBase_Init, Obj10EBase_Update, Obj10F_Dtor, Obj10F_DeletingDtor
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word ov01_func_020eee84, ov01_func_020ef004, ov01_func_020ef014, ov01_func_020eee0c
-	.word ov01_func_020eee2c, ov01_func_020eee3c, ov01_func_020eee60, Obj10F_Vfunc3C
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Obj10F_UpdateChallenge, Obj10F_OnWin, Obj10F_UpdateEnding, Obj10F_CreateHud
+	.word Obj10F_ShowHud, Obj10F_HideHud, Obj10F_RemoveHud, Obj10F_Vfunc3C
 	.word 0x00000000, 0x00000000
 ov01_data_020f6b1c: @ 0x020f6b1c
 	.word Obj10EBase_Init, Obj10EBase_Update, Obj110_Dtor, Obj110_DeletingDtor
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word ov01_func_020ef4f4, ov01_func_020ef664, ov01_func_020ef674, ov01_func_020ef340
-	.word ov01_func_020ef39c, ov01_func_020ef3c8, ov01_func_020ef3f8, Obj110_Vfunc3C
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Obj110_UpdateChallenge, Obj110_OnWin, Obj110_UpdateEnding, Obj110_CreateHud
+	.word Obj110_ShowHud, Obj110_HideHud, Obj110_RemoveHud, Obj110_Vfunc3C
 	.word 0x00000000, 0x00000000
 ov01_data_020f6b64: @ 0x020f6b64
 	.word Obj10EBase_Init, Obj10E_Update, Obj10E_Dtor, Obj10E_DeletingDtor
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word ov01_func_020ee5b8, ov01_func_020eea44, ov01_func_020eea84, ov01_func_020ee44c
-	.word ov01_func_020ee51c, ov01_func_020ee540, ov01_func_020ee56c, Obj10E_Vfunc3C
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
+	.word Obj10E_UpdateChallenge, Obj10E_OnWin, Obj10E_UpdateEnding, Obj10E_CreateHud
+	.word Obj10E_ShowHud, Obj10E_HideHud, Obj10E_RemoveHud, Obj10E_Vfunc3C
 ov01_data_020f6ba4: @ 0x020f6ba4
-	.word func_0204ac7c, 0x00000000
+	.word Obj0EF_State3, 0x00000000
 ov01_data_020f6bac: @ 0x020f6bac
 	.word Obj0B4_State2, 0x00000000
 ov01_data_020f6bb4: @ 0x020f6bb4
@@ -8017,20 +8017,20 @@ ov01_data_020f6bfc: @ 0x020f6bfc
 	.word Obj0B4_State1, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f6c0c: @ 0x020f6c0c
 	.word Obj112_Init, Obj112_Update, Obj112_Dtor, Obj112_DeletingDtor
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word 0x00000000, 0x00000000
 ov01_data_020f6c34: @ 0x020f6c34
 	.word Obj0B4_Init, Obj0B4_Update, Obj0B4_Dtor, Obj0B4_DeletingDtor
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f6c60: @ 0x020f6c60
-	.word ov01_func_020ec7cc, thunk_Object_GetSegments_3, AnimObject_Draw, func_0200fab8
+	.word thunk_SimpleTrigger_Draw_2, thunk_Object_GetSegments_3, AnimObject_Draw, SimpleTrigger_Draw
 	.word SimpleTrigger_Vfunc3C, TriggerObject_Vfunc40, Obj0B4_Vfunc44, TriggerObject_Vfunc48
 	.word 0x00000000, 0x00000000, Obj042_Init, ParticleSystem_Update
-	.word Obj042_Dtor, Obj042_DeletingDtor, func_0200e66c, func_0200e668
-	.word func_0200e6ac, func_0200e6b0, Object_GetSegments, 0x00000000
-	.word 0x00000000, thunk_ParticleSystem_Draw_3, thunk_Object_GetSegments_3, ov01_func_020f01c0
-	.word ov01_func_020f0208, ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw
+	.word Obj042_Dtor, Obj042_DeletingDtor, Object_Vfunc10, Object_Vfunc14
+	.word Object_Vfunc18, Object_HandleMessage, Object_GetSegments, 0x00000000
+	.word 0x00000000, thunk_ParticleSystem_Draw_3, thunk_Object_GetSegments_3, Obj042_InitParticle
+	.word Obj042_UpdateParticle, ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw
 ov01_data_020f6cd0: @ 0x020f6cd0
 	.word Obj04E_State1, 0x00000000
 ov01_data_020f6cd8: @ 0x020f6cd8
@@ -8043,37 +8043,37 @@ ov01_data_020f6cf0: @ 0x020f6cf0
 	.word Obj04E_State2, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f6d00: @ 0x020f6d00
 	.word Obj04B_Init, Obj04B_Update, Obj04B_Dtor, Obj04B_DeletingDtor
-	.word func_0200e66c, Obj04B_Vfunc14, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Obj04B_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f6d2c: @ 0x020f6d2c
-	.word thunk_Obj0DB_Draw_3, thunk_Object_GetSegments_3, AnimObject_Draw, Obj0DB_Draw
+	.word thunk_Obj0DB_Draw_3, thunk_Object_GetSegments_3, AnimObject_Draw, DrawObject_Draw
 	.word 0x00000000, 0x00000000
 ov01_data_020f6d44: @ 0x020f6d44
 	.word Obj04E_Init, Obj04E_Update, Obj04E_Dtor, Obj04E_DeletingDtor
-	.word func_0200e66c, Obj04E_Vfunc14, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Obj04E_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f6d70: @ 0x020f6d70
-	.word thunk_Obj0DB_Draw_3, thunk_Object_GetSegments_3, AnimObject_Draw, Obj0DB_Draw
+	.word thunk_Obj0DB_Draw_3, thunk_Object_GetSegments_3, AnimObject_Draw, DrawObject_Draw
 	.word 0x00000000, 0x00000000, Obj05A_Init, Obj05A_Update
-	.word Obj05A_Dtor, Obj05A_DeletingDtor, func_0200e66c, func_0200e668
-	.word func_0200e6ac, func_0200e6b0, Object_GetSegments, 0x00000000
-	.word 0x00000000, thunk_ParticleSystem_Draw_3, thunk_Object_GetSegments_3, ov01_func_020f0df8
-	.word ov01_func_020f0fcc, ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw
+	.word Obj05A_Dtor, Obj05A_DeletingDtor, Object_Vfunc10, Object_Vfunc14
+	.word Object_Vfunc18, Object_HandleMessage, Object_GetSegments, 0x00000000
+	.word 0x00000000, thunk_ParticleSystem_Draw_3, thunk_Object_GetSegments_3, Obj05A_InitParticle
+	.word Obj05A_UpdateParticle, ParticleSystem_UpdateParticles, ParticleSystem_CopyParticle, ParticleSystem_Draw
 	.word 0x00000000, 0x00000000
 ov01_data_020f6dd8: @ 0x020f6dd8
 	.word Obj0B3_Init, Obj0B3_Update, Obj0B3_Dtor, Obj0B3_DeletingDtor
-	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f6e04: @ 0x020f6e04
 	.word thunk_Obj0B3_Draw, thunk_Object_GetSegments_3, Obj0B3_Draw
 ov01_data_020f6e10: @ 0x020f6e10
-	.word func_0204ac7c, 0x00000000
+	.word Obj0EF_State3, 0x00000000
 ov01_data_020f6e18: @ 0x020f6e18
 	.word Obj073_State5, 0x00000000
 ov01_data_020f6e20: @ 0x020f6e20
 	.word Obj073_State8, 0x00000000
 ov01_data_020f6e28: @ 0x020f6e28
-	.word ov01_func_020edd18, 0x00000000
+	.word Obj10EBase_State6, 0x00000000
 ov01_data_020f6e30: @ 0x020f6e30
 	.word Obj073_State9, 0x00000000
 ov01_data_020f6e38: @ 0x020f6e38
@@ -8162,10 +8162,10 @@ ov01_data_020f6f90: @ 0x020f6f90
 	.incbin "build/usa/extract/overlay9/ov001.bin", 0x14d90, 0x40
 ov01_data_020f6fd0: @ 0x020f6fd0
 	.word Obj073_Init, Obj073_Update, Obj073_Dtor, Obj073_DeletingDtor
-	.word func_0200e66c, Obj073_Vfunc14, Obj073_Vfunc18, func_0200e6b0
+	.word Object_Vfunc10, Obj073_Vfunc14, Obj073_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f6ffc: @ 0x020f6ffc
-	.word thunk_Obj073_Draw, thunk_Object_GetSegments_3, ov01_func_020f1ccc, Obj073_Draw
+	.word thunk_Obj073_Draw, thunk_Object_GetSegments_3, Obj073_DrawModel, Obj073_Draw
 	.word SimpleTrigger_Vfunc3C, TriggerObject_Vfunc40, Obj073_Vfunc44, TriggerObject_Vfunc48
 ov01_data_020f701c: @ 0x020f701c
 	.word Obj0E0_State3, 0x00000000
@@ -8191,10 +8191,10 @@ ov01_data_020f706c: @ 0x020f706c
 	.word Obj0E0_State1, 0x00000000, 0x00000000, 0x00000000
 ov01_data_020f707c: @ 0x020f707c
 	.word Obj0E0_Init, Obj0E0_Update, Obj0E0_Dtor, Obj0E0_DeletingDtor
-	.word func_0200e66c, Obj0E0_Vfunc14, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Obj0E0_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f70a8: @ 0x020f70a8
-	.word ov01_func_020ec7cc, thunk_Object_GetSegments_3, AnimObject_Draw, func_0200fab8
+	.word thunk_SimpleTrigger_Draw_2, thunk_Object_GetSegments_3, AnimObject_Draw, SimpleTrigger_Draw
 	.word SimpleTrigger_Vfunc3C, TriggerObject_Vfunc40, Obj0E0_Vfunc44, TriggerObject_Vfunc48
 ov01_data_020f70c8: @ 0x020f70c8
 	.word Obj0BC_State3, 0x00000000
@@ -8224,12 +8224,12 @@ ov01_data_020f7128: @ 0x020f7128
 	.word 0x00000000, 0x00001000, 0x00000000, 0x00000000
 	.word 0x00000000
 ov01_data_020f713c: @ 0x020f713c
-	.word ov01_func_020f5d64, 0x00000000, 0x00000000
+	.word WhiteTrail_BuildSegment, 0x00000000, 0x00000000
 ov01_data_020f7148: @ 0x020f7148
 	.word Obj0BC_Init, Obj0BC_Update, Obj0BC_Dtor, Obj0BC_DeletingDtor
-	.word func_0200e66c, Obj0BC_Vfunc14, func_0200e6ac, func_0200e6b0
+	.word Object_Vfunc10, Obj0BC_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov01_data_020f7174: @ 0x020f7174
-	.word ov01_func_020f5dd8, thunk_Object_GetSegments_3, AnimObject_Draw, ov01_func_020f5320
+	.word thunk_Obj0BC_Draw, thunk_Object_GetSegments_3, AnimObject_Draw, Obj0BC_Draw
 	.word SimpleTrigger_Vfunc3C, TriggerObject_Vfunc40, Obj0BC_Vfunc44, TriggerObject_Vfunc48
 	.word 0x00000000, 0x00000000, 0x00000000

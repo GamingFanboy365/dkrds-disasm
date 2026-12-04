@@ -22,11 +22,11 @@ EsrbScene_Create: @ 0x020e4b2c
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004d78
+	bl BgScreen_Ctor
 	movs r0, #0x3e
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_02004d78
+	bl BgScreen_Ctor
 .Lov02_020e4b54:
 	adds r0, r4, #0
 	pop {r4, pc}
@@ -49,18 +49,18 @@ EsrbScene_StateMain: @ 0x020e4b60
 	ldrb r0, [r4, r0]
 	cmp r0, #0
 	bne .Lov02_020e4bae
-	bl func_02003140
-	bl func_020408dc
-	bl func_02040948
+	bl SaveFS_Repair
+	bl Save_LoadSystemOrError
+	bl Save_IsSystemLoaded
 	cmp r0, #0
 	bne .Lov02_020e4ba8
-	bl func_0205f13c
-	bl func_020038ec
-	bl func_0205f12c
-	bl func_0203eb84
-	bl func_0203ecb4
-	bl func_02040e08
-	bl func_020408dc
+	bl SaveFS_EraseAllChecked
+	bl SaveFS_ResetCache
+	bl SaveFS_MountChecked
+	bl Profile_SetDefaults
+	bl Game_InitSessionDefaults
+	bl Save_WriteSystemBlocking
+	bl Save_LoadSystemOrError
 .Lov02_020e4ba8:
 	movs r1, #1
 	lsls r0, r1, #0xa
@@ -208,9 +208,9 @@ EsrbScene_SetupDisplay: @ 0x020e4c70
 	str r0, [r2]
 	bl VramPool_ResetAll
 	movs r0, #2
-	bl func_02017f80
+	bl Vram_SetupLayout
 	movs r0, #0
-	bl func_020149ac
+	bl Oam_Init
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 ov02_data_020e4ce0: @ 0x020e4ce0
@@ -272,7 +272,7 @@ FrontEndScene_OptionsEnter: @ 0x020e4d3c
 	bl func_02019de8
 	cmp r0, #0
 	bne .Lov02_020e4d72
-	bl func_02019e54
+	bl Rumble_Disable
 	ldr r1, ov02_data_020e4db4 @ =0x021027bc
 	ldr r0, ov02_data_020e4db0 @ =0x000005a4
 	movs r2, #0
@@ -708,14 +708,14 @@ FrontEndScene_OptionsCreateValue: @ 0x020e4f48
 	ldr r1, ov02_data_020e5158 @ =0x020d399c
 	adds r0, r4, #0
 	ldrb r1, [r1]
-	bl ov02_func_020e5864
+	bl FrontEndScene_VolumeToLevel
 	str r0, [sp, #8]
 	b .Lov02_020e50f8
 .Lov02_020e50ec:
 	ldr r1, ov02_data_020e5158 @ =0x020d399c
 	adds r0, r4, #0
 	ldrb r1, [r1, #1]
-	bl ov02_func_020e5864
+	bl FrontEndScene_VolumeToLevel
 	str r0, [sp, #8]
 .Lov02_020e50f8:
 	movs r0, #0x18
@@ -869,7 +869,7 @@ FrontEndScene_OptionsUpdate: @ 0x020e5168
 	movs r0, #0x14
 	movs r2, #3
 	str r3, [sp, #0xc]
-	bl func_0201dd04
+	bl Sound_PlaySEEx
 	ldr r1, ov02_data_020e52c8 @ =0x000005ec
 	str r0, [r4, r1]
 	movs r0, #0x7f
@@ -887,7 +887,7 @@ FrontEndScene_OptionsUpdate: @ 0x020e5168
 	movs r0, #0x12
 	movs r2, #3
 	str r3, [sp, #0xc]
-	bl func_0201dd04
+	bl Sound_PlaySEEx
 	movs r1, #0x5f
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -903,7 +903,7 @@ FrontEndScene_OptionsUpdate: @ 0x020e5168
 	adds r1, r0, #0
 	ldr r0, ov02_data_020e52c8 @ =0x000005ec
 	ldr r0, [r4, r0]
-	bl func_0201e0c8
+	bl Sound_SetVolume
 	movs r0, #0x7f
 	lsls r0, r0, #0xc
 	movs r1, #0x20
@@ -912,7 +912,7 @@ FrontEndScene_OptionsUpdate: @ 0x020e5168
 	movs r0, #0x5f
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_0201e0c8
+	bl Sound_SetVolume
 	add sp, #0x18
 	pop {r3, r4, r5, pc}
 .Lov02_020e5288:
@@ -1048,8 +1048,8 @@ FrontEndScene_OptionsHandleInput: @ 0x020e5360
 	bl Sound_PlayButton3
 	adds r0, r4, #0
 	bl FrontEndScene_GoBack
-	bl func_02040d1c
-	bl func_02040da0
+	bl Save_WriteCurrentSlot
+	bl Save_RequestWriteSystem
 	b .Lov02_020e56bc
 .Lov02_020e539a:
 	ldr r0, [sp, #0x10]
@@ -1138,7 +1138,7 @@ FrontEndScene_OptionsHandleInput: @ 0x020e5360
 	movs r1, #0
 	adds r0, r4, #0
 	mvns r1, r1
-	bl ov02_func_020e5750
+	bl FrontEndScene_OptionsChangeValue
 	ldr r1, ov02_data_020e56cc @ =0x000005e8
 	adds r0, r4, #0
 	ldr r1, [r4, r1]
@@ -1170,7 +1170,7 @@ FrontEndScene_OptionsHandleInput: @ 0x020e5360
 .Lov02_020e547e:
 	adds r0, r4, #0
 	movs r1, #1
-	bl ov02_func_020e5750
+	bl FrontEndScene_OptionsChangeValue
 	ldr r1, ov02_data_020e56cc @ =0x000005e8
 	adds r0, r4, #0
 	ldr r1, [r4, r1]
@@ -1221,7 +1221,7 @@ FrontEndScene_OptionsHandleInput: @ 0x020e5360
 	bne .Lov02_020e54fc
 	adds r0, r4, #0
 	movs r1, #1
-	bl ov02_func_020e5750
+	bl FrontEndScene_OptionsChangeValue
 	ldr r1, ov02_data_020e56cc @ =0x000005e8
 	adds r0, r4, #0
 	ldr r1, [r4, r1]
@@ -1266,7 +1266,7 @@ FrontEndScene_OptionsHandleInput: @ 0x020e5360
 	bne .Lov02_020e555a
 	adds r0, r4, #0
 	movs r1, #1
-	bl ov02_func_020e5750
+	bl FrontEndScene_OptionsChangeValue
 	ldr r1, ov02_data_020e56cc @ =0x000005e8
 	adds r0, r4, #0
 	ldr r1, [r4, r1]
@@ -1310,7 +1310,7 @@ FrontEndScene_OptionsHandleInput: @ 0x020e5360
 	bne .Lov02_020e55b2
 	adds r0, r4, #0
 	movs r1, #1
-	bl ov02_func_020e5750
+	bl FrontEndScene_OptionsChangeValue
 	ldr r1, ov02_data_020e56cc @ =0x000005e8
 	adds r0, r4, #0
 	ldr r1, [r4, r1]
@@ -1359,14 +1359,14 @@ FrontEndScene_OptionsHandleInput: @ 0x020e5360
 	lsls r1, r1, #0x18
 	adds r0, r4, #0
 	lsrs r1, r1, #0x18
-	bl ov02_func_020e5864
-	bl func_0201c704
+	bl FrontEndScene_VolumeToLevel
+	bl Sound_LevelToVolume
 	ldr r1, ov02_data_020e56e4 @ =0x020d399c
 	strb r0, [r1]
 	adds r0, r1, #0
 	ldrb r0, [r0]
 	movs r1, #0
-	bl func_0201d384
+	bl Music_MoveVolume
 	ldr r1, ov02_data_020e56cc @ =0x000005e8
 	adds r0, r4, #0
 	ldr r1, [r4, r1]
@@ -1413,8 +1413,8 @@ FrontEndScene_OptionsHandleInput: @ 0x020e5360
 	lsls r1, r1, #0x18
 	adds r0, r4, #0
 	lsrs r1, r1, #0x18
-	bl ov02_func_020e5864
-	bl func_0201c704
+	bl FrontEndScene_VolumeToLevel
+	bl Sound_LevelToVolume
 	ldr r1, ov02_data_020e56e4 @ =0x020d399c
 	strb r0, [r1, #1]
 	adds r0, r1, #0
@@ -1422,7 +1422,7 @@ FrontEndScene_OptionsHandleInput: @ 0x020e5360
 	movs r1, #0x7f
 	bl FX_Div
 	movs r1, #0
-	bl func_0201e238
+	bl Sound_SetMasterVolume
 	ldr r1, ov02_data_020e56cc @ =0x000005e8
 	adds r0, r4, #0
 	ldr r1, [r4, r1]
@@ -1522,8 +1522,8 @@ FrontEndScene_OptionsRefreshValue: @ 0x020e56e8
 .Lov02_020e574e:
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start ov02_func_020e5750
-ov02_func_020e5750: @ 0x020e5750
+	thumb_func_start FrontEndScene_OptionsChangeValue
+FrontEndScene_OptionsChangeValue: @ 0x020e5750
 	push {r4, lr}
 	adds r4, r1, #0
 	ldr r1, ov02_data_020e5834 @ =0x000005e8
@@ -1578,14 +1578,14 @@ ov02_func_020e5750: @ 0x020e5750
 	ldrb r0, [r0, #3]
 	cmp r0, #0
 	beq .Lov02_020e57be
-	bl func_02019e40
+	bl Rumble_Enable
 	ldr r0, ov02_data_020e5844 @ =0x00000aa8
 	movs r1, #2
-	bl func_02019f10
+	bl Rumble_PlayScrape
 	pop {r4, pc}
 .Lov02_020e57be:
-	bl func_02019e7c
-	bl func_02019e54
+	bl Rumble_Stop
+	bl Rumble_Disable
 	pop {r4, pc}
 .Lov02_020e57c8:
 	ldr r0, ov02_data_020e5840 @ =0x020d399c
@@ -1603,7 +1603,7 @@ ov02_func_020e5750: @ 0x020e5750
 .Lov02_020e57dc:
 	ldr r1, ov02_data_020e5840 @ =0x020d399c
 	ldrb r1, [r1]
-	bl ov02_func_020e5864
+	bl FrontEndScene_VolumeToLevel
 	adds r0, r0, r4
 	bpl .Lov02_020e57ec
 	movs r0, #0
@@ -1613,17 +1613,17 @@ ov02_func_020e5750: @ 0x020e5750
 	ble .Lov02_020e57f2
 	movs r0, #5
 .Lov02_020e57f2:
-	bl func_0201c704
+	bl Sound_LevelToVolume
 	ldr r1, ov02_data_020e5840 @ =0x020d399c
 	strb r0, [r1]
 	ldrb r0, [r1]
 	movs r1, #0
-	bl func_0201d384
+	bl Music_MoveVolume
 	pop {r4, pc}
 .Lov02_020e5804:
 	ldr r1, ov02_data_020e5840 @ =0x020d399c
 	ldrb r1, [r1, #1]
-	bl ov02_func_020e5864
+	bl FrontEndScene_VolumeToLevel
 	adds r0, r0, r4
 	bpl .Lov02_020e5814
 	movs r0, #0
@@ -1633,14 +1633,14 @@ ov02_func_020e5750: @ 0x020e5750
 	ble .Lov02_020e581a
 	movs r0, #5
 .Lov02_020e581a:
-	bl func_0201c704
+	bl Sound_LevelToVolume
 	ldr r1, ov02_data_020e5840 @ =0x020d399c
 	strb r0, [r1, #1]
 	ldrb r0, [r1, #1]
 	movs r1, #0x7f
 	bl FX_Div
 	movs r1, #0
-	bl func_0201e238
+	bl Sound_SetMasterVolume
 .Lov02_020e5830:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -1674,8 +1674,8 @@ ov02_data_020e585c: @ 0x020e585c
 ov02_data_020e5860: @ 0x020e5860
 	.word Text_Get
 
-	thumb_func_start ov02_func_020e5864
-ov02_func_020e5864: @ 0x020e5864
+	thumb_func_start FrontEndScene_VolumeToLevel
+FrontEndScene_VolumeToLevel: @ 0x020e5864
 	push {r3, lr}
 	lsls r0, r1, #0xc
 	ldr r1, ov02_data_020e5878 @ =0x00019666
@@ -1890,7 +1890,7 @@ SharePlayerEntry_Init: @ 0x020e5978
 	str r0, [r5]
 	adds r0, r5, #0
 	adds r0, #0xc8
-	bl func_0201796c
+	bl TouchRect_Ctor
 	subs r0, r7, #1
 	movs r1, #0x38
 	adds r6, r0, #0
@@ -1942,7 +1942,7 @@ SharePlayerEntry_Init: @ 0x020e5978
 	blx r4
 	adds r0, r5, #0
 	adds r0, #0xc8
-	bl func_02017660
+	bl Touch_AddTapArea
 	adds r0, r5, #0
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
@@ -1964,7 +1964,7 @@ SharePlayerEntry_Dtor: @ 0x020e5a9c
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0xc8
-	bl func_02017690
+	bl Touch_RemoveTapArea
 	adds r0, r4, #0
 	adds r0, #0xf0
 	bl IconTextLabel_ReleaseHandle
@@ -1984,7 +1984,7 @@ SharePlayerEntry_DeletingDtor: @ 0x020e5ac4
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0xc8
-	bl func_02017690
+	bl Touch_RemoveTapArea
 	adds r0, r4, #0
 	adds r0, #0xf0
 	bl IconTextLabel_ReleaseHandle
@@ -2022,15 +2022,15 @@ FrontEndScene_DataShareEnter: @ 0x020e5af4
 	ldr r0, ov02_data_020e5b5c @ =0x00001074
 	movs r1, #1
 	adds r0, r4, r0
-	bl ov02_func_02101c28
+	bl CornerCursor_Init
 	ldr r0, ov02_data_020e5b5c @ =0x00001074
 	adds r0, r4, r0
-	bl ov02_func_02101cac
+	bl CornerCursor_Hide
 	ldr r0, ov02_data_020e5b60 @ =0x00000524
 	movs r1, #1
 	strb r1, [r4, r0]
 	ldr r0, ov02_data_020e5b64 @ =0x020d3b92
-	bl func_02009488
+	bl Net_SetLocalPlayerName
 	ldr r0, ov02_data_020e5b68 @ =0x00004540
 	bl operator_new
 	cmp r0, #0
@@ -2040,7 +2040,7 @@ FrontEndScene_DataShareEnter: @ 0x020e5af4
 	ldr r1, ov02_data_020e5b6c @ =0x027e0bc0
 	str r0, [r1]
 	movs r1, #8
-	bl func_0200d304
+	bl LinkManager_BeginSync
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov02_data_020e5b58: @ 0x020e5b58
@@ -2056,8 +2056,8 @@ ov02_data_020e5b68: @ 0x020e5b68
 ov02_data_020e5b6c: @ 0x020e5b6c
 	.word 0x027e0bc0
 
-	thumb_func_start ov02_func_020e5b70
-ov02_func_020e5b70: @ 0x020e5b70
+	thumb_func_start FrontEndScene_DataShareSetStep
+FrontEndScene_DataShareSetStep: @ 0x020e5b70
 	movs r2, #0x66
 	lsls r2, r2, #4
 	str r1, [r0, r2]
@@ -2065,8 +2065,8 @@ ov02_func_020e5b70: @ 0x020e5b70
 	str r1, [r0, r2]
 	bx lr
 
-	thumb_func_start ov02_func_020e5b7c
-ov02_func_020e5b7c: @ 0x020e5b7c
+	thumb_func_start FrontEndScene_DataShareGoToStep
+FrontEndScene_DataShareGoToStep: @ 0x020e5b7c
 	movs r2, #0x66
 	lsls r2, r2, #4
 	str r1, [r0, r2]
@@ -2102,7 +2102,7 @@ FrontEndScene_DataShareUpdate: @ 0x020e5b84
 	bl MenuScene_PollInput
 	ldr r0, ov02_data_020e5eac @ =0x00001074
 	adds r0, r4, r0
-	bl ov02_func_02101cac
+	bl CornerCursor_Hide
 	movs r0, #0x37
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -2113,7 +2113,7 @@ FrontEndScene_DataShareUpdate: @ 0x020e5b84
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020e5c34
-	bl func_02009340
+	bl Net_Update
 	ldr r0, ov02_data_020e5eb0 @ =0x00000554
 	ldr r0, [r4, r0]
 	cmp r0, #0
@@ -2150,13 +2150,13 @@ FrontEndScene_DataShareUpdate: @ 0x020e5b84
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov02_020e5c34
-	bl func_020095c4
+	bl Net_GetLinkLevel
 	adds r2, r0, #0
 	ldr r0, ov02_data_020e5eb0 @ =0x00000554
 	movs r1, #3
 	ldr r0, [r4, r0]
 	subs r1, r1, r2
-	bl func_02013030
+	bl Sprite_SetFrame
 .Lov02_020e5c34:
 	ldr r1, ov02_data_020e5ec0 @ =0x00000664
 	ldr r0, [r4, r1]
@@ -2256,12 +2256,12 @@ FrontEndScene_DataShareUpdate: @ 0x020e5b84
 	bl Net_IsConnected
 	cmp r0, #0
 	bne .Lov02_020e5cf8
-	bl func_0200b904
+	bl NetSession_Setup
 	b .Lov02_020e5cfc
 .Lov02_020e5cf8:
-	bl func_02009364
+	bl Net_Reset
 .Lov02_020e5cfc:
-	bl func_02009378
+	bl Net_IsIdle
 	cmp r0, #0
 	bne .Lov02_020e5d06
 .Lov02_020e5d04:
@@ -2307,7 +2307,7 @@ FrontEndScene_DataShareUpdate: @ 0x020e5b84
 	bl Sound_PlaySelect1
 	adds r0, r4, #0
 	movs r1, #2
-	bl ov02_func_020e5b7c
+	bl FrontEndScene_DataShareGoToStep
 	b .Lov02_020e5de6
 .Lov02_020e5d5c:
 	movs r1, #0
@@ -2353,7 +2353,7 @@ FrontEndScene_DataShareUpdate: @ 0x020e5b84
 	bl Sound_PlaySelect1
 	adds r0, r4, #0
 	movs r1, #3
-	bl ov02_func_020e5b7c
+	bl FrontEndScene_DataShareGoToStep
 	b .Lov02_020e5de6
 .Lov02_020e5dbc:
 	movs r1, #1
@@ -2385,11 +2385,11 @@ FrontEndScene_DataShareUpdate: @ 0x020e5b84
 	bl Sound_PlayButton3
 	adds r0, r4, #0
 	movs r1, #7
-	bl ov02_func_020e5b70
+	bl FrontEndScene_DataShareSetStep
 .Lov02_020e5e00:
 	ldr r0, ov02_data_020e5eac @ =0x00001074
 	adds r0, r4, r0
-	bl ov02_func_02101cc8
+	bl CornerCursor_Show
 	movs r0, #0xb7
 	lsls r0, r0, #2
 	ldrh r1, [r4, r0]
@@ -2465,7 +2465,7 @@ FrontEndScene_DataShareUpdate: @ 0x020e5b84
 	adds r0, r4, r0
 	subs3 r2, r2, 1
 	adds r3, r7, #0
-	bl ov02_func_02101ce4
+	bl CornerCursor_Update
 	ldr r0, ov02_data_020e5ee0 @ =0x00000524
 	b .Lov02_020e5ee4
 	.byte 0xc0, 0x46
@@ -2548,18 +2548,18 @@ ov02_data_020e5ee0: @ 0x020e5ee0
 	beq .Lov02_020e5f68
 	b .Lov02_020e5f7c
 .Lov02_020e5f42:
-	bl func_02009378
+	bl Net_IsIdle
 	cmp r0, #0
 	beq .Lov02_020e5f7c
 	add r0, sp, #0x14
-	bl func_02009498
+	bl Net_GetLocalPlayerName
 	movs r0, #3
 	str r0, [sp, #0x34]
 	movs r1, #2
 	add r0, sp, #0xc
 	strh r1, [r0, #0x24]
 	add r0, sp, #0x14
-	bl func_02009534
+	bl Net_StartHost
 	ldr r0, ov02_data_020e61ec @ =0x00000678
 	movs r1, #2
 	str r1, [r4, r0]
@@ -2568,10 +2568,10 @@ ov02_data_020e5ee0: @ 0x020e5ee0
 	bl Net_GetPlayerCount
 	cmp r0, #0
 	ble .Lov02_020e5f7c
-	bl func_02009548
+	bl Net_CloseEntry
 	adds r0, r4, #0
 	movs r1, #5
-	bl ov02_func_020e5b70
+	bl FrontEndScene_DataShareSetStep
 .Lov02_020e5f7c:
 	ldr r1, [sp, #0x10]
 	ldr r2, [sp, #0xc]
@@ -2582,11 +2582,11 @@ ov02_data_020e5ee0: @ 0x020e5ee0
 .Lov02_020e5f8a:
 	b .Lov02_020e62c2
 .Lov02_020e5f8c:
-	bl func_02009364
+	bl Net_Reset
 	bl Sound_PlayButton3
 	adds r0, r4, #0
 	movs r1, #1
-	bl ov02_func_020e5b7c
+	bl FrontEndScene_DataShareGoToStep
 	add sp, #0x40
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov02_020e5fa0:
@@ -2600,7 +2600,7 @@ ov02_data_020e5ee0: @ 0x020e5ee0
 	adds r0, #0x24
 	str r1, [r4, r0]
 	adds r0, r4, #0
-	bl ov02_func_020e64cc
+	bl FrontEndScene_DataShareClearPlayers
 .Lov02_020e5fb8:
 	ldr r1, ov02_data_020e61ec @ =0x00000678
 	ldr r2, [r4, r1]
@@ -2613,23 +2613,23 @@ ov02_data_020e5ee0: @ 0x020e5ee0
 	beq .Lov02_020e5fe2
 	b .Lov02_020e5ff6
 .Lov02_020e5fcc:
-	bl func_02009378
+	bl Net_IsIdle
 	cmp r0, #0
 	beq .Lov02_020e5ff6
 	ldr r0, ov02_data_020e61ec @ =0x00000678
 	movs r1, #3
 	str r1, [r4, r0]
 	ldr r0, ov02_data_020e61f0 @ =0x020e6735
-	bl func_0200bae8
+	bl NetSession_StartScan
 	b .Lov02_020e5ff6
 .Lov02_020e5fe2:
-	bl func_0200bca8
+	bl NetSession_IsScanning
 	cmp r0, #0
 	bne .Lov02_020e5ff6
 	adds r0, r4, #0
 	bl FrontEndScene_DataShareListPlayers
 	ldr r0, ov02_data_020e61f0 @ =0x020e6735
-	bl func_0200bae8
+	bl NetSession_StartScan
 .Lov02_020e5ff6:
 	ldr r1, [sp, #0x10]
 	ldr r2, [sp, #0xc]
@@ -2638,12 +2638,12 @@ ov02_data_020e5ee0: @ 0x020e5ee0
 	cmp r0, #0
 	beq .Lov02_020e601e
 	adds r0, r4, #0
-	bl ov02_func_020e64cc
-	bl func_02009364
+	bl FrontEndScene_DataShareClearPlayers
+	bl Net_Reset
 	bl Sound_PlayButton3
 	adds r0, r4, #0
 	movs r1, #1
-	bl ov02_func_020e5b7c
+	bl FrontEndScene_DataShareGoToStep
 	add sp, #0x40
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov02_020e601e:
@@ -2659,7 +2659,7 @@ ov02_data_020e5ee0: @ 0x020e5ee0
 	beq .Lov02_020e604e
 	adds r7, #0xc8
 	adds r0, r7, #0
-	bl func_020177dc
+	bl Touch_IsTapAreaHit
 	cmp r0, #0
 	beq .Lov02_020e604e
 	ldr r0, ov02_data_020e61f8 @ =0x00000674
@@ -2667,7 +2667,7 @@ ov02_data_020e5ee0: @ 0x020e5ee0
 	bl Sound_PlaySelect1
 	adds r0, r4, #0
 	movs r1, #4
-	bl ov02_func_020e5b70
+	bl FrontEndScene_DataShareSetStep
 .Lov02_020e604e:
 	adds3 r5, r5, 1
 	adds3 r6, r6, 4
@@ -2700,10 +2700,10 @@ ov02_data_020e5ee0: @ 0x020e5ee0
 	add sp, #0x40
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov02_020e6086:
-	bl func_0200bca8
+	bl NetSession_IsScanning
 	cmp r0, #0
 	beq .Lov02_020e6092
-	bl func_02009364
+	bl Net_Reset
 .Lov02_020e6092:
 	ldr r0, ov02_data_020e61ec @ =0x00000678
 	movs r1, #4
@@ -2711,7 +2711,7 @@ ov02_data_020e5ee0: @ 0x020e5ee0
 	str r1, [r4, r0]
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov02_020e609c:
-	bl func_02009378
+	bl Net_IsIdle
 	cmp r0, #0
 	beq .Lov02_020e6102
 	ldr r0, ov02_data_020e61f8 @ =0x00000674
@@ -2721,28 +2721,28 @@ ov02_data_020e5ee0: @ 0x020e5ee0
 	adds r1, r4, r1
 	ldr r0, [r1, r0]
 	adds3 r0, r0, 4
-	bl func_0200959c
+	bl Net_JoinHost
 	ldr r0, ov02_data_020e61ec @ =0x00000678
 	movs r1, #5
 	add sp, #0x40
 	str r1, [r4, r0]
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov02_020e60c0:
-	bl func_02009378
+	bl Net_IsIdle
 	cmp r0, #0
 	beq .Lov02_020e60d4
 	adds r0, r4, #0
 	movs r1, #3
-	bl ov02_func_020e5b70
+	bl FrontEndScene_DataShareSetStep
 	add sp, #0x40
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov02_020e60d4:
-	bl func_020093b8
+	bl Net_IsClient
 	cmp r0, #0
 	beq .Lov02_020e6102
 	adds r0, r4, #0
 	movs r1, #5
-	bl ov02_func_020e5b70
+	bl FrontEndScene_DataShareSetStep
 	add sp, #0x40
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov02_020e60e8:
@@ -2750,12 +2750,12 @@ ov02_data_020e5ee0: @ 0x020e5ee0
 	beq .Lov02_020e60f4
 	ldr r0, ov02_data_020e61fc @ =0x027e0bc0
 	ldr r0, [r0]
-	bl func_0200d318
+	bl LinkManager_SendSyncReady
 .Lov02_020e60f4:
 	ldr r0, ov02_data_020e61fc @ =0x027e0bc0
 	movs r1, #1
 	ldr r0, [r0]
-	bl func_0200d3cc
+	bl LinkManager_IsSyncDone
 	cmp r0, #0
 	bne .Lov02_020e6104
 .Lov02_020e6102:
@@ -2763,20 +2763,20 @@ ov02_data_020e5ee0: @ 0x020e5ee0
 .Lov02_020e6104:
 	adds r0, r4, #0
 	movs r1, #6
-	bl ov02_func_020e5b7c
+	bl FrontEndScene_DataShareGoToStep
 	add sp, #0x40
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov02_020e6110:
 	cmp r1, #0
 	beq .Lov02_020e614a
 	adds r0, r4, #0
-	bl ov02_func_020e64cc
+	bl FrontEndScene_DataShareClearPlayers
 	movs r0, #0x46
 	lsls r0, r0, #2
 	bl operator_new
 	adds r5, r0, #0
 	beq .Lov02_020e6144
-	bl func_02009398
+	bl Net_IsHost
 	cmp r0, #0
 	beq .Lov02_020e6132
 	movs r1, #2
@@ -2802,10 +2802,10 @@ ov02_data_020e5ee0: @ 0x020e5ee0
 	ldr r1, [sp, #0x10]
 	ldr r2, [sp, #0xc]
 	bl DataBrowser_Update
-	bl func_02009378
+	bl Net_IsIdle
 	cmp r0, #0
 	bne .Lov02_020e618c
-	bl func_02009398
+	bl Net_IsHost
 	cmp r0, #0
 	beq .Lov02_020e6170
 	bl Net_GetPlayerCount
@@ -2833,10 +2833,10 @@ ov02_data_020e5ee0: @ 0x020e5ee0
 	beq .Lov02_020e619e
 	bl Sound_PlayButton3
 .Lov02_020e619e:
-	bl func_02009378
+	bl Net_IsIdle
 	cmp r0, #0
 	bne .Lov02_020e61b6
-	bl func_02009398
+	bl Net_IsHost
 	cmp r0, #0
 	beq .Lov02_020e6238
 	bl Net_GetPlayerCount
@@ -2871,7 +2871,7 @@ ov02_data_020e61e8: @ 0x020e61e8
 ov02_data_020e61ec: @ 0x020e61ec
 	.word 0x00000678
 ov02_data_020e61f0: @ 0x020e61f0
-	.word FrontEndScene_State1
+	.word FrontEndScene_DataShareScanFilter
 ov02_data_020e61f4: @ 0x020e61f4
 	.word 0x00000648
 ov02_data_020e61f8: @ 0x020e61f8
@@ -2921,7 +2921,7 @@ ov02_data_020e6204: @ 0x020e6204
 	str r1, [r4, r0]
 	adds r0, r4, #0
 	movs r1, #1
-	bl ov02_func_020e5b7c
+	bl FrontEndScene_DataShareGoToStep
 .Lov02_020e625e:
 	movs r0, #0x19
 	lsls r0, r0, #6
@@ -2944,18 +2944,18 @@ ov02_data_020e6204: @ 0x020e6204
 .Lov02_020e6284:
 	cmp r1, #0
 	beq .Lov02_020e6294
-	bl func_02009378
+	bl Net_IsIdle
 	cmp r0, #0
 	bne .Lov02_020e6294
-	bl func_02009364
+	bl Net_Reset
 .Lov02_020e6294:
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020e62a8
-	bl func_02009378
+	bl Net_IsIdle
 	cmp r0, #0
 	beq .Lov02_020e62a8
-	bl func_0200932c
+	bl Net_Shutdown
 .Lov02_020e62a8:
 	bl Net_IsConnected
 	cmp r0, #0
@@ -3217,8 +3217,8 @@ ov02_data_020e64c4: @ 0x020e64c4
 ov02_data_020e64c8: @ 0x020e64c8
 	.word 0x00001144
 
-	thumb_func_start ov02_func_020e64cc
-ov02_func_020e64cc: @ 0x020e64cc
+	thumb_func_start FrontEndScene_DataShareClearPlayers
+FrontEndScene_DataShareClearPlayers: @ 0x020e64cc
 	push {r3, r4, r5, r6, r7, lr}
 	movs r4, #0
 	ldr r7, ov02_data_020e64fc @ =0x00000648
@@ -3267,22 +3267,22 @@ FrontEndScene_DataShareListPlayers: @ 0x020e6504
 	movs r0, #0
 	str r0, [sp, #0x18]
 	adds r4, r0, #0
-	bl func_0200955c
+	bl Net_GetFoundHostCount
 	cmp r0, #0
 	ble .Lov02_020e6558
 	ldr r7, ov02_data_020e6724 @ =0x00000648
 .Lov02_020e6528:
 	adds r0, r4, #0
-	bl func_02009570
+	bl Net_GetFoundHost
 	adds r1, r0, #0
 	ldr r0, [r5, r7]
-	bl ov02_func_020f0128
+	bl HostEntry_IsSameHost
 	cmp r0, #0
 	beq .Lov02_020e654e
 	ldr r0, ov02_data_020e6724 @ =0x00000648
 	ldr r0, [r5, r0]
 	adds3 r0, r0, 4
-	bl func_020095b0
+	bl Net_IsHostJoinable
 	cmp r0, #0
 	beq .Lov02_020e654e
 	movs r0, #1
@@ -3290,7 +3290,7 @@ FrontEndScene_DataShareListPlayers: @ 0x020e6504
 	b .Lov02_020e6558
 .Lov02_020e654e:
 	adds3 r4, r4, 1
-	bl func_0200955c
+	bl Net_GetFoundHostCount
 	cmp r4, r0
 	blt .Lov02_020e6528
 .Lov02_020e6558:
@@ -3323,12 +3323,12 @@ FrontEndScene_DataShareListPlayers: @ 0x020e6504
 	blo .Lov02_020e6510
 	movs r0, #0
 	str r0, [sp, #0x14]
-	bl func_0200955c
+	bl Net_GetFoundHostCount
 	cmp r0, #0
 	ble .Lov02_020e661a
 .Lov02_020e6596:
 	ldr r0, [sp, #0x14]
-	bl func_02009570
+	bl Net_GetFoundHost
 	movs r7, #0
 	str r0, [sp, #0x10]
 	mvns r7, r7
@@ -3347,7 +3347,7 @@ FrontEndScene_DataShareListPlayers: @ 0x020e6504
 	b .Lov02_020e65ca
 .Lov02_020e65ba:
 	ldr r1, [sp, #0x10]
-	bl ov02_func_020f0128
+	bl HostEntry_IsSameHost
 	cmp r0, #0
 	beq .Lov02_020e65ca
 	movs r7, #0
@@ -3364,7 +3364,7 @@ FrontEndScene_DataShareListPlayers: @ 0x020e6504
 	cmp r7, r0
 	beq .Lov02_020e660a
 	ldr r0, [sp, #0x10]
-	bl func_020095b0
+	bl Net_IsHostJoinable
 	cmp r0, #0
 	beq .Lov02_020e660a
 	movs r0, #0xf4
@@ -3389,7 +3389,7 @@ FrontEndScene_DataShareListPlayers: @ 0x020e6504
 	ldr r0, [sp, #0x14]
 	adds3 r0, r0, 1
 	str r0, [sp, #0x14]
-	bl func_0200955c
+	bl Net_GetFoundHostCount
 	ldr r1, [sp, #0x14]
 	cmp r1, r0
 	blt .Lov02_020e6596
@@ -3403,27 +3403,27 @@ FrontEndScene_DataShareListPlayers: @ 0x020e6504
 	cmp r0, #0
 	beq .Lov02_020e665e
 	movs r4, #0
-	bl func_0200955c
+	bl Net_GetFoundHostCount
 	cmp r0, #0
 	ble .Lov02_020e665e
 .Lov02_020e6632:
 	adds r0, r4, #0
-	bl func_02009570
+	bl Net_GetFoundHost
 	adds r5, r0, #0
 	ldr r0, ov02_data_020e6724 @ =0x00000648
 	adds r1, r5, #0
 	ldr r0, [r7, r0]
-	bl ov02_func_020f0128
+	bl HostEntry_IsSameHost
 	cmp r0, #0
 	beq .Lov02_020e6654
 	ldr r0, ov02_data_020e6724 @ =0x00000648
 	adds r1, r5, #0
 	ldr r0, [r7, r0]
-	bl ov02_func_020f0140
+	bl HostEntry_SetHost
 	b .Lov02_020e665e
 .Lov02_020e6654:
 	adds3 r4, r4, 1
-	bl func_0200955c
+	bl Net_GetFoundHostCount
 	cmp r4, r0
 	blt .Lov02_020e6632
 .Lov02_020e665e:
@@ -3442,22 +3442,22 @@ FrontEndScene_DataShareListPlayers: @ 0x020e6504
 	cmp r0, #0
 	beq .Lov02_020e6710
 	movs r4, #0
-	bl func_0200955c
+	bl Net_GetFoundHostCount
 	cmp r0, #0
 	ble .Lov02_020e6710
 	ldr r5, ov02_data_020e6724 @ =0x00000648
 .Lov02_020e6684:
 	adds r0, r4, #0
-	bl func_02009570
+	bl Net_GetFoundHost
 	adds r1, r0, #0
 	ldr r0, [r6, r5]
-	bl ov02_func_020f0128
+	bl HostEntry_IsSameHost
 	cmp r0, #0
 	beq .Lov02_020e6706
 	ldr r0, ov02_data_020e6724 @ =0x00000648
 	ldr r0, [r6, r0]
 	adds3 r0, r0, 4
-	bl func_020095b0
+	bl Net_IsHostJoinable
 	cmp r0, #0
 	ldr r0, ov02_data_020e6724 @ =0x00000648
 	bne .Lov02_020e66f2
@@ -3509,7 +3509,7 @@ FrontEndScene_DataShareListPlayers: @ 0x020e6504
 	b .Lov02_020e6710
 .Lov02_020e6706:
 	adds3 r4, r4, 1
-	bl func_0200955c
+	bl Net_GetFoundHostCount
 	cmp r4, r0
 	blt .Lov02_020e6684
 .Lov02_020e6710:
@@ -3532,8 +3532,8 @@ ov02_data_020e672c: @ 0x020e672c
 ov02_data_020e6730: @ 0x020e6730
 	.word 0x027e0bb4
 
-	thumb_func_start FrontEndScene_State1
-FrontEndScene_State1: @ 0x020e6734
+	thumb_func_start FrontEndScene_DataShareScanFilter
+FrontEndScene_DataShareScanFilter: @ 0x020e6734
 	ldr r0, [r0, #0x20]
 	cmp r0, #3
 	bne .Lov02_020e673e
@@ -3557,7 +3557,7 @@ FrontEndScene_DataShareLeave: @ 0x020e6744
 	beq .Lov02_020e676c
 	beq .Lov02_020e6766
 	adds r0, r5, #0
-	bl func_0200d008
+	bl LinkManager_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov02_020e6766:
@@ -3602,7 +3602,7 @@ FrontEndScene_DataShareLeave: @ 0x020e6744
 .Lov02_020e67b4:
 	ldr r0, ov02_data_020e67d0 @ =0x00001074
 	adds r0, r4, r0
-	bl ov02_func_02101c8c
+	bl CornerCursor_Destroy
 	ldr r0, ov02_data_020e67d4 @ =0x027e0b7c
 	movs r1, #0
 	strb r1, [r0]
@@ -3618,16 +3618,16 @@ ov02_data_020e67d0: @ 0x020e67d0
 ov02_data_020e67d4: @ 0x020e67d4
 	.word 0x027e0b7c
 
-	thumb_func_start ov02_func_020e67d8
-ov02_func_020e67d8: @ 0x020e67d8
+	thumb_func_start HostEntry_DeletingDtor
+HostEntry_DeletingDtor: @ 0x020e67d8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov02_func_020e67e4
-ov02_func_020e67e4: @ 0x020e67e4
+	thumb_func_start HostEntry_Dtor
+HostEntry_Dtor: @ 0x020e67e4
 	bx lr
 	.byte 0x00, 0x00
 
@@ -3657,7 +3657,7 @@ FrontEndScene_SaveDataEnter: @ 0x020e67e8
 	lsls r0, r0, #4
 	str r1, [r4, r0]
 	adds r0, r4, #0
-	bl ov02_func_020e6864
+	bl FrontEndScene_SaveDataLoadSlots
 	ldr r0, ov02_data_020e6858 @ =0x0000056c
 	movs r1, #0x40
 	ldr r0, [r4, r0]
@@ -3669,10 +3669,10 @@ FrontEndScene_SaveDataEnter: @ 0x020e67e8
 	ldr r0, ov02_data_020e685c @ =0x00001074
 	movs r1, #1
 	adds r0, r4, r0
-	bl ov02_func_02101c28
+	bl CornerCursor_Init
 	ldr r0, ov02_data_020e685c @ =0x00001074
 	adds r0, r4, r0
-	bl ov02_func_02101cac
+	bl CornerCursor_Hide
 	ldr r0, ov02_data_020e6860 @ =0x000006e2
 	movs r1, #1
 	strb r1, [r4, r0]
@@ -3689,11 +3689,11 @@ ov02_data_020e685c: @ 0x020e685c
 ov02_data_020e6860: @ 0x020e6860
 	.word 0x000006e2
 
-	thumb_func_start ov02_func_020e6864
-ov02_func_020e6864: @ 0x020e6864
+	thumb_func_start FrontEndScene_SaveDataLoadSlots
+FrontEndScene_SaveDataLoadSlots: @ 0x020e6864
 	push {r3, r4, r5, r6, r7, lr}
 	str r0, [sp]
-	bl func_02040f14
+	bl Save_GetGameSlotMask
 	ldr r1, ov02_data_020e68b0 @ =0x000006d4
 	ldr r2, [sp]
 	movs r4, #0
@@ -3718,7 +3718,7 @@ ov02_func_020e6864: @ 0x020e6864
 	adds r1, r5, #0
 	adds r2, r6, #0
 	adds r3, r7, #0
-	bl func_02040a20
+	bl Save_LoadGameSlotOrError
 .Lov02_020e689e:
 	movs r0, #0x83
 	lsls r0, r0, #2
@@ -3742,7 +3742,7 @@ FrontEndScene_SaveDataUpdate: @ 0x020e68b4
 	ldrb r1, [r4, r1]
 	cmp r1, #0
 	beq .Lov02_020e68d0
-	bl ov02_func_020e6864
+	bl FrontEndScene_SaveDataLoadSlots
 	movs r0, #0x6e
 	movs r1, #0
 	lsls r0, r0, #4
@@ -3770,7 +3770,7 @@ FrontEndScene_SaveDataUpdate: @ 0x020e68b4
 .Lov02_020e68f6:
 	ldr r0, ov02_data_020e6ad0 @ =0x00001074
 	adds r0, r4, r0
-	bl ov02_func_02101cac
+	bl CornerCursor_Hide
 	b .Lov02_020e6ac2
 .Lov02_020e6900:
 	movs r0, #0xda
@@ -3803,12 +3803,12 @@ FrontEndScene_SaveDataUpdate: @ 0x020e68b4
 	str r1, [r4, r0]
 	ldr r0, ov02_data_020e6ad0 @ =0x00001074
 	adds r0, r4, r0
-	bl ov02_func_02101cac
+	bl CornerCursor_Hide
 	b .Lov02_020e6ac2
 .Lov02_020e6942:
 	ldr r0, ov02_data_020e6ad0 @ =0x00001074
 	adds r0, r4, r0
-	bl ov02_func_02101cac
+	bl CornerCursor_Hide
 	b .Lov02_020e6ac2
 .Lov02_020e694c:
 	adds r0, r4, #0
@@ -3827,7 +3827,7 @@ FrontEndScene_SaveDataUpdate: @ 0x020e68b4
 	ldr r0, [r4, r0]
 	cmp r0, #4
 	bne .Lov02_020e6996
-	bl func_02040d08
+	bl Save_IsBusy
 	cmp r0, #0
 	bne .Lov02_020e6996
 	ldr r0, ov02_data_020e6ad4 @ =0x00000694
@@ -3837,7 +3837,7 @@ FrontEndScene_SaveDataUpdate: @ 0x020e68b4
 	subs r0, #8
 	str r1, [r4, r0]
 	adds r0, r4, #0
-	bl ov02_func_020e6864
+	bl FrontEndScene_SaveDataLoadSlots
 	ldr r0, ov02_data_020e6ad8 @ =0x000006d4
 	ldrb r0, [r4, r0]
 	cmp r0, #0
@@ -3903,7 +3903,7 @@ FrontEndScene_SaveDataUpdate: @ 0x020e68b4
 	ldr r0, ov02_data_020e6ad0 @ =0x00001074
 	beq .Lov02_020e6a38
 	adds r0, r4, r0
-	bl ov02_func_02101cc8
+	bl CornerCursor_Show
 	ldr r0, ov02_data_020e6ae4 @ =0x0000105c
 	ldr r0, [r4, r0]
 	bl TextLabel_GetWidth
@@ -3922,18 +3922,18 @@ FrontEndScene_SaveDataUpdate: @ 0x020e68b4
 	subs r2, r2, r3
 	adds r0, r4, r0
 	adds r3, r5, #0
-	bl ov02_func_02101ce4
+	bl CornerCursor_Update
 	b .Lov02_020e6ac2
 .Lov02_020e6a38:
 	adds r0, r4, r0
-	bl ov02_func_02101cac
+	bl CornerCursor_Hide
 	b .Lov02_020e6ac2
 .Lov02_020e6a40:
 	cmp r2, r3
 	bne .Lov02_020e6ac2
 	ldr r0, ov02_data_020e6ad0 @ =0x00001074
 	adds r0, r4, r0
-	bl ov02_func_02101cc8
+	bl CornerCursor_Show
 	ldr r0, ov02_data_020e6ae8 @ =0x00001058
 	ldr r0, [r4, r0]
 	bl TextLabel_GetWidth
@@ -3952,12 +3952,12 @@ FrontEndScene_SaveDataUpdate: @ 0x020e68b4
 	subs r2, r2, r3
 	adds r0, r4, r0
 	adds r3, r5, #0
-	bl ov02_func_02101ce4
+	bl CornerCursor_Update
 	b .Lov02_020e6ac2
 .Lov02_020e6a7a:
 	ldr r0, ov02_data_020e6ad0 @ =0x00001074
 	adds r0, r4, r0
-	bl ov02_func_02101cc8
+	bl CornerCursor_Show
 	ldr r0, ov02_data_020e6aec @ =0x0000106c
 	ldr r0, [r4, r0]
 	bl TextLabel_GetWidth
@@ -3986,10 +3986,10 @@ FrontEndScene_SaveDataUpdate: @ 0x020e68b4
 	subs r2, r2, r3
 	adds r0, r4, r0
 	adds r3, r5, #0
-	bl ov02_func_02101ce4
+	bl CornerCursor_Update
 .Lov02_020e6ac2:
 	adds r0, r4, #0
-	bl ov02_func_020ffbac
+	bl FrontEndScene_CycleCursorColors
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 ov02_data_020e6acc: @ 0x020e6acc
@@ -4031,7 +4031,7 @@ FrontEndScene_SaveDataLeave: @ 0x020e6af0
 	blt .Lov02_020e6b04
 	ldr r0, ov02_data_020e6b30 @ =0x00001074
 	adds r0, r6, r0
-	bl ov02_func_02101c8c
+	bl CornerCursor_Destroy
 	ldr r0, ov02_data_020e6b34 @ =0x020d3548
 	ldr r1, [r0]
 	movs r0, #0x57
@@ -4123,10 +4123,10 @@ FrontEndScene_SaveDataHandleInput: @ 0x020e6b38
 	adds r0, r5, #0
 	bl FrontEndScene_GoBack
 	adds r0, r5, #0
-	bl ov02_func_020e6fcc
+	bl FrontEndScene_SaveDataSlideLabels
 	ldr r0, ov02_data_020e6ecc @ =0x00001074
 	adds r0, r5, r0
-	bl ov02_func_02101cac
+	bl CornerCursor_Hide
 	ldr r0, ov02_data_020e6ed0 @ =0x0000056c
 	movs r1, #0x40
 	ldr r0, [r5, r0]
@@ -4145,7 +4145,7 @@ FrontEndScene_SaveDataHandleInput: @ 0x020e6b38
 	ldr r2, [sp]
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl ov02_func_020e7284
+	bl FrontEndScene_SaveDataHitTestIcon
 	movs r1, #0
 	mvns r1, r1
 	str r0, [sp, #8]
@@ -4224,7 +4224,7 @@ FrontEndScene_SaveDataHandleInput: @ 0x020e6b38
 	ldr r3, [sp]
 	adds r0, r5, #0
 	adds r2, r7, #0
-	bl ov02_func_020e78e4
+	bl FrontEndScene_SaveDataHitTestLabel
 	cmp r0, #0
 	bne .Lov02_020e6cb6
 	ldr r0, ov02_data_020e6ed4 @ =0x0000105c
@@ -4237,7 +4237,7 @@ FrontEndScene_SaveDataHandleInput: @ 0x020e6b38
 	movs r6, #2
 	bl Sound_PlaySelect1
 	adds r0, r5, #0
-	bl ov02_func_020e6fcc
+	bl FrontEndScene_SaveDataSlideLabels
 	ldr r0, ov02_data_020e6ed0 @ =0x0000056c
 	movs r1, #0x40
 	ldr r0, [r5, r0]
@@ -4251,7 +4251,7 @@ FrontEndScene_SaveDataHandleInput: @ 0x020e6b38
 	ldr r1, [r5, r1]
 	adds r0, r5, #0
 	adds r2, r7, #0
-	bl ov02_func_020e78e4
+	bl FrontEndScene_SaveDataHitTestLabel
 	cmp r0, #0
 	bne .Lov02_020e6cf6
 	movs r0, #0x57
@@ -4333,7 +4333,7 @@ FrontEndScene_SaveDataHandleInput: @ 0x020e6b38
 	ldr r1, [r5, r1]
 	adds r0, r5, #0
 	adds r2, r7, #0
-	bl ov02_func_020e78e4
+	bl FrontEndScene_SaveDataHitTestLabel
 	cmp r0, #0
 	bne .Lov02_020e6d9c
 	cmp r4, #0
@@ -4354,7 +4354,7 @@ FrontEndScene_SaveDataHandleInput: @ 0x020e6b38
 	bne .Lov02_020e6dea
 	bl Sound_PlaySelect
 	ldr r0, ov02_data_020e6eec @ =0x020d3de8
-	bl func_0203fd60
+	bl Progress_ResetAll
 	ldr r1, ov02_data_020e6ef0 @ =0x0000ffff
 	ldr r0, ov02_data_020e6ef4 @ =0x020d3b5c
 	strh r1, [r0, #0x34]
@@ -4362,9 +4362,9 @@ FrontEndScene_SaveDataHandleInput: @ 0x020e6b38
 	ldr r0, ov02_data_020e6ef8 @ =0x020d3ba8
 	movs r1, #0
 	str r1, [r0, #0x24]
-	bl func_0203ef3c
-	bl func_0205f13c
-	bl func_0205f12c
+	bl PlayerInfo_RandomizeOpponentCharacters
+	bl SaveFS_EraseAllChecked
+	bl SaveFS_MountChecked
 	movs r6, #4
 	ldr r0, ov02_data_020e6efc @ =0x020d356c
 	subs r1, r6, #5
@@ -4389,7 +4389,7 @@ FrontEndScene_SaveDataHandleInput: @ 0x020e6b38
 	ldr r1, [r5, r1]
 	adds r0, r5, #0
 	adds r2, r7, #0
-	bl ov02_func_020e78e4
+	bl FrontEndScene_SaveDataHitTestLabel
 	cmp r0, #0
 	bne .Lov02_020e6e16
 	cmp r4, #0
@@ -4463,7 +4463,7 @@ FrontEndScene_SaveDataHandleInput: @ 0x020e6b38
 	ldr r1, [r5, r1]
 	adds r0, r5, #0
 	adds r2, r7, #0
-	bl ov02_func_020e78e4
+	bl FrontEndScene_SaveDataHitTestLabel
 	cmp r0, #0
 	bne .Lov02_020e6ea8
 	cmp r4, #0
@@ -4532,7 +4532,7 @@ ov02_data_020e6f08: @ 0x020e6f08
 	asrs r1, r0, #0x18
 .Lov02_020e6f16:
 	ldr r0, ov02_data_020e6fb0 @ =0x020d3f00
-	bl func_0203e590
+	bl TimeRecords_ClearHolder
 	ldr r1, ov02_data_020e6fb4 @ =0x0000ffff
 	ldr r0, ov02_data_020e6fb8 @ =0x020d3b5c
 	strh r1, [r0, #0x34]
@@ -4540,7 +4540,7 @@ ov02_data_020e6f08: @ 0x020e6f08
 	movs r0, #0x57
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
-	bl func_02040d74
+	bl Save_RequestDeleteGameSlot
 	ldr r1, ov02_data_020e6fbc @ =0x020d356c
 	movs r0, #0x57
 	lsls r0, r0, #4
@@ -4552,7 +4552,7 @@ ov02_data_020e6f08: @ 0x020e6f08
 	mvns r0, r0
 	str r0, [r1]
 .Lov02_020e6f42:
-	bl func_02040da0
+	bl Save_RequestWriteSystem
 	movs r6, #4
 	b .Lov02_020e6f94
 .Lov02_020e6f4a:
@@ -4566,7 +4566,7 @@ ov02_data_020e6f08: @ 0x020e6f08
 	ldr r1, [r5, r1]
 	adds r0, r5, #0
 	adds r2, r7, #0
-	bl ov02_func_020e78e4
+	bl FrontEndScene_SaveDataHitTestLabel
 	cmp r0, #0
 	bne .Lov02_020e6f76
 	cmp r4, #0
@@ -4623,8 +4623,8 @@ ov02_data_020e6fc4: @ 0x020e6fc4
 ov02_data_020e6fc8: @ 0x020e6fc8
 	.word 0x00000694
 
-	thumb_func_start ov02_func_020e6fcc
-ov02_func_020e6fcc: @ 0x020e6fcc
+	thumb_func_start FrontEndScene_SaveDataSlideLabels
+FrontEndScene_SaveDataSlideLabels: @ 0x020e6fcc
 	push {r4, lr}
 	ldr r1, ov02_data_020e7054 @ =0x0000105c
 	adds r4, r0, #0
@@ -4804,7 +4804,7 @@ FrontEndScene_SaveDataCreateLabel: @ 0x020e7064
 	bl Progress_GetField40
 .Lov02_020e7146:
 	adds r1, r7, #0
-	bl func_020161cc
+	bl Time_FormatHMS
 	movs r0, #0x11
 	lsls r0, r0, #0xe
 	str r0, [sp]
@@ -4951,8 +4951,8 @@ ov02_data_020e727c: @ 0x020e727c
 ov02_data_020e7280: @ 0x020e7280
 	.word 0x0000148a
 
-	thumb_func_start ov02_func_020e7284
-ov02_func_020e7284: @ 0x020e7284
+	thumb_func_start FrontEndScene_SaveDataHitTestIcon
+FrontEndScene_SaveDataHitTestIcon: @ 0x020e7284
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x28
 	adds r5, r0, #0
@@ -5173,13 +5173,13 @@ FrontEndScene_SaveDataCreateIcons: @ 0x020e7334
 	adds r0, #0xa0
 	ldr r0, [r0]
 	str r0, [sp, #0x10]
-	bl func_02014e38
+	bl Oam_GetDefaultPriority
 	adds r3, r0, #0
 	ldr r0, ov02_data_020e7728 @ =0x027e0bb4
 	ldr r1, [sp, #0x10]
 	ldr r0, [r0]
 	movs r2, #0x50
-	bl func_02013fcc
+	bl SpriteList_SetSpriteOrder
 	ldr r0, ov02_data_020e76e4 @ =0x00000558
 	movs r1, #0xda
 	lsls r1, r1, #2
@@ -5599,7 +5599,7 @@ ov02_data_020e7740: @ 0x020e7740
 	ldr r0, ov02_data_020e786c @ =0x00000d98
 	ldr r0, [r1, r0]
 	adds r1, r7, #0
-	bl func_020161cc
+	bl Time_FormatHMS
 	movs r0, #0x87
 	lsls r0, r0, #0xc
 	str r0, [sp]
@@ -5719,8 +5719,8 @@ ov02_data_020e78dc: @ 0x020e78dc
 ov02_data_020e78e0: @ 0x020e78e0
 	.word 0x0000056c
 
-	thumb_func_start ov02_func_020e78e4
-ov02_func_020e78e4: @ 0x020e78e4
+	thumb_func_start FrontEndScene_SaveDataHitTestLabel
+FrontEndScene_SaveDataHitTestLabel: @ 0x020e78e4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r1, #0
@@ -5795,7 +5795,7 @@ ov02_data_020e7970: @ 0x020e7970
 ov02_data_020e7974: @ 0x020e7974
 	.word BgScreen_Dtor
 ov02_data_020e7978: @ 0x020e7978
-	.word func_02004d78
+	.word BgScreen_Ctor
 ov02_data_020e797c: @ 0x020e797c
 	.word 0x00000768
 
@@ -5820,7 +5820,7 @@ TrackSelectScene_Dtor: @ 0x020e7980
 	adds r0, r4, r0
 	movs r1, #2
 	movs r2, #0x1c
-	bl func_0208c6c0
+	bl __destroy_array
 	movs r0, #0xfb
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -5862,7 +5862,7 @@ TrackSelectScene_DeletingDtor: @ 0x020e79d8
 	adds r0, r4, r0
 	movs r1, #2
 	movs r2, #0x1c
-	bl func_0208c6c0
+	bl __destroy_array
 	movs r0, #0xfb
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -5889,11 +5889,11 @@ TrackSelectScene_SetupDisplay: @ 0x020e7a34
 	push {r3, lr}
 	bl VramPool_ResetAll
 	movs r0, #2
-	bl func_02017f80
+	bl Vram_SetupLayout
 	movs r0, #0
-	bl func_020149ac
+	bl Oam_Init
 	movs r0, #1
-	bl func_02014924
+	bl Oam_SetDefaultPriority
 	bl GX_DispOn
 	movs r1, #0
 	movs r0, #1
@@ -6303,11 +6303,11 @@ TrackPicker_SetDirty: @ 0x020e7d54
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start ov02_func_020e7d5c
-ov02_func_020e7d5c: @ 0x020e7d5c
+	thumb_func_start SaveDir_LoadRecordCopy
+SaveDir_LoadRecordCopy: @ 0x020e7d5c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
-	bl func_02003d84
+	bl SaveDir_FindById
 	movs r4, #0
 	adds r1, r0, #0
 	subs r0, r4, #1
@@ -6315,7 +6315,7 @@ ov02_func_020e7d5c: @ 0x020e7d5c
 	beq .Lov02_020e7d78
 	adds r0, r5, #0
 	add r2, sp, #0
-	bl func_0205f208
+	bl SaveDir_ReadRecordChecked
 	adds r4, r0, #0
 .Lov02_020e7d78:
 	cmp r4, #0
@@ -6332,24 +6332,24 @@ ov02_func_020e7d5c: @ 0x020e7d5c
 	adds r1, r5, #0
 	blx MI_CpuCopy8
 	adds r0, r4, #0
-	bl func_0200364c
+	bl SaveRecord_GetHeader
 	bl Heap_Free
 	adds r0, r5, #0
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov02_func_020e7da4
-ov02_func_020e7da4: @ 0x020e7da4
+	thumb_func_start TrackRecords_LoadSavedDefault
+TrackRecords_LoadSavedDefault: @ 0x020e7da4
 	push {r3, r4, lr}
 	sub sp, #4
 	movs r4, #0
 	str r4, [sp]
-	bl ov02_func_020e7db4
+	bl TrackRecords_LoadSaved
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start ov02_func_020e7db4
-ov02_func_020e7db4: @ 0x020e7db4
+	thumb_func_start TrackRecords_LoadSaved
+TrackRecords_LoadSaved: @ 0x020e7db4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	ldr r7, [sp, #0x30]
@@ -6371,7 +6371,7 @@ ov02_func_020e7db4: @ 0x020e7db4
 	ldr r0, ov02_data_020e7e44 @ =0x020d3f00
 	ldr r1, [sp, #8]
 	adds r2, r4, #0
-	bl func_0203e654
+	bl TimeRecords_GetCourseIconFrom
 	str r0, [sp, #0x14]
 	ldr r3, ov02_data_020e7e40 @ =0x027e0b74
 	str r7, [sp]
@@ -6379,7 +6379,7 @@ ov02_func_020e7db4: @ 0x020e7db4
 	ldr r0, ov02_data_020e7e44 @ =0x020d3f00
 	ldr r1, [sp, #8]
 	adds r2, r4, #0
-	bl func_0203e6e4
+	bl TimeRecords_GetLapIconFrom
 	str r0, [sp, #0x10]
 	ldr r1, [sp, #0x14]
 	ldr r0, ov02_data_020e7e48 @ =0x0000ffff
@@ -6389,7 +6389,7 @@ ov02_func_020e7db4: @ 0x020e7db4
 	str r0, [sp, #0x18]
 	adds r6, r5, r0
 	ldr r0, [sp, #4]
-	bl ov02_func_020e7d5c
+	bl SaveDir_LoadRecordCopy
 	ldr r1, [sp, #0x18]
 	b .Lov02_020e7e10
 .Lov02_020e7e0a:
@@ -6403,7 +6403,7 @@ ov02_func_020e7db4: @ 0x020e7db4
 	cmp r1, r0
 	beq .Lov02_020e7e24
 	ldr r0, [sp, #4]
-	bl ov02_func_020e7d5c
+	bl SaveDir_LoadRecordCopy
 	str r0, [r6, #4]
 	b .Lov02_020e7e34
 .Lov02_020e7e24:
@@ -6437,7 +6437,7 @@ TrackPicker_Ctor: @ 0x020e7e4c
 	ldr r0, ov02_data_020e7ef0 @ =0x021028b0
 	str r0, [r4]
 	movs r0, #1
-	bl func_0205f1e0
+	bl SaveDir_LoadChecked
 	movs r1, #0
 	str r0, [r4, #4]
 	adds r2, r1, #0
@@ -6527,7 +6527,7 @@ TrackPicker_Ctor2: @ 0x020e7ef4
 	ldr r0, ov02_data_020e7f98 @ =0x021028b0
 	str r0, [r4]
 	movs r0, #1
-	bl func_0205f1e0
+	bl SaveDir_LoadChecked
 	movs r1, #0
 	str r0, [r4, #4]
 	adds r2, r1, #0
@@ -6617,7 +6617,7 @@ TrackPicker_Dtor: @ 0x020e7f9c
 	ldr r0, ov02_data_020e7fb4 @ =0x021028b0
 	str r0, [r4]
 	ldr r0, [r4, #4]
-	bl func_02003900
+	bl SaveDir_Free
 	adds r0, r4, #0
 	bl TrackPicker_Destroy
 	adds r0, r4, #0
@@ -6632,7 +6632,7 @@ TrackPicker_Dtor2: @ 0x020e7fb8
 	ldr r0, ov02_data_020e7fd0 @ =0x021028b0
 	str r0, [r4]
 	ldr r0, [r4, #4]
-	bl func_02003900
+	bl SaveDir_Free
 	adds r0, r4, #0
 	bl TrackPicker_Destroy
 	adds r0, r4, #0
@@ -6862,7 +6862,7 @@ TrackPicker_Create: @ 0x020e7fd4
 .Lov02_020e81ac:
 	adds r0, r5, #0
 	adds r0, #0xc8
-	bl func_0204111c
+	bl Save_GetOtherSlotIconsNoCount
 .Lov02_020e81b4:
 	adds r0, r5, #0
 	bl TrackPicker_ShowInfo
@@ -7176,7 +7176,7 @@ TrackPicker_BuildList: @ 0x020e839c
 	ldr r0, ov02_data_020e86d0 @ =0x020d3de8
 	ldr r1, [sp]
 	ldr r2, [r2, #0x28]
-	bl func_020403ac
+	bl Progress_GetRankF4
 	cmp r0, #2
 	bne .Lov02_020e842a
 	adds3 r6, r6, 1
@@ -7244,7 +7244,7 @@ TrackPicker_BuildList: @ 0x020e839c
 	ldr r0, ov02_data_020e86d0 @ =0x020d3de8
 	ldr r1, [sp]
 	ldr r2, [r2, #0x28]
-	bl func_020403ac
+	bl Progress_GetRankF4
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -7641,7 +7641,7 @@ ov02_data_020e86d0: @ 0x020e86d0
 .Lov02_020e876e:
 	ldr r0, ov02_data_020e87fc @ =0x020d3de8
 	movs r1, #2
-	bl func_0203ff64
+	bl Progress_IsWorldUnlocked
 	cmp r0, #0
 	bne .Lov02_020e877e
 	movs r1, #1
@@ -7656,7 +7656,7 @@ ov02_data_020e86d0: @ 0x020e86d0
 .Lov02_020e8788:
 	ldr r0, ov02_data_020e87fc @ =0x020d3de8
 	movs r1, #1
-	bl func_0203ff64
+	bl Progress_IsWorldUnlocked
 	cmp r0, #0
 	bne .Lov02_020e8798
 	movs r1, #1
@@ -7671,7 +7671,7 @@ ov02_data_020e86d0: @ 0x020e86d0
 .Lov02_020e87a2:
 	ldr r0, ov02_data_020e87fc @ =0x020d3de8
 	movs r1, #3
-	bl func_0203ff64
+	bl Progress_IsWorldUnlocked
 	cmp r0, #0
 	bne .Lov02_020e87b2
 	movs r1, #1
@@ -7686,7 +7686,7 @@ ov02_data_020e86d0: @ 0x020e86d0
 .Lov02_020e87bc:
 	ldr r0, ov02_data_020e87fc @ =0x020d3de8
 	movs r1, #4
-	bl func_0203ff64
+	bl Progress_IsWorldUnlocked
 	cmp r0, #0
 	bne .Lov02_020e87cc
 	movs r1, #1
@@ -7701,7 +7701,7 @@ ov02_data_020e86d0: @ 0x020e86d0
 .Lov02_020e87d6:
 	ldr r0, ov02_data_020e87fc @ =0x020d3de8
 	movs r1, #5
-	bl func_0203ff64
+	bl Progress_IsWorldUnlocked
 	cmp r0, #0
 	bne .Lov02_020e87e6
 	movs r1, #1
@@ -7750,7 +7750,7 @@ TrackPicker_ShowInfo: @ 0x020e8800
 	ldr r1, [r1, #0x28]
 	movs r2, #3
 	adds r3, #0x90
-	bl ov02_func_020e7db4
+	bl TrackRecords_LoadSaved
 	adds r0, r5, #0
 	adds r0, #0xc
 	bl Object_ReleaseHandle
@@ -7807,9 +7807,9 @@ TrackPicker_ShowInfo: @ 0x020e8800
 	add r0, sp, #0x2c
 	movs r1, #0xe0
 	adds r2, r7, #0
-	bl func_02015aa0
+	bl WString_WordWrap
 	ldr r0, [sp, #0x2c]
-	bl func_02016360
+	bl WStr_CountLineBreaks
 	cmp r0, #0
 	ble .Lov02_020e88be
 	adds r6, #0xf
@@ -8254,7 +8254,7 @@ ov02_data_020e8b70: @ 0x020e8b70
 	ldrb r3, [r3]
 	ldr r1, [r1, #0x28]
 	adds r2, r4, #0
-	bl func_0203e624
+	bl TimeRecords_GetCourseTime
 	add r1, sp, #0x30
 	bl Time_Format
 	ldr r0, [sp, #0x24]
@@ -8273,7 +8273,7 @@ ov02_data_020e8b70: @ 0x020e8b70
 	ldrb r3, [r3]
 	ldr r1, [r1, #0x28]
 	adds r2, r4, #0
-	bl func_0203e6ac
+	bl TimeRecords_GetLapTime
 	add r1, sp, #0x30
 	bl Time_Format
 	ldr r0, [sp, #0x20]

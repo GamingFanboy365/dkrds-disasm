@@ -77,7 +77,7 @@ HudRacerRow_CreatePortraitAndName: @ 0x02058b78
 	adds r0, #0x88
 	ldr r0, [r0]
 	ldr r1, [r4, #0x6c]
-	bl func_02012f80
+	bl Sprite_SetPriority
 .L02058c12:
 	adds r0, r4, #0
 	adds r0, #0x90
@@ -119,7 +119,7 @@ HudRacerRow_CreatePortraitAndName: @ 0x02058b78
 	adds r0, #0x90
 	ldr r0, [r0]
 	ldr r1, [r4, #0x6c]
-	bl func_02012f80
+	bl Sprite_SetPriority
 .L02058c66:
 	ldr r0, data_02058cf8 @ =0x020d57f8
 	ldr r0, [r0, #0x10]
@@ -141,7 +141,7 @@ HudRacerRow_CreatePortraitAndName: @ 0x02058b78
 	ldr r1, data_02058cf8 @ =0x020d57f8
 	str r0, [r1, #0x10]
 	movs r1, #2
-	bl func_02012f80
+	bl Sprite_SetPriority
 	ldr r1, [r4, #0x14]
 	movs r0, #0xa4
 	ldrsb r1, [r1, r0]
@@ -173,7 +173,7 @@ HudRacerRow_CreatePortraitAndName: @ 0x02058b78
 	ldr r1, data_02058cf8 @ =0x020d57f8
 	str r0, [r1]
 	movs r1, #2
-	bl func_02012f80
+	bl Sprite_SetPriority
 	ldr r1, [r4, #0x14]
 	movs r0, #0xc0
 	ldrsb r1, [r1, r0]
@@ -242,7 +242,7 @@ HudRacerRow_CreateNumberAndBadge: @ 0x02058d04
 	adds r0, #0x9c
 	ldr r0, [r0]
 	ldr r1, [r4, #0x6c]
-	bl func_02012f80
+	bl Sprite_SetPriority
 .L02058d60:
 	adds r0, r4, #0
 	adds r0, #0xb0
@@ -292,7 +292,7 @@ HudRacerRow_CreateNumberAndBadge: @ 0x02058d04
 	adds r0, #0xb0
 	ldr r0, [r0]
 	ldr r1, [r4, #0x6c]
-	bl func_02012f80
+	bl Sprite_SetPriority
 .L02058dc6:
 	adds r0, r4, #0
 	bl HudRacerRow_UpdateWidth
@@ -612,7 +612,7 @@ HudRacerRow_CreateMarkSprite: @ 0x02058fb8
 	ldr r1, data_0205900c @ =0x020d57f8
 	str r0, [r1, #0x14]
 	ldr r1, [r4, #0x6c]
-	bl func_02012f80
+	bl Sprite_SetPriority
 	ldr r1, data_02059010 @ =0x0209e378
 	movs r0, #0
 	ldr r2, [r1]
@@ -704,7 +704,7 @@ HudRacerRow_DrawBackground: @ 0x0205905c
 	adds r3, r4, #0
 	adds r3, #0xb8
 	ldr r3, [r3]
-	bl func_020135a8
+	bl Sprite_DrawAtAffine
 	ldr r5, [r4, #0x14]
 	movs r3, #1
 	adds r1, r5, #0
@@ -728,7 +728,7 @@ HudRacerRow_DrawBackground: @ 0x0205905c
 	ldr r2, [r5]
 	ldr r0, [r0]
 	adds r2, r4, r2
-	bl func_020135a8
+	bl Sprite_DrawAtAffine
 .L020590ce:
 	add sp, #0xc
 	pop {r3, r4, r5, r6, pc}
@@ -752,7 +752,7 @@ HudRacerRow_DrawPortraitFrame: @ 0x020590d8
 	ldr r2, [r4, #0x14]
 	adds r2, r3, r2
 	movs r3, #0
-	bl func_02013548
+	bl Sprite_DrawAt
 .L020590f8:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -826,7 +826,7 @@ HudRacerRow_DrawMarks: @ 0x02059100
 	adds r1, r4, #0
 	adds r2, r7, r2
 	movs r3, #0
-	bl func_02013548
+	bl Sprite_DrawAt
 	ldr r0, data_02059194 @ =0x0209e378
 	adds3 r5, r5, 1
 	ldr r0, [r0]
@@ -846,7 +846,7 @@ data_02059194: @ 0x02059194
 HudPosition_Dtor: @ 0x02059198
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02057648
+	bl HudCounter_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -854,7 +854,7 @@ HudPosition_Dtor: @ 0x02059198
 HudPosition_DeletingDtor: @ 0x020591a4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02057648
+	bl HudCounter_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -866,13 +866,13 @@ HudPosition_DestroySprites: @ 0x020591b8
 	ldr r3, data_020591bc @ =0x020576b9
 	bx r3
 data_020591bc: @ 0x020591bc
-	.word HudPosition_Callback1
+	.word HudCounter_DestroySprites
 
 	thumb_func_start HudPosition_Reset
 HudPosition_Reset: @ 0x020591c0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02057664
+	bl HudCounter_Reset
 	adds r0, r4, #0
 	movs r1, #9
 	adds r0, #0x9c
@@ -1008,8 +1008,8 @@ data_020592a4: @ 0x020592a4
 data_020592a8: @ 0x020592a8
 	.word 0x00001567
 
-	thumb_func_start func_020592ac
-func_020592ac: @ 0x020592ac
+	thumb_func_start HudPosition_Refresh
+HudPosition_Refresh: @ 0x020592ac
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -1059,7 +1059,7 @@ func_020592ac: @ 0x020592ac
 	adds r0, #0x84
 	ldr r0, [r0]
 	ldr r1, [r4, #0x6c]
-	bl func_02012f80
+	bl Sprite_SetPriority
 	adds r0, r4, #0
 	adds r0, #0x88
 	ldr r0, [r0]
@@ -1096,7 +1096,7 @@ func_020592ac: @ 0x020592ac
 	adds r0, #0x80
 	ldr r0, [r0]
 	ldr r1, [r4, #0x6c]
-	bl func_02012f80
+	bl Sprite_SetPriority
 	adds r0, r4, #0
 	adds r0, #0x7c
 	ldrb r0, [r0]
@@ -1247,7 +1247,7 @@ HudCoinStack_Dtor: @ 0x02059458
 	ldr r1, [r1, #0xc]
 	blx r1
 	adds r0, r4, #0
-	bl func_020564fc
+	bl HudElement_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 data_02059470: @ 0x02059470
@@ -1263,7 +1263,7 @@ HudCoinStack_DeletingDtor: @ 0x02059474
 	ldr r1, [r1, #0xc]
 	blx r1
 	adds r0, r4, #0
-	bl func_020564fc
+	bl HudElement_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -1388,7 +1388,7 @@ HudCoinStack_Refresh: @ 0x02059514
 	ldr r1, [r1]
 	ldr r3, [r5, #0x6c]
 	movs r2, #0x96
-	bl func_02013fcc
+	bl SpriteList_SetSpriteOrder
 	adds r0, r5, #0
 	adds r0, #0x80
 	ldr r0, [r0]
@@ -1415,7 +1415,7 @@ HudCoinStack_Refresh: @ 0x02059514
 	ldr r1, [r1]
 	ldr r3, [r5, #0x6c]
 	movs r2, #0x94
-	bl func_02013fcc
+	bl SpriteList_SetSpriteOrder
 	adds r0, r5, #0
 	adds r0, #0x84
 	ldr r0, [r0]
@@ -1448,7 +1448,7 @@ HudCoinStack_Refresh: @ 0x02059514
 	ldr r1, [r1]
 	ldr r3, [r5, #0x6c]
 	movs r2, #0x95
-	bl func_02013fcc
+	bl SpriteList_SetSpriteOrder
 	adds r0, r4, #0
 	adds r0, #0x88
 	ldr r0, [r0]
@@ -1565,7 +1565,7 @@ HudTimer_Dtor: @ 0x020596ac
 	ldr r1, [r1, #0xc]
 	blx r1
 	adds r0, r4, #0
-	bl func_020564fc
+	bl HudElement_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 data_020596c4: @ 0x020596c4
@@ -1581,7 +1581,7 @@ HudTimer_DeletingDtor: @ 0x020596c8
 	ldr r1, [r1, #0xc]
 	blx r1
 	adds r0, r4, #0
-	bl func_020564fc
+	bl HudElement_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -1729,7 +1729,7 @@ HudTimer_Refresh: @ 0x02059774
 	ldr r3, [sp]
 	adds r0, r7, #0
 	adds r1, r6, #0
-	bl func_02057058
+	bl Hud_DrawDigit
 	ldr r0, data_02059808 @ =0x0208f240
 	adds3 r4, r4, 1
 	ldrb r0, [r0, r7]
@@ -1840,7 +1840,7 @@ HudWeaponIcon_Dtor: @ 0x020598a0
 	ldr r1, [r1, #0xc]
 	blx r1
 	adds r0, r4, #0
-	bl func_020564fc
+	bl HudElement_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 data_020598b8: @ 0x020598b8
@@ -1856,7 +1856,7 @@ HudWeaponIcon_DeletingDtor: @ 0x020598bc
 	ldr r1, [r1, #0xc]
 	blx r1
 	adds r0, r4, #0
-	bl func_020564fc
+	bl HudElement_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -2018,7 +2018,7 @@ HudWeaponIcon_Refresh: @ 0x02059954
 	adds r0, #0x80
 	ldr r0, [r0]
 	ldr r1, [r5, #0x6c]
-	bl func_02012f80
+	bl Sprite_SetPriority
 	adds r0, r5, #0
 	adds r0, #0x7c
 	ldrb r0, [r0]
@@ -2109,7 +2109,7 @@ Minimap_Ctor: @ 0x02059a8c
 	bl SpriteList_Init
 	adds r0, r4, #0
 	adds r0, #0x84
-	bl func_02004d78
+	bl BgScreen_Ctor
 	adds r1, r4, #0
 	movs r0, #0
 	adds r1, #0xa0
@@ -3126,7 +3126,7 @@ Minimap_CreateMarkerSprite: @ 0x0205a210
 	bl SpriteList_AddAt
 	movs r1, #2
 	str r0, [r4, #4]
-	bl func_02012f80
+	bl Sprite_SetPriority
 .L0205a23a:
 	adds r1, r5, #0
 	adds r1, #0x38
@@ -3156,7 +3156,7 @@ Minimap_CreateMarkerSprite: @ 0x0205a210
 	ldr r0, [r4, #4]
 	ldr r1, [r5, #0x20]
 	ldr r2, [r5, #0x24]
-	bl func_020135a8
+	bl Sprite_DrawAtAffine
 	ldr r0, [r4, #0x14]
 	adds3 r0, r0, 1
 	str r0, [r4, #0x14]
@@ -5676,7 +5676,7 @@ TrackCanvas_DrawCell: @ 0x0205b3b8
 	bne .L0205b4dc
 	mov r0, r6
 	mov r2, sl
-	bl func_020100b4
+	bl Color_Blend555
 	orr r0, r0, #0x8000
 	strh r0, [r5]
 .L0205b4dc:
@@ -5823,7 +5823,7 @@ TrackCanvas_ConvertToTiles: @ 0x0205b66c
 	ldr r0, [r4]
 	ldr r1, [r4, #4]
 	ldr r2, [r4, #8]
-	bl func_0201b080
+	bl Bitmap_ConvertToTiles
 	add sp, #0x10
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -5936,7 +5936,7 @@ TrackCanvas_MakeThumbnail: @ 0x0205b71c
 	add r0, sp, #8
 	adds r2, r1, #0
 	adds r3, r4, #0
-	bl func_0201b364
+	bl Bitmap_ToSprite
 	add sp, #0x1fc
 	add sp, #0x1fc
 	add sp, #0x1fc
@@ -8162,7 +8162,7 @@ Obj10E_Ctor: @ 0x0205c970
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0xb0
-	bl func_0200ed14
+	bl ObjectManager_Ctor
 	movs r0, #0
 	str r0, [r4, #0x4c]
 	adds r0, r4, #0
@@ -8373,7 +8373,7 @@ HomingMissile_Ctor: @ 0x0205cb28
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0xb8
-	bl func_0200ed14
+	bl ObjectManager_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0205cb40: @ 0x0205cb40

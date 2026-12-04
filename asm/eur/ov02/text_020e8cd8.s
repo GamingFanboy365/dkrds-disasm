@@ -89,7 +89,7 @@ TrackPicker_UpdateCursor: @ 0x020e8d30
 	adds r1, #0x60
 	asrs r2, r2, #0xc
 	movs r3, #1
-	bl func_02013548
+	bl Sprite_DrawAt
 	ldr r2, [r4, #0x34]
 	ldr r1, [r4, #0x30]
 	asrs r2, r2, #0xc
@@ -97,7 +97,7 @@ TrackPicker_UpdateCursor: @ 0x020e8d30
 	asrs r1, r1, #0xc
 	adds r2, #0x60
 	movs r3, #2
-	bl func_02013548
+	bl Sprite_DrawAt
 	ldr r1, [r4, #0x30]
 	ldr r2, [r4, #0x34]
 	asrs r1, r1, #0xc
@@ -106,7 +106,7 @@ TrackPicker_UpdateCursor: @ 0x020e8d30
 	adds r1, #0x60
 	adds r2, #0x60
 	movs r3, #3
-	bl func_02013548
+	bl Sprite_DrawAt
 	ldr r0, [r5, #0x6c]
 	movs r1, #1
 	str r0, [sp]
@@ -114,7 +114,7 @@ TrackPicker_UpdateCursor: @ 0x020e8d30
 	ldrsb r0, [r4, r0]
 	movs r2, #0xf
 	adds r3, r1, #0
-	bl func_02014738
+	bl ObjPalette_RotateColors
 	add sp, #4
 	pop {r3, r4, r5, r6, pc}
 	.byte 0x00, 0x00
@@ -367,7 +367,7 @@ TrackPicker_RefreshIcons: @ 0x020e8e4c
 	bl SpriteList_Add
 	movs r1, #0
 	str r0, [r4, #0xc]
-	bl func_02012f80
+	bl Sprite_SetPriority
 .Lov02_020e8fc4:
 	adds r0, r5, #0
 	adds r1, r6, #0
@@ -386,7 +386,7 @@ TrackPicker_RefreshIcons: @ 0x020e8e4c
 	bl SpriteList_Add
 	movs r1, #0
 	str r0, [r4, #0x10]
-	bl func_02012f80
+	bl Sprite_SetPriority
 .Lov02_020e8ff0:
 	adds r0, r5, #0
 	adds r1, r6, #0
@@ -404,7 +404,7 @@ TrackPicker_RefreshIcons: @ 0x020e8e4c
 	bl SpriteList_Add
 	movs r1, #0
 	str r0, [r4, #0x14]
-	bl func_02012f80
+	bl Sprite_SetPriority
 .Lov02_020e901a:
 	adds r0, r5, #0
 	adds r1, r6, #0
@@ -1049,7 +1049,7 @@ ResultsScene_Dtor: @ 0x020e94b4
 	cmp r0, #0
 	bne .Lov02_020e94de
 	movs r0, #1
-	bl func_0200be2c
+	bl NetSession_SetDisconnectIsError
 .Lov02_020e94de:
 	movs r1, #0
 	ldr r0, ov02_data_020e954c @ =0x0209a080
@@ -1066,18 +1066,18 @@ ResultsScene_Dtor: @ 0x020e94b4
 	strb r1, [r0]
 	ldr r0, ov02_data_020e9560 @ =0x000006ac
 	adds r0, r4, r0
-	bl ov02_func_020e9620
+	bl ResultsOptionList_Dtor
 	movs r0, #0x6a
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl ov02_func_020e9620
+	bl ResultsOptionList_Dtor
 	ldr r0, ov02_data_020e9564 @ =0x00000694
 	adds r0, r4, r0
-	bl ov02_func_020e9638
+	bl ResultsMarkerList_Dtor
 	movs r0, #1
 	lsls r0, r0, #0xa
 	adds r0, r4, r0
-	bl func_02018fc8
+	bl SingleWorldView_Dtor
 	movs r0, #0x3e
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -1134,7 +1134,7 @@ ResultsScene_DeletingDtor: @ 0x020e9568
 	cmp r0, #0
 	bne .Lov02_020e9592
 	movs r0, #1
-	bl func_0200be2c
+	bl NetSession_SetDisconnectIsError
 .Lov02_020e9592:
 	movs r1, #0
 	ldr r0, ov02_data_020e9604 @ =0x0209a080
@@ -1151,18 +1151,18 @@ ResultsScene_DeletingDtor: @ 0x020e9568
 	strb r1, [r0]
 	ldr r0, ov02_data_020e9618 @ =0x000006ac
 	adds r0, r4, r0
-	bl ov02_func_020e9620
+	bl ResultsOptionList_Dtor
 	movs r0, #0x6a
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl ov02_func_020e9620
+	bl ResultsOptionList_Dtor
 	ldr r0, ov02_data_020e961c @ =0x00000694
 	adds r0, r4, r0
-	bl ov02_func_020e9638
+	bl ResultsMarkerList_Dtor
 	movs r0, #1
 	lsls r0, r0, #0xa
 	adds r0, r4, r0
-	bl func_02018fc8
+	bl SingleWorldView_Dtor
 	movs r0, #0x3e
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -1200,14 +1200,14 @@ ov02_data_020e9618: @ 0x020e9618
 ov02_data_020e961c: @ 0x020e961c
 	.word 0x00000694
 
-	thumb_func_start ov02_func_020e9620
-ov02_func_020e9620: @ 0x020e9620
+	thumb_func_start ResultsOptionList_Dtor
+ResultsOptionList_Dtor: @ 0x020e9620
 	push {r4, lr}
 	adds r4, r0, #0
 	b .Lov02_020e962c
 .Lov02_020e9626:
 	adds r0, r4, #0
-	bl ov02_func_020ed0d4
+	bl ResultsOptionList_Remove
 .Lov02_020e962c:
 	ldr r1, [r4]
 	cmp r1, #0
@@ -1216,14 +1216,14 @@ ov02_func_020e9620: @ 0x020e9620
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov02_func_020e9638
-ov02_func_020e9638: @ 0x020e9638
+	thumb_func_start ResultsMarkerList_Dtor
+ResultsMarkerList_Dtor: @ 0x020e9638
 	push {r4, lr}
 	adds r4, r0, #0
 	b .Lov02_020e9644
 .Lov02_020e963e:
 	adds r0, r4, #0
-	bl ov02_func_020ed118
+	bl ResultsMarkerList_Remove
 .Lov02_020e9644:
 	ldr r1, [r4]
 	cmp r1, #0
@@ -1239,7 +1239,7 @@ ResultsScene_Load: @ 0x020e9650
 	adds r4, r0, #0
 	ldr r0, ov02_data_020e991c @ =0x020d3558
 	ldr r0, [r0]
-	bl func_0203ea24
+	bl Scene_IsCutscene
 	cmp r0, #0
 	beq .Lov02_020e966a
 	ldr r0, ov02_data_020e9920 @ =0x020d3554
@@ -1317,13 +1317,13 @@ ResultsScene_Load: @ 0x020e9650
 .Lov02_020e96ec:
 	cmp r0, #0
 	beq .Lov02_020e96f8
-	bl func_02047434
+	bl TrophyRace_IsFinished
 	cmp r0, #0
 	beq .Lov02_020e97d0
 .Lov02_020e96f8:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl ov02_func_020eac6c
+	bl ResultsScene_SortRacers
 	ldr r0, ov02_data_020e9930 @ =0x027e0b88
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -1443,9 +1443,9 @@ ResultsScene_Load: @ 0x020e9650
 	ldr r1, ov02_data_020e9964 @ =0x000004b4
 	str r0, [r4, r1]
 	adds r0, r4, #0
-	bl ov02_func_020eaa9c
+	bl ResultsScene_InitHighlights
 	adds r0, r4, #0
-	bl ov02_func_020ec0f8
+	bl ResultsScene_ResetRows
 	movs r1, #0xd3
 	movs r0, #0
 	lsls r1, r1, #2
@@ -1519,12 +1519,12 @@ ResultsScene_Load: @ 0x020e9650
 	ldr r0, ov02_data_020e9968 @ =0x000004ac
 	movs r1, #7
 	str r1, [r4, r0]
-	bl func_02047434
+	bl TrophyRace_IsFinished
 	cmp r0, #0
 	beq .Lov02_020e98f6
 	adds r0, r4, #0
 	movs r1, #0
-	bl ov02_func_020ec884
+	bl ResultsScene_UpdateTrophyProgress
 	b .Lov02_020e98f6
 .Lov02_020e9888:
 	ldr r0, ov02_data_020e991c @ =0x020d3558
@@ -1571,12 +1571,12 @@ ResultsScene_Load: @ 0x020e9650
 	beq .Lov02_020e98f2
 	movs r1, #8
 	str r1, [r4, r0]
-	bl func_02047434
+	bl TrophyRace_IsFinished
 	cmp r0, #0
 	beq .Lov02_020e98f6
 	adds r0, r4, #0
 	movs r1, #1
-	bl ov02_func_020ec884
+	bl ResultsScene_UpdateTrophyProgress
 	b .Lov02_020e98f6
 .Lov02_020e98f2:
 	movs r1, #9
@@ -1709,12 +1709,12 @@ ov02_data_020e997c: @ 0x020e997c
 	cmp r0, #0
 	beq .Lov02_020e99fa
 	movs r0, #0
-	bl func_0200be2c
+	bl NetSession_SetDisconnectIsError
 .Lov02_020e99fa:
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020e9a0a
-	bl func_020093d8
+	bl Net_GetPlayerMask
 	ldr r1, ov02_data_020e9b54 @ =0x0000071c
 	str r0, [r4, r1]
 .Lov02_020e9a0a:
@@ -1748,7 +1748,7 @@ ov02_data_020e997c: @ 0x020e997c
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq .Lov02_020e9a50
-	bl func_02047434
+	bl TrophyRace_IsFinished
 	cmp r0, #0
 	beq .Lov02_020e9b14
 .Lov02_020e9a50:
@@ -1858,7 +1858,7 @@ ov02_data_020e997c: @ 0x020e997c
 	adds3 r1, r1, 1
 	cmp r1, #8
 	blt .Lov02_020e9a76
-	bl func_02040da0
+	bl Save_RequestWriteSystem
 .Lov02_020e9b14:
 	ldr r0, ov02_data_020e9b7c @ =0x00000714
 	ldrb r0, [r4, r0]
@@ -1870,7 +1870,7 @@ ov02_data_020e997c: @ 0x020e997c
 	bne .Lov02_020e9b2e
 	ldr r0, ov02_data_020e9b80 @ =0x020d3608
 	bl PlayTimer_Flush
-	bl func_02040d1c
+	bl Save_WriteCurrentSlot
 .Lov02_020e9b2e:
 	movs r0, #0xff
 	movs r1, #0
@@ -2072,10 +2072,10 @@ ResultsScene_CreateRows: @ 0x020e9c00
 	adds r2, r4, #0
 	subs r3, r4, #2
 	ldr r6, ov02_data_020e9f94 @ =0x00000e9e
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	adds r0, r5, #0
 	movs r1, #2
-	bl ov02_func_020eac6c
+	bl ResultsScene_SortRacers
 	movs r0, #0x4b
 	movs r1, #2
 	lsls r0, r0, #4
@@ -2087,21 +2087,21 @@ ResultsScene_CreateRows: @ 0x020e9c00
 	adds r1, r5, r1
 	movs r2, #2
 	ldr r6, ov02_data_020e9f94 @ =0x00000e9e
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	movs r1, #0x6a
 	lsls r1, r1, #4
 	movs r2, #4
 	adds r0, r5, #0
 	adds r1, r5, r1
 	subs r3, r2, #5
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	movs r1, #0x6a
 	lsls r1, r1, #4
 	movs r2, #6
 	adds r0, r5, #0
 	adds r1, r5, r1
 	subs r3, r2, #7
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	movs r1, #0x6a
 	lsls r1, r1, #4
 	movs r3, #7
@@ -2109,10 +2109,10 @@ ResultsScene_CreateRows: @ 0x020e9c00
 	adds r0, r5, #0
 	adds r1, r5, r1
 	subs r3, #8
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	adds r0, r5, #0
 	movs r1, #2
-	bl ov02_func_020eac6c
+	bl ResultsScene_SortRacers
 	movs r0, #1
 	str r0, [sp, #0x1c]
 	b .Lov02_020ea140
@@ -2122,10 +2122,10 @@ ResultsScene_CreateRows: @ 0x020e9c00
 	adds r1, r5, r1
 	adds r2, r4, #0
 	ldr r6, ov02_data_020e9f94 @ =0x00000e9e
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	adds r0, r5, #0
 	movs r1, #2
-	bl ov02_func_020eac6c
+	bl ResultsScene_SortRacers
 	movs r0, #0x4b
 	movs r1, #0x10
 	lsls r0, r0, #4
@@ -2142,21 +2142,21 @@ ResultsScene_CreateRows: @ 0x020e9c00
 	adds r1, r5, r1
 	movs r2, #2
 	ldr r6, ov02_data_020e9f98 @ =0x000010f6
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	movs r1, #0x6a
 	lsls r1, r1, #4
 	movs r2, #4
 	adds r0, r5, #0
 	adds r1, r5, r1
 	subs r3, r2, #5
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	movs r1, #0x6a
 	lsls r1, r1, #4
 	movs r2, #6
 	adds r0, r5, #0
 	adds r1, r5, r1
 	subs r3, r2, #7
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	movs r1, #0x6a
 	lsls r1, r1, #4
 	movs r3, #7
@@ -2164,7 +2164,7 @@ ResultsScene_CreateRows: @ 0x020e9c00
 	adds r0, r5, #0
 	adds r1, r5, r1
 	subs r3, #8
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	movs r0, #0x4b
 	movs r1, #0x10
 	lsls r0, r0, #4
@@ -2183,7 +2183,7 @@ ResultsScene_CreateRows: @ 0x020e9c00
 	ldr r2, [sp, #0x24]
 	adds r1, r5, r1
 	ldr r6, ov02_data_020e9f98 @ =0x000010f6
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	movs r0, #0x4b
 	movs r1, #0x10
 	lsls r0, r0, #4
@@ -2197,23 +2197,23 @@ ResultsScene_CreateRows: @ 0x020e9c00
 	ldr r2, [sp, #0x1c]
 	adds r1, r5, r1
 	ldr r6, ov02_data_020e9f94 @ =0x00000e9e
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	movs r1, #0x6a
 	lsls r1, r1, #4
 	movs r2, #3
 	adds r0, r5, #0
 	adds r1, r5, r1
 	subs r3, r2, #4
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	ldr r1, ov02_data_020e9f9c @ =0x020d4300
 	adds r7, r0, #0
 	ldrb r1, [r1]
 	cmp r1, #0
 	beq .Lov02_020e9df0
-	bl ov02_func_020ecf78
+	bl ResultsOption_Disable
 	ldr r1, ov02_data_020e9fa0 @ =0x00001432
 	adds r0, r7, #0
-	bl ov02_func_020ecf94
+	bl ResultsOption_SetText
 .Lov02_020e9df0:
 	movs r1, #0x6a
 	lsls r1, r1, #4
@@ -2222,10 +2222,10 @@ ResultsScene_CreateRows: @ 0x020e9c00
 	adds r0, r5, #0
 	adds r1, r5, r1
 	subs r3, #8
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	adds r0, r5, #0
 	movs r1, #2
-	bl ov02_func_020eac6c
+	bl ResultsScene_SortRacers
 	movs r0, #0x4b
 	movs r1, #0x10
 	lsls r0, r0, #4
@@ -2238,10 +2238,10 @@ ResultsScene_CreateRows: @ 0x020e9c00
 	adds r1, r5, r1
 	adds r2, r4, #0
 	ldr r6, ov02_data_020e9f94 @ =0x00000e9e
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	adds r0, r5, #0
 	movs r1, #2
-	bl ov02_func_020eac6c
+	bl ResultsScene_SortRacers
 	movs r0, #0x4b
 	movs r1, #0xc
 	lsls r0, r0, #4
@@ -2254,10 +2254,10 @@ ResultsScene_CreateRows: @ 0x020e9c00
 	adds r1, r5, r1
 	adds r2, r4, #0
 	ldr r6, ov02_data_020e9f94 @ =0x00000e9e
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	adds r0, r5, #0
 	movs r1, #2
-	bl ov02_func_020eac6c
+	bl ResultsScene_SortRacers
 	movs r0, #0x4b
 	movs r1, #0xd
 	lsls r0, r0, #4
@@ -2280,10 +2280,10 @@ ResultsScene_CreateRows: @ 0x020e9c00
 	adds r0, r5, #0
 	adds r1, r5, r1
 	subs r3, r2, #2
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	adds r0, r5, #0
 	movs r1, #2
-	bl ov02_func_020eac6c
+	bl ResultsScene_SortRacers
 	movs r0, #0x4b
 	movs r1, #0xe
 	lsls r0, r0, #4
@@ -2297,10 +2297,10 @@ ResultsScene_CreateRows: @ 0x020e9c00
 	adds r1, r5, r1
 	movs r2, #1
 	ldr r6, ov02_data_020e9fa8 @ =0x00000e9f
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	adds r0, r5, #0
 	movs r1, #2
-	bl ov02_func_020eac6c
+	bl ResultsScene_SortRacers
 	movs r0, #0x4b
 	movs r1, #0xe
 	lsls r0, r0, #4
@@ -2314,10 +2314,10 @@ ResultsScene_CreateRows: @ 0x020e9c00
 	adds r1, r5, r1
 	movs r2, #1
 	ldr r6, ov02_data_020e9fac @ =0x00000f49
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	adds r0, r5, #0
 	movs r1, #2
-	bl ov02_func_020eac6c
+	bl ResultsScene_SortRacers
 	movs r0, #0x4b
 	movs r1, #0xe
 	lsls r0, r0, #4
@@ -2334,12 +2334,12 @@ ResultsScene_CreateRows: @ 0x020e9c00
 	ldr r2, [sp, #0x18]
 	adds r1, r5, r1
 	lsls r6, r6, #4
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	movs r0, #0x4b
 	movs r1, #0x10
 	lsls r0, r0, #4
 	str r1, [r5, r0]
-	bl func_02047434
+	bl TrophyRace_IsFinished
 	cmp r0, #0
 	bne .Lov02_020e9f26
 	ldr r1, ov02_data_020e9f8c @ =0x020d3570
@@ -2362,7 +2362,7 @@ ResultsScene_CreateRows: @ 0x020e9c00
 	adds r0, r5, #0
 	adds r1, r5, r1
 	subs r3, #8
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	b .Lov02_020e9f3a
 .Lov02_020e9f26:
 	movs r0, #1
@@ -2378,7 +2378,7 @@ ResultsScene_CreateRows: @ 0x020e9c00
 .Lov02_020e9f3a:
 	adds r0, r5, #0
 	movs r1, #1
-	bl ov02_func_020eac6c
+	bl ResultsScene_SortRacers
 	b .Lov02_020ea140
 .Lov02_020e9f44:
 	movs r2, #1
@@ -2388,16 +2388,16 @@ ResultsScene_CreateRows: @ 0x020e9c00
 	ldr r2, [sp, #0x18]
 	adds r1, r5, r1
 	lsls r6, r6, #4
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020e9f68
 	ldr r0, ov02_data_020e9fb4 @ =0x027e0bc0
 	movs r1, #6
 	ldr r0, [r0]
-	bl func_0200d304
+	bl LinkManager_BeginSync
 .Lov02_020e9f68:
-	bl func_02047434
+	bl TrophyRace_IsFinished
 	cmp r0, #0
 	bne .Lov02_020e9fe0
 	movs r0, #0x4b
@@ -2456,7 +2456,7 @@ ov02_data_020e9fb4: @ 0x020e9fb4
 	adds r0, r5, #0
 	adds r1, r5, r1
 	subs r3, #8
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	b .Lov02_020e9ffe
 .Lov02_020e9fe0:
 	movs r0, #1
@@ -2478,7 +2478,7 @@ ov02_data_020e9fb4: @ 0x020e9fb4
 .Lov02_020e9ffe:
 	adds r0, r5, #0
 	movs r1, #1
-	bl ov02_func_020eac6c
+	bl ResultsScene_SortRacers
 	ldr r0, ov02_data_020ea304 @ =0x00000621
 	movs r1, #1
 	strb r1, [r5, r0]
@@ -2488,16 +2488,16 @@ ov02_data_020e9fb4: @ 0x020e9fb4
 	str r1, [sp, #0x1c]
 	movs r1, #3
 	ldr r6, ov02_data_020ea308 @ =0x00000f5b
-	bl ov02_func_020eac6c
+	bl ResultsScene_SortRacers
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020ea02c
 	ldr r0, ov02_data_020ea30c @ =0x027e0bc0
 	movs r1, #5
 	ldr r0, [r0]
-	bl func_0200d304
+	bl LinkManager_BeginSync
 .Lov02_020ea02c:
-	bl func_02009398
+	bl Net_IsHost
 	ldr r0, ov02_data_020ea310 @ =0x020d432c
 	ldr r0, [r0]
 	cmp r0, #2
@@ -2509,7 +2509,7 @@ ov02_data_020e9fb4: @ 0x020e9fb4
 	movs r0, #4
 	str r0, [sp, #0xc]
 .Lov02_020ea042:
-	bl func_02009398
+	bl Net_IsHost
 	cmp r0, #0
 	beq .Lov02_020ea08e
 	ldr r0, ov02_data_020ea310 @ =0x020d432c
@@ -2526,7 +2526,7 @@ ov02_data_020e9fb4: @ 0x020e9fb4
 	adds r0, r5, #0
 	adds r1, r5, r1
 	subs r3, r2, #3
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	movs r1, #0x6a
 	lsls r1, r1, #4
 	movs r3, #0
@@ -2534,14 +2534,14 @@ ov02_data_020e9fb4: @ 0x020e9fb4
 	adds r0, r5, #0
 	adds r1, r5, r1
 	mvns r3, r3
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	movs r1, #0x6a
 	lsls r1, r1, #4
 	movs r2, #6
 	adds r0, r5, #0
 	adds r1, r5, r1
 	subs r3, r2, #7
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	b .Lov02_020ea0ea
 .Lov02_020ea08e:
 	ldr r0, ov02_data_020ea310 @ =0x020d432c
@@ -2563,7 +2563,7 @@ ov02_data_020e9fb4: @ 0x020e9fb4
 	adds r0, r5, #0
 	adds r1, r5, r1
 	subs r3, r2, #2
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	ldr r0, ov02_data_020ea310 @ =0x020d432c
 	ldr r0, [r0]
 	cmp r0, #3
@@ -2578,16 +2578,16 @@ ov02_data_020e9fb4: @ 0x020e9fb4
 	adds r0, r5, #0
 	adds r1, r5, r1
 	subs r3, r2, #4
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	ldr r1, ov02_data_020ea320 @ =0x020d4300
 	str r0, [sp, #0x28]
 	ldrb r1, [r1]
 	cmp r1, #0
 	beq .Lov02_020ea0ea
-	bl ov02_func_020ecf78
+	bl ResultsOption_Disable
 	ldr r0, [sp, #0x28]
 	ldr r1, ov02_data_020ea324 @ =0x00001432
-	bl ov02_func_020ecf94
+	bl ResultsOption_SetText
 .Lov02_020ea0ea:
 	movs r1, #0x6a
 	lsls r1, r1, #4
@@ -2596,7 +2596,7 @@ ov02_data_020e9fb4: @ 0x020e9fb4
 	adds r0, r5, #0
 	adds r1, r5, r1
 	subs r3, #8
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	movs r0, #0x4b
 	movs r1, #0x10
 	lsls r0, r0, #4
@@ -2610,10 +2610,10 @@ ov02_data_020e9fb4: @ 0x020e9fb4
 	adds r1, r5, r1
 	movs r2, #1
 	ldr r6, ov02_data_020ea328 @ =0x00000f0e
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	adds r0, r5, #0
 	movs r1, #1
-	bl ov02_func_020eac6c
+	bl ResultsScene_SortRacers
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020ea132
@@ -2639,7 +2639,7 @@ ov02_data_020e9fb4: @ 0x020e9fb4
 	cmp r1, #0
 	beq .Lov02_020ea150
 	adds r0, r5, #0
-	bl ov02_func_020ece48
+	bl ResultsScene_SelectOption
 .Lov02_020ea150:
 	cmp r7, #0
 	beq .Lov02_020ea172
@@ -2683,7 +2683,7 @@ ov02_data_020e9fb4: @ 0x020e9fb4
 	bl SpriteList_AddTextAt
 	movs r1, #0x80
 	movs r2, #0x16
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 .Lov02_020ea1aa:
 	ldr r0, [sp, #0x14]
 	cmp r0, #0
@@ -2914,7 +2914,7 @@ ov02_data_020ea368: @ 0x020ea368
 .Lov02_020ea36c:
 	ldr r1, [r5, r1]
 	ldr r2, [r5, r2]
-	bl func_0203e624
+	bl TimeRecords_GetCourseTime
 	add r1, sp, #0x34
 	bl Time_Format
 	ldr r0, [sp, #0x20]
@@ -2960,7 +2960,7 @@ ov02_data_020ea368: @ 0x020ea368
 	ldr r0, ov02_data_020ea6f8 @ =0x020d3f00
 	ldr r1, [r5, r1]
 	ldr r2, [r5, r2]
-	bl func_0203e6ac
+	bl TimeRecords_GetLapTime
 	add r1, sp, #0x34
 	bl Time_Format
 	ldr r0, [sp, #0x20]
@@ -3022,7 +3022,7 @@ ov02_data_020ea368: @ 0x020ea368
 	adds3 r1, r1, 1
 	movs r2, #0x6e
 	movs r3, #0x4b
-	bl ov02_func_020ec138
+	bl ResultsScene_AddPlaceLabel
 	movs r7, #0
 	bl Net_GetLocalPlayerId
 	lsls r0, r0, #2
@@ -3075,7 +3075,7 @@ ov02_data_020ea368: @ 0x020ea368
 	adds r0, r6, #0
 	movs r1, #0xd8
 	movs r2, #2
-	bl func_02015aa0
+	bl WString_WordWrap
 	adds r0, r5, #0
 	ldr r1, [r6]
 	ldr r2, ov02_data_020ea734 @ =0x00000202
@@ -3084,7 +3084,7 @@ ov02_data_020ea368: @ 0x020ea368
 	bl SpriteList_AddText
 	movs r1, #0x80
 	movs r2, #0x94
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 	cmp r6, #0
 	beq .Lov02_020ea4f0
 	adds r0, r6, #0
@@ -3092,7 +3092,7 @@ ov02_data_020ea368: @ 0x020ea368
 	adds r0, r6, #0
 	bl operator_delete
 .Lov02_020ea4f0:
-	bl func_02047448
+	bl TrophyRace_GetCup
 	cmp r0, #5
 	bhi .Lov02_020ea528
 	adds r0, r0, r0
@@ -3143,7 +3143,7 @@ ov02_data_020ea368: @ 0x020ea368
 	add r0, sp, #0x30
 	movs r1, #0xec
 	adds r2, r6, #0
-	bl func_02015aa0
+	bl WString_WordWrap
 	movs r2, #2
 	adds r0, r5, #0
 	lsls r2, r2, #8
@@ -3157,12 +3157,12 @@ ov02_data_020ea368: @ 0x020ea368
 	ble .Lov02_020ea570
 	movs r1, #0x80
 	movs r2, #0x1a
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 	b .Lov02_020ea578
 .Lov02_020ea570:
 	movs r1, #0x80
 	movs r2, #0x18
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 .Lov02_020ea578:
 	movs r0, #0x76
 	lsls r0, r0, #0xc
@@ -3179,10 +3179,10 @@ ov02_data_020ea368: @ 0x020ea368
 	ldr r1, ov02_data_020ea760 @ =0x0000067c
 	adds r6, r0, #0
 	ldr r1, [r5, r1]
-	bl ov02_func_020ed4f0
+	bl Obj142_SetModel
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl ov02_func_020ed4fc
+	bl Obj142_SetRelativeScale
 	ldr r0, ov02_data_020ea764 @ =0x000006f4
 	movs r2, #4
 	str r6, [r5, r0]
@@ -3201,7 +3201,7 @@ ov02_data_020ea368: @ 0x020ea368
 	lsls r1, r1, #6
 	ldr r1, [r5, r1]
 	adds r4, r0, #0
-	bl ov02_func_020ed4f0
+	bl Obj142_SetModel
 	ldr r0, ov02_data_020ea768 @ =0x000006f8
 	str r4, [r5, r0]
 	add r0, sp, #0x30
@@ -3210,11 +3210,11 @@ ov02_data_020ea368: @ 0x020ea368
 	ldr r0, [sp, #0x18]
 	cmp r0, #0
 	beq .Lov02_020ea698
-	bl func_02047434
+	bl TrophyRace_IsFinished
 	cmp r0, #0
 	bne .Lov02_020ea678
 	adds r0, r5, #0
-	bl ov02_func_020ea8c8
+	bl ResultsScene_CreateTrackSprites
 	ldr r0, ov02_data_020ea76c @ =0x020d4328
 	movs r4, #0
 	ldr r0, [r0]
@@ -3262,7 +3262,7 @@ ov02_data_020ea368: @ 0x020ea368
 	add r0, sp, #0x2c
 	movs r1, #0xec
 	movs r2, #2
-	bl func_02015aa0
+	bl WString_WordWrap
 	movs r3, #0xa
 	str r3, [sp]
 	movs r0, #0
@@ -3274,7 +3274,7 @@ ov02_data_020ea368: @ 0x020ea368
 	bl SpriteList_AddTextAt
 	movs r1, #0x80
 	movs r2, #0x1b
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 	add r0, sp, #0x2c
 	bl WString_Dtor
 	b .Lov02_020ea698
@@ -3291,7 +3291,7 @@ ov02_data_020ea368: @ 0x020ea368
 	bl SpriteList_AddText
 	movs r1, #0x80
 	movs r2, #0x12
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 .Lov02_020ea698:
 	ldr r0, [sp, #0x1c]
 	cmp r0, #0
@@ -3462,7 +3462,7 @@ ov02_data_020ea78c: @ 0x020ea78c
 	lsls r1, r1, #2
 	str r2, [r4, r1]
 	movs r1, #0
-	bl ov02_func_020edca0
+	bl Obj13BBase_SetMessageEnabled
 	movs r0, #0x61
 	movs r1, #0xa
 	movs r2, #1
@@ -3584,8 +3584,8 @@ ov02_data_020ea8c0: @ 0x020ea8c0
 ov02_data_020ea8c4: @ 0x020ea8c4
 	.word 0x000006f4
 
-	thumb_func_start ov02_func_020ea8c8
-ov02_func_020ea8c8: @ 0x020ea8c8
+	thumb_func_start ResultsScene_CreateTrackSprites
+ResultsScene_CreateTrackSprites: @ 0x020ea8c8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	ldr r1, ov02_data_020ea974 @ =0x020d4328
@@ -3651,15 +3651,15 @@ ov02_func_020ea8c8: @ 0x020ea8c8
 	movs r1, #0x6e
 	lsls r1, r1, #4
 	str r0, [r5, r1]
-	bl func_02014e38
+	bl Oam_GetDefaultPriority
 	ldr r1, ov02_data_020ea988 @ =0x000006dc
 	adds r3, r0, #0
 	adds r0, r5, #0
 	ldr r1, [r5, r1]
 	adds r0, #0x28
 	movs r2, #0x96
-	bl func_02013fcc
-	bl func_02014e38
+	bl SpriteList_SetSpriteOrder
+	bl Oam_GetDefaultPriority
 	movs r1, #0x6e
 	lsls r1, r1, #4
 	adds r3, r0, #0
@@ -3667,7 +3667,7 @@ ov02_func_020ea8c8: @ 0x020ea8c8
 	ldr r1, [r5, r1]
 	adds r0, #0x28
 	movs r2, #0x96
-	bl func_02013fcc
+	bl SpriteList_SetSpriteOrder
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -3740,11 +3740,11 @@ ResultsScene_Cleanup: @ 0x020ea990
 	lsls r1, r1, #4
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl ov02_func_020ece14
+	bl ResultsScene_DeleteOptions
 	ldr r1, ov02_data_020eaa8c @ =0x000006ac
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl ov02_func_020ece14
+	bl ResultsScene_DeleteOptions
 	adds r0, r4, #0
 	adds r0, #0x28
 	movs r1, #1
@@ -3753,7 +3753,7 @@ ResultsScene_Cleanup: @ 0x020ea990
 	ldr r0, [r0]
 	bl ObjectManager_DeleteAll
 	adds r0, r4, #0
-	bl ov02_func_020eab6c
+	bl ResultsScene_DeleteMarkers
 	ldr r2, ov02_data_020eaa94 @ =0x00000624
 	ldr r1, ov02_data_020eaa98 @ =0x000006ec
 	movs r0, #0
@@ -3823,8 +3823,8 @@ ov02_data_020eaa94: @ 0x020eaa94
 ov02_data_020eaa98: @ 0x020eaa98
 	.word 0x000006ec
 
-	thumb_func_start ov02_func_020eaa9c
-ov02_func_020eaa9c: @ 0x020eaa9c
+	thumb_func_start ResultsScene_InitHighlights
+ResultsScene_InitHighlights: @ 0x020eaa9c
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r3, #0
@@ -3902,8 +3902,8 @@ ov02_data_020eab28: @ 0x020eab28
 ov02_data_020eab2c: @ 0x020eab2c
 	.word 0x00000714
 
-	thumb_func_start ov02_func_020eab30
-ov02_func_020eab30: @ 0x020eab30
+	thumb_func_start ResultsScene_DrawMarkers
+ResultsScene_DrawMarkers: @ 0x020eab30
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, ov02_data_020eab68 @ =0x00000694
@@ -3920,14 +3920,14 @@ ov02_func_020eab30: @ 0x020eab30
 	ldr r1, [r4, #8]
 	ldr r2, [r4, #0xc]
 	movs r3, #0
-	bl func_02013548
+	bl Sprite_DrawAt
 	b .Lov02_020eab60
 .Lov02_020eab54:
 	ldr r0, [r5, r7]
 	ldr r1, [r4, #8]
 	ldr r2, [r4, #0xc]
 	movs r3, #0
-	bl func_02013548
+	bl Sprite_DrawAt
 .Lov02_020eab60:
 	ldr r4, [r4, #4]
 .Lov02_020eab62:
@@ -3937,8 +3937,8 @@ ov02_func_020eab30: @ 0x020eab30
 ov02_data_020eab68: @ 0x020eab68
 	.word 0x00000694
 
-	thumb_func_start ov02_func_020eab6c
-ov02_func_020eab6c: @ 0x020eab6c
+	thumb_func_start ResultsScene_DeleteMarkers
+ResultsScene_DeleteMarkers: @ 0x020eab6c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, ov02_data_020eab90 @ =0x00000694
@@ -3950,7 +3950,7 @@ ov02_func_020eab6c: @ 0x020eab6c
 	adds r0, r5, r7
 	adds r1, r6, #0
 	ldr r4, [r4, #4]
-	bl ov02_func_020ed118
+	bl ResultsMarkerList_Remove
 	adds r0, r6, #0
 	bl operator_delete
 .Lov02_020eab8a:
@@ -3960,8 +3960,8 @@ ov02_func_020eab6c: @ 0x020eab6c
 ov02_data_020eab90: @ 0x020eab90
 	.word 0x00000694
 
-	thumb_func_start ov02_func_020eab94
-ov02_func_020eab94: @ 0x020eab94
+	thumb_func_start ResultsScene_BlinkHighlights
+ResultsScene_BlinkHighlights: @ 0x020eab94
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020eac50 @ =0x00000679
@@ -3974,14 +3974,14 @@ ov02_func_020eab94: @ 0x020eab94
 	beq .Lov02_020eabc0
 	movs r1, #3
 	movs r2, #2
-	bl func_02013204
+	bl Sprite_Blink
 	ldr r0, ov02_data_020eac54 @ =0x0000063c
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov02_020eabc0
 	movs r1, #3
 	movs r2, #2
-	bl func_02013204
+	bl Sprite_Blink
 .Lov02_020eabc0:
 	ldr r0, ov02_data_020eac58 @ =0x00000678
 	ldrb r1, [r4, r0]
@@ -3993,7 +3993,7 @@ ov02_func_020eab94: @ 0x020eab94
 	beq .Lov02_020eabea
 	movs r1, #3
 	movs r2, #2
-	bl func_02013204
+	bl Sprite_Blink
 	movs r0, #0x19
 	lsls r0, r0, #6
 	ldr r0, [r4, r0]
@@ -4001,7 +4001,7 @@ ov02_func_020eab94: @ 0x020eab94
 	beq .Lov02_020eabea
 	movs r1, #3
 	movs r2, #2
-	bl func_02013204
+	bl Sprite_Blink
 .Lov02_020eabea:
 	ldr r0, ov02_data_020eac5c @ =0x00000677
 	ldrb r1, [r4, r0]
@@ -4013,7 +4013,7 @@ ov02_func_020eab94: @ 0x020eab94
 	beq .Lov02_020eac02
 	movs r1, #3
 	movs r2, #2
-	bl func_02013204
+	bl Sprite_Blink
 .Lov02_020eac02:
 	ldr r0, ov02_data_020eac60 @ =0x00000624
 	ldr r0, [r4, r0]
@@ -4035,7 +4035,7 @@ ov02_func_020eab94: @ 0x020eab94
 	beq .Lov02_020eac34
 	movs r1, #3
 	movs r2, #2
-	bl func_02013204
+	bl Sprite_Blink
 	b .Lov02_020eac34
 .Lov02_020eac2e:
 	adds3 r2, r2, 1
@@ -4054,7 +4054,7 @@ ov02_func_020eab94: @ 0x020eab94
 	beq .Lov02_020eac4e
 	movs r1, #3
 	movs r2, #2
-	bl func_02013204
+	bl Sprite_Blink
 .Lov02_020eac4e:
 	pop {r4, pc}
 ov02_data_020eac50: @ 0x020eac50
@@ -4072,8 +4072,8 @@ ov02_data_020eac64: @ 0x020eac64
 ov02_data_020eac68: @ 0x020eac68
 	.word 0x020d4308
 
-	thumb_func_start ov02_func_020eac6c
-ov02_func_020eac6c: @ 0x020eac6c
+	thumb_func_start ResultsScene_SortRacers
+ResultsScene_SortRacers: @ 0x020eac6c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -4228,7 +4228,7 @@ ResultsScene_SetupDisplay: @ 0x020ead78
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0
-	bl ov02_func_020eaedc
+	bl Display_SetSwap
 	bl VramPool_ResetAll
 	movs r0, #0
 	movs r1, #1
@@ -4273,9 +4273,9 @@ ResultsScene_SetupDisplay: @ 0x020ead78
 	movs r1, #9
 	bl VramPool_Init
 	movs r0, #0
-	bl func_020149ac
+	bl Oam_Init
 	movs r0, #1
-	bl func_02014924
+	bl Oam_SetDefaultPriority
 	bl GX_DispOn
 	movs r0, #1
 	movs r1, #0
@@ -4361,7 +4361,7 @@ ResultsScene_SetupDisplay: @ 0x020ead78
 	lsls r1, r1, #0xa
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_020457fc
+	bl MenuScene_SetWorldView
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 ov02_data_020eaec0: @ 0x020eaec0
@@ -4379,8 +4379,8 @@ ov02_data_020eaed4: @ 0x020eaed4
 ov02_data_020eaed8: @ 0x020eaed8
 	.word 0x04001000
 
-	thumb_func_start ov02_func_020eaedc
-ov02_func_020eaedc: @ 0x020eaedc
+	thumb_func_start Display_SetSwap
+Display_SetSwap: @ 0x020eaedc
 	ldr r3, ov02_data_020eaeec @ =0x04000304
 	ldr r1, ov02_data_020eaef0 @ =0xffff7fff
 	ldrh r2, [r3]
@@ -4408,7 +4408,7 @@ ResultsScene_Shutdown: @ 0x020eaef4
 	adds r0, r4, r0
 	bl BgScreen_DestroyLayers
 	movs r0, #1
-	bl ov02_func_020eaedc
+	bl Display_SetSwap
 	pop {r4, pc}
 
 	thumb_func_start ResultsScene_StateSlideIn
@@ -4440,10 +4440,10 @@ ResultsScene_StateSlideIn: @ 0x020eaf18
 	cmp r1, #0
 	beq .Lov02_020eaf52
 	movs r1, #0xf
-	bl ov02_func_020ebf18
+	bl ResultsScene_StartCountdown
 .Lov02_020eaf52:
 	adds r0, r4, #0
-	bl ov02_func_020ec0f8
+	bl ResultsScene_ResetRows
 .Lov02_020eaf58:
 	movs r0, #0x4a
 	lsls r0, r0, #4
@@ -4510,7 +4510,7 @@ ResultsScene_StateSlideIn: @ 0x020eaf18
 	b .Lov02_020eb330
 .Lov02_020eafcc:
 	adds r0, r4, #0
-	bl ov02_func_020eab30
+	bl ResultsScene_DrawMarkers
 	movs r0, #0
 	str r0, [sp, #0xc]
 	cmp r5, #0
@@ -4629,7 +4629,7 @@ ResultsScene_StateSlideIn: @ 0x020eaf18
 	bl Sound_PlaySE
 .Lov02_020eb0ba:
 	adds r0, r4, #0
-	bl ov02_func_020ec058
+	bl ResultsScene_AnimateRowsPop
 	str r0, [sp, #0xc]
 .Lov02_020eb0c2:
 	cmp r6, #0
@@ -4692,7 +4692,7 @@ ResultsScene_StateSlideIn: @ 0x020eaf18
 	movs r2, #0x18
 	muls r2, r3, r2
 	adds r2, #0x41
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 	b .Lov02_020eb164
 .Lov02_020eb146:
 	ldr r0, ov02_data_020eb2a8 @ =0x000010f9
@@ -4706,7 +4706,7 @@ ResultsScene_StateSlideIn: @ 0x020eaf18
 	bl SpriteList_AddText
 	movs r1, #0x46
 	movs r2, #0x90
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 .Lov02_020eb164:
 	ldr r0, ov02_data_020eb294 @ =0x000004a8
 	ldr r7, [r4, r0]
@@ -4741,7 +4741,7 @@ ResultsScene_StateSlideIn: @ 0x020eaf18
 	movs r2, #0x18
 	muls r2, r3, r2
 	adds r2, #0x41
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 	b .Lov02_020eb1e2
 .Lov02_020eb1b2:
 	bl Net_GetLocalPlayerId
@@ -4763,23 +4763,23 @@ ResultsScene_StateSlideIn: @ 0x020eaf18
 	ldr r0, [r4, r1]
 	movs r1, #0xb8
 	movs r2, #0x90
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 .Lov02_020eb1e2:
 	adds r0, r4, #0
-	bl ov02_func_020ebe54
+	bl ResultsScene_FadeOutSound
 	adds r0, r4, #0
 	add r1, sp, #0x1c
 	add r2, sp, #0x18
 	bl MenuScene_PollInput
 	adds r0, r4, #0
-	bl ov02_func_020ecc44
+	bl ResultsScene_SlideOptions
 	movs r1, #0x6a
 	lsls r1, r1, #4
 	ldr r2, [sp, #0x1c]
 	ldr r3, [sp, #0x18]
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl ov02_func_020ecd08
+	bl ResultsScene_UpdateOptions
 	cmp r5, #0
 	bne .Lov02_020eb210
 	cmp r6, #0
@@ -4831,7 +4831,7 @@ ResultsScene_StateSlideIn: @ 0x020eaf18
 	ldr r0, [r4, r1]
 	movs r1, #0x80
 	movs r2, #0xad
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 	movs r0, #0x67
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -4947,9 +4947,9 @@ ResultsScene_StateMain: @ 0x020eb344
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020eb35c
-	bl func_02009340
+	bl Net_Update
 	adds r0, r4, #0
-	bl ov02_func_020ebe98
+	bl ResultsScene_UpdateSignalIcon
 .Lov02_020eb35c:
 	movs r0, #0xd9
 	lsls r0, r0, #2
@@ -4967,11 +4967,11 @@ ResultsScene_StateMain: @ 0x020eb344
 	adds3 r1, r1, 1
 	str r1, [r4, r0]
 	adds r0, r4, #0
-	bl ov02_func_020ebe54
+	bl ResultsScene_FadeOutSound
 	adds r0, r4, #0
-	bl ov02_func_020eab30
+	bl ResultsScene_DrawMarkers
 	adds r0, r4, #0
-	bl ov02_func_020eab94
+	bl ResultsScene_BlinkHighlights
 	bl Net_GetLocalPlayerId
 	adds r5, r0, #0
 	ldr r0, ov02_data_020eb6c4 @ =0x000004ec
@@ -5011,14 +5011,14 @@ ResultsScene_StateMain: @ 0x020eb344
 	add r2, sp, #4
 	bl MenuScene_PollInput
 	adds r0, r4, #0
-	bl ov02_func_020ecc44
+	bl ResultsScene_SlideOptions
 	movs r1, #0x6a
 	lsls r1, r1, #4
 	ldr r2, [sp, #8]
 	ldr r3, [sp, #4]
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl ov02_func_020ecd08
+	bl ResultsScene_UpdateOptions
 	movs r0, #0x1b
 	lsls r0, r0, #6
 	ldr r0, [r4, r0]
@@ -5031,10 +5031,10 @@ ResultsScene_StateMain: @ 0x020eb344
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020eb462
-	bl func_020093b8
+	bl Net_IsClient
 	cmp r0, #0
 	bne .Lov02_020eb462
-	bl func_02009398
+	bl Net_IsHost
 	cmp r0, #0
 	bne .Lov02_020eb462
 	ldr r1, ov02_data_020eb6d0 @ =0x000006fc
@@ -5073,7 +5073,7 @@ ResultsScene_StateMain: @ 0x020eb344
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020eb4a4
-	bl func_02009398
+	bl Net_IsHost
 	cmp r0, #0
 	beq .Lov02_020eb4a4
 	bl Net_GetPlayerCount
@@ -5105,7 +5105,7 @@ ResultsScene_StateMain: @ 0x020eb344
 	cmp r0, #0
 	beq .Lov02_020eb4b2
 	adds r0, r4, #0
-	bl ov02_func_020ebf34
+	bl ResultsScene_UpdateCountdown
 .Lov02_020eb4b2:
 	ldr r1, ov02_data_020eb6e4 @ =0x00000621
 	ldrb r0, [r4, r1]
@@ -5140,7 +5140,7 @@ ResultsScene_StateMain: @ 0x020eb344
 	ldr r0, [r4, r0]
 	cmp r0, #0xe
 	bne .Lov02_020eb51e
-	bl func_02009398
+	bl Net_IsHost
 	cmp r0, #0
 	beq .Lov02_020eb514
 	ldr r0, ov02_data_020eb6ec @ =0x020d432c
@@ -5212,16 +5212,16 @@ ResultsScene_StateMain: @ 0x020eb344
 	b .Lov02_020eb9b8
 .Lov02_020eb576:
 	adds r0, r4, #0
-	bl ov02_func_020ecea4
+	bl ResultsScene_SaveTrack
 	movs r0, #0x6f
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl ov02_func_020ecf78
+	bl ResultsOption_Disable
 	movs r0, #0x6f
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
 	ldr r1, ov02_data_020eb6f8 @ =0x00001432
-	bl ov02_func_020ecf94
+	bl ResultsOption_SetText
 	movs r0, #0x1b
 	movs r1, #0
 	lsls r0, r0, #6
@@ -5435,7 +5435,7 @@ ov02_data_020eb710: @ 0x020eb710
 	beq .Lov02_020eb76a
 	cmp r0, #0xd
 	bne .Lov02_020eb73a
-	bl func_02009398
+	bl Net_IsHost
 	cmp r0, #0
 	beq .Lov02_020eb76a
 	ldr r0, ov02_data_020eb9c0 @ =0x000006fc
@@ -5445,10 +5445,10 @@ ov02_data_020eb710: @ 0x020eb710
 .Lov02_020eb73a:
 	cmp r0, #0xc
 	bne .Lov02_020eb76a
-	bl func_02047434
+	bl TrophyRace_IsFinished
 	cmp r0, #0
 	bne .Lov02_020eb750
-	bl func_02047414
+	bl TrophyRace_GetDefaultVehicle
 	ldr r1, ov02_data_020eb9c4 @ =0x027e0bdc
 	str r0, [r1]
 	b .Lov02_020eb76a
@@ -5470,7 +5470,7 @@ ov02_data_020eb710: @ 0x020eb710
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov02_020eb7b2
-	bl func_02009398
+	bl Net_IsHost
 	cmp r0, #0
 	beq .Lov02_020eb7b2
 	ldr r0, ov02_data_020eb9cc @ =0x027e0bac
@@ -5545,7 +5545,7 @@ ov02_data_020eb710: @ 0x020eb710
 	ldrb r1, [r0, r1]
 	cmp r1, #0
 	bne .Lov02_020eb808
-	bl func_0200d318
+	bl LinkManager_SendSyncReady
 .Lov02_020eb808:
 	bl Net_IsConnected
 	cmp r0, #0
@@ -5564,7 +5564,7 @@ ov02_data_020eb710: @ 0x020eb710
 	ldr r0, ov02_data_020eb9d4 @ =0x027e0bc0
 	movs r1, #1
 	ldr r0, [r0]
-	bl func_0200d3cc
+	bl LinkManager_IsSyncDone
 	cmp r0, #0
 	beq .Lov02_020eb834
 .Lov02_020eb832:
@@ -5580,7 +5580,7 @@ ov02_data_020eb710: @ 0x020eb710
 	adds r1, #0x80
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl ov02_func_020ece14
+	bl ResultsScene_DeleteOptions
 	ldr r0, ov02_data_020eb9e8 @ =0x00000767
 	movs r1, #0
 	bl Text_Get
@@ -5632,12 +5632,12 @@ ov02_data_020eb710: @ 0x020eb710
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq .Lov02_020eb8ce
-	bl func_0203ede0
-	bl func_02047460
-	bl func_0204736c
+	bl Game_ClearRacePoints
+	bl TrophyRace_GetReturnScene
+	bl TrophyRace_Start
 	ldr r1, ov02_data_020eb9c8 @ =0x020d4328
 	str r0, [r1]
-	bl func_02047414
+	bl TrophyRace_GetDefaultVehicle
 	ldr r1, ov02_data_020eb9c4 @ =0x027e0bdc
 	str r0, [r1]
 	b .Lov02_020eb938
@@ -5658,13 +5658,13 @@ ov02_data_020eb710: @ 0x020eb710
 	ldr r0, [r4, r0]
 	cmp r0, #0xd
 	bne .Lov02_020eb938
-	bl func_02047434
+	bl TrophyRace_IsFinished
 	cmp r0, #0
 	bne .Lov02_020eb938
-	bl func_02047414
+	bl TrophyRace_GetDefaultVehicle
 	ldr r1, ov02_data_020eb9c4 @ =0x027e0bdc
 	str r0, [r1]
-	bl func_020093d8
+	bl Net_GetPlayerMask
 	ldr r1, ov02_data_020eb9f4 @ =0x0000071c
 	mvns r0, r0
 	ldr r1, [r4, r1]
@@ -5759,7 +5759,7 @@ ov02_data_020eb710: @ 0x020eb710
 	bl func_020414fc
 	ldr r0, ov02_data_020eba14 @ =0x020d3584
 	movs r1, #0
-	bl func_02041494
+	bl SavingNotice_Update
 .Lov02_020eb9b8:
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
@@ -5818,12 +5818,12 @@ ResultsScene_State1: @ 0x020eba18
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020eba30
-	bl func_02009340
+	bl Net_Update
 	adds r0, r4, #0
-	bl ov02_func_020ebe98
+	bl ResultsScene_UpdateSignalIcon
 .Lov02_020eba30:
 	adds r0, r4, #0
-	bl ov02_func_020eab94
+	bl ResultsScene_BlinkHighlights
 	movs r0, #0xd9
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -5870,7 +5870,7 @@ ResultsScene_State1: @ 0x020eba18
 	cmp r0, #0
 	bne .Lov02_020ebb76
 	adds r0, r4, #0
-	bl ov02_func_020ebfe8
+	bl ResultsScene_HideAll
 	movs r0, #4
 	bl operator_new
 	adds r5, r0, #0
@@ -5890,7 +5890,7 @@ ResultsScene_State1: @ 0x020eba18
 	adds r0, r5, #0
 	movs r1, #0xd8
 	movs r2, #2
-	bl func_02015aa0
+	bl WString_WordWrap
 	adds r0, r4, #0
 	ldr r1, [r5]
 	ldr r2, ov02_data_020ebd40 @ =0x00000202
@@ -5902,7 +5902,7 @@ ResultsScene_State1: @ 0x020eba18
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	movs r1, #0x80
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 	cmp r5, #0
 	beq .Lov02_020ebaea
 	adds r0, r5, #0
@@ -5924,7 +5924,7 @@ ResultsScene_State1: @ 0x020eba18
 	adds r0, r4, #0
 	adds r1, r4, r1
 	subs r3, #0xb
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	ldr r1, ov02_data_020ebd48 @ =0x000006d8
 	movs r2, #1
 	str r0, [r4, r1]
@@ -5947,7 +5947,7 @@ ResultsScene_State1: @ 0x020eba18
 	adds r0, r4, #0
 	adds r1, r4, r1
 	subs r3, #0xa
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 	b .Lov02_020ebb48
 .Lov02_020ebb38:
 	movs r2, #8
@@ -5956,7 +5956,7 @@ ResultsScene_State1: @ 0x020eba18
 	adds r0, r4, #0
 	adds r1, r4, r1
 	subs r3, #9
-	bl ov02_func_020eca60
+	bl ResultsScene_AddOption
 .Lov02_020ebb48:
 	ldr r1, ov02_data_020ebd50 @ =0x000006d4
 	movs r2, #1
@@ -5969,13 +5969,13 @@ ResultsScene_State1: @ 0x020eba18
 	cmp r1, #0
 	beq .Lov02_020ebb64
 	adds r0, r4, #0
-	bl ov02_func_020ece48
+	bl ResultsScene_SelectOption
 	b .Lov02_020ebb6e
 .Lov02_020ebb64:
 	subs r1, r2, #4
 	ldr r1, [r4, r1]
 	adds r0, r4, #0
-	bl ov02_func_020ece48
+	bl ResultsScene_SelectOption
 .Lov02_020ebb6e:
 	movs r0, #0x6d
 	movs r1, #1
@@ -5987,7 +5987,7 @@ ResultsScene_State1: @ 0x020eba18
 	add r2, sp, #0
 	bl MenuScene_PollInput
 	adds r0, r4, #0
-	bl ov02_func_020ecc44
+	bl ResultsScene_SlideOptions
 	movs r1, #0x6a
 	movs r2, #0
 	lsls r1, r1, #4
@@ -5995,13 +5995,13 @@ ResultsScene_State1: @ 0x020eba18
 	adds r0, r4, #0
 	adds r1, r4, r1
 	adds r3, r2, #0
-	bl ov02_func_020ecd08
+	bl ResultsScene_UpdateOptions
 	ldr r1, ov02_data_020ebd54 @ =0x000006ac
 	ldr r2, [sp, #4]
 	ldr r3, [sp]
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl ov02_func_020ecd08
+	bl ResultsScene_UpdateOptions
 	ldr r1, ov02_data_020ebd58 @ =0x000006c8
 	ldrb r0, [r4, r1]
 	cmp r0, #0
@@ -6034,7 +6034,7 @@ ResultsScene_State1: @ 0x020eba18
 	cmp r0, #0
 	beq .Lov02_020ebbea
 	adds r0, r4, #0
-	bl ov02_func_020ebf34
+	bl ResultsScene_UpdateCountdown
 	b .Lov02_020ebc0a
 .Lov02_020ebbea:
 	cmp r1, #0
@@ -6080,7 +6080,7 @@ ResultsScene_State1: @ 0x020eba18
 	subs r1, #0x14
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl ov02_func_020ece14
+	bl ResultsScene_DeleteOptions
 	ldr r1, ov02_data_020ebd50 @ =0x000006d4
 	movs r2, #0
 	str r2, [r4, r1]
@@ -6098,15 +6098,15 @@ ResultsScene_State1: @ 0x020eba18
 	str r1, [r4, r0]
 .Lov02_020ebc5e:
 	adds r0, r4, #0
-	bl ov02_func_020ec020
+	bl ResultsScene_ShowAll
 	movs r0, #0x6a
 	lsls r0, r0, #4
 	ldr r5, [r4, r0]
 	adds r0, r4, #0
-	bl ov02_func_020ecbb4
+	bl ResultsScene_CreateOptionArrows
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl ov02_func_020ece48
+	bl ResultsScene_SelectOption
 	ldr r0, ov02_data_020ebd30 @ =0x000006bc
 	movs r1, #0
 	strb r1, [r4, r0]
@@ -6155,7 +6155,7 @@ ResultsScene_State1: @ 0x020eba18
 	bl MenuScene_SetState
 	b .Lov02_020ebd24
 .Lov02_020ebcd8:
-	bl func_02047460
+	bl TrophyRace_GetReturnScene
 	movs r1, #0x35
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -6259,7 +6259,7 @@ ResultsScene_State3: @ 0x020ebd98
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020ebda8
-	bl func_02009340
+	bl Net_Update
 .Lov02_020ebda8:
 	movs r0, #0xd9
 	lsls r0, r0, #2
@@ -6269,7 +6269,7 @@ ResultsScene_State3: @ 0x020ebd98
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov02_020ebdbe
-	bl func_02009364
+	bl Net_Reset
 .Lov02_020ebdbe:
 	ldr r0, ov02_data_020ebe44 @ =0x00000704
 	movs r1, #0
@@ -6279,7 +6279,7 @@ ResultsScene_State3: @ 0x020ebd98
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	bne .Lov02_020ebe06
-	bl func_02009378
+	bl Net_IsIdle
 	cmp r0, #0
 	bne .Lov02_020ebddc
 	bl Net_IsConnected
@@ -6290,7 +6290,7 @@ ResultsScene_State3: @ 0x020ebd98
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq .Lov02_020ebdfc
-	bl func_0203ecf8
+	bl Game_ResetMatchState
 	movs r0, #0x35
 	ldr r3, ov02_data_020ebe4c @ =0x02102f7c
 	movs r1, #0xd
@@ -6301,7 +6301,7 @@ ResultsScene_State3: @ 0x020ebd98
 	bl MenuScene_SetState
 	b .Lov02_020ebe06
 .Lov02_020ebdfc:
-	bl func_0200932c
+	bl Net_Shutdown
 	ldr r0, ov02_data_020ebe44 @ =0x00000704
 	movs r1, #1
 	str r1, [r4, r0]
@@ -6318,7 +6318,7 @@ ResultsScene_State3: @ 0x020ebd98
 	ldr r0, [r4, r0]
 	cmp r0, #1
 	bne .Lov02_020ebe38
-	bl func_0203ecf8
+	bl Game_ResetMatchState
 	movs r0, #0x35
 	ldr r3, ov02_data_020ebe50 @ =0x02102f74
 	movs r1, #9
@@ -6344,8 +6344,8 @@ ov02_data_020ebe4c: @ 0x020ebe4c
 ov02_data_020ebe50: @ 0x020ebe50
 	.word ov02_data_02102f74
 
-	thumb_func_start ov02_func_020ebe54
-ov02_func_020ebe54: @ 0x020ebe54
+	thumb_func_start ResultsScene_FadeOutSound
+ResultsScene_FadeOutSound: @ 0x020ebe54
 	push {r4, lr}
 	ldr r1, ov02_data_020ebe94 @ =0x0000070c
 	adds r4, r0, #0
@@ -6356,7 +6356,7 @@ ov02_func_020ebe54: @ 0x020ebe54
 	ldr r1, [r4, r1]
 	cmp r1, #0
 	ble .Lov02_020ebe78
-	bl func_0201e0c8
+	bl Sound_SetVolume
 	movs r0, #0x71
 	lsls r0, r0, #4
 	ldr r1, [r4, r0]
@@ -6381,8 +6381,8 @@ ov02_func_020ebe54: @ 0x020ebe54
 ov02_data_020ebe94: @ 0x020ebe94
 	.word 0x0000070c
 
-	thumb_func_start ov02_func_020ebe98
-ov02_func_020ebe98: @ 0x020ebe98
+	thumb_func_start ResultsScene_UpdateSignalIcon
+ResultsScene_UpdateSignalIcon: @ 0x020ebe98
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Net_IsConnected
@@ -6427,13 +6427,13 @@ ov02_func_020ebe98: @ 0x020ebe98
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov02_020ebf02
-	bl func_020095c4
+	bl Net_GetLinkLevel
 	adds r2, r0, #0
 	ldr r0, ov02_data_020ebf04 @ =0x000006ec
 	movs r1, #3
 	ldr r0, [r4, r0]
 	subs r1, r1, r2
-	bl func_02013030
+	bl Sprite_SetFrame
 .Lov02_020ebf02:
 	pop {r4, pc}
 ov02_data_020ebf04: @ 0x020ebf04
@@ -6447,8 +6447,8 @@ ov02_data_020ebf10: @ 0x020ebf10
 ov02_data_020ebf14: @ 0x020ebf14
 	.word 0x00000832
 
-	thumb_func_start ov02_func_020ebf18
-ov02_func_020ebf18: @ 0x020ebf18
+	thumb_func_start ResultsScene_StartCountdown
+ResultsScene_StartCountdown: @ 0x020ebf18
 	push {r4, lr}
 	movs r2, #0x72
 	movs r3, #0x1e
@@ -6464,8 +6464,8 @@ ov02_func_020ebf18: @ 0x020ebf18
 	str r1, [r0, r2]
 	pop {r4, pc}
 
-	thumb_func_start ov02_func_020ebf34
-ov02_func_020ebf34: @ 0x020ebf34
+	thumb_func_start ResultsScene_UpdateCountdown
+ResultsScene_UpdateCountdown: @ 0x020ebf34
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x72
@@ -6557,8 +6557,8 @@ ov02_data_020ebfe0: @ 0x020ebfe0
 ov02_data_020ebfe4: @ 0x020ebfe4
 	.word 0x027e0bb4
 
-	thumb_func_start ov02_func_020ebfe8
-ov02_func_020ebfe8: @ 0x020ebfe8
+	thumb_func_start ResultsScene_HideAll
+ResultsScene_HideAll: @ 0x020ebfe8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020ec018 @ =0x000006f4
@@ -6567,7 +6567,7 @@ ov02_func_020ebfe8: @ 0x020ebfe8
 	beq .Lov02_020ebffc
 	adds r0, #0x48
 	movs r1, #1
-	bl func_020191e0
+	bl Bounds_SetHidden
 .Lov02_020ebffc:
 	ldr r0, ov02_data_020ec01c @ =0x000006f8
 	ldr r0, [r4, r0]
@@ -6575,7 +6575,7 @@ ov02_func_020ebfe8: @ 0x020ebfe8
 	beq .Lov02_020ec00c
 	adds r0, #0x48
 	movs r1, #1
-	bl func_020191e0
+	bl Bounds_SetHidden
 .Lov02_020ec00c:
 	adds r4, #0x28
 	adds r0, r4, #0
@@ -6587,8 +6587,8 @@ ov02_data_020ec018: @ 0x020ec018
 ov02_data_020ec01c: @ 0x020ec01c
 	.word 0x000006f8
 
-	thumb_func_start ov02_func_020ec020
-ov02_func_020ec020: @ 0x020ec020
+	thumb_func_start ResultsScene_ShowAll
+ResultsScene_ShowAll: @ 0x020ec020
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020ec050 @ =0x000006f4
@@ -6597,7 +6597,7 @@ ov02_func_020ec020: @ 0x020ec020
 	beq .Lov02_020ec034
 	adds r0, #0x48
 	movs r1, #0
-	bl func_020191e0
+	bl Bounds_SetHidden
 .Lov02_020ec034:
 	ldr r0, ov02_data_020ec054 @ =0x000006f8
 	ldr r0, [r4, r0]
@@ -6605,7 +6605,7 @@ ov02_func_020ec020: @ 0x020ec020
 	beq .Lov02_020ec044
 	adds r0, #0x48
 	movs r1, #0
-	bl func_020191e0
+	bl Bounds_SetHidden
 .Lov02_020ec044:
 	adds r4, #0x28
 	adds r0, r4, #0
@@ -6617,8 +6617,8 @@ ov02_data_020ec050: @ 0x020ec050
 ov02_data_020ec054: @ 0x020ec054
 	.word 0x000006f8
 
-	thumb_func_start ov02_func_020ec058
-ov02_func_020ec058: @ 0x020ec058
+	thumb_func_start ResultsScene_AnimateRowsPop
+ResultsScene_AnimateRowsPop: @ 0x020ec058
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	movs r6, #1
@@ -6697,8 +6697,8 @@ ov02_data_020ec0f0: @ 0x020ec0f0
 ov02_data_020ec0f4: @ 0x020ec0f4
 	.word 0x00000b33
 
-	thumb_func_start ov02_func_020ec0f8
-ov02_func_020ec0f8: @ 0x020ec0f8
+	thumb_func_start ResultsScene_ResetRows
+ResultsScene_ResetRows: @ 0x020ec0f8
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, ov02_data_020ec130 @ =0x000004f4
 	movs r6, #0
@@ -6733,8 +6733,8 @@ ov02_data_020ec130: @ 0x020ec130
 ov02_data_020ec134: @ 0x020ec134
 	.word 0x000004e8
 
-	thumb_func_start ov02_func_020ec138
-ov02_func_020ec138: @ 0x020ec138
+	thumb_func_start ResultsScene_AddPlaceLabel
+ResultsScene_AddPlaceLabel: @ 0x020ec138
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	ldr r7, [sp, #0x30]
@@ -6957,7 +6957,7 @@ ResultsScene_DrawStats: @ 0x020ec1a0
 	ldr r3, [sp, #0x100]
 	adds r0, r4, #0
 	adds3 r2, r2, 3
-	bl ov02_func_020ec138
+	bl ResultsScene_AddPlaceLabel
 	b .Lov02_020ec302
 .Lov02_020ec2ea:
 	movs r0, #0x24
@@ -7066,7 +7066,7 @@ ResultsScene_DrawStats: @ 0x020ec1a0
 	str r0, [sp, #0x48]
 .Lov02_020ec3b2:
 	adds r0, r7, #0
-	bl func_0205f080
+	bl Player_GetCustomAssetId
 	str r0, [sp, #0xb8]
 	ldr r0, ov02_data_020ec514 @ =0x0000061e
 	str r0, [sp, #0xb4]
@@ -7130,7 +7130,7 @@ ResultsScene_DrawStats: @ 0x020ec1a0
 	add r2, sp, #0xb4
 	ldr r0, [r0, r1]
 	add r1, sp, #0xb8
-	bl func_0203f1b8
+	bl Character_GetPortraitAssets
 .Lov02_020ec43a:
 	movs r0, #0x24
 	muls r0, r7, r0
@@ -7320,7 +7320,7 @@ ov02_data_020ec530: @ 0x020ec530
 	bl WStr_Copy
 	add r0, sp, #0xcc
 	movs r1, #2
-	bl func_0201629c
+	bl Text_GetWidth
 	cmp r0, #0x73
 	ble .Lov02_020ec5e0
 	add r0, sp, #0xcc
@@ -7692,22 +7692,22 @@ ov02_data_020ec87c: @ 0x020ec87c
 ov02_data_020ec880: @ 0x020ec880
 	.word 0x000004f8
 
-	thumb_func_start ov02_func_020ec884
-ov02_func_020ec884: @ 0x020ec884
+	thumb_func_start ResultsScene_UpdateTrophyProgress
+ResultsScene_UpdateTrophyProgress: @ 0x020ec884
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r0, #0
 	adds r7, r1, #0
 	ldr r0, ov02_data_020eca1c @ =0x00000684
 	movs r1, #0
 	str r1, [r4, r0]
-	bl func_02047448
+	bl TrophyRace_GetCup
 	cmp r0, #5
 	bne .Lov02_020ec89e
 	movs r5, #0
 	mvns r5, r5
 	b .Lov02_020ec8a4
 .Lov02_020ec89e:
-	bl func_02047484
+	bl TrophyRace_GetCupTrackMask
 	adds r5, r0, #0
 .Lov02_020ec8a4:
 	ldr r0, ov02_data_020eca20 @ =0x0000067a
@@ -7728,8 +7728,8 @@ ov02_func_020ec884: @ 0x020ec884
 	strb r0, [r4, r1]
 	b .Lov02_020ec91c
 .Lov02_020ec8c8:
-	bl func_02047448
-	bl func_02047484
+	bl TrophyRace_GetCup
+	bl TrophyRace_GetCupTrackMask
 	adds r5, r0, #0
 	ldr r0, ov02_data_020eca2c @ =0x020d3de8
 	bl Progress_GetField00
@@ -7740,13 +7740,13 @@ ov02_func_020ec884: @ 0x020ec884
 	bls .Lov02_020ec91c
 	ldr r0, ov02_data_020eca2c @ =0x020d3de8
 	adds r1, r7, #0
-	bl func_0203fe9c
-	bl func_02047460
+	bl Progress_SetNibble00
+	bl TrophyRace_GetReturnScene
 	ldr r1, ov02_data_020eca30 @ =0x020d355c
 	adds r2, r0, #0
 	ldr r0, ov02_data_020eca2c @ =0x020d3de8
 	ldr r1, [r1]
-	bl func_02040668
+	bl Progress_SetCurrentHub
 	ldr r0, ov02_data_020eca34 @ =0x00088888
 	tst r0, r7
 	beq .Lov02_020ec912
@@ -7947,8 +7947,8 @@ ov02_data_020eca58: @ 0x020eca58
 ov02_data_020eca5c: @ 0x020eca5c
 	.word 0x00000688
 
-	thumb_func_start ov02_func_020eca60
-ov02_func_020eca60: @ 0x020eca60
+	thumb_func_start ResultsScene_AddOption
+ResultsScene_AddOption: @ 0x020eca60
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -7960,7 +7960,7 @@ ov02_func_020eca60: @ 0x020eca60
 	adds r6, r0, #0
 	beq .Lov02_020eca7e
 	adds r1, r7, #0
-	bl ov02_func_020eceec
+	bl ResultsOption_Ctor
 	adds r6, r0, #0
 .Lov02_020eca7e:
 	ldr r0, [r4, #4]
@@ -7994,7 +7994,7 @@ ov02_func_020eca60: @ 0x020eca60
 .Lov02_020ecab2:
 	cmp r1, #0
 	beq .Lov02_020ecac0
-	bl func_02047434
+	bl TrophyRace_IsFinished
 	cmp r0, #0
 	bne .Lov02_020ecac0
 	movs r7, #1
@@ -8046,7 +8046,7 @@ ov02_func_020eca60: @ 0x020eca60
 	adds r0, r6, #0
 	ldr r1, [r5, r1]
 	movs r2, #0xad
-	bl ov02_func_020ecf44
+	bl ResultsOption_SetPosition
 	b .Lov02_020ecb84
 .Lov02_020ecb1a:
 	movs r0, #0xad
@@ -8058,7 +8058,7 @@ ov02_func_020eca60: @ 0x020eca60
 	subs r0, #0xc
 	cmp r0, #1
 	bhi .Lov02_020ecb46
-	bl func_02047434
+	bl TrophyRace_IsFinished
 	cmp r0, #0
 	bne .Lov02_020ecb46
 	ldr r0, ov02_data_020ecbac @ =0x020d3570
@@ -8084,7 +8084,7 @@ ov02_func_020eca60: @ 0x020eca60
 	adds r1, r1, r2
 	ldr r2, [sp, #0xc]
 	adds r2, r2, r4
-	bl ov02_func_020ecf44
+	bl ResultsOption_SetPosition
 	ldr r0, [sp, #0xc]
 	ldr r7, [r7]
 	subs r0, #0x20
@@ -8103,14 +8103,14 @@ ov02_func_020eca60: @ 0x020eca60
 	ldr r2, [sp]
 	lsls r2, r2, #5
 	subs r2, r4, r2
-	bl ov02_func_020ecf44
+	bl ResultsOption_SetPosition
 .Lov02_020ecb84:
 	ldr r0, ov02_data_020ecbb0 @ =0x000006e4
 	ldr r0, [r5, r0]
 	cmp r0, #0
 	bne .Lov02_020ecb92
 	adds r0, r5, #0
-	bl ov02_func_020ecbb4
+	bl ResultsScene_CreateOptionArrows
 .Lov02_020ecb92:
 	adds r0, r6, #0
 	add sp, #0x14
@@ -8130,8 +8130,8 @@ ov02_data_020ecbac: @ 0x020ecbac
 ov02_data_020ecbb0: @ 0x020ecbb0
 	.word 0x000006e4
 
-	thumb_func_start ov02_func_020ecbb4
-ov02_func_020ecbb4: @ 0x020ecbb4
+	thumb_func_start ResultsScene_CreateOptionArrows
+ResultsScene_CreateOptionArrows: @ 0x020ecbb4
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -8184,11 +8184,11 @@ ov02_func_020ecbb4: @ 0x020ecbb4
 	subs r0, r1, #4
 	ldr r0, [r4, r0]
 	movs r1, #0
-	bl func_02012f80
+	bl Sprite_SetPriority
 	ldr r0, ov02_data_020ecc3c @ =0x000006e8
 	movs r1, #0
 	ldr r0, [r4, r0]
-	bl func_02012f80
+	bl Sprite_SetPriority
 	ldr r0, ov02_data_020ecc38 @ =0x000006e4
 	movs r1, #1
 	ldr r0, [r4, r0]
@@ -8202,8 +8202,8 @@ ov02_data_020ecc3c: @ 0x020ecc3c
 ov02_data_020ecc40: @ 0x020ecc40
 	.word 0x00000d0c
 
-	thumb_func_start ov02_func_020ecc44
-ov02_func_020ecc44: @ 0x020ecc44
+	thumb_func_start ResultsScene_SlideOptions
+ResultsScene_SlideOptions: @ 0x020ecc44
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, ov02_data_020eccf0 @ =0x000006bc
 	adds r5, r0, #0
@@ -8241,7 +8241,7 @@ ov02_func_020ecc44: @ 0x020ecc44
 .Lov02_020ecc86:
 	cmp r1, #0
 	beq .Lov02_020ecc94
-	bl func_02047434
+	bl TrophyRace_IsFinished
 	cmp r0, #0
 	bne .Lov02_020ecc94
 	movs r7, #1

@@ -124,11 +124,11 @@ FrontEndScene_EnterPage: @ 0x02101294
 	cmp r0, #0
 	bne .Lov02_02101390
 	adds r0, r4, #0
-	bl ov02_func_021013f8
+	bl FrontEndScene_SetMainCamera
 	pop {r3, r4, r5, pc}
 .Lov02_02101390:
 	adds r0, r4, #0
-	bl ov02_func_021013b4
+	bl FrontEndScene_SetPageCamera
 	pop {r3, r4, r5, pc}
 ov02_data_02101398: @ 0x02101398
 	.word ov02_data_02103fa8
@@ -145,8 +145,8 @@ ov02_data_021013ac: @ 0x021013ac
 ov02_data_021013b0: @ 0x021013b0
 	.word ov02_data_02103fd0
 
-	thumb_func_start ov02_func_021013b4
-ov02_func_021013b4: @ 0x021013b4
+	thumb_func_start FrontEndScene_SetPageCamera
+FrontEndScene_SetPageCamera: @ 0x021013b4
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, ov02_data_021013f0 @ =0x000004cd
@@ -162,7 +162,7 @@ ov02_func_021013b4: @ 0x021013b4
 	lsls r2, r2, #2
 	movs r1, #1
 	adds r2, r4, r2
-	bl func_02008ec8
+	bl PlacedCamera_Ctor
 	adds r1, r0, #0
 .Lov02_021013da:
 	movs r0, #0
@@ -172,7 +172,7 @@ ov02_func_021013b4: @ 0x021013b4
 	adds r3, r2, #0
 	ldr r0, [r0]
 	adds r3, #0xff
-	bl func_02007840
+	bl CameraDirector_SetCamera
 	add sp, #4
 	pop {r3, r4, pc}
 ov02_data_021013f0: @ 0x021013f0
@@ -180,8 +180,8 @@ ov02_data_021013f0: @ 0x021013f0
 ov02_data_021013f4: @ 0x021013f4
 	.word 0x027e0bf0
 
-	thumb_func_start ov02_func_021013f8
-ov02_func_021013f8: @ 0x021013f8
+	thumb_func_start FrontEndScene_SetMainCamera
+FrontEndScene_SetMainCamera: @ 0x021013f8
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -197,7 +197,7 @@ ov02_func_021013f8: @ 0x021013f8
 	lsls r2, r2, #2
 	movs r1, #0
 	adds r2, r4, r2
-	bl func_02008ec8
+	bl PlacedCamera_Ctor
 	adds r1, r0, #0
 .Lov02_0210141e:
 	movs r0, #0
@@ -207,7 +207,7 @@ ov02_func_021013f8: @ 0x021013f8
 	adds r3, r2, #0
 	ldr r0, [r0]
 	adds r3, #0xff
-	bl func_02007840
+	bl CameraDirector_SetCamera
 	add sp, #4
 	pop {r3, r4, pc}
 ov02_data_02101434: @ 0x02101434
@@ -248,12 +248,12 @@ FrontEndScene_UpdateFade: @ 0x0210143c
 	bne .Lov02_02101486
 	subs r0, #0x30
 	ldr r0, [r5, r0]
-	bl ov02_func_020ed24c
+	bl Obj12C_SlideIn
 	pop {r3, r4, r5, pc}
 .Lov02_02101486:
 	subs r0, #0x30
 	ldr r0, [r5, r0]
-	bl ov02_func_020ed254
+	bl Obj12C_SlideOut
 .Lov02_0210148e:
 	pop {r3, r4, r5, pc}
 ov02_data_02101490: @ 0x02101490
@@ -319,7 +319,7 @@ FrontEndScene_Dtor: @ 0x021014f8
 	movs r0, #0xfb
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02018c44
+	bl DualWorldView_Dtor
 	adds r0, r4, #0
 	bl MenuScene_BaseDtor
 	adds r0, r4, #0
@@ -332,7 +332,7 @@ FrontEndScene_DeletingDtor: @ 0x02101510
 	movs r0, #0xfb
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02018c44
+	bl DualWorldView_Dtor
 	adds r0, r4, #0
 	bl MenuScene_BaseDtor
 	adds r0, r4, #0
@@ -363,14 +363,14 @@ FrontEndScene_Create: @ 0x0210153c
 ov02_data_02101550: @ 0x02101550
 	.word 0x00001088
 
-	thumb_func_start ov02_func_02101554
-ov02_func_02101554: @ 0x02101554
+	thumb_func_start Obj12F_OnTouchMessage
+Obj12F_OnTouchMessage: @ 0x02101554
 	ldr r3, ov02_data_0210155c @ =0x02101925
 	ldr r0, [r0, #0x1c]
 	bx r3
 	.byte 0xc0, 0x46
 ov02_data_0210155c: @ 0x0210155c
-	.word ov02_func_02101924
+	.word Obj12F_SetTouched
 
 	thumb_func_start Obj12F_Ctor
 Obj12F_Ctor: @ 0x02101560
@@ -385,18 +385,18 @@ Obj12F_Ctor: @ 0x02101560
 	movs r0, #0x62
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	bl func_0201796c
+	bl TouchRect_Ctor
 	movs r0, #0x6b
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	bl func_020184bc
+	bl MessageListener_Ctor
 	movs r0, #0x6b
 	ldr r1, ov02_data_021015b8 @ =0x021040bc
 	lsls r0, r0, #2
 	str r1, [r5, r0]
 	adds r0, #0x20
 	adds r0, r5, r0
-	bl func_020184a4
+	bl MessageKey_CtorA
 	movs r1, #0x7f
 	lsls r1, r1, #2
 	adds r0, r1, #0
@@ -425,9 +425,9 @@ Obj12F_Init: @ 0x021015bc
 	movs r2, #0
 	lsls r1, r1, #2
 	strb r2, [r4, r1]
-	bl ov02_func_02101798
+	bl Obj12F_LoadModel
 	adds r0, r4, #0
-	bl ov02_func_0210182c
+	bl Obj12F_AddTouchListener
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl ModelInstance_GetAnimTextureCount
@@ -436,12 +436,12 @@ Obj12F_Init: @ 0x021015bc
 	adds r0, r4, #0
 	adds r0, #0x78
 	movs r1, #0
-	bl func_02011df8
+	bl ModelInstance_GetAnimTextureFrames
 	adds r1, r0, #0
 	movs r0, #0x7b
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02003eb4
+	bl AnimTimer_Init
 .Lov02_021015f4:
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -538,7 +538,7 @@ Obj12F_Update: @ 0x021015f8
 	adds r0, #0x78
 	adds r2, r1, #0
 	adds r3, r1, #0
-	bl func_02011f24
+	bl ModelInstance_SetColor
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl ModelInstance_GetAnimTextureCount
@@ -562,13 +562,13 @@ Obj12F_Update: @ 0x021015f8
 	movs r0, #0x7b
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	blx func_02003ec8
+	blx AnimTimer_GetTime
 	adds r2, r0, #0
 	adds r0, r4, #0
 	adds r0, #0x78
 	movs r1, #0
 	asrs r2, r2, #0xc
-	bl func_02011e08
+	bl ModelInstance_SetAnimTextureFrame
 	movs r0, #0x1f
 	lsls r0, r0, #4
 	ldrh r1, [r4, r0]
@@ -615,7 +615,7 @@ Obj12F_Dtor: @ 0x0210173c
 	str r1, [r4]
 	ldr r1, ov02_data_02101764 @ =0x021040f8
 	str r1, [r4, #0x48]
-	bl ov02_func_02101868
+	bl Obj12F_RemoveTouchListener
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl ModelInstance_Release
@@ -637,7 +637,7 @@ Obj12F_DeletingDtor: @ 0x02101768
 	str r1, [r4]
 	ldr r1, ov02_data_02101794 @ =0x021040f8
 	str r1, [r4, #0x48]
-	bl ov02_func_02101868
+	bl Obj12F_RemoveTouchListener
 	adds r0, r4, #0
 	adds r0, #0x78
 	bl ModelInstance_Release
@@ -652,8 +652,8 @@ ov02_data_02101790: @ 0x02101790
 ov02_data_02101794: @ 0x02101794
 	.word ov02_data_021040f8
 
-	thumb_func_start ov02_func_02101798
-ov02_func_02101798: @ 0x02101798
+	thumb_func_start Obj12F_LoadModel
+Obj12F_LoadModel: @ 0x02101798
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -723,11 +723,11 @@ ov02_data_02101824: @ 0x02101824
 ov02_data_02101828: @ 0x02101828
 	.word 0x0000059a
 
-	thumb_func_start ov02_func_0210182c
-ov02_func_0210182c: @ 0x0210182c
+	thumb_func_start Obj12F_AddTouchListener
+Obj12F_AddTouchListener: @ 0x0210182c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov02_func_021018bc
+	bl Obj12F_SetupTouchArea
 	movs r0, #0x72
 	lsls r0, r0, #2
 	str r4, [r4, r0]
@@ -736,13 +736,13 @@ ov02_func_0210182c: @ 0x0210182c
 	ldr r3, [r4, #0x10]
 	adds r0, r4, r0
 	movs r1, #2
-	bl func_02018438
+	bl MessageKey_Set
 	ldr r0, ov02_data_02101860 @ =0x027e0bc4
 	movs r1, #0x6b
 	lsls r1, r1, #2
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02018260
+	bl MessageBus_AddListener
 	ldr r0, ov02_data_02101864 @ =0x000001db
 	movs r1, #1
 	strb r1, [r4, r0]
@@ -753,8 +753,8 @@ ov02_data_02101860: @ 0x02101860
 ov02_data_02101864: @ 0x02101864
 	.word 0x000001db
 
-	thumb_func_start ov02_func_02101868
-ov02_func_02101868: @ 0x02101868
+	thumb_func_start Obj12F_RemoveTouchListener
+Obj12F_RemoveTouchListener: @ 0x02101868
 	push {r4, lr}
 	ldr r1, ov02_data_02101894 @ =0x000001db
 	adds r4, r0, #0
@@ -765,11 +765,11 @@ ov02_func_02101868: @ 0x02101868
 	subs r1, #0x2f
 	ldr r0, [r0]
 	adds r1, r4, r1
-	bl func_02018280
+	bl MessageBus_RemoveListener
 	movs r0, #0x62
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02017690
+	bl Touch_RemoveTapArea
 	ldr r0, ov02_data_02101894 @ =0x000001db
 	movs r1, #0
 	strb r1, [r4, r0]
@@ -781,8 +781,8 @@ ov02_data_02101894: @ 0x02101894
 ov02_data_02101898: @ 0x02101898
 	.word 0x027e0bc4
 
-	thumb_func_start ov02_func_0210189c
-ov02_func_0210189c: @ 0x0210189c
+	thumb_func_start CharacterGrid_GetSlot
+CharacterGrid_GetSlot: @ 0x0210189c
 	ldr r3, ov02_data_021018b8 @ =0x0210410c
 	movs r2, #0
 .Lov02_021018a0:
@@ -802,14 +802,14 @@ ov02_func_0210189c: @ 0x0210189c
 ov02_data_021018b8: @ 0x021018b8
 	.word ov02_data_0210410c
 
-	thumb_func_start ov02_func_021018bc
-ov02_func_021018bc: @ 0x021018bc
+	thumb_func_start Obj12F_SetupTouchArea
+Obj12F_SetupTouchArea: @ 0x021018bc
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	movs r0, #0x7f
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl ov02_func_0210189c
+	bl CharacterGrid_GetSlot
 	adds r5, r0, #0
 	movs r0, #0x12
 	ldrsh r2, [r5, r0]
@@ -827,14 +827,14 @@ ov02_func_021018bc: @ 0x021018bc
 	adds r0, r4, r0
 	subs3 r2, r2, 4
 	adds3 r3, r3, 4
-	bl func_02017984
+	bl TouchRect_SetRect
 	movs r0, #0x73
 	lsls r0, r0, #2
 	ldr r2, [r4, #0xc]
 	ldr r3, [r4, #0x10]
 	adds r0, r4, r0
 	movs r1, #2
-	bl func_02018438
+	bl MessageKey_Set
 	movs r2, #0x62
 	ldr r1, ov02_data_02101920 @ =0x027e0bc4
 	lsls r2, r2, #2
@@ -842,18 +842,18 @@ ov02_func_021018bc: @ 0x021018bc
 	adds r2, #0x44
 	ldr r1, [r1]
 	adds r2, r4, r2
-	bl func_0201786c
+	bl TouchArea_SetMessage
 	movs r0, #0x62
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02017660
+	bl Touch_AddTapArea
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 ov02_data_02101920: @ 0x02101920
 	.word 0x027e0bc4
 
-	thumb_func_start ov02_func_02101924
-ov02_func_02101924: @ 0x02101924
+	thumb_func_start Obj12F_SetTouched
+Obj12F_SetTouched: @ 0x02101924
 	movs r1, #0x76
 	lsls r1, r1, #2
 	movs r3, #1
@@ -865,8 +865,8 @@ ov02_func_02101924: @ 0x02101924
 	strb r2, [r0, r1]
 	bx lr
 
-	thumb_func_start ov02_func_02101938
-ov02_func_02101938: @ 0x02101938
+	thumb_func_start Obj12F_PlaySelectAnim
+Obj12F_PlaySelectAnim: @ 0x02101938
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -896,8 +896,8 @@ ov02_func_02101938: @ 0x02101938
 	add sp, #8
 	pop {r4, pc}
 
-	thumb_func_start ov02_func_02101970
-ov02_func_02101970: @ 0x02101970
+	thumb_func_start Obj12F_TakeTouched
+Obj12F_TakeTouched: @ 0x02101970
 	movs r1, #0x76
 	lsls r1, r1, #2
 	ldrb r3, [r0, r1]
@@ -909,8 +909,8 @@ ov02_func_02101970: @ 0x02101970
 	.word 0x22004903, 0x22015442, 0x54421c49, 0x46c04770
 	.word 0x000001d9
 
-	thumb_func_start ov02_func_02101994
-ov02_func_02101994: @ 0x02101994
+	thumb_func_start Obj12F_SetHighlight
+Obj12F_SetHighlight: @ 0x02101994
 	movs r3, #0x79
 	lsls r3, r3, #2
 	strb r1, [r0, r3]
@@ -932,8 +932,8 @@ ov02_func_02101994: @ 0x02101994
 ov02_data_021019b4: @ 0x021019b4
 	.word 0x00000666
 
-	thumb_func_start ov02_func_021019b8
-ov02_func_021019b8: @ 0x021019b8
+	thumb_func_start CharacterGrid_HandleKeys
+CharacterGrid_HandleKeys: @ 0x021019b8
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r0, r1, #0
@@ -1044,7 +1044,7 @@ ov02_func_021019b8: @ 0x021019b8
 .Lov02_02101a7e:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl ov02_func_02101aac
+	bl CharacterGrid_Step
 	movs r7, #0x7f
 	movs r0, #1
 	adds r1, r6, #4
@@ -1068,8 +1068,8 @@ ov02_func_021019b8: @ 0x021019b8
 	strh r4, [r0]
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start ov02_func_02101aac
-ov02_func_02101aac: @ 0x02101aac
+	thumb_func_start CharacterGrid_Step
+CharacterGrid_Step: @ 0x02101aac
 	push {r4, r5}
 	ldr r4, ov02_data_02101b14 @ =0x0210410c
 	ldr r5, [r1]
@@ -1133,8 +1133,8 @@ ov02_func_02101aac: @ 0x02101aac
 ov02_data_02101b14: @ 0x02101b14
 	.word ov02_data_0210410c
 
-	thumb_func_start ov02_func_02101b18
-ov02_func_02101b18: @ 0x02101b18
+	thumb_func_start CharacterGrid_SpawnModels
+CharacterGrid_SpawnModels: @ 0x02101b18
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	movs r7, #1
@@ -1142,7 +1142,7 @@ ov02_func_02101b18: @ 0x02101b18
 	adds r6, r1, #4
 .Lov02_02101b22:
 	adds r0, r7, #0
-	bl ov02_func_0210189c
+	bl CharacterGrid_GetSlot
 	adds r4, r0, #0
 	ldr r0, [r4]
 	cmp r0, #9
@@ -1263,17 +1263,17 @@ ov02_data_02101c14: @ 0x02101c14
 ov02_data_02101c18: @ 0x02101c18
 	.word 0x00000129
 
-	thumb_func_start ov02_func_02101c1c
-ov02_func_02101c1c: @ 0x02101c1c
+	thumb_func_start CornerCursor_InitDefault
+CornerCursor_InitDefault: @ 0x02101c1c
 	ldr r3, ov02_data_02101c24 @ =0x02101c29
 	movs r1, #0
 	bx r3
 	.byte 0xc0, 0x46
 ov02_data_02101c24: @ 0x02101c24
-	.word ov02_func_02101c28
+	.word CornerCursor_Init
 
-	thumb_func_start ov02_func_02101c28
-ov02_func_02101c28: @ 0x02101c28
+	thumb_func_start CornerCursor_Init
+CornerCursor_Init: @ 0x02101c28
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	ldr r7, ov02_data_02101c84 @ =0x027e0bb4
@@ -1291,12 +1291,12 @@ ov02_func_02101c28: @ 0x02101c28
 	movs r3, #0
 	bl SpriteList_AddAt
 	str r0, [r5, #4]
-	bl func_02014e38
+	bl Oam_GetDefaultPriority
 	adds r3, r0, #0
 	ldr r0, [r7]
 	ldr r1, [r5, #4]
 	movs r2, #0x50
-	bl func_02013fcc
+	bl SpriteList_SetSpriteOrder
 	adds3 r4, r4, 1
 	adds3 r5, r5, 4
 	cmp r4, #4
@@ -1320,8 +1320,8 @@ ov02_data_02101c84: @ 0x02101c84
 ov02_data_02101c88: @ 0x02101c88
 	.word 0x0000129b
 
-	thumb_func_start ov02_func_02101c8c
-ov02_func_02101c8c: @ 0x02101c8c
+	thumb_func_start CornerCursor_Destroy
+CornerCursor_Destroy: @ 0x02101c8c
 	push {r4, r5, r6, lr}
 	movs r4, #0
 	adds r5, r0, #0
@@ -1341,8 +1341,8 @@ ov02_func_02101c8c: @ 0x02101c8c
 	blt .Lov02_02101c94
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start ov02_func_02101cac
-ov02_func_02101cac: @ 0x02101cac
+	thumb_func_start CornerCursor_Hide
+CornerCursor_Hide: @ 0x02101cac
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -1358,8 +1358,8 @@ ov02_func_02101cac: @ 0x02101cac
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov02_func_02101cc8
-ov02_func_02101cc8: @ 0x02101cc8
+	thumb_func_start CornerCursor_Show
+CornerCursor_Show: @ 0x02101cc8
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r4, #0
@@ -1375,8 +1375,8 @@ ov02_func_02101cc8: @ 0x02101cc8
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov02_func_02101ce4
-ov02_func_02101ce4: @ 0x02101ce4
+	thumb_func_start CornerCursor_Update
+CornerCursor_Update: @ 0x02101ce4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -2071,7 +2071,7 @@ ov02_data_02102834: @ 0x02102834
 ov02_data_02102844: @ 0x02102844
 	.word SharePlayerEntry_Dtor, SharePlayerEntry_DeletingDtor, 0x00000000, 0x00000000
 ov02_data_02102854: @ 0x02102854
-	.word ov02_func_020e67e4, ov02_func_020e67d8
+	.word HostEntry_Dtor, HostEntry_DeletingDtor
 ov02_data_0210285c: @ 0x0210285c
 	.word TrackSelectScene_InfoPageLeave, 0x00000000
 ov02_data_02102864: @ 0x02102864
@@ -2203,33 +2203,33 @@ ov02_data_021030b4: @ 0x021030b4
 	.word 0x00000020
 ov02_data_021030b8: @ 0x021030b8
 	.word 0x0000002d, 0x00000000, 0x00000000, Obj12C_Init
-	.word Obj12C_Update, Obj12C_Dtor, Obj12C_DeletingDtor, func_0200e660
-	.word func_0200e65c, func_0200e6a0, func_0200e6a4, 0x00000000
+	.word Obj12C_Update, Obj12C_Dtor, Obj12C_DeletingDtor, Object_Vfunc10
+	.word Object_Vfunc14, Object_Vfunc18, Object_HandleMessage, 0x00000000
 	.word 0x00000000
 ov02_data_021030ec: @ 0x021030ec
 	.word Obj13A_Init, Obj13A_Update, Obj13A_Dtor, Obj13A_DeletingDtor
-	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_02103118: @ 0x02103118
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
 	.word AnimObject_Vfunc3C, 0x00000000, 0x00000000
 ov02_data_02103134: @ 0x02103134
 	.word Obj142_Init, Obj142_Update, Obj142_Dtor, Obj142_DeletingDtor
-	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_02103160: @ 0x02103160
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
 	.word AnimObject_Vfunc3C, 0x00000000, 0x00000000
 ov02_data_0210317c: @ 0x0210317c
 	.word Obj0C0_Init, Obj0C0_Update, Obj0C0_Dtor, Obj0C0_DeletingDtor
-	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_021031a8: @ 0x021031a8
-	.word thunk_Obj0C0_Draw, thunk_Object_GetSegments_4, AnimObject_Draw, Obj0DB_Draw
+	.word thunk_Obj0C0_Draw, thunk_Object_GetSegments_4, AnimObject_Draw, DrawObject_Draw
 	.word 0x00000000, 0x00000000
 ov02_data_021031c0: @ 0x021031c0
 	.word Obj00B_Init, Obj00B_Update, Obj00B_Dtor, Obj00B_DeletingDtor
-	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_021031ec: @ 0x021031ec
 	.word thunk_Obj00B_Draw, thunk_Object_GetSegments_4, AnimObject_Draw, Obj00B_Draw
@@ -2255,7 +2255,7 @@ ov02_data_02103284: @ 0x02103284
 	.word 0x0000004c, 0x00000001, 0x00000000, 0x00000000
 ov02_data_02103294: @ 0x02103294
 	.word Obj13BBase_Init, Obj13BBase_Update, Obj13BBase_Dtor, Obj13BBase_DeletingDtor
-	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_021032c0: @ 0x021032c0
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
@@ -2263,7 +2263,7 @@ ov02_data_021032c0: @ 0x021032c0
 	.word Obj13BBase_Callback1, 0x00000000, 0x00000000
 ov02_data_021032ec: @ 0x021032ec
 	.word Obj13D_Init, Obj13D_Update, Obj13D_Dtor, Obj13D_DeletingDtor
-	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_02103318: @ 0x02103318
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
@@ -2272,7 +2272,7 @@ ov02_data_02103318: @ 0x02103318
 	.word 0x00000000
 ov02_data_0210334c: @ 0x0210334c
 	.word Obj13C_Init, Obj13CBase_Update, Obj13C_Dtor, Obj13C_DeletingDtor
-	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_02103378: @ 0x02103378
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
@@ -2281,7 +2281,7 @@ ov02_data_02103378: @ 0x02103378
 	.word 0x00000000
 ov02_data_021033ac: @ 0x021033ac
 	.word Obj13CBase_Init, Obj13CBase_Update, Obj13CBase_Dtor, Obj13CBase_DeletingDtor
-	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_021033d8: @ 0x021033d8
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
@@ -2290,15 +2290,15 @@ ov02_data_021033d8: @ 0x021033d8
 	.word 0x00000000
 ov02_data_0210340c: @ 0x0210340c
 	.word Obj13E_Init, Obj13E_Update, Obj13E_Dtor, Obj13E_DeletingDtor
-	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_02103438: @ 0x02103438
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
 	.word Obj13E_Vfunc3C, Obj13BBase_Vfunc40, Obj13BBase_Vfunc44, Obj13BBase_Vfunc48
 	.word Obj13BBase_Callback1, Obj13CBase_Vfunc50, Obj13CBase_Vfunc54, 0x00000000
 	.word 0x00000000, Obj13B_Init, Obj13B_Update, Obj13B_Dtor
-	.word Obj13B_DeletingDtor, func_0200e660, func_0200e65c, func_0200e6a0
-	.word func_0200e6a4, Object_GetSegments, 0x00000000, 0x00000000
+	.word Obj13B_DeletingDtor, Object_Vfunc10, Object_Vfunc14, Object_Vfunc18
+	.word Object_HandleMessage, Object_GetSegments, 0x00000000, 0x00000000
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
 	.word AnimObject_Vfunc3C, Obj13BBase_Vfunc40, Obj13BBase_Vfunc44, Obj13BBase_Vfunc48
 	.word Obj13BBase_Callback1
@@ -2308,9 +2308,9 @@ ov02_data_021034bc: @ 0x021034bc
 ov02_data_021034c6: @ 0x021034c6
 	.byte 0xf6, 0x0f
 	.word 0x0ff80ff5, 0x0ff70ff9, 0x00000000, 0x00000000
-	.word ov02_func_020e67e4, ov02_func_020e67d8, 0x00000000, 0x00000000
+	.word HostEntry_Dtor, HostEntry_DeletingDtor, 0x00000000, 0x00000000
 ov02_data_021034e8: @ 0x021034e8
-	.word ov02_func_020effd8, ov02_func_020f0020, 0x00000000, 0x00000000
+	.word MpJoinEntry_Dtor, MpJoinEntry_DeletingDtor, 0x00000000, 0x00000000
 ov02_data_021034f8: @ 0x021034f8
 	.word MpJoinPage_Dtor, MpJoinPage_DeletingDtor, MpJoinPage_Start, MpJoinPage_Update
 	.word MpJoinPage_Shutdown, MpJoinPage_SetupDisplay, 0x00000000, 0x00000000
@@ -2652,10 +2652,10 @@ ov02_data_0210409c: @ 0x0210409c
 ov02_data_021040b0: @ 0x021040b0
 	.word 0x0000003f, 0x00000000, 0x00000000
 ov02_data_021040bc: @ 0x021040bc
-	.word func_020184e8, ov02_func_02101554, 0x00000000, 0x00000000
+	.word MessageListener_OnQuery, Obj12F_OnTouchMessage, 0x00000000, 0x00000000
 ov02_data_021040cc: @ 0x021040cc
 	.word Obj12F_Init, Obj12F_Update, Obj12F_Dtor, Obj12F_DeletingDtor
-	.word func_0200e660, func_0200e65c, func_0200e6a0, func_0200e6a4
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_021040f8: @ 0x021040f8
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed

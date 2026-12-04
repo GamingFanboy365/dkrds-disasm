@@ -63,48 +63,48 @@
 	.type MirrorMode_IsEnabled, %function
 	.set Billboard3D_Draw, 0x01ffce70
 	.type Billboard3D_Draw, %function
-	.set func_01ffd158, 0x01ffd158
-	.type func_01ffd158, %function
-	.set func_01ffd838, 0x01ffd838
-	.type func_01ffd838, %function
-	.set func_01ffdb14, 0x01ffdb14
-	.type func_01ffdb14, %function
-	.set func_01ffdc68, 0x01ffdc68
-	.type func_01ffdc68, %function
+	.set Billboard3D_DrawBatch, 0x01ffd158
+	.type Billboard3D_DrawBatch, %function
+	.set Decal_GetDLSize, 0x01ffd838
+	.type Decal_GetDLSize, %function
+	.set DropShadow_Draw, 0x01ffdb14
+	.type DropShadow_Draw, %function
+	.set ColliderList_Solve, 0x01ffdc68
+	.type ColliderList_Solve, %function
 	.set Racer_VfuncE0, 0x01ffe748
 	.type Racer_VfuncE0, %function
 	.set SceneBase_OnVBlank, 0x01fff718
 	.type SceneBase_OnVBlank, %function
 	.set SceneBase_OnHBlank, 0x01fff76c
 	.type SceneBase_OnHBlank, %function
-	.set func_02003ed8, 0x02003ed8
-	.type func_02003ed8, %function
-	.set func_02003ee8, 0x02003ee8
-	.type func_02003ee8, %function
+	.set AnimTimer_GetTime, 0x02003ed8
+	.type AnimTimer_GetTime, %function
+	.set AnimTimer_GetFrameCount, 0x02003ee8
+	.type AnimTimer_GetFrameCount, %function
 	.thumb_set AnimPlayer_Init, 0x02004041
-	.thumb_set func_02004100, 0x02004101
-	.thumb_set func_02004114, 0x02004115
+	.thumb_set AnimPlayer_ResetNodeMask, 0x02004101
+	.thumb_set AnimPlayer_GetLatestTimer, 0x02004115
 	.thumb_set AnimPlayer_PlayId, 0x0200421d
-	.thumb_set func_02004318, 0x02004319
+	.thumb_set AnimPlayer_AdvanceWithMode, 0x02004319
 	.thumb_set AnimPlayer_Advance, 0x020043d1
 	.thumb_set AnimPlayer_IsFinished, 0x020043f9
-	.thumb_set func_02004490, 0x02004491
+	.thumb_set AnimTrack_SetNodeCallback, 0x02004491
 	.thumb_set BgScreen_Dtor, 0x02004d9d
 	.thumb_set BgScreen_Update, 0x02004ebd
 	.thumb_set BgScreen_WriteScroll, 0x02004f2d
-	.thumb_set func_02006f98, 0x02006f99
-	.thumb_set func_020070fc, 0x020070fd
-	.thumb_set func_02007128, 0x02007129
-	.thumb_set func_02007170, 0x02007171
-	.thumb_set func_020077cc, 0x020077cd
-	.thumb_set func_020077e8, 0x020077e9
-	.thumb_set func_0200780c, 0x0200780d
-	.thumb_set func_02007820, 0x02007821
-	.thumb_set func_02007850, 0x02007851
-	.thumb_set func_02007984, 0x02007985
-	.thumb_set func_020084a8, 0x020084a9
-	.thumb_set func_02008c74, 0x02008c75
-	.thumb_set func_02008d40, 0x02008d41
+	.thumb_set World_Dtor, 0x02006f99
+	.thumb_set Fog_Apply, 0x020070fd
+	.thumb_set World_LerpSurfaceShade, 0x02007129
+	.thumb_set World_GetWaterHeight, 0x02007171
+	.thumb_set CameraDirector_Ctor, 0x020077cd
+	.thumb_set CameraDirector_Dtor, 0x020077e9
+	.thumb_set CameraDirector_DeleteCamera, 0x0200780d
+	.thumb_set CameraDirector_DestroyCamera, 0x02007821
+	.thumb_set CameraDirector_SetCamera, 0x02007851
+	.thumb_set CameraDirector_Update, 0x02007985
+	.thumb_set Camera_GetEyeAndTarget, 0x020084a9
+	.thumb_set PathCamera_GetProgress, 0x02008c75
+	.thumb_set PathLookAtCamera_Ctor, 0x02008d41
 	.thumb_set AssetDeps_Add, 0x0200d921
 	.thumb_set AssetDeps_Remove, 0x0200d94d
 	.thumb_set AssetDeps_Build, 0x0200d9d5
@@ -113,28 +113,28 @@
 	.thumb_set Object_StateJustEntered, 0x0200e549
 	.thumb_set Object_SetState, 0x0200e569
 	.thumb_set Object_Destroy, 0x0200e589
-	.thumb_set func_0200e668, 0x0200e669
-	.thumb_set func_0200e66c, 0x0200e66d
-	.thumb_set func_0200e670, 0x0200e671
-	.thumb_set func_0200e68c, 0x0200e68d
-	.thumb_set func_0200e6ac, 0x0200e6ad
-	.thumb_set func_0200e6b0, 0x0200e6b1
+	.thumb_set Object_Vfunc14, 0x0200e669
+	.thumb_set Object_Vfunc10, 0x0200e66d
+	.thumb_set Object_InitCollider, 0x0200e671
+	.thumb_set Object_InitCollider2, 0x0200e68d
+	.thumb_set Object_Vfunc18, 0x0200e6ad
+	.thumb_set Object_HandleMessage, 0x0200e6b1
 	.thumb_set Object_Ctor, 0x0200e6bd
 	.thumb_set Object_Dtor, 0x0200e771
 	.thumb_set Object_GetSegments, 0x0200e7a5
 	.thumb_set Object_SetBounds, 0x0200e7cd
-	.thumb_set func_0200e854, 0x0200e855
-	.thumb_set func_0200e874, 0x0200e875
+	.thumb_set PlacementList_Ctor, 0x0200e855
+	.thumb_set PlacementList_Dtor, 0x0200e875
 	.thumb_set PlacementList_Init, 0x0200e8a1
-	.thumb_set func_0200e970, 0x0200e971
-	.thumb_set func_0200e9b0, 0x0200e9b1
-	.thumb_set func_0200e9ec, 0x0200e9ed
+	.thumb_set PlacementList_SpawnVisible, 0x0200e971
+	.thumb_set PlacementList_DespawnHidden, 0x0200e9b1
+	.thumb_set PlacementList_SpawnGroup, 0x0200e9ed
 	.thumb_set PlacementList_FindFirstOfType, 0x0200ea3d
 	.thumb_set PlacementList_FindNextOfType, 0x0200ea6d
-	.thumb_set func_0200ec1c, 0x0200ec1d
+	.thumb_set ModelObject_DtorBase, 0x0200ec1d
 	.thumb_set ModelObject_Draw, 0x0200ec2d
 	.thumb_set ModelObject_LoadModel, 0x0200ecb1
-	.thumb_set func_0200ed20, 0x0200ed21
+	.thumb_set ObjectManager_Ctor, 0x0200ed21
 	.thumb_set ObjectManager_Dtor, 0x0200ed31
 	.thumb_set ObjectManager_Update, 0x0200ed69
 	.thumb_set ObjectManager_SpawnFromPlacement, 0x0200ee71
@@ -143,7 +143,7 @@
 	.thumb_set ObjectManager_FindByType, 0x0200ef99
 	.thumb_set AnimObject_Draw, 0x0200f4c9
 	.thumb_set TriggerObject_Init, 0x0200f739
-	.thumb_set func_0200f810, 0x0200f811
+	.thumb_set TriggerObject_UpdateVisibility, 0x0200f811
 	.thumb_set TriggerObject_Vfunc40, 0x0200f8a5
 	.thumb_set TriggerObject_Vfunc48, 0x0200f969
 	.thumb_set SimpleTrigger_DtorBase, 0x0200fa89
@@ -158,60 +158,60 @@
 	.type Math_Clamp, %function
 	.set Math_Wrap, 0x0200fee0
 	.type Math_Wrap, %function
-	.thumb_set func_02010688, 0x02010689
-	.thumb_set func_02010998, 0x02010999
-	.set func_02010b90, 0x02010b90
-	.type func_02010b90, %function
-	.thumb_set func_02011144, 0x02011145
-	.thumb_set func_02011294, 0x02011295
-	.thumb_set func_0201130c, 0x0201130d
+	.thumb_set Rng_NextInRange, 0x02010689
+	.thumb_set Math_ProjectToScreen, 0x02010999
+	.set Mtx_GetRow, 0x02010b90
+	.type Mtx_GetRow, %function
+	.thumb_set Plane_ClassifyPoint, 0x02011145
+	.thumb_set BillboardSprite_Draw, 0x02011295
+	.thumb_set ModelColliderList_Clear, 0x0201130d
 	.thumb_set ModelInstance_InitFromAsset, 0x02011de9
 	.thumb_set ModelInstance_Release, 0x02011e55
-	.thumb_set func_02011f40, 0x02011f41
-	.thumb_set func_02011f4c, 0x02011f4d
+	.thumb_set ModelInstance_SetBrightness, 0x02011f41
+	.thumb_set ModelInstance_GetBrightness, 0x02011f4d
 	.thumb_set ModelInstance_Draw, 0x02012015
 	.thumb_set ModelInstance_DrawAnimated, 0x02012039
-	.thumb_set func_020120c4, 0x020120c5
+	.thumb_set ModelInstance_DrawPosed, 0x020120c5
 	.thumb_set Sprite_SetFlags, 0x02012f35
-	.thumb_set func_02012f84, 0x02012f85
-	.thumb_set func_02012fa4, 0x02012fa5
+	.thumb_set Sprite_SetPriority, 0x02012f85
+	.thumb_set Sprite_GetAnimFrameCount, 0x02012fa5
 	.thumb_set Sprite_SetAffine, 0x02012fb5
-	.thumb_set func_02013034, 0x02013035
-	.thumb_set func_02013240, 0x02013241
-	.thumb_set func_0201354c, 0x0201354d
-	.thumb_set func_020135ac, 0x020135ad
+	.thumb_set Sprite_SetFrame, 0x02013035
+	.thumb_set Sprite_AdvanceFrameLooped, 0x02013241
+	.thumb_set Sprite_DrawAt, 0x0201354d
+	.thumb_set Sprite_DrawAtAffine, 0x020135ad
 	.thumb_set SpriteList_Init, 0x02013ee1
 	.thumb_set SpriteList_Dtor, 0x02013eed
 	.thumb_set SpriteList_Update, 0x02013efd
 	.thumb_set SpriteList_Cleanup, 0x02013f4d
 	.thumb_set SpriteList_RemoveAll, 0x02013f8d
-	.thumb_set func_02013fd0, 0x02013fd1
+	.thumb_set SpriteList_SetSpriteOrder, 0x02013fd1
 	.thumb_set SpriteList_AddAt, 0x02014239
-	.thumb_set func_02014970, 0x02014971
-	.thumb_set func_02014abc, 0x02014abd
-	.thumb_set func_02014afc, 0x02014afd
-	.thumb_set func_02014b4c, 0x02014b4d
-	.thumb_set func_02014c84, 0x02014c85
-	.thumb_set func_02014d08, 0x02014d09
+	.thumb_set Oam_Init, 0x02014971
+	.thumb_set Oam_Shutdown, 0x02014abd
+	.thumb_set Oam_FinishMain, 0x02014afd
+	.thumb_set Oam_FinishSub, 0x02014b4d
+	.thumb_set Oam_FlushMain, 0x02014c85
+	.thumb_set Oam_FlushSub, 0x02014d09
 	.thumb_set Text_Get, 0x02015e65
-	.thumb_set func_020162e0, 0x020162e1
+	.thumb_set TexEntry_GetDrawParams, 0x020162e1
 	.thumb_set Texture_Find, 0x02016a79
 	.thumb_set Texture_Init, 0x02016b89
-	.thumb_set func_02016c30, 0x02016c31
-	.thumb_set func_02016cfc, 0x02016cfd
+	.thumb_set Texture_SetFrame, 0x02016c31
+	.thumb_set Texture_GetFrameCount, 0x02016cfd
 	.thumb_set Texture_FreeVram, 0x02016d05
 	.thumb_set Touch_Init, 0x0201716d
 	.thumb_set Touch_Update, 0x020171d1
 	.thumb_set Touch_IsDown, 0x020172a9
 	.thumb_set Touch_JustTouched, 0x020172b5
 	.thumb_set Touch_GetPos, 0x02017315
-	.thumb_set func_02017354, 0x02017355
-	.thumb_set func_02017374, 0x02017375
-	.thumb_set func_02017384, 0x02017385
-	.thumb_set func_02017394, 0x02017395
-	.thumb_set func_02017560, 0x02017561
-	.thumb_set func_02017660, 0x02017661
-	.thumb_set func_02017678, 0x02017679
+	.thumb_set Touch_AddTapArea, 0x02017355
+	.thumb_set Touch_AddTopArea, 0x02017375
+	.thumb_set Touch_RemoveTapArea, 0x02017385
+	.thumb_set Touch_RemoveTopArea, 0x02017395
+	.thumb_set TouchArea_SetMessage, 0x02017561
+	.thumb_set TouchRect_Ctor, 0x02017661
+	.thumb_set TouchRect_SetRect, 0x02017679
 	.thumb_set VramPool_ResetAll, 0x02017aed
 	.thumb_set VramPool_DestroyAll, 0x02017b69
 	.thumb_set Vram_AssignBanks, 0x02017b91
@@ -219,60 +219,60 @@
 	.thumb_set Input_AddHandler, 0x0201822d
 	.thumb_set Input_RemoveHandler, 0x0201825d
 	.thumb_set Input_Read, 0x0201829d
-	.thumb_set func_02018510, 0x02018511
-	.thumb_set func_020186a4, 0x020186a5
-	.thumb_set func_02018cbc, 0x02018cbd
-	.thumb_set func_02018cfc, 0x02018cfd
-	.thumb_set func_02019130, 0x02019131
-	.thumb_set func_02019150, 0x02019151
-	.thumb_set func_0201916c, 0x0201916d
-	.thumb_set func_020191e0, 0x020191e1
+	.thumb_set DrawBudget_BeginFrame, 0x02018511
+	.thumb_set DrawBudget_GetParticleScale, 0x020186a5
+	.thumb_set SingleWorldView_Dtor, 0x02018cbd
+	.thumb_set SingleWorldView_Ctor, 0x02018cfd
+	.thumb_set Collider_Ctor, 0x02019131
+	.thumb_set Collider_SetPosition, 0x02019151
+	.thumb_set Collider_AddToMask, 0x0201916d
+	.thumb_set ColliderList_Ctor, 0x020191e1
 	.thumb_set LinkedList_AppendCounted, 0x02019205
 	.thumb_set LinkedList_RemoveCounted, 0x02019219
-	.thumb_set func_02019300, 0x02019301
-	.thumb_set func_02019380, 0x02019381
-	.thumb_set func_02019674, 0x02019675
-	.thumb_set func_02019684, 0x02019685
-	.thumb_set func_02019bdc, 0x02019bdd
-	.thumb_set func_02019bf0, 0x02019bf1
-	.thumb_set func_0201aba8, 0x0201aba9
-	.thumb_set func_0201b2c4, 0x0201b2c5
-	.thumb_set func_0201b2cc, 0x0201b2cd
-	.thumb_set func_0201cf48, 0x0201cf49
-	.thumb_set func_0201cf68, 0x0201cf69
-	.thumb_set func_0201cf94, 0x0201cf95
-	.thumb_set func_0201cfdc, 0x0201cfdd
-	.thumb_set func_0201d010, 0x0201d011
-	.thumb_set func_0201d028, 0x0201d029
-	.thumb_set func_0201d058, 0x0201d059
-	.thumb_set func_0201d0d8, 0x0201d0d9
-	.thumb_set func_0201d72c, 0x0201d72d
-	.thumb_set func_0201d778, 0x0201d779
+	.thumb_set SphereCollider_SweepSphere, 0x02019301
+	.thumb_set SphereCollider_GetSize, 0x02019381
+	.thumb_set TriggerZoneSet_Ctor, 0x02019675
+	.thumb_set TriggerZoneSet_Dtor, 0x02019685
+	.thumb_set Rumble_PlayHit, 0x02019bdd
+	.thumb_set Rumble_PlayScrape, 0x02019bf1
+	.thumb_set Line_ForEachPoint, 0x0201aba9
+	.thumb_set Sound_UpdateSeSlots, 0x0201b2c5
+	.thumb_set Sound_RunDriver, 0x0201b2cd
+	.thumb_set Music_StopAndReset, 0x0201cf49
+	.thumb_set Music_Request, 0x0201cf69
+	.thumb_set Music_Start, 0x0201cf95
+	.thumb_set Music_Stop, 0x0201cfdd
+	.thumb_set Music_Update, 0x0201d011
+	.thumb_set Music_IsStopped, 0x0201d029
+	.thumb_set Music_MoveVolume, 0x0201d059
+	.thumb_set Music_SetTempo, 0x0201d0d9
+	.thumb_set Sound_Reset, 0x0201d72d
+	.thumb_set Sound_Update, 0x0201d779
 	.thumb_set Sound_PlaySE, 0x0201d989
-	.thumb_set func_0201d9d8, 0x0201d9d9
+	.thumb_set Sound_PlaySEEx, 0x0201d9d9
 	.thumb_set Sound_IsPlaying, 0x0201dcc9
 	.thumb_set Sound_Stop, 0x0201dd29
-	.thumb_set func_0201dd88, 0x0201dd89
-	.thumb_set func_0201dd9c, 0x0201dd9d
-	.thumb_set func_0201de70, 0x0201de71
-	.thumb_set func_0201df0c, 0x0201df0d
-	.thumb_set func_0201df54, 0x0201df55
-	.thumb_set func_0201df60, 0x0201df61
-	.thumb_set func_0201e278, 0x0201e279
-	.thumb_set func_0201e2b0, 0x0201e2b1
-	.thumb_set func_0201e2cc, 0x0201e2cd
-	.thumb_set func_0201e2d4, 0x0201e2d5
-	.thumb_set func_0201e324, 0x0201e325
-	.thumb_set func_0201e3b8, 0x0201e3b9
-	.thumb_set func_0201e3fc, 0x0201e3fd
-	.thumb_set func_0201e598, 0x0201e599
-	.thumb_set func_0201e600, 0x0201e601
-	.thumb_set func_0201ee44, 0x0201ee45
-	.thumb_set func_0201ef10, 0x0201ef11
-	.thumb_set func_0201f034, 0x0201f035
-	.thumb_set func_0201f058, 0x0201f059
-	.thumb_set func_0201fd00, 0x0201fd01
-	.thumb_set func_0201fd90, 0x0201fd91
+	.thumb_set Sound_StopAll, 0x0201dd89
+	.thumb_set Sound_SetVolume, 0x0201dd9d
+	.thumb_set Sound_SetPitch, 0x0201de71
+	.thumb_set Sound_SetMasterVolume, 0x0201df0d
+	.thumb_set Sound_GetMasterVolume, 0x0201df55
+	.thumb_set Sound_SetListener, 0x0201df61
+	.thumb_set Sound_AttenuateByDistance, 0x0201e279
+	.thumb_set Sound_AttenuateByCamera, 0x0201e2b1
+	.thumb_set SplinePath_Ctor, 0x0201e2cd
+	.thumb_set SplinePath_Dtor, 0x0201e2d5
+	.thumb_set SplinePath_InitById, 0x0201e325
+	.thumb_set SplinePath_GetPosition, 0x0201e3b9
+	.thumb_set SplinePath_GetTransform, 0x0201e3fd
+	.thumb_set SplinePath_GetSegmentInfo, 0x0201e599
+	.thumb_set SplinePath_GetNodeDistance, 0x0201e601
+	.thumb_set WaveSimList_Init, 0x0201ee45
+	.thumb_set WaveSimList_Dtor, 0x0201ef11
+	.thumb_set WaveSimList_Update, 0x0201f035
+	.thumb_set WaveSimList_AddRandomRipples, 0x0201f059
+	.thumb_set Heap_CreateInBufferSimple, 0x0201fd01
+	.thumb_set Heap_TagStub, 0x0201fd91
 	.thumb_set operator_new, 0x0201fdd5
 	.thumb_set operator_delete, 0x0201fe25
 	.thumb_set ParticleSystem_DtorBase, 0x0202039d
@@ -429,12 +429,12 @@
 	.thumb_set Racer_HasShield, 0x0203c0ed
 	.thumb_set Racer_Vfunc5C, 0x0203c2a9
 	.thumb_set Racer_Vfunc54, 0x0203cc05
-	.thumb_set func_0203eae8, 0x0203eae9
-	.thumb_set func_0203f608, 0x0203f609
-	.thumb_set func_0203f614, 0x0203f615
+	.thumb_set PlayerInfo_CopyVehicleLook, 0x0203eae9
+	.thumb_set World_SetCurrent, 0x0203f609
+	.thumb_set ColliderList_SetCurrent, 0x0203f615
 	.thumb_set Game_RequestScene, 0x0203f621
-	.thumb_set func_0203f8a8, 0x0203f8a9
-	.thumb_set func_0203f8bc, 0x0203f8bd
+	.thumb_set Pause_IsPaused, 0x0203f8a9
+	.thumb_set Pause_HasFlags, 0x0203f8bd
 	.thumb_set Progress_AddField28, 0x0203f995
 	.thumb_set Progress_SetFlags, 0x0203fc6d
 	.thumb_set Progress_HasFlags, 0x0203fc8d
@@ -444,9 +444,9 @@
 	.thumb_set Progress_HasMiscFlags, 0x0203fd59
 	.thumb_set Progress_IncField66, 0x020400e1
 	.thumb_set Progress_IncField68, 0x020400f9
-	.thumb_set func_02040884, 0x02040885
-	.thumb_set func_02040908, 0x02040909
-	.thumb_set func_02040ff8, 0x02040ff9
+	.thumb_set Save_WriteCurrentSlot, 0x02040885
+	.thumb_set Save_RequestWriteSystem, 0x02040909
+	.thumb_set SavingNotice_Update, 0x02040ff9
 	.thumb_set PlayTimer_Start, 0x02041091
 	.thumb_set PlayTimer_Stop, 0x020410a5
 	.thumb_set PlayTimer_Pause, 0x020411b1
@@ -481,8 +481,8 @@
 	.thumb_set Character_DeclareAssets, 0x0204197d
 	.thumb_set Vehicle_DeclareAssets, 0x02042751
 	.thumb_set AssetDeps_EmptyHook, 0x020428c5
-	.thumb_set func_02048168, 0x02048169
-	.thumb_set func_020482b4, 0x020482b5
+	.thumb_set LevelWorld_Ctor, 0x02048169
+	.thumb_set LevelWorld_UpdateTexScroll, 0x020482b5
 	.thumb_set Obj0EC_SetEnabled, 0x0204f39d
 	.thumb_set Obj0EC_SetSavedFade, 0x0204fc71
 	.thumb_set TrackPath_Ctor, 0x02054b85
@@ -497,19 +497,19 @@
 	.thumb_set TrackPath_CountToEndCheckpoint, 0x02055155
 	.thumb_set TrackPath_GetLengthBetween, 0x020551d9
 	.thumb_set TrackPath_MakeSidePlane, 0x02055205
-	.thumb_set func_02055530, 0x02055531
-	.thumb_set func_0205554c, 0x0205554d
-	.thumb_set func_02055570, 0x02055571
+	.thumb_set HudElement_SetSlideSpin, 0x02055531
+	.thumb_set HudElement_SetRefreshEnabled, 0x0205554d
+	.thumb_set HudElement_SetPriority, 0x02055571
 	.thumb_set Hud_Init, 0x02055d29
 	.thumb_set Hud_Shutdown, 0x02055d59
 	.thumb_set Hud_Update, 0x02055d7d
 	.thumb_set Hud_Send, 0x02055d99
 	.thumb_set Hud_Create, 0x02055ddd
 	.thumb_set Hud_SetPosition, 0x02055e49
-	.thumb_set func_02055e68, 0x02055e69
-	.thumb_set func_02055ea4, 0x02055ea5
+	.thumb_set Hud_CreateDefault, 0x02055e69
+	.thumb_set Hud_SetDefaultAnim, 0x02055ea5
 	.thumb_set Hud_Find, 0x02055ed9
-	.thumb_set func_02056994, 0x02056995
+	.thumb_set HudCounter_SetValue, 0x02056995
 	.thumb_set HudText_SetText, 0x020574d1
 	.thumb_set Minimap_Ctor, 0x020587bd
 	.thumb_set Minimap_Dtor, 0x0205889d
@@ -565,4 +565,4 @@
 	.set _ll_mul, 0x02089654
 	.type _ll_mul, %function
 	.thumb_set __construct_array, 0x0208aef1
-	.thumb_set func_0208afc0, 0x0208afc1
+	.thumb_set __destroy_array, 0x0208afc1

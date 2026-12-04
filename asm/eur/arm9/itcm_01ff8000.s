@@ -191,7 +191,7 @@ Anim_SamplePose: @ 0x01ff821c
 	bl Anim_DecodeFrame
 	mov r5, r0
 	ldr r0, [sl, #0x10]
-	blx func_020044b8
+	blx AnimClip_GetParentTable
 	add r6, r4, #4
 	ldr r1, [sl, #0x10]
 	mov fp, r0
@@ -275,7 +275,7 @@ Anim_SamplePose: @ 0x01ff821c
 	b .L01ff84bc
 .L01ff8400:
 	ldr r0, [sl, #0x10]
-	blx func_020044b8
+	blx AnimClip_GetParentTable
 	ldr r1, [sl, #0x10]
 	mov r6, r0
 	ldr fp, [r1, #0xc]
@@ -552,7 +552,7 @@ Face_IntersectsSphere: @ 0x01ff868c
 	str r3, [sp, #0x18]
 	str r5, [sp, #0x1c]
 	str r7, [sp, #0x20]
-	blx func_02010288
+	blx Math_ClosestPointOnTriEdges
 	smull r2, r1, r4, r4
 	adds r2, r2, #0x800
 	adc r1, r1, #0
@@ -701,7 +701,7 @@ Face_SweepSphere: @ 0x01ff8838
 	add r0, sp, #0x1c
 	add r1, sp, #0x10
 	mov r2, sb
-	blx func_02010288
+	blx Math_ClosestPointOnTriEdges
 	ldr r1, [sp, #8]
 	cmp r0, r1
 	bgt .L01ff8a5c
@@ -1185,7 +1185,7 @@ World_Raycast: @ 0x01ff9098
 .L01ff912c:
 	mov r0, r5
 	mov r1, r4
-	blx func_02011344
+	blx ModelColliderList_Raycast
 	ldrsh r0, [r4, #6]
 	add sp, sp, #0x108
 	pop {r3, r4, r5, r6, r7, pc}
@@ -1274,10 +1274,10 @@ World_RaycastDual: @ 0x01ff9144
 .L01ff926c:
 	mov r0, sl
 	mov r1, sb
-	blx func_02011344
+	blx ModelColliderList_Raycast
 	mov r0, sl
 	mov r1, r8
-	blx func_02011344
+	blx ModelColliderList_Raycast
 	add sp, sp, #0x108
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
@@ -1399,7 +1399,7 @@ World_ProbeGround: @ 0x01ff92fc
 	add sp, sp, #0x7c
 	pop {r3, r4, r5, r6, r7, r8, pc}
 data_01ff942c: @ 0x01ff942c
-	.word func_01fff7b4
+	.word Collision_FilterExclude100
 
 	arm_func_start World_IsLineClear
 World_IsLineClear: @ 0x01ff9430
@@ -1475,7 +1475,7 @@ World_CollectFacesInSphere: @ 0x01ff94cc
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl func_02006c7c
+	bl World_FindSegmentsInSphere
 	mov r0, #0
 	str r0, [sp, #0x10]
 	b .L01ff96fc
@@ -1625,7 +1625,7 @@ World_SweepSphere: @ 0x01ff9718
 	str r2, [sp]
 	ldr r3, [r5, #0x24]
 	add r2, r5, #0xc
-	bl func_02006a58
+	bl World_FindSegmentsAlongSweep
 	ldr r0, [sp, #8]
 	mov r7, #0
 	cmp r0, #0
@@ -1644,7 +1644,7 @@ World_SweepSphere: @ 0x01ff9718
 .L01ff9794:
 	mov r0, r5
 	mov r1, r4
-	blx func_02011384
+	blx ModelColliderList_SweepSphere
 	ldrsh r0, [r4, #6]
 	add sp, sp, #0x4c
 	pop {r4, r5, r6, r7, pc}
@@ -1763,19 +1763,19 @@ Segment_GetRayOccupancyMask: @ 0x01ff9910
 	ldr r1, [r6, #0xc]
 	ldr r2, [r7, #0x54]
 	ldr r3, [r7, #0x60]
-	bl func_0201ade0
+	bl CellMask_FromRange16
 	mov r5, r0
 	ldr r0, [r6, #4]
 	ldr r1, [r6, #0x10]
 	ldr r2, [r7, #0x58]
 	ldr r3, [r7, #0x64]
-	bl func_0201ae54
+	bl CellMask_FromRange8
 	mov r4, r0
 	ldr r0, [r6, #8]
 	ldr r1, [r6, #0x14]
 	ldr r2, [r7, #0x5c]
 	ldr r3, [r7, #0x68]
-	bl func_0201ae54
+	bl CellMask_FromRange8
 	orr r0, r4, r0, lsl #8
 	orr r0, r0, r5, lsl #16
 	add sp, sp, #0x18
@@ -1822,19 +1822,19 @@ Segment_GetSweepOccupancyMask: @ 0x01ff998c
 	ldr r1, [r4, #0xc]
 	ldr r2, [r6, #0x54]
 	ldr r3, [r6, #0x60]
-	bl func_0201ade0
+	bl CellMask_FromRange16
 	mov r7, r0
 	ldr r0, [r4, #4]
 	ldr r1, [r4, #0x10]
 	ldr r2, [r6, #0x58]
 	ldr r3, [r6, #0x64]
-	bl func_0201ae54
+	bl CellMask_FromRange8
 	mov r5, r0
 	ldr r0, [r4, #8]
 	ldr r1, [r4, #0x14]
 	ldr r2, [r6, #0x5c]
 	ldr r3, [r6, #0x68]
-	bl func_0201ae54
+	bl CellMask_FromRange8
 	orr r0, r5, r0, lsl #8
 	orr r0, r0, r7, lsl #16
 	add sp, sp, #0x18
@@ -1904,19 +1904,19 @@ Segment_GetFaceOccupancyMask: @ 0x01ff9a6c
 	ldr r1, [sp, #0x30]
 	ldr r2, [r4, #0x54]
 	ldr r3, [r4, #0x60]
-	bl func_0201ade0
+	bl CellMask_FromRange16
 	mov r6, r0
 	ldr r0, [sp, #0x40]
 	ldr r1, [sp, #0x34]
 	ldr r2, [r4, #0x58]
 	ldr r3, [r4, #0x64]
-	bl func_0201ae54
+	bl CellMask_FromRange8
 	mov r5, r0
 	ldr r0, [sp, #0x44]
 	ldr r1, [sp, #0x38]
 	ldr r2, [r4, #0x5c]
 	ldr r3, [r4, #0x68]
-	bl func_0201ae54
+	bl CellMask_FromRange8
 	orr r0, r5, r0, lsl #8
 	orr r0, r0, r6, lsl #16
 	add sp, sp, #0x48
@@ -1964,7 +1964,7 @@ CollisionResult_GetTextureFlags: @ 0x01ff9bec
 	cmp r1, sb
 	beq .L01ff9c38
 	ldr r0, [r8]
-	blx func_020077a4
+	blx World_GetTextureFlagPtr
 	ldrh r0, [r0]
 	orr r4, r4, r0
 .L01ff9c38:
@@ -2471,7 +2471,7 @@ SegmentBounds_Draw: @ 0x01ffa2d0
 	movs r1, #0x28
 	ldrsh r1, [r4, r1]
 	ldr r0, [r4, #0x2c]
-	bl func_02004af4
+	bl World_GetSegmentDLSize
 	adds r1, r4, #0
 	adds r1, #0x24
 	add r2, sp, #0
@@ -2829,7 +2829,7 @@ WaterPatch_Draw: @ 0x01ffa748
 	blx G3C_Scale
 	ldr r0, [r6, #4]
 	add r1, sp, #0x6c
-	blx func_0201f83c
+	blx WaveSim_LoadTextureFrame
 	ldr r0, [sp, #0x74]
 	mov r2, #0
 	str r0, [sp]
@@ -2955,7 +2955,7 @@ WaterPatch_Draw: @ 0x01ffa748
 	ldrsh r3, [r6, #2]
 	ldr r0, [r6, #4]
 	ldr r1, [sp, #0x4c]
-	bl func_0201f6a0
+	bl WaveSim_CopyHeights
 	ldr r2, [r6, #0x10]
 	mov r1, #0x800
 	asr r0, r2, #0x1f
@@ -4265,7 +4265,7 @@ Mtx_FromRotationPreTranslate: @ 0x01ffbae8
 	mov r0, r5
 	mov r1, r5
 	mov r2, r4
-	bl func_02010b98
+	bl Mtx43_PreTranslate
 	pop {r3, r4, r5, pc}
 
 	arm_func_start VEC_Scale

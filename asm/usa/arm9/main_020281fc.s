@@ -595,7 +595,7 @@ Obj02B_Init: @ 0x0202863c
 	lsls r0, r0, #2
 	ldr r1, data_02028674 @ =0x000003c5
 	adds r0, r4, r0
-	bl func_020113e8
+	bl ModelCollider_Init
 	adds r0, r4, #0
 	movs r2, #5
 	movs r1, #3
@@ -635,7 +635,7 @@ Obj02B_Update: @ 0x02028678
 	adds r1, #0x2c
 	adds r2, #0x38
 	adds r3, #0x20
-	bl func_02011808
+	bl ModelCollider_Update
 	movs r1, #0x55
 	lsls r1, r1, #2
 	adds r0, r4, #0
@@ -675,7 +675,7 @@ Obj02B_Dtor: @ 0x020286d0
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020117d4
+	bl ModelCollider_Release
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -696,7 +696,7 @@ Obj02B_DeletingDtor: @ 0x020286f8
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020117d4
+	bl ModelCollider_Release
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -785,7 +785,7 @@ BubbleTrap_Init: @ 0x02028744
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	movs r1, #0
-	bl func_0201dd9c
+	bl Sound_SetVolume
 	pop {r3, r4, r5, pc}
 data_020287c8: @ 0x020287c8
 	.word 0x000014cd
@@ -998,7 +998,7 @@ BubbleTrap_OnRacerHit: @ 0x020288d8
 	bne .L020289f8
 	bl Net_GetLocalPlayerIdUnchecked
 	adds r6, r0, #0
-	bl Net_GetConnectedMask
+	bl Net_GetHostPlayerId
 	cmp r6, r0
 	bne .L020289a4
 	adds r0, r5, #0
@@ -1055,7 +1055,7 @@ BubbleTrap_OnRacerHit: @ 0x020288d8
 	adds r3, r1, #0
 	blx Bits_WriteAt
 	str r5, [sp, #0xc]
-	bl Net_GetConnectedMask
+	bl Net_GetHostPlayerId
 	adds r4, r0, #0
 	movs r3, #1
 	ldr r0, data_02028a08 @ =0x027e0bbc
@@ -1100,7 +1100,7 @@ BubbleTrap_Vfunc1C: @ 0x02028a10
 	movs r6, #0
 	bl Net_GetLocalPlayerIdUnchecked
 	adds r7, r0, #0
-	bl Net_GetConnectedMask
+	bl Net_GetHostPlayerId
 	cmp r7, r0
 	bne .L02028a5c
 	ldr r1, [r5, #0x18]
@@ -1141,7 +1141,7 @@ BubbleTrap_Vfunc1C: @ 0x02028a10
 	bl BubbleTrap_CaptureRacer
 	bl Net_GetLocalPlayerIdUnchecked
 	adds r6, r0, #0
-	bl Net_GetConnectedMask
+	bl Net_GetHostPlayerId
 	cmp r6, r0
 	bne .L02028ad8
 	movs r1, #0
@@ -1180,7 +1180,7 @@ BubbleTrap_Vfunc1C: @ 0x02028a10
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 .L02028ad4:
-	bl func_0200e6b0
+	bl Object_HandleMessage
 .L02028ad8:
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
@@ -1242,7 +1242,7 @@ BubbleTrap_State1: @ 0x02028aec
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, #0x20
-	bl func_0201e2b0
+	bl Sound_AttenuateByCamera
 	movs r1, #0x43
 	lsls r1, r1, #2
 	ldr r1, [r4, r1]
@@ -1251,7 +1251,7 @@ BubbleTrap_State1: @ 0x02028aec
 	movs r0, #0x46
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_0201dd9c
+	bl Sound_SetVolume
 	movs r0, #0x43
 	lsls r0, r0, #2
 	movs r1, #1
@@ -1358,7 +1358,7 @@ BubbleTrap_Pop: @ 0x02028c18
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, #0x20
-	bl func_0201e2b0
+	bl Sound_AttenuateByCamera
 	adds r1, r0, #0
 	beq .L02028c3e
 	movs r0, #0x35
@@ -1415,7 +1415,7 @@ Obj11C_Init: @ 0x02028c80
 	adds r0, #0xcc
 	ldr r0, [r0]
 	movs r1, #0
-	bl func_0201dd9c
+	bl Sound_SetVolume
 	ldr r0, data_02028d14 @ =0x027e0ba8
 	adds r1, r4, #0
 	ldr r0, [r0]
@@ -1423,7 +1423,7 @@ Obj11C_Init: @ 0x02028c80
 	ldr r3, data_02028d18 @ =0x7fffffff
 	adds r0, #0x28
 	adds r1, #0x20
-	bl func_020186a4
+	bl DrawBudget_GetParticleScale
 	adds r1, r0, #0
 	movs r0, #0x1e
 	blx FX_Mul
@@ -1482,7 +1482,7 @@ Obj11C_Update: @ 0x02028d24
 	ldr r2, [r2]
 	lsls r0, r0, #0xa
 	adds r1, #0x20
-	bl func_0201e2b0
+	bl Sound_AttenuateByCamera
 	adds r1, r0, #0
 	adds r0, r4, #0
 	adds r0, #0xd0
@@ -1492,7 +1492,7 @@ Obj11C_Update: @ 0x02028d24
 	adds r0, r4, #0
 	adds r0, #0xcc
 	ldr r0, [r0]
-	bl func_0201dd9c
+	bl Sound_SetVolume
 	adds r0, r4, #0
 	adds r0, #0xd0
 	ldr r1, [r0]
@@ -1543,7 +1543,7 @@ BubbleTrap_Dtor: @ 0x02028da8
 	adds r0, #0xa4
 	bl TouchTrigger_Dtor
 	adds r0, r4, #0
-	bl func_0200ec1c
+	bl ModelObject_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -1554,7 +1554,7 @@ BubbleTrap_DeletingDtor: @ 0x02028dbc
 	adds r0, #0xa4
 	bl TouchTrigger_Dtor
 	adds r0, r4, #0
-	bl func_0200ec1c
+	bl ModelObject_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -1772,7 +1772,7 @@ Obj0F7_Vfunc88: @ 0x02028f40
 	lsls r0, r0, #4
 	adds r0, r4, r0
 	movs r1, #0xd
-	bl func_0201916c
+	bl Collider_AddToMask
 	movs r0, #0x5d
 	lsls r0, r0, #4
 	movs r3, #0
@@ -1898,7 +1898,7 @@ Obj0F7_Vfunc58: @ 0x02029048
 	adds r5, r0, #0
 	movs r0, #0x18
 	adds r4, r1, #0
-	bl func_0201fd90
+	bl Heap_TagStub
 	cmp r4, #0
 	beq .L0202907e
 	movs r0, #0x11
@@ -1907,7 +1907,7 @@ Obj0F7_Vfunc58: @ 0x02029048
 	adds r1, r0, #0
 	beq .L0202906c
 	adds r1, r5, #0
-	bl func_0200871c
+	bl CarCamera_Ctor
 	adds r1, r0, #0
 .L0202906c:
 	movs r0, #0
@@ -1916,7 +1916,7 @@ Obj0F7_Vfunc58: @ 0x02029048
 	movs r2, #1
 	ldr r0, [r0]
 	movs r3, #0xcd
-	bl func_02007850
+	bl CameraDirector_SetCamera
 	pop {r3, r4, r5, pc}
 .L0202907e:
 	movs r0, #0x11
@@ -1925,7 +1925,7 @@ Obj0F7_Vfunc58: @ 0x02029048
 	adds r1, r0, #0
 	beq .L02029092
 	adds r1, r5, #0
-	bl func_0200871c
+	bl CarCamera_Ctor
 	adds r1, r0, #0
 .L02029092:
 	movs r2, #0
@@ -1933,7 +1933,7 @@ Obj0F7_Vfunc58: @ 0x02029048
 	str r2, [sp]
 	ldr r0, [r0]
 	adds r3, r2, #0
-	bl func_02007850
+	bl CameraDirector_SetCamera
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
 data_020290a4: @ 0x020290a4
@@ -2483,13 +2483,13 @@ Obj0F7_VfuncF0: @ 0x02029468
 	adds r0, r5, r6
 	movs r1, #2
 	lsls r2, r2, #6
-	bl func_02004318
+	bl AnimPlayer_AdvanceWithMode
 	b .L020294e0
 .L020294b8:
 	ldr r2, data_020294f4 @ =0xfffffb00
 	adds r0, r5, r6
 	movs r1, #2
-	bl func_02004318
+	bl AnimPlayer_AdvanceWithMode
 	adds r0, r5, r6
 	bl AnimPlayer_IsFinished
 	cmp r0, #0
@@ -2913,7 +2913,7 @@ Obj0F7_VfuncD4: @ 0x020297c8
 .L020297f2:
 	add r0, sp, #0x34
 	add r1, sp, #0x28
-	bl func_0201dfe4
+	bl Sound_GetListener
 	adds r0, r5, #0
 	adds r0, #0x20
 	add r1, sp, #0x34
@@ -2927,7 +2927,7 @@ Obj0F7_VfuncD4: @ 0x020297c8
 	adds r1, #0x20
 	add r2, sp, #0x34
 	lsls r3, r3, #0xc
-	bl func_0201e278
+	bl Sound_AttenuateByDistance
 	adds r6, r0, #0
 	cmp r6, #0
 	ble .L02029858
@@ -2982,12 +2982,12 @@ Obj0F7_VfuncD4: @ 0x020297c8
 	ldr r0, [r5, r0]
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
-	bl func_0201d9d8
+	bl Sound_PlaySEEx
 	ldr r1, data_02029af4 @ =0x00001048
 	str r0, [r5, r1]
 	ldr r0, [r5, r1]
 	movs r1, #0
-	bl func_0201dd9c
+	bl Sound_SetVolume
 .L0202989a:
 	ldr r0, data_02029af4 @ =0x00001048
 	ldr r0, [r5, r0]
@@ -2999,12 +2999,12 @@ Obj0F7_VfuncD4: @ 0x020297c8
 	adds r1, r0, #0
 	ldr r0, data_02029af4 @ =0x00001048
 	ldr r0, [r5, r0]
-	bl func_0201dd9c
+	bl Sound_SetVolume
 	ldr r0, data_02029af4 @ =0x00001048
 	lsls r1, r4, #0x10
 	ldr r0, [r5, r0]
 	lsrs r1, r1, #0x10
-	bl func_0201de20
+	bl Sound_SetPan
 	movs r0, #0x16
 	lsls r0, r0, #6
 	ldrsb r1, [r5, r0]
@@ -3111,7 +3111,7 @@ Obj0F7_VfuncD4: @ 0x020297c8
 	ldr r1, [r5, r1]
 	ldr r0, [r5, r0]
 	adds r1, r2, r1
-	bl func_0201de70
+	bl Sound_SetPitch
 .L0202998e:
 	adds r0, r5, #0
 	adds r0, #0xf4
@@ -3256,7 +3256,7 @@ Obj0F7_VfuncD4: @ 0x020297c8
 	str r0, [r5, r1]
 	ldr r0, [r5, r1]
 	movs r1, #0
-	bl func_0201dd9c
+	bl Sound_SetVolume
 .L02029aa6:
 	cmp r4, #0x7f
 	ble .L02029aac
@@ -3267,14 +3267,14 @@ Obj0F7_VfuncD4: @ 0x020297c8
 	lsls r1, r1, #4
 	ldr r0, [r5, r0]
 	subs r1, r6, r1
-	bl func_0201de70
+	bl Sound_SetPitch
 	lsls r0, r4, #0xc
 	movs r1, #0x20
 	blx FX_Mul
 	adds r1, r0, #0
 	ldr r0, data_02029b18 @ =0x00001058
 	ldr r0, [r5, r0]
-	bl func_0201dd9c
+	bl Sound_SetVolume
 	add sp, #0x40
 	pop {r4, r5, r6, pc}
 .L02029ad0:
@@ -3677,7 +3677,7 @@ Obj0F7_Draw: @ 0x02029d9c
 	adds r1, r5, #0
 	ldr r0, [sp, #8]
 	adds r1, #0x20
-	bl func_02018658
+	bl DrawBudget_ShouldDrawShadow
 	cmp r0, #0
 	beq .L02029e36
 	adds r0, r5, #0
@@ -3710,7 +3710,7 @@ Obj0F7_Draw: @ 0x02029d9c
 	adds r0, r5, r0
 	movs r1, #0
 	adds r2, r4, #0
-	bl func_02011e14
+	bl ModelInstance_SetAnimTextureFrame
 .L02029e36:
 	movs r2, #0x69
 	lsls r2, r2, #4
@@ -3758,7 +3758,7 @@ Obj0F7_Draw: @ 0x02029d9c
 	adds r1, r5, #0
 	ldr r0, [sp, #8]
 	adds r1, #0x20
-	bl func_0201860c
+	bl DrawBudget_GetRacerModelLod
 	add r1, sp, #0xc
 	str r1, [sp]
 	ldr r3, data_02029f30 @ =0x000006b4
@@ -3772,7 +3772,7 @@ Obj0F7_Draw: @ 0x02029d9c
 	adds r1, r5, r1
 	adds r3, r5, r3
 	str r2, [sp, #8]
-	bl func_020120c4
+	bl ModelInstance_DrawPosed
 	add r0, sp, #0xc
 	bl GeomBuffer_EndDL
 	movs r1, #0x1f
@@ -3904,7 +3904,7 @@ Obj0F7_DrawWheels: @ 0x02029f90
 	str r0, [sp, #0x9c]
 	adds r0, r1, #0
 	add r1, sp, #0x88
-	bl func_0203db14
+	bl PartBillboard_SetupObject
 	ldr r1, data_0202a094 @ =0x00000634
 	movs r0, #0x1f
 	ldr r1, [r5, r1]
@@ -3968,7 +3968,7 @@ Obj0F7_DrawWheels: @ 0x02029f90
 	add r0, sp, #0x88
 	add r1, sp, #0x3c
 	movs r2, #3
-	blx func_0203dbcc
+	blx PartBillboard_Place
 	movs r1, #0x8e
 	lsls r1, r1, #4
 	ldr r1, [r6, r1]
@@ -3988,12 +3988,12 @@ Obj0F7_DrawWheels: @ 0x02029f90
 	ldr r0, [sp, #0x10]
 	ldr r2, [sp, #0x54]
 	add r1, sp, #0x18
-	bl func_020185d0
+	bl TexAnim_SetFrameBudgeted
 	ldr r1, [sp, #0xc]
 	ldr r3, [sp, #0x14]
 	add r0, sp, #0x58
 	add r2, sp, #0x18
-	bl func_02018f4c
+	bl Render_DrawTexturedQuad
 	ldr r0, [sp, #0x10]
 	adds3 r7, r7, 1
 	adds r0, #0xc
@@ -4380,14 +4380,14 @@ Obj0F7_VfuncB8: @ 0x0202a33c
 	ldr r0, data_0202a340 @ =0x01fff79c
 	bx lr
 data_0202a340: @ 0x0202a340
-	.word func_01fff79c
+	.word Collision_FilterCar
 
 	thumb_func_start Obj0F7_VfuncEC
 Obj0F7_VfuncEC: @ 0x0202a344
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
-	blx func_02003ee8
+	blx AnimTimer_GetFrameCount
 	ldr r2, data_0202a368 @ =0x7fffffff
 	subs3 r0, r0, 1
 	movs r1, #0
@@ -6696,7 +6696,7 @@ Obj068_Dtor: @ 0x0202b4e0
 	adds r0, #0xa4
 	bl TouchTrigger_Dtor
 	adds r0, r4, #0
-	bl func_0200ec1c
+	bl ModelObject_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -6707,7 +6707,7 @@ Obj068_DeletingDtor: @ 0x0202b4f4
 	adds r0, #0xa4
 	bl TouchTrigger_Dtor
 	adds r0, r4, #0
-	bl func_0200ec1c
+	bl ModelObject_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -6721,7 +6721,7 @@ Obj068_DtorBase: @ 0x0202b510
 	adds r0, #0xa4
 	bl TouchTrigger_Dtor
 	adds r0, r4, #0
-	bl func_0200ec1c
+	bl ModelObject_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -6830,7 +6830,7 @@ Obj068_State2: @ 0x0202b5c4
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, #0x20
-	bl func_0201e2b0
+	bl Sound_AttenuateByCamera
 	adds r1, r0, #0
 	movs r0, #0x2d
 	movs r2, #3
@@ -7070,7 +7070,7 @@ Obj068_State3: @ 0x0202b734
 	ldr r0, data_0202b80c @ =0x027e0bec
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	bl func_020045f0
+	bl World_GetMinY
 	movs r1, #5
 	lsls r1, r1, #0xc
 	ldr r2, [r4, #0x24]
@@ -7634,7 +7634,7 @@ Trap_Ctor: @ 0x0202bbd4
 	str r1, [r0]
 	adds r0, r4, #0
 	adds r0, #0xac
-	bl func_02019130
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0202bc48 @ =0x02095e78
 	adds r0, #0xac
@@ -7749,7 +7749,7 @@ Trap_FallToGround: @ 0x0202bc94
 	ldr r0, data_0202bd14 @ =0x027e0bec
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	bl func_020045f0
+	bl World_GetMinY
 	movs r1, #0xa
 	lsls r1, r1, #0xc
 	subs r0, r0, r1
@@ -7801,7 +7801,7 @@ Trap_IsBelowWorld: @ 0x0202bd1c
 	ldr r0, data_0202bd40 @ =0x027e0bec
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	bl func_020045f0
+	bl World_GetMinY
 	movs r1, #5
 	lsls r1, r1, #0xc
 	ldr r2, [r4, #0x24]
@@ -7887,7 +7887,7 @@ Trap_IsDropPathClear: @ 0x0202bd94
 	add sp, #0x4c
 	pop {r3, r4, r5, r6, pc}
 data_0202bdcc: @ 0x0202bdcc
-	.word func_0205dab8
+	.word Collision_FilterExclude20500
 data_0202bdd0: @ 0x0202bdd0
 	.word 0x027e0bec
 
@@ -7905,7 +7905,7 @@ Trap_ProbeGround: @ 0x0202bdd4
 	ldr r1, [r5]
 	ldr r2, [r5, #8]
 	lsls r3, r3, #0x1c
-	bl func_02007170
+	bl World_GetWaterHeight
 	adds r4, r0, #0
 	ldr r0, [r5]
 	movs r3, #0
@@ -8078,7 +8078,7 @@ Trap_Dtor: @ 0x0202bf0c
 	adds r0, #0xa4
 	bl TouchTrigger_Dtor
 	adds r0, r4, #0
-	bl func_0200ec1c
+	bl ModelObject_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -8089,7 +8089,7 @@ Trap_DeletingDtor: @ 0x0202bf20
 	adds r0, #0xa4
 	bl TouchTrigger_Dtor
 	adds r0, r4, #0
-	bl func_0200ec1c
+	bl ModelObject_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -8368,7 +8368,7 @@ SeekerMissile_StartLoopSound: @ 0x0202c100
 	lsls r1, r1, #0xa
 	movs r2, #2
 	adds r3, #0x20
-	bl func_0201d9b8
+	bl Sound_PlaySE3D
 	movs r1, #0x57
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -8401,7 +8401,7 @@ SeekerMissile_UpdateLoopSound: @ 0x0202c148
 	cmp r0, #0
 	beq .L0202c15c
 	adds r1, #0x20
-	bl func_0201e004
+	bl Sound_SetPosition
 .L0202c15c:
 	pop {r3, pc}
 	.byte 0x00, 0x00

@@ -158,7 +158,7 @@ Obj14E_Ctor: @ 0x0205cc7c
 	str r0, [r4, #0x78]
 	adds r0, r4, #0
 	adds r0, #0x80
-	bl func_0201943c
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205ccd0 @ =0x02097854
 	adds r0, #0x80
@@ -286,7 +286,7 @@ data_0205cd70: @ 0x0205cd70
 Obj108_Ctor: @ 0x0205cd74
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0204e1b8
+	bl Obj0F0_CtorBase
 	ldr r0, data_0205cd84 @ =0x020f8f28
 	str r0, [r4]
 	adds r0, r4, #0
@@ -310,7 +310,7 @@ Obj085_Ctor: @ 0x0205cd88
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020113c4
+	bl ModelCollider_ResetMotion
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -355,7 +355,7 @@ Obj084_Ctor: @ 0x0205cddc
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020113c4
+	bl ModelCollider_ResetMotion
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -390,22 +390,22 @@ Obj0ED_Ctor: @ 0x0205ce14
 	strh r1, [r0]
 	adds r0, r4, #0
 	adds r0, #0x5c
-	bl func_020186c0
+	bl KeyRepeat_Ctor
 	adds r0, r4, #0
 	adds r0, #0x6c
-	bl func_020186c0
+	bl KeyRepeat_Ctor
 	adds r0, r4, #0
 	adds r0, #0x7c
-	bl func_020186c0
+	bl KeyRepeat_Ctor
 	adds r0, r4, #0
 	adds r0, #0x8c
-	bl func_020186c0
+	bl KeyRepeat_Ctor
 	adds r0, r4, #0
 	adds r0, #0x9c
-	bl func_020186c0
+	bl KeyRepeat_Ctor
 	adds r0, r4, #0
 	adds r0, #0xac
-	bl func_020186c0
+	bl KeyRepeat_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -435,7 +435,7 @@ Obj12D_Ctor: @ 0x0205ce8c
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x58
-	bl func_0201e5f8
+	bl SplinePath_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0205cea4: @ 0x0205cea4
@@ -495,10 +495,10 @@ Obj0F4_Ctor: @ 0x0205cee0
 	strh r1, [r0]
 	adds r0, r4, #0
 	adds r0, #0x5c
-	bl func_020186c0
+	bl KeyRepeat_Ctor
 	adds r0, r4, #0
 	adds r0, #0x6c
-	bl func_020186c0
+	bl KeyRepeat_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -808,7 +808,7 @@ Obj107_Ctor: @ 0x0205d14c
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x61
 	ldr r0, data_0205d1a4 @ =0x02097854
 	lsls r1, r1, #2
@@ -853,7 +853,7 @@ Obj10A_Ctor: @ 0x0205d1b0
 	str r1, [r0]
 	adds r0, r4, #0
 	adds r0, #0xac
-	bl func_0201943c
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205d220 @ =0x02097854
 	adds r0, #0xac
@@ -1044,7 +1044,7 @@ Obj047_Ctor: @ 0x0205d31c
 	str r0, [r4]
 	adds r0, r4, #0
 	adds r0, #0x5c
-	bl func_0201943c
+	bl Collider_Ctor
 	ldr r0, data_0205d33c @ =0x0209fe08
 	str r0, [r4, #0x5c]
 	adds r0, r4, #0
@@ -1065,7 +1065,7 @@ Obj093_Ctor: @ 0x0205d340
 	str r1, [r0]
 	adds r0, r4, #0
 	adds r0, #0xac
-	bl func_0201943c
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205d3a0 @ =0x02097854
 	adds r0, #0xac
@@ -1130,7 +1130,7 @@ Obj0A1_Ctor: @ 0x0205d3c4
 	str r0, [r4, #0x78]
 	adds r0, r4, #0
 	adds r0, #0x80
-	bl func_0201943c
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205d40c @ =0x02097854
 	adds r0, #0x80
@@ -1182,7 +1182,7 @@ Obj03F_Ctor: @ 0x0205d424
 	movs r0, #0x26
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x26
 	ldr r0, data_0205d488 @ =0x0209781c
 	lsls r1, r1, #4
@@ -1205,11 +1205,11 @@ Obj03F_Ctor: @ 0x0205d424
 	movs r0, #0xb9
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020184a4
+	bl MessageKey_CtorA
 	movs r0, #0x2f
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_020179c0
+	bl TouchCircle_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -1240,7 +1240,7 @@ Obj03F_Ctor2: @ 0x0205d49c
 	movs r0, #0x26
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x26
 	ldr r0, data_0205d4dc @ =0x0209781c
 	lsls r1, r1, #4
@@ -1283,7 +1283,7 @@ Obj04E_Ctor: @ 0x0205d4e8
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x61
 	ldr r0, data_0205d538 @ =0x02097854
 	lsls r1, r1, #2
@@ -1330,7 +1330,7 @@ Obj04B_Ctor: @ 0x0205d544
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x61
 	ldr r0, data_0205d594 @ =0x02097854
 	lsls r1, r1, #2
@@ -1412,7 +1412,7 @@ Obj05B_Ctor: @ 0x0205d5e8
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xa8
-	bl func_0201943c
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205d62c @ =0x02097854
 	adds r0, #0xa8
@@ -1453,7 +1453,7 @@ Obj094_Ctor: @ 0x0205d638
 	str r1, [r0]
 	adds r0, r4, #0
 	adds r0, #0xac
-	bl func_0201943c
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205d688 @ =0x02097854
 	adds r0, #0xac
@@ -1506,7 +1506,7 @@ Obj068_Ctor: @ 0x0205d6a0
 	str r1, [r0]
 	adds r0, r4, #0
 	adds r0, #0xac
-	bl func_0201943c
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205d700 @ =0x02097854
 	adds r0, #0xac
@@ -1573,7 +1573,7 @@ Obj088_Ctor: @ 0x0205d724
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xe4
-	bl func_0201943c
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205d768 @ =0x02097854
 	adds r0, #0xe4
@@ -1615,11 +1615,11 @@ Obj0AF_Ctor: @ 0x0205d774
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020113c4
+	bl ModelCollider_ResetMotion
 	movs r0, #0xe9
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ed14
+	bl ObjectManager_Ctor
 	movs r1, #0x3e
 	lsls r1, r1, #4
 	movs r2, #0
@@ -1678,7 +1678,7 @@ Obj052_Ctor: @ 0x0205d7f0
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x94
-	bl func_0201943c
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205d834 @ =0x02097854
 	adds r0, #0x94
@@ -1724,7 +1724,7 @@ Obj002_Ctor: @ 0x0205d840
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x61
 	ldr r0, data_0205d890 @ =0x02097854
 	lsls r1, r1, #2
@@ -1767,7 +1767,7 @@ Obj0E7_Ctor: @ 0x0205d89c
 	movs r0, #0x99
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x99
 	ldr r0, data_0205d8fc @ =0x02097854
 	lsls r1, r1, #2
@@ -1824,7 +1824,7 @@ Obj073_Ctor: @ 0x0205d90c
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ed14
+	bl ObjectManager_Ctor
 	movs r1, #0x96
 	lsls r1, r1, #2
 	movs r2, #0
@@ -1841,7 +1841,7 @@ Obj073_Ctor: @ 0x0205d90c
 	adds r1, #0x10
 	strh r2, [r4, r0]
 	adds r0, r4, r1
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x9a
 	ldr r0, data_0205d97c @ =0x02097854
 	lsls r1, r1, #2
@@ -1856,7 +1856,7 @@ Obj073_Ctor: @ 0x0205d90c
 	str r0, [r4, r1]
 	adds r1, #0x4c
 	adds r0, r4, r1
-	bl func_0201e5f8
+	bl SplinePath_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -1889,7 +1889,7 @@ Obj02B_Ctor: @ 0x0205d988
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020113c4
+	bl ModelCollider_ResetMotion
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2041,11 +2041,11 @@ Obj09E_Ctor: @ 0x0205daa8
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_0201e5f8
+	bl SplinePath_Ctor
 	movs r0, #0x7e
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x7e
 	ldr r0, data_0205daf0 @ =0x02097854
 	lsls r1, r1, #2
@@ -2083,7 +2083,7 @@ Obj09D_Ctor: @ 0x0205dafc
 	str r0, [r5, #0x48]
 	adds r0, r5, #0
 	adds r0, #0x7c
-	bl func_0201e5f8
+	bl SplinePath_Ctor
 	movs r0, #0x93
 	lsls r0, r0, #2
 	adds r4, r5, r0
@@ -2093,7 +2093,7 @@ Obj09D_Ctor: @ 0x0205dafc
 	adds r6, r5, r0
 .L0205db22:
 	adds r0, r4, #0
-	bl func_0201943c
+	bl Collider_Ctor
 	str r7, [r4]
 	movs r0, #1
 	str r0, [r4, #0x34]
@@ -2103,7 +2103,7 @@ Obj09D_Ctor: @ 0x0205dafc
 	cmp r4, r6
 	blo .L0205db22
 	adds r0, r6, #0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0xd7
 	ldr r0, data_0205db84 @ =0x02097854
 	lsls r1, r1, #2
@@ -2118,7 +2118,7 @@ Obj09D_Ctor: @ 0x0205dafc
 	str r0, [r5, r1]
 	adds r1, #0x44
 	adds r0, r5, r1
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x3a
 	ldr r0, data_0205db84 @ =0x02097854
 	lsls r1, r1, #4
@@ -2180,11 +2180,11 @@ Obj0A7_Ctor: @ 0x0205dbbc
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x7c
-	bl func_0201e5f8
+	bl SplinePath_Ctor
 	movs r0, #0x56
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x56
 	ldr r0, data_0205dc04 @ =0x02097854
 	lsls r1, r1, #2
@@ -2238,7 +2238,7 @@ Obj0BB_Ctor: @ 0x0205dc2c
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xb4
-	bl func_0201e5f8
+	bl SplinePath_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0205dc48: @ 0x0205dc48
@@ -2262,7 +2262,7 @@ Obj0A0_Ctor: @ 0x0205dc50
 	movs r0, #0x19
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_020113c4
+	bl ModelCollider_ResetMotion
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2291,7 +2291,7 @@ Obj09F_Ctor: @ 0x0205dc88
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201e5f8
+	bl SplinePath_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2343,11 +2343,11 @@ Obj0A6_Ctor: @ 0x0205dcf0
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xcc
-	bl func_0201e5f8
+	bl SplinePath_Ctor
 	movs r0, #0x42
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x42
 	ldr r0, data_0205dd38 @ =0x02097854
 	lsls r1, r1, #2
@@ -2390,7 +2390,7 @@ Obj0D8_Ctor: @ 0x0205dd44
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020113c4
+	bl ModelCollider_ResetMotion
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2414,11 +2414,11 @@ Obj057_Ctor: @ 0x0205dd7c
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xcc
-	bl func_0201e5f8
+	bl SplinePath_Ctor
 	movs r0, #0x45
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x45
 	ldr r0, data_0205ddc4 @ =0x02097854
 	lsls r1, r1, #2
@@ -2501,7 +2501,7 @@ Obj0D5_Ctor: @ 0x0205de14
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020113c4
+	bl ModelCollider_ResetMotion
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2526,7 +2526,7 @@ Obj0B4_Ctor: @ 0x0205de4c
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ed14
+	bl ObjectManager_Ctor
 	movs r1, #0x96
 	lsls r1, r1, #2
 	movs r2, #0
@@ -2561,7 +2561,7 @@ Obj0AD_Ctor: @ 0x0205de90
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ed14
+	bl ObjectManager_Ctor
 	movs r1, #0x96
 	lsls r1, r1, #2
 	movs r2, #0
@@ -2578,7 +2578,7 @@ Obj0AD_Ctor: @ 0x0205de90
 	adds r1, #0x10
 	strh r2, [r4, r0]
 	adds r0, r4, r1
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x9a
 	ldr r0, data_0205def8 @ =0x0209781c
 	lsls r1, r1, #2
@@ -2623,15 +2623,15 @@ Obj048_Ctor: @ 0x0205df04
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020113c4
+	bl ModelCollider_ResetMotion
 	movs r0, #0xc3
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ed14
+	bl ObjectManager_Ctor
 	movs r0, #0xd1
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0xd1
 	ldr r0, data_0205df68 @ =0x02097854
 	lsls r1, r1, #2
@@ -2674,7 +2674,7 @@ Obj0BF_Ctor: @ 0x0205df74
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ed14
+	bl ObjectManager_Ctor
 	movs r1, #0x96
 	lsls r1, r1, #2
 	movs r2, #0
@@ -2691,11 +2691,11 @@ Obj0BF_Ctor: @ 0x0205df74
 	adds r1, #0x58
 	strh r2, [r4, r0]
 	adds r0, r4, r1
-	bl func_0201e5f8
+	bl SplinePath_Ctor
 	movs r0, #0xc3
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0xc3
 	ldr r0, data_0205dfe4 @ =0x0209781c
 	lsls r1, r1, #2
@@ -2750,11 +2750,11 @@ Obj05E_Ctor: @ 0x0205e00c
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0x78
-	bl func_0201e5f8
+	bl SplinePath_Ctor
 	movs r0, #0xb7
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0xb7
 	ldr r0, data_0205e05c @ =0x02097854
 	lsls r1, r1, #2
@@ -2840,7 +2840,7 @@ Obj061_Ctor: @ 0x0205e0b4
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xd4
-	bl func_0201943c
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205e144 @ =0x02097854
 	adds r0, #0xd4
@@ -2889,7 +2889,7 @@ Obj061_Ctor: @ 0x0205e0b4
 	movs r0, #0xf6
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ed14
+	bl ObjectManager_Ctor
 	adds r0, r4, #0
 	add sp, #4
 	pop {r3, r4, pc}
@@ -2938,7 +2938,7 @@ Obj0BC_Ctor: @ 0x0205e178
 	movs r0, #0xa7
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0xa7
 	ldr r0, data_0205e1c0 @ =0x02097854
 	lsls r1, r1, #2
@@ -2980,7 +2980,7 @@ Obj0E0_Ctor: @ 0x0205e1cc
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ed14
+	bl ObjectManager_Ctor
 	movs r1, #0
 	movs r0, #0x96
 	lsls r0, r0, #2
@@ -3015,7 +3015,7 @@ Obj0E0_Ctor: @ 0x0205e1cc
 	adds r1, #0x1a
 	adds r0, r4, r0
 	strh r2, [r4, r1]
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x9e
 	ldr r0, data_0205e268 @ =0x02097854
 	lsls r1, r1, #2
@@ -3030,7 +3030,7 @@ Obj0E0_Ctor: @ 0x0205e1cc
 	str r0, [r4, r1]
 	adds r1, #0x44
 	adds r0, r4, r1
-	bl func_0201e5f8
+	bl SplinePath_Ctor
 	adds r0, r4, #0
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -3079,7 +3079,7 @@ Obj05F_Ctor: @ 0x0205e290
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0200ed14
+	bl ObjectManager_Ctor
 	movs r1, #0x96
 	lsls r1, r1, #2
 	movs r2, #0
@@ -3123,7 +3123,7 @@ Obj0D9_Ctor: @ 0x0205e2e0
 	movs r0, #0x62
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020113c4
+	bl ModelCollider_ResetMotion
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -3147,7 +3147,7 @@ Obj074_Ctor: @ 0x0205e318
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xa8
-	bl func_0201943c
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205e35c @ =0x02097854
 	adds r0, #0xa8
@@ -3196,7 +3196,7 @@ Obj075_Ctor: @ 0x0205e368
 	str r1, [r0]
 	adds r0, r4, #0
 	adds r0, #0xc8
-	bl func_0201943c
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205e3c4 @ =0x02097854
 	adds r0, #0xc8
@@ -3312,7 +3312,7 @@ Obj0E3_Ctor: @ 0x0205e444
 	adds r6, r5, r0
 .L0205e462:
 	adds r0, r4, #0
-	bl func_0201943c
+	bl Collider_Ctor
 	str r7, [r4]
 	movs r0, #1
 	str r0, [r4, #0x34]
@@ -3322,7 +3322,7 @@ Obj0E3_Ctor: @ 0x0205e444
 	cmp r4, r6
 	blo .L0205e462
 	adds r0, r6, #0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0xba
 	ldr r0, data_0205e4c0 @ =0x02097854
 	lsls r1, r1, #2
@@ -3337,7 +3337,7 @@ Obj0E3_Ctor: @ 0x0205e444
 	str r0, [r5, r1]
 	adds r1, #0x44
 	adds r0, r5, r1
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0xcb
 	ldr r0, data_0205e4c0 @ =0x02097854
 	lsls r1, r1, #2
@@ -3376,7 +3376,7 @@ Obj0E4_Ctor: @ 0x0205e4d0
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x87
 	ldr r0, data_0205e530 @ =0x02097854
 	lsls r1, r1, #2
@@ -3391,7 +3391,7 @@ Obj0E4_Ctor: @ 0x0205e4d0
 	str r0, [r4, r1]
 	adds r1, #0x44
 	adds r0, r4, r1
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x26
 	ldr r0, data_0205e530 @ =0x02097854
 	lsls r1, r1, #4
@@ -3430,7 +3430,7 @@ Obj0E5_Ctor: @ 0x0205e53c
 	movs r0, #0x97
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x97
 	ldr r0, data_0205e57c @ =0x02097854
 	lsls r1, r1, #2
@@ -3469,7 +3469,7 @@ Obj0E2_Ctor: @ 0x0205e588
 	movs r0, #0x87
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x87
 	ldr r0, data_0205e5c8 @ =0x02097854
 	lsls r1, r1, #2
@@ -3508,7 +3508,7 @@ Obj0DE_Ctor: @ 0x0205e5d4
 	movs r0, #0x86
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x86
 	ldr r0, data_0205e614 @ =0x02097854
 	lsls r1, r1, #2
@@ -3547,7 +3547,7 @@ Obj0DF_Ctor: @ 0x0205e620
 	movs r0, #0x8e
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x8e
 	ldr r0, data_0205e680 @ =0x02097854
 	lsls r1, r1, #2
@@ -3562,7 +3562,7 @@ Obj0DF_Ctor: @ 0x0205e620
 	str r0, [r4, r1]
 	adds r1, #0x44
 	adds r0, r4, r1
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x9f
 	ldr r0, data_0205e680 @ =0x02097854
 	lsls r1, r1, #2
@@ -3653,7 +3653,7 @@ Obj155_Ctor: @ 0x0205e6e4
 	bl SpriteList_Init
 	adds r0, r4, #0
 	adds r0, #0x84
-	bl func_02004d78
+	bl BgScreen_Ctor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0205e710: @ 0x0205e710
@@ -3672,7 +3672,7 @@ Obj156_Ctor: @ 0x0205e718
 	str r1, [r0]
 	adds r0, r4, #0
 	adds r0, #0xac
-	bl func_0201943c
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_0205e778 @ =0x02097854
 	adds r0, #0xac
@@ -3740,11 +3740,11 @@ Obj0B2_Ctor: @ 0x0205e79c
 	movs r0, #0x22
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl func_0201e5f8
+	bl SplinePath_Ctor
 	movs r0, #0xbf
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0xbf
 	ldr r0, data_0205e7e4 @ =0x02097854
 	lsls r1, r1, #2
@@ -3782,7 +3782,7 @@ Obj158_Ctor: @ 0x0205e7f0
 	movs r0, #1
 	lsls r0, r0, #8
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #1
 	ldr r0, data_0205e830 @ =0x02097854
 	lsls r1, r1, #8
@@ -3863,7 +3863,7 @@ Obj0E6_Ctor: @ 0x0205e880
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020113c4
+	bl ModelCollider_ResetMotion
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -3892,7 +3892,7 @@ Obj0DB_Ctor: @ 0x0205e8b8
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_0201943c
+	bl Collider_Ctor
 	movs r1, #0x61
 	ldr r0, data_0205e908 @ =0x0209781c
 	lsls r1, r1, #2
@@ -4045,8 +4045,8 @@ Obj152Base_Vfunc24: @ 0x0205e9d8
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_0205e9dc
-func_0205e9dc: @ 0x0205e9dc
+	thumb_func_start Obj047Collider_CallOwnerVfunc14
+Obj047Collider_CallOwnerVfunc14: @ 0x0205e9dc
 	push {r3, lr}
 	ldr r0, [r0, #0x44]
 	ldr r2, [r0]
@@ -4054,8 +4054,8 @@ func_0205e9dc: @ 0x0205e9dc
 	blx r2
 	pop {r3, pc}
 
-	thumb_func_start Obj047_Callback1
-Obj047_Callback1: @ 0x0205e9e8
+	thumb_func_start Obj047Collider_CallOwnerVfunc10
+Obj047Collider_CallOwnerVfunc10: @ 0x0205e9e8
 	push {r3, lr}
 	adds r3, r0, #0
 	ldr r0, [r3, #0x44]
@@ -4067,8 +4067,8 @@ Obj047_Callback1: @ 0x0205e9e8
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205e9fc
-func_0205e9fc: @ 0x0205e9fc
+	thumb_func_start CylinderCollider_CallOwnerVfunc14
+CylinderCollider_CallOwnerVfunc14: @ 0x0205e9fc
 	push {r3, lr}
 	ldr r0, [r0, #0x44]
 	ldr r2, [r0]
@@ -4076,8 +4076,8 @@ func_0205e9fc: @ 0x0205e9fc
 	blx r2
 	pop {r3, pc}
 
-	thumb_func_start func_0205ea08
-func_0205ea08: @ 0x0205ea08
+	thumb_func_start CylinderCollider_CallOwnerVfunc10
+CylinderCollider_CallOwnerVfunc10: @ 0x0205ea08
 	push {r3, lr}
 	adds r3, r0, #0
 	ldr r0, [r3, #0x44]
@@ -4110,14 +4110,14 @@ Placement_GetRecordSize: @ 0x0205ea30
 data_0205ea38: @ 0x0205ea38
 	.word data_0208f320
 
-	thumb_func_start func_0205ea3c
-func_0205ea3c: @ 0x0205ea3c
+	thumb_func_start Cutscene_CreateActor
+Cutscene_CreateActor: @ 0x0205ea3c
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #0x2f
 	adds r4, r1, #0
 	adds r6, r2, #0
-	bl func_020200bc
+	bl Heap_TagStub
 	ldr r0, data_0205eab8 @ =0x00000e28
 	cmp r4, r0
 	beq .L0205ea8e
@@ -4147,7 +4147,7 @@ func_0205ea3c: @ 0x0205ea3c
 	adds r1, r5, #0
 	adds r2, r4, #0
 	adds r3, r6, #0
-	bl func_0201a9ac
+	bl CutModel_Ctor
 	pop {r4, r5, r6, pc}
 .L0205ea8e:
 	movs r0, #8
@@ -4166,7 +4166,7 @@ func_0205ea3c: @ 0x0205ea3c
 	adds r1, r5, #0
 	adds r2, r4, #0
 	adds r3, r6, #0
-	bl func_0201a9ac
+	bl CutModel_Ctor
 .L0205eab6:
 	pop {r4, r5, r6, pc}
 data_0205eab8: @ 0x0205eab8
@@ -4174,14 +4174,14 @@ data_0205eab8: @ 0x0205eab8
 data_0205eabc: @ 0x0205eabc
 	.word 0x027e0bbc
 
-	thumb_func_start func_0205eac0
-func_0205eac0: @ 0x0205eac0
+	thumb_func_start Cutscene_CreateProp
+Cutscene_CreateProp: @ 0x0205eac0
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	movs r0, #0x2f
 	adds r6, r1, #0
 	adds r4, r2, #0
-	bl func_020200bc
+	bl Heap_TagStub
 	ldr r0, data_0205eb4c @ =0x000010a1
 	cmp r4, r0
 	bne .L0205eaf6
@@ -4239,7 +4239,7 @@ func_0205eac0: @ 0x0205eac0
 	adds r1, r5, #0
 	adds r2, r6, #0
 	adds r3, r4, #0
-	bl func_0201a828
+	bl ModelProp_Ctor2
 .L0205eb4a:
 	pop {r4, r5, r6, pc}
 data_0205eb4c: @ 0x0205eb4c
@@ -4251,23 +4251,23 @@ data_0205eb54: @ 0x0205eb54
 data_0205eb58: @ 0x0205eb58
 	.word 0x00000f54
 
-	thumb_func_start func_0205eb5c
-func_0205eb5c: @ 0x0205eb5c
+	thumb_func_start VisTest_Stub
+VisTest_Stub: @ 0x0205eb5c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205eb60
-func_0205eb60: @ 0x0205eb60
+	thumb_func_start VisTest_Always
+VisTest_Always: @ 0x0205eb60
 	movs r0, #1
 	bx lr
 
-	thumb_func_start func_0205eb64
-func_0205eb64: @ 0x0205eb64
+	thumb_func_start VisTest_Never
+VisTest_Never: @ 0x0205eb64
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_0205eb68
-func_0205eb68: @ 0x0205eb68
+	thumb_func_start VisTest_Dispatch
+VisTest_Dispatch: @ 0x0205eb68
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -4281,8 +4281,8 @@ func_0205eb68: @ 0x0205eb68
 data_0205eb7c: @ 0x0205eb7c
 	.word data_0209fecc
 
-	thumb_func_start func_0205eb80
-func_0205eb80: @ 0x0205eb80
+	thumb_func_start Error_OnWmDisabled
+Error_OnWmDisabled: @ 0x0205eb80
 	ldr r0, data_0205eb88 @ =0x020d5818
 	movs r1, #0
 	strb r1, [r0]
@@ -4417,7 +4417,7 @@ Error_Communication: @ 0x0205eb8c
 data_0205ec90: @ 0x0205ec90
 	.word 0x020d5818
 data_0205ec94: @ 0x0205ec94
-	.word func_0205eb80
+	.word Error_OnWmDisabled
 data_0205ec98: @ 0x0205ec98
 	.word 0x020d3570
 data_0205ec9c: @ 0x0205ec9c
@@ -4445,8 +4445,8 @@ data_0205ecc4: @ 0x0205ecc4
 data_0205ecc8: @ 0x0205ecc8
 	.word data_0209ffc4
 
-	thumb_func_start func_0205eccc
-func_0205eccc: @ 0x0205eccc
+	thumb_func_start DownloadPlay_JoinParent
+DownloadPlay_JoinParent: @ 0x0205eccc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x12c
 	movs r1, #0x1e
@@ -4464,7 +4464,7 @@ func_0205eccc: @ 0x0205eccc
 .L0205ecee:
 	ldr r1, data_0205edfc @ =0x027e0bc0
 	str r0, [r1]
-	bl func_020200c0
+	bl Heap_LockBlock
 	ldr r0, data_0205edfc @ =0x027e0bc0
 	ldr r2, data_0205ee00 @ =0x0205ee15
 	ldr r0, [r0]
@@ -4490,7 +4490,7 @@ func_0205eccc: @ 0x0205eccc
 .L0205ed26:
 	lsls r0, r5, #1
 	ldrh r0, [r4, r0]
-	bl func_020163b4
+	bl WChar_ToUpper
 	lsls r1, r5, #1
 	strh r0, [r6, r1]
 	adds3 r5, r5, 1
@@ -4502,69 +4502,69 @@ func_0205eccc: @ 0x0205eccc
 	movs r2, #0
 	add r0, sp, #4
 	strh r2, [r0, r1]
-	bl func_02009488
-	bl func_0200b904
+	bl Net_SetLocalPlayerName
+	bl NetSession_Setup
 	movs r0, #1
-	bl func_0200be2c
+	bl NetSession_SetDisconnectIsError
 	ldr r4, data_0205edfc @ =0x027e0bc0
 	b .L0205ed68
 .L0205ed54:
 	ldr r0, [r4]
-	bl func_0200d064
+	bl LinkManager_DispatchReceived
 	ldr r0, [r4]
-	bl func_0200d134
-	bl func_02009340
+	bl LinkManager_UpdateSend
+	bl Net_Update
 	bl OS_WaitVBlankIntr
 .L0205ed68:
-	bl func_02009378
+	bl Net_IsIdle
 	cmp r0, #0
 	beq .L0205ed54
 	add r0, sp, #0x6c
-	bl func_0200959c
+	bl Net_JoinHost
 	ldr r4, data_0205edfc @ =0x027e0bc0
 	b .L0205ed8e
 .L0205ed7a:
 	ldr r0, [r4]
-	bl func_0200d064
+	bl LinkManager_DispatchReceived
 	ldr r0, [r4]
-	bl func_0200d134
-	bl func_02009340
+	bl LinkManager_UpdateSend
+	bl Net_Update
 	bl OS_WaitVBlankIntr
 .L0205ed8e:
-	bl func_020093b8
+	bl Net_IsClient
 	cmp r0, #0
 	beq .L0205ed7a
-	bl func_020095e4
+	bl DataTransfer_Begin
 	ldr r1, data_0205ee08 @ =0x0200e109
 	movs r0, #1
-	bl func_02009a34
+	bl DataTransfer_SetAllocCallback
 	ldr r1, data_0205ee08 @ =0x0200e109
 	movs r0, #3
-	bl func_02009a34
+	bl DataTransfer_SetAllocCallback
 	ldr r1, data_0205ee0c @ =0x0200e0d5
 	movs r0, #1
-	bl func_02009a28
+	bl DataTransfer_SetDoneCallback
 	ldr r1, data_0205ee0c @ =0x0200e0d5
 	movs r0, #3
-	bl func_02009a28
+	bl DataTransfer_SetDoneCallback
 	ldr r4, data_0205ee10 @ =0x020d581c
 	ldr r5, data_0205edfc @ =0x027e0bc0
 	b .L0205edd4
 .L0205edc0:
 	ldr r0, [r5]
-	bl func_0200d064
+	bl LinkManager_DispatchReceived
 	ldr r0, [r5]
-	bl func_0200d134
-	bl func_02009340
+	bl LinkManager_UpdateSend
+	bl Net_Update
 	bl OS_WaitVBlankIntr
 .L0205edd4:
-	bl func_02009700
+	bl DataTransfer_GetDoneCount
 	cmp r0, #2
 	blt .L0205edc0
 	ldrb r0, [r4]
 	cmp r0, #0
 	beq .L0205edc0
-	bl func_0200932c
+	bl Net_Shutdown
 	ldr r0, data_0205edfc @ =0x027e0bc0
 	ldr r2, data_0205ee00 @ =0x0205ee15
 	ldr r0, [r0]
@@ -4578,18 +4578,18 @@ data_0205edf8: @ 0x0205edf8
 data_0205edfc: @ 0x0205edfc
 	.word 0x027e0bc0
 data_0205ee00: @ 0x0205ee00
-	.word func_0205ee14
+	.word DownloadPlay_OnStartMessage
 data_0205ee04: @ 0x0205ee04
 	.word 0x027e0b70
 data_0205ee08: @ 0x0205ee08
-	.word func_0200e108
+	.word AssetShare_GetRecvBuffer
 data_0205ee0c: @ 0x0205ee0c
-	.word func_0200e0d4
+	.word AssetShare_OnReceived
 data_0205ee10: @ 0x0205ee10
 	.word 0x020d581c
 
-	thumb_func_start func_0205ee14
-func_0205ee14: @ 0x0205ee14
+	thumb_func_start DownloadPlay_OnStartMessage
+DownloadPlay_OnStartMessage: @ 0x0205ee14
 	push {r4, lr}
 	ldr r0, data_0205ee54 @ =0x020d581c
 	adds r4, r1, #0
@@ -4638,8 +4638,8 @@ data_0205ee6c: @ 0x0205ee6c
 data_0205ee70: @ 0x0205ee70
 	.word 0x020d3570
 
-	arm_func_start func_0205ee74
-func_0205ee74: @ 0x0205ee74
+	arm_func_start Collision_FilterExclude20500
+Collision_FilterExclude20500: @ 0x0205ee74
 	ldr r1, data_0205ee88 @ =0x00020500
 	ands r0, r0, r1
 	moveq r0, #1
@@ -4649,15 +4649,15 @@ data_0205ee88: @ 0x0205ee88
 	.word 0x00020500, 0xe2100c01, 0x03a00001, 0x13a00000
 	.word 0xe12fff1e
 
-	arm_func_start func_0205ee9c
-func_0205ee9c: @ 0x0205ee9c
+	arm_func_start Collision_FilterRequire4
+Collision_FilterRequire4: @ 0x0205ee9c
 	ands r0, r0, #4
 	movne r0, #1
 	bx lr
 	.word 0xe2100b01, 0x13a00001, 0xe12fff1e
 
-	arm_func_start func_0205eeb4
-func_0205eeb4: @ 0x0205eeb4
+	arm_func_start Collision_FilterExclude20100
+Collision_FilterExclude20100: @ 0x0205eeb4
 	ldr r1, data_0205eec8 @ =0x00020100
 	ands r0, r0, r1
 	moveq r0, #1
@@ -4666,21 +4666,21 @@ func_0205eeb4: @ 0x0205eeb4
 data_0205eec8: @ 0x0205eec8
 	.word 0x00020100
 
-	arm_func_start func_0205eecc
-func_0205eecc: @ 0x0205eecc
+	arm_func_start Collision_FilterRequire400Obj088
+Collision_FilterRequire400Obj088: @ 0x0205eecc
 	ands r0, r0, #0x400
 	movne r0, #1
 	bx lr
 
-	arm_func_start func_0205eed8
-func_0205eed8: @ 0x0205eed8
+	arm_func_start Collision_FilterRequire400OilSlick
+Collision_FilterRequire400OilSlick: @ 0x0205eed8
 	ands r0, r0, #0x400
 	movne r0, #1
 	bx lr
 	.word 0xe2100c01, 0x03a00001, 0x13a00000, 0xe12fff1e
 
-	arm_func_start func_0205eef4
-func_0205eef4: @ 0x0205eef4
+	arm_func_start Collision_FilterExclude100Obj044
+Collision_FilterExclude100Obj044: @ 0x0205eef4
 	ands r0, r0, #0x100
 	moveq r0, #1
 	movne r0, #0
@@ -4690,8 +4690,8 @@ func_0205eef4: @ 0x0205eef4
 	.word 0xe12fff1e, 0x00040100, 0xe2100f42, 0x03a00001
 	.word 0x13a00000, 0xe12fff1e
 
-	thumb_func_start func_0205ef3c
-func_0205ef3c: @ 0x0205ef3c
+	thumb_func_start SaveRecord_GetTypeSize
+SaveRecord_GetTypeSize: @ 0x0205ef3c
 	cmp r0, #8
 	bhi .L0205ef80
 	adds r0, r0, r0
@@ -4743,8 +4743,8 @@ data_0205ef88: @ 0x0205ef88
 data_0205ef8c: @ 0x0205ef8c
 	.word 0x00000dcc
 
-	thumb_func_start func_0205ef90
-func_0205ef90: @ 0x0205ef90
+	thumb_func_start SaveDir_HasRoom
+SaveDir_HasRoom: @ 0x0205ef90
 	push {r4, lr}
 	movs r4, #1
 	cmp r0, #6
@@ -4764,49 +4764,49 @@ func_0205ef90: @ 0x0205ef90
 	.short 0x0020 @ case 6 -> .L0205efc6
 .L0205efb2:
 	adds r0, r4, #0
-	bl func_0205f1e0
+	bl SaveDir_LoadChecked
 	ldr r1, [r0, #8]
 	cmp r1, #6
 	blo .L0205efc0
 	movs r4, #0
 .L0205efc0:
-	bl func_02003900
+	bl SaveDir_Free
 	b .L0205f000
 .L0205efc6:
 	movs r0, #6
-	bl func_0205f1e0
+	bl SaveDir_LoadChecked
 	ldr r1, [r0, #8]
 	cmp r1, #6
 	blo .L0205efd4
 	movs r4, #0
 .L0205efd4:
-	bl func_02003900
+	bl SaveDir_Free
 	b .L0205f000
 .L0205efda:
 	movs r0, #4
-	bl func_0205f1e0
+	bl SaveDir_LoadChecked
 	ldr r1, [r0, #8]
 	cmp r1, #0x1e
 	blo .L0205efe8
 	movs r4, #0
 .L0205efe8:
-	bl func_02003900
+	bl SaveDir_Free
 	b .L0205f000
 .L0205efee:
 	movs r0, #5
-	bl func_0205f1e0
+	bl SaveDir_LoadChecked
 	ldr r1, [r0, #8]
 	cmp r1, #0x1e
 	blo .L0205effc
 	movs r4, #0
 .L0205effc:
-	bl func_02003900
+	bl SaveDir_Free
 .L0205f000:
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_0205f004
-func_0205f004: @ 0x0205f004
+	thumb_func_start SaveRecord_Decode
+SaveRecord_Decode: @ 0x0205f004
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0xc
 	adds r5, r1, #0
@@ -4819,9 +4819,9 @@ func_0205f004: @ 0x0205f004
 	b .L0205f06e
 .L0205f018:
 	adds r0, r5, #0
-	bl func_0201c5f8
+	bl SoundClip_Unpack
 	adds r6, r0, #0
-	bl func_0201c4cc
+	bl SoundClip_GetTotalSize
 	adds r2, r0, #0
 	adds r0, r6, #0
 	adds r1, r4, #0
@@ -4829,10 +4829,10 @@ func_0205f004: @ 0x0205f004
 	adds r0, r6, #0
 	bl Heap_Free
 	adds r0, r5, #0
-	bl func_0200364c
+	bl SaveRecord_GetHeader
 	bl Heap_Free
 	adds r0, r6, #0
-	bl func_0201c4cc
+	bl SoundClip_GetTotalSize
 	add sp, #0xc
 	pop {r3, r4, r5, r6, pc}
 .L0205f048:
@@ -4842,7 +4842,7 @@ func_0205f004: @ 0x0205f004
 	adds r0, r5, #0
 	adds r2, r1, #0
 	add r3, sp, #8
-	bl func_0201b528
+	bl Image_Build4bpp
 	ldr r0, [sp, #8]
 	ldr r2, [sp, #4]
 	adds r1, r4, #0
@@ -4862,8 +4862,8 @@ func_0205f004: @ 0x0205f004
 	pop {r3, r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205f080
-func_0205f080: @ 0x0205f080
+	thumb_func_start Player_GetCustomAssetId
+Player_GetCustomAssetId: @ 0x0205f080
 	cmp r0, #7
 	bhi .L0205f0c2
 	adds r0, r0, r0
@@ -4924,8 +4924,8 @@ data_0205f0dc: @ 0x0205f0dc
 data_0205f0e0: @ 0x0205f0e0
 	.word 0x00001179
 
-	thumb_func_start func_0205f0e4
-func_0205f0e4: @ 0x0205f0e4
+	thumb_func_start GhostSlot_GetAssetId
+GhostSlot_GetAssetId: @ 0x0205f0e4
 	cmp r0, #4
 	bhi .L0205f112
 	adds r0, r0, r0
@@ -4969,157 +4969,157 @@ data_0205f124: @ 0x0205f124
 data_0205f128: @ 0x0205f128
 	.word 0x0000111f
 
-	thumb_func_start func_0205f12c
-func_0205f12c: @ 0x0205f12c
+	thumb_func_start SaveFS_MountChecked
+SaveFS_MountChecked: @ 0x0205f12c
 	push {r3, lr}
-	bl func_02003008
+	bl SaveFS_Mount
 	cmp r0, #0
 	bne .L0205f13a
-	bl func_0205f21c
+	bl SaveFS_HandleError
 .L0205f13a:
 	pop {r3, pc}
 
-	thumb_func_start func_0205f13c
-func_0205f13c: @ 0x0205f13c
+	thumb_func_start SaveFS_EraseAllChecked
+SaveFS_EraseAllChecked: @ 0x0205f13c
 	push {r3, lr}
-	bl func_02003bb4
+	bl SaveFS_EraseAll
 	cmp r0, #0
 	bne .L0205f14a
-	bl func_0205f21c
+	bl SaveFS_HandleError
 .L0205f14a:
 	pop {r3, pc}
 
-	thumb_func_start func_0205f14c
-func_0205f14c: @ 0x0205f14c
+	thumb_func_start thunk_SaveFS_EraseAll
+thunk_SaveFS_EraseAll: @ 0x0205f14c
 	ldr r3, data_0205f150 @ =0x02003bb5
 	bx r3
 data_0205f150: @ 0x0205f150
-	.word func_02003bb4
+	.word SaveFS_EraseAll
 
-	thumb_func_start func_0205f154
-func_0205f154: @ 0x0205f154
+	thumb_func_start SaveFS_ReturnTrueChecked
+SaveFS_ReturnTrueChecked: @ 0x0205f154
 	push {r3, lr}
-	bl func_02003274
+	bl SaveFS_ReturnTrue
 	cmp r0, #0
 	bne .L0205f162
-	bl func_0205f21c
+	bl SaveFS_HandleError
 .L0205f162:
 	movs r0, #1
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205f168
-func_0205f168: @ 0x0205f168
+	thumb_func_start SaveFS_BeginWriteRecordChecked
+SaveFS_BeginWriteRecordChecked: @ 0x0205f168
 	push {r4, lr}
-	bl func_02003278
+	bl SaveFS_BeginWriteRecord
 	adds r4, r0, #0
 	bne .L0205f176
-	bl func_0205f21c
+	bl SaveFS_HandleError
 .L0205f176:
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205f17c
-func_0205f17c: @ 0x0205f17c
+	thumb_func_start SaveJob_UpdateChecked
+SaveJob_UpdateChecked: @ 0x0205f17c
 	push {r3, lr}
-	bl func_020034c8
+	bl SaveJob_Update
 	cmp r0, #0
 	bne .L0205f18a
-	bl func_0205f21c
+	bl SaveFS_HandleError
 .L0205f18a:
 	movs r0, #1
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205f190
-func_0205f190: @ 0x0205f190
+	thumb_func_start SaveFS_BeginDeleteRecordChecked
+SaveFS_BeginDeleteRecordChecked: @ 0x0205f190
 	push {r4, lr}
-	bl func_020035c4
+	bl SaveFS_BeginDeleteRecord
 	adds r4, r0, #0
 	bne .L0205f19e
-	bl func_0205f21c
+	bl SaveFS_HandleError
 .L0205f19e:
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205f1a4
-func_0205f1a4: @ 0x0205f1a4
+	thumb_func_start SaveJob_PollChecked
+SaveJob_PollChecked: @ 0x0205f1a4
 	push {r3, lr}
-	bl func_02003644
+	bl thunk_SaveJob_Update
 	cmp r0, #0
 	bne .L0205f1b2
-	bl func_0205f21c
+	bl SaveFS_HandleError
 .L0205f1b2:
 	movs r0, #1
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205f1b8
-func_0205f1b8: @ 0x0205f1b8
+	thumb_func_start SaveFS_ReadAtChecked
+SaveFS_ReadAtChecked: @ 0x0205f1b8
 	push {r4, lr}
-	bl func_02003650
+	bl SaveFS_ReadAt
 	adds r4, r0, #0
 	bne .L0205f1c6
-	bl func_0205f21c
+	bl SaveFS_HandleError
 .L0205f1c6:
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205f1cc
-func_0205f1cc: @ 0x0205f1cc
+	thumb_func_start SaveRecord_PackChecked
+SaveRecord_PackChecked: @ 0x0205f1cc
 	push {r4, lr}
-	bl func_020036c8
+	bl SaveRecord_Pack
 	adds r4, r0, #0
 	bne .L0205f1da
-	bl func_0205f21c
+	bl SaveFS_HandleError
 .L0205f1da:
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205f1e0
-func_0205f1e0: @ 0x0205f1e0
+	thumb_func_start SaveDir_LoadChecked
+SaveDir_LoadChecked: @ 0x0205f1e0
 	push {r4, lr}
-	bl func_020037c8
+	bl SaveDir_Load
 	adds r4, r0, #0
 	bne .L0205f1ee
-	bl func_0205f21c
+	bl SaveFS_HandleError
 .L0205f1ee:
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205f1f4
-func_0205f1f4: @ 0x0205f1f4
+	thumb_func_start SaveFS_FindFreeSlotChecked
+SaveFS_FindFreeSlotChecked: @ 0x0205f1f4
 	push {r4, lr}
-	bl func_02003890
+	bl SaveFS_FindFreeSlot
 	adds r4, r0, #0
 	bne .L0205f202
-	bl func_0205f21c
+	bl SaveFS_HandleError
 .L0205f202:
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205f208
-func_0205f208: @ 0x0205f208
+	thumb_func_start SaveDir_ReadRecordChecked
+SaveDir_ReadRecordChecked: @ 0x0205f208
 	push {r4, lr}
-	bl func_02003ce4
+	bl SaveDir_ReadRecord
 	adds r4, r0, #0
 	bne .L0205f216
-	bl func_0205f21c
+	bl SaveFS_HandleError
 .L0205f216:
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205f21c
-func_0205f21c: @ 0x0205f21c
+	thumb_func_start SaveFS_HandleError
+SaveFS_HandleError: @ 0x0205f21c
 	push {r3, r4, r5, lr}
-	bl func_02003268
+	bl SaveFS_GetStatus
 	cmp r0, #0xd
 	bhi .L0205f2a6
 	adds r1, r0, r0
@@ -5148,19 +5148,19 @@ func_0205f21c: @ 0x0205f21c
 .L0205f254:
 	ldr r0, data_0205f2a8 @ =0x020a0fc0
 	ldr r0, [r0, #0x2c]
-	bl func_0205f1e0
+	bl SaveDir_LoadChecked
 	ldr r1, [r0, #0xc]
 	ldr r0, data_0205f2a8 @ =0x020a0fc0
 	ldr r0, [r0, #0x30]
 	lsls r0, r0, #5
 	adds r0, r1, r0
-	bl func_0205f190
+	bl SaveFS_BeginDeleteRecordChecked
 	ldr r5, data_0205f2a8 @ =0x020a0fc0
 	str r0, [sp]
 	add r4, sp, #0
 .L0205f270:
 	adds r0, r4, #0
-	bl func_0205f1a4
+	bl SaveJob_PollChecked
 	cmp r0, #0
 	beq .L0205f286
 	ldr r0, [r5, #0xc]
@@ -5169,16 +5169,16 @@ func_0205f21c: @ 0x0205f21c
 	bl Error_SaveCorrupt
 	pop {r3, r4, r5, pc}
 .L0205f286:
-	bl func_0205f14c
+	bl thunk_SaveFS_EraseAll
 	bl Error_SaveCorrupt
 	pop {r3, r4, r5, pc}
 .L0205f290:
 	subs r0, #0xa
-	bl func_02040d74
+	bl Save_RequestDeleteGameSlot
 	movs r4, #0
 .L0205f298:
 	adds r0, r4, #0
-	bl func_02040b7c
+	bl Save_Update
 	cmp r0, #0
 	beq .L0205f298
 	bl Error_SaveCorrupt
@@ -5612,7 +5612,7 @@ Error_SaveCorrupt: @ 0x0205f420
 	ands r0, r1
 	asrs r0, r0, #0xf
 	beq .L0205f654
-	bl func_02040d08
+	bl Save_IsBusy
 	cmp r0, #0
 	beq .L0205f648
 	b .L0205f524
@@ -5720,7 +5720,7 @@ Obj0E6_Dtor: @ 0x0205f700
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020117c8
+	bl ModelCollider_Release
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -5741,7 +5741,7 @@ Obj0E6_DeletingDtor: @ 0x0205f728
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020117c8
+	bl ModelCollider_Release
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -5766,7 +5766,7 @@ Obj0E6_Init: @ 0x0205f758
 	lsls r0, r0, #2
 	ldr r1, data_0205f7d8 @ =0x00001418
 	adds r0, r4, r0
-	bl func_020113dc
+	bl ModelCollider_Init
 	ldr r0, [r4, #0x14]
 	ldr r0, [r0, #0x14]
 	str r0, [r4, #0x3c]
@@ -5821,8 +5821,8 @@ Obj0E6_Init: @ 0x0205f758
 data_0205f7d8: @ 0x0205f7d8
 	.word 0x00001418
 
-	thumb_func_start func_0205f7dc
-func_0205f7dc: @ 0x0205f7dc
+	thumb_func_start Obj0E6_CheckShock
+Obj0E6_CheckShock: @ 0x0205f7dc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_0205f864 @ =0x000002c2
@@ -5876,7 +5876,7 @@ func_0205f7dc: @ 0x0205f7dc
 	bl Obj0F9_AttachObj159
 	ldr r0, data_0205f870 @ =0x0000019a
 	movs r1, #1
-	bl func_02019efc
+	bl Rumble_PlayHit
 	ldr r0, data_0205f874 @ =0x027e0be0
 	ldr r1, data_0205f878 @ =0x0000010e
 	ldr r0, [r0]
@@ -5903,8 +5903,8 @@ data_0205f874: @ 0x0205f874
 data_0205f878: @ 0x0205f878
 	.word 0x0000010e
 
-	thumb_func_start func_0205f87c
-func_0205f87c: @ 0x0205f87c
+	thumb_func_start Obj0E6_UpdateSound
+Obj0E6_UpdateSound: @ 0x0205f87c
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5948,7 +5948,7 @@ func_0205f87c: @ 0x0205f87c
 	adds r1, #0x20
 	adds r2, #0x10
 	lsls r3, r3, #0xc
-	bl func_0201e5a4
+	bl Sound_AttenuateByDistance
 	adds r1, r0, #0
 .L0205f8d0:
 	ldr r0, data_0205f928 @ =0x00000143
@@ -5969,7 +5969,7 @@ func_0205f87c: @ 0x0205f87c
 	str r0, [r4, r1]
 	pop {r3, r4, pc}
 .L0205f8f4:
-	bl func_0201e0c8
+	bl Sound_SetVolume
 	add sp, #4
 	pop {r3, r4, pc}
 .L0205f8fc:
@@ -6001,9 +6001,9 @@ data_0205f928: @ 0x0205f928
 Obj0E6_Update: @ 0x0205f92c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0205f87c
+	bl Obj0E6_UpdateSound
 	adds r0, r4, #0
-	bl func_0205f7dc
+	bl Obj0E6_CheckShock
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r1, r4, #0
@@ -6013,7 +6013,7 @@ Obj0E6_Update: @ 0x0205f92c
 	adds r1, #0x2c
 	adds r2, #0x38
 	adds r3, #0x20
-	bl func_020117fc
+	bl ModelCollider_Update
 	ldr r0, data_0205f958 @ =0x000002c2
 	movs r1, #0
 	strb r1, [r4, r0]
@@ -6127,8 +6127,8 @@ Obj159_Update: @ 0x0205f9e8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205fa24
-func_0205fa24: @ 0x0205fa24
+	thumb_func_start Obj159_InitParticle
+Obj159_InitParticle: @ 0x0205fa24
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -6239,8 +6239,8 @@ data_0205fb00: @ 0x0205fb00
 data_0205fb04: @ 0x0205fb04
 	.word 0x027e0c10
 
-	thumb_func_start func_0205fb08
-func_0205fb08: @ 0x0205fb08
+	thumb_func_start Obj159_UpdateParticle
+Obj159_UpdateParticle: @ 0x0205fb08
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r0, #0
 	adds r5, r1, #0
@@ -7032,10 +7032,10 @@ DWCi_Acc_IsDirty: @ 0x0206008c
 	ldr r3, data_02060090 @ =0x02060095
 	bx r3
 data_02060090: @ 0x02060090
-	.word func_02060094
+	.word DWCi_Acc_ClearDirtyFlag
 
-	thumb_func_start func_02060094
-func_02060094: @ 0x02060094
+	thumb_func_start DWCi_Acc_ClearDirtyFlag
+DWCi_Acc_ClearDirtyFlag: @ 0x02060094
 	push {r4, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1fc

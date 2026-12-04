@@ -250,7 +250,7 @@ Bounds_IsInFrustum: @ 0x01ffc3e4
 	str r7, [sp, #0x80]
 	str lr, [sp, #0x84]
 	str ip, [sp, #0x88]
-	bl func_02010de4
+	bl Mtx44_Concat
 	add r0, sp, #0xc
 	bl Clip_GetCommonOutcode4
 	movs r4, r0
@@ -285,7 +285,7 @@ Bounds_IsInFrustum: @ 0x01ffc3e4
 	adc r3, r3, #0
 	lsr r2, r2, #0xc
 	orr r2, r2, r3, lsl #20
-	bl func_020110c4
+	bl Vec4x4_AddVec
 	add r0, sp, #0xc
 	bl Clip_GetCommonOutcode4
 	and r4, r4, r0
@@ -382,14 +382,14 @@ G3B_Vtx: @ 0x01ffc61c
 	orr r2, r1, r2, lsl #16
 	and r3, r3, lr, lsr #16
 	mov r1, #0x23
-	blx func_02012824
+	blx G3BS_Direct2
 	pop {r0, lr}
 	mov r1, #2
 	b .L01ffc644
 .L01ffc644:
 	ldr ip, [pc]
 	bx ip
-	.word func_02012838
+	.word G3B_UpdateGXDLInfo
 
 	arm_func_start G3C_VtxXY
 G3C_VtxXY: @ 0x01ffc650
@@ -410,7 +410,7 @@ G3B_VtxXY: @ 0x01ffc674
 	and r1, r1, lr, lsr #16
 	orr r2, r1, r2, lsl #16
 	mov r1, #0x25
-	blx func_02012848
+	blx G3BS_Direct1
 	pop {r0, lr}
 	mov r1, #1
 	b .L01ffc644
@@ -1107,8 +1107,8 @@ data_01ffcc38: @ 0x01ffcc38
 data_01ffcc3c: @ 0x01ffcc3c
 	.word 0x020cfab6
 
-	arm_func_start World_CollectVisibleBounds
-World_CollectVisibleBounds: @ 0x01ffcc40
+	arm_func_start WorldView_CollectVisibleBounds
+WorldView_CollectVisibleBounds: @ 0x01ffcc40
 	push {r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x80
 	mov r8, r0
@@ -1122,7 +1122,7 @@ World_CollectVisibleBounds: @ 0x01ffcc40
 	add r0, sp, #0x40
 	add r2, sp, #0
 	add r1, r8, #0x60
-	bl func_02010de4
+	bl Mtx44_Concat
 	ldr r5, [r8, #0x48]
 	cmp r5, #0
 	addeq sp, sp, #0x80
@@ -1147,7 +1147,7 @@ World_CollectVisibleBounds: @ 0x01ffcc40
 	beq .L01ffccdc
 	mov r0, r8
 	mov r1, r5
-	bl World_IsBoundsHidden
+	bl WorldView_IsBoundsHidden
 	cmp r0, #0
 	bne .L01ffcd08
 .L01ffccdc:
@@ -1316,7 +1316,7 @@ Billboard3D_DrawRotated: @ 0x01ffceac
 	mov r8, r0
 	mov r6, r3
 	ldr r5, [sp, #0xa8]
-	bl func_02010ba4
+	bl Mtx43_PreTranslate
 	mov r2, #0
 	mov r3, #0x1000
 	add r0, sp, #0x38
@@ -1324,7 +1324,7 @@ Billboard3D_DrawRotated: @ 0x01ffceac
 	str r3, [sp, #0x68]
 	str r2, [sp, #0x6c]
 	str r2, [sp, #0x70]
-	bl func_02010b7c
+	bl Mtx_SetRow
 	tst r7, #4
 	beq .L01ffcf04
 	add r1, sp, #0x44
@@ -1343,7 +1343,7 @@ Billboard3D_DrawRotated: @ 0x01ffceac
 	add r0, sp, #0x38
 	add r1, sp, #0x14
 	mov r2, r0
-	bl func_02010818
+	bl Mtx33_ConcatFast
 .L01ffcf38:
 	tst r7, #0x40
 	ldrne r0, data_01ffd14c @ =0x027e0004
@@ -1491,8 +1491,8 @@ data_01ffd150: @ 0x01ffd150
 data_01ffd154: @ 0x01ffd154
 	.word data_027e0008
 
-	arm_func_start func_01ffd158
-func_01ffd158: @ 0x01ffd158
+	arm_func_start Billboard3D_DrawBatch
+Billboard3D_DrawBatch: @ 0x01ffd158
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xa8
 	ldr r4, [sp, #0xf0]
@@ -1599,7 +1599,7 @@ func_01ffd158: @ 0x01ffd158
 	beq .L01ffd2f8
 	ldr r0, [sp, #0x14]
 	mov r2, r4
-	bl func_02010ba4
+	bl Mtx43_PreTranslate
 	b .L01ffd334
 .L01ffd2f8:
 	ldrsh r2, [r5]
@@ -1616,12 +1616,12 @@ func_01ffd158: @ 0x01ffd158
 	ldr r6, [sb, #8]
 	add r3, r6, r3
 	str r3, [sp, #0x44]
-	bl func_02010ba4
+	bl Mtx43_PreTranslate
 .L01ffd334:
 	add r0, sp, #0x78
 	add r1, sp, #0x48
 	mov r2, #0
-	bl func_02010b7c
+	bl Mtx_SetRow
 	ldr r0, [sp, #0xdc]
 	cmp r0, #0
 	beq .L01ffd390
@@ -1640,7 +1640,7 @@ func_01ffd158: @ 0x01ffd158
 	add r0, sp, #0x78
 	add r1, sp, #0x54
 	mov r2, r0
-	bl func_02010818
+	bl Mtx33_ConcatFast
 .L01ffd390:
 	mov r0, sl
 	add r1, sp, #0x78
@@ -1732,8 +1732,8 @@ func_01ffd158: @ 0x01ffd158
 	add sp, sp, #0xa8
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_01ffd4ec
-func_01ffd4ec: @ 0x01ffd4ec
+	arm_func_start Billboard3D_DrawBatchFlat
+Billboard3D_DrawBatchFlat: @ 0x01ffd4ec
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x68
 	mov r5, r3
@@ -1744,7 +1744,7 @@ func_01ffd4ec: @ 0x01ffd4ec
 	add r1, sp, #0x2c
 	str r3, [sp, #0x9c]
 	ldr r4, [sp, #0xa4]
-	bl func_02010ba4
+	bl Mtx43_PreTranslate
 	mov r2, #0
 	mov r1, #0x1000
 	str r1, [sp, #0x5c]
@@ -1752,7 +1752,7 @@ func_01ffd4ec: @ 0x01ffd4ec
 	add r1, sp, #0x5c
 	str r2, [sp, #0x60]
 	str r2, [sp, #0x64]
-	bl func_02010b7c
+	bl Mtx_SetRow
 	ldr r1, [r4, #8]
 	mov r0, #3
 	str r1, [sp]
@@ -1910,8 +1910,8 @@ func_01ffd4ec: @ 0x01ffd4ec
 	add sp, sp, #0x68
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_01ffd794
-func_01ffd794: @ 0x01ffd794
+	arm_func_start Decal_DrawWithYaw
+Decal_DrawWithYaw: @ 0x01ffd794
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x38
 	ldr ip, [sp, #0x54]
@@ -1950,20 +1950,20 @@ func_01ffd794: @ 0x01ffd794
 	str r5, [sp, #8]
 	mov r1, r6
 	str r4, [sp, #0xc]
-	bl func_01ffd84c
+	bl Decal_DrawOnFaces
 	add sp, sp, #0x38
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_01ffd838
-func_01ffd838: @ 0x01ffd838
+	arm_func_start Decal_GetDLSize
+Decal_GetDLSize: @ 0x01ffd838
 	mov r1, #0x1a
 	mul r0, r1, r0
 	add r0, r0, #0xf
 	lsl r0, r0, #2
 	bx lr
 
-	arm_func_start func_01ffd84c
-func_01ffd84c: @ 0x01ffd84c
+	arm_func_start Decal_DrawOnFaces
+Decal_DrawOnFaces: @ 0x01ffd84c
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xa0
 	ldr r4, [sp, #0xd0]
@@ -2093,7 +2093,7 @@ func_01ffd84c: @ 0x01ffd84c
 	add r0, sp, #0x70
 	add r1, sp, #0x40
 	add r2, sp, #0x34
-	bl func_02010ba4
+	bl Mtx43_PreTranslate
 	ldr r0, [fp, #0x14]
 	add r7, fp, r0
 .L01ffda50:
@@ -2152,8 +2152,8 @@ data_01ffdb0c: @ 0x01ffdb0c
 data_01ffdb10: @ 0x01ffdb10
 	.word 0x000003ff
 
-	arm_func_start func_01ffdb14
-func_01ffdb14: @ 0x01ffdb14
+	arm_func_start DropShadow_Draw
+DropShadow_Draw: @ 0x01ffdb14
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x25c
 	movs r7, r1
@@ -2235,16 +2235,16 @@ func_01ffdb14: @ 0x01ffdb14
 	mov r0, r8
 	mov r3, r4
 	add r1, r7, #0x10
-	bl func_01ffd794
+	bl Decal_DrawWithYaw
 	add sp, sp, #0x25c
 	pop {r3, r4, r5, r6, r7, r8, pc}
 data_01ffdc60: @ 0x01ffdc60
 	.word 0x00000333
 data_01ffdc64: @ 0x01ffdc64
-	.word func_01fff790
+	.word Collision_FilterRequire400
 
-	arm_func_start func_01ffdc68
-func_01ffdc68: @ 0x01ffdc68
+	arm_func_start ColliderList_Solve
+ColliderList_Solve: @ 0x01ffdc68
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x6c
 	mov r4, r0
@@ -2323,9 +2323,9 @@ func_01ffdc68: @ 0x01ffdc68
 	ldr r1, [sp, #8]
 	mov r0, r4
 	strh r5, [r4, #0x12]
-	bl func_01ffe1e0
+	bl ColliderList_SweepAxis
 	mov r0, r4
-	bl func_01ffe554
+	bl ColliderList_ReorderAxes
 	ldr r2, [sp, #0x10]
 	mov r3, #0
 	subs r2, r3, r2
@@ -2333,7 +2333,7 @@ func_01ffdc68: @ 0x01ffdc68
 	ldr r0, [r4, #0x18]
 	ldr r1, [r4, #0x1c]
 	rsc r3, r3, #1
-	bl func_0200ff6c
+	bl Fx64c_Mul
 	ldr r2, [sp, #0x10]
 	mov r5, #0
 	adds r0, r2, r0
@@ -2381,7 +2381,7 @@ func_01ffdc68: @ 0x01ffdc68
 	ldr r2, [sp, #0x1c]
 	mov r0, r4
 	str r5, [sp]
-	bl func_01ffe370
+	bl ColliderList_AdvanceToTime
 	add r2, r4, #0x18
 	ldr r0, [sp, #0x10]
 	mov r8, #0
@@ -2413,12 +2413,12 @@ func_01ffdc68: @ 0x01ffdc68
 	mov r1, r5
 	mov r2, r6
 	mov r3, r7
-	bl func_01ffe150
+	bl ColliderList_NotifyHit
 	mov r0, r4
 	mov r1, r5
 	mov r2, r7
 	mov r3, r6
-	bl func_01ffe150
+	bl ColliderList_NotifyHit
 	ldr r1, [r6]
 	ldr r0, [r1, #0x18]
 	str r0, [r6, #0x20]
@@ -2514,12 +2514,12 @@ func_01ffdc68: @ 0x01ffdc68
 	mov r1, r5
 	mov r2, r8
 	mov r3, sb
-	bl func_01ffe150
+	bl ColliderList_NotifyHit
 	mov r0, r4
 	mov r1, r5
 	mov r2, sb
 	mov r3, r8
-	bl func_01ffe150
+	bl ColliderList_NotifyHit
 	ldr r1, [r8]
 	ldr r0, [r1, #0x18]
 	str r0, [r8, #0x20]
@@ -2581,8 +2581,8 @@ func_01ffdc68: @ 0x01ffdc68
 	add sp, sp, #0x6c
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_01ffe150
-func_01ffe150: @ 0x01ffe150
+	arm_func_start ColliderList_NotifyHit
+ColliderList_NotifyHit: @ 0x01ffe150
 	push {r4, r5, r6, lr}
 	mov r4, r3
 	ldr r3, [r4]
@@ -2590,7 +2590,7 @@ func_01ffe150: @ 0x01ffe150
 	mov r6, r1
 	ldr r0, [r5]
 	ldr r1, [r3, #0x30]
-	blx func_020191ac
+	blx Collider_MaskHasGroup
 	cmp r0, #0
 	popeq {r4, r5, r6, pc}
 	ldr r0, [r5, #0x2c]
@@ -2620,8 +2620,8 @@ func_01ffe150: @ 0x01ffe150
 	blx r2
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_01ffe1e0
-func_01ffe1e0: @ 0x01ffe1e0
+	arm_func_start ColliderList_SweepAxis
+ColliderList_SweepAxis: @ 0x01ffe1e0
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	mov r5, r3
@@ -2668,14 +2668,14 @@ func_01ffe1e0: @ 0x01ffe1e0
 	mov r1, r7
 	mov r3, r5
 	mov r2, #2
-	bl func_01ffe338
+	bl ColliderList_SweepNextAxis
 	pop {r4, r5, r6, r7, r8, pc}
 .L01ffe298:
 	mov r0, r8
 	mov r1, r7
 	mov r3, r6
 	mov r2, #0
-	bl func_01ffe5a8
+	bl ColliderList_SortByMin
 	ldr r0, [r7]
 	cmp r6, #1
 	ldr r2, [r0, #8]
@@ -2693,7 +2693,7 @@ func_01ffe1e0: @ 0x01ffe1e0
 	mov r0, r8
 	mov r3, r5
 	add r1, r7, ip, lsl #2
-	bl func_01ffe338
+	bl ColliderList_SweepNextAxis
 .L01ffe2f0:
 	ldr r0, [r7, r4, lsl #2]
 	mov ip, r4
@@ -2714,11 +2714,11 @@ func_01ffe1e0: @ 0x01ffe1e0
 	mov r0, r8
 	mov r3, r5
 	add r1, r7, ip, lsl #2
-	bl func_01ffe338
+	bl ColliderList_SweepNextAxis
 	pop {r4, r5, r6, r7, r8, pc}
 
-	arm_func_start func_01ffe338
-func_01ffe338: @ 0x01ffe338
+	arm_func_start ColliderList_SweepNextAxis
+ColliderList_SweepNextAxis: @ 0x01ffe338
 	push {r3, r4, r5, lr}
 	add lr, r3, #1
 	add r5, r0, #0x12
@@ -2728,15 +2728,15 @@ func_01ffe338: @ 0x01ffe338
 	add r3, ip, r2
 	strh r3, [r5, r4]
 	bne .L01ffe364
-	bl func_01ffe3c8
+	bl ColliderList_TestPairs
 	pop {r3, r4, r5, pc}
 .L01ffe364:
 	mov r3, lr
-	bl func_01ffe1e0
+	bl ColliderList_SweepAxis
 	pop {r3, r4, r5, pc}
 
-	arm_func_start func_01ffe370
-func_01ffe370: @ 0x01ffe370
+	arm_func_start ColliderList_AdvanceToTime
+ColliderList_AdvanceToTime: @ 0x01ffe370
 	push {r3, r4, r5, r6, r7, lr}
 	movs r6, r2
 	ldr r4, [sp, #0x18]
@@ -2761,8 +2761,8 @@ func_01ffe370: @ 0x01ffe370
 	bne .L01ffe38c
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_01ffe3c8
-func_01ffe3c8: @ 0x01ffe3c8
+	arm_func_start ColliderList_TestPairs
+ColliderList_TestPairs: @ 0x01ffe3c8
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sb, r1
 	add r5, sb, r2, lsl #2
@@ -2785,13 +2785,13 @@ func_01ffe3c8: @ 0x01ffe3c8
 	ldr r1, [r8]
 	ldr r0, [r7]
 	ldr r1, [r1, #0x30]
-	blx func_020191ac
+	blx Collider_MaskHasGroup
 	cmp r0, #0
 	bne .L01ffe43c
 	ldr r1, [r7]
 	ldr r0, [r8]
 	ldr r1, [r1, #0x30]
-	blx func_020191ac
+	blx Collider_MaskHasGroup
 	cmp r0, #0
 	beq .L01ffe538
 .L01ffe43c:
@@ -2870,8 +2870,8 @@ func_01ffe3c8: @ 0x01ffe3c8
 	blo .L01ffe3e0
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_01ffe554
-func_01ffe554: @ 0x01ffe554
+	arm_func_start ColliderList_ReorderAxes
+ColliderList_ReorderAxes: @ 0x01ffe554
 	ldrsh r2, [r0, #0x12]
 	ldrsh r1, [r0, #0x14]
 	sub r1, r2, r1
@@ -2895,8 +2895,8 @@ func_01ffe554: @ 0x01ffe554
 	strh r1, [r0, #0x16]
 	bx lr
 
-	arm_func_start func_01ffe5a8
-func_01ffe5a8: @ 0x01ffe5a8
+	arm_func_start ColliderList_SortByMin
+ColliderList_SortByMin: @ 0x01ffe5a8
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r0, data_01ffe650 @ =0x00001c79
 	sub ip, r3, r2
@@ -2952,8 +2952,8 @@ data_01ffe650: @ 0x01ffe650
 data_01ffe654: @ 0x01ffe654
 	.word 0x00005555
 
-	arm_func_start func_01ffe658
-func_01ffe658: @ 0x01ffe658
+	arm_func_start Bits_ReadEx
+Bits_ReadEx: @ 0x01ffe658
 	cmp r3, #1
 	lsr r3, r1, #5
 	add r0, r0, r3, lsl #2
@@ -3160,7 +3160,7 @@ Racer_VfuncE0: @ 0x01ffe748
 .L01ffe950:
 	mov r0, sl
 	add r1, sp, #0x5c
-	blx func_02011318
+	blx ModelColliderList_SetSweeper
 	add r0, sp, #0x800
 	add r0, r0, #0x14
 	str r0, [sp]
@@ -3174,7 +3174,7 @@ Racer_VfuncE0: @ 0x01ffe748
 	mov r5, r0
 	mov r0, #0
 	mov r1, r0
-	blx func_02011318
+	blx ModelColliderList_SetSweeper
 	cmp r5, #0
 	beq .L01ffeab4
 	ldrsh r2, [r4, #0xc]
@@ -3540,7 +3540,7 @@ Racer_VfuncE0: @ 0x01ffe748
 	ldr r0, [r5]
 	ldr r1, [r8]
 	ldr r2, [r8, #8]
-	blx func_02007170
+	blx World_GetWaterHeight
 	add r1, sl, sb, lsl #2
 	str r0, [r1, #0x614]
 	str r0, [r1, #0x624]
@@ -4011,9 +4011,9 @@ data_01fff5e0: @ 0x01fff5e0
 data_01fff5e4: @ 0x01fff5e4
 	.word 0xfffff666
 data_01fff5e8: @ 0x01fff5e8
-	.word Obj0F8_Callback1
+	.word Collision_FilterRequire20000
 data_01fff5ec: @ 0x01fff5ec
-	.word func_01fff7f4
+	.word Collision_FilterRequire400Racer
 data_01fff5f0: @ 0x01fff5f0
 	.word 0x027e0bf4
 data_01fff5f4: @ 0x01fff5f4
@@ -4053,8 +4053,8 @@ Scene_IsRace: @ 0x01fff5fc
 	movs r0, #0
 	pop {r4, pc}
 
-	thumb_func_start func_01fff630
-func_01fff630: @ 0x01fff630
+	thumb_func_start Scene_IsSilverCoinChallenge
+Scene_IsSilverCoinChallenge: @ 0x01fff630
 	cmp r0, #0x3d
 	blt .L01fff638
 	cmp r0, #0x50
@@ -4105,7 +4105,7 @@ Game_VBlankIrq: @ 0x01fff66c
 	ldr r1, [r0, #0xf8]
 	add r1, r1, #1
 	str r1, [r0, #0xf8]
-	blx func_02019adc
+	blx Rumble_Update
 	ldr r0, data_01fff6d0 @ =0x027e0bc8
 	ldr r0, [r0]
 	cmp r0, #0
@@ -4163,7 +4163,7 @@ SceneBase_OnVBlank: @ 0x01fff718
 	bne .L01fff744
 	ldr r0, [r1, #0x10]
 	ldr r1, [r1, #0xc]
-	blx func_0201f528
+	blx WindowWipe_OnVBlank
 .L01fff744:
 	mov r0, #2
 	blx OS_EnableIrqMask
@@ -4185,19 +4185,19 @@ SceneBase_OnHBlank: @ 0x01fff76c
 	popne {r3, pc}
 	ldr r0, data_01fff78c @ =0x04000006
 	ldrh r0, [r0]
-	bl func_0201f698
+	bl WindowWipe_SetLine
 	pop {r3, pc}
 data_01fff78c: @ 0x01fff78c
 	.word 0x04000006
 
-	arm_func_start func_01fff790
-func_01fff790: @ 0x01fff790
+	arm_func_start Collision_FilterRequire400
+Collision_FilterRequire400: @ 0x01fff790
 	ands r0, r0, #0x400
 	movne r0, #1
 	bx lr
 
-	arm_func_start func_01fff79c
-func_01fff79c: @ 0x01fff79c
+	arm_func_start Collision_FilterCar
+Collision_FilterCar: @ 0x01fff79c
 	ldr r1, data_01fff7b0 @ =0x00020500
 	ands r0, r0, r1
 	moveq r0, #1
@@ -4206,15 +4206,15 @@ func_01fff79c: @ 0x01fff79c
 data_01fff7b0: @ 0x01fff7b0
 	.word 0x00020500
 
-	arm_func_start func_01fff7b4
-func_01fff7b4: @ 0x01fff7b4
+	arm_func_start Collision_FilterExclude100
+Collision_FilterExclude100: @ 0x01fff7b4
 	ands r0, r0, #0x100
 	moveq r0, #1
 	movne r0, #0
 	bx lr
 
-	arm_func_start func_01fff7c4
-func_01fff7c4: @ 0x01fff7c4
+	arm_func_start Collision_FilterPlane
+Collision_FilterPlane: @ 0x01fff7c4
 	ldr r1, data_01fff7d8 @ =0x000e0500
 	ands r0, r0, r1
 	moveq r0, #1
@@ -4223,8 +4223,8 @@ func_01fff7c4: @ 0x01fff7c4
 data_01fff7d8: @ 0x01fff7d8
 	.word 0x000e0500
 
-	arm_func_start func_01fff7dc
-func_01fff7dc: @ 0x01fff7dc
+	arm_func_start Collision_FilterHovercraft
+Collision_FilterHovercraft: @ 0x01fff7dc
 	ldr r1, data_01fff7f0 @ =0x000a0500
 	ands r0, r0, r1
 	moveq r0, #1
@@ -4233,20 +4233,20 @@ func_01fff7dc: @ 0x01fff7dc
 data_01fff7f0: @ 0x01fff7f0
 	.word 0x000a0500
 
-	arm_func_start func_01fff7f4
-func_01fff7f4: @ 0x01fff7f4
+	arm_func_start Collision_FilterRequire400Racer
+Collision_FilterRequire400Racer: @ 0x01fff7f4
 	ands r0, r0, #0x400
 	movne r0, #1
 	bx lr
 
-	arm_func_start Obj0F8_Callback1
-Obj0F8_Callback1: @ 0x01fff800
+	arm_func_start Collision_FilterRequire20000
+Collision_FilterRequire20000: @ 0x01fff800
 	ands r0, r0, #0x20000
 	movne r0, #1
 	bx lr
 
-	arm_func_start func_01fff80c
-func_01fff80c: @ 0x01fff80c
+	arm_func_start Collision_FilterExcludeD0100
+Collision_FilterExcludeD0100: @ 0x01fff80c
 	ldr r1, data_01fff820 @ =0x000d0100
 	ands r0, r0, r1
 	moveq r0, #1

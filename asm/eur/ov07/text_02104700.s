@@ -32,7 +32,7 @@ WishesScene_Dtor: @ 0x0210471c
 .Lov07_02104730:
 	ldr r0, ov07_data_02104758 @ =0x00000424
 	adds r0, r4, r0
-	bl func_02018fc8
+	bl SingleWorldView_Dtor
 	ldr r0, ov07_data_0210475c @ =0x00000408
 	adds r0, r4, r0
 	bl BgScreen_Dtor
@@ -64,7 +64,7 @@ WishesScene_DeletingDtor: @ 0x02104760
 .Lov07_02104774:
 	ldr r0, ov07_data_021047a4 @ =0x00000424
 	adds r0, r4, r0
-	bl func_02018fc8
+	bl SingleWorldView_Dtor
 	ldr r0, ov07_data_021047a8 @ =0x00000408
 	adds r0, r4, r0
 	bl BgScreen_Dtor
@@ -784,13 +784,13 @@ WishesScene_SetupDisplay: @ 0x02104c18
 	movs r0, #0
 	bl GXS_SetGraphicsMode
 	movs r0, #0
-	bl func_020149ac
+	bl Oam_Init
 	movs r0, #1
-	bl func_02014924
+	bl Oam_SetDefaultPriority
 	ldr r1, ov07_data_02104dac @ =0x00000424
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_020457fc
+	bl MenuScene_SetWorldView
 	movs r0, #0xfb
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -824,7 +824,7 @@ WishesScene_SetupDisplay: @ 0x02104c18
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r1, #0xd
-	bl func_02015830
+	bl BgScreen_LoadPanelTiles
 	movs r0, #0xfb
 	lsls r0, r0, #2
 	adds r2, r4, r0
@@ -1307,7 +1307,7 @@ WishesScene_MenuUpdate: @ 0x02104fcc
 	bl func_020414fc
 	ldr r0, ov07_data_02105160 @ =0x020d3584
 	movs r1, #1
-	bl func_02041494
+	bl SavingNotice_Update
 	add sp, #8
 	pop {r3, r4, r5, pc}
 ov07_data_02105140: @ 0x02105140
@@ -2801,7 +2801,7 @@ ov07_data_02105af0: @ 0x02105af0
 	bl TextLabel_GetWidth
 	adds3 r0, r0, 5
 	movs r1, #0
-	bl func_020448f4
+	bl TextFrame_GetAssetForWidth
 	adds r5, r0, #0
 	ldr r0, [sp, #0x28]
 	ldr r2, ov07_data_02105e38 @ =0x000009c7
@@ -2903,11 +2903,11 @@ ov07_data_02105af0: @ 0x02105af0
 	ldr r0, ov07_data_02105e50 @ =0x00000528
 	movs r1, #0
 	ldr r0, [r4, r0]
-	bl func_02012f80
+	bl Sprite_SetPriority
 	ldr r0, ov07_data_02105e54 @ =0x0000052c
 	movs r1, #0
 	ldr r0, [r4, r0]
-	bl func_02012f80
+	bl Sprite_SetPriority
 	ldr r0, ov07_data_02105e58 @ =0x00000519
 	movs r1, #0
 	strb r1, [r4, r0]
@@ -4868,7 +4868,7 @@ ov07_data_02106a34: @ 0x02106a34
 	bl TextLabel_GetWidth
 	adds3 r0, r0, 5
 	movs r1, #0
-	bl func_020448f4
+	bl TextFrame_GetAssetForWidth
 	adds r4, r0, #0
 	ldr r0, [sp, #0x10]
 	ldr r2, ov07_data_02106c98 @ =0x000009c7
@@ -4970,11 +4970,11 @@ ov07_data_02106a34: @ 0x02106a34
 	ldr r0, ov07_data_02106cb0 @ =0x00000528
 	movs r1, #0
 	ldr r0, [r6, r0]
-	bl func_02012f80
+	bl Sprite_SetPriority
 	ldr r0, ov07_data_02106cb4 @ =0x0000052c
 	movs r1, #0
 	ldr r0, [r6, r0]
-	bl func_02012f80
+	bl Sprite_SetPriority
 	ldr r0, ov07_data_02106cb8 @ =0x00000519
 	movs r1, #0
 	strb r1, [r6, r0]
@@ -5606,7 +5606,7 @@ ov07_data_02106fc0: @ 0x02106fc0
 	movs r0, #0xb
 	movs r1, #0
 	bl Hud_Send
-	bl func_02040d1c
+	bl Save_WriteCurrentSlot
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov07_data_021070b4: @ 0x021070b4
@@ -7527,7 +7527,7 @@ WishesScene_StateFadeOut: @ 0x02107f30
 	cmp r0, #0
 	beq .Lov07_02107f62
 	movs r0, #0x1e
-	bl func_0201d308
+	bl Music_Stop
 	movs r2, #0
 	movs r1, #1
 	adds r0, r4, #0
@@ -7556,7 +7556,7 @@ WishesScene_StateFadeOut: @ 0x02107f30
 	lsls r0, r0, #4
 	adds r0, r4, r0
 	bl MenuIcon_ReleaseHandle
-	bl func_0201d354
+	bl Music_IsStopped
 	cmp r0, #0
 	beq .Lov07_02107faa
 	movs r0, #0x35
@@ -7717,13 +7717,13 @@ WishesScene_Create: @ 0x021080b0
 	movs r0, #0xfb
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02004d78
+	bl BgScreen_Ctor
 	ldr r0, ov07_data_021080e8 @ =0x00000408
 	adds r0, r4, r0
-	bl func_02004d78
+	bl BgScreen_Ctor
 	ldr r0, ov07_data_021080ec @ =0x00000424
 	adds r0, r4, r0
-	bl func_02019008
+	bl SingleWorldView_Ctor
 .Lov07_021080e0:
 	adds r0, r4, #0
 	pop {r4, pc}
@@ -7894,7 +7894,7 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 	movs r0, #2
 	subs r1, #8
 	str r0, [r4, r1]
-	bl func_02040da0
+	bl Save_RequestWriteSystem
 	b .Lov07_02108244
 .Lov07_0210823e:
 	movs r0, #7
@@ -7936,10 +7936,10 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 .Lov07_02108284:
 	adds r1, #8
 	ldr r0, [r4, r1]
-	bl func_0201c4cc
+	bl SoundClip_GetTotalSize
 	adds r6, r0, #0
 	movs r0, #2
-	bl func_0205ef3c
+	bl SaveRecord_GetTypeSize
 	movs r1, #0x14
 	bl Heap_Alloc
 	adds r5, r0, #0
@@ -7955,7 +7955,7 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 	movs r1, #0
 	str r1, [r4, r0]
 	movs r0, #2
-	bl func_0205ef3c
+	bl SaveRecord_GetTypeSize
 	adds r2, r0, #0
 	movs r0, #0
 	str r0, [sp]
@@ -7963,7 +7963,7 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 	movs r0, #2
 	ldrb r3, [r4, r3]
 	adds r1, r5, #0
-	bl func_02040e34
+	bl Save_BeginWriteEntry
 	ldr r1, ov07_data_021084b4 @ =0x00000518
 	add sp, #0x18
 	ldrb r2, [r4, r1]
@@ -7982,7 +7982,7 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 	adds r0, r4, #0
 	bl ov07_func_02108674
 .Lov07_021082f0:
-	bl func_02040d08
+	bl Save_IsBusy
 	cmp r0, #0
 	beq .Lov07_0210830a
 	movs r0, #0x17
@@ -7990,11 +7990,11 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 	movs r1, #1
 	ldr r0, [r4, r0]
 	lsls r1, r1, #0xc
-	bl func_0201323c
+	bl Sprite_AdvanceFrameLooped
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
 .Lov07_0210830a:
-	bl func_02040da0
+	bl Save_RequestWriteSystem
 	ldr r0, ov07_data_021084a0 @ =0x000005b4
 	movs r1, #6
 	str r1, [r4, r0]
@@ -8002,11 +8002,11 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 	movs r1, #1
 	ldr r0, [r4, r0]
 	lsls r1, r1, #0xc
-	bl func_0201323c
+	bl Sprite_AdvanceFrameLooped
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
 .Lov07_02108324:
-	bl func_02040d08
+	bl Save_IsBusy
 	cmp r0, #0
 	beq .Lov07_0210833e
 	movs r0, #0x17
@@ -8014,7 +8014,7 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 	movs r1, #1
 	ldr r0, [r4, r0]
 	lsls r1, r1, #0xc
-	bl func_0201323c
+	bl Sprite_AdvanceFrameLooped
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
 .Lov07_0210833e:
@@ -8048,7 +8048,7 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 	adds r0, r4, #0
 	bl ov07_func_02108674
 .Lov07_02108378:
-	bl func_02040d08
+	bl Save_IsBusy
 	cmp r0, #0
 	beq .Lov07_02108392
 	movs r0, #0x17
@@ -8056,7 +8056,7 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 	movs r1, #1
 	ldr r0, [r4, r0]
 	lsls r1, r1, #0xc
-	bl func_0201323c
+	bl Sprite_AdvanceFrameLooped
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
 .Lov07_02108392:
@@ -8170,7 +8170,7 @@ WishesScene_SoundRecorderUpdate: @ 0x02108150
 	add r0, sp, #0xc
 	movs r1, #0xa0
 	movs r2, #2
-	bl func_02015aa0
+	bl WString_WordWrap
 	movs r0, #2
 	str r0, [sp]
 	movs r1, #1
@@ -8417,7 +8417,7 @@ ov07_func_02108674: @ 0x02108674
 	movs r1, #0
 	bl Text_Get
 	movs r1, #2
-	bl func_0201629c
+	bl Text_GetWidth
 	adds r6, r0, #0
 	ldr r0, ov07_data_021086ec @ =0x020d3570
 	movs r4, #0

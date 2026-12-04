@@ -257,7 +257,7 @@ WishesScene_IconPickerEnter: @ 0x02105598
 	blx MI_CpuFill8
 	add r0, sp, #8
 	add r1, sp, #0x10
-	bl func_02040c8c
+	bl Save_GetOtherSlotIcons
 	adds r0, r4, #0
 	movs r1, #1
 	bl MenuScene_CreateBackButton
@@ -424,7 +424,7 @@ WishesScene_IconPickerUpdate: @ 0x021056b0
 	beq .Lov07_0210576c
 	ldr r0, ov07_data_02105a18 @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204a730
+	bl GridPicker_IsActive
 	cmp r0, #0
 	beq .Lov07_0210576c
 	bl Sound_PlayButton3
@@ -448,7 +448,7 @@ WishesScene_IconPickerUpdate: @ 0x021056b0
 	movs r1, #5
 	subs r0, #0x18
 	str r1, [r4, r0]
-	bl func_020408c0
+	bl Save_DeferWriteCurrentSlot
 .Lov07_0210574e:
 	ldr r0, ov07_data_02105a20 @ =0x0000050c
 	movs r1, #0x19
@@ -462,7 +462,7 @@ WishesScene_IconPickerUpdate: @ 0x021056b0
 	bl MenuScene_SetState
 	ldr r0, ov07_data_02105a18 @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204a56c
+	bl GridPicker_Hide
 .Lov07_0210576c:
 	ldr r0, ov07_data_02105a18 @ =0x000005a4
 	ldr r1, [sp, #0x14]
@@ -508,7 +508,7 @@ WishesScene_IconPickerUpdate: @ 0x021056b0
 	strh r2, [r0, #0x34]
 	ldr r0, ov07_data_02105a1c @ =0x020d14bc
 	bl Progress_SetField22
-	bl func_02040884
+	bl Save_WriteCurrentSlot
 	movs r0, #0x35
 	movs r1, #0x7e
 	lsls r0, r0, #4
@@ -520,7 +520,7 @@ WishesScene_IconPickerUpdate: @ 0x021056b0
 .Lov07_021057e0:
 	adds r1, #0x20
 	ldr r0, [r4, r1]
-	bl func_0204a56c
+	bl GridPicker_Hide
 	ldr r0, ov07_data_02105a14 @ =0x0000057c
 	movs r1, #0xb
 	str r1, [r4, r0]
@@ -531,7 +531,7 @@ WishesScene_IconPickerUpdate: @ 0x021056b0
 .Lov07_021057f8:
 	ldr r0, ov07_data_02105a18 @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204a56c
+	bl GridPicker_Hide
 	ldr r0, ov07_data_02105a14 @ =0x0000057c
 	movs r1, #3
 	add sp, #0x18
@@ -550,7 +550,7 @@ WishesScene_IconPickerUpdate: @ 0x021056b0
 	beq .Lov07_02105820
 	movs r5, #1
 .Lov07_02105820:
-	bl func_0204a690
+	bl GridPicker_IsSelectionEnabled
 	cmp r0, #0
 	bne .Lov07_0210582a
 	movs r5, #1
@@ -559,7 +559,7 @@ WishesScene_IconPickerUpdate: @ 0x021056b0
 	bne .Lov07_0210585a
 	ldr r0, ov07_data_02105a18 @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204a56c
+	bl GridPicker_Hide
 	ldr r0, ov07_data_02105a14 @ =0x0000057c
 	movs r1, #3
 	add sp, #0x18
@@ -575,7 +575,7 @@ WishesScene_IconPickerUpdate: @ 0x021056b0
 	blx r3
 	ldr r0, ov07_data_02105a18 @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204a70c
+	bl GridPicker_IsClosed
 	cmp r0, #1
 	beq .Lov07_0210585e
 .Lov07_0210585a:
@@ -644,7 +644,7 @@ WishesScene_IconPickerUpdate: @ 0x021056b0
 	lsls r1, r1, #0x10
 	lsrs r5, r1, #0x10
 .Lov07_021058da:
-	bl func_0204a690
+	bl GridPicker_IsSelectionEnabled
 	cmp r0, #0
 	bne .Lov07_021058ea
 	movs r0, #6
@@ -658,7 +658,7 @@ WishesScene_IconPickerUpdate: @ 0x021056b0
 	add r2, sp, #0xc
 	adds r1, #0xe4
 	ldr r1, [r1]
-	bl func_02003d64
+	bl SaveFS_LoadRecordById
 	adds r6, r0, #0
 	ldr r0, [sp, #0xc]
 	movs r1, #0xd
@@ -669,7 +669,7 @@ WishesScene_IconPickerUpdate: @ 0x021056b0
 	adds r1, r7, #0
 	blx MI_CpuCopy8
 	adds r0, r6, #0
-	bl func_0200365c
+	bl SaveRecord_GetHeader
 	bl Heap_Free
 	movs r0, #0xac
 	movs r1, #0x2e
@@ -764,7 +764,7 @@ WishesScene_IconPickerUpdate: @ 0x021056b0
 	ldr r1, [r1]
 	movs r0, #0
 	bl IconPicker_SetSelected
-	bl func_020408c0
+	bl Save_DeferWriteCurrentSlot
 	ldr r0, ov07_data_02105a14 @ =0x0000057c
 	movs r1, #1
 	str r1, [r4, r0]
@@ -772,12 +772,12 @@ WishesScene_IconPickerUpdate: @ 0x021056b0
 	bl WishesScene_SetEditorMessage
 	ldr r0, ov07_data_02105a18 @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204a58c
+	bl GridPicker_Show
 	b .Lov07_02105a54
 .Lov07_021059f4:
 	adds r0, r1, #0
 	movs r1, #0
-	bl GridPicker_IsTabEnabled
+	bl GridPicker_GetTabItemCount
 	cmp r0, #6
 	bge .Lov07_02105a04
 	movs r1, #0xb
@@ -821,7 +821,7 @@ ov07_data_02105a3c: @ 0x02105a3c
 	bl WishesScene_SetEditorMessage
 	ldr r0, ov07_data_02105d8c @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204a58c
+	bl GridPicker_Show
 .Lov07_02105a54:
 	ldr r0, ov07_data_02105d90 @ =0x000005ac
 	ldr r5, [r4, r0]
@@ -847,7 +847,7 @@ ov07_data_02105a3c: @ 0x02105a3c
 	blx r3
 	ldr r0, ov07_data_02105d8c @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204a70c
+	bl GridPicker_IsClosed
 	cmp r0, #1
 	bne .Lov07_02105b54
 	movs r0, #0x5b
@@ -909,7 +909,7 @@ ov07_data_02105a3c: @ 0x02105a3c
 	subs r1, #0xc
 	str r2, [r4, r0]
 	ldr r0, [r4, r1]
-	bl func_0204a58c
+	bl GridPicker_Show
 	adds r0, r4, #0
 	bl WishesScene_SetEditorMessage
 	movs r0, #0x5b
@@ -938,7 +938,7 @@ ov07_data_02105a3c: @ 0x02105a3c
 	blx r3
 	ldr r0, ov07_data_02105d8c @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204a70c
+	bl GridPicker_IsClosed
 	cmp r0, #1
 	beq .Lov07_02105b56
 .Lov07_02105b54:
@@ -1007,7 +1007,7 @@ ov07_data_02105a3c: @ 0x02105a3c
 	adds r1, #0xe4
 	ldr r1, [r1]
 	add r2, sp, #8
-	bl func_02003d64
+	bl SaveFS_LoadRecordById
 	adds r5, r0, #0
 	ldr r0, [sp, #8]
 	movs r1, #0x2e
@@ -1018,7 +1018,7 @@ ov07_data_02105a3c: @ 0x02105a3c
 	adds r1, r6, #0
 	blx MI_CpuCopy8
 	adds r0, r5, #0
-	bl func_0200365c
+	bl SaveRecord_GetHeader
 	bl Heap_Free
 	movs r0, #0
 	str r0, [sp]
@@ -1026,7 +1026,7 @@ ov07_data_02105a3c: @ 0x02105a3c
 	ldr r3, ov07_data_02105d9c @ =0x0000ffff
 	movs r0, #1
 	adds r1, r6, #0
-	bl func_0204099c
+	bl Save_BeginWriteEntry
 	ldr r1, ov07_data_02105da0 @ =0x00000588
 	str r0, [r4, r1]
 	movs r0, #0
@@ -1044,7 +1044,7 @@ ov07_data_02105a3c: @ 0x02105a3c
 	str r1, [r4, r0]
 	adds r0, #0x28
 	ldr r0, [r4, r0]
-	bl func_0204a58c
+	bl GridPicker_Show
 .Lov07_02105c34:
 	adds r0, r4, #0
 	bl WishesScene_SetEditorMessage
@@ -1065,7 +1065,7 @@ ov07_data_02105a3c: @ 0x02105a3c
 	str r1, [r4, r0]
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov07_02105c5c:
-	bl func_02040870
+	bl Save_IsBusy
 	cmp r0, #0
 	beq .Lov07_02105c66
 .Lov07_02105c64:
@@ -1075,7 +1075,7 @@ ov07_data_02105a3c: @ 0x02105a3c
 	movs r0, #0
 	ldr r1, [r4, r1]
 	bl IconPicker_SetSelected
-	bl func_020408c0
+	bl Save_DeferWriteCurrentSlot
 	movs r1, #0
 	ldr r0, ov07_data_02105da0 @ =0x00000588
 	mvns r1, r1
@@ -1087,7 +1087,7 @@ ov07_data_02105a3c: @ 0x02105a3c
 	ldr r0, ov07_data_02105da4 @ =0x020d14bc
 	movs r1, #4
 	bl Progress_SetField22
-	bl func_02040884
+	bl Save_WriteCurrentSlot
 	movs r0, #0x35
 	movs r1, #0x7e
 	lsls r0, r0, #4
@@ -1104,10 +1104,10 @@ ov07_data_02105a3c: @ 0x02105a3c
 	bl WishesScene_SetEditorMessage
 	ldr r0, ov07_data_02105d8c @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204a58c
+	bl GridPicker_Show
 	ldr r0, ov07_data_02105d8c @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204aa28
+	bl GridPicker_RebuildTabs
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov07_02105cc4:
@@ -1179,22 +1179,22 @@ ov07_data_02105a3c: @ 0x02105a3c
 	strh r0, [r1, #0x34]
 .Lov07_02105d50:
 	movs r0, #1
-	bl func_0205de24
+	bl SaveDir_LoadChecked
 	ldr r1, ov07_data_02105d8c @ =0x000005a4
 	adds r5, r0, #0
 	ldr r1, [r4, r1]
 	adds r1, #0xe4
 	ldr r1, [r1]
-	bl func_02003d94
+	bl SaveDir_FindById
 	ldr r1, [r5, #0xc]
 	lsls r0, r0, #5
 	adds r0, r1, r0
-	bl func_0205ddd4
+	bl SaveFS_BeginDeleteRecordChecked
 	movs r1, #0x5a
 	lsls r1, r1, #4
 	str r0, [r4, r1]
 	adds r0, r5, #0
-	bl func_02003910
+	bl SaveDir_Free
 	ldr r0, ov07_data_02105d88 @ =0x0000057c
 	movs r1, #0xa
 	str r1, [r4, r0]
@@ -1228,7 +1228,7 @@ ov07_data_02105dac: @ 0x02105dac
 	str r1, [r4, r0]
 	adds r0, #0x28
 	ldr r0, [r4, r0]
-	bl func_0204a58c
+	bl GridPicker_Show
 .Lov07_02105dbc:
 	adds r0, r4, #0
 	bl WishesScene_SetEditorMessage
@@ -1251,10 +1251,10 @@ ov07_data_02105dac: @ 0x02105dac
 .Lov07_02105de4:
 	adds r3, #0x24
 	adds r0, r4, r3
-	bl func_0205dde8
+	bl SaveJob_PollChecked
 	cmp r0, #0
 	beq .Lov07_02105df8
-	bl func_0200326c
+	bl SaveFS_GetStatus
 	cmp r0, #2
 	beq .Lov07_02105dfa
 .Lov07_02105df8:
@@ -1271,10 +1271,10 @@ ov07_data_02105dac: @ 0x02105dac
 	bl WishesScene_SetEditorMessage
 	ldr r0, ov07_data_02106128 @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204a58c
+	bl GridPicker_Show
 	ldr r0, ov07_data_02106128 @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204aa28
+	bl GridPicker_RebuildTabs
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov07_02105e22:
@@ -1289,7 +1289,7 @@ ov07_data_02105dac: @ 0x02105dac
 	movs r0, #1
 	lsls r2, r2, #4
 	lsrs r3, r3, #0x10
-	bl func_0204099c
+	bl Save_BeginWriteEntry
 	movs r2, #0x16
 	movs r1, #0
 	lsls r2, r2, #6
@@ -1316,7 +1316,7 @@ ov07_data_02105dac: @ 0x02105dac
 	movs r1, #0
 	bl Text_Get
 	movs r1, #2
-	bl func_02016028
+	bl Text_GetWidth
 	adds r5, r0, #0
 	ldr r0, ov07_data_0210612c @ =0x00000cc7
 	movs r1, #0
@@ -1349,7 +1349,7 @@ ov07_data_02105dac: @ 0x02105dac
 	lsls r1, r1, #6
 	str r0, [r4, r1]
 .Lov07_02105eb8:
-	bl func_02040870
+	bl Save_IsBusy
 	cmp r0, #0
 	beq .Lov07_02105ed2
 	movs r0, #0x17
@@ -1357,7 +1357,7 @@ ov07_data_02105dac: @ 0x02105dac
 	movs r1, #1
 	ldr r0, [r4, r0]
 	lsls r1, r1, #0xc
-	bl func_02013240
+	bl Sprite_AdvanceFrameLooped
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov07_02105ed2:
@@ -1390,7 +1390,7 @@ ov07_data_02105dac: @ 0x02105dac
 	ldr r0, ov07_data_02106138 @ =0x020d14bc
 	movs r1, #4
 	bl Progress_SetField22
-	bl func_02040884
+	bl Save_WriteCurrentSlot
 	movs r0, #0x35
 	movs r1, #0x7e
 	lsls r0, r0, #4
@@ -1414,10 +1414,10 @@ ov07_data_02105dac: @ 0x02105dac
 	str r1, [r4, r0]
 	adds r0, #0x28
 	ldr r0, [r4, r0]
-	bl func_0204aa28
+	bl GridPicker_RebuildTabs
 	ldr r0, ov07_data_02106128 @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204a58c
+	bl GridPicker_Show
 	adds r0, r4, #0
 	bl WishesScene_SetEditorMessage
 	add sp, #0x18
@@ -1493,7 +1493,7 @@ ov07_data_02105dac: @ 0x02105dac
 	str r1, [r4, r0]
 	adds r0, #0x28
 	ldr r0, [r4, r0]
-	bl func_0204a58c
+	bl GridPicker_Show
 	movs r0, #0x16
 	lsls r0, r0, #6
 	ldr r0, [r4, r0]
@@ -1601,7 +1601,7 @@ ov07_data_02105dac: @ 0x02105dac
 	str r1, [r4, r0]
 	subs r0, r2, #4
 	ldr r0, [r4, r0]
-	bl func_0204a58c
+	bl GridPicker_Show
 	b .Lov07_021060d4
 .Lov07_021060ce:
 	movs r0, #7
@@ -1724,7 +1724,7 @@ ov07_data_02106154: @ 0x02106154
 	bl WishesScene_SetEditorMessage
 	ldr r0, ov07_data_0210622c @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204a58c
+	bl GridPicker_Show
 	movs r0, #0x16
 	lsls r0, r0, #6
 	ldr r0, [r4, r0]
@@ -1818,7 +1818,7 @@ WishesScene_IconPageSlideOut: @ 0x02106268
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov07_0210627a
-	bl func_02040934
+	bl Save_FlushDeferred
 .Lov07_0210627a:
 	bl Hud_Get
 	cmp r0, #0
@@ -1859,7 +1859,7 @@ WishesScene_IconPageSlideOut: @ 0x02106268
 	ldr r0, [r4, r1]
 	cmp r2, r0
 	bne .Lov07_021062da
-	bl func_02040870
+	bl Save_IsBusy
 	cmp r0, #0
 	bne .Lov07_021062da
 	adds r0, r4, #0
@@ -1896,7 +1896,7 @@ WishesScene_IconPageFadeOut: @ 0x021062e4
 	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov07_02106326
-	bl func_02040870
+	bl Save_IsBusy
 	cmp r0, #0
 	bne .Lov07_02106326
 	adds r0, r4, #0
@@ -1998,10 +1998,10 @@ WishesScene_ShopUpdate: @ 0x02106368
 	ldr r0, ov07_data_02106404 @ =0x020d0c64
 	movs r1, #0x55
 	movs r2, #0xa
-	bl func_02041060
+	bl SavingNotice_SetPosition
 	ldr r0, ov07_data_02106404 @ =0x020d0c64
 	movs r1, #1
-	bl func_02040ff8
+	bl SavingNotice_Update
 	add sp, #8
 	pop {r4, pc}
 ov07_data_021063f8: @ 0x021063f8
@@ -2028,13 +2028,13 @@ CharacterSelectScene_Ctor: @ 0x0210640c
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_02018cfc
+	bl SingleWorldView_Ctor
 	ldr r0, ov07_data_02106454 @ =0x0000049c
 	adds r0, r4, r0
-	bl func_02004d88
+	bl BgScreen_Ctor
 	ldr r0, ov07_data_02106458 @ =0x000004b8
 	adds r0, r4, r0
-	bl func_02004d88
+	bl BgScreen_Ctor
 	ldr r1, ov07_data_0210645c @ =0x00000464
 	movs r0, #0
 	strb r0, [r4, r1]
@@ -2113,7 +2113,7 @@ CharacterSelectScene_Dtor: @ 0x02106460
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	adds r0, r7, r0
-	bl func_02018cbc
+	bl SingleWorldView_Dtor
 	adds r0, r7, #0
 	bl MenuScene_BaseDtor
 	adds r0, r7, #0
@@ -2186,7 +2186,7 @@ CharacterSelectScene_DeletingDtor: @ 0x021064f8
 	movs r0, #0xf1
 	lsls r0, r0, #2
 	adds r0, r7, r0
-	bl func_02018cbc
+	bl SingleWorldView_Dtor
 	adds r0, r7, #0
 	bl MenuScene_BaseDtor
 	adds r0, r7, #0
@@ -2224,12 +2224,12 @@ CharacterSelectScene_Load: @ 0x02106594
 	movs r1, #0x80
 	movs r2, #0x44
 	bl MenuScene_CreateCaptionAt
-	bl func_0203eac0
+	bl PlayerInfo_InitAll
 	movs r1, #0xf1
 	lsls r1, r1, #2
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_02044fe4
+	bl MenuScene_SetWorldView
 	ldr r1, ov07_data_02106668 @ =0x00000468
 	adds r0, r4, r1
 	adds r1, #0xc8
@@ -2247,7 +2247,7 @@ CharacterSelectScene_Load: @ 0x02106594
 	movs r1, #0x4f
 	lsls r1, r1, #4
 	str r0, [r4, r1]
-	bl func_02014e10
+	bl Oam_GetDefaultPriority
 	adds r3, r0, #0
 	ldr r0, ov07_data_02106670 @ =0x027e0bb0
 	movs r1, #0x4f
@@ -2255,7 +2255,7 @@ CharacterSelectScene_Load: @ 0x02106594
 	ldr r0, [r0]
 	ldr r1, [r4, r1]
 	movs r2, #0x50
-	bl func_02013fd0
+	bl SpriteList_SetSpriteOrder
 	movs r0, #0x4f
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -2273,10 +2273,10 @@ CharacterSelectScene_Load: @ 0x02106594
 	ldr r0, ov07_data_02106674 @ =0x0000049c
 	movs r1, #2
 	adds r0, r4, r0
-	bl func_02004f48
+	bl BgScreen_GetBgLayer
 	movs r1, #0
 	movs r2, #0xc0
-	bl func_02005370
+	bl BgLayer_SetScrollOffset
 	ldr r0, ov07_data_02106678 @ =0x000004dc
 	adds r0, r4, r0
 	bl sym_020fe8c8
@@ -2403,9 +2403,9 @@ CharacterSelectScene_SetupDisplay: @ 0x021066d8
 	movs r1, #4
 	bl VramPool_Init
 	movs r0, #0
-	bl func_020148e8
+	bl Oam_SetDefaultPriority
 	movs r0, #0
-	bl func_02014970
+	bl Oam_Init
 	ldr r2, ov07_data_021067f0 @ =0x04000304
 	ldr r0, ov07_data_021067f4 @ =0xffff7fff
 	ldrh r1, [r2]
@@ -2792,18 +2792,18 @@ CharacterSelectScene_Update: @ 0x02106834
 	ldr r1, [r5, r0]
 	ldr r0, ov07_data_02106b34 @ =0x020d127c
 	str r1, [r0, #0x24]
-	bl func_0203ebd0
+	bl PlayerInfo_RandomizeOpponentCharacters
 	b .Lov07_02106a76
 .Lov07_02106a6e:
 	ldr r0, ov07_data_02106b28 @ =0x000004d8
 	ldr r0, [r5, r0]
-	bl func_0203ecbc
+	bl PlayerInfo_SetPlayerCharacter
 .Lov07_02106a76:
 	ldr r0, ov07_data_02106b14 @ =0x020d0c2c
 	ldr r0, [r0]
 	cmp r0, #0
 	bne .Lov07_02106a84
-	bl func_0203ec9c
+	bl PlayerInfo_SaveCharacters
 	b .Lov07_02106aa6
 .Lov07_02106a84:
 	cmp r0, #2
@@ -2921,7 +2921,7 @@ CharacterSelectScene_ShowCharacter: @ 0x02106b40
 	ldr r1, ov07_data_02106d54 @ =0x000004d8
 	ldr r0, [sp, #8]
 	ldr r0, [r0, r1]
-	bl func_0203e4cc
+	bl Character_GetNameText
 	adds r4, r0, #0
 	movs r0, #0x26
 	lsls r0, r0, #0xe
@@ -2981,14 +2981,14 @@ CharacterSelectScene_ShowCharacter: @ 0x02106b40
 	bl SpriteList_AddAt
 	ldr r1, ov07_data_02106d5c @ =0x000004f4
 	str r0, [r5, r1]
-	bl func_02014e10
+	bl Oam_GetDefaultPriority
 	adds r3, r0, #0
 	ldr r0, ov07_data_02106d60 @ =0x027e0bb0
 	ldr r1, ov07_data_02106d5c @ =0x000004f4
 	ldr r0, [r0]
 	ldr r1, [r5, r1]
 	movs r2, #0x50
-	bl func_02013fd0
+	bl SpriteList_SetSpriteOrder
 	ldr r0, ov07_data_02106d5c @ =0x000004f4
 	movs r2, #0x82
 	ldr r0, [r5, r0]
@@ -3052,14 +3052,14 @@ CharacterSelectScene_ShowCharacter: @ 0x02106b40
 	bl SpriteList_AddAt
 	ldr r1, ov07_data_02106d68 @ =0x00000508
 	str r0, [r4, r1]
-	bl func_02014e10
+	bl Oam_GetDefaultPriority
 	adds r3, r0, #0
 	ldr r0, ov07_data_02106d60 @ =0x027e0bb0
 	ldr r1, ov07_data_02106d68 @ =0x00000508
 	ldr r0, [r0]
 	ldr r1, [r4, r1]
 	movs r2, #0x50
-	bl func_02013fd0
+	bl SpriteList_SetSpriteOrder
 	ldr r0, ov07_data_02106d68 @ =0x00000508
 	movs r2, #0x26
 	ldr r0, [r4, r0]
@@ -3123,14 +3123,14 @@ CharacterSelectScene_ShowCharacter: @ 0x02106b40
 	bl SpriteList_AddAt
 	ldr r1, ov07_data_02106d6c @ =0x0000051c
 	str r0, [r4, r1]
-	bl func_02014e10
+	bl Oam_GetDefaultPriority
 	adds r3, r0, #0
 	ldr r0, ov07_data_02106d60 @ =0x027e0bb0
 	ldr r1, ov07_data_02106d6c @ =0x0000051c
 	ldr r0, [r0]
 	ldr r1, [r4, r1]
 	movs r2, #0x50
-	bl func_02013fd0
+	bl SpriteList_SetSpriteOrder
 	ldr r0, ov07_data_02106d6c @ =0x0000051c
 	movs r2, #0xae
 	ldr r0, [r4, r0]
@@ -3236,7 +3236,7 @@ WishesScene_BillboardEditorEnter: @ 0x02106d90
 	str r0, [r5, r2]
 	ldr r0, [r5, r2]
 	adds r2, #0x82
-	bl func_0204cfec
+	bl Obj0F2_SetupCanvas
 	ldr r0, ov07_data_02106e38 @ =0x00000584
 	ldr r1, [r5, r0]
 	movs r0, #0
@@ -3244,7 +3244,7 @@ WishesScene_BillboardEditorEnter: @ 0x02106d90
 	cmp r1, r0
 	beq .Lov07_02106df8
 	movs r0, #6
-	bl func_02040984
+	bl Save_ReadEntry
 	adds r4, r0, #0
 	ldr r0, ov07_data_02106e34 @ =0x0000059c
 	movs r2, #2
@@ -3252,9 +3252,9 @@ WishesScene_BillboardEditorEnter: @ 0x02106d90
 	adds r1, r4, #0
 	lsls r2, r2, #0xa
 	movs r3, #1
-	bl func_0204d6a4
+	bl Obj0F2_ImportLinear
 	adds r0, r4, #0
-	bl func_0200365c
+	bl SaveRecord_GetHeader
 	bl Heap_Free
 .Lov07_02106df8:
 	movs r0, #0x16
@@ -3267,7 +3267,7 @@ WishesScene_BillboardEditorEnter: @ 0x02106d90
 	ldr r0, [r5, r0]
 	lsls r2, r2, #0xa
 	movs r3, #0
-	bl func_0204d6a4
+	bl Obj0F2_ImportLinear
 	movs r0, #0x16
 	lsls r0, r0, #6
 	ldr r0, [r5, r0]
@@ -3312,7 +3312,7 @@ WishesScene_BillboardEditorUpdate: @ 0x02106e40
 	ldr r0, ov07_data_02106ee4 @ =0x0000059c
 	movs r4, #1
 	ldr r0, [r5, r0]
-	bl func_0204d1f8
+	bl Obj0F2_SetDone
 .Lov07_02106e6c:
 	ldr r0, ov07_data_02106ee8 @ =0x00000578
 	ldr r1, [r5, r0]
@@ -3325,7 +3325,7 @@ WishesScene_BillboardEditorUpdate: @ 0x02106e40
 	ldrb r1, [r1]
 	cmp r1, #1
 	bne .Lov07_02106ee0
-	bl func_0204d7ec
+	bl Obj0F2_IsModified
 	cmp r0, #0
 	bne .Lov07_02106e92
 	ldr r0, ov07_data_02106eec @ =0x0000057c
@@ -3346,7 +3346,7 @@ WishesScene_BillboardEditorUpdate: @ 0x02106e40
 	ldr r0, [r5, r0]
 	ldr r1, [r5, r1]
 	lsls r2, r2, #0xa
-	bl func_0204d63c
+	bl Obj0F2_ExportLinear
 	cmp r4, #1
 	ldr r0, ov07_data_02106eec @ =0x0000057c
 	bne .Lov07_02106ebe
@@ -3410,7 +3410,7 @@ BillboardPicker_CreateCellSprite: @ 0x02106f10
 	adds r0, r4, #0
 	adds r2, r1, #0
 	add r3, sp, #8
-	bl func_0201b198
+	bl Bitmap4bpp_ToSprite
 	adds r0, r4, #0
 	bl Heap_Free
 	movs r3, #0
@@ -3515,7 +3515,7 @@ WishesScene_BillboardPickerEnter: @ 0x02106fc0
 	blx MI_CpuFill8
 	add r0, sp, #4
 	add r1, sp, #0xc
-	bl func_02040c9c
+	bl Save_GetOtherSlotBillboards
 	adds r0, r4, #0
 	movs r1, #1
 	bl MenuScene_CreateBackButton
@@ -3653,7 +3653,7 @@ WishesScene_BillboardPickerUpdate: @ 0x021070b0
 	beq .Lov07_02107132
 	ldr r0, ov07_data_02107404 @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204a730
+	bl GridPicker_IsActive
 	cmp r0, #0
 	beq .Lov07_02107132
 	movs r0, #0xfa
@@ -3675,7 +3675,7 @@ WishesScene_BillboardPickerUpdate: @ 0x021070b0
 	bl MenuScene_SetState
 	ldr r0, ov07_data_02107404 @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204a56c
+	bl GridPicker_Hide
 	bl Sound_PlayButton3
 .Lov07_02107132:
 	ldr r0, ov07_data_02107404 @ =0x000005a4
@@ -3702,7 +3702,7 @@ WishesScene_BillboardPickerUpdate: @ 0x021070b0
 	lsls r1, r1, #0x10
 	lsrs r5, r1, #0x10
 .Lov07_02107160:
-	bl func_0204a690
+	bl GridPicker_IsSelectionEnabled
 	cmp r0, #0
 	bne .Lov07_02107170
 	movs r0, #6
@@ -3714,7 +3714,7 @@ WishesScene_BillboardPickerUpdate: @ 0x021070b0
 	beq .Lov07_021071a0
 	ldr r0, ov07_data_02107404 @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204a56c
+	bl GridPicker_Hide
 	ldr r0, ov07_data_02107400 @ =0x0000057c
 	movs r1, #3
 	add sp, #0x18
@@ -3730,7 +3730,7 @@ WishesScene_BillboardPickerUpdate: @ 0x021070b0
 	blx r3
 	ldr r0, ov07_data_02107404 @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204a70c
+	bl GridPicker_IsClosed
 	cmp r0, #1
 	beq .Lov07_021071a2
 .Lov07_021071a0:
@@ -3797,7 +3797,7 @@ WishesScene_BillboardPickerUpdate: @ 0x021070b0
 	lsls r1, r1, #0x10
 	lsrs r5, r1, #0x10
 .Lov07_0210721c:
-	bl func_0204a690
+	bl GridPicker_IsSelectionEnabled
 	cmp r0, #0
 	bne .Lov07_0210722c
 	movs r0, #6
@@ -3811,16 +3811,16 @@ WishesScene_BillboardPickerUpdate: @ 0x021070b0
 	add r2, sp, #0xc
 	adds r1, #0xe4
 	ldr r1, [r1]
-	bl func_02003d64
+	bl SaveFS_LoadRecordById
 	movs r1, #0
 	str r1, [sp, #8]
 	movs r1, #0x40
 	adds r6, r0, #0
 	adds r2, r1, #0
 	add r3, sp, #8
-	bl func_0201b198
+	bl Bitmap4bpp_ToSprite
 	adds r0, r6, #0
-	bl func_0200365c
+	bl SaveRecord_GetHeader
 	bl Heap_Free
 	movs r0, #0xac
 	movs r1, #0x2e
@@ -3923,13 +3923,13 @@ WishesScene_BillboardPickerUpdate: @ 0x021070b0
 	adds r1, #0xe4
 	ldr r1, [r1]
 	bl BillboardPicker_SetSelected
-	bl func_020408c0
+	bl Save_DeferWriteCurrentSlot
 	ldr r0, ov07_data_02107400 @ =0x0000057c
 	movs r1, #1
 	str r1, [r4, r0]
 	adds r0, #0x28
 	ldr r0, [r4, r0]
-	bl func_0204a58c
+	bl GridPicker_Show
 	b .Lov07_02107344
 .Lov07_02107336:
 	ldr r0, ov07_data_02107400 @ =0x0000057c
@@ -3937,7 +3937,7 @@ WishesScene_BillboardPickerUpdate: @ 0x021070b0
 	str r1, [r4, r0]
 	adds r0, #0x28
 	ldr r0, [r4, r0]
-	bl func_0204a58c
+	bl GridPicker_Show
 .Lov07_02107344:
 	adds r0, r4, #0
 	bl WishesScene_SetEditorMessage
@@ -4026,7 +4026,7 @@ WishesScene_BillboardPickerUpdate: @ 0x021070b0
 	strh r0, [r1, #0x32]
 .Lov07_021073f6:
 	movs r0, #6
-	bl func_0205de24
+	bl SaveDir_LoadChecked
 	ldr r1, ov07_data_02107404 @ =0x000005a4
 	b .Lov07_02107428
 ov07_data_02107400: @ 0x02107400
@@ -4054,16 +4054,16 @@ ov07_data_02107424: @ 0x02107424
 	ldr r1, [r4, r1]
 	adds r1, #0xe4
 	ldr r1, [r1]
-	bl func_02003d94
+	bl SaveDir_FindById
 	ldr r1, [r5, #0xc]
 	lsls r0, r0, #5
 	adds r0, r1, r0
-	bl func_0205ddd4
+	bl SaveFS_BeginDeleteRecordChecked
 	movs r1, #0x5a
 	lsls r1, r1, #4
 	str r0, [r4, r1]
 	adds r0, r5, #0
-	bl func_02003910
+	bl SaveDir_Free
 	ldr r0, ov07_data_02107744 @ =0x0000057c
 	movs r1, #0xa
 	str r1, [r4, r0]
@@ -4074,7 +4074,7 @@ ov07_data_02107424: @ 0x02107424
 	str r1, [r4, r0]
 	adds r0, #0x28
 	ldr r0, [r4, r0]
-	bl func_0204a58c
+	bl GridPicker_Show
 .Lov07_02107460:
 	adds r0, r4, #0
 	bl WishesScene_SetEditorMessage
@@ -4097,10 +4097,10 @@ ov07_data_02107424: @ 0x02107424
 .Lov07_02107488:
 	adds r3, #0x24
 	adds r0, r4, r3
-	bl func_0205dde8
+	bl SaveJob_PollChecked
 	cmp r0, #0
 	beq .Lov07_02107532
-	bl func_0200326c
+	bl SaveFS_GetStatus
 	cmp r0, #2
 	bne .Lov07_02107532
 	movs r0, #0x5a
@@ -4114,10 +4114,10 @@ ov07_data_02107424: @ 0x02107424
 	bl WishesScene_SetEditorMessage
 	ldr r0, ov07_data_02107748 @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204a58c
+	bl GridPicker_Show
 	ldr r0, ov07_data_02107748 @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204aa28
+	bl GridPicker_RebuildTabs
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
 .Lov07_021074c4:
@@ -4189,7 +4189,7 @@ ov07_data_02107424: @ 0x02107424
 	bl WishesScene_SetEditorMessage
 	ldr r0, ov07_data_02107748 @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204a58c
+	bl GridPicker_Show
 	movs r0, #0x16
 	lsls r0, r0, #6
 	ldr r0, [r4, r0]
@@ -4250,7 +4250,7 @@ ov07_data_02107424: @ 0x02107424
 	movs r0, #6
 	lsls r2, r2, #0xa
 	lsrs r3, r3, #0x10
-	bl func_0204099c
+	bl Save_BeginWriteEntry
 	movs r2, #0x16
 	movs r1, #0
 	lsls r2, r2, #6
@@ -4277,7 +4277,7 @@ ov07_data_02107424: @ 0x02107424
 	movs r1, #0
 	bl Text_Get
 	movs r1, #2
-	bl func_02016028
+	bl Text_GetWidth
 	adds r5, r0, #0
 	ldr r0, ov07_data_02107758 @ =0x00000cc7
 	movs r1, #0
@@ -4310,7 +4310,7 @@ ov07_data_02107424: @ 0x02107424
 	lsls r1, r1, #6
 	str r0, [r4, r1]
 .Lov07_02107650:
-	bl func_02040870
+	bl Save_IsBusy
 	cmp r0, #0
 	beq .Lov07_0210766a
 	movs r0, #0x17
@@ -4318,7 +4318,7 @@ ov07_data_02107424: @ 0x02107424
 	movs r1, #1
 	ldr r0, [r4, r0]
 	lsls r1, r1, #0xc
-	bl func_02013240
+	bl Sprite_AdvanceFrameLooped
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
 .Lov07_0210766a:
@@ -4354,10 +4354,10 @@ ov07_data_02107424: @ 0x02107424
 	str r1, [r4, r0]
 	adds r0, #0x28
 	ldr r0, [r4, r0]
-	bl func_0204aa28
+	bl GridPicker_RebuildTabs
 	ldr r0, ov07_data_02107748 @ =0x000005a4
 	ldr r0, [r4, r0]
-	bl func_0204a58c
+	bl GridPicker_Show
 	adds r0, r4, #0
 	bl WishesScene_SetEditorMessage
 	add sp, #0x18
@@ -4455,7 +4455,7 @@ ov07_data_0210776c: @ 0x0210776c
 	str r1, [r4, r0]
 	adds r0, #0x28
 	ldr r0, [r4, r0]
-	bl func_0204a58c
+	bl GridPicker_Show
 	movs r0, #0x16
 	lsls r0, r0, #6
 	ldr r0, [r4, r0]
@@ -4547,7 +4547,7 @@ ov07_data_0210776c: @ 0x0210776c
 	str r2, [r4, r0]
 	subs r0, r1, #4
 	ldr r0, [r4, r0]
-	bl func_0204a58c
+	bl GridPicker_Show
 .Lov07_0210783e:
 	adds r0, r4, #0
 	bl WishesScene_SetEditorMessage
@@ -4607,7 +4607,7 @@ WishesScene_BillboardPageSlideOut: @ 0x02107898
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov07_021078ae
-	bl func_02040934
+	bl Save_FlushDeferred
 .Lov07_021078ae:
 	ldr r0, ov07_data_02107904 @ =0x000005a4
 	movs r1, #0
@@ -4643,7 +4643,7 @@ WishesScene_BillboardPageSlideOut: @ 0x02107898
 	ldr r0, [r4, r1]
 	cmp r2, r0
 	bne .Lov07_02107902
-	bl func_02040870
+	bl Save_IsBusy
 	cmp r0, #0
 	bne .Lov07_02107902
 	adds r0, r4, #0
@@ -4675,7 +4675,7 @@ WishesScene_BillboardPageFadeOut: @ 0x0210790c
 	blx Fader_IsFading
 	cmp r0, #0
 	bne .Lov07_02107944
-	bl func_02040870
+	bl Save_IsBusy
 	cmp r0, #0
 	bne .Lov07_02107944
 	adds r0, r4, #0
@@ -5563,10 +5563,10 @@ PopupMenu_Ctor: @ 0x02107fe8
 	bl PopupMenu_InitInput
 	adds r0, r5, #0
 	adds r0, #0x14
-	bl func_020183b4
+	bl KeyRepeat_Ctor
 	adds r0, r5, #0
 	adds r0, #0x24
-	bl func_020183b4
+	bl KeyRepeat_Ctor
 	adds r0, r5, #0
 	adds r0, #0x3c
 	movs r1, #0
@@ -5629,7 +5629,7 @@ PopupMenu_Ctor: @ 0x02107fe8
 	str r0, [sp, #0x14]
 	bl Text_Get
 	movs r1, #2
-	bl func_02016028
+	bl Text_GetWidth
 	adds r1, r0, #0
 	adds r2, r5, #0
 	adds r2, #0x94
@@ -5997,7 +5997,7 @@ PopupMenu_Update: @ 0x021082dc
 	adds r1, r1, r2
 	ldr r2, [r7, #0x44]
 	adds3 r2, r2, 2
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 	movs r2, #0x50
 	ldrsb r2, [r7, r2]
 	ldr r0, [r7, #0x4c]
@@ -6301,7 +6301,7 @@ PopupMenu_Update: @ 0x021082dc
 	adds r3, #0x16
 	subs r1, r1, r3
 	movs r3, #1
-	bl func_0201354c
+	bl Sprite_DrawAt
 	b .Lov07_0210865e
 .Lov07_021085a6:
 	adds r0, r4, #0
@@ -6336,7 +6336,7 @@ PopupMenu_Update: @ 0x021082dc
 	subs r1, r1, r2
 	ldr r2, [r7, #0x44]
 	adds3 r2, r2, 2
-	bl Sprite_SetCenter
+	bl TextSprite_SetCenter
 	movs r2, #0x50
 	ldrsb r2, [r7, r2]
 	ldr r0, [r7, #0x4c]

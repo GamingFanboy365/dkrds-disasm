@@ -2015,7 +2015,7 @@ ParticleSystem_Draw: @ 0x02021038
 	adds r0, #0x80
 	ldr r0, [r0]
 	add r1, sp, #0x34
-	bl func_020162e0
+	bl TexEntry_GetDrawParams
 	adds r0, r5, #0
 	adds r0, #0xc0
 	ldrb r0, [r0]
@@ -2050,7 +2050,7 @@ ParticleSystem_Draw: @ 0x02021038
 	str r0, [sp, #0x14]
 	ldrsh r3, [r5, r3]
 	adds r0, r4, #0
-	blx func_01ffd4ec
+	blx Billboard3D_DrawBatchFlat
 	b .L0202117c
 .L020210a6:
 	adds r0, r5, #0
@@ -2117,7 +2117,7 @@ ParticleSystem_Draw: @ 0x02021038
 	str r0, [sp, #0x24]
 	ldrsh r3, [r5, r3]
 	adds r0, r4, #0
-	blx func_01ffd158
+	blx Billboard3D_DrawBatch
 	b .L0202117c
 .L0202112a:
 	adds r2, r5, #0
@@ -2159,7 +2159,7 @@ ParticleSystem_Draw: @ 0x02021038
 	ldrsh r3, [r5, r3]
 	adds r0, r4, #0
 	add r1, sp, #0x58
-	blx func_01ffd158
+	blx Billboard3D_DrawBatch
 .L0202117c:
 	add r0, sp, #0x58
 	bl GeomBuffer_EndDL
@@ -2351,11 +2351,11 @@ PathFinder_Build: @ 0x02021294
 	bne .L02021354
 	ldr r0, [r6, #8]
 	adds r1, r7, #0
-	bl func_0201edd0
+	bl Placement_GetNextLinkCount
 	str r0, [sp, #0xc]
 	ldr r0, [r6, #8]
 	adds r1, r7, #0
-	bl func_0201edb4
+	bl Placement_GetPrevLinkCount
 	ldr r1, [sp, #0xc]
 	movs r4, #0
 	adds r0, r1, r0
@@ -2369,13 +2369,13 @@ PathFinder_Build: @ 0x02021294
 	bge .L02021308
 	adds r1, r4, #0
 	adds r2, r7, #0
-	bl func_0201ee14
+	bl Placement_GetNextLink
 	b .L02021312
 .L02021308:
 	ldr r1, [sp, #0xc]
 	adds r2, r7, #0
 	subs r1, r4, r1
-	bl func_0201edec
+	bl Placement_GetPrevLink
 .L02021312:
 	adds r5, r0, #0
 	ldr r0, [sp]
@@ -2529,12 +2529,12 @@ PathFinder_FindPath: @ 0x02021384
 	ldr r1, [sp]
 	ldr r0, [r6, #8]
 	ldr r1, [r1, #0xc]
-	bl func_0201edd0
+	bl Placement_GetNextLinkCount
 	ldr r1, [sp]
 	str r0, [sp, #0x20]
 	ldr r0, [r6, #8]
 	ldr r1, [r1, #0xc]
-	bl func_0201edb4
+	bl Placement_GetPrevLinkCount
 	movs r1, #0
 	str r1, [sp, #0xc]
 	ldr r1, [sp, #0x20]
@@ -2551,7 +2551,7 @@ PathFinder_FindPath: @ 0x02021384
 	bge .L0202145e
 	ldr r2, [sp]
 	ldr r2, [r2, #0xc]
-	bl func_0201ee14
+	bl Placement_GetNextLink
 	b .L0202146c
 .L0202145e:
 	adds r2, r1, #0
@@ -2559,7 +2559,7 @@ PathFinder_FindPath: @ 0x02021384
 	subs r1, r2, r1
 	ldr r2, [sp]
 	ldr r2, [r2, #0xc]
-	bl func_0201edec
+	bl Placement_GetPrevLink
 .L0202146c:
 	ldr r2, [sp]
 	adds r7, r0, #0
@@ -2858,12 +2858,12 @@ Obj0A6_Init: @ 0x02021640
 	adds r0, r4, #0
 	adds r1, r4, r1
 	movs r2, #0xb
-	bl func_0200e670
+	bl Object_InitCollider
 	movs r0, #0x42
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	movs r1, #7
-	bl func_0201916c
+	bl Collider_AddToMask
 	ldr r0, data_020216b8 @ =0x027e0be4
 	movs r1, #0x42
 	lsls r1, r1, #2
@@ -2957,7 +2957,7 @@ Obj0A6_InitPath: @ 0x02021730
 	ldr r2, [r2]
 	adds r0, #0xcc
 	movs r3, #5
-	bl func_0201e324
+	bl SplinePath_InitById
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_02021748: @ 0x02021748
@@ -2973,7 +2973,7 @@ Obj0A6_FollowPath: @ 0x0202174c
 	adds r1, r4, r1
 	adds r0, #0xcc
 	adds r2, #0x20
-	bl func_0201e3b8
+	bl SplinePath_GetPosition
 	movs r1, #1
 	lsls r1, r1, #8
 	movs r0, #0x85
@@ -2998,7 +2998,7 @@ Obj0A6_Dtor: @ 0x02021770
 	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	adds r0, #0xcc
-	bl func_0201e2d4
+	bl SplinePath_Dtor
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -3023,7 +3023,7 @@ Obj0A6_DeletingDtor: @ 0x020217a4
 	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	adds r0, #0xcc
-	bl func_0201e2d4
+	bl SplinePath_Dtor
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -3050,7 +3050,7 @@ Obj0A6_Draw: @ 0x020217e0
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
 	add r1, sp, #0x14
-	bl func_020162e0
+	bl TexEntry_GetDrawParams
 	adds r3, r5, #0
 	movs r1, #0x14
 	add r0, sp, #0x14
@@ -3070,7 +3070,7 @@ Obj0A6_Draw: @ 0x020217e0
 	add r1, sp, #0x4c
 	ldr r0, [r0, #4]
 	adds r3, #0x20
-	blx func_01ffdb14
+	blx DropShadow_Draw
 	adds r0, r5, #0
 	adds r4, #0xc
 	adds r2, r5, #0
@@ -3087,7 +3087,7 @@ Obj0A6_Draw: @ 0x020217e0
 	cmp r1, r0
 	bne .L02021876
 	movs r0, #0x14
-	blx func_01ffd838
+	blx Decal_GetDLSize
 	adds r1, r5, #0
 	adds r1, #0x88
 	ldr r1, [r1]
@@ -3559,7 +3559,7 @@ Obj093_Dtor: @ 0x02021bb8
 	adds r0, #0xa4
 	bl TouchTrigger_Dtor
 	adds r0, r4, #0
-	bl func_0200ec1c
+	bl ModelObject_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -3570,7 +3570,7 @@ Obj093_DeletingDtor: @ 0x02021bcc
 	adds r0, #0xa4
 	bl TouchTrigger_Dtor
 	adds r0, r4, #0
-	bl func_0200ec1c
+	bl ModelObject_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -3852,7 +3852,7 @@ Obj117_Update: @ 0x02021dac
 	ldr r3, data_02021f24 @ =0x7fffffff
 	adds r0, #0x28
 	adds r1, #0x20
-	bl func_020186a4
+	bl DrawBudget_GetParticleScale
 	ldr r1, data_02021f28 @ =0x00000333
 	cmp r0, r1
 	bgt .L02021dee
@@ -3992,7 +3992,7 @@ Obj117_Update: @ 0x02021dac
 	lsls r2, r2, #4
 	adds r1, r0, #0
 	adds r2, r5, r2
-	blx func_02010ba4
+	blx Mtx43_PreTranslate
 	b .L02021f08
 .L02021ef0:
 	adds r0, r1, #4
@@ -4354,7 +4354,7 @@ Obj117_Draw: @ 0x0202218c
 	adds r0, #0x80
 	ldr r0, [r0]
 	add r1, sp, #0x34
-	bl func_020162e0
+	bl TexEntry_GetDrawParams
 	adds r0, r5, #0
 	adds r0, #0xbe
 	ldrh r0, [r0]
@@ -4399,7 +4399,7 @@ Obj117_Draw: @ 0x0202218c
 	adds r0, r4, #0
 	ldrsh r3, [r5, r3]
 	adds r0, #0xc
-	blx func_01ffd158
+	blx Billboard3D_DrawBatch
 	movs r0, #5
 	lsls r0, r0, #6
 	ldr r0, [r5, r0]
@@ -4575,7 +4575,7 @@ Obj114_Emit: @ 0x02022338
 	ldr r3, data_02022438 @ =0x7fffffff
 	adds r0, #0x28
 	adds r1, #0xcc
-	bl func_020186a4
+	bl DrawBudget_GetParticleScale
 	cmp r4, r0
 	bhi .L0202242c
 	adds r0, r5, #0
@@ -5303,7 +5303,7 @@ Obj113_State2: @ 0x02022874
 	ldr r3, data_02022950 @ =0x7fffffff
 	adds r0, #0x28
 	adds r1, #0xcc
-	bl func_020186a4
+	bl DrawBudget_GetParticleScale
 	cmp r5, r0
 	bhi .L0202291a
 	adds r0, r4, #0
@@ -5548,7 +5548,7 @@ Obj11A_Init: @ 0x02022adc
 	adds r0, r7, #0
 	adds r0, #0xc8
 	movs r2, #4
-	bl func_02011194
+	bl BillboardSprite_SetModel
 	ldr r0, data_02022c44 @ =0x0000117d
 	bl Asset_GetThunk
 	adds r1, r0, #0
@@ -5560,7 +5560,7 @@ Obj11A_Init: @ 0x02022adc
 	adds r0, #0xe0
 	add r1, sp, #0x10
 	movs r2, #0
-	bl func_02016c30
+	bl Texture_SetFrame
 	ldr r0, data_02022c48 @ =0x000074cd
 	adds r1, r7, #0
 	str r0, [r7, #0x2c]
@@ -5570,7 +5570,7 @@ Obj11A_Init: @ 0x02022adc
 	ldr r3, data_02022c50 @ =0x7fffffff
 	adds r0, #0x28
 	adds r1, #0x20
-	bl func_020186a4
+	bl DrawBudget_GetParticleScale
 	adds r2, r0, #0
 	ldr r1, data_02022c54 @ =0x00000333
 	movs r0, #7
@@ -5868,7 +5868,7 @@ Obj11A_Draw: @ 0x02022d58
 	ldr r2, [r2]
 	adds r0, #0xe0
 	add r1, sp, #0xc
-	bl func_02016c30
+	bl Texture_SetFrame
 	adds r1, r5, #0
 	adds r1, #0xd4
 	ldr r0, [r5, #0x2c]
@@ -6161,7 +6161,7 @@ Obj0BA_LoadTexture: @ 0x02022f8c
 	adds r0, r4, #0
 	adds r0, #0x7c
 	movs r2, #4
-	bl func_02011194
+	bl BillboardSprite_SetModel
 	adds r1, r4, #0
 	adds r1, #0x8c
 	adds r0, r4, #0
@@ -6188,7 +6188,7 @@ Obj0BA_LoadTexture: @ 0x02022f8c
 	adds r0, #0x84
 	ldr r0, [r0]
 	add r1, sp, #0
-	bl func_020162e0
+	bl TexEntry_GetDrawParams
 	ldr r1, [sp, #0x14]
 	ldr r0, [sp, #0x10]
 	lsls r2, r1, #0xc
@@ -6687,7 +6687,7 @@ Obj0BA_State3: @ 0x02023368
 	ldr r2, [r2]
 	lsls r0, r0, #0xc
 	adds r1, r5, #0
-	bl func_0201e2b0
+	bl Sound_AttenuateByCamera
 	adds r1, r0, #0
 	cmp r1, #0
 	ble .L02023414
@@ -6702,7 +6702,7 @@ Obj0BA_State3: @ 0x02023368
 	movs r0, #0x3a
 	movs r2, #1
 	lsls r3, r3, #8
-	bl func_0201d9d8
+	bl Sound_PlaySEEx
 .L02023414:
 	add sp, #0x14
 	pop {r4, r5, pc}
@@ -6825,7 +6825,7 @@ Obj0BA_Draw: @ 0x02023484
 	adds r0, #0x84
 	ldr r0, [r0]
 	add r1, sp, #4
-	bl func_020162e0
+	bl TexEntry_GetDrawParams
 	adds r0, r6, #0
 	add r1, sp, #0x28
 	add r2, sp, #4
@@ -7427,7 +7427,7 @@ Obj118_Emit: @ 0x02023944
 	ldr r3, [r3]
 	adds r0, #0x28
 	adds r1, #0x20
-	bl func_020186a4
+	bl DrawBudget_GetParticleScale
 	cmp r4, r0
 	bhi .L02023a38
 	adds r0, r5, #0
@@ -7816,7 +7816,7 @@ Obj002_Init: @ 0x02023c38
 	adds r1, r5, r1
 	movs r2, #0xb
 	adds r3, r4, #0
-	bl func_0200e670
+	bl Object_InitCollider
 	ldr r0, [r5, #0x20]
 	str r0, [sp, #8]
 	ldr r1, [r5, #0x24]
@@ -7830,12 +7830,12 @@ Obj002_Init: @ 0x02023c38
 	lsls r0, r0, #2
 	adds r0, r5, r0
 	add r1, sp, #8
-	bl func_02019150
+	bl Collider_SetPosition
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r5, r0
 	movs r1, #7
-	bl func_0201916c
+	bl Collider_AddToMask
 	movs r1, #0x6b
 	lsls r1, r1, #2
 	ldr r2, [r5, r1]
@@ -7888,7 +7888,7 @@ Obj002_Vfunc14: @ 0x02023d10
 	adds r1, #0x20
 	adds r2, #0x10
 	lsls r3, r3, #0x10
-	bl func_0201e278
+	bl Sound_AttenuateByDistance
 	adds r1, r0, #0
 	beq .L02023d6a
 	movs r0, #0x47
@@ -7939,7 +7939,7 @@ Obj002_Draw: @ 0x02023d94
 	ldr r3, data_02023d98 @ =0x0200f4a5
 	bx r3
 data_02023d98: @ 0x02023d98
-	.word Obj0DB_Draw
+	.word DrawObject_Draw
 
 	thumb_func_start Obj002_Dtor
 Obj002_Dtor: @ 0x02023d9c
@@ -8016,7 +8016,7 @@ Obj044_Ctor: @ 0x02023e18
 	str r0, [r4, #0x48]
 	adds r0, r4, #0
 	adds r0, #0xf4
-	bl func_02019130
+	bl Collider_Ctor
 	adds r0, r4, #0
 	ldr r1, data_02023e64 @ =0x02095e78
 	adds r0, #0xf4
@@ -8106,7 +8106,7 @@ Obj044_Init: @ 0x02023ec4
 	adds r0, r4, #0
 	adds r0, #0xcc
 	movs r2, #4
-	bl func_02011194
+	bl BillboardSprite_SetModel
 	movs r1, #2
 	adds r0, r4, #0
 	lsls r1, r1, #0xc
@@ -8255,7 +8255,7 @@ Obj044_OrientAlong: @ 0x02023ff4
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0x9c
-	bl func_02010aa0
+	bl Mtx33_FromDirection
 	movs r0, #1
 	ldr r5, [r4, #0x2c]
 	lsls r0, r0, #0xc
@@ -8374,7 +8374,7 @@ Obj044_Callback1: @ 0x020240d8
 	adds r1, r5, #0
 	add r2, sp, #0
 	adds r3, #0x20
-	bl func_02011294
+	bl BillboardSprite_Draw
 	adds r0, r4, #0
 	adds r5, #0xc
 	adds r2, r4, #0
@@ -8438,27 +8438,27 @@ Obj044_InitCollider: @ 0x0202415c
 	adds r0, r4, #0
 	adds r1, #0xf4
 	movs r2, #0x1a
-	bl func_0200e670
+	bl Object_InitCollider
 	b .L02024188
 .L0202417c:
 	adds r1, r4, #0
 	adds r0, r4, #0
 	adds r1, #0xf4
 	movs r2, #0x1b
-	bl func_0200e670
+	bl Object_InitCollider
 .L02024188:
 	adds r0, r4, #0
 	adds r0, #0xf4
 	movs r1, #4
-	bl func_0201916c
+	bl Collider_AddToMask
 	adds r0, r4, #0
 	adds r0, #0xf4
 	movs r1, #6
-	bl func_0201916c
+	bl Collider_AddToMask
 	adds r0, r4, #0
 	adds r0, #0xf4
 	movs r1, #5
-	bl func_0201916c
+	bl Collider_AddToMask
 	movs r1, #0x47
 	lsls r1, r1, #2
 	ldr r2, [r4, r1]
