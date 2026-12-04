@@ -3557,3 +3557,57 @@
 0x02039f7c Racer_LoseBattleLife  # (force): scenes 0x81/0x82, 60-frame cooldown: lives +0x220 - 1, packet 0x1E, HUD; 0: auras off
 0x0203a0d8 Racer_PlayChainHitSE  # SE_chain_hit unless still playing (handle +0x21C); positional for non-local racers
 0x0203a1b4 Racer_UpdateSurfaceEffect  # (slot, kind 1-3, vecs): grounded (+0x583) and surface bit in +0x588: spawns/updates Obj118
+0x0203a4d8 Racer_EstimateRemainingTime  # (4.0 - progress +0x9C) * scene+0x608 / speed term from +0xB4, * 1.2; ov00 adds it to the race time if unfinished
+0x0203a51c Racer_UpdateCrowdSound  # +0x238 == 8, handle +0x894 free: SE_crowd; volume +0x898 fades in (step 0x19A), then out (0x1D), Sound_Stop
+0x0203a8b8 Racer_UpdateModelShade  # model shade lerps to 0.8^n for surface flags +0x588 bits 0x10/0x20/0x40; set on +0x6B4 and +0x690, kept +0x634
+0x0203a92c Racer_IsStepUpValid  # (collider, newY): ray collider+0xC -> +0; 1 if no hit or hit.y - 0x50 >= newY; Obj0F8_VfuncE0, lift >= 0x800
+0x0203aa00 Racer_LerpSurfaceDrag  # (racer, surface, t): table 0x02097CD4 (0x18 each): (e[4] << 12) + (e[8] - e[4]) * t
+0x0203aa1c Racer_GetSurfaceDrag  # (out, t): mean Racer_LerpSurfaceDrag of surfaces 2/3/4 (+0x588 bits 0x1000/0x2000/0x4000); 0 if none or 0x800
+0x0203aaa8 Racer_ApplyVehicleLook  # (look = info+0x34, vehicle): model +0x690 colour = 3 s16; shows only body part look[8] of 14 (func_0204124c)
+0x0203ab24 Racer_Deactivate  # sets bit 0 of +0x4C8/+0x50C/+0x55C, removes from minimap (remote: func_0204ecd4), clears active bit +0x1C8
+0x0203ab94 Racer_ResetCamera  # calls vfunc 0x58 with 0; the vehicle override installs a new follow camera for the racer in view 0x027E0BA8
+0x0203aba0 Racer_DrawShadow  # texture +0x7E8 set, flag +0x581 clear: ground shadow (func_01ffdb14), size scale +0x2C * 0xCA4; vehicle Draws
+0x0203ac14 RacerInput_Ctor  # racer +0x188: input handler (key mask 0x2FFF at +0xE) with flags +0x14 and a key recorder pointer +0x18 = 0
+0x0203ac3c RacerInput_Dtor  # deletes the recorder at +0x18; called by the Racer destructors
+0x0203ac54 RacerInput_Update  # (input, keymap): playback (flags 4+2) decodes a recorded byte into held/pressed; else Input_Read, swaps, records
+0x0203acf0 RacerInput_SetupRecorder  # (record, buffer, size): allocates the 0x18-byte key recorder; flag 1 = record (clears buffer), flag 2 = playback
+0x0203ad5c RacerInput_StartStream  # sets flag 4 (recorder in use) and clears held keys +0xA; from Racer_SetControlMode
+0x0203ad6c RacerInput_SwapLeftRight  # (keys): exchanges key bits 0x10 and 0x20; used when the global flag 0x027E0B54 is set (probably mirror mode)
+0x0203ad8c RacerInput_SwapUpDown  # (keys): exchanges key bits 0x40 and 0x80; used when byte +0x1C is set
+0x0203adac RacerInput_PackKeys  # (keys, keymap): up/down/left/right -> bits 0-3, keymap[0..2] masks -> bits 4-6; the byte that is recorded
+0x0203ae00 RacerInput_UnpackKeys  # (byte, keymap): inverse of RacerInput_PackKeys
+0x0203ae50 Racer_SetupNodeCallbacks  # head node by character (info+0x24) -> +0x114; AnimPlayer +0x708 node callback; chars 7 and 4 add nodes 0xD-0x11
+0x0203b060 Racer_NodeCallbackChar7  # (node, mtx, racer): Racer_HeadNodeCallback, then nodes 0xD-0xF get sprung rotations from turn rate and speed
+0x0203b2d0 Racer_NodeCallbackChar4  # (node, mtx, racer): Racer_HeadNodeCallback, then nodes 0xE-0x11 (two pairs): sprung rotations, random kicks
+0x0203b4dc Racer_HeadNodeCallback  # (node, mtx, racer): node +0x114: random look targets +0x104/+0x108 (timer +0x10C), eased +0xFC/+0x100 into mtx
+0x0203ba34 Racer_GetObjectType  # (vehicle 0-2, control): 0xF7/0xF8/0xF9, or 0xFA/0xFB/0xFC when control == 3 (remote player); else 0
+0x0203ba6c Racer_CopyGhostNameToPlayer  # (racer, i): WStr_Copy(ghost(+0x1CC)+0x18 -> player name table 0x020D0EE0 + i*0x16)
+0x0203c010 Racer_IsCpuFlagClear  # info(+0xBC)+0x1C == 0 (the byte RaceScene_SpawnRacers sets to 1 for CPU racers, 0 for the player)
+0x0203c024 Racer_GetCpuFlag  # returns byte info(+0xBC)+0x1C
+0x0203c02c Racer_IsLocalPlayer  # handle +0x10 == Net_GetLocalPlayerId()
+0x0203c040 Racer_SetEngineSoundEnabled  # (racer, flag): byte +0x7E4; set together with vfunc 0x50/0x4C (claim/free engine sound slot), read by VfuncD4
+0x0203c04c Racer_IsEngineSoundEnabled  # returns byte +0x7E4
+0x0203c060 Racer_EmptyHook  # empty function (bx lr); only call is at the end of SceneBase_Ctor
+0x0203c064 Racer_CanBeHit  # 1 unless shield aura (slot +0x65C type 1-4), invulnerable (+0x288 > 0 or +0xC1) or Racer_IsHitReactionActive
+0x0203c0bc Racer_IsHitReactionActive  # spin-out +0x82C, spin +0x830 or float +0x840 non-zero, or squash timer +0xAC >= 0; blocks weapon use
+0x0203c0ec Racer_HasShield  # aura slot +0x65C holds type 1-4; Mine/BubbleTrap/Missile hit handlers test it
+0x0203c3c4 Racer_Respawn  # (racer, yOfs): Racer_TeleportOntoTrack to the start point (no path) or path segment +0x8A; AI then vfunc 0x8C
+0x0203c4b0 Racer_GetTrack12LiftForce  # (out): flag +0xC2 (track 0x12 segment 0x11): up 0xCCD while y < 0x13800, plus a fixed push when y >= 0x300
+0x0203c538 Racer_OnWallCrash  # (tri, vel, speed, pos, r): speed > 2.0 head-on: hit voice, vfunc 0x5C(4), +0x8A0, sparks from emitter +0x248
+0x0203c6c8 Racer_OnWallScrape  # (tri, r, pos): sparks from emitter +0x248 by speed, rumble for the local human, Racer_ToggleScrapeSound
+0x0203c864 Racer_ApplyAngularKick  # speed +0xF4 > 0x300: heading +0x164 += +0x578 * 0.2, +0x168 += +0x57C * 0.2, both kicks * 0.8; else zeroes them
+0x0203c8e8 Racer_FindCeilingBox  # (outTopY): type 0xB7 placement box (scene+0x24 cache) containing the racer; callers damp upward speed near top
+0x0203ca68 Racer_GetHeightAboveGround  # (down, up): world ray pos+up -> pos-down, distance to the hit; else y - floor height, 0x7FFFFFFF if none
+0x0203cb20 Racer_ToggleScrapeSound  # local player: SE_car_scrape (handle +0x7D8, at most every 8 frames, +0x7DC); stops it if already playing
+0x0203cb94 Racer_UpdateInvulnerableFlicker  # byte +0x7D4 = 1 on frames with bit 1 set while timer +0x288 > 0 and +0xC1 clear, else 0; from Racer_Update
+0x0203cbd8 Racer_ClearWeapon  # balloon colour +0x7FC = 0, count +0x7F8 = 0, vfunc 8 of the effect object +0x800 if any; RaceScene_StateRace
+0x0203cbfc RacerEffect_ClearActive  # vtable 0x0209815C slot 2 (controller kept at racer +0x800): byte +0x15 = 0, so Racer_UpdateEffect800 deletes it
+0x0203cc84 Racer_GetPathNodeId  # id (+0x10) of the AI path node at +0x1DC, -1 if none
+0x0203cc98 Racer_SetUpgradeToken  # (racer, flag): byte +0x890 = flag; 0 -> 1 plays SE_key_01; +0x890 gates Racer_UpgradeWeaponToMax; Obj094 pickup
+0x0203ccec Racer_CutBoost  # boost timer +0x80C = 1 if it is running (boost ends next update); ov00 caller
+0x0203cd00 Racer_FindAlignedPathNode  # (path, lo, hi): of the path's nodes (list +0x50) with id in [lo,hi], the one most in line with heading +0x164
+0x0203cdcc Racer_GetHubCurrentForce  # (out): flag +0x581 and scene 0x7E: mean push of 3 hard-coded XZ boxes (dir * 0x1D0); probably water currents
+0x0203cf54 Racer_GetCharacterAssets  # Racer_GetCharacterAssetsForVehicle(current vehicle 0x027E0BD0)
+0x0203cf64 Racer_GetCharacterAssetsForVehicle  # (vehicle 0/1/2) -> 0x0208CC2C/0x0208CB5C/0x0208CCFC: 16 bytes per character, s16 asset ids (model first)
+0x0203cf8c Racer_GetTrackSpeedScale  # factor (0xC7B-0x1333) by vehicle 0x027E0BD0 and scene (0x15-0x28, 0xC0-0xC3); higher set online/Adventure 2
+0x0203d4dc Racer_GetAiSpeedForRank  # (n 0-8): base (0x6200/0x5200/0x5E00 by vehicle) * Racer_GetTrackSpeedScale - (0xE00/0xB00) * n/8; for vfunc 0x40
