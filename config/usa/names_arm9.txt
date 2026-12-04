@@ -3666,3 +3666,58 @@
 0x01ffb53c Mtx_GetScaledAxisX  # (fx, mtx, out): row 0 * fx
 0x01ffb594 Mtx_GetScaledAxisY  # (fx, mtx, out): row 1 (+0xC) * fx
 0x01ffb5ec Mtx_AddScaledAxisY  # (fx, mtx, v, out): v + row 1 (+0xC) * fx
+0x01ffb660 Mtx_GetScaledAxisZ  # (fx, mtx, out): row 2 (+0x18) * fx, rounded
+0x01ffb6b8 Mtx_FromRotation  # (mtx43, rot xyz, order 0-3): 3 Math_SinCos, rotation in the chosen axis order, translation row 0
+0x01ffbae8 Mtx_FromRotationPreTranslate  # (mtx, rot, offset, order): Mtx_FromRotation, then translation += offset through the rotation (func_02010ba4)
+0x01ffbb50 VEC_Equals  # (a, b): 1 if x, y and z are equal
+0x01ffbb80 Vec2_Equals  # (a, b): 1 if the first two words are equal; only called from overlay 2
+0x01ffbba4 VEC_IsZero  # 1 if x, y and z are all 0
+0x01ffbbc8 VEC_MultAddFx64c  # (fx64c lo, hi, a, b, out): out = b + a * s (32.32 scale, rounded); s comes from FX_GetDivResultFx64c
+0x01ffbc4c VEC_ReflectScaled  # (normal, v, fx): v -= normal * 2 * dot(normal, v), then v *= fx (bounce with damping)
+0x01ffbcd8 VEC_IsDistanceAtLeast  # (a, b, r): 64-bit |b - a|^2 >= r^2
+0x01ffbd20 VEC_DistanceSqXZ  # (a, b): VEC_Subtract, dx*dx + dz*dz
+0x01ffbd78 VEC_MagSq  # x*x + y*y + z*z, each product rounded
+0x01ffbdc8 VEC_MinMax  # (a, b, outMin, outMax): component-wise
+0x01ffbe28 VEC_ToAngles  # (v, &yaw, &pitch, &roll), each optional: 0x40000 - Math_Atan2(z,x) / (y,z) / negated (y,x); 0 if divisor <= 4
+0x01ffbedc VEC_Fill  # (v, value): x = y = z = value
+0x01ffbf00 VEC_ShiftLeft  # (in, out, shift)
+0x01ffbf28 VEC_ShiftRight  # (in, out, shift): arithmetic
+0x01ffbf50 VEC_RotateX  # (in, out, sin, cos): x kept, y = y*cos - z*sin, z = y*sin + z*cos
+0x01ffbf94 VEC_RotateY  # (in, out, sin, cos): y kept, x = x*cos + z*sin, z = z*cos - x*sin
+0x01ffbfdc VEC_NormalizeGetMag  # (in, out): hardware divider + sqrt (0x04000280/0x040002B0); returns the length, out = 0 for a zero vector
+0x01ffc118 VEC_ToVecFx16  # (in, out): low 16 bits of x, y, z stored as halfwords
+0x01ffc134 VEC_GetMajorAxis  # index (0 x, 1 y, 2 z) of the component with the largest absolute value
+0x01ffc164 Vec2_Cross  # (a, b): a.x * b.y - a.y * b.x, rounded products
+0x01ffc1a4 VEC_FlattenZ  # (in, out): x and y scaled by (1 + |z|), z = 0; Billboard_DrawRotated flag 4 applies it to the view Y axis
+0x01ffc214 VEC_DotProductFx16  # (fx32 vec, s16 vec): rounded dot product; face normals in func_01ff8acc
+0x01ffc380 Clip_GetCommonOutcode4  # (vec4[4]): 6-bit mask of the clip planes (|x|,|y|,|z| vs w) that all 4 points are outside of
+0x01ffc3e4 Bounds_IsInFrustum  # (box xyz + whd, clip mtx44): bottom 4 corners then top 4 (+ h * row 1); 0 if all 8 are outside one plane
+0x01ffc508 ModelInstance_PushNodeMatrices  # (inst, mtx, dl): node matrix (+0x1C, 0x30 each) * mtx, scaled 64x unless model flag 1, LoadMtx43 + PushMtx
+0x01ffc61c G3B_Vtx  # op 0x23 written as an unpacked command (word op, 2 params) via func_02012824/func_02012838
+0x01ffc650 G3C_VtxXY  # op 0x25
+0x01ffc674 G3B_VtxXY  # op 0x25 written as an unpacked command (word op, 1 param) via func_02012848/func_02012838
+0x01ffc698 G3C_VtxXZ  # op 0x26
+0x01ffc6e8 Texture_FlushUploadQueue  # ring 0x020AE800 (0x15E x 12 bytes): GX_LoadTex / GX_LoadTexPltt for entries whose delay is 0, rest count down
+0x01ffc83c DLCache_Begin  # (bytes, s16 *slot, dlInfo): free slot of 0x020CFAAC (110), Heap_AllocEx, G3_BeginMakeDL; *slot = -1 if none
+0x01ffc8b4 DLCache_ClearOwner  # (slot): owner pointer (+4) = 0 so freeing no longer writes -1 back; called from destructors
+0x01ffc8c4 DLCache_Queue  # (slot): idle counter 0x020CFFD4[slot] = 0, GeomBuffer_QueueDL(buffer, words)
+0x01ffc8e8 DLCache_Touch  # (slot): idle counter = 0 unless slot is -1 (keeps the list without drawing it)
+0x01ffc8fc DLCache_End  # (slot, dlInfo): G3_EndMakeDL, stores the size in words (+8)
+0x01ffc918 GeomBuffer_SetViewMask  # 0x027E0B48+6: bit 0 queue to the view 0 list, bit 1 to the view 1 list (dual-screen draw)
+0x01ffc924 GeomBuffer_SendView0List  # front list entries [cursor +4, count +0): MI_SendGXCommand, async with itself as callback over 0xB4 bytes
+0x01ffc9c0 GeomBuffer_SendView1List  # front list entries from index +6 down to +2: same, state 0x027E0000 = 3 sending / 6 done
+0x01ffca70 GeomBuffer_SendFrame  # (flags): 1 texture uploads + view 0 list, else view 1 list; 2 swaps to the finished buffer first
+0x01ffcae8 GeomBuffer_BeginFrame  # 0 if the last frame is still pending; ages DL cache slots (freed after 2 unused frames), resets back buffer
+0x01ffcb64 GeomBuffer_EndFrame  # DC_StoreAll, sets the pending flag (0x027E0B48+5) for the swap in GeomBuffer_SendFrame
+0x01ffcbe4 DLCache_Free  # (slot): Heap_Free buffer, owner's slot = -1, pushes the slot on the free list (head 0x020D0042)
+0x01ffcc40 World_CollectVisibleBounds  # (world, out[], &count): view * projection, visibility set and Bounds_IsInFrustum; flags +0x26 |= 3, max 180
+0x01ffcd44 PolygonId_Next  # counter 0x01FFFF60 cycling 0..0x33, returns it + 0xC: polygon ID 12-63 for translucent polygons
+0x01ffcd74 G3C_VtxCompact  # (dl, x, y, z): G3C_Vtx10 when all low 6 bits are 0, else G3C_Vtx
+0x01ffcd94 G3C_VtxCompactRel  # (dl, x, y, z, prev xyz): Vtx10 if low 6 bits 0, VtxDiff if within 0x200 of the previous vertex, else Vtx
+0x01ffce08 MirrorMode_Set  # byte 0x027E0B54; scene ctors pass 0x027E0B70, dtors 0
+0x01ffce18 MirrorMode_IsEnabled  # 0x027E0B54 != 0; callers negate X (projection, positions)
+0x01ffce34 MirrorMode_GetCullMode  # 1 when mirrored else 2: polygon attribute cull mode
+0x01ffce50 Billboard_SetAlpha  # byte 0x027E0004: alpha used by billboards drawn with flag 0x40
+0x01ffce60 Billboard_SetColor  # u16 0x027E0008: vertex colour of the billboard quad
+0x01ffce70 Billboard_Draw  # (viewMtx, dl, pos, scaleX, scaleY, flags, tex): Billboard_DrawRotated with sin 0, cos 1.0
+0x01ffceac Billboard_DrawRotated  # (viewMtx, dl, pos, sx, sy, sin, cos, flags, tex): camera-facing textured quad; flags 4 upright, 0x40 alpha
