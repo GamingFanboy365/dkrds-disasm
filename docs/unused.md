@@ -426,6 +426,17 @@ Nothing calls or points to these, so the decoder first left them as
   quiet-NaN tails), although the car test only calls `_deq` and `_dls`.
   Retail builds strip the rest at link time.
 
+## Download Station demo
+
+See `formats.md` ("Demo: embedded video"):
+
+- **A second copy of the soundtrack**: the sub-screen stream carries audio
+  blocks byte-identical to the main stream's (287,192 bytes, plus an
+  identical codebook block), but the player only decodes the main stream's
+  audio, so the copy is never played.
+- The seek table holds only frame 0 (seeking can only rewind); mode-0
+  audio blocks have two always-zero bits; 16 zero bytes pad the image.
+
 ## Prototype-only content
 
 See [`versions.md`](versions.md#may-2004-prototype-nitrodefaultbin): the

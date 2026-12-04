@@ -29,7 +29,7 @@ FORMATS = {
     "eur": {"*.lev (level asset manifests)": 1.0, "assets.bin (container, textures, models, worlds, animations)": 0.95,
             "sound_data.sdat (NitroSDK SDAT, contents catalogued)": 0.9, "dwc/utility.bin": 0.8,
             "2264.bin / 2265.bin (copies of assets 0x8D8/0x8D9)": 1.0},
-    "demo": {"embedded video stream (VXDS container documented, codec proprietary)": 0.5},
+    "demo": {"embedded video stream (VX container, packets, video and audio bitstreams documented)": 0.9},
     "proto": {"embedded car/track model data (all records decoded; vehicle tuning values unknown)": 0.9},
 }
 

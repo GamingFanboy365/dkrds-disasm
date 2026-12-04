@@ -1635,37 +1635,402 @@ directories:
   `NINTENDO` / `NTRJ`) -- the child program the utility sends to another
   DS, presumably to move Wi-Fi settings between consoles.
 
-## Demo: embedded video
+## Demo: embedded video (VX stream) -- documented
 
-The Download Station demo has no filesystem; the ARM9 binary contains an
-Actimagine VX video player (`[SDK+Actimagine:VX]`, `VXDS` magic) and the
-compressed stream itself: everything from 0x02008DE4 to the end of the
-static image (0x02240560), with `VXDS` headers at 0x02008DE4 and
-0x0216F770 (both: 0x1ED = 493 frames, 256x192). The player code is the
-0x02000000-0x02008B10 range plus ITCM. `config/demo/data_arm9.txt` marks
-the stream as data so it is `.incbin`'d, not disassembled.
+The Download Station demo (`demo`) has no file system. Its ARM9 image
+holds an Actimagine VX player (`[SDK+Actimagine:VX]`) and two `VXDS`
+streams:
 
-Container header (both streams; values for the first):
+- stream 1 at `0x02008DE4`, 0x16698C bytes;
+- stream 2 at `0x0216F770`, ending at `0x02240550`.
 
-| offset | type | value | meaning |
+Sixteen zero bytes follow stream 2, up to the end of the static image at
+`0x02240560`. `arm9.bin` is loaded at `0x02000000`, so the file offset is
+the address minus `0x02000000`.
+
+`VxPlayer_PlayVideo` (`0x0200120C`) opens each stream with
+`Vx_CreateFromMemory(data, size, 4, 0)`: a ring of 4 decoded frames
+plus one, with no looping. On every tick it reads and decodes one frame
+of each stream. Stream 1 goes to the **main** engine
+(`VxPlayer_GetMainBackBuffer`, VRAM A/B bitmap) and stream 2 to the
+**sub** engine (`VxPlayer_GetSubBackBuffer`, sub OBJ VRAM or BG2), so
+each stream is the picture for one screen. The frames were decoded by
+running the real decoder in an emulator:
+
+- stream 1 is the 3D race view (e.g. frame 150: boat race, "LAP 1/3",
+  "2nd");
+- stream 2 is the matching overhead track map (frames 150, 300). Its
+  frame 60 is an "ACTIMAGINE video codec" logo. Audio is decoded **from
+stream 1 only**, and only when `OS_GetConsoleType()` has bit
+`0x40000000` or `0x80000000` set. What those two bits select is not
+identified.
+
+The code:
+
+- **Container and packets** (main RAM, ARM): `VxPlayer_InitCore`
+  `0x020085BC`, `VxDec_AllocBuffers` `0x020089EC`,
+  `VxPlayer_SeekToKeyframe` `0x02008244`, `VxPlayer_ReadFrame`
+  `0x02008330`, `VxPlayer_DecodeFrame` `0x02008090`,
+  `VxPlayer_DecodeAudioBlock` `0x02007F04`, `VxPlayer_BlitFrame`
+  `0x02007FF0`.
+- **Decoder** (ITCM, autoload at file `0x240560` → `0x01FF8000`):
+  `VxFrame_DecodeMacroblocks` `0x01FF8290`, the `VxBlock<w>x<h>_Decode`
+  family `0x01FF9A3C`..`0x01FFD3DC`, `VxResidual_Decode4x4`
+  `0x01FFD644`, `VxVideo_YuvToRgb555` `0x01FFDC70`, and `VxAudio_*`
+  `0x01FFE1D0`..`0x01FFEACC`.
+- **VLC and colour tables**: DTCM (autoload at file `0x2470A0` →
+  `0x027E0000`).
+
+Both streams have 493 frames at 256x192, 14.985 fps (32.9 s), with
+stereo 32 kHz audio.
+
+### Container header (0x30 bytes)
+
+`VxPlayer_InitCore` reads the header into player `+4..+0x33`. It
+rejects a magic other than `VXDS` and a width over 256.
+
+| offset | type | value (stream 1 / 2) | meaning |
 |---|---|---|---|
 | `+0x00` | char[4] | `VXDS` | magic |
 | `+0x04` | u32 | 493 | frame count |
-| `+0x08` | u32 | 256 | width |
-| `+0x0C` | u32 | 192 | height |
-| `+0x10` | u32 | `0x000EFC2A` | frame rate, 16.16 fixed point (14.985 fps; 493 frames = 32.9 s) |
-| `+0x14` | u32 | 31 | not identified (quantiser/keyframe setting?) |
+| `+0x08` | u32 | 256 | width (multiple of 16) |
+| `+0x0C` | u32 | 192 | height (multiple of 16) |
+| `+0x10` | u32 | `0x000EFC2A` | frame rate, 16.16 fixed point (14.985 fps) |
+| `+0x14` | u32 | 31 | **quantiser (QP)**. `VxDec_AllocBuffers` builds the 8 dequantisation words `data_02008CBC[QP % 6][i] << (QP / 6)` into decoder `+0x38..+0x57`. The table has six rows of 8 words (`{10,13,10,13,13,16,13,16}`, `{11,14,11,14,14,18,14,18}`, `{13,16,13,16,16,20,16,20}`, ...); for QP 31 this is row 1 shifted left 5. There is no per-frame or per-block QP. |
 | `+0x18` | u32 | 32000 | audio sample rate |
 | `+0x1C` | u32 | 2 | audio channels |
-| `+0x20` | u32 | `0x1FE8` / `0x2070` | largest frame in bytes (buffer size) |
-| `+0x24` | u32 | offset | a block near the end of the stream (not identified) |
-| `+0x28` | u32 | offset | seek table (here at the very end) |
-| `+0x2C` | u32 | 1 | seek table entries: `(frame 0, offset 0x30)` -- frame data starts right after the 0x30-byte header |
+| `+0x20` | u32 | `0x1FE8` / `0x2070` | largest packet size field (`+0x30` table below), rounded up to 4: the real maxima are `0x1FE6` / `0x206E`. Two packet buffers of `this + 0x400` bytes are allocated. |
+| `+0x24` | u32 | `0x16511C` / `0xCF570` | offset of the **audio codebook block**: `channels × 0xC34` bytes, copied into each channel's decoder state at `+0x8C0` (table below) |
+| `+0x28` | u32 | `0x166984` / `0xD0DD8` | seek table offset |
+| `+0x2C` | u32 | 1 | seek table entries |
 
-The two streams have identical timing and differ only in size (about
-1.4 MB and 0.85 MB), so they are two encodes of the same 33-second
-trailer (one per screen or two quality levels). The frame data itself uses
-Actimagine's proprietary codec and is not documented here.
+Seek table entry: `u32 frame, u32 offset`. Both streams have one entry,
+`(0, 0x30)`, and the table ends exactly at the stream end.
+`VxPlayer_SeekToKeyframe` uses it to start and to rewind (`Vx_Rewind`).
+
+Stream layout: header, the 493 packets from `0x30` packed back to back,
+the codebook block, then the seek table.
+
+### Packets (one per frame)
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | u16 | `size`: bytes after this field |
+| `+0x02` | u16 | audio blocks **per channel** in this packet (16 or 17); read by `VxPlayer_GetAudioBlockCount` |
+| `+0x04` | ... | video bitstream; its length is only known by decoding it (rounded up to 2 bytes) |
+| | ... | audio blocks, channel 0 and channel 1 alternating (L, R, L, R, ...) |
+| | 0 or 2 bytes | zero padding, so the next packet starts 4-aligned (`size` ≡ 2 mod 4) |
+
+The player reads 4 bytes of packet header and then `size + 2` bytes, so
+each read also fetches the next packet's 4-byte header from the end of
+the buffer (`VxPlayer_ReadFrame` loads `[buf + size - 2]`). Packets are
+double-buffered at player `+0xD0`/`+0xD4`. The decode position at
+`+0x34` starts at the video data:
+
+1. `VxPlayer_DecodeFrame` advances it by the bytes the video decoder
+   reports.
+2. Each `VxPlayer_DecodeAudioBlock` call then advances it by one audio
+   block (`+0x100` counts blocks, `+0x104` picks the channel).
+
+Stream statistics:
+
+| | video bytes | audio bytes | padding | packet headers |
+|---|---|---|---|---|
+| stream 1 | 1,172,848 (72-7484 per frame) | 287,192 | 496 | 1,972 |
+| stream 2 | 559,516 (72-7680 per frame) | 287,192 | 536 | 1,972 |
+
+Each frame has 320-680 audio bytes.
+
+### Video bitstream
+
+Bit reader (`VxBits_ReadUE` `0x01FF83FC`, `VxBits_Refill16` `0x01FF842C`,
+`VxBits_ReadSE` `0x01FF8440`):
+
+- It reads little-endian 16-bit halfwords, MSB first.
+- `ue` is exp-Golomb (n zero bits, a 1, n bits). `se` maps `ue` k to
+  +(k+1)/2 for odd k and −k/2 for even k.
+- The bytes used are the bits read, rounded up to whole halfwords.
+- The unused bits of the last halfword are 0 in every frame.
+
+**There is no frame header and no frame type.** `VxFrame_DecodeMacroblocks`
+codes all 16 × 12 macroblocks in raster order. Each frame may predict
+from the last three decoded frames (decoder `+4`/`+0xC`/`+0x14` = ref0 =
+previous frame, ref1 = two back, ref2 = three back; the destination is
+`+0x1C`). Frame 0 is the only frame with no inter-predicted block in
+either stream; apart from that, a "key frame" exists only in the seek
+table.
+
+Frame buffers:
+
+- Y plane: 8-bit, stride 256.
+- Chroma: U and V **interleaved** (U at even bytes, V at odd), 128
+  pairs per row at half resolution (0x8000 bytes). Filled with `0x80`
+  at allocation.
+
+**Block tree.** Each macroblock starts as a 16x16 block. Every block
+reads one `ue` mode and jumps through a handler table for its size
+(`VxBlock16x16_Decode` table `0x01FF99DC`, `VxBlock16x8_Decode`
+`0x01FF9E10`, ..., `VxBlock2x2_Decode` `0x01FFD39C`).
+
+- Splits halve the width or the height, down to 2 pixels, so w, h ∈
+  {16, 8, 4, 2} (16 sizes).
+- Blocks with both sides ≥ 8 have 24 modes. The others have 16 modes
+  (the same numbering, no residual variants; slots 8, 10, 12 and 13 are
+  empty).
+- Width-2 blocks have no left/right split, height-2 blocks no
+  top/bottom split, and 2x2 has neither.
+
+| mode | name | extra syntax |
+|---|---|---|
+| 0 | split left/right | two w/2 × h children |
+| 1 | copy ref0 | – (predicted MV) |
+| 2 | split top/bottom | two w × h/2 children |
+| 3 | copy ref0 + DC | 5 `se`: MV x, MV y (explicit, not predicted), Y, U, V offsets; each offset is added ×2, clamped 0..255 |
+| 4 / 5 / 6 | MV delta ref0 / ref1 / ref2 | 2 `se`: MV delta x, y |
+| 7 | bilinear | 3 `se` (see below) |
+| 8 | split left/right + residual | children, then residual over the whole block |
+| 9 | copy ref1 | – |
+| 10 | copy ref0 + DC + residual | as 3, then residual |
+| 11 | intra | `ue` luma mode, `ue` chroma mode |
+| 12 | copy ref0 + residual | residual |
+| 13 | split top/bottom + residual | children, then residual |
+| 14 | copy ref2 | – |
+| 15 | intra 4x4 | per 4x4 luma block a mode code, then `ue` chroma mode |
+| 16 / 17 / 18 | MV delta ref0 / 1 / 2 + residual | 2 `se`, residual |
+| 19 | intra 4x4 + residual | |
+| 20 / 21 | copy ref1 / ref2 + residual | residual |
+| 22 | intra + residual | |
+| 23 | bilinear + residual | |
+
+The handler names give each mode its own function, e.g.
+`VxBlock16x16_MvDeltaRef1Res` `0x01FF9840`. Where w or h is 2, the
+intra (11) and intra 4x4 (15) slots read nothing (tentative: they look
+like do-nothing handlers).
+
+**Motion vectors**
+
+- Full-pel only: there is no sub-pixel interpolation and no deblocking.
+- The predictor is the median of the left, top and top-right
+  macroblocks' entries in the MV array (decoder `+0x34`, 4 bytes per
+  MB, stride `0x48`; word = x + (y << 8)).
+- Each macroblock's entry is cleared at MB start, and the copy routines
+  store the MV they used (`VxMC_Copy16` `0x01FF9168`, `VxMC_Copy8`,
+  `VxMC_Copy4`, `VxMC_Copy2`).
+- Chroma uses `(mvx & ~1) + (mvy & ~1) × 128` in the interleaved plane.
+
+**Intra** (`VxIntra_Predict` `0x01FF849C`):
+
+- Luma modes: 0 vertical, 1 horizontal, 2 DC, 3 plane. Plane takes the
+  bottom-right corner = average of top-right and bottom-left, then does
+  the bilinear fill.
+- Chroma modes: 0 DC, 1 horizontal, 2 vertical, 3 plane.
+- Missing neighbours give `0x80`.
+
+**Intra 4x4** (`VxIntra_Predict4x4` `0x01FF84F8`): for each 4x4 luma
+block in raster order:
+
+- 1 bit = 1 means "use the predicted mode";
+- otherwise 3 bits `rem`, and the mode is `rem`, or `rem + 1` when
+  `rem` ≥ the predicted mode.
+
+The predicted mode is min(top, left); a neighbour value of 9 means "none"
+and gives DC. The 9 modes (0 V, 1 H, 2 DC, 3 diag down-left, 4 diag
+down-right, 5 vertical-right, 6 horizontal-down, 7 vertical-left, 8
+horizontal-up) are `VxIntra4x4_*` `0x01FF8ABC`..`0x01FF90A0`.
+
+Odd but tentative: the mode cache pointer always starts at decoder
+`+0x5E`, not at a position tied to the block, so neighbours come from a
+small 5-wide cache that is reset to 9 per frame (from player `+0x8C`).
+
+**Bilinear** (`VxBilinear_*`): the bottom-right corner of luma, U and V
+is coded as average(pixel above-right, pixel below-left) + 2 × `se`. The
+block is then filled from its top and left edges and that corner by
+repeated midpoint averaging.
+
+**Residual** (loop `.L01FFD410` inside the `VxBlock2x2_Decode` span),
+for every 8x8 in the block, in raster order:
+
+1. `ue` → coded-block pattern via table `0x01FFD3F0`:
+   `00 08 04 02 01 1F 0F 0A 05 0C 03 10 0E 0D 0B 07 09 06 1E 1B 1A 1D 17 15 18 12 11 1C 14 13 16 19`.
+   Bits 0-3 are the luma 4x4s TL, TR, BL, BR; bit 4 means one U and one
+   V 4x4 follow.
+2. Each coded 4x4 is decoded by `VxResidual_Decode4x4` with context nC.
+
+nC is `(left + top + 1) >> 1` from per-4x4 coefficient-count arrays:
+
+- luma: decoder `+0x2C`, stride `0x41`;
+- chroma: `+0x30`, stride `0x21`.
+
+The borders are 0. U and V use the same predicted nC and store
+`(totU + totV + 1) >> 1`. Uncoded 4x4s store 0.
+
+Blocks with both sides ≥ 8 and no residual clear their area of both
+arrays, **except** a split whose children are themselves ≥ 8 in the
+split direction (16x16 split left/right or top/bottom, 16x8 split
+left/right, 8x16 split top/bottom). This rule was found by running the
+real ITCM decoder in an emulator; without it, parsing goes wrong.
+
+`VxResidual_Decode4x4` is a CAVLC-style coder with its tables in DTCM:
+
+- **coeff token**:
+  - nC ≥ 8: 6-bit fixed code; total = (v >> 2) + 1, trailing ones =
+    v & 3, and t1 > total means an empty block.
+  - nC < 8: `0x027E00CC[nC]` picks a subtable (nC 0-1, 2-3, 4-7) and
+    `0x027E00D4[nC]` its length table. The lookup is a nibble tree at
+    `0x027E01A8` (16 signed bytes per node; negative = next node, −128
+    invalid). The symbol is total × 4 + trailing ones.
+- **total zeros**: `0x027E0060` holds peek widths for totals 1-15, then
+  one pointer per total. Each table is 16 length bytes, then the value
+  lookup.
+- **levels**: trailing ones are 1 sign bit each. The other levels
+  (suffix length `sl` from 0) are coded as follows:
+  - prefix = leading zero count;
+  - prefix 15: escape, 11 bits + (15 << sl);
+  - otherwise `sl` bits + (prefix << sl);
+  - then a sign bit;
+  - magnitude = value + 1;
+  - `sl` grows when the value exceeds `{2, 5, 11, 23, 47, 0x8000}[sl]`.
+- **run before**: zeros left ≤ 6 use the tables at `0x027E00AC` (peek
+  widths 1, 2, 2, 3, 3, 3, then pointers). Above 6, a non-zero 3-bit
+  value v gives run 7 − v; otherwise the count n of leading zeros gives
+  run n + 4.
+- Coefficients go in zigzag order and are multiplied by the 8 dequant
+  words (position class). Then an H.264-like 4x4 integer inverse
+  transform runs, `(x + 32) >> 6` is added to the prediction, and the
+  result is clamped to 0..255 (step 1 for luma, 2 for interleaved
+  chroma).
+
+**Colour conversion** (`VxVideo_YuvToRgb555` `0x01FFDC70`, called by
+`VxPlayer_BlitFrame`): with u = U − 128 and v = V − 128,
+
+- R = T[Y + 2v], G = T[Y − v − u/2], B = T[Y + 2u] | 0x8000;
+- T is the clamp-and-shift table at DTCM `0x027E0B40` (i >> 3 for
+  0..255, 0 below, 0x1F above). The B copy at `+0x300` has bit 15 set,
+  for the bitmap alpha bit.
+- A 2x2 ordered dither subtracts 4 from Y at the (0,1) and (1,0)
+  positions.
+- Two output rows are written per pass, with a stride of 0x200 bytes.
+
+### Audio
+
+Each block is 128 samples of one channel, decoded by
+`VxAudio_DecodeFrame` `0x01FFE998` (which returns the block size) into
+s16 PCM. The codec is a small LPC/CELP-style coder: pulse excitation,
+optional pitch copy, 8-tap all-pole synthesis.
+
+| offset | bits | meaning |
+|---|---|---|
+| `+0` | u16 15-9 | lag: `0x7F` = key block (`VxAudio_DecodeKeyFrame`), `0x7E` = no pitch, else pitch lag |
+| | u16 8-6 | gain step index: gain = gain × step[i] >> 13 |
+| | u16 5-0 | LPC codebook index 0 |
+| `+2` | u16 15-14 | pulse phase (offset of the first pulse, 0-3) |
+| | u16 13-12 | excitation mode (below) |
+| | u16 11-6 | LPC codebook index 1 |
+| | u16 5-0 | LPC codebook index 2 |
+| `+4` | ... | pulse amplitudes |
+
+| mode | block size | pulses | spacing | amplitude |
+|---|---|---|---|---|
+| 0 | 20 | 42: 8 halfwords × five 3-bit fields (bits 15-1); the 8 low bits gathered give 2 more 3-bit fields (bits 7-5, 4-2) | 3 samples | (2v − 7) × gain |
+| 1 | 14 | 40: 5 halfwords × eight 2-bit fields | 3 samples | (2v − 3) × gain |
+| 2 | 12 | 32: 4 halfwords × eight 2-bit fields | 4 samples | (2v − 3) × gain |
+| 3 | 10 | 24: 3 halfwords × eight 2-bit fields | 5 samples | (2v − 3) × gain |
+
+The sizes are at `0x01FFEA0E`. The (halfwords, spacing × 4 bytes)
+pairs for modes 1-3 are at `0x01FFEA08`: (5, 12), (4, 16), (3, 20).
+Mode 0 has its own code path. The excitation buffer holds 32-bit
+samples.
+
+- **Pitch**: when the lag is not `0x7E`, `VxAudio_BuildPitchExcitation`
+  `0x01FFE1F8` copies 128 samples of the past excitation, starting at a
+  position set by the lag. It scales them by 1/2, with the ends ramped
+  1/16..7/16, and adds the pulses. The exact delay formula is
+  tentative.
+- **LPC parameters**: 8 values = the previous block's values + three
+  codebook vectors (`VxAudio_DecodeLpcCoefs` `0x01FFE414`). A key
+  block starts from the base vector instead.
+  - The values are converted by a step-up recursion (Q15 products) to
+    8 taps in Q14. The parameters therefore look like reflection
+    coefficients (tentative).
+  - `VxAudio_LpcSynthesis` `0x01FFE5C8` computes
+    y = (e << 14 + Σ a·y) >> 14.
+  - Delta blocks run 4 subframes of 32 samples with taps interpolated
+    ¼, ½, ¾, 1 between the old and new set (`VxAudio_SynthesizeFrame`
+    `0x01FFE8F8`, `VxAudio_InterpolateLpc` `0x01FFE890`).
+  - Output is clamped to s16.
+- A key block resets the gain to the initial value and clears the
+  filter memory and excitation history (`VxAudio_ResetDecoder`).
+
+Audio codebook block (header `+0x24`), 0xC34 bytes per channel:
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x000` | s16[64][8] | LPC codebook 0 (index 0) |
+| `+0x400` | s16[64][8] | LPC codebook 1 |
+| `+0x800` | s16[64][8] | LPC codebook 2 |
+| `+0xC00` | s16[8] | gain steps, Q13: 32767, 21596, 8953, 7346, 4500, 5982, 11188, 2285 |
+| `+0xC10` | s32[8] | key-block base LPC parameters (−29366, −14549, −8216, −4120, −1161, 920, 2261, 3016 for channel 0) |
+| `+0xC30` | u32 | initial gain (4) |
+
+**Sound output** (`VxPlayer_StartSound` `0x02000F48`):
+
+- Channels 0 and 1 are locked and play looping PCM16 ring buffers, each
+  of (blocks per frame + 1) × 5 = 85 blocks of 128 samples.
+- Timer `0xFFB0FF / rate` (523 at 32 kHz); pan 0 (left) and `0x7F`
+  (right); volume `0x7F`.
+- The main loop decodes L then R blocks into the rings and flushes them
+  with `DC_StoreRange`.
+- `VxPlayer_SoundAlarmCallback` `0x02000F24` counts played blocks, and
+  playback starts after the first 4 frames are buffered.
+
+### Checks
+
+Done with scripts on all 493 packets of both streams:
+
+- The packets tile `0x30` .. codebook offset exactly.
+- For **986 of 986** frames, a full syntax parse of the video plus the
+  audio blocks (sizes from their mode bits) plus 0 or 2 zero bytes adds
+  up to the packet size exactly.
+- `+0x20` = the largest size field rounded up to 4.
+- Audio: 337 frames × 17 + 156 × 16 = 8225 blocks per channel × 128 =
+  1,052,800 samples = 32.90 s, against 493 / 14.985 = 32.90 s of video.
+- Only blocks 0 and 1 of frame 0 (the first block of each channel) are
+  key blocks. Lag counts: 2 key, 9884 no-pitch, 6564 pitch. Mode
+  counts: 0 = 12101, 1 = 214, 2 = 413, 3 = 3722.
+- The parser's byte counts were checked against the **real ITCM
+  decoder** run in an ARM emulator (all 30 random frames tried
+  matched). Decoding the frames in sequence with it (ring of 4,
+  ref0/1/2 = 1/2/3 frames back, dequant from QP 31) and converting with
+  the formula above gives clean pictures with correct colours, up to
+  frame 300 at least. This confirms the reference order, the
+  interleaved chroma and the colour formula.
+- Frame 0 decodes to a black picture in both streams. 110 (stream 1)
+  and 106 (stream 2) frames are pure repeats (all 192 macroblocks
+  "copy ref0"), among them the frames after frame 0.
+
+Not verified: pixel-exact output against hardware (the pixels come from
+the emulated original code, not from a Python reimplementation), the
+exact pitch delay and the meaning of the LPC parameters. The audio was
+not synthesised.
+
+### Unused / odd
+
+- **Stream 2's audio is never played.** Its audio blocks are
+  byte-identical to stream 1's in all 493 packets (287,192 bytes), and
+  its codebook block equals stream 1's. The player only calls
+  `Vx_DecodeAudio` for stream 1. It looks as if both screens' videos
+  were encoded with the same soundtrack, which wastes about 290 KB
+  (tentative reading).
+- In mode-0 audio blocks, bits 1-0 of the gathered low bits are unused;
+  they are 0 in all 12,101 blocks.
+- The 16 zero bytes after stream 2 (`0x02240550`..`0x0224055F`) are
+  padding to the end of the image.
+- The seek table has only frame 0, so seeking is only "rewind".
+- Codebook channel 0 and channel 1 tables differ, so they are per-channel
+  data, not one shared table.
+
+`tools/vx.py` parses both streams (header, packets, full video syntax,
+audio blocks, codebooks): `python3 tools/vx.py build/demo/extract/arm9.bin`.
 
 ## Prototype: embedded car/track data -- documented
 

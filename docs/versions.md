@@ -32,8 +32,10 @@ Every version rebuilds byte-for-byte (see README for the current state).
 A multiboot (Download Play) ROM distributed on DS Download Station kiosks.
 Banner: "Diddy Kong Racing DS Movie / Nintendo". It is not a playable
 demo: the 2.3 MB ARM9 binary is an Actimagine VX video player
-(`[SDK+Actimagine:VX]`) plus the compressed trailer stream embedded in the
-binary (no filesystem; FNT is an empty 9-byte table). It is signed with
+(`[SDK+Actimagine:VX]`) plus two compressed video streams embedded in the
+binary (no filesystem; FNT is an empty 9-byte table): the 3D race view for
+the main screen and the overhead track map for the sub screen, 493 frames
+(32.9 s) each, played together with one soundtrack (see `formats.md`). It is signed with
 the usual Download Play RSA block after the banner. Uses the same SDK 3.2
 build number as EUR (`0x03027531`).
 
