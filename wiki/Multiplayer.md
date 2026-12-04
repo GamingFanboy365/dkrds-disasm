@@ -79,12 +79,12 @@ For ROM hackers and the curious:
 - **Overlays:**
   - Overlays 0-4 share one load address, so only one is in memory at a time: 0 races, Token Tussle and Balloon Touch; 1 hubs; 2 front end and multiplayer menus; 3 bosses; 4 cutscenes.
   - Overlays 5-7 share a second address: 5 is Wi-Fi (DWC), 6 is an empty pool, 7 is character select and wishes.
-  - See [../engine.md](../docs/engine.md) and [../versions.md](../docs/versions.md).
+  - See [docs/engine.md](../docs/engine.md) and [docs/versions.md](../docs/versions.md).
 
 ## Unused and cut content
 
 - **Unused option labels:** the text table has three multiplayer option labels that no menu shows: "Team Mode" (`0xDF6`), "Allow Cheats" (`0xDF9`) and "Mirror Tracks" (`0xDFA`). The options page only builds Weapons, AI Players and Mirror Mode. A team mode and a cheats switch seem to have been planned.
-- **Unused test levels:** `LEVEL_MB_TEST` and `LEVEL_DL_MINIGAMES` are multiboot and Download Play test levels. See [../unused.md](../docs/unused.md).
+- **Unused test levels:** `LEVEL_MB_TEST` and `LEVEL_DL_MINIGAMES` are multiboot and Download Play test levels. See [docs/unused.md](../docs/unused.md).
 
 ## See also
 

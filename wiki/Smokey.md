@@ -63,7 +63,7 @@ believe it: "No, No, No! I can't believe you beat me!"
 For ROM hackers and the curious (USA addresses):
 
 - **Scene** `0x87`, `boss_Smokey.lev`, SceneDef `0x0208CFE4` (ARM9): world `0x0354`, placements `0x02E6`, `+0x10`
-  `0x0470`, minimap parameter `0x45`. Reached from hub `0x7C` (`Hub_GetBossScene`). See [`../scenes.md`](../docs/scenes.md).
+  `0x0470`, minimap parameter `0x45`. Reached from hub `0x7C` (`Hub_GetBossScene`). See [docs/scenes.md](../docs/scenes.md).
 - **Object** `0x0E5` SmokeyBoss (ov03, `SmokeyBoss_Init` `0x020E7100`, `SmokeyBoss_Update` `0x020E75FC`). Model
   `0x0336`. Start sequence: `SmokeyBoss_StateRaceStart` (`0x020E788C`, anim `0x0F66`) -> `StatePreTakeOff` (`0x0FA5`)
   -> `StateTakeOff` (`0x0FA3`) -> `StateRun` (`0x0FA2`). Idle `0x0FA4`, descend `0x0F64`, hit `0x0F65`. Minimap icons
@@ -83,7 +83,7 @@ For ROM hackers and the curious (USA addresses):
   Text: race 1 `0x05B5`; race 2 `0x1190`; touch `0x14C4`, `0x118E`, `0x118F`, `0x12D2`; boss wins `0x05AF`; first win
   `0x05B6` + `0x1294`; second win `0x05B7` + `0x14E7`; touch win `0x14C5`.
 - **Tunes.** `0xA8` (player wins) uses `TUNE_BOSS_RHM` (84) and `0xA7` (player loses) `TUNE_BOSS_INFO` (12); the other
-  guardians use 12 and `TUNE_BOSS_LOSE` (13) for the same two scenes. See [`../sound.md`](../docs/sound.md).
+  guardians use 12 and `TUNE_BOSS_LOSE` (13) for the same two scenes. See [docs/sound.md](../docs/sound.md).
 - **Flags.** Beaten `0x800` / `0x1000` (`BossScene_GetBeatenFlags`); touch intro seen: Flags20 `0x2000`.
 - **Text.** The only "SMOKEY" string is `0x0CF0`, the short battle-arena label.
 

@@ -38,7 +38,7 @@ for the ending.
 
 - His model is also listed in two unused story scene files, "story part 2" and "story part 3", which are never
   played. Whether he had more scenes planned cannot be told from the lists alone. See
-  [`../unused.md`](../docs/unused.md).
+  [docs/unused.md](../docs/unused.md).
 
 ## Technical details
 
@@ -47,11 +47,11 @@ For ROM hackers and the curious (USA addresses):
 - **Model** `0x0CBB` (21-node rig). Loaded only by `LEVEL_STORY.lev` (scene `0x91`, `CutStory` in ov04) and by the
   unused `LEVEL_STORY_PART2` / `LEVEL_STORY_PART3` manifests.
 - **Shots.** Animated in story shots `0x0CC2` (with Diddy `0x04CB`, the letter `0x0CB8` and the pencil `0x0CBA`) and
-  `0x0D08` (arrival, 3.6 s). See [`../formats.md`](../docs/formats.md) cutscene animations.
+  `0x0D08` (arrival, 3.6 s). See [docs/formats.md](../docs/formats.md) cutscene animations.
 - **Text.** Only `0x0FBD` ("TIMBER: LOOK, IT IS SQUAWKS! THE LETTER MUST BE FROM DIDDY."), present in all five text
   tables of the USA ROM.
-- **No object class, no sound.** There is no Squawks entry in the object table ([`../objects.md`](../docs/objects.md)) and no
-  Squawks sound effect in the sound data ([`../sound.md`](../docs/sound.md)).
+- **No object class, no sound.** There is no Squawks entry in the object table ([docs/objects.md](../docs/objects.md)) and no
+  Squawks sound effect in the sound data ([docs/sound.md](../docs/sound.md)).
 
 ## See also
 

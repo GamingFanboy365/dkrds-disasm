@@ -94,7 +94,7 @@ See [Wizpig](Wizpig.md) for the full details of both races.
   that can ever start them, so they cannot be played.
 - **Spare world hints.** Two alternative wordings of the guardians' "collect my balloons" line, one for Sherbet Island
   and one for Snowflake Mountain, are in the text tables but no cutscene uses them.
-- See also [Unused content](Unused_content.md) and [`../unused.md`](../docs/unused.md).
+- See also [Unused content](Unused_content.md) and [docs/unused.md](../docs/unused.md).
 
 ## Technical details
 
@@ -102,7 +102,7 @@ For ROM hackers and the curious (USA addresses):
 
 - **Scenes.** `0x84` Tricky (`boss_tricky.lev`), `0x85` Bluey (`boss_wally.lev`), `0x86` Bubbler
   (`boss_Bubbler.lev`), `0x87` Smokey (`boss_Smokey.lev`), `0x88` Wizpig (`boss_Wizpig.lev`), `0x89` rocket Wizpig
-  (`boss_Wizpig2.lev`); SceneDefs in ARM9 (see [`../scenes.md`](../docs/scenes.md)). `Hub_GetBossScene` maps hub `0x79`
+  (`boss_Wizpig2.lev`); SceneDefs in ARM9 (see [docs/scenes.md](../docs/scenes.md)). `Hub_GetBossScene` maps hub `0x79`
   -> `0x84`, `0x7A` -> `0x86`, `0x7B` -> `0x85`, `0x7C` -> `0x87`.
 
   | Boss | SceneDef | World asset | Placement list | `+0x10` |
@@ -120,7 +120,7 @@ For ROM hackers and the curious (USA addresses):
   `0x79`-`0x7C`. The menu door (`RaceMenuTrigger`, vtable `0x020F6118`) is created by `HubDoor_CreateZones` only when
   both beaten flags are set.
 - **Spawn groups.** Race 1 spawns placement group 106, race 2 groups 106 + 104, the touch challenge 104 + 105
-  (see [`../formats.md`](../docs/formats.md) placement lists). Balloons in group 0 appear in all modes.
+  (see [docs/formats.md](../docs/formats.md) placement lists). Balloons in group 0 appear in all modes.
 - **Vehicles.** `BossScene_SpawnObjects` (`0x020E3320`) and `BossRace_GetVehicleType` (`0x020E4984`): player objects
   `0x0FD` BossRaceCar, `0x0FE` BossRaceHovercraft, `0x0FF` BossRacePlane. Touch controllers are spawned only in mode
   2: `0x152` TouchPathControl (Tricky), `0x153` TouchPathControl (Bubbler), `0x154` NullTouchControl (Bluey; also the
@@ -159,7 +159,7 @@ For ROM hackers and the curious (USA addresses):
   `+0x1E` finish: `TUNE_BOSS_FINISH` (107), Wizpig `+0x1C`/`+0x1E` `TUNE_WIZPIG_START` (105) /
   `TUNE_WIZPIG_FINISH` (106). Cutscenes: before-race `TUNE_BOSS_RHM` (84), player wins `TUNE_BOSS_INFO` (12), player
   loses `TUNE_BOSS_LOSE` (13), except Smokey's pair, which is shifted (`0xA8` uses 84, `0xA7` uses 12). See
-  [`../sound.md`](../docs/sound.md).
+  [docs/sound.md](../docs/sound.md).
 - **Unreachable Wizpig touch modes.** `BossScene_SpawnObjects` handles mode 2 for `0x88` (hovercraft +
   NullTouchControl) and `0x89` (plane + TouchSteerControl), and `Scene_IsBoss87Or89InMode3` exists, but no code
   path sets the global to 3 for those scenes.

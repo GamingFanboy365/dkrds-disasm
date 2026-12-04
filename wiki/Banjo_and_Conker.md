@@ -36,7 +36,7 @@ For ROM hackers and the curious:
 - **Assets and code.** No decompressed asset and no code module contains either name.
 - **Roster.** The DS character-name strings run `0x0BDC`-`0x0BE5` in the order Tiptup, Pipsy, Diddy, Tiny, Bumper,
   Timber, Dixie, Krunch, Drumstick, T.T.; Taj and Wizpig are `0x0F51` and `0x0F52`.
-- This is also recorded in [`../unused.md`](../docs/unused.md).
+- This is also recorded in [docs/unused.md](../docs/unused.md).
 
 ## See also
 

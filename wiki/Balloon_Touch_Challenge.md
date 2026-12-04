@@ -96,7 +96,7 @@ exist in the retail game. Looking closer at the 20 leftover definitions:
   Caves use Crescent Island's, reverse Windmill Plains uses Greenwood Village's, and reverse Spacedust Alley and
   Spaceport Alpha have each other's.
 
-See [Unused content](Unused_content.md) and [../unused.md](../docs/unused.md).
+See [Unused content](Unused_content.md) and [docs/unused.md](../docs/unused.md).
 
 ## See also
 - [Golden Balloon](Golden_Balloon.md), [Rare Coin](Rare_Coin.md)

@@ -56,9 +56,9 @@ For ROM hackers and the curious:
 ## Unused and cut content
 
 - **The icon was misattributed:** the 32x32 icon in `game/2264.bin` / `2265.bin` (also assets `0x08D8`/`0x08D9`) had been thought to belong to the unused `LEVEL_DL_MINIGAMES` level. The registration above shows it is in fact the icon of this mode. The asset copies in the unused level's manifest are what go unused.
-- **Unused test levels:** `LEVEL_MB_TEST` and `LEVEL_DL_MINIGAMES` are unreachable test levels from Download Play development. See [../unused.md](../docs/unused.md).
+- **Unused test levels:** `LEVEL_MB_TEST` and `LEVEL_DL_MINIGAMES` are unreachable test levels from Download Play development. See [docs/unused.md](../docs/unused.md).
 
 ## See also
 
 - [Multiplayer](Multiplayer.md), [Nintendo Wi-Fi Connection](Nintendo_Wi-Fi_Connection.md)
-- [Versions](Versions.md), [../formats.md](../docs/formats.md) (`2264.bin` icon format)
+- [Versions](Versions.md), [docs/formats.md](../docs/formats.md) (`2264.bin` icon format)

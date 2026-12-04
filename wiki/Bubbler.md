@@ -62,14 +62,14 @@ Win the four Sherbet Island races ([Whale Bay](Whale_Bay.md), [Crescent Island](
 
 - One of the two "collect my Golden Balloons" lines for Sherbet Island is never used: the game shows "FROM AROUND
   SHERBET ISLAND, AND THEN COME BACK TO SEE ME." while a second wording ("From the Sherbet Island racetracks! And then
-  come back to see ME!") sits unused in the text. See [`../unused.md`](../docs/unused.md) for other leftovers.
+  come back to see ME!") sits unused in the text. See [docs/unused.md](../docs/unused.md) for other leftovers.
 
 ## Technical details
 
 For ROM hackers and the curious (USA addresses):
 
 - **Scene** `0x86`, `boss_Bubbler.lev`, SceneDef `0x0208D02C` (ARM9): world `0x0356`, placements `0x02E3`, `+0x10`
-  `0x046F`, minimap parameter `0x44`. Reached from hub `0x7A` (`Hub_GetBossScene`). See [`../scenes.md`](../docs/scenes.md).
+  `0x046F`, minimap parameter `0x44`. Reached from hub `0x7A` (`Hub_GetBossScene`). See [docs/scenes.md](../docs/scenes.md).
 - **Object** `0x0E4` BubblerBoss (ov03, `BubblerBoss_Init` `0x020E60C8`, `BubblerBoss_Update` `0x020E66D0`). Model
   `0x0337`. Animations: idle `0x0F1D`, run `0x0F69`, spin `0x0F1C`, recover `0x0F68`, drop/throw `0x0F67`. Minimap
   icons `0x0E98`/`0x0E9A`.

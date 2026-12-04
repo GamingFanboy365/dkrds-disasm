@@ -127,11 +127,11 @@ For ROM hackers and the curious:
 - **Unused languages:**
   - The USA cartridge carries complete French, German, Italian and Spanish text tables that it can never load.
   - Both versions keep a slot for Japanese, and the EUR cartridge has a placeholder Japanese table.
-  - See [../unused.md](../docs/unused.md).
+  - See [docs/unused.md](../docs/unused.md).
 - **Unused text:** "Choose Language" (`0x580`, the very first string ID, present in USA as well) and "Placeholder copyright message" (`0x11F7`) are in the text table, but no code loads either one directly.
 
 ## See also
 
 - [Billboard Editor](Billboard_Editor.md), [Sound Recorder](Sound_Recorder.md), [Time Trial](Time_Trial.md), [Wish Race](Wish_Race.md)
 - [Multiplayer](Multiplayer.md), [Nintendo Wi-Fi Connection](Nintendo_Wi-Fi_Connection.md)
-- [Versions](Versions.md), [../formats.md](../docs/formats.md)
+- [Versions](Versions.md), [docs/formats.md](../docs/formats.md)

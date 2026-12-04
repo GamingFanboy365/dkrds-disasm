@@ -9,8 +9,8 @@ site whose page titles are the file names with spaces ("Walrus Cove"):
   - links to other wiki pages become [[Page Name|text]] ([[Page Name]] when the
     text is the title); links into the repo (../docs/...) become links to GitHub;
   - the two-column summary table at the top becomes a floating infobox;
-  - each page gets [[Category:Diddy Kong Racing DS]] plus a category from its
-    "Type" row.
+  - each page gets [[Category:Diddy Kong Racing DS]] plus one of a fixed set of
+    categories (Characters, Tracks, ...) chosen from its "Type" row.
 """
 import os
 import re
@@ -20,6 +20,13 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WIKI = os.path.join(ROOT, "wiki")
 REPO_URL = "https://github.com/GamingFanboy365/dkrds-disasm/blob/main/"
+
+
+# first matching keyword of the "Type" row -> category
+CATEGORIES = [(("soundtrack", "music"), "Overview"), (("character",), "Characters"), (("arena",), "Battle arenas"),
+              (("item", "collectible", "reward", "boost pad"), "Items"),
+              (("mode", "race type", "menu", "feature", "challenge", "mini-game", "designer"), "Game modes"),
+              (("world", "hub", "track group"), "Worlds"), (("track",), "Tracks"), (("vehicle",), "Vehicles")]
 
 
 def title_of(name):
@@ -62,8 +69,10 @@ def convert(md_path):
                f'|+ {title_of(title)}\n{body}\n|}}')
         out = box + "\n" + out.replace(m.group(0), "", 1).lstrip("\n")   # infobox first, so it floats beside the intro
     cats = ["Diddy Kong Racing DS"]
-    if typ and len(typ) < 40:
-        cats.append(f"Diddy Kong Racing DS {typ.lower()}s" if not typ.endswith("s") else f"Diddy Kong Racing DS {typ.lower()}")
+    if typ:
+        t = typ.lower()
+        cat = next((c for keys, c in CATEGORIES if any(k in t for k in keys)), "Overview")
+        cats.append(f"Diddy Kong Racing DS {cat.lower()}")
     out = re.sub(r"\n{3,}", "\n\n", out)
     out = out.rstrip() + "\n\n" + "\n".join(f"[[Category:{c}]]" for c in cats) + "\n"
     return title, out

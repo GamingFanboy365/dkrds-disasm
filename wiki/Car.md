@@ -113,7 +113,7 @@ For ROM hackers and the curious:
 
 ## Unused and cut content
 - A billboard quad of a **gold kart** with a driver (`0x0E70`) sits next to a gold plane (`0x0E71`); nothing in the
-  code draws either. See [../unused.md](../docs/unused.md).
+  code draws either. See [docs/unused.md](../docs/unused.md).
 
 ## See also
 - [Hovercraft](Hovercraft.md), [Plane](Plane.md)

@@ -119,7 +119,7 @@ For ROM hackers and the curious:
 - Each level-4 item has a named sound that is never played: `SE_Magna_Missile` (235), `SE_Boost_Vortex` (236),
   `SE_Trickster_Mine` (237) and `SE_Stealth_Shield` (239) are loaded but unused; `SE_Rocket_Patrol` (238) is never even
   loaded. The names hint at earlier item names ("Rocket Patrol", "Stealth Shield", "Trickster Mine"). See
-  [../unused.md](../docs/unused.md).
+  [docs/unused.md](../docs/unused.md).
 
 ## See also
 - [Power-Up Token](Power-Up_Token.md), [Zipper](Zipper.md)

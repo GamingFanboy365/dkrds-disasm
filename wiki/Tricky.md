@@ -65,7 +65,7 @@ If Tricky wins any race, he shrugs it off: "Ah, never mind, kid! You can come ba
 For ROM hackers and the curious (USA addresses):
 
 - **Scene** `0x84`, `boss_tricky.lev`, SceneDef `0x0208CFC0` (ARM9): world `0x051B`, placements `0x02DD`, `+0x10`
-  `0x046E`, minimap parameter `0x42`. Reached from hub `0x79` (`Hub_GetBossScene`). See [`../scenes.md`](../docs/scenes.md).
+  `0x046E`, minimap parameter `0x42`. Reached from hub `0x79` (`Hub_GetBossScene`). See [docs/scenes.md](../docs/scenes.md).
 - **Object** `0x0E3` TrickyBoss (ov03, `TrickyBoss_Init` `0x020E51AC`, `TrickyBoss_Update` `0x020E59C8`). Model
   `0x0335`. Animations: run `0x04B8`, idle `0x04B9`, hit `0x04B7`, skid `0x0F1F`, recover `0x04BA`. Minimap icon
   `0x0D22`, hurt icon `0x0D24`.

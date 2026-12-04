@@ -129,7 +129,7 @@ For ROM hackers and the curious:
 
 ## Unused and cut content
 
-- The text table has a shop-style label "MUSIC PLAYER" (`0xB56`). No shop entry or menu uses it, which suggests a sound-test item was planned for the shop. See [../unused.md](../docs/unused.md) for other unused content.
+- The text table has a shop-style label "MUSIC PLAYER" (`0xB56`). No shop entry or menu uses it, which suggests a sound-test item was planned for the shop. See [docs/unused.md](../docs/unused.md) for other unused content.
 
 ## See also
 

@@ -56,7 +56,7 @@ For ROM hackers and the curious:
   900 frames (30 s at 30 per second); `BattleEgg_StateHatch` adds to the owner's `+0x220` and spawns a new egg (link
   message `0x1B`). The win check is hatched + in-nest >= 3. Spare eggs are removed by player count at the start.
 - **Text** `0x0CF1` (rules), `0x1273` (shop description), `0x0CED` ("FIRE").
-- The base-radius note in [../formats.md](../docs/formats.md) calls list `0x0312` Whale Bay's; it is this arena's list.
+- The base-radius note in [docs/formats.md](../docs/formats.md) calls list `0x0312` Whale Bay's; it is this arena's list.
 
 ## See also
 - [Battle Mode](Battle_Mode.md)

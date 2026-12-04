@@ -108,7 +108,7 @@ For ROM hackers and the curious (USA addresses):
 - **BTC ranks:** defs `0x31`-`0x34` `+0x18`/`+0x1A` = 40/45 on all four (the same as every later BTC, `0x35`-`0x3C`).
 - **EUR:** placements identical; same geometry, but 8 of the 36 hub textures differ (indices 19, 20, 24, 28, 29,
   31, 33, 34).
-- **Japanese name list** (EUR-only text table `0x030F`, see `../unused.md`): the three world-name entries
+- **Japanese name list** (EUR-only text table `0x030F`, see [docs/unused.md](../docs/unused.md)): the three world-name entries
   are all "パパパパパ", the table's usual filler.
 
 ## See also

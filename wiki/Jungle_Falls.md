@@ -59,7 +59,7 @@ For ROM hackers and the curious (USA addresses):
 - **Vehicles:** `0x0208CF7C` entry 2 = default 0 (car), mask 7.
 - **Door:** `0xD6` in `dino_domain`: `+0x1C` 3, `+0x20` 8.
 - **Music:** `TUNE_JUNGLE_FALLS_LITE` / `_FINISH` / `_REPLAY` (24/25/26). The credits scene `0xB7` uses
-  `TUNE_JUNGLE_ONE` (10) instead (see [Music](Music.md), `../sound.md`). Announcer `SE_JungleFalls` (91); name
+  `TUNE_JUNGLE_ONE` (10) instead (see [Music](Music.md), [docs/sound.md](../docs/sound.md)). Announcer `SE_JungleFalls` (91); name
   text `0x770`.
 - **World `0x0217`:** 12 segments, 2,484 triangles, 1,507 vertices, 30 textures (151,666 bytes). Sky `0x0470`
   (shared with Snowball Valley and Smokey's boss level).

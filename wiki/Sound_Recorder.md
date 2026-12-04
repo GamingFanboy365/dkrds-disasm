@@ -69,7 +69,7 @@ For ROM hackers and the curious:
 
 ## Unused and cut content
 
-[../sound.md](../docs/sound.md) and [../unused.md](../docs/unused.md) list three recorder-related effects that never play:
+[docs/sound.md](../docs/sound.md) and [docs/unused.md](../docs/unused.md) list three recorder-related effects that never play:
 
 - `SE_start_record` and `SE_end_record` are never loaded, so recording starts and stops silently.
 - `SE_win_race` is loaded but never played.
@@ -77,4 +77,4 @@ For ROM hackers and the curious:
 ## See also
 
 - [Taj's Wishes Menu](Taj_Wishes_Menu.md), [Billboard Editor](Billboard_Editor.md)
-- [Options and saving](Options_and_saving.md), [Music](Music.md), [../sound.md](../docs/sound.md)
+- [Options and saving](Options_and_saving.md), [Music](Music.md), [docs/sound.md](../docs/sound.md)

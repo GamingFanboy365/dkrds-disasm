@@ -138,11 +138,11 @@ There is one each of SlidingIceBlock, CarveRock (+ stand), ShapePuzzle, ScratchC
 
 ## Unused and cut content
 
-The tent has three cushion objects (`0x4B`-`0x4D`) that are never placed, and their `SE_pillow_hit` sound is never loaded. See [../unused.md](../docs/unused.md) and [../objects.md](../docs/objects.md).
+The tent has three cushion objects (`0x4B`-`0x4D`) that are never placed, and their `SE_pillow_hit` sound is never loaded. See [docs/unused.md](../docs/unused.md) and [docs/objects.md](../docs/objects.md).
 
 ## See also
 
 - [Taj](Taj.md), [Taj Challenges](Taj_Challenges.md), [Taj's Wishes Menu](Taj_Wishes_Menu.md)
 - [Golden Balloon](Golden_Balloon.md), [Trophies](Trophies.md), [Amulets](Amulets.md)
 - [Future Fun Land](Future_Fun_Land.md), [Boss races](Boss_races.md)
-- [Touch challenges](Touch_challenges.md), [../scenes.md](../docs/scenes.md)
+- [Touch challenges](Touch_challenges.md), [docs/scenes.md](../docs/scenes.md)

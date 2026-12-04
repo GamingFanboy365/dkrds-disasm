@@ -70,11 +70,11 @@ For ROM hackers and the curious:
 - **Drawing it on the track:** `LevelWorld_InitTexScroll` (`0x02048180`) looks up asset `0x10FF`. If the level has the texture with hash `0x802DB846`, it replaces that texture's pixels with the billboard. It takes the palette (`0x20` bytes) from asset `0x61E` (`Texture_ReplaceDataAndPalette`). That shared palette is why every billboard uses the same 16 colours.
 - **Texts:** `0x127B` (shop description), `0x1435` ("Your billboards"), `0x14D7` (delete prompt), `0x148D`.
 
-Do not confuse these with the "billboard quads" in [../formats.md](../docs/formats.md): those are the camera-facing sprites (trees, flowers, flames) of the 3D engine.
+Do not confuse these with the "billboard quads" in [docs/formats.md](../docs/formats.md): those are the camera-facing sprites (trees, flowers, flames) of the 3D engine.
 
 ## Unused and cut content
 
-[../unused.md](../docs/unused.md) lists two unused gold car and gold plane billboard *quads*, but those are 3D sprites, not part of this editor. No unused content specific to the editor is known.
+[docs/unused.md](../docs/unused.md) lists two unused gold car and gold plane billboard *quads*, but those are 3D sprites, not part of this editor. No unused content specific to the editor is known.
 
 ## See also
 

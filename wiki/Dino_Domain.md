@@ -74,7 +74,7 @@ all 50 for gold. Your first bronze on each track wins a Golden Balloon.
 
 ## Unused and cut content
 
-- **Unused dinosaur model** `0x033C`, listed only by this hub's manifest (details in `../unused.md`).
+- **Unused dinosaur model** `0x033C`, listed only by this hub's manifest (details in [docs/unused.md](../docs/unused.md)).
 - **A placement with no object**: the hub's object list has one record of type `0x0D`, which no code creates or
   reads.
 - The four tracks each had a **reverse Balloon Touch Challenge** that was cut (their level files are missing).
@@ -110,7 +110,7 @@ For ROM hackers and the curious (USA addresses):
 - **EUR:** the exit door pair (`0xCF`, `0x63`) is moved by about 0.8 units and turned slightly, and the Trophy
   Race entrance faces a different angle (`+0x14` -94,618 -> -67,284). The hub world differs in 4 of its 29
   textures; geometry is the same.
-- **Japanese name list** (EUR-only text table `0x030F`, see `../unused.md`): the three world-name entries
+- **Japanese name list** (EUR-only text table `0x030F`, see [docs/unused.md](../docs/unused.md)): the three world-name entries
   are all "パパパパパ", the table's usual filler.
 
 ## See also

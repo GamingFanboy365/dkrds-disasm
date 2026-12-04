@@ -88,7 +88,7 @@ Trivia:
 
 For ROM hackers and the curious:
 
-- **Where the music lives:** all music is in `game/sound_data.sdat`, and [../sound.md](../docs/sound.md) has the full sequence, bank and sample tables.
+- **Where the music lives:** all music is in `game/sound_data.sdat`, and [docs/sound.md](../docs/sound.md) has the full sequence, bank and sample tables.
 - **How a scene picks its music:**
   - A scene's music comes from its `SceneDef`: `+0x08` main tune, `+0x0C` FINISH, `+0x0E` REPLAY, and `+0x1C` / `+0x1E` for the start and finish jingles in boss scenes.
   - `RootScene_Update` preloads those fields.
@@ -131,7 +131,7 @@ For ROM hackers and the curious:
 
 ## Unused and cut content
 
-Ten sequences are never played (details in [../sound.md](../docs/sound.md) and [../unused.md](../docs/unused.md)):
+Ten sequences are never played (details in [docs/sound.md](../docs/sound.md) and [docs/unused.md](../docs/unused.md)):
 
 | # | name | notes |
 |---|---|---|
@@ -150,6 +150,6 @@ The code also contains an unused "music change" trigger zone (`MusicChangeAction
 
 ## See also
 
-- [../sound.md](../docs/sound.md), [Sound Recorder](Sound_Recorder.md)
+- [docs/sound.md](../docs/sound.md), [Sound Recorder](Sound_Recorder.md)
 - [Differences from N64](Differences_from_N64.md), [Unused content](Unused_content.md)
 - [DK Island](DK_Island.md), [Wish Race](Wish_Race.md), [Boss races](Boss_races.md)

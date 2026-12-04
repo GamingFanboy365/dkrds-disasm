@@ -94,7 +94,7 @@ For ROM hackers and the curious:
   it.
 - World `0x0851` holds its 114 track-piece points twice, byte for byte; the second copy is never read, and points 111
   and 113 are not used by any piece.
-- See [Unused content](Unused_content.md) and [../unused.md](../docs/unused.md).
+- See [Unused content](Unused_content.md) and [docs/unused.md](../docs/unused.md).
 
 ## See also
 - [Track Editor](Track_Editor.md)

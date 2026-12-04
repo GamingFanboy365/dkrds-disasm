@@ -89,7 +89,7 @@ For ROM hackers and the curious:
 ## Unused and cut content
 - `SE_by_plane_01` (sound 224) is loaded with the plane but never played.
 - A **gold plane** billboard quad (`0x0E71`), next to a gold kart (`0x0E70`), is never drawn.
-- See [../unused.md](../docs/unused.md).
+- See [docs/unused.md](../docs/unused.md).
 
 ## See also
 - [Car](Car.md), [Hovercraft](Hovercraft.md)

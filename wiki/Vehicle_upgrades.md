@@ -95,7 +95,7 @@ For ROM hackers and the curious:
 ## Unused and cut content
 - The hovercraft's three Sprint looks all use body part 0, the same as Basic Air, so on the hovercraft Sprint has no
   look of its own. Hovercraft parts 1-9 cover the other lines. Whether separate Sprint bodies were ever planned is not known.
-- See [../unused.md](../docs/unused.md).
+- See [docs/unused.md](../docs/unused.md).
 
 ## See also
 - [Taj's Wishes Menu](Taj_Wishes_Menu.md), [Rare Coin](Rare_Coin.md)

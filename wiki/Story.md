@@ -94,7 +94,7 @@ DEFEATED WIZPIG. THE ISLAND IS SAFE ONCE MORE! NOW THE PARTY CAN FINALLY BEGIN!"
 - **A "Wizpig defeated" scene** in the scene list is never played; the first Wizpig win uses another scene.
 - **Two more endings?** A "Wizpig 2 wins" scene and a third part of the final ending (the cast shot again, with
   alternative lines) exist in the scene list, but no code that plays them has been found so far.
-- See [Unused content](Unused_content.md) and [`../unused.md`](../docs/unused.md).
+- See [Unused content](Unused_content.md) and [docs/unused.md](../docs/unused.md).
 
 ## Technical details
 
@@ -103,7 +103,7 @@ For ROM hackers and the curious (USA addresses):
 - **Opening.** Scene `0x91` `LEVEL_STORY.lev` (`CutStory`, ov04), tune `TUNE_FMV01_STORY` (85). Eight shots: `0x0C6D`
   (9.9 s), `0x0CC3` (7.3 s), `0x0CB6` (4.3 s), `0x0CB7` (6.0 s), `0x0CC2` (18.0 s: Diddy, letter `0x0CB8`, pencil
   `0x0CBA`, Squawks `0x0CBB`), `0x0CB0` (15.3 s), `0x0D08` (3.6 s: Squawks arrives), `0x0D07` (20.3 s); all at key-frame
-  rate 20 (see [`../formats.md`](../docs/formats.md) cutscene animations). Models: Bumper `0x04CA`, Diddy `0x04CB`, Tiptup
+  rate 20 (see [docs/formats.md](../docs/formats.md) cutscene animations). Models: Bumper `0x04CA`, Diddy `0x04CB`, Tiptup
   `0x04CC`, Krunch `0x05D4` (listed twice in shot `0x0CB0`), Pipsy `0x05D5`, Timber `0x05EB`, Tiny `0x05F4`, Dixie
   `0x05F5`, Wizpig `0x0339`; skies `0x0C96`, `0x0CB5`. Subtitles (table `0x020E7618`, timing `0x020E7650`): `0x0FB7`,
   `0x1481`, `0x0FB8`, `0x0FB9`, `0x0FBA`, `0x0FBB`, `0x0FBC`, `0x147E`, `0x0FBD`, `0x0FC0`, `0x147F`, `0x1480`.
@@ -124,7 +124,7 @@ For ROM hackers and the curious (USA addresses):
 - **No "to be continued".** No text table (USA 5 languages, EUR 6) contains such a line.
 - **Unused or unexplained.** `LEVEL_STORY_PART2` / `PART3` manifests (no scene ID). `0x93` `LEVEL_WIZPIG_DEFEATED`:
   never requested. `0xB3` `LEVEL_WIZPIG2_WIN` (text `0x1195`) and `0xBA` `LEVEL_WIZPIG2DEFEATEDPART3` (shot `0x12D4`,
-  texts `0x135A`/`0x12AD`/`0x12AE` or `0x05AF`): no requester found yet. See [`../scenes.md`](../docs/scenes.md).
+  texts `0x135A`/`0x12AD`/`0x12AE` or `0x05AF`): no requester found yet. See [docs/scenes.md](../docs/scenes.md).
 
 ## See also
 

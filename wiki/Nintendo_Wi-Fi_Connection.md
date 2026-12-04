@@ -41,7 +41,7 @@ For ROM hackers and the curious:
   - Overlay 5 holds Nintendo's DWC library, version 1.2.30006 (built 2006-10-19), with GameSpy underneath.
   - It is loaded at boot (not in [Download Play](Download_Play.md) guests).
   - Overlay 6 is an empty pool that takes its place in memory.
-  - See [../versions.md](../docs/versions.md).
+  - See [docs/versions.md](../docs/versions.md).
 - **Matchmaking:**
   - `WifiSession_InitDWC` (`0x0200AB9C`) logs in with the game name `dkracingds`.
   - `WifiSession_StartMatching` (`0x0200A050`) publishes the keys `game_mtype` = `DKR`, `region` and `customValue`, then calls connect-to-anybody with the filter `game_mtype = 'DKR'`, or the friends variant.
@@ -56,7 +56,7 @@ For ROM hackers and the curious:
 - **Setup utility:**
   - `WifiSetupUtilityState_Update` (ov02 `0x020FC2B0`) maps the game language to the utility's and calls `DWC_StartUtility`.
   - The utility's data is `dwc/utility.bin`, a small file system of Nintendo's own. It is byte-identical in USA and EUR.
-  - See [../formats.md](../docs/formats.md).
+  - See [docs/formats.md](../docs/formats.md).
 - **Texts:**
 
   | text | meaning |
@@ -74,7 +74,7 @@ For ROM hackers and the curious:
 - **Online name entry:** `WifiNameEntryState` is a name-entry screen for the Wi-Fi menu that is never entered.
 - **Japanese setup screens:** the setup utility carries Japanese screens that neither build can show.
 
-See [../unused.md](../docs/unused.md) for both.
+See [docs/unused.md](../docs/unused.md) for both.
 
 ## See also
 

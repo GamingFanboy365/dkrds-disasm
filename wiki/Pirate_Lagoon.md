@@ -64,7 +64,7 @@ For ROM hackers and the curious (USA addresses):
 - **Door:** `0xD7` in `sherbet_island`: `+0x1C` 13, `+0x20` 20.
 - **Music:** def `+0x08` = `TUNE_BEACH_02` (99), `+0x0C` = `TUNE_BEACH02_FINISH` (98), `+0x0E` =
   `TUNE_BEACH02_REPLAY` (97); bank 59 `BANK_BEACH_02`. `TUNE_BEACH_02a` (96) points at the same sequence file
-  (FAT file 92) with volume 90 instead of 100 and is named by no scene (`../sound.md`). Announcer
+  (FAT file 92) with volume 90 instead of 100 and is named by no scene ([docs/sound.md](../docs/sound.md)). Announcer
   `SE_PirateLagoon` (85); name text `0x778`.
 - **World `0x0224`:** 13 segments, 2,096 triangles, 1,452 vertices, 25 textures (113,536 bytes). Sky `0x045B`.
   No fog pointer.

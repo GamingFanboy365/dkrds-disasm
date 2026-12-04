@@ -79,7 +79,7 @@ For ROM hackers and the curious:
 - **Designer object:** `TrackEditorTT` (`0x13A`), the T.T. who talks you through it.
 
 ## Unused and cut content
-- **`wish_race_test.lev`** is a test level for the Wish Race that no scene uses. See [../unused.md](../docs/unused.md).
+- **`wish_race_test.lev`** is a test level for the Wish Race that no scene uses. See [docs/unused.md](../docs/unused.md).
 
 ## See also
 - [Wish Race](Wish_Race.md)

@@ -67,7 +67,7 @@ If Bluey wins a race he tells you to come back whenever you are ready.
 For ROM hackers and the curious (USA addresses):
 
 - **Scene** `0x85`, `boss_wally.lev`, SceneDef `0x0208D008` (ARM9): world `0x0355`, placements `0x02E0`, `+0x10`
-  `0x12AC`, minimap parameter `0x43`. Reached from hub `0x7B` (`Hub_GetBossScene`). See [`../scenes.md`](../docs/scenes.md).
+  `0x12AC`, minimap parameter `0x43`. Reached from hub `0x7B` (`Hub_GetBossScene`). See [docs/scenes.md](../docs/scenes.md).
 - **Object** `0x0E2` BlueyBoss (ov03, `BlueyBoss_Init` `0x020E7D10`, `BlueyBoss_Update` `0x020E817C`). Model
   `0x0338`. Animations: init `0x106D`, idle `0x106A`, run `0x106E`, hit `0x106C`, recover `0x106F`, end `0x106B`,
   stop-and-face (touch loss) `0x1070`, taunt `0x1495`. Minimap icons `0x1066`/`0x1067`.

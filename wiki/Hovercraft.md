@@ -83,7 +83,7 @@ For ROM hackers and the curious:
   hovercraft. It is not clear if this was intended.
 - `BossRace_GetVehicleType` gives the first [Wizpig](Wizpig.md) race a hovercraft when the boss race mode is 3 (the
   "touch challenge" boss mode). No door starts Wizpig in that mode, so this hovercraft Wizpig race cannot be reached.
-  See [Boss races](Boss_races.md) and [../unused.md](../docs/unused.md).
+  See [Boss races](Boss_races.md) and [docs/unused.md](../docs/unused.md).
 
 ## See also
 - [Car](Car.md), [Plane](Plane.md)

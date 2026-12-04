@@ -61,7 +61,7 @@ For ROM hackers and the curious:
   loaded.
 - A "Time trial ghost not good enough to save!" message exists for received ghosts, but nothing ever sets the flag that
   shows it.
-- See [Unused content](Unused_content.md) and [../unused.md](../docs/unused.md).
+- See [Unused content](Unused_content.md) and [docs/unused.md](../docs/unused.md).
 
 ## See also
 - [T.T.](TT.md)

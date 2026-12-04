@@ -68,7 +68,7 @@ water, and its door needs just one balloon. Every vehicle is allowed here, which
 
 ## Technical details
 
-For ROM hackers and the curious (USA addresses; see [File formats](File_formats.md) and `../scenes.md`):
+For ROM hackers and the curious (USA addresses; see [File formats](File_formats.md) and [docs/scenes.md](../docs/scenes.md)):
 
 - **Scenes:** race `0x15` (`forward_ancient_lake.lev`), Balloon Touch Challenge `0x29` (`btc_ancient_lake.lev`),
   Silver Coin Challenge `0x3D`, Token Tussle `0x51`, cut reverse BTC `0x65` (`reverse_btc_ancient_lake.lev`,
