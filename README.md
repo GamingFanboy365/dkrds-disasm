@@ -104,7 +104,10 @@ Symbols are named after their address: `func_02001234`, `data_...`,
 | `tools/scenes.py <ver>` | recover the scene table (docs/scenes.md) |
 | `tools/sigmatch.py`, `stubmatch.py`, `assertnames.py`, `propagate.py`, `vtnames.py`, `orderalign.py` | automatic function naming (docs/naming.md) |
 | `tools/progress.py` | update the progress table above |
-| `tools/extract_assets.py <ver> [out]` | **asset extractor**: textures (PNG), models and level geometry (glTF with the game's vertex colours, plus OBJ), rigged models with their animation clips (glTF), model previews from five angles and animated GIFs, 2D sprites (HUD, menus, logos) as PNG, text, object placements, palettes, tile sets, sound samples (WAV) and music sequences; `make assets` runs it for USA/EUR |
+| `tools/extract_assets.py <ver> [out]` | **asset extractor**: textures (PNG), models and level geometry (glTF with the game's vertex colours, plus OBJ), rigged models with their animation clips (glTF), model previews from five angles and animated GIFs, 2D sprites (HUD, menus, logos) as PNG and as meta-sprites (each frame's OBJ layout as JSON, aligned frames, GIFs), text, object placements, palettes, tile sets, sound samples (WAV) and music sequences; `make assets` runs it for USA/EUR |
+| `tools/demo_export.py build/demo/extract/arm9.bin <out>` | Download Station demo video: both screens as MP4/PNG frames and the soundtrack, decoded bit-exactly by `tools/vxdecode.py` |
+| `tools/proto_export.py build/proto/extract/arm9.bin <out>` | May 2004 prototype: the car and test track as glTF/OBJ with textures, the collision mesh and previews |
+| `tools/dwc_export.py build/usa/extract/files/dwc/utility.bin <out>` | Wi-Fi setup utility data: every screen, cell table (meta-sprites), message table, font, sound and the Download Play banner |
 | `tools/debugboot.py <ver> <scene> [out]` | write a debug copy of your ROM that boots straight into a scene ID (menus/cutscenes work; hubs and races need the setup the menus normally do) |
 | `tools/sprite_palettes.py <ver>` | sprite -> palette asset pairs from the code (`config/<ver>/sprite_palettes.txt`), used by the extractor |
 
@@ -121,7 +124,7 @@ strings, cross-version propagation) are described in
    functions that keep asserts are done (see docs/naming.md).
 2. Name game functions; map the scene table and level loader.
 3. Document `assets.bin` and the remaining formats.
-4. Asset extractor -- **available**: `make assets` (see the tools table). Skinned models are posed with one of their own animation clips; animation export and the remaining 2D layouts (sprite cells, tilemaps) are next.
+4. Asset extractor -- **available**: `make assets` (see the tools table). Skinned models are posed with one of their own animation clips and exported rigged with every clip that fits; sprites, meta-sprites, backgrounds, the demo video, the prototype's models and the Wi-Fi utility data all have exporters.
 5. Later: a mod that brings the game closer to the N64 original using
    only the DS game's own assets (the N64 version is used for reference
    only).
