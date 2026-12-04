@@ -78,6 +78,18 @@ def main():
                         break
                     if re.match(r"\s+(adds|subs|ldr|ldrh|lsls|mov|movs) r1\b", L[j]):
                         break
+    # a constructor in an overlay is called as sym_<address> (overlays share addresses):
+    # use the name when exactly one module has a constructor there
+    at = {}
+    for nf in glob.glob(f"config/{ver}/names_*.txt"):
+        for ln in open(nf):
+            p = ln.split("#")[0].split()
+            if len(p) >= 2 and re.match(r"\w+_Ctor\d*$", p[1]):
+                at.setdefault(int(p[0], 16), set()).add(p[1])
+    for t, (size, ctor) in list(table.items()):
+        m = re.match(r"sym_([0-9a-f]{8})$", ctor or "")
+        if m and len(at.get(int(m.group(1), 16), ())) == 1:
+            table[t] = (size, next(iter(at[int(m.group(1), 16)])))
     os.makedirs(f"config/{ver}", exist_ok=True)
     ctors = {}
     for t, (size, ctor) in table.items():
