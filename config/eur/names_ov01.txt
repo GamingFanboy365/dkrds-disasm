@@ -60,7 +60,7 @@
 0x020f3ef0 Obj0B3_Draw
 0x020f406c thunk_Obj0B3_Draw
 0x020f4830 Obj073_Draw
-0x020f4aac Obj056_Draw
+0x020f4aac Obj073_MoveMenuItems
 0x020f6fac thunk_Obj073_Draw
 # propagated from usa ov01 by fingerprint
 0x020e5568 HubScene_CreateHud
@@ -294,7 +294,7 @@
 0x020f0538 Obj10EBase_State1
 0x020f07c8 Obj10EBase_State3
 0x020f0c34 Obj10EBase_State5
-0x020f0d40 Obj10EBase_Callback1
+0x020f0d40 Obj10EBase_RemoveHud
 0x020f309c Obj04E_Vfunc14
 0x020f30d8 Obj04E_State2
 0x020f3380 Obj04E_State3
