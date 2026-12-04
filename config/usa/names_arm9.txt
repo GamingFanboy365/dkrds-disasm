@@ -4629,7 +4629,7 @@
 0x0200a3a8 Wifi_GetErrorMessage  # (buf, size): maps -DWC error code ranges to texts 0xC83..0xC8B, appends code when >= 10000
 0x0200a650 Wifi_GetLastError  # (&code, &type) via overlay DWC call; state 8 with handshake timeout (>=0x32) gives type 1
 0x0200a69c WifiSession_HandleError  # gets + clears error; type 6/other -> state 3, type 1 -> previous state (+0x28); returns type
-0x0200a6e0 Wifi_CreateUserData  # DWC_CreateUserData(0x020D1A50, 'ADWE')
+0x0200a6e0 Wifi_CreateUserData  # DWC_CreateUserData(0x020D1A50, 'AWDE')
 0x0200a6f4 WifiSession_IsHostMatchBusy  # host (Net slot 0x18) and overlay call (probably DWC matching state) in 0xB..0x11
 0x0200a71c WifiSession_SetCallback2C  # slot 0x40: 0x0209F160+0x2C = arg (LinkManager passes 0x0200D5C1)
 0x0200a728 WifiSession_SetRecvCallback  # slot 0x44: 0x0209F160+0x30, called by OnUserRecv for game packets
