@@ -360,7 +360,7 @@
 0x020e2f1c HubScene_ChooseStartPoint  # (scene, prevScene): type 0xC1 start placement for the scene we came from (0x7D/0x88/wish race)
 0x020e3068 HubScene_AddWarpZone  # (scene, sceneId, placement): zone (height range for 0x7D/0x7F/0x88) + WarpTrigger, autopilot node 0x6D
 0x020e3308 HubScene_DestroyPlayer  # untracks racer 0 from the zones, Racer_Destroy, PlayTimer_Stop per vehicle (Taj vehicle swap)
-0x020e3370 HubScene_UpdateField7C  # func_0201f058 + func_0201f034 on +0x7C (object set up from placement type 0x43)
+0x020e3370 HubScene_UpdateField7C  # WaveSimList_AddRandomRipples + WaveSimList_Update on +0x7C (object set up from placement type 0x43)
 0x020e3384 NodeHash_Ctor  # HubScene +0xDC: vtable 0x020F5F88, 0x40 buckets {head, tail} (__construct_array), count +0x204
 0x020e33b8 NodeHash_Dtor  # destroys the 0x40 buckets (NodeHashBucket_Dtor)
 0x020e33d0 NodeHashBucket_Init  # head = tail = 0
@@ -488,7 +488,7 @@
 0x020ec358 PalmCatapult_SetPullAnimTime  # latest AnimPlayer timer (+0x9C) time = pull +0x2B8 + 9.0; PalmCatapult probably a slingshot firing Coconut
 0x020ec7cc thunk_SimpleTrigger_Draw_2  # this -= 0x48, SimpleTrigger_Draw; +0x48 vtables of PalmCatapult/MagicLamp/TT
 0x020eca04 TrophyRaceEntrance_SpawnTrophy  # (this, hub bits): spawns TrophyDisplay above, models 0x684-0x687 by grade bit and base 0x67F-0x683 by hub
-0x020ecb18 TrophyRaceEntrance_Activate  # if idle: eligible (func_0203fad4) -> +0x2A8 prompt; else +0x2A9 not-ready (Sound_PlayFail); +0x2AB open
+0x020ecb18 TrophyRaceEntrance_Activate  # if idle: eligible (Progress_IsWorldUnlocked) -> +0x2A8 prompt; else +0x2A9 not-ready (Sound_PlayFail); +0x2AB open
 0x020eccf0 TrophyRaceEntrance_UpdatePrompt  # MessageBox text 0xE8F + YES/NO sprites or 0x12A5/0x5A2; yes -> HubScene_ExitToScene trophy race
 0x020ecfd8 TrophyRaceEntrance_UpdateYesNo  # slides YES/NO buttons in, touch/keys pick +0x2F4 (0 yes, 1 no), confirm sets +0x2F8/+0x2F9
 0x020ed1c4 TrophyRaceEntrance_RemoveYesNo  # removes input handler +0x2C0 and the YES/NO sprites +0x2D8..+0x2F0

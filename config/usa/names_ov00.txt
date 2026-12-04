@@ -338,7 +338,7 @@
 0x020e5528 RaceScene_FinishRemainingRacers  # unfinished racers: time +0x94 = estimate + elapsed (or ghost time if +0x1C8 bit 1), +0xA9 = 1
 0x020e5584 RaceScene_BuildResults  # fills standings 0x020D0F90 (0x1C each: position, time, char), sorts with RaceResults_IsEntryAhead
 0x020e56b4 RaceScene_ClearIntroSprites  # RaceIntro (+0x810): deletes its sprites +0x1C/+0x6C/+0x70/+0x74 (vfunc 0x10); from RaceSync_Update
-0x020e6940 RaceFinish_SetupCamera  # (this, racer): if placement 0x6A, camera object func_02048558 -> +0x14, set on 0x027E0BA8; else Reset
+0x020e6940 RaceFinish_SetupCamera  # (this, racer): if placement 0x6A, camera object TrackCamera_Ctor -> +0x14, set on 0x027E0BA8; else Reset
 0x020e69a4 RaceFinish_ResetCamera  # (this, racer): +0x14 = 0, racer vfunc 0x58(0)
 0x020e69dc RaceResults_IsEntryAhead  # (i, j) on 0x020D0F90 entries: absent (-1) last, finish time, then position, then index
 0x020e6a88 RaceRank_IsRacerAhead  # (i, j) racer indices: finished (+0xA9) by time +0x94, else position +0x8D / progress +0x9C; UpdateRace
@@ -354,7 +354,7 @@
 0x020e6f44 RaceDeps_IsCharacterInRace  # (deps, char): some racer info+0x24 == char; char 10 also if 0x027E0B90 or Wish Race
 0x020e7de8 Drawbridge_Activate  # global 0x020F9344 = 1, first time sends link msg 0x2B (handle, 1); HangingBell_OnHit on object 0xDA
 0x020e7e58 Drawbridge_Deactivate  # if 0x020F9344 set: link msg 0x2B (handle, 0); then 0x020F9344 = 0; Drawbridge_Update
-0x020e8594 SwimmingWhale_InitPath  # func_0201E324(+0x184, placement+0x18 id, placements, 5): path from placement type 0xC
+0x020e8594 SwimmingWhale_InitPath  # SplinePath_InitById(+0x184, placement+0x18 id, placements, 5): path from placement type 0xC
 0x020e85b4 SwimmingWhale_FollowPath  # samples path +0x184 at t +0x1B8 into pos/dir, rotation, t += 0xCD
 0x020e8988 WaterFountain_InitParticle  # slot 0x34 (i): offset 0, ParticleSystem_RandomizeParticleVelocityUp(0x1EC, 0xCD, 0x29)
 0x020e89ac WaterFountain_UpdateParticle  # slot 0x38 (i): vel.y -= 0x21, move offset, re-init (slot 0x34) when below y 0
@@ -382,7 +382,7 @@
 0x020e984c thunk_AutopilotPickup_Draw_2  # this -= 0x78, then AutopilotPickup_Draw
 0x020e98a0 thunk_AutopilotPickup_OnRacerHit  # this -= 0x78, then AutopilotPickup_OnRacerHit (+0x78 interface slot 0)
 0x020e9b70 BattleLifeToken_UpdateBounds  # bounds centred at pos + height(+0x88)/2 (+0x90), size +0x84/+0x88
-0x020ea18c Brontosaurus_InitPath  # func_0201E324(+0x7C, placement+0x1C id, placements, 10): path from placement type 0xC
+0x020ea18c Brontosaurus_InitPath  # SplinePath_InitById(+0x7C, placement+0x1C id, placements, 10): path from placement type 0xC
 0x020ea1a8 Brontosaurus_FollowPath  # samples path +0x7C at t +0xB0 into pos/dir, t += speed +0x200
 0x020ea1e0 Brontosaurus_SetColliderPrevPoints  # 4 points +0x210 -> colliders +0x24C (0x44 each) +0xC; plane races also body/+0x240
 0x020ea268 Brontosaurus_SetColliderPoints  # same as SetColliderPrevPoints into collider +0x18 (current end of the swept segment)
@@ -399,7 +399,7 @@
 0x020eb044 BattleEgg_StateInNest  # nest count +0x20C++ (HUD 0x1C), after 900 frames the owner sends msg 0x1C and hatches
 0x020eb164 BattleEgg_StateHatch  # SE_egg_hatch, owner +0x220++ / +0x20C--, HUD 0x1C; owner spawns a new egg (msg 0x1B)
 0x020eb358 Pterodactyl_UpdateBounds  # +0x1F0 = 0, Object_SetBounds around pos (size 2.5, height y + 2.0)
-0x020eb570 Pterodactyl_InitPath  # func_0201E324(+0x78, placement+0x1C id, placements, 10): path from placement type 0xC
+0x020eb570 Pterodactyl_InitPath  # SplinePath_InitById(+0x78, placement+0x1C id, placements, 10): path from placement type 0xC
 0x020eb58c Pterodactyl_FollowPath  # samples path +0x78 at t +0xAC, yaw +0x3C from direction, t += 0x266
 0x020eb780 TussleToken_InitCollisionResult  # CollisionResult_Init(+0x124, 1, 0x0205DB28)
 0x020eb798 TussleToken_CanBeTakenBy  # (this, handle): 0 in State3/5/Callback2, or in State4 when dropped by it or +0x110 <= 20
@@ -413,7 +413,7 @@
 0x020ec954 thunk_TussleToken_FlyToBase  # this -= 0xA4, then TussleToken_FlyToBase
 0x020ed050 TokenTussleScene_CollectBases  # placements type 0x69 -> +0x748[index] (team base used by BattleEgg/TussleToken)
 0x020ed098 TokenTussleScene_RemoveExtraEggs  # destroys 1-3 BattleEgg by participant count 0x020D19F8 (0..4 -> 1,3,2,2,1)
-0x020ed0f4 TokenTussleScene_FreeIntroAndResultSprite  # deletes intro object +0x618 (dtor func_020ef920) and sprite +0x61C
+0x020ed0f4 TokenTussleScene_FreeIntroAndResultSprite  # deletes intro object +0x618 (dtor TokenTussleIntro_Dtor) and sprite +0x61C
 0x020ed458 TokenTussleScene_RunState  # next state +0x608 != +0x600: copy, +0x610 = 1, +0x614 = 0; calls it; +0x614++
 0x020edf2c TokenTussleScene_SetState  # (scene, member pointer) -> next state +0x608/+0x60C
 0x020edf44 TokenTussleScene_SetNextScene  # +0x5FC (used by Game_RequestScene in Callback5)
@@ -435,7 +435,7 @@
 0x020eefa4 TokenTussleScene_DepositTokens  # (scene, racer, v): carried +0x210 added to score +0x220 (max 10), SE_bat_dropoff; 10 wins
 0x020ef394 TokenTussle_ForwardPacketToObject  # (handle, msg): ObjectManager_FindByHandle, object vfunc 0x1C(msg); Callback9-11
 0x020ef3b4 TokenTussleScene_DestroyIntroObjects  # on link loss (RaceSync_Update, battle/Token Tussle): intro +0x618: sprites +0x14/+0x18, title obj +0x1C
-0x020ef41c TokenTussleScene_TickField28  # func_0201f058 + func_0201f034 on this+0x28 (same pair RaceScene_PreUpdate runs); TokenTussleScene_Update
+0x020ef41c TokenTussleScene_TickField28  # WaveSimList_AddRandomRipples + WaveSimList_Update on this+0x28 (same pair RaceScene_PreUpdate runs); TokenTussleScene_Update
 0x020ef430 BattleRank_IsBehind  # (racer i, racer j): 1 if i ranks after j; missing racer last; per scene 0x80 / 0x81-0x82 / 0x83 / other
 0x020ef48c BattleRank_IsBehindScene80  # active bit +0x1C8, score +0x220, then oldest +0x11C of the BattleEgg each racer owns (+0xEC)
 0x020ef6d0 BattleRank_IsBehindScene83  # active bit +0x1C8, then +0x220 higher, +0x22C lower, +0x210 higher wins
@@ -460,7 +460,7 @@
 0x020f194c BalloonResults_Dtor  # frees the sprites at +0xC,+0x10,+0x14,+0x1C,+0x18,+0x24,+0x20
 0x020f19c4 BalloonResults_Update  # SE_Finish, SE_crowd, "%d/50" balloons and "%d/%d" sprites, fader; from Callback4
 0x020f1f90 TouchBalloon_UpdatePopSprite  # sprite +0x264 (added on touch) follows the projected position (vfunc 0x40); freed when done
-0x020f200c TouchBalloon_Draw  # via thunk_TouchBalloon_Draw while +0x21C: cached display list, func_02011294; TouchBalloon = Balloon Touch balloon
+0x020f200c TouchBalloon_Draw  # via thunk_TouchBalloon_Draw while +0x21C: cached display list, BillboardSprite_Draw; TouchBalloon = Balloon Touch balloon
 0x020f216c MagicCarpet_FollowCamera  # (obj, mtx 0x30 -> +0x154, pos): pos.y - 0.65, Object_SetBounds; scene passes path camera +0xCC/+0x10
 0x020f24a4 TouchBanana_IsDragged  # drag sprite +0x25C != 0 (created in TouchBanana_StateDrag on touch)
 0x020f26b4 TouchBanana_ForceDrop  # if the state is State2 (touchable/dragging): Object_SetState(State4); BalloonChallengeScene finish
@@ -494,7 +494,7 @@
 0x020f5d9c WishTrack_GetRisingPiece  # piece type -> uphill segment id 0x1E-0x32 (12 slopeable types)
 0x020f5e1c WishTrack_GetFallingPiece  # piece type -> downhill segment id (the pair of WishTrack_GetRisingPiece), else -1
 0x020f5e9c WishTrack_CanSlope  # piece types 2-5, 8, 9, 14, 15, 22, 23, 26, 27 (those with rising/falling variants)
-0x020f61a0 WishSceneryCluster_Draw  # secondary slot 2: func_020112c8 for each of +0x150 models (+0x78/+0x90, 0x24 apart); Wish Race scenery
+0x020f61a0 WishSceneryCluster_Draw  # secondary slot 2: BillboardSprite_DrawRotated for each of +0x150 models (+0x78/+0x90, 0x24 apart); Wish Race scenery
 0x020f6278 WishStartGate_AddMinimapIcon  # RaceIntro_Update: sprite 0x109E at Minimap_WorldToScreen(pos), affine by yaw +0x3C
 0x020f6438 thunk_WishSceneryCluster_Draw  # this -= 0x48, then WishSceneryCluster_Draw
 0x020f6470 CarryTrailNode_GetPos  # (node, out): VEC_Lerp(+4, *(+0x10), t = +0x14 - +0x18); node at +0xA4 of TussleToken/BattleLifeToken

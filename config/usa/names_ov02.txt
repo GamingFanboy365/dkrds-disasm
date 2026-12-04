@@ -239,7 +239,7 @@
 0x020f710c WifiConfirmState_Enter
 0x020f727c WifiConfirmState_Update
 0x020f70d0 WifiConfirmState_Leave
-0x020fc39c WifiTaskState_Dtor  # vtable 0x021008F8 (heap): waits for a background job (func_0205de24), unidentified
+0x020fc39c WifiTaskState_Dtor  # vtable 0x021008F8 (heap): waits for a background job (SaveDir_LoadChecked), unidentified
 0x020fc3c8 WifiTaskState_DeletingDtor
 0x020fc400 WifiTaskState_Enter
 0x020fc464 WifiTaskState_Update
@@ -504,7 +504,7 @@
 0x020f3b2c TrackEditorScene_SetTimer  # +0x1448 = r1 (frames; Load sets 0x546 when connected)
 0x020f3b38 TrackEditorScene_UpdateTimer  # online countdown +0x1448, seconds (/30) as number sprite +0x144C; at 0 -> StartRace
 0x020f3c38 TrackEditorScene_SetSubBrightness  # (this, on): on -> sub BLDCNT brightness 0, +0x1482 = 0; off -> BrightnessExt -12, +0x1482 = 1
-0x020f3c7c TrackEditorScene_UpdateSavingText  # object 0x020D0C64 at (0x55,0x10) + func_02040ff8 (text 0xCC7 while saving); same in FrontEndScene_Update
+0x020f3c7c TrackEditorScene_UpdateSavingText  # object 0x020D0C64 at (0x55,0x10) + SavingNotice_Update (text 0xCC7 while saving); same in FrontEndScene_Update
 0x020f3c98 TrackEditorScene_Quit  # once (+0xDDC): state 0x021005AC (State5, fade out); on B / lost net player
 0x020f3cb8 TrackEditorScene_HandlePanelInput  # tap areas +0x51C back, +0x540 load, +0x4B0 clear, +0x4D4 race, +0x4F8 slider; keys A / X / B
 0x020f3e38 TrackEditorScene_PulseButtons  # cos-pulsed affine scale of the usable buttons (+0x564/+0x568/+0x56C on sprites +0x57C..+0x584)
@@ -573,13 +573,13 @@
 0x020fe974 CornerCursor_Show  # Sprite_ClearFlags 0x40 on the 4 corners
 0x020fe990 CornerCursor_Update  # (cursor, x, y, w, h): corners around the rect, bounce u16 +0 cycles 0-3 every other frame
 0x020e2ca8 FrontEndScene_OptionsChangeValue  # (this, delta) by row +0x5D0: toggle rumble/plane ctrl bytes 0x020D1070+3/+2, music/SFX volume 0..5
-0x020e2d88 FrontEndScene_VolumeToLevel  # (this, volume): round(volume / 25.4) -> level 0..5 (inverse of func_0201C3D8)
+0x020e2d88 FrontEndScene_VolumeToLevel  # (this, volume): round(volume / 25.4) -> level 0..5 (inverse of Sound_LevelToVolume)
 0x020e3084 FrontEndScene_DataShareSetStep  # +0x63C and +0x644 = step: switches the DataShare step at once (no slide)
 0x020e3094 FrontEndScene_DataShareGoToStep  # +0x644 = step: DataShareUpdate slides out, rebuilds labels, slides in
 0x020e39dc FrontEndScene_DataShareClearPlayers  # deletes the 3 SharePlayerEntry objects +0x62C..+0x634 (vfunc 4), count +0x638 = 0
 0x020e3ce8 HostEntry_DeletingDtor  # vtable 0x020FF444: base of SharePlayerEntry/MpJoinEntry (WMBssDesc copy at +4)
 0x020e3cf4 HostEntry_Dtor  # empty; vtable 0x020FF444 slot 0 (base of SharePlayerEntry and MpJoinEntry)
-0x020e3d70 FrontEndScene_SaveDataLoadSlots  # slot mask func_02040A7C -> +0x6B8; loads each present slot's summary (3 slots)
+0x020e3d70 FrontEndScene_SaveDataLoadSlots  # slot mask Save_GetGameSlotMask -> +0x6B8; loads each present slot's summary (3 slots)
 0x020e44e8 FrontEndScene_SaveDataSlideLabels  # MenuWidget_SetSlide + VEC_Set(+0xAC) on labels +0x1040/+0x1034/+0x1038 or +0x1054
 0x020e47a0 FrontEndScene_SaveDataHitTestIcon  # (this, x, y): index of the wheel icon (MenuWheel_CalcPos) within 32 px, else -1
 0x020e4dc0 FrontEndScene_SaveDataHitTestLabel  # (this, label, x, y): point inside TextLabel width/height around its position
@@ -611,12 +611,12 @@
 0x020e9fa0 ResultsScene_UpdateOptions  # (this, list, tx, ty): positions options, touch: chosen id -> +0x6C0, Sound_PlayFail if disabled
 0x020ea0ac ResultsScene_DeleteOptions  # (this, list): removes, destroys and deletes every ResultsOption; selected +0x6F0 = 0
 0x020ea0e0 ResultsScene_SelectOption  # (this, option): +0x6F0 = option, arrows +0x6E4/+0x6E8 placed left/right of it
-0x020ea13c ResultsScene_SaveTrack  # option "Save Track": copies 0x24 bytes 0x020D1A2C to the heap +0x72C, func_0204099C(5, ..); +0x730 = 1
+0x020ea13c ResultsScene_SaveTrack  # option "Save Track": copies 0x24 bytes 0x020D1A2C to the heap +0x72C, Save_BeginWriteEntry(5, ..); +0x730 = 1
 0x020ea184 ResultsOption_Ctor  # (this, index): links 0, label from text table 0x020FFC0C (CONTINUE, Race again, ...), +8 = index
 0x020ea1b4 ResultsOption_Dtor  # destroys text sprite +0x10 and frame sprite +0xC
 0x020ea1dc ResultsOption_SetPosition  # (this, x, y): +0x14/+0x18, moves text +0x10 and frame +0xC
 0x020ea210 ResultsOption_Disable  # Sprite_SetFlags(4) on frame +0xC and text +0x10, +0x21 = 1 (taps play Sound_PlayFail)
-0x020ea22c ResultsOption_SetText  # (this, text id): text sprite +0x10, frame sprite by width (func_020440DC) +0xC, width +0x1C
+0x020ea22c ResultsOption_SetText  # (this, text id): text sprite +0x10, frame sprite by width (TextFrame_GetAssetForWidth) +0xC, width +0x1C
 0x020ea36c ResultsOptionList_Remove  # (list, node): unlink (+0 prev, +4 next), head/tail, count +8 --
 0x020ea3b0 ResultsMarkerList_Remove  # (list, node): unlink (+0 prev, +4 next), head/tail, count +8 --
 0x020ea47c ResultsOptionList_Ctor  # head, tail, count = 0 (ResultsScene_Create: lists +0x6A0, +0x6AC)

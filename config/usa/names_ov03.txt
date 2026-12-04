@@ -337,8 +337,8 @@
 0x020e32e4 BossScene_SetStateExit  # BossScene_SetState(Callback4 = exit state); called from ARM9 (quit)
 0x020e32f4 BossScene_SetNextScene  # +0x5C0 = scene id; called from ARM9 with the boss's hub scene
 0x020e34b4 BossScene_FindStartPlacement  # (scene, player): placement type 0xC1 with +0x14 == player in list +0x2C8
-0x020e34e0 BossScene_UpdateField658  # func_0201f058 + func_0201f034 on +0x658 (as RaceScene_PreUpdate on +0x764)
-0x020e34fc BossScene_InitHud  # Hud_Init, func_02055ea4, clears HUD state +0x6F8..+0x720 and element mask +0x64
+0x020e34e0 BossScene_UpdateField658  # WaveSimList_AddRandomRipples + WaveSimList_Update on +0x658 (as RaceScene_PreUpdate on +0x764)
+0x020e34fc BossScene_InitHud  # Hud_Init, Hud_SetDefaultAnim, clears HUD state +0x6F8..+0x720 and element mask +0x64
 0x020e3540 BossScene_AddHudElements  # (scene, mask): +0x64 |= mask, creates HUD elements per bit (Hud_Create, text)
 0x020e36e8 BossScene_UpdateHud  # lap counter (SE_LapTwo/SE_FinalLap), wrong-way warning +0x714 (SE_WrongWay)
 0x020e3950 BossScene_HideWrongWay  # if mask +0x64 has 0x20 and +0x714 shown: Hud_Send(0xC, 4 hide), +0x714 = 0
@@ -347,7 +347,7 @@
 0x020e3a40 BossScene_UpdatePlayerProgress  # local racer: checkpoint +0x8A, lap +0x88, lap times, position vs boss
 0x020e3cdc BossScene_UpdateBossProgress  # boss +0x60: checkpoint +0x1F4, lap +0x1F0, lap times +0x1E4, progress
 0x020e4120 BossIntro_Ctor  # 0x34-byte object at scene+0x5D8 (BossScene_StateIntro): step +4 = 1
-0x020e4134 BossIntro_Dtor  # step 5, deletes +0xC, func_02007850/02007820 on +0x10
+0x020e4134 BossIntro_Dtor  # step 5, deletes +0xC, CameraDirector_SetCamera/02007820 on +0x10
 0x020e4180 BossIntro_Update  # countdown: spawns 0x101-0x103, SE_GetReady/SE_Go; 1 when done; like RaceIntro_Update
 0x020e482c BossFinish_Ctor  # 0x10-byte object at scene+0x5DC (BossScene_StateFinish): step +4 = 1
 0x020e4838 BossFinish_Dtor  # deletes +0xC via its vtable +0x10

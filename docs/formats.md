@@ -73,9 +73,9 @@ trailing bytes. Example: `LEVEL_TEXT_MENU.lev` = `01 00 0a 03 00 00`
 ## `game/assets.bin` -- container documented
 
 17 MB (USA) / 17.6 MB (EUR) archive holding nearly all graphics, models
-and level geometry. Read by `func_0200de18` (open: reads the count, then
+and level geometry. Read by `AssetArchive_Open` (open: reads the count, then
 the ID list and table in one go, 10 bytes per entry) and
-`func_0200de70(id, dst, max, &size)` (binary-searches the ID list via the
+`AssetArchive_Read(id, dst, max, &size)` (binary-searches the ID list via the
 ITCM helper at `0x01FFB344`, then seeks and reads the stored entry).
 `tools/assets.py` reads it.
 
@@ -1084,7 +1084,7 @@ Layer flags: bit 0 = used, `0x20` = 8bpp tiles (64-byte tiles, one
 time). `BgScreen_CreateLayers` picks the layer class: a plain one, or (tile set
 over 825 tiles, or over 512 with `0x20`) a **scrolling** one that keeps a
 33x25-tile window in VRAM and streams tiles in as the camera moves
-(vtable `0x020931EC`, `ScrollBg_FillRow` and `func_020064BC` fill rows and
+(vtable `0x020931EC`, `ScrollBg_FillRow` and `ScrollBg_FillColumn` fill rows and
 columns); that is what the full-course maps use.
 
 The pieces: a tilemap (`u16 W, u16 H`, then `W*H` u16 metatile numbers;
@@ -1127,7 +1127,7 @@ colour depth.
 
 The palette is a separate asset: `SpriteList_Add(list, sprite, palette,
 screen)` takes its ID (with -1 the u16 at `+0x00` of the sprite data is
-used, and that is always 0), and `func_02014554` / `func_020145D8` load it
+used, and that is always 0), and `ObjPalette_LoadMain` / `ObjPalette_LoadSub` load it
 into OBJ palette memory. 4bpp sets go with 32-byte (16-colour) palettes,
 8bpp sets with 512-byte ones. `tools/sprite_palettes.py` recovers the
 pairs that are constants in the code (64 in USA; the palette is usually

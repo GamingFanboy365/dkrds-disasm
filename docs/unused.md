@@ -132,11 +132,13 @@ Highlights:
   screen 85 (BG0: `0x0EF8`-`0x0EFB`). They were taken out of the build
   while their table entries stayed.
 
-- Code declares 341 asset dependencies (`AssetDeps_Add`, list 0); all but
-  one are in some live manifest. The exception, `0x143A` (a 512-byte,
-  256-colour palette next to `0x143B`, a graphic used by the track select
-  and results screens), is declared by `func_02045A34` but no manifest
-  includes it, so it is never loaded.
+- Code names 341 asset IDs with `AssetDeps_Add` (list 0). These are
+  exclusion lists (a manifest entry is loaded only when its scene's deps
+  object does *not* list it, see `formats.md`); all but one of the IDs are
+  in some live manifest. The exception, `0x143A` (a 512-byte, 256-colour
+  palette next to `0x143B`, a graphic used by the track select and results
+  screens), is named by `ResultsDeps_AddCommon` but no manifest includes
+  it, so it is never loaded either way.
 
 ### Stale data at the end of `assets.bin`
 

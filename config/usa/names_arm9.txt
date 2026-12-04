@@ -1221,7 +1221,7 @@
 0x0200e31c Error_PutPixel         # (x, y, colour): halfword at 0x06800000 + (y*256 + x)*2
 # objects / placements / object manager
 0x0200e538 ObjectBase_DeletingDtor
-0x0200e598 Object_IsVisible       # radius byte +0x45 around the position, func_0205D87C
+0x0200e598 Object_IsVisible       # radius byte +0x45 around the position, VisTest_Dispatch
 0x0200e5b8 Object_SetPlacement    # (obj, placement record): type, record pointer (+0x14), radius (+0x45)
 0x0200e7a4 Object_GetSegments     # bounds interface slot 1 (also base vtable slot 8): list of up to 4 world segments the box touches (+0x70), count 4
 0x0200ee70 ObjectManager_SpawnFromPlacement  # type = the record's s16 at +0
@@ -3500,7 +3500,7 @@
 0x02036370 Racer_DiscardWeapon  # (racer, broadcast): clears +0x7FC/+0x7F8/+0x804, SE_gen_but_03, removes ammo HUD, net message 0x11
 0x0203644c Racer_StartShield  # (racer, kind 1-4, frames): ends old effect slot +0x65C, +0x658 = timer, new 0x14A effect; probably shield
 0x02036494 Racer_ExpireShield  # zeroes the +0x658 timer if set, so Racer_UpdateShield removes the effect next frame
-0x020364a8 Racer_UpdateShield  # counts +0x658 down, ends effect slot +0x65C when negative, then updates the effect slots (func_020370cc)
+0x020364a8 Racer_UpdateShield  # counts +0x658 down, ends effect slot +0x65C when negative, then updates the effect slots (Racer_UpdateAuras)
 0x02036874 Racer_StartAutopilot  # (racer, flag): info+0x2C = 2, flag -> info+0x1C = 1; vfunc 0x8C outside battle/hub/boss; vfunc 0x3C(mods, 1)
 0x020368e8 Racer_StopAutopilot  # info(+0xBC)+0x2C = 1, vfunc 0x3C(Racer_GetStatModifiers(info+0x3C), 0)
 0x02036910 Racer_CallStartAutopilot  # tail-calls Racer_StartAutopilot(racer, 0); RaceScene_StateRace uses it at the race end
@@ -3509,18 +3509,18 @@
 0x02036964 Racer_StartAutopilotToNode  # (racer, node): Racer_StartAutopilot(1), +0x1DC = node (path node slot of vfunc 0x8C), control mode 6
 0x02036980 Racer_SetControlObject  # (racer, obj): +0x880 = obj, +0x888 = 1; BossScene_SpawnObjects passes the object it spawned (or 0)
 0x02036990 Racer_UpdateEffect800  # calls vfunc 4 of the heap object at +0x800; deletes it and clears +0x800 when its +0x15 byte is 0
-0x020369c0 Racer_SetEffect800  # (racer, p): +0x800 = p; MagnaMissile/AutopilotPickup attach a 0x34-byte controller (ctor func_0203da84)
+0x020369c0 Racer_SetEffect800  # (racer, p): +0x800 = p; MagnaMissile/AutopilotPickup attach a 0x34-byte controller (ctor RacerEffect_Ctor)
 0x020369c8 Racer_CreateAmmoHud  # local player and +0x806 clear: creates HUD element 0x15 at (0x28, 0xAF), sets +0x806
 0x02036a00 Racer_RemoveAmmoHud  # local player and +0x806 set: Hud_Remove(0x15), clears +0x806
 0x02036a2c Racer_ShowAmmoHud  # (racer, count): local player: creates HUD 0x15 if needed, sends it count (msg 0) and show (msg 3)
 0x02036a6c Racer_StartGhostRecording  # (racer, rec): +0x1CC = rec, input stream +0x188 records to rec+0x4C (0x4B0 bytes), rec+0x14 = info+0x28
 0x02036aa4 Racer_FillGhostHeader  # fills rec(+0x1CC): track, 0x027E0BD0, info+0x34.., name; 0 if +0x19C bit 3; from RaceScene_SaveResults
 0x02036b20 Racer_SetupGhostPlayback  # (racer, rec): sets +0x1C8 bit 1, input stream plays back rec+0x4C, control scheme = rec+0x14
-0x02036d94 Racer_StartSpin  # (racer, amount): if +0x830 == 0: +0x830 = sign, +0x838 = amount, +0x83C = 1/amount; func_02019c18 if local
+0x02036d94 Racer_StartSpin  # (racer, amount): if +0x830 == 0: +0x830 = sign, +0x838 = amount, +0x83C = 1/amount; Rumble_PlaySpin if local
 0x02036df0 Racer_UpdateSpin  # advances +0x830 to 1.0 then 2.0: angle +0x1A8 out to +0x838 and back to 0; from Racer_MoveAndCollide
 0x02036eec Racer_StartFloatUp  # (racer, frames): +0x840 = frames, +0x844 = y + 2.5, +0x7E5 near-ground flag, boost timer cut to 1
 0x02036fac Racer_StartMagnet  # (racer, seek, b, range): +0x668 seek timer, +0x664 = b, +0x68C, state +0x670 = 1, target +0x674 = -1; probably magnet
-0x02036fe8 Racer_StartMagnetLink  # (racer, b, range, otherId): +0x664 = b, state +0x670 = 3, target +0x674 = otherId; from func_02037510 (kind 7)
+0x02036fe8 Racer_StartMagnetLink  # (racer, b, range, otherId): +0x664 = b, state +0x670 = 3, target +0x674 = otherId; from Racer_StartMagnetPull (kind 7)
 0x02037024 Racer_AddAura  # (type): free slot of 3 at +0x26C, spawns RacerAura (types 1-4 shield, 5-7 magnet); returns slot or -1
 0x020370ac Racer_FadeOutAura  # (slot 0-2): puts the slot's RacerAura in its shrink-out state (state field 2)
 0x020370cc Racer_UpdateAuras  # 3 slots: follow racer; type 4 blinks bounds flag 0x10 (+0x654/+0x655); destroys finished ones
@@ -3540,7 +3540,7 @@
 0x020388c4 Racer_UpdateFloatUp  # timer +0x840 (hit flag 0x20, BubbleTrap): rises to height +0x844 unless ceiling, damps velocity
 0x02038a1c Racer_UpdateTrack12Segment11  # global 0x020D0C18 == 0x12: +0xC2 = (segment +0x8A == 0x11), then clears +0x580
 0x02038a4c Racer_UpdateTrackLaunchers  # 0x020D0C18 0x11 (segments 0x2D, 0x32) or 5 (8): fixed-heading launch, SE_zipper_big, boost 13
-0x02038c7c Racer_ProcessItemInputs  # flags +0x177 -> vfunc 0xF8 (use weapon); not in hubs: +0x178 func_02035e74, +0x179 func_02036370
+0x02038c7c Racer_ProcessItemInputs  # flags +0x177 -> vfunc 0xF8 (use weapon); not in hubs: +0x178 Racer_UpgradeWeaponToMax, +0x179 Racer_DiscardWeapon
 0x02038cec Racer_UpdateDragObjectEffect  # object +0xD0: delay +0xE8, vfunc 0x38 (car: drag from +0xD4), SparkStreaks particles at it
 0x02038ebc Racer_UpdateBoost  # timer +0x80C minus def rate; flame obj +0x240; speed +0x820 lerps to def value; end: vfunc 0x5C(8)
 0x02038fd4 Racer_ProcessHitFlags  # flags +0x284: 0xE/0x40 spin, 0x10 slip, 0x20 float up, 1 zipper boost; shield blocks hits
@@ -3563,10 +3563,10 @@
 0x0203a92c Racer_IsStepUpValid  # (collider, newY): ray collider+0xC -> +0; 1 if no hit or hit.y - 0x50 >= newY; Racer_MoveAndCollide, lift >= 0x800
 0x0203aa00 Racer_LerpSurfaceDrag  # (racer, surface, t): table 0x02097CD4 (0x18 each): (e[4] << 12) + (e[8] - e[4]) * t
 0x0203aa1c Racer_GetSurfaceDrag  # (out, t): mean Racer_LerpSurfaceDrag of surfaces 2/3/4 (+0x588 bits 0x1000/0x2000/0x4000); 0 if none or 0x800
-0x0203aaa8 Racer_ApplyVehicleLook  # (look = info+0x34, vehicle): model +0x690 colour = 3 s16; shows only body part look[8] of 14 (func_0204124c)
-0x0203ab24 Racer_Deactivate  # sets bit 0 of +0x4C8/+0x50C/+0x55C, removes from minimap (remote: func_0204ecd4), clears active bit +0x1C8
+0x0203aaa8 Racer_ApplyVehicleLook  # (look = info+0x34, vehicle): model +0x690 colour = 3 s16; shows only body part look[8] of 14 (Vehicle_GetBodyPartIndex)
+0x0203ab24 Racer_Deactivate  # sets bit 0 of +0x4C8/+0x50C/+0x55C, removes from minimap (remote: NameTagList_RemoveForObject), clears active bit +0x1C8
 0x0203ab94 Racer_ResetCamera  # calls vfunc 0x58 with 0; the vehicle override installs a new follow camera for the racer in view 0x027E0BA8
-0x0203aba0 Racer_DrawShadow  # texture +0x7E8 set, flag +0x581 clear: ground shadow (func_01ffdb14), size scale +0x2C * 0xCA4; vehicle Draws
+0x0203aba0 Racer_DrawShadow  # texture +0x7E8 set, flag +0x581 clear: ground shadow (DropShadow_Draw), size scale +0x2C * 0xCA4; vehicle Draws
 0x0203ac14 RacerInput_Ctor  # racer +0x188: input handler (key mask 0x2FFF at +0xE) with flags +0x14 and a key recorder pointer +0x18 = 0
 0x0203ac3c RacerInput_Dtor  # deletes the recorder at +0x18; called by the Racer destructors
 0x0203ac54 RacerInput_Update  # (input, keymap): playback (flags 4+2) decodes a recorded byte into held/pressed; else Input_Read, swaps, records
@@ -3655,7 +3655,7 @@
 0x01ffa63c WaterPatch_GetDetailMode  # (patch, pos): 0 if pos is over 7.0 outside the patch rect (cells 1.2), else 2 if x-dominant, 1
 0x01ffa748 WaterPatch_Draw  # (patch, camPos, .., geom buffer): far = one textured quad, near = height grid from the wave sim as strips
 0x01ffb0cc Object_GetRotationXYZ  # (obj, &x, &y, &z) from +0x38
-0x01ffb0e0 Object_GetYawToPoint  # (obj, point): yaw of (pos - point) via Math_Atan2 helper func_01ffbe28; used by Taj states
+0x01ffb0e0 Object_GetYawToPoint  # (obj, point): yaw of (pos - point) via Math_Atan2 helper VEC_ToAngles; used by Taj states
 0x01ffb1bc Math_LerpSinQuarter  # (a, b, t): Math_Lerp with t replaced by sin(t * 90 deg) from the table 0x0208DE00 (ease out)
 0x01ffb1e4 Math_LerpSinHalf  # (a, b, t): Math_Lerp with t replaced by sin(t * 180 deg): a -> b -> a
 0x01ffb2d0 Math_ModFast  # (x, n): x & (n-1) when n is a power of two, else hardware remainder
@@ -3668,7 +3668,7 @@
 0x01ffb5ec Mtx_AddScaledAxisY  # (fx, mtx, v, out): v + row 1 (+0xC) * fx
 0x01ffb660 Mtx_GetScaledAxisZ  # (fx, mtx, out): row 2 (+0x18) * fx, rounded
 0x01ffb6b8 Mtx_FromRotation  # (mtx43, rot xyz, order 0-3): 3 Math_SinCos, rotation in the chosen axis order, translation row 0
-0x01ffbae8 Mtx_FromRotationPreTranslate  # (mtx, rot, offset, order): Mtx_FromRotation, then translation += offset through the rotation (func_02010ba4)
+0x01ffbae8 Mtx_FromRotationPreTranslate  # (mtx, rot, offset, order): Mtx_FromRotation, then translation += offset through the rotation (Mtx43_PreTranslate)
 0x01ffbb50 VEC_Equals  # (a, b): 1 if x, y and z are equal
 0x01ffbb80 Vec2_Equals  # (a, b): 1 if the first two words are equal; only called from overlay 2
 0x01ffbba4 VEC_IsZero  # 1 if x, y and z are all 0
@@ -3689,13 +3689,13 @@
 0x01ffc134 VEC_GetMajorAxis  # index (0 x, 1 y, 2 z) of the component with the largest absolute value
 0x01ffc164 Vec2_Cross  # (a, b): a.x * b.y - a.y * b.x, rounded products
 0x01ffc1a4 VEC_FlattenZ  # (in, out): x and y scaled by (1 + |z|), z = 0; Billboard3D_DrawRotated flag 4 applies it to the view Y axis
-0x01ffc214 VEC_DotProductFx16  # (fx32 vec, s16 vec): rounded dot product; face normals in func_01ff8acc
+0x01ffc214 VEC_DotProductFx16  # (fx32 vec, s16 vec): rounded dot product; face normals in Face_IntersectRay
 0x01ffc380 Clip_GetCommonOutcode4  # (vec4[4]): 6-bit mask of the clip planes (|x|,|y|,|z| vs w) that all 4 points are outside of
 0x01ffc3e4 Bounds_IsInFrustum  # (box xyz + whd, clip mtx44): bottom 4 corners then top 4 (+ h * row 1); 0 if all 8 are outside one plane
 0x01ffc508 ModelInstance_PushNodeMatrices  # (inst, mtx, dl): node matrix (+0x1C, 0x30 each) * mtx, scaled 64x unless model flag 1, LoadMtx43 + PushMtx
-0x01ffc61c G3B_Vtx  # op 0x23 written as an unpacked command (word op, 2 params) via func_02012824/func_02012838
+0x01ffc61c G3B_Vtx  # op 0x23 written as an unpacked command (word op, 2 params) via G3BS_Direct2/G3B_UpdateGXDLInfo
 0x01ffc650 G3C_VtxXY  # op 0x25
-0x01ffc674 G3B_VtxXY  # op 0x25 written as an unpacked command (word op, 1 param) via func_02012848/func_02012838
+0x01ffc674 G3B_VtxXY  # op 0x25 written as an unpacked command (word op, 1 param) via G3BS_Direct1/G3B_UpdateGXDLInfo
 0x01ffc698 G3C_VtxXZ  # op 0x26
 0x01ffc6e8 Texture_FlushUploadQueue  # ring 0x020AE800 (0x15E x 12 bytes): GX_LoadTex / GX_LoadTexPltt for entries whose delay is 0, rest count down
 0x01ffc83c DLCache_Begin  # (bytes, s16 *slot, dlInfo): free slot of 0x020CFAAC (110), Heap_AllocEx, G3_BeginMakeDL; *slot = -1 if none
@@ -3723,12 +3723,12 @@
 0x01ffceac Billboard3D_DrawRotated  # (viewMtx, dl, pos, sx, sy, sin, cos, flags, tex): camera-facing textured quad; flags 4 upright, 0x40 alpha
 0x0202fd2c BattleKey_OnRacerHit  # +0x78 interface slot 0 (via thunk): types 0xA1-0xA4 -> Progress_SetFlags24 bit 1/2/4/8, spawns 0x38, SE_key_01
 0x0202fe38 BattleKey_AddToMinimap  # Minimap_AddObject(this, s16 +0xC4, s16 +0xC6) unless either is -1; from BattleKey_Init
-0x02030168 TrackItem_Draw  # slot 0x34, target of the draw thunks: ModelObject_Draw if +0xF6, ground shadow (func_01ffdb14, 0x99A) if +0xF5
+0x02030168 TrackItem_Draw  # slot 0x34, target of the draw thunks: ModelObject_Draw if +0xF6, ground shadow (DropShadow_Draw, 0x99A) if +0xF5
 0x02030200 TrackItem_SetupCollider  # slot 0x38 (this, a, dy, b): collider +0xAC at pos with y+dy, mask bits 4 and 6, +0xD4 |= 2, list 0x027E0BE4
-0x02030274 TrackItem_SetColliderPosition  # (this, vec): copies vec to both collider points +0xB8 and +0xC4; from func_0202bd44 (trap ground snap)
+0x02030274 TrackItem_SetColliderPosition  # (this, vec): copies vec to both collider points +0xB8 and +0xC4; from Trap_SnapToGround (trap ground snap)
 0x0203044c TrackItem_AddToMinimap  # Minimap_AddObject(this, s16 +0xF0, s16 +0xF2) unless either is -1; WeaponBalloon/Banana/TrackItem Init
 0x0203046c TrackItem_RemoveFromMinimap  # Minimap_RemoveObject unless s16 +0xF0 or +0xF2 is -1; from Banana_StateWaitDespawn
-0x02030544 thunk_BattleKey_OnRacerHit  # this -= 0x78, then func_0202fd2c; slot 0 of the +0x78 interface vtable
+0x02030544 thunk_BattleKey_OnRacerHit  # this -= 0x78, then BattleKey_OnRacerHit; slot 0 of the +0x78 interface vtable
 0x02030560 PlaneRacer_Ctor2  # same body as PlaneRacer_Ctor; the constructor RemotePlane and BossRacePlane derive from
 0x0203090c PlaneRacer_DtorBase  # same body as PlaneRacer_Dtor (frees textures +0x8BC/+0x8C8, Sound_Stop); called by RemotePlane/BossRacePlane destructors
 0x02031c44 TouchControl_GetVerticalAmount  # returns 0; only reference is offset 0x2C of the TouchControl vtable 0x0209D584
@@ -3751,13 +3751,13 @@
 0x02033120 SkidTrail_Ctor  # trail (20 x 0x14-byte ring at +0x10): clear, reset, colour 0x14, params (0x1E, 0x19); 4 per CarRacer, probably skid marks
 0x02033144 SkidTrail_AddPoint  # (pos, normal): first call stores pos +0x1A0; else new segment, or moves the last one if short and same direction
 0x02033244 SkidTrail_SetSegment  # (trail, seg, pos, dir, normal): frame stamp, colour, edges pos +- cross(dir, normal) * 0x11F packed to s16
-0x020336d8 ShakeProp_Draw  # slot 0x38, target of the draw thunks: ModelTrigger_Draw then ground shadow (func_01ffdb14, size 0x1800)
+0x020336d8 ShakeProp_Draw  # slot 0x38, target of the draw thunks: ModelTrigger_Draw then ground shadow (DropShadow_Draw, size 0x1800)
 0x02033750 ShakeProp_SetField288Bit0  # +0x288 |= 1; ShakeProp_OnCollide calls it on a racer hit (collision type 7) in scene 0x84
 0x020337d4 ShakeProp_SpawnShakeEffect  # by own type spawns 0x3E (0x3F, 0x8D), 0x3B (0x40, 0xA8-0xAB) or 0x3C (0x8F, 0x90, 0xAC, 0xB0) at its position
 0x02033888 ShakeProp_CanSpawnReward  # 0 for types 0x86, 0x8C, 0x90, 0x91, else 1; gates object 0x10A + SE_success after 10 rubs in State1
 0x020338ac ShakeProp_SetWobbleAngle  # (angle): +0x24C = sin, +0x250 = cos; from the touch-rub state and the wobble decay (Vfunc4C)
 0x020338cc ShakeProp_StateIdle  # state tables 0x02097790/98/C0: in a hub, vfunc 0x48(0) if touch lock 0x027E0BC8+0x69D set, else vfunc 0x48(1)
-0x02033be8 thunk_ShakeProp_Draw  # this -= 0x48, then func_020336d8
+0x02033be8 thunk_ShakeProp_Draw  # this -= 0x48, then ShakeProp_Draw
 0x02033ea4 MineB_Explode  # spawns 0x11A at its position, +0xD4 |= 1, Minimap_RemoveObject, Object_Destroy, TrapList_Remove; from OnRacerHit
 0x02028c10 BubbleTrap_StatePop  # state handler (pmf table 0x02096C30): veneer that jumps to BubbleTrap_Pop
 0x02028c18 BubbleTrap_Pop  # SE_bal_pop, spawns BubblePopSplash, destroy, minimap/TrapList remove, stops sound +0x118; also vtable slot 0x5C
@@ -3772,7 +3772,7 @@
 0x0202a0a8 CarRacer_AISteerToward  # vtable slot 0x34 (target): heading error vs +0x164 -> flags +0x174/+0x175 accel/brake, +0x17B/+0x17C turn
 0x0202a370 CarRacer_SetFields1F8FromD4  # vtable slot 0x38 (Racer_UpdateDragObjectEffect): +0x1F8 = +0xD4 (20-bit signed), +0x1FC = +0xD4 / 8
 0x0202b3b0 CarRacer_CalcOverspeedDecel  # no this: (speed, limit, range, decel, scale) -> -(decel*scale), cosine-eased below limit+range
-0x0202b510 Banana_DtorBase  # same body as Banana_Dtor (TouchTrigger_Dtor on +0xA4, func_0200ec1c); called by HubCoin dtors
+0x0202b510 Banana_DtorBase  # same body as Banana_Dtor (TouchTrigger_Dtor on +0xA4, ModelObject_DtorBase); called by HubCoin dtors
 0x0202b650 HubCoin_Draw  # ModelObject_Draw; blinks during the last 120 frames before timer +0x110 reaches +0x114
 0x0202b728 HubCoin_SetVelocityXZ  # (this, vx, vz): +0x100 = vx, +0x108 = vz (velocity used by Banana_StateFall); from ShakeProp_StateRub
 0x0202b8d8 thunk_HubCoin_Draw  # this -= 0x48, then HubCoin_Draw (slot 0 of the +0x48 vtable 0x02096EA8)
@@ -3877,7 +3877,7 @@
 0x020553c4 GhostRecord_IsField30Zero  # returns +0x30 == 0; DataBrowser_Update
 0x020553d4 HudDigits_Init  # HudManager+0x2DC: 11 text sprites for '0'-'9' and ':' (table 0x0208D9C0)
 0x0205541c HudDigits_Dtor  # vfunc 0x10 on each of the 11 glyph sprites
-0x02055438 HudDigits_DrawGlyph  # (digits, glyph, x, y, flag): func_0201354c with flags 4 or 0
+0x02055438 HudDigits_DrawGlyph  # (digits, glyph, x, y, flag): Sprite_DrawAt with flags 4 or 0
 0x020554c4 HudElement_Dtor  # empty; HudElement vtable 0x0209A7D0 slot 0x10
 0x02056efc HudSplitBanner_SetDef  # vtable 0x0209BA04 slot 0x20 (HUD type 4, ids 0xC/0x11/0x14): base SetDef, finds two kind-2 parts (+0x88/+0x8C)
 0x02056f2c HudSplitBanner_Refresh  # slot 4: flags 8/0x10 create the two part sprites (+0x80/+0x84), flag 1 moves them
@@ -3898,14 +3898,14 @@
 0x020574b8 HudText_SetDef  # slot 0x20: base SetDef, finds kind-1 part (+0x84)
 0x020574d0 HudText_SetText  # (this, str): +0x88, marks dirty (+0x54) if built; RaceScene_CreateHud passes Text_Get strings
 0x020574e8 HudText_Refresh  # slot 4: flags 8/0x10 SpriteList_AddTextAt with part font, then UpdateSize; flag 1 moves it
-0x020575d8 HudText_UpdateSize  # slot 0: +0x5C = text width (Font_Get, func_02016028), +0x60 = font height (+0x11)
+0x020575d8 HudText_UpdateSize  # slot 0: +0x5C = text width (Font_Get, Text_GetWidth), +0x60 = font height (+0x11)
 0x02057628 HudRacerRow_Dtor  # vtable 0x0209BAD0 (HUD type 10, ids 0x1B/0x1C); last instance frees shared sprites at 0x020D2ECC
 0x020576cc HudRacerRow_DeletingDtor
 0x02057778 HudRacerRow_DestroySprites  # slot 0xC: SpriteList_RemoveAll(+0xC4), clears sprite ptrs +0x88/+0x90/+0x9C/+0xB0
 0x020577a4 HudRacerRow_Reset  # slot 0x18: clears fields +0x80..+0xB8, width 0x18, scale 1.0; instance count 0x020D2ED4 += 1
 0x0205781c HudRacerRow_Update  # slot 0x1C: base update, slides y toward +0xBC by 5/frame, draws background/marks/frame
 0x020578a8 HudRacerRow_UpdateSize  # slot 0: +0x5C = width +0xB4 + 0x28, +0x60 = 0x18
-0x020578b8 HudRacerRow_SetDef  # slot 0x20: tail-jumps to the base SetDef func_020554e8
+0x020578b8 HudRacerRow_SetDef  # slot 0x20: tail-jumps to the base SetDef HudElement_SetDef
 0x020578c0 HudRacerRow_Refresh  # slot 4: flags 0x80/8/0x10 rebuild portrait+name, 0x100/8/0x10 number+badge, 1 moves sprites
 0x020579a4 HudRacerRow_CreatePortraitAndName  # portrait sprite +0x88 (custom: scaled + shared frame 0x119A), name text +0x90
 0x02057b30 HudRacerRow_CreateNumberAndBadge  # number sprite +0x9C (value +0x98), badge sprite +0xB0 (+0xA8/+0xAC, scale 0x99A)
@@ -3920,12 +3920,12 @@
 0x02057dc8 HudRacerRow_SetMarkSpacing  # static: 0x0209BA8C = spacing, -1 -> default 12
 0x02057de4 HudRacerRow_CreateMarkSprite  # shared mark sprite at 0x020D2EE0 (recreated) from 0x0209BA90/94
 0x02057e44 HudRacerRow_SwapSlots  # (this, other): exchanges target y (+0xBC) and sets both moving (+0xC0); message 10
-0x02057e88 HudRacerRow_DrawBackground  # draws the two shared background sprites stretched by +0xB8 (func_020135ac)
+0x02057e88 HudRacerRow_DrawBackground  # draws the two shared background sprites stretched by +0xB8 (Sprite_DrawAtAffine)
 0x02057f04 HudRacerRow_DrawPortraitFrame  # custom portrait: draws shared frame sprite 0x020D2ED8 at the portrait position
 0x02057f2c HudRacerRow_DrawMarks  # draws +0xA0 (+ +0xA4 except blink frames) marks right-to-left at spacing 0x0209BA8C
 0x02057fc4 HudPosition_Dtor  # vtable 0x0209BB20 (HUD type 6, id 0xD), derived from the counter class 0x0209B998
 0x02057fd0 HudPosition_DeletingDtor
-0x02057fe4 HudPosition_DestroySprites  # slot 0xC: tail-jumps to base func_02056550
+0x02057fe4 HudPosition_DestroySprites  # slot 0xC: tail-jumps to base HudCounter_DestroySprites
 0x02057fec HudPosition_Reset  # slot 0x18: base reset, value range 1..9 (+0xA0 min, +0x9C max, both clamps on)
 0x02058028 HudPosition_UpdateSize  # slot 0: 0x20 x 0x20
 0x02058030 HudPosition_SetDef  # slot 0x20: only +0x10 = id (no part table)
@@ -3989,12 +3989,12 @@
 0x02043300 PaintTile_FillCell  # (tile, x, y, colour): snaps to the cell grid (shift or divide), sets every pixel of the cell
 0x02043378 PaintTile_SetPixel  # (tile, x, y, colour): Tiled4bpp_SetPixel, dirty
 0x020433a0 PaintTile_SetPixelUnless  # (tile, x, y, colour, keep): Tiled4bpp_SetPixelUnless, dirty
-0x020433cc PaintCanvas_BrushCallback  # (x, y, canvas) -> brush stamp func_0204375c(canvas, x, y); stored at +0x44 by Ctor
+0x020433cc PaintCanvas_BrushCallback  # (x, y, canvas) -> brush stamp PaintCanvas_StampBrush(canvas, x, y); stored at +0x44 by Ctor
 0x020433e0 PaintCanvas_Ctor  # tiles +0 = 0, brush +0x3C = 0, colour +0x38 = 1, keep colour +0x3A = 0, callback +0x44
 0x02043408 PaintCanvas_Dtor  # __destroy_new_array of the 0x40-byte tiles
 0x02043424 PaintCanvas_Init  # (canvas, w, h, cols, rows): cell sizes, allocates (w/64)*(h/64) 64x64 tiles, PaintTile_Setup each
 0x020434dc PaintCanvas_CreateSprites  # (canvas, x, y, ...): position +4/+8, tile sprites 64 px apart, filled with colour 1
-0x02043568 PaintCanvas_CreateSpritesEx  # PaintCanvas_CreateSprites, then func_02013fd0 on each tile sprite (ov01 caller)
+0x02043568 PaintCanvas_CreateSpritesEx  # PaintCanvas_CreateSprites, then SpriteList_SetSpriteOrder on each tile sprite (ov01 caller)
 0x020435b8 PaintCanvas_Flush  # PaintTile_Flush on every tile
 0x020435e0 PaintCanvas_FreeSprites  # PaintTile_FreeSprite on every tile
 0x02043608 PaintCanvas_Fill  # (canvas, colour): PaintTile_Fill on every tile
@@ -4002,15 +4002,15 @@
 0x02043660 PaintCanvas_ToLocal  # (canvas, x, y, *outX, *outY): screen point minus canvas position
 0x02043674 PaintCanvas_GetTileAt  # (canvas, x, y, *col, *row): tile of 64x64 containing the point, NULL outside
 0x020436ac PaintCanvas_FillCell  # (canvas, x, y): PaintTile_FillCell in the current colour +0x38
-0x020436dc PaintCanvas_GetPixel  # (canvas, x, y): Tiled4bpp_GetPixel in the tile; used by the flood fill func_02043818
+0x020436dc PaintCanvas_GetPixel  # (canvas, x, y): Tiled4bpp_GetPixel in the tile; used by the flood fill PaintCanvas_FloodFill
 0x02043714 PaintCanvas_PlotPixel  # (canvas, x, y): colour +0x38; if +0x42 set, does not overwrite colour +0x3A
-0x0204d9a4 StylusCanvas_ClearCanvas  # fills the touch-paint canvas at +0x54 with colour 0 (func_02043608); StylusCanvas on touch release; CarveRock too
+0x0204d9a4 StylusCanvas_ClearCanvas  # fills the touch-paint canvas at +0x54 with colour 0 (PaintCanvas_Fill); StylusCanvas on touch release; CarveRock too
 0x0204d9b0 ProgressPanel_Init  # (panel, spriteList, prio): adventure-progress sprites: balloons, +0x28 count, 4+4 slot icons, 4x4 medals
 0x0204dc60 ProgressPanel_Dtor  # removes the panel's sprites (+0x8..+0x14, +0x18/+0x28/+0x38/+0x48/+0x58 arrays); returns this
 0x0204dd28 ProgressPanel_SetBalloonCount  # (panel, n): recreates the number text at +0x14 (0x87,0xA0); CutBalloonWin_Run
 0x0204df80 NameEntry_CreateKeySprites  # name-entry keyboard: 3 button labels (table +0x1F0, Text_Get) and 36 key chars (+0x1EC)
 0x0204e098 NameEntry_ShowName  # (this, wstr): copies name to +0x1B0, text sprite +0x1AC padded with '-' to 10 chars
-0x0204e12c NameEntry_DrawKeyBackgrounds  # stamps sprite +0x1CC at each button pos and +0x1C8 at each key pos (func_0201354c)
+0x0204e12c NameEntry_DrawKeyBackgrounds  # stamps sprite +0x1CC at each button pos and +0x1C8 at each key pos (Sprite_DrawAt)
 0x0204e17c NameEntry_HandleTouch  # touch hit-test: buttons 0 backspace / 1 space / 2 confirm, else key char -> AddChar
 0x0204e25c NameEntry_Backspace  # removes last char of the name; Sound_PlayButton3, Sound_PlayFail when empty
 0x0204e2b0 NameEntry_AddSpace  # appends ' ' unless the name is empty (fail sound)
@@ -4030,7 +4030,7 @@
 0x0204e928 NameTag_Release  # removes text +0x8 and icon +0xC sprites, inactive
 0x0204e958 NameTag_UpdateSprites  # (tag, hide): hide removes sprites; else after 30 frames creates text and icon (0x61E) sprites
 0x0204ea00 NameTag_Project  # projects tracked obj pos + y offset to screen (+0x1C/+0x20, depth +0x24); +5 = on screen
-0x0204ea64 NameTag_Overlaps  # (a, b): label rectangles of two shown tags intersect (func_02010618)
+0x0204ea64 NameTag_Overlaps  # (a, b): label rectangles of two shown tags intersect (Math_RectsOverlap)
 0x0204eadc NameTag_SetLabelPos  # sets label x/y +0x28/+0x2C
 0x0204eae4 NameTag_PlaceAtSlot  # (tag, slot): label pos = screen pos + offset table 0x02099EA8; +0x30 = left side
 0x0204eb14 NameTag_UpdateSpritePos  # moves text and icon sprites to the label position
@@ -4045,7 +4045,7 @@
 0x0204efc4 NameTagList_Draw  # draw hook vtable 0x02099E90 slot 0: ortho display list of the tags' leader triangles
 0x0204f0b8 NameTagList_GetSegments  # draw hook vtable 0x02099E90 slot 1: returns 0
 0x0204f0bc NameTagList_StaticDtor  # registered global dtor: destroys the 8-tag array
-0x0204f0d4 BillboardSprite_Ctor  # sets +0 (model) = 0; member Missile+0x78 / Trap+0xFC later set up by func_02011194
+0x0204f0d4 BillboardSprite_Ctor  # sets +0 (model) = 0; member Missile+0x78 / Trap+0xFC later set up by BillboardSprite_SetModel
 0x0204f39c PauseMenu_SetEnabled  # pause menu: (this, on): on -> +0x56 = 8, State1 (wait for START); off -> +0x56 = 0, State8
 0x0204f3d0 PauseMenu_AddMenuItem  # (this, textId): text sprite into +0x94[+0xB4++], recentres all items
 0x0204f450 PauseMenu_ClearMenu  # removes item, cursor (+0xA8/+0xAC) and statistics (+0xC8/+0xF0 x10) sprites
@@ -4061,7 +4061,7 @@
 0x0204fa0c PauseMenu_ShowStatistics  # page 5: 10 labels (text 0xD27..0xD30) with Progress +0x40..+0x54, +0x66, +0x68 values
 0x0204fc70 PauseMenu_SetSavedFade  # (this, target, step, screen): +0xC0[screen] = target, +0xC4 = step (restored on resume)
 0x0204fc80 PauseMenu_StateDisabled  # empty: pause disabled (PauseMenu_SetEnabled off); f_0203f734 compares against it
-0x0204fc98 PauseMenu_Open  # opens the pause menu unless func_0203f8a8: +0x56 = 0x2FFF, State7, sound 0x11E SE_select1
+0x0204fc98 PauseMenu_Open  # opens the pause menu unless Pause_IsPaused: +0x56 = 0x2FFF, State7, sound 0x11E SE_select1
 0x02050604 PauseMenu_SetEnabledGlobal  # PauseMenu_SetEnabled on the instance at 0x020D27B0+4 if any; scene ctors/callbacks
 0x0205061c PauseMenu_GetInstance  # returns the pause menu instance pointer at 0x020D27B0+4 (set by PauseMenu_Ctor)
 0x02041078 PlayTimer_Init  # all 7 slots = -1, frame counter = 1; called on 0x020D0CDC from static init
@@ -4125,7 +4125,7 @@
 0x02022338 SkidDust_Emit  # (this, colour, size, max size, alpha): distance-gated, emits 1 or 2 particles; racer vfunc D8
 0x0202243c SkidDust_InitParticle  # slot 0x34: at point +0xCC or +0xD8 (odd i), velocity from yaw, colour +0xF2, size +0xF6
 0x02022514 SkidDust_UpdateParticle  # slot 0x38: move, spin, scale x1.3 up to +0xF4, damping, fade (twice if +0xF9)
-0x020509b4 SoundRecorder_Close  # vtable 0x0209A0D0 +0x20: deletes YesNoPrompt +0x114, stops mic sampling, func_0201d058, Object_Destroy(this)
+0x020509b4 SoundRecorder_Close  # vtable 0x0209A0D0 +0x20: deletes YesNoPrompt +0x114, stops mic sampling, Music_MoveVolume, Object_Destroy(this)
 0x020509f0 SoundRecorder_IsWaitingForDelete  # state pmf +0x18 == SoundRecorder_StateWaitDelete (waiting for the saved sound record to be deleted); from WishesScene_SoundRecorderUpdate
 0x02050bcc SoundRecorder_RequestExit  # unless +0xF5 (already leaving): Sound_PlayButton3, state SoundRecorder_StateFadeOutExit (fade out, sets +0xF4 done)
 0x02050bec SoundRecorder_CreateButtons  # 4 button sprites +0x54..+0x60 from table 0x0209A0F4 (id, x, y; also the touch rects of State2)
@@ -4155,7 +4155,7 @@
 0x020521c8 MessageBox_Restore  # (PauseMenu_StateResume) reopens window, recreates the page text if +0xCA, blend, recaptures input
 0x0205222c MessageBox_SetBlend  # G2x_SetBlendAlpha on the sub (+0xA0 == 1, 0x04001050) or main engine, 0x14/0x0A
 0x02052264 MessageBox_SetSkipTyping  # +0xB5 = 1: State2 completes each page at once
-0x0205226c MessageBox_StateClose  # state 0x0209A17C: closes the window (func_02015758), then MessageBox_StateClosed
+0x0205226c MessageBox_StateClose  # state 0x0209A17C: closes the window (BgScreen_ClearPanel), then MessageBox_StateClosed
 0x02052288 MessageBox_StateClosed  # state 0x0209A12C: idle/hidden; on entry +0xB4 = 1
 0x020522d8 UnusedMessageBox_PopItem  # removes the last of +0xCC entries (8 bytes at +0xD0: flag, sprite) and destroys its sprite
 0x0205230c UnusedMessageBox_ClearItems  # UnusedMessageBox_PopItem until count +0xCC is 0; from UnusedMessageBox dtors
@@ -4184,11 +4184,11 @@
 0x02053a5c YesNoPrompt_SetOkOnly  # +0x49 = 1: both buttons replaced by one label 0x14F3
 0x02053af0 YesNoPrompt_Close  # next step +0x28 = 3 (slide out), done +0x48 = 1, Input_RemoveHandler
 0x02053b0c RaceScene_DescriptorDtor  # static scene descriptor (Scene_Dtor) next to the RaceScene_Create entry 0x0209A3D8
-0x020583f8 HudTimer_DeletingDtor  # vtable 0x0209BB84 slot 0x14: DestroySprites (slot 0xC), base dtor func_020554d4, delete
+0x020583f8 HudTimer_DeletingDtor  # vtable 0x0209BB84 slot 0x14: DestroySprites (slot 0xC), base dtor HudElement_DtorBase, delete
 0x0205841c HudTimer_DestroySprites  # slot 0xC: deletes +0x80 via its vfunc 0x10, clears +0x80 and built flag +0x57
 0x0205843c HudTimer_Reset  # slot 0x18: +0x80 = 0, part +0xA0 = -1, clears 0x14-byte string +0x84, SetTime(0)
 0x02058464 HudTimer_SetDef  # slot 0x20: base SetDef, kind-1 part -> +0xA0, Font_Get(part+4) glyph w/h -> +0x98/+0x9C
-0x020584a4 HudTimer_Refresh  # slot 4: flags 8/0x10/1 redraw the +0x84 string digit by digit (func_02055ef0, widths 0x0208D9D8)
+0x020584a4 HudTimer_Refresh  # slot 4: flags 8/0x10/1 redraw the +0x84 string digit by digit (Hud_DrawDigit, widths 0x0208D9D8)
 0x0205853c HudTimer_HandleMessage  # slot 8: message 0 -> HudTimer_SetTime(value), dirty flag +0x54; RaceTimer_GetElapsed sent to id 0xA
 0x02058554 HudTimer_SetTime  # (this, frames): Time_Format into the +0x84 string
 0x02058564 HudTimer_UpdateSize  # slot 0: +0x5C/+0x60 from +0x80's cell size if set, else 8 x glyph width (+0x98) / height (+0x9C)
@@ -4197,7 +4197,7 @@
 0x02058610 HudWeaponIcon_DestroySprites  # slot 0xC: deletes sprite +0x80 via vfunc 0x10, clears +0x80 and +0x57
 0x02058630 HudWeaponIcon_Reset  # slot 0x18: +0x80 = 0, shown ids +0x84/+0x88 and wanted ids +0x8C/+0x90 = -1, +0x64 = 2
 0x0205865c HudWeaponIcon_SetDef  # slot 0x20: base SetDef, shown sprite/palette ids +0x84/+0x88 = -1
-0x02058674 HudWeaponIcon_SetAnchor  # slot 0x24: base func_02055504 with mode 2 and last argument 1
+0x02058674 HudWeaponIcon_SetAnchor  # slot 0x24: base HudElement_SetAnchor with mode 2 and last argument 1
 0x02058684 HudWeaponIcon_Refresh  # slot 4: flags 8/0x10 recreate sprite +0x80 when wanted ids differ (0 = none); 1 move, 2/4 affine
 0x02058788 HudWeaponIcon_HandleMessage  # slot 8: message 0 -> sprite/palette pair [value] of table 0x0209BBDC into +0x8C/+0x90, Hide
 0x020587b4 HudWeaponIcon_UpdateSize  # slot 0: 0x20 x 0x20
@@ -4234,9 +4234,9 @@
 0x0205a0dc TrackCanvas_DrawCell  # ARM (this, col, row, art, alpha): pixels 0x83FF of cell art -> row colour (blended if alpha < 1)
 0x0205a268 TrackCanvas_EraseCell  # ARM (this, col, row): zeroes the cell's pixels where mask 0x0208DA08 is 0 or has bit 0x40
 0x0205a360 TrackCanvas_Clear  # (this, colour): MIi_CpuClearFast of the width*height u16 buffer
-0x0205a390 TrackCanvas_ConvertToTiles  # forwards buffer/width/height to func_0201ad60 (probably bitmap -> 8x8 tile data)
+0x0205a390 TrackCanvas_ConvertToTiles  # forwards buffer/width/height to Bitmap_ConvertToTiles (probably bitmap -> 8x8 tile data)
 0x0205a3b4 TrackCanvas_Resample  # (this, dst, w, h): nearest-neighbour scale of the canvas into dst
-0x0205a440 TrackCanvas_MakeThumbnail  # 64x64 TrackCanvas_Resample on the stack, then func_0201b044 with key colour 0x7C1F
+0x0205a440 TrackCanvas_MakeThumbnail  # 64x64 TrackCanvas_Resample on the stack, then Bitmap_ToSprite with key colour 0x7C1F
 0x0205a4ac TrackEditor_GetActivePlayer  # s16 0x0209BC48 (-1 = none); net player cycled with Net_IsPlayerConnected in ov02
 0x0205a4b8 TrackEditor_IsActivePlayer  # (id): id == 0x0209BC48; called with Net_GetLocalPlayerId
 0x0205a4cc TrackEditor_SetActivePlayer  # s16 0x0209BC48
@@ -4319,7 +4319,7 @@
 0x02027160 TrailStrip_Draw  # (this, geom): quads between segments, alpha by age vs frame 0x027E0BA4, expired ones drop tail
 0x020273f0 StartBoostMeter_RemoveSprites  # vtable slot 0x28: SpriteList_RemoveAll, clears prompt +0xBC and the 18 meter sprites +0x54
 0x0202747c StartBoostMeter_ReadInput  # Input_Read(0x027E0C48, +0xC4)
-0x02027490 StartBoostMeter_UpdateSprites  # SpriteList_Update, or remove all if func_0203f8a8()
+0x02027490 StartBoostMeter_UpdateSprites  # SpriteList_Update, or remove all if Pause_IsPaused()
 0x020274b4 StartBoostMeter_Start  # +0xD8 = 1, fades the screen (or the paused fade via PauseMenu); from RaceIntro_Update
 0x020274fc StartBoostMeter_SetPromptText  # +0xC2 = text id (0x1183 "SPIN", 0x1182 "BLOW")
 0x02027504 StartBoostMeter_UpdatePrompt  # vtable slot 0x20: creates the prompt text sprite +0xBC at (0x80, 0x60), blinks it while +0xC0
@@ -4457,9 +4457,9 @@
 0x02004474 Anim_ResetStub  # empty (bx lr); called by Game_ChangeScene among the global resets
 0x02004478 AnimTrack_SetClip  # (track, clip): +0x10 = clip, timer init with clip frame count (+0x1C), clears node callback
 0x02004490 AnimTrack_SetNodeCallback  # (track, fn, arg): +0x14/+0x18; Anim_SamplePose calls fn(node, mtx, arg) per masked node
-0x02004498 Pose_Blend  # (a, b, out, count, t): per 0x30-byte node matrix, func_02010b34 = 4x VEC_Lerp with t
+0x02004498 Pose_Blend  # (a, b, out, count, t): per 0x30-byte node matrix, Mtx43_Lerp = 4x VEC_Lerp with t
 0x020044c8 AnimClip_GetParentTable  # clip + [clip+0x10]; Anim_SamplePose reads s16 parent indices from it
-0x02004584 World_Shutdown  # func_02016af4 on each of the (segment count+1) texture entries, frees the table at +4; World_Init's undo
+0x02004584 World_Shutdown  # Texture_Release on each of the (segment count+1) texture entries, frees the table at +4; World_Init's undo
 0x020045b8 World_CallGetSegmentCount  # tail call World_GetSegmentCount(this->data)
 0x020045c4 World_IsSegmentVisibleFrom  # (world, from, to): bit `to` of segment `from`'s visibility mask; 1 when either is out of range
 0x020045f0 World_GetMinY  # data +0x2C; Trap_IsBelowWorld / Racer_CheckFallOffTrack compare y with it - 5.0
@@ -4515,19 +4515,19 @@
 0x02006738 PanelBg_DeletingDtor  # slot 0x3C
 0x02006760 PanelBg_Setup  # vfunc 0x40: BgLayer_Setup fields without tile data, allocates the W*H u16 RAM map at +0x1B0
 0x02006854 PanelBg_SetTile  # (layer, x, y, tile): map[y*W + x] = tile + tile base +0x1A8, dirty flag +0x1B4; FrontEndPage boxes
-0x0200687c PanelBg_LoadTiles  # (layer, tiles, count): +0x20/+0x44, UploadTiles (vfunc 0x30), PanelBg_Clear; from func_020155e4
+0x0200687c PanelBg_LoadTiles  # (layer, tiles, count): +0x20/+0x44, UploadTiles (vfunc 0x30), PanelBg_Clear; from BgScreen_LoadPanelTiles
 0x020068a0 PanelBg_Clear  # PanelBg_SetTile(x, y, 0) over the whole map
 0x020068e4 PanelBg_Update  # vfunc 0x44: BgLayer_CalcScroll + vfunc 0x48
 0x020068f8 PanelBg_StreamTiles  # vfunc 0x48: empty
 0x020068fc PanelBg_WriteScroll  # vfunc 0x4C: BgLayer_WriteScroll, then if dirty flushes the RAM map with GX(S)_LoadBGnScr
-0x020069f0 Sweep_GetBounds  # (sweep, outBox): min/max of start and end (func_0200fd68) grown by the radius +0x24
+0x020069f0 Sweep_GetBounds  # (sweep, outBox): min/max of start and end (AABB_FromPoints) grown by the radius +0x24
 0x02006a3c Ray_GetBounds  # (ray, outBox): min/max box of the ray's start and end points
 0x02006a68 World_FindSegmentsAlongSweep  # (world, a, b, radius, list): split-tree walk at data +0x20; World_SweepSphere; count
 0x02006ab4 World_FindSegmentsInTreeSwept  # World_FindSegmentsInTree with every split / XZ rect test widened by the radius
 0x02006c8c World_FindSegmentsInSphere  # (world, centre, radius, list): split-tree walk; World_CollectFacesInSphere; count
 0x02006cd4 World_FindSegmentsInTreeSphere  # recursive split-tree walk for centre +- radius; leaf segments by XZ rect
-0x02006e08 SegmentBounds_CtorBase  # (this, world, segment): vtable 0x020932BC, +0x2C/+0x28, box +0xC; subclass ctor func_0200730c
-0x02006e30 SegmentBounds_Ctor  # same body; from func_02007034
+0x02006e08 SegmentBounds_CtorBase  # (this, world, segment): vtable 0x020932BC, +0x2C/+0x28, box +0xC; subclass ctor WaterSegmentBounds_Ctor
+0x02006e30 SegmentBounds_Ctor  # same body; from World_CreateSegmentBounds
 0x02006e58 SegmentBounds_Dtor  # vtable 0x020932BC slot 2: empty
 0x02006e5c SegmentBounds_DeletingDtor  # slot 3: operator_delete
 0x01ffd158 Billboard3D_DrawBatch  # (view, dl, base, size, colour, offsets, ..): one quad per item, own matrix; opt. scale/rot/colour/alpha
@@ -4863,23 +4863,23 @@
 0x0200e04c LevelAssets_GetProgress  # AssetSet_GetProgress on the level set 0x020A2DC0 (RootScene loading bar)
 0x0200e05c LevelAssets_SetHeap  # stores the heap used for level assets at 0x020A2DBC
 0x0200e080 LevelAssets_Unload  # clears the buffer flag, releases the level set buffer, frees the asset cache (Game_ChangeScene)
-0x0200e0d4 AssetShare_Send  # (block 0-3): sends level/ALWAYS_LOADED set header or data via func_02009728 (multiplayer)
+0x0200e0d4 AssetShare_Send  # (block 0-3): sends level/ALWAYS_LOADED set header or data via DataTransfer_Start (multiplayer)
 0x0200e128 AssetShare_OnReceived  # net receive-done callback (block, .., ptr): block 0 clears set flag bit 2, block 2 sets buffer
 0x0200e15c AssetShare_GetRecvBuffer  # net callback (block): destination of each shared asset block (allocs level data buffer)
 0x0200e1a8 AssetCache_Reset  # count at 0x020AD620 = 0
 0x0200e1b4 AssetCache_Free  # frees the asset cache table (0x020AD620+4)
 0x0200e1d8 AssetCache_Init  # (heap): allocs the 15-entry key/data table, clears keys to -1
-0x0200e210 AssetCache_Add  # (kind, index, id): loads (func_02003D64) or reuses an asset keyed kind<<16|index
+0x0200e210 AssetCache_Add  # (kind, index, id): loads (SaveFS_LoadRecordById) or reuses an asset keyed kind<<16|index
 0x0200e2b0 AssetCache_Finish  # (heap): sorts the 15 entries, shrinks the buffer to its used size (or frees if empty)
 0x0200e2f0 AssetCache_Find  # (id) -> data, BSearch32 over the ids; last fallback of Asset_Get
-0x0200e5d4 Object_MatrixFromDirection  # (obj, dir, mtx): orientation matrix from dir (func_02010AA0), rows scaled by +0x2C/30/34
+0x0200e5d4 Object_MatrixFromDirection  # (obj, dir, mtx): orientation matrix from dir (Mtx33_FromDirection), rows scaled by +0x2C/30/34
 0x0200e668 Object_OnCollide  # base vtable slot 0x14, empty; collider slot 3 calls it on the owner
 0x0200e66c Object_OnColliderMoved  # base vtable slot 0x10, empty; collider slot 4 calls it (owner, collider, other)
 0x0200e670 Object_InitCollider  # (obj, collider, a, b): collider +0x40 owner, +0x2C type, +0x30 a, +0x3C b, centred on obj pos
 0x0200e68c Object_InitCollider2  # as Object_InitCollider but owner at +0x44 and a 5th arg at +0x40
 0x0200e6ac Object_Activate  # base vtable slot 0x18, empty
 0x0200e6b0 Object_HandleMessage  # base vtable slot 0x1C (link message), empty; overrides call it for unknown msg types
-0x0200e824 PlacementEntry_IsVisible  # spawned object: Object_IsVisible; else radius (rec+4) at rec+8..+10 via func_0205D87C
+0x0200e824 PlacementEntry_IsVisible  # spawned object: Object_IsVisible; else radius (rec+4) at rec+8..+10 via VisTest_Dispatch
 0x0200e854 PlacementList_Ctor  # zeroes header and the three entry lists (+0x1C, +0x28, +0x34)
 0x0200e874 PlacementList_Dtor  # deletes the entry array +0xC, clears the three entry lists
 0x0200e970 PlacementList_SpawnVisible  # (list, manager): entries of waiting list +0x28 now visible -> spawned, to active list +0x1C
@@ -4906,7 +4906,7 @@
 0x0200f298 HashTable_Dtor  # destroys the bucket array (HudManager_Dtor)
 0x0200f2b0 HashBucket_Ctor
 0x0200f2b8 HashBucket_Dtor
-0x0200f580 TriggerVolume_Ctor  # TriggerObject +0x194: base func_020181B0, vtable 0x02093990, owner +0x1C = 0
+0x0200f580 TriggerVolume_Ctor  # TriggerObject +0x194: base MessageListener_Ctor, vtable 0x02093990, owner +0x1C = 0
 0x0200f598 TriggerVolume_NotifyOwner  # vtable 0x02093990 slot 1: owner (+0x1C) vfunc 0x44
 0x0200f810 TriggerObject_UpdateVisibility  # (obj, force): viewer within +0x1F0, vfunc 0x40, line of sight -> vfunc 0x48(result)
 0x0200f9c0 TriggerObject_SetLineFilter  # +0x218 = filter callback passed to World_IsLineClearFiltered
@@ -4947,7 +4947,7 @@
 0x02007464 WaterSegmentBounds_DeletingDtor  # slot 3: same as WaterSegmentBounds_Dtor plus operator_delete
 0x02007494 WaterSegmentBounds_GetWaveHeight  # slot 4 (x, z, out): x/64, z/64, WaterPatch_SampleHeight per patch; 1 if one hits
 0x020074e8 WaterPatch_Ctor  # empty; passed as both constructor and destructor of the 0x28-byte WaterPatch array
-0x020074ec WaterPatch_Init  # (patch, world, range, seg, params): +0xC range, base height, wave sim +4 (func_0201ef5c), bounds
+0x020074ec WaterPatch_Init  # (patch, world, range, seg, params): +0xC range, base height, wave sim +4 (WaveSimList_FindForSegment), bounds
 0x02007528 WaterPatch_ScaleBaseHeight  # +0x14 = FX_Div(+0x14, params(+8)->+0x30)
 0x0200753c WaterPatch_ComputeBaseHeight  # (patch, seg): y of the range's first face vertex + segment +0x34, times 64 -> +0x14
 0x020076c4 WaterPatch_SampleHeight  # (patch, x, z, out): if x,z in the rect +0x10, wave sim sample (cells 1/0x35555) + base, scaled
@@ -4986,18 +4986,18 @@
 0x0200861c KeyRecorder_Clear  # write position +8 = 0, MI_CpuFill8(buffer, 0, size)
 0x0200862c KeyRecorder_Record  # (rec, byte): run-length (value, count <= 0xFF) pairs; 0 when under 4 bytes are left
 0x020086a4 KeyRecorder_Play  # returns the byte of the current run, advancing to the next pair when the count is used up
-0x0200871c CarCamera_Ctor  # (this, racer): base ctor func_020488E0, vtable 0x02093354, angle mode, racer +0x108; CarRacer_CreateCamera
+0x0200871c CarCamera_Ctor  # (this, racer): base ctor FollowCamera_Ctor, vtable 0x02093354, angle mode, racer +0x108; CarRacer_CreateCamera
 0x02008780 CarCamera_UpdateAngles  # vtable 0x02093354 slot 4: pitch +0x90, yaw +0x94, +0x98 from racer state -> angles +0x1C..+0x24
 0x02008944 CarCamera_GetTarget  # vtable 0x02093354 slot 0: returns the racer +0x108
 0x0200894c CarCamera_ApplyAngles  # vtable 0x02093354 slot 5: empty
-0x02008950 CarCamera_Dtor  # slot 2: base destructor func_020489CC
-0x0200895c CarCamera_DeletingDtor  # slot 3: func_020489CC + operator_delete
+0x02008950 CarCamera_Dtor  # slot 2: base destructor FollowCamera_DtorBase
+0x0200895c CarCamera_DeletingDtor  # slot 3: FollowCamera_DtorBase + operator_delete
 0x02008970 OrbitCamera_Ctor  # (this, obj, dist, yaw, pitch, s16 yaw step, world): vtable 0x02093374, target = obj position
 0x020089e8 OrbitCamera_Update  # slot 1: target = obj pos, yaw +0xA0 += +0xA4, eye on the sphere; 0.2 sphere sweep pulls it in
 0x02008b2c OrbitCamera_Dtor  # vtable 0x02093374 slot 2: empty
 0x02008b30 OrbitCamera_DeletingDtor  # slot 3: operator_delete
 0x02008b3c PathLookCamera_Ctor  # PathCamera_Ctor, vtable 0x0209338C; from ov00
-0x02008b54 PathLookCamera_Update  # slot 1: eye = path point at progress +0xC4 (func_0201e3fc), target = eye - axis +0xE4; += speed
+0x02008b54 PathLookCamera_Update  # slot 1: eye = path point at progress +0xC4 (SplinePath_GetTransform), target = eye - axis +0xE4; += speed
 0x02008bac PathLookCamera_Dtor  # PathCamera_DtorBase
 0x02008bb8 PathLookCamera_DeletingDtor  # PathCamera_DtorBase + operator_delete
 0x02008bcc PathCamera_Ctor  # (this, a, b, speed, e): Camera_Ctor, vtable 0x020933A4, path +0x90 from placements, +0xC4 0, +0xC8 speed
@@ -5050,7 +5050,7 @@
 0x020179a4 VramAllocator_MarkBlocks  # (alloc, first, count, used): sets or clears bits in bitmap +0x0C
 0x02017a00 VramAllocator_FindFreeInWindow  # (alloc, blocks, alignShift, index): free run in window index -> block or -1
 0x02017a34 VramAllocator_AllocAligned  # vtable slot 8: (size, alignShift) tries each 1<<align window -> byte offset or -1
-0x02017a8c VramAllocator_Alloc  # vtable slot 4: (size) first free run (func_0201a880), marks used -> byte offset or -1
+0x02017a8c VramAllocator_Alloc  # vtable slot 4: (size) first free run (Bitmap_FindFreeRun), marks used -> byte offset or -1
 0x02017abc VramAllocator_Free  # vtable slot 0xC: (offset, size) clears the blocks' bits
 0x02017adc VramAllocatorBase_DeletingDtor  # abstract base vtable 0x02095DB0 slot 0x14: operator_delete
 0x02017ae8 VramAllocatorBase_Dtor  # abstract base vtable 0x02095DB0 slot 0x10: empty
@@ -5123,7 +5123,7 @@
 0x0201112c Plane_FromPointNormal  # (plane, point, normal): plane.n = normal, plane.d (+0xC) = dot(point, normal)
 0x02011144 Plane_ClassifyPoint  # (plane, point): dot(n, p) vs d (+0xC): 2 in front, 1 behind, 0 on plane
 0x02011164 BitWriter_WriteFx  # (writer, fx value, int bits?, nbits): BitStream_Write(value >> (r2 - nbits + 12), nbits)
-0x02011174 BitReader_ReadFx  # (reader, r1, nbits): func_0201aa64 bits, sign-extended and shifted to fx (<< 32-n >> 20-r1)
+0x02011174 BitReader_ReadFx  # (reader, r1, nbits): BitStream_Read bits, sign-extended and shifted to fx (<< 32-n >> 20-r1)
 0x02011194 BillboardSprite_SetModel  # (bs, model, flags): +0 model, +0xC/+0x10 size from vertex bounds *64, +0x14, +8 Texture_Find
 0x02011294 BillboardSprite_Draw  # (bs, viewMtx, dl, pos): texture +8 info, size +0xC/+0x10, flags +0x14 -> Billboard3D_Draw
 0x020112c8 BillboardSprite_DrawRotated  # same with sin/cos args -> Billboard3D_DrawRotated
@@ -5131,8 +5131,8 @@
 0x0201130c ModelColliderList_Clear  # s16 count at 0x020AD858 = 0
 0x02011318 ModelColliderList_SetSweeper  # (obj, vec or NULL): 0x020AD85C = obj, +8 vec; hits then recorded on colliders; Racer_MoveAndCollide
 0x02011334 ModelColliderList_Add  # (collider): appended to 0x020AD86C[count]; from ModelCollider_Update each frame
-0x02011350 ModelColliderList_Raycast  # (ray, results): ray bounds (func_02006a3c), ModelCollider_Raycast on each; World_Raycast*
-0x02011390 ModelColliderList_SweepSphere  # (sweep, results): bounds (func_020069f0), ModelCollider_SweepSphere each; World_SweepSphere
+0x02011350 ModelColliderList_Raycast  # (ray, results): ray bounds (Ray_GetBounds), ModelCollider_Raycast on each; World_Raycast*
+0x02011390 ModelColliderList_SweepSphere  # (sweep, results): bounds (Sweep_GetBounds), ModelCollider_SweepSphere each; World_SweepSphere
 0x020113d0 ModelCollider_ResetMotion  # sets +0x24 bit 0: next update copies current matrices to previous (+0x88/+0xB8); obj ctors
 0x020113e8 ModelCollider_Init  # (this, asset): ModelInstance_InitFromAsset, copies faces/verts of meshes with flag 4 (all if none)
 0x020117a8 ModelCollider_GetSurfaceFlags  # (this, mesh flags): 0x10004 in all-meshes mode (+0x24 bit 1) or mesh flag 0x10, else 0x10400
@@ -5141,15 +5141,15 @@
 0x02011904 ModelCollider_Raycast  # (this, ray, ray bounds, results): bounds +0x100, ray to local (+0xB8/+0x58), Face_IntersectRay
 0x02011a70 ModelCollider_SweepSphere  # local-space Face_SweepSphere per face; hit with list sweeper set stored at +0x13E..+0x15C
 0x02011e04 ModelInstance_GetAnimTextureFrames  # (inst, i): frame count (u16 data[0]) of animated texture slot i (+0x20, 0x10 each)
-0x02011e14 ModelInstance_SetAnimTextureFrame  # (inst, i, frame): refreshes slot i from its texture entry, func_02016c30(slot, 0, frame)
+0x02011e14 ModelInstance_SetAnimTextureFrame  # (inst, i, frame): refreshes slot i from its texture entry, Texture_SetFrame(slot, 0, frame)
 0x02011ee4 ModelInstance_UpdateColor  # +0xE RGB555 = rgb (+8/+0xA/+0xC) * 31 * brightness (+6); used as the light colour
 0x02011f2c ModelInstance_SetAlpha  # s16 +4: polygon alpha 30*a/1.0+1 in the draw paths
 0x02011f30 ModelInstance_SetColor  # (inst, r, g, b) s16 +8/+0xA/+0xC, then ModelInstance_UpdateColor
 0x02011f40 ModelInstance_SetBrightness  # s16 +6, then ModelInstance_UpdateColor; Racer_UpdateModelShade
 0x02011f4c ModelInstance_GetBrightness  # s16 +6
-0x02011ff0 ModelInstance_SwapTexture  # (inst, name hash, bundle, index): func_02016798 key (hash, inst), probably per-instance texture
-0x020120c4 ModelInstance_DrawPosed  # temp node matrices (ScratchStack, 0x30 per node) if +0x1C null, func_02004244, DrawAnimated
-0x02012114 ModelInstance_CalcDLSize  # counts commands of the skinned/rigid path, func_020184e0 -> display list bytes at +0x10
+0x02011ff0 ModelInstance_SwapTexture  # (inst, name hash, bundle, index): Texture_ReplaceFromBundle key (hash, inst), probably per-instance texture
+0x020120c4 ModelInstance_DrawPosed  # temp node matrices (ScratchStack, 0x30 per node) if +0x1C null, AnimPlayer_SamplePose, DrawAnimated
+0x02012114 ModelInstance_CalcDLSize  # counts commands of the skinned/rigid path, Render_CalcDLSize -> display list bytes at +0x10
 0x02012148 TexMtx_LoadTranslation  # (unused, dl, s, t): G3C texture matrix (mode 3) = identity with translation s<<4, t<<4
 0x0201217c ModelInstance_ScaleNodeMatrices  # unless model flag 1: Mtx33_Scale(x64) on each node matrix (+0x1C, 0x30 each)
 0x020121cc ModelInstance_DrawSkinned  # node count 1..29: per-mesh PolygonAttr/Begin, alpha +4, part mask, faces to dl
@@ -5161,7 +5161,7 @@
 0x02012ab0 ModelInstance_MeasureDLRigid  # (inst, &words, &cmds): display list sizes for the rigid path; from CalcDLSize
 0x02012be0 Mesh_GetVerticesSkinned  # mesh record + [+4], same code as Mesh_GetVertices; used by the skinned paths
 0x02012f84 Sprite_SetPriority  # byte +0x20 (OAM attr2 bits 10-11), sets dirty 0x4000 on change
-0x02012fa4 Sprite_GetAnimFrameCount  # first byte of animation +0x1D in data +0x18 (func_02015564); FrontEndPage frame = (f+1) % n
+0x02012fa4 Sprite_GetAnimFrameCount  # first byte of animation +0x1D in data +0x18 (SpriteData_GetAnim); FrontEndPage frame = (f+1) % n
 0x02012fe8 Sprite_SetAnimation  # (spr, anim, frame): +0x1D anim, flags 0xC000, then Sprite_SetFrame; TouchBanana_StateDrag
 0x02013018 Sprite_SetFrameFx  # (spr, fx frame): +0x40, flags 0xC000 when the integer frame changes
 0x02013034 Sprite_SetFrame  # (spr, frame): Sprite_SetFrameFx(frame << 12)
@@ -5236,7 +5236,7 @@
 0x0201c61c Sound_SetHeap  # stores the heap used for the sound heap block (0x020D00AC+0); RootScene_Create
 0x0201c628 SoundTransfer_OnReceived  # RootScene table: stage 4 restores the sound state snapshot, stage 5 relocates the sound heap
 0x0201c798 SoundTransfer_AllocBuffer  # RootScene table: stage 4 allocates 0x2348-byte state buffer, stage 5 a sound heap block
-0x0201c7e4 SoundTransfer_Send  # stage 4: snapshot of sound globals into the 0x2348 buffer, stage 5: the sound heap, via func_02009728
+0x0201c7e4 SoundTransfer_Send  # stage 4: snapshot of sound globals into the 0x2348 buffer, stage 5: the sound heap, via DataTransfer_Start
 0x0201c8e4 SoundReloc_Build  # (table, heap, size, pass): pass 0 records words pointing into the heap, pass 1 keeps those that moved
 0x0201c998 SoundReloc_Apply  # (globals, table): adds new-old heap base to the archive pointers and each recorded word
 0x0201ca00 Sound_LoadSeArcReducedBank  # marks the scene's SEs loaded, scans their programs, builds a bank with only those instruments
@@ -5417,7 +5417,7 @@
 0x02018658 DrawBudget_ShouldDrawShadow  # (camPos, pos): 1 near / 0 far (table 0x0208C808, budget +0x10, cost +4); gates Racer_DrawShadow
 0x020186a4 DrawBudget_GetParticleScale  # (camPos, pos, key, maxDistSq): 1.0/0.7/0.5/0.2/0 (table 0x0208C88C), min level +0x15, cost +0xC
 0x02018700 WorldView_Ctor  # vtable 0x02095DE0: bounds list +0x48 empty, camera mtx +0x14 identity, fog off, fov +0x5C 0x2AA8F
-0x0201873c WorldView_SetWorld  # +4 = track world (segment visibility source); from func_02006f40 after World_Init
+0x0201873c WorldView_SetWorld  # +4 = track world (segment visibility source); from World_Load after World_Init
 0x02018740 WorldView_SetFov  # (view, fov): +0x5C; on change calls vtable 0x14 (UpdateProjection)
 0x02018754 WorldView_UpdateProjection  # vtable 0x02095DE0 slot 0x14: empty in the base class
 0x02018840 WorldView_DeletingDtor  # vtable 0x02095DE0 slot 1: DList_Clear(+0x48), operator_delete
@@ -5427,18 +5427,18 @@
 0x020188f0 DList_Clear  # DList_Remove the head until the list is empty
 0x02018908 DList_PushFront  # (list, node): node becomes head (tail too if empty), ++count
 0x02018924 DualWorldView_Ctor  # WorldView_Ctor + vtable 0x02095E00 (two stacked 3D screens); FrontEndScene/CutsceneScene ctors
-0x02018938 DualWorldView_Dtor  # vtable 0x02095E00 slot 0: frees all DL cache slots (func_020184b0), DList_Clear(+0x48)
+0x02018938 DualWorldView_Dtor  # vtable 0x02095E00 slot 0: frees all DL cache slots (DLCache_FreeAllAndWait), DList_Clear(+0x48)
 0x02018954 DualWorldView_DeletingDtor  # vtable 0x02095E00 slot 1
-0x02018978 DualWorldView_Reset  # vtable 0x02095E00 slot 2 (this, x): resets geom buffers/DL cache, func_020184a4(x), fov 0x1C70A
+0x02018978 DualWorldView_Reset  # vtable 0x02095E00 slot 2 (this, x): resets geom buffers/DL cache, Render_SetDLAllocFlags(x), fov 0x1C70A
 0x02018998 DualWorldView_UpdateProjection  # slot 0x14: perspective fov +0x5C/2, 4:3, 0.2..700 -> two offset projections +0xA8/+0xE8
 0x02018a10 DualWorldView_SetScreenOffset  # (this, a, b): +0x60/+0x64 (offsets for both projections), then UpdateProjection
 0x02018a20 DualWorldView_AssignScreens  # per bounds +0x26: clear bits 0-1; skip 0x10 hidden; 4 -> top (1), 8 -> bottom (2), else both
 0x02018ab4 DualWorldView_Draw  # slot 3: GeomBuffer frame, camera, view 1 proj +0xA8 / view 2 proj +0xE8, bounds Draw by mask
 0x02018c00 DualWorldView_SendFrame  # slot 4 (this, frame): odd/even frame swaps capture VRAM banks, GeomBuffer_SendFrame(1 or 2)
-0x02018cbc SingleWorldView_Dtor  # vtable 0x02095E20 slot 0: frees all DL cache slots (func_020184b0), DList_Clear(+0x48)
+0x02018cbc SingleWorldView_Dtor  # vtable 0x02095E20 slot 0: frees all DL cache slots (DLCache_FreeAllAndWait), DList_Clear(+0x48)
 0x02018cd8 SingleWorldView_DeletingDtor  # vtable 0x02095E20 slot 1
 0x02018cfc SingleWorldView_Ctor  # WorldView_Ctor + vtable 0x02095E20; Race/TokenTussle/BalloonChallenge/Hub scene ctors, Results
-0x02018d10 SingleWorldView_Reset  # slot 2 (this, x): 1-dot depth 0x96000, resets geom buffers, func_020184a4(x), fov 0x2AA8F
+0x02018d10 SingleWorldView_Reset  # slot 2 (this, x): 1-dot depth 0x96000, resets geom buffers, Render_SetDLAllocFlags(x), fov 0x2AA8F
 0x02018d40 SingleWorldView_UpdateProjection  # slot 0x14: perspective 4:3, 0.5..600 into +0x60, x negated in mirror mode
 0x02018dc8 SingleWorldView_Draw  # slot 3: GeomBuffer frame, WorldView_CollectVisibleBounds, camera + proj +0x60, WorldView_DrawBoundsList
 0x02018e9c SingleWorldView_SendFrame  # slot 4 (this, frame): GeomBuffer_SendFrame(3) on even frames only
@@ -5462,7 +5462,7 @@
 0x020193a4 ZoneListener_Ctor  # vtable 0x02095EBC, +4/+8/+0xC = 0 (+8 enter filter, +0xC exit filter); hub zones
 0x020193b8 ZoneListener_Dtor  # vtable 0x02095EBC slot 0: operator_delete of the filters +8 and +0xC
 0x020193dc ZoneListener_DeletingDtor  # vtable 0x02095EBC slot 1
-0x02019408 ZoneListener_DtorBase  # same as the Dtor; called by the subclass dtors (func_0201d264 etc.)
+0x02019408 ZoneListener_DtorBase  # same as the Dtor; called by the subclass dtors (MusicAction_Dtor etc.)
 0x0201942c ZoneListener_SetEnterFilter  # (this, filter): replaces (deletes) the object at +8 tested by TriggerZone_NotifyEnter
 0x02019440 ZoneListener_OnExit  # vtable 0x02095EBC slot 0xC: empty (called when the exit filter +0xC passes or is absent)
 0x02019444 ZoneListener_OnEnter  # vtable 0x02095EBC slot 8: empty (called when the enter filter +8 passes or is absent)
@@ -5474,7 +5474,7 @@
 0x020194c8 TriggerZone_DtorBase  # same as the Dtor; called by TriggerCylinder dtors and ov01
 0x020194e4 TriggerZone_SetCircle  # (this, x, z, radius, arg): centre +0x10/+0x14, radius^2 +0x18, +0x20 = arg
 0x02019510 TriggerZone_DeleteListeners  # each listener's deleting dtor (slot 1), then clears the list +8
-0x02019534 TriggerZone_AddListener  # (this, listener): func_02019a0c(+8, listener)
+0x02019534 TriggerZone_AddListener  # (this, listener): ZoneListenerList_Append(+8, listener)
 0x02019540 TriggerZone_DistSqXZ  # (this, x, z): (cx - x)^2 + (cz - z)^2 from centre +0x10/+0x14
 0x02019584 TriggerZone_Contains  # vtable 0x02095E94 slot 2 (this, pos): XZ distance^2 < +0x18
 0x020195a0 TriggerZone_NotifyEnter  # (this, obj): each listener: enter filter +8 fails -> slot 0x10, else slot 8 (OnEnter)
@@ -5484,7 +5484,7 @@
 0x02019650 TriggerCylinder_SetYRange  # (this, min, max): +0x28/+0x2C
 0x02019658 TriggerCylinder_Contains  # vtable 0x02095EA8 slot 2: min < pos.y < max and TriggerZone_Contains
 0x02019674 TriggerZoneSet_Ctor  # +0 used-id mask, +4 zone list, +0xC tracked-object list = 0; Race/Balloon/Hub/Boss scene ctors
-0x02019684 TriggerZoneSet_Dtor  # clears zone list (func_020196e8), tracked list (func_02019808), then both list heads
+0x02019684 TriggerZoneSet_Dtor  # clears zone list (TriggerZoneSet_DeleteZones), tracked list (TriggerZoneSet_DeleteWatchers), then both list heads
 0x020196a4 TriggerZoneSet_AllocZoneId  # first clear bit of the mask +0, set it, returns index (or -1 when all 32 used)
 0x020196d0 TriggerZoneSet_AddZone  # (this, zone): zone +0x1C = TriggerZoneSet_AllocZoneId, appended to the zone list +4
 0x0201d778 Sound_Update  # per frame: master volume, listener velocity, channel liveness, 3D refs by priority; scene Update
@@ -5603,7 +5603,7 @@
 0x0201f478 WaveSim_GetHeight  # ARM (sim, x, z): current height at (x mod w, z mod d); WaterPatch_SampleHeight
 0x0201f4cc WaveSim_AddHeight  # (sim, x, z, amount): current grid cell += amount (ripple impulse)
 0x0201f4f0 WaveSim_InitTexture  # (sim, asset): Texture_Init on this, frame +0xC = 0, step +0xD = 1, tick +0xE = 0
-0x0201f510 WaveSim_LoadTextureFrame  # tail call func_02016c30(this, arg, frame +0xC); WaterPatch_Draw
+0x0201f510 WaveSim_LoadTextureFrame  # tail call Texture_SetFrame(this, arg, frame +0xC); WaterPatch_Draw
 0x0201f51c WindowWipe_SetAlternate  # (flag): byte 0x027E0B58; SceneBase_StartWipe
 0x0201f528 WindowWipe_OnVBlank  # (frame, progress): 0x027E0B60 = clamp 0..1, screen 0x027E0B5C = frame&1 if alternating; line 0
 0x0201f568 WindowWipe_Begin  # (progress): window 0/1 setup on both engines (WININ/WINOUT, DISPCNT bits), full or empty
@@ -5633,7 +5633,7 @@
 0x0203e130 Zipper_GetBoostDirection  # slot 0x38 (this, out): out = row 2 (Z axis) of matrix +0xB4 times -1.0
 0x0203e170 TimeRecords_Reset  # 28 tracks x 3 vehicles x mirror 0/1: default course and lap times, holder -1
 0x0203e230 TimeRecords_ClearHolder  # (rec, code): holder bytes +0x2A0/+0x348 equal to code become -1
-0x0203e290 TimeRecords_SetCourse  # (rec, track, vehicle, mirror, time, player): u16 +0, holder +0x2A0; func_0203ef58
+0x0203e290 TimeRecords_SetCourse  # (rec, track, vehicle, mirror, time, player): u16 +0, holder +0x2A0; TrackRecords_UpdateFromRace
 0x0203e2c4 TimeRecords_GetCourseTime  # (rec, track, vehicle, mirror): u16 at +0 + track*0xC + vehicle*4 + mirror*2
 0x0203e2d8 TimeRecords_GetCourseIcon  # (rec, track, vehicle, mirror): TimeRecords_HolderToIcon(holder +0x2A0, 0)
 0x0203e2f4 TimeRecords_GetCourseIconFrom  # the same with an explicit icon table (stack arg)
@@ -5648,10 +5648,10 @@
 0x0203e4cc Character_GetNameText  # (character 1-12): text 0xBDC Tiptup .. 0xBE5 T.T., 0xF51 Taj, 0xF52 Wizpig; else Diddy 0xBDE
 0x0203e558 Character_GetVoiceSounds  # (character): 0x020981E8 + ch*0x18: 3 hit SE ids, 3 laugh SE ids
 0x0203e568 Character_GetRandomVoiceSound  # (character, hit): random (RNG 0x027E0C10) of the 3 hit (1) or laugh SEs
-0x02040d48 Game_SetRegionId  # stores 1 in 0x020D0C44 at boot (func_0203e8d8); read by WifiSession_StartMatching; probably region
-0x02040d54 SaveSlot_ReadName  # (slot, out wstr): SaveSlot_TryReadName, card-error handler func_0205de60 on failure
+0x02040d48 Game_SetRegionId  # stores 1 in 0x020D0C44 at boot (Game_InitLanguage); read by WifiSession_StartMatching; probably region
+0x02040d54 SaveSlot_ReadName  # (slot, out wstr): SaveSlot_TryReadName, card-error handler SaveFS_HandleError on failure
 0x02040d64 SaveSlot_TryReadName  # opens save dir 7, finds entry id == slot, copies its name wstr (+0x1FA); FrontEndScene "LOAD THIS GAME"
-0x02040dc8 SaveDir_FindFreeId  # collects entry ids < 0xFFE0, func_020104fc (sort, first gap) -> lowest unused id; save writer
+0x02040dc8 SaveDir_FindFreeId  # collects entry ids < 0xFFE0, Array_FindUnusedU32 (sort, first gap) -> lowest unused id; save writer
 0x02040e24 Track_GetNameTextId  # (track): s16 table 0x0208CF44 (0x76E ANCIENT LAKE, ...) -> Text_Get
 0x02040ea0 Hub_GetTracks  # (hub scene, out[4]): track ids of the track-table rows whose hub (+4) matches
 0x02040ec8 Scene_GetHub  # (scene): hub (+4) of the track-table row that has the scene in one of its 5 columns, 0 if none
@@ -5659,14 +5659,14 @@
 0x02040fa4 TrackTable_GetSceneAt  # (row, column): scene column +8+4*col of the track table row
 0x02040fb8 Track_GetClearColor  # (track): 0x19F (orange RGB555) for track 1 Fossil Canyon, else 0; G3X_SetClearColor
 0x02040fc8 Scene_GetClearColor  # Track_FromScene then Track_GetClearColor; RaceScene_Ctor / TokenTussleScene_Ctor clear colour
-0x02040fd4 SavingNotice_Ctor  # static object 0x020D0C64 (func_0208b924): SavingNotice_Reset
+0x02040fd4 SavingNotice_Ctor  # static object 0x020D0C64 (GameGlobals_StaticInit): SavingNotice_Reset
 0x02040fe0 SavingNotice_Dtor  # frees the text sprite +0 (vfunc 0x10); registered global destructor
-0x02040ff8 SavingNotice_Update  # while saving (func_02040870) shows text 0xCC7 "Saving. Do not power off!" at +4/+8, else hides it
+0x02040ff8 SavingNotice_Update  # while saving (Save_IsBusy) shows text 0xCC7 "Saving. Do not power off!" at +4/+8, else hides it
 0x02041060 SavingNotice_SetPosition  # +4 = x, +8 = y
 0x02041068 SavingNotice_Reset  # sprite +0 = 0, position (0x80, 0xAF)
 0x0204375c PaintCanvas_StampBrush  # (canvas, x, y): PaintCanvas_FillCell for brush size +0x3C 0 = 1 cell, 1 = 2x2, 2 = 3x3
 0x02043818 PaintCanvas_FloodFill  # (canvas, point*): scanline fill of the clicked colour with +0x38 via FloodStack (0x200 entries)
-0x0204396c PaintCanvas_TouchDraw  # (canvas, x, y): while touched stamps / draws a line (func_0201aba8) from the last point +0x30/+0x34
+0x0204396c PaintCanvas_TouchDraw  # (canvas, x, y): while touched stamps / draws a line (Line_ForEachPoint) from the last point +0x30/+0x34
 0x02043a14 PaintCanvas_TouchDrawTwoColour  # as TouchDraw, sets +0x42; stamps with colour arg r3 then with +0x38; ShapePuzzleCanvas/ScratchCardGame
 0x02043b10 PaintCanvas_TouchErase  # PaintCanvas_TouchDraw with colour +0x38 temporarily 0
 0x02043b24 PaintCanvas_FillAt  # (canvas, screen x, y): if inside, PaintCanvas_FloodFill at the local point; returns 1/0
@@ -5683,7 +5683,7 @@
 0x020459bc TouchHash_Dtor  # array destructor of the 0x40 buckets (TouchBucket_Dtor)
 0x020459d4 TouchBucket_Ctor  # head +0 = tail +4 = 0
 0x020459dc TouchBucket_Dtor  # TouchBucket_Clear
-0x020459e8 TouchBucket_Clear  # unlinks nodes (func_020180bc) until the head is empty
+0x020459e8 TouchBucket_Clear  # unlinks nodes (ListenerBucket_Remove) until the head is empty
 0x02045a20 ResultsDeps_Ctor  # vtable 0x020991A8, AssetDeps_Build; RootScene_Update for scene 0x13 (LEVEL_RESULTS)
 0x02045a34 ResultsDeps_AddCommon  # ~100 AssetDeps_Add of the results-scene asset set (characters, vehicles, ...)
 0x020461bc Character_RemoveAssets  # (deps, character 1-12, vehicle): AssetDeps_Remove of two character assets (vehicle 1 variant)
@@ -5692,7 +5692,7 @@
 0x0204671c LobbyVehicle_SetVehicleCharacter  # vehicle +0x48 vfunc 0x50 (character id); LobbyPlayerList_SpawnModel; probably character
 0x02046728 LobbyVehicle_SpawnVehicle  # (this, vehicle 0-2): spawns object 0x13F/0x140/0x141 -> +0x48, state 0x020991F8
 0x0204678c LobbyVehicle_SetVehicleLook  # vehicle +0x48 vfunc 0x54 (VehicleLook*)
-0x02046798 LobbyVehicle_SetPath  # (this, slot): +0x4C, path points from table 0x02099250/0x02099260 -> +0xC0, func_0201e360
+0x02046798 LobbyVehicle_SetPath  # (this, slot): +0x4C, path points from table 0x02099250/0x02099260 -> +0xC0, SplinePath_InitFromNodes
 0x0204683c LobbyVehicle_SetFieldBC  # +0xBC = 1 (LobbyPlayerList_SpawnModel)
 0x02046844 LobbyVehicle_RequestLeave  # +0xBD = 1; LobbyVehicle_StateWait then switches to State3 (drives out, then destroyed)
 0x02046b10 TrophyRace_Start  # (hub scene): race 0, return scene +8, cup = TrophyRace_CupFromHub, default vehicle; 1st scene
@@ -5708,7 +5708,7 @@
 0x02046c28 TrophyRace_GetCupTrackMask  # (cup): bit mask of its 4 tracks: 0xF, 0xF00, 0xF0, 0xF000, 0xF0000
 0x02048168 LevelWorld_Ctor  # 0x2C-byte object (scene +0xDC): World_Ctor then LevelWorld_InitTexScroll; race/hub/boss scenes
 0x02048180 LevelWorld_InitTexScroll  # registers bundle 0x81B; flags +0x29 for 5 texture hashes present; asset 0x10FF texture swap
-0x020482b4 LevelWorld_UpdateTexScroll  # unless paused (func_0203f8a8): Texture_SetScroll on the flagged textures, offsets +0x18..
+0x020482b4 LevelWorld_UpdateTexScroll  # unless paused (Pause_IsPaused): Texture_SetScroll on the flagged textures, offsets +0x18..
 0x020483a8 PlaneCamera_Ctor  # (this, racer): FollowCamera_Ctor, vtable 0x02099A74, angle mode, racer +0x108; PlaneRacer_CreateCamera
 0x020483fc PlaneCamera_UpdateAngles  # slot 0x10: lerps +0x10C / yaw +0x94 / pitch +0x90 from the plane racer's state
 0x02048530 PlaneCamera_GetRacer  # slot 0: returns +0x108
@@ -5726,7 +5726,7 @@
 0x020489a4 FollowCamera_DeletingDtor  # slot 3
 0x020489cc FollowCamera_DtorBase  # non-virtual copy called by Car/Hovercraft/PlaneCamera destructors
 0x020489f0 FollowCamera_ClearFieldBB  # +0xBB = 0 (FollowCamera_Ctor)
-0x020489f8 FollowCamera_HandleCollision  # eye blocked (func_02048bc4): sets +0xBA, pulls distance +0xAC in; func_02048d24
+0x020489f8 FollowCamera_HandleCollision  # eye blocked (FollowCamera_SweepEye): sets +0xBA, pulls distance +0xAC in; FollowCamera_IsLineClear
 0x02048bc4 FollowCamera_SweepEye  # sphere sweep racer pos +0xC4 -> eye +0x10 (World_SweepSphereBetween), slides; hit normal out
 0x0203e608 Scene_IsBoss87Or89InMode3  # (scene): 1 if word 0x020D0C24 == 3 and scene is 0x87 (Smokey) or 0x89 (Wizpig 2); Racer_Init
 0x0203e6c4 Scene_IsCutscene  # (scene): 1 for 0x90-0xBF and 0xCD-0xD0 (overlay 4 cutscene/unlock scenes)
@@ -5809,7 +5809,7 @@
 0x02040cac Save_ReadOtherSlotsFieldOrError  # Save_ReadOtherSlotsField, error handler 0x0205DE60 on failure
 0x02040cbc Save_ReadOtherSlotsField  # (kind 1/6, out u16[], count*): reads each entry 7 item but the current slot
 0x02048d24 FollowCamera_IsLineClear  # (this, pt): World_RaycastBetween from eye +0x10 to pt; 1 if nothing hit; from 0x020489F8
-0x02048d74 FollowCamera_UpdateFov  # lerps +0x104 by target racer (+0xC0) boost kind 7/8/9 / +0xE4, World +0x5C via func_02018740; probably FOV
+0x02048d74 FollowCamera_UpdateFov  # lerps +0x104 by target racer (+0xC0) boost kind 7/8/9 / +0xE4, World +0x5C via WorldView_SetFov; probably FOV
 0x02048e34 FollowCamera_Update  # slot 1 of follow-camera vtables 0x02099AAC/0x02093354/0x02093464: follows racer +0xC0, vfuncs 0x10/0x14
 0x02049108 FollowCamera_UpdateAngles  # vtable 0x02099AAC slot 0x10: empty (HovercraftCamera overrides it)
 0x0204a068 GridPicker_LayoutCells  # cell x/y (+0xAC, 0x14 each) for rows +0x7C x cols +0x80; marker sprite 0x10F1 (+0xB8) on current id
@@ -5854,8 +5854,8 @@
 0x0204d1f8 IconEditor_SetDone  # +0x48 = 1; WishesScene icon/billboard editor update
 0x0204d200 IconEditor_OnToolButton  # (this, button): 0-3 tool +0xA0/+0xA4, 4 undo, 5 clear, 6 OK if modified (+0x48), 7-9 brush +0x9E
 0x0204d5ec IconEditor_GetImageSize  # 4bpp bytes for size mode +0xAC: 0 -> 0x800 (64x64), 1 -> 0x200, 2 -> 0x80
-0x0204d614 IconEditor_ExportTiled  # (this, buf, size): canvas -> tiled 4bpp (func_02043CE8); returns size, 0 if buffer too small
-0x0204d63c IconEditor_ExportLinear  # (this, buf, size): canvas -> packed 4bpp rows (func_02043C6C); returns size or 0
+0x0204d614 IconEditor_ExportTiled  # (this, buf, size): canvas -> tiled 4bpp (PaintCanvas_SaveTiled4bpp); returns size, 0 if buffer too small
+0x0204d63c IconEditor_ExportLinear  # (this, buf, size): canvas -> packed 4bpp rows (PaintCanvas_SavePacked); returns size or 0
 0x0204d664 IconEditor_ImportTiled  # (this, buf, size, keep): tiled 4bpp -> canvas; keep: also snapshot to original +0x98; SaveUndo
 0x0204d6a4 IconEditor_ImportLinear  # (this, buf, size, keep): packed 4bpp -> canvas; keep: copies buf to +0x98; SaveUndo
 0x0204d6e0 IconEditor_SaveUndo  # canvas -> undo buffer +0x94 (packed 4bpp)
@@ -5888,7 +5888,7 @@
 0x02056208 HudNoticeIcon_Animate  # (slot, x, y): advances main sprite frame by 0.25 (looped), moves both sprites
 0x0205623c HudNoticeIcon_Set  # (slot, sprite id, palette): wanted ids +0xC/+0x10 (character table 0x0209B90C)
 0x02056244 HudNoticeIcon_Clear  # wanted id +0xC = -1
-0x0205624c HudNotice_Dtor  # vtable 0x0209B8E4 (HUD type 9, id 0x1A): DestroySprites (slot 0xC) then base dtor func_020554D4
+0x0205624c HudNotice_Dtor  # vtable 0x0209B8E4 (HUD type 9, id 0x1A): DestroySprites (slot 0xC) then base dtor HudElement_DtorBase
 0x02056268 HudNotice_DeletingDtor  # HudNotice_Dtor + operator_delete
 0x0205628c HudNotice_DestroySprites  # slot 0xC: removes both icons' sprites (+0x80, +0xA0), clears +0xC0 and +0x57
 0x020562bc HudNotice_Reset  # slot 0x18: HudNoticeIcon_Init on +0x80 (flag 0) and +0xA0 (flag 1), +0xC0 = 0, +0x64 = 2
@@ -5915,15 +5915,15 @@
 0x02056adc HudFraction_Reset  # slot 0x18: HudCounter_Reset with both clamps (+0x98/+0x99) on
 0x02056af4 HudFraction_UpdateSize  # slot 0: like HudCounter_UpdateSize, number width minus 0xC
 0x02056ba0 HudFraction_Refresh  # slot 4: icon +0x80, value +0x84, "/" text (0x0209B9F8) +0xAC, max +0x9C number +0xB0
-0x02056e68 HudSplitBanner_Dtor  # vtable 0x0209BA04: DestroySprites then base dtor func_020554D4
+0x02056e68 HudSplitBanner_Dtor  # vtable 0x0209BA04: DestroySprites then base dtor HudElement_DtorBase
 0x02056e84 HudSplitBanner_DeletingDtor  # HudSplitBanner_Dtor + operator_delete
 0x02056ea8 HudSplitBanner_DestroySprites  # slot 0xC: removes part sprites +0x80/+0x84, clears +0x57
 0x02056ee0 HudSplitBanner_Reset  # slot 0x18: sprites +0x80/+0x84 = 0, part indices +0x88/+0x8C = -1
 0x0205d6f0 ActivationZoneCollider_CallOwnerVfunc14  # collider vtable 0x0209D514 slot 3: owner +0x44 -> object vfunc 0x14
 0x0205d710 CylinderCollider_CallOwnerVfunc14  # collider vtable 0x0209D4DC slot 3 (PalmCatapult/0BF/0DB/03F): owner +0x44 vfunc 0x14
 0x0205d71c CylinderCollider_CallOwnerVfunc10  # vtable 0x0209D4DC slot 4: owner +0x44 -> vfunc 0x10(collider, other)
-0x0205d750 Cutscene_CreateActor  # (anim, id, mtx): 0xE28 CutActorBase, 0xE29 CutActor (if 0x027E0BEC->+4), else 0x88-byte func_0201A68C
-0x0205d7d4 Cutscene_CreateProp  # (anim, i, model): 0x10A1/0x116B/0xF54 -> CutBlinkProp/CutAnimProp/CutBlinkProp2, else func_0201A508
+0x0205d750 Cutscene_CreateActor  # (anim, id, mtx): 0xE28 CutActorBase, 0xE29 CutActor (if 0x027E0BEC->+4), else 0x88-byte CutModel_Ctor
+0x0205d7d4 Cutscene_CreateProp  # (anim, i, model): 0x10A1/0x116B/0xF54 -> CutBlinkProp/CutAnimProp/CutBlinkProp2, else ModelProp_Ctor2
 0x0205d870 VisTest_Stub  # empty (returns its first argument); visibility test table 0x0209D5D8 entries 0 and 3
 0x0205d874 VisTest_Always  # returns 1; visibility test table 0x0209D5D8 entry 2
 0x0205d878 VisTest_Never  # returns 0; visibility test table 0x0209D5D8 entry 1
