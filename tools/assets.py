@@ -452,6 +452,66 @@ def is_cutscene(b):
     return p == o[3] and len(b) - o[3] - 2 * nnodes in (0, 2)
 
 
+# --- fonts, track-editor art, billboard quads (docs/formats.md) ---
+FONT_TABLE_USA = 0x02093DC0      # Font_Get: 6 pointers to 20-byte font records
+
+
+def font_table(arm9, table=FONT_TABLE_USA, base=0x02000000):
+    """Font records from the USA ARM9 binary; one dict per font id 0-5."""
+    out = []
+    for fid in range(6):
+        p = struct.unpack_from("<I", arm9, table - base + 4 * fid)[0]
+        codes_p, glyph_p, n, gfx, pal, fallback, w, h, tiles = struct.unpack_from(
+            "<IIHHHHBBB", arm9, p - base)
+        codes = struct.unpack_from(f"<{n}H", arm9, codes_p - base)
+        glyphs = {}
+        for i, c in enumerate(codes):
+            cell, adv = struct.unpack_from("<HH", arm9, glyph_p - base + 4 * i)
+            glyphs.setdefault(c, {"cell": cell, "advance": adv})
+        out.append({"id": fid, "record": p, "glyph_asset": gfx, "palette_asset": pal,
+                    "fallback": fallback, "width": w, "height": h, "tiles": tiles,
+                    "glyphs": glyphs})
+    return out
+
+
+def font_cells(body, width, height):
+    """Glyph sheet (0x005E/0x005F/0x0060/0x0F02/0x11F4): headerless 4bpp 8x8
+    tiles, (width/8)*(height/8) per cell, row-major inside the cell.
+    Returns a list of cells, each `height` rows of palette indices."""
+    tw, th = width // 8, height // 8
+    size = tw * th * 32
+    cells = []
+    for c in range(len(body) // size):
+        rows = [[0] * width for _ in range(height)]
+        for t in range(tw * th):
+            ox, oy = (t % tw) * 8, (t // tw) * 8
+            base = c * size + t * 32
+            for p in range(64):
+                rows[oy + p // 8][ox + p % 8] = (body[base + p // 2] >> (4 * (p & 1))) & 15
+        cells.append(rows)
+    return cells
+
+
+def track_canvas_art(body):
+    """Asset 0x0FB5: 256x10 BGR555 bitmap = 16 hex cells of 16x10 px
+    (0x83FF = painted in the row colour, 0x001F = outside the hex, cell 15 =
+    blank hex used as blend partner). Returns 16 cells of 10 rows x 16 u16."""
+    px = struct.unpack_from("<2560H", body)
+    return [[list(px[y * 256 + c * 16: y * 256 + c * 16 + 16]) for y in range(10)]
+            for c in range(16)]
+
+
+def billboard_summary(body, model):
+    """Billboard quad ("graphics block"): parse with assets.model(); adds the
+    quad size the game derives in BillboardSprite_SetModel."""
+    m = model(body)
+    v = m["meshes"][0]["vertices"]
+    xs, ys = [p[0] for p in v], [p[1] for p in v]
+    t = m["textures"][0]
+    return {"width": max(xs) - min(xs), "height": max(ys) - min(ys), "bottom": min(ys),
+            "texture": (t["format"], t["width"], t["height"]), "model": m}
+
+
 def is_text(body):
     n = len(body)
     if n < 8:
@@ -528,7 +588,7 @@ def classify(typ, body):
     if is_placements(body):
         return "placements"
     if n >= 0x30 and struct.unpack_from("<III", body, 0) == (0, 1, 1) and struct.unpack_from("<I", body, 0x1C)[0] == 0x30:
-        return "gfx-block"
+        return "billboard"
     return "other"
 
 

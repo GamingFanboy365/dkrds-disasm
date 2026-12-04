@@ -157,9 +157,9 @@ Type `0x00` is a family of 2D formats:
 | 8bpp tile set | 7 | `u32 count`, then `count` x 64 bytes = 8x8 tiles at 8 bits per pixel (the pixel data behind tilemaps/metatiles; e.g. `0x0819` belongs to the unused two-screen forest background) |
 | text table | 5 (EUR 6) | the per-language string tables `0x030A`-`0x030F`, see "Text tables" below |
 | object placements | 65 | the object layout of a level, see "Object placements" below |
-| graphics block | 47 | header `0, 1, 1, ...` with a data offset of `0x30` and the data size |
+| billboard quad | 47 | a rigid type-`0x18`-layout model holding one textured quad, drawn as a camera-facing sprite (trees, balloons, fish, flowers, signs ...); see "Billboard quads" below |
 | 48-byte metatile set | 39 | `u32 count`, then `count` x 16 u16 tile numbers (4x4, row-major), then `count` x 16 attribute bytes (shifted left by 10 by the game: h/v flip in bits 0/1, palette in bits 2-5). The split form lets tile numbers go past 1023: used by the scrolling full-course maps (one per course, hub and boss), whose tile sets are bigger than VRAM. See "Backgrounds" below |
-| other | 7 | not identified yet: a handful of front-end/always-loaded blobs (`0x005E`, `0x005F`, `0x0060`, `0x11F4`, `0x084C`, `0x0F02`, `0x0FB5`, `0x08D8`) |
+| font sheet / canvas art / icon | 7 | headerless: the 4bpp glyph sheets `0x005E`, `0x005F`, `0x0060`, `0x0F02`, `0x11F4` ("Fonts" below), the track-editor cell art `0x0FB5`, and the banner icon `0x08D8`. No type-`0x00` asset is unidentified any more |
 
 ### Ghost records (track recordings, type `0x00`, 1,276 bytes)
 
@@ -635,6 +635,216 @@ Checked with a script against every asset, USA and EUR:
 - `classify()` should use a structural test (as below) instead of
   `rate == 20`, so the four 30/60-rate assets leave "other".
 
+### Billboard quads (type `0x00` "graphics block", 47) -- documented
+
+The 47 "graphics blocks" are **not a separate format**: each is a complete
+rigid model in the current model layout (the one type `0x18` uses, parsed by
+`model()` in `tools/assets.py`), holding exactly one textured quad. The type
+code in the asset header plays no part in loading (`Asset_Get`, `0x0200E09C`,
+never looks at it), and 77 type-`0x18` assets are quads with byte-for-byte the
+same layout (e.g. `0x03B0`, `0x08D5`, the clouds `0x1286`-`0x1293`), so
+the converter simply filed these under type 0. The game uses them as
+camera-facing sprites in 3D: `BillboardSprite_SetModel` (`0x02011194`) takes
+the model, measures the vertex extents (x and y, or x and z when vertex 0 has
+a non-zero z) and stores them times 64 as the sprite's width and height,
+registers the embedded texture bundle, and looks up the texture through the
+first hash of the `+0x24` table (`Model_GetSection24`, `Texture_Find`). Others
+are loaded as ordinary models (`ModelObject_LoadModel` `0x0200ECB0`,
+`ModelTrigger_LoadModel` `0x0200FC10`).
+
+"Header `0, 1, 1`" is the model header read as u32s: no skeleton, one mesh,
+one texture.
+
+| offset | type | value | meaning |
+|---|---|---|---|
+| `+0x00` | u16 | 0 | 1 for skinned models, 0 for rigid ones (see note below) |
+| `+0x02` | u16 | 0 | skeleton node count (rigid) |
+| `+0x04` | u16 | 1 | mesh count |
+| `+0x08` | u16 | 1 | texture count in the bundle |
+| `+0x0C` | u16 | 0 | animated-texture count |
+| `+0x0E`..`+0x1B` | | 0 | |
+| `+0x1C` | u32 | `0x30` | mesh records |
+| `+0x20` | u32 | `0x8C` | texture bundle (type-`0x0C` layout): 1 texture, 0 or 1 palette |
+| `+0x24` | u32 | size - 4 | texture-hash table: one u32, the texture's name hash, the last 4 bytes of the asset |
+| `+0x28` | u32 | size - 4 | 6-byte-entry table: empty (same offset as `+0x24`) |
+| `+0x2C` | u32 | 0 | animated textures: none (`0x0E70`/`0x0E71`: the asset size, also empty) |
+
+Fixed layout of the body: mesh record at `+0x30` (`vertex_count 4,
+face_count 2, vertices +0x44 -> 0x74, faces +0x10 -> 0x40, part 0xFFFF,
+render flags 1`), the two 26-byte faces at `+0x40`, the four 6-byte vertices
+at `+0x74`, the bundle at `+0x8C`. The quad always lies in the XY plane
+(z = 0 for all 188 vertices), usually with its bottom edge near y = 0 so the
+sprite stands on its position; all vertex colours are white (`0x7FFF`) and
+the faces use texture 0 with UVs 0..4096 (in the six weapon balloons and
+three other quads the UVs are shifted or inset by 47-140 units).
+
+Textures: 34 x format 4 (256-colour, 512-byte palette), 8 x A3I5 (format 1),
+4 x direct colour (format 7, no palette), 1 x A5I3 (format 6); sizes 16x16
+to 64x128 / 128x64, and one 16x256. Texture flags are 3 (repeat S/T) except
+`0x116D` and `0x140B` (0).
+
+What they are and who loads them (USA addresses, current names):
+
+| assets | picture | loaded by |
+|---|---|---|
+| `0x0385`, `0x0FC9` | palm trees | `ShakeProp_Init` (`0x020332D8`, hub/course props rubbed with the stylus) via `ModelTrigger_LoadModel` |
+| `0x038A`, `0x0391`, `0x0392`, `0x0603` | snowy firs (`0x0392` with lights) | `ShakeProp_Init` |
+| `0x038B`, `0x038C`, `0x038D`, `0x038F`, `0x0390` | bush, fir, round leafy trees | `ShakeProp_Init` (`0x038C`, `0x0390` built as `movs`/`lsls` constants) |
+| `0x044C`, `0x0476`, `0x0605`, `0x061A` | lamp post, snowman, cactus, blue space tower | `ShakeProp_Init` |
+| `0x0387`, `0x047A`, `0x0870`, `0x0895`-`0x0898`, `0x044D`, `0x0475` | palm fronds, smiling ball, smoke puff, four flower clumps, fish, flame | `BillboardProp_Init` (`0x0202E274`): object type `0x2F`->`0x0895`, `0x30`->`0x0897`, `0x31`->`0x0896`, `0x32`->`0x0898`, `0x53`->`0x0870`, `0x5B`->`0x0475`, `0x8B`->`0x047A`, `0x8E`->`0x0387`, `0xBA`->`0x044D` |
+| `0x044D`, `0x047C` | two fish | `JumpingFish_LoadTexture` (`0x02022F8C`) |
+| `0x0475` | torch flame | `BlowOutTorch_Init` (ov01 `0x020E8F44`) |
+| `0x03CD`, `0x03CE`, `0x03CF`, `0x03D0`, `0x0432`, `0x140B` | blue, green, yellow, red, rainbow and "H" weapon balloons | `WeaponBalloon_Init` (`0x020218A8`; `0x140B` on one boss-scene path) |
+| `0x060B` | golden balloon | `GoldenBalloon_Init` (`0x02042C34`), `GoldenBalloonReveal_Init` (ov01 `0x020E7214`), `TouchBalloon_Init` (ov00 `0x020F1E58`) |
+| `0x0618` | banana in a bubble | `Banana_Init` (`0x0202B3FC`) |
+| `0x0DF0` | red balloon | `BattleLifeToken_Init` (ov00 `0x020E9AE0`) |
+| `0x0454` | ghost head | `WizpigGhostHead_Init` (ov00 `0x020E7FDC`) |
+| `0x0455`, `0x0456` | chain, chain with bell | `HangingBell_Init` (ov00 `0x020E7888`) |
+| `0x0E6B` | arrow sign | `TrackItem_Init` (`0x0202FE58`) |
+| `0x0E6F` | chequered sign | `TajRaceCheckpoint_Activate` (ov01 `0x020E37D0`) |
+| `0x113E` | snowball | `BreakableWall_Init` (ov03 `0x020ED880`) |
+| `0x116D` | ice shard | `IceBlock_Init` (ov03 `0x020EE048`) |
+| `0x117C` | spark | `WeaponExplosion_Init` (`0x02022ADC`) |
+| `0x140D`, `0x1419`, `0x141A` | three clouds | `WishSceneryCluster_Init` (ov00 `0x020F5EEC`), picked from an s16 table at ov00 `0x020F9290` |
+| `0x0E70`, `0x0E71` | gold car and gold plane icons | **nothing** (see below) |
+
+Checks: all 47 assets in USA and in EUR parse with `model()` to exactly
+their size -- header values as in the table, texture bundle ending exactly at
+`+0x24`, the single hash at `+0x24` equal to the texture's name hash, texel
+data exactly `width*height*bpp/8`, the palette hash matching the texture's
+(none for format 7), every face index inside the 4 vertices. 45 of the 47
+have a code loader found (literal or composed constant, or a data table);
+those 45 are all in level manifests, and `0x0E70`/`0x0E71` in none.
+
+Unused / odd:
+
+- **`0x0E70` and `0x0E71`** (a gold car, 32x32 direct colour, and a gold
+  plane, 32x32 A3I5, on the same 234x234-unit quad) are in no manifest and no
+  code. They are the only quads whose `+0x2C` holds the asset size instead of
+  0, and `0x0E70` is the only one stored without bit 15 in its asset-header
+  flags -- probably exported by a slightly different converter run. They look
+  like vehicle-selection or trophy icons that were dropped.
+- `BillboardProp_Init` has cases for object types `0x33` and `0x34` that load
+  assets **`0x089F` and `0x08A0`, which are not in `assets.bin`** at all;
+  the object factory never creates those two types (`Obj02F_Ctor` covers
+  `0x2F`-`0x32`, `0x53`, `0x8E`), so the cases are dead.
+- Two corrections for the model section, checked against all 411 current-
+  layout models (364 type `0x18`/`0x63` + these 47): `+0x00` is not always 1
+  -- it is 1 exactly when the model has a skeleton (410 of 411; `0x12F0` has 1
+  with 0 nodes); `+0x08` (u16) is the texture count of the embedded bundle
+  (all 411; the u16 at `+0x0A` is non-zero in 4 models, meaning unknown).
+
+`classify()` can drop the separate "gfx-block" class and accept type `0x00`
+in the model test (`+0x1C == 0x30` plus a plausible mesh count), so the
+extractor renders these through the normal model path.
+
+### Fonts (assets `0x005E`, `0x005F`, `0x0060`, `0x0F02`, `0x11F4`) -- documented
+
+Five of the "other" blobs are **glyph sheets**, the pixel data of the game's
+bitmap fonts. They have no header: the font descriptions live in the ARM9
+binary. `Font_Get(id)` (`0x02015578`) indexes a table of six pointers at
+`0x02093DC0` (USA) to 20-byte font records:
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | ptr | character code table: u16 UTF-16 codes, sorted (`Font_FindGlyph`, `0x02015588`, binary-searches it) |
+| `+0x04` | ptr | glyph table, parallel to the codes: `u16 cell, u16 advance` (advance in pixels; a space only moves the pen by it) |
+| `+0x08` | u16 | number of codes |
+| `+0x0A` | u16 | glyph-sheet asset ID (`TextSprite_DrawGlyph`, `0x020150B8`, `Asset_Get`s it per glyph) |
+| `+0x0C` | u16 | palette asset ID (`SpriteList_AddText`, `0x02014274`, loads it with `ObjPalette_LoadMain`) |
+| `+0x0E` | u16 | fallback character: `TextLayout_ReplaceMissingChars` (`0x02015ABC`) puts it in place of characters the font lacks |
+| `+0x10` | u8 | cell width in pixels |
+| `+0x11` | u8 | cell height = line height (`Text_GetHeight`) |
+| `+0x12` | u8 | 8x8 tiles per cell (= width/8 * height/8) |
+| `+0x13` | u8 | 0 |
+
+The glyph sheet is plain 4bpp 8x8 tile data (32 bytes a tile, low nibble =
+left pixel, colour 0 transparent); cell *n* starts at byte
+`n * tiles * 32` and its tiles are stored row by row. `TextSprite_DrawGlyph`
+ORs each tile into the text sprite's pixel buffer (`TextSprite_BlitGlyphTile`).
+
+| font id | record | sheet | palette | cell | codes | cells | fallback | used by levels |
+|---|---|---|---|---|---|---|---|---|
+| 0, 1 (same record) | `0x02093D84` | `0x005E` | `0x0062` | 8x8 | 396 | 341 | `?` | `ALWAYS_LOADED` |
+| 2 | `0x02093D98` | `0x005F` | `0x0063` | 16x16 | 395 | 329 | `■` U+25A0 | nearly all |
+| 3 | `0x02093D70` | `0x0F02` | `0x0F03` | 24x24 | 64 | 37 | space | front end, results |
+| 4 | `0x02093DAC` | `0x0060` | `0x0064` | 32x32 | 69 | 42 | `■` | races, battles, bosses, front end |
+| 5 | `0x02093D5C` | `0x11F4` | `0x11F5` | 16x16 | 395 | 329 | `■` | character select, front end, track editor, wishes |
+
+Fonts 0/1, 2 and 5 cover ASCII, Latin-1 accents, Œ/œ, punctuation and
+symbols (arrows, ★, ♪ ...), hiragana, katakana, full-width punctuation and a
+few private-use codes `U+E010`-`U+E0A0` (button icons). Lower case shares the
+upper-case cells in every font (all-caps fonts), and accented capitals share
+the cells of their lower-case forms. Fonts 3 and 4 are the big title fonts:
+A-Z, digits and a little punctuation only. Fonts 2 and 5 have the same
+character set with different artwork.
+
+Checks (USA): every sheet is an exact multiple of its cell size (10,912 =
+341 x 32; 42,112 = 329 x 128; 10,656 = 37 x 288; 21,504 = 42 x 512); every
+code table is sorted; every fallback character is in its own table; every
+cell of every sheet is referenced by some code, except as noted below; and
+the rendered cells match the code order (A-Z, digits, punctuation).
+
+Odd entries:
+
+- **Font 3 (`0x0F02`) maps the apostrophe to cell 38, but the sheet has only
+  37 cells**; its apostrophe is cell 36, which no code references. A `'`
+  drawn in this font would read 288 bytes from beyond the end of the sheet
+  (tentative: whether any string is ever drawn with font 3 and an apostrophe
+  is not checked). Font 4 has the same layout with `'` at 40, so the table
+  looks copied from it.
+- Font 4 maps the space to cell 42, one past its 42 cells -- harmless,
+  because spaces are never drawn.
+- The code tables of fonts 0/1 (three entries) and 2 and 5 (one each) end
+  with code `0xFFFF`, apparently padding.
+- EUR: `0x0F02` is larger (17,856 bytes = 62 cells), so the EUR 24-pixel font
+  has extra glyphs; the EUR font table was not checked.
+
+### Track-editor cell art (asset `0x0FB5`) -- documented
+
+A headerless **256x10 BGR555 bitmap** (5,120 bytes) holding 16 cells of
+16x10 pixels side by side. `TrackCanvas_Init` (`0x0205A008`) keeps a pointer
+to it; `TrackCanvas_DrawCell` (`0x0205A0DC`, ARM) draws cell `art` of the
+track editor's hexagonal grid (`TrackCanvas_CellToPixel`: x = col*16, +8 on
+odd rows; y = row*5) into the canvas bitmap: only pixels equal to `0x83FF`
+are painted, in the row's colour (from palette asset `0x0FA1`) with bit 15
+set; with alpha below 1.0 the colour is blended (`Color_Blend555`) with the
+pixel at the same place in **cell 15**. Pixels `0x001F` lie outside the hex.
+
+Cells 0-14 are a hexagon with one road shape each (the `0x83FF` pixels: the
+road pieces linking the hex edges), cell 15 is the bare shaded hexagon used
+only as the blend partner. `TrackLayout_MakeThumbnail` (ov02 `0x020F6DDC`)
+draws a whole course this way for the saved-track thumbnails. Pixel census:
+896 x `0x001F`, 476 x `0x83FF`, the rest five shades of the hex body.
+Loaded by `Front_end_car`, the track editor, the wish menus and the wish races.
+
+### Other former "other" entries
+
+- **`0x0D1A`/`0x1196`, `0x0F5A`, `0x0F7F`**: cutscene animations, now
+  documented in "Cutscene animations" (independent check here: all four parse
+  to their exact size with that header; `CutIntro_Run` `0x020E3724` and
+  `CutCredits_Run` `0x020E6248` each play a one-entry list, `[0x0D1A]` /
+  `[0x1196]`, through `CutsceneScene_UpdateInput`; `CutFinalCutscene_Run`
+  `0x020E3FB4` plays `[0x0F5A, 0x0F7F]`; `Cutscene_GetAssetScale`
+  `0x020E2550` doubles the playback speed of `0x0F5A` only).
+- **`0x10C9`-`0x1117`**: older ghost recordings, documented in "Unused older
+  ghost recordings".
+- **`0x084C`**: an **8bpp tile set** (`u32 5` + 5 x 64 bytes; `classify()`
+  now files it as such): tile 0 empty, tile 1 a diagonal corner, tile 2 a top
+  edge, tile 3 a left edge, tile 4 solid, using only colours 0-2. With
+  `0x084A` (10 metatiles, 32-byte form, using h/v-flipped copies of those
+  tiles) and `0x084B` (8x6 tilemap) it forms a full screen with one large
+  rounded panel. All three are listed by every hub manifest, `Taj_tent` and
+  `LEVEL_DWC_TEST`, but **no code or data in ARM9 or any overlay references
+  `0x084A`, `0x084B` or `0x084C`** (no literal, composed constant or table
+  entry; the BG table does not list them), so the panel looks like a dropped
+  hub sub-screen background; its palette is unknown.
+- **`0x08D8`**: the headerless 512-byte banner-icon bitmap (see
+  "`game/2264.bin`"); `Assets.get()` misreads its first 8 bytes as a header,
+  so `classify()` should special-case `0x08D8`/`0x08D9`.
+
+After this, no type-`0x00` asset remains unidentified.
+
 Type `0x0C` -- **texture bundle** (confirmed from code and data). Parsed
 by `TextureBundle_Register` (`0x02016900`), which registers every texture
 (`Texture_Register`, a hash table at `0x020ADDE0` with room for 270) and
@@ -755,9 +965,11 @@ model code: `Model_GetMeshes` etc. in `config/usa/names_arm9.txt`; parser
 
 | offset | type | meaning |
 |---|---|---|
-| `+0x00` | u16 | 1 |
+| `+0x00` | u16 | 1 for skinned models, 0 for rigid ones (410 of 411 models) |
 | `+0x02` | u16 | skeleton node count (0 = rigid model) |
 | `+0x04` | u16 | mesh count |
+| `+0x08` | u16 | texture count |
+| `+0x0A` | u16 | unknown |
 | `+0x0C` | u16 | animated-texture count (entries at `+0x2C`) |
 | `+0x1C` | u32 | offset of the mesh records (always `0x30`) |
 | `+0x20` | u32 | offset of the embedded texture bundle (same layout as type `0x0C`) |

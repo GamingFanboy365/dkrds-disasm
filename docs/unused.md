@@ -158,6 +158,21 @@ later replaced.
 - **Missing model**: the "Wizpig defeated" shot `0x0E17` places static
   model `0x0E14`, which is in neither the USA nor the EUR archive.
 
+### Billboards, fonts and backgrounds (see `formats.md`)
+
+- **Gold car and gold plane** billboard quads `0x0E70` / `0x0E71`: in no
+  manifest and referenced by no code.
+- **Rounded-panel background** `0x084A`-`0x084C` (metatiles, tilemap,
+  8bpp tiles): every hub manifest, `Taj_tent` and `LEVEL_DWC_TEST` load
+  it, but no code or table refers to it; its palette is unknown.
+- **Two flower sprites that do not exist**: `BillboardProp_Init` has
+  cases for object types `0x33`/`0x34` that load assets `0x089F` and
+  `0x08A0`, which are missing from `assets.bin`; nothing creates those
+  types.
+- **Font 3 apostrophe**: font `0x0F02` maps `'` to cell 38, but the USA
+  sheet has 37 cells; the apostrophe artwork in cell 36 is never used
+  (latent bug; the EUR sheet has 62 cells).
+
 ## Unused language tables
 
 The ARM9 binary of **both** versions lists six text tables (see
