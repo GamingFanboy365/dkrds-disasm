@@ -4769,7 +4769,7 @@ DWCi_ANIMElInitEx: @ 0x02118830
 	adds r4, r0, #0
 	movs r0, #0xc
 	movs r1, #4
-	bl ov05_func_0212b370
+	bl DWCi_HEAPlAllocEx
 	ldr r1, ov05_data_021188b4 @ =0x02146f24
 	str r0, [r1]
 	strb r4, [r0, #8]
@@ -5352,7 +5352,7 @@ DWCi_BTNlInit: @ 0x02118c78
 	ldrb r7, [r0, r4]
 	movs r0, #0x1c
 	movs r1, #4
-	bl ov05_func_0212b370
+	bl DWCi_HEAPlAllocEx
 	ldr r1, ov05_data_02118d14 @ =0x02146f28
 	str r0, [r1]
 	movs r1, #1
@@ -5438,7 +5438,7 @@ DWCi_COMMENTlDelete: @ 0x02118d20
 	pop {pc}
 .Lov05_02118d32:
 	movs r0, #1
-	bl ov05_func_0212acd4
+	bl DWCi_FNTlDeleteBgLcd
 	movs r1, #0
 	ldr r0, ov05_data_02118d44 @ =0x02146f2c
 	strb r1, [r0]
@@ -5492,7 +5492,7 @@ DWCi_COMMENTlDispEx: @ 0x02118d48
 	ldrh r1, [r3]
 	ldrh r2, [r3, #2]
 	ldrh r3, [r3, #4]
-	bl ov05_func_0212abec
+	bl DWCi_FNTlDrawRect
 	adds r0, r4, #0
 	bl DWCi_FNTlRenewBg
 	movs r0, #1
@@ -5566,7 +5566,7 @@ DWCi_CMNlMsgNameDraw: @ 0x02118df8
 	ldrh r1, [r3]
 	ldrh r2, [r3, #2]
 	ldrh r3, [r3, #4]
-	bl ov05_func_0212abec
+	bl DWCi_FNTlDrawRect
 	bl DWCi_Language
 	adds r5, r0, #0
 	bl DWCi_Language
@@ -5582,7 +5582,7 @@ DWCi_CMNlMsgNameDraw: @ 0x02118df8
 	ldr r2, ov05_data_02118e74 @ =0x0213e346
 	ldrh r2, [r2, r3]
 	movs r3, #2
-	bl DWCi_FNTlDeleteBgLcd
+	bl DWCi_FNTlDraw
 	adds r0, r4, #0
 	bl DWCi_FNTlRenewBg
 	add sp, #0x10
@@ -5624,7 +5624,7 @@ DWCi_CMNlMsgDraw: @ 0x02118e78
 	ldrh r1, [r3]
 	ldrh r2, [r3, #2]
 	ldrh r3, [r3, #4]
-	bl ov05_func_0212abec
+	bl DWCi_FNTlDrawRect
 	adds r0, r5, #0
 	bl DWCi_FNTlRenewBg
 	add sp, #0x14
@@ -5905,7 +5905,7 @@ DWCi_FOCUSlInit: @ 0x021190c8
 	sub sp, #4
 	movs r0, #0x10
 	movs r1, #4
-	bl ov05_func_0212b370
+	bl DWCi_HEAPlAllocEx
 	ldr r1, ov05_data_021190dc @ =0x02146f70
 	str r0, [r1]
 	add sp, #4
@@ -6006,7 +6006,7 @@ DWCi_HLlInit: @ 0x02119188
 	sub sp, #4
 	movs r0, #0xc0
 	movs r1, #4
-	bl DWCi_HEAPlAllocEx
+	bl DWCi_HEAPlAlloc
 	ldr r1, ov05_data_021191cc @ =0x02146f74
 	str r0, [r1]
 	ldr r0, ov05_data_021191d0 @ =0x02141cbc
@@ -6153,7 +6153,7 @@ DWCi_ICONlInit: @ 0x021192a0
 	bne .Lov05_02119310
 	movs r0, #0xc
 	movs r1, #4
-	bl DWCi_HEAPlAllocEx
+	bl DWCi_HEAPlAlloc
 	ldr r1, ov05_data_02119314 @ =0x02146f78
 	str r0, [r1]
 	strb r4, [r0, #8]

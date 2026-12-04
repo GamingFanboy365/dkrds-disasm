@@ -61,7 +61,7 @@ sceneoptmovdisc_endScene1: @ 0x0211dc4c
 	cmp r0, #0
 	bne .Lov05_0211dc8c
 	movs r0, #0
-	bl ov05_func_0212acd4
+	bl DWCi_FNTlDeleteBgLcd
 	bl DWCi_COMMENTlDelete
 	movs r0, #1
 	adds r1, r0, #0
@@ -78,7 +78,7 @@ sceneoptmovdisc_endScene1: @ 0x0211dc4c
 	add sp, #4
 	pop {pc}
 ov05_data_0211dc90: @ 0x0211dc90
-	.word ov05_func_0211d3b8
+	.word DWCi_SceneOptMenu
 
 	thumb_func_start sceneoptmovdisc_endScene
 sceneoptmovdisc_endScene: @ 0x0211dc94
@@ -235,7 +235,7 @@ sceneoptmovfail_endScene2: @ 0x0211dd9c
 	cmp r0, #0
 	beq .Lov05_0211de06
 	movs r0, #0
-	bl ov05_func_0212acd4
+	bl DWCi_FNTlDeleteBgLcd
 	ldr r0, ov05_data_0211de0c @ =0x02146fec
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -272,7 +272,7 @@ sceneoptmovfail_endScene2: @ 0x0211dd9c
 ov05_data_0211de0c: @ 0x0211de0c
 	.word 0x02146fec
 ov05_data_0211de10: @ 0x0211de10
-	.word ov05_func_0211d3b8
+	.word DWCi_SceneOptMenu
 ov05_data_0211de14: @ 0x0211de14
 	.word DWCi_SceneOptMovWait
 
@@ -571,7 +571,7 @@ sceneoptmovuser_endScene2: @ 0x0211e030
 	beq .Lov05_0211e0a8
 .Lov05_0211e04c:
 	movs r0, #0
-	bl ov05_func_0212acd4
+	bl DWCi_FNTlDeleteBgLcd
 	movs r0, #0
 	movs r1, #0x15
 	bl DWCi_GXlInvisible
@@ -620,7 +620,7 @@ ov05_data_0211e0b0: @ 0x0211e0b0
 ov05_data_0211e0b4: @ 0x0211e0b4
 	.word DWCi_SceneOptMovFailure
 ov05_data_0211e0b8: @ 0x0211e0b8
-	.word ov05_func_0211d3b8
+	.word DWCi_SceneOptMenu
 ov05_data_0211e0bc: @ 0x0211e0bc
 	.word DWCi_SceneOptMovComm
 
@@ -855,8 +855,8 @@ ov05_data_0211e270: @ 0x0211e270
 ov05_data_0211e274: @ 0x0211e274
 	.word 0x0400000c
 
-	thumb_func_start ov05_func_0211e278
-ov05_func_0211e278: @ 0x0211e278
+	thumb_func_start DWCi_SceneOptMovUser
+DWCi_SceneOptMovUser: @ 0x0211e278
 	push {r4, r5, lr}
 	sub sp, #0x2c
 	bl DWCi_MOVlGetChild
@@ -895,7 +895,7 @@ ov05_func_0211e278: @ 0x0211e278
 	adds r0, r4, #0
 	ldrh r3, [r3, #4]
 	subs r3, r3, r1
-	bl ov05_func_0212abec
+	bl DWCi_FNTlDrawRect
 	adds r0, r4, #0
 	bl DWCi_FNTlRenewBg
 	ldr r0, ov05_data_0211e2f8 @ =0x0211e025
@@ -977,7 +977,7 @@ sceneoptmovwait_endScene2: @ 0x0211e33c
 .Lov05_0211e374:
 	bl DWCi_ANIMElEnd
 	movs r0, #0
-	bl ov05_func_0212acd4
+	bl DWCi_FNTlDeleteBgLcd
 	ldr r0, ov05_data_0211e3dc @ =0x02146ff8
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -1023,11 +1023,11 @@ sceneoptmovwait_endScene2: @ 0x0211e33c
 ov05_data_0211e3dc: @ 0x0211e3dc
 	.word 0x02146ff8
 ov05_data_0211e3e0: @ 0x0211e3e0
-	.word ov05_func_0211d3b8
+	.word DWCi_SceneOptMenu
 ov05_data_0211e3e4: @ 0x0211e3e4
 	.word DWCi_SceneOptMovFailure
 ov05_data_0211e3e8: @ 0x0211e3e8
-	.word ov05_func_0211e278
+	.word DWCi_SceneOptMovUser
 
 	thumb_func_start sceneoptmovwait_endScene1
 sceneoptmovwait_endScene1: @ 0x0211e3ec
@@ -1431,7 +1431,7 @@ scenesetaossbut_endScene2: @ 0x0211e6bc
 	bl DWCi_AOSSlEnd
 	bl DWCi_ANIMElEnd
 	movs r0, #0
-	bl ov05_func_0212acd4
+	bl DWCi_FNTlDeleteBgLcd
 	ldr r0, ov05_data_0211e748 @ =0x02146ffc
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -1467,9 +1467,9 @@ scenesetaossbut_endScene2: @ 0x0211e6bc
 ov05_data_0211e748: @ 0x0211e748
 	.word 0x02146ffc
 ov05_data_0211e74c: @ 0x0211e74c
-	.word ov05_func_021248d0
+	.word DWCi_SceneSetSelectWay
 ov05_data_0211e750: @ 0x0211e750
-	.word ov05_func_0211eba0
+	.word DWCi_SceneSetAossComplete
 
 	thumb_func_start scenesetaossbut_endScene1
 scenesetaossbut_endScene1: @ 0x0211e754
@@ -1850,8 +1850,8 @@ ov05_data_0211ea4c: @ 0x0211ea4c
 ov05_data_0211ea50: @ 0x0211ea50
 	.word 0x00008000
 
-	thumb_func_start ov05_func_0211ea54
-ov05_func_0211ea54: @ 0x0211ea54
+	thumb_func_start scenesetaosscom_wait
+scenesetaosscom_wait: @ 0x0211ea54
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_0211ea70 @ =0x02147008
@@ -1869,10 +1869,10 @@ ov05_func_0211ea54: @ 0x0211ea54
 ov05_data_0211ea70: @ 0x0211ea70
 	.word 0x02147008
 ov05_data_0211ea74: @ 0x0211ea74
-	.word ov05_func_0211eac8
+	.word scenesetaosscom_endScene
 
-	thumb_func_start ov05_func_0211ea78
-ov05_func_0211ea78: @ 0x0211ea78
+	thumb_func_start scenesetaosscom_endScene1
+scenesetaosscom_endScene1: @ 0x0211ea78
 	push {lr}
 	sub sp, #4
 	movs r0, #1
@@ -1884,7 +1884,7 @@ ov05_func_0211ea78: @ 0x0211ea78
 	cmp r0, #0
 	bne .Lov05_0211eac0
 	movs r0, #0
-	bl ov05_func_0212acd4
+	bl DWCi_FNTlDeleteBgLcd
 	bl DWCi_COMMENTlDelete
 	movs r0, #1
 	adds r1, r0, #0
@@ -1906,8 +1906,8 @@ ov05_func_0211ea78: @ 0x0211ea78
 ov05_data_0211eac4: @ 0x0211eac4
 	.word DWCi_SceneSetTestConfirm
 
-	thumb_func_start ov05_func_0211eac8
-ov05_func_0211eac8: @ 0x0211eac8
+	thumb_func_start scenesetaosscom_endScene
+scenesetaosscom_endScene: @ 0x0211eac8
 	push {lr}
 	sub sp, #4
 	movs r0, #3
@@ -1926,24 +1926,24 @@ ov05_func_0211eac8: @ 0x0211eac8
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_0211eaf0: @ 0x0211eaf0
-	.word ov05_func_0211ea78
+	.word scenesetaosscom_endScene1
 
-	thumb_func_start ov05_func_0211eaf4
-ov05_func_0211eaf4: @ 0x0211eaf4
+	thumb_func_start scenesetaosscom_draw
+scenesetaosscom_draw: @ 0x0211eaf4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0211eaf8
-ov05_func_0211eaf8: @ 0x0211eaf8
+	thumb_func_start scenesetaosscom_procScene
+scenesetaosscom_procScene: @ 0x0211eaf8
 	push {lr}
 	sub sp, #4
-	bl ov05_func_0211ea54
-	bl ov05_func_0211eaf4
+	bl scenesetaosscom_wait
+	bl scenesetaosscom_draw
 	add sp, #4
 	pop {pc}
 
-	thumb_func_start ov05_func_0211eb08
-ov05_func_0211eb08: @ 0x0211eb08
+	thumb_func_start scenesetaosscom_procInit1
+scenesetaosscom_procInit1: @ 0x0211eb08
 	push {lr}
 	sub sp, #4
 	movs r0, #0
@@ -1956,10 +1956,10 @@ ov05_func_0211eb08: @ 0x0211eb08
 	add sp, #4
 	pop {pc}
 ov05_data_0211eb20: @ 0x0211eb20
-	.word ov05_func_0211eaf8
+	.word scenesetaosscom_procScene
 
-	thumb_func_start ov05_func_0211eb24
-ov05_func_0211eb24: @ 0x0211eb24
+	thumb_func_start scenesetaosscom_procInit
+scenesetaosscom_procInit: @ 0x0211eb24
 	push {lr}
 	sub sp, #4
 	movs r0, #2
@@ -1976,10 +1976,10 @@ ov05_func_0211eb24: @ 0x0211eb24
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_0211eb48: @ 0x0211eb48
-	.word ov05_func_0211eb08
+	.word scenesetaosscom_procInit1
 
-	thumb_func_start ov05_func_0211eb4c
-ov05_func_0211eb4c: @ 0x0211eb4c
+	thumb_func_start scenesetaosscom_initGraphics
+scenesetaosscom_initGraphics: @ 0x0211eb4c
 	push {lr}
 	sub sp, #4
 	ldr r0, ov05_data_0211eb88 @ =0x0214229c
@@ -2022,14 +2022,14 @@ ov05_data_0211eb98: @ 0x0211eb98
 ov05_data_0211eb9c: @ 0x0211eb9c
 	.word 0x0400000c
 
-	thumb_func_start ov05_func_0211eba0
-ov05_func_0211eba0: @ 0x0211eba0
+	thumb_func_start DWCi_SceneSetAossComplete
+DWCi_SceneSetAossComplete: @ 0x0211eba0
 	push {lr}
 	sub sp, #4
 	movs r1, #0
 	ldr r0, ov05_data_0211ebc8 @ =0x02147008
 	strb r1, [r0]
-	bl ov05_func_0211eb4c
+	bl scenesetaosscom_initGraphics
 	bl DWCi_HLlLoadSet
 	movs r0, #0x23
 	bl DWCi_CMNlMsgDraw
@@ -2042,7 +2042,7 @@ ov05_func_0211eba0: @ 0x0211eba0
 ov05_data_0211ebc8: @ 0x0211ebc8
 	.word 0x02147008
 ov05_data_0211ebcc: @ 0x0211ebcc
-	.word ov05_func_0211eb24
+	.word scenesetaosscom_procInit
 
 	thumb_func_start scenesetaplist_procError1
 scenesetaplist_procError1: @ 0x0211ebd0
@@ -2970,13 +2970,13 @@ ov05_data_0211f2e8: @ 0x0211f2e8
 ov05_data_0211f2ec: @ 0x0211f2ec
 	.word 0x04000018
 ov05_data_0211f2f0: @ 0x0211f2f0
-	.word ov05_func_021248d0
+	.word DWCi_SceneSetSelectWay
 ov05_data_0211f2f4: @ 0x0211f2f4
 	.word 0x0214700c
 ov05_data_0211f2f8: @ 0x0211f2f8
 	.word DWCi_SceneSetSearch
 ov05_data_0211f2fc: @ 0x0211f2fc
-	.word ov05_func_02120240
+	.word DWCi_SceneSetEdit32
 ov05_data_0211f300: @ 0x0211f300
 	.word DWCi_SceneSetTestConfirm
 
@@ -3962,13 +3962,13 @@ ov05_data_0211faa8: @ 0x0211faa8
 ov05_data_0211faac: @ 0x0211faac
 	.word 0x0400000e
 
-	thumb_func_start ov05_func_0211fab0
-ov05_func_0211fab0: @ 0x0211fab0
+	thumb_func_start DWCi_SceneSetApList
+DWCi_SceneSetApList: @ 0x0211fab0
 	push {lr}
 	sub sp, #4
 	movs r0, #0x5c
 	movs r1, #4
-	bl ov05_func_0212b370
+	bl DWCi_HEAPlAllocEx
 	ldr r1, ov05_data_0211fb3c @ =0x02147014
 	str r0, [r1]
 	add r0, sp, #0
@@ -4409,7 +4409,7 @@ drawSsid: @ 0x0211fd94
 	ldrh r1, [r6]
 	ldrh r2, [r6, #2]
 	ldrh r3, [r6, #4]
-	bl ov05_func_0212abec
+	bl DWCi_FNTlDrawRect
 	adds3 r4, r4, 1
 	adds3 r5, r5, 1
 	cmp r4, #0x20
@@ -4444,7 +4444,7 @@ scenesetedit32_endScene3: @ 0x0211fe3c
 	ldr r0, [r0, #4]
 	bl DWCi_OBJlDelete
 	movs r0, #0
-	bl ov05_func_0212acd4
+	bl DWCi_FNTlDeleteBgLcd
 	ldr r0, ov05_data_0211fedc @ =0x021422c8
 	ldr r1, ov05_data_0211fee0 @ =0x020718f5
 	bl DWCi_CMNlLoadResource
@@ -4509,7 +4509,7 @@ ov05_data_0211fee0: @ 0x0211fee0
 ov05_data_0211fee4: @ 0x0211fee4
 	.word ov05_func_0212288c
 ov05_data_0211fee8: @ 0x0211fee8
-	.word ov05_func_0211fab0
+	.word DWCi_SceneSetApList
 ov05_data_0211feec: @ 0x0211feec
 	.word DWCi_SceneSetTestConfirm
 
@@ -4937,8 +4937,8 @@ ov05_data_02120238: @ 0x02120238
 ov05_data_0212023c: @ 0x0212023c
 	.word 0x0400000c
 
-	thumb_func_start ov05_func_02120240
-ov05_func_02120240: @ 0x02120240
+	thumb_func_start DWCi_SceneSetEdit32
+DWCi_SceneSetEdit32: @ 0x02120240
 	push {lr}
 	sub sp, #0xc
 	ldr r1, ov05_data_021202f8 @ =0x0213e8ac
@@ -4949,7 +4949,7 @@ ov05_func_02120240: @ 0x02120240
 	strb r1, [r0, #1]
 	movs r0, #0x2c
 	movs r1, #4
-	bl ov05_func_0212b370
+	bl DWCi_HEAPlAllocEx
 	ldr r1, ov05_data_021202fc @ =0x02147018
 	str r0, [r1]
 	add r0, sp, #4
@@ -5416,7 +5416,7 @@ sceneseteditadd_drawAddress: @ 0x0212057c
 	ldr r0, [r0]
 	ldrh r2, [r6, #2]
 	ldrh r3, [r6, #4]
-	bl ov05_func_0212abec
+	bl DWCi_FNTlDrawRect
 	adds3 r4, r4, 1
 	adds3 r5, r5, 1
 	cmp r5, #0xc
@@ -5448,7 +5448,7 @@ sceneseteditadd_endScene3: @ 0x02120604
 	ldr r0, [r0, #4]
 	bl DWCi_OBJlDelete
 	movs r0, #0
-	bl ov05_func_0212acd4
+	bl DWCi_FNTlDeleteBgLcd
 	ldr r0, ov05_data_0212066c @ =0x02142338
 	ldr r1, ov05_data_02120670 @ =0x020718f5
 	bl DWCi_CMNlLoadResource
@@ -6064,8 +6064,8 @@ ov05_data_02120ae4: @ 0x02120ae4
 ov05_data_02120ae8: @ 0x02120ae8
 	.word 0x0400000c
 
-	thumb_func_start ov05_func_02120aec
-ov05_func_02120aec: @ 0x02120aec
+	thumb_func_start DWCi_SceneSetEditAddress
+DWCi_SceneSetEditAddress: @ 0x02120aec
 	push {r4, lr}
 	sub sp, #0x20
 	ldr r3, ov05_data_02120bc8 @ =0x0213e8fc
@@ -6090,7 +6090,7 @@ ov05_func_02120aec: @ 0x02120aec
 	strb r1, [r0, #4]
 	movs r0, #0x18
 	movs r1, #4
-	bl ov05_func_0212b370
+	bl DWCi_HEAPlAllocEx
 	ldr r1, ov05_data_02120bd0 @ =0x0214701c
 	str r0, [r1]
 	add r0, sp, #8
@@ -6205,7 +6205,7 @@ sceneseterror_endScene2: @ 0x02120bf0
 	cmp r0, #0
 	beq .Lov05_02120c66
 	movs r0, #0
-	bl ov05_func_0212acd4
+	bl DWCi_FNTlDeleteBgLcd
 	bl DWCi_COMMENTlDelete
 	movs r0, #1
 	adds r1, r0, #0
@@ -6242,7 +6242,7 @@ sceneseterror_endScene2: @ 0x02120bf0
 	pop {pc}
 	.byte 0xc0, 0x46
 ov05_data_02120c6c: @ 0x02120c6c
-	.word ov05_func_021243b4
+	.word DWCi_SceneSetSelectAp
 ov05_data_02120c70: @ 0x02120c70
 	.word ov05_func_0212288c
 
@@ -6670,7 +6670,7 @@ drawMessage: @ 0x02120d90
 	ldrh r1, [r3]
 	ldrh r2, [r3, #2]
 	ldrh r3, [r3, #4]
-	bl ov05_func_0212abec
+	bl DWCi_FNTlDrawRect
 	adds r0, r4, #0
 	bl DWCi_FNTlRenewBg
 	add sp, #0x28

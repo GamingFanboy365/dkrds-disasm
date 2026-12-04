@@ -275,7 +275,7 @@ DWCi_SBlInit: @ 0x02125e60
 	adds r4, r3, #0
 	movs r0, #0x20
 	movs r1, #4
-	bl ov05_func_0212b370
+	bl DWCi_HEAPlAllocEx
 	ldr r2, ov05_data_02125edc @ =0x02147088
 	str r0, [r2]
 	strb r5, [r0, #0x1b]
@@ -784,7 +784,7 @@ DWCi_SEARCHlInit: @ 0x02126230
 	bne .Lov05_02126248
 	ldr r0, ov05_data_02126250 @ =0x00001e60
 	movs r1, #0x20
-	bl ov05_func_0212b370
+	bl DWCi_HEAPlAllocEx
 	ldr r1, ov05_data_0212624c @ =0x0214708c
 	str r0, [r1]
 .Lov05_02126248:
@@ -958,7 +958,7 @@ write: @ 0x021262bc
 	cmp r6, #4
 	blt .Lov05_02126356
 	movs r1, #0x20
-	bl DWCi_HEAPlAllocEx
+	bl DWCi_HEAPlAlloc
 	adds r2, r0, #0
 	str r2, [sp]
 	ldr r0, ov05_data_0212639c @ =0x02147090
@@ -1963,7 +1963,7 @@ DWCi_SETTIGNlInit: @ 0x02126adc
 	sub sp, #4
 	ldr r0, ov05_data_02126b04 @ =0x000006f8
 	movs r1, #0x20
-	bl DWCi_HEAPlAllocEx
+	bl DWCi_HEAPlAlloc
 	ldr r1, ov05_data_02126b08 @ =0x02147090
 	str r0, [r1]
 	ldr r1, ov05_data_02126b0c @ =0x000004f8
@@ -2071,7 +2071,7 @@ DWCi_SNDlInit: @ 0x02126b94
 	sub sp, #4
 	movs r0, #0x9c
 	movs r1, #4
-	bl DWCi_HEAPlAllocEx
+	bl DWCi_HEAPlAlloc
 	ldr r1, ov05_data_02126bf0 @ =0x02147094
 	str r0, [r1]
 	ldr r0, ov05_data_02126bf4 @ =0x02142730
@@ -3042,7 +3042,7 @@ DWCi_STEPlBegin: @ 0x021272f4
 	str r0, [sp]
 	movs r0, #0x1c
 	movs r1, #4
-	bl ov05_func_0212b370
+	bl DWCi_HEAPlAllocEx
 	ldr r1, ov05_data_021273a8 @ =0x0214709c
 	str r0, [r1]
 	movs r0, #0
@@ -3697,7 +3697,7 @@ DWCi_USBAPlBegin: @ 0x021277d8
 	adds r4, r0, #0
 	ldr r0, ov05_data_021278a8 @ =0x00001ba0
 	movs r1, #0x20
-	bl ov05_func_0212b370
+	bl DWCi_HEAPlAllocEx
 	ldr r2, ov05_data_021278ac @ =0x021470a0
 	str r0, [r2]
 	ldr r1, ov05_data_021278b0 @ =0x00001370
@@ -4558,7 +4558,7 @@ DWCi_WINlInitEx: @ 0x02127e38
 	str r0, [sp, #0x18]
 	movs r0, #0x20
 	movs r1, #4
-	bl ov05_func_0212b370
+	bl DWCi_HEAPlAllocEx
 	ldr r2, ov05_data_02128020 @ =0x021470a4
 	str r0, [r2]
 	ldr r1, [sp, #0x10]
@@ -4686,7 +4686,7 @@ DWCi_WINlInitEx: @ 0x02127e38
 	adds r2, r1, #0
 	ldr r3, ov05_data_0212803c @ =0x0213ed30
 	ldrh r3, [r3, r4]
-	bl ov05_func_0212abec
+	bl DWCi_FNTlDrawRect
 	ldr r0, ov05_data_02128020 @ =0x021470a4
 	ldr r3, [r0]
 	movs r2, #0

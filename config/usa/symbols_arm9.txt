@@ -4659,8 +4659,8 @@ func_0206be94 0x0206be94 thumb
 func_0206c034 0x0206c034 thumb
 func_0206c110 0x0206c110 thumb
 func_0206c124 0x0206c124 thumb
-func_0206c218 0x0206c218 thumb
-func_0206c294 0x0206c294 thumb
+NNSi_G2dTextCanvasDrawTextRect 0x0206c218 thumb
+NNSi_G2dTextCanvasDrawText 0x0206c294 thumb
 func_0206c31c 0x0206c31c thumb
 func_0206c3c4 0x0206c3c4 thumb
 func_0206c424 0x0206c424 thumb

@@ -4680,8 +4680,8 @@ func_0206d584 0x0206d584 thumb
 func_0206d724 0x0206d724 thumb
 func_0206d800 0x0206d800 thumb
 func_0206d814 0x0206d814 thumb
-func_0206d908 0x0206d908 thumb
-func_0206d984 0x0206d984 thumb
+NNSi_G2dTextCanvasDrawTextRect 0x0206d908 thumb
+NNSi_G2dTextCanvasDrawText 0x0206d984 thumb
 func_0206da0c 0x0206da0c thumb
 func_0206dab4 0x0206dab4 thumb
 func_0206db14 0x0206db14 thumb

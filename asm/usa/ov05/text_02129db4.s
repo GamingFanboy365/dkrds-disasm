@@ -438,7 +438,7 @@ DWCi_ARClReadEx: @ 0x0212a0a8
 .Lov05_0212a0f6:
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl DWCi_HEAPlAllocEx
+	bl DWCi_HEAPlAlloc
 	adds r1, r0, #0
 	str r1, [sp]
 	add r0, sp, #4
@@ -460,7 +460,7 @@ DWCi_ARClReadEx: @ 0x0212a0a8
 	str r0, [r5]
 .Lov05_0212a126:
 	adds r1, r7, #0
-	bl DWCi_HEAPlAllocEx
+	bl DWCi_HEAPlAlloc
 	adds r4, r0, #0
 	ldr r0, [sp]
 	adds r1, r4, #0
@@ -603,7 +603,7 @@ DWCi_ARClInit: @ 0x0212a22c
 	sub sp, #0xe8
 	movs r0, #0xe8
 	movs r1, #4
-	bl ov05_func_0212b370
+	bl DWCi_HEAPlAllocEx
 	ldr r1, ov05_data_0212a324 @ =0x021470d0
 	str r0, [r1]
 	add r0, sp, #0x20
@@ -678,7 +678,7 @@ DWCi_ARClInit: @ 0x0212a22c
 	bl FS_LoadArchiveTables
 	adds r4, r0, #0
 	movs r1, #4
-	bl DWCi_HEAPlAllocEx
+	bl DWCi_HEAPlAlloc
 	ldr r1, ov05_data_0212a324 @ =0x021470d0
 	ldr r2, [r1]
 	str r0, [r2]
@@ -1254,7 +1254,7 @@ DWCi_CELLlInit: @ 0x0212a704
 	sub sp, #4
 	ldr r0, ov05_data_0212a784 @ =0x00000450
 	movs r1, #4
-	bl ov05_func_0212b370
+	bl DWCi_HEAPlAllocEx
 	ldr r4, ov05_data_0212a788 @ =0x021470d4
 	str r0, [r4]
 	movs r6, #0
@@ -1541,7 +1541,7 @@ DWCi_QUElForm: @ 0x0212a928
 	lsls r0, r0, #2
 	adds r0, #8
 	movs r1, #4
-	bl DWCi_HEAPlAllocEx
+	bl DWCi_HEAPlAlloc
 	adds r1, r4, #1
 	strh r1, [r0]
 	movs r1, #0
@@ -1816,7 +1816,7 @@ DWCi_EFFlInit: @ 0x0212ab20
 	sub sp, #4
 	movs r0, #0x18
 	movs r1, #4
-	bl ov05_func_0212b370
+	bl DWCi_HEAPlAllocEx
 	ldr r1, ov05_data_0212ab48 @ =0x021470e0
 	str r0, [r1]
 	ldr r0, ov05_data_0212ab4c @ =0x04000050
@@ -1917,8 +1917,8 @@ DWCi_FNTlClear: @ 0x0212abe0
 	add sp, #4
 	pop {pc}
 
-	thumb_func_start ov05_func_0212abec
-ov05_func_0212abec: @ 0x0212abec
+	thumb_func_start DWCi_FNTlDrawRect
+DWCi_FNTlDrawRect: @ 0x0212abec
 	push {r4, lr}
 	sub sp, #0x10
 	ldr r4, [sp, #0x18]
@@ -1930,7 +1930,7 @@ ov05_func_0212abec: @ 0x0212abec
 	ldr r4, [sp, #0x24]
 	str r4, [sp, #0xc]
 	adds r0, #0x20
-	bl func_0206c218
+	bl NNSi_G2dTextCanvasDrawTextRect
 	add sp, #0x10
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -2030,8 +2030,8 @@ DWCi_FNTlDrawCharEx: @ 0x0212ac90
 ov05_data_0212acb8: @ 0x0212acb8
 	.word 0x021470e4
 
-	thumb_func_start DWCi_FNTlDeleteBgLcd
-DWCi_FNTlDeleteBgLcd: @ 0x0212acbc
+	thumb_func_start DWCi_FNTlDraw
+DWCi_FNTlDraw: @ 0x0212acbc
 	push {r4, lr}
 	sub sp, #8
 	ldr r4, [sp, #0x10]
@@ -2039,13 +2039,13 @@ DWCi_FNTlDeleteBgLcd: @ 0x0212acbc
 	ldr r4, [sp, #0x14]
 	str r4, [sp, #4]
 	adds r0, #0x20
-	bl func_0206c294
+	bl NNSi_G2dTextCanvasDrawText
 	add sp, #8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov05_func_0212acd4
-ov05_func_0212acd4: @ 0x0212acd4
+	thumb_func_start DWCi_FNTlDeleteBgLcd
+DWCi_FNTlDeleteBgLcd: @ 0x0212acd4
 	ldr r1, ov05_data_0212ace8 @ =0x021470e4
 	ldr r2, [r1]
 	ldr r1, ov05_data_0212acec @ =0x00000718
@@ -2203,7 +2203,7 @@ DWCi_FNTlFormBgEx: @ 0x0212addc
 	muls r0, r6, r0
 	lsls r0, r0, #5
 	movs r1, #0x20
-	bl DWCi_HEAPlAllocEx
+	bl DWCi_HEAPlAlloc
 	str r0, [r4, #0x30]
 	cmp r5, #1
 	bne .Lov05_0212ae28
@@ -2441,7 +2441,7 @@ DWCi_FNTlInit: @ 0x0212afd4
 	sub sp, #4
 	ldr r0, ov05_data_0212b038 @ =0x00000798
 	movs r1, #4
-	bl DWCi_HEAPlAllocEx
+	bl DWCi_HEAPlAlloc
 	adds r1, r0, #0
 	ldr r0, ov05_data_0212b03c @ =0x021470e4
 	str r1, [r0]
@@ -2942,12 +2942,12 @@ DWCi_HEAPlFree_: @ 0x0212b340
 ov05_data_0212b36c: @ 0x0212b36c
 	.word 0x021470e8
 
-	thumb_func_start ov05_func_0212b370
-ov05_func_0212b370: @ 0x0212b370
+	thumb_func_start DWCi_HEAPlAllocEx
+DWCi_HEAPlAllocEx: @ 0x0212b370
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
-	bl DWCi_HEAPlAllocEx
+	bl DWCi_HEAPlAlloc
 	adds r4, r0, #0
 	movs r1, #0
 	adds r2, r5, #0
@@ -2957,8 +2957,8 @@ ov05_func_0212b370: @ 0x0212b370
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start DWCi_HEAPlAllocEx
-DWCi_HEAPlAllocEx: @ 0x0212b38c
+	thumb_func_start DWCi_HEAPlAlloc
+DWCi_HEAPlAlloc: @ 0x0212b38c
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -3636,7 +3636,7 @@ DWCi_IPTlInit: @ 0x0212b840
 	sub sp, #0xc
 	movs r0, #0x3a
 	movs r1, #4
-	bl ov05_func_0212b370
+	bl DWCi_HEAPlAllocEx
 	ldr r1, ov05_data_0212b890 @ =0x021470f4
 	str r0, [r1]
 	add r0, sp, #0
@@ -3828,7 +3828,7 @@ DWCi_LSTlForm: @ 0x0212b9b4
 	sub sp, #4
 	movs r0, #0x10
 	movs r1, #4
-	bl DWCi_HEAPlAllocEx
+	bl DWCi_HEAPlAlloc
 	movs r2, #0
 	str r2, [r0]
 	adds r1, r0, #0
@@ -3969,7 +3969,7 @@ DWCi_OBJlInit: @ 0x0212bab8
 	sub sp, #4
 	ldr r0, ov05_data_0212bb14 @ =0x0000080c
 	movs r1, #4
-	bl DWCi_HEAPlAllocEx
+	bl DWCi_HEAPlAlloc
 	adds r1, r0, #0
 	ldr r0, ov05_data_0212bb18 @ =0x02147110
 	str r1, [r0]
@@ -4201,7 +4201,7 @@ DWCi_OVRlInit: @ 0x0212bc7c
 	sub sp, #4
 	ldr r0, ov05_data_0212bcf0 @ =0x00000340
 	movs r1, #4
-	bl ov05_func_0212b370
+	bl DWCi_HEAPlAllocEx
 	ldr r4, ov05_data_0212bcf4 @ =0x02147114
 	str r0, [r4]
 	movs r6, #0
@@ -4731,7 +4731,7 @@ DWCi_TSKlInit: @ 0x0212c0a0
 	sub sp, #4
 	movs r0, #0x80
 	movs r1, #4
-	bl DWCi_HEAPlAllocEx
+	bl DWCi_HEAPlAlloc
 	ldr r6, ov05_data_0212c13c @ =0x0214714c
 	str r0, [r6]
 	movs r7, #0
@@ -4747,7 +4747,7 @@ DWCi_TSKlInit: @ 0x0212c0a0
 	movs r1, #0x14
 	muls r0, r1, r0
 	movs r1, #4
-	bl DWCi_HEAPlAllocEx
+	bl DWCi_HEAPlAlloc
 	ldr r1, [r6]
 	adds r1, r1, r4
 	str r0, [r1, #0x3c]

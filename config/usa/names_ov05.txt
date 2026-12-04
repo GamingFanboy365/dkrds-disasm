@@ -541,7 +541,7 @@
 0x0212ab54 DWCi_FNTlRenewBg  # font.o
 0x0212addc DWCi_FNTlFormBgEx  # font.o
 0x0212b340 DWCi_HEAPlFree_  # heap.o
-0x0212b38c DWCi_HEAPlAllocEx  # heap.o
+0x0212b38c DWCi_HEAPlAlloc  # heap.o
 0x0212b97c DWCi_LSTlErase  # list.o
 0x0212bf84 DWCi_TSKlDelete  # task.o
 0x02135af8 DWCi_Auth_ParseHttp  # dwc_auth.o
@@ -722,7 +722,7 @@
 0x0212abe0 DWCi_FNTlClear  # font.o
 0x0212ac0c DWCi_FNTlDrawStringEx  # font.o
 0x0212ac90 DWCi_FNTlDrawCharEx  # font.o
-0x0212acbc DWCi_FNTlDeleteBgLcd  # font.o
+0x0212acbc DWCi_FNTlDraw  # font.o
 0x0212acf4 DWCi_FNTlDeleteBg  # font.o
 0x0212ad50 font_taskLoad  # font.o
 0x0212aed8 DWCi_FNTlDelete  # font.o
@@ -1992,3 +1992,37 @@
 0x02125100 scenesetusbcomp_procInit  # scenesetusbcomp
 0x02125128 scenesetusbcomp_initGraphics  # scenesetusbcomp
 0x02125188 DWCi_SceneSetUsbComplete  # scenesetusbcomp
+# heap.o and font.o in reverse source order: AllocEx (alloc, then fill) comes
+# before Alloc; Draw calls the text-canvas draw, DeleteBgLcd calls DeleteBg
+0x0212b370 DWCi_HEAPlAllocEx
+0x0212abec DWCi_FNTlDrawRect
+0x0212acd4 DWCi_FNTlDeleteBgLcd
+# scene entry points (their initGraphics carry descriptive names)
+0x0211c700 DWCi_SceneMenu
+0x0211d3b8 DWCi_SceneOptMenu
+0x0211e278 DWCi_SceneOptMovUser
+0x0211fab0 DWCi_SceneSetApList
+0x02120240 DWCi_SceneSetEdit32
+0x02120aec DWCi_SceneSetEditAddress
+0x021243b4 DWCi_SceneSetSelectAp
+0x021248d0 DWCi_SceneSetSelectWay
+0x02125864 DWCi_SceneSetUsbReady1
+# scenesetaosscom / scenesetrakucom: identical objects, placed by archive order
+0x0211ea54 scenesetaosscom_wait
+0x0211ea78 scenesetaosscom_endScene1
+0x0211eac8 scenesetaosscom_endScene
+0x0211eaf4 scenesetaosscom_draw
+0x0211eaf8 scenesetaosscom_procScene
+0x0211eb08 scenesetaosscom_procInit1
+0x0211eb24 scenesetaosscom_procInit
+0x0211eb4c scenesetaosscom_initGraphics
+0x0211eba0 DWCi_SceneSetAossComplete
+0x02123208 scenesetrakucom_wait
+0x0212322c scenesetrakucom_endScene1
+0x0212327c scenesetrakucom_endScene
+0x021232a8 scenesetrakucom_draw
+0x021232ac scenesetrakucom_procScene
+0x021232bc scenesetrakucom_procInit1
+0x021232d8 scenesetrakucom_procInit
+0x02123300 scenesetrakucom_initGraphics
+0x02123360 DWCi_SceneSetRakuComplete

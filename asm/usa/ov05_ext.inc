@@ -97,8 +97,8 @@
 	.thumb_set NNS_G2dCharCanvasInitForOBJ1D, 0x0206b80d
 	.thumb_set NNS_G2dCharCanvasInitForBG, 0x0206b889
 	.thumb_set NNS_G2dCharCanvasDrawChar, 0x0206b8b9
-	.thumb_set func_0206c218, 0x0206c219
-	.thumb_set func_0206c294, 0x0206c295
+	.thumb_set NNSi_G2dTextCanvasDrawTextRect, 0x0206c219
+	.thumb_set NNSi_G2dTextCanvasDrawText, 0x0206c295
 	.thumb_set NNS_SndMain, 0x0206c6d9
 	.thumb_set NNS_SndInit, 0x0206c701
 	.thumb_set NNS_SndPlayerSetTrackModSpeed, 0x0206cfc9

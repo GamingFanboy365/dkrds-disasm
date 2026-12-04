@@ -1248,7 +1248,7 @@ DWCi_KBlInit: @ 0x0211a50c
 	strh r1, [r0, #6]
 	ldr r0, ov05_data_0211a764 @ =0x00000128
 	movs r1, #4
-	bl ov05_func_0212b370
+	bl DWCi_HEAPlAllocEx
 	ldr r6, ov05_data_0211a768 @ =0x02146f7c
 	str r0, [r6]
 	movs r2, #0xff
@@ -1438,7 +1438,7 @@ DWCi_KBlInit: @ 0x0211a50c
 	ldrh r1, [r6]
 	ldrh r2, [r6, #2]
 	ldrh r3, [r6, #4]
-	bl ov05_func_0212abec
+	bl DWCi_FNTlDrawRect
 	adds3 r5, r5, 1
 	adds3 r4, r4, 2
 	adds3 r7, r7, 1
@@ -3226,7 +3226,7 @@ DWCi_KB10lInit: @ 0x0211b414
 	strh r0, [r1, #6]
 	movs r0, #0x6c
 	movs r1, #4
-	bl ov05_func_0212b370
+	bl DWCi_HEAPlAllocEx
 	ldr r6, ov05_data_0211b62c @ =0x02146f80
 	str r0, [r6]
 	movs r1, #0x1f
@@ -3400,7 +3400,7 @@ DWCi_KB10lInit: @ 0x0211b414
 	ldrh r1, [r6]
 	ldrh r2, [r6, #2]
 	ldrh r3, [r6, #4]
-	bl ov05_func_0212abec
+	bl DWCi_FNTlDrawRect
 	adds3 r5, r5, 1
 	adds3 r4, r4, 2
 	adds3 r7, r7, 1
@@ -3503,7 +3503,7 @@ aossAlloc: @ 0x0211b660
 	bx r3
 	.byte 0xc0, 0x46
 ov05_data_0211b668: @ 0x0211b668
-	.word DWCi_HEAPlAllocEx
+	.word DWCi_HEAPlAlloc
 
 	thumb_func_start DWCi_AOSSlStart
 DWCi_AOSSlStart: @ 0x0211b66c
@@ -3585,7 +3585,7 @@ DWCi_AOSSlInit: @ 0x0211b6f4
 	sub sp, #0x108
 	ldr r0, ov05_data_0211b784 @ =0x0000026c
 	movs r1, #4
-	bl ov05_func_0212b370
+	bl DWCi_HEAPlAllocEx
 	ldr r1, ov05_data_0211b788 @ =0x02146f88
 	str r0, [r1]
 	movs r0, #0
@@ -4135,7 +4135,7 @@ initGame: @ 0x0211badc
 	bl DWCi_EFFlInit
 	ldr r0, ov05_data_0211bb80 @ =0x00000700
 	movs r1, #0x20
-	bl DWCi_HEAPlAllocEx
+	bl DWCi_HEAPlAlloc
 	str r0, [sp]
 	bl DWC_BM_Init
 	add r0, sp, #0
@@ -4352,7 +4352,7 @@ DWCi_MSGlInit: @ 0x0211bce8
 	sub sp, #4
 	movs r0, #0x64
 	movs r1, #4
-	bl DWCi_HEAPlAllocEx
+	bl DWCi_HEAPlAlloc
 	adds r1, r0, #0
 	ldr r0, ov05_data_0211bd0c @ =0x02146fb0
 	str r1, [r0]
@@ -4601,7 +4601,7 @@ DWCi_MOVlInit: @ 0x0211bf28
 	adds r4, r0, #0
 	ldr r0, ov05_data_0211bfb0 @ =0x0001e2a4
 	movs r1, #0x20
-	bl DWCi_HEAPlAllocEx
+	bl DWCi_HEAPlAlloc
 	ldr r3, ov05_data_0211bfb4 @ =0x02146fb4
 	str r0, [r3]
 	ldr r1, ov05_data_0211bfb8 @ =0x0001e298
@@ -4690,7 +4690,7 @@ memAlloc: @ 0x0211bfdc
 	bx r3
 	.byte 0xc0, 0x46
 ov05_data_0211bfe4: @ 0x0211bfe4
-	.word DWCi_HEAPlAllocEx
+	.word DWCi_HEAPlAlloc
 
 	thumb_func_start cbConfig
 cbConfig: @ 0x0211bfe8
@@ -4809,7 +4809,7 @@ DWCi_RAKUlInit: @ 0x0211c0a8
 	movs r0, #0xc
 	movs r1, #3
 	mvns r1, r1
-	bl ov05_func_0212b370
+	bl DWCi_HEAPlAllocEx
 	ldr r1, ov05_data_0211c0e0 @ =0x02146fb8
 	str r0, [r1]
 	ldr r0, ov05_data_0211c0e4 @ =0x0211bfd5
@@ -4935,9 +4935,9 @@ sceneinit_procWait: @ 0x0211c178
 	add sp, #4
 	pop {pc}
 ov05_data_0211c1c4: @ 0x0211c1c4
-	.word ov05_func_0211c700
+	.word DWCi_SceneMenu
 ov05_data_0211c1c8: @ 0x0211c1c8
-	.word ov05_func_021243b4
+	.word DWCi_SceneSetSelectAp
 
 	thumb_func_start procFade
 procFade: @ 0x0211c1cc
@@ -5242,9 +5242,9 @@ ov05_data_0211c44c: @ 0x0211c44c
 ov05_data_0211c450: @ 0x0211c450
 	.word 0x02146fc0
 ov05_data_0211c454: @ 0x0211c454
-	.word ov05_func_021243b4
+	.word DWCi_SceneSetSelectAp
 ov05_data_0211c458: @ 0x0211c458
-	.word ov05_func_0211d3b8
+	.word DWCi_SceneOptMenu
 
 	thumb_func_start scenemenu_endScene1
 scenemenu_endScene1: @ 0x0211c45c
@@ -5580,8 +5580,8 @@ ov05_data_0211c6f8: @ 0x0211c6f8
 ov05_data_0211c6fc: @ 0x0211c6fc
 	.word 0x0400000c
 
-	thumb_func_start ov05_func_0211c700
-ov05_func_0211c700: @ 0x0211c700
+	thumb_func_start DWCi_SceneMenu
+DWCi_SceneMenu: @ 0x0211c700
 	push {r4, lr}
 	bl WFCUtil_ShowMainMenu
 	movs r0, #0
@@ -5689,7 +5689,7 @@ sceneopterase_endScene2: @ 0x0211c7b0
 	cmp r0, #0
 	beq .Lov05_0211c822
 	movs r0, #0
-	bl ov05_func_0212acd4
+	bl DWCi_FNTlDeleteBgLcd
 	ldr r0, ov05_data_0211c828 @ =0x02146fc8
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -5726,7 +5726,7 @@ sceneopterase_endScene2: @ 0x0211c7b0
 ov05_data_0211c828: @ 0x0211c828
 	.word 0x02146fc8
 ov05_data_0211c82c: @ 0x0211c82c
-	.word ov05_func_0211d3b8
+	.word DWCi_SceneOptMenu
 ov05_data_0211c830: @ 0x0211c830
 	.word DWCi_SceneOptErase1
 
@@ -6244,7 +6244,7 @@ sceneoptinfo_endScene2: @ 0x0211cc04
 	cmp r0, #0
 	beq .Lov05_0211cc4c
 	movs r0, #0
-	bl ov05_func_0212acd4
+	bl DWCi_FNTlDeleteBgLcd
 	bl DWCi_COMMENTlDelete
 	movs r0, #1
 	adds r1, r0, #0
@@ -6261,7 +6261,7 @@ sceneoptinfo_endScene2: @ 0x0211cc04
 	add sp, #4
 	pop {pc}
 ov05_data_0211cc50: @ 0x0211cc50
-	.word ov05_func_0211d3b8
+	.word DWCi_SceneOptMenu
 
 	thumb_func_start sceneoptinfo_endScene1
 sceneoptinfo_endScene1: @ 0x0211cc54
@@ -6458,7 +6458,7 @@ sceneoptinfo_drawInfo: @ 0x0211cd84
 	ldrh r1, [r3]
 	ldrh r2, [r3, #2]
 	ldrh r3, [r3, #4]
-	bl ov05_func_0212abec
+	bl DWCi_FNTlDrawRect
 	add r0, sp, #0x24
 	bl DWCi_BM_GetWiFiInfo
 	ldr r5, [sp, #0x24]
@@ -6541,7 +6541,7 @@ sceneoptinfo_drawInfo: @ 0x0211cd84
 	ldrh r1, [r3]
 	ldrh r2, [r3, #2]
 	ldrh r3, [r3, #4]
-	bl ov05_func_0212abec
+	bl DWCi_FNTlDrawRect
 	ldr r0, [sp, #0x14]
 	bl DWCi_FNTlRenewBg
 	add sp, #0x74
@@ -6786,7 +6786,7 @@ ov05_data_0211d074: @ 0x0211d074
 ov05_data_0211d078: @ 0x0211d078
 	.word 0x02146fd0
 ov05_data_0211d07c: @ 0x0211d07c
-	.word ov05_func_0211c700
+	.word DWCi_SceneMenu
 ov05_data_0211d080: @ 0x0211d080
 	.word 0x02146fcc
 ov05_data_0211d084: @ 0x0211d084
@@ -7195,8 +7195,8 @@ ov05_data_0211d3b0: @ 0x0211d3b0
 ov05_data_0211d3b4: @ 0x0211d3b4
 	.word 0x0400000c
 
-	thumb_func_start ov05_func_0211d3b8
-ov05_func_0211d3b8: @ 0x0211d3b8
+	thumb_func_start DWCi_SceneOptMenu
+DWCi_SceneOptMenu: @ 0x0211d3b8
 	push {r4, r5, lr}
 	sub sp, #4
 	movs r1, #0
@@ -7339,7 +7339,7 @@ sceneoptmovcomm_endScene1: @ 0x0211d4cc
 	bl DWCi_ICONlEnd
 	bl DWCi_ANIMElEnd
 	movs r0, #0
-	bl ov05_func_0212acd4
+	bl DWCi_FNTlDeleteBgLcd
 	movs r0, #0
 	movs r1, #0x15
 	bl DWCi_GXlInvisible
@@ -7758,7 +7758,7 @@ sceneoptmovconfirm_endScene2: @ 0x0211d7f8
 	cmp r0, #0
 	beq .Lov05_0211d82a
 	movs r0, #0
-	bl ov05_func_0212acd4
+	bl DWCi_FNTlDeleteBgLcd
 	movs r0, #0
 	movs r1, #0x15
 	bl DWCi_GXlInvisible
@@ -7993,7 +7993,7 @@ sceneoptmovconfirm1_endScene2: @ 0x0211d9ac
 	cmp r0, #0
 	beq .Lov05_0211da1e
 	movs r0, #0
-	bl ov05_func_0212acd4
+	bl DWCi_FNTlDeleteBgLcd
 	ldr r0, ov05_data_0211da24 @ =0x02146fe0
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -8030,7 +8030,7 @@ sceneoptmovconfirm1_endScene2: @ 0x0211d9ac
 ov05_data_0211da24: @ 0x0211da24
 	.word 0x02146fe0
 ov05_data_0211da28: @ 0x0211da28
-	.word ov05_func_0211d3b8
+	.word DWCi_SceneOptMenu
 ov05_data_0211da2c: @ 0x0211da2c
 	.word DWCi_SceneOptMovConfirm
 

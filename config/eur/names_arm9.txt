@@ -2442,3 +2442,6 @@
 # propagated from usa arm9 by fingerprint
 0x0207a4dc PM_ForceToPowerOffAsync
 0x0207a548 PM_ForceToPowerOff
+# propagated from usa arm9 by fingerprint
+0x0206d908 NNSi_G2dTextCanvasDrawTextRect
+0x0206d984 NNSi_G2dTextCanvasDrawText

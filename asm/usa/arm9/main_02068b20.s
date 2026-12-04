@@ -6483,8 +6483,8 @@ func_0206c124: @ 0x0206c124
 data_0206c214: @ 0x0206c214
 	.word data_0208dda0
 
-	thumb_func_start func_0206c218
-func_0206c218: @ 0x0206c218
+	thumb_func_start NNSi_G2dTextCanvasDrawTextRect
+NNSi_G2dTextCanvasDrawTextRect: @ 0x0206c218
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -6545,8 +6545,8 @@ func_0206c218: @ 0x0206c218
 data_0206c290: @ 0x0206c290
 	.word 0x00000100
 
-	thumb_func_start func_0206c294
-func_0206c294: @ 0x0206c294
+	thumb_func_start NNSi_G2dTextCanvasDrawText
+NNSi_G2dTextCanvasDrawText: @ 0x0206c294
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r7, r0, #0
