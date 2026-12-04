@@ -4826,7 +4826,7 @@ BalloonChallengeScene_Update: @ 0x020f07b0
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov00_020f090e
-	bl Obj058_ForceDrop
+	bl TouchBanana_ForceDrop
 	ldr r0, ov00_data_020f0a18 @ =0x000006d8
 	movs r1, #0
 	str r1, [r4, r0]
@@ -4891,7 +4891,7 @@ BalloonChallengeScene_Update: @ 0x020f07b0
 	ldr r0, [r4, r0]
 	adds r1, #0xcc
 	adds r2, #0x10
-	bl Obj104_FollowCamera
+	bl MagicCarpet_FollowCamera
 	movs r0, #0x69
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -5299,7 +5299,7 @@ BalloonChallengeScene_StatePlay: @ 0x020f0c54
 	adds r6, #0x64
 .Lov00_020f0c9a:
 	adds r0, r4, #0
-	bl Obj058_IsDragged
+	bl TouchBanana_IsDragged
 	cmp r0, #0
 	beq .Lov00_020f0cae
 	movs r0, #1
@@ -5730,11 +5730,11 @@ BalloonChallengeScene_StateResults: @ 0x020f0f9c
 	lsls r0, r0, #2
 	strb r7, [r4, r0]
 	adds r0, r4, #0
-	bl Obj058_IsDragged
+	bl TouchBanana_IsDragged
 	cmp r0, #0
 	beq .Lov00_020f101a
 	adds r0, r4, #0
-	bl Obj058_ForceDrop
+	bl TouchBanana_ForceDrop
 .Lov00_020f101a:
 	adds r0, r6, #0
 	bl ObjectManager_FindNext
@@ -7852,8 +7852,8 @@ ov00_data_020f20c0: @ 0x020f20c0
 ov00_data_020f20c4: @ 0x020f20c4
 	.word TouchBalloon_Draw
 
-	thumb_func_start Obj104_Dtor
-Obj104_Dtor: @ 0x020f20c8
+	thumb_func_start MagicCarpet_Dtor
+MagicCarpet_Dtor: @ 0x020f20c8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f20e8 @ =0x020f8dd0
@@ -7873,8 +7873,8 @@ ov00_data_020f20e8: @ 0x020f20e8
 ov00_data_020f20ec: @ 0x020f20ec
 	.word ov00_data_020f8dfc
 
-	thumb_func_start Obj104_DeletingDtor
-Obj104_DeletingDtor: @ 0x020f20f0
+	thumb_func_start MagicCarpet_DeletingDtor
+MagicCarpet_DeletingDtor: @ 0x020f20f0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f2114 @ =0x020f8dd0
@@ -7895,8 +7895,8 @@ ov00_data_020f2114: @ 0x020f2114
 ov00_data_020f2118: @ 0x020f2118
 	.word ov00_data_020f8dfc
 
-	thumb_func_start Obj104_Init
-Obj104_Init: @ 0x020f211c
+	thumb_func_start MagicCarpet_Init
+MagicCarpet_Init: @ 0x020f211c
 	push {r4, lr}
 	sub sp, #8
 	ldr r1, ov00_data_020f2160 @ =0x000006a6
@@ -7934,8 +7934,8 @@ ov00_data_020f2164: @ 0x020f2164
 ov00_data_020f2168: @ 0x020f2168
 	.word 0x00000bd7
 
-	thumb_func_start Obj104_FollowCamera
-Obj104_FollowCamera: @ 0x020f216c
+	thumb_func_start MagicCarpet_FollowCamera
+MagicCarpet_FollowCamera: @ 0x020f216c
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7977,8 +7977,8 @@ Obj104_FollowCamera: @ 0x020f216c
 ov00_data_020f21b8: @ 0x020f21b8
 	.word 0x00000a66
 
-	thumb_func_start Obj104_Update
-Obj104_Update: @ 0x020f21bc
+	thumb_func_start MagicCarpet_Update
+MagicCarpet_Update: @ 0x020f21bc
 	ldr r3, ov00_data_020f21c4 @ =0x020043d1
 	adds r0, #0x9c
 	bx r3
@@ -7986,8 +7986,8 @@ Obj104_Update: @ 0x020f21bc
 ov00_data_020f21c4: @ 0x020f21c4
 	.word AnimPlayer_Advance
 
-	thumb_func_start Obj104_Draw
-Obj104_Draw: @ 0x020f21c8
+	thumb_func_start MagicCarpet_Draw
+MagicCarpet_Draw: @ 0x020f21c8
 	push {r4, r5, lr}
 	sub sp, #0x4c
 	adds r4, r1, #0
@@ -8027,8 +8027,8 @@ Obj104_Draw: @ 0x020f21c8
 	add sp, #0x4c
 	pop {r4, r5, pc}
 
-	thumb_func_start thunk_Obj104_Draw
-thunk_Obj104_Draw: @ 0x020f2220
+	thumb_func_start thunk_MagicCarpet_Draw
+thunk_MagicCarpet_Draw: @ 0x020f2220
 	push {r2}
 	ldr r2, ov00_data_020f2234 @ =0xffffffb8
 	adds r0, r2, r0
@@ -8042,10 +8042,10 @@ thunk_Obj104_Draw: @ 0x020f2220
 ov00_data_020f2234: @ 0x020f2234
 	.word 0xffffffb8
 ov00_data_020f2238: @ 0x020f2238
-	.word Obj104_Draw
+	.word MagicCarpet_Draw
 
-	thumb_func_start Obj058_Ctor
-Obj058_Ctor: @ 0x020f223c
+	thumb_func_start TouchBanana_Ctor
+TouchBanana_Ctor: @ 0x020f223c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ModelTrigger_Ctor
@@ -8093,8 +8093,8 @@ ov00_data_020f2294: @ 0x020f2294
 ov00_data_020f2298: @ 0x020f2298
 	.word ov00_data_020f8e2c
 
-	thumb_func_start Obj058_Dtor
-Obj058_Dtor: @ 0x020f229c
+	thumb_func_start TouchBanana_Dtor
+TouchBanana_Dtor: @ 0x020f229c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f22cc @ =0x020f8e54
@@ -8123,8 +8123,8 @@ ov00_data_020f22cc: @ 0x020f22cc
 ov00_data_020f22d0: @ 0x020f22d0
 	.word ov00_data_020f8e80
 
-	thumb_func_start Obj058_DeletingDtor
-Obj058_DeletingDtor: @ 0x020f22d4
+	thumb_func_start TouchBanana_DeletingDtor
+TouchBanana_DeletingDtor: @ 0x020f22d4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f230c @ =0x020f8e54
@@ -8156,8 +8156,8 @@ ov00_data_020f230c: @ 0x020f230c
 ov00_data_020f2310: @ 0x020f2310
 	.word ov00_data_020f8e80
 
-	thumb_func_start Obj058_Init
-Obj058_Init: @ 0x020f2314
+	thumb_func_start TouchBanana_Init
+TouchBanana_Init: @ 0x020f2314
 	push {r4, lr}
 	movs r2, #3
 	movs r1, #0x95

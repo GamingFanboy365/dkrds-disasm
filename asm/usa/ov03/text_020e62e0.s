@@ -186,7 +186,7 @@ BubblerBoss_EmitObj114: @ 0x020e6388
 	ldr r1, ov03_data_020e6454 @ =0x00007fff
 	ldr r3, ov03_data_020e6458 @ =0x00000e66
 	lsls r2, r2, #0xa
-	bl Obj114_Emit
+	bl SkidDust_Emit
 	add sp, #0x10
 	pop {r4, r5, r6, pc}
 ov03_data_020e6450: @ 0x020e6450
@@ -1119,7 +1119,7 @@ BubblerBoss_State3: @ 0x020e6aa0
 	ldr r0, [sp, #8]
 	adds r1, r4, #0
 	subs r2, r3, r2
-	bl Obj156_Launch
+	bl BubblerMine_Launch
 .Lov03_020e6b6e:
 	adds r0, r5, #0
 	ldr r1, [r0]
@@ -1336,7 +1336,7 @@ BubblerBoss_State5: @ 0x020e6cbc
 	ldr r2, [r5, #0x3c]
 	adds r0, r6, #0
 	subs r2, r4, r2
-	bl Obj15A_SetVelocity
+	bl BubblerBubbleTrap_SetVelocity
 .Lov03_020e6d3c:
 	adds r0, r5, #0
 	ldr r1, [r0]
@@ -2392,7 +2392,7 @@ SmokeyBoss_SpawnObj158: @ 0x020e7448
 	blx VEC_RotateY
 	ldr r0, [sp, #8]
 	add r1, sp, #0x20
-	bl Obj158_Launch
+	bl SmokeyFireball_Launch
 .Lov03_020e7598:
 	add sp, #0x44
 	pop {r4, r5, r6, r7, pc}
@@ -3526,7 +3526,7 @@ BlueyBoss_Init: @ 0x020e7d10
 	str r0, [r5, r1]
 	ldr r0, [r5, r1]
 	movs r1, #3
-	bl Obj118_SetKind
+	bl SurfaceDust_SetKind
 	movs r0, #0x26
 	lsls r0, r0, #4
 	movs r1, #2
@@ -3708,14 +3708,14 @@ BlueyBoss_EmitObj118: @ 0x020e7f44
 	ldr r0, [r5, r1]
 	subs r1, #0x98
 	ldr r1, [r5, r1]
-	bl Obj118_SetBrightness
+	bl SurfaceDust_SetBrightness
 	movs r0, #0x26
 	lsls r0, r0, #4
 	movs r1, #2
 	ldr r0, [r5, r0]
 	lsls r1, r1, #0xc
 	adds r2, r4, #0
-	bl Obj118_Emit
+	bl SurfaceDust_Emit
 	add sp, #0x18
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
@@ -5074,7 +5074,7 @@ WizpigBoss_Init: @ 0x020e88fc
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	movs r1, #2
-	bl Obj118_SetKind
+	bl SurfaceDust_SetKind
 	movs r0, #0x26
 	lsls r0, r0, #4
 	ldr r1, [r4, r0]
@@ -5283,7 +5283,7 @@ WizpigBoss_EmitObj118: @ 0x020e8b64
 	ldr r0, [r5, r1]
 	subs r1, #0x98
 	ldr r1, [r5, r1]
-	bl Obj118_SetBrightness
+	bl SurfaceDust_SetBrightness
 	movs r1, #0x97
 	lsls r1, r1, #2
 	ldr r2, [r5, r1]
@@ -5305,7 +5305,7 @@ WizpigBoss_EmitObj118: @ 0x020e8b64
 	cmp r1, #1
 	beq .Lov03_020e8c3e
 	movs r1, #1
-	bl Obj118_SetKind
+	bl SurfaceDust_SetKind
 	b .Lov03_020e8c3e
 .Lov03_020e8c08:
 	lsls r0, r2, #1
@@ -5321,7 +5321,7 @@ WizpigBoss_EmitObj118: @ 0x020e8b64
 	cmp r1, #2
 	beq .Lov03_020e8c3e
 	movs r1, #2
-	bl Obj118_SetKind
+	bl SurfaceDust_SetKind
 	b .Lov03_020e8c3e
 .Lov03_020e8c28:
 	adds r0, r1, #4
@@ -5333,7 +5333,7 @@ WizpigBoss_EmitObj118: @ 0x020e8b64
 	cmp r1, #2
 	beq .Lov03_020e8c3e
 	movs r1, #2
-	bl Obj118_SetKind
+	bl SurfaceDust_SetKind
 .Lov03_020e8c3e:
 	movs r0, #0x26
 	lsls r0, r0, #4
@@ -5341,7 +5341,7 @@ WizpigBoss_EmitObj118: @ 0x020e8b64
 	ldr r0, [r5, r0]
 	asrs r1, r1, #0x10
 	adds r2, r6, #0
-	bl Obj118_Emit
+	bl SurfaceDust_Emit
 	add sp, #0x18
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
@@ -8052,8 +8052,8 @@ WizpigRocketBoss_CheckFinished: @ 0x020ea10c
 ov03_data_020ea144: @ 0x020ea144
 	.word ov03_data_020efde4
 
-	thumb_func_start Obj15C_Init
-Obj15C_Init: @ 0x020ea148
+	thumb_func_start WizpigShockRing_Init
+WizpigShockRing_Init: @ 0x020ea148
 	push {r4, lr}
 	movs r1, #1
 	adds r4, r0, #0
@@ -8088,13 +8088,13 @@ Obj15C_Init: @ 0x020ea148
 ov03_data_020ea18c: @ 0x020ea18c
 	.word 0x00000bb5
 
-	thumb_func_start Obj15C_Vfunc14
-Obj15C_Vfunc14: @ 0x020ea190
+	thumb_func_start WizpigShockRing_Vfunc14
+WizpigShockRing_Vfunc14: @ 0x020ea190
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj15C_Update
-Obj15C_Update: @ 0x020ea194
+	thumb_func_start WizpigShockRing_Update
+WizpigShockRing_Update: @ 0x020ea194
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -8155,8 +8155,8 @@ Obj15C_Update: @ 0x020ea194
 ov03_data_020ea20c: @ 0x020ea20c
 	.word 0x00000333
 
-	thumb_func_start Obj15C_Dtor
-Obj15C_Dtor: @ 0x020ea210
+	thumb_func_start WizpigShockRing_Dtor
+WizpigShockRing_Dtor: @ 0x020ea210
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_020ea230 @ =0x020efe98
@@ -8176,8 +8176,8 @@ ov03_data_020ea230: @ 0x020ea230
 ov03_data_020ea234: @ 0x020ea234
 	.word ov03_data_020efec4
 
-	thumb_func_start Obj15C_DeletingDtor
-Obj15C_DeletingDtor: @ 0x020ea238
+	thumb_func_start WizpigShockRing_DeletingDtor
+WizpigShockRing_DeletingDtor: @ 0x020ea238
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov03_data_020ea25c @ =0x020efe98
@@ -8198,8 +8198,8 @@ ov03_data_020ea25c: @ 0x020ea25c
 ov03_data_020ea260: @ 0x020ea260
 	.word ov03_data_020efec4
 
-	thumb_func_start Obj15C_Draw
-Obj15C_Draw: @ 0x020ea264
+	thumb_func_start WizpigShockRing_Draw
+WizpigShockRing_Draw: @ 0x020ea264
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -8243,8 +8243,8 @@ Obj15C_Draw: @ 0x020ea264
 	add sp, #0x14
 	pop {r4, r5, pc}
 
-	thumb_func_start thunk_Obj15C_Draw
-thunk_Obj15C_Draw: @ 0x020ea2c4
+	thumb_func_start thunk_WizpigShockRing_Draw
+thunk_WizpigShockRing_Draw: @ 0x020ea2c4
 	push {r2}
 	ldr r2, ov03_data_020ea2d8 @ =0xffffffb8
 	adds r0, r2, r0
@@ -8258,4 +8258,4 @@ thunk_Obj15C_Draw: @ 0x020ea2c4
 ov03_data_020ea2d8: @ 0x020ea2d8
 	.word 0xffffffb8
 ov03_data_020ea2dc: @ 0x020ea2dc
-	.word Obj15C_Draw
+	.word WizpigShockRing_Draw

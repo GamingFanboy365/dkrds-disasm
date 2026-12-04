@@ -857,3 +857,180 @@
 0x03807810 _ll_udiv
 0x03807c24 _u32_div_f
 0x03808010 OSi_DoBoot
+0x037f8000 VBlankIntr  # USA name; IRQ fn set by NitroSpMain for VBlank, calls PM_SelfBlinkProc if flag 0x0380ABD4 set
+0x037f802c CheckCorrectNCD  # USA name; CRC16-checks the 2 NVRAM user-info copies (0x70/0x8A bytes), chinese lang mask
+0x037f81b8 SVC_GetCRC16_veneer  # ldr ip/bx ip veneer to SVC_GetCRC16
+0x037f81c4 GetChineseRomLangMask  # USA name; returns 0x40 if byte 0x027FFE1D == 0x80
+0x037f81e8 IsChineseFirmware  # USA name; NVRAM_ReadDataBytes(0x1D,1): bit 0x40 set (0xFF = no)
+0x037f8228 ReadUserInfo  # USA name; NVRAM user info -> 0x027FFC80, CheckCorrectNCD, WMSP_GetAllowedChannel
+0x037f83b0 InitializeAllocateSystem  # USA name; WRAM arena: OS_InitAlloc/OS_CreateHeap/OS_SetCurrentHeap
+0x037f8468 NitroSpMain  # USA name; ARM7 main: OS_Init, PXI, SND_Init(6), PAD, VBlank IRQ, CARD/RTC/SPI, halt loop
+0x037f852c SVC_Halt_veneer  # USA name; veneer to SVC_Halt (main loop of NitroSpMain)
+0x037fe654 MI_StopDma  # USA name (arm7); clears DMA ch enable at 0x040000B0+ch*12, ch0 gets dummy 0x81400001
+0x037fe6d8 MI_WaitDma  # USA name; spins on DMA busy bit 0x80000000, then same ch0 dummy write
+0x037fe9c0 PXI_Init  # USA name; veneer to PXI_InitFifo
+0x037fed3c PADi_XYButton_Callback  # USA name; reads 0x04000136 X/Y/debug bits into 0x027FFFA8
+0x037fed7c PAD_InitXYButton  # USA name; periodic alarm 0x3808678 with PADi_XYButton_Callback
+0x037fee1c SND_SetOutputSelector  # USA name; packs (l,r,mixL,mixR) into SOUNDCNT 0x04000501 keeping enable bit
+0x037fee64 SND_EndSleep  # USA name; POWCNT2 0x04000304|=1, PMi_SetControl(1), SetSoundBias(0x100), wait, enable
+0x037feeac SVC_SetSoundBias_veneer  # veneer to SVC_SetSoundBias
+0x037feeb8 SND_BeginSleep  # USA name; SND_Disable, ResetSoundBias(0x80), wait, PMi_ResetControl, POWCNT2 &=~1
+0x037feefc SVC_ResetSoundBias_veneer  # veneer to SVC_ResetSoundBias
+0x037fef08 SND_Shutdown  # USA name; SND_Disable, SND_StopChannel x16, clears capture regs 0x04000508/509
+0x037fef5c SND_Disable  # USA name; 0x04000501 &= ~0x80
+0x037fef74 SND_Enable  # USA name; 0x04000501 |= 0x80
+0x037fef8c CalcSurroundDecay  # USA name; scales volume by pan with surround decay 0x038086A4
+0x037feff8 SNDi_SetSurroundDecay  # USA name; stores decay, re-applies to channels mask 0xFFF5
+0x037ff05c SND_GetChannelControl  # USA name; returns SOUNDxCNT word 0x04000400+ch*16
+0x037ff06c SND_SetMasterPan  # USA name; master pan 0x038082F4, <0 restores per-channel pans 0x038086A8
+0x037ff0d0 SND_IsChannelActive  # USA name; SOUNDxCNT bit 31
+0x037ff0ec SND_SetChannelPan  # USA name; stores pan 0x038086A8[ch], writes +0x402, redoes surround volume
+0x037ff168 SND_SetChannelTimer  # USA name; SOUNDxTMR = 0x10000 - timer
+0x037ff180 SND_SetChannelVolume  # USA name; volume 0x038086B8[ch] | shift<<8 to SOUNDxCNT low half
+0x037ff204 SND_StopChannel  # USA name; clears bit 31 of SOUNDxCNT, flag&1 sets hold bit 0x8000
+0x037ff230 SND_SetupChannelNoise  # USA name; SOUNDxCNT format 3 (0x60000000) without duty, timer
+0x037ff2e0 SND_SetupChannelPsg  # USA name; format 3 with duty<<24 (body partly mis-disassembled as data)
+0x037ff398 SND_SetupChannelPcm  # USA name (arm7); format/loop/pan/vol, SOUNDxSAD/PNT/LEN, timer
+0x037ff468 SND_CalcRandom  # USA name; LCG 0x0019660D/0x3C6EF35F on 0x038082F8, returns u16
+0x037ff49c SND_SinIdx  # USA name; quarter-wave sine table 0x03807E08, index 0..0x7F
+0x037ff508 SND_CalcChannelVolume  # USA name; clamps dB to -723..0, SVC_GetVolumeTable, shift by range
+0x037ff580 SVC_GetVolumeTable_veneer  # veneer to 0x0380455C (svc 0x1C GetVolumeTable)
+0x037ff58c SND_CalcTimer  # USA name; pitch in 1/768 octave steps, SVC_GetPitchTable, clamps 0x10..0xFFFF
+0x037ff6b4 SVC_GetPitchTable_veneer  # veneer to 0x03804558 (svc 0x1B GetPitchTable)
+0x037ff6c0 SndThread  # USA name; sound thread: inits, then loop wait/UpdateExChannel/CommandProc/SeqMain..
+0x037ff740 SndAlarmCallback  # USA name; OS_SendMessage(0x038086EC, 1) from the interval alarm
+0x037ff75c SNDi_UnlockMutex  # USA name; empty stub, called after SND_GetWaveDataAddress work
+0x037ff760 SNDi_LockMutex  # USA name; empty stub, called first in SND_GetWaveDataAddress
+0x037ff764 SND_SendWakeupMessage  # USA name; OS_SendMessage(0x038086EC, 2)
+0x037ff780 SND_WaitForIntervalTimer  # USA name; OS_ReceiveMessage blocking on 0x038086EC, returns msg
+0x037ff7ac SND_StopIntervalTimer  # USA name; OS_CancelAlarm(0x0380870C)
+0x037ff7c0 SND_StartIntervalTimer  # USA name; periodic alarm period 0xAA8 -> SndAlarmCallback
+0x037ff818 SND_InitIntervalTimer  # USA name; OS_InitMessageQueue(8 msgs) + OS_CreateAlarm
+0x037ff850 SND_CreateThread  # USA name; OS_CreateThread(SndThread, stack 0x400, prio r0) + wakeup
+0x037ff898 SND_Init  # USA name (arm7); once-only flag 0x038086C8, command init, SND_CreateThread
+0x037ff8d0 SND_IsCaptureActive  # USA name; SNDCAPxCNT 0x04000508+ch bit 7
+0x037ff8e8 SND_SetupCapture  # USA name; writes SNDCAPxCNT, DAD 0x04000510+ch*8, LEN
+0x037ff940 LfoMain  # USA name; LFO value of exchannel+0x28 scaled by target type, optional update
+0x037ff9dc SweepMain  # USA name; sweep pitch +0x32 * remaining (+0x18 - +0x14) / +0x18 via _ll_sdiv
+0x037ffa4c CompareExChannelVolume  # USA name; compares two exchannels' +0x24 volume via shift table 0x03807F2C
+0x037ffaac StartExChannel  # USA name; envelope -92544 (0xFFFE9680), attack phase, length, start LFO, flags
+0x037ffaf8 InitAllocExChannel  # USA name; callback/userdata +0x48/+0x4C, prio, defaults, ADSR 0x7F, LFO init
+0x037ffba4 CalcRelease  # USA name; rate 0x7F->0xFFFF, 0x7E->0x3C00, <0x32 2n+1, else 0x1E00/(0x7E-n)
+0x037ffc04 SND_GetLfoValue  # USA name; 0 if no depth or still delaying, else SinIdx(counter>>8)*depth*range
+0x037ffc54 SND_UpdateLfo  # USA name; delay counter then advances phase +0x08 by speed<<6
+0x037ffcb8 SND_StartLfo  # USA name; clears LFO counter +0x08 and delay counter +0x06
+0x037ffcc8 SND_InitLfoParam  # USA name; target 0, depth 0, range 1, speed 0x10, delay 0
+0x037ffcec SND_InvalidateWave  # USA name; stops PCM exchannels whose data +0x44 is in [r0,r1]
+0x037ffd74 SND_GetLockedChannel  # USA name; flag&1 ? 0x03808BDC : 0x03808BE0
+0x037ffd94 SND_UnlockChannel  # USA name (arm7); clears mask from 0x03808BE0 or (flag&1) 0x03808BDC
+0x037ffdd0 SND_LockChannel  # USA name (arm7); stops/frees those channels, ORs mask into locked word
+0x037ffec8 SND_StopUnlockedChannel  # USA name; stops/frees channels in mask not locked (0x03808BE0)
+0x037fff90 SND_FreeExChannel  # USA name; clears callback +0x48 and userdata +0x4C if non-null
+0x037fffa4 SND_AllocExChannel  # USA name; picks lowest-prio free channel in order 0x03807F30, InitAllocExChannel
+0x038000dc SND_IsExChannelActive  # USA name; exchannel +3 bit 0
+0x038000ec SND_ReleaseExChannel  # USA name; envelope state +2 = 3 (release)
+0x038000f8 SND_SetExChannelRelease  # USA name; +0x20 = CalcRelease(n)
+0x03800114 SND_SetExChannelSustain  # USA name; +0x1D = n
+0x0380011c SND_SetExChannelDecay  # USA name; +0x1E = CalcRelease(n)
+0x03800138 SND_SetExChannelAttack  # USA name; +0x1C = 0xFF-n, or table 0x03807F40 for n>=0x6D
+0x0380015c SND_UpdateExChannelEnvelope  # USA name; ADSR state machine on +0x10 (attack/decay/sustain/release)
+0x03800210 SND_StartExChannelNoise  # USA name; only channels 14-15, type 2, timer 0x1F46
+0x0380025c SND_StartExChannelPsg  # USA name; channels 8-13, type 1, duty +0x44, timer 0x1F46
+0x038002b0 SND_StartExChannelPcm  # USA name; type 0, copies 12-byte wave info to +0x38, data +0x44
+0x038002ec SND_ExChannelMain  # USA name; per channel: envelope, sweep, LFO, CalcChannelVolume/CalcTimer
+0x03800604 SND_UpdateExChannel  # USA name; writes hardware: Stop/SetupChannelPcm/Psg/Noise, timer/vol/pan
+0x038007f0 SND_ExChannelInit  # USA name; 16 exchannels of 0x54 at 0x03808C04, clears locked masks
+0x03800850 SetTrackMute  # USA name; mode 0-3: clear/set mute bit 4, release (-1 / 127) and free channels
+0x038008d0 AllocTrack  # USA name; first free of 0x20 tracks (0x40 bytes) at 0x03809384, -1 if none
+0x03800914 GetVariablePtr  # USA name; shared work 0x03808C00: global vars +0x260, local per player +0x20
+0x03800958 PlayerSeqMain  # USA name; runs TrackSeqMain on the player's 16 tracks, closes finished ones
+0x038009d8 TrackSeqMain  # USA name; sequence command interpreter (notes inline; no separate NoteOnCommandProc)
+0x038013a4 NoteOnCommandProc  # snd_seq: ReadInstData, AllocExChannel w/ callback 0x03801754, SND_NoteOn; = USA NoteOnCommandProc
+0x038015b0 UpdatePlayerChannel  # snd_seq: 16 tracks GetPlayerTrack -> snd_seq_UpdateTrackChannel(track, player, 1); = USA
+0x038015f4 snd_seq_UpdateTrackChannel  # snd_seq: track vol/pitch/pan (table 0x03807E2C) into its channel list (+0x3C/+0x50); = USA
+0x03801754 snd_seq_ChannelCallback  # snd_seq: exchannel end callback, unlinks channel from track list +0x3C; = USA
+0x038017bc FinishPlayer  # snd_seq: ClosePlayerTrack for 16 tracks, clears player active bit; = USA
+0x038017fc ClosePlayerTrack  # snd_seq: CloseTrack, frees track slot in 0x03809384, sets player track id 0xFF; = USA
+0x03801850 CloseTrack  # snd_seq: ReleaseTrackChannelAll(-1) + FreeTrackChannelAll; = USA
+0x03801870 GetPlayerTrack  # snd_seq: player+8[idx] -> track 0x03809384 + id*0x40, NULL if 0xFF; = USA
+0x0380189c PlayerTempoMain  # snd_seq: tempo counter +0x1C step 0xF0, runs PlayerSeqMain, tick count to shared work; = USA
+0x0380195c FreeTrackChannelAll  # snd_seq: frees every exchannel in track list +0x3C, clears it; = USA
+0x03801998 ReleaseTrackChannelAll  # snd_seq: UpdateTrackChannel then release each active channel with rate; = USA
+0x03801a08 InitPlayer  # snd_seq: tempo 0x78, rate 0x100, vol 0x7F, track ids 0xFF, clears shared-work vars; = USA
+0x03801ab8 StartTrack  # snd_seq: track base +0x24 = data, cur +0x28 = data + offset; = USA
+0x03801acc InitTrack  # snd_seq: resets track flags, vol 0x7F, pan 0x40, bend range 2, porta, ch mask 0xFFFF
+0x03801bc0 ReadArg  # snd_seq: reads seq argument by type (u8/u16/varlen/variable/random range); = USA
+0x03801c88 ReadVar  # snd_seq: reads MIDI variable-length value at track cur +0x28; = USA
+0x03801cc8 Read24  # snd_seq: reads 3 bytes little-endian from track stream; = USA
+0x03801d28 Read16  # snd_seq: reads 2 bytes little-endian from track stream; = USA
+0x03801d78 ReadByte  # snd_seq: byte at address via 16-byte cache 0x03808BE8; = USA
+0x03801dc8 GetByteCache  # snd_seq: refills 16-byte read cache 0x03808BE8 from word-aligned address; = USA
+0x03801e04 SNDi_SetTrackParam  # snd_seq: writes u8/u16/u32 at offset into each masked track of player; = USA
+0x03801ea8 SNDi_SetPlayerParam  # snd_seq: writes u8/u16/u32 at offset into player 0x03809144+n*0x24; = USA
+0x03801ef4 SND_InvalidateBank  # snd_seq: FinishPlayer for active players whose bank (+0x20) lies in range; = USA
+0x03801f54 SND_InvalidateSeq  # snd_seq: FinishPlayer for players with a track cur ptr (+0x28) in range; = USA
+0x03801ff0 SND_SetTrackAllocatableChannel  # snd_seq: masked tracks +0x1E = channel mask, sets flag 0x80; = USA
+0x03802068 SND_SetTrackMute  # snd_seq: SetTrackMute (0x03800850) on each masked track; = USA
+0x038020dc SND_SkipSeq  # snd_seq: releases channels, runs PlayerSeqMain N ticks, adds ticks to shared work; = USA
+0x038021a8 SND_PauseSeq  # snd_seq: sets player pause bit 4, releases/frees all track channels; = USA
+0x0380222c SND_StopSeq  # snd_seq: FinishPlayer if active, clears player bit in shared work +4; = USA
+0x03802288 SND_StartSeq  # snd_seq: SND_PrepareSeq + SND_StartPreparedSeq; = USA
+0x038022a4 SND_StartPreparedSeq  # snd_seq: sets player started bit 2; = USA
+0x038022c4 SND_PrepareSeq  # snd_seq: InitPlayer, alloc/init tracks, parses 0xFE multitrack header; = USA
+0x03802418 SND_SeqMain  # snd_seq: per active player PlayerTempoMain + UpdatePlayerChannel, status to shared work; = USA
+0x038024b8 SND_SeqInit  # snd_seq: clears 16 players (0x03809144) and 32 tracks (0x03809384); = USA
+0x03802524 GetWaveData  # snd_bank: bank wave-arc slot +0x18, bounds-checks count, SND_GetWaveDataAddress; = USA
+0x03802564 SND_NoteOn  # snd_bank: starts PCM/PSG/noise exchannel from inst data, sets ADSR and pan; = USA
+0x038026d4 SND_ReadInstData  # snd_bank: inst type 1-5 / 16 drum set / 17 key split lookup, copies inst params; = USA
+0x03802858 SND_UpdateSharedWork  # snd_work: channel/capture active bitmasks into shared work +8/+0xA; = USA
+0x038028f8 SND_SetPlayerGlobalVariable  # snd_work: shared work u16 [+0x260 + idx*2] = value; = USA
+0x03802914 SND_SetPlayerLocalVariable  # snd_work: shared work player n*0x24 +0x20 var[idx] = value; = USA
+0x03802934 AlarmHandler  # snd_alarm: PXI_SendWordByFifo tag 7 with alarm id, retried; = USA
+0x03802964 SND_StopAlarm  # snd_alarm: OS_CancelAlarm on alarm n (0x03809B84 + n*0x40), bumps id; = USA
+0x038029a4 SND_StartAlarm  # snd_alarm: OS_SetAlarm or OS_SetPeriodicAlarm with AlarmHandler; = USA
+0x03802a6c SND_SetupAlarm  # snd_alarm: cancels then stores tick/period/id of alarm n; = USA
+0x03802ac8 SND_AlarmInit  # snd_alarm: clears active/id of the 8 alarms; = USA
+0x03802af4 ReadDriverInfo  # snd_command: copies exchannels 0x1180 bytes + channel ctrl + capture into info; = USA
+0x03802b60 StopTimer  # snd_command: stops alarms, channels, capture 0x04000508/9 then UpdateSharedWork; = USA
+0x03802c24 StartTimer  # snd_command: sets channel 0x04000403 bit 7, capture start, SND_StartAlarm; = USA
+0x03802d18 SetChannelPan  # snd_command: SND_SetChannelPan on each masked channel; = USA
+0x03802d60 SetChannelVolume  # snd_command: SND_SetChannelVolume(ch, vol, shift) on each masked channel; = USA
+0x03802db8 SetChannelTimer  # snd_command: SND_SetChannelTimer on each masked channel; = USA
+0x03802e00 InitPXI  # snd_command: PXI_SetFifoRecvCallback(7, PxiFifoCallback); = USA
+0x03802e18 PxiFifoCallback  # snd_command: command ptr -> OS_SendMessage queue 0x03809D84, 0 -> wakeup; = USA
+0x03802e6c SND_CommandProc  # snd_command: drains command queue, big switch over SND commands; = USA
+0x038032e4 SND_CommandInit  # snd_command: OS_InitMessageQueue(0x03809D84, 8), InitPXI, shared work = NULL; = USA
+0x03803324 FS_Init  # tail jump to CARD_Init; = USA FS_Init
+0x03803330 CARD_GetRomHeader  # returns 0x027FFA80; = USA
+0x03803384 CARD_Enable  # stores flag to 0x03809DC4; = USA CARD_Enable
+0x03803cc4 CARDi_CommandBegin  # stores command length/state to 0x0380A404 before each backup op; = USA
+0x03803cd4 CARDi_GetRomAccessor  # returns CARDi_ReadCard; = USA
+0x03803e8c CARDi_ReadCard  # empty (bx lr); returned by CARDi_GetRomAccessor; = USA
+0x0380421c CARDi_SendtoPxi  # PXI_SendWordByFifo tag 0xE, retries with SVC_WaitByLoop; = USA
+0x03804264 CARDi_TerminateARM7  # CTRDG_VibPulseEdgeUpdate(0), SND sleep, WVR_Shutdown, OS_Terminate; = USA
+0x03804458 CARDi_CallbackForPulledOut  # PXI cmd 1 -> CARDi_TerminateARM7 else OS_Terminate; = USA
+0x03804558 SVC_GetPitchTable  # svc 0x1B; = USA
+0x0380455c SVC_GetVolumeTable  # svc 0x1C; = USA
+0x038045a4 SpiPxiCallback  # spi: dispatches PXI to NVRAM/TP/PM/MIC_AnalyzeCommand by tag; = USA
+0x03804614 SpiCommonThread  # spi: message loop 0x0380A8FC -> TP/NVRAM/MIC/PM_ExecuteProcess; = USA
+0x03804ab4 SetStability  # tp: sets range +0x24/+0x28 in 0x0380AAF4, SPIi_ReturnResult; = USA
+0x03804afc TpVAlarmHandler  # tp: SPIi_SetEntry sampling, writes 0x027FFFAA/AC; = USA
+0x03804da8 TP_AutoAdjustRange  # tp: touch-count bytes 0x0380AAEC/AAF0, adjusts range in 0x0380AAF4; = USA
+0x038053bc TPi_DetectPos  # tp: SPI 0xD1/0x91 conversions on 0x040001C0/2, averages samples; = USA
+0x038055b4 TPi_DetectTouch  # tp: EXIi_SelectRcnt, SPI cmd 0x84 on 0x040001C0, reads touch line; = USA
+0x03805c5c PMi_ChangeSpiModeTP  # pm: 0x040001C0 = 0x8202; = USA
+0x03805c74 PMi_ChangeSpiMode  # pm: 0x040001C0 = 0x8002 | hold<<11; = USA
+0x03806000 SVC_Sleep_veneer  # tail jump to SVC_Sleep; PMi_DoSleep
+0x0380600c PM_GetLEDPattern  # pm: returns u32 at 0x0380AC08 (LED pattern); PM_AnalyzeCommand; = USA
+0x03806168 WvrBegin  # wvr: fills WMSP init params (buf 0x0380B47C, 0x600 bytes) and calls WMSP_Init; = USA
+0x03806244 WVR_Begin  # wvr: clears state 0x0380AC10/18, stores arg, WvrBegin, state 0x0380AC0C = 3; = USA
+0x03806298 MicTimerHandler  # mic: SPIi_CheckEntry, ExecSampling12/8, stores sample to buffer and 0x027FFF90; = USA
+0x03806400 MIC_TimerHandler  # mic: MicTimerHandler, sets IRQ check 0x0380FFF8 bit 0x40, acks 0x04000214; = USA
+0x03806698 MicSetSamplingTimer  # mic: span -> prescaler +0x36 (0-3) and reload 0x10000-span>>n +0x34; = USA
+0x03806be0 MIC_IrqHandler  # mic: IRQ dispatcher (IE/IF 0x04000210/214, mask 0x01DF3FFF); = USA MIC_IrqHandler
+0x03806c14 MIC_IrqHandler_Body  # mic: second half of MIC_IrqHandler (falls through from 0x03806be0; split label)
+0x0380714c SVC_CpuSet_veneer  # tail jump to SVC_CpuSet; CTRDGi_InitCommon
+0x03807158 CTRDGi_CallbackForSetPhi  # ctrdg: PXI cmd 3 sets PHI bits of 0x04000204, replies tag 0x11; = USA
+0x038071dc CTRDGi_TerminateARM7  # ctrdg: CTRDG_VibPulseEdgeUpdate(0), SND sleep, WVR_Shutdown, OS_Terminate; = USA
+0x038073c4 CTRDGi_VibOnOff  # ctrdg: stores state 0x0380BBD0 and writes 0x08001000; = USA
+0x03807608 CTRDGi_CallbackForCTREx  # ctrdg: forwards PXI data to CTRDG_VibPulseEdgeUpdate; = USA

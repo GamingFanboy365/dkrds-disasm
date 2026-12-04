@@ -7344,7 +7344,7 @@ ov00_data_020e5ba4: @ 0x020e5ba4
 	str r1, [r4, #0x14]
 	str r1, [r4, #0x18]
 	strh r1, [r4]
-	bl Obj101Base_Start
+	bl StartBoostMeter_Start
 .Lov00_020e5bc2:
 	movs r0, #0
 	ldrsh r0, [r4, r0]
@@ -7353,7 +7353,7 @@ ov00_data_020e5ba4: @ 0x020e5ba4
 	cmp r0, #0x5f
 	bge .Lov00_020e5be6
 	adds r0, r6, #0
-	bl Obj101Base_GetPowerLevel
+	bl StartBoostMeter_GetPowerLevel
 	adds r5, r4, #0
 	adds r5, #0x14
 	ldr r2, [r4, #0x14]
@@ -7859,7 +7859,7 @@ ov00_data_020e5fac: @ 0x020e5fac
 	bl ObjectManager_FindByType
 	cmp r0, #0
 	beq .Lov00_020e6002
-	bl Obj15E_AddMinimapIcon
+	bl WishStartGate_AddMinimapIcon
 	b .Lov00_020e6002
 .Lov00_020e5ff6:
 	ldr r1, [r2]

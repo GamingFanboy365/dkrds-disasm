@@ -1487,37 +1487,37 @@ ov02_data_020ffcc0: @ 0x020ffcc0
 ov02_data_020ffcc4: @ 0x020ffcc4
 	.word 0x00000020
 ov02_data_020ffcc8: @ 0x020ffcc8
-	.word 0x0000002d, 0x00000000, 0x00000000, Obj12C_Init
-	.word Obj12C_Update, Obj12C_Dtor, Obj12C_DeletingDtor, Object_Vfunc10
+	.word 0x0000002d, 0x00000000, 0x00000000, FrontEndLogo_Init
+	.word FrontEndLogo_Update, FrontEndLogo_Dtor, FrontEndLogo_DeletingDtor, Object_Vfunc10
 	.word Object_Vfunc14, Object_Vfunc18, Object_HandleMessage, 0x00000000
 	.word 0x00000000
 ov02_data_020ffcfc: @ 0x020ffcfc
-	.word Obj13A_Init, Obj13A_Update, Obj13A_Dtor, Obj13A_DeletingDtor
+	.word TrackEditorTT_Init, TrackEditorTT_Update, TrackEditorTT_Dtor, TrackEditorTT_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_020ffd28: @ 0x020ffd28
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
 	.word AnimObject_Vfunc3C, 0x00000000, 0x00000000
 ov02_data_020ffd44: @ 0x020ffd44
-	.word Obj142_Init, Obj142_Update, Obj142_Dtor, Obj142_DeletingDtor
+	.word ResultsTrophy_Init, ResultsTrophy_Update, ResultsTrophy_Dtor, ResultsTrophy_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_020ffd70: @ 0x020ffd70
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
 	.word AnimObject_Vfunc3C, 0x00000000, 0x00000000
 ov02_data_020ffd8c: @ 0x020ffd8c
-	.word Obj0C0_Init, Obj0C0_Update, Obj0C0_Dtor, Obj0C0_DeletingDtor
+	.word FrontEndKart_Init, FrontEndKart_Update, FrontEndKart_Dtor, FrontEndKart_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_020ffdb8: @ 0x020ffdb8
-	.word thunk_Obj0C0_Draw, thunk_Object_GetSegments_4, AnimObject_Draw, DrawObject_Draw
+	.word thunk_FrontEndKart_Draw, thunk_Object_GetSegments_4, AnimObject_Draw, DrawObject_Draw
 	.word 0x00000000, 0x00000000
 ov02_data_020ffdd0: @ 0x020ffdd0
-	.word Obj00B_Init, Obj00B_Update, Obj00B_Dtor, Obj00B_DeletingDtor
+	.word FrontEndBackdrop_Init, FrontEndBackdrop_Update, FrontEndBackdrop_Dtor, FrontEndBackdrop_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_020ffdfc: @ 0x020ffdfc
-	.word thunk_Obj00B_Draw, thunk_Object_GetSegments_4, AnimObject_Draw, Obj00B_Draw
+	.word thunk_FrontEndBackdrop_Draw, thunk_Object_GetSegments_4, AnimObject_Draw, FrontEndBackdrop_Draw
 ov02_data_020ffe0c: @ 0x020ffe0c
 	.word 0x0000085b
 ov02_data_020ffe10: @ 0x020ffe10
@@ -1539,54 +1539,54 @@ ov02_data_020ffe8c: @ 0x020ffe8c
 ov02_data_020ffe94: @ 0x020ffe94
 	.word 0x0000004c, 0x00000001, 0x00000000, 0x00000000
 ov02_data_020ffea4: @ 0x020ffea4
-	.word Obj13BBase_Init, Obj13BBase_Update, Obj13BBase_Dtor, Obj13BBase_DeletingDtor
+	.word MenuActor_Init, MenuActor_Update, MenuActor_Dtor, MenuActor_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_020ffed0: @ 0x020ffed0
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
-	.word AnimObject_Vfunc3C, Obj13BBase_Vfunc40, Obj13BBase_Vfunc44, Obj13BBase_Vfunc48
-	.word Obj13BBase_Callback1, 0x00000000, 0x00000000
+	.word AnimObject_Vfunc3C, MenuActor_StateMoveIn, MenuActor_StateIdle, MenuActor_StateMoveOut
+	.word MenuActor_Callback1, 0x00000000, 0x00000000
 ov02_data_020ffefc: @ 0x020ffefc
-	.word Obj13D_Init, Obj13D_Update, Obj13D_Dtor, Obj13D_DeletingDtor
+	.word PreviewHovercraft_Init, PreviewHovercraft_Update, PreviewHovercraft_Dtor, PreviewHovercraft_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_020fff28: @ 0x020fff28
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
-	.word Obj13D_Vfunc3C, Obj13BBase_Vfunc40, Obj13BBase_Vfunc44, Obj13BBase_Vfunc48
-	.word Obj13BBase_Callback1, Obj13CBase_Vfunc50, Obj13D_Callback1, 0x00000000
+	.word PreviewHovercraft_Draw, MenuActor_StateMoveIn, MenuActor_StateIdle, MenuActor_StateMoveOut
+	.word MenuActor_Callback1, PreviewVehicle_LoadModel, PreviewHovercraft_SetVehicleLook, 0x00000000
 	.word 0x00000000
 ov02_data_020fff5c: @ 0x020fff5c
-	.word Obj13C_Init, Obj13CBase_Update, Obj13C_Dtor, Obj13C_DeletingDtor
+	.word PreviewCar_Init, PreviewVehicle_Update, PreviewCar_Dtor, PreviewCar_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_020fff88: @ 0x020fff88
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
-	.word Obj13C_Vfunc3C, Obj13BBase_Vfunc40, Obj13BBase_Vfunc44, Obj13BBase_Vfunc48
-	.word Obj13BBase_Callback1, Obj13CBase_Vfunc50, Obj13CBase_Vfunc54, 0x00000000
+	.word PreviewCar_Draw, MenuActor_StateMoveIn, MenuActor_StateIdle, MenuActor_StateMoveOut
+	.word MenuActor_Callback1, PreviewVehicle_LoadModel, PreviewVehicle_Vfunc54, 0x00000000
 	.word 0x00000000
 ov02_data_020fffbc: @ 0x020fffbc
-	.word Obj13CBase_Init, Obj13CBase_Update, Obj13CBase_Dtor, Obj13CBase_DeletingDtor
+	.word PreviewVehicle_Init, PreviewVehicle_Update, PreviewVehicle_Dtor, PreviewVehicle_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_020fffe8: @ 0x020fffe8
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
-	.word Obj13CBase_Vfunc3C, Obj13BBase_Vfunc40, Obj13BBase_Vfunc44, Obj13BBase_Vfunc48
-	.word Obj13BBase_Callback1, Obj13CBase_Vfunc50, Obj13CBase_Vfunc54, 0x00000000
+	.word PreviewVehicle_Draw, MenuActor_StateMoveIn, MenuActor_StateIdle, MenuActor_StateMoveOut
+	.word MenuActor_Callback1, PreviewVehicle_LoadModel, PreviewVehicle_Vfunc54, 0x00000000
 	.word 0x00000000
 ov02_data_0210001c: @ 0x0210001c
-	.word Obj13E_Init, Obj13E_Update, Obj13E_Dtor, Obj13E_DeletingDtor
+	.word PreviewPlane_Init, PreviewPlane_Update, PreviewPlane_Dtor, PreviewPlane_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_02100048: @ 0x02100048
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
-	.word Obj13E_Vfunc3C, Obj13BBase_Vfunc40, Obj13BBase_Vfunc44, Obj13BBase_Vfunc48
-	.word Obj13BBase_Callback1, Obj13CBase_Vfunc50, Obj13CBase_Vfunc54, 0x00000000
-	.word 0x00000000, Obj13B_Init, Obj13B_Update, Obj13B_Dtor
-	.word Obj13B_DeletingDtor, Object_Vfunc10, Object_Vfunc14, Object_Vfunc18
+	.word PreviewPlane_Draw, MenuActor_StateMoveIn, MenuActor_StateIdle, MenuActor_StateMoveOut
+	.word MenuActor_Callback1, PreviewVehicle_LoadModel, PreviewVehicle_Vfunc54, 0x00000000
+	.word 0x00000000, WishesTaj_Init, WishesTaj_Update, WishesTaj_Dtor
+	.word WishesTaj_DeletingDtor, Object_Vfunc10, Object_Vfunc14, Object_Vfunc18
 	.word Object_HandleMessage, Object_GetSegments, 0x00000000, 0x00000000
 	.word thunk_AnimObject_DrawTransformed_2, thunk_Object_GetSegments_4, AnimObject_Draw, AnimObject_DrawTransformed
-	.word AnimObject_Vfunc3C, Obj13BBase_Vfunc40, Obj13BBase_Vfunc44, Obj13BBase_Vfunc48
-	.word Obj13BBase_Callback1
+	.word AnimObject_Vfunc3C, MenuActor_StateMoveIn, MenuActor_StateIdle, MenuActor_StateMoveOut
+	.word MenuActor_Callback1
 ov02_data_021000cc: @ 0x021000cc
 	.word 0x0ff00ff1, 0x0ff40ff3
 	.byte 0xf2, 0x0f

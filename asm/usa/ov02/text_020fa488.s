@@ -4936,7 +4936,7 @@ FrontEndScene_Load: @ 0x020fca70
 	ldr r0, ov02_data_020fcc24 @ =0x00000534
 	adds r1, r4, #0
 	ldr r0, [r5, r0]
-	bl Obj0C0_SetIntro
+	bl FrontEndKart_SetIntro
 	movs r0, #0
 	movs r1, #0x53
 	mvns r0, r0
@@ -4957,7 +4957,7 @@ FrontEndScene_Load: @ 0x020fca70
 	adds r1, #0x10
 	ldrb r1, [r5, r1]
 	ldr r0, [r5, r0]
-	bl Obj0C0_Nop
+	bl FrontEndKart_Nop
 	movs r3, #0
 	str r3, [sp]
 	ldr r0, ov02_data_020fcc20 @ =0x027e0bb4
@@ -5306,7 +5306,7 @@ FrontEndScene_MainUpdate: @ 0x020fcd30
 	bne .Lov02_020fcdec
 	subs r2, #0x44
 	ldr r0, [r4, r2]
-	bl Obj0C0_IsIntroDone
+	bl FrontEndKart_IsIntroDone
 	cmp r0, #0
 	bne .Lov02_020fcde2
 .Lov02_020fcde0:
@@ -7763,12 +7763,12 @@ FrontEndScene_UpdateFade: @ 0x020fe0e8
 	bne .Lov02_020fe132
 	subs r0, #0x30
 	ldr r0, [r5, r0]
-	bl Obj12C_SlideIn
+	bl FrontEndLogo_SlideIn
 	pop {r3, r4, r5, pc}
 .Lov02_020fe132:
 	subs r0, #0x30
 	ldr r0, [r5, r0]
-	bl Obj12C_SlideOut
+	bl FrontEndLogo_SlideOut
 .Lov02_020fe13a:
 	pop {r3, r4, r5, pc}
 ov02_data_020fe13c: @ 0x020fe13c

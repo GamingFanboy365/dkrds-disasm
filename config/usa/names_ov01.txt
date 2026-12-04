@@ -14,46 +14,46 @@
 0x020e5450 RaceDoorMenu_Update  # vtable 0x020F60F0
 0x020e5374 RaceDoorMenu_Dtor
 0x020e53ac RaceDoorMenu_DeletingDtor
-0x020e8290 Obj0A5_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020e3a9c Obj0D5_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020e8290 TajToken_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020e3a9c WizpigHeadStatue_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020efa18 MagicLamp_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020ebdb0 Obj048_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020e7444 Obj05E_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020f4f98 Obj0BC_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020ebdb0 HubCrackedWall_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020e7444 TajRival_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020f4f98 HubFrog_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020e8484 ShapePuzzle_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020e37ac Obj0C3_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020ef900 Obj112_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020ed3a8 Obj10B_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020f0478 Obj04E_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020e37ac TajRaceCheckpoint_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020ef900 LampRubSparkle_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020ed3a8 TrophyDisplay_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020f0478 TentVase_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020ec7e8 TrophyRaceEntrance_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020f1718 Taj_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020e3df4 HubDoor_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020e53e8 RaceDoorMenu_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 # object draw methods (secondary +0x48 vtable slot 0, reached through a this-adjusting thunk)
-0x020e8358 Obj0A5_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020e83b0 thunk_Obj0A5_Draw  # this -= 0x48, then the draw method
-0x020e3b9c Obj0D5_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020e3c18 thunk_Obj0D5_Draw  # this -= 0x48, then the draw method
-0x020ebea4 Obj048_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020ec7b0 thunk_Obj048_Draw  # this -= 0x48, then the draw method
-0x020e64f4 Obj0BF_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020e7428 thunk_Obj0BF_Draw  # this -= 0x48, then the draw method
-0x020e7968 Obj05E_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020e8274 thunk_Obj05E_Draw  # this -= 0x48, then the draw method
-0x020ea288 Obj061_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020eb664 thunk_Obj061_Draw  # this -= 0x48, then the draw method
+0x020e8358 TajToken_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e83b0 thunk_TajToken_Draw  # this -= 0x48, then the draw method
+0x020e3b9c WizpigHeadStatue_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e3c18 thunk_WizpigHeadStatue_Draw  # this -= 0x48, then the draw method
+0x020ebea4 HubCrackedWall_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020ec7b0 thunk_HubCrackedWall_Draw  # this -= 0x48, then the draw method
+0x020e64f4 SlidingIceBlock_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e7428 thunk_SlidingIceBlock_Draw  # this -= 0x48, then the draw method
+0x020e7968 TajRival_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e8274 thunk_TajRival_Draw  # this -= 0x48, then the draw method
+0x020ea288 ScratchCardGame_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020eb664 thunk_ScratchCardGame_Draw  # this -= 0x48, then the draw method
 0x020e8534 ShapePuzzle_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x020e8f28 thunk_ShapePuzzle_Draw  # this -= 0x48, then the draw method
-0x020e3990 Obj0C3_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020e3a80 thunk_Obj0C3_Draw  # this -= 0x48, then the draw method
-0x020f1450 Obj0B3_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020f15cc thunk_Obj0B3_Draw  # this -= 0x48, then the draw method
-0x020eb80c Obj084_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020eb888 thunk_Obj084_Draw  # this -= 0x48, then the draw method
-0x020ebcf8 Obj107_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020ec794 thunk_Obj107_Draw  # this -= 0x48, then the draw method
-0x020ed448 Obj10B_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020ed500 thunk_Obj10B_Draw  # this -= 0x48, then the draw method
+0x020e3990 TajRaceCheckpoint_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e3a80 thunk_TajRaceCheckpoint_Draw  # this -= 0x48, then the draw method
+0x020f1450 GrassPatch_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020f15cc thunk_GrassPatch_Draw  # this -= 0x48, then the draw method
+0x020eb80c LighthouseLaunch_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020eb888 thunk_LighthouseLaunch_Draw  # this -= 0x48, then the draw method
+0x020ebcf8 Coconut_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020ec794 thunk_Coconut_Draw  # this -= 0x48, then the draw method
+0x020ed448 TrophyDisplay_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020ed500 thunk_TrophyDisplay_Draw  # this -= 0x48, then the draw method
 0x020e9aa4 CarveRock_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x020ea010 thunk_CarveRock_Draw  # this -= 0x48, then the draw method
 0x020ed2a0 TrophyRaceEntrance_Draw  # secondary (+0x48) vtable slot 0 via thunk
@@ -67,68 +67,68 @@
 0x020e322c HubScene_SpawnObjects  # ObjectManager_SpawnFromPlacement over the hub's placement list
 0x020e3158 HubScene_SetupPlacements  # walks placement types, gated by progress flags
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020e3b80 Obj0D5_Update
-0x020e3bc0 Obj0D5_Dtor
-0x020e3be8 Obj0D5_DeletingDtor
-0x020e7684 Obj05E_Update
-0x020e76f8 Obj05E_Dtor
-0x020e7760 Obj05E_DeletingDtor
-0x020e82cc Obj0A5_Update
-0x020e8300 Obj0A5_Dtor
-0x020e8328 Obj0A5_DeletingDtor
+0x020e3b80 WizpigHeadStatue_Update
+0x020e3bc0 WizpigHeadStatue_Dtor
+0x020e3be8 WizpigHeadStatue_DeletingDtor
+0x020e7684 TajRival_Update
+0x020e76f8 TajRival_Dtor
+0x020e7760 TajRival_DeletingDtor
+0x020e82cc TajToken_Update
+0x020e8300 TajToken_Dtor
+0x020e8328 TajToken_DeletingDtor
 0x020e83cc ShapePuzzle_Dtor
 0x020e8424 ShapePuzzle_DeletingDtor
 0x020e85c8 ShapePuzzle_Update
-0x020ebd20 Obj048_Dtor
-0x020ebd64 Obj048_DeletingDtor
-0x020ebec8 Obj048_Update
+0x020ebd20 HubCrackedWall_Dtor
+0x020ebd64 HubCrackedWall_DeletingDtor
+0x020ebec8 HubCrackedWall_Update
 0x020ecbec TrophyRaceEntrance_Update
 0x020ed2a8 TrophyRaceEntrance_Dtor
 0x020ed318 TrophyRaceEntrance_DeletingDtor
-0x020ed444 Obj10B_Update
-0x020ed484 Obj10B_Dtor
-0x020ed4c0 Obj10B_DeletingDtor
-0x020ef8a8 Obj112_Dtor
-0x020ef8d0 Obj112_DeletingDtor
-0x020ef928 Obj112_Update
+0x020ed444 TrophyDisplay_Update
+0x020ed484 TrophyDisplay_Dtor
+0x020ed4c0 TrophyDisplay_DeletingDtor
+0x020ef8a8 LampRubSparkle_Dtor
+0x020ef8d0 LampRubSparkle_DeletingDtor
+0x020ef928 LampRubSparkle_Update
 0x020ef950 MagicLamp_Dtor
 0x020ef9b0 MagicLamp_DeletingDtor
 0x020efb18 MagicLamp_Update
-0x020f0400 Obj04E_Dtor
-0x020f0438 Obj04E_DeletingDtor
-0x020f05dc Obj04E_Update
-0x020f4ef8 Obj0BC_Dtor
-0x020f4f44 Obj0BC_DeletingDtor
-0x020f517c Obj0BC_Update
+0x020f0400 TentVase_Dtor
+0x020f0438 TentVase_DeletingDtor
+0x020f05dc TentVase_Update
+0x020f4ef8 HubFrog_Dtor
+0x020f4f44 HubFrog_DeletingDtor
+0x020f517c HubFrog_Update
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020e5da8 Obj119_Init
-0x020e5e34 Obj119_Update
-0x020e5f24 Obj119_Dtor
-0x020e5f30 Obj119_DeletingDtor
-0x020ea048 Obj061_Init
-0x020ea11c Obj061_Update
-0x020ea330 Obj061_Dtor
-0x020ea3d8 Obj061_DeletingDtor
-0x020eb680 Obj084_Init
-0x020eb784 Obj084_Update
-0x020eb830 Obj084_Dtor
-0x020eb858 Obj084_DeletingDtor
-0x020eb8a4 Obj05D_Init
-0x020eb8c8 Obj05D_Update
-0x020eb924 Obj05D_Dtor
-0x020eb930 Obj05D_DeletingDtor
-0x020eba54 Obj107_Dtor
-0x020eba8c Obj107_DeletingDtor
-0x020ebacc Obj107_Init
-0x020ebb5c Obj107_Update
-0x020ec0d8 Obj0AD_Dtor
-0x020ec118 Obj0AD_DeletingDtor
-0x020ec160 Obj0AD_Init
-0x020ec2d4 Obj0AD_Update
-0x020ed51c Obj10C_Init
-0x020ed574 Obj10C_Update
-0x020ed7e4 Obj10C_Dtor
-0x020ed7f0 Obj10C_DeletingDtor
+0x020e5da8 TeleportSparkles_Init
+0x020e5e34 TeleportSparkles_Update
+0x020e5f24 TeleportSparkles_Dtor
+0x020e5f30 TeleportSparkles_DeletingDtor
+0x020ea048 ScratchCardGame_Init
+0x020ea11c ScratchCardGame_Update
+0x020ea330 ScratchCardGame_Dtor
+0x020ea3d8 ScratchCardGame_DeletingDtor
+0x020eb680 LighthouseLaunch_Init
+0x020eb784 LighthouseLaunch_Update
+0x020eb830 LighthouseLaunch_Dtor
+0x020eb858 LighthouseLaunch_DeletingDtor
+0x020eb8a4 TajFinishLine_Init
+0x020eb8c8 TajFinishLine_Update
+0x020eb924 TajFinishLine_Dtor
+0x020eb930 TajFinishLine_DeletingDtor
+0x020eba54 Coconut_Dtor
+0x020eba8c Coconut_DeletingDtor
+0x020ebacc Coconut_Init
+0x020ebb5c Coconut_Update
+0x020ec0d8 PalmCatapult_Dtor
+0x020ec118 PalmCatapult_DeletingDtor
+0x020ec160 PalmCatapult_Init
+0x020ec2d4 PalmCatapult_Update
+0x020ed51c FutureFunLandWarp_Init
+0x020ed574 FutureFunLandWarp_Update
+0x020ed7e4 FutureFunLandWarp_Dtor
+0x020ed7f0 FutureFunLandWarp_DeletingDtor
 0x020ee2d4 TajRaceChallenge_Update
 0x020eed0c TajRaceChallenge_Dtor
 0x020eed34 TajRaceChallenge_DeletingDtor
@@ -136,41 +136,41 @@
 0x020eed8c TajTargetChallenge_DeletingDtor
 0x020ef2e0 TajPickupChallenge_Dtor
 0x020ef30c TajPickupChallenge_DeletingDtor
-0x020f0170 Obj042_Init
-0x020f03e0 Obj042_Dtor
-0x020f03ec Obj042_DeletingDtor
-0x020f09b0 Obj04B_Dtor
-0x020f09e8 Obj04B_DeletingDtor
-0x020f0a28 Obj04B_Init
-0x020f0b8c Obj04B_Update
-0x020f0d38 Obj05A_Init
-0x020f0dac Obj05A_Update
-0x020f10c8 Obj05A_Dtor
-0x020f10d4 Obj05A_DeletingDtor
+0x020f0170 LampCloud_Init
+0x020f03e0 LampCloud_Dtor
+0x020f03ec LampCloud_DeletingDtor
+0x020f09b0 Cushion_Dtor
+0x020f09e8 Cushion_DeletingDtor
+0x020f0a28 Cushion_Init
+0x020f0b8c Cushion_Update
+0x020f0d38 TorchSmoke_Init
+0x020f0dac TorchSmoke_Update
+0x020f10c8 TorchSmoke_Dtor
+0x020f10d4 TorchSmoke_DeletingDtor
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020e382c Obj0C3_Update
-0x020e3918 Obj0C3_Dtor
-0x020e3950 Obj0C3_DeletingDtor
-0x020e5f60 Obj0BF_Dtor
-0x020e5fc8 Obj0BF_DeletingDtor
-0x020e6034 Obj0BF_Init
-0x020e6390 Obj0BF_Update
-0x020e8e50 Obj108_Init
-0x020e8ea4 Obj108_Update
-0x020e8f08 Obj108_Dtor
-0x020e8f14 Obj108_DeletingDtor
+0x020e382c TajRaceCheckpoint_Update
+0x020e3918 TajRaceCheckpoint_Dtor
+0x020e3950 TajRaceCheckpoint_DeletingDtor
+0x020e5f60 SlidingIceBlock_Dtor
+0x020e5fc8 SlidingIceBlock_DeletingDtor
+0x020e6034 SlidingIceBlock_Init
+0x020e6390 SlidingIceBlock_Update
+0x020e8e50 ShapePuzzleCanvas_Init
+0x020e8ea4 ShapePuzzleCanvas_Update
+0x020e8f08 ShapePuzzleCanvas_Dtor
+0x020e8f14 ShapePuzzleCanvas_DeletingDtor
 0x020e96e8 CarveRock_Dtor
 0x020e9758 CarveRock_DeletingDtor
 0x020e97d0 CarveRock_Init
 0x020e9944 CarveRock_Update
-0x020e9f64 Obj036_Dtor
-0x020e9f8c Obj036_DeletingDtor
-0x020e9fb8 Obj036_Init
-0x020ea00c Obj036_Update
-0x020f10e8 Obj0B3_Init
-0x020f1348 Obj0B3_Dtor
-0x020f1370 Obj0B3_DeletingDtor
-0x020f13a0 Obj0B3_Update
+0x020e9f64 CarveRockStand_Dtor
+0x020e9f8c CarveRockStand_DeletingDtor
+0x020e9fb8 CarveRockStand_Init
+0x020ea00c CarveRockStand_Update
+0x020f10e8 GrassPatch_Init
+0x020f1348 GrassPatch_Dtor
+0x020f1370 GrassPatch_DeletingDtor
+0x020f13a0 GrassPatch_Update
 0x020f4508 TT_Dtor
 0x020f4570 TT_DeletingDtor
 0x020f45dc TT_Init
@@ -179,31 +179,31 @@
 0x020e2a98 HubScene_StateEnter  # state: SceneBase_StartWipe (wipe in), then -> HubScene_StateMain (pmf 0x020F5F78)
 0x020e2abc HubScene_StateMain  # state: first frame (+0x624) shows the balloon count HUD (Hud_Send 0x1F) if any balloons
 0x020e3a64 thunk_Object_GetSegments_3
-0x020e6aec Obj0BF_State1
-0x020e70c0 Obj0BF_State2
-0x020e71b0 Obj0BF_State3
-0x020e720c Obj0BF_State4
-0x020e7c88 Obj05E_State1
-0x020e7d0c Obj05E_State2
-0x020e7eac Obj05E_State3
+0x020e6aec SlidingIceBlock_State1
+0x020e70c0 SlidingIceBlock_State2
+0x020e71b0 SlidingIceBlock_State3
+0x020e720c SlidingIceBlock_State4
+0x020e7c88 TajRival_State1
+0x020e7d0c TajRival_State2
+0x020e7eac TajRival_State3
 0x020e8934 ShapePuzzle_State1
-0x020e8dc8 Obj108_Callback1
-0x020e9698 thunk_Obj116_Draw_2
+0x020e8dc8 ShapePuzzleCanvas_Callback1
+0x020e9698 thunk_SparkStreaks_Draw_2
 0x020e9af0 CarveRock_State1
 0x020e9f04 CarveRock_State2
-0x020ea02c thunk_Obj0DB_Draw_3
-0x020ea488 Obj061_State1
-0x020ea9d8 Obj061_State2
-0x020eab34 Obj061_State3
-0x020eae48 Obj061_State4
-0x020eaf38 Obj061_State5
-0x020ebbb0 Obj107_State1
-0x020ebcec Obj107_State2
-0x020ebf10 Obj048_State1
-0x020ec374 Obj0AD_State1
+0x020ea02c thunk_ElectricZone_Draw_3
+0x020ea488 ScratchCardGame_State1
+0x020ea9d8 ScratchCardGame_Scratch
+0x020eab34 ScratchCardGame_State3
+0x020eae48 ScratchCardGame_Close
+0x020eaf38 ScratchCardGame_State5
+0x020ebbb0 Coconut_Fly
+0x020ebcec Coconut_State2
+0x020ebf10 HubCrackedWall_StateIdle
+0x020ec374 PalmCatapult_State1
 0x020efccc MagicLamp_State1
 0x020efd58 MagicLamp_State2
-0x020f0634 Obj04E_State1
+0x020f0634 TentVase_StateIdle
 0x020f227c Taj_State1
 0x020f24f0 Taj_State2
 0x020f2620 Taj_State3
@@ -219,52 +219,52 @@
 0x020f40cc Taj_State13
 0x020f4394 Taj_State14
 0x020f4988 TT_State1
-0x020f566c Obj0BC_State1
-0x020f5738 Obj0BC_State2
-0x020f57f4 Obj0BC_State3
-0x020f5974 Obj0BC_State4
-0x020f5c40 Obj0BC_State5
+0x020f566c HubFrog_State1
+0x020f5738 HubFrog_State2
+0x020f57f4 HubFrog_State3
+0x020f5974 HubFrog_State4
+0x020f5c40 HubFrog_State5
 # thunks and address-taken handlers (tools/classnames.py)
-0x020e6b6c Obj0BF_State5
-0x020e6c08 Obj0BF_State6
-0x020e6ca0 Obj0BF_State7
-0x020e6cfc Obj0BF_State8
-0x020e6e18 Obj0BF_State9
-0x020e6eb4 Obj0BF_State10
-0x020e6f74 Obj0BF_State11
-0x020e70c4 Obj0BF_State12
+0x020e6b6c SlidingIceBlock_State5
+0x020e6c08 SlidingIceBlock_State6
+0x020e6ca0 SlidingIceBlock_State7
+0x020e6cfc SlidingIceBlock_State8
+0x020e6e18 SlidingIceBlock_State9
+0x020e6eb4 SlidingIceBlock_State10
+0x020e6f74 SlidingIceBlock_State11
+0x020e70c4 SlidingIceBlock_State12
 0x020e9b24 CarveRock_State3
 0x020e9b90 CarveRock_State4
 0x020e9d04 CarveRock_State5
 0x020e9de0 CarveRock_State6
 0x020e9e58 CarveRock_State7
-0x020ea4e4 Obj061_State6
-0x020ea6e4 Obj061_State7
+0x020ea4e4 ScratchCardGame_State6
+0x020ea6e4 ScratchCardGame_State7
 0x020f236c Taj_State15
 0x020f2474 Taj_State16
 0x020f3b54 Taj_State17
 0x020f4390 Taj_State18
 #
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020e7214 Obj109_Init
-0x020e728c Obj109_Update
-0x020e73ec Obj109_Dtor
-0x020e73f8 Obj109_DeletingDtor
-0x020e8f44 Obj05B_Init
-0x020e9010 Obj05B_Update
-0x020e9088 Obj05B_Dtor
-0x020e90bc Obj05B_DeletingDtor
-0x020eb944 Obj085_Init
-0x020eb9a0 Obj085_Update
-0x020eb9e0 Obj085_Dtor
-0x020eba08 Obj085_DeletingDtor
+0x020e7214 GoldenBalloonReveal_Init
+0x020e728c GoldenBalloonReveal_Update
+0x020e73ec GoldenBalloonReveal_Dtor
+0x020e73f8 GoldenBalloonReveal_DeletingDtor
+0x020e8f44 BlowOutTorch_Init
+0x020e9010 BlowOutTorch_Update
+0x020e9088 BlowOutTorch_Dtor
+0x020e90bc BlowOutTorch_DeletingDtor
+0x020eb944 Lighthouse_Init
+0x020eb9a0 Lighthouse_Update
+0x020eb9e0 Lighthouse_Dtor
+0x020eba08 Lighthouse_DeletingDtor
 # thunks and address-taken handlers (tools/classnames.py)
-0x020e90f8 Obj05B_Callback1
-0x020e91fc Obj05B_State1
-0x020e9224 Obj05B_State2
+0x020e90f8 BlowOutTorch_Callback1
+0x020e91fc BlowOutTorch_State1
+0x020e9224 BlowOutTorch_State2
 #
 # thunks and address-taken handlers (tools/classnames.py)
-0x020e96b4 thunk_Obj05B_Callback1
+0x020e96b4 thunk_BlowOutTorch_Callback1
 #
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
 0x020ed804 TajChallenge_Init
@@ -282,35 +282,35 @@
 0x020edfc8 TajChallenge_State4
 0x020ee1c4 TajChallenge_State5
 #
-0x020e9678 Obj115_Dtor
-0x020e9684 Obj115_DeletingDtor
+0x020e9678 EmberSparks_Dtor
+0x020e9684 EmberSparks_DeletingDtor
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
 0x020f1644 Taj_Dtor
 0x020f16ac Taj_DeletingDtor
 0x020f1938 Taj_Update
 # class-specific virtual methods (tools/vtslots.py): Vfunc<vtable offset>
-0x020e6244 Obj0BF_Vfunc44
-0x020e6958 Obj0BF_Vfunc14
-0x020e7680 Obj05E_Vfunc14
-0x020e91f8 Obj05B_Vfunc14
+0x020e6244 SlidingIceBlock_Vfunc44
+0x020e6958 SlidingIceBlock_Vfunc14
+0x020e7680 TajRival_Vfunc14
+0x020e91f8 BlowOutTorch_Vfunc14
 0x020e98dc CarveRock_Vfunc44
-0x020ea204 Obj061_Vfunc14
-0x020ebba0 Obj107_Vfunc14
-0x020ebf00 Obj048_Vfunc14
-0x020f05fc Obj04E_Vfunc14
-0x020f0bbc Obj04B_Vfunc14
+0x020ea204 ScratchCardGame_Vfunc14
+0x020ebba0 Coconut_Vfunc14
+0x020ebf00 HubCrackedWall_OnHit
+0x020f05fc TentVase_OnHit
+0x020f0bbc Cushion_OnCollide
 0x020f1c4c Taj_Vfunc14
 0x020f2250 Taj_Vfunc18
 0x020f4768 TT_Vfunc14
-0x020f50f4 Obj0BC_Vfunc44
-0x020f5348 Obj0BC_Vfunc14
+0x020f50f4 HubFrog_Vfunc44
+0x020f5348 HubFrog_OnHit
 #
 # thunks and address-taken handlers (tools/classnames.py)
 0x020e5f44 thunk_ParticleSystem_Draw_3
-0x020ebf14 Obj048_Callback1
-0x020f0638 Obj04E_State2
-0x020f08e0 Obj04E_State3
-0x020f0c70 Obj04B_State1
+0x020ebf14 HubCrackedWall_StateBreak
+0x020f0638 TentVase_StateWobble
+0x020f08e0 TentVase_State3
+0x020f0c70 Cushion_StateSlide
 0x020f4a78 TT_State2
 0x020f4b84 TT_State3
 0x020f4c1c TT_State4
@@ -319,12 +319,12 @@
 0x020f4e34 TT_State7
 #
 # thunks and address-taken handlers (tools/classnames.py)
-0x020f0c6c Obj04B_Callback1
+0x020f0c6c Cushion_StateIdle
 #
 # class-specific virtual methods (tools/vtslots.py): Vfunc<vtable offset>
 0x020e8538 ShapePuzzle_Vfunc3C
 0x020e854c ShapePuzzle_Vfunc44
-0x020ec260 Obj0AD_Vfunc44
+0x020ec260 PalmCatapult_Vfunc44
 0x020ecaec TrophyRaceEntrance_Vfunc44
 0x020ecb00 TrophyRaceEntrance_Vfunc3C
 0x020ee2e8 TajRaceChallenge_Vfunc3C
@@ -339,10 +339,10 @@
 0x020e8a60 ShapePuzzle_State3
 0x020e8c1c ShapePuzzle_State4
 0x020e8ccc ShapePuzzle_State5
-0x020ec388 Obj0AD_State2
-0x020ec3f8 Obj0AD_State3
-0x020ec5bc Obj0AD_State4
-0x020ec6b4 Obj0AD_State5
+0x020ec388 PalmCatapult_State2
+0x020ec3f8 PalmCatapult_Aim
+0x020ec5bc PalmCatapult_State4
+0x020ec6b4 PalmCatapult_State5
 0x020efd64 MagicLamp_State3
 0x020efdd0 MagicLamp_State4
 0x020eff1c MagicLamp_State5
@@ -373,8 +373,8 @@
 0x020e34b4 HubDeps_Ctor  # vtable 0x020F5FBC, AssetDeps_Build
 0x020e34c8 HubDeps_IsPlayerCharacter  # (deps, character): character == race setup 0x020D127C +0x24
 0x020e34dc HubDeps_Collect  # vtable 0x020F5FBC slot 0: Character_DeclareAssets for the other characters, progress-gated assets
-0x020e37d0 Obj0C3_Activate  # (this, index): +0xA4 index, model 0xE6F scaled 0.3, minimap icon 0x12AA, state +0xB0 = 1
-0x020e3a38 Obj0C3_IsActive  # 1 when state +0xB0 is not 0/3, +0xA9 clear and +0x2C == 1.0; used by TajRaceChallenge
+0x020e37d0 TajRaceCheckpoint_Activate  # (this, index): +0xA4 index, model 0xE6F scaled 0.3, minimap icon 0x12AA, state +0xB0 = 1
+0x020e3a38 TajRaceCheckpoint_IsActive  # 1 when state +0xB0 is not 0/3, +0xA9 clear and +0x2C == 1.0; used by TajRaceChallenge
 0x020e3cf0 Hub_GetTracksCompleted  # (hub, &all08, &all0C): the hub's 4 tracks all have Progress bit 08 / bit 0C (race / touch chal.)
 0x020e3d58 Track_GetBossBeatenFlags  # (track, out[2]): Track_GetBossScene then BossScene_GetBeatenFlags
 0x020e3d68 BossScene_GetBeatenFlags  # (boss 0x84-0x87, out[2]): Progress flag pairs 0x20/0x40 .. 0x800/0x1000 (boss 1st / 2nd time)
@@ -421,27 +421,27 @@
 0x020e5d74 MessageZone_HideText  # destroys +0x2C
 0x020e5d88 MessageZoneTrigger_Dtor  # vtable 0x020F614C slot 0
 0x020e5d94 MessageZoneTrigger_DeletingDtor
-0x020e5e70 Obj119_InitParticle  # vtable slot 0x34: random offset 0.4, upward velocity, +0xA4[i] random size
-0x020e5ecc Obj119_UpdateParticle  # vtable slot 0x38: gravity -41, move, size grows, random kill
-0x020e61b0 Obj0BF_UpdateSlideSound  # (this, speed): looping SE_carve_01 (+0x278), volume from speed; stops at 0
-0x020e6218 Obj0BF_StopSlideSound  # stops +0x278
-0x020e6510 Obj0BF_Move  # friction 0.95, goal area -> State12 (success), sphere sweep with wall bounce/slide
-0x020e6770 Obj0BF_FollowGround  # World_ProbeGround below, steps height +0x308 toward it
-0x020e682c Obj0BF_MoveObj109  # carried Obj109 (+0x26C) follows this position + 0.5 until it starts rising
-0x020e685c Obj0BF_UpdateCameraZone  # camera placement id from a 2x3 position grid (0x020F5E3C), switches camera
-0x020e6a5c Obj0BF_CheckFail  # (this, force, sound): if Obj0EF +0x268 done or flag: SE_fail, reset; returns 1 when failed
-0x020e7330 Obj109_StartRising  # +0xB0 = y, +0xB4 = 1 (Obj109_Update then rises and spawns KeyPickup 0x60)
-0x020e7340 Obj109_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020e73bc Obj109_UpdateBounds  # Object_SetBounds from position and +0x84/+0x88
-0x020e740c thunk_Obj109_Draw  # this -= 0x48, then the draw method
-0x020e77d0 Obj05E_SetPathIndex  # global 0x020F6330 (challenge index, set by TajRaceChallenge code)
-0x020e77dc Obj05E_InitPath  # path follower +0x78 on path placement 0x32/0x33/0x34 chosen by 0x020F6330
-0x020e7820 Obj05E_UpdateBanking  # (this, targetYaw): yaw +0x3C, lean +0x324 with random sway, anim frame + roll matrix
-0x020e7a6c Obj05E_FindPath  # PathFinder_FindPath, copies the path to a new buffer (+0x354), restarts the path follower
-0x020e7b6c Obj05E_SetField35C  # +0x35C = arg; s16 +0x398: 1 -> 4, 2/3 -> 0 (called from TajPickupChallenge code)
-0x020e7b9c Obj05E_ComputeBrakeDecel  # +0x39C = -v^2 / (2 * distance to the next path node)
-0x020e7c14 Obj05E_TurnTowardHeading  # yaw +0x3C += -/+5.0 toward +0x368; returns 1 when within 3.0
-0x020e8394 Obj0A5_SetDone  # +0xA4 = flag; 1 removes both minimap icons (Update then counts +0xA8 and destroys it)
+0x020e5e70 TeleportSparkles_InitParticle  # vtable slot 0x34: random offset 0.4, upward velocity, +0xA4[i] random size
+0x020e5ecc TeleportSparkles_UpdateParticle  # vtable slot 0x38: gravity -41, move, size grows, random kill
+0x020e61b0 SlidingIceBlock_UpdateSlideSound  # (this, speed): looping SE_carve_01 (+0x278), volume from speed; stops at 0
+0x020e6218 SlidingIceBlock_StopSlideSound  # stops +0x278
+0x020e6510 SlidingIceBlock_Move  # friction 0.95, goal area -> State12 (success), sphere sweep with wall bounce/slide
+0x020e6770 SlidingIceBlock_FollowGround  # World_ProbeGround below, steps height +0x308 toward it
+0x020e682c SlidingIceBlock_MoveObj109  # carried GoldenBalloonReveal (+0x26C) follows this position + 0.5 until it starts rising
+0x020e685c SlidingIceBlock_UpdateCameraZone  # camera placement id from a 2x3 position grid (0x020F5E3C), switches camera
+0x020e6a5c SlidingIceBlock_CheckFail  # (this, force, sound): if ExitButton +0x268 done or flag: SE_fail, reset; returns 1 when failed
+0x020e7330 GoldenBalloonReveal_StartRising  # +0xB0 = y, +0xB4 = 1 (GoldenBalloonReveal_Update then rises and spawns GoldenBalloon 0x60)
+0x020e7340 GoldenBalloonReveal_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e73bc GoldenBalloonReveal_UpdateBounds  # Object_SetBounds from position and +0x84/+0x88
+0x020e740c thunk_GoldenBalloonReveal_Draw  # this -= 0x48, then the draw method
+0x020e77d0 TajRival_SetPathIndex  # global 0x020F6330 (challenge index, set by TajRaceChallenge code)
+0x020e77dc TajRival_InitPath  # path follower +0x78 on path placement 0x32/0x33/0x34 chosen by 0x020F6330
+0x020e7820 TajRival_UpdateBanking  # (this, targetYaw): yaw +0x3C, lean +0x324 with random sway, anim frame + roll matrix
+0x020e7a6c TajRival_FindPath  # PathFinder_FindPath, copies the path to a new buffer (+0x354), restarts the path follower
+0x020e7b6c TajRival_SetField35C  # +0x35C = arg; s16 +0x398: 1 -> 4, 2/3 -> 0 (called from TajPickupChallenge code)
+0x020e7b9c TajRival_ComputeBrakeDecel  # +0x39C = -v^2 / (2 * distance to the next path node)
+0x020e7c14 TajRival_TurnTowardHeading  # yaw +0x3C += -/+5.0 toward +0x368; returns 1 when within 3.0
+0x020e8394 TajToken_SetDone  # +0xA4 = flag; 1 removes both minimap icons (Update then counts +0xA8 and destroys it)
 0x020e85f0 ShapePuzzle_ClearCells  # zeroes the 64-bit drawn-cell mask +0x2BC
 0x020e8604 ShapePuzzle_DrawStroke  # (this, x, y, speed): rotates/scales the brush sprite toward the last point, trail sprites
 0x020e86e8 ShapePuzzle_UpdateCarveSound  # (this, speed): looping SE_carve_01 (+0x274), volume from speed
@@ -451,53 +451,53 @@
 0x020e87ec ShapePuzzle_MarkCell  # (this, x, y): sets the 16-px touch cell bit in +0x2BC (8 cells per row)
 0x020e8818 ShapePuzzle_SetupReward  # (pattern): object to spawn 0x61 / 0x10A / 0x60 key, adventure flags, sound 0x2B8
 0x020e88f8 ShapePuzzle_IsRewardNearby  # ObjectManager_FindNearest of types 0x61/0x10A/0x60 within the given range
-0x020e8d68 Obj108_PulseBrushShade  # global 0x020F71A8: shade +2 ping-pongs 1..5 while touching
-0x020e8d9c Obj108_GetRegionAt  # (x, y) -> 0 inner rect, 1 border band, 2 outside the paint canvas
-0x020e934c Obj05B_State3  # state (0x020F64A0): SE_flame_out, spawns 0x5A above, timer +0xEE = 1800
-0x020e93e0 Obj05B_UpdateSwing  # amplitude +0xF4, phase +0x108 += 0x4000: sin/cos into +0x9C/+0xA0
-0x020e942c Obj05B_DampSwing  # amplitude +0xF4 -= 0x30 (min 0); scale +0x114 steps toward 1.0
-0x020e947c Mic_GetLoudBinPeak  # Mic_GetLevelHistogram: max count over bins >= 100, minus 35 (r0 unused); Obj05B_State2 blow level
-0x020e94b8 Obj05B_EmitParticles  # spawns Obj115 (0x115) into +0x110 once at pos y+0xB33 (+0xD8/E0/E8 params), Obj116_Emit 5..14 random
-0x020e9580 Obj05B_Reset  # (this, active): +0x118 = active, clears +0xF0/+0xF4, Obj0F1 +0x10C slides out, State1; from TajTargetChallenge
-0x020e95d4 Obj05B_AddToMinimap  # Minimap_AddObject 0x1284/0x1285 + AddObjectType5 0xC9C/0xC9D, marks markers +0x38; from TajTargetChallenge_Vfunc3C
-0x020e9620 Obj05B_RemoveFromMinimap  # Minimap_RemoveObject + Minimap_RemoveObjectType5
-0x020e9630 Obj115_UpdateParticle  # vtable slot 0x38 (i): ParticleSystem_MoveParticle, velocity * 0xFD7 drag, Obj116_AgeParticle (no gravity)
+0x020e8d68 ShapePuzzleCanvas_PulseBrushShade  # global 0x020F71A8: shade +2 ping-pongs 1..5 while touching
+0x020e8d9c ShapePuzzleCanvas_GetRegionAt  # (x, y) -> 0 inner rect, 1 border band, 2 outside the paint canvas
+0x020e934c BlowOutTorch_FlameOut  # state (0x020F64A0): SE_flame_out, spawns 0x5A above, timer +0xEE = 1800
+0x020e93e0 BlowOutTorch_UpdateSwing  # amplitude +0xF4, phase +0x108 += 0x4000: sin/cos into +0x9C/+0xA0
+0x020e942c BlowOutTorch_DampSwing  # amplitude +0xF4 -= 0x30 (min 0); scale +0x114 steps toward 1.0
+0x020e947c Mic_GetLoudBinPeak  # Mic_GetLevelHistogram: max count over bins >= 100, minus 35 (r0 unused); BlowOutTorch_State2 blow level
+0x020e94b8 BlowOutTorch_EmitParticles  # spawns EmberSparks (0x115) into +0x110 once at pos y+0xB33 (+0xD8/E0/E8 params), SparkStreaks_Emit 5..14 random
+0x020e9580 BlowOutTorch_Reset  # (this, active): +0x118 = active, clears +0xF0/+0xF4, MicPrompt +0x10C slides out, State1; from TajTargetChallenge
+0x020e95d4 BlowOutTorch_AddToMinimap  # Minimap_AddObject 0x1284/0x1285 + AddObjectType5 0xC9C/0xC9D, marks markers +0x38; from TajTargetChallenge_Vfunc3C
+0x020e9620 BlowOutTorch_RemoveFromMinimap  # Minimap_RemoveObject + Minimap_RemoveObjectType5
+0x020e9630 EmberSparks_UpdateParticle  # vtable slot 0x38 (i): ParticleSystem_MoveParticle, velocity * 0xFD7 drag, SparkStreaks_AgeParticle (no gravity)
 0x020e96d0 Bits_MatchRequiredForbidden  # (required, forbidden, mask): 1 if all required bits set in mask and no forbidden bit
 0x020e997c CarveRock_UpdateCarveSound  # (this, speedSq): SE_carve_01 handle +0x408 (re)started, pitch/volume from stroke speed
 0x020e99e8 CarveRock_StopCarveSound  # stops +0x408 if playing, returns 1 if it was
 0x020e9a18 CarveRock_ClearShapeMask  # zeroes the 64-bit drawn-cell mask +0x3FC/+0x400
 0x020e9a2c CarveRock_MarkShapeCell  # (this, x, y): touch cell ((x-0x40)/16, (y-0x20)/16) of an 8x8 grid -> bit in +0x3FC/+0x400
 0x020e9a58 CarveRock_IsShapeComplete  # both mask words match fixed required/forbidden patterns (Bits_MatchRequiredForbidden); State4 -> SE_success
-0x020ea23c Obj061_InitCollider  # Object_InitCollider +0xD4 type 0xE, flags +0xFC, appended to collider list 0x027E0BE4
-0x020eaf48 Obj061_CreateCanvases  # once (+0x228): three 32x32 PaintCanvas sprites 0x9F7 at x 0x18/0x5D/0xA2, y 0x61; clears per-card state
-0x020eafe0 Obj061_CountClearedPixels  # counts zero pixels (PaintCanvas_GetPixel) of the current card: total +0x23E[i], inner 6..26 +0x246, sum +0x244
+0x020ea23c ScratchCardGame_InitCollider  # Object_InitCollider +0xD4 type 0xE, flags +0xFC, appended to collider list 0x027E0BE4
+0x020eaf48 ScratchCardGame_CreateCanvases  # once (+0x228): three 32x32 PaintCanvas sprites 0x9F7 at x 0x18/0x5D/0xA2, y 0x61; clears per-card state
+0x020eafe0 ScratchCardGame_CountClearedPixels  # counts zero pixels (PaintCanvas_GetPixel) of the current card: total +0x23E[i], inner 6..26 +0x246, sum +0x244
 0x020eb134 Counter16_IncrementWrap  # (u16 *p, n): ++*p, wraps to 0 at n, returns it
-0x020eb148 Obj061_UpdateScratchSound  # (this, speedSq): SE_carve_01 handle +0x340 (re)started, pitch/volume from stroke speed
-0x020eb1bc Obj061_StopScratchSound  # stops +0x340 if playing, returns 1 if it was
-0x020eb1ec Mic_GetPeakLevel  # Mic_GetLevelHistogram: highest non-empty bin - 60, as fx (0 if <= 0); r0 unused; blow strength for Obj061
-0x020eb230 Obj061_AddDust  # (this, x, y): ring of 30 points +0x248 (count +0x33C, cursor +0x33E), sprite 0x9F5 created into +0x338
-0x020eb2a8 Obj061_BlowDust  # mic peak * 0xCD pushes every dust point away from screen (128, 250), moves sprite +0x338 to point 0
-0x020eb358 Obj061_DrawDust  # Sprite_DrawAt sprite +0x338 at dust points 1..count-1
-0x020eb398 Obj061_AddBanana  # (this, x, y): ring of 15 points +0x34C (count +0x3C6), sprite 0x744 +0x348, ++total +0x3C4
-0x020eb43c Obj061_UpdateBananas  # moves points by +0x3D0/+0x3D4, off-screen ones -> Hud_Send(0xB) coins; all done -> SE_cash_register
-0x020eb5c8 Obj061_DrawBananas  # Sprite_DrawAt sprite +0x348 at banana points 1..count-1
-0x020eb614 Obj061_IsPointOnCard  # (card 0-2, x, y): inside the 64x64 rect at x 0x18/0x5D/0xA2, y 0x61..0xA1 (probably scratch cards)
-0x020eb8cc Obj05D_IsCrossedBy  # (this, start, delta, radius): Math_SweepSphereVsPlane vs plane pos +0x20 normal +0x48, hit in [0,1]
-0x020eb9bc Obj085_Draw  # secondary (+0x48) vtable slot 3 (same body as Obj084_Draw): vfunc 0x34 with +0x154/+0x184/+0x6C
-0x020eba38 thunk_Obj085_Draw  # this -= 0x48, then the draw method
-0x020ec358 Obj0AD_SetPullAnimTime  # latest AnimPlayer timer (+0x9C) time = pull +0x2B8 + 9.0; Obj0AD probably a slingshot firing Obj107
-0x020ec7cc thunk_SimpleTrigger_Draw_2  # this -= 0x48, SimpleTrigger_Draw; +0x48 vtables of Obj0AD/MagicLamp/TT
-0x020eca04 TrophyRaceEntrance_SpawnTrophy  # (this, hub bits): spawns Obj10B above, models 0x684-0x687 by grade bit and base 0x67F-0x683 by hub
+0x020eb148 ScratchCardGame_UpdateScratchSound  # (this, speedSq): SE_carve_01 handle +0x340 (re)started, pitch/volume from stroke speed
+0x020eb1bc ScratchCardGame_StopScratchSound  # stops +0x340 if playing, returns 1 if it was
+0x020eb1ec Mic_GetPeakLevel  # Mic_GetLevelHistogram: highest non-empty bin - 60, as fx (0 if <= 0); r0 unused; blow strength for ScratchCardGame
+0x020eb230 ScratchCardGame_AddDust  # (this, x, y): ring of 30 points +0x248 (count +0x33C, cursor +0x33E), sprite 0x9F5 created into +0x338
+0x020eb2a8 ScratchCardGame_BlowDust  # mic peak * 0xCD pushes every dust point away from screen (128, 250), moves sprite +0x338 to point 0
+0x020eb358 ScratchCardGame_DrawDust  # Sprite_DrawAt sprite +0x338 at dust points 1..count-1
+0x020eb398 ScratchCardGame_AddBanana  # (this, x, y): ring of 15 points +0x34C (count +0x3C6), sprite 0x744 +0x348, ++total +0x3C4
+0x020eb43c ScratchCardGame_UpdateBananas  # moves points by +0x3D0/+0x3D4, off-screen ones -> Hud_Send(0xB) coins; all done -> SE_cash_register
+0x020eb5c8 ScratchCardGame_DrawBananas  # Sprite_DrawAt sprite +0x348 at banana points 1..count-1
+0x020eb614 ScratchCardGame_IsPointOnCard  # (card 0-2, x, y): inside the 64x64 rect at x 0x18/0x5D/0xA2, y 0x61..0xA1 (probably scratch cards)
+0x020eb8cc TajFinishLine_IsCrossedBy  # (this, start, delta, radius): Math_SweepSphereVsPlane vs plane pos +0x20 normal +0x48, hit in [0,1]
+0x020eb9bc Lighthouse_Draw  # secondary (+0x48) vtable slot 3 (same body as LighthouseLaunch_Draw): vfunc 0x34 with +0x154/+0x184/+0x6C
+0x020eba38 thunk_Lighthouse_Draw  # this -= 0x48, then the draw method
+0x020ec358 PalmCatapult_SetPullAnimTime  # latest AnimPlayer timer (+0x9C) time = pull +0x2B8 + 9.0; PalmCatapult probably a slingshot firing Coconut
+0x020ec7cc thunk_SimpleTrigger_Draw_2  # this -= 0x48, SimpleTrigger_Draw; +0x48 vtables of PalmCatapult/MagicLamp/TT
+0x020eca04 TrophyRaceEntrance_SpawnTrophy  # (this, hub bits): spawns TrophyDisplay above, models 0x684-0x687 by grade bit and base 0x67F-0x683 by hub
 0x020ecb18 TrophyRaceEntrance_Activate  # if idle: eligible (func_0203fad4) -> +0x2A8 prompt; else +0x2A9 not-ready (Sound_PlayFail); +0x2AB open
 0x020eccf0 TrophyRaceEntrance_UpdatePrompt  # MessageBox text 0xE8F + YES/NO sprites or 0x12A5/0x5A2; yes -> HubScene_ExitToScene trophy race
 0x020ecfd8 TrophyRaceEntrance_UpdateYesNo  # slides YES/NO buttons in, touch/keys pick +0x2F4 (0 yes, 1 no), confirm sets +0x2F8/+0x2F9
 0x020ed1c4 TrophyRaceEntrance_RemoveYesNo  # removes input handler +0x2C0 and the YES/NO sprites +0x2D8..+0x2F0
 0x020ed284 TrophyRaceEntrance_CloseTextBox  # Object_Destroy MessageBox +0x2BC
-0x020ed3e4 Obj10B_SetModels  # (this, model, base model, scale): models +0x184/+0x78, matrices at scale and base scale, +0x1D8 = 1
-0x020ed66c Obj10C_InitParticle  # vtable slot 0x34 (i): random velocity, offset = velocity, velocity * -0x29, size 1.0
-0x020ed700 Obj10C_UpdateParticle  # slot 0x38 (i): velocity * 0x10A4, size * 0xF33, re-init when size < 0x19A or offset sign flips
-0x020ed8a4 TajChallenge_StartChallenge  # vtable 0x3C base: start point 0x64/0x66, Racer_Teleport, spawns Obj05E (not mode 3), State2
-0x020ed94c TajRaceChallenge_HasRacerCrossedLine  # Obj05D_IsCrossedBy(+0x6C, racer +0x48 position, racer +0x158 / 16, 1.0)
+0x020ed3e4 TrophyDisplay_SetModels  # (this, model, base model, scale): models +0x184/+0x78, matrices at scale and base scale, +0x1D8 = 1
+0x020ed66c FutureFunLandWarp_InitParticle  # vtable slot 0x34 (i): random velocity, offset = velocity, velocity * -0x29, size 1.0
+0x020ed700 FutureFunLandWarp_UpdateParticle  # slot 0x38 (i): velocity * 0x10A4, size * 0xF33, re-init when size < 0x19A or offset sign flips
+0x020ed8a4 TajChallenge_StartChallenge  # vtable 0x3C base: start point 0x64/0x66, Racer_Teleport, spawns TajRival (not mode 3), State2
+0x020ed94c TajRaceChallenge_HasRacerCrossedLine  # TajFinishLine_IsCrossedBy(+0x6C, racer +0x48 position, racer +0x158 / 16, 1.0)
 0x020edd18 TajChallenge_State6  # racing: control mode 3, slides sprite +0x64 to (300,96), timer +0x80, vfunc 0x20; also at 0x020F6E28
 0x020ee2c4 TajChallenge_CreateHud  # vtable slot 0x2C, empty (TajChallenge_Init calls it)
 0x020ee2c8 TajChallenge_ShowHud  # vtable slot 0x30, empty
@@ -506,36 +506,36 @@
 0x020ee51c TajRaceChallenge_ShowHud  # slot 0x30: Hud_Send(8/0xD/9, 3)
 0x020ee540 TajRaceChallenge_HideHud  # slot 0x34: Hud_Send(8/0xD/9/0x17, 4)
 0x020ee56c TajRaceChallenge_RemoveHud  # slot 0x38: Hud_Remove 0xC/0x11/0x14/0x17/8/9/0xD
-0x020ee5b8 TajRaceChallenge_UpdateChallenge  # slot 0x20: lap race vs Obj05E +0x68 over finish line Obj05D +0x6C; SE_LapTwo/FinalLap/WrongWay
+0x020ee5b8 TajRaceChallenge_UpdateChallenge  # slot 0x20: lap race vs TajRival +0x68 over finish line TajFinishLine +0x6C; SE_LapTwo/FinalLap/WrongWay
 0x020eea44 TajRaceChallenge_OnWin  # slot 0x24: Progress_SetFlags 4/8/0x10 by challenge +0x4C (0-2)
 0x020eea84 TajRaceChallenge_UpdateEnding  # slot 0x28: Taj (0x73) placed by the racer and Taj_ReturnFromChallenge, or teleport/fade out
 0x020eee0c TajTargetChallenge_CreateHud  # slot 0x2C: hud element 0xA at (100, 10), value 0xE10
 0x020eee2c TajTargetChallenge_ShowHud  # slot 0x30: Hud_Send(0xA, 3)
-0x020eee3c TajTargetChallenge_HideHud  # slot 0x34: Hud_Send(0xA, 4), Obj111_StartShrink on arrow +0xDC
-0x020eee60 TajTargetChallenge_RemoveHud  # slot 0x38: Hud_Remove(0xA), Obj111_StartShrink on arrow +0xDC
-0x020eee84 TajTargetChallenge_UpdateChallenge  # slot 0x20: 1800-frame timer (hud 0xA), Obj111 arrow to nearest unfinished Obj05B; all done -> win
+0x020eee3c TajTargetChallenge_HideHud  # slot 0x34: Hud_Send(0xA, 4), ChallengeArrow_StartShrink on arrow +0xDC
+0x020eee60 TajTargetChallenge_RemoveHud  # slot 0x38: Hud_Remove(0xA), ChallengeArrow_StartShrink on arrow +0xDC
+0x020eee84 TajTargetChallenge_UpdateChallenge  # slot 0x20: 1800-frame timer (hud 0xA), ChallengeArrow arrow to nearest unfinished BlowOutTorch; all done -> win
 0x020ef004 TajTargetChallenge_OnWin  # slot 0x24: Progress_SetFlags(1)
 0x020ef014 TajTargetChallenge_UpdateEnding  # slot 0x28: teleport sparkles 0x119/0x5C, SE_teleport, fade, Racer_Teleport to the start point
-0x020ef240 TajTargetChallenge_DeactivateTargets  # Obj05B_Reset(0) + Obj05B_RemoveFromMinimap on the 8 targets +0xB8
+0x020ef240 TajTargetChallenge_DeactivateTargets  # BlowOutTorch_Reset(0) + BlowOutTorch_RemoveFromMinimap on the 8 targets +0xB8
 0x020ef340 TajPickupChallenge_CreateHud  # slot 0x2C: hud counters 0x21 at (0xEA,0x19) and 0x20 at (0x17,0x19), icons by character
 0x020ef39c TajPickupChallenge_ShowHud  # slot 0x30: counters 0x20/0x21 reset to 0 and shown
-0x020ef3c8 TajPickupChallenge_HideHud  # slot 0x34: Hud_Send(0x20/0x21, 4), Obj111_StartShrink on arrow +0xC0
-0x020ef3f8 TajPickupChallenge_RemoveHud  # slot 0x38: Hud_Remove 0x20/0x21, Obj111_StartShrink on arrow +0xC0
-0x020ef428 TajPickupChallenge_SpawnNextItem  # random 0xA5 placement != current +0xB0, spawns Obj0A5 into +0xB4, Obj05E and arrow target it
+0x020ef3c8 TajPickupChallenge_HideHud  # slot 0x34: Hud_Send(0x20/0x21, 4), ChallengeArrow_StartShrink on arrow +0xC0
+0x020ef3f8 TajPickupChallenge_RemoveHud  # slot 0x38: Hud_Remove 0x20/0x21, ChallengeArrow_StartShrink on arrow +0xC0
+0x020ef428 TajPickupChallenge_SpawnNextItem  # random 0xA5 placement != current +0xB0, spawns TajToken into +0xB4, TajRival and arrow target it
 0x020ef4cc TajPickupChallenge_FindItemPlacement  # (this, n): n-th placement of type 0xA5 (PlacementList_FindFirst/NextOfType)
-0x020ef4f4 TajPickupChallenge_UpdateChallenge  # slot 0x20: player/Obj05E reach Obj0A5 -> counts +0xB8/+0xBA (hud 0x20/0x21), first to 10
+0x020ef4f4 TajPickupChallenge_UpdateChallenge  # slot 0x20: player/TajRival reach TajToken -> counts +0xB8/+0xBA (hud 0x20/0x21), first to 10
 0x020ef664 TajPickupChallenge_OnWin  # slot 0x24: Progress_SetFlags(2)
 0x020ef674 TajPickupChallenge_UpdateEnding  # slot 0x28: teleport sparkles 0x119/0x5C, SE_teleport, fade, Racer_Teleport to the start point
 0x020efb4c MagicLamp_UpdateRubSound  # (this, speedSq): SE_rub_01 handle +0x284 (re)started, pitch/volume from stroke speed
 0x020efbbc MagicLamp_StopRubSound  # stops +0x284 if playing, returns 1 if it was
 0x020efbec MagicLamp_CheckRubStroke  # (this, x, y): counts strokes across x 0x6E..0x92 / y 0x4E..0x72 (+0x280), random wobble +0x40; 1 at 6
-0x020f01c0 Obj042_InitParticle  # vtable slot 0x34 (i): offset 0, random upward velocity, random alpha, size 0x99A
-0x020f0208 Obj042_UpdateParticle  # slot 0x38 (i): y velocity -0x21/frame, size x1.01 up to 2.0, xz speed x1.02 (cap 0x666), random turn
-0x020f0374 Obj042_SetTarget  # (this, x, y, z): +0xC8 target, +0xD4 = normalised direction * 0x19A
-0x020f03b4 Obj042_MoveToTarget  # position += +0xD4, returns 1 within 4.0 of +0xC8; MagicLamp_State6 moves the cloud to the camera
-0x020f0c4c Obj04B_Stop  # clears velocity +0x1C8..+0x1D0, state = Obj04B_Callback1 (empty)
-0x020f0df8 Obj05A_InitParticle  # vtable slot 0x34 (i): random offset (0x4CD), random velocity * 0.2, sin/cos ring placement
-0x020f0fcc Obj05A_UpdateParticle  # slot 0x38 (i): rises, xz drag, shrinks x0.98; fades/killed after 1000 frames or high
+0x020f01c0 LampCloud_InitParticle  # vtable slot 0x34 (i): offset 0, random upward velocity, random alpha, size 0x99A
+0x020f0208 LampCloud_UpdateParticle  # slot 0x38 (i): y velocity -0x21/frame, size x1.01 up to 2.0, xz speed x1.02 (cap 0x666), random turn
+0x020f0374 LampCloud_SetTarget  # (this, x, y, z): +0xC8 target, +0xD4 = normalised direction * 0x19A
+0x020f03b4 LampCloud_MoveToTarget  # position += +0xD4, returns 1 within 4.0 of +0xC8; MagicLamp_State6 moves the cloud to the camera
+0x020f0c4c Cushion_Stop  # clears velocity +0x1C8..+0x1D0, state = Cushion_StateIdle (empty)
+0x020f0df8 TorchSmoke_InitParticle  # vtable slot 0x34 (i): random offset (0x4CD), random velocity * 0.2, sin/cos ring placement
+0x020f0fcc TorchSmoke_UpdateParticle  # slot 0x38 (i): rises, xz drag, shrinks x0.98; fades/killed after 1000 frames or high
 0x020f15e8 Taj_PlayMagicWord  # random SE_Taj_AllaKazaam/Abracadabra/AllaKazoo; Taj = Taj
 0x020f1ccc Taj_DrawModel  # secondary vtable slot 2 (AnimObject_Draw override) with a DropShadow under the model
 0x020f1da4 Taj_InitPath  # SplinePath_InitById(+0x2B4, 10, placements, 10)
@@ -545,18 +545,18 @@
 0x020f1f5c Taj_HasNewOffer  # 1 if Taj intro not done or a challenge is unlocked (balloons 4/6/24/28) but not won
 0x020f1fd8 Taj_DrawRowFrames  # Sprite_DrawAt sprite +0x39C at y 0x4E, 0x76 and 0x9E (menu rows)
 0x020f2090 Taj_DrawItemFrames  # Sprite_DrawAt sprite +0x39C at menu items 1..n-1 (+0x388[], count +0x3AB), flags 1/2 alternating
-0x020f20d8 Taj_HideForChallenge  # mode +0x3AC != 3: off minimap, hidden, State18; else stands by Obj05D with teleport fx, State14
+0x020f20d8 Taj_HideForChallenge  # mode +0x3AC != 3: off minimap, hidden, State18; else stands by TajFinishLine with teleport fx, State14
 0x020f2178 Taj_ReturnFromChallenge  # (this, talk): back on minimap (0x957), input priority; talk -> 0x5C fx + BeginEncounter
 0x020f223c Taj_SyncCollider  # Collider_SetPosition(+0x268, position)
 0x020f47b8 TT_InitPath  # SplinePath_InitById(+0x2BC, 1, placements, 10); TT = T.T. (texts 0xBDA/0xBDB/0x144E)
 0x020f47d4 TT_FollowPath  # SplinePath_GetTransform(+0x2BC) at +0x2F0 (+= 0x80), yaw +0x3C from path direction
 0x020f4818 TT_TurnTowardYaw  # yaw +0x3C steps 5.0 toward +0x330, returns 1 once within +-3.0
 0x020f488c TT_BeginEncounter  # hub busy flag, locks input/racer, text 0x144E/0xBDB/0xBDA by ghost progress, state State2
-0x020f5320 Obj0BC_Draw  # secondary (+0x48) vtable slot 3: SimpleTrigger_Draw + TrailStrip_Draw of the trail +0x2F4
-0x020f5394 Obj0BC_Squash  # from Obj0BC_Vfunc14: squash timer +0x298, SE_squash by distance; swapped model -> misc flag 0x80, save
-0x020f5444 Obj0BC_UpdateSquash  # scale from tables 0x020F5EF0/5F04/5F2C by timer +0x298, SE_un_squash at frame 60
-0x020f54e8 Obj0BC_SwapModel  # model +0x78 -> asset 0x33B, +0x2EC = 1, global 0x020F71B0 = 1, vfunc 0x48(0)
-0x020f5528 Obj0BC_MoveAirborne  # gravity on +0x21C, World_RaycastBetween: floor -> State1 (returns 1), wall -> bounce
-0x020f5d34 WhiteTrail_Ctor  # RibbonTrail_Ctor2, vtable 0x020F713C, colour 0x7FFF, fade (10, 10); from Obj107_Ctor/Obj0BC_Ctor
+0x020f5320 HubFrog_Draw  # secondary (+0x48) vtable slot 3: SimpleTrigger_Draw + TrailStrip_Draw of the trail +0x2F4
+0x020f5394 HubFrog_Squash  # from HubFrog_OnHit: squash timer +0x298, SE_squash by distance; swapped model -> misc flag 0x80, save
+0x020f5444 HubFrog_UpdateSquash  # scale from tables 0x020F5EF0/5F04/5F2C by timer +0x298, SE_un_squash at frame 60
+0x020f54e8 HubFrog_SwapModel  # model +0x78 -> asset 0x33B, +0x2EC = 1, global 0x020F71B0 = 1, vfunc 0x48(0)
+0x020f5528 HubFrog_MoveAirborne  # gravity on +0x21C, World_RaycastBetween: floor -> State1 (returns 1), wall -> bounce
+0x020f5d34 WhiteTrail_Ctor  # RibbonTrail_Ctor2, vtable 0x020F713C, colour 0x7FFF, fade (10, 10); from Coconut_Ctor/HubFrog_Ctor
 0x020f5d64 WhiteTrail_BuildSegment  # vtable slot 0 (seg, pos, dir, normal): frame stamp, colour, edges pos +- cross * 0x333
-0x020f5dd8 thunk_Obj0BC_Draw  # this -= 0x48, then the draw method
+0x020f5dd8 thunk_HubFrog_Draw  # this -= 0x48, then the draw method

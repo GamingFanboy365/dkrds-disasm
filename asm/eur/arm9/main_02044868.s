@@ -5458,8 +5458,8 @@ data_0204728c: @ 0x0204728c
 data_02047290: @ 0x02047290
 	.word data_0209ad44
 
-	thumb_func_start Obj13F_Draw
-Obj13F_Draw: @ 0x02047294
+	thumb_func_start LobbyCar_Draw
+LobbyCar_Draw: @ 0x02047294
 	push {r3, lr}
 	ldr r2, [r0]
 	ldr r2, [r2, #0x3c]
@@ -5467,8 +5467,8 @@ Obj13F_Draw: @ 0x02047294
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj140_Draw
-Obj140_Draw: @ 0x020472a0
+	thumb_func_start LobbyHovercraft_Draw
+LobbyHovercraft_Draw: @ 0x020472a0
 	push {r3, lr}
 	ldr r2, [r0]
 	ldr r2, [r2, #0x3c]
@@ -5476,8 +5476,8 @@ Obj140_Draw: @ 0x020472a0
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj141_Draw
-Obj141_Draw: @ 0x020472ac
+	thumb_func_start LobbyPlane_Draw
+LobbyPlane_Draw: @ 0x020472ac
 	push {r3, lr}
 	ldr r2, [r0]
 	ldr r2, [r2, #0x3c]
@@ -5485,16 +5485,16 @@ Obj141_Draw: @ 0x020472ac
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj13F_Dtor
-Obj13F_Dtor: @ 0x020472b8
+	thumb_func_start LobbyCar_Dtor
+LobbyCar_Dtor: @ 0x020472b8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sym_020ee384
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj13F_DeletingDtor
-Obj13F_DeletingDtor: @ 0x020472c4
+	thumb_func_start LobbyCar_DeletingDtor
+LobbyCar_DeletingDtor: @ 0x020472c4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sym_020ee384
@@ -5504,16 +5504,16 @@ Obj13F_DeletingDtor: @ 0x020472c4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj140_Dtor
-Obj140_Dtor: @ 0x020472d8
+	thumb_func_start LobbyHovercraft_Dtor
+LobbyHovercraft_Dtor: @ 0x020472d8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sym_020ee720
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj140_DeletingDtor
-Obj140_DeletingDtor: @ 0x020472e4
+	thumb_func_start LobbyHovercraft_DeletingDtor
+LobbyHovercraft_DeletingDtor: @ 0x020472e4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sym_020ee720
@@ -5523,16 +5523,16 @@ Obj140_DeletingDtor: @ 0x020472e4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj141_Dtor
-Obj141_Dtor: @ 0x020472f8
+	thumb_func_start LobbyPlane_Dtor
+LobbyPlane_Dtor: @ 0x020472f8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sym_020eea04
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj141_DeletingDtor
-Obj141_DeletingDtor: @ 0x02047304
+	thumb_func_start LobbyPlane_DeletingDtor
+LobbyPlane_DeletingDtor: @ 0x02047304
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sym_020eea04
@@ -5542,8 +5542,8 @@ Obj141_DeletingDtor: @ 0x02047304
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start thunk_Obj13F_Draw
-thunk_Obj13F_Draw: @ 0x02047318
+	thumb_func_start thunk_LobbyCar_Draw
+thunk_LobbyCar_Draw: @ 0x02047318
 	push {r2}
 	ldr r2, data_0204732c @ =0xffffffb8
 	adds r0, r2, r0
@@ -5557,10 +5557,10 @@ thunk_Obj13F_Draw: @ 0x02047318
 data_0204732c: @ 0x0204732c
 	.word 0xffffffb8
 data_02047330: @ 0x02047330
-	.word Obj13F_Draw
+	.word LobbyCar_Draw
 
-	thumb_func_start thunk_Obj140_Draw
-thunk_Obj140_Draw: @ 0x02047334
+	thumb_func_start thunk_LobbyHovercraft_Draw
+thunk_LobbyHovercraft_Draw: @ 0x02047334
 	push {r2}
 	ldr r2, data_02047348 @ =0xffffffb8
 	adds r0, r2, r0
@@ -5574,10 +5574,10 @@ thunk_Obj140_Draw: @ 0x02047334
 data_02047348: @ 0x02047348
 	.word 0xffffffb8
 data_0204734c: @ 0x0204734c
-	.word Obj140_Draw
+	.word LobbyHovercraft_Draw
 
-	thumb_func_start thunk_Obj141_Draw
-thunk_Obj141_Draw: @ 0x02047350
+	thumb_func_start thunk_LobbyPlane_Draw
+thunk_LobbyPlane_Draw: @ 0x02047350
 	push {r2}
 	ldr r2, data_02047364 @ =0xffffffb8
 	adds r0, r2, r0
@@ -5591,7 +5591,7 @@ thunk_Obj141_Draw: @ 0x02047350
 data_02047364: @ 0x02047364
 	.word 0xffffffb8
 data_02047368: @ 0x02047368
-	.word Obj141_Draw
+	.word LobbyPlane_Draw
 
 	thumb_func_start TrophyRace_Start
 TrophyRace_Start: @ 0x0204736c

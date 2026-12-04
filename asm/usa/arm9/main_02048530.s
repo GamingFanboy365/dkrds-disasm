@@ -5021,8 +5021,8 @@ GridPicker_GetPrevTab: @ 0x0204aab4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0EF_Ctor
-Obj0EF_Ctor: @ 0x0204aadc
+	thumb_func_start ExitButton_Ctor
+ExitButton_Ctor: @ 0x0204aadc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -5044,8 +5044,8 @@ Obj0EF_Ctor: @ 0x0204aadc
 data_0204ab04: @ 0x0204ab04
 	.word data_02099b04
 
-	thumb_func_start Obj0EF_Dtor
-Obj0EF_Dtor: @ 0x0204ab08
+	thumb_func_start ExitButton_Dtor
+ExitButton_Dtor: @ 0x0204ab08
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0204ab2c @ =0x02099b04
@@ -5064,8 +5064,8 @@ Obj0EF_Dtor: @ 0x0204ab08
 data_0204ab2c: @ 0x0204ab2c
 	.word data_02099b04
 
-	thumb_func_start Obj0EF_DeletingDtor
-Obj0EF_DeletingDtor: @ 0x0204ab30
+	thumb_func_start ExitButton_DeletingDtor
+ExitButton_DeletingDtor: @ 0x0204ab30
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0204ab5c @ =0x02099b04
@@ -5087,8 +5087,8 @@ Obj0EF_DeletingDtor: @ 0x0204ab30
 data_0204ab5c: @ 0x0204ab5c
 	.word data_02099b04
 
-	thumb_func_start Obj0EF_Init
-Obj0EF_Init: @ 0x0204ab60
+	thumb_func_start ExitButton_Init
+ExitButton_Init: @ 0x0204ab60
 	ldr r3, data_0204ab6c @ =0x02099af4
 	movs r1, #0
 	str r1, [r0, #0x54]
@@ -5100,8 +5100,8 @@ data_0204ab6c: @ 0x0204ab6c
 data_0204ab70: @ 0x0204ab70
 	.word Object_SetState
 
-	thumb_func_start Obj0EF_Update
-Obj0EF_Update: @ 0x0204ab74
+	thumb_func_start ExitButton_Update
+ExitButton_Update: @ 0x0204ab74
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r3, r4, #0
@@ -5126,8 +5126,8 @@ Obj0EF_Update: @ 0x0204ab74
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0EF_State1
-Obj0EF_State1: @ 0x0204aba0
+	thumb_func_start ExitButton_SlideIn
+ExitButton_SlideIn: @ 0x0204aba0
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -5195,8 +5195,8 @@ data_0204ac1c: @ 0x0204ac1c
 data_0204ac20: @ 0x0204ac20
 	.word data_02099aec
 
-	thumb_func_start Obj0EF_State2
-Obj0EF_State2: @ 0x0204ac24
+	thumb_func_start ExitButton_WaitTouch
+ExitButton_WaitTouch: @ 0x0204ac24
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -5239,8 +5239,8 @@ data_0204ac74: @ 0x0204ac74
 data_0204ac78: @ 0x0204ac78
 	.word data_02099ae4
 
-	thumb_func_start Obj0EF_State3
-Obj0EF_State3: @ 0x0204ac7c
+	thumb_func_start ExitButton_SlideOut
+ExitButton_SlideOut: @ 0x0204ac7c
 	push {r3, lr}
 	ldr r2, [r0, #0x54]
 	cmp r2, #0

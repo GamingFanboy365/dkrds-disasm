@@ -297,7 +297,7 @@ Nothing calls or points to these, so the decoder first left them as
   variants (`Collision_Filter*Unused`). The bit masks select which
   collision ranges a probe sees, so these are tests for surface
   combinations no object ended up using.
-- `Obj13BBase_EnterState44` (overlay 2, `0x020EAF48`): copies field
+- `MenuActor_EnterState44` (overlay 2, `0x020EAF48`): copies field
   +0x194 to +0x20 and switches the object to the state at vtable
   offset 0x44.
 

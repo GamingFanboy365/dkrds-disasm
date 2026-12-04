@@ -4265,21 +4265,21 @@ Object_CreateByType: @ 0x0205a5e0
 	bl operator_new
 	cmp r0, #0
 	beq .L0205a976
-	bl Obj0F7_Ctor
+	bl CarRacer_Ctor
 	pop {r3, pc}
 .L0205a8c6:
 	ldr r0, data_0205a914 @ =0x00000904
 	bl operator_new
 	cmp r0, #0
 	beq .L0205a976
-	bl Obj0F8_Ctor
+	bl HovercraftRacer_Ctor
 	pop {r3, pc}
 .L0205a8d6:
 	ldr r0, data_0205a918 @ =0x00000d54
 	bl operator_new
 	cmp r0, #0
 	beq .L0205a976
-	bl Obj0F9_Ctor
+	bl PlaneRacer_Ctor
 	pop {r3, pc}
 .L0205a8e6:
 	ldr r0, data_0205a91c @ =0x000010b8
@@ -4325,14 +4325,14 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205a976
-	bl Obj143_Ctor
+	bl Rocket_Ctor
 	pop {r3, pc}
 .L0205a948:
 	movs r0, #0xdc
 	bl operator_new
 	cmp r0, #0
 	beq .L0205a976
-	bl Obj11B_Ctor
+	bl MissileSmokeTrail_Ctor
 	pop {r3, pc}
 .L0205a958:
 	subs r1, #0x12
@@ -4340,7 +4340,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205a976
-	bl Obj11A_Ctor
+	bl WeaponExplosion_Ctor
 	pop {r3, pc}
 .L0205a96a:
 	adds r1, #0x1e
@@ -4351,7 +4351,7 @@ data_0205a924: @ 0x0205a924
 .L0205a976:
 	bl .L0205b5d8
 .L0205a97a:
-	bl Obj144_Ctor
+	bl TrackRocket_Ctor
 	pop {r3, pc}
 .L0205a980:
 	subs r1, #0x5a
@@ -4398,7 +4398,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aa7e
-	bl Obj14A_Ctor
+	bl RacerAura_Ctor
 	pop {r3, pc}
 .L0205a9ea:
 	subs r1, #0x5a
@@ -4414,7 +4414,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aa7e
-	bl Obj14B_Ctor
+	bl SalvoRocket_Ctor
 	pop {r3, pc}
 .L0205aa0e:
 	adds r1, #0x36
@@ -4422,7 +4422,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aa7e
-	bl Obj14F_Ctor
+	bl MagnaMissile_Ctor
 	pop {r3, pc}
 .L0205aa20:
 	subs r1, #0x5e
@@ -4430,21 +4430,21 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aa7e
-	bl Obj101_Ctor
+	bl CarStartBoost_Ctor
 	pop {r3, pc}
 .L0205aa32:
 	movs r0, #0xf8
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aa7e
-	bl Obj102_Ctor
+	bl PlaneStartBoost_Ctor
 	pop {r3, pc}
 .L0205aa42:
 	movs r0, #0xec
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aa7e
-	bl Obj103_Ctor
+	bl HovercraftStartBoost_Ctor
 	pop {r3, pc}
 .L0205aa52:
 	subs r1, #0x5a
@@ -4452,14 +4452,14 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aa7e
-	bl Obj113_Ctor
+	bl ExhaustPuffs_Ctor
 	pop {r3, pc}
 .L0205aa64:
 	movs r0, #0xfc
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aa7e
-	bl Obj114_Ctor
+	bl SkidDust_Ctor
 	pop {r3, pc}
 .L0205aa74:
 	movs r0, #0xf8
@@ -4469,7 +4469,7 @@ data_0205a924: @ 0x0205a924
 .L0205aa7e:
 	bl .L0205b5d8
 .L0205aa82:
-	bl Obj116_Ctor
+	bl SparkStreaks_Ctor
 	pop {r3, pc}
 .L0205aa88:
 	subs r1, #0xe
@@ -4477,21 +4477,21 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ab90
-	bl Obj117_Ctor
+	bl BoostFlame_Ctor
 	pop {r3, pc}
 .L0205aa9a:
 	movs r0, #0xf8
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ab90
-	bl Obj118_Ctor
+	bl SurfaceDust_Ctor
 	pop {r3, pc}
 .L0205aaaa:
 	movs r0, #0xd8
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ab90
-	bl Obj11D_Ctor
+	bl SmokePuffBurst_Ctor
 	pop {r3, pc}
 .L0205aaba:
 	subs r1, #0x16
@@ -4499,7 +4499,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ab90
-	bl Obj14D_Ctor
+	bl AutopilotRocket_Ctor
 	pop {r3, pc}
 .L0205aacc:
 	subs r1, #0x3e
@@ -4522,14 +4522,14 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ab90
-	bl Obj104_Ctor
+	bl MagicCarpet_Ctor
 	pop {r3, pc}
 .L0205ab00:
 	movs r0, #0xf8
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ab90
-	bl Obj115_Ctor
+	bl EmberSparks_Ctor
 	pop {r3, pc}
 .L0205ab10:
 	movs r0, #0xc4
@@ -4559,28 +4559,28 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ab90
-	bl Obj111_Ctor
+	bl ChallengeArrow_Ctor
 	pop {r3, pc}
 .L0205ab54:
 	movs r0, #0xcc
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ab90
-	bl Obj119_Ctor
+	bl TeleportSparkles_Ctor
 	pop {r3, pc}
 .L0205ab64:
 	movs r0, #0x9c
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ab90
-	bl Obj0F0_Ctor
+	bl StylusCanvas_Ctor
 	pop {r3, pc}
 .L0205ab74:
 	movs r0, #0x9c
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ab90
-	bl Obj108_Ctor
+	bl ShapePuzzleCanvas_Ctor
 	pop {r3, pc}
 .L0205ab84:
 	movs r0, #0xc3
@@ -4591,14 +4591,14 @@ data_0205a924: @ 0x0205a924
 .L0205ab90:
 	bl .L0205b5d8
 .L0205ab94:
-	bl Obj085_Ctor
+	bl Lighthouse_Ctor
 	pop {r3, pc}
 .L0205ab9a:
 	movs r0, #0xd0
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ac96
-	bl Obj10C_Ctor
+	bl FutureFunLandWarp_Ctor
 	pop {r3, pc}
 .L0205abaa:
 	movs r0, #0x31
@@ -4606,21 +4606,21 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ac96
-	bl Obj084_Ctor
+	bl LighthouseLaunch_Ctor
 	pop {r3, pc}
 .L0205abbc:
 	movs r0, #0x5c
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ac96
-	bl Obj0EF_Ctor
+	bl ExitButton_Ctor
 	pop {r3, pc}
 .L0205abcc:
 	movs r0, #0x5c
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ac96
-	bl Obj0F1_Ctor
+	bl MicPrompt_Ctor
 	pop {r3, pc}
 .L0205abdc:
 	movs r0, #0xd0
@@ -4642,7 +4642,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ac96
-	bl Obj12C_Ctor
+	bl FrontEndLogo_Ctor
 	pop {r3, pc}
 .L0205ac0e:
 	movs r0, #0xe8
@@ -4657,7 +4657,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ac96
-	bl Obj142_Ctor
+	bl ResultsTrophy_Ctor
 	pop {r3, pc}
 .L0205ac30:
 	subs r1, #0x46
@@ -4673,7 +4673,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ac96
-	bl Obj13A_Ctor
+	bl TrackEditorTT_Ctor
 	pop {r3, pc}
 .L0205ac54:
 	movs r0, #0x64
@@ -4681,7 +4681,7 @@ data_0205a924: @ 0x0205a924
 	cmp r0, #0
 	beq .L0205ac96
 	movs r1, #0
-	bl Obj0F5_Ctor
+	bl ScrollSlider_Ctor
 	pop {r3, pc}
 .L0205ac66:
 	movs r0, #0x64
@@ -4689,7 +4689,7 @@ data_0205a924: @ 0x0205a924
 	cmp r0, #0
 	beq .L0205ac96
 	movs r1, #1
-	bl Obj0F5_Ctor
+	bl ScrollSlider_Ctor
 	pop {r3, pc}
 .L0205ac78:
 	adds r1, #0x4e
@@ -4697,7 +4697,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ac96
-	bl Obj0F4_Ctor
+	bl WishShop_Ctor
 	pop {r3, pc}
 .L0205ac8a:
 	adds r1, #0x52
@@ -4708,7 +4708,7 @@ data_0205a924: @ 0x0205a924
 .L0205ac96:
 	bl .L0205b5d8
 .L0205ac9a:
-	bl Obj13B_Ctor
+	bl WishesTaj_Ctor
 	pop {r3, pc}
 .L0205aca0:
 	movs r0, #0x33
@@ -4716,7 +4716,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ad9c
-	bl Obj13C_Ctor
+	bl PreviewCar_Ctor
 	pop {r3, pc}
 .L0205acb2:
 	movs r0, #0x2b
@@ -4724,7 +4724,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ad9c
-	bl Obj13D_Ctor
+	bl PreviewHovercraft_Ctor
 	pop {r3, pc}
 .L0205acc4:
 	movs r0, #0xb2
@@ -4732,7 +4732,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ad9c
-	bl Obj13E_Ctor
+	bl PreviewPlane_Ctor
 	pop {r3, pc}
 .L0205acd6:
 	movs r0, #0x33
@@ -4740,7 +4740,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ad9c
-	bl Obj13F_Ctor
+	bl LobbyCar_Ctor
 	pop {r3, pc}
 .L0205ace8:
 	movs r0, #0x2b
@@ -4748,7 +4748,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ad9c
-	bl Obj140_Ctor
+	bl LobbyHovercraft_Ctor
 	pop {r3, pc}
 .L0205acfa:
 	movs r0, #0xb2
@@ -4756,7 +4756,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ad9c
-	bl Obj141_Ctor
+	bl LobbyPlane_Ctor
 	pop {r3, pc}
 .L0205ad0c:
 	movs r0, #0xcc
@@ -4806,7 +4806,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ad9c
-	bl Obj112_Ctor
+	bl LampRubSparkle_Ctor
 	pop {r3, pc}
 .L0205ad7e:
 	movs r0, #0xe9
@@ -4814,7 +4814,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ad9c
-	bl Obj107_Ctor
+	bl Coconut_Ctor
 	pop {r3, pc}
 .L0205ad90:
 	subs r1, #0x42
@@ -4825,7 +4825,7 @@ data_0205a924: @ 0x0205a924
 .L0205ad9c:
 	bl .L0205b5d8
 .L0205ada0:
-	bl Obj10A_Ctor
+	bl HubCoin_Ctor
 	pop {r3, pc}
 .L0205ada6:
 	adds r1, #0x7e
@@ -4833,7 +4833,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aea0
-	bl Obj10B_Ctor
+	bl TrophyDisplay_Ctor
 	pop {r3, pc}
 .L0205adb8:
 	subs r1, #0xa
@@ -4841,7 +4841,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aea0
-	bl Obj15D_Ctor
+	bl WishSceneryCluster_Ctor
 	pop {r3, pc}
 .L0205adca:
 	adds r1, #0x2a
@@ -4849,7 +4849,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aea0
-	bl Obj15E_Ctor
+	bl WishStartGate_Ctor
 	pop {r3, pc}
 .L0205addc:
 	adds r1, #0x2a
@@ -4857,7 +4857,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aea0
-	bl Obj00B_Ctor
+	bl FrontEndBackdrop_Ctor
 	pop {r3, pc}
 .L0205adee:
 	adds r1, #0x82
@@ -4865,14 +4865,14 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aea0
-	bl Obj0C0_Ctor
+	bl FrontEndKart_Ctor
 	pop {r3, pc}
 .L0205ae00:
 	movs r0, #0xa4
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aea0
-	bl Obj047_Ctor
+	bl ActivationZone_Ctor
 	pop {r3, pc}
 .L0205ae10:
 	subs r1, #0x56
@@ -4880,14 +4880,14 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aea0
-	bl Obj093_Ctor
+	bl WeaponBalloon_Ctor
 	pop {r3, pc}
 .L0205ae22:
 	movs r0, #0xf0
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aea0
-	bl Obj0A1_Ctor
+	bl BattleKey_Ctor
 	pop {r3, pc}
 .L0205ae32:
 	ldr r0, data_0205b024 @ =0x027e0bcc
@@ -4900,7 +4900,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aea0
-	bl Obj03F_Ctor
+	bl ShakeTree_Ctor
 	pop {r3, pc}
 .L0205ae50:
 	movs r0, #0xb1
@@ -4908,7 +4908,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aea0
-	bl Obj03F_Ctor2
+	bl ShakeTree_Ctor2
 	pop {r3, pc}
 .L0205ae62:
 	adds r1, #0xae
@@ -4916,7 +4916,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aea0
-	bl Obj04E_Ctor
+	bl TentVase_Ctor
 	pop {r3, pc}
 .L0205ae74:
 	adds r1, #0x86
@@ -4924,14 +4924,14 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aea0
-	bl Obj04B_Ctor
+	bl Cushion_Ctor
 	pop {r3, pc}
 .L0205ae86:
 	movs r0, #0xa8
 	bl operator_new
 	cmp r0, #0
 	beq .L0205aea0
-	bl Obj08B_Ctor
+	bl FloatingSmileyBall_Ctor
 	pop {r3, pc}
 .L0205ae96:
 	movs r0, #0xa4
@@ -4941,7 +4941,7 @@ data_0205a924: @ 0x0205a924
 .L0205aea0:
 	b .L0205b5d8
 .L0205aea2:
-	bl Obj02F_Ctor
+	bl BillboardProp_Ctor
 	pop {r3, pc}
 .L0205aea8:
 	ldr r0, data_0205b024 @ =0x027e0bcc
@@ -4954,21 +4954,21 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205afb4
-	bl Obj05B_Ctor
+	bl BlowOutTorch_Ctor
 	pop {r3, pc}
 .L0205aec6:
 	movs r0, #0xa4
 	bl operator_new
 	cmp r0, #0
 	beq .L0205afb4
-	bl Obj02F_Ctor
+	bl BillboardProp_Ctor
 	pop {r3, pc}
 .L0205aed6:
 	movs r0, #0xfc
 	bl operator_new
 	cmp r0, #0
 	beq .L0205afb4
-	bl Obj094_Ctor
+	bl TrackItem_Ctor
 	pop {r3, pc}
 .L0205aee6:
 	subs r1, #0x5e
@@ -4976,7 +4976,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205afb4
-	bl Obj068_Ctor
+	bl Banana_Ctor
 	pop {r3, pc}
 .L0205aef8:
 	movs r0, #0xdb
@@ -4984,7 +4984,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205afb4
-	bl Obj088_Ctor
+	bl Zipper_Ctor
 	pop {r3, pc}
 .L0205af0a:
 	movs r0, #0x9a
@@ -5008,14 +5008,14 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205afb4
-	bl Obj036_Ctor
+	bl CarveRockStand_Ctor
 	pop {r3, pc}
 .L0205af40:
 	movs r0, #0xec
 	bl operator_new
 	cmp r0, #0
 	beq .L0205afb4
-	bl Obj052_Ctor
+	bl HangingBell_Ctor
 	pop {r3, pc}
 .L0205af50:
 	adds r1, #0x6e
@@ -5023,7 +5023,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205afb4
-	bl Obj002_Ctor
+	bl Haystack_Ctor
 	pop {r3, pc}
 .L0205af62:
 	movs r0, #0xbf
@@ -5047,7 +5047,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205afb4
-	bl Obj02B_Ctor
+	bl WindmillSails_Ctor
 	pop {r3, pc}
 .L0205af98:
 	adds r1, #0xe6
@@ -5065,21 +5065,21 @@ data_0205a924: @ 0x0205a924
 .L0205afb4:
 	b .L0205b5d8
 .L0205afb6:
-	bl Obj03A_Ctor
+	bl WaterFountain_Ctor
 	pop {r3, pc}
 .L0205afbc:
 	movs r0, #0xcc
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b0be
-	bl Obj038_Ctor
+	bl SparkleBurst_Ctor
 	pop {r3, pc}
 .L0205afcc:
 	movs r0, #0xd4
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b0be
-	bl Obj03E_Ctor
+	bl FallingCoconuts_Ctor
 	pop {r3, pc}
 .L0205afdc:
 	subs r1, #0x4a
@@ -5087,21 +5087,21 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b0be
-	bl Obj03B_Ctor
+	bl FallingLeaves_Ctor
 	pop {r3, pc}
 .L0205afee:
 	movs r0, #0xd4
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b0be
-	bl Obj03C_Ctor
+	bl FallingSnow_Ctor
 	pop {r3, pc}
 .L0205affe:
 	movs r0, #0xd4
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b0be
-	bl Obj03D_Ctor
+	bl UnusedShakeDebris_Ctor
 	pop {r3, pc}
 .L0205b00e:
 	adds r1, #0xde
@@ -5109,7 +5109,7 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b0be
-	bl Obj09E_Ctor
+	bl Pterodactyl_Ctor
 	pop {r3, pc}
 .L0205b020:
 	ldr r0, data_0205b028 @ =0x00000434
@@ -5122,7 +5122,7 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b0be
-	bl Obj09D_Ctor
+	bl Brontosaurus_Ctor
 	pop {r3, pc}
 .L0205b03a:
 	adds r1, #0x4a
@@ -5130,7 +5130,7 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b0be
-	bl Obj051_Ctor
+	bl Monorail_Ctor
 	pop {r3, pc}
 .L0205b04c:
 	adds r1, #0x52
@@ -5138,21 +5138,21 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b0be
-	bl Obj0A7_Ctor
+	bl RollingSnowball_Ctor
 	pop {r3, pc}
 .L0205b05e:
 	movs r0, #0xcc
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b0be
-	bl Obj041_Ctor
+	bl SnowBurst_Ctor
 	pop {r3, pc}
 .L0205b06e:
 	movs r0, #0xec
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b0be
-	bl Obj0BB_Ctor
+	bl WizpigGhostHead_Ctor
 	pop {r3, pc}
 .L0205b07e:
 	movs r0, #0xc6
@@ -5160,7 +5160,7 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b0be
-	bl Obj0A0_Ctor
+	bl SurfacingWhale_Ctor
 	pop {r3, pc}
 .L0205b090:
 	adds r1, #0x8e
@@ -5168,14 +5168,14 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b0be
-	bl Obj09F_Ctor
+	bl SwimmingWhale_Ctor
 	pop {r3, pc}
 .L0205b0a2:
 	movs r0, #0x54
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b0be
-	bl Obj0B8_Ctor
+	bl FishSchool_Ctor
 	pop {r3, pc}
 .L0205b0b2:
 	subs r1, #0x5a
@@ -5186,7 +5186,7 @@ data_0205b028: @ 0x0205b028
 .L0205b0be:
 	b .L0205b5d8
 .L0205b0c0:
-	bl Obj0BA_Ctor
+	bl JumpingFish_Ctor
 	pop {r3, pc}
 .L0205b0c6:
 	subs r1, #0x12
@@ -5194,7 +5194,7 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b1c4
-	bl Obj0A6_Ctor
+	bl RollingAsteroid_Ctor
 	pop {r3, pc}
 .L0205b0d8:
 	movs r0, #0xc6
@@ -5202,14 +5202,14 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b1c4
-	bl Obj0D8_Ctor
+	bl FloatingLog_Ctor
 	pop {r3, pc}
 .L0205b0ea:
 	subs r0, r1, #6
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b1c4
-	bl Obj057_Ctor
+	bl LaserSpaceship_Ctor
 	pop {r3, pc}
 .L0205b0fa:
 	subs r1, #0x26
@@ -5217,21 +5217,21 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b1c4
-	bl Obj044_Ctor
+	bl LaserBolt_Ctor
 	pop {r3, pc}
 .L0205b10c:
 	movs r0, #0x58
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b1c4
-	bl Obj045_Ctor
+	bl LaserEmitter_Ctor
 	pop {r3, pc}
 .L0205b11c:
 	movs r0, #0x60
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b1c4
-	bl Obj059_Ctor
+	bl AmbientSoundEmitter_Ctor
 	pop {r3, pc}
 .L0205b12c:
 	movs r0, #0x9b
@@ -5254,7 +5254,7 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b1c4
-	bl Obj0A5_Ctor
+	bl TajToken_Ctor
 	pop {r3, pc}
 .L0205b160:
 	movs r0, #0xc3
@@ -5262,7 +5262,7 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b1c4
-	bl Obj0D5_Ctor
+	bl WizpigHeadStatue_Ctor
 	pop {r3, pc}
 .L0205b172:
 	movs r0, #0xa3
@@ -5278,7 +5278,7 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b1c4
-	bl Obj0AD_Ctor
+	bl PalmCatapult_Ctor
 	pop {r3, pc}
 .L0205b196:
 	movs r0, #0xe3
@@ -5286,7 +5286,7 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b1c4
-	bl Obj048_Ctor
+	bl HubCrackedWall_Ctor
 	pop {r3, pc}
 .L0205b1a8:
 	movs r0, #0xd5
@@ -5294,7 +5294,7 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b1c4
-	bl Obj0BF_Ctor
+	bl SlidingIceBlock_Ctor
 	pop {r3, pc}
 .L0205b1ba:
 	movs r0, #0xb8
@@ -5304,7 +5304,7 @@ data_0205b028: @ 0x0205b028
 .L0205b1c4:
 	b .L0205b5d8
 .L0205b1c6:
-	bl Obj109_Ctor
+	bl GoldenBalloonReveal_Ctor
 	pop {r3, pc}
 .L0205b1cc:
 	movs r0, #0xe9
@@ -5312,35 +5312,35 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b2ca
-	bl Obj05E_Ctor
+	bl TajRival_Ctor
 	pop {r3, pc}
 .L0205b1de:
 	movs r0, #0xa0
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b2ca
-	bl Obj05C_Ctor
+	bl EliminationFlare_Ctor
 	pop {r3, pc}
 .L0205b1ee:
 	movs r0, #0x54
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b2ca
-	bl Obj05D_Ctor
+	bl TajFinishLine_Ctor
 	pop {r3, pc}
 .L0205b1fe:
 	movs r0, #0xbc
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b2ca
-	bl KeyPickup_Ctor
+	bl GoldenBalloon_Ctor
 	pop {r3, pc}
 .L0205b20e:
 	ldr r0, data_0205b4a8 @ =0x0000041c
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b2ca
-	bl Obj061_Ctor
+	bl ScratchCardGame_Ctor
 	pop {r3, pc}
 .L0205b21e:
 	subs r1, #0x3e
@@ -5348,14 +5348,14 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b2ca
-	bl Obj042_Ctor
+	bl LampCloud_Ctor
 	pop {r3, pc}
 .L0205b230:
 	ldr r0, data_0205b4ac @ =0x000004c4
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b2ca
-	bl Obj0BC_Ctor
+	bl HubFrog_Ctor
 	pop {r3, pc}
 .L0205b240:
 	movs r0, #0x36
@@ -5371,7 +5371,7 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b2ca
-	bl Obj05A_Ctor
+	bl TorchSmoke_Ctor
 	pop {r3, pc}
 .L0205b264:
 	movs r0, #0xb5
@@ -5387,7 +5387,7 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b2ca
-	bl Obj0D9_Ctor
+	bl PlayerPortraitBoard_Ctor
 	pop {r3, pc}
 .L0205b288:
 	subs r1, #0x3e
@@ -5411,7 +5411,7 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b2ca
-	bl Obj151_Ctor
+	bl BattleLifeToken_Ctor
 	pop {r3, pc}
 .L0205b2be:
 	adds r1, #0xa2
@@ -5529,7 +5529,7 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b3cc
-	bl Obj0C3_Ctor
+	bl TajRaceCheckpoint_Ctor
 	pop {r3, pc}
 .L0205b3c0:
 	movs r0, #0x42
@@ -5554,7 +5554,7 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b4ce
-	bl Obj0FF_Ctor
+	bl BossRacePlane_Ctor
 	pop {r3, pc}
 .L0205b3f4:
 	movs r0, #0xdf
@@ -5632,7 +5632,7 @@ data_0205b028: @ 0x0205b028
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b4ce
-	bl Obj156_Ctor
+	bl BubblerMine_Ctor
 	pop {r3, pc}
 .L0205b4a4:
 	ldr r0, data_0205b4b8 @ =0x020d0c24
@@ -5659,7 +5659,7 @@ data_0205b4b8: @ 0x0205b4b8
 .L0205b4ce:
 	b .L0205b5d8
 .L0205b4d0:
-	bl Obj0B2_Ctor
+	bl BlueySnowball_Ctor
 	pop {r3, pc}
 .L0205b4d6:
 	adds r1, #0x52
@@ -5667,7 +5667,7 @@ data_0205b4b8: @ 0x0205b4b8
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b5d8
-	bl Obj0A7_Ctor
+	bl RollingSnowball_Ctor
 	pop {r3, pc}
 .L0205b4e8:
 	movs r0, #0x2f
@@ -5691,14 +5691,14 @@ data_0205b4b8: @ 0x0205b4b8
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b5d8
-	bl Obj158_Ctor
+	bl SmokeyFireball_Ctor
 	pop {r3, pc}
 .L0205b51e:
 	movs r0, #0xf4
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b5d8
-	bl Obj159_Ctor
+	bl ScorchSmoke_Ctor
 	pop {r3, pc}
 .L0205b52e:
 	subs r1, #0x32
@@ -5706,7 +5706,7 @@ data_0205b4b8: @ 0x0205b4b8
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b5d8
-	bl Obj15A_Ctor
+	bl BubblerBubbleTrap_Ctor
 	pop {r3, pc}
 .L0205b540:
 	movs r0, #0xc6
@@ -5722,7 +5722,7 @@ data_0205b4b8: @ 0x0205b4b8
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b5d8
-	bl Obj0DB_Ctor
+	bl ElectricZone_Ctor
 	pop {r3, pc}
 .L0205b564:
 	subs r1, #0xa
@@ -5737,21 +5737,21 @@ data_0205b4b8: @ 0x0205b4b8
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b5d8
-	bl Obj15C_Ctor
+	bl WizpigShockRing_Ctor
 	pop {r3, pc}
 .L0205b586:
 	movs r0, #0x50
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b5d8
-	bl Obj150_Ctor
+	bl MinimapTargetMarker_Ctor
 	pop {r3, pc}
 .L0205b596:
 	movs r0, #0x94
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b5d8
-	bl Obj0B3_Ctor
+	bl GrassPatch_Ctor
 	pop {r3, pc}
 .L0205b5a6:
 	movs r0, #0xd8
@@ -5765,14 +5765,14 @@ data_0205b4b8: @ 0x0205b4b8
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b5d8
-	bl Obj11C_Ctor
+	bl BubblePopSplash_Ctor
 	pop {r3, pc}
 .L0205b5c6:
 	movs r0, #0xd4
 	bl operator_new
 	cmp r0, #0
 	beq .L0205b5d8
-	bl Obj11E_Ctor
+	bl BlastShockwave_Ctor
 	pop {r3, pc}
 .L0205b5d6:
 	movs r0, #0
@@ -5931,7 +5931,7 @@ data_0205b6f4: @ 0x0205b6f4
 RemoteCar_Ctor: @ 0x0205b6f8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj0F7_Ctor2
+	bl CarRacer_Ctor2
 	ldr r0, data_0205b70c @ =0x020f8f60
 	str r0, [r4]
 	ldr r0, data_0205b710 @ =0x020f8f8c
@@ -5947,7 +5947,7 @@ data_0205b710: @ 0x0205b710
 RemoteHovercraft_Ctor: @ 0x0205b714
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj0F8_Ctor2
+	bl HovercraftRacer_Ctor2
 	ldr r0, data_0205b728 @ =0x020f9178
 	str r0, [r4]
 	ldr r0, data_0205b72c @ =0x020f91a4
@@ -5963,7 +5963,7 @@ data_0205b72c: @ 0x0205b72c
 RemotePlane_Ctor: @ 0x0205b730
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj0F9_Ctor2
+	bl PlaneRacer_Ctor2
 	ldr r0, data_0205b744 @ =0x020f9068
 	str r0, [r4]
 	ldr r0, data_0205b748 @ =0x020f9094
@@ -5975,8 +5975,8 @@ data_0205b744: @ 0x0205b744
 data_0205b748: @ 0x0205b748
 	.word 0x020f9094
 
-	thumb_func_start Obj11B_Ctor
-Obj11B_Ctor: @ 0x0205b74c
+	thumb_func_start MissileSmokeTrail_Ctor
+MissileSmokeTrail_Ctor: @ 0x0205b74c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_Ctor
@@ -5991,8 +5991,8 @@ data_0205b760: @ 0x0205b760
 data_0205b764: @ 0x0205b764
 	.word data_02097414
 
-	thumb_func_start Obj11A_Ctor
-Obj11A_Ctor: @ 0x0205b768
+	thumb_func_start WeaponExplosion_Ctor
+WeaponExplosion_Ctor: @ 0x0205b768
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_Ctor
@@ -6132,11 +6132,11 @@ HomingMissile_Ctor: @ 0x0205b84c
 data_0205b864: @ 0x0205b864
 	.word data_02096744
 
-	thumb_func_start Obj14B_Ctor
-Obj14B_Ctor: @ 0x0205b868
+	thumb_func_start SalvoRocket_Ctor
+SalvoRocket_Ctor: @ 0x0205b868
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj143_Ctor2
+	bl Rocket_Ctor2
 	ldr r0, data_0205b87c @ =0x0209676c
 	str r0, [r4]
 	ldr r0, data_0205b880 @ =0x02096798
@@ -6148,11 +6148,11 @@ data_0205b87c: @ 0x0205b87c
 data_0205b880: @ 0x0205b880
 	.word data_02096798
 
-	thumb_func_start Obj14F_Ctor
-Obj14F_Ctor: @ 0x0205b884
+	thumb_func_start MagnaMissile_Ctor
+MagnaMissile_Ctor: @ 0x0205b884
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj144Base_Ctor
+	bl TrackSeekerMissile_Ctor
 	ldr r0, data_0205b898 @ =0x020966dc
 	str r0, [r4]
 	ldr r0, data_0205b89c @ =0x02096708
@@ -6164,11 +6164,11 @@ data_0205b898: @ 0x0205b898
 data_0205b89c: @ 0x0205b89c
 	.word data_02096708
 
-	thumb_func_start Obj101_Ctor
-Obj101_Ctor: @ 0x0205b8a0
+	thumb_func_start CarStartBoost_Ctor
+CarStartBoost_Ctor: @ 0x0205b8a0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj101Base_Ctor
+	bl StartBoostMeter_Ctor
 	ldr r0, data_0205b8b0 @ =0x02096a28
 	str r0, [r4]
 	adds r0, r4, #0
@@ -6176,11 +6176,11 @@ Obj101_Ctor: @ 0x0205b8a0
 data_0205b8b0: @ 0x0205b8b0
 	.word data_02096a28
 
-	thumb_func_start Obj102_Ctor
-Obj102_Ctor: @ 0x0205b8b4
+	thumb_func_start PlaneStartBoost_Ctor
+PlaneStartBoost_Ctor: @ 0x0205b8b4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj101Base_Ctor
+	bl StartBoostMeter_Ctor
 	ldr r0, data_0205b8c4 @ =0x0209698c
 	str r0, [r4]
 	adds r0, r4, #0
@@ -6188,11 +6188,11 @@ Obj102_Ctor: @ 0x0205b8b4
 data_0205b8c4: @ 0x0205b8c4
 	.word data_0209698c
 
-	thumb_func_start Obj103_Ctor
-Obj103_Ctor: @ 0x0205b8c8
+	thumb_func_start HovercraftStartBoost_Ctor
+HovercraftStartBoost_Ctor: @ 0x0205b8c8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj101Base_Ctor
+	bl StartBoostMeter_Ctor
 	ldr r0, data_0205b8d8 @ =0x020969c0
 	str r0, [r4]
 	adds r0, r4, #0
@@ -6200,8 +6200,8 @@ Obj103_Ctor: @ 0x0205b8c8
 data_0205b8d8: @ 0x0205b8d8
 	.word data_020969c0
 
-	thumb_func_start Obj113_Ctor
-Obj113_Ctor: @ 0x0205b8dc
+	thumb_func_start ExhaustPuffs_Ctor
+ExhaustPuffs_Ctor: @ 0x0205b8dc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_Ctor
@@ -6216,8 +6216,8 @@ data_0205b8f0: @ 0x0205b8f0
 data_0205b8f4: @ 0x0205b8f4
 	.word data_0209635c
 
-	thumb_func_start Obj114_Ctor
-Obj114_Ctor: @ 0x0205b8f8
+	thumb_func_start SkidDust_Ctor
+SkidDust_Ctor: @ 0x0205b8f8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_Ctor
@@ -6232,8 +6232,8 @@ data_0205b90c: @ 0x0205b90c
 data_0205b910: @ 0x0205b910
 	.word data_020962ec
 
-	thumb_func_start Obj116_Ctor
-Obj116_Ctor: @ 0x0205b914
+	thumb_func_start SparkStreaks_Ctor
+SparkStreaks_Ctor: @ 0x0205b914
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_Ctor
@@ -6248,8 +6248,8 @@ data_0205b928: @ 0x0205b928
 data_0205b92c: @ 0x0205b92c
 	.word data_02096968
 
-	thumb_func_start Obj117_Ctor
-Obj117_Ctor: @ 0x0205b930
+	thumb_func_start BoostFlame_Ctor
+BoostFlame_Ctor: @ 0x0205b930
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_Ctor
@@ -6264,8 +6264,8 @@ data_0205b944: @ 0x0205b944
 data_0205b948: @ 0x0205b948
 	.word data_020961bc
 
-	thumb_func_start Obj118_Ctor
-Obj118_Ctor: @ 0x0205b94c
+	thumb_func_start SurfaceDust_Ctor
+SurfaceDust_Ctor: @ 0x0205b94c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_Ctor
@@ -6280,8 +6280,8 @@ data_0205b960: @ 0x0205b960
 data_0205b964: @ 0x0205b964
 	.word data_020964b4
 
-	thumb_func_start Obj11D_Ctor
-Obj11D_Ctor: @ 0x0205b968
+	thumb_func_start SmokePuffBurst_Ctor
+SmokePuffBurst_Ctor: @ 0x0205b968
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_Ctor
@@ -6296,8 +6296,8 @@ data_0205b97c: @ 0x0205b97c
 data_0205b980: @ 0x0205b980
 	.word data_02098c20
 
-	thumb_func_start Obj14D_Ctor
-Obj14D_Ctor: @ 0x0205b984
+	thumb_func_start AutopilotRocket_Ctor
+AutopilotRocket_Ctor: @ 0x0205b984
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Missile_Ctor
@@ -6373,8 +6373,8 @@ data_0205ba10: @ 0x0205ba10
 data_0205ba14: @ 0x0205ba14
 	.word 0x020f8130
 
-	thumb_func_start Obj104_Ctor
-Obj104_Ctor: @ 0x0205ba18
+	thumb_func_start MagicCarpet_Ctor
+MagicCarpet_Ctor: @ 0x0205ba18
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -6389,8 +6389,8 @@ data_0205ba2c: @ 0x0205ba2c
 data_0205ba30: @ 0x0205ba30
 	.word 0x020f8dfc
 
-	thumb_func_start Obj115_Ctor
-Obj115_Ctor: @ 0x0205ba34
+	thumb_func_start EmberSparks_Ctor
+EmberSparks_Ctor: @ 0x0205ba34
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_Ctor
@@ -6413,8 +6413,8 @@ data_0205ba58: @ 0x0205ba58
 data_0205ba5c: @ 0x0205ba5c
 	.word 0x020f653c
 
-	thumb_func_start Obj111_Ctor
-Obj111_Ctor: @ 0x0205ba60
+	thumb_func_start ChallengeArrow_Ctor
+ChallengeArrow_Ctor: @ 0x0205ba60
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimObject_Ctor
@@ -6429,8 +6429,8 @@ data_0205ba74: @ 0x0205ba74
 data_0205ba78: @ 0x0205ba78
 	.word data_02098c70
 
-	thumb_func_start Obj119_Ctor
-Obj119_Ctor: @ 0x0205ba7c
+	thumb_func_start TeleportSparkles_Ctor
+TeleportSparkles_Ctor: @ 0x0205ba7c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_Ctor
@@ -6445,11 +6445,11 @@ data_0205ba90: @ 0x0205ba90
 data_0205ba94: @ 0x0205ba94
 	.word 0x020f6198
 
-	thumb_func_start Obj108_Ctor
-Obj108_Ctor: @ 0x0205ba98
+	thumb_func_start ShapePuzzleCanvas_Ctor
+ShapePuzzleCanvas_Ctor: @ 0x0205ba98
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj0F0_CtorBase
+	bl StylusCanvas_CtorBase
 	ldr r0, data_0205baa8 @ =0x020f6468
 	str r0, [r4]
 	adds r0, r4, #0
@@ -6457,8 +6457,8 @@ Obj108_Ctor: @ 0x0205ba98
 data_0205baa8: @ 0x0205baa8
 	.word 0x020f6468
 
-	thumb_func_start Obj085_Ctor
-Obj085_Ctor: @ 0x0205baac
+	thumb_func_start Lighthouse_Ctor
+Lighthouse_Ctor: @ 0x0205baac
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -6486,8 +6486,8 @@ data_0205badc: @ 0x0205badc
 data_0205bae0: @ 0x0205bae0
 	.word 0x020f67a8
 
-	thumb_func_start Obj10C_Ctor
-Obj10C_Ctor: @ 0x0205bae4
+	thumb_func_start FutureFunLandWarp_Ctor
+FutureFunLandWarp_Ctor: @ 0x0205bae4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_Ctor
@@ -6502,8 +6502,8 @@ data_0205baf8: @ 0x0205baf8
 data_0205bafc: @ 0x0205bafc
 	.word 0x020f69e4
 
-	thumb_func_start Obj084_Ctor
-Obj084_Ctor: @ 0x0205bb00
+	thumb_func_start LighthouseLaunch_Ctor
+LighthouseLaunch_Ctor: @ 0x0205bb00
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -6571,8 +6571,8 @@ data_0205bb84: @ 0x0205bb84
 data_0205bb88: @ 0x0205bb88
 	.word 0x00002fff
 
-	thumb_func_start Obj12C_Ctor
-Obj12C_Ctor: @ 0x0205bb8c
+	thumb_func_start FrontEndLogo_Ctor
+FrontEndLogo_Ctor: @ 0x0205bb8c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -6598,8 +6598,8 @@ LobbyVehicle_Ctor: @ 0x0205bba0
 data_0205bbb8: @ 0x0205bbb8
 	.word data_02099288
 
-	thumb_func_start Obj142_Ctor
-Obj142_Ctor: @ 0x0205bbbc
+	thumb_func_start ResultsTrophy_Ctor
+ResultsTrophy_Ctor: @ 0x0205bbbc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimObject_Ctor
@@ -6614,8 +6614,8 @@ data_0205bbd0: @ 0x0205bbd0
 data_0205bbd4: @ 0x0205bbd4
 	.word 0x020ffd70
 
-	thumb_func_start Obj13A_Ctor
-Obj13A_Ctor: @ 0x0205bbd8
+	thumb_func_start TrackEditorTT_Ctor
+TrackEditorTT_Ctor: @ 0x0205bbd8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimObject_Ctor
@@ -6630,8 +6630,8 @@ data_0205bbec: @ 0x0205bbec
 data_0205bbf0: @ 0x0205bbf0
 	.word 0x020ffd28
 
-	thumb_func_start Obj0F4_Ctor
-Obj0F4_Ctor: @ 0x0205bbf4
+	thumb_func_start WishShop_Ctor
+WishShop_Ctor: @ 0x0205bbf4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -6664,8 +6664,8 @@ data_0205bc30: @ 0x0205bc30
 data_0205bc34: @ 0x0205bc34
 	.word 0x00002fff
 
-	thumb_func_start Obj13B_Ctor
-Obj13B_Ctor: @ 0x0205bc38
+	thumb_func_start WishesTaj_Ctor
+WishesTaj_Ctor: @ 0x0205bc38
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimObject_Ctor
@@ -6688,8 +6688,8 @@ data_0205bc5c: @ 0x0205bc5c
 data_0205bc60: @ 0x0205bc60
 	.word 0x021000a8
 
-	thumb_func_start Obj13C_Ctor
-Obj13C_Ctor: @ 0x0205bc64
+	thumb_func_start PreviewCar_Ctor
+PreviewCar_Ctor: @ 0x0205bc64
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimObject_Ctor
@@ -6725,8 +6725,8 @@ data_0205bca4: @ 0x0205bca4
 data_0205bca8: @ 0x0205bca8
 	.word 0x020fff88
 
-	thumb_func_start Obj13D_Ctor
-Obj13D_Ctor: @ 0x0205bcac
+	thumb_func_start PreviewHovercraft_Ctor
+PreviewHovercraft_Ctor: @ 0x0205bcac
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimObject_Ctor
@@ -6762,8 +6762,8 @@ data_0205bcec: @ 0x0205bcec
 data_0205bcf0: @ 0x0205bcf0
 	.word 0x020fff28
 
-	thumb_func_start Obj13E_Ctor
-Obj13E_Ctor: @ 0x0205bcf4
+	thumb_func_start PreviewPlane_Ctor
+PreviewPlane_Ctor: @ 0x0205bcf4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimObject_Ctor
@@ -6799,8 +6799,8 @@ data_0205bd34: @ 0x0205bd34
 data_0205bd38: @ 0x0205bd38
 	.word 0x02100048
 
-	thumb_func_start Obj13F_Ctor
-Obj13F_Ctor: @ 0x0205bd3c
+	thumb_func_start LobbyCar_Ctor
+LobbyCar_Ctor: @ 0x0205bd3c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimObject_Ctor
@@ -6844,8 +6844,8 @@ data_0205bd8c: @ 0x0205bd8c
 data_0205bd90: @ 0x0205bd90
 	.word data_0209984c
 
-	thumb_func_start Obj140_Ctor
-Obj140_Ctor: @ 0x0205bd94
+	thumb_func_start LobbyHovercraft_Ctor
+LobbyHovercraft_Ctor: @ 0x0205bd94
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimObject_Ctor
@@ -6889,8 +6889,8 @@ data_0205bde4: @ 0x0205bde4
 data_0205bde8: @ 0x0205bde8
 	.word data_0209978c
 
-	thumb_func_start Obj141_Ctor
-Obj141_Ctor: @ 0x0205bdec
+	thumb_func_start LobbyPlane_Ctor
+LobbyPlane_Ctor: @ 0x0205bdec
 	push {r4, lr}
 	adds r4, r0, #0
 	bl AnimObject_Ctor
@@ -6934,8 +6934,8 @@ data_0205be3c: @ 0x0205be3c
 data_0205be40: @ 0x0205be40
 	.word data_020997ec
 
-	thumb_func_start Obj112_Ctor
-Obj112_Ctor: @ 0x0205be44
+	thumb_func_start LampRubSparkle_Ctor
+LampRubSparkle_Ctor: @ 0x0205be44
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -6949,8 +6949,8 @@ Obj112_Ctor: @ 0x0205be44
 data_0205be5c: @ 0x0205be5c
 	.word 0x020f6c0c
 
-	thumb_func_start Obj107_Ctor
-Obj107_Ctor: @ 0x0205be60
+	thumb_func_start Coconut_Ctor
+Coconut_Ctor: @ 0x0205be60
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -6999,8 +6999,8 @@ data_0205bebc: @ 0x0205bebc
 data_0205bec0: @ 0x0205bec0
 	.word data_02096558
 
-	thumb_func_start Obj10A_Ctor
-Obj10A_Ctor: @ 0x0205bec4
+	thumb_func_start HubCoin_Ctor
+HubCoin_Ctor: @ 0x0205bec4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ModelObject_Ctor
@@ -7080,8 +7080,8 @@ data_0205bf5c: @ 0x0205bf5c
 data_0205bf60: @ 0x0205bf60
 	.word data_02096ea8
 
-	thumb_func_start Obj10B_Ctor
-Obj10B_Ctor: @ 0x0205bf64
+	thumb_func_start TrophyDisplay_Ctor
+TrophyDisplay_Ctor: @ 0x0205bf64
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -7104,8 +7104,8 @@ data_0205bf88: @ 0x0205bf88
 data_0205bf8c: @ 0x0205bf8c
 	.word 0x020f69a0
 
-	thumb_func_start Obj15D_Ctor
-Obj15D_Ctor: @ 0x0205bf90
+	thumb_func_start WishSceneryCluster_Ctor
+WishSceneryCluster_Ctor: @ 0x0205bf90
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -7120,8 +7120,8 @@ data_0205bfa4: @ 0x0205bfa4
 data_0205bfa8: @ 0x0205bfa8
 	.word 0x020f9310
 
-	thumb_func_start Obj15E_Ctor
-Obj15E_Ctor: @ 0x0205bfac
+	thumb_func_start WishStartGate_Ctor
+WishStartGate_Ctor: @ 0x0205bfac
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -7144,8 +7144,8 @@ data_0205bfd0: @ 0x0205bfd0
 data_0205bfd4: @ 0x0205bfd4
 	.word 0x020f92cc
 
-	thumb_func_start Obj00B_Ctor
-Obj00B_Ctor: @ 0x0205bfd8
+	thumb_func_start FrontEndBackdrop_Ctor
+FrontEndBackdrop_Ctor: @ 0x0205bfd8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -7168,8 +7168,8 @@ data_0205bffc: @ 0x0205bffc
 data_0205c000: @ 0x0205c000
 	.word 0x020ffdfc
 
-	thumb_func_start Obj0C0_Ctor
-Obj0C0_Ctor: @ 0x0205c004
+	thumb_func_start FrontEndKart_Ctor
+FrontEndKart_Ctor: @ 0x0205c004
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -7192,8 +7192,8 @@ data_0205c028: @ 0x0205c028
 data_0205c02c: @ 0x0205c02c
 	.word 0x020ffdb8
 
-	thumb_func_start Obj047_Ctor
-Obj047_Ctor: @ 0x0205c030
+	thumb_func_start ActivationZone_Ctor
+ActivationZone_Ctor: @ 0x0205c030
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -7211,8 +7211,8 @@ data_0205c04c: @ 0x0205c04c
 data_0205c050: @ 0x0205c050
 	.word data_0209d514
 
-	thumb_func_start Obj093_Ctor
-Obj093_Ctor: @ 0x0205c054
+	thumb_func_start WeaponBalloon_Ctor
+WeaponBalloon_Ctor: @ 0x0205c054
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ModelObject_Ctor
@@ -7278,8 +7278,8 @@ data_0205c0d0: @ 0x0205c0d0
 data_0205c0d4: @ 0x0205c0d4
 	.word data_02096158
 
-	thumb_func_start Obj0A1_Ctor
-Obj0A1_Ctor: @ 0x0205c0d8
+	thumb_func_start BattleKey_Ctor
+BattleKey_Ctor: @ 0x0205c0d8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -7327,8 +7327,8 @@ data_0205c130: @ 0x0205c130
 data_0205c134: @ 0x0205c134
 	.word data_02097588
 
-	thumb_func_start Obj03F_Ctor
-Obj03F_Ctor: @ 0x0205c138
+	thumb_func_start ShakeTree_Ctor
+ShakeTree_Ctor: @ 0x0205c138
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ModelTrigger_Ctor
@@ -7385,8 +7385,8 @@ data_0205c1a8: @ 0x0205c1a8
 data_0205c1ac: @ 0x0205c1ac
 	.word 0x020f8f34
 
-	thumb_func_start Obj03F_Ctor2
-Obj03F_Ctor2: @ 0x0205c1b0
+	thumb_func_start ShakeTree_Ctor2
+ShakeTree_Ctor2: @ 0x0205c1b0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ModelTrigger_Ctor
@@ -7424,8 +7424,8 @@ data_0205c1f4: @ 0x0205c1f4
 data_0205c1f8: @ 0x0205c1f8
 	.word data_0209d568
 
-	thumb_func_start Obj04E_Ctor
-Obj04E_Ctor: @ 0x0205c1fc
+	thumb_func_start TentVase_Ctor
+TentVase_Ctor: @ 0x0205c1fc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -7471,8 +7471,8 @@ data_0205c250: @ 0x0205c250
 data_0205c254: @ 0x0205c254
 	.word data_02096558
 
-	thumb_func_start Obj04B_Ctor
-Obj04B_Ctor: @ 0x0205c258
+	thumb_func_start Cushion_Ctor
+Cushion_Ctor: @ 0x0205c258
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -7518,8 +7518,8 @@ data_0205c2ac: @ 0x0205c2ac
 data_0205c2b0: @ 0x0205c2b0
 	.word data_02096558
 
-	thumb_func_start Obj08B_Ctor
-Obj08B_Ctor: @ 0x0205c2b4
+	thumb_func_start FloatingSmileyBall_Ctor
+FloatingSmileyBall_Ctor: @ 0x0205c2b4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -7542,8 +7542,8 @@ data_0205c2d8: @ 0x0205c2d8
 data_0205c2dc: @ 0x0205c2dc
 	.word 0x020f7db8
 
-	thumb_func_start Obj02F_Ctor
-Obj02F_Ctor: @ 0x0205c2e0
+	thumb_func_start BillboardProp_Ctor
+BillboardProp_Ctor: @ 0x0205c2e0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -7558,8 +7558,8 @@ data_0205c2f4: @ 0x0205c2f4
 data_0205c2f8: @ 0x0205c2f8
 	.word data_020972ac
 
-	thumb_func_start Obj05B_Ctor
-Obj05B_Ctor: @ 0x0205c2fc
+	thumb_func_start BlowOutTorch_Ctor
+BlowOutTorch_Ctor: @ 0x0205c2fc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ModelObject_Ctor
@@ -7599,8 +7599,8 @@ data_0205c344: @ 0x0205c344
 data_0205c348: @ 0x0205c348
 	.word data_02096558
 
-	thumb_func_start Obj094_Ctor
-Obj094_Ctor: @ 0x0205c34c
+	thumb_func_start TrackItem_Ctor
+TrackItem_Ctor: @ 0x0205c34c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ModelObject_Ctor
@@ -7652,8 +7652,8 @@ data_0205c3ac: @ 0x0205c3ac
 data_0205c3b0: @ 0x0205c3b0
 	.word data_020975d0
 
-	thumb_func_start Obj068_Ctor
-Obj068_Ctor: @ 0x0205c3b4
+	thumb_func_start Banana_Ctor
+Banana_Ctor: @ 0x0205c3b4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ModelObject_Ctor
@@ -7719,8 +7719,8 @@ data_0205c430: @ 0x0205c430
 data_0205c434: @ 0x0205c434
 	.word data_02096f0c
 
-	thumb_func_start Obj088_Ctor
-Obj088_Ctor: @ 0x0205c438
+	thumb_func_start Zipper_Ctor
+Zipper_Ctor: @ 0x0205c438
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -7800,8 +7800,8 @@ data_0205c4d0: @ 0x0205c4d0
 data_0205c4d4: @ 0x0205c4d4
 	.word 0x00002fff
 
-	thumb_func_start Obj036_Ctor
-Obj036_Ctor: @ 0x0205c4d8
+	thumb_func_start CarveRockStand_Ctor
+CarveRockStand_Ctor: @ 0x0205c4d8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -7824,8 +7824,8 @@ data_0205c4fc: @ 0x0205c4fc
 data_0205c500: @ 0x0205c500
 	.word 0x020f65ec
 
-	thumb_func_start Obj052_Ctor
-Obj052_Ctor: @ 0x0205c504
+	thumb_func_start HangingBell_Ctor
+HangingBell_Ctor: @ 0x0205c504
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -7865,8 +7865,8 @@ data_0205c54c: @ 0x0205c54c
 data_0205c550: @ 0x0205c550
 	.word data_02096558
 
-	thumb_func_start Obj002_Ctor
-Obj002_Ctor: @ 0x0205c554
+	thumb_func_start Haystack_Ctor
+Haystack_Ctor: @ 0x0205c554
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -8030,8 +8030,8 @@ data_0205c694: @ 0x0205c694
 data_0205c698: @ 0x0205c698
 	.word data_02096558
 
-	thumb_func_start Obj02B_Ctor
-Obj02B_Ctor: @ 0x0205c69c
+	thumb_func_start WindmillSails_Ctor
+WindmillSails_Ctor: @ 0x0205c69c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -8059,8 +8059,8 @@ data_0205c6cc: @ 0x0205c6cc
 data_0205c6d0: @ 0x0205c6d0
 	.word data_02096c18
 
-	thumb_func_start Obj03A_Ctor
-Obj03A_Ctor: @ 0x0205c6d4
+	thumb_func_start WaterFountain_Ctor
+WaterFountain_Ctor: @ 0x0205c6d4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_Ctor
@@ -8075,8 +8075,8 @@ data_0205c6e8: @ 0x0205c6e8
 data_0205c6ec: @ 0x0205c6ec
 	.word 0x020f7fcc
 
-	thumb_func_start Obj038_Ctor
-Obj038_Ctor: @ 0x0205c6f0
+	thumb_func_start SparkleBurst_Ctor
+SparkleBurst_Ctor: @ 0x0205c6f0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_Ctor
@@ -8091,8 +8091,8 @@ data_0205c704: @ 0x0205c704
 data_0205c708: @ 0x0205c708
 	.word data_02096918
 
-	thumb_func_start Obj03E_Ctor
-Obj03E_Ctor: @ 0x0205c70c
+	thumb_func_start FallingCoconuts_Ctor
+FallingCoconuts_Ctor: @ 0x0205c70c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_Ctor
@@ -8115,8 +8115,8 @@ data_0205c730: @ 0x0205c730
 data_0205c734: @ 0x0205c734
 	.word data_02096a88
 
-	thumb_func_start Obj03B_Ctor
-Obj03B_Ctor: @ 0x0205c738
+	thumb_func_start FallingLeaves_Ctor
+FallingLeaves_Ctor: @ 0x0205c738
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_Ctor
@@ -8139,8 +8139,8 @@ data_0205c75c: @ 0x0205c75c
 data_0205c760: @ 0x0205c760
 	.word data_02096ad8
 
-	thumb_func_start Obj03C_Ctor
-Obj03C_Ctor: @ 0x0205c764
+	thumb_func_start FallingSnow_Ctor
+FallingSnow_Ctor: @ 0x0205c764
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_Ctor
@@ -8163,8 +8163,8 @@ data_0205c788: @ 0x0205c788
 data_0205c78c: @ 0x0205c78c
 	.word data_02096b28
 
-	thumb_func_start Obj03D_Ctor
-Obj03D_Ctor: @ 0x0205c790
+	thumb_func_start UnusedShakeDebris_Ctor
+UnusedShakeDebris_Ctor: @ 0x0205c790
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_Ctor
@@ -8187,8 +8187,8 @@ data_0205c7b4: @ 0x0205c7b4
 data_0205c7b8: @ 0x0205c7b8
 	.word data_02096b78
 
-	thumb_func_start Obj09E_Ctor
-Obj09E_Ctor: @ 0x0205c7bc
+	thumb_func_start Pterodactyl_Ctor
+Pterodactyl_Ctor: @ 0x0205c7bc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -8229,8 +8229,8 @@ data_0205c808: @ 0x0205c808
 data_0205c80c: @ 0x0205c80c
 	.word data_02096558
 
-	thumb_func_start Obj09D_Ctor
-Obj09D_Ctor: @ 0x0205c810
+	thumb_func_start Brontosaurus_Ctor
+Brontosaurus_Ctor: @ 0x0205c810
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	bl Object_Ctor
@@ -8302,8 +8302,8 @@ data_0205c89c: @ 0x0205c89c
 data_0205c8a0: @ 0x0205c8a0
 	.word data_0209653c
 
-	thumb_func_start Obj051_Ctor
-Obj051_Ctor: @ 0x0205c8a4
+	thumb_func_start Monorail_Ctor
+Monorail_Ctor: @ 0x0205c8a4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor
@@ -8326,8 +8326,8 @@ data_0205c8c8: @ 0x0205c8c8
 data_0205c8cc: @ 0x0205c8cc
 	.word 0x020f7eb8
 
-	thumb_func_start Obj0A7_Ctor
-Obj0A7_Ctor: @ 0x0205c8d0
+	thumb_func_start RollingSnowball_Ctor
+RollingSnowball_Ctor: @ 0x0205c8d0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_Ctor

@@ -5357,8 +5357,8 @@ data_02043068: @ 0x02043068
 data_0204306c: @ 0x0204306c
 	.word 0x00001567
 
-	thumb_func_start Obj11D_Init
-Obj11D_Init: @ 0x02043070
+	thumb_func_start SmokePuffBurst_Init
+SmokePuffBurst_Init: @ 0x02043070
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, data_020430b4 @ =0x000001b6
@@ -5393,8 +5393,8 @@ data_020430b4: @ 0x020430b4
 data_020430b8: @ 0x020430b8
 	.word 0x000009ee
 
-	thumb_func_start Obj11D_Update
-Obj11D_Update: @ 0x020430bc
+	thumb_func_start SmokePuffBurst_Update
+SmokePuffBurst_Update: @ 0x020430bc
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, [r0]
@@ -5425,8 +5425,8 @@ Obj11D_Update: @ 0x020430bc
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start Obj11D_EmitBurst
-Obj11D_EmitBurst: @ 0x020430f8
+	thumb_func_start SmokePuffBurst_EmitBurst
+SmokePuffBurst_EmitBurst: @ 0x020430f8
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	movs r1, #6
@@ -5458,8 +5458,8 @@ Obj11D_EmitBurst: @ 0x020430f8
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj11D_InitParticle
-Obj11D_InitParticle: @ 0x02043134
+	thumb_func_start SmokePuffBurst_InitParticle
+SmokePuffBurst_InitParticle: @ 0x02043134
 	push {r4, r5, r6, lr}
 	ldr r2, data_020431dc @ =0x0000099a
 	adds r5, r0, #0
@@ -5547,8 +5547,8 @@ data_020431e0: @ 0x020431e0
 data_020431e4: @ 0x020431e4
 	.word 0x027e0c10
 
-	thumb_func_start Obj11D_UpdateParticle
-Obj11D_UpdateParticle: @ 0x020431e8
+	thumb_func_start SmokePuffBurst_UpdateParticle
+SmokePuffBurst_UpdateParticle: @ 0x020431e8
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r5, r1, #0
@@ -5604,16 +5604,16 @@ data_02043254: @ 0x02043254
 data_02043258: @ 0x02043258
 	.word 0x00000fd7
 
-	thumb_func_start Obj11D_Dtor
-Obj11D_Dtor: @ 0x0204325c
+	thumb_func_start SmokePuffBurst_Dtor
+SmokePuffBurst_Dtor: @ 0x0204325c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj11D_DeletingDtor
-Obj11D_DeletingDtor: @ 0x02043268
+	thumb_func_start SmokePuffBurst_DeletingDtor
+SmokePuffBurst_DeletingDtor: @ 0x02043268
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_DtorBase
@@ -5623,8 +5623,8 @@ Obj11D_DeletingDtor: @ 0x02043268
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj111_Init
-Obj111_Init: @ 0x0204327c
+	thumb_func_start ChallengeArrow_Init
+ChallengeArrow_Init: @ 0x0204327c
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x6e
@@ -5666,8 +5666,8 @@ data_020432cc: @ 0x020432cc
 data_020432d0: @ 0x020432d0
 	.word 0x000004cd
 
-	thumb_func_start Obj111_Update
-Obj111_Update: @ 0x020432d4
+	thumb_func_start ChallengeArrow_Update
+ChallengeArrow_Update: @ 0x020432d4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02043350 @ =0x027e0bf0
@@ -5732,8 +5732,8 @@ data_02043354: @ 0x02043354
 data_02043358: @ 0x02043358
 	.word 0x000004cd
 
-	thumb_func_start Obj111_SetTarget
-Obj111_SetTarget: @ 0x0204335c
+	thumb_func_start ChallengeArrow_SetTarget
+ChallengeArrow_SetTarget: @ 0x0204335c
 	push {r3, r4}
 	adds r4, r1, #0
 	movs r2, #0x62
@@ -5751,8 +5751,8 @@ Obj111_SetTarget: @ 0x0204335c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj111_StartShrink
-Obj111_StartShrink: @ 0x0204337c
+	thumb_func_start ChallengeArrow_StartShrink
+ChallengeArrow_StartShrink: @ 0x0204337c
 	movs r1, #0x65
 	movs r2, #0xf
 	lsls r1, r1, #2
@@ -5760,8 +5760,8 @@ Obj111_StartShrink: @ 0x0204337c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj111_Dtor
-Obj111_Dtor: @ 0x02043388
+	thumb_func_start ChallengeArrow_Dtor
+ChallengeArrow_Dtor: @ 0x02043388
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020433a8 @ =0x0209a798
@@ -5781,8 +5781,8 @@ data_020433a8: @ 0x020433a8
 data_020433ac: @ 0x020433ac
 	.word data_0209a7c4
 
-	thumb_func_start Obj111_DeletingDtor
-Obj111_DeletingDtor: @ 0x020433b0
+	thumb_func_start ChallengeArrow_DeletingDtor
+ChallengeArrow_DeletingDtor: @ 0x020433b0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020433d4 @ =0x0209a798
@@ -5803,8 +5803,8 @@ data_020433d4: @ 0x020433d4
 data_020433d8: @ 0x020433d8
 	.word data_0209a7c4
 
-	thumb_func_start KeyPickup_Init
-KeyPickup_Init: @ 0x020433dc
+	thumb_func_start GoldenBalloon_Init
+GoldenBalloon_Init: @ 0x020433dc
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, data_02043454 @ =0x0000060b
@@ -5815,7 +5815,7 @@ KeyPickup_Init: @ 0x020433dc
 	adds r0, #0x8c
 	str r1, [r0]
 	adds r0, r4, #0
-	bl KeyPickup_UpdateBounds
+	bl GoldenBalloon_UpdateBounds
 	ldr r0, data_02043458 @ =0x3df99785
 	movs r1, #0
 	bl Texture_Find
@@ -5868,8 +5868,8 @@ data_02043458: @ 0x02043458
 data_0204345c: @ 0x0204345c
 	.word 0x00000bcc
 
-	thumb_func_start KeyPickup_Update
-KeyPickup_Update: @ 0x02043460
+	thumb_func_start GoldenBalloon_Update
+GoldenBalloon_Update: @ 0x02043460
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -5907,7 +5907,7 @@ KeyPickup_Update: @ 0x02043460
 	cmp r0, r1
 	bge .L020434b0
 	adds r0, r4, #0
-	bl KeyPickup_Collect
+	bl GoldenBalloon_Collect
 .L020434b0:
 	adds r0, r4, #0
 	adds r0, #0xb8
@@ -5951,7 +5951,7 @@ KeyPickup_Update: @ 0x02043460
 	adds r0, r1, r0
 	str r0, [r4, #0x28]
 	adds r0, r4, #0
-	bl KeyPickup_UpdateBounds
+	bl GoldenBalloon_UpdateBounds
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -5960,16 +5960,16 @@ data_02043514: @ 0x02043514
 data_02043518: @ 0x02043518
 	.word 0x00000333
 
-	thumb_func_start KeyPickup_Dtor
-KeyPickup_Dtor: @ 0x0204351c
+	thumb_func_start GoldenBalloon_Dtor
+GoldenBalloon_Dtor: @ 0x0204351c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ModelObject_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start KeyPickup_DeletingDtor
-KeyPickup_DeletingDtor: @ 0x02043528
+	thumb_func_start GoldenBalloon_DeletingDtor
+GoldenBalloon_DeletingDtor: @ 0x02043528
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ModelObject_DtorBase
@@ -5979,8 +5979,8 @@ KeyPickup_DeletingDtor: @ 0x02043528
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start KeyPickup_Draw
-KeyPickup_Draw: @ 0x0204353c
+	thumb_func_start GoldenBalloon_Draw
+GoldenBalloon_Draw: @ 0x0204353c
 	push {r4, r5, lr}
 	sub sp, #0x1fc
 	sub sp, #0x20
@@ -6032,8 +6032,8 @@ data_020435a4: @ 0x020435a4
 data_020435a8: @ 0x020435a8
 	.word 0x027e0bbc
 
-	thumb_func_start KeyPickup_Collect
-KeyPickup_Collect: @ 0x020435ac
+	thumb_func_start GoldenBalloon_Collect
+GoldenBalloon_Collect: @ 0x020435ac
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -6094,8 +6094,8 @@ data_0204362c: @ 0x0204362c
 data_02043630: @ 0x02043630
 	.word 0x020d3de8
 
-	thumb_func_start KeyPickup_UpdateBounds
-KeyPickup_UpdateBounds: @ 0x02043634
+	thumb_func_start GoldenBalloon_UpdateBounds
+GoldenBalloon_UpdateBounds: @ 0x02043634
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -6124,8 +6124,8 @@ KeyPickup_UpdateBounds: @ 0x02043634
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start thunk_KeyPickup_Draw
-thunk_KeyPickup_Draw: @ 0x0204366c
+	thumb_func_start thunk_GoldenBalloon_Draw
+thunk_GoldenBalloon_Draw: @ 0x0204366c
 	push {r2}
 	ldr r2, data_02043680 @ =0xffffffb8
 	adds r0, r2, r0
@@ -6139,10 +6139,10 @@ thunk_KeyPickup_Draw: @ 0x0204366c
 data_02043680: @ 0x02043680
 	.word 0xffffffb8
 data_02043684: @ 0x02043684
-	.word KeyPickup_Draw
+	.word GoldenBalloon_Draw
 
-	thumb_func_start Obj05C_Init
-Obj05C_Init: @ 0x02043688
+	thumb_func_start EliminationFlare_Init
+EliminationFlare_Init: @ 0x02043688
 	push {r4, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -6238,8 +6238,8 @@ data_0204374c: @ 0x0204374c
 data_02043750: @ 0x02043750
 	.word 0x004c9000
 
-	thumb_func_start Obj05C_Update
-Obj05C_Update: @ 0x02043754
+	thumb_func_start EliminationFlare_Update
+EliminationFlare_Update: @ 0x02043754
 	push {r3, lr}
 	movs r2, #0x9c
 	ldrsh r1, [r0, r2]
@@ -6259,8 +6259,8 @@ Obj05C_Update: @ 0x02043754
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj05C_Dtor
-Obj05C_Dtor: @ 0x02043778
+	thumb_func_start EliminationFlare_Dtor
+EliminationFlare_Dtor: @ 0x02043778
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02043798 @ =0x0209a820
@@ -6280,8 +6280,8 @@ data_02043798: @ 0x02043798
 data_0204379c: @ 0x0204379c
 	.word data_0209a84c
 
-	thumb_func_start Obj05C_DeletingDtor
-Obj05C_DeletingDtor: @ 0x020437a0
+	thumb_func_start EliminationFlare_DeletingDtor
+EliminationFlare_DeletingDtor: @ 0x020437a0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020437c4 @ =0x0209a820
@@ -6302,8 +6302,8 @@ data_020437c4: @ 0x020437c4
 data_020437c8: @ 0x020437c8
 	.word data_0209a84c
 
-	thumb_func_start Obj05C_Draw
-Obj05C_Draw: @ 0x020437cc
+	thumb_func_start EliminationFlare_Draw
+EliminationFlare_Draw: @ 0x020437cc
 	push {r4, r5, lr}
 	sub sp, #0x44
 	adds r5, r0, #0
@@ -6346,8 +6346,8 @@ Obj05C_Draw: @ 0x020437cc
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start thunk_Obj05C_Draw
-thunk_Obj05C_Draw: @ 0x02043824
+	thumb_func_start thunk_EliminationFlare_Draw
+thunk_EliminationFlare_Draw: @ 0x02043824
 	push {r2}
 	ldr r2, data_02043838 @ =0xffffffb8
 	adds r0, r2, r0
@@ -6361,7 +6361,7 @@ thunk_Obj05C_Draw: @ 0x02043824
 data_02043838: @ 0x02043838
 	.word 0xffffffb8
 data_0204383c: @ 0x0204383c
-	.word Obj05C_Draw
+	.word EliminationFlare_Draw
 
 	thumb_func_start Character_GetInfo
 Character_GetInfo: @ 0x02043840

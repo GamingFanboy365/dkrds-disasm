@@ -4340,14 +4340,14 @@ BossIntro_Update: @ 0x020e6ad0
 	str r1, [r4, #0x2c]
 	str r1, [r4, #0x30]
 	strh r1, [r4]
-	bl Obj101Base_Start
+	bl StartBoostMeter_Start
 .Lov03_020e6d0c:
 	cmp r7, #0xaa
 	blo .Lov03_020e6d2e
 	cmp r7, #0xbe
 	bhs .Lov03_020e6d2e
 	ldr r0, [sp, #8]
-	bl Obj101Base_GetPowerLevel
+	bl StartBoostMeter_GetPowerLevel
 	adds r3, r4, #0
 	adds r3, #0x2c
 	adds r6, r0, #0
@@ -6362,7 +6362,7 @@ TrickyBoss_Init: @ 0x020e7b48
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	movs r1, #2
-	bl Obj118_SetKind
+	bl SurfaceDust_SetKind
 	movs r0, #0x37
 	lsls r0, r0, #4
 	ldr r1, [r4, r0]
@@ -6845,14 +6845,14 @@ TrickyBoss_EmitFootDust: @ 0x020e7f60
 	lsls r1, r1, #2
 	ldr r0, [r5, r0]
 	ldr r1, [r5, r1]
-	bl Obj118_SetBrightness
+	bl SurfaceDust_SetBrightness
 	movs r0, #0x37
 	lsls r0, r0, #4
 	lsls r1, r4, #0x10
 	ldr r0, [r5, r0]
 	asrs r1, r1, #0x10
 	movs r2, #1
-	bl Obj118_Emit
+	bl SurfaceDust_Emit
 	add sp, #0x30
 	pop {r4, r5, r6, pc}
 

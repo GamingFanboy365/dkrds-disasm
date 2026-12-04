@@ -94,8 +94,8 @@ ov00_data_020f4db8: @ 0x020f4db8
 ov00_data_020f4dbc: @ 0x020f4dbc
 	.word TouchBalloon_Draw
 
-	thumb_func_start Obj104_Dtor
-Obj104_Dtor: @ 0x020f4dc0
+	thumb_func_start MagicCarpet_Dtor
+MagicCarpet_Dtor: @ 0x020f4dc0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f4de0 @ =0x020fbae8
@@ -115,8 +115,8 @@ ov00_data_020f4de0: @ 0x020f4de0
 ov00_data_020f4de4: @ 0x020f4de4
 	.word ov00_data_020fbb14
 
-	thumb_func_start Obj104_DeletingDtor
-Obj104_DeletingDtor: @ 0x020f4de8
+	thumb_func_start MagicCarpet_DeletingDtor
+MagicCarpet_DeletingDtor: @ 0x020f4de8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f4e0c @ =0x020fbae8
@@ -137,8 +137,8 @@ ov00_data_020f4e0c: @ 0x020f4e0c
 ov00_data_020f4e10: @ 0x020f4e10
 	.word ov00_data_020fbb14
 
-	thumb_func_start Obj104_Init
-Obj104_Init: @ 0x020f4e14
+	thumb_func_start MagicCarpet_Init
+MagicCarpet_Init: @ 0x020f4e14
 	push {r4, lr}
 	sub sp, #8
 	ldr r1, ov00_data_020f4e58 @ =0x000006a6
@@ -176,8 +176,8 @@ ov00_data_020f4e5c: @ 0x020f4e5c
 ov00_data_020f4e60: @ 0x020f4e60
 	.word 0x00000bd7
 
-	thumb_func_start Obj104_FollowCamera
-Obj104_FollowCamera: @ 0x020f4e64
+	thumb_func_start MagicCarpet_FollowCamera
+MagicCarpet_FollowCamera: @ 0x020f4e64
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -219,8 +219,8 @@ Obj104_FollowCamera: @ 0x020f4e64
 ov00_data_020f4eb0: @ 0x020f4eb0
 	.word 0x00000a66
 
-	thumb_func_start Obj104_Update
-Obj104_Update: @ 0x020f4eb4
+	thumb_func_start MagicCarpet_Update
+MagicCarpet_Update: @ 0x020f4eb4
 	ldr r3, ov00_data_020f4ebc @ =0x020043c1
 	adds r0, #0x9c
 	bx r3
@@ -228,8 +228,8 @@ Obj104_Update: @ 0x020f4eb4
 ov00_data_020f4ebc: @ 0x020f4ebc
 	.word AnimPlayer_Advance
 
-	thumb_func_start Obj104_Draw
-Obj104_Draw: @ 0x020f4ec0
+	thumb_func_start MagicCarpet_Draw
+MagicCarpet_Draw: @ 0x020f4ec0
 	push {r4, r5, lr}
 	sub sp, #0x4c
 	adds r4, r1, #0
@@ -269,8 +269,8 @@ Obj104_Draw: @ 0x020f4ec0
 	add sp, #0x4c
 	pop {r4, r5, pc}
 
-	thumb_func_start thunk_Obj104_Draw
-thunk_Obj104_Draw: @ 0x020f4f18
+	thumb_func_start thunk_MagicCarpet_Draw
+thunk_MagicCarpet_Draw: @ 0x020f4f18
 	push {r2}
 	ldr r2, ov00_data_020f4f2c @ =0xffffffb8
 	adds r0, r2, r0
@@ -284,10 +284,10 @@ thunk_Obj104_Draw: @ 0x020f4f18
 ov00_data_020f4f2c: @ 0x020f4f2c
 	.word 0xffffffb8
 ov00_data_020f4f30: @ 0x020f4f30
-	.word Obj104_Draw
+	.word MagicCarpet_Draw
 
-	thumb_func_start Obj058_Ctor
-Obj058_Ctor: @ 0x020f4f34
+	thumb_func_start TouchBanana_Ctor
+TouchBanana_Ctor: @ 0x020f4f34
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ModelTrigger_Ctor
@@ -335,8 +335,8 @@ ov00_data_020f4f8c: @ 0x020f4f8c
 ov00_data_020f4f90: @ 0x020f4f90
 	.word ov00_data_020fbb44
 
-	thumb_func_start Obj058_Dtor
-Obj058_Dtor: @ 0x020f4f94
+	thumb_func_start TouchBanana_Dtor
+TouchBanana_Dtor: @ 0x020f4f94
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f4fc4 @ =0x020fbb6c
@@ -365,8 +365,8 @@ ov00_data_020f4fc4: @ 0x020f4fc4
 ov00_data_020f4fc8: @ 0x020f4fc8
 	.word ov00_data_020fbb98
 
-	thumb_func_start Obj058_DeletingDtor
-Obj058_DeletingDtor: @ 0x020f4fcc
+	thumb_func_start TouchBanana_DeletingDtor
+TouchBanana_DeletingDtor: @ 0x020f4fcc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f5004 @ =0x020fbb6c
@@ -398,8 +398,8 @@ ov00_data_020f5004: @ 0x020f5004
 ov00_data_020f5008: @ 0x020f5008
 	.word ov00_data_020fbb98
 
-	thumb_func_start Obj058_Init
-Obj058_Init: @ 0x020f500c
+	thumb_func_start TouchBanana_Init
+TouchBanana_Init: @ 0x020f500c
 	push {r4, lr}
 	movs r2, #3
 	movs r1, #0x95
@@ -481,8 +481,8 @@ ov00_data_020f50b8: @ 0x020f50b8
 ov00_data_020f50bc: @ 0x020f50bc
 	.word Collision_FilterExclude108Unused
 
-	thumb_func_start Obj058_Draw
-Obj058_Draw: @ 0x020f50c0
+	thumb_func_start TouchBanana_Draw
+TouchBanana_Draw: @ 0x020f50c0
 	push {r3, r4, r5, lr}
 	sub sp, #0x1fc
 	sub sp, #0x44
@@ -586,8 +586,8 @@ ov00_data_020f5194: @ 0x020f5194
 ov00_data_020f5198: @ 0x020f5198
 	.word 0x027e0bbc
 
-	thumb_func_start Obj058_IsDragged
-Obj058_IsDragged: @ 0x020f519c
+	thumb_func_start TouchBanana_IsDragged
+TouchBanana_IsDragged: @ 0x020f519c
 	movs r1, #0x97
 	lsls r1, r1, #2
 	ldr r0, [r0, r1]
@@ -600,8 +600,8 @@ Obj058_IsDragged: @ 0x020f519c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj058_State1
-Obj058_State1: @ 0x020f51b0
+	thumb_func_start TouchBanana_State1
+TouchBanana_State1: @ 0x020f51b0
 	ldr r3, ov00_data_020f51b8 @ =0x0200f805
 	movs r1, #0
 	bx r3
@@ -609,8 +609,8 @@ Obj058_State1: @ 0x020f51b0
 ov00_data_020f51b8: @ 0x020f51b8
 	.word TriggerObject_UpdateVisibility
 
-	thumb_func_start Obj058_State2
-Obj058_State2: @ 0x020f51bc
+	thumb_func_start TouchBanana_State2
+TouchBanana_State2: @ 0x020f51bc
 	push {r3, r4, lr}
 	sub sp, #0x2c
 	adds r4, r0, #0
@@ -744,8 +744,8 @@ ov00_data_020f52d0: @ 0x020f52d0
 ov00_data_020f52d4: @ 0x020f52d4
 	.word ov00_data_020fbb34
 
-	thumb_func_start Obj058_State3
-Obj058_State3: @ 0x020f52d8
+	thumb_func_start TouchBanana_Collect
+TouchBanana_Collect: @ 0x020f52d8
 	push {r4, lr}
 	movs r1, #1
 	adds r4, r0, #0
@@ -775,8 +775,8 @@ Obj058_State3: @ 0x020f52d8
 	bl Object_Destroy
 	pop {r4, pc}
 
-	thumb_func_start Obj058_State4
-Obj058_State4: @ 0x020f5314
+	thumb_func_start TouchBanana_State4
+TouchBanana_State4: @ 0x020f5314
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -830,8 +830,8 @@ ov00_data_020f5378: @ 0x020f5378
 ov00_data_020f537c: @ 0x020f537c
 	.word 0x027e0ba4
 
-	thumb_func_start Obj058_Vfunc44
-Obj058_Vfunc44: @ 0x020f5380
+	thumb_func_start TouchBanana_Vfunc44
+TouchBanana_Vfunc44: @ 0x020f5380
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Pause_IsPaused
@@ -853,8 +853,8 @@ Obj058_Vfunc44: @ 0x020f5380
 ov00_data_020f53a8: @ 0x020f53a8
 	.word ov00_data_020fbb54
 
-	thumb_func_start Obj058_ForceDrop
-Obj058_ForceDrop: @ 0x020f53ac
+	thumb_func_start TouchBanana_ForceDrop
+TouchBanana_ForceDrop: @ 0x020f53ac
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	ldr r2, [r0, #0x18]
@@ -892,8 +892,8 @@ ov00_data_020f53e8: @ 0x020f53e8
 ov00_data_020f53ec: @ 0x020f53ec
 	.word ov00_data_020fbb5c
 
-	thumb_func_start thunk_Obj058_Draw
-thunk_Obj058_Draw: @ 0x020f53f0
+	thumb_func_start thunk_TouchBanana_Draw
+thunk_TouchBanana_Draw: @ 0x020f53f0
 	push {r2}
 	ldr r2, ov00_data_020f5404 @ =0xffffffb8
 	adds r0, r2, r0
@@ -907,24 +907,24 @@ thunk_Obj058_Draw: @ 0x020f53f0
 ov00_data_020f5404: @ 0x020f5404
 	.word 0xffffffb8
 ov00_data_020f5408: @ 0x020f5408
-	.word Obj058_Draw
+	.word TouchBanana_Draw
 
-	thumb_func_start Obj105Listener_OnQuery
-Obj105Listener_OnQuery: @ 0x020f540c
+	thumb_func_start BananaSackListener_OnQuery
+BananaSackListener_OnQuery: @ 0x020f540c
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r2, r1, #0
 	ldr r1, [r2, #0xc]
 	ldr r0, [r4, #0x20]
 	ldr r2, [r2, #0x10]
-	bl Obj105_ContainsPoint
+	bl BananaSack_ContainsPoint
 	strb r0, [r4, #0x1c]
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj105_Ctor
-Obj105_Ctor: @ 0x020f5424
+	thumb_func_start BananaSack_Ctor
+BananaSack_Ctor: @ 0x020f5424
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -952,8 +952,8 @@ ov00_data_020f5454: @ 0x020f5454
 ov00_data_020f5458: @ 0x020f5458
 	.word ov00_data_020fbbc0
 
-	thumb_func_start Obj105_Dtor
-Obj105_Dtor: @ 0x020f545c
+	thumb_func_start BananaSack_Dtor
+BananaSack_Dtor: @ 0x020f545c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f5484 @ =0x020fbbd0
@@ -977,8 +977,8 @@ ov00_data_020f5484: @ 0x020f5484
 ov00_data_020f5488: @ 0x020f5488
 	.word 0x027e0bc4
 
-	thumb_func_start Obj105_DeletingDtor
-Obj105_DeletingDtor: @ 0x020f548c
+	thumb_func_start BananaSack_DeletingDtor
+BananaSack_DeletingDtor: @ 0x020f548c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f54b8 @ =0x020fbbd0
@@ -1003,8 +1003,8 @@ ov00_data_020f54b8: @ 0x020f54b8
 ov00_data_020f54bc: @ 0x020f54bc
 	.word 0x027e0bc4
 
-	thumb_func_start Obj105_Init
-Obj105_Init: @ 0x020f54c0
+	thumb_func_start BananaSack_Init
+BananaSack_Init: @ 0x020f54c0
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -1059,8 +1059,8 @@ ov00_data_020f5524: @ 0x020f5524
 ov00_data_020f5528: @ 0x020f5528
 	.word 0x027e0bb4
 
-	thumb_func_start Obj105_Update
-Obj105_Update: @ 0x020f552c
+	thumb_func_start BananaSack_Update
+BananaSack_Update: @ 0x020f552c
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x80
@@ -1137,8 +1137,8 @@ Obj105_Update: @ 0x020f552c
 ov00_data_020f55b8: @ 0x020f55b8
 	.word 0x0000019a
 
-	thumb_func_start Obj105_ContainsPoint
-Obj105_ContainsPoint: @ 0x020f55bc
+	thumb_func_start BananaSack_ContainsPoint
+BananaSack_ContainsPoint: @ 0x020f55bc
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1168,8 +1168,8 @@ Obj105_ContainsPoint: @ 0x020f55bc
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj03F_Dtor
-Obj03F_Dtor: @ 0x020f55f4
+	thumb_func_start ShakeTree_Dtor
+ShakeTree_Dtor: @ 0x020f55f4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f561c @ =0x020fbc20
@@ -1194,8 +1194,8 @@ ov00_data_020f561c: @ 0x020f561c
 ov00_data_020f5620: @ 0x020f5620
 	.word ov00_data_020fbc4c
 
-	thumb_func_start Obj03F_DeletingDtor
-Obj03F_DeletingDtor: @ 0x020f5624
+	thumb_func_start ShakeTree_DeletingDtor
+ShakeTree_DeletingDtor: @ 0x020f5624
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f5654 @ =0x020fbc20
@@ -1223,8 +1223,8 @@ ov00_data_020f5654: @ 0x020f5654
 ov00_data_020f5658: @ 0x020f5658
 	.word ov00_data_020fbc4c
 
-	thumb_func_start Obj03F_Init
-Obj03F_Init: @ 0x020f565c
+	thumb_func_start ShakeTree_Init
+ShakeTree_Init: @ 0x020f565c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ShakeProp_Init
@@ -1416,11 +1416,11 @@ ov00_data_020f57d4: @ 0x020f57d4
 ov00_data_020f57d8: @ 0x020f57d8
 	.word ov00_data_020fbc00
 
-	thumb_func_start Obj03F_Update
-Obj03F_Update: @ 0x020f57dc
+	thumb_func_start ShakeTree_Update
+ShakeTree_Update: @ 0x020f57dc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj03F_UpdateTouchable
+	bl ShakeTree_UpdateTouchable
 	adds r3, r4, #0
 	adds r3, #0x18
 	ldr r1, [r3, #4]
@@ -1440,8 +1440,8 @@ Obj03F_Update: @ 0x020f57dc
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj03F_Callback1
-Obj03F_Callback1: @ 0x020f5804
+	thumb_func_start ShakeTree_StateWobble
+ShakeTree_StateWobble: @ 0x020f5804
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -1528,8 +1528,8 @@ ov00_data_020f58ac: @ 0x020f58ac
 ov00_data_020f58b0: @ 0x020f58b0
 	.word 0x0208f668
 
-	thumb_func_start Obj03F_UpdateTouchable
-Obj03F_UpdateTouchable: @ 0x020f58b4
+	thumb_func_start ShakeTree_UpdateTouchable
+ShakeTree_UpdateTouchable: @ 0x020f58b4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -1552,7 +1552,7 @@ Obj03F_UpdateTouchable: @ 0x020f58b4
 	cmp r4, #0
 	beq .Lov00_020f58e6
 	adds r0, r5, #0
-	bl Obj03F_UpdateTouchCircle
+	bl ShakeTree_UpdateTouchCircle
 	adds r6, r0, #0
 .Lov00_020f58e6:
 	cmp r6, #0
@@ -1591,8 +1591,8 @@ ov00_data_020f5924: @ 0x020f5924
 ov00_data_020f5928: @ 0x020f5928
 	.word 0x027e0bb8
 
-	thumb_func_start Obj03F_UpdateTouchCircle
-Obj03F_UpdateTouchCircle: @ 0x020f592c
+	thumb_func_start ShakeTree_UpdateTouchCircle
+ShakeTree_UpdateTouchCircle: @ 0x020f592c
 	push {r4, r5, lr}
 	sub sp, #0x14
 	movs r3, #0x32
@@ -1649,8 +1649,8 @@ Obj03F_UpdateTouchCircle: @ 0x020f592c
 ov00_data_020f5998: @ 0x020f5998
 	.word 0x027e0bbc
 
-	thumb_func_start Obj03F_Vfunc48
-Obj03F_Vfunc48: @ 0x020f599c
+	thumb_func_start ShakeTree_SetTouchable
+ShakeTree_SetTouchable: @ 0x020f599c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1680,8 +1680,8 @@ Obj03F_Vfunc48: @ 0x020f599c
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj03F_OnTouchMessage
-Obj03F_OnTouchMessage: @ 0x020f59d4
+	thumb_func_start ShakeTree_OnTouchMessage
+ShakeTree_OnTouchMessage: @ 0x020f59d4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Pause_IsPaused
@@ -1715,8 +1715,8 @@ ov00_data_020f5a10: @ 0x020f5a10
 ov00_data_020f5a14: @ 0x020f5a14
 	.word ov00_data_020fbbf0
 
-	thumb_func_start Obj03FListener_Ctor
-Obj03FListener_Ctor: @ 0x020f5a18
+	thumb_func_start ShakeTreeListener_Ctor
+ShakeTreeListener_Ctor: @ 0x020f5a18
 	push {r4, lr}
 	adds r4, r0, #0
 	bl MessageListener_Ctor
@@ -1729,14 +1729,14 @@ Obj03FListener_Ctor: @ 0x020f5a18
 ov00_data_020f5a2c: @ 0x020f5a2c
 	.word ov00_data_020fbc10
 
-	thumb_func_start Obj03FListener_OnMessage
-Obj03FListener_OnMessage: @ 0x020f5a30
+	thumb_func_start ShakeTreeListener_OnMessage
+ShakeTreeListener_OnMessage: @ 0x020f5a30
 	ldr r3, ov00_data_020f5a38 @ =0x020f59d5
 	ldr r0, [r0, #0x1c]
 	bx r3
 	.byte 0xc0, 0x46
 ov00_data_020f5a38: @ 0x020f5a38
-	.word Obj03F_OnTouchMessage
+	.word ShakeTree_OnTouchMessage
 
 	thumb_func_start thunk_ShakeProp_Draw_2
 thunk_ShakeProp_Draw_2: @ 0x020f5a3c
@@ -1882,7 +1882,7 @@ RemoteCar_VfuncCC: @ 0x020f5b34
 	ldr r1, ov00_data_020f5ddc @ =0x000001d1
 	movs r2, #0
 	strb r2, [r4, r1]
-	bl Obj0F7_VfuncCC
+	bl CarRacer_VfuncCC
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 .Lov00_020f5b54:
@@ -1896,7 +1896,7 @@ RemoteCar_VfuncCC: @ 0x020f5b34
 	ldr r1, ov00_data_020f5ddc @ =0x000001d1
 	movs r2, #0
 	strb r2, [r4, r1]
-	bl Obj0F7_VfuncCC
+	bl CarRacer_VfuncCC
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 .Lov00_020f5b70:
@@ -2242,10 +2242,10 @@ RemoteCar_Vfunc14: @ 0x020f5e18
 	cmp r2, #0xd
 	bne .Lov00_020f5e34
 .Lov00_020f5e2a:
-	bl Obj0F7_Vfunc14
+	bl CarRacer_Vfunc14
 	pop {r3, pc}
 .Lov00_020f5e30:
-	bl Obj0F7_Vfunc14
+	bl CarRacer_Vfunc14
 .Lov00_020f5e34:
 	pop {r3, pc}
 	.byte 0x00, 0x00
@@ -2852,7 +2852,7 @@ ov00_data_020f6258: @ 0x020f6258
 RemoteCar_Dtor: @ 0x020f625c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj0F7_DtorBase
+	bl CarRacer_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -2860,15 +2860,15 @@ RemoteCar_Dtor: @ 0x020f625c
 RemoteCar_DeletingDtor: @ 0x020f6268
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj0F7_DtorBase
+	bl CarRacer_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start thunk_Obj0F7_Draw_2
-thunk_Obj0F7_Draw_2: @ 0x020f627c
+	thumb_func_start thunk_CarRacer_Draw_2
+thunk_CarRacer_Draw_2: @ 0x020f627c
 	push {r2}
 	ldr r2, ov00_data_020f6290 @ =0xffffffb8
 	adds r0, r2, r0
@@ -2882,7 +2882,7 @@ thunk_Obj0F7_Draw_2: @ 0x020f627c
 ov00_data_020f6290: @ 0x020f6290
 	.word 0xffffffb8
 ov00_data_020f6294: @ 0x020f6294
-	.word Obj0F7_Draw
+	.word CarRacer_Draw
 
 	thumb_func_start RemotePlane_Init
 RemotePlane_Init: @ 0x020f6298
@@ -3011,7 +3011,7 @@ RemotePlane_VfuncCC: @ 0x020f6374
 	ldr r1, ov00_data_020f6634 @ =0x000001d1
 	movs r2, #0
 	strb r2, [r4, r1]
-	bl Obj0F9_VfuncCC
+	bl PlaneRacer_VfuncCC
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 .Lov00_020f6394:
@@ -3026,7 +3026,7 @@ RemotePlane_VfuncCC: @ 0x020f6374
 	ldr r1, ov00_data_020f6634 @ =0x000001d1
 	movs r2, #0
 	strb r2, [r4, r1]
-	bl Obj0F9_VfuncCC
+	bl PlaneRacer_VfuncCC
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 .Lov00_020f63b2:
@@ -3197,7 +3197,7 @@ RemotePlane_VfuncCC: @ 0x020f6374
 	str r1, [r4, r0]
 .Lov00_020f64f6:
 	adds r0, r4, #0
-	bl Obj0F9_UpdateYawSpin
+	bl PlaneRacer_UpdateYawSpin
 	adds r0, r4, #0
 	bl Racer_UpdateTrackLaunchers
 	adds r0, r4, #0
@@ -3379,10 +3379,10 @@ RemotePlane_Vfunc14: @ 0x020f6668
 	cmp r2, #0xd
 	bne .Lov00_020f6684
 .Lov00_020f667a:
-	bl Obj0F9_Vfunc14
+	bl PlaneRacer_Vfunc14
 	pop {r3, pc}
 .Lov00_020f6680:
-	bl Obj0F9_Vfunc14
+	bl PlaneRacer_Vfunc14
 .Lov00_020f6684:
 	pop {r3, pc}
 	.byte 0x00, 0x00
@@ -3989,7 +3989,7 @@ ov00_data_020f6aac: @ 0x020f6aac
 RemotePlane_Dtor: @ 0x020f6ab0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj0F9_DtorBase
+	bl PlaneRacer_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -3997,15 +3997,15 @@ RemotePlane_Dtor: @ 0x020f6ab0
 RemotePlane_DeletingDtor: @ 0x020f6abc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj0F9_DtorBase
+	bl PlaneRacer_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start thunk_Obj0F9_Draw_2
-thunk_Obj0F9_Draw_2: @ 0x020f6ad0
+	thumb_func_start thunk_PlaneRacer_Draw_2
+thunk_PlaneRacer_Draw_2: @ 0x020f6ad0
 	push {r2}
 	ldr r2, ov00_data_020f6ae4 @ =0xffffffb8
 	adds r0, r2, r0
@@ -4019,7 +4019,7 @@ thunk_Obj0F9_Draw_2: @ 0x020f6ad0
 ov00_data_020f6ae4: @ 0x020f6ae4
 	.word 0xffffffb8
 ov00_data_020f6ae8: @ 0x020f6ae8
-	.word Obj0F9_Draw
+	.word PlaneRacer_Draw
 
 	thumb_func_start RemoteHovercraft_Init
 RemoteHovercraft_Init: @ 0x020f6aec
@@ -4148,7 +4148,7 @@ RemoteHovercraft_VfuncCC: @ 0x020f6bc8
 	ldr r1, ov00_data_020f6e6c @ =0x000001d1
 	movs r2, #0
 	strb r2, [r4, r1]
-	bl Obj0F8_VfuncCC
+	bl HovercraftRacer_VfuncCC
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 .Lov00_020f6be8:
@@ -4163,7 +4163,7 @@ RemoteHovercraft_VfuncCC: @ 0x020f6bc8
 	ldr r1, ov00_data_020f6e6c @ =0x000001d1
 	movs r2, #0
 	strb r2, [r4, r1]
-	bl Obj0F8_VfuncCC
+	bl HovercraftRacer_VfuncCC
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 .Lov00_020f6c06:
@@ -4501,10 +4501,10 @@ RemoteHovercraft_Vfunc14: @ 0x020f6e9c
 	cmp r2, #0xd
 	bne .Lov00_020f6eb8
 .Lov00_020f6eae:
-	bl Obj0F8_Vfunc14
+	bl HovercraftRacer_Vfunc14
 	pop {r3, pc}
 .Lov00_020f6eb4:
-	bl Obj0F8_Vfunc14
+	bl HovercraftRacer_Vfunc14
 .Lov00_020f6eb8:
 	pop {r3, pc}
 	.byte 0x00, 0x00
@@ -5077,7 +5077,7 @@ ov00_data_020f72b4: @ 0x020f72b4
 RemoteHovercraft_Dtor: @ 0x020f72b8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj0F8_DtorBase
+	bl HovercraftRacer_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -5085,15 +5085,15 @@ RemoteHovercraft_Dtor: @ 0x020f72b8
 RemoteHovercraft_DeletingDtor: @ 0x020f72c4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj0F8_DtorBase
+	bl HovercraftRacer_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start thunk_Obj0F8_Draw_2
-thunk_Obj0F8_Draw_2: @ 0x020f72d8
+	thumb_func_start thunk_HovercraftRacer_Draw_2
+thunk_HovercraftRacer_Draw_2: @ 0x020f72d8
 	push {r2}
 	ldr r2, ov00_data_020f72ec @ =0xffffffb8
 	adds r0, r2, r0
@@ -5107,7 +5107,7 @@ thunk_Obj0F8_Draw_2: @ 0x020f72d8
 ov00_data_020f72ec: @ 0x020f72ec
 	.word 0xffffffb8
 ov00_data_020f72f0: @ 0x020f72f0
-	.word Obj0F8_Draw
+	.word HovercraftRacer_Draw
 
 	thumb_func_start WishTrack_Build
 WishTrack_Build: @ 0x020f72f4
@@ -8365,8 +8365,8 @@ WishTrack_CanSlope: @ 0x020f8b94
 	movs r0, #0
 	bx lr
 
-	thumb_func_start Obj15D_Init
-Obj15D_Init: @ 0x020f8be4
+	thumb_func_start WishSceneryCluster_Init
+WishSceneryCluster_Init: @ 0x020f8be4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x40
 	ldr r3, ov00_data_020f8e8c @ =0x027e0c10

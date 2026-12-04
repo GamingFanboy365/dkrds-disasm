@@ -131,8 +131,8 @@ Trap_DeletingDtor: @ 0x0202c24c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start thunk_Obj094_Update
-thunk_Obj094_Update: @ 0x0202c268
+	thumb_func_start thunk_TrackItem_Update
+thunk_TrackItem_Update: @ 0x0202c268
 	push {r2}
 	ldr r2, data_0202c27c @ =0xffffff5c
 	adds r0, r2, r0
@@ -146,10 +146,10 @@ thunk_Obj094_Update: @ 0x0202c268
 data_0202c27c: @ 0x0202c27c
 	.word 0xffffff5c
 data_0202c280: @ 0x0202c280
-	.word Obj094_Update
+	.word TrackItem_Update
 
-	thumb_func_start thunk_Obj094_Init
-thunk_Obj094_Init: @ 0x0202c284
+	thumb_func_start thunk_TrackItem_Init
+thunk_TrackItem_Init: @ 0x0202c284
 	push {r2}
 	ldr r2, data_0202c298 @ =0xffffff5c
 	adds r0, r2, r0
@@ -163,10 +163,10 @@ thunk_Obj094_Init: @ 0x0202c284
 data_0202c298: @ 0x0202c298
 	.word 0xffffff5c
 data_0202c29c: @ 0x0202c29c
-	.word Obj094_Init
+	.word TrackItem_Init
 
-	thumb_func_start thunk_Obj094_OnRacerHit
-thunk_Obj094_OnRacerHit: @ 0x0202c2a0
+	thumb_func_start thunk_TrackItem_OnRacerHit
+thunk_TrackItem_OnRacerHit: @ 0x0202c2a0
 	push {r2}
 	ldr r2, data_0202c2b4 @ =0xffffff5c
 	adds r0, r2, r0
@@ -180,7 +180,7 @@ thunk_Obj094_OnRacerHit: @ 0x0202c2a0
 data_0202c2b4: @ 0x0202c2b4
 	.word 0xffffff5c
 data_0202c2b8: @ 0x0202c2b8
-	.word Obj094_OnRacerHit
+	.word TrackItem_OnRacerHit
 
 	thumb_func_start SeekerMissile_Ctor
 SeekerMissile_Ctor: @ 0x0202c2bc
@@ -455,8 +455,8 @@ SeekerMissile_Advance: @ 0x0202c48c
 	blx VEC_MultAdd
 	pop {r3, pc}
 
-	thumb_func_start Obj144Base_Ctor
-Obj144Base_Ctor: @ 0x0202c4a4
+	thumb_func_start TrackSeekerMissile_Ctor
+TrackSeekerMissile_Ctor: @ 0x0202c4a4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl SeekerMissile_Ctor
@@ -481,24 +481,24 @@ data_0202c4cc: @ 0x0202c4cc
 data_0202c4d0: @ 0x0202c4d0
 	.word data_02098a20
 
-	thumb_func_start Obj144Base_Init
-Obj144Base_Init: @ 0x0202c4d4
+	thumb_func_start TrackSeekerMissile_Init
+TrackSeekerMissile_Init: @ 0x0202c4d4
 	ldr r3, data_0202c4d8 @ =0x0202eead
 	bx r3
 data_0202c4d8: @ 0x0202c4d8
 	.word Missile_Init
 
-	thumb_func_start Obj144Base_Update
-Obj144Base_Update: @ 0x0202c4dc
+	thumb_func_start TrackSeekerMissile_Update
+TrackSeekerMissile_Update: @ 0x0202c4dc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj144Base_UpdateSegment
+	bl TrackSeekerMissile_UpdateSegment
 	adds r0, r4, #0
 	bl Missile_Update
 	pop {r4, pc}
 
-	thumb_func_start Obj144Base_SetSegmentFromOwner
-Obj144Base_SetSegmentFromOwner: @ 0x0202c4ec
+	thumb_func_start TrackSeekerMissile_SetSegmentFromOwner
+TrackSeekerMissile_SetSegmentFromOwner: @ 0x0202c4ec
 	ldr r1, [r0, #0x78]
 	adds r1, #0x8a
 	ldrh r2, [r1]
@@ -508,8 +508,8 @@ Obj144Base_SetSegmentFromOwner: @ 0x0202c4ec
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj144Base_UpdateSegment
-Obj144Base_UpdateSegment: @ 0x0202c4fc
+	thumb_func_start TrackSeekerMissile_UpdateSegment
+TrackSeekerMissile_UpdateSegment: @ 0x0202c4fc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_0202c558 @ =0x027e0bf4
@@ -557,8 +557,8 @@ Obj144Base_UpdateSegment: @ 0x0202c4fc
 data_0202c558: @ 0x0202c558
 	.word 0x027e0bf4
 
-	thumb_func_start Obj144Base_SteerAlongTrack
-Obj144Base_SteerAlongTrack: @ 0x0202c55c
+	thumb_func_start TrackSeekerMissile_SteerAlongTrack
+TrackSeekerMissile_SteerAlongTrack: @ 0x0202c55c
 	push {r4, lr}
 	sub sp, #0x30
 	adds r4, r0, #0
@@ -651,8 +651,8 @@ Obj144Base_SteerAlongTrack: @ 0x0202c55c
 data_0202c624: @ 0x0202c624
 	.word 0x027e0bf4
 
-	thumb_func_start Obj143_Ctor2
-Obj143_Ctor2: @ 0x0202c628
+	thumb_func_start Rocket_Ctor2
+Rocket_Ctor2: @ 0x0202c628
 	push {r4, lr}
 	adds r4, r0, #0
 	bl SeekerMissile_Ctor
@@ -675,8 +675,8 @@ data_0202c64c: @ 0x0202c64c
 data_0202c650: @ 0x0202c650
 	.word data_02098ac0
 
-	thumb_func_start Obj143_Ctor
-Obj143_Ctor: @ 0x0202c654
+	thumb_func_start Rocket_Ctor
+Rocket_Ctor: @ 0x0202c654
 	push {r4, lr}
 	adds r4, r0, #0
 	bl SeekerMissile_Ctor
@@ -699,22 +699,22 @@ data_0202c678: @ 0x0202c678
 data_0202c67c: @ 0x0202c67c
 	.word data_02098ac0
 
-	thumb_func_start Obj143_Init
-Obj143_Init: @ 0x0202c680
+	thumb_func_start Rocket_Init
+Rocket_Init: @ 0x0202c680
 	ldr r3, data_0202c684 @ =0x0202eead
 	bx r3
 data_0202c684: @ 0x0202c684
 	.word Missile_Init
 
-	thumb_func_start Obj143_Update
-Obj143_Update: @ 0x0202c688
+	thumb_func_start Rocket_Update
+Rocket_Update: @ 0x0202c688
 	ldr r3, data_0202c68c @ =0x0202eef9
 	bx r3
 data_0202c68c: @ 0x0202c68c
 	.word Missile_Update
 
-	thumb_func_start Obj143_StateSeekTarget
-Obj143_StateSeekTarget: @ 0x0202c690
+	thumb_func_start Rocket_StateSeekTarget
+Rocket_StateSeekTarget: @ 0x0202c690
 	push {r4, r5, lr}
 	sub sp, #0x2c
 	movs r2, #0x15
@@ -803,7 +803,7 @@ Obj143_StateSeekTarget: @ 0x0202c690
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	adds r1, r5, #0
-	bl Obj150_SetTarget
+	bl MinimapTargetMarker_SetTarget
 .L0202c750:
 	movs r0, #0x56
 	ldr r1, [r5, #0x10]
@@ -860,8 +860,8 @@ data_0202c7b8: @ 0x0202c7b8
 data_0202c7bc: @ 0x0202c7bc
 	.word data_020989d4
 
-	thumb_func_start Obj143_Vfunc48
-Obj143_Vfunc48: @ 0x0202c7c0
+	thumb_func_start Rocket_StateHoming
+Rocket_StateHoming: @ 0x0202c7c0
 	push {r3, r4, r5, lr}
 	sub sp, #0x30
 	movs r2, #0x15
@@ -972,7 +972,7 @@ Obj143_Vfunc48: @ 0x0202c7c0
 	cmp r0, #0
 	beq .L0202c8b0
 	movs r1, #0
-	bl Obj150_SetTarget
+	bl MinimapTargetMarker_SetTarget
 .L0202c8b0:
 	movs r1, #0x12
 	lsls r1, r1, #4
@@ -1000,8 +1000,8 @@ Obj143_Vfunc48: @ 0x0202c7c0
 	add sp, #0x30
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start Obj143_Explode
-Obj143_Explode: @ 0x0202c8e8
+	thumb_func_start Rocket_Explode
+Rocket_Explode: @ 0x0202c8e8
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x16
@@ -1020,8 +1020,8 @@ Obj143_Explode: @ 0x0202c8e8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj143_Vfunc1C
-Obj143_Vfunc1C: @ 0x0202c90c
+	thumb_func_start Rocket_HandlePacket
+Rocket_HandlePacket: @ 0x0202c90c
 	push {r3, lr}
 	ldrb r3, [r1]
 	movs r2, #0x3f
@@ -1042,11 +1042,11 @@ Obj143_Vfunc1C: @ 0x0202c90c
 data_0202c930: @ 0x0202c930
 	.word data_020989c4
 
-	thumb_func_start Obj144_Ctor
-Obj144_Ctor: @ 0x0202c934
+	thumb_func_start TrackRocket_Ctor
+TrackRocket_Ctor: @ 0x0202c934
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj144Base_Ctor
+	bl TrackSeekerMissile_Ctor
 	ldr r0, data_0202c95c @ =0x02098ae8
 	movs r1, #0x17
 	str r0, [r4]
@@ -1068,8 +1068,8 @@ data_0202c95c: @ 0x0202c95c
 data_0202c960: @ 0x0202c960
 	.word data_02098b14
 
-	thumb_func_start Obj144_Init
-Obj144_Init: @ 0x0202c964
+	thumb_func_start TrackRocket_Init
+TrackRocket_Init: @ 0x0202c964
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Missile_Init
@@ -1084,11 +1084,11 @@ Obj144_Init: @ 0x0202c964
 data_0202c980: @ 0x0202c980
 	.word data_020989cc
 
-	thumb_func_start Obj144_Update
-Obj144_Update: @ 0x0202c984
+	thumb_func_start TrackRocket_Update
+TrackRocket_Update: @ 0x0202c984
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj144Base_UpdateSegment
+	bl TrackSeekerMissile_UpdateSegment
 	adds r0, r4, #0
 	bl SeekerMissile_UpdateLoopSound
 	adds r0, r4, #0
@@ -1105,8 +1105,8 @@ Obj144_Update: @ 0x0202c984
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj144_Vfunc48
-Obj144_Vfunc48: @ 0x0202c9ac
+	thumb_func_start TrackRocket_StateFollowTrack
+TrackRocket_StateFollowTrack: @ 0x0202c9ac
 	push {r3, r4, r5, lr}
 	sub sp, #0x20
 	adds r4, r0, #0
@@ -1114,7 +1114,7 @@ Obj144_Vfunc48: @ 0x0202c9ac
 	cmp r0, #0
 	beq .L0202c9c8
 	adds r0, r4, #0
-	bl Obj144Base_SetSegmentFromOwner
+	bl TrackSeekerMissile_SetSegmentFromOwner
 	movs r0, #0x4e
 	movs r1, #0
 	lsls r0, r0, #2
@@ -1193,7 +1193,7 @@ Obj144_Vfunc48: @ 0x0202c9ac
 	b .L0202ca66
 .L0202ca60:
 	adds r0, r4, #0
-	bl Obj144Base_SteerAlongTrack
+	bl TrackSeekerMissile_SteerAlongTrack
 .L0202ca66:
 	adds r0, r4, #0
 	bl Missile_StateFly
@@ -1230,8 +1230,8 @@ data_0202caa8: @ 0x0202caa8
 data_0202caac: @ 0x0202caac
 	.word data_020989e4
 
-	thumb_func_start Obj144_Vfunc4C
-Obj144_Vfunc4C: @ 0x0202cab0
+	thumb_func_start TrackRocket_StateHoming
+TrackRocket_StateHoming: @ 0x0202cab0
 	push {r3, r4, r5, lr}
 	sub sp, #0x30
 	movs r1, #0x4e
@@ -1325,8 +1325,8 @@ Obj144_Vfunc4C: @ 0x0202cab0
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj144_Explode
-Obj144_Explode: @ 0x0202cb7c
+	thumb_func_start TrackRocket_Explode
+TrackRocket_Explode: @ 0x0202cb7c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Missile_Explode
@@ -1337,8 +1337,8 @@ Obj144_Explode: @ 0x0202cb7c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj144_Vfunc1C
-Obj144_Vfunc1C: @ 0x0202cb94
+	thumb_func_start TrackRocket_HandlePacket
+TrackRocket_HandlePacket: @ 0x0202cb94
 	push {r4, lr}
 	ldrb r3, [r1]
 	movs r2, #0x3f
@@ -1366,35 +1366,16 @@ data_0202cbc4: @ 0x0202cbc4
 data_0202cbc8: @ 0x0202cbc8
 	.word data_020989dc
 
-	thumb_func_start Obj143_Dtor
-Obj143_Dtor: @ 0x0202cbcc
+	thumb_func_start Rocket_Dtor
+Rocket_Dtor: @ 0x0202cbcc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl SeekerMissile_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj143_DeletingDtor
-Obj143_DeletingDtor: @ 0x0202cbd8
-	push {r4, lr}
-	adds r4, r0, #0
-	bl SeekerMissile_DtorBase
-	adds r0, r4, #0
-	bl operator_delete
-	adds r0, r4, #0
-	pop {r4, pc}
-	.byte 0x00, 0x00
-
-	thumb_func_start Obj144Base_Dtor
-Obj144Base_Dtor: @ 0x0202cbec
-	push {r4, lr}
-	adds r4, r0, #0
-	bl SeekerMissile_DtorBase
-	adds r0, r4, #0
-	pop {r4, pc}
-
-	thumb_func_start Obj144Base_DeletingDtor
-Obj144Base_DeletingDtor: @ 0x0202cbf8
+	thumb_func_start Rocket_DeletingDtor
+Rocket_DeletingDtor: @ 0x0202cbd8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl SeekerMissile_DtorBase
@@ -1404,16 +1385,16 @@ Obj144Base_DeletingDtor: @ 0x0202cbf8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj144_Dtor
-Obj144_Dtor: @ 0x0202cc0c
+	thumb_func_start TrackSeekerMissile_Dtor
+TrackSeekerMissile_Dtor: @ 0x0202cbec
 	push {r4, lr}
 	adds r4, r0, #0
 	bl SeekerMissile_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj144_DeletingDtor
-Obj144_DeletingDtor: @ 0x0202cc18
+	thumb_func_start TrackSeekerMissile_DeletingDtor
+TrackSeekerMissile_DeletingDtor: @ 0x0202cbf8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl SeekerMissile_DtorBase
@@ -1423,8 +1404,27 @@ Obj144_DeletingDtor: @ 0x0202cc18
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0F8_Ctor2
-Obj0F8_Ctor2: @ 0x0202cc2c
+	thumb_func_start TrackRocket_Dtor
+TrackRocket_Dtor: @ 0x0202cc0c
+	push {r4, lr}
+	adds r4, r0, #0
+	bl SeekerMissile_DtorBase
+	adds r0, r4, #0
+	pop {r4, pc}
+
+	thumb_func_start TrackRocket_DeletingDtor
+TrackRocket_DeletingDtor: @ 0x0202cc18
+	push {r4, lr}
+	adds r4, r0, #0
+	bl SeekerMissile_DtorBase
+	adds r0, r4, #0
+	bl operator_delete
+	adds r0, r4, #0
+	pop {r4, pc}
+	.byte 0x00, 0x00
+
+	thumb_func_start HovercraftRacer_Ctor2
+HovercraftRacer_Ctor2: @ 0x0202cc2c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Racer_Ctor
@@ -1479,8 +1479,8 @@ data_0202cc90: @ 0x0202cc90
 data_0202cc94: @ 0x0202cc94
 	.word 0x000008bc
 
-	thumb_func_start Obj0F8_Ctor
-Obj0F8_Ctor: @ 0x0202cc98
+	thumb_func_start HovercraftRacer_Ctor
+HovercraftRacer_Ctor: @ 0x0202cc98
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Racer_Ctor
@@ -1535,8 +1535,8 @@ data_0202ccfc: @ 0x0202ccfc
 data_0202cd00: @ 0x0202cd00
 	.word 0x000008bc
 
-	thumb_func_start Obj0F8_Dtor
-Obj0F8_Dtor: @ 0x0202cd04
+	thumb_func_start HovercraftRacer_Dtor
+HovercraftRacer_Dtor: @ 0x0202cd04
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0202cd38 @ =0x02098b50
@@ -1566,8 +1566,8 @@ data_0202cd3c: @ 0x0202cd3c
 data_0202cd40: @ 0x0202cd40
 	.word 0x000008dc
 
-	thumb_func_start Obj0F8_DeletingDtor
-Obj0F8_DeletingDtor: @ 0x0202cd44
+	thumb_func_start HovercraftRacer_DeletingDtor
+HovercraftRacer_DeletingDtor: @ 0x0202cd44
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0202cd7c @ =0x02098b50
@@ -1598,8 +1598,8 @@ data_0202cd80: @ 0x0202cd80
 data_0202cd84: @ 0x0202cd84
 	.word 0x000008dc
 
-	thumb_func_start Obj0F8_DtorBase
-Obj0F8_DtorBase: @ 0x0202cd88
+	thumb_func_start HovercraftRacer_DtorBase
+HovercraftRacer_DtorBase: @ 0x0202cd88
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0202cdbc @ =0x02098b50
@@ -1629,8 +1629,8 @@ data_0202cdc0: @ 0x0202cdc0
 data_0202cdc4: @ 0x0202cdc4
 	.word 0x000008dc
 
-	thumb_func_start Obj0F8_VfuncA4
-Obj0F8_VfuncA4: @ 0x0202cdc8
+	thumb_func_start HovercraftRacer_VfuncA4
+HovercraftRacer_VfuncA4: @ 0x0202cdc8
 	movs r0, #1
 	lsls r0, r0, #0xc
 	str r0, [r1]
@@ -1644,8 +1644,8 @@ Obj0F8_VfuncA4: @ 0x0202cdc8
 data_0202cddc: @ 0x0202cddc
 	.word 0x00000e66
 
-	thumb_func_start Obj0F8_Vfunc80
-Obj0F8_Vfunc80: @ 0x0202cde0
+	thumb_func_start HovercraftRacer_Vfunc80
+HovercraftRacer_Vfunc80: @ 0x0202cde0
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	bl Racer_GetCharacterAssets
@@ -1703,8 +1703,8 @@ data_0202ce58: @ 0x0202ce58
 data_0202ce5c: @ 0x0202ce5c
 	.word 0x000007e8
 
-	thumb_func_start Obj0F8_Vfunc84
-Obj0F8_Vfunc84: @ 0x0202ce60
+	thumb_func_start HovercraftRacer_Vfunc84
+HovercraftRacer_Vfunc84: @ 0x0202ce60
 	push {r4, r5, r6, lr}
 	movs r1, #0x99
 	adds r4, r0, #0
@@ -1745,8 +1745,8 @@ Obj0F8_Vfunc84: @ 0x0202ce60
 data_0202ceac: @ 0x0202ceac
 	.word 0x000004cd
 
-	thumb_func_start Obj0F8_Vfunc88
-Obj0F8_Vfunc88: @ 0x0202ceb0
+	thumb_func_start HovercraftRacer_Vfunc88
+HovercraftRacer_Vfunc88: @ 0x0202ceb0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl Racer_Vfunc88
@@ -1772,8 +1772,8 @@ Obj0F8_Vfunc88: @ 0x0202ceb0
 	blt .L0202cece
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start Obj0F8_Draw
-Obj0F8_Draw: @ 0x0202cee0
+	thumb_func_start HovercraftRacer_Draw
+HovercraftRacer_Draw: @ 0x0202cee0
 	push {r4, r5, lr}
 	sub sp, #0x1c
 	movs r2, #0x72
@@ -1796,7 +1796,7 @@ Obj0F8_Draw: @ 0x0202cee0
 	adds r0, r5, #0
 	adds r1, r4, #0
 	add r2, sp, #8
-	bl Obj0F8_DrawFan
+	bl HovercraftRacer_DrawFan
 	adds r1, r5, #0
 	adds r0, r4, #0
 	adds r1, #0x20
@@ -1910,8 +1910,8 @@ data_0202d004: @ 0x0202d004
 data_0202d008: @ 0x0202d008
 	.word 0x000006b4
 
-	thumb_func_start Obj0F8_VfuncFC
-Obj0F8_VfuncFC: @ 0x0202d00c
+	thumb_func_start HovercraftRacer_VfuncFC
+HovercraftRacer_VfuncFC: @ 0x0202d00c
 	ldr r0, data_0202d014 @ =0x02098b38
 	lsls r1, r1, #2
 	ldr r0, [r0, r1]
@@ -1919,8 +1919,8 @@ Obj0F8_VfuncFC: @ 0x0202d00c
 data_0202d014: @ 0x0202d014
 	.word data_02098b38
 
-	thumb_func_start Obj0F8_Vfunc58
-Obj0F8_Vfunc58: @ 0x0202d018
+	thumb_func_start HovercraftRacer_CreateCamera
+HovercraftRacer_CreateCamera: @ 0x0202d018
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x18
@@ -1966,11 +1966,11 @@ Obj0F8_Vfunc58: @ 0x0202d018
 data_0202d074: @ 0x0202d074
 	.word 0x027e0bf0
 
-	thumb_func_start Obj0F8_Vfunc7C
-Obj0F8_Vfunc7C: @ 0x0202d078
+	thumb_func_start HovercraftRacer_Vfunc7C
+HovercraftRacer_Vfunc7C: @ 0x0202d078
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
-	bl Obj0F8_InitFanTexture
+	bl HovercraftRacer_InitFanTexture
 	movs r0, #0x91
 	movs r1, #6
 	lsls r0, r0, #2
@@ -2067,29 +2067,29 @@ Obj0F8_Vfunc7C: @ 0x0202d078
 	str r1, [r5, r0]
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start Obj0F8_Update
-Obj0F8_Update: @ 0x0202d144
+	thumb_func_start HovercraftRacer_Update
+HovercraftRacer_Update: @ 0x0202d144
 	ldr r3, data_0202d148 @ =0x0203a629
 	bx r3
 data_0202d148: @ 0x0202d148
 	.word Racer_Update
 
-	thumb_func_start Obj0F8_VfuncCC
-Obj0F8_VfuncCC: @ 0x0202d14c
+	thumb_func_start HovercraftRacer_VfuncCC
+HovercraftRacer_VfuncCC: @ 0x0202d14c
 	ldr r3, data_0202d150 @ =0x02038a7d
 	bx r3
 data_0202d150: @ 0x0202d150
 	.word Racer_VfuncCC
 
-	thumb_func_start Obj0F8_VfuncF0
-Obj0F8_VfuncF0: @ 0x0202d154
+	thumb_func_start HovercraftRacer_VfuncF0
+HovercraftRacer_VfuncF0: @ 0x0202d154
 	ldr r3, data_0202d158 @ =0x0203c43d
 	bx r3
 data_0202d158: @ 0x0202d158
 	.word Racer_VfuncF0
 
-	thumb_func_start Obj0F8_VfuncD0
-Obj0F8_VfuncD0: @ 0x0202d15c
+	thumb_func_start HovercraftRacer_VfuncD0
+HovercraftRacer_VfuncD0: @ 0x0202d15c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x74
 	adds r4, r0, #0
@@ -2142,10 +2142,10 @@ Obj0F8_VfuncD0: @ 0x0202d15c
 	adds r0, r4, #0
 	add r1, sp, #0x20
 	movs r2, #0
-	bl Obj0F8_CalcForwardVector
+	bl HovercraftRacer_CalcForwardVector
 	adds r0, r4, #0
 	add r1, sp, #4
-	bl Obj0F8_CalcSlopeSinSq
+	bl HovercraftRacer_CalcSlopeSinSq
 	movs r2, #0x8d
 	lsls r2, r2, #4
 	adds r3, r4, #0
@@ -2153,9 +2153,9 @@ Obj0F8_VfuncD0: @ 0x0202d15c
 	add r1, sp, #0x14
 	adds r2, r4, r2
 	adds r3, #0xec
-	bl Obj0F8_CalcVelocityDirAndSpeed
+	bl HovercraftRacer_CalcVelocityDirAndSpeed
 	adds r0, r4, #0
-	bl Obj0F8_UpdateSteering
+	bl HovercraftRacer_UpdateSteering
 	cmp r5, #0
 	bne .L0202d1fe
 	adds r0, r4, #0
@@ -2283,7 +2283,7 @@ Obj0F8_VfuncD0: @ 0x0202d15c
 .L0202d2e0:
 	adds r0, r4, #0
 	add r1, sp, #8
-	bl Obj0F8_CalcGravityForce
+	bl HovercraftRacer_CalcGravityForce
 	movs r1, #0x56
 	lsls r1, r1, #2
 	ldr r0, [r4, r1]
@@ -2314,7 +2314,7 @@ Obj0F8_VfuncD0: @ 0x0202d15c
 	adds r0, r4, #0
 	add r2, sp, #0x14
 	add r3, sp, #0x38
-	bl Obj0F8_CalcDragForce
+	bl HovercraftRacer_CalcDragForce
 	ldr r1, [sp, #0x2c]
 	ldr r0, [sp, #0x38]
 	ldr r2, [sp, #0x5c]
@@ -2362,7 +2362,7 @@ Obj0F8_VfuncD0: @ 0x0202d15c
 .L0202d384:
 	adds r0, r4, #0
 	add r1, sp, #0x14
-	bl Obj0F8_ClampSpeed
+	bl HovercraftRacer_ClampSpeed
 	adds r0, r4, #0
 	add r1, sp, #0
 	bl Racer_FindCeilingBox
@@ -2411,8 +2411,8 @@ data_0202d3e8: @ 0x0202d3e8
 data_0202d3ec: @ 0x0202d3ec
 	.word 0x000005bc
 
-	thumb_func_start Obj0F8_VfuncD4
-Obj0F8_VfuncD4: @ 0x0202d3f0
+	thumb_func_start HovercraftRacer_VfuncD4
+HovercraftRacer_VfuncD4: @ 0x0202d3f0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x38
 	adds r5, r0, #0
@@ -2762,8 +2762,8 @@ data_0202d6ac: @ 0x0202d6ac
 data_0202d6b0: @ 0x0202d6b0
 	.word 0x00000266
 
-	thumb_func_start Obj0F8_VfuncDC
-Obj0F8_VfuncDC: @ 0x0202d6b4
+	thumb_func_start HovercraftRacer_VfuncDC
+HovercraftRacer_VfuncDC: @ 0x0202d6b4
 	push {r3, r4, lr}
 	sub sp, #0x1c
 	movs r2, #0x69
@@ -2828,8 +2828,8 @@ Obj0F8_VfuncDC: @ 0x0202d6b4
 	pop {r3, r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0F8_VfuncD8
-Obj0F8_VfuncD8: @ 0x0202d740
+	thumb_func_start HovercraftRacer_VfuncD8
+HovercraftRacer_VfuncD8: @ 0x0202d740
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x2c
 	adds r5, r0, #0
@@ -3090,7 +3090,7 @@ Obj0F8_VfuncD8: @ 0x0202d740
 	ldr r2, data_0202db00 @ =0x00000b33
 	ldr r3, data_0202db04 @ =0x00000e66
 	adds r1, r4, #0
-	bl Obj114_Emit
+	bl SkidDust_Emit
 	movs r0, #2
 	ldr r1, [r5, #0x3c]
 	lsls r0, r0, #0x10
@@ -3128,7 +3128,7 @@ Obj0F8_VfuncD8: @ 0x0202d740
 	ldr r2, data_0202db00 @ =0x00000b33
 	ldr r3, data_0202db04 @ =0x00000e66
 	adds r1, r4, #0
-	bl Obj114_Emit
+	bl SkidDust_Emit
 	movs r0, #0xd
 	ldr r1, [r5, #0x3c]
 	lsls r0, r0, #0xe
@@ -3166,7 +3166,7 @@ Obj0F8_VfuncD8: @ 0x0202d740
 	ldr r2, data_0202db00 @ =0x00000b33
 	ldr r3, data_0202db04 @ =0x00000e66
 	adds r1, r4, #0
-	bl Obj114_Emit
+	bl SkidDust_Emit
 	movs r0, #0xd
 	ldr r1, [r5, #0x3c]
 	lsls r0, r0, #0xe
@@ -3204,7 +3204,7 @@ Obj0F8_VfuncD8: @ 0x0202d740
 	ldr r2, data_0202db00 @ =0x00000b33
 	ldr r3, data_0202db04 @ =0x00000e66
 	adds r1, r4, #0
-	bl Obj114_Emit
+	bl SkidDust_Emit
 	ldr r0, [r5, #0x3c]
 	add r1, sp, #0x10
 	blx Math_SinCos
@@ -3236,7 +3236,7 @@ Obj0F8_VfuncD8: @ 0x0202d740
 	ldr r2, data_0202db00 @ =0x00000b33
 	ldr r3, data_0202db04 @ =0x00000e66
 	adds r1, r4, #0
-	bl Obj114_Emit
+	bl SkidDust_Emit
 	ldr r0, [r5, #0x3c]
 	add r1, sp, #0x10
 	blx Math_SinCos
@@ -3268,7 +3268,7 @@ Obj0F8_VfuncD8: @ 0x0202d740
 	ldr r2, data_0202db00 @ =0x00000b33
 	ldr r3, data_0202db04 @ =0x00000e66
 	adds r1, r4, #0
-	bl Obj114_Emit
+	bl SkidDust_Emit
 	add sp, #0x2c
 	pop {r4, r5, r6, r7, pc}
 .L0202daba:
@@ -3281,7 +3281,7 @@ Obj0F8_VfuncD8: @ 0x0202d740
 	ldr r3, data_0202db04 @ =0x00000e66
 	adds r1, r4, #0
 	lsls r2, r2, #0xa
-	bl Obj114_Emit
+	bl SkidDust_Emit
 .L0202dad0:
 	add sp, #0x2c
 	pop {r4, r5, r6, r7, pc}
@@ -3312,15 +3312,15 @@ data_0202db00: @ 0x0202db00
 data_0202db04: @ 0x0202db04
 	.word 0x00000e66
 
-	thumb_func_start Obj0F8_Vfunc14
-Obj0F8_Vfunc14: @ 0x0202db08
+	thumb_func_start HovercraftRacer_Vfunc14
+HovercraftRacer_Vfunc14: @ 0x0202db08
 	ldr r3, data_0202db0c @ =0x02039c35
 	bx r3
 data_0202db0c: @ 0x0202db0c
 	.word Racer_Vfunc14
 
-	thumb_func_start Obj0F8_InitFanTexture
-Obj0F8_InitFanTexture: @ 0x0202db10
+	thumb_func_start HovercraftRacer_InitFanTexture
+HovercraftRacer_InitFanTexture: @ 0x0202db10
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	adds r0, #0xbc
@@ -3379,8 +3379,8 @@ data_0202db74: @ 0x0202db74
 data_0202db78: @ 0x0202db78
 	.word 0x027e0bd8
 
-	thumb_func_start Obj0F8_DrawFan
-Obj0F8_DrawFan: @ 0x0202db7c
+	thumb_func_start HovercraftRacer_DrawFan
+HovercraftRacer_DrawFan: @ 0x0202db7c
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x104
 	adds r5, r0, #0
@@ -3537,8 +3537,8 @@ data_0202dcb4: @ 0x0202dcb4
 data_0202dcb8: @ 0x0202dcb8
 	.word 0x00000634
 
-	thumb_func_start Obj0F8_Vfunc68
-Obj0F8_Vfunc68: @ 0x0202dcbc
+	thumb_func_start HovercraftRacer_Vfunc68
+HovercraftRacer_Vfunc68: @ 0x0202dcbc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Racer_Vfunc68
@@ -3561,8 +3561,8 @@ data_0202dce4: @ 0x0202dce4
 data_0202dce8: @ 0x0202dce8
 	.word 0x000004cd
 
-	thumb_func_start Obj0F8_VfuncC0
-Obj0F8_VfuncC0: @ 0x0202dcec
+	thumb_func_start HovercraftRacer_VfuncC0
+HovercraftRacer_VfuncC0: @ 0x0202dcec
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0
@@ -3583,15 +3583,15 @@ Obj0F8_VfuncC0: @ 0x0202dcec
 .L0202dd12:
 	pop {r4, pc}
 
-	thumb_func_start Obj0F8_VfuncA0
-Obj0F8_VfuncA0: @ 0x0202dd14
+	thumb_func_start HovercraftRacer_VfuncA0
+HovercraftRacer_VfuncA0: @ 0x0202dd14
 	ldr r0, data_0202dd18 @ =0x0000030a
 	bx lr
 data_0202dd18: @ 0x0202dd18
 	.word 0x0000030a
 
-	thumb_func_start Obj0F8_CalcGravityForce
-Obj0F8_CalcGravityForce: @ 0x0202dd1c
+	thumb_func_start HovercraftRacer_CalcGravityForce
+HovercraftRacer_CalcGravityForce: @ 0x0202dd1c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r4, r1, #0
 	movs r1, #0x16
@@ -3732,8 +3732,8 @@ data_0202de38: @ 0x0202de38
 data_0202de3c: @ 0x0202de3c
 	.word 0xfffffab8
 
-	thumb_func_start Obj0F8_CalcForwardVector
-Obj0F8_CalcForwardVector: @ 0x0202de40
+	thumb_func_start HovercraftRacer_CalcForwardVector
+HovercraftRacer_CalcForwardVector: @ 0x0202de40
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -3778,8 +3778,8 @@ Obj0F8_CalcForwardVector: @ 0x0202de40
 data_0202de98: @ 0x0202de98
 	.word 0xfffff000
 
-	thumb_func_start Obj0F8_CalcSlopeSinSq
-Obj0F8_CalcSlopeSinSq: @ 0x0202de9c
+	thumb_func_start HovercraftRacer_CalcSlopeSinSq
+HovercraftRacer_CalcSlopeSinSq: @ 0x0202de9c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x5a
@@ -3810,15 +3810,15 @@ Obj0F8_CalcSlopeSinSq: @ 0x0202de9c
 data_0202ded8: @ 0x0202ded8
 	.word 0x0000059c
 
-	thumb_func_start Obj0F8_VfuncB8
-Obj0F8_VfuncB8: @ 0x0202dedc
+	thumb_func_start HovercraftRacer_VfuncB8
+HovercraftRacer_VfuncB8: @ 0x0202dedc
 	ldr r0, data_0202dee0 @ =0x01fff7dc
 	bx lr
 data_0202dee0: @ 0x0202dee0
 	.word Collision_FilterHovercraft
 
-	thumb_func_start Obj0F8_VfuncBC
-Obj0F8_VfuncBC: @ 0x0202dee4
+	thumb_func_start HovercraftRacer_VfuncBC
+HovercraftRacer_VfuncBC: @ 0x0202dee4
 	push {r4, r5, lr}
 	sub sp, #0x14
 	ldr r4, data_0202df0c @ =0x000008ec
@@ -3841,8 +3841,8 @@ Obj0F8_VfuncBC: @ 0x0202dee4
 data_0202df0c: @ 0x0202df0c
 	.word 0x000008ec
 
-	thumb_func_start Obj0F8_AISteerToward
-Obj0F8_AISteerToward: @ 0x0202df10
+	thumb_func_start HovercraftRacer_AISteerToward
+HovercraftRacer_AISteerToward: @ 0x0202df10
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -3927,8 +3927,8 @@ data_0202dfac: @ 0x0202dfac
 data_0202dfb0: @ 0x0202dfb0
 	.word 0x0000017b
 
-	thumb_func_start Obj0F8_CalcVelocityDirAndSpeed
-Obj0F8_CalcVelocityDirAndSpeed: @ 0x0202dfb4
+	thumb_func_start HovercraftRacer_CalcVelocityDirAndSpeed
+HovercraftRacer_CalcVelocityDirAndSpeed: @ 0x0202dfb4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x40
 	adds r5, r0, #0
@@ -4006,8 +4006,8 @@ data_0202e054: @ 0x0202e054
 data_0202e058: @ 0x0202e058
 	.word 0x0000058c
 
-	thumb_func_start Obj0F8_CalcDragForce
-Obj0F8_CalcDragForce: @ 0x0202e05c
+	thumb_func_start HovercraftRacer_CalcDragForce
+HovercraftRacer_CalcDragForce: @ 0x0202e05c
 	push {r4, r5, r6, lr}
 	adds r6, r2, #0
 	ldr r2, data_0202e0b4 @ =0x00000583
@@ -4051,8 +4051,8 @@ Obj0F8_CalcDragForce: @ 0x0202e05c
 data_0202e0b4: @ 0x0202e0b4
 	.word 0x00000583
 
-	thumb_func_start Obj0F8_ClampSpeed
-Obj0F8_ClampSpeed: @ 0x0202e0b8
+	thumb_func_start HovercraftRacer_ClampSpeed
+HovercraftRacer_ClampSpeed: @ 0x0202e0b8
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x56
@@ -4090,8 +4090,8 @@ Obj0F8_ClampSpeed: @ 0x0202e0b8
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0F8_UpdateSteering
-Obj0F8_UpdateSteering: @ 0x0202e104
+	thumb_func_start HovercraftRacer_UpdateSteering
+HovercraftRacer_UpdateSteering: @ 0x0202e104
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x68
 	movs r1, #1
@@ -4450,8 +4450,8 @@ data_0202e3d0: @ 0x0202e3d0
 data_0202e3d4: @ 0x0202e3d4
 	.word 0x00000333
 
-	thumb_func_start Obj0F8_VfuncEC
-Obj0F8_VfuncEC: @ 0x0202e3d8
+	thumb_func_start HovercraftRacer_VfuncEC
+HovercraftRacer_VfuncEC: @ 0x0202e3d8
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, r1, #0
@@ -4473,8 +4473,8 @@ Obj0F8_VfuncEC: @ 0x0202e3d8
 data_0202e400: @ 0x0202e400
 	.word 0x000008fc
 
-	thumb_func_start Obj0F8_VfuncE8
-Obj0F8_VfuncE8: @ 0x0202e404
+	thumb_func_start HovercraftRacer_VfuncE8
+HovercraftRacer_VfuncE8: @ 0x0202e404
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xf4
@@ -4509,18 +4509,18 @@ Obj0F8_VfuncE8: @ 0x0202e404
 data_0202e444: @ 0x0202e444
 	.word 0x000004c4
 
-	thumb_func_start Obj0F8_Vfunc4C
-Obj0F8_Vfunc4C: @ 0x0202e448
+	thumb_func_start HovercraftRacer_Vfunc4C
+HovercraftRacer_Vfunc4C: @ 0x0202e448
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0F8_Vfunc50
-Obj0F8_Vfunc50: @ 0x0202e44c
+	thumb_func_start HovercraftRacer_Vfunc50
+HovercraftRacer_Vfunc50: @ 0x0202e44c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0F8_Vfunc100
-Obj0F8_Vfunc100: @ 0x0202e450
+	thumb_func_start HovercraftRacer_Vfunc100
+HovercraftRacer_Vfunc100: @ 0x0202e450
 	push {r3, r4, lr}
 	sub sp, #0x1c
 	adds r4, r0, #0
@@ -4642,8 +4642,8 @@ data_0202e534: @ 0x0202e534
 data_0202e538: @ 0x0202e538
 	.word 0x00000116
 
-	thumb_func_start Obj0F8_SetFields1F8FromD4
-Obj0F8_SetFields1F8FromD4: @ 0x0202e53c
+	thumb_func_start HovercraftRacer_SetFields1F8FromD4
+HovercraftRacer_SetFields1F8FromD4: @ 0x0202e53c
 	adds r1, r0, #0
 	adds r1, #0xd4
 	ldr r1, [r1]
@@ -4661,43 +4661,43 @@ Obj0F8_SetFields1F8FromD4: @ 0x0202e53c
 	str r2, [r0, r1]
 	bx lr
 
-	thumb_func_start Obj0F8_Vfunc40
-Obj0F8_Vfunc40: @ 0x0202e55c
+	thumb_func_start HovercraftRacer_Vfunc40
+HovercraftRacer_Vfunc40: @ 0x0202e55c
 	movs r2, #0x8f
 	lsls r2, r2, #4
 	str r1, [r0, r2]
 	bx lr
 
-	thumb_func_start Obj0F8_Vfunc9C
-Obj0F8_Vfunc9C: @ 0x0202e564
+	thumb_func_start HovercraftRacer_Vfunc9C
+HovercraftRacer_Vfunc9C: @ 0x0202e564
 	ldr r0, data_0202e568 @ =0x00000852
 	bx lr
 data_0202e568: @ 0x0202e568
 	.word 0x00000852
 
-	thumb_func_start Obj0F8_Vfunc98
-Obj0F8_Vfunc98: @ 0x0202e56c
+	thumb_func_start HovercraftRacer_Vfunc98
+HovercraftRacer_Vfunc98: @ 0x0202e56c
 	ldr r0, data_0202e570 @ =0x00000666
 	bx lr
 data_0202e570: @ 0x0202e570
 	.word 0x00000666
 
-	thumb_func_start Obj0F8_Vfunc94
-Obj0F8_Vfunc94: @ 0x0202e574
+	thumb_func_start HovercraftRacer_Vfunc94
+HovercraftRacer_Vfunc94: @ 0x0202e574
 	ldr r0, data_0202e578 @ =0x000004cd
 	bx lr
 data_0202e578: @ 0x0202e578
 	.word 0x000004cd
 
-	thumb_func_start Obj0F8_Vfunc90
-Obj0F8_Vfunc90: @ 0x0202e57c
+	thumb_func_start HovercraftRacer_Vfunc90
+HovercraftRacer_Vfunc90: @ 0x0202e57c
 	ldr r0, data_0202e580 @ =0x00000666
 	bx lr
 data_0202e580: @ 0x0202e580
 	.word 0x00000666
 
-	thumb_func_start thunk_Obj0F8_Draw
-thunk_Obj0F8_Draw: @ 0x0202e584
+	thumb_func_start thunk_HovercraftRacer_Draw
+thunk_HovercraftRacer_Draw: @ 0x0202e584
 	push {r2}
 	ldr r2, data_0202e598 @ =0xffffffb8
 	adds r0, r2, r0
@@ -4711,10 +4711,10 @@ thunk_Obj0F8_Draw: @ 0x0202e584
 data_0202e598: @ 0x0202e598
 	.word 0xffffffb8
 data_0202e59c: @ 0x0202e59c
-	.word Obj0F8_Draw
+	.word HovercraftRacer_Draw
 
-	thumb_func_start Obj02F_Init
-Obj02F_Init: @ 0x0202e5a0
+	thumb_func_start BillboardProp_Init
+BillboardProp_Init: @ 0x0202e5a0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -4932,8 +4932,8 @@ data_0202e73c: @ 0x0202e73c
 data_0202e740: @ 0x0202e740
 	.word 0x0000089f
 
-	thumb_func_start Obj02F_Update
-Obj02F_Update: @ 0x0202e744
+	thumb_func_start BillboardProp_Update
+BillboardProp_Update: @ 0x0202e744
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0xc]
@@ -5034,8 +5034,8 @@ data_0202e800: @ 0x0202e800
 data_0202e804: @ 0x0202e804
 	.word 0x004c9000
 
-	thumb_func_start Obj02F_Dtor
-Obj02F_Dtor: @ 0x0202e808
+	thumb_func_start BillboardProp_Dtor
+BillboardProp_Dtor: @ 0x0202e808
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0202e830 @ =0x02098c5c
@@ -5060,8 +5060,8 @@ data_0202e830: @ 0x0202e830
 data_0202e834: @ 0x0202e834
 	.word data_02098c88
 
-	thumb_func_start Obj02F_DeletingDtor
-Obj02F_DeletingDtor: @ 0x0202e838
+	thumb_func_start BillboardProp_DeletingDtor
+BillboardProp_DeletingDtor: @ 0x0202e838
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0202e868 @ =0x02098c5c
@@ -5089,8 +5089,8 @@ data_0202e868: @ 0x0202e868
 data_0202e86c: @ 0x0202e86c
 	.word data_02098c88
 
-	thumb_func_start Obj02F_DtorBase
-Obj02F_DtorBase: @ 0x0202e870
+	thumb_func_start BillboardProp_DtorBase
+BillboardProp_DtorBase: @ 0x0202e870
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0202e898 @ =0x02098c5c
@@ -5115,8 +5115,8 @@ data_0202e898: @ 0x0202e898
 data_0202e89c: @ 0x0202e89c
 	.word data_02098c88
 
-	thumb_func_start Obj02F_Draw
-Obj02F_Draw: @ 0x0202e8a0
+	thumb_func_start BillboardProp_Draw
+BillboardProp_Draw: @ 0x0202e8a0
 	push {r4, r5, lr}
 	sub sp, #0x44
 	adds r5, r0, #0
@@ -5185,8 +5185,8 @@ data_0202e924: @ 0x0202e924
 data_0202e928: @ 0x0202e928
 	.word 0x00007fff
 
-	thumb_func_start thunk_Obj02F_Draw
-thunk_Obj02F_Draw: @ 0x0202e92c
+	thumb_func_start thunk_BillboardProp_Draw
+thunk_BillboardProp_Draw: @ 0x0202e92c
 	push {r2}
 	ldr r2, data_0202e940 @ =0xffffffb8
 	adds r0, r2, r0
@@ -5200,7 +5200,7 @@ thunk_Obj02F_Draw: @ 0x0202e92c
 data_0202e940: @ 0x0202e940
 	.word 0xffffffb8
 data_0202e944: @ 0x0202e944
-	.word Obj02F_Draw
+	.word BillboardProp_Draw
 
 	thumb_func_start Mine_Init
 Mine_Init: @ 0x0202e948
@@ -5211,7 +5211,7 @@ Mine_Init: @ 0x0202e948
 	str r1, [r4, #0x2c]
 	str r1, [r4, #0x30]
 	str r1, [r4, #0x34]
-	bl Obj094_Init
+	bl TrackItem_Init
 	ldr r2, data_0202e984 @ =0x027e0bf0
 	movs r0, #1
 	ldr r2, [r2]
@@ -6572,7 +6572,7 @@ Missile_SpawnTrail: @ 0x0202f38c
 	movs r1, #2
 	ldr r0, [r4]
 	lsls r1, r1, #0xc
-	bl Obj11B_Enable
+	bl MissileSmokeTrail_Enable
 .L0202f3c2:
 	add sp, #8
 	pop {r4, pc}
@@ -6605,15 +6605,15 @@ Missile_ReleaseTrail: @ 0x0202f3e8
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0202f3fe
-	bl Obj11B_Disable
+	bl MissileSmokeTrail_Disable
 	movs r0, #0
 	adds r4, #0xc0
 	str r0, [r4]
 .L0202f3fe:
 	pop {r4, pc}
 
-	thumb_func_start Obj11B_Init
-Obj11B_Init: @ 0x0202f400
+	thumb_func_start MissileSmokeTrail_Init
+MissileSmokeTrail_Init: @ 0x0202f400
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, data_0202f448 @ =0x000001bd
@@ -6652,8 +6652,8 @@ data_0202f44c: @ 0x0202f44c
 data_0202f450: @ 0x0202f450
 	.word 0x000009ee
 
-	thumb_func_start Obj11B_Update
-Obj11B_Update: @ 0x0202f454
+	thumb_func_start MissileSmokeTrail_Update
+MissileSmokeTrail_Update: @ 0x0202f454
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, [r0]
@@ -6762,8 +6762,8 @@ data_0202f520: @ 0x0202f520
 data_0202f524: @ 0x0202f524
 	.word 0x027e0ba8
 
-	thumb_func_start Obj11B_Enable
-Obj11B_Enable: @ 0x0202f528
+	thumb_func_start MissileSmokeTrail_Enable
+MissileSmokeTrail_Enable: @ 0x0202f528
 	adds r2, r0, #0
 	adds r2, #0xd8
 	str r1, [r2]
@@ -6773,15 +6773,15 @@ Obj11B_Enable: @ 0x0202f528
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj11B_Disable
-Obj11B_Disable: @ 0x0202f538
+	thumb_func_start MissileSmokeTrail_Disable
+MissileSmokeTrail_Disable: @ 0x0202f538
 	movs r1, #0
 	adds r0, #0xd6
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start Obj11B_InitParticle
-Obj11B_InitParticle: @ 0x0202f540
+	thumb_func_start MissileSmokeTrail_InitParticle
+MissileSmokeTrail_InitParticle: @ 0x0202f540
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -6846,8 +6846,8 @@ Obj11B_InitParticle: @ 0x0202f540
 data_0202f5c8: @ 0x0202f5c8
 	.word 0x0000019a
 
-	thumb_func_start Obj11B_UpdateParticle
-Obj11B_UpdateParticle: @ 0x0202f5cc
+	thumb_func_start MissileSmokeTrail_UpdateParticle
+MissileSmokeTrail_UpdateParticle: @ 0x0202f5cc
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -6919,16 +6919,16 @@ Obj11B_UpdateParticle: @ 0x0202f5cc
 data_0202f65c: @ 0x0202f65c
 	.word 0x00000f85
 
-	thumb_func_start Obj11B_Dtor
-Obj11B_Dtor: @ 0x0202f660
+	thumb_func_start MissileSmokeTrail_Dtor
+MissileSmokeTrail_Dtor: @ 0x0202f660
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj11B_DeletingDtor
-Obj11B_DeletingDtor: @ 0x0202f66c
+	thumb_func_start MissileSmokeTrail_DeletingDtor
+MissileSmokeTrail_DeletingDtor: @ 0x0202f66c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_DtorBase
@@ -6947,7 +6947,7 @@ OilSlick_Init: @ 0x0202f680
 	ldm r3!, {r1, r2}
 	bl Object_SetState
 	adds r0, r4, #0
-	bl Obj094_Init
+	bl TrackItem_Init
 	movs r0, #1
 	ldr r1, [r4, #0x24]
 	lsls r0, r0, #0xc
@@ -7234,7 +7234,7 @@ OilSlickB_Init: @ 0x0202f8b8
 	ldm r3!, {r1, r2}
 	bl Object_SetState
 	adds r0, r4, #0
-	bl Obj094_Init
+	bl TrackItem_Init
 	ldr r2, data_0202f934 @ =0x027e0bf0
 	movs r0, #1
 	ldr r2, [r2]
@@ -7671,8 +7671,8 @@ TouchTrigger_OnRacerHit: @ 0x0202fbd8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0A1_Init
-Obj0A1_Init: @ 0x0202fbdc
+	thumb_func_start BattleKey_Init
+BattleKey_Init: @ 0x0202fbdc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -7875,7 +7875,7 @@ Obj0A1_Init: @ 0x0202fbdc
 	str r2, [sp]
 	bl Object_SetBounds
 	adds r0, r4, #0
-	bl Obj0A1_AddToMinimap
+	bl BattleKey_AddToMinimap
 	adds r1, r4, #0
 	ldr r3, [sp, #4]
 	adds r0, r4, #0
@@ -7947,8 +7947,8 @@ data_0202fdfc: @ 0x0202fdfc
 data_0202fe00: @ 0x0202fe00
 	.word 0x027e0bec
 
-	thumb_func_start Obj0A1_Update
-Obj0A1_Update: @ 0x0202fe04
+	thumb_func_start BattleKey_Update
+BattleKey_Update: @ 0x0202fe04
 	ldr r1, [r0, #0xc]
 	subs r1, #0xa1
 	cmp r1, #3
@@ -7961,8 +7961,8 @@ Obj0A1_Update: @ 0x0202fe04
 .L0202fe16:
 	bx lr
 
-	thumb_func_start Obj0A1_Dtor
-Obj0A1_Dtor: @ 0x0202fe18
+	thumb_func_start BattleKey_Dtor
+BattleKey_Dtor: @ 0x0202fe18
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0202fe4c @ =0x02098f20
@@ -7994,8 +7994,8 @@ data_0202fe50: @ 0x0202fe50
 data_0202fe54: @ 0x0202fe54
 	.word data_02098f64
 
-	thumb_func_start Obj0A1_DeletingDtor
-Obj0A1_DeletingDtor: @ 0x0202fe58
+	thumb_func_start BattleKey_DeletingDtor
+BattleKey_DeletingDtor: @ 0x0202fe58
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0202fe94 @ =0x02098f20
@@ -8030,8 +8030,8 @@ data_0202fe98: @ 0x0202fe98
 data_0202fe9c: @ 0x0202fe9c
 	.word data_02098f64
 
-	thumb_func_start Obj0A1_DtorBase
-Obj0A1_DtorBase: @ 0x0202fea0
+	thumb_func_start BattleKey_DtorBase
+BattleKey_DtorBase: @ 0x0202fea0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0202fed4 @ =0x02098f20
@@ -8063,8 +8063,8 @@ data_0202fed8: @ 0x0202fed8
 data_0202fedc: @ 0x0202fedc
 	.word data_02098f64
 
-	thumb_func_start Obj0A1_Draw
-Obj0A1_Draw: @ 0x0202fee0
+	thumb_func_start BattleKey_Draw
+BattleKey_Draw: @ 0x0202fee0
 	push {r3, r4, r5, lr}
 	sub sp, #0x1fc
 	sub sp, #0x64
@@ -8159,8 +8159,8 @@ data_0202ffa0: @ 0x0202ffa0
 data_0202ffa4: @ 0x0202ffa4
 	.word 0x027e0bbc
 
-	thumb_func_start Obj0A1_Vfunc14
-Obj0A1_Vfunc14: @ 0x0202ffa8
+	thumb_func_start BattleKey_Vfunc14
+BattleKey_Vfunc14: @ 0x0202ffa8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	ldr r6, data_02030048 @ =0x027e0c48
@@ -8247,8 +8247,8 @@ data_02030050: @ 0x02030050
 data_02030054: @ 0x02030054
 	.word 0x027e0bc0
 
-	thumb_func_start Obj0A1_OnRacerHit
-Obj0A1_OnRacerHit: @ 0x02030058
+	thumb_func_start BattleKey_OnRacerHit
+BattleKey_OnRacerHit: @ 0x02030058
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -8358,8 +8358,8 @@ data_0203012c: @ 0x0203012c
 data_02030130: @ 0x02030130
 	.word 0x027e0bf0
 
-	thumb_func_start Obj0A1_Vfunc1C
-Obj0A1_Vfunc1C: @ 0x02030134
+	thumb_func_start BattleKey_Vfunc1C
+BattleKey_Vfunc1C: @ 0x02030134
 	push {r4, lr}
 	ldrb r3, [r1]
 	movs r2, #0x3f
@@ -8384,8 +8384,8 @@ Obj0A1_Vfunc1C: @ 0x02030134
 	bl Object_HandleMessage
 	pop {r4, pc}
 
-	thumb_func_start Obj0A1_AddToMinimap
-Obj0A1_AddToMinimap: @ 0x02030164
+	thumb_func_start BattleKey_AddToMinimap
+BattleKey_AddToMinimap: @ 0x02030164
 	push {r3, lr}
 	movs r2, #0xc4
 	ldrsh r1, [r0, r2]
@@ -8403,8 +8403,8 @@ Obj0A1_AddToMinimap: @ 0x02030164
 .L02030182:
 	pop {r3, pc}
 
-	thumb_func_start Obj094_Init
-Obj094_Init: @ 0x02030184
+	thumb_func_start TrackItem_Init
+TrackItem_Init: @ 0x02030184
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -8675,7 +8675,7 @@ Obj094_Init: @ 0x02030184
 	str r2, [sp]
 	bl Object_SetBounds
 	adds r0, r4, #0
-	bl Obj094_AddToMinimap
+	bl TrackItem_AddToMinimap
 	cmp r6, #0
 	beq .L020303f8
 	adds r1, r4, #0

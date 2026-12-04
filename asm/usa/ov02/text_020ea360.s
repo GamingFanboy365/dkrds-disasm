@@ -170,8 +170,8 @@ ResultsOptionList_Ctor: @ 0x020ea47c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj12C_Init
-Obj12C_Init: @ 0x020ea488
+	thumb_func_start FrontEndLogo_Init
+FrontEndLogo_Init: @ 0x020ea488
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -215,15 +215,15 @@ ov02_data_020ea4dc: @ 0x020ea4dc
 ov02_data_020ea4e0: @ 0x020ea4e0
 	.word 0x027e0bb0
 
-	thumb_func_start Obj12C_SlideIn
-Obj12C_SlideIn: @ 0x020ea4e4
+	thumb_func_start FrontEndLogo_SlideIn
+FrontEndLogo_SlideIn: @ 0x020ea4e4
 	movs r1, #0x82
 	lsls r1, r1, #0xc
 	str r1, [r0, #0x4c]
 	bx lr
 
-	thumb_func_start Obj12C_SlideOut
-Obj12C_SlideOut: @ 0x020ea4ec
+	thumb_func_start FrontEndLogo_SlideOut
+FrontEndLogo_SlideOut: @ 0x020ea4ec
 	ldr r1, ov02_data_020ea4f4 @ =0xfffb8000
 	str r1, [r0, #0x4c]
 	bx lr
@@ -231,8 +231,8 @@ Obj12C_SlideOut: @ 0x020ea4ec
 ov02_data_020ea4f4: @ 0x020ea4f4
 	.word 0xfffb8000
 
-	thumb_func_start Obj12C_Update
-Obj12C_Update: @ 0x020ea4f8
+	thumb_func_start FrontEndLogo_Update
+FrontEndLogo_Update: @ 0x020ea4f8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4, #0x4c]
@@ -252,16 +252,16 @@ Obj12C_Update: @ 0x020ea4f8
 ov02_data_020ea51c: @ 0x020ea51c
 	.word 0x00000333
 
-	thumb_func_start Obj12C_Dtor
-Obj12C_Dtor: @ 0x020ea520
+	thumb_func_start FrontEndLogo_Dtor
+FrontEndLogo_Dtor: @ 0x020ea520
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj12C_DeletingDtor
-Obj12C_DeletingDtor: @ 0x020ea52c
+	thumb_func_start FrontEndLogo_DeletingDtor
+FrontEndLogo_DeletingDtor: @ 0x020ea52c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Dtor
@@ -271,8 +271,8 @@ Obj12C_DeletingDtor: @ 0x020ea52c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj13A_Init
-Obj13A_Init: @ 0x020ea540
+	thumb_func_start TrackEditorTT_Init
+TrackEditorTT_Init: @ 0x020ea540
 	push {r4, lr}
 	sub sp, #8
 	ldr r1, ov02_data_020ea5b8 @ =0x000005ec
@@ -341,8 +341,8 @@ ov02_data_020ea5c8: @ 0x020ea5c8
 ov02_data_020ea5cc: @ 0x020ea5cc
 	.word 0xffff6000
 
-	thumb_func_start Obj13A_Update
-Obj13A_Update: @ 0x020ea5d0
+	thumb_func_start TrackEditorTT_Update
+TrackEditorTT_Update: @ 0x020ea5d0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0x9c
@@ -406,8 +406,8 @@ ov02_data_020ea64c: @ 0x020ea64c
 ov02_data_020ea650: @ 0x020ea650
 	.word 0x027e0c10
 
-	thumb_func_start Obj13A_Dtor
-Obj13A_Dtor: @ 0x020ea654
+	thumb_func_start TrackEditorTT_Dtor
+TrackEditorTT_Dtor: @ 0x020ea654
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020ea674 @ =0x020ffcfc
@@ -427,8 +427,8 @@ ov02_data_020ea674: @ 0x020ea674
 ov02_data_020ea678: @ 0x020ea678
 	.word ov02_data_020ffd28
 
-	thumb_func_start Obj13A_DeletingDtor
-Obj13A_DeletingDtor: @ 0x020ea67c
+	thumb_func_start TrackEditorTT_DeletingDtor
+TrackEditorTT_DeletingDtor: @ 0x020ea67c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020ea6a0 @ =0x020ffcfc
@@ -483,8 +483,8 @@ ov02_data_020ea6d8: @ 0x020ea6d8
 ov02_data_020ea6dc: @ 0x020ea6dc
 	.word AnimObject_DrawTransformed
 
-	thumb_func_start Obj142_Dtor
-Obj142_Dtor: @ 0x020ea6e0
+	thumb_func_start ResultsTrophy_Dtor
+ResultsTrophy_Dtor: @ 0x020ea6e0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020ea700 @ =0x020ffd44
@@ -504,8 +504,8 @@ ov02_data_020ea700: @ 0x020ea700
 ov02_data_020ea704: @ 0x020ea704
 	.word ov02_data_020ffd70
 
-	thumb_func_start Obj142_DeletingDtor
-Obj142_DeletingDtor: @ 0x020ea708
+	thumb_func_start ResultsTrophy_DeletingDtor
+ResultsTrophy_DeletingDtor: @ 0x020ea708
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020ea72c @ =0x020ffd44
@@ -526,8 +526,8 @@ ov02_data_020ea72c: @ 0x020ea72c
 ov02_data_020ea730: @ 0x020ea730
 	.word ov02_data_020ffd70
 
-	thumb_func_start Obj142_Init
-Obj142_Init: @ 0x020ea734
+	thumb_func_start ResultsTrophy_Init
+ResultsTrophy_Init: @ 0x020ea734
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -568,8 +568,8 @@ Obj142_Init: @ 0x020ea734
 ov02_data_020ea784: @ 0x020ea784
 	.word 0x000001c3
 
-	thumb_func_start Obj142_SetModel
-Obj142_SetModel: @ 0x020ea788
+	thumb_func_start ResultsTrophy_SetModel
+ResultsTrophy_SetModel: @ 0x020ea788
 	ldr r3, ov02_data_020ea790 @ =0x02011de9
 	adds r0, #0x78
 	bx r3
@@ -577,8 +577,8 @@ Obj142_SetModel: @ 0x020ea788
 ov02_data_020ea790: @ 0x020ea790
 	.word ModelInstance_InitFromAsset
 
-	thumb_func_start Obj142_SetRelativeScale
-Obj142_SetRelativeScale: @ 0x020ea794
+	thumb_func_start ResultsTrophy_SetRelativeScale
+ResultsTrophy_SetRelativeScale: @ 0x020ea794
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -592,8 +592,8 @@ Obj142_SetRelativeScale: @ 0x020ea794
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj142_Update
-Obj142_Update: @ 0x020ea7b0
+	thumb_func_start ResultsTrophy_Update
+ResultsTrophy_Update: @ 0x020ea7b0
 	movs r1, #2
 	ldr r2, [r0, #0x3c]
 	lsls r1, r1, #0xc
@@ -601,8 +601,8 @@ Obj142_Update: @ 0x020ea7b0
 	str r1, [r0, #0x3c]
 	bx lr
 
-	thumb_func_start Obj00B_Init
-Obj00B_Init: @ 0x020ea7bc
+	thumb_func_start FrontEndBackdrop_Init
+FrontEndBackdrop_Init: @ 0x020ea7bc
 	ldr r3, ov02_data_020ea7c4 @ =0x02011de9
 	adds r0, #0x78
 	ldr r1, ov02_data_020ea7c8 @ =0x000005fa
@@ -612,8 +612,8 @@ ov02_data_020ea7c4: @ 0x020ea7c4
 ov02_data_020ea7c8: @ 0x020ea7c8
 	.word 0x000005fa
 
-	thumb_func_start Obj00B_Update
-Obj00B_Update: @ 0x020ea7cc
+	thumb_func_start FrontEndBackdrop_Update
+FrontEndBackdrop_Update: @ 0x020ea7cc
 	movs r1, #0x55
 	lsls r1, r1, #2
 	ldr r3, ov02_data_020ea7d8 @ =0x01ffb111
@@ -623,8 +623,8 @@ Obj00B_Update: @ 0x020ea7cc
 ov02_data_020ea7d8: @ 0x020ea7d8
 	.word Object_GetMatrix
 
-	thumb_func_start Obj00B_Dtor
-Obj00B_Dtor: @ 0x020ea7dc
+	thumb_func_start FrontEndBackdrop_Dtor
+FrontEndBackdrop_Dtor: @ 0x020ea7dc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020ea7fc @ =0x020ffdd0
@@ -644,8 +644,8 @@ ov02_data_020ea7fc: @ 0x020ea7fc
 ov02_data_020ea800: @ 0x020ea800
 	.word ov02_data_020ffdfc
 
-	thumb_func_start Obj00B_DeletingDtor
-Obj00B_DeletingDtor: @ 0x020ea804
+	thumb_func_start FrontEndBackdrop_DeletingDtor
+FrontEndBackdrop_DeletingDtor: @ 0x020ea804
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020ea828 @ =0x020ffdd0
@@ -666,8 +666,8 @@ ov02_data_020ea828: @ 0x020ea828
 ov02_data_020ea82c: @ 0x020ea82c
 	.word ov02_data_020ffdfc
 
-	thumb_func_start Obj0C0_Callback1
-Obj0C0_Callback1: @ 0x020ea830
+	thumb_func_start FrontEndKart_Callback1
+FrontEndKart_Callback1: @ 0x020ea830
 	push {r4, r5, lr}
 	sub sp, #0x64
 	adds r4, r2, #0
@@ -756,8 +756,8 @@ Obj0C0_Callback1: @ 0x020ea830
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0C0_Init
-Obj0C0_Init: @ 0x020ea8e8
+	thumb_func_start FrontEndKart_Init
+FrontEndKart_Init: @ 0x020ea8e8
 	push {r4, lr}
 	sub sp, #8
 	ldr r1, ov02_data_020ea950 @ =0x000005fb
@@ -797,7 +797,7 @@ Obj0C0_Init: @ 0x020ea8e8
 	adds r0, #0xca
 	strb r1, [r0]
 	ldr r0, [r4, r2]
-	bl Obj113_SetMode
+	bl ExhaustPuffs_SetMode
 	movs r0, #0x1b
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -810,8 +810,8 @@ ov02_data_020ea950: @ 0x020ea950
 ov02_data_020ea954: @ 0x020ea954
 	.word 0x027e0bb4
 
-	thumb_func_start Obj0C0_SetIntro
-Obj0C0_SetIntro: @ 0x020ea958
+	thumb_func_start FrontEndKart_SetIntro
+FrontEndKart_SetIntro: @ 0x020ea958
 	push {r3, lr}
 	cmp r1, #0
 	beq .Lov02_020ea962
@@ -829,8 +829,8 @@ Obj0C0_SetIntro: @ 0x020ea958
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0C0_Update
-Obj0C0_Update: @ 0x020ea974
+	thumb_func_start FrontEndKart_Update
+FrontEndKart_Update: @ 0x020ea974
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	movs r1, #0x62
@@ -1091,10 +1091,10 @@ ov02_data_020eab7c: @ 0x020eab7c
 ov02_data_020eab80: @ 0x020eab80
 	.word 0x00000b33
 ov02_data_020eab84: @ 0x020eab84
-	.word Obj0C0_Callback1
+	.word FrontEndKart_Callback1
 
-	thumb_func_start Obj0C0_Dtor
-Obj0C0_Dtor: @ 0x020eab88
+	thumb_func_start FrontEndKart_Dtor
+FrontEndKart_Dtor: @ 0x020eab88
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020eaba8 @ =0x020ffd8c
@@ -1114,8 +1114,8 @@ ov02_data_020eaba8: @ 0x020eaba8
 ov02_data_020eabac: @ 0x020eabac
 	.word ov02_data_020ffdb8
 
-	thumb_func_start Obj0C0_DeletingDtor
-Obj0C0_DeletingDtor: @ 0x020eabb0
+	thumb_func_start FrontEndKart_DeletingDtor
+FrontEndKart_DeletingDtor: @ 0x020eabb0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020eabd4 @ =0x020ffd8c
@@ -1136,13 +1136,13 @@ ov02_data_020eabd4: @ 0x020eabd4
 ov02_data_020eabd8: @ 0x020eabd8
 	.word ov02_data_020ffdb8
 
-	thumb_func_start Obj0C0_Nop
-Obj0C0_Nop: @ 0x020eabdc
+	thumb_func_start FrontEndKart_Nop
+FrontEndKart_Nop: @ 0x020eabdc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0C0_IsIntroDone
-Obj0C0_IsIntroDone: @ 0x020eabe0
+	thumb_func_start FrontEndKart_IsIntroDone
+FrontEndKart_IsIntroDone: @ 0x020eabe0
 	push {r3, lr}
 	movs r1, #0x62
 	lsls r1, r1, #2
@@ -1161,8 +1161,8 @@ Obj0C0_IsIntroDone: @ 0x020eabe0
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj00B_Draw
-Obj00B_Draw: @ 0x020eac00
+	thumb_func_start FrontEndBackdrop_Draw
+FrontEndBackdrop_Draw: @ 0x020eac00
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
@@ -1227,8 +1227,8 @@ ov02_data_020eac84: @ 0x020eac84
 ov02_data_020eac88: @ 0x020eac88
 	.word 0x0001ffff
 
-	thumb_func_start thunk_Obj00B_Draw
-thunk_Obj00B_Draw: @ 0x020eac8c
+	thumb_func_start thunk_FrontEndBackdrop_Draw
+thunk_FrontEndBackdrop_Draw: @ 0x020eac8c
 	push {r2}
 	ldr r2, ov02_data_020eaca0 @ =0xffffffb8
 	adds r0, r2, r0
@@ -1242,10 +1242,10 @@ thunk_Obj00B_Draw: @ 0x020eac8c
 ov02_data_020eaca0: @ 0x020eaca0
 	.word 0xffffffb8
 ov02_data_020eaca4: @ 0x020eaca4
-	.word Obj00B_Draw
+	.word FrontEndBackdrop_Draw
 
-	thumb_func_start thunk_Obj0C0_Draw
-thunk_Obj0C0_Draw: @ 0x020eaca8
+	thumb_func_start thunk_FrontEndKart_Draw
+thunk_FrontEndKart_Draw: @ 0x020eaca8
 	push {r2}
 	ldr r2, ov02_data_020eacbc @ =0xffffffb8
 	adds r0, r2, r0
@@ -1261,8 +1261,8 @@ ov02_data_020eacbc: @ 0x020eacbc
 ov02_data_020eacc0: @ 0x020eacc0
 	.word DrawObject_Draw
 
-	thumb_func_start Obj13BBase_Dtor
-Obj13BBase_Dtor: @ 0x020eacc4
+	thumb_func_start MenuActor_Dtor
+MenuActor_Dtor: @ 0x020eacc4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020eacf8 @ =0x020ffea4
@@ -1292,8 +1292,8 @@ ov02_data_020eacf8: @ 0x020eacf8
 ov02_data_020eacfc: @ 0x020eacfc
 	.word ov02_data_020ffed0
 
-	thumb_func_start Obj13BBase_DeletingDtor
-Obj13BBase_DeletingDtor: @ 0x020ead00
+	thumb_func_start MenuActor_DeletingDtor
+MenuActor_DeletingDtor: @ 0x020ead00
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020ead3c @ =0x020ffea4
@@ -1326,8 +1326,8 @@ ov02_data_020ead3c: @ 0x020ead3c
 ov02_data_020ead40: @ 0x020ead40
 	.word ov02_data_020ffed0
 
-	thumb_func_start Obj13BBase_DtorBase
-Obj13BBase_DtorBase: @ 0x020ead44
+	thumb_func_start MenuActor_DtorBase
+MenuActor_DtorBase: @ 0x020ead44
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020ead78 @ =0x020ffea4
@@ -1357,8 +1357,8 @@ ov02_data_020ead78: @ 0x020ead78
 ov02_data_020ead7c: @ 0x020ead7c
 	.word ov02_data_020ffed0
 
-	thumb_func_start Obj13BBase_Init
-Obj13BBase_Init: @ 0x020ead80
+	thumb_func_start MenuActor_Init
+MenuActor_Init: @ 0x020ead80
 	push {r4, lr}
 	adds r1, r0, #0
 	adds r1, #0x6e
@@ -1389,8 +1389,8 @@ Obj13BBase_Init: @ 0x020ead80
 ov02_data_020eadb8: @ 0x020eadb8
 	.word ov02_data_020ffe8c
 
-	thumb_func_start Obj13BBase_Update
-Obj13BBase_Update: @ 0x020eadbc
+	thumb_func_start MenuActor_Update
+MenuActor_Update: @ 0x020eadbc
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -1411,7 +1411,7 @@ Obj13BBase_Update: @ 0x020eadbc
 	adds r0, r4, r2
 	blx r1
 	adds r0, r4, #0
-	bl Obj13BBase_UpdateMessageBox
+	bl MenuActor_UpdateMessageBox
 	movs r2, #0xa
 	lsls r2, r2, #0xa
 	adds r1, r4, #0
@@ -1434,8 +1434,8 @@ Obj13BBase_Update: @ 0x020eadbc
 ov02_data_020eae0c: @ 0x020eae0c
 	.word 0x00000191
 
-	thumb_func_start Obj13BBase_UpdateMessageBox
-Obj13BBase_UpdateMessageBox: @ 0x020eae10
+	thumb_func_start MenuActor_UpdateMessageBox
+MenuActor_UpdateMessageBox: @ 0x020eae10
 	push {r4, r5, r6, lr}
 	sub sp, #0x10
 	adds r4, r0, #0
@@ -1556,8 +1556,8 @@ ov02_data_020eaef4: @ 0x020eaef4
 	.word 0x2102e002, 0x18520489, 0x00892165, 0x50424b02
 	.word 0x4b02cb06, 0x46c04718, ov02_data_020ffe7c, Object_SetState
 
-	thumb_func_start Obj13BBase_SetMessageEnabled
-Obj13BBase_SetMessageEnabled: @ 0x020eaf24
+	thumb_func_start MenuActor_SetMessageEnabled
+MenuActor_SetMessageEnabled: @ 0x020eaf24
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x19
@@ -1577,8 +1577,8 @@ Obj13BBase_SetMessageEnabled: @ 0x020eaf24
 .Lov02_020eaf46:
 	pop {r4, pc}
 
-	thumb_func_start Obj13BBase_EnterState44
-Obj13BBase_EnterState44: @ 0x020eaf48
+	thumb_func_start MenuActor_EnterState44
+MenuActor_EnterState44: @ 0x020eaf48
 	movs r1, #0x65
 	lsls r1, r1, #2
 	ldr r1, [r0, r1]
@@ -1592,8 +1592,8 @@ ov02_data_020eaf58: @ 0x020eaf58
 ov02_data_020eaf5c: @ 0x020eaf5c
 	.word Object_SetState
 
-	thumb_func_start Obj13BBase_Vfunc40
-Obj13BBase_Vfunc40: @ 0x020eaf60
+	thumb_func_start MenuActor_StateMoveIn
+MenuActor_StateMoveIn: @ 0x020eaf60
 	push {r4, lr}
 	movs r1, #0x65
 	adds r4, r0, #0
@@ -1623,13 +1623,13 @@ Obj13BBase_Vfunc40: @ 0x020eaf60
 ov02_data_020eaf98: @ 0x020eaf98
 	.word ov02_data_020ffe6c
 
-	thumb_func_start Obj13BBase_Vfunc44
-Obj13BBase_Vfunc44: @ 0x020eaf9c
+	thumb_func_start MenuActor_StateIdle
+MenuActor_StateIdle: @ 0x020eaf9c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj13BBase_Vfunc48
-Obj13BBase_Vfunc48: @ 0x020eafa0
+	thumb_func_start MenuActor_StateMoveOut
+MenuActor_StateMoveOut: @ 0x020eafa0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -1686,8 +1686,8 @@ Obj13BBase_Vfunc48: @ 0x020eafa0
 ov02_data_020eb010: @ 0x020eb010
 	.word ov02_data_020ffe94
 
-	thumb_func_start Obj13BBase_Callback1
-Obj13BBase_Callback1: @ 0x020eb014
+	thumb_func_start MenuActor_Callback1
+MenuActor_Callback1: @ 0x020eb014
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Object_StateJustEntered
@@ -1701,12 +1701,12 @@ Obj13BBase_Callback1: @ 0x020eb014
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj13B_Init
-Obj13B_Init: @ 0x020eb02c
+	thumb_func_start WishesTaj_Init
+WishesTaj_Init: @ 0x020eb02c
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
-	bl Obj13BBase_Init
+	bl MenuActor_Init
 	adds r0, r4, #0
 	ldr r1, ov02_data_020eb094 @ =0x0000032a
 	adds r0, #0x78
@@ -1756,11 +1756,11 @@ ov02_data_020eb09c: @ 0x020eb09c
 ov02_data_020eb0a0: @ 0x020eb0a0
 	.word 0xffff6000
 
-	thumb_func_start Obj13B_Update
-Obj13B_Update: @ 0x020eb0a4
+	thumb_func_start WishesTaj_Update
+WishesTaj_Update: @ 0x020eb0a4
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	bl Obj13BBase_Update
+	bl MenuActor_Update
 	adds r0, r4, #0
 	adds r0, #0x9c
 	bl AnimPlayer_Advance
@@ -1824,11 +1824,11 @@ ov02_data_020eb128: @ 0x020eb128
 ov02_data_020eb12c: @ 0x020eb12c
 	.word 0x027e0c10
 
-	thumb_func_start Obj13CBase_Init
-Obj13CBase_Init: @ 0x020eb130
+	thumb_func_start PreviewVehicle_Init
+PreviewVehicle_Init: @ 0x020eb130
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj13BBase_Init
+	bl MenuActor_Init
 	movs r1, #1
 	lsls r1, r1, #0xc
 	adds r0, r4, #0
@@ -1851,8 +1851,8 @@ Obj13CBase_Init: @ 0x020eb130
 ov02_data_020eb160: @ 0x020eb160
 	.word 0x0000027a
 
-	thumb_func_start Obj13CBase_Vfunc50
-Obj13CBase_Vfunc50: @ 0x020eb164
+	thumb_func_start PreviewVehicle_LoadModel
+PreviewVehicle_LoadModel: @ 0x020eb164
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -1912,11 +1912,11 @@ ov02_data_020eb1dc: @ 0x020eb1dc
 ov02_data_020eb1e0: @ 0x020eb1e0
 	.word 0x020d0fa8
 
-	thumb_func_start Obj13CBase_Update
-Obj13CBase_Update: @ 0x020eb1e4
+	thumb_func_start PreviewVehicle_Update
+PreviewVehicle_Update: @ 0x020eb1e4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj13BBase_Update
+	bl MenuActor_Update
 	ldr r2, ov02_data_020eb258 @ =0x0000027a
 	ldrb r0, [r4, r2]
 	cmp r0, #0
@@ -1976,8 +1976,8 @@ Obj13CBase_Update: @ 0x020eb1e4
 ov02_data_020eb258: @ 0x020eb258
 	.word 0x0000027a
 
-	thumb_func_start Obj13CBase_Vfunc3C
-Obj13CBase_Vfunc3C: @ 0x020eb25c
+	thumb_func_start PreviewVehicle_Draw
+PreviewVehicle_Draw: @ 0x020eb25c
 	push {r4, r5, lr}
 	sub sp, #0x1c
 	movs r2, #0x55
@@ -2051,8 +2051,8 @@ Obj13CBase_Vfunc3C: @ 0x020eb25c
 ov02_data_020eb2f4: @ 0x020eb2f4
 	.word 0x0000027a
 
-	thumb_func_start Obj13CBase_Vfunc54
-Obj13CBase_Vfunc54: @ 0x020eb2f8
+	thumb_func_start PreviewVehicle_Vfunc54
+PreviewVehicle_Vfunc54: @ 0x020eb2f8
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	movs r3, #0xa2
@@ -2140,8 +2140,8 @@ Obj13CBase_Vfunc54: @ 0x020eb2f8
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj13CBase_Dtor
-Obj13CBase_Dtor: @ 0x020eb3a4
+	thumb_func_start PreviewVehicle_Dtor
+PreviewVehicle_Dtor: @ 0x020eb3a4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020eb3e8 @ =0x020fffbc
@@ -2171,7 +2171,7 @@ Obj13CBase_Dtor: @ 0x020eb3a4
 	bl ModelInstance_Release
 .Lov02_020eb3dc:
 	adds r0, r4, #0
-	bl Obj13BBase_DtorBase
+	bl MenuActor_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2182,8 +2182,8 @@ ov02_data_020eb3ec: @ 0x020eb3ec
 ov02_data_020eb3f0: @ 0x020eb3f0
 	.word 0x0000027a
 
-	thumb_func_start Obj13CBase_DeletingDtor
-Obj13CBase_DeletingDtor: @ 0x020eb3f4
+	thumb_func_start PreviewVehicle_DeletingDtor
+PreviewVehicle_DeletingDtor: @ 0x020eb3f4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020eb43c @ =0x020fffbc
@@ -2213,7 +2213,7 @@ Obj13CBase_DeletingDtor: @ 0x020eb3f4
 	bl ModelInstance_Release
 .Lov02_020eb42c:
 	adds r0, r4, #0
-	bl Obj13BBase_DtorBase
+	bl MenuActor_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -2225,8 +2225,8 @@ ov02_data_020eb440: @ 0x020eb440
 ov02_data_020eb444: @ 0x020eb444
 	.word 0x0000027a
 
-	thumb_func_start Obj13CBase_DtorBase
-Obj13CBase_DtorBase: @ 0x020eb448
+	thumb_func_start PreviewVehicle_DtorBase
+PreviewVehicle_DtorBase: @ 0x020eb448
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020eb48c @ =0x020fffbc
@@ -2256,7 +2256,7 @@ Obj13CBase_DtorBase: @ 0x020eb448
 	bl ModelInstance_Release
 .Lov02_020eb480:
 	adds r0, r4, #0
-	bl Obj13BBase_DtorBase
+	bl MenuActor_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2267,17 +2267,17 @@ ov02_data_020eb490: @ 0x020eb490
 ov02_data_020eb494: @ 0x020eb494
 	.word 0x0000027a
 
-	thumb_func_start Obj13C_Init
-Obj13C_Init: @ 0x020eb498
+	thumb_func_start PreviewCar_Init
+PreviewCar_Init: @ 0x020eb498
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj13CBase_Init
+	bl PreviewVehicle_Init
 	adds r0, r4, #0
 	ldr r1, ov02_data_020eb4c4 @ =0x00000513
 	adds r0, #0x78
 	bl ModelInstance_InitFromAsset
 	adds r0, r4, #0
-	bl Obj13C_LoadTextures
+	bl PreviewCar_LoadTextures
 	movs r0, #3
 	lsls r0, r0, #8
 	adds r0, r4, r0
@@ -2290,8 +2290,8 @@ Obj13C_Init: @ 0x020eb498
 ov02_data_020eb4c4: @ 0x020eb4c4
 	.word 0x00000513
 
-	thumb_func_start Obj13C_LoadTextures
-Obj13C_LoadTextures: @ 0x020eb4c8
+	thumb_func_start PreviewCar_LoadTextures
+PreviewCar_LoadTextures: @ 0x020eb4c8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	str r0, [sp]
@@ -2375,8 +2375,8 @@ ov02_data_020eb56c: @ 0x020eb56c
 ov02_data_020eb570: @ 0x020eb570
 	.word ov02_data_020fea34
 
-	thumb_func_start Obj13C_Dtor
-Obj13C_Dtor: @ 0x020eb574
+	thumb_func_start PreviewCar_Dtor
+PreviewCar_Dtor: @ 0x020eb574
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020eb5b4 @ =0x020fff5c
@@ -2400,7 +2400,7 @@ Obj13C_Dtor: @ 0x020eb574
 	adds r0, r4, r0
 	bl Texture_FreeVram
 	adds r0, r4, #0
-	bl Obj13CBase_DtorBase
+	bl PreviewVehicle_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2409,8 +2409,8 @@ ov02_data_020eb5b4: @ 0x020eb5b4
 ov02_data_020eb5b8: @ 0x020eb5b8
 	.word ov02_data_020fff88
 
-	thumb_func_start Obj13C_DeletingDtor
-Obj13C_DeletingDtor: @ 0x020eb5bc
+	thumb_func_start PreviewCar_DeletingDtor
+PreviewCar_DeletingDtor: @ 0x020eb5bc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020eb600 @ =0x020fff5c
@@ -2434,7 +2434,7 @@ Obj13C_DeletingDtor: @ 0x020eb5bc
 	adds r0, r4, r0
 	bl Texture_FreeVram
 	adds r0, r4, #0
-	bl Obj13CBase_DtorBase
+	bl PreviewVehicle_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -2444,8 +2444,8 @@ ov02_data_020eb600: @ 0x020eb600
 ov02_data_020eb604: @ 0x020eb604
 	.word ov02_data_020fff88
 
-	thumb_func_start Obj13C_DtorBase
-Obj13C_DtorBase: @ 0x020eb608
+	thumb_func_start PreviewCar_DtorBase
+PreviewCar_DtorBase: @ 0x020eb608
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020eb648 @ =0x020fff5c
@@ -2469,7 +2469,7 @@ Obj13C_DtorBase: @ 0x020eb608
 	adds r0, r4, r0
 	bl Texture_FreeVram
 	adds r0, r4, #0
-	bl Obj13CBase_DtorBase
+	bl PreviewVehicle_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2478,27 +2478,27 @@ ov02_data_020eb648: @ 0x020eb648
 ov02_data_020eb64c: @ 0x020eb64c
 	.word ov02_data_020fff88
 
-	thumb_func_start Obj13C_Vfunc3C
-Obj13C_Vfunc3C: @ 0x020eb650
+	thumb_func_start PreviewCar_Draw
+PreviewCar_Draw: @ 0x020eb650
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl Obj13CBase_Vfunc3C
+	bl PreviewVehicle_Draw
 	add r0, sp, #0
 	bl GeomBuffer_BeginDL
 	adds r0, r5, #0
 	adds r1, r4, #0
 	add r2, sp, #0
-	bl Obj13C_DrawBillboards
+	bl PreviewCar_DrawBillboards
 	add r0, sp, #0
 	bl GeomBuffer_EndDL
 	add sp, #0x14
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj13C_DrawBillboards
-Obj13C_DrawBillboards: @ 0x020eb678
+	thumb_func_start PreviewCar_DrawBillboards
+PreviewCar_DrawBillboards: @ 0x020eb678
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x58
 	adds r5, r0, #0
@@ -2632,11 +2632,11 @@ ov02_data_020eb77c: @ 0x020eb77c
 ov02_data_020eb780: @ 0x020eb780
 	.word 0x00000452
 
-	thumb_func_start Obj13D_Init
-Obj13D_Init: @ 0x020eb784
+	thumb_func_start PreviewHovercraft_Init
+PreviewHovercraft_Init: @ 0x020eb784
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj13CBase_Init
+	bl PreviewVehicle_Init
 	adds r0, r4, #0
 	ldr r1, ov02_data_020eb7ac @ =0x0000056f
 	adds r0, #0x78
@@ -2649,16 +2649,16 @@ Obj13D_Init: @ 0x020eb784
 	adds r0, #0x30
 	str r1, [r4, r0]
 	adds r0, r4, #0
-	bl Obj13D_LoadTexture
+	bl PreviewHovercraft_LoadTexture
 	pop {r4, pc}
 ov02_data_020eb7ac: @ 0x020eb7ac
 	.word 0x0000056f
 
-	thumb_func_start Obj13D_Update
-Obj13D_Update: @ 0x020eb7b0
+	thumb_func_start PreviewHovercraft_Update
+PreviewHovercraft_Update: @ 0x020eb7b0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj13CBase_Update
+	bl PreviewVehicle_Update
 	movs r0, #0xab
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
@@ -2673,39 +2673,39 @@ Obj13D_Update: @ 0x020eb7b0
 	str r0, [r4, r1]
 	pop {r4, pc}
 
-	thumb_func_start Obj13D_Callback1
-Obj13D_Callback1: @ 0x020eb7d4
+	thumb_func_start PreviewHovercraft_SetVehicleLook
+PreviewHovercraft_SetVehicleLook: @ 0x020eb7d4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj13CBase_Vfunc54
+	bl PreviewVehicle_Vfunc54
 	adds r0, r4, #0
-	bl Obj13D_FreeTexture
+	bl PreviewHovercraft_FreeTexture
 	adds r0, r4, #0
-	bl Obj13D_LoadTexture
+	bl PreviewHovercraft_LoadTexture
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj13D_Vfunc3C
-Obj13D_Vfunc3C: @ 0x020eb7ec
+	thumb_func_start PreviewHovercraft_Draw
+PreviewHovercraft_Draw: @ 0x020eb7ec
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl Obj13CBase_Vfunc3C
+	bl PreviewVehicle_Draw
 	add r0, sp, #0
 	bl GeomBuffer_BeginDL
 	adds r0, r5, #0
 	adds r1, r4, #0
 	add r2, sp, #0
-	bl Obj13D_DrawBillboard
+	bl PreviewHovercraft_DrawBillboard
 	add r0, sp, #0
 	bl GeomBuffer_EndDL
 	add sp, #0x14
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj13D_LoadTexture
-Obj13D_LoadTexture: @ 0x020eb814
+	thumb_func_start PreviewHovercraft_LoadTexture
+PreviewHovercraft_LoadTexture: @ 0x020eb814
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x29
@@ -2767,8 +2767,8 @@ ov02_data_020eb88c: @ 0x020eb88c
 ov02_data_020eb890: @ 0x020eb890
 	.word 0x00000d62
 
-	thumb_func_start Obj13D_FreeTexture
-Obj13D_FreeTexture: @ 0x020eb894
+	thumb_func_start PreviewHovercraft_FreeTexture
+PreviewHovercraft_FreeTexture: @ 0x020eb894
 	movs r1, #0x2a
 	lsls r1, r1, #4
 	ldr r3, ov02_data_020eb8a0 @ =0x02016d05
@@ -2778,8 +2778,8 @@ Obj13D_FreeTexture: @ 0x020eb894
 ov02_data_020eb8a0: @ 0x020eb8a0
 	.word Texture_FreeVram
 
-	thumb_func_start Obj13D_DrawBillboard
-Obj13D_DrawBillboard: @ 0x020eb8a4
+	thumb_func_start PreviewHovercraft_DrawBillboard
+PreviewHovercraft_DrawBillboard: @ 0x020eb8a4
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0xfc
 	adds r5, r0, #0
@@ -2866,17 +2866,17 @@ ov02_data_020eb950: @ 0x020eb950
 ov02_data_020eb954: @ 0x020eb954
 	.word 0x00007fff
 
-	thumb_func_start Obj13D_Dtor
-Obj13D_Dtor: @ 0x020eb958
+	thumb_func_start PreviewHovercraft_Dtor
+PreviewHovercraft_Dtor: @ 0x020eb958
 	push {r4, lr}
 	ldr r1, ov02_data_020eb974 @ =0x020ffefc
 	adds r4, r0, #0
 	str r1, [r4]
 	ldr r1, ov02_data_020eb978 @ =0x020fff28
 	str r1, [r4, #0x48]
-	bl Obj13D_FreeTexture
+	bl PreviewHovercraft_FreeTexture
 	adds r0, r4, #0
-	bl Obj13CBase_DtorBase
+	bl PreviewVehicle_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2885,17 +2885,17 @@ ov02_data_020eb974: @ 0x020eb974
 ov02_data_020eb978: @ 0x020eb978
 	.word ov02_data_020fff28
 
-	thumb_func_start Obj13D_DeletingDtor
-Obj13D_DeletingDtor: @ 0x020eb97c
+	thumb_func_start PreviewHovercraft_DeletingDtor
+PreviewHovercraft_DeletingDtor: @ 0x020eb97c
 	push {r4, lr}
 	ldr r1, ov02_data_020eb99c @ =0x020ffefc
 	adds r4, r0, #0
 	str r1, [r4]
 	ldr r1, ov02_data_020eb9a0 @ =0x020fff28
 	str r1, [r4, #0x48]
-	bl Obj13D_FreeTexture
+	bl PreviewHovercraft_FreeTexture
 	adds r0, r4, #0
-	bl Obj13CBase_DtorBase
+	bl PreviewVehicle_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -2905,17 +2905,17 @@ ov02_data_020eb99c: @ 0x020eb99c
 ov02_data_020eb9a0: @ 0x020eb9a0
 	.word ov02_data_020fff28
 
-	thumb_func_start Obj13D_DtorBase
-Obj13D_DtorBase: @ 0x020eb9a4
+	thumb_func_start PreviewHovercraft_DtorBase
+PreviewHovercraft_DtorBase: @ 0x020eb9a4
 	push {r4, lr}
 	ldr r1, ov02_data_020eb9c0 @ =0x020ffefc
 	adds r4, r0, #0
 	str r1, [r4]
 	ldr r1, ov02_data_020eb9c4 @ =0x020fff28
 	str r1, [r4, #0x48]
-	bl Obj13D_FreeTexture
+	bl PreviewHovercraft_FreeTexture
 	adds r0, r4, #0
-	bl Obj13CBase_DtorBase
+	bl PreviewVehicle_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2924,11 +2924,11 @@ ov02_data_020eb9c0: @ 0x020eb9c0
 ov02_data_020eb9c4: @ 0x020eb9c4
 	.word ov02_data_020fff28
 
-	thumb_func_start Obj13E_Init
-Obj13E_Init: @ 0x020eb9c8
+	thumb_func_start PreviewPlane_Init
+PreviewPlane_Init: @ 0x020eb9c8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj13CBase_Init
+	bl PreviewVehicle_Init
 	adds r0, r4, #0
 	ldr r1, ov02_data_020eb9f0 @ =0x0000056e
 	adds r0, #0x78
@@ -2941,13 +2941,13 @@ Obj13E_Init: @ 0x020eb9c8
 	adds r0, #0x48
 	str r1, [r4, r0]
 	adds r0, r4, #0
-	bl Obj13E_LoadTextures
+	bl PreviewPlane_LoadTextures
 	pop {r4, pc}
 ov02_data_020eb9f0: @ 0x020eb9f0
 	.word 0x0000056e
 
-	thumb_func_start Obj13E_LoadTextures
-Obj13E_LoadTextures: @ 0x020eb9f4
+	thumb_func_start PreviewPlane_LoadTextures
+PreviewPlane_LoadTextures: @ 0x020eb9f4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020eba38 @ =0x00000df4
@@ -2981,11 +2981,11 @@ ov02_data_020eba38: @ 0x020eba38
 ov02_data_020eba3c: @ 0x020eba3c
 	.word 0x00000501
 
-	thumb_func_start Obj13E_Update
-Obj13E_Update: @ 0x020eba40
+	thumb_func_start PreviewPlane_Update
+PreviewPlane_Update: @ 0x020eba40
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj13CBase_Update
+	bl PreviewVehicle_Update
 	movs r0, #0xb1
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
@@ -3000,30 +3000,30 @@ Obj13E_Update: @ 0x020eba40
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj13E_Vfunc3C
-Obj13E_Vfunc3C: @ 0x020eba60
+	thumb_func_start PreviewPlane_Draw
+PreviewPlane_Draw: @ 0x020eba60
 	push {r4, r5, lr}
 	sub sp, #0x14
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl Obj13CBase_Vfunc3C
+	bl PreviewVehicle_Draw
 	add r0, sp, #0
 	bl GeomBuffer_BeginDL
 	adds r0, r5, #0
 	adds r1, r4, #0
 	add r2, sp, #0
-	bl Obj13E_DrawSideBillboards
+	bl PreviewPlane_DrawSideBillboards
 	adds r0, r5, #0
 	adds r1, r4, #0
 	add r2, sp, #0
-	bl Obj13E_DrawBillboard
+	bl PreviewPlane_DrawBillboard
 	add r0, sp, #0
 	bl GeomBuffer_EndDL
 	add sp, #0x14
 	pop {r4, r5, pc}
 
-	thumb_func_start Obj13E_DrawBillboard
-Obj13E_DrawBillboard: @ 0x020eba90
+	thumb_func_start PreviewPlane_DrawBillboard
+PreviewPlane_DrawBillboard: @ 0x020eba90
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0xfc
 	adds r5, r0, #0
@@ -3101,8 +3101,8 @@ ov02_data_020ebb2c: @ 0x020ebb2c
 ov02_data_020ebb30: @ 0x020ebb30
 	.word 0x00007fff
 
-	thumb_func_start Obj13E_DrawSideBillboards
-Obj13E_DrawSideBillboards: @ 0x020ebb34
+	thumb_func_start PreviewPlane_DrawSideBillboards
+PreviewPlane_DrawSideBillboards: @ 0x020ebb34
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x13c
 	adds r5, r0, #0
@@ -3200,8 +3200,8 @@ ov02_data_020ebbfc: @ 0x020ebbfc
 ov02_data_020ebc00: @ 0x020ebc00
 	.word 0x00007fff
 
-	thumb_func_start Obj13E_Dtor
-Obj13E_Dtor: @ 0x020ebc04
+	thumb_func_start PreviewPlane_Dtor
+PreviewPlane_Dtor: @ 0x020ebc04
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, ov02_data_020ebc3c @ =0x0210001c
@@ -3224,7 +3224,7 @@ Obj13E_Dtor: @ 0x020ebc04
 	cmp r4, #2
 	blt .Lov02_020ebc22
 	adds r0, r6, #0
-	bl Obj13CBase_DtorBase
+	bl PreviewVehicle_DtorBase
 	adds r0, r6, #0
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
@@ -3233,8 +3233,8 @@ ov02_data_020ebc3c: @ 0x020ebc3c
 ov02_data_020ebc40: @ 0x020ebc40
 	.word ov02_data_02100048
 
-	thumb_func_start Obj13E_DeletingDtor
-Obj13E_DeletingDtor: @ 0x020ebc44
+	thumb_func_start PreviewPlane_DeletingDtor
+PreviewPlane_DeletingDtor: @ 0x020ebc44
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, ov02_data_020ebc80 @ =0x0210001c
@@ -3257,7 +3257,7 @@ Obj13E_DeletingDtor: @ 0x020ebc44
 	cmp r4, #2
 	blt .Lov02_020ebc62
 	adds r0, r6, #0
-	bl Obj13CBase_DtorBase
+	bl PreviewVehicle_DtorBase
 	adds r0, r6, #0
 	bl operator_delete
 	adds r0, r6, #0
@@ -3267,8 +3267,8 @@ ov02_data_020ebc80: @ 0x020ebc80
 ov02_data_020ebc84: @ 0x020ebc84
 	.word ov02_data_02100048
 
-	thumb_func_start Obj13E_DtorBase
-Obj13E_DtorBase: @ 0x020ebc88
+	thumb_func_start PreviewPlane_DtorBase
+PreviewPlane_DtorBase: @ 0x020ebc88
 	push {r4, r5, r6, lr}
 	adds r6, r0, #0
 	ldr r0, ov02_data_020ebcc0 @ =0x0210001c
@@ -3291,7 +3291,7 @@ Obj13E_DtorBase: @ 0x020ebc88
 	cmp r4, #2
 	blt .Lov02_020ebca6
 	adds r0, r6, #0
-	bl Obj13CBase_DtorBase
+	bl PreviewVehicle_DtorBase
 	adds r0, r6, #0
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
@@ -3300,19 +3300,19 @@ ov02_data_020ebcc0: @ 0x020ebcc0
 ov02_data_020ebcc4: @ 0x020ebcc4
 	.word ov02_data_02100048
 
-	thumb_func_start Obj13B_Dtor
-Obj13B_Dtor: @ 0x020ebcc8
+	thumb_func_start WishesTaj_Dtor
+WishesTaj_Dtor: @ 0x020ebcc8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj13BBase_DtorBase
+	bl MenuActor_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj13B_DeletingDtor
-Obj13B_DeletingDtor: @ 0x020ebcd4
+	thumb_func_start WishesTaj_DeletingDtor
+WishesTaj_DeletingDtor: @ 0x020ebcd4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Obj13BBase_DtorBase
+	bl MenuActor_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0

@@ -207,7 +207,7 @@
 	.thumb_set SoundRecorder_IsInState1, 0x020522a1
 	.thumb_set SoundRecorder_IsInState8, 0x020522e5
 	.thumb_set SoundRecorder_CopyRecording, 0x0205265d
-	.thumb_set Obj0F4_Back, 0x020537a5
+	.thumb_set WishShop_Back, 0x020537a5
 	.thumb_set YesNoPrompt_Ctor, 0x0205455d
 	.thumb_set YesNoPrompt_Dtor, 0x02054665
 	.thumb_set YesNoPrompt_Update, 0x020546bd

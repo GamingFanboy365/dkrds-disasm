@@ -136,7 +136,7 @@ TajRaceChallenge_Vfunc3C: @ 0x020ee2e8
 	str r2, [r0]
 	ldr r1, [sp, #0xc]
 	adds r0, r6, #0
-	bl Obj0C3_Activate
+	bl TajRaceCheckpoint_Activate
 	ldr r0, [sp, #0x14]
 	adds3 r0, r0, 1
 	lsls r0, r0, #0x10
@@ -477,7 +477,7 @@ TajRaceChallenge_UpdateChallenge: @ 0x020ee5b8
 	ldrb r1, [r1]
 	cmp r1, #0
 	bne .Lov01_020ee688
-	bl Obj0C3_IsActive
+	bl TajRaceCheckpoint_IsActive
 	cmp r0, #0
 	beq .Lov01_020ee6b8
 	movs r1, #1
@@ -914,7 +914,7 @@ TajRaceChallenge_UpdateChallenge: @ 0x020ee5b8
 	adds r1, #0x20
 	adds r2, #0xe0
 	lsls r3, r3, #0xc
-	bl Obj05D_IsCrossedBy
+	bl TajFinishLine_IsCrossedBy
 	cmp r0, #0
 	beq .Lov01_020eea08
 .Lov01_020ee9f2:
@@ -1413,9 +1413,9 @@ TajTargetChallenge_Vfunc3C: @ 0x020eedc0
 .Lov01_020eede0:
 	adds r0, r4, #0
 	movs r1, #1
-	bl Obj05B_Reset
+	bl BlowOutTorch_Reset
 	adds r0, r4, #0
-	bl Obj05B_AddToMinimap
+	bl BlowOutTorch_AddToMinimap
 	adds r0, r5, #0
 	adds r0, #0xb8
 	str r4, [r0]
@@ -1472,7 +1472,7 @@ TajTargetChallenge_HideHud: @ 0x020eee3c
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .Lov01_020eee5e
-	bl Obj111_StartShrink
+	bl ChallengeArrow_StartShrink
 	movs r0, #0
 	adds r4, #0xdc
 	str r0, [r4]
@@ -1492,7 +1492,7 @@ TajTargetChallenge_RemoveHud: @ 0x020eee60
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .Lov01_020eee82
-	bl Obj111_StartShrink
+	bl ChallengeArrow_StartShrink
 	movs r0, #0
 	adds r4, #0xdc
 	str r0, [r4]
@@ -1643,7 +1643,7 @@ TajTargetChallenge_UpdateChallenge: @ 0x020eee84
 	ldr r1, [sp, #0xc]
 	adds r0, #0xdc
 	ldr r0, [r0]
-	bl Obj111_SetTarget
+	bl ChallengeArrow_SetTarget
 .Lov01_020eefa0:
 	ldr r0, [sp, #0x10]
 	cmp r0, #0
@@ -1981,11 +1981,11 @@ TajTargetChallenge_DeactivateTargets: @ 0x020ef240
 	adds r0, #0xb8
 	ldr r0, [r0]
 	adds r1, r6, #0
-	bl Obj05B_Reset
+	bl BlowOutTorch_Reset
 	adds r0, r5, #0
 	adds r0, #0xb8
 	ldr r0, [r0]
-	bl Obj05B_RemoveFromMinimap
+	bl BlowOutTorch_RemoveFromMinimap
 	adds3 r4, r4, 1
 	adds3 r5, r5, 4
 	cmp r4, #8
@@ -2187,7 +2187,7 @@ TajPickupChallenge_HideHud: @ 0x020ef3c8
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .Lov01_020ef3f4
-	bl Obj111_StartShrink
+	bl ChallengeArrow_StartShrink
 	movs r0, #0
 	adds r4, #0xc0
 	str r0, [r4]
@@ -2212,7 +2212,7 @@ TajPickupChallenge_RemoveHud: @ 0x020ef3f8
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .Lov01_020ef424
-	bl Obj111_StartShrink
+	bl ChallengeArrow_StartShrink
 	movs r0, #0
 	adds r4, #0xc0
 	str r0, [r4]
@@ -2284,7 +2284,7 @@ TajPickupChallenge_SpawnNextItem: @ 0x020ef428
 	adds r1, #0xb0
 	ldr r0, [r5, #0x68]
 	ldr r1, [r1]
-	bl Obj05E_SetField35C
+	bl TajRival_SetField35C
 	adds r0, r5, #0
 	adds r0, #0xc0
 	ldr r0, [r0]
@@ -2292,7 +2292,7 @@ TajPickupChallenge_SpawnNextItem: @ 0x020ef428
 	beq .Lov01_020ef4be
 	adds r5, #0xb4
 	ldr r1, [r5]
-	bl Obj111_SetTarget
+	bl ChallengeArrow_SetTarget
 .Lov01_020ef4be:
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
@@ -2439,7 +2439,7 @@ TajPickupChallenge_UpdateChallenge: @ 0x020ef4f4
 	adds r0, #0xb4
 	ldr r0, [r0]
 	movs r1, #1
-	bl Obj0A5_SetDone
+	bl TajToken_SetDone
 	ldr r5, ov01_data_020ef658 @ =0x020f6a00
 	ldr r2, [r4, #0x18]
 	ldr r0, [r4, #0x1c]
@@ -2787,8 +2787,8 @@ ov01_data_020ef8a0: @ 0x020ef8a0
 ov01_data_020ef8a4: @ 0x020ef8a4
 	.word 0x000fffff
 
-	thumb_func_start Obj112_Dtor
-Obj112_Dtor: @ 0x020ef8a8
+	thumb_func_start LampRubSparkle_Dtor
+LampRubSparkle_Dtor: @ 0x020ef8a8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020ef8cc @ =0x020f6c0c
@@ -2807,8 +2807,8 @@ Obj112_Dtor: @ 0x020ef8a8
 ov01_data_020ef8cc: @ 0x020ef8cc
 	.word ov01_data_020f6c0c
 
-	thumb_func_start Obj112_DeletingDtor
-Obj112_DeletingDtor: @ 0x020ef8d0
+	thumb_func_start LampRubSparkle_DeletingDtor
+LampRubSparkle_DeletingDtor: @ 0x020ef8d0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020ef8fc @ =0x020f6c0c
@@ -2830,8 +2830,8 @@ Obj112_DeletingDtor: @ 0x020ef8d0
 ov01_data_020ef8fc: @ 0x020ef8fc
 	.word ov01_data_020f6c0c
 
-	thumb_func_start Obj112_Init
-Obj112_Init: @ 0x020ef900
+	thumb_func_start LampRubSparkle_Init
+LampRubSparkle_Init: @ 0x020ef900
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -2852,8 +2852,8 @@ Obj112_Init: @ 0x020ef900
 ov01_data_020ef924: @ 0x020ef924
 	.word 0x0000091f
 
-	thumb_func_start Obj112_Update
-Obj112_Update: @ 0x020ef928
+	thumb_func_start LampRubSparkle_Update
+LampRubSparkle_Update: @ 0x020ef928
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #2
@@ -3768,12 +3768,12 @@ MagicLamp_State6: @ 0x020f003c
 	ldr r1, [r1, #0x28]
 	ldr r3, [r3, #8]
 	subs r2, r5, r2
-	bl Obj042_SetTarget
+	bl LampCloud_SetTarget
 .Lov01_020f0064:
 	movs r0, #0x27
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl Obj042_MoveToTarget
+	bl LampCloud_MoveToTarget
 	cmp r0, #0
 	beq .Lov01_020f007c
 	ldr r3, ov01_data_020f0088 @ =0x020f6bbc
@@ -3910,8 +3910,8 @@ ov01_data_020f0168: @ 0x020f0168
 ov01_data_020f016c: @ 0x020f016c
 	.word ov01_data_020f6bac
 
-	thumb_func_start Obj042_Init
-Obj042_Init: @ 0x020f0170
+	thumb_func_start LampCloud_Init
+LampCloud_Init: @ 0x020f0170
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, ov01_data_020f01b4 @ =0x00000196
@@ -3948,8 +3948,8 @@ ov01_data_020f01b8: @ 0x020f01b8
 ov01_data_020f01bc: @ 0x020f01bc
 	.word 0x00000925
 
-	thumb_func_start Obj042_InitParticle
-Obj042_InitParticle: @ 0x020f01c0
+	thumb_func_start LampCloud_InitParticle
+LampCloud_InitParticle: @ 0x020f01c0
 	push {r3, r4, r5, lr}
 	movs r2, #0
 	adds r3, r2, #0
@@ -3984,8 +3984,8 @@ Obj042_InitParticle: @ 0x020f01c0
 ov01_data_020f0204: @ 0x020f0204
 	.word 0x0000099a
 
-	thumb_func_start Obj042_UpdateParticle
-Obj042_UpdateParticle: @ 0x020f0208
+	thumb_func_start LampCloud_UpdateParticle
+LampCloud_UpdateParticle: @ 0x020f0208
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	ldr r3, ov01_data_020f0364 @ =0x027e0c10
@@ -4164,8 +4164,8 @@ ov01_data_020f036c: @ 0x020f036c
 ov01_data_020f0370: @ 0x020f0370
 	.word 0x00000666
 
-	thumb_func_start Obj042_SetTarget
-Obj042_SetTarget: @ 0x020f0374
+	thumb_func_start LampCloud_SetTarget
+LampCloud_SetTarget: @ 0x020f0374
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xc8
@@ -4196,8 +4196,8 @@ Obj042_SetTarget: @ 0x020f0374
 ov01_data_020f03b0: @ 0x020f03b0
 	.word 0x0000019a
 
-	thumb_func_start Obj042_MoveToTarget
-Obj042_MoveToTarget: @ 0x020f03b4
+	thumb_func_start LampCloud_MoveToTarget
+LampCloud_MoveToTarget: @ 0x020f03b4
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -4220,16 +4220,16 @@ Obj042_MoveToTarget: @ 0x020f03b4
 	movs r0, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj042_Dtor
-Obj042_Dtor: @ 0x020f03e0
+	thumb_func_start LampCloud_Dtor
+LampCloud_Dtor: @ 0x020f03e0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj042_DeletingDtor
-Obj042_DeletingDtor: @ 0x020f03ec
+	thumb_func_start LampCloud_DeletingDtor
+LampCloud_DeletingDtor: @ 0x020f03ec
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_DtorBase
@@ -4239,8 +4239,8 @@ Obj042_DeletingDtor: @ 0x020f03ec
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj04E_Dtor
-Obj04E_Dtor: @ 0x020f0400
+	thumb_func_start TentVase_Dtor
+TentVase_Dtor: @ 0x020f0400
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020f042c @ =0x020f6d44
@@ -4267,8 +4267,8 @@ ov01_data_020f0430: @ 0x020f0430
 ov01_data_020f0434: @ 0x020f0434
 	.word 0x027e0be4
 
-	thumb_func_start Obj04E_DeletingDtor
-Obj04E_DeletingDtor: @ 0x020f0438
+	thumb_func_start TentVase_DeletingDtor
+TentVase_DeletingDtor: @ 0x020f0438
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020f046c @ =0x020f6d44
@@ -4298,8 +4298,8 @@ ov01_data_020f0470: @ 0x020f0470
 ov01_data_020f0474: @ 0x020f0474
 	.word 0x027e0be4
 
-	thumb_func_start Obj04E_Init
-Obj04E_Init: @ 0x020f0478
+	thumb_func_start TentVase_Init
+TentVase_Init: @ 0x020f0478
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -4466,8 +4466,8 @@ ov01_data_020f05d4: @ 0x020f05d4
 ov01_data_020f05d8: @ 0x020f05d8
 	.word 0x027e0be4
 
-	thumb_func_start Obj04E_Update
-Obj04E_Update: @ 0x020f05dc
+	thumb_func_start TentVase_Update
+TentVase_Update: @ 0x020f05dc
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x18
@@ -4487,8 +4487,8 @@ Obj04E_Update: @ 0x020f05dc
 	blx r1
 	pop {r4, pc}
 
-	thumb_func_start Obj04E_Vfunc14
-Obj04E_Vfunc14: @ 0x020f05fc
+	thumb_func_start TentVase_OnHit
+TentVase_OnHit: @ 0x020f05fc
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x82
@@ -4517,13 +4517,13 @@ ov01_data_020f062c: @ 0x020f062c
 ov01_data_020f0630: @ 0x020f0630
 	.word ov01_data_020f6cf0
 
-	thumb_func_start Obj04E_State1
-Obj04E_State1: @ 0x020f0634
+	thumb_func_start TentVase_StateIdle
+TentVase_StateIdle: @ 0x020f0634
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj04E_State2
-Obj04E_State2: @ 0x020f0638
+	thumb_func_start TentVase_StateWobble
+TentVase_StateWobble: @ 0x020f0638
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -4850,7 +4850,7 @@ ov01_data_020f08c8: @ 0x020f08c8
 ov01_data_020f08cc: @ 0x020f08cc
 	.word 0x000004cd
 ov01_data_020f08d0: @ 0x020f08d0
-	.word Obj04E_State3
+	.word TentVase_State3
 ov01_data_020f08d4: @ 0x020f08d4
 	.word 0x00000206
 ov01_data_020f08d8: @ 0x020f08d8
@@ -4858,8 +4858,8 @@ ov01_data_020f08d8: @ 0x020f08d8
 ov01_data_020f08dc: @ 0x020f08dc
 	.word ov01_data_020f6ce8
 
-	thumb_func_start Obj04E_State3
-Obj04E_State3: @ 0x020f08e0
+	thumb_func_start TentVase_State3
+TentVase_State3: @ 0x020f08e0
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x8c
 	adds r4, r2, #0
@@ -4958,8 +4958,8 @@ ov01_data_020f09a8: @ 0x020f09a8
 ov01_data_020f09ac: @ 0x020f09ac
 	.word 0x0208de00
 
-	thumb_func_start Obj04B_Dtor
-Obj04B_Dtor: @ 0x020f09b0
+	thumb_func_start Cushion_Dtor
+Cushion_Dtor: @ 0x020f09b0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020f09dc @ =0x020f6d00
@@ -4986,8 +4986,8 @@ ov01_data_020f09e0: @ 0x020f09e0
 ov01_data_020f09e4: @ 0x020f09e4
 	.word 0x027e0be4
 
-	thumb_func_start Obj04B_DeletingDtor
-Obj04B_DeletingDtor: @ 0x020f09e8
+	thumb_func_start Cushion_DeletingDtor
+Cushion_DeletingDtor: @ 0x020f09e8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020f0a1c @ =0x020f6d00
@@ -5017,8 +5017,8 @@ ov01_data_020f0a20: @ 0x020f0a20
 ov01_data_020f0a24: @ 0x020f0a24
 	.word 0x027e0be4
 
-	thumb_func_start Obj04B_Init
-Obj04B_Init: @ 0x020f0a28
+	thumb_func_start Cushion_Init
+Cushion_Init: @ 0x020f0a28
 	push {r3, r4, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -5117,7 +5117,7 @@ Obj04B_Init: @ 0x020f0a28
 	adds r1, r4, r1
 	bl Object_GetMatrix
 	adds r0, r4, #0
-	bl Obj04B_Stop
+	bl Cushion_Stop
 	movs r1, #0x1e
 	movs r0, #0
 	lsls r1, r1, #4
@@ -5187,8 +5187,8 @@ ov01_data_020f0b84: @ 0x020f0b84
 ov01_data_020f0b88: @ 0x020f0b88
 	.word 0x027e0be4
 
-	thumb_func_start Obj04B_Update
-Obj04B_Update: @ 0x020f0b8c
+	thumb_func_start Cushion_Update
+Cushion_Update: @ 0x020f0b8c
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r3, r4, #0
@@ -5217,8 +5217,8 @@ Obj04B_Update: @ 0x020f0b8c
 .Lov01_020f0bba:
 	pop {r4, pc}
 
-	thumb_func_start Obj04B_Vfunc14
-Obj04B_Vfunc14: @ 0x020f0bbc
+	thumb_func_start Cushion_OnCollide
+Cushion_OnCollide: @ 0x020f0bbc
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	movs r1, #0x72
@@ -5283,14 +5283,14 @@ Obj04B_Vfunc14: @ 0x020f0bbc
 	cmp r0, #0xb
 	bne .Lov01_020f0c46
 	adds r0, r5, #0
-	bl Obj04B_Stop
+	bl Cushion_Stop
 .Lov01_020f0c46:
 	pop {r3, r4, r5, pc}
 ov01_data_020f0c48: @ 0x020f0c48
 	.word ov01_data_020f6ce0
 
-	thumb_func_start Obj04B_Stop
-Obj04B_Stop: @ 0x020f0c4c
+	thumb_func_start Cushion_Stop
+Cushion_Stop: @ 0x020f0c4c
 	movs r2, #0x72
 	lsls r2, r2, #2
 	movs r3, #0
@@ -5308,13 +5308,13 @@ ov01_data_020f0c64: @ 0x020f0c64
 ov01_data_020f0c68: @ 0x020f0c68
 	.word Object_SetState
 
-	thumb_func_start Obj04B_Callback1
-Obj04B_Callback1: @ 0x020f0c6c
+	thumb_func_start Cushion_StateIdle
+Cushion_StateIdle: @ 0x020f0c6c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj04B_State1
-Obj04B_State1: @ 0x020f0c70
+	thumb_func_start Cushion_StateSlide
+Cushion_StateSlide: @ 0x020f0c70
 	push {r4, lr}
 	sub sp, #0x20
 	adds r4, r0, #0
@@ -5372,11 +5372,11 @@ Obj04B_State1: @ 0x020f0c70
 	cmp r0, #0x29
 	bge .Lov01_020f0cf8
 	adds r0, r4, #0
-	bl Obj04B_Stop
+	bl Cushion_Stop
 	b .Lov01_020f0cf8
 .Lov01_020f0cf2:
 	adds r0, r4, #0
-	bl Obj04B_Stop
+	bl Cushion_Stop
 .Lov01_020f0cf8:
 	movs r1, #0x67
 	ldr r0, [r4, #0x20]
@@ -5409,8 +5409,8 @@ ov01_data_020f0d30: @ 0x020f0d30
 ov01_data_020f0d34: @ 0x020f0d34
 	.word 0x00000e66
 
-	thumb_func_start Obj05A_Init
-Obj05A_Init: @ 0x020f0d38
+	thumb_func_start TorchSmoke_Init
+TorchSmoke_Init: @ 0x020f0d38
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, ov01_data_020f0da4 @ =0x000001b6
@@ -5464,8 +5464,8 @@ ov01_data_020f0da4: @ 0x020f0da4
 ov01_data_020f0da8: @ 0x020f0da8
 	.word 0x00000925
 
-	thumb_func_start Obj05A_Update
-Obj05A_Update: @ 0x020f0dac
+	thumb_func_start TorchSmoke_Update
+TorchSmoke_Update: @ 0x020f0dac
 	push {r4, lr}
 	ldr r1, [r0]
 	adds r4, r0, #0
@@ -5505,8 +5505,8 @@ Obj05A_Update: @ 0x020f0dac
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj05A_InitParticle
-Obj05A_InitParticle: @ 0x020f0df8
+	thumb_func_start TorchSmoke_InitParticle
+TorchSmoke_InitParticle: @ 0x020f0df8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	movs r2, #0x42
@@ -5726,8 +5726,8 @@ ov01_data_020f0fc4: @ 0x020f0fc4
 ov01_data_020f0fc8: @ 0x020f0fc8
 	.word 0x000002e1
 
-	thumb_func_start Obj05A_UpdateParticle
-Obj05A_UpdateParticle: @ 0x020f0fcc
+	thumb_func_start TorchSmoke_UpdateParticle
+TorchSmoke_UpdateParticle: @ 0x020f0fcc
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -5845,16 +5845,16 @@ ov01_data_020f10c0: @ 0x020f10c0
 ov01_data_020f10c4: @ 0x020f10c4
 	.word 0x00000fc7
 
-	thumb_func_start Obj05A_Dtor
-Obj05A_Dtor: @ 0x020f10c8
+	thumb_func_start TorchSmoke_Dtor
+TorchSmoke_Dtor: @ 0x020f10c8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj05A_DeletingDtor
-Obj05A_DeletingDtor: @ 0x020f10d4
+	thumb_func_start TorchSmoke_DeletingDtor
+TorchSmoke_DeletingDtor: @ 0x020f10d4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_DtorBase
@@ -5864,8 +5864,8 @@ Obj05A_DeletingDtor: @ 0x020f10d4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0B3_Init
-Obj0B3_Init: @ 0x020f10e8
+	thumb_func_start GrassPatch_Init
+GrassPatch_Init: @ 0x020f10e8
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x44
 	adds r5, r0, #0
@@ -6153,8 +6153,8 @@ ov01_data_020f1340: @ 0x020f1340
 ov01_data_020f1344: @ 0x020f1344
 	.word 0x57256359
 
-	thumb_func_start Obj0B3_Dtor
-Obj0B3_Dtor: @ 0x020f1348
+	thumb_func_start GrassPatch_Dtor
+GrassPatch_Dtor: @ 0x020f1348
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020f1368 @ =0x020f6dd8
@@ -6174,8 +6174,8 @@ ov01_data_020f1368: @ 0x020f1368
 ov01_data_020f136c: @ 0x020f136c
 	.word ov01_data_020f6e04
 
-	thumb_func_start Obj0B3_DeletingDtor
-Obj0B3_DeletingDtor: @ 0x020f1370
+	thumb_func_start GrassPatch_DeletingDtor
+GrassPatch_DeletingDtor: @ 0x020f1370
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020f1398 @ =0x020f6dd8
@@ -6198,8 +6198,8 @@ ov01_data_020f1398: @ 0x020f1398
 ov01_data_020f139c: @ 0x020f139c
 	.word ov01_data_020f6e04
 
-	thumb_func_start Obj0B3_Update
-Obj0B3_Update: @ 0x020f13a0
+	thumb_func_start GrassPatch_Update
+GrassPatch_Update: @ 0x020f13a0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r6, r0, #0
@@ -6285,8 +6285,8 @@ ov01_data_020f1448: @ 0x020f1448
 ov01_data_020f144c: @ 0x020f144c
 	.word 0x00000666
 
-	thumb_func_start Obj0B3_Draw
-Obj0B3_Draw: @ 0x020f1450
+	thumb_func_start GrassPatch_Draw
+GrassPatch_Draw: @ 0x020f1450
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x60
 	str r0, [sp, #0x14]
@@ -6461,8 +6461,8 @@ ov01_data_020f15c4: @ 0x020f15c4
 ov01_data_020f15c8: @ 0x020f15c8
 	.word 0x00007fff
 
-	thumb_func_start thunk_Obj0B3_Draw
-thunk_Obj0B3_Draw: @ 0x020f15cc
+	thumb_func_start thunk_GrassPatch_Draw
+thunk_GrassPatch_Draw: @ 0x020f15cc
 	push {r2}
 	ldr r2, ov01_data_020f15e0 @ =0xffffffb8
 	adds r0, r2, r0
@@ -6476,7 +6476,7 @@ thunk_Obj0B3_Draw: @ 0x020f15cc
 ov01_data_020f15e0: @ 0x020f15e0
 	.word 0xffffffb8
 ov01_data_020f15e4: @ 0x020f15e4
-	.word Obj0B3_Draw
+	.word GrassPatch_Draw
 
 	thumb_func_start Taj_PlayMagicWord
 Taj_PlayMagicWord: @ 0x020f15e8

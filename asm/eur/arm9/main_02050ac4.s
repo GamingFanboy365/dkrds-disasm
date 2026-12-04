@@ -1128,8 +1128,8 @@ PauseMenu_GetInstance: @ 0x020513a8
 data_020513b0: @ 0x020513b0
 	.word 0x020d50dc
 
-	thumb_func_start Obj0F5_Ctor
-Obj0F5_Ctor: @ 0x020513b4
+	thumb_func_start ScrollSlider_Ctor
+ScrollSlider_Ctor: @ 0x020513b4
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -1147,8 +1147,8 @@ Obj0F5_Ctor: @ 0x020513b4
 data_020513d4: @ 0x020513d4
 	.word data_0209bdbc
 
-	thumb_func_start Obj0F5_Dtor
-Obj0F5_Dtor: @ 0x020513d8
+	thumb_func_start ScrollSlider_Dtor
+ScrollSlider_Dtor: @ 0x020513d8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020513fc @ =0x0209bdbc
@@ -1167,8 +1167,8 @@ Obj0F5_Dtor: @ 0x020513d8
 data_020513fc: @ 0x020513fc
 	.word data_0209bdbc
 
-	thumb_func_start Obj0F5_DeletingDtor
-Obj0F5_DeletingDtor: @ 0x02051400
+	thumb_func_start ScrollSlider_DeletingDtor
+ScrollSlider_DeletingDtor: @ 0x02051400
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0205142c @ =0x0209bdbc
@@ -1190,8 +1190,8 @@ Obj0F5_DeletingDtor: @ 0x02051400
 data_0205142c: @ 0x0205142c
 	.word data_0209bdbc
 
-	thumb_func_start Obj0F5_Init
-Obj0F5_Init: @ 0x02051430
+	thumb_func_start ScrollSlider_Init
+ScrollSlider_Init: @ 0x02051430
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -1252,8 +1252,8 @@ data_020514a4: @ 0x020514a4
 data_020514a8: @ 0x020514a8
 	.word 0x000010bf
 
-	thumb_func_start Obj0F5_Update
-Obj0F5_Update: @ 0x020514ac
+	thumb_func_start ScrollSlider_Update
+ScrollSlider_Update: @ 0x020514ac
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -5106,8 +5106,8 @@ UnusedMessageBox_ClearItems: @ 0x02053214
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj047_Init
-Obj047_Init: @ 0x02053234
+	thumb_func_start ActivationZone_Init
+ActivationZone_Init: @ 0x02053234
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, data_02053314 @ =0x027e0bc8
@@ -5217,8 +5217,8 @@ data_02053314: @ 0x02053314
 data_02053318: @ 0x02053318
 	.word 0x027e0bec
 
-	thumb_func_start Obj047_Update
-Obj047_Update: @ 0x0205331c
+	thumb_func_start ActivationZone_Update
+ActivationZone_Update: @ 0x0205331c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r0, #0x54
@@ -5351,15 +5351,15 @@ data_02053414: @ 0x02053414
 data_02053418: @ 0x02053418
 	.word 0x0000ffff
 
-	thumb_func_start Obj047_Vfunc14
-Obj047_Vfunc14: @ 0x0205341c
+	thumb_func_start ActivationZone_OnCollide
+ActivationZone_OnCollide: @ 0x0205341c
 	movs r1, #1
 	adds r0, #0x55
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start Obj047_Vfunc1C
-Obj047_Vfunc1C: @ 0x02053424
+	thumb_func_start ActivationZone_OnMessage
+ActivationZone_OnMessage: @ 0x02053424
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	ldrb r3, [r4]
@@ -5417,8 +5417,8 @@ Obj047_Vfunc1C: @ 0x02053424
 	bl Object_HandleMessage
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start Obj047_Dtor
-Obj047_Dtor: @ 0x02053494
+	thumb_func_start ActivationZone_Dtor
+ActivationZone_Dtor: @ 0x02053494
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020534bc @ =0x0209bfb8
@@ -5441,8 +5441,8 @@ Obj047_Dtor: @ 0x02053494
 data_020534bc: @ 0x020534bc
 	.word data_0209bfb8
 
-	thumb_func_start Obj047_DeletingDtor
-Obj047_DeletingDtor: @ 0x020534c0
+	thumb_func_start ActivationZone_DeletingDtor
+ActivationZone_DeletingDtor: @ 0x020534c0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020534ec @ =0x0209bfb8
@@ -5466,8 +5466,8 @@ Obj047_DeletingDtor: @ 0x020534c0
 data_020534ec: @ 0x020534ec
 	.word data_0209bfb8
 
-	thumb_func_start Obj047Collider_TestXZ
-Obj047Collider_TestXZ: @ 0x020534f0
+	thumb_func_start ActivationZoneCollider_TestXZ
+ActivationZoneCollider_TestXZ: @ 0x020534f0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r2, [r1, #0x14]
@@ -5515,8 +5515,8 @@ Obj047Collider_TestXZ: @ 0x020534f0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj047Collider_GetSize
-Obj047Collider_GetSize: @ 0x0205354c
+	thumb_func_start ActivationZoneCollider_GetSize
+ActivationZoneCollider_GetSize: @ 0x0205354c
 	ldr r2, [r0, #0x3c]
 	asrs r2, r2, #4
 	strh r2, [r1]
@@ -5528,8 +5528,8 @@ Obj047Collider_GetSize: @ 0x0205354c
 	strh r0, [r1, #4]
 	bx lr
 
-	thumb_func_start Obj047Collider_Dispatch
-Obj047Collider_Dispatch: @ 0x02053560
+	thumb_func_start ActivationZoneCollider_Dispatch
+ActivationZoneCollider_Dispatch: @ 0x02053560
 	push {r3, lr}
 	adds r2, r0, #0
 	adds r0, r1, #0
@@ -5539,15 +5539,15 @@ Obj047Collider_Dispatch: @ 0x02053560
 	blx r2
 	pop {r3, pc}
 
-	thumb_func_start Obj0F4_Dtor
-Obj0F4_Dtor: @ 0x02053570
+	thumb_func_start WishShop_Dtor
+WishShop_Dtor: @ 0x02053570
 	push {r4, lr}
 	ldr r1, data_02053598 @ =0x0209c02c
 	adds r4, r0, #0
 	str r1, [r4]
-	bl Obj0F4_DestroyConfirm
+	bl WishShop_DestroyConfirm
 	adds r0, r4, #0
-	bl Obj0F4_DestroyList
+	bl WishShop_DestroyList
 	adds r1, r4, #0
 	ldr r0, data_0205359c @ =0x027e0c28
 	adds r1, #0x48
@@ -5562,15 +5562,15 @@ data_02053598: @ 0x02053598
 data_0205359c: @ 0x0205359c
 	.word 0x027e0c28
 
-	thumb_func_start Obj0F4_DeletingDtor
-Obj0F4_DeletingDtor: @ 0x020535a0
+	thumb_func_start WishShop_DeletingDtor
+WishShop_DeletingDtor: @ 0x020535a0
 	push {r4, lr}
 	ldr r1, data_020535cc @ =0x0209c02c
 	adds r4, r0, #0
 	str r1, [r4]
-	bl Obj0F4_DestroyConfirm
+	bl WishShop_DestroyConfirm
 	adds r0, r4, #0
-	bl Obj0F4_DestroyList
+	bl WishShop_DestroyList
 	adds r1, r4, #0
 	ldr r0, data_020535d0 @ =0x027e0c28
 	adds r1, #0x48
@@ -5586,8 +5586,8 @@ data_020535cc: @ 0x020535cc
 data_020535d0: @ 0x020535d0
 	.word 0x027e0c28
 
-	thumb_func_start Obj0F4_Init
-Obj0F4_Init: @ 0x020535d4
+	thumb_func_start WishShop_Init
+WishShop_Init: @ 0x020535d4
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r7, r0, #0
@@ -5713,8 +5713,8 @@ data_020536d0: @ 0x020536d0
 data_020536d4: @ 0x020536d4
 	.word data_0209bff8
 
-	thumb_func_start Obj0F4_Update
-Obj0F4_Update: @ 0x020536d8
+	thumb_func_start WishShop_Update
+WishShop_Update: @ 0x020536d8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r4, #0x18
@@ -5760,8 +5760,8 @@ Obj0F4_Update: @ 0x020536d8
 data_0205372c: @ 0x0205372c
 	.word 0x020d50e4
 
-	thumb_func_start Obj0F4_HandleListTouch
-Obj0F4_HandleListTouch: @ 0x02053730
+	thumb_func_start WishShop_HandleListTouch
+WishShop_HandleListTouch: @ 0x02053730
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -5805,7 +5805,7 @@ Obj0F4_HandleListTouch: @ 0x02053730
 	b .L0205378a
 .L02053784:
 	adds r0, r5, #0
-	bl Obj0F4_SelectItem
+	bl WishShop_SelectItem
 .L0205378a:
 	movs r0, #0x65
 	lsls r0, r0, #2
@@ -5822,8 +5822,8 @@ Obj0F4_HandleListTouch: @ 0x02053730
 data_020537a0: @ 0x020537a0
 	.word 0x0000017d
 
-	thumb_func_start Obj0F4_Back
-Obj0F4_Back: @ 0x020537a4
+	thumb_func_start WishShop_Back
+WishShop_Back: @ 0x020537a4
 	push {r3, r4, r5, lr}
 	sub sp, #0x10
 	ldr r5, data_0205385c @ =0x0209bfd8
@@ -5859,7 +5859,7 @@ Obj0F4_Back: @ 0x020537a4
 	bne .L020537f0
 	bl Sound_PlayButton3
 	adds r0, r4, #0
-	bl Obj0F4_StartExit
+	bl WishShop_StartExit
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 .L020537f0:
@@ -5902,9 +5902,9 @@ Obj0F4_Back: @ 0x020537a4
 	adds r0, #0x56
 	strh r1, [r0]
 	adds r0, r4, #0
-	bl Obj0F4_DestroyConfirm
+	bl WishShop_DestroyConfirm
 	adds r0, r4, #0
-	bl Obj0F4_CreateList
+	bl WishShop_CreateList
 	movs r0, #0x6a
 	ldr r1, data_02053868 @ =0x0000059e
 	lsls r0, r0, #2
@@ -5928,8 +5928,8 @@ data_02053868: @ 0x02053868
 data_0205386c: @ 0x0205386c
 	.word data_0209c008
 
-	thumb_func_start Obj0F4_StartExit
-Obj0F4_StartExit: @ 0x02053870
+	thumb_func_start WishShop_StartExit
+WishShop_StartExit: @ 0x02053870
 	ldr r3, data_02053878 @ =0x0209c000
 	ldm r3!, {r1, r2}
 	ldr r3, data_0205387c @ =0x0200e55d
@@ -5939,8 +5939,8 @@ data_02053878: @ 0x02053878
 data_0205387c: @ 0x0205387c
 	.word Object_SetState
 
-	thumb_func_start Obj0F4_ExitToCredits
-Obj0F4_ExitToCredits: @ 0x02053880
+	thumb_func_start WishShop_ExitToCredits
+WishShop_ExitToCredits: @ 0x02053880
 	movs r1, #0x1a
 	ldr r3, data_0205388c @ =0x02053871
 	movs r2, #1
@@ -5948,10 +5948,10 @@ Obj0F4_ExitToCredits: @ 0x02053880
 	strb r2, [r0, r1]
 	bx r3
 data_0205388c: @ 0x0205388c
-	.word Obj0F4_StartExit
+	.word WishShop_StartExit
 
-	thumb_func_start Obj0F4_CreateList
-Obj0F4_CreateList: @ 0x02053890
+	thumb_func_start WishShop_CreateList
+WishShop_CreateList: @ 0x02053890
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	movs r3, #0
@@ -6013,7 +6013,7 @@ Obj0F4_CreateList: @ 0x02053890
 	cmp r0, #0x16
 	blt .L020538fa
 	adds r0, r4, #0
-	bl Obj0F4_LayoutList
+	bl WishShop_LayoutList
 	add sp, #8
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -6026,8 +6026,8 @@ data_02053920: @ 0x02053920
 data_02053924: @ 0x02053924
 	.word 0x0000074e
 
-	thumb_func_start Obj0F4_LayoutList
-Obj0F4_LayoutList: @ 0x02053928
+	thumb_func_start WishShop_LayoutList
+WishShop_LayoutList: @ 0x02053928
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x40
 	adds r5, r0, #0
@@ -6591,8 +6591,8 @@ data_02053d68: @ 0x02053d68
 data_02053d6c: @ 0x02053d6c
 	.word 0x020d3de8
 
-	thumb_func_start Obj0F4_SelectItem
-Obj0F4_SelectItem: @ 0x02053d70
+	thumb_func_start WishShop_SelectItem
+WishShop_SelectItem: @ 0x02053d70
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02053e08 @ =0x0000017d
@@ -6611,7 +6611,7 @@ Obj0F4_SelectItem: @ 0x02053d70
 	cmp r1, #0x15
 	bne .L02053d9c
 	adds r0, r4, #0
-	bl Obj0F4_ExitToCredits
+	bl WishShop_ExitToCredits
 	pop {r4, pc}
 .L02053d9c:
 	adds r0, #0x27
@@ -6674,8 +6674,8 @@ data_02053e14: @ 0x02053e14
 data_02053e18: @ 0x02053e18
 	.word data_0209bfe8
 
-	thumb_func_start Obj0F4_DestroyList
-Obj0F4_DestroyList: @ 0x02053e1c
+	thumb_func_start WishShop_DestroyList
+WishShop_DestroyList: @ 0x02053e1c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	movs r4, #0
@@ -6746,8 +6746,8 @@ Obj0F4_DestroyList: @ 0x02053e1c
 .L02053e9a:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start Obj0F4_DestroyConfirm
-Obj0F4_DestroyConfirm: @ 0x02053e9c
+	thumb_func_start WishShop_DestroyConfirm
+WishShop_DestroyConfirm: @ 0x02053e9c
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0x56
@@ -6857,8 +6857,8 @@ Obj0F4_DestroyConfirm: @ 0x02053e9c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0F4_State1
-Obj0F4_State1: @ 0x02053f64
+	thumb_func_start WishShop_Open
+WishShop_Open: @ 0x02053f64
 	push {r3, r4, r5, lr}
 	ldr r1, data_02053fb0 @ =0x027e0be0
 	adds r5, r0, #0
@@ -6873,7 +6873,7 @@ Obj0F4_State1: @ 0x02053f64
 	lsls r0, r0, #2
 	str r1, [r5, r0]
 	adds r0, r5, #0
-	bl Obj0F4_CreateList
+	bl WishShop_CreateList
 	ldr r0, data_02053fb8 @ =0x0000017d
 	movs r1, #0
 	strb r1, [r5, r0]
@@ -6902,8 +6902,8 @@ data_02053fb8: @ 0x02053fb8
 data_02053fbc: @ 0x02053fbc
 	.word data_0209bfe0
 
-	thumb_func_start Obj0F4_State2
-Obj0F4_State2: @ 0x02053fc0
+	thumb_func_start WishShop_Browse
+WishShop_Browse: @ 0x02053fc0
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_0205414c @ =0x0000017d
@@ -6916,7 +6916,7 @@ Obj0F4_State2: @ 0x02053fc0
 	lsls r0, r0, #2
 	strb r1, [r5, r0]
 	adds r0, r5, #0
-	bl Obj0F4_HandleListTouch
+	bl WishShop_HandleListTouch
 .L02053fde:
 	adds r1, r5, #0
 	ldr r0, data_02054150 @ =0x027e0c28
@@ -6995,7 +6995,7 @@ Obj0F4_State2: @ 0x02053fc0
 	tst r0, r1
 	beq .L0205407a
 	adds r0, r5, #0
-	bl Obj0F4_SelectItem
+	bl WishShop_SelectItem
 .L0205407a:
 	ldr r1, [r5, #0x7c]
 	movs r2, #0x5e
@@ -7021,7 +7021,7 @@ Obj0F4_State2: @ 0x02053fc0
 	lsls r1, r1, #2
 	str r0, [r5, r1]
 	adds r0, r5, #0
-	bl Obj0F4_LayoutList
+	bl WishShop_LayoutList
 	ldr r1, data_0205414c @ =0x0000017d
 	adds r0, r1, #0
 	adds r0, #0x1b
@@ -7115,8 +7115,8 @@ data_02054158: @ 0x02054158
 data_0205415c: @ 0x0205415c
 	.word 0x0000125b
 
-	thumb_func_start Obj0F4_State3
-Obj0F4_State3: @ 0x02054160
+	thumb_func_start WishShop_ConfirmBuy
+WishShop_ConfirmBuy: @ 0x02054160
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -7208,7 +7208,7 @@ Obj0F4_State3: @ 0x02054160
 	lsls r2, r2, #0x10
 	blx r3
 	adds r0, r5, #0
-	bl Obj0F4_DestroyList
+	bl WishShop_DestroyList
 	ldr r0, data_020544c4 @ =0x0000081f
 	movs r1, #0
 	bl Text_Get
@@ -7457,14 +7457,14 @@ Obj0F4_State3: @ 0x02054160
 	ldrb r0, [r1, r0]
 	bl ShopItem_Buy
 	adds r0, r5, #0
-	bl Obj0F4_Back
+	bl WishShop_Back
 	b .L02054444
 .L02054436:
 	cmp r6, #0
 	beq .L02054444
 	bl Sound_PlayButton3
 	adds r0, r5, #0
-	bl Obj0F4_Back
+	bl WishShop_Back
 .L02054444:
 	movs r0, #0x67
 	lsls r0, r0, #2
@@ -7544,8 +7544,8 @@ data_020544cc: @ 0x020544cc
 data_020544d0: @ 0x020544d0
 	.word 0x027e0c28
 
-	thumb_func_start Obj0F4_State4
-Obj0F4_State4: @ 0x020544d4
+	thumb_func_start WishShop_FadeOut
+WishShop_FadeOut: @ 0x020544d4
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, data_02054558 @ =0x027e0be0
 	adds r6, r0, #0
@@ -7564,7 +7564,7 @@ Obj0F4_State4: @ 0x020544d4
 	cmp r0, #0
 	bne .L02054554
 	adds r0, r6, #0
-	bl Obj0F4_DestroyConfirm
+	bl WishShop_DestroyConfirm
 	movs r4, #0
 	adds r5, r6, #0
 	adds r7, r4, #0

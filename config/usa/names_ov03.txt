@@ -12,26 +12,26 @@
 0x020ed7ac BreakableWall_Ctor  # factory type 0x0E1
 0x020ed804 BreakableWall_Dtor
 0x020ed840 BreakableWall_DeletingDtor
-0x020ead74 Obj0FE_Ctor  # factory type 0x0FE
-0x020eaef0 Obj0FE_Update  # vtable 0x020F00E4
-0x020ead90 Obj0FE_Dtor
-0x020ead9c Obj0FE_DeletingDtor
+0x020ead74 BossRaceHovercraft_Ctor  # factory type 0x0FE
+0x020eaef0 BossRaceHovercraft_Update  # vtable 0x020F00E4
+0x020ead90 BossRaceHovercraft_Dtor
+0x020ead9c BossRaceHovercraft_DeletingDtor
 0x020e60c8 BubblerBoss_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020e88fc WizpigBoss_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020e950c WizpigRocketBoss_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020eb748 TouchPathControl_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020ec940 TouchSteerControl_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020ea870 thunk_Obj156_OnRacerHit  # this-adjusting thunk (interface at +0xA4)
-0x020ee5ac Obj158_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020ea870 thunk_BubblerMine_OnRacerHit  # this-adjusting thunk (interface at +0xA4)
+0x020ee5ac SmokeyFireball_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020ef168 RocketExhaust_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020ed880 BreakableWall_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020ee048 IceBlock_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 # object draw methods (secondary +0x48 vtable slot 0, reached through a this-adjusting thunk)
-0x020ee9ec Obj158_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020eeaac thunk_Obj158_Draw  # this -= 0x48, then the draw method
-0x020ea264 Obj15C_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020ea2c4 thunk_Obj15C_Draw  # this -= 0x48, then the draw method
-0x020eb2f8 thunk_Obj0FE_Draw  # this -= 0x48, then the draw method
+0x020ee9ec SmokeyFireball_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020eeaac thunk_SmokeyFireball_Draw  # this -= 0x48, then the draw method
+0x020ea264 WizpigShockRing_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020ea2c4 thunk_WizpigShockRing_Draw  # this -= 0x48, then the draw method
+0x020eb2f8 thunk_BossRaceHovercraft_Draw  # this -= 0x48, then the draw method
 0x020edec0 BreakableWall_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x020edf84 thunk_BreakableWall_Draw  # this -= 0x48, then the draw method
 0x020ee504 IceBlock_Draw  # secondary (+0x48) vtable slot 0 via thunk
@@ -53,21 +53,21 @@
 0x020ec8d8 TouchSteerControl_Dtor
 0x020ec908 TouchSteerControl_DeletingDtor
 0x020ecb3c TouchSteerControl_Update
-0x020ee554 Obj158_Dtor
-0x020ee57c Obj158_DeletingDtor
-0x020ee6cc Obj158_Update
+0x020ee554 SmokeyFireball_Dtor
+0x020ee57c SmokeyFireball_DeletingDtor
+0x020ee6cc SmokeyFireball_Update
 0x020ef310 RocketExhaust_Update
 0x020ef6d4 RocketExhaust_Dtor
 0x020ef6fc RocketExhaust_DeletingDtor
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020eeac8 Obj15A_Init
-0x020eeb30 Obj15A_Update
-0x020eeec8 Obj15A_Dtor
-0x020eeedc Obj15A_DeletingDtor
-0x020eefa0 Obj0DB_Init
-0x020ef110 Obj0DB_Update
-0x020ef11c Obj0DB_Dtor
-0x020ef128 Obj0DB_DeletingDtor
+0x020eeac8 BubblerBubbleTrap_Init
+0x020eeb30 BubblerBubbleTrap_Update
+0x020eeec8 BubblerBubbleTrap_Dtor
+0x020eeedc BubblerBubbleTrap_DeletingDtor
+0x020eefa0 ElectricZone_Init
+0x020ef110 ElectricZone_Update
+0x020ef11c ElectricZone_Dtor
+0x020ef128 ElectricZone_DeletingDtor
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
 0x020e50b8 TrickyBoss_Dtor
 0x020e5130 TrickyBoss_DeletingDtor
@@ -81,13 +81,13 @@
 0x020e7cbc BlueyBoss_DeletingDtor
 0x020e7d10 BlueyBoss_Init
 0x020e817c BlueyBoss_Update
-0x020ea148 Obj15C_Init
-0x020ea194 Obj15C_Update
-0x020ea210 Obj15C_Dtor
-0x020ea238 Obj15C_DeletingDtor
-0x020ea3cc Obj156_Update
-0x020ea7b4 Obj156_Dtor
-0x020ea7c8 Obj156_DeletingDtor
+0x020ea148 WizpigShockRing_Init
+0x020ea194 WizpigShockRing_Update
+0x020ea210 WizpigShockRing_Dtor
+0x020ea238 WizpigShockRing_DeletingDtor
+0x020ea3cc BubblerMine_Update
+0x020ea7b4 BubblerMine_Dtor
+0x020ea7c8 BubblerMine_DeletingDtor
 0x020ecd44 NullTouchControl_Dtor
 0x020ecd50 NullTouchControl_DeletingDtor
 0x020ecd64 NullTouchControl_Init
@@ -111,15 +111,15 @@
 0x020e9f3c WizpigRocketBoss_State3
 0x020ea00c WizpigRocketBoss_State4
 0x020ea0a8 WizpigRocketBoss_State5
-0x020ea44c Obj156_Callback1
-0x020ea4ac Obj156_OnRacerHit  # (object, racer index): a racer touched the object
-0x020ea5dc Obj156_State1
-0x020ea5e0 Obj156_State2
-0x020ea740 Obj156_State3
-0x020ea800 thunk_Obj156_Callback1  # this-adjusting thunk (interface at +0xA4)
-0x020ea838 thunk_Obj156_Update
-0x020ead58 thunk_Obj0F7_Draw_3
-0x020eb69c thunk_Obj0F9_Draw_3
+0x020ea44c BubblerMine_Callback1
+0x020ea4ac BubblerMine_OnRacerHit  # (object, racer index): a racer touched the object
+0x020ea5dc BubblerMine_State1
+0x020ea5e0 BubblerMine_State2
+0x020ea740 BubblerMine_State3
+0x020ea800 thunk_BubblerMine_Callback1  # this-adjusting thunk (interface at +0xA4)
+0x020ea838 thunk_BubblerMine_Update
+0x020ead58 thunk_CarRacer_Draw_3
+0x020eb69c thunk_PlaneRacer_Draw_3
 0x020eb6b8 TouchPathControl_AddLinePoint
 0x020ec3ac TouchPathControl_State2
 0x020ec4fc TouchPathControl_State3
@@ -137,19 +137,19 @@
 0x020ee480 IceBlock_State4
 0x020ee48c IceBlock_State5
 0x020ee4fc IceBlock_State6
-0x020ee788 Obj158_State1
-0x020ee78c Obj158_State2
-0x020ee8f4 Obj158_State3
-0x020ee934 Obj158_State4
-0x020ee9cc Obj158_State5
-0x020eecf0 Obj15A_State1
-0x020eedc8 Obj15A_State2
-0x020eedcc Obj15A_State3
-0x020eee28 Obj15A_State4
-0x020eef4c thunk_Obj15A_Update
-0x020eef68 thunk_Obj15A_Init
-0x020ef000 Obj0DB_Callback1
-0x020ef118 Obj0DB_Draw
+0x020ee788 SmokeyFireball_State1
+0x020ee78c SmokeyFireball_StateFly
+0x020ee8f4 SmokeyFireball_State3
+0x020ee934 SmokeyFireball_State4
+0x020ee9cc SmokeyFireball_State5
+0x020eecf0 BubblerBubbleTrap_State1
+0x020eedc8 BubblerBubbleTrap_State2
+0x020eedcc BubblerBubbleTrap_State3
+0x020eee28 BubblerBubbleTrap_State4
+0x020eef4c thunk_BubblerBubbleTrap_Update
+0x020eef68 thunk_BubblerBubbleTrap_Init
+0x020ef000 ElectricZone_UpdateSound
+0x020ef118 ElectricZone_Draw
 0x020ef728 RocketExhaust_Callback1
 # thunks and address-taken handlers (tools/classnames.py)
 0x020e5c00 TrickyBoss_State2
@@ -166,31 +166,31 @@
 0x020e851c BlueyBoss_State8
 0x020e9cf8 WizpigRocketBoss_Callback1
 0x020e9d90 WizpigRocketBoss_State6
-0x020ef13c thunk_Obj0DB_Draw
+0x020ef13c thunk_ElectricZone_Draw
 0x020ef7dc thunk_RocketExhaust_Callback1
 #
-0x020ea88c Obj0FD_Ctor  # factory type 0x0FD
+0x020ea88c BossRaceCar_Ctor  # factory type 0x0FD
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020ea2e0 Obj156_Init
+0x020ea2e0 BubblerMine_Init
 # thunks and address-taken handlers (tools/classnames.py)
-0x020ea854 thunk_Obj156_Init
+0x020ea854 thunk_BubblerMine_Init
 #
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020ea8a8 Obj0FD_Dtor
-0x020ea8b4 Obj0FD_DeletingDtor
-0x020ea8c8 Obj0FD_Init
-0x020eacc8 Obj0FD_Update
-0x020eadb0 Obj0FE_Init
-0x020eb314 Obj0FF_Init
-0x020eb67c Obj0FF_Dtor
-0x020eb688 Obj0FF_DeletingDtor
-0x020ed0bc Obj0B2_Init
-0x020ed204 Obj0B2_Update
-0x020ed4a8 Obj0B2_Dtor
-0x020ed4e0 Obj0B2_DeletingDtor
+0x020ea8a8 BossRaceCar_Dtor
+0x020ea8b4 BossRaceCar_DeletingDtor
+0x020ea8c8 BossRaceCar_Init
+0x020eacc8 BossRaceCar_Update
+0x020eadb0 BossRaceHovercraft_Init
+0x020eb314 BossRacePlane_Init
+0x020eb67c BossRacePlane_Dtor
+0x020eb688 BossRacePlane_DeletingDtor
+0x020ed0bc BlueySnowball_Init
+0x020ed204 BlueySnowball_Update
+0x020ed4a8 BlueySnowball_Dtor
+0x020ed4e0 BlueySnowball_DeletingDtor
 # thunks and address-taken handlers (tools/classnames.py)
-0x020ed238 Obj0B2_State1
-0x020ed2a4 Obj0B2_State2
+0x020ed238 BlueySnowball_State1
+0x020ed2a4 BlueySnowball_State2
 #
 # class-specific virtual methods (tools/vtslots.py): Vfunc<vtable offset>
 0x020e2200 TouchSteerControl_Vfunc50
@@ -207,29 +207,29 @@
 0x020e8160 BlueyBoss_Vfunc54
 0x020e8e08 WizpigBoss_Vfunc14
 0x020e98ec WizpigRocketBoss_Vfunc14
-0x020ea190 Obj15C_Vfunc14
-0x020eacc0 Obj0FD_Vfunc14
-0x020ead08 Obj0FD_Vfunc1C
-0x020ead14 Obj0FE_Vfunc48
-0x020eb010 Obj0FE_Vfunc1C
+0x020ea190 WizpigShockRing_Vfunc14
+0x020eacc0 BossRaceCar_Vfunc14
+0x020ead08 BossRaceCar_Vfunc1C
+0x020ead14 BossRaceHovercraft_Vfunc48
+0x020eb010 BossRaceHovercraft_Vfunc1C
 0x020eb2d4 TouchSteerControl_Vfunc3C
-0x020eb56c Obj0FF_Vfunc14
-0x020eb638 Obj0FF_Vfunc1C
+0x020eb56c BossRacePlane_Vfunc14
+0x020eb638 BossRacePlane_Vfunc1C
 0x020ecde4 NullTouchControl_Vfunc4C
 0x020ecdec NullTouchControl_Vfunc48
 0x020ecdf0 NullTouchControl_Vfunc44
 0x020ecdf4 NullTouchControl_Vfunc40
-0x020ed198 Obj0B2_Vfunc44
-0x020ed200 Obj0B2_Vfunc14
-0x020ed520 Obj0B2_Vfunc18
+0x020ed198 BlueySnowball_Vfunc44
+0x020ed200 BlueySnowball_Vfunc14
+0x020ed520 BlueySnowball_Vfunc18
 0x020ed9c8 BreakableWall_Vfunc18
 0x020ed9d4 BreakableWall_Vfunc14
 0x020ee1c0 IceBlock_Vfunc40
 0x020ee25c IceBlock_Vfunc48
 0x020ee294 IceBlock_Vfunc44
 0x020ee2bc IceBlock_Vfunc14
-0x020ee6ec Obj158_Vfunc14
-0x020ef090 Obj0DB_Vfunc14
+0x020ee6ec SmokeyFireball_Vfunc14
+0x020ef090 ElectricZone_OnContact
 #
 # thunks and address-taken handlers (tools/classnames.py)
 0x020e5038 thunk_BossRacer_Draw
@@ -237,7 +237,7 @@
 0x020e6f90 BubblerBoss_State2
 0x020e9280 WizpigBoss_State2
 0x020e937c WizpigBoss_State3
-0x020eef14 thunk_Obj094_Vfunc14_2
+0x020eef14 thunk_TrackItem_Vfunc14_2
 #
 0x020e4d20 BossRacer_Ctor  # vtable 0x020EF910: base class of types 0xDE, 0xDF, 0xE2-0xE5
 0x020e4ddc BossRacer_Init
@@ -275,29 +275,29 @@
 0x020e9738 WizpigRocketBoss_Vfunc3C
 0x020e9860 WizpigRocketBoss_Vfunc40
 0x020e99b8 WizpigRocketBoss_Vfunc50
-0x020ea9fc Obj0FD_VfuncF4
-0x020ead0c Obj0FE_Vfunc78
-0x020ead10 Obj0FE_Vfunc74
-0x020ead18 Obj0FE_Vfunc44
-0x020ead2c Obj0FD_Vfunc40
-0x020ead38 Obj0FD_Vfunc9C
-0x020ead40 Obj0FD_Vfunc98
-0x020ead48 Obj0FD_Vfunc94
-0x020ead50 Obj0FD_Vfunc90
-0x020eae84 Obj0FE_VfuncF4
-0x020eb2d8 Obj0FE_Vfunc9C
-0x020eb2e0 Obj0FE_Vfunc98
-0x020eb2e8 Obj0FE_Vfunc94
-0x020eb2f0 Obj0FE_Vfunc90
-0x020eb3dc Obj0FF_VfuncF4
-0x020eb63c Obj0FF_Vfunc9C
-0x020eb644 Obj0FF_Vfunc98
-0x020eb64c Obj0FF_Vfunc94
-0x020eb654 Obj0FF_Vfunc90
-0x020eb65c Obj0FF_Vfunc78
-0x020eb660 Obj0FF_Vfunc74
-0x020eb664 Obj0FF_Vfunc104
-0x020eb670 Obj0FF_Vfunc100
+0x020ea9fc BossRaceCar_VfuncF4
+0x020ead0c BossRaceHovercraft_Vfunc78
+0x020ead10 BossRaceHovercraft_Vfunc74
+0x020ead18 BossRaceHovercraft_Vfunc44
+0x020ead2c BossRaceCar_Vfunc40
+0x020ead38 BossRaceCar_Vfunc9C
+0x020ead40 BossRaceCar_Vfunc98
+0x020ead48 BossRaceCar_Vfunc94
+0x020ead50 BossRaceCar_Vfunc90
+0x020eae84 BossRaceHovercraft_VfuncF4
+0x020eb2d8 BossRaceHovercraft_Vfunc9C
+0x020eb2e0 BossRaceHovercraft_Vfunc98
+0x020eb2e8 BossRaceHovercraft_Vfunc94
+0x020eb2f0 BossRaceHovercraft_Vfunc90
+0x020eb3dc BossRacePlane_VfuncF4
+0x020eb63c BossRacePlane_Vfunc9C
+0x020eb644 BossRacePlane_Vfunc98
+0x020eb64c BossRacePlane_Vfunc94
+0x020eb654 BossRacePlane_Vfunc90
+0x020eb65c BossRacePlane_Vfunc78
+0x020eb660 BossRacePlane_Vfunc74
+0x020eb664 BossRacePlane_Vfunc104
+0x020eb670 BossRacePlane_Vfunc100
 0x020eb960 TouchPathControl_Vfunc50
 0x020ec874 TouchPathControl_Vfunc4C
 0x020ec894 TouchPathControl_Vfunc3C
@@ -309,15 +309,15 @@
 0x020ecd2c TouchSteerControl_Vfunc48
 0x020ecd34 TouchSteerControl_Vfunc40
 0x020eda88 BreakableWall_Vfunc44
-0x020eec44 Obj15A_Vfunc3C
-0x020eee58 Obj15A_Vfunc5C
+0x020eec44 BubblerBubbleTrap_Vfunc3C
+0x020eee58 BubblerBubbleTrap_Pop
 #
 # thunks and address-taken handlers (tools/classnames.py)
-0x020eef84 thunk_Obj15A_Vfunc3C
+0x020eef84 thunk_BubblerBubbleTrap_Vfunc3C
 #
 # thunks and address-taken handlers (tools/classnames.py)
-0x020eeef8 thunk_Obj094_Draw_3
-0x020eef30 thunk_Obj094_Draw_4
+0x020eeef8 thunk_TrackItem_Draw_3
+0x020eef30 thunk_TrackItem_Draw_4
 #
 0x020e291c BossScene_ResetMinimap  # Minimap_Reset + Minimap_InitBackground on +0x67C (BossIntro_Update)
 0x020e2938 BossScene_BlackOutScreens  # (scene, main, sub): Fader_SetBrightness -16 on the main and/or sub screen
@@ -378,7 +378,7 @@
 0x020e5524 TrickyBoss_StoreFootPoint  # (obj, i, mtx): node translation -> +0x224 + i*0xC, y - 0.3 (probably feet)
 0x020e5564 TrickyBoss_StoreNodeCPoint  # (obj, mtx): node 0xC translation -> +0x254, y + 0.5
 0x020e559c TrickyBoss_SetAnimNodeCallback  # latest anim timer -> +0x210, AnimTrack_SetNodeCallback(TrickyBoss_AnimNodeCallback)
-0x020e55c4 TrickyBoss_EmitFootDust  # Obj118 +0x370 between points +0x224/+0x230: SetBrightness, Emit
+0x020e55c4 TrickyBoss_EmitFootDust  # SurfaceDust +0x370 between points +0x224/+0x230: SetBrightness, Emit
 0x020e5688 TrickyBoss_StopCarveSound  # stops sound +0x21C (SE_carve_01 from TrickyBoss_State3)
 0x020e56e4 TrickyBoss_PlayRandomHitVoice  # random SE_Tricky_Hit_02/03 (table 0x020EF9C8) -> +0x1DC; TrickyBoss_State2
 0x020e5734 TrickyBoss_SnapToGround  # World_ProbeGround from 3.0 above, y += +0x378, shade -> +0x1C8
@@ -390,7 +390,7 @@
 0x020e5fe0 BubblerBoss_AnimNodeCallback  # Bubbler: nodes 0xE/0xF -> BubblerBoss_StoreNodePoint 0/1
 0x020e6320 BubblerBoss_SetAnimNodeCallback  # latest anim timer -> +0x210, AnimTrack_SetNodeCallback(BubblerBoss_AnimNodeCallback)
 0x020e6348 BubblerBoss_StoreNodePoint  # (obj, i, mtx): +0x2C0 = 1, translation -> +0x2A8 + i*0xC (MTX_MultVec43 +0x190)
-0x020e6388 BubblerBoss_EmitObj114  # Obj114 +0x2A4 at random points between +0x2A8 and +0x2B4, Obj114_Emit
+0x020e6388 BubblerBoss_EmitObj114  # SkidDust +0x2A4 at random points between +0x2A8 and +0x2B4, SkidDust_Emit
 0x020e645c BubblerBoss_StopBubbleSound  # stops sound +0x214 (SE_bubbles from BubblerBoss_StateRun)
 0x020e64b8 BubblerBoss_PlayRandomHitVoice  # random SE_Blubber_Hit_02/03 (table 0x020EFAB8) -> +0x1DC; BubblerBoss_State1
 0x020e6508 BubblerBoss_SnapToGround  # World_ProbeGround from above, ground shade (BossRacer_UpdateGroundShade)
@@ -411,7 +411,7 @@
 0x020e7c2c SmokeyBoss_CheckFinished  # lap +0x1F0 == laps +0x208 + 1: idle state, +0x204 = 1; returns 1
 0x020e7c5c BlueyBoss_AnimNodeCallback  # Bluey: node 9 -> BlueyBoss_SetYawFromNode
 0x020e7f18 BlueyBoss_GetAnimSpeed  # 0.5 for race modes 0-2 (+0x20C)
-0x020e7f44 BlueyBoss_EmitObj118  # Obj118 +0x260 at Bluey's position: SetPosition, SetBrightness, Emit
+0x020e7f44 BlueyBoss_EmitObj118  # SurfaceDust +0x260 at Bluey's position: SetPosition, SetBrightness, Emit
 0x020e8018 BlueyBoss_PlayRandomHitVoice  # random SE_Wally_Hit_02/03 (table 0x020EFCA8) -> +0x1DC; BlueyBoss_State6
 0x020e8068 BlueyBoss_SetAnimNodeCallback  # AnimTrack_SetNodeCallback(BlueyBoss_AnimNodeCallback) on the latest anim timer
 0x020e8090 BlueyBoss_SetYawFromNode  # (obj, mtx): yaw +0x3C = 0xD0885 - atan2(m[0x2C], m[0x24])
@@ -422,7 +422,7 @@
 0x020e8830 WizpigBoss_AnimNodeCallback  # Wizpig: nodes 0xD/0x10 -> WizpigBoss_StoreNodePoint 0/1
 0x020e8afc WizpigBoss_SetAnimNodeCallback  # AnimTrack_SetNodeCallback(WizpigBoss_AnimNodeCallback) on the latest anim timer
 0x020e8b24 WizpigBoss_StoreNodePoint  # (obj, i, mtx): +0x27C = 1, translation -> +0x264 + i*0xC
-0x020e8b64 WizpigBoss_EmitObj118  # Obj118 +0x260 between node points +0x264/+0x270: SetBrightness, SetKind, Emit
+0x020e8b64 WizpigBoss_EmitObj118  # SurfaceDust +0x260 between node points +0x264/+0x270: SetBrightness, SetKind, Emit
 0x020e8cb4 WizpigBoss_PlayRandomHitVoice  # random SE_Wizpig_Hit_02/03 (table 0x020EFD58) -> +0x1DC; WizpigBoss_State2
 0x020e8d04 WizpigBoss_CheckJumpNode  # SplinePath_GetSegmentInfo on path +0x7C at dist +0xB0: next node type 0xBE, +0x14 == 1 -> SetupJump, 1
 0x020e8d50 WizpigBoss_SetupJump  # (this, node, seg): +0x290 = 0.5/(seg dist - +0xB0), start +0x294 / node target +0x2A0 on ground
@@ -440,24 +440,24 @@
 0x020e9cb4 WizpigRocketBoss_StateIdle  # vtable +0x34 state (Wizpig rocket boss): anim 0x13BA, mode +0x218 = 0, RocketExhaust_Stop on +0x2F8
 0x020e9e28 WizpigRocketBoss_StateRun  # vtable +0x38 state: anim 0x13B9, RocketExhaust_Start on +0x2F8, path dist +0xB0 += speed +0x1CC
 0x020ea10c WizpigRocketBoss_CheckFinished  # as WizpigBoss_CheckFinished: +0x1F0 == +0x208 + 1 -> RocketExhaust_Stop, StateIdle, +0x204 = 1
-0x020ea344 Obj156_InitCollider  # collider +0xAC type 0xE radius 0x666 at y + 0x4CD, mask groups 4/7/11, list 0x027E0BE4
-0x020ea4ec Obj156_Explode  # spawns Obj11A at its position, +0xD4 |= 1, Minimap_RemoveObject, State3; OnRacerHit/Update
-0x020ea538 Obj156_ExplodeWithSound  # SE_rock_explode, Obj156_Explode; Obj0FE_AIControl when the tapped object is type 0x157
-0x020ea554 Obj156_Launch  # (this, speed, angle): only in State1: velocity +0x100/+0x108 from sin/cos, +0x104 = 0.2, State2
-0x020ea748 Obj156_Draw  # DropShadow_Draw (radius 0x99A) then ModelObject_Draw when +0xF6 is set
-0x020ea7e4 thunk_Obj156_Draw  # this -= 0x48, then Obj156_Draw (secondary vtable slot 0)
-0x020ea81c thunk_Obj156_Draw_2  # this -= 0xA4 (TouchTrigger interface), then Obj156_Draw
-0x020ea900 Obj0FD_SteerToward  # (this, pos): yaw error vs heading +0x164 >= 5.0 -> steer flag +0x17B (left) or +0x17C (right)
-0x020ea970 Obj0FD_ResetSteerTarget  # target +0x1074/+0x107C = 1000.0 ahead along heading +0x164, copied to +0x1068/+0x1070
-0x020ea9b8 Obj0FD_SetSteerTarget  # (this, dx, dz): +0x1074/+0x107C = position + dir * 1000.0
+0x020ea344 BubblerMine_InitCollider  # collider +0xAC type 0xE radius 0x666 at y + 0x4CD, mask groups 4/7/11, list 0x027E0BE4
+0x020ea4ec BubblerMine_Explode  # spawns WeaponExplosion at its position, +0xD4 |= 1, Minimap_RemoveObject, State3; OnRacerHit/Update
+0x020ea538 BubblerMine_ExplodeWithSound  # SE_rock_explode, BubblerMine_Explode; BossRaceHovercraft_AIControl when the tapped object is type 0x157
+0x020ea554 BubblerMine_Launch  # (this, speed, angle): only in State1: velocity +0x100/+0x108 from sin/cos, +0x104 = 0.2, State2
+0x020ea748 BubblerMine_Draw  # DropShadow_Draw (radius 0x99A) then ModelObject_Draw when +0xF6 is set
+0x020ea7e4 thunk_BubblerMine_Draw  # this -= 0x48, then BubblerMine_Draw (secondary vtable slot 0)
+0x020ea81c thunk_BubblerMine_Draw_2  # this -= 0xA4 (TouchTrigger interface), then BubblerMine_Draw
+0x020ea900 BossRaceCar_SteerToward  # (this, pos): yaw error vs heading +0x164 >= 5.0 -> steer flag +0x17B (left) or +0x17C (right)
+0x020ea970 BossRaceCar_ResetSteerTarget  # target +0x1074/+0x107C = 1000.0 ahead along heading +0x164, copied to +0x1068/+0x1070
+0x020ea9b8 BossRaceCar_SetSteerTarget  # (this, dx, dz): +0x1074/+0x107C = position + dir * 1000.0
 0x020eacbc TouchSteerControl_Vfunc24  # returns 0; controller (TouchControl interface) slot 0x24 of TouchSteerControl and NullTouchControl
-0x020eadf0 Obj0FE_ResetSteerTarget  # target +0x910/+0x918 = 1000.0 ahead along heading +0x164, copied to +0x904..+0x90C
-0x020eae40 Obj0FE_SetSteerTarget  # (this, dx, dz): +0x910/+0x918 = position + dir * 1000.0
-0x020eaf38 Obj0FE_DecodeSteerButtons  # (this, held, pressed): accelerate +0x174 = 1; Left/Y, Right/A -> +0x17B/+0x17C (mirror swaps)
-0x020eafb0 Obj0FE_SteerToward  # (this, pos): yaw error >= 5.0 -> +0x17B/+0x17C; always sets accelerate +0x174
-0x020eb014 Obj0FE_AIControl  # driven by controller +0x880 (slot 0x28 path target, 0x24 go); taps 0x157 explode, 0x15A pop
-0x020eb394 Obj0FF_Autopilot  # control mode 2: AISteerToward(+0xD54) until byte +0x580, then 25-frame count +0xD80 -> vfunc 0x44
-0x020eb5fc Obj0FF_AttachObj159  # copy of Obj0F9_AttachObj159: spawns 0x159 at y + 0.2, its +0xF0 = racer, +0xD50 = 50; Obj158
+0x020eadf0 BossRaceHovercraft_ResetSteerTarget  # target +0x910/+0x918 = 1000.0 ahead along heading +0x164, copied to +0x904..+0x90C
+0x020eae40 BossRaceHovercraft_SetSteerTarget  # (this, dx, dz): +0x910/+0x918 = position + dir * 1000.0
+0x020eaf38 BossRaceHovercraft_DecodeSteerButtons  # (this, held, pressed): accelerate +0x174 = 1; Left/Y, Right/A -> +0x17B/+0x17C (mirror swaps)
+0x020eafb0 BossRaceHovercraft_SteerToward  # (this, pos): yaw error >= 5.0 -> +0x17B/+0x17C; always sets accelerate +0x174
+0x020eb014 BossRaceHovercraft_AIControl  # driven by controller +0x880 (slot 0x28 path target, 0x24 go); taps 0x157 explode, 0x15A pop
+0x020eb394 BossRacePlane_Autopilot  # control mode 2: AISteerToward(+0xD54) until byte +0x580, then 25-frame count +0xD80 -> vfunc 0x44
+0x020eb5fc BossRacePlane_AttachObj159  # copy of PlaneRacer_AttachObj159: spawns 0x159 at y + 0.2, its +0xF0 = racer, +0xD50 = 50; SmokeyFireball
 0x020eba1c TouchPathControl_ResetLastTouchPos  # s16 +0x330/+0x332 = -10 (no previous stylus point); TouchPathControl_State3 entry
 0x020eba2c TouchPathControl_RingIndexPrev  # (this, &index): index - 1, wraps to 79 (80-entry path point ring)
 0x020eba3c TouchPathControl_RingIndexNext  # (this, &index): index + 1, wraps to 0 at 80
@@ -482,7 +482,7 @@
 0x020ec2c8 TouchPathControl_StopScrapeSound  # stops handle +0x3C8
 0x020ec7e0 TouchPathControl_Vfunc28  # controller slot 0x28 (this, outA, outB, outFlag): once after +0x394: (+0x39C,+0x3A4), (+0x3A8,+0x3B0)
 0x020ec82c TouchPathControl_Vfunc30  # controller slot 0x30: returns and clears the tapped object +0x3B8 (TouchPathControl_FilterTappable)
-0x020ec83c TouchPathControl_Vfunc34  # controller slot 0x34: returns and clears +0x3BC (compared with the racer in Obj0FE_AIControl)
+0x020ec83c TouchPathControl_Vfunc34  # controller slot 0x34: returns and clears +0x3BC (compared with the racer in BossRaceHovercraft_AIControl)
 0x020ec84c TouchPathControl_Vfunc38  # controller slot 0x38 (this, &a, &b): a = +0x370, b = +0x374, returns and clears +0x3C0
 0x020ec8c4 TouchPathControl_Vfunc2C  # returns 0; controller slot 0x2C of TouchPathControl and NullTouchControl
 0x020ec8cc TouchPathControl_Vfunc20  # controller slot 0x20: byte +0x392 (set by holding the stylus on the button, TouchPathControl_State4)
@@ -510,24 +510,24 @@
 0x020ed038 BossProgressBar_SetMarkerPriorityA  # slot 6: empty
 0x020ed03c BossProgressBar_SetMarkerPriorityB  # slot 7 (bar, i): +0x18 = 2, SpriteList_SetSpriteOrder of its sprite
 0x020ed064 BossProgressBar_Update  # slot 8: marker progress +8 steps toward +0xC, sprites moved to BossProgressBar_GetMarkerPos
-0x020ed334 Obj0B2_RollAlongPath  # Obj0B2_State2: grows, rolls (MTX_RotX), path end or 2 taps -> Obj041 + SE_wall_debris
-0x020ed52c Obj0B2_UpdateRollSound  # SE_aval_01 (handle +0x348) while in earshot, else stopped
-0x020ed5ac Obj0B2_Grow  # scale +0x340 grows by 0x3D up to 4.0 (Object_SetScale), radii +0x2E4.. scaled from it
-0x020ed674 Obj0B2_UpdateYaw  # +0x3C (yaw) from Math_Atan2(+0x2CC, +0x2C4)
-0x020ed694 Obj0B2_InitPath  # SplinePath_InitById(+0x220, placement +0x1C id, 0x027E0BC0 placements, 10)
-0x020ed6b4 Obj0B2_GetPathTransform  # SplinePath_GetTransform(+0x220, +0x254, pos +0x20, +0x2C, matrix +0x2AC)
-0x020ed6d8 Obj0B2_Draw  # DropShadow_Draw, ModelInstance_DrawAnimated in a DL cache; secondary vtable slot 0 via thunk
-0x020ed790 thunk_Obj0B2_Draw  # this -= 0x48, then Obj0B2_Draw
+0x020ed334 BlueySnowball_RollAlongPath  # BlueySnowball_State2: grows, rolls (MTX_RotX), path end or 2 taps -> SnowBurst + SE_wall_debris
+0x020ed52c BlueySnowball_UpdateRollSound  # SE_aval_01 (handle +0x348) while in earshot, else stopped
+0x020ed5ac BlueySnowball_Grow  # scale +0x340 grows by 0x3D up to 4.0 (Object_SetScale), radii +0x2E4.. scaled from it
+0x020ed674 BlueySnowball_UpdateYaw  # +0x3C (yaw) from Math_Atan2(+0x2CC, +0x2C4)
+0x020ed694 BlueySnowball_InitPath  # SplinePath_InitById(+0x220, placement +0x1C id, 0x027E0BC0 placements, 10)
+0x020ed6b4 BlueySnowball_GetPathTransform  # SplinePath_GetTransform(+0x220, +0x254, pos +0x20, +0x2C, matrix +0x2AC)
+0x020ed6d8 BlueySnowball_Draw  # DropShadow_Draw, ModelInstance_DrawAnimated in a DL cache; secondary vtable slot 0 via thunk
+0x020ed790 thunk_BlueySnowball_Draw  # this -= 0x48, then BlueySnowball_Draw
 0x020eda1c BreakableWall_PlayBreakSound  # (this, loud): SE_wall_debris at full volume, or camera-attenuated
 0x020eda50 BreakableWall_SetTouchActive  # (this, on): Touch_AddTopArea / Touch_RemoveTopArea of +0x1B4, flag byte +0x1E0
 0x020edf54 BreakableWallCollider_Dispatch  # collider vtable 0x020F0580 (BreakableWall, IceBlock) slot 1: other->vtable[2](other, this)
 0x020edf64 BreakableWallCollider_CallOwnerVfunc14  # collider vtable 0x020F0580 slot 3: owner +0x40 -> object vfunc 0x14 (on hit)
 0x020edf70 BreakableWallCollider_CallOwnerVfunc10  # collider vtable 0x020F0580 slot 4: owner +0x40 -> vfunc 0x10(collider, other)
 0x020ee194 IceBlock_PlaySmashSound  # SE_ice_smash attenuated by camera distance; IceBlock_State5
-0x020ee63c Obj158_InitCollider  # Object_InitCollider (radius 0x4CD/0x333), mask groups, list 0x027E0BE4; Obj158_Init
-0x020ee764 Obj158_Launch  # (this, dir): velocity +0xAC = dir * -0.54, State2 (flying); called by SmokeyBoss (Smokey) code
-0x020eecb0 Obj15A_SetVelocity  # (this, speed, angle): +0x114/+0x11C from sin/cos, +0x118 = 0; BubblerBoss_State5
-0x020eee14 Obj15A_PopLoud  # +0x111 = 1 (unattenuated SE_bal_pop), then Obj15A_Vfunc5C (pop); Obj0FE_AIControl tap
+0x020ee63c SmokeyFireball_InitCollider  # Object_InitCollider (radius 0x4CD/0x333), mask groups, list 0x027E0BE4; SmokeyFireball_Init
+0x020ee764 SmokeyFireball_Launch  # (this, dir): velocity +0xAC = dir * -0.54, State2 (flying); called by SmokeyBoss (Smokey) code
+0x020eecb0 BubblerBubbleTrap_SetVelocity  # (this, speed, angle): +0x114/+0x11C from sin/cos, +0x118 = 0; BubblerBoss_State5
+0x020eee14 BubblerBubbleTrap_PopLoud  # +0x111 = 1 (unattenuated SE_bal_pop), then BubblerBubbleTrap_Pop (pop); BossRaceHovercraft_AIControl tap
 0x020ef158 RocketExhaust_InitParticles  # (this, max): ParticleSystem_InitParticles(this, 0x1BD, max); WizpigRocketBoss_Init
 0x020ef210 RocketExhaust_UpdateTransform  # (this, mtx): if active +0x148: +0xEC = mtx translated, scale 1.2 + 0.5 sin(+0x11C) flicker
 0x020ef288 RocketExhaust_UpdateSound  # while +0x150: SE_carve_01 loop (+0x14C) in earshot, pitch -0x500, volume flicker

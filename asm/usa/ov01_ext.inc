@@ -366,17 +366,17 @@
 	.thumb_set PathFinder_Build, 0x02021295
 	.thumb_set PathFinder_FindPath, 0x02021385
 	.thumb_set PathFinder_FreePath, 0x0202157d
-	.thumb_set Obj116_Init, 0x02026bc9
-	.thumb_set Obj116_Update, 0x02026c71
-	.thumb_set Obj116_Emit, 0x02026c9d
-	.thumb_set Obj116_InitParticle, 0x02026d39
-	.thumb_set Obj116_AgeParticle, 0x02026ea1
-	.thumb_set Obj116_Draw, 0x02026ee9
+	.thumb_set SparkStreaks_Init, 0x02026bc9
+	.thumb_set SparkStreaks_Update, 0x02026c71
+	.thumb_set SparkStreaks_Emit, 0x02026c9d
+	.thumb_set SparkStreaks_InitParticle, 0x02026d39
+	.thumb_set SparkStreaks_AgeParticle, 0x02026ea1
+	.thumb_set SparkStreaks_Draw, 0x02026ee9
 	.thumb_set TrailStrip_SetFade, 0x020270b9
 	.thumb_set TrailStrip_SetColor, 0x020270d1
 	.thumb_set TrailStrip_Break, 0x020270d5
 	.thumb_set TrailStrip_Draw, 0x02027161
-	.thumb_set Obj10A_SetVelocityXZ, 0x0202b729
+	.thumb_set HubCoin_SetVelocityXZ, 0x0202b729
 	.thumb_set RibbonTrail_Ctor2, 0x0202b981
 	.thumb_set RibbonTrail_AddPoint, 0x0202ba09
 	.thumb_set Racer_SetControlMode, 0x02034ad9
@@ -476,9 +476,9 @@
 	.thumb_set Scene_GetDef, 0x02041849
 	.thumb_set Character_DeclareAssets, 0x0204197d
 	.thumb_set AssetDeps_EmptyHook, 0x020428c5
-	.thumb_set Obj11D_EmitBurst, 0x02042951
-	.thumb_set Obj111_SetTarget, 0x02042bb5
-	.thumb_set Obj111_StartShrink, 0x02042bd5
+	.thumb_set SmokePuffBurst_EmitBurst, 0x02042951
+	.thumb_set ChallengeArrow_SetTarget, 0x02042bb5
+	.thumb_set ChallengeArrow_StartShrink, 0x02042bd5
 	.thumb_set PaintCanvas_Dtor, 0x02043409
 	.thumb_set PaintCanvas_Init, 0x02043425
 	.thumb_set PaintCanvas_CreateSprites, 0x020434dd
@@ -503,17 +503,17 @@
 	.thumb_set TrophyRace_GetCupTrackMask, 0x02046c29
 	.thumb_set LevelWorld_Ctor, 0x02048169
 	.thumb_set LevelWorld_UpdateTexScroll, 0x020482b5
-	.thumb_set Obj0EF_State1, 0x0204aba1
-	.thumb_set Obj0EF_State3, 0x0204ac7d
+	.thumb_set ExitButton_SlideIn, 0x0204aba1
+	.thumb_set ExitButton_SlideOut, 0x0204ac7d
 	.thumb_set RaceStartBoost_Init, 0x0204cc3d
 	.thumb_set RaceStartBoost_UpdateCountdown, 0x0204cc6d
 	.thumb_set RaceStartBoost_Apply, 0x0204ccc1
 	.thumb_set RaceStartBoost_UpdateAfterGo, 0x0204cd11
 	.thumb_set RaceStartBoost_Dtor, 0x0204cd91
-	.thumb_set Obj0F0_DtorBase, 0x0204d8ed
-	.thumb_set Obj0F0_ClearCanvas, 0x0204d9a5
-	.thumb_set Obj0F1_State1, 0x0204e861
-	.thumb_set Obj0F1_State3, 0x0204e8a5
+	.thumb_set StylusCanvas_DtorBase, 0x0204d8ed
+	.thumb_set StylusCanvas_ClearCanvas, 0x0204d9a5
+	.thumb_set MicPrompt_SlideIn, 0x0204e861
+	.thumb_set MicPrompt_SlideOut, 0x0204e8a5
 	.thumb_set PauseMenu_SetEnabled, 0x0204f39d
 	.thumb_set PauseMenu_SetEnabledGlobal, 0x02050605
 	.thumb_set PauseMenu_GetInstance, 0x0205061d

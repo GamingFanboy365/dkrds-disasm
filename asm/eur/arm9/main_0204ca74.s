@@ -3028,8 +3028,8 @@ IconEditor_IsModified: @ 0x0204e178
 	movs r0, #0
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start Obj0F0_CtorBase
-Obj0F0_CtorBase: @ 0x0204e1b8
+	thumb_func_start StylusCanvas_CtorBase
+StylusCanvas_CtorBase: @ 0x0204e1b8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -3046,8 +3046,8 @@ Obj0F0_CtorBase: @ 0x0204e1b8
 data_0204e1d8: @ 0x0204e1d8
 	.word data_0209b7b8
 
-	thumb_func_start Obj0F0_Ctor
-Obj0F0_Ctor: @ 0x0204e1dc
+	thumb_func_start StylusCanvas_Ctor
+StylusCanvas_Ctor: @ 0x0204e1dc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -3064,8 +3064,8 @@ Obj0F0_Ctor: @ 0x0204e1dc
 data_0204e1fc: @ 0x0204e1fc
 	.word data_0209b7b8
 
-	thumb_func_start Obj0F0_Dtor
-Obj0F0_Dtor: @ 0x0204e200
+	thumb_func_start StylusCanvas_Dtor
+StylusCanvas_Dtor: @ 0x0204e200
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0204e234 @ =0x0209b7b8
@@ -3090,8 +3090,8 @@ Obj0F0_Dtor: @ 0x0204e200
 data_0204e234: @ 0x0204e234
 	.word data_0209b7b8
 
-	thumb_func_start Obj0F0_DeletingDtor
-Obj0F0_DeletingDtor: @ 0x0204e238
+	thumb_func_start StylusCanvas_DeletingDtor
+StylusCanvas_DeletingDtor: @ 0x0204e238
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0204e274 @ =0x0209b7b8
@@ -3119,8 +3119,8 @@ Obj0F0_DeletingDtor: @ 0x0204e238
 data_0204e274: @ 0x0204e274
 	.word data_0209b7b8
 
-	thumb_func_start Obj0F0_DtorBase
-Obj0F0_DtorBase: @ 0x0204e278
+	thumb_func_start StylusCanvas_DtorBase
+StylusCanvas_DtorBase: @ 0x0204e278
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0204e2ac @ =0x0209b7b8
@@ -3145,8 +3145,8 @@ Obj0F0_DtorBase: @ 0x0204e278
 data_0204e2ac: @ 0x0204e2ac
 	.word data_0209b7b8
 
-	thumb_func_start Obj0F0_Init
-Obj0F0_Init: @ 0x0204e2b0
+	thumb_func_start StylusCanvas_Init
+StylusCanvas_Init: @ 0x0204e2b0
 	push {r4, lr}
 	sub sp, #8
 	movs r1, #0x80
@@ -3180,8 +3180,8 @@ Obj0F0_Init: @ 0x0204e2b0
 data_0204e2f0: @ 0x0204e2f0
 	.word 0x0000061e
 
-	thumb_func_start Obj0F0_Update
-Obj0F0_Update: @ 0x0204e2f4
+	thumb_func_start StylusCanvas_Update
+StylusCanvas_Update: @ 0x0204e2f4
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -3197,7 +3197,7 @@ Obj0F0_Update: @ 0x0204e2f4
 	cmp r0, #0
 	bne .L0204e31c
 	adds r0, r4, #0
-	bl Obj0F0_ClearCanvas
+	bl StylusCanvas_ClearCanvas
 .L0204e31c:
 	adds r0, r4, #0
 	adds r0, #0x54
@@ -3208,8 +3208,8 @@ Obj0F0_Update: @ 0x0204e2f4
 	add sp, #8
 	pop {r4, pc}
 
-	thumb_func_start Obj0F0_ClearCanvas
-Obj0F0_ClearCanvas: @ 0x0204e330
+	thumb_func_start StylusCanvas_ClearCanvas
+StylusCanvas_ClearCanvas: @ 0x0204e330
 	ldr r3, data_0204e338 @ =0x02043db1
 	adds r0, #0x54
 	movs r1, #0
@@ -5474,8 +5474,8 @@ NameEntry_SetLayout: @ 0x0204f3e4
 	pop {r3, r4}
 	bx lr
 
-	thumb_func_start Obj0F1_Ctor
-Obj0F1_Ctor: @ 0x0204f408
+	thumb_func_start MicPrompt_Ctor
+MicPrompt_Ctor: @ 0x0204f408
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -5493,8 +5493,8 @@ Obj0F1_Ctor: @ 0x0204f408
 data_0204f428: @ 0x0204f428
 	.word data_0209bc30
 
-	thumb_func_start Obj0F1_Dtor
-Obj0F1_Dtor: @ 0x0204f42c
+	thumb_func_start MicPrompt_Dtor
+MicPrompt_Dtor: @ 0x0204f42c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0204f450 @ =0x0209bc30
@@ -5513,8 +5513,8 @@ Obj0F1_Dtor: @ 0x0204f42c
 data_0204f450: @ 0x0204f450
 	.word data_0209bc30
 
-	thumb_func_start Obj0F1_DeletingDtor
-Obj0F1_DeletingDtor: @ 0x0204f454
+	thumb_func_start MicPrompt_DeletingDtor
+MicPrompt_DeletingDtor: @ 0x0204f454
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0204f480 @ =0x0209bc30
@@ -5536,8 +5536,8 @@ Obj0F1_DeletingDtor: @ 0x0204f454
 data_0204f480: @ 0x0204f480
 	.word data_0209bc30
 
-	thumb_func_start Obj0F1_Init
-Obj0F1_Init: @ 0x0204f484
+	thumb_func_start MicPrompt_Init
+MicPrompt_Init: @ 0x0204f484
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -5563,8 +5563,8 @@ data_0204f4b0: @ 0x0204f4b0
 data_0204f4b4: @ 0x0204f4b4
 	.word data_0209bc20
 
-	thumb_func_start Obj0F1_Update
-Obj0F1_Update: @ 0x0204f4b8
+	thumb_func_start MicPrompt_Update
+MicPrompt_Update: @ 0x0204f4b8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r3, r4, #0
@@ -5589,8 +5589,8 @@ Obj0F1_Update: @ 0x0204f4b8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0F1_State1
-Obj0F1_State1: @ 0x0204f4e4
+	thumb_func_start MicPrompt_SlideIn
+MicPrompt_SlideIn: @ 0x0204f4e4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #0x54]
@@ -5624,13 +5624,13 @@ data_0204f51c: @ 0x0204f51c
 data_0204f520: @ 0x0204f520
 	.word data_0209bc18
 
-	thumb_func_start Obj0F1_State2
-Obj0F1_State2: @ 0x0204f524
+	thumb_func_start MicPrompt_Idle
+MicPrompt_Idle: @ 0x0204f524
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0F1_State3
-Obj0F1_State3: @ 0x0204f528
+	thumb_func_start MicPrompt_SlideOut
+MicPrompt_SlideOut: @ 0x0204f528
 	push {r3, lr}
 	ldr r2, [r0, #0x54]
 	ldr r1, [r2, #0x34]

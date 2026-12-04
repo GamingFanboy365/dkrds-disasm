@@ -524,7 +524,7 @@ Racer_OnWallCrash: @ 0x0203c864
 	str r1, [r0]
 	ldr r0, [r5, r3]
 	adds r1, r4, #1
-	bl Obj116_Emit
+	bl SparkStreaks_Emit
 .L0203c9da:
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
@@ -690,7 +690,7 @@ Racer_OnWallScrape: @ 0x0203c9f4
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
 	adds r1, r2, #1
-	bl Obj116_Emit
+	bl SparkStreaks_Emit
 	ldr r6, [r4, #0x10]
 	bl Net_GetLocalPlayerId
 	cmp r6, r0
@@ -2615,8 +2615,8 @@ Racer_GetAiSpeedForRank: @ 0x0203d808
 data_0203d868: @ 0x0203d868
 	.word 0x027e0bdc
 
-	thumb_func_start Obj150_Ctor
-Obj150_Ctor: @ 0x0203d86c
+	thumb_func_start MinimapTargetMarker_Ctor
+MinimapTargetMarker_Ctor: @ 0x0203d86c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -2631,13 +2631,13 @@ Obj150_Ctor: @ 0x0203d86c
 data_0203d884: @ 0x0203d884
 	.word data_02099b10
 
-	thumb_func_start Obj150_Dtor
-Obj150_Dtor: @ 0x0203d888
+	thumb_func_start MinimapTargetMarker_Dtor
+MinimapTargetMarker_Dtor: @ 0x0203d888
 	push {r4, lr}
 	ldr r1, data_0203d8a0 @ =0x02099b10
 	adds r4, r0, #0
 	str r1, [r4]
-	bl Obj150_ClearTarget
+	bl MinimapTargetMarker_ClearTarget
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
@@ -2646,13 +2646,13 @@ Obj150_Dtor: @ 0x0203d888
 data_0203d8a0: @ 0x0203d8a0
 	.word data_02099b10
 
-	thumb_func_start Obj150_DeletingDtor
-Obj150_DeletingDtor: @ 0x0203d8a4
+	thumb_func_start MinimapTargetMarker_DeletingDtor
+MinimapTargetMarker_DeletingDtor: @ 0x0203d8a4
 	push {r4, lr}
 	ldr r1, data_0203d8c0 @ =0x02099b10
 	adds r4, r0, #0
 	str r1, [r4]
-	bl Obj150_ClearTarget
+	bl MinimapTargetMarker_ClearTarget
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
@@ -2662,13 +2662,13 @@ Obj150_DeletingDtor: @ 0x0203d8a4
 data_0203d8c0: @ 0x0203d8c0
 	.word data_02099b10
 
-	thumb_func_start Obj150_SetMinimapMode
-Obj150_SetMinimapMode: @ 0x0203d8c4
+	thumb_func_start MinimapTargetMarker_SetMinimapMode
+MinimapTargetMarker_SetMinimapMode: @ 0x0203d8c4
 	str r1, [r0, #0x48]
 	bx lr
 
-	thumb_func_start Obj150_SetTarget
-Obj150_SetTarget: @ 0x0203d8c8
+	thumb_func_start MinimapTargetMarker_SetTarget
+MinimapTargetMarker_SetTarget: @ 0x0203d8c8
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -2722,17 +2722,17 @@ Obj150_SetTarget: @ 0x0203d8c8
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj150_ClearTarget
-Obj150_ClearTarget: @ 0x0203d92c
+	thumb_func_start MinimapTargetMarker_ClearTarget
+MinimapTargetMarker_ClearTarget: @ 0x0203d92c
 	ldr r3, data_0203d934 @ =0x0203d8c9
 	movs r1, #0
 	bx r3
 	.byte 0xc0, 0x46
 data_0203d934: @ 0x0203d934
-	.word Obj150_SetTarget
+	.word MinimapTargetMarker_SetTarget
 
-	thumb_func_start Obj150_Update
-Obj150_Update: @ 0x0203d938
+	thumb_func_start MinimapTargetMarker_Update
+MinimapTargetMarker_Update: @ 0x0203d938
 	ldr r1, [r0, #0x4c]
 	cmp r1, #0
 	beq .L0203d94e
@@ -3684,8 +3684,8 @@ data_0203e1b4: @ 0x0203e1b4
 data_0203e1b8: @ 0x0203e1b8
 	.word 0x0003ffff
 
-	thumb_func_start Obj088_Init
-Obj088_Init: @ 0x0203e1bc
+	thumb_func_start Zipper_Init
+Zipper_Init: @ 0x0203e1bc
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -3870,13 +3870,13 @@ data_0203e320: @ 0x0203e320
 data_0203e324: @ 0x0203e324
 	.word 0x027e0bec
 
-	thumb_func_start Obj088_Update
-Obj088_Update: @ 0x0203e328
+	thumb_func_start Zipper_Update
+Zipper_Update: @ 0x0203e328
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj088_Dtor
-Obj088_Dtor: @ 0x0203e32c
+	thumb_func_start Zipper_Dtor
+Zipper_Dtor: @ 0x0203e32c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0203e354 @ =0x02099b50
@@ -3901,8 +3901,8 @@ data_0203e354: @ 0x0203e354
 data_0203e358: @ 0x0203e358
 	.word data_02099b7c
 
-	thumb_func_start Obj088_DeletingDtor
-Obj088_DeletingDtor: @ 0x0203e35c
+	thumb_func_start Zipper_DeletingDtor
+Zipper_DeletingDtor: @ 0x0203e35c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0203e388 @ =0x02099b50
@@ -3928,8 +3928,8 @@ data_0203e388: @ 0x0203e388
 data_0203e38c: @ 0x0203e38c
 	.word data_02099b7c
 
-	thumb_func_start Obj088_Draw
-Obj088_Draw: @ 0x0203e390
+	thumb_func_start Zipper_Draw
+Zipper_Draw: @ 0x0203e390
 	push {r3, r4, r5, lr}
 	sub sp, #0x48
 	adds r5, r0, #0
@@ -4048,8 +4048,8 @@ data_0203e488: @ 0x0203e488
 data_0203e48c: @ 0x0203e48c
 	.word 0x027e0bbc
 
-	thumb_func_start Obj088_Vfunc38
-Obj088_Vfunc38: @ 0x0203e490
+	thumb_func_start Zipper_GetBoostDirection
+Zipper_GetBoostDirection: @ 0x0203e490
 	adds r3, r0, #0
 	adds r3, #0xb4
 	adds r2, r1, #0
@@ -4063,8 +4063,8 @@ data_0203e4a0: @ 0x0203e4a0
 data_0203e4a4: @ 0x0203e4a4
 	.word 0xfffff000
 
-	thumb_func_start thunk_Obj088_Draw
-thunk_Obj088_Draw: @ 0x0203e4a8
+	thumb_func_start thunk_Zipper_Draw
+thunk_Zipper_Draw: @ 0x0203e4a8
 	push {r2}
 	ldr r2, data_0203e4bc @ =0xffffffb8
 	adds r0, r2, r0
@@ -4078,7 +4078,7 @@ thunk_Obj088_Draw: @ 0x0203e4a8
 data_0203e4bc: @ 0x0203e4bc
 	.word 0xffffffb8
 data_0203e4c0: @ 0x0203e4c0
-	.word Obj088_Draw
+	.word Zipper_Draw
 
 	thumb_func_start NitroStartUp
 NitroStartUp: @ 0x0203e4c4

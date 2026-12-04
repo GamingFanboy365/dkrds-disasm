@@ -2659,8 +2659,8 @@ ov01_data_020e37a4: @ 0x020e37a4
 ov01_data_020e37a8: @ 0x020e37a8
 	.word 0x0000071f
 
-	thumb_func_start Obj0C3_Init
-Obj0C3_Init: @ 0x020e37ac
+	thumb_func_start TajRaceCheckpoint_Init
+TajRaceCheckpoint_Init: @ 0x020e37ac
 	adds r1, r0, #0
 	movs r3, #0
 	adds r1, #0xac
@@ -2680,8 +2680,8 @@ Obj0C3_Init: @ 0x020e37ac
 ov01_data_020e37cc: @ 0x020e37cc
 	.word 0x020f71a0
 
-	thumb_func_start Obj0C3_Activate
-Obj0C3_Activate: @ 0x020e37d0
+	thumb_func_start TajRaceCheckpoint_Activate
+TajRaceCheckpoint_Activate: @ 0x020e37d0
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2725,8 +2725,8 @@ ov01_data_020e3824: @ 0x020e3824
 ov01_data_020e3828: @ 0x020e3828
 	.word 0x000012aa
 
-	thumb_func_start Obj0C3_Update
-Obj0C3_Update: @ 0x020e382c
+	thumb_func_start TajRaceCheckpoint_Update
+TajRaceCheckpoint_Update: @ 0x020e382c
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2851,8 +2851,8 @@ Obj0C3_Update: @ 0x020e382c
 ov01_data_020e3914: @ 0x020e3914
 	.word 0x000012aa
 
-	thumb_func_start Obj0C3_Dtor
-Obj0C3_Dtor: @ 0x020e3918
+	thumb_func_start TajRaceCheckpoint_Dtor
+TajRaceCheckpoint_Dtor: @ 0x020e3918
 	push {r4, lr}
 	ldr r1, ov01_data_020e3944 @ =0x020f5fd4
 	adds r4, r0, #0
@@ -2881,8 +2881,8 @@ ov01_data_020e3948: @ 0x020e3948
 ov01_data_020e394c: @ 0x020e394c
 	.word 0x020f71a0
 
-	thumb_func_start Obj0C3_DeletingDtor
-Obj0C3_DeletingDtor: @ 0x020e3950
+	thumb_func_start TajRaceCheckpoint_DeletingDtor
+TajRaceCheckpoint_DeletingDtor: @ 0x020e3950
 	push {r4, lr}
 	ldr r1, ov01_data_020e3984 @ =0x020f5fd4
 	adds r4, r0, #0
@@ -2914,8 +2914,8 @@ ov01_data_020e3988: @ 0x020e3988
 ov01_data_020e398c: @ 0x020e398c
 	.word 0x020f71a0
 
-	thumb_func_start Obj0C3_Draw
-Obj0C3_Draw: @ 0x020e3990
+	thumb_func_start TajRaceCheckpoint_Draw
+TajRaceCheckpoint_Draw: @ 0x020e3990
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r5, r0, #0
@@ -3004,8 +3004,8 @@ Obj0C3_Draw: @ 0x020e3990
 ov01_data_020e3a34: @ 0x020e3a34
 	.word ov01_data_020f5df4
 
-	thumb_func_start Obj0C3_IsActive
-Obj0C3_IsActive: @ 0x020e3a38
+	thumb_func_start TajRaceCheckpoint_IsActive
+TajRaceCheckpoint_IsActive: @ 0x020e3a38
 	adds r1, r0, #0
 	adds r1, #0xb0
 	ldr r1, [r1]
@@ -3048,8 +3048,8 @@ ov01_data_020e3a78: @ 0x020e3a78
 ov01_data_020e3a7c: @ 0x020e3a7c
 	.word Object_GetSegments
 
-	thumb_func_start thunk_Obj0C3_Draw
-thunk_Obj0C3_Draw: @ 0x020e3a80
+	thumb_func_start thunk_TajRaceCheckpoint_Draw
+thunk_TajRaceCheckpoint_Draw: @ 0x020e3a80
 	push {r2}
 	ldr r2, ov01_data_020e3a94 @ =0xffffffb8
 	adds r0, r2, r0
@@ -3063,10 +3063,10 @@ thunk_Obj0C3_Draw: @ 0x020e3a80
 ov01_data_020e3a94: @ 0x020e3a94
 	.word 0xffffffb8
 ov01_data_020e3a98: @ 0x020e3a98
-	.word Obj0C3_Draw
+	.word TajRaceCheckpoint_Draw
 
-	thumb_func_start Obj0D5_Init
-Obj0D5_Init: @ 0x020e3a9c
+	thumb_func_start WizpigHeadStatue_Init
+WizpigHeadStatue_Init: @ 0x020e3a9c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r1, #3
@@ -3185,8 +3185,8 @@ ov01_data_020e3b78: @ 0x020e3b78
 ov01_data_020e3b7c: @ 0x020e3b7c
 	.word 0x00001034
 
-	thumb_func_start Obj0D5_Update
-Obj0D5_Update: @ 0x020e3b80
+	thumb_func_start WizpigHeadStatue_Update
+WizpigHeadStatue_Update: @ 0x020e3b80
 	push {r3, lr}
 	adds r3, r0, #0
 	movs r0, #0x61
@@ -3201,8 +3201,8 @@ Obj0D5_Update: @ 0x020e3b80
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0D5_Draw
-Obj0D5_Draw: @ 0x020e3b9c
+	thumb_func_start WizpigHeadStatue_Draw
+WizpigHeadStatue_Draw: @ 0x020e3b9c
 	push {r4, lr}
 	sub sp, #8
 	movs r2, #0x55
@@ -3222,8 +3222,8 @@ Obj0D5_Draw: @ 0x020e3b9c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj0D5_Dtor
-Obj0D5_Dtor: @ 0x020e3bc0
+	thumb_func_start WizpigHeadStatue_Dtor
+WizpigHeadStatue_Dtor: @ 0x020e3bc0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020e3be0 @ =0x020f6014
@@ -3243,8 +3243,8 @@ ov01_data_020e3be0: @ 0x020e3be0
 ov01_data_020e3be4: @ 0x020e3be4
 	.word ov01_data_020f6040
 
-	thumb_func_start Obj0D5_DeletingDtor
-Obj0D5_DeletingDtor: @ 0x020e3be8
+	thumb_func_start WizpigHeadStatue_DeletingDtor
+WizpigHeadStatue_DeletingDtor: @ 0x020e3be8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020e3c10 @ =0x020f6014
@@ -3267,8 +3267,8 @@ ov01_data_020e3c10: @ 0x020e3c10
 ov01_data_020e3c14: @ 0x020e3c14
 	.word ov01_data_020f6040
 
-	thumb_func_start thunk_Obj0D5_Draw
-thunk_Obj0D5_Draw: @ 0x020e3c18
+	thumb_func_start thunk_WizpigHeadStatue_Draw
+thunk_WizpigHeadStatue_Draw: @ 0x020e3c18
 	push {r2}
 	ldr r2, ov01_data_020e3c2c @ =0xffffffb8
 	adds r0, r2, r0
@@ -3282,7 +3282,7 @@ thunk_Obj0D5_Draw: @ 0x020e3c18
 ov01_data_020e3c2c: @ 0x020e3c2c
 	.word 0xffffffb8
 ov01_data_020e3c30: @ 0x020e3c30
-	.word Obj0D5_Draw
+	.word WizpigHeadStatue_Draw
 
 	thumb_func_start HubDoor_Ctor
 HubDoor_Ctor: @ 0x020e3c34
@@ -7716,8 +7716,8 @@ MessageZoneTrigger_DeletingDtor: @ 0x020e5d94
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj119_Init
-Obj119_Init: @ 0x020e5da8
+	thumb_func_start TeleportSparkles_Init
+TeleportSparkles_Init: @ 0x020e5da8
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7782,8 +7782,8 @@ ov01_data_020e5e2c: @ 0x020e5e2c
 ov01_data_020e5e30: @ 0x020e5e30
 	.word 0x00007ed6
 
-	thumb_func_start Obj119_Update
-Obj119_Update: @ 0x020e5e34
+	thumb_func_start TeleportSparkles_Update
+TeleportSparkles_Update: @ 0x020e5e34
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -7815,8 +7815,8 @@ Obj119_Update: @ 0x020e5e34
 .Lov01_020e5e6e:
 	pop {r4, pc}
 
-	thumb_func_start Obj119_InitParticle
-Obj119_InitParticle: @ 0x020e5e70
+	thumb_func_start TeleportSparkles_InitParticle
+TeleportSparkles_InitParticle: @ 0x020e5e70
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	ldr r2, ov01_data_020e5ec0 @ =0x00000666
@@ -7861,8 +7861,8 @@ ov01_data_020e5ec4: @ 0x020e5ec4
 ov01_data_020e5ec8: @ 0x020e5ec8
 	.word 0x027e0c10
 
-	thumb_func_start Obj119_UpdateParticle
-Obj119_UpdateParticle: @ 0x020e5ecc
+	thumb_func_start TeleportSparkles_UpdateParticle
+TeleportSparkles_UpdateParticle: @ 0x020e5ecc
 	push {r4, r5, r6, lr}
 	movs r2, #0x28
 	adds r5, r0, #0
@@ -7905,16 +7905,16 @@ Obj119_UpdateParticle: @ 0x020e5ecc
 ov01_data_020e5f20: @ 0x020e5f20
 	.word 0x027e0c10
 
-	thumb_func_start Obj119_Dtor
-Obj119_Dtor: @ 0x020e5f24
+	thumb_func_start TeleportSparkles_Dtor
+TeleportSparkles_Dtor: @ 0x020e5f24
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj119_DeletingDtor
-Obj119_DeletingDtor: @ 0x020e5f30
+	thumb_func_start TeleportSparkles_DeletingDtor
+TeleportSparkles_DeletingDtor: @ 0x020e5f30
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ParticleSystem_DtorBase
@@ -7941,8 +7941,8 @@ ov01_data_020e5f58: @ 0x020e5f58
 ov01_data_020e5f5c: @ 0x020e5f5c
 	.word ParticleSystem_Draw
 
-	thumb_func_start Obj0BF_Dtor
-Obj0BF_Dtor: @ 0x020e5f60
+	thumb_func_start SlidingIceBlock_Dtor
+SlidingIceBlock_Dtor: @ 0x020e5f60
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020e5fb8 @ =0x020f62a4
@@ -7989,8 +7989,8 @@ ov01_data_020e5fc0: @ 0x020e5fc0
 ov01_data_020e5fc4: @ 0x020e5fc4
 	.word 0x027e0c48
 
-	thumb_func_start Obj0BF_DeletingDtor
-Obj0BF_DeletingDtor: @ 0x020e5fc8
+	thumb_func_start SlidingIceBlock_DeletingDtor
+SlidingIceBlock_DeletingDtor: @ 0x020e5fc8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020e6024 @ =0x020f62a4
@@ -8038,8 +8038,8 @@ ov01_data_020e602c: @ 0x020e602c
 ov01_data_020e6030: @ 0x020e6030
 	.word 0x027e0c48
 
-	thumb_func_start Obj0BF_Init
-Obj0BF_Init: @ 0x020e6034
+	thumb_func_start SlidingIceBlock_Init
+SlidingIceBlock_Init: @ 0x020e6034
 	push {r4, lr}
 	sub sp, #8
 	movs r2, #6
@@ -8216,14 +8216,14 @@ ov01_data_020e61a8: @ 0x020e61a8
 ov01_data_020e61ac: @ 0x020e61ac
 	.word ov01_data_020f628c
 
-	thumb_func_start Obj0BF_UpdateSlideSound
-Obj0BF_UpdateSlideSound: @ 0x020e61b0
+	thumb_func_start SlidingIceBlock_UpdateSlideSound
+SlidingIceBlock_UpdateSlideSound: @ 0x020e61b0
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r0, #0
 	cmp r4, #0
 	bgt .Lov01_020e61c0
-	bl Obj0BF_StopSlideSound
+	bl SlidingIceBlock_StopSlideSound
 	pop {r3, r4, r5, pc}
 .Lov01_020e61c0:
 	movs r0, #0x9e

@@ -33,41 +33,41 @@
 0x020e22c0 EsrbScene_Shutdown
 0x020f6724 TrackEditorScene_OnVBlank
 0x020fcc4c FrontEndScene_Update
-0x020ea734 Obj142_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020ea540 Obj13A_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020eb498 Obj13C_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020eb784 Obj13D_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020eb9c8 Obj13E_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020ea7bc Obj00B_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020ea8e8 Obj0C0_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020ea734 ResultsTrophy_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020ea540 TrackEditorTT_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020eb498 PreviewCar_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020eb784 PreviewHovercraft_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020eb9c8 PreviewPlane_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020ea7bc FrontEndBackdrop_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020ea8e8 FrontEndKart_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020fe268 SelectCharacterModel_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 # object draw methods (secondary +0x48 vtable slot 0, reached through a this-adjusting thunk)
-0x020eac00 Obj00B_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020eac8c thunk_Obj00B_Draw  # this -= 0x48, then the draw method
-0x020eaca8 thunk_Obj0C0_Draw  # this -= 0x48, then the draw method
+0x020eac00 FrontEndBackdrop_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020eac8c thunk_FrontEndBackdrop_Draw  # this -= 0x48, then the draw method
+0x020eaca8 thunk_FrontEndKart_Draw  # this -= 0x48, then the draw method
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020ea488 Obj12C_Init
-0x020ea4f8 Obj12C_Update
-0x020ea520 Obj12C_Dtor
-0x020ea52c Obj12C_DeletingDtor
-0x020ea5d0 Obj13A_Update
-0x020ea654 Obj13A_Dtor
-0x020ea67c Obj13A_DeletingDtor
-0x020ea6e0 Obj142_Dtor
-0x020ea708 Obj142_DeletingDtor
-0x020ea7b0 Obj142_Update
-0x020ea7cc Obj00B_Update
-0x020ea7dc Obj00B_Dtor
-0x020ea804 Obj00B_DeletingDtor
-0x020ea974 Obj0C0_Update
-0x020eab88 Obj0C0_Dtor
-0x020eabb0 Obj0C0_DeletingDtor
-0x020eb7b0 Obj13D_Update
-0x020eb958 Obj13D_Dtor
-0x020eb97c Obj13D_DeletingDtor
-0x020eba40 Obj13E_Update
-0x020ebc04 Obj13E_Dtor
-0x020ebc44 Obj13E_DeletingDtor
+0x020ea488 FrontEndLogo_Init
+0x020ea4f8 FrontEndLogo_Update
+0x020ea520 FrontEndLogo_Dtor
+0x020ea52c FrontEndLogo_DeletingDtor
+0x020ea5d0 TrackEditorTT_Update
+0x020ea654 TrackEditorTT_Dtor
+0x020ea67c TrackEditorTT_DeletingDtor
+0x020ea6e0 ResultsTrophy_Dtor
+0x020ea708 ResultsTrophy_DeletingDtor
+0x020ea7b0 ResultsTrophy_Update
+0x020ea7cc FrontEndBackdrop_Update
+0x020ea7dc FrontEndBackdrop_Dtor
+0x020ea804 FrontEndBackdrop_DeletingDtor
+0x020ea974 FrontEndKart_Update
+0x020eab88 FrontEndKart_Dtor
+0x020eabb0 FrontEndKart_DeletingDtor
+0x020eb7b0 PreviewHovercraft_Update
+0x020eb958 PreviewHovercraft_Dtor
+0x020eb97c PreviewHovercraft_DeletingDtor
+0x020eba40 PreviewPlane_Update
+0x020ebc04 PreviewPlane_Dtor
+0x020ebc44 PreviewPlane_DeletingDtor
 0x020e2350 EsrbScene_SetupDisplay
 0x020e22dc EsrbScene_Load
 0x020f2b0c MultiplayerMenuScene_SetupDisplay
@@ -83,8 +83,8 @@
 0x020ff0bc TrackEditorScene_StaticInit  # registers the scene descriptor
 0x020ff2e8 FrontEndScene_StaticInit  # registers the scene descriptor
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020eb574 Obj13C_Dtor
-0x020eb5bc Obj13C_DeletingDtor
+0x020eb574 PreviewCar_Dtor
+0x020eb5bc PreviewCar_DeletingDtor
 0x020f08ac FrontEndPage_Dtor  # page vtable: Dtor, DeletingDtor, Start(page, scene), Update, Shutdown, SetupDisplay
 0x020f08c8 FrontEndPage_DeletingDtor
 0x020f08ec FrontEndPage_DtorBase  # non-virtual copy of the destructor, called by the subclasses
@@ -313,8 +313,8 @@
 0x020ff0f0 WifiStates_StaticInit  # sets the vtables of the static Wi-Fi menu states and registers their destructors
 # thunks and address-taken handlers (tools/classnames.py)
 0x020ea6a8 thunk_Object_GetSegments_4
-0x020ea830 Obj0C0_Callback1
-0x020eb7d4 Obj13D_Callback1
+0x020ea830 FrontEndKart_Callback1
+0x020eb7d4 PreviewHovercraft_SetVehicleLook
 0x020ece84 MpJoinPage_Callback1
 0x020ececc MpJoinPage_Callback2
 0x020ecf78 MpJoinPage_Callback3
@@ -465,37 +465,37 @@
 0x020ea360 ResultsScene_Callback1
 #
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020eb02c Obj13B_Init
-0x020eb0a4 Obj13B_Update
-0x020ebcc8 Obj13B_Dtor
-0x020ebcd4 Obj13B_DeletingDtor
+0x020eb02c WishesTaj_Init
+0x020eb0a4 WishesTaj_Update
+0x020ebcc8 WishesTaj_Dtor
+0x020ebcd4 WishesTaj_DeletingDtor
 # thunks and address-taken handlers (tools/classnames.py)
 0x020ea6c4 thunk_AnimObject_DrawTransformed_2
 #
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020eacc4 Obj13BBase_Dtor
-0x020ead00 Obj13BBase_DeletingDtor
-0x020ead44 Obj13BBase_DtorBase
-0x020ead80 Obj13BBase_Init
-0x020eadbc Obj13BBase_Update
-0x020eb130 Obj13CBase_Init
-0x020eb1e4 Obj13CBase_Update
-0x020eb3a4 Obj13CBase_Dtor
-0x020eb3f4 Obj13CBase_DeletingDtor
-0x020eb448 Obj13CBase_DtorBase
+0x020eacc4 MenuActor_Dtor
+0x020ead00 MenuActor_DeletingDtor
+0x020ead44 MenuActor_DtorBase
+0x020ead80 MenuActor_Init
+0x020eadbc MenuActor_Update
+0x020eb130 PreviewVehicle_Init
+0x020eb1e4 PreviewVehicle_Update
+0x020eb3a4 PreviewVehicle_Dtor
+0x020eb3f4 PreviewVehicle_DeletingDtor
+0x020eb448 PreviewVehicle_DtorBase
 # thunks and address-taken handlers (tools/classnames.py)
-0x020eb014 Obj13BBase_Callback1
+0x020eb014 MenuActor_Callback1
 #
 # class-specific virtual methods (tools/vtslots.py): Vfunc<vtable offset>
-0x020eaf60 Obj13BBase_Vfunc40
-0x020eaf9c Obj13BBase_Vfunc44
-0x020eafa0 Obj13BBase_Vfunc48
-0x020eb164 Obj13CBase_Vfunc50
-0x020eb25c Obj13CBase_Vfunc3C
-0x020eb2f8 Obj13CBase_Vfunc54
-0x020eb650 Obj13C_Vfunc3C
-0x020eb7ec Obj13D_Vfunc3C
-0x020eba60 Obj13E_Vfunc3C
+0x020eaf60 MenuActor_StateMoveIn
+0x020eaf9c MenuActor_StateIdle
+0x020eafa0 MenuActor_StateMoveOut
+0x020eb164 PreviewVehicle_LoadModel
+0x020eb25c PreviewVehicle_Draw
+0x020eb2f8 PreviewVehicle_Vfunc54
+0x020eb650 PreviewCar_Draw
+0x020eb7ec PreviewHovercraft_Draw
+0x020eba60 PreviewPlane_Draw
 #
 0x020f25ac FrontEndScene_MpOptionsToggleValue  # cursor +0x60C 0/1/2 -> flips byte 0x020D1250 +0xC / +0xD / +0xF (on/off options)
 0x020f2d00 TrackLayout_GetPieceTypeAt  # (prev cell, cell, next cell): GetPieceType(dir cell->next, dir cell->prev); TrackEditorScene_PreUpdate
@@ -620,26 +620,26 @@
 0x020ea36c ResultsOptionList_Remove  # (list, node): unlink (+0 prev, +4 next), head/tail, count +8 --
 0x020ea3b0 ResultsMarkerList_Remove  # (list, node): unlink (+0 prev, +4 next), head/tail, count +8 --
 0x020ea47c ResultsOptionList_Ctor  # head, tail, count = 0 (ResultsScene_Create: lists +0x6A0, +0x6AC)
-0x020ea4e4 Obj12C_SlideIn  # target x +0x4C = 130 (Obj12C_Update lerps x toward it); FrontEndScene_UpdateFade
-0x020ea4ec Obj12C_SlideOut  # target x +0x4C = -72 (off screen); FrontEndScene_UpdateFade
-0x020ea788 Obj142_SetModel  # (this, asset): ModelInstance_InitFromAsset(+0x78); ResultsScene_CreateRows (model id +0x67C)
-0x020ea794 Obj142_SetRelativeScale  # (this, fx): Object_SetScale(FX_Mul(fx, base scale +0x2C)) on all axes
-0x020ea958 Obj0C0_SetIntro  # (this, play): mode +0x188 = 1 (intro anim 0x601, then 2) or 2, then Update; FrontEndScene_Load
-0x020eabdc Obj0C0_Nop  # empty; FrontEndScene_Load passes Obj0C0 +0x534 and a byte of table 0x020FEBDC
-0x020eabe0 Obj0C0_IsIntroDone  # mode +0x188 == 2 or AnimPlayer +0x9C finished; FrontEndScene_MainUpdate
-0x020eae10 Obj13BBase_UpdateMessageBox  # outside state 0x020FFE84 with +0x190 set: spawns MessageBox box +0x188, text +0x18C
-0x020eaf24 Obj13BBase_SetMessageEnabled  # (this, on): +0x190 = on; off destroys the MessageBox message box +0x188
-0x020eb4c8 Obj13C_LoadTextures  # asset 0x501 into textures +0x2A0/+0x2AC/+0x2B8/+0x2C4, 4 attach points (table 0x020FEA34)
-0x020eb608 Obj13C_DtorBase  # unreferenced copy of Obj13C_Dtor (frees the 4 textures, Obj13CBase_DtorBase)
-0x020eb678 Obj13C_DrawBillboards  # 4 Billboard3D_Draw at the attach points +0x2D0.., sizes 0x51F/0x452, angle from camera
-0x020eb814 Obj13D_LoadTexture  # +0x2A0 = asset 0x1108/0x1109/0x110A for +0x290 = 5/6/7, else 0xD62
-0x020eb894 Obj13D_FreeTexture  # Texture_FreeVram(+0x2A0)
-0x020eb8a4 Obj13D_DrawBillboard  # camera-facing quad (PartBillboard) at attach point 6, texture +0x2A0
-0x020eb9a4 Obj13D_DtorBase  # unreferenced copy of Obj13D_Dtor (Obj13D_FreeTexture, Obj13CBase_DtorBase)
-0x020eb9f4 Obj13E_LoadTextures  # +0x2A0 = asset 0xDF4, +0x2AC/+0x2B8 = asset 0x501
-0x020eba90 Obj13E_DrawBillboard  # camera-facing quad at attach point 2, texture +0x2A0 frame +0x2C4
-0x020ebb34 Obj13E_DrawSideBillboards  # 2 camera-facing quads (textures +0x2AC/+0x2B8) at attach points from 0x020FEA24
-0x020ebc88 Obj13E_DtorBase  # unreferenced copy of Obj13E_Dtor (frees textures, Obj13CBase_DtorBase)
+0x020ea4e4 FrontEndLogo_SlideIn  # target x +0x4C = 130 (FrontEndLogo_Update lerps x toward it); FrontEndScene_UpdateFade
+0x020ea4ec FrontEndLogo_SlideOut  # target x +0x4C = -72 (off screen); FrontEndScene_UpdateFade
+0x020ea788 ResultsTrophy_SetModel  # (this, asset): ModelInstance_InitFromAsset(+0x78); ResultsScene_CreateRows (model id +0x67C)
+0x020ea794 ResultsTrophy_SetRelativeScale  # (this, fx): Object_SetScale(FX_Mul(fx, base scale +0x2C)) on all axes
+0x020ea958 FrontEndKart_SetIntro  # (this, play): mode +0x188 = 1 (intro anim 0x601, then 2) or 2, then Update; FrontEndScene_Load
+0x020eabdc FrontEndKart_Nop  # empty; FrontEndScene_Load passes FrontEndKart +0x534 and a byte of table 0x020FEBDC
+0x020eabe0 FrontEndKart_IsIntroDone  # mode +0x188 == 2 or AnimPlayer +0x9C finished; FrontEndScene_MainUpdate
+0x020eae10 MenuActor_UpdateMessageBox  # outside state 0x020FFE84 with +0x190 set: spawns MessageBox box +0x188, text +0x18C
+0x020eaf24 MenuActor_SetMessageEnabled  # (this, on): +0x190 = on; off destroys the MessageBox message box +0x188
+0x020eb4c8 PreviewCar_LoadTextures  # asset 0x501 into textures +0x2A0/+0x2AC/+0x2B8/+0x2C4, 4 attach points (table 0x020FEA34)
+0x020eb608 PreviewCar_DtorBase  # unreferenced copy of PreviewCar_Dtor (frees the 4 textures, PreviewVehicle_DtorBase)
+0x020eb678 PreviewCar_DrawBillboards  # 4 Billboard3D_Draw at the attach points +0x2D0.., sizes 0x51F/0x452, angle from camera
+0x020eb814 PreviewHovercraft_LoadTexture  # +0x2A0 = asset 0x1108/0x1109/0x110A for +0x290 = 5/6/7, else 0xD62
+0x020eb894 PreviewHovercraft_FreeTexture  # Texture_FreeVram(+0x2A0)
+0x020eb8a4 PreviewHovercraft_DrawBillboard  # camera-facing quad (PartBillboard) at attach point 6, texture +0x2A0
+0x020eb9a4 PreviewHovercraft_DtorBase  # unreferenced copy of PreviewHovercraft_Dtor (PreviewHovercraft_FreeTexture, PreviewVehicle_DtorBase)
+0x020eb9f4 PreviewPlane_LoadTextures  # +0x2A0 = asset 0xDF4, +0x2AC/+0x2B8 = asset 0x501
+0x020eba90 PreviewPlane_DrawBillboard  # camera-facing quad at attach point 2, texture +0x2A0 frame +0x2C4
+0x020ebb34 PreviewPlane_DrawSideBillboards  # 2 camera-facing quads (textures +0x2AC/+0x2B8) at attach points from 0x020FEA24
+0x020ebc88 PreviewPlane_DtorBase  # unreferenced copy of PreviewPlane_Dtor (frees textures, PreviewVehicle_DtorBase)
 0x020ecbbc RaceOptions_Copy  # (dst, src): copies 4 bytes; the race options 0x020D19EC from a host/link message
 0x020ecbd0 NetMsg_SetHeader  # (pkt, type, flag): byte 0 = type | 0x40 | (flag ? 0x80 : 0)
 0x020ecbe8 MpJoinPage_UpdateCursor  # skips empty host slots +0x4920, cursor icon +0x4934 at row +0x490C (37 px rows)
@@ -677,4 +677,4 @@
 0x020f06ac LobbySync_SetOffsetY  # (this, y): +0x28 = y, LobbyPlayerList_SetOffsetY on the 8 entries
 0x020f118c FrontEndPage_SetBackgroundPanels  # (page, a, b, c, d): BG panels (index*0xC0 scroll), DISPCNT BGs, lobby list y 0/0x10/0x28
 0x020f13a8 FrontEndPage_IsLinkLost  # host without players (0x020D0C40 = 4), client without host or idle (= 3) -> 1
-0x020eaf48 Obj13BBase_EnterState44  # unreferenced: +0x20 = +0x194, Object_SetState(this, Vfunc44 state 0x020FFE74)
+0x020eaf48 MenuActor_EnterState44  # unreferenced: +0x20 = +0x194, Object_SetState(this, Vfunc44 state 0x020FFE74)

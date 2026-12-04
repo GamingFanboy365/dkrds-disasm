@@ -1873,7 +1873,7 @@ Racer_Vfunc84: @ 0x020350b4
 	movs r0, #9
 	lsls r0, r0, #6
 	ldr r0, [r5, r0]
-	bl Obj117_AllocParticles
+	bl BoostFlame_AllocParticles
 	movs r0, #0x8f
 	movs r1, #0
 	lsls r0, r0, #2
@@ -2495,7 +2495,7 @@ Racer_FireMissile: @ 0x020354c0
 	adds r0, r6, #0
 	bl SeekerMissile_SetField148
 	adds r0, r6, #0
-	bl Obj144Base_SetSegmentFromOwner
+	bl TrackSeekerMissile_SetSegmentFromOwner
 	ldr r0, data_0203569c @ =0x0000013b
 	strb r5, [r6, r0]
 .L02035620:
@@ -3181,7 +3181,7 @@ Racer_UseMagnet: @ 0x02035a9c
 	ldr r1, data_02035bc8 @ =0x00000804
 	movs r2, #0
 	strh r2, [r4, r1]
-	bl Obj144Base_SetSegmentFromOwner
+	bl TrackSeekerMissile_SetSegmentFromOwner
 	ldr r5, [r4, #0x10]
 	bl Net_GetLocalPlayerId
 	cmp r0, r5
@@ -5885,13 +5885,13 @@ Racer_AddAura: @ 0x02037024
 .L02037076:
 	ldr r0, [r7, r6]
 	ldr r1, [sp, #8]
-	bl Obj14A_Setup
+	bl RacerAura_Setup
 	adds r1, r5, #0
 	adds r5, #0x38
 	ldr r0, [r7, r6]
 	adds r1, #0x20
 	adds r2, r5, #0
-	bl Obj14A_UpdateTransform
+	bl RacerAura_UpdateTransform
 	add sp, #0x10
 	adds r0, r4, #0
 	pop {r3, r4, r5, r6, r7, pc}
@@ -5924,7 +5924,7 @@ Racer_FadeOutAura: @ 0x020370ac
 	ldr r0, [r1, r0]
 	cmp r0, #0
 	beq .L020370c8
-	bl Obj14A_StartShrink
+	bl RacerAura_StartShrink
 .L020370c8:
 	pop {r3, pc}
 	.byte 0x00, 0x00
@@ -5951,7 +5951,7 @@ Racer_UpdateAuras: @ 0x020370cc
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .L02037196
-	bl Obj14A_IsAlive
+	bl RacerAura_IsAlive
 	cmp r0, #0
 	beq .L0203716e
 	movs r0, #0x9b
@@ -5959,7 +5959,7 @@ Racer_UpdateAuras: @ 0x020370cc
 	ldr r0, [r4, r0]
 	ldr r1, [sp]
 	ldr r2, [sp, #4]
-	bl Obj14A_UpdateTransform
+	bl RacerAura_UpdateTransform
 	movs r0, #0x27
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
@@ -5968,13 +5968,13 @@ Racer_UpdateAuras: @ 0x020370cc
 	movs r0, #0x9b
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl Obj14A_IsGrowing
+	bl RacerAura_IsGrowing
 	cmp r0, #0
 	bne .L0203712e
 	movs r0, #0x9b
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl Obj14A_IsShrinking
+	bl RacerAura_IsShrinking
 	cmp r0, #0
 	beq .L02037164
 .L0203712e:
@@ -6101,7 +6101,7 @@ Racer_UpdateMagnet: @ 0x020371ac
 	movs r0, #0x9b
 	lsls r0, r0, #2
 	ldr r0, [r1, r0]
-	bl Obj14A_IsGrowing
+	bl RacerAura_IsGrowing
 	cmp r0, #0
 	beq .L0203721c
 .L0203721a:

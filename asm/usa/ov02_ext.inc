@@ -331,7 +331,7 @@
 	.thumb_set operator_new_array_tagged, 0x0201fe15
 	.thumb_set operator_delete, 0x0201fe25
 	.thumb_set operator_delete_array, 0x0201fe2d
-	.thumb_set Obj113_SetMode, 0x020227e5
+	.thumb_set ExhaustPuffs_SetMode, 0x020227e5
 	.thumb_set Racer_GetCharacterAssetsForVehicle, 0x0203cf65
 	.thumb_set PartBillboard_SetupObject, 0x0203db15
 	.set PartBillboard_Place, 0x0203dbcc

@@ -30,43 +30,43 @@
 0x02101768 SelectCharacterModel_DeletingDtor
 # propagated from usa ov02 by fingerprint
 0x020e4be0 EsrbScene_Shutdown
-0x020ed2a8 Obj13A_Init
-0x020ed49c Obj142_Init
-0x020ed524 Obj00B_Init
-0x020ed650 Obj0C0_Init
-0x020ee214 Obj13C_Init
-0x020ee500 Obj13D_Init
-0x020ee744 Obj13E_Init
+0x020ed2a8 TrackEditorTT_Init
+0x020ed49c ResultsTrophy_Init
+0x020ed524 FrontEndBackdrop_Init
+0x020ed650 FrontEndKart_Init
+0x020ee214 PreviewCar_Init
+0x020ee500 PreviewHovercraft_Init
+0x020ee744 PreviewPlane_Init
 0x020f96a0 TrackEditorScene_OnVBlank
 0x020fffc8 FrontEndScene_Update
 0x021015bc SelectCharacterModel_Init
 # propagated from usa ov02 by fingerprint
-0x020ed968 Obj00B_Draw
-0x020ed9f4 thunk_Obj00B_Draw
-0x020eda10 thunk_Obj0C0_Draw
+0x020ed968 FrontEndBackdrop_Draw
+0x020ed9f4 thunk_FrontEndBackdrop_Draw
+0x020eda10 thunk_FrontEndKart_Draw
 # propagated from usa ov02 by fingerprint
-0x020ed1f0 Obj12C_Init
-0x020ed260 Obj12C_Update
-0x020ed288 Obj12C_Dtor
-0x020ed294 Obj12C_DeletingDtor
-0x020ed338 Obj13A_Update
-0x020ed3bc Obj13A_Dtor
-0x020ed3e4 Obj13A_DeletingDtor
-0x020ed448 Obj142_Dtor
-0x020ed470 Obj142_DeletingDtor
-0x020ed518 Obj142_Update
-0x020ed534 Obj00B_Update
-0x020ed544 Obj00B_Dtor
-0x020ed56c Obj00B_DeletingDtor
-0x020ed6dc Obj0C0_Update
-0x020ed8f0 Obj0C0_Dtor
-0x020ed918 Obj0C0_DeletingDtor
-0x020ee52c Obj13D_Update
-0x020ee6d4 Obj13D_Dtor
-0x020ee6f8 Obj13D_DeletingDtor
-0x020ee7bc Obj13E_Update
-0x020ee980 Obj13E_Dtor
-0x020ee9c0 Obj13E_DeletingDtor
+0x020ed1f0 FrontEndLogo_Init
+0x020ed260 FrontEndLogo_Update
+0x020ed288 FrontEndLogo_Dtor
+0x020ed294 FrontEndLogo_DeletingDtor
+0x020ed338 TrackEditorTT_Update
+0x020ed3bc TrackEditorTT_Dtor
+0x020ed3e4 TrackEditorTT_DeletingDtor
+0x020ed448 ResultsTrophy_Dtor
+0x020ed470 ResultsTrophy_DeletingDtor
+0x020ed518 ResultsTrophy_Update
+0x020ed534 FrontEndBackdrop_Update
+0x020ed544 FrontEndBackdrop_Dtor
+0x020ed56c FrontEndBackdrop_DeletingDtor
+0x020ed6dc FrontEndKart_Update
+0x020ed8f0 FrontEndKart_Dtor
+0x020ed918 FrontEndKart_DeletingDtor
+0x020ee52c PreviewHovercraft_Update
+0x020ee6d4 PreviewHovercraft_Dtor
+0x020ee6f8 PreviewHovercraft_DeletingDtor
+0x020ee7bc PreviewPlane_Update
+0x020ee980 PreviewPlane_Dtor
+0x020ee9c0 PreviewPlane_DeletingDtor
 # propagated from usa ov02 by fingerprint
 0x020e4bfc EsrbScene_Load
 0x020e4c70 EsrbScene_SetupDisplay
@@ -86,13 +86,13 @@
 0x020f5e64 TrackEditorScene_Dtor  # vtable 0x021006D4: scene 0x8A LEVEL_FE_TRACK_EDITOR
 0x020f5f0c TrackEditorScene_DeletingDtor
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020edf60 Obj13CBase_Update
-0x020ee2f0 Obj13C_Dtor
-0x020ee338 Obj13C_DeletingDtor
+0x020edf60 PreviewVehicle_Update
+0x020ee2f0 PreviewCar_Dtor
+0x020ee338 PreviewCar_DeletingDtor
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020edf60 Obj13CBase_Update
-0x020ee2f0 Obj13C_Dtor
-0x020ee338 Obj13C_DeletingDtor
+0x020edf60 PreviewVehicle_Update
+0x020ee2f0 PreviewCar_Dtor
+0x020ee338 PreviewCar_DeletingDtor
 # propagated from usa ov02 by fingerprint
 0x020eea64 MpJoinPage_Start
 0x020eec44 MpJoinPage_SetupDisplay
@@ -321,8 +321,8 @@
 0x020e9478 TrackSelectScene_DescriptorDtor
 0x020ed170 ResultsScene_DescriptorDtor
 0x020ed410 thunk_Object_GetSegments_4
-0x020ed598 Obj0C0_Callback1
-0x020ee550 Obj13D_Callback1
+0x020ed598 FrontEndKart_Callback1
+0x020ee550 PreviewHovercraft_SetVehicleLook
 0x020efc08 MpJoinPage_Callback1
 0x020efc50 MpJoinPage_Callback2
 0x020efcfc MpJoinPage_Callback3
@@ -470,29 +470,29 @@
 0x02100370 FrontEndScene_ShowMainCaption  # ADVENTURE / CONTINUE ADVENTURE / "THIS OPTION IS LOCKED" ...
 # propagated from usa ov02 by fingerprint
 0x020ed42c thunk_AnimObject_DrawTransformed_2
-0x020eda2c Obj13BBase_Dtor
-0x020eda68 Obj13BBase_DeletingDtor
-0x020edaac Obj13BBase_DtorBase
-0x020edae8 Obj13BBase_Init
-0x020edb24 Obj13BBase_Update
-0x020edcdc Obj13BBase_Vfunc40
-0x020edd18 Obj13BBase_Vfunc44
-0x020edd1c Obj13BBase_Vfunc48
-0x020edd90 Obj13BBase_Callback1
-0x020edda8 Obj13B_Init
-0x020ede20 Obj13B_Update
-0x020edeac Obj13CBase_Init
-0x020edee0 Obj13CBase_Vfunc50
-0x020edfd8 Obj13CBase_Vfunc3C
-0x020ee074 Obj13CBase_Vfunc54
-0x020ee120 Obj13CBase_Dtor
-0x020ee170 Obj13CBase_DeletingDtor
-0x020ee1c4 Obj13CBase_DtorBase
-0x020ee3cc Obj13C_Vfunc3C
-0x020ee568 Obj13D_Vfunc3C
-0x020ee7dc Obj13E_Vfunc3C
-0x020eea44 Obj13B_Dtor
-0x020eea50 Obj13B_DeletingDtor
+0x020eda2c MenuActor_Dtor
+0x020eda68 MenuActor_DeletingDtor
+0x020edaac MenuActor_DtorBase
+0x020edae8 MenuActor_Init
+0x020edb24 MenuActor_Update
+0x020edcdc MenuActor_StateMoveIn
+0x020edd18 MenuActor_StateIdle
+0x020edd1c MenuActor_StateMoveOut
+0x020edd90 MenuActor_Callback1
+0x020edda8 WishesTaj_Init
+0x020ede20 WishesTaj_Update
+0x020edeac PreviewVehicle_Init
+0x020edee0 PreviewVehicle_LoadModel
+0x020edfd8 PreviewVehicle_Draw
+0x020ee074 PreviewVehicle_Vfunc54
+0x020ee120 PreviewVehicle_Dtor
+0x020ee170 PreviewVehicle_DeletingDtor
+0x020ee1c4 PreviewVehicle_DtorBase
+0x020ee3cc PreviewCar_Draw
+0x020ee568 PreviewHovercraft_Draw
+0x020ee7dc PreviewPlane_Draw
+0x020eea44 WishesTaj_Dtor
+0x020eea50 WishesTaj_DeletingDtor
 0x020f493c WifiMenuItem_Show
 0x020f497c WifiMenuItem_Hide
 0x020e4d3c FrontEndScene_OptionsEnter
@@ -537,25 +537,25 @@
 0x020ed0d4 ResultsOptionList_Remove
 0x020ed118 ResultsMarkerList_Remove
 0x020ed1e4 ResultsOptionList_Ctor
-0x020ed24c Obj12C_SlideIn
-0x020ed254 Obj12C_SlideOut
-0x020ed4f0 Obj142_SetModel
-0x020ed4fc Obj142_SetRelativeScale
-0x020ed6c0 Obj0C0_SetIntro
-0x020ed944 Obj0C0_Nop
-0x020ed948 Obj0C0_IsIntroDone
-0x020edca0 Obj13BBase_SetMessageEnabled
-0x020ee244 Obj13C_LoadTextures
-0x020ee384 Obj13C_DtorBase
-0x020ee3f4 Obj13C_DrawBillboards
-0x020ee590 Obj13D_LoadTexture
-0x020ee610 Obj13D_FreeTexture
-0x020ee620 Obj13D_DrawBillboard
-0x020ee720 Obj13D_DtorBase
-0x020ee770 Obj13E_LoadTextures
-0x020ee80c Obj13E_DrawBillboard
-0x020ee8b0 Obj13E_DrawSideBillboards
-0x020eea04 Obj13E_DtorBase
+0x020ed24c FrontEndLogo_SlideIn
+0x020ed254 FrontEndLogo_SlideOut
+0x020ed4f0 ResultsTrophy_SetModel
+0x020ed4fc ResultsTrophy_SetRelativeScale
+0x020ed6c0 FrontEndKart_SetIntro
+0x020ed944 FrontEndKart_Nop
+0x020ed948 FrontEndKart_IsIntroDone
+0x020edca0 MenuActor_SetMessageEnabled
+0x020ee244 PreviewCar_LoadTextures
+0x020ee384 PreviewCar_DtorBase
+0x020ee3f4 PreviewCar_DrawBillboards
+0x020ee590 PreviewHovercraft_LoadTexture
+0x020ee610 PreviewHovercraft_FreeTexture
+0x020ee620 PreviewHovercraft_DrawBillboard
+0x020ee720 PreviewHovercraft_DtorBase
+0x020ee770 PreviewPlane_LoadTextures
+0x020ee80c PreviewPlane_DrawBillboard
+0x020ee8b0 PreviewPlane_DrawSideBillboards
+0x020eea04 PreviewPlane_DtorBase
 0x020ef940 RaceOptions_Copy
 0x020ef954 NetMsg_SetHeader
 0x020ef96c MpJoinPage_UpdateCursor
@@ -672,7 +672,7 @@
 0x020ec138 ResultsScene_AddPlaceLabel  # (this, place, x, y, ...): SpriteList_AddNumberAt + suffix sprite 0x8F8-0x8FB (st/nd/rd/th)
 0x020eca60 ResultsScene_AddOption  # (this, list, index, ...): new ResultsOption (0x24 bytes) appended to the list, positioned
 0x020ecc44 ResultsScene_SlideOptions  # option column x +0x6B8 slides to 0x80 (0xB8 in trophy races) or to -0x80 when +0x6BC set
-0x020edb78 Obj13BBase_UpdateMessageBox  # outside state 0x020FFE84 with +0x190 set: spawns MessageBox box +0x188, text +0x18C
+0x020edb78 MenuActor_UpdateMessageBox  # outside state 0x020FFE84 with +0x190 set: spawns MessageBox box +0x188, text +0x18C
 0x020efe10 MpJoinEntry_Init  # (this, host, slot): vtable 0x021000F8, host copy +4, name text, slot number, icon sprites
 0x020f0de4 MpTrackPage_ShowTrack  # track +0x4930 changed: Sound_PlayPress, preview sprites +0x491C/+0x4920, name label
 0x020f6320 TrackEditorScene_UpdateButtons  # side-panel buttons by mode (+0x1434, +0x1444): sprites 0xFA8/0xFA9 at +0x57C/+0x580 + tap areas
@@ -683,4 +683,4 @@
 0x020effd8 MpJoinEntry_Dtor
 0x020f0020 MpJoinEntry_DeletingDtor
 0x02101554 SelectCharacterModel_OnTouchMessage
-0x020edcc4 Obj13BBase_EnterState44  # unreferenced: +0x20 = +0x194, Object_SetState(this, Vfunc44 state)
+0x020edcc4 MenuActor_EnterState44  # unreferenced: +0x20 = +0x194, Object_SetState(this, Vfunc44 state)

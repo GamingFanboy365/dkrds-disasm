@@ -1247,7 +1247,7 @@ Racer_UpdateDragObjectEffect: @ 0x02038cec
 	str r1, [r0]
 	ldr r0, [r4, r2]
 	adds r1, r6, #0
-	bl Obj116_Emit
+	bl SparkStreaks_Emit
 	add sp, #8
 	pop {r3, r4, r5, r6, r7, pc}
 .L02038e14:
@@ -1453,7 +1453,7 @@ Racer_UpdateBoost: @ 0x02038ebc
 	ldr r1, data_02038fd0 @ =0x00000808
 	ldr r1, [r4, r1]
 	ldr r1, [r1]
-	bl Obj117_StartBoost
+	bl BoostFlame_StartBoost
 .L02038f9a:
 	movs r0, #0x5d
 	lsls r0, r0, #2
@@ -3860,7 +3860,7 @@ Racer_UpdateSurfaceEffect: @ 0x0203a1b4
 	bl Object_Spawn
 	ldr r1, [sp, #8]
 	str r0, [r4]
-	bl Obj118_SetKind
+	bl SurfaceDust_SetKind
 	ldr r0, [sp, #0x10]
 	cmp r0, #0
 	beq .L0203a270
@@ -3870,7 +3870,7 @@ Racer_UpdateSurfaceEffect: @ 0x0203a1b4
 	movs r1, #4
 .L0203a272:
 	ldr r0, [r4]
-	bl Obj118_SetCapacity
+	bl SurfaceDust_SetCapacity
 .L0203a278:
 	ldr r0, [sp, #0xc]
 	cmp r0, #0
@@ -3913,7 +3913,7 @@ Racer_UpdateSurfaceEffect: @ 0x0203a1b4
 	ldr r1, data_0203a2f4 @ =0x00000634
 	ldr r0, [r4]
 	ldr r1, [r5, r1]
-	bl Obj118_SetBrightness
+	bl SurfaceDust_SetBrightness
 	adds r5, #0xf4
 	ldr r1, [r5]
 	ldr r0, data_0203a2f8 @ =0x0000019a
@@ -3923,7 +3923,7 @@ Racer_UpdateSurfaceEffect: @ 0x0203a1b4
 	ldr r0, [r4]
 	ldr r2, [sp, #0x18]
 	asrs r1, r1, #0x10
-	bl Obj118_Emit
+	bl SurfaceDust_Emit
 .L0203a2e2:
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
@@ -4650,7 +4650,7 @@ Racer_VfuncD8: @ 0x0203a6b8
 	ldr r3, data_0203a8b4 @ =0x00001666
 	lsrs r1, r1, #0x10
 	subs r2, #0xa2
-	bl Obj114_Emit
+	bl SkidDust_Emit
 .L0203a890:
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}

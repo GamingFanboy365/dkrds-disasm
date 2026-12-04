@@ -5205,7 +5205,7 @@ BalloonChallengeScene_Update: @ 0x020f345c
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov00_020f35ba
-	bl Obj058_ForceDrop
+	bl TouchBanana_ForceDrop
 	ldr r0, ov00_data_020f36c4 @ =0x000006d8
 	movs r1, #0
 	str r1, [r4, r0]
@@ -5270,7 +5270,7 @@ BalloonChallengeScene_Update: @ 0x020f345c
 	ldr r0, [r4, r0]
 	adds r1, #0xcc
 	adds r2, #0x10
-	bl Obj104_FollowCamera
+	bl MagicCarpet_FollowCamera
 	movs r0, #0x69
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -5678,7 +5678,7 @@ BalloonChallengeScene_StatePlay: @ 0x020f3900
 	adds r6, #0x64
 .Lov00_020f3946:
 	adds r0, r4, #0
-	bl Obj058_IsDragged
+	bl TouchBanana_IsDragged
 	cmp r0, #0
 	beq .Lov00_020f395a
 	movs r0, #1
@@ -6109,11 +6109,11 @@ BalloonChallengeScene_StateResults: @ 0x020f3c48
 	lsls r0, r0, #2
 	strb r7, [r4, r0]
 	adds r0, r4, #0
-	bl Obj058_IsDragged
+	bl TouchBanana_IsDragged
 	cmp r0, #0
 	beq .Lov00_020f3cc6
 	adds r0, r4, #0
-	bl Obj058_ForceDrop
+	bl TouchBanana_ForceDrop
 .Lov00_020f3cc6:
 	adds r0, r6, #0
 	bl ObjectManager_FindNext

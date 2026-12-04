@@ -2961,10 +2961,10 @@ ov02_data_020e77f0: @ 0x020e77f0
 	ldr r1, ov02_data_020e7ba8 @ =0x0000067c
 	adds r6, r0, #0
 	ldr r1, [r5, r1]
-	bl Obj142_SetModel
+	bl ResultsTrophy_SetModel
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl Obj142_SetRelativeScale
+	bl ResultsTrophy_SetRelativeScale
 	ldr r0, ov02_data_020e7bac @ =0x000006f4
 	movs r2, #4
 	str r6, [r5, r0]
@@ -2983,7 +2983,7 @@ ov02_data_020e77f0: @ 0x020e77f0
 	lsls r1, r1, #6
 	ldr r1, [r5, r1]
 	adds r4, r0, #0
-	bl Obj142_SetModel
+	bl ResultsTrophy_SetModel
 	ldr r0, ov02_data_020e7bb0 @ =0x000006f8
 	str r4, [r5, r0]
 	add r0, sp, #0x30
@@ -3154,7 +3154,7 @@ ov02_data_020e77f0: @ 0x020e77f0
 	lsls r1, r1, #2
 	str r2, [r4, r1]
 	movs r1, #0
-	bl Obj13BBase_SetMessageEnabled
+	bl MenuActor_SetMessageEnabled
 	movs r0, #0x61
 	movs r1, #0xa
 	movs r2, #1

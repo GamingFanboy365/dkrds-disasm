@@ -18,91 +18,91 @@
 0x020effa8 TokenTussleScene_Create
 0x020f1df4 BalloonChallengeScene_Create
 # object classes whose constructor lives in this overlay (factory types)
-0x020f272c Obj105_Ctor  # factory type 0x105
-0x020f2834 Obj105_Update  # vtable 0x020F8EB8
-0x020f2764 Obj105_Dtor
-0x020f2794 Obj105_DeletingDtor
-0x020f223c Obj058_Ctor  # factory type 0x058
-0x020f229c Obj058_Dtor
-0x020f22d4 Obj058_DeletingDtor
+0x020f272c BananaSack_Ctor  # factory type 0x105
+0x020f2834 BananaSack_Update  # vtable 0x020F8EB8
+0x020f2764 BananaSack_Dtor
+0x020f2794 BananaSack_DeletingDtor
+0x020f223c TouchBanana_Ctor  # factory type 0x058
+0x020f229c TouchBanana_Dtor
+0x020f22d4 TouchBanana_DeletingDtor
 0x020f1e0c TouchBalloon_Ctor  # factory type 0x056
 0x020f1e38 TouchBalloon_Dtor
 0x020f1e44 TouchBalloon_DeletingDtor
-0x020e7c74 Obj0DA_Ctor  # factory type 0x0DA
-0x020e7d1c Obj0DA_Update  # vtable 0x020F7E0C
-0x020e7ec8 Obj0DA_Dtor
-0x020e7ef8 Obj0DA_DeletingDtor
-0x020e7fdc Obj0BB_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020e85f8 Obj0A0_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020e8490 Obj09F_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020f211c Obj104_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020f61f4 Obj15E_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020eb290 Obj09E_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020e81e0 Obj051_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020e7c74 Drawbridge_Ctor  # factory type 0x0DA
+0x020e7d1c Drawbridge_Update  # vtable 0x020F7E0C
+0x020e7ec8 Drawbridge_Dtor
+0x020e7ef8 Drawbridge_DeletingDtor
+0x020e7fdc WizpigGhostHead_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020e85f8 SurfacingWhale_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020e8490 SwimmingWhale_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020f211c MagicCarpet_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020f61f4 WishStartGate_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020eb290 Pterodactyl_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020e81e0 Monorail_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 0x020f1e58 TouchBalloon_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020f2314 Obj058_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
-0x020f27c8 Obj105_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020f2314 TouchBanana_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
+0x020f27c8 BananaSack_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added
 # object draw methods (secondary +0x48 vtable slot 0, reached through a this-adjusting thunk)
-0x020e80fc Obj0BB_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020e81c4 thunk_Obj0BB_Draw  # this -= 0x48, then the draw method
-0x020e9a38 Obj0D9_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020e9ac4 thunk_Obj0D9_Draw  # this -= 0x48, then the draw method
+0x020e80fc WizpigGhostHead_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e81c4 thunk_WizpigGhostHead_Draw  # this -= 0x48, then the draw method
+0x020e9a38 PlayerPortraitBoard_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e9ac4 thunk_PlayerPortraitBoard_Draw  # this -= 0x48, then the draw method
 0x020ea730 BattleEgg_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x020eb274 thunk_BattleEgg_Draw  # this -= 0x48, then the draw method
 0x020ebd7c TussleToken_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x020ec938 thunk_TussleToken_Draw  # this -= 0x48, then the draw method
-0x020f21c8 Obj104_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020f2220 thunk_Obj104_Draw  # this -= 0x48, then the draw method
-0x020e7bb0 Obj052_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020e7c58 thunk_Obj052_Draw  # this -= 0x48, then the draw method
-0x020eb5d8 Obj09E_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020eb6a4 thunk_Obj09E_Draw  # this -= 0x48, then the draw method
+0x020f21c8 MagicCarpet_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020f2220 thunk_MagicCarpet_Draw  # this -= 0x48, then the draw method
+0x020e7bb0 HangingBell_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e7c58 thunk_HangingBell_Draw  # this -= 0x48, then the draw method
+0x020eb5d8 Pterodactyl_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020eb6a4 thunk_Pterodactyl_Draw  # this -= 0x48, then the draw method
 0x020f20ac thunk_TouchBalloon_Draw  # this -= 0x48, then the draw method
-0x020f23c8 Obj058_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020f26f8 thunk_Obj058_Draw  # this -= 0x48, then the draw method
-0x020e7f30 Obj0DA_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x020e7fc0 thunk_Obj0DA_Draw  # this -= 0x48, then the draw method
-0x020f6370 Obj15E_GetSegments  # the only class that overrides the bounds query (secondary vtable slot 1)
-0x020f6454 thunk_Obj15E_GetSegments
+0x020f23c8 TouchBanana_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020f26f8 thunk_TouchBanana_Draw  # this -= 0x48, then the draw method
+0x020e7f30 Drawbridge_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e7fc0 thunk_Drawbridge_Draw  # this -= 0x48, then the draw method
+0x020f6370 WishStartGate_GetSegments  # the only class that overrides the bounds query (secondary vtable slot 1)
+0x020f6454 thunk_WishStartGate_GetSegments
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020e7ca4 Obj0DA_Init
-0x020e8098 Obj0BB_Update
-0x020e8160 Obj0BB_Dtor
-0x020e8190 Obj0BB_DeletingDtor
-0x020e8508 Obj09F_Update
-0x020e852c Obj09F_Dtor
-0x020e855c Obj09F_DeletingDtor
-0x020f20c8 Obj104_Dtor
-0x020f20f0 Obj104_DeletingDtor
-0x020f21bc Obj104_Update
-0x020f5eec Obj15D_Init
-0x020f6274 Obj15E_Update
-0x020f6374 Obj15E_Dtor
-0x020f63b4 Obj15E_DeletingDtor
-0x020f63f8 Obj15D_Update
-0x020f63fc Obj15D_Dtor
-0x020f6408 Obj15D_DeletingDtor
+0x020e7ca4 Drawbridge_Init
+0x020e8098 WizpigGhostHead_Update
+0x020e8160 WizpigGhostHead_Dtor
+0x020e8190 WizpigGhostHead_DeletingDtor
+0x020e8508 SwimmingWhale_Update
+0x020e852c SwimmingWhale_Dtor
+0x020e855c SwimmingWhale_DeletingDtor
+0x020f20c8 MagicCarpet_Dtor
+0x020f20f0 MagicCarpet_DeletingDtor
+0x020f21bc MagicCarpet_Update
+0x020f5eec WishSceneryCluster_Init
+0x020f6274 WishStartGate_Update
+0x020f6374 WishStartGate_Dtor
+0x020f63b4 WishStartGate_DeletingDtor
+0x020f63f8 WishSceneryCluster_Update
+0x020f63fc WishSceneryCluster_Dtor
+0x020f6408 WishSceneryCluster_DeletingDtor
 0x020eff9c TokenTussleScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
 0x020f1de8 BalloonChallengeScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020e7888 Obj052_Init
-0x020e7ab0 Obj052_Update
-0x020e7b4c Obj052_Dtor
-0x020e7b7c Obj052_DeletingDtor
+0x020e7888 HangingBell_Init
+0x020e7ab0 HangingBell_Update
+0x020e7b4c HangingBell_Dtor
+0x020e7b7c HangingBell_DeletingDtor
 0x020e8ba0 AutopilotPickup_Init
 0x020e8cbc AutopilotPickup_Update
-0x020e97b8 Obj14D_Dtor
-0x020e97c4 Obj14D_DeletingDtor
+0x020e97b8 AutopilotRocket_Dtor
+0x020e97c4 AutopilotRocket_DeletingDtor
 0x020e97d8 AutopilotPickup_Dtor
 0x020e97e4 AutopilotPickup_DeletingDtor
-0x020e98bc Obj0D9_Init
-0x020e9a1c Obj0D9_Update
-0x020e9a5c Obj0D9_Dtor
-0x020e9a8c Obj0D9_DeletingDtor
-0x020e9ae0 Obj151_Init
-0x020e9b28 Obj151_Update
-0x020e9b50 Obj151_Dtor
-0x020e9b5c Obj151_DeletingDtor
+0x020e98bc PlayerPortraitBoard_Init
+0x020e9a1c PlayerPortraitBoard_Update
+0x020e9a5c PlayerPortraitBoard_Dtor
+0x020e9a8c PlayerPortraitBoard_DeletingDtor
+0x020e9ae0 BattleLifeToken_Init
+0x020e9b28 BattleLifeToken_Update
+0x020e9b50 BattleLifeToken_Dtor
+0x020e9b5c BattleLifeToken_DeletingDtor
 0x020ea430 BattleEgg_Init
 0x020ea4e4 BattleEgg_Update
 0x020ea6ac BattleEgg_Dtor
@@ -165,30 +165,30 @@
 0x020e768c RaceProgressBar_SetMarkerPriorityB
 0x020e76b4 RaceProgressBar_Update
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020eb3a0 Obj09E_Update
-0x020eb50c Obj09E_Dtor
-0x020eb53c Obj09E_DeletingDtor
+0x020eb3a0 Pterodactyl_Update
+0x020eb50c Pterodactyl_Dtor
+0x020eb53c Pterodactyl_DeletingDtor
 # thunks and address-taken handlers (tools/classnames.py)
 0x020e4580 RaceScene_State1
 0x020e7850 thunk_Object_GetSegments_2
-0x020e786c thunk_Obj02F_Draw_2
-0x020e8474 thunk_Obj0DB_Draw_2
-0x020e8708 Obj0A0_State1
+0x020e786c thunk_BillboardProp_Draw_2
+0x020e8474 thunk_ElectricZone_Draw_2
+0x020e8708 SurfacingWhale_Submerged
 0x020e8ce4 AutopilotPickup_State1
 0x020e8d24 AutopilotPickup_State2
 0x020e8d50 AutopilotPickup_State3
 0x020e9868 thunk_AutopilotPickup_Update
 0x020e9884 thunk_AutopilotPickup_Init
-0x020e9bb0 Obj151_State1
-0x020e9bc0 Obj151_State2
-0x020e9c04 Obj151_Callback1
+0x020e9bb0 BattleLifeToken_Drop
+0x020e9bc0 BattleLifeToken_StateFollow
+0x020e9c04 BattleLifeToken_StateFall
 0x020e9ca8 thunk_ModelObject_Draw_2
 0x020eacb0 BattleEgg_State1
 0x020ead10 BattleEgg_State2
 0x020eae38 BattleEgg_StateFall
-0x020eb478 Obj09E_State1
-0x020eb4a4 Obj09E_State2
-0x020eb4cc Obj09E_State3
+0x020eb478 Pterodactyl_Glide
+0x020eb4a4 Pterodactyl_Flap
+0x020eb4cc Pterodactyl_EndFlap
 0x020ec290 TussleToken_Callback1
 0x020ec430 TussleToken_State1
 0x020ec480 TussleToken_State2
@@ -214,44 +214,44 @@
 0x020f0f9c BalloonChallengeScene_StateResults
 0x020f1200 BalloonChallengeScene_StateExit
 0x020f1f64 TouchBalloon_State1
-0x020f24b8 Obj058_State1
-0x020f3584 thunk_Obj0F7_Draw_2
-0x020f3dd8 thunk_Obj0F9_Draw_2
-0x020f45e0 thunk_Obj0F8_Draw_2
-0x020f619c Obj15D_GetSegments
+0x020f24b8 TouchBanana_State1
+0x020f3584 thunk_CarRacer_Draw_2
+0x020f3dd8 thunk_PlaneRacer_Draw_2
+0x020f45e0 thunk_HovercraftRacer_Draw_2
+0x020f619c WishSceneryCluster_GetSegments
 # thunks and address-taken handlers (tools/classnames.py)
-0x020e9cc4 thunk_Obj151_State1
+0x020e9cc4 thunk_BattleLifeToken_State1
 0x020ec970 thunk_TussleToken_Callback1
-0x020f641c thunk_Obj15D_GetSegments
+0x020f641c thunk_WishSceneryCluster_GetSegments
 #
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020e8934 Obj03A_Init
-0x020e8980 Obj03A_Update
-0x020e89e4 Obj03A_Dtor
-0x020e89f0 Obj03A_DeletingDtor
-0x020f28fc Obj03F_Dtor
-0x020f292c Obj03F_DeletingDtor
-0x020f2964 Obj03F_Init
-0x020f2ae4 Obj03F_Update
+0x020e8934 WaterFountain_Init
+0x020e8980 WaterFountain_Update
+0x020e89e4 WaterFountain_Dtor
+0x020e89f0 WaterFountain_DeletingDtor
+0x020f28fc ShakeTree_Dtor
+0x020f292c ShakeTree_DeletingDtor
+0x020f2964 ShakeTree_Init
+0x020f2ae4 ShakeTree_Update
 # thunks and address-taken handlers (tools/classnames.py)
-0x020f2b0c Obj03F_Callback1
+0x020f2b0c ShakeTree_StateWobble
 0x020f3da0 RemotePlane_Vfunc104
 #
-0x020e77a4 Obj08B_Init
-0x020e77bc Obj08B_Update
-0x020e7830 Obj08B_Dtor
-0x020e783c Obj08B_DeletingDtor
+0x020e77a4 FloatingSmileyBall_Init
+0x020e77bc FloatingSmileyBall_Update
+0x020e7830 FloatingSmileyBall_Dtor
+0x020e783c FloatingSmileyBall_DeletingDtor
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020e8270 Obj051_Update
-0x020e8420 Obj051_Dtor
-0x020e8448 Obj051_DeletingDtor
-0x020e86c4 Obj0A0_Update
-0x020e88c0 Obj0A0_Dtor
-0x020e88f8 Obj0A0_DeletingDtor
-0x020e9d50 Obj09D_Init
-0x020e9f58 Obj09D_Update
-0x020ea114 Obj09D_Dtor
-0x020ea148 Obj09D_DeletingDtor
+0x020e8270 Monorail_Update
+0x020e8420 Monorail_Dtor
+0x020e8448 Monorail_DeletingDtor
+0x020e86c4 SurfacingWhale_Update
+0x020e88c0 SurfacingWhale_Dtor
+0x020e88f8 SurfacingWhale_DeletingDtor
+0x020e9d50 Brontosaurus_Init
+0x020e9f58 Brontosaurus_Update
+0x020ea114 Brontosaurus_Dtor
+0x020ea148 Brontosaurus_DeletingDtor
 0x020f2d60 RemoteCar_Init
 0x020f3564 RemoteCar_Dtor
 0x020f3570 RemoteCar_DeletingDtor
@@ -262,27 +262,27 @@
 0x020f45c0 RemoteHovercraft_Dtor
 0x020f45cc RemoteHovercraft_DeletingDtor
 # thunks and address-taken handlers (tools/classnames.py)
-0x020e870c Obj0A0_State2
-0x020e875c Obj0A0_State3
-0x020e877c Obj0A0_State4
-0x020e9ce0 Obj09D_Callback1
+0x020e870c SurfacingWhale_Rise
+0x020e875c SurfacingWhale_StayUp
+0x020e877c SurfacingWhale_Sink
+0x020e9ce0 Brontosaurus_OnAnimNode
 #
 # class-specific virtual methods (tools/vtslots.py): Vfunc<vtable offset>
-0x020e7974 Obj052_Vfunc14
-0x020e7f90 Obj0DA_Vfunc1C
-0x020e83b8 Obj051_Vfunc18
-0x020e87c4 Obj0A0_Vfunc18
-0x020e8a94 Obj14D_Vfunc48
+0x020e7974 HangingBell_OnHit
+0x020e7f90 Drawbridge_HandleMessage
+0x020e83b8 Monorail_Activate
+0x020e87c4 SurfacingWhale_OnRacerHit
+0x020e8a94 AutopilotRocket_Deploy
 0x020e8d94 AutopilotPickup_Vfunc14
-0x020e9f54 Obj09D_Vfunc14
-0x020ea184 Obj09D_Vfunc18
+0x020e9f54 Brontosaurus_Vfunc14
+0x020ea184 Brontosaurus_Vfunc18
 0x020ea7e8 BattleEgg_Vfunc14
 0x020ea8d4 BattleEgg_Vfunc1C
 0x020ebeb0 TussleToken_Vfunc14
 0x020ec034 TussleToken_Vfunc1C
 0x020f1ecc TouchBalloon_Vfunc44
-0x020f2688 Obj058_Vfunc44
-0x020f2ca4 Obj03F_Vfunc48
+0x020f2688 TouchBanana_Vfunc44
+0x020f2ca4 ShakeTree_SetTouchable
 0x020f3120 RemoteCar_Vfunc14
 0x020f3140 RemoteCar_Vfunc1C
 0x020f3518 RemoteCar_Vfunc78
@@ -307,17 +307,17 @@
 0x020f45a8 RemoteHovercraft_Vfunc98
 0x020f45b0 RemoteHovercraft_Vfunc94
 0x020f45b8 RemoteHovercraft_Vfunc90
-0x020f6490 Obj15D_Vfunc40
-0x020f6494 Obj15D_Vfunc44
+0x020f6490 WishSceneryCluster_Vfunc40
+0x020f6494 WishSceneryCluster_Vfunc44
 #
 # thunks and address-taken handlers (tools/classnames.py)
 0x020e8a04 thunk_ParticleSystem_Draw_2
 0x020e97f8 thunk_Missile_Vfunc40_2
 0x020e9830 thunk_AutopilotPickup_Vfunc14
 0x020f1f70 TouchBalloon_State2
-0x020f24c4 Obj058_State2
-0x020f25e0 Obj058_State3
-0x020f261c Obj058_State4
+0x020f24c4 TouchBanana_State2
+0x020f25e0 TouchBanana_Collect
+0x020f261c TouchBanana_State4
 #
 # class-specific virtual methods (tools/vtslots.py): Vfunc<vtable offset>
 0x020f2e3c RemoteCar_VfuncCC
@@ -352,14 +352,14 @@
 0x020e6e9c HashBucket_Remove_Ov00  # ov00 copy of HashBucket_Remove: (bucket, node), singly linked by node +0x10, keeps tail
 0x020e6eec LinkedList_Remove_Ov00  # ov00 Thumb copy of LinkedList_Remove (prev +4, next +8, s16 count +8 -= 1)
 0x020e6f44 RaceDeps_IsCharacterInRace  # (deps, char): some racer info+0x24 == char; char 10 also if 0x027E0B90 or Wish Race
-0x020e7de8 Obj0DA_Activate  # global 0x020F9344 = 1, first time sends link msg 0x2B (handle, 1); Obj052_Vfunc14 on object 0xDA
-0x020e7e58 Obj0DA_Deactivate  # if 0x020F9344 set: link msg 0x2B (handle, 0); then 0x020F9344 = 0; Obj0DA_Update
-0x020e8594 Obj09F_InitPath  # func_0201E324(+0x184, placement+0x18 id, placements, 5): path from placement type 0xC
-0x020e85b4 Obj09F_FollowPath  # samples path +0x184 at t +0x1B8 into pos/dir, rotation, t += 0xCD
-0x020e8988 Obj03A_InitParticle  # slot 0x34 (i): offset 0, ParticleSystem_RandomizeParticleVelocityUp(0x1EC, 0xCD, 0x29)
-0x020e89ac Obj03A_UpdateParticle  # slot 0x38 (i): vel.y -= 0x21, move offset, re-init (slot 0x34) when below y 0
-0x020e8a20 Obj14D_StateFly  # Missile slot 0x34: Missile_StateFly, frame +0x130; at 20 deploys (slot 0x48) if +0x138 or line ahead clear
-0x020e8c6c AutopilotPickup_EmitParticles  # emitter +0x10C (Obj116): velocity = dir +0xF0 * 0.5, +0xE8 = 0x7B, Obj116_Emit(6); AutopilotPickup_Update
+0x020e7de8 Drawbridge_Activate  # global 0x020F9344 = 1, first time sends link msg 0x2B (handle, 1); HangingBell_OnHit on object 0xDA
+0x020e7e58 Drawbridge_Deactivate  # if 0x020F9344 set: link msg 0x2B (handle, 0); then 0x020F9344 = 0; Drawbridge_Update
+0x020e8594 SwimmingWhale_InitPath  # func_0201E324(+0x184, placement+0x18 id, placements, 5): path from placement type 0xC
+0x020e85b4 SwimmingWhale_FollowPath  # samples path +0x184 at t +0x1B8 into pos/dir, rotation, t += 0xCD
+0x020e8988 WaterFountain_InitParticle  # slot 0x34 (i): offset 0, ParticleSystem_RandomizeParticleVelocityUp(0x1EC, 0xCD, 0x29)
+0x020e89ac WaterFountain_UpdateParticle  # slot 0x38 (i): vel.y -= 0x21, move offset, re-init (slot 0x34) when below y 0
+0x020e8a20 AutopilotRocket_StateFly  # Missile slot 0x34: Missile_StateFly, frame +0x130; at 20 deploys (slot 0x48) if +0x138 or line ahead clear
+0x020e8c6c AutopilotPickup_EmitParticles  # emitter +0x10C (SparkStreaks): velocity = dir +0xF0 * 0.5, +0xE8 = 0x7B, SparkStreaks_Emit(6); AutopilotPickup_Update
 0x020e8ed4 AutopilotPickup_OnRacerHit  # slot 0x38 (+0x78 interface slot 0 via thunk): state AutopilotPickup_State3 (shrink, destroy)
 0x020e8ee4 AutopilotPickup_Place  # (this, dir, grounded): +0xF0 dir, yaw from dir + ground probe if grounded (+0x118), emitter at pos+1.5*dir
 0x020e8fd8 AutopilotPickup_Draw  # slot 0x34: model +0xCC with matrix (Object_GetMatrix if +0x118 else from dir +0xF0), DL cache
@@ -381,15 +381,15 @@
 0x020e9814 thunk_AutopilotPickup_Draw  # this -= 0x48, then AutopilotPickup_Draw
 0x020e984c thunk_AutopilotPickup_Draw_2  # this -= 0x78, then AutopilotPickup_Draw
 0x020e98a0 thunk_AutopilotPickup_OnRacerHit  # this -= 0x78, then AutopilotPickup_OnRacerHit (+0x78 interface slot 0)
-0x020e9b70 Obj151_UpdateBounds  # bounds centred at pos + height(+0x88)/2 (+0x90), size +0x84/+0x88
-0x020ea18c Obj09D_InitPath  # func_0201E324(+0x7C, placement+0x1C id, placements, 10): path from placement type 0xC
-0x020ea1a8 Obj09D_FollowPath  # samples path +0x7C at t +0xB0 into pos/dir, t += speed +0x200
-0x020ea1e0 Obj09D_SetColliderPrevPoints  # 4 points +0x210 -> colliders +0x24C (0x44 each) +0xC; plane races also body/+0x240
-0x020ea268 Obj09D_SetColliderPoints  # same as SetColliderPrevPoints into collider +0x18 (current end of the swept segment)
-0x020ea2f0 Obj09D_SetFootPoint  # (this, i, node): node translation * matrix +0x1C0 -> +0x210[i], y -= 0.5; Obj09D_Callback1 (nodes 5/8/11/13)
-0x020ea330 Obj09D_SetNode18Point  # (this, node): node translation * matrix +0x1C0 -> +0x240; Obj09D_Callback1 node 0x12
-0x020ea35c Obj09D_Draw  # secondary (+0x48) vtable slot 0 via thunk: shadow texture +0x1F8 then model +0xE4
-0x020ea414 thunk_Obj09D_Draw  # this -= 0x48, then the draw method
+0x020e9b70 BattleLifeToken_UpdateBounds  # bounds centred at pos + height(+0x88)/2 (+0x90), size +0x84/+0x88
+0x020ea18c Brontosaurus_InitPath  # func_0201E324(+0x7C, placement+0x1C id, placements, 10): path from placement type 0xC
+0x020ea1a8 Brontosaurus_FollowPath  # samples path +0x7C at t +0xB0 into pos/dir, t += speed +0x200
+0x020ea1e0 Brontosaurus_SetColliderPrevPoints  # 4 points +0x210 -> colliders +0x24C (0x44 each) +0xC; plane races also body/+0x240
+0x020ea268 Brontosaurus_SetColliderPoints  # same as SetColliderPrevPoints into collider +0x18 (current end of the swept segment)
+0x020ea2f0 Brontosaurus_SetFootPoint  # (this, i, node): node translation * matrix +0x1C0 -> +0x210[i], y -= 0.5; Brontosaurus_OnAnimNode (nodes 5/8/11/13)
+0x020ea330 Brontosaurus_SetNode18Point  # (this, node): node translation * matrix +0x1C0 -> +0x240; Brontosaurus_OnAnimNode node 0x12
+0x020ea35c Brontosaurus_Draw  # secondary (+0x48) vtable slot 0 via thunk: shadow texture +0x1F8 then model +0xE4
+0x020ea414 thunk_Brontosaurus_Draw  # this -= 0x48, then the draw method
 0x020eaa64 BattleEgg_UpdateBounds  # Object_SetBounds at pos, size +0x84, height 0x7FFFFFFF
 0x020eaa80 BattleEgg_SetStateFall  # state BattleEgg_StateFall (falls to ground, SE_egg_fall); from BattleEgg_State2
 0x020eaa90 BattleEgg_SpawnFromPlacement  # (this, handle): ObjectManager_SpawnFromPlacement(own placement +0x14, handle)
@@ -398,9 +398,9 @@
 0x020eabe8 BattleEgg_AttachToRacer  # (this, racer, prev): prev nest count +0x20C--, owner +0xEC, state State2, racer +0x208 = this, SE
 0x020eb044 BattleEgg_StateInNest  # nest count +0x20C++ (HUD 0x1C), after 900 frames the owner sends msg 0x1C and hatches
 0x020eb164 BattleEgg_StateHatch  # SE_egg_hatch, owner +0x220++ / +0x20C--, HUD 0x1C; owner spawns a new egg (msg 0x1B)
-0x020eb358 Obj09E_UpdateBounds  # +0x1F0 = 0, Object_SetBounds around pos (size 2.5, height y + 2.0)
-0x020eb570 Obj09E_InitPath  # func_0201E324(+0x78, placement+0x1C id, placements, 10): path from placement type 0xC
-0x020eb58c Obj09E_FollowPath  # samples path +0x78 at t +0xAC, yaw +0x3C from direction, t += 0x266
+0x020eb358 Pterodactyl_UpdateBounds  # +0x1F0 = 0, Object_SetBounds around pos (size 2.5, height y + 2.0)
+0x020eb570 Pterodactyl_InitPath  # func_0201E324(+0x78, placement+0x1C id, placements, 10): path from placement type 0xC
+0x020eb58c Pterodactyl_FollowPath  # samples path +0x78 at t +0xAC, yaw +0x3C from direction, t += 0x266
 0x020eb780 TussleToken_InitCollisionResult  # CollisionResult_Init(+0x124, 1, 0x0205DB28)
 0x020eb798 TussleToken_CanBeTakenBy  # (this, handle): 0 in State3/5/Callback2, or in State4 when dropped by it or +0x110 <= 20
 0x020eb8d8 TussleToken_AttachToRacer  # (this, racer): owner +0x10C, racer +0x210++ (HUD 0x18), chain to racer, SE 0xE1-0xE5, state State3
@@ -444,7 +444,7 @@
 0x020ef8c8 TokenTussleIntro_Ctor  # 0x60-byte pre-battle sequence at scene +0x618; Input_AddHandler(0x027E0C48, +0x20, 8), state +4 = 1
 0x020ef920 TokenTussleIntro_Dtor  # frees sprites +0x14/+0x18, Object_Destroy +0x1C, removes input handler, destroys camera +0xC
 0x020ef9a4 TokenTussleIntro_Update  # 9 states: PathLookAtCamera fly-by, battle title (text 0xCF1..), MessageBox, SE_GetReady/SE_Go; 1 when done
-0x020f03b0 BalloonChallengeScene_SetupLevel  # path cameras +0x684/+0x688, spawns Obj104/Obj105, counts TouchBalloon (+0x6C8) / Obj058, gate from placement 0xCE
+0x020f03b0 BalloonChallengeScene_SetupLevel  # path cameras +0x684/+0x688, spawns MagicCarpet/BananaSack, counts TouchBalloon (+0x6C8) / TouchBanana, gate from placement 0xCE
 0x020f075c BalloonChallengeScene_FreeIconSlots  # operator_delete_array of +0x6E4 (12-byte popped-balloon icon slots)
 0x020f0770 BalloonChallengeScene_DrawPoppedIcons  # draws sprite +0x6E0 at each +0x6E4 slot whose flag +8 == 1 (one per TouchBalloon balloon)
 0x020f0a34 BalloonChallengeScene_RunState  # state-changed flag +0x6BC, gate crossing (Math_SegmentIntersect2D) -> +0x6FC, state +0x6B4, intro +0x71C
@@ -461,20 +461,20 @@
 0x020f19c4 BalloonResults_Update  # SE_Finish, SE_crowd, "%d/50" balloons and "%d/%d" sprites, fader; from Callback4
 0x020f1f90 TouchBalloon_UpdatePopSprite  # sprite +0x264 (added on touch) follows the projected position (vfunc 0x40); freed when done
 0x020f200c TouchBalloon_Draw  # via thunk_TouchBalloon_Draw while +0x21C: cached display list, func_02011294; TouchBalloon = Balloon Touch balloon
-0x020f216c Obj104_FollowCamera  # (obj, mtx 0x30 -> +0x154, pos): pos.y - 0.65, Object_SetBounds; scene passes path camera +0xCC/+0x10
-0x020f24a4 Obj058_IsDragged  # drag sprite +0x25C != 0 (created in Obj058_State2 on touch)
-0x020f26b4 Obj058_ForceDrop  # if the state is State2 (touchable/dragging): Object_SetState(State4); BalloonChallengeScene finish
-0x020f2714 Obj105Listener_OnQuery  # message-listener slot 0 (vtable 0x020F8EA8): +0x1C = Obj105_ContainsPoint(owner +0x20, msg+0xC/+0x10)
-0x020f28c4 Obj105_ContainsPoint  # (obj, x, y): within 24 px of the sprite centre (+0x70 + +0x7C*+0x78, +0x24); Obj058 drop target
-0x020f2bbc Obj03F_UpdateTouchable  # vfunc 0x48(near camera (<30) && on screen && World_IsLineClear); from Obj03F_Update
-0x020f2c34 Obj03F_UpdateTouchCircle  # Math_ProjectToScreen of pos (+0x320 height) -> TouchCircle_Set(+0x2F0); 0 if off screen
-0x020f2cdc Obj03F_OnTouchMessage  # if touch flag 0x020F9A8C and +0x334 and Touch_JustTouched: state {0x4C,1}, +0x2AA = 0x380
-0x020f2d20 Obj03FListener_Ctor  # MessageListener_Ctor, vtable 0x020F8EF8, owner +0x1C = 0; from Obj03F_Ctor (member +0x2C4)
-0x020f2d38 Obj03FListener_OnMessage  # listener slot 4: tail-calls Obj03F_OnTouchMessage(owner +0x1C)
+0x020f216c MagicCarpet_FollowCamera  # (obj, mtx 0x30 -> +0x154, pos): pos.y - 0.65, Object_SetBounds; scene passes path camera +0xCC/+0x10
+0x020f24a4 TouchBanana_IsDragged  # drag sprite +0x25C != 0 (created in TouchBanana_State2 on touch)
+0x020f26b4 TouchBanana_ForceDrop  # if the state is State2 (touchable/dragging): Object_SetState(State4); BalloonChallengeScene finish
+0x020f2714 BananaSackListener_OnQuery  # message-listener slot 0 (vtable 0x020F8EA8): +0x1C = BananaSack_ContainsPoint(owner +0x20, msg+0xC/+0x10)
+0x020f28c4 BananaSack_ContainsPoint  # (obj, x, y): within 24 px of the sprite centre (+0x70 + +0x7C*+0x78, +0x24); TouchBanana drop target
+0x020f2bbc ShakeTree_UpdateTouchable  # vfunc 0x48(near camera (<30) && on screen && World_IsLineClear); from ShakeTree_Update
+0x020f2c34 ShakeTree_UpdateTouchCircle  # Math_ProjectToScreen of pos (+0x320 height) -> TouchCircle_Set(+0x2F0); 0 if off screen
+0x020f2cdc ShakeTree_OnTouchMessage  # if touch flag 0x020F9A8C and +0x334 and Touch_JustTouched: state {0x4C,1}, +0x2AA = 0x380
+0x020f2d20 ShakeTreeListener_Ctor  # MessageListener_Ctor, vtable 0x020F8EF8, owner +0x1C = 0; from ShakeTree_Ctor (member +0x2C4)
+0x020f2d38 ShakeTreeListener_OnMessage  # listener slot 4: tail-calls ShakeTree_OnTouchMessage(owner +0x1C)
 0x020f2db4 RemoteCar_ApplyNetPosition  # (racer, state +0x1060, teleport): Racer_Teleport or snap pos/colliders/camera; angles; RemoteCar = remote car
 0x020f35f4 RemotePlane_ApplyNetPosition  # same as RemoteCar_ApplyNetPosition with the +0xD54 block; RemotePlane = remote player's plane
 0x020f3e48 RemoteHovercraft_ApplyNetPosition  # same as RemoteCar_ApplyNetPosition with the +0x904 block; RemoteHovercraft = remote player's hovercraft
-0x020f45fc WishTrack_Build  # Wish Race (RaceScene_Ctor, data 0x020D1A2C -> scene+0x60): path, map canvas, world from asset 0x851, Obj15D
+0x020f45fc WishTrack_Build  # Wish Race (RaceScene_Ctor, data 0x020D1A2C -> scene+0x60): path, map canvas, world from asset 0x851, WishSceneryCluster
 0x020f5144 WishTrack_Free  # Heap_Free of +0, +4, +0xC, +0x48, +0x44, +0x4C; RaceScene dtors for Wish Races
 0x020f5170 WishTrack_IsNearPath  # (path, pos, distSq): any path point (+8, 0x10 each) closer than distSq in XZ
 0x020f51a4 WishTrack_FindSpotBeside  # (path, i, used, n, out): point 2 cells off path point i, not near the path or used spots
@@ -494,10 +494,10 @@
 0x020f5d9c WishTrack_GetRisingPiece  # piece type -> uphill segment id 0x1E-0x32 (12 slopeable types)
 0x020f5e1c WishTrack_GetFallingPiece  # piece type -> downhill segment id (the pair of WishTrack_GetRisingPiece), else -1
 0x020f5e9c WishTrack_CanSlope  # piece types 2-5, 8, 9, 14, 15, 22, 23, 26, 27 (those with rising/falling variants)
-0x020f61a0 Obj15D_Draw  # secondary slot 2: func_020112c8 for each of +0x150 models (+0x78/+0x90, 0x24 apart); Wish Race scenery
-0x020f6278 Obj15E_AddMinimapIcon  # RaceIntro_Update: sprite 0x109E at Minimap_WorldToScreen(pos), affine by yaw +0x3C
-0x020f6438 thunk_Obj15D_Draw  # this -= 0x48, then Obj15D_Draw
-0x020f6470 CarryTrailNode_GetPos  # (node, out): VEC_Lerp(+4, *(+0x10), t = +0x14 - +0x18); node at +0xA4 of TussleToken/Obj151
+0x020f61a0 WishSceneryCluster_Draw  # secondary slot 2: func_020112c8 for each of +0x150 models (+0x78/+0x90, 0x24 apart); Wish Race scenery
+0x020f6278 WishStartGate_AddMinimapIcon  # RaceIntro_Update: sprite 0x109E at Minimap_WorldToScreen(pos), affine by yaw +0x3C
+0x020f6438 thunk_WishSceneryCluster_Draw  # this -= 0x48, then WishSceneryCluster_Draw
+0x020f6470 CarryTrailNode_GetPos  # (node, out): VEC_Lerp(+4, *(+0x10), t = +0x14 - +0x18); node at +0xA4 of TussleToken/BattleLifeToken
 0x020f6498 CarryTrail_Ctor  # 0x38 bytes at racer +0x214 (scene 0x83/Token Tussle): count +0x14 = 0, params 0.5/0.25/2.0
 0x020f64b0 CarryTrail_SetParams  # +0x2C/+0x30/+0x34
 0x020f64b8 CarryTrail_SetOwner  # +0x18 = racer (Racer_Init)

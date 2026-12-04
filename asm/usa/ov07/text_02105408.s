@@ -1958,7 +1958,7 @@ WishesScene_ShopUpdate: @ 0x02106368
 	beq .Lov07_0210639a
 	ldr r0, ov07_data_021063f8 @ =0x000005c8
 	ldr r0, [r4, r0]
-	bl Obj0F4_Back
+	bl WishShop_Back
 .Lov07_0210639a:
 	ldr r0, ov07_data_021063f8 @ =0x000005c8
 	movs r1, #0x17
