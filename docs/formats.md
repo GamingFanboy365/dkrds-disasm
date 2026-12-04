@@ -338,8 +338,8 @@ parser `world()` in `tools/assets.py`, `tools/assets.py <ver> worlds`):
 
 ```
 +0x00 u32 segment count             +0x1C u32 offset of a texture bundle
-+0x04 u32 0x38 (segment table)      +0x20 u32 offset of a further section
-+0x08 u32 offset of a small table   +0x24 u32 count (usually 0)
++0x04 u32 0x38 (segment table)      +0x20 u32 offset of the segment split tree
++0x08 u32 offset of texture flags   +0x24 u32 count (usually 0)
 +0x0C u32 0xCCCCCCCC (unused field) +0x28 u32 offset (end / extra data)
 +0x10 u32 offset of visibility masks +0x2C s32, +0x30 u32: coordinates
 +0x14 u32 1                          +0x34 u32 offset (end)
@@ -349,10 +349,23 @@ parser `world()` in `tools/assets.py`, `tools/assets.py <ver> worlds`):
 
 - **Visibility**: one u32 bitmask per segment (bit *n* set = segment *n*
   can be seen from here); the test track has all bits set.
+- **Texture flags** (`+0x08`): two arrays of one u16 per world texture
+  (4 bytes per texture in all). The collision code ORs the first array's
+  entry for each hit face's texture (`CollisionResult_GetTextureFlags`,
+  `0x01FF9BEC`) to get surface properties; the second array equals the
+  first in 30 of the 44 USA worlds.
+- **Split tree** (`+0x20`): used to find the segments around a point or
+  along a line (`World_FindSegmentsInTree`, `0x01FFA128`): nodes hold an
+  s16 axis, an s32 split coordinate and an s16 skip to the far child; a
+  negative count marks a leaf listing segment indices. (Layout from the
+  code; not yet checked against the data.)
 - **Segment** header: `u16 ?, u16 ?, u16 range_count, u16 vertex_count,
   u16 uv_count, u16 colour_count`, then five u32 block offsets (relative
   to the segment), `-1`, padding, a bounding box at `+0x3C`
-  (`s32 xmin, ymin, zmin, xmax, ymax, zmax`), then `range_count` 12-byte
+  (`s32 xmin, ymin, zmin, xsize, ysize, zsize`, in units of 1/64 of a
+  vertex unit: vertices are stored divided by 64; checked against the
+  vertex extents of 723 of the 724 USA segments, the other being
+  degenerate), then `range_count` 12-byte
   **face ranges** at `+0x6C`: `u16 first_face, u16 face_count, u32 flags,
   ...`. `Segment_Draw` (`0x0200465C`) masks the flags with `0x0030020B`:
   bit 0 normal opaque, bit 1 translucent (alpha 30), `0x200` another
@@ -363,8 +376,11 @@ parser `world()` in `tools/assets.py`, `tools/assets.py <ver> worlds`):
   each), **vertices** (`s16 x, y, z`), **UVs** (`s16 u, v`, scaled by the
   texture size when drawn), **colours** (BGR555).
 - **Face**: `w0` low half = texture: `(s16)w0 >> 1` indexes the world's
-  texture bundle, `-1` = untextured (bit 0 is a separate flag); `w1` flags;
-  then three words each packing three 10-bit indices: `w2` vertices (bits
+  texture bundle, `-1` = untextured (bit 0 is a separate flag, read by
+  the collision code); `w0` high half and `w1` (three s16 at `+2`, `+4`,
+  `+6`) = the unit face normal in 1.12 fixed point (it matches the
+  winding of the vertex triple in 99.7% of the 105,146 USA faces, the
+  rest being slivers); then three words each packing three 10-bit indices: `w2` vertices (bits
   30-31: a small flag 0/1/2), `w3` UVs, `w4` colours.
 - **Occupancy mask** (one u32 per face): four 8-bit masks, each a single
   run of set bits marking which cells of the segment's box the face
