@@ -8,8 +8,8 @@ the object type; each case does `operator_new(size)` and calls the class
 constructor (directly, or behind a `bne` over the branch to the default
 handler); cases without a class go to the default handler. Also lists
 the constant types passed to the spawner (Object_Spawn). Note: the second
-list of a .lev manifest is a *different* ID space (it does not line up
-with the factory types), so it is not used here.
+list of a .lev manifest holds sound-effect IDs (docs/formats.md), not
+factory types, so it is not used here.
 Writes config/<ver>/objects.txt.
 """
 import glob

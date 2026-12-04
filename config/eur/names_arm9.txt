@@ -3761,7 +3761,7 @@
 0x0203c358 Racer_IsLocalPlayer
 0x0203c36c Racer_SetEngineSoundEnabled
 0x0203c378 Racer_IsEngineSoundEnabled
-0x0203c38c Racer_EmptyHook
+0x0203c38c SceneBase_EmptyHook
 0x0203c390 Racer_CanBeHit
 0x0203c3e8 Racer_IsHitReactionActive
 0x0203c418 Racer_HasShield
@@ -3988,7 +3988,7 @@
 0x020418c4 SceneBase_StopWipe
 0x02041d8c List_Dtor
 0x02041d98 List_Clear
-0x02041db0 Character_DeclareObjectTypes
+0x02041db0 Character_DeclareVoiceSounds
 0x02042c08 Vehicle_DeclareAssets
 0x02042d18 BgTable_DeclareAssets
 0x020430f8 Obj11D_EmitBurst

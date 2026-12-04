@@ -124,7 +124,7 @@
 0x02074e4c MI_UncompressHuffman
 0x02074f24 MI_UncompressRL8
 0x0200d8e4 AssetDeps_Contains     # (deps, id, list) -> nonzero if id already declared
-0x0200d920 AssetDeps_Add          # (deps, id, list): list 0 = asset ID, list 1 = object type ID
+0x0200d920 AssetDeps_Add          # (deps, id, list): list 0 = asset ID, list 1 = sound-effect ID (Sound_LoadScene filters by it)
 0x0200dda8 AssetSet_Find          # (set, id) -> pointer to the asset data after its 8-byte header, or NULL
 0x0200e09c Asset_Get              # (id): level set, then ALWAYS_LOADED set, then a small keyed cache
 # matched against reference objects (conv)
@@ -468,7 +468,7 @@
 0x02016b88 Texture_Init           # (slot, data, flag)
 0x0203f620 Game_RequestScene      # (scene id): stored at 0x020D0C34, applied by Game_ChangeScene
 0x0203f398 Game_ChangeScene       # switches to the requested scene: heap/asset reset, Scene_CallVirtual0ById, current scene at 0x027E0BC8
-0x02040e64 Track_FromScene        # (scene id) -> track index via the 20-entry track table at 0x0209873C
+0x02040e64 Track_FromScene        # (scene id) -> track index via the 37-row (0x1C bytes, ordered by hub) track table at 0x0209873C
 # main loop / interrupts
 0x020722e4 OS_SetIrqFunction
 0x020723ec OS_EnableIrqMask
@@ -3587,7 +3587,7 @@
 0x0203c02c Racer_IsLocalPlayer  # handle +0x10 == Net_GetLocalPlayerId()
 0x0203c040 Racer_SetEngineSoundEnabled  # (racer, flag): byte +0x7E4; set together with vfunc 0x50/0x4C (claim/free engine sound slot), read by VfuncD4
 0x0203c04c Racer_IsEngineSoundEnabled  # returns byte +0x7E4
-0x0203c060 Racer_EmptyHook  # empty function (bx lr); only call is at the end of SceneBase_Ctor
+0x0203c060 SceneBase_EmptyHook  # empty function (bx lr); only call is at the end of SceneBase_Ctor
 0x0203c064 Racer_CanBeHit  # 1 unless shield aura (slot +0x65C type 1-4), invulnerable (+0x288 > 0 or +0xC1) or Racer_IsHitReactionActive
 0x0203c0bc Racer_IsHitReactionActive  # spin-out +0x82C, spin +0x830 or float +0x840 non-zero, or squash timer +0xAC >= 0; blocks weapon use
 0x0203c0ec Racer_HasShield  # aura slot +0x65C holds type 1-4; Mine/BubbleTrap/Missile hit handlers test it
@@ -3962,7 +3962,7 @@
 0x0204140c SceneBase_StopWipe  # if mode +4: HBlank IRQ off, mode/dir = 0, final window state from +0xC (OnVBlank/OnHBlank effect)
 0x020418d4 List_Dtor  # List_Clear, returns this; registered as a global destructor (scene list 0x020D2464)
 0x020418e0 List_Clear  # List_Remove the head until the list is empty
-0x020418f8 Character_DeclareObjectTypes  # (deps, character, flags): 6 object types per character (0x020981E8): bit0 first 3, bit1 last 3
+0x020418f8 Character_DeclareVoiceSounds  # (deps, character, flags): 6 SE ids per character (0x020981E8; hit 1-3, laugh 1-3): bit0 first 3, bit1 last 3
 0x02042750 Vehicle_DeclareAssets  # (deps, mask, probably 1 car/2 hover/4 plane): objects 0xC-0x16, 0xDD/0xDE, 0xE0 + assets
 0x02042860 BgTable_DeclareAssets  # (deps, bg id): BgTable_Find entry asset +2 and 3 ids of each of 4 enabled layers (0x10 each)
 0x020428c4 AssetDeps_EmptyHook  # empty; called with the deps object by RaceDeps_Collect/CutsceneDeps_Collect
@@ -5568,3 +5568,243 @@
 0x0201b198 Bitmap4bpp_ToSprite  # linear 4bpp bitmap -> 8x8-tiled sprite data (0x02015474); DataBrowser, BillboardPicker
 0x0201b208 Image_Build4bpp  # (pixels, w, h, &out, &size): heap block with header (format 3, w, h, size w*h/2) + copy
 0x0201b26c Sound_InitDriver  # MIC_Init, NNS_SndInit, handle 0x020D0158 + 16 SE slots 0x020D015C (0x24 each); Game_Init
+0x0201e6d4 Spline_CatmullRomDerivative  # (_, t, t^2, p0..p3): 0.5*((-3t2+4t-1)p0+(9t2-10t)p1+(-9t2+8t+1)p2+(3t2-2t)p3)
+0x0201e78c SplinePath_BuildSamples  # (path, _, noFrame): +0x2C+1 samples (0x34 B) of segment +0x1C..+0x28: pos, frame +0xC/+0x18/+0x24, dist +0x30
+0x0201e9ac SplinePath_SeekSegment  # (path, dist): +0x18 until node dist[i+1] <= dist < dist[i+2]; 1 = ran off end (loops if +0), 2 = before start
+0x0201ea2c SplinePath_FindSample  # (path, dist, &rem): first sample with +0x30 >= dist; rem = dist - previous sample's distance
+0x0201ea6c SplinePath_LocateDistance  # (path, &dist, &rem, noFrame): seek segment, wrap/clamp dist, shift window + rebuild samples; sample idx
+0x0201eaec SplinePath_ResetWindow  # 4 control nodes +0x1C..+0x28 from start placement +8 (next links) or node array +0xC
+0x0201eb34 SplinePath_ShiftForward  # next node after +0x28 (link or array); slides +0x1C..+0x28 window up; 0 at end
+0x0201eb6c SplinePath_ShiftBack  # node before +0x1C (prev link or array); slides window down; 0 at start
+0x0201eba4 SplinePath_Shift  # (path, n): ShiftForward n times (n > 0) or ShiftBack -n times, stops at the end
+0x0201ebe8 SplinePath_CountNodes  # follows next links from start +8; on a loop back to start sets byte +0 = 1 and count += 3
+0x0201ec20 SplinePath_ArrayPrevNode  # (path, node): entry before node in node array +0xC, 0 if it is the first
+0x0201ec40 SplinePath_ArrayNextNode  # (path, node): entry after node in node array +0xC, 0 if it is the last (+0x14 - 1)
+0x0201ec64 SplinePath_ComputeNodeDistances  # resets window; dist array +0x10: [0],[1],[n-1] = 0, [i+2] = accumulated segment lengths
+0x0201ecb0 SplinePath_AddSegmentLength  # (path, len): len + polyline length of the current segment sampled +0x2C times (Catmull-Rom)
+0x0201edb4 Placement_GetPrevLinkCount  # (record, base): s16 +0 of link block at base + record s16 +2 (0 if no block)
+0x0201edd0 Placement_GetNextLinkCount  # (record, base): s16 +2 of link block at base + record s16 +2 (0 if no block)
+0x0201edec Placement_GetPrevLink  # (record, i, base): base + link block offset[i] if prev count > 0, else 0; SplinePath_ShiftBack
+0x0201ee14 Placement_GetNextLink  # (record, i, base): base + offset[prevCount + i] if next count != 0; PathFinder, SplinePath
+0x0201ee44 WaveSimList_Init  # (list, placements): count +0 of type 0x43 records, WaveSim_Ctor each (+0x1C), texture 0xC29 or 0x8CE
+0x0201eee0 WaveSimList_InitRandom  # Rand32 context at +4: fixed seed 0x03F1A78B2F45D307, mul 0x5D588B656C078965, add 0x269EC3
+0x0201ef10 WaveSimList_Dtor  # deletes each WaveSim in +0x1C (WaveSim_Dtor), the array, count +0 = 0; scene dtors
+0x0201ef5c WaveSimList_FindForSegment  # (list, segment, &record): sim whose 0x43 record rect holds the segment; WaterPatch_Init (patch +4)
+0x0201efa8 WaveSimList_IsSegmentInRecord  # (list, segment, record): segment XZ box (+0x30/+0x38 *64, sizes +0x48/+0x50) in rect +0x24/+0x28
+0x0201f034 WaveSimList_Update  # WaveSim_Update on every sim; RaceScene/BalloonChallenge/hub update
+0x0201f058 WaveSimList_AddRandomRipples  # every 40 frames (+2): each sim gets +0x28 at a random cell (Rand32 +4)
+0x0201f0b4 WaveSim_Ctor  # (sim, record 0x43, tex asset): 2 s16 height grids (w*4+2)x(d*4+2) +0x34/+0x38, wave coefs +0x20..+0x28
+0x0201f1dc WaveSim_Dtor  # WaveSim_FreeHeights, returns this
+0x0201f1e8 WaveSim_FreeHeights  # deletes the height buffer +0x34, clears +0x34/+0x38
+0x0201f200 WaveGrid_Step  # ARM (cur, prev, w, d, a, b, c): new = (cur*a + prev*b + 4-neighbour sum*c) >> 12 into prev
+0x0201f28c WaveSim_Update  # WaveGrid_Step with coefs +0x20..+0x28, swaps buffer +0x3C; texture frame +0xC ping-pongs every rec+0x37 ticks
+0x0201f31c Mem_CopyHalfwords  # ARM (src, dst, bytes): unrolled 16-bit copy, 8 at a time; WaveSim_CopyHeights
+0x0201f374 WaveSim_CopyHeights  # ARM (sim, out, w, h, x, z): w*h block of current heights from (x, z), wrapping; WaterPatch_Draw
+0x0201f478 WaveSim_GetHeight  # ARM (sim, x, z): current height at (x mod w, z mod d); WaterPatch_SampleHeight
+0x0201f4cc WaveSim_AddHeight  # (sim, x, z, amount): current grid cell += amount (ripple impulse)
+0x0201f4f0 WaveSim_InitTexture  # (sim, asset): Texture_Init on this, frame +0xC = 0, step +0xD = 1, tick +0xE = 0
+0x0201f510 WaveSim_LoadTextureFrame  # tail call func_02016c30(this, arg, frame +0xC); WaterPatch_Draw
+0x0201f51c WindowWipe_SetAlternate  # (flag): byte 0x027E0B58; SceneBase_StartWipe
+0x0201f528 WindowWipe_OnVBlank  # (frame, progress): 0x027E0B60 = clamp 0..1, screen 0x027E0B5C = frame&1 if alternating; line 0
+0x0201f568 WindowWipe_Begin  # (progress): window 0/1 setup on both engines (WININ/WINOUT, DISPCNT bits), full or empty
+0x0201f650 WindowWipe_End  # (progress): >= 1.0 windows fully open on both engines, else DISPCNT window bits cleared
+0x0201f698 WindowWipe_SetLine  # ARM (scanline): diagonal wipe edge from progress 0x027E0B60 into WIN0H/WIN1H; SceneBase_OnHBlank
+0x0201f818 ScratchStack_Init  # (size, fromHeap): buffer 0x027E0B6C from Heap_Alloc or DTCM arena lo, sets stack 0x020D0AEC
+0x0201f860 ScratchStack_Shutdown  # Heap_Free buffer 0x027E0B6C if it came from the heap, clears it; Game_ChangeScene
+0x0201f8c0 Heap_InitSystem  # (nBins, bins): OS_Init, takes the main arena, Heap_InitRegion, mutex 0x020D0B08, registry
+0x0201f940 Heap_FreeUnlocked  # (heap): Heap_FreeUnlockedBlocks under the heap mutex; Game_ChangeScene
+0x0201fa94 Heap_AllocFromList  # (size, align, tag, heaps[], n): Heap_AllocInHeap on each heap until one succeeds
+0x0201faf4 Heap_Realloc  # (ptr, size, heap): same size keeps, smaller HeapBlock_Shrink, larger alloc + copy + Heap_FreeLocked
+0x0201fb68 Heap_CreateChild  # (heap or 0, size): carves size+0x28 from the parent's free tail blocks, new heap, HeapRegistry_Add
+0x0201fc20 Heap_DestroyChild  # (heap): unlinks it from the heap chain, returns its memory to the previous heap, HeapRegistry_Remove
+0x0201fca4 Heap_SetCurrent  # (handle or 0 = main): 0x020D0AF0+0xC = handle & 0x0FFFFFFF, returns the old current heap
+0x0201fcc4 Heap_SetFallback  # (handle or 0 = main): 0x020D0AF0+8 (second try in Heap_AllocLocked); returns current +0xC
+0x0201fce4 Heap_CreateInBuffer  # (start, size, nBins, bins): Heap_InitRegion, returns heap | 0xF0000000, -1 if no start
+0x0201fd00 Heap_CreateInBufferSimple  # (start, size): Heap_CreateInBuffer without bins; scene ctors
+0x0201fd0c Heap_GetLargestFree  # (heap): Heap_ForEachBlock with Heap_MaxFreeBlockCallback under the mutex
+0x0201fd3c Heap_AllocRemaining  # (&outMax, align, reserve, tag, heap): allocates largest free block - align - reserve
+0x0201fd90 Heap_TagStub  # empty; called with 0x1A/0x22 just before operator_new: probably a stripped debug alloc-tag hook
+0x0201fd94 Heap_LockBlock  # (ptr): sets flag bit 1 (kept by Heap_FreeUnlockedBlocks) under the mutex
+0x0201fdb4 Heap_UnlockBlock  # (ptr): clears block flag bit 1 under the mutex
+0x0201fe34 HeapBin_InitSized  # (heap, bin, start, def{max, size}): 32-aligned free block of def size (clamped to end); returns used
+0x0201fe8c HeapBin_InitRemainder  # (heap, bin, start, end): last bin, one free block to end, max = whole arena
+0x0203db14 PartBillboard_SetupObject  # (camPos, ctx, view, rotOrder): ctx+0x5C = view*SRT, +0x2C inverse, +0x1C cam in object space
+0x0203dbcc PartBillboard_Place  # ARM (ctx, sprite, order): sprite at attach +0xC faces camera; view frame 0-14 -> +0x18, matrix +0x1C
+0x0203e130 Obj088_Vfunc38  # slot 0x38 (this, out): out = row 2 (Z axis) of matrix +0xB4 times -1.0
+0x0203e170 TimeRecords_Reset  # 28 tracks x 3 vehicles x mirror 0/1: default course and lap times, holder -1
+0x0203e230 TimeRecords_ClearHolder  # (rec, code): holder bytes +0x2A0/+0x348 equal to code become -1
+0x0203e290 TimeRecords_SetCourse  # (rec, track, vehicle, mirror, time, player): u16 +0, holder +0x2A0; func_0203ef58
+0x0203e2c4 TimeRecords_GetCourseTime  # (rec, track, vehicle, mirror): u16 at +0 + track*0xC + vehicle*4 + mirror*2
+0x0203e2d8 TimeRecords_GetCourseIcon  # (rec, track, vehicle, mirror): TimeRecords_HolderToIcon(holder +0x2A0, 0)
+0x0203e2f4 TimeRecords_GetCourseIconFrom  # the same with an explicit icon table (stack arg)
+0x0203e310 TimeRecords_SetLap  # (rec, track, vehicle, mirror, time, player): u16 +0x150, holder +0x348
+0x0203e34c TimeRecords_GetLapTime  # (rec, track, vehicle, mirror): u16 at +0x150 + track*0xC + vehicle*4 + mirror*2
+0x0203e368 TimeRecords_GetLapIcon  # TimeRecords_HolderToIcon(holder +0x348, 0)
+0x0203e384 TimeRecords_GetLapIconFrom  # the same with an explicit icon table (stack arg)
+0x0203e3a0 TimeRecords_GetDefaultCourseTime  # (track, vehicle 0-2): u16 table 0x0208CDE4 (6 B per track), else 0x8C64
+0x0203e3e0 TimeRecords_GetDefaultLapTime  # (track, vehicle 0-2): u16 table 0x0208CE8C, else 0x8C64; RaceScene_UpdateRace
+0x0203e420 TimeRecords_PlayerToHolder  # (player): local -> -2 - profile 0x020D0C10, connected remote -> byte 0x020D0C9C[p], else -1
+0x0203e468 TimeRecords_HolderToIcon  # (code, table): -1 -> 0xFFFF, >= 0 -> code - 0x20, local profile -> 0x020D1230+0x34 icon
+0x0203e4cc Character_GetNameText  # (character 1-12): text 0xBDC Tiptup .. 0xBE5 T.T., 0xF51 Taj, 0xF52 Wizpig; else Diddy 0xBDE
+0x0203e558 Character_GetVoiceSounds  # (character): 0x020981E8 + ch*0x18: 3 hit SE ids, 3 laugh SE ids
+0x0203e568 Character_GetRandomVoiceSound  # (character, hit): random (RNG 0x027E0C10) of the 3 hit (1) or laugh SEs
+0x02040d48 Game_SetRegionId  # stores 1 in 0x020D0C44 at boot (func_0203e8d8); read by WifiSession_StartMatching; probably region
+0x02040d54 SaveSlot_ReadName  # (slot, out wstr): SaveSlot_TryReadName, card-error handler func_0205de60 on failure
+0x02040d64 SaveSlot_TryReadName  # opens save dir 7, finds entry id == slot, copies its name wstr (+0x1FA); FrontEndScene "LOAD THIS GAME"
+0x02040dc8 SaveDir_FindFreeId  # collects entry ids < 0xFFE0, func_020104fc (sort, first gap) -> lowest unused id; save writer
+0x02040e24 Track_GetNameTextId  # (track): s16 table 0x0208CF44 (0x76E ANCIENT LAKE, ...) -> Text_Get
+0x02040ea0 Hub_GetTracks  # (hub scene, out[4]): track ids of the track-table rows whose hub (+4) matches
+0x02040ec8 Scene_GetHub  # (scene): hub (+4) of the track-table row that has the scene in one of its 5 columns, 0 if none
+0x02040f94 TrackTable_GetTrackAt  # (row): track id (+0) of row of the 0x1C-byte table 0x0209873C
+0x02040fa4 TrackTable_GetSceneAt  # (row, column): scene column +8+4*col of the track table row
+0x02040fb8 Track_GetClearColor  # (track): 0x19F (orange RGB555) for track 1 Fossil Canyon, else 0; G3X_SetClearColor
+0x02040fc8 Scene_GetClearColor  # Track_FromScene then Track_GetClearColor; RaceScene_Ctor / TokenTussleScene_Ctor clear colour
+0x02040fd4 SavingNotice_Ctor  # static object 0x020D0C64 (func_0208b924): SavingNotice_Reset
+0x02040fe0 SavingNotice_Dtor  # frees the text sprite +0 (vfunc 0x10); registered global destructor
+0x02040ff8 SavingNotice_Update  # while saving (func_02040870) shows text 0xCC7 "Saving. Do not power off!" at +4/+8, else hides it
+0x02041060 SavingNotice_SetPosition  # +4 = x, +8 = y
+0x02041068 SavingNotice_Reset  # sprite +0 = 0, position (0x80, 0xAF)
+0x0204375c PaintCanvas_StampBrush  # (canvas, x, y): PaintCanvas_FillCell for brush size +0x3C 0 = 1 cell, 1 = 2x2, 2 = 3x3
+0x02043818 PaintCanvas_FloodFill  # (canvas, point*): scanline fill of the clicked colour with +0x38 via FloodStack (0x200 entries)
+0x0204396c PaintCanvas_TouchDraw  # (canvas, x, y): while touched stamps / draws a line (func_0201aba8) from the last point +0x30/+0x34
+0x02043a14 PaintCanvas_TouchDrawTwoColour  # as TouchDraw, sets +0x42; stamps with colour arg r3 then with +0x38; Obj108/Obj061
+0x02043b10 PaintCanvas_TouchErase  # PaintCanvas_TouchDraw with colour +0x38 temporarily 0
+0x02043b24 PaintCanvas_FillAt  # (canvas, screen x, y): if inside, PaintCanvas_FloodFill at the local point; returns 1/0
+0x02043b5c PaintCanvas_PickColour  # (canvas, x, y, *out): if inside, colour at the local point -> *out; returns 1/0
+0x02043b98 PaintCanvas_LoadTiled4bpp  # (canvas, tiled 4bpp image): one pixel per cell (cols +0x1C x rows +0x20) -> FillCell
+0x02043bf8 PaintCanvas_LoadPacked  # (canvas, bytes): two cells per byte (low nibble, high nibble) -> FillCell
+0x02043c6c PaintCanvas_SavePacked  # (canvas, out, size): needs cols*rows/2 bytes; packs two cell colours per byte
+0x02043ce8 PaintCanvas_SaveTiled4bpp  # (canvas, out, size): needs cols*rows/2; cell colours -> Tiled4bpp_SetPixel; returns bytes
+0x02043d58 FloodStack_Push  # (stack, u16 packed x<<8|y): 0x200 u16 entries, count at +0x400; 0 when full
+0x02043d7c FloodStack_Pop  # (stack, u16 *out): 1 when empty, else pops into *out
+0x020440dc TextFrame_GetAssetForWidth  # (text width, alt): asset 0x9C8..0x9CD (alt: 0x119C..0x11A1) for widths <32,<64..; Net
+0x02044fe4 MenuScene_SetWorldView  # (scene, view): view vfunc 8(0), current WorldView 0x027E0BEC = view, scene +0x290
+0x02045988 TouchHash_Ctor  # MenuScene +0x74 (global 0x027E0BE8): vtable 0x02099000, 0x40 8-byte buckets, count +0x204
+0x020459bc TouchHash_Dtor  # array destructor of the 0x40 buckets (TouchBucket_Dtor)
+0x020459d4 TouchBucket_Ctor  # head +0 = tail +4 = 0
+0x020459dc TouchBucket_Dtor  # TouchBucket_Clear
+0x020459e8 TouchBucket_Clear  # unlinks nodes (func_020180bc) until the head is empty
+0x02045a20 ResultsDeps_Ctor  # vtable 0x020991A8, AssetDeps_Build; RootScene_Update for scene 0x13 (LEVEL_RESULTS)
+0x02045a34 ResultsDeps_AddCommon  # ~100 AssetDeps_Add of the results-scene asset set (characters, vehicles, ...)
+0x020461bc Character_RemoveAssets  # (deps, character 1-12, vehicle): AssetDeps_Remove of two character assets (vehicle 1 variant)
+0x020464b4 Vehicle_RemoveAssets  # (deps, vehicle 0-2): removes the assets Vehicle_DeclareAssets adds (0x513/0x501, ...)
+0x02046524 ResultsDeps_Collect  # vtable slot 0: AddCommon, then removes current vehicle/players' characters and trophy assets
+0x0204671c Obj12D_SetVehicleCharacter  # vehicle +0x48 vfunc 0x50 (character id); LobbyPlayerList_Vfunc0C; probably character
+0x02046728 Obj12D_SpawnVehicle  # (this, vehicle 0-2): spawns object 0x13F/0x140/0x141 -> +0x48, state 0x020991F8
+0x0204678c Obj12D_SetVehicleLook  # vehicle +0x48 vfunc 0x54 (VehicleLook*)
+0x02046798 Obj12D_SetPath  # (this, slot): +0x4C, path points from table 0x02099250/0x02099260 -> +0xC0, func_0201e360
+0x0204683c Obj12D_SetFieldBC  # +0xBC = 1 (LobbyPlayerList_Vfunc0C)
+0x02046844 Obj12D_RequestLeave  # +0xBD = 1; Obj12D_State1 then switches to State3 (drives out, then destroyed)
+0x02046b10 TrophyRace_Start  # (hub scene): race 0, return scene +8, cup = TrophyRace_CupFromHub, default vehicle; 1st scene
+0x02046b4c TrophyRace_CupFromHub  # hub scene 0x79-0x7D -> 0-4, 0 -> 5
+0x02046b8c TrophyRace_NextScene  # race +0xC += 1: next scene of cup table 0x02099878, return scene after 4; RaceScene
+0x02046bb8 TrophyRace_GetDefaultVehicle  # Track_GetDefaultVehicle(track of current race, table 0x020998D8)
+0x02046bd8 TrophyRace_IsFinished  # race index +0xC >= 4
+0x02046bec TrophyRace_GetCup  # 0x020D247C +0
+0x02046bf8 TrophyRace_GetRaceIndex  # 0x020D247C +0xC
+0x02046c04 TrophyRace_GetReturnScene  # 0x020D247C +8
+0x02046c10 TrophyRace_SetField4  # 0x020D247C +4 (ov01)
+0x02046c1c TrophyRace_GetField4  # 0x020D247C +4 (Obj0E7_Init)
+0x02046c28 TrophyRace_GetCupTrackMask  # (cup): bit mask of its 4 tracks: 0xF, 0xF00, 0xF0, 0xF000, 0xF0000
+0x02048168 LevelWorld_Ctor  # 0x2C-byte object (scene +0xDC): World_Ctor then LevelWorld_InitTexScroll; race/hub/boss scenes
+0x02048180 LevelWorld_InitTexScroll  # registers bundle 0x81B; flags +0x29 for 5 texture hashes present; asset 0x10FF texture swap
+0x020482b4 LevelWorld_UpdateTexScroll  # unless paused (func_0203f8a8): Texture_SetScroll on the flagged textures, offsets +0x18..
+0x020483a8 PlaneCamera_Ctor  # (this, racer): FollowCamera_Ctor, vtable 0x02099A74, angle mode, racer +0x108; Obj0F9_Vfunc58
+0x020483fc PlaneCamera_UpdateAngles  # slot 0x10: lerps +0x10C / yaw +0x94 / pitch +0x90 from the plane racer's state
+0x02048530 PlaneCamera_GetRacer  # slot 0: returns +0x108
+0x02048538 PlaneCamera_Dtor  # slot 2: FollowCamera_DtorBase
+0x02048544 PlaneCamera_DeletingDtor  # slot 3
+0x02048558 TrackCamera_Ctor  # (this, path, placements, racer): vtable 0x02099A94, +0x98/+0x94/+0x90, calls Update
+0x02048594 TrackCamera_Update  # slot 1: eye = chosen spot, target = racer position; eye moves toward it beyond 13.0
+0x02048610 TrackCamera_FindSpotForSegment  # (this, segment): placement type 0x6A camera spot on that path segment, if allowed
+0x0204877c TrackCamera_ChooseSpot  # searches spots from the racer's path segment forwards/backwards (TrackPath_Next/PrevIndex)
+0x02048844 TrackCamera_IsSpotAllowed  # (this, spot, node): current spot, or linked 0x70/0x6D placements naming the racer's node
+0x020488d0 TrackCamera_Dtor  # slot 2: empty
+0x020488d4 TrackCamera_DeletingDtor  # slot 3: operator_delete
+0x020488e0 FollowCamera_Ctor  # (this, racer): Camera_Ctor, vtable 0x02099AAC, distances +0xA4..+0xB4 = 1.0; Car/Hover/Plane
+0x02048980 FollowCamera_Dtor  # slot 2: restores WorldView FOV 0x2AA8F (WorldView_SetFov)
+0x020489a4 FollowCamera_DeletingDtor  # slot 3
+0x020489cc FollowCamera_DtorBase  # non-virtual copy called by Car/Hovercraft/PlaneCamera destructors
+0x020489f0 FollowCamera_ClearFieldBB  # +0xBB = 0 (FollowCamera_Ctor)
+0x020489f8 FollowCamera_HandleCollision  # eye blocked (func_02048bc4): sets +0xBA, pulls distance +0xAC in; func_02048d24
+0x02048bc4 FollowCamera_SweepEye  # sphere sweep racer pos +0xC4 -> eye +0x10 (World_SweepSphereBetween), slides; hit normal out
+0x0203e608 Scene_IsBoss87Or89InMode3  # (scene): 1 if word 0x020D0C24 == 3 and scene is 0x87 (Smokey) or 0x89 (Wizpig 2); Racer_Init
+0x0203e6c4 Scene_IsCutscene  # (scene): 1 for 0x90-0xBF and 0xCD-0xD0 (overlay 4 cutscene/unlock scenes)
+0x0203e824 Profile_SetDefaults  # profile 0x020D1070: volumes +0/+1 (level 4), +2/+3, icon/billboard 0xFFFF, owner name, looks
+0x0203e8d8 Game_InitLanguage  # once (game +2): language 0x020D0C48 from region word 0x020D0C44 / owner-info language
+0x0203e948 Game_InitSessionDefaults  # language, race points, Progress_ResetSystemData, clears 0x027E0B8C/90, vehicle, slot = -1
+0x0203e98c Game_ResetMatchState  # clears option bytes, race points/trophy scores, the 3x8 net vehicle looks, 0x020D0C9C[8] = -1
+0x0203ea74 Game_ClearRacePoints  # 8 words at 0x020D0CBC (per-player points added by ResultsScene_Load)
+0x0203ea88 Game_ClearTrophyScores  # 8 words at 0x020D0C7C (ResultsScene_Load adds 3/2/1, trophy 0x88888/44444/22222)
+0x0203ea9c Game_ResetRaceOptions  # clears game +1, mirror flag 0x027E0B70, bytes 0x027E0B90 / 0x027E0B8C; front-end pages
+0x0203eac0 PlayerInfo_InitAll  # 0x020D0C38 = 8, PlayerInfo_LoadCharacters, info +0x28 = 3 for the 8 entries (0x020D127C)
+0x0203eae8 PlayerInfo_CopyVehicleLook  # (vehicle 0-2, player): look from net table (connected) or profile -> info[player]+0x34
+0x0203ebd0 PlayerInfo_RandomizeOpponentCharacters  # player 0 char defaults to 3; players 1-7 get distinct random chars (LCG)
+0x0203ec64 PlayerInfo_LoadCharacters  # info[i]+0x24 = profile bytes +4..+0xB; Adventure 2: SetPlayerCharacter(profile +0x1F0)
+0x0203ec9c PlayerInfo_SaveCharacters  # profile bytes +4..+0xB = info[i]+0x24 (character select)
+0x0203ecbc PlayerInfo_SetPlayerCharacter  # (character): player 0 takes it; the player who had it gets the old/first free one
+0x0203ed64 PlayerName_Init  # (player): name 0x020D0EE0+i*0x16 from net, profile name, owner name, or character name text
+0x0203ee4c Character_GetPortraitAssets  # (character 1-12, &a, &b): asset ids 0xE72-0xE7B/0x1344 and 0x7ED-0x7FC/0x99x/0x11BE
+0x0203ef58 TrackRecords_UpdateFromRace  # compares race/lap times (0x020D0F90) with records 0x020D15D4 of track; 1 if new record
+0x0203f608 World_SetCurrent  # stores the world pointer 0x027E0BEC (used with World_AddBounds); scene ctors/dtors
+0x0203f614 ColliderList_SetCurrent  # stores the collider list pointer 0x027E0BE4; race/hub/boss scene ctors
+0x0203f670 Game_RequestSoftReset  # on L+R+START+SELECT: game +7 = 1 unless download play (0x027FFC40==2) or 0x027E0B84/9C set
+0x0203f734 Game_OnPreSleep  # PM pre-sleep callback (lid closed): mutes, opens the Obj0EC pause menu if in play
+0x0203f7b4 Game_OnPostSleep  # PM post-sleep callback: restores volume (profile +0), resumes if game +5
+0x0203f7d8 Game_AutoSave  # Save_WriteCurrentSlot in Adventure 2, or Adventure before A2 started; key/balloon pickups
+0x0203f800 Game_GetViewFocusPos  # (out vec): local racer pos if it is the camera target of view 0x027E0BA8, else camera pos
+0x0203f864 Input_Dtor  # global destructor of the input object 0x027E0C48: clears the handler list at +0x14
+0x0203f874 PlayerInfo_Ctor  # 0x48-byte entry (array of 8 at 0x020D127C): VehicleLook_Ctor(+0x34)
+0x0203f884 Pause_Request  # (mask, now): next mask 0x020D2414 |= mask; if now also current 0x020D2410
+0x0203f898 Pause_Update  # per frame (Game_Init loop): current = next, next = 0
+0x0203f8a8 Pause_IsPaused  # current pause mask 0x020D2410 != 0; scene updates skip object/HUD work
+0x0203f8bc Pause_HasFlags  # (mask): current pause mask & mask
+0x0203f8d0 Progress_ResetAll  # Progress_ResetSystemData + Progress_ResetGameData (save data menu)
+0x0203f8e0 Progress_ResetSystemData  # zeroes +0x118 (0x400 bytes, saved in the system file), init, sound ids +0x50C = 0xFFFF
+0x0203f920 Progress_ResetGameData  # zeroes +0x28 (0xF0 bytes) and Progress_Clear: the part saved in the game slot file
+0x0203fa0c Progress_SetNibble00  # (prog, value): replaces the nibble(s) of +0x00 that value occupies (5 nibbles; 8 = done)
+0x0203fad4 Progress_IsWorldUnlocked  # (prog, 0-5): flags 0x40/0x400/0x100/0x1000, bits 0x10-13 of +0x0C, misc flags; TrackPicker
+0x0203fd20 Progress_HasFlag4000OrA2Started  # Progress_HasFlags(0x4000) or +0x64; shop and front-end main menu
+0x0203fec0 Progress_SetRankF4  # (prog, mode, bit, level 0-2): sets bit in word +0xF4+mode*0xC+level*4, clears lower levels
+0x0203ff14 Progress_GetRankF4  # (prog, mode, bit): highest level 2..0 whose +0xF4 word has the bit, else -1; balloon challenge
+0x0203ff54 Progress_HasAnyRankF4From  # (prog, mode, level): any of 20 bits set in the +0xF4 words from level to 2
+0x0203ffac Progress_HasBit2CForAllTracks  # 1 if every track 0-19 has its +0x2C bit for each allowed vehicle (Track_IsVehicleAllowed)
+0x020401d0 Progress_SetCurrentHub  # (prog, mode, hub scene): index in table 0x02098720 (0x7E,0x79-0x7D,0x7F) -> +0x10C/+0x10D
+0x02040210 Progress_GetCurrentHub  # (prog, mode): hub scene id from +0x10C (Adventure) / +0x10D (Adventure 2)
+0x02040284 Progress_AddPendingCutscene  # (prog, scene, cutscene): two pairs at +0x10/+0x14; RaceScene_SaveResults
+0x020402e0 Progress_GetPendingCutscene  # (prog, scene): cutscene queued for it or 0; Game_ChangeScene plays it instead
+0x02040320 Progress_ClearPendingCutscene  # (prog, cutscene): removes its pairs; key/TT-unlocked cutscenes call it
+0x020403d8 Progress_CountAmuletPieces  # count of flags 0x40/0x100/0x400/0x1000 (table 0x0208CF34); ProgressPanel_Init
+0x02040410 Progress_GetAmuletCutscene  # piece count 1-4 -> Wizpig amulet cutscene 0xAD-0xB0, else 0; boss lose cutscenes
+0x02040444 Save_LoadSystemOrError  # Save_LoadSystem, error handler 0x0205DE60 on failure; ESRB scene
+0x02040454 Save_LoadSystem  # reads save entry 8 if present, Save_Deserialize -> loaded flag 0x020D2418+6
+0x020404b0 Save_IsSystemLoaded  # byte 0x020D2418+6
+0x020404bc Save_BeginWriteSystem  # 0 if busy; Save_Serialize into entry 8 (overwrite if present), Save_Update(0)
+0x02040540 Save_LoadGameSlotAndApply  # (slot): loads profile/progress, applies volumes (profile +0/+1) and +3 setting
+0x02040588 Save_LoadGameSlotOrError  # Save_LoadGameSlot, error handler 0x0205DE60 on failure
+0x02040598 Save_LoadGameSlot  # (slot, profile, progress, progress+0x28): reads entry 7 item, SaveGame_Deserialize
+0x020405f8 Save_BeginWriteGameSlot  # (slot): 0 if busy; SaveGame_Serialize into entry 7 item slot, Save_Update(0)
+0x02040684 Save_BeginDeleteGameSlot  # (slot): 0 if busy or missing; marks entry 7 item for removal, Save_Update(0)
+0x020406e4 Save_Update  # (out progress*): steps the pending write/delete (0x020D2418); then starts queued requests
+0x02040870 Save_IsBusy  # byte 0x020D2418 == 1
+0x02040884 Save_WriteCurrentSlot  # Save_RequestWriteGameSlot(current slot 0x020D0C10)
+0x02040894 Save_RequestWriteGameSlot  # (slot): starts the write, or queues it (bit 1 of +0x18) while busy
+0x020408c0 Save_DeferWriteCurrentSlot  # bit 1 of +0x24 with slot 0x020D0C10; done by Save_FlushDeferred (scene change)
+0x020408dc Save_RequestDeleteGameSlot  # (slot): starts the delete, or queues it (bit 4 of +0x18); also on corrupt data
+0x02040908 Save_RequestWriteSystem  # starts Save_BeginWriteSystem, or queues it (bit 2 of +0x18) while busy
+0x02040934 Save_FlushDeferred  # runs the deferred requests in +0x24 (write slot, delete slot, write system), clears it
+0x02040970 Save_WriteSystemBlocking  # Save_BeginWriteSystem, then Save_Update until done (ESRB scene)
+0x02040984 Save_ReadEntry  # (type, id): enables IRQs, tail-calls 0x02003D64 (open entry type, find id, read data)
+0x0204099c Save_BeginWriteEntry  # (type, data, size, id, out): generic write; new id if 0xFFFF; ghosts, sounds, data browser
+0x02040a48 Save_HasGameSlot  # (slot): entry 7 has an item with that id
+0x02040a7c Save_GetGameSlotMask  # bit per existing entry 7 item id
+0x02040ab8 CustomSound_GetDefaultSE  # (0-4): SE 7 fire_weapon, 8 hit_by_weapon, 0xCD crowd, 0xA lose_race, 0xB overtake
+0x02040aec Progress_ValidateSoundIds  # sets the 5 ids at progress +0x50C to 0xFFFF when entry 2 lacks them; returns count left
+0x02040b88 Save_Serialize  # (out size): allocates the 0xDC8-byte buffer: version 0x30DC8, language, 0x020D15D4 (0x400), 0x020D1A50
+0x02040be8 SaveGame_Deserialize  # (buf, profile, progress, progress+0x28): version 0x30328, 0x20C + 0x28 + 0xF0 bytes
+0x02040c28 SaveGame_Serialize  # (out size): buffer version 0x30328: profile 0x020D1070, progress 0x28 + 0xF0 bytes
+0x02040c80 Save_GetOtherSlotIconsNoCount  # (out): Save_GetOtherSlotIcons with a dummy count
+0x02040c8c Save_GetOtherSlotIcons  # (out, count): kind 1 = profile +0x1F4 of every other game slot; icon picker
+0x02040c9c Save_GetOtherSlotBillboards  # (out, count): kind 6 = profile +0x1F2 of every other game slot; billboard picker
+0x02040cac Save_ReadOtherSlotsFieldOrError  # Save_ReadOtherSlotsField, error handler 0x0205DE60 on failure
+0x02040cbc Save_ReadOtherSlotsField  # (kind 1/6, out u16[], count*): reads each entry 7 item but the current slot

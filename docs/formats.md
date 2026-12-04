@@ -54,13 +54,16 @@ Level/scene manifests. Two consecutive lists, each a little-endian `u16`
 count followed by that many `u16` values:
 
 1. asset IDs to load from `game/assets.bin` (USA max ID `0x1511`);
-2. a second set of small IDs (0-0x11E). Empty for menus and cutscenes.
-   **The game never reads this list**: `AssetSet_AddManifest` loads the
-   file into the set (`+0x24`), `AssetSet_ReadAll` walks only the first
-   list, and the buffer is then freed (`0x0200DD48`). It does not match
-   the object factory's types or the types in the level's placement
-   asset either, so it is most likely a leftover of the asset build
-   tools (e.g. which object definitions the level needed at build time).
+2. **sound-effect IDs** (indices into `SEQ_SE`, see [`sound.md`](sound.md);
+   0-0x11E). Empty for menus and cutscenes. Track levels list the engine,
+   weapon, character hit/laugh and track-specific effects
+   (`forward_ancient_lake.lev`: 142, among them `SE_dino_roar` and
+   `SE_splash`); `SFXTESTLEVEL.lev` lists 229. The loader itself skips this
+   list: `AssetSet_AddManifest` loads the file into the set (`+0x24`),
+   `AssetSet_ReadAll` walks only the first list, and the buffer is then
+   freed (`0x0200DD48`). The sounds a scene loads come from the code's own
+   declarations instead (`AssetDeps_Add` list 1, filtered in
+   `Sound_LoadScene`), which this list mirrors.
 
 All 148 `.lev` files in USA and EUR parse exactly this way with no
 trailing bytes. Example: `LEVEL_TEXT_MENU.lev` = `01 00 0a 03 00 00`
@@ -105,8 +108,8 @@ loose file named by its decimal ID; `game/2264.bin` and `game/2265.bin`
 are the two that remained in the shipped filesystem.
 
 Separately, game object classes declare what they need by calling
-`AssetDeps_Add(deps, id, list)` -- list 0 takes asset IDs, list 1 object
-type IDs -- 496 calls in USA, mirroring the two lists of a `.lev` file
+`AssetDeps_Add(deps, id, list)` -- list 0 takes asset IDs, list 1
+sound-effect IDs -- 496 calls in USA, mirroring the two lists of a `.lev` file
 (the manifests were most likely generated from these declarations). At
 load time the set skips IDs already present in its parent's lists.
 

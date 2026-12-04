@@ -15,13 +15,13 @@ battles), 2 (front end: `ESRB_SCREEN`, `LEVEL_TRACK_SELECT`,
 their names appear in **no** code module of either retail version
 (`tools/unref_files.py`):
 
-| file | assets | object IDs | notes |
+| file | assets | sound IDs | notes |
 |---|---|---|---|
 | `ARTUROTESTLEVEL.lev` | 211 | 34 | developer test map ("Arturo") |
 | `BENTESTLEVEL.lev` | 221 | 12 | developer test map ("Ben") |
 | `ROBTESTLEVEL.lev` | 33 | 0 | developer test map ("Rob"); the prototype's `carRob_Mat2` material may be the same Rob |
 | `TREVTESTLEVEL.lev` | 12 | 0 | developer test map ("Trev") |
-| `SFXTESTLEVEL.lev` | 1 | 229 | sound-effect test: one asset, but instantiates 229 object types |
+| `SFXTESTLEVEL.lev` | 1 | 229 | sound-effect test: one asset and 229 sound effects |
 | `LEVEL_DEBUG_MENU.lev` | 40 | 0 | assets for a debug menu (IDs 0x08-0x2C, 0x65, 0xB82, 0xF5D, 0x11C2) |
 | `LEVEL_TEXT_MENU.lev` | 1 | 0 | text-only menu (asset `0x030A`) |
 | `LEVEL_DWC_TEST.lev` | 262 | 0 | Nintendo Wi-Fi Connection (DWC) test |

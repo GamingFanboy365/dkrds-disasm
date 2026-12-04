@@ -22,9 +22,9 @@ position at `+0x20` (`Object_SetPosition`), scale at `+0x2C`
 whether code spawns that type by a constant) to
 `config/<ver>/objects.txt`.
 
-The second list in each `.lev` manifest is **not** this type space (120
-types listed by levels have no factory class, and 64 classes appear in no
-level), so it cannot be used to declare object classes unused.
+The second list in each `.lev` manifest is **not** this type space: it
+holds sound-effect IDs (see [`formats.md`](formats.md)), so it cannot be
+used to declare object classes unused.
 
 ## Base object layout (partial)
 
