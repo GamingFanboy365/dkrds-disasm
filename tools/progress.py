@@ -24,10 +24,10 @@ VERSIONS = [("usa", "USA (AWDE)"), ("eur", "Europe (AWDP)"),
 # 0.5 = structure known/partially documented, 0 = unknown.
 FORMATS = {
     "usa": {"*.lev (level asset manifests)": 1.0, "assets.bin (container, textures, models, worlds, animations)": 1.0,
-            "sound_data.sdat (NitroSDK SDAT, every entry proven used or unused)": 1.0, "dwc/utility.bin (all 342 files parsed; one cell field unknown)": 0.95,
+            "sound_data.sdat (NitroSDK SDAT, every entry proven used or unused)": 1.0, "dwc/utility.bin (all 342 files parsed; every field the code reads identified)": 1.0,
             "2264.bin / 2265.bin (copies of assets 0x8D8/0x8D9)": 1.0},
     "eur": {"*.lev (level asset manifests)": 1.0, "assets.bin (container, textures, models, worlds, animations)": 1.0,
-            "sound_data.sdat (NitroSDK SDAT, every entry proven used or unused)": 1.0, "dwc/utility.bin (all 342 files parsed; one cell field unknown)": 0.95,
+            "sound_data.sdat (NitroSDK SDAT, every entry proven used or unused)": 1.0, "dwc/utility.bin (all 342 files parsed; every field the code reads identified)": 1.0,
             "2264.bin / 2265.bin (copies of assets 0x8D8/0x8D9)": 1.0},
     "demo": {"embedded video stream (VX container, video and audio codecs; bit-exact decoder)": 1.0},
     "proto": {"embedded car/track model data and vehicle tuning (all records decoded; 3 tuning words never read)": 1.0},

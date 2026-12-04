@@ -160,18 +160,25 @@ later replaced.
   to them, and the retail player could not read them as they are.
 - **Duplicate T.T. ghosts**: 15 of the 72 ghost assets are byte-identical
   copies filling the slots of vehicles a course does not allow, so there
-  are 57 distinct T.T. ghosts.
-- **Unused cutscene shot** `0x0E07` (106 frames): loaded only by the
+  are 57 distinct T.T. ghosts. The 15 copies are never loaded: Time Trial
+  (`TrackSelectScene_InfoPageUpdate`) starts from the course's default
+  vehicle, which every course allows, and only steps to vehicles
+  `Track_IsVehicleAllowed` accepts.
+- **Unused cutscene shot** `0x0E07` (106 frames, 10.6 s): loaded only by the
   orphan manifest `LEVEL_INTRO_PART2`; no scene plays it.
-- **Missing model**: the "Wizpig defeated" shot `0x0E17` places static
-  model `0x0E14`, which is in neither the USA nor the EUR archive.
+- **Missing model, never-played scene**: the "Wizpig defeated" shot
+  `0x0E17` (666 frames, 66.6 s) places static model `0x0E14`, which is in
+  neither the USA nor the EUR archive. It does not matter: its scene
+  `0x93` (`CutWizpigDefeated`, `LEVEL_WIZPIG_DEFEATED`) is never
+  requested by any code path (the first Wizpig defeat plays `0x95`), so
+  the shot never plays.
 - **Robed Wizpig animations `0x03DD`/`0x03DE`**: clips for a 36-node
   robed Wizpig rig that are never played; their IDs appear only as
   exclusions in `CutsceneDeps_Collect`, and the Wizpig boss plays only
   29-node clips. Two cutscene shots (`0x0E17`, `0x12B1`) do animate that
   36-node rig but draw it on the 29-node model without remapping, so 97 of
-  444 vertices of `0x0339` (79 of 451 of `0x10C2`) follow the wrong bones
-  (a visible glitch in the shipped cutscenes).
+  444 vertices of `0x0339` (79 of 451 of `0x10C2`) follow the wrong bones.
+  Since `0x0E17` never plays, the glitch is visible only in `0x12B1`.
 - **Older T.T. and Wizpig rigs**: `0x04C3`/`0x04C4` are T.T. clips for an
   earlier rig with one extra bone, and `0x0F5C` a robed-Wizpig clip with
   five nodes in a different order.
@@ -192,10 +199,14 @@ later replaced.
   `0x08A0`, which are missing from `assets.bin`; nothing creates those
   types.
 - **Font 3 apostrophe**: font `0x0F02` maps `'` to cell 38, but the USA
-  sheet has 37 cells; the apostrophe artwork in cell 36 is never used
-  (the EUR sheet has 62 cells). The overread never happens in practice:
-  font 3 only draws track names, and none has an apostrophe (tentative:
-  font IDs taken from data tables were not traced).
+  sheet has 37 cells; the apostrophe artwork in cell 36 is never used.
+  The overread never happens: font 3 is passed only by
+  `TrackPicker_ShowInfo`, `MpTrackPage_ShowTrack`, `MpVehiclePage_Start`
+  and `ResultsScene_CreateRows` (track and world names, none with an
+  apostrophe), and no data table holds font 3 (the HUD definitions use
+  fonts 0 and 2, name entry 5 and 2). The EUR sheet (62 cells, `'` at 38)
+  shows that 38 is the full-sheet position, kept after USA removed `.`
+  and `:` from its sheet.
 
 ### Other dead data in asset formats (see `formats.md`)
 
@@ -234,6 +245,10 @@ later replaced.
 - **Types `0x04`, `0x0D`, `0x25`**: one record each (`central_hub`,
   `dino_domain`, `Front_end_car`) with no constructor and no code that
   reads them.
+- **AI path node size `0x6D` `+0x18`**: read only by
+  `PlaneRacer_AISteerToward` (hub warp autopilot and boss planes), so the
+  two 1.0 values on ground nodes (asset `0x0E0C`, records 66/67) are
+  never read.
 - **Stray tail bytes**: `Taj_tent` and `Front_end_car` end with 8 bytes
   no record uses (EUR has them twice), probably appended by the export
   tool on each save.
@@ -474,6 +489,13 @@ file is unreferenced by the code: every file is named by some language.
   passes English with the US flag, so it loads `usa.bmg`).
 - **EUR only**: `msg/usa.bmg.l` (the US English table with the
   `1-800-895-1672` support number).
+- **Cell tables**: the u16 at `+0x02 + 8i` of every `.nce` entry is
+  never read.
+- **Screen tiles past their tile sets**: `eb2HlAp`/`eb2HlWiFi` (rows
+  3-23 use tiles 728-1009 of `ebBgHl`'s 666) and `etNull` (tiles 271,
+  272, 313 of `etBgMain`'s 263). Nothing draws those tiles at run time
+  (only the text canvases are drawn), so the cells show empty VRAM:
+  leftover screen data.
 - **Sound**: sequences 4 and 5 of the SSAR in `sound_data.sdat` (louder
   copies of sequences 0 and 1) are never passed to `DWCi_SNDlPlay`.
 - **Simple Start Wi-Fi texts** (tentative): messages 13, 36-38, 42 and 55

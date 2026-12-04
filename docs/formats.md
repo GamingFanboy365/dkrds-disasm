@@ -305,8 +305,10 @@ Checks (script over all 72):
 **Unused / odd:** the 15 slots for vehicles a course does not allow are
 **byte-identical copies** of an allowed vehicle's ghost. Their headers
 keep the original vehicle, so only 57 distinct T.T. ghosts exist. Time
-Trial should never load the copies, assuming the menus offer only
-allowed vehicles (not checked):
+Trial never loads the copies: its vehicle choice starts at the course's
+default vehicle and left/right only steps to vehicles
+`Track_IsVehicleAllowed` accepts (`TrackSelectScene_InfoPageUpdate`, ov02
+`0x020EECD0`):
 
 | course | slot -> copy of |
 |---|---|
@@ -458,7 +460,7 @@ starts its fade-out, then the next shot starts. Accessors:
 | offset | type | meaning |
 |---|---|---|
 | `+0x00` | s16 | number of animated models (8-byte records) |
-| `+0x02` | s16 | key-frame rate: 20 (57 assets), 30 (`0x0F5A`, `0x0F7F`), 60 (`0x0D1A`, `0x1196`). The playhead advances by `rate/60` frames per `CutAnimation_Update` (x2 for `0x0F5A`), and `GetFramesLeft` = `(frames - frame) * 30 / rate`. So `rate` is key frames per second if Update runs at 60 Hz (not checked) |
+| `+0x02` | s16 | key-frame rate: 20 (57 assets), 30 (`0x0F5A`, `0x0F7F`), 60 (`0x0D1A`, `0x1196`). The playhead advances by `rate/60` frames per `CutAnimation_Update` (x2 for `0x0F5A`), and `GetFramesLeft` = `(frames - frame) * 30 / rate`. `CutsceneScene_Update` (the only caller of `CutAnimation_Update`) runs once every two VBlanks (about 29.9 Hz, dropping to 15 Hz when a frame overruns, with no catch-up). So the playhead moves `rate/2` key frames per second (`0x0F5A`: 30), a shot lasts `2 * frames / rate` seconds, and `GetFramesLeft` counts 1/15 s (1/30 s for `0x0F5A`) |
 | `+0x04` | s16 | frame count (20..666) |
 | `+0x06` | s16 | node count (2..222): the camera plus every animated model's skeleton |
 | `+0x08` | s16 | number of static models (52-byte records), 0..3 |
@@ -570,29 +572,29 @@ bytes, plus one scratch buffer of that size + 8 for the LZ output.
 
 | asset | played by | rate | frames | s | nodes | anim. | static | cam |
 |---|---|---|---|---|---|---|---|---|
-| `0x0C6D`, `0x0CC3`, `0x0CB6`, `0x0CB7`, `0x0CC2`, `0x0CB0`, `0x0D08`, `0x0D07` | CutStory (8 shots in this order) | 20 | 36-203 | 1.8-10.2 | 27-175 | 2-9 | 1 | 0 |
-| `0x0D1A` / `0x1196` (identical) | CutIntro / CutCredits | 60 | 84 | 1.4 | 111 | 42 | 1 | 0 |
-| `0x0E07` | **nothing** (only `LEVEL_INTRO_PART2`, an orphan manifest) | 20 | 106 | 5.3 | 38 | 3 | 3 | 0 |
-| `0x0E17` | CutWizpigDefeated | 20 | 666 | 33.3 | 194 | 10 | 1 | 0 |
-| `0x0E2C` | CutBalloonWin | 20 | 166 | 8.3 | 53 | 3 | 2 | 0 |
-| `0x0F5A`, `0x0F7F` | CutFinalCutscene (2 shots) | 30 | 450, 300 | 15.0, 10.0 | 222, 144 | 12, 14 | 1 | 0, 6 |
-| `0x0FAE` | CutWizpigendBeforespace | 20 | 266 | 13.3 | 97 | 5 | 0 | 0 |
-| `0x0FDB` | CutTajStartgame | 20 | 324 | 16.2 | 64 | 6 | 2 | 12 |
-| `0x0FE2`/`0x0FE3`/`0x0FE4`/`0x0FE5` | CutDinokey / Dragonkey / Icekey / Beachkey | 20 | 100 | 5.0 | 5 | 2 | 1 | 0 |
-| `0x0FED` | CutDrumstickUnlocked | 20 | 100 | 5.0 | 28 | 1 | 1 | 0 |
-| `0x1035` | CutLighthouseLaunch | 20 | 133 | 6.7 | 14 | 2 | 1 | 0 |
-| `0x1041`, `0x105D`, `0x105E`, `0x105F` | Tricky/Wally/Bubbler/Smokey boss before race | 20 | 66-73 | 3.3-3.6 | 23-30 | 1 | 1 (`0x0E29`) | 0 |
-| `0x1072`-`0x1079` | the 4 bosses' Win / Lose (in that order) | 20 | 66 | 3.3 | 23-30 | 1 | 1 (`0x0E29`) | 0 |
-| `0x1087`-`0x108A`, `0x108B`-`0x108E` | CutTtAmuletPart1-4, CutWizpigAmuletPart1-4 | 20 | 20 | 1.0 | 2 | 1 | 1 | 0 or 1 |
-| `0x1097` | CutWizpigPrerace | 20 | 100 | 5.0 | 32 | 3 | 2 | 0 |
-| `0x10C5`, `0x10D6`, `0x10D7` | CutWizpig2Prerace / Win / Lose | 20 | 66 | 3.3 | 30-39 | 1-3 | 1 | 0 |
-| `0x110B` | CutWizpigheadopen | 20 | 50 | 2.5 | 9 | 1 | 2 | 0 |
-| `0x1128` | CutPlayerlose | 20 | 56 | 2.8 | 30 | 1 | 3 | 0 |
-| `0x12B1` | CutWizpig2defeated | 20 | 61 | 3.0 | 38 | 2 | 1 | 0 |
-| `0x12D3`, `0x12D4` | CutWizpig2defeatedpart2 (both), part3 (`0x12D4` only) | 20 | 166, 150 | 8.3, 7.5 | 186, 198 | 8, 13 | 2 | 29, 0 |
-| `0x1301`-`0x1304` | CutTrophysign1-4 | 20 | 116 | 5.8 | 10-11 | 9-10 | 1 | 0 |
-| `0x133B` | CutWizpigbossLose | 20 | 56 | 2.8 | 30 | 1 | 1 | 0 |
-| `0x148F`, `0x1490`, `0x1491`, `0x14FF` | CutTtUnlocked / TajUnlocked / WizpigUnlocked / SilvercoinUnlocked | 20 | 100, 100, 100, 20 | 5.0, 5.0, 5.0, 1.0 | 16, 27, 30, 2 | 1 | 1 | 0 |
+| `0x0C6D`, `0x0CC3`, `0x0CB6`, `0x0CB7`, `0x0CC2`, `0x0CB0`, `0x0D08`, `0x0D07` | CutStory (8 shots in this order) | 20 | 36-203 | 3.6-20.3 | 27-175 | 2-9 | 1 | 0 |
+| `0x0D1A` / `0x1196` (identical) | CutIntro / CutCredits | 60 | 84 | 2.8 | 111 | 42 | 1 | 0 |
+| `0x0E07` | **nothing** (only `LEVEL_INTRO_PART2`, an orphan manifest) | 20 | 106 | 10.6 | 38 | 3 | 3 | 0 |
+| `0x0E17` | CutWizpigDefeated | 20 | 666 | 66.6 | 194 | 10 | 1 | 0 |
+| `0x0E2C` | CutBalloonWin | 20 | 166 | 16.6 | 53 | 3 | 2 | 0 |
+| `0x0F5A`, `0x0F7F` | CutFinalCutscene (2 shots) | 30 | 450, 300 | 15.0, 20.0 | 222, 144 | 12, 14 | 1 | 0, 6 |
+| `0x0FAE` | CutWizpigendBeforespace | 20 | 266 | 26.6 | 97 | 5 | 0 | 0 |
+| `0x0FDB` | CutTajStartgame | 20 | 324 | 32.4 | 64 | 6 | 2 | 12 |
+| `0x0FE2`/`0x0FE3`/`0x0FE4`/`0x0FE5` | CutDinokey / Dragonkey / Icekey / Beachkey | 20 | 100 | 10.0 | 5 | 2 | 1 | 0 |
+| `0x0FED` | CutDrumstickUnlocked | 20 | 100 | 10.0 | 28 | 1 | 1 | 0 |
+| `0x1035` | CutLighthouseLaunch | 20 | 133 | 13.3 | 14 | 2 | 1 | 0 |
+| `0x1041`, `0x105D`, `0x105E`, `0x105F` | Tricky/Wally/Bubbler/Smokey boss before race | 20 | 66-73 | 6.6-7.3 | 23-30 | 1 | 1 (`0x0E29`) | 0 |
+| `0x1072`-`0x1079` | the 4 bosses' Win / Lose (in that order) | 20 | 66 | 6.6 | 23-30 | 1 | 1 (`0x0E29`) | 0 |
+| `0x1087`-`0x108A`, `0x108B`-`0x108E` | CutTtAmuletPart1-4, CutWizpigAmuletPart1-4 | 20 | 20 | 2.0 | 2 | 1 | 1 | 0 or 1 |
+| `0x1097` | CutWizpigPrerace | 20 | 100 | 10.0 | 32 | 3 | 2 | 0 |
+| `0x10C5`, `0x10D6`, `0x10D7` | CutWizpig2Prerace / Win / Lose | 20 | 66 | 6.6 | 30-39 | 1-3 | 1 | 0 |
+| `0x110B` | CutWizpigheadopen | 20 | 50 | 5.0 | 9 | 1 | 2 | 0 |
+| `0x1128` | CutPlayerlose | 20 | 56 | 5.6 | 30 | 1 | 3 | 0 |
+| `0x12B1` | CutWizpig2defeated | 20 | 61 | 6.1 | 38 | 2 | 1 | 0 |
+| `0x12D3`, `0x12D4` | CutWizpig2defeatedpart2 (both), part3 (`0x12D4` only) | 20 | 166, 150 | 16.6, 15.0 | 186, 198 | 8, 13 | 2 | 29, 0 |
+| `0x1301`-`0x1304` | CutTrophysign1-4 | 20 | 116 | 11.6 | 10-11 | 9-10 | 1 | 0 |
+| `0x133B` | CutWizpigbossLose | 20 | 56 | 5.6 | 30 | 1 | 1 | 0 |
+| `0x148F`, `0x1490`, `0x1491`, `0x14FF` | CutTtUnlocked / TajUnlocked / WizpigUnlocked / SilvercoinUnlocked | 20 | 100, 100, 100, 20 | 10.0, 10.0, 10.0, 2.0 | 16, 27, 30, 2 | 1 | 1 | 0 |
 
 Each asset is listed only by the manifest of the level its scene loads
 (`config/usa/asset_usage.txt`). The `LEVEL_STORY_PART2`/`PART3`
@@ -623,16 +625,20 @@ Checked with a script against every asset, USA and EUR:
 #### Unused and odd content
 
 - **`0x0E07` is an unused shot.** It is listed only by the orphan manifest
-  `LEVEL_INTRO_PART2` and is in no `Run` table: 106 frames (5.3 s) with
+  `LEVEL_INTRO_PART2` and is in no `Run` table: 106 frames (10.6 s) with
   animated models `0x0D1F` (3 nodes), `0x04CB` (29) and `0x0F12` (5), and
   static models `0x0DFD`, `0x1037`, `0x0DFC`. It decodes cleanly.
 - **Dangling reference:** `0x0E17` (Wizpig defeated) has static model
   `0x0E14`, which is in neither the USA nor the EUR archive.
   `Asset_Get` would return 0, and `CutModel_Ctor` passes it on unchecked.
-  Whether scene `0x93` can be reached in the retail game was not traced.
+  Scene `0x93` (`CutWizpigDefeated`, the only scene that plays `0x0E17`) is
+  never requested in the retail game, so neither the shot nor the missing
+  model is ever loaded. The first Wizpig defeat plays scene `0x95`
+  (`BossScene_GetEndCutscene`).
 - **Rig mismatch (drawn wrong in the game):** two animated records give 36
   nodes for the 29-node robed Wizpig: `0x0339` in `0x0E17` (Wizpig
-  defeated) and `0x10C2` in `0x12B1` (Wizpig 2 defeated). These shots
+  defeated, never played, see above) and `0x10C2` in `0x12B1` (Wizpig 2
+  defeated, the only one seen in the game). These shots
   animate a 36-node version of his rig: nodes 0-18 as in the 29-node rig,
   seven extra nodes (19-21 and 25-27 under node 12, 35 under node 34), and
   the 29-node rig's nodes 19-28 at 22-24 and 28-34. Parent table and bone
@@ -822,19 +828,34 @@ Odd entries:
 - **Font 3 (`0x0F02`) maps the apostrophe to cell 38, but the sheet has only
   37 cells**; its apostrophe is cell 36, which no code references. A `'`
   drawn in this font would read 288 bytes from beyond the end of the sheet.
-  In practice this does not happen: the only call sites that pass font 3 as a
-  constant (`TrackPicker_ShowInfo` ov02 `0x020E5D5A`, `MpTrackPage_ShowTrack`
-  `0x020EDFE4`, `MpVehiclePage_Start`) draw track names from the track tables
-  (ov02 `0x020FF4B0`: 24 + 4 + 6 entries, name ID at `+0x10`) or a blank
-  `" "`, and none of those names has an apostrophe in any of the five USA
-  text tables (font IDs held in data tables were not traced). Font 4 has the
-  same layout with `'` at 40, so the table looks copied from it.
+  This never happens. The call sites that pass font 3 are:
+  - `TrackPicker_ShowInfo` (ov02 `0x020E5D5A`), `MpTrackPage_ShowTrack`
+    (`0x020EDFE4`) and `MpVehiclePage_Start`. These draw track names from
+    the track tables (ov02 `0x020FF4B0`: 24 + 4 + 6 entries, name ID at
+    `+0x10`) or a blank `" "`.
+  - `ResultsScene_CreateRows`, which passes literal `0x203` (font
+    `0x203 & 0xFF` = 3) for world names `0x0EF3`-`0x0EF7` and `0x1043`.
+
+  None of these strings has an apostrophe in any of the five USA text
+  tables. No data table holds font 3: the HUD definitions (`0x0209B6D8`)
+  use only fonts 0 and 2, name entry uses 5 and 2, and every other call
+  site passes 0, 2, 4 or 5. The EUR sheet (62 cells) shows the intended
+  layout: `.` 36, `:` 37, `'` 38. The USA sheet drops `.` and `:`, so its
+  apostrophe moves to 36 while the table kept 38. Font 4 has the same
+  layout with `'` at 40.
 - Font 4 maps the space to cell 42, one past its 42 cells -- harmless,
   because spaces are never drawn.
 - The code tables of fonts 0/1 (three entries) and 2 and 5 (one each) end
   with code `0xFFFF`, apparently padding.
-- EUR: `0x0F02` is larger (17,856 bytes = 62 cells), so the EUR 24-pixel font
-  has extra glyphs; the EUR font table was not checked.
+- EUR: `0x0F02` is larger (17,856 bytes = 62 cells). The EUR font table
+  (`data_020955F8`) holds six pointers to 0x1C-byte records: `+0x00` code
+  table, `+0x04` glyph table (u16 cell, u16 advance), `+0x08` s32 (not
+  traced), `+0x0C` u16 count, `+0x0E` sheet asset, `+0x10` palette asset,
+  `+0x12` fallback code, `+0x14`/`+0x15` s8 (not traced), `+0x16`/`+0x17`
+  cell width/height, `+0x18` tiles per cell. Font 3 has 111 codes (space,
+  `'`, `-`, `.`, digits, `:`, A-Z, a-z and 32 accented letters) over 62
+  cells, with the apostrophe at cell 38, so EUR has no overread. As in USA,
+  font 4 maps the space to cell 42 of its 42.
 
 ### Track-editor cell art (asset `0x0FB5`) -- documented
 
@@ -1515,7 +1536,7 @@ no fields beyond the header.
 
 | type | size | count | what | per-type fields (from `+0x14`) |
 |---|---|---|---|---|
-| `0x6D` | 36 | 2,430 | ground AI path node (read by `TrackPath_Load` `0x02054B9C`, copied into a 0x20-byte node) | `+0x14` s32 lane ID (0-2; cars and hovercraft pick IDs 0-99, `Racer_GetAiNodeIdMin/78`); `+0x18` fx32 size (2.0, twice 1.0; no reader found for ground nodes); `+0x1C` s32 node kind (0 follow the same lane, 1 branch: `Racer_AIPickNextNode` picks a random kind-1 node of the next checkpoint, 2-5 switch to lane `lo + kind - 2`); `+0x20` u8 car speed cap, `+0x21` u8 hovercraft speed cap (255 = none; above `cap * 16 * scale` the AI brakes, `CarRacer_AISteerToward` / `HovercraftRacer_AISteerToward`); `+0x22` 0 |
+| `0x6D` | 36 | 2,430 | ground AI path node (read by `TrackPath_Load` `0x02054B9C`, copied into a 0x20-byte node) | `+0x14` s32 lane ID (0-2; cars and hovercraft pick IDs 0-99, `Racer_GetAiNodeIdMin/78`); `+0x18` fx32 height band (2.0, twice 1.0; node `+0x14` after the copy). Only `PlaneRacer_AISteerToward` reads it, keeping a plane within node y ± size/2 (0.3 margin). It is used only when a plane follows ground nodes: the hub warp autopilot (`WarpTrigger_SetAutopilotNode` ov01 `0x020E50CC`) with the player in a plane, and the boss planes (`BossRacePlane_Init` ov03 `0x020EB314`, first `0x6D` of `boss_smokey`/`boss_wizpig2`, 2.0 each). The two 1.0 values (asset `0x0E0C` records 66/67) are never read; `+0x1C` s32 node kind (0 follow the same lane, 1 branch: `Racer_AIPickNextNode` picks a random kind-1 node of the next checkpoint, 2-5 switch to lane `lo + kind - 2`); `+0x20` u8 car speed cap, `+0x21` u8 hovercraft speed cap (255 = none; above `cap * 16 * scale` the AI brakes, `CarRacer_AISteerToward` / `HovercraftRacer_AISteerToward`); `+0x22` 0 |
 | `0x01` | 20 | 1,699 | spline path control point, chained by links after a `0x0C` path header (`SplinePath_ResetWindow`) | none |
 | `0x70` | 36 | 1,640 | air AI path node (planes use IDs 100-200) | `+0x14` lane ID (100-102); `+0x18` fx32 height band (`PlaneRacer_AISteerToward` keeps the plane within y +/- size/2); `+0x1C` node kind as for `0x6D`; `+0x20` s32 plane speed cap (255 = none) |
 | `0x37` | 28 | 1,452 | track checkpoint (`TrackPath_Load`); next links = following checkpoint + its AI nodes | `+0x14` s32 angle of the checkpoint plane; `+0x18` s32 1 = start (path is built from here until it returns to it), 2 = end (`TrackPath_CountToEndCheckpoint`, Tricky and Bluey boss lists only), else 0 |
@@ -1801,8 +1822,13 @@ BGxCNT with bit 7 clear (16-colour) on both engines, and no cell object
 sets the 256-colour bit. Screen tile indices fit their tile sets, e.g.
 `eb2Ap` uses tiles up to 635 of `ebBgStep1.ncg`'s 636, `eb3Way` 631 of
 `ebBgStep2`'s 632, `eb5Move` 725 of `ebBgOption`'s 726, `etStep3` 262 of
-`etBgMain`'s 263 (headline and comment screens use higher indices,
-presumably tiles drawn at run time; not checked).
+`etBgMain`'s 263. The exceptions are the headline screens `eb2HlAp` and
+`eb2HlWiFi` (rows 3-23 use tiles 728-1009, but `ebBgHl.ncg` has 666) and
+`etNull` (tiles 271, 272 and 313, but `etBgMain` has 263). No code writes
+those tiles. The only tiles drawn at run time are the text canvases
+(`DWCi_FNTlFormBgEx` `0x0212ADDC`, on BG0 of either engine), so these
+cells show empty, zero-cleared VRAM (transparent). They are leftover
+screen data, not run-time drawing.
 
 `.nce` cell table (read by `DWCi_CEINlRead` `0x0212A860` /
 `DWCi_CEINlSet` `0x0212A7F8`):
@@ -1810,7 +1836,7 @@ presumably tiles drawn at run time; not checked).
 | offset | type | meaning |
 |---|---|---|
 | `+0x00 + 8i` | u16 | number of OAM objects in cell `i` |
-| `+0x02 + 8i` | u16 | unknown (not read by the cell code; values 4-1798, high byte non-zero only on some flipped variants) |
+| `+0x02 + 8i` | u16 | unknown, never read (values 4-1798, high byte non-zero only on some flipped variants) |
 | `+0x04 + 8i` | u32 | offset of the cell's objects from the file start |
 | ... | u16[3] | per object: OAM attr0, attr1, attr2 (copied into OAM with attr3 = 0) |
 
@@ -1886,8 +1912,8 @@ passes it to the MB library (`DWCi_MOV_MBP_RegistFile` `0x021286A8`, then
 | `+0x08` | message 1 (description) |
 | `+0x0C` | `dwc:/move/banner.char` (icon tiles) |
 | `+0x10` | `dwc:/move/banner.plt` (icon palette) |
-| `+0x14` | `0x159` (GGID, tentative) |
-| `+0x18` | byte set to `'1' + language` before the call (purpose not traced) |
+| `+0x14` | `0x159` (GGID) |
+| `+0x18` | byte set to `'1' + language` before the call; sent to the child in the parent's data-sharing frame (byte `+4`, after halfword `0xBC`, by `Parent_StepDataShare`) |
 
 - `banner.char`: 512 bytes, 32x32 icon, 4 bpp (16 tiles); `banner.plt`:
   32 bytes, 16 BGR555 colours.
