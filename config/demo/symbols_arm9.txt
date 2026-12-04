@@ -1,5 +1,5 @@
 func_01ff8000 0x01ff8000 arm
-func_01ff8058 0x01ff8058 arm
+OS_IrqHandler_ThreadSwitch 0x01ff8058 arm
 func_01ff81b4 0x01ff81b4 arm
 func_01ff8214 0x01ff8214 arm
 func_01ff8290 0x01ff8290 arm
@@ -369,7 +369,7 @@ func_01ffea14 0x01ffea14 arm
 func_01ffea8c 0x01ffea8c arm
 func_01ffeacc 0x01ffeacc arm
 func_0200002a 0x0200002a thumb
-func_0200002c 0x0200002c thumb
+Padding_020020fe 0x0200002c thumb
 SVC_SoftReset 0x02000800 thumb
 SVC_WaitByLoop 0x02000804 thumb
 SVC_WaitIntr 0x02000808 thumb
@@ -512,8 +512,8 @@ func_02003918 0x02003918 arm
 OS_EnableProtectionUnit 0x02003934 arm
 OS_DisableProtectionUnit 0x02003944 arm
 OS_SetDPermissionsForProtectionRegion 0x02003954 arm
-func_02003968 0x02003968 arm
-func_02003970 0x02003970 arm
+OS_SetProtectionRegion1 0x02003968 arm
+OS_SetProtectionRegion2 0x02003970 arm
 OSi_ExceptionHandler 0x02003978 arm
 OSi_GetAndDisplayContext 0x020039ec arm
 OSi_SetExContext 0x02003a00 arm
@@ -539,7 +539,7 @@ OS_DisableInterrupts_IrqAndFiq 0x02004284 arm
 OS_RestoreInterrupts_IrqAndFiq 0x02004298 arm
 OS_GetCpsrIrq 0x020042b0 arm
 OS_GetProcMode 0x020042bc arm
-func_020042c8 0x020042c8 arm
+OS_SpinWait 0x020042c8 arm
 OS_WaitVBlankIntr 0x020042d4 arm
 func_020042fc 0x020042fc arm
 OSi_CommonCallback 0x020043b4 arm
@@ -561,7 +561,7 @@ MIi_CpuClearFast 0x020047f8 arm
 MIi_CpuCopyFast 0x02004844 arm
 MI_CpuFill8 0x0200487c arm
 MI_CpuCopy8 0x02004910 arm
-func_02004a40 0x02004a40 arm
+MI_SwapWord 0x02004a40 arm
 MI_Init 0x02004a48 arm
 PushCommand_impl 0x02004a6c arm
 SND_SetupChannelPcm 0x02004ac4 arm
@@ -703,7 +703,7 @@ func_02008090 0x02008090 arm
 InitHeapSection 0x02008234 arm
 func_02008244 0x02008244 arm
 func_02008330 0x02008330 arm
-func_020084c8 0x020084c8 arm
+AnimTimer_GetTime 0x020084c8 arm
 func_020084d0 0x020084d0 arm
 func_020084d8 0x020084d8 arm
 func_020084e0 0x020084e0 arm

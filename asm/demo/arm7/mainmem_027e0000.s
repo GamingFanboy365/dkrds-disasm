@@ -134,8 +134,8 @@ WMSP_GetInternalRequestBuf: @ 0x027e0134
 arm7_data_027e01a0: @ 0x027e01a0
 	.word 0x027f9454
 
-	arm_func_start arm7_func_027e01a4
-arm7_func_027e01a4: @ 0x027e01a4
+	arm_func_start wmsp_system_WmspError
+wmsp_system_WmspError: @ 0x027e01a4
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -155,20 +155,20 @@ WMSP_SetThreadPriorityHigh: @ 0x027e01d8
 	push {r4, lr}
 	bl OS_DisableInterrupts
 	mov r4, r0
-	bl arm7_func_037fc220
+	bl OS_DisableScheduler
 	ldr r0, arm7_data_027e022c @ =0x0380bccc
 	ldr r1, arm7_data_027e0230 @ =0x027f9454
 	ldr r1, [r1, #0x578]
-	bl arm7_func_037fc350
+	bl OS_SetThreadPriority
 	bl WL_GetThreadStruct
 	ldr r1, arm7_data_027e0230 @ =0x027f9454
 	ldr r1, [r1, #0x57c]
-	bl arm7_func_037fc350
+	bl OS_SetThreadPriority
 	ldr r0, arm7_data_027e0234 @ =0x0380bc28
 	ldr r1, arm7_data_027e0230 @ =0x027f9454
 	ldr r1, [r1, #0x580]
-	bl arm7_func_037fc350
-	bl arm7_func_037fc1e8
+	bl OS_SetThreadPriority
+	bl OS_EnableScheduler
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	pop {r4, lr}
@@ -185,20 +185,20 @@ WMSP_SetThreadPriorityLow: @ 0x027e0238
 	push {r4, lr}
 	bl OS_DisableInterrupts
 	mov r4, r0
-	bl arm7_func_037fc220
+	bl OS_DisableScheduler
 	ldr r0, arm7_data_027e028c @ =0x0380bc28
 	ldr r1, arm7_data_027e0290 @ =0x027f9454
 	ldr r1, [r1, #0x58c]
-	bl arm7_func_037fc350
+	bl OS_SetThreadPriority
 	bl WL_GetThreadStruct
 	ldr r1, arm7_data_027e0290 @ =0x027f9454
 	ldr r1, [r1, #0x588]
-	bl arm7_func_037fc350
+	bl OS_SetThreadPriority
 	ldr r0, arm7_data_027e0294 @ =0x0380bccc
 	ldr r1, arm7_data_027e0290 @ =0x027f9454
 	ldr r1, [r1, #0x584]
-	bl arm7_func_037fc350
-	bl arm7_func_037fc1e8
+	bl OS_SetThreadPriority
+	bl OS_EnableScheduler
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	pop {r4, lr}
@@ -388,7 +388,7 @@ WMSP_SetAllParams: @ 0x027e03b8
 	beq .Larm7_027e04f4
 	mov r0, r6
 	mov r1, #0x200
-	bl arm7_func_027e01a4
+	bl wmsp_system_WmspError
 	mov r0, #0
 .Larm7_027e04f4:
 	pop {r4, r5, r6, lr}
@@ -490,7 +490,7 @@ WmspPxiCallback: @ 0x027e0630
 	bne .Larm7_027e0688
 	ldr r0, arm7_data_027e0690 @ =0x027f84dc
 	mov r2, #0
-	bl arm7_func_037fcd6c
+	bl OS_SendMessage
 	cmp r0, #0
 	bne .Larm7_027e0688
 	ldr r0, arm7_data_027e0694 @ =0x027f9454
@@ -521,11 +521,11 @@ WMSP_WlRequest: @ 0x027e0698
 	mov r1, r0
 	ldr r0, arm7_data_027e0710 @ =0x027f8454
 	mov r2, #1
-	bl arm7_func_037fcd6c
+	bl OS_SendMessage
 	ldr r0, arm7_data_027e0714 @ =0x027f84ac
 	add r1, sp, #0
 	mov r2, #1
-	bl arm7_func_037fcccc
+	bl OS_ReceiveMessage
 	ldr r1, [sp]
 	ldrh r0, [r1, #0xe]
 	add r0, r1, r0, lsl #1
@@ -541,7 +541,7 @@ WMSP_WlRequest: @ 0x027e0698
 	strh r1, [r0, #4]
 	bl WMSP_ReturnResult2Wm9
 	bl arm7_func_037feeb8
-	bl arm7_func_037fe638
+	bl OS_Terminate
 .Larm7_027e0700:
 	ldr r0, [sp]
 	add sp, sp, #4
@@ -611,9 +611,9 @@ WMSP_Init: @ 0x027e0718
 	ldr r1, arm7_data_027e08d0 @ =0x027e1fac
 	mov r2, #0
 	ldr r3, arm7_data_027e08c8 @ =0x027f997c
-	bl arm7_func_037fc68c
+	bl OS_CreateThread
 	ldr r0, arm7_data_027e08cc @ =0x0380bccc
-	bl arm7_func_037fc44c
+	bl OS_WakeupThreadDirect
 	mov r0, #0x1000
 	str r0, [sp]
 	ldr r0, [r4, #0xc]
@@ -622,9 +622,9 @@ WMSP_Init: @ 0x027e0718
 	ldr r1, arm7_data_027e08d8 @ =0x027e204c
 	mov r2, #0
 	ldr r3, arm7_data_027e08dc @ =0x027f957c
-	bl arm7_func_037fc68c
+	bl OS_CreateThread
 	ldr r0, arm7_data_027e08d4 @ =0x0380bc28
-	bl arm7_func_037fc44c
+	bl OS_WakeupThreadDirect
 	mov r3, #0
 	mov r2, r3
 	ldr r1, arm7_data_027e08a8 @ =0x027f8454
@@ -637,7 +637,7 @@ WMSP_Init: @ 0x027e0718
 	blt .Larm7_027e0840
 	ldr r0, arm7_data_027e08a4 @ =0x027f9454
 	str r2, [r0, #0x574]
-	bl arm7_func_037fe418
+	bl OS_IsVAlarmAvailable
 	cmp r0, #0
 	bne .Larm7_027e0870
 	bl OS_InitVAlarm
@@ -678,7 +678,7 @@ arm7_data_027e08c8: @ 0x027e08c8
 arm7_data_027e08cc: @ 0x027e08cc
 	.word 0x0380bccc
 arm7_data_027e08d0: @ 0x027e08d0
-	.word arm7_func_027e1fac
+	.word WMSP_IndicateThread
 arm7_data_027e08d4: @ 0x027e08d4
 	.word 0x0380bc28
 arm7_data_027e08d8: @ 0x027e08d8
@@ -688,8 +688,8 @@ arm7_data_027e08dc: @ 0x027e08dc
 arm7_data_027e08e0: @ 0x027e08e0
 	.word WmspPxiCallback
 
-	arm_func_start arm7_func_027e08e4
-arm7_func_027e08e4: @ 0x027e08e4
+	arm_func_start WMSP_InitAlarm
+WMSP_InitAlarm: @ 0x027e08e4
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_027e0908 @ =0x0380bd9c
@@ -704,8 +704,8 @@ arm7_data_027e0908: @ 0x027e0908
 arm7_data_027e090c: @ 0x027e090c
 	.word 0x0380bd70
 
-	arm_func_start arm7_func_027e0910
-arm7_func_027e0910: @ 0x027e0910
+	arm_func_start WmspIndicateMlmeAuthenticate
+WmspIndicateMlmeAuthenticate: @ 0x027e0910
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl WMSP_GetBuffer4Callback2Wm9
@@ -720,8 +720,8 @@ arm7_func_027e0910: @ 0x027e0910
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start arm7_func_027e0944
-arm7_func_027e0944: @ 0x027e0944
+	arm_func_start WmspIndicateMlmeDeAuthenticate
+WmspIndicateMlmeDeAuthenticate: @ 0x027e0944
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	mov r8, r0
@@ -853,7 +853,7 @@ arm7_func_027e0944: @ 0x027e0944
 	mov r0, r5
 	str r0, [r6, #0xc]
 	mov r5, #1
-	bl arm7_func_027e681c
+	bl WMSP_CancelVAlarm
 	bl WMSP_SetThreadPriorityLow
 .Larm7_027e0b3c:
 	mov r1, #0
@@ -912,8 +912,8 @@ arm7_data_027e0c04: @ 0x027e0c04
 arm7_data_027e0c08: @ 0x027e0c08
 	.word 0x0000018a
 
-	arm_func_start arm7_func_027e0c0c
-arm7_func_027e0c0c: @ 0x027e0c0c
+	arm_func_start WmspIndicateMlmeAssociate
+WmspIndicateMlmeAssociate: @ 0x027e0c0c
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r7, r0
@@ -940,7 +940,7 @@ arm7_func_027e0c0c: @ 0x027e0c0c
 	ldr r0, arm7_data_027e0d90 @ =0x027f84dc
 	mov r1, r4
 	mov r2, #0
-	bl arm7_func_037fcd6c
+	bl OS_SendMessage
 .Larm7_027e0c78:
 	cmp r0, #0
 	bne .Larm7_027e0d80
@@ -967,7 +967,7 @@ arm7_func_027e0c0c: @ 0x027e0c0c
 	mvn r0, r2, lsl r6
 	and r0, r1, r0
 	strh r0, [r5, #0x86]
-	bl arm7_func_037fd7ac
+	bl OS_GetTick
 	orr r1, r1, #0
 	orr r2, r0, #1
 	add r0, r5, r6, lsl #3
@@ -1018,8 +1018,8 @@ arm7_data_027e0d8c: @ 0x027e0d8c
 arm7_data_027e0d90: @ 0x027e0d90
 	.word 0x027f84dc
 
-	arm_func_start arm7_func_027e0d94
-arm7_func_027e0d94: @ 0x027e0d94
+	arm_func_start WmspIndicateMlmeReAssociate
+WmspIndicateMlmeReAssociate: @ 0x027e0d94
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl WMSP_GetBuffer4Callback2Wm9
@@ -1034,8 +1034,8 @@ arm7_func_027e0d94: @ 0x027e0d94
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start arm7_func_027e0dc8
-arm7_func_027e0dc8: @ 0x027e0dc8
+	arm_func_start WmspIndicateMlmeDisAssociate
+WmspIndicateMlmeDisAssociate: @ 0x027e0dc8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	bl WMSP_GetBuffer4Callback2Wm9
@@ -1050,8 +1050,8 @@ arm7_func_027e0dc8: @ 0x027e0dc8
 	ldm sp!, {lr}
 	bx lr
 
-	arm_func_start arm7_func_027e0dfc
-arm7_func_027e0dfc: @ 0x027e0dfc
+	arm_func_start WmspIndicateMaFatalErr
+WmspIndicateMaFatalErr: @ 0x027e0dfc
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r1, arm7_data_027e0f20 @ =0x027f9454
@@ -1114,7 +1114,7 @@ arm7_func_027e0dfc: @ 0x027e0dfc
 .Larm7_027e0ed8:
 	ldr r0, arm7_data_027e0f30 @ =0x027f84dc
 	mov r2, #0
-	bl arm7_func_037fcd6c
+	bl OS_SendMessage
 .Larm7_027e0ee4:
 	cmp r0, #0
 	bne .Larm7_027e0f14
@@ -1143,8 +1143,8 @@ arm7_data_027e0f2c: @ 0x027e0f2c
 arm7_data_027e0f30: @ 0x027e0f30
 	.word 0x027f84dc
 
-	arm_func_start arm7_func_027e0f34
-arm7_func_027e0f34: @ 0x027e0f34
+	arm_func_start WmspIndicateMaData
+WmspIndicateMaData: @ 0x027e0f34
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -1211,8 +1211,8 @@ arm7_data_027e1024: @ 0x027e1024
 arm7_data_027e1028: @ 0x027e1028
 	.word 0x000005e4
 
-	arm_func_start arm7_func_027e102c
-arm7_func_027e102c: @ 0x027e102c
+	arm_func_start WmspKickMPChild
+WmspKickMPChild: @ 0x027e102c
 	push {r4, lr}
 	bl WMSP_GetInternalRequestBuf
 	movs r1, r0
@@ -1227,7 +1227,7 @@ arm7_func_027e102c: @ 0x027e102c
 	mov r0, #0x2c
 	str r0, [r1]
 	add r0, r4, #0x88
-	bl arm7_func_037fcd6c
+	bl OS_SendMessage
 	mov r2, r0
 .Larm7_027e106c:
 	cmp r2, #0
@@ -1254,14 +1254,14 @@ arm7_data_027e10b4: @ 0x027e10b4
 arm7_data_027e10b8: @ 0x027e10b8
 	.word 0x027f9454
 
-	arm_func_start arm7_func_027e10bc
-arm7_func_027e10bc: @ 0x027e10bc
+	arm_func_start WmspMPChildIntervalAlarmCallback
+WmspMPChildIntervalAlarmCallback: @ 0x027e10bc
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_027e102c
+	.word WmspKickMPChild
 
-	arm_func_start arm7_func_027e10c8
-arm7_func_027e10c8: @ 0x027e10c8
+	arm_func_start WmspIndicateMaMultiPollAck
+WmspIndicateMaMultiPollAck: @ 0x027e10c8
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #4
 	add sb, r0, #0x10
@@ -1412,7 +1412,7 @@ arm7_func_027e10c8: @ 0x027e10c8
 	bl OS_SetAlarm
 	b .Larm7_027e1314
 .Larm7_027e12f8:
-	bl arm7_func_027e102c
+	bl WmspKickMPChild
 	b .Larm7_027e1314
 .Larm7_027e1300:
 	mov r1, #0
@@ -1435,10 +1435,10 @@ arm7_data_027e132c: @ 0x027e132c
 arm7_data_027e1330: @ 0x027e1330
 	.word 0x0380bd9c
 arm7_data_027e1334: @ 0x027e1334
-	.word arm7_func_027e10bc
+	.word WmspMPChildIntervalAlarmCallback
 
-	arm_func_start arm7_func_027e1338
-arm7_func_027e1338: @ 0x027e1338
+	arm_func_start WmspMaMultiPollAckAlarmCallback
+WmspMaMultiPollAckAlarmCallback: @ 0x027e1338
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r5, arm7_data_027e13c8 @ =0x027f8454
@@ -1446,7 +1446,7 @@ arm7_func_027e1338: @ 0x027e1338
 	ldr r0, [r1, #0x544]
 	ldr r1, [r1, #0x548]
 	mov r2, #0x40
-	bl arm7_func_037fd580
+	bl OS_AllocFromHeap
 	mov r4, r0
 	ldr r0, arm7_data_027e13d0 @ =0x00000185
 	strh r0, [r4, #0xc]
@@ -1454,11 +1454,11 @@ arm7_func_027e1338: @ 0x027e1338
 	strh r2, [r4, #0xe]
 	ldr r0, arm7_data_027e13d4 @ =0x027f847c
 	mov r1, r4
-	bl arm7_func_037fcd6c
+	bl OS_SendMessage
 	cmp r0, #0
 	bne .Larm7_027e13bc
 	mov r0, r4
-	bl arm7_func_027e1e20
+	bl WmspFreeBufOfWL
 	add r0, r5, #0x1000
 	ldr r0, [r0, #0x54c]
 	cmp r0, #0
@@ -1485,8 +1485,8 @@ arm7_data_027e13d0: @ 0x027e13d0
 arm7_data_027e13d4: @ 0x027e13d4
 	.word 0x027f847c
 
-	arm_func_start arm7_func_027e13d8
-arm7_func_027e13d8: @ 0x027e13d8
+	arm_func_start WmspIndicateMaMultiPoll
+WmspIndicateMaMultiPoll: @ 0x027e13d8
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	mov sl, r0
@@ -1670,7 +1670,7 @@ arm7_func_027e13d8: @ 0x027e13d8
 	mov r0, #0
 	ldrh r1, [r8, #0x30]
 	add r2, r8, #0x32
-	bl arm7_func_027e6b48
+	bl WMSP_ParsePortPacket
 	b .Larm7_027e16d4
 .Larm7_027e16a8:
 	mov r0, #0
@@ -1691,7 +1691,7 @@ arm7_func_027e13d8: @ 0x027e13d8
 	cmp r1, r0
 	cmpeq r2, r0
 	beq .Larm7_027e1700
-	bl arm7_func_037fd7ac
+	bl OS_GetTick
 	orr r1, r1, #0
 	orr r0, r0, #1
 	str r0, [r5, #0x738]
@@ -1707,10 +1707,10 @@ arm7_data_027e1710: @ 0x027e1710
 arm7_data_027e1714: @ 0x027e1714
 	.word 0x000082ea
 arm7_data_027e1718: @ 0x027e1718
-	.word arm7_func_027e1338
+	.word WmspMaMultiPollAckAlarmCallback
 
-	arm_func_start arm7_func_027e171c
-arm7_func_027e171c: @ 0x027e171c
+	arm_func_start WmspSetRssi
+WmspSetRssi: @ 0x027e171c
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r2, arm7_data_027e1798 @ =0x027f9454
@@ -1748,8 +1748,8 @@ arm7_func_027e171c: @ 0x027e171c
 arm7_data_027e1798: @ 0x027e1798
 	.word 0x027f9454
 
-	arm_func_start arm7_func_027e179c
-arm7_func_027e179c: @ 0x027e179c
+	arm_func_start WmspKickMPParent
+WmspKickMPParent: @ 0x027e179c
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -1763,7 +1763,7 @@ arm7_func_027e179c: @ 0x027e179c
 	str r5, [r1, #4]
 	add r0, r4, #0x88
 	mov r2, #0
-	bl arm7_func_037fcd6c
+	bl OS_SendMessage
 .Larm7_027e17d4:
 	cmp r0, #0
 	bne .Larm7_027e1814
@@ -1788,13 +1788,13 @@ arm7_func_027e179c: @ 0x027e179c
 arm7_data_027e1820: @ 0x027e1820
 	.word 0x027f8454
 
-	arm_func_start arm7_func_027e1824
-arm7_func_027e1824: @ 0x027e1824
+	arm_func_start WmspMPParentIntervalAlarmCallback
+WmspMPParentIntervalAlarmCallback: @ 0x027e1824
 	lsl r0, r0, #0x10
 	lsr r0, r0, #0x10
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_027e179c
+	.word WmspKickMPParent
 
 	arm_func_start WMSP_RequestResumeMP
 WMSP_RequestResumeMP: @ 0x027e1838
@@ -1811,7 +1811,7 @@ WMSP_RequestResumeMP: @ 0x027e1838
 	str r0, [r1, #4]
 	ldr r0, arm7_data_027e18b4 @ =0x027f84dc
 	mov r2, #0
-	bl arm7_func_037fcd6c
+	bl OS_SendMessage
 .Larm7_027e1870:
 	cmp r0, #0
 	movne r0, #1
@@ -1835,8 +1835,8 @@ arm7_data_027e18b0: @ 0x027e18b0
 arm7_data_027e18b4: @ 0x027e18b4
 	.word 0x027f84dc
 
-	arm_func_start arm7_func_027e18b8
-arm7_func_027e18b8: @ 0x027e18b8
+	arm_func_start WmspIndicateMaMultiPollEnd
+WmspIndicateMaMultiPollEnd: @ 0x027e18b8
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x2c
 	mov sl, r0
@@ -1878,8 +1878,8 @@ arm7_func_027e18b8: @ 0x027e18b8
 	mov r0, sl
 	ldrh r1, [r7]
 	ldrh r2, [r8, #0x92]
-	bl arm7_func_027e171c
-	bl arm7_func_037fd7ac
+	bl WmspSetRssi
+	bl OS_GetTick
 	mov sb, #0
 	mov r2, #1
 	str r2, [sp, #0x10]
@@ -1929,7 +1929,7 @@ arm7_func_027e18b8: @ 0x027e18b8
 	mov r0, r4
 	ldrh r1, [r6, #8]
 	add r2, r6, #0xa
-	bl arm7_func_027e6b48
+	bl WMSP_ParsePortPacket
 	b .Larm7_027e1afc
 .Larm7_027e1a24:
 	cmp r1, #0
@@ -1973,7 +1973,7 @@ arm7_func_027e18b8: @ 0x027e18b8
 	str r0, [r1, #8]
 	ldr r0, arm7_data_027e1c14 @ =0x027f84dc
 	ldr r2, [sp, #0x14]
-	bl arm7_func_037fcd6c
+	bl OS_SendMessage
 .Larm7_027e1acc:
 	cmp r0, #0
 	bne .Larm7_027e1afc
@@ -2055,7 +2055,7 @@ arm7_func_027e18b8: @ 0x027e18b8
 	b .Larm7_027e1bfc
 .Larm7_027e1bf4:
 	mov r0, r4
-	bl arm7_func_027e179c
+	bl WmspKickMPParent
 .Larm7_027e1bfc:
 	add sp, sp, #0x2c
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, lr}
@@ -2071,10 +2071,10 @@ arm7_data_027e1c14: @ 0x027e1c14
 arm7_data_027e1c18: @ 0x027e1c18
 	.word 0x0380bd9c
 arm7_data_027e1c1c: @ 0x027e1c1c
-	.word arm7_func_027e1824
+	.word WmspMPParentIntervalAlarmCallback
 
-	arm_func_start arm7_func_027e1c20
-arm7_func_027e1c20: @ 0x027e1c20
+	arm_func_start WmspIndicateMlmeBeaconLost
+WmspIndicateMlmeBeaconLost: @ 0x027e1c20
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_027e1c68 @ =0x027f9454
@@ -2097,8 +2097,8 @@ arm7_func_027e1c20: @ 0x027e1c20
 arm7_data_027e1c68: @ 0x027e1c68
 	.word 0x027f9454
 
-	arm_func_start arm7_func_027e1c6c
-arm7_func_027e1c6c: @ 0x027e1c6c
+	arm_func_start WmspIndicateMlmeBeaconRecv
+WmspIndicateMlmeBeaconRecv: @ 0x027e1c6c
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	mov r7, r0
@@ -2139,7 +2139,7 @@ arm7_func_027e1c6c: @ 0x027e1c6c
 	str r0, [r1, #8]
 	ldr r0, arm7_data_027e1dcc @ =0x027f84dc
 	mov r2, #0
-	bl arm7_func_037fcd6c
+	bl OS_SendMessage
 .Larm7_027e1d0c:
 	cmp r0, #0
 	bne .Larm7_027e1db4
@@ -2198,8 +2198,8 @@ arm7_data_027e1dc8: @ 0x027e1dc8
 arm7_data_027e1dcc: @ 0x027e1dcc
 	.word 0x027f84dc
 
-	arm_func_start arm7_func_027e1dd0
-arm7_func_027e1dd0: @ 0x027e1dd0
+	arm_func_start WmspIndicateMlmeBeaconSend
+WmspIndicateMlmeBeaconSend: @ 0x027e1dd0
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_027e1e18 @ =0x027f9454
@@ -2222,12 +2222,12 @@ arm7_func_027e1dd0: @ 0x027e1dd0
 arm7_data_027e1e18: @ 0x027e1e18
 	.word 0x027f9454
 
-	arm_func_start arm7_func_027e1e1c
-arm7_func_027e1e1c: @ 0x027e1e1c
+	arm_func_start WmspIndicateFuncDummy
+WmspIndicateFuncDummy: @ 0x027e1e1c
 	bx lr
 
-	arm_func_start arm7_func_027e1e20
-arm7_func_027e1e20: @ 0x027e1e20
+	arm_func_start WmspFreeBufOfWL
+WmspFreeBufOfWL: @ 0x027e1e20
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -2237,7 +2237,7 @@ arm7_func_027e1e20: @ 0x027e1e20
 	ldr r0, [r1, #0x544]
 	ldr r1, [r1, #0x548]
 	mov r2, r5
-	bl arm7_func_037fd50c
+	bl OS_FreeToHeap
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	add sp, sp, #4
@@ -2246,8 +2246,8 @@ arm7_func_027e1e20: @ 0x027e1e20
 arm7_data_027e1e5c: @ 0x027e1e5c
 	.word 0x027f9454
 
-	arm_func_start arm7_func_027e1e60
-arm7_func_027e1e60: @ 0x027e1e60
+	arm_func_start WmspIndicate
+WmspIndicate: @ 0x027e1e60
 	push {r4, lr}
 	mov r4, r0
 	ldr r1, arm7_data_027e1f9c @ =0x027f9454
@@ -2296,26 +2296,26 @@ arm7_func_027e1e60: @ 0x027e1e60
 	.word 0xebffffa0, 0xea00000e, 0xebffff45, 0xea00000c
 .Larm7_027e1f58:
 	mov r0, r4
-	bl arm7_func_027e0f34
+	bl WmspIndicateMaData
 	b .Larm7_027e1f8c
 .Larm7_027e1f64:
-	bl arm7_func_027e13d8
+	bl WmspIndicateMaMultiPoll
 	b .Larm7_027e1f8c
 .Larm7_027e1f6c:
-	bl arm7_func_027e18b8
+	bl WmspIndicateMaMultiPollEnd
 	b .Larm7_027e1f8c
 .Larm7_027e1f74:
-	bl arm7_func_027e10c8
+	bl WmspIndicateMaMultiPollAck
 	b .Larm7_027e1f8c
 .Larm7_027e1f7c:
-	bl arm7_func_027e0dfc
+	bl WmspIndicateMaFatalErr
 	b .Larm7_027e1f8c
 .Larm7_027e1f84:
 	mov r0, r4
-	bl arm7_func_027e1e1c
+	bl WmspIndicateFuncDummy
 .Larm7_027e1f8c:
 	mov r0, r4
-	bl arm7_func_027e1e20
+	bl WmspFreeBufOfWL
 .Larm7_027e1f94:
 	pop {r4, lr}
 	bx lr
@@ -2328,8 +2328,8 @@ arm7_data_027e1fa4: @ 0x027e1fa4
 arm7_data_027e1fa8: @ 0x027e1fa8
 	.word 0x00000186
 
-	arm_func_start arm7_func_027e1fac
-arm7_func_027e1fac: @ 0x027e1fac
+	arm_func_start WMSP_IndicateThread
+WMSP_IndicateThread: @ 0x027e1fac
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_027e2044 @ =0x027f8454
@@ -2341,11 +2341,11 @@ arm7_func_027e1fac: @ 0x027e1fac
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl arm7_func_037fcccc
+	bl OS_ReceiveMessage
 	ldr r1, [sp]
 	cmp r1, #0
 	bne .Larm7_027e1fec
-	bl arm7_func_037fc660
+	bl OS_ExitThread
 	b .Larm7_027e2038
 .Larm7_027e1fec:
 	ldrh r2, [r1, #0xc]
@@ -2362,12 +2362,12 @@ arm7_func_027e1fac: @ 0x027e1fac
 	ands r0, r3, #0x80
 	beq .Larm7_027e2028
 	mov r0, r1
-	bl arm7_func_027e1e60
+	bl WmspIndicate
 	b .Larm7_027e1fc8
 .Larm7_027e2028:
 	mov r0, r7
 	mov r2, r4
-	bl arm7_func_037fcd6c
+	bl OS_SendMessage
 	b .Larm7_027e1fc8
 .Larm7_027e2038:
 	add sp, sp, #4
@@ -2376,8 +2376,8 @@ arm7_func_027e1fac: @ 0x027e1fac
 arm7_data_027e2044: @ 0x027e2044
 	.word 0x027f8454
 
-	arm_func_start arm7_func_027e2048
-arm7_func_027e2048: @ 0x027e2048
+	arm_func_start WmspRequestFuncDummy
+WmspRequestFuncDummy: @ 0x027e2048
 	bx lr
 
 	arm_func_start WMSP_RequestThread
@@ -2396,11 +2396,11 @@ WMSP_RequestThread: @ 0x027e204c
 	mov r0, r8
 	mov r1, r7
 	mov r2, r6
-	bl arm7_func_037fcccc
+	bl OS_ReceiveMessage
 	ldr r0, [sp]
 	cmp r0, #0
 	bne .Larm7_027e2098
-	bl arm7_func_037fc660
+	bl OS_ExitThread
 	b .Larm7_027e20e0
 .Larm7_027e2098:
 	ldrh sb, [r0]
@@ -2433,8 +2433,8 @@ arm7_data_027e20f0: @ 0x027e20f0
 arm7_data_027e20f4: @ 0x027e20f4
 	.word arm7_data_027f7d5c
 
-	arm_func_start arm7_func_027e20f8
-arm7_func_027e20f8: @ 0x027e20f8
+	arm_func_start WMSPi_WL_NoArg
+WMSPi_WL_NoArg: @ 0x027e20f8
 	push {r4, lr}
 	mov r3, #0
 	strh r3, [r0]
@@ -2495,7 +2495,7 @@ WMSP_WL_DevGetStationState: @ 0x027e21bc
 	mov r2, #2
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_027e20f8
+	.word WMSPi_WL_NoArg
 
 	arm_func_start WMSP_WL_DevGetWirelessCounter
 WMSP_WL_DevGetWirelessCounter: @ 0x027e21d0
@@ -2506,7 +2506,7 @@ WMSP_WL_DevGetWirelessCounter: @ 0x027e21d0
 arm7_data_027e21e0: @ 0x027e21e0
 	.word 0x00000307
 arm7_data_027e21e4: @ 0x027e21e4
-	.word arm7_func_027e20f8
+	.word WMSPi_WL_NoArg
 
 	arm_func_start WMSP_WL_DevGetVersion
 WMSP_WL_DevGetVersion: @ 0x027e21e8
@@ -2517,7 +2517,7 @@ WMSP_WL_DevGetVersion: @ 0x027e21e8
 arm7_data_027e21f8: @ 0x027e21f8
 	.word 0x00000306
 arm7_data_027e21fc: @ 0x027e21fc
-	.word arm7_func_027e20f8
+	.word WMSPi_WL_NoArg
 
 	arm_func_start WMSP_WL_DevSetInitializeWirelessCounter
 WMSP_WL_DevSetInitializeWirelessCounter: @ 0x027e2200
@@ -2528,7 +2528,7 @@ WMSP_WL_DevSetInitializeWirelessCounter: @ 0x027e2200
 arm7_data_027e2210: @ 0x027e2210
 	.word 0x00000305
 arm7_data_027e2214: @ 0x027e2214
-	.word arm7_func_027e20f8
+	.word WMSPi_WL_NoArg
 
 	arm_func_start WMSP_WL_DevRestart
 WMSP_WL_DevRestart: @ 0x027e2218
@@ -2536,7 +2536,7 @@ WMSP_WL_DevRestart: @ 0x027e2218
 	mov r2, #1
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_027e20f8
+	.word WMSPi_WL_NoArg
 
 	arm_func_start WMSP_WL_DevClass1
 WMSP_WL_DevClass1: @ 0x027e222c
@@ -2547,7 +2547,7 @@ WMSP_WL_DevClass1: @ 0x027e222c
 arm7_data_027e223c: @ 0x027e223c
 	.word 0x00000303
 arm7_data_027e2240: @ 0x027e2240
-	.word arm7_func_027e20f8
+	.word WMSPi_WL_NoArg
 
 	arm_func_start WMSP_WL_DevIdle
 WMSP_WL_DevIdle: @ 0x027e2244
@@ -2558,7 +2558,7 @@ WMSP_WL_DevIdle: @ 0x027e2244
 arm7_data_027e2254: @ 0x027e2254
 	.word 0x00000302
 arm7_data_027e2258: @ 0x027e2258
-	.word arm7_func_027e20f8
+	.word WMSPi_WL_NoArg
 
 	arm_func_start WMSP_WL_DevShutdown
 WMSP_WL_DevShutdown: @ 0x027e225c
@@ -2569,7 +2569,7 @@ WMSP_WL_DevShutdown: @ 0x027e225c
 arm7_data_027e226c: @ 0x027e226c
 	.word 0x00000301
 arm7_data_027e2270: @ 0x027e2270
-	.word arm7_func_027e20f8
+	.word WMSPi_WL_NoArg
 
 	arm_func_start WMSP_WL_ParamGetMode
 WMSP_WL_ParamGetMode: @ 0x027e2274
@@ -2577,7 +2577,7 @@ WMSP_WL_ParamGetMode: @ 0x027e2274
 	mov r2, #2
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_027e20f8
+	.word WMSPi_WL_NoArg
 
 	arm_func_start WMSP_WL_ParamGetEnableChannel
 WMSP_WL_ParamGetEnableChannel: @ 0x027e2288
@@ -2588,7 +2588,7 @@ WMSP_WL_ParamGetEnableChannel: @ 0x027e2288
 arm7_data_027e2298: @ 0x027e2298
 	.word 0x00000283
 arm7_data_027e229c: @ 0x027e229c
-	.word arm7_func_027e20f8
+	.word WMSPi_WL_NoArg
 
 	arm_func_start WMSP_WL_ParamGetMacAddress
 WMSP_WL_ParamGetMacAddress: @ 0x027e22a0
@@ -2599,7 +2599,7 @@ WMSP_WL_ParamGetMacAddress: @ 0x027e22a0
 arm7_data_027e22b0: @ 0x027e22b0
 	.word 0x00000281
 arm7_data_027e22b4: @ 0x027e22b4
-	.word arm7_func_027e20f8
+	.word WMSPi_WL_NoArg
 
 	arm_func_start WMSP_WL_ParamSetGameInfo
 WMSP_WL_ParamSetGameInfo: @ 0x027e22b8
@@ -3469,8 +3469,8 @@ WMSP_Initialize: @ 0x027e2e30
 arm7_data_027e2edc: @ 0x027e2edc
 	.word 0x027f9454
 
-	arm_func_start arm7_func_027e2ee0
-arm7_func_027e2ee0: @ 0x027e2ee0
+	arm_func_start req_Reset_WmspError
+req_Reset_WmspError: @ 0x027e2ee0
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -3501,7 +3501,7 @@ WMSP_Reset: @ 0x027e2f18
 	mov r0, r5
 	str r0, [r7, #0xc]
 	mov r5, #1
-	bl arm7_func_027e681c
+	bl WMSP_CancelVAlarm
 	bl WMSP_SetThreadPriorityLow
 	ldrh r0, [r7]
 	cmp r0, #0xa
@@ -3581,7 +3581,7 @@ WMSP_Reset: @ 0x027e2f18
 	cmp r1, #0
 	beq .Larm7_027e3078
 	mov r0, #0x308
-	bl arm7_func_027e2ee0
+	bl req_Reset_WmspError
 	b .Larm7_027e32f8
 .Larm7_027e3078:
 	ldrh r4, [r0, #6]
@@ -3591,7 +3591,7 @@ WMSP_Reset: @ 0x027e2f18
 	cmp r1, #0
 	beq .Larm7_027e309c
 	mov r0, #0x284
-	bl arm7_func_027e2ee0
+	bl req_Reset_WmspError
 	b .Larm7_027e32f8
 .Larm7_027e309c:
 	ldrh r1, [r0, #6]
@@ -3687,7 +3687,7 @@ WMSP_Reset: @ 0x027e2f18
 	cmp r1, #0
 	beq .Larm7_027e31f0
 	mov r0, #0
-	bl arm7_func_027e2ee0
+	bl req_Reset_WmspError
 	b .Larm7_027e32f8
 .Larm7_027e31f0:
 	add r0, sp, #0x10
@@ -3696,7 +3696,7 @@ WMSP_Reset: @ 0x027e2f18
 	cmp r1, #0
 	beq .Larm7_027e3210
 	ldr r0, arm7_data_027e3318 @ =0x00000302
-	bl arm7_func_027e2ee0
+	bl req_Reset_WmspError
 	b .Larm7_027e32f8
 .Larm7_027e3210:
 	add r0, r7, #0x100
@@ -3710,7 +3710,7 @@ WMSP_Reset: @ 0x027e2f18
 	cmp r1, #0
 	beq .Larm7_027e3244
 	ldr r0, arm7_data_027e331c @ =0x0000020e
-	bl arm7_func_027e2ee0
+	bl req_Reset_WmspError
 	b .Larm7_027e32f8
 .Larm7_027e3244:
 	mov r1, #1
@@ -3737,7 +3737,7 @@ WMSP_Reset: @ 0x027e2f18
 	cmp r1, #0
 	beq .Larm7_027e32a4
 	ldr r0, arm7_data_027e3320 @ =0x00000309
-	bl arm7_func_027e2ee0
+	bl req_Reset_WmspError
 	b .Larm7_027e32f8
 .Larm7_027e32a4:
 	add r0, sp, #0x10
@@ -3746,7 +3746,7 @@ WMSP_Reset: @ 0x027e2f18
 	cmp r1, #0
 	beq .Larm7_027e32c4
 	ldr r0, arm7_data_027e3318 @ =0x00000302
-	bl arm7_func_027e2ee0
+	bl req_Reset_WmspError
 	b .Larm7_027e32f8
 .Larm7_027e32c4:
 	mov r0, #2
@@ -3755,7 +3755,7 @@ WMSP_Reset: @ 0x027e2f18
 .Larm7_027e32d0:
 	mov r0, #0x308
 	mov r1, #0
-	bl arm7_func_027e2ee0
+	bl req_Reset_WmspError
 	b .Larm7_027e32f8
 .Larm7_027e32e0:
 	bl WMSP_GetBuffer4Callback2Wm9
@@ -3785,8 +3785,8 @@ arm7_data_027e331c: @ 0x027e331c
 arm7_data_027e3320: @ 0x027e3320
 	.word 0x00000309
 
-	arm_func_start arm7_func_027e3324
-arm7_func_027e3324: @ 0x027e3324
+	arm_func_start req_End_WmspError
+req_End_WmspError: @ 0x027e3324
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -3826,7 +3826,7 @@ WMSP_End: @ 0x027e3360
 	cmp r1, #0
 	beq .Larm7_027e33b8
 	ldr r0, arm7_data_027e33f4 @ =0x00000301
-	bl arm7_func_027e3324
+	bl req_End_WmspError
 	b .Larm7_027e33e4
 .Larm7_027e33b8:
 	mov r0, #1
@@ -3849,8 +3849,8 @@ arm7_data_027e33f0: @ 0x027e33f0
 arm7_data_027e33f4: @ 0x027e33f4
 	.word 0x00000301
 
-	arm_func_start arm7_func_027e33f8
-arm7_func_027e33f8: @ 0x027e33f8
+	arm_func_start req_SetParentParam_WmspError
+req_SetParentParam_WmspError: @ 0x027e33f8
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -3899,7 +3899,7 @@ WMSP_SetParentParam: @ 0x027e3434
 	cmp r1, #0
 	beq .Larm7_027e34b0
 	ldr r0, arm7_data_027e34d8 @ =0x00000212
-	bl arm7_func_027e33f8
+	bl req_SetParentParam_WmspError
 	b .Larm7_027e34c8
 .Larm7_027e34b0:
 	bl WMSP_GetBuffer4Callback2Wm9
@@ -3917,8 +3917,8 @@ arm7_data_027e34d4: @ 0x027e34d4
 arm7_data_027e34d8: @ 0x027e34d8
 	.word 0x00000212
 
-	arm_func_start arm7_func_027e34dc
-arm7_func_027e34dc: @ 0x027e34dc
+	arm_func_start req_StartParent_WmspError
+req_StartParent_WmspError: @ 0x027e34dc
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -3999,7 +3999,7 @@ WMSP_StartParent: @ 0x027e3520
 	cmp r1, #0
 	beq .Larm7_027e3610
 	ldr r0, arm7_data_027e37a0 @ =0x00000303
-	bl arm7_func_027e34dc
+	bl req_StartParent_WmspError
 	b .Larm7_027e3790
 .Larm7_027e3610:
 	cmp r5, #0
@@ -4016,7 +4016,7 @@ WMSP_StartParent: @ 0x027e3520
 	cmp r1, #0
 	beq .Larm7_027e3650
 	mov r0, #1
-	bl arm7_func_027e34dc
+	bl req_StartParent_WmspError
 	b .Larm7_027e3790
 .Larm7_027e3650:
 	strh r5, [r4, #0xc6]
@@ -4064,7 +4064,7 @@ WMSP_StartParent: @ 0x027e3520
 	cmp r1, #0
 	beq .Larm7_027e370c
 	mov r0, #9
-	bl arm7_func_027e34dc
+	bl req_StartParent_WmspError
 	b .Larm7_027e3790
 .Larm7_027e370c:
 	ldrh r0, [r5, #0x14]
@@ -4109,8 +4109,8 @@ arm7_data_027e379c: @ 0x027e379c
 arm7_data_027e37a0: @ 0x027e37a0
 	.word 0x00000303
 
-	arm_func_start arm7_func_027e37a4
-arm7_func_027e37a4: @ 0x027e37a4
+	arm_func_start req_EndParent_WmspError
+req_EndParent_WmspError: @ 0x027e37a4
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -4219,7 +4219,7 @@ WMSP_EndParent: @ 0x027e37e0
 	cmp r1, #0
 	beq .Larm7_027e3930
 	mov r0, #0
-	bl arm7_func_027e37a4
+	bl req_EndParent_WmspError
 	b .Larm7_027e39a0
 .Larm7_027e3930:
 	mov r0, #0
@@ -4232,7 +4232,7 @@ WMSP_EndParent: @ 0x027e37e0
 	cmp r1, #0
 	beq .Larm7_027e3960
 	ldr r0, arm7_data_027e39b0 @ =0x00000302
-	bl arm7_func_027e37a4
+	bl req_EndParent_WmspError
 	b .Larm7_027e39a0
 .Larm7_027e3960:
 	mov r0, #2
@@ -4260,8 +4260,8 @@ arm7_data_027e39ac: @ 0x027e39ac
 arm7_data_027e39b0: @ 0x027e39b0
 	.word 0x00000302
 
-	arm_func_start arm7_func_027e39b4
-arm7_func_027e39b4: @ 0x027e39b4
+	arm_func_start req_StartScan_WmspError
+req_StartScan_WmspError: @ 0x027e39b4
 	push {r4, r5, r6, lr}
 	mov r6, r0
 	mov r5, r1
@@ -4282,20 +4282,20 @@ arm7_func_027e39b4: @ 0x027e39b4
 	pop {r4, r5, r6, lr}
 	bx lr
 
-	arm_func_start arm7_func_027e3a00
-arm7_func_027e3a00: @ 0x027e3a00
+	arm_func_start WmspGetScanExBufSize4WL
+WmspGetScanExBufSize4WL: @ 0x027e3a00
 	push {r4, lr}
 	mov r4, r0
 	sub r0, r4, #0x40
 	mov r1, #0x42
-	bl arm7_func_03807c24
+	bl _u32_div_f
 	sub r0, r4, r0, lsl #1
 	add r0, r0, #0x5e
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start arm7_func_027e3a24
-arm7_func_027e3a24: @ 0x027e3a24
+	arm_func_start IsIncludeValidSSID
+IsIncludeValidSSID: @ 0x027e3a24
 	ldrh r2, [r0, #0xa]
 	cmp r2, #0
 	moveq r0, #0
@@ -4430,7 +4430,7 @@ WMSP_StartScanEx: @ 0x027e3a70
 	beq .Larm7_027e3c0c
 	mov r0, #0x308
 	mov r2, #1
-	bl arm7_func_027e39b4
+	bl req_StartScan_WmspError
 	b .Larm7_027e3f7c
 .Larm7_027e3c0c:
 	ldrh r0, [r0, #6]
@@ -4448,7 +4448,7 @@ WMSP_StartScanEx: @ 0x027e3a70
 	beq .Larm7_027e3c50
 	ldr r0, arm7_data_027e3f98 @ =0x00000303
 	mov r2, #1
-	bl arm7_func_027e39b4
+	bl req_StartScan_WmspError
 	b .Larm7_027e3f7c
 .Larm7_027e3c50:
 	mov r0, #3
@@ -4463,7 +4463,7 @@ WMSP_StartScanEx: @ 0x027e3a70
 	beq .Larm7_027e3c88
 	mov r0, #1
 	mov r2, r0
-	bl arm7_func_027e39b4
+	bl req_StartScan_WmspError
 	b .Larm7_027e3f7c
 .Larm7_027e3c88:
 	mov r0, #1
@@ -4483,7 +4483,7 @@ WMSP_StartScanEx: @ 0x027e3a70
 	beq .Larm7_027e3cd0
 	ldr r0, arm7_data_027e3f9c @ =0x0000020e
 	mov r2, #1
-	bl arm7_func_027e39b4
+	bl req_StartScan_WmspError
 	b .Larm7_027e3f7c
 .Larm7_027e3cd0:
 	mov r1, #0
@@ -4503,7 +4503,7 @@ WMSP_StartScanEx: @ 0x027e3a70
 	beq .Larm7_027e3d18
 	ldr r0, arm7_data_027e3f9c @ =0x0000020e
 	mov r2, #1
-	bl arm7_func_027e39b4
+	bl req_StartScan_WmspError
 	b .Larm7_027e3f7c
 .Larm7_027e3d18:
 	mov r1, #1
@@ -4531,7 +4531,7 @@ WMSP_StartScanEx: @ 0x027e3a70
 	beq .Larm7_027e3d7c
 	ldr r0, arm7_data_027e3fa0 @ =0x0000020d
 	mov r2, #1
-	bl arm7_func_027e39b4
+	bl req_StartScan_WmspError
 	b .Larm7_027e3f7c
 .Larm7_027e3d7c:
 	mov r0, #5
@@ -4557,7 +4557,7 @@ WMSP_StartScanEx: @ 0x027e3a70
 	cmp r3, #0xf
 	blo .Larm7_027e3da4
 	ldr r0, [sp, #0x10]
-	bl arm7_func_027e3a00
+	bl WmspGetScanExBufSize4WL
 	mov r1, r0
 	add r0, sp, #0x22
 	str r0, [sp]
@@ -4575,7 +4575,7 @@ WMSP_StartScanEx: @ 0x027e3a70
 	beq .Larm7_027e3e24
 	mov r0, #2
 	mov r2, #1
-	bl arm7_func_027e39b4
+	bl req_StartScan_WmspError
 	b .Larm7_027e3f7c
 .Larm7_027e3e24:
 	bl WMSP_GetBuffer4Callback2Wm9
@@ -4616,7 +4616,7 @@ WMSP_StartScanEx: @ 0x027e3a70
 	cmp sb, #0
 	beq .Larm7_027e3ed4
 	mov r0, r4
-	bl arm7_func_027e3a24
+	bl IsIncludeValidSSID
 	cmp r0, #0
 	bne .Larm7_027e3ed4
 	strh sb, [r4, #0xa]
@@ -4768,7 +4768,7 @@ WMSP_StartScan: @ 0x027e3fa8
 	beq .Larm7_027e40d4
 	mov r0, #0x308
 	mov r2, #0
-	bl arm7_func_027e39b4
+	bl req_StartScan_WmspError
 	b .Larm7_027e4324
 .Larm7_027e40d4:
 	ldrh r0, [r0, #6]
@@ -4786,7 +4786,7 @@ WMSP_StartScan: @ 0x027e3fa8
 	beq .Larm7_027e4118
 	ldr r0, arm7_data_027e4338 @ =0x00000303
 	mov r2, #0
-	bl arm7_func_027e39b4
+	bl req_StartScan_WmspError
 	b .Larm7_027e4324
 .Larm7_027e4118:
 	mov r0, #3
@@ -4801,7 +4801,7 @@ WMSP_StartScan: @ 0x027e3fa8
 	beq .Larm7_027e4150
 	mov r0, #1
 	mov r2, #0
-	bl arm7_func_027e39b4
+	bl req_StartScan_WmspError
 	b .Larm7_027e4324
 .Larm7_027e4150:
 	mov r0, #1
@@ -4836,7 +4836,7 @@ WMSP_StartScan: @ 0x027e3fa8
 	beq .Larm7_027e41d4
 	mov r0, #2
 	mov r2, #0
-	bl arm7_func_027e39b4
+	bl req_StartScan_WmspError
 	b .Larm7_027e4324
 .Larm7_027e41d4:
 	bl WMSP_GetBuffer4Callback2Wm9

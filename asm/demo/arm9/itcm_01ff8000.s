@@ -27,10 +27,10 @@ func_01ff8000: @ 0x01ff8000
 data_01ff8050: @ 0x01ff8050
 	.word data_027e0000
 data_01ff8054: @ 0x01ff8054
-	.word func_01ff8058
+	.word OS_IrqHandler_ThreadSwitch
 
-	arm_func_start func_01ff8058
-func_01ff8058: @ 0x01ff8058
+	arm_func_start OS_IrqHandler_ThreadSwitch
+OS_IrqHandler_ThreadSwitch: @ 0x01ff8058
 	ldr ip, data_01ff81a4 @ =0x027e1040
 	mov r3, #0
 	ldr ip, [ip]

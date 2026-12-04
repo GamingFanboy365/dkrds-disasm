@@ -4359,8 +4359,8 @@ func_02010944: @ 0x02010944
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
 
-	arm_func_start func_02010990
-func_02010990: @ 0x02010990
+	arm_func_start MI_SwapWord
+MI_SwapWord: @ 0x02010990
 	swp r0, r0, [r1]
 	bx lr
 

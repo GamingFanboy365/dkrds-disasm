@@ -182,8 +182,8 @@ func_02008330: @ 0x02008330
 data_020084c4: @ 0x020084c4
 	.word 0x0000ffff
 
-	arm_func_start func_020084c8
-func_020084c8: @ 0x020084c8
+	arm_func_start AnimTimer_GetTime
+AnimTimer_GetTime: @ 0x020084c8
 	ldr r0, [r0, #8]
 	bx lr
 

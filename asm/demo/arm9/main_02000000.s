@@ -10,8 +10,8 @@ data_02000000: @ 0x02000000
 func_0200002a: @ 0x0200002a
 	movs r0, r0
 
-	thumb_func_start func_0200002c
-func_0200002c: @ 0x0200002c
+	thumb_func_start Padding_020020fe
+Padding_020020fe: @ 0x0200002c
 	movs r0, r0
 	movs r0, r0
 	movs r0, r0
@@ -1360,7 +1360,7 @@ data_02000b80: @ 0x02000b80
 data_02000b84: @ 0x02000b84
 	.word 0x04000033
 data_02000b88: @ 0x02000b88
-	.word func_0200002c
+	.word Padding_020020fe
 data_02000b8c: @ 0x02000b8c
 	.word 0x027e0021
 data_02000b90: @ 0x02000b90
@@ -3288,7 +3288,7 @@ OSi_DoTryLockByWord: @ 0x0200237c
 .L020023ac:
 	mov r0, sb
 	mov r1, r8
-	bl func_02004a40
+	bl MI_SwapWord
 	movs r4, r0
 	bne .L020023d0
 	cmp r7, #0
@@ -4586,9 +4586,9 @@ OS_InitArenaEx: @ 0x02003358
 	bxne lr
 .L020033b0:
 	ldr r0, data_020033d0 @ =0x0200002b
-	bl func_02003968
+	bl OS_SetProtectionRegion1
 	ldr r0, data_020033d4 @ =0x023e0021
-	bl func_02003970
+	bl OS_SetProtectionRegion2
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -5012,13 +5012,13 @@ OS_SetDPermissionsForProtectionRegion: @ 0x02003954
 	mcr p15, #0, r2, c5, c0, #2
 	bx lr
 
-	arm_func_start func_02003968
-func_02003968: @ 0x02003968
+	arm_func_start OS_SetProtectionRegion1
+OS_SetProtectionRegion1: @ 0x02003968
 	mcr p15, #0, r0, c6, c1, #0
 	bx lr
 
-	arm_func_start func_02003970
-func_02003970: @ 0x02003970
+	arm_func_start OS_SetProtectionRegion2
+OS_SetProtectionRegion2: @ 0x02003970
 	mcr p15, #0, r0, c6, c2, #0
 	bx lr
 

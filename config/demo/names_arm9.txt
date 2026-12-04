@@ -223,3 +223,11 @@
 # propagated from usa arm9 by fingerprint
 0x02007644 _ll_udiv
 0x02007898 _u32_div_f
+# propagated from usa arm9 by fingerprint
+0x01ff8058 OS_IrqHandler_ThreadSwitch
+0x0200002c Padding_020020fe
+0x02003968 OS_SetProtectionRegion1
+0x02003970 OS_SetProtectionRegion2
+0x020042c8 OS_SpinWait
+0x02004a40 MI_SwapWord
+0x020084c8 AnimTimer_GetTime

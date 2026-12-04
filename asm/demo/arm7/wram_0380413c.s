@@ -57,7 +57,7 @@ CARDi_OnFifoRecv: @ 0x0380413c
 	ands r1, r1, #4
 	ldrne r0, [r0, #0xec]
 	addeq r0, r0, #0x48
-	bl arm7_func_037fc44c
+	bl OS_WakeupThreadDirect
 .Larm7_0380420c:
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -76,7 +76,7 @@ arm7_func_0380421c: @ 0x0380421c
 	b .Larm7_03804240
 .Larm7_03804238:
 	mov r0, r6
-	bl arm7_func_037fc14c
+	bl SVC_WaitByLoop_veneer
 .Larm7_03804240:
 	mov r0, r5
 	mov r1, r7
@@ -96,7 +96,7 @@ arm7_func_03804264: @ 0x03804264
 	bl CTRDG_VibPulseEdgeUpdate
 	bl arm7_func_037feeb8
 	bl WVR_Shutdown
-	bl arm7_func_037fe638
+	bl OS_Terminate
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -255,7 +255,7 @@ arm7_func_03804458: @ 0x03804458
 	bl arm7_func_03804264
 	b .Larm7_03804478
 .Larm7_03804474:
-	bl arm7_func_037fe638
+	bl OS_Terminate
 .Larm7_03804478:
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -292,34 +292,34 @@ arm7_data_038044dc: @ 0x038044dc
 arm7_data_038044e0: @ 0x038044e0
 	.word arm7_func_03804458, 0x4770df00
 
-	thumb_func_start arm7_func_038044e8
-arm7_func_038044e8: @ 0x038044e8
+	thumb_func_start SVC_WaitByLoop
+SVC_WaitByLoop: @ 0x038044e8
 	svc #3
 	bx lr
 	.word 0x46944a02, 0xdf042200, 0x00004770, 0x04000000
 	.word 0xdf052200
 	.byte 0x70, 0x47
 
-	thumb_func_start arm7_func_03804502
-arm7_func_03804502: @ 0x03804502
+	thumb_func_start SVC_Halt
+SVC_Halt: @ 0x03804502
 	svc #6
 	bx lr
 
-	thumb_func_start arm7_func_03804506
-arm7_func_03804506: @ 0x03804506
+	thumb_func_start SVC_Sleep
+SVC_Sleep: @ 0x03804506
 	svc #7
 	bx lr
 	.byte 0x08, 0xdf, 0x70, 0x47
 
-	thumb_func_start arm7_func_0380450e
-arm7_func_0380450e: @ 0x0380450e
+	thumb_func_start SVC_SetSoundBias
+SVC_SetSoundBias: @ 0x0380450e
 	adds r1, r0, #0
 	movs r0, #1
 	svc #8
 	bx lr
 
-	thumb_func_start arm7_func_03804516
-arm7_func_03804516: @ 0x03804516
+	thumb_func_start SVC_ResetSoundBias
+SVC_ResetSoundBias: @ 0x03804516
 	adds r1, r0, #0
 	movs r0, #0
 	svc #8
@@ -327,14 +327,14 @@ arm7_func_03804516: @ 0x03804516
 	.byte 0x09, 0xdf
 	.word 0xdf094770, 0x47701c08
 
-	thumb_func_start arm7_func_03804528
-arm7_func_03804528: @ 0x03804528
+	thumb_func_start SVC_CpuSet
+SVC_CpuSet: @ 0x03804528
 	svc #0xb
 	bx lr
 	.word 0x4770df0c, 0x4770df0d
 
-	thumb_func_start arm7_func_03804534
-arm7_func_03804534: @ 0x03804534
+	thumb_func_start SVC_GetCRC16
+SVC_GetCRC16: @ 0x03804534
 	svc #0xe
 	bx lr
 	.word 0x4770df0f, 0x4770df10, 0x4770df11, 0x4770df12
@@ -420,7 +420,7 @@ arm7_func_03804614: @ 0x03804614
 	mov r0, r6
 	mov r1, r5
 	mov r2, r4
-	bl arm7_func_037fcccc
+	bl OS_ReceiveMessage
 	ldr r0, [sp]
 	ldr r1, [r0]
 	cmp r1, #3
@@ -452,7 +452,7 @@ SPIi_CheckEntry: @ 0x03804680
 	ldr r0, arm7_data_038046a4 @ =0x0380a8fc
 	add r1, sp, #0
 	mov r2, #0
-	bl arm7_func_037fcc54
+	bl OS_ReadMessage
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -508,7 +508,7 @@ SPIi_SetEntry: @ 0x038046a8
 	mov r1, #0x18
 	mla r1, r4, r1, r2
 	mov r2, #0
-	bl arm7_func_037fcd6c
+	bl OS_SendMessage
 .Larm7_03804760:
 	pop {r4, r5, r6, lr}
 	add sp, sp, #0x10
@@ -535,7 +535,7 @@ SPIi_ReleaseException: @ 0x0380477c
 	mov r0, #0
 	str r0, [r1]
 	ldr r0, arm7_data_038047bc @ =0x0380aae0
-	bl arm7_func_037fc480
+	bl OS_WakeupThread
 .Larm7_038047ac:
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -655,7 +655,7 @@ SPI_Unlock: @ 0x038048c8
 	str r2, [r1, #0x498]
 	bl OS_RestoreInterrupts
 	ldr r0, arm7_data_03804930 @ =0x0380aae0
-	bl arm7_func_037fc480
+	bl OS_WakeupThread
 .Larm7_03804920:
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -680,7 +680,7 @@ SPI_Lock: @ 0x03804934
 	beq .Larm7_0380496c
 	bl OS_RestoreInterrupts
 	mov r0, r5
-	bl arm7_func_037fc4fc
+	bl OS_SleepThread
 	b .Larm7_03804948
 .Larm7_0380496c:
 	mov r0, #4
@@ -757,9 +757,9 @@ SPI_Init: @ 0x03804998
 	ldr r0, arm7_data_03804aac @ =0x0380a658
 	ldr r1, arm7_data_03804ab0 @ =0x03804614
 	ldr r3, arm7_data_03804aa0 @ =0x0380a8fc
-	bl arm7_func_037fc68c
+	bl OS_CreateThread
 	ldr r0, arm7_data_03804aac @ =0x0380a658
-	bl arm7_func_037fc44c
+	bl OS_WakeupThreadDirect
 .Larm7_03804a88:
 	add sp, sp, #8
 	pop {r4, r5, r6, r7, r8, lr}
@@ -930,11 +930,11 @@ TP_ExecuteProcess: @ 0x03804b74
 	b .Larm7_03804cf0
 .Larm7_03804cb0:
 	mul r0, sb, r8
-	bl arm7_func_03807c24
+	bl _u32_div_f
 	ldr r1, [sl, #0xc]
 	add r0, r1, r0
 	mov r1, r8
-	bl arm7_func_03807c24
+	bl _u32_div_f
 	add r2, r7, sb, lsl #1
 	strh r1, [r2, #0xcc]
 	str sb, [sp]
@@ -1220,7 +1220,7 @@ TP_Init: @ 0x0380505c
 	add r3, r3, #1
 	cmp r3, #0x10
 	blt .Larm7_0380507c
-	bl arm7_func_037fe418
+	bl OS_IsVAlarmAvailable
 	cmp r0, #0
 	bne .Larm7_038050a0
 	bl OS_InitVAlarm
@@ -1436,7 +1436,7 @@ TP_ExecSampling: @ 0x0380516c
 	strh r1, [r0]
 	b .Larm7_03805394
 .Larm7_03805390:
-	bl arm7_func_037fe638
+	bl OS_Terminate
 .Larm7_03805394:
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, lr}
@@ -2168,7 +2168,7 @@ PMi_SetLED: @ 0x03805c90
 	bl PMi_SetControl
 	b .Larm7_03805ce4
 .Larm7_03805ce0:
-	bl arm7_func_037fe638
+	bl OS_Terminate
 .Larm7_03805ce4:
 	ldr r0, arm7_data_03805cf4 @ =0x03808308
 	str r4, [r0]
@@ -2282,7 +2282,7 @@ PMi_DoSleep: @ 0x03805e24
 	bl OS_DisableInterrupts
 	mov sb, r0
 	mvn r0, #0xfe000000
-	bl arm7_func_037fbcf0
+	bl OS_DisableIrqMask
 	mov r8, r0
 	mov r0, r5
 	bl PMi_GetRegister
@@ -2306,14 +2306,14 @@ PMi_DoSleep: @ 0x03805e24
 	ldr r0, arm7_data_03805ff4 @ =0x04000132
 	strh r1, [r0]
 	mov r0, #0x1000
-	bl arm7_func_037fbd2c
+	bl OS_EnableIrqMask
 .Larm7_03805eac:
 	ldr r0, arm7_data_03805fec @ =0x0380abd0
 	ldrh r0, [r0]
 	ands r0, r0, #4
 	beq .Larm7_03805ec4
 	mov r0, #0x400000
-	bl arm7_func_037fbd2c
+	bl OS_EnableIrqMask
 .Larm7_03805ec4:
 	ldr r0, arm7_data_03805fec @ =0x0380abd0
 	ldrh r0, [r0]
@@ -2331,21 +2331,21 @@ PMi_DoSleep: @ 0x03805e24
 	mov r1, r0
 	bl EXIi_SetBitRcnt0L
 	mov r0, #0x80
-	bl arm7_func_037fbd2c
+	bl OS_EnableIrqMask
 .Larm7_03805f08:
 	ldr r0, arm7_data_03805fec @ =0x0380abd0
 	ldrh r0, [r0]
 	ands r0, r0, #8
 	beq .Larm7_03805f20
 	mov r0, #0x100000
-	bl arm7_func_037fbd2c
+	bl OS_EnableIrqMask
 .Larm7_03805f20:
 	ldr r0, arm7_data_03805fec @ =0x0380abd0
 	ldrh r0, [r0]
 	ands r0, r0, #0x10
 	beq .Larm7_03805f38
 	mov r0, #0x2000
-	bl arm7_func_037fbd2c
+	bl OS_EnableIrqMask
 .Larm7_03805f38:
 	mov r0, sb
 	bl OS_RestoreInterrupts
@@ -2382,7 +2382,7 @@ PMi_DoSleep: @ 0x03805e24
 	bl PMi_SendPxiCommand
 	bl OS_DisableInterrupts
 	mov r0, r8
-	bl arm7_func_037fbd64
+	bl OS_SetIrqMask
 	mov r0, sb
 	bl OS_RestoreInterrupts
 	ldr r1, arm7_data_03805fe8 @ =0x04000208
@@ -2408,7 +2408,7 @@ arm7_data_03805ffc: @ 0x03805ffc
 arm7_func_03806000: @ 0x03806000
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_03804506
+	.word SVC_Sleep
 
 	arm_func_start arm7_func_0380600c
 arm7_func_0380600c: @ 0x0380600c
@@ -2470,7 +2470,7 @@ PM_SelfBlinkProc: @ 0x03806040
 	ldr r0, arm7_data_03806164 @ =0x0380ac04
 	ldr r0, [r0]
 	ldrh r1, [r4, #0xa]
-	bl arm7_func_03807c24
+	bl _u32_div_f
 	ldr r5, [r6, r5]
 	ldr lr, [r4, #4]
 	mov r3, #0
@@ -2813,7 +2813,7 @@ MIC_ExecuteProcess: @ 0x0380643c
 	bl OS_DisableInterrupts
 	mov r4, r0
 	mov r0, #0x40
-	bl arm7_func_037fbd2c
+	bl OS_EnableIrqMask
 	mov r0, #0x40
 	ldr r1, arm7_data_0380668c @ =0x03806400
 	bl MIC_SetIrqFunction
@@ -3481,7 +3481,7 @@ CTRDGi_SendtoPxi: @ 0x03806e44
 	b .Larm7_03806e68
 .Larm7_03806e60:
 	mov r0, r6
-	bl arm7_func_037fc14c
+	bl SVC_WaitByLoop_veneer
 .Larm7_03806e68:
 	mov r0, r5
 	mov r1, r7
@@ -3500,7 +3500,7 @@ CTRDGi_UnlockByProcessor: @ 0x03806e8c
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .Larm7_03806ea4
-	bl arm7_func_037fbeb0
+	bl OS_UnLockCartridge
 .Larm7_03806ea4:
 	ldr r0, [r4, #4]
 	bl OS_RestoreInterrupts
@@ -3516,14 +3516,14 @@ CTRDGi_LockByProcessor: @ 0x03806eb4
 	bl OS_DisableInterrupts
 	str r0, [r4, #4]
 	ldr r0, arm7_data_03806f10 @ =0x027fffe8
-	bl arm7_func_037fbf84
+	bl OS_ReadOwnerOfLockWord
 	and r0, r0, #0x80
 	str r0, [r4]
 	ldr r0, [r4]
 	cmp r0, #0
 	bne .Larm7_03806ef8
 	mov r0, r5
-	bl arm7_func_037fbf94
+	bl OS_TryLockCartridge
 	cmp r0, #0
 	bne .Larm7_03806f00
 .Larm7_03806ef8:
@@ -3702,7 +3702,7 @@ CTRDGi_InitCommon: @ 0x0380710c
 	ldr r1, arm7_data_03807144 @ =0x0380bbc8
 	ldr r2, arm7_data_03807148 @ =0x05000001
 	bl arm7_func_0380714c
-	bl arm7_func_037fbebc
+	bl OS_GetLockID
 	ldr r1, arm7_data_03807144 @ =0x0380bbc8
 	strh r0, [r1, #2]
 	add sp, sp, #4
@@ -3717,7 +3717,7 @@ arm7_data_03807148: @ 0x03807148
 arm7_func_0380714c: @ 0x0380714c
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_03804528
+	.word SVC_CpuSet
 
 	arm_func_start arm7_func_03807158
 arm7_func_03807158: @ 0x03807158
@@ -3741,7 +3741,7 @@ arm7_func_03807158: @ 0x03807158
 	b .Larm7_038071a8
 .Larm7_038071a0:
 	mov r0, r7
-	bl arm7_func_037fc14c
+	bl SVC_WaitByLoop_veneer
 .Larm7_038071a8:
 	mov r0, r6
 	mov r1, r5
@@ -3751,7 +3751,7 @@ arm7_func_03807158: @ 0x03807158
 	bne .Larm7_038071a0
 	b .Larm7_038071c8
 .Larm7_038071c4:
-	bl arm7_func_037fe638
+	bl OS_Terminate
 .Larm7_038071c8:
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
@@ -3769,7 +3769,7 @@ arm7_func_038071dc: @ 0x038071dc
 	bl CTRDG_VibPulseEdgeUpdate
 	bl arm7_func_037feeb8
 	bl WVR_Shutdown
-	bl arm7_func_037fe638
+	bl OS_Terminate
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -3832,7 +3832,7 @@ CTRDG_CheckPullOut_Polling: @ 0x03807204
 	b .Larm7_038072e0
 .Larm7_038072d8:
 	mov r0, r6
-	bl arm7_func_037fc2ac
+	bl OS_Sleep
 .Larm7_038072e0:
 	mov r0, r5
 	mov r1, r4
@@ -3862,11 +3862,11 @@ CTRDGi_IsNinLogoOfAgb: @ 0x03807318
 	mov r0, #0x8000000
 	add r6, r0, #4
 	mov r4, #1
-	bl arm7_func_037fbebc
+	bl OS_GetLockID
 	lsl r0, r0, #0x10
 	lsr r5, r0, #0x10
 	mov r0, r5
-	bl arm7_func_037fbfd4
+	bl OS_LockCartridge
 	mov r1, #0
 	ldr r0, arm7_data_038073c0 @ =0x0000ffff
 	eor r2, r0, #3
@@ -3897,9 +3897,9 @@ CTRDGi_IsNinLogoOfAgb: @ 0x03807318
 	blt .Larm7_03807364
 .Larm7_038073a4:
 	mov r0, r5
-	bl arm7_func_037fbeb0
+	bl OS_UnLockCartridge
 	mov r0, r5
-	bl arm7_func_037fbf54
+	bl OS_ReleaseLockID
 	mov r0, r4
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
@@ -3958,11 +3958,11 @@ CTRDG_VibPulseEdgeUpdate: @ 0x038073e0
 	b .Larm7_038074b0
 .Larm7_03807468:
 	mov r0, r7
-	bl arm7_func_037fbf84
+	bl OS_ReadOwnerOfLockWord
 	ands sl, r0, #0x80
 	bne .Larm7_03807488
 	ldrh r0, [r4]
-	bl arm7_func_037fbf94
+	bl OS_TryLockCartridge
 	cmp r0, #0
 	bne .Larm7_038074a8
 .Larm7_03807488:
@@ -3972,11 +3972,11 @@ CTRDG_VibPulseEdgeUpdate: @ 0x038073e0
 	cmp sl, #0
 	bne .Larm7_038074b0
 	ldrh r0, [r4]
-	bl arm7_func_037fbfb4
+	bl OS_UnlockCartridge
 	b .Larm7_038074b0
 .Larm7_038074a8:
 	mov r0, fp
-	bl arm7_func_037fe508
+	bl OS_SpinWait
 .Larm7_038074b0:
 	cmp r8, #0
 	beq .Larm7_03807468
@@ -3990,12 +3990,12 @@ CTRDG_VibPulseEdgeUpdate: @ 0x038073e0
 	cmp r5, #0
 	beq .Larm7_038075e0
 	ldr r0, arm7_data_038075f0 @ =0x027fffe8
-	bl arm7_func_037fbf84
+	bl OS_ReadOwnerOfLockWord
 	ands r4, r0, #0x80
 	bne .Larm7_038074f8
 	ldr r0, arm7_data_038075f4 @ =0x0380bbcc
 	ldrh r0, [r0]
-	bl arm7_func_037fbf94
+	bl OS_TryLockCartridge
 	cmp r0, #0
 	bne .Larm7_038075c8
 .Larm7_038074f8:
@@ -4052,7 +4052,7 @@ CTRDG_VibPulseEdgeUpdate: @ 0x038073e0
 	bne .Larm7_038075e0
 	ldr r0, arm7_data_038075f4 @ =0x0380bbcc
 	ldrh r0, [r0]
-	bl arm7_func_037fbfb4
+	bl OS_UnlockCartridge
 	b .Larm7_038075e0
 .Larm7_038075c8:
 	str r5, [sp]
@@ -4097,7 +4097,7 @@ CTRDGi_CallbackForPulledOut: @ 0x03807618
 	bl arm7_func_038071dc
 	b .Larm7_03807638
 .Larm7_03807634:
-	bl arm7_func_037fe638
+	bl OS_Terminate
 .Larm7_03807638:
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -4114,7 +4114,7 @@ CTRDGi_CallbackForInitModuleInfo: @ 0x03807644
 	moveq r1, #1
 	streq r1, [r0, #0x10]
 	beq .Larm7_0380766c
-	bl arm7_func_037fe638
+	bl OS_Terminate
 .Larm7_0380766c:
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -4137,7 +4137,7 @@ CTRDGi_InitModuleInfo: @ 0x0380767c
 	ands r0, r0, #1
 	beq .Larm7_03807740
 	mov r0, #0x40000
-	bl arm7_func_037fbd64
+	bl OS_SetIrqMask
 	mov r5, r0
 	ldr r1, arm7_data_03807754 @ =0x04000208
 	ldrh r4, [r1]
@@ -4148,7 +4148,7 @@ CTRDGi_InitModuleInfo: @ 0x0380767c
 	b .Larm7_038076dc
 .Larm7_038076d4:
 	mov r0, r7
-	bl arm7_func_037fc14c
+	bl SVC_WaitByLoop_veneer
 .Larm7_038076dc:
 	ldr r0, [r6, #0x10]
 	cmp r0, #1
@@ -4174,7 +4174,7 @@ CTRDGi_InitModuleInfo: @ 0x0380767c
 	ldrh r0, [r1]
 	strh r4, [r1]
 	mov r0, r5
-	bl arm7_func_037fbd64
+	bl OS_SetIrqMask
 .Larm7_03807740:
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
@@ -4196,7 +4196,7 @@ arm7_data_03807760: @ 0x03807760
 CTRDG_Init: @ 0x03807764
 	stmdb sp!, {lr}
 	sub sp, sp, #4
-	bl arm7_func_037fd8f4
+	bl OS_InitTick
 	bl OS_InitAlarm
 	ldr r0, arm7_data_038077f4 @ =0x0380bbfc
 	bl OS_CreateAlarm
@@ -4207,7 +4207,7 @@ CTRDG_Init: @ 0x03807764
 	mov r1, #1
 	str r1, [r0]
 	bl CTRDGi_InitCommon
-	bl arm7_func_037fbebc
+	bl OS_GetLockID
 	mvn r1, #2
 	cmp r0, r1
 	beq .Larm7_038077e8
@@ -4246,8 +4246,8 @@ arm7_data_03807808: @ 0x03807808
 arm7_data_0380780c: @ 0x0380780c
 	.word arm7_func_03807158
 
-	arm_func_start arm7_func_03807810
-arm7_func_03807810: @ 0x03807810
+	arm_func_start _ll_udiv
+_ll_udiv: @ 0x03807810
 	push {r4, r5, r6, r7, fp, ip, lr}
 	mov r4, #0
 	b .Larm7_03807824
@@ -4469,8 +4469,8 @@ _s32_div_f: @ 0x03807a18
 	rsbne r1, r1, #0
 	bx lr
 
-	arm_func_start arm7_func_03807c24
-arm7_func_03807c24: @ 0x03807c24
+	arm_func_start _u32_div_f
+_u32_div_f: @ 0x03807c24
 	cmp r1, #0
 	bxeq lr
 
@@ -4568,8 +4568,8 @@ arm7_data_03807f60: @ 0x03807f60
 	.word 0x00400000, 0x00000016, 0x00000080, 0x00000007
 	.word 0x00020000, 0x00000011, 0x00800000, 0x00000017
 
-	arm_func_start arm7_func_03808010
-arm7_func_03808010: @ 0x03808010
+	arm_func_start OSi_DoBoot
+OSi_DoBoot: @ 0x03808010
 	mov ip, #0x4000000
 	str ip, [ip, #0x208]
 	ldr r1, arm7_data_03808078 @ =0x0380fffc
@@ -4615,7 +4615,7 @@ OSi_DoResetSystem: @ 0x03808084
 arm7_data_03808098: @ 0x03808098
 	.word 0x04000208
 arm7_data_0380809c: @ 0x0380809c
-	.word arm7_func_03808010
+	.word OSi_DoBoot
 
 	arm_func_start WMSP_GetAllowedChannel
 WMSP_GetAllowedChannel: @ 0x038080a0

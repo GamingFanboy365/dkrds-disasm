@@ -2334,7 +2334,7 @@ func_02005efc: @ 0x02005efc
 .L02005f2c:
 	mov r0, sb
 	mov r1, r8
-	bl func_02010990
+	bl MI_SwapWord
 	movs r4, r0
 	bne .L02005f4c
 	cmp r7, #0

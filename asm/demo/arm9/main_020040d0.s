@@ -171,10 +171,10 @@ OS_GetProcMode: @ 0x020042bc
 	and r0, r0, #0x1f
 	bx lr
 
-	arm_func_start func_020042c8
-func_020042c8: @ 0x020042c8
+	arm_func_start OS_SpinWait
+OS_SpinWait: @ 0x020042c8
 	subs r0, r0, #4
-	bhs func_020042c8
+	bhs OS_SpinWait
 	bx lr
 
 	arm_func_start OS_WaitVBlankIntr
@@ -772,8 +772,8 @@ MI_CpuCopy8: @ 0x02004910
 	strh r0, [r1]
 	bx lr
 
-	arm_func_start func_02004a40
-func_02004a40: @ 0x02004a40
+	arm_func_start MI_SwapWord
+MI_SwapWord: @ 0x02004a40
 	swp r0, r0, [r1]
 	bx lr
 
@@ -1050,7 +1050,7 @@ InitPXI: @ 0x02004d7c
 	mov r4, #1
 .L02004dc0:
 	mov r0, r6
-	bl func_020042c8
+	bl OS_SpinWait
 	mov r0, r5
 	mov r1, r4
 	bl PXI_IsCallbackReady
@@ -1201,7 +1201,7 @@ SND_FlushCommand: @ 0x02004eb8
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	mov r0, sb
-	bl func_020042c8
+	bl OS_SpinWait
 	bl OS_DisableInterrupts
 	mov r4, r0
 	mov r0, r8
@@ -1347,7 +1347,7 @@ SND_RecvCommandReply: @ 0x0200515c
 	mov r0, r5
 	bl OS_RestoreInterrupts
 	mov r0, r6
-	bl func_020042c8
+	bl OS_SpinWait
 	bl OS_DisableInterrupts
 	mov r5, r0
 	bl SNDi_GetFinishedCommandTag
@@ -2158,7 +2158,7 @@ PM_GoSleepMode: @ 0x02005a98
 	bne .L02005bf4
 	bl OS_Halt
 	ldr r0, data_02005ccc @ =0x00996a00
-	bl func_020042c8
+	bl OS_SpinWait
 	ands r0, sl, #8
 	beq .L02005c2c
 	ldr r0, data_02005cd0 @ =0x04000214
@@ -2299,7 +2299,7 @@ PM_ForceToPowerOffAsync: @ 0x02005dbc
 	mov r7, r0
 	ldr r0, data_02005e68 @ =0x00996a00
 	mov r6, r1
-	bl func_020042c8
+	bl OS_SpinWait
 	bl PM_GetLCDPower
 	cmp r0, #1
 	beq .L02005e4c
@@ -2328,7 +2328,7 @@ PM_ForceToPowerOffAsync: @ 0x02005dbc
 	mov r4, #1
 .L02005e34:
 	mov r0, r5
-	bl func_020042c8
+	bl OS_SpinWait
 	mov r0, r4
 	bl PM_SetLCDPower
 	cmp r0, #0
@@ -3220,7 +3220,7 @@ CARD_TerminateForPulledOut: @ 0x02006940
 	ldr r4, data_020069b4 @ =0x000a3a47
 .L02006970:
 	mov r0, r4
-	bl func_020042c8
+	bl OS_SpinWait
 	bl PM_ForceToPowerOff
 	cmp r0, #4
 	beq .L02006970
@@ -4632,7 +4632,7 @@ func_02007d40: @ 0x02007d40
 	addeq sp, sp, #4
 	moveq r0, #0
 	ldmeq sp!, {pc}
-	bl func_020084c8
+	bl AnimTimer_GetTime
 	add sp, sp, #4
 	ldm sp!, {pc}
 

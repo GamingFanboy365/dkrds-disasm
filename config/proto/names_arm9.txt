@@ -40,3 +40,5 @@
 # propagated from usa arm9 by fingerprint
 0x02008db0 _ll_udiv
 0x020091c4 _u32_div_f
+# propagated from usa arm9 by fingerprint
+0x02010990 MI_SwapWord

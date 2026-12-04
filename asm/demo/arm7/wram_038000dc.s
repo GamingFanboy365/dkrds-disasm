@@ -3118,7 +3118,7 @@ arm7_func_038029a4: @ 0x038029a4
 	bl OS_SetAlarm
 	b .Larm7_03802a50
 .Larm7_03802a20:
-	bl arm7_func_037fd7ac
+	bl OS_GetTick
 	mov r2, r0
 	ldr r0, arm7_data_03802a68 @ =0x03802934
 	str r0, [sp, #4]
@@ -3457,7 +3457,7 @@ arm7_func_03802e18: @ 0x03802e18
 	ldr r0, arm7_data_03802e68 @ =0x03809d84
 	mov r1, r5
 	mov r2, #0
-	bl arm7_func_037fcd6c
+	bl OS_SendMessage
 	b .Larm7_03802e54
 .Larm7_03802e48:
 	cmp r5, #0
@@ -3789,7 +3789,7 @@ arm7_func_03802e6c: @ 0x03802e6c
 	mov r0, sb
 	mov r1, r8
 	mov r2, r4
-	bl arm7_func_037fcccc
+	bl OS_ReceiveMessage
 	cmp r0, #0
 	bne .Larm7_03802e90
 	add sp, sp, #0x34
@@ -3850,7 +3850,7 @@ CARD_SetThreadPriority: @ 0x0380333c
 	str r7, [r6, #0xf0]
 	add r0, r6, #0x48
 	ldr r1, [r6, #0xf0]
-	bl arm7_func_037fc350
+	bl OS_SetThreadPriority
 	mov r0, r4
 	bl OS_RestoreInterrupts
 	mov r0, r5
@@ -3893,9 +3893,9 @@ CARDi_InitCommon: @ 0x03803394
 	ldr r0, arm7_data_03803430 @ =0x03809e28
 	ldr r1, arm7_data_03803434 @ =0x03803f30
 	ldr r3, arm7_data_03803438 @ =0x0380a400
-	bl arm7_func_037fc68c
+	bl OS_CreateThread
 	ldr r0, arm7_data_03803430 @ =0x03809e28
-	bl arm7_func_037fc44c
+	bl OS_WakeupThreadDirect
 	mov r0, #0xb
 	ldr r1, arm7_data_0380343c @ =0x0380413c
 	bl PXI_SetFifoRecvCallback
@@ -4553,7 +4553,7 @@ CARDi_CommandEnd: @ 0x03803c40
 	beq .Larm7_03803cb8
 	cmp r5, #0
 	beq .Larm7_03803c60
-	bl arm7_func_037fc2ac
+	bl OS_Sleep
 .Larm7_03803c60:
 	cmp r4, #0
 	beq .Larm7_03803ca0
@@ -4565,7 +4565,7 @@ CARDi_CommandEnd: @ 0x03803c40
 	movlt r5, r6
 	movge r5, r4
 	mov r0, r5
-	bl arm7_func_037fc2ac
+	bl OS_Sleep
 	sub r6, r6, r5
 .Larm7_03803c8c:
 	bl CARDi_CommandCheckBusy
@@ -4648,7 +4648,7 @@ CARDi_ReadRomID: @ 0x03803d5c
 	b .Larm7_03803d7c
 .Larm7_03803d74:
 	mov r0, r6
-	bl arm7_func_037fc4fc
+	bl OS_SleepThread
 .Larm7_03803d7c:
 	ldr r0, [r5, #0xfc]
 	ands r0, r0, #4
@@ -4675,12 +4675,12 @@ CARDi_ReadRomID: @ 0x03803d5c
 	bic r0, r0, #0x4c
 	str r0, [r7, #0xfc]
 	add r0, r7, #0xf4
-	bl arm7_func_037fc480
+	bl OS_WakeupThread
 	ldr r0, [r7, #0xfc]
 	ands r0, r0, #0x10
 	beq .Larm7_03803df8
 	add r0, r7, #0x48
-	bl arm7_func_037fc44c
+	bl OS_WakeupThreadDirect
 .Larm7_03803df8:
 	mov r0, r4
 	bl OS_RestoreInterrupts
@@ -4824,7 +4824,7 @@ CARDi_TaskThread: @ 0x03803f30
 .Larm7_03803fa4:
 	str r5, [sb, #0xec]
 	mov r0, r8
-	bl arm7_func_037fc4fc
+	bl OS_SleepThread
 	b .Larm7_03803f60
 .Larm7_03803fb4:
 	ldr r0, [sp]
@@ -4921,12 +4921,12 @@ CARDi_TaskThread: @ 0x03803f30
 	bic r0, r0, #0x4c
 	str r0, [sb, #0xfc]
 	add r0, sb, #0xf4
-	bl arm7_func_037fc480
+	bl OS_WakeupThread
 	ldr r0, [sb, #0xfc]
 	ands r0, r0, #0x10
 	beq .Larm7_03804118
 	mov r0, r5
-	bl arm7_func_037fc44c
+	bl OS_WakeupThreadDirect
 .Larm7_03804118:
 	mov r0, sl
 	bl OS_RestoreInterrupts

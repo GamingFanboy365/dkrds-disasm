@@ -11,7 +11,7 @@ CAM_AllocateAID: @ 0x027ec434
 	ldr r0, arm7_data_027ec4e0 @ =0x0000052c
 	add r6, r1, r0
 	mov r0, #0x1000000
-	bl arm7_func_037fbcf0
+	bl OS_DisableIrqMask
 	mov r4, r0
 	mov r5, #1
 	mov r2, #2
@@ -34,7 +34,7 @@ CAM_AllocateAID: @ 0x027ec434
 	bl CAM_GetTbl
 	strh r5, [r0, #2]
 	mov r0, r4
-	bl arm7_func_037fbd2c
+	bl OS_EnableIrqMask
 	mov r0, r5
 	b .Larm7_027ec4d0
 .Larm7_027ec4b4:
@@ -44,7 +44,7 @@ CAM_AllocateAID: @ 0x027ec434
 	cmp r5, #0x10
 	blo .Larm7_027ec468
 	mov r0, r4
-	bl arm7_func_037fbd2c
+	bl OS_EnableIrqMask
 	mov r0, #0
 .Larm7_027ec4d0:
 	add sp, sp, #4
@@ -185,7 +185,7 @@ CAM_SetStaState: @ 0x027ec648
 	mov r6, r0
 	mov r5, r1
 	mov r0, #0x1000000
-	bl arm7_func_037fbcf0
+	bl OS_DisableIrqMask
 	mov r4, r0
 	cmp r5, #0x40
 	bhs .Larm7_027ec6bc
@@ -230,7 +230,7 @@ CAM_SetStaState: @ 0x027ec648
 	bl CAM_GetTbl
 	strh r5, [r0]
 	mov r0, r4
-	bl arm7_func_037fbd2c
+	bl OS_EnableIrqMask
 	pop {r4, r5, r6, lr}
 	bx lr
 arm7_data_027ec710: @ 0x027ec710
@@ -244,7 +244,7 @@ CAM_DecFrameCount: @ 0x027ec714
 	bl CAM_GetTbl
 	mov r6, r0
 	mov r0, #0x1000000
-	bl arm7_func_037fbcf0
+	bl OS_DisableIrqMask
 	mov r5, r0
 	ldr r0, arm7_data_027ec77c @ =0x0380fff4
 	ldr r0, [r0]
@@ -262,7 +262,7 @@ CAM_DecFrameCount: @ 0x027ec714
 	sub r0, r0, #1
 	strh r0, [r6, #0x16]
 	mov r0, r5
-	bl arm7_func_037fbd2c
+	bl OS_EnableIrqMask
 	pop {r4, r5, r6, lr}
 	bx lr
 arm7_data_027ec77c: @ 0x027ec77c
@@ -276,7 +276,7 @@ CAM_IncFrameCount: @ 0x027ec780
 	bl CAM_GetTbl
 	mov r6, r0
 	mov r0, #0x1000000
-	bl arm7_func_037fbcf0
+	bl OS_DisableIrqMask
 	mov r5, r0
 	ldr r0, arm7_data_027ec80c @ =0x0380fff4
 	ldr r0, [r0]
@@ -294,7 +294,7 @@ CAM_IncFrameCount: @ 0x027ec780
 	add r0, r0, #1
 	strh r0, [r6, #0x16]
 	mov r0, r5
-	bl arm7_func_037fbd2c
+	bl OS_EnableIrqMask
 	ldr r0, arm7_data_027ec80c @ =0x0380fff4
 	ldr r0, [r0]
 	add r0, r0, #0x500
@@ -319,7 +319,7 @@ CAM_AddBcFrame: @ 0x027ec810
 	ldr r0, [r0]
 	add r5, r0, #0x1ac
 	mov r0, #0x1000000
-	bl arm7_func_037fbcf0
+	bl OS_DisableIrqMask
 	mov r4, r0
 	ldrh r0, [r5, #8]
 	cmp r0, #0
@@ -332,7 +332,7 @@ CAM_AddBcFrame: @ 0x027ec810
 	mov r2, r6
 	bl MoveHeapBuf
 	mov r0, r4
-	bl arm7_func_037fbd2c
+	bl OS_EnableIrqMask
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
 	bx lr
@@ -429,7 +429,7 @@ CAM_SearchAdd: @ 0x027ec874
 .Larm7_027ec9a0:
 	mov r0, r6
 	mov r1, sb
-	bl arm7_func_027ebcf0
+	bl CAM_InitElement
 	mov r0, r6
 .Larm7_027ec9b0:
 	pop {r4, r5, r6, r7, r8, sb, sl, lr}
@@ -437,8 +437,8 @@ CAM_SearchAdd: @ 0x027ec874
 arm7_data_027ec9b8: @ 0x027ec9b8
 	.word 0x0380fff4
 
-	arm_func_start arm7_func_027ec9bc
-arm7_func_027ec9bc: @ 0x027ec9bc
+	arm_func_start CAM_Search
+CAM_Search: @ 0x027ec9bc
 	push {r4, r5, r6, r7, r8, lr}
 	mov r8, r0
 	ldrh r0, [r8]
@@ -513,7 +513,7 @@ SendMessageToWmTask: @ 0x027eca80
 	ldr r0, [r0, #0x304]
 	mov r1, r7
 	mov r2, r5
-	bl arm7_func_037fcd6c
+	bl OS_SendMessage
 	cmp r0, #0
 	beq .Larm7_027ecad8
 	ldr r0, [r6]
@@ -532,8 +532,8 @@ SendMessageToWmTask: @ 0x027eca80
 arm7_data_027ecae4: @ 0x027ecae4
 	.word 0x0380fff4
 
-	arm_func_start arm7_func_027ecae8
-arm7_func_027ecae8: @ 0x027ecae8
+	arm_func_start CMD_ReservedReqCmd
+CMD_ReservedReqCmd: @ 0x027ecae8
 	mov r0, #3
 	bx lr
 
@@ -1006,8 +1006,8 @@ arm7_data_027ed100: @ 0x027ed100
 arm7_data_027ed104: @ 0x027ed104
 	.word MLME_IssueBeaconLostIndication
 
-	arm_func_start arm7_func_027ed108
-arm7_func_027ed108: @ 0x027ed108
+	arm_func_start MLME_MeasChanTimeOut
+MLME_MeasChanTimeOut: @ 0x027ed108
 	mov r1, #0x83
 	ldr r0, arm7_data_027ed12c @ =0x0380fff4
 	ldr r0, [r0]
@@ -1137,7 +1137,7 @@ MLME_MeasChannelTask: @ 0x027ed134
 	ldr r0, [r4, #8]
 	cmp r0, #0
 	beq .Larm7_027ed2e8
-	bl arm7_func_03807c24
+	bl _u32_div_f
 	add r2, r0, #1
 	cmp r2, #0x64
 	movhi r2, #0x64
@@ -1202,12 +1202,12 @@ arm7_data_027ed3ac: @ 0x027ed3ac
 arm7_data_027ed3b0: @ 0x027ed3b0
 	.word 0x04808040
 arm7_data_027ed3b4: @ 0x027ed3b4
-	.word arm7_func_027ed108
+	.word MLME_MeasChanTimeOut
 arm7_data_027ed3b8: @ 0x027ed3b8
 	.word 0x0480819c
 
-	arm_func_start arm7_func_027ed3bc
-arm7_func_027ed3bc: @ 0x027ed3bc
+	arm_func_start MLME_ReAssTimeOut
+MLME_ReAssTimeOut: @ 0x027ed3bc
 	ldr r0, arm7_data_027ed3f4 @ =0x0380fff4
 	ldr r2, [r0]
 	ldr r0, arm7_data_027ed3f8 @ =0x00000404
@@ -1284,10 +1284,10 @@ arm7_data_027ed4b0: @ 0x027ed4b0
 arm7_data_027ed4b4: @ 0x027ed4b4
 	.word 0x00000404
 arm7_data_027ed4b8: @ 0x027ed4b8
-	.word arm7_func_027ed3bc
+	.word MLME_ReAssTimeOut
 
-	arm_func_start arm7_func_027ed4bc
-arm7_func_027ed4bc: @ 0x027ed4bc
+	arm_func_start MLME_AssTimeOut
+MLME_AssTimeOut: @ 0x027ed4bc
 	ldr r0, arm7_data_027ed4f4 @ =0x0380fff4
 	ldr r2, [r0]
 	ldr r0, arm7_data_027ed4f8 @ =0x00000404
@@ -1366,10 +1366,10 @@ arm7_data_027ed5b8: @ 0x027ed5b8
 arm7_data_027ed5bc: @ 0x027ed5bc
 	.word 0x00000404
 arm7_data_027ed5c0: @ 0x027ed5c0
-	.word arm7_func_027ed4bc
+	.word MLME_AssTimeOut
 
-	arm_func_start arm7_func_027ed5c4
-arm7_func_027ed5c4: @ 0x027ed5c4
+	arm_func_start MLME_AuthTimeOut
+MLME_AuthTimeOut: @ 0x027ed5c4
 	ldr r0, arm7_data_027ed5fc @ =0x0380fff4
 	ldr r2, [r0]
 	ldr r0, arm7_data_027ed600 @ =0x00000404
@@ -1457,10 +1457,10 @@ arm7_data_027ed6e4: @ 0x027ed6e4
 arm7_data_027ed6e8: @ 0x027ed6e8
 	.word 0x00000404
 arm7_data_027ed6ec: @ 0x027ed6ec
-	.word arm7_func_027ed5c4
+	.word MLME_AuthTimeOut
 
-	arm_func_start arm7_func_027ed6f0
-arm7_func_027ed6f0: @ 0x027ed6f0
+	arm_func_start MLME_JoinTimeOut
+MLME_JoinTimeOut: @ 0x027ed6f0
 	ldr r0, arm7_data_027ed724 @ =0x0380fff4
 	ldr r2, [r0]
 	ldr r0, arm7_data_027ed728 @ =0x00000404
@@ -1530,10 +1530,10 @@ arm7_data_027ed7c8: @ 0x027ed7c8
 arm7_data_027ed7cc: @ 0x027ed7cc
 	.word 0x00000404
 arm7_data_027ed7d0: @ 0x027ed7d0
-	.word arm7_func_027ed6f0
+	.word MLME_JoinTimeOut
 
-	arm_func_start arm7_func_027ed7d4
-arm7_func_027ed7d4: @ 0x027ed7d4
+	arm_func_start MLME_ScanTimeOut
+MLME_ScanTimeOut: @ 0x027ed7d4
 	ldr r0, arm7_data_027ed830 @ =0x0380fff4
 	ldr r1, [r0]
 	ldr r0, arm7_data_027ed834 @ =0x00000404
@@ -1709,7 +1709,7 @@ arm7_data_027eda2c: @ 0x027eda2c
 arm7_data_027eda30: @ 0x027eda30
 	.word 0x00000404
 arm7_data_027eda34: @ 0x027eda34
-	.word arm7_func_027ed7d4
+	.word MLME_ScanTimeOut
 
 	arm_func_start MLME_MeasChanReqCmd
 MLME_MeasChanReqCmd: @ 0x027eda38
@@ -2810,8 +2810,8 @@ PARAMGET_CCAModeEDThReqCmd: @ 0x027ee8d4
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start arm7_func_027ee914
-arm7_func_027ee914: @ 0x027ee914
+	arm_func_start PARAMGET_AuthAlgoReqCmd
+PARAMGET_AuthAlgoReqCmd: @ 0x027ee914
 	mov r0, #2
 	strh r0, [r1, #2]
 	ldr r0, arm7_data_027ee938 @ =0x0380fff4
@@ -3166,8 +3166,8 @@ PARAMSET_ListenIntervalReqCmd: @ 0x027eed38
 arm7_data_027eed80: @ 0x027eed80
 	.word 0x0380fff4
 
-	arm_func_start arm7_func_027eed84
-arm7_func_027eed84: @ 0x027eed84
+	arm_func_start PARAMSET_DTIMPeriodReqCmd
+PARAMSET_DTIMPeriodReqCmd: @ 0x027eed84
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r2, #1
@@ -3188,8 +3188,8 @@ arm7_func_027eed84: @ 0x027eed84
 arm7_data_027eedc4: @ 0x027eedc4
 	.word 0x0380fff4
 
-	arm_func_start arm7_func_027eedc8
-arm7_func_027eedc8: @ 0x027eedc8
+	arm_func_start PARAMSET_BeaconPeriodReqCmd
+PARAMSET_BeaconPeriodReqCmd: @ 0x027eedc8
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r2, #1
@@ -3221,8 +3221,8 @@ PARAMSET_SSIDReqCmd: @ 0x027eee0c
 	bx ip
 	.word WSetSsid
 
-	arm_func_start arm7_func_027eee2c
-arm7_func_027eee2c: @ 0x027eee2c
+	arm_func_start PARAMSET_BSSIDReqCmd
+PARAMSET_BSSIDReqCmd: @ 0x027eee2c
 	mov r2, #1
 	strh r2, [r1, #2]
 	add r0, r0, #0x10
@@ -3230,8 +3230,8 @@ arm7_func_027eee2c: @ 0x027eee2c
 	bx ip
 	.word WSetBssid
 
-	arm_func_start arm7_func_027eee44
-arm7_func_027eee44: @ 0x027eee44
+	arm_func_start PARAMSET_NullKeyModeReqCmd
+PARAMSET_NullKeyModeReqCmd: @ 0x027eee44
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r2, #1
@@ -3253,8 +3253,8 @@ arm7_func_027eee44: @ 0x027eee44
 arm7_data_027eee88: @ 0x027eee88
 	.word 0x0380fff4
 
-	arm_func_start arm7_func_027eee8c
-arm7_func_027eee8c: @ 0x027eee8c
+	arm_func_start PARAMSET_BcnSendRecvIndReqCmd
+PARAMSET_BcnSendRecvIndReqCmd: @ 0x027eee8c
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r2, #1
@@ -3299,8 +3299,8 @@ PARAMSET_DiversityReqCmd: @ 0x027eeed4
 arm7_data_027eef18: @ 0x027eef18
 	.word 0x0380fff4
 
-	arm_func_start arm7_func_027eef1c
-arm7_func_027eef1c: @ 0x027eef1c
+	arm_func_start PARAMSET_MainAntennaReqCmd
+PARAMSET_MainAntennaReqCmd: @ 0x027eef1c
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	mov r2, #1
@@ -3454,8 +3454,8 @@ PARAMSET_CCAModeEDThReqCmd: @ 0x027ef0c8
 	pop {r4, r5, lr}
 	bx lr
 
-	arm_func_start arm7_func_027ef11c
-arm7_func_027ef11c: @ 0x027ef11c
+	arm_func_start PARAMSET_AuthAlgoReqCmd
+PARAMSET_AuthAlgoReqCmd: @ 0x027ef11c
 	mov r2, #1
 	strh r2, [r1, #2]
 	ldrh r0, [r0, #0x10]
@@ -3463,8 +3463,8 @@ arm7_func_027ef11c: @ 0x027ef11c
 	bx ip
 	.word WSetAuthAlgo
 
-	arm_func_start arm7_func_027ef134
-arm7_func_027ef134: @ 0x027ef134
+	arm_func_start PARAMSET_PreambleTypeReqCmd
+PARAMSET_PreambleTypeReqCmd: @ 0x027ef134
 	mov r2, #1
 	strh r2, [r1, #2]
 	ldrh r0, [r0, #0x10]
@@ -3472,8 +3472,8 @@ arm7_func_027ef134: @ 0x027ef134
 	bx ip
 	.word WSetPreambleType
 
-	arm_func_start arm7_func_027ef14c
-arm7_func_027ef14c: @ 0x027ef14c
+	arm_func_start PARAMSET_SSIDMaskReqCmd
+PARAMSET_SSIDMaskReqCmd: @ 0x027ef14c
 	mov r2, #1
 	strh r2, [r1, #2]
 	add r0, r0, #0x10
@@ -3491,8 +3491,8 @@ PARAMSET_ActiveZoneReqCmd: @ 0x027ef164
 	bx ip
 	.word WSetActiveZoneTime
 
-	arm_func_start arm7_func_027ef180
-arm7_func_027ef180: @ 0x027ef180
+	arm_func_start PARAMSET_BeaconLostThReqCmd
+PARAMSET_BeaconLostThReqCmd: @ 0x027ef180
 	mov r2, #1
 	strh r2, [r1, #2]
 	ldrh r0, [r0, #0x10]
@@ -3500,8 +3500,8 @@ arm7_func_027ef180: @ 0x027ef180
 	bx ip
 	.word WSetBeaconLostThreshold
 
-	arm_func_start arm7_func_027ef198
-arm7_func_027ef198: @ 0x027ef198
+	arm_func_start PARAMSET_ResBcSsidReqCmd
+PARAMSET_ResBcSsidReqCmd: @ 0x027ef198
 	mov r2, #1
 	strh r2, [r1, #2]
 	ldrh r0, [r0, #0x10]
@@ -3532,8 +3532,8 @@ PARAMSET_BeaconTypeReqCmd: @ 0x027ef1b0
 arm7_data_027ef1f4: @ 0x027ef1f4
 	.word 0x0380fff4
 
-	arm_func_start arm7_func_027ef1f8
-arm7_func_027ef1f8: @ 0x027ef1f8
+	arm_func_start PARAMSET_WepKeyReqCmd
+PARAMSET_WepKeyReqCmd: @ 0x027ef1f8
 	mov r2, #1
 	strh r2, [r1, #2]
 	add r0, r0, #0x10
@@ -3541,8 +3541,8 @@ arm7_func_027ef1f8: @ 0x027ef1f8
 	bx ip
 	.word WSetWepKey
 
-	arm_func_start arm7_func_027ef210
-arm7_func_027ef210: @ 0x027ef210
+	arm_func_start PARAMSET_WepKeyIdReqCmd
+PARAMSET_WepKeyIdReqCmd: @ 0x027ef210
 	mov r2, #1
 	strh r2, [r1, #2]
 	ldrh r0, [r0, #0x10]
@@ -3550,8 +3550,8 @@ arm7_func_027ef210: @ 0x027ef210
 	bx ip
 	.word WSetWepKeyId
 
-	arm_func_start arm7_func_027ef228
-arm7_func_027ef228: @ 0x027ef228
+	arm_func_start PARAMSET_WepModeReqCmd
+PARAMSET_WepModeReqCmd: @ 0x027ef228
 	mov r2, #1
 	strh r2, [r1, #2]
 	ldrh r0, [r0, #0x10]
@@ -3559,8 +3559,8 @@ arm7_func_027ef228: @ 0x027ef228
 	bx ip
 	.word WSetWepMode
 
-	arm_func_start arm7_func_027ef240
-arm7_func_027ef240: @ 0x027ef240
+	arm_func_start PARAMSET_RateReqCmd
+PARAMSET_RateReqCmd: @ 0x027ef240
 	mov r2, #1
 	strh r2, [r1, #2]
 	ldrh r0, [r0, #0x10]
@@ -3620,8 +3620,8 @@ PARAMSET_EnableChannelReqCmd: @ 0x027ef2b4
 arm7_data_027ef2f8: @ 0x027ef2f8
 	.word 0x0380fff4
 
-	arm_func_start arm7_func_027ef2fc
-arm7_func_027ef2fc: @ 0x027ef2fc
+	arm_func_start PARAMSET_RetryReqCmd
+PARAMSET_RetryReqCmd: @ 0x027ef2fc
 	mov r2, #1
 	strh r2, [r1, #2]
 	ldrh r0, [r0, #0x10]
@@ -3827,8 +3827,8 @@ arm7_data_027ef5a0: @ 0x027ef5a0
 arm7_data_027ef5a4: @ 0x027ef5a4
 	.word 0x04808040
 
-	arm_func_start arm7_func_027ef5a8
-arm7_func_027ef5a8: @ 0x027ef5a8
+	arm_func_start CarrierSuppresionSignal
+CarrierSuppresionSignal: @ 0x027ef5a8
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	mov r5, r0
@@ -3881,7 +3881,7 @@ arm7_func_027ef5a8: @ 0x027ef5a8
 	ldr r0, arm7_data_027ef6d4 @ =0x04808040
 	strh r1, [r0]
 	ldr r0, arm7_data_027ef6d8 @ =0x000005dc
-	bl arm7_func_027e987c
+	bl WWaitus
 	mov r1, #2
 	ldr r0, arm7_data_027ef6dc @ =0x04808012
 	strh r1, [r0]
@@ -3974,7 +3974,7 @@ DEV_TestSignalReqCmd: @ 0x027ef6f0
 	mov r0, #0x65
 	mov r1, #1
 	add r2, sp, #0
-	bl arm7_func_027f59d8
+	bl FLASH_DirectRead
 	ldr r6, [sp]
 	mov r0, #1
 	bl BBP_Read
@@ -3984,7 +3984,7 @@ DEV_TestSignalReqCmd: @ 0x027ef6f0
 	mov r1, r6
 	bl BBP_Write
 	ldr r0, arm7_data_027ef944 @ =0x00001388
-	bl arm7_func_027e987c
+	bl WWaitus
 .Larm7_027ef7d0:
 	ldrh r0, [r5, #0x12]
 	cmp r0, #4
@@ -4005,7 +4005,7 @@ DEV_TestSignalReqCmd: @ 0x027ef6f0
 	ldr r0, arm7_data_027ef948 @ =0x04808040
 	strh r1, [r0]
 	ldr r0, arm7_data_027ef94c @ =0x000005dc
-	bl arm7_func_027e987c
+	bl WWaitus
 	ldrh r0, [r5, #0x14]
 	strh r0, [r4, #0x16]
 	mov r0, #2
@@ -4039,7 +4039,7 @@ DEV_TestSignalReqCmd: @ 0x027ef6f0
 	b .Larm7_027ef930
 .Larm7_027ef894:
 	mov r0, r5
-	bl arm7_func_027ef5a8
+	bl CarrierSuppresionSignal
 	b .Larm7_027ef930
 .Larm7_027ef8a0:
 	ldrh r0, [r4, #8]
@@ -4663,7 +4663,7 @@ MA_MpReqCmd: @ 0x027efd18
 	add r0, r2, r0
 	add r0, r0, #0x32
 	mov r1, #0xa
-	bl arm7_func_03807c24
+	bl _u32_div_f
 	mov r5, r0
 	bl OS_DisableInterrupts
 	ldr r1, arm7_data_027f0200 @ =0x04808118
@@ -4686,7 +4686,7 @@ MA_MpReqCmd: @ 0x027efd18
 	ldr r0, arm7_data_027f01e8 @ =0x0000ffff
 	and r0, r1, r0
 	mov r1, #0xa
-	bl arm7_func_03807c24
+	bl _u32_div_f
 	ldrh r2, [r5, #0x18]
 	add r1, r0, #3
 	cmp r1, r2
@@ -4755,8 +4755,8 @@ arm7_data_027f0208: @ 0x027f0208
 arm7_data_027f020c: @ 0x027f020c
 	.word 0x048080f8
 
-	arm_func_start arm7_func_027f0210
-arm7_func_027f0210: @ 0x027f0210
+	arm_func_start MA_KeyDataReqCmd
+MA_KeyDataReqCmd: @ 0x027f0210
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #4
 	mov sl, r0
@@ -4853,7 +4853,7 @@ arm7_func_027f0210: @ 0x027f0210
 	lsl r0, r0, #0x18
 	lsrs r0, r0, #0x1f
 	bne .Larm7_027f0388
-	bl arm7_func_027ea204
+	bl WSetKSID
 .Larm7_027f0388:
 	mov r0, #0
 .Larm7_027f038c:
@@ -4895,7 +4895,7 @@ MA_DataReqCmd: @ 0x027f03b4
 	cmp r0, #1
 	bne .Larm7_027f0420
 	add r0, r5, #0x18
-	bl arm7_func_027ec9bc
+	bl CAM_Search
 	mov r4, r0
 	cmp r4, #0xff
 	beq .Larm7_027f0418
