@@ -300,7 +300,7 @@
 0x0200ef80 ObjectManager_Remove   # clears the per-type slot (types < 8), unlinks
 0x0200ef58 ObjectManager_DeleteAll
 0x0200ed30 ObjectManager_Dtor
-0x0200ef98 ObjectManager_FindByHandle
+0x0200ef98 ObjectManager_FindByType
 0x01ffbeec VEC_Zero
 0x01ffb20c Math_LerpToward        # (a, b, t): a + (b - a) * t, snaps to b when it stalls or overshoots
 0x01ffb12c Math_LerpAngle         # (a, b, t) on 20-bit wrapping angles, shortest way round
@@ -1231,7 +1231,7 @@
 0x0200ea3c PlacementList_FindFirstOfType
 0x0200ea6c PlacementList_FindNextOfType
 0x0200eb30 PlacementList_IsPastEnd
-0x0200efb8 ObjectManager_FindByType  # types < 8 have a direct slot (+0x14 + type*4), others are searched
+0x0200efb8 ObjectManager_FindByHandle  # handles 0-7 are the racers (direct slots +0x14 + h*4); others: list search on object +0x10
 0x0200efe4 ObjectManager_FindNext
 0x0200f010 ObjectManager_GetFirst
 0x0200f014 ObjectManager_FindNearest # VEC_DistanceSq over the list
@@ -3042,19 +3042,19 @@
 0x0205175c Obj0F3_State10
 0x02053054 Obj0F4_State1
 0x020530b0 Obj0F4_State2
-0x02055900 HudElement_Callback1
-0x02055fd8 HudManager_Callback1
-0x02055ff4 HudManager_Callback2
-0x02056010 HudManager_Callback3
-0x02056034 HudManager_Callback4
-0x02056050 HudManager_Callback5
-0x0205606c HudManager_Callback6
-0x02056088 HudManager_Callback7
-0x0205609c HudManager_Callback8
-0x020560b8 HudManager_Callback9
-0x020560d4 HudManager_Callback10
-0x020560f0 HudManager_Callback11
-0x02056624 HudManager_Callback12
+0x02055900 HudElement_HandleMessage
+0x02055fd8 HudManager_CreateType9
+0x02055ff4 HudManager_CreateCoinStack
+0x02056010 HudManager_CreateRacerRow
+0x02056034 HudManager_CreateType7
+0x02056050 HudManager_CreatePosition
+0x0205606c HudManager_CreateIcon
+0x02056088 HudManager_CreateType1
+0x0205609c HudManager_CreateSplitBanner
+0x020560b8 HudManager_CreateText
+0x020560d4 HudManager_CreateTimer
+0x020560f0 HudManager_CreateType0
+0x02056624 HudElement_Vfunc28
 0x02058d30 Minimap_Callback1
 0x02058d80 Minimap_Callback2
 0x0205d6fc Obj047_Callback1
@@ -3819,3 +3819,128 @@
 0x02021c20 thunk_Obj094_Draw_2
 0x02028ba4 BubbleTrap_State4
 #
+0x02053b94 RaceSync_Dtor  # vtable 0x0209A7B8; clears link handlers 9-0xC,0x10-0x15,0x17,0x18,0x24,0x25,0x2B-0x2D; SpriteList_Dtor(+0xC)
+0x02053cc0 RaceSync_RegisterHandlers  # vtable slot 0: LinkManager_SetHandler for the race messages (ctx this); deletes sprites +8/+0x18/+0x1C
+0x02053e20 RaceSync_NetUpdate  # vtable slot 4: racer vfunc 0x6C/0x70 per send interval (+0x850/+0x870), finish packet 0x13, dropped players
+0x02054258 RaceSync_UpdateSendIntervals  # local racer +0x870[j] = 6/8/12 by distance (table 0x0208D9A8), 0x14 if behind/not visible
+0x02054444 RaceSync_RemoveSprites  # vtable slot 8: SpriteList_RemoveAll(+0xC), clears +8
+0x02054458 RaceSync_OnPlayerDropped  # (this, player): bit in mask 0x020D2E14; race: autopilot (host) + racer +0x1C9; battle: Racer_Deactivate
+0x02054520 RaceSync_PopDropMessage  # pops lowest bit of the dropped-player mask, builds name (0x020D2E18) + text 0xCAA at +0x28
+0x0205458c RaceSync_Init  # from Race/TokenTussle ctors: connected -> +4 = 5 and vfunc 0 (handlers), else +4 = 1, clears drop mask
+0x020545b8 RaceSync_Update  # per frame: vfunc 4, signal-strength sprite +8, link loss: error text 0x916-0x918, back to scene 9/0xD
+0x020548a0 RaceSync_CachePlayerNames  # Net_GetPlayerName of each connected player into 0x020D2E18 (0x16 bytes each); MP pages
+0x020548c8 RaceSync_OnMsg10  # link handler 0x10: forwards to the object with handle msg+4
+0x020548d4 RaceSync_OnMsg11  # link handler 0x11: forwards to racer (3-bit player id); Racer_Vfunc1C: weapon use/discard
+0x020548f0 RaceSync_OnMsg12  # link handler 0x12: forwards to racer (3-bit player id); Racer_Vfunc1C: position/rotation + weapon
+0x0205490c RaceSync_OnRaceResultMsg  # link handler 0x13: forwards to racer; packet holds lap, total time +0x94, lap times +0x7C..
+0x02054928 RaceSync_OnMsg14  # link handler 0x14: forwards to the object whose handle is 12 bits at bit 3
+0x02054944 RaceSync_OnMsg15  # link handler 0x15: forwards to the object whose handle is the first 10 bits
+0x02054960 RaceSync_OnMsg2B  # link handler 0x2B: forwards to the object whose handle is the first 10 bits
+0x0205497c RaceSync_OnMsg09To0C  # link handler for messages 9-0xC: forwards to racer (3-bit player id)
+0x02054998 RaceSync_OnMagnetMsg  # link handler 0x17 (sent by Racer_UpdateMagnet): forwards to racer (3-bit player id)
+0x020549b4 RaceSync_OnSpawnObj14EMsg  # link handler 0x18: decodes two packed vectors, spawns object 0x14E (handle from packet)
+0x02054a68 RaceSync_OnMsg24  # link handler 0x24 (Obj143 target packet): forwards to the object with handle msg+4
+0x02054a74 RaceSync_OnMissileMsg  # link handler 0x2D (Missile_HandlePacket): forwards to the object with handle msg+4
+0x02054a80 RaceSync_OnMsg25  # link handler 0x25: this+0x8C[msg[1]] = (s8)msg[2] (read by UpdateSendIntervals)
+0x02054a90 RaceSync_ForwardToObject  # (msg, handle): ObjectManager_FindByHandle then object vfunc 0x1C(msg)
+0x02054ab0 RaceSync_OnMsg2C  # link handler 0x2C: forwards to racer (3-bit player id); Racer_Vfunc1C: boost/shield by kind
+0x02054acc Vec_IntersectLinesXZ  # (a, a2, b, b2, outX*, outZ*): XZ line intersection; 0 if |cross| < 0x333 (parallel)
+0x02054b84 TrackPath_Ctor  # clears +0 checkpoint array, +4 count, +8 total length; scene ctors (scene+0x600)
+0x02054b90 TrackPath_Dtor  # calls TrackPath_Free
+0x02054b9c TrackPath_Load  # (path, placements): checkpoints = placements 0x37 from start (+0x18 == 1), AI nodes 0x6D/0x70
+0x02054dcc TrackCheckpoint_Ctor  # 0x5C-byte entry: clears node list +0x50/+0x54
+0x02054dd4 TrackCheckpoint_Dtor  # PathNodeList_Clear(+0x50)
+0x02054de4 TrackPath_ComputeSegments  # per checkpoint: side lines intersection +0x1C, direction +0x28, +0x34/+0x38, flag +0x4C
+0x02054f08 TrackPath_Free  # deletes each checkpoint's nodes and the array, zeroes +0/+4/+8
+0x02054f60 TrackPath_FindSegment  # (path, pos): nearest checkpoint i whose plane pos is in front of while behind i+1's
+0x02054fdc TrackPath_ClassifyPoint  # (path, i, pos): side of checkpoint i's plane (2 front, 1 behind, 0 on)
+0x02054ff0 TrackPath_GetCheckpoint  # (path, i) -> +0 + i*0x5C
+0x02054ffc TrackPath_GetCheckpoints  # returns +0
+0x02055000 TrackPath_GetCount  # returns +4
+0x02055004 TrackPath_NextIndex  # (path, i): i + 1, wraps to 0
+0x02055014 TrackPath_PrevIndex  # (path, i): i - 1, wraps to count - 1
+0x02055024 TrackPath_GetSegmentProgress  # (path, pos, i): clamped 0..1 progress along segment i times its length +0x3C
+0x020550fc TrackPath_GetDistance  # segment progress + checkpoint's start distance +0x40
+0x02055114 TrackPath_GetFraction  # (progress + +0x40) / total length +8; RaceScene_UpdateRace
+0x02055134 TrackPath_FindNode  # (path, i, id): node in checkpoint i's list (+0x50) with id +0x10, else 0
+0x02055154 TrackPath_CountToEndCheckpoint  # (unused, placements): checkpoints from start (+0x18 1) to one with +0x18 2, else 0
+0x020551d8 TrackPath_GetLengthBetween  # (path, from, to): sum of segment lengths +0x3C, wrapping
+0x02055204 TrackPath_MakeSidePlane  # (path, a, b, plane*): plane through checkpoint a, normal across the a->b direction (XZ)
+0x0205524c PathNodeList_Append  # head +0, tail +4, next at node +0
+0x0205525c PathNodeList_Clear  # removes until empty
+0x02055274 PathNodeList_Remove  # unlinks a node from the singly linked list
+0x020552c4 GhostKey_Make  # (slot, track, 0x027E0BD0 value) -> slot | track << 8 | v << 14 (save entry key)
+0x020552d8 GhostKey_ClearSlot  # key & ~0xF
+0x020552e4 GhostKey_SetSlot  # key | slot
+0x020552ec GhostRecord_Save  # from RaceScene_SaveResults: +0x30 = 0, saves 0x4FC bytes as type 3 under GhostKey_Make(0, +0, +8)
+0x02055320 GhostRecord_PickSaveSlot  # (track, v, time, out*): free slot if < 5 saved, else slot of slowest (+0x14) if faster, else 0xFFFF
+0x020553c4 GhostRecord_IsField30Zero  # returns +0x30 == 0; DataBrowser_Update
+0x020553d4 HudDigits_Init  # HudManager+0x2DC: 11 text sprites for '0'-'9' and ':' (table 0x0208D9C0)
+0x0205541c HudDigits_Dtor  # vfunc 0x10 on each of the 11 glyph sprites
+0x02055438 HudDigits_DrawGlyph  # (digits, glyph, x, y, flag): func_0201354c with flags 4 or 0
+0x020554c4 HudElement_Vfunc10  # empty; HudElement vtable 0x0209A7D0 slot 0x10
+0x02056efc HudSplitBanner_SetDef  # vtable 0x0209BA04 slot 0x20 (HUD type 4, ids 0xC/0x11/0x14): base SetDef, finds two kind-2 parts (+0x88/+0x8C)
+0x02056f2c HudSplitBanner_Refresh  # slot 4: flags 8/0x10 create the two part sprites (+0x80/+0x84), flag 1 moves them
+0x02057070 HudSplitBanner_UpdateSize  # slot 0: +0x5C/+0x60 = bounding width/height of the two parts
+0x020570e4 HudSplitBanner_GetPartPositions  # (this, pos1, pos2): 2nd part placed from mirrored anchor (0x100-x or 0xC0-y) by anchor mode
+0x020571d8 HudIcon_Dtor  # vtable 0x0209BA34 (HUD type 5, ids 0x10/0x17): single-sprite element
+0x020571f4 HudIcon_DeletingDtor
+0x02057218 HudIcon_DestroySprites  # slot 0xC: deletes sprite +0x80, clears built flag +0x57
+0x02057238 HudIcon_Reset  # slot 0x18: +0x80 = 0, part index +0x84 and sprite ids +0x88/+0x8C = -1
+0x02057254 HudIcon_SetDef  # slot 0x20: base SetDef, finds kind-2 part (+0x84), then HudIcon_SetSprite
+0x02057280 HudIcon_SetSprite  # (this, a, b): +0x88/+0x8C = given sprite ids, or the part's defaults (+4/+6) if either is -1
+0x020572d0 HudIcon_Refresh  # slot 4: flags 8/0x10 recreate sprite +0x80 (SpriteList_AddAt), 1 moves it, 2/4 Sprite_SetAffine
+0x02057418 HudIcon_UpdateSize  # slot 0: +0x5C/+0x60 = part width/height (+8/+0xC)
+0x02057440 HudText_Dtor  # vtable 0x0209BA64 (HUD type 3, ids 9/0x13/0x16): text label element
+0x0205745c HudText_DeletingDtor
+0x02057480 HudText_DestroySprites  # slot 0xC: deletes text sprite +0x80, clears +0x57
+0x020574a0 HudText_Reset  # slot 0x18: +0x80 = 0, part +0x84 = -1, text +0x88 = 0
+0x020574b8 HudText_SetDef  # slot 0x20: base SetDef, finds kind-1 part (+0x84)
+0x020574d0 HudText_SetText  # (this, str): +0x88, marks dirty (+0x54) if built; RaceScene_CreateHud passes Text_Get strings
+0x020574e8 HudText_Refresh  # slot 4: flags 8/0x10 SpriteList_AddTextAt with part font, then UpdateSize; flag 1 moves it
+0x020575d8 HudText_UpdateSize  # slot 0: +0x5C = text width (Font_Get, func_02016028), +0x60 = font height (+0x11)
+0x02057628 HudRacerRow_Dtor  # vtable 0x0209BAD0 (HUD type 10, ids 0x1B/0x1C); last instance frees shared sprites at 0x020D2ECC
+0x020576cc HudRacerRow_DeletingDtor
+0x02057778 HudRacerRow_DestroySprites  # slot 0xC: SpriteList_RemoveAll(+0xC4), clears sprite ptrs +0x88/+0x90/+0x9C/+0xB0
+0x020577a4 HudRacerRow_Reset  # slot 0x18: clears fields +0x80..+0xB8, width 0x18, scale 1.0; instance count 0x020D2ED4 += 1
+0x0205781c HudRacerRow_Update  # slot 0x1C: base update, slides y toward +0xBC by 5/frame, draws background/marks/frame
+0x020578a8 HudRacerRow_UpdateSize  # slot 0: +0x5C = width +0xB4 + 0x28, +0x60 = 0x18
+0x020578b8 HudRacerRow_SetDef  # slot 0x20: tail-jumps to the base SetDef func_020554e8
+0x020578c0 HudRacerRow_Refresh  # slot 4: flags 0x80/8/0x10 rebuild portrait+name, 0x100/8/0x10 number+badge, 1 moves sprites
+0x020579a4 HudRacerRow_CreatePortraitAndName  # portrait sprite +0x88 (custom: scaled + shared frame 0x119A), name text +0x90
+0x02057b30 HudRacerRow_CreateNumberAndBadge  # number sprite +0x9C (value +0x98), badge sprite +0xB0 (+0xA8/+0xAC, scale 0x99A)
+0x02057c00 HudRacerRow_HandleMessage  # slot 8: 5/6 mark counts +0xA0/+0xA4, 7 badge, 8 number, 9 hide portrait, 10 swap, 11 snap
+0x02057c9c HudRacerRow_UpdateWidth  # +0xB4 = max(name width, marks*spacing+5, badge) (+0xD if number), +0xB8 = width/def width
+0x02057d1c HudRacerRow_SetPortrait  # (this, a, b, custom): +0x80/+0x84; custom sets +0x8D and counts it at 0x020D2ED0
+0x02057d58 HudRacerRow_SetPortraitHidden  # (this, bool): +0x8C, Sprite_Set/ClearFlags(4) on portrait sprite +0x88
+0x02057d88 HudRacerRow_SetName  # (this, str): +0x94, dirty flag +0x55; RaceScene_CreateHud passes the racer's name
+0x02057d98 HudRacerRow_SetNumber  # (this, n): +0x98, dirty flag +0x56 (message 8)
+0x02057da8 HudRacerRow_SetBadge  # (this, a, b): +0xA8/+0xAC, dirty +0x56; message 7 takes the pair from table 0x0209BA98
+0x02057dbc HudRacerRow_SetMarkSprite  # static (a, b): mark sprite ids at 0x0209BA94/0x0209BA90 shared by all rows
+0x02057dc8 HudRacerRow_SetMarkSpacing  # static: 0x0209BA8C = spacing, -1 -> default 12
+0x02057de4 HudRacerRow_CreateMarkSprite  # shared mark sprite at 0x020D2EE0 (recreated) from 0x0209BA90/94
+0x02057e44 HudRacerRow_SwapSlots  # (this, other): exchanges target y (+0xBC) and sets both moving (+0xC0); message 10
+0x02057e88 HudRacerRow_DrawBackground  # draws the two shared background sprites stretched by +0xB8 (func_020135ac)
+0x02057f04 HudRacerRow_DrawPortraitFrame  # custom portrait: draws shared frame sprite 0x020D2ED8 at the portrait position
+0x02057f2c HudRacerRow_DrawMarks  # draws +0xA0 (+ +0xA4 except blink frames) marks right-to-left at spacing 0x0209BA8C
+0x02057fc4 HudPosition_Dtor  # vtable 0x0209BB20 (HUD type 6, id 0xD), derived from the counter class 0x0209B998
+0x02057fd0 HudPosition_DeletingDtor
+0x02057fe4 HudPosition_DestroySprites  # slot 0xC: tail-jumps to base func_02056550
+0x02057fec HudPosition_Reset  # slot 0x18: base reset, value range 1..9 (+0xA0 min, +0x9C max, both clamps on)
+0x02058028 HudPosition_UpdateSize  # slot 0: 0x20 x 0x20
+0x02058030 HudPosition_SetDef  # slot 0x20: only +0x10 = id (no part table)
+0x02058038 HudPosition_Refresh  # slot 4: number +0x84 (x from 0x0209BAF8) + suffix +0x80 0x8F8-0x8FB (probably st/nd/rd/th)
+0x02058188 HudCoinStack_Dtor  # vtable 0x0209BB54 (HUD type 8, id 0xF): count from racer +0x238 (Obj068 pickups, max 8)
+0x020581a4 HudCoinStack_DeletingDtor
+0x020581c8 HudCoinStack_Reset  # slot 0x18: empty
+0x020581cc HudCoinStack_DestroySprites  # slot 0xC: deletes +0x80, +0x84 and the 7 sprites +0x88..+0xA0
+0x02058224 HudCoinStack_UpdateSize  # slot 0: 0x20 x 0x20
+0x0205822c HudCoinStack_HandleMessage  # slot 8: message 0 -> HudCoinStack_SetCount
+0x0205823c HudCoinStack_SetCount  # byte +0xA4
+0x02058244 HudCoinStack_Refresh  # slot 4: base 0x1416, top 0x1415 and 7 stacked 0x1433 sprites, shown up to count, 7 px apart
+0x020583dc HudTimer_Dtor  # vtable 0x0209BB84 (HUD type 2, id 0xA): element formats a time with Time_Format
+0x02053b50 RaceSync_Ctor  # vtable 0x0209A7B8, SpriteList_Init(+0xC), +0x8C[8] = -1
+0x020554e8 HudElement_SetDef  # vtable slot 0x20
+0x02055504 HudElement_SetAnchor  # vtable slot 0x24
+0x020555ec HudElement_Update  # vtable slot 0x1C
+0x02055964 HudElement_FindPartByKind

@@ -134,7 +134,7 @@
 0x020e4ed0 RaceScene_InitPlayers
 0x020e5074 RaceScene_SpawnRacers
 0x020e569c RaceScene_FindObject
-0x020e5730 RaceScene_FindObjectEC  # ObjectManager_FindByHandle(+0x28, 0xEC)
+0x020e5730 RaceScene_FindObjectEC  # ObjectManager_FindByType(+0x28, 0xEC)
 0x020e573c RaceIntro_Ctor  # input handler for the pre-race sequence
 0x020e57a8 RaceIntro_Dtor
 0x020e5838 RaceIntro_Update
