@@ -353,6 +353,105 @@ def parse_placements(body, sizes=None):
     return recs, body[p:]
 
 
+# --- ghosts (docs/formats.md "Ghost records") ---
+def _strip(stream):
+    n = len(stream)
+    while n and stream[n - 1] == 0:
+        n -= 1
+    return n
+
+def parse_ghost(body):
+    """1,276-byte ghost record (T.T. ghost assets; save types 3/4)."""
+    assert len(body) == 0x4FC
+    track, char, vehicle = struct.unpack_from('<III', body, 0)
+    boost, = struct.unpack_from('<h', body, 0x0C)
+    time, scheme, f30, f34 = struct.unpack_from('<IIII', body, 0x10)
+    name = body[0x18:0x2E].decode('utf-16-le').split('\0')[0]
+    r, g, b, _, part, l0c, l10 = struct.unpack_from('<4h3I', body, 0x38)
+    st = body[0x4C:]
+    n, i, runs = _strip(st), 0, []
+    while i < n:
+        v = st[i]
+        if v & 0x80:                 # single-frame run, no count byte
+            runs.append((v & 0x7F, 1)); i += 1
+        else:
+            runs.append((v, st[i + 1])); i += 2
+    keys = lambda v: {'up': v & 1, 'down': v >> 1 & 1, 'left': v >> 2 & 1,
+                      'right': v >> 3 & 1, 'mask0': v >> 4 & 1,
+                      'mask1': v >> 5 & 1, 'mask2': v >> 6 & 1}
+    return {'track': track, 'character': char, 'vehicle': vehicle,
+            'start_boost': boost / 4096, 'time_60ths': time,
+            'control_scheme': scheme, 'name': name,
+            'unk30': f30, 'unk34': f34,
+            'look': {'color': (r, g, b), 'part': part, 'unk': (l0c, l10)},
+            'stream_bytes': n, 'frames': sum(c for _, c in runs),
+            'runs': [{'value': v, 'count': c, 'keys': keys(v)} for v, c in runs]}
+
+def parse_old_recording(body):
+    """3,608-byte unused recording (0x10C9, 0x10CA, 0x1110-0x1117)."""
+    unk0, unk4 = struct.unpack_from('<II', body, 0)
+    st = body[8:]
+    n = _strip(st)
+    n += n & 1
+    runs = [{'count': st[i], 'value': st[i + 1]} for i in range(0, n, 2)]
+    return {'unk0': unk0, 'unk4': unk4, 'stream_bytes': n,
+            'frames': sum(r['count'] for r in runs), 'runs': runs}
+
+
+# --- cutscene animations (docs/formats.md "Cutscene animations") ---
+def cutscene(b):
+    """Cutscene animation (type 0x00): header, models, parents, decoded node keys.
+    Each frame is a list of per-node dicts {t: (x,y,z) fx32, r: (x,y,z) 20-bit angles,
+    s: (x,y,z) fx32}. Uses lz77()/rle() from this module."""
+    (nanim, rate, nframes, nnodes, nstatic, camnode, fpc, _pad) = struct.unpack_from("<8h", b, 0)
+    o_anim, o_static, o_chunks, o_parents = struct.unpack_from("<4I", b, 0x10)
+    anim = [dict(zip(("model", "count", "first"), struct.unpack_from("<Ihh", b, o_anim + 8 * i)))
+            for i in range(nanim)]
+    static = [dict(model=struct.unpack_from("<I", b, o_static + 52 * i)[0],
+                   matrix=struct.unpack_from("<12i", b, o_static + 52 * i + 4))
+              for i in range(nstatic)]
+    parents = list(struct.unpack_from(f"<{nnodes}h", b, o_parents))
+    nchunks = (nframes + fpc - 1) // fpc
+    frames, p, prev = [], o_chunks, None
+    for c in range(nchunks):
+        size = struct.unpack_from("<I", b, p)[0]
+        raw = rle(lz77(b[p + 4:p + 4 + size]))
+        p += ((size >> 2) + 1) * 4
+        n = min(fpc, nframes - c * fpc)
+        words = list(struct.unpack_from(f"<{nnodes * n * 9}I", raw))
+        for i in range(0, len(words), 2):            # even words are big-endian
+            words[i] = int.from_bytes(words[i].to_bytes(4, "little"), "big")
+        words = [w - (1 << 32) if w & 0x80000000 else w for w in words]
+        for f in range(n):                           # planar: node, component, frame
+            key = [[words[(nd * 9 + k) * n + f] for k in range(9)] for nd in range(nnodes)]
+            if f:                                    # deltas after the chunk's first frame
+                key = [[a + d for a, d in zip(pk, k)] for pk, k in zip(prev, key)]
+            frames.append(key)
+            prev = key
+    assert p == o_parents
+    frames = [[dict(t=tuple(k[0:3]), r=tuple(k[3:6]), s=tuple(k[6:9])) for k in fr] for fr in frames]
+    return dict(rate=rate, frames_per_chunk=fpc, camera_node=camnode, anim_models=anim,
+                static_models=static, parents=parents, frames=frames)
+
+
+def is_cutscene(b):
+    """Structural test for classify(): the offsets chain and the chunk walk ends at +0x1C."""
+    if len(b) < 0x20:
+        return False
+    nanim, rate, nframes, nnodes, nstatic, cam, fpc, _ = struct.unpack_from("<8h", b, 0)
+    o = struct.unpack_from("<4I", b, 0x10)
+    if o[0] != 0x20 or fpc <= 0 or nframes <= 0 or nnodes <= 0:
+        return False
+    if o[1] != 0x20 + 8 * nanim or o[2] != o[1] + 52 * nstatic:
+        return False
+    p = o[2]
+    for _ in range((nframes + fpc - 1) // fpc):
+        if p + 4 > len(b):
+            return False
+        p += ((struct.unpack_from("<I", b, p)[0] >> 2) + 1) * 4
+    return p == o[3] and len(b) - o[3] - 2 * nnodes in (0, 2)
+
+
 def is_text(body):
     n = len(body)
     if n < 8:
@@ -412,8 +511,8 @@ def classify(typ, body):
         return "sprite-cells"
     if n >= 4 and body[:4] == b"\0\0\x01\x01":
         return "sprite-cells8"
-    if n >= 0x20 and body[2:4] == b"\x14\0" and body[1] == 0 and 0 < body[0] < 16:
-        return "cutscene-set"
+    if is_cutscene(body):
+        return "cutscene"
     if n >= 4:
         cnt = struct.unpack_from("<I", body, 0)[0]
         if cnt and n == 4 + 32 * cnt:
@@ -422,8 +521,10 @@ def classify(typ, body):
             return "blocks48"
         if cnt and n == 4 + 64 * cnt:
             return "tiles8"
-    if n == 1276:
-        return "track-record"
+    if n == 0x4FC:
+        return "ghost"
+    if n == 3608 and struct.unpack_from("<I", body, 4)[0] == 3:
+        return "ghost-old"
     if is_placements(body):
         return "placements"
     if n >= 0x30 and struct.unpack_from("<III", body, 0) == (0, 1, 1) and struct.unpack_from("<I", body, 0x1C)[0] == 0x30:

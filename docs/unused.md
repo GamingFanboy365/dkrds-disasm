@@ -144,6 +144,20 @@ assets and **3 LZ-compressed type-`0x0C` records (unpacked 0x8764,
 that match no live asset** -- probably older versions of assets that were
 later replaced.
 
+### Ghosts and cutscenes (see `formats.md`)
+
+- **Ten unused ghost recordings** `0x10C9`, `0x10CA`, `0x1110`-`0x1117`
+  (3,608 bytes each): complete three-lap races in an older ghost format
+  (count/value pairs, 8-byte header). No manifest, scene or code refers
+  to them, and the retail player could not read them as they are.
+- **Duplicate T.T. ghosts**: 15 of the 72 ghost assets are byte-identical
+  copies filling the slots of vehicles a course does not allow, so there
+  are 57 distinct T.T. ghosts.
+- **Unused cutscene shot** `0x0E07` (106 frames): loaded only by the
+  orphan manifest `LEVEL_INTRO_PART2`; no scene plays it.
+- **Missing model**: the "Wizpig defeated" shot `0x0E17` places static
+  model `0x0E14`, which is in neither the USA nor the EUR archive.
+
 ## Unused language tables
 
 The ARM9 binary of **both** versions lists six text tables (see

@@ -62,7 +62,7 @@ The rest depends on the class. Observed so far:
   REPLAY music sequences (e.g. 18, 19, 20 for Ancient Lake), `+0x10` u16 = the track's world
   geometry asset (type `0x9A` in `assets.bin`, `0x0216` for Ancient Lake),
   `+0x12` u16 and `+0x14` another u16 pair, `+0x1A`/`+0x1C`/`+0x1E` three
-  track-recording assets (see `docs/formats.md`), `+0x20` a pointer shared by related scenes. `0x15`-`0x28` and
+  T.T. ghost assets (car, plane, hovercraft; see "Ghost records" in `docs/formats.md`), `+0x20` a pointer shared by related scenes. `0x15`-`0x28` and
   `0x3D`-`0x50` share the first six words and differ at `+0x18`/`+0x1C`
   (`0x15`: `0x10C8000B 0x13BD13BE`; `0x3D`: `0x0000000B 0`), i.e. the same
   track in two modes.

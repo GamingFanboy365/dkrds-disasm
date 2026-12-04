@@ -152,21 +152,488 @@ Type `0x00` is a family of 2D formats:
 | sprite cells, 8bpp | 187 | starts `00 00 01 01`; the same format with 256-colour pixels (earlier taken for "sprite animations") |
 | metatile set / 4bpp tile set | 124 | `u32 count`, then `count` x 32 bytes. Two formats share this shape: **metatile sets** (4x4 BG tile entries each: tile in bits 0-9, h/v flip in bits 10/11, palette in bits 12-15) and **4bpp tile sets** (one 8x8 tile of 4-bit pixels each, low nibble first). See "Backgrounds" below |
 | tilemap | 86 | `u16 width, u16 height`, then `width*height` u16 entries -- **indices into a metatile set** (most are 8x6 = one 256x192 screen of 32-pixel blocks; also 48x48, 64x56, 92x99). In all 287 level uses, a metatile set loaded by the same level has enough entries |
-| track recording | 72 | always 1,276 bytes, three per course; `+0x00` track index (0-23: the 20 N64 tracks + 4 DK Island), `+0x04` 10, `+0x08` 0/1/2 (vehicle?), `+0x0C`/`+0x10` two values with the first always smaller, `+0x14` 3 (laps?), then a compact byte stream padded with zeros. Referenced in threes by the race scene definitions at `+0x1A`/`+0x1C`/`+0x1E` (Ancient Lake: `0x10C8`, `0x13BD`, `0x13BE`). Most likely built-in ghost/recorded runs (unconfirmed) |
-| cutscene set | 57 | `u16 n, u16 0x14, u16, u16, u32 1, ...`; table at `+0x10`: `n` x `(u32 model asset ID, u16, u16)` (the cast), then 52-byte entries `(u32 model asset ID, 3x4 fx32 matrix)` (placed props), then a packed data block (timeline, not decoded). All 234 references point to type-`0x18` models; used mostly by story/cutscene levels |
+| ghost record | 72 | 1,276 bytes: T.T.'s built-in Time Trial ghosts (held keys, run-length coded), three per course; see "Ghost records" below. Ten unused 3,608-byte assets are an older ghost format |
+| cutscene animation | 61 | one cutscene shot: baked node animation (camera + skeletons) and the models it drives; see "Cutscene animations" below (includes `0x0D1A`/`0x1196` and `0x0F5A`/`0x0F7F`, earlier listed under "other") |
 | 8bpp tile set | 7 | `u32 count`, then `count` x 64 bytes = 8x8 tiles at 8 bits per pixel (the pixel data behind tilemaps/metatiles; e.g. `0x0819` belongs to the unused two-screen forest background) |
 | text table | 5 (EUR 6) | the per-language string tables `0x030A`-`0x030F`, see "Text tables" below |
 | object placements | 65 | the object layout of a level, see "Object placements" below |
 | graphics block | 47 | header `0, 1, 1, ...` with a data offset of `0x30` and the data size |
 | 48-byte metatile set | 39 | `u32 count`, then `count` x 16 u16 tile numbers (4x4, row-major), then `count` x 16 attribute bytes (shifted left by 10 by the game: h/v flip in bits 0/1, palette in bits 2-5). The split form lets tile numbers go past 1023: used by the scrolling full-course maps (one per course, hub and boss), whose tile sets are bigger than VRAM. See "Backgrounds" below |
-| other | 20 | not identified yet: ten unused 3,608-byte assets `0x10C9`-`0x1117` (below), two copies of a 0x5B80-byte table (`0x0D1A` intro, `0x1196` credits), two large blobs used only by the final cutscene (`0x0F5A`, `0x0F7F`), and a handful of front-end/always-loaded blobs (`0x005E`, `0x005F`, `0x0060`, `0x11F4`, `0x084C`, `0x0F02`, `0x0FB5`, `0x08D8`) |
+| other | 7 | not identified yet: a handful of front-end/always-loaded blobs (`0x005E`, `0x005F`, `0x0060`, `0x11F4`, `0x084C`, `0x0F02`, `0x0FB5`, `0x08D8`) |
 
-**Unused recording-like assets `0x10C9`-`0x1117`** (ten, all in no
-manifest): each is 3,608 bytes, `u32` value (2,271-3,469, plausibly a
-time in frames), `u32 3` (laps?), then a run-length stream of small byte
-pairs padded with zeros. The layout differs from the 1,276-byte track
-recordings used by the race scenes, so these look like an earlier
-recording format that was left in the archive.
+### Ghost records (track recordings, type `0x00`, 1,276 bytes)
+
+The 72 "track recordings" are **Time Trial ghosts: T.T.'s built-in ghost
+for each course and vehicle**. They are not AI paths or attract-mode
+runs: they hold the *buttons* pressed on each racer update, run-length
+coded, and the game replays them through a racer's normal input handler.
+The 1,276-byte (`0x4FC`) layout is the same one the game uses for the
+player's own saved ghost (save record type 3) and for ghosts received
+through the Data Browser (type 4; `SaveRecord_GetTypeSize` `0x0205DB80`
+gives `0x4FC` for both).
+
+Code (USA):
+
+- `RaceScene_SpawnRacers` (ov00 `0x020E5074`): when the Time Trial option
+  byte `0x027E0B90` is set, it fills the eight racer slots like this:
+
+  | racer | ghost |
+  |---|---|
+  | 0 | the player. It records into a fresh `0x4FC` heap buffer (`Racer_StartGhostRecording` `0x02036A6C`) |
+  | 1 | the player's best ghost for this track and vehicle: cache ID `0x1118`, save type 3, which `RootScene_Update` (`0x02046D20`) loads with `AssetCache_Add(3, GhostKey_Make(0, track, vehicle), 0x1118)` |
+  | 2 | **T.T.'s ghost**: `Asset_Get` of the scene definition's `+0x1A` (vehicle 0, car), `+0x1E` (vehicle 1, hovercraft) or `+0x1C` (vehicle 2, plane), picked by the current vehicle `0x027E0BD0`. This racer also gets bit 2 of `+0x1C8` |
+  | 3-7 | up to five received ghosts: cache IDs `0x111B`-`0x111F` (`GhostSlot_GetAssetId` `0x0205DD28`, save type 4) |
+
+  Every non-null ghost goes to `Racer_SetupGhostPlayback` (`0x02036B20`).
+  Before that, the ghost's look `+0x38..+0x4B` is copied into the racer's
+  PlayerInfo `+0x34..+0x47`.
+- `Racer_SetupGhostPlayback` sets racer `+0x1C8` bit 1 (ghost), stores
+  the record at racer `+0x1CC`, sets the input stream to play back from
+  `rec+0x4C` with size `0x4B0`, calls `Racer_SetControlScheme(rec+0x14)`,
+  removes the ghost's collisions and makes the model translucent.
+- `Racer_SetControlMode` (`0x02034AD8`): mode 3 (racing) starts the
+  stream (`RacerInput_StartStream`). For a ghost it also replays the
+  recorded start boost through `Racer_StartScaledBoost(rec+0x0C)`
+  (`0x0203411C`). For the recording racer, that function stores the
+  scale into `rec+0x0C` instead.
+- `RacerInput_Update` (`0x0203AC54`), `RacerInput_SetupRecorder`
+  (`0x0203ACF0`), `RacerInput_PackKeys`/`UnpackKeys` (`0x0203ADAC`/`0x0203AE00`),
+  `KeyRecorder_Record`/`Play` (`0x0200862C`/`0x020086A4`): the byte stream
+  (below).
+- `RaceScene_SaveResults` (ov00 `0x020E35B8`) runs after a Time Trial
+  finish:
+  - `Racer_FillGhostHeader` (`0x02036AA4`) fills the header.
+  - If there is no ghost `0x1118` yet, or the new time is not slower
+    than its `+0x10`, it stores the time in `+0x10` and saves the ghost
+    with `GhostRecord_Save` (`0x020552EC`). That writes `+0x30` = 0 and
+    saves the record as type 3 under the key
+    `slot | track << 8 | vehicle << 14` (`GhostKey_Make` `0x020552C4`).
+  - It then compares the player's time with T.T.'s ghost
+    (racer 2) `+0x10`. Beating it, or racing with no T.T. ghost, sets the
+    per-track/vehicle progress bit (`Progress_SetBit2C`). Once every
+    allowed vehicle on tracks 0-19 has that bit
+    (`Progress_HasBit2CForAllTracks` `0x0203FFAC`), the game sets misc
+    flag `0x100` and queues scene `0xCD` (`LEVEL_TT_UNLOCKED`).
+- `RaceScene_FinishRemainingRacers` (ov00 `0x020E5528`) gives an
+  unfinished ghost its recorded `+0x10` as its finishing time.
+  `Racer_CopyGhostNameToPlayer` (`0x0203BA6C`) shows the name at `+0x18`.
+  `GhostRecord_PickSaveSlot` (`0x02055320`) keeps at most five received
+  ghosts per track and vehicle and replaces the slowest (`+0x14` of
+  the directory entry).
+
+**Assets.** Only the 24 ARM9 race scene definitions name these assets:
+the 20 N64 courses (`0x15`-`0x28`) and the four DK Island courses
+(`0xC0`-`0xC3`, repeated in `0xC8`-`0xCB`). Each course has three IDs,
+72 in all: `0x10C8` and `0x13BD`-`0x1403`. Each is loaded only by its own
+`forward_*` manifest (`0x10C8` is also in `ROBTESTLEVEL`). The twin
+scenes `0x3D`-`0x50` have zeros in those fields. The ov00 race scenes
+(`0x51`-`0x64`, `0xC4`-`0xC7`) use word-sized fields from `+0x10` on,
+and none of them holds a ghost ID.
+The boss scenes `0x84`-`0x89` use `+0x1C`/`+0x1E` for something else
+(`0xFFFF`, `0x6B`, `0x69`/`0x6A`).
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | u32 | track index (`Track_FromScene`): 0-19 N64 courses, 20-23 DK Island |
+| `+0x04` | u32 | character, copied from player 0's PlayerInfo `+0x24`; **10 (T.T.) in all 72** (`RaceDeps_IsCharacterInRace` loads character 10 whenever Time Trial is on) |
+| `+0x08` | u32 | vehicle `0x027E0BD0`: 0 car, 1 hovercraft, 2 plane (also part of the save key) |
+| `+0x0C` | s16 | start-boost scale, fx12 (`0x1000` = 1.0). Recorded by `Racer_StartScaledBoost`, replayed when the race starts. 0 means no start boost. Values 0-4096 in the data (4096 in 11 ghosts, 0 in 2) |
+| `+0x0E` | u16 | padding (0) |
+| `+0x10` | u32 | finishing time in 1/60 s (`Time_Format` 60 fps); 4,168-11,015 (1:09.47-3:03.58) |
+| `+0x14` | u32 | control scheme (PlayerInfo `+0x28`, default 3); 3 in all 72. Playback re-applies it so the packed bits mean the same buttons |
+| `+0x18` | u16[11] | racer name (UTF-16, `WStr_Copy` from the 0x16-byte player name table `0x020D0EE0`); `"TT"` in all 72 |
+| `+0x2E` | u16 | padding (0) |
+| `+0x30` | u32 | zeroed by `GhostRecord_Save`; tested by `GhostRecord_IsField30Zero` from the Data Browser (meaning unknown); 0 in all 72 |
+| `+0x34` | u32 | unknown (no writer found); 0 in all 72 |
+| `+0x38` | 0x14 bytes | vehicle look (PlayerInfo `+0x34`, `VehicleLook`): three s16 colour factors (`0x1000` = 1.0), u16 pad, u32 body-part index `+0x08` (`Racer_ApplyVehicleLook`), two u32 unknown. All 72: `1.0, 1.0, 1.0`, part 0, zeros |
+| `+0x4C` | 0x4B0 bytes | input stream (below), zero-padded |
+
+**Input stream.** Each racer update produces one byte, held keys packed
+by `RacerInput_PackKeys`:
+
+| bit | key |
+|---|---|
+| 0-3 | d-pad up, down, left, right |
+| 4 | button mask 0 of the control scheme (scheme 3: A, accelerate) |
+| 5 | mask 1 (scheme 3: B, brake) |
+| 6 | mask 2 (scheme 3: R, hop/slide) |
+
+The masks come from table `0x0209793C` (`Racer_SetControlScheme`
+`0x02034164`). `Racer_DecodeButtons` tests these three masks as *held*
+keys. Item use and the other masks are not recorded. "Accelerate,
+brake, hop" is the usual meaning of A/B/R; the code only shows the
+masks.
+
+`KeyRecorder` run-length codes the bytes:
+
+- Pairs are `(value, count)` with count 1-255. A count of 255 starts a
+  new pair with the same value.
+- The recorder uses bit 7 as the single-frame flag
+  (`KeyRecorder_SetSingleFrameBit(7)`): a run of exactly one frame is
+  stored as the single byte `value | 0x80`, with no count byte. The
+  recorder does this when it closes the run, by overwriting the count
+  byte, so only the last open run can show count 1.
+- Playback (`KeyRecorder_Play`) accepts both forms, and also a leading
+  `(0, 0)` pair, which the recorder leaves when the first input is not 0.
+- Recording stops when fewer than 4 bytes are left. This sets
+  `RacerInput +0x14` bit 3, which is racer `+0x19C` bit 3, and
+  `Racer_FillGhostHeader` then refuses to save the ghost (returns 0).
+
+Checks (script over all 72):
+
+- Each unpacks to exactly `0x4FC` bytes.
+- Each header track index equals `Track_FromScene` of the scene that
+  names it.
+- Every stream decodes with nothing left over. A count of 1 shows up
+  only in the final run, there are no zero counts, and no two neighbour
+  runs share a value. Streams use 333-1,193 of the 1,200 bytes, then
+  zeros to the end.
+- The decoded frame count `f` matches the time: `+0x10 == 2*f` in 68
+  records and `2*f + 1` in 4. So there is one stream entry per
+  two 1/60 s timer ticks.
+- The 7-bit values never combine left+right or up+down.
+- The header vehicle matches the slot (`+0x1A`/`+0x1E`/`+0x1C`) for all
+  57 slots that `Track_IsVehicleAllowed` (`0x02041224`, table
+  `0x0208CF7C`) allows.
+
+**Unused / odd:** the 15 slots for vehicles a course does not allow are
+**byte-identical copies** of an allowed vehicle's ghost. Their headers
+keep the original vehicle, so only 57 distinct T.T. ghosts exist. Time
+Trial should never load the copies, assuming the menus offer only
+allowed vehicles (not checked):
+
+| course | slot -> copy of |
+|---|---|
+| Hot Top Volcano | car `0x13C5` = hover `0x13C6` |
+| Everfrost Peak | car `0x13C8` = plane `0x13CA` |
+| Walrus Cove | plane `0x13CD` = car `0x13CB` |
+| Snowball Valley | plane `0x13D0` = car `0x13CE` |
+| Whale Bay | car `0x13D4`, plane `0x13D6` = hover `0x13D5` |
+| Pirate Lagoon | car `0x13D7`, plane `0x13D9` = hover `0x13D8` |
+| Crescent Island | plane `0x13DC` = car `0x13DA` |
+| Boulder Canyon | car `0x13E0`, plane `0x13E2` = hover `0x13E1` |
+| Greenwood Village | plane `0x13E5` = car `0x13E3` |
+| Haunted Woods | plane `0x13EB` = car `0x13E9` |
+| Darkmoon Caverns | plane `0x13F1` = car `0x13EF` |
+| Strangled Shrine | car `0x1401` = hover `0x1402` |
+
+The asset IDs run car, hover, plane per course, except Meandering Mount
+(`0x13FB` car, `0x13FC` plane, `0x13FD` hover). The Ancient Lake car
+ghost is the odd one out at `0x10C8`, right before the ten unused
+recordings below. T.T.'s times (car / hover / plane):
+
+| track | scene | car `+0x1A` | hover `+0x1E` | plane `+0x1C` |
+|---|---|---|---|---|
+| 0 | `0x15` Ancient Lake | `0x10C8` 1:14.30 | `0x13BD` 1:21.97 | `0x13BE` 1:09.47 |
+| 1 | `0x16` Fossil Canyon | `0x13BF` 1:48.80 | `0x13C0` 2:06.93 | `0x13C1` 1:43.03 |
+| 2 | `0x17` Jungle Falls | `0x13C2` 1:20.67 | `0x13C3` 1:32.17 | `0x13C4` 1:17.43 |
+| 3 | `0x18` Hot Top Volcano | (copy) | `0x13C6` 2:11.70 | `0x13C7` 1:45.50 |
+| 4 | `0x19` Everfrost Peak | (copy) | `0x13C9` 2:13.47 | `0x13CA` 1:51.43 |
+| 5 | `0x1A` Walrus Cove | `0x13CB` 2:21.70 | `0x13CC` 2:43.50 | (copy) |
+| 6 | `0x1B` Snowball Valley | `0x13CE` 1:10.83 | `0x13CF` 1:25.80 | (copy) |
+| 7 | `0x1C` Frosty Village | `0x13D1` 2:03.30 | `0x13D2` 2:33.10 | `0x13D3` 1:56.52 |
+| 8 | `0x1D` Whale Bay | (copy) | `0x13D5` 1:33.57 | (copy) |
+| 9 | `0x1F` Crescent Island | `0x13DA` 1:49.53 | `0x13DB` 2:09.23 | (copy) |
+| 10 | `0x1E` Pirate Lagoon | (copy) | `0x13D8` 1:28.03 | (copy) |
+| 11 | `0x20` Treasure Caves | `0x13DD` 1:17.77 | `0x13DE` 1:27.53 | `0x13DF` 1:14.80 |
+| 12 | `0x23` Windmill Plains | `0x13E6` 2:31.55 | `0x13E7` 2:54.80 | `0x13E8` 2:31.07 |
+| 13 | `0x22` Greenwood Village | `0x13E3` 1:54.60 | `0x13E4` 2:19.97 | (copy) |
+| 14 | `0x21` Boulder Canyon | (copy) | `0x13E1` 2:11.40 | (copy) |
+| 15 | `0x24` Haunted Woods | `0x13E9` 1:18.60 | `0x13EA` 1:34.60 | (copy) |
+| 16 | `0x25` Spacedust Alley | `0x13EC` 2:26.05 | `0x13ED` 2:47.00 | `0x13EE` 2:17.33 |
+| 17 | `0x26` Darkmoon Caverns | `0x13EF` 2:24.87 | `0x13F0` 2:55.67 | (copy) |
+| 18 | `0x27` Spaceport Alpha | `0x13F2` 2:14.77 | `0x13F3` 2:37.27 | `0x13F4` 2:06.97 |
+| 19 | `0x28` Star City | `0x13F5` 2:13.97 | `0x13F6` 2:42.13 | `0x13F7` 2:07.70 |
+| 20 | `0xC0` Thunder Cove | `0x13F8` 2:40.33 | `0x13F9` 3:03.58 | `0x13FA` 2:24.37 |
+| 21 | `0xC1` Meandering Mount | `0x13FB` 2:07.87 | `0x13FD` 2:25.70 | `0x13FC` 1:57.47 |
+| 22 | `0xC2` Splashdown Pass | `0x13FE` 2:11.10 | `0x13FF` 2:43.23 | `0x1400` 2:11.83 |
+| 23 | `0xC3` Strangled Shrine | (copy) | `0x1402` 2:11.13 | `0x1403` 1:36.40 |
+
+The section on `docs/formats.md` line 155 should change: `+0x04` is the
+character (10 = T.T.), not a constant. `+0x0C` is the start-boost scale,
+not a smaller time. `+0x14` is the control scheme, not a lap count.
+
+### Unused older ghost recordings `0x10C9`, `0x10CA`, `0x1110`-`0x1117`
+
+Ten type-`0x00` assets, each 3,608 bytes when unpacked. All are stored
+RLE-compressed (flags `0x8004`). No manifest lists them. No code or data
+names their IDs either: the `0x1110`/`0x1114` constants in ov05 are
+struct offsets inside `DWCi_Netcheck_*` (Nintendo Wi-Fi library), not
+asset IDs. No scene definition names them.
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | u32 | unknown, 2,145-3,469. It is **not** the stream length or twice it, and does not follow from the decoded length at any fixed rate (ratio 0.74-1.6). As 1/60 s it would be 35.8-57.8 s, perhaps a lap time, but that is not checked |
+| `+0x04` | u32 | 3 in all ten. It probably matches the control scheme at `+0x14` of the retail record (tentative) |
+| `+0x08` | 3,600 bytes | input stream, zero-padded (3,600 = 3 x the retail 1,200-byte buffer) |
+
+The stream uses the **same 7-bit key packing** as the retail ghosts: the
+values seen are `0x00 0x04 0x08 0x10 0x11 0x12 0x14 0x15 0x16 0x18 0x19
+0x1A 0x30 0x38 0x50 0x51 0x54 0x55 0x58 0x59 0x5A 0x78`. They never
+combine left+right or up+down, and the "accelerate" bit 4 is held most
+of the time. The run coding is older and simpler:
+
+- pairs are **`(count, value)`**, with the count first;
+- there is no bit-7 single-frame form (no byte has bit 7 set, and
+  single frames are stored as `(1, value)`);
+- counts are 1-147, with no zero counts;
+- no two neighbour runs share a value;
+- the first run is always value 0, for 10-40 frames.
+
+Checks (all ten):
+
+- The streams use 584-1,028 bytes and decode to 2,377-4,709 entries,
+  which is about 79-157 s at one entry per two ticks, like the retail
+  ghosts.
+- The steering signal autocorrelates at about one third of the run
+  length in all ten. The retail ghosts show the same, so these look
+  like complete 3-lap races.
+- There is no track, vehicle, character or name field. A rough match
+  of steering patterns against the 57 retail T.T. ghosts named no
+  course. The same test finds the right course for 24 of 57 retail
+  ghosts against each other. Which tracks these are stays unknown.
+
+**Can retail code read them? No.**
+
+1. Nothing can load them. `Asset_Get` only finds assets of loaded
+   manifests, `ALWAYS_LOADED`, or the runtime cache (`0x1118`,
+   `0x111B`-`0x111F` and the like), and none of the ten is in any of
+   these.
+2. Even if a scene definition named one, the playback path would
+   misread it:
+   - it reads a fixed 0x4C-byte header (track, character, start boost,
+     time, control scheme and name would come out of the old stream);
+   - it starts the stream at `+0x4C`, partway into the old stream;
+   - `KeyRecorder_Play` reads `(value, count)` pairs, the reverse of
+     the old order.
+
+They are an earlier ghost format that was left in the archive. Turning
+one into a retail record should only take a 0x4C-byte header and
+swapping each pair. `Play` accepts plain `(value, 1)` pairs, and every
+old stream fits in 1,200 bytes. This conversion is untested.
+
+### Cutscene animations (type `0x00` "cutscene set") -- documented
+
+Every in-engine cutscene shot is one of these assets: a baked node
+animation (camera plus every animated model's skeleton) together with
+the list of models it drives. 61 assets in USA, byte-identical in EUR:
+the 57 already classified as "cutscene set" plus four that
+`classify()` puts under "other" because their rate field is not 20:
+`0x0D1A` (intro) and `0x1196` (credits; byte-identical to `0x0D1A`) at
+60, and `0x0F5A`/`0x0F7F` (final cutscene) at 30.
+
+Code (USA addresses): the cutscene scene base class (ov04) plays a list of
+these assets one after the other. Each cutscene's `Cut<Name>_Run` calls
+`CutsceneScene_UpdateInput(scene, ids, count, &index)` (`0x020E29F4`)
+with a table of u32 asset IDs in ov04 (`0x020E7494`..`0x020E78DC`). For
+each shot it gets the asset with `Asset_Get`, builds a `CutAnimation`
+(`CutAnimation_Ctor` `0x02019C2C`, 0x94-byte object), sets its speed
+(`CutAnimation_ScaleSpeed`, `Cutscene_GetAssetScale` = 2.0 for `0x0F5A`,
+else 1.0) and starts a worker thread (`CutsceneScene_DecodeThread` ->
+`CutAnimation_DecodeLoop`) that unpacks key-frame chunks ahead of
+playback. `CutsceneScene_Update` calls `CutAnimation_Update`
+(`0x02019F14`) and hands the camera (`CutAnimation_GetCamera`) to the
+world view. When `CutAnimation_GetFramesLeft` drops below 15 the scene
+starts its fade-out, then the next shot starts. Accessors:
+`CutAnimData_GetPropRecord` (`0x0201A830`), `..._GetModelRecord`
+(`0x0201A83C`), `..._GetNodeParents` (`0x0201A848`), `..._GetChunk`
+(`0x0201A850`); decoding `CutAnimation_DecodeChunk` (`0x0201A350`),
+`CutAnimation_ReadFrame` (`0x0201A224`).
+
+#### Header (0x20 bytes)
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | s16 | number of animated models (8-byte records) |
+| `+0x02` | s16 | key-frame rate: 20 (57 assets), 30 (`0x0F5A`, `0x0F7F`), 60 (`0x0D1A`, `0x1196`). The playhead advances by `rate/60` frames per `CutAnimation_Update` (x2 for `0x0F5A`), and `GetFramesLeft` = `(frames - frame) * 30 / rate`. So `rate` is key frames per second if Update runs at 60 Hz (not checked) |
+| `+0x04` | s16 | frame count (20..666) |
+| `+0x06` | s16 | node count (2..222): the camera plus every animated model's skeleton |
+| `+0x08` | s16 | number of static models (52-byte records), 0..3 |
+| `+0x0A` | s16 | camera node index (0 in 53 assets; 1, 6, 12, 29 in the others) |
+| `+0x0C` | s16 | frames per chunk: 16 or 32 |
+| `+0x0E` | u16 | always `0xCCCC` (MSVC debug fill for uninitialised memory, as in type `0x17`); never read |
+| `+0x10` | u32 | offset of the animated-model records (always `0x20`) |
+| `+0x14` | u32 | offset of the static-model records (= `0x20 + 8 * count`) |
+| `+0x18` | u32 | offset of the key-frame chunks (= previous + `52 * count`) |
+| `+0x1C` | u32 | offset of the node parent table (right after the last chunk) |
+
+The previous description (`u16 n, u16 0x14, u16, u16, u32 1`) read the rate,
+frame count and node count as unknown u16s and the static-model count
+plus camera node as one `u32 1`.
+
+#### Animated-model records (8 bytes each, at `+0x10`)
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | u32 | model asset ID (type `0x18`) |
+| `+0x04` | s16 | number of nodes the model uses = the model's skeleton node count, or 1 for a rigid model |
+| `+0x06` | s16 | first node index. The model's nodes are `first .. first+count-1` |
+
+`Cutscene_CreateProp` (`0x0205D7D4`) makes a `ModelProp` for each record.
+`ModelProp_Draw` asks `CutAnimation_GetPropNode` for the matrix of node
+`+0x06` and draws the model skinned with the matrices that start there.
+Special cases chosen by asset ID: `0x10A1` in scenes `0xB2`/`0xB8` ->
+`CutBlinkProp` (drawn every other frame); `0x116B` -> `CutAnimProp`
+(texture animation at a fixed rate); `0xF54` in scene `0xB1` ->
+`CutBlinkProp2`.
+
+#### Static-model records (52 bytes each, at `+0x14`)
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | u32 | model asset ID (type `0x18`) |
+| `+0x04` | fx32[4][3] | placement matrix: 3x3 rotation (rows of length 1.0 in all 70 records), then the translation at `+0x28` |
+
+`CutAnimation_Ctor` multiplies the matrix by the root matrix and calls
+`Cutscene_CreateActor` (`0x0205D750`):
+- **`0x0E28`**: a tiny model, used as a marker. It becomes a
+  `CutActorBase`, which does nothing (no model is drawn).
+- **`0x0E29`**: a tiny model, used as a marker. When a track world is
+  loaded (`0x027E0BEC`->`+4`) it becomes a `CutActor`: it spawns the
+  player's own vehicle (`Racer_GetObjectType`, `PlayerInfo_CopyVehicleLook`)
+  at the marker's translation, snapped to the ground, with its heading
+  taken from the type-`0x24` placement `0x29A` and a few per-scene
+  adjustments. Without a world the marker is drawn as an ordinary model.
+- **Any other ID**: a `CutModel` (`0x0201A68C`), drawn at the fixed
+  matrix.
+
+These records are scenery, not the cast. The characters are the animated models.
+
+#### Node parent table (at `+0x1C`)
+
+`s16 parent[node count]`, -1 = root, then zero padding to 4 bytes (the
+asset ends 0 or 2 bytes later). In all 61 assets every parent has a lower
+index, the first node of each animated model and the camera node are
+roots, and every other node's parent lies inside its own model's range.
+
+#### Key-frame chunks (the "packed data block", at `+0x18`)
+
+`ceil(frames / frames_per_chunk)` blocks, back to back, each
+`u32 size` + `size` bytes, where `size` is the compressed stream padded to 4
+bytes (`GetChunk` steps by `((size >> 2) + 1) * 4`). The last chunk holds
+`frames % frames_per_chunk` frames (never 0 in the data; the code would
+get 0 if it were). Decoding one chunk of `n` frames (`DecodeChunk`):
+
+1. `SVC_UncompressLZ8`: the chunk is a BIOS LZ77 stream (`0x10` header).
+   Its output is a BIOS RLE stream (`0x30` header).
+2. `SVC_UncompressRL8` gives exactly `nodes * n * 36` bytes = `nodes * n * 9`
+   32-bit words.
+3. Every **even-indexed** word (0, 2, 4, ... counted from the start of the
+   chunk) is stored big-endian and is byte-swapped. Odd words are already
+   little-endian.
+4. The words are planar: for each node, for each of the 9 components, `n`
+   values (one per frame). The code transposes them to
+   `[frame][node][9]`.
+5. Frame 0 of each chunk holds absolute values. Every later frame holds
+   deltas that are added to the previous frame (`ReadFrame`).
+
+The 9 components of a node key (36 bytes, the same layout as the
+decoded frames of type-`0x2E` clips):
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | fx32[3] | translation |
+| `+0x0C` | s32[3] | rotation x, y, z: 20-bit angles (`0x100000` = 360 degrees, interpolated with `Math_LerpAngle`, so values outside +-`0x80000` simply wrap) |
+| `+0x18` | fx32[3] | scale (`0x1000` = 1.0) |
+
+`CutAnimation_Update` reads frames `f` and `f+1` (the integer part of the
+fx32 playhead `+0x54`) and interpolates with the playhead's fraction
+(`VEC_Lerp` for translation and scale, `Math_LerpAngle` for rotation). It
+builds each node's matrix with `Mtx_FromSRT(scale, rotation, translation,
+order 0)` and multiplies it by the parent's matrix (`MTX_Concat43(node,
+parent)`), then by the root matrix. For the **camera node** the scale is
+ignored: its translation is the eye position, and the view matrix is
+`Mtx_FromRotationPreTranslate(-rotation, -translation, order 1)`. The
+root matrix is identity, except that cutscenes set in a track
+(`CutsceneScene_LoadWorld`) use the inverse view of the placed camera
+`0x29A`, turned 180 degrees about Y. So those shots are authored relative
+to that marker. A loop flag (CutAnimation `+0x50` bit 1, from scene byte
+`+0x498`) makes the playhead wrap at the frame count.
+
+Playback memory: three ring slots of `nodes * frames_per_chunk * 36`
+bytes, plus one scratch buffer of that size + 8 for the LZ output.
+
+#### Which scene plays which asset
+
+| asset | played by | rate | frames | s | nodes | anim. | static | cam |
+|---|---|---|---|---|---|---|---|---|
+| `0x0C6D`, `0x0CC3`, `0x0CB6`, `0x0CB7`, `0x0CC2`, `0x0CB0`, `0x0D08`, `0x0D07` | CutStory (8 shots in this order) | 20 | 36-203 | 1.8-10.2 | 27-175 | 2-9 | 1 | 0 |
+| `0x0D1A` / `0x1196` (identical) | CutIntro / CutCredits | 60 | 84 | 1.4 | 111 | 42 | 1 | 0 |
+| `0x0E07` | **nothing** (only `LEVEL_INTRO_PART2`, an orphan manifest) | 20 | 106 | 5.3 | 38 | 3 | 3 | 0 |
+| `0x0E17` | CutWizpigDefeated | 20 | 666 | 33.3 | 194 | 10 | 1 | 0 |
+| `0x0E2C` | CutBalloonWin | 20 | 166 | 8.3 | 53 | 3 | 2 | 0 |
+| `0x0F5A`, `0x0F7F` | CutFinalCutscene (2 shots) | 30 | 450, 300 | 15.0, 10.0 | 222, 144 | 12, 14 | 1 | 0, 6 |
+| `0x0FAE` | CutWizpigendBeforespace | 20 | 266 | 13.3 | 97 | 5 | 0 | 0 |
+| `0x0FDB` | CutTajStartgame | 20 | 324 | 16.2 | 64 | 6 | 2 | 12 |
+| `0x0FE2`/`0x0FE3`/`0x0FE4`/`0x0FE5` | CutDinokey / Dragonkey / Icekey / Beachkey | 20 | 100 | 5.0 | 5 | 2 | 1 | 0 |
+| `0x0FED` | CutDrumstickUnlocked | 20 | 100 | 5.0 | 28 | 1 | 1 | 0 |
+| `0x1035` | CutLighthouseLaunch | 20 | 133 | 6.7 | 14 | 2 | 1 | 0 |
+| `0x1041`, `0x105D`, `0x105E`, `0x105F` | Tricky/Wally/Bubbler/Smokey boss before race | 20 | 66-73 | 3.3-3.6 | 23-30 | 1 | 1 (`0x0E29`) | 0 |
+| `0x1072`-`0x1079` | the 4 bosses' Win / Lose (in that order) | 20 | 66 | 3.3 | 23-30 | 1 | 1 (`0x0E29`) | 0 |
+| `0x1087`-`0x108A`, `0x108B`-`0x108E` | CutTtAmuletPart1-4, CutWizpigAmuletPart1-4 | 20 | 20 | 1.0 | 2 | 1 | 1 | 0 or 1 |
+| `0x1097` | CutWizpigPrerace | 20 | 100 | 5.0 | 32 | 3 | 2 | 0 |
+| `0x10C5`, `0x10D6`, `0x10D7` | CutWizpig2Prerace / Win / Lose | 20 | 66 | 3.3 | 30-39 | 1-3 | 1 | 0 |
+| `0x110B` | CutWizpigheadopen | 20 | 50 | 2.5 | 9 | 1 | 2 | 0 |
+| `0x1128` | CutPlayerlose | 20 | 56 | 2.8 | 30 | 1 | 3 | 0 |
+| `0x12B1` | CutWizpig2defeated | 20 | 61 | 3.0 | 38 | 2 | 1 | 0 |
+| `0x12D3`, `0x12D4` | CutWizpig2defeatedpart2 (both), part3 (`0x12D4` only) | 20 | 166, 150 | 8.3, 7.5 | 186, 198 | 8, 13 | 2 | 29, 0 |
+| `0x1301`-`0x1304` | CutTrophysign1-4 | 20 | 116 | 5.8 | 10-11 | 9-10 | 1 | 0 |
+| `0x133B` | CutWizpigbossLose | 20 | 56 | 2.8 | 30 | 1 | 1 | 0 |
+| `0x148F`, `0x1490`, `0x1491`, `0x14FF` | CutTtUnlocked / TajUnlocked / WizpigUnlocked / SilvercoinUnlocked | 20 | 100, 100, 100, 20 | 5.0, 5.0, 5.0, 1.0 | 16, 27, 30, 2 | 1 | 1 | 0 |
+
+Each asset is listed only by the manifest of the level its scene loads
+(`config/usa/asset_usage.txt`). The `LEVEL_STORY_PART2`/`PART3`
+manifests also list `0x0CC2`/`0x0CC3` and `0x0D07`/`0x0D08`.
+
+#### Checks
+
+Checked with a script against every asset, USA and EUR:
+- All 61 parse to their exact size: the offsets chain exactly
+  (`+0x14 = 0x20 + 8n`, `+0x18 = +0x14 + 52m`), the chunk walk ends exactly
+  at `+0x1C`, and the parent table plus 0/2 bytes of padding ends the asset.
+- A structural scan of all type-`0x00` assets finds exactly these 61.
+- All 336 chunks are LZ77 (`0x10`) of RLE (`0x30`) and unpack to exactly
+  `nodes * n * 36` bytes. Every `size` field is a multiple of 4 and exceeds
+  the bytes the LZ decoder consumes by 0-3. The LZ output always fits the
+  code's scratch buffer (at most 39% of it).
+- After the even-word byte swap, the scale keys of the model nodes are
+  exactly `0x1000` throughout in most assets. Without the swap they would
+  be garbage, so the swap and the component order are confirmed.
+- Camera translation is as smooth across chunk boundaries (absolute key)
+  as inside chunks (deltas) in all 61, which confirms the delta scheme.
+- Model node ranges never overlap and cover every node except the camera
+  node. The animated-model node count equals the model's skeleton node
+  count (or 1 for a rigid model) in 277 of 279 records.
+- All 349 model references (279 animated, 70 static) point to type-`0x18`
+  models (98 distinct), except one (below).
+
+#### Unused and odd content
+
+- **`0x0E07` is an unused shot.** It is listed only by the orphan manifest
+  `LEVEL_INTRO_PART2` and is in no `Run` table: 106 frames (5.3 s) with
+  animated models `0x0D1F` (3 nodes), `0x04CB` (29) and `0x0F12` (5), and
+  static models `0x0DFD`, `0x1037`, `0x0DFC`. It decodes cleanly.
+- **Dangling reference:** `0x0E17` (Wizpig defeated) has static model
+  `0x0E14`, which is in neither the USA nor the EUR archive.
+  `Asset_Get` would return 0, and `CutModel_Ctor` passes it on unchecked.
+  Whether scene `0x93` can be reached in the retail game was not traced.
+- **Rig mismatch:** two animated records give 36 nodes for a 29-node
+  model: `0x0339` in `0x0E17`, and `0x10C2` in `0x12B1`. Their parent
+  tables follow a different hierarchy after node 18 from the 29-node
+  version of the same rig in `0x0F5A`. So these shots were probably
+  exported for a larger skeleton (tentative). The extra nodes are animated
+  but never drawn.
+- The camera node's three "scale" components are ignored by the code. They
+  are constant within each asset: `0x3051E` (about 48.3) in most,
+  `0x1000` in others, `0x121C6C` in `0x1097`. Their meaning is unknown,
+  possibly an exporter value such as a field of view (tentative).
+- Header `+0x0E` is always `0xCCCC`.
+- 1,299 of the 2,812 nodes never move (all deltas 0).
+- `0x0D1A` and `0x1196` are byte-identical: the intro and the credits use
+  the same animation. Both are Huffman-compressed in the archive
+  (flags `0x8001`).
+- `classify()` should use a structural test (as below) instead of
+  `rate == 20`, so the four 30/60-rate assets leave "other".
 
 Type `0x0C` -- **texture bundle** (confirmed from code and data). Parsed
 by `TextureBundle_Register` (`0x02016900`), which registers every texture
