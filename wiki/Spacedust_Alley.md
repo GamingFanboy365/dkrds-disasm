@@ -54,7 +54,7 @@ door needs 37 balloons.
 
 - **Reverse Balloon Touch Challenge** (`reverse_btc_space_dust_alley.lev`): set up in the code, level file missing.
   Its entry names the new Spaceport Alpha music rather than this track's tune. See
-  [Unused content](Unused_content.md) and [../unused.md](../docs/unused.md).
+  [Unused content](Unused_content.md) and [unused.md](../docs/unused.md).
 
 ## Technical details
 

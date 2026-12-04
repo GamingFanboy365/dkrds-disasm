@@ -50,7 +50,7 @@ past a castle whose drawbridge is worked by ringing a big bell. It is a
 ## Unused and cut content
 
 - **Reverse Balloon Touch Challenge** (`reverse_btc_boulder_canyon.lev`): set up in the code, level file missing.
-  See [Unused content](Unused_content.md) and [../unused.md](../docs/unused.md).
+  See [Unused content](Unused_content.md) and [unused.md](../docs/unused.md).
 
 ## Technical details
 

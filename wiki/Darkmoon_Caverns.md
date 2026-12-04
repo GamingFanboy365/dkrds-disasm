@@ -47,7 +47,7 @@ moon. You race it in the [Car](Car.md) in [Adventure Mode](Adventure_Mode.md); t
   See [Unused content](Unused_content.md).
 - **Ghost copy:** the plane slot of T.T.'s ghosts is a copy of the car ghost; the plane is not allowed.
 - **Reverse Balloon Touch Challenge** (`reverse_btc_darkmoon_caverns.lev`): set up in the code, level file
-  missing. See [../unused.md](../docs/unused.md).
+  missing. See [unused.md](../docs/unused.md).
 
 ## Technical details
 

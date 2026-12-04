@@ -47,7 +47,7 @@ village and its castle grounds. You race it in the [Car](Car.md) in [Adventure M
 - **Ghost copy:** the plane slot of T.T.'s ghosts is a copy of his car ghost. The plane is not allowed, so it is
   never used.
 - **Reverse Balloon Touch Challenge** (`reverse_btc_greenwood_village.lev`): set up in the code, level file
-  missing. See [Unused content](Unused_content.md) and [../unused.md](../docs/unused.md).
+  missing. See [Unused content](Unused_content.md) and [unused.md](../docs/unused.md).
 
 ## Technical details
 

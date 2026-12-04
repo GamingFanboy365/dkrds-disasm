@@ -49,7 +49,7 @@ monorail train and a water fountain along the route. You race it in the [Car](Ca
 ## Unused and cut content
 
 - **Reverse Balloon Touch Challenge** (`reverse_btc_star_city.lev`): set up in the code, level file missing. See
-  [Unused content](Unused_content.md) and [../unused.md](../docs/unused.md).
+  [Unused content](Unused_content.md) and [unused.md](../docs/unused.md).
 
 ## Technical details
 

@@ -52,7 +52,7 @@ balloons.
   See [Unused content](Unused_content.md).
 - **Ghost copy:** the plane slot of T.T.'s ghosts is a copy of the car ghost; the plane is not allowed.
 - **Reverse Balloon Touch Challenge** (`reverse_btc_haunted_woods.lev`): set up in the code, level file missing.
-  See [../unused.md](../docs/unused.md).
+  See [unused.md](../docs/unused.md).
 
 ## Technical details
 

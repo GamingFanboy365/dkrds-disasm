@@ -52,7 +52,7 @@ turrets that open fire as you pass. In [Adventure Mode](Adventure_Mode.md) you f
 - **A trigger that never appears:** one of the laser trigger zones is placed in a group the game never loads, so
   it is never there. See [Unused content](Unused_content.md).
 - **Reverse Balloon Touch Challenge** (`reverse_btc_spaceport_alpha.lev`): set up in the code, level file missing.
-  Its entry names the old Spaceport tune (the one Spacedust Alley uses now). See [../unused.md](../docs/unused.md).
+  Its entry names the old Spaceport tune (the one Spacedust Alley uses now). See [unused.md](../docs/unused.md).
 
 ## Technical details
 

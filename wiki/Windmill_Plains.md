@@ -53,7 +53,7 @@ music.
 
 - **Reverse Balloon Touch Challenge** (`reverse_btc_windmill_plains.lev`): set up in the code but the level file is
   missing, like all 20 of them. Its entry names the Greenwood Village music instead of Windmill Plains'. See
-  [Unused content](Unused_content.md) and [../unused.md](../docs/unused.md).
+  [Unused content](Unused_content.md) and [unused.md](../docs/unused.md).
 
 ## Technical details
 
