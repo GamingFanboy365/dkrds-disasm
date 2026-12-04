@@ -335,14 +335,14 @@
 0x020f5130 TrackEditorScene_State10
 0x020f5530 TrackEditorScene_State11
 0x020f57a8 TrackEditorScene_State12
-0x020f5a40 TrackEditorScene_State13
+0x020f5a40 TrackEditorScene_DrawLineCallback
 0x020f5a54 TrackEditorScene_State14
 0x020f5bb4 TrackEditorScene_State15
 0x020f5be8 TrackEditorScene_State16
 0x020f5ce0 TrackEditorScene_State17
-0x020f6ca4 TrackEditorScene_State18
-0x020f6d04 TrackEditorScene_State19
-0x020f6d10 TrackEditorScene_State20
+0x020f6ca4 TrackEditorScene_OnTrackDataMsg
+0x020f6d04 TrackEditorScene_OnActivePlayerMsg
+0x020f6d10 TrackEditorScene_OnEditEventMsg
 0x020f8d54 WifiMatchmakingState_Callback1
 0x020fcd30 FrontEndScene_MainUpdate  # page 0: the main menu wheel
 0x020fcfd8 FrontEndScene_MainLeave
@@ -497,3 +497,78 @@
 0x020eb7ec Obj13D_Vfunc3C
 0x020eba60 Obj13E_Vfunc3C
 #
+0x020f25ac FrontEndScene_MpOptionsToggleValue  # cursor +0x60C 0/1/2 -> flips byte 0x020D1250 +0xC / +0xD / +0xF (on/off options)
+0x020f2d00 TrackLayout_GetPieceTypeAt  # (prev cell, cell, next cell): GetPieceType(dir cell->next, dir cell->prev); TrackEditorScene_PreUpdate
+0x020f3404 TrackEditorScene_UpdateButtons  # side-panel buttons by mode (+0x1434, +0x1444): sprites 0xFA8/0xFA9 at +0x57C/+0x580 + tap areas
+0x020f3aac TrackEditorScene_UpdateLinkIcon  # online only: signal sprite +0x594 at (0xF6,0xB6), frame 3 - Net_GetLinkLevel
+0x020f3b2c TrackEditorScene_SetTimer  # +0x1448 = r1 (frames; Load sets 0x546 when connected)
+0x020f3b38 TrackEditorScene_UpdateTimer  # online countdown +0x1448, seconds (/30) as number sprite +0x144C; at 0 -> StartRace
+0x020f3c38 TrackEditorScene_SetSubBrightness  # (this, on): on -> sub BLDCNT brightness 0, +0x1482 = 0; off -> BrightnessExt -12, +0x1482 = 1
+0x020f3c7c TrackEditorScene_UpdateSavingText  # object 0x020D0C64 at (0x55,0x10) + func_02040ff8 (text 0xCC7 while saving); same in FrontEndScene_Update
+0x020f3c98 TrackEditorScene_Quit  # once (+0xDDC): state 0x021005AC (State5, fade out); on B / lost net player
+0x020f3cb8 TrackEditorScene_HandlePanelInput  # tap areas +0x51C back, +0x540 load, +0x4B0 clear, +0x4D4 race, +0x4F8 slider; keys A / X / B
+0x020f3e38 TrackEditorScene_PulseButtons  # cos-pulsed affine scale of the usable buttons (+0x564/+0x568/+0x56C on sprites +0x57C..+0x584)
+0x020f40b8 TrackEditorScene_UpdatePieceMeter  # target lerp(0, 0x92, (0x55 - pieces +0x10B4) / 0x55) -> +0xDB0, stepped into +0xDB4
+0x020f410c TrackEditorScene_DrawPieceMeter  # paints/clears the meter columns between old +0xDB8 and new +0xDB4 in VRAM 0x06848000
+0x020f41cc TrackEditorScene_OnRacePressed  # loop closed + editor: EncodeTrack into 0x020D1A2C, SE 0x1A; State10 (probably save prompt) or StartRace
+0x020f42a0 TrackEditorScene_OnClearPressed  # X / button +0x4B0 outside dialogs: state 0x02100594 (State2, whose entry clears the track)
+0x020f4414 TrackEditorScene_OnLoadPressed  # CanLoad -> state 0x0210058C (State4, GridPicker of saved tracks), else fail + message 0x149D
+0x020f4450 TrackEditorScene_CanLoad  # not net child / not saving, editor (+0x1444), not in dialog states, saved tracks exist (+0x1481)
+0x020f45b4 TrackEditorScene_SetSubState  # second state pmf +0xDBC/+0xDC0, entered flag +0xDD5; run each frame by StateMain before +0xDCC
+0x020f45d4 TrackEditorScene_SetSlider  # +0x1424 = clamp(v, 0, 1.0); knob object +0x574 at y lerp(0x76, 0x3C); track data byte 1 = v >> 4
+0x020f4618 TrackEditorScene_ShowMessage  # (this, text id, capture input): +0xD8C s16 text id, +0xD8E flag
+0x020f4628 TrackEditorScene_UpdateMessageBox  # spawns/updates the Obj0EE text box +0xD88 for text +0xD8C; destroys it when id <= 0 or fading
+0x020f4710 TrackEditorScene_IsMessageDone  # Obj0EE_IsTypingDone(+0xD88), 0 when no box
+0x020f4728 TrackEditorScene_CloseMessage  # text id +0xD8C = -1, Object_Destroy(+0xD88)
+0x020f4750 TrackEditorScene_IsInCanvas  # (x, y): x in [+0x147C + 0x1E, +0x147C + 0x9A), y in [0x1E, 0x9A)
+0x020f4fc4 TrackEditorScene_LoadTrack  # (this, data): DecodeCells -> points +0xE04, count +0x10B4 (loop closed), draws start, slider = byte 1
+0x020f5944 TrackEditorScene_DrawToPoint  # (this, x, y): touch -> HexGrid cell, AddPoint; closed -> State16, full (0x55) -> State15, click SE
+0x020f5d38 TrackEditorScene_ResetGuideDots  # clears bit 0 (visited) of the 100 guide dots (+0x5A4, 0x14 each), +0xD78 = -1
+0x020f5d64 TrackEditorScene_DestroyGuide  # releases the 100 guide dot sprites (+0x5A4 + 0x14*i) and the arrow sprite +0xD90
+0x020f5dac TrackEditorScene_CreateGuide  # (this, shape {points, n}): dot sprites 0x9E8 along the tutorial shape, count +0xD74; arrow 0x137A
+0x020f5f78 TrackEditorScene_UpdateTutorial  # tutorial (+0x1434 bit 0) step machine +0xD7C 0-6, shape +0xD84 from 0x02100604; messages 0xFC1-0xFC5
+0x020f6270 TrackEditorScene_StartRace  # once (+0x1421): state 0x021004AC (State6: fade out, TrackEditor_NextRaceScene)
+0x020f6294 TrackEditorScene_TraceGuide  # tutorial: marks guide dots passed by the stylus, draws via Line_ForEachPoint; 1 when loop done
+0x020f6474 TrackEditorScene_CycleArrowColors  # phase +0xDAC += 0x19 (wrap 1.0), ObjPalette_RotateColors on the arrow sprite +0xD90
+0x020f64b0 TrackEditorScene_DrawGuideArrow  # arrow +0xD90 drawn repeatedly from +0xD94 to +0xDA0 (VEC_Lerp, FX_Atan2Idx angle)
+0x020f672c TrackEditorScene_ClearTrack  # count +0x10B4 = 0, start cell +0x10B8 = -1, canvas clear flag +0x142E, start sprite +0x590 freed
+0x020f6784 TrackEditorScene_FindPoint  # (this, cell): index in point list +0xE04 (count +0x10B4), -1 if absent
+0x020f67c8 TrackEditorScene_IsLoopClosed  # count > 3 and last point == first (Vec2_Equals)
+0x020f67f4 TrackEditorScene_TryCloseLoop  # count > 4 and point 1 adjacent to the last: point 0 = last point, redraw point 1
+0x020f6850 TrackEditorScene_GetStraightAt  # (this, cell, out type): piece type at that path cell; true if TrackPiece_IsGroupA
+0x020f68d0 TrackEditorScene_AddPoint  # (this, cell): errors +0x1430 (1 closed, 2 full 0x55, 3 bad cell); revisit truncates path; appends
+0x020f69b4 TrackEditorScene_QueueEraseCell  # (this, cell): appends to list +0x116C (count +0x141C), erased by PreUpdate
+0x020f69dc TrackEditorScene_EncodeTrack  # (this, out 0x24 bytes): count-1, slider >> 4, start cell bytes, 3-bit dirs (Bits_WriteAt)
+0x020f6adc TrackEditorScene_SendEditEvent  # (this, a, b): byte pairs at +0x1455 (count +0x146C); at 10 or b == 0xFE sends link msg 0x27
+0x020f6b60 TrackEditorScene_PlaceStartAt  # (this, x, y): touched path cell on a straight -> SetStartMarker, SE 0x1A, state State17
+0x020f6bf4 TrackEditorScene_SetStartMarker  # (this, cell, piece type): start cell +0x10B8, sprite +0x590 at the cell, frame type >> 1
+0x020f6ddc TrackLayout_MakeThumbnail  # (track data, ..): temp TrackCanvas 0xA8x0xA8, DrawCell per piece, TrackCanvas_MakeThumbnail
+0x020fc830 FrontEndScene_CycleCursorColors  # ObjPalette_RotateColors on the sprite of object +0x56C
+0x020fc854 FrontEndScene_HitTestMainIcons  # (this, x, y): wheel item (count +0x540) within 32 px of the point, -1 if none
+0x020fc8f0 FrontEndScene_GetEntrySelection  # (this, menu, prev menu): item leading back to prev, last item 0x020D0C3C, or default (table 0x020FEBDC)
+0x020fccac FrontEndScene_SetMainBlend  # (this, t): main BLDALPHA ev1 = 16*t, ev2 = 16 - ev1 (wheel fade)
+0x020fcccc FrontEndScene_DestroyMainIcons  # MenuIcon_ReleaseHandle on the 5 icons +0x558, hides +0x56C sprite, +0x530 = -1
+0x020fcd14 FrontEndScene_IsLocalPage  # page 1, 2, 4, 0xF, 0x10, 0x11 (pages shown inside this scene) -> true
+0x020fd820 FrontEndScene_GoToMenu  # (this, menu): +0x54C chosen = 1, +0x52C = menu; saves menu +0x528 / item +0x570 to 0x020D0C28/0x020D0C3C
+0x020fd86c FrontEndScene_ApplyMenuChoice  # when +0x54C set: switch on menu +0x528 (0-9) / item: game mode globals, progress, PlayTimer_Start
+0x020fe060 FrontEndScene_SetPageCamera  # +0x548 = 0x4CD; PlacedCamera id 1 -> CameraDirector_SetCamera(0x027E0BA8, mode 1)
+0x020fe0a4 FrontEndScene_SetMainCamera  # +0x548 = 1.0; PlacedCamera id 0 -> CameraDirector_SetCamera; page 0 in EnterPage
+0x020fe200 Obj12F_OnTouchMessage  # listener vtable 0x02100D3C slot 1: forwards the owner (+0x1C) to Obj12F_SetTouched
+0x020fe444 Obj12F_LoadModel  # Character_GetInfo(+0x1FC): model asset, AnimPlayer idle anim, scale; type 0x139 scaled by 0x59A
+0x020fe4d8 Obj12F_AddTouchListener  # SetupTouchArea, listener +0x1AC (owner +0x1C8) on bus 0x027E0BE8, +0x1DB = 1
+0x020fe514 Obj12F_RemoveTouchListener  # if +0x1DB: MessageBus_RemoveListener, Touch_RemoveTapArea(+0x188)
+0x020fe548 CharacterGrid_GetSlot  # (character): entry of table 0x02100D8C (13 x 0x1C: id, object type, pos, touch rect)
+0x020fe568 Obj12F_SetupTouchArea  # touch rect +0x188 from the character's slot rect (+0x10..+0x15) +-4, message, Touch_AddTapArea
+0x020fe5d0 Obj12F_SetTouched  # +0x1D8 = 1, +0x1D9 = 1, +0x1DA = 0
+0x020fe5e4 Obj12F_PlaySelectAnim  # AnimPlayer_PlayId(info +4 anim, mode 3/4 by info +0x1C); MpCharacterPage_Update
+0x020fe61c Obj12F_TakeTouched  # returns +0x1D8 and clears it
+0x020fe640 Obj12F_SetHighlight  # (this, on, apply): +0x1E4 = on; apply -> +0x1E0 = on ? 1.0 : 0x666
+0x020fe664 CharacterGrid_HandleKeys  # (models[13], &keys, &character): D-pad step via CharacterGrid_Step, skips locked (null model)
+0x020fe758 CharacterGrid_Step  # (keys, &character): 4x3 grid of table 0x02100D8C, left/right/up/down with wrap
+0x020fe7c4 CharacterGrid_SpawnModels  # (models, labels): spawns the slot object types for chars 1-12, "???" label (0x129) if locked
+0x020fe8c8 CornerCursor_InitDefault  # tail call CornerCursor_Init(cursor, 0); MpCharacterPage_Start
+0x020fe8d4 CornerCursor_Init  # (cursor, prio): 4 corner sprites 0x129B at +4..+0x10, flip flags 1/2/3 on corners 2-4
+0x020fe938 CornerCursor_Destroy  # releases the 4 corner sprites
+0x020fe958 CornerCursor_Hide  # Sprite_SetFlags 0x40 on the 4 corners
+0x020fe974 CornerCursor_Show  # Sprite_ClearFlags 0x40 on the 4 corners
+0x020fe990 CornerCursor_Update  # (cursor, x, y, w, h): corners around the rect, bounce u16 +0 cycles 0-3 every other frame
