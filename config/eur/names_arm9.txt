@@ -221,7 +221,7 @@
 0x0200fed4 Math_Wrap
 0x02011ddc ModelInstance_InitFromAsset
 0x0201ad0c Bits_WriteAt
-0x0201adac BitWriter_Write
+0x0201adac BitStream_Write
 0x020448b8 Sound_PlayButton3
 0x020453a0 VEC_Set
 0x02075f78 OS_Terminate

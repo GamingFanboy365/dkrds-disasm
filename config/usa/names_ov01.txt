@@ -176,8 +176,8 @@
 0x020f45dc Obj0E0_Init
 0x020f4710 Obj0E0_Update
 # thunks and address-taken handlers (tools/classnames.py)
-0x020e2a98 HubScene_Callback1
-0x020e2abc HubScene_Callback2
+0x020e2a98 HubScene_StateEnter  # state: SceneBase_StartWipe (wipe in), then -> HubScene_StateMain (pmf 0x020F5F78)
+0x020e2abc HubScene_StateMain  # state: first frame (+0x624) shows the balloon count HUD (Hud_Send 0x1F) if any balloons
 0x020e3a64 thunk_Object_GetSegments_3
 0x020e6aec Obj0BF_State1
 0x020e70c0 Obj0BF_State2
@@ -351,3 +351,108 @@
 0x020f00e8 Obj0B4_State8
 0x020f0104 Obj0B4_State9
 #
+0x020e2ae4 HubScene_StateBeginExit  # state (pmf 0x020F5F68): Obj0EC off, music fade, racer engine off + vfunc D4, -> StateExit
+0x020e2b24 HubScene_StateExit  # state: wipe out (type +0x69C), waits for HubVoice and music fade, Game_RequestScene(+0x610)
+0x020e2be4 HubScene_SetState  # (scene, pmf): pending state +0x61C/+0x620, +0x624 = 1 (just entered); applied in HubScene_Update
+0x020e2c00 HubScene_SetNextScene  # +0x610 = scene id passed to Game_RequestScene on exit
+0x020e2c08 HubScene_ExitToScene  # (scene, sceneId, wipeType): +0x69C wipe, +0x610 scene, state HubScene_StateBeginExit
+0x020e2ef0 HubScene_FindStartPoint  # (scene, id): placement of type 0xC1 with +0x14 == id in the hub list (+0x2F8)
+0x020e2f1c HubScene_ChooseStartPoint  # (scene, prevScene): type 0xC1 start placement for the scene we came from (0x7D/0x88/wish race)
+0x020e3068 HubScene_AddWarpZone  # (scene, sceneId, placement): zone (height range for 0x7D/0x7F/0x88) + WarpTrigger, autopilot node 0x6D
+0x020e3308 HubScene_DestroyPlayer  # untracks racer 0 from the zones, Racer_Destroy, PlayTimer_Stop per vehicle (Obj073 vehicle swap)
+0x020e3370 HubScene_UpdateField7C  # func_0201f058 + func_0201f034 on +0x7C (object set up from placement type 0x43)
+0x020e3384 NodeHash_Ctor  # HubScene +0xDC: vtable 0x020F5F88, 0x40 buckets {head, tail} (__construct_array), count +0x204
+0x020e33b8 NodeHash_Dtor  # destroys the 0x40 buckets (NodeHashBucket_Dtor)
+0x020e33d0 NodeHashBucket_Init  # head = tail = 0
+0x020e33d8 NodeHashBucket_Dtor  # NodeHashBucket_Clear
+0x020e33e4 NodeHashBucket_Clear  # removes every node (NodeHashBucket_Remove)
+0x020e33fc NodeList_Clear  # HubScene +0x3FC: removes every node (NodeList_Remove); called by the HubScene dtors
+0x020e3414 NodeHash_Hash  # vtable 0x020F5F88 slot 0: key & (bucket count - 1)
+0x020e3420 NodeHashBucket_Remove  # (bucket {head, tail}, node): singly linked through node +0x10
+0x020e3470 NodeList_Remove  # (list {head, tail, s16 count +8}, node {prev +4, next +8})
+0x020e34b4 HubDeps_Ctor  # vtable 0x020F5FBC, AssetDeps_Build
+0x020e34c8 HubDeps_IsPlayerCharacter  # (deps, character): character == race setup 0x020D127C +0x24
+0x020e34dc HubDeps_Collect  # vtable 0x020F5FBC slot 0: Character_DeclareAssets for the other characters, progress-gated assets
+0x020e37d0 Obj0C3_Activate  # (this, index): +0xA4 index, model 0xE6F scaled 0.3, minimap icon 0x12AA, state +0xB0 = 1
+0x020e3a38 Obj0C3_IsActive  # 1 when state +0xB0 is not 0/3, +0xA9 clear and +0x2C == 1.0; used by Obj10E
+0x020e3cf0 Hub_GetTracksCompleted  # (hub, &all08, &all0C): the hub's 4 tracks all have Progress bit 08 / bit 0C (race / touch chal.)
+0x020e3d58 Track_GetBossBeatenFlags  # (track, out[2]): Track_GetBossScene then BossScene_GetBeatenFlags
+0x020e3d68 BossScene_GetBeatenFlags  # (boss 0x84-0x87, out[2]): Progress flag pairs 0x20/0x40 .. 0x800/0x1000 (boss 1st / 2nd time)
+0x020e4368 Obj029_GetDestinationScene  # (door, placement): scene the hub door leads to, by door type and progress (0 = none)
+0x020e4588 Obj029_CreateZones  # door zones: Zone + WarpTrigger/RaceMenuTrigger to the scene, DoorTrigger + balloon condition
+0x020e49f0 Obj029_SetupBalloonCountDigits  # writes the required balloon count (+0x25C) on the door model, digit textures 0xDD4
+0x020e4cdc Obj029_Open  # door state +0x23C -> 0 (opening), SE_rock_rumble (handle +0x264)
+0x020e4d14 Obj029_Close  # door state +0x23C -> 1 (closing), SE_rock_rumble
+0x020e4d4c Obj029_ShowMessage  # spawns text box 0xEE with text +0x80 (e.g. 0x5A4 "To enter this door ... all the balloons")
+0x020e4e28 Obj029_HideMessage  # destroys the text box +0x7C
+0x020e4e3c DoorTrigger_Ctor  # zone handler, vtable 0x020F6070; +0x10 door handle (-1)
+0x020e4e58 DoorTrigger_SetDoorHandle  # +0x10 = Obj029 handle
+0x020e4e5c DoorTrigger_OnEnter  # zone handler slot 8: Obj029_Open on the door
+0x020e4e74 DoorTrigger_OnEnterBlocked  # slot 0x10 (enter condition failed): Obj029_ShowMessage
+0x020e4e8c DoorTrigger_OnLeave  # slot 0xC: Obj029_Close + Obj029_HideMessage
+0x020e4eac BalloonCountCondition_Test  # vtable 0x020F6058 slot 0: Progress_GetBalloons >= +4
+0x020e4ec8 NeverCondition_Test  # vtable 0x020F6064 slot 0: returns 0
+0x020e4ecc DoorTrigger_Dtor  # vtable 0x020F6070 slot 0
+0x020e4ed8 DoorTrigger_DeletingDtor
+0x020e4f08 HubVoice_PlaySceneName  # (scene): plays the hub/track name voice (SE_dino_domain .., SE_AncientLake ..), handle 0x020F71A4
+0x020e5008 HubVoice_IsPlaying  # Sound_IsPlaying(0x020F71A4), clears the handle when finished
+0x020e5028 WarpTrigger_Ctor2  # identical copy of WarpTrigger_Ctor (used by Obj029_CreateZones)
+0x020e5044 WarpTrigger_Ctor  # zone handler, vtable 0x020F60D0: +0x10 scene, +0x14 autopilot node copy
+0x020e5060 WarpTrigger_Dtor  # vtable 0x020F60D0 slot 0: frees +0x14
+0x020e5080 WarpTrigger_DeletingDtor
+0x020e50a8 WarpTrigger_DtorBase  # non-virtual copy called by the RaceMenuTrigger dtors
+0x020e50c8 WarpTrigger_SetScene  # +0x10
+0x020e50cc WarpTrigger_SetAutopilotNode  # (this, placement or 0): copies placement fields into an alloc'd +0x14 node
+0x020e5120 WarpTrigger_OnEnter  # slot 8: HubScene_ExitToScene(+0x10), vehicle/progress, Racer_StartAutopilotToNode(+0x14)
+0x020e5270 RaceMenuTrigger_OnEnter  # vtable 0x020F6118 slot 8: stops the player, spawns Obj10D (race/boss menu)
+0x020e58b0 Obj10D_StartSelected  # race door menu: scene for the chosen entry (race, touch chal., boss 1st/2nd), exit
+0x020e5a3c Obj10D_SetTrack  # +0xCC
+0x020e5a44 Obj10D_SetAutopilotNode  # (this, node or 0): copy into alloc'd +0xD0
+0x020e5aac Obj10D_SetupOptions  # (this, 1 race door / 2 boss door): entries "Race", "Balloon Touch Challenge", "Boss ..."
+0x020e5c7c RaceMenuTrigger_Dtor  # vtable 0x020F6118 (WarpTrigger subclass) slot 0
+0x020e5c88 RaceMenuTrigger_DeletingDtor
+0x020e5c9c MessageZoneTrigger_OnEnter  # vtable 0x020F614C slot 8: MessageZone_ShowText(owner +0x10)
+0x020e5ca8 MessageZoneTrigger_OnLeave  # slot 0xC: MessageZone_HideText(owner +0x10)
+0x020e5cb4 MessageZone_Ctor  # Zone subclass vtable 0x020F6138 owning a MessageZoneTrigger (+0x28); +0x2C box, +0x30 text
+0x020e5cf4 MessageZone_Dtor  # vtable 0x020F6138 slot 0: MessageZone_HideText, zone dtor
+0x020e5d10 MessageZone_DeletingDtor
+0x020e5d30 MessageZone_SetTextId  # +0x30 (0xFFC Taj "Try rubbing the lamp" in HubScene_SetupPlacements)
+0x020e5d34 MessageZone_ShowText  # spawns text box 0xEE (+0x2C) with text +0x30
+0x020e5d74 MessageZone_HideText  # destroys +0x2C
+0x020e5d88 MessageZoneTrigger_Dtor  # vtable 0x020F614C slot 0
+0x020e5d94 MessageZoneTrigger_DeletingDtor
+0x020e5e70 Obj119_InitParticle  # vtable slot 0x34: random offset 0.4, upward velocity, +0xA4[i] random size
+0x020e5ecc Obj119_UpdateParticle  # vtable slot 0x38: gravity -41, move, size grows, random kill
+0x020e61b0 Obj0BF_UpdateSlideSound  # (this, speed): looping SE_carve_01 (+0x278), volume from speed; stops at 0
+0x020e6218 Obj0BF_StopSlideSound  # stops +0x278
+0x020e6510 Obj0BF_Move  # friction 0.95, goal area -> State12 (success), sphere sweep with wall bounce/slide
+0x020e6770 Obj0BF_FollowGround  # World_ProbeGround below, steps height +0x308 toward it
+0x020e682c Obj0BF_MoveObj109  # carried Obj109 (+0x26C) follows this position + 0.5 until it starts rising
+0x020e685c Obj0BF_UpdateCameraZone  # camera placement id from a 2x3 position grid (0x020F5E3C), switches camera
+0x020e6a5c Obj0BF_CheckFail  # (this, force, sound): if Obj0EF +0x268 done or flag: SE_fail, reset; returns 1 when failed
+0x020e7330 Obj109_StartRising  # +0xB0 = y, +0xB4 = 1 (Obj109_Update then rises and spawns KeyPickup 0x60)
+0x020e7340 Obj109_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x020e73bc Obj109_UpdateBounds  # Object_SetBounds from position and +0x84/+0x88
+0x020e740c thunk_Obj109_Draw  # this -= 0x48, then the draw method
+0x020e77d0 Obj05E_SetPathIndex  # global 0x020F6330 (challenge index, set by Obj10E code)
+0x020e77dc Obj05E_InitPath  # path follower +0x78 on path placement 0x32/0x33/0x34 chosen by 0x020F6330
+0x020e7820 Obj05E_UpdateBanking  # (this, targetYaw): yaw +0x3C, lean +0x324 with random sway, anim frame + roll matrix
+0x020e7a6c Obj05E_FindPath  # PathFinder_FindPath, copies the path to a new buffer (+0x354), restarts the path follower
+0x020e7b6c Obj05E_SetField35C  # +0x35C = arg; s16 +0x398: 1 -> 4, 2/3 -> 0 (called from Obj110 code)
+0x020e7b9c Obj05E_ComputeBrakeDecel  # +0x39C = -v^2 / (2 * distance to the next path node)
+0x020e7c14 Obj05E_TurnTowardHeading  # yaw +0x3C += -/+5.0 toward +0x368; returns 1 when within 3.0
+0x020e8394 Obj0A5_SetDone  # +0xA4 = flag; 1 removes both minimap icons (Update then counts +0xA8 and destroys it)
+0x020e85f0 Obj05F_ClearCells  # zeroes the 64-bit drawn-cell mask +0x2BC
+0x020e8604 Obj05F_DrawStroke  # (this, x, y, speed): rotates/scales the brush sprite toward the last point, trail sprites
+0x020e86e8 Obj05F_UpdateCarveSound  # (this, speed): looping SE_carve_01 (+0x274), volume from speed
+0x020e8758 Obj05F_StopCarveSound  # stops +0x274
+0x020e8784 CellMask_Matches  # (required, forbidden, mask): (mask & required) == required && !(mask & forbidden)
+0x020e879c Obj05F_MatchPattern  # drawn mask vs the 3 shapes at 0x020F5E88; returns index or -1
+0x020e87ec Obj05F_MarkCell  # (this, x, y): sets the 16-px touch cell bit in +0x2BC (8 cells per row)
+0x020e8818 Obj05F_SetupReward  # (pattern): object to spawn 0x61 / 0x10A / 0x60 key, adventure flags, sound 0x2B8
+0x020e88f8 Obj05F_IsRewardNearby  # ObjectManager_FindNearest of types 0x61/0x10A/0x60 within the given range
+0x020e8d68 Obj108_PulseBrushShade  # global 0x020F71A8: shade +2 ping-pongs 1..5 while touching
+0x020e8d9c Obj108_GetRegionAt  # (x, y) -> 0 inner rect, 1 border band, 2 outside the paint canvas
+0x020e934c Obj05B_State3  # state (0x020F64A0): SE_flame_out, spawns 0x5A above, timer +0xEE = 1800
+0x020e93e0 Obj05B_UpdateSwing  # amplitude +0xF4, phase +0x108 += 0x4000: sin/cos into +0x9C/+0xA0
+0x020e942c Obj05B_DampSwing  # amplitude +0xF4 -= 0x30 (min 0); scale +0x114 steps toward 1.0

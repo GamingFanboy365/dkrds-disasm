@@ -243,7 +243,7 @@
 0x0200e588 Object_Destroy         # sets flag bit 0 at +0x44 (deletion request)
 0x020417f0 Scene_Dtor
 0x02011de8 ModelInstance_InitFromAsset # (instance, asset id)
-0x0201aa8c BitWriter_Write        # (writer {base, bitpos}, value, nbits)
+0x0201aa8c BitStream_Write        # (writer {base, bitpos}, value, nbits)
 0x0201a9ec Bits_WriteAt
 # batch: object state machine, heap entry points, SDK mutex
 0x0200e568 Object_SetState        # (obj, state): state = 8-byte member-function pointer at +0x18; sets "entered" flag (bit 1 at +0x44)
@@ -308,7 +308,7 @@
 0x01ffc2c0 Math_Cos
 0x01ffc250 Mem_Copy32             # (src, dst, bytes): unrolled word copy
 0x02044088 Sound_PlaySelect1      # SE 286 SE_select1
-0x0201a920 Bits_ReadAt            # (buf, bitpos, nbits) -> value, LSB-first
+0x0201a920 Bits_ReadAt            # (buf, bitpos, nbits, signed): sign-extends the result when r3 is set
 # batch: SDK internals (thread, 2D blend, PXI, matrix) and hash functions
 0x0207340c OS_SleepThread         # (queue): current thread waits on queue, reschedule
 0x02073440 OS_WakeupThread        # (queue): wakes every thread on it
@@ -5122,7 +5122,7 @@
 0x020110c4 Vec4x4_AddVec  # (vec4[4], xyz, w): adds (x, y, z, w) to each of four vec4s; Bounds_IsInFrustum corner rows
 0x0201112c Plane_FromPointNormal  # (plane, point, normal): plane.n = normal, plane.d (+0xC) = dot(point, normal)
 0x02011144 Plane_ClassifyPoint  # (plane, point): dot(n, p) vs d (+0xC): 2 in front, 1 behind, 0 on plane
-0x02011164 BitWriter_WriteFx  # (writer, fx value, int bits?, nbits): BitWriter_Write(value >> (r2 - nbits + 12), nbits)
+0x02011164 BitWriter_WriteFx  # (writer, fx value, int bits?, nbits): BitStream_Write(value >> (r2 - nbits + 12), nbits)
 0x02011174 BitReader_ReadFx  # (reader, r1, nbits): func_0201aa64 bits, sign-extended and shifted to fx (<< 32-n >> 20-r1)
 0x02011194 BillboardSprite_SetModel  # (bs, model, flags): +0 model, +0xC/+0x10 size from vertex bounds *64, +0x14, +8 Texture_Find
 0x02011294 BillboardSprite_Draw  # (bs, viewMtx, dl, pos): texture +8 info, size +0xC/+0x10, flags +0x14 -> Billboard3D_Draw
@@ -5227,7 +5227,7 @@
 0x0201c120 SoundClip_ApplyGain8  # s8 samples * gain >> 8, clamped to -127..127
 0x0201c15c SoundClip_ApplyGain16  # s16 samples * gain >> 8, clamped to -0x7FFF..0x7FFF
 0x0201c1a0 SoundClip_GetTotalSize  # data size +8 plus the 0x10-byte header
-0x0201c1a8 SoundClip_Pack  # (clip, bits): keeps the top N bits of each sample, bit-packs with BitWriter_Write; +0xC = bits
+0x0201c1a8 SoundClip_Pack  # (clip, bits): keeps the top N bits of each sample, bit-packs with BitStream_Write; +0xC = bits
 0x0201c2cc SoundClip_Unpack  # inverse of SoundClip_Pack: unpacks +0xC bits per sample and shifts back, +0xC = -1
 0x0201c380 Mic_IsRecordingDone  # byte +0x21 of the mic state (set by Mic_FinishRecording)
 0x0201c390 Sound_UnloadScene  # Game_ChangeScene: frees mic state, NNS_SndHeapDestroy, frees the sound heap block, Sound_ResetLoadedState
@@ -5551,7 +5551,7 @@
 0x0201a870 Bits_FindHighestClear  # ARM: 31 - clz(~x), -1 when all set; used to claim a free bit of 0x020ADEAC+0x48
 0x0201a880 Bitmap_FindFreeRun  # ARM (count, words, nbits): probably first run of count clear bits -> bit index or -1
 0x0201a994 Bits_ReadBytes  # ARM (buf, bitpos, nbits, signed, out u8[], count): reads count fields, returns new bitpos
-0x0201aa4c BitStream_Init  # ARM (stream, buf): {buf, bitpos 0}; shared by BitWriter_Write and BitStream_Read
+0x0201aa4c BitStream_Init  # ARM (stream, buf): {buf, bitpos 0}; shared by BitStream_Write and BitStream_Read
 0x0201aa5c BitStream_SetPos  # ARM: bitpos +4 = r1
 0x0201aa64 BitStream_Read  # ARM (stream, nbits, signed): advances +4; aligned fast path 0x01FFE658, else Bits_ReadAt
 0x0201aaac BitStream_GetByteLength  # ARM: (bitpos + 7) / 8

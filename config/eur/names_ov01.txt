@@ -190,8 +190,8 @@
 0x020e5164 HubScene_Update
 0x020e5b6c HubScene_SpawnObjects  # ObjectManager_SpawnFromPlacement over the hub's placement list
 # propagated from usa ov01 by fingerprint
-0x020e53d8 HubScene_Callback1
-0x020e53fc HubScene_Callback2
+0x020e53d8 HubScene_StateEnter
+0x020e53fc HubScene_StateMain
 0x020e63ac thunk_Object_GetSegments_3
 0x020e94e0 Obj0BF_State1
 0x020e9ab4 Obj0BF_State2
