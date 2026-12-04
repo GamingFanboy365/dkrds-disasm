@@ -128,7 +128,7 @@
 0x0200dda8 AssetSet_Find          # (set, id) -> pointer to the asset data after its 8-byte header, or NULL
 0x0200e09c Asset_Get              # (id): level set, then ALWAYS_LOADED set, then a small keyed cache
 # matched against reference objects (conv)
-0x02012004 PlayerName_FlatToString
+0x02012004 ModelInstance_RegisterTextureBundle
 0x02074b80 MI_Copy36B
 0x02088ac8 _fls
 # 3D textures (texture bundles: type 0x0C assets and section 2 of models)
@@ -144,7 +144,7 @@
 0x02012bd8 Mesh_GetFaces          # mesh record + [+8]
 0x02012be8 Mesh_GetVertices       # mesh record + [+4]
 0x02011c84 ModelInstance_Init     # registers the model's textures, resolves texture hashes
-0x02016a78 Texture_Find           # (name hash, ...) lookup in the registered-texture table
+0x02016a78 Texture_Find           # (name hash, ...) lookup in the registered-texture table; also TexEntry_Acquire: refcount++ and VRAM load on first use
 # level worlds (type 0x9A, see docs/formats.md)
 0x02007770 World_GetSegmentCount
 0x02007774 World_GetSegment       # (world, i) -> segment via the offset table at +0x38
@@ -155,7 +155,7 @@
 0x02007794 Segment_GetColours     # segment + [+0x1C]
 0x020044d0 World_Init             # registers the world's texture bundle, allocates per-segment data
 0x0200465c Segment_Draw           # walks face ranges: range flags -> polygon attributes, face texture = (s16)w0 >> 1
-0x02007580 FaceRange_ComputeBounds
+0x02007580 WaterPatch_ComputeBounds
 0x0204197c Character_DeclareAssets # (deps, character, flags): per-character models, animations, sprites
 # skeletal animation player (type 0x2E clips)
 0x02004160 AnimPlayer_Play        # (state, clip, ...): starts a clip on one of 3 blend channels
@@ -293,7 +293,7 @@
 0x0200e6bc Object_Ctor            # ObjectBase_Ctor, vtables at +0 / +0x48, links the +0x48 bounds into the world (layer 3)
 0x0200e500 ObjectBase_Ctor        # vtable 0x02093840, handle/type cleared, null state
 0x0200e544 ObjectBase_Dtor        # empty
-0x0200e5ac Object_SetIdentity     # (obj, handle +0x0C, type +0x10, priority +0x46)
+0x0200e5ac Object_SetIdentity     # (obj, type +0x0C, handle +0x10, priority +0x46)
 0x02018758 World_AddBounds        # (world, box, layer): inserts sorted by layer (+0x27)
 0x0201879c World_RemoveBounds
 0x020188ac DList_Remove           # (list {head, tail}, node {.., prev +4, next +8})
@@ -571,10 +571,10 @@
 0x0200cb1c LinkQueue_Add    # outgoing queue at +0x21C4 (up to 0xC4 messages)
 0x0200d4b4 LinkManager_SetHandler # (link, message type, callback, context): table at +0x4380, 8 bytes per type
 0x0200d4dc LinkManager_ClearHandler # (link, message type, callback)
-0x02009428 Net_GetConnectedMask   # session slot 0x24: bitmap of connected players (used as LinkManager_Send destination masks)
+0x02009428 Net_GetHostPlayerId   # session slot 0x24 mask -> index of its lowest set bit (lowest connected player = host); compared with the local id
 0x02009484 Net_GetPlayerCount     # session slot 0x30
 0x02009ee4 WifiSession_GetConnectedMask # DWC AID bitmap while connected (state 5)
-0x02009f2c WifiSession_GetPlayerCount   # popcount of slot 0x24
+0x02009f2c WifiSession_GetPlayerCount   # popcount of slot 0x24 minus 1 (the other players)
 0x0203fd48 Progress_SetMiscFlags  # flags word at +0x508 (not per adventure)
 0x0203fd58 Progress_HasMiscFlags
 0x0203fd70 Progress_GetMiscFlags
@@ -1203,7 +1203,7 @@
 0x0201f888 ScratchStack_Alloc     # bump allocation on the scratch stack (0x020D0AEC), freed in LIFO order
 0x0201f8b0 ScratchStack_Free
 0x0201f96c Heap_AllocAligned      # Heap_AllocEx(size, alignment, tag, 0)
-0x02017de0 VramPool_Load          # (pool, ...): pool object vfunc 8 (BgLayer_UploadTiles uses it)
+0x02017de0 VramPool_AllocAligned          # (pool, ...): pool object vfunc 8 (BgLayer_UploadTiles uses it)
 0x02017e08 VramPool_Reset         # pool object vfunc 0
 0x02017e1c VramPool_GetSizeKB
 0x02017e90 Vram_ResetBanks        # every GX_SetBankFor*(0)
@@ -1256,8 +1256,8 @@
 0x02042ec4 thunk_KeyPickup_Draw  # this -= 0x48, then the draw method
 0x0205e26c Obj0E6_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x0205e270 thunk_Obj0E6_Draw  # this -= 0x48, then the draw method
-0x0200f4a4 Obj0DB_Draw  # secondary (+0x48) vtable slot 0 via thunk
-0x0200f564 thunk_Obj0DB_Draw  # this -= 0x48, then the draw method
+0x0200f4a4 DrawObject_Draw  # secondary (+0x48) vtable slot 0 via thunk
+0x0200f564 thunk_DrawObject_Draw  # this -= 0x48, then the draw method
 0x02029d9c Obj0F7_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x0202a408 thunk_Obj0F7_Draw  # this -= 0x48, then the draw method
 0x02022d58 Obj11A_Draw  # secondary (+0x48) vtable slot 0 via thunk
@@ -2348,7 +2348,7 @@
 0x0200b888 MBP_StartDownload
 0x0200b8d0 MBP_StartDownloadAll
 0x0200b924 MBP_ChangeState
-0x0200b938 MBP_GetState
+0x0200b938 MBP_SetSubState
 # MB library functions the sample calls
 0x0207ee24 MB_Init
 0x0207d3b8 MB_ReadSegment
@@ -3462,7 +3462,7 @@
 0x0205d6e8 Obj152Base_Vfunc3C
 #
 # thunks and address-taken handlers (tools/classnames.py)
-0x01fff800 Obj0F8_Callback1
+0x01fff800 Collision_FilterRequire20000
 0x02021188 thunk_ParticleSystem_Draw
 0x02021c04 thunk_Obj094_Vfunc14
 0x020252bc Obj14FEffect_StateEnd
@@ -4530,3 +4530,641 @@
 0x02006e30 SegmentBounds_Ctor  # same body; from func_02007034
 0x02006e58 SegmentBounds_Dtor  # vtable 0x020932BC slot 2: empty
 0x02006e5c SegmentBounds_DeletingDtor  # slot 3: operator_delete
+0x01ffd158 Billboard3D_DrawBatch  # (view, dl, base, size, colour, offsets, ..): one quad per item, own matrix; opt. scale/rot/colour/alpha
+0x01ffd4ec Billboard3D_DrawBatchFlat  # (view, dl, pos, size, colour, s16 offsets, scales, count, flags, tex): one matrix, one quad list
+0x01ffd794 Decal_DrawWithYaw  # (world, hits, count, radius, pos, rot, tex, dl): Math_SinCos(rot+4) -> XZ rotation -> Decal_DrawOnFaces
+0x01ffd838 Decal_GetDLSize  # (faceCount) -> (n * 0x1A + 0xF) * 4 bytes; DLCache_Begin sizing in Obj0A6/Obj057/.. Draw
+0x01ffd84c Decal_DrawOnFaces  # (hits, count, radius, pos, mtx, tex, dl): redraws hit world faces textured, texcoords from projected verts
+0x01ffdb14 DropShadow_Draw  # (world, result, rot, pos, radius, ..): World_ProbeGround, size shrinks with height, faces in sphere -> decal
+0x01ffdc68 ColliderList_Solve  # (list 0x027E0BE4): swept colliders, sweep-and-prune, up to 15 time-of-impact substeps; scene Updates
+0x01ffe150 ColliderList_NotifyHit  # (solver, contact, a, b): if a's mask has b's group (+0x30) fills contact, a vtable 0xC (hit)
+0x01ffe1e0 ColliderList_SweepAxis  # (solver, entries, n, depth): interval min/max on axis +0xE[depth] (+/- size), sort, split groups
+0x01ffe338 ColliderList_SweepNextAxis  # counts the group per axis (+0x12), recurses to SweepAxis or TestPairs on the last axis
+0x01ffe370 ColliderList_AdvanceToTime  # (solver, entries, n, fx64 t): entry +0x14 = start + (end - start) * t
+0x01ffe3c8 ColliderList_TestPairs  # pair overlap + group mask, vtable 4 time of impact; flag 2 -> trigger list (20) else contacts (10)
+0x01ffe554 ColliderList_ReorderAxes  # swaps the first two axis indices (+0xE/+0x10) by the per-axis overlap counts, clears counts
+0x01ffe5a8 ColliderList_SortByMin  # shell sort (gaps 3h+1) of entry pointers by interval min (+4)
+0x01ffe658 Bits_ReadEx  # (base, bitpos, n, unsigned): 64-bit load, n-bit field, sign-extended unless r3 == 1; from 0x0201A994
+0x01fff630 Scene_IsSilverCoinChallenge  # 0x3D-0x50 (Silver Coin challenge column of the track table) or 0xC8-0xCB
+0x01fff790 Collision_FilterRequire400  # range flags & 0x400 -> 1; DropShadow_Draw (CollisionResult_Init filter), Racer_Vfunc88
+0x01fff79c Collision_FilterCar  # range flags & 0x20500 == 0 -> 1; Obj0F7_VfuncB8 (car), Racer_UpdateFloatUp
+0x01fff7b4 Collision_FilterExclude100  # range flags & 0x100 == 0 -> 1; World_ProbeGround default, Obj03F_Init, Obj107_State1
+0x01fff7c4 Collision_FilterPlane  # range flags & 0xE0500 == 0 -> 1; Obj0F9_VfuncB8 (plane)
+0x01fff7dc Collision_FilterHovercraft  # range flags & 0xA0500 == 0 -> 1; Obj0F8_VfuncB8 (hovercraft)
+0x01fff7f4 Collision_FilterRequire400Racer  # same test as 0x01FFF790 (flags & 0x400); Racer_VfuncE0, Racer_TeleportOntoTrack
+0x01fff80c Collision_FilterExcludeD0100  # range flags & 0xD0100 == 0 -> 1; TriggerObject_Ctor, 0x020089E8, 0x02048BC4
+0x02001000 MpMenuPage_SetState  # +0x4918 = r1; the state switched on in MpMenuPage_Update
+0x02003008 SaveFS_Mount  # identify flash 0x1202, page/total size to 0x0209E2A0, page 0 "DKR07" else formats it; +0x28 generation
+0x02003140 SaveFS_Repair  # types 1-8: drops records with bad header/data checksum or older duplicate id (+0x10 = -1); Error_SaveCorrupt
+0x0200326c SaveFS_GetStatus  # 0x0209E2A0+0xC: 2 ok, 1 busy, 3 no card, 6 no memory, 0xD corrupt; read by the error handler 0x0205DE60
+0x02003278 SaveFS_ReturnTrue  # returns 1; through checked wrapper 0x0205DD98 (DataBrowser_Ctor, 0x020406E4)
+0x0200327c SaveFS_BeginWriteRecord  # (type, buf, size, seq): header checksum/generation, free slot, queues write job; returns job
+0x020032ec SaveJob_Alloc  # 0x4C bytes filled 0xDD, page buffer +0x34, cached page +0x28 = -1, lock id +0x38 = -1
+0x0200334c SaveJob_QueueRecord  # (addr, buf, size, job): write buf, flush, write 0x18-byte header again, finish
+0x020033a8 SaveJob_StepCopy  # copies bytes from +0x10 into the page buffer, reads/writes pages async; status 1 while busy
+0x020034d8 SaveJob_Update  # (&job): locks backup, runs ops (2 copy, 3 flush page, 4 set field, 5 finish); frees job when done
+0x020035d4 SaveFS_BeginDeleteRecord  # (dir entry): job writing 0xFFFFFFFF to the record header +0x10
+0x0200360c SaveJob_QueueDelete  # (entry, job): write 4 bytes -1 (0x02093180) at entry addr + 0x10, flush, finish
+0x02003654 thunk_SaveJob_Update  # tail call; via checked wrapper 0x0205DDE8 (DataBrowser_Update, Wishes pickers)
+0x0200365c SaveRecord_GetHeader  # data pointer - 0x18 (records are 0x18-byte header + data)
+0x02003660 SaveFS_ReadAt  # (offset, size, dst): lock backup, SaveFS_CardRead; returns dst or 0
+0x020036b4 SaveJob_GetProgress  # (+0x20 pages done << log2(page size)) / +0x24 bytes queued, as 0..1 fixed point >> 12
+0x020036d8 SaveRecord_Pack  # (header, data, size): Heap_Alloc size + 0x18, copies 0x18-byte header then data
+0x02003718 SaveFS_GetTypeLayout  # (type 1-8, &start, &slotSize, &slotCount): e.g. type 1 0x2D00/0x238/39 slots
+0x020037d8 SaveDir_Load  # (type): 0x10-byte dir, reads every slot header; valid when +0xC == generation and +0x10 != -1
+0x020038a0 SaveFS_FindFreeSlot  # (type): address of the first slot with a stale generation or +0x10 == -1; else status 6, 0
+0x020038fc SaveFS_ResetCache  # SaveFS_FreeCacheBuffers, 0x0209E2A0+8 = 0; Game_ChangeScene, EsrbScene_StateMain
+0x02003910 SaveDir_Free  # Heap_Free entries (+0xC) and the dir
+0x0200392c Checksum16_Verify  # (data, len, expected): Checksum16 == expected
+0x02003940 Checksum16  # (data, len): 16-bit sum of bytes
+0x02003958 SaveFS_FreeCacheBuffers  # frees and clears the buffers at 0x0209E2A0+0x1C and +0x10 (with their two size words)
+0x0200398c SaveJob_Free  # unlock backup and release lock id (+0x38), free op list (+0), page buffer (+0x34), job
+0x020039cc SaveJob_AddWrite  # (dst, src, len, job): op 2, total bytes +0x24 += len
+0x02003a10 SaveJob_AddFinish  # op 5: final page write
+0x02003a3c SaveJob_AddFlush  # op 3: write the current page
+0x02003a68 SaveJob_ReserveOp  # op list +0 (0x14-byte ops), grows by 5 when full (+4 free, +8 count)
+0x02003afc SaveJob_StartCopy  # (src, dst, len, job): page offset/base from dst, flag +0x30, SaveJob_StepCopy
+0x02003b28 SaveJob_WritePageAsync  # (dst, src, len, job): CARDi_RequestStreamCommand async write+verify, busy +0x2C = 1
+0x02003b54 SaveFS_GetCardResult  # CARD_GetResultCode: 0 -> 2 (ok), 4 -> 3, else 4
+0x02003b84 SaveFS_CardRead  # (src, dst, len): CARDi_RequestStreamCommand type 6 (read backup), sync
+0x02003ba0 SaveFS_CardWrite  # (dst, src, len): CARDi_RequestStreamCommand type 7, mode 2 (write + verify), sync
+0x02003bc4 SaveFS_EraseAll  # bumps the generation word (page 0 +8, 0x0209E2A0+0x28): every record becomes stale
+0x02003c5c Str_Compare  # (a, b): -1 / 0 / 1; checks the "DKR07" page 0 signature in SaveFS_Mount
+0x02003cac Str_Copy  # (dst, src) with NUL; writes the signature in SaveFS_Mount
+0x02003cd4 SaveFS_LoadRecordAt  # (type, index, &size): SaveDir_Load, SaveDir_ReadRecord, SaveDir_Free; returns data
+0x02003cf4 SaveDir_ReadRecord  # (dir, index, &size): size by type (0x0205DB80), reads, data checksum; else status 0xD
+0x02003d64 SaveFS_LoadRecordById  # (type, id, &size): SaveDir_FindById then SaveDir_ReadRecord; 0 if not found
+0x02003d94 SaveDir_FindById  # (dir, id): index of the entry whose header +8 == id, else -1
+0x02003dc0 SaveDir_FindOtherById  # (dir, id, exclude entry): same, skipping that entry; duplicate check in SaveFS_Repair
+0x02003df8 SaveDir_GetFreeId  # sorts the ids (0x020104FC) and returns the first unused one
+0x02003e44 SaveFS_IsNewRecord  # (type, data, size): 0 if a record with same checksum and bytes exists, else 1; DataBrowser_Update
+0x02003ec4 AnimTimer_Init  # (timer, frames): mode 1, flags/loops/time/speed 0, +6 frame count
+0x02003ed8 AnimTimer_GetTime  # +8
+0x02003ee0 AnimTimer_SetTime  # +8
+0x02003ee8 AnimTimer_GetFrameCount  # +6
+0x02004060 AnimPlayer_SetNodeCallback  # (player, fn, arg): +0xAC/+0xB0, AnimTrack_SetNodeCallback on each active track
+0x020040a8 AnimPlayer_ApplyNodeMask  # copies +0xB4 to +0x34 of each active track (ring of 3 x 0x38 at +0)
+0x020040e4 AnimPlayer_SetNodeMaskBit  # (player, bit): +0xB4 |= 1 << bit, AnimPlayer_ApplyNodeMask
+0x02004100 AnimPlayer_ResetNodeMask  # +0xB4 = -1 (all nodes), AnimPlayer_ApplyNodeMask
+0x02004114 AnimPlayer_GetLatestTimer  # newest track (its AnimTimer): (+0xAB first + +0xAA count - 1) % 3, +0x18
+0x02004134 AnimPlayer_PopOldestTrack  # +0xAB = (first + 1) % 3, +0xAA count - 1 (one track); AnimPlayer_Play when 3 are active
+0x02009ba4 WifiSession_Shutdown  # vtable 0x020934F8 slot 0x04: frees the 7 recv buffers, heap 0x020A0BE0+0x14, Net_SetSession(0), state 0
+0x02009be8 WifiSession_SendKeepAlive  # each connected aid not sent to for >0xA0 frames gets a 2-byte zero packet (unreliable send)
+0x02009c44 WifiSession_Update  # slot 0x08: switch on state 0x0209E360+0x20 (2 connect, 3 disconnect, 4 friend poll, 5..7 match); 0 in state 8
+0x02009de4 WifiSession_CloseConnections  # slot 0x0C: overlay DWC close calls, clears aid masks and own status data, back to state 4
+0x02009e14 WifiSession_Connect  # SetState(2) (handled by WifiSession_InitDWC); from WifiConnectState_Enter
+0x02009e20 WifiSession_Disconnect  # SetState(3) (handled by 0x0200AC98); from WifiDisconnectState_Enter
+0x02009e2c WifiSession_IsOnline  # state not 0/1/2/8
+0x02009e78 WifiSession_IsIdle  # slot 0x14: state == 4 (logged in, not matching)
+0x02009e8c WifiSession_IsHost  # slot 0x18: state == 6 (set by HostServer / matched as aid 0)
+0x02009ea0 WifiSession_IsClient  # slot 0x1C: state 7 substate 6 and lowest connected id != own id
+0x02009fb0 WifiSession_Send  # slot 0x3C (mask, data, size, reliable): stamps per-aid send time, overlay reliable/unreliable bitmap send
+0x0200a134 WifiSession_IsMatching  # state == 5
+0x0200a148 WifiSession_IsEveryoneJoined  # 0x0209F160: matched aid mask +0x3E nonzero and == named-player mask +0x3C
+0x0200a160 WifiSession_CancelMatching  # probably: if overlay call returns true, second overlay call, state 4, return 1
+0x0200a17c WifiSession_HostServer  # slot 0x4C (settings): fills own status data 0x020A0C40 (0x2C), sets up server (max +0x1C), state 6
+0x0200a244 WifiSession_JoinServer  # slot 0x60 (server entry): connect to friend index +0x36 with OnServerMatched callback
+0x0200a278 WifiSession_LockServer  # slot 0x50: own status +0x26 = 1 (servers with it set are not joinable), flag 0x020A0C28
+0x0200a2c8 Wifi_GetMessageText  # (text id, buf, size): Text_Get copy; some ids also get "\n" + text 0xC9A/0xC9B appended
+0x0200a3a8 Wifi_GetErrorMessage  # (buf, size): maps -DWC error code ranges to texts 0xC83..0xC8B, appends code when >= 10000
+0x0200a650 Wifi_GetLastError  # (&code, &type) via overlay DWC call; state 8 with handshake timeout (>=0x32) gives type 1
+0x0200a69c WifiSession_HandleError  # gets + clears error; type 6/other -> state 3, type 1 -> previous state (+0x28); returns type
+0x0200a6e0 Wifi_CreateUserData  # DWC_CreateUserData(0x020D1A50, 'ADWE')
+0x0200a6f4 WifiSession_IsHostMatchBusy  # host (Net slot 0x18) and overlay call (probably DWC matching state) in 0xB..0x11
+0x0200a71c WifiSession_SetCallback2C  # slot 0x40: 0x0209F160+0x2C = arg (LinkManager passes 0x0200D5C1)
+0x0200a728 WifiSession_SetRecvCallback  # slot 0x44: 0x0209F160+0x30, called by OnUserRecv for game packets
+0x0200a734 WifiSession_SetCloseCallback  # slot 0x48: 0x0209F160+0x34, called by OnConnectionClosed
+0x0200a748 Wifi_IsProfileMissing  # !DWC_CheckHasProfile(0x020D1A50)
+0x0200a760 Wifi_IsConsoleInvalid  # !DWC_CheckValidConsole(0x020D1A50)
+0x0200a778 WifiSession_CountJoinableServers  # slot 0x54: friends with status 6 (server), 1 < max <= 8, 1 <= players <= max
+0x0200a7b4 WifiSession_GetJoinableServer  # slot 0x58 (index): same filter as CountJoinableServers, returns entry+0xC
+0x0200a7fc WifiSession_IsDifferentServer  # slot 0x5C (a, b): a+0x36 != b+0x36 (friend index)
+0x0200a80c WifiSession_IsServerOpen  # slot 0x64 (server): +0x76 (status flag set by LockServer) == 0
+0x0200a81c Wifi_GetOwnFriendKey  # DWC_CreateFriendKey(0x020D1A50); WifiMyFriendCodeState_Enter
+0x0200a82c Wifi_FriendKeyToString  # (buf, u64 key): number to wide string left-padded with '0' to 12 digits; 0 if key 0
+0x0200a87c Wifi_CreateExchangeToken  # DWC_CheckUserData then DWC_CreateExchangeToken(0x020D1A50, out)
+0x0200a8a0 Wifi_AddFriendByKey  # (key lo, hi, name, &slot): 1 bad key, 3 own key, else token -> Wifi_AddFriend
+0x0200a8f0 Wifi_AddFriend  # (friend data, name, &slot): into list 0x020D1A90 (32 x 0xC); 1 invalid, 2 dup, 3 self, 4 full
+0x0200a9ac Wifi_DeleteFriend  # (index): overlay delete, clears name 0x020D1C10+0x40*i and status rows that pointed to it
+0x0200aa30 Wifi_GetFriendName  # (index, out): WStr_Copy of 0x020D1C10 + 0x40*index if friend data valid
+0x0200aa64 Wifi_GetFriendCount  # overlay call on friend list 0x020D1A90, 0x20 (count; 0x20 means full in Wifi_AddFriend)
+0x0200aa74 Wifi_FriendIterFirst  # if WifiSession_IsOnline-like check: Wifi_FriendIterFirstRaw
+0x0200aab8 Wifi_FriendIterFirstRaw  # iterator 0x020A0B60+0x70: first valid friend -> status row 0x0209F250 + 0xCC*i
+0x0200ab00 Wifi_FriendIterNext  # online check then Wifi_FriendIterNextRaw
+0x0200ab44 Wifi_FriendIterGetIndex  # returns 0x020A0B60+0x70
+0x0200ab50 Wifi_FriendIterNextRaw  # advances 0x020A0B60+0x70 to the next valid friend, returns its status row
+0x0200ac98 WifiSession_UpdateDisconnecting  # state 3 handler: substate 3 overlay shutdown -> 4, then cleanup done -> state 1
+0x0200acd8 WifiSession_UpdateClient  # state 7: substate 5 pings aid 0 every 8 frames (timeout 0x32); 6 sends name packet
+0x0200ad90 Wifi_DWCAlloc  # DWC alloc callback (name, size, align) -> allocator on heap 0x020A0BE0+0x14
+0x0200adb8 Wifi_DWCFree  # DWC free callback (name, ptr, size) -> Heap_Free(ptr)
+0x0200adc4 WifiSession_SetErrorState  # SetState(8)
+0x0200add0 WifiSession_SetState  # 0x0209E360: +0x28 = old +0x20, +0x20 = state, entered flag 0x0209E384
+0x0200ade8 WifiSession_SetSubState  # 0x0209E360+0x2C = substate, entered flag 0x0209E390
+0x0200adfc WifiSession_SetupRecvBuffers  # each other aid: recv timeout 8000, recv buffer 0x1000 from 0x020A0BD8 table
+0x0200aefc Wifi_ResetFriendStatus  # 32 status rows 0xCC: +4 index, +8 name ptr, +1 = 0xFF, +0 status 0
+0x0200b020 WifiSession_OnServerMatched  # server-client matched callback: error -> state 8; recv buffers; self -> state 7/5
+0x0200b04c WifiSession_OnNewClient  # empty; second callback passed with OnServerMatched to host/join calls
+0x0200b0cc DlPlaySession_Begin  # (max players -> registry 0x02093630+0x18): alloc 0xC144 work, Net_SetSession(0x020A0C6C), state 1
+0x0200b100 DlPlaySession_Ctor  # NetSession_Ctor + vtable 0x02093674; static init of 0x020A0C6C
+0x0200b114 DlPlaySession_GetType  # slot 0x00: returns 2 (WifiSession returns 4)
+0x0200b118 DlPlaySession_Shutdown  # slot 0x04: MBP_ChangeState(6) (frees file buffer, MB_End)
+0x0200b124 DlPlaySession_StartDownload  # MBP_ChangeState(4) -> MBP_StartDownloadAll; MpMenuPage_Update
+0x0200b130 DlPlaySession_StartBoot  # MBP_ChangeState(5) -> MBP_BootAllChildren; MpMenuPage_Update
+0x0200b13c DlPlaySession_IsConnected  # slot 0x10: work buffer allocated and state != 0
+0x0200b154 DlPlaySession_IsHosting  # slot 0x18: state == 3 (MB parent started)
+0x0200b16c DlPlaySession_IsClient  # slot 0x1C: always 0
+0x0200b170 MBP_CountDownloadedChildren  # aids 1..7 with MBP_GetChildState == 5 (flag +0xC06A, set on send complete)
+0x0200b18c DlPlaySession_GetPlayerCount  # slot 0x30: children with connected flag +0xC066
+0x0200b1b4 DlPlaySession_IsPlayerConnected  # slot 0x38: id 0 -> 1, else child flags +0xC068..+0xC06A
+0x0200b1f0 DlPlaySession_GetPlayerName  # slot 0x34: id 0 own name, else child info +0xC048 name (len +1, chars +2)
+0x0200b23c MBP_GetChildInfo  # (index): work + 0xC048 + 0x24*index
+0x0200b254 DlPlaySession_Update  # slot 0x08: switch on work state 1..8 (setup, MBP_Init, MB_StartParent, download, boot...)
+0x0200b35c DlPlaySession_CloseConnections  # slot 0x0C: MBP_ChangeState(7)
+0x0200b368 MBP_BootAllChildren  # MB_CommResponseRequest(aid, 3) for each connected child, disconnect on failure; none -> error
+0x0200b3bc DlPlaySession_UpdateSetup  # state 1 substates 1..3 over NetSession 0x020A0C6C; result of 0x0200BCBC -> +0xC020 (MB_StartParent)
+0x0200b7c4 MBP_ClearChildFlags  # (aid): zeroes the 6 child flag bytes +0xC066.. under OS_DisableInterrupts
+0x0200b818 MBP_DisconnectChild  # (aid): MBP_ClearChildFlags + MB_DisconnectChild
+0x0200b918 MBP_SetErrorState  # MBP_ChangeState(8)
+0x0200b94c NetSession_Setup  # sets session 0x020A0C80 if none, clears 0x20CC at 0x020A0CA0, ggid 0x00400274, WM_GetNextTgid
+0x0200b99c NetSession_GetTgid  # 0x020A2C00+0x38 (from WM_GetNextTgid); MBP_Init passes it + 1 to MB_Init
+0x0200b9bc NetSession_CtorComplete  # identical copy of NetSession_Ctor (vtable 0x0209375C); static init of global 0x020A0C80
+0x02015f58 Time_FormatHMS  # (seconds, char dst[]): "HH:MM:SS" (3-digit hours if >99), clamped to 3599999 (999:59:59); stats/save labels
+0x02016018 WChar_IsLineBreak  # (c): 1 if c is 0x0A or 0x0C (the two line-break codes)
+0x02016028 Text_GetWidth  # (wstr, font id): Font_Get then Text_Measure, returns the widest line in pixels
+0x02016048 Text_GetHeight  # (wstr, font id): Font_Get then Text_Measure, returns total height (line height font+0x11 per line)
+0x02016068 Text_Measure  # (wstr, font, &w, &h): sums glyph advances (+2) per line, icons 0xF001-0xF00A via table; max w, sum h
+0x020160ec WStr_CountLineBreaks  # (wstr): number of 0x0A / 0x0C characters (Obj0EE_Paginate)
+0x0201610c WStr_FindLineStart  # (wstr, n): index just after the n-th 0x0A/0x0C line break, -1 if fewer
+0x02016140 WChar_ToUpper  # (c): 'a'..'z' -> 'A'..'Z', else unchanged
+0x02016158 Texture_ResetAll  # Game_ChangeScene: zeroes counters 0x020ADD2C, clears both hash tables, registers default, 8 identity tex mtx
+0x020161b0 Texture_QueueUpload  # (src, vram/16, bytes, kind 0 tex/1 palette): appends a 12-byte entry to ring 0x020AE800 (0x15E), delay 1
+0x020161f8 TexMtx_AllocSlot  # sets highest free bit of mask 0x020ADEF4 (CLZ helper) but always returns 0 (slot 0); textures with flag 4
+0x02016220 TexMtx_FreeSlot  # (slot): toggles bit slot of the texture-matrix mask 0x020ADEF4
+0x02016234 TexMtx_LoadIntoDL  # (dl): G3B MtxMode 3 (texture), LoadMtx44 of matrix 0 at 0x020ADEF8, StoreMtx 0
+0x02016254 TexParams_Unpack  # (packed, out): out+0 format, +C repeat bits, +8/+4 T/S size codes, +10 width, +14 height
+0x02016288 TexHeader_PackParams  # (tex hdr): format | (flags&3)<<3 | heightcode<<5 | widthcode<<8 (u16 stored at +0x16/+6)
+0x020162b0 TexEntry_Init  # (entry, hdr): +C hdr, +16 packed params, +1A refcount 0, +14 vram 0xFFFF, +10 palette NULL
+0x020162d0 TexEntry_ClearIfUnused  # (entry): header pointer +C = NULL when refcount +1A is 0
+0x020162e0 TexEntry_GetDrawParams  # (entry, out): TexParams_Unpack, out+18 tex vram addr, +1C palette vram addr, +20 tex mtx slot
+0x02016308 TexEntry_Acquire  # (entry): refcount++, first ref allocs VRAM pool 0, Palette_Find, queues texel upload; NULL on fail
+0x020163e4 TexEntry_Release  # (entry): refcount--, at 0 releases palette, VramPool_Free pool 0, frees tex mtx slot
+0x0201644c TexEntry_SetData  # (entry, new hdr): swaps the texture data; if referenced, releases and re-acquires (reupload)
+0x02016484 TexEntry_SetMatrix  # (entry, mtx44): copies 0x40 bytes into texture matrix slot (+0x18) at 0x020ADEF8
+0x020164a4 PalEntry_Init  # (entry, palette hdr): +C hdr, +12 refcount 0, +10 vram 0xFFFF
+0x020164b4 PalEntry_ClearIfUnused  # (entry): header pointer +C = NULL when refcount +12 is 0
+0x020164c4 PalEntry_Acquire  # (entry): refcount++, first ref allocs VRAM pool 1 (hdr+4 bytes) and uploads; NULL on fail
+0x02016518 PalEntry_SetData  # (entry, new hdr): swaps the palette data; if referenced, releases and re-acquires
+0x02016548 PalEntry_Upload  # (entry): Texture_QueueUpload(hdr+8, vram, size, 1) when VRAM is allocated
+0x02016564 PalEntry_Release  # (entry): refcount--, at 0 VramPool_Free pool 1 and vram = 0xFFFF
+0x0201663c Texture_Unregister  # (hdr, scope): finds entry (scoped, then global), clears it if unused, removes from hash table
+0x02016690 Texture_IsRegistered  # (hash, scope): 1 if the texture table holds the hash (scoped or global)
+0x020166c4 Texture_ReplaceData  # (hash, scope, new hdr): TexEntry_SetData on the registered entry (animated texture frames)
+0x020166f4 Texture_ReplacePalette  # (hash, scope, palette hdr): finds the texture's palette entry, PalEntry_SetData
+0x02016750 Texture_ReplaceDataAndPalette  # (hash, scope, hdr, pal hdr): keeps old palette hash in hdr+4, then replaces both
+0x02016798 Texture_ReplaceFromBundle  # (hash, scope, bundle, index): TextureBundle_GetTexture then Texture_ReplaceData
+0x020167b4 Texture_SetMatrix  # (hash, scope, mtx44): TexEntry_SetMatrix on the registered entry
+0x020167e4 Texture_SetScroll  # (hash, scope, s, t): identity matrix with translation s<<4, t<<4 -> Texture_SetMatrix (cutscenes)
+0x020168b0 Palette_Unregister  # (hdr, scope): finds palette entry, clears it if unused, removes from palette hash table
+0x02016970 TextureBundle_Unregister  # (bundle, scope): Texture_Unregister each texture, Palette_Unregister each palette
+0x020169e0 TextureBundle_GetTexture  # (bundle, index): pointer to the index-th texture header (skips 0x14+size16*16, 4-aligned)
+0x02016a04 TextureBundle_GetSize  # (bundle): byte size of all textures and palettes (end - start)
+0x02016a4c TextureBundle_GetNameHashes  # (bundle, out): writes each texture's name hash to out, 8-byte stride (World_Init)
+0x02016ac8 Palette_Find  # (hash, scope): palette table lookup (scoped, then global) + PalEntry_Acquire
+0x02016af4 Texture_Release  # (hash, scope): texture table lookup (scoped, then global) + TexEntry_Release
+0x02016b20 Palette_Release  # (hash, scope): palette table lookup (scoped, then global) + PalEntry_Release
+0x02016b4c TextureBundle_FindPalette  # (bundle, tex hdr): palette header whose hash = hdr+4, scanned after the textures; 0 if none
+0x02016c10 Texture_GetDrawParams  # (tex, out): TexParams_Unpack(+6), out+18 tex vram (+2)<<4, out+1C palette vram (+4)<<4
+0x02016c30 Texture_SetFrame  # (tex, out, frame): shared (-2) looks up frame hash; else allocs VRAM once, uploads frame+palette
+0x02016cfc Texture_GetFrameCount  # (tex): texture count (u16 +0) of its bundle (+8)
+0x02016d44 Tex_WidthToSizeCode  # 8,16,..,1024 -> 0..7 (GX TEXSIZE_S)
+0x02016da0 Tex_HeightToSizeCode  # 8,16,..,1024 -> 0..7 (GX TEXSIZE_T)
+0x02016dfc PalTable_Insert  # (table 0x020ADD4C, entry): bucket = vfunc0(key), PalBucket_PushFront
+0x02016e1c PalTable_Remove  # (table, entry): bucket = vfunc0(key), PalBucket_Remove
+0x02016e3c PalTable_Clear  # (table): PalBucket_Clear on every bucket (count +0x84)
+0x02016e64 PalTable_Find  # (table, key lo, key hi): walks the bucket chain for a 64-bit key match, cursor at +0x88
+0x02016ebc TexTable_Insert  # (table 0x020ADDE0, entry): bucket = vfunc0(key), TexBucket_PushFront
+0x02016edc TexTable_Remove  # (table, entry): bucket = vfunc0(key), TexBucket_Remove
+0x02016efc TexTable_Clear  # (table): TexBucket_Clear on every bucket (count +0x104)
+0x02016f24 TexTable_Find  # (table, key lo, key hi): walks the bucket chain for a 64-bit key match, cursor at +0x108
+0x02016f6c TexBucket_PushFront  # (list {head, tail}, node): node->next = head (or tail = node), head = node
+0x02016f7c TexBucket_Remove  # (list, node): unlinks node from the singly linked head/tail list, node->next = 0
+0x02016fcc TexBucket_Clear  # (list): TexBucket_Remove of the head until empty
+0x02016fe4 PalBucket_PushFront  # same code as TexBucket_PushFront, palette table instance
+0x02016ff4 PalBucket_Remove  # same code as TexBucket_Remove, palette table instance
+0x02017044 PalBucket_Clear  # (list): PalBucket_Remove of the head until empty
+0x0201705c PalTable_Hash  # vtable 0x02095D38/44 slot 0: key lo & (bucket count +0x84 - 1)
+0x02017068 TexTable_Hash  # vtable 0x02095D20/2C slot 0: key lo & (bucket count +0x104 - 1)
+0x02017074 TexTable_Dtor  # global dtor registered by static init 0x0208B858 for 0x020ADDE0; calls TexTable_DtorBase
+0x02017080 TexEntry_Ctor  # (entry 0x1C): next 0, key = -2 / -1; array of 0x10E at 0x020AF868
+0x02017090 PalTable_Dtor  # global dtor registered for 0x020ADD4C; calls PalTable_DtorBase
+0x0201709c PalEntry_Ctor  # (entry 0x14): next 0, key = -2 / -1; array of 0x5A at 0x020AE0F8
+0x020170ac PalTable_Ctor  # vtable 0x02095D44, 16 buckets (PalBucket_Ctor/Dtor), count at +0x84
+0x020170e0 PalTable_DtorBase  # destroys the 16 buckets with PalBucket_Dtor
+0x020170f8 TexTable_Ctor  # vtable 0x02095D20, 32 buckets (TexBucket_Ctor/Dtor), count at +0x104
+0x0201712c TexTable_DtorBase  # destroys the 32 buckets with TexBucket_Dtor
+0x02017144 TexBucket_Ctor  # head = tail = 0
+0x0201714c TexBucket_Dtor  # TexBucket_Clear
+0x02017158 PalBucket_Ctor  # head = tail = 0
+0x02017160 PalBucket_Dtor  # PalBucket_Clear
+0x02017190 Touch_ClearListeners  # empties the four touch-handler lists at 0x020B1610/20/30/40 (MenuScene dtor)
+0x020172c0 Touch_GetDelta  # (&dx, &dy): movement since last sample (+14-+C, +18-+10) while held and not just touched; 1 then
+0x02008cec PathAngleCamera_Update  # vtable 0x020933BC slot 1 (ctor 0x02008CBC, angle mode): path +0x90 at +0xC4; +0xC4 += speed +0xC8
+0x02008d20 PathAngleCamera_Dtor  # vtable 0x020933BC slot 2: path-camera base dtor 0x02008C54
+0x02008d2c PathAngleCamera_DeletingDtor  # vtable 0x020933BC slot 3
+0x02008d40 PathLookAtCamera_Ctor  # vtable 0x020933D4; path camera base 0x02008BCC + object to look at (+0xCC, last arg); RaceIntro_Update
+0x02008d60 PathLookAtCamera_Update  # eye moves along path +0x90 (progress +0xC4 += +0xC8); look-at target = position of object +0xCC
+0x02008da0 PathLookAtCamera_Dtor  # vtable 0x020933D4 slot 2
+0x02008dac PathLookAtCamera_DeletingDtor  # vtable 0x020933D4 slot 3
+0x02008e98 FixedCamera_Ctor  # (this, eye x,y,z, target x,y,z): camera base 0x02008290, vtable 0x02093404, default look-at mode
+0x02008dc0 DualPathCamera_Ctor  # vtable 0x020933EC; eye path +0x90, second path +0xCC for the target (progress +0x100, speed +0x104)
+0x02008e20 DualPathCamera_Update  # eye from path +0x90, target (+0x1C) from path +0xCC; both progresses advance by their speeds
+0x02008e68 DualPathCamera_Dtor  # frees the target path (+0xCC) then path-camera base dtor
+0x02008e7c DualPathCamera_DeletingDtor  # vtable 0x020933EC slot 3
+0x02008ec4 FixedCamera_Update  # vtable 0x02093404 slot 1: empty
+0x02008ec8 FixedCamera_Dtor  # vtable 0x02093404 slot 2: empty
+0x02008ecc FixedCamera_DeletingDtor  # vtable 0x02093404 slot 3
+0x02008ed8 PlacedCamera_Ctor  # (this, id, placements): placement type 0x24 with +0x14 == id: eye +8..+0x10, angles +0x18..+0x20; angle mode
+0x02008f2c PlacedCamera_Update  # vtable 0x0209341C slot 1: empty
+0x02008f30 PlacedCamera_Dtor  # vtable 0x0209341C slot 2: empty
+0x02008f34 PlacedCamera_DeletingDtor  # vtable 0x0209341C slot 3
+0x02008f40 PlacedLookAtCamera_Ctor  # (this, id, placements, object): eye from type-0x24 placement with id; looks at object (+0x90)
+0x02008f9c PlacedLookAtCamera_Update  # target (+0x1C..+0x24) = position of object +0x90
+0x02008fb4 PlacedLookAtCamera_Dtor  # vtable 0x02093434 slot 2: empty
+0x02008fb8 PlacedLookAtCamera_DeletingDtor  # vtable 0x02093434 slot 3
+0x02008fc4 FixedLookAtCamera_Ctor  # (this, object, eye x,y,z): vtable 0x0209344C; looks at object (+0x90)
+0x02009000 FixedLookAtCamera_Update  # target (+0x1C..+0x24) = position of object +0x90
+0x02009018 FixedLookAtCamera_Dtor  # vtable 0x0209344C slot 2: empty
+0x0200901c FixedLookAtCamera_DeletingDtor  # vtable 0x0209344C slot 3
+0x02009028 HovercraftCamera_Ctor  # (this, racer): follow-camera base 0x020488E0, vtable 0x02093464, racer +0x108; from Obj0F8_Vfunc58
+0x02009080 HovercraftCamera_UpdateAngles  # slot 0x10: lerps yaw +0x94 to racer heading/velocity, distance +0x98, pitch +0x90
+0x02009294 HovercraftCamera_ApplyAngles  # slot 0x14: view angles +0x1C/+0x20/+0x24 = pitch +0x90, yaw (+0x94 or atan2), +0x98
+0x020092e0 HovercraftCamera_GetRacer  # slot 0: returns +0x108
+0x020092e8 HovercraftCamera_Dtor  # follow-camera base dtor 0x020489CC
+0x020092f4 HovercraftCamera_DeletingDtor  # vtable 0x02093464 slot 3
+0x02009320 Net_GetSessionType  # session ? slot 0x00 : 0 (1 local, 2 MBP, 3 data transfer, 4 Wi-Fi)
+0x0200933c Net_Shutdown  # session slot 0x04 (local: state 0xA; Wi-Fi: frees buffers, Net_SetSession(0)); RootScene dtors
+0x02009350 Net_Update  # session slot 0x08 (per-frame state machine); RootScene_Update, RaceSync_Update, Game_Init
+0x02009364 Net_UpdateOnStack  # runs Net_Update with sp switched to r0; FrontEndPage_Update
+0x02009374 Net_Reset  # session slot 0x0C (local: state 3 + clear player mask; Wi-Fi: close all, state 4)
+0x02009388 Net_IsIdle  # connected ? slot 0x14 : 0 (local state 2 after power-on, Wi-Fi state 4)
+0x020093a8 Net_IsHost  # connected ? slot 0x18 : 0 (local WM state 6 = parent started via slot 0x4C; Wi-Fi state 6)
+0x020093c8 Net_IsClient  # connected ? slot 0x1C : 0 (local state 7 = joined a parent via slot 0x60; Wi-Fi: lowest aid != own)
+0x020093e8 Net_GetPlayerMask  # session slot 0x24: bitmap of connected players (the real mask getter)
+0x020093fc Net_MaskHasAllPlayers  # (mask): (connected mask & mask) == connected mask
+0x02009498 Net_SetLocalPlayerName  # WStr_Copy(src, 0x027E0084); WifiUserNameState_Update, MultiplayerMenuScene_Ctor
+0x020094a8 Net_GetLocalPlayerName  # WStr_Copy(0x027E0084, dst); WifiSession_InitDWC, MpHostPage_Update
+0x020094e4 Net_Send  # session slot 0x3C (mask, data, size, x): Wi-Fi sends to mask & connected minus self; local WMi_SetMPData
+0x02009508 Net_SetSendCallback  # session slot 0x40; LinkManager passes 0x0200D5C0
+0x0200951c Net_SetRecvCallback  # session slot 0x44: callback(aid, data, size) on port receive; LinkManager passes 0x0200D4F8
+0x02009530 Net_SetDisconnectCallback  # session slot 0x48: callback(aid) on WM disconnect code 9; LinkManager passes 0x0200D624
+0x02009544 Net_StartHost  # session slot 0x4C (local: start WM parent, state 6; Wi-Fi: copies match settings); MpHostPage
+0x02009558 Net_CloseEntry  # session slot 0x50 (local: WM_SetEntry(.., 0) = stop accepting players; Wi-Fi: locks the match)
+0x0200956c Net_GetFoundHostCount  # session slot 0x54: number of hosts found (local 0x020A2C20; Wi-Fi: matching servers)
+0x02009580 Net_GetFoundHost  # session slot 0x58 (index): found host record (local WMBssDesc 0x020A2240 + 0xC0*i)
+0x02009594 Net_IsDifferentHost  # session slot 0x5C (a, b): local compares 12 bytes at +4, Wi-Fi the u16 at +0x36
+0x020095ac Net_JoinHost  # session slot 0x60 (host): local copies the WMBssDesc and enters state 7 (child)
+0x020095c0 Net_IsHostJoinable  # session slot 0x64 (host): local checks game info (length 0x2C, ggid), Wi-Fi +0x76 == 0; probably
+0x020095d4 Net_GetLinkLevel  # connected ? slot 0x68 : 0 (local WM_GetLinkLevel); RaceSync_Update signal-strength sprite
+0x020095f4 DataTransfer_Begin  # saves the session (0x0209E354), switches to 0x0209E2D8, WM port 10 callback, 0x2000 buffer
+0x02009670 DataTransfer_Ctor  # NetSession_Ctor + vtable 0x02093484 (overrides slots 0/4/8); state 0x0209E2DC = 0
+0x02009690 DataTransfer_GetType  # session slot 0: returns 3
+0x02009694 DataTransfer_Shutdown  # slot 0x04: clears port 10 callback, restores the saved session, frees buffer
+0x020096e0 DataTransfer_IsBusy  # state (0x0209E2DC) in 2..4
+0x020096f8 DataTransfer_GetTotalSize  # 0x0209E2EC
+0x02009704 DataTransfer_GetBytesDone  # 0x0209E2F0
+0x02009710 DataTransfer_GetDoneCount  # 0x0209E2F8: incremented each time a transfer completes
+0x0200971c DataTransfer_ResetDoneCount  # 0x0209E2F8 = 0
+0x02009728 DataTransfer_Start  # (data, size, type): only idle (state 1) with players; state 2; DataBrowser_Update
+0x02009760 DataTransfer_Update  # slot 0x08: NetSession update, handshake (header {flag,type,size}), 0x1E0-byte chunks, done cb
+0x020098c0 DataTransfer_OnPortCallback  # WM port 10: disconnect clears ack bit; receives headers / appends chunks
+0x020099c4 DataTransfer_OnSendDone  # WMi_SetMPData callback: in-flight count--, host sends the next chunk
+0x02009a38 DataTransfer_SetDoneCallback  # (type, fn): table 0x0209E304[type], called (type, size, data) when complete
+0x02009a44 DataTransfer_SetAllocCallback  # (type, fn): table 0x0209E32C[type], receiver gets its buffer for the size
+0x02009a50 DataTransfer_SetError  # state 5
+0x02009a5c DataTransfer_SetState  # state 0x0209E2DC = r0, changed flag 0x0209E2E0 = 1
+0x02009a6c DataTransfer_SendPacket  # (data, size): copy to 16x0x200 ring buffer, WMi_SetMPData port 10 to all players
+0x02009adc Wifi_RunDWCInit  # DWC_Init on a temporary 0x700-byte work buffer; ORs the result into 0x020A0BE0+0x40
+0x02009b04 WifiSession_Start  # heap 0x57800, DWC alloc callbacks, Net_SetSession(0x0209E360), 7 buffers; WifiStartState
+0x02009b74 Wifi_GetDWCInitResult  # 0x020A0BE0+0x40; WifiTopMenuState_Update
+0x02009b80 Wifi_ClearDWCInitResult  # 0x020A0BE0+0x40 = 0; WifiSetupUtilityState_Update
+0x02009ba0 WifiSession_GetType  # vtable 0x020934F8 slot 0: returns 4
+0x0200d358 LinkManager_BeginSync  # (link, value): +0x4534 = sync value, clears ack mask +0x452E and wait flag +0x452C
+0x0200d36c LinkManager_SendSyncReady  # sets wait flag +0x452C, own bit in +0x452E; sends msg 6 (id, value) to host / to all
+0x0200d420 LinkManager_IsSyncDone  # (link, flag): 1 once every connected player acked the +0x4534 value; resets wait state
+0x0200d4f8 LinkManager_OnPacketReceived  # net callback (src id, data, size): splits by msg-type size table 0x020937C8 into +0xC queue
+0x0200d5c0 LinkManager_OnSendDone  # net callback: clears pending flags (+0x22/+0x23) of the +0x21C4 outgoing messages
+0x0200d624 LinkManager_OnPlayerLeft  # net callback (player): queues a local msg type 3 (handled by Callback3 -> Net_RemovePlayer)
+0x0200d7ec LinkManager_RequestClockSync  # +0x4518 = 1 (child then sends msg 5 with 0x027E0BAC), +0x4510 = 0
+0x0200d8c0 AssetDeps_Dtor  # vtable 0x02093800, deletes the two ID lists +4/+8 (RootScene dtors)
+0x0200dda4 AssetSet_GetProgress  # returns +0x20 (fx 0..1.0 written by AssetSet_ReadAll/Decompress)
+0x0200dde4 AssetSet_ReleaseBuffer  # frees +4 if the set owns it (+0x2C bit 0), clears the entry count +0
+0x0200de04 AssetSet_SetBufferFlag  # (set, on): sets/clears heap block flag 2 of the +4 buffer (0x0201FD94/0x0201FDB4)
+0x0200dee8 Game_InitFileSystem  # FS_Init(-1); called by Game_Init
+0x0200e04c LevelAssets_GetProgress  # AssetSet_GetProgress on the level set 0x020A2DC0 (RootScene loading bar)
+0x0200e05c LevelAssets_SetHeap  # stores the heap used for level assets at 0x020A2DBC
+0x0200e080 LevelAssets_Unload  # clears the buffer flag, releases the level set buffer, frees the asset cache (Game_ChangeScene)
+0x0200e0d4 AssetShare_Send  # (block 0-3): sends level/ALWAYS_LOADED set header or data via func_02009728 (multiplayer)
+0x0200e128 AssetShare_OnReceived  # net receive-done callback (block, .., ptr): block 0 clears set flag bit 2, block 2 sets buffer
+0x0200e15c AssetShare_GetRecvBuffer  # net callback (block): destination of each shared asset block (allocs level data buffer)
+0x0200e1a8 AssetCache_Reset  # count at 0x020AD620 = 0
+0x0200e1b4 AssetCache_Free  # frees the asset cache table (0x020AD620+4)
+0x0200e1d8 AssetCache_Init  # (heap): allocs the 15-entry key/data table, clears keys to -1
+0x0200e210 AssetCache_Add  # (kind, index, id): loads (func_02003D64) or reuses an asset keyed kind<<16|index
+0x0200e2b0 AssetCache_Finish  # (heap): sorts the 15 entries, shrinks the buffer to its used size (or frees if empty)
+0x0200e2f0 AssetCache_Find  # (id) -> data, BSearch32 over the ids; last fallback of Asset_Get
+0x0200e5d4 Object_MatrixFromDirection  # (obj, dir, mtx): orientation matrix from dir (func_02010AA0), rows scaled by +0x2C/30/34
+0x0200e668 Object_Vfunc14  # base vtable slot 0x14, empty; collider slot 3 calls it on the owner
+0x0200e66c Object_Vfunc10  # base vtable slot 0x10, empty; collider slot 4 calls it (owner, collider, other)
+0x0200e670 Object_InitCollider  # (obj, collider, a, b): collider +0x40 owner, +0x2C type, +0x30 a, +0x3C b, centred on obj pos
+0x0200e68c Object_InitCollider2  # as Object_InitCollider but owner at +0x44 and a 5th arg at +0x40
+0x0200e6ac Object_Vfunc18  # base vtable slot 0x18, empty
+0x0200e6b0 Object_HandleMessage  # base vtable slot 0x1C (link message), empty; overrides call it for unknown msg types
+0x0200e824 PlacementEntry_IsVisible  # spawned object: Object_IsVisible; else radius (rec+4) at rec+8..+10 via func_0205D87C
+0x0200e854 PlacementList_Ctor  # zeroes header and the three entry lists (+0x1C, +0x28, +0x34)
+0x0200e874 PlacementList_Dtor  # deletes the entry array +0xC, clears the three entry lists
+0x0200e970 PlacementList_SpawnVisible  # (list, manager): entries of waiting list +0x28 now visible -> spawned, to active list +0x1C
+0x0200e9b0 PlacementList_DespawnHidden  # entries of active list +0x1C no longer visible -> despawned, back to +0x28
+0x0200e9ec PlacementList_SpawnGroup  # (list, manager, group): spawns visible entries of list +0x34 with rec+6 == group
+0x0200eb04 PlacementList_OnObjectRemoved  # (list, obj): handle >= 0x100 -> clears that entry's object, unlinks it from +0x1C
+0x0200eb54 PlacementEntryList_Append  # (list, entry): doubly linked (entry +0 prev, +4 next), count +8
+0x0200eb70 PlacementEntryList_Remove  # (list, entry)
+0x0200ebb4 PlacementEntryList_Clear  # removes every entry
+0x0200ec1c ModelObject_DtorBase  # non-virtual copy of ModelObject_Dtor for subclasses (Obj093, BubbleTrap, Obj068 ...)
+0x0200ed20 ObjectManager_Ctor  # clears list head/tail/count and byte +0x34; paired with ObjectManager_Dtor in the same owners
+0x0200ed44 Game_ClearGlobalHashTable  # HashTable_Clear on the global table 0x020AD644 (Game_ChangeScene)
+0x0200f098 ObjList_InsertBefore  # (list, obj, before): prepends when before is NULL or first; used by ObjectManager_Add
+0x0200f120 HashTable_CallClear  # tail-jumps to HashTable_Clear
+0x0200f128 HashTable_Insert  # (table, node): bucket = vfunc 0 hash of the 64-bit key at node+4, pushed to its front
+0x0200f148 HashTable_Clear  # clears every bucket (count +0x204)
+0x0200f170 HashTable_Find  # (table, key lo, key hi) -> node or 0; iterator kept at +0x208
+0x0200f1b8 HashBucket_PushFront  # singly linked list (head, tail)
+0x0200f1c8 HashBucket_Remove  # (bucket, node)
+0x0200f218 HashBucket_Clear
+0x0200f24c HashTable_Hash  # vtable 0x020938F8 slot 0: key & (bucket count - 1)
+0x0200f258 HashTable_StaticDtor  # destructor registered for the global table 0x020AD644 by 0x0208B838
+0x0200f264 HashTable_Ctor  # vtable 0x020938F8, 64 buckets of 8 bytes at +4 (HudManager +0xB0, global 0x020AD644)
+0x0200f298 HashTable_Dtor  # destroys the bucket array (HudManager_Dtor)
+0x0200f2b0 HashBucket_Ctor
+0x0200f2b8 HashBucket_Dtor
+0x0200f580 TriggerVolume_Ctor  # TriggerObject +0x194: base func_020181B0, vtable 0x02093990, owner +0x1C = 0
+0x0200f598 TriggerVolume_NotifyOwner  # vtable 0x02093990 slot 1: owner (+0x1C) vfunc 0x44
+0x0200f810 TriggerObject_UpdateVisibility  # (obj, force): viewer within +0x1F0, vfunc 0x40, line of sight -> vfunc 0x48(result)
+0x0200f9c0 TriggerObject_SetLineFilter  # +0x218 = filter callback passed to World_IsLineClearFiltered
+0x0200f9c8 TriggerObject_CreateSprite  # SpriteList_AddAt sprite 0x881/0x882 at screen pos +0x200/+0x204 -> +0x184
+0x0200f9fc TriggerObject_DestroySprite  # sprite +0x184 vfunc 0x10, cleared
+0x0200fa1c TriggerObject_UpdateSprite  # moves sprite +0x184 to screen pos +0x200/+0x204
+0x0200fab8 SimpleTrigger_Draw  # +0x48 vtable slot 3, forwards to DrawObject_Draw (DrawObject draw)
+0x0200fac0 thunk_SimpleTrigger_Draw  # this -= 0x48, SimpleTrigger_Draw
+0x0200fc7c AABB_ToOriginSize  # (aabb, out): out = {min, max - min}
+0x0200fc9c BoxCorners_ToAABB  # (corners[8], out): min = corner 0, max = corner 6
+0x0200fcb8 Box_GetCorners  # (origin+size box, out[8] vectors)
+0x0200fd50 AABB_GetCorners  # (aabb, out[8])
+0x0200fd68 AABB_FromPoints  # (points, count, out): min/max over the points (VEC_MinMax)
+0x0200fdbc Points_GetBoundingCorners  # (points, count, out[8]): AABB_FromPoints then AABB_GetCorners
+0x0200fdd4 AABB_Overlaps  # (a, b) -> 1 if the boxes intersect on all three axes
+0x0200fe14 AABB_ContainsPointXZ  # (aabb, point): x and z inside
+0x0200fe3c BoxCorners_Transform  # (in[8], out[8], mtx): MTX_MultVec43 each
+0x0200fe5c BoxCorners_TransformAxisAligned  # transformed corners -> corners of their AABB
+0x0200fe78 AABB_Transform  # (aabb, out, mtx): AABB of the transformed box
+0x0200fe9c AABB_Union  # (a, b, out)
+0x0200ff1c Math_SnapToEnds  # ARM (x, margin, lo, hi): x < lo+margin -> lo, x > hi-margin -> hi
+0x02006e68 SegmentBounds_DtorBase  # empty (bx lr); non-virtual base dtor called by both WaterSegmentBounds destructors
+0x02006e6c SkyDome_Ctor  # (this, model asset id): vtable 0x020932AC, flags +0x26 |= 4, ModelInstance +0x28; probably sky
+0x02006e9c SkyDome_Dtor  # restores vtable 0x020932AC, ModelInstance_Release(+0x28); called by World_Dtor
+0x02006eb4 SkyDome_Draw  # vtable 0x020932AC slot 0: scale 400.0, translated to view x/z, cached DL (slot +0x24), queued
+0x02006f2c SkyDome_GetSegments  # vtable 0x020932AC slot 1: returns 0 (no world segments, unlike SegmentBounds_GetSegments)
+0x02006f30 World_Ctor  # (this, bounds list, world asset, sky model id, water params): forwards to World_Load, returns this
+0x02006f40 World_Load  # World_Init, +8 segment count, +0xC bounds per segment, SkyDome +0x10 if id > 0 (layer 1), list +0x14
+0x02006f98 World_Dtor  # removes/deletes each segment's bounds, +0xC array, SkyDome +0x10; from the scene destructors
+0x02006ff4 World_SetSegmentBounds  # (world, i, bounds): removes and deletes the old +0xC[i] entry, stores and adds the new (layer 2)
+0x02007034 World_CreateSegmentBounds  # per segment: WaterSegmentBounds (0x38) if segment w0 bit 0x80, else SegmentBounds (0x30); +0xA water
+0x020070fc Fog_Apply  # (unused, fog def): G3X_SetFogTable, FOG_COLOR 0x04000358 = u16 +0x22 | alpha 31, G3X_SetFog offset +0x20
+0x02007128 World_LerpSurfaceShade  # (world, surface flags, shade, factor, speed): shade -> factor^n (n = flag bits 0x10/0x20/0x40)
+0x02007170 World_GetWaterHeight  # (world, x, z, default, max): wave height of the segments under 4 corners 1.2 apart, bilinear
+0x0200730c WaterSegmentBounds_Ctor  # (this, world, seg, params): vtable 0x020932D8, WaterPatch per face range with flag 0x80; box +1.2
+0x020073f4 WaterSegmentBounds_Draw  # vtable 0x020932D8 slot 0: SegmentBounds_Draw, then WaterPatch_Draw for each patch (+0x30, +0x34)
+0x02007438 WaterSegmentBounds_Dtor  # vtable 0x020932D8 slot 2: destroys the 0x28-byte WaterPatch array +0x30, SegmentBounds_DtorBase
+0x02007464 WaterSegmentBounds_DeletingDtor  # slot 3: same as WaterSegmentBounds_Dtor plus operator_delete
+0x02007494 WaterSegmentBounds_GetWaveHeight  # slot 4 (x, z, out): x/64, z/64, WaterPatch_SampleHeight per patch; 1 if one hits
+0x020074e8 WaterPatch_Ctor  # empty; passed as both constructor and destructor of the 0x28-byte WaterPatch array
+0x020074ec WaterPatch_Init  # (patch, world, range, seg, params): +0xC range, base height, wave sim +4 (func_0201ef5c), bounds
+0x02007528 WaterPatch_ScaleBaseHeight  # +0x14 = FX_Div(+0x14, params(+8)->+0x30)
+0x0200753c WaterPatch_ComputeBaseHeight  # (patch, seg): y of the range's first face vertex + segment +0x34, times 64 -> +0x14
+0x020076c4 WaterPatch_SampleHeight  # (patch, x, z, out): if x,z in the rect +0x10, wave sim sample (cells 1/0x35555) + base, scaled
+0x020077b4 World_GetTextureFlagPtr  # (world data, i): data + [+8] + i*2 -> u16 texture flags; from CollisionResult_GetTextureFlags
+0x020077c0 World_GetPoint  # (world data, i): data + [+0x28] + i*0xC, a vec3 entry (ov00 reads it as a position)
+0x020077cc CameraDirector_Ctor  # camera +0 = null, lock byte +0x58 = 0, transition pmf +0x5C = null (0x0209313C); scene ctors
+0x020077e8 CameraDirector_Dtor  # CameraDirector_DeleteCamera; scene destructors
+0x020077f4 CameraDirector_GetCameraTarget  # current camera's slot 0 (tracked object) or 0; Racer_Teleport compares it with the racer
+0x02007808 Camera_GetTarget  # vtable 0x0209333C slot 0 (shared by most cameras): returns 0
+0x0200780c CameraDirector_DeleteCamera  # unless locked (+0x58): CameraDirector_DestroyCamera(this, current camera)
+0x02007820 CameraDirector_DestroyCamera  # (dir, cam): unless locked, clears +0 if it is cam, deletes cam (vfunc 0xC)
+0x02007844 Camera_DeletingDtor  # vtable 0x0209333C slot 3: operator_delete
+0x02007850 CameraDirector_SetCamera  # (dir, cam, mode 0-5, step, flags): starts the transition, deletes old cam unless flag 8
+0x02007984 CameraDirector_Update  # (dir, &x, &y, &z, mtx out): camera Update (slot 1), transition, Camera_BuildMatrix, copies view
+0x02007a5c CameraDirector_UpdateCamera  # (dir, cam): cam slot 1 (Update) then Camera_BuildMatrix with its own eye/target
+0x02007a74 CameraDirector_BeginTransition  # (dir, new cam): start eye +8 / target +0x14 from blend or old cam, converts look-at/angles
+0x02007bf0 CameraDirector_GetTransitionFunc  # (out pmf, dir, mode): 1 linear, 2 ease-out, 3 orbit, 4 approach, 5 accelerate; else null
+0x02007c68 CameraDirector_TransitionLinear  # VEC_Lerp eye/target start -> camera by t +0x20 (+= step +0x24); angles by LerpAngle; ends > 1.0
+0x02007d74 CameraDirector_TransitionEaseOut  # same as the linear one with t replaced by sin(t * 90 deg) (table 0x0208DE00)
+0x02007e94 CameraDirector_TransitionOrbit  # eased; lerps height, yaw (+0x4C -> +0x50) and distance (+0x40 -> +0x44) around the target
+0x0200808c CameraDirector_TransitionApproach  # Math_LerpToward eye +0x40 / target +0x4C at rate +0x24; ends when both reach the camera
+0x0200819c CameraDirector_TransitionAccelerate  # like Approach but the rate +0x20 grows by +0x24 per frame; ends once it passes 0.5
+0x02008290 Camera_Ctor  # vtable 0x0209333C: eye +0x10, target +0x1C, up +0x28 = (0,1,0), axes +0x70.., look-at pmf +0x88
+0x020082dc Camera_SetMatrixMode  # (cam, mode): pmf +0x88 = 0 Camera_LookAt (eye/target), 1 Camera_BuildFromAngles (eye/angles)
+0x0200830c Camera_BuildMatrix  # (cam, eye, target): calls the pmf at +0x88 (null args = own +0x10 / +0x1C)
+0x0200832c Camera_GetViewMatrix  # (cam, out): Camera_BuildMatrix then copies the 0x30-byte matrix +0x34; CutsceneScene_LoadWorld
+0x02008348 Camera_LookAt  # (cam, eye, target): forward +0x64, right +0x70, up +0x7C (cross products) -> view matrix +0x34
+0x02008460 Camera_BuildFromAngles  # (cam, eye, angles): Mtx_FromRotationPreTranslate(+0x34, -angles, -eye)
+0x020084a8 Camera_GetEyeAndTarget  # (cam, eye out, target out): +0x10; target +0x1C in look-at mode, else eye - matrix z axis
+0x0200851c Camera_GetAngles  # (cam, out): +0x1C in angle mode, else pitch/yaw from the matrix with FX_Atan2
+0x020085e8 Camera_Dtor  # vtable 0x0209333C slot 2: empty
+0x020085ec KeyRecorder_Ctor  # 0x18 bytes: buffer +0, size +4, write +8, read +0xC, run counter +0x10 = 0, bit +0x14 = 0xFF
+0x02008600 KeyRecorder_SetBuffer  # (rec, buffer, size): resets write/read positions and the run counter
+0x02008610 KeyRecorder_SetSingleFrameBit  # (rec, bit): +0x14; a value with this bit set has no count byte (run of 1)
+0x02008614 KeyRecorder_Rewind  # read position +0xC = 0, run counter +0x10 = 0
+0x0200861c KeyRecorder_Clear  # write position +8 = 0, MI_CpuFill8(buffer, 0, size)
+0x0200862c KeyRecorder_Record  # (rec, byte): run-length (value, count <= 0xFF) pairs; 0 when under 4 bytes are left
+0x020086a4 KeyRecorder_Play  # returns the byte of the current run, advancing to the next pair when the count is used up
+0x0200871c CarCamera_Ctor  # (this, racer): base ctor func_020488E0, vtable 0x02093354, angle mode, racer +0x108; Obj0F7_Vfunc58
+0x02008780 CarCamera_UpdateAngles  # vtable 0x02093354 slot 4: pitch +0x90, yaw +0x94, +0x98 from racer state -> angles +0x1C..+0x24
+0x02008944 CarCamera_GetTarget  # vtable 0x02093354 slot 0: returns the racer +0x108
+0x0200894c CarCamera_Vfunc14  # vtable 0x02093354 slot 5: empty
+0x02008950 CarCamera_Dtor  # slot 2: base destructor func_020489CC
+0x0200895c CarCamera_DeletingDtor  # slot 3: func_020489CC + operator_delete
+0x02008970 OrbitCamera_Ctor  # (this, obj, dist, yaw, pitch, s16 yaw step, world): vtable 0x02093374, target = obj position
+0x020089e8 OrbitCamera_Update  # slot 1: target = obj pos, yaw +0xA0 += +0xA4, eye on the sphere; 0.2 sphere sweep pulls it in
+0x02008b2c OrbitCamera_Dtor  # vtable 0x02093374 slot 2: empty
+0x02008b30 OrbitCamera_DeletingDtor  # slot 3: operator_delete
+0x02008b3c PathLookCamera_Ctor  # PathCamera_Ctor, vtable 0x0209338C; from ov00
+0x02008b54 PathLookCamera_Update  # slot 1: eye = path point at progress +0xC4 (func_0201e3fc), target = eye - axis +0xE4; += speed
+0x02008bac PathLookCamera_Dtor  # PathCamera_DtorBase
+0x02008bb8 PathLookCamera_DeletingDtor  # PathCamera_DtorBase + operator_delete
+0x02008bcc PathCamera_Ctor  # (this, a, b, speed, e): Camera_Ctor, vtable 0x020933A4, path +0x90 from placements, +0xC4 0, +0xC8 speed
+0x02008c0c PathCamera_Dtor  # vtable 0x020933A4 slot 2: frees the path +0x90
+0x02008c2c PathCamera_DeletingDtor  # slot 3: frees the path +0x90, operator_delete
+0x02008c54 PathCamera_DtorBase  # non-virtual copy of PathCamera_Dtor called by the subclass destructors
+0x02008c74 PathCamera_GetProgress  # +0xC4 / path length (last entry of the +0xA0 table), 1.0 at the end
+0x02008c9c PathCamera_SetProgress  # (cam, t): +0xC4 = t * path length
+0x02008cbc PathAngleCamera_Ctor  # PathCamera_Ctor, vtable 0x020933BC, angle mode with angles 0; from ov00
+0x02008ce4 PathAngleCamera_SetAngles  # (cam, x, y, z): rotation angles +0x1C/+0x20/+0x24
+0x02017354 Touch_AddTapArea  # (area): TapAreaList_PushFront on list 0x020B1610 (rect areas: MenuWidget, SharePlayerEntry)
+0x02017364 Touch_HasTapArea  # (area): TapAreaList_Contains on list 0x020B1610
+0x02017374 Touch_AddTopArea  # (area): TopAreaList_PushFront on list 0x020B1620 (circle areas: TriggerObject, Obj03F)
+0x02017384 Touch_RemoveTapArea  # (area): TapAreaList_Remove on list 0x020B1610
+0x02017394 Touch_RemoveTopArea  # (area): TopAreaList_Remove on list 0x020B1620
+0x020173a4 Touch_FirstDragHit  # first area of list 0x020B1630 whose HitTest(prev xy, cur xy) passes; iterator +0x4C
+0x020173ec Touch_NextDragHit  # continues from iterator 0x020B163C (re-tests the current area, does not advance first)
+0x02017434 Touch_FirstTapHit  # first area of list 0x020B1610 hit by the touch (vtable slot 0 HitTest); iterator +0x2C
+0x0201747c Touch_NextTapHit  # advances iterator 0x020B161C to the next hit area of list 0x020B1610
+0x020174d0 Touch_IsTapAreaHit  # (area) -> 1 if area is among Touch_FirstTapHit/NextTapHit results
+0x020174f0 Touch_FindTopHit  # hit area of list 0x020B1620 with the lowest depth (+0x28); used on touch-down
+0x02017548 TouchArea_SetCoords  # base vtable slot 1: +0x0C,+0x10,+0x14,+0x18 = (x0, y0, x1, y1 short)
+0x02017560 TouchArea_SetMessage  # (area, bus, msg): +8 = message bus (0x027E0BE8), +4 = message sent when touched
+0x02017568 TouchArea_Fire  # if +8 bus and +4 msg are set: MessageBus_Broadcast(bus, msg); called by Touch_Update on hits
+0x02017580 TouchLine_SetCoords  # vtable 0x02095D60 slot 1: TouchArea_SetCoords + clears cached-normal flag +0x2C
+0x0201759c TouchLine_HitTest  # vtable 0x02095D60 slot 0: stroke prev->cur crosses segment (+0xC,+0x10)-(+0x14,+0x18)
+0x02017660 TouchRect_Ctor  # vtable 0x02095D70 (base 0x02095D80); list links +0x1C/+0x20 = 0
+0x02017678 TouchRect_SetRect  # (rect, left, top, right, bottom) -> +0x0C/+0x10/+0x14/+0x18
+0x02017684 TouchRect_HitTest  # vtable 0x02095D70 slot 0: current point (arg 3, 4) inside [+0xC..+0x14]x[+0x10..+0x18]
+0x020176b4 TouchCircle_Ctor  # vtable 0x02095D50 (base 0x02095D80); list links +0x1C/+0x20 = 0
+0x020176cc TouchCircle_Set  # (circle, cx, cy, radius, depth): +0x0C/+0x10 centre, +0x24 radius^2, +0x28 depth
+0x020176dc TouchCircle_HitTest  # vtable 0x02095D50 slot 0: (cur - centre)^2 < +0x24
+0x02017710 TouchList50_Remove  # unlink node (links +0/+4) from list 0x020B1640 type (head, tail, short count +8)
+0x02017754 TouchList50_Clear  # TouchList50_Remove the head until empty
+0x0201776c DragAreaList_Remove  # unlink area (links +0x1C/+0x20) from list (head, tail, count +8); list 0x020B1630
+0x020177b0 DragAreaList_Clear  # DragAreaList_Remove the head until empty
+0x020177c8 TopAreaList_PushFront  # link area (+0x1C prev/+0x20 next) at head, count +8 ++; list 0x020B1620
+0x020177e4 TopAreaList_Remove  # unlink area (links +0x1C/+0x20), count--; list 0x020B1620
+0x02017828 TopAreaList_Clear  # TopAreaList_Remove the head until empty
+0x02017840 TapAreaList_PushFront  # link area (+0x1C prev/+0x20 next) at head, count +8 ++; list 0x020B1610
+0x0201785c TapAreaList_Contains  # walks +0x20 links; list 0x020B1610
+0x02017874 TapAreaList_Remove  # unlink area (links +0x1C/+0x20), count--; list 0x020B1610
+0x020178b8 TapAreaList_Clear  # TapAreaList_Remove the head until empty
+0x020178d0 TouchAreaLists_Dtor  # static object 0x020B15FC dtor (registered by 0x0208B8E4): clears the 4 lists +0x14..+0x44
+0x02017928 VramAllocator_Dtor  # vtable 0x02095D90 slot 0x10: frees bitmap +0x0C
+0x02017948 VramAllocator_DeletingDtor  # vtable 0x02095D90 slot 0x14: frees bitmap +0x0C, operator_delete
+0x0201796c VramAllocator_Reset  # vtable 0x02095D90 slot 0: clears the block bitmap +0x0C (+8 blocks)
+0x02017984 VramAllocator_SizeToBlocks  # (alloc, bytes) -> ceil(bytes >> +4 granularity shift)
+0x02017998 VramAllocator_BitmapWords  # (alloc, bits) -> ceil(bits / 32)
+0x020179a4 VramAllocator_MarkBlocks  # (alloc, first, count, used): sets or clears bits in bitmap +0x0C
+0x02017a00 VramAllocator_FindFreeInWindow  # (alloc, blocks, alignShift, index): free run in window index -> block or -1
+0x02017a34 VramAllocator_AllocAligned  # vtable slot 8: (size, alignShift) tries each 1<<align window -> byte offset or -1
+0x02017a8c VramAllocator_Alloc  # vtable slot 4: (size) first free run (func_0201a880), marks used -> byte offset or -1
+0x02017abc VramAllocator_Free  # vtable slot 0xC: (offset, size) clears the blocks' bits
+0x02017adc VramAllocatorBase_DeletingDtor  # abstract base vtable 0x02095DB0 slot 0x14: operator_delete
+0x02017ae8 VramAllocatorBase_Dtor  # abstract base vtable 0x02095DB0 slot 0x10: empty
+0x02017b14 Vram_ResetAndClear  # Vram_ResetBanks, zero all LCDC VRAM (0x06800000, 0xA4000), OAM = 0xC0, palettes = 0
+0x02017c74 Vram_SetupLayout  # (preset 1-3): fixed Vram_AssignBanks + VramPool_Init sets per pool; scene setup
+0x02017ed0 MessageBus_Query  # (bus, msg): first listener matching msg -> its vtable slot 0 result, else 0
+0x02017f20 MessageBus_Broadcast  # (bus, msg): vtable slot 4 (OnMessage) of every listener matching msg
+0x02017f54 MessageBus_AddListener  # (bus, listener): bucket key +0x14/+0x18 = listener key id (+0xC); insert if new
+0x02017f74 MessageBus_RemoveListener  # (bus, listener): unlink from its bucket if present
+0x02017f8c MessageBus_InsertListener  # hash (vtable slot 0) of key +0x14 -> bucket +4+8*i, ListenerBucket_PushFront
+0x02017fac MessageBus_HasListener  # key +0x14/+0x18 == -2 (unregistered) -> 0, else ListenerBucket_Contains
+0x02017fe0 MessageBus_UnlinkListener  # hash -> bucket, ListenerBucket_Remove
+0x02018000 MessageBus_FindFirst  # (bus, key64): first listener in hashed bucket with that key; iterator +0x208..+0x210
+0x02018048 MessageBus_FindNext  # next listener with the iterator key (+0x20C/+0x210) in the bucket
+0x02018094 ListenerBucket_PushFront  # singly linked through listener +0x10; bucket (head, tail)
+0x020180a4 ListenerBucket_Contains  # walks +0x10 links
+0x020180bc ListenerBucket_Remove  # unlink listener (+0x10 next) from bucket (head, tail)
+0x0201810c MessageBus_Hash  # vtable 0x02099000 slot 0: key & (bucket count +0x204 - 1)
+0x02018118 MessageKey_Ctor  # MessageKey_Set(key, 0, -1, -1)
+0x0201812c MessageKey_Set  # (key, id, a, b): +8 = id, +0 = a, +4 = b
+0x02018134 MessageKey_Matches  # (k1, k2): ids (+8) equal and a/b equal or -1 wildcard on either side
+0x02018180 MessageKey_CtorB  # same body as MessageKey_CtorA (MessageKey_Ctor + Set(0, -1, -1)); Obj058_State2
+0x02018198 MessageKey_CtorA  # MessageKey_Ctor + Set(0, -1, -1); TriggerObject_Ctor, MenuWidget_Ctor, Obj12F_Ctor
+0x020181b0 MessageListener_Ctor  # vtable 0x02095DD0, key +4 (any), next +0x10 = 0, bus key +0x14/+0x18 = -2 (none)
+0x020181dc MessageListener_OnQuery  # vtable 0x02095DD0 slot 0: empty (MessageBus_Query calls it)
+0x020181e0 MessageListener_OnMessage  # vtable 0x02095DD0 slot 4: empty (MessageBus_Broadcast; MenuWidgetTouch_OnPress)
+0x020182dc InputHandlerList_PushBack  # links +0 prev/+4 next, short count +8; Input +0x14 list
+0x020182f8 InputHandlerList_InsertBefore  # (list, node, before): PushFront if before is null or the head
+0x02018324 InputHandlerList_Contains  # walks +4 links
+0x0201833c InputHandlerList_Remove  # unlink (links +0/+4), count--
+0x02018380 InputHandlerList_Clear  # InputHandlerList_Remove the head until empty
+0x02018398 InputHandlerList_PushFront  # link at head, count +8 ++
+0x020183b4 KeyRepeat_Ctor  # KeyRepeat_Init(state, 0x14 initial delay, 4 repeat interval)
+0x020183c4 KeyRepeat_Init  # (state, delay, interval): +0 phase = 0, +4 timer = 0, +8 delay, +0xC interval
+0x0200ff38 Math_GetSqrtResult64  # waits on SQRTCNT 0x040002B0 busy bit, returns SQRT_RESULT (0x040002B4) << 10 as a 64-bit value
+0x0200ff6c Fx64c_Mul  # (a lo, a hi, b lo, b hi): signed 64x64 product >> 32 (32.32 fixed-point multiply)
+0x0200ffa8 Math_SolveQuadratic  # (a, b, c, &t0, &t1): roots of a t^2 + 2b t + c as fx64c; disc b*b-a*c; returns 0/1/2 roots
+0x02010080 Math_SolveQuadraticTail  # not a real entry: split label inside Math_SolveQuadratic (two-root path), no references
+0x020100c0 Color_Blend555  # (a, b, t): per-channel RGB555 a*t + b*(1.0-t); from TrackCanvas_DrawCell
+0x02010118 Math_SegmentHitSphere  # (start, delta, center, radius): fx64c fraction [0,1) of entry, 0 if start inside, -1.0 miss
+0x020101c0 Math_SweepSphereVsPlane  # (start, delta, radius, plane point, normal): fx64c fraction where distance = radius, else -1.0
+0x02010234 Math_ClosestPointOnSegment  # (start, dir, p, out): start + clamp(dot(p-start,dir)/dot(dir,dir), 0, 1.0) * dir
+0x02010294 Math_ClosestPointOnTriEdges  # (3 verts, p, out): closest point on the 3 edges, returns min distance^2; Face_IntersectsSphere
+0x02010310 Math_SegmentIntersect2D  # (a0, a1, b0, b1, out xy): Vec2_Cross; both params in [0,1.0] -> 1 and point, else 0 (parallel too)
+0x020103e8 Math_DivFast  # (x, n): x for n < 2, x/2 rounded to zero for n == 2, else tail-calls Math_DivHW
+0x02010404 Math_AlignUp  # (x, align): x rounded up to a multiple of align via Math_ModFast
+0x02010468 Array_BubbleSortU32  # (u32 keys, count, ncols): ascending bubble sort, swaps the ncols parallel rows after keys too
+0x020104fc Array_FindUnusedU32  # (u32 ids, count): sorts them, returns a value in the first gap, else last + 1; free id
+0x02010550 Math_DivQuotientBelow10  # (n, d): shift-subtract quotient for results < 10 (decimal digit); WStr_FromInt, Time_Format
+0x0201058c Math_DivQuotientBelow60  # (n, d): shift-subtract quotient for results < 60; Time_Format (minutes/seconds)
+0x02010618 Math_RectsOverlap  # (x0, y0, x1, y1, l, t, r, b): x and y ranges overlap (edge-in-range tests); NameTag_Overlaps
+0x02010658 VarInt_Read  # (bytes, &out): big-endian 7-bit groups, high bit = more; returns bytes consumed
+0x02010688 Rng_NextInRange  # (ctx {u64 x, mul, add}, lo, hi): x = x*mul + add, lo + ((hi-lo+1) * x.hi >> 32)
+0x020106c0 Math_AngleDelta  # (a, b): b - a on 20-bit wrapping angles (0x100000), shortest way round
+0x020106f8 Mem_EqualSized  # (a, len a, b, len b): 1 if lengths equal and bytes equal
+0x02010724 Rng_PickMostVoted  # (votes[], n, nchoices, rng): tallies votes (-1 skipped), random pick among top counts; Mp*Page
+0x02010818 Mtx33_ConcatFast  # (a, b, out): 3x3 product a*b (ARM, 64-bit accum, no rounding); billboards / racer node callbacks
+0x02010940 Mtx44_ShiftProjectionCenter  # (src, dst, x, y): copies proj mtx, offsets [8],[9] by -m[11]*(128-x)/128, (y-96)/96
+0x02010998 Math_ProjectToScreen  # (mtx43, proj44, pos, out xyz, size, &screen size): pixel x*255 / 191-y, 0 if behind
+0x02010a50 Mtx43_FromTranslation  # (mtx, x, y, z): MTX_Identity43_ then translation row +0x24
+0x02010a68 Mtx43_AddTranslation  # (src, dst, x, y, z): copies 12 words, adds to translation row +0x24..+0x2C
+0x02010aa0 Mtx33_FromDirection  # (out, dir): row2 = norm(dir), row0 = norm(up x dir) (up Y, or Z if |y| >= 0xFD7), row1 = row0 x dir
+0x02010b34 Mtx43_Lerp  # (a, b, out, t): VEC_Lerp on each of the 4 rows
+0x02010b7c Mtx_SetRow  # (mtx, vec, row): copies vec into row (12 bytes per row)
+0x02010b90 Mtx_GetRow  # (mtx, out, row): copies row (12 bytes per row) to out
+0x02010ba4 Mtx43_PreTranslate  # (src, dst, v): dst = src with translation += v through the rotation (copies 3x3 when src != dst)
+0x02010c54 Mtx44_MultVec3W  # (v, mtx44, out xyz or NULL, &w or NULL): (v, 1) * mtx44, rounded
+0x02010de4 Mtx44_Concat  # (a, b, out): 4x4 product a*b; Bounds_IsInFrustum, World_CollectVisibleBounds
+0x020110c4 Vec4x4_AddVec  # (vec4[4], xyz, w): adds (x, y, z, w) to each of four vec4s; Bounds_IsInFrustum corner rows
+0x0201112c Plane_FromPointNormal  # (plane, point, normal): plane.n = normal, plane.d (+0xC) = dot(point, normal)
+0x02011144 Plane_ClassifyPoint  # (plane, point): dot(n, p) vs d (+0xC): 2 in front, 1 behind, 0 on plane
+0x02011164 BitWriter_WriteFx  # (writer, fx value, int bits?, nbits): BitWriter_Write(value >> (r2 - nbits + 12), nbits)
+0x02011174 BitReader_ReadFx  # (reader, r1, nbits): func_0201aa64 bits, sign-extended and shifted to fx (<< 32-n >> 20-r1)
+0x02011194 BillboardSprite_SetModel  # (bs, model, flags): +0 model, +0xC/+0x10 size from vertex bounds *64, +0x14, +8 Texture_Find
+0x02011294 BillboardSprite_Draw  # (bs, viewMtx, dl, pos): texture +8 info, size +0xC/+0x10, flags +0x14 -> Billboard3D_Draw
+0x020112c8 BillboardSprite_DrawRotated  # same with sin/cos args -> Billboard3D_DrawRotated
+0x02011304 thunk_ModelColliderList_Clear  # from Game_ChangeScene
+0x0201130c ModelColliderList_Clear  # s16 count at 0x020AD858 = 0
+0x02011318 ModelColliderList_SetSweeper  # (obj, vec or NULL): 0x020AD85C = obj, +8 vec; hits then recorded on colliders; Racer_VfuncE0
+0x02011334 ModelColliderList_Add  # (collider): appended to 0x020AD86C[count]; from ModelCollider_Update each frame
+0x02011350 ModelColliderList_Raycast  # (ray, results): ray bounds (func_02006a3c), ModelCollider_Raycast on each; World_Raycast*
+0x02011390 ModelColliderList_SweepSphere  # (sweep, results): bounds (func_020069f0), ModelCollider_SweepSphere each; World_SweepSphere
+0x020113d0 ModelCollider_ResetMotion  # sets +0x24 bit 0: next update copies current matrices to previous (+0x88/+0xB8); obj ctors
+0x020113e8 ModelCollider_Init  # (this, asset): ModelInstance_InitFromAsset, copies faces/verts of meshes with flag 4 (all if none)
+0x020117a8 ModelCollider_GetSurfaceFlags  # (this, mesh flags): 0x10004 in all-meshes mode (+0x24 bit 1) or mesh flag 0x10, else 0x10400
+0x020117d4 ModelCollider_Release  # ModelInstance_Release, deletes buffers +0x130/+0x134/+0x138
+0x02011808 ModelCollider_Update  # (this, scale, rot, pos): Mtx_FromSRT +0x28, inverse +0x58, prev copies, swept bounds +0x100, list add
+0x02011904 ModelCollider_Raycast  # (this, ray, ray bounds, results): bounds +0x100, ray to local (+0xB8/+0x58), Face_IntersectRay
+0x02011a70 ModelCollider_SweepSphere  # local-space Face_SweepSphere per face; hit with list sweeper set stored at +0x13E..+0x15C
+0x02011e04 ModelInstance_GetAnimTextureFrames  # (inst, i): frame count (u16 data[0]) of animated texture slot i (+0x20, 0x10 each)
+0x02011e14 ModelInstance_SetAnimTextureFrame  # (inst, i, frame): refreshes slot i from its texture entry, func_02016c30(slot, 0, frame)
+0x02011ee4 ModelInstance_UpdateColor  # +0xE RGB555 = rgb (+8/+0xA/+0xC) * 31 * brightness (+6); used as the light colour
+0x02011f2c ModelInstance_SetAlpha  # s16 +4: polygon alpha 30*a/1.0+1 in the draw paths
+0x02011f30 ModelInstance_SetColor  # (inst, r, g, b) s16 +8/+0xA/+0xC, then ModelInstance_UpdateColor
+0x02011f40 ModelInstance_SetBrightness  # s16 +6, then ModelInstance_UpdateColor; Racer_UpdateModelShade
+0x02011f4c ModelInstance_GetBrightness  # s16 +6
+0x02011ff0 ModelInstance_SwapTexture  # (inst, name hash, bundle, index): func_02016798 key (hash, inst), probably per-instance texture
+0x020120c4 ModelInstance_DrawPosed  # temp node matrices (ScratchStack, 0x30 per node) if +0x1C null, func_02004244, DrawAnimated
+0x02012114 ModelInstance_CalcDLSize  # counts commands of the skinned/rigid path, func_020184e0 -> display list bytes at +0x10
+0x02012148 TexMtx_LoadTranslation  # (unused, dl, s, t): G3C texture matrix (mode 3) = identity with translation s<<4, t<<4
+0x0201217c ModelInstance_ScaleNodeMatrices  # unless model flag 1: Mtx33_Scale(x64) on each node matrix (+0x1C, 0x30 each)
+0x020121cc ModelInstance_DrawSkinned  # node count 1..29: per-mesh PolygonAttr/Begin, alpha +4, part mask, faces to dl
+0x02012604 ModelInstance_MeasureDLSkinned  # (inst, &words, &cmds): display list sizes for the skinned path; from CalcDLSize
+0x02012824 G3BS_Direct2  # (dl, op, p0, p1): unpacked op word at curr_cmd, params at curr_param; used by G3B_Vtx
+0x02012838 G3B_UpdateGXDLInfo  # (dl, nparams): curr_cmd = curr_param + n*4, curr_param = curr_cmd + 4
+0x02012848 G3BS_Direct1  # (dl, op, p0): unpacked op word and one param; used by G3B_VtxXY
+0x02012854 ModelInstance_DrawRigid  # no skeleton (node count 0): G3C_Scale, per-mesh PolygonAttr/Begin, faces to dl
+0x02012ab0 ModelInstance_MeasureDLRigid  # (inst, &words, &cmds): display list sizes for the rigid path; from CalcDLSize
+0x02012be0 Mesh_GetVerticesSkinned  # mesh record + [+4], same code as Mesh_GetVertices; used by the skinned paths
+0x02012f84 Sprite_SetPriority  # byte +0x20 (OAM attr2 bits 10-11), sets dirty 0x4000 on change
+0x02012fa4 Sprite_GetAnimFrameCount  # first byte of animation +0x1D in data +0x18 (func_02015564); FrontEndPage frame = (f+1) % n
+0x02012fe8 Sprite_SetAnimation  # (spr, anim, frame): +0x1D anim, flags 0xC000, then Sprite_SetFrame; Obj058_State2
+0x02013018 Sprite_SetFrameFx  # (spr, fx frame): +0x40, flags 0xC000 when the integer frame changes
+0x02013034 Sprite_SetFrame  # (spr, frame): Sprite_SetFrameFx(frame << 12)
+0x02018424 Render_ResetGeometry  # GeomBuffer_BeginFrame on both geometry buffers, 0x020D001C+0x26 = -1, frees all 0x6E DLCache slots
+0x020184a4 Render_SetField68  # 0x027E0AE8+0x68 = arg; called by Render_ResetGeometry and the world draw setup
+0x020184b0 DLCache_FreeAllAndWait  # frees all 0x6E DLCache slots, then waits two vblanks

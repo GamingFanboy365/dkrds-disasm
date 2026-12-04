@@ -124,7 +124,7 @@
 0x0200dd54 AssetSet_Find
 0x0200e048 Asset_Get
 # matched against reference objects (conv)
-0x02011ff8 PlayerName_FlatToString
+0x02011ff8 ModelInstance_RegisterTextureBundle
 0x0207627c MI_Copy36B
 0x0208a1c8 _fls
 # propagated from usa arm9 by fingerprint
@@ -140,7 +140,7 @@
 0x02016d84 Texture_Find
 # propagated from usa arm9 by fingerprint
 0x020044c0 World_Init
-0x02007570 FaceRange_ComputeBounds
+0x02007570 WaterPatch_ComputeBounds
 0x02007764 World_GetSegment
 0x02007770 Segment_GetFace
 0x0200777c Segment_GetUVs
@@ -568,7 +568,7 @@
 0x0200d488 LinkManager_ClearHandler
 0x0200d8f8 AssetDeps_Remove
 # propagated from usa arm9 by fingerprint
-0x02009418 Net_GetConnectedMask
+0x02009418 Net_GetHostPlayerId
 0x02009474 Net_GetPlayerCount
 0x02009ed4 WifiSession_GetConnectedMask
 0x02009f1c WifiSession_GetPlayerCount
@@ -1225,11 +1225,11 @@
 0x0200f0b8 ObjList_Remove
 0x0200f0fc ObjList_Clear
 0x0200f224 ObjList_Prepend
-0x0200f498 Obj0DB_Draw
-0x0200f558 thunk_Obj0DB_Draw
+0x0200f498 DrawObject_Draw
+0x0200f558 thunk_DrawObject_Draw
 0x02017df8 VramPool_ResetAll
 0x02017e74 VramPool_DestroyAll
-0x020180ec VramPool_Load
+0x020180ec VramPool_AllocAligned
 0x02018114 VramPool_Reset
 0x02018128 VramPool_GetSizeKB
 0x0201819c Vram_ResetBanks
@@ -2271,7 +2271,7 @@
 0x0200b840 MBP_StartDownload
 0x0200b888 MBP_StartDownloadAll
 0x0200b8dc MBP_ChangeState
-0x0200b8f0 MBP_GetState
+0x0200b8f0 MBP_SetSubState
 0x02069fac WcmWmcbReset
 0x0206a210 WcmWmcbEndDCF
 0x0206a2f8 WcmWmcbStartDCF
@@ -3066,7 +3066,7 @@
 0x0205dff0 Obj109_Ctor  # factory type 0x109
 # propagated from usa arm9 by fingerprint
 0x01ffe748 Racer_VfuncE0
-0x01fff800 Obj0F8_Callback1
+0x01fff800 Collision_FilterRequire20000
 0x0200e528 ObjectBase_VDtor
 0x0200e6ac Object_Init
 0x0200f2b8 AnimObject_Ctor
