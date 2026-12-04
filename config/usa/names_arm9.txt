@@ -3944,3 +3944,124 @@
 0x02055504 HudElement_SetAnchor  # vtable slot 0x24
 0x020555ec HudElement_Update  # vtable slot 0x1C
 0x02055964 HudElement_FindPartByKind
+0x02041090 PlayTimer_Start  # (timers 0x020D0CDC, slot 0-6): slot start = frame counter +0x20 if slot is -1 (not running)
+0x020410a4 PlayTimer_Stop  # (timers, slot): elapsed frames/60 -> Progress +0x40..+0x54 (slots 0-5) or counter 6C (6); slot=-1
+0x02041144 PlayTimer_Flush  # commits whole seconds of every running slot, restarts keeping the remainder; keeps pause state
+0x020411b0 PlayTimer_Pause  # +0x1C = frame counter +0x20 if not already paused (-1)
+0x020411c0 PlayTimer_Resume  # shifts running slots 1-6 by the paused time, +0x1C = -1
+0x020411f8 PlayTimer_StopAll  # resume, then PlayTimer_Stop on running slots 1-6 (slot 0 keeps running); Game_ChangeScene
+0x02041224 Track_IsVehicleAllowed  # (track, vehicle): bit vehicle of byte 1 in 2-byte table 0x0208CF7C (masks 7/6/3/1)
+0x02041240 Track_GetDefaultVehicle  # (track): byte 0 of 0x0208CF7C entry; callers store it in 0x027E0BD0
+0x0204124c Vehicle_GetBodyPartIndex  # (vehicle 0-2, look index 0-13): model part from tables 0x020981B0/0x02098B48/0x02098B80, else -1
+0x02041284 VehicleLook_Ctor  # 0x14-byte look (Racer_ApplyVehicleLook): VehicleLook_Reset, returns this; array of 8 at 0x020D0E40
+0x02041290 VehicleLook_Reset  # colour s16 x3 = 0x1000, +0x8/+0xC/+0x10 = 0
+0x02041304 SceneBase_DtorBase  # non-virtual copy of SceneBase_Dtor (vtable 0x02098BC0, stop wipe); MenuScene/RootScene dtors
+0x02041324 SceneBase_StartWipe  # (scene, mode +4, reverse, b, keepFader): +0xC = 1.1 or -0.1, dir +8 = -1/1; mode 1 sets windows
+0x02041390 SceneBase_UpdateWipe  # +0xC += dir*0xCD clamped -0.1..1.1; stops on reaching 1.0 (dir 1) or 0 (dir -1)
+0x020413f8 SceneBase_IsWipeActive  # +8 (wipe direction) != 0
+0x0204140c SceneBase_StopWipe  # if mode +4: HBlank IRQ off, mode/dir = 0, final window state from +0xC (OnVBlank/OnHBlank effect)
+0x020418d4 List_Dtor  # List_Clear, returns this; registered as a global destructor (scene list 0x020D2464)
+0x020418e0 List_Clear  # List_Remove the head until the list is empty
+0x020418f8 Character_DeclareObjectTypes  # (deps, character, flags): 6 object types per character (0x020981E8): bit0 first 3, bit1 last 3
+0x02042750 Vehicle_DeclareAssets  # (deps, mask, probably 1 car/2 hover/4 plane): objects 0xC-0x16, 0xDD/0xDE, 0xE0 + assets
+0x02042860 BgTable_DeclareAssets  # (deps, bg id): BgTable_Find entry asset +2 and 3 ids of each of 4 enabled layers (0x10 each)
+0x020428c4 AssetDeps_EmptyHook  # empty; called with the deps object by RaceDeps_Collect/CutsceneDeps_Collect
+0x02042950 Obj11D_EmitBurst  # (this, vec or NULL): emits 6 particles, +0xCC = vec, +0xC8 = 1 (destroy when none left)
+0x0204298c Obj11D_InitParticle  # vtable slot 0x34 (i): pos += +0xCC, life 0x1F, size 0xCCD, random grey colour (RNG 0x027E0C10)
+0x02042a40 Obj11D_UpdateParticle  # vtable slot 0x38 (i): size grows (cap 2.0), x/z velocity *0.99, dies at life 1
+0x02042bb4 Obj111_SetTarget  # (this, obj): +0x188..+0x190 = obj position; Update turns yaw toward it from the camera
+0x02042bd4 Obj111_StartShrink  # +0x194 = 15: Update shrinks the scale over 15 frames, then Object_Destroy
+0x02042e04 KeyPickup_Collect  # minimap remove, spawns 0x38, Progress_AddBalloon, Hud_Send 0x1F, SE_key_01, obj 0x73 +0x3F4=1
+0x02042e8c KeyPickup_UpdateBounds  # Object_SetBounds at position minus 0.25 in y, radius +0x84
+0x02043098 Character_GetInfo  # (character): 0x02098D04 + n*0x34: +0 model asset, +0x18 select voice SE (select screens)
+0x020430a8 Tiled4bpp_GetPixel  # (x, y, buf, tiles per row): nibble from 8x8-tiled 4bpp pixel data
+0x020430f0 Tiled4bpp_SetPixel  # (x, y, buf, tiles per row, colour): writes the nibble in 8x8-tiled 4bpp data
+0x02043150 Tiled4bpp_SetPixelUnless  # (x, y, buf, tiles per row, colour, keep): writes unless the pixel already equals keep
+0x020431bc Math_Pow2Shift  # (n): 0 unless power of two; counts squarings from 2 (2->1, 4->2, 16->3, 8->0); cell shift
+0x020431e4 PaintTile_Ctor  # 0x40-byte canvas tile: sprite +0, +4, pixel buffer +8 = 0 (array ctor of PaintCanvas_Init)
+0x020431f0 PaintTile_Dtor  # empty (array dtor of PaintCanvas_Dtor)
+0x020431f4 PaintTile_FreeSprite  # sprite +0 vfunc 0x10, buffer +8 = 0
+0x0204320c PaintTile_Init  # (tile, w, h, cols, rows): PaintTile_Setup, cell size +0x24 = w/cols, +0x28 = h/rows
+0x0204323c PaintTile_Setup  # (tile, w, h, cols, rows, cellW, cellH, shiftX, shiftY): fields +0x14..+0x38, 8px tiles +0x2C/+0x30
+0x02043264 PaintTile_CreateSprite  # allocates w*h pixel data (+4/+8), SpriteList_AddFromData -> +0, flag 0x400000
+0x020432ac PaintTile_Fill  # (tile, colour): MI_CpuFill8 the 4bpp buffer with the colour nibble pair, dirty +0x3C
+0x020432d4 PaintTile_Flush  # if dirty: DC_StoreRange buffer, Sprite_SetFlags 0xC000, clear dirty
+0x02043300 PaintTile_FillCell  # (tile, x, y, colour): snaps to the cell grid (shift or divide), sets every pixel of the cell
+0x02043378 PaintTile_SetPixel  # (tile, x, y, colour): Tiled4bpp_SetPixel, dirty
+0x020433a0 PaintTile_SetPixelUnless  # (tile, x, y, colour, keep): Tiled4bpp_SetPixelUnless, dirty
+0x020433cc PaintCanvas_BrushCallback  # (x, y, canvas) -> brush stamp func_0204375c(canvas, x, y); stored at +0x44 by Ctor
+0x020433e0 PaintCanvas_Ctor  # tiles +0 = 0, brush +0x3C = 0, colour +0x38 = 1, keep colour +0x3A = 0, callback +0x44
+0x02043408 PaintCanvas_Dtor  # __destroy_new_array of the 0x40-byte tiles
+0x02043424 PaintCanvas_Init  # (canvas, w, h, cols, rows): cell sizes, allocates (w/64)*(h/64) 64x64 tiles, PaintTile_Setup each
+0x020434dc PaintCanvas_CreateSprites  # (canvas, x, y, ...): position +4/+8, tile sprites 64 px apart, filled with colour 1
+0x02043568 PaintCanvas_CreateSpritesEx  # PaintCanvas_CreateSprites, then func_02013fd0 on each tile sprite (ov01 caller)
+0x020435b8 PaintCanvas_Flush  # PaintTile_Flush on every tile
+0x020435e0 PaintCanvas_FreeSprites  # PaintTile_FreeSprite on every tile
+0x02043608 PaintCanvas_Fill  # (canvas, colour): PaintTile_Fill on every tile
+0x02043634 PaintCanvas_Contains  # (canvas, x, y): strictly inside position +4/+8 .. + width +0x14 / height +0x18
+0x02043660 PaintCanvas_ToLocal  # (canvas, x, y, *outX, *outY): screen point minus canvas position
+0x02043674 PaintCanvas_GetTileAt  # (canvas, x, y, *col, *row): tile of 64x64 containing the point, NULL outside
+0x020436ac PaintCanvas_FillCell  # (canvas, x, y): PaintTile_FillCell in the current colour +0x38
+0x020436dc PaintCanvas_GetPixel  # (canvas, x, y): Tiled4bpp_GetPixel in the tile; used by the flood fill func_02043818
+0x02043714 PaintCanvas_PlotPixel  # (canvas, x, y): colour +0x38; if +0x42 set, does not overwrite colour +0x3A
+0x0204d9a4 Obj0F0_ClearCanvas  # fills the touch-paint canvas at +0x54 with colour 0 (func_02043608); Obj0F0 on touch release; Obj0AF too
+0x0204d9b0 ProgressPanel_Init  # (panel, spriteList, prio): adventure-progress sprites: balloons, +0x28 count, 4+4 slot icons, 4x4 medals
+0x0204dc60 ProgressPanel_Dtor  # removes the panel's sprites (+0x8..+0x14, +0x18/+0x28/+0x38/+0x48/+0x58 arrays); returns this
+0x0204dd28 ProgressPanel_SetBalloonCount  # (panel, n): recreates the number text at +0x14 (0x87,0xA0); CutBalloonWin_Run
+0x0204df80 Obj0ED_CreateKeySprites  # name-entry keyboard: 3 button labels (table +0x1F0, Text_Get) and 36 key chars (+0x1EC)
+0x0204e098 Obj0ED_ShowName  # (this, wstr): copies name to +0x1B0, text sprite +0x1AC padded with '-' to 10 chars
+0x0204e12c Obj0ED_DrawKeyBackgrounds  # stamps sprite +0x1CC at each button pos and +0x1C8 at each key pos (func_0201354c)
+0x0204e17c Obj0ED_HandleTouch  # touch hit-test: buttons 0 backspace / 1 space / 2 confirm, else key char -> AddChar
+0x0204e25c Obj0ED_Backspace  # removes last char of the name; Sound_PlayButton3, Sound_PlayFail when empty
+0x0204e2b0 Obj0ED_AddSpace  # appends ' ' unless the name is empty (fail sound)
+0x0204e2d0 Obj0ED_Confirm  # name empty -> fail sound; else Obj0ED_Close + select sound
+0x0204e2ec Obj0ED_Close  # unless +0x1D1 done: +0x56 = 0, state -> Obj0ED_State3; also WishesScene_NameEntryUpdate
+0x0204e310 Obj0ED_AddChar  # (this, ch): appends ch when name shorter than 10 chars, else fail sound
+0x0204e63c Obj0ED_State3  # closing: fade out, remove key/button sprites, restore BG (+0x1D4), set +0x1D0 finished
+0x0204e750 Obj0ED_SetName  # tail call to Obj0ED_ShowName; WishesScene_NameEntryEnter
+0x0204e758 Obj0ED_GetName  # returns this+0x1B0 (entered name wstring); Wishes / Wifi name-entry states
+0x0204e760 Obj0ED_SetLayout  # stores +0x1DC/+0x1E0/+0x1E4 (name text pos) and key table +0x1EC, button table +0x1F0
+0x0204e860 Obj0F1_State1  # slide-in: sprite +0x54 (0xB41) moves up 2px/frame to y 0xAE, then State2; Obj0F1 spawned by Obj05B/Obj061
+0x0204e8a0 Obj0F1_State2  # empty (shown, idle)
+0x0204e8a4 Obj0F1_State3  # slide-out: sprite moves down to y 0xCE then +0x58 = 1; set on Obj0F1 by Obj05B/Obj061 (ov01)
+0x0204e8d0 NameTag_Ctor  # array ctor of the 8 online-player name tags at 0x020D25F0 (0x38 bytes each)
+0x0204e8e4 NameTag_Dtor  # empty array dtor
+0x0204e8e8 NameTag_Init  # (tag, text, obj, iconAsset, yOffset): active; icon +0x10 only if Asset_Get succeeds
+0x0204e928 NameTag_Release  # removes text +0x8 and icon +0xC sprites, inactive
+0x0204e958 NameTag_UpdateSprites  # (tag, hide): hide removes sprites; else after 30 frames creates text and icon (0x61E) sprites
+0x0204ea00 NameTag_Project  # projects tracked obj pos + y offset to screen (+0x1C/+0x20, depth +0x24); +5 = on screen
+0x0204ea64 NameTag_Overlaps  # (a, b): label rectangles of two shown tags intersect (func_02010618)
+0x0204eadc NameTag_SetLabelPos  # sets label x/y +0x28/+0x2C
+0x0204eae4 NameTag_PlaceAtSlot  # (tag, slot): label pos = screen pos + offset table 0x02099EA8; +0x30 = left side
+0x0204eb14 NameTag_UpdateSpritePos  # moves text and icon sprites to the label position
+0x0204eb60 NameTag_DrawLeader  # emits G3B vertices of the pointer triangle from label to the object's screen pos
+0x0204ec24 NameTagList_Init  # clears hidden flag/count at 0x020D25B8, adds the draw hook 0x020D25C8 (World_AddBounds)
+0x0204ec58 NameTagList_Shutdown  # releases all 8 tags, removes the draw hook; RaceScene / TokenTussleScene dtors
+0x0204ec8c NameTagList_Add  # (text, obj, icon, yOffset) into a free slot; RaceScene_CreateHud for online players' racers
+0x0204ecd4 NameTagList_RemoveForObject  # releases the tag tracking obj; Racer_Deactivate
+0x0204ed20 NameTagList_Update  # project, line-of-sight (one per frame), sort by depth, show nearest 2, place without overlap
+0x0204ef74 NameTagList_HideAll  # sets hidden flag and hides every tag; pause menu Obj0EC_State7
+0x0204efac NameTagList_Unhide  # clears the hidden flag when byte 0x02099E84 is set; Obj0EC_State5
+0x0204efc4 NameTagList_Draw  # draw hook vtable 0x02099E90 slot 0: ortho display list of the tags' leader triangles
+0x0204f0b8 NameTagList_Vfunc04  # draw hook vtable 0x02099E90 slot 1: returns 0
+0x0204f0bc NameTagList_StaticDtor  # registered global dtor: destroys the 8-tag array
+0x0204f0d4 BillboardSprite_Ctor  # sets +0 (model) = 0; member Missile+0x78 / Trap+0xFC later set up by func_02011194
+0x0204f39c Obj0EC_SetEnabled  # pause menu: (this, on): on -> +0x56 = 8, State1 (wait for START); off -> +0x56 = 0, State8
+0x0204f3d0 Obj0EC_AddMenuItem  # (this, textId): text sprite into +0x94[+0xB4++], recentres all items
+0x0204f450 Obj0EC_ClearMenu  # removes item, cursor (+0xA8/+0xAC) and statistics (+0xC8/+0xF0 x10) sprites
+0x0204f4fc Obj0EC_GetItemY  # (this, idx): y of menu item idx, centred on item count (0xAD on page 5)
+0x0204f530 Obj0EC_DrawItemBackgrounds  # creates sprite +0xA4 (0xD0B) once and stamps it behind every menu item
+0x0204f5a0 Obj0EC_SelectItem  # (this, idx): per page (+0xB6) action: sub-page via RequestPage or exit states (State4)
+0x0204f754 Obj0EC_UpdateCursorPos  # puts cursor arrow sprites +0xA8/+0xAC at x 0x28/0xD8 on item +0xB5
+0x0204f798 Obj0EC_SetCursor  # (this, idx): +0xB5 = idx, creates the two arrow sprites (0xD0C) if needed
+0x0204f7fc Obj0EC_BuildPage  # (this, page): items by page (text 0xCE5.., 0x12EA, 0x14CB; Yes/No 0xCE8/0xCE9 + prompt)
+0x0204f934 Obj0EC_RequestPage  # (this, page): pending page +0xB7 (built by Update), removes prompt +0xB0, ClearMenu
+0x0204f95c Obj0EC_ShowPrompt  # (this, textId): word-wrapped question text at +0xB0 centred at (0x80,0x32)
+0x0204f9c8 Obj0EC_SignalObj10E  # finds object 0x10E/0x110/0x10F (FindByHandle) and sets its +0xAC = 1; page 7 item 0
+0x0204fa0c Obj0EC_ShowStatistics  # page 5: 10 labels (text 0xD27..0xD30) with Progress +0x40..+0x54, +0x66, +0x68 values
+0x0204fc70 Obj0EC_SetSavedFade  # (this, target, step, screen): +0xC0[screen] = target, +0xC4 = step (restored on resume)
+0x0204fc80 Obj0EC_State8  # empty: pause disabled (Obj0EC_SetEnabled off); f_0203f734 compares against it
+0x0204fc98 Obj0EC_Open  # opens the pause menu unless func_0203f8a8: +0x56 = 0x2FFF, State7, sound 0x11E SE_select1
+0x02050604 Obj0EC_SetEnabledGlobal  # Obj0EC_SetEnabled on the instance at 0x020D27B0+4 if any; scene ctors/callbacks
+0x0205061c Obj0EC_GetInstance  # returns the pause menu instance pointer at 0x020D27B0+4 (set by Obj0EC_Ctor)
+0x02041078 PlayTimer_Init  # all 7 slots = -1, frame counter = 1; called on 0x020D0CDC from static init
