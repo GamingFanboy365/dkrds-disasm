@@ -881,6 +881,11 @@ class Emitter:
         elif ins.adr is not None:
             if ins.adr in lab and d.m.seg_of(ins.adr) is d.m.seg_of(a):
                 text = f"adr {ins.ops.split(',')[0]}, {lab[ins.adr][0]}"
+            elif not ins.thumb and re.match(r"\w+, pc, #(0x[0-9a-f]{1,2}|\d{1,3})$", ins.ops) \
+                    and int(ins.ops.split("#")[1], 0) < 0x100:
+                # target inside an instruction (no label possible); an unrotated
+                # 8-bit immediate has a single encoding, so the text form is exact
+                pass
             else:
                 return self.raw_line(ins, text)
         elif ins.mn == "adr" or (re.match(r"adds?$|subs?$", ins.mn) and ", pc, #" in ins.ops):

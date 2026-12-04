@@ -3053,7 +3053,7 @@ VxAudio_DecodeExcitation: @ 0x01ffea14
 	ands fp, fp, #3
 	strb fp, [r1, #0x73]
 	beq .L01ffe388
-	.inst 0xe24fa07a @ sub sl, pc, #0x7a
+	sub sl, pc, #0x7a
 	add sl, sl, fp, lsl #1
 	ldrb r8, [sl]
 	ldrb sb, [sl, #1]
