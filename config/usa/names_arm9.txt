@@ -3721,3 +3721,41 @@
 0x01ffce60 Billboard_SetColor  # u16 0x027E0008: vertex colour of the billboard quad
 0x01ffce70 Billboard_Draw  # (viewMtx, dl, pos, scaleX, scaleY, flags, tex): Billboard_DrawRotated with sin 0, cos 1.0
 0x01ffceac Billboard_DrawRotated  # (viewMtx, dl, pos, sx, sy, sin, cos, flags, tex): camera-facing textured quad; flags 4 upright, 0x40 alpha
+0x0202fd2c Obj0A1_OnRacerHit  # +0x78 interface slot 0 (via thunk): types 0xA1-0xA4 -> Progress_SetFlags24 bit 1/2/4/8, spawns 0x38, SE_key_01
+0x0202fe38 Obj0A1_AddToMinimap  # Minimap_AddObject(this, s16 +0xC4, s16 +0xC6) unless either is -1; from Obj0A1_Init
+0x02030168 Obj094_Draw  # slot 0x34, target of the draw thunks: ModelObject_Draw if +0xF6, ground shadow (func_01ffdb14, 0x99A) if +0xF5
+0x02030200 Obj094_SetupCollider  # slot 0x38 (this, a, dy, b): collider +0xAC at pos with y+dy, mask bits 4 and 6, +0xD4 |= 2, list 0x027E0BE4
+0x02030274 Obj094_SetColliderPosition  # (this, vec): copies vec to both collider points +0xB8 and +0xC4; from func_0202bd44 (trap ground snap)
+0x0203044c Obj094_AddToMinimap  # Minimap_AddObject(this, s16 +0xF0, s16 +0xF2) unless either is -1; Obj093/Obj068/Obj094 Init
+0x0203046c Obj094_RemoveFromMinimap  # Minimap_RemoveObject unless s16 +0xF0 or +0xF2 is -1; from Obj068_State4
+0x02030544 thunk_Obj0A1_OnRacerHit  # this -= 0x78, then func_0202fd2c; slot 0 of the +0x78 interface vtable
+0x02030560 Obj0F9_Ctor2  # same body as Obj0F9_Ctor; the constructor Obj0FC and Obj0FF derive from
+0x0203090c Obj0F9_DtorBase  # same body as Obj0F9_Dtor (frees textures +0x8BC/+0x8C8, Sound_Stop); called by Obj0FC/Obj0FF destructors
+0x02031c44 Obj152Base_Vfunc2C  # returns 0; only reference is offset 0x2C of the Obj152Base vtable 0x0209D584
+0x02031e34 Obj0F9_HasGroundContact  # contact bytes +0x583 or +0x586 nonzero; from Obj0F9_VfuncB0
+0x02031ecc Obj0F9_DrawPropeller  # billboard texture +0x8B0 (asset 0xDF4) at model attach point 2, 3-frame cycle +0xC74; probably the propeller
+0x02031fb0 Obj0F9_DrawRetractingSprites  # 2 billboards (textures +0x8BC/+0x8C8) at attach points from 0x0208CA80, offset +0xC98, size +0xC9C
+0x020320c4 Obj0F9_StartYawSpin  # +0xCA0 = 1 if it was 0; from Obj0F9_Vfunc64 on ground contact within 30 frames of Vfunc60
+0x020320d4 Obj0F9_UpdateYawSpin  # +0xCA0 += 0xA4 up to 1.0, +0xCA4 goes 0 -> full turn, heading +0x164 -= delta; +0xC84 steps to 0, then reset
+0x02032674 Obj0F9_Vfunc34  # (target vec): AI steering: yaw error vs heading +0x164 and node height band -> control flags +0x174..+0x17E
+0x02032804 Obj0F9_UpdateWingTrails  # local player: trails +0x8D4/+0xAA0 from attach points 13/12, reset if grounded or speed < 1.5; VfuncC8
+0x02032968 Obj0F9_UpdateWobble  # no ground contact: two random-amplitude sine oscillations -> +0x7CC and +0xCF4; lerp to 0 otherwise
+0x02032bf0 Obj0F9_Vfunc38  # +0x1F8 = low 20 bits of +0xD4 sign-extended, +0x1FC = about that / 8; slot 0x38 (Racer_UpdateDragObjectEffect)
+0x02032c18 Obj0F9_AttachObj159  # spawns object 0x159 at y + 0.2 with obj+0xF0 = racer, +0xD50 = 50 (timer forcing flag +0x175); Obj0DB_Vfunc14
+0x02032ddc Obj14A_Setup  # (type 1-7, flag): model 0x696-0x698 (shield) / 0xCAD-0xCAF (magnet), step +0xD0, SE_force_field_01/02 or SE_magnet_weapon
+0x02032eb0 Obj14A_UpdateTransform  # (pos, rot): copies them, bounds radius 2.5, spin +0xCC += 0xA000, matrix +0x9C scaled by +0x2C; Racer auras
+0x02032fc4 Obj14A_StartShrink  # phase +0xE4 = 2, Object_SetState(table 0x02097740 = Obj14A_Callback2); from Racer_FadeOutAura
+0x02032fdc Obj14A_IsAlive  # byte +0xE0 (1 from the ctor, 0 once Obj14A_Callback2 shrank it to 0); Racer_UpdateAuras destroys it then
+0x02032fe4 Obj14A_IsShrinking  # phase +0xE4 == 2
+0x02032ff4 Obj14A_IsGrowing  # phase +0xE4 == 1 (ctor value; Obj14A_Callback1 sets 0 at full size)
+0x02033120 SkidTrail_Ctor  # trail (20 x 0x14-byte ring at +0x10): clear, reset, colour 0x14, params (0x1E, 0x19); 4 per Obj0F7, probably skid marks
+0x02033144 SkidTrail_AddPoint  # (pos, normal): first call stores pos +0x1A0; else new segment, or moves the last one if short and same direction
+0x02033244 SkidTrail_SetSegment  # (trail, seg, pos, dir, normal): frame stamp, colour, edges pos +- cross(dir, normal) * 0x11F packed to s16
+0x020336d8 Collectible_Draw  # slot 0x38, target of the draw thunks: ModelTrigger_Draw then ground shadow (func_01ffdb14, size 0x1800)
+0x02033750 Collectible_SetField288Bit0  # +0x288 |= 1; Collectible_Vfunc14 calls it on a racer hit (collision type 7) in scene 0x84
+0x020337d4 Collectible_SpawnShakeEffect  # by own type spawns 0x3E (0x3F, 0x8D), 0x3B (0x40, 0xA8-0xAB) or 0x3C (0x8F, 0x90, 0xAC, 0xB0) at its position
+0x02033888 Collectible_CanSpawnReward  # 0 for types 0x86, 0x8C, 0x90, 0x91, else 1; gates object 0x10A + SE_success after 10 rubs in State1
+0x020338ac Collectible_SetWobbleAngle  # (angle): +0x24C = sin, +0x250 = cos; from the touch-rub state and the wobble decay (Vfunc4C)
+0x020338cc Collectible_State2  # state tables 0x02097790/98/C0: in a hub, vfunc 0x48(0) if touch lock 0x027E0BC8+0x69D set, else vfunc 0x48(1)
+0x02033be8 thunk_Collectible_Draw  # this -= 0x48, then func_020336d8
+0x02033ea4 MineB_Explode  # spawns 0x11A at its position, +0xD4 |= 1, Minimap_RemoveObject, Object_Destroy, TrapList_Remove; from OnRacerHit
