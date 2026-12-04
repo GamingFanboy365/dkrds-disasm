@@ -3477,3 +3477,47 @@
 #
 0x0205229c Obj0EEB_Dtor  # vtable 0x0209A18C: a subclass of Obj0EE that no constructor stores (unused)
 0x020522b8 Obj0EEB_DeletingDtor
+0x0203401c Racer_GetStatModifiers  # (racer, kind 0-13) -> 0x18-byte s16 modifier block from table 0x02097C70[info(+0xBC)->0x24]; for vfunc 0x3C
+0x020340b4 Racer_StartBoost  # (racer, kind): +0x808 = &0x02097FA4[kind*0x1C], +0x80C timer = def[4], +0x84C = kind, vfunc 0x5C(1)
+0x0203411c Racer_StartScaledBoost  # (racer, scale): boost kind 10, timer *= scale; scale saved to / read from ghost(+0x1CC)+0xC
+0x02034164 Racer_SetControlScheme  # (racer, scheme; 0 -> 2): +0x184 = button-mask table from 0x0209793C[scheme]
+0x0203417c Racer_DecodeButtons  # (racer, pressed, held): tests the +0x184 button masks, writes control flags +0x174..+0x17F
+0x020342a4 Vec_ShiftLeft4  # (src, dst): dst = src << 4 per component
+0x020342b8 Vec_ShiftRight4  # (src, dst): dst = src >> 4 per component; source values -1 and -2 give 0
+0x0203463c Racer_DtorBase  # same body as Racer_Dtor; called by Obj0F7/Obj0F8 destructors
+0x02034ad8 Racer_SetControlMode  # (racer, mode): +0x180 = mode; 3 starts input stream +0x188 and, on playback, the recorded start boost
+0x02034fc8 Racer_Destroy  # Object_Destroy on the object at +0x208 (then cleared) and on the racer; callers CutActor_Dtor, ov01
+0x0203536c Racer_SpawnProjectile  # (racer, type, a, b, handle): spawn at racer, its vfunc 0x44(owner handle, heading, a, b), obj+0x78 = racer
+0x02035410 Racer_SpawnDroppedWeapon  # (racer, type, dy, dist, handle, check, failSe): spawn offset along heading, obj+0xFC = racer; 0 if blocked
+0x020354c0 Racer_FireMissile  # VfuncF8 case 1: by count +0x7F8 spawns 0x143/0x144 (SpawnProjectile) or HomingMissile 0x14C; ammo +0x804
+0x020356c0 Racer_UseBoostWeapon  # VfuncF8 case 2: count 0-2 -> Racer_StartBoost kind 3/4/5 + sound; count 3 spawns 0x14D
+0x020357dc Racer_DropTrap  # VfuncF8 case 3: by count drops 0x145/0x146 (oil), 0x147 (mine), 0x148 (bubble), 0x149 (mine, ammo)
+0x020359bc Racer_UseShield  # VfuncF8 case 4: Racer_StartShield(count+1, 210/330/450/450 frames); returns 0 if one is already active
+0x02035a9c Racer_UseMagnet  # VfuncF8 case 5: Racer_StartMagnet + effect kind 5/6/7 in +0x65E; count 3 spawns 0x14F instead
+0x02035bcc Racer_GetWeaponId  # balloon colour +0x7FC and count +0x7F8 -> weapon id 1-20 (0 = none)
+0x02035cd0 Racer_CollectBalloon  # (racer, colour): from Obj093_OnRacerHit; new colour resets count, same colour count+1 (max 2); sounds, HUD
+0x02035e74 Racer_UpgradeWeaponToMax  # balloon held, count != 3 and +0x890 set: count = 3, ammo 1 (5 for weapon 12), SE_PowerUp; else SE_fail
+0x02036370 Racer_DiscardWeapon  # (racer, broadcast): clears +0x7FC/+0x7F8/+0x804, SE_gen_but_03, removes ammo HUD, net message 0x11
+0x0203644c Racer_StartShield  # (racer, kind 1-4, frames): ends old effect slot +0x65C, +0x658 = timer, new 0x14A effect; probably shield
+0x02036494 Racer_ExpireShield  # zeroes the +0x658 timer if set, so Racer_UpdateShield removes the effect next frame
+0x020364a8 Racer_UpdateShield  # counts +0x658 down, ends effect slot +0x65C when negative, then updates the effect slots (func_020370cc)
+0x02036874 Racer_StartAutopilot  # (racer, flag): info+0x2C = 2, flag -> info+0x1C = 1; vfunc 0x8C outside battle/hub/boss; vfunc 0x3C(mods, 1)
+0x020368e8 Racer_StopAutopilot  # info(+0xBC)+0x2C = 1, vfunc 0x3C(Racer_GetStatModifiers(info+0x3C), 0)
+0x02036910 Racer_CallStartAutopilot  # tail-calls Racer_StartAutopilot(racer, 0); RaceScene_StateRace uses it at the race end
+0x0203691c Racer_StopAutopilotUnlessA9Is1  # Racer_StopAutopilot unless byte +0xA9 == 1
+0x02036930 Racer_FinishTokenTussle  # Racer_StartAutopilot(0), control mode 5 (scene 0x83, +0x218 = 0) or 4; from TokenTussleScene_Callback3
+0x02036964 Racer_StartAutopilotToNode  # (racer, node): Racer_StartAutopilot(1), +0x1DC = node (path node slot of vfunc 0x8C), control mode 6
+0x02036980 Racer_SetField880  # (racer, obj): +0x880 = obj, +0x888 = 1; BossScene_SpawnObjects passes the object it spawned (or 0)
+0x02036990 Racer_UpdateEffect800  # calls vfunc 4 of the heap object at +0x800; deletes it and clears +0x800 when its +0x15 byte is 0
+0x020369c0 Racer_SetEffect800  # (racer, p): +0x800 = p; Obj14F/Obj14E attach a 0x34-byte controller (ctor func_0203da84)
+0x020369c8 Racer_CreateAmmoHud  # local player and +0x806 clear: creates HUD element 0x15 at (0x28, 0xAF), sets +0x806
+0x02036a00 Racer_RemoveAmmoHud  # local player and +0x806 set: Hud_Remove(0x15), clears +0x806
+0x02036a2c Racer_ShowAmmoHud  # (racer, count): local player: creates HUD 0x15 if needed, sends it count (msg 0) and show (msg 3)
+0x02036a6c Racer_StartGhostRecording  # (racer, rec): +0x1CC = rec, input stream +0x188 records to rec+0x4C (0x4B0 bytes), rec+0x14 = info+0x28
+0x02036aa4 Racer_FillGhostHeader  # fills rec(+0x1CC): track, 0x027E0BD0, info+0x34.., name; 0 if +0x19C bit 3; from RaceScene_SaveResults
+0x02036b20 Racer_SetupGhostPlayback  # (racer, rec): sets +0x1C8 bit 1, input stream plays back rec+0x4C, control scheme = rec+0x14
+0x02036d94 Racer_StartSpin  # (racer, amount): if +0x830 == 0: +0x830 = sign, +0x838 = amount, +0x83C = 1/amount; func_02019c18 if local
+0x02036df0 Racer_UpdateSpin  # advances +0x830 to 1.0 then 2.0: angle +0x1A8 out to +0x838 and back to 0; from Obj0F8_VfuncE0
+0x02036eec Racer_StartFloatUp  # (racer, frames): +0x840 = frames, +0x844 = y + 2.5, +0x7E5 near-ground flag, boost timer cut to 1
+0x02036fac Racer_StartMagnet  # (racer, seek, b, range): +0x668 seek timer, +0x664 = b, +0x68C, state +0x670 = 1, target +0x674 = -1; probably magnet
+0x02036fe8 Racer_StartMagnetLink  # (racer, b, range, otherId): +0x664 = b, state +0x670 = 3, target +0x674 = otherId; from func_02037510 (kind 7)
