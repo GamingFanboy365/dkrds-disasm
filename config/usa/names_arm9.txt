@@ -2884,7 +2884,7 @@
 0x02033f60 MineB_Dtor
 0x02033f74 MineB_DeletingDtor
 # vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
-0x020203c0 MeshObject_Update
+0x020203c0 ParticleSystem_Update
 0x0202e65c Mine_Update
 0x0202e794 Mine_Dtor
 0x0202e7a8 Mine_DeletingDtor
@@ -3138,12 +3138,12 @@
 0x0200fbc8 ModelTrigger_Update
 0x0200fbd0 ModelTrigger_Draw
 0x0200fc10 ModelTrigger_LoadModel
-0x020202c0 MeshObject_Ctor  # Object that builds its geometry from a model's meshes (vtable 0x0209606C, abstract)
-0x02020350 MeshObject_Dtor
-0x02020374 MeshObject_DeletingDtor
-0x0202039c MeshObject_DtorBase
-0x020203f8 MeshObject_AllocBuffers
-0x02020638 MeshObject_FreeBuffers
+0x020202c0 ParticleSystem_Ctor  # Object that builds its geometry from a model's meshes (vtable 0x0209606C, abstract)
+0x02020350 ParticleSystem_Dtor
+0x02020374 ParticleSystem_DeletingDtor
+0x0202039c ParticleSystem_DtorBase
+0x020203f8 ParticleSystem_AllocBuffers
+0x02020638 ParticleSystem_FreeBuffers
 0x0202bbd4 Trap_Ctor  # base of the dropped hazards (Mine, OilSlick, BubbleTrap, ...): vtable 0x02096F88, derived from Obj094
 0x0202bf0c Trap_Dtor
 0x0202bf20 Trap_DeletingDtor
@@ -3286,9 +3286,9 @@
 0x0200faa4 SimpleTrigger_Vfunc3C
 0x0200fb50 ModelTrigger_Vfunc3C
 0x02019448 Obj10D_Vfunc3C
-0x02020768 MeshObject_Vfunc3C
-0x02020820 MeshObject_Vfunc40
-0x02021038 MeshObject_Vfunc44
+0x02020768 ParticleSystem_UpdateParticles
+0x02020820 ParticleSystem_CopyParticle
+0x02021038 ParticleSystem_Draw
 0x020216bc Obj0A6_Vfunc14
 0x02023d10 Obj002_Vfunc14
 0x0202422c Obj044_Vfunc14
@@ -3463,7 +3463,7 @@
 #
 # thunks and address-taken handlers (tools/classnames.py)
 0x01fff800 Obj0F8_Callback1
-0x02021188 thunk_MeshObject_Vfunc44
+0x02021188 thunk_ParticleSystem_Draw
 0x02021c04 thunk_Obj094_Vfunc14
 0x020252bc Obj14F_Callback1
 0x020252c4 Obj14F_Callback2
@@ -4065,3 +4065,63 @@
 0x02050604 Obj0EC_SetEnabledGlobal  # Obj0EC_SetEnabled on the instance at 0x020D27B0+4 if any; scene ctors/callbacks
 0x0205061c Obj0EC_GetInstance  # returns the pause menu instance pointer at 0x020D27B0+4 (set by Obj0EC_Ctor)
 0x02041078 PlayTimer_Init  # all 7 slots = -1, frame counter = 1; called on 0x020D0CDC from static init
+0x0201fed8 Heap_InitRegion  # (start, end, nBins, binDefs 8B each): clears region, +0 end, 0xC-byte bins (first, next, max)
+0x0201ff4c HeapBin_Alloc  # (heap, bin, size, align, tag): best-fit free block, splits if >0x100 left, flags 1, clears data
+0x02020054 HeapBlock_Free  # marks block free (tag 2, flags 0) and merges it with free previous/next blocks
+0x020200a4 HeapBlock_Shrink  # (ptr, newSize): gives the tail to the next free block or splits it off; realloc's shrink path
+0x0202012c Heap_ForEachBlock  # (heap or 0=current, callback(block, arg), arg): walks every block of every bin
+0x02020168 Heap_MaxFreeBlockCallback  # ForEachBlock callback: *arg = max(*arg, free block size - 0xC)
+0x02020180 Heap_AllocInHeap  # (heap or 0=current, size, align, tag): HeapBin_Alloc on each bin whose max size fits
+0x020201c8 Heap_FreeLocked  # Heap_Free body under the mutex; block flag 4 first purges the heap inside it
+0x020201ec Heap_FreeUnlockedBlocks  # (heap or 0): frees and merges every block not flagged locked (bit 1); scene change
+0x02020268 HeapRegistry_Clear  # zeroes the 10-slot heap table at 0x020D0B20
+0x0202027c HeapRegistry_Add  # stores heap in first empty slot of the table at 0x020D0B20
+0x0202029c HeapRegistry_Remove  # clears heap's slot in the table at 0x020D0B20
+0x020203e8 ParticleSystem_InitParticles  # (this, buffer flags, max count): +0xB8 = count, then ParticleSystem_AllocBuffers
+0x02020650 ParticleSystem_SetMaxParticles  # +0xB8 = n (particle capacity)
+0x02020658 ParticleSystem_SetModel  # (this, model): +0x78 model, registers its texture bundle, +0x80 texture from section 0x24
+0x02020690 ParticleSystem_InitParticle  # vtable slot 0x34 default: offset 0, upward random velocity (0x800, 0x19A), scale 1.0
+0x020206cc ParticleSystem_UpdateParticle  # vtable slot 0x38 default: vel.y -= 20, offset += vel, re-inits when below y 0
+0x02020704 ParticleSystem_EmitParticles  # (this, n): if +0xC2 or visible, inits up to n new particles (slot 0x34), +0xBA += n
+0x02020798 ParticleSystem_RemoveDeadParticles  # fills slots flagged in +0xB0 with live ones from the end (slot 0x40), shrinks +0xBA
+0x02020814 ParticleSystem_KillParticle  # +0xB0[i] = 1 (removed by ParticleSystem_RemoveDeadParticles)
+0x02020958 ParticleSystem_SetFieldBC  # s16 +0xBC (default 0x1000) passed to the particle draw; probably base particle size
+0x02020960 ParticleSystem_SetColor  # +0xBE RGB555 passed to the draw (default 0x7FFF; Obj113 swaps 0x7FFF/0x2108)
+0x02020968 ParticleSystem_SetParticleOffset  # (this, i, x, y, z): fx16 object-relative position array +0x90
+0x0202098c ParticleSystem_SetParticlePos  # (this, i, x, y, z): fx32 world position array +0x8C
+0x020209a4 ParticleSystem_RandomizeParticleOffset  # (this, i, radius): +0x90[i] = random point in sphere (LCG 0x027E0BF8)
+0x02020aa4 ParticleSystem_RandomizeParticlePos  # (this, i, radius): +0x8C[i] = random point in sphere (RNG 0x027E0C10)
+0x02020bb4 ParticleSystem_SetParticleVelocity  # (this, i, x, y, z): fx16 velocity array +0x94
+0x02020bd8 ParticleSystem_RandomizeParticleVelocityUp  # (this, i, speed, spread, var): random xz in disk, y = speed +- var, normalized
+0x02020d00 ParticleSystem_RandomizeParticleVelocity  # (this, i, radius): +0x94[i] = random vector in sphere
+0x02020e90 ParticleSystem_ResetParticleRotation  # angle +0x98[i] = 0, +0x9C[i] = 0x1000, +0xA0[i] = 0
+0x02020eb4 ParticleSystem_RandomizeParticleRotation  # random angle into +0x98, its Math_SinCos into +0x9C/+0xA0
+0x02020f08 ParticleSystem_SetParticleRotation  # (this, i, angle): +0x98 = angle>>4, Math_SinCos into +0x9C/+0xA0
+0x02020f30 ParticleSystem_RandomizeParticleAlpha  # (this, i, lo, hi): +0xB4[i] = random in [lo, hi); +0xB4 probably alpha 0-31
+0x02020f7c ParticleSystem_AddParticleVelocityY  # (this, i, dy): +0x94[i].y += dy (gravity)
+0x02020f94 ParticleSystem_MoveParticleOffset  # +0x90[i] += velocity +0x94[i]
+0x02020fcc ParticleSystem_MoveParticle  # +0x8C[i] (fx32 position) += velocity +0x94[i]
+0x02021008 ParticleSystem_ScaleParticle  # (this, i, factor): scale +0xA4[i] = FX_Mul(scale, factor)
+0x02021024 ParticleSystem_FadeParticle  # +0xB4[i] -= 1, not below 1 (subclasses kill the particle at 1)
+0x020211a4 Placement_Distance  # (record a, record b): distance between positions +8..+0x10 by hardware sqrt; path cost callback
+0x02021254 PathFinder_Ctor  # zeroes list head/tail/count, +0x10/+0x14, path +0x18/+0x1C (Obj05E_Ctor)
+0x02021268 PathFinder_Dtor  # frees path array, deletes all 0x1C-byte node entries (Obj05E dtors)
+0x02021294 PathFinder_Build  # (pf, start record, cost fn, link base): adds every record reachable over links as entries
+0x0202136c PathFinder_FindEntry  # (pf, record) -> its node entry or 0
+0x02021384 PathFinder_FindPath  # (pf, from, to): A*-style search with cost fn +0x20; stores path, returns &pf+0x18 or 0
+0x0202157c PathFinder_FreePath  # Heap_Free path array +0x18, count +0x1C = 0
+0x02021594 PathFinder_StorePath  # (pf, end entry): allocates +0x18 array of depth+1 records, filled from parent chain
+0x020215c8 PathFinder_ListAppend  # (pf, entry): appends to doubly linked entry list (head +0, tail +4), count +8 += 1
+0x020215e4 PathFinder_ListClear  # unlinks entries until the list is empty
+0x020215fc PathFinder_ListRemove  # (pf, entry): unlinks entry, count +8 -= 1
+0x020216c0 Obj0A6_UpdateBounds  # Object_SetBounds(pos, 0x3000, 0x7000, 0x3000)
+0x02021730 Obj0A6_InitPath  # path +0xCC from placement markers of type 5 after its own record
+0x0202174c Obj0A6_FollowPath  # samples path +0xCC at distance +0x100 into pos +0x20, distance += 0x214
+0x02021c90 Color_HueToRgb555  # hue 0..0xBF (0xC0 wraps) -> RGB555 rainbow colour; Obj117 boost particles
+0x02021d08 Obj117_AllocParticles  # (this, n): ParticleSystem_InitParticles(flags 0x1BD, n); Racer_Vfunc84 (8 or 1)
+0x02021f3c Obj117_StartBoost  # (this, boost kind): +0x148 kind, +0x14C hue from table 0x020961DC, mode +0x140 = 1
+0x02021f58 Obj117_InitParticle  # slot 0x34: boost mode -> hue-cycled colour at pos; else grey puff jittered +-0x200
+0x0202209c Obj117_UpdateParticle  # slot 0x38: move, scale x1.15 up to 0x1666, xz damping 0.97, fade, kill at alpha 1
+0x02022338 Obj114_Emit  # (this, colour, size, max size, alpha): distance-gated, emits 1 or 2 particles; racer vfunc D8
+0x0202243c Obj114_InitParticle  # slot 0x34: at point +0xCC or +0xD8 (odd i), velocity from yaw, colour +0xF2, size +0xF6
+0x02022514 Obj114_UpdateParticle  # slot 0x38: move, spin, scale x1.3 up to +0xF4, damping, fade (twice if +0xF9)

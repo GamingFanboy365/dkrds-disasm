@@ -311,7 +311,7 @@
 0x020f6494 Obj15D_Vfunc44
 #
 # thunks and address-taken handlers (tools/classnames.py)
-0x020e8a04 thunk_MeshObject_Vfunc44_2
+0x020e8a04 thunk_ParticleSystem_Draw_2
 0x020e97f8 thunk_Missile_Vfunc40_2
 0x020e9830 thunk_Obj14E_Vfunc14
 0x020f1f70 Obj056_State2

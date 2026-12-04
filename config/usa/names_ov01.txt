@@ -306,7 +306,7 @@
 0x020f5348 Obj0BC_Vfunc14
 #
 # thunks and address-taken handlers (tools/classnames.py)
-0x020e5f44 thunk_MeshObject_Vfunc44_3
+0x020e5f44 thunk_ParticleSystem_Draw_3
 0x020ebf14 Obj048_Callback1
 0x020f0638 Obj04E_State2
 0x020f08e0 Obj04E_State3
