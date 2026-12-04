@@ -426,6 +426,41 @@ Nothing calls or points to these, so the decoder first left them as
   quiet-NaN tails), although the car test only calls `_deq` and `_dls`.
   Retail builds strip the rest at link time.
 
+## Wi-Fi setup utility data (`dwc/utility.bin`)
+
+`utility.bin` is identical in both builds; what is unused depends on what
+each build passes to `DWC_StartUtility` (see formats.md). Nothing in the
+file is unreferenced by the code: every file is named by some language.
+
+- **Japanese utility, both builds** (never loaded: language 0 needs the
+  Japan region id 3, which no build sets):
+  - the 61 `char/j*` files (83,326 bytes stored): `jb2Ap`, `jb2HlAp`,
+    `jb2HlWiFi`, `jb2Menu`, `jb3HlList1-3`, `jb3List`, `jb3ListBack`,
+    `jb3Way`, `jb4ApList`, `jb4Error`, `jb4HlDns0`, `jb4HlDns1`,
+    `jb4HlGateway`, `jb4HlIp`, `jb4HlMask`, `jb4HlSet1-3`, `jb4HlSsid`,
+    `jb4HlUsb`, `jb4HlWep`, `jb4Usb`, `jb5HlErase`, `jb5HlInfo`,
+    `jb5HlMove`, `jb5HlOption`, `jb5Info`, `jb5Move`, `jb5Multi`,
+    `jb5OptMenu` (`.nsc`); `jbBgHl`, `jbBgOption`, `jbBgStep1`,
+    `jbBgStep2`, `jbBgStep21`, `jbBgStep3`, `jbObjMain`, `jtBgMain`,
+    `jtObjMain` (`.ncg`); `jbBgOption`, `jbBgOption1`, `jbBgStep1`,
+    `jbBgStep11`, `jbBgStep2`, `jbBgStep21`, `jbBgStep3`, `jbBgStep31`,
+    `jbObjKb`, `jbObjMain`, `jbObjWay`, `jtBgMain` (`.ncl`); `jbMain`,
+    `jtMain` (`.nce`); `jtNull`, `jtOption`, `jtStep1-3`, `jtTop` (`.nsc`);
+  - `msg/jap.bmg.l` (74 Japanese messages, 2,181 bytes stored).
+- **USA only**: the 200 French/German/Italian/Spanish `char/` files
+  (`f*`, `g*`, `i*`, `s*`, 50 each, 333,800 bytes stored) and
+  `msg/eng.bmg`, `fre.bmg`, `ger.bmg`, `ita.bmg`, `spa.bmg` (USA always
+  passes English with the US flag, so it loads `usa.bmg`).
+- **EUR only**: `msg/usa.bmg.l` (the US English table with the
+  `1-800-895-1672` support number).
+- **Sound**: sequences 4 and 5 of the SSAR in `sound_data.sdat` (louder
+  copies of sequences 0 and 1) are never passed to `DWCi_SNDlPlay`.
+- **Simple Start Wi-Fi texts** (tentative): messages 13, 36-38, 42 and 55
+  have text only in `usa.bmg` and `jap.bmg` and are empty strings in the
+  five European tables; whether the US utility ever shows them was not
+  traced (a fourth button on the connection-method screen is enabled only
+  by the Japan flag).
+
 ## Download Station demo
 
 See `formats.md` ("Demo: embedded video"):

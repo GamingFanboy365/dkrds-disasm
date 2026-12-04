@@ -1608,32 +1608,300 @@ own banner icon (which shows Wizpig). The same data is stored as assets
 manifest, so it was most likely the icon for a Download Play program
 (e.g. the download-play minigames).
 
-## `dwc/utility.bin` -- Nintendo library data (container documented)
+## `dwc/utility.bin` -- Nintendo library data -- documented
 
-Data for the Nintendo Wi-Fi Connection setup utility that the DWC library
-runs from overlay 5 (path `rom:/dwc/utility.bin`); identical in USA and
-EUR and not game-specific. It is a **miniature NitroROM file system**:
+Data for the Nintendo Wi-Fi Connection settings utility that the DWC library
+in overlay 5 runs when the player opens the Wi-Fi setup from the game's
+Wi-Fi menu (`WifiSetupUtilityState_Update`, ov02 `0x020FC2B0` USA, calls
+`DWC_StartUtility` `0x0211BBD8`). It is not game-specific: screens,
+messages, font, sounds and a DS Download Play program for the utility's
+"transfer settings to another DS" feature. The file is **byte-identical in
+USA and EUR** (898,240 bytes, checked with `cmp`).
+
+It is a **miniature NitroROM file system**. `DWCi_ARClInit` (`0x0212A22C`)
+opens `rom:/dwc/utility.bin`, reads the two offset/size pairs below,
+registers it with `FS_LoadArchive` as archive `dwc` and changes directory to
+`dwc:/`, so every later path is relative to it:
 
 | offset | type | meaning |
 |---|---|---|
 | `+0x00` | u32 | FNT offset (`0x10`) |
-| `+0x04` | u32 | FNT size |
-| `+0x08` | u32 | FAT offset |
-| `+0x0C` | u32 | FAT size (8 bytes per file) |
+| `+0x04` | u32 | FNT size (`0x1498`) |
+| `+0x08` | u32 | FAT offset (`0x14C0`) |
+| `+0x0C` | u32 | FAT size (`0xAB0`, 8 bytes per file) |
 
-The FNT and FAT have the same layout as a DS ROM's. 342 files in four
-directories:
+The FNT and FAT have the same layout as a DS ROM's (FAT offsets relative to
+the start of `utility.bin`). 5 directories (root, `char`, `move`, `msg`,
+`sound`), 342 files. File data starts at `0x1F80` (16 zero bytes after the
+FAT), files are stored in ID order, 4-byte aligned, padded with `0xFF`;
+the last ends one byte before the end of the file.
 
-- `char/` (329): NITRO-System graphics, nearly all LZ-compressed (`.l`
-  suffix, BIOS LZ77 header `0x10`): 230 screens (`.nsc`), 54 character
-  sets (`.ncg`), 33 palettes (`.ncl`), 12 cell sets (`.nce`), one per
-  utility screen and language;
-- `msg/` (9): 7 message tables (`.bmg`) and 2 fonts (`.NFTR`);
-- `sound/` (1): an LZ-compressed sound archive (`.sdat`);
-- `move/` (3): `banner.char` / `banner.plt` (a 32x32 icon) and
-  `child.srl`, a complete 342 KB DS Download Play ROM (generic header
-  `NINTENDO` / `NTRJ`) -- the child program the utility sends to another
-  DS, presumably to move Wi-Fi settings between consoles.
+### Loading and compression
+
+`DWCi_ARClReadEx(path, &size, align)` (`0x0212A0A8`) reads a whole file; if
+the name ends in `.l` (`cmpBack`, `0x0212A03C`) it is decompressed with
+`MI_UncompressLZ8` (BIOS LZ77 type `0x10`: u32 header `0x10 | size<<8`, then
+a flag byte and 8 tokens, literal byte or 2-byte back-reference with length
+`(b>>4)+3` and distance `((b&0xF)<<8|b2)+1`). 339 of the 342 files are
+`.l`; only the three `move/` files are stored raw. **All 339 streams
+decompress to their header size and consume exactly the stored file size**
+(no trailing bytes).
+
+### File table
+
+| dir | files | what |
+|---|---|---|
+| `char/` | 329 | 230 screens `.nsc`, 54 tile sets `.ncg`, 33 palettes `.ncl`, 12 cell tables `.nce` (all `.l`) |
+| `msg/` | 9 | 7 message tables `<lang>.bmg.l` (`usa`, `eng`, `fre`, `ger`, `ita`, `spa`, `jap`) and 2 fonts `lc_m.NFTR.l`, `lc_s.NFTR.l` |
+| `sound/` | 1 | `sound_data.sdat.l` |
+| `move/` | 3 | `child.srl`, `banner.char`, `banner.plt` (raw) |
+
+`char/` names are `<lang><screen><name>.<ext>.l`:
+
+- **first letter, language**: `j` Japanese, `e` English, `f` French, `g`
+  German, `i` Italian, `s` Spanish; `x` = shared by all languages; `y` =
+  shared by the five non-Japanese languages (each `y` file has a `j`
+  counterpart for Japanese; 3 of the 11 pairs are identical, the other 8
+  palettes differ in 4-39 bytes).
+- **second letter, screen**: `t` top screen (loaded with the `GXS_*` sub
+  engine calls), `b` bottom/touch screen (`GX_*` main engine).
+- **then** a step digit for screens (`2` main menu / access-point menu, `3`
+  connection list and method, `4` settings and errors, `5` options) and a
+  name: `Menu`, `Ap`, `Way`, `List`, `ListBack`, `ApList`, `Error`, `Usb`,
+  `Info`, `Move`, `OptMenu`, `Multi`, `None`, `Edit`, `EditAddr`,
+  `ApListBack`; `Hl...` are the 20 headline bars; `Bg...`/`Obj...` are tile
+  sets and palettes; `Main.nce` the cell tables.
+
+Per language letter:
+
+| prefix | `.nsc` | `.ncg` | `.ncl` | `.nce` | total |
+|---|---|---|---|---|---|
+| `e`, `f`, `g`, `i`, `s` (each) | 37 | 9 | 2 | 2 | 50 |
+| `j` | 38 | 9 | 12 | 2 | 61 |
+| `x` | 6 | 0 | 1 | 0 | 7 |
+| `y` | 1 | 0 | 10 | 0 | 11 |
+
+(5 x 50 + 61 + 7 + 11 = 329.) `j` has the 11 Japanese versions of the `y`
+files on top of the 50 per-language ones.
+
+### How the utility picks a language
+
+`DWC_StartUtility(work, language, param)`; `checkParam` (`0x0211BB84`)
+stores `language` (0-5) in `0x02146F8C` (`DWCi_Language`, `0x0211B7EC`) and
+`param` in `0x02146F98`, and rejects language 0 without param bit 4 and any
+other language with it. The game passes:
+
+- language: game language (`0x020D0C48`) 0 English -> 1, 1 French -> 2,
+  2 German -> 3, 3 Italian -> 4, 4 Spanish -> 5, 5 Japanese -> 0;
+- param: from the region id `0x020D0C44` (`Game_SetRegionId`): 1 -> `0x20`,
+  2 -> `0x00`, 3 -> `0x10`. USA sets region 1, EUR region 2; region 3
+  (which `Game_InitLanguage` would pair with game language 5, Japanese) is
+  never set by either build.
+
+Paths in the code are written with the `j` letter (or `x`/`y`).
+`DWCi_Char` (`0x02118F3C`) copies the path and replaces the letter at index
+5 (after `char/`) with `"jefgis"[language]` (`0x0213E314`), except `x`
+(always kept) and `y` (kept unless the language is 0, Japanese). Every
+`char/` load goes through it (`DWCi_CMNlLoadResource` `0x02118F10`,
+`DWCi_HLlLoad` `0x02119138`, `DWCi_STEPlChangeScr` `0x02126C30` and the
+direct palette loads in the screen functions).
+
+The message table is chosen in `DWCi_SceneInit` (`0x0211C1F8`): language 1
+with `param` bit 5 (`DWCi_Flag(2)`) -> `msg/usa.bmg.l`, otherwise
+`msgtables[language]` (`0x02141F74`: `jap`, `eng`, `fre`, `ger`, `ita`,
+`spa`). So:
+
+| build | languages passed | char letters loaded | message table |
+|---|---|---|---|
+| USA | 1 (English only) | `e`, `x`, `y` | `usa.bmg` |
+| EUR | 1-5 | `e`/`f`/`g`/`i`/`s`, `x`, `y` | `eng`/`fre`/`ger`/`ita`/`spa` |
+| (region 3, never) | 0 | `j`, `x` | `jap.bmg` |
+
+`param` bit 4 (`DWCi_Flag(1)`, only for region 3) also switches the
+connection-method screen (`scenesetselectw_*`) from a 3-button to a
+4-button touch layout (rect tables `0x0213EB54`/`0x0213EB94`).
+The low nibble of `param` (`DWCi_Entry`, `0x0211B7DC`) picks the entry
+screen: 0 (this game) loads `jtTop.nsc`, 1 would start at `jtStep1.nsc`
+(both are also loaded later through the step table).
+
+### Formats inside
+
+**The `char/` files have no NITRO-System block headers.** Despite the
+`.nsc/.ncg/.ncl/.nce` extensions they are raw VRAM images that
+`DWCi_CMNlLoadResource` hands whole to `GX(S)_LoadBGnChar`,
+`GX(S)_LoadBGnScr`, `GX(S)_LoadBGPltt`, `GX(S)_LoadOBJ` and
+`GX(S)_LoadOBJPltt`:
+
+| ext | format | sizes (decompressed) |
+|---|---|---|
+| `.nsc` | BG screen, u16 per tile: bits 0-9 tile, 10 h-flip, 11 v-flip, 12-15 palette | 1536 (32x24, a full screen; 109 files), 192 (32x3 headline bar; 108), 2048 (32x32, `tNull`; 6), 2112 (32x33, `b3ListBack`; 6), 1152 (32x18, `xb4ApListBack`; 1) |
+| `.ncg` | 4 bpp tiles, 32 bytes per tile | 8,416-86,272; all multiples of 32 |
+| `.ncl` | 256 BGR555 colours (16 palettes of 16) | always 512; bit 15 clear in all 8,448 colours |
+| `.nce` | cell table, below | 176-2,276 |
+
+4 bpp is confirmed by the code: `initGraph` (`0x0211B8A4`) sets every
+BGxCNT with bit 7 clear (16-colour) on both engines, and no cell object
+sets the 256-colour bit. Screen tile indices fit their tile sets, e.g.
+`eb2Ap` uses tiles up to 635 of `ebBgStep1.ncg`'s 636, `eb3Way` 631 of
+`ebBgStep2`'s 632, `eb5Move` 725 of `ebBgOption`'s 726, `etStep3` 262 of
+`etBgMain`'s 263 (headline and comment screens use higher indices,
+presumably tiles drawn at run time; not checked).
+
+`.nce` cell table (read by `DWCi_CEINlRead` `0x0212A860` /
+`DWCi_CEINlSet` `0x0212A7F8`):
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00 + 8i` | u16 | number of OAM objects in cell `i` |
+| `+0x02 + 8i` | u16 | unknown (not read by the cell code; values 4-1798, high byte non-zero only on some flipped variants) |
+| `+0x04 + 8i` | u32 | offset of the cell's objects from the file start |
+| ... | u16[3] | per object: OAM attr0, attr1, attr2 (copied into OAM with attr3 = 0) |
+
+The cell count is the first offset / 8. Check: in all 12 files the object
+lists follow each other with no gaps and end at the file size (`jtMain` has
+2 padding bytes). Bottom tables have 96-97 cells (246-250 objects), top
+tables 7 (8 for `jtMain`). OBJ tile numbers fit the `ObjMain.ncg` sizes
+with the code's mapping (bottom: 1D, 128-byte units, `DISPCNT |=
+0x00200010`; top: 1D, 32-byte units): e.g. `ebMain` max 653 x 128 <
+83,712, `jtMain` max 442 x 32 < 14,400.
+
+**`.bmg` message tables** (`DWCi_MSGlRead` `0x0211BC9C`, `DWCi_MSGlGet`
+`0x0211BC6C`):
+
+| offset | type | meaning |
+|---|---|---|
+| `+0x00` | char[8] | `MESGbmg1` |
+| `+0x08` | u32 | file size |
+| `+0x0C` | u32 | block count (2) |
+| `+0x10` | u8 | encoding (2, UTF-16) |
+| `+0x11` | 15 bytes | zero |
+| `+0x20` | INF1 | `"INF1"`, u32 block size (320), u16 count (74), u16 entry size (4), u32 0, then u32 offset into DAT1 data per message |
+| `+0x160` | DAT1 | `"DAT1"`, u32 block size, then the strings (UTF-16LE, NUL-terminated, `0x000A` line break, no other control codes) |
+
+The code takes the INF1 entries at `INF1+0x10` and the string data at
+`INF1 + size + 8`; message `n` is `data + entry[n]`. All 7 tables have 74
+messages, sorted offsets, and decode cleanly to the block end. `usa.bmg`
+differs from `eng.bmg` in 24 messages: the US version adds the support
+phone number `1-800-895-1672` to the error texts, and messages 13, 36-38,
+42 and 55 (the "Simple Start Wi-Fi" connection method and a "Please wait a
+moment..." prompt) have text in `usa.bmg` and `jap.bmg` but are **empty
+strings** in all five European tables.
+`DWCi_MSGlGetEx` can overwrite one character with a digit (`'0'+n`).
+Messages 0 and 1 are also the Download Play title and description of
+`child.srl` (see below).
+
+**NFTR fonts**, both always loaded by `DWCi_FNTlInit` (`0x0212AFD4`, table
+`0x02142B54`) with `NNS_G2dFontInitAuto`. Header `RTFN`, BOM `FFFE`,
+version 1.0, block magics stored reversed (`FNIF`, `PLGC`, `HDWC`, `PAMC`):
+
+| font | size | cell | bytes/glyph | bpp | glyphs | encoding byte | CMAP blocks |
+|---|---|---|---|---|---|---|---|
+| `lc_m` | 13,388 | 11x15, baseline 13, line feed 15 | 21 | 1 | 510 | 1 (UTF-16) | `0x20-0x7E` direct, `0x3041-0x3093` and `0x30A1-0x30F6` direct (kana), `0xA2-0xFC` table, one scan list (kanji, symbols) |
+| `lc_s` | 1,716 | 7x11, baseline 9, line feed 11 | 10 | 1 | 116 | 1 | `0x20-0x7E` direct, one scan list (accented Latin) |
+
+Each font has one width block covering all its glyphs, and its code maps
+reach exactly glyphs 0..n-1. `lc_m` contains every character used by all 7
+message tables (51-59 distinct characters per European table, 244 in
+Japanese); the blocks add up to the file size in both fonts.
+
+**`sound_data.sdat`** (`DWCi_SNDlInit` `0x02126B94`,
+`NNS_SndArcInitOnMemory`): a standard SDAT (20,960 bytes) with **no SYMB
+block** (INFO, FAT, FILE only) and three files: one SSAR with **23
+sequences** (the utility's sound effects; 15 distinct data offsets -- 0, 2
+and 4 share one sequence and 1, 3 and 5 another, with 4 and 5 at volume
+100 instead of 60), one SBNK with **16 instruments**
+(14 of type 1, 2 of type 3) and one SWAR with **10 waves** (all
+IMA-ADPCM, 16,000-50,400 Hz). No SSEQ, STRM, player or group entries.
+`DWCi_SNDlPlay(n)` (`0x02126B5C`) is called 169 times; 168 calls pass a
+constant and one picks from `{0,0,0,2}` (`0x02141CE8`), so sequences 0-3
+and 6-22 are played and **4 and 5 never** (louder copies of 0 and 1).
+
+**`move/`** is the "transfer Nintendo WFC configuration to another DS"
+feature (options screen `jb5Move`, messages 26-33). `DWCi_MOVlInit`
+(`0x0211BF28`) fills a Download Play registration from `0x02141EF8` and
+passes it to the MB library (`DWCi_MOV_MBP_RegistFile` `0x021286A8`, then
+`MB_ReadSegment`/`MB_RegisterFile`):
+
+| offset | value |
+|---|---|
+| `+0x00` | `dwc:/move/child.srl` (program sent to the other DS) |
+| `+0x04` | message 0 of the current table (title: "Nintendo WFC Configuration Transfer") |
+| `+0x08` | message 1 (description) |
+| `+0x0C` | `dwc:/move/banner.char` (icon tiles) |
+| `+0x10` | `dwc:/move/banner.plt` (icon palette) |
+| `+0x14` | `0x159` (GGID, tentative) |
+| `+0x18` | byte set to `'1' + language` before the call (purpose not traced) |
+
+- `banner.char`: 512 bytes, 32x32 icon, 4 bpp (16 tiles); `banner.plt`:
+  32 bytes, 16 BGR555 colours.
+- `child.srl` (342,664 bytes) is a complete DS program with a standard ROM
+  header: title `NINTENDO    `, game code `NTRJ`, maker `01`, unit 0,
+  capacity byte 11, region 0, version 0; ARM9 at `0x4000`, `0x26F98`
+  bytes, load `0x02000000`, entry `0x02000850`; ARM7 at `0x2B000`,
+  `0x2869C` bytes, load and entry `0x02380000`; FNT of 9 bytes (root
+  only), empty FAT, no overlays, no banner (offset 0); used ROM size
+  `0x53A00`. The header CRC (`0x642F`) and logo CRC (`0xCF56`) are valid.
+  136 bytes follow the used ROM size (start `61 63 01 00`, then
+  high-entropy data; tentatively the signature block a Download Play child
+  carries, not verified).
+  It is the **receiving side** of the transfer: its ARM9 holds
+  `DWCi_MOV_WH_*` child-side wireless strings ("Connect to Parent",
+  `StartChild`, data sharing) and 7 LZ77-compressed `MESGbmg1` tables of
+  6 messages (English twice, French, German, Italian, Japanese, Spanish),
+  e.g. "Receiving a Nintendo WFC configuration will overwrite the existing
+  configuration on this Nintendo DS. Are you sure you want to receive it?".
+  The sender's own texts say the configuration is erased from the sending
+  DS once transferred (message 27).
+
+### What is loaded
+
+All 129 path strings in overlay 5 (`0x0213E784`-`0x02142B6C`) were traced
+to their loaders, and the language substitution applied for each language:
+every language reaches exactly **68 `char/` files** (USA: the 50 `e`
+files, 7 `x`, 11 `y`), and every one of the 329 `char/` files is named by
+some language, so **no file in `utility.bin` is unreferenced by the code**.
+The headline table (`0x02141C6C`, 20 entries) is indexed by its callers
+with the constants 0, 1, 8, 16-19 and with setting-based values starting at
+2, 5, 9 and 11, consistent with all 20 entries being shown; the top-screen step table (`0x021427AC`) names `tStep1-3`,
+`tOption`, `tTop`.
+
+Loaded per build: **USA 75 files** (68 `char/`, `usa.bmg`, both fonts, the
+SDAT, the 3 `move/` files), **EUR 279** (268 `char/`, 5 European `.bmg`,
+fonts, SDAT, `move/`).
+
+### Checks
+
+- All 342 files parse from FNT/FAT; FAT order equals data order; 339 LZ
+  streams end exactly at the stored size.
+- 230 screens are 1152/1536/2048/2112/192 bytes as listed, every `.ncg` a
+  multiple of 32, every `.ncl` exactly 512.
+- 12/12 `.nce` chains are contiguous and end at the file size.
+- 7/7 `.bmg` have 2 blocks whose sizes add up to the file size, 74
+  messages each.
+- Both NFTR block chains end at the file size; glyph count = width entries =
+  mapped codes.
+- SDAT FAT entries point at `SSAR`, `SBNK`, `SWAR` magics; counts as above.
+- `child.srl` header CRCs recomputed.
+
+### USA vs EUR
+
+`utility.bin` is byte-identical. Overlay 5 is the same code relocated
+(`DWC_StartUtility` `0x0211EF58` in EUR); its 129 path strings and the
+`"jefgis"` table are identical and in the same order. The only difference
+in behaviour is what the game passes: USA language 1 with `param` `0x20`
+(US message table), EUR language 1-5 with `param` 0.
+
+### Unused content
+
+See `docs/unused.md`. In both builds the 61 `j` files and `jap.bmg` are
+never loaded (Japanese needs region 3), SSAR sequences 4-5 are never
+played, and the Simple Start messages exist only in `usa.bmg`/`jap.bmg`.
+USA in addition never loads the `f`/`g`/`i`/`s` files and the five
+European tables; EUR never loads `usa.bmg`.
+
+`tools/dwcutil.py` walks the file system, decompresses, resolves the
+per-language paths and parses the BMG and cell tables
+(`python3 tools/dwcutil.py build/usa/extract/files/dwc/utility.bin`).
 
 ## Demo: embedded video (VX stream) -- documented
 
