@@ -141,7 +141,7 @@
 0x020e6dec RaceScene_SendSubScreenHud
 0x020e7858 RaceScene_InitPlayers
 0x020e79fc RaceScene_SpawnRacers
-0x020e8024 RaceScene_FindObject
+0x020e8024 RaceScene_SetObj0ECEnabled
 0x020e80b8 RaceScene_FindObjectEC
 0x020e80c4 RaceIntro_Ctor
 0x020e8130 RaceIntro_Dtor
@@ -191,7 +191,7 @@
 0x020ec804 thunk_ModelObject_Draw_2
 0x020ed80c Obj074_State1
 0x020ed86c Obj074_State2
-0x020ed994 Obj074_Callback1
+0x020ed994 Obj074_StateFall
 0x020edfd4 Obj09E_State1
 0x020ee000 Obj09E_State2
 0x020ee028 Obj09E_State3

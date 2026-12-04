@@ -2848,7 +2848,7 @@
 0x0204abfc GridPicker_BuildPage
 0x0204adc8 GridPicker_UpdateCursor
 0x0204af38 GridPicker_SetItems
-0x0204b088 GridPicker_IsTabEnabled
+0x0204b088 GridPicker_GetTabItemCount
 0x0204b164 GridPicker_MoveCursor
 0x0204b278 GridPicker_SetTabs
 0x0204b3c8 GridPicker_FreeTabs
@@ -3024,10 +3024,10 @@
 0x02057220 HudManager_CreateText
 0x0205723c HudManager_CreateTimer
 0x02057258 HudManager_CreateType0
-0x0205778c HudElement_Vfunc28
+0x0205778c HudCounter_SetRange
 0x0205a000 Minimap_Callback1
 0x0205a050 Minimap_Callback2
-0x0205e9e8 Obj047_Callback1
+0x0205e9e8 Obj047Collider_CallOwnerVfunc10
 0x0205ea1c Obj0E0_Callback1
 0x02001f84 MpHostPage_Callback1
 0x0200be24 NetSession_GetLinkLevel
@@ -3047,7 +3047,7 @@
 0x0204c834 DataBrowser_SetMode
 0x0204c844 DataBrowser_RefreshButtons
 0x0204ca74 DataBrowser_SetCaption
-0x0204cb18 DataBrowser_ChangeEntry
+0x0204cb18 DataBrowser_ChangeCategory
 0x0204cc20 DataBrowser_ShowEntry
 0x0204d4d8 DataBrowser_Callback1
 0x0204d55c DataBrowser_Callback2
@@ -4178,12 +4178,12 @@
 0x020563fc HudDigits_Init
 0x02056444 HudDigits_Dtor
 0x02056460 HudDigits_DrawGlyph
-0x020564ec HudElement_Vfunc10
+0x020564ec HudElement_Dtor
 0x02056510 HudElement_SetDef
 0x0205652c HudElement_SetAnchor
 0x02056614 HudElement_Update
 0x0205698c HudElement_FindPartByKind
-0x020576b8 HudPosition_Callback1
+0x020576b8 HudCounter_DestroySprites
 0x02058064 HudSplitBanner_SetDef
 0x02058094 HudSplitBanner_Refresh
 0x020581d8 HudSplitBanner_UpdateSize

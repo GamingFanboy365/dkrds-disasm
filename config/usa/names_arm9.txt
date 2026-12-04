@@ -2851,7 +2851,7 @@
 0x0204a270 GridPicker_BuildPage  # cell sprites and the "%d/%d" page counter
 0x0204a43c GridPicker_UpdateCursor
 0x0204a5ac GridPicker_SetItems  # copies the item id list (count +0xF0)
-0x0204a6fc GridPicker_IsTabEnabled
+0x0204a6fc GridPicker_GetTabItemCount
 0x0204a7d8 GridPicker_MoveCursor
 0x0204a8ec GridPicker_SetTabs  # vtable +0x08
 0x0204aa3c GridPicker_FreeTabs
@@ -3054,10 +3054,10 @@
 0x020560b8 HudManager_CreateText
 0x020560d4 HudManager_CreateTimer
 0x020560f0 HudManager_CreateType0
-0x02056624 HudElement_Vfunc28
+0x02056624 HudCounter_SetRange
 0x02058d30 Minimap_Callback1
 0x02058d80 Minimap_Callback2
-0x0205d6fc Obj047_Callback1
+0x0205d6fc Obj047Collider_CallOwnerVfunc10
 0x0205d730 Obj0E0_Callback1
 # thunks and address-taken handlers (tools/classnames.py)
 0x0200be6c NetSession_GetLinkLevel
@@ -3075,7 +3075,7 @@
 0x0204bea8 DataBrowser_SetMode
 0x0204beb8 DataBrowser_RefreshButtons
 0x0204c0e8 DataBrowser_SetCaption
-0x0204c18c DataBrowser_ChangeEntry
+0x0204c18c DataBrowser_ChangeCategory
 0x0204c294 DataBrowser_ShowEntry
 # thunks and address-taken handlers (tools/classnames.py)
 0x0204cb4c DataBrowser_Callback1
@@ -3878,7 +3878,7 @@
 0x020553d4 HudDigits_Init  # HudManager+0x2DC: 11 text sprites for '0'-'9' and ':' (table 0x0208D9C0)
 0x0205541c HudDigits_Dtor  # vfunc 0x10 on each of the 11 glyph sprites
 0x02055438 HudDigits_DrawGlyph  # (digits, glyph, x, y, flag): func_0201354c with flags 4 or 0
-0x020554c4 HudElement_Vfunc10  # empty; HudElement vtable 0x0209A7D0 slot 0x10
+0x020554c4 HudElement_Dtor  # empty; HudElement vtable 0x0209A7D0 slot 0x10
 0x02056efc HudSplitBanner_SetDef  # vtable 0x0209BA04 slot 0x20 (HUD type 4, ids 0xC/0x11/0x14): base SetDef, finds two kind-2 parts (+0x88/+0x8C)
 0x02056f2c HudSplitBanner_Refresh  # slot 4: flags 8/0x10 create the two part sprites (+0x80/+0x84), flag 1 moves them
 0x02057070 HudSplitBanner_UpdateSize  # slot 0: +0x5C/+0x60 = bounding width/height of the two parts
@@ -4368,7 +4368,7 @@
 0x0203dab4 RacerEffect_Start  # (this, handle): +0x1C = handle, then vtable slot 0; Obj14F_Vfunc44, Obj14E_Vfunc14
 0x0203dac0 RacerEffect_Update  # slot 1: if active +0x15: takes the next state +0xC (sets +0x14), calls the state member pointer
 # thunks and address-taken handlers (tools/classnames.py)
-0x02056550 HudPosition_Callback1
+0x02056550 HudCounter_DestroySprites
 #
 0x0200b9d0 NetSession_GetType  # vtable 0x0209375C slot 0x00: returns 1 (WifiSession 4, MBP session 0x0200b114 2)
 0x0200b9d4 NetSession_Shutdown  # slot 0x04: SetState(10) = WM_PowerOff/WM_Disable/WM_Finish sequence
@@ -5808,3 +5808,159 @@
 0x02040c9c Save_GetOtherSlotBillboards  # (out, count): kind 6 = profile +0x1F2 of every other game slot; billboard picker
 0x02040cac Save_ReadOtherSlotsFieldOrError  # Save_ReadOtherSlotsField, error handler 0x0205DE60 on failure
 0x02040cbc Save_ReadOtherSlotsField  # (kind 1/6, out u16[], count*): reads each entry 7 item but the current slot
+0x02048d24 FollowCamera_IsLineClear  # (this, pt): World_RaycastBetween from eye +0x10 to pt; 1 if nothing hit; from 0x020489F8
+0x02048d74 FollowCamera_UpdateFov  # lerps +0x104 by target racer (+0xC0) boost kind 7/8/9 / +0xE4, World +0x5C via func_02018740; probably FOV
+0x02048e34 FollowCamera_Update  # slot 1 of follow-camera vtables 0x02099AAC/0x02093354/0x02093464: follows racer +0xC0, vfuncs 0x10/0x14
+0x02049108 FollowCamera_UpdateAngles  # vtable 0x02099AAC slot 0x10: empty (HovercraftCamera overrides it)
+0x0204a068 GridPicker_LayoutCells  # cell x/y (+0xAC, 0x14 each) for rows +0x7C x cols +0x80; marker sprite 0x10F1 (+0xB8) on current id
+0x0204a56c GridPicker_Hide  # next state +0xD0 = 4 (slide out), then +0xD4 = 2 (hidden), closing flag +0xD8 = 1, +0x104 = 1
+0x0204a58c GridPicker_Show  # next state +0xD0 = 5 (slide in), +0xD8 = 0, selection +0xE4 = -1, +0x104 = 1
+0x0204a600 GridPicker_MarkEnabledCells  # cell +0x10 = 1 for ids in item list +0xEC (count +0xF0), or all if current tab flag bit 0
+0x0204a690 GridPicker_IsSelectionEnabled  # selection +0xE4 != -1: 1 if tab flag bit 0, else enabled byte (+0x10) of the cell with that id
+0x0204a6f4 GridPicker_GetItemCount  # +0xC8: number of items sorted into tabs by GridPicker_SetTabs
+0x0204a70c GridPicker_IsClosed  # closing flag +0xD8 set and both state +0xCC and next state +0xD0 == 2 (hidden)
+0x0204a730 GridPicker_IsActive  # state +0xCC == 1 (interactive)
+0x0204a740 GridPicker_DrawCursorFrame  # (this, x, y): draws sprite +0x74 four times (flipped corners) around the cell, half size +0x8C
+0x0204aa28 GridPicker_RebuildTabs  # GridPicker_FreeTabs then vtable +0x08 (GridPicker_SetTabs)
+0x0204aba0 Obj0EF_State1  # set by Init: creates sprite 0x14A/0x149 at x 0xF2 (+0x54), slides it down to y 14, then State2
+0x0204ac24 Obj0EF_State2  # touch inside x 0xE2-0x102, y -2..0x1E (the corner button): +0x58 = 1, then State3
+0x0204ac7c Obj0EF_State3  # slides sprite +0x54 up; at y <= -16 sets done flag +0x59
+0x0204baa0 LinkMsg_InitHeader  # (buf, type, relay): byte0 = type | 0x40 | (relay ? 0x80 : 0); DataBrowser link messages
+0x0204be08 DataBrowser_OnSendAll  # if +0xD3: +0x108 = 1, clears +0x10C/+0x110/+0x114, state 6, hides SEND / SEND ALL labels
+0x0204be50 DataBrowser_OnErase  # if +0xD0 (can erase): shows the "ERASE THIS?" YES/NO prompt (+0x5C = 1)
+0x0204be70 DataBrowser_OnFavorite  # if +0xD1 and entry not already favourite: set favourite, update star, state 4
+0x0204c15c DataBrowser_SelectCategoryByType  # (this, save type): +0x7C = index in category table 0x0208D098 (6 x 12 bytes)
+0x0204c230 DataBrowser_UpdateButtonFlags  # entries present: mode 1 -> can erase +0xD0 / favourite +0xD1; else send +0xD2 / send all +0xD3
+0x0204c640 DataBrowser_ChangeRecord  # (this, delta): record index +0x8C wraps over dir +0x84 count; ShowEntry, counter, buttons
+0x0204c6b0 DataBrowser_ShowCounter  # "%d/%d" record counter label (object 0x129) at +0x74; not in state 8
+0x0204c78c DataBrowser_SelectRecordById  # (this, id): finds dir entry whose header +8 == id, shows it
+0x0204c7c0 DataBrowser_PlaySound  # PLAY SFX: loads the current record; category type 2: SoundClip_Unpack and plays it, state 2
+0x0204c820 DataBrowser_ConfirmErase  # YES on the erase prompt: state = 3 when the dir has entries
+0x0204c838 DataBrowser_SetCurrentFavorite  # favourite of the category type = current record id (-1 when empty)
+0x0204c884 DataBrowser_IsCurrentFavorite  # type 1: record id == 0x020D1230+0x34, type 6: +0x32
+0x0204c8e8 DataBrowser_SetFavoriteId  # (this, type, id): type 1 stores 0x020D1230+0x34 and +0x32 (falls through), type 6 +0x32
+0x0204c900 DataBrowser_UpdateFavoriteIcon  # shows/hides star sprite (+0x30) by DataBrowser_IsCurrentFavorite; not in mode 3
+0x0204c930 DataBrowser_ShowReceiveMessage  # (this, kind) label +0xFC: gift received / no memory / duplicate / ghost not good enough
+0x0204c9fc DataBrowser_ShowSendMessage  # (this, kind) label +0xFC: "Data sent successfully!" / "Recipient has insufficient space!"; 0 clears
+0x0204ca9c DataBrowser_UpdateReceiveMessage  # timer +0x100 (counts up from -0x78, then back to waiting text) and label blink
+0x0204caf4 DataBrowser_UpdateSendMessage  # timer +0x100 (clears the message at 0) and label blink
+0x0204cc3c RaceStartBoost_Init  # (this, racer): +0x14 racer, input handler, +0xE = racer button mask [+0x184][0] (accelerate)
+0x0204cc6c RaceStartBoost_UpdateCountdown  # (this, frames to GO): press < 7 -> boost kind 0xB, < 3 -> 0xC; held at 7..49 -> failed +0x18
+0x0204ccc0 RaceStartBoost_Apply  # at GO: Racer_StartBoost(+0x1C kind) + sound, or nothing if failed; done +0x20, removes handler
+0x0204cd10 RaceStartBoost_UpdateAfterGo  # (this, frames since GO): press within 3 frames -> kind 0xB and apply; done at 3
+0x0204cd90 RaceStartBoost_Dtor  # removes the input handler if still registered; Obj10EBase destructors
+0x0204cdb0 RaceStartBoost_PlaySound  # (this, perfect): SE_zipper_big (0x38) or SE_zipper_01 (0x2E), volume by camera distance
+0x0204cfec Obj0F2_SetupCanvas  # (this, size mode, ..): 64/32/16 px canvas, undo +0x94 / original +0x98 buffers, tool sprites
+0x0204d1f8 Obj0F2_SetDone  # +0x48 = 1; WishesScene icon/billboard editor update
+0x0204d200 Obj0F2_OnToolButton  # (this, button): 0-3 tool +0xA0/+0xA4, 4 undo, 5 clear, 6 OK if modified (+0x48), 7-9 brush +0x9E
+0x0204d5ec Obj0F2_GetImageSize  # 4bpp bytes for size mode +0xAC: 0 -> 0x800 (64x64), 1 -> 0x200, 2 -> 0x80
+0x0204d614 Obj0F2_ExportTiled  # (this, buf, size): canvas -> tiled 4bpp (func_02043CE8); returns size, 0 if buffer too small
+0x0204d63c Obj0F2_ExportLinear  # (this, buf, size): canvas -> packed 4bpp rows (func_02043C6C); returns size or 0
+0x0204d664 Obj0F2_ImportTiled  # (this, buf, size, keep): tiled 4bpp -> canvas; keep: also snapshot to original +0x98; SaveUndo
+0x0204d6a4 Obj0F2_ImportLinear  # (this, buf, size, keep): packed 4bpp -> canvas; keep: copies buf to +0x98; SaveUndo
+0x0204d6e0 Obj0F2_SaveUndo  # canvas -> undo buffer +0x94 (packed 4bpp)
+0x0204d704 Obj0F2_Undo  # undo buffer +0x94 -> canvas
+0x0204d728 Obj0F2_UpdateDrawSound  # while drawing (touch, +0xC8): looped SE_carve_01 (+0xCC), pitch/volume by stroke speed; else stops
+0x0204d7ec Obj0F2_IsModified  # exports canvas and compares with original +0x98 (Mem_EqualSized); 1 if different
+0x0204d82c Obj0F0_CtorBase  # Obj0F0 constructor copy (vtable 0x02099C18, sprite list +0x48, canvas +0x54) called by Obj108_Ctor
+0x0204d8ec Obj0F0_DtorBase  # Obj0F0 destructor copy called by Obj108_Dtor / Obj108_DeletingDtor
+0x020554c8 HudElement_DeletingDtor  # vtable 0x0209A7D0 slot 0x14: operator_delete
+0x020554d4 HudElement_DtorBase  # empty base destructor called by the HUD subclass destructors
+0x020554d8 HudElement_SetHidden  # +0x7C (sprites get flag 4) and dirty +0x54; RaceScene_CreateHud
+0x02055530 HudElement_SetSlideSpin  # (this, speed): +0x68 = speed << 16, angle +0x66 = 0, flag +0x64 |= 1 (rotates while sliding)
+0x0205554c HudElement_SetRefreshEnabled  # (this, bool): clears / sets flag 4 of +0x64 (when set Update does not refresh sprites)
+0x02055570 HudElement_SetPriority  # +0x6C OBJ priority (Sprite_SetPriority on the parts), dirty if built
+0x02055584 HudElement_UpdateSlideOffset  # off-screen offset +0x30/+0x34 from anchor edge +0x48 (0 bottom, 1 top, 2 right, 3 left) and size
+0x02055894 HudElement_ApplyRefresh  # (this, flags): 0x40 UpdateSize; built: 0x20 DestroySprites else Refresh; 8 builds (+0x57 = 1)
+0x02055928 HudElement_DestroySpritesIfBuilt  # vfunc 0xC when built flag +0x57 is set
+0x0205593c HudDef_FindById  # (id): entry of the 12-byte HUD definition table 0x0209B6D8 {id, type, parts}, NULL if none
+0x02055ad4 HudManager_SetDefaultAnim  # (this, mode, count, speed): +0x2D0/+0x2D4/+0x2D8 used by Hud_CreateDefault
+0x02055cf0 HudManager_DestroySpritesOnScreen  # (this, screen): elements whose +0x1C == screen drop their sprites; RaceScene_Update (1)
+0x02055e68 Hud_CreateDefault  # (id, x, y, .., edge): HudManager_Create with the anim settings from Hud_SetDefaultAnim
+0x02055ea4 Hud_SetDefaultAnim  # (mode, count, speed): every scene's HUD setup passes (3, 0, 0xCD)
+0x02055ef0 Hud_DrawDigit  # (glyph, x, y, flag): HudDigits_DrawGlyph of the manager's digits (+0x2DC)
+0x02055f90 HudTypeTable_CreateElement  # (table +0xB0, type): HashTable_Find factory, calls its create (slot 0); NULL if none
+0x02055fb0 HudTypeTable_Register  # (table, type, factory): key = type, HashTable_Insert unless already present
+0x0205610c HudNoticeIcon_Init  # (slot, priority, screen, flag): sprites +0/+4 = 0, ids +8/+0xC = -1; HUD type 9 (id 0x1A) slots
+0x02056124 HudNoticeIcon_DestroySprite  # deletes main sprite +0 (vfunc 0x10), shown id +8 = -1
+0x02056140 HudNoticeIcon_DestroyBackSprite  # deletes background sprite +4
+0x02056158 HudNoticeIcon_Refresh  # (slot, x, y, hide): on id change: background 0x10CD/0x10C7, main sprite id +0xC palette +0x10
+0x02056208 HudNoticeIcon_Animate  # (slot, x, y): advances main sprite frame by 0.25 (looped), moves both sprites
+0x0205623c HudNoticeIcon_Set  # (slot, sprite id, palette): wanted ids +0xC/+0x10 (character table 0x0209B90C)
+0x02056244 HudNoticeIcon_Clear  # wanted id +0xC = -1
+0x0205624c HudNotice_Dtor  # vtable 0x0209B8E4 (HUD type 9, id 0x1A): DestroySprites (slot 0xC) then base dtor func_020554D4
+0x02056268 HudNotice_DeletingDtor  # HudNotice_Dtor + operator_delete
+0x0205628c HudNotice_DestroySprites  # slot 0xC: removes both icons' sprites (+0x80, +0xA0), clears +0xC0 and +0x57
+0x020562bc HudNotice_Reset  # slot 0x18: HudNoticeIcon_Init on +0x80 (flag 0) and +0xA0 (flag 1), +0xC0 = 0, +0x64 = 2
+0x020562ec HudNotice_Refresh  # slot 4: flags 8/0x10 refresh the two icons (second at x - 0x30), else just move them
+0x02056348 HudNotice_HandleMessage  # slot 8: msg 0 value (b<<8)|(kind<<4)|character -> icons from table 0x0209B90C
+0x02056488 HudNotice_UpdateSize  # slot 0: width 0x50 when the second icon is wanted (+0xAC > 0) else 0x20, height 0x20
+0x020564a0 HudCounter_Dtor  # vtable 0x0209B998 (HUD type 0, base of HudPosition/HudFraction): DestroySprites + base dtor
+0x020564bc HudCounter_DeletingDtor  # HudCounter_Dtor + operator_delete
+0x020564e0 HudCounter_DtorBase  # same as HudCounter_Dtor; called by HudPosition and HudFraction destructors
+0x020564fc HudCounter_Reset  # slot 0x18: sprites +0x80/+0x84 = 0, value +0x88 = 0, min +0xA0 0 / max +0x9C 1, scale +0x8C 1.0
+0x02056588 HudCounter_SetDef  # slot 0x20: base SetDef, number part (kind 1) +0x94, icon part (kind 2) +0x90, SetIcon
+0x020565c4 HudCounter_SetIcon  # (this, a, b): +0xA4/+0xA8; -1 in either takes the icon part's ids (def +4/+6)
+0x0205664c HudCounter_UpdateSize  # slot 0: +0x5C/+0x60 = box around number part (font +0x10/+0x11) and icon part
+0x020566f4 HudCounter_Refresh  # slot 4: flags 8/0x10 recreate icon +0x80 and number +0x84 (value +0x88), 1 moves, 2/4 affine
+0x02056904 HudCounter_Add  # (this, n): value +0x88 += n, capped at max +0x9C if clamp +0x99; dirty +0x54
+0x0205694c HudCounter_Subtract  # (this, n): value +0x88 -= n, floored at min +0xA0 if clamp +0x98; dirty +0x54
+0x02056994 HudCounter_SetValue  # (this, v): value +0x88 clamped to min +0xA0 / max +0x9C when enabled; dirty +0x54
+0x020569f8 HudCounter_GetValue  # returns +0x88; BalloonChallengeScene_Callback4
+0x02056a00 HudCounter_HandleMessage  # slot 8: msg 0 SetValue, 1 Add, 2 Subtract
+0x02056a28 HudFraction_Ctor  # HudElement_Ctor, vtable 0x0209B9CC (HUD type 1, id 8), clears sprites +0xAC/+0xB0/+0x80
+0x02056a50 HudFraction_Dtor  # DestroySprites then HudCounter_DtorBase
+0x02056a6c HudFraction_DeletingDtor  # HudFraction_Dtor + operator_delete
+0x02056a90 HudFraction_DestroySprites  # slot 0xC: removes sprites +0xAC, +0xB0, +0x80
+0x02056adc HudFraction_Reset  # slot 0x18: HudCounter_Reset with both clamps (+0x98/+0x99) on
+0x02056af4 HudFraction_UpdateSize  # slot 0: like HudCounter_UpdateSize, number width minus 0xC
+0x02056ba0 HudFraction_Refresh  # slot 4: icon +0x80, value +0x84, "/" text (0x0209B9F8) +0xAC, max +0x9C number +0xB0
+0x02056e68 HudSplitBanner_Dtor  # vtable 0x0209BA04: DestroySprites then base dtor func_020554D4
+0x02056e84 HudSplitBanner_DeletingDtor  # HudSplitBanner_Dtor + operator_delete
+0x02056ea8 HudSplitBanner_DestroySprites  # slot 0xC: removes part sprites +0x80/+0x84, clears +0x57
+0x02056ee0 HudSplitBanner_Reset  # slot 0x18: sprites +0x80/+0x84 = 0, part indices +0x88/+0x8C = -1
+0x0205d6f0 Obj047Collider_CallOwnerVfunc14  # collider vtable 0x0209D514 slot 3: owner +0x44 -> object vfunc 0x14
+0x0205d710 CylinderCollider_CallOwnerVfunc14  # collider vtable 0x0209D4DC slot 3 (Obj0AD/0BF/0DB/03F): owner +0x44 vfunc 0x14
+0x0205d71c CylinderCollider_CallOwnerVfunc10  # vtable 0x0209D4DC slot 4: owner +0x44 -> vfunc 0x10(collider, other)
+0x0205d750 Cutscene_CreateActor  # (anim, id, mtx): 0xE28 CutActorBase, 0xE29 CutActor (if 0x027E0BEC->+4), else 0x88-byte func_0201A68C
+0x0205d7d4 Cutscene_CreateProp  # (anim, i, model): 0x10A1/0x116B/0xF54 -> CutBlinkProp/CutAnimProp/CutBlinkProp2, else func_0201A508
+0x0205d870 VisTest_Stub  # empty (returns its first argument); visibility test table 0x0209D5D8 entries 0 and 3
+0x0205d874 VisTest_Always  # returns 1; visibility test table 0x0209D5D8 entry 2
+0x0205d878 VisTest_Never  # returns 0; visibility test table 0x0209D5D8 entry 1
+0x0205d87c VisTest_Dispatch  # (mode, x, y, z): table 0x0209D5D8[mode]; Object_IsVisible passes the mode byte +0x45
+0x0205d894 Error_OnWmDisabled  # WM_Disable callback of Error_Communication: clears the wait flag 0x020D2EEC
+0x0205d928 DownloadPlay_JoinParent  # Game_Init: MB parent BssDesc, LinkManager, Net_JoinHost, waits for message 0x20 (flag 0x020D2EF0)
+0x0205da70 DownloadPlay_OnStartMessage  # link handler 0x20: sets 0x020D2EF0, copies parent settings, Progress_PutMiscFlags
+0x0205dab8 Collision_FilterExclude20500  # range flags & 0x20500 == 0 -> 1; Trap_IsDropPathClear
+0x0205dae0 Collision_FilterRequire4  # range flags & 4 -> 1; Racer_TeleportOntoTrack, Racer_IsStepUpValid
+0x0205daf8 Collision_FilterExclude20100  # range flags & 0x20100 == 0 -> 1; Missile_CheckWallHit
+0x0205db10 Collision_FilterRequire400Obj088  # range flags & 0x400 -> 1; Obj088_Init
+0x0205db1c Collision_FilterRequire400OilSlick  # range flags & 0x400 -> 1 (same as 0x0205DB10); OilSlick_CollectGroundPolys
+0x0205db38 Collision_FilterExclude100Obj044  # range flags & 0x100 == 0 -> 1; Obj044_CheckWallHit
+0x0205db80 SaveRecord_GetTypeSize  # (type): 1 0x220, 2 0x2EE0, 3/4 0x4FC, 5 0x24, 6 0x800, 7 0x328, 8 0xDC8, else 0
+0x0205dbd4 SaveDir_HasRoom  # (kind): types 1/6 fewer than 6 records, 4/5 fewer than 30 (SaveDir_LoadChecked count +8)
+0x0205dc48 SaveRecord_Decode  # (type, rec, dst, size): 2 SoundClip_Unpack, 6 Image_Build4bpp 64x64, else copy; AssetCache_Add
+0x0205dcc4 Player_GetCustomAssetId  # (player 0-7): 0x1100, 0x1173..0x1179; AssetCache_Add kind 1, RaceScene/Results portraits
+0x0205dd28 GhostSlot_GetAssetId  # (slot 0-4): 0x111B..0x111F; AssetCache_Add kind 4 with GhostKey_Make
+0x0205dd70 SaveFS_MountChecked  # SaveFS_Mount, SaveFS_HandleError on failure; Game_Init, EsrbScene
+0x0205dd80 SaveFS_EraseAllChecked  # SaveFS_EraseAll, SaveFS_HandleError on failure
+0x0205dd90 thunk_SaveFS_EraseAll  # tail call; SaveFS_HandleError (corrupt save)
+0x0205dd98 SaveFS_ReturnTrueChecked  # SaveFS_ReturnTrue, error handler on 0; returns 1
+0x0205ddac SaveFS_BeginWriteRecordChecked  # SaveFS_BeginWriteRecord, SaveFS_HandleError on failure
+0x0205ddc0 SaveJob_UpdateChecked  # SaveJob_Update, SaveFS_HandleError on 0; returns 1
+0x0205ddd4 SaveFS_BeginDeleteRecordChecked  # SaveFS_BeginDeleteRecord, SaveFS_HandleError on failure
+0x0205dde8 SaveJob_PollChecked  # thunk_SaveJob_Update, SaveFS_HandleError on 0; returns 1 (DataBrowser, Wishes pickers)
+0x0205ddfc SaveFS_ReadAtChecked  # SaveFS_ReadAt, SaveFS_HandleError when it returns 0
+0x0205de10 SaveRecord_PackChecked  # SaveRecord_Pack, SaveFS_HandleError on failure
+0x0205de24 SaveDir_LoadChecked  # SaveDir_Load, SaveFS_HandleError on failure
+0x0205de38 SaveFS_FindFreeSlotChecked  # SaveFS_FindFreeSlot, SaveFS_HandleError on failure
+0x0205de4c SaveDir_ReadRecordChecked  # SaveDir_ReadRecord, SaveFS_HandleError on failure
+0x0205de60 SaveFS_HandleError  # by SaveFS_GetStatus: 3-8 Error_CardRead; 9/0xD erase/delete + Error_SaveCorrupt; 10-12 Save_RequestDeleteGameSlot
+0x0205e0ec Obj0E6_CheckShock  # touched +0x2C2, cooldown +0x310 > 10, local racer: racer +0x284 |= 0x40, Obj159 sparks, rumble, flash
+0x0205e18c Obj0E6_UpdateSound  # cooldown +0x310 += 1; SE_elec_arc loop (+0x30C) volume 1.0/0.4 by distance, stopped when quiet
+0x0205e334 Obj159_InitParticle  # slot 0x34 (i): size 0xCCD or 0x800 (+0xE8), random offset 0x4CD / velocity, life 31
+0x0205e418 Obj159_UpdateParticle  # slot 0x38 (i): age +0xC8, fade, kill at life 1, velocity y += 1, drag 0xFD7, move
+0x0205e9a4 DWCi_Acc_ClearDirtyFlag  # clears bit 0 of +0x20 and recomputes the CRC32 of the 0x3C-byte user data into +0x3C
+0x0205fd54 SOCLi_CopyWriteData  # (dst, max, cmd): copies from the two pending pieces (+0x10/+0x14, +0x18/+0x1C), advances them
+0x0205fdb0 SOCLi_TrimToMssMultiple  # (size): TCP: rounded down to a multiple of 2*MSS (peer +0x2C/+0x2E, config 0x020D2F08+0x24)
+0x0208bb90 TrackScenes_StaticInit  # constructs the 52 race and 7 hub scene descriptors (RaceScene_Create/HubScene_Create)
