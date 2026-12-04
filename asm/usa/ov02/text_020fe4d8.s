@@ -864,8 +864,8 @@ ov02_data_020fec2c: @ 0x020fec2c
 	.word 0x00000001, 0x00000000, 0x00000000, 0x146d146c
 	.word 0x0000146e, 0x00000000
 
-	thumb_func_start ov02_func_020fef74
-ov02_func_020fef74: @ 0x020fef74
+	thumb_func_start EsrbScene_StaticInit
+EsrbScene_StaticInit: @ 0x020fef74
 	push {r3, lr}
 	ldr r0, ov02_data_020fef90 @ =0x02100eec
 	ldr r1, ov02_data_020fef94 @ =0x020ff354
@@ -889,7 +889,7 @@ ov02_data_020fef9c: @ 0x020fef9c
 ov02_data_020fefa0: @ 0x020fefa0
 	.word 0x02100ee0
 ov02_data_020fefa4: @ 0x020fefa4
-	.word ov02_func_020e2200
+	.word EsrbScene_DescriptorDtor
 
 	thumb_func_start ov02_func_020fefa8
 ov02_func_020fefa8: @ 0x020fefa8
@@ -998,7 +998,7 @@ ov02_data_020ff080: @ 0x020ff080
 ov02_data_020ff084: @ 0x020ff084
 	.word 0x02100f6c
 ov02_data_020ff088: @ 0x020ff088
-	.word ov02_func_020f2cdc
+	.word MultiplayerMenuScene_DescriptorDtor
 ov02_data_020ff08c: @ 0x020ff08c
 	.word 0x02100f78
 ov02_data_020ff090: @ 0x020ff090
@@ -1024,8 +1024,8 @@ ov02_data_020ff0b4: @ 0x020ff0b4
 ov02_data_020ff0b8: @ 0x020ff0b8
 	.word 0x02100f60
 
-	thumb_func_start ov02_func_020ff0bc
-ov02_func_020ff0bc: @ 0x020ff0bc
+	thumb_func_start TrackEditorScene_StaticInit
+TrackEditorScene_StaticInit: @ 0x020ff0bc
 	push {r3, lr}
 	ldr r0, ov02_data_020ff0d8 @ =0x02100fd4
 	ldr r1, ov02_data_020ff0dc @ =0x021005dc
@@ -1049,7 +1049,7 @@ ov02_data_020ff0e4: @ 0x020ff0e4
 ov02_data_020ff0e8: @ 0x020ff0e8
 	.word 0x02100fc8
 ov02_data_020ff0ec: @ 0x020ff0ec
-	.word ov02_func_020f6e94
+	.word TrackEditorScene_DescriptorDtor
 
 	thumb_func_start ov02_func_020ff0f0
 ov02_func_020ff0f0: @ 0x020ff0f0
@@ -1292,8 +1292,8 @@ ov02_data_020ff2e0: @ 0x020ff2e0
 ov02_data_020ff2e4: @ 0x020ff2e4
 	.word ov02_func_020fc5d4
 
-	thumb_func_start ov02_func_020ff2e8
-ov02_func_020ff2e8: @ 0x020ff2e8
+	thumb_func_start FrontEndScene_StaticInit
+FrontEndScene_StaticInit: @ 0x020ff2e8
 	push {r3, lr}
 	ldr r0, ov02_data_020ff304 @ =0x0210136c
 	ldr r1, ov02_data_020ff308 @ =0x02100ca4
@@ -1317,8 +1317,8 @@ ov02_data_020ff310: @ 0x020ff310
 ov02_data_020ff314: @ 0x020ff314
 	.word 0x02101360
 ov02_data_020ff318: @ 0x020ff318
-	.word ov02_func_020fe1dc, ov02_func_020fef74, ov02_func_020fefa8, ov02_func_020fefd0
-	.word ov02_func_020feff8, ov02_func_020ff0bc, ov02_func_020ff0f0, ov02_func_020ff2e8
+	.word FrontEndScene_DescriptorDtor, EsrbScene_StaticInit, ov02_func_020fefa8, ov02_func_020fefd0
+	.word ov02_func_020feff8, TrackEditorScene_StaticInit, ov02_func_020ff0f0, FrontEndScene_StaticInit
 	.word 0x00000000, 0x00000000
 ov02_data_020ff340: @ 0x020ff340
 	.word 0x0000003c, 0x00000001, 0x00000000, 0x00000000
@@ -1330,8 +1330,8 @@ ov02_data_020ff354: @ 0x020ff354
 ov02_data_020ff368: @ 0x020ff368
 	.word EsrbScene_Dtor, EsrbScene_DeletingDtor, MenuScene_Start, MenuScene_Update
 	.word EsrbScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
-	.word EsrbScene_SetupDisplay, EsrbScene_Load, func_020453d8, func_02045468
-	.word ov02_func_020e2240, func_020454a8, func_020454ac, func_020454f4
+	.word EsrbScene_SetupDisplay, EsrbScene_Load, MenuScene_StateFadeIn, MenuScene_StateSlideIn
+	.word ov02_func_020e2240, MenuScene_PreUpdate, MenuScene_StateSlideOut, MenuScene_StateFadeOut
 ov02_data_020ff3a8: @ 0x020ff3a8
 	.asciz "ESRB_SCREEN.lev"
 ov02_data_020ff3b8: @ 0x020ff3b8
@@ -1388,7 +1388,7 @@ ov02_data_020ff4d0: @ 0x020ff4d0
 	.word ov02_func_020e4e5c, ov02_func_020e4eb4, MenuScene_Start, MenuScene_Update
 	.word MenuScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov02_func_020e4f10, ov02_func_020e4fdc, ov02_func_020e5064, ov02_func_020e5078
-	.word func_02045714, ov02_func_020e50c0, ov02_func_020e50f4, ov02_func_020e5108
+	.word PagedMenuScene_StateMain, ov02_func_020e50c0, ov02_func_020e50f4, ov02_func_020e5108
 	.word ov02_func_020e4ff4, ov02_func_020e50ac, ov02_func_020e50e0, ov02_func_020e515c
 	.word 0x00000000, 0x00000000
 ov02_data_020ff528: @ 0x020ff528
@@ -1609,8 +1609,8 @@ ov02_data_020ffc44: @ 0x020ffc44
 	asrs r0, r4, #0xc
 	lsls r4, r0, #8
 	.word SceneBase_OnHBlank, ov02_func_020e80f8, ov02_func_020e6ad0, ov02_func_020e6ff0
-	.word ov02_func_020e8298, ov02_func_020e86b8, func_020454a8, func_020454ac
-	.word func_020454f4
+	.word ov02_func_020e8298, ov02_func_020e86b8, MenuScene_PreUpdate, MenuScene_StateSlideOut
+	.word MenuScene_StateFadeOut
 ov02_data_020ffcac: @ 0x020ffcac
 	.asciz "LEVEL_RESULTS.lev"
 	.byte 0, 0
@@ -1829,8 +1829,8 @@ ov02_data_021003a4: @ 0x021003a4
 ov02_data_021003b8: @ 0x021003b8
 	.word MultiplayerMenuScene_Dtor, MultiplayerMenuScene_DeletingDtor, MenuScene_Start, MenuScene_Update
 	.word MenuScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
-	.word MultiplayerMenuScene_SetupDisplay, MultiplayerMenuScene_Load, func_020453d8, func_02045468
-	.word ov02_func_020f2a1c, ov02_func_020f2b90, func_020454ac, func_020454f4
+	.word MultiplayerMenuScene_SetupDisplay, MultiplayerMenuScene_Load, MenuScene_StateFadeIn, MenuScene_StateSlideIn
+	.word ov02_func_020f2a1c, ov02_func_020f2b90, MenuScene_StateSlideOut, MenuScene_StateFadeOut
 ov02_data_021003f8: @ 0x021003f8
 	.asciz "LEVEL_FE_WIFI.lev"
 	.byte 0, 0
@@ -1966,8 +1966,8 @@ ov02_data_02100684: @ 0x02100684
 ov02_data_021006d4: @ 0x021006d4
 	.word TrackEditorScene_Dtor, TrackEditorScene_DeletingDtor, MenuScene_Start, MenuScene_Update
 	.word MenuScene_Shutdown, TrackEditorScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
-	.word TrackEditorScene_SetupDisplay, TrackEditorScene_Load, func_020453d8, func_02045468
-	.word ov02_func_020f373c, ov02_func_020f65a4, func_020454ac, func_020454f4
+	.word TrackEditorScene_SetupDisplay, TrackEditorScene_Load, MenuScene_StateFadeIn, MenuScene_StateSlideIn
+	.word ov02_func_020f373c, ov02_func_020f65a4, MenuScene_StateSlideOut, MenuScene_StateFadeOut
 ov02_data_02100714: @ 0x02100714
 	.asciz "LEVEL_FE_TRACK_EDITOR.lev"
 	.byte 0, 0
@@ -2111,9 +2111,9 @@ ov02_data_02100cb0: @ 0x02100cb0
 ov02_data_02100cd0: @ 0x02100cd0
 	.word FrontEndScene_Dtor, FrontEndScene_DeletingDtor, MenuScene_Start, FrontEndScene_Update
 	.word MenuScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
-	.word MenuScene_SetupDisplay, FrontEndScene_Load, func_020453d8, func_02045468
-	.word func_02045714, func_020454a8, func_02045754, func_020454f4
-	.word ov02_func_020fdf40, func_020456d8, func_0204578c
+	.word MenuScene_SetupDisplay, FrontEndScene_Load, MenuScene_StateFadeIn, MenuScene_StateSlideIn
+	.word PagedMenuScene_StateMain, MenuScene_PreUpdate, PagedMenuScene_StateSlideOut, MenuScene_StateFadeOut
+	.word ov02_func_020fdf40, PagedMenuScene_StatePageFadeIn, PagedMenuScene_StatePageFadeOut
 ov02_data_02100d1c: @ 0x02100d1c
 	.asciz "Front_end_car.lev"
 	.byte 0, 0

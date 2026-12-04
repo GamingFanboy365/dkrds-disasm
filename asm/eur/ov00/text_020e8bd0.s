@@ -724,7 +724,7 @@ ov00_func_020e8e70: @ 0x020e8e70
 	adds r1, #1
 	movs r2, #3
 	lsrs r3, r3, #0x10
-	bl func_0200d29c
+	bl LinkManager_Send
 	ldr r4, [r5, #0x2c]
 	bl Net_GetLocalPlayerIdUnchecked
 	movs r1, #0x25
@@ -779,7 +779,7 @@ ov00_data_020e91d4: @ 0x020e91d4
 	adds r1, #2
 	movs r2, #3
 	lsrs r3, r3, #0x10
-	bl func_0200d29c
+	bl LinkManager_Send
 .Lov00_020e91f6:
 	bl Net_IsConnected
 	cmp r0, #0
@@ -876,7 +876,7 @@ ov00_data_020e91d4: @ 0x020e91d4
 	add r1, sp, #0x10
 	ldr r0, [r0]
 	movs r2, #2
-	bl func_0200d29c
+	bl LinkManager_Send
 .Lov00_020e92b6:
 	bl func_02040d08
 	cmp r0, #0
@@ -1838,7 +1838,7 @@ ov00_func_020e9964: @ 0x020e9964
 	ldr r1, ov00_data_020e9974 @ =0x020faa44
 	adds r4, r0, #0
 	str r1, [r4]
-	bl func_0200d980
+	bl AssetDeps_Build
 	adds r0, r4, #0
 	pop {r4, pc}
 ov00_data_020e9974: @ 0x020e9974
@@ -3779,7 +3779,7 @@ ov00_func_020ea81c: @ 0x020ea81c
 	ldr r0, [r0]
 	add r1, sp, #8
 	movs r2, #3
-	bl func_0200d29c
+	bl LinkManager_Send
 .Lov00_020ea876:
 	ldr r0, ov00_data_020ea880 @ =0x020fc064
 	movs r1, #1
@@ -3834,7 +3834,7 @@ ov00_func_020ea88c: @ 0x020ea88c
 	ldr r0, [r0]
 	add r1, sp, #8
 	movs r2, #3
-	bl func_0200d29c
+	bl LinkManager_Send
 .Lov00_020ea8e6:
 	ldr r0, ov00_data_020ea8f0 @ =0x020fc064
 	movs r1, #0
@@ -5486,7 +5486,7 @@ ov00_func_020eb4c8: @ 0x020eb4c8
 	ldr r0, [r0]
 	add r1, sp, #0x10
 	movs r2, #0x14
-	bl func_0200d29c
+	bl LinkManager_Send
 .Lov00_020eb5aa:
 	adds r0, r4, #0
 	bl func_0202f2a0
@@ -5898,7 +5898,7 @@ ov00_func_020eb7c8: @ 0x020eb7c8
 	add r1, sp, #0
 	movs r2, #8
 	str r5, [sp, #4]
-	bl func_0200d29c
+	bl LinkManager_Send
 .Lov00_020eb8e4:
 	add sp, #0x20
 	pop {r4, r5, r6, pc}
@@ -6207,7 +6207,7 @@ ov00_func_020eba9c: @ 0x020eba9c
 	ldr r0, [r0]
 	add r1, sp, #0
 	movs r2, #2
-	bl func_0200d29c
+	bl LinkManager_Send
 .Lov00_020ebb56:
 	adds r0, r4, #0
 	bl func_02036c3c
@@ -6830,7 +6830,7 @@ ov00_func_020ebf54: @ 0x020ebf54
 	ldr r0, [r0]
 	add r1, sp, #0
 	movs r2, #2
-	bl func_0200d29c
+	bl LinkManager_Send
 .Lov00_020ec018:
 	ldr r0, ov00_data_020ec054 @ =0x020face8
 	ldr r2, ov00_data_020ec058 @ =0x027e0bf0
@@ -7119,7 +7119,7 @@ ov00_func_020ec1c8: @ 0x020ec1c8
 	ldr r0, [r0]
 	add r1, sp, #0
 	movs r2, #2
-	bl func_0200d29c
+	bl LinkManager_Send
 .Lov00_020ec24c:
 	adds r0, r5, #0
 	bl ov00_func_020ebcbc

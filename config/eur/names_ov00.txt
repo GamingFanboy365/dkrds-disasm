@@ -77,3 +77,12 @@
 0x020f90f0 Obj15D_Update
 0x020f90f4 Obj15D_Dtor
 0x020f9100 Obj15D_DeletingDtor
+# propagated from usa ov00 by fingerprint
+0x020f2c30 TokenTussleScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020f4ae0 BalloonChallengeScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e5448 RaceScene_Update
+0x020ef4e8 TokenTussleScene_Ctor
+0x020efc88 TokenTussleScene_Update
+0x020f18b4 TokenTussleScene_Dtor  # vtable 0x020F84FC: scenes 0x51-0x64 (third race variant), battles 0x80-0x83, DK Island 0xC4-0xC7
+0x020f1a68 TokenTussleScene_DeletingDtor
+0x020f2c54 BalloonChallengeScene_Ctor

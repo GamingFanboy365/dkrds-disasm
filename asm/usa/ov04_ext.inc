@@ -29,7 +29,7 @@
 	.thumb_set func_0200832c, 0x0200832d
 	.thumb_set func_02008ed8, 0x02008ed9
 	.thumb_set AssetDeps_Add, 0x0200d921
-	.thumb_set func_0200d9d4, 0x0200d9d5
+	.thumb_set AssetDeps_Build, 0x0200d9d5
 	.thumb_set Asset_GetThunk, 0x0200e0cd
 	.thumb_set Object_Destroy, 0x0200e589
 	.thumb_set func_0200e854, 0x0200e855
@@ -95,10 +95,10 @@
 	.thumb_set func_02019ef8, 0x02019ef9
 	.thumb_set func_02019f14, 0x02019f15
 	.thumb_set func_0201a344, 0x0201a345
-	.thumb_set func_0201a4a4, 0x0201a4a5
-	.thumb_set func_0201a590, 0x0201a591
-	.thumb_set func_0201a614, 0x0201a615
-	.thumb_set func_0201a688, 0x0201a689
+	.thumb_set ModelProp_Ctor, 0x0201a4a5
+	.thumb_set ModelProp_Update, 0x0201a591
+	.thumb_set ModelProp_Draw, 0x0201a615
+	.thumb_set ModelProp_Vfunc04, 0x0201a689
 	.thumb_set func_0201b2c4, 0x0201b2c5
 	.thumb_set func_0201b2cc, 0x0201b2cd
 	.thumb_set func_0201cf94, 0x0201cf95

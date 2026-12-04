@@ -107,7 +107,7 @@
 	.thumb_set func_02008d30, 0x02008d31
 	.thumb_set AssetDeps_Add, 0x0200d8cd
 	.thumb_set AssetDeps_Remove, 0x0200d8f9
-	.thumb_set func_0200d980, 0x0200d981
+	.thumb_set AssetDeps_Build, 0x0200d981
 	.thumb_set Asset_GetThunk, 0x0200e079
 	.thumb_set ObjectBase_Dtor, 0x0200e539
 	.thumb_set Object_StateJustEntered, 0x0200e53d
@@ -380,14 +380,14 @@
 	.thumb_set func_0203ee54, 0x0203ee55
 	.thumb_set func_0203f978, 0x0203f979
 	.thumb_set func_0203f984, 0x0203f985
-	.thumb_set func_0203f990, 0x0203f991
+	.thumb_set Game_RequestScene, 0x0203f991
 	.thumb_set func_0203fd38, 0x0203fd39
 	.thumb_set func_0203fd4c, 0x0203fd4d
 	.thumb_set Progress_AddField28, 0x0203fe25
 	.thumb_set Progress_SetFlags, 0x020400fd
 	.thumb_set Progress_HasFlags, 0x0204011d
 	.thumb_set Progress_SetFlags110, 0x02040149
-	.thumb_set func_02040174, 0x02040175
+	.thumb_set Progress_HasFlags110, 0x02040175
 	.thumb_set Progress_SetMiscFlags, 0x020401dd
 	.thumb_set Progress_HasMiscFlags, 0x020401ed
 	.thumb_set Progress_IncField66, 0x02040579

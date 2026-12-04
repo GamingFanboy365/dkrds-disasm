@@ -1116,8 +1116,8 @@ ov00_data_020e5440: @ 0x020e5440
 ov00_data_020e5444: @ 0x020e5444
 	.word 0x020d3608
 
-	thumb_func_start ov00_func_020e5448
-ov00_func_020e5448: @ 0x020e5448
+	thumb_func_start RaceScene_Update
+RaceScene_Update: @ 0x020e5448
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x70
 	adds r4, r0, #0
@@ -2851,7 +2851,7 @@ ov00_func_020e61a8: @ 0x020e61a8
 	bne .Lov00_020e622c
 	ldr r0, ov00_data_020e6234 @ =0x000007ec
 	ldr r0, [r4, r0]
-	bl func_0203f990
+	bl Game_RequestScene
 	bl func_0201e0b4
 	ldr r0, ov00_data_020e6238 @ =0x020d399c
 	movs r1, #0x20

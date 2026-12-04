@@ -916,7 +916,7 @@ func_020010bc: @ 0x020010bc
 	bl sym_020f0bc4
 .L0200129a:
 	ldr r0, [r4, #0x1c]
-	bl func_02044284
+	bl MenuWidget_ConsumePress
 	cmp r0, #0
 	bne .L020012b2
 	movs r0, #0xb7
@@ -1830,7 +1830,7 @@ func_020017a4: @ 0x020017a4
 	bl sym_020f0bc4
 .L02001a16:
 	ldr r0, [r4, #0x1c]
-	bl func_02044284
+	bl MenuWidget_ConsumePress
 	cmp r0, #0
 	bne .L02001a2e
 	movs r0, #0xb7

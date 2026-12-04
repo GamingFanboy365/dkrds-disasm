@@ -1262,7 +1262,7 @@ ov00_func_020f15c4: @ 0x020f15c4
 	ldr r0, [r0]
 	add r1, sp, #4
 	movs r2, #9
-	bl func_0200d29c
+	bl LinkManager_Send
 .Lov00_020f1668:
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
@@ -1515,7 +1515,7 @@ ov00_func_020f1704: @ 0x020f1704
 	adds r1, #3
 	movs r2, #3
 	lsrs r3, r3, #0x10
-	bl func_0200d29c
+	bl LinkManager_Send
 	movs r0, #0x79
 	lsls r0, r0, #4
 	ldr r4, [r5, r0]
@@ -1544,7 +1544,7 @@ ov00_func_020f1704: @ 0x020f1704
 	add r1, sp, #0x10
 	movs r2, #3
 	lsrs r3, r3, #0x10
-	bl func_0200d29c
+	bl LinkManager_Send
 .Lov00_020f188a:
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
@@ -1568,8 +1568,8 @@ ov00_data_020f18ac: @ 0x020f18ac
 ov00_data_020f18b0: @ 0x020f18b0
 	.word 0x027e0bc0
 
-	thumb_func_start ov00_func_020f18b4
-ov00_func_020f18b4: @ 0x020f18b4
+	thumb_func_start TokenTussleScene_Dtor
+TokenTussleScene_Dtor: @ 0x020f18b4
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f1a20 @ =0x020fb214
@@ -1757,8 +1757,8 @@ ov00_data_020f1a60: @ 0x020f1a60
 ov00_data_020f1a64: @ 0x020f1a64
 	.word 0x00000528
 
-	thumb_func_start ov00_func_020f1a68
-ov00_func_020f1a68: @ 0x020f1a68
+	thumb_func_start TokenTussleScene_DeletingDtor
+TokenTussleScene_DeletingDtor: @ 0x020f1a68
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020f1bd8 @ =0x020fb214
@@ -2089,7 +2089,7 @@ ov00_func_020f1c20: @ 0x020f1c20
 	ldr r0, [r0]
 	add r1, sp, #0x10
 	movs r2, #0xa
-	bl func_0200d29c
+	bl LinkManager_Send
 	ldr r0, ov00_data_020f1d7c @ =0x0000077c
 	movs r3, #1
 	strb r3, [r5, r0]
@@ -4073,8 +4073,8 @@ ov00_data_020f2c28: @ 0x020f2c28
 ov00_data_020f2c2c: @ 0x020f2c2c
 	.word 0x020d3608
 
-	thumb_func_start ov00_func_020f2c30
-ov00_func_020f2c30: @ 0x020f2c30
+	thumb_func_start TokenTussleScene_DescriptorDtor
+TokenTussleScene_DescriptorDtor: @ 0x020f2c30
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -4088,15 +4088,15 @@ TokenTussleScene_Create: @ 0x020f2c3c
 	bl operator_new
 	cmp r0, #0
 	beq .Lov00_020f2c4c
-	bl ov00_func_020ef4e8
+	bl TokenTussleScene_Ctor
 .Lov00_020f2c4c:
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 ov00_data_020f2c50: @ 0x020f2c50
 	.word 0x000007b8
 
-	thumb_func_start ov00_func_020f2c54
-ov00_func_020f2c54: @ 0x020f2c54
+	thumb_func_start BalloonChallengeScene_Ctor
+BalloonChallengeScene_Ctor: @ 0x020f2c54
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -6389,7 +6389,7 @@ ov00_func_020f3eac: @ 0x020f3eac
 	bne .Lov00_020f3f1a
 	ldr r0, ov00_data_020f3f24 @ =0x000006a8
 	ldr r0, [r4, r0]
-	bl func_0203f990
+	bl Game_RequestScene
 	bl func_0201e0b4
 	ldr r0, ov00_data_020f3f28 @ =0x020d399c
 	movs r1, #0x20
@@ -7897,8 +7897,8 @@ ov00_data_020f4ab4: @ 0x020f4ab4
 	add sp, #0x34
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start ov00_func_020f4ae0
-ov00_func_020f4ae0: @ 0x020f4ae0
+	thumb_func_start BalloonChallengeScene_DescriptorDtor
+BalloonChallengeScene_DescriptorDtor: @ 0x020f4ae0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -7912,7 +7912,7 @@ BalloonChallengeScene_Create: @ 0x020f4aec
 	bl operator_new
 	cmp r0, #0
 	beq .Lov00_020f4afc
-	bl ov00_func_020f2c54
+	bl BalloonChallengeScene_Ctor
 .Lov00_020f4afc:
 	pop {r3, pc}
 	.byte 0xc0, 0x46

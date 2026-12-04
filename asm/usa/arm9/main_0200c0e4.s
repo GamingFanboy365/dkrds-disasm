@@ -3371,8 +3371,8 @@ AssetDeps_Remove: @ 0x0200d94c
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200d9d4
-func_0200d9d4: @ 0x0200d9d4
+	thumb_func_start AssetDeps_Build
+AssetDeps_Build: @ 0x0200d9d4
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0

@@ -1376,7 +1376,7 @@ ov00_data_020fa240: @ 0x020fa240
 ov00_data_020fa244: @ 0x020fa244
 	.word 0x020fc0f8
 ov00_data_020fa248: @ 0x020fa248
-	.word ov00_func_020f2c30
+	.word TokenTussleScene_DescriptorDtor
 ov00_data_020fa24c: @ 0x020fa24c
 	.word 0x020fc338
 ov00_data_020fa250: @ 0x020fa250
@@ -1962,7 +1962,7 @@ ov00_data_020fa76c: @ 0x020fa76c
 ov00_data_020fa770: @ 0x020fa770
 	.word 0x020fc510
 ov00_data_020fa774: @ 0x020fa774
-	.word ov00_func_020f4ae0
+	.word BalloonChallengeScene_DescriptorDtor
 ov00_data_020fa778: @ 0x020fa778
 	.word ov00_data_020fb60c
 ov00_data_020fa77c: @ 0x020fa77c
@@ -2235,7 +2235,7 @@ ov00_data_020fa9d0: @ 0x020fa9d0
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 ov00_data_020faa00: @ 0x020faa00
-	.word RaceScene_Dtor, RaceScene_DeletingDtor, SceneBase_Start, ov00_func_020e5448
+	.word RaceScene_Dtor, RaceScene_DeletingDtor, SceneBase_Start, RaceScene_Update
 	.word SceneBase_Shutdown, RaceScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word ov00_func_020e93f4, ov00_func_020e5c10, ov00_func_020e5c80, ov00_func_020e61a8
 ov00_data_020faa30: @ 0x020faa30
@@ -2519,7 +2519,7 @@ ov00_data_020fb1f8: @ 0x020fb1f8
 	.word ov00_func_020edba0, 0x00000000, 0x00000000, 0x00000000
 	.word ov00_func_020e98c4, 0x00000000, 0x00000000
 ov00_data_020fb214: @ 0x020fb214
-	.word ov00_func_020f18b4, ov00_func_020f1a68, SceneBase_Start, ov00_func_020efc88
+	.word TokenTussleScene_Dtor, TokenTussleScene_DeletingDtor, SceneBase_Start, TokenTussleScene_Update
 	.word SceneBase_Shutdown, TokenTussleScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 ov00_data_020fb234: @ 0x020fb234
 	.word 0x00000000

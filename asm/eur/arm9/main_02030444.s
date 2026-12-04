@@ -274,7 +274,7 @@ func_020305d0: @ 0x020305d0
 	add r1, sp, #0xc
 	ldr r0, [r0]
 	movs r2, #8
-	bl func_0200d29c
+	bl LinkManager_Send
 .L02030664:
 	adds3 r4, r4, 1
 	adds3 r6, r6, 4

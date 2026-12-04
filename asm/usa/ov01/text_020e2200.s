@@ -2307,7 +2307,7 @@ ov01_func_020e34b4: @ 0x020e34b4
 	ldr r1, ov01_data_020e34c4 @ =0x020f5fbc
 	adds r4, r0, #0
 	str r1, [r4]
-	bl func_0200d9d4
+	bl AssetDeps_Build
 	adds r0, r4, #0
 	pop {r4, pc}
 ov01_data_020e34c4: @ 0x020e34c4

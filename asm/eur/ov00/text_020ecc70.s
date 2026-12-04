@@ -961,7 +961,7 @@ ov00_func_020ed344: @ 0x020ed344
 	ldr r0, [r0]
 	add r1, sp, #8
 	movs r2, #8
-	bl func_0200d29c
+	bl LinkManager_Send
 	add sp, #0x10
 	pop {r4, r5, r6, pc}
 .Lov00_020ed3dc:
@@ -996,7 +996,7 @@ ov00_func_020ed344: @ 0x020ed344
 	add r1, sp, #0
 	movs r2, #8
 	lsrs r3, r3, #0x10
-	bl func_0200d29c
+	bl LinkManager_Send
 .Lov00_020ed424:
 	add sp, #0x10
 	pop {r4, r5, r6, pc}
@@ -1158,7 +1158,7 @@ ov00_func_020ed430: @ 0x020ed430
 	ldr r0, [r0]
 	add r1, sp, #8
 	movs r2, #8
-	bl func_0200d29c
+	bl LinkManager_Send
 	add sp, #0x10
 	pop {r4, r5, r6, pc}
 .Lov00_020ed576:
@@ -1927,7 +1927,7 @@ ov00_func_020ed994: @ 0x020ed994
 	ldr r0, [r0]
 	add r1, sp, #0x1c
 	movs r2, #0x10
-	bl func_0200d29c
+	bl LinkManager_Send
 	ldr r3, ov00_data_020edb9c @ =0x020faf4c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -2084,7 +2084,7 @@ ov00_func_020edba0: @ 0x020edba0
 	ldr r0, [r0]
 	add r1, sp, #8
 	movs r2, #0x10
-	bl func_0200d29c
+	bl LinkManager_Send
 	ldr r3, ov00_data_020edcbc @ =0x020faf44
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -2224,7 +2224,7 @@ ov00_func_020edcc0: @ 0x020edcc0
 	ldr r0, [r0]
 	add r1, sp, #0
 	movs r2, #9
-	bl func_0200d29c
+	bl LinkManager_Send
 .Lov00_020eddba:
 	add sp, #0xc
 	pop {r4, r5, pc}
@@ -3950,7 +3950,7 @@ ov00_func_020eea0c: @ 0x020eea0c
 	add r1, sp, #8
 	movs r2, #8
 	str r5, [sp, #0xc]
-	bl func_0200d29c
+	bl LinkManager_Send
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 .Lov00_020eeb02:
@@ -3985,7 +3985,7 @@ ov00_func_020eea0c: @ 0x020eea0c
 	add r1, sp, #0
 	movs r2, #8
 	lsrs r3, r3, #0x10
-	bl func_0200d29c
+	bl LinkManager_Send
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 .Lov00_020eeb4e:
@@ -4105,7 +4105,7 @@ ov00_func_020eeb90: @ 0x020eeb90
 	add r1, sp, #8
 	movs r2, #8
 	str r5, [sp, #0xc]
-	bl func_0200d29c
+	bl LinkManager_Send
 	add sp, #0x10
 	pop {r4, r5, r6, pc}
 .Lov00_020eec48:
@@ -4425,7 +4425,7 @@ ov00_func_020eedec: @ 0x020eedec
 	ldr r0, [r0]
 	add r1, sp, #0xc
 	movs r2, #0x13
-	bl func_0200d29c
+	bl LinkManager_Send
 	adds r0, r5, #0
 	bl ov00_func_020eed60
 	add sp, #0x20
@@ -5214,8 +5214,8 @@ ov00_data_020ef4e0: @ 0x020ef4e0
 ov00_data_020ef4e4: @ 0x020ef4e4
 	.word ov00_func_020eedec
 
-	thumb_func_start ov00_func_020ef4e8
-ov00_func_020ef4e8: @ 0x020ef4e8
+	thumb_func_start TokenTussleScene_Ctor
+TokenTussleScene_Ctor: @ 0x020ef4e8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -6146,8 +6146,8 @@ ov00_data_020efc80: @ 0x020efc80
 ov00_data_020efc84: @ 0x020efc84
 	.word 0x0000061c
 
-	thumb_func_start ov00_func_020efc88
-ov00_func_020efc88: @ 0x020efc88
+	thumb_func_start TokenTussleScene_Update
+TokenTussleScene_Update: @ 0x020efc88
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x70
 	adds r5, r0, #0
@@ -7065,7 +7065,7 @@ ov00_func_020f0140: @ 0x020f0140
 	ldr r0, [r0]
 	add r1, sp, #0x64
 	movs r2, #4
-	bl func_0200d29c
+	bl LinkManager_Send
 	b .Lov00_020f06b0
 .Lov00_020f03c8:
 	movs r2, #0x22
@@ -7210,7 +7210,7 @@ ov00_data_020f0468: @ 0x020f0468
 	ldr r3, ov00_data_020f0744 @ =0x0000ffff
 	adds r1, #1
 	movs r2, #0xa
-	bl func_0200d29c
+	bl LinkManager_Send
 	ldr r0, ov00_data_020f0748 @ =0x0000077c
 	movs r3, #1
 	strb r3, [r6, r0]
@@ -7372,7 +7372,7 @@ ov00_data_020f0468: @ 0x020f0468
 	ldr r0, [r0]
 	add r1, sp, #0x68
 	movs r2, #9
-	bl func_0200d29c
+	bl LinkManager_Send
 .Lov00_020f0630:
 	movs r2, #0x22
 	lsls r2, r2, #4
@@ -7899,7 +7899,7 @@ ov00_func_020f0770: @ 0x020f0770
 	add r1, sp, #0x10
 	ldr r0, [r0]
 	movs r2, #2
-	bl func_0200d29c
+	bl LinkManager_Send
 	adds r0, r5, #0
 	bl ov00_func_020f0bbc
 	bl Net_GetLocalPlayerId
@@ -8045,7 +8045,7 @@ ov00_func_020f0b54: @ 0x020f0b54
 	bne .Lov00_020f0b8e
 	ldr r0, ov00_data_020f0b90 @ =0x000005fc
 	ldr r0, [r4, r0]
-	bl func_0203f990
+	bl Game_RequestScene
 	bl func_0201e0b4
 	ldr r0, ov00_data_020f0b94 @ =0x020d399c
 	movs r1, #0x20

@@ -2847,8 +2847,8 @@ data_020155b0: @ 0x020155b0
 data_020155b4: @ 0x020155b4
 	.word data_02095374
 
-	thumb_func_start func_020155b8
-func_020155b8: @ 0x020155b8
+	thumb_func_start Sprite_RemoveAndClear
+Sprite_RemoveAndClear: @ 0x020155b8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4]

@@ -82,3 +82,5 @@
 0x020f63f8 Obj15D_Update
 0x020f63fc Obj15D_Dtor
 0x020f6408 Obj15D_DeletingDtor
+0x020eff9c TokenTussleScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020f1de8 BalloonChallengeScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)

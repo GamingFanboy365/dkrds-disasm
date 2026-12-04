@@ -1568,14 +1568,14 @@ func_02049108: @ 0x02049108
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204910c
-func_0204910c: @ 0x0204910c
+	thumb_func_start GridPicker_Ctor
+GridPicker_Ctor: @ 0x0204910c
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	ldr r0, data_020491d4 @ =0x02099acc
 	str r0, [r5]
 	adds r0, r5, #4
-	bl func_020491d8
+	bl GridPicker_InitInput
 	adds r4, r5, #0
 	adds r6, r5, #0
 	adds r4, #0x18
@@ -1672,8 +1672,8 @@ func_0204910c: @ 0x0204910c
 data_020491d4: @ 0x020491d4
 	.word data_02099acc
 
-	thumb_func_start func_020491d8
-func_020491d8: @ 0x020491d8
+	thumb_func_start GridPicker_InitInput
+GridPicker_InitInput: @ 0x020491d8
 	movs r1, #0
 	str r1, [r0, #4]
 	str r1, [r0]
@@ -1685,15 +1685,15 @@ func_020491d8: @ 0x020491d8
 data_020491e8: @ 0x020491e8
 	.word 0x00002fff
 
-	thumb_func_start func_020491ec
-func_020491ec: @ 0x020491ec
+	thumb_func_start GridPicker_CtorDefault
+GridPicker_CtorDefault: @ 0x020491ec
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, data_0204921c @ =0x02099acc
 	adds r7, r1, #0
 	str r0, [r5]
 	adds r0, r5, #4
-	bl func_020491d8
+	bl GridPicker_InitInput
 	adds r4, r5, #0
 	adds r6, r5, #0
 	adds r4, #0x18
@@ -1706,14 +1706,14 @@ func_020491ec: @ 0x020491ec
 	blo .L02049204
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl func_020492bc
+	bl GridPicker_Setup
 	adds r0, r5, #0
 	pop {r3, r4, r5, r6, r7, pc}
 data_0204921c: @ 0x0204921c
 	.word data_02099acc
 
-	thumb_func_start func_02049220
-func_02049220: @ 0x02049220
+	thumb_func_start GridPicker_Dtor
+GridPicker_Dtor: @ 0x02049220
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_020492b4 @ =0x02099acc
@@ -1763,13 +1763,13 @@ func_02049220: @ 0x02049220
 	str r0, [r5, #0x58]
 .L02049278:
 	adds r0, r5, #0
-	bl func_0204a1f8
+	bl GridPicker_DestroySprites
 	adds r0, r5, #0
 	adds r0, #0xac
 	ldr r0, [r0]
 	bl operator_delete_array
 	adds r0, r5, #0
-	bl func_0204aa3c
+	bl GridPicker_FreeTabs
 	movs r0, #0x45
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
@@ -1793,8 +1793,8 @@ data_020492b4: @ 0x020492b4
 data_020492b8: @ 0x020492b8
 	.word 0x027e0c48
 
-	thumb_func_start func_020492bc
-func_020492bc: @ 0x020492bc
+	thumb_func_start GridPicker_Setup
+GridPicker_Setup: @ 0x020492bc
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -2278,8 +2278,8 @@ data_0204967c: @ 0x0204967c
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02049698
-func_02049698: @ 0x02049698
+	thumb_func_start GridPicker_Update
+GridPicker_Update: @ 0x02049698
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
@@ -2325,7 +2325,7 @@ func_02049698: @ 0x02049698
 	lsls r1, r1, #2
 	ldr r1, [r4, r1]
 	adds r0, r4, #0
-	bl func_0204a270
+	bl GridPicker_BuildPage
 	adds r0, r4, #0
 	adds r0, #0xd0
 	ldr r0, [r0]
@@ -2456,7 +2456,7 @@ func_02049698: @ 0x02049698
 	b .L020497e0
 .L020497da:
 	adds r0, r4, #0
-	bl func_0204a1f8
+	bl GridPicker_DestroySprites
 .L020497e0:
 	adds r0, r4, #0
 	adds r0, #0xd0
@@ -2557,13 +2557,13 @@ func_02049698: @ 0x02049698
 	b .L02049c0a
 .L020498a6:
 	adds r0, r4, #0
-	bl func_02049c20
+	bl GridPicker_HandleKeys
 	cmp r0, #0
 	bne .L020498be
 	ldr r1, [sp]
 	ldr r2, [sp, #4]
 	adds r0, r4, #0
-	bl func_02049e88
+	bl GridPicker_HandleTouch
 	cmp r0, #0
 	beq .L020498c4
 .L020498be:
@@ -3015,7 +3015,7 @@ data_0204996c: @ 0x0204996c
 	str r1, [r0]
 .L02049c0a:
 	adds r0, r4, #0
-	bl func_0204a43c
+	bl GridPicker_UpdateCursor
 	ldr r0, [sp, #8]
 	cmp r0, #0
 	bne .L02049c1a
@@ -3027,8 +3027,8 @@ data_0204996c: @ 0x0204996c
 	add sp, #0xc
 	pop {r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02049c20
-func_02049c20: @ 0x02049c20
+	thumb_func_start GridPicker_HandleKeys
+GridPicker_HandleKeys: @ 0x02049c20
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldrh r1, [r5, #0xe]
@@ -3096,7 +3096,7 @@ func_02049c20: @ 0x02049c20
 	beq .L02049ca4
 	adds r0, r5, #0
 	movs r1, #0
-	bl func_0204a7d8
+	bl GridPicker_MoveCursor
 	b .L02049e84
 .L02049ca4:
 	lsrs r2, r3, #1
@@ -3104,7 +3104,7 @@ func_02049c20: @ 0x02049c20
 	beq .L02049cb4
 	adds r0, r5, #0
 	movs r1, #1
-	bl func_0204a7d8
+	bl GridPicker_MoveCursor
 	b .L02049e84
 .L02049cb4:
 	ldr r2, [sp]
@@ -3117,7 +3117,7 @@ func_02049c20: @ 0x02049c20
 	bne .L02049cde
 	adds r0, r5, #0
 	movs r1, #0
-	bl func_0204a7d8
+	bl GridPicker_MoveCursor
 	cmp r0, #0
 	beq .L02049d5c
 	adds r0, r5, #0
@@ -3168,7 +3168,7 @@ func_02049c20: @ 0x02049c20
 	bne .L02049d3e
 	adds r0, r5, #0
 	movs r1, #1
-	bl func_0204a7d8
+	bl GridPicker_MoveCursor
 	cmp r0, #0
 	beq .L02049d5c
 	movs r0, #0
@@ -3212,7 +3212,7 @@ func_02049c20: @ 0x02049c20
 	bne .L02049d98
 	adds r0, r5, #0
 	movs r1, #2
-	bl func_0204a7d8
+	bl GridPicker_MoveCursor
 	cmp r0, #0
 	beq .L02049e84
 	adds r0, r5, #0
@@ -3261,7 +3261,7 @@ func_02049c20: @ 0x02049c20
 	bne .L02049dfa
 	adds r0, r5, #0
 	movs r1, #3
-	bl func_0204a7d8
+	bl GridPicker_MoveCursor
 	cmp r0, #0
 	beq .L02049e84
 	adds r0, r5, #0
@@ -3344,8 +3344,8 @@ func_02049c20: @ 0x02049c20
 	adds r0, r4, #0
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02049e88
-func_02049e88: @ 0x02049e88
+	thumb_func_start GridPicker_HandleTouch
+GridPicker_HandleTouch: @ 0x02049e88
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r4, r0, #0
@@ -3377,7 +3377,7 @@ func_02049e88: @ 0x02049e88
 	beq .L02049ece
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_0204a7d8
+	bl GridPicker_MoveCursor
 	b .L0204a062
 .L02049ece:
 	ldr r3, [r4, #0x60]
@@ -3399,7 +3399,7 @@ func_02049e88: @ 0x02049e88
 	beq .L02049efc
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_0204a7d8
+	bl GridPicker_MoveCursor
 	b .L0204a062
 .L02049efc:
 	ldr r3, [r4, #0x64]
@@ -3421,7 +3421,7 @@ func_02049e88: @ 0x02049e88
 	beq .L02049f2a
 	adds r0, r4, #0
 	movs r1, #2
-	bl func_0204a7d8
+	bl GridPicker_MoveCursor
 	b .L0204a062
 .L02049f2a:
 	ldr r3, [r4, #0x68]
@@ -3443,7 +3443,7 @@ func_02049e88: @ 0x02049e88
 	beq .L02049f58
 	adds r0, r4, #0
 	movs r1, #3
-	bl func_0204a7d8
+	bl GridPicker_MoveCursor
 	b .L0204a062
 .L02049f58:
 	adds r0, r4, #0
@@ -3800,8 +3800,8 @@ data_0204a1f0: @ 0x0204a1f0
 data_0204a1f4: @ 0x0204a1f4
 	.word 0x000010f1
 
-	thumb_func_start func_0204a1f8
-func_0204a1f8: @ 0x0204a1f8
+	thumb_func_start GridPicker_DestroySprites
+GridPicker_DestroySprites: @ 0x0204a1f8
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r0, #0xb8
@@ -3869,8 +3869,8 @@ func_0204a1f8: @ 0x0204a1f8
 	blt .L0204a242
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0204a270
-func_0204a270: @ 0x0204a270
+	thumb_func_start GridPicker_BuildPage
+GridPicker_BuildPage: @ 0x0204a270
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x34
 	adds r5, r0, #0
@@ -3881,7 +3881,7 @@ func_0204a270: @ 0x0204a270
 	ldr r1, [r1]
 	adds r6, r2, #0
 	muls r6, r1, r6
-	bl func_0204a1f8
+	bl GridPicker_DestroySprites
 	movs r1, #0
 	adds r0, r1, #0
 	movs r3, #0x14
@@ -4097,8 +4097,8 @@ data_0204a434: @ 0x0204a434
 data_0204a438: @ 0x0204a438
 	.word data_02099adc
 
-	thumb_func_start func_0204a43c
-func_0204a43c: @ 0x0204a43c
+	thumb_func_start GridPicker_UpdateCursor
+GridPicker_UpdateCursor: @ 0x0204a43c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x1c
 	adds r5, r0, #0
@@ -4290,8 +4290,8 @@ func_0204a58c: @ 0x0204a58c
 	strb r1, [r0, r3]
 	bx lr
 
-	thumb_func_start func_0204a5ac
-func_0204a5ac: @ 0x0204a5ac
+	thumb_func_start GridPicker_SetItems
+GridPicker_SetItems: @ 0x0204a5ac
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, #0xf0
@@ -4482,8 +4482,8 @@ func_0204a6f4: @ 0x0204a6f4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204a6fc
-func_0204a6fc: @ 0x0204a6fc
+	thumb_func_start GridPicker_IsTabEnabled
+GridPicker_IsTabEnabled: @ 0x0204a6fc
 	movs r2, #0x45
 	lsls r2, r2, #2
 	ldr r2, [r0, r2]
@@ -4601,8 +4601,8 @@ func_0204a740: @ 0x0204a740
 data_0204a7d4: @ 0x0204a7d4
 	.word 0xfffff000
 
-	thumb_func_start func_0204a7d8
-func_0204a7d8: @ 0x0204a7d8
+	thumb_func_start GridPicker_MoveCursor
+GridPicker_MoveCursor: @ 0x0204a7d8
 	push {r4, lr}
 	adds r4, r0, #0
 	cmp r1, #3
@@ -4748,11 +4748,11 @@ func_0204a7d8: @ 0x0204a7d8
 	movs r0, #0
 	pop {r4, pc}
 
-	thumb_func_start func_0204a8ec
-func_0204a8ec: @ 0x0204a8ec
+	thumb_func_start GridPicker_SetTabs
+GridPicker_SetTabs: @ 0x0204a8ec
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
-	bl func_0204aa3c
+	bl GridPicker_FreeTabs
 	adds r0, r5, #0
 	adds r0, #0xc4
 	ldr r0, [r0]
@@ -4920,7 +4920,7 @@ func_0204a8ec: @ 0x0204a8ec
 func_0204aa28: @ 0x0204aa28
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0204aa3c
+	bl GridPicker_FreeTabs
 	adds r0, r4, #0
 	ldr r1, [r0]
 	ldr r1, [r1, #8]
@@ -4928,8 +4928,8 @@ func_0204aa28: @ 0x0204aa28
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204aa3c
-func_0204aa3c: @ 0x0204aa3c
+	thumb_func_start GridPicker_FreeTabs
+GridPicker_FreeTabs: @ 0x0204aa3c
 	push {r3, r4, r5, r6, r7, lr}
 	movs r4, #0
 	adds r5, r0, #0
@@ -4971,8 +4971,8 @@ func_0204aa3c: @ 0x0204aa3c
 	str r0, [r5]
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0204aa88
-func_0204aa88: @ 0x0204aa88
+	thumb_func_start GridPicker_GetNextTab
+GridPicker_GetNextTab: @ 0x0204aa88
 	movs r1, #0x43
 	lsls r1, r1, #2
 	adds r2, r1, #4
@@ -4997,8 +4997,8 @@ func_0204aa88: @ 0x0204aa88
 	mvns r0, r0
 	bx lr
 
-	thumb_func_start func_0204aab4
-func_0204aab4: @ 0x0204aab4
+	thumb_func_start GridPicker_GetPrevTab
+GridPicker_GetPrevTab: @ 0x0204aab4
 	movs r1, #0x43
 	lsls r1, r1, #2
 	ldr r2, [r0, r1]
@@ -5281,10 +5281,10 @@ func_0204acb4: @ 0x0204acb4
 	adds r6, r1, #0
 	adds r7, r2, #0
 	adds r4, r3, #0
-	bl func_02044b90
+	bl MenuSlide_Init
 	adds r0, r5, #0
 	adds r0, #0xdc
-	bl func_020491d8
+	bl GridPicker_InitInput
 	adds r0, r5, #0
 	adds r0, #0xd8
 	str r6, [r0]
@@ -5343,7 +5343,7 @@ func_0204acb4: @ 0x0204acb4
 	bl Object_Spawn
 	ldr r1, [r5, #0x14]
 	adds r4, r0, #0
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	adds r0, r4, #0
 	movs r1, #4
 	adds r0, #0xa4
@@ -5355,7 +5355,7 @@ func_0204acb4: @ 0x0204acb4
 	adds r2, r1, #0
 	subs r2, #0x31
 	movs r3, #1
-	bl func_020444b8
+	bl MenuIcon_SetSprite
 	movs r0, #0x59
 	movs r3, #0xe2
 	str r4, [r5, #0x3c]
@@ -5371,7 +5371,7 @@ func_0204acb4: @ 0x0204acb4
 	bl Object_Spawn
 	ldr r1, [r5, #0x14]
 	adds r4, r0, #0
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	adds r0, r4, #0
 	movs r3, #1
 	adds r0, #0xa4
@@ -5383,7 +5383,7 @@ func_0204acb4: @ 0x0204acb4
 	ldr r2, data_0204b0ac @ =0x000011f5
 	adds r0, r4, #0
 	movs r3, #1
-	bl func_020444b8
+	bl MenuIcon_SetSprite
 	movs r0, #2
 	movs r2, #4
 	str r4, [r5, #0x40]
@@ -5398,7 +5398,7 @@ func_0204acb4: @ 0x0204acb4
 	bl Object_Spawn
 	ldr r1, [r5, #0x14]
 	adds r4, r0, #0
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	adds r0, r4, #0
 	movs r1, #2
 	adds r0, #0xa4
@@ -5409,7 +5409,7 @@ func_0204acb4: @ 0x0204acb4
 	ldr r2, data_0204b0ac @ =0x000011f5
 	adds r0, r4, #0
 	movs r3, #1
-	bl func_020444b8
+	bl MenuIcon_SetSprite
 	movs r0, #0x93
 	movs r2, #4
 	str r4, [r5, #0x44]
@@ -5424,7 +5424,7 @@ func_0204acb4: @ 0x0204acb4
 	bl Object_Spawn
 	ldr r1, [r5, #0x14]
 	adds r4, r0, #0
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	adds r0, r4, #0
 	movs r1, #1
 	adds r0, #0xa4
@@ -5435,7 +5435,7 @@ func_0204acb4: @ 0x0204acb4
 	ldr r2, data_0204b0ac @ =0x000011f5
 	adds r0, r4, #0
 	movs r3, #1
-	bl func_020444b8
+	bl MenuIcon_SetSprite
 	movs r0, #0x31
 	movs r3, #0x16
 	str r4, [r5, #0x48]
@@ -5451,7 +5451,7 @@ func_0204acb4: @ 0x0204acb4
 	bl Object_Spawn
 	ldr r1, [r5, #0x14]
 	adds r4, r0, #0
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	movs r1, #0
 	adds r0, r4, #0
 	adds r0, #0xa4
@@ -5462,7 +5462,7 @@ func_0204acb4: @ 0x0204acb4
 	adds r0, r4, #0
 	adds r2, r1, #3
 	movs r3, #1
-	bl func_020444b8
+	bl MenuIcon_SetSprite
 	adds r0, r4, #0
 	adds r0, #0xa0
 	ldr r0, [r0]
@@ -5501,7 +5501,7 @@ func_0204acb4: @ 0x0204acb4
 	bl Object_Spawn
 	str r0, [r5, #0x24]
 	ldr r1, [r5, #0x14]
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	ldr r0, [r5, #0x24]
 	movs r1, #1
 	adds r0, #0xac
@@ -5530,7 +5530,7 @@ func_0204acb4: @ 0x0204acb4
 	bl Object_Spawn
 	str r0, [r5, #0x20]
 	ldr r1, [r5, #0x14]
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	ldr r0, [r5, #0x20]
 	movs r1, #1
 	adds r0, #0xac
@@ -5558,7 +5558,7 @@ func_0204acb4: @ 0x0204acb4
 	bl Object_Spawn
 	adds r4, r0, #0
 	ldr r1, [r5, #0x14]
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	adds r0, r4, #0
 	movs r1, #0
 	movs r3, #1
@@ -5594,7 +5594,7 @@ func_0204acb4: @ 0x0204acb4
 	bl Object_Spawn
 	ldr r1, [r5, #0x14]
 	adds r4, r0, #0
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	adds r0, r4, #0
 	movs r1, #0
 	movs r3, #1
@@ -5628,7 +5628,7 @@ func_0204acb4: @ 0x0204acb4
 	bl Object_Spawn
 	ldr r1, [r5, #0x14]
 	adds r4, r0, #0
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	adds r0, r4, #0
 	movs r1, #0
 	movs r3, #1
@@ -5663,7 +5663,7 @@ func_0204acb4: @ 0x0204acb4
 	bl Object_Spawn
 	ldr r1, [r5, #0x14]
 	adds r4, r0, #0
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	adds r0, r4, #0
 	movs r1, #1
 	adds r0, #0xac
@@ -5704,7 +5704,7 @@ func_0204acb4: @ 0x0204acb4
 	bl Object_Spawn
 	str r0, [r5, #0x24]
 	ldr r1, [r5, #0x14]
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	ldr r0, [r5, #0x24]
 	movs r1, #1
 	adds r0, #0xac
@@ -5774,7 +5774,7 @@ data_0204b0d8: @ 0x0204b0d8
 	bl Object_Spawn
 	str r0, [r5, #0x20]
 	ldr r1, [r5, #0x14]
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	ldr r0, [r5, #0x20]
 	movs r1, #1
 	adds r0, #0xac
@@ -5802,7 +5802,7 @@ data_0204b0d8: @ 0x0204b0d8
 	bl Object_Spawn
 	str r0, [r5, #0x70]
 	ldr r1, [r5, #0x14]
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	ldr r0, data_0204b368 @ =0x0000148c
 	movs r1, #0
 	bl Text_Get
@@ -5870,7 +5870,7 @@ data_0204b0d8: @ 0x0204b0d8
 	bl Object_Spawn
 	str r0, [r5, #0x64]
 	ldr r1, [r5, #0x14]
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	ldr r0, data_0204b36c @ =0x000011ee
 	movs r1, #0
 	bl Text_Get
@@ -5892,7 +5892,7 @@ data_0204b0d8: @ 0x0204b0d8
 	bl Object_Spawn
 	str r0, [r5, #0x60]
 	ldr r1, [r5, #0x14]
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	ldr r0, [r5, #0x60]
 	add r1, sp, #8
 	movs r2, #5
@@ -5917,7 +5917,7 @@ data_0204b0d8: @ 0x0204b0d8
 	bl Object_Spawn
 	ldr r1, [r5, #0x14]
 	adds r4, r0, #0
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	movs r1, #0
 	adds r0, r4, #0
 	adds r0, #0xa4
@@ -5928,7 +5928,7 @@ data_0204b0d8: @ 0x0204b0d8
 	adds r0, r4, #0
 	subs r2, r1, #3
 	movs r3, #1
-	bl func_020444b8
+	bl MenuIcon_SetSprite
 	adds r0, r4, #0
 	adds r0, #0xa0
 	ldr r0, [r0]
@@ -5958,7 +5958,7 @@ data_0204b0d8: @ 0x0204b0d8
 	bl Object_Spawn
 	ldr r1, [r5, #0x14]
 	adds r4, r0, #0
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	movs r1, #0
 	adds r0, r4, #0
 	adds r0, #0xa4
@@ -5969,7 +5969,7 @@ data_0204b0d8: @ 0x0204b0d8
 	adds r0, r4, #0
 	subs r2, r1, #2
 	movs r3, #1
-	bl func_020444b8
+	bl MenuIcon_SetSprite
 	adds r0, r4, #0
 	adds r0, #0xa0
 	ldr r0, [r0]
@@ -6265,7 +6265,7 @@ func_0204b388: @ 0x0204b388
 .L0204b518:
 	adds r0, r4, #0
 	adds r0, #0xc
-	bl func_02044b98
+	bl MenuSlide_Dtor
 	adds r0, r4, #0
 	pop {r4, pc}
 data_0204b524: @ 0x0204b524
@@ -6514,7 +6514,7 @@ func_0204b608: @ 0x0204b608
 	bl Object_Spawn
 	str r0, [r4, #0x68]
 	ldr r1, [r4, #0x14]
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	ldr r0, data_0204b990 @ =0x0000147d
 	movs r1, #0
 	bl Text_Get
@@ -7186,11 +7186,11 @@ func_0204bac8: @ 0x0204bac8
 	cmp r0, #0
 	beq .L0204bc72
 	ldr r0, [r5, #0x20]
-	bl func_020449bc
+	bl TextLabel_GetWidth
 	asrs r7, r0, #1
 	ldr r0, [r5, #0x20]
 	subs r7, #0xa
-	bl func_020449d4
+	bl TextLabel_GetHeight
 	ldr r3, [r5, #0x24]
 	asrs r0, r0, #1
 	str r7, [sp]
@@ -7210,10 +7210,10 @@ func_0204bac8: @ 0x0204bac8
 	ldr r0, [r5, #0x20]
 	cmp r0, #0
 	beq .L0204bca6
-	bl func_020449bc
+	bl TextLabel_GetWidth
 	asrs r7, r0, #1
 	ldr r0, [r5, #0x20]
-	bl func_020449d4
+	bl TextLabel_GetHeight
 	ldr r3, [r5, #0x20]
 	asrs r0, r0, #1
 	str r7, [sp]
@@ -7231,10 +7231,10 @@ func_0204bac8: @ 0x0204bac8
 	bl func_0204be70
 .L0204bca6:
 	ldr r0, [r5, #0x50]
-	bl func_020449bc
+	bl TextLabel_GetWidth
 	asrs r7, r0, #1
 	ldr r0, [r5, #0x50]
-	bl func_020449d4
+	bl TextLabel_GetHeight
 	ldr r3, [r5, #0x50]
 	asrs r0, r0, #1
 	cmp r3, #0
@@ -7818,7 +7818,7 @@ func_0204c0e8: @ 0x0204c0e8
 	bl Object_Spawn
 	ldr r1, [r5, #0x14]
 	adds r4, r0, #0
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	ldr r1, [r5, #0x7c]
 	movs r0, #0xc
 	adds r2, r1, #0
@@ -8258,7 +8258,7 @@ func_0204c294: @ 0x0204c294
 	adds r0, #0xcc
 	ldr r0, [r0]
 	ldr r1, [r4, #0x14]
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	adds r0, r5, #0
 	movs r1, #0
 	bl Text_Get
@@ -8308,14 +8308,14 @@ func_0204c294: @ 0x0204c294
 	adds r0, #0xc8
 	ldr r0, [r0]
 	ldr r1, [r4, #0x14]
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	adds r0, r4, #0
 	adds r0, #0xc8
 	ldr r0, [r0]
 	add r1, sp, #0xc
 	movs r2, #0
 	movs r3, #1
-	bl func_0204491c
+	bl TextLabel_SetTextAscii
 	movs r0, #0x37
 	lsls r0, r0, #0xc
 	str r0, [sp]
@@ -8334,7 +8334,7 @@ func_0204c294: @ 0x0204c294
 	adds r0, #0xbc
 	ldr r0, [r0]
 	ldr r1, [r4, #0x14]
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	ldr r0, [r5]
 	bl func_02040e24
 	movs r1, #0
@@ -8364,7 +8364,7 @@ func_0204c294: @ 0x0204c294
 	adds r0, #0xb8
 	ldr r0, [r0]
 	ldr r1, [r4, #0x14]
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	ldr r0, [r5, #4]
 	bl func_0203e4cc
 	movs r1, #0
@@ -8394,7 +8394,7 @@ func_0204c294: @ 0x0204c294
 	adds r0, #0xc0
 	ldr r0, [r0]
 	ldr r1, [r4, #0x14]
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	ldr r0, [r5, #8]
 	cmp r0, #1
 	bne .L0204c5bc

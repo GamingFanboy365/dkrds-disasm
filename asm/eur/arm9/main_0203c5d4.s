@@ -6406,7 +6406,7 @@ Game_Init: @ 0x0203f3e4
 	movs r0, #0
 	str r0, [r1, #0x3c]
 .L0203f550:
-	bl func_0203f704
+	bl Game_ChangeScene
 	bl OS_WaitVBlankIntr
 	ldr r5, data_0203f6ec @ =0x04001000
 	ldr r4, data_0203f6bc @ =0x020d3528
@@ -6607,8 +6607,8 @@ data_0203f6fc: @ 0x0203f6fc
 data_0203f700: @ 0x0203f700
 	.word 0x027fffa8
 
-	thumb_func_start func_0203f704
-func_0203f704: @ 0x0203f704
+	thumb_func_start Game_ChangeScene
+Game_ChangeScene: @ 0x0203f704
 	push {r4, lr}
 	ldr r0, data_0203f92c @ =0x020d3608
 	bl func_020416b0
@@ -6626,7 +6626,7 @@ func_0203f704: @ 0x0203f704
 	movs r1, #2
 	ldr r0, data_0203f938 @ =0x020d3de8
 	lsls r1, r1, #8
-	bl func_02040174
+	bl Progress_HasFlags110
 	cmp r0, #0
 	bne .L0203f756
 	ldr r1, data_0203f934 @ =0x020d3528
@@ -6918,8 +6918,8 @@ func_0203f984: @ 0x0203f984
 data_0203f98c: @ 0x0203f98c
 	.word 0x027e0bec
 
-	thumb_func_start func_0203f990
-func_0203f990: @ 0x0203f990
+	thumb_func_start Game_RequestScene
+Game_RequestScene: @ 0x0203f990
 	ldr r1, data_0203f998 @ =0x020d3528
 	str r0, [r1, #0x14]
 	bx lr
@@ -8063,8 +8063,8 @@ data_0204016c: @ 0x0204016c
 data_02040170: @ 0x02040170
 	.word 0x00000112
 
-	thumb_func_start func_02040174
-func_02040174: @ 0x02040174
+	thumb_func_start Progress_HasFlags110
+Progress_HasFlags110: @ 0x02040174
 	ldr r2, data_020401ac @ =0x020d355c
 	ldr r2, [r2]
 	cmp r2, #0
@@ -8229,8 +8229,8 @@ data_02040270: @ 0x02040270
 data_02040274: @ 0x02040274
 	.word 0x00000115
 
-	thumb_func_start func_02040278
-func_02040278: @ 0x02040278
+	thumb_func_start Progress_HasAdventureFlags
+Progress_HasAdventureFlags: @ 0x02040278
 	ldr r2, data_020402b0 @ =0x020d355c
 	ldr r2, [r2]
 	cmp r2, #0

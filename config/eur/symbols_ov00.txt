@@ -1,5 +1,5 @@
 RaceScene_Ctor 0x020e4b20 thumb
-ov00_func_020e5448 0x020e5448 thumb
+RaceScene_Update 0x020e5448 thumb
 ov00_func_020e5820 0x020e5820 thumb
 ov00_func_020e5848 0x020e5848 thumb
 ov00_func_020e5854 0x020e5854 thumb
@@ -265,11 +265,11 @@ ov00_func_020ef440 0x020ef440 thumb
 thunk_Obj075_Draw 0x020ef494 thumb
 ov00_func_020ef4b0 0x020ef4b0 thumb
 ov00_func_020ef4cc 0x020ef4cc thumb
-ov00_func_020ef4e8 0x020ef4e8 thumb
+TokenTussleScene_Ctor 0x020ef4e8 thumb
 ov00_func_020efbac 0x020efbac thumb
 ov00_func_020efbf4 0x020efbf4 thumb
 ov00_func_020efc50 0x020efc50 thumb
-ov00_func_020efc88 0x020efc88 thumb
+TokenTussleScene_Update 0x020efc88 thumb
 ov00_func_020f0034 0x020f0034 thumb
 ov00_func_020f00c8 0x020f00c8 thumb
 ov00_func_020f0140 0x020f0140 thumb
@@ -294,8 +294,8 @@ ov00_func_020f15c4 0x020f15c4 thumb
 ov00_func_020f1684 0x020f1684 thumb
 ov00_func_020f16e4 0x020f16e4 thumb
 ov00_func_020f1704 0x020f1704 thumb
-ov00_func_020f18b4 0x020f18b4 thumb
-ov00_func_020f1a68 0x020f1a68 thumb
+TokenTussleScene_Dtor 0x020f18b4 thumb
+TokenTussleScene_DeletingDtor 0x020f1a68 thumb
 ov00_func_020f1c20 0x020f1c20 thumb
 ov00_func_020f1d88 0x020f1d88 thumb
 ov00_func_020f1e48 0x020f1e48 thumb
@@ -315,9 +315,9 @@ ov00_func_020f2488 0x020f2488 thumb
 ov00_func_020f2544 0x020f2544 thumb
 ov00_func_020f259c 0x020f259c thumb
 ov00_func_020f2620 0x020f2620 thumb
-ov00_func_020f2c30 0x020f2c30 thumb
+TokenTussleScene_DescriptorDtor 0x020f2c30 thumb
 TokenTussleScene_Create 0x020f2c3c thumb
-ov00_func_020f2c54 0x020f2c54 thumb
+BalloonChallengeScene_Ctor 0x020f2c54 thumb
 ov00_func_020f305c 0x020f305c thumb
 ov00_func_020f3408 0x020f3408 thumb
 ov00_func_020f341c 0x020f341c thumb
@@ -343,7 +343,7 @@ ov00_func_020f43a8 0x020f43a8 thumb
 ov00_func_020f45d4 0x020f45d4 thumb
 ov00_func_020f45fc 0x020f45fc thumb
 ov00_func_020f4674 0x020f4674 thumb
-ov00_func_020f4ae0 0x020f4ae0 thumb
+BalloonChallengeScene_DescriptorDtor 0x020f4ae0 thumb
 BalloonChallengeScene_Create 0x020f4aec thumb
 Obj056_Ctor 0x020f4b04 thumb
 Obj056_Dtor 0x020f4b30 thumb

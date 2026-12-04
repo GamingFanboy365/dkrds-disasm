@@ -720,22 +720,22 @@
 0x02043754 Obj05C_Update
 0x02043778 Obj05C_Dtor
 0x020437a0 Obj05C_DeletingDtor
-0x02044bc8 Obj127_Ctor
-0x02044bec Obj127_Dtor
-0x02044c1c Obj127_DeletingDtor
-0x02044cbc Obj127_Update
-0x02044d84 Obj128_Ctor
-0x02044da8 Obj128_Dtor
-0x02044dd8 Obj128_DeletingDtor
-0x02044e0c Obj128_Update
-0x02044ee4 Obj129_Ctor
-0x02044f30 Obj129_Dtor
-0x02044f78 Obj129_DeletingDtor
-0x020450bc Obj129_Update
-0x02045258 Obj12A_Ctor
-0x02045284 Obj12A_Dtor
-0x020452b4 Obj12A_DeletingDtor
-0x020452fc Obj12A_Update
+0x02044bc8 MenuIcon_Ctor
+0x02044bec MenuIcon_Dtor
+0x02044c1c MenuIcon_DeletingDtor
+0x02044cbc MenuIcon_Update
+0x02044d84 MenuDualIcon_Ctor
+0x02044da8 MenuDualIcon_Dtor
+0x02044dd8 MenuDualIcon_DeletingDtor
+0x02044e0c MenuDualIcon_Update
+0x02044ee4 TextLabel_Ctor
+0x02044f30 TextLabel_Dtor
+0x02044f78 TextLabel_DeletingDtor
+0x020450bc TextLabel_Update
+0x02045258 IconTextLabel_Ctor
+0x02045284 IconTextLabel_Dtor
+0x020452b4 IconTextLabel_DeletingDtor
+0x020452fc IconTextLabel_Update
 0x02046f08 Obj12D_Dtor
 0x02046f34 Obj12D_DeletingDtor
 0x02047054 Obj12D_Update
@@ -898,9 +898,9 @@
 0x0205fb74 Obj159_Dtor
 0x0205fb80 Obj159_DeletingDtor
 # object classes, from EUR's own factory table
-0x02025a14 Obj14C_Dtor
-0x02025a3c Obj14C_DeletingDtor
-0x02025ab4 Obj14C_Update
+0x02025a14 HomingMissile_Dtor
+0x02025a3c HomingMissile_DeletingDtor
+0x02025ab4 HomingMissile_Update
 0x02028b44 Obj148_Update
 0x020290d4 Obj148_Dtor
 0x020290e8 Obj148_DeletingDtor
@@ -916,9 +916,9 @@
 0x02033f80 Obj149_Update
 0x0203428c Obj149_Dtor
 0x020342a0 Obj149_DeletingDtor
-0x02043460 Obj060_Update
-0x0204351c Obj060_Dtor
-0x02043528 Obj060_DeletingDtor
+0x02043460 KeyPickup_Update
+0x0204351c KeyPickup_Dtor
+0x02043528 KeyPickup_DeletingDtor
 0x0204e6e8 Obj0ED_Dtor
 0x0204e79c Obj0ED_DeletingDtor
 0x0204e8f0 Obj0ED_Update
@@ -1047,7 +1047,7 @@
 0x02025ff4 Obj0A7_Init
 0x02026558 Obj041_Init
 0x020266b0 Obj059_Init
-0x02026da4 Obj038_Init
+0x02026da4 Obj11C_Init
 0x02027a74 Obj101_Init
 0x02027d20 Obj102_Init
 0x02027fe4 Obj103_Init
@@ -2757,3 +2757,113 @@
 0x0206c118 WCM_CompareBssID
 0x01ffff30 MIi_FIFOCallback
 0x0207cb98 WM_StartParent
+# propagated from usa arm9 by fingerprint
+0x02044544 WishesScene_NameEntryEnter
+0x02044868 WishesScene_NameEntryLeave
+0x02044980 MenuSlideDir_Init
+0x02044990 MenuSlide_GetOffset
+0x020449a4 MenuWidgetTouch_OnPress
+0x020449b0 MenuWidget_Ctor
+0x020449f4 MenuWidget_Dtor
+0x02044a18 MenuWidget_DeletingDtor
+0x02044a44 MenuWidget_BaseDtor
+0x02044a68 MenuWidget_Init
+0x02044a98 MenuWidget_Update
+0x02044a9c MenuWidget_ConsumePress
+0x02044ab4 MenuWidget_OnPress
+0x02044abc MenuWidget_RegisterTouch
+0x02044ae4 MenuWidget_UnregisterTouch
+0x02044af8 MenuWidget_UpdateTouchRect
+0x02044b18 MenuWidget_SetTouchRect
+0x02044b3c MenuWidget_SetSlide
+0x02044b44 MenuWidget_GetSlideX
+0x02044b74 MenuWidget_GetSlideY
+0x02044ba4 MenuIcon_BaseCtor
+0x02044c50 MenuIcon_BaseDtor
+0x02044c80 MenuIcon_ReleaseHandle
+0x02044c94 MenuIcon_UpdateSpritePos
+0x02044cd0 MenuIcon_SetSprite
+0x02044d28 MenuIcon_UpdateTouchRect
+0x02044d70 MenuIcon_SetTouchRect
+0x02044e28 MenuDualIcon_UpdateSecondSpritePos
+0x02044e50 MenuDualIcon_UpdateTouchRect
+0x02044e98 TextLabel_BaseCtor
+0x02044fc4 TextLabel_BaseDtor
+0x0204500c TextLabel_UpdateSpritePos
+0x02045134 TextLabel_SetTextAscii
+0x02045160 TextLabel_SetIcon
+0x020451d4 TextLabel_GetWidth
+0x020451ec TextLabel_GetHeight
+0x020451f8 TextLabel_UpdateTouchRect
+0x02045244 TextLabel_SetTouchRect
+0x020452e8 IconTextLabel_ReleaseHandle
+0x02045318 IconTextLabel_UpdateSpritePos
+0x02045348 IconTextLabel_SetSprite
+0x020453a8 MenuSlide_Init
+0x020453b0 MenuSlide_Dtor
+0x020453b4 MenuSlide_Step
+0x0204581c MenuScene_CreateCaption
+0x02045988 MenuScene_CreateBackButton
+0x020459e4 MenuScene_PollInput
+0x02045a0c MenuScene_IsBackPressed
+0x02045c34 MenuScene_StateFadeIn
+0x02045cc4 MenuScene_StateSlideIn
+0x02045d00 MenuScene_StateMain
+0x02045d04 MenuScene_PreUpdate
+0x02045d08 MenuScene_StateSlideOut
+0x02045d50 MenuScene_StateFadeOut
+0x02045e1c PagedMenuScene_Ctor
+0x02045e48 PagedMenuScene_GetPageTitle
+0x02045ecc PagedMenuScene_CreatePageTitle
+0x02045ee4 PagedMenuScene_SetPageHandlers
+0x02045f0c PagedMenuScene_EnterPage
+0x02045f10 PagedMenuScene_Load
+0x02045f34 PagedMenuScene_StatePageFadeIn
+0x02045f70 PagedMenuScene_StateMain
+0x02045fb0 PagedMenuScene_StateSlideOut
+0x02045fe8 PagedMenuScene_StatePageFadeOut
+0x02046014 PagedMenuScene_LeavePage
+0x020460e4 MenuScene_SpawnIcon
+0x02046158 MenuScene_SpawnLabel
+0x0204625c PagedMenuScene_Dtor
+0x02046268 PagedMenuScene_DeletingDtor
+# propagated from usa arm9 by fingerprint
+0x0200d980 AssetDeps_Build
+0x0201a7c4 ModelProp_Ctor
+0x0201a88c ModelProp_Dtor
+0x0201a8b0 ModelProp_Update
+0x0201a934 ModelProp_Draw
+0x0201a9a8 ModelProp_Vfunc04
+0x02048710 RootScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x02048a30 BossScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x02049a98 GridPicker_Ctor
+0x02049b64 GridPicker_InitInput
+0x02049b78 GridPicker_CtorDefault
+0x02049bac GridPicker_Dtor
+0x02049c48 GridPicker_Setup
+0x0204a024 GridPicker_Update
+0x0204a5ac GridPicker_HandleKeys
+0x0204a814 GridPicker_HandleTouch
+0x0204ab84 GridPicker_DestroySprites
+0x0204abfc GridPicker_BuildPage
+0x0204adc8 GridPicker_UpdateCursor
+0x0204af38 GridPicker_SetItems
+0x0204b088 GridPicker_IsTabEnabled
+0x0204b164 GridPicker_MoveCursor
+0x0204b278 GridPicker_SetTabs
+0x0204b3c8 GridPicker_FreeTabs
+0x0204b414 GridPicker_GetNextTab
+0x0204b440 GridPicker_GetPrevTab
+0x02054b34 HubScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x0208d128 RootScene_StaticInit  # registers the scene descriptor
+0x0200d29c LinkManager_Send  # (link, data, size, destination mask; 0xFFFF = everyone) -> -1 when not connected
+0x0200e2d8 Error_DrawChar
+0x020155b8 Sprite_RemoveAndClear  # (Sprite **p): vfunc 4 (Sprite_Remove), *p = NULL
+0x0203f704 Game_ChangeScene  # switches to the requested scene: heap/asset reset, Scene_CallVirtual0ById, current scene at 0x027E0BC8
+0x0203f990 Game_RequestScene  # (scene id): stored at 0x020D0C34, applied by Game_ChangeScene
+0x02040174 Progress_HasFlags110
+0x02040278 Progress_HasAdventureFlags
+0x02040fd4 Save_Deserialize  # checks version 0x30DC8, restores language (first field) and two settings blocks
+0x020445a4 WishesScene_NameEntryUpdate
+0x02045834 MenuScene_CreateCaptionAt  # TextLabel +0x34, second line +0x38 when the text wraps
+0x0204e858 Obj0ED_Init  # object vtable slot 0: called by ObjectManager_SpawnInternal before the object is added

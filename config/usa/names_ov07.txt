@@ -12,3 +12,85 @@
 0x0210143c WishesScene_Load
 0x021066d8 CharacterSelectScene_SetupDisplay
 0x02106594 CharacterSelectScene_Load
+0x02101380 WishesScene_FormatNumber  # (out, value, hide): decimal string, or empty when hidden or zero
+0x0210142c WishesScene_PreUpdate  # vtable +0x34: background scroll (+0x3EC)
+0x02101a3c WishesScene_EnterPage  # vtable +0x40: page 5 menu, 6 name, 7 colours, 8 billboard editor, 9 sound recorder, 10 shop, 20 icon editor, 21 icon picker, 22 billboard picker
+0x02101c4c WishesScene_MenuUpdate  # page 5: step +0x3C4 = 0 build, 1 slide in, 2 input, 3 slide out
+0x02101de4 WishesScene_MenuLeave
+0x02101e28 WishesScene_DestroyMenuItems  # the five item labels (+0x4E4) and their handles, both arrows
+0x02101e6c WishesScene_ApplyMenuChoice  # rebuilds the item list after a choice
+0x02102bcc WishesScene_MenuHandleInput  # (scene, touch x, touch y)
+0x02102da8 WishesScene_MenuStub1
+0x02102dac WishesScene_MenuStub2
+0x02102db0 WishesScene_BuildMenuItems  # labels and prices for menu +0x50C from the save's unlock flags
+0x02103920 WishesScene_GrantWish  # sets the save flags for the chosen wish
+0x02103d24 WishesScene_CheckPrice  # enough coins for +0x524 -> next menu 0x17, else 0x18
+0x02103d4c WishesScene_SelectItem
+0x0210465c WishesScene_GetParentMenu  # 2-8 -> 2, 9-15 -> 9, 16+ -> 16
+0x02104684 WishesScene_SetMenuContext  # actor pose +0x4E0 and message text +0x520 for (menu, item)
+0x02104730 WishesScene_UpdateActors  # the four 3D characters (+0x4C8..+0x4D4)
+0x02104acc WishesScene_SlideMenuItems  # (scene, in): x offset +0x51C alternating left/right per row
+0x02104b94 WishesScene_StateFadeOut
+0x02104c18 WishesScene_StateFadeIn
+0x02104c90 WishesScene_StateSlideIn
+0x02104ca8 WishesScene_StateSlideOut
+0x02104cc0 WishesScene_StatePageFadeIn
+0x02104cd8 WishesScene_StatePageFadeOut
+0x02104cf0 WishesScene_StateMain
+0x02104d08 WishesScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x02104d58 WishesScene_SoundRecorderEnter  # page 9: object 0xF3
+0x02104da8 WishesScene_SoundRecorderUpdate
+0x02105278 WishesScene_SoundRecorderLeave
+0x02105294 WishesScene_IconEditorEnter  # page 20: paint object 0xF2 in icon mode
+0x02105350 WishesScene_IconEditorUpdate
+0x02105408 WishesScene_IconEditorLeave
+0x02105424 WishesScene_SetEditorMessage  # message text for editor step +0x57C
+0x021054d4 WishesScene_ResetEditorState  # +0x578..+0x58C
+0x021054fc IconPicker_CreateCellSprite  # picker callback: sprite from the icon's pixel data
+0x0210552c IconPicker_CreateEmptySprite  # picker callback
+0x0210554c IconPicker_SetSelected  # picker callback: save field 0x020D1230+0x34
+0x02105558 IconPicker_GetSelected  # picker callback
+0x02105564 IconPicker_PlaySelectSound  # picker callback
+0x02105584 IconPicker_IsBuiltIn  # picker callback: index >= 0xFFE0
+0x02105598 WishesScene_IconPickerEnter  # page 21
+0x021056b0 WishesScene_IconPickerUpdate
+0x02106234 WishesScene_IconPickerLeave
+0x02106268 WishesScene_IconPageSlideOut  # state used by the icon pages
+0x021062e4 WishesScene_IconPageFadeOut
+0x0210632c WishesScene_ShopEnter  # page 10: object 0xF4
+0x02106368 WishesScene_ShopUpdate
+0x02106408 WishesScene_ShopLeave
+0x02106680 CharacterSelectScene_InitBackgrounds
+0x02106810 CharacterSelectScene_PreUpdate  # vtable +0x34: background scroll
+0x02106b40 CharacterSelectScene_ShowCharacter  # model, name label and stats for the highlighted character
+0x02106d70 CharacterSelectScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x02106d90 WishesScene_BillboardEditorEnter  # page 8: paint object 0xF2 in billboard mode
+0x02106e40 WishesScene_BillboardEditorUpdate
+0x02106ef4 WishesScene_BillboardEditorLeave
+0x02106f10 BillboardPicker_CreateCellSprite  # picker callback
+0x02106f58 BillboardPicker_CreateEmptySprite  # picker callback
+0x02106f88 BillboardPicker_SetSelected  # picker callback
+0x02106f94 BillboardPicker_GetSelected  # picker callback
+0x02106fa0 BillboardPicker_PlaySelectSound  # picker callback
+0x02106fc0 WishesScene_BillboardPickerEnter  # page 22
+0x021070b0 WishesScene_BillboardPickerUpdate
+0x02107864 WishesScene_BillboardPickerLeave
+0x02107898 WishesScene_BillboardPageSlideOut  # state used by the billboard pages
+0x0210790c WishesScene_BillboardPageFadeOut
+0x02107948 WishesScene_ColorEnter  # page 7: three slider sprites for the chosen vehicle's colour
+0x02107b08 WishesScene_ColorUpdate
+0x02107e40 WishesScene_ColorLeave
+0x02107e80 WishesScene_SliderValueFromX  # (scene, slider, x) -> 0..1.0
+0x02107eac WishesScene_SliderXFromValue
+0x02107ed4 WishesScene_UpdateSliderKnobs
+0x02107f84 IconPicker_GetNextTab  # overrides in picker vtable 0x02108EB4
+0x02107fb4 IconPicker_GetPrevTab
+0x02107fd4 PopupMenu_InitInput
+0x02107fe8 PopupMenu_Ctor  # (menu, button mask, ...): one text button per set bit, labels from 0x02108BEC
+0x02108260 PopupMenu_Dtor
+0x021082dc PopupMenu_Update
+0x02108678 PopupMenu_Close
+0x021086a8 PopupMenu_Cancel
+0x021086b8 PopupMenu_GetResult  # id of the highlighted button, 0 when cancelled
+0x02108c0c WishesScene_StaticInit
+0x02108c40 CharacterSelectScene_StaticInit

@@ -6674,7 +6674,7 @@ WifiSession_OnRecvTimeout: @ 0x0200b024
 	add r1, sp, #0
 	ldr r0, [r0]
 	movs r2, #2
-	bl func_0200d29c
+	bl LinkManager_Send
 	add sp, #4
 	pop {r3, r4, pc}
 data_0200b064: @ 0x0200b064

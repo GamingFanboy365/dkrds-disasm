@@ -76,3 +76,13 @@
 0x020f5ce8 TrackEditorScene_SetupDisplay
 0x020f5fb8 TrackEditorScene_Load
 0x020ffdec FrontEndScene_Load
+# propagated from usa ov02 by fingerprint
+0x020f5c00 MultiplayerMenuScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020f9e10 TrackEditorScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x02101530 FrontEndScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x021022f0 EsrbScene_StaticInit  # registers the scene descriptor
+0x020e4b20 EsrbScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x02102438 TrackEditorScene_StaticInit  # registers the scene descriptor
+0x02102664 FrontEndScene_StaticInit  # registers the scene descriptor
+0x020f5e64 TrackEditorScene_Dtor  # vtable 0x021006D4: scene 0x8A LEVEL_FE_TRACK_EDITOR
+0x020f5f0c TrackEditorScene_DeletingDtor

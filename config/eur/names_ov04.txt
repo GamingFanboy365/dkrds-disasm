@@ -221,3 +221,145 @@
 0x020e9d4c CutSilvercoinUnlocked_Run
 # propagated from usa ov04 by fingerprint
 0x020e5904 CutsceneScene_SetSequence
+# propagated from usa ov04 by fingerprint
+0x020e4e94 Cutscene_IsIntroOrCredits
+0x020e4eb4 Cutscene_IsInSceneSet
+0x020e571c CutsceneScene_OnSkip
+0x020e5720 CutsceneScene_OnSequenceStep
+0x020e5724 CutsceneScene_OnFrame
+0x020e5728 CutsceneScene_LoadWorld
+0x020e58e4 CutsceneScene_SetSubtitles
+0x020e59c8 CutsceneScene_IsSubtitleDone
+0x020e59e0 CutsceneScene_ResumeThread
+0x020e5a64 CutsceneScene_NextFrameCallback
+0x020e5a74 CutsceneList_Clear
+0x020e5a8c CutsceneList_Remove
+0x020e5ad0 CutsceneDeps_Ctor
+0x020e5ae4 CutsceneDeps_Collect
+0x020e5d90 CutsceneDeps_SceneSwitch
+0x020e5f10 CutBalloonWin_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e65f4 CutIntro_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e66c8 CutWizpigDefeated_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e6750 CutActorBase_Ctor
+0x020e675c CutActorBase_Stop
+0x020e6760 CutActorBase_Dtor
+0x020e6764 CutActorBase_DeletingDtor
+0x020e6770 CutActorBase_Destroy
+0x020e677c CutActorBase_Update
+0x020e6780 CutActor_Ctor
+0x020e68a0 CutActor_Stop
+0x020e68bc CutActor_Dtor
+0x020e68d8 CutActor_DeletingDtor
+0x020e6944 CutFinalCutscene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e69a0 CutWizpigendBeforespace_OnFrame
+0x020e6a58 CutWizpigendBeforespace_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e6b34 CutTajStartgame_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e6bfc CutDinokey_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e6cb8 CutBeachkey_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e6d74 CutIcekey_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e6e30 CutDragonkey_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e6ecc CutDrumstickUnlocked_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e6f6c CutLighthouseLaunch_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e704c CutTrickybossBeforerace_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e7154 CutTrickybossWin_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e7284 CutTrickybossLose_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e73c8 CutWallybossBeforerace_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e74d0 CutWallybossWin_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e7600 CutWallybossLose_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e7748 CutBubblerbossBeforerace_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e7854 CutBubblerbossWin_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e7984 CutBubblerbossLose_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e7acc CutSmokeybossBeforerace_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e7bd0 CutSmokeybossWin_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e7d00 CutSmokeybossLose_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e7e14 CutTtAmuletPart1_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e7ec8 CutTtAmuletPart2_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e7f7c CutTtAmuletPart3_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e8030 CutTtAmuletPart4_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e80e4 CutWizpigAmuletPart1_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e8198 CutWizpigAmuletPart2_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e824c CutWizpigAmuletPart3_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e8300 CutWizpigAmuletPart4_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e83cc CutWizpigPrerace_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e8464 CutStory_OnFrame
+0x020e8610 CutStory_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e86e0 CutWizpig2Prerace_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e87b0 CutWizpig2Win_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e8878 CutWizpig2Lose_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e8964 CutWizpigheadopen_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e8a68 CutPlayerlose_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e942c CutCredits_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e9530 CutWizpig2defeated_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e95fc CutWizpig2defeatedpart2_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e96a4 CutWizpig2defeatedpart3_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e9768 CutWizpigbossLose_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e9834 CutTrophysign1_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e98d8 CutTrophysign2_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e997c CutTrophysign3_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e9a20 CutTrophysign4_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e9adc CutTtUnlocked_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e9b7c CutTajUnlocked_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e9c1c CutWizpigUnlocked_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020e9c7c CutBlinkProp_Ctor
+0x020e9c98 CutBlinkProp_Draw
+0x020e9cc0 CutAnimProp_Ctor
+0x020e9cd4 CutAnimProp_Update
+0x020e9d08 CutBlinkProp2_Ctor
+0x020e9d24 CutBlinkProp2_Draw
+0x020e9d9c CutSilvercoinUnlocked_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020ea2bc CutBalloonWin_StaticInit  # registers the scene descriptor
+0x020ea2f0 CutIntro_StaticInit  # registers the scene descriptor
+0x020ea324 CutWizpigDefeated_StaticInit  # registers the scene descriptor
+0x020ea358 CutFinalCutscene_StaticInit  # registers the scene descriptor
+0x020ea38c CutWizpigendBeforespace_StaticInit  # registers the scene descriptor
+0x020ea3c0 CutTajStartgame_StaticInit  # registers the scene descriptor
+0x020ea3f4 CutDinokey_StaticInit  # registers the scene descriptor
+0x020ea428 CutBeachkey_StaticInit  # registers the scene descriptor
+0x020ea45c CutIcekey_StaticInit  # registers the scene descriptor
+0x020ea490 CutDragonkey_StaticInit  # registers the scene descriptor
+0x020ea4c4 CutDrumstickUnlocked_StaticInit  # registers the scene descriptor
+0x020ea4f8 CutLighthouseLaunch_StaticInit  # registers the scene descriptor
+0x020ea52c CutTrickybossBeforerace_StaticInit  # registers the scene descriptor
+0x020ea560 CutTrickybossWin_StaticInit  # registers the scene descriptor
+0x020ea594 CutTrickybossLose_StaticInit  # registers the scene descriptor
+0x020ea5c8 CutWallybossBeforerace_StaticInit  # registers the scene descriptor
+0x020ea5fc CutWallybossWin_StaticInit  # registers the scene descriptor
+0x020ea630 CutWallybossLose_StaticInit  # registers the scene descriptor
+0x020ea664 CutBubblerbossBeforerace_StaticInit  # registers the scene descriptor
+0x020ea698 CutBubblerbossWin_StaticInit  # registers the scene descriptor
+0x020ea6cc CutBubblerbossLose_StaticInit  # registers the scene descriptor
+0x020ea700 CutSmokeybossBeforerace_StaticInit  # registers the scene descriptor
+0x020ea734 CutSmokeybossWin_StaticInit  # registers the scene descriptor
+0x020ea768 CutSmokeybossLose_StaticInit  # registers the scene descriptor
+0x020ea79c CutTtAmuletPart1_StaticInit  # registers the scene descriptor
+0x020ea7d0 CutTtAmuletPart2_StaticInit  # registers the scene descriptor
+0x020ea804 CutTtAmuletPart3_StaticInit  # registers the scene descriptor
+0x020ea838 CutTtAmuletPart4_StaticInit  # registers the scene descriptor
+0x020ea86c CutWizpigAmuletPart1_StaticInit  # registers the scene descriptor
+0x020ea8a0 CutWizpigAmuletPart2_StaticInit  # registers the scene descriptor
+0x020ea8d4 CutWizpigAmuletPart3_StaticInit  # registers the scene descriptor
+0x020ea908 CutWizpigAmuletPart4_StaticInit  # registers the scene descriptor
+0x020ea93c CutWizpigPrerace_StaticInit  # registers the scene descriptor
+0x020ea970 CutStory_StaticInit  # registers the scene descriptor
+0x020ea9a4 CutWizpig2Prerace_StaticInit  # registers the scene descriptor
+0x020ea9d8 CutWizpig2Win_StaticInit  # registers the scene descriptor
+0x020eaa0c CutWizpig2Lose_StaticInit  # registers the scene descriptor
+0x020eaa40 CutWizpigheadopen_StaticInit  # registers the scene descriptor
+0x020eaa74 CutPlayerlose_StaticInit  # registers the scene descriptor
+0x020eaaa8 CutCredits_StaticInit  # registers the scene descriptor
+0x020eaadc CutWizpig2defeated_StaticInit  # registers the scene descriptor
+0x020eab10 CutWizpig2defeatedpart2_StaticInit  # registers the scene descriptor
+0x020eab44 CutWizpig2defeatedpart3_StaticInit  # registers the scene descriptor
+0x020eab78 CutWizpigbossLose_StaticInit  # registers the scene descriptor
+0x020eabac CutTrophysign1_StaticInit  # registers the scene descriptor
+0x020eabe0 CutTrophysign2_StaticInit  # registers the scene descriptor
+0x020eac14 CutTrophysign3_StaticInit  # registers the scene descriptor
+0x020eac48 CutTrophysign4_StaticInit  # registers the scene descriptor
+0x020eac7c CutTtUnlocked_StaticInit  # registers the scene descriptor
+0x020eacb0 CutTajUnlocked_StaticInit  # registers the scene descriptor
+0x020eace4 CutWizpigUnlocked_StaticInit  # registers the scene descriptor
+0x020ead18 CutSilvercoinUnlocked_StaticInit  # registers the scene descriptor
+0x020e4b20 CutsceneScene_Ctor  # SceneBase_Ctor, vtable 0x020E8468, display/3D setup, input handler
+0x020e5924 CutsceneScene_ShowSubtitle  # (scene, index): replaces the subtitle object (type 0xEE, +0x4A4); -1 hides it
+0x020e84d0 CutStory_OnSequenceStep
+0x020e8ba0 CutCredits_Run

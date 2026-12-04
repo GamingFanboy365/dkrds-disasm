@@ -75,3 +75,10 @@
 0x020f2dc4 TrackEditorScene_SetupDisplay
 0x020f309c TrackEditorScene_Load
 0x020fca70 FrontEndScene_Load
+0x020e2200 EsrbScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020f2cdc MultiplayerMenuScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020f6e94 TrackEditorScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020fe1dc FrontEndScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x020fef74 EsrbScene_StaticInit  # registers the scene descriptor
+0x020ff0bc TrackEditorScene_StaticInit  # registers the scene descriptor
+0x020ff2e8 FrontEndScene_StaticInit  # registers the scene descriptor

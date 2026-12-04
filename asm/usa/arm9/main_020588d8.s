@@ -4770,28 +4770,28 @@ data_0205a924: @ 0x0205a924
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ad9c
-	bl Obj127_Ctor
+	bl MenuIcon_Ctor
 	pop {r3, pc}
 .L0205ad2c:
 	movs r0, #0xc0
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ad9c
-	bl Obj128_Ctor
+	bl MenuDualIcon_Ctor
 	pop {r3, pc}
 .L0205ad3c:
 	movs r0, #0xc4
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ad9c
-	bl Obj129_Ctor
+	bl TextLabel_Ctor
 	pop {r3, pc}
 .L0205ad4c:
 	movs r0, #0xd8
 	bl operator_new
 	cmp r0, #0
 	beq .L0205ad9c
-	bl Obj12A_Ctor
+	bl IconTextLabel_Ctor
 	pop {r3, pc}
 .L0205ad5c:
 	subs r1, #0x42

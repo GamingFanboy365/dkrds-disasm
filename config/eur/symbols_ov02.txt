@@ -1,4 +1,4 @@
-ov02_func_020e4b20 0x020e4b20 thumb
+EsrbScene_DescriptorDtor 0x020e4b20 thumb
 EsrbScene_Create 0x020e4b2c thumb
 ov02_func_020e4b60 0x020e4b60 thumb
 EsrbScene_Shutdown 0x020e4be0 thumb
@@ -407,13 +407,13 @@ ov02_func_020f5940 0x020f5940 thumb
 MultiplayerMenuScene_SetupDisplay 0x020f5a30 thumb
 ov02_func_020f5ab4 0x020f5ab4 thumb
 MultiplayerMenuScene_CreatePage 0x020f5ad0 thumb
-ov02_func_020f5c00 0x020f5c00 thumb
+MultiplayerMenuScene_DescriptorDtor 0x020f5c00 thumb
 MultiplayerMenuScene_Create 0x020f5c0c thumb
 ov02_func_020f5c24 0x020f5c24 thumb
 TrackEditorScene_Ctor 0x020f5c48 thumb
 TrackEditorScene_SetupDisplay 0x020f5ce8 thumb
-ov02_func_020f5e64 0x020f5e64 thumb
-ov02_func_020f5f0c 0x020f5f0c thumb
+TrackEditorScene_Dtor 0x020f5e64 thumb
+TrackEditorScene_DeletingDtor 0x020f5f0c thumb
 TrackEditorScene_Load 0x020f5fb8 thumb
 ov02_func_020f6320 0x020f6320 thumb
 ov02_func_020f66a4 0x020f66a4 thumb
@@ -483,7 +483,7 @@ ov02_func_020f9c20 0x020f9c20 thumb
 ov02_func_020f9c80 0x020f9c80 thumb
 ov02_func_020f9c8c 0x020f9c8c thumb
 ov02_func_020f9d58 0x020f9d58 thumb
-ov02_func_020f9e10 0x020f9e10 thumb
+TrackEditorScene_DescriptorDtor 0x020f9e10 thumb
 TrackEditorScene_Create 0x020f9e1c thumb
 ov02_func_020f9e34 0x020f9e34 thumb
 ov02_func_020f9e70 0x020f9e70 thumb
@@ -625,7 +625,7 @@ ov02_func_02101498 0x02101498 thumb
 ov02_func_021014c0 0x021014c0 thumb
 FrontEndScene_Dtor 0x021014f8 thumb
 FrontEndScene_DeletingDtor 0x02101510 thumb
-ov02_func_02101530 0x02101530 thumb
+FrontEndScene_DescriptorDtor 0x02101530 thumb
 FrontEndScene_Create 0x0210153c thumb
 ov02_func_02101554 0x02101554 thumb
 Obj12F_Ctor 0x02101560 thumb
@@ -651,11 +651,11 @@ ov02_func_02101c8c 0x02101c8c thumb
 ov02_func_02101cac 0x02101cac thumb
 ov02_func_02101cc8 0x02101cc8 thumb
 ov02_func_02101ce4 0x02101ce4 thumb
-ov02_func_021022f0 0x021022f0 thumb
+EsrbScene_StaticInit 0x021022f0 thumb
 ov02_func_02102324 0x02102324 thumb
 ov02_func_0210234c 0x0210234c thumb
 ov02_func_02102374 0x02102374 thumb
-ov02_func_02102438 0x02102438 thumb
+TrackEditorScene_StaticInit 0x02102438 thumb
 ov02_func_0210246c 0x0210246c thumb
-ov02_func_02102664 0x02102664 thumb
+FrontEndScene_StaticInit 0x02102664 thumb
 ov02_func_02103208 0x02103208 thumb

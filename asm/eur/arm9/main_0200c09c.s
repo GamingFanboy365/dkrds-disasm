@@ -849,7 +849,7 @@ func_0200c644: @ 0x0200c644
 	ldr r0, [r0]
 	add r1, sp, #8
 	movs r2, #2
-	bl func_0200d29c
+	bl LinkManager_Send
 .L0200c6e2:
 	add sp, #0x20
 	pop {r3, pc}
@@ -2201,7 +2201,7 @@ func_0200d064: @ 0x0200d064
 	adds r0, r5, #0
 	adds r1, r4, #0
 	lsrs r3, r3, #0x10
-	bl func_0200d29c
+	bl LinkManager_Send
 .L0200d0de:
 	ldrb r0, [r4]
 	lsls r0, r0, #0x1a
@@ -2380,7 +2380,7 @@ func_0200d134: @ 0x0200d134
 	add r1, sp, #0
 	movs r2, #0xc
 	lsrs r3, r3, #0x10
-	bl func_0200d29c
+	bl LinkManager_Send
 .L0200d246:
 	ldr r0, data_0200d28c @ =0x0000451c
 	movs r1, #0xa
@@ -2426,8 +2426,8 @@ data_0200d294: @ 0x0200d294
 data_0200d298: @ 0x0200d298
 	.word 0x00004538
 
-	thumb_func_start func_0200d29c
-func_0200d29c: @ 0x0200d29c
+	thumb_func_start LinkManager_Send
+LinkManager_Send: @ 0x0200d29c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x34
 	adds r5, r0, #0
@@ -2535,7 +2535,7 @@ func_0200d318: @ 0x0200d318
 	adds r1, #3
 	movs r2, #3
 	lsrs r3, r3, #0x10
-	bl func_0200d29c
+	bl LinkManager_Send
 	add sp, #8
 	pop {r3, r4, r5, pc}
 .L0200d376:
@@ -2564,7 +2564,7 @@ func_0200d318: @ 0x0200d318
 	ldr r0, [r0]
 	add r1, sp, #0
 	movs r2, #3
-	bl func_0200d29c
+	bl LinkManager_Send
 .L0200d3b2:
 	add sp, #8
 	pop {r3, r4, r5, pc}
@@ -2943,7 +2943,7 @@ func_0200d620: @ 0x0200d620
 	adds r1, #2
 	movs r2, #0x1a
 	lsrs r3, r3, #0x10
-	bl func_0200d29c
+	bl LinkManager_Send
 .L0200d68c:
 	adds3 r5, r5, 1
 	cmp r5, #8
@@ -2969,7 +2969,7 @@ func_0200d620: @ 0x0200d620
 	ldr r3, data_0200d6cc @ =0x0000ffff
 	add r1, sp, #4
 	movs r2, #0x1a
-	bl func_0200d29c
+	bl LinkManager_Send
 .L0200d6c2:
 	add sp, #0x38
 	pop {r3, r4, r5, r6, r7, pc}
@@ -3031,7 +3031,7 @@ func_0200d6d0: @ 0x0200d6d0
 	adds r1, #2
 	movs r2, #0x1a
 	lsrs r3, r3, #0x10
-	bl func_0200d29c
+	bl LinkManager_Send
 .L0200d73e:
 	adds3 r5, r5, 1
 	cmp r5, #8
@@ -3057,7 +3057,7 @@ func_0200d6d0: @ 0x0200d6d0
 	ldr r3, data_0200d77c @ =0x0000ffff
 	add r1, sp, #4
 	movs r2, #0x1a
-	bl func_0200d29c
+	bl LinkManager_Send
 .L0200d774:
 	add sp, #0x38
 	pop {r3, r4, r5, r6, r7, pc}
@@ -3114,7 +3114,7 @@ func_0200d7ac: @ 0x0200d7ac
 	ldr r0, data_0200d80c @ =0x027e0bc0
 	ldrh r3, [r4, #0x1e]
 	ldr r0, [r0]
-	bl func_0200d29c
+	bl LinkManager_Send
 	pop {r3, r4, r5, pc}
 .L0200d7d8:
 	ldr r1, data_0200d810 @ =0x027e0bac
@@ -3366,8 +3366,8 @@ AssetDeps_Remove: @ 0x0200d8f8
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200d980
-func_0200d980: @ 0x0200d980
+	thumb_func_start AssetDeps_Build
+AssetDeps_Build: @ 0x0200d980
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0
@@ -4648,8 +4648,8 @@ Error_PutPixel: @ 0x0200e2c8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0200e2d8
-func_0200e2d8: @ 0x0200e2d8
+	thumb_func_start Error_DrawChar
+Error_DrawChar: @ 0x0200e2d8
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r1, data_0200e3f0 @ =0x020b034c
 	ldr r2, [r1, #4]
@@ -4883,7 +4883,7 @@ Error_DrawString: @ 0x0200e43c
 	str r0, [r4, #8]
 	b .L0200e46e
 .L0200e46a:
-	bl func_0200e2d8
+	bl Error_DrawChar
 .L0200e46e:
 	adds3 r5, r5, 1
 	ldrsb r0, [r5, r7]

@@ -3705,8 +3705,8 @@ ov00_data_020eff94: @ 0x020eff94
 ov00_data_020eff98: @ 0x020eff98
 	.word 0x020d0cdc
 
-	thumb_func_start ov00_func_020eff9c
-ov00_func_020eff9c: @ 0x020eff9c
+	thumb_func_start TokenTussleScene_DescriptorDtor
+TokenTussleScene_DescriptorDtor: @ 0x020eff9c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -7472,8 +7472,8 @@ ov00_data_020f1de0: @ 0x020f1de0
 ov00_data_020f1de4: @ 0x020f1de4
 	.word 0x00002fff
 
-	thumb_func_start ov00_func_020f1de8
-ov00_func_020f1de8: @ 0x020f1de8
+	thumb_func_start BalloonChallengeScene_DescriptorDtor
+BalloonChallengeScene_DescriptorDtor: @ 0x020f1de8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor

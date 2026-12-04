@@ -891,7 +891,7 @@ Obj0D8_Update: @ 0x02024770
 	ldr r0, [r0]
 	add r1, sp, #8
 	movs r2, #5
-	bl func_0200d29c
+	bl LinkManager_Send
 	ldr r0, data_02024874 @ =0x027e0bac
 	ldr r1, [r0]
 	movs r0, #0xc3
@@ -2252,7 +2252,7 @@ func_020252c8: @ 0x020252c8
 	ldr r0, [r0]
 	add r1, sp, #0
 	movs r2, #0xc
-	bl func_0200d29c
+	bl LinkManager_Send
 .L02025312:
 	ldr r3, data_02025330 @ =0x02098024
 	adds r0, r4, #0
@@ -3158,8 +3158,8 @@ func_02025a04: @ 0x02025a04
 	bl func_0202c45c
 	pop {r4, pc}
 
-	thumb_func_start Obj14C_Dtor
-Obj14C_Dtor: @ 0x02025a14
+	thumb_func_start HomingMissile_Dtor
+HomingMissile_Dtor: @ 0x02025a14
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02025a38 @ =0x02098120
@@ -3178,8 +3178,8 @@ Obj14C_Dtor: @ 0x02025a14
 data_02025a38: @ 0x02025a38
 	.word data_02098120
 
-	thumb_func_start Obj14C_DeletingDtor
-Obj14C_DeletingDtor: @ 0x02025a3c
+	thumb_func_start HomingMissile_DeletingDtor
+HomingMissile_DeletingDtor: @ 0x02025a3c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02025a64 @ =0x02098120
@@ -3239,8 +3239,8 @@ HomingMissile_Init: @ 0x02025a68
 	str r2, [r4, r1]
 	pop {r4, pc}
 
-	thumb_func_start Obj14C_Update
-Obj14C_Update: @ 0x02025ab4
+	thumb_func_start HomingMissile_Update
+HomingMissile_Update: @ 0x02025ab4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x44
 	adds r5, r0, #0
@@ -5663,8 +5663,8 @@ data_02026d9c: @ 0x02026d9c
 data_02026da0: @ 0x02026da0
 	.word func_02026cdc
 
-	thumb_func_start Obj038_Init
-Obj038_Init: @ 0x02026da4
+	thumb_func_start Obj11C_Init
+Obj11C_Init: @ 0x02026da4
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0

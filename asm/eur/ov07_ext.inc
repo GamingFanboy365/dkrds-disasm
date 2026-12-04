@@ -79,7 +79,7 @@
 	.thumb_set func_0203ef3c, 0x0203ef3d
 	.thumb_set func_0203f008, 0x0203f009
 	.thumb_set func_0203f028, 0x0203f029
-	.thumb_set func_0203f990, 0x0203f991
+	.thumb_set Game_RequestScene, 0x0203f991
 	.thumb_set Progress_Clear, 0x0203fdd5
 	.thumb_set Progress_SubField28, 0x0203fe39
 	.thumb_set Progress_GetField28, 0x0203fe45
@@ -126,24 +126,24 @@
 	.thumb_set Scene_Ctor, 0x02041c8d
 	.thumb_set Scene_Dtor, 0x02041ca9
 	.thumb_set func_02043840, 0x02043841
-	.thumb_set func_02044544, 0x02044545
-	.thumb_set func_020445a4, 0x020445a5
-	.thumb_set func_02044868, 0x02044869
+	.thumb_set WishesScene_NameEntryEnter, 0x02044545
+	.thumb_set WishesScene_NameEntryUpdate, 0x020445a5
+	.thumb_set WishesScene_NameEntryLeave, 0x02044869
 	.thumb_set Sound_PlayPress, 0x02044889
 	.thumb_set Sound_PlaySelect1, 0x020448a1
 	.thumb_set Sound_PlayButton3, 0x020448b9
 	.thumb_set Sound_PlayFail, 0x020448cd
 	.thumb_set Sound_PlaySelect, 0x020448e1
 	.thumb_set func_020448f4, 0x020448f5
-	.thumb_set func_02044b3c, 0x02044b3d
-	.thumb_set func_02044c80, 0x02044c81
-	.thumb_set func_0204500c, 0x0204500d
+	.thumb_set MenuWidget_SetSlide, 0x02044b3d
+	.thumb_set MenuIcon_ReleaseHandle, 0x02044c81
+	.thumb_set TextLabel_UpdateSpritePos, 0x0204500d
 	.thumb_set TextLabel_SetText, 0x020450e9
-	.thumb_set func_02045160, 0x02045161
-	.thumb_set func_020451d4, 0x020451d5
-	.thumb_set func_020452e8, 0x020452e9
-	.thumb_set func_02045318, 0x02045319
-	.thumb_set func_02045348, 0x02045349
+	.thumb_set TextLabel_SetIcon, 0x02045161
+	.thumb_set TextLabel_GetWidth, 0x020451d5
+	.thumb_set IconTextLabel_ReleaseHandle, 0x020452e9
+	.thumb_set IconTextLabel_UpdateSpritePos, 0x02045319
+	.thumb_set IconTextLabel_SetSprite, 0x02045349
 	.thumb_set VEC_Set, 0x020453a1
 	.thumb_set MenuScene_Ctor, 0x020453f5
 	.thumb_set MenuScene_Start, 0x0204552d
@@ -151,41 +151,41 @@
 	.thumb_set MenuScene_BaseDtor, 0x0204562d
 	.thumb_set MenuScene_OnVBlank, 0x0204579d
 	.thumb_set func_020457fc, 0x020457fd
-	.thumb_set func_02045834, 0x02045835
-	.thumb_set func_02045988, 0x02045989
-	.thumb_set func_020459e4, 0x020459e5
-	.thumb_set func_02045a0c, 0x02045a0d
+	.thumb_set MenuScene_CreateCaptionAt, 0x02045835
+	.thumb_set MenuScene_CreateBackButton, 0x02045989
+	.thumb_set MenuScene_PollInput, 0x020459e5
+	.thumb_set MenuScene_IsBackPressed, 0x02045a0d
 	.thumb_set MenuScene_Update, 0x02045ac1
 	.thumb_set MenuScene_SetState, 0x02045bf5
 	.thumb_set MenuScene_Load, 0x02045c09
-	.thumb_set func_02045c34, 0x02045c35
-	.thumb_set func_02045cc4, 0x02045cc5
-	.thumb_set func_02045d00, 0x02045d01
-	.thumb_set func_02045d04, 0x02045d05
-	.thumb_set func_02045d08, 0x02045d09
-	.thumb_set func_02045d50, 0x02045d51
-	.thumb_set func_02045e1c, 0x02045e1d
-	.thumb_set func_02045ee4, 0x02045ee5
-	.thumb_set func_02045f34, 0x02045f35
-	.thumb_set func_02045f70, 0x02045f71
-	.thumb_set func_02045fb0, 0x02045fb1
-	.thumb_set func_02045fe8, 0x02045fe9
-	.thumb_set func_02046014, 0x02046015
-	.thumb_set func_02046158, 0x02046159
+	.thumb_set MenuScene_StateFadeIn, 0x02045c35
+	.thumb_set MenuScene_StateSlideIn, 0x02045cc5
+	.thumb_set MenuScene_StateMain, 0x02045d01
+	.thumb_set MenuScene_PreUpdate, 0x02045d05
+	.thumb_set MenuScene_StateSlideOut, 0x02045d09
+	.thumb_set MenuScene_StateFadeOut, 0x02045d51
+	.thumb_set PagedMenuScene_Ctor, 0x02045e1d
+	.thumb_set PagedMenuScene_SetPageHandlers, 0x02045ee5
+	.thumb_set PagedMenuScene_StatePageFadeIn, 0x02045f35
+	.thumb_set PagedMenuScene_StateMain, 0x02045f71
+	.thumb_set PagedMenuScene_StateSlideOut, 0x02045fb1
+	.thumb_set PagedMenuScene_StatePageFadeOut, 0x02045fe9
+	.thumb_set PagedMenuScene_LeavePage, 0x02046015
+	.thumb_set MenuScene_SpawnLabel, 0x02046159
 	.thumb_set Object_ReleaseHandle, 0x020461d1
-	.thumb_set func_02049a98, 0x02049a99
-	.thumb_set func_02049b78, 0x02049b79
-	.thumb_set func_02049bac, 0x02049bad
-	.thumb_set func_02049c48, 0x02049c49
-	.thumb_set func_0204a024, 0x0204a025
+	.thumb_set GridPicker_Ctor, 0x02049a99
+	.thumb_set GridPicker_CtorDefault, 0x02049b79
+	.thumb_set GridPicker_Dtor, 0x02049bad
+	.thumb_set GridPicker_Setup, 0x02049c49
+	.thumb_set GridPicker_Update, 0x0204a025
 	.thumb_set func_0204aef8, 0x0204aef9
 	.thumb_set func_0204af18, 0x0204af19
-	.thumb_set func_0204af38, 0x0204af39
+	.thumb_set GridPicker_SetItems, 0x0204af39
 	.thumb_set func_0204b01c, 0x0204b01d
-	.thumb_set func_0204b088, 0x0204b089
+	.thumb_set GridPicker_IsTabEnabled, 0x0204b089
 	.thumb_set func_0204b098, 0x0204b099
 	.thumb_set func_0204b0bc, 0x0204b0bd
-	.thumb_set func_0204b278, 0x0204b279
+	.thumb_set GridPicker_SetTabs, 0x0204b279
 	.thumb_set func_0204b3b4, 0x0204b3b5
 	.thumb_set func_0204b640, 0x0204b641
 	.thumb_set func_0204bd14, 0x0204bd15

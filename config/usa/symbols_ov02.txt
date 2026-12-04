@@ -1,4 +1,4 @@
-ov02_func_020e2200 0x020e2200 thumb
+EsrbScene_DescriptorDtor 0x020e2200 thumb
 EsrbScene_Create 0x020e220c thumb
 ov02_func_020e2240 0x020e2240 thumb
 EsrbScene_Shutdown 0x020e22c0 thumb
@@ -407,7 +407,7 @@ ov02_func_020f2a1c 0x020f2a1c thumb
 MultiplayerMenuScene_SetupDisplay 0x020f2b0c thumb
 ov02_func_020f2b90 0x020f2b90 thumb
 MultiplayerMenuScene_CreatePage 0x020f2bac thumb
-ov02_func_020f2cdc 0x020f2cdc thumb
+MultiplayerMenuScene_DescriptorDtor 0x020f2cdc thumb
 MultiplayerMenuScene_Create 0x020f2ce8 thumb
 ov02_func_020f2d00 0x020f2d00 thumb
 TrackEditorScene_Ctor 0x020f2d24 thumb
@@ -483,7 +483,7 @@ ov02_func_020f6ca4 0x020f6ca4 thumb
 ov02_func_020f6d04 0x020f6d04 thumb
 ov02_func_020f6d10 0x020f6d10 thumb
 ov02_func_020f6ddc 0x020f6ddc thumb
-ov02_func_020f6e94 0x020f6e94 thumb
+TrackEditorScene_DescriptorDtor 0x020f6e94 thumb
 TrackEditorScene_Create 0x020f6ea0 thumb
 ov02_func_020f6eb8 0x020f6eb8 thumb
 ov02_func_020f6ef4 0x020f6ef4 thumb
@@ -625,7 +625,7 @@ ov02_func_020fe144 0x020fe144 thumb
 ov02_func_020fe16c 0x020fe16c thumb
 FrontEndScene_Dtor 0x020fe1a4 thumb
 FrontEndScene_DeletingDtor 0x020fe1bc thumb
-ov02_func_020fe1dc 0x020fe1dc thumb
+FrontEndScene_DescriptorDtor 0x020fe1dc thumb
 FrontEndScene_Create 0x020fe1e8 thumb
 ov02_func_020fe200 0x020fe200 thumb
 Obj12F_Ctor 0x020fe20c thumb
@@ -651,11 +651,11 @@ ov02_func_020fe938 0x020fe938 thumb
 ov02_func_020fe958 0x020fe958 thumb
 ov02_func_020fe974 0x020fe974 thumb
 ov02_func_020fe990 0x020fe990 thumb
-ov02_func_020fef74 0x020fef74 thumb
+EsrbScene_StaticInit 0x020fef74 thumb
 ov02_func_020fefa8 0x020fefa8 thumb
 ov02_func_020fefd0 0x020fefd0 thumb
 ov02_func_020feff8 0x020feff8 thumb
-ov02_func_020ff0bc 0x020ff0bc thumb
+TrackEditorScene_StaticInit 0x020ff0bc thumb
 ov02_func_020ff0f0 0x020ff0f0 thumb
-ov02_func_020ff2e8 0x020ff2e8 thumb
+FrontEndScene_StaticInit 0x020ff2e8 thumb
 ov02_func_020fff64 0x020fff64 thumb

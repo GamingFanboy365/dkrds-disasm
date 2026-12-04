@@ -1632,7 +1632,7 @@ ov03_func_020e571c: @ 0x020e571c
 	adds r4, r0, #0
 	ldr r0, ov03_data_020e5934 @ =0x020d3de8
 	adds r1, r4, #0
-	bl func_02040174
+	bl Progress_HasFlags110
 	cmp r0, #0
 	bne .Lov03_020e5866
 	movs r1, #1
@@ -2086,7 +2086,7 @@ ov03_func_020e5b24: @ 0x020e5b24
 ov03_data_020e5b58: @ 0x020e5b58
 	.word 0x027e0bd8
 ov03_data_020e5b5c: @ 0x020e5b5c
-	.word func_02040174
+	.word Progress_HasFlags110
 ov03_data_020e5b60: @ 0x020e5b60
 	.word 0x020d3de8
 
@@ -2133,7 +2133,7 @@ ov03_func_020e5b64: @ 0x020e5b64
 	movs r0, #0x17
 	lsls r0, r0, #6
 	ldr r0, [r4, r0]
-	bl func_0203f990
+	bl Game_RequestScene
 	bl func_0201e0b4
 	ldr r0, ov03_data_020e5be8 @ =0x020d399c
 	movs r1, #0x20
@@ -5363,7 +5363,7 @@ ov03_func_020e7494: @ 0x020e7494
 	ldr r1, ov03_data_020e74a4 @ =0x020f2288
 	adds r4, r0, #0
 	str r1, [r4]
-	bl func_0200d980
+	bl AssetDeps_Build
 	adds r0, r4, #0
 	pop {r4, pc}
 ov03_data_020e74a4: @ 0x020e74a4

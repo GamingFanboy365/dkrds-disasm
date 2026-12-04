@@ -434,22 +434,22 @@
 	.thumb_set Sound_PlayFail, 0x020440b5
 	.thumb_set Sound_PlaySelect, 0x020440c9
 	.thumb_set func_020440dc, 0x020440dd
-	.thumb_set func_02044284, 0x02044285
-	.thumb_set func_02044324, 0x02044325
-	.thumb_set func_02044468, 0x02044469
-	.thumb_set func_0204447c, 0x0204447d
-	.thumb_set func_020444b8, 0x020444b9
-	.thumb_set func_02044558, 0x02044559
-	.thumb_set func_020447f4, 0x020447f5
+	.thumb_set MenuWidget_ConsumePress, 0x02044285
+	.thumb_set MenuWidget_SetSlide, 0x02044325
+	.thumb_set MenuIcon_ReleaseHandle, 0x02044469
+	.thumb_set MenuIcon_UpdateSpritePos, 0x0204447d
+	.thumb_set MenuIcon_SetSprite, 0x020444b9
+	.thumb_set MenuIcon_SetTouchRect, 0x02044559
+	.thumb_set TextLabel_UpdateSpritePos, 0x020447f5
 	.thumb_set TextLabel_SetText, 0x020448d1
-	.thumb_set func_0204491c, 0x0204491d
-	.thumb_set func_020449bc, 0x020449bd
-	.thumb_set func_020449d4, 0x020449d5
-	.thumb_set func_02044a2c, 0x02044a2d
-	.thumb_set func_02044ad0, 0x02044ad1
-	.thumb_set func_02044b30, 0x02044b31
+	.thumb_set TextLabel_SetTextAscii, 0x0204491d
+	.thumb_set TextLabel_GetWidth, 0x020449bd
+	.thumb_set TextLabel_GetHeight, 0x020449d5
+	.thumb_set TextLabel_SetTouchRect, 0x02044a2d
+	.thumb_set IconTextLabel_ReleaseHandle, 0x02044ad1
+	.thumb_set IconTextLabel_SetSprite, 0x02044b31
 	.thumb_set VEC_Set, 0x02044b89
-	.thumb_set func_02044b9c, 0x02044b9d
+	.thumb_set MenuSlide_Step, 0x02044b9d
 	.thumb_set MenuScene_Ctor, 0x02044bdd
 	.thumb_set MenuScene_Start, 0x02044d15
 	.thumb_set MenuScene_Shutdown, 0x02044d21
@@ -457,28 +457,28 @@
 	.thumb_set MenuScene_SetupDisplay, 0x02044e81
 	.thumb_set MenuScene_OnVBlank, 0x02044f85
 	.thumb_set func_02044fe4, 0x02044fe5
-	.thumb_set func_02045004, 0x02045005
-	.thumb_set func_0204512c, 0x0204512d
-	.thumb_set func_02045188, 0x02045189
-	.thumb_set func_020451b0, 0x020451b1
+	.thumb_set MenuScene_CreateCaption, 0x02045005
+	.thumb_set MenuScene_CreateBackButton, 0x0204512d
+	.thumb_set MenuScene_PollInput, 0x02045189
+	.thumb_set MenuScene_IsBackPressed, 0x020451b1
 	.thumb_set MenuScene_Update, 0x02045265
 	.thumb_set MenuScene_SetState, 0x02045399
 	.thumb_set MenuScene_Load, 0x020453ad
-	.thumb_set func_020453d8, 0x020453d9
-	.thumb_set func_02045468, 0x02045469
-	.thumb_set func_020454a8, 0x020454a9
-	.thumb_set func_020454ac, 0x020454ad
-	.thumb_set func_020454f4, 0x020454f5
-	.thumb_set func_020455c0, 0x020455c1
-	.thumb_set func_02045670, 0x02045671
-	.thumb_set func_02045688, 0x02045689
-	.thumb_set func_020456b4, 0x020456b5
-	.thumb_set func_020456d8, 0x020456d9
-	.thumb_set func_02045714, 0x02045715
-	.thumb_set func_02045754, 0x02045755
-	.thumb_set func_0204578c, 0x0204578d
-	.thumb_set func_020457b8, 0x020457b9
-	.thumb_set func_02045888, 0x02045889
+	.thumb_set MenuScene_StateFadeIn, 0x020453d9
+	.thumb_set MenuScene_StateSlideIn, 0x02045469
+	.thumb_set MenuScene_PreUpdate, 0x020454a9
+	.thumb_set MenuScene_StateSlideOut, 0x020454ad
+	.thumb_set MenuScene_StateFadeOut, 0x020454f5
+	.thumb_set PagedMenuScene_Ctor, 0x020455c1
+	.thumb_set PagedMenuScene_CreatePageTitle, 0x02045671
+	.thumb_set PagedMenuScene_SetPageHandlers, 0x02045689
+	.thumb_set PagedMenuScene_Load, 0x020456b5
+	.thumb_set PagedMenuScene_StatePageFadeIn, 0x020456d9
+	.thumb_set PagedMenuScene_StateMain, 0x02045715
+	.thumb_set PagedMenuScene_StateSlideOut, 0x02045755
+	.thumb_set PagedMenuScene_StatePageFadeOut, 0x0204578d
+	.thumb_set PagedMenuScene_LeavePage, 0x020457b9
+	.thumb_set MenuScene_SpawnIcon, 0x02045889
 	.thumb_set Object_ReleaseHandle, 0x02045975
 	.thumb_set func_0204671c, 0x0204671d
 	.thumb_set func_02046728, 0x02046729
@@ -492,8 +492,8 @@
 	.thumb_set func_02046bec, 0x02046bed
 	.thumb_set func_02046c04, 0x02046c05
 	.thumb_set func_02046c28, 0x02046c29
-	.thumb_set func_020491ec, 0x020491ed
-	.thumb_set func_02049220, 0x02049221
+	.thumb_set GridPicker_CtorDefault, 0x020491ed
+	.thumb_set GridPicker_Dtor, 0x02049221
 	.thumb_set func_0204a56c, 0x0204a56d
 	.thumb_set func_0204a6f4, 0x0204a6f5
 	.thumb_set func_0204a70c, 0x0204a70d

@@ -321,7 +321,7 @@ ov02_func_020f65a4: @ 0x020f65a4
 	adds r0, r5, r0
 	bl BgScreen_WriteScroll
 	adds r0, r5, #0
-	bl func_020454a8
+	bl MenuScene_PreUpdate
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -1337,8 +1337,8 @@ ov02_data_020f6e8c: @ 0x020f6e8c
 ov02_data_020f6e90: @ 0x020f6e90
 	.word 0x00002b26
 
-	thumb_func_start ov02_func_020f6e94
-ov02_func_020f6e94: @ 0x020f6e94
+	thumb_func_start TrackEditorScene_DescriptorDtor
+TrackEditorScene_DescriptorDtor: @ 0x020f6e94
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -1737,7 +1737,7 @@ ov02_func_020f710c: @ 0x020f710c
 	subs r1, #0x10
 	subs r2, #8
 	adds r3, #0x20
-	bl func_02044a2c
+	bl TextLabel_SetTouchRect
 	movs r0, #0x65
 	lsls r0, r0, #0xc
 	str r0, [sp]
@@ -1778,7 +1778,7 @@ ov02_func_020f710c: @ 0x020f710c
 	subs r1, #0x10
 	subs r2, #8
 	adds r3, #0x20
-	bl func_02044a2c
+	bl TextLabel_SetTouchRect
 	ldr r0, ov02_data_020f726c @ =0x027e0bb0
 	ldr r1, ov02_data_020f7270 @ =0x00001151
 	ldr r0, [r0]
@@ -1870,11 +1870,11 @@ ov02_func_020f727c: @ 0x020f727c
 	movs r0, #0x42
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
-	bl func_02044284
+	bl MenuWidget_ConsumePress
 	adds r6, r0, #0
 	ldr r0, ov02_data_020f74ac @ =0x00000424
 	ldr r0, [r5, r0]
-	bl func_02044284
+	bl MenuWidget_ConsumePress
 	adds r4, r0, #0
 	cmp r6, #0
 	bne .Lov02_020f72ca
@@ -4657,7 +4657,7 @@ ov02_data_020f891c: @ 0x020f891c
 .Lov02_020f8920:
 	ldr r0, [r0]
 	ldr r0, [r0, #0x1c]
-	bl func_02044284
+	bl MenuWidget_ConsumePress
 	cmp r0, #0
 	bne .Lov02_020f893e
 	ldr r0, ov02_data_020f8990 @ =0x02100fe4
@@ -5894,7 +5894,7 @@ ov02_func_020f8ff0: @ 0x020f8ff0
 	ldr r0, ov02_data_020f9350 @ =0x02100fe4
 	ldr r0, [r0]
 	ldr r0, [r0, #0x1c]
-	bl func_02044284
+	bl MenuWidget_ConsumePress
 	cmp r0, #0
 	bne .Lov02_020f9388
 	ldr r0, ov02_data_020f9350 @ =0x02100fe4

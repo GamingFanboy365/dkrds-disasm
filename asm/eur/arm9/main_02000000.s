@@ -915,7 +915,7 @@ func_020010c0: @ 0x020010c0
 	bl sym_020f3a0c
 .L020012a0:
 	ldr r0, [r4, #0x1c]
-	bl func_02044a9c
+	bl MenuWidget_ConsumePress
 	cmp r0, #0
 	bne .L020012b8
 	movs r0, #0xb7
@@ -1262,7 +1262,7 @@ data_020013fc: @ 0x020013fc
 	ldr r0, [r0]
 	add r1, sp, #4
 	movs r2, #0x14
-	bl func_0200d29c
+	bl LinkManager_Send
 	ldr r0, data_02001618 @ =0x027e0b84
 	movs r1, #1
 	strb r1, [r0]
@@ -1479,7 +1479,7 @@ func_0200173c: @ 0x0200173c
 	bl sym_020f395c
 	ldr r0, data_0200179c @ =0x00004918
 	adds r0, r4, r0
-	bl func_020155b8
+	bl Sprite_RemoveAndClear
 	ldr r0, data_020017a0 @ =0x00004914
 	ldr r0, [r4, r0]
 	ldr r1, [r0]
@@ -1840,7 +1840,7 @@ func_020017c0: @ 0x020017c0
 	bl sym_020f3a0c
 .L02001a34:
 	ldr r0, [r4, #0x1c]
-	bl func_02044a9c
+	bl MenuWidget_ConsumePress
 	cmp r0, #0
 	bne .L02001a4c
 	movs r0, #0xb7
@@ -2006,7 +2006,7 @@ data_02001b30: @ 0x02001b30
 	ldr r0, [r0]
 	add r1, sp, #0x58
 	movs r2, #0x10
-	bl func_0200d29c
+	bl LinkManager_Send
 	b .L02001f6e
 .L02001b94:
 	cmp r5, #0
@@ -2071,7 +2071,7 @@ data_02001b30: @ 0x02001b30
 	ldr r0, [r0]
 	add r1, sp, #0x48
 	movs r2, #0x10
-	bl func_0200d29c
+	bl LinkManager_Send
 .L02001c24:
 	ldr r0, data_02001ea0 @ =0x00004914
 	movs r1, #1
@@ -2157,7 +2157,7 @@ data_02001b30: @ 0x02001b30
 	ldr r0, [r0]
 	movs r2, #0x14
 	strb r5, [r1, #0x10]
-	bl func_0200d29c
+	bl LinkManager_Send
 .L02001cda:
 	bl func_020558c8
 	ldr r0, data_02001e94 @ =0x027e0bc0
@@ -2308,7 +2308,7 @@ data_02001b30: @ 0x02001b30
 	ldr r0, [r0]
 	add r1, sp, #0x14
 	movs r2, #0x12
-	bl func_0200d29c
+	bl LinkManager_Send
 	ldr r0, data_02001eb4 @ =0x00005948
 	ldr r1, [r4, r0]
 	adds3 r1, r1, 1

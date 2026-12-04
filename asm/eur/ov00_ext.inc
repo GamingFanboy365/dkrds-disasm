@@ -151,7 +151,7 @@
 	.thumb_set Net_GetPlayerCount, 0x02009475
 	.thumb_set Net_IsPlayerConnected, 0x020094c1
 	.thumb_set func_0200d064, 0x0200d065
-	.thumb_set func_0200d29c, 0x0200d29d
+	.thumb_set LinkManager_Send, 0x0200d29d
 	.thumb_set func_0200d304, 0x0200d305
 	.thumb_set func_0200d318, 0x0200d319
 	.thumb_set func_0200d3cc, 0x0200d3cd
@@ -159,7 +159,7 @@
 	.thumb_set LinkManager_ClearHandler, 0x0200d489
 	.thumb_set AssetDeps_Add, 0x0200d8cd
 	.thumb_set AssetDeps_Remove, 0x0200d8f9
-	.thumb_set func_0200d980, 0x0200d981
+	.thumb_set AssetDeps_Build, 0x0200d981
 	.thumb_set Asset_Get, 0x0200e049
 	.thumb_set Asset_GetThunk, 0x0200e079
 	.thumb_set func_0200e29c, 0x0200e29d
@@ -602,7 +602,7 @@
 	.thumb_set func_0203f2c4, 0x0203f2c5
 	.thumb_set func_0203f978, 0x0203f979
 	.thumb_set func_0203f984, 0x0203f985
-	.thumb_set func_0203f990, 0x0203f991
+	.thumb_set Game_RequestScene, 0x0203f991
 	.thumb_set func_0203fd38, 0x0203fd39
 	.thumb_set func_0203fd4c, 0x0203fd4d
 	.thumb_set Progress_AddBalloon, 0x0203fde1

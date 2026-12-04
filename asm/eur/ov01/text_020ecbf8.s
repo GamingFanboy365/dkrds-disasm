@@ -3574,7 +3574,7 @@ Obj048_Init: @ 0x020ee7a4
 .Lov01_020ee7c2:
 	ldr r0, ov01_data_020ee880 @ =0x020d3de8
 	movs r1, #1
-	bl func_02040174
+	bl Progress_HasFlags110
 	ldr r1, [r5, #0x14]
 	ldr r4, ov01_data_020ee884 @ =0x0000085e
 	ldr r6, [r1, #0x18]
@@ -3582,7 +3582,7 @@ Obj048_Init: @ 0x020ee7a4
 .Lov01_020ee7d2:
 	ldr r0, ov01_data_020ee880 @ =0x020d3de8
 	movs r1, #2
-	bl func_02040174
+	bl Progress_HasFlags110
 	ldr r1, [r5, #0x14]
 	ldr r4, ov01_data_020ee888 @ =0x0000085f
 	ldr r6, [r1, #0x14]
@@ -3590,7 +3590,7 @@ Obj048_Init: @ 0x020ee7a4
 .Lov01_020ee7e2:
 	ldr r0, ov01_data_020ee880 @ =0x020d3de8
 	movs r1, #4
-	bl func_02040174
+	bl Progress_HasFlags110
 	ldr r1, [r5, #0x14]
 	movs r4, #0x86
 	ldr r6, [r1, #0x18]

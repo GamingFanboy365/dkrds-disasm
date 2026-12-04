@@ -49,9 +49,9 @@ ov02_func_020f4e3c: @ 0x020f4e3c
 	str r0, [r5, #8]
 	subs r2, r1, #1
 	movs r3, #1
-	bl func_02044cd0
+	bl MenuIcon_SetSprite
 	ldr r0, [r5, #8]
-	bl func_02044c94
+	bl MenuIcon_UpdateSpritePos
 	adds r0, r7, #0
 	adds r0, #0x30
 	str r0, [sp]
@@ -60,7 +60,7 @@ ov02_func_020f4e3c: @ 0x020f4e3c
 	adds r1, r4, #0
 	adds r2, r7, #0
 	adds r3, #0x20
-	bl func_02044d70
+	bl MenuIcon_SetTouchRect
 	ldr r0, [sp, #8]
 	adds r3, r4, r6
 	str r0, [sp]
@@ -77,14 +77,14 @@ ov02_func_020f4e3c: @ 0x020f4e3c
 	str r0, [r5, #0xc]
 	subs r2, r1, #1
 	movs r3, #1
-	bl func_02044cd0
+	bl MenuIcon_SetSprite
 	ldr r0, [r5, #0xc]
 	movs r1, #1
 	adds r0, #0xa0
 	ldr r0, [r0]
 	bl Sprite_SetFlags
 	ldr r0, [r5, #0xc]
-	bl func_02044c94
+	bl MenuIcon_UpdateSpritePos
 	adds r0, r7, #0
 	adds r0, #0x30
 	adds r1, r4, r6
@@ -93,7 +93,7 @@ ov02_func_020f4e3c: @ 0x020f4e3c
 	ldr r0, [r5, #0xc]
 	adds r2, r7, #0
 	adds r3, #0x20
-	bl func_02044d70
+	bl MenuIcon_SetTouchRect
 	movs r0, #1
 	strb r0, [r5, #0x13]
 	strb r0, [r5, #0x14]
@@ -116,10 +116,10 @@ ov02_func_020f4efc: @ 0x020f4efc
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #8
-	bl func_02044c80
+	bl MenuIcon_ReleaseHandle
 	adds r0, r4, #0
 	adds r0, #0xc
-	bl func_02044c80
+	bl MenuIcon_ReleaseHandle
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -213,7 +213,7 @@ ov02_func_020f4f14: @ 0x020f4f14
 	bne .Lov02_020f4fbe
 .Lov02_020f4fae:
 	ldr r0, [r4, #8]
-	bl func_02044a9c
+	bl MenuWidget_ConsumePress
 	cmp r0, #0
 	beq .Lov02_020f4fc8
 	ldrb r0, [r4, #0x13]
@@ -239,7 +239,7 @@ ov02_func_020f4f14: @ 0x020f4f14
 	bne .Lov02_020f4fee
 .Lov02_020f4fde:
 	ldr r0, [r4, #0xc]
-	bl func_02044a9c
+	bl MenuWidget_ConsumePress
 	cmp r0, #0
 	beq .Lov02_020f4ff6
 	ldrb r0, [r4, #0x14]
@@ -361,7 +361,7 @@ ov02_func_020f5060: @ 0x020f5060
 	adds3 r1, r1, 4
 	adds r2, r6, #0
 	adds3 r3, r3, 4
-	bl func_02044d70
+	bl MenuIcon_SetTouchRect
 	adds r0, r5, #0
 	movs r1, #0
 	bl ov02_func_020f510c
@@ -380,9 +380,9 @@ ov02_func_020f50d8: @ 0x020f50d8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r4, #4
-	bl func_020155b8
+	bl Sprite_RemoveAndClear
 	adds r0, r4, #0
-	bl func_02044c80
+	bl MenuIcon_ReleaseHandle
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -415,7 +415,7 @@ ov02_func_020f5110: @ 0x020f5110
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4]
-	bl func_02044a9c
+	bl MenuWidget_ConsumePress
 	cmp r0, #0
 	bne .Lov02_020f512e
 	ldrb r0, [r4, #8]
@@ -508,10 +508,10 @@ ov02_func_020f519c: @ 0x020f519c
 ov02_func_020f51a8: @ 0x020f51a8
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
-	bl func_02045ecc
+	bl PagedMenuScene_CreatePageTitle
 	adds r0, r5, #0
 	movs r1, #1
-	bl func_02045988
+	bl MenuScene_CreateBackButton
 	movs r1, #0x63
 	movs r0, #2
 	lsls r1, r1, #4
@@ -597,7 +597,7 @@ ov02_func_020f5250: @ 0x020f5250
 	ldr r5, [r4, r1]
 	add r1, sp, #4
 	add r2, sp, #0
-	bl func_020459e4
+	bl MenuScene_PollInput
 	cmp r0, #0
 	beq .Lov02_020f5270
 	ldr r1, [sp, #4]
@@ -697,7 +697,7 @@ ov02_func_020f52dc: @ 0x020f52dc
 	adds r5, r7, r0
 .Lov02_020f5318:
 	adds r0, r5, #0
-	bl func_02044c80
+	bl MenuIcon_ReleaseHandle
 	adds3 r4, r4, 1
 	adds3 r5, r5, 4
 	cmp r4, #2
@@ -723,7 +723,7 @@ ov02_func_020f5338: @ 0x020f5338
 	str r1, [sp, #8]
 	str r2, [sp, #0xc]
 	str r3, [sp, #0x10]
-	bl func_02045a0c
+	bl MenuScene_IsBackPressed
 	cmp r0, #0
 	bne .Lov02_020f535a
 	movs r0, #1
@@ -1015,7 +1015,7 @@ ov02_func_020f5538: @ 0x020f5538
 	lsls r1, r1, #2
 	adds r6, r0, #0
 	adds r1, r5, r1
-	bl func_02044b3c
+	bl MenuWidget_SetSlide
 	adds r0, r6, #0
 	movs r1, #4
 	adds r0, #0xac
@@ -1087,7 +1087,7 @@ ov02_func_020f55c0: @ 0x020f55c0
 	lsls r1, r1, #2
 	adds r5, r0, #0
 	adds r1, r4, r1
-	bl func_02044b3c
+	bl MenuWidget_SetSlide
 	adds r0, r5, #0
 	movs r3, #1
 	adds r0, #0xac
@@ -1137,7 +1137,7 @@ ov02_func_020f55c0: @ 0x020f55c0
 	lsls r1, r1, #2
 	adds r5, r0, #0
 	adds r1, r4, r1
-	bl func_02044b3c
+	bl MenuWidget_SetSlide
 	adds r0, r5, #0
 	movs r3, #1
 	adds r0, #0xac
@@ -1186,7 +1186,7 @@ ov02_func_020f55c0: @ 0x020f55c0
 	lsls r1, r1, #2
 	adds r5, r0, #0
 	adds r1, r4, r1
-	bl func_02044b3c
+	bl MenuWidget_SetSlide
 	adds r0, r5, #0
 	movs r3, #1
 	adds r0, #0xac
@@ -1585,7 +1585,7 @@ ov02_func_020f5940: @ 0x020f5940
 	bl SpriteList_RemoveAll
 	bl VramPool_DestroyAll
 	adds r0, r5, #0
-	bl func_0203f990
+	bl Game_RequestScene
 .Lov02_020f5a1e:
 	pop {r3, r4, r5, pc}
 ov02_data_020f5a20: @ 0x020f5a20
@@ -1831,8 +1831,8 @@ ov02_data_020f5bf8: @ 0x020f5bf8
 ov02_data_020f5bfc: @ 0x020f5bfc
 	.word 0x0000049c
 
-	thumb_func_start ov02_func_020f5c00
-ov02_func_020f5c00: @ 0x020f5c00
+	thumb_func_start MultiplayerMenuScene_DescriptorDtor
+MultiplayerMenuScene_DescriptorDtor: @ 0x020f5c00
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -2117,8 +2117,8 @@ ov02_data_020f5e5c: @ 0x020f5e5c
 ov02_data_020f5e60: @ 0x020f5e60
 	.word 0x00004284
 
-	thumb_func_start ov02_func_020f5e64
-ov02_func_020f5e64: @ 0x020f5e64
+	thumb_func_start TrackEditorScene_Dtor
+TrackEditorScene_Dtor: @ 0x020f5e64
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020f5eec @ =0x02103ac4
@@ -2147,7 +2147,7 @@ ov02_func_020f5e64: @ 0x020f5e64
 	beq .Lov02_020f5eaa
 	beq .Lov02_020f5eaa
 	adds r0, r5, #0
-	bl func_02049bac
+	bl GridPicker_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov02_020f5eaa:
@@ -2196,8 +2196,8 @@ ov02_data_020f5f04: @ 0x020f5f04
 ov02_data_020f5f08: @ 0x020f5f08
 	.word 0x027e0c28
 
-	thumb_func_start ov02_func_020f5f0c
-ov02_func_020f5f0c: @ 0x020f5f0c
+	thumb_func_start TrackEditorScene_DeletingDtor
+TrackEditorScene_DeletingDtor: @ 0x020f5f0c
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020f5f98 @ =0x02103ac4
@@ -2226,7 +2226,7 @@ ov02_func_020f5f0c: @ 0x020f5f0c
 	beq .Lov02_020f5f52
 	beq .Lov02_020f5f52
 	adds r0, r5, #0
-	bl func_02049bac
+	bl GridPicker_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov02_020f5f52:
@@ -2639,7 +2639,7 @@ TrackEditorScene_Load: @ 0x020f5fb8
 	str r1, [r5, r0]
 	adds r0, r5, #0
 	movs r1, #1
-	bl func_02045988
+	bl MenuScene_CreateBackButton
 	add sp, #0x10
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
@@ -3597,7 +3597,7 @@ ov02_data_020f69c4: @ 0x020f69c4
 	movs r0, #0xda
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	bl func_020453b4
+	bl MenuSlide_Step
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 ov02_data_020f6a0c: @ 0x020f6a0c
@@ -5652,7 +5652,7 @@ ov02_func_020f78b0: @ 0x020f78b0
 	ldr r0, [r0]
 	add r1, sp, #0
 	movs r2, #2
-	bl func_0200d29c
+	bl LinkManager_Send
 	ldr r3, ov02_data_020f79bc @ =0x0210390c
 	adds r0, r5, #0
 	ldm r3!, {r1, r2}
@@ -5759,7 +5759,7 @@ ov02_func_020f79cc: @ 0x020f79cc
 	cmp r0, #0
 	beq .Lov02_020f7a3a
 	add r1, sp, #4
-	bl func_02049b78
+	bl GridPicker_CtorDefault
 .Lov02_020f7a3a:
 	ldr r1, ov02_data_020f7b68 @ =0x00001474
 	str r0, [r5, r1]
@@ -5805,7 +5805,7 @@ ov02_func_020f79cc: @ 0x020f79cc
 	adds3 r2, r2, 4
 	ldr r2, [r5, r2]
 	adds r0, r5, #0
-	bl func_02045a0c
+	bl MenuScene_IsBackPressed
 	cmp r0, #0
 	beq .Lov02_020f7aa0
 	movs r6, #1
@@ -5865,7 +5865,7 @@ ov02_func_020f79cc: @ 0x020f79cc
 	cmp r4, #0
 	beq .Lov02_020f7b14
 	adds r0, r4, #0
-	bl func_02049bac
+	bl GridPicker_Dtor
 	adds r0, r4, #0
 	bl operator_delete
 .Lov02_020f7b14:
@@ -6036,7 +6036,7 @@ ov02_func_020f7b80: @ 0x020f7b80
 	cmp r1, #3
 	bne .Lov02_020f7c6e
 	movs r0, #9
-	bl func_0203f990
+	bl Game_RequestScene
 	pop {r3, r4, r5, pc}
 .Lov02_020f7c6e:
 	adds3 r0, r0, 1
@@ -6052,12 +6052,12 @@ ov02_func_020f7b80: @ 0x020f7b80
 .Lov02_020f7c82:
 	movs r0, #0xa
 .Lov02_020f7c84:
-	bl func_0203f990
+	bl Game_RequestScene
 	pop {r3, r4, r5, pc}
 .Lov02_020f7c8a:
 	ldr r0, ov02_data_020f7cb0 @ =0x020d3558
 	ldr r0, [r0]
-	bl func_0203f990
+	bl Game_RequestScene
 .Lov02_020f7c92:
 	pop {r3, r4, r5, pc}
 ov02_data_020f7c94: @ 0x020f7c94
@@ -6184,7 +6184,7 @@ ov02_func_020f7cb4: @ 0x020f7cb4
 	ldr r3, ov02_data_020f7ed0 @ =0x0000ffff
 	adds r1, #2
 	movs r2, #0x16
-	bl func_0200d29c
+	bl LinkManager_Send
 	movs r1, #0x26
 	add r0, sp, #0
 	strb r1, [r0]
@@ -6218,7 +6218,7 @@ ov02_func_020f7cb4: @ 0x020f7cb4
 	ldr r0, [r0]
 	add r1, sp, #0
 	movs r2, #0x16
-	bl func_0200d29c
+	bl LinkManager_Send
 .Lov02_020f7de0:
 	bl Net_IsConnected
 	cmp r0, #0
@@ -6243,7 +6243,7 @@ ov02_func_020f7cb4: @ 0x020f7cb4
 	cmp r0, #0
 	beq .Lov02_020f7e16
 	bl func_0205b7c4
-	bl func_0203f990
+	bl Game_RequestScene
 	b .Lov02_020f7e92
 .Lov02_020f7e16:
 	ldr r0, ov02_data_020f7ee0 @ =0x020d355c
@@ -6268,19 +6268,19 @@ ov02_func_020f7cb4: @ 0x020f7cb4
 	b .Lov02_020f7e58
 .Lov02_020f7e40:
 	movs r0, #0x8c
-	bl func_0203f990
+	bl Game_RequestScene
 	b .Lov02_020f7e92
 .Lov02_020f7e48:
 	movs r0, #0x8d
-	bl func_0203f990
+	bl Game_RequestScene
 	b .Lov02_020f7e92
 .Lov02_020f7e50:
 	movs r0, #0x8e
-	bl func_0203f990
+	bl Game_RequestScene
 	b .Lov02_020f7e92
 .Lov02_020f7e58:
 	movs r0, #0x8b
-	bl func_0203f990
+	bl Game_RequestScene
 	b .Lov02_020f7e92
 .Lov02_020f7e60:
 	ldr r0, ov02_data_020f7ee8 @ =0x020d3de8
@@ -6294,19 +6294,19 @@ ov02_func_020f7cb4: @ 0x020f7cb4
 	b .Lov02_020f7e8c
 .Lov02_020f7e74:
 	movs r0, #0x8c
-	bl func_0203f990
+	bl Game_RequestScene
 	b .Lov02_020f7e92
 .Lov02_020f7e7c:
 	movs r0, #0x8d
-	bl func_0203f990
+	bl Game_RequestScene
 	b .Lov02_020f7e92
 .Lov02_020f7e84:
 	movs r0, #0x8e
-	bl func_0203f990
+	bl Game_RequestScene
 	b .Lov02_020f7e92
 .Lov02_020f7e8c:
 	movs r0, #0x8b
-	bl func_0203f990
+	bl Game_RequestScene
 .Lov02_020f7e92:
 	ldr r0, ov02_data_020f7eec @ =0x00001420
 	ldrb r0, [r4, r0]
@@ -6533,7 +6533,7 @@ ov02_func_020f7fe4: @ 0x020f7fe4
 	ldr r3, ov02_data_020f80a8 @ =0x0000ffff
 	adds r1, #2
 	movs r2, #0x16
-	bl func_0200d29c
+	bl LinkManager_Send
 	movs r0, #0x26
 	add r1, sp, #0
 	strb r0, [r1]
@@ -6566,7 +6566,7 @@ ov02_func_020f7fe4: @ 0x020f7fe4
 	ldr r0, [r0]
 	add r1, sp, #0
 	movs r2, #0x16
-	bl func_0200d29c
+	bl LinkManager_Send
 .Lov02_020f8092:
 	adds r0, r4, #0
 	bl func_0200364c
@@ -6650,7 +6650,7 @@ ov02_func_020f80ac: @ 0x020f80ac
 	bl TextLabel_SetText
 	ldr r0, ov02_data_020f8424 @ =0x0000059c
 	ldr r0, [r5, r0]
-	bl func_020451d4
+	bl TextLabel_GetWidth
 	adds3 r0, r0, 5
 	movs r1, #0
 	bl func_020448f4
@@ -6659,7 +6659,7 @@ ov02_func_020f80ac: @ 0x020f80ac
 	ldr r2, ov02_data_020f842c @ =0x000009c7
 	ldr r0, [r5, r0]
 	movs r3, #1
-	bl func_02045348
+	bl IconTextLabel_SetSprite
 	movs r0, #0x82
 	lsls r0, r0, #0xc
 	str r0, [sp]
@@ -6688,7 +6688,7 @@ ov02_func_020f80ac: @ 0x020f80ac
 	movs r0, #0x5a
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
-	bl func_020451d4
+	bl TextLabel_GetWidth
 	adds3 r0, r0, 5
 	movs r1, #0
 	bl func_020448f4
@@ -6698,7 +6698,7 @@ ov02_func_020f80ac: @ 0x020f80ac
 	ldr r0, [r5, r0]
 	ldr r2, ov02_data_020f842c @ =0x000009c7
 	movs r3, #1
-	bl func_02045348
+	bl IconTextLabel_SetSprite
 	add r0, sp, #0xc
 	bl WString_Dtor
 	b .Lov02_020f82b4
@@ -6756,7 +6756,7 @@ ov02_func_020f80ac: @ 0x020f80ac
 	bl TextLabel_SetText
 	ldr r0, ov02_data_020f8424 @ =0x0000059c
 	ldr r0, [r5, r0]
-	bl func_020451d4
+	bl TextLabel_GetWidth
 	adds3 r0, r0, 5
 	movs r1, #0
 	bl func_020448f4
@@ -6765,7 +6765,7 @@ ov02_func_020f80ac: @ 0x020f80ac
 	ldr r2, ov02_data_020f842c @ =0x000009c7
 	ldr r0, [r5, r0]
 	movs r3, #1
-	bl func_02045348
+	bl IconTextLabel_SetSprite
 	movs r0, #0x82
 	lsls r0, r0, #0xc
 	str r0, [sp]
@@ -6794,7 +6794,7 @@ ov02_func_020f80ac: @ 0x020f80ac
 	movs r0, #0x5a
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
-	bl func_020451d4
+	bl TextLabel_GetWidth
 	adds3 r0, r0, 5
 	movs r1, #0
 	bl func_020448f4
@@ -6804,7 +6804,7 @@ ov02_func_020f80ac: @ 0x020f80ac
 	ldr r0, [r5, r0]
 	ldr r2, ov02_data_020f842c @ =0x000009c7
 	movs r3, #1
-	bl func_02045348
+	bl IconTextLabel_SetSprite
 	add r0, sp, #8
 	bl WString_Dtor
 .Lov02_020f82b4:
@@ -6819,7 +6819,7 @@ ov02_func_020f80ac: @ 0x020f80ac
 	ldr r2, [r5, r2]
 	adds r0, r5, #0
 	movs r4, #0
-	bl func_02045a0c
+	bl MenuScene_IsBackPressed
 	cmp r0, #0
 	beq .Lov02_020f82d4
 	movs r2, #1
@@ -7127,7 +7127,7 @@ ov02_func_020f84ac: @ 0x020f84ac
 	bl TextLabel_SetText
 	ldr r0, ov02_data_020f870c @ =0x0000059c
 	ldr r0, [r5, r0]
-	bl func_020451d4
+	bl TextLabel_GetWidth
 	adds3 r0, r0, 5
 	movs r1, #0
 	bl func_020448f4
@@ -7136,7 +7136,7 @@ ov02_func_020f84ac: @ 0x020f84ac
 	ldr r2, ov02_data_020f8714 @ =0x000009c7
 	ldr r0, [r5, r0]
 	movs r3, #1
-	bl func_02045348
+	bl IconTextLabel_SetSprite
 	movs r0, #0x82
 	lsls r0, r0, #0xc
 	str r0, [sp]
@@ -7165,7 +7165,7 @@ ov02_func_020f84ac: @ 0x020f84ac
 	movs r0, #0x5a
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
-	bl func_020451d4
+	bl TextLabel_GetWidth
 	adds3 r0, r0, 5
 	movs r1, #0
 	bl func_020448f4
@@ -7175,7 +7175,7 @@ ov02_func_020f84ac: @ 0x020f84ac
 	ldr r0, [r5, r0]
 	ldr r2, ov02_data_020f8714 @ =0x000009c7
 	movs r3, #1
-	bl func_02045348
+	bl IconTextLabel_SetSprite
 	ldr r0, ov02_data_020f86f4 @ =0x00000dd4
 	movs r1, #0
 	strb r1, [r5, r0]
@@ -7192,7 +7192,7 @@ ov02_func_020f84ac: @ 0x020f84ac
 	ldr r1, [r5, r1]
 	ldr r2, [r5, r2]
 	movs r4, #0
-	bl func_02045a0c
+	bl MenuScene_IsBackPressed
 	cmp r0, #0
 	beq .Lov02_020f85dc
 	movs r2, #1
@@ -7428,7 +7428,7 @@ ov02_func_020f8724: @ 0x020f8724
 	bl TextLabel_SetText
 	ldr r0, ov02_data_020f88ac @ =0x0000059c
 	ldr r0, [r5, r0]
-	bl func_020451d4
+	bl TextLabel_GetWidth
 	adds3 r0, r0, 5
 	movs r1, #0
 	bl func_020448f4
@@ -7437,7 +7437,7 @@ ov02_func_020f8724: @ 0x020f8724
 	ldr r2, ov02_data_020f88b4 @ =0x000009c7
 	ldr r0, [r5, r0]
 	movs r3, #1
-	bl func_02045348
+	bl IconTextLabel_SetSprite
 	ldr r0, ov02_data_020f8894 @ =0x00000dd4
 	movs r1, #0
 	strb r1, [r5, r0]
@@ -7453,7 +7453,7 @@ ov02_func_020f8724: @ 0x020f8724
 	ldr r2, [r5, r2]
 	adds r0, r5, #0
 	movs r4, #0
-	bl func_02045a0c
+	bl MenuScene_IsBackPressed
 	cmp r0, #0
 	beq .Lov02_020f87fa
 	movs r2, #1

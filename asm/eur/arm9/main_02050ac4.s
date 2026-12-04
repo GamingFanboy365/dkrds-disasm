@@ -2350,7 +2350,7 @@ func_02051cc0: @ 0x02051cc0
 	ldr r1, data_02051d28 @ =0x0209bde4
 	ldrh r1, [r1, r2]
 	ldr r2, data_02051d2c @ =0x00001523
-	bl func_02044cd0
+	bl MenuIcon_SetSprite
 	ldr r0, data_02051d1c @ =0x020d3570
 	ldr r0, [r0, #4]
 	str r0, [r4, #0x58]
@@ -5303,7 +5303,7 @@ Obj047_Update: @ 0x0205331c
 	ldr r0, [r0]
 	add r1, sp, #0
 	movs r2, #3
-	bl func_0200d29c
+	bl LinkManager_Send
 .L020533ca:
 	adds r0, r5, #0
 	adds r0, #0x55
@@ -7607,7 +7607,7 @@ func_020544d4: @ 0x020544d4
 	cmp r0, #0
 	beq .L02054554
 	movs r0, #0xb7
-	bl func_0203f990
+	bl Game_RequestScene
 .L02054554:
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46

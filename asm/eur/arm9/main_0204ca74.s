@@ -26,7 +26,7 @@ func_0204ca74: @ 0x0204ca74
 	bl Object_Spawn
 	ldr r1, [r5, #0x14]
 	adds r4, r0, #0
-	bl func_02044b3c
+	bl MenuWidget_SetSlide
 	ldr r1, [r5, #0x7c]
 	movs r0, #0xc
 	adds r2, r1, #0
@@ -466,7 +466,7 @@ func_0204cc20: @ 0x0204cc20
 	adds r0, #0xcc
 	ldr r0, [r0]
 	ldr r1, [r4, #0x14]
-	bl func_02044b3c
+	bl MenuWidget_SetSlide
 	adds r0, r5, #0
 	movs r1, #0
 	bl Text_Get
@@ -516,14 +516,14 @@ func_0204cc20: @ 0x0204cc20
 	adds r0, #0xc8
 	ldr r0, [r0]
 	ldr r1, [r4, #0x14]
-	bl func_02044b3c
+	bl MenuWidget_SetSlide
 	adds r0, r4, #0
 	adds r0, #0xc8
 	ldr r0, [r0]
 	add r1, sp, #0xc
 	movs r2, #0
 	movs r3, #1
-	bl func_02045134
+	bl TextLabel_SetTextAscii
 	movs r0, #0x37
 	lsls r0, r0, #0xc
 	str r0, [sp]
@@ -542,7 +542,7 @@ func_0204cc20: @ 0x0204cc20
 	adds r0, #0xbc
 	ldr r0, [r0]
 	ldr r1, [r4, #0x14]
-	bl func_02044b3c
+	bl MenuWidget_SetSlide
 	ldr r0, [r5]
 	bl func_020412c0
 	movs r1, #0
@@ -572,7 +572,7 @@ func_0204cc20: @ 0x0204cc20
 	adds r0, #0xb8
 	ldr r0, [r0]
 	ldr r1, [r4, #0x14]
-	bl func_02044b3c
+	bl MenuWidget_SetSlide
 	ldr r0, [r5, #4]
 	bl func_0203e82c
 	movs r1, #0
@@ -602,7 +602,7 @@ func_0204cc20: @ 0x0204cc20
 	adds r0, #0xc0
 	ldr r0, [r0]
 	ldr r1, [r4, #0x14]
-	bl func_02044b3c
+	bl MenuWidget_SetSlide
 	ldr r0, [r5, #8]
 	cmp r0, #1
 	bne .L0204cf48
@@ -797,7 +797,7 @@ func_0204d03c: @ 0x0204d03c
 	bl Object_Spawn
 	str r0, [r5, #0x74]
 	ldr r1, [r5, #0x14]
-	bl func_02044b3c
+	bl MenuWidget_SetSlide
 	ldr r0, [r5, #0x74]
 	adds r1, r4, #0
 	movs r2, #2
@@ -1096,7 +1096,7 @@ func_0204d2bc: @ 0x0204d2bc
 	adds r0, #0xfc
 	ldr r0, [r0]
 	ldr r1, [r5, #0x14]
-	bl func_02044b3c
+	bl MenuWidget_SetSlide
 	movs r1, #0
 	adds r0, r1, #0
 	cmp r4, #1
@@ -1210,7 +1210,7 @@ func_0204d388: @ 0x0204d388
 	adds r0, #0xfc
 	ldr r0, [r0]
 	ldr r1, [r5, #0x14]
-	bl func_02044b3c
+	bl MenuWidget_SetSlide
 	movs r0, #0
 	cmp r4, #1
 	bne .L0204d3f0
@@ -1390,7 +1390,7 @@ func_0204d4d8: @ 0x0204d4d8
 	movs r2, #0xc
 	str r4, [sp, #4]
 	str r7, [sp, #8]
-	bl func_0200d29c
+	bl LinkManager_Send
 	cmp r4, #0
 	beq .L0204d53e
 	ldr r0, [r6, #4]
@@ -3900,8 +3900,8 @@ data_0204e850: @ 0x0204e850
 data_0204e854: @ 0x0204e854
 	.word 0x027e0c28
 
-	thumb_func_start func_0204e858
-func_0204e858: @ 0x0204e858
+	thumb_func_start Obj0ED_Init
+Obj0ED_Init: @ 0x0204e858
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0

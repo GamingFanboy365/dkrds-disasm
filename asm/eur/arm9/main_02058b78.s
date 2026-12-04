@@ -7017,28 +7017,28 @@ data_0205bc00: @ 0x0205bc00
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c078
-	bl Obj127_Ctor
+	bl MenuIcon_Ctor
 	pop {r3, pc}
 .L0205c008:
 	movs r0, #0xc0
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c078
-	bl Obj128_Ctor
+	bl MenuDualIcon_Ctor
 	pop {r3, pc}
 .L0205c018:
 	movs r0, #0xc4
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c078
-	bl Obj129_Ctor
+	bl TextLabel_Ctor
 	pop {r3, pc}
 .L0205c028:
 	movs r0, #0xd8
 	bl operator_new
 	cmp r0, #0
 	beq .L0205c078
-	bl Obj12A_Ctor
+	bl IconTextLabel_Ctor
 	pop {r3, pc}
 .L0205c038:
 	subs r1, #0x42

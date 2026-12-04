@@ -1761,7 +1761,7 @@ ov00_func_020e6f30: @ 0x020e6f30
 	ldr r1, ov00_data_020e6f40 @ =0x020f7d44
 	adds r4, r0, #0
 	str r1, [r4]
-	bl func_0200d9d4
+	bl AssetDeps_Build
 	adds r0, r4, #0
 	pop {r4, pc}
 ov00_data_020e6f40: @ 0x020e6f40

@@ -190,7 +190,7 @@ Obj12C_Init: @ 0x020ea488
 	str r0, [r4, #0x48]
 	adds r2, r1, #4
 	movs r3, #0
-	bl func_020444b8
+	bl MenuIcon_SetSprite
 	ldr r0, [r4, #0x48]
 	adds r0, #0xa0
 	ldr r4, [r0]
@@ -3377,7 +3377,7 @@ ov02_func_020ebce8: @ 0x020ebce8
 	ldr r0, [r5, r1]
 	ldr r1, ov02_data_020ebde4 @ =0x00000786
 	adds r2, r1, #2
-	bl func_020444b8
+	bl MenuIcon_SetSprite
 	ldr r0, ov02_data_020ebde0 @ =0x00004934
 	ldr r0, [r5, r0]
 	adds r0, #0xa0
@@ -5240,7 +5240,7 @@ ov02_func_020ecbe8: @ 0x020ecbe8
 	bl Object_SetPosition
 	ldr r0, ov02_data_020ecca8 @ =0x00004934
 	ldr r0, [r5, r0]
-	bl func_0204447c
+	bl MenuIcon_UpdateSpritePos
 	ldr r1, [r4, #0x30]
 	ldr r2, [r4, #0x34]
 	asrs r1, r1, #0xc
@@ -7223,7 +7223,7 @@ ov02_data_020ed9a0: @ 0x020ed9a0
 	movs r0, #0xdd
 	lsls r0, r0, #2
 	adds r0, r1, r0
-	bl func_02044468
+	bl MenuIcon_ReleaseHandle
 	ldr r0, ov02_data_020edd04 @ =0x00004918
 	ldr r1, [r4, r0]
 	movs r0, #0xde

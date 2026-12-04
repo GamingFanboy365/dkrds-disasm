@@ -627,7 +627,7 @@ ov01_data_020e4f34: @ 0x020e4f34
 .Lov01_020e5064:
 	ldr r0, ov01_data_020e5130 @ =0x020d3de8
 	movs r1, #0x10
-	bl func_02040174
+	bl Progress_HasFlags110
 	cmp r0, #0
 	bne .Lov01_020e5094
 	ldr r0, ov01_data_020e514c @ =0x027e0bc8
@@ -1177,7 +1177,7 @@ ov01_func_020e5464: @ 0x020e5464
 	movs r0, #0x61
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
-	bl func_0203f990
+	bl Game_RequestScene
 	bl func_0201e0b4
 	ldr r0, ov01_data_020e5520 @ =0x020d399c
 	movs r1, #0x20
@@ -2328,7 +2328,7 @@ ov01_func_020e5dfc: @ 0x020e5dfc
 	ldr r1, ov01_data_020e5e0c @ =0x020f8a7c
 	adds r4, r0, #0
 	str r1, [r4]
-	bl func_0200d980
+	bl AssetDeps_Build
 	adds r0, r4, #0
 	pop {r4, pc}
 ov01_data_020e5e0c: @ 0x020e5e0c

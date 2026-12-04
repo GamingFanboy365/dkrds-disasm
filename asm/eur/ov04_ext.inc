@@ -29,7 +29,7 @@
 	.thumb_set func_0200831c, 0x0200831d
 	.thumb_set func_02008ec8, 0x02008ec9
 	.thumb_set AssetDeps_Add, 0x0200d8cd
-	.thumb_set func_0200d980, 0x0200d981
+	.thumb_set AssetDeps_Build, 0x0200d981
 	.thumb_set Asset_GetThunk, 0x0200e079
 	.thumb_set Object_Destroy, 0x0200e57d
 	.thumb_set func_0200e848, 0x0200e849
@@ -96,10 +96,10 @@
 	.thumb_set func_0201a218, 0x0201a219
 	.thumb_set func_0201a234, 0x0201a235
 	.thumb_set func_0201a664, 0x0201a665
-	.thumb_set func_0201a7c4, 0x0201a7c5
-	.thumb_set func_0201a8b0, 0x0201a8b1
-	.thumb_set func_0201a934, 0x0201a935
-	.thumb_set func_0201a9a8, 0x0201a9a9
+	.thumb_set ModelProp_Ctor, 0x0201a7c5
+	.thumb_set ModelProp_Update, 0x0201a8b1
+	.thumb_set ModelProp_Draw, 0x0201a935
+	.thumb_set ModelProp_Vfunc04, 0x0201a9a9
 	.thumb_set func_0201b5e4, 0x0201b5e5
 	.thumb_set func_0201b5ec, 0x0201b5ed
 	.thumb_set func_0201d2c0, 0x0201d2c1
@@ -123,7 +123,7 @@
 	.thumb_set func_0203ee54, 0x0203ee55
 	.thumb_set func_0203f978, 0x0203f979
 	.thumb_set func_0203f984, 0x0203f985
-	.thumb_set func_0203f990, 0x0203f991
+	.thumb_set Game_RequestScene, 0x0203f991
 	.thumb_set Progress_GetBalloons, 0x0203fe05
 	.thumb_set Progress_SetField22, 0x020400c1
 	.thumb_set Progress_SetFlags, 0x020400fd

@@ -313,7 +313,7 @@ ov00_func_020ef80c 0x020ef80c thumb
 ov00_func_020ef8c8 0x020ef8c8 thumb
 ov00_func_020ef920 0x020ef920 thumb
 ov00_func_020ef9a4 0x020ef9a4 thumb
-ov00_func_020eff9c 0x020eff9c thumb
+TokenTussleScene_DescriptorDtor 0x020eff9c thumb
 TokenTussleScene_Create 0x020effa8 thumb
 BalloonChallengeScene_Ctor 0x020effc0 thumb
 ov00_func_020f03b0 0x020f03b0 thumb
@@ -340,7 +340,7 @@ ov00_func_020f16fc 0x020f16fc thumb
 ov00_func_020f1924 0x020f1924 thumb
 ov00_func_020f194c 0x020f194c thumb
 ov00_func_020f19c4 0x020f19c4 thumb
-ov00_func_020f1de8 0x020f1de8 thumb
+BalloonChallengeScene_DescriptorDtor 0x020f1de8 thumb
 BalloonChallengeScene_Create 0x020f1df4 thumb
 Obj056_Ctor 0x020f1e0c thumb
 Obj056_Dtor 0x020f1e38 thumb

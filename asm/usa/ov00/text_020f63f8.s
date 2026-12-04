@@ -1045,7 +1045,7 @@ ov00_data_020f7548: @ 0x020f7548
 ov00_data_020f754c: @ 0x020f754c
 	.word 0x020f93d8
 ov00_data_020f7550: @ 0x020f7550
-	.word ov00_func_020eff9c
+	.word TokenTussleScene_DescriptorDtor
 ov00_data_020f7554: @ 0x020f7554
 	.word 0x020f9618
 ov00_data_020f7558: @ 0x020f7558
@@ -1631,7 +1631,7 @@ ov00_data_020f7a74: @ 0x020f7a74
 ov00_data_020f7a78: @ 0x020f7a78
 	.word 0x020f97f0
 ov00_data_020f7a7c: @ 0x020f7a7c
-	.word ov00_func_020f1de8
+	.word BalloonChallengeScene_DescriptorDtor
 ov00_data_020f7a80: @ 0x020f7a80
 	.word ov00_data_020f88f4
 ov00_data_020f7a84: @ 0x020f7a84

@@ -26,8 +26,8 @@ func_02054b28: @ 0x02054b28
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_02054b34
-func_02054b34: @ 0x02054b34
+	thumb_func_start HubScene_DescriptorDtor
+HubScene_DescriptorDtor: @ 0x02054b34
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -851,7 +851,7 @@ data_0205519c: @ 0x0205519c
 	ldr r0, [r0]
 	add r1, sp, #0x24
 	movs r2, #0xf
-	bl func_0200d29c
+	bl LinkManager_Send
 	b .L0205524e
 .L020551ac:
 	ldr r0, data_02055270 @ =0x027e0bd8
@@ -1694,7 +1694,7 @@ func_020555d8: @ 0x020555d8
 	beq .L02055844
 	bl func_0203ecf8
 	movs r0, #0xd
-	bl func_0203f990
+	bl Game_RequestScene
 	ldr r0, data_02055884 @ =0x020d573c
 	movs r1, #1
 	strb r1, [r0]
@@ -1719,7 +1719,7 @@ func_020555d8: @ 0x020555d8
 .L02055866:
 	bl func_0203ecf8
 	movs r0, #9
-	bl func_0203f990
+	bl Game_RequestScene
 .L02055870:
 	pop {r3, r4, r5, pc}
 	.byte 0xc0, 0x46

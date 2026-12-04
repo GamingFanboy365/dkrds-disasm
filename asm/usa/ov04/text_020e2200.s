@@ -54,7 +54,7 @@ CutsceneScene_Ctor: @ 0x020e2200
 	str r1, [r0]
 	bl VramPool_ResetAll
 	adds r0, r4, #0
-	bl ov04_func_020e2564
+	bl Cutscene_IsIntroOrCredits
 	cmp r0, #0
 	beq .Lov04_020e228e
 	movs r0, #3
@@ -108,7 +108,7 @@ CutsceneScene_Ctor: @ 0x020e2200
 	adds r1, #0x3c
 	str r1, [r0]
 	adds r0, r4, #0
-	bl ov04_func_020e2584
+	bl Cutscene_IsInSceneSet
 	cmp r0, #0
 	beq .Lov04_020e2312
 	ldr r0, ov04_data_020e24f8 @ =0x027e0b70
@@ -215,7 +215,7 @@ CutsceneScene_Ctor: @ 0x020e2200
 	ldrb r1, [r1]
 	bl func_0201cf94
 	adds r0, r4, #0
-	bl ov04_func_020e2564
+	bl Cutscene_IsIntroOrCredits
 	cmp r0, #0
 	beq .Lov04_020e240e
 	movs r0, #0x4a
@@ -386,8 +386,8 @@ ov04_data_020e2548: @ 0x020e2548
 ov04_data_020e254c: @ 0x020e254c
 	.word 0x0000048c
 
-	thumb_func_start ov04_func_020e2550
-ov04_func_020e2550: @ 0x020e2550
+	thumb_func_start Cutscene_GetAssetScale
+Cutscene_GetAssetScale: @ 0x020e2550
 	ldr r0, ov04_data_020e2560 @ =0x00000f5a
 	cmp r1, r0
 	bne .Lov04_020e255c
@@ -400,8 +400,8 @@ ov04_func_020e2550: @ 0x020e2550
 ov04_data_020e2560: @ 0x020e2560
 	.word 0x00000f5a
 
-	thumb_func_start ov04_func_020e2564
-ov04_func_020e2564: @ 0x020e2564
+	thumb_func_start Cutscene_IsIntroOrCredits
+Cutscene_IsIntroOrCredits: @ 0x020e2564
 	ldr r0, ov04_data_020e2580 @ =0x027e0bcc
 	ldr r0, [r0]
 	cmp r0, #0x90
@@ -422,8 +422,8 @@ ov04_func_020e2564: @ 0x020e2564
 ov04_data_020e2580: @ 0x020e2580
 	.word 0x027e0bcc
 
-	thumb_func_start ov04_func_020e2584
-ov04_func_020e2584: @ 0x020e2584
+	thumb_func_start Cutscene_IsInSceneSet
+Cutscene_IsInSceneSet: @ 0x020e2584
 	ldr r0, ov04_data_020e25f8 @ =0x027e0bcc
 	ldr r0, [r0]
 	subs r0, #0x92
@@ -572,7 +572,7 @@ CutsceneScene_Dtor: @ 0x020e25fc
 	movs r0, #0x1f
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl ov04_func_020e3130
+	bl CutsceneList_Clear
 	movs r0, #0x6e
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -690,7 +690,7 @@ CutsceneScene_DeletingDtor: @ 0x020e2704
 	movs r0, #0x1f
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl ov04_func_020e3130
+	bl CutsceneList_Clear
 	movs r0, #0x6e
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -811,7 +811,7 @@ CutsceneScene_BaseDtor: @ 0x020e2814
 	movs r0, #0x1f
 	lsls r0, r0, #4
 	adds r0, r4, r0
-	bl ov04_func_020e3130
+	bl CutsceneList_Clear
 	movs r0, #0x6e
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -853,10 +853,10 @@ CutsceneScene_Update: @ 0x020e291c
 	movs r1, #1
 	tst r1, r2
 	beq .Lov04_020e292e
-	bl ov04_func_020e309c
+	bl CutsceneScene_ResumeThread
 .Lov04_020e292e:
 	adds r0, r5, #0
-	bl ov04_func_020e309c
+	bl CutsceneScene_ResumeThread
 	ldr r4, [r5, #0x10]
 	bl func_02014b88
 	cmp r0, #0
@@ -934,7 +934,7 @@ CutsceneScene_Update: @ 0x020e291c
 	cmp r0, r4
 	bne .Lov04_020e29f0
 	adds r0, r5, #0
-	bl ov04_func_020e309c
+	bl CutsceneScene_ResumeThread
 .Lov04_020e29f0:
 	add sp, #0x40
 	pop {r4, r5, r6, pc}
@@ -1103,7 +1103,7 @@ CutsceneScene_UpdateInput: @ 0x020e29f4
 	ldr r1, [r1, r2]
 	lsls r1, r1, #0x10
 	asrs r1, r1, #0x10
-	bl ov04_func_020e2550
+	bl Cutscene_GetAssetScale
 	adds r1, r0, #0
 	ldr r0, [r4, #0x30]
 	bl func_02019df0
@@ -1131,7 +1131,7 @@ CutsceneScene_UpdateInput: @ 0x020e29f4
 	lsls r2, r2, #1
 	ldrsh r1, [r1, r2]
 	adds r0, r4, #0
-	bl ov04_func_020e2ff4
+	bl CutsceneScene_ShowSubtitle
 	ldr r0, ov04_data_020e2d28 @ =0x000004a8
 	ldr r1, [r4, r0]
 	adds3 r1, r1, 1
@@ -1329,7 +1329,7 @@ CutsceneScene_UpdateInput: @ 0x020e29f4
 	cmp r7, #0
 	bne .Lov04_020e2d06
 	adds r0, r4, #0
-	bl ov04_func_020e3084
+	bl CutsceneScene_IsSubtitleDone
 	cmp r0, #0
 	beq .Lov04_020e2d8a
 	cmp r7, #0
@@ -1355,7 +1355,7 @@ ov04_data_020e2d24: @ 0x020e2d24
 ov04_data_020e2d28: @ 0x020e2d28
 	.word 0x000004a8
 ov04_data_020e2d2c: @ 0x020e2d2c
-	.word ov04_func_020e3120
+	.word CutsceneScene_NextFrameCallback
 ov04_data_020e2d30: @ 0x020e2d30
 	.word 0x00000111
 .Lov04_020e2d34:
@@ -1383,7 +1383,7 @@ ov04_data_020e2d30: @ 0x020e2d30
 	lsls r1, r3, #1
 	ldrsh r1, [r2, r1]
 	adds r0, r4, #0
-	bl ov04_func_020e2ff4
+	bl CutsceneScene_ShowSubtitle
 	ldr r0, ov04_data_020e2de4 @ =0x000004a8
 	ldr r1, [r4, r0]
 	adds3 r1, r1, 1
@@ -1452,23 +1452,23 @@ ov04_data_020e2de4: @ 0x020e2de4
 ov04_data_020e2de8: @ 0x020e2de8
 	.word 0x0000048c
 
-	thumb_func_start ov04_func_020e2dec
-ov04_func_020e2dec: @ 0x020e2dec
+	thumb_func_start CutsceneScene_OnSkip
+CutsceneScene_OnSkip: @ 0x020e2dec
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e2df0
-ov04_func_020e2df0: @ 0x020e2df0
+	thumb_func_start CutsceneScene_OnSequenceStep
+CutsceneScene_OnSequenceStep: @ 0x020e2df0
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e2df4
-ov04_func_020e2df4: @ 0x020e2df4
+	thumb_func_start CutsceneScene_OnFrame
+CutsceneScene_OnFrame: @ 0x020e2df4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e2df8
-ov04_func_020e2df8: @ 0x020e2df8
+	thumb_func_start CutsceneScene_LoadWorld
+CutsceneScene_LoadWorld: @ 0x020e2df8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x40
 	adds r7, r1, #0
@@ -1677,8 +1677,8 @@ ov04_data_020e2fac: @ 0x020e2fac
 ov04_data_020e2fb0: @ 0x020e2fb0
 	.word 0xffff1fff
 
-	thumb_func_start ov04_func_020e2fb4
-ov04_func_020e2fb4: @ 0x020e2fb4
+	thumb_func_start CutsceneScene_SetSubtitles
+CutsceneScene_SetSubtitles: @ 0x020e2fb4
 	push {r3, r4}
 	movs r3, #0x4a
 	lsls r3, r3, #4
@@ -1715,8 +1715,8 @@ CutsceneScene_SetSequence: @ 0x020e2fd4
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e2ff4
-ov04_func_020e2ff4: @ 0x020e2ff4
+	thumb_func_start CutsceneScene_ShowSubtitle
+CutsceneScene_ShowSubtitle: @ 0x020e2ff4
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -1787,8 +1787,8 @@ ov04_data_020e307c: @ 0x020e307c
 ov04_data_020e3080: @ 0x020e3080
 	.word 0x027e0bb4
 
-	thumb_func_start ov04_func_020e3084
-ov04_func_020e3084: @ 0x020e3084
+	thumb_func_start CutsceneScene_IsSubtitleDone
+CutsceneScene_IsSubtitleDone: @ 0x020e3084
 	push {r3, lr}
 	ldr r1, ov04_data_020e3098 @ =0x000004a4
 	ldr r0, [r0, r1]
@@ -1802,8 +1802,8 @@ ov04_func_020e3084: @ 0x020e3084
 ov04_data_020e3098: @ 0x020e3098
 	.word 0x000004a4
 
-	thumb_func_start ov04_func_020e309c
-ov04_func_020e309c: @ 0x020e309c
+	thumb_func_start CutsceneScene_ResumeThread
+CutsceneScene_ResumeThread: @ 0x020e309c
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0x48
@@ -1868,8 +1868,8 @@ ov04_data_020e3118: @ 0x020e3118
 ov04_data_020e311c: @ 0x020e311c
 	.word 0x020d8608
 
-	thumb_func_start ov04_func_020e3120
-ov04_func_020e3120: @ 0x020e3120
+	thumb_func_start CutsceneScene_NextFrameCallback
+CutsceneScene_NextFrameCallback: @ 0x020e3120
 	push {r3, lr}
 	ldr r0, [r0, #0x30]
 	cmp r0, #0
@@ -1879,8 +1879,8 @@ ov04_func_020e3120: @ 0x020e3120
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e3130
-ov04_func_020e3130: @ 0x020e3130
+	thumb_func_start CutsceneList_Clear
+CutsceneList_Clear: @ 0x020e3130
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4]
@@ -1888,15 +1888,15 @@ ov04_func_020e3130: @ 0x020e3130
 	beq .Lov04_020e3146
 .Lov04_020e313a:
 	adds r0, r4, #0
-	bl ov04_func_020e3148
+	bl CutsceneList_Remove
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .Lov04_020e313a
 .Lov04_020e3146:
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e3148
-ov04_func_020e3148: @ 0x020e3148
+	thumb_func_start CutsceneList_Remove
+CutsceneList_Remove: @ 0x020e3148
 	ldr r3, [r0, #4]
 	ldr r2, [r0]
 	cmp r2, r3
@@ -1936,20 +1936,20 @@ ov04_func_020e3148: @ 0x020e3148
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e318c
-ov04_func_020e318c: @ 0x020e318c
+	thumb_func_start CutsceneDeps_Ctor
+CutsceneDeps_Ctor: @ 0x020e318c
 	push {r4, lr}
 	ldr r1, ov04_data_020e319c @ =0x020e84a0
 	adds r4, r0, #0
 	str r1, [r4]
-	bl func_0200d9d4
+	bl AssetDeps_Build
 	adds r0, r4, #0
 	pop {r4, pc}
 ov04_data_020e319c: @ 0x020e319c
 	.word ov04_data_020e84a0
 
-	thumb_func_start ov04_func_020e31a0
-ov04_func_020e31a0: @ 0x020e31a0
+	thumb_func_start CutsceneDeps_Collect
+CutsceneDeps_Collect: @ 0x020e31a0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, ov04_data_020e33c8 @ =0x020d0c30
@@ -2029,7 +2029,7 @@ ov04_func_020e31a0: @ 0x020e31a0
 	ldr r1, ov04_data_020e33c8 @ =0x020d0c30
 	adds r0, r5, #0
 	ldr r1, [r1]
-	bl ov04_func_020e344c
+	bl CutsceneDeps_SceneSwitch
 	ldr r1, ov04_data_020e33d0 @ =0x027e0bd0
 	str r0, [r1]
 	movs r1, #1
@@ -2261,8 +2261,8 @@ ov04_data_020e3444: @ 0x020e3444
 ov04_data_020e3448: @ 0x020e3448
 	.word 0x000003de
 
-	thumb_func_start ov04_func_020e344c
-ov04_func_020e344c: @ 0x020e344c
+	thumb_func_start CutsceneDeps_SceneSwitch
+CutsceneDeps_SceneSwitch: @ 0x020e344c
 	subs r1, #0x88
 	cmp r1, #0x33
 	bhi .Lov04_020e34e2
@@ -2463,8 +2463,8 @@ ov04_data_020e35c4: @ 0x020e35c4
 ov04_data_020e35c8: @ 0x020e35c8
 	.word 0x000004b4
 
-	thumb_func_start ov04_func_020e35cc
-ov04_func_020e35cc: @ 0x020e35cc
+	thumb_func_start CutBalloonWin_DescriptorDtor
+CutBalloonWin_DescriptorDtor: @ 0x020e35cc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -2513,7 +2513,7 @@ CutBalloonWin_Create: @ 0x020e35d8
 	blx Fader_SetBrightness
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl ov04_func_020e2df8
+	bl CutsceneScene_LoadWorld
 	ldr r0, ov04_data_020e36c8 @ =0x000004b4
 	ldr r5, [r4, r0]
 	cmp r5, #0
@@ -3358,8 +3358,8 @@ ov04_data_020e3ca8: @ 0x020e3ca8
 ov04_data_020e3cac: @ 0x020e3cac
 	.word 0x000004d4
 
-	thumb_func_start ov04_func_020e3cb0
-ov04_func_020e3cb0: @ 0x020e3cb0
+	thumb_func_start CutIntro_DescriptorDtor
+CutIntro_DescriptorDtor: @ 0x020e3cb0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -3471,8 +3471,8 @@ CutWizpigDefeated_DeletingDtor: @ 0x020e3d70
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e3d84
-ov04_func_020e3d84: @ 0x020e3d84
+	thumb_func_start CutWizpigDefeated_DescriptorDtor
+CutWizpigDefeated_DescriptorDtor: @ 0x020e3d84
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -3494,7 +3494,7 @@ CutWizpigDefeated_Create: @ 0x020e3d90
 	bl CutsceneScene_SetupSubScreen
 	adds r0, r4, #0
 	movs r1, #0x88
-	bl ov04_func_020e2df8
+	bl CutsceneScene_LoadWorld
 	ldr r0, ov04_data_020e3dfc @ =0x020d19e4
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -3540,8 +3540,8 @@ ov04_data_020e3e04: @ 0x020e3e04
 ov04_data_020e3e08: @ 0x020e3e08
 	.word 0x00000498
 
-	thumb_func_start ov04_func_020e3e0c
-ov04_func_020e3e0c: @ 0x020e3e0c
+	thumb_func_start CutActorBase_Ctor
+CutActorBase_Ctor: @ 0x020e3e0c
 	ldr r1, ov04_data_020e3e14 @ =0x020e85ec
 	str r1, [r0]
 	bx lr
@@ -3549,39 +3549,39 @@ ov04_func_020e3e0c: @ 0x020e3e0c
 ov04_data_020e3e14: @ 0x020e3e14
 	.word ov04_data_020e85ec
 
-	thumb_func_start ov04_func_020e3e18
-ov04_func_020e3e18: @ 0x020e3e18
+	thumb_func_start CutActorBase_Stop
+CutActorBase_Stop: @ 0x020e3e18
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e3e1c
-ov04_func_020e3e1c: @ 0x020e3e1c
+	thumb_func_start CutActorBase_Dtor
+CutActorBase_Dtor: @ 0x020e3e1c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e3e20
-ov04_func_020e3e20: @ 0x020e3e20
+	thumb_func_start CutActorBase_DeletingDtor
+CutActorBase_DeletingDtor: @ 0x020e3e20
 	push {r4, lr}
 	adds r4, r0, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e3e2c
-ov04_func_020e3e2c: @ 0x020e3e2c
+	thumb_func_start CutActorBase_Destroy
+CutActorBase_Destroy: @ 0x020e3e2c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov04_func_020e3e38
-ov04_func_020e3e38: @ 0x020e3e38
+	thumb_func_start CutActorBase_Update
+CutActorBase_Update: @ 0x020e3e38
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e3e3c
-ov04_func_020e3e3c: @ 0x020e3e3c
+	thumb_func_start CutActor_Ctor
+CutActor_Ctor: @ 0x020e3e3c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x14
 	adds r7, r0, #0
@@ -3734,8 +3734,8 @@ ov04_data_020e3f54: @ 0x020e3f54
 ov04_data_020e3f58: @ 0x020e3f58
 	.word 0x027e0bb4
 
-	thumb_func_start ov04_func_020e3f5c
-ov04_func_020e3f5c: @ 0x020e3f5c
+	thumb_func_start CutActor_Stop
+CutActor_Stop: @ 0x020e3f5c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4, #4]
@@ -3751,8 +3751,8 @@ ov04_func_020e3f5c: @ 0x020e3f5c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e3f78
-ov04_func_020e3f78: @ 0x020e3f78
+	thumb_func_start CutActor_Dtor
+CutActor_Dtor: @ 0x020e3f78
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov04_data_020e3f90 @ =0x020e8614
@@ -3768,8 +3768,8 @@ ov04_func_020e3f78: @ 0x020e3f78
 ov04_data_020e3f90: @ 0x020e3f90
 	.word ov04_data_020e8614
 
-	thumb_func_start ov04_func_020e3f94
-ov04_func_020e3f94: @ 0x020e3f94
+	thumb_func_start CutActor_DeletingDtor
+CutActor_DeletingDtor: @ 0x020e3f94
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov04_data_020e3fb0 @ =0x020e8614
@@ -3829,8 +3829,8 @@ CutFinalCutscene_DeletingDtor: @ 0x020e3fec
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e4000
-ov04_func_020e4000: @ 0x020e4000
+	thumb_func_start CutFinalCutscene_DescriptorDtor
+CutFinalCutscene_DescriptorDtor: @ 0x020e4000
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -3856,7 +3856,7 @@ CutFinalCutscene_Create: @ 0x020e400c
 	ldr r1, ov04_data_020e4058 @ =0x020e74ac
 	adds r0, r4, #0
 	movs r2, #2
-	bl ov04_func_020e2fb4
+	bl CutsceneScene_SetSubtitles
 	movs r0, #0x4b
 	movs r1, #0
 	lsls r0, r0, #4
@@ -3876,8 +3876,8 @@ ov04_data_020e4054: @ 0x020e4054
 ov04_data_020e4058: @ 0x020e4058
 	.word ov04_data_020e74ac
 
-	thumb_func_start ov04_func_020e405c
-ov04_func_020e405c: @ 0x020e405c
+	thumb_func_start CutWizpigendBeforespace_OnFrame
+CutWizpigendBeforespace_OnFrame: @ 0x020e405c
 	push {r3, r4, r5, lr}
 	ldr r1, ov04_data_020e40c0 @ =0x000004a8
 	adds r4, r0, #0
@@ -3920,7 +3920,7 @@ ov04_func_020e405c: @ 0x020e405c
 	ldr r2, [r4, r1]
 	lsls r1, r3, #1
 	ldrsh r1, [r2, r1]
-	bl ov04_func_020e2ff4
+	bl CutsceneScene_ShowSubtitle
 	ldr r0, ov04_data_020e40c0 @ =0x000004a8
 	ldr r1, [r4, r0]
 	adds3 r1, r1, 1
@@ -3976,8 +3976,8 @@ CutWizpigendBeforespace_DeletingDtor: @ 0x020e4100
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e4114
-ov04_func_020e4114: @ 0x020e4114
+	thumb_func_start CutWizpigendBeforespace_DescriptorDtor
+CutWizpigendBeforespace_DescriptorDtor: @ 0x020e4114
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -3999,11 +3999,11 @@ CutWizpigendBeforespace_Create: @ 0x020e4120
 	bl CutsceneScene_SetupSubScreen
 	adds r0, r4, #0
 	movs r1, #0x88
-	bl ov04_func_020e2df8
+	bl CutsceneScene_LoadWorld
 	ldr r1, ov04_data_020e417c @ =0x020e74bc
 	adds r0, r4, #0
 	movs r2, #3
-	bl ov04_func_020e2fb4
+	bl CutsceneScene_SetSubtitles
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -4093,8 +4093,8 @@ CutTajStartgame_DeletingDtor: @ 0x020e41dc
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e41f0
-ov04_func_020e41f0: @ 0x020e41f0
+	thumb_func_start CutTajStartgame_DescriptorDtor
+CutTajStartgame_DescriptorDtor: @ 0x020e41f0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -4117,7 +4117,7 @@ CutTajStartgame_Create: @ 0x020e41fc
 	ldr r1, ov04_data_020e4250 @ =0x020e74d0
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e2fb4
+	bl CutsceneScene_SetSubtitles
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -4199,8 +4199,8 @@ CutDinokey_DeletingDtor: @ 0x020e42a4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e42b8
-ov04_func_020e42b8: @ 0x020e42b8
+	thumb_func_start CutDinokey_DescriptorDtor
+CutDinokey_DescriptorDtor: @ 0x020e42b8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -4223,7 +4223,7 @@ CutDinokey_Create: @ 0x020e42c4
 	ldr r1, ov04_data_020e4310 @ =0x020e74d8
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e2fb4
+	bl CutsceneScene_SetSubtitles
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -4299,8 +4299,8 @@ CutBeachkey_DeletingDtor: @ 0x020e4360
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e4374
-ov04_func_020e4374: @ 0x020e4374
+	thumb_func_start CutBeachkey_DescriptorDtor
+CutBeachkey_DescriptorDtor: @ 0x020e4374
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -4323,7 +4323,7 @@ CutBeachkey_Create: @ 0x020e4380
 	ldr r1, ov04_data_020e43cc @ =0x020e74e0
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e2fb4
+	bl CutsceneScene_SetSubtitles
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -4399,8 +4399,8 @@ CutIcekey_DeletingDtor: @ 0x020e441c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e4430
-ov04_func_020e4430: @ 0x020e4430
+	thumb_func_start CutIcekey_DescriptorDtor
+CutIcekey_DescriptorDtor: @ 0x020e4430
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -4423,7 +4423,7 @@ CutIcekey_Create: @ 0x020e443c
 	ldr r1, ov04_data_020e4488 @ =0x020e74e8
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e2fb4
+	bl CutsceneScene_SetSubtitles
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -4499,8 +4499,8 @@ CutDragonkey_DeletingDtor: @ 0x020e44d8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e44ec
-ov04_func_020e44ec: @ 0x020e44ec
+	thumb_func_start CutDragonkey_DescriptorDtor
+CutDragonkey_DescriptorDtor: @ 0x020e44ec
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -4523,7 +4523,7 @@ CutDragonkey_Create: @ 0x020e44f8
 	ldr r1, ov04_data_020e4544 @ =0x020e74f0
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e2fb4
+	bl CutsceneScene_SetSubtitles
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -4583,8 +4583,8 @@ CutDrumstickUnlocked_DeletingDtor: @ 0x020e4574
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e4588
-ov04_func_020e4588: @ 0x020e4588
+	thumb_func_start CutDrumstickUnlocked_DescriptorDtor
+CutDrumstickUnlocked_DescriptorDtor: @ 0x020e4588
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -4607,7 +4607,7 @@ CutDrumstickUnlocked_Create: @ 0x020e4594
 	ldr r1, ov04_data_020e45e0 @ =0x020e74f8
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e2fb4
+	bl CutsceneScene_SetSubtitles
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -4669,8 +4669,8 @@ CutLighthouseLaunch_DeletingDtor: @ 0x020e4614
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e4628
-ov04_func_020e4628: @ 0x020e4628
+	thumb_func_start CutLighthouseLaunch_DescriptorDtor
+CutLighthouseLaunch_DescriptorDtor: @ 0x020e4628
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -4693,7 +4693,7 @@ CutLighthouseLaunch_Create: @ 0x020e4634
 	ldr r1, ov04_data_020e4680 @ =0x020e7500
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e2fb4
+	bl CutsceneScene_SetSubtitles
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -4785,8 +4785,8 @@ CutTrickybossBeforerace_DeletingDtor: @ 0x020e46f4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e4708
-ov04_func_020e4708: @ 0x020e4708
+	thumb_func_start CutTrickybossBeforerace_DescriptorDtor
+CutTrickybossBeforerace_DescriptorDtor: @ 0x020e4708
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -4808,7 +4808,7 @@ CutTrickybossBeforerace_Create: @ 0x020e4714
 	bl CutsceneScene_SetupSubScreen
 	adds r0, r4, #0
 	movs r1, #0x84
-	bl ov04_func_020e2df8
+	bl CutsceneScene_LoadWorld
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -4921,8 +4921,8 @@ CutTrickybossWin_DeletingDtor: @ 0x020e47fc
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e4810
-ov04_func_020e4810: @ 0x020e4810
+	thumb_func_start CutTrickybossWin_DescriptorDtor
+CutTrickybossWin_DescriptorDtor: @ 0x020e4810
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -4944,7 +4944,7 @@ CutTrickybossWin_Create: @ 0x020e481c
 	bl CutsceneScene_SetupSubScreen
 	adds r0, r4, #0
 	movs r1, #0x84
-	bl ov04_func_020e2df8
+	bl CutsceneScene_LoadWorld
 	ldr r0, ov04_data_020e48b0 @ =0x020d19f4
 	ldr r0, [r0]
 	cmp r0, #1
@@ -5079,8 +5079,8 @@ CutTrickybossLose_DeletingDtor: @ 0x020e492c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e4940
-ov04_func_020e4940: @ 0x020e4940
+	thumb_func_start CutTrickybossLose_DescriptorDtor
+CutTrickybossLose_DescriptorDtor: @ 0x020e4940
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -5102,7 +5102,7 @@ CutTrickybossLose_Create: @ 0x020e494c
 	bl CutsceneScene_SetupSubScreen
 	adds r0, r4, #0
 	movs r1, #0x84
-	bl ov04_func_020e2df8
+	bl CutsceneScene_LoadWorld
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -5246,8 +5246,8 @@ CutWallybossBeforerace_DeletingDtor: @ 0x020e4a70
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e4a84
-ov04_func_020e4a84: @ 0x020e4a84
+	thumb_func_start CutWallybossBeforerace_DescriptorDtor
+CutWallybossBeforerace_DescriptorDtor: @ 0x020e4a84
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -5269,7 +5269,7 @@ CutWallybossBeforerace_Create: @ 0x020e4a90
 	bl CutsceneScene_SetupSubScreen
 	adds r0, r4, #0
 	movs r1, #0x85
-	bl ov04_func_020e2df8
+	bl CutsceneScene_LoadWorld
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -5382,8 +5382,8 @@ CutWallybossWin_DeletingDtor: @ 0x020e4b78
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e4b8c
-ov04_func_020e4b8c: @ 0x020e4b8c
+	thumb_func_start CutWallybossWin_DescriptorDtor
+CutWallybossWin_DescriptorDtor: @ 0x020e4b8c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -5405,7 +5405,7 @@ CutWallybossWin_Create: @ 0x020e4b98
 	bl CutsceneScene_SetupSubScreen
 	adds r0, r4, #0
 	movs r1, #0x85
-	bl ov04_func_020e2df8
+	bl CutsceneScene_LoadWorld
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -5541,8 +5541,8 @@ CutWallybossLose_DeletingDtor: @ 0x020e4ca8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e4cbc
-ov04_func_020e4cbc: @ 0x020e4cbc
+	thumb_func_start CutWallybossLose_DescriptorDtor
+CutWallybossLose_DescriptorDtor: @ 0x020e4cbc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -5564,7 +5564,7 @@ CutWallybossLose_Create: @ 0x020e4cc8
 	bl CutsceneScene_SetupSubScreen
 	adds r0, r4, #0
 	movs r1, #0x85
-	bl ov04_func_020e2df8
+	bl CutsceneScene_LoadWorld
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -5710,8 +5710,8 @@ CutBubblerbossBeforerace_DeletingDtor: @ 0x020e4df0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e4e04
-ov04_func_020e4e04: @ 0x020e4e04
+	thumb_func_start CutBubblerbossBeforerace_DescriptorDtor
+CutBubblerbossBeforerace_DescriptorDtor: @ 0x020e4e04
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -5733,7 +5733,7 @@ CutBubblerbossBeforerace_Create: @ 0x020e4e10
 	bl CutsceneScene_SetupSubScreen
 	adds r0, r4, #0
 	movs r1, #0x86
-	bl ov04_func_020e2df8
+	bl CutsceneScene_LoadWorld
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -5848,8 +5848,8 @@ CutBubblerbossWin_DeletingDtor: @ 0x020e4efc
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e4f10
-ov04_func_020e4f10: @ 0x020e4f10
+	thumb_func_start CutBubblerbossWin_DescriptorDtor
+CutBubblerbossWin_DescriptorDtor: @ 0x020e4f10
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -5871,7 +5871,7 @@ CutBubblerbossWin_Create: @ 0x020e4f1c
 	bl CutsceneScene_SetupSubScreen
 	adds r0, r4, #0
 	movs r1, #0x86
-	bl ov04_func_020e2df8
+	bl CutsceneScene_LoadWorld
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -6007,8 +6007,8 @@ CutBubblerbossLose_DeletingDtor: @ 0x020e502c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e5040
-ov04_func_020e5040: @ 0x020e5040
+	thumb_func_start CutBubblerbossLose_DescriptorDtor
+CutBubblerbossLose_DescriptorDtor: @ 0x020e5040
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -6030,7 +6030,7 @@ CutBubblerbossLose_Create: @ 0x020e504c
 	bl CutsceneScene_SetupSubScreen
 	adds r0, r4, #0
 	movs r1, #0x86
-	bl ov04_func_020e2df8
+	bl CutsceneScene_LoadWorld
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -6176,8 +6176,8 @@ CutSmokeybossBeforerace_DeletingDtor: @ 0x020e5174
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e5188
-ov04_func_020e5188: @ 0x020e5188
+	thumb_func_start CutSmokeybossBeforerace_DescriptorDtor
+CutSmokeybossBeforerace_DescriptorDtor: @ 0x020e5188
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -6199,7 +6199,7 @@ CutSmokeybossBeforerace_Create: @ 0x020e5194
 	bl CutsceneScene_SetupSubScreen
 	adds r0, r4, #0
 	movs r1, #0x87
-	bl ov04_func_020e2df8
+	bl CutsceneScene_LoadWorld
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -6310,8 +6310,8 @@ CutSmokeybossWin_DeletingDtor: @ 0x020e5278
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e528c
-ov04_func_020e528c: @ 0x020e528c
+	thumb_func_start CutSmokeybossWin_DescriptorDtor
+CutSmokeybossWin_DescriptorDtor: @ 0x020e528c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -6333,7 +6333,7 @@ CutSmokeybossWin_Create: @ 0x020e5298
 	bl CutsceneScene_SetupSubScreen
 	adds r0, r4, #0
 	movs r1, #0x87
-	bl ov04_func_020e2df8
+	bl CutsceneScene_LoadWorld
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -6469,8 +6469,8 @@ CutSmokeybossLose_DeletingDtor: @ 0x020e53a8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e53bc
-ov04_func_020e53bc: @ 0x020e53bc
+	thumb_func_start CutSmokeybossLose_DescriptorDtor
+CutSmokeybossLose_DescriptorDtor: @ 0x020e53bc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -6492,7 +6492,7 @@ CutSmokeybossLose_Create: @ 0x020e53c8
 	bl CutsceneScene_SetupSubScreen
 	adds r0, r4, #0
 	movs r1, #0x87
-	bl ov04_func_020e2df8
+	bl CutsceneScene_LoadWorld
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -6613,8 +6613,8 @@ CutTtAmuletPart1_DeletingDtor: @ 0x020e54bc
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e54d0
-ov04_func_020e54d0: @ 0x020e54d0
+	thumb_func_start CutTtAmuletPart1_DescriptorDtor
+CutTtAmuletPart1_DescriptorDtor: @ 0x020e54d0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -6708,8 +6708,8 @@ CutTtAmuletPart2_DeletingDtor: @ 0x020e5570
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e5584
-ov04_func_020e5584: @ 0x020e5584
+	thumb_func_start CutTtAmuletPart2_DescriptorDtor
+CutTtAmuletPart2_DescriptorDtor: @ 0x020e5584
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -6803,8 +6803,8 @@ CutTtAmuletPart3_DeletingDtor: @ 0x020e5624
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e5638
-ov04_func_020e5638: @ 0x020e5638
+	thumb_func_start CutTtAmuletPart3_DescriptorDtor
+CutTtAmuletPart3_DescriptorDtor: @ 0x020e5638
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -6898,8 +6898,8 @@ CutTtAmuletPart4_DeletingDtor: @ 0x020e56d8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e56ec
-ov04_func_020e56ec: @ 0x020e56ec
+	thumb_func_start CutTtAmuletPart4_DescriptorDtor
+CutTtAmuletPart4_DescriptorDtor: @ 0x020e56ec
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -6993,8 +6993,8 @@ CutWizpigAmuletPart1_DeletingDtor: @ 0x020e578c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e57a0
-ov04_func_020e57a0: @ 0x020e57a0
+	thumb_func_start CutWizpigAmuletPart1_DescriptorDtor
+CutWizpigAmuletPart1_DescriptorDtor: @ 0x020e57a0
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -7088,8 +7088,8 @@ CutWizpigAmuletPart2_DeletingDtor: @ 0x020e5840
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e5854
-ov04_func_020e5854: @ 0x020e5854
+	thumb_func_start CutWizpigAmuletPart2_DescriptorDtor
+CutWizpigAmuletPart2_DescriptorDtor: @ 0x020e5854
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -7183,8 +7183,8 @@ CutWizpigAmuletPart3_DeletingDtor: @ 0x020e58f4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e5908
-ov04_func_020e5908: @ 0x020e5908
+	thumb_func_start CutWizpigAmuletPart3_DescriptorDtor
+CutWizpigAmuletPart3_DescriptorDtor: @ 0x020e5908
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -7278,8 +7278,8 @@ CutWizpigAmuletPart4_DeletingDtor: @ 0x020e59a8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e59bc
-ov04_func_020e59bc: @ 0x020e59bc
+	thumb_func_start CutWizpigAmuletPart4_DescriptorDtor
+CutWizpigAmuletPart4_DescriptorDtor: @ 0x020e59bc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -7385,8 +7385,8 @@ CutWizpigPrerace_DeletingDtor: @ 0x020e5a74
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e5a88
-ov04_func_020e5a88: @ 0x020e5a88
+	thumb_func_start CutWizpigPrerace_DescriptorDtor
+CutWizpigPrerace_DescriptorDtor: @ 0x020e5a88
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -7408,7 +7408,7 @@ CutWizpigPrerace_Create: @ 0x020e5a94
 	bl CutsceneScene_SetupSubScreen
 	adds r0, r4, #0
 	movs r1, #0x88
-	bl ov04_func_020e2df8
+	bl CutsceneScene_LoadWorld
 	movs r1, #1
 	ldr r0, ov04_data_020e5b08 @ =0x020d14bc
 	lsls r1, r1, #0xe
@@ -7457,8 +7457,8 @@ ov04_data_020e5b10: @ 0x020e5b10
 ov04_data_020e5b14: @ 0x020e5b14
 	.word 0x00000498
 
-	thumb_func_start ov04_func_020e5b18
-ov04_func_020e5b18: @ 0x020e5b18
+	thumb_func_start CutStory_OnFrame
+CutStory_OnFrame: @ 0x020e5b18
 	push {r3, r4, r5, lr}
 	ldr r1, ov04_data_020e5b7c @ =0x000004a8
 	adds r4, r0, #0
@@ -7501,7 +7501,7 @@ ov04_func_020e5b18: @ 0x020e5b18
 	ldr r2, [r4, r1]
 	lsls r1, r3, #1
 	ldrsh r1, [r2, r1]
-	bl ov04_func_020e2ff4
+	bl CutsceneScene_ShowSubtitle
 	ldr r0, ov04_data_020e5b7c @ =0x000004a8
 	ldr r1, [r4, r0]
 	adds3 r1, r1, 1
@@ -7514,8 +7514,8 @@ ov04_data_020e5b7c: @ 0x020e5b7c
 ov04_data_020e5b80: @ 0x020e5b80
 	.word ov04_data_020e7650
 
-	thumb_func_start ov04_func_020e5b84
-ov04_func_020e5b84: @ 0x020e5b84
+	thumb_func_start CutStory_OnSequenceStep
+CutStory_OnSequenceStep: @ 0x020e5b84
 	ldr r1, ov04_data_020e5c34 @ =0x000004b4
 	movs r2, #0
 	str r2, [r0, r1]
@@ -7687,8 +7687,8 @@ CutStory_DeletingDtor: @ 0x020e5ca8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e5cbc
-ov04_func_020e5cbc: @ 0x020e5cbc
+	thumb_func_start CutStory_DescriptorDtor
+CutStory_DescriptorDtor: @ 0x020e5cbc
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -7715,7 +7715,7 @@ CutStory_Create: @ 0x020e5cc8
 	ldr r1, ov04_data_020e5d1c @ =0x020e7618
 	adds r0, r4, #0
 	movs r2, #0xc
-	bl ov04_func_020e2fb4
+	bl CutsceneScene_SetSubtitles
 	ldr r1, ov04_data_020e5d20 @ =0x0000049b
 	movs r0, #1
 	strb r0, [r4, r1]
@@ -7796,8 +7796,8 @@ CutWizpig2Prerace_DeletingDtor: @ 0x020e5d78
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e5d8c
-ov04_func_020e5d8c: @ 0x020e5d8c
+	thumb_func_start CutWizpig2Prerace_DescriptorDtor
+CutWizpig2Prerace_DescriptorDtor: @ 0x020e5d8c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -7819,7 +7819,7 @@ CutWizpig2Prerace_Create: @ 0x020e5d98
 	bl CutsceneScene_SetupSubScreen
 	adds r0, r4, #0
 	movs r1, #0x89
-	bl ov04_func_020e2df8
+	bl CutsceneScene_LoadWorld
 	movs r1, #1
 	ldr r0, ov04_data_020e5e08 @ =0x020d14bc
 	lsls r1, r1, #0xe
@@ -7903,8 +7903,8 @@ CutWizpig2Win_DeletingDtor: @ 0x020e5e44
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e5e58
-ov04_func_020e5e58: @ 0x020e5e58
+	thumb_func_start CutWizpig2Win_DescriptorDtor
+CutWizpig2Win_DescriptorDtor: @ 0x020e5e58
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -7926,7 +7926,7 @@ CutWizpig2Win_Create: @ 0x020e5e64
 	bl CutsceneScene_SetupSubScreen
 	adds r0, r4, #0
 	movs r1, #0x89
-	bl ov04_func_020e2df8
+	bl CutsceneScene_LoadWorld
 	ldr r0, ov04_data_020e5ed0 @ =0x020d19e4
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -8009,8 +8009,8 @@ CutWizpig2Lose_DeletingDtor: @ 0x020e5f0c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e5f20
-ov04_func_020e5f20: @ 0x020e5f20
+	thumb_func_start CutWizpig2Lose_DescriptorDtor
+CutWizpig2Lose_DescriptorDtor: @ 0x020e5f20
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -8032,7 +8032,7 @@ CutWizpig2Lose_Create: @ 0x020e5f2c
 	bl CutsceneScene_SetupSubScreen
 	adds r0, r4, #0
 	movs r1, #0x89
-	bl ov04_func_020e2df8
+	bl CutsceneScene_LoadWorld
 	movs r1, #1
 	ldr r0, ov04_data_020e5fa4 @ =0x020d14bc
 	lsls r1, r1, #0xe
@@ -8131,8 +8131,8 @@ CutWizpigheadopen_DeletingDtor: @ 0x020e5ff8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov04_func_020e600c
-ov04_func_020e600c: @ 0x020e600c
+	thumb_func_start CutWizpigheadopen_DescriptorDtor
+CutWizpigheadopen_DescriptorDtor: @ 0x020e600c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -8155,7 +8155,7 @@ CutWizpigheadopen_Create: @ 0x020e6018
 	ldr r1, ov04_data_020e6064 @ =0x020e7698
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov04_func_020e2fb4
+	bl CutsceneScene_SetSubtitles
 	adds r0, r4, #0
 	movs r1, #0
 	blx Fader_FadeInSub
@@ -8265,8 +8265,8 @@ ov04_data_020e6108: @ 0x020e6108
 ov04_data_020e610c: @ 0x020e610c
 	.word 0x000004b4
 
-	thumb_func_start ov04_func_020e6110
-ov04_func_020e6110: @ 0x020e6110
+	thumb_func_start CutPlayerlose_DescriptorDtor
+CutPlayerlose_DescriptorDtor: @ 0x020e6110
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -8303,7 +8303,7 @@ CutPlayerlose_Create: @ 0x020e611c
 .Lov04_020e6156:
 	adds r0, r4, #0
 	adds r1, r5, #0
-	bl ov04_func_020e2df8
+	bl CutsceneScene_LoadWorld
 	ldr r0, ov04_data_020e61d8 @ =0x000004b4
 	ldr r5, [r4, r0]
 	cmp r5, #0

@@ -3961,8 +3961,8 @@ data_0208ba20: @ 0x0208ba20
 data_0208ba24: @ 0x0208ba24
 	.word 0x020d2470
 
-	thumb_func_start func_0208ba28
-func_0208ba28: @ 0x0208ba28
+	thumb_func_start RootScene_StaticInit
+RootScene_StaticInit: @ 0x0208ba28
 	push {r3, lr}
 	ldr r0, data_0208ba44 @ =0x020d249c
 	ldr r1, data_0208ba48 @ =0x02099940
@@ -3986,7 +3986,7 @@ data_0208ba50: @ 0x0208ba50
 data_0208ba54: @ 0x0208ba54
 	.word 0x020d2490
 data_0208ba58: @ 0x0208ba58
-	.word func_02047e24
+	.word RootScene_DescriptorDtor
 
 	thumb_func_start func_0208ba5c
 func_0208ba5c: @ 0x0208ba5c
@@ -4063,7 +4063,7 @@ data_0208bafc: @ 0x0208bafc
 data_0208bb00: @ 0x0208bb00
 	.word 0x020d251c
 data_0208bb04: @ 0x0208bb04
-	.word func_02048144
+	.word BossScene_DescriptorDtor
 data_0208bb08: @ 0x0208bb08
 	.word 0x020d259c
 data_0208bb0c: @ 0x0208bb0c
@@ -5004,7 +5004,7 @@ data_0208c338: @ 0x0208c338
 data_0208c33c: @ 0x0208c33c
 	.word 0x020d29a8
 data_0208c340: @ 0x0208c340
-	.word func_02053b18
+	.word HubScene_DescriptorDtor
 data_0208c344: @ 0x0208c344
 	.word 0x020d2de0
 data_0208c348: @ 0x0208c348
@@ -7128,7 +7128,7 @@ data_0209313c: @ 0x0209313c
 data_02093144: @ 0x02093144
 	.word func_0208b7f8, func_0208b808, func_0208b818, func_0208b828
 	.word func_0208b838, func_0208b858, func_0208b8e4, func_0208b924
-	.word func_0208ba00, func_0208ba28, func_0208ba5c, func_0208bb48
+	.word func_0208ba00, RootScene_StaticInit, func_0208ba5c, func_0208bb48
 	.word func_0208bb90, 0x00000000, 0x00000000
 data_02093180: @ 0x02093180
 	.word 0xffffffff
@@ -8781,39 +8781,39 @@ data_02098ff0: @ 0x02098ff0
 data_02099000: @ 0x02099000
 	.word func_0201810c, 0x00000000, 0x00000000
 data_0209900c: @ 0x0209900c
-	.word func_020181dc, func_0204418c, 0x00000000, 0x00000000
+	.word func_020181dc, MenuWidgetTouch_OnPress, 0x00000000, 0x00000000
 data_0209901c: @ 0x0209901c
-	.word func_02044250, Obj12A_Update, Obj12A_Dtor, Obj12A_DeletingDtor
+	.word MenuWidget_Init, IconTextLabel_Update, IconTextLabel_Dtor, IconTextLabel_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word func_0204429c, func_020449e0, 0x00000000, 0x00000000
+	.word MenuWidget_OnPress, TextLabel_UpdateTouchRect, 0x00000000, 0x00000000
 data_0209904c: @ 0x0209904c
-	.word func_02044250, Obj129_Update, Obj129_Dtor, Obj129_DeletingDtor
+	.word MenuWidget_Init, TextLabel_Update, TextLabel_Dtor, TextLabel_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word func_0204429c, func_020449e0, 0x00000000, 0x00000000
+	.word MenuWidget_OnPress, TextLabel_UpdateTouchRect, 0x00000000, 0x00000000
 data_0209907c: @ 0x0209907c
-	.word func_02044250, func_02044280, func_020441dc, func_02044200
+	.word MenuWidget_Init, MenuWidget_Update, MenuWidget_Dtor, MenuWidget_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word func_0204429c, func_020442e0, 0x00000000, 0x00000000
+	.word MenuWidget_OnPress, MenuWidget_UpdateTouchRect, 0x00000000, 0x00000000
 data_020990ac: @ 0x020990ac
-	.word func_02044250, Obj128_Update, Obj128_Dtor, Obj128_DeletingDtor
+	.word MenuWidget_Init, MenuDualIcon_Update, MenuDualIcon_Dtor, MenuDualIcon_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word func_0204429c, func_02044638, 0x00000000, 0x00000000
+	.word MenuWidget_OnPress, MenuDualIcon_UpdateTouchRect, 0x00000000, 0x00000000
 data_020990dc: @ 0x020990dc
-	.word func_02044250, Obj127_Update, Obj127_Dtor, Obj127_DeletingDtor
+	.word MenuWidget_Init, MenuIcon_Update, MenuIcon_Dtor, MenuIcon_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
-	.word func_0204429c, func_02044510, 0x00000000, 0x00000000
+	.word MenuWidget_OnPress, MenuIcon_UpdateTouchRect, 0x00000000, 0x00000000
 data_0209910c: @ 0x0209910c
 	.word MenuScene_Dtor, MenuScene_DeletingDtor, MenuScene_Start, MenuScene_Update
 	.word MenuScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
-	.word MenuScene_SetupDisplay, MenuScene_Load, func_020453d8, func_02045468
-	.word func_020454a4, func_020454a8, func_020454ac, func_020454f4
+	.word MenuScene_SetupDisplay, MenuScene_Load, MenuScene_StateFadeIn, MenuScene_StateSlideIn
+	.word MenuScene_StateMain, MenuScene_PreUpdate, MenuScene_StateSlideOut, MenuScene_StateFadeOut
 	.word 0x00000000, 0x00000000
 data_02099154: @ 0x02099154
-	.word func_02045a00, func_02045a0c, MenuScene_Start, MenuScene_Update
+	.word PagedMenuScene_Dtor, PagedMenuScene_DeletingDtor, MenuScene_Start, MenuScene_Update
 	.word MenuScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
-	.word MenuScene_SetupDisplay, func_020456b4, func_020453d8, func_02045468
-	.word func_02045714, func_020454a8, func_02045754, func_020454f4
-	.word func_020456b0, func_020456d8, func_0204578c, 0x00000000
+	.word MenuScene_SetupDisplay, PagedMenuScene_Load, MenuScene_StateFadeIn, MenuScene_StateSlideIn
+	.word PagedMenuScene_StateMain, MenuScene_PreUpdate, PagedMenuScene_StateSlideOut, MenuScene_StateFadeOut
+	.word PagedMenuScene_EnterPage, PagedMenuScene_StatePageFadeIn, PagedMenuScene_StatePageFadeOut, 0x00000000
 	.word 0x00000000
 data_020991a8: @ 0x020991a8
 	.word func_02046524, 0x00000000, 0x00000000, 0x00000000
@@ -9048,7 +9048,7 @@ data_02099aac: @ 0x02099aac
 	.word func_02007808, func_02048e34, func_02048980, func_020489a4
 	.word func_02049108, func_0200894c, 0x00000000, 0x00000000
 data_02099acc: @ 0x02099acc
-	.word func_0204aa88, func_0204aab4, func_0204a8ec, func_02049698
+	.word GridPicker_GetNextTab, GridPicker_GetPrevTab, GridPicker_SetTabs, GridPicker_Update
 data_02099adc: @ 0x02099adc
 	.asciz "%d/%d"
 	.byte 0, 0

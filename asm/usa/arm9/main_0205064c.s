@@ -6893,8 +6893,8 @@ func_02053b0c: @ 0x02053b0c
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_02053b18
-func_02053b18: @ 0x02053b18
+	thumb_func_start HubScene_DescriptorDtor
+HubScene_DescriptorDtor: @ 0x02053b18
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor

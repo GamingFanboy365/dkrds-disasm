@@ -526,7 +526,7 @@ func_020408ec: @ 0x020408ec
 	add r2, sp, #0
 	bl func_0205f208
 	adds r4, r0, #0
-	bl func_02040fd4
+	bl Save_Deserialize
 	ldr r1, data_02040944 @ =0x020d4d44
 	strb r0, [r1, #6]
 	adds r0, r4, #0
@@ -1436,8 +1436,8 @@ data_02040fcc: @ 0x02040fcc
 data_02040fd0: @ 0x02040fd0
 	.word 0x0000ffff
 
-	thumb_func_start func_02040fd4
-func_02040fd4: @ 0x02040fd4
+	thumb_func_start Save_Deserialize
+Save_Deserialize: @ 0x02040fd4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r1, [r4]
@@ -5868,8 +5868,8 @@ data_02043458: @ 0x02043458
 data_0204345c: @ 0x0204345c
 	.word 0x00000bcc
 
-	thumb_func_start Obj060_Update
-Obj060_Update: @ 0x02043460
+	thumb_func_start KeyPickup_Update
+KeyPickup_Update: @ 0x02043460
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x18
 	adds r4, r0, #0
@@ -5960,16 +5960,16 @@ data_02043514: @ 0x02043514
 data_02043518: @ 0x02043518
 	.word 0x00000333
 
-	thumb_func_start Obj060_Dtor
-Obj060_Dtor: @ 0x0204351c
+	thumb_func_start KeyPickup_Dtor
+KeyPickup_Dtor: @ 0x0204351c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0200ec10
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj060_DeletingDtor
-Obj060_DeletingDtor: @ 0x02043528
+	thumb_func_start KeyPickup_DeletingDtor
+KeyPickup_DeletingDtor: @ 0x02043528
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0200ec10
@@ -8154,8 +8154,8 @@ func_02044524: @ 0x02044524
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02044544
-func_02044544: @ 0x02044544
+	thumb_func_start WishesScene_NameEntryEnter
+WishesScene_NameEntryEnter: @ 0x02044544
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -8165,7 +8165,7 @@ func_02044544: @ 0x02044544
 	blt .L0204455c
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_02045988
+	bl MenuScene_CreateBackButton
 .L0204455c:
 	movs r0, #0x52
 	ldr r1, data_02044594 @ =0x00000714
@@ -8202,8 +8202,8 @@ data_0204459c: @ 0x0204459c
 data_020445a0: @ 0x020445a0
 	.word 0x020d3b92
 
-	thumb_func_start func_020445a4
-func_020445a4: @ 0x020445a4
+	thumb_func_start WishesScene_NameEntryUpdate
+WishesScene_NameEntryUpdate: @ 0x020445a4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -8217,13 +8217,13 @@ func_020445a4: @ 0x020445a4
 	adds r0, r5, #0
 	add r1, sp, #8
 	add r2, sp, #4
-	bl func_020459e4
+	bl MenuScene_PollInput
 	cmp r0, #0
 	beq .L02044604
 	ldr r1, [sp, #8]
 	ldr r2, [sp, #4]
 	adds r0, r5, #0
-	bl func_02045a0c
+	bl MenuScene_IsBackPressed
 	cmp r0, #0
 	beq .L02044604
 	ldr r0, data_02044848 @ =0x00000534
@@ -8494,7 +8494,7 @@ func_020445a4: @ 0x020445a4
 	lsls r0, r0, #4
 	str r1, [r5, r0]
 	adds r0, r5, #0
-	bl func_02046014
+	bl PagedMenuScene_LeavePage
 	ldr r0, data_02044864 @ =0x0000050c
 	movs r1, #0x19
 	str r1, [r5, r0]
@@ -8509,7 +8509,7 @@ func_020445a4: @ 0x020445a4
 	lsls r0, r0, #4
 	str r1, [r5, r0]
 	adds r0, r5, #0
-	bl func_02046014
+	bl PagedMenuScene_LeavePage
 	ldr r0, data_02044864 @ =0x0000050c
 	movs r1, #0x19
 	str r1, [r5, r0]

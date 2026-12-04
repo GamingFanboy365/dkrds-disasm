@@ -455,7 +455,7 @@ ov02_func_020e6564: @ 0x020e6564
 	ldr r0, [r5, #0x70]
 	ldr r1, [sp, #0xc]
 	ldr r2, [sp, #8]
-	bl func_020451b0
+	bl MenuScene_IsBackPressed
 	cmp r0, #0
 	beq .Lov02_020e6608
 	bl Sound_PlayButton3
@@ -1791,7 +1791,7 @@ ov02_data_020e6fec: @ 0x020e6fec
 ov02_func_020e6ff0: @ 0x020e6ff0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_020453d8
+	bl MenuScene_StateFadeIn
 	movs r1, #0xd9
 	lsls r1, r1, #2
 	ldr r0, [r4, r1]
@@ -4504,7 +4504,7 @@ ov02_func_020e8298: @ 0x020e8298
 	adds r0, r4, #0
 	add r1, sp, #0x18
 	add r2, sp, #0x14
-	bl func_02045188
+	bl MenuScene_PollInput
 	adds r0, r4, #0
 	bl ov02_func_020e9ef4
 	movs r1, #0x6a
@@ -4745,7 +4745,7 @@ ov02_func_020e86b8: @ 0x020e86b8
 	adds r0, r4, #0
 	add r1, sp, #8
 	add r2, sp, #4
-	bl func_02045188
+	bl MenuScene_PollInput
 	adds r0, r4, #0
 	bl ov02_func_020e9ef4
 	movs r1, #0x6a
@@ -5717,7 +5717,7 @@ ov02_func_020e8d8c: @ 0x020e8d8c
 	adds r0, r4, #0
 	add r1, sp, #4
 	add r2, sp, #0
-	bl func_02045188
+	bl MenuScene_PollInput
 	adds r0, r4, #0
 	bl ov02_func_020e9ef4
 	movs r1, #0x6a

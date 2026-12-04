@@ -7268,8 +7268,8 @@ func_02043d7c: @ 0x02043d7c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02043d9c
-func_02043d9c: @ 0x02043d9c
+	thumb_func_start WishesScene_NameEntryEnter
+WishesScene_NameEntryEnter: @ 0x02043d9c
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7279,7 +7279,7 @@ func_02043d9c: @ 0x02043d9c
 	blt .L02043db4
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_0204512c
+	bl MenuScene_CreateBackButton
 .L02043db4:
 	movs r0, #0x52
 	ldr r1, data_02043dec @ =0x00000714
@@ -7316,8 +7316,8 @@ data_02043df4: @ 0x02043df4
 data_02043df8: @ 0x02043df8
 	.word 0x020d1266
 
-	thumb_func_start func_02043dfc
-func_02043dfc: @ 0x02043dfc
+	thumb_func_start WishesScene_NameEntryUpdate
+WishesScene_NameEntryUpdate: @ 0x02043dfc
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -7331,13 +7331,13 @@ func_02043dfc: @ 0x02043dfc
 	adds r0, r5, #0
 	add r1, sp, #8
 	add r2, sp, #4
-	bl func_02045188
+	bl MenuScene_PollInput
 	cmp r0, #0
 	beq .L02043e5c
 	ldr r1, [sp, #8]
 	ldr r2, [sp, #4]
 	adds r0, r5, #0
-	bl func_020451b0
+	bl MenuScene_IsBackPressed
 	cmp r0, #0
 	beq .L02043e5c
 	ldr r0, data_02044034 @ =0x00000534
@@ -7555,7 +7555,7 @@ func_02043dfc: @ 0x02043dfc
 	lsls r0, r0, #4
 	str r1, [r5, r0]
 	adds r0, r5, #0
-	bl func_020457b8
+	bl PagedMenuScene_LeavePage
 	ldr r0, data_0204404c @ =0x0000050c
 	movs r1, #0x19
 	str r1, [r5, r0]
@@ -7570,7 +7570,7 @@ func_02043dfc: @ 0x02043dfc
 	lsls r0, r0, #4
 	str r1, [r5, r0]
 	adds r0, r5, #0
-	bl func_020457b8
+	bl PagedMenuScene_LeavePage
 	ldr r0, data_0204404c @ =0x0000050c
 	movs r1, #0x19
 	str r1, [r5, r0]
@@ -7598,8 +7598,8 @@ data_02044048: @ 0x02044048
 data_0204404c: @ 0x0204404c
 	.word 0x0000050c
 
-	thumb_func_start func_02044050
-func_02044050: @ 0x02044050
+	thumb_func_start WishesScene_NameEntryLeave
+WishesScene_NameEntryLeave: @ 0x02044050
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0204406c @ =0x00000538
@@ -7766,8 +7766,8 @@ data_02044160: @ 0x02044160
 data_02044164: @ 0x02044164
 	.word 0x000009cd
 
-	thumb_func_start func_02044168
-func_02044168: @ 0x02044168
+	thumb_func_start MenuSlideDir_Init
+MenuSlideDir_Init: @ 0x02044168
 	movs r1, #0
 	str r1, [r0]
 	str r1, [r0, #4]
@@ -7777,8 +7777,8 @@ func_02044168: @ 0x02044168
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02044178
-func_02044178: @ 0x02044178
+	thumb_func_start MenuSlide_GetOffset
+MenuSlide_GetOffset: @ 0x02044178
 	ldr r2, [r0]
 	ldr r0, [r1, #4]
 	ldr r3, [r1, #8]
@@ -7791,8 +7791,8 @@ func_02044178: @ 0x02044178
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204418c
-func_0204418c: @ 0x0204418c
+	thumb_func_start MenuWidgetTouch_OnPress
+MenuWidgetTouch_OnPress: @ 0x0204418c
 	push {r3, lr}
 	ldr r0, [r0, #0x1c]
 	ldr r1, [r0]
@@ -7800,8 +7800,8 @@ func_0204418c: @ 0x0204418c
 	blx r1
 	pop {r3, pc}
 
-	thumb_func_start func_02044198
-func_02044198: @ 0x02044198
+	thumb_func_start MenuWidget_Ctor
+MenuWidget_Ctor: @ 0x02044198
 	push {r4, lr}
 	adds r4, r0, #0
 	bl ObjectBase_Ctor
@@ -7833,8 +7833,8 @@ data_020441d4: @ 0x020441d4
 data_020441d8: @ 0x020441d8
 	.word data_0209900c
 
-	thumb_func_start func_020441dc
-func_020441dc: @ 0x020441dc
+	thumb_func_start MenuWidget_Dtor
+MenuWidget_Dtor: @ 0x020441dc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020441fc @ =0x0209907c
@@ -7843,7 +7843,7 @@ func_020441dc: @ 0x020441dc
 	adds r0, #0x48
 	bl func_02017384
 	adds r0, r4, #0
-	bl func_020442cc
+	bl MenuWidget_UnregisterTouch
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
@@ -7851,8 +7851,8 @@ func_020441dc: @ 0x020441dc
 data_020441fc: @ 0x020441fc
 	.word data_0209907c
 
-	thumb_func_start func_02044200
-func_02044200: @ 0x02044200
+	thumb_func_start MenuWidget_DeletingDtor
+MenuWidget_DeletingDtor: @ 0x02044200
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02044228 @ =0x0209907c
@@ -7861,7 +7861,7 @@ func_02044200: @ 0x02044200
 	adds r0, #0x48
 	bl func_02017384
 	adds r0, r4, #0
-	bl func_020442cc
+	bl MenuWidget_UnregisterTouch
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
@@ -7872,8 +7872,8 @@ func_02044200: @ 0x02044200
 data_02044228: @ 0x02044228
 	.word data_0209907c
 
-	thumb_func_start func_0204422c
-func_0204422c: @ 0x0204422c
+	thumb_func_start MenuWidget_BaseDtor
+MenuWidget_BaseDtor: @ 0x0204422c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0204424c @ =0x0209907c
@@ -7882,7 +7882,7 @@ func_0204422c: @ 0x0204422c
 	adds r0, #0x48
 	bl func_02017384
 	adds r0, r4, #0
-	bl func_020442cc
+	bl MenuWidget_UnregisterTouch
 	adds r0, r4, #0
 	bl ObjectBase_Dtor
 	adds r0, r4, #0
@@ -7890,8 +7890,8 @@ func_0204422c: @ 0x0204422c
 data_0204424c: @ 0x0204424c
 	.word data_0209907c
 
-	thumb_func_start func_02044250
-func_02044250: @ 0x02044250
+	thumb_func_start MenuWidget_Init
+MenuWidget_Init: @ 0x02044250
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #2
@@ -7914,13 +7914,13 @@ func_02044250: @ 0x02044250
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02044280
-func_02044280: @ 0x02044280
+	thumb_func_start MenuWidget_Update
+MenuWidget_Update: @ 0x02044280
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02044284
-func_02044284: @ 0x02044284
+	thumb_func_start MenuWidget_ConsumePress
+MenuWidget_ConsumePress: @ 0x02044284
 	adds r1, r0, #0
 	adds r1, #0x98
 	ldrb r1, [r1]
@@ -7935,15 +7935,15 @@ func_02044284: @ 0x02044284
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_0204429c
-func_0204429c: @ 0x0204429c
+	thumb_func_start MenuWidget_OnPress
+MenuWidget_OnPress: @ 0x0204429c
 	movs r1, #1
 	adds r0, #0x98
 	strb r1, [r0]
 	bx lr
 
-	thumb_func_start func_020442a4
-func_020442a4: @ 0x020442a4
+	thumb_func_start MenuWidget_RegisterTouch
+MenuWidget_RegisterTouch: @ 0x020442a4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_020442c8 @ =0x027e0be8
@@ -7963,8 +7963,8 @@ func_020442a4: @ 0x020442a4
 data_020442c8: @ 0x020442c8
 	.word 0x027e0be8
 
-	thumb_func_start func_020442cc
-func_020442cc: @ 0x020442cc
+	thumb_func_start MenuWidget_UnregisterTouch
+MenuWidget_UnregisterTouch: @ 0x020442cc
 	adds r1, r0, #0
 	ldr r0, data_020442d8 @ =0x027e0be8
 	ldr r3, data_020442dc @ =0x02017f75
@@ -7976,8 +7976,8 @@ data_020442d8: @ 0x020442d8
 data_020442dc: @ 0x020442dc
 	.word func_02017f74
 
-	thumb_func_start func_020442e0
-func_020442e0: @ 0x020442e0
+	thumb_func_start MenuWidget_UpdateTouchRect
+MenuWidget_UpdateTouchRect: @ 0x020442e0
 	push {r3, lr}
 	ldr r1, [r0, #0x24]
 	asrs r2, r1, #0xc
@@ -7990,12 +7990,12 @@ func_020442e0: @ 0x020442e0
 	subs r1, #8
 	subs r2, #8
 	adds r3, #8
-	bl func_02044300
+	bl MenuWidget_SetTouchRect
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02044300
-func_02044300: @ 0x02044300
+	thumb_func_start MenuWidget_SetTouchRect
+MenuWidget_SetTouchRect: @ 0x02044300
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r4, [sp, #0x10]
@@ -8015,15 +8015,15 @@ func_02044300: @ 0x02044300
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start func_02044324
-func_02044324: @ 0x02044324
+	thumb_func_start MenuWidget_SetSlide
+MenuWidget_SetSlide: @ 0x02044324
 	adds r0, #0x9c
 	str r1, [r0]
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204432c
-func_0204432c: @ 0x0204432c
+	thumb_func_start MenuWidget_GetSlideX
+MenuWidget_GetSlideX: @ 0x0204432c
 	push {r4, lr}
 	ldr r2, [r1]
 	cmp r2, #3
@@ -8035,14 +8035,14 @@ func_0204432c: @ 0x0204432c
 	ldr r4, [r0, #0x20]
 	adds r0, #0x9c
 	ldr r0, [r0]
-	bl func_02044178
+	bl MenuSlide_GetOffset
 	adds r0, r4, r0
 	pop {r4, pc}
 .L02044348:
 	ldr r4, [r0, #0x20]
 	adds r0, #0x9c
 	ldr r0, [r0]
-	bl func_02044178
+	bl MenuSlide_GetOffset
 	subs r0, r4, r0
 	pop {r4, pc}
 .L02044356:
@@ -8050,8 +8050,8 @@ func_0204432c: @ 0x0204432c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204435c
-func_0204435c: @ 0x0204435c
+	thumb_func_start MenuWidget_GetSlideY
+MenuWidget_GetSlideY: @ 0x0204435c
 	push {r4, lr}
 	ldr r2, [r1]
 	cmp r2, #1
@@ -8063,14 +8063,14 @@ func_0204435c: @ 0x0204435c
 	ldr r4, [r0, #0x24]
 	adds r0, #0x9c
 	ldr r0, [r0]
-	bl func_02044178
+	bl MenuSlide_GetOffset
 	adds r0, r4, r0
 	pop {r4, pc}
 .L02044378:
 	ldr r4, [r0, #0x24]
 	adds r0, #0x9c
 	ldr r0, [r0]
-	bl func_02044178
+	bl MenuSlide_GetOffset
 	subs r0, r4, r0
 	pop {r4, pc}
 .L02044386:
@@ -8078,11 +8078,11 @@ func_0204435c: @ 0x0204435c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0204438c
-func_0204438c: @ 0x0204438c
+	thumb_func_start MenuIcon_BaseCtor
+MenuIcon_BaseCtor: @ 0x0204438c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02044198
+	bl MenuWidget_Ctor
 	ldr r0, data_020443ac @ =0x020990dc
 	movs r1, #0
 	str r0, [r4]
@@ -8091,17 +8091,17 @@ func_0204438c: @ 0x0204438c
 	str r1, [r0]
 	adds r0, r4, #0
 	adds r0, #0xa4
-	bl func_02044168
+	bl MenuSlideDir_Init
 	adds r0, r4, #0
 	pop {r4, pc}
 data_020443ac: @ 0x020443ac
 	.word data_020990dc
 
-	thumb_func_start Obj127_Ctor
-Obj127_Ctor: @ 0x020443b0
+	thumb_func_start MenuIcon_Ctor
+MenuIcon_Ctor: @ 0x020443b0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02044198
+	bl MenuWidget_Ctor
 	ldr r0, data_020443d0 @ =0x020990dc
 	movs r1, #0
 	str r0, [r4]
@@ -8110,14 +8110,14 @@ Obj127_Ctor: @ 0x020443b0
 	str r1, [r0]
 	adds r0, r4, #0
 	adds r0, #0xa4
-	bl func_02044168
+	bl MenuSlideDir_Init
 	adds r0, r4, #0
 	pop {r4, pc}
 data_020443d0: @ 0x020443d0
 	.word data_020990dc
 
-	thumb_func_start Obj127_Dtor
-Obj127_Dtor: @ 0x020443d4
+	thumb_func_start MenuIcon_Dtor
+MenuIcon_Dtor: @ 0x020443d4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02044400 @ =0x020990dc
@@ -8136,15 +8136,15 @@ Obj127_Dtor: @ 0x020443d4
 	str r1, [r0]
 .L020443f4:
 	adds r0, r4, #0
-	bl func_0204422c
+	bl MenuWidget_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_02044400: @ 0x02044400
 	.word data_020990dc
 
-	thumb_func_start Obj127_DeletingDtor
-Obj127_DeletingDtor: @ 0x02044404
+	thumb_func_start MenuIcon_DeletingDtor
+MenuIcon_DeletingDtor: @ 0x02044404
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02044434 @ =0x020990dc
@@ -8163,7 +8163,7 @@ Obj127_DeletingDtor: @ 0x02044404
 	str r1, [r0]
 .L02044424:
 	adds r0, r4, #0
-	bl func_0204422c
+	bl MenuWidget_BaseDtor
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -8171,8 +8171,8 @@ Obj127_DeletingDtor: @ 0x02044404
 data_02044434: @ 0x02044434
 	.word data_020990dc
 
-	thumb_func_start func_02044438
-func_02044438: @ 0x02044438
+	thumb_func_start MenuIcon_BaseDtor
+MenuIcon_BaseDtor: @ 0x02044438
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_02044464 @ =0x020990dc
@@ -8191,15 +8191,15 @@ func_02044438: @ 0x02044438
 	str r1, [r0]
 .L02044458:
 	adds r0, r4, #0
-	bl func_0204422c
+	bl MenuWidget_BaseDtor
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_02044464: @ 0x02044464
 	.word data_020990dc
 
-	thumb_func_start func_02044468
-func_02044468: @ 0x02044468
+	thumb_func_start MenuIcon_ReleaseHandle
+MenuIcon_ReleaseHandle: @ 0x02044468
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, [r4]
@@ -8211,18 +8211,18 @@ func_02044468: @ 0x02044468
 .L0204447a:
 	pop {r4, pc}
 
-	thumb_func_start func_0204447c
-func_0204447c: @ 0x0204447c
+	thumb_func_start MenuIcon_UpdateSpritePos
+MenuIcon_UpdateSpritePos: @ 0x0204447c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r1, r5, #0
 	adds r1, #0xa4
-	bl func_0204432c
+	bl MenuWidget_GetSlideX
 	adds r1, r5, #0
 	adds r4, r0, #0
 	adds r0, r5, #0
 	adds r1, #0xa4
-	bl func_0204435c
+	bl MenuWidget_GetSlideY
 	adds r5, #0xa0
 	adds r2, r0, #0
 	ldr r0, [r5]
@@ -8232,15 +8232,15 @@ func_0204447c: @ 0x0204447c
 	blx r3
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start Obj127_Update
-Obj127_Update: @ 0x020444a4
+	thumb_func_start MenuIcon_Update
+MenuIcon_Update: @ 0x020444a4
 	push {r3, lr}
 	adds r1, r0, #0
 	adds r1, #0xa0
 	ldr r1, [r1]
 	cmp r1, #0
 	beq .L020444b4
-	bl func_0204447c
+	bl MenuIcon_UpdateSpritePos
 .L020444b4:
 	pop {r3, pc}
 	.byte 0x00, 0x00

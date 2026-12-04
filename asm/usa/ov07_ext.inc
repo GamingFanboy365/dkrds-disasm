@@ -126,24 +126,24 @@
 	.thumb_set Scene_Ctor, 0x020417d5
 	.thumb_set Scene_Dtor, 0x020417f1
 	.thumb_set func_02043098, 0x02043099
-	.thumb_set func_02043d9c, 0x02043d9d
-	.thumb_set func_02043dfc, 0x02043dfd
-	.thumb_set func_02044050, 0x02044051
+	.thumb_set WishesScene_NameEntryEnter, 0x02043d9d
+	.thumb_set WishesScene_NameEntryUpdate, 0x02043dfd
+	.thumb_set WishesScene_NameEntryLeave, 0x02044051
 	.thumb_set Sound_PlayPress, 0x02044071
 	.thumb_set Sound_PlaySelect1, 0x02044089
 	.thumb_set Sound_PlayButton3, 0x020440a1
 	.thumb_set Sound_PlayFail, 0x020440b5
 	.thumb_set Sound_PlaySelect, 0x020440c9
 	.thumb_set func_020440dc, 0x020440dd
-	.thumb_set func_02044324, 0x02044325
-	.thumb_set func_02044468, 0x02044469
-	.thumb_set func_020447f4, 0x020447f5
+	.thumb_set MenuWidget_SetSlide, 0x02044325
+	.thumb_set MenuIcon_ReleaseHandle, 0x02044469
+	.thumb_set TextLabel_UpdateSpritePos, 0x020447f5
 	.thumb_set TextLabel_SetText, 0x020448d1
-	.thumb_set func_02044948, 0x02044949
-	.thumb_set func_020449bc, 0x020449bd
-	.thumb_set func_02044ad0, 0x02044ad1
-	.thumb_set func_02044b00, 0x02044b01
-	.thumb_set func_02044b30, 0x02044b31
+	.thumb_set TextLabel_SetIcon, 0x02044949
+	.thumb_set TextLabel_GetWidth, 0x020449bd
+	.thumb_set IconTextLabel_ReleaseHandle, 0x02044ad1
+	.thumb_set IconTextLabel_UpdateSpritePos, 0x02044b01
+	.thumb_set IconTextLabel_SetSprite, 0x02044b31
 	.thumb_set VEC_Set, 0x02044b89
 	.thumb_set MenuScene_Ctor, 0x02044bdd
 	.thumb_set MenuScene_Start, 0x02044d15
@@ -151,41 +151,41 @@
 	.thumb_set MenuScene_BaseDtor, 0x02044e15
 	.thumb_set MenuScene_OnVBlank, 0x02044f85
 	.thumb_set func_02044fe4, 0x02044fe5
-	.thumb_set func_0204501c, 0x0204501d
-	.thumb_set func_0204512c, 0x0204512d
-	.thumb_set func_02045188, 0x02045189
-	.thumb_set func_020451b0, 0x020451b1
+	.thumb_set MenuScene_CreateCaptionAt, 0x0204501d
+	.thumb_set MenuScene_CreateBackButton, 0x0204512d
+	.thumb_set MenuScene_PollInput, 0x02045189
+	.thumb_set MenuScene_IsBackPressed, 0x020451b1
 	.thumb_set MenuScene_Update, 0x02045265
 	.thumb_set MenuScene_SetState, 0x02045399
 	.thumb_set MenuScene_Load, 0x020453ad
-	.thumb_set func_020453d8, 0x020453d9
-	.thumb_set func_02045468, 0x02045469
-	.thumb_set func_020454a4, 0x020454a5
-	.thumb_set func_020454a8, 0x020454a9
-	.thumb_set func_020454ac, 0x020454ad
-	.thumb_set func_020454f4, 0x020454f5
-	.thumb_set func_020455c0, 0x020455c1
-	.thumb_set func_02045688, 0x02045689
-	.thumb_set func_020456d8, 0x020456d9
-	.thumb_set func_02045714, 0x02045715
-	.thumb_set func_02045754, 0x02045755
-	.thumb_set func_0204578c, 0x0204578d
-	.thumb_set func_020457b8, 0x020457b9
-	.thumb_set func_020458fc, 0x020458fd
+	.thumb_set MenuScene_StateFadeIn, 0x020453d9
+	.thumb_set MenuScene_StateSlideIn, 0x02045469
+	.thumb_set MenuScene_StateMain, 0x020454a5
+	.thumb_set MenuScene_PreUpdate, 0x020454a9
+	.thumb_set MenuScene_StateSlideOut, 0x020454ad
+	.thumb_set MenuScene_StateFadeOut, 0x020454f5
+	.thumb_set PagedMenuScene_Ctor, 0x020455c1
+	.thumb_set PagedMenuScene_SetPageHandlers, 0x02045689
+	.thumb_set PagedMenuScene_StatePageFadeIn, 0x020456d9
+	.thumb_set PagedMenuScene_StateMain, 0x02045715
+	.thumb_set PagedMenuScene_StateSlideOut, 0x02045755
+	.thumb_set PagedMenuScene_StatePageFadeOut, 0x0204578d
+	.thumb_set PagedMenuScene_LeavePage, 0x020457b9
+	.thumb_set MenuScene_SpawnLabel, 0x020458fd
 	.thumb_set Object_ReleaseHandle, 0x02045975
-	.thumb_set func_0204910c, 0x0204910d
-	.thumb_set func_020491ec, 0x020491ed
-	.thumb_set func_02049220, 0x02049221
-	.thumb_set func_020492bc, 0x020492bd
-	.thumb_set func_02049698, 0x02049699
+	.thumb_set GridPicker_Ctor, 0x0204910d
+	.thumb_set GridPicker_CtorDefault, 0x020491ed
+	.thumb_set GridPicker_Dtor, 0x02049221
+	.thumb_set GridPicker_Setup, 0x020492bd
+	.thumb_set GridPicker_Update, 0x02049699
 	.thumb_set func_0204a56c, 0x0204a56d
 	.thumb_set func_0204a58c, 0x0204a58d
-	.thumb_set func_0204a5ac, 0x0204a5ad
+	.thumb_set GridPicker_SetItems, 0x0204a5ad
 	.thumb_set func_0204a690, 0x0204a691
-	.thumb_set func_0204a6fc, 0x0204a6fd
+	.thumb_set GridPicker_IsTabEnabled, 0x0204a6fd
 	.thumb_set func_0204a70c, 0x0204a70d
 	.thumb_set func_0204a730, 0x0204a731
-	.thumb_set func_0204a8ec, 0x0204a8ed
+	.thumb_set GridPicker_SetTabs, 0x0204a8ed
 	.thumb_set func_0204aa28, 0x0204aa29
 	.thumb_set func_0204acb4, 0x0204acb5
 	.thumb_set func_0204b388, 0x0204b389

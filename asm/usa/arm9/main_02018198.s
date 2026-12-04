@@ -3990,7 +3990,7 @@ func_02019e00: @ 0x02019e00
 	cmp r7, #0
 	beq .L02019e3c
 	adds r0, r7, #0
-	bl func_0201a56c
+	bl ModelProp_Dtor
 	adds r0, r7, #0
 	bl operator_delete
 .L02019e3c:
@@ -4871,8 +4871,8 @@ func_0201a350: @ 0x0201a350
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0201a4a4
-func_0201a4a4: @ 0x0201a4a4
+	thumb_func_start ModelProp_Ctor
+ModelProp_Ctor: @ 0x0201a4a4
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r0, #0
@@ -4969,8 +4969,8 @@ func_0201a508: @ 0x0201a508
 data_0201a568: @ 0x0201a568
 	.word data_02095eec
 
-	thumb_func_start func_0201a56c
-func_0201a56c: @ 0x0201a56c
+	thumb_func_start ModelProp_Dtor
+ModelProp_Dtor: @ 0x0201a56c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, data_0201a58c @ =0x02095eec
@@ -4988,8 +4988,8 @@ func_0201a56c: @ 0x0201a56c
 data_0201a58c: @ 0x0201a58c
 	.word data_02095eec
 
-	thumb_func_start func_0201a590
-func_0201a590: @ 0x0201a590
+	thumb_func_start ModelProp_Update
+ModelProp_Update: @ 0x0201a590
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0x28
@@ -5053,8 +5053,8 @@ data_0201a60c: @ 0x0201a60c
 data_0201a610: @ 0x0201a610
 	.word 0x027e0c10
 
-	thumb_func_start func_0201a614
-func_0201a614: @ 0x0201a614
+	thumb_func_start ModelProp_Draw
+ModelProp_Draw: @ 0x0201a614
 	push {r3, r4, r5, lr}
 	sub sp, #0x48
 	adds r5, r0, #0
@@ -5106,8 +5106,8 @@ func_0201a614: @ 0x0201a614
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0201a688
-func_0201a688: @ 0x0201a688
+	thumb_func_start ModelProp_Vfunc04
+ModelProp_Vfunc04: @ 0x0201a688
 	movs r0, #0
 	bx lr
 

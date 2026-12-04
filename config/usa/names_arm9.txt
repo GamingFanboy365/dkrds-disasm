@@ -722,22 +722,22 @@
 0x02042fac Obj05C_Update  # vtable 0x02098CCC
 0x02042fd0 Obj05C_Dtor
 0x02042ff8 Obj05C_DeletingDtor
-0x020443b0 Obj127_Ctor  # factory type 0x127
-0x020443d4 Obj127_Dtor
-0x02044404 Obj127_DeletingDtor
-0x020444a4 Obj127_Update  # vtable 0x020990DC
-0x0204456c Obj128_Ctor  # factory type 0x128
-0x02044590 Obj128_Dtor
-0x020445c0 Obj128_DeletingDtor
-0x020445f4 Obj128_Update  # vtable 0x020990AC
-0x020446cc Obj129_Ctor  # factory type 0x129
-0x02044718 Obj129_Dtor
-0x02044760 Obj129_DeletingDtor
-0x020448a4 Obj129_Update  # vtable 0x0209904C
-0x02044a40 Obj12A_Ctor  # factory type 0x12A
-0x02044a6c Obj12A_Dtor
-0x02044a9c Obj12A_DeletingDtor
-0x02044ae4 Obj12A_Update  # vtable 0x0209901C
+0x020443b0 MenuIcon_Ctor  # factory type 0x127
+0x020443d4 MenuIcon_Dtor
+0x02044404 MenuIcon_DeletingDtor
+0x020444a4 MenuIcon_Update  # vtable 0x020990DC
+0x0204456c MenuDualIcon_Ctor  # factory type 0x128
+0x02044590 MenuDualIcon_Dtor
+0x020445c0 MenuDualIcon_DeletingDtor
+0x020445f4 MenuDualIcon_Update  # vtable 0x020990AC
+0x020446cc TextLabel_Ctor  # factory type 0x129
+0x02044718 TextLabel_Dtor
+0x02044760 TextLabel_DeletingDtor
+0x020448a4 TextLabel_Update  # vtable 0x0209904C
+0x02044a40 IconTextLabel_Ctor  # factory type 0x12A
+0x02044a6c IconTextLabel_Dtor
+0x02044a9c IconTextLabel_DeletingDtor
+0x02044ae4 IconTextLabel_Update  # vtable 0x0209901C
 0x020466ac Obj12D_Dtor
 0x020466d8 Obj12D_DeletingDtor
 0x020467f8 Obj12D_Update  # vtable 0x02099288
@@ -2768,3 +2768,102 @@
 0x01fffe44 MI_SendGXCommand
 0x01fffe98 MI_SendGXCommandAsync
 0x01ffff30 MIi_FIFOCallback
+0x02044168 MenuSlideDir_Init  # {direction 0, base 0, scale 1.0}
+0x02044178 MenuSlide_GetOffset  # (slide, dir): max(0, ((slide.cur - dir.base) >> 12) * dir.scale)
+0x0204418c MenuWidgetTouch_OnPress  # touch-area callback: owner vtable +0x20
+0x02044198 MenuWidget_Ctor  # vtable 0x0209907C: touch area +0x48, pressed flag +0x98, slide +0x9C
+0x020441dc MenuWidget_Dtor
+0x02044200 MenuWidget_DeletingDtor
+0x0204422c MenuWidget_BaseDtor
+0x02044250 MenuWidget_Init
+0x02044280 MenuWidget_Update
+0x02044284 MenuWidget_ConsumePress  # returns and clears the pressed flag
+0x0204429c MenuWidget_OnPress  # vtable +0x20
+0x020442a4 MenuWidget_RegisterTouch
+0x020442cc MenuWidget_UnregisterTouch
+0x020442e0 MenuWidget_UpdateTouchRect  # vtable +0x24: 16x16 around the position
+0x02044300 MenuWidget_SetTouchRect  # (widget, left, top, right, bottom)
+0x02044324 MenuWidget_SetSlide  # +0x9C = the scene's MenuSlide
+0x0204432c MenuWidget_GetSlideX  # x plus/minus the slide offset for directions 3/4
+0x0204435c MenuWidget_GetSlideY  # y plus/minus the slide offset for directions 1/2
+0x0204438c MenuIcon_BaseCtor
+0x02044438 MenuIcon_BaseDtor
+0x02044468 MenuIcon_ReleaseHandle  # same body as Object_ReleaseHandle
+0x0204447c MenuIcon_UpdateSpritePos
+0x020444b8 MenuIcon_SetSprite  # replaces the sprite (+0xA0), priority 100
+0x02044510 MenuIcon_UpdateTouchRect  # vtable +0x24: the sprite's bounds
+0x02044558 MenuIcon_SetTouchRect  # MenuWidget_SetTouchRect + RegisterTouch
+0x02044610 MenuDualIcon_UpdateSecondSpritePos  # sprite +0xB0, slide direction +0xB4
+0x02044638 MenuDualIcon_UpdateTouchRect  # vtable +0x24: the second sprite's bounds
+0x02044680 TextLabel_BaseCtor
+0x020447ac TextLabel_BaseDtor
+0x020447f4 TextLabel_UpdateSpritePos  # alignment +0xB8 (0 centre, 1 left, 2 right), optional icon +0xA4
+0x0204491c TextLabel_SetTextAscii
+0x02044948 TextLabel_SetIcon  # icon sprite +0xA4 shown beside the text
+0x020449bc TextLabel_GetWidth
+0x020449d4 TextLabel_GetHeight
+0x020449e0 TextLabel_UpdateTouchRect  # vtable +0x24: the text sprite's bounds
+0x02044a2c TextLabel_SetTouchRect
+0x02044ad0 IconTextLabel_ReleaseHandle  # same body as Object_ReleaseHandle
+0x02044b00 IconTextLabel_UpdateSpritePos  # sprite +0xC4, slide direction +0xC8
+0x02044b30 IconTextLabel_SetSprite  # priority 150
+0x02044b90 MenuSlide_Init  # {current 0, target 0}
+0x02044b98 MenuSlide_Dtor
+0x02044b9c MenuSlide_Step  # moves current toward target by 8.0 per frame; 1 when reached
+0x02045004 MenuScene_CreateCaption  # (scene, text id, ?, ?): centred caption at (128, 96)
+0x0204501c MenuScene_CreateCaptionAt  # TextLabel +0x34, second line +0x38 when the text wraps
+0x0204512c MenuScene_CreateBackButton  # MenuIcon at (240, 16), kept at +0x370
+0x02045188 MenuScene_PollInput  # Touch_Update, or any button held
+0x020451b0 MenuScene_IsBackPressed  # touch inside the back button, or B
+0x020453d8 MenuScene_StateFadeIn  # vtable +0x28: initial state, then +0x2C
+0x02045468 MenuScene_StateSlideIn  # vtable +0x2C: slide 128 -> 0, then +0x30
+0x020454a4 MenuScene_StateMain  # vtable +0x30: empty here
+0x020454a8 MenuScene_PreUpdate  # vtable +0x34: called every frame after VBlank; empty here
+0x020454ac MenuScene_StateSlideOut  # vtable +0x38: slide 0 -> 128, then +0x3C
+0x020454f4 MenuScene_StateFadeOut  # vtable +0x3C: fade, delete the caption, end the scene
+0x020455c0 PagedMenuScene_Ctor  # vtable 0x02099154: options-style menus made of pages (page id +0x3CC)
+0x020455ec PagedMenuScene_GetPageTitle  # text id for page 1-6 / 15-17 (Game Settings, Choose Language, Preferences, ...)
+0x02045670 PagedMenuScene_CreatePageTitle
+0x02045688 PagedMenuScene_SetPageHandlers  # update handler +0x3D8, leave handler +0x3E0 (member-function pointers)
+0x020456b0 PagedMenuScene_EnterPage  # vtable +0x40: empty here
+0x020456b4 PagedMenuScene_Load
+0x020456d8 PagedMenuScene_StatePageFadeIn  # vtable +0x44
+0x02045714 PagedMenuScene_StateMain  # runs the page's update handler; +0x3C8 = page changed
+0x02045754 PagedMenuScene_StateSlideOut
+0x0204578c PagedMenuScene_StatePageFadeOut  # vtable +0x48
+0x020457b8 PagedMenuScene_LeavePage  # leave handler, delete caption/back button, then next page or fade out
+0x02045888 MenuScene_SpawnIcon  # MenuIcon bound to the scene's slide, with a sprite
+0x020458fc MenuScene_SpawnLabel  # left-aligned TextLabel bound to the scene's slide
+0x02045a00 PagedMenuScene_Dtor
+0x02045a0c PagedMenuScene_DeletingDtor
+0x02043d9c WishesScene_NameEntryEnter  # page 6 (lives in the main binary)
+0x02043dfc WishesScene_NameEntryUpdate
+0x02044050 WishesScene_NameEntryLeave
+0x0204910c GridPicker_Ctor  # paged grid of selectable cells with tabs (icons, billboards); vtable 0x02099ACC: next tab, previous tab, set tabs, update
+0x020491d8 GridPicker_InitInput
+0x020491ec GridPicker_CtorDefault  # constructor that also runs GridPicker_Setup
+0x02049220 GridPicker_Dtor
+0x020492bc GridPicker_Setup  # input handler, cell layout, frame sprites
+0x02049698 GridPicker_Update  # vtable +0x0C
+0x02049c20 GridPicker_HandleKeys
+0x02049e88 GridPicker_HandleTouch
+0x0204a1f8 GridPicker_DestroySprites
+0x0204a270 GridPicker_BuildPage  # cell sprites and the "%d/%d" page counter
+0x0204a43c GridPicker_UpdateCursor
+0x0204a5ac GridPicker_SetItems  # copies the item id list (count +0xF0)
+0x0204a6fc GridPicker_IsTabEnabled
+0x0204a7d8 GridPicker_MoveCursor
+0x0204a8ec GridPicker_SetTabs  # vtable +0x08
+0x0204aa3c GridPicker_FreeTabs
+0x0204aa88 GridPicker_GetNextTab  # vtable +0x00: index of the next enabled tab, 0 when none
+0x0204aab4 GridPicker_GetPrevTab  # vtable +0x04: index of the previous enabled tab, -1 when none
+0x02047e24 RootScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x02048144 BossScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x02053b18 HubScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+0x0208ba28 RootScene_StaticInit  # registers the scene descriptor
+0x0200d9d4 AssetDeps_Build  # counts through the virtual Collect (vtable +0), allocates both lists, collects again
+0x0201a4a4 ModelProp_Ctor  # model instance +0x28 with world bounds and a texture-animation timer +0x58
+0x0201a56c ModelProp_Dtor
+0x0201a590 ModelProp_Update  # vtable +0x08
+0x0201a614 ModelProp_Draw  # vtable +0x00
+0x0201a688 ModelProp_Vfunc04

@@ -1542,7 +1542,7 @@ func_02028c04: @ 0x02028c04
 	add r1, sp, #0x10
 	movs r2, #8
 	str r5, [sp, #0x14]
-	bl func_0200d29c
+	bl LinkManager_Send
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 .L02028cd0:
@@ -1577,7 +1577,7 @@ func_02028c04: @ 0x02028c04
 	add r1, sp, #8
 	movs r2, #8
 	lsrs r3, r3, #0x10
-	bl func_0200d29c
+	bl LinkManager_Send
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 .L02028d1c:
@@ -1688,7 +1688,7 @@ func_02028d3c: @ 0x02028d3c
 	add r1, sp, #8
 	movs r2, #8
 	str r5, [sp, #0xc]
-	bl func_0200d29c
+	bl LinkManager_Send
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
 .L02028e00:

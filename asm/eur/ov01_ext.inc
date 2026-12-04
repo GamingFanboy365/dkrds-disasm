@@ -113,7 +113,7 @@
 	.thumb_set func_02008fb4, 0x02008fb5
 	.thumb_set AssetDeps_Add, 0x0200d8cd
 	.thumb_set AssetDeps_Remove, 0x0200d8f9
-	.thumb_set func_0200d980, 0x0200d981
+	.thumb_set AssetDeps_Build, 0x0200d981
 	.thumb_set Asset_GetThunk, 0x0200e079
 	.thumb_set ObjectBase_Ctor, 0x0200e4f5
 	.thumb_set ObjectBase_Dtor, 0x0200e539
@@ -400,7 +400,7 @@
 	.thumb_set func_0203ee54, 0x0203ee55
 	.thumb_set func_0203f978, 0x0203f979
 	.thumb_set func_0203f984, 0x0203f985
-	.thumb_set func_0203f990, 0x0203f991
+	.thumb_set Game_RequestScene, 0x0203f991
 	.thumb_set func_0203fc68, 0x0203fc69
 	.thumb_set func_0203fd14, 0x0203fd15
 	.thumb_set func_0203fd38, 0x0203fd39
@@ -418,12 +418,12 @@
 	.thumb_set Progress_SetFlags, 0x020400fd
 	.thumb_set Progress_HasFlags, 0x0204011d
 	.thumb_set Progress_SetFlags110, 0x02040149
-	.thumb_set func_02040174, 0x02040175
+	.thumb_set Progress_HasFlags110, 0x02040175
 	.thumb_set Progress_SetMiscFlags, 0x020401dd
 	.thumb_set Progress_HasMiscFlags, 0x020401ed
 	.thumb_set Progress_SetHubFlag, 0x0204021d
 	.thumb_set Progress_SetAdventureFlags, 0x0204024d
-	.thumb_set func_02040278, 0x02040279
+	.thumb_set Progress_HasAdventureFlags, 0x02040279
 	.thumb_set Progress_HasBit08, 0x020402dd
 	.thumb_set Progress_HasBit0C, 0x0204032d
 	.thumb_set func_020403ac, 0x020403ad

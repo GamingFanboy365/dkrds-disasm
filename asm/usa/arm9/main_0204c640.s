@@ -122,7 +122,7 @@ func_0204c6b0: @ 0x0204c6b0
 	bl Object_Spawn
 	str r0, [r5, #0x74]
 	ldr r1, [r5, #0x14]
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	ldr r0, [r5, #0x74]
 	adds r1, r4, #0
 	movs r2, #2
@@ -421,7 +421,7 @@ func_0204c930: @ 0x0204c930
 	adds r0, #0xfc
 	ldr r0, [r0]
 	ldr r1, [r5, #0x14]
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	movs r1, #0
 	adds r0, r1, #0
 	cmp r4, #1
@@ -535,7 +535,7 @@ func_0204c9fc: @ 0x0204c9fc
 	adds r0, #0xfc
 	ldr r0, [r0]
 	ldr r1, [r5, #0x14]
-	bl func_02044324
+	bl MenuWidget_SetSlide
 	movs r0, #0
 	cmp r4, #1
 	bne .L0204ca64

@@ -834,7 +834,7 @@ func_0202c690: @ 0x0202c690
 	ldr r0, [r0]
 	add r1, sp, #8
 	movs r2, #0xc
-	bl func_0200d29c
+	bl LinkManager_Send
 .L0202c790:
 	ldr r3, data_0202c7bc @ =0x020989d4
 	adds r0, r4, #0
@@ -1184,7 +1184,7 @@ func_0202c9ac: @ 0x0202c9ac
 	ldr r0, [r0]
 	add r1, sp, #0
 	movs r2, #0xc
-	bl func_0200d29c
+	bl LinkManager_Send
 .L0202ca54:
 	ldr r3, data_0202caac @ =0x020989e4
 	adds r0, r4, #0
@@ -6518,7 +6518,7 @@ func_0202f2b4: @ 0x0202f2b4
 	ldr r0, [r0]
 	add r1, sp, #0
 	movs r2, #0xc
-	bl func_0200d29c
+	bl LinkManager_Send
 .L0202f35a:
 	adds r0, r5, #0
 	adds r0, #0xa4
@@ -8230,7 +8230,7 @@ func_0202ffa8: @ 0x0202ffa8
 	add r1, sp, #0xc
 	ldr r0, [r0]
 	movs r2, #8
-	bl func_0200d29c
+	bl LinkManager_Send
 .L0203003c:
 	adds3 r4, r4, 1
 	adds3 r6, r6, 4
