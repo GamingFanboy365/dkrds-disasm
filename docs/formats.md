@@ -1987,8 +1987,16 @@ running the real decoder in an emulator:
 - stream 2 is the matching overhead track map (frames 150, 300). Its
   frame 60 is an "ACTIMAGINE video codec" logo. Audio is decoded **from
 stream 1 only**, and only when `OS_GetConsoleType()` has bit
-`0x40000000` or `0x80000000` set. What those two bits select is not
-identified.
+`0x40000000` or `0x80000000` set. In this build `OS_GetConsoleType`
+(`0x02002F88`) is the release-library stub that stores and returns the
+constant `0x82000001`, so bit `0x80000000` is always set and the audio
+is always decoded and played; bit `0x40000000` is never set. The only
+other users of the value are the SDK arena functions, which test bits
+1-0 (memory size; 1 = 4 MB). Read with the NitroSDK console-type layout
+(not provable from this binary, tentative): `0x80000000` is "NITRO"
+(DS hardware) and `0x40000000` the IS-NITRO-DEBUGGER; on the other
+types (the ENSATA and IS-NITRO-EMULATOR development targets) the player
+would skip all audio work.
 
 The code:
 
@@ -2129,27 +2137,54 @@ reads one `ue` mode and jumps through a handler table for its size
 
 The handler names give each mode its own function, e.g.
 `VxBlock16x16_MvDeltaRef1Res` `0x01FF9840`. Where w or h is 2, the
-intra (11) and intra 4x4 (15) slots read nothing (tentative: they look
-like do-nothing handlers).
+intra (11) and intra 4x4 (15) slots are a single `ldm sp!, {pc}`
+(`VxBlock16x2_IntraNone` ... `VxBlock2x2_Intra4x4None`): they read no
+bits and write no pixels, so the block would keep whatever the
+destination ring slot held (the frame decoded 5 frames earlier). No
+block in either stream uses them.
 
 **Motion vectors**
 
 - Full-pel only: there is no sub-pixel interpolation and no deblocking.
 - The predictor is the median of the left, top and top-right
   macroblocks' entries in the MV array (decoder `+0x34`, 4 bytes per
-  MB, stride `0x48`; word = x + (y << 8)).
+  MB, stride `0x48`; word = x + (y << 8)). Entries outside the frame
+  (row above the top, column left of the first, top-right of the last
+  column) are never written and read as 0. A word is unpacked as
+  x = low byte, sign-extended, and y = (word >> 8) + 1 if x < 0, else
+  (word >> 8).
+- The median is taken once per macroblock: every sub-block of the
+  macroblock predicts from the same (x, y) (the MV-delta copies push
+  and pop it).
 - Each macroblock's entry is cleared at MB start, and the copy routines
   store the MV they used (`VxMC_Copy16` `0x01FF9168`, `VxMC_Copy8`,
-  `VxMC_Copy4`, `VxMC_Copy2`).
+  `VxMC_Copy4`, `VxMC_Copy2`), so the entry ends up as the MV of the
+  last copy block in the macroblock. Mode 3/10 (copy ref0 + DC,
+  `VxMC_Copy16AddDC` ...) does **not** store its explicit MV.
+- The source address is plain linear arithmetic (block offset + x +
+  256·y), with no clamping or edge extension; no block in either stream
+  reads outside its reference plane.
 - Chroma uses `(mvx & ~1) + (mvy & ~1) × 128` in the interleaved plane.
 
 **Intra** (`VxIntra_Predict` `0x01FF849C`):
 
-- Luma modes: 0 vertical, 1 horizontal, 2 DC, 3 plane. Plane takes the
-  bottom-right corner = average of top-right and bottom-left, then does
-  the bilinear fill.
-- Chroma modes: 0 DC, 1 horizontal, 2 vertical, 3 plane.
-- Missing neighbours give `0x80`.
+- Luma modes: 0 vertical (row above repeated), 1 horizontal (left
+  pixel repeated), 2 DC, 3 plane. Plane sets the bottom-right pixel to
+  (P(−1, w−1) + P(h−1, −1) + 1) >> 1 (P(row, column) relative to the
+  block) and then does the bilinear fill below.
+- Luma DC: top = (Σ row above + w/2) >> log2 w, left = (Σ left column +
+  h/2) >> log2 h; both available → (top + left + 1) >> 1. "Available"
+  is by frame position only: x = 0 has no left, y = 0 no top, and the
+  top-left block of the frame gives `0x80`.
+- Chroma modes: 0 DC, 1 horizontal, 2 vertical, 3 plane, done the same
+  way on U and V (w/2 × h/2 samples each, step 2 in the interleaved
+  plane; DC rounds with + (count/2)).
+- Only DC checks for missing neighbours. Vertical, horizontal, plane,
+  the 4x4 modes and the bilinear corner read the row above / column to
+  the left unconditionally; the streams never use them at the top or
+  left frame edge.
+- The two `ue` (luma mode, chroma mode) are both read before any pixel
+  is written.
 
 **Intra 4x4** (`VxIntra_Predict4x4` `0x01FF84F8`): for each 4x4 luma
 block in raster order:
@@ -2161,16 +2196,54 @@ block in raster order:
 The predicted mode is min(top, left); a neighbour value of 9 means "none"
 and gives DC. The 9 modes (0 V, 1 H, 2 DC, 3 diag down-left, 4 diag
 down-right, 5 vertical-right, 6 horizontal-down, 7 vertical-left, 8
-horizontal-up) are `VxIntra4x4_*` `0x01FF8ABC`..`0x01FF90A0`.
+horizontal-up) are `VxIntra4x4_*` `0x01FF8ABC`..`0x01FF90A0`. They are
+the usual 4x4 directional formulas ((a + b + 1) >> 1 and
+(a + 2b + c + 2) >> 2 along each direction). Diag down-left and
+vertical-left always read 8 pixels above (no top-right availability
+test). DC is as for luma DC: (sum of the available 4 + 2) >> 2, both
+(8 + 4) >> 3, `0x80` at the frame origin.
 
-Odd but tentative: the mode cache pointer always starts at decoder
-`+0x5E`, not at a position tied to the block, so neighbours come from a
-small 5-wide cache that is reset to 9 per frame (from player `+0x8C`).
+Each 4x4 is predicted from the **predicted** pixels of the 4x4s before
+it: the residual of an intra 4x4 block (mode 19) is added only after
+the whole block is predicted.
+
+Mode cache: the cache (decoder `+0x58`, 32 bytes; 25 bytes of 9 copied
+from player `+0x8C` each frame) is a grid of 5-byte rows whose pointer
+starts at `+0x5E` for every block: the block's 4x4 at (row r, column c)
+is stored at `+0x5E + 5r + c`, its top neighbour is 5 bytes back and
+its left neighbour 1 byte back. Row `+0x59..+0x5D` and the bytes left
+of each row (`+0x5D`, `+0x62`, `+0x67`, `+0x6C`) are never written, so
+they stay 9, and every other cell is written before it is read. In
+effect the mode prediction sees only the 4x4s of the same block; any
+neighbour outside the block counts as "none" (so the first 4x4 always
+predicts DC, the rest of the first row predicts from the left and the
+first column from the top).
 
 **Bilinear** (`VxBilinear_*`): the bottom-right corner of luma, U and V
-is coded as average(pixel above-right, pixel below-left) + 2 × `se`. The
+is coded as (P(−1, w−1) + P(h−1, −1) + 1) >> 1 + 2 × `se` (pixel above
+the last column, pixel left of the last row) and stored as a byte. The
 block is then filled from its top and left edges and that corner by
-repeated midpoint averaging.
+repeated midpoint averaging. With C the block's bottom-right value and
+all averages **truncated** ((a + b) >> 1):
+
+1. if w ≥ 2 and h ≥ 2:
+   - P(h−1, w/2−1) = (P(h−1, −1) + C) >> 1 (bottom middle);
+   - P(h/2−1, w−1) = (P(−1, w−1) + C) >> 1 (right middle);
+   - centre P(h/2−1, w/2−1): when w = h or w/h = 4 or 1/4, it is the
+     average of the bottom middle and P(−1, w/2−1) (vertical); when
+     w/h = 2 or 1/2, it is the average of the right middle and
+     P(h/2−1, −1) (horizontal);
+   - then the four quadrants (top-left, top-right, bottom-left,
+     bottom-right), each the same way with its own corner;
+2. a 1-wide or 1-tall piece sets its middle to the average of the
+   neighbour before it (above / left) and its end, then does each half.
+
+Chroma does the same on the U and the V samples (step 2). Luma plane
+intra (mode 3) and chroma plane intra use the same fill. In some
+functions (luma 16x16, 16x8, 16x4, 8x16, 4x16, several chroma sizes and
+the inline 1-wide ones) the first level uses the corner register before
+it is cut to a byte, so a corner outside 0..255 would give
+size-dependent results. No coded corner in either stream leaves 0..255.
 
 **Residual** (loop `.L01FFD410` inside the `VxBlock2x2_Decode` span),
 for every 8x8 in the block, in raster order:
@@ -2219,21 +2292,35 @@ real ITCM decoder in an emulator; without it, parsing goes wrong.
   widths 1, 2, 2, 3, 3, 3, then pointers). Above 6, a non-zero 3-bit
   value v gives run 7 − v; otherwise the count n of leading zeros gives
   run n + 4.
-- Coefficients go in zigzag order and are multiplied by the 8 dequant
-  words (position class). Then an H.264-like 4x4 integer inverse
-  transform runs, `(x + 32) >> 6` is added to the prediction, and the
-  result is clamped to 0..255 (step 1 for luma, 2 for interleaved
-  chroma).
+- Coefficient order: the 16 scan positions are filled from 15 down to
+  0: first 16 − total − total_zeros zeros, then each level (trailing
+  ones first: sign bit 1 = −1, 0 = +1; then the other levels), each
+  followed by its run-before zeros (no run is read after the last level
+  or when no zeros are left), then the remaining zeros.
+- Scan position → 4x4 grid (row-major): `0 1 5 6 / 2 4 7 12 /
+  3 8 11 13 / 9 10 14 15` (zigzag). A coefficient at row r, column c is
+  multiplied by dequant word `dq[c + 4·(r & 1)]` (decoder `+0x38`), as
+  signed 16-bit × 16-bit (`smulbb`).
+- Inverse transform: first each column, then each row, with the 1-D
+  step e0 = x0 + x2, e1 = x0 − x2, e2 = (x1 >> 1) − x3,
+  e3 = x1 + (x3 >> 1) → (e0 + e3, e1 + e2, e1 − e2, e0 − e3), no
+  rounding in between. `(x + 32) >> 6` is added to the prediction and
+  the result is clamped to 0..255 (step 1 for luma, 2 for interleaved
+  chroma). The total coefficient count (not the coded flags) is what
+  goes into the nC arrays.
 
 **Colour conversion** (`VxVideo_YuvToRgb555` `0x01FFDC70`, called by
 `VxPlayer_BlitFrame`): with u = U − 128 and v = V − 128,
 
-- R = T[Y + 2v], G = T[Y − v − u/2], B = T[Y + 2u] | 0x8000;
-- T is the clamp-and-shift table at DTCM `0x027E0B40` (i >> 3 for
-  0..255, 0 below, 0x1F above). The B copy at `+0x300` has bit 15 set,
-  for the bitmap alpha bit.
-- A 2x2 ordered dither subtracts 4 from Y at the (0,1) and (1,0)
-  positions.
+- R = T[Y + 2v], G = T[Y − (v + (u >> 1))] (u >> 1 rounds down),
+  B = T'[Y + 2u], packed R | G << 5 | B << 10;
+- T is the clamp-and-shift table at DTCM `0x027E0B40`: i >> 3 for
+  0..255, 0 below, 0x1F above. T' at `+0x300` holds 0x20 | (i >> 3)
+  (0x20 becomes bit 15 of the word, the bitmap alpha bit), 0x3F above
+  255 and 0x20 below 0. Below −256 the T' lookup runs into the top of T
+  and gives 0x1F (blue 31, alpha bit clear); that needs U = 0 and
+  Y ≤ 3 on a dithered pixel.
+- A 2x2 ordered dither subtracts 4 from Y where x + y is odd.
 - Two output rows are written per pass, with a stride of 0x200 bytes.
 
 ### Audio
@@ -2266,25 +2353,50 @@ pairs for modes 1-3 are at `0x01FFEA08`: (5, 12), (4, 16), (3, 20).
 Mode 0 has its own code path. The excitation buffer holds 32-bit
 samples.
 
-- **Pitch**: when the lag is not `0x7E`, `VxAudio_BuildPitchExcitation`
-  `0x01FFE1F8` copies 128 samples of the past excitation, starting at a
-  position set by the lag. It scales them by 1/2, with the ends ramped
-  1/16..7/16, and adds the pulses. The exact delay formula is
-  tentative.
-- **LPC parameters**: 8 values = the previous block's values + three
-  codebook vectors (`VxAudio_DecodeLpcCoefs` `0x01FFE414`). A key
-  block starts from the base vector instead.
-  - The values are converted by a step-up recursion (Q15 products) to
-    8 taps in Q14. The parameters therefore look like reflection
-    coefficients (tentative).
-  - `VxAudio_LpcSynthesis` `0x01FFE5C8` computes
-    y = (e << 14 + Σ a·y) >> 14.
-  - Delta blocks run 4 subframes of 32 samples with taps interpolated
-    ¼, ½, ¾, 1 between the old and new set (`VxAudio_SynthesizeFrame`
-    `0x01FFE8F8`, `VxAudio_InterpolateLpc` `0x01FFE890`).
-  - Output is clamped to s16.
-- A key block resets the gain to the initial value and clears the
-  filter memory and excitation history (`VxAudio_ResetDecoder`).
+- **Pitch**: when the lag L is not `0x7E`, `VxAudio_BuildPitchExcitation`
+  `0x01FFE1F8` builds the new excitation from the previous two blocks'
+  excitation (pitch part + pulses, 256 samples, older block first):
+  e[n] = w[n] · h[n + 127 − L], i.e. a delay of **L + 129** samples
+  (129..254; the streams use L = 0..125). The weights are (n+1)/16 for
+  n = 0..6, 1/2 for n = 7..120 and (128−n)/16 for n = 121..127,
+  computed as (x·k) >> 4 and x >> 1. Lag `0x7E` starts from zeros. The
+  pulses are then added: gain = (step[i] · gain) >> 13 first (32-bit),
+  then each pulse adds (2v − 7)·gain or (2v − 3)·gain.
+- **LPC parameters** are **reflection coefficients**, Q15: k = the
+  previous block's 8 k (decoder `+0x08`) + three codebook vectors
+  (`VxAudio_DecodeLpcCoefs` `0x01FFE414`), in 32 bits with no clamping.
+  A key block starts from the base vector (`+0xC10`) instead.
+  - Step-up recursion to direct-form coefficients: for i = 1..8,
+    a_j += (a_(i−j) · k_i) >> 15 for j < i (old values), a_i = k_i.
+    The filter taps are −(a_j >> 1), i.e. Q14 with the sign flipped.
+  - `VxAudio_LpcSynthesis` `0x01FFE5C8` is a direct-form all-pole
+    filter: y[n] = (e[n]·2^14 + Σ_(j=1..8) tap_j · y[n−j]) >> 14, with
+    32-bit wrap-around, and the 8-sample memory (`+0x78`) keeps the
+    unclamped y.
+  - Delta blocks run 4 subframes of 32 samples. The taps (not the k)
+    are interpolated: mid = (new + old) >> 1, then the subframes use
+    (mid + old) >> 1, mid, (mid + new) >> 1 and new (`VxAudio_SynthesizeFrame`
+    `0x01FFE8F8`, `VxAudio_InterpolateLpc` `0x01FFE890`; old/new tap sets
+    alternate between `+0x28` and `+0x48`). A key block uses its taps for
+    all 128 samples.
+  - Output is clamped to s16; the filter memory is not.
+- A key block resets the gain to the initial value, clears the filter
+  memory and starts its excitation from zeros (`VxAudio_ResetDecoder`,
+  `VxAudio_ClearExcitation`). It does not clear the older half of the
+  excitation history, which the next block's pitch copy could read; in
+  both channels the block after the key block has lag `0x7E`, so that
+  stale memory is never used.
+
+Per-channel decoder state (0x14F4 bytes at player `+0xB4`, one per
+channel): `+0x00` input pointer, `+0x04` output pointer, `+0x08` s32[8]
+reflection coefficients, `+0x28`/`+0x48` the two s32[8] tap sets,
+`+0x68` gain, `+0x6C` parity, `+0x70..+0x72` the LPC indices, `+0x73`
+excitation mode, `+0x74` synthesis output pointer, `+0x78` s32[8]
+filter memory, `+0xC0` and `+0x4C0` two 0x400-byte buffers of 256 s32
+(older excitation, newer excitation; the parity picks the current one,
+and the synthesis output goes to the first half of the other one),
+`+0x8C0` the channel's 0xC34-byte codebook block. `+0x98..+0xBF` are not
+used by `VxAudio_*`.
 
 Audio codebook block (header `+0x24`), 0xC34 bytes per channel:
 
@@ -2293,7 +2405,7 @@ Audio codebook block (header `+0x24`), 0xC34 bytes per channel:
 | `+0x000` | s16[64][8] | LPC codebook 0 (index 0) |
 | `+0x400` | s16[64][8] | LPC codebook 1 |
 | `+0x800` | s16[64][8] | LPC codebook 2 |
-| `+0xC00` | s16[8] | gain steps, Q13: 32767, 21596, 8953, 7346, 4500, 5982, 11188, 2285 |
+| `+0xC00` | s16[8] | gain steps, Q13 (gain = gain × step >> 13): channel 0 32767, 21596, 8953, 7346, 4500, 5982, 11188, 2285; channel 1 6960, 8622, 32767, 5415, 3572, 30805, 14881, 10895 |
 | `+0xC10` | s32[8] | key-block base LPC parameters (−29366, −14549, −8216, −4120, −1161, 920, 2261, 3016 for channel 0) |
 | `+0xC30` | u32 | initial gain (4) |
 
@@ -2333,10 +2445,28 @@ Done with scripts on all 493 packets of both streams:
   and 106 (stream 2) frames are pure repeats (all 192 macroblocks
   "copy ref0"), among them the frames after frame 0.
 
-Not verified: pixel-exact output against hardware (the pixels come from
-the emulated original code, not from a Python reimplementation), the
-exact pitch delay and the meaning of the LPC parameters. The audio was
-not synthesised.
+A pure-Python decoder written from these rules (audio and video) was
+compared with the **real player code** (main-RAM `VxPlayer_*`, the ITCM
+decoder and the DTCM tables, run under an ARM emulator and called as
+`VxPlayer_PlayVideo` calls it: `Vx_CreateFromMemory(…, 4, 0)`,
+`Vx_ReadFrame`, `Vx_DecodeFrame`, `Vx_DecodeAudio` L/R):
+
+- audio: all 8225 blocks of both channels of stream 1 (1,052,800 samples
+  per channel) are identical, sample for sample;
+- video: all 493 frames of both streams are identical (Y and UV planes,
+  byte for byte), with the 5-slot ring (frame n is decoded into slot
+  (n + 1) mod 5, luma starts at 0 and chroma at `0x80`);
+- colour: the RGB555 conversion is identical to the emulated
+  `VxVideo_YuvToRgb555`.
+
+The streams never read outside a reference plane, never use an edge
+predictor without its neighbours, never code a bilinear corner outside
+0..255 and never use the empty 2-wide intra slots, so the output does
+not depend on how the heap is laid out. Not verified: real hardware
+(the reference is the emulated original code).
+
+The decoded audio is near silence for the first 1600 blocks (6.4 s)
+and after block 7600 (30.4 s), with an RMS of about 4,500 in between.
 
 ### Unused / odd
 
@@ -2351,11 +2481,18 @@ not synthesised.
 - The 16 zero bytes after stream 2 (`0x02240550`..`0x0224055F`) are
   padding to the end of the image.
 - The seek table has only frame 0, so seeking is only "rewind".
+- Block modes never used in either stream: intra (11) and intra 4x4
+  (15) where w or h is 2 (empty handlers); split + residual (8, 13)
+  when the children are 8 or more in the split direction (8 occurs only
+  at 8x16 and 8x8, 13 only at 16x8 and 8x8) - the same splits that do
+  not clear the nC arrays. Every other (mode, size) pair occurs.
 - Codebook channel 0 and channel 1 tables differ, so they are per-channel
   data, not one shared table.
 
 `tools/vx.py` parses both streams (header, packets, full video syntax,
 audio blocks, codebooks): `python3 tools/vx.py build/demo/extract/arm9.bin`.
+A full decoder (PCM and RGB555 frames) is in `tools/vxdecode.py` (see the
+Checks): `decode_audio(stream, dtcm)`, `decode_frames(stream, dtcm, n)`.
 
 ## Prototype: embedded car/track data -- documented
 

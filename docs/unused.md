@@ -492,6 +492,13 @@ See `formats.md` ("Demo: embedded video"):
   audio, so the copy is never played.
 - The seek table holds only frame 0 (seeking can only rewind); mode-0
   audio blocks have two always-zero bits; 16 zero bytes pad the image.
+- **Decoder paths the streams never use**: the 2-wide intra and intra 4x4
+  block modes (11, 15) have empty handlers and never occur; split +
+  residual (8, 13) never occurs when the children are 8 or more in the
+  split direction (the same splits that leave the nC arrays uncleared).
+- **Audio is gated on the console type**: `OS_GetConsoleType` is a release
+  stub returning 0x82000001, so the "skip audio" branch (bit 0x80000000
+  clear, i.e. not retail hardware) can never run.
 
 ## Prototype-only content
 
