@@ -46,11 +46,30 @@ so they were still part of the build pipeline at release.
 
 Scenes `0x65`-`0x78` in overlay 0 define a *reverse* Balloon Touch
 Challenge for each of the 20 N64 tracks (`reverse_btc_ancient_lake.lev`
-... `reverse_btc_star_city.lev`), and every forward challenge record
-(`0x29`-`0x3C`) points to its reverse counterpart. None of the 20
-`reverse_btc_*.lev` files exist in either retail ROM, so these scenes
+... `reverse_btc_star_city.lev`), and the track table (`0x0209873C`,
+column `+0x10`, see [`scenes.md`](scenes.md#track-table)) links every
+track to its reverse challenge as it does to the live modes. None of the
+20 `reverse_btc_*.lev` files exist in either retail ROM, so these scenes
 cannot load. The level files were dropped but the definitions and code
 shipped. Unused scene IDs: `0x00`, `0x02`-`0x08`, `0x0F`, `0x10`, `0x8F`.
+
+The 0x20-byte definitions were never finished:
+
+- Their placement lists (`+0x10`: `0x01D5`, `0x022B`, `0x022E`, ...
+  `0x0261`) are not in `assets.bin`, and reverse Spacedust Alley and
+  reverse Spaceport Alpha both name `0x0252`.
+- The fog pointer `+0x14` and the two `u16` values at `+0x18` are
+  zero. In the forward challenges the pair rises by world (25/35 in Dino
+  Domain, 40/45 in Sherbet Island, Dragon Forest and Future Fun Land);
+  in Snowflake Mountain Frosty Village has 28/40 where the other three
+  have 35/40.
+- Several music words name another track's tunes: reverse Snowball Valley
+  (`0x6B`) has Everfrost Peak's three tunes and no sky dome (`-1`), reverse
+  Windmill Plains (`0x73`) has `TUNE_GREENWOOD_LITE`, reverse Pirate
+  Lagoon (`0x6E`) and reverse Treasure Caves (`0x70`) have no main tune
+  (`-1`) and Crescent Island's finish and replay tunes (40, 41), and
+  reverse Spacedust Alley (`0x75`) and Spaceport Alpha (`0x77`) have each
+  other's tunes compared with every live mode of those tracks.
 
 ## Unused assets in `assets.bin`
 
@@ -89,6 +108,13 @@ Highlights:
   colours only), with every segment always visible -- a plain test layout
   rather than a finished track. Every other
   type-`0x9A` asset belongs to a real track, hub, battle arena or boss.
+  Its collision is unusable: 1,188 of its 1,216 upward-facing triangles
+  carry range flags `0x5` (what real tracks use for walls) instead of the
+  ground flag `0x400`, which only 104 faces have (76 of them steep).
+  Racers find ground only on `0x400` faces
+  (`Collision_FilterRequire400Racer`) and collide with every face that
+  lacks `0x20500` (`Collision_FilterCar`), so a kart meets the road as a
+  wall.
 - **Type `0x17` is dead**: 46 skeletal animation clips in the type-`0x2E`
   layout, with header fields left as `0xCC` by a debug-built exporter;
   none is loaded by a live level (4 are listed by `ROBTESTLEVEL` /
@@ -101,16 +127,27 @@ Highlights:
   `0x04C5`, a second export of T.T.'s idle `0x05EF`. See `formats.md`.
 - Assets only reachable through unused levels: 4 in `wish_race_test`
   (type `0x18`), 4 in `LEVEL_INTRO_PART2`, 4 in `LEVEL_DL_MINIGAMES`
-  (including the headerless `0x08D8`/`0x08D9`, which also exist as the
-  loose files `game/2264.bin` / `game/2265.bin`), 6 in `ALL_TRACKS_1`, 1
-  in `ARTUROTESTLEVEL`.
+  (including the headerless `0x08D8`/`0x08D9`, copies of the loose files
+  `game/2264.bin` / `game/2265.bin`; the loose files are live, as the
+  Download Play icon, see `formats.md`), 6 in `ALL_TRACKS_1`, 1 in
+  `ARTUROTESTLEVEL`.
 - Confirms earlier leads: `0x09B2`-`0x09B4` (a T.T. picture frame and its
   palette), `0x0817`-`0x081A` (a two-screen forest background) and
   `0x0CCD` (early main-menu buttons) are in no manifest, so they are never
-  loaded. By contrast
-  the reaction animations for Drumstick (`0x0C09`-`0x0C0B`), Wizpig
-  (`0x14CC`-`0x14CE`) and Taj (`0x14D0`-`0x14D2`) *are* loaded by level
-  manifests -- they are loaded but never shown.
+  loaded.
+- **Race notice portraits that can never show.** The HUD notice
+  (`HudNotice_HandleMessage`, `0x02056348`) picks its portrait from the
+  table at `0x0209B90C`: four sprites per character for four notice
+  kinds. Kinds 1-3 show *another* racer (it passed you, you hit it, it hit
+  you) and are only sent in offline races, where every other racer is a
+  CPU racer; `PlayerInfo_RandomizeOpponentCharacters` and
+  `PlayerInfo_SetPlayerCharacter` only ever give CPU racers characters
+  1-8. So kinds 1-3 of the four other characters are loaded by the race
+  manifests but never shown: Drumstick `0x0C09`-`0x0C0B`, T.T.
+  `0x0BEB`-`0x0BED`, Taj `0x14D0`-`0x14D2` and Wizpig `0x14CC`-`0x14CE`.
+  Their fourth portraits (`0x0C0C`, `0x0BEE`, `0x14D3`, `0x14CF`) are
+  used: kind 4 shows the two racers battling for the lead, which can
+  include the player's own character.
 
 - **Model `0x033C` is loaded but never used.** It is listed only by the
   Dino Domain hub's manifest (`dino_domain.lev`), between the boss models
@@ -225,6 +262,12 @@ later replaced.
   several other wave-simulation fields have no reader.
 - **Asset header bit 15**: a build-tool flag the game never reads; it
   differs between USA and EUR on 128 assets whose bytes are identical.
+- **Two stray triangles in Walrus Cove** (world `0x0320`, USA and EUR):
+  segments 16 and 21 each hold a single flat, textured triangle with blue
+  vertex colours, 320 units across, at height 128 in empty space east of
+  the course, about 1,550 and 1,735 units from the nearest other vertex.
+  They share no vertex with any other face, and their range flags
+  (`0x101`) give them neither ground nor wall collision.
 
 ### Object placements (see `formats.md`)
 
@@ -303,12 +346,50 @@ Microsoft-owned characters after Rare's 2002 sale and were replaced by
 Tiny Kong and Dixie Kong) is mentioned anywhere in either DS build --
 not in any text table, unpacked asset or code module.
 
+## Unused text
+
+No code module of either version contains these text IDs, neither as a
+literal nor in a data table:
+
+- **Placeholder copyright text**: `0x11F7` reads `Placeholder copyright
+  message` in the English table and, untranslated, in the other language
+  tables (USA German has `DUMMY`, the EUR Japanese table its filler). The
+  real copyright lines (`0x1505`-`0x150A`) are shown by the credits.
+- **Three multiplayer options**: `Team Mode` (`0xDF6`), `Allow Cheats`
+  (`0xDF9`) and `Mirror Tracks` (`0xDFA`) sit next to the live labels
+  `Weapons` (`0xDF7`) and `AI Players` (`0xDF8`), but the option rows at
+  ov02 `0x021002D0` use only `0xDF7`, `0xDF8` and `0x10CF`.
+- **Two boss lines**: `0x118C` ("From the Sherbet Island racetracks! And
+  then come back to see ME!") and `0x1191` ("From around the Snowflake
+  Mountain racetracks! ..."); the cutscenes use the other wordings
+  `0x12CE` and `0x05B0`.
+- **Old shop labels**: the shop's item names are mostly the uppercase
+  labels `0xB49`-`0xB57` (shop table `0x0209A270`, 22 items of 16 bytes:
+  section, name/description text, price, unlock flag), but three of them
+  are in no item: `MUSIC PLAYER` (`0xB56`) and the uppercase
+  `MEANDERING MOUNT` (`0xB4D`) and `STRANGLED SHRINE` (`0xB50`), whose
+  items use the mixed-case names `0x125F` and `0x1262` instead. The only
+  `0x0B56` in the code is a switch-table offset.
+
 ## Debug / error text in code
 
-- ARM9: `Assertion (%s) failed in "%s", function "%s", line %d` -- the
-  assert handler is compiled in, along with the allocator failure screen:
-  `Alloc Failed (ID %d)`, `Why: Heap Corruption!`, `Why: Ran out of
-  memory!`, `Req: %db [%dkb]`, `Avail: %db [%dkb]`, `Why: Unknown!`.
+- ARM9: the **out-of-memory screen** is live code. When an allocation
+  fails both in its heap and in the fallback heap, `Heap_AllocLocked`
+  (`0x0201F978`; EUR `0x0201FCA4`) turns the screen solid blue
+  (`Error_SetupDisplay`, `Error_ClearScreen(0x7C00)`), prints in white
+  `Alloc Failed (ID %d)` (the allocation's tag) and either `Why: Heap
+  Corruption!` (the heap's block walk failed), `Why: Ran out of memory!`
+  with `Req: %db [%dkb]` / `Avail: %db [%dkb]` (request and largest free
+  block), or `Why: Unknown!`, and then hangs. It uses the same framebuffer
+  printer (`Error_PrintAt`) as the card-removed and communication-error
+  screens. A CPU exception shows nothing: no code installs a user
+  handler, so `OSi_DisplayExContext` returns at once and the game just
+  freezes (the `**** Exception Occurred ****` dump exists only in the
+  prototype).
+- ARM9: `Assertion (%s) failed in "%s", function "%s", line %d` is the C
+  library's assert (`__msl_assertion_failed`, `0x020805B4`). Its 118 call
+  sites are all in the GameSpy code of overlay 5; it writes through
+  debugger semihosting and exits, so nothing ever reaches the screen.
 - ov05 (Wi-Fi) keeps GameSpy/DWC debug output and asserts:
   `recv buffer size = %d`, `send buffer size = %d`,
   `unknown connect mode %d`, `decided channel = %d`, `CMD: %s`,
@@ -321,7 +402,8 @@ not in any text table, unpacked asset or code module.
 - Asset loader overflow report: when a level's asset set does not fit,
   `AssetSet_ReadAll` breaks into the debugger and measures the remaining
   assets as loose `"<id>.bin"` files (see `docs/formats.md`). Only
-  `2264.bin`/`2265.bin` of those loose files shipped.
+  `2264.bin`/`2265.bin` of those loose files shipped, because they are
+  the live Download Play icon.
 
 ## Unused sound data
 
@@ -336,6 +418,17 @@ sound effect only if a reachable level's `.lev` list loads it, so
   (88), plus the alias entries `TUNE_BEACH_02a` (96) and
   `TUNE_WIZPIG_START2` (112). Proof: no `SceneDef` names them, and
   `Bgm_Play` refuses sequences not preloaded from a `SceneDef`.
+  - Six are ports of N64 sequences (matched by melody against the N64
+    cartridge's sequence bank): `TUNE_END_SEQUENCE` = N64 sequence 58
+    (note for note: 1,096 notes, tempo 100 in both), `TUNE_BIG_DOOR` = 51,
+    `TUNE_BOSS_TALK` = 53, `TUNE_CONGA_1` = 59, `TUNE_FMV03_TAJ_TALK` = 6
+    and `TUNE_DOOR_CLSD` = 17. `TUNE_END_SEQUENCE`, with its own bank, is
+    by its name the N64 ending music; when Wizpig is beaten in Future Fun
+    Land (`0xB8`)
+    the DS plays a new tune instead, `TUNE_WIZPIGCRASH` (no N64
+    counterpart), followed by `TUNE_FINAL_PARTY` (N64 sequence 60).
+  - `TUNE_DOOR_CLSD` is a 3-second, non-looping jingle (5 tracks, 85
+    notes, `BANK_LOBBY`, the same notes as N64 sequence 17).
 - **Banks (11)**: never referenced -- `BANK_BGM` (1), `BANK_GENERIC` (7),
   `BANK_BOSS_DEFEAT` (13), `BANK_BOSS_WIN` (16); only by unused tunes --
   `BANK_BIG_DOOR` (9), `BANK_BOSS_TALK` (10), `BANK_CONGA_PARTY2` (17),
@@ -369,6 +462,32 @@ sound effect only if a reachable level's `.lev` list loads it, so
   the 39 samples of never-loaded effects listed above, and the 17 samples
   owned by the loaded-but-never-played effects (0, 14, 25, 55, 101, 106,
   148, 153, 171, 181, 195, 196, 203, 211, 213, 241, 264).
+  - **Two foreign voice clips**: 263 (44,100 Hz, 1.23 s) and 274
+    (32,000 Hz, 0.95 s) are the only voice-like samples above 11,025 Hz,
+    the rate of every voice line in the game. Both are a voiced two-part
+    call with a long falling pitch. They are `BANK_SE` instruments 1 and
+    0, in a block with a PSG and a noise instrument (2-4) ahead of the
+    game's own instruments, which start at 5 and follow the effect list,
+    so they look like a leftover default bank rather than game sound. The
+    archive is sorted by source name, and 274 sorts between `WrongWay`
+    and `You_Cant_Beat_Me`. No effect selects program 0 or 1, and none of
+    the 291 effect sequences plays a note before its first program
+    change.
+  - **`SE_gen_but_02` removed**: sample 102 (44,100 Hz, instrument 11)
+    sits between the samples and instruments of `SE_gen_but_01` and
+    `SE_gen_but_03`; the effect list has no `SE_gen_but_02`.
+- **Silent notes in the music**: 33 sequences (31 of them used) contain
+  notes the sound driver drops because the bank has nothing for them
+  (`SND_ReadInstData` fails for an empty program, a drum key outside the
+  set's range, or a key above the last key split): 1,971 of 92,691
+  distinct note events. The biggest cases: `TUNE_PLAYER_SELECT_LITE`,
+  whose bank defines only programs 92, 96 and 127, so 10 of its 14 note
+  tracks (718 notes) are silent; tracks on programs 109-116 in
+  `TUNE_NEW_SPACE_REPLAY` and `TUNE_FOREST_CLOUDS_REPLAY`; and Darkmoon
+  Caverns (`TUNE_DARK_MOON_LITE`), where two whole percussion tracks
+  (programs 126 and 41, 70 note events) never sound. One of them, a
+  two-note alternating pattern, is the same part as channel 10 of the
+  N64 Darkmoon Caverns sequence.
 - **SDAT player records**: `PLAYER_BGM` and `PLAYER_SE` are never applied
   (`NNS_SndArcPlayerSetup` only runs on the Wi-Fi utility's own archive);
   BGM plays on player 0 and effects on players 16-31 with SDK defaults.
@@ -439,6 +558,35 @@ Found while naming the vtables (USA addresses):
 - `WifiNameEntryState` (overlay 2, vtable `0x02100858`): a Wi-Fi menu
   state whose vtable no code refers to; the friend-name and user-name
   entry screens use their own state classes.
+
+### Object types nothing places or spawns
+
+See [`objects.md`](objects.md): the factory still builds `Cushion`
+(`0x04B`-`0x04D`, blue/purple/red cushions racers push, with
+`SE_pillow_hit`), `GrassPatch` (`0x0B3`, whose texture asset `0x10CC` is
+not in `assets.bin`) and the empty `UnusedShakeDebris` (`0x03D`), but no
+placement list in either version contains these types and no code
+spawns them by a constant.
+
+### Code paths that cannot run
+
+- **Wizpig touch challenges**: boss mode 3 (the touch challenge, word
+  `0x020D0C24`) has cases for both Wizpig races: `BossRace_GetVehicleType`
+  puts the first Wizpig race (`0x88`) on a hovercraft instead of a car in
+  mode 3, and `Scene_IsBoss87Or89InMode3` tests the second (`0x89`). The
+  only code that writes 3 is `RaceDoorMenu_StartSelected` (ov01), which
+  then starts `Hub_GetBossScene` of the current hub, i.e. one of the
+  four guardians `0x84`-`0x87`, so neither Wizpig race ever runs as a
+  touch challenge.
+- **Boot scene `0x07`**: `Game_GetBootScene` returns `0x07` when the word
+  at `0x027FFC20` (system shared area, never written by the game) is
+  non-zero; no scene `0x07` is defined.
+- **Hovercraft track speed scale**: `HovercraftRacer_InitStats`
+  (`0x0202CD4C`) computes top speed `+0x8F0` with the per-track CPU
+  speed scale (`Racer_GetTrackSpeedScale`, 1.0 for the player) and then
+  overwrites it with the unscaled value, so a hovercraft's top speed
+  never depends on the track scale (the scale still reaches CPU
+  hovercraft through `Racer_GetAiSpeedForRank`).
 
 ### Functions only found by hand
 

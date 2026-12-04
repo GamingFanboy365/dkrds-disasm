@@ -55,7 +55,8 @@ table (every menu/race/cutscene ID and its level file) is in
 music sequences and 291 sound effects by name) is in
 [`docs/sound.md`](docs/sound.md); the object factory in
 [`docs/objects.md`](docs/objects.md); engine systems (network session,
-sprites) in [`docs/engine.md`](docs/engine.md).
+sprites) in [`docs/engine.md`](docs/engine.md). The [wiki](wiki/Home.md) covers
+the same findings subject by subject, in plain language first.
 
 ## Building
 
@@ -83,6 +84,7 @@ config/<ver>/               symbol lists, stats, names, raw-instruction lists
 include/macros.inc          shared assembler macros
 tools/                      extractor, disassembler, verifier, ROM builder
 docs/                       formats, versions, unused content
+wiki/                       fan-wiki pages (start at wiki/Home.md)
 ```
 
 Modules: `arm9` (sections `.main`, `.itcm`, `.dtcm`, `.autoload_list`),
@@ -106,6 +108,7 @@ Symbols are named after their address: `func_02001234`, `data_...`,
 | `tools/progress.py` | update the progress table above |
 | `tools/extract_assets.py <ver> [out]` | **asset extractor**: textures (PNG), models and level geometry (glTF with the game's vertex colours, plus OBJ), rigged models with their animation clips (glTF), model previews from five angles and animated GIFs, 2D sprites (HUD, menus, logos) as PNG and as meta-sprites (each frame's OBJ layout as JSON, aligned frames, GIFs), text, object placements, palettes, tile sets, sound samples (WAV) and music sequences; `make assets` runs it for USA/EUR |
 | `tools/demo_export.py build/demo/extract/arm9.bin <out>` | Download Station demo video: both screens as MP4/PNG frames and the soundtrack, decoded bit-exactly by `tools/vxdecode.py` |
+| `tools/wiki2mediawiki.py [out]` | convert the Markdown wiki (`wiki/`) to MediaWiki `.wiki` articles with infoboxes and categories (needs pandoc) |
 | `tools/proto_export.py build/proto/extract/arm9.bin <out>` | May 2004 prototype: the car and test track as glTF/OBJ with textures, the collision mesh and previews |
 | `tools/dwc_export.py build/usa/extract/files/dwc/utility.bin <out>` | Wi-Fi setup utility data: every screen, cell table (meta-sprites), message table, font, sound and the Download Play banner |
 | `tools/debugboot.py <ver> <scene> [out]` | write a debug copy of your ROM that boots straight into a scene ID (menus/cutscenes work; hubs and races need the setup the menus normally do) |
@@ -125,7 +128,7 @@ strings, cross-version propagation) are described in
 2. Name game functions; map the scene table and level loader.
 3. Document `assets.bin` and the remaining formats.
 4. Asset extractor -- **available**: `make assets` (see the tools table). Skinned models are posed with one of their own animation clips and exported rigged with every clip that fits; sprites, meta-sprites, backgrounds, the demo video, the prototype's models and the Wi-Fi utility data all have exporters.
-5. Wiki articles on the findings.
+5. Wiki articles on the findings -- **done**: [`wiki/`](wiki/Home.md), one page per character, world, track, item and mode (player-friendly on top, technical details at the bottom). `tools/wiki2mediawiki.py` converts it for a MediaWiki site.
 6. **Future to-do (not started, on hold)**: a mod that brings the game
    closer to the N64 original using only the DS game's own assets (the
    N64 version is used for reference only).

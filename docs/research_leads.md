@@ -34,7 +34,9 @@ open lead.
    (Presence: **verified**, see `docs/unused.md`.)
    - `ROBTESTLEVEL` reportedly is the only test map whose track model is
      still in `assets.bin`; its collision mostly treats the road as walls.
-     **Verified**: its world asset `0x051A` is used by no other level.
+     **Verified**: its world asset `0x051A` is used by no other level, and
+     nearly all of its upward-facing triangles carry the wall range flags
+     instead of the ground flag (see `docs/unused.md`).
 2. **Scene/level selector variable**: a 32-bit word at `0x020D0C30` (USA) /
    `0x020D3540` (EUR) appears to hold the next scene ID. Reported values:
    `0x09` main menu, `0x0E` character select, `0x12` track select,
@@ -67,29 +69,47 @@ open lead.
      **Verified unused** (in no manifest).
    - Reaction/emote animations for Drumstick (`0x0C09`-`0x0C0B`), Wizpig
      (`0x14CC`-`0x14CE`) and Taj (`0x14D0`-`0x14D2`): loaded but never
-     shown because CPU opponents never use those characters. **Verified
-     loaded**: all nine are listed by live level manifests.
+     shown because CPU opponents never use those characters. **Verified**:
+     they are race notice portraits of kinds that only ever show a CPU
+     racer, and CPU racers are always characters 1-8; T.T.'s
+     `0x0BEB`-`0x0BED` are never shown either (see `docs/unused.md`).
 4. **Audio** (`sound_data.sdat`):
    - Two Yoshi voice clips at a much higher sample rate than the rest.
-   - An unused short jingle.
+     **Verified in part**: `WAVE_SE` samples 263 (44,100 Hz) and 274
+     (32,000 Hz) are voice-like clips that nothing can play, unlike every
+     game voice line (11,025 Hz); whose voice they are cannot be shown
+     from the data.
+   - An unused short jingle. **Verified**: `TUNE_DOOR_CLSD` (83), a
+     3-second port of N64 sequence 17.
    - An announcer line for "DK Island", suggesting the DS-only tracks
-     once had their own Adventure-mode area. **Partly verified**: it is
-     `SE_dk_island` (sound effect 283); the hub-world announcer switch only
-     covers the five Adventure worlds and never selects it, and no other
-     code plays it (see `docs/sound.md`).
+     once had their own Adventure-mode area. **Corrected**: it is
+     `SE_dk_island` (sound effect 283), and it is used: it names the DK
+     Island trophy cup (cup 5, scenes `0xC0`-`0xC3`, selectable once
+     world 5 is unlocked) in the multiplayer trophy-race list, where
+     `MpTrackPage_Update` plays it (see `docs/sound.md`). The hub
+     announcer never says it only because DK Island has no hub.
    - The N64 music for the Future Fun Land Wizpig-defeated cutscene is
-     present but unused.
+     present but unused. **Verified in part**: `TUNE_END_SEQUENCE` (16) is
+     a note-for-note port of N64 sequence 58 and is never played; the DS
+     plays the new `TUNE_WIZPIGCRASH` at that point. That N64 sequence 58
+     belonged to this cutscene is inferred from its name.
    - Some sequences (notably Darkmoon Caverns) contain notes for
      instruments/samples that are missing from the bank, so they are
      silent; several are percussion parts from the N64 arrangement.
+     **Verified**: 1,971 note events in 33 sequences; Darkmoon Caverns
+     loses two percussion tracks, one of which matches the N64 sequence
+     (see `docs/unused.md`).
 5. **Level geometry**: two blue triangles placed outside the bounds of
-   Walrus Cove.
+   Walrus Cove. **Verified**: segments 16 and 21 of world `0x0320`.
 6. **Crash handler**: the game has an on-screen crash/exception screen.
    Around ROM offset `0x149388` (USA) there is a block of GameSpy/DWC
    debug strings and the allocator failure messages
    ("Alloc Failed (ID %d)", "Why: Heap Corruption!", "Why: Ran out of
-   memory! ...", "Why: Unknown!").
+   memory! ...", "Why: Unknown!"). **Corrected**: retail has only the
+   out-of-memory screen (`Heap_AllocLocked`); a CPU exception just
+   freezes, and the assert text is GameSpy's, debugger-only.
 7. **Text**: a placeholder copyright message exists in the text data.
+   **Verified**: text `0x11F7`, never referenced.
 
 8. **What each scene shows** (observed by forcing scene IDs on a real
    game; complements the level file names in `scenes.md`): `0x09` main
@@ -113,10 +133,16 @@ open lead.
    authoritative.
 9. **Online service**: Nintendo Wi-Fi Connection, and with it the
    game's online modes, shut down on 2014-05-20.
-10. **Early menu button labels** in asset `0x0CCD` (see item 3): Adventure,
-   Adventure 2, Single Player, Single Race, Battle, Token Tussle, Coin
-   Challenge Race, Item Mode, Control Options, Sound Settings,
-   Single-Card Mode, Multi-Card Mode, Share Data, New. The unused emotes
+10. **Early menu buttons** in asset `0x0CCD` (see item 3). **Corrected**:
+   the texture bundle holds no text labels but 22 round 64x64 picture
+   icons (gold ring on red): Wizpig's head, Wizpig's head with a "2",
+   a loudspeaker, Diddy versus Wizpig, the game logo, a spiked green mine
+   and the mine with an arrow, linked cartridges, linked DS consoles, a
+   "NEW" banner, a "?", a D-pad with buttons, a pile of coins, DS
+   consoles linked to one cartridge, a single DS, a chequered flag, two
+   characters with swap arrows, three trophies on stars, a Wi-Fi globe,
+   Taj's lamp, a screen of binary data and a "?" speech bubble. Which
+   menu entry each was meant for is not recorded in the data. The unused emotes
    (item 3) are Drumstick angry, Wizpig sad/angry and Taj sad/laughing
    expressions.
 

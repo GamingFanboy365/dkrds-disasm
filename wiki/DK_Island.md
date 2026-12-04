@@ -86,7 +86,8 @@ For ROM hackers and the curious (USA addresses):
 - **Shop:** table `0x0209A270` items 0-3, price 80 each, misc flags (Progress `+0x508`): Thunder Cove `0x4000`,
   Meandering Mount `0x2000`, Splashdown Pass `0x8000`, Strangled Shrine `0x10000`. `ShopItem_IsAvailable` always
   lists them; descriptions `0x126A`-`0x126D` (Meandering first). Older uppercase labels `0x0B4D` "MEANDERING
-  MOUNT" and `0x0B50` "STRANGLED SHRINE" sit among other unused shop labels.
+  MOUNT" and `0x0B50` "STRANGLED SHRINE" sit among the shop's other uppercase labels, most of which the shop table
+  still uses; these two are not in it.
 - **Track select:** `TrackPicker_BuildList` (ov02 `0x020E5878`) lists a DK track when its misc flag is set. In
   Coin Challenge mode (`0x020D0C05`) the DK tracks also need gold on all 20 BTCs; N64 tracks need a BTC rank of
   bronze or better (text `0x14FD`). The forced vehicle comes from `Track_GetDefaultVehicle` in

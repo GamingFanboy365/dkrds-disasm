@@ -66,7 +66,7 @@ count followed by that many `u16` values:
    full race set; `SFXTESTLEVEL.lev` lists 229. The asset loader
    (`AssetSet_ReadAll`) walks only the first list.
 
-All 148 `.lev` files in USA and EUR parse exactly this way with no
+All 146 `.lev` files in USA and EUR parse exactly this way with no
 trailing bytes. Example: `LEVEL_TEXT_MENU.lev` = `01 00 0a 03 00 00`
 (one asset, 0x030A; no objects).
 
@@ -106,7 +106,8 @@ hardware debugger (`mov r8, r8; mov r8, r8; bkpt #0`), then formats
 loose files and breaks again -- a developer report of how much memory the
 level would need. So during development every asset also existed as a
 loose file named by its decimal ID; `game/2264.bin` and `game/2265.bin`
-are the two that remained in the shipped filesystem.
+are the two that remained in the shipped filesystem, because the
+Download Play code opens them by path (see "`game/2264.bin`" below).
 
 Separately, the scene's deps object collects IDs with
 `AssetDeps_Add(deps, id, list)` -- list 0 asset IDs, list 1 sound-effect
@@ -1568,7 +1569,7 @@ no fields beyond the header.
 | `0xCE` | 28 | 20 | Balloon Touch Challenge gate (`BalloonChallengeScene_SetupLevel`) | `+0x14` angle; `+0x18` fx32 width (end points at +/- width/2) |
 | `0xE6` | 32 | 18 | `ElectricHazard` | `+0x14` yaw; `+0x18` fx32 scale; `+0x1C` flag |
 | `0x59` | 40 | 15 | `AmbientSoundEmitter` (`AmbientSoundEmitter_Init` `0x02026384`, `_Update` `0x02026428`) | `+0x14` sound-effect ID (object `+0x58`, passed to `Sound_PlaySEEx`; 60-70); `+0x18` fx32 radius (squared into `+0x50`, falloff `+0x54`, `Sound_AttenuateByDistance`); `+0x1C` random wait: while idle the sound starts with chance 1/N per update (object `+0x5C`; 0 = at once; 150, 90, 200 or 0); `+0x20` pitch spread: a random pitch offset in -N..N-1 (object `+0x5A`; 600, 800, 200 or 0); `+0x24` continuous flag (object `+0x5E`): 1 = restart whenever it stops, no wait, the volume follows the distance and the sound is stopped when too faint (5 records, all with `+0x1C` = `+0x20` = 0) |
-| `0x69` | 24 | 8 | Token Tussle team base (`TokenTussleScene_CollectBases`); its index is the `+0x14` of the linked `0xC1` | `+0x14` fx32 radius of the base (3.1 in Whale Bay's list `0x0312`, 3.5 in `0x031B`): `TokenTussleScene_StatePlay` and `BattleEgg_StateFall` compare its square with the XZ distance from the base position |
+| `0x69` | 24 | 8 | Token Tussle team base (`TokenTussleScene_CollectBases`); its index is the `+0x14` of the linked `0xC1` | `+0x14` fx32 radius of the base (3.1 in Fire Mountain's list `0x0312`, `battle_fire_mountain`; 3.5 in Smokey Castle's `0x031B`): `TokenTussleScene_StatePlay` and `BattleEgg_StateFall` compare its square with the XZ distance from the base position |
 
 Hub doors (`0x29`, `0x62`, `0x63`, `0xAE`, `0xCF`-`0xD4`, `0xD6`, `0xD7`,
 all `HubDoor`, ov01; `HubDoor_Init` `0x020E3DF4`). Every type has `+0x14`
@@ -1681,10 +1682,15 @@ bitmap (512 bytes = a 4x4 grid of 8x8 tiles at 4 bits per pixel, tiles
 in row order, low nibble = left pixel) and `2265.bin` its 16-colour
 BGR555 palette (32 bytes, colour 0 transparent). Decoded, it is a Diddy
 Kong head on a blue background -- a different icon from the cartridge's
-own banner icon (which shows Wizpig). The same data is stored as assets
-`0x08D8`/`0x08D9`, listed only by the unreachable `LEVEL_DL_MINIGAMES`
-manifest, so it was most likely the icon for a Download Play program
-(e.g. the download-play minigames).
+own banner icon (which shows Wizpig). The files are **live**: they are the
+icon of the game's Download Play program. The `MBGameRegistry` at
+`0x02093630` (ARM9) names `/game/2264.bin` (`+0x0C`, icon bitmap) and
+`/game/2265.bin` (`+0x10`, palette), with GGID `0x00400274` at `+0x14`;
+`DlPlaySession_Update` (`0x0200B254`) fills in the title and description
+(`Text_Get(0x910)`, `0x911`) and passes it to `MBP_RegistFile`, so a DS
+that downloads the game sees the Diddy icon. Only the asset copies
+`0x08D8`/`0x08D9`, listed by the unreachable `LEVEL_DL_MINIGAMES`
+manifest alone, are unused.
 
 ## `dwc/utility.bin` -- Nintendo library data -- documented
 

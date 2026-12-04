@@ -689,8 +689,14 @@ Notes on the effects:
   table (`0x020FF5DC`, the multiplayer world list used when the mode at
   `0x020D1A00` is 2), and `LEVEL_FE_MP_TRACK_SELECT.lev` loads it.
   `MpTrackPage_Update` plays the `+0x0E` line of the highlighted entry.
-  That entry's scene ID (`+0x14`) is 0, which is no scene, so whether it
-  can actually be highlighted was not checked (tentative).
+  This list is the trophy-race (cup) list: the other five entries carry
+  the hub scenes `0x79`-`0x7D`, and the sixth carries scene 0, which
+  `TrophyRace_CupFromHub` (`0x02046B4C`) maps to **cup 5**, whose tracks
+  (`0x02099878`) are the DK Island scenes `0xC0`-`0xC3`. The entry is
+  selectable: `TrackPicker_BuildList` (mode 2) unlocks it through its
+  `+0x28` value `0x14` with `Progress_IsWorldUnlocked(5)`. So the line
+  names the DK Island trophy cup; the hub announcer switch never says it
+  only because DK Island has no hub.
 - Character **screams** are loadable only for Diddy (`SE_DiddyScream`,
   only in `LEVEL_FE_WISHES.lev`) and even that one is never played: no
   table or constant passes it (the voice table `0x020981E8` holds only the
@@ -762,9 +768,12 @@ effect:
 
 - samples **`102`, `263`, `274`** belong to `BANK_SE` instruments 11, 1 and
   0, which no effect selects with a program change (instruments 3 and 4,
-  a PSG and a noise instrument, are also never selected). Tentative only in
-  one respect: a track that plays notes before any program change would
-  use program 0.
+  a PSG and a noise instrument, are also never selected), and a static
+  walk of all 291 effect sequences finds no note played before the first
+  program change (which would use program 0). 263 (44,100 Hz) and 274
+  (32,000 Hz) are voice-like clips, unlike every other voice sample
+  (11,025 Hz); 102 sits between `SE_gen_but_01`'s and `SE_gen_but_03`'s
+  samples and is evidently the removed `SE_gen_but_02` (see `unused.md`).
 - **39 samples are used only by never-loaded effects**: `23`, `24`, `32`,
   `33`, `37`, `38`, `39`, `44`, `51`, `66`, `68`, `76`, `80`, `88`, `89`,
   `107`, `119`, `130`, `133`, `135`, `143`, `152`, `158`, `160`, `167`,

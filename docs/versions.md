@@ -26,6 +26,29 @@ Every version rebuilds byte-for-byte (see README for the current state).
   (built 2006-10-19 22:54), `WiFi 1.3.20100.0610230334` (2006-10-23),
   Ubiquitous CPS/SSL, Nintendo BACKUP.
 - Banner title in every language: "DIDDY KONG RACING(TM) / NINTENDO/RARE".
+- Level changes in EUR (world geometry `0x9A` and placement lists
+  compared asset by asset):
+  - **Walrus Cove** (world `0x0320`): 19 vertices of untextured,
+    undrawn wall faces in segments 3, 6, 8 and 9 are raised from y
+    446-655 to 712-735 -- higher invisible walls.
+  - **Snowball Valley** (`0x021D`): segment 10 has its vertices reordered
+    and two of them moved.
+  - **Thunder Cove** (`0x0E0A`): segment 2 is rebuilt (378 -> 409
+    faces, 250 -> 261 vertices; 231,922 -> 232,762 bytes).
+  - **Hubs**: the texture bundles of the five world hubs differ (Dino
+    Domain textures 8, 15, 16, 22; Snowflake Mountain 13, 16, 17, 28;
+    Sherbet Island 19, 20, 24, 28, 29, 31, 33, 34; Dragon Forest 17
+    textures; Future Fun Land 19). In the Dino Domain hub list (`0x00ED`)
+    two hub doors (records 5 and 7, types `0xCF` and `0x63`) are moved
+    and the Trophy Race entrance (record 6) gets a new `+0x14` value.
+  - **Windmill Plains** (`0x020B`): two track items (records 5 and 8)
+    are lowered by about 0.9 units.
+  - **Boulder Canyon** (`0x020E`): the records are reordered, the wave
+    simulation is moved, and eleven AI path nodes are moved or given
+    hovercraft speed caps (`+0x21`: 150, 100 or 50 instead of 255 =
+    none).
+  - **Wizpig 2** (`0x02F8`): one weapon balloon (record 23) is moved from
+    y = 100 down to y = -6.3, near the level of the other balloons.
 
 ## Download Station demo ("Video")
 

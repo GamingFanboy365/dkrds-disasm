@@ -64,7 +64,7 @@ to the sign after defeating Wizpig. Who knows where you will end up!" That trip 
 ## Technical details
 For ROM hackers and the curious:
 
-- **Grades:** Progress `+0x00`, one nibble per world (0 Dino Domain, 1 Snowflake Mountain, 2 Sherbet Island, 3 Dragon
+- **Grades:** Progress `+0x00`, one nibble per world (0 Dino Domain, 1 Sherbet Island, 2 Snowflake Mountain, 3 Dragon
   Forest, 4 Future Fun Land): `8` gold, `4` silver, `2` bronze, `1` finished. `ResultsScene_UpdateTrophyProgress`
   writes the grade with `Progress_SetNibble00` only when it is better. Texts `0x0F13`-`0x0F16`.
 - **Cups:** table `0x02099878`, six cups of four tracks; cup 5 (DK Island) is used when no world hub is selected.

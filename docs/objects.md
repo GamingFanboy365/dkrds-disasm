@@ -88,13 +88,13 @@ Every class the factory constructs now has a descriptive name (the placeholder `
 | `0x04B`-`0x04D` | ov01 | `Cushion` | **unused** blue/purple/red cushions pushed by racers (`SE_pillow_hit`); probably cut from Taj's tent |
 | `0x04E`-`0x050` | ov01 | `TentVase` | vases in Taj's tent that wobble when hit (`SE_vase_smash`) |
 | `0x051` | ov00 | `Monorail` | Star City two-car monorail train; started by an `ActivationZone`, Doppler-panned loop sound |
-| `0x052`+`0x055` | ov00 | `HangingBell` | hanging bell / chain that swings when hit (`SE_bell` / `SE_chain_hit`; Haunted Woods, Boulder Canyon); the Boulder Canyon bell lowers the `Drawbridge` |
+| `0x052`+`0x055` | ov00 | `HangingBell` | hanging bell / chain that swings when hit (`SE_bell` / `SE_chain_hit`; Haunted Woods, Boulder Canyon); the Boulder Canyon bell raises the `Drawbridge` |
 | `0x056` | ov00 | `TouchBalloon` | Balloon Touch Challenge balloon (50, popped by touch) |
 | `0x057` | ARM9 | `LaserSpaceship` | spaceship flying a path and firing `LaserBolt`s (`SE_laser_shot_02`; Space Dust Alley, Wizpig 2) |
 | `0x058` / `0x105` | ov00 | `TouchBanana` / `BananaSack` | Balloon Touch Challenge banana dragged with the stylus (`SE_banana`) / its golden-sack drop target |
 | `0x059` | ARM9 | `AmbientSoundEmitter` | invisible: plays a placed sound effect at random intervals, attenuated by distance |
 | `0x05A` | ov01 | `TorchSmoke` | smoke rising from a flame that was blown out |
-| `0x05B` | ov01 | `BlowOutTorch` | Taj target-challenge flame that you blow out with the microphone (`SE_flame_out`) |
+| `0x05B` | ov01 | `BlowOutTorch` | Taj target-challenge flame that you blow out with the microphone (`SE_flame_out`); the factory builds it only in hubs (`Scene_IsHub`), so the torches placed in Fossil Canyon, Treasure Caves and Strangled Shrine become plain `BillboardProp`s |
 | `0x05C` | ARM9 | `EliminationFlare` | flash (`SE_lava_flare`) where a battle racer with no lives left disappears |
 | `0x05D` | ov01 | `TajFinishLine` | finish-line plane of a Taj challenge race |
 | `0x05E` | ov01 | `TajRival` | Taj on his flying carpet, the rival in his race and pickup challenges (follows paths 0x32-0x34) |
@@ -134,7 +134,7 @@ Every class the factory constructs now has a descriptive name (the placeholder `
 | `0x0D5` | ov01 | `WizpigHeadStatue` | hub Wizpig head that gains colour with each completed world |
 | `0x0D8` | ARM9 | `FloatingLog` | floating log that spins when driven on (water tracks) |
 | `0x0D9` | ov00 | `PlayerPortraitBoard` | framed portrait of each player's character marking their base (battle arenas) |
-| `0x0DA` | ov00 | `Drawbridge` | Boulder Canyon drawbridge (`SE_db_wind_up`), raised by the bell |
+| `0x0DA` | ov00 | `Drawbridge` | Boulder Canyon drawbridge (`SE_db_wind_up`), raised by the bell: the model lies flat at rest, `Drawbridge_Activate` turns it up, and 60 frames after it is fully up `Drawbridge_Deactivate` lets it back down |
 | `0x0DB` | ov03 | `ElectricZone` | invisible electric shock zone (`SE_elec_arc`; Wizpig 2) |
 | `0x0DE` | ov03 | `WizpigBoss` | Wizpig (on foot) |
 | `0x0DF` / `0x15B` | ov03 | `WizpigRocketBoss` / `RocketExhaust` | Wizpig's rocket race / its exhaust jet |

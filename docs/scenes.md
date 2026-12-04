@@ -66,19 +66,30 @@ The rest depends on the class. Observed so far:
   `0x3D`-`0x50` share the first six words and differ at `+0x18`/`+0x1C`
   (`0x15`: `0x10C8000B 0x13BD13BE`; `0x3D`: `0x0000000B 0`), i.e. the same
   track in two modes.
-- **Balloon Touch Challenge (ov00)**: `+0x24` points to the *reverse*
-  variant's level name (`btc_ancient_lake` -> `reverse_btc_ancient_lake.lev`).
+- **Balloon Touch Challenge (ov00)**: 0x20 bytes. `+0x08` the main music
+  sequence, `+0x0C` u16 world geometry asset and `+0x0E` u16 sky-dome
+  model (both passed to `LevelWorld_Ctor`), `+0x10` the placement list
+  (`0x01DB` for Ancient Lake), `+0x14` fog settings (`Fog_Apply`, 0 =
+  none), `+0x18` two u16 values that rise by world,
+  `+0x1C`/`+0x1E` the FINISH / REPLAY sequences. The definitions sit next
+  to each other in memory, so `+0x24` of one is just the level-name field
+  of the next (for Ancient Lake that happens to be
+  `reverse_btc_ancient_lake.lev`); the forward and reverse challenges are
+  linked only through the track table (column `+0x10`, below).
 - **Scene `0x01`** has no level: a boot/root scene with a callback at
   `0x02047E31`.
 
 ## Unused scene IDs and missing files
 
 - IDs `0x00`, `0x02`-`0x08`, `0x0F`, `0x10` and `0x8F` are not defined
-  (switching to them finds no scene).
+  (switching to them finds no scene). `Game_GetBootScene` (`0x0203ED40`)
+  still returns `0x07` when the word at `0x027FFC20` is non-zero (it
+  otherwise boots into `0x0A` as a Download Play child or `0xCC`, the
+  ESRB screen); the game never sets that word.
 - **Scenes `0x65`-`0x78` are fully defined "reverse" Balloon Touch
   Challenges for all 20 N64 tracks, but none of their
-  `reverse_btc_*.lev` manifests exist** in `game/`. Each forward challenge
-  record even links to its reverse counterpart. The mode was cut and its
+  `reverse_btc_*.lev` manifests exist** in `game/`. The track table even
+  has a column for them. The mode was cut and its
   level files were dropped, while the code and scene definitions shipped
   in both USA and EUR.
 - No scene uses these level files: `ALL_TRACKS_1`, `ALL_TRACKS_2`,
