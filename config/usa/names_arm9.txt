@@ -3611,3 +3611,58 @@
 0x0203cf64 Racer_GetCharacterAssetsForVehicle  # (vehicle 0/1/2) -> 0x0208CC2C/0x0208CB5C/0x0208CCFC: 16 bytes per character, s16 asset ids (model first)
 0x0203cf8c Racer_GetTrackSpeedScale  # factor (0xC7B-0x1333) by vehicle 0x027E0BD0 and scene (0x15-0x28, 0xC0-0xC3); higher set online/Adventure 2
 0x0203d4dc Racer_GetAiSpeedForRank  # (n 0-8): base (0x6200/0x5200/0x5E00 by vehicle) * Racer_GetTrackSpeedScale - (0xE00/0xB00) * n/8; for vfunc 0x40
+0x01ff84d0 World_TestSegmentBit  # (world, u32 mask[], i): bit i of the mask array; 1 when i >= segment count; from World_IsBoundsVisible
+0x01ff84fc Face_ContainsPoint2D  # (face, verts, point): 3 edge cross products on the plane picked by w2 bits 30-31, winding by w0 bit 0
+0x01ff8600 Face_OverlapsBox  # (face, verts, box min/max): min/max of the 3 vertices (<<6) against the box on x, y, z
+0x01ff868c Face_IntersectsSphere  # (face, verts, centre, radius): plane distance (s16 normal +2), projected point in face or edge dist^2 <= r^2
+0x01ff8838 Face_SweepSphere  # (face, verts, sweep, fx64 *t): bisects t (max 16 steps) for first sphere contact; sweep +0x24 radius
+0x01ff8acc Face_IntersectRay  # (face, verts, ray, fx64 *t): normal dot delta < 0, start/end either side, hardware divide, point in face
+0x01ff8be0 Segment_Raycast  # (segment, ray, result): ranges passing result's filter + occupancy mask, Face_IntersectRay, inserts hits
+0x01ff8d9c Segment_SweepSphere  # (segment, sweep, result): same walk as the raycast with Face_SweepSphere
+0x01ff8f50 CollisionResult_RetestRay  # (ray, result): re-tests the faces cached in result against the new ray; 1 if all still hit in order
+0x01ff9098 World_Raycast  # (world, ray, result): retest cached hits, else segments along the ray (max 0x20) -> Segment_Raycast; hit count
+0x01ff9144 World_RaycastDual  # (world, ray, resA, resB, maskA, maskB): one segment walk, two results filtered by segment word 0; hovercraft
+0x01ff928c Collision_FilterAcceptAll  # returns 1; default range-flags filter stored by CollisionResult_Init
+0x01ff9294 World_RaycastBetween  # (world, from, to, result): builds the ray (start, end, delta) and calls World_Raycast
+0x01ff92fc World_ProbeGround  # (world, pos, outPoint, outNormal, outFlags, result): ray 10.0 down; point + normal*8; from Trap_ProbeGround
+0x01ff9430 World_IsLineClear  # (world, a, b): tail call of World_IsLineClearFiltered with no filter
+0x01ff9440 World_IsLineClearFiltered  # (world, a, b, filter): 1-hit result, raycast a->b, returns hit count == 0
+0x01ff94cc World_CollectFacesInSphere  # (world, centre, radius, result, boxOnly): (face, segment) pairs up to result capacity
+0x01ff9718 World_SweepSphere  # (world, sweep, result): up to 8 segments around the swept sphere -> Segment_SweepSphere; hit count
+0x01ff97ac World_SweepSphereBetween  # (world, from, to, radius, result): builds the sweep and calls World_SweepSphere
+0x01ff9810 Segment_RayToLocal  # (segment, ray, out): start and end minus segment origin (+0x24), delta copied
+0x01ff988c Segment_SweepToLocal  # same as Segment_RayToLocal plus the radius word (+0x24)
+0x01ff9910 Segment_GetRayOccupancyMask  # (segment, localRay, outBox): min/max box of start/end -> y | z<<8 | x<<16 cell masks
+0x01ff998c Segment_GetSweepOccupancyMask  # same with the box grown by the sweep radius on every side
+0x01ff9a6c Segment_GetFaceOccupancyMask  # (segment, face, verts): min/max of the 3 vertices (<<6) -> cell masks; called from overlay 0
+0x01ff9bac CollisionResult_GetRangeFlags  # OR of the face-range flags (entry +0x30) of all hits
+0x01ff9bec CollisionResult_GetTextureFlags  # (world, result): OR of the u16 table entry (world +8 table) of each hit face's texture
+0x01ff9c54 CollisionResult_Insert  # (result, face, fx64 t, segment, rangeFlags, mask): keeps 0x38-byte hits sorted by t; returns entry
+0x01ff9dc0 CollisionResult_Init  # (result, capacity, filter): +0 filter (default accept all), +4 capacity, +6 count 0
+0x01ff9de0 SegmentList_AddUnique  # (list, segment, index): +0 capacity, +4 count, 8-byte entries; skips a segment already listed
+0x01ff9e18 Segment_OverlapsRectXZ  # (segment, x0, x1, z0, z1) against the box at +0x3C/+0x44 with sizes +0x48/+0x50
+0x01ff9e60 Segment_GetRectCornersInside  # (segment, x0, x1, z0, z1): 0 if no overlap, else bit per rect corner inside the box
+0x01ff9ed0 World_FindBoxCornerSegments  # (world, box, s16 out[4]): segment index under each XZ corner of the box, -1 if none; Object_GetSegments
+0x01ff9fdc World_FindSegmentsAtPoint  # (world, x, z, list): walks the split tree at data +0x20 to a leaf, adds leaf segments containing x,z
+0x01ffa0b8 World_FindSegmentsAlongLine  # (world, a, b, list): point lookup if a,b share x,z else the recursive tree walk; returns count
+0x01ffa128 World_FindSegmentsInTree  # (node, world, a, b, list): recursive split-tree walk for the a-b span; leaf segments by XZ rect
+0x01ffa2d0 SegmentBounds_Draw  # vtable 0x020932BC slot 0: builds the segment's display list once (Segment_Draw, id +0x24), queues it
+0x01ffa318 SegmentBounds_GetWaveHeight  # vtable 0x020932BC slot 4: returns 0; the subclass override samples its water patches
+0x01ffa31c SegmentBounds_GetSegments  # vtable slot 1 (both classes): *out = this+0x28 (own segment index), count 1
+0x01ffa324 WaterPatch_FadeHeights  # (offset, s16 heights, w, d): scales heights down by squared distance (full < 9.0, zero >= 49.0), step 1.2
+0x01ffa424 WaterPatch_BuildColumnStrips  # (heights, w, d, strips): per column, (index, height) points dropping ones flat with neighbours
+0x01ffa53c WaterPatch_BuildRowStrips  # same per row; strips are 0x90 bytes: u8 count, u8 line, s16 next, 4-byte points
+0x01ffa63c WaterPatch_GetDetailMode  # (patch, pos): 0 if pos is over 7.0 outside the patch rect (cells 1.2), else 2 if x-dominant, 1
+0x01ffa748 WaterPatch_Draw  # (patch, camPos, .., geom buffer): far = one textured quad, near = height grid from the wave sim as strips
+0x01ffb0cc Object_GetRotationXYZ  # (obj, &x, &y, &z) from +0x38
+0x01ffb0e0 Object_GetYawToPoint  # (obj, point): yaw of (pos - point) via Math_Atan2 helper func_01ffbe28; used by Obj073 states
+0x01ffb1bc Math_LerpSinQuarter  # (a, b, t): Math_Lerp with t replaced by sin(t * 90 deg) from the table 0x0208DE00 (ease out)
+0x01ffb1e4 Math_LerpSinHalf  # (a, b, t): Math_Lerp with t replaced by sin(t * 180 deg): a -> b -> a
+0x01ffb2d0 Math_ModFast  # (x, n): x & (n-1) when n is a power of two, else hardware remainder
+0x01ffb32c Math_IsPowerOfTwo  # clz test: x == 0x80000000 >> clz(x)
+0x01ffb344 Math_BinarySearchU16  # (u16 array, count, key): index or -2; from AssetSet_Find, AssetArchive_Read
+0x01ffb38c Mtx33_Scale  # (src, dst, fx): 9 words each * fx >> 12
+0x01ffb450 Mtx33_FromRotation  # (out, rot xyz): 3 Math_SinCos, writes the 3x3 rotation matrix
+0x01ffb53c Mtx_GetScaledAxisX  # (fx, mtx, out): row 0 * fx
+0x01ffb594 Mtx_GetScaledAxisY  # (fx, mtx, out): row 1 (+0xC) * fx
+0x01ffb5ec Mtx_AddScaledAxisY  # (fx, mtx, v, out): v + row 1 (+0xC) * fx
