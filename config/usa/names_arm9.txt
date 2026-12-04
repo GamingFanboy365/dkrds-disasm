@@ -3521,3 +3521,39 @@
 0x02036eec Racer_StartFloatUp  # (racer, frames): +0x840 = frames, +0x844 = y + 2.5, +0x7E5 near-ground flag, boost timer cut to 1
 0x02036fac Racer_StartMagnet  # (racer, seek, b, range): +0x668 seek timer, +0x664 = b, +0x68C, state +0x670 = 1, target +0x674 = -1; probably magnet
 0x02036fe8 Racer_StartMagnetLink  # (racer, b, range, otherId): +0x664 = b, state +0x670 = 3, target +0x674 = otherId; from func_02037510 (kind 7)
+0x02037024 Racer_AddAura  # (type): free slot of 3 at +0x26C, spawns Obj14A (types 1-4 shield, 5-7 magnet); returns slot or -1
+0x020370ac Racer_FadeOutAura  # (slot 0-2): puts the slot's Obj14A in its fade-out state (state field 2)
+0x020370cc Racer_UpdateAuras  # 3 slots: follow racer; type 4 blinks bounds flag 0x10 (+0x654/+0x655); destroys finished ones
+0x020371ac Racer_UpdateMagnet  # state +0x670 (0-4): finds racer ahead, net packet 0x17, pulls by +0x678 along +0x67C
+0x02037510 Racer_StartMagnetPull  # (target id, aura type): +0x674 target, state 3, aura on target (slot +0x660), rumble
+0x0203756c AINodeType_IsLaneRedirect  # (node type): true for 2-5; Racer_AIPickNextNode then takes node id lo+type-2
+0x02037590 Racer_AIFindNearestNode  # (path, lo, hi): node with the current node's id, else nearest in XZ with id in [lo,hi]
+0x02037634 Racer_AIPickNextNode  # (path, lo, hi, flag): next node for +0x1DC: random type-1 node in range or best aligned
+0x02037784 Racer_UpdateAI  # control mode +0x180: 3 follows path nodes, respawns if stuck, steers (vfunc 0x34); 4/5/6 fixed inputs
+0x02037a14 Racer_AIDecideWeaponUse  # dispatch on balloon colour +0x7FC (1-5) to the five AI weapon routines
+0x02037a94 Racer_AIDecideFireMissile  # colour 1: timer +0x200; racer in range inside forward cone -> fire flag +0x177
+0x02037d58 Racer_AIDecideUseBoost  # colour 2: random by count +0x7F8; no magnet/boost active, facing next node -> +0x177
+0x02037ed8 Racer_AIRandomDelay  # (a, b, c, d): lerp(a,b,skill +0x8A8) + rand(lerp(c,d,skill)), racer's own RNG at +0x1AC
+0x02037f58 Racer_AIDecideDropTrap  # colour 3: racer close behind, heading the same way and toward us -> fire flag +0x177
+0x02038204 Racer_AIDecideUseShield  # colour 4: any racer within range, random chance by closeness -> fire flag +0x177
+0x02038488 Racer_AIDecideUseMagnet  # colour 5: range by count +0x7F8; racer inside forward cone -> fire flag +0x177
+0x020388c4 Racer_UpdateFloatUp  # timer +0x840 (hit flag 0x20, BubbleTrap): rises to height +0x844 unless ceiling, damps velocity
+0x02038a1c Racer_UpdateTrack12Segment11  # global 0x020D0C18 == 0x12: +0xC2 = (segment +0x8A == 0x11), then clears +0x580
+0x02038a4c Racer_UpdateTrackLaunchers  # 0x020D0C18 0x11 (segments 0x2D, 0x32) or 5 (8): fixed-heading launch, SE_zipper_big, boost 13
+0x02038c7c Racer_ProcessItemInputs  # flags +0x177 -> vfunc 0xF8 (use weapon); not in hubs: +0x178 func_02035e74, +0x179 func_02036370
+0x02038cec Racer_UpdateDragObjectEffect  # object +0xD0: delay +0xE8, vfunc 0x38 (car: drag from +0xD4), Obj116 particles at it
+0x02038ebc Racer_UpdateBoost  # timer +0x80C minus def rate; flame obj +0x240; speed +0x820 lerps to def value; end: vfunc 0x5C(8)
+0x02038fd4 Racer_ProcessHitFlags  # flags +0x284: 0xE/0x40 spin, 0x10 slip, 0x20 float up, 1 zipper boost; shield blocks hits
+0x020393c0 Racer_UpdateSquash  # timer +0xAC: scale from tables 0x0208CAC4.., flat until 60, SE_un_squash, normal at 70
+0x0203946c Racer_UpdateBattleElimination  # scenes 0x81/0x82: 60 frames after lives ran out (+0x224) spawns Obj05C, hides racer
+0x020394f4 Racer_CheckFallOffTrack  # below collision floor - 5.0: respawn; Wish Race: no ground for 18 frames (+0x582): respawn
+0x020395f8 Racer_Squash  # starts or extends squash timer +0xAC; SE_squash, rumble if local; from Racer_Vfunc14
+0x020396a4 Racer_SnapCollidersToPosition  # colliders +0x4E4 and +0x4A0 (current and previous) and +0x5A4/+0x5B0 = position
+0x02039720 Racer_ClearAngles  # zeroes +0x164, +0x168, +0x16C (+0x164 is the heading)
+0x02039734 Racer_Teleport  # (x, y, z, yaw): position, colliders, heading +0x164/+0x3C, camera reset, vfuncs 0x44/0x54/0x8C
+0x020397c0 Racer_TeleportOntoTrack  # (x, y, z, yaw, dy): if no floor height at the point, ray casts for ground; Racer_Teleport
+0x02039dd0 Racer_DropCarriedOnHit  # local: battle 0x83 / Token Tussle lose item of +0x214 (HUD 0x18); battle 0x80 drops +0x208
+0x02039f28 Racer_PlaceField214ItemAhead  # (arg): point ahead by [+0x214]->0x14 * 0.5, y + 0.5, passed to the +0x214 object (ov00)
+0x02039f7c Racer_LoseBattleLife  # (force): scenes 0x81/0x82, 60-frame cooldown: lives +0x220 - 1, packet 0x1E, HUD; 0: auras off
+0x0203a0d8 Racer_PlayChainHitSE  # SE_chain_hit unless still playing (handle +0x21C); positional for non-local racers
+0x0203a1b4 Racer_UpdateSurfaceEffect  # (slot, kind 1-3, vecs): grounded (+0x583) and surface bit in +0x588: spawns/updates Obj118
