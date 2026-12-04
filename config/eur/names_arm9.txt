@@ -562,7 +562,7 @@
 0x0204140c Track_HasScene
 # propagated from usa arm9 by fingerprint
 0x0200ca58 LinkMessage_Init
-0x0200cacc LinkManager_Enqueue
+0x0200cacc LinkQueue_Add
 0x0200cf60 LinkManager_Ctor
 0x0200d460 LinkManager_SetHandler
 0x0200d488 LinkManager_ClearHandler
@@ -2954,7 +2954,7 @@
 # propagated from usa arm9 by fingerprint
 0x0200a6ec WifiSession_Callback1
 0x0200b06c WifiSession_Callback2
-0x0200c284 NetSession_Callback1
+0x0200c284 NetSession_OnSetGameInfo
 0x0200d620 LinkManager_Callback1
 0x0200d6d0 LinkManager_Callback2
 0x0200d780 LinkManager_Callback3
@@ -3030,7 +3030,7 @@
 0x0205e9e8 Obj047_Callback1
 0x0205ea1c Obj0E0_Callback1
 0x02001f84 MpHostPage_Callback1
-0x0200be24 NetSession_Callback2
+0x0200be24 NetSession_GetLinkLevel
 0x020245c0 thunk_Obj044_Callback1
 0x02050dbc Obj0EC_State4
 0x02050e94 Obj0EC_State7

@@ -568,7 +568,7 @@
 0x0200cfb0 LinkManager_Ctor
 0x0200d2ec LinkManager_Send       # (link, data, size, destination mask; 0xFFFF = everyone) -> -1 when not connected
 0x0200caa8 LinkMessage_Init       # (msg, data, size, destination mask, sequence)
-0x0200cb1c LinkManager_Enqueue    # outgoing queue at +0x21C4 (up to 0xC4 messages)
+0x0200cb1c LinkQueue_Add    # outgoing queue at +0x21C4 (up to 0xC4 messages)
 0x0200d4b4 LinkManager_SetHandler # (link, message type, callback, context): table at +0x4380, 8 bytes per type
 0x0200d4dc LinkManager_ClearHandler # (link, message type, callback)
 0x02009428 Net_GetConnectedMask   # session slot 0x24: bitmap of connected players (used as LinkManager_Send destination masks)
@@ -2973,7 +2973,7 @@
 0x02002004 MpHostPage_Callback2
 0x0200a740 WifiSession_Callback1
 0x0200b0c0 WifiSession_Callback2
-0x0200c2cc NetSession_Callback1
+0x0200c2cc NetSession_OnSetGameInfo
 0x0200d674 LinkManager_Callback1
 0x0200d724 LinkManager_Callback2
 0x0200d7d4 LinkManager_Callback3
@@ -3060,7 +3060,7 @@
 0x0205d6fc Obj047_Callback1
 0x0205d730 Obj0E0_Callback1
 # thunks and address-taken handlers (tools/classnames.py)
-0x0200be6c NetSession_Callback2
+0x0200be6c NetSession_GetLinkLevel
 0x020153ec thunk_TextSprite_Callback1
 0x02024294 thunk_Obj044_Callback1
 0x020500c0 Obj0EC_State7
@@ -4370,3 +4370,83 @@
 # thunks and address-taken handlers (tools/classnames.py)
 0x02056550 HudPosition_Callback1
 #
+0x0200b9d0 NetSession_GetType  # vtable 0x0209375C slot 0x00: returns 1 (WifiSession 4, MBP session 0x0200b114 2)
+0x0200b9d4 NetSession_Shutdown  # slot 0x04: SetState(10) = WM_PowerOff/WM_Disable/WM_Finish sequence
+0x0200b9e0 NetSession_StartHost  # slot 0x4C: StartHostOnChannel(info, -1) (channel picked by measurement)
+0x0200b9f0 NetSession_StartHostOnChannel  # (info, channel): user game info to 0x020A2D20, port cb; -1 -> state 5 then 6
+0x0200ba88 NetSession_Connect  # slot 0x60: (this, bssDesc) copies the parent's WMBssDesc to 0x020A2B60, state 7
+0x0200bb20 NetSession_StartMeasureChannel  # state 5 (WM_MeasureChannel), next state 2 (idle)
+0x0200bb30 NetSession_StartScan  # (filter cb) stored at 0x020A2D68, state 4 (WM_StartScan); MpJoinPage/DataShare
+0x0200bb44 NetSession_GetFoundParentCount  # slot 0x54: 0x020A2C20, parents found by the scan
+0x0200bb50 NetSession_GetFoundParent  # slot 0x58: (this, i) -> 0x020A2240 + 0xC0*i (scanned WMBssDesc)
+0x0200bcbc NetSession_GetChannel  # 0x020A2C2C: chosen channel (given or least busy measured)
+0x0200bcdc NetSession_IsIdle  # slot 0x14: state 0x020A0CA0 == 2 (WM powered on, nothing running)
+0x0200bcf0 NetSession_IsScanning  # state == 4
+0x0200bd04 NetSession_IsHosting  # slot 0x18: state 6 and substate 0xB (parent MP running)
+0x0200bd1c NetSession_IsChildConnected  # slot 0x1C: state 7 and substate 0xE (child MP running)
+0x0200bd34 NetSession_IsMeasuringChannel  # state == 5
+0x0200bd60 NetSession_Reset  # slot 0x0C: SetState(3) (WM_Reset), clears the connected mask 0x020A2C40
+0x0200bd74 NetSession_CloseEntry  # slot 0x50: WM_SetEntry(cb, FALSE), sets entry-closed byte 0x020A2D5C
+0x0200bda0 NetSession_IsJoinableParent  # slot 0x64: (this, bss) game info attribute&3 == 1 and IsValidParent
+0x0200bdbc NetSession_SetPortCallback  # WM_SetPortCallback(port 14, NetSession_OnPortEvent)
+0x0200bde0 NetSession_Send  # slot 0x3C: (this, destMask, data, size) WMi_SetMPData on port 14; count 0x020A2D60
+0x0200be1c NetSession_OnSendDone  # WMi_SetMPData cb -> send callback 0x020A2D50(dest, data, size, ok)
+0x0200be48 NetSession_SetSendCallback  # slot 0x40: 0x020A2D50
+0x0200be54 NetSession_SetRecvCallback  # slot 0x44: 0x020A2D54
+0x0200be60 NetSession_SetDisconnectCallback  # slot 0x48: 0x020A2D58
+0x0200be74 NetSession_SetDisconnectIsError  # byte 0x020A2D64: reset then calls Error_Communication; RaceSync_Ctor 1 / Dtor 0
+0x0200be80 NetSession_Update  # slot 0x08: state machine 0x020A0CA0 (1 init..10 shutdown, 11 error -> Error_Communication)
+0x0200bfa4 NetSession_UpdateInit  # state 1: WM_Init / WM_Enable / WM_PowerOn (substates 1-3)
+0x0200c024 NetSession_OnEnable  # WM_Enable callback -> substate 3
+0x0200c040 NetSession_OnPowerOn  # WM_PowerOn callback -> state 2
+0x0200c05c NetSession_OnReset  # WM_Reset callback -> state 2
+0x0200c07c NetSession_UpdateMeasureChannel  # state 5: WM_MeasureChannel per allowed channel, then next state (0x020A0CA8)
+0x0200c0e4 NetSession_UpdateHost  # state 6: WM_SetParentParameter (sizes 0x1E0/0x18), WM_StartParent, WM_StartMP
+0x0200c200 NetSession_NextMeasureChannel  # advances 0x020A2C28 to the next allowed channel; 1 when none left
+0x0200c24c NetSession_OnMeasureChannel  # keeps the channel with the lowest CCA busy ratio in 0x020A2C2C/30
+0x0200c294 NetSession_OnSetParentParameter  # -> substate 0xA
+0x0200c2b4 NetSession_OnSetEntry  # WM_SetEntry callback: error check only
+0x0200c2e4 NetSession_OnParentEvent  # WM_StartParent cb: child connected -> Net_SetPlayerName, disconnected -> Net_RemovePlayer
+0x0200c338 NetSession_OnHostStartMP  # parent WM_StartMP callback: MP started -> substate 0xB
+0x0200c374 NetSession_UpdateEndHost  # state 8: WM_EndMP then WM_EndParent
+0x0200c3d0 NetSession_OnHostEndMP  # -> substate 0x10
+0x0200c3f0 NetSession_OnEndParent  # -> state 2
+0x0200c410 NetSession_UpdateScan  # state 4: 20 scans per allowed channel, WM_StartScan each, then WM_EndScan
+0x0200c528 NetSession_SetupNextScanChannel  # WMScanParam 0x020A2B40: next allowed channel, dispersion period, buffer
+0x0200c594 NetSession_AddFoundParent  # keeps the new scan result unless it equals a listed one (slot 0x5C)
+0x0200c5d8 NetSession_IsDifferentParent  # slot 0x5C: (this, a, b) compares 12 bytes from +4 (BSSID..); 1 if different
+0x0200c600 NetSession_OnScan  # WM_StartScan cb: parent found + IsValidParent -> AddFoundParent; 12 found -> state 2
+0x0200c674 NetSession_OnEndScan  # -> state 2
+0x0200c694 NetSession_UpdateJoin  # state 7: WM_StartConnectEx, child WM_StartMP, then sends link message type 1 (local id)
+0x0200c760 NetSession_OnStartConnect  # WM_StartConnectEx cb: errors 1/0xB/0xC -> session Reset; part of body undisassembled
+0x0200c808 NetSession_OnJoinStartMP  # child WM_StartMP callback: MP started -> substate 0xE
+0x0200c850 NetSession_UpdateLeave  # state 9: WM_EndMP then WM_Disconnect
+0x0200c8ac NetSession_OnJoinEndMP  # -> substate 0x11
+0x0200c8cc NetSession_OnDisconnect  # WM_Disconnect callback -> state 2
+0x0200c8ec NetSession_UpdateShutdown  # state 10: WM_PowerOff, WM_Disable, WM_Finish, Net_SetSession(0), state 0
+0x0200c970 NetSession_OnPowerOff  # -> substate 0x13
+0x0200c990 NetSession_OnDisable  # -> substate 0x14
+0x0200c9b0 NetSession_IsValidParent  # (bss) user game info size 0x2C and GGID match, then filter cb 0x020A2D68(userGameInfo)
+0x0200c9e4 NetSession_SetError  # SetState(11); called after every failed WM call
+0x0200c9f0 NetSession_SetState  # 0x020A0CA0 = state, sets changed flag 0x020A0CA4
+0x0200ca04 NetSession_SetNextState  # 0x020A0CA8: state entered after channel measurement
+0x0200ca10 NetSession_SetSubState  # 0x020A0CAC = substate, sets changed flag 0x020A0CB0
+0x0200ca24 NetSession_OnPortEvent  # port 14: recv (0x15) -> recv cb(aid, data, size); disconnect (9) -> disconnect cb(aid)
+0x0200ca70 Link_GetMaxPacketSize  # 0x1C0 when byte 0x027E0B9C set, else host 0x1E0 / child 0x18 (WM MP sizes)
+0x0200ca98 LinkMessage_ClearFlags  # clears +0x23 (packed) and +0x24 (in use)
+0x0200cae4 LinkMessage_SetSequence  # +0x28
+0x0200cae8 LinkQueue_Init  # 0xC4 LinkMessages of 0x2C bytes, count +0x21B0, cursor +0x21B4
+0x0200cbd8 LinkQueue_Remove  # (queue, msg): clears in-use +0x24, count--
+0x0200cbec LinkQueue_FindBySequence  # (queue, seq) -> in-use message with +0x28 == seq, or NULL
+0x0200cc14 LinkQueue_First  # cursor 0 -> first in-use message or NULL
+0x0200cc50 LinkQueue_Next  # cursor+1 -> next in-use message or NULL
+0x0200cc90 LinkPacketPool_Init  # allocates 16 packet buffers of 0x20C (0x200 data, count, flags, dest mask, size, seq ids)
+0x0200ccb8 LinkPacketPool_Free  # frees the buffer from LinkPacketPool_Init
+0x0200cccc LinkPacketPool_FirstSequence  # (pool, data) finds that packet, starts iterating its message seq ids; -1 if none
+0x0200cd2c LinkPacketPool_NextSequence  # next seq id of the iterated packet, -1 at the end
+0x0200cd6c LinkPacketPool_Release  # (pool, data): marks that packet free (+0x202 = 0)
+0x0200cdb4 LinkManager_PackMessage  # (link, msg) appends to a packet with same dest/priority bit and room (<16 msgs); 1 = ok
+0x0200cf0c LinkManager_SendPackets  # session Send (slot 0x3C) for each unsent packet; drops all when neither host nor child
+0x0200d058 LinkManager_Dtor  # clears 0x027E0BBC, LinkManager_ClearHandler types 1/2/3/5/6, frees packet pool
+0x0200d0b4 LinkManager_DispatchReceived  # per frame: received queue -> handler by type (byte0&0x3F); host relays bit-7 msgs
+0x0200d184 LinkManager_UpdateSend  # per frame: packs/retries send queue (retry 20), sends packets, type-5 heartbeat every 10
