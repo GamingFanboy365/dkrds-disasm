@@ -250,7 +250,7 @@ The boss scenes `0x84`-`0x89` use `+0x1C`/`+0x1E` for something else
 | `+0x18` | u16[11] | racer name (UTF-16, `WStr_Copy` from the 0x16-byte player name table `0x020D0EE0`); `"TT"` in all 72 |
 | `+0x2E` | u16 | padding (0) |
 | `+0x30` | u32 | "reject" flag for received ghosts: `DataBrowser_Update` (`0x0204B608`) only looks for a slot (`GhostRecord_PickSaveSlot`) when it is 0 (`GhostRecord_IsField30Zero` `0x020553C4`); a non-zero value takes the "no slot" path and shows text `0x1235` "Time trial ghost not good enough to save!". `GhostRecord_Save` clears it; no code sets it. 0 in all 72 |
-| `+0x34` | u32 | unknown (no writer found); 0 in all 72 |
+| `+0x34` | u32 | never read and never written (checked: `RaceScene_SpawnRacers`, `Racer_StartGhostRecording`, `Racer_FillGhostHeader`, `Racer_SetupGhostPlayback`, `Racer_StartScaledBoost`, `Racer_CopyGhostNameToPlayer`, `RaceScene_SaveResults`, `RaceScene_FinishRemainingRacers`, `GhostRecord_Save`, `GhostRecord_IsField30Zero`, `DataBrowser_Update`, `DataBrowser_ShowEntry`; the save and Data Browser transfer code copies or compares whole records). A player's ghost keeps whatever its fresh `Heap_Alloc` buffer held there. 0 in all 72 |
 | `+0x38` | 0x14 bytes | vehicle look (PlayerInfo `+0x34`, `VehicleLook`): three s16 colour factors (`0x1000` = 1.0), u16 pad, u32 body-part index `+0x08` (`Racer_ApplyVehicleLook`), two u32 `+0x0C`/`+0x10` that are always 0 and unused: `VehicleLook_Reset` zeroes them, whole-look copies carry them along (`Racer_FillGhostHeader`, `LobbySync_FillLocal`, `PreviewVehicle_SetVehicleLook`), and no code sets or interprets them. All 72: `1.0, 1.0, 1.0`, part 0, zeros |
 | `+0x4C` | 0x4B0 bytes | input stream (below), zero-padded |
 
@@ -369,8 +369,8 @@ asset IDs. No scene definition names them.
 
 | offset | type | meaning |
 |---|---|---|
-| `+0x00` | u32 | unknown, 2,145-3,469. It is **not** the stream length or twice it, and does not follow from the decoded length at any fixed rate (ratio 0.74-1.6). As 1/60 s it would be 35.8-57.8 s, perhaps a lap time, but that is not checked |
-| `+0x04` | u32 | 3 in all ten. It probably matches the control scheme at `+0x14` of the retail record (tentative) |
+| `+0x00` | u32 | never read (no code can load these assets, see below); 2,145-3,469. Not the stream length or twice it, not the decoded length at any fixed rate (ratio 0.74-1.6), not a lap time (ratio 0.75-2.0 to the steering period at two ticks per entry), and not the number of runs or frames with any key pattern |
+| `+0x04` | u32 | never read; 3 in all ten |
 | `+0x08` | 3,600 bytes | input stream, zero-padded (3,600 = 3 x the retail 1,200-byte buffer) |
 
 The stream uses the **same 7-bit key packing** as the retail ghosts: the
@@ -394,10 +394,17 @@ Checks (all ten):
 - The steering signal autocorrelates at about one third of the run
   length in all ten. The retail ghosts show the same, so these look
   like complete 3-lap races.
-- There is no track, vehicle, character or name field. A rough match
-  of steering patterns against the 57 retail T.T. ghosts named no
-  course. The same test finds the right course for 24 of 57 retail
-  ghosts against each other. Which tracks these are stays unknown.
+- There is no track, vehicle, character or name field, and the inputs do
+  not tell the course. A dynamic-time-warping match of the steering signal
+  (right minus left per entry, smoothed over 20 entries, leading idle run
+  removed) puts the right course first for 39 of the 54 retail T.T.
+  ghosts that have another vehicle's ghost on the same course, but the
+  best right-course and best wrong-course distances overlap (0.048-0.095
+  against 0.050-0.096). The ten older streams score 0.064-0.083 against
+  their best retail match, with five other courses within 0.01, and no
+  clearer with the steering mirrored. So no course can be named. They
+  also hold R (bit 6) in 12-33% of their entries, the retail ghosts in at
+  most 11%.
 
 **Can retail code read them? No.**
 
@@ -463,9 +470,9 @@ starts its fade-out, then the next shot starts. Accessors:
 | `+0x18` | u32 | offset of the key-frame chunks (= previous + `52 * count`) |
 | `+0x1C` | u32 | offset of the node parent table (right after the last chunk) |
 
-The previous description (`u16 n, u16 0x14, u16, u16, u32 1`) read the rate,
-frame count and node count as unknown u16s and the static-model count
-plus camera node as one `u32 1`.
+(An earlier description, `u16 n, u16 0x14, u16, u16, u32 1`, covered
+`+0x00`-`+0x0B`: the model count, rate, frame count and node count, then
+the static-model count and camera node as one `u32 1`.)
 
 #### Animated-model records (8 bytes each, at `+0x10`)
 
@@ -623,16 +630,34 @@ Checked with a script against every asset, USA and EUR:
   `0x0E14`, which is in neither the USA nor the EUR archive.
   `Asset_Get` would return 0, and `CutModel_Ctor` passes it on unchecked.
   Whether scene `0x93` can be reached in the retail game was not traced.
-- **Rig mismatch:** two animated records give 36 nodes for a 29-node
-  model: `0x0339` in `0x0E17`, and `0x10C2` in `0x12B1`. Their parent
-  tables follow a different hierarchy after node 18 from the 29-node
-  version of the same rig in `0x0F5A`. So these shots were probably
-  exported for a larger skeleton (tentative). The extra nodes are animated
-  but never drawn.
-- The camera node's three "scale" components are ignored by the code. They
-  are constant within each asset: `0x3051E` (about 48.3) in most,
-  `0x1000` in others, `0x121C6C` in `0x1097`. Their meaning is unknown,
-  possibly an exporter value such as a field of view (tentative).
+- **Rig mismatch (drawn wrong in the game):** two animated records give 36
+  nodes for the 29-node robed Wizpig: `0x0339` in `0x0E17` (Wizpig
+  defeated) and `0x10C2` in `0x12B1` (Wizpig 2 defeated). These shots
+  animate a 36-node version of his rig: nodes 0-18 as in the 29-node rig,
+  seven extra nodes (19-21 and 25-27 under node 12, 35 under node 34), and
+  the 29-node rig's nodes 19-28 at 22-24 and 28-34. Parent table and bone
+  offsets are those of the 36-node clips `0x03DD`/`0x03DE` (type `0x2E`,
+  never played, see type `0x17` below). Remapped that way, the shots hold
+  the model together as well as the native 29-node shots `0x0F5A`/`0x0F7F`
+  do (`_pose_fit` 0.076-0.078 and 0.032-0.066 at the first, middle and
+  last frame, against 0.072-0.078). The game does not remap:
+  `ModelProp_Draw` (`0x0201A614`) takes the matrices from the record's
+  first node on (`CutAnimation_GetPropNode`, stored at model instance
+  `+0x1C`) and ignores the count, so model nodes 19-28 (97 of 444 vertices
+  in `0x0339`, 79 of 451 in `0x10C2`) are drawn on the wrong bones in
+  these two shots (0.134-0.141 and 0.054-0.121 as drawn); nodes 29-35 are
+  animated but drive nothing.
+- The camera node's three "scale" components are never used.
+  `CutAnimation_ReadFrame` decodes them and `CutAnimation_Update`
+  interpolates them like every node's, but for the camera node it builds
+  the view from rotation and translation only, and `CutAnimation_GetCamera`
+  hands out only that matrix and the position. (The other users of a
+  `CutAnimation`, `CutsceneScene_Update`, `ModelProp_Draw` and
+  `CutBalloonWin_Run`, see only matrices or the frame number.) In the data
+  x = y = z, constant within each asset: `0x3051E` (48.32) in 33 assets,
+  `0x1000` (1.0) in 27 (the eight CutStory shots, the four key shots,
+  `0x0FED`, the eight amulet shots, `0x10C5`, `0x12B1`, `0x148F`-`0x1491`,
+  `0x14FF`), `0x121C6C` (289.8) in `0x1097`.
 - Header `+0x0E` is always `0xCCCC`.
 - 1,299 of the 2,812 nodes never move (all deltas 0).
 - `0x0D1A` and `0x1196` are byte-identical: the intro and the credits use
@@ -772,7 +797,7 @@ ORs each tile into the text sprite's pixel buffer (`TextSprite_BlitGlyphTile`).
 
 | font id | record | sheet | palette | cell | codes | cells | fallback | used by levels |
 |---|---|---|---|---|---|---|---|---|
-| 0, 1 (same record) | `0x02093D84` | `0x005E` | `0x0062` | 8x8 | 396 | 341 | `?` | `ALWAYS_LOADED` |
+| 0, 1 (same record) | `0x02093D84` | `0x005E` | `0x0062` | 8x8 | 396 | 341 | `?` (U+003F) | `ALWAYS_LOADED` |
 | 2 | `0x02093D98` | `0x005F` | `0x0063` | 16x16 | 395 | 329 | `■` U+25A0 | nearly all |
 | 3 | `0x02093D70` | `0x0F02` | `0x0F03` | 24x24 | 64 | 37 | space | front end, results |
 | 4 | `0x02093DAC` | `0x0060` | `0x0064` | 32x32 | 69 | 42 | `■` | races, battles, bosses, front end |
@@ -849,7 +874,9 @@ Loaded by `Front_end_car`, the track editor, the wish menus and the wish races.
   `LEVEL_DWC_TEST`, but **no code or data in ARM9 or any overlay references
   `0x084A`, `0x084B` or `0x084C`** (no literal, composed constant or table
   entry; the BG table does not list them), so the panel looks like a dropped
-  hub sub-screen background; its palette is unknown.
+  hub sub-screen background. Nothing pairs a palette with it either, so
+  which palette it was drawn with cannot be determined (the 512-byte
+  palette right after it, `0x084D`, is loaded only by front-end manifests).
 - **`0x08D8`**: the headerless 512-byte banner-icon bitmap (see
   "`game/2264.bin`"); `Assets.get()` misreads its first 8 bytes as a header,
   so `classify()` should special-case `0x08D8`/`0x08D9`.
@@ -951,12 +978,14 @@ three-component vectors.
   46, and bits per frame includes them. So after the first node of each frame,
   every index would be read from the wrong bit position. Masking `+0x00` to
   its low 3 bits makes all 46 decode cleanly (checks below).
-- `+0x04` (unknown, read by no animation function seen) is `0x89` exactly
-  when the length field is `round((frames + 1) / 60 x 4096)` instead of the
-  usual `round((frames - 1) / 60 x 4096)`. That holds for all 46 `0x17`
-  clips (12 x `0x89`) and all 275 `0x2E` clips (9 x `0x89`), so it is
-  probably an exporter option (e.g. a looping flag that adds a wrap-around
-  span). The meaning is tentative.
+- `+0x04` is never read (checked: `Anim_DecodeFrame` reads `+0x00`,
+  `+0x0C` and `+0x24`-`+0x40`, `Anim_SamplePose` the frame size `+0x20`
+  and frame count `+0x1C`, `AnimPlayer_Play` `+0x0C`, `AnimTrack_SetClip`
+  `+0x1C`, `AnimClip_GetParentTable` `+0x10`; none of the 90 functions
+  that start clips dereferences a clip). In the data it is `0x89` exactly
+  when the length field is `round((frames + 1) / 60 x 4096)` instead of
+  the usual `round((frames - 1) / 60 x 4096)`, else 0: all 46 `0x17` clips
+  (12 x `0x89`) and all 275 `0x2E` clips (9 x `0x89`).
 - For the 15 compressed `0x17` entries, the decompressed payload is 1-3
   bytes shorter than the entry header's unpacked size, which is rounded up
   to 4. The compressor was given the unpadded clip. No `0x2E` entry shows
@@ -1024,8 +1053,8 @@ The live character-select table `Character_GetInfo` (`0x02098D04`,
 | Dixie (`0x12A6`, also `0x05F5`; `0x064F`, `0x05F6`, `0x0651`) | 22 | `0x0650` (9), `0x0652` (7), `0x0653` (9), `0x090C` (5) |
 | Tiny (`0x05F4`; `0x05F9`, `0x05F8`, `0x06E4`) | 24 | `0x0657` (9), `0x06E2` (9), `0x06E3` (7), `0x090D` (5) |
 | Taj (`0xF20` select, `0x032A` hub, `0x0E15` cutscenes; hub clips `0x04BC`-`0x04C0`, `0x083A`, `0x0BB3`; select `0x0F56`, `0x0F57`) | 26 | `0x04BE` (121), `0x0E21` (31), `0x0E27` (21) |
-| T.T. with one extra bone (tentative) | 16 | `0x04C3` (5), `0x04C4` (5) |
-| robed Wizpig's 36-node rig (tentative) | 36 | `0x0F5C` (5) |
+| T.T. (`0x05EC`), an earlier rig with one extra bone | 16 | `0x04C3` (5), `0x04C4` (5) |
+| robed Wizpig (`0x0339`, `0x10C2`), 36-node rig | 36 | `0x0F5C` (5) |
 
 Ten of the twelve racers (all except Taj and Wizpig) have exactly four
 dead clips beside their three live select clips. The ID runs interleave
@@ -1050,17 +1079,25 @@ Odd cases:
   they fit T.T.'s model `0x05EC` (also `0x0333`, `0x0F80`) at 0.090/0.091,
   as well as the live `0x05EF` does (0.088). No 16-node model in the archive
   has this rig, and the six live 16-node models (boss-race cast) score
-  0.20-0.23. So this is an earlier T.T. rig with one extra bone on one side,
-  possibly a held prop (tentative). Neither clip would play correctly on the
-  shipped 15-node model.
-- **`0x0F5C`** (36 nodes) has no live clip with its parent table. It
-  shares 34 of its 35 non-root bone offsets with the 36-node clips
-  `0x03DD`/`0x03DE`, which the Wizpig levels load alongside robed Wizpig
-  `0x0339` (the "rig mismatch" noted for cutscene `0x0E17`). The order of
-  nodes 12-16 differs, and node 5's offset differs slightly. It sits next to
-  Wizpig's select clips `0x0F58`/`0x0F59`, which use a 31-node rig. No model
-  has 36 nodes, and it fits none well (0.16-0.20), so the character is
-  tentatively robed Wizpig.
+  0.20-0.23. So these are T.T. clips for an earlier rig with one extra bone
+  (node 13, a third child of node 9); what that bone moved cannot be told,
+  because no model with it survives. Neither clip would play correctly on
+  the shipped 15-node model.
+- **`0x0F5C`** (36 nodes) is robed Wizpig's 36-node rig (the one of the
+  cutscene "rig mismatch") with nodes 12-16 in another order: its nodes
+  12-16 are nodes 16, 12, 13, 14, 15 of `0x03DD`/`0x03DE`; every other parent
+  and bone offset matches, except node 5's offset, which differs slightly.
+  Reordered and reduced to the 29-node rig (nodes 0-18, 22-24, 28-34), its
+  frame 0 fits robed Wizpig `0x10C2`/`0x0339` at 0.068/0.078, exactly as
+  `0x03DD`/`0x03DE` do and as the live race clip `0x03D9` (29 nodes) does
+  (0.070/0.077); the other 29-node models (`0x04CB`, `0x0336`, `0x0337`)
+  score 0.185 or more. It sits next to Wizpig's select clips
+  `0x0F58`/`0x0F59`, which use a 31-node rig. The 36-node `0x2E` clips
+  `0x03DD` (21 frames) and `0x03DE` (15) are loaded by `boss_wizpig` and
+  the Wizpig cutscene levels, but **no code plays them**: their IDs occur
+  only as exclusions in `CutsceneDeps_Collect` (ov04 `0x020E31A0`), and
+  `WizpigBoss_*` play `0x03D9`, `0x03DB`, `0x03DC`, `0x11BC`, `0x11C0` and
+  `0x11C1`, all 29-node clips.
 - `0x0E21`/`0x0E27` (Taj) sit far from the other Taj clips, between world
   `0x0E1E` and models `0x0E28`+. Taj's `0x04BE` sits in the middle of his
   live hub clips `0x04BC`-`0x04C0`, and the test manifests list it, so it was
@@ -1119,7 +1156,7 @@ logos, the Scratch and Win card...). Parser `sprite_cells()` in
 | `+0x04` | u32 | VRAM to reserve, in 32-byte units (the largest cell) |
 | `+0x08` | u32[n] | offset of each animation (`SpriteData_GetAnim` `0x02015564`: `data + [data + 8 + 4i]`); always one entry, `0x0C` |
 | `+0x0C` | u8, u8 | animation: frame (cell) count (read as a byte by `Sprite_GetAnimFrameCount`, `Sprite_AdvanceFrame*`), then 0 |
-| `+0x0E` | u16 | total pixel data of all frames in 32-byte units (594 of 595 sets; `0x0EFF` says 4 for 8 units); no reader found |
+| `+0x0E` | u16 | total pixel data of all frames in 32-byte units (594 of 595 sets; `0x0EFF` says 4 for 8 units); never read (checked: `Sprite_GetVramSize`, `Sprite_Update`, `Sprite_GetAnimFrameCount`, `Sprite_AdvanceFrameClamped`/`Looped`, which read the animation's byte `+0` and its frames via `SpriteAnim_GetFrame`/`SpriteAnim_GetFrameObjs` only). `SpriteData_CreateSingleObj` (`0x02015474`), which builds one-OBJ sprite data at run time, writes `w * h / 64` here and at `+0x04` |
 | `+0x10` | 8 bytes x count | per frame (`SpriteAnim_GetFrame` `0x02015570`: anim `+ 4 + 8i`): `u16 data offset, u16 OBJ list offset, u16 OBJ count, u16 data size` (offsets from the animation start `+0x0C`) |
 
 OBJ entry (8 bytes): `s16 dx, s16 dy, u8 size in 32-byte units, u8 shape << 2
@@ -1208,13 +1245,21 @@ parser `world()` in `tools/assets.py`, `tools/assets.py <ver> worlds`):
 +0x08 u32 offset of texture flags   +0x24 u32 point count (0 except 0x0851)
 +0x0C u32 0xCCCCCCCC (unused field) +0x28 u32 offset of the point table
 +0x10 u32 offset of visibility masks +0x2C s32 lowest y, +0x30 s32 highest y
-+0x14 u32 1 (2 in 0x0218/0x0219/0x0320) +0x34 u32 offset of the end of the data
++0x14 u32 mask words per segment     +0x34 u32 offset of the end of the data
 +0x18 u32 texture count
 +0x38 u32 segment_offset[count]   (relative to 0x38), then the segments
 ```
 
-- **Visibility**: one u32 bitmask per segment (bit *n* set = segment *n*
-  can be seen from here); the test track has all bits set.
+- **Visibility** (`+0x10`, `+0x14`): `+0x14` u32 words per segment, =
+  ceil(segment count / 32): 1, or 2 in the three worlds with more than 32
+  segments (`0x0218` Windmill Plains 48, `0x0219` Hot Top Volcano 33,
+  `0x0320` Walrus Cove 46). Segment *i*'s mask is the `+0x14` words at
+  `+0x10 + 4 * i * [+0x14]` (`World_GetVisibility` `0x0200779C`); bit *n*
+  (word *n*/32, bit *n*%32) set = segment *n* can be seen from here
+  (`World_IsSegmentVisibleFrom` `0x020045C4`, `World_TestSegmentBit`
+  `0x01FF84D0`). The test track has all bits set; six worlds set bits above
+  their segment count, which both readers never test (they return 1 for an
+  index >= the count first).
 - **Texture flags** (`+0x08`): two arrays of one u16 per world texture
   (4 bytes per texture in all). The collision code ORs the first array's
   entry for each hit face's texture (`CollisionResult_GetTextureFlags`,
@@ -1281,6 +1326,7 @@ of its model, which is why each course loads ~170 of them.
 | offset | meaning |
 |---|---|
 | `+0x00` | u16 mode: low 3 bits = codec (all clips use 2), bit 15 = no scale track |
+| `+0x04` | u32 0 or `0x89`, never read (see the type-`0x17` notes) |
 | `+0x08` | length: `(frames - 1) / 60` s in 20.12 fixed point |
 | `+0x0C`, `+0x14` | skeleton node count (always equal) |
 | `+0x10` | offset of the parent table (`0x44`): u16 per node, `0xFFFF` = root |
@@ -1475,7 +1521,7 @@ no fields beyond the header.
 | `0x37` | 28 | 1,452 | track checkpoint (`TrackPath_Load`); next links = following checkpoint + its AI nodes | `+0x14` s32 angle of the checkpoint plane; `+0x18` s32 1 = start (path is built from here until it returns to it), 2 = end (`TrackPath_CountToEndCheckpoint`, Tricky and Bluey boss lists only), else 0 |
 | `0x56` | 20 | 1,050 | `TouchBalloon` (50 per Balloon Touch Challenge) | none |
 | `0x92` | 20 | 357 | `Banana` (group 5) | none |
-| `0x6A` | 28 | 299 | race camera spot (`TrackCamera_FindSpotForSegment` `0x02048610`, `RaceFinish_SetupCamera`): position only; optional prev links to `0x6D`/`0x70` nodes restrict it to racers on those lanes | `+0x14` 0 (3 x 666), `+0x18` 0: unknown, no reader found |
+| `0x6A` | 28 | 299 | race camera spot (`TrackCamera_FindSpotForSegment` `0x02048610`, `RaceFinish_SetupCamera`): position only. For the racer's path segment the current spot is kept while its position lies in that segment; otherwise the first spot whose position lies in it (`TrackPath_FindSegment`) and that `TrackCamera_IsSpotAllowed` accepts is used. Prev links to `0x6D`/`0x70` nodes restrict a spot to racers on those lanes; spots whose first prev link is a checkpoint `0x37` are skipped (see "Checks and unused data") | `+0x14`, `+0x18`: never read (checked: `RaceFinish_SetupCamera`, `TrackCamera_Update`, `TrackCamera_ChooseSpot`, `TrackCamera_FindSpotForSegment`, `TrackCamera_IsSpotAllowed`, and `TrackPath_Load`, which skips `0x6A` next links of checkpoints). `+0x14` is 0 in 296 and 666 in three (one spot each in the DK Island lists `0x0E0C`, `0x0E0E`, `0x0E12`, which have no `0x24` camera); `+0x18` is 0 in all 299 |
 | `0x75` | 24 | 294 | `TussleToken` | `+0x14` token index (`TokenTussleScene_SpawnToken` spawns the record with the wanted index; -1 x 10) |
 | `0xC1` | 28 | 265 | start position (`RaceScene_FindPlacement`, `BossScene_FindStartPlacement`, `TokenTussleScene_FindStartPlacement`, `HubScene_FindStartPoint`) | `+0x14` slot / ID (0-7 grid slots; hubs use 500 and Central Hub also 100-102, 501, 502, chosen by the scene you came from); `+0x18` yaw angle (copied into the racer's spawn record) |
 | `0x58` | 20 | 241 | `TouchBanana` | none |
@@ -1493,7 +1539,7 @@ no fields beyond the header.
 | `0x65` | 28 | 41 | hub warp/door zone (`HubScene_SetupPlacements`, `HubScene_AddWarpZone`, `HubDoor_CreateZones`); next links to the autopilot node `0x6D`, the exit `0xC1` and the door object | `+0x14` track-table index (`TrackTable_GetSceneAt`); `+0x18` fx32 trigger radius |
 | `0x5B` | 28 | 41 | `BlowOutTorch` | `+0x14` fx32 scale; `+0x18` yaw |
 | `0x66` | 24 | 39 | hub door zone, prev link of the door object (`HubDoor_Init`) | `+0x14` fx32 zone radius (`HubDoor_CreateZones`) |
-| `0x43` | 56 | 31 | water wave simulation (`WaveSimList_Init` / `WaveSim_Ctor` `0x0201F0B4`) | `+0x14`, `+0x16`, `+0x18` s16 wave coefficients (fx); `+0x1A`/`+0x1B` u8 grid width/depth in 4-cell units; `+0x24`/`+0x28` fx32 extent x/z of the water rectangle around the position (`WaveSimList_IsSegmentInRecord`); `+0x37` u8 texture frame period (1 or 5); `+0x30` fx32 vertical scale of the water surface (`WaterPatch_Draw` `0x01FFA748` scales by (64.0, `+0x30`, 64.0), `WaterPatch_SampleHeight` multiplies the sampled height by it, `WaterPatch_ScaleBaseHeight` divides the base height by it; 1.0 x23, 0.4 x6, 0.8, 15.0); `+0x20` fx32 (the rect test halves it and then discards the result), `+0x1C` (0.2/0.3/1.0), `+0x2C` (1/10/15/20), `+0x34`-`+0x36` (`04 00 0C` in all 31) have no reader |
+| `0x43` | 56 | 31 | water wave simulation (`WaveSimList_Init` / `WaveSim_Ctor` `0x0201F0B4`) | `+0x14`, `+0x16`, `+0x18` s16 wave coefficients (fx); `+0x1A`/`+0x1B` u8 grid width/depth in 4-cell units; `+0x24`/`+0x28` fx32 extent x/z of the water rectangle around the position (`WaveSimList_IsSegmentInRecord`); `+0x37` u8 texture frame period (1 or 5); `+0x30` fx32 vertical scale of the water surface (`WaterPatch_Draw` `0x01FFA748` scales by (64.0, `+0x30`, 64.0), `WaterPatch_SampleHeight` multiplies the sampled height by it, `WaterPatch_ScaleBaseHeight` divides the base height by it; 1.0 x23, 0.4 x6, 0.8, 15.0); `+0x1C` fx32 (0.2 x21, 1.0 x9, 0.3), `+0x2C` fx32 (15.0 x17, 1.0 x10, 10.0 x3, 20.0) and `+0x34`-`+0x36` (bytes `04 00 0C` in all 31) are never read, and `+0x20` fx32 (100.0 x22, 10.0 x5, 25.0 x2, 20.0, 40.0) is loaded and halved by `WaveSimList_IsSegmentInRecord` but the result is overwritten unused (checked: `WaveSimList_Init`, `WaveSim_Ctor`, `WaveSim_Update` and `WaveSimList_AddRandomRipples` (record at sim `+0x2C`), `WaveSimList_FindForSegment`, `WaveSimList_IsSegmentInRecord`, and through patch `+0x08` `WaterPatch_Init`, `WaterPatch_ScaleBaseHeight`, `WaterPatch_SampleHeight`, `WaterPatch_Draw`) |
 | `0x47` | 24 | 30 | `ActivationZone`; next links = the objects it wakes | `+0x14` fx32 radius |
 | `0xD8` | 28 | 30 | `FloatingLog` | `+0x14` yaw; `+0x18` fx32 scale |
 | `0x64` | 28 | 26 | music zone (`MusicZone_CreateFromPlacements` `0x0201D178`) | `+0x14` track mask; `+0x18` fx32 radius |
@@ -1511,15 +1557,20 @@ yaw (object `+0x3C`) and `+0x18` fx32 scale (object `+0x2C`/`+0x30`/`+0x34`;
 36 for `0xD6`/`0xD7`. The extra fields:
 - `0xD6`/`0xD7` (track doors, 20): `+0x1C` balloons needed to enter the race, `+0x20`
   balloons needed when the door leads to the balloon challenge (stored in
-  `+0x25C` for `HubDoor_SetupBalloonCountDigits`, only while that event is
-  not yet won); e.g. Dino Domain 1/6, 2/7, 3/8, 5/10.
+  `+0x25C` for `HubDoor_SetupBalloonCountDigits`, only until that event is
+  won); e.g. Dino Domain 1/6, 2/7, 3/8, 5/10.
 - `0xAE`/`0xD0` (Central Hub, 4 each): `+0x1C` balloons needed (1, 2, 10, 16)
   -> `+0x25C`; with 1 the message is `0x12F7` ("at least one balloon"), else
   `0x127F` ("You need XXXXX Balloons").
-- `0xD1` (Future Fun Land, 2) and `0xD2` (one pair in each of four world hubs): `+0x1C` 0/1 tells the two doors of a pair
-  apart. For `0xD1` it shifts the progress counts at which the model
-  changes (`0x4DB`/`0x4DC`/`0x4DD`). For `0xD2`, 1 means no message and door
-  state 2 (tentative: the second half of the door).
+- `0xD1` (Future Fun Land, 2) and `0xD2` (one pair in each of four world
+  hubs): each pair is the two leaves of a double door (6.5 apart, yaws 180
+  degrees apart), and `+0x1C` (0/1) is the leaf. A door's opening motion,
+  object `+0x240`, is 0 (rises: `HubDoor_Update` adds the opening amount to
+  y), 1 (turns: yaw + amount) or 2 (yaw - amount). `HubDoor_Init` gives the
+  leaf with `+0x1C` = 0 the message and the other leaf none (text -1), and
+  turns the leaves opposite ways: `0xD2` leaf 0 motion 1, leaf 1 motion 2;
+  `0xD1` leaf 0 motion 2, leaf 1 motion 1. For `0xD1`, `+0x1C` also shifts
+  the progress counts at which the model changes (`0x4DB`/`0x4DC`/`0x4DD`).
 
 #### Placements that spawn nothing
 
@@ -1540,7 +1591,7 @@ a factory call. Records with mode != 1 whose type has no constructor:
 | `0x64` | 14 | music zones (Boulder Canyon) |
 | `0x69` | 8 | Token Tussle bases |
 | `0x65` | 2 | hub warp zones (Central Hub) |
-| `0x04`, `0x0D`, `0x25` | 1 each | **unknown types**: no constructor and no reader found (`central_hub`, `dino_domain`, `Front_end_car`) |
+| `0x04`, `0x0D`, `0x25` | 1 each | **types with no constructor and no reader**: they spawn nothing (`Object_CreateByType` has no case for them), no `PlacementList_FindFirstOfType`/`NextIfType` call names them, and no record links to or from them. Bare 20-byte records: `0x04` in `central_hub` at (17.8, 17.8, 19.4), `0x0D` in `dino_domain` at (-41.5, 1.1, 15.1), `0x25` in `Front_end_car` at the origin |
 | `0xC4`-`0xCD`, `0xDC`, `0xDD` | 1 each | only in `Character_Select` (`0x045F`), which nothing loads; no constructor either |
 
 All constructors of placed types live in ARM9 or in the overlay of the
@@ -1579,7 +1630,13 @@ four `ActivationZone`s, and 284 of the 294 `TussleToken`s.
   builds a placement list) and `ARTUROTESTLEVEL` (`0x0516`, orphan: 19
   control points, 3 paths, 5 cameras and one `0xC5`).
 - Unused records in used lists: the group-555 `ActivationZone` in Spaceport
-  Alpha; groups 1, 2, 200 and 201 are requested but empty; the two extra
+  Alpha; the four camera spots `0x6A` whose first prev link is a checkpoint
+  (two in Darkmoon Caverns `0x0202`, one each in Haunted Woods `0x0214` and
+  Thunder Cove `0x0E0C`): `TrackCamera_FindSpotForSegment` has a pass that
+  would give such a spot to its checkpoint's segment, but that pass is
+  entered only when the loop before it stopped on a spot, which never
+  happens (the loop runs until `PlacementList_FindNextOfType` returns 0),
+  and the last pass skips them; groups 1, 2, 200 and 201 are requested but empty; the two extra
   minimap references in `boss_wizpig2`; and the 845 constructor-less
   mode-2 records listed above, which get a spawn slot but never an object.
 - EUR: same size table; of 13 lists compared, 10 are identical, Dino

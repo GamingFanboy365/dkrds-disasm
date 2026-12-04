@@ -165,6 +165,20 @@ later replaced.
   orphan manifest `LEVEL_INTRO_PART2`; no scene plays it.
 - **Missing model**: the "Wizpig defeated" shot `0x0E17` places static
   model `0x0E14`, which is in neither the USA nor the EUR archive.
+- **Robed Wizpig animations `0x03DD`/`0x03DE`**: clips for a 36-node
+  robed Wizpig rig that are never played; their IDs appear only as
+  exclusions in `CutsceneDeps_Collect`, and the Wizpig boss plays only
+  29-node clips. Two cutscene shots (`0x0E17`, `0x12B1`) do animate that
+  36-node rig but draw it on the 29-node model without remapping, so 97 of
+  444 vertices of `0x0339` (79 of 451 of `0x10C2`) follow the wrong bones
+  (a visible glitch in the shipped cutscenes).
+- **Older T.T. and Wizpig rigs**: `0x04C3`/`0x04C4` are T.T. clips for an
+  earlier rig with one extra bone, and `0x0F5C` a robed-Wizpig clip with
+  five nodes in a different order.
+- **Four race camera spots never used**: the second pass of
+  `TrackCamera_FindSpotForSegment` can never run, and its last pass skips
+  spots whose first link is a checkpoint, which rules out two spots in
+  `0x0202` and one each in `0x0214` and `0x0E0C`.
 
 ### Billboards, fonts and backgrounds (see `formats.md`)
 
