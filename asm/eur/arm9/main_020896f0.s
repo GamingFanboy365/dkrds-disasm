@@ -10704,12 +10704,12 @@ data_0209b67c: @ 0x0209b67c
 data_0209b684: @ 0x0209b684
 	.word Obj0EF_State3, 0x00000000
 data_0209b68c: @ 0x0209b68c
-	.word 0x0204b5b1, 0x00000000
+	.word Obj0EF_State2, 0x00000000
 data_0209b694: @ 0x0209b694
-	.word 0x0204b52d, 0x00000000, 0x00000000, 0x00000000
+	.word Obj0EF_State1, 0x00000000, 0x00000000, 0x00000000
 data_0209b6a4: @ 0x0209b6a4
-	.word 0x0204b4ed, 0x0204b501, 0x0204b495, 0x0204b4bd
-	.word 0x0200e661, 0x0200e65d, 0x0200e6a1, 0x0200e6a5
+	.word Obj0EF_Init, Obj0EF_Update, Obj0EF_Dtor, Obj0EF_DeletingDtor
+	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 data_0209b6c4: @ 0x0209b6c4
 	.word 0x0000002f
 data_0209b6c8: @ 0x0209b6c8
