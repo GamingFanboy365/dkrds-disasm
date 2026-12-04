@@ -5964,3 +5964,42 @@
 0x0205fd54 SOCLi_CopyWriteData  # (dst, max, cmd): copies from the two pending pieces (+0x10/+0x14, +0x18/+0x1C), advances them
 0x0205fdb0 SOCLi_TrimToMssMultiple  # (size): TCP: rounded down to a multiple of 2*MSS (peer +0x2C/+0x2E, config 0x020D2F08+0x24)
 0x0208bb90 TrackScenes_StaticInit  # constructs the 52 race and 7 hub scene descriptors (RaceScene_Create/HubScene_Create)
+0x0200207e Padding_0200207e  # zero fill (movs r0, r0) detected as a function; unreferenced
+0x020020fe Padding_020020fe  # zero fill (movs r0, r0) detected as a function; unreferenced
+0x0208a034 __DecodeSignedNumber  # EH table: reads 1-4 byte varint (low bits 1/2/4 select length), sign-extended; returns next ptr
+0x0208a094 __DecodeUnsignedNumber  # EH table: same varint encoding as __DecodeSignedNumber, zero-extended
+0x0208a0f0 __ExceptionIndex_Search  # binary search of 12-byte index entries {start, size|flag, data} for the entry containing pc
+0x0208a128 __FindExceptionRecord  # (pc, info): index bounds (0x0208b3f0..0x0208b7f8), search, then range table -> action ptr +8
+0x0208a1b4 __CurrentActionType  # returns action byte & 0x1F of iterator's current action (+8), 0 if none
+0x0208a1cc __NextAction  # skips current EH action (per-type operand decode); at end pops frame + looks up caller; 0xFF if none
+0x0208a414 __UnwindStack  # runs cleanup actions (dtor calls, array dtors, catch-object dtors) until target action r2
+0x0208aa24 __FindRethrowCatchInfo  # rethrow: walks actions to active catch block (type 13), reloads exception obj/type from it
+0x0208aae0 __IsTypeInExceptionSpec  # (type, spec): __CatchTypeMatches against each of spec's type pointers; 1 if any matches
+0x0208ab2c __CallUnexpectedHandler  # unwinds to the exception-spec action, stores catch info, jumps to its handler (__TransferToHandler)
+0x0208ab60 __FindExceptionHandler  # walks actions: catch (12) type match, exception spec (15) check; returns matching catch action
+0x0208ac70 __SetupCatchInfo  # writes obj/type/dtor into catch frame slot, +0xC = adjusted object ptr ('*' pointer types via +0x10)
+0x0208aca8 __ThrowHandler  # throw body (called from register-saving stub after __TransferToHandler): find handler, unwind, jump
+0x0208ad3c __end_catch  # (catchinfo): if object (+0) and dtor (+8) set, calls dtor(obj, -1); probably end-of-catch cleanup
+0x0208ad98 __destroy_array_range  # (first, end, size, dtor): calls dtor on elements from end down to first (partial array cleanup)
+0x0208add0 __new_array  # (n, size, header, ctor): operator_new_array(header+n*size), count/size in header, ctor each; ret data
+0x0208afc0 __destroy_array  # (block, n, size, dtor): dtor on each element in reverse; twin of __destroy_arr; table dtors
+0x0208b024 __default_terminate  # tail-jumps to abort; initial terminate handler in 0x0209E1CC[0]
+0x0208b02c __default_unexpected  # tail-jumps to __terminate; initial unexpected handler in 0x0209E1CC[1]
+0x0208b034 __terminate  # calls the terminate handler pointer at 0x0209E1CC; used by unwinder on failure
+0x0208b05c __CatchTypeMatches  # (throw type, catch type, &offset): compares mangled type strings (P/R/K/V, '!' class lists)
+0x0208b17c __PopFrameRegisters  # reloads saved regs from frame per mask +0x68 into ctx+0x1C.., sp=frame+size; returns saved lr
+0x0208b1c4 __SetupFrameInfo  # decodes record frame header: flags 0x40/0x20/0x80 -> +0x6B/+0x6A/+0x6C, reg mask +0x68, frame size
+0x0208b254 __GetExceptionTableIndex  # sets info+0xC = 0x0208B3F0, +0x10 = 0x0208B7F8 (index bounds), returns 1
+0x0208b268 __SkipFrameInfo  # skips the frame header of an exception record (flag byte, 1-2 varints); returns action ptr
+0x0208b288 __TransferToHandler  # restores r4-r11 and sp from context, adjusts sp, jumps to handler address r2
+0x0208b7f8 DataTransfer_StaticInit  # tail-calls DataTransfer_Ctor(0x0209E2D8)
+0x0208b808 WifiSession_StaticInit  # tail-calls WifiSession_Ctor(0x0209E360)
+0x0208b818 DlPlaySession_StaticInit  # tail-calls DlPlaySession_Ctor(0x020A0C6C)
+0x0208b828 NetSession_StaticInit  # tail-calls NetSession_CtorComplete(0x020A0C80)
+0x0208b838 GlobalHashTable_StaticInit  # HashTable_Ctor(0x020AD644), registers HashTable_StaticDtor
+0x0208b858 TextureRegistry_StaticInit  # TexTable 0x020ADDE0 + 270 TexEntry 0x020AF868, PalTable 0x020ADD4C + 90 PalEntry 0x020AE0F8
+0x0208b8e4 TouchAreaLists_StaticInit  # clears the 4 lists of object 0x020B15FC, registers TouchAreaLists_Dtor
+0x0208b924 GameGlobals_StaticInit  # Input 0x027E0C48, VehicleLook arrays, PlayTimer, SavingNotice 0x020D0C64, 8 PlayerInfo 0x020D127C
+0x0208ba00 SceneList_StaticInit  # clears scene list 0x020D2464, registers List_Dtor
+0x0208ba5c BossScenes_StaticInit  # Scene_Ctor on 6 descriptors (0x020D254C..0x020D259C), registers BossScene_DescriptorDtor
+0x0208bb48 NameTagList_StaticInit  # NameTagList 0x020D25B8 (vtable 0x02099E90), 8 NameTags of 0x38; registers NameTagList_StaticDtor

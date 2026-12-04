@@ -155,7 +155,7 @@
 0x020e7290 RaceProgressBar_Reset  # vtable 0x020F7D5C: eight racer markers along the sub-screen progress bar
 0x020e72b8 RaceProgressBar_Destroy
 0x020e7318 RaceProgressBar_Create
-0x020e74a0 RaceProgressBar_LoadPalettes
+0x020e74a0 RaceProgressBar_DrawBar
 0x020e74ec RaceProgressBar_GetPathPoint
 0x020e7508 RaceProgressBar_GetMarkerPos
 0x020e757c RaceProgressBar_AddMarker
