@@ -1418,7 +1418,7 @@ DWCi_Http_Thread: @ 0x0213a1e4
 	str r4, [r0, #0xc]
 	ldr r0, ov05_data_0213a40c @ =0x02146340
 	movs r1, #0xb
-	bl func_020684b8
+	bl CPS_SetRootCa
 	movs r0, #1
 	bl CPS_SetSsl
 .Lov05_0213a25a:

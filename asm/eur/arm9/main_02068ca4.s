@@ -1222,7 +1222,7 @@ CPSi_big_montpower: @ 0x02069594
 	adds r4, r1, r0
 	adds r0, r7, #0
 	adds r1, r6, #0
-	bl func_02069f68
+	bl count_digits
 	adds r5, r0, #0
 	movs r2, #1
 	lsls r1, r5, #1
@@ -1572,7 +1572,7 @@ CPSi_big_power: @ 0x02069888
 	strh r0, [r6]
 	ldr r0, [sp, #0xc]
 	adds r1, r5, #0
-	bl func_02069f68
+	bl count_digits
 	subs r0, r5, r0
 	lsls r4, r0, #4
 	lsls r0, r5, #4
@@ -1705,11 +1705,11 @@ CPSi_big_div: @ 0x020699a0
 	blx MI_CpuFill8
 	ldr r0, [sp, #4]
 	adds r1, r5, #0
-	bl func_02069f68
+	bl count_digits
 	str r0, [sp, #0x2c]
 	ldr r0, [sp, #8]
 	adds r1, r5, #0
-	bl func_02069f68
+	bl count_digits
 	adds r4, r0, #0
 	ldr r0, [sp, #0x2c]
 	cmp r0, #0
@@ -1914,7 +1914,7 @@ CPSi_big_sqr: @ 0x02069b50
 	adds r5, r2, #0
 	movs r0, r1
 	adds r1, r5, #0
-	bl func_02069f68
+	bl count_digits
 	str r0, [sp, #8]
 	lsls r2, r0, #1
 	cmp r2, r5
@@ -2039,7 +2039,7 @@ CPSi_big_mult_small: @ 0x02069c38
 	str r3, [sp, #4]
 	adds r0, r4, #0
 	movs r1, r3
-	bl func_02069f68
+	bl count_digits
 	adds r6, r0, #0
 	movs r5, #0
 	adds r2, r5, #0
@@ -2094,11 +2094,11 @@ CPSi_big_mult: @ 0x02069c98
 	blx MI_CpuFill8
 	ldr r0, [sp, #4]
 	ldr r1, [sp, #8]
-	bl func_02069f68
+	bl count_digits
 	str r0, [sp, #0xc]
 	adds r0, r7, #0
 	ldr r1, [sp, #8]
-	bl func_02069f68
+	bl count_digits
 	str r0, [sp, #0x10]
 	movs r6, #0
 	cmp r0, #0
@@ -2265,11 +2265,11 @@ CPSi_big_sub: @ 0x02069dc4
 	str r3, [sp, #0xc]
 	movs r0, r1
 	movs r1, r3
-	bl func_02069f68
+	bl count_digits
 	adds r7, r0, #0
 	ldr r0, [sp, #8]
 	ldr r1, [sp, #0xc]
-	bl func_02069f68
+	bl count_digits
 	cmp r7, r0
 	bge .L02069de8
 	adds r7, r0, #0
@@ -2402,11 +2402,11 @@ CPSi_big_add: @ 0x02069eb4
 	str r3, [sp, #0xc]
 	movs r0, r1
 	movs r1, r3
-	bl func_02069f68
+	bl count_digits
 	adds r7, r0, #0
 	ldr r0, [sp, #8]
 	ldr r1, [sp, #0xc]
-	bl func_02069f68
+	bl count_digits
 	cmp r7, r0
 	bge .L02069ed8
 	adds r7, r0, #0
@@ -2476,7 +2476,7 @@ CPSi_big_sign: @ 0x02069f30
 	pop {r3}
 	bx r3
 .L02069f4c:
-	bl func_02069f68
+	bl count_digits
 	cmp r0, #0
 	beq .L02069f5c
 	movs r0, #1
@@ -2491,8 +2491,8 @@ CPSi_big_sign: @ 0x02069f30
 data_02069f64: @ 0x02069f64
 	.word 0x00008000
 
-	thumb_func_start func_02069f68
-func_02069f68: @ 0x02069f68
+	thumb_func_start count_digits
+count_digits: @ 0x02069f68
 	b .L02069f6c
 .L02069f6a:
 	subs3 r1, r1, 1
@@ -4690,8 +4690,8 @@ data_0206b94c: @ 0x0206b94c
 data_0206b950: @ 0x0206b950
 	.word 0x000022cc
 
-	thumb_func_start func_0206b954
-func_0206b954: @ 0x0206b954
+	thumb_func_start WcmAppendApList
+WcmAppendApList: @ 0x0206b954
 	push {r4, lr}
 	adds r4, r0, #0
 	bl WCMi_GetSystemWork
@@ -4765,8 +4765,8 @@ data_0206b9cc: @ 0x0206b9cc
 data_0206b9d0: @ 0x0206b9d0
 	.word 0x00002274
 
-	thumb_func_start func_0206b9d4
-func_0206b9d4: @ 0x0206b9d4
+	thumb_func_start WcmSearchIndexedApList
+WcmSearchIndexedApList: @ 0x0206b9d4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl WCMi_GetSystemWork
@@ -4799,8 +4799,8 @@ data_0206ba08: @ 0x0206ba08
 data_0206ba0c: @ 0x0206ba0c
 	.word 0x00002274
 
-	thumb_func_start func_0206ba10
-func_0206ba10: @ 0x0206ba10
+	thumb_func_start WcmSearchApList
+WcmSearchApList: @ 0x0206ba10
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -4830,7 +4830,7 @@ func_0206ba10: @ 0x0206ba10
 	adds r0, #0x10
 	adds3 r0, r0, 4
 	adds r1, r5, #0
-	bl func_0206c118
+	bl WCM_CompareBssID
 	cmp r0, #0
 	bne .L0206ba56
 	ldr r4, [r4, #0xc]
@@ -4847,8 +4847,8 @@ data_0206ba60: @ 0x0206ba60
 data_0206ba64: @ 0x0206ba64
 	.word 0x00002274
 
-	thumb_func_start func_0206ba68
-func_0206ba68: @ 0x0206ba68
+	thumb_func_start WcmGetOldestApList
+WcmGetOldestApList: @ 0x0206ba68
 	push {lr}
 	sub sp, #4
 	bl WCMi_GetSystemWork
@@ -4874,8 +4874,8 @@ data_0206ba90: @ 0x0206ba90
 data_0206ba94: @ 0x0206ba94
 	.word 0x00002274
 
-	thumb_func_start func_0206ba98
-func_0206ba98: @ 0x0206ba98
+	thumb_func_start WcmAllocApList
+WcmAllocApList: @ 0x0206ba98
 	push {r4, r5, r6, lr}
 	bl WCMi_GetSystemWork
 	ldr r1, data_0206bb10 @ =0x00002270
@@ -4944,8 +4944,8 @@ data_0206bb10: @ 0x0206bb10
 data_0206bb14: @ 0x0206bb14
 	.word 0x00002274
 
-	thumb_func_start func_0206bb18
-func_0206bb18: @ 0x0206bb18
+	thumb_func_start WCMi_EntryApList
+WCMi_EntryApList: @ 0x0206bb18
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -4962,11 +4962,11 @@ func_0206bb18: @ 0x0206bb18
 	cmp r0, #0
 	bne .L0206bb74
 	adds r0, r5, #4
-	bl func_0206ba10
+	bl WcmSearchApList
 	adds r4, r0, #0
 	cmp r4, #0
 	bne .L0206bb4a
-	bl func_0206ba98
+	bl WcmAllocApList
 	adds r4, r0, #0
 .L0206bb4a:
 	cmp r4, #0
@@ -4975,7 +4975,7 @@ func_0206bb18: @ 0x0206bb18
 	ldr r0, [r6, r0]
 	cmp r0, #1
 	bne .L0206bb5c
-	bl func_0206ba68
+	bl WcmGetOldestApList
 	adds r4, r0, #0
 .L0206bb5c:
 	cmp r4, #0
@@ -4987,7 +4987,7 @@ func_0206bb18: @ 0x0206bb18
 	movs r2, #0xc0
 	blx MIi_CpuCopyFast
 	adds r0, r4, #0
-	bl func_0206b954
+	bl WcmAppendApList
 .L0206bb74:
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -4998,8 +4998,8 @@ data_0206bb7c: @ 0x0206bb7c
 data_0206bb80: @ 0x0206bb80
 	.word 0x00002278
 
-	thumb_func_start func_0206bb84
-func_0206bb84: @ 0x0206bb84
+	thumb_func_start WCM_PointApList
+WCM_PointApList: @ 0x0206bb84
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5017,7 +5017,7 @@ func_0206bb84: @ 0x0206bb84
 	bx r3
 .L0206bba8:
 	adds r0, r4, #0
-	bl func_0206b9d4
+	bl WcmSearchIndexedApList
 	adds r4, r0, #0
 	cmp r4, #0
 	bne .L0206bbc4
@@ -5039,8 +5039,8 @@ func_0206bb84: @ 0x0206bb84
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206bbd8
-func_0206bbd8: @ 0x0206bbd8
+	thumb_func_start WCM_LockApList
+WCM_LockApList: @ 0x0206bbd8
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -5097,8 +5097,8 @@ func_0206bbd8: @ 0x0206bbd8
 data_0206bc3c: @ 0x0206bc3c
 	.word 0x0000226a
 
-	thumb_func_start func_0206bc40
-func_0206bc40: @ 0x0206bc40
+	thumb_func_start WCM_CountApList
+WCM_CountApList: @ 0x0206bc40
 	push {r4, r5, lr}
 	sub sp, #4
 	blx OS_DisableInterrupts
@@ -5138,8 +5138,8 @@ data_0206bc88: @ 0x0206bc88
 data_0206bc8c: @ 0x0206bc8c
 	.word 0x00002274
 
-	thumb_func_start func_0206bc90
-func_0206bc90: @ 0x0206bc90
+	thumb_func_start WCM_ClearApList
+WCM_ClearApList: @ 0x0206bc90
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
@@ -5716,8 +5716,8 @@ WCM_GetLinkLevel: @ 0x0206c0e0
 data_0206c114: @ 0x0206c114
 	.word 0x00002260
 
-	thumb_func_start func_0206c118
-func_0206c118: @ 0x0206c118
+	thumb_func_start WCM_CompareBssID
+WCM_CompareBssID: @ 0x0206c118
 	push {r4}
 	sub sp, #4
 	movs r4, #0

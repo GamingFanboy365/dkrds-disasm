@@ -5932,7 +5932,7 @@ MBi_ParentCallback: @ 0x0207fa6c
 	ldr r1, data_0207fe00 @ =0x020a09b4
 	ldr r0, data_0207fdfc @ =0x0207fa6d
 	ldr r1, [r1, #0xc]
-	bl WM_StartParent
+	bl WMi_StartParentEx
 	adds r1, r0, #0
 	movs r0, #8
 	bl MBi_CheckWmErrcode

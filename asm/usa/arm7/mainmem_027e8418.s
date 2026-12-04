@@ -608,7 +608,7 @@ WL_InitDriver: @ 0x027e8b78
 	str r1, [r0, #0x304]
 	ldr r0, [r4, #0x30]
 	mov r1, #0x1c
-	bl arm7_func_03805184
+	bl _u32_div_f
 	mov r1, r0
 	ldr r0, [r4, #0x2c]
 	bl InitializeParam
@@ -1410,7 +1410,7 @@ SetupUsTimeOut: @ 0x027e9664
 	lsr r0, ip, #6
 	orr r0, r0, r2, lsl #26
 	mov r2, #0x3e8
-	bl arm7_func_03804d20
+	bl _ll_udiv
 	mov r3, r0
 	mov r2, r1
 	mov r0, #0
@@ -1865,7 +1865,7 @@ arm7_data_027e9c6c: @ 0x027e9c6c
 arm7_data_027e9c70: @ 0x027e9c70
 	.word 0x0480817c
 arm7_data_027e9c74: @ 0x027e9c74
-	.word arm7_func_037fb900
+	.word WaitLoop_RfAccess
 
 	arm_func_start BBP_Write
 BBP_Write: @ 0x027e9c78
@@ -2501,7 +2501,7 @@ WSetFrameLifeTime: @ 0x027ea468
 	ldrh r0, [r5, #0x6e]
 	mul r0, r6, r0
 	mov r1, #0x64
-	bl arm7_func_03805184
+	bl _u32_div_f
 	cmp r0, #0x10000
 	movhi r0, #5
 	bhi .Larm7_027ea4c0
@@ -4260,7 +4260,7 @@ ReleaseIntr: @ 0x027ebbd8
 	bl OS_DisableIrqMask
 	mov r0, #0x1000000
 	mov r1, #0
-	bl arm7_func_037fbd44
+	bl OS_SetIrqFunction
 	add sp, sp, #4
 	ldm sp!, {lr}
 	bx lr
@@ -4271,7 +4271,7 @@ InitializeIntr: @ 0x027ebc00
 	sub sp, sp, #4
 	mov r0, #0x1000000
 	ldr r1, arm7_data_027ebc28 @ =0x037f9454
-	bl arm7_func_037fbd44
+	bl OS_SetIrqFunction
 	mov r0, #0x1000000
 	bl OS_EnableIrqMask
 	add sp, sp, #4

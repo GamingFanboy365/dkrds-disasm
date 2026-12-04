@@ -78,7 +78,7 @@ func_0200c09c: @ 0x0200c09c
 	cmp r1, #0
 	beq .L0200c17e
 	ldr r0, data_0200c1a8 @ =0x0200c29d
-	bl func_0207cb98
+	bl WM_StartParent
 	ldr r1, data_0200c198 @ =0x020a5a20
 	cmp r0, #2
 	str r0, [r1, #0x4c]

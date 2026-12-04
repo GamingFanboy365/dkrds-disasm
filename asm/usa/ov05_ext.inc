@@ -62,7 +62,7 @@
 	.thumb_set CPS_SocRegister, 0x020625c9
 	.thumb_set CPS_SetSsl, 0x020648b1
 	.thumb_set CPS_SslAddRandomSeed, 0x02065499
-	.thumb_set func_02066dc8, 0x02066dc9
+	.thumb_set CPS_SetRootCa, 0x02066dc9
 	.thumb_set CPS_SetSslHandshakePriority, 0x02066e4d
 	.thumb_set WCM_GetPhase, 0x02069909
 	.thumb_set WCM_TerminateAsync, 0x02069931
@@ -74,10 +74,10 @@
 	.thumb_set WCM_StartupAsync, 0x02069fa9
 	.thumb_set WCM_Finish, 0x0206a135
 	.thumb_set WCM_Init, 0x0206a17d
-	.thumb_set func_0206a494, 0x0206a495
-	.thumb_set func_0206a4e8, 0x0206a4e9
-	.thumb_set func_0206a550, 0x0206a551
-	.thumb_set func_0206a5a0, 0x0206a5a1
+	.thumb_set WCM_PointApList, 0x0206a495
+	.thumb_set WCM_LockApList, 0x0206a4e9
+	.thumb_set WCM_CountApList, 0x0206a551
+	.thumb_set WCM_ClearApList, 0x0206a5a1
 	.thumb_set WCM_GetApEssid, 0x0206a7c9
 	.thumb_set WCM_GetApMacAddress, 0x0206a81d
 	.thumb_set WCM_GetLinkLevel, 0x0206a9f1

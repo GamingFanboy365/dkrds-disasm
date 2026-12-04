@@ -4593,7 +4593,7 @@ AOSSi_WLANConnect: @ 0x02113af0
 	ldr r2, [sp, #4]
 	ldr r2, [r2, #0x28]
 	blx MI_CpuCopy8
-	bl func_0206a5a0
+	bl WCM_ClearApList
 	movs r0, #0
 	ldr r1, [sp, #4]
 	adds3 r1, r1, 4
@@ -5667,8 +5667,8 @@ APC_GetAPList: @ 0x02114500
 	adds r5, r0, #0
 	adds r7, r1, #0
 	movs r0, #1
-	bl func_0206a4e8
-	bl func_0206a550
+	bl WCM_LockApList
+	bl WCM_CountApList
 	adds r6, r0, #0
 	cmp r6, #0
 	ble .Lov05_0211453a
@@ -5680,7 +5680,7 @@ APC_GetAPList: @ 0x02114500
 	bge .Lov05_0211453a
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
-	bl func_0206a494
+	bl WCM_PointApList
 	adds r1, r5, #0
 	movs r2, #0xc0
 	blx Mem_Copy32
@@ -5690,7 +5690,7 @@ APC_GetAPList: @ 0x02114500
 	blt .Lov05_0211451e
 .Lov05_0211453a:
 	movs r0, #0
-	bl func_0206a4e8
+	bl WCM_LockApList
 	adds r0, r6, #0
 	add sp, #4
 	pop {r4, r5, r6, r7}

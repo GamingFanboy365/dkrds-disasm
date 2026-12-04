@@ -7329,7 +7329,7 @@ DWCi_MOV_WH_StateInStartParent: @ 0x0212c6b8
 	pop {pc}
 .Lov05_0212c6ce:
 	ldr r0, ov05_data_0212c6fc @ =0x0212c5d1
-	bl func_0207cb98
+	bl WM_StartParent
 	cmp r0, #2
 	beq .Lov05_0212c6e2
 	bl DWCi_MOV_WH_SetError

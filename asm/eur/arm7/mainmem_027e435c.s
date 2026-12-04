@@ -677,7 +677,7 @@ WMSP_DisconnectCore: @ 0x027e4bf4
 	mov r0, #0
 	str r0, [r5, #0xc]
 	mov r7, #1
-	bl arm7_func_027e6834
+	bl WMSP_CancelVAlarm
 	bl WMSP_SetThreadPriorityLow
 	ldrh r0, [r5]
 	cmp r0, #0xa
@@ -1075,8 +1075,8 @@ WMSP_Disconnect: @ 0x027e51f4
 	pop {r4, lr}
 	bx lr
 
-	arm_func_start arm7_func_027e524c
-arm7_func_027e524c: @ 0x027e524c
+	arm_func_start WMSP_StartMP
+WMSP_StartMP: @ 0x027e524c
 	push {r4, r5, r6, r7, r8, sb, sl, lr}
 	sub sp, sp, #0x200
 	ldr r1, arm7_data_027e54fc @ =0x027f84f0
@@ -1403,7 +1403,7 @@ WMSP_EndMP: @ 0x027e5694
 	moveq r6, #1
 	mov r0, #0
 	str r0, [r4, #0xc]
-	bl arm7_func_027e6834
+	bl WMSP_CancelVAlarm
 	bl WMSP_SetThreadPriorityLow
 	ldrh r0, [r4]
 	cmp r0, #0xa
@@ -2253,8 +2253,8 @@ WMSP_GetWirelessCounter: @ 0x027e61e4
 arm7_data_027e624c: @ 0x027e624c
 	.word 0x00000307
 
-	arm_func_start arm7_func_027e6250
-arm7_func_027e6250: @ 0x027e6250
+	arm_func_start WmspFromVAlarmToWmspThread
+WmspFromVAlarmToWmspThread: @ 0x027e6250
 	push {r4, r5, lr}
 	sub sp, sp, #4
 	ldr r5, arm7_data_027e6300 @ =0x027f84f0
@@ -2307,8 +2307,8 @@ arm7_data_027e6300: @ 0x027e6300
 arm7_data_027e6304: @ 0x027e6304
 	.word 0x027f94f0
 
-	arm_func_start arm7_func_027e6308
-arm7_func_027e6308: @ 0x027e6308
+	arm_func_start WmspParentVAlarmMP
+WmspParentVAlarmMP: @ 0x027e6308
 	stmdb sp!, {lr}
 	sub sp, sp, #4
 	ldr r0, arm7_data_027e6344 @ =0x027f94f0
@@ -2320,7 +2320,7 @@ arm7_func_027e6308: @ 0x027e6308
 	ldr r1, arm7_data_027e6348 @ =0x027e634c
 	mov r2, #3
 	bl WmspSetVAlarm
-	bl arm7_func_027e6250
+	bl WmspFromVAlarmToWmspThread
 .Larm7_027e6338:
 	add sp, sp, #4
 	ldm sp!, {lr}
@@ -2363,7 +2363,7 @@ arm7_data_027e63ac: @ 0x027e63ac
 arm7_data_027e63b0: @ 0x027e63b0
 	.word 0x04000006
 arm7_data_027e63b4: @ 0x027e63b4
-	.word arm7_func_027e6308
+	.word WmspParentVAlarmMP
 
 	arm_func_start WmspChildVAlarmMP
 WmspChildVAlarmMP: @ 0x027e63b8
@@ -2428,7 +2428,7 @@ WmspChildVAlarmMP: @ 0x027e63b8
 	bl WMSP_ReturnResult2Wm9
 	b .Larm7_027e64a8
 .Larm7_027e64a4:
-	bl arm7_func_027e6250
+	bl WmspFromVAlarmToWmspThread
 .Larm7_027e64a8:
 	pop {r4, lr}
 	bx lr
@@ -2724,8 +2724,8 @@ arm7_data_027e682c: @ 0x027e682c
 arm7_data_027e6830: @ 0x027e6830
 	.word WmspChildAdjustVSync1
 
-	arm_func_start arm7_func_027e6834
-arm7_func_027e6834: @ 0x027e6834
+	arm_func_start WMSP_CancelVAlarm
+WMSP_CancelVAlarm: @ 0x027e6834
 	ldr r0, arm7_data_027e6840 @ =0x03809368
 	ldr ip, arm7_data_027e6844 @ =0x037fe06c
 	bx ip
@@ -2734,8 +2734,8 @@ arm7_data_027e6840: @ 0x027e6840
 arm7_data_027e6844: @ 0x027e6844
 	.word OS_CancelVAlarm
 
-	arm_func_start arm7_func_027e6848
-arm7_func_027e6848: @ 0x027e6848
+	arm_func_start WMSP_InitVAlarm
+WMSP_InitVAlarm: @ 0x027e6848
 	ldr r0, arm7_data_027e6854 @ =0x03809368
 	ldr ip, arm7_data_027e6858 @ =0x037fe278
 	bx ip
@@ -2933,7 +2933,7 @@ WmspGetTmptt: @ 0x027e6aac
 	lsleq r0, r0, #2
 	addeq r5, r0, #0x66
 	mov r0, r2
-	bl arm7_func_027e6b60
+	bl MATH_CountPopulation_veneer
 	add r1, r6, #0x22
 	lsl r1, r1, #2
 	add r1, r1, #0x60
@@ -2974,11 +2974,11 @@ arm7_data_027e6b58: @ 0x027e6b58
 arm7_data_027e6b5c: @ 0x027e6b5c
 	.word 0x66666667
 
-	arm_func_start arm7_func_027e6b60
-arm7_func_027e6b60: @ 0x027e6b60
+	arm_func_start MATH_CountPopulation_veneer
+MATH_CountPopulation_veneer: @ 0x027e6b60
 	ldr ip, [pc]
 	bx ip
-	.word arm7_func_03802908
+	.word MATH_CountPopulation
 
 	arm_func_start WMSP_ParsePortPacket
 WMSP_ParsePortPacket: @ 0x027e6b6c
@@ -4000,7 +4000,7 @@ WMSP_ResumeMaMP: @ 0x027e79f4
 	and r7, r7, r0
 	ldrh r8, [r4, #0x3a]
 	mov r0, r7
-	bl arm7_func_027e6b60
+	bl MATH_CountPopulation_veneer
 	ldrh r2, [r4, #0x72]
 	add r1, r8, #0xc
 	mul r0, r1, r0
@@ -4102,7 +4102,7 @@ WMSP_SendMaMP: @ 0x027e7af8
 	ldreq r8, [sp, #0x1c]
 	and r8, r8, r7
 	mov r0, r8
-	bl arm7_func_027e6b60
+	bl MATH_CountPopulation_veneer
 	ldrh r2, [r4, #0x72]
 	add r1, r5, #0xc
 	mul r0, r1, r0
@@ -4421,7 +4421,7 @@ WMSPi_CommonInit: @ 0x027e7fcc
 	mov r0, r6
 	str r0, [r4, #0xc]
 	mov r6, #1
-	bl arm7_func_027e6834
+	bl WMSP_CancelVAlarm
 	bl WMSP_SetThreadPriorityLow
 .Larm7_027e800c:
 	mov r1, #0
@@ -4489,7 +4489,7 @@ WMSPi_CommonInit: @ 0x027e7fcc
 	ldr r0, arm7_data_027e8124 @ =0x0000071c
 	add r0, r4, r0
 	bl OS_InitMutex
-	bl arm7_func_027e6848
+	bl WMSP_InitVAlarm
 	add sp, sp, #4
 	pop {r4, r5, r6, r7, lr}
 	bx lr
@@ -4562,8 +4562,8 @@ WMSP_Disable: @ 0x027e8188
 arm7_data_027e81ec: @ 0x027e81ec
 	.word 0x027f94f0
 
-	arm_func_start arm7_func_027e81f0
-arm7_func_027e81f0: @ 0x027e81f0
+	arm_func_start WmspStabilizeBeacon
+WmspStabilizeBeacon: @ 0x027e81f0
 	mov r1, #0xc8
 	ldr r0, arm7_data_027e8218 @ =0x04808124
 	strh r1, [r0]
@@ -4615,7 +4615,7 @@ WMSPi_CommonWlIdle: @ 0x027e8228
 	mov r0, #0
 	b .Larm7_027e83ec
 .Larm7_027e8298:
-	bl arm7_func_027e81f0
+	bl WmspStabilizeBeacon
 	add r0, sp, #0
 	bl WMSP_WL_ParamGetEnableChannel
 	ldrh r1, [r0, #4]

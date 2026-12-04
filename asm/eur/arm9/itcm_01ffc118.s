@@ -795,9 +795,9 @@ data_01ffc9ac: @ 0x01ffc9ac
 data_01ffc9b0: @ 0x01ffc9b0
 	.word 0x027e00e8
 data_01ffc9b4: @ 0x01ffc9b4
-	.word func_01fffe44
+	.word MI_SendGXCommand
 data_01ffc9b8: @ 0x01ffc9b8
-	.word func_01fffe98
+	.word MI_SendGXCommandAsync
 data_01ffc9bc: @ 0x01ffc9bc
 	.word func_01ffc924
 
@@ -833,11 +833,11 @@ func_01ffc9c0: @ 0x01ffc9c0
 	mov r4, #0
 	mov r0, #2
 	str r4, [sp]
-	bl func_01fffe98
+	bl MI_SendGXCommandAsync
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 .L01ffca3c:
 	mov r0, r8
-	bl func_01fffe44
+	bl MI_SendGXCommand
 	ldrsh r1, [r5, #6]
 	ldrsh r0, [r5, #2]
 	cmp r1, r0
@@ -4303,10 +4303,10 @@ OS_IrqHandler: @ 0x01fff868
 data_01fff8bc: @ 0x01fff8bc
 	.word data_027e000c
 data_01fff8c0: @ 0x01fff8c0
-	.word func_01fff8c4
+	.word OS_IrqHandler_ThreadSwitch
 
-	arm_func_start func_01fff8c4
-func_01fff8c4: @ 0x01fff8c4
+	arm_func_start OS_IrqHandler_ThreadSwitch
+OS_IrqHandler_ThreadSwitch: @ 0x01fff8c4
 	ldr ip, data_01fffa10 @ =0x027e0c68
 	mov r3, #0
 	ldr ip, [ip]
@@ -4405,8 +4405,8 @@ data_01fffa18: @ 0x01fffa18
 data_01fffa1c: @ 0x01fffa1c
 	.word CPi_RestoreContext
 
-	thumb_func_start func_01fffa20
-func_01fffa20: @ 0x01fffa20
+	thumb_func_start OSi_EnterDmaCallback
+OSi_EnterDmaCallback: @ 0x01fffa20
 	push {r3, r4, r5, lr}
 	adds r3, r0, #0
 	movs r4, #1
@@ -4458,8 +4458,8 @@ OS_RestoreInterrupts: @ 0x01fffa7c
 	and r0, r1, #0x80
 	bx lr
 
-	arm_func_start func_01fffa94
-func_01fffa94: @ 0x01fffa94
+	arm_func_start OSi_DoResetSystem
+OSi_DoResetSystem: @ 0x01fffa94
 	push {r3, lr}
 	ldr r0, data_01fffac0 @ =0x020db26c
 .L01fffa9c:
@@ -4470,15 +4470,15 @@ func_01fffa94: @ 0x01fffa94
 	mov r1, #0
 	strh r1, [r0]
 	bl OSi_ReloadRomData
-	bl func_01fffac8
+	bl OSi_DoBoot
 	pop {r3, pc}
 data_01fffac0: @ 0x01fffac0
 	.word 0x020db26c
 data_01fffac4: @ 0x01fffac4
 	.word 0x04000208
 
-	arm_func_start func_01fffac8
-func_01fffac8: @ 0x01fffac8
+	arm_func_start OSi_DoBoot
+OSi_DoBoot: @ 0x01fffac8
 	mov ip, #0x4000000
 	str ip, [ip, #0x208]
 	ldr r1, data_01fffb74 @ =0x027e0000
@@ -4499,16 +4499,16 @@ func_01fffac8: @ 0x01fffac8
 	ldr r4, [r3]
 	ldr r1, data_01fffb80 @ =0x027ffd80
 	mov r2, #0x80
-	bl func_01fffb94
+	bl OSi_CpuClear32
 	str r4, [r3]
 	ldr r1, data_01fffb84 @ =0x027fff80
 	mov r2, #0x18
-	bl func_01fffb94
+	bl OSi_CpuClear32
 	ldr r1, data_01fffb88 @ =0x027fff98
 	strh r0, [r1]
 	ldr r1, data_01fffb8c @ =0x027fff9c
 	mov r2, #0x64
-	bl func_01fffb94
+	bl OSi_CpuClear32
 	ldr r1, data_01fffb78 @ =0x04000180
 .L01fffb40:
 	ldrh r0, [r1]
@@ -4541,8 +4541,8 @@ data_01fffb8c: @ 0x01fffb8c
 data_01fffb90: @ 0x01fffb90
 	.word 0x027ffe00
 
-	arm_func_start func_01fffb94
-func_01fffb94: @ 0x01fffb94
+	arm_func_start OSi_CpuClear32
+OSi_CpuClear32: @ 0x01fffb94
 	add ip, r1, r2
 .L01fffb98:
 	cmp r1, ip
@@ -4666,8 +4666,8 @@ data_01fffd20: @ 0x01fffd20
 data_01fffd24: @ 0x01fffd24
 	.word 0x04100010
 
-	thumb_func_start func_01fffd28
-func_01fffd28: @ 0x01fffd28
+	thumb_func_start MIi_DmaSetParams
+MIi_DmaSetParams: @ 0x01fffd28
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -4687,8 +4687,8 @@ func_01fffd28: @ 0x01fffd28
 data_01fffd4c: @ 0x01fffd4c
 	.word 0x040000b0
 
-	thumb_func_start func_01fffd50
-func_01fffd50: @ 0x01fffd50
+	thumb_func_start MIi_DmaSetParams_wait
+MIi_DmaSetParams_wait: @ 0x01fffd50
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -4721,8 +4721,8 @@ data_01fffd88: @ 0x01fffd88
 data_01fffd8c: @ 0x01fffd8c
 	.word 0x81400001
 
-	thumb_func_start func_01fffd90
-func_01fffd90: @ 0x01fffd90
+	thumb_func_start MIi_DmaSetParams_noInt
+MIi_DmaSetParams_noInt: @ 0x01fffd90
 	push {r3, r4}
 	movs r4, #0xc
 	muls r4, r0, r4
@@ -4736,8 +4736,8 @@ func_01fffd90: @ 0x01fffd90
 data_01fffda4: @ 0x01fffda4
 	.word 0x040000b0
 
-	thumb_func_start func_01fffda8
-func_01fffda8: @ 0x01fffda8
+	thumb_func_start MIi_DmaSetParams_wait_noInt
+MIi_DmaSetParams_wait_noInt: @ 0x01fffda8
 	push {r4, r5}
 	movs r4, #0xc
 	ldr r5, data_01fffdd4 @ =0x040000b0
@@ -4766,8 +4766,8 @@ data_01fffdd4: @ 0x01fffdd4
 data_01fffdd8: @ 0x01fffdd8
 	.word 0x81400001
 
-	arm_func_start func_01fffddc
-func_01fffddc: @ 0x01fffddc
+	arm_func_start MI_WaitDma
+MI_WaitDma: @ 0x01fffddc
 	push {r4, lr}
 	mov r4, r0
 	bl OS_DisableInterrupts
@@ -4798,8 +4798,8 @@ func_01fffddc: @ 0x01fffddc
 data_01fffe40: @ 0x01fffe40
 	.word 0x81400001
 
-	arm_func_start func_01fffe44
-func_01fffe44: @ 0x01fffe44
+	arm_func_start MI_SendGXCommand
+MI_SendGXCommand: @ 0x01fffe44
 	push {r4, lr}
 	movs ip, r2
 	popeq {r4, pc}
@@ -4815,7 +4815,7 @@ func_01fffe44: @ 0x01fffe44
 	ldr r3, data_01fffe90 @ =0xbc400000
 	ldr r2, data_01fffe94 @ =0x04000400
 	orr r3, r3, ip, lsr #2
-	blx func_01fffd28
+	blx MIi_DmaSetParams
 .L01fffe80:
 	ldr r0, [r4]
 	tst r0, #0x80000000
@@ -4826,8 +4826,8 @@ data_01fffe90: @ 0x01fffe90
 data_01fffe94: @ 0x01fffe94
 	.word 0x04000400
 
-	arm_func_start func_01fffe98
-func_01fffe98: @ 0x01fffe98
+	arm_func_start MI_SendGXCommandAsync
+MI_SendGXCommandAsync: @ 0x01fffe98
 	push {r4, r5, r6, lr}
 	movs r4, r2
 	mov r6, r0
@@ -4852,28 +4852,28 @@ func_01fffe98: @ 0x01fffe98
 	str r3, [r1, #0x10]
 	mov r0, r6
 	str r2, [r1, #0x14]
-	bl func_01fffddc
+	bl MI_WaitDma
 	ldr r1, data_01ffff28 @ =0x01ffff30
 	mov r0, r6
 	mov r2, #0
-	blx func_01fffa20
+	blx OSi_EnterDmaCallback
 	mov r0, #0x3c00000
 	rsb r0, r0, #0
 	orr r3, r0, r4, lsr #2
 	ldr r2, data_01ffff2c @ =0x04000400
 	mov r0, r6
 	mov r1, r5
-	blx func_01fffd28
+	blx MIi_DmaSetParams
 	pop {r4, r5, r6, pc}
 data_01ffff24: @ 0x01ffff24
 	.word 0x027e0c70
 data_01ffff28: @ 0x01ffff28
-	.word func_01ffff30
+	.word MIi_FIFOCallback
 data_01ffff2c: @ 0x01ffff2c
 	.word 0x04000400
 
-	arm_func_start func_01ffff30
-func_01ffff30: @ 0x01ffff30
+	arm_func_start MIi_FIFOCallback
+MIi_FIFOCallback: @ 0x01ffff30
 	push {r3, lr}
 	ldr r0, data_01ffff58 @ =0x027e0c70
 	mov r1, #0

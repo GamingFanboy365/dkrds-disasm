@@ -623,8 +623,8 @@
 0x037fc3ac OS_WakeupThreadDirect  # os_thread.c
 0x037fc3e0 OS_WakeupThread  # os_thread.c
 0x037fc45c OS_SleepThread  # os_thread.c
-0x037fc510 OSi_CancelThreadAlarmForSleep  # os_thread.c
-0x037fc558 OSi_ExitThread_Destroy  # os_thread.c
+0x037fc510 OSi_ExitThread  # os_thread.c
+0x037fc558 OSi_ExitThread_ArgSpecified  # os_thread.c
 0x037fc5c0 OS_ExitThread  # os_thread.c
 0x037fc5ec OS_CreateThread  # os_thread.c
 0x037fc6fc OS_InitThread  # os_thread.c
@@ -647,10 +647,10 @@
 0x037fd6ec DLAddFront  # os_alloc.c
 0x037fdcd0 OS_IsAlarmAvailable  # os_alarm.c
 0x037fe390 OS_IsVAlarmAvailable  # os_valarm.c
-0x037fe548 PXI_SetFifoSendCallback  # pxi_fifo.c
-0x037fe584 PXI_IsCallbackReady  # pxi_fifo.c
+0x037fe548 OSi_CommonCallback  # pxi_fifo.c
+0x037fe584 OS_IsResetOccurred  # pxi_fifo.c
 # aligned with reference objects of another build (tools/orderalign.py)
-0x037fd708 OS_IsTickAvailable  # os_tick.c
+0x037fd708 OSi_SetTimerReserved  # os_tick.c
 0x037fd724 OS_GetTick  # os_tick.c
 0x037fe708 WLLIB_DmaClear32  # WlNic.c
 # aligned with reference objects of another build (tools/orderalign.py)
@@ -696,9 +696,9 @@
 0x037fa9c8 CheckKeyTxEnd  # WlIntr.c
 0x037fbc1c OS_ResetRequestIrqMask  # os_interrupt.c
 0x037fbdec OS_InitIrqTable  # os_interrupt.c
-0x037fbef4 OS_LockCartridge  # os_spinLock.c
-0x037fbf14 OS_TryLockByWord_IrqAndFiq  # os_spinLock.c
-0x037fbf34 OS_TryLockByWord  # os_spinLock.c
+0x037fbef4 OS_TryLockCartridge  # os_spinLock.c
+0x037fbf14 OS_UnlockCartridge  # os_spinLock.c
+0x037fbf34 OS_LockCartridge  # os_spinLock.c
 0x037fbf54 OSi_DoTryLockByWord  # os_spinLock.c
 0x037fbfd8 OSi_DoUnlockByWord  # os_spinLock.c
 0x037fc0b8 OS_InitLock  # os_spinLock.c
@@ -771,8 +771,8 @@
 0x037ff640 StartExChannel  # snd_exchannel.c
 0x037ff674 InitAllocExChannel  # snd_exchannel.c
 0x037ff6e4 CalcRelease  # snd_exchannel.c
-0x037ff728 SND_GetLfoValue  # snd_exchannel.c
-0x037ff734 SND_UpdateLfo  # snd_exchannel.c
+0x037ff728 _s32_div_f_veneer  # snd_exchannel.c
+0x037ff734 SND_GetLfoValue  # snd_exchannel.c
 0x037ff7a8 SND_StartLfo  # snd_exchannel.c
 0x037ff7b0 SND_InitLfoParam  # snd_exchannel.c
 0x037ff858 SND_LockChannel  # snd_exchannel.c
@@ -823,7 +823,7 @@
 0x037f845c OS_EnableIrqMask_veneer
 0x037f8468 OS_EnableInterrupts_veneer
 0x037f8474 RTC_Init_veneer
-0x037f8480 PXI_IsCallbackReady_veneer
+0x037f8480 OS_IsResetOccurred_veneer
 0x037f848c OS_ResetSystem_veneer
 0x037fe670 OS_DisableInterrupts_veneer
 0x037fe67c OS_RestoreInterrupts_veneer
@@ -855,9 +855,9 @@
 0x03803bf0 OS_DisableIrqMask_veneer
 0x03803bfc OS_SetIrqMask_veneer
 0x03803d44 WMSP_Init_veneer
-0x038046ec OS_LockCartridge_veneer
-0x03804a08 OS_TryLockByWord_veneer
-0x03804b90 OS_TryLockByWord_IrqAndFiq_veneer
+0x038046ec OS_TryLockCartridge_veneer
+0x03804a08 OS_LockCartridge_veneer
+0x03804b90 OS_UnlockCartridge_veneer
 0x03804d08 OS_InitTick_veneer
 0x03804d14 OS_InitAlarm_veneer
 # aligned with reference objects of another build (tools/orderalign.py)
@@ -882,7 +882,7 @@
 0x03803a74 PMi_DoSleep  # pm_sleep.c
 0x03804650 CTRDGi_SendtoPxi  # ctrdg.c
 0x0380467c CTRDGi_UnlockByProcessor  # ctrdg.c
-0x038046a4 OS_TryLockCartridge  # os_spinLock.c
+0x038046a4 CTRDGi_LockByProcessor  # os_spinLock.c
 0x03804994 CTRDGi_IsNinLogoOfAgb  # ctrdg.c
 0x03804bec CTRDGi_InitModuleInfo  # ctrdg.c
 # aligned with reference objects of another build (tools/orderalign.py)
@@ -976,7 +976,7 @@
 0x03804870 OS_GetLockID_veneer
 # aligned with reference objects of another build (tools/orderalign.py)
 0x037fe688 MI_WaitDma  # mi_dma.c
-0x037febdc OS_SpinWait  # os_system.c
+0x037febdc OS_SpinWait_veneer  # os_system.c
 0x037fed2c SND_EndSleep  # snd_global.c
 0x037fed60 SND_BeginSleep  # snd_global.c
 0x037fedd8 SND_Enable  # snd_global.c
@@ -991,3 +991,154 @@
 0x038039ac PMi_SwitchUtilityProc  # pm_utility.c
 # aligned with reference objects of another build (tools/orderalign.py)
 0x03803968 PMi_SetLED  # pm_utility.c
+0x037f8000 VBlankIntr
+0x037f801c CheckCorrectNCD
+0x037f8130 GetChineseRomLangMask
+0x037f8148 IsChineseFirmware
+0x037f8184 ReadUserInfo
+0x037f82b4 InitializeAllocateSystem
+0x037f83a0 NitroSpMain
+0x037fb900 WaitLoop_RfAccess
+0x037fbaac OSi_IrqVBlank
+0x037fbb04 OSi_IrqTimer3
+0x037fbb14 OSi_IrqTimer2
+0x037fbb24 OSi_IrqTimer1
+0x037fbb34 OSi_IrqTimer0
+0x037fbb44 OSi_IrqDma3
+0x037fbb54 OSi_IrqDma2
+0x037fbb64 OSi_IrqDma1
+0x037fbb74 OSi_IrqDma0
+0x037fbb84 OSi_IrqCallback
+0x037fbc18 OS_IrqDummy
+0x037fbd44 OS_SetIrqFunction
+0x037fbeb4 OS_ReleaseLockID
+0x037fbee4 OS_ReadOwnerOfLockWord
+0x037fbeec OSi_FreeCartridgeBus
+0x037fbef0 OSi_AllocateCartridgeBus
+0x037fc064 OSi_DoLockByWord
+0x037fc140 OS_SetThreadDestructor
+0x037fc148 OS_EnableScheduler
+0x037fc180 OS_DisableScheduler
+0x037fc4b0 OSi_ExitThread_Destroy
+0x037fc9c4 OSi_RemoveSpecifiedLinkFromQueue
+0x037fca24 OSi_RemoveLinkFromQueue
+0x037fca58 OSi_InsertLinkToQueue
+0x037fcdd8 OSi_UnlockAllMutex
+0x037fd148 OS_CreateHeap
+0x037fd610 DLInsert
+0x037fd85c OS_IsTickAvailable
+0x037fe480 OS_SpinWait
+0x037fe5e0 OS_Terminate
+0x037fe954 PXIi_HandlerRecvFifoNotEmpty
+0x037feab4 PXI_IsCallbackReady
+0x037fecec SND_SetOutputSelector
+0x037fed20 SND_SetMasterVolume
+0x037ff768 SND_UpdateLfo
+0x03800e44 SNDi_SetPlayerParam
+0x03801520 SND_SetPlayerLocalVariable
+0x03801c24 FS_Init
+0x03801c2c CARD_GetRomHeader
+0x03801c7c CARD_Enable
+0x03801c88 CARDi_InitCommon
+0x03801d00 CARDi_SetWriteProtectCore
+0x03801d5c CARDi_EraseChipCore
+0x03801d9c CARDi_EraseBackupSectorCore
+0x03801dfc CARDi_VerifyBackupCore
+0x03801e64 CARDi_WriteBackupCore
+0x03801ee0 CARDi_ProgramBackupCore
+0x03801f5c CARDi_ReadBackupCore
+0x03801fa4 CARDi_InitStatusRegister
+0x03802018 CARDi_SendSpiAddressingCommand
+0x03802098 CARDi_WriteEnable
+0x038020c4 CARDi_CommVerifyCore
+0x03802104 CARDi_CommWriteCore
+0x03802134 CARDi_CommReadCore
+0x03802160 CARDi_CommArray
+0x038021c0 CARDi_WaitPrevCommand
+0x038021ec CARDi_CommandCheckBusy
+0x0380229c CARDi_CommandBegin
+0x038022a8 CARDi_GetRomAccessor
+0x038022b0 CARD_Init
+0x03802304 CARDi_ReadRomID
+0x038023c4 CARDi_ReadRomIDCore
+0x0380241c CARDi_ReadCard
+0x03802420 CARDi_SetRomOp
+0x03802494 CARDi_TaskThread
+0x03802610 CARDi_OnFifoRecv
+0x038026c0 CARDi_SendtoPxi
+0x038026ec CARDi_TerminateARM7
+0x03802708 CARD_CheckPullOut_Polling
+0x03802790 CARD_IsCardIreqLo
+0x038027b4 CARD_CompareCardID
+0x03802800 CARD_IsPulledOut
+0x03802834 CARDi_CallbackForPulledOut
+0x03802850 CARD_InitPulledOutCallback
+0x03802908 MATH_CountPopulation
+0x03802940 SpiPxiCallback
+0x03802998 SpiCommonThread
+0x03802ef8 TP_AutoAdjustRange
+0x03802f88 TP_AnalyzeCommand
+0x038030c0 TP_Init
+0x038031a8 TP_ExecSampling
+0x0380333c TPi_DetectPos
+0x038034a8 TPi_DetectTouch
+0x03803698 PM_AnalyzeCommand
+0x038037e0 PM_Init
+0x03803ce0 WvrBegin
+0x03803d50 WVR_Shutdown
+0x03803d74 WVR_Begin
+0x0380410c MIC_AnalyzeCommand
+0x038042fc MIC_Init
+0x0380442c MIC_IrqHandler
+0x038045b0 MIC_DisableMultipleInterrupt
+0x038045e0 MIC_EnableMultipleInterrupt
+0x03804624 MIC_SetIrqFunction
+0x038046f8 CTRDGi_RestoreAccessCycle
+0x03804724 CTRDGi_ChangeLatestAccessCycle
+0x03804754 CTRDG_IsExisting
+0x03804810 CTRDG_IsPulledOut
+0x03804848 CTRDGi_InitCommon
+0x0380487c CTRDGi_CallbackForSetPhi
+0x038048d4 CTRDGi_TerminateARM7
+0x038048f0 CTRDG_CheckPullOut_Polling
+0x03804a20 CTRDGi_VibOnOff
+0x03804a34 CTRDG_VibPulseEdgeUpdate
+0x03804b9c CTRDGi_CallbackForCTREx
+0x03804ba8 CTRDGi_CallbackForPulledOut
+0x03804bc4 CTRDGi_CallbackForInitModuleInfo
+0x03804c8c CTRDG_Init
+0x03804d20 _ll_udiv
+0x03804f28 _ll_mul
+0x03805184 _u32_div_f
+0x03805368 _ll_ushr
+0x03805398 __call_via_r1
+0x0380539c __call_via_r3
+0x038053a0 __call_via_r4
+0x038053a4 __call_via_r6
+0x038055b0 OSi_DoBoot
+0x027e2054 WmspRequestFuncDummy
+0x027e39cc req_StartScan_WmspError
+0x027e3a18 WmspGetScanExBufSize4WL
+0x027e3a3c IsIncludeValidSSID
+0x027e524c WMSP_StartMP
+0x027e6250 WmspFromVAlarmToWmspThread
+0x027e6308 WmspParentVAlarmMP
+0x027e6834 WMSP_CancelVAlarm
+0x027e6848 WMSP_InitVAlarm
+0x027e81f0 WmspStabilizeBeacon
+0x027ecb0c CMD_ReservedReqCmd
+0x027e0718 SND_BeginSleep_veneer
+0x027e6b60 MATH_CountPopulation_veneer
+0x027f2ea4 MI_WaitDma_veneer
+0x037f837c OS_Terminate_veneer
+0x037f8394 OS_CreateHeap_veneer
+0x037f8450 OS_SetIrqFunction_veneer
+0x037fcf70 CTRDG_Init_veneer
+0x037fe5fc CTRDG_VibPulseEdgeUpdate_veneer
+0x037fecb0 OS_IsTickAvailable_veneer
+0x037ff2f4 _ll_mul_veneer
+0x037ff300 _ll_ushr_veneer
+0x037ff598 _ll_mul_veneer2
+0x03802ed4 _u32_div_f_veneer
+0x038046e0 OS_ReadOwnerOfLockWord_veneer
+0x03804a14 OS_ReleaseLockID_veneer

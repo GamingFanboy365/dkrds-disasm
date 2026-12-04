@@ -5221,8 +5221,8 @@ data_020631a4: @ 0x020631a4
 data_020631a8: @ 0x020631a8
 	.word 0x0000010d
 
-	thumb_func_start func_020631ac
-func_020631ac: @ 0x020631ac
+	thumb_func_start scavenger
+scavenger: @ 0x020631ac
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x5c
 	movs r1, #0
@@ -5311,7 +5311,7 @@ func_020631ac: @ 0x020631ac
 	ldr r0, [sp]
 	cmp r0, #0
 	bne .L0206330c
-	bl func_02063454
+	bl set_fixed_ip
 	ldr r0, [sp, #0xc]
 	str r0, [sp]
 	b .L0206330c
@@ -5516,8 +5516,8 @@ data_0206344c: @ 0x0206344c
 data_02063450: @ 0x02063450
 	.word 0x020d5a50
 
-	thumb_func_start func_02063454
-func_02063454: @ 0x02063454
+	thumb_func_start set_fixed_ip
+set_fixed_ip: @ 0x02063454
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	ldr r0, data_020634c4 @ =0x020d5a2c

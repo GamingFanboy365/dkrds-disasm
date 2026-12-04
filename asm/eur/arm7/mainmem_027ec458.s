@@ -532,8 +532,8 @@ SendMessageToWmTask: @ 0x027ecaa4
 arm7_data_027ecb08: @ 0x027ecb08
 	.word 0x0380fff4
 
-	arm_func_start arm7_func_027ecb0c
-arm7_func_027ecb0c: @ 0x027ecb0c
+	arm_func_start CMD_ReservedReqCmd
+CMD_ReservedReqCmd: @ 0x027ecb0c
 	mov r0, #3
 	bx lr
 
@@ -1137,7 +1137,7 @@ MLME_MeasChannelTask: @ 0x027ed158
 	ldr r0, [r4, #8]
 	cmp r0, #0
 	beq .Larm7_027ed30c
-	bl arm7_func_03805184
+	bl _u32_div_f
 	add r2, r0, #1
 	cmp r2, #0x64
 	movhi r2, #0x64
@@ -4663,7 +4663,7 @@ MA_MpReqCmd: @ 0x027efd3c
 	add r0, r2, r0
 	add r0, r0, #0x32
 	mov r1, #0xa
-	bl arm7_func_03805184
+	bl _u32_div_f
 	mov r5, r0
 	bl OS_DisableInterrupts
 	ldr r1, arm7_data_027f0224 @ =0x04808118
@@ -4686,7 +4686,7 @@ MA_MpReqCmd: @ 0x027efd3c
 	ldr r0, arm7_data_027f020c @ =0x0000ffff
 	and r0, r1, r0
 	mov r1, #0xa
-	bl arm7_func_03805184
+	bl _u32_div_f
 	ldrh r2, [r5, #0x18]
 	add r1, r0, #3
 	cmp r1, r2

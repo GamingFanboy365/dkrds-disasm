@@ -8071,8 +8071,8 @@ WmCheckParentParameter: @ 0x0207cb2c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start WM_StartParent
-WM_StartParent: @ 0x0207cb5c
+	thumb_func_start WMi_StartParentEx
+WMi_StartParentEx: @ 0x0207cb5c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -8101,14 +8101,14 @@ WM_StartParent: @ 0x0207cb5c
 .L0207cb96:
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0207cb98
-func_0207cb98: @ 0x0207cb98
+	thumb_func_start WM_StartParent
+WM_StartParent: @ 0x0207cb98
 	ldr r3, data_0207cba0 @ =0x0207cb5d
 	movs r1, #1
 	bx r3
 	.byte 0xc0, 0x46
 data_0207cba0: @ 0x0207cba0
-	.word WM_StartParent
+	.word WMi_StartParentEx
 
 	thumb_func_start WM_EndParent
 WM_EndParent: @ 0x0207cba4

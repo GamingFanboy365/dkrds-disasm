@@ -4503,8 +4503,8 @@ atermset_APC_GetAPList: @ 0x021182ac
 	adds r5, r0, #0
 	adds r7, r1, #0
 	movs r0, #1
-	bl func_0206a4e8
-	bl func_0206a550
+	bl WCM_LockApList
+	bl WCM_CountApList
 	adds r6, r0, #0
 	cmp r6, #0
 	ble .Lov05_021182e6
@@ -4516,7 +4516,7 @@ atermset_APC_GetAPList: @ 0x021182ac
 	bge .Lov05_021182e6
 	lsls r0, r4, #0x10
 	lsrs r0, r0, #0x10
-	bl func_0206a494
+	bl WCM_PointApList
 	adds r1, r5, #0
 	movs r2, #0xc0
 	blx Mem_Copy32
@@ -4526,7 +4526,7 @@ atermset_APC_GetAPList: @ 0x021182ac
 	blt .Lov05_021182ca
 .Lov05_021182e6:
 	movs r0, #0
-	bl func_0206a4e8
+	bl WCM_LockApList
 	adds r0, r6, #0
 	add sp, #4
 	pop {r4, r5, r6, r7}

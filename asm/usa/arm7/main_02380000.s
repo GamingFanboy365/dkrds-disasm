@@ -81,7 +81,7 @@ arm7_data_023800f0: @ 0x023800f0
 arm7_data_023800f4: @ 0x023800f4
 	.word OS_IrqHandler
 arm7_data_023800f8: @ 0x023800f8
-	.word arm7_func_037f83a0
+	.word NitroSpMain
 arm7_data_023800fc: @ 0x023800fc
 	.word 0xffff0000
 

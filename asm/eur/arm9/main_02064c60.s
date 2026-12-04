@@ -2345,7 +2345,7 @@ data_02065de8: @ 0x02065de8
 data_02065dec: @ 0x02065dec
 	.word 0x020d5c00
 data_02065df0: @ 0x02065df0
-	.word func_020631ac
+	.word scavenger
 data_02065df4: @ 0x02065df4
 	.word 0x020d6a40
 
@@ -6813,8 +6813,8 @@ data_020684b0: @ 0x020684b0
 data_020684b4: @ 0x020684b4
 	.word 0x00000814
 
-	thumb_func_start func_020684b8
-func_020684b8: @ 0x020684b8
+	thumb_func_start CPS_SetRootCa
+CPS_SetRootCa: @ 0x020684b8
 	ldr r2, data_020684d4 @ =0x020daf28
 	ldr r2, [r2, #4]
 	adds r2, #0xa4

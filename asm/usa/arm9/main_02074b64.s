@@ -347,7 +347,7 @@ MIi_CardDmaCopy32: @ 0x02074f90
 	bne .L02074fa6
 	ldr r3, data_02074fbc @ =0xaf000001
 	adds r0, r4, #0
-	bl func_01fffd28
+	bl MIi_DmaSetParams
 .L02074fb4:
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46

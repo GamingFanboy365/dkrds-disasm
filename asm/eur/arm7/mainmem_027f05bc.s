@@ -2976,7 +2976,7 @@ NewDefragment: @ 0x027f2c54
 	ldr r0, arm7_data_027f2e98 @ =0x0380fff4
 	ldr r0, [r0]
 	ldr r0, [r0, #0x30c]
-	bl arm7_func_027f2ea4
+	bl MI_WaitDma_veneer
 	ldrh r0, [r5, #8]
 	and r0, r0, #0xf0
 	mov r1, #0x10
@@ -2998,7 +2998,7 @@ NewDefragment: @ 0x027f2c54
 	sub r0, r0, #0x18
 	strh r0, [r5, #0x10]
 	ldrh r0, [r5, #0x10]
-	bl arm7_func_03805184
+	bl _u32_div_f
 	mov r1, r6
 	strh r0, [r1, #2]
 	b .Larm7_027f2e8c
@@ -3016,8 +3016,8 @@ arm7_data_027f2e9c: @ 0x027f2e9c
 arm7_data_027f2ea0: @ 0x027f2ea0
 	.word 0x00000622
 
-	arm_func_start arm7_func_027f2ea4
-arm7_func_027f2ea4: @ 0x027f2ea4
+	arm_func_start MI_WaitDma_veneer
+MI_WaitDma_veneer: @ 0x027f2ea4
 	ldr ip, [pc]
 	bx ip
 	.word MI_WaitDma

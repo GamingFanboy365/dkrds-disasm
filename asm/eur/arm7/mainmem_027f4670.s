@@ -463,7 +463,7 @@ RxBeaconFrame: @ 0x027f4940
 	ldr r1, [sp, #4]
 	mov r2, r7
 	mov r3, r4
-	bl arm7_func_03804d20
+	bl _ll_udiv
 	str r0, [sp]
 	str r1, [sp, #4]
 	mov r2, #1
@@ -2696,24 +2696,24 @@ RtcGetDayOfWeek: @ 0x027f6a48
 	addls r7, r7, #0xc
 	mov r0, r8
 	mov r1, #0x190
-	bl arm7_func_03805184
+	bl _u32_div_f
 	mov r5, r0
 	mov r0, r8
 	mov r1, #0x64
-	bl arm7_func_03805184
+	bl _u32_div_f
 	mov r4, r0
 	mov r0, #0xd
 	mul r0, r7, r0
 	add r0, r0, #8
 	mov r1, #5
-	bl arm7_func_03805184
+	bl _u32_div_f
 	add r1, r8, r8, lsr #2
 	sub r1, r1, r4
 	add r1, r5, r1
 	add r0, r1, r0
 	add r0, r6, r0
 	mov r1, #7
-	bl arm7_func_03805184
+	bl _u32_div_f
 	mov r0, r1
 	pop {r4, r5, r6, r7, r8, lr}
 	bx lr
@@ -3339,7 +3339,7 @@ RTC_Init: @ 0x027f72c0
 	mov r4, r0
 	mov r0, #0x80
 	ldr r1, arm7_data_027f73b0 @ =0x027f6bf8
-	bl arm7_func_037fbd44
+	bl OS_SetIrqFunction
 	mov r0, #0x80
 	bl OS_EnableIrqMask
 	mov r0, r4
@@ -4156,9 +4156,9 @@ arm7_data_027f7df8: @ 0x027f7df8
 	.word WMSP_Initialize, WMSP_Reset, WMSP_End, WMSP_Enable
 	.word WMSP_Disable, WMSP_PowerOn, WMSP_PowerOff, WMSP_SetParentParam
 	.word WMSP_StartParent, WMSP_EndParent, WMSP_StartScan, WMSP_EndScan
-	.word WMSP_StartConnectEx, WMSP_Disconnect, arm7_func_027e524c, WMSP_SetMPData
+	.word WMSP_StartConnectEx, WMSP_Disconnect, WMSP_StartMP, WMSP_SetMPData
 	.word WMSP_EndMP, WMSP_StartDCF, WMSP_SetDCFData, WMSP_EndDCF
-	.word WMSP_SetWEPKey, arm7_func_027e2054, arm7_func_027e2054, arm7_func_027e2054
+	.word WMSP_SetWEPKey, WmspRequestFuncDummy, WmspRequestFuncDummy, WmspRequestFuncDummy
 	.word WMSP_SetGameInfo, WMSP_SetBeaconTxRxInd, WMSP_StartTestMode, WMSP_StopTestMode
 	.word WMSP_VAlarmSetMPData, WMSP_SetLifeTime, WMSP_MeasureChannel, WMSP_InitWirelessCounter
 	.word WMSP_GetWirelessCounter, WMSP_SetEntry, WMSP_AutoDeAuth, WMSP_SetMPParameter
@@ -4264,7 +4264,7 @@ arm7_data_027f82c0: @ 0x027f82c0
 	.word 0x00010004, MLME_DisAssReqCmd, 0x00010017, MLME_StartReqCmd
 	.word 0x0012000c, MLME_MeasChanReqCmd
 arm7_data_027f8318: @ 0x027f8318
-	.word 0x00010000, arm7_func_027ecb0c, 0x00010000, DEV_ShutdownReqCmd
+	.word 0x00010000, CMD_ReservedReqCmd, 0x00010000, DEV_ShutdownReqCmd
 	.word 0x00010000, DEV_IdleReqCmd, 0x00010000, DEV_Class1ReqCmd
 	.word 0x00010000, DEV_RebootReqCmd, 0x00010000, DEV_ClearWlInfoReqCmd
 	.word 0x00090000, DEV_GetVerInfoReqCmd, 0x005c0000, DEV_GetWlInfoReqCmd
@@ -4275,11 +4275,11 @@ arm7_data_027f8370: @ 0x027f8370
 	.word 0x00020000, PARAMGET_RetryReqCmd, 0x00030000, PARAMGET_EnableChannelReqCmd
 	.word 0x00020000, PARAMGET_ModeReqCmd, 0x00020000, PARAMGET_RateReqCmd
 	.word 0x00020000, PARAMGET_WepModeReqCmd, 0x00020000, PARAMGET_WepKeyIdReqCmd
-	.word 0x00010000, arm7_func_027ecb0c, 0x00020000, PARAMGET_BeaconTypeReqCmd
+	.word 0x00010000, CMD_ReservedReqCmd, 0x00020000, PARAMGET_BeaconTypeReqCmd
 	.word 0x00020000, PARAMGET_ResBcSsidReqCmd, 0x00020000, PARAMGET_BeaconLostThReqCmd
 	.word 0x00020000, PARAMGET_ActiveZoneReqCmd, 0x00110000, PARAMGET_SSIDMaskReqCmd
 	.word 0x00020000, PARAMGET_PreambleTypeReqCmd, 0x00020000, PARAMGET_AuthAlgoReqCmd
-	.word 0x00040000, PARAMGET_CCAModeEDThReqCmd, 0x00010000, arm7_func_027ecb0c
+	.word 0x00040000, PARAMGET_CCAModeEDThReqCmd, 0x00010000, CMD_ReservedReqCmd
 	.word 0x00020000, PARAMGET_MaxConnReqCmd, 0x00020000, PARAMGET_MainAntennaReqCmd
 	.word 0x00030000, PARAMGET_DiversityReqCmd, 0x00020000, PARAMGET_BcnSendRecvIndReqCmd
 	.word 0x00020000, PARAMGET_NullKeyModeReqCmd

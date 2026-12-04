@@ -5905,7 +5905,7 @@ GX_SetDefaultDMA: @ 0x0206fc78
 	cmp r4, r0
 	beq .L0206fc8e
 	adds r0, r4, #0
-	blx func_01fffddc
+	blx MI_WaitDma
 .L0206fc8e:
 	blx OS_DisableInterrupts
 	ldr r1, data_0206fca0 @ =0x0209da28

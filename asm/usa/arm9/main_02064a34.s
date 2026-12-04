@@ -4019,8 +4019,8 @@ data_02066dc0: @ 0x02066dc0
 data_02066dc4: @ 0x02066dc4
 	.word 0x00000814
 
-	thumb_func_start func_02066dc8
-func_02066dc8: @ 0x02066dc8
+	thumb_func_start CPS_SetRootCa
+CPS_SetRootCa: @ 0x02066dc8
 	ldr r2, data_02066de4 @ =0x020d8608
 	ldr r2, [r2, #4]
 	adds r2, #0xa4
@@ -6288,7 +6288,7 @@ CPSi_big_montpower: @ 0x02067ea4
 	adds r4, r1, r0
 	adds r0, r7, #0
 	adds r1, r6, #0
-	bl func_02068878
+	bl count_digits
 	adds r5, r0, #0
 	movs r2, #1
 	lsls r1, r5, #1
@@ -6638,7 +6638,7 @@ CPSi_big_power: @ 0x02068198
 	strh r0, [r6]
 	ldr r0, [sp, #0xc]
 	adds r1, r5, #0
-	bl func_02068878
+	bl count_digits
 	subs r0, r5, r0
 	lsls r4, r0, #4
 	lsls r0, r5, #4
@@ -6771,11 +6771,11 @@ CPSi_big_div: @ 0x020682b0
 	blx MI_CpuFill8
 	ldr r0, [sp, #4]
 	adds r1, r5, #0
-	bl func_02068878
+	bl count_digits
 	str r0, [sp, #0x2c]
 	ldr r0, [sp, #8]
 	adds r1, r5, #0
-	bl func_02068878
+	bl count_digits
 	adds r4, r0, #0
 	ldr r0, [sp, #0x2c]
 	cmp r0, #0
@@ -6980,7 +6980,7 @@ CPSi_big_sqr: @ 0x02068460
 	adds r5, r2, #0
 	movs r0, r1
 	adds r1, r5, #0
-	bl func_02068878
+	bl count_digits
 	str r0, [sp, #8]
 	lsls r2, r0, #1
 	cmp r2, r5
@@ -7105,7 +7105,7 @@ CPSi_big_mult_small: @ 0x02068548
 	str r3, [sp, #4]
 	adds r0, r4, #0
 	movs r1, r3
-	bl func_02068878
+	bl count_digits
 	adds r6, r0, #0
 	movs r5, #0
 	adds r2, r5, #0
@@ -7160,11 +7160,11 @@ CPSi_big_mult: @ 0x020685a8
 	blx MI_CpuFill8
 	ldr r0, [sp, #4]
 	ldr r1, [sp, #8]
-	bl func_02068878
+	bl count_digits
 	str r0, [sp, #0xc]
 	adds r0, r7, #0
 	ldr r1, [sp, #8]
-	bl func_02068878
+	bl count_digits
 	str r0, [sp, #0x10]
 	movs r6, #0
 	cmp r0, #0
@@ -7331,11 +7331,11 @@ CPSi_big_sub: @ 0x020686d4
 	str r3, [sp, #0xc]
 	movs r0, r1
 	movs r1, r3
-	bl func_02068878
+	bl count_digits
 	adds r7, r0, #0
 	ldr r0, [sp, #8]
 	ldr r1, [sp, #0xc]
-	bl func_02068878
+	bl count_digits
 	cmp r7, r0
 	bge .L020686f8
 	adds r7, r0, #0
@@ -7468,11 +7468,11 @@ CPSi_big_add: @ 0x020687c4
 	str r3, [sp, #0xc]
 	movs r0, r1
 	movs r1, r3
-	bl func_02068878
+	bl count_digits
 	adds r7, r0, #0
 	ldr r0, [sp, #8]
 	ldr r1, [sp, #0xc]
-	bl func_02068878
+	bl count_digits
 	cmp r7, r0
 	bge .L020687e8
 	adds r7, r0, #0
@@ -7542,7 +7542,7 @@ CPSi_big_sign: @ 0x02068840
 	pop {r3}
 	bx r3
 .L0206885c:
-	bl func_02068878
+	bl count_digits
 	cmp r0, #0
 	beq .L0206886c
 	movs r0, #1
@@ -7557,8 +7557,8 @@ CPSi_big_sign: @ 0x02068840
 data_02068874: @ 0x02068874
 	.word 0x00008000
 
-	thumb_func_start func_02068878
-func_02068878: @ 0x02068878
+	thumb_func_start count_digits
+count_digits: @ 0x02068878
 	b .L0206887c
 .L0206887a:
 	subs3 r1, r1, 1

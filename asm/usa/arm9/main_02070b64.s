@@ -2528,7 +2528,7 @@ GX_EndLoadOBJExtPltt: @ 0x02071e88
 	mvns r1, r1
 	cmp r0, r1
 	beq .L02071e9a
-	blx func_01fffddc
+	blx MI_WaitDma
 .L02071e9a:
 	ldr r0, data_02071eb0 @ =0x020d8544
 	ldr r0, [r0, #8]
@@ -2596,7 +2596,7 @@ GXS_EndLoadOBJExtPltt: @ 0x02071f04
 	mvns r1, r1
 	cmp r0, r1
 	beq .L02071f16
-	blx func_01fffddc
+	blx MI_WaitDma
 .L02071f16:
 	ldr r0, data_02071f2c @ =0x020d8544
 	ldr r0, [r0, #0x18]
@@ -2751,7 +2751,7 @@ GX_EndLoadTex: @ 0x02072028
 	mvns r1, r1
 	cmp r0, r1
 	beq .L0207203a
-	blx func_01fffddc
+	blx MI_WaitDma
 .L0207203a:
 	ldr r0, data_02072054 @ =0x020d8560
 	ldr r0, [r0, #0x14]
@@ -2831,7 +2831,7 @@ GX_EndLoadTexPltt: @ 0x020720bc
 	mvns r1, r1
 	cmp r0, r1
 	beq .L020720ce
-	blx func_01fffddc
+	blx MI_WaitDma
 .L020720ce:
 	ldr r0, data_020720e4 @ =0x020d8560
 	ldr r0, [r0, #0xc]
@@ -7824,7 +7824,7 @@ OS_ResetSystem: @ 0x0207467c
 	mov r0, #0x10
 	str r4, [r1]
 	bl OSi_SendToPxi
-	bl func_01fffa94
+	bl OSi_DoResetSystem
 	pop {r4, pc}
 data_020746f0: @ 0x020746f0
 	.word 0x027ffc40
@@ -8095,7 +8095,7 @@ MI_DmaFill32: @ 0x020748a0
 	lsls r3, r3, #0x18
 	ldr r2, [sp]
 	orrs r3, r6
-	bl func_01fffda8
+	bl MIi_DmaSetParams_wait_noInt
 	ldr r0, [sp, #8]
 	blx OS_RestoreInterrupts
 	movs r0, #2
@@ -8134,7 +8134,7 @@ MI_DmaCopy32: @ 0x02074900
 	lsls r3, r3, #0x1a
 	adds r2, r7, #0
 	orrs r3, r6
-	bl func_01fffd50
+	bl MIi_DmaSetParams_wait
 	movs r0, #2
 	lsls r0, r0, #0x1e
 .L0207492e:
@@ -8169,7 +8169,7 @@ MI_DmaCopy16: @ 0x0207493c
 	lsls r3, r3, #0x1e
 	adds r2, r7, #0
 	orrs r3, r6
-	bl func_01fffd50
+	bl MIi_DmaSetParams_wait
 	movs r0, #2
 	lsls r0, r0, #0x1e
 .L0207496a:
@@ -8197,13 +8197,13 @@ MI_DmaFill32Async: @ 0x02074978
 	blx r4
 	pop {r3, r4, r5, r6, r7, pc}
 .L02074990:
-	blx func_01fffddc
+	blx MI_WaitDma
 	cmp r4, #0
 	beq .L020749c8
 	ldr r2, [sp, #0x1c]
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_01fffa20
+	bl OSi_EnterDmaCallback
 	blx OS_DisableInterrupts
 	movs r3, #0xc5
 	adds r4, r0, #0
@@ -8216,7 +8216,7 @@ MI_DmaFill32Async: @ 0x02074978
 	lsrs r5, r7, #2
 	lsls r3, r3, #0x18
 	orrs r3, r5
-	bl func_01fffd90
+	bl MIi_DmaSetParams_noInt
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
 	pop {r3, r4, r5, r6, r7, pc}
@@ -8233,7 +8233,7 @@ MI_DmaFill32Async: @ 0x02074978
 	lsrs r5, r7, #2
 	lsls r3, r3, #0x18
 	orrs r3, r5
-	bl func_01fffd90
+	bl MIi_DmaSetParams_noInt
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
 .L020749ec:
@@ -8257,13 +8257,13 @@ MI_DmaCopy32Async: @ 0x020749f4
 	blx r4
 	pop {r3, r4, r5, r6, r7, pc}
 .L02074a0c:
-	blx func_01fffddc
+	blx MI_WaitDma
 	cmp r4, #0
 	beq .L02074a32
 	ldr r2, [sp, #0x1c]
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl func_01fffa20
+	bl OSi_EnterDmaCallback
 	movs r3, #0x31
 	ldr r2, [sp]
 	lsrs r4, r5, #2
@@ -8271,7 +8271,7 @@ MI_DmaCopy32Async: @ 0x020749f4
 	adds r0, r6, #0
 	adds r1, r7, #0
 	orrs r3, r4
-	bl func_01fffd28
+	bl MIi_DmaSetParams
 	pop {r3, r4, r5, r6, r7, pc}
 .L02074a32:
 	movs r3, #0x21
@@ -8281,7 +8281,7 @@ MI_DmaCopy32Async: @ 0x020749f4
 	adds r0, r6, #0
 	adds r1, r7, #0
 	orrs r3, r4
-	bl func_01fffd28
+	bl MIi_DmaSetParams
 .L02074a44:
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00

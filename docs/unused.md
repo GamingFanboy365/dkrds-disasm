@@ -240,7 +240,7 @@ annotated as they get named. Counts:
 <!-- unref:start -->
 | version | module | unreferenced / functions |
 |---|---|---|
-| usa | arm7 | 56 / 1119 |
+| usa | arm7 | 56 / 1117 |
 | usa | arm9 | 107 / 5857 |
 | usa | ov00 | 37 / 488 |
 | usa | ov01 | 45 / 535 |
@@ -249,7 +249,7 @@ annotated as they get named. Counts:
 | usa | ov04 | 6 / 359 |
 | usa | ov05 | 62 / 2082 |
 | usa | ov07 | 1 / 94 |
-| eur | arm7 | 56 / 1119 |
+| eur | arm7 | 56 / 1117 |
 | eur | arm9 | 36 / 5879 |
 | eur | ov00 | 24 / 490 |
 | eur | ov01 | 29 / 536 |

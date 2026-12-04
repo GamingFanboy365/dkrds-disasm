@@ -2076,8 +2076,8 @@ data_0206a25c: @ 0x0206a25c
 data_0206a260: @ 0x0206a260
 	.word 0x000022cc
 
-	thumb_func_start func_0206a264
-func_0206a264: @ 0x0206a264
+	thumb_func_start WcmAppendApList
+WcmAppendApList: @ 0x0206a264
 	push {r4, lr}
 	adds r4, r0, #0
 	bl WCMi_GetSystemWork
@@ -2151,8 +2151,8 @@ data_0206a2dc: @ 0x0206a2dc
 data_0206a2e0: @ 0x0206a2e0
 	.word 0x00002274
 
-	thumb_func_start func_0206a2e4
-func_0206a2e4: @ 0x0206a2e4
+	thumb_func_start WcmSearchIndexedApList
+WcmSearchIndexedApList: @ 0x0206a2e4
 	push {r4, lr}
 	adds r4, r0, #0
 	bl WCMi_GetSystemWork
@@ -2185,8 +2185,8 @@ data_0206a318: @ 0x0206a318
 data_0206a31c: @ 0x0206a31c
 	.word 0x00002274
 
-	thumb_func_start func_0206a320
-func_0206a320: @ 0x0206a320
+	thumb_func_start WcmSearchApList
+WcmSearchApList: @ 0x0206a320
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -2216,7 +2216,7 @@ func_0206a320: @ 0x0206a320
 	adds r0, #0x10
 	adds3 r0, r0, 4
 	adds r1, r5, #0
-	bl func_0206aa28
+	bl WCM_CompareBssID
 	cmp r0, #0
 	bne .L0206a366
 	ldr r4, [r4, #0xc]
@@ -2233,8 +2233,8 @@ data_0206a370: @ 0x0206a370
 data_0206a374: @ 0x0206a374
 	.word 0x00002274
 
-	thumb_func_start func_0206a378
-func_0206a378: @ 0x0206a378
+	thumb_func_start WcmGetOldestApList
+WcmGetOldestApList: @ 0x0206a378
 	push {lr}
 	sub sp, #4
 	bl WCMi_GetSystemWork
@@ -2260,8 +2260,8 @@ data_0206a3a0: @ 0x0206a3a0
 data_0206a3a4: @ 0x0206a3a4
 	.word 0x00002274
 
-	thumb_func_start func_0206a3a8
-func_0206a3a8: @ 0x0206a3a8
+	thumb_func_start WcmAllocApList
+WcmAllocApList: @ 0x0206a3a8
 	push {r4, r5, r6, lr}
 	bl WCMi_GetSystemWork
 	ldr r1, data_0206a420 @ =0x00002270
@@ -2330,8 +2330,8 @@ data_0206a420: @ 0x0206a420
 data_0206a424: @ 0x0206a424
 	.word 0x00002274
 
-	thumb_func_start func_0206a428
-func_0206a428: @ 0x0206a428
+	thumb_func_start WCMi_EntryApList
+WCMi_EntryApList: @ 0x0206a428
 	push {r4, r5, r6, r7, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -2348,11 +2348,11 @@ func_0206a428: @ 0x0206a428
 	cmp r0, #0
 	bne .L0206a484
 	adds r0, r5, #4
-	bl func_0206a320
+	bl WcmSearchApList
 	adds r4, r0, #0
 	cmp r4, #0
 	bne .L0206a45a
-	bl func_0206a3a8
+	bl WcmAllocApList
 	adds r4, r0, #0
 .L0206a45a:
 	cmp r4, #0
@@ -2361,7 +2361,7 @@ func_0206a428: @ 0x0206a428
 	ldr r0, [r6, r0]
 	cmp r0, #1
 	bne .L0206a46c
-	bl func_0206a378
+	bl WcmGetOldestApList
 	adds r4, r0, #0
 .L0206a46c:
 	cmp r4, #0
@@ -2373,7 +2373,7 @@ func_0206a428: @ 0x0206a428
 	movs r2, #0xc0
 	blx MIi_CpuCopyFast
 	adds r0, r4, #0
-	bl func_0206a264
+	bl WcmAppendApList
 .L0206a484:
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -2384,8 +2384,8 @@ data_0206a48c: @ 0x0206a48c
 data_0206a490: @ 0x0206a490
 	.word 0x00002278
 
-	thumb_func_start func_0206a494
-func_0206a494: @ 0x0206a494
+	thumb_func_start WCM_PointApList
+WCM_PointApList: @ 0x0206a494
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2403,7 +2403,7 @@ func_0206a494: @ 0x0206a494
 	bx r3
 .L0206a4b8:
 	adds r0, r4, #0
-	bl func_0206a2e4
+	bl WcmSearchIndexedApList
 	adds r4, r0, #0
 	cmp r4, #0
 	bne .L0206a4d4
@@ -2425,8 +2425,8 @@ func_0206a494: @ 0x0206a494
 	bx r3
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0206a4e8
-func_0206a4e8: @ 0x0206a4e8
+	thumb_func_start WCM_LockApList
+WCM_LockApList: @ 0x0206a4e8
 	push {r4, r5, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -2483,8 +2483,8 @@ func_0206a4e8: @ 0x0206a4e8
 data_0206a54c: @ 0x0206a54c
 	.word 0x0000226a
 
-	thumb_func_start func_0206a550
-func_0206a550: @ 0x0206a550
+	thumb_func_start WCM_CountApList
+WCM_CountApList: @ 0x0206a550
 	push {r4, r5, lr}
 	sub sp, #4
 	blx OS_DisableInterrupts
@@ -2524,8 +2524,8 @@ data_0206a598: @ 0x0206a598
 data_0206a59c: @ 0x0206a59c
 	.word 0x00002274
 
-	thumb_func_start func_0206a5a0
-func_0206a5a0: @ 0x0206a5a0
+	thumb_func_start WCM_ClearApList
+WCM_ClearApList: @ 0x0206a5a0
 	push {r4, lr}
 	blx OS_DisableInterrupts
 	adds r4, r0, #0
@@ -3102,8 +3102,8 @@ WCM_GetLinkLevel: @ 0x0206a9f0
 data_0206aa24: @ 0x0206aa24
 	.word 0x00002260
 
-	thumb_func_start func_0206aa28
-func_0206aa28: @ 0x0206aa28
+	thumb_func_start WCM_CompareBssID
+WCM_CompareBssID: @ 0x0206aa28
 	push {r4}
 	sub sp, #4
 	movs r4, #0

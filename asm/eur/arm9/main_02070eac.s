@@ -631,7 +631,7 @@ GX_SetDefaultDMA: @ 0x02071368
 	cmp r4, r0
 	beq .L0207137e
 	adds r0, r4, #0
-	blx func_01fffddc
+	blx MI_WaitDma
 .L0207137e:
 	blx OS_DisableInterrupts
 	ldr r1, data_02071390 @ =0x020a0760
@@ -5176,7 +5176,7 @@ GX_EndLoadOBJExtPltt: @ 0x02073578
 	mvns r1, r1
 	cmp r0, r1
 	beq .L0207358a
-	blx func_01fffddc
+	blx MI_WaitDma
 .L0207358a:
 	ldr r0, data_020735a0 @ =0x020dae64
 	ldr r0, [r0, #8]
@@ -5244,7 +5244,7 @@ GXS_EndLoadOBJExtPltt: @ 0x020735f4
 	mvns r1, r1
 	cmp r0, r1
 	beq .L02073606
-	blx func_01fffddc
+	blx MI_WaitDma
 .L02073606:
 	ldr r0, data_0207361c @ =0x020dae64
 	ldr r0, [r0, #0x18]
@@ -5399,7 +5399,7 @@ GX_EndLoadTex: @ 0x02073718
 	mvns r1, r1
 	cmp r0, r1
 	beq .L0207372a
-	blx func_01fffddc
+	blx MI_WaitDma
 .L0207372a:
 	ldr r0, data_02073744 @ =0x020dae80
 	ldr r0, [r0, #0x14]
@@ -5479,7 +5479,7 @@ GX_EndLoadTexPltt: @ 0x020737ac
 	mvns r1, r1
 	cmp r0, r1
 	beq .L020737be
-	blx func_01fffddc
+	blx MI_WaitDma
 .L020737be:
 	ldr r0, data_020737d4 @ =0x020dae80
 	ldr r0, [r0, #0xc]
