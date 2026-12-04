@@ -300,7 +300,7 @@ ov03_func_020e6508: @ 0x020e6508
 	add r0, sp, #8
 	movs r1, #1
 	movs r2, #0
-	blx func_01ff9dc0
+	blx CollisionResult_Init
 	movs r3, #0
 	adds r1, r4, #0
 	adds r1, #0x20
@@ -311,7 +311,7 @@ ov03_func_020e6508: @ 0x020e6508
 	adds r2, r1, #0
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	blx func_01ff92fc
+	blx World_ProbeGround
 	cmp r0, #0
 	bne .Lov03_020e6548
 	movs r0, #2
@@ -450,7 +450,7 @@ ov03_func_020e6614: @ 0x020e6614
 	add r0, sp, #0x14
 	adds r1, r5, #0
 	movs r2, #3
-	blx func_01ffb6b8
+	blx Mtx_FromRotation
 	ldr r0, [sp, #0x2c]
 	add r2, sp, #0x44
 	rsbs r0, r0, #0
@@ -1554,7 +1554,7 @@ Obj0E4_State1: @ 0x020e6e68
 	ldr r2, [r5, r2]
 	movs r0, #0
 	lsls r1, r1, #0xc
-	blx func_01ffb1e4
+	blx Math_LerpSinHalf
 	movs r1, #0x2d
 	lsls r1, r1, #4
 	str r0, [r5, r1]
@@ -2197,7 +2197,7 @@ ov03_func_020e73e0: @ 0x020e73e0
 	ldr r0, [r0]
 	adds r2, r1, #0
 	ldr r0, [r0, #4]
-	blx func_01ff92fc
+	blx World_ProbeGround
 	cmp r0, #0
 	bne .Lov03_020e741a
 	movs r0, #6
@@ -2389,7 +2389,7 @@ ov03_func_020e7448: @ 0x020e7448
 	ldr r2, [sp, #0x10]
 	adds r1, r0, #0
 	str r4, [sp, #0x28]
-	blx func_01ffbf94
+	blx VEC_RotateY
 	ldr r0, [sp, #8]
 	add r1, sp, #0x20
 	bl ov03_func_020ee764
@@ -2501,7 +2501,7 @@ Obj0E5_Update: @ 0x020e75fc
 	add r0, sp, #0x24
 	movs r1, #1
 	movs r2, #0
-	blx func_01ff9dc0
+	blx CollisionResult_Init
 	movs r0, #0x92
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -3853,7 +3853,7 @@ ov03_func_020e80a8: @ 0x020e80a8
 	add r0, sp, #8
 	movs r1, #1
 	movs r2, #0
-	blx func_01ff9dc0
+	blx CollisionResult_Init
 	movs r3, #0
 	adds r1, r4, #0
 	adds r1, #0x20
@@ -3864,7 +3864,7 @@ ov03_func_020e80a8: @ 0x020e80a8
 	adds r2, r1, #0
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	blx func_01ff92fc
+	blx World_ProbeGround
 	cmp r0, #0
 	bne .Lov03_020e80e8
 	movs r0, #6
@@ -4459,7 +4459,7 @@ Obj0E2_State8: @ 0x020e851c
 	bl Object_GetPositionXYZ
 	adds r0, r5, #0
 	add r1, sp, #8
-	bl func_01ffb0e0
+	bl Object_GetYawToPoint
 	movs r1, #0x9b
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -5608,7 +5608,7 @@ ov03_func_020e8e28: @ 0x020e8e28
 	str r0, [sp, #0xc]
 	ldr r0, ov03_data_020e8e84 @ =0x020f0888
 	movs r2, #0
-	blx func_01ff9dc0
+	blx CollisionResult_Init
 	movs r3, #0
 	ldr r0, ov03_data_020e8e84 @ =0x020f0888
 	str r3, [sp]
@@ -5618,7 +5618,7 @@ ov03_func_020e8e28: @ 0x020e8e28
 	ldr r0, [r0]
 	adds r2, r6, #0
 	ldr r0, [r0, #4]
-	blx func_01ff92fc
+	blx World_ProbeGround
 	adds r6, r0, #0
 	cmp r4, #0
 	beq .Lov03_020e8e7e
@@ -5626,7 +5626,7 @@ ov03_func_020e8e28: @ 0x020e8e28
 	ldr r1, ov03_data_020e8e84 @ =0x020f0888
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	blx func_01ff9bec
+	blx CollisionResult_GetTextureFlags
 	movs r1, #0x97
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -6097,7 +6097,7 @@ Obj0DE_State1: @ 0x020e916c
 	ldr r2, [r4, r2]
 	movs r0, #0
 	lsls r1, r1, #0xa
-	blx func_01ffb1e4
+	blx Math_LerpSinHalf
 	ldr r1, [r4, #0x24]
 	adds r0, r1, r0
 	movs r1, #0x92
@@ -6211,7 +6211,7 @@ Obj0DE_State2: @ 0x020e9280
 	ldr r2, [r5, r2]
 	movs r0, #0
 	lsls r1, r1, #0xc
-	blx func_01ffb1e4
+	blx Math_LerpSinHalf
 	movs r1, #0xa2
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -7031,7 +7031,7 @@ ov03_func_020e9950: @ 0x020e9950
 	ldr r0, [r0]
 	adds r2, r1, #0
 	ldr r0, [r0, #4]
-	blx func_01ff92fc
+	blx World_ProbeGround
 	cmp r0, #0
 	bne .Lov03_020e998a
 	movs r0, #6
@@ -7144,7 +7144,7 @@ Obj0DF_Update: @ 0x020e99c8
 	add r0, sp, #0x2c
 	movs r1, #1
 	movs r2, #0
-	blx func_01ff9dc0
+	blx CollisionResult_Init
 	movs r0, #0x86
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
@@ -8227,7 +8227,7 @@ Obj15C_Draw: @ 0x020ea264
 	ldr r0, [r0]
 	adds r1, #0x6c
 	add r2, sp, #0
-	bl func_01ffc83c
+	bl DLCache_Begin
 	adds r0, r4, #0
 	adds r0, #0x78
 	add r1, sp, #0
@@ -8235,11 +8235,11 @@ Obj15C_Draw: @ 0x020ea264
 	movs r0, #0x6c
 	ldrsh r0, [r4, r0]
 	add r1, sp, #0
-	bl func_01ffc8fc
+	bl DLCache_End
 .Lov03_020ea2b8:
 	movs r0, #0x6c
 	ldrsh r0, [r4, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 	add sp, #0x14
 	pop {r4, r5, pc}
 

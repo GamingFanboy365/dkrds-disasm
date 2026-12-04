@@ -93,3 +93,6 @@
 0x0210808c WishesScene_StateMain
 0x021080a4 WishesScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
 0x0210c0f8 CharacterSelectScene_StaticInit
+0x021080b0 WishesScene_Create
+0x021080f0 WishesScene_SoundRecorderEnter
+0x02108150 WishesScene_SoundRecorderUpdate

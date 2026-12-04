@@ -127,7 +127,7 @@ Obj061_Draw: @ 0x020ecc7c
 	ldr r0, [r0]
 	adds r1, #0x6c
 	add r2, sp, #0x14
-	bl func_01ffc83c
+	bl DLCache_Begin
 	adds r0, r5, #0
 	adds r0, #0x78
 	add r1, sp, #0x14
@@ -135,11 +135,11 @@ Obj061_Draw: @ 0x020ecc7c
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x14
-	bl func_01ffc8fc
+	bl DLCache_End
 .Lov01_020ecd0c:
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 .Lov01_020ecd14:
 	add sp, #0x1fc
 	add sp, #0x34
@@ -3344,11 +3344,11 @@ Obj107_State1: @ 0x020ee5a4
 	adds r0, r4, r0
 	adds r1, #0x20
 	movs r3, #1
-	bl func_0202bd34
+	bl RibbonTrail_AddPoint
 	ldr r2, ov01_data_020ee6c0 @ =0x01fff7b4
 	add r0, sp, #0x2c
 	movs r1, #1
-	blx func_01ff9dc0
+	blx CollisionResult_Init
 	add r0, sp, #0x2c
 	str r0, [sp]
 	ldr r0, ov01_data_020ee6c4 @ =0x027e0bbc
@@ -3361,7 +3361,7 @@ Obj107_State1: @ 0x020ee5a4
 	ldr r0, [r0, #4]
 	adds r2, r4, r2
 	lsls r3, r3, #0xa
-	blx func_01ff97ac
+	blx World_SweepSphereBetween
 	cmp r0, #0
 	beq .Lov01_020ee6a2
 	ldr r1, ov01_data_020ee6c8 @ =0x027e0bf0
@@ -3369,7 +3369,7 @@ Obj107_State1: @ 0x020ee5a4
 	ldr r1, [r1]
 	adds r0, #0x20
 	adds r1, #0x28
-	blx func_01ffbd20
+	blx VEC_DistanceSqXZ
 	ldr r1, ov01_data_020ee6cc @ =0x01324000
 	cmp r0, r1
 	bge .Lov01_020ee63e
@@ -3395,7 +3395,7 @@ Obj107_State1: @ 0x020ee5a4
 	ldr r1, [sp, #0x38]
 	add r2, sp, #0x20
 	adds r3, r4, r3
-	blx func_01ffbbc8
+	blx VEC_MultAddFx64c
 	ldr r0, [sp, #0x18]
 	ldr r1, ov01_data_020ee6d0 @ =0x0000011d
 	str r0, [sp]
@@ -3900,7 +3900,7 @@ Obj048_Callback1: @ 0x020ee908
 	ldr r0, [sp, #0x20]
 	subs r2, r3, r2
 	str r1, [sp, #0xc]
-	bl func_0202ba54
+	bl Obj10A_SetVelocityXZ
 	movs r2, #0x96
 	movs r0, #0x45
 	ldr r1, [sp, #0x20]
@@ -4412,7 +4412,7 @@ Obj0AD_State3: @ 0x020eedec
 	add r0, sp, #0x50
 	add r1, sp, #8
 	adds r3, r2, #0
-	blx func_01ffbe28
+	blx VEC_ToAngles
 	ldr r2, [sp, #0xc]
 	ldr r0, [sp, #8]
 	subs r2, #0x80
@@ -4501,7 +4501,7 @@ Obj0AD_State3: @ 0x020eedec
 	add r0, sp, #0x14
 	adds r1, #0x38
 	movs r2, #3
-	blx func_01ffb6b8
+	blx Mtx_FromRotation
 	add r0, sp, #0x14
 	add r1, sp, #0x44
 	movs r2, #2
@@ -6666,11 +6666,11 @@ Obj10C_Update: @ 0x020eff98
 	ldr r0, ov01_data_020f0074 @ =0x027e0c48
 	movs r1, #0
 	ldr r0, [r0]
-	bl func_02036ba0
+	bl Racer_StartAutopilot
 	ldr r0, ov01_data_020f0074 @ =0x027e0c48
 	movs r1, #1
 	ldr r0, [r0]
-	bl func_02034e04
+	bl Racer_SetControlMode
 	ldr r0, ov01_data_020f0074 @ =0x027e0c48
 	movs r1, #1
 	ldr r0, [r0]
@@ -7076,7 +7076,7 @@ ov01_func_020f02c8: @ 0x020f02c8
 	ldr r2, [r3, #0xc]
 	ldr r3, [r3, #0x10]
 	adds r0, r4, #0
-	bl func_02039a60
+	bl Racer_Teleport
 	ldr r0, [r5, #0x4c]
 	cmp r0, #3
 	beq .Lov01_020f032a
@@ -7611,7 +7611,7 @@ ov01_func_020f0740: @ 0x020f0740
 	beq .Lov01_020f0764
 	adds r0, r4, #0
 	movs r1, #3
-	bl func_02034e04
+	bl Racer_SetControlMode
 	bl func_020513a8
 	cmp r0, #0
 	beq .Lov01_020f0764
@@ -7875,7 +7875,7 @@ Obj10EBase_State3: @ 0x020f07c8
 	bne .Lov01_020f09a8
 .Lov01_020f095e:
 	adds r0, r6, #0
-	blx func_01ffbd78
+	blx VEC_MagSq
 	ldr r1, ov01_data_020f09e4 @ =0x0000019a
 	cmp r0, r1
 	blt .Lov01_020f097c

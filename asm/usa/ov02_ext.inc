@@ -21,14 +21,14 @@
 	.type Math_ModHW, %function
 	.set VEC_Scale, 0x01ffbb10
 	.type VEC_Scale, %function
-	.set func_01ffbb80, 0x01ffbb80
-	.type func_01ffbb80, %function
-	.set func_01ffbba4, 0x01ffbba4
-	.type func_01ffbba4, %function
+	.set Vec2_Equals, 0x01ffbb80
+	.type Vec2_Equals, %function
+	.set VEC_IsZero, 0x01ffbba4
+	.type VEC_IsZero, %function
 	.set VEC_DistanceSq, 0x01ffbc9c
 	.type VEC_DistanceSq, %function
-	.set func_01ffbe28, 0x01ffbe28
-	.type func_01ffbe28, %function
+	.set VEC_ToAngles, 0x01ffbe28
+	.type VEC_ToAngles, %function
 	.set VEC_Zero, 0x01ffbeec
 	.type VEC_Zero, %function
 	.set Math_Sin, 0x01ffc288
@@ -37,12 +37,12 @@
 	.type Math_Cos, %function
 	.thumb_set GeomBuffer_BeginDL, 0x01ffc7c5
 	.thumb_set GeomBuffer_EndDL, 0x01ffc7fd
-	.thumb_set func_01ffc83c, 0x01ffc83d
-	.thumb_set func_01ffc8b4, 0x01ffc8b5
-	.thumb_set func_01ffc8c4, 0x01ffc8c5
-	.thumb_set func_01ffc8fc, 0x01ffc8fd
-	.set func_01ffce70, 0x01ffce70
-	.type func_01ffce70, %function
+	.thumb_set DLCache_Begin, 0x01ffc83d
+	.thumb_set DLCache_ClearOwner, 0x01ffc8b5
+	.thumb_set DLCache_Queue, 0x01ffc8c5
+	.thumb_set DLCache_End, 0x01ffc8fd
+	.set Billboard3D_Draw, 0x01ffce70
+	.type Billboard3D_Draw, %function
 	.set SceneBase_OnHBlank, 0x01fff76c
 	.type SceneBase_OnHBlank, %function
 	.set OS_EnableInterrupts, 0x01fffa54
@@ -332,7 +332,7 @@
 	.thumb_set operator_delete, 0x0201fe25
 	.thumb_set operator_delete_array, 0x0201fe2d
 	.thumb_set func_020227e4, 0x020227e5
-	.thumb_set func_0203cf64, 0x0203cf65
+	.thumb_set Racer_GetCharacterAssetsForVehicle, 0x0203cf65
 	.thumb_set func_0203db14, 0x0203db15
 	.set func_0203dbcc, 0x0203dbcc
 	.type func_0203dbcc, %function

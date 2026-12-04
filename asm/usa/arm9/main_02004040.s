@@ -840,7 +840,7 @@ func_020045f8: @ 0x020045f8
 	movs r3, #1
 	str r3, [sp]
 	add r3, sp, #0
-	blx func_01ff9fdc
+	blx World_FindSegmentsAtPoint
 	cmp r0, #0
 	beq .L02004610
 	ldr r0, [sp, #0xc]
@@ -936,7 +936,7 @@ Segment_Draw: @ 0x0200465c
 	ldr r0, [sp, #0x40]
 	add r0, r0, #0x20000
 	str r0, [sp, #0x38]
-	bl func_01ffce34
+	bl MirrorMode_GetCullMode
 	str r0, [sp, #0x34]
 	ldr r0, [sp, #0x18]
 	cmp r0, #0
@@ -1154,7 +1154,7 @@ Segment_Draw: @ 0x0200465c
 	ldrsh r1, [r6]
 	ldrsh r2, [r6, #2]
 	ldrsh r3, [r6, #4]
-	bl func_01ffcd74
+	bl G3C_VtxCompact
 	b .L02004a74
 .L02004a48:
 	ldrsh r1, [sl]
@@ -1167,7 +1167,7 @@ Segment_Draw: @ 0x0200465c
 	ldrsh r1, [r6]
 	ldrsh r2, [r6, #2]
 	ldrsh r3, [r6, #4]
-	bl func_01ffcd94
+	bl G3C_VtxCompactRel
 .L02004a74:
 	mov sl, r6
 	add r4, r4, #0xa
@@ -1316,15 +1316,15 @@ func_02004b4c: @ 0x02004b4c
 	str r1, [sp, #0x44]
 	adds r1, r0, #0
 	movs r2, #6
-	blx func_01ffbf00
+	blx VEC_ShiftLeft
 	add r0, sp, #0x38
 	adds r1, r0, #0
 	movs r2, #6
-	blx func_01ffbf00
+	blx VEC_ShiftLeft
 	add r0, sp, #0x44
 	adds r1, r0, #0
 	movs r2, #6
-	blx func_01ffbf00
+	blx VEC_ShiftLeft
 	add r0, sp, #0x38
 	add r1, sp, #0x2c
 	add r2, sp, #0x14
@@ -1487,12 +1487,12 @@ func_02004cc8: @ 0x02004cc8
 	str r2, [sp, #0x24]
 	adds r0, r7, #0
 	adds r2, r1, #0
-	blx func_01ffbdc8
+	blx VEC_MinMax
 	add r1, sp, #0xc
 	adds r0, r7, #0
 	add r2, sp, #0
 	adds r3, r1, #0
-	blx func_01ffbdc8
+	blx VEC_MinMax
 	ldrh r0, [r5, #6]
 	adds3 r6, r6, 1
 	adds3 r4, r4, 6
@@ -5527,7 +5527,7 @@ func_020069f0: @ 0x020069f0
 	bl func_0200fd68
 	ldr r1, [r5, #0x24]
 	add r0, sp, #0
-	blx func_01ffbedc
+	blx VEC_Fill
 	adds r0, r4, #0
 	add r1, sp, #0
 	adds r2, r4, #0
@@ -5697,13 +5697,13 @@ func_02006ab4: @ 0x02006ab4
 	ldr r1, [sp, #0x14]
 	add r2, sb, r7
 	mov r4, r0
-	bl func_01ff9e18
+	bl Segment_OverlapsRectXZ
 	cmp r0, #0
 	beq .L02006c74
 	mov r0, r8
 	mov r1, r4
 	mov r2, r6
-	blx func_01ff9de0
+	blx SegmentList_AddUnique
 .L02006c74:
 	ldr r0, [sp, #8]
 	add r5, r5, #1
@@ -5802,13 +5802,13 @@ func_02006cd4: @ 0x02006cd4
 	ldr r1, [sp, #0x10]
 	add r2, r5, sb
 	mov r4, r0
-	bl func_01ff9e18
+	bl Segment_OverlapsRectXZ
 	cmp r0, #0
 	beq .L02006df0
 	mov r0, r8
 	mov r1, r4
 	mov r2, r7
-	blx func_01ff9de0
+	blx SegmentList_AddUnique
 .L02006df0:
 	ldr r0, [sp, #4]
 	add r6, r6, #1
@@ -5958,7 +5958,7 @@ func_02006eb4: @ 0x02006eb4
 	ldr r0, [r5, #0x38]
 	adds r1, #0x24
 	add r2, sp, #0x34
-	bl func_01ffc83c
+	bl DLCache_Begin
 	adds r0, r5, #0
 	adds r0, #0x28
 	add r1, sp, #0x34
@@ -5966,11 +5966,11 @@ func_02006eb4: @ 0x02006eb4
 	movs r0, #0x24
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x34
-	bl func_01ffc8fc
+	bl DLCache_End
 .L02006f20:
 	movs r0, #0x24
 	ldrsh r0, [r5, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 	add sp, #0x48
 	pop {r3, r4, r5, pc}
 
@@ -6299,7 +6299,7 @@ func_02007170: @ 0x02007170
 	str r1, [sp, #0x40]
 	add r1, sp, #0x2c
 	str r7, [sp, #0x2c]
-	blx func_01ff9ed0
+	blx World_FindBoxCornerSegments
 	str r4, [sp, #0x28]
 	str r4, [sp, #0x24]
 	str r4, [sp, #0x20]
@@ -6618,7 +6618,7 @@ func_020073f4: @ 0x020073f4
 	sub sp, #0x18
 	adds r5, r0, #0
 	adds r7, r1, #0
-	bl func_01ffa2d0
+	bl SegmentBounds_Draw
 	add r0, sp, #4
 	bl GeomBuffer_BeginDL
 	ldr r0, [r5, #0x34]
@@ -6635,7 +6635,7 @@ func_020073f4: @ 0x020073f4
 	ldr r2, [r5, #0x2c]
 	adds r0, r0, r4
 	adds r1, r7, #0
-	blx func_01ffa748
+	blx WaterPatch_Draw
 	ldr r0, [r5, #0x34]
 	adds3 r6, r6, 1
 	adds r4, #0x28
@@ -6887,12 +6887,12 @@ FaceRange_ComputeBounds: @ 0x02007580
 	str r2, [sp, #0x1c]
 	adds r1, r7, #0
 	adds r2, r0, #0
-	blx func_01ffbdc8
+	blx VEC_MinMax
 	add r0, sp, #0x28
 	adds r1, r7, #0
 	add r2, sp, #0x10
 	adds r3, r0, #0
-	blx func_01ffbdc8
+	blx VEC_MinMax
 	adds r5, #0xa
 	cmp r5, #0x1e
 	blt .L020075d6

@@ -40,7 +40,7 @@ ov02_func_020f64b0: @ 0x020f64b0
 	adds r4, r0, #0
 	ldr r0, ov02_data_020f6590 @ =0x00000d94
 	adds r0, r4, r0
-	blx func_01ffbba4
+	blx VEC_IsZero
 	cmp r0, #0
 	bne .Lov02_020f658a
 	ldr r2, ov02_data_020f6594 @ =0x00000da4
@@ -450,7 +450,7 @@ ov02_func_020f67c8: @ 0x020f67c8
 	subs r1, r2, #1
 	lsls r1, r1, #3
 	adds r1, r0, r1
-	blx func_01ffbb80
+	blx Vec2_Equals
 	cmp r0, #0
 	beq .Lov02_020f67e8
 	movs r0, #1
@@ -623,7 +623,7 @@ ov02_func_020f68d0: @ 0x020f68d0
 .Lov02_020f6924:
 	ldr r1, [sp]
 	adds r0, r6, #0
-	blx func_01ffbb80
+	blx Vec2_Equals
 	cmp r0, #0
 	beq .Lov02_020f696c
 	cmp r4, #0
@@ -941,7 +941,7 @@ ov02_func_020f6b60: @ 0x020f6b60
 	ldr r0, ov02_data_020f6bec @ =0x00000dfc
 	add r1, sp, #8
 	adds r0, r4, r0
-	blx func_01ffbb80
+	blx Vec2_Equals
 	cmp r0, #0
 	bne .Lov02_020f6be4
 	ldr r0, [sp, #8]

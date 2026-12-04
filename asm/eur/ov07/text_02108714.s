@@ -6842,7 +6842,7 @@ ov07_data_0210c170: @ 0x0210c170
 ov07_data_0210c180: @ 0x0210c180
 	.word WishesScene_ShopUpdate, 0x00000000, WishesScene_SoundRecorderLeave, 0x00000000
 ov07_data_0210c190: @ 0x0210c190
-	.word ov07_func_02108150, 0x00000000
+	.word WishesScene_SoundRecorderUpdate, 0x00000000
 ov07_data_0210c198: @ 0x0210c198
 	.word 0x0000002c, 0x00000001
 ov07_data_0210c1a0: @ 0x0210c1a0
@@ -6862,7 +6862,7 @@ ov07_data_0210c1e0: @ 0x0210c1e0
 ov07_data_0210c1f0: @ 0x0210c1f0
 	.word WishesScene_NameEntryUpdate, 0x00000000, 0x00000000, 0x00000000
 ov07_data_0210c200: @ 0x0210c200
-	.word ov07_func_021080b0
+	.word WishesScene_Create
 ov07_data_0210c204: @ 0x0210c204
 	.word 0x00000011, ov07_data_0210c264, 0x00000001, 0x00000000
 	.word 0x00000000

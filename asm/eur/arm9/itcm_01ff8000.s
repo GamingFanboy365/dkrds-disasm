@@ -332,8 +332,8 @@ Anim_SamplePose: @ 0x01ff821c
 data_01ff84cc: @ 0x01ff84cc
 	.word 0x00000fff
 
-	arm_func_start func_01ff84d0
-func_01ff84d0: @ 0x01ff84d0
+	arm_func_start World_TestSegmentBit
+World_TestSegmentBit: @ 0x01ff84d0
 	ldr r0, [r0]
 	ldr r0, [r0]
 	cmp r2, r0
@@ -346,8 +346,8 @@ func_01ff84d0: @ 0x01ff84d0
 	and r0, r0, r2, lsl r1
 	bx lr
 
-	arm_func_start func_01ff84fc
-func_01ff84fc: @ 0x01ff84fc
+	arm_func_start Face_ContainsPoint2D
+Face_ContainsPoint2D: @ 0x01ff84fc
 	push {r4, r5, r6, r7, r8, sb, sl, fp, ip}
 	ldr r6, [r0, #8]
 	mov r8, #0
@@ -416,8 +416,8 @@ func_01ff84fc: @ 0x01ff84fc
 data_01ff85fc: @ 0x01ff85fc
 	.word 0x000003ff
 
-	arm_func_start func_01ff8600
-func_01ff8600: @ 0x01ff8600
+	arm_func_start Face_OverlapsBox
+Face_OverlapsBox: @ 0x01ff8600
 	push {r4, r5, r6, r7, r8}
 	ldr r0, [r0, #8]
 	mov r3, #0x400
@@ -455,8 +455,8 @@ func_01ff8600: @ 0x01ff8600
 	pop {r4, r5, r6, r7, r8}
 	bx lr
 
-	arm_func_start func_01ff868c
-func_01ff868c: @ 0x01ff868c
+	arm_func_start Face_IntersectsSphere
+Face_IntersectsSphere: @ 0x01ff868c
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x3c
 	mov r7, r0
@@ -504,7 +504,7 @@ func_01ff868c: @ 0x01ff868c
 	add r2, sp, #0x24
 	mov r0, r7
 	mov r1, r6
-	bl func_01ff84fc
+	bl Face_ContainsPoint2D
 	cmp r0, #0
 	addne sp, sp, #0x3c
 	movne r0, #1
@@ -566,8 +566,8 @@ func_01ff868c: @ 0x01ff868c
 data_01ff8834: @ 0x01ff8834
 	.word 0x000003ff
 
-	arm_func_start func_01ff8838
-func_01ff8838: @ 0x01ff8838
+	arm_func_start Face_SweepSphere
+Face_SweepSphere: @ 0x01ff8838
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x4c
 	str r0, [sp]
@@ -695,7 +695,7 @@ func_01ff8838: @ 0x01ff8838
 	ldr r0, [sp]
 	mov r1, fp
 	add r2, sp, #0x10
-	bl func_01ff84fc
+	bl Face_ContainsPoint2D
 	cmp r0, #0
 	bne .L01ff8a58
 	add r0, sp, #0x1c
@@ -741,8 +741,8 @@ func_01ff8838: @ 0x01ff8838
 data_01ff8ac8: @ 0x01ff8ac8
 	.word 0x000003ff
 
-	arm_func_start func_01ff8acc
-func_01ff8acc: @ 0x01ff8acc
+	arm_func_start Face_IntersectRay
+Face_IntersectRay: @ 0x01ff8acc
 	push {r4, r5, r6, r7, r8, sb, lr}
 	sub sp, sp, #0x1c
 	mov r8, r0
@@ -751,7 +751,7 @@ func_01ff8acc: @ 0x01ff8acc
 	add r0, r6, #0x18
 	add r1, r8, #2
 	mov r5, r3
-	bl func_01ffc214
+	bl VEC_DotProductFx16
 	movs r4, r0
 	addpl sp, sp, #0x1c
 	movpl r0, #0
@@ -773,11 +773,11 @@ func_01ff8acc: @ 0x01ff8acc
 	ldrsh r2, [r3, #4]
 	lsl r2, r2, #6
 	str r2, [sp, #0x18]
-	bl func_01ffc214
+	bl VEC_DotProductFx16
 	mov sb, r0
 	mov r0, r6
 	add r1, r8, #2
-	bl func_01ffc214
+	bl VEC_DotProductFx16
 	sub r0, sb, r0
 	cmp r0, #0
 	addgt sp, sp, #0x1c
@@ -787,7 +787,7 @@ func_01ff8acc: @ 0x01ff8acc
 	blx FX_DivAsync
 	add r0, r6, #0xc
 	add r1, r8, #2
-	bl func_01ffc214
+	bl VEC_DotProductFx16
 	sub r0, r0, sb
 	cmp r0, #0
 	addgt sp, sp, #0x1c
@@ -800,11 +800,11 @@ func_01ff8acc: @ 0x01ff8acc
 	mov r6, r0
 	mov sb, r1
 	str r4, [sp]
-	bl func_01ffbbc8
+	bl VEC_MultAddFx64c
 	mov r2, r4
 	mov r0, r8
 	mov r1, r7
-	bl func_01ff84fc
+	bl Face_ContainsPoint2D
 	cmp r0, #0
 	movne r0, #1
 	stmne r5, {r6, sb}
@@ -814,19 +814,19 @@ func_01ff8acc: @ 0x01ff8acc
 data_01ff8bdc: @ 0x01ff8bdc
 	.word 0x000003ff
 
-	arm_func_start func_01ff8be0
-func_01ff8be0: @ 0x01ff8be0
+	arm_func_start Segment_Raycast
+Segment_Raycast: @ 0x01ff8be0
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x60
 	mov r8, r2
 	add r2, sp, #0x3c
 	mov sl, r0
 	mov sb, r1
-	bl func_01ff9810
+	bl Segment_RayToLocal
 	add r1, sp, #0x3c
 	add r2, sp, #0x24
 	mov r0, sl
-	bl func_01ff9910
+	bl Segment_GetRayOccupancyMask
 	ldrh r4, [sl, #4]
 	add r5, sl, #0x6c
 	mov r1, #0xc
@@ -883,14 +883,14 @@ func_01ff8be0: @ 0x01ff8be0
 	mov r0, r6
 	add r1, sl, r4
 	add r2, sp, #0x24
-	bl func_01ff8600
+	bl Face_OverlapsBox
 	cmp r0, #0
 	beq .L01ff8d6c
 	mov r0, r6
 	add r1, sl, r4
 	add r2, sp, #0x3c
 	add r3, sp, #0x1c
-	bl func_01ff8acc
+	bl Face_IntersectRay
 	cmp r0, #0
 	beq .L01ff8d6c
 	str sl, [sp]
@@ -902,7 +902,7 @@ func_01ff8be0: @ 0x01ff8be0
 	str r2, [sp, #8]
 	ldr r2, [sp, #0x1c]
 	ldr r3, [sp, #0x20]
-	bl func_01ff9c54
+	bl CollisionResult_Insert
 	cmp r0, #0
 	beq .L01ff8d6c
 	ldr r1, [sb]
@@ -933,19 +933,19 @@ func_01ff8be0: @ 0x01ff8be0
 	add sp, sp, #0x60
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_01ff8d9c
-func_01ff8d9c: @ 0x01ff8d9c
+	arm_func_start Segment_SweepSphere
+Segment_SweepSphere: @ 0x01ff8d9c
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x64
 	mov r8, r2
 	add r2, sp, #0x3c
 	mov sl, r0
 	mov sb, r1
-	bl func_01ff988c
+	bl Segment_SweepToLocal
 	add r1, sp, #0x3c
 	add r2, sp, #0x24
 	mov r0, sl
-	bl func_01ff998c
+	bl Segment_GetSweepOccupancyMask
 	ldrh r3, [sl, #4]
 	add r5, sl, #0x6c
 	mov r1, #0xc
@@ -1000,14 +1000,14 @@ func_01ff8d9c: @ 0x01ff8d9c
 	mov r0, r6
 	add r1, sl, r4
 	add r2, sp, #0x24
-	bl func_01ff8600
+	bl Face_OverlapsBox
 	cmp r0, #0
 	beq .L01ff8f20
 	mov r0, r6
 	add r1, sl, r4
 	add r2, sp, #0x3c
 	add r3, sp, #0x1c
-	bl func_01ff8838
+	bl Face_SweepSphere
 	cmp r0, #0
 	beq .L01ff8f20
 	str sl, [sp]
@@ -1019,7 +1019,7 @@ func_01ff8d9c: @ 0x01ff8d9c
 	str r2, [sp, #8]
 	ldr r2, [sp, #0x1c]
 	ldr r3, [sp, #0x20]
-	bl func_01ff9c54
+	bl CollisionResult_Insert
 	cmp r0, #0
 	beq .L01ff8f20
 	ldr r1, [sb]
@@ -1051,8 +1051,8 @@ func_01ff8d9c: @ 0x01ff8d9c
 	add sp, sp, #0x64
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_01ff8f50
-func_01ff8f50: @ 0x01ff8f50
+	arm_func_start CollisionResult_RetestRay
+CollisionResult_RetestRay: @ 0x01ff8f50
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x28
 	mov sl, r1
@@ -1079,12 +1079,12 @@ func_01ff8f50: @ 0x01ff8f50
 	add r7, r0, r1
 	ldr r1, [sp]
 	mov r6, r0
-	bl func_01ff9810
+	bl Segment_RayToLocal
 .L01ff8fb8:
 	mov r0, r6
 	mov r1, r4
 	mov r2, #0
-	bl func_01ff9910
+	bl Segment_GetRayOccupancyMask
 	ldr r1, [r8, #0x34]
 	and r0, r1, r0
 	tst r0, #0xff
@@ -1099,7 +1099,7 @@ func_01ff8f50: @ 0x01ff8f50
 	mov r1, r7
 	mov r2, r4
 	add r3, r8, #0x28
-	bl func_01ff8acc
+	bl Face_IntersectRay
 	cmp r0, #0
 	beq .L01ff9070
 	ldr r3, [r8, #0x28]
@@ -1142,8 +1142,8 @@ func_01ff8f50: @ 0x01ff8f50
 	add sp, sp, #0x28
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_01ff9098
-func_01ff9098: @ 0x01ff9098
+	arm_func_start World_Raycast
+World_Raycast: @ 0x01ff9098
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x108
 	mov r5, r1
@@ -1151,7 +1151,7 @@ func_01ff9098: @ 0x01ff9098
 	mov r6, r0
 	mov r0, r5
 	mov r1, r4
-	bl func_01ff8f50
+	bl CollisionResult_RetestRay
 	cmp r0, #0
 	bne .L01ff912c
 	mov r0, #0x20
@@ -1166,7 +1166,7 @@ func_01ff9098: @ 0x01ff9098
 	mov r0, r6
 	mov r1, r5
 	add r2, r5, #0xc
-	bl func_01ffa0b8
+	bl World_FindSegmentsAlongLine
 	ldr r0, [sp, #4]
 	mov r7, #0
 	cmp r0, #0
@@ -1177,7 +1177,7 @@ func_01ff9098: @ 0x01ff9098
 	ldr r0, [r0, #8]
 	mov r1, r5
 	mov r2, r4
-	bl func_01ff8be0
+	bl Segment_Raycast
 	ldr r0, [sp, #4]
 	add r7, r7, #1
 	cmp r7, r0
@@ -1190,8 +1190,8 @@ func_01ff9098: @ 0x01ff9098
 	add sp, sp, #0x108
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_01ff9144
-func_01ff9144: @ 0x01ff9144
+	arm_func_start World_RaycastDual
+World_RaycastDual: @ 0x01ff9144
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x108
 	mov sl, r1
@@ -1202,11 +1202,11 @@ func_01ff9144: @ 0x01ff9144
 	mov r1, sb
 	ldr r7, [sp, #0x130]
 	ldr r6, [sp, #0x134]
-	bl func_01ff8f50
+	bl CollisionResult_RetestRay
 	mov r4, r0
 	mov r0, sl
 	mov r1, r8
-	bl func_01ff8f50
+	bl CollisionResult_RetestRay
 	mov fp, r0
 	cmp r4, #0
 	cmpne fp, #0
@@ -1217,7 +1217,7 @@ func_01ff9144: @ 0x01ff9144
 	mov r1, sl
 	add r2, sl, #0xc
 	str ip, [sp]
-	bl func_01ffa0b8
+	bl World_FindSegmentsAlongLine
 	cmp r4, #0
 	bne .L01ff920c
 	mov r5, #0
@@ -1238,7 +1238,7 @@ func_01ff9144: @ 0x01ff9144
 	beq .L01ff91fc
 	mov r1, sl
 	mov r2, sb
-	bl func_01ff8be0
+	bl Segment_Raycast
 .L01ff91fc:
 	ldr r0, [sp, #4]
 	add r5, r5, #1
@@ -1265,7 +1265,7 @@ func_01ff9144: @ 0x01ff9144
 	beq .L01ff925c
 	mov r1, sl
 	mov r2, r8
-	bl func_01ff8be0
+	bl Segment_Raycast
 .L01ff925c:
 	ldr r0, [sp, #4]
 	add r5, r5, #1
@@ -1281,13 +1281,13 @@ func_01ff9144: @ 0x01ff9144
 	add sp, sp, #0x108
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_01ff928c
-func_01ff928c: @ 0x01ff928c
+	arm_func_start Collision_FilterAcceptAll
+Collision_FilterAcceptAll: @ 0x01ff928c
 	mov r0, #1
 	bx lr
 
-	arm_func_start func_01ff9294
-func_01ff9294: @ 0x01ff9294
+	arm_func_start World_RaycastBetween
+World_RaycastBetween: @ 0x01ff9294
 	push {r4, r5, lr}
 	sub sp, sp, #0x24
 	ldr ip, [r1]
@@ -1311,12 +1311,12 @@ func_01ff9294: @ 0x01ff9294
 	add r1, sp, #0
 	mov r0, r4
 	mov r2, r5
-	bl func_01ff9098
+	bl World_Raycast
 	add sp, sp, #0x24
 	pop {r4, r5, pc}
 
-	arm_func_start func_01ff92fc
-func_01ff92fc: @ 0x01ff92fc
+	arm_func_start World_ProbeGround
+World_ProbeGround: @ 0x01ff92fc
 	push {r3, r4, r5, r6, r7, r8, lr}
 	sub sp, sp, #0x7c
 	ldr r4, [sp, #0x9c]
@@ -1330,7 +1330,7 @@ func_01ff92fc: @ 0x01ff92fc
 	ldr r2, data_01ff942c @ =0x01fff7b4
 	mov r0, r4
 	mov r1, #1
-	bl func_01ff9dc0
+	bl CollisionResult_Init
 .L01ff9334:
 	ldr lr, [r8]
 	add r0, sp, #0x1c
@@ -1349,7 +1349,7 @@ func_01ff92fc: @ 0x01ff92fc
 	add r1, sp, #0x10
 	mov r0, r7
 	mov r2, r4
-	bl func_01ff9098
+	bl World_Raycast
 	ldrsh r0, [r4, #6]
 	cmp r0, #0
 	ble .L01ff941c
@@ -1366,7 +1366,7 @@ func_01ff92fc: @ 0x01ff92fc
 	ldr r1, [r4, #0xc]
 	add r2, sp, #0x28
 	add r3, sp, #0x10
-	bl func_01ffbbc8
+	bl VEC_MultAddFx64c
 	add r1, sp, #4
 	mov r2, r6
 	mov r3, r6
@@ -1386,7 +1386,7 @@ func_01ff92fc: @ 0x01ff92fc
 	cmp r0, #0
 	beq .L01ff9410
 	mov r0, r4
-	bl func_01ff9bac
+	bl CollisionResult_GetRangeFlags
 	ldr r1, [sp, #0x98]
 	str r0, [r1]
 .L01ff9410:
@@ -1401,16 +1401,16 @@ func_01ff92fc: @ 0x01ff92fc
 data_01ff942c: @ 0x01ff942c
 	.word func_01fff7b4
 
-	arm_func_start func_01ff9430
-func_01ff9430: @ 0x01ff9430
+	arm_func_start World_IsLineClear
+World_IsLineClear: @ 0x01ff9430
 	ldr ip, data_01ff943c @ =0x01ff9440
 	mov r3, #0
 	bx ip
 data_01ff943c: @ 0x01ff943c
-	.word func_01ff9440
+	.word World_IsLineClearFiltered
 
-	arm_func_start func_01ff9440
-func_01ff9440: @ 0x01ff9440
+	arm_func_start World_IsLineClearFiltered
+World_IsLineClearFiltered: @ 0x01ff9440
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #0x6c
 	mov r4, r0
@@ -1419,7 +1419,7 @@ func_01ff9440: @ 0x01ff9440
 	add r0, sp, #0x24
 	mov r2, r3
 	mov r1, #1
-	bl func_01ff9dc0
+	bl CollisionResult_Init
 	ldr r1, [r6]
 	add r0, sp, #0xc
 	str r1, [sp]
@@ -1439,7 +1439,7 @@ func_01ff9440: @ 0x01ff9440
 	add r1, sp, #0
 	add r2, sp, #0x24
 	mov r0, r4
-	bl func_01ff9098
+	bl World_Raycast
 	ldrsh r0, [sp, #0x2a]
 	cmp r0, #0
 	moveq r0, #1
@@ -1447,8 +1447,8 @@ func_01ff9440: @ 0x01ff9440
 	add sp, sp, #0x6c
 	pop {r3, r4, r5, r6, pc}
 
-	arm_func_start func_01ff94cc
-func_01ff94cc: @ 0x01ff94cc
+	arm_func_start World_CollectFacesInSphere
+World_CollectFacesInSphere: @ 0x01ff94cc
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc4
 	mov r4, #8
@@ -1486,11 +1486,11 @@ func_01ff94cc: @ 0x01ff94cc
 	add r1, sp, #0x54
 	add r2, sp, #0x2c
 	mov r0, r6
-	bl func_01ff988c
+	bl Segment_SweepToLocal
 	add r1, sp, #0x2c
 	add r2, sp, #0x14
 	mov r0, r6
-	bl func_01ff998c
+	bl Segment_GetSweepOccupancyMask
 	add r1, r6, #0x6c
 	ldrh r5, [r6, #4]
 	mov r2, #0xc
@@ -1551,7 +1551,7 @@ func_01ff94cc: @ 0x01ff94cc
 	mov r0, r7
 	add r1, r6, r4
 	add r2, sp, #0x14
-	bl func_01ff8600
+	bl Face_OverlapsBox
 	cmp r0, #0
 	beq .L01ff96c4
 	cmp fp, #0
@@ -1560,7 +1560,7 @@ func_01ff94cc: @ 0x01ff94cc
 	mov r0, r7
 	add r1, r6, r4
 	add r2, sp, #0x54
-	bl func_01ff868c
+	bl Face_IntersectsSphere
 	cmp r0, #0
 	beq .L01ff96c4
 .L01ff9688:
@@ -1607,8 +1607,8 @@ func_01ff94cc: @ 0x01ff94cc
 	add sp, sp, #0xc4
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_01ff9718
-func_01ff9718: @ 0x01ff9718
+	arm_func_start World_SweepSphere
+World_SweepSphere: @ 0x01ff9718
 	push {r4, r5, r6, r7, lr}
 	sub sp, sp, #0x4c
 	mov r5, #8
@@ -1636,7 +1636,7 @@ func_01ff9718: @ 0x01ff9718
 	ldr r0, [r0, #8]
 	mov r1, r5
 	mov r2, r4
-	bl func_01ff8d9c
+	bl Segment_SweepSphere
 	ldr r0, [sp, #8]
 	add r7, r7, #1
 	cmp r7, r0
@@ -1649,8 +1649,8 @@ func_01ff9718: @ 0x01ff9718
 	add sp, sp, #0x4c
 	pop {r4, r5, r6, r7, pc}
 
-	arm_func_start func_01ff97ac
-func_01ff97ac: @ 0x01ff97ac
+	arm_func_start World_SweepSphereBetween
+World_SweepSphereBetween: @ 0x01ff97ac
 	push {r4, lr}
 	sub sp, sp, #0x28
 	ldr ip, [r1]
@@ -1673,12 +1673,12 @@ func_01ff97ac: @ 0x01ff97ac
 	ldr r2, [sp, #0x30]
 	add r1, sp, #0
 	mov r0, r4
-	bl func_01ff9718
+	bl World_SweepSphere
 	add sp, sp, #0x28
 	pop {r4, pc}
 
-	arm_func_start func_01ff9810
-func_01ff9810: @ 0x01ff9810
+	arm_func_start Segment_RayToLocal
+Segment_RayToLocal: @ 0x01ff9810
 	ldr ip, [r1]
 	ldr r3, [r0, #0x24]
 	sub r3, ip, r3
@@ -1711,8 +1711,8 @@ func_01ff9810: @ 0x01ff9810
 	str r0, [r2, #0x20]
 	bx lr
 
-	arm_func_start func_01ff988c
-func_01ff988c: @ 0x01ff988c
+	arm_func_start Segment_SweepToLocal
+Segment_SweepToLocal: @ 0x01ff988c
 	ldr ip, [r1]
 	ldr r3, [r0, #0x24]
 	sub r3, ip, r3
@@ -1747,8 +1747,8 @@ func_01ff988c: @ 0x01ff988c
 	str r0, [r2, #0x24]
 	bx lr
 
-	arm_func_start func_01ff9910
-func_01ff9910: @ 0x01ff9910
+	arm_func_start Segment_GetRayOccupancyMask
+Segment_GetRayOccupancyMask: @ 0x01ff9910
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x18
 	movs r6, r2
@@ -1758,7 +1758,7 @@ func_01ff9910: @ 0x01ff9910
 	mov r2, r6
 	add r1, r1, #0xc
 	add r3, r6, #0xc
-	bl func_01ffbdc8
+	bl VEC_MinMax
 	ldr r0, [r6]
 	ldr r1, [r6, #0xc]
 	ldr r2, [r7, #0x54]
@@ -1781,8 +1781,8 @@ func_01ff9910: @ 0x01ff9910
 	add sp, sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_01ff998c
-func_01ff998c: @ 0x01ff998c
+	arm_func_start Segment_GetSweepOccupancyMask
+Segment_GetSweepOccupancyMask: @ 0x01ff998c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, sp, #0x18
 	movs r4, r2
@@ -1793,7 +1793,7 @@ func_01ff998c: @ 0x01ff998c
 	mov r2, r4
 	add r1, r5, #0xc
 	add r3, r4, #0xc
-	bl func_01ffbdc8
+	bl VEC_MinMax
 	ldr r1, [r4]
 	ldr r0, [r5, #0x24]
 	sub r0, r1, r0
@@ -1840,8 +1840,8 @@ func_01ff998c: @ 0x01ff998c
 	add sp, sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_01ff9a6c
-func_01ff9a6c: @ 0x01ff9a6c
+	arm_func_start Segment_GetFaceOccupancyMask
+Segment_GetFaceOccupancyMask: @ 0x01ff9a6c
 	push {r4, r5, r6, lr}
 	sub sp, sp, #0x48
 	ldr r3, [r1, #8]
@@ -1881,17 +1881,17 @@ func_01ff9a6c: @ 0x01ff9a6c
 	str r5, [sp, #0x1c]
 	ldrsh r5, [r6, #4]
 	str r5, [sp, #0x20]
-	bl func_01ffbdc8
+	bl VEC_MinMax
 	add r0, sp, #0x3c
 	add r1, sp, #0x18
 	add r3, sp, #0x24
 	mov r2, r0
-	bl func_01ffbdc8
+	bl VEC_MinMax
 	add r0, sp, #0x30
 	add r1, sp, #0x18
 	add r2, sp, #0x24
 	mov r3, r0
-	bl func_01ffbdc8
+	bl VEC_MinMax
 	add r1, sp, #0x3c
 	mov r0, #0x40000
 	mov r2, r1
@@ -1924,8 +1924,8 @@ func_01ff9a6c: @ 0x01ff9a6c
 data_01ff9ba8: @ 0x01ff9ba8
 	.word 0x000003ff
 
-	arm_func_start func_01ff9bac
-func_01ff9bac: @ 0x01ff9bac
+	arm_func_start CollisionResult_GetRangeFlags
+CollisionResult_GetRangeFlags: @ 0x01ff9bac
 	push {r3, lr}
 	ldrsh r1, [r0, #6]
 	mov r3, #0
@@ -1945,8 +1945,8 @@ func_01ff9bac: @ 0x01ff9bac
 	mov r0, r3
 	pop {r3, pc}
 
-	arm_func_start func_01ff9bec
-func_01ff9bec: @ 0x01ff9bec
+	arm_func_start CollisionResult_GetTextureFlags
+CollisionResult_GetTextureFlags: @ 0x01ff9bec
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	mov r7, r1
 	ldrsh r1, [r7, #6]
@@ -1977,8 +1977,8 @@ func_01ff9bec: @ 0x01ff9bec
 	mov r0, r4
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_01ff9c54
-func_01ff9c54: @ 0x01ff9c54
+	arm_func_start CollisionResult_Insert
+CollisionResult_Insert: @ 0x01ff9c54
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	mov sl, r0
 	ldrsh r7, [sl, #6]
@@ -2076,8 +2076,8 @@ func_01ff9c54: @ 0x01ff9c54
 	mov r0, #0
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_01ff9dc0
-func_01ff9dc0: @ 0x01ff9dc0
+	arm_func_start CollisionResult_Init
+CollisionResult_Init: @ 0x01ff9dc0
 	cmp r2, #0
 	strh r1, [r0, #4]
 	ldreq r2, data_01ff9ddc @ =0x01ff928c
@@ -2086,10 +2086,10 @@ func_01ff9dc0: @ 0x01ff9dc0
 	strh r1, [r0, #6]
 	bx lr
 data_01ff9ddc: @ 0x01ff9ddc
-	.word func_01ff928c
+	.word Collision_FilterAcceptAll
 
-	thumb_func_start func_01ff9de0
-func_01ff9de0: @ 0x01ff9de0
+	thumb_func_start SegmentList_AddUnique
+SegmentList_AddUnique: @ 0x01ff9de0
 	push {r3, r4, r5, r6}
 	ldr r6, [r0, #4]
 	movs r4, #0
@@ -2122,8 +2122,8 @@ func_01ff9de0: @ 0x01ff9de0
 	pop {r3, r4, r5, r6}
 	bx lr
 
-	arm_func_start func_01ff9e18
-func_01ff9e18: @ 0x01ff9e18
+	arm_func_start Segment_OverlapsRectXZ
+Segment_OverlapsRectXZ: @ 0x01ff9e18
 	ldr ip, [r0, #0x3c]
 	cmp r2, ip
 	blt .L01ff9e58
@@ -2144,8 +2144,8 @@ func_01ff9e18: @ 0x01ff9e18
 	mov r0, #0
 	bx lr
 
-	arm_func_start func_01ff9e60
-func_01ff9e60: @ 0x01ff9e60
+	arm_func_start Segment_GetRectCornersInside
+Segment_GetRectCornersInside: @ 0x01ff9e60
 	push {r4, r5, r6, lr}
 	ldr r4, [r0, #0x3c]
 	ldr ip, [r0, #0x48]
@@ -2175,8 +2175,8 @@ func_01ff9e60: @ 0x01ff9e60
 	orrle r0, r0, ip, lsl #2
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_01ff9ed0
-func_01ff9ed0: @ 0x01ff9ed0
+	arm_func_start World_FindBoxCornerSegments
+World_FindBoxCornerSegments: @ 0x01ff9ed0
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x38
 	mov r4, #1
@@ -2214,7 +2214,7 @@ func_01ff9ed0: @ 0x01ff9ed0
 	ldr r0, [sp, #4]
 	ldr r2, [r2, sb, lsl #2]
 	add r3, sp, #8
-	bl func_01ff9fdc
+	bl World_FindSegmentsAtPoint
 	cmp r0, #0
 	beq .L01ff9fc8
 	ldr r1, [sp, #0x14]
@@ -2227,7 +2227,7 @@ func_01ff9ed0: @ 0x01ff9ed0
 	mov r1, r6
 	mov r2, fp
 	mov r3, r7
-	bl func_01ff9e60
+	bl Segment_GetRectCornersInside
 	add ip, sb, #1
 	cmp ip, #4
 	bge .L01ff9fc4
@@ -2249,8 +2249,8 @@ func_01ff9ed0: @ 0x01ff9ed0
 	add sp, sp, #0x38
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_01ff9fdc
-func_01ff9fdc: @ 0x01ff9fdc
+	arm_func_start World_FindSegmentsAtPoint
+World_FindSegmentsAtPoint: @ 0x01ff9fdc
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #8
 	ldr r4, [r0]
@@ -2296,13 +2296,13 @@ func_01ff9fdc: @ 0x01ff9fdc
 	mov r3, sb
 	str sb, [sp]
 	mov r4, r0
-	bl func_01ff9e18
+	bl Segment_OverlapsRectXZ
 	cmp r0, #0
 	beq .L01ffa0a0
 	mov r0, r8
 	mov r1, r4
 	mov r2, r6
-	blx func_01ff9de0
+	blx SegmentList_AddUnique
 .L01ffa0a0:
 	add r5, r5, #1
 	cmp r5, fp
@@ -2312,8 +2312,8 @@ func_01ff9fdc: @ 0x01ff9fdc
 	add sp, sp, #8
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_01ffa0b8
-func_01ffa0b8: @ 0x01ffa0b8
+	arm_func_start World_FindSegmentsAlongLine
+World_FindSegmentsAlongLine: @ 0x01ffa0b8
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #4
 	mov r6, r1
@@ -2326,7 +2326,7 @@ func_01ffa0b8: @ 0x01ffa0b8
 	ldreq ip, [r5, #8]
 	cmpeq r2, ip
 	bne .L01ffa0f4
-	bl func_01ff9fdc
+	bl World_FindSegmentsAtPoint
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 .L01ffa0f4:
@@ -2339,13 +2339,13 @@ func_01ffa0b8: @ 0x01ffa0b8
 	mov r3, r5
 	add r0, lr, ip
 	str r4, [sp]
-	bl func_01ffa128
+	bl World_FindSegmentsInTree
 	ldr r0, [r4, #4]
 	add sp, sp, #4
 	pop {r3, r4, r5, r6, pc}
 
-	arm_func_start func_01ffa128
-func_01ffa128: @ 0x01ffa128
+	arm_func_start World_FindSegmentsInTree
+World_FindSegmentsInTree: @ 0x01ffa128
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x10
 	ldr sb, [sp, #0x38]
@@ -2384,13 +2384,13 @@ func_01ffa128: @ 0x01ffa128
 	mov r2, r5
 	mov r3, r4
 	str sb, [sp]
-	bl func_01ffa128
+	bl World_FindSegmentsInTree
 	mov r1, fp
 	mov r2, r5
 	mov r3, r4
 	add r0, sl, r6, lsl #1
 	str sb, [sp]
-	bl func_01ffa128
+	bl World_FindSegmentsInTree
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L01ffa1e0:
@@ -2400,13 +2400,13 @@ func_01ffa128: @ 0x01ffa128
 	mov r2, r5
 	mov r3, r4
 	str sb, [sp]
-	bl func_01ffa128
+	bl World_FindSegmentsInTree
 	mov r1, fp
 	mov r2, r5
 	mov r3, r4
 	sub r0, sl, r6, lsl #1
 	str sb, [sp]
-	bl func_01ffa128
+	bl World_FindSegmentsInTree
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 .L01ffa21c:
@@ -2443,13 +2443,13 @@ func_01ffa128: @ 0x01ffa128
 	mov r2, r7
 	str r8, [sp]
 	mov r4, r0
-	bl func_01ff9e18
+	bl Segment_OverlapsRectXZ
 	cmp r0, #0
 	beq .L01ffa2b8
 	mov r0, sb
 	mov r1, r4
 	mov r2, r6
-	blx func_01ff9de0
+	blx SegmentList_AddUnique
 .L01ffa2b8:
 	ldr r0, [sp, #0xc]
 	add r5, r5, #1
@@ -2458,8 +2458,8 @@ func_01ffa128: @ 0x01ffa128
 	add sp, sp, #0x10
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	thumb_func_start func_01ffa2d0
-func_01ffa2d0: @ 0x01ffa2d0
+	thumb_func_start SegmentBounds_Draw
+SegmentBounds_Draw: @ 0x01ffa2d0
 	push {r3, r4, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
@@ -2475,7 +2475,7 @@ func_01ffa2d0: @ 0x01ffa2d0
 	adds r1, r4, #0
 	adds r1, #0x24
 	add r2, sp, #0
-	bl func_01ffc83c
+	bl DLCache_Begin
 	movs r1, #0x28
 	ldrsh r1, [r4, r1]
 	ldr r0, [r4, #0x2c]
@@ -2484,29 +2484,29 @@ func_01ffa2d0: @ 0x01ffa2d0
 	movs r0, #0x24
 	ldrsh r0, [r4, r0]
 	add r1, sp, #0
-	bl func_01ffc8fc
+	bl DLCache_End
 .L01ffa30a:
 	movs r0, #0x24
 	ldrsh r0, [r4, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 	add sp, #0x14
 	pop {r3, r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_01ffa318
-func_01ffa318: @ 0x01ffa318
+	thumb_func_start SegmentBounds_GetWaveHeight
+SegmentBounds_GetWaveHeight: @ 0x01ffa318
 	movs r0, #0
 	bx lr
 
-	thumb_func_start func_01ffa31c
-func_01ffa31c: @ 0x01ffa31c
+	thumb_func_start SegmentBounds_GetSegments
+SegmentBounds_GetSegments: @ 0x01ffa31c
 	adds r0, #0x28
 	str r0, [r2]
 	movs r0, #1
 	bx lr
 
-	arm_func_start func_01ffa324
-func_01ffa324: @ 0x01ffa324
+	arm_func_start WaterPatch_FadeHeights
+WaterPatch_FadeHeights: @ 0x01ffa324
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	ldr r4, [r0, #8]
 	cmp r3, #0
@@ -2577,8 +2577,8 @@ func_01ffa324: @ 0x01ffa324
 	bne .L01ffa340
 	pop {r3, r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_01ffa424
-func_01ffa424: @ 0x01ffa424
+	arm_func_start WaterPatch_BuildColumnStrips
+WaterPatch_BuildColumnStrips: @ 0x01ffa424
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x14
 	cmp r1, #0
@@ -2655,8 +2655,8 @@ func_01ffa424: @ 0x01ffa424
 	add sp, sp, #0x14
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_01ffa53c
-func_01ffa53c: @ 0x01ffa53c
+	arm_func_start WaterPatch_BuildRowStrips
+WaterPatch_BuildRowStrips: @ 0x01ffa53c
 	push {r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0xc
 	cmp r2, #0
@@ -2727,8 +2727,8 @@ func_01ffa53c: @ 0x01ffa53c
 	add sp, sp, #0xc
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, pc}
 
-	arm_func_start func_01ffa63c
-func_01ffa63c: @ 0x01ffa63c
+	arm_func_start WaterPatch_GetDetailMode
+WaterPatch_GetDetailMode: @ 0x01ffa63c
 	push {r4, r5, r6, lr}
 	ldr r3, [r0, #0x10]
 	ldr ip, [r0, #0x18]
@@ -2798,8 +2798,8 @@ func_01ffa63c: @ 0x01ffa63c
 data_01ffa744: @ 0x01ffa744
 	.word 0x00001333
 
-	arm_func_start func_01ffa748
-func_01ffa748: @ 0x01ffa748
+	arm_func_start WaterPatch_Draw
+WaterPatch_Draw: @ 0x01ffa748
 	push {r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}
 	sub sp, sp, #0x90
 	mov r6, r0
@@ -2871,7 +2871,7 @@ func_01ffa748: @ 0x01ffa748
 	blx G3C_PolygonAttr
 	mov r0, r6
 	mov r1, r5
-	bl func_01ffa63c
+	bl WaterPatch_GetDetailMode
 	movs r4, r0
 	bne .L01ffa958
 	ldrsh r3, [r6]
@@ -2905,7 +2905,7 @@ func_01ffa748: @ 0x01ffa748
 	mov r0, sl
 	mov r1, #0
 	asr r2, r2, #0x10
-	bl func_01ffc698
+	bl G3C_VtxXZ
 	mov r2, r6
 	lsl r6, r4, #0x10
 	mov r0, sl
@@ -2916,7 +2916,7 @@ func_01ffa748: @ 0x01ffa748
 	asr r2, r0, #0x10
 	mov r0, sl
 	asr r1, r1, #0x10
-	bl func_01ffc698
+	bl G3C_VtxXZ
 	mov r1, r6
 	mov r0, sl
 	mov r2, #0
@@ -2925,7 +2925,7 @@ func_01ffa748: @ 0x01ffa748
 	asr r1, r0, #0x10
 	mov r0, sl
 	mov r2, #0
-	bl func_01ffc698
+	bl G3C_VtxXZ
 	mov r0, sl
 	blx G3C_End
 	mov r0, sl
@@ -2983,7 +2983,7 @@ func_01ffa748: @ 0x01ffa748
 	ldrsh r3, [r6, #2]
 	ldr r1, [sp, #0x4c]
 	add r0, sp, #0x60
-	bl func_01ffa324
+	bl WaterPatch_FadeHeights
 	cmp r4, #2
 	ldrsheq r5, [r6]
 	mov r0, #0x90
@@ -2997,12 +2997,12 @@ func_01ffa748: @ 0x01ffa748
 	bne .L01ffaa5c
 	ldr r0, [sp, #0x4c]
 	ldr r3, [sp, #0x48]
-	bl func_01ffa424
+	bl WaterPatch_BuildColumnStrips
 	b .L01ffaa68
 .L01ffaa5c:
 	ldr r0, [sp, #0x4c]
 	ldr r3, [sp, #0x48]
-	bl func_01ffa53c
+	bl WaterPatch_BuildRowStrips
 .L01ffaa68:
 	cmp r5, #1
 	mov r1, #1
@@ -3389,7 +3389,7 @@ func_01ffa748: @ 0x01ffa748
 	lsl r0, r0, #0x10
 	asr r2, r0, #0x10
 	mov r0, sl
-	bl func_01ffc650
+	bl G3C_VtxXY
 	ldrb r0, [fp]
 	add r8, r8, #1
 	cmp r8, r0
@@ -3489,8 +3489,8 @@ Object_GetPositionXYZ: @ 0x01ffb0b8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_01ffb0cc
-func_01ffb0cc: @ 0x01ffb0cc
+	thumb_func_start Object_GetRotationXYZ
+Object_GetRotationXYZ: @ 0x01ffb0cc
 	push {r3, r4}
 	ldr r4, [r0, #0x38]
 	str r4, [r1]
@@ -3502,8 +3502,8 @@ func_01ffb0cc: @ 0x01ffb0cc
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_01ffb0e0
-func_01ffb0e0: @ 0x01ffb0e0
+	thumb_func_start Object_GetYawToPoint
+Object_GetYawToPoint: @ 0x01ffb0e0
 	push {r3, lr}
 	sub sp, #0x10
 	adds r0, #0x20
@@ -3513,7 +3513,7 @@ func_01ffb0e0: @ 0x01ffb0e0
 	add r0, sp, #4
 	add r1, sp, #0
 	adds r3, r2, #0
-	blx func_01ffbe28
+	blx VEC_ToAngles
 	ldr r0, [sp]
 	add sp, #0x10
 	pop {r3, pc}
@@ -3594,8 +3594,8 @@ VEC_Lerp: @ 0x01ffb174
 	pop {r4, r5, r6, r7, r8, sb}
 	bx lr
 
-	arm_func_start func_01ffb1bc
-func_01ffb1bc: @ 0x01ffb1bc
+	arm_func_start Math_LerpSinQuarter
+Math_LerpSinQuarter: @ 0x01ffb1bc
 	lsl r2, r2, #0x12
 	lsr r2, r2, #0x10
 	asr r3, r2, #4
@@ -3609,8 +3609,8 @@ data_01ffb1dc: @ 0x01ffb1dc
 data_01ffb1e0: @ 0x01ffb1e0
 	.word Math_Lerp
 
-	arm_func_start func_01ffb1e4
-func_01ffb1e4: @ 0x01ffb1e4
+	arm_func_start Math_LerpSinHalf
+Math_LerpSinHalf: @ 0x01ffb1e4
 	lsl r2, r2, #0x13
 	lsr r2, r2, #0x10
 	asr r3, r2, #4
@@ -3691,13 +3691,13 @@ data_01ffb2c8: @ 0x01ffb2c8
 data_01ffb2cc: @ 0x01ffb2cc
 	.word 0x040002a8
 
-	arm_func_start func_01ffb2d0
-func_01ffb2d0: @ 0x01ffb2d0
+	arm_func_start Math_ModFast
+Math_ModFast: @ 0x01ffb2d0
 	push {r3, r4, r5, lr}
 	mov r4, r1
 	mov r5, r0
 	mov r0, r4
-	bl func_01ffb32c
+	bl Math_IsPowerOfTwo
 	cmp r0, #0
 	subne r0, r4, #1
 	andne r0, r5, r0
@@ -3720,8 +3720,8 @@ data_01ffb324: @ 0x01ffb324
 data_01ffb328: @ 0x01ffb328
 	.word 0x040002a8
 
-	arm_func_start func_01ffb32c
-func_01ffb32c: @ 0x01ffb32c
+	arm_func_start Math_IsPowerOfTwo
+Math_IsPowerOfTwo: @ 0x01ffb32c
 	clz r1, r0
 	mov r2, #0x80000000
 	cmp r0, r2, lsr r1
@@ -3729,8 +3729,8 @@ func_01ffb32c: @ 0x01ffb32c
 	movne r0, #0
 	bx lr
 
-	arm_func_start func_01ffb344
-func_01ffb344: @ 0x01ffb344
+	arm_func_start Math_BinarySearchU16
+Math_BinarySearchU16: @ 0x01ffb344
 	push {r4, r5}
 	mov r4, r0
 	mov r3, #0
@@ -3753,8 +3753,8 @@ func_01ffb344: @ 0x01ffb344
 	pop {r4, r5}
 	bx lr
 
-	arm_func_start func_01ffb38c
-func_01ffb38c: @ 0x01ffb38c
+	arm_func_start Mtx33_Scale
+Mtx33_Scale: @ 0x01ffb38c
 	push {r4, r5}
 	ldr r4, [r0], #4
 	mov r3, #0x800
@@ -3805,8 +3805,8 @@ func_01ffb38c: @ 0x01ffb38c
 	pop {r4, r5}
 	bx lr
 
-	arm_func_start func_01ffb450
-func_01ffb450: @ 0x01ffb450
+	arm_func_start Mtx33_FromRotation
+Mtx33_FromRotation: @ 0x01ffb450
 	push {r4, r5, r6, r7, r8, sb, sl, fp, ip, lr}
 	mov r8, r0
 	mov sb, r1
@@ -3867,8 +3867,8 @@ func_01ffb450: @ 0x01ffb450
 	pop {r4, r5, r6, r7, r8, sb, sl, fp, ip, lr}
 	bx lr
 
-	arm_func_start func_01ffb53c
-func_01ffb53c: @ 0x01ffb53c
+	arm_func_start Mtx_GetScaledAxisX
+Mtx_GetScaledAxisX: @ 0x01ffb53c
 	ldr r3, [r1]
 	smull ip, r3, r0, r3
 	adds ip, ip, #0x800
@@ -3892,8 +3892,8 @@ func_01ffb53c: @ 0x01ffb53c
 	str r1, [r2, #8]
 	bx lr
 
-	arm_func_start func_01ffb594
-func_01ffb594: @ 0x01ffb594
+	arm_func_start Mtx_GetScaledAxisY
+Mtx_GetScaledAxisY: @ 0x01ffb594
 	ldr r3, [r1, #0xc]
 	smull ip, r3, r0, r3
 	adds ip, ip, #0x800
@@ -3917,8 +3917,8 @@ func_01ffb594: @ 0x01ffb594
 	str r1, [r2, #8]
 	bx lr
 
-	arm_func_start func_01ffb5ec
-func_01ffb5ec: @ 0x01ffb5ec
+	arm_func_start Mtx_AddScaledAxisY
+Mtx_AddScaledAxisY: @ 0x01ffb5ec
 	push {r4, lr}
 	ldr r4, [r1, #0xc]
 	ldr lr, [r2]
@@ -3949,8 +3949,8 @@ func_01ffb5ec: @ 0x01ffb5ec
 	str r0, [r3, #8]
 	pop {r4, pc}
 
-	arm_func_start func_01ffb660
-func_01ffb660: @ 0x01ffb660
+	arm_func_start Mtx_GetScaledAxisZ
+Mtx_GetScaledAxisZ: @ 0x01ffb660
 	ldr r3, [r1, #0x18]
 	smull ip, r3, r0, r3
 	adds ip, ip, #0x800
@@ -3974,8 +3974,8 @@ func_01ffb660: @ 0x01ffb660
 	str r1, [r2, #8]
 	bx lr
 
-	arm_func_start func_01ffb6b8
-func_01ffb6b8: @ 0x01ffb6b8
+	arm_func_start Mtx_FromRotation
+Mtx_FromRotation: @ 0x01ffb6b8
 	push {r4, r5, r6, r7, r8, sb, sl, fp, ip, lr}
 	mov r8, r0
 	mov sb, r1
@@ -4171,7 +4171,7 @@ Mtx_FromSRT: @ 0x01ffb990
 	ldr r2, [sp, #0x10]
 	mov r6, r0
 	mov r4, r3
-	bl func_01ffb6b8
+	bl Mtx_FromRotation
 	ldr r0, [r5]
 	cmp r0, #0x1000
 	beq .L01ffba0c
@@ -4255,13 +4255,13 @@ Mtx_FromSRT: @ 0x01ffb990
 	str r0, [r6, #0x2c]
 	pop {r4, r5, r6, pc}
 
-	arm_func_start func_01ffbae8
-func_01ffbae8: @ 0x01ffbae8
+	arm_func_start Mtx_FromRotationPreTranslate
+Mtx_FromRotationPreTranslate: @ 0x01ffbae8
 	push {r3, r4, r5, lr}
 	mov r4, r2
 	mov r5, r0
 	mov r2, r3
-	bl func_01ffb6b8
+	bl Mtx_FromRotation
 	mov r0, r5
 	mov r1, r5
 	mov r2, r4
@@ -4287,8 +4287,8 @@ VEC_Scale: @ 0x01ffbb10
 	str r0, [r2, #8]
 	bx lr
 
-	arm_func_start func_01ffbb50
-func_01ffbb50: @ 0x01ffbb50
+	arm_func_start VEC_Equals
+VEC_Equals: @ 0x01ffbb50
 	ldr r3, [r0]
 	ldr r2, [r1]
 	cmp r3, r2
@@ -4302,8 +4302,8 @@ func_01ffbb50: @ 0x01ffbb50
 	movne r0, #0
 	bx lr
 
-	arm_func_start func_01ffbb80
-func_01ffbb80: @ 0x01ffbb80
+	arm_func_start Vec2_Equals
+Vec2_Equals: @ 0x01ffbb80
 	ldr r3, [r0]
 	ldr r2, [r1]
 	cmp r3, r2
@@ -4314,8 +4314,8 @@ func_01ffbb80: @ 0x01ffbb80
 	movne r0, #0
 	bx lr
 
-	arm_func_start func_01ffbba4
-func_01ffbba4: @ 0x01ffbba4
+	arm_func_start VEC_IsZero
+VEC_IsZero: @ 0x01ffbba4
 	ldr r1, [r0]
 	cmp r1, #0
 	ldreq r1, [r0, #4]
@@ -4326,8 +4326,8 @@ func_01ffbba4: @ 0x01ffbba4
 	movne r0, #0
 	bx lr
 
-	arm_func_start func_01ffbbc8
-func_01ffbbc8: @ 0x01ffbbc8
+	arm_func_start VEC_MultAddFx64c
+VEC_MultAddFx64c: @ 0x01ffbbc8
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r5, [r2]
 	ldr lr, [r3]
@@ -4362,8 +4362,8 @@ func_01ffbbc8: @ 0x01ffbbc8
 	str r0, [ip, #8]
 	pop {r3, r4, r5, r6, r7, pc}
 
-	arm_func_start func_01ffbc4c
-func_01ffbc4c: @ 0x01ffbc4c
+	arm_func_start VEC_ReflectScaled
+VEC_ReflectScaled: @ 0x01ffbc4c
 	push {r3, r4, r5, r6, lr}
 	sub sp, sp, #0xc
 	mov r6, r0
@@ -4403,8 +4403,8 @@ VEC_DistanceSq: @ 0x01ffbc9c
 	pop {r4, r5}
 	bx lr
 
-	arm_func_start func_01ffbcd8
-func_01ffbcd8: @ 0x01ffbcd8
+	arm_func_start VEC_IsDistanceAtLeast
+VEC_IsDistanceAtLeast: @ 0x01ffbcd8
 	push {r4, r5, r6}
 	ldm r0, {r4, r6}
 	ldm r1, {r3, r5}
@@ -4424,8 +4424,8 @@ func_01ffbcd8: @ 0x01ffbcd8
 	pop {r4, r5, r6}
 	bx lr
 
-	arm_func_start func_01ffbd20
-func_01ffbd20: @ 0x01ffbd20
+	arm_func_start VEC_DistanceSqXZ
+VEC_DistanceSqXZ: @ 0x01ffbd20
 	stmdb sp!, {lr}
 	sub sp, sp, #0xc
 	mov r3, r0
@@ -4449,8 +4449,8 @@ func_01ffbd20: @ 0x01ffbd20
 	add sp, sp, #0xc
 	ldm sp!, {pc}
 
-	arm_func_start func_01ffbd78
-func_01ffbd78: @ 0x01ffbd78
+	arm_func_start VEC_MagSq
+VEC_MagSq: @ 0x01ffbd78
 	push {r4, lr}
 	ldm r0, {r1, r4, ip}
 	smull r0, r2, r1, r1
@@ -4472,8 +4472,8 @@ func_01ffbd78: @ 0x01ffbd78
 	add r0, lr, r0
 	pop {r4, pc}
 
-	arm_func_start func_01ffbdc8
-func_01ffbdc8: @ 0x01ffbdc8
+	arm_func_start VEC_MinMax
+VEC_MinMax: @ 0x01ffbdc8
 	push {r4, r5}
 	ldr r4, [r0]
 	ldr r5, [r1]
@@ -4499,8 +4499,8 @@ func_01ffbdc8: @ 0x01ffbdc8
 	pop {r4, r5}
 	bx lr
 
-	arm_func_start func_01ffbe28
-func_01ffbe28: @ 0x01ffbe28
+	arm_func_start VEC_ToAngles
+VEC_ToAngles: @ 0x01ffbe28
 	push {r3, r4, r5, r6, r7, r8, sb, lr}
 	movs r8, r2
 	mov sb, r1
@@ -4549,8 +4549,8 @@ func_01ffbe28: @ 0x01ffbe28
 	str r0, [sb]
 	pop {r3, r4, r5, r6, r7, r8, sb, pc}
 
-	arm_func_start func_01ffbedc
-func_01ffbedc: @ 0x01ffbedc
+	arm_func_start VEC_Fill
+VEC_Fill: @ 0x01ffbedc
 	str r1, [r0]
 	str r1, [r0, #4]
 	str r1, [r0, #8]
@@ -4564,8 +4564,8 @@ VEC_Zero: @ 0x01ffbeec
 	str r1, [r0, #8]
 	bx lr
 
-	arm_func_start func_01ffbf00
-func_01ffbf00: @ 0x01ffbf00
+	arm_func_start VEC_ShiftLeft
+VEC_ShiftLeft: @ 0x01ffbf00
 	ldr r3, [r0]
 	lsl r3, r3, r2
 	str r3, [r1]
@@ -4577,8 +4577,8 @@ func_01ffbf00: @ 0x01ffbf00
 	str r0, [r1, #8]
 	bx lr
 
-	arm_func_start func_01ffbf28
-func_01ffbf28: @ 0x01ffbf28
+	arm_func_start VEC_ShiftRight
+VEC_ShiftRight: @ 0x01ffbf28
 	ldr r3, [r0]
 	asr r3, r3, r2
 	str r3, [r1]
@@ -4590,8 +4590,8 @@ func_01ffbf28: @ 0x01ffbf28
 	str r0, [r1, #8]
 	bx lr
 
-	arm_func_start func_01ffbf50
-func_01ffbf50: @ 0x01ffbf50
+	arm_func_start VEC_RotateX
+VEC_RotateX: @ 0x01ffbf50
 	push {r4, r5, r6}
 	ldr r4, [r0], #4
 	str r4, [r1]
@@ -4610,8 +4610,8 @@ func_01ffbf50: @ 0x01ffbf50
 	pop {r4, r5, r6}
 	bx lr
 
-	arm_func_start func_01ffbf94
-func_01ffbf94: @ 0x01ffbf94
+	arm_func_start VEC_RotateY
+VEC_RotateY: @ 0x01ffbf94
 	push {r4, r5, r6}
 	ldr r4, [r0, #4]
 	str r4, [r1, #4]
@@ -4631,8 +4631,8 @@ func_01ffbf94: @ 0x01ffbf94
 	pop {r4, r5, r6}
 	bx lr
 
-	arm_func_start func_01ffbfdc
-func_01ffbfdc: @ 0x01ffbfdc
+	arm_func_start VEC_NormalizeGetMag
+VEC_NormalizeGetMag: @ 0x01ffbfdc
 	push {r3, r4, r5, r6, r7, lr}
 	ldr r2, [r0, #4]
 	ldr r3, [r0]

@@ -9,7 +9,7 @@ func_020241cc: @ 0x020241cc
 	adds r4, r0, #0
 	add r0, sp, #4
 	movs r1, #1
-	blx func_01ff9dc0
+	blx CollisionResult_Init
 	add r0, sp, #4
 	str r0, [sp]
 	ldr r0, data_02024210 @ =0x027e0bec
@@ -22,7 +22,7 @@ func_020241cc: @ 0x020241cc
 	ldr r0, [r0, #4]
 	adds r2, r4, r2
 	lsls r3, r3, #3
-	blx func_01ff97ac
+	blx World_SweepSphereBetween
 	cmp r0, #0
 	beq .L02024206
 	ldr r3, data_02024214 @ =0x0209652c
@@ -665,13 +665,13 @@ func_02024588: @ 0x02024588
 	ldr r2, data_02024750 @ =0x0000099a
 	add r0, sp, #0x48
 	add r1, sp, #0xc
-	blx func_01ffbc4c
+	blx VEC_ReflectScaled
 	movs r0, #0x56
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	add r1, sp, #0
 	movs r2, #4
-	blx func_01ffbf28
+	blx VEC_ShiftRight
 	add r0, sp, #0xc
 	add r1, sp, #0
 	adds r2, r0, #0
@@ -685,7 +685,7 @@ func_02024588: @ 0x02024588
 	add r0, sp, #0x3c
 	adds r1, r4, r1
 	movs r2, #4
-	blx func_01ffbf00
+	blx VEC_ShiftLeft
 .L0202472e:
 	add sp, #0x54
 	pop {r4, r5, r6, r7, pc}
@@ -925,7 +925,7 @@ Obj14F_Vfunc44: @ 0x02024890
 .L02024906:
 	adds r0, r7, #0
 	adds r1, r6, #0
-	bl func_020369c0
+	bl Racer_SetEffect800
 	movs r1, #0x5e
 	movs r3, #0
 	lsls r1, r1, #2
@@ -1062,7 +1062,7 @@ Obj14F_Update: @ 0x02024a24
 	adds r0, r4, #0
 	bl SeekerMissile_UpdateLoopSound
 	adds r0, r4, #0
-	bl func_0202c1d0
+	bl Obj144Base_UpdateSegment
 	adds r3, r4, #0
 	adds r3, #0x18
 	ldr r1, [r3, #4]
@@ -1142,7 +1142,7 @@ func_02024a78: @ 0x02024a78
 	beq .L02024ade
 	adds r1, #0x10
 	ldr r1, [r4, r1]
-	bl func_020370ac
+	bl Racer_FadeOutAura
 	movs r1, #0
 	movs r0, #6
 	mvns r1, r1
@@ -1164,7 +1164,7 @@ func_02024a78: @ 0x02024a78
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
 	movs r1, #5
-	bl func_02037024
+	bl Racer_AddAura
 	movs r1, #6
 	lsls r1, r1, #6
 	str r0, [r4, r1]
@@ -1208,7 +1208,7 @@ func_02024a78: @ 0x02024a78
 	bl func_0202514c
 .L02024b58:
 	adds r0, r4, #0
-	bl func_0202ecb8
+	bl Missile_StateFly
 	movs r1, #0x12
 	lsls r1, r1, #4
 	ldr r0, [r4, r1]
@@ -1274,7 +1274,7 @@ Obj14F_Vfunc48: @ 0x02024ba0
 	bl Object_SetState
 .L02024be4:
 	adds r0, r4, #0
-	bl func_0202ecb8
+	bl Missile_StateFly
 	movs r2, #0x4d
 	lsls r2, r2, #2
 	ldr r3, [r4, r2]
@@ -1357,7 +1357,7 @@ Obj14F_Vfunc4C: @ 0x02024c44
 	ldr r0, [r4, r1]
 	add r1, sp, #8
 	add r2, sp, #4
-	bl func_01ffb0cc
+	bl Object_GetRotationXYZ
 	movs r0, #0x12
 	lsls r0, r0, #4
 	ldr r1, [sp, #8]
@@ -1397,7 +1397,7 @@ Obj14F_Vfunc4C: @ 0x02024c44
 	adds r0, r4, #0
 	add r1, sp, #0xc
 	adds r2, #0x20
-	bl func_0202eec4
+	bl Missile_CheckWallHit
 	adds r0, r4, #0
 	bl Missile_UpdateBounds
 	adds r0, r4, #0
@@ -1467,7 +1467,7 @@ func_02024d0c: @ 0x02024d0c
 	beq .L02024d96
 	adds r1, #0x10
 	ldr r1, [r4, r1]
-	bl func_020370ac
+	bl Racer_FadeOutAura
 	movs r1, #0
 	movs r0, #6
 	mvns r1, r1
@@ -1586,7 +1586,7 @@ func_02024e38: @ 0x02024e38
 	ldrb r1, [r1]
 	cmp r1, #0
 	bne .L02024e8e
-	bl func_0203c0ec
+	bl Racer_HasShield
 	cmp r0, #0
 	bne .L02024e8e
 	ldr r0, [r5]
@@ -1927,7 +1927,7 @@ func_02025008: @ 0x02025008
 	str r0, [r4, #0x30]
 	ldr r1, [r4, #0x2c]
 	adds r0, r5, #0
-	blx func_01ffbedc
+	blx VEC_Fill
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 data_02025144: @ 0x02025144
@@ -1946,7 +1946,7 @@ func_0202514c: @ 0x0202514c
 	bx r3
 	.byte 0xc0, 0x46
 data_0202515c: @ 0x0202515c
-	.word func_0202c230
+	.word Obj144Base_SteerAlongTrack
 
 	thumb_func_start func_02025160
 func_02025160: @ 0x02025160
@@ -1970,7 +1970,7 @@ func_02025160: @ 0x02025160
 	adds r1, #0x20
 	bl VEC_Subtract
 	add r0, sp, #0
-	blx func_01ffbd78
+	blx VEC_MagSq
 	adds r4, r0, #0
 	add r0, sp, #0
 	adds r1, r0, #0
@@ -2545,7 +2545,7 @@ Obj14B_Vfunc4C: @ 0x020255ac
 	adds r2, #0x20
 	str r0, [r4, #0x28]
 	adds r0, r4, #0
-	bl func_0202eec4
+	bl Missile_CheckWallHit
 	movs r1, #0x12
 	lsls r1, r1, #4
 	adds r2, r4, #0
@@ -2663,7 +2663,7 @@ Obj14B_Vfunc48: @ 0x020256ac
 func_020256d8: @ 0x020256d8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202c5bc
+	bl Obj143_Explode
 	adds r0, r4, #0
 	bl SeekerMissile_StopLoopSound
 	pop {r4, pc}
@@ -2760,7 +2760,7 @@ HomingMissile_Update: @ 0x02025788
 	add r0, sp, #0x14
 	adds r1, #0x38
 	movs r2, #3
-	blx func_01ffb6b8
+	blx Mtx_FromRotation
 	adds r0, r5, #0
 	adds r0, #0xf0
 	adds r1, r5, #0
@@ -2876,7 +2876,7 @@ HomingMissile_Update: @ 0x02025788
 	cmp r0, #0
 	beq .L0202588c
 	ldr r0, [sp, #4]
-	bl func_0202ea58
+	bl Missile_SetStateExplode
 .L0202588c:
 	ldr r0, [sp, #8]
 	adds r4, #0x20
@@ -3038,7 +3038,7 @@ func_020259a4: @ 0x020259a4
 	add r0, sp, #0x24
 	adds r1, #0x38
 	movs r2, #3
-	blx func_01ffb6b8
+	blx Mtx_FromRotation
 	adds r0, r5, #0
 	adds r0, #0xf0
 	adds r1, r5, #0
@@ -3116,7 +3116,7 @@ func_020259a4: @ 0x020259a4
 	movs r1, #1
 	lsls r1, r1, #0xc
 	str r0, [sp, #0x20]
-	bl SeekerMissile_SetField14C
+	bl SeekerMissile_SetHomingStrength
 	ldr r0, [sp, #0x14]
 	ldr r2, data_02025ac8 @ =0x0b60b60b
 	lsls r0, r0, #0xc
@@ -3203,7 +3203,7 @@ func_02025ad0: @ 0x02025ad0
 	cmp r1, r0
 	beq .L02025b22
 	ldr r0, [sp, #0x20]
-	bl func_0203c064
+	bl Racer_CanBeHit
 	cmp r0, #0
 	bne .L02025b24
 .L02025b22:
@@ -3328,7 +3328,7 @@ func_02025ad0: @ 0x02025ad0
 	ldr r0, data_02025c9c @ =0x027e0bf4
 	add r1, sp, #0x64
 	ldr r0, [r0]
-	blx func_01ff9430
+	blx World_IsLineClear
 	cmp r0, #1
 	bne .L02025c26
 	ldr r0, [sp, #0x10]
@@ -3710,7 +3710,7 @@ Obj0A7_Update: @ 0x02025d88
 	ldr r0, [r0]
 	adds r2, r1, #0
 	ldr r0, [r0, #4]
-	blx func_01ff92fc
+	blx World_ProbeGround
 	movs r2, #0x69
 	lsls r2, r2, #2
 	adds r1, r4, #0
@@ -4082,7 +4082,7 @@ Obj0A7_Draw: @ 0x02026180
 	adds r0, r1, r0
 	adds r1, r5, #0
 	adds r1, #0x6c
-	bl func_01ffc83c
+	bl DLCache_Begin
 	adds r0, r5, #0
 	adds r0, #0xe4
 	add r1, sp, #0x38
@@ -4090,11 +4090,11 @@ Obj0A7_Draw: @ 0x02026180
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x38
-	bl func_01ffc8fc
+	bl DLCache_End
 .L02026218:
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 	add sp, #0x1fc
 	add sp, #0x90
 	pop {r4, r5, pc}
@@ -4799,7 +4799,7 @@ Obj057_State3: @ 0x020266d0
 	add r2, sp, #8
 	bl VEC_Subtract
 	add r0, sp, #8
-	blx func_01ffbd78
+	blx VEC_MagSq
 	bl FX_Sqrt
 	adds r4, r0, #0
 	add r0, sp, #8
@@ -5135,7 +5135,7 @@ func_020269b0: @ 0x020269b0
 	adds r0, r1, r0
 	adds r1, r5, #0
 	adds r1, #0x6c
-	bl func_01ffc83c
+	bl DLCache_Begin
 	adds r0, r5, #0
 	adds r0, #0x78
 	add r1, sp, #0x38
@@ -5143,11 +5143,11 @@ func_020269b0: @ 0x020269b0
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x38
-	bl func_01ffc8fc
+	bl DLCache_End
 .L02026a46:
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 	add sp, #0x1fc
 	add sp, #0x1fc
 	add sp, #0xc4
@@ -6131,7 +6131,7 @@ func_02027160: @ 0x02027160
 	adds r2, r1, #0
 	adds r3, r1, #0
 	bl G3C_Scale
-	blx func_01ffcd44
+	blx PolygonId_Next
 	str r0, [sp, #0x18]
 	movs r0, #0
 	str r0, [sp, #0x20]

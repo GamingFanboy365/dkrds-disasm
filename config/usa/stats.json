@@ -11,14 +11,14 @@
   "bytes": 680600,
   "code_bytes": 546626,
   "functions": 5859,
-  "named": 3337,
+  "named": 3677,
   "raw_insns": 0
  },
  "ov00": {
   "bytes": 94528,
   "code_bytes": 76914,
   "functions": 487,
-  "named": 306,
+  "named": 307,
   "raw_insns": 0
  },
  "ov01": {
@@ -39,7 +39,7 @@
   "bytes": 59008,
   "code_bytes": 49788,
   "functions": 507,
-  "named": 289,
+  "named": 291,
   "raw_insns": 0
  },
  "ov04": {

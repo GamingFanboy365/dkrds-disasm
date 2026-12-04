@@ -896,7 +896,7 @@ func_0204ccc0: @ 0x0204ccc0
 	cmp r1, #0
 	beq .L0204cd08
 	ldr r0, [r4, #0x14]
-	bl func_020340b4
+	bl Racer_StartBoost
 	ldr r0, [r4, #0x1c]
 	cmp r0, #0xc
 	bne .L0204ccf0
@@ -4989,7 +4989,7 @@ func_0204eb60: @ 0x0204eb60
 	adds r0, r4, #0
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
-	blx func_01ffc61c
+	blx G3B_Vtx
 	ldr r1, [r5, #0x1c]
 	ldr r2, [r5, #0x20]
 	lsls r1, r1, #0x10
@@ -4997,7 +4997,7 @@ func_0204eb60: @ 0x0204eb60
 	adds r0, r4, #0
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
-	blx func_01ffc674
+	blx G3B_VtxXY
 	ldr r1, [r5, #0x28]
 	ldr r2, [r5, #0x2c]
 	lsls r1, r1, #0x10
@@ -5005,7 +5005,7 @@ func_0204eb60: @ 0x0204eb60
 	adds r0, r4, #0
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
-	blx func_01ffc674
+	blx G3B_VtxXY
 	ldr r1, [r5, #0x28]
 	ldr r2, [r5, #0x2c]
 	adds r1, r1, r6
@@ -5014,7 +5014,7 @@ func_0204eb60: @ 0x0204eb60
 	adds r0, r4, #0
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
-	blx func_01ffc674
+	blx G3B_VtxXY
 	ldr r1, [r5, #0x28]
 	ldr r2, [r5, #0x2c]
 	adds r1, r1, r7
@@ -5023,7 +5023,7 @@ func_0204eb60: @ 0x0204eb60
 	adds r0, r4, #0
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
-	blx func_01ffc674
+	blx G3B_VtxXY
 	ldr r1, [r5, #0x28]
 	ldr r2, [r5, #0x2c]
 	adds r1, r1, r6
@@ -5032,7 +5032,7 @@ func_0204eb60: @ 0x0204eb60
 	adds r0, r4, #0
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
-	blx func_01ffc674
+	blx G3B_VtxXY
 .L0204ec1c:
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -5241,7 +5241,7 @@ func_0204ed20: @ 0x0204ed20
 	ldr r1, [r1]
 	ldr r0, [r0]
 	adds r1, #0x28
-	blx func_01ff9430
+	blx World_IsLineClear
 	strb r0, [r5, #7]
 	b .L0204ed9c
 .L0204ed9a:
@@ -7930,13 +7930,13 @@ Obj0EC_State5: @ 0x020501c8
 	ldr r0, data_020504ec @ =0x027e0c28
 	ldr r0, [r0, r1]
 	movs r1, #0
-	bl func_02036874
+	bl Racer_StartAutopilot
 	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, data_020504ec @ =0x027e0c28
 	ldr r0, [r0, r1]
 	movs r1, #1
-	bl func_02034ad8
+	bl Racer_SetControlMode
 .L02050284:
 	bl Net_IsConnected
 	cmp r0, #0

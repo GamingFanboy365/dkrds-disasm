@@ -2800,23 +2800,23 @@ ov00_data_020fbbd0: @ 0x020fbbd0
 ov00_data_020fbbf0: @ 0x020fbbf0
 	.word 0x0000004c, 0x00000001
 ov00_data_020fbbf8: @ 0x020fbbf8
-	.word func_02033bf8, 0x00000000
+	.word ShakeProp_State2, 0x00000000
 ov00_data_020fbc00: @ 0x020fbc00
-	.word func_02033bf8, 0x00000000, 0x00000000, 0x00000000
+	.word ShakeProp_State2, 0x00000000, 0x00000000, 0x00000000
 ov00_data_020fbc10: @ 0x020fbc10
 	.word func_020184e8, ov00_func_020f5a30, 0x00000000, 0x00000000
 ov00_data_020fbc20: @ 0x020fbc20
 	.word Obj03F_Init, Obj03F_Update, Obj03F_Dtor, Obj03F_DeletingDtor
-	.word func_0200e660, Collectible_Vfunc14, func_0200e6a0, func_0200e6a4
+	.word func_0200e660, ShakeProp_Vfunc14, func_0200e6a0, func_0200e6a4
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov00_data_020fbc4c: @ 0x020fbc4c
-	.word ov00_func_020f5a3c, thunk_Object_GetSegments_2, AnimObject_Draw, func_02033a04
-	.word ModelTrigger_Vfunc3C, TriggerObject_Vfunc40, Collectible_CheckTouch, Obj03F_Vfunc48
+	.word thunk_ShakeProp_Draw_2, thunk_Object_GetSegments_2, AnimObject_Draw, ShakeProp_Draw
+	.word ModelTrigger_Vfunc3C, TriggerObject_Vfunc40, ShakeProp_CheckTouch, Obj03F_Vfunc48
 	.word Obj03F_Callback1, 0x00000000, 0x00000000, Obj0FA_Init
 	.word Obj0F7_Update, Obj0FA_Dtor, Obj0FA_DeletingDtor, Racer_Vfunc10
 	.word Obj0FA_Vfunc14, func_0200e6a0, Obj0FA_Vfunc1C, Object_GetSegments
 	.word 0x00000000, 0x00000000, thunk_Obj0F7_Draw_2, thunk_Object_GetSegments_2
-	.word func_0202a3d4, func_0202a69c, Obj0F7_Vfunc3C, Obj0FA_Vfunc40
+	.word Obj0F7_AISteerToward, Obj0F7_SetFields1F8FromD4, Obj0F7_Vfunc3C, Obj0FA_Vfunc40
 	.word Obj0FA_Vfunc44, Obj0FA_Vfunc48, Obj0F7_Vfunc4C, Obj0F7_Vfunc50
 	.word Obj0F7_Vfunc54, Obj0F7_Vfunc58, Racer_Vfunc5C, Racer_Vfunc60
 	.word Racer_Vfunc64, Obj0F7_Vfunc68, Racer_Vfunc6C, Racer_Vfunc70
@@ -2832,7 +2832,7 @@ ov00_data_020fbc4c: @ 0x020fbc4c
 	.word 0x00000000, Obj0FC_Init, Obj0F9_Update, Obj0FC_Dtor
 	.word Obj0FC_DeletingDtor, Racer_Vfunc10, Obj0FC_Vfunc14, func_0200e6a0
 	.word Obj0FC_Vfunc1C, Object_GetSegments, 0x00000000, 0x00000000
-	.word thunk_Obj0F9_Draw_2, thunk_Object_GetSegments_2, func_020329a0, func_02032f1c
+	.word thunk_Obj0F9_Draw_2, thunk_Object_GetSegments_2, Obj0F9_Vfunc34, Obj0F9_Vfunc38
 	.word Racer_Vfunc3C, Obj0F9_Vfunc40, Obj0F9_Vfunc44, Obj0FA_Vfunc48
 	.word Obj0F9_Vfunc4C, Obj0F9_Vfunc50, Racer_Vfunc54, Obj0F9_Vfunc58
 	.word Racer_Vfunc5C, Obj0F9_Vfunc60, Obj0F9_Vfunc64, Obj0F9_Vfunc68
@@ -2843,13 +2843,13 @@ ov00_data_020fbc4c: @ 0x020fbc4c
 	.word Obj0F9_VfuncAC, Obj0F9_VfuncB0, Racer_VfuncB4, Obj0F9_VfuncB8
 	.word Obj0F9_VfuncBC, Racer_VfuncC0, Obj0F9_Draw, Obj0F9_VfuncC8
 	.word Obj0FC_VfuncCC, Obj0F9_VfuncD0, Obj0F9_VfuncD4, Racer_VfuncD8
-	.word Obj0F9_VfuncDC, Obj0F8_VfuncE0, Obj0F9_VfuncE4, Obj0F9_VfuncE8
+	.word Obj0F9_VfuncDC, Racer_VfuncE0, Obj0F9_VfuncE4, Obj0F9_VfuncE8
 	.word Obj0F9_VfuncEC, Obj0F9_VfuncF0, Racer_VfuncF4, Racer_VfuncF8
 	.word Obj0F9_VfuncFC, Obj0FC_Vfunc100, Obj03F_Callback2, 0x00000000
 	.word 0x00000000, Obj0FB_Init, Obj0F8_Update, Obj0FB_Dtor
 	.word Obj0FB_DeletingDtor, Racer_Vfunc10, Obj0FB_Vfunc14, func_0200e6a0
 	.word Obj0FB_Vfunc1C, Object_GetSegments, 0x00000000, 0x00000000
-	.word thunk_Obj0F8_Draw_2, thunk_Object_GetSegments_2, func_0202df10, func_0202e53c
+	.word thunk_Obj0F8_Draw_2, thunk_Object_GetSegments_2, Obj0F8_AISteerToward, Obj0F8_SetFields1F8FromD4
 	.word Racer_Vfunc3C, Obj0F8_Vfunc40, Obj0FA_Vfunc44, Obj0FA_Vfunc48
 	.word Obj0F8_Vfunc4C, Obj0F8_Vfunc50, Racer_Vfunc54, Obj0F8_Vfunc58
 	.word Racer_Vfunc5C, Racer_Vfunc60, Racer_Vfunc64, Obj0F8_Vfunc68
@@ -2860,7 +2860,7 @@ ov00_data_020fbc4c: @ 0x020fbc4c
 	.word Racer_VfuncAC, Racer_VfuncB0, Racer_VfuncB4, Obj0F8_VfuncB8
 	.word Obj0F8_VfuncBC, Obj0F8_VfuncC0, Obj0F8_Draw, Racer_VfuncC8
 	.word Obj0FB_VfuncCC, Obj0F8_VfuncD0, Obj0F8_VfuncD4, Obj0F8_VfuncD8
-	.word Obj0F8_VfuncDC, Obj0F8_VfuncE0, Racer_VfuncE4, Obj0F8_VfuncE8
+	.word Obj0F8_VfuncDC, Racer_VfuncE0, Racer_VfuncE4, Obj0F8_VfuncE8
 	.word Obj0F8_VfuncEC, Obj0F8_VfuncF0, Racer_VfuncF4, Racer_VfuncF8
 	.word Obj0F8_VfuncFC, Obj0F8_Vfunc100
 ov00_data_020fbf94: @ 0x020fbf94

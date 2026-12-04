@@ -158,7 +158,7 @@ RaceScene_Ctor: @ 0x020e2200
 	str r1, [r0]
 	ldr r0, ov00_data_020e25e0 @ =0x027e0b70
 	ldrb r0, [r0]
-	blx func_01ffce08
+	blx MirrorMode_Set
 	ldr r0, ov00_data_020e25e4 @ =0x027e0b9c
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -824,7 +824,7 @@ ov00_data_020e264c: @ 0x020e264c
 	ldr r0, [r0, #4]
 	adds r2, r4, #0
 	adds r3, r6, #0
-	blx func_01ff92fc
+	blx World_ProbeGround
 	ldr r1, [r4, #4]
 	ldr r0, ov00_data_020e29f0 @ =0x00000266
 	adds r0, r1, r0
@@ -983,7 +983,7 @@ ov00_data_020e2a00: @ 0x020e2a00
 	lsrs r1, r1, #0x1f
 	beq .Lov00_020e2a20
 	adds r1, r4, #0
-	bl func_0203ba6c
+	bl Racer_CopyGhostNameToPlayer
 	b .Lov00_020e2a26
 .Lov00_020e2a20:
 	adds r0, r4, #0
@@ -2339,7 +2339,7 @@ RaceScene_StateRace: @ 0x020e3330
 	lsls r1, r1, #0x1e
 	lsrs r1, r1, #0x1f
 	beq .Lov00_020e34c6
-	bl func_02036910
+	bl Racer_CallStartAutopilot
 .Lov00_020e34c6:
 	adds3 r6, r6, 1
 	adds3 r4, r4, 4
@@ -2368,7 +2368,7 @@ RaceScene_StateRace: @ 0x020e3330
 	ldr r0, [r4]
 	cmp r0, #0
 	beq .Lov00_020e3502
-	bl func_02036910
+	bl Racer_CallStartAutopilot
 .Lov00_020e3502:
 	adds3 r6, r6, 1
 	adds3 r4, r4, 4
@@ -2380,12 +2380,12 @@ RaceScene_StateRace: @ 0x020e3330
 	lsls r1, r0, #2
 	ldr r0, ov00_data_020e358c @ =0x027e0c28
 	ldr r0, [r0, r1]
-	bl func_0203cbd8
+	bl Racer_ClearWeapon
 	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, ov00_data_020e358c @ =0x027e0c28
 	ldr r0, [r0, r1]
-	bl func_02036910
+	bl Racer_CallStartAutopilot
 	ldr r0, ov00_data_020e35b0 @ =0x027e0bcc
 	ldr r0, [r0]
 	bl Scene_IsWishRace
@@ -2480,7 +2480,7 @@ RaceScene_SaveResults: @ 0x020e35b8
 	lsls r1, r0, #2
 	ldr r0, ov00_data_020e3814 @ =0x027e0c28
 	ldr r0, [r0, r1]
-	bl func_02036aa4
+	bl Racer_FillGhostHeader
 	cmp r0, #0
 	beq .Lov00_020e3618
 	ldr r0, ov00_data_020e3818 @ =0x00001118
@@ -3009,7 +3009,7 @@ RaceScene_Dtor: @ 0x020e38fc
 	movs r0, #0
 	bl func_0201cf48
 	movs r0, #0
-	blx func_01ffce08
+	blx MirrorMode_Set
 	ldr r0, ov00_data_020e3af4 @ =0x000008f8
 	adds r0, r4, r0
 	bl func_0200e874
@@ -3247,7 +3247,7 @@ RaceScene_DeletingDtor: @ 0x020e3b04
 	movs r0, #0
 	bl func_0201cf48
 	movs r0, #0
-	blx func_01ffce08
+	blx MirrorMode_Set
 	ldr r0, ov00_data_020e3d00 @ =0x000008f8
 	adds r0, r4, r0
 	bl func_0200e874
@@ -3372,7 +3372,7 @@ ov00_func_020e3d3c: @ 0x020e3d3c
 	cmp r0, #0
 	beq .Lov00_020e3d52
 	adds r1, r5, #0
-	bl func_02034ad8
+	bl Racer_SetControlMode
 .Lov00_020e3d52:
 	adds3 r4, r4, 1
 	cmp r4, #8
@@ -3748,7 +3748,7 @@ RaceScene_UpdateRace: @ 0x020e3d60
 	ldr r0, ov00_data_020e4090 @ =0x027e0c28
 	ldr r0, [r0, r1]
 	str r0, [sp, #0xc]
-	bl func_0203c024
+	bl Racer_GetCpuFlag
 	cmp r0, #0
 	beq .Lov00_020e40e2
 	cmp r4, #0
@@ -3831,7 +3831,7 @@ ov00_data_020e40bc: @ 0x020e40bc
 	subs r0, r0, r5
 	movs r2, #8
 	blx Math_Clamp
-	bl func_0203d4dc
+	bl Racer_GetAiSpeedForRank
 	adds r1, r0, #0
 	ldr r0, [sp, #0xc]
 	ldr r2, [r0]
@@ -4167,7 +4167,7 @@ ov00_data_020e40bc: @ 0x020e40bc
 	add r2, sp, #0x44
 	bl VEC_Subtract
 	add r0, sp, #0x44
-	blx func_01ffbd78
+	blx VEC_MagSq
 	movs r4, #0
 	cmp r5, #0
 	ble .Lov00_020e439e
@@ -4218,7 +4218,7 @@ ov00_data_020e40bc: @ 0x020e40bc
 	cmp r4, r7
 	bne .Lov00_020e4400
 	adds r0, r3, #0
-	bl func_0203c04c
+	bl Racer_IsEngineSoundEnabled
 	cmp r0, #0
 	bne .Lov00_020e4434
 	ldr r0, [r6]
@@ -4227,7 +4227,7 @@ ov00_data_020e40bc: @ 0x020e40bc
 	blx r1
 	ldr r0, [r6]
 	movs r1, #1
-	bl func_0203c040
+	bl Racer_SetEngineSoundEnabled
 	b .Lov00_020e4434
 	.byte 0xc0, 0x46
 ov00_data_020e43dc: @ 0x020e43dc
@@ -4265,7 +4265,7 @@ ov00_data_020e43fc: @ 0x020e43fc
 	cmp r1, r5
 	bne .Lov00_020e4434
 	adds r0, r3, #0
-	bl func_0203c04c
+	bl Racer_IsEngineSoundEnabled
 	cmp r0, #0
 	beq .Lov00_020e4434
 	ldr r0, [r6]
@@ -4274,7 +4274,7 @@ ov00_data_020e43fc: @ 0x020e43fc
 	blx r1
 	ldr r0, [r6]
 	movs r1, #0
-	bl func_0203c040
+	bl Racer_SetEngineSoundEnabled
 .Lov00_020e4434:
 	adds3 r4, r4, 1
 	adds3 r6, r6, 4
@@ -4293,7 +4293,7 @@ ov00_data_020e43fc: @ 0x020e43fc
 	beq .Lov00_020e4474
 	lsls r0, r1, #2
 	ldr r0, [r7, r0]
-	bl func_0203c04c
+	bl Racer_IsEngineSoundEnabled
 	cmp r0, #0
 	bne .Lov00_020e4474
 	ldr r0, [r4]
@@ -4306,7 +4306,7 @@ ov00_data_020e43fc: @ 0x020e43fc
 	movs r1, #1
 	lsls r0, r0, #2
 	ldr r0, [r7, r0]
-	bl func_0203c040
+	bl Racer_SetEngineSoundEnabled
 .Lov00_020e4474:
 	adds3 r6, r6, 1
 	adds r4, #8
@@ -4438,7 +4438,7 @@ ov00_func_020e4550: @ 0x020e4550
 	beq .Lov00_020e4570
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl func_0203c040
+	bl Racer_SetEngineSoundEnabled
 	adds r0, r5, #0
 	ldr r1, [r0]
 	adds r1, #0xd4
@@ -5307,7 +5307,7 @@ RaceScene_UpdateHud: @ 0x020e4a90
 	lsls r1, r0, #2
 	ldr r0, ov00_data_020e4de4 @ =0x027e0c28
 	ldr r0, [r0, r1]
-	bl func_02035bcc
+	bl Racer_GetWeaponId
 	adds r2, r0, #0
 	movs r0, #0x75
 	lsls r0, r0, #4
@@ -5911,7 +5911,7 @@ RaceScene_SpawnRacers: @ 0x020e5074
 	ldr r0, ov00_data_020e5398 @ =0x027e0bd0
 	str r7, [r4, #0x2c]
 	ldr r0, [r0]
-	bl func_0203ba34
+	bl Racer_GetObjectType
 	strh r0, [r4]
 	movs r0, #0
 	strb r0, [r4, #0x1c]
@@ -5964,7 +5964,7 @@ RaceScene_SpawnRacers: @ 0x020e5074
 	ldr r0, ov00_data_020e5398 @ =0x027e0bd0
 	str r1, [r2, #0x2c]
 	ldr r0, [r0]
-	bl func_0203ba34
+	bl Racer_GetObjectType
 	ldr r1, ov00_data_020e5394 @ =0x020d127c
 	strh r0, [r1]
 	movs r0, #0xa
@@ -5999,7 +5999,7 @@ RaceScene_SpawnRacers: @ 0x020e5074
 	ldr r0, ov00_data_020e5398 @ =0x027e0bd0
 	str r1, [r2, #0x74]
 	ldr r0, [r0]
-	bl func_0203ba34
+	bl Racer_GetObjectType
 	ldr r1, ov00_data_020e53a0 @ =0x020d12bc
 	strh r0, [r1, #8]
 	b .Lov00_020e5346
@@ -6339,7 +6339,7 @@ ov00_data_020e53b4: @ 0x020e53b4
 	beq .Lov00_020e5468
 	ldr r0, ov00_data_020e550c @ =0x027e0bd0
 	ldr r0, [r0]
-	bl func_0203ba34
+	bl Racer_GetObjectType
 	strh r0, [r5]
 	movs r0, #0xe2
 	lsls r0, r0, #2
@@ -6403,7 +6403,7 @@ ov00_data_020e53b4: @ 0x020e53b4
 	adds r6, #0xd0
 	ldr r0, [r0]
 	ldr r1, [r6]
-	bl func_02036a6c
+	bl Racer_StartGhostRecording
 	movs r7, #0x72
 	ldr r4, ov00_data_020e5524 @ =0x027e0c2c
 	movs r6, #1
@@ -6414,7 +6414,7 @@ ov00_data_020e53b4: @ 0x020e53b4
 	cmp r0, #0
 	beq .Lov00_020e54fa
 	ldr r1, [r5]
-	bl func_02036b20
+	bl Racer_SetupGhostPlayback
 	cmp r6, #2
 	bne .Lov00_020e54fa
 	movs r1, #0x72
@@ -6471,7 +6471,7 @@ ov00_func_020e5528: @ 0x020e5528
 	lsls r1, r1, #0x1e
 	lsrs r1, r1, #0x1f
 	bne .Lov00_020e5562
-	bl func_0203a4d8
+	bl Racer_EstimateRemainingTime
 	adds r6, r0, #0
 	movs r0, #2
 	lsls r0, r0, #0xa
@@ -6520,7 +6520,7 @@ ov00_func_020e5584: @ 0x020e5584
 	cmp r0, #0
 	beq .Lov00_020e55ae
 	ldr r0, [r4]
-	bl func_0203c024
+	bl Racer_GetCpuFlag
 	cmp r0, #0
 	beq .Lov00_020e55b8
 .Lov00_020e55ae:
@@ -7559,7 +7559,7 @@ ov00_data_020e5ba4: @ 0x020e5ba4
 	bl Sound_PlaySE
 	ldr r1, [r4, #0x14]
 	adds r0, r6, #0
-	bl func_0203411c
+	bl Racer_StartScaledBoost
 	b .Lov00_020e5e4a
 .Lov00_020e5d96:
 	ldr r0, [sp, #0xc]
@@ -7649,7 +7649,7 @@ ov00_data_020e5ba4: @ 0x020e5ba4
 .Lov00_020e5e42:
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl func_0203411c
+	bl Racer_StartScaledBoost
 .Lov00_020e5e4a:
 	ldr r0, [sp, #0xc]
 	adds r0, #0x48

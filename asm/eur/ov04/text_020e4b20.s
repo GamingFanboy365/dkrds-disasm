@@ -113,11 +113,11 @@ CutsceneScene_Ctor: @ 0x020e4b20
 	beq .Lov04_020e4c32
 	ldr r0, ov04_data_020e4e18 @ =0x027e0b74
 	ldrb r0, [r0]
-	blx func_01ffce08
+	blx MirrorMode_Set
 	b .Lov04_020e4c38
 .Lov04_020e4c32:
 	movs r0, #0
-	blx func_01ffce08
+	blx MirrorMode_Set
 .Lov04_020e4c38:
 	ldr r2, ov04_data_020e4e1c @ =0x04000304
 	ldrh r1, [r2]
@@ -574,7 +574,7 @@ CutsceneScene_Dtor: @ 0x020e4f2c
 	bl VramPool_DestroyAll
 	bl func_02014afc
 	movs r0, #0
-	blx func_01ffce08
+	blx MirrorMode_Set
 	movs r0, #0xfe
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -692,7 +692,7 @@ CutsceneScene_DeletingDtor: @ 0x020e5034
 	bl VramPool_DestroyAll
 	bl func_02014afc
 	movs r0, #0
-	blx func_01ffce08
+	blx MirrorMode_Set
 	movs r0, #0xfe
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -813,7 +813,7 @@ CutsceneScene_BaseDtor: @ 0x020e5144
 	bl VramPool_DestroyAll
 	bl func_02014afc
 	movs r0, #0
-	blx func_01ffce08
+	blx MirrorMode_Set
 	movs r0, #0xfe
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -3614,7 +3614,7 @@ CutActor_Ctor: @ 0x020e6780
 	ldr r0, ov04_data_020e6888 @ =0x027e0bdc
 	adds r5, r2, #0
 	ldr r0, [r0]
-	bl func_0203bd60
+	bl Racer_GetObjectType
 	ldr r1, ov04_data_020e6884 @ =0x020d3ba8
 	strh r0, [r1]
 	ldr r2, [r5, #0x2c]
@@ -3641,7 +3641,7 @@ CutActor_Ctor: @ 0x020e6780
 	add r1, sp, #8
 	ldr r0, [r0, #4]
 	adds r2, r1, #0
-	blx func_01ff92fc
+	blx World_ProbeGround
 .Lov04_020e67d4:
 	ldr r1, [sp, #8]
 	ldr r0, ov04_data_020e6884 @ =0x020d3ba8
@@ -3766,7 +3766,7 @@ CutActor_Stop: @ 0x020e68a0
 	blx r1
 	ldr r0, [r4, #4]
 	movs r1, #1
-	bl func_02034e04
+	bl Racer_SetControlMode
 .Lov04_020e68b8:
 	pop {r4, pc}
 	.byte 0x00, 0x00
@@ -3780,7 +3780,7 @@ CutActor_Dtor: @ 0x020e68bc
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq .Lov04_020e68ce
-	bl func_020352f4
+	bl Racer_Destroy
 .Lov04_020e68ce:
 	adds r0, r4, #0
 	pop {r4, pc}
@@ -3797,7 +3797,7 @@ CutActor_DeletingDtor: @ 0x020e68d8
 	ldr r0, [r4, #4]
 	cmp r0, #0
 	beq .Lov04_020e68ea
-	bl func_020352f4
+	bl Racer_Destroy
 .Lov04_020e68ea:
 	adds r0, r4, #0
 	bl operator_delete

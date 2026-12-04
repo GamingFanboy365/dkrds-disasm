@@ -8119,7 +8119,7 @@ func_02054458: @ 0x02054458
 	lsls r4, r5, #2
 	ldr r0, [r6, r4]
 	movs r1, #0
-	bl func_02036874
+	bl Racer_StartAutopilot
 	bl Net_GetLocalPlayerId
 	ldr r2, [r6, r4]
 	ldr r1, data_02054514 @ =0x000008ac
@@ -8176,7 +8176,7 @@ func_02054458: @ 0x02054458
 	movs r2, #5
 	bl Hud_SendEx
 	ldr r0, [r6, r4]
-	bl func_0203ab24
+	bl Racer_Deactivate
 .L02054504:
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46

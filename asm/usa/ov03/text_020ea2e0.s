@@ -29,7 +29,7 @@ Obj156_Init: @ 0x020ea2e0
 	ldr r2, ov03_data_020ea33c @ =0x0205db28
 	adds r0, r4, r0
 	movs r1, #1
-	blx func_01ff9dc0
+	blx CollisionResult_Init
 	adds r0, r4, #0
 	bl ov03_func_020ea344
 	adds r0, r4, #0
@@ -245,7 +245,7 @@ Obj156_OnRacerHit: @ 0x020ea4ac
 	lsls r4, r1, #2
 	adds r5, r0, #0
 	ldr r0, [r6, r4]
-	bl func_0203c0ec
+	bl Racer_HasShield
 	cmp r0, #0
 	bne .Lov03_020ea4e0
 	movs r2, #0xa2
@@ -477,7 +477,7 @@ Obj156_State2: @ 0x020ea5e0
 	adds r1, #0x20
 	add r2, sp, #0x28
 	adds r3, r5, r3
-	blx func_01ff9294
+	blx World_RaycastBetween
 	cmp r0, #0
 	beq .Lov03_020ea6e8
 	movs r0, #0x49
@@ -637,7 +637,7 @@ Obj156_Dtor: @ 0x020ea7b4
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xa4
-	bl func_0202f880
+	bl TouchTrigger_Dtor
 	adds r0, r4, #0
 	bl func_0200ec1c
 	adds r0, r4, #0
@@ -648,7 +648,7 @@ Obj156_DeletingDtor: @ 0x020ea7c8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xa4
-	bl func_0202f880
+	bl TouchTrigger_Dtor
 	adds r0, r4, #0
 	bl func_0200ec1c
 	adds r0, r4, #0
@@ -763,7 +763,7 @@ ov03_data_020ea888: @ 0x020ea888
 Obj0FD_Ctor: @ 0x020ea88c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02028e58
+	bl Obj0F7_Ctor2
 	ldr r0, ov03_data_020ea8a0 @ =0x020effdc
 	str r0, [r4]
 	ldr r0, ov03_data_020ea8a4 @ =0x020f0008
@@ -779,7 +779,7 @@ ov03_data_020ea8a4: @ 0x020ea8a4
 Obj0FD_Dtor: @ 0x020ea8a8
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02029d38
+	bl Obj0F7_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -787,7 +787,7 @@ Obj0FD_Dtor: @ 0x020ea8a8
 Obj0FD_DeletingDtor: @ 0x020ea8b4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02029d38
+	bl Obj0F7_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -991,7 +991,7 @@ Obj0FD_VfuncF4: @ 0x020ea9fc
 	ldrh r1, [r5, r1]
 	ldrh r2, [r5, r2]
 	adds r0, r5, #0
-	bl func_0203417c
+	bl Racer_DecodeButtons
 	add sp, #0x5c
 	pop {r4, r5, r6, r7, pc}
 .Lov03_020eaa3c:
@@ -1015,7 +1015,7 @@ Obj0FD_VfuncF4: @ 0x020ea9fc
 	add r2, sp, #0x38
 	bl VEC_Subtract
 	add r0, sp, #0x38
-	blx func_01ffbd78
+	blx VEC_MagSq
 	movs r1, #1
 	lsls r1, r1, #0xe
 	cmp r0, r1
@@ -1630,7 +1630,7 @@ Obj0FE_VfuncF4: @ 0x020eae84
 	ldrh r1, [r4, r1]
 	ldrh r2, [r4, r2]
 	adds r0, r4, #0
-	bl func_0203417c
+	bl Racer_DecodeButtons
 	pop {r4, pc}
 .Lov03_020eaebe:
 	adds r0, #0x9c
@@ -1754,7 +1754,7 @@ ov03_func_020eaf38: @ 0x020eaf38
 .Lov03_020eaf8e:
 	movs r4, #0
 .Lov03_020eaf90:
-	blx func_01ffce18
+	blx MirrorMode_IsEnabled
 	cmp r0, #0
 	ldr r0, ov03_data_020eafac @ =0x0000017b
 	beq .Lov03_020eafa2
@@ -1856,7 +1856,7 @@ ov03_func_020eb014: @ 0x020eb014
 	add r2, sp, #0x40
 	bl VEC_Subtract
 	add r0, sp, #0x40
-	blx func_01ffbd78
+	blx VEC_MagSq
 	movs r1, #1
 	lsls r1, r1, #0xe
 	cmp r0, r1
@@ -2394,7 +2394,7 @@ Obj0FF_VfuncF4: @ 0x020eb3dc
 	ldrh r1, [r5, r1]
 	ldrh r2, [r5, r2]
 	adds r0, r5, #0
-	bl func_0203417c
+	bl Racer_DecodeButtons
 	pop {r3, r4, r5, r6, r7, pc}
 .Lov03_020eb436:
 	ldr r7, [r0]
@@ -2417,7 +2417,7 @@ Obj0FF_VfuncF4: @ 0x020eb3dc
 	beq .Lov03_020eb45a
 	movs r6, #1
 .Lov03_020eb45a:
-	blx func_01ffce18
+	blx MirrorMode_IsEnabled
 	cmp r0, #0
 	ldr r0, ov03_data_020eb554 @ =0x0000017b
 	beq .Lov03_020eb46c
@@ -2742,7 +2742,7 @@ ov03_data_020eb678: @ 0x020eb678
 Obj0FF_Dtor: @ 0x020eb67c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0203090c
+	bl Obj0F9_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -2750,7 +2750,7 @@ Obj0FF_Dtor: @ 0x020eb67c
 Obj0FF_DeletingDtor: @ 0x020eb688
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0203090c
+	bl Obj0F9_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -6604,7 +6604,7 @@ Obj0B2_State2: @ 0x020ed2a4
 	ldr r0, [r0]
 	adds r2, r1, #0
 	ldr r0, [r0, #4]
-	blx func_01ff92fc
+	blx World_ProbeGround
 	movs r2, #0xd1
 	lsls r2, r2, #2
 	adds r1, r4, #0
@@ -7171,7 +7171,7 @@ ov03_func_020ed6d8: @ 0x020ed6d8
 	adds r0, r1, r0
 	adds r1, r5, #0
 	adds r1, #0x6c
-	bl func_01ffc83c
+	bl DLCache_Begin
 	movs r0, #0xa2
 	lsls r0, r0, #2
 	adds r0, r5, r0
@@ -7180,11 +7180,11 @@ ov03_func_020ed6d8: @ 0x020ed6d8
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x38
-	bl func_01ffc8fc
+	bl DLCache_End
 .Lov03_020ed77c:
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 .Lov03_020ed784:
 	add sp, #0x1fc
 	add sp, #0x90
@@ -7839,7 +7839,7 @@ Obj0E1_State2: @ 0x020edbf4
 	ldr r0, [r0]
 	adds r2, r1, #0
 	ldr r0, [r0, #4]
-	blx func_01ff92fc
+	blx World_ProbeGround
 	cmp r0, #0
 	bne .Lov03_020edc96
 	movs r0, #1
@@ -7858,7 +7858,7 @@ Obj0E1_State2: @ 0x020edbf4
 	adds r1, #0x20
 	bl VEC_Subtract
 	add r0, sp, #0x14
-	blx func_01ffbd78
+	blx VEC_MagSq
 	bl FX_Sqrt
 	adds r4, r0, #0
 	movs r0, #0xaa
@@ -7946,7 +7946,7 @@ Obj0E1_State2: @ 0x020edbf4
 	cmp r2, r1
 	bgt .Lov03_020edd7a
 	movs r0, #0
-	blx func_01ffb1e4
+	blx Math_LerpSinHalf
 	movs r1, #0xa7
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -8009,7 +8009,7 @@ Obj0E1_State2: @ 0x020edbf4
 	ldr r0, [r0]
 	adds r2, r1, #0
 	ldr r0, [r0, #4]
-	blx func_01ff92fc
+	blx World_ProbeGround
 	cmp r0, #0
 	beq .Lov03_020ede06
 	ldr r1, [r5, #0x24]
@@ -8157,7 +8157,7 @@ Obj0E1_Draw: @ 0x020edec0
 	adds r0, r4, #0
 	add r1, sp, #0x38
 	adds r2, #0x20
-	blx func_01ffce70
+	blx Billboard3D_Draw
 	movs r0, #0x97
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
@@ -8460,7 +8460,7 @@ Obj0C2_Init: @ 0x020ee048
 	ldr r0, [r0]
 	adds r1, r2, #0
 	ldr r0, [r0, #4]
-	blx func_01ff92fc
+	blx World_ProbeGround
 	ldr r1, [r4, #0x24]
 	ldr r0, [sp, #0xc]
 	ldr r3, ov03_data_020ee190 @ =0x020f0604
@@ -8561,7 +8561,7 @@ Obj0C2_Vfunc40: @ 0x020ee1c0
 	subs r1, r2, r0
 	str r1, [sp, #8]
 	adds r7, r2, r0
-	blx func_01ffce18
+	blx MirrorMode_IsEnabled
 	cmp r0, #0
 	beq .Lov03_020ee23a
 	ldr r0, [sp, #8]

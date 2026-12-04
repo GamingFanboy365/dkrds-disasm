@@ -1,12 +1,12 @@
 @ addresses outside this module
-	.set func_01ff92fc, 0x01ff92fc
-	.type func_01ff92fc, %function
+	.set World_ProbeGround, 0x01ff92fc
+	.type World_ProbeGround, %function
 	.set Math_Sin, 0x01ffc288
 	.type Math_Sin, %function
 	.set Math_Cos, 0x01ffc2c0
 	.type Math_Cos, %function
-	.set func_01ffce08, 0x01ffce08
-	.type func_01ffce08, %function
+	.set MirrorMode_Set, 0x01ffce08
+	.type MirrorMode_Set, %function
 	.thumb_set Scene_IsRace, 0x01fff5fd
 	.set SceneBase_OnVBlank, 0x01fff718
 	.type SceneBase_OnVBlank, %function
@@ -115,9 +115,9 @@
 	.thumb_set func_0202002c, 0x0202002d
 	.thumb_set operator_new, 0x02020101
 	.thumb_set operator_delete, 0x02020151
-	.thumb_set func_02034e04, 0x02034e05
-	.thumb_set func_020352f4, 0x020352f5
-	.thumb_set func_0203bd60, 0x0203bd61
+	.thumb_set Racer_SetControlMode, 0x02034e05
+	.thumb_set Racer_Destroy, 0x020352f5
+	.thumb_set Racer_GetObjectType, 0x0203bd61
 	.thumb_set Scene_IsBoss, 0x0203e959
 	.thumb_set Scene_IsBalloonChallenge, 0x0203e9b1
 	.thumb_set func_0203ee54, 0x0203ee55

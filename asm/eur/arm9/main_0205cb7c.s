@@ -3278,7 +3278,7 @@ data_0205e41c: @ 0x0205e41c
 Obj0FF_Ctor: @ 0x0205e420
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0203088c
+	bl Obj0F9_Ctor2
 	ldr r0, data_0205e43c @ =0x020f2b90
 	movs r1, #0
 	str r0, [r4]
@@ -5873,7 +5873,7 @@ func_0205f7dc: @ 0x0205f7dc
 	subs r0, r1, #4
 	str r2, [r4, r0]
 	adds r0, r4, #0
-	bl func_02032f44
+	bl Obj0F9_AttachObj159
 	ldr r0, data_0205f870 @ =0x0000019a
 	movs r1, #1
 	bl func_02019efc

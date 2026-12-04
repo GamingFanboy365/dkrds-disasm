@@ -1057,7 +1057,7 @@ WishesScene_EnterPage: @ 0x02104dbc
 	bl PagedMenuScene_SetPageHandlers
 	b .Lov07_02104f90
 .Lov07_02104f52:
-	bl ov07_func_021080f0
+	bl WishesScene_SoundRecorderEnter
 	ldr r0, ov07_data_02104fa0 @ =0x0210c140
 	mov r2, sp
 	ldr r1, [r0, #0x48]
@@ -7703,8 +7703,8 @@ WishesScene_DescriptorDtor: @ 0x021080a4
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov07_func_021080b0
-ov07_func_021080b0: @ 0x021080b0
+	thumb_func_start WishesScene_Create
+WishesScene_Create: @ 0x021080b0
 	push {r4, lr}
 	movs r0, #0x5d
 	lsls r0, r0, #4
@@ -7734,8 +7734,8 @@ ov07_data_021080e8: @ 0x021080e8
 ov07_data_021080ec: @ 0x021080ec
 	.word 0x00000424
 
-	thumb_func_start ov07_func_021080f0
-ov07_func_021080f0: @ 0x021080f0
+	thumb_func_start WishesScene_SoundRecorderEnter
+WishesScene_SoundRecorderEnter: @ 0x021080f0
 	push {r4, lr}
 	sub sp, #8
 	movs r1, #1
@@ -7783,8 +7783,8 @@ ov07_data_02108148: @ 0x02108148
 ov07_data_0210814c: @ 0x0210814c
 	.word 0x020d3570
 
-	thumb_func_start ov07_func_02108150
-ov07_func_02108150: @ 0x02108150
+	thumb_func_start WishesScene_SoundRecorderUpdate
+WishesScene_SoundRecorderUpdate: @ 0x02108150
 	push {r4, r5, r6, lr}
 	sub sp, #0x18
 	adds r4, r0, #0

@@ -303,7 +303,7 @@ func_02010304: @ 0x02010304
 	str r0, [sp, #0x14]
 	add r0, sp, #0x18
 	add r1, sp, #0x10
-	blx func_01ffc164
+	blx Vec2_Cross
 	adds r1, r0, #0
 	asrs r2, r1, #0x1f
 	eors r0, r2
@@ -327,11 +327,11 @@ func_02010304: @ 0x02010304
 	str r0, [sp, #0xc]
 	add r0, sp, #0x10
 	add r1, sp, #8
-	blx func_01ffc164
+	blx Vec2_Cross
 	adds r4, r0, #0
 	add r0, sp, #0x18
 	add r1, sp, #8
-	blx func_01ffc164
+	blx Vec2_Cross
 	str r0, [sp]
 	bl FX_GetDivResultFx64c
 	str r0, [sp, #4]
@@ -399,7 +399,7 @@ func_020103f8: @ 0x020103f8
 	sub r0, r1, #1
 	add r4, r4, r0
 	mov r0, r4
-	bl func_01ffb2d0
+	bl Math_ModFast
 	sub r0, r4, r0
 	pop {r4, pc}
 
@@ -1836,7 +1836,7 @@ func_02011288: @ 0x02011288
 	ldr r3, [r5, #0xc]
 	adds r0, r4, #0
 	adds r2, r7, #0
-	blx func_01ffce70
+	blx Billboard3D_Draw
 	add sp, #0x30
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
@@ -1867,7 +1867,7 @@ func_020112bc: @ 0x020112bc
 	str r0, [sp, #0x10]
 	ldr r3, [r5, #0xc]
 	adds r0, r4, #0
-	blx func_01ffceac
+	blx Billboard3D_DrawRotated
 	add sp, #0x38
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
@@ -2777,7 +2777,7 @@ func_020118f8: @ 0x020118f8
 	adds r0, r0, r6
 	add r2, sp, #0x34
 	add r3, sp, #0x20
-	blx func_01ff8acc
+	blx Face_IntersectRay
 	cmp r0, #0
 	beq .L02011a38
 	movs r0, #0
@@ -2799,7 +2799,7 @@ func_020118f8: @ 0x020118f8
 	ldr r2, [sp, #0x20]
 	ldr r3, [sp, #0x24]
 	adds r1, r1, r6
-	blx func_01ff9c54
+	blx CollisionResult_Insert
 	adds r4, r0, #0
 	beq .L02011a38
 	adds r2, r4, #0
@@ -2969,7 +2969,7 @@ func_02011a64: @ 0x02011a64
 	adds r0, r0, r6
 	add r2, sp, #0x34
 	add r3, sp, #0x20
-	blx func_01ff8838
+	blx Face_SweepSphere
 	cmp r0, #0
 	beq .L02011c3c
 	movs r0, #0
@@ -2991,7 +2991,7 @@ func_02011a64: @ 0x02011a64
 	ldr r2, [sp, #0x20]
 	ldr r3, [sp, #0x24]
 	adds r1, r1, r6
-	blx func_01ff9c54
+	blx CollisionResult_Insert
 	adds r4, r0, #0
 	beq .L02011c3c
 	adds r2, r4, #0
@@ -3682,7 +3682,7 @@ ModelInstance_DrawAnimated: @ 0x0201202c
 	adds r0, r5, #0
 	add r1, sp, #0
 	adds r2, r4, #0
-	blx func_01ffc508
+	blx ModelInstance_PushNodeMatrices
 	add sp, #0x30
 	pop {r3, r4, r5, r6, r7, pc}
 .L02012082:
@@ -3822,7 +3822,7 @@ func_02012170: @ 0x02012170
 	mov r0, r5
 	mov r1, r5
 	mov r2, r4
-	bl func_01ffb38c
+	bl Mtx33_Scale
 	cmp r6, #0
 	add r5, r5, #0x30
 	sub r6, r6, #1
@@ -3855,7 +3855,7 @@ func_020121c0: @ 0x020121c0
 	strle r0, [sp, #0x18]
 	movgt r0, #0
 	strgt r0, [sp, #0x18]
-	bl func_01ffce34
+	bl MirrorMode_GetCullMode
 	str r0, [sp, #0x30]
 	ldr r0, [sp, #0x48]
 	blx Model_GetMeshes
@@ -3909,7 +3909,7 @@ func_020121c0: @ 0x020121c0
 	cmp r6, #0x1f
 	mov r7, #1
 	beq .L020122f8
-	bl func_01ffcd44
+	bl PolygonId_Next
 	mov r7, r0
 .L020122f8:
 	mov sb, #0x9000
@@ -4066,7 +4066,7 @@ func_020121c0: @ 0x020121c0
 	ldrsh r1, [r7]
 	ldrsh r2, [r7, #2]
 	ldrsh r3, [r7, #4]
-	bl func_01ffcd74
+	bl G3C_VtxCompact
 	b .L02012564
 .L02012538:
 	ldrsh r1, [r6]
@@ -4079,7 +4079,7 @@ func_020121c0: @ 0x020121c0
 	ldrsh r1, [r7]
 	ldrsh r2, [r7, #2]
 	ldrsh r3, [r7, #4]
-	bl func_01ffcd94
+	bl G3C_VtxCompactRel
 .L02012564:
 	mov r6, r7
 	add sb, sb, #1
@@ -4329,7 +4329,7 @@ func_02012848: @ 0x02012848
 	ldr r0, [sp, #0x48]
 	lsrs r0, r0, #0xf
 	str r0, [sp, #0x40]
-	blx func_01ffce34
+	blx MirrorMode_GetCullMode
 	str r0, [sp, #0x34]
 	ldr r0, [sp, #0x14]
 	ldr r0, [r0]
@@ -4403,7 +4403,7 @@ func_02012848: @ 0x02012848
 	str r0, [sp, #0x24]
 	cmp r6, #0x1f
 	beq .L02012908
-	blx func_01ffcd44
+	blx PolygonId_Next
 	str r0, [sp, #0x24]
 .L02012908:
 	movs r7, #9

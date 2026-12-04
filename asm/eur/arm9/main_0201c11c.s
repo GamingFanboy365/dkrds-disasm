@@ -3091,7 +3091,7 @@ func_0201d770: @ 0x0201d770
 	ldr r5, [sp, #0x2c]
 	bl VEC_Subtract
 	add r0, sp, #4
-	blx func_01ffbba4
+	blx VEC_IsZero
 	cmp r0, #0
 	beq .L0201d794
 	add sp, #0x10
@@ -3393,7 +3393,7 @@ func_0201d964: @ 0x0201d964
 	adds r0, r4, #0
 	str r0, [sp, #0x10]
 	add r0, sp, #0xc
-	blx func_01ffbba4
+	blx VEC_IsZero
 	cmp r0, #0
 	bne .L0201da02
 	add r0, sp, #0xc
@@ -4574,7 +4574,7 @@ func_0201e28c: @ 0x0201e28c
 	ldr r0, [r1, #8]
 	str r0, [r2, #0x58]
 	ldr r0, data_0201e2d4 @ =0x020d2f28
-	blx func_01ffbba4
+	blx VEC_IsZero
 	cmp r0, #0
 	bne .L0201e2bc
 	ldr r0, data_0201e2d4 @ =0x020d2f28
@@ -7201,11 +7201,11 @@ func_0201f6a0: @ 0x0201f6a0
 	str r0, [sp, #0x30]
 	str r2, [sp]
 	str r3, [sp, #4]
-	bl func_01ffb2d0
+	bl Math_ModFast
 	str r0, [sp, #0x30]
 	ldr r1, [sl, #0x1c]
 	mov r0, fp
-	bl func_01ffb2d0
+	bl Math_ModFast
 	ldr r1, [sp, #4]
 	ldrsh r2, [sl, #0x3c]
 	cmp r1, #0
@@ -7267,11 +7267,11 @@ func_0201f7a4: @ 0x0201f7a4
 	mov r0, r1
 	ldr r1, [r4, #0x18]
 	mov r6, r2
-	bl func_01ffb2d0
+	bl Math_ModFast
 	mov r5, r0
 	ldr r1, [r4, #0x1c]
 	mov r0, r6
-	bl func_01ffb2d0
+	bl Math_ModFast
 	ldr r1, [r4, #0x18]
 	ldrsh ip, [r4, #0x3c]
 	add r3, r5, #1

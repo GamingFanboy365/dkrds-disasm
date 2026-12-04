@@ -1571,7 +1571,7 @@ func_0204d64c: @ 0x0204d64c
 	cmp r1, #0
 	beq .L0204d694
 	ldr r0, [r4, #0x14]
-	bl func_020343e0
+	bl Racer_StartBoost
 	ldr r0, [r4, #0x1c]
 	cmp r0, #0xc
 	bne .L0204d67c
@@ -6071,7 +6071,7 @@ func_0204f7e4: @ 0x0204f7e4
 	adds r0, r4, #0
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
-	blx func_01ffc61c
+	blx G3B_Vtx
 	ldr r1, [r5, #0x1c]
 	ldr r2, [r5, #0x20]
 	lsls r1, r1, #0x10
@@ -6079,7 +6079,7 @@ func_0204f7e4: @ 0x0204f7e4
 	adds r0, r4, #0
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
-	blx func_01ffc674
+	blx G3B_VtxXY
 	ldr r1, [r5, #0x28]
 	ldr r2, [r5, #0x2c]
 	lsls r1, r1, #0x10
@@ -6087,7 +6087,7 @@ func_0204f7e4: @ 0x0204f7e4
 	adds r0, r4, #0
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
-	blx func_01ffc674
+	blx G3B_VtxXY
 	ldr r1, [r5, #0x28]
 	ldr r2, [r5, #0x2c]
 	adds r1, r1, r6
@@ -6096,7 +6096,7 @@ func_0204f7e4: @ 0x0204f7e4
 	adds r0, r4, #0
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
-	blx func_01ffc674
+	blx G3B_VtxXY
 	ldr r1, [r5, #0x28]
 	ldr r2, [r5, #0x2c]
 	adds r1, r1, r7
@@ -6105,7 +6105,7 @@ func_0204f7e4: @ 0x0204f7e4
 	adds r0, r4, #0
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
-	blx func_01ffc674
+	blx G3B_VtxXY
 	ldr r1, [r5, #0x28]
 	ldr r2, [r5, #0x2c]
 	adds r1, r1, r6
@@ -6114,7 +6114,7 @@ func_0204f7e4: @ 0x0204f7e4
 	adds r0, r4, #0
 	asrs r1, r1, #0x10
 	asrs r2, r2, #0x10
-	blx func_01ffc674
+	blx G3B_VtxXY
 .L0204f8a0:
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
@@ -6323,7 +6323,7 @@ func_0204f9a4: @ 0x0204f9a4
 	ldr r1, [r1]
 	ldr r0, [r0]
 	adds r1, #0x28
-	blx func_01ff9430
+	blx World_IsLineClear
 	strb r0, [r5, #7]
 	b .L0204fa20
 .L0204fa1e:

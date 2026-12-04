@@ -108,7 +108,7 @@ func_0200808c: @ 0x0200808c
 	adds r0, r4, #0
 	adds r0, #0x40
 	adds r1, #0x10
-	blx func_01ffbb50
+	blx VEC_Equals
 	cmp r0, #0
 	beq .L02008196
 	ldr r1, [r4, #4]
@@ -119,7 +119,7 @@ func_0200808c: @ 0x0200808c
 	adds r0, r4, #0
 	adds r0, #0x4c
 	adds r1, #0x1c
-	blx func_01ffbb50
+	blx VEC_Equals
 	cmp r0, #0
 	beq .L02008196
 	ldr r1, [r4, #4]
@@ -395,7 +395,7 @@ func_02008348: @ 0x02008348
 	subs r0, r1, r0
 	str r0, [sp, #8]
 	add r0, sp, #0
-	blx func_01ffbba4
+	blx VEC_IsZero
 	cmp r0, #0
 	bne .L0200838c
 	ldr r0, [sp]
@@ -413,7 +413,7 @@ func_02008348: @ 0x02008348
 	adds r1, r5, #0
 	adds r0, #0x28
 	adds r1, #0x64
-	blx func_01ffbb50
+	blx VEC_Equals
 	cmp r0, #0
 	bne .L020083c8
 	ldr r0, [r5, #0x28]
@@ -542,7 +542,7 @@ func_02008460: @ 0x02008460
 	rsbs r1, r1, #0
 	str r1, [sp, #8]
 	add r1, sp, #0xc
-	blx func_01ffbae8
+	blx Mtx_FromRotationPreTranslate
 	add sp, #0x18
 	pop {r3, pc}
 
@@ -1363,7 +1363,7 @@ func_020089e8: @ 0x020089e8
 	str r0, [r5, #0x18]
 	add r0, sp, #4
 	movs r1, #1
-	blx func_01ff9dc0
+	blx CollisionResult_Init
 	add r0, sp, #4
 	str r0, [sp]
 	adds r0, r5, #0
@@ -1374,7 +1374,7 @@ func_020089e8: @ 0x020089e8
 	ldr r3, data_02008b24 @ =0x00000333
 	adds r1, #0x1c
 	adds r2, #0x10
-	blx func_01ff97ac
+	blx World_SweepSphereBetween
 	cmp r0, #0
 	ble .L02008b18
 	ldr r0, [sp, #0x40]
@@ -2226,7 +2226,7 @@ func_02009080: @ 0x02009080
 	movs r0, #0
 	str r0, [sp, #4]
 	adds r0, r2, #0
-	blx func_01ffbfdc
+	blx VEC_NormalizeGetMag
 	movs r2, #0x42
 	lsls r2, r2, #2
 	ldr r1, [r5, r2]

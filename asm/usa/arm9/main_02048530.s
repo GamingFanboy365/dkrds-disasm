@@ -132,7 +132,7 @@ func_02048610: @ 0x02048610
 	adds r0, r7, #0
 	adds r0, #0x90
 	ldr r0, [r0]
-	bl func_0203cc84
+	bl Racer_GetPathNodeId
 	str r0, [sp, #8]
 	ldr r0, [sp, #0xc]
 	cmp r0, #0
@@ -671,7 +671,7 @@ func_020489f8: @ 0x020489f8
 	adds r0, #0xba
 	strb r1, [r0]
 	add r0, sp, #0
-	blx func_01ffc134
+	blx VEC_GetMajorAxis
 	cmp r0, #1
 	bne .L02048a38
 	ldr r0, [sp, #4]
@@ -721,7 +721,7 @@ func_020489f8: @ 0x020489f8
 	ldr r0, [r0]
 	ldr r1, data_02048bc0 @ =0x000004cd
 	ldr r2, [r2]
-	blx func_01ffb1bc
+	blx Math_LerpSinQuarter
 	adds r1, r5, #0
 	adds r1, #0xac
 	str r0, [r1]
@@ -858,7 +858,7 @@ func_020489f8: @ 0x020489f8
 	ldr r0, [r0]
 	ldr r1, [r1]
 	ldr r2, [r2]
-	blx func_01ffb1bc
+	blx Math_LerpSinQuarter
 	adds r1, r5, #0
 	adds r1, #0xac
 	str r0, [r1]
@@ -907,7 +907,7 @@ func_02048bc4: @ 0x02048bc4
 	add r0, sp, #0x50
 	movs r1, #5
 	str r4, [sp, #0x10]
-	blx func_01ff9dc0
+	blx CollisionResult_Init
 .L02048bf8:
 	add r0, sp, #0x50
 	str r0, [sp]
@@ -917,7 +917,7 @@ func_02048bc4: @ 0x02048bc4
 	add r1, sp, #0x44
 	ldr r0, [r0, #4]
 	add r2, sp, #0x38
-	blx func_01ff97ac
+	blx World_SweepSphereBetween
 	str r0, [sp, #0xc]
 	cmp r0, #0
 	beq .L02048cf2
@@ -947,7 +947,7 @@ func_02048bc4: @ 0x02048bc4
 	ldr r1, [r1, #0x2c]
 	add r2, sp, #0x14
 	add r3, sp, #0x44
-	blx func_01ffbbc8
+	blx VEC_MultAddFx64c
 	add r2, sp, #0x38
 	movs r0, #0x50
 	add r1, sp, #0x2c
@@ -1072,14 +1072,14 @@ func_02048d24: @ 0x02048d24
 	str r0, [r2]
 	ldr r2, data_02048d6c @ =0x01fff80c
 	add r0, sp, #0x18
-	blx func_01ff9dc0
+	blx CollisionResult_Init
 	ldr r0, data_02048d70 @ =0x027e0bec
 	add r1, sp, #0xc
 	ldr r0, [r0]
 	add r2, sp, #0
 	ldr r0, [r0, #4]
 	add r3, sp, #0x18
-	blx func_01ff9294
+	blx World_RaycastBetween
 	cmp r0, #0
 	bne .L02048d66
 	add sp, #0x60
@@ -1268,7 +1268,7 @@ func_02048e34: @ 0x02048e34
 	adds r0, #0xf4
 	adds r1, #0x20
 	movs r2, #0x35
-	blx func_01ffbcd8
+	blx VEC_IsDistanceAtLeast
 	cmp r0, #0
 	beq .L02048ec4
 .L02048ec0:
@@ -1373,7 +1373,7 @@ func_02048e34: @ 0x02048e34
 	ldr r0, [r0]
 	add r1, sp, #4
 	add r2, sp, #0x7c
-	blx func_01ffb660
+	blx Mtx_GetScaledAxisZ
 	adds r0, r5, #0
 	add r1, sp, #0x7c
 	adds r0, #0xd0

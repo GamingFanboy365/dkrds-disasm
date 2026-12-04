@@ -724,7 +724,7 @@ Obj0C0_Callback1: @ 0x020ea830
 	str r0, [sp, #0xc]
 	add r0, sp, #4
 	str r2, [sp, #8]
-	blx func_01ffbe28
+	blx VEC_ToAngles
 	movs r1, #0x6b
 	lsls r1, r1, #2
 	ldr r2, [sp]
@@ -1206,7 +1206,7 @@ Obj00B_Draw: @ 0x020eac00
 	ldr r0, [r0]
 	adds r1, #0x6c
 	add r2, sp, #0
-	bl func_01ffc83c
+	bl DLCache_Begin
 	adds r0, r5, #0
 	adds r0, #0x78
 	add r1, sp, #0
@@ -1214,11 +1214,11 @@ Obj00B_Draw: @ 0x020eac00
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0
-	bl func_01ffc8fc
+	bl DLCache_End
 .Lov02_020eac76:
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 	add sp, #0x14
 	pop {r4, r5, pc}
 	.byte 0xc0, 0x46
@@ -1860,7 +1860,7 @@ Obj13CBase_Vfunc50: @ 0x020eb164
 	movs r0, #0x9f
 	lsls r0, r0, #2
 	ldr r0, [r4, r0]
-	bl func_0203cf64
+	bl Racer_GetCharacterAssetsForVehicle
 	lsls r3, r5, #4
 	adds r2, r0, r3
 	movs r1, #0xc
@@ -2016,7 +2016,7 @@ Obj13CBase_Vfunc3C: @ 0x020eb25c
 	ldr r0, [r5, r0]
 	adds r1, r5, r1
 	add r2, sp, #8
-	bl func_01ffc83c
+	bl DLCache_Begin
 	movs r0, #0x67
 	lsls r0, r0, #2
 	adds r0, r5, r0
@@ -2026,12 +2026,12 @@ Obj13CBase_Vfunc3C: @ 0x020eb25c
 	lsls r0, r0, #2
 	ldrsh r0, [r5, r0]
 	add r1, sp, #8
-	bl func_01ffc8fc
+	bl DLCache_End
 .Lov02_020eb2e6:
 	movs r0, #0x9e
 	lsls r0, r0, #2
 	ldrsh r0, [r5, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 .Lov02_020eb2f0:
 	add sp, #0x1c
 	pop {r4, r5, pc}
@@ -2142,7 +2142,7 @@ Obj13CBase_Dtor: @ 0x020eb3a4
 	ldrsh r0, [r4, r0]
 	cmp r0, r1
 	beq .Lov02_020eb3cc
-	bl func_01ffc8b4
+	bl DLCache_ClearOwner
 	movs r1, #0
 	movs r0, #0x9e
 	mvns r1, r1
@@ -2184,7 +2184,7 @@ Obj13CBase_DeletingDtor: @ 0x020eb3f4
 	ldrsh r0, [r4, r0]
 	cmp r0, r1
 	beq .Lov02_020eb41c
-	bl func_01ffc8b4
+	bl DLCache_ClearOwner
 	movs r1, #0
 	movs r0, #0x9e
 	mvns r1, r1
@@ -2227,7 +2227,7 @@ Obj13CBase_DtorBase: @ 0x020eb448
 	ldrsh r0, [r4, r0]
 	cmp r0, r1
 	beq .Lov02_020eb470
-	bl func_01ffc8b4
+	bl DLCache_ClearOwner
 	movs r1, #0
 	movs r0, #0x9e
 	mvns r1, r1
@@ -2601,7 +2601,7 @@ ov02_func_020eb678: @ 0x020eb678
 	ldr r1, [sp, #0x10]
 	ldr r3, [sp, #0x20]
 	add r2, sp, #0x4c
-	blx func_01ffce70
+	blx Billboard3D_Draw
 	ldr r0, [sp, #0x14]
 	adds3 r6, r6, 1
 	adds r0, #0xc

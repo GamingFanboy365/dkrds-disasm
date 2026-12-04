@@ -1,21 +1,21 @@
 @ addresses outside this module
-	.set func_01ff9294, 0x01ff9294
-	.type func_01ff9294, %function
-	.set func_01ff92fc, 0x01ff92fc
-	.type func_01ff92fc, %function
-	.set func_01ff9430, 0x01ff9430
-	.type func_01ff9430, %function
-	.set func_01ff9440, 0x01ff9440
-	.type func_01ff9440, %function
-	.set func_01ff9a6c, 0x01ff9a6c
-	.type func_01ff9a6c, %function
-	.set func_01ff9dc0, 0x01ff9dc0
-	.type func_01ff9dc0, %function
+	.set World_RaycastBetween, 0x01ff9294
+	.type World_RaycastBetween, %function
+	.set World_ProbeGround, 0x01ff92fc
+	.type World_ProbeGround, %function
+	.set World_IsLineClear, 0x01ff9430
+	.type World_IsLineClear, %function
+	.set World_IsLineClearFiltered, 0x01ff9440
+	.type World_IsLineClearFiltered, %function
+	.set Segment_GetFaceOccupancyMask, 0x01ff9a6c
+	.type Segment_GetFaceOccupancyMask, %function
+	.set CollisionResult_Init, 0x01ff9dc0
+	.type CollisionResult_Init, %function
 	.thumb_set Net_IsConnected, 0x01ffb061
 	.thumb_set Net_GetLocalPlayerId, 0x01ffb07d
 	.thumb_set Net_GetLocalPlayerIdUnchecked, 0x01ffb09d
 	.thumb_set Object_SetPosition, 0x01ffb0b1
-	.thumb_set func_01ffb0cc, 0x01ffb0cd
+	.thumb_set Object_GetRotationXYZ, 0x01ffb0cd
 	.thumb_set Object_SetScale, 0x01ffb101
 	.thumb_set Object_GetMatrix, 0x01ffb111
 	.set Math_LerpAngle, 0x01ffb12c
@@ -24,8 +24,8 @@
 	.type Math_Lerp, %function
 	.set VEC_Lerp, 0x01ffb174
 	.type VEC_Lerp, %function
-	.set func_01ffb1bc, 0x01ffb1bc
-	.type func_01ffb1bc, %function
+	.set Math_LerpSinQuarter, 0x01ffb1bc
+	.type Math_LerpSinQuarter, %function
 	.set Math_LerpToward, 0x01ffb20c
 	.type Math_LerpToward, %function
 	.set Math_StepToward, 0x01ffb23c
@@ -38,24 +38,24 @@
 	.type Mtx_FromSRT, %function
 	.set VEC_Scale, 0x01ffbb10
 	.type VEC_Scale, %function
-	.set func_01ffbba4, 0x01ffbba4
-	.type func_01ffbba4, %function
-	.set func_01ffbbc8, 0x01ffbbc8
-	.type func_01ffbbc8, %function
-	.set func_01ffbc4c, 0x01ffbc4c
-	.type func_01ffbc4c, %function
+	.set VEC_IsZero, 0x01ffbba4
+	.type VEC_IsZero, %function
+	.set VEC_MultAddFx64c, 0x01ffbbc8
+	.type VEC_MultAddFx64c, %function
+	.set VEC_ReflectScaled, 0x01ffbc4c
+	.type VEC_ReflectScaled, %function
 	.set VEC_DistanceSq, 0x01ffbc9c
 	.type VEC_DistanceSq, %function
-	.set func_01ffbd20, 0x01ffbd20
-	.type func_01ffbd20, %function
-	.set func_01ffbd78, 0x01ffbd78
-	.type func_01ffbd78, %function
-	.set func_01ffbedc, 0x01ffbedc
-	.type func_01ffbedc, %function
+	.set VEC_DistanceSqXZ, 0x01ffbd20
+	.type VEC_DistanceSqXZ, %function
+	.set VEC_MagSq, 0x01ffbd78
+	.type VEC_MagSq, %function
+	.set VEC_Fill, 0x01ffbedc
+	.type VEC_Fill, %function
 	.set VEC_Zero, 0x01ffbeec
 	.type VEC_Zero, %function
-	.set func_01ffbf00, 0x01ffbf00
-	.type func_01ffbf00, %function
+	.set VEC_ShiftLeft, 0x01ffbf00
+	.type VEC_ShiftLeft, %function
 	.set Math_Sin, 0x01ffc288
 	.type Math_Sin, %function
 	.set Math_Cos, 0x01ffc2c0
@@ -66,27 +66,27 @@
 	.type Math_Atan2, %function
 	.thumb_set GeomBuffer_BeginDL, 0x01ffc7c5
 	.thumb_set GeomBuffer_EndDL, 0x01ffc7fd
-	.thumb_set func_01ffc83c, 0x01ffc83d
-	.thumb_set func_01ffc8c4, 0x01ffc8c5
-	.thumb_set func_01ffc8fc, 0x01ffc8fd
-	.set func_01ffce08, 0x01ffce08
-	.type func_01ffce08, %function
-	.set func_01ffce18, 0x01ffce18
-	.type func_01ffce18, %function
-	.set func_01ffce50, 0x01ffce50
-	.type func_01ffce50, %function
-	.set func_01ffce70, 0x01ffce70
-	.type func_01ffce70, %function
-	.set func_01ffceac, 0x01ffceac
-	.type func_01ffceac, %function
+	.thumb_set DLCache_Begin, 0x01ffc83d
+	.thumb_set DLCache_Queue, 0x01ffc8c5
+	.thumb_set DLCache_End, 0x01ffc8fd
+	.set MirrorMode_Set, 0x01ffce08
+	.type MirrorMode_Set, %function
+	.set MirrorMode_IsEnabled, 0x01ffce18
+	.type MirrorMode_IsEnabled, %function
+	.set Billboard3D_SetAlpha, 0x01ffce50
+	.type Billboard3D_SetAlpha, %function
+	.set Billboard3D_Draw, 0x01ffce70
+	.type Billboard3D_Draw, %function
+	.set Billboard3D_DrawRotated, 0x01ffceac
+	.type Billboard3D_DrawRotated, %function
 	.set func_01ffd838, 0x01ffd838
 	.type func_01ffd838, %function
 	.set func_01ffdb14, 0x01ffdb14
 	.type func_01ffdb14, %function
 	.set func_01ffdc68, 0x01ffdc68
 	.type func_01ffdc68, %function
-	.set Obj0F8_VfuncE0, 0x01ffe748
-	.type Obj0F8_VfuncE0, %function
+	.set Racer_VfuncE0, 0x01ffe748
+	.type Racer_VfuncE0, %function
 	.thumb_set Scene_IsRace, 0x01fff5fd
 	.thumb_set Scene_IsWishRace, 0x01fff649
 	.set SceneBase_OnVBlank, 0x01fff718
@@ -420,14 +420,14 @@
 	.thumb_set Obj0F7_Vfunc50, 0x02029a49
 	.thumb_set Obj0F7_VfuncD4, 0x02029af5
 	.thumb_set Obj0F7_Vfunc14, 0x02029f7d
-	.thumb_set func_0202a064, 0x0202a065
+	.thumb_set Obj0F7_DtorBase, 0x0202a065
 	.thumb_set Obj0F7_Draw, 0x0202a0c9
-	.thumb_set func_0202a3d4, 0x0202a3d5
+	.thumb_set Obj0F7_AISteerToward, 0x0202a3d5
 	.thumb_set Obj0F7_VfuncA0, 0x0202a4e9
 	.thumb_set Obj0F7_VfuncE0, 0x0202a4f1
 	.thumb_set Obj0F7_VfuncB8, 0x0202a669
 	.thumb_set Obj0F7_VfuncEC, 0x0202a671
-	.thumb_set func_0202a69c, 0x0202a69d
+	.thumb_set Obj0F7_SetFields1F8FromD4, 0x0202a69d
 	.thumb_set Obj0F7_Vfunc54, 0x0202a6bd
 	.thumb_set Obj0F7_VfuncD0, 0x0202a751
 	.thumb_set Trap_ProbeGround, 0x0202c101
@@ -455,13 +455,13 @@
 	.thumb_set Obj0F8_VfuncA0, 0x0202dd15
 	.thumb_set Obj0F8_VfuncB8, 0x0202dedd
 	.thumb_set Obj0F8_VfuncBC, 0x0202dee5
-	.thumb_set func_0202df10, 0x0202df11
+	.thumb_set Obj0F8_AISteerToward, 0x0202df11
 	.thumb_set Obj0F8_VfuncEC, 0x0202e3d9
 	.thumb_set Obj0F8_VfuncE8, 0x0202e405
 	.thumb_set Obj0F8_Vfunc4C, 0x0202e449
 	.thumb_set Obj0F8_Vfunc50, 0x0202e44d
 	.thumb_set Obj0F8_Vfunc100, 0x0202e451
-	.thumb_set func_0202e53c, 0x0202e53d
+	.thumb_set Obj0F8_SetFields1F8FromD4, 0x0202e53d
 	.thumb_set Obj0F8_Vfunc40, 0x0202e55d
 	.thumb_set Obj02F_Init, 0x0202e5a1
 	.thumb_set Obj02F_DtorBase, 0x0202e871
@@ -472,7 +472,7 @@
 	.thumb_set Missile_Init, 0x0202eead
 	.thumb_set Missile_Update, 0x0202eef9
 	.thumb_set Missile_Advance, 0x0202efcd
-	.thumb_set func_0202efe4, 0x0202efe5
+	.thumb_set Missile_StateFly, 0x0202efe5
 	.thumb_set Missile_Explode, 0x0202f061
 	.thumb_set Missile_Vfunc40, 0x0202f0f9
 	.thumb_set Missile_RemoveCollider, 0x0202f2a1
@@ -481,7 +481,7 @@
 	.thumb_set Obj0A1_Init, 0x0202fbdd
 	.thumb_set Obj0A1_DtorBase, 0x0202fea1
 	.thumb_set Obj0A1_Vfunc1C, 0x02030135
-	.thumb_set func_02030c38, 0x02030c39
+	.thumb_set Obj0F9_DtorBase, 0x02030c39
 	.thumb_set Obj0F9_VfuncA4, 0x02030c89
 	.thumb_set Obj0F9_Vfunc80, 0x02030ca1
 	.thumb_set Obj0F9_Vfunc84, 0x02030db9
@@ -500,7 +500,7 @@
 	.thumb_set Obj0F9_VfuncE4, 0x0203217d
 	.thumb_set Obj0F9_Vfunc44, 0x020321dd
 	.thumb_set Obj0F9_Vfunc68, 0x020323dd
-	.thumb_set func_02032400, 0x02032401
+	.thumb_set Obj0F9_UpdateYawSpin, 0x02032401
 	.thumb_set Obj0F9_VfuncAC, 0x0203248d
 	.thumb_set Obj0F9_VfuncA8, 0x020324ad
 	.thumb_set Obj0F9_VfuncB0, 0x020324cd
@@ -508,84 +508,84 @@
 	.thumb_set Obj0F9_VfuncBC, 0x020326ed
 	.thumb_set Obj0F9_Vfunc60, 0x02032951
 	.thumb_set Obj0F9_Vfunc64, 0x02032975
-	.thumb_set func_020329a0, 0x020329a1
+	.thumb_set Obj0F9_Vfunc34, 0x020329a1
 	.thumb_set Obj0F9_VfuncC8, 0x02032bfd
 	.thumb_set Obj0F9_VfuncDC, 0x02032c0d
 	.thumb_set Obj0F9_VfuncE8, 0x02032c11
 	.thumb_set Obj0F9_VfuncEC, 0x02032c55
 	.thumb_set Obj0F9_Vfunc4C, 0x02032c8d
 	.thumb_set Obj0F9_Vfunc50, 0x02032c91
-	.thumb_set func_02032f1c, 0x02032f1d
+	.thumb_set Obj0F9_Vfunc38, 0x02032f1d
 	.thumb_set Obj0F9_Vfunc40, 0x02032f3d
-	.thumb_set Collectible_Init, 0x02033605
-	.thumb_set Collectible_CheckTouch, 0x020338dd
-	.thumb_set Collectible_DtorBase, 0x020339f9
-	.thumb_set func_02033a04, 0x02033a05
-	.thumb_set Collectible_Vfunc14, 0x02033a8d
-	.thumb_set func_02033b00, 0x02033b01
-	.thumb_set func_02033bf8, 0x02033bf9
-	.thumb_set func_020343e0, 0x020343e1
-	.thumb_set func_02034448, 0x02034449
-	.thumb_set func_020345e4, 0x020345e5
-	.thumb_set func_02034e04, 0x02034e05
+	.thumb_set ShakeProp_Init, 0x02033605
+	.thumb_set ShakeProp_CheckTouch, 0x020338dd
+	.thumb_set ShakeProp_DtorBase, 0x020339f9
+	.thumb_set ShakeProp_Draw, 0x02033a05
+	.thumb_set ShakeProp_Vfunc14, 0x02033a8d
+	.thumb_set ShakeProp_SpawnShakeEffect, 0x02033b01
+	.thumb_set ShakeProp_State2, 0x02033bf9
+	.thumb_set Racer_StartBoost, 0x020343e1
+	.thumb_set Racer_StartScaledBoost, 0x02034449
+	.thumb_set VEC_ShiftRight4, 0x020345e5
+	.thumb_set Racer_SetControlMode, 0x02034e05
 	.thumb_set Racer_Init, 0x02034e45
 	.thumb_set Racer_Vfunc8C, 0x02035319
-	.thumb_set func_02035ef8, 0x02035ef9
+	.thumb_set Racer_GetWeaponId, 0x02035ef9
 	.thumb_set Racer_VfuncF8, 0x0203623d
-	.thumb_set func_02036778, 0x02036779
-	.thumb_set func_020367c0, 0x020367c1
-	.thumb_set func_020367d4, 0x020367d5
+	.thumb_set Racer_StartShield, 0x02036779
+	.thumb_set Racer_ExpireShield, 0x020367c1
+	.thumb_set Racer_UpdateShield, 0x020367d5
 	.thumb_set Racer_Vfunc1C, 0x02036811
-	.thumb_set func_02036c3c, 0x02036c3d
-	.thumb_set func_02036c48, 0x02036c49
-	.thumb_set func_02036c5c, 0x02036c5d
-	.thumb_set func_02036cec, 0x02036ced
-	.thumb_set func_02036d98, 0x02036d99
-	.thumb_set func_02036dd0, 0x02036dd1
-	.thumb_set func_02036e4c, 0x02036e4d
+	.thumb_set Racer_CallStartAutopilot, 0x02036c3d
+	.thumb_set Racer_StopAutopilotUnlessA9Is1, 0x02036c49
+	.thumb_set Racer_FinishTokenTussle, 0x02036c5d
+	.thumb_set Racer_SetEffect800, 0x02036ced
+	.thumb_set Racer_StartGhostRecording, 0x02036d99
+	.thumb_set Racer_FillGhostHeader, 0x02036dd1
+	.thumb_set Racer_SetupGhostPlayback, 0x02036e4d
 	.thumb_set Racer_Vfunc60, 0x02036f21
 	.thumb_set Racer_Vfunc64, 0x02037049
-	.thumb_set func_020374d8, 0x020374d9
+	.thumb_set Racer_UpdateMagnet, 0x020374d9
 	.thumb_set Racer_VfuncF4, 0x02038a79
-	.thumb_set func_02038bf0, 0x02038bf1
-	.thumb_set func_02038d48, 0x02038d49
-	.thumb_set func_02038d78, 0x02038d79
-	.thumb_set func_02039018, 0x02039019
-	.thumb_set func_020391e8, 0x020391e9
-	.thumb_set func_02039300, 0x02039301
-	.thumb_set func_020396ec, 0x020396ed
+	.thumb_set Racer_UpdateFloatUp, 0x02038bf1
+	.thumb_set Racer_UpdateTrack12Segment11, 0x02038d49
+	.thumb_set Racer_UpdateTrackLaunchers, 0x02038d79
+	.thumb_set Racer_UpdateDragObjectEffect, 0x02039019
+	.thumb_set Racer_UpdateBoost, 0x020391e9
+	.thumb_set Racer_ProcessHitFlags, 0x02039301
+	.thumb_set Racer_UpdateSquash, 0x020396ed
 	.thumb_set Racer_Vfunc3C, 0x02039921
 	.thumb_set Racer_Vfunc10, 0x020399b1
-	.thumb_set func_020399d0, 0x020399d1
-	.thumb_set func_02039a60, 0x02039a61
-	.thumb_set func_0203a254, 0x0203a255
-	.thumb_set func_0203a404, 0x0203a405
+	.thumb_set Racer_SnapCollidersToPosition, 0x020399d1
+	.thumb_set Racer_Teleport, 0x02039a61
+	.thumb_set Racer_PlaceField214ItemAhead, 0x0203a255
+	.thumb_set Racer_PlayChainHitSE, 0x0203a405
 	.thumb_set Racer_VfuncDC, 0x0203a469
-	.thumb_set func_0203a804, 0x0203a805
+	.thumb_set Racer_EstimateRemainingTime, 0x0203a805
 	.thumb_set Racer_VfuncE8, 0x0203a90d
 	.thumb_set Racer_VfuncC0, 0x0203a945
 	.thumb_set Racer_VfuncD8, 0x0203a9e5
 	.thumb_set Racer_VfuncE4, 0x0203acd9
-	.thumb_set func_0203aec0, 0x0203aec1
+	.thumb_set Racer_ResetCamera, 0x0203aec1
 	.thumb_set Racer_VfuncAC, 0x0203b9fd
 	.thumb_set Racer_VfuncA8, 0x0203ba51
 	.thumb_set Racer_VfuncB4, 0x0203baa5
 	.thumb_set Racer_VfuncB0, 0x0203bb49
-	.thumb_set func_0203bd60, 0x0203bd61
-	.thumb_set func_0203bd98, 0x0203bd99
+	.thumb_set Racer_GetObjectType, 0x0203bd61
+	.thumb_set Racer_CopyGhostNameToPlayer, 0x0203bd99
 	.thumb_set Racer_Vfunc6C, 0x0203bdb9
 	.thumb_set Racer_Vfunc70, 0x0203c109
 	.thumb_set Racer_VfuncBC, 0x0203c25d
-	.thumb_set func_0203c350, 0x0203c351
-	.thumb_set func_0203c358, 0x0203c359
-	.thumb_set func_0203c36c, 0x0203c36d
-	.thumb_set func_0203c378, 0x0203c379
+	.thumb_set Racer_GetCpuFlag, 0x0203c351
+	.thumb_set Racer_IsLocalPlayer, 0x0203c359
+	.thumb_set Racer_SetEngineSoundEnabled, 0x0203c36d
+	.thumb_set Racer_IsEngineSoundEnabled, 0x0203c379
 	.thumb_set Racer_VfuncC8, 0x0203c385
 	.thumb_set Racer_Vfunc5C, 0x0203c5d5
-	.thumb_set func_0203cf04, 0x0203cf05
+	.thumb_set Racer_ClearWeapon, 0x0203cf05
 	.thumb_set Racer_Vfunc54, 0x0203cf31
-	.thumb_set func_0203d018, 0x0203d019
-	.thumb_set func_0203d808, 0x0203d809
+	.thumb_set Racer_CutBoost, 0x0203d019
+	.thumb_set Racer_GetAiSpeedForRank, 0x0203d809
 	.thumb_set func_0203dce8, 0x0203dce9
 	.thumb_set func_0203ddb0, 0x0203ddb1
 	.thumb_set func_0203dde0, 0x0203dde1

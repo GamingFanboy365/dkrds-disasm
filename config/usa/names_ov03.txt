@@ -315,3 +315,7 @@
 # thunks and address-taken handlers (tools/classnames.py)
 0x020eef84 thunk_Obj15A_Vfunc3C
 #
+# thunks and address-taken handlers (tools/classnames.py)
+0x020eeef8 thunk_Obj094_Draw_3
+0x020eef30 thunk_Obj094_Draw_4
+#

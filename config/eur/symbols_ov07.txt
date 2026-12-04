@@ -28,9 +28,9 @@ WishesScene_StatePageFadeIn 0x0210805c thumb
 WishesScene_StatePageFadeOut 0x02108074 thumb
 WishesScene_StateMain 0x0210808c thumb
 WishesScene_DescriptorDtor 0x021080a4 thumb
-ov07_func_021080b0 0x021080b0 thumb
-ov07_func_021080f0 0x021080f0 thumb
-ov07_func_02108150 0x02108150 thumb
+WishesScene_Create 0x021080b0 thumb
+WishesScene_SoundRecorderEnter 0x021080f0 thumb
+WishesScene_SoundRecorderUpdate 0x02108150 thumb
 ov07_func_02108674 0x02108674 thumb
 WishesScene_SoundRecorderLeave 0x021086f8 thumb
 WishesScene_IconEditorEnter 0x02108714 thumb

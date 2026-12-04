@@ -15,7 +15,7 @@ ov00_func_020ee324: @ 0x020ee324
 	lsls r1, r0, #2
 	ldr r0, ov00_data_020ee3e0 @ =0x027e0c28
 	ldr r0, [r0, r1]
-	bl func_02035bcc
+	bl Racer_GetWeaponId
 	adds r2, r0, #0
 	ldr r0, ov00_data_020ee3e4 @ =0x000005f4
 	ldr r1, [r4, r0]
@@ -225,7 +225,7 @@ ov00_func_020ee464: @ 0x020ee464
 	add r2, sp, #8
 	bl VEC_Subtract
 	add r0, sp, #8
-	blx func_01ffbd78
+	blx VEC_MagSq
 	adds r2, r0, #0
 	movs r3, #0
 	add r1, sp, #0x14
@@ -273,7 +273,7 @@ ov00_func_020ee464: @ 0x020ee464
 	cmp r6, r0
 	bne .Lov00_020ee548
 	ldr r0, [r5]
-	bl func_0203c04c
+	bl Racer_IsEngineSoundEnabled
 	cmp r0, #0
 	bne .Lov00_020ee578
 	ldr r0, [r5]
@@ -282,7 +282,7 @@ ov00_func_020ee464: @ 0x020ee464
 	blx r1
 	ldr r0, [r5]
 	movs r1, #1
-	bl func_0203c040
+	bl Racer_SetEngineSoundEnabled
 	b .Lov00_020ee578
 .Lov00_020ee548:
 	movs r1, #0
@@ -299,7 +299,7 @@ ov00_func_020ee464: @ 0x020ee464
 	cmp r1, #2
 	bne .Lov00_020ee578
 	ldr r0, [r5]
-	bl func_0203c04c
+	bl Racer_IsEngineSoundEnabled
 	cmp r0, #0
 	beq .Lov00_020ee578
 	ldr r0, [r5]
@@ -308,7 +308,7 @@ ov00_func_020ee464: @ 0x020ee464
 	blx r1
 	ldr r0, [r5]
 	movs r1, #0
-	bl func_0203c040
+	bl Racer_SetEngineSoundEnabled
 .Lov00_020ee578:
 	adds3 r4, r4, 1
 	adds3 r5, r5, 4
@@ -324,7 +324,7 @@ ov00_func_020ee464: @ 0x020ee464
 	beq .Lov00_020ee5b2
 	lsls r0, r0, #2
 	ldr r0, [r6, r0]
-	bl func_0203c04c
+	bl Racer_IsEngineSoundEnabled
 	cmp r0, #0
 	bne .Lov00_020ee5b2
 	ldr r0, [r5]
@@ -337,7 +337,7 @@ ov00_func_020ee464: @ 0x020ee464
 	movs r1, #1
 	lsls r0, r0, #2
 	ldr r0, [r6, r0]
-	bl func_0203c040
+	bl Racer_SetEngineSoundEnabled
 .Lov00_020ee5b2:
 	adds3 r4, r4, 1
 	adds r5, #8
@@ -366,7 +366,7 @@ ov00_func_020ee5cc: @ 0x020ee5cc
 	beq .Lov00_020ee5ec
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl func_0203c040
+	bl Racer_SetEngineSoundEnabled
 	adds r0, r5, #0
 	ldr r1, [r0]
 	adds r1, #0xd4
@@ -549,14 +549,14 @@ ov00_func_020ee714: @ 0x020ee714
 	ldr r0, ov00_data_020ee904 @ =0x027e0bd0
 	movs r1, #1
 	ldr r0, [r0]
-	bl func_0203ba34
+	bl Racer_GetObjectType
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	str r0, [sp, #0x20]
 	ldr r0, ov00_data_020ee904 @ =0x027e0bd0
 	movs r1, #3
 	ldr r0, [r0]
-	bl func_0203ba34
+	bl Racer_GetObjectType
 	lsls r0, r0, #0x10
 	asrs r0, r0, #0x10
 	str r0, [sp, #0x1c]
@@ -710,7 +710,7 @@ ov00_func_020ee714: @ 0x020ee714
 	bl ObjectManager_SpawnFromPlacement
 	movs r1, #1
 	str r0, [r7]
-	bl func_02034ad8
+	bl Racer_SetControlMode
 	ldr r2, ov00_data_020ee91c @ =0x0000075c
 	ldr r1, [sp, #0x18]
 	ldr r0, [sp, #0x14]
@@ -747,7 +747,7 @@ ov00_func_020ee714: @ 0x020ee714
 	adds r1, #0xa4
 .Lov00_020ee8b2:
 	ldr r0, [r7]
-	bl func_02039f28
+	bl Racer_PlaceField214ItemAhead
 	adds3 r6, r6, 1
 	cmp r6, #4
 	blt .Lov00_020ee88c
@@ -3593,7 +3593,7 @@ ov00_data_020efd8c: @ 0x020efd8c
 	cmp r0, #0
 	beq .Lov00_020efebe
 	adds r1, r7, #0
-	bl func_02034ad8
+	bl Racer_SetControlMode
 .Lov00_020efebe:
 	adds3 r6, r6, 1
 	adds3 r5, r5, 4
@@ -3854,7 +3854,7 @@ BalloonChallengeScene_Ctor: @ 0x020effc0
 	str r1, [r0]
 	ldr r0, ov00_data_020f0350 @ =0x027e0b70
 	ldrb r0, [r0]
-	blx func_01ffce08
+	blx MirrorMode_Set
 	ldr r0, ov00_data_020f0318 @ =0x00000528
 	movs r1, #0
 	adds r0, r5, r0
@@ -5512,7 +5512,7 @@ BalloonChallengeScene_Callback3: @ 0x020f0c54
 	add r1, sp, #8
 	bl func_020172c0
 	adds r4, r0, #0
-	blx func_01ffce18
+	blx MirrorMode_IsEnabled
 	cmp r0, #0
 	beq .Lov00_020f0e5e
 	ldr r0, [sp, #4]
@@ -6191,7 +6191,7 @@ BalloonChallengeScene_Dtor: @ 0x020f12d8
 	orrs r0, r1
 	strh r0, [r2]
 	movs r0, #0
-	blx func_01ffce08
+	blx MirrorMode_Set
 	movs r0, #0x69
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -6371,7 +6371,7 @@ BalloonChallengeScene_DeletingDtor: @ 0x020f146c
 	orrs r0, r1
 	strh r0, [r2]
 	movs r0, #0
-	blx func_01ffce08
+	blx MirrorMode_Set
 	movs r0, #0x69
 	lsls r0, r0, #4
 	adds r0, r4, r0
@@ -7781,7 +7781,7 @@ ov00_func_020f200c: @ 0x020f200c
 	adds r1, r5, #0
 	adds r1, #0x6c
 	add r2, sp, #0x38
-	bl func_01ffc83c
+	bl DLCache_Begin
 	movs r0, #0x97
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
@@ -7809,7 +7809,7 @@ ov00_func_020f200c: @ 0x020f200c
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x38
-	bl func_01ffc8fc
+	bl DLCache_End
 .Lov00_020f2078:
 	add r0, sp, #0x38
 	bl GeomBuffer_BeginDL
@@ -7825,7 +7825,7 @@ ov00_func_020f200c: @ 0x020f200c
 	bl GeomBuffer_EndDL
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 .Lov00_020f209e:
 	add sp, #0x1fc
 	add sp, #0x20

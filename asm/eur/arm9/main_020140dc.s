@@ -3177,7 +3177,7 @@ func_020157d4: @ 0x020157d4
 	adds r2, r1, #0
 	ldrh r1, [r4, #0xc]
 	ldr r0, [r4]
-	blx func_01ffb344
+	blx Math_BinarySearchU16
 	cmp r0, #0
 	blt .L020157ee
 	ldr r1, [r4, #4]

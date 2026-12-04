@@ -218,7 +218,7 @@ func_02020278: @ 0x02020278
 	str r0, [sp, #4]
 	adds r0, r7, #0
 	str r6, [sp, #8]
-	blx func_01ffb32c
+	blx Math_IsPowerOfTwo
 	cmp r0, #0
 	beq .L020202b6
 	subs r0, r7, #1
@@ -3644,7 +3644,7 @@ Obj0A6_Draw: @ 0x02021b0c
 	adds r0, r1, r0
 	adds r1, r5, #0
 	adds r1, #0x6c
-	bl func_01ffc83c
+	bl DLCache_Begin
 	adds r0, r5, #0
 	adds r0, #0x78
 	add r1, sp, #0x38
@@ -3652,11 +3652,11 @@ Obj0A6_Draw: @ 0x02021b0c
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x38
-	bl func_01ffc8fc
+	bl DLCache_End
 .L02021ba2:
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 	add sp, #0x1fc
 	add sp, #0x1fc
 	add sp, #0xc4
@@ -3691,7 +3691,7 @@ Obj093_Init: @ 0x02021bd4
 	adds r0, #0xa4
 	mvns r5, r5
 	movs r6, #0
-	bl func_0202fb70
+	bl TouchTrigger_Init
 	ldr r0, [r4, #0xc]
 	cmp r0, #0x9c
 	bgt .L02021c12
@@ -3833,7 +3833,7 @@ Obj093_Init: @ 0x02021bd4
 	str r2, [sp]
 	bl Object_SetBounds
 	adds r0, r4, #0
-	bl func_02030778
+	bl Obj094_AddToMinimap
 	adds r0, r4, #0
 	ldr r5, [r0]
 	ldr r3, data_02021d20 @ =0x000004cd
@@ -3967,7 +3967,7 @@ Obj093_OnRacerHit: @ 0x02021d70
 	beq .L02021e06
 	adds r0, r4, #0
 	adds r1, r7, #0
-	bl Obj094_Vfunc3C
+	bl Obj094_OnRacerHit
 	ldr r3, data_02021e1c @ =0x02097ae0
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -3978,7 +3978,7 @@ Obj093_OnRacerHit: @ 0x02021d70
 	movs r1, #0x41
 	lsls r1, r1, #2
 	ldr r1, [r4, r1]
-	bl func_02035ffc
+	bl Racer_CollectBalloon
 .L02021e06:
 	add sp, #0x10
 	pop {r3, r4, r5, r6, r7, pc}
@@ -4072,7 +4072,7 @@ Obj093_State3: @ 0x02021e64
 	tst r0, r1
 	beq .L02021ec0
 	adds r0, r4, #0
-	bl func_02030778
+	bl Obj094_AddToMinimap
 	adds r0, r4, #0
 	adds r0, #0xd4
 	ldr r1, [r0]
@@ -4106,7 +4106,7 @@ Obj093_Dtor: @ 0x02021ee4
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xa4
-	bl func_0202fbac
+	bl TouchTrigger_Dtor
 	adds r0, r4, #0
 	bl func_0200ec10
 	adds r0, r4, #0
@@ -4117,7 +4117,7 @@ Obj093_DeletingDtor: @ 0x02021ef8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xa4
-	bl func_0202fbac
+	bl TouchTrigger_Dtor
 	adds r0, r4, #0
 	bl func_0200ec10
 	adds r0, r4, #0
@@ -4126,8 +4126,8 @@ Obj093_DeletingDtor: @ 0x02021ef8
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02021f14
-func_02021f14: @ 0x02021f14
+	thumb_func_start thunk_Obj094_Draw
+thunk_Obj094_Draw: @ 0x02021f14
 	push {r2}
 	ldr r2, data_02021f28 @ =0xffffffb8
 	adds r0, r2, r0
@@ -4141,7 +4141,7 @@ func_02021f14: @ 0x02021f14
 data_02021f28: @ 0x02021f28
 	.word 0xffffffb8
 data_02021f2c: @ 0x02021f2c
-	.word func_02030494
+	.word Obj094_Draw
 
 	thumb_func_start thunk_Obj094_Vfunc14
 thunk_Obj094_Vfunc14: @ 0x02021f30
@@ -4160,8 +4160,8 @@ data_02021f44: @ 0x02021f44
 data_02021f48: @ 0x02021f48
 	.word Obj094_Vfunc14
 
-	thumb_func_start func_02021f4c
-func_02021f4c: @ 0x02021f4c
+	thumb_func_start thunk_Obj094_Draw_2
+thunk_Obj094_Draw_2: @ 0x02021f4c
 	push {r2}
 	ldr r2, data_02021f60 @ =0xffffff5c
 	adds r0, r2, r0
@@ -4175,7 +4175,7 @@ func_02021f4c: @ 0x02021f4c
 data_02021f60: @ 0x02021f60
 	.word 0xffffff5c
 data_02021f64: @ 0x02021f64
-	.word func_02030494
+	.word Obj094_Draw
 
 	thumb_func_start thunk_Obj093_Update
 thunk_Obj093_Update: @ 0x02021f68
@@ -6442,7 +6442,7 @@ Obj11A_Draw: @ 0x02023084
 	add r1, sp, #0x30
 	adds r2, r5, #0
 	adds r3, r6, #0
-	blx func_01ffce70
+	blx Billboard3D_Draw
 	add r0, sp, #0x30
 	bl GeomBuffer_EndDL
 .L020230f2:

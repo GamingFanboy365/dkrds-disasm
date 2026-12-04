@@ -326,3 +326,6 @@
 0x020f3554 Obj0FA_Vfunc94
 0x020f355c Obj0FA_Vfunc90
 #
+# thunks and address-taken handlers (tools/classnames.py)
+0x020f2d44 thunk_ShakeProp_Draw_2
+#

@@ -148,7 +148,7 @@ BossScene_Ctor: @ 0x020e2204
 	str r1, [r0]
 	ldr r0, ov03_data_020e25e0 @ =0x027e0b70
 	ldrb r0, [r0]
-	blx func_01ffce08
+	blx MirrorMode_Set
 	ldr r0, ov03_data_020e25e4 @ =0x021013a0
 	ldr r1, ov03_data_020e25e8 @ =0x00043c00
 	bl func_0201fd00
@@ -996,7 +996,7 @@ ov03_func_020e29f8: @ 0x020e29f8
 	ldr r0, ov03_data_020e2a10 @ =0x027e0c28
 	ldr r0, [r0, r1]
 	adds r1, r4, #0
-	bl func_02034ad8
+	bl Racer_SetControlMode
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov03_data_020e2a10: @ 0x020e2a10
@@ -2353,7 +2353,7 @@ BossScene_SpawnObjects: @ 0x020e3320
 	str r0, [r6, r1]
 	ldr r1, [r6, r1]
 	adds r0, r5, #0
-	bl func_02036980
+	bl Racer_SetField880
 	ldr r0, ov03_data_020e3478 @ =0x027e0bcc
 	ldr r0, [r0]
 	cmp r0, #0x85
@@ -2364,7 +2364,7 @@ BossScene_SpawnObjects: @ 0x020e3320
 	b .Lov03_020e3458
 .Lov03_020e3452:
 	movs r1, #0
-	bl func_02036980
+	bl Racer_SetField880
 .Lov03_020e3458:
 	adds r0, r5, #0
 	ldr r1, [r0]
@@ -2372,7 +2372,7 @@ BossScene_SpawnObjects: @ 0x020e3320
 	blx r1
 	adds r0, r5, #0
 	movs r1, #1
-	bl func_0203c040
+	bl Racer_SetEngineSoundEnabled
 	ldr r0, ov03_data_020e34b0 @ =0x027e0c28
 	lsls r1, r7, #2
 	str r5, [r0, r1]
@@ -2939,7 +2939,7 @@ ov03_func_020e36e8: @ 0x020e36e8
 	tst r0, r1
 	beq .Lov03_020e38ea
 	adds r0, r4, #0
-	bl func_02035bcc
+	bl Racer_GetWeaponId
 	adds r2, r0, #0
 	movs r0, #0x71
 	lsls r0, r0, #4
@@ -3742,7 +3742,7 @@ BossScene_Dtor: @ 0x020e3e28
 	orrs r0, r1
 	strh r0, [r2]
 	movs r0, #0
-	blx func_01ffce08
+	blx MirrorMode_Set
 	ldr r0, ov03_data_020e3f90 @ =0x00000694
 	adds r0, r4, r0
 	bl func_02054b90
@@ -3909,7 +3909,7 @@ BossScene_DeletingDtor: @ 0x020e3fa0
 	orrs r0, r1
 	strh r0, [r2]
 	movs r0, #0
-	blx func_01ffce08
+	blx MirrorMode_Set
 	ldr r0, ov03_data_020e4110 @ =0x00000694
 	adds r0, r4, r0
 	bl func_02054b90
@@ -4540,7 +4540,7 @@ ov03_data_020e44ac: @ 0x020e44ac
 	ldr r0, ov03_data_020e4800 @ =0x027e0c28
 	ldr r0, [r0, r1]
 	ldr r1, [r4, #0x24]
-	bl func_020340b4
+	bl Racer_StartBoost
 .Lov03_020e4572:
 	adds r0, r5, #0
 	movs r1, #3
@@ -4618,7 +4618,7 @@ ov03_data_020e44ac: @ 0x020e44ac
 	bl Sound_PlaySE
 	ldr r1, [r4, #0x2c]
 	adds r0, r7, #0
-	bl func_0203411c
+	bl Racer_StartScaledBoost
 .Lov03_020e4618:
 	movs r0, #4
 	str r0, [r4, #4]
@@ -5813,7 +5813,7 @@ ov03_func_020e4ed0: @ 0x020e4ed0
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
-	blx func_01ff9bac
+	blx CollisionResult_GetRangeFlags
 	adds r5, r0, #0
 	adds r0, r4, #0
 	adds r0, #0xb4
@@ -5956,7 +5956,7 @@ Obj0DEBase_Vfunc44: @ 0x020e4f70
 	ldr r0, [r0]
 	adds r1, #0x6c
 	add r2, sp, #0x38
-	bl func_01ffc83c
+	bl DLCache_Begin
 	adds r0, r5, #0
 	adds r0, #0xb4
 	add r1, sp, #0x38
@@ -5964,11 +5964,11 @@ Obj0DEBase_Vfunc44: @ 0x020e4f70
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x38
-	bl func_01ffc8fc
+	bl DLCache_End
 .Lov03_020e500a:
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 	add sp, #0x1fc
 	add sp, #0x1a8
 	pop {r4, r5, pc}
@@ -6904,7 +6904,7 @@ ov03_func_020e5734: @ 0x020e5734
 	add r0, sp, #8
 	movs r1, #1
 	movs r2, #0
-	blx func_01ff9dc0
+	blx CollisionResult_Init
 	movs r3, #0
 	adds r1, r4, #0
 	adds r1, #0x20
@@ -6915,7 +6915,7 @@ ov03_func_020e5734: @ 0x020e5734
 	adds r2, r1, #0
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	blx func_01ff92fc
+	blx World_ProbeGround
 	cmp r0, #0
 	bne .Lov03_020e5774
 	movs r0, #3
@@ -7579,7 +7579,7 @@ Obj0E3_State2: @ 0x020e5c00
 	ldr r2, [r4, r2]
 	movs r0, #0
 	lsls r1, r1, #0xc
-	blx func_01ffb1e4
+	blx Math_LerpSinHalf
 	movs r1, #0xde
 	lsls r1, r1, #2
 	str r0, [r4, r1]

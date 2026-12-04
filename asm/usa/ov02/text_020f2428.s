@@ -6826,7 +6826,7 @@ ov02_func_020f5944: @ 0x020f5944
 	ldr r0, ov02_data_020f5a28 @ =0x00000dfc
 	add r1, sp, #4
 	adds r0, r4, r0
-	blx func_01ffbb80
+	blx Vec2_Equals
 	cmp r0, #0
 	bne .Lov02_020f5a12
 	adds r0, r4, #0

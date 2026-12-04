@@ -3051,7 +3051,7 @@ Minimap_PlaceMarker: @ 0x0205a0a0
 	add r1, sp, #8
 	add r2, sp, #4
 	add r3, sp, #0
-	bl func_01ffb0cc
+	bl Object_GetRotationXYZ
 	ldr r0, [r4, #0x1c]
 	cmp r0, #4
 	bhi .L0205a208
@@ -8178,7 +8178,7 @@ data_0205c9d0: @ 0x0205c9d0
 Obj0FA_Ctor: @ 0x0205c9d4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02029184
+	bl Obj0F7_Ctor2
 	ldr r0, data_0205c9e8 @ =0x020fbc78
 	str r0, [r4]
 	ldr r0, data_0205c9ec @ =0x020fbca4
@@ -8210,7 +8210,7 @@ data_0205ca08: @ 0x0205ca08
 Obj0FC_Ctor: @ 0x0205ca0c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0203088c
+	bl Obj0F9_Ctor2
 	ldr r0, data_0205ca20 @ =0x020fbd80
 	str r0, [r4]
 	ldr r0, data_0205ca24 @ =0x020fbdac

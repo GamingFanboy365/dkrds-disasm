@@ -301,3 +301,6 @@
 #
 # propagated from usa ov03 by fingerprint
 0x020f1920 thunk_Obj15A_Vfunc3C
+# propagated from usa ov03 by fingerprint
+0x020f1894 thunk_Obj094_Draw_3
+0x020f18cc thunk_Obj094_Draw_4

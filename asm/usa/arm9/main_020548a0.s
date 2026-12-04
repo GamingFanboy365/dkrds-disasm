@@ -322,7 +322,7 @@ func_02054acc: @ 0x02054acc
 	str r0, [sp, #0x10]
 	add r0, sp, #0x14
 	add r1, sp, #0xc
-	blx func_01ffc164
+	blx Vec2_Cross
 	adds r1, r0, #0
 	asrs r2, r1, #0x1f
 	eors r0, r2
@@ -347,11 +347,11 @@ func_02054acc: @ 0x02054acc
 	str r0, [sp, #8]
 	add r0, sp, #0xc
 	add r1, sp, #4
-	blx func_01ffc164
+	blx Vec2_Cross
 	adds r7, r0, #0
 	add r0, sp, #0x14
 	add r1, sp, #4
-	blx func_01ffc164
+	blx Vec2_Cross
 	str r0, [sp]
 	bl FX_GetDivResultFx64c
 	adds r6, r0, #0

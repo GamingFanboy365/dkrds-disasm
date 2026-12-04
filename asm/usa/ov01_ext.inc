@@ -1,15 +1,15 @@
 @ addresses outside this module
-	.set func_01ff9294, 0x01ff9294
-	.type func_01ff9294, %function
-	.set func_01ff92fc, 0x01ff92fc
-	.type func_01ff92fc, %function
-	.set func_01ff97ac, 0x01ff97ac
-	.type func_01ff97ac, %function
-	.set func_01ff9dc0, 0x01ff9dc0
-	.type func_01ff9dc0, %function
+	.set World_RaycastBetween, 0x01ff9294
+	.type World_RaycastBetween, %function
+	.set World_ProbeGround, 0x01ff92fc
+	.type World_ProbeGround, %function
+	.set World_SweepSphereBetween, 0x01ff97ac
+	.type World_SweepSphereBetween, %function
+	.set CollisionResult_Init, 0x01ff9dc0
+	.type CollisionResult_Init, %function
 	.thumb_set Net_GetLocalPlayerId, 0x01ffb07d
 	.thumb_set Object_SetPosition, 0x01ffb0b1
-	.thumb_set func_01ffb0e0, 0x01ffb0e1
+	.thumb_set Object_GetYawToPoint, 0x01ffb0e1
 	.thumb_set Object_SetScale, 0x01ffb101
 	.thumb_set Object_SetRotation, 0x01ffb109
 	.thumb_set Object_GetMatrix, 0x01ffb111
@@ -23,32 +23,32 @@
 	.type Math_DivHW, %function
 	.set Math_ModHW, 0x01ffb294
 	.type Math_ModHW, %function
-	.set func_01ffb6b8, 0x01ffb6b8
-	.type func_01ffb6b8, %function
+	.set Mtx_FromRotation, 0x01ffb6b8
+	.type Mtx_FromRotation, %function
 	.set VEC_Scale, 0x01ffbb10
 	.type VEC_Scale, %function
-	.set func_01ffbb50, 0x01ffbb50
-	.type func_01ffbb50, %function
-	.set func_01ffbba4, 0x01ffbba4
-	.type func_01ffbba4, %function
-	.set func_01ffbbc8, 0x01ffbbc8
-	.type func_01ffbbc8, %function
-	.set func_01ffbc4c, 0x01ffbc4c
-	.type func_01ffbc4c, %function
+	.set VEC_Equals, 0x01ffbb50
+	.type VEC_Equals, %function
+	.set VEC_IsZero, 0x01ffbba4
+	.type VEC_IsZero, %function
+	.set VEC_MultAddFx64c, 0x01ffbbc8
+	.type VEC_MultAddFx64c, %function
+	.set VEC_ReflectScaled, 0x01ffbc4c
+	.type VEC_ReflectScaled, %function
 	.set VEC_DistanceSq, 0x01ffbc9c
 	.type VEC_DistanceSq, %function
-	.set func_01ffbd20, 0x01ffbd20
-	.type func_01ffbd20, %function
-	.set func_01ffbd78, 0x01ffbd78
-	.type func_01ffbd78, %function
-	.set func_01ffbe28, 0x01ffbe28
-	.type func_01ffbe28, %function
+	.set VEC_DistanceSqXZ, 0x01ffbd20
+	.type VEC_DistanceSqXZ, %function
+	.set VEC_MagSq, 0x01ffbd78
+	.type VEC_MagSq, %function
+	.set VEC_ToAngles, 0x01ffbe28
+	.type VEC_ToAngles, %function
 	.set VEC_Zero, 0x01ffbeec
 	.type VEC_Zero, %function
-	.set func_01ffbf28, 0x01ffbf28
-	.type func_01ffbf28, %function
-	.set func_01ffc118, 0x01ffc118
-	.type func_01ffc118, %function
+	.set VEC_ShiftRight, 0x01ffbf28
+	.type VEC_ShiftRight, %function
+	.set VEC_ToVecFx16, 0x01ffc118
+	.type VEC_ToVecFx16, %function
 	.set Math_Sin, 0x01ffc288
 	.type Math_Sin, %function
 	.set Math_Cos, 0x01ffc2c0
@@ -63,11 +63,11 @@
 	.type G3C_TexCoord, %function
 	.thumb_set GeomBuffer_BeginDL, 0x01ffc7c5
 	.thumb_set GeomBuffer_EndDL, 0x01ffc7fd
-	.thumb_set func_01ffc83c, 0x01ffc83d
-	.thumb_set func_01ffc8c4, 0x01ffc8c5
-	.thumb_set func_01ffc8fc, 0x01ffc8fd
-	.set func_01ffceac, 0x01ffceac
-	.type func_01ffceac, %function
+	.thumb_set DLCache_Begin, 0x01ffc83d
+	.thumb_set DLCache_Queue, 0x01ffc8c5
+	.thumb_set DLCache_End, 0x01ffc8fd
+	.set Billboard3D_DrawRotated, 0x01ffceac
+	.type Billboard3D_DrawRotated, %function
 	.set func_01ffd838, 0x01ffd838
 	.type func_01ffd838, %function
 	.set func_01ffdb14, 0x01ffdb14
@@ -376,16 +376,16 @@
 	.thumb_set func_020270d0, 0x020270d1
 	.thumb_set func_020270d4, 0x020270d5
 	.thumb_set func_02027160, 0x02027161
-	.thumb_set func_0202b728, 0x0202b729
-	.thumb_set func_0202b980, 0x0202b981
-	.thumb_set func_0202ba08, 0x0202ba09
-	.thumb_set func_02034ad8, 0x02034ad9
-	.thumb_set func_02034fc8, 0x02034fc9
-	.thumb_set func_02036874, 0x02036875
-	.thumb_set func_02036964, 0x02036965
-	.thumb_set func_020396a4, 0x020396a5
-	.thumb_set func_02039734, 0x02039735
-	.thumb_set func_0203c040, 0x0203c041
+	.thumb_set Obj10A_SetVelocityXZ, 0x0202b729
+	.thumb_set RibbonTrail_Ctor2, 0x0202b981
+	.thumb_set RibbonTrail_AddPoint, 0x0202ba09
+	.thumb_set Racer_SetControlMode, 0x02034ad9
+	.thumb_set Racer_Destroy, 0x02034fc9
+	.thumb_set Racer_StartAutopilot, 0x02036875
+	.thumb_set Racer_StartAutopilotToNode, 0x02036965
+	.thumb_set Racer_SnapCollidersToPosition, 0x020396a5
+	.thumb_set Racer_Teleport, 0x02039735
+	.thumb_set Racer_SetEngineSoundEnabled, 0x0203c041
 	.thumb_set Scene_IsHub, 0x0203e5e9
 	.thumb_set Scene_IsBoss, 0x0203e5f9
 	.thumb_set Scene_IsBalloonChallenge, 0x0203e651

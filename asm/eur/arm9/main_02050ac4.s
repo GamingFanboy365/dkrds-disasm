@@ -677,13 +677,13 @@ Obj0EC_State5: @ 0x02050f9c
 	ldr r0, data_0205127c @ =0x027e0c48
 	ldr r0, [r0, r1]
 	movs r1, #0
-	bl func_02036ba0
+	bl Racer_StartAutopilot
 	bl Net_GetLocalPlayerId
 	lsls r1, r0, #2
 	ldr r0, data_0205127c @ =0x027e0c48
 	ldr r0, [r0, r1]
 	movs r1, #1
-	bl func_02034e04
+	bl Racer_SetControlMode
 .L02051056:
 	bl Net_IsConnected
 	cmp r0, #0

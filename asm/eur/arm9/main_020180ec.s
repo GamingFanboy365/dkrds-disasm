@@ -980,7 +980,7 @@ func_02018730: @ 0x02018730
 	ldr r1, data_020187a0 @ =0x027e0ae8
 	str r3, [r1, #0x60]
 	strb r0, [r2, #5]
-	bl func_01ffcae8
+	bl GeomBuffer_BeginFrame
 	ldr r1, data_02018798 @ =0x027e0b48
 	movs r0, #1
 	ldrb r2, [r1, #4]
@@ -994,7 +994,7 @@ func_02018730: @ 0x02018730
 	adds r1, r2, r0
 	ldr r0, data_020187a0 @ =0x027e0ae8
 	str r1, [r0, #0x60]
-	bl func_01ffcae8
+	bl GeomBuffer_BeginFrame
 	movs r1, #0
 	ldr r0, data_020187a4 @ =0x020d293c
 	mvns r1, r1
@@ -1007,7 +1007,7 @@ func_02018730: @ 0x02018730
 	lsls r0, r4, #0x10
 	asrs r0, r0, #0x10
 	strb r6, [r5, r7]
-	bl func_01ffcbe4
+	bl DLCache_Free
 	adds3 r4, r4, 1
 	adds3 r5, r5, 1
 	cmp r4, #0x6e
@@ -1049,7 +1049,7 @@ func_020187bc: @ 0x020187bc
 	lsls r0, r4, #0x10
 	asrs r0, r0, #0x10
 	strb r6, [r5, r7]
-	bl func_01ffcbe4
+	bl DLCache_Free
 	adds3 r4, r4, 1
 	adds3 r5, r5, 1
 	cmp r4, #0x6e
@@ -1127,7 +1127,7 @@ func_02018838: @ 0x02018838
 	ldrsh r0, [r1, r0]
 	adds r1, r4, #0
 	eors r0, r2
-	blx func_01ffb2d0
+	blx Math_ModFast
 	cmp r0, #0
 	bne .L02018862
 	movs r0, #1
@@ -1469,7 +1469,7 @@ World_RemoveBounds: @ 0x02018aa8
 	subs r1, #0x25
 	cmp r0, r1
 	beq .L02018ac2
-	bl func_01ffc8b4
+	bl DLCache_ClearOwner
 	movs r0, #0
 	mvns r0, r0
 	strh r0, [r4, #0x24]
@@ -1481,8 +1481,8 @@ World_RemoveBounds: @ 0x02018aa8
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	arm_func_start World_IsBoundsVisible
-World_IsBoundsVisible: @ 0x02018ad0
+	arm_func_start World_IsBoundsHidden
+World_IsBoundsHidden: @ 0x02018ad0
 	push {r3, r4, r5, r6, r7, lr}
 	mov r7, r0
 	mov r0, r1
@@ -1504,7 +1504,7 @@ World_IsBoundsVisible: @ 0x02018ad0
 	ldrsh r2, [r1, r0]
 	ldr r0, [r7, #4]
 	mov r1, r6
-	bl func_01ff84d0
+	bl World_TestSegmentBit
 	cmp r0, #0
 	movne r0, #0
 	popne {r3, r4, r5, r6, r7, pc}
@@ -1880,7 +1880,7 @@ func_02018dc0: @ 0x02018dc0
 	str r2, [sp]
 	adds r7, r3, #0
 	ldr r4, [sp, #0x30]
-	bl func_01ffcae8
+	bl GeomBuffer_BeginFrame
 	cmp r0, #0
 	bne .L02018dd8
 	b .L02018f02
@@ -1910,7 +1910,7 @@ func_02018dc0: @ 0x02018dc0
 	str r7, [r5, #0x10]
 	bl func_02018d2c
 	movs r0, #1
-	bl func_01ffc918
+	bl GeomBuffer_SetViewMask
 	add r0, sp, #4
 	bl GeomBuffer_BeginDL
 	add r0, sp, #4
@@ -1938,7 +1938,7 @@ func_02018dc0: @ 0x02018dc0
 	add r0, sp, #4
 	bl GeomBuffer_EndDL
 	movs r0, #2
-	bl func_01ffc918
+	bl GeomBuffer_SetViewMask
 	add r0, sp, #4
 	bl GeomBuffer_BeginDL
 	add r0, sp, #4
@@ -1990,7 +1990,7 @@ func_02018dc0: @ 0x02018dc0
 	adds r1, r2, #0
 	orrs r0, r1
 .L02018ec8:
-	bl func_01ffc918
+	bl GeomBuffer_SetViewMask
 	adds r0, r4, #0
 	ldr r2, [r0]
 	adds r1, r7, #0
@@ -2005,7 +2005,7 @@ func_02018dc0: @ 0x02018dc0
 	adds r5, #0x55
 	strb r0, [r5]
 	movs r0, #3
-	bl func_01ffc918
+	bl GeomBuffer_SetViewMask
 	add r0, sp, #4
 	bl GeomBuffer_BeginDL
 	add r0, sp, #4
@@ -2014,7 +2014,7 @@ func_02018dc0: @ 0x02018dc0
 	bl G3B_SwapBuffers
 	add r0, sp, #4
 	bl GeomBuffer_EndDL
-	bl func_01ffcb64
+	bl GeomBuffer_EndFrame
 .L02018f02:
 	add sp, #0x18
 	pop {r3, r4, r5, r6, r7, pc}
@@ -2063,7 +2063,7 @@ func_02018f0c: @ 0x02018f0c
 	ldr r0, data_02018fc0 @ =0x04000064
 	str r1, [r0]
 	movs r0, #1
-	bl func_01ffca70
+	bl GeomBuffer_SendFrame
 	pop {r3, pc}
 .L02018f64:
 	ldrh r1, [r2]
@@ -2092,7 +2092,7 @@ func_02018f0c: @ 0x02018f0c
 	ldr r1, data_02018fc4 @ =0x80320010
 	str r1, [r0, #0x64]
 	movs r0, #2
-	bl func_01ffca70
+	bl GeomBuffer_SendFrame
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 data_02018fa4: @ 0x02018fa4
@@ -2207,7 +2207,7 @@ func_0201904c: @ 0x0201904c
 	ldr r2, data_02019098 @ =0x00001555
 	lsrs r3, r3, #1
 	bl G3i_PerspectiveW_
-	blx func_01ffce18
+	blx MirrorMode_IsEnabled
 	cmp r0, #0
 	beq .L0201908c
 	ldr r0, [r4, #0x60]
@@ -2264,7 +2264,7 @@ func_020190d4: @ 0x020190d4
 	adds r4, r1, #0
 	str r2, [sp]
 	adds r7, r3, #0
-	bl func_01ffcae8
+	bl GeomBuffer_BeginFrame
 	cmp r0, #0
 	beq .L0201919e
 	ldr r0, [r5, #4]
@@ -2297,9 +2297,9 @@ func_020190d4: @ 0x020190d4
 	adds r0, r5, #0
 	adds r1, r4, #0
 	add r2, sp, #4
-	blx func_01ffcc40
+	blx World_CollectVisibleBounds
 	movs r0, #1
-	bl func_01ffc918
+	bl GeomBuffer_SetViewMask
 	add r0, sp, #8
 	bl GeomBuffer_BeginDL
 	add r0, sp, #8
@@ -2340,7 +2340,7 @@ func_020190d4: @ 0x020190d4
 	bl G3B_SwapBuffers
 	add r0, sp, #8
 	bl GeomBuffer_EndDL
-	bl func_01ffcb64
+	bl GeomBuffer_EndFrame
 .L0201919e:
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
@@ -2355,7 +2355,7 @@ func_020191a8: @ 0x020191a8
 	tst r0, r1
 	bne .L020191b6
 	movs r0, #3
-	bl func_01ffca70
+	bl GeomBuffer_SendFrame
 .L020191b6:
 	pop {r3, pc}
 
@@ -2518,7 +2518,7 @@ func_02019258: @ 0x02019258
 	ldr r1, data_02019348 @ =0xfffff000
 	adds r0, r5, #0
 	adds r2, r1, #0
-	blx func_01ffc650
+	blx G3C_VtxXY
 	adds r0, r5, #0
 	adds r1, r7, #0
 	adds r2, r4, #0
@@ -2527,7 +2527,7 @@ func_02019258: @ 0x02019258
 	ldr r2, data_02019348 @ =0xfffff000
 	adds r0, r5, #0
 	lsls r1, r1, #0xc
-	blx func_01ffc650
+	blx G3C_VtxXY
 	ldr r2, [sp, #0x1c]
 	adds r0, r5, #0
 	adds r1, r7, #0
@@ -2536,7 +2536,7 @@ func_02019258: @ 0x02019258
 	lsls r1, r1, #0xc
 	adds r0, r5, #0
 	adds r2, r1, #0
-	blx func_01ffc650
+	blx G3C_VtxXY
 	adds r0, r5, #0
 	bl G3C_End
 	adds r0, r5, #0
@@ -2610,7 +2610,7 @@ func_0201934c: @ 0x0201934c
 	ldr r1, [sp, #8]
 	add r2, sp, #0x38
 	adds r3, #0xc
-	blx func_01ffbbc8
+	blx VEC_MultAddFx64c
 	ldr r1, [sp, #0x18]
 	ldr r0, [r4, #0x3c]
 	ldr r2, [r5, #0x1c]
@@ -4921,7 +4921,7 @@ func_0201a234: @ 0x0201a234
 	str r0, [sp, #0x60]
 	ldr r0, [r5, #8]
 	adds r0, r0, r7
-	blx func_01ffbae8
+	blx Mtx_FromRotationPreTranslate
 	b .L0201a428
 .L0201a3fa:
 	movs r0, #0
@@ -5105,7 +5105,7 @@ func_0201a544: @ 0x0201a544
 	ldrsh r1, [r2, r1]
 	ldr r0, [sp, #0x18]
 	adds r7, r3, #0
-	blx func_01ffb2d0
+	blx Math_ModFast
 	adds r1, r0, #0
 	ldr r2, [r6]
 	movs r0, #6
@@ -5290,7 +5290,7 @@ func_0201a670: @ 0x0201a670
 	bne .L0201a6b0
 	movs r2, #4
 	ldrsh r0, [r0, r2]
-	blx func_01ffb2d0
+	blx Math_ModFast
 	adds r1, r0, #0
 .L0201a6b0:
 	ldr r0, [sp, #4]
@@ -5661,7 +5661,7 @@ ModelProp_Draw: @ 0x0201a934
 	ldr r0, [r5, #0x38]
 	adds r1, #0x24
 	add r2, sp, #4
-	bl func_01ffc83c
+	bl DLCache_Begin
 	adds r0, r5, #0
 	adds r0, #0x28
 	add r1, sp, #4
@@ -5669,11 +5669,11 @@ ModelProp_Draw: @ 0x0201a934
 	movs r0, #0x24
 	ldrsh r0, [r5, r0]
 	add r1, sp, #4
-	bl func_01ffc8fc
+	bl DLCache_End
 .L0201a996:
 	movs r0, #0x24
 	ldrsh r0, [r5, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 	movs r0, #0
 	str r0, [r5, #0x44]
 	add sp, #0x48
@@ -5850,7 +5850,7 @@ func_0201aa88: @ 0x0201aa88
 	ldr r0, [r5, #0x3c]
 	adds r1, #0x28
 	add r2, sp, #0
-	bl func_01ffc83c
+	bl DLCache_Begin
 	adds r0, r5, #0
 	adds r0, #0x2c
 	add r1, sp, #0
@@ -5858,11 +5858,11 @@ func_0201aa88: @ 0x0201aa88
 	movs r0, #0x28
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0
-	bl func_01ffc8fc
+	bl DLCache_End
 .L0201ab00:
 	movs r0, #0x28
 	ldrsh r0, [r5, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 	add sp, #0x14
 	pop {r4, r5, pc}
 data_0201ab0c: @ 0x0201ab0c

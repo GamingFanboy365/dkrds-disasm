@@ -1399,7 +1399,7 @@ RaceScene_UpdateListener: @ 0x020e9628
 	str r0, [sp, #0x2c]
 	cmp r0, #0
 	beq .Lov00_020e9656
-	bl func_0203c358
+	bl Racer_IsLocalPlayer
 	cmp r0, #0
 	bne .Lov00_020e9658
 .Lov00_020e9656:
@@ -3494,7 +3494,7 @@ Obj052_Draw: @ 0x020ea5e4
 	adds r1, r5, #0
 	adds r1, #0x6c
 	add r2, sp, #0x38
-	bl func_01ffc83c
+	bl DLCache_Begin
 	adds r0, r5, #0
 	adds r0, #0x90
 	ldr r0, [r0]
@@ -3521,11 +3521,11 @@ Obj052_Draw: @ 0x020ea5e4
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x38
-	bl func_01ffc8fc
+	bl DLCache_End
 .Lov00_020ea67a:
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 	add sp, #0x1fc
 	add sp, #0x34
 	pop {r4, r5, r6, pc}
@@ -3930,7 +3930,7 @@ Obj0DA_Draw: @ 0x020ea964
 	ldr r0, [r0]
 	adds r1, #0x6c
 	add r2, sp, #0
-	bl func_01ffc83c
+	bl DLCache_Begin
 	adds r0, r4, #0
 	adds r0, #0xb8
 	add r1, sp, #0
@@ -3938,11 +3938,11 @@ Obj0DA_Draw: @ 0x020ea964
 	movs r0, #0x6c
 	ldrsh r0, [r4, r0]
 	add r1, sp, #0
-	bl func_01ffc8fc
+	bl DLCache_End
 .Lov00_020ea9b8:
 	movs r0, #0x6c
 	ldrsh r0, [r4, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 	add sp, #0x28
 	pop {r3, r4, r5, pc}
 
@@ -4157,7 +4157,7 @@ Obj0BB_Draw: @ 0x020eab30
 	adds r2, r6, #0
 	bl func_02016f3c
 	movs r0, #0xf
-	blx func_01ffce50
+	blx Billboard3D_SetAlpha
 	adds r0, r5, #0
 	adds r2, r5, #0
 	adds r0, #0x88
@@ -4173,7 +4173,7 @@ Obj0BB_Draw: @ 0x020eab30
 	adds r0, r4, #0
 	add r1, sp, #0x30
 	adds r2, #0x20
-	blx func_01ffce70
+	blx Billboard3D_Draw
 	add r0, sp, #0x30
 	bl GeomBuffer_EndDL
 	add sp, #0x44
@@ -4877,7 +4877,7 @@ Obj0A0_Update: @ 0x020eb0f8
 	adds r4, r0, #0
 	add r0, sp, #0
 	lsls r1, r1, #0xc
-	blx func_01ffbedc
+	blx VEC_Fill
 	movs r0, #0x19
 	lsls r0, r0, #4
 	adds r2, r4, #0
@@ -5332,7 +5332,7 @@ ov00_func_020eb454: @ 0x020eb454
 	push {r3, r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
-	bl func_0202efe4
+	bl Missile_StateFly
 	movs r1, #0x13
 	lsls r1, r1, #4
 	ldrh r2, [r4, r1]
@@ -5359,7 +5359,7 @@ ov00_func_020eb454: @ 0x020eb454
 	ldr r3, ov00_data_020eb4bc @ =0x0205ef14
 	adds r1, #0x20
 	add r2, sp, #0
-	blx func_01ff9440
+	blx World_IsLineClearFiltered
 	cmp r0, #0
 	beq .Lov00_020eb4b4
 	ldr r3, ov00_data_020eb4c0 @ =0x020face8
@@ -5818,7 +5818,7 @@ Obj14E_Vfunc14: @ 0x020eb7c8
 	add r1, sp, #0x10
 	add r2, sp, #0xc
 	add r3, sp, #8
-	bl func_01ffb0cc
+	bl Object_GetRotationXYZ
 	ldr r1, [sp, #0x10]
 	ldr r2, [sp, #0xc]
 	ldr r3, [sp, #8]
@@ -5851,7 +5851,7 @@ Obj14E_Vfunc14: @ 0x020eb7c8
 	bl func_0203dde0
 	adds r0, r4, #0
 	adds r1, r6, #0
-	bl func_02036cec
+	bl Racer_SetEffect800
 	adds r0, r4, #0
 	adds r0, #0xc1
 	ldrb r0, [r0]
@@ -6104,7 +6104,7 @@ ov00_func_020eba0c: @ 0x020eba0c
 	ldr r0, [r0]
 	adds r1, #0x6c
 	add r2, sp, #0
-	bl func_01ffc83c
+	bl DLCache_Begin
 	adds r0, r5, #0
 	adds r0, #0xcc
 	add r1, sp, #0
@@ -6112,11 +6112,11 @@ ov00_func_020eba0c: @ 0x020eba0c
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0
-	bl func_01ffc8fc
+	bl DLCache_End
 .Lov00_020eba8e:
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 .Lov00_020eba96:
 	add sp, #0x44
 	pop {r4, r5, pc}
@@ -6156,7 +6156,7 @@ ov00_func_020eba9c: @ 0x020eba9c
 	bl ov00_func_020ec2e4
 	movs r1, #6
 	adds r4, r0, #0
-	bl func_020343e0
+	bl Racer_StartBoost
 	ldr r2, ov00_data_020ebb8c @ =0x027e0bf0
 	movs r0, #1
 	ldr r2, [r2]
@@ -6175,7 +6175,7 @@ ov00_func_020eba9c: @ 0x020eba9c
 	ldr r2, ov00_data_020ebb90 @ =0x000003e7
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_02036778
+	bl Racer_StartShield
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov00_020ebb56
@@ -6210,7 +6210,7 @@ ov00_func_020eba9c: @ 0x020eba9c
 	bl LinkManager_Send
 .Lov00_020ebb56:
 	adds r0, r4, #0
-	bl func_02036c3c
+	bl Racer_CallStartAutopilot
 	ldr r0, ov00_data_020ebb9c @ =0x020face8
 	ldr r2, [r0, #0x78]
 	ldr r1, [r0, #0x7c]
@@ -6798,7 +6798,7 @@ ov00_func_020ebf54: @ 0x020ebf54
 .Lov00_020ebfc8:
 	adds r0, r4, #0
 	adds r1, r7, #0
-	bl func_020343e0
+	bl Racer_StartBoost
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov00_020ec018
@@ -6925,7 +6925,7 @@ ov00_func_020ec0bc: @ 0x020ec0bc
 	cmp r1, #0
 	beq .Lov00_020ec0f2
 	bl ov00_func_020ec2e4
-	bl func_0203d018
+	bl Racer_CutBoost
 	ldr r0, [r4, #0x2c]
 	cmp r0, #0
 	beq .Lov00_020ec0da
@@ -7084,10 +7084,10 @@ ov00_func_020ec1c8: @ 0x020ec1c8
 	ldrb r1, [r1]
 	cmp r1, #0
 	bne .Lov00_020ec1fe
-	bl func_02036c48
+	bl Racer_StopAutopilotUnlessA9Is1
 .Lov00_020ec1fe:
 	adds r0, r4, #0
-	bl func_020367c0
+	bl Racer_ExpireShield
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .Lov00_020ec24c
@@ -7712,9 +7712,9 @@ Obj151_Init: @ 0x020ec63c
 	ldr r2, ov00_data_020ec67c @ =0x0205ee8c
 	adds r0, #0xdc
 	movs r1, #1
-	blx func_01ff9dc0
+	blx CollisionResult_Init
 	movs r0, #0x16
-	blx func_01ffce50
+	blx Billboard3D_SetAlpha
 	ldr r3, ov00_data_020ec680 @ =0x020faea8
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -7913,7 +7913,7 @@ Obj151_Callback1: @ 0x020ec760
 	adds r1, #0x20
 	add r2, sp, #0
 	adds r3, #0xdc
-	blx func_01ff9294
+	blx World_RaycastBetween
 	adds r1, r4, #0
 	adds r1, #0xc8
 	ldr r1, [r1]
@@ -8238,7 +8238,7 @@ Obj09D_Init: @ 0x020ec8ac
 	ldr r2, ov00_data_020ecaac @ =0x0205eea8
 	adds r0, r5, r0
 	movs r1, #1
-	blx func_01ff9dc0
+	blx CollisionResult_Init
 	adds r0, r5, #0
 	adds r0, #0x6e
 	ldrb r1, [r0]
@@ -8375,7 +8375,7 @@ Obj09D_Update: @ 0x020ecab4
 	lsls r3, r3, #2
 	ldr r0, [r0, #4]
 	adds r3, r4, r3
-	blx func_01ff9294
+	blx World_RaycastBetween
 	cmp r0, #0
 	beq .Lov00_020ecb88
 	movs r0, #1
@@ -8399,7 +8399,7 @@ Obj09D_Update: @ 0x020ecab4
 	ldr r1, [r4, r1]
 	add r2, sp, #4
 	add r3, sp, #0x1c
-	blx func_01ffbbc8
+	blx VEC_MultAddFx64c
 .Lov00_020ecbb0:
 	ldr r0, [r4, #0x2c]
 	ldr r1, ov00_data_020ecc68 @ =0x0000147b

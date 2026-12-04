@@ -321,3 +321,5 @@
 0x020f624c Obj0FA_Vfunc94
 0x020f6254 Obj0FA_Vfunc90
 #
+# propagated from usa ov00 by fingerprint
+0x020f5a3c thunk_ShakeProp_Draw_2

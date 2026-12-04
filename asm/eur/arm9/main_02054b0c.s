@@ -1254,7 +1254,7 @@ func_02055478: @ 0x02055478
 	lsls r4, r5, #2
 	ldr r0, [r6, r4]
 	movs r1, #0
-	bl func_02036ba0
+	bl Racer_StartAutopilot
 	bl Net_GetLocalPlayerId
 	ldr r2, [r6, r4]
 	ldr r1, data_02055534 @ =0x000008ac
@@ -1311,7 +1311,7 @@ func_02055478: @ 0x02055478
 	movs r2, #5
 	bl Hud_SendEx
 	ldr r0, [r6, r4]
-	bl func_0203ae50
+	bl Racer_Deactivate
 .L02055524:
 	pop {r4, r5, r6, pc}
 	.byte 0xc0, 0x46
@@ -2087,7 +2087,7 @@ func_02055af4: @ 0x02055af4
 	str r0, [sp, #0x10]
 	add r0, sp, #0x14
 	add r1, sp, #0xc
-	blx func_01ffc164
+	blx Vec2_Cross
 	adds r1, r0, #0
 	asrs r2, r1, #0x1f
 	eors r0, r2
@@ -2112,11 +2112,11 @@ func_02055af4: @ 0x02055af4
 	str r0, [sp, #8]
 	add r0, sp, #0xc
 	add r1, sp, #4
-	blx func_01ffc164
+	blx Vec2_Cross
 	adds r7, r0, #0
 	add r0, sp, #0x14
 	add r1, sp, #4
-	blx func_01ffc164
+	blx Vec2_Cross
 	str r0, [sp]
 	bl FX_GetDivResultFx64c
 	adds r6, r0, #0

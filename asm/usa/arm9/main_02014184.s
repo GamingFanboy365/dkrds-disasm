@@ -2784,7 +2784,7 @@ func_02015588: @ 0x02015588
 	adds r2, r1, #0
 	ldrh r1, [r4, #8]
 	ldr r0, [r4]
-	blx func_01ffb344
+	blx Math_BinarySearchU16
 	cmp r0, #0
 	blt .L020155a2
 	ldr r1, [r4, #4]

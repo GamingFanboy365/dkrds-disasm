@@ -393,7 +393,7 @@ Obj03F_Vfunc48 0x020f599c thumb
 ov00_func_020f59d4 0x020f59d4 thumb
 ov00_func_020f5a18 0x020f5a18 thumb
 ov00_func_020f5a30 0x020f5a30 thumb
-ov00_func_020f5a3c 0x020f5a3c thumb
+thunk_ShakeProp_Draw_2 0x020f5a3c thumb
 Obj0FA_Init 0x020f5a58 thumb
 ov00_func_020f5aac 0x020f5aac thumb
 Obj0FA_VfuncCC 0x020f5b34 thumb

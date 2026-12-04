@@ -478,9 +478,9 @@ Obj15A_State4 0x020eee28 thumb
 Obj15A_Vfunc5C 0x020eee58 thumb
 Obj15A_Dtor 0x020eeec8 thumb
 Obj15A_DeletingDtor 0x020eeedc thumb
-ov03_func_020eeef8 0x020eeef8 thumb
+thunk_Obj094_Draw_3 0x020eeef8 thumb
 thunk_Obj094_Vfunc14_2 0x020eef14 thumb
-ov03_func_020eef30 0x020eef30 thumb
+thunk_Obj094_Draw_4 0x020eef30 thumb
 thunk_Obj15A_Update 0x020eef4c thumb
 thunk_Obj15A_Init 0x020eef68 thumb
 thunk_Obj15A_Vfunc3C 0x020eef84 thumb

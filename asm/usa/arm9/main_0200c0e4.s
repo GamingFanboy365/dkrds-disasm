@@ -3891,7 +3891,7 @@ AssetSet_Find: @ 0x0200dda8
 	beq .L0200dde0
 	ldrh r1, [r4, #2]
 	ldr r0, [r4, #4]
-	blx func_01ffb344
+	blx Math_BinarySearchU16
 	cmp r0, #0
 	blt .L0200dde0
 	ldrh r2, [r4]
@@ -3994,7 +3994,7 @@ AssetArchive_Read: @ 0x0200de70
 	ldr r1, [r1, #0x48]
 	adds r2, r4, #0
 	adds r5, r3, #0
-	blx func_01ffb344
+	blx Math_BinarySearchU16
 	ldr r2, data_0200dec0 @ =0x020a2d6c
 	lsls r0, r0, #3
 	ldr r1, [r2, #0x4c]
@@ -5315,7 +5315,7 @@ Object_GetSegments: @ 0x0200e7a4
 	adds r2, r5, #0
 	adds r1, #0x54
 	adds r2, #0x70
-	blx func_01ff9ed0
+	blx World_FindBoxCornerSegments
 .L0200e7c2:
 	adds r5, #0x70
 	str r5, [r4]
@@ -7251,18 +7251,18 @@ AnimObject_Draw: @ 0x0200f4c8
 	ldr r0, [r5, #0x10]
 	adds r1, r4, #0
 	add r2, sp, #8
-	bl func_01ffc83c
+	bl DLCache_Begin
 	adds r0, r5, #0
 	add r1, sp, #8
 	bl ModelInstance_Draw
 	movs r0, #0
 	ldrsh r0, [r4, r0]
 	add r1, sp, #8
-	bl func_01ffc8fc
+	bl DLCache_End
 .L0200f536:
 	movs r0, #0
 	ldrsh r0, [r4, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 	add sp, #0x1c
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
@@ -7617,7 +7617,7 @@ TriggerObject_Update: @ 0x0200f7ac
 	adds r1, r4, #0
 	add r0, sp, #4
 	adds r1, #0x20
-	blx func_01ffbb50
+	blx VEC_Equals
 	cmp r0, #0
 	bne .L0200f804
 	movs r3, #0x7f
@@ -7698,7 +7698,7 @@ func_0200f810: @ 0x0200f810
 	ldr r3, [r5, r3]
 	adds r1, #0x28
 	add r2, sp, #4
-	blx func_01ff9440
+	blx World_IsLineClearFiltered
 	str r0, [sp]
 .L0200f884:
 	cmp r6, #0
@@ -7745,7 +7745,7 @@ TriggerObject_Vfunc40: @ 0x0200f8a4
 	stm r3!, {r0, r1}
 	subs3 r2, r2, 1
 	bne .L0200f8ca
-	blx func_01ffce18
+	blx MirrorMode_IsEnabled
 	cmp r0, #0
 	beq .L0200f8e0
 	ldr r0, [sp, #8]
@@ -7786,7 +7786,7 @@ TriggerObject_Vfunc40: @ 0x0200f8a4
 	ble .L0200f95e
 	cmp r0, #0
 	beq .L0200f95e
-	blx func_01ffce18
+	blx MirrorMode_IsEnabled
 	cmp r0, #0
 	beq .L0200f93c
 	movs r1, #2
@@ -8404,10 +8404,10 @@ func_0200fd68: @ 0x0200fd68
 	movs r1, #2
 	adds r0, #0xc
 	lsls r1, r1, #0x1e
-	blx func_01ffbedc
+	blx VEC_Fill
 	ldr r1, data_0200fdb8 @ =0x7fffffff
 	adds r0, r7, #0
-	blx func_01ffbedc
+	blx VEC_Fill
 	movs r4, #0
 	cmp r6, #0
 	ble .L0200fdb4
@@ -8420,12 +8420,12 @@ func_0200fd68: @ 0x0200fd68
 	adds r1, r7, #0
 	adds r2, r7, #0
 	add r3, sp, #4
-	blx func_01ffbdc8
+	blx VEC_MinMax
 	ldr r1, [sp]
 	adds r0, r5, #0
 	add r2, sp, #4
 	adds r3, r1, #0
-	blx func_01ffbdc8
+	blx VEC_MinMax
 	adds3 r4, r4, 1
 	adds r5, #0xc
 	cmp r4, r6
@@ -8577,7 +8577,7 @@ func_0200fe9c: @ 0x0200fe9c
 	adds r4, r1, #0
 	adds r6, r2, #0
 	add r3, sp, #0
-	blx func_01ffbdc8
+	blx VEC_MinMax
 	adds r5, #0xc
 	adds r4, #0xc
 	adds r6, #0xc
@@ -8585,7 +8585,7 @@ func_0200fe9c: @ 0x0200fe9c
 	adds r1, r4, #0
 	add r2, sp, #0
 	adds r3, r6, #0
-	blx func_01ffbdc8
+	blx VEC_MinMax
 	add sp, #0xc
 	pop {r3, r4, r5, r6, pc}
 	.byte 0x00, 0x00

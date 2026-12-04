@@ -377,7 +377,7 @@ ov00_func_020eceb8: @ 0x020eceb8
 	ldr r0, [r0]
 	adds r1, #0x6c
 	add r2, sp, #0x38
-	bl func_01ffc83c
+	bl DLCache_Begin
 	adds r0, r5, #0
 	adds r0, #0xe4
 	add r1, sp, #0x38
@@ -385,11 +385,11 @@ ov00_func_020eceb8: @ 0x020eceb8
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x38
-	bl func_01ffc8fc
+	bl DLCache_End
 .Lov00_020ecf5e:
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 	add sp, #0x4c
 	pop {r3, r4, r5, r6, pc}
 	.byte 0xc0, 0x46
@@ -856,7 +856,7 @@ Obj074_Draw: @ 0x020ed28c
 	add r1, sp, #0x14
 	adds r2, #0x20
 	adds r3, r6, #0
-	blx func_01ffceac
+	blx Billboard3D_DrawRotated
 	movs r0, #8
 	blx func_01ffd838
 	adds r0, r5, #0
@@ -1649,21 +1649,21 @@ Obj074_State2: @ 0x020ed86c
 	ldr r0, [r5, #0x20]
 	bge .Lov00_020ed942
 	ldr r1, [sp, #0xc]
-	blx func_01ffb1bc
+	blx Math_LerpSinQuarter
 	str r0, [r5, #0x20]
 	adds r2, r5, #0
 	adds r2, #0xf4
 	ldr r0, [r5, #0x24]
 	ldr r1, [sp, #0x10]
 	ldr r2, [r2]
-	blx func_01ffb1bc
+	blx Math_LerpSinQuarter
 	str r0, [r5, #0x24]
 	adds r2, r5, #0
 	adds r2, #0xf4
 	ldr r0, [r5, #0x28]
 	ldr r1, [sp, #0x14]
 	ldr r2, [r2]
-	blx func_01ffb1bc
+	blx Math_LerpSinQuarter
 	b .Lov00_020ed962
 .Lov00_020ed942:
 	ldr r1, [sp, #0xc]
@@ -1763,7 +1763,7 @@ Obj074_Callback1: @ 0x020ed994
 	ldr r0, [r0, #4]
 	adds r2, r1, #0
 	adds r3, r5, #0
-	blx func_01ff92fc
+	blx World_ProbeGround
 	cmp r0, #0
 	bne .Lov00_020eda14
 	ldr r0, [sp, #0x30]
@@ -1989,7 +1989,7 @@ ov00_func_020edba0: @ 0x020edba0
 	ldr r0, [r0]
 	adds r2, r1, #0
 	ldr r0, [r0, #4]
-	blx func_01ff92fc
+	blx World_ProbeGround
 	movs r0, #0x46
 	movs r1, #1
 	lsls r0, r0, #2
@@ -2749,7 +2749,7 @@ Obj09E_Draw: @ 0x020ee134
 	adds r0, r1, r0
 	adds r1, r5, #0
 	adds r1, #0x6c
-	bl func_01ffc83c
+	bl DLCache_Begin
 	adds r0, r5, #0
 	adds r0, #0xe0
 	add r1, sp, #0x38
@@ -2757,11 +2757,11 @@ Obj09E_Draw: @ 0x020ee134
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x38
-	bl func_01ffc8fc
+	bl DLCache_End
 .Lov00_020ee1e6:
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 	add sp, #0x1fc
 	add sp, #0x20
 	pop {r4, r5, pc}
@@ -2889,7 +2889,7 @@ ov00_func_020ee2dc: @ 0x020ee2dc
 	bx r3
 	.byte 0xc0, 0x46
 ov00_data_020ee2ec: @ 0x020ee2ec
-	.word func_01ff9dc0
+	.word CollisionResult_Init
 ov00_data_020ee2f0: @ 0x020ee2f0
 	.word 0x0205eee4
 
@@ -3730,7 +3730,7 @@ Obj075_Draw: @ 0x020ee8d8
 	add r1, sp, #0x24
 	adds r2, #0x20
 	adds r3, r6, #0
-	blx func_01ffceac
+	blx Billboard3D_DrawRotated
 	ldr r6, ov00_data_020ee9fc @ =0x020fb074
 	ldr r3, [r5, #0x18]
 	ldr r1, [r5, #0x1c]
@@ -3859,7 +3859,7 @@ Obj075_Vfunc14: @ 0x020eea0c
 	ldr r2, ov00_data_020eeb78 @ =0x00000b33
 	add r0, sp, #0x10
 	adds r1, r5, r1
-	blx func_01ffbc4c
+	blx VEC_ReflectScaled
 	ldr r4, [r4, #0x20]
 	ldr r0, ov00_data_020eeb7c @ =0x000010cd
 	ldr r1, [r4, #0x3c]
@@ -4204,7 +4204,7 @@ Obj075_Vfunc1C: @ 0x020eeb90
 	lsls r1, r0, #2
 	ldr r0, ov00_data_020eed44 @ =0x027e0c48
 	ldr r0, [r0, r1]
-	bl func_0203a404
+	bl Racer_PlayChainHitSE
 	adds r0, r5, #0
 	bl ov00_func_020eed60
 	add sp, #0x10
@@ -4602,7 +4602,7 @@ Obj075_State2: @ 0x020eefdc
 	str r3, [sp, #4]
 	ldr r0, [r0]
 	adds r1, r2, #0
-	blx func_01ff92fc
+	blx World_ProbeGround
 	cmp r0, #0
 	bne .Lov00_020ef09e
 	cmp r4, #0
@@ -4610,7 +4610,7 @@ Obj075_State2: @ 0x020eefdc
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	blx func_01ffbba4
+	blx VEC_IsZero
 	cmp r0, #0
 	beq .Lov00_020ef04e
 	adds r0, r5, #0
@@ -4638,7 +4638,7 @@ Obj075_State2: @ 0x020eefdc
 	str r3, [sp, #4]
 	ldr r0, [r0]
 	adds r2, r1, #0
-	blx func_01ff92fc
+	blx World_ProbeGround
 	cmp r0, #0
 	beq .Lov00_020ef08e
 	ldr r0, [sp, #8]
@@ -4871,7 +4871,7 @@ Obj075_State4: @ 0x020ef1b0
 	adds r1, #0x20
 	add r2, sp, #0x28
 	adds r3, r5, r3
-	blx func_01ff9294
+	blx World_RaycastBetween
 	adds r6, r0, #0
 	movs r0, #0x19
 	lsls r0, r0, #4
@@ -4907,7 +4907,7 @@ Obj075_State4: @ 0x020ef1b0
 	ldr r0, [r6]
 	str r0, [r3]
 	adds r0, r5, r2
-	blx func_01ffbd78
+	blx VEC_MagSq
 	cmp r0, #8
 	blt .Lov00_020ef2c0
 	movs r1, #0x46
@@ -4923,7 +4923,7 @@ Obj075_State4: @ 0x020ef1b0
 	movs r0, #0x46
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	blx func_01ffbd78
+	blx VEC_MagSq
 	cmp r0, #0x52
 	bge .Lov00_020ef2da
 .Lov00_020ef2c0:
@@ -7568,7 +7568,7 @@ TokenTussleScene_Callback3: @ 0x020f0770
 	ldr r0, [r4]
 	cmp r0, #0
 	beq .Lov00_020f079e
-	bl func_02036c5c
+	bl Racer_FinishTokenTussle
 .Lov00_020f079e:
 	adds3 r6, r6, 1
 	adds3 r4, r4, 4

@@ -98,7 +98,7 @@ Obj073_State1: @ 0x020f4d1c
 	adds r2, r1, #0
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	blx func_01ff92fc
+	blx World_ProbeGround
 	movs r1, #0x5f
 	movs r2, #0xd9
 	ldr r0, [r4, #0x24]
@@ -201,7 +201,7 @@ Obj073_State15: @ 0x020f4e0c
 	lsls r1, r1, #2
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_01ffb0e0
+	bl Object_GetYawToPoint
 	movs r1, #0xca
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -220,7 +220,7 @@ Obj073_State15: @ 0x020f4e0c
 	add r0, sp, #8
 	adds r1, #0x38
 	movs r2, #3
-	blx func_01ffb6b8
+	blx Mtx_FromRotation
 	add r0, sp, #8
 	add r1, sp, #0x38
 	movs r2, #2
@@ -251,13 +251,13 @@ Obj073_State15: @ 0x020f4e0c
 	adds r2, r1, #0
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	blx func_01ff92fc
+	blx World_ProbeGround
 	movs r1, #0xc7
 	adds r0, r4, #0
 	lsls r1, r1, #2
 	adds r0, #0x20
 	adds r1, r4, r1
-	blx func_01ffbd20
+	blx VEC_DistanceSqXZ
 	movs r1, #0xcb
 	lsls r1, r1, #2
 	ldr r2, [r4, r1]
@@ -372,7 +372,7 @@ Obj073_State2: @ 0x020f4f90
 	adds r1, r5, #0
 	ldr r0, [r5, r0]
 	adds r1, #0x20
-	bl func_01ffb0e0
+	bl Object_GetYawToPoint
 	lsls r0, r0, #0xc
 	lsrs r0, r0, #0x10
 	asrs r0, r0, #4
@@ -421,7 +421,7 @@ Obj073_State2: @ 0x020f4f90
 	ldr r0, [r0]
 	add r1, sp, #0x18
 	add r2, sp, #0xc
-	blx func_01ff92fc
+	blx World_ProbeGround
 	movs r4, #0
 	adds r7, r4, #0
 	ldr r6, ov01_data_020f50b0 @ =0x027e0bb8
@@ -438,7 +438,7 @@ Obj073_State2: @ 0x020f4f90
 	add r1, sp, #0x18
 	add r2, sp, #0xc
 	adds r3, r7, #0
-	blx func_01ff92fc
+	blx World_ProbeGround
 	adds3 r4, r4, 1
 .Lov01_020f504a:
 	cmp r0, #0
@@ -1038,7 +1038,7 @@ ov01_data_020f548c: @ 0x020f548c
 	adds r0, r4, #0
 	ldr r1, [r1]
 	adds r1, #0x20
-	bl func_01ffb0e0
+	bl Object_GetYawToPoint
 	movs r1, #0xca
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -1295,13 +1295,13 @@ ov01_data_020f548c: @ 0x020f548c
 	add r2, sp, #8
 	bl VEC_Subtract
 	add r0, sp, #8
-	blx func_01ffbd78
+	blx VEC_MagSq
 	movs r1, #9
 	lsls r1, r1, #0xc
 	cmp r0, r1
 	bge .Lov01_020f56ee
 	add r0, sp, #8
-	blx func_01ffbba4
+	blx VEC_IsZero
 	cmp r0, #0
 	bne .Lov01_020f56ee
 	add r0, sp, #8
@@ -1441,7 +1441,7 @@ Obj073_State4: @ 0x020f5794
 	str r0, [sp, #0x10]
 	adds r0, r5, #0
 	adds r1, #0x20
-	bl func_01ffb0e0
+	bl Object_GetYawToPoint
 	movs r1, #0xca
 	lsls r1, r1, #2
 	str r0, [r5, r1]
@@ -3717,7 +3717,7 @@ Obj073_State10: @ 0x020f6954
 	str r3, [sp, #4]
 	ldr r0, [r0]
 	adds r2, r1, #0
-	blx func_01ff92fc
+	blx World_ProbeGround
 	movs r1, #0x95
 	lsls r1, r1, #2
 	ldr r0, ov01_data_020f69f0 @ =0x027e0c28
@@ -4234,7 +4234,7 @@ Obj073_State13: @ 0x020f6b8c
 	ldr r0, [r5, r2]
 	str r0, [r6, #0x18]
 	ldr r0, [r7]
-	bl func_020399d0
+	bl Racer_SnapCollidersToPosition
 	adds r0, r7, #0
 	ldr r1, [r0]
 	movs r0, #6
@@ -4384,7 +4384,7 @@ Obj073_State14: @ 0x020f6e54
 	subs r2, #0x28
 	adds r0, r4, #0
 	adds r1, r4, r2
-	bl func_01ffb0e0
+	bl Object_GetYawToPoint
 	movs r1, #0xca
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -5141,7 +5141,7 @@ Obj0E0_State1: @ 0x020f7448
 	ldr r0, [r0]
 	adds r2, r1, #0
 	ldr r0, [r0, #4]
-	blx func_01ff92fc
+	blx World_ProbeGround
 	movs r1, #0x5f
 	ldr r0, [r5, #0x24]
 	lsls r1, r1, #2
@@ -5250,7 +5250,7 @@ Obj0E0_State2: @ 0x020f7538
 	lsls r1, r1, #2
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_01ffb0e0
+	bl Object_GetYawToPoint
 	movs r1, #0x33
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -5269,7 +5269,7 @@ Obj0E0_State2: @ 0x020f7538
 	add r0, sp, #8
 	adds r1, #0x38
 	movs r2, #3
-	blx func_01ffb6b8
+	blx Mtx_FromRotation
 	add r0, sp, #8
 	add r1, sp, #0x38
 	movs r2, #2
@@ -5323,7 +5323,7 @@ Obj0E0_State2: @ 0x020f7538
 	str r3, [sp, #4]
 	ldr r0, [r0]
 	adds r2, r1, #0
-	blx func_01ff92fc
+	blx World_ProbeGround
 	movs r1, #0x55
 	lsls r1, r1, #2
 	adds r0, r4, #0
@@ -5438,7 +5438,7 @@ Obj0E0_State4: @ 0x020f76dc
 	adds r1, r5, #0
 	ldr r0, [r5, r0]
 	adds r1, #0x20
-	bl func_01ffb0e0
+	bl Object_GetYawToPoint
 	lsls r0, r0, #0xc
 	lsrs r0, r0, #0x10
 	asrs r0, r0, #4
@@ -5487,7 +5487,7 @@ Obj0E0_State4: @ 0x020f76dc
 	ldr r0, [r0]
 	add r1, sp, #0x18
 	add r2, sp, #0xc
-	blx func_01ff92fc
+	blx World_ProbeGround
 	movs r4, #0
 	adds r7, r4, #0
 	ldr r6, ov01_data_020f77fc @ =0x027e0bb8
@@ -5504,7 +5504,7 @@ Obj0E0_State4: @ 0x020f76dc
 	add r1, sp, #0x18
 	add r2, sp, #0xc
 	adds r3, r7, #0
-	blx func_01ff92fc
+	blx World_ProbeGround
 	adds3 r4, r4, 1
 .Lov01_020f7796:
 	cmp r0, #0
@@ -5756,7 +5756,7 @@ Obj0E0_State7: @ 0x020f78f4
 	subs r1, #0x10
 	adds r0, r4, #0
 	adds r1, r4, r1
-	bl func_01ffb0e0
+	bl Object_GetYawToPoint
 	movs r1, #0x33
 	lsls r1, r1, #4
 	str r0, [r4, r1]
@@ -5921,7 +5921,7 @@ Obj0BC_Init: @ 0x020f7a58
 	ldr r2, ov01_data_020f7ba0 @ =0x0205eee4
 	adds r0, r5, r0
 	movs r1, #1
-	blx func_01ff9dc0
+	blx CollisionResult_Init
 	ldr r0, ov01_data_020f7ba4 @ =0x027e0bc8
 	movs r1, #0xc
 	ldr r0, [r0]
@@ -6226,7 +6226,7 @@ Obj0BC_Update: @ 0x020f7c3c
 	adds r0, r4, r0
 	adds r1, #0x20
 	movs r3, #1
-	bl func_0202bd34
+	bl RibbonTrail_AddPoint
 .Lov01_020f7d38:
 	ldr r0, ov01_data_020f7dcc @ =0x000004c1
 	ldrb r1, [r4, r0]
@@ -6626,7 +6626,7 @@ ov01_func_020f7fe8: @ 0x020f7fe8
 	adds r1, #0x20
 	add r2, sp, #0x28
 	adds r3, r5, r3
-	blx func_01ff9294
+	blx World_RaycastBetween
 	ldr r1, ov01_data_020f811c @ =0x000004bc
 	movs r4, #0
 	ldr r2, [r5, r1]
@@ -6692,7 +6692,7 @@ ov01_func_020f7fe8: @ 0x020f7fe8
 	subs r2, #0x6c
 	ldr r1, [r5, r1]
 	adds r2, r5, r2
-	blx func_01ffbbc8
+	blx VEC_MultAddFx64c
 	b .Lov01_020f80c8
 .Lov01_020f80bc:
 	ldr r0, [sp, #0x28]
@@ -6899,7 +6899,7 @@ Obj0BC_State2: @ 0x020f81f8
 	add r0, sp, #8
 	adds r1, #0x38
 	movs r2, #3
-	blx func_01ffb6b8
+	blx Mtx_FromRotation
 	add r0, sp, #8
 	add r1, sp, #0x38
 	movs r2, #2
@@ -7189,7 +7189,7 @@ Obj0BC_State4: @ 0x020f8434
 	add r0, sp, #0x40
 	adds r1, #0x38
 	movs r2, #3
-	blx func_01ffb6b8
+	blx Mtx_FromRotation
 	movs r2, #0x87
 	lsls r2, r2, #2
 	adds r0, r4, r2
@@ -7203,7 +7203,7 @@ Obj0BC_State4: @ 0x020f8434
 	ble .Lov01_020f84cc
 	subs3 r0, r0, 4
 	adds r0, r4, r0
-	blx func_01ffbd78
+	blx VEC_MagSq
 	cmp r0, #0xa4
 	bge .Lov01_020f84ee
 .Lov01_020f84cc:
@@ -7294,7 +7294,7 @@ Obj0BC_State4: @ 0x020f8434
 	adds r1, #0x20
 	add r2, sp, #0x70
 	adds r3, r4, r3
-	blx func_01ff9294
+	blx World_RaycastBetween
 	ldr r1, ov01_data_020f86e4 @ =0x000004bc
 	movs r5, #0
 	ldr r2, [r4, r1]
@@ -7541,7 +7541,7 @@ Obj0BC_State5: @ 0x020f8700
 	add r0, sp, #8
 	adds r1, #0x38
 	movs r2, #3
-	blx func_01ffb6b8
+	blx Mtx_FromRotation
 	add r0, sp, #8
 	add r1, sp, #0x38
 	movs r2, #2
@@ -7602,7 +7602,7 @@ ov01_data_020f87f0: @ 0x020f87f0
 ov01_func_020f87f4: @ 0x020f87f4
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202bcac
+	bl RibbonTrail_Ctor2
 	ldr r0, ov01_data_020f881c @ =0x020f9bfc
 	str r0, [r4]
 	adds r0, r4, #4
@@ -7656,17 +7656,17 @@ ov01_func_020f8824: @ 0x020f8824
 	add r0, sp, #0xc
 	adds r1, r0, #0
 	movs r2, #6
-	blx func_01ffbf28
+	blx VEC_ShiftRight
 	add r0, sp, #0
 	adds r1, r0, #0
 	movs r2, #6
-	blx func_01ffbf28
+	blx VEC_ShiftRight
 	add r0, sp, #0xc
 	adds r1, r5, #0
-	blx func_01ffc118
+	blx VEC_ToVecFx16
 	add r0, sp, #0
 	adds r1, r5, #6
-	blx func_01ffc118
+	blx VEC_ToVecFx16
 	add sp, #0x24
 	pop {r4, r5, pc}
 ov01_data_020f8890: @ 0x020f8890

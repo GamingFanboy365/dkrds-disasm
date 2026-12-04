@@ -588,7 +588,7 @@ ov01_func_020e8f04: @ 0x020e8f04
 	ldr r2, ov01_data_020e9150 @ =0x0205ef04
 	add r0, sp, #0xb4
 	movs r1, #1
-	blx func_01ff9dc0
+	blx CollisionResult_Init
 	add r0, sp, #0xb4
 	str r0, [sp]
 	ldr r0, ov01_data_020e9154 @ =0x027e0bbc
@@ -597,7 +597,7 @@ ov01_func_020e8f04: @ 0x020e8f04
 	add r1, sp, #0x54
 	ldr r0, [r0, #4]
 	add r2, sp, #0x48
-	blx func_01ff97ac
+	blx World_SweepSphereBetween
 	cmp r0, #0
 	beq .Lov01_020e909e
 	add r1, sp, #0xb4
@@ -672,7 +672,7 @@ ov01_func_020e8f04: @ 0x020e8f04
 	add r0, sp, #0x6c
 	movs r1, #1
 	movs r2, #0
-	blx func_01ff9dc0
+	blx CollisionResult_Init
 	movs r0, #0
 	str r0, [sp]
 	add r0, sp, #0x6c
@@ -684,7 +684,7 @@ ov01_func_020e8f04: @ 0x020e8f04
 	ldr r0, [r0, #4]
 	adds r2, r1, #0
 	add r3, sp, #0x60
-	blx func_01ff92fc
+	blx World_ProbeGround
 	cmp r0, #0
 	bne .Lov01_020e90e6
 	movs r0, #1
@@ -782,7 +782,7 @@ ov01_func_020e9164: @ 0x020e9164
 	add r0, sp, #0x24
 	movs r1, #1
 	str r3, [sp, #0x14]
-	blx func_01ff9dc0
+	blx CollisionResult_Init
 	add r0, sp, #8
 	str r0, [sp]
 	add r0, sp, #0x24
@@ -793,7 +793,7 @@ ov01_func_020e9164: @ 0x020e9164
 	adds r2, r1, #0
 	ldr r0, [r0, #4]
 	add r3, sp, #0x18
-	blx func_01ff92fc
+	blx World_ProbeGround
 	cmp r0, #0
 	bne .Lov01_020e91c2
 	movs r0, #6
@@ -1077,7 +1077,7 @@ Obj0BF_Vfunc14: @ 0x020e934c
 	add r2, sp, #0x2c
 	bl VEC_Subtract
 	add r0, sp, #0x2c
-	blx func_01ffbba4
+	blx VEC_IsZero
 	cmp r0, #0
 	bne .Lov01_020e9432
 	add r0, sp, #0x2c
@@ -1096,7 +1096,7 @@ Obj0BF_Vfunc14: @ 0x020e934c
 	add r0, sp, #0x2c
 	add r1, sp, #0x14
 	lsls r2, r2, #0xc
-	blx func_01ffbc4c
+	blx VEC_ReflectScaled
 	ldr r2, [r4]
 	movs r3, #0xc6
 	ldr r0, [r2]
@@ -1117,7 +1117,7 @@ Obj0BF_Vfunc14: @ 0x020e934c
 	ldr r1, [r4, #0x30]
 	add r2, sp, #0x14
 	adds r3, r5, r3
-	blx func_01ffbbc8
+	blx VEC_MultAddFx64c
 	movs r0, #0xa5
 	ldr r1, [sp, #0x14]
 	lsls r0, r0, #2
@@ -1640,7 +1640,7 @@ Obj0BF_State9: @ 0x020e980c
 	subs r1, #0xb4
 	adds r0, #0x20
 	adds r1, r4, r1
-	blx func_01ffbb50
+	blx VEC_Equals
 	cmp r0, #0
 	beq .Lov01_020e9840
 	ldr r3, ov01_data_020e9898 @ =0x020f8c7c
@@ -1864,7 +1864,7 @@ Obj0BF_State11: @ 0x020e9968
 	subs r1, #0x24
 	adds r0, #0x20
 	adds r1, r4, r1
-	blx func_01ffbb50
+	blx VEC_Equals
 	cmp r0, #0
 	bne .Lov01_020e9a16
 	movs r3, #0xa3
@@ -3128,7 +3128,7 @@ Obj05E_Draw: @ 0x020ea35c
 	adds r0, r1, r0
 	adds r1, r5, #0
 	adds r1, #0x6c
-	bl func_01ffc83c
+	bl DLCache_Begin
 	adds r0, r5, #0
 	adds r0, #0xf0
 	add r1, sp, #0x68
@@ -3136,11 +3136,11 @@ Obj05E_Draw: @ 0x020ea35c
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x68
-	bl func_01ffc8fc
+	bl DLCache_End
 .Lov01_020ea3fc:
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 	ldr r1, ov01_data_020ea45c @ =0x0000099a
 	add r0, sp, #0x14
 	adds r2, r1, #0
@@ -6237,7 +6237,7 @@ Obj05B_Callback1: @ 0x020ebaec
 	adds r0, r6, #0
 	adds r0, #0xc
 	adds r3, r7, #0
-	blx func_01ffceac
+	blx Billboard3D_DrawRotated
 	add r0, sp, #0x38
 	bl GeomBuffer_EndDL
 .Lov01_020ebb90:
@@ -6265,7 +6265,7 @@ Obj05B_Callback1: @ 0x020ebaec
 	ldr r0, [r5, r0]
 	adds r1, #0x6c
 	add r2, sp, #0x38
-	bl func_01ffc83c
+	bl DLCache_Begin
 	movs r0, #0x47
 	lsls r0, r0, #2
 	adds r0, r5, r0
@@ -6274,11 +6274,11 @@ Obj05B_Callback1: @ 0x020ebaec
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x38
-	bl func_01ffc8fc
+	bl DLCache_End
 .Lov01_020ebbe0:
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 	add sp, #0x4c
 	pop {r4, r5, r6, r7, pc}
 

@@ -264,7 +264,7 @@
 0x01ffc7c4 GeomBuffer_BeginDL     # G3_BeginMakeDL into the back buffer (0xF208-byte double buffer, 0xF000 usable)
 0x01ffc7fc GeomBuffer_EndDL       # G3_EndMakeDL, queues the list, advances the buffer offset
 0x01ffcb78 GeomBuffer_QueueDL     # (addr, words): appends a 6-byte entry to the back buffer's submit list
-0x01ffc2f8 Math_SinCos            # (angle, &sin, &cos): table lookup with linear interpolation on the low 8 bits
+0x01ffc2f8 Math_SinCos            # (angle, &sin) -> cos: table lookup with linear interpolation on the low 8 bits
 0x020105ec Math_PointInRect       # (x, y, cx, cy, half_w, half_h), strict bounds
 # batch: MSL string/memory (Thumb build) and FP runtime, by behaviour + library order
 0x02080980 memcpy
@@ -1294,7 +1294,7 @@
 0x02032c94 thunk_Obj0F9_Draw  # this -= 0x48, then the draw method
 0x02033004 Obj14A_Draw  # secondary (+0x48) vtable slot 0 via thunk
 0x0200e7e4 thunk_Object_GetSegments  # bounds interface (+0x48) vtable slot 1: this -= 0x48, Object_GetSegments
-0x020187c4 World_IsBoundsVisible  # any of the bounds' world segments (slot 1) visible
+0x020187c4 World_IsBoundsHidden   # 1 when the bounds has segments (slot 1) and none of them is in the visibility set
 0x02018d90 World_DrawBoundsList   # slot 0 (Draw) of each entry
 # NitroSDK g3b.c, identified by the geometry command each one writes
 0x02070d68 G3CS_Direct3
@@ -1608,7 +1608,7 @@
 0x0202e4dc Obj02F_Dtor
 0x0202e50c Obj02F_DeletingDtor
 0x0202f8b0 Obj0A1_Init
-0x020332d8 Collectible_Init
+0x020332d8 ShakeProp_Init
 0x02042cb8 KeyPickup_Update
 0x02042d74 KeyPickup_Dtor
 0x02042d80 KeyPickup_DeletingDtor
@@ -3005,8 +3005,8 @@
 0x020304f0 thunk_Obj0A1_Draw_2
 0x0203050c thunk_Obj0A1_Update
 0x02030528 thunk_Obj0A1_Init
-0x02033064 Obj14A_Callback1
-0x020330b8 Obj14A_Callback2
+0x02033064 Obj14A_StateGrow
+0x020330b8 Obj14A_StateShrink
 0x02033100 Obj14A_State1
 0x02033cfc MineB_State1
 0x02033d4c MineB_State2
@@ -3192,10 +3192,10 @@
 0x0202e7e0 thunk_Mine_Init
 0x0202f570 OilSlick_State1
 0x0202f574 OilSlick_State2
-0x0202f57c OilSlick_Callback1
+0x0202f57c OilSlick_Remove
 0x0202f6e8 OilSlickB_State1
 0x0202f6ec OilSlickB_State2
-0x0202f6f4 OilSlickB_Callback1
+0x0202f6f4 OilSlickB_Remove
 0x0202f7b8 thunk_OilSlick_Init
 0x0202f80c thunk_OilSlickB_Init
 0x02033fe4 thunk_MineB_Init
@@ -3207,13 +3207,13 @@
 0x020284cc Obj03BBase_DeletingDtor
 0x0205d6c4 Obj152Base_DeletingDtor
 0x0205d6d8 Obj152Base_Dtor
-0x02033610 Collectible_Update  # ModelTrigger subclass (vtable 0x020977D0): pickups shown on the minimap, base of Obj03F
-0x020336ac Collectible_Dtor
-0x020336b8 Collectible_DeletingDtor
-0x020336cc Collectible_DtorBase
-0x020335b0 Collectible_CheckTouch
+0x02033610 ShakeProp_Update  # ModelTrigger subclass (vtable 0x020977D0): hub prop shaken with the stylus (reward after 10 rubs), base of Obj03F
+0x020336ac ShakeProp_Dtor
+0x020336b8 ShakeProp_DeletingDtor
+0x020336cc ShakeProp_DtorBase
+0x020335b0 ShakeProp_CheckTouch
 # thunks and address-taken handlers (tools/classnames.py)
-0x020339e4 Collectible_State1
+0x020339e4 ShakeProp_State1
 #
 0x02028c80 Obj11C_Init  # plays SE_bubbles
 0x0202bc6c Trap_CheckGround  # probes the ground under the trap; +0x102 = on water
@@ -3229,7 +3229,7 @@
 0x0202c02c SeekerMissile_DtorBase
 0x0202c050 SeekerMissile_FindTarget  # the racer whose handle is +0x158, else by object type
 0x0202c098 SeekerMissile_GetTargetRacer
-0x0202c0d0 SeekerMissile_SetField14C  # clamped to 0..1.0
+0x0202c0d0 SeekerMissile_SetHomingStrength  # clamped to 0..1.0
 0x0202c0e8 SeekerMissile_SetField148  # clamped to 0..1.0
 0x0202c100 SeekerMissile_StartLoopSound  # SE_homing_missile_02
 0x0202c130 SeekerMissile_StopLoopSound
@@ -3279,7 +3279,7 @@
 0x02034304 Racer_Dtor
 0x0203449c Racer_DeletingDtor
 # class-specific virtual methods (tools/vtslots.py): Vfunc<vtable offset>
-0x01ffe748 Obj0F8_VfuncE0
+0x01ffe748 Racer_VfuncE0
 0x0200f444 AnimObject_Vfunc3C
 0x0200f8a4 TriggerObject_Vfunc40
 0x0200f968 TriggerObject_Vfunc48
@@ -3375,7 +3375,7 @@
 0x0202fc7c Obj0A1_Vfunc14
 0x0202fe08 Obj0A1_Vfunc1C
 0x020302a4 Obj094_Vfunc14
-0x02030354 Obj094_Vfunc3C
+0x02030354 Obj094_OnRacerHit
 0x02030400 Obj094_Vfunc1C
 0x0203095c Obj0F9_VfuncA4
 0x02030974 Obj0F9_Vfunc80
@@ -3415,8 +3415,8 @@
 0x02032c78 Obj0F9_Vfunc74
 0x02032c7c Obj0F9_Vfunc104
 0x02032c88 Obj0F9_Vfunc100
-0x02033760 Collectible_Vfunc14
-0x02033914 Collectible_Vfunc4C
+0x02033760 ShakeProp_Vfunc14
+0x02033914 ShakeProp_Vfunc4C
 0x02034fc0 Racer_Vfunc80
 0x02034fc4 Racer_Vfunc7C
 0x02034fec Racer_Vfunc8C
@@ -3444,7 +3444,7 @@
 0x0203a914 Racer_VfuncA4
 0x0203a9ac Racer_VfuncE4
 0x0203a9f8 Racer_VfuncA0
-0x0203ab18 Racer_VfuncC4
+0x0203ab18 Racer_Draw
 0x0203b6d0 Racer_VfuncAC
 0x0203b724 Racer_VfuncA8
 0x0203b778 Racer_VfuncB4
@@ -3470,10 +3470,10 @@
 0x02025518 thunk_Missile_Vfunc40
 0x0202b8f4 thunk_Obj068_Vfunc14
 0x0202b964 thunk_Obj10A_Vfunc3C
-0x0202bf74 thunk_Obj094_Vfunc3C
+0x0202bf74 thunk_Obj094_OnRacerHit
 0x020304d4 thunk_Obj0A1_Vfunc14
-0x02038e54 Racer_Callback1
-0x0203cf38 thunk_Racer_VfuncC4
+0x02038e54 Racer_VfuncC8Impl
+0x0203cf38 thunk_Racer_Draw
 #
 0x0205229c Obj0EEB_Dtor  # vtable 0x0209A18C: a subclass of Obj0EE that no constructor stores (unused)
 0x020522b8 Obj0EEB_DeletingDtor
@@ -3482,8 +3482,8 @@
 0x0203411c Racer_StartScaledBoost  # (racer, scale): boost kind 10, timer *= scale; scale saved to / read from ghost(+0x1CC)+0xC
 0x02034164 Racer_SetControlScheme  # (racer, scheme; 0 -> 2): +0x184 = button-mask table from 0x0209793C[scheme]
 0x0203417c Racer_DecodeButtons  # (racer, pressed, held): tests the +0x184 button masks, writes control flags +0x174..+0x17F
-0x020342a4 Vec_ShiftLeft4  # (src, dst): dst = src << 4 per component
-0x020342b8 Vec_ShiftRight4  # (src, dst): dst = src >> 4 per component; source values -1 and -2 give 0
+0x020342a4 VEC_ShiftLeft4  # (src, dst): dst = src << 4 per component
+0x020342b8 VEC_ShiftRight4  # (src, dst): dst = src >> 4 per component; source values -1 and -2 give 0
 0x0203463c Racer_DtorBase  # same body as Racer_Dtor; called by Obj0F7/Obj0F8 destructors
 0x02034ad8 Racer_SetControlMode  # (racer, mode): +0x180 = mode; 3 starts input stream +0x188 and, on playback, the recorded start boost
 0x02034fc8 Racer_Destroy  # Object_Destroy on the object at +0x208 (then cleared) and on the racer; callers CutActor_Dtor, ov01
@@ -3517,12 +3517,12 @@
 0x02036aa4 Racer_FillGhostHeader  # fills rec(+0x1CC): track, 0x027E0BD0, info+0x34.., name; 0 if +0x19C bit 3; from RaceScene_SaveResults
 0x02036b20 Racer_SetupGhostPlayback  # (racer, rec): sets +0x1C8 bit 1, input stream plays back rec+0x4C, control scheme = rec+0x14
 0x02036d94 Racer_StartSpin  # (racer, amount): if +0x830 == 0: +0x830 = sign, +0x838 = amount, +0x83C = 1/amount; func_02019c18 if local
-0x02036df0 Racer_UpdateSpin  # advances +0x830 to 1.0 then 2.0: angle +0x1A8 out to +0x838 and back to 0; from Obj0F8_VfuncE0
+0x02036df0 Racer_UpdateSpin  # advances +0x830 to 1.0 then 2.0: angle +0x1A8 out to +0x838 and back to 0; from Racer_VfuncE0
 0x02036eec Racer_StartFloatUp  # (racer, frames): +0x840 = frames, +0x844 = y + 2.5, +0x7E5 near-ground flag, boost timer cut to 1
 0x02036fac Racer_StartMagnet  # (racer, seek, b, range): +0x668 seek timer, +0x664 = b, +0x68C, state +0x670 = 1, target +0x674 = -1; probably magnet
 0x02036fe8 Racer_StartMagnetLink  # (racer, b, range, otherId): +0x664 = b, state +0x670 = 3, target +0x674 = otherId; from func_02037510 (kind 7)
 0x02037024 Racer_AddAura  # (type): free slot of 3 at +0x26C, spawns Obj14A (types 1-4 shield, 5-7 magnet); returns slot or -1
-0x020370ac Racer_FadeOutAura  # (slot 0-2): puts the slot's Obj14A in its fade-out state (state field 2)
+0x020370ac Racer_FadeOutAura  # (slot 0-2): puts the slot's Obj14A in its shrink-out state (state field 2)
 0x020370cc Racer_UpdateAuras  # 3 slots: follow racer; type 4 blinks bounds flag 0x10 (+0x654/+0x655); destroys finished ones
 0x020371ac Racer_UpdateMagnet  # state +0x670 (0-4): finds racer ahead, net packet 0x17, pulls by +0x678 along +0x67C
 0x02037510 Racer_StartMagnetPull  # (target id, aura type): +0x674 target, state 3, aura on target (slot +0x660), rumble
@@ -3560,7 +3560,7 @@
 0x0203a4d8 Racer_EstimateRemainingTime  # (4.0 - progress +0x9C) * scene+0x608 / speed term from +0xB4, * 1.2; ov00 adds it to the race time if unfinished
 0x0203a51c Racer_UpdateCrowdSound  # +0x238 == 8, handle +0x894 free: SE_crowd; volume +0x898 fades in (step 0x19A), then out (0x1D), Sound_Stop
 0x0203a8b8 Racer_UpdateModelShade  # model shade lerps to 0.8^n for surface flags +0x588 bits 0x10/0x20/0x40; set on +0x6B4 and +0x690, kept +0x634
-0x0203a92c Racer_IsStepUpValid  # (collider, newY): ray collider+0xC -> +0; 1 if no hit or hit.y - 0x50 >= newY; Obj0F8_VfuncE0, lift >= 0x800
+0x0203a92c Racer_IsStepUpValid  # (collider, newY): ray collider+0xC -> +0; 1 if no hit or hit.y - 0x50 >= newY; Racer_VfuncE0, lift >= 0x800
 0x0203aa00 Racer_LerpSurfaceDrag  # (racer, surface, t): table 0x02097CD4 (0x18 each): (e[4] << 12) + (e[8] - e[4]) * t
 0x0203aa1c Racer_GetSurfaceDrag  # (out, t): mean Racer_LerpSurfaceDrag of surfaces 2/3/4 (+0x588 bits 0x1000/0x2000/0x4000); 0 if none or 0x800
 0x0203aaa8 Racer_ApplyVehicleLook  # (look = info+0x34, vehicle): model +0x690 colour = 3 s16; shows only body part look[8] of 14 (func_0204124c)
@@ -3611,7 +3611,7 @@
 0x0203cf64 Racer_GetCharacterAssetsForVehicle  # (vehicle 0/1/2) -> 0x0208CC2C/0x0208CB5C/0x0208CCFC: 16 bytes per character, s16 asset ids (model first)
 0x0203cf8c Racer_GetTrackSpeedScale  # factor (0xC7B-0x1333) by vehicle 0x027E0BD0 and scene (0x15-0x28, 0xC0-0xC3); higher set online/Adventure 2
 0x0203d4dc Racer_GetAiSpeedForRank  # (n 0-8): base (0x6200/0x5200/0x5E00 by vehicle) * Racer_GetTrackSpeedScale - (0xE00/0xB00) * n/8; for vfunc 0x40
-0x01ff84d0 World_TestSegmentBit  # (world, u32 mask[], i): bit i of the mask array; 1 when i >= segment count; from World_IsBoundsVisible
+0x01ff84d0 World_TestSegmentBit  # (world, u32 mask[], i): bit i of the mask array; 1 when i >= segment count; from World_IsBoundsHidden
 0x01ff84fc Face_ContainsPoint2D  # (face, verts, point): 3 edge cross products on the plane picked by w2 bits 30-31, winding by w0 bit 0
 0x01ff8600 Face_OverlapsBox  # (face, verts, box min/max): min/max of the 3 vertices (<<6) against the box on x, y, z
 0x01ff868c Face_IntersectsSphere  # (face, verts, centre, radius): plane distance (s16 normal +2), projected point in face or edge dist^2 <= r^2
@@ -3688,7 +3688,7 @@
 0x01ffc118 VEC_ToVecFx16  # (in, out): low 16 bits of x, y, z stored as halfwords
 0x01ffc134 VEC_GetMajorAxis  # index (0 x, 1 y, 2 z) of the component with the largest absolute value
 0x01ffc164 Vec2_Cross  # (a, b): a.x * b.y - a.y * b.x, rounded products
-0x01ffc1a4 VEC_FlattenZ  # (in, out): x and y scaled by (1 + |z|), z = 0; Billboard_DrawRotated flag 4 applies it to the view Y axis
+0x01ffc1a4 VEC_FlattenZ  # (in, out): x and y scaled by (1 + |z|), z = 0; Billboard3D_DrawRotated flag 4 applies it to the view Y axis
 0x01ffc214 VEC_DotProductFx16  # (fx32 vec, s16 vec): rounded dot product; face normals in func_01ff8acc
 0x01ffc380 Clip_GetCommonOutcode4  # (vec4[4]): 6-bit mask of the clip planes (|x|,|y|,|z| vs w) that all 4 points are outside of
 0x01ffc3e4 Bounds_IsInFrustum  # (box xyz + whd, clip mtx44): bottom 4 corners then top 4 (+ h * row 1); 0 if all 8 are outside one plane
@@ -3717,10 +3717,10 @@
 0x01ffce08 MirrorMode_Set  # byte 0x027E0B54; scene ctors pass 0x027E0B70, dtors 0
 0x01ffce18 MirrorMode_IsEnabled  # 0x027E0B54 != 0; callers negate X (projection, positions)
 0x01ffce34 MirrorMode_GetCullMode  # 1 when mirrored else 2: polygon attribute cull mode
-0x01ffce50 Billboard_SetAlpha  # byte 0x027E0004: alpha used by billboards drawn with flag 0x40
-0x01ffce60 Billboard_SetColor  # u16 0x027E0008: vertex colour of the billboard quad
-0x01ffce70 Billboard_Draw  # (viewMtx, dl, pos, scaleX, scaleY, flags, tex): Billboard_DrawRotated with sin 0, cos 1.0
-0x01ffceac Billboard_DrawRotated  # (viewMtx, dl, pos, sx, sy, sin, cos, flags, tex): camera-facing textured quad; flags 4 upright, 0x40 alpha
+0x01ffce50 Billboard3D_SetAlpha  # byte 0x027E0004: alpha used by billboards drawn with flag 0x40
+0x01ffce60 Billboard3D_SetColor  # u16 0x027E0008: vertex colour of the billboard quad
+0x01ffce70 Billboard3D_Draw  # (viewMtx, dl, pos, scaleX, scaleY, flags, tex): Billboard3D_DrawRotated with sin 0, cos 1.0
+0x01ffceac Billboard3D_DrawRotated  # (viewMtx, dl, pos, sx, sy, sin, cos, flags, tex): camera-facing textured quad; flags 4 upright, 0x40 alpha
 0x0202fd2c Obj0A1_OnRacerHit  # +0x78 interface slot 0 (via thunk): types 0xA1-0xA4 -> Progress_SetFlags24 bit 1/2/4/8, spawns 0x38, SE_key_01
 0x0202fe38 Obj0A1_AddToMinimap  # Minimap_AddObject(this, s16 +0xC4, s16 +0xC6) unless either is -1; from Obj0A1_Init
 0x02030168 Obj094_Draw  # slot 0x34, target of the draw thunks: ModelObject_Draw if +0xF6, ground shadow (func_01ffdb14, 0x99A) if +0xF5
@@ -3744,18 +3744,78 @@
 0x02032c18 Obj0F9_AttachObj159  # spawns object 0x159 at y + 0.2 with obj+0xF0 = racer, +0xD50 = 50 (timer forcing flag +0x175); Obj0DB_Vfunc14
 0x02032ddc Obj14A_Setup  # (type 1-7, flag): model 0x696-0x698 (shield) / 0xCAD-0xCAF (magnet), step +0xD0, SE_force_field_01/02 or SE_magnet_weapon
 0x02032eb0 Obj14A_UpdateTransform  # (pos, rot): copies them, bounds radius 2.5, spin +0xCC += 0xA000, matrix +0x9C scaled by +0x2C; Racer auras
-0x02032fc4 Obj14A_StartShrink  # phase +0xE4 = 2, Object_SetState(table 0x02097740 = Obj14A_Callback2); from Racer_FadeOutAura
-0x02032fdc Obj14A_IsAlive  # byte +0xE0 (1 from the ctor, 0 once Obj14A_Callback2 shrank it to 0); Racer_UpdateAuras destroys it then
+0x02032fc4 Obj14A_StartShrink  # phase +0xE4 = 2, Object_SetState(table 0x02097740 = Obj14A_StateShrink); from Racer_FadeOutAura
+0x02032fdc Obj14A_IsAlive  # byte +0xE0 (1 from the ctor, 0 once Obj14A_StateShrink shrank it to 0); Racer_UpdateAuras destroys it then
 0x02032fe4 Obj14A_IsShrinking  # phase +0xE4 == 2
-0x02032ff4 Obj14A_IsGrowing  # phase +0xE4 == 1 (ctor value; Obj14A_Callback1 sets 0 at full size)
+0x02032ff4 Obj14A_IsGrowing  # phase +0xE4 == 1 (ctor value; Obj14A_StateGrow sets 0 at full size)
 0x02033120 SkidTrail_Ctor  # trail (20 x 0x14-byte ring at +0x10): clear, reset, colour 0x14, params (0x1E, 0x19); 4 per Obj0F7, probably skid marks
 0x02033144 SkidTrail_AddPoint  # (pos, normal): first call stores pos +0x1A0; else new segment, or moves the last one if short and same direction
 0x02033244 SkidTrail_SetSegment  # (trail, seg, pos, dir, normal): frame stamp, colour, edges pos +- cross(dir, normal) * 0x11F packed to s16
-0x020336d8 Collectible_Draw  # slot 0x38, target of the draw thunks: ModelTrigger_Draw then ground shadow (func_01ffdb14, size 0x1800)
-0x02033750 Collectible_SetField288Bit0  # +0x288 |= 1; Collectible_Vfunc14 calls it on a racer hit (collision type 7) in scene 0x84
-0x020337d4 Collectible_SpawnShakeEffect  # by own type spawns 0x3E (0x3F, 0x8D), 0x3B (0x40, 0xA8-0xAB) or 0x3C (0x8F, 0x90, 0xAC, 0xB0) at its position
-0x02033888 Collectible_CanSpawnReward  # 0 for types 0x86, 0x8C, 0x90, 0x91, else 1; gates object 0x10A + SE_success after 10 rubs in State1
-0x020338ac Collectible_SetWobbleAngle  # (angle): +0x24C = sin, +0x250 = cos; from the touch-rub state and the wobble decay (Vfunc4C)
-0x020338cc Collectible_State2  # state tables 0x02097790/98/C0: in a hub, vfunc 0x48(0) if touch lock 0x027E0BC8+0x69D set, else vfunc 0x48(1)
-0x02033be8 thunk_Collectible_Draw  # this -= 0x48, then func_020336d8
+0x020336d8 ShakeProp_Draw  # slot 0x38, target of the draw thunks: ModelTrigger_Draw then ground shadow (func_01ffdb14, size 0x1800)
+0x02033750 ShakeProp_SetField288Bit0  # +0x288 |= 1; ShakeProp_Vfunc14 calls it on a racer hit (collision type 7) in scene 0x84
+0x020337d4 ShakeProp_SpawnShakeEffect  # by own type spawns 0x3E (0x3F, 0x8D), 0x3B (0x40, 0xA8-0xAB) or 0x3C (0x8F, 0x90, 0xAC, 0xB0) at its position
+0x02033888 ShakeProp_CanSpawnReward  # 0 for types 0x86, 0x8C, 0x90, 0x91, else 1; gates object 0x10A + SE_success after 10 rubs in State1
+0x020338ac ShakeProp_SetWobbleAngle  # (angle): +0x24C = sin, +0x250 = cos; from the touch-rub state and the wobble decay (Vfunc4C)
+0x020338cc ShakeProp_State2  # state tables 0x02097790/98/C0: in a hub, vfunc 0x48(0) if touch lock 0x027E0BC8+0x69D set, else vfunc 0x48(1)
+0x02033be8 thunk_ShakeProp_Draw  # this -= 0x48, then func_020336d8
 0x02033ea4 MineB_Explode  # spawns 0x11A at its position, +0xD4 |= 1, Minimap_RemoveObject, Object_Destroy, TrapList_Remove; from OnRacerHit
+0x02028c10 BubbleTrap_State3  # state handler (pmf table 0x02096C30): veneer that jumps to BubbleTrap_Pop
+0x02028c18 BubbleTrap_Pop  # SE_bal_pop, spawns Obj11C, destroy, minimap/TrapList remove, stops sound +0x118; also vtable slot 0x5C
+0x02028e58 Obj0F7_Ctor2  # same body as Obj0F7_Ctor (vtables 0x02096D4C/0x02096D78); called by Obj0FA_Ctor, Obj0FD_Ctor
+0x0202922c Obj0F7_UpdateSkidMarks  # local player: wheels on ground (+0x583) add points to the 4 trails +0x8F8 when braking/sliding/landing
+0x020294f8 Obj0F7_UpdateWheels  # per wheel: +0x644 eases 1.0..1.5 by contact +0x624; spin +0x8E0 from speed +0xF0, accel +0x174, brake +0x175
+0x02029b4c Obj0F7_UpdateObj113Emitter  # Obj113 at +0x250 (local player's): mode by contacts +0x624/+0x628, points from attach 7 and 6
+0x02029c58 Obj0F7_AddWheelAngle  # (this, wheel, delta): +0x8E0[wheel] += delta
+0x02029d38 Obj0F7_DtorBase  # same body as Obj0F7_Dtor (sounds +0x1048/+0x1058, 4 textures +0x8B0); called by Obj0FA/Obj0FD dtors
+0x02029f34 Obj0F7_InitWheelTextures  # asset 0x501 into the 4 textures at +0x8B0, +0x644[i] = 1.0; from Obj0F7_Vfunc7C
+0x02029f90 Obj0F7_DrawWheels  # 4 billboards at attach points of table 0x0208CA30: textures +0x8B0, frame from +0x8E0[i], scale +0x644[i]
+0x0202a0a8 Obj0F7_AISteerToward  # vtable slot 0x34 (target): heading error vs +0x164 -> flags +0x174/+0x175 accel/brake, +0x17B/+0x17C turn
+0x0202a370 Obj0F7_SetFields1F8FromD4  # vtable slot 0x38 (Racer_UpdateDragObjectEffect): +0x1F8 = +0xD4 (20-bit signed), +0x1FC = +0xD4 / 8
+0x0202b3b0 Obj0F7_CalcOverspeedDecel  # no this: (speed, limit, range, decel, scale) -> -(decel*scale), cosine-eased below limit+range
+0x0202b510 Obj068_DtorBase  # same body as Obj068_Dtor (TouchTrigger_Dtor on +0xA4, func_0200ec1c); called by Obj10A dtors
+0x0202b650 Obj10A_Draw  # ModelObject_Draw; blinks during the last 120 frames before timer +0x110 reaches +0x114
+0x0202b728 Obj10A_SetVelocityXZ  # (this, vx, vz): +0x100 = vx, +0x108 = vz (velocity used by Obj068_State3); from ShakeProp_State1
+0x0202b8d8 thunk_Obj10A_Draw  # this -= 0x48, then Obj10A_Draw (slot 0 of the +0x48 vtable 0x02096EA8)
+0x0202b910 thunk_Obj10A_Draw_2  # this -= 0xA4, then Obj10A_Draw (slot 3 of the +0xA4 vtable 0x02096EC4)
+0x0202b980 RibbonTrail_Ctor2  # same body as RibbonTrail_Ctor; called from overlay 1
+0x0202b9c4 RibbonTrail_Ctor  # vtable 0x02096F44, 20-segment ribbon at +4, grey level +0x1C8 = 10; called by Obj0F9_Ctor
+0x0202ba08 RibbonTrail_AddPoint  # (this, pos, normal, bright): level +0x1C8 -> 30/10; rewrites last segment if direction ~same, else appends
+0x0202bb4c RibbonTrail_BuildSegment  # vtable slot 0 (seg, pos, dir, normal, wide): frame stamp, colour, edges pos +- cross(dir, normal) * 0x52
+0x0202bc94 Trap_FallToGround  # until landed (+0x100): ground reached -> y = ground + half height (+0x88 * scale / 2); else y steps 0x333
+0x0202bd44 Trap_SnapToGround  # (this, maxGap): gap to ground < maxGap -> y = ground + half height, +0x100 = 1; previous/current pos = pos
+0x0202bd94 Trap_IsDropPathClear  # no this: (from, to, radius) world sweep, 1 if nothing hit; from Racer_SpawnDroppedWeapon
+0x0202c1c0 Obj144Base_SetSegmentFromOwner  # +0x16C = owner(+0x78)->+0x8A (racer's track segment); from Racer_FireMissile, Racer_UseMagnet
+0x0202c1d0 Obj144Base_UpdateSegment  # track segment +0x16C (list 0x027E0BF0): next one once the position passed its boundary, else back
+0x0202c230 Obj144Base_SteerAlongTrack  # target +0x160 = node type 100 of the next segment; direction +0x120 blends to it by +0x150
+0x0202c364 Obj143_StateSeekTarget  # vtable slot 0x34: owner's side finds a target in a cone, marker Obj150 (+0x160), packet 0x24, state 0x48
+0x0202c5bc Obj143_Explode  # vtable slot 0x38: destroys the marker object at +0x160, then Missile_Explode
+0x0202c850 Obj144_Explode  # vtable slot 0x38: Missile_Explode, Minimap_RemoveRacer(this), SeekerMissile_StopLoopSound
+0x0202d7e4 Obj0F8_InitFanTexture  # texture +0x8B0 from asset 0xD62 (0x1108-0x110A for info+0x3C 5/6/7); probably the fan sprite
+0x0202d850 Obj0F8_DrawFan  # billboard at attach point 6, texture +0x8B0, frame +0x8DA cycles 3..0 (faster with accel); probably the fan
+0x0202d9f0 Obj0F8_CalcGravityForce  # (this, out): +0x580 and +0x1D0: gravity 0x548 along the surface (normal +0x598); else (0,-0x548,0) or 0
+0x0202db14 Obj0F8_CalcForwardVector  # (this, out, yawOffset): (0,0,-1.0) pitched by +0x168 if +0x580, turned by -(heading +0x164 + offset)
+0x0202db70 Obj0F8_CalcSlopeSinSq  # (this, out): *out = sin(atan2(normal y +0x59C, horizontal length of the normal))^2
+0x0202dbe4 Obj0F8_AISteerToward  # vtable slot 0x34 (target): heading error vs +0x164 -> flags +0x174/+0x175, +0x17B/+0x17C turn
+0x0202dc88 Obj0F8_CalcVelocityDirAndSpeed  # (this, outDir, outSpeed, outOne): normalized velocity +0x158, +0xF4 = length, horizontal speed, 1.0
+0x0202dd30 Obj0F8_CalcDragForce  # (this, scale, dir, out): on ground/water (+0x583, +0x586): dir * -(0x150 * clamp(speed) * scale)
+0x0202dd8c Obj0F8_ClampSpeed  # +0xF4 = |velocity +0x158|; above 9.0 the velocity is rescaled to 9.0
+0x0202ddd8 Obj0F8_UpdateSteering  # vfunc 0x100, then +0x17B/+0x17C: yaw rate +0x8BC toward +-(+0x8FC), heading +0x164, turns velocity, lean
+0x0202e210 Obj0F8_SetFields1F8FromD4  # vtable slot 0x38 (Racer_UpdateDragObjectEffect): +0x1F8 = +0xD4 (20-bit signed), +0x1FC = +0xD4 / 8
+0x0202e748 Mine_Explode  # spawns Obj11A, +0xD4 |= 1, minimap remove, destroy, TrapList_Remove; Mine_OnRacerHit and vtable slot 0x5C
+0x0202ea58 Missile_SetStateExplode  # Object_SetState(this, virtual slot 0x38 = Explode) (pmf 0x02097330); from HomingMissile_Update
+0x0202eaa0 Missile_SetDirectionFromAngles  # (this, rx, ry, rz): direction +0x120 = -Z axis of the rotation; y = 0 if flag +0x138; normalized
+0x0202ec14 Missile_FollowGround  # flag +0x138: ground height one step ahead; within 0x1333 of y the direction +0x120 aims at it
+0x0202ecb8 Missile_StateFly  # vtable slot 0x34: scale grows to 2.0, trail at frame 2, FollowGround, vfunc 0x3C (advance), wall check, bounds
+0x0202eec4 Missile_CheckWallHit  # (this, oldPos, newPos): collider +0x88/+0x94; flag +0x139: world sweep, on hit moves there, state Explode
+0x0202f214 Obj11B_InitParticle  # vtable slot 0x34 (index): particle at the object position +- 0x29 * sin/cos(yaw); +0xA4[i] = 0x19A, +0xB4[i] = 15
+0x0202f2a0 Obj11B_UpdateParticle  # vtable slot 0x38 (index): velocity * 0xF85, +0xA4[i] capped by +0xD8, released when +0xB4[i] == 1
+0x0202f534 OilSlick_CollectGroundPolys  # world query (callback 0x0205DB1C) around the position into +0x104 (10 entries); probably decal ground
+0x0202f844 TouchTrigger_Init  # +0xA4 interface (base vtable 0x02097528) slot 1: +0x4C/+0x4E = -1, +0x50 = 0, +4 = Texture_Find(0x3DF99785)
+0x0202f87c TouchTrigger_Update  # base vtable 0x02097528 slot 2: empty
+0x0202f880 TouchTrigger_Dtor  # restores vtable 0x02097528; unless +0x50, unlinks the collider at +8 from list 0x027E0BE4
+0x0202f8ac TouchTrigger_OnRacerHit  # base vtable 0x02097528 slot 0: empty (overridden by the X_OnRacerHit methods)
+# thunks and address-taken handlers (tools/classnames.py)
+0x02021be8 thunk_Obj094_Draw
+0x02021c20 thunk_Obj094_Draw_2
+0x02028ba4 BubbleTrap_State4
+#

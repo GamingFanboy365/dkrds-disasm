@@ -23,7 +23,7 @@ ov00_func_020f4d04: @ 0x020f4d04
 	adds r1, r5, #0
 	adds r1, #0x6c
 	add r2, sp, #0x38
-	bl func_01ffc83c
+	bl DLCache_Begin
 	movs r0, #0x97
 	lsls r0, r0, #2
 	ldr r0, [r5, r0]
@@ -51,7 +51,7 @@ ov00_func_020f4d04: @ 0x020f4d04
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x38
-	bl func_01ffc8fc
+	bl DLCache_End
 .Lov00_020f4d70:
 	add r0, sp, #0x38
 	bl GeomBuffer_BeginDL
@@ -67,7 +67,7 @@ ov00_func_020f4d04: @ 0x020f4d04
 	bl GeomBuffer_EndDL
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 .Lov00_020f4d96:
 	add sp, #0x1fc
 	add sp, #0x20
@@ -517,7 +517,7 @@ Obj058_Draw: @ 0x020f50c0
 	adds r1, r5, #0
 	adds r1, #0x6c
 	add r2, sp, #0x5c
-	bl func_01ffc83c
+	bl DLCache_Begin
 	movs r0, #0x27
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
@@ -544,7 +544,7 @@ Obj058_Draw: @ 0x020f50c0
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
 	add r1, sp, #0x5c
-	bl func_01ffc8fc
+	bl DLCache_End
 .Lov00_020f5146:
 	add r0, sp, #0x5c
 	bl GeomBuffer_BeginDL
@@ -570,12 +570,12 @@ Obj058_Draw: @ 0x020f50c0
 	adds r0, r4, #0
 	add r1, sp, #0x5c
 	adds r2, #0x20
-	blx func_01ffce70
+	blx Billboard3D_Draw
 	add r0, sp, #0x5c
 	bl GeomBuffer_EndDL
 	movs r0, #0x6c
 	ldrsh r0, [r5, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 .Lov00_020f518c:
 	add sp, #0x1fc
 	add sp, #0x44
@@ -1186,7 +1186,7 @@ Obj03F_Dtor: @ 0x020f55f4
 	bl func_020176a0
 .Lov00_020f5612:
 	adds r0, r4, #0
-	bl Collectible_DtorBase
+	bl ShakeProp_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 ov00_data_020f561c: @ 0x020f561c
@@ -1212,7 +1212,7 @@ Obj03F_DeletingDtor: @ 0x020f5624
 	bl func_020176a0
 .Lov00_020f5642:
 	adds r0, r4, #0
-	bl Collectible_DtorBase
+	bl ShakeProp_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -1227,7 +1227,7 @@ ov00_data_020f5658: @ 0x020f5658
 Obj03F_Init: @ 0x020f565c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl Collectible_Init
+	bl ShakeProp_Init
 	movs r0, #0xc7
 	lsls r0, r0, #2
 	movs r2, #0
@@ -1469,7 +1469,7 @@ Obj03F_Callback1: @ 0x020f5804
 	ldr r2, [r2, #0x48]
 	blx r2
 	adds r0, r4, #0
-	bl func_02033b00
+	bl ShakeProp_SpawnShakeEffect
 .Lov00_020f5842:
 	ldr r1, ov00_data_020f58a8 @ =0x000002aa
 	ldrh r0, [r4, r1]
@@ -1576,7 +1576,7 @@ ov00_func_020f58b4: @ 0x020f58b4
 	add r2, sp, #0
 	ldr r1, [r1]
 	adds r1, #0x28
-	blx func_01ff9430
+	blx World_IsLineClear
 	adds r7, r0, #0
 .Lov00_020f5916:
 	adds r0, r5, #0
@@ -1738,8 +1738,8 @@ ov00_func_020f5a30: @ 0x020f5a30
 ov00_data_020f5a38: @ 0x020f5a38
 	.word ov00_func_020f59d4
 
-	thumb_func_start ov00_func_020f5a3c
-ov00_func_020f5a3c: @ 0x020f5a3c
+	thumb_func_start thunk_ShakeProp_Draw_2
+thunk_ShakeProp_Draw_2: @ 0x020f5a3c
 	push {r2}
 	ldr r2, ov00_data_020f5a50 @ =0xffffffb8
 	adds r0, r2, r0
@@ -1753,7 +1753,7 @@ ov00_func_020f5a3c: @ 0x020f5a3c
 ov00_data_020f5a50: @ 0x020f5a50
 	.word 0xffffffb8
 ov00_data_020f5a54: @ 0x020f5a54
-	.word func_02033a04
+	.word ShakeProp_Draw
 
 	thumb_func_start Obj0FA_Init
 Obj0FA_Init: @ 0x020f5a58
@@ -1811,7 +1811,7 @@ ov00_func_020f5aac: @ 0x020f5aac
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
 	ldr r3, [r4, #8]
-	bl func_02039a60
+	bl Racer_Teleport
 	b .Lov00_020f5ae8
 .Lov00_020f5ac6:
 	ldr r1, [r4]
@@ -1820,14 +1820,14 @@ ov00_func_020f5aac: @ 0x020f5aac
 	str r1, [r5, #0x24]
 	ldr r1, [r4, #8]
 	str r1, [r5, #0x28]
-	bl func_020399d0
+	bl Racer_SnapCollidersToPosition
 	ldr r0, ov00_data_020f5b2c @ =0x027e0bf0
 	ldr r0, [r0]
 	bl func_020077e4
 	cmp r0, r5
 	bne .Lov00_020f5ae8
 	adds r0, r5, #0
-	bl func_0203aec0
+	bl Racer_ResetCamera
 .Lov00_020f5ae8:
 	movs r1, #0x59
 	ldr r0, [r4, #0x1c]
@@ -1908,7 +1908,7 @@ Obj0FA_VfuncCC: @ 0x020f5b34
 	ldr r1, [r4, r2]
 	cmp r1, #0
 	beq .Lov00_020f5b84
-	bl func_020343e0
+	bl Racer_StartBoost
 .Lov00_020f5b84:
 	ldr r2, ov00_data_020f5de8 @ =0x00001060
 	adds r0, r2, #0
@@ -1954,7 +1954,7 @@ Obj0FA_VfuncCC: @ 0x020f5b34
 	adds r0, r4, r2
 	adds r1, r4, r1
 	movs r2, #4
-	blx func_01ffbf00
+	blx VEC_ShiftLeft
 .Lov00_020f5bde:
 	ldr r0, ov00_data_020f5dec @ =0x00001094
 	ldrb r1, [r4, r0]
@@ -2058,11 +2058,11 @@ Obj0FA_VfuncCC: @ 0x020f5b34
 	str r1, [r4, r0]
 .Lov00_020f5ca2:
 	adds r0, r4, #0
-	bl func_02038d78
+	bl Racer_UpdateTrackLaunchers
 	adds r0, r4, #0
-	bl func_02038d48
+	bl Racer_UpdateTrack12Segment11
 	adds r0, r4, #0
-	bl func_02039300
+	bl Racer_ProcessHitFlags
 	movs r0, #0xa2
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
@@ -2072,19 +2072,19 @@ Obj0FA_VfuncCC: @ 0x020f5b34
 	str r1, [r4, r0]
 .Lov00_020f5cc2:
 	adds r0, r4, #0
-	bl func_020396ec
+	bl Racer_UpdateSquash
 	adds r0, r4, #0
-	bl func_020374d8
+	bl Racer_UpdateMagnet
 	adds r0, r4, #0
 	ldr r1, [r0]
 	ldr r1, [r1, #0x64]
 	blx r1
 	adds r0, r4, #0
-	bl func_02038bf0
+	bl Racer_UpdateFloatUp
 	adds r0, r4, #0
-	bl func_020391e8
+	bl Racer_UpdateBoost
 	adds r0, r4, #0
-	bl func_02039018
+	bl Racer_UpdateDragObjectEffect
 	movs r1, #6
 	lsls r1, r1, #6
 	ldr r0, [r4, r1]
@@ -2128,7 +2128,7 @@ Obj0FA_VfuncCC: @ 0x020f5b34
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	add r1, sp, #4
-	bl func_020345e4
+	bl VEC_ShiftRight4
 	ldr r2, ov00_data_020f5df8 @ =0x00001098
 	add r1, sp, #4
 	adds r0, r4, r2
@@ -2185,7 +2185,7 @@ Obj0FA_VfuncCC: @ 0x020f5b34
 	adds r3, #0x20
 	blx Mtx_FromSRT
 	adds r0, r4, #0
-	bl func_020367d4
+	bl Racer_UpdateShield
 	adds r0, r4, #0
 	ldr r1, [r0]
 	adds r1, #0xc8
@@ -2852,7 +2852,7 @@ ov00_data_020f6258: @ 0x020f6258
 Obj0FA_Dtor: @ 0x020f625c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202a064
+	bl Obj0F7_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -2860,7 +2860,7 @@ Obj0FA_Dtor: @ 0x020f625c
 Obj0FA_DeletingDtor: @ 0x020f6268
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0202a064
+	bl Obj0F7_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -2940,7 +2940,7 @@ ov00_func_020f62ec: @ 0x020f62ec
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
 	ldr r3, [r4, #8]
-	bl func_02039a60
+	bl Racer_Teleport
 	b .Lov00_020f6328
 .Lov00_020f6306:
 	ldr r1, [r4]
@@ -2949,14 +2949,14 @@ ov00_func_020f62ec: @ 0x020f62ec
 	str r1, [r5, #0x24]
 	ldr r1, [r4, #8]
 	str r1, [r5, #0x28]
-	bl func_020399d0
+	bl Racer_SnapCollidersToPosition
 	ldr r0, ov00_data_020f636c @ =0x027e0bf0
 	ldr r0, [r0]
 	bl func_020077e4
 	cmp r0, r5
 	bne .Lov00_020f6328
 	adds r0, r5, #0
-	bl func_0203aec0
+	bl Racer_ResetCamera
 .Lov00_020f6328:
 	movs r1, #0x59
 	ldr r0, [r4, #0x1c]
@@ -3038,7 +3038,7 @@ Obj0FC_VfuncCC: @ 0x020f6374
 	ldr r1, [r4, r2]
 	cmp r1, #0
 	beq .Lov00_020f63c6
-	bl func_020343e0
+	bl Racer_StartBoost
 .Lov00_020f63c6:
 	ldr r2, ov00_data_020f663c @ =0x00000d54
 	adds r0, r2, #0
@@ -3084,7 +3084,7 @@ Obj0FC_VfuncCC: @ 0x020f6374
 	adds r0, r4, r2
 	adds r1, r4, r1
 	movs r2, #4
-	blx func_01ffbf00
+	blx VEC_ShiftLeft
 .Lov00_020f6420:
 	ldr r0, ov00_data_020f6640 @ =0x00000d88
 	ldrb r1, [r4, r0]
@@ -3197,13 +3197,13 @@ Obj0FC_VfuncCC: @ 0x020f6374
 	str r1, [r4, r0]
 .Lov00_020f64f6:
 	adds r0, r4, #0
-	bl func_02032400
+	bl Obj0F9_UpdateYawSpin
 	adds r0, r4, #0
-	bl func_02038d78
+	bl Racer_UpdateTrackLaunchers
 	adds r0, r4, #0
-	bl func_02038d48
+	bl Racer_UpdateTrack12Segment11
 	adds r0, r4, #0
-	bl func_02039300
+	bl Racer_ProcessHitFlags
 	movs r0, #0xa2
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
@@ -3213,17 +3213,17 @@ Obj0FC_VfuncCC: @ 0x020f6374
 	str r1, [r4, r0]
 .Lov00_020f651c:
 	adds r0, r4, #0
-	bl func_020396ec
+	bl Racer_UpdateSquash
 	adds r0, r4, #0
-	bl func_020374d8
+	bl Racer_UpdateMagnet
 	adds r0, r4, #0
 	ldr r1, [r0]
 	ldr r1, [r1, #0x64]
 	blx r1
 	adds r0, r4, #0
-	bl func_02038bf0
+	bl Racer_UpdateFloatUp
 	adds r0, r4, #0
-	bl func_020391e8
+	bl Racer_UpdateBoost
 	movs r1, #6
 	lsls r1, r1, #6
 	ldr r0, [r4, r1]
@@ -3267,7 +3267,7 @@ Obj0FC_VfuncCC: @ 0x020f6374
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	add r1, sp, #4
-	bl func_020345e4
+	bl VEC_ShiftRight4
 	ldr r2, ov00_data_020f664c @ =0x00000d8c
 	add r1, sp, #4
 	adds r0, r4, r2
@@ -3326,7 +3326,7 @@ Obj0FC_VfuncCC: @ 0x020f6374
 	adds r3, #0x20
 	blx Mtx_FromSRT
 	adds r0, r4, #0
-	bl func_020367d4
+	bl Racer_UpdateShield
 	adds r0, r4, #0
 	ldr r1, [r0]
 	adds r1, #0xc8
@@ -3989,7 +3989,7 @@ ov00_data_020f6aac: @ 0x020f6aac
 Obj0FC_Dtor: @ 0x020f6ab0
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02030c38
+	bl Obj0F9_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
@@ -3997,7 +3997,7 @@ Obj0FC_Dtor: @ 0x020f6ab0
 Obj0FC_DeletingDtor: @ 0x020f6abc
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_02030c38
+	bl Obj0F9_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -4077,7 +4077,7 @@ ov00_func_020f6b40: @ 0x020f6b40
 	ldr r1, [r4]
 	ldr r2, [r4, #4]
 	ldr r3, [r4, #8]
-	bl func_02039a60
+	bl Racer_Teleport
 	b .Lov00_020f6b7c
 .Lov00_020f6b5a:
 	ldr r1, [r4]
@@ -4086,14 +4086,14 @@ ov00_func_020f6b40: @ 0x020f6b40
 	str r1, [r5, #0x24]
 	ldr r1, [r4, #8]
 	str r1, [r5, #0x28]
-	bl func_020399d0
+	bl Racer_SnapCollidersToPosition
 	ldr r0, ov00_data_020f6bc0 @ =0x027e0bf0
 	ldr r0, [r0]
 	bl func_020077e4
 	cmp r0, r5
 	bne .Lov00_020f6b7c
 	adds r0, r5, #0
-	bl func_0203aec0
+	bl Racer_ResetCamera
 .Lov00_020f6b7c:
 	movs r1, #0x59
 	ldr r0, [r4, #0x1c]
@@ -4175,7 +4175,7 @@ Obj0FB_VfuncCC: @ 0x020f6bc8
 	ldr r1, [r4, r2]
 	cmp r1, #0
 	beq .Lov00_020f6c1a
-	bl func_020343e0
+	bl Racer_StartBoost
 .Lov00_020f6c1a:
 	ldr r2, ov00_data_020f6e74 @ =0x00000904
 	adds r0, r2, #0
@@ -4221,7 +4221,7 @@ Obj0FB_VfuncCC: @ 0x020f6bc8
 	adds r0, r4, r2
 	adds r1, r4, r1
 	movs r2, #4
-	blx func_01ffbf00
+	blx VEC_ShiftLeft
 .Lov00_020f6c74:
 	ldr r0, ov00_data_020f6e78 @ =0x00000938
 	ldrb r1, [r4, r0]
@@ -4322,11 +4322,11 @@ Obj0FB_VfuncCC: @ 0x020f6bc8
 	str r1, [r4, r0]
 .Lov00_020f6d32:
 	adds r0, r4, #0
-	bl func_02038d78
+	bl Racer_UpdateTrackLaunchers
 	adds r0, r4, #0
-	bl func_02038d48
+	bl Racer_UpdateTrack12Segment11
 	adds r0, r4, #0
-	bl func_02039300
+	bl Racer_ProcessHitFlags
 	movs r0, #0xa2
 	lsls r0, r0, #2
 	ldr r1, [r4, r0]
@@ -4336,17 +4336,17 @@ Obj0FB_VfuncCC: @ 0x020f6bc8
 	str r1, [r4, r0]
 .Lov00_020f6d52:
 	adds r0, r4, #0
-	bl func_020396ec
+	bl Racer_UpdateSquash
 	adds r0, r4, #0
-	bl func_020374d8
+	bl Racer_UpdateMagnet
 	adds r0, r4, #0
 	ldr r1, [r0]
 	ldr r1, [r1, #0x64]
 	blx r1
 	adds r0, r4, #0
-	bl func_02038bf0
+	bl Racer_UpdateFloatUp
 	adds r0, r4, #0
-	bl func_020391e8
+	bl Racer_UpdateBoost
 	movs r1, #6
 	lsls r1, r1, #6
 	ldr r0, [r4, r1]
@@ -4390,7 +4390,7 @@ Obj0FB_VfuncCC: @ 0x020f6bc8
 	lsls r0, r0, #2
 	adds r0, r4, r0
 	add r1, sp, #4
-	bl func_020345e4
+	bl VEC_ShiftRight4
 	ldr r2, ov00_data_020f6e84 @ =0x0000093c
 	add r1, sp, #4
 	adds r0, r4, r2
@@ -4449,7 +4449,7 @@ Obj0FB_VfuncCC: @ 0x020f6bc8
 	adds r3, #0x20
 	blx Mtx_FromSRT
 	adds r0, r4, #0
-	bl func_020367d4
+	bl Racer_UpdateShield
 	adds r0, r4, #0
 	ldr r1, [r0]
 	adds r1, #0xc8
@@ -6541,7 +6541,7 @@ ov00_func_020f7e68: @ 0x020f7e68
 .Lov00_020f7e7c:
 	ldr r1, [sp]
 	adds r0, r5, #0
-	blx func_01ffbd20
+	blx VEC_DistanceSqXZ
 	cmp r0, r7
 	bge .Lov00_020f7e8c
 	movs r0, #1
@@ -6631,7 +6631,7 @@ ov00_func_020f7e9c: @ 0x020f7e9c
 .Lov00_020f7f28:
 	adds r0, r7, #0
 	adds r1, r5, #0
-	blx func_01ffbd20
+	blx VEC_DistanceSqXZ
 	movs r1, #1
 	lsls r1, r1, #0xc
 	cmp r0, r1
@@ -7922,7 +7922,7 @@ ov00_data_020f8684: @ 0x020f8684
 	adds r0, r4, #0
 	adds r1, r7, #0
 	adds r2, r4, r2
-	blx func_01ff9a6c
+	blx Segment_GetFaceOccupancyMask
 	str r0, [r5]
 	ldr r1, [sp, #0x54]
 	adds3 r6, r6, 1

@@ -385,7 +385,7 @@ Obj158_Init: @ 0x020ee5ac
 	ldr r2, ov03_data_020ee630 @ =0x0205db28
 	adds r0, #0xb8
 	movs r1, #1
-	blx func_01ff9dc0
+	blx CollisionResult_Init
 	adds r0, r4, #0
 	bl ov03_func_020ee63c
 	ldr r1, ov03_data_020ee634 @ =0x00001199
@@ -660,7 +660,7 @@ Obj158_State2: @ 0x020ee78c
 	ldr r2, ov03_data_020ee8e4 @ =0x0205db58
 	add r0, sp, #0x28
 	movs r1, #1
-	blx func_01ff9dc0
+	blx CollisionResult_Init
 	adds r0, r4, #0
 	adds r0, #0xb8
 	str r0, [sp]
@@ -670,7 +670,7 @@ Obj158_State2: @ 0x020ee78c
 	add r1, sp, #0x1c
 	ldr r0, [r0, #4]
 	add r2, sp, #0x10
-	blx func_01ff97ac
+	blx World_SweepSphereBetween
 	cmp r0, #0
 	beq .Lov03_020ee85c
 	add r0, sp, #0x10
@@ -684,7 +684,7 @@ Obj158_State2: @ 0x020ee78c
 	ldr r1, [sp, #0x34]
 	add r2, sp, #4
 	add r3, sp, #0x1c
-	blx func_01ffbbc8
+	blx VEC_MultAddFx64c
 	adds r0, r4, #0
 	adds r0, #0xac
 	blx VEC_Zero
@@ -980,7 +980,7 @@ Obj158_Draw: @ 0x020ee9ec
 	add r1, sp, #0x34
 	adds r2, #0x20
 	str r0, [sp, #0xc]
-	blx func_01ffce70
+	blx Billboard3D_Draw
 	cmp r6, #0
 	beq .Lov03_020eeaa2
 	adds r0, r5, #0
@@ -1355,7 +1355,7 @@ Obj15A_State1: @ 0x020eecf0
 	movs r0, #0x45
 	lsls r0, r0, #2
 	adds r0, r5, r0
-	blx func_01ffbd78
+	blx VEC_MagSq
 	cmp r0, #0xa4
 	bge .Lov03_020eed8a
 	movs r0, #0x43
@@ -1545,7 +1545,7 @@ Obj15A_Dtor: @ 0x020eeec8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xa4
-	bl func_0202f880
+	bl TouchTrigger_Dtor
 	adds r0, r4, #0
 	bl func_0200ec1c
 	adds r0, r4, #0
@@ -1556,7 +1556,7 @@ Obj15A_DeletingDtor: @ 0x020eeedc
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xa4
-	bl func_0202f880
+	bl TouchTrigger_Dtor
 	adds r0, r4, #0
 	bl func_0200ec1c
 	adds r0, r4, #0
@@ -1565,8 +1565,8 @@ Obj15A_DeletingDtor: @ 0x020eeedc
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov03_func_020eeef8
-ov03_func_020eeef8: @ 0x020eeef8
+	thumb_func_start thunk_Obj094_Draw_3
+thunk_Obj094_Draw_3: @ 0x020eeef8
 	push {r2}
 	ldr r2, ov03_data_020eef0c @ =0xffffffb8
 	adds r0, r2, r0
@@ -1580,7 +1580,7 @@ ov03_func_020eeef8: @ 0x020eeef8
 ov03_data_020eef0c: @ 0x020eef0c
 	.word 0xffffffb8
 ov03_data_020eef10: @ 0x020eef10
-	.word func_02030168
+	.word Obj094_Draw
 
 	thumb_func_start thunk_Obj094_Vfunc14_2
 thunk_Obj094_Vfunc14_2: @ 0x020eef14
@@ -1599,8 +1599,8 @@ ov03_data_020eef28: @ 0x020eef28
 ov03_data_020eef2c: @ 0x020eef2c
 	.word Obj094_Vfunc14
 
-	thumb_func_start ov03_func_020eef30
-ov03_func_020eef30: @ 0x020eef30
+	thumb_func_start thunk_Obj094_Draw_4
+thunk_Obj094_Draw_4: @ 0x020eef30
 	push {r2}
 	ldr r2, ov03_data_020eef44 @ =0xffffff5c
 	adds r0, r2, r0
@@ -1614,7 +1614,7 @@ ov03_func_020eef30: @ 0x020eef30
 ov03_data_020eef44: @ 0x020eef44
 	.word 0xffffff5c
 ov03_data_020eef48: @ 0x020eef48
-	.word func_02030168
+	.word Obj094_Draw
 
 	thumb_func_start thunk_Obj15A_Update
 thunk_Obj15A_Update: @ 0x020eef4c
@@ -1821,7 +1821,7 @@ Obj0DB_Vfunc14: @ 0x020ef090
 	orrs r3, r1
 	subs r1, r2, #4
 	str r3, [r0, r1]
-	bl func_02032c18
+	bl Obj0F9_AttachObj159
 	ldr r0, ov03_data_020ef104 @ =0x0000019a
 	movs r1, #1
 	bl func_02019bdc
@@ -3075,7 +3075,7 @@ ov03_data_020eff68: @ 0x020eff68
 	.word Obj156_Init, Obj156_Update, Obj156_Dtor, Obj156_DeletingDtor
 	.word func_0200e66c, Obj156_Callback1, func_0200e6ac, Obj094_Vfunc1C
 	.word Object_GetSegments, 0x00000000, 0x00000000, ov03_func_020ea7e4
-	.word thunk_Object_GetSegments_5, ov03_func_020ea748, func_02030200, Obj156_OnRacerHit
+	.word thunk_Object_GetSegments_5, ov03_func_020ea748, Obj094_SetupCollider, Obj156_OnRacerHit
 	.word 0x00000000, 0x00000000, thunk_Obj156_OnRacerHit, thunk_Obj156_Init
 	.word thunk_Obj156_Update, ov03_func_020ea81c, thunk_Obj156_Callback1, 0x00000000
 	.word 0x00000000
@@ -3084,7 +3084,7 @@ ov03_data_020effdc: @ 0x020effdc
 	.word Racer_Vfunc10, Obj0FD_Vfunc14, func_0200e6ac, Obj0FD_Vfunc1C
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov03_data_020f0008: @ 0x020f0008
-	.word thunk_Obj0F7_Draw_3, thunk_Object_GetSegments_5, func_0202a0a8, func_0202a370
+	.word thunk_Obj0F7_Draw_3, thunk_Object_GetSegments_5, Obj0F7_AISteerToward, Obj0F7_SetFields1F8FromD4
 	.word Obj0F7_Vfunc3C, Obj0FD_Vfunc40, Obj0FE_Vfunc44, Obj0FE_Vfunc48
 	.word Obj0F7_Vfunc4C, Obj0F7_Vfunc50, Obj0F7_Vfunc54, Obj0F7_Vfunc58
 	.word Racer_Vfunc5C, Racer_Vfunc60, Racer_Vfunc64, Obj0F7_Vfunc68
@@ -3103,7 +3103,7 @@ ov03_data_020f00e4: @ 0x020f00e4
 	.word Racer_Vfunc10, Obj0F8_Vfunc14, func_0200e6ac, Obj0FE_Vfunc1C
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov03_data_020f0110: @ 0x020f0110
-	.word thunk_Obj0FE_Draw, thunk_Object_GetSegments_5, func_0202dbe4, func_0202e210
+	.word thunk_Obj0FE_Draw, thunk_Object_GetSegments_5, Obj0F8_AISteerToward, Obj0F8_SetFields1F8FromD4
 	.word Racer_Vfunc3C, Obj0F8_Vfunc40, Obj0FE_Vfunc44, Obj0FE_Vfunc48
 	.word Obj0F8_Vfunc4C, Obj0F8_Vfunc50, Racer_Vfunc54, Obj0F8_Vfunc58
 	.word Racer_Vfunc5C, Racer_Vfunc60, Racer_Vfunc64, Obj0F8_Vfunc68
@@ -3114,13 +3114,13 @@ ov03_data_020f0110: @ 0x020f0110
 	.word Racer_VfuncAC, Racer_VfuncB0, Racer_VfuncB4, Obj0F8_VfuncB8
 	.word Obj0F8_VfuncBC, Obj0F8_VfuncC0, Obj0F8_Draw, Racer_VfuncC8
 	.word Obj0F8_VfuncCC, Obj0F8_VfuncD0, Obj0F8_VfuncD4, Obj0F8_VfuncD8
-	.word Obj0F8_VfuncDC, Obj0F8_VfuncE0, Racer_VfuncE4, Obj0F8_VfuncE8
+	.word Obj0F8_VfuncDC, Racer_VfuncE0, Racer_VfuncE4, Obj0F8_VfuncE8
 	.word Obj0F8_VfuncEC, Obj0F8_VfuncF0, Obj0FE_VfuncF4, Racer_VfuncF8
 	.word Obj0F8_VfuncFC, Obj0F8_Vfunc100, 0x00000000, 0x00000000
 	.word Obj0FF_Init, Obj0F9_Update, Obj0FF_Dtor, Obj0FF_DeletingDtor
 	.word Racer_Vfunc10, Obj0FF_Vfunc14, func_0200e6ac, Obj0FF_Vfunc1C
 	.word Object_GetSegments, 0x00000000, 0x00000000, thunk_Obj0F9_Draw_3
-	.word thunk_Object_GetSegments_5, func_02032674, func_02032bf0, Racer_Vfunc3C
+	.word thunk_Object_GetSegments_5, Obj0F9_Vfunc34, Obj0F9_Vfunc38, Racer_Vfunc3C
 	.word Obj0F9_Vfunc40, Obj0F9_Vfunc44, Obj0FE_Vfunc48, Obj0F9_Vfunc4C
 	.word Obj0F9_Vfunc50, Racer_Vfunc54, Obj0F9_Vfunc58, Racer_Vfunc5C
 	.word Obj0F9_Vfunc60, Obj0F9_Vfunc64, Obj0F9_Vfunc68, Racer_Vfunc6C
@@ -3131,7 +3131,7 @@ ov03_data_020f0110: @ 0x020f0110
 	.word Obj0F9_VfuncB0, Racer_VfuncB4, Obj0F9_VfuncB8, Obj0F9_VfuncBC
 	.word Racer_VfuncC0, Obj0F9_Draw, Obj0F9_VfuncC8, Obj0F9_VfuncCC
 	.word Obj0F9_VfuncD0, Obj0F9_VfuncD4, Racer_VfuncD8, Obj0F9_VfuncDC
-	.word Obj0F8_VfuncE0, Obj0F9_VfuncE4, Obj0F9_VfuncE8, Obj0F9_VfuncEC
+	.word Racer_VfuncE0, Obj0F9_VfuncE4, Obj0F9_VfuncE8, Obj0F9_VfuncEC
 	.word Obj0F9_VfuncF0, Obj0FF_VfuncF4, Racer_VfuncF8, Obj0F9_VfuncFC
 	.word Obj0FF_Vfunc100, Obj0FF_Vfunc104
 ov03_data_020f02f8: @ 0x020f02f8
@@ -3287,10 +3287,10 @@ ov03_data_020f0760: @ 0x020f0760
 	.word Obj15A_State1, 0x00000000, 0x00000000, 0x00000000
 	.word Obj15A_Init, Obj15A_Update, Obj15A_Dtor, Obj15A_DeletingDtor
 	.word func_0200e66c, Obj094_Vfunc14, func_0200e6ac, Obj094_Vfunc1C
-	.word Object_GetSegments, 0x00000000, 0x00000000, ov03_func_020eeef8
-	.word thunk_Object_GetSegments_5, func_02030168, func_02030200, Obj15A_Vfunc3C
+	.word Object_GetSegments, 0x00000000, 0x00000000, thunk_Obj094_Draw_3
+	.word thunk_Object_GetSegments_5, Obj094_Draw, Obj094_SetupCollider, Obj15A_Vfunc3C
 	.word 0x00000000, 0x00000000, thunk_Obj15A_Vfunc3C, thunk_Obj15A_Init
-	.word thunk_Obj15A_Update, ov03_func_020eef30, thunk_Obj094_Vfunc14_2, Obj15A_Vfunc5C
+	.word thunk_Obj15A_Update, thunk_Obj094_Draw_4, thunk_Obj094_Vfunc14_2, Obj15A_Vfunc5C
 	.word 0x00000000, 0x00000000, Obj0DB_Init, Obj0DB_Update
 	.word Obj0DB_Dtor, Obj0DB_DeletingDtor, func_0200e66c, Obj0DB_Vfunc14
 	.word func_0200e6ac, func_0200e6b0, Object_GetSegments, 0x00000000

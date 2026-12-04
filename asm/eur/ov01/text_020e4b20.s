@@ -1092,7 +1092,7 @@ ov01_func_020e5424: @ 0x020e5424
 	beq .Lov01_020e544e
 	adds r0, r5, #0
 	movs r1, #0
-	bl func_0203c36c
+	bl Racer_SetEngineSoundEnabled
 	adds r0, r5, #0
 	ldr r1, [r0]
 	adds r1, #0xd4
@@ -2045,7 +2045,7 @@ HubScene_SpawnObjects: @ 0x020e5b6c
 	ldr r0, ov01_data_020e5c4c @ =0x027e0c48
 	movs r1, #1
 	ldr r0, [r0]
-	bl func_0203c36c
+	bl Racer_SetEngineSoundEnabled
 	ldr r0, ov01_data_020e5c44 @ =0x020d3ba8
 	ldr r0, [r0, #0x2c]
 	cmp r0, #1
@@ -2083,7 +2083,7 @@ ov01_func_020e5c50: @ 0x020e5c50
 	str r1, [r0]
 	ldr r0, ov01_data_020e5ca8 @ =0x027e0c48
 	ldr r0, [r0]
-	bl func_020352f4
+	bl Racer_Destroy
 	ldr r0, ov01_data_020e5ca8 @ =0x027e0c48
 	movs r1, #0
 	str r1, [r0]
@@ -5546,7 +5546,7 @@ Obj029_Draw: @ 0x020e762c
 	ldr r0, [r0]
 	adds r1, #0x6c
 	add r2, sp, #0
-	bl func_01ffc83c
+	bl DLCache_Begin
 	adds r0, r4, #0
 	adds r0, #0x84
 	add r1, sp, #0
@@ -5554,11 +5554,11 @@ Obj029_Draw: @ 0x020e762c
 	movs r0, #0x6c
 	ldrsh r0, [r4, r0]
 	add r1, sp, #0
-	bl func_01ffc8fc
+	bl DLCache_End
 .Lov01_020e7682:
 	movs r0, #0x6c
 	ldrsh r0, [r4, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 	add sp, #0x14
 	pop {r4, r5, pc}
 	.byte 0x00, 0x00
@@ -6324,7 +6324,7 @@ ov01_func_020e7b14: @ 0x020e7b14
 	cmp r1, #0
 	beq .Lov01_020e7bee
 	adds r0, r4, #0
-	bl func_02036c90
+	bl Racer_StartAutopilotToNode
 	b .Lov01_020e7bf6
 .Lov01_020e7bee:
 	adds r0, r4, #0
@@ -6406,7 +6406,7 @@ ov01_func_020e7c64: @ 0x020e7c64
 	ldr r0, ov01_data_020e7cf0 @ =0x027e0c48
 	movs r1, #0
 	ldr r0, [r0]
-	bl func_0203c36c
+	bl Racer_SetEngineSoundEnabled
 	bl func_0201e0b4
 	movs r3, #0
 	str r3, [sp]
@@ -7149,7 +7149,7 @@ ov01_data_020e81a8: @ 0x020e81a8
 	ldr r0, ov01_data_020e82a0 @ =0x027e0c48
 	movs r1, #1
 	ldr r0, [r0]
-	bl func_0203c36c
+	bl Racer_SetEngineSoundEnabled
 	adds r0, r5, #0
 	bl Object_Destroy
 .Lov01_020e828a:
@@ -7316,7 +7316,7 @@ ov01_func_020e82a4: @ 0x020e82a4
 	strb r1, [r6, r0]
 	ldr r1, [r5]
 	adds r0, r6, #0
-	bl func_02036c90
+	bl Racer_StartAutopilotToNode
 	ldr r0, ov01_data_020e842c @ =0x027e0bf0
 	movs r1, #0x18
 	ldr r5, [r0]

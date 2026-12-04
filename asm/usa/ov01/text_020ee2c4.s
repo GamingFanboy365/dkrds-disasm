@@ -803,7 +803,7 @@ ov01_func_020ee5b8: @ 0x020ee5b8
 	ldr r0, [r4]
 	str r0, [r3]
 	adds r0, r2, #0
-	blx func_01ffbba4
+	blx VEC_IsZero
 	cmp r0, #0
 	beq .Lov01_020ee928
 	ldr r0, [r5, #0x6c]
@@ -1197,7 +1197,7 @@ ov01_func_020eea84: @ 0x020eea84
 	ldr r2, [r3, #0xc]
 	ldr r3, [r3, #0x10]
 	adds r0, r4, #0
-	bl func_02039734
+	bl Racer_Teleport
 	adds r4, #0x48
 	adds r0, r4, #0
 	movs r1, #0
@@ -1863,7 +1863,7 @@ ov01_func_020ef014: @ 0x020ef014
 	ldr r2, [r3, #0xc]
 	ldr r3, [r3, #0x10]
 	adds r0, r4, #0
-	bl func_02039734
+	bl Racer_Teleport
 	adds r4, #0x48
 	adds r0, r4, #0
 	movs r1, #0
@@ -2693,7 +2693,7 @@ ov01_func_020ef674: @ 0x020ef674
 	ldr r2, [r3, #0xc]
 	ldr r3, [r3, #0x10]
 	adds r0, r4, #0
-	bl func_02039734
+	bl Racer_Teleport
 	adds r4, #0x48
 	adds r0, r4, #0
 	movs r1, #0
@@ -4113,7 +4113,7 @@ ov01_func_020f0208: @ 0x020f0208
 	add r0, sp, #4
 	add r1, sp, #0
 	adds r3, r2, #0
-	blx func_01ffbe28
+	blx VEC_ToAngles
 	ldr r3, ov01_data_020f0364 @ =0x027e0c10
 	ldr r0, [r3, #8]
 	ldr r1, [r3, #0xc]
@@ -4873,7 +4873,7 @@ Obj04E_State3: @ 0x020f08e0
 	adds r1, r4, r2
 	add r0, sp, #0x50
 	movs r2, #0
-	blx func_01ffb6b8
+	blx Mtx_FromRotation
 	ldr r2, [r5, #0x2c]
 	ldr r1, [r5, #0x28]
 	ldr r0, [r5, #0x24]
@@ -4910,7 +4910,7 @@ Obj04E_State3: @ 0x020f08e0
 	ldr r0, [r0]
 	add r1, sp, #0x44
 	add r2, sp, #0x38
-	blx func_01ff92fc
+	blx World_ProbeGround
 	cmp r0, #0
 	bne .Lov01_020f09a0
 	movs r0, #0x81
@@ -5102,7 +5102,7 @@ Obj04B_Init: @ 0x020f0a28
 	ldr r0, [r0]
 	add r1, sp, #8
 	adds r2, #0x20
-	blx func_01ff92fc
+	blx World_ProbeGround
 	movs r2, #2
 	lsls r2, r2, #0xc
 	adds r1, r4, #0
@@ -5342,7 +5342,7 @@ Obj04B_State1: @ 0x020f0c70
 	ldr r0, [r0]
 	add r1, sp, #8
 	add r2, sp, #0x14
-	blx func_01ff92fc
+	blx World_ProbeGround
 	cmp r0, #0
 	beq .Lov01_020f0cf2
 	ldr r1, [sp, #0x18]
@@ -5368,7 +5368,7 @@ Obj04B_State1: @ 0x020f0c70
 	movs r0, #0x72
 	lsls r0, r0, #2
 	adds r0, r4, r0
-	blx func_01ffbd78
+	blx VEC_MagSq
 	cmp r0, #0x29
 	bge .Lov01_020f0cf8
 	adds r0, r4, #0
@@ -6025,7 +6025,7 @@ Obj0B3_Init: @ 0x020f10e8
 	ldr r0, [r0]
 	adds r2, r1, #0
 	ldr r0, [r0, #4]
-	blx func_01ff92fc
+	blx World_ProbeGround
 	movs r0, #3
 	ldr r1, [r5, #0x24]
 	lsls r0, r0, #0xc
@@ -6040,7 +6040,7 @@ Obj0B3_Init: @ 0x020f10e8
 	adds r2, r1, #0
 	ldr r0, [r0, #4]
 	movs r3, #0
-	blx func_01ff92fc
+	blx World_ProbeGround
 	add r0, sp, #0x2c
 	ldr r1, [sp, #0x24]
 	adds r2, r0, #0
@@ -6054,14 +6054,14 @@ Obj0B3_Init: @ 0x020f10e8
 	ldr r1, [r1]
 	add r0, sp, #0x2c
 	adds r1, r1, r4
-	blx func_01ffc118
+	blx VEC_ToVecFx16
 	adds r1, r5, #0
 	adds r1, #0x8c
 	ldr r1, [r1]
 	add r0, sp, #0x38
 	adds r1, r1, r4
 	adds r1, #0x12
-	blx func_01ffc118
+	blx VEC_ToVecFx16
 	adds r0, r5, #0
 	adds r0, #0x8c
 	ldr r1, [r0]
@@ -6824,7 +6824,7 @@ Obj073_Init: @ 0x020f1718
 	ldr r2, ov01_data_020f18f4 @ =0x0205daec
 	adds r0, r4, r0
 	movs r1, #1
-	blx func_01ff9dc0
+	blx CollisionResult_Init
 	add sp, #0x14
 	pop {r3, r4, r5, r6, pc}
 ov01_data_020f18c4: @ 0x020f18c4
@@ -7451,18 +7451,18 @@ ov01_func_020f1ccc: @ 0x020f1ccc
 	ldr r0, [r5, #0x10]
 	adds r1, r4, #0
 	add r2, sp, #0x3c
-	bl func_01ffc83c
+	bl DLCache_Begin
 	adds r0, r5, #0
 	add r1, sp, #0x3c
 	bl ModelInstance_Draw
 	movs r0, #0
 	ldrsh r0, [r4, r0]
 	add r1, sp, #0x3c
-	bl func_01ffc8fc
+	bl DLCache_End
 .Lov01_020f1d78:
 	movs r0, #0
 	ldrsh r0, [r4, r0]
-	bl func_01ffc8c4
+	bl DLCache_Queue
 	add sp, #0x1fc
 	add sp, #0x24
 	pop {r3, r4, r5, r6, r7, pc}
@@ -8189,7 +8189,7 @@ Obj073_State1: @ 0x020f227c
 	adds r2, r1, #0
 	ldr r0, [r0]
 	ldr r0, [r0, #4]
-	blx func_01ff92fc
+	blx World_ProbeGround
 	movs r1, #0x5f
 	movs r2, #0xd9
 	ldr r0, [r4, #0x24]

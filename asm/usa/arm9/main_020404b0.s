@@ -1992,7 +1992,7 @@ SceneBase_Ctor: @ 0x020412a4
 	subs r1, r2, #1
 	str r1, [r4, #0x24]
 	blx func_0204140c
-	bl func_0203c060
+	bl Racer_EmptyHook
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -5452,7 +5452,7 @@ Obj05C_Draw: @ 0x02043024
 	adds r0, r4, #0
 	add r1, sp, #0x30
 	adds r2, #0x20
-	blx func_01ffce70
+	blx Billboard3D_Draw
 	add r0, sp, #0x30
 	bl GeomBuffer_EndDL
 .L02043076:
@@ -5643,7 +5643,7 @@ func_02043150: @ 0x02043150
 func_020431bc: @ 0x020431bc
 	push {r4, lr}
 	adds r4, r0, #0
-	blx func_01ffb32c
+	blx Math_IsPowerOfTwo
 	cmp r0, #0
 	beq .L020431de
 	movs r2, #2
