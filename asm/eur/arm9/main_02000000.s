@@ -2573,9 +2573,6 @@ MpHostPage_Callback1: @ 0x02001f84
 	add r2, sp, #4
 	bl Wifi_AddFriend
 	cmp r0, #0
-
-	thumb_func_start MpHostPage_Callback1Tail
-MpHostPage_Callback1Tail: @ 0x02002000
 	bne .L0200200c
 	ldrb r0, [r5, #0x10]
 	ldr r2, [sp, #4]

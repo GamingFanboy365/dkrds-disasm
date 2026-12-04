@@ -873,6 +873,7 @@ SND_StartLfo 0x037ff7a8 thumb
 SND_InitLfoParam 0x037ff7b0 thumb
 SND_InvalidateWave 0x037ff7c4 thumb
 SND_GetLockedChannel 0x037ff818 thumb
+SND_UnlockChannel 0x037ff834 thumb
 SND_LockChannel 0x037ff858 thumb
 SND_StopUnlockedChannel 0x037ff904 thumb
 SND_FreeExChannel 0x037ff988 thumb
@@ -934,6 +935,7 @@ SND_NoteOn 0x038012a8 thumb
 SND_GetWaveDataAddress 0x0380136c thumb
 SND_ReadInstData 0x038013a0 thumb
 SND_UpdateSharedWork 0x038014a0 thumb
+SND_SetPlayerGlobalVariable 0x03801508 thumb
 SND_SetPlayerLocalVariable 0x03801520 thumb
 AlarmHandler 0x0380153c thumb
 SND_StopAlarm 0x03801558 thumb
@@ -1007,7 +1009,9 @@ SVC_GetPitchTable 0x03802900 thumb
 SVC_GetVolumeTable 0x03802904 thumb
 MATH_CountPopulation 0x03802908 thumb
 SpiPxiCallback 0x03802940 thumb
+NVRAM_AnalyzeCommand_veneer 0x0380298c thumb
 SpiCommonThread 0x03802998 thumb
+NVRAM_ExecuteProcess_veneer 0x038029e8 thumb
 SPIi_CheckEntry 0x038029f4 thumb
 OS_ReadMessage_veneer 0x03802a0c thumb
 SPIi_SetEntry 0x03802a18 thumb
@@ -1051,6 +1055,7 @@ PMi_SwitchUtilityProc 0x038039ac thumb
 PMi_DoSleep 0x03803a74 thumb
 OS_DisableIrqMask_veneer 0x03803bf0 thumb
 OS_SetIrqMask_veneer 0x03803bfc thumb
+PM_GetLEDPattern 0x03803c08 thumb
 PM_SetLEDPattern 0x03803c14 thumb
 PM_SelfBlinkProc 0x03803c2c thumb
 WvrBegin 0x03803ce0 thumb
@@ -1060,6 +1065,7 @@ WVR_Begin 0x03803d74 thumb
 MicTimerHandler 0x03803dac thumb
 MIC_TimerHandler 0x03803ef0 thumb
 MIC_ExecuteProcess 0x03803f14 thumb
+MicSetSamplingTimer 0x0380409c thumb
 MIC_AnalyzeCommand 0x0380410c thumb
 MIC_Init 0x038042fc thumb
 MIC_ExecSampling12 0x03804324 thumb

@@ -5389,9 +5389,29 @@ SND_GetLockedChannel: @ 0x037ff818
 arm7_data_037ff82c: @ 0x037ff82c
 	.word 0x0380617c
 arm7_data_037ff830: @ 0x037ff830
-	.word 0x03806180, 0x40112201, 0xd0042900, 0x680a4904
-	.word 0x600a4382, 0x49034770, 0x4382680a, 0x4770600a
-	.word 0x0380617c, 0x03806180
+	.word 0x03806180
+
+	thumb_func_start SND_UnlockChannel
+SND_UnlockChannel: @ 0x037ff834
+	movs r2, #1
+	ands r1, r2
+	cmp r1, #0
+	beq .Larm7_037ff846
+	ldr r1, arm7_data_037ff850 @ =0x0380617c
+	ldr r2, [r1]
+	bics r2, r0
+	str r2, [r1]
+	bx lr
+.Larm7_037ff846:
+	ldr r1, arm7_data_037ff854 @ =0x03806180
+	ldr r2, [r1]
+	bics r2, r0
+	str r2, [r1]
+	bx lr
+arm7_data_037ff850: @ 0x037ff850
+	.word 0x0380617c
+arm7_data_037ff854: @ 0x037ff854
+	.word 0x03806180
 
 	thumb_func_start SND_LockChannel
 SND_LockChannel: @ 0x037ff858
@@ -5751,16 +5771,51 @@ SND_UpdateExChannelEnvelope: @ 0x037ffab4
 	asrs r1, r1, #0x10
 	add r1, pc
 	bx r1
-	.word 0x00230009, 0x0043004b, 0x424a6901, 0x434a7f01
-	.word 0x42491211, 0x69016101, 0xd1162900, 0x70812101
-	.word 0x7f41e013, 0x490a004a, 0x01cb5e89, 0x8bc16902
-	.word 0x61011a51, 0x42996901, 0x6103dc07, 0x70812102
-	.word 0x6902e003, 0x1a518c01
-	.byte 0x01, 0x61
+	.short 0x0009 @ case 0 -> .Larm7_037ffad4
+	.short 0x0023 @ case 1 -> .Larm7_037ffaee
+	.short 0x004b @ case 2 -> .Larm7_037ffb16
+	.short 0x0043 @ case 3 -> .Larm7_037ffb0e
+.Larm7_037ffad4:
+	ldr r1, [r0, #0x10]
+	rsbs r2, r1, #0
+	ldrb r1, [r0, #0x1c]
+	muls r2, r1, r2
+	asrs r1, r2, #8
+	rsbs r1, r1, #0
+	str r1, [r0, #0x10]
+	ldr r1, [r0, #0x10]
+	cmp r1, #0
+	bne .Larm7_037ffb16
+	movs r1, #1
+	strb r1, [r0, #2]
+	b .Larm7_037ffb16
+.Larm7_037ffaee:
+	ldrb r1, [r0, #0x1d]
+	lsls r2, r1, #1
+	ldr r1, arm7_data_037ffb1c @ =0x038053cc
+	ldrsh r1, [r1, r2]
+	lsls r3, r1, #7
+	ldr r2, [r0, #0x10]
+	ldrh r1, [r0, #0x1e]
+	subs r1, r2, r1
+	str r1, [r0, #0x10]
+	ldr r1, [r0, #0x10]
+	cmp r1, r3
+	bgt .Larm7_037ffb16
+	str r3, [r0, #0x10]
+	movs r1, #2
+	strb r1, [r0, #2]
+	b .Larm7_037ffb16
+.Larm7_037ffb0e:
+	ldr r2, [r0, #0x10]
+	ldrh r1, [r0, #0x20]
+	subs r1, r2, r1
+	str r1, [r0, #0x10]
 .Larm7_037ffb16:
 	ldr r0, [r0, #0x10]
 	asrs r0, r0, #7
 	bx lr
+arm7_data_037ffb1c: @ 0x037ffb1c
 	.word arm7_data_038053cc
 
 	thumb_func_start SND_StartExChannelNoise
@@ -6367,11 +6422,40 @@ SetTrackMute: @ 0x037fff68
 	asrs r2, r2, #0x10
 	add r2, pc
 	bx r2
-	.byte 0x09, 0x00
-	.word 0x001d0013, 0x7821002f, 0x43812004, 0xe0177021
-	.word 0x20047821, 0x70214301, 0x7823e012, 0x43132204
-	.word 0x22007023, 0xf00043d2, 0xe009fdaf, 0x22047823
-	.word 0x70234313, 0xf000227f, 0x1c20fda7, 0xfd92f000
+	.short 0x0009 @ case 0 -> .Larm7_037fff86
+	.short 0x0013 @ case 1 -> .Larm7_037fff90
+	.short 0x001d @ case 2 -> .Larm7_037fff9a
+	.short 0x002f @ case 3 -> .Larm7_037fffac
+.Larm7_037fff86:
+	ldrb r1, [r4]
+	movs r0, #4
+	bics r1, r0
+	strb r1, [r4]
+	b .Larm7_037fffc0
+.Larm7_037fff90:
+	ldrb r1, [r4]
+	movs r0, #4
+	orrs r1, r0
+	strb r1, [r4]
+	b .Larm7_037fffc0
+.Larm7_037fff9a:
+	ldrb r3, [r4]
+	movs r2, #4
+	orrs r3, r2
+	strb r3, [r4]
+	movs r2, #0
+	mvns r2, r2
+	bl ReleaseTrackChannelAll
+	b .Larm7_037fffc0
+.Larm7_037fffac:
+	ldrb r3, [r4]
+	movs r2, #4
+	orrs r3, r2
+	strb r3, [r4]
+	movs r2, #0x7f
+	bl ReleaseTrackChannelAll
+	adds r0, r4, #0
+	bl FreeTrackChannelAll
 .Larm7_037fffc0:
 	pop {r4}
 	pop {r3}

@@ -2104,3 +2104,7 @@
 0x021095bc gpiSendUserInfo
 0x02110a58 NNThink
 0x021386e4 DWCi_InitTransport
+# propagated from usa ov05 by fingerprint
+0x021157b4 AOSS_ReadLittleEndian
+0x0211a98c SendFrameBroadcast
+0x0211b2c4 atermset_APC_GetState

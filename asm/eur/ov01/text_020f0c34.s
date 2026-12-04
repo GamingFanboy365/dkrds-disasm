@@ -7000,7 +7000,7 @@ ov01_data_020f438c: @ 0x020f438c
 ov01_data_020f4390: @ 0x020f4390
 	.word 0x3df99785
 ov01_data_020f4394: @ 0x020f4394
-	.word 0x0205eea8
+	.word Collision_FilterRequire400Unused
 
 	thumb_func_start Taj_Vfunc44
 Taj_Vfunc44: @ 0x020f4398

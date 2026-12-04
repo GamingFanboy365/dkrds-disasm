@@ -2493,15 +2493,70 @@ scavenger: @ 0x02061abc
 	asrs r0, r0, #0x10
 	add r0, pc
 	bx r0
-	.byte 0x09, 0x00
-	.word 0x0055003d, 0x9802008f, 0xd0042800, 0x48662102
-	.word 0x98046001, 0xf7ff9002, 0x2800fcf3, 0xa815d005
-	.word 0xf7ff9905, 0x2800fc93, 0xf000d104, 0x2003f8d3
-	.word 0xe02b9000, 0x90009806, 0xa815e028, 0xf7ff9907
-	.word 0x2800fc85, 0x9815d122, 0xd21f283c, 0x90002002
-	.word 0xa815e01c, 0xf7ff2102, 0x2800fc79, 0x9808d002
-	.word 0xe0139000, 0x283c9815, 0x2003d210, 0xfd9af002
-	.word 0x90009809, 0x9015980a, 0xe0079001
+	.short 0x0009 @ case 0 -> .L02061b96
+	.short 0x003d @ case 1 -> .L02061bca
+	.short 0x0055 @ case 2 -> .L02061be2
+	.short 0x008f @ case 3 -> .L02061c1c
+.L02061b96:
+	ldr r0, [sp, #8]
+	cmp r0, #0
+	beq .L02061ba6
+	movs r1, #2
+	ldr r0, data_02061d38 @ =0x020d30f4
+	str r1, [r0]
+	ldr r0, [sp, #0x10]
+	str r0, [sp, #8]
+.L02061ba6:
+	bl dhcp_discover_server
+	cmp r0, #0
+	beq .L02061bba
+	add r0, sp, #0x54
+	ldr r1, [sp, #0x14]
+	bl dhcp_request_server
+	cmp r0, #0
+	bne .L02061bc4
+.L02061bba:
+	bl set_fixed_ip
+	movs r0, #3
+	str r0, [sp]
+	b .L02061c1c
+.L02061bc4:
+	ldr r0, [sp, #0x18]
+	str r0, [sp]
+	b .L02061c1c
+.L02061bca:
+	add r0, sp, #0x54
+	ldr r1, [sp, #0x1c]
+	bl dhcp_request_server
+	cmp r0, #0
+	bne .L02061c1c
+	ldr r0, [sp, #0x54]
+	cmp r0, #0x3c
+	bhs .L02061c1c
+	movs r0, #2
+	str r0, [sp]
+	b .L02061c1c
+.L02061be2:
+	add r0, sp, #0x54
+	movs r1, #2
+	bl dhcp_request_server
+	cmp r0, #0
+	beq .L02061bf4
+	ldr r0, [sp, #0x20]
+	str r0, [sp]
+	b .L02061c1c
+.L02061bf4:
+	ldr r0, [sp, #0x54]
+	cmp r0, #0x3c
+	bhs .L02061c1c
+	movs r0, #3
+	bl reset_network_vars
+	ldr r0, [sp, #0x24]
+	str r0, [sp]
+	ldr r0, [sp, #0x28]
+	str r0, [sp, #0x54]
+	str r0, [sp, #4]
+	b .L02061c1c
 .L02061c0c:
 	ldr r0, [sp, #0x2c]
 	bl reset_network_vars
@@ -3702,8 +3757,21 @@ CPS_TcpListen: @ 0x02062494
 	bx r3
 	.byte 0xc0, 0x46
 data_020624c0: @ 0x020624c0
-	.word 0x020d8608, 0x68494903, 0x680931a4, 0xd0002900
-	.word 0x47706388, 0x020d8608
+	.word 0x020d8608
+
+	thumb_func_start CPS_SocSetUdpCallback
+CPS_SocSetUdpCallback: @ 0x020624c4
+	ldr r1, data_020624d4 @ =0x020d8608
+	ldr r1, [r1, #4]
+	adds r1, #0xa4
+	ldr r1, [r1]
+	cmp r1, #0
+	beq .L020624d2
+	str r0, [r1, #0x38]
+.L020624d2:
+	bx lr
+data_020624d4: @ 0x020624d4
+	.word 0x020d8608
 
 	thumb_func_start CPSi_TcpListenRaw
 CPSi_TcpListenRaw: @ 0x020624d8
@@ -3727,7 +3795,18 @@ CPSi_TcpListenRaw: @ 0x020624d8
 	pop {r3}
 	bx r3
 	.byte 0x00, 0x00
-	.word 0x68494903, 0x680931a4, 0x600130a4, 0x46c04770
+
+	thumb_func_start CPS_SocDup
+CPS_SocDup: @ 0x02062508
+	ldr r1, data_02062518 @ =0x020d8608
+	ldr r1, [r1, #4]
+	adds r1, #0xa4
+	ldr r1, [r1]
+	adds r0, #0xa4
+	str r1, [r0]
+	bx lr
+	.byte 0xc0, 0x46
+data_02062518: @ 0x02062518
 	.word 0x020d8608
 
 	thumb_func_start CPS_SocRelease
@@ -4868,26 +4947,162 @@ dt_ack: @ 0x02062ccc
 	asrs r0, r0, #0x10
 	add r0, pc
 	bx r0
-	.word 0x013d0015, 0x00230015, 0x013d003d, 0x00e10129
-	.word 0x012900e1, 0x1c319800, 0x23001c2a, 0xf9bcf000
-	.word 0x2004e099, 0x68607220, 0xd1042801, 0x60602000
-	.word 0xf0106820, 0x2d00fb73, 0xe08cd100, 0x1c406b60
-	.word 0x6be16360, 0x1a086c60, 0xd9024285, 0x27001c05
-	.word 0x2701e000, 0xd0202d00, 0xee50f79c, 0x7b309002
-	.word 0x400821f0, 0xf0262104, 0x1830ec50, 0x6c616c22
-	.word 0x1c2a1851, 0xef4ef011, 0x19406c60, 0x6a606460
-	.word 0x62601940, 0xf79c9802, 0x6860ee44, 0xd1042802
-	.word 0x60602000, 0xf0106820, 0x2f00fb41, 0x2101d019
-	.word 0x40089801, 0x28009001, 0x2006d013, 0x6a607220
-	.word 0x62601c40, 0x21001c20, 0xf9d6f000, 0xd14a2d00
-	.word 0x28026860, 0x2000d147, 0x68206060, 0xfb26f010
-	.word 0x2d00e041, 0x1c20d03f, 0xf0002100, 0xe03af9cb
-	.word 0x98012101, 0x90014008, 0xd0112800, 0x1c686a61
-	.word 0x62601808, 0x21001c20, 0xf9bcf000, 0x72212100
-	.word 0x28026860, 0x6061d127, 0xf0106820, 0xe022fb07
-	.word 0xd0062d00, 0x19406a60, 0x1c206260, 0xf0002100
-	.word 0x2008f9a9, 0xe0167220, 0x72212100, 0x28026860
-	.word 0x6061d111, 0xf0106820, 0xe00cfaf1
+	.short 0x0015 @ case 0 -> .L02062d80
+	.short 0x013d @ case 1 -> .L02062ea8
+	.short 0x0015 @ case 2 -> .L02062d80
+	.short 0x0023 @ case 3 -> .L02062d8e
+	.short 0x003d @ case 4 -> .L02062da8
+	.short 0x013d @ case 5 -> .L02062ea8
+	.short 0x0129 @ case 6 -> .L02062e94
+	.short 0x00e1 @ case 7 -> .L02062e4c
+	.short 0x00e1 @ case 8 -> .L02062e4c
+	.short 0x0129 @ case 9 -> .L02062e94
+.L02062d80:
+	ldr r0, [sp]
+	adds r1, r6, #0
+	adds r2, r5, #0
+	movs r3, #0
+	bl tcp_send_rst
+	b .L02062ec2
+.L02062d8e:
+	movs r0, #4
+	strb r0, [r4, #8]
+	ldr r0, [r4, #4]
+	cmp r0, #1
+	bne .L02062da2
+	movs r0, #0
+	str r0, [r4, #4]
+	ldr r0, [r4]
+	bl OS_WakeupThreadDirect
+.L02062da2:
+	cmp r5, #0
+	bne .L02062da8
+	b .L02062ec2
+.L02062da8:
+	ldr r0, [r4, #0x34]
+	adds3 r0, r0, 1
+	str r0, [r4, #0x34]
+	ldr r1, [r4, #0x3c]
+	ldr r0, [r4, #0x44]
+	subs r0, r1, r0
+	cmp r5, r0
+	bls .L02062dbe
+	adds r5, r0, #0
+	movs r7, #0
+	b .L02062dc0
+.L02062dbe:
+	movs r7, #1
+.L02062dc0:
+	cmp r5, #0
+	beq .L02062e06
+	blx OS_DisableInterrupts
+	str r0, [sp, #8]
+	ldrb r0, [r6, #0xc]
+	movs r1, #0xf0
+	ands r0, r1
+	movs r1, #4
+	blx _s32_div_f
+	adds r0, r6, r0
+	ldr r2, [r4, #0x40]
+	ldr r1, [r4, #0x44]
+	adds r1, r2, r1
+	adds r2, r5, #0
+	blx MI_CpuCopy8
+	ldr r0, [r4, #0x44]
+	adds r0, r0, r5
+	str r0, [r4, #0x44]
+	ldr r0, [r4, #0x24]
+	adds r0, r0, r5
+	str r0, [r4, #0x24]
+	ldr r0, [sp, #8]
+	blx OS_RestoreInterrupts
+	ldr r0, [r4, #4]
+	cmp r0, #2
+	bne .L02062e06
+	movs r0, #0
+	str r0, [r4, #4]
+	ldr r0, [r4]
+	bl OS_WakeupThreadDirect
+.L02062e06:
+	cmp r7, #0
+	beq .L02062e3e
+	movs r1, #1
+	ldr r0, [sp, #4]
+	ands r0, r1
+	str r0, [sp, #4]
+	cmp r0, #0
+	beq .L02062e3e
+	movs r0, #6
+	strb r0, [r4, #8]
+	ldr r0, [r4, #0x24]
+	adds3 r0, r0, 1
+	str r0, [r4, #0x24]
+	adds r0, r4, #0
+	movs r1, #0
+	bl tcp_send_finack
+	cmp r5, #0
+	bne .L02062ec2
+	ldr r0, [r4, #4]
+	cmp r0, #2
+	bne .L02062ec2
+	movs r0, #0
+	str r0, [r4, #4]
+	ldr r0, [r4]
+	bl OS_WakeupThreadDirect
+	b .L02062ec2
+.L02062e3e:
+	cmp r5, #0
+	beq .L02062ec2
+	adds r0, r4, #0
+	movs r1, #0
+	bl tcp_send_ack
+	b .L02062ec2
+.L02062e4c:
+	movs r1, #1
+	ldr r0, [sp, #4]
+	ands r0, r1
+	str r0, [sp, #4]
+	cmp r0, #0
+	beq .L02062e7c
+	ldr r1, [r4, #0x24]
+	adds r0, r5, #1
+	adds r0, r1, r0
+	str r0, [r4, #0x24]
+	adds r0, r4, #0
+	movs r1, #0
+	bl tcp_send_ack
+	movs r1, #0
+	strb r1, [r4, #8]
+	ldr r0, [r4, #4]
+	cmp r0, #2
+	bne .L02062ec2
+	str r1, [r4, #4]
+	ldr r0, [r4]
+	bl OS_WakeupThreadDirect
+	b .L02062ec2
+.L02062e7c:
+	cmp r5, #0
+	beq .L02062e8e
+	ldr r0, [r4, #0x24]
+	adds r0, r0, r5
+	str r0, [r4, #0x24]
+	adds r0, r4, #0
+	movs r1, #0
+	bl tcp_send_ack
+.L02062e8e:
+	movs r0, #8
+	strb r0, [r4, #8]
+	b .L02062ec2
+.L02062e94:
+	movs r1, #0
+	strb r1, [r4, #8]
+	ldr r0, [r4, #4]
+	cmp r0, #2
+	bne .L02062ec2
+	str r1, [r4, #4]
+	ldr r0, [r4]
+	bl OS_WakeupThreadDirect
+	b .L02062ec2
 .L02062ea8:
 	movs r1, #1
 	ldr r0, [sp, #4]
@@ -4902,6 +5117,7 @@ dt_ack: @ 0x02062ccc
 	adds r0, r4, #0
 	movs r1, #0
 	bl tcp_send_ack
+.L02062ec2:
 	bl OS_YieldThread
 	add sp, #0xc
 	pop {r4, r5, r6, r7}

@@ -783,10 +783,38 @@ GX_SetBankForBG: @ 0x0207145c
 	asrs r1, r1, #0x10
 	add pc, r1
 	.short 0x010c @ case 0 -> .L02071594
-	.word 0x007a0094, 0x0066008e, 0x007400b2, 0x00580088
-	.word 0x00ca00be, 0x0060009c, 0x006e00ac, 0x00e20082
-	.word 0x010c010c, 0x010c010c, 0x010c010c, 0x010c010c
-	.word 0x010c010c, 0x010c010c, 0x010c010c, 0x00fe010c
+	.short 0x0094 @ case 1 -> .L0207151c
+	.short 0x007a @ case 2 -> .L02071502
+	.short 0x008e @ case 3 -> .L02071516
+	.short 0x0066 @ case 4 -> .L020714ee
+	.short 0x00b2 @ case 5 -> .L0207153a
+	.short 0x0074 @ case 6 -> .L020714fc
+	.short 0x0088 @ case 7 -> .L02071510
+	.short 0x0058 @ case 8 -> .L020714e0
+	.short 0x00be @ case 9 -> .L02071546
+	.short 0x00ca @ case 10 -> .L02071552
+	.short 0x009c @ case 11 -> .L02071524
+	.short 0x0060 @ case 12 -> .L020714e8
+	.short 0x00ac @ case 13 -> .L02071534
+	.short 0x006e @ case 14 -> .L020714f6
+	.short 0x0082 @ case 15 -> .L0207150a
+	.short 0x00e2 @ case 16 -> .L0207156a
+	.short 0x010c @ case 17 -> .L02071594
+	.short 0x010c @ case 18 -> .L02071594
+	.short 0x010c @ case 19 -> .L02071594
+	.short 0x010c @ case 20 -> .L02071594
+	.short 0x010c @ case 21 -> .L02071594
+	.short 0x010c @ case 22 -> .L02071594
+	.short 0x010c @ case 23 -> .L02071594
+	.short 0x010c @ case 24 -> .L02071594
+	.short 0x010c @ case 25 -> .L02071594
+	.short 0x010c @ case 26 -> .L02071594
+	.short 0x010c @ case 27 -> .L02071594
+	.short 0x010c @ case 28 -> .L02071594
+	.short 0x010c @ case 29 -> .L02071594
+	.short 0x010c @ case 30 -> .L02071594
+	.short 0x010c @ case 31 -> .L02071594
+	.short 0x00fe @ case 32 -> .L02071586
 .L020714c8:
 	cmp r0, #0x30
 	beq .L02071564
@@ -803,15 +831,84 @@ GX_SetBankForBG: @ 0x0207145c
 	cmp r0, #0x70
 	beq .L0207155e
 	b .L02071594
-	.word 0x2181482f, 0xe0557001, 0x2189482d, 0x482d7001
-	.word 0x70012181, 0x482ae04e, 0x70012191, 0x21894829
-	.word 0x48297001, 0x70012181, 0x4825e044, 0x70012199
-	.word 0x21914824, 0x48247001, 0x70012189, 0x21814823
-	.word 0xe0377001, 0x20814921, 0x20897008, 0x20917048
-	.word 0xe02f70c8, 0x2191481a, 0x491c7001, 0x70082081
-	.word 0x70882089, 0x4919e026, 0x70082081, 0x70c82089
-	.word 0x4915e020, 0x70082081, 0x70882089
-	.byte 0x1a, 0xe0
+.L020714e0:
+	ldr r0, data_020715a0 @ =0x04000243
+	movs r1, #0x81
+	strb r1, [r0]
+	b .L02071594
+.L020714e8:
+	ldr r0, data_020715a0 @ =0x04000243
+	movs r1, #0x89
+	strb r1, [r0]
+.L020714ee:
+	ldr r0, data_020715a4 @ =0x04000242
+	movs r1, #0x81
+	strb r1, [r0]
+	b .L02071594
+.L020714f6:
+	ldr r0, data_020715a0 @ =0x04000243
+	movs r1, #0x91
+	strb r1, [r0]
+.L020714fc:
+	ldr r0, data_020715a4 @ =0x04000242
+	movs r1, #0x89
+	strb r1, [r0]
+.L02071502:
+	ldr r0, data_020715a8 @ =0x04000241
+	movs r1, #0x81
+	strb r1, [r0]
+	b .L02071594
+.L0207150a:
+	ldr r0, data_020715a0 @ =0x04000243
+	movs r1, #0x99
+	strb r1, [r0]
+.L02071510:
+	ldr r0, data_020715a4 @ =0x04000242
+	movs r1, #0x91
+	strb r1, [r0]
+.L02071516:
+	ldr r0, data_020715a8 @ =0x04000241
+	movs r1, #0x89
+	strb r1, [r0]
+.L0207151c:
+	ldr r0, data_020715ac @ =0x04000240
+	movs r1, #0x81
+	strb r1, [r0]
+	b .L02071594
+.L02071524:
+	ldr r1, data_020715ac @ =0x04000240
+	movs r0, #0x81
+	strb r0, [r1]
+	movs r0, #0x89
+	strb r0, [r1, #1]
+	movs r0, #0x91
+	strb r0, [r1, #3]
+	b .L02071594
+.L02071534:
+	ldr r0, data_020715a0 @ =0x04000243
+	movs r1, #0x91
+	strb r1, [r0]
+.L0207153a:
+	ldr r1, data_020715ac @ =0x04000240
+	movs r0, #0x81
+	strb r0, [r1]
+	movs r0, #0x89
+	strb r0, [r1, #2]
+	b .L02071594
+.L02071546:
+	ldr r1, data_020715ac @ =0x04000240
+	movs r0, #0x81
+	strb r0, [r1]
+	movs r0, #0x89
+	strb r0, [r1, #3]
+	b .L02071594
+.L02071552:
+	ldr r1, data_020715a8 @ =0x04000241
+	movs r0, #0x81
+	strb r0, [r1]
+	movs r0, #0x89
+	strb r0, [r1, #2]
+	b .L02071594
 .L0207155e:
 	ldr r0, data_020715b0 @ =0x04000246
 	movs r1, #0x99
@@ -820,6 +917,7 @@ GX_SetBankForBG: @ 0x0207145c
 	ldr r0, data_020715b4 @ =0x04000245
 	movs r1, #0x91
 	strb r1, [r0]
+.L0207156a:
 	ldr r0, data_020715b8 @ =0x04000244
 	movs r1, #0x81
 	strb r1, [r0]
@@ -836,6 +934,7 @@ GX_SetBankForBG: @ 0x0207145c
 	ldr r0, data_020715b0 @ =0x04000246
 	movs r1, #0x89
 	strb r1, [r0]
+.L02071586:
 	ldr r0, data_020715b4 @ =0x04000245
 	movs r1, #0x81
 	strb r1, [r0]
@@ -850,7 +949,14 @@ GX_SetBankForBG: @ 0x0207145c
 	ldrh r0, [r0]
 	bx r3
 data_0207159c: @ 0x0207159c
-	.word 0x020dae48, 0x04000243, 0x04000242, 0x04000241
+	.word 0x020dae48
+data_020715a0: @ 0x020715a0
+	.word 0x04000243
+data_020715a4: @ 0x020715a4
+	.word 0x04000242
+data_020715a8: @ 0x020715a8
+	.word 0x04000241
+data_020715ac: @ 0x020715ac
 	.word 0x04000240
 data_020715b0: @ 0x020715b0
 	.word 0x04000246
@@ -2195,11 +2301,27 @@ G2_GetBG2ScrPtr: @ 0x02071e84
 	lsr r1, r0, #8
 	addls pc, pc, ip, lsl #2
 	b .L02071f00
-	.word 0xea000005, 0xea000004, 0xea000003, 0xea000002
-	.word 0xea000001, 0xea000003, 0xea000008, 0xe2820406
-	.word 0xe0800581, 0xe12fff1e, 0xe3130080, 0x11a00701
-	.word 0x12800406, 0x02820406, 0x00800581, 0xe12fff1e
-	.word 0xe3a00406, 0xe12fff1e
+	b .L02071ed4
+	b .L02071ed4
+	b .L02071ed4
+	b .L02071ed4
+	b .L02071ed4
+	b .L02071ee0
+	b .L02071ef8
+.L02071ed4:
+	add r0, r2, #0x6000000
+	add r0, r0, r1, lsl #11
+	bx lr
+.L02071ee0:
+	tst r3, #0x80
+	lslne r0, r1, #0xe
+	addne r0, r0, #0x6000000
+	addeq r0, r2, #0x6000000
+	addeq r0, r0, r1, lsl #11
+	bx lr
+.L02071ef8:
+	mov r0, #0x6000000
+	bx lr
 .L02071f00:
 	mov r0, #0
 	bx lr
@@ -2277,11 +2399,27 @@ G2_GetBG3ScrPtr: @ 0x02071f6c
 	lsr r1, r0, #8
 	addls pc, pc, ip, lsl #2
 	b .L02071fe8
-	.word 0xea000005, 0xea000004, 0xea000003, 0xea000005
-	.word 0xea000004, 0xea000003, 0xea000008, 0xe2820406
-	.word 0xe0800581, 0xe12fff1e, 0xe3130080, 0x11a00701
-	.word 0x12800406, 0x02820406, 0x00800581, 0xe12fff1e
-	.word 0xe3a00000, 0xe12fff1e
+	b .L02071fbc
+	b .L02071fbc
+	b .L02071fbc
+	b .L02071fc8
+	b .L02071fc8
+	b .L02071fc8
+	b .L02071fe0
+.L02071fbc:
+	add r0, r2, #0x6000000
+	add r0, r0, r1, lsl #11
+	bx lr
+.L02071fc8:
+	tst r3, #0x80
+	lslne r0, r1, #0xe
+	addne r0, r0, #0x6000000
+	addeq r0, r2, #0x6000000
+	addeq r0, r0, r1, lsl #11
+	bx lr
+.L02071fe0:
+	mov r0, #0
+	bx lr
 .L02071fe8:
 	mov r0, #0
 	bx lr

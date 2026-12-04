@@ -2336,15 +2336,26 @@ Collision_FilterExclude20500: @ 0x0205dab8
 	movne r0, #0
 	bx lr
 data_0205dacc: @ 0x0205dacc
-	.word 0x00020500, 0xe2100c01, 0x03a00001, 0x13a00000
-	.word 0xe12fff1e
+	.word 0x00020500
+
+	arm_func_start Collision_FilterExclude100Unused1
+Collision_FilterExclude100Unused1: @ 0x0205dad0
+	ands r0, r0, #0x100
+	moveq r0, #1
+	movne r0, #0
+	bx lr
 
 	arm_func_start Collision_FilterRequire4
 Collision_FilterRequire4: @ 0x0205dae0
 	ands r0, r0, #4
 	movne r0, #1
 	bx lr
-	.word 0xe2100b01, 0x13a00001, 0xe12fff1e
+
+	arm_func_start Collision_FilterRequire400Unused
+Collision_FilterRequire400Unused: @ 0x0205daec
+	ands r0, r0, #0x400
+	movne r0, #1
+	bx lr
 
 	arm_func_start Collision_FilterExclude20100
 Collision_FilterExclude20100: @ 0x0205daf8
@@ -2367,7 +2378,13 @@ Collision_FilterRequire400OilSlick: @ 0x0205db1c
 	ands r0, r0, #0x400
 	movne r0, #1
 	bx lr
-	.word 0xe2100c01, 0x03a00001, 0x13a00000, 0xe12fff1e
+
+	arm_func_start Collision_FilterExclude100Unused2
+Collision_FilterExclude100Unused2: @ 0x0205db28
+	ands r0, r0, #0x100
+	moveq r0, #1
+	movne r0, #0
+	bx lr
 
 	arm_func_start Collision_FilterExclude100Obj044
 Collision_FilterExclude100Obj044: @ 0x0205db38
@@ -2375,10 +2392,30 @@ Collision_FilterExclude100Obj044: @ 0x0205db38
 	moveq r0, #1
 	movne r0, #0
 	bx lr
-	.word 0xe2100c05, 0x03a00001, 0x13a00000, 0xe12fff1e
-	.word 0xe59f100c, 0xe0100001, 0x03a00001, 0x13a00000
-	.word 0xe12fff1e, 0x00040100, 0xe2100f42, 0x03a00001
-	.word 0x13a00000, 0xe12fff1e
+
+	arm_func_start Collision_FilterExclude500Unused
+Collision_FilterExclude500Unused: @ 0x0205db48
+	ands r0, r0, #0x500
+	moveq r0, #1
+	movne r0, #0
+	bx lr
+
+	arm_func_start Collision_FilterExclude40100Unused
+Collision_FilterExclude40100Unused: @ 0x0205db58
+	ldr r1, data_0205db6c @ =0x00040100
+	ands r0, r0, r1
+	moveq r0, #1
+	movne r0, #0
+	bx lr
+data_0205db6c: @ 0x0205db6c
+	.word 0x00040100
+
+	arm_func_start Collision_FilterExclude108Unused
+Collision_FilterExclude108Unused: @ 0x0205db70
+	ands r0, r0, #0x108
+	moveq r0, #1
+	movne r0, #0
+	bx lr
 
 	thumb_func_start SaveRecord_GetTypeSize
 SaveRecord_GetTypeSize: @ 0x0205db80
@@ -5469,10 +5506,24 @@ SOCLi_CreateSocketCallBack: @ 0x0205f1d4
 	asrs r1, r1, #0x10
 	add r1, pc
 	bx r1
-	.byte 0x0b, 0x00
-	.word 0x00270017, 0x000b002b, 0xf0033020, 0xf003f981
-	.word 0xe009f995, 0xf992f003, 0xf9c4f003, 0xf0034806
-	.word 0xe001f955, 0xf9bef003
+	.short 0x000b @ case 0 -> .L0205f200
+	.short 0x0017 @ case 1 -> .L0205f20c
+	.short 0x0027 @ case 2 -> .L0205f21c
+	.short 0x002b @ case 3 -> .L0205f220
+	.short 0x000b @ case 4 -> .L0205f200
+.L0205f200:
+	adds r0, #0x20
+	bl CPS_SocDup
+	bl CPS_SocUse
+	b .L0205f220
+.L0205f20c:
+	bl CPS_SocUse
+	bl CPS_SocDatagramMode
+	ldr r0, data_0205f230 @ =0x0205f701
+	bl CPS_SocSetUdpCallback
+	b .L0205f220
+.L0205f21c:
+	bl CPS_SocDatagramMode
 .L0205f220:
 	movs r0, #1
 	adds r4, #0x70
@@ -5482,6 +5533,7 @@ SOCLi_CreateSocketCallBack: @ 0x0205f1d4
 	pop {r3}
 	bx r3
 	.byte 0xc0, 0x46
+data_0205f230: @ 0x0205f230
 	.word SOCLi_UdpRecvCallback
 
 	thumb_func_start SOCL_CreateSocket

@@ -2787,11 +2787,27 @@ G2S_GetBG2ScrPtr: @ 0x02001e08
 	lsr r1, r0, #8
 	addls pc, pc, r3, lsl #2
 	b .L02001e78
-	.word 0xea000005, 0xea000004, 0xea000003, 0xea000002
-	.word 0xea000001, 0xea000003, 0xea000008, 0xe1a00581
-	.word 0xe2800662, 0xe12fff1e, 0xe2120080, 0x11a00701
-	.word 0x12800662, 0x01a00581, 0x02800662, 0xe12fff1e
-	.word 0xe3a00000, 0xe12fff1e
+	b .L02001e4c
+	b .L02001e4c
+	b .L02001e4c
+	b .L02001e4c
+	b .L02001e4c
+	b .L02001e58
+	b .L02001e70
+.L02001e4c:
+	lsl r0, r1, #0xb
+	add r0, r0, #0x6200000
+	bx lr
+.L02001e58:
+	ands r0, r2, #0x80
+	lslne r0, r1, #0xe
+	addne r0, r0, #0x6200000
+	lsleq r0, r1, #0xb
+	addeq r0, r0, #0x6200000
+	bx lr
+.L02001e70:
+	mov r0, #0
+	bx lr
 .L02001e78:
 	mov r0, #0
 	bx lr

@@ -9311,7 +9311,7 @@ data_0209a174: @ 0x0209a174
 data_0209a17c: @ 0x0209a17c
 	.word MessageBox_State3, 0x00000000, 0x00000000, 0x00000000
 data_0209a18c: @ 0x0209a18c
-	.word MessageBox_Init, MessageBox_Update, Obj0EEB_Dtor, Obj0EEB_DeletingDtor
+	.word MessageBox_Init, MessageBox_Update, UnusedMessageBox_Dtor, UnusedMessageBox_DeletingDtor
 	.word Object_Vfunc10, Object_Vfunc14, Object_Vfunc18, Object_HandleMessage
 	.word 0x00000000, 0x00000000
 data_0209a1b4: @ 0x0209a1b4

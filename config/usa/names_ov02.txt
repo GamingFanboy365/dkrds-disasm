@@ -677,3 +677,4 @@
 0x020f06ac LobbySync_SetOffsetY  # (this, y): +0x28 = y, LobbyPlayerList_SetOffsetY on the 8 entries
 0x020f118c FrontEndPage_SetBackgroundPanels  # (page, a, b, c, d): BG panels (index*0xC0 scroll), DISPCNT BGs, lobby list y 0/0x10/0x28
 0x020f13a8 FrontEndPage_IsLinkLost  # host without players (0x020D0C40 = 4), client without host or idle (= 3) -> 1
+0x020eaf48 Obj13BBase_EnterState44  # unreferenced: +0x20 = +0x194, Object_SetState(this, Vfunc44 state 0x020FFE74)

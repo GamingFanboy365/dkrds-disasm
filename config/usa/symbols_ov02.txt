@@ -185,6 +185,7 @@ Obj13BBase_Init 0x020ead80 thumb
 Obj13BBase_Update 0x020eadbc thumb
 Obj13BBase_UpdateMessageBox 0x020eae10 thumb
 Obj13BBase_SetMessageEnabled 0x020eaf24 thumb
+Obj13BBase_EnterState44 0x020eaf48 thumb
 Obj13BBase_Vfunc40 0x020eaf60 thumb
 Obj13BBase_Vfunc44 0x020eaf9c thumb
 Obj13BBase_Vfunc48 0x020eafa0 thumb

@@ -693,7 +693,7 @@ ov01_data_020e6754: @ 0x020e6754
 ov01_data_020e6758: @ 0x020e6758
 	.word ov01_data_020f6244
 ov01_data_020e675c: @ 0x020e675c
-	.word 0x0205db48
+	.word Collision_FilterExclude500Unused
 ov01_data_020e6760: @ 0x020e6760
 	.word 0x027e0bec
 ov01_data_020e6764: @ 0x020e6764

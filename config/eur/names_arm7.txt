@@ -1129,3 +1129,10 @@
 0x03802ed4 _u32_div_f_veneer
 0x038046e0 OS_ReadOwnerOfLockWord_veneer
 0x03804a14 OS_ReleaseLockID_veneer
+# propagated from usa arm7 by fingerprint
+0x037ff834 SND_UnlockChannel
+0x03801508 SND_SetPlayerGlobalVariable
+0x0380298c NVRAM_AnalyzeCommand_veneer
+0x038029e8 NVRAM_ExecuteProcess_veneer
+0x03803c08 PM_GetLEDPattern
+0x0380409c MicSetSamplingTimer

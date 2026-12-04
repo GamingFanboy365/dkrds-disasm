@@ -6852,7 +6852,7 @@ ov01_data_020f18ec: @ 0x020f18ec
 ov01_data_020f18f0: @ 0x020f18f0
 	.word 0x3df99785
 ov01_data_020f18f4: @ 0x020f18f4
-	.word 0x0205daec
+	.word Collision_FilterRequire400Unused
 
 	thumb_func_start Taj_Vfunc44
 Taj_Vfunc44: @ 0x020f18f8

@@ -5842,7 +5842,7 @@ ov01_data_020f50d8: @ 0x020f50d8
 ov01_data_020f50dc: @ 0x020f50dc
 	.word 0x0000052e
 ov01_data_020f50e0: @ 0x020f50e0
-	.word 0x0205db28
+	.word Collision_FilterExclude100Unused2
 ov01_data_020f50e4: @ 0x020f50e4
 	.word 0x027e0bc0
 ov01_data_020f50e8: @ 0x020f50e8

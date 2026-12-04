@@ -3682,13 +3682,13 @@ MessageBox_State4: @ 0x02052288
 .L0205229a:
 	pop {r4, pc}
 
-	thumb_func_start Obj0EEB_Dtor
-Obj0EEB_Dtor: @ 0x0205229c
+	thumb_func_start UnusedMessageBox_Dtor
+UnusedMessageBox_Dtor: @ 0x0205229c
 	push {r4, lr}
 	ldr r1, data_020522b4 @ =0x0209a18c
 	adds r4, r0, #0
 	str r1, [r4]
-	bl Obj0EEB_ClearItems
+	bl UnusedMessageBox_ClearItems
 	adds r0, r4, #0
 	bl MessageBox_DtorBase
 	adds r0, r4, #0
@@ -3697,13 +3697,13 @@ Obj0EEB_Dtor: @ 0x0205229c
 data_020522b4: @ 0x020522b4
 	.word data_0209a18c
 
-	thumb_func_start Obj0EEB_DeletingDtor
-Obj0EEB_DeletingDtor: @ 0x020522b8
+	thumb_func_start UnusedMessageBox_DeletingDtor
+UnusedMessageBox_DeletingDtor: @ 0x020522b8
 	push {r4, lr}
 	ldr r1, data_020522d4 @ =0x0209a18c
 	adds r4, r0, #0
 	str r1, [r4]
-	bl Obj0EEB_ClearItems
+	bl UnusedMessageBox_ClearItems
 	adds r0, r4, #0
 	bl MessageBox_DtorBase
 	adds r0, r4, #0
@@ -3713,8 +3713,8 @@ Obj0EEB_DeletingDtor: @ 0x020522b8
 data_020522d4: @ 0x020522d4
 	.word data_0209a18c
 
-	thumb_func_start Obj0EEB_PopItem
-Obj0EEB_PopItem: @ 0x020522d8
+	thumb_func_start UnusedMessageBox_PopItem
+UnusedMessageBox_PopItem: @ 0x020522d8
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r1, r5, #0
@@ -3743,8 +3743,8 @@ Obj0EEB_PopItem: @ 0x020522d8
 	strh r0, [r5]
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start Obj0EEB_ClearItems
-Obj0EEB_ClearItems: @ 0x0205230c
+	thumb_func_start UnusedMessageBox_ClearItems
+UnusedMessageBox_ClearItems: @ 0x0205230c
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xcc
@@ -3753,7 +3753,7 @@ Obj0EEB_ClearItems: @ 0x0205230c
 	beq .L02052328
 .L02052318:
 	adds r0, r4, #0
-	bl Obj0EEB_PopItem
+	bl UnusedMessageBox_PopItem
 	adds r0, r4, #0
 	adds r0, #0xcc
 	ldrh r0, [r0]

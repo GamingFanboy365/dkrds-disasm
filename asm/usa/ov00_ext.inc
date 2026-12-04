@@ -780,6 +780,16 @@
 	.thumb_set TrackCanvas_Clear, 0x0205a361
 	.thumb_set TrackCanvas_ConvertToTiles, 0x0205a391
 	.thumb_set BgScreen_Load, 0x0205a559
+	.set Collision_FilterExclude100Unused1, 0x0205dad0
+	.type Collision_FilterExclude100Unused1, %function
+	.set Collision_FilterRequire400Unused, 0x0205daec
+	.type Collision_FilterRequire400Unused, %function
+	.set Collision_FilterExclude100Unused2, 0x0205db28
+	.type Collision_FilterExclude100Unused2, %function
+	.set Collision_FilterExclude40100Unused, 0x0205db58
+	.type Collision_FilterExclude40100Unused, %function
+	.set Collision_FilterExclude108Unused, 0x0205db70
+	.type Collision_FilterExclude108Unused, %function
 	.thumb_set Player_GetCustomAssetId, 0x0205dcc5
 	.thumb_set GhostSlot_GetAssetId, 0x0205dd29
 	.set MTX_Identity43_, 0x0206eb04

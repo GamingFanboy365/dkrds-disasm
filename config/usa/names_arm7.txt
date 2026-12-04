@@ -930,7 +930,7 @@
 0x037ff390 SNDi_LockMutex  # snd_main.c
 0x037ff394 SND_SendWakeupMessage  # snd_main.c
 0x037ff3a8 SND_WaitForIntervalTimer  # snd_main.c
-# snd_exchannel.c: SND_UnlockChannel (0x037ff834) is not split from the data
+# snd_exchannel.c: SND_UnlockChannel (0x037ff834) is now split from the data
 # after SND_GetLockedChannel, which shifted the alignment by one
 0x037ff7c4 SND_InvalidateWave
 0x037ff818 SND_GetLockedChannel
@@ -1142,3 +1142,9 @@
 0x03802ed4 _u32_div_f_veneer
 0x038046e0 OS_ReadOwnerOfLockWord_veneer
 0x03804a14 OS_ReleaseLockID_veneer
+0x037ff834 SND_UnlockChannel  # snd_exchannel.c: clears mask r0 from locked-channel word 0x0380617C (flag&1) or 0x03806180
+0x03801508 SND_SetPlayerGlobalVariable  # snd_seq: shared work (0x038061A0) u16 [+0x260 + idx*2] = value; SND_CommandProc
+0x0380298c NVRAM_AnalyzeCommand_veneer  # Thumb->ARM veneer to NVRAM_AnalyzeCommand; SpiPxiCallback
+0x038029e8 NVRAM_ExecuteProcess_veneer  # Thumb->ARM veneer to NVRAM_ExecuteProcess; SpiCommonThread
+0x03803c08 PM_GetLEDPattern  # pm: returns 0x038081A8 (LED pattern written by PM_SetLEDPattern); PM_AnalyzeCommand
+0x0380409c MicSetSamplingTimer  # mic.c: span -> timer prescaler (0x0380911C+0x36, 0-3) and reload 0x10000-span>>n (+0x34); 0 if too big

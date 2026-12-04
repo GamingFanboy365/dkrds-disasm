@@ -919,22 +919,47 @@ NetSession_OnStartConnect: @ 0x0200c710
 	asrs r0, r0, #0x10
 	add pc, r0
 	.short 0x0042 @ case 0 -> .L0200c7a6
-	.word 0x00420042, 0x00420042, 0x00420042, 0x00420018
-	.byte 0x3e, 0x00
+	.short 0x0042 @ case 1 -> .L0200c7a6
+	.short 0x0042 @ case 2 -> .L0200c7a6
+	.short 0x0042 @ case 3 -> .L0200c7a6
+	.short 0x0042 @ case 4 -> .L0200c7a6
+	.short 0x0042 @ case 5 -> .L0200c7a6
+	.short 0x0042 @ case 6 -> .L0200c7a6
+	.short 0x0018 @ case 7 -> .L0200c77c
+	.short 0x0042 @ case 8 -> .L0200c7a6
+	.short 0x003e @ case 9 -> .L0200c7a2
 .L0200c776:
 	add sp, #0x18
 	cmp r1, #0x1a
 	pop {r4, pc}
-	.word 0x480c8961, 0xa80063c1, 0xfe88f7fc, 0xa9008960
-	.word 0xfe5cf7fc, 0x20004908, 0xfe58f7fc, 0xf000200d
-	.word 0xb006f911, 0xf7fcbd10
-	.byte 0xdf, 0xfd
+.L0200c77c:
+	ldrh r1, [r4, #0xa]
+	ldr r0, data_0200c7b0 @ =0x020a5920
+	str r1, [r0, #0x3c]
+	add r0, sp, #0
+	bl Net_GetLocalPlayerName
+	ldrh r0, [r4, #0xa]
+	add r1, sp, #0
+	bl Net_SetPlayerName
+	ldr r1, data_0200c7b4 @ =0x020a58d0
+	movs r0, #0
+	bl Net_SetPlayerName
+	movs r0, #0xd
+	bl NetSession_SetSubState
+	add sp, #0x18
+	pop {r4, pc}
+.L0200c7a2:
+	bl Net_Reset
 .L0200c7a6:
 	add sp, #0x18
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_0200c7ac: @ 0x0200c7ac
-	.word 0x020a5a20, 0x020a5920, 0x020a58d0
+	.word 0x020a5a20
+data_0200c7b0: @ 0x0200c7b0
+	.word 0x020a5920
+data_0200c7b4: @ 0x0200c7b4
+	.word 0x020a58d0
 
 	thumb_func_start NetSession_OnJoinStartMP
 NetSession_OnJoinStartMP: @ 0x0200c7b8

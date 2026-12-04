@@ -683,3 +683,4 @@
 0x020effd8 MpJoinEntry_Dtor
 0x020f0020 MpJoinEntry_DeletingDtor
 0x02101554 SelectCharacterModel_OnTouchMessage
+0x020edcc4 Obj13BBase_EnterState44  # unreferenced: +0x20 = +0x194, Object_SetState(this, Vfunc44 state)

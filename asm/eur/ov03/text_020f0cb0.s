@@ -410,7 +410,7 @@ ov03_data_020f0fc4: @ 0x020f0fc4
 ov03_data_020f0fc8: @ 0x020f0fc8
 	.word 0xfffff800
 ov03_data_020f0fcc: @ 0x020f0fcc
-	.word 0x0205eee4
+	.word Collision_FilterExclude100Unused2
 ov03_data_020f0fd0: @ 0x020f0fd0
 	.word 0x00001199
 ov03_data_020f0fd4: @ 0x020f0fd4
@@ -758,7 +758,7 @@ ov03_data_020f1278: @ 0x020f1278
 ov03_data_020f127c: @ 0x020f127c
 	.word 0x00000b33
 ov03_data_020f1280: @ 0x020f1280
-	.word 0x0205ef14
+	.word Collision_FilterExclude40100Unused
 ov03_data_020f1284: @ 0x020f1284
 	.word 0x027e0bbc
 ov03_data_020f1288: @ 0x020f1288

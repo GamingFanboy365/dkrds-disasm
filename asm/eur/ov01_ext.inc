@@ -568,6 +568,12 @@
 	.thumb_set Minimap_RemoveObject, 0x0205abe5
 	.thumb_set Minimap_RemoveObjectType5, 0x0205ac21
 	.thumb_set Minimap_Get, 0x0205ac41
+	.set Collision_FilterRequire400Unused, 0x0205eea8
+	.type Collision_FilterRequire400Unused, %function
+	.set Collision_FilterExclude100Unused2, 0x0205eee4
+	.type Collision_FilterExclude100Unused2, %function
+	.set Collision_FilterExclude500Unused, 0x0205ef04
+	.type Collision_FilterExclude500Unused, %function
 	.thumb_set MTX_Scale43_, 0x020702fd
 	.thumb_set MTX_RotZ43_, 0x02070385
 	.set MTX_Concat43, 0x0207072c

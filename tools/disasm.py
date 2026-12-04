@@ -337,6 +337,16 @@ class Disasm:
         # ARM: cmp rN, #k ; addls pc, pc, rN, lsl #2 ; b default ; b case0 ...
         if ins.mn in ("addls", "ldrls") and ins.ops.startswith("pc, pc, "):
             prev = self.code.get(ins.addr - 4)
+            mi = re.match(r"pc, pc, (\w+), lsl #2$", ins.ops)
+            back = 1
+            # the SDK schedules a few flag-neutral instructions between the cmp and the jump
+            while prev and mi and prev.mn != "cmp" and back < 4 \
+                    and not re.match(r"(cmp|cmn|tst|teq)|\w+s(eq|ne|cs|cc|mi|pl|vs|vc|hi|ls|ge|lt|gt|le)?$", prev.mn) \
+                    and not prev.ops.startswith(mi.group(1) + ","):
+                back += 1
+                prev = self.code.get(ins.addr - 4 * back)
+            if prev and prev.mn == "cmp" and mi and not prev.ops.startswith(mi.group(1) + ","):
+                prev = None
             if prev and prev.mn == "cmp":
                 m = re.match(r"(\w+), #(0x[0-9a-f]+|\d+)$", prev.ops)
                 if m:
@@ -387,6 +397,23 @@ class Disasm:
             add pc, r0
             .short off0, off1, ...     ; target = A + 12 + off
         """
+        if ins.mn == "bx" and re.match(r"r\d$", ins.ops):
+            # SDK variant (the table follows the bx; entries carry the Thumb bit):
+            #     adds r0, rI, rI ; add r0, pc ; ldrh r0, [r0, #8]
+            #     lsls r0, r0, #0x10 ; asrs r0, r0, #0x10 ; add r0, pc ; bx r0
+            #     .short off0, ...      ; target = table + off (odd)
+            b = ins.addr
+            r = ins.ops
+            seq = [self.code.get(b - k) for k in (10, 8, 6, 4, 2)]
+            if any(x is None for x in seq):
+                return None
+            if not (seq[0].mn == "add" and seq[0].ops == f"{r}, pc" and seq[1].mn == "ldrh"
+                    and seq[1].ops.endswith(", #8]") and seq[2].mn == "lsls" and seq[3].mn == "asrs"
+                    and seq[4].mn == "add" and seq[4].ops == f"{r}, pc"):
+                return None
+            dbl = self.code.get(b - 12)
+            tab = b + 2
+            return self._thumb_table(dbl, tab, tab - 1, odd=True)
         if ins.mn != "add" or not re.match(r"pc, r\d$", ins.ops):
             return None
         a = ins.addr
@@ -396,7 +423,12 @@ class Disasm:
         if not (seq[0].mn == "add" and seq[0].ops.endswith(", pc") and seq[1].mn == "ldrh"
                 and seq[1].ops.endswith(", #6]") and seq[2].mn == "lsls" and seq[3].mn == "asrs"):
             return None
-        dbl = self.code.get(a - 10)
+        return self._thumb_table(self.code.get(a - 10), a + 2, a - 8 + 12, odd=False)
+
+    def _thumb_table(self, dbl, tab, base, odd):
+        """Shared part of the Thumb jump tables: `dbl` is the `adds rX, rI, rI` that
+        doubles the index, `tab` the first table entry, case target = base + offset
+        (`odd`: offsets carry the Thumb bit)."""
         mm = re.match(r"(r\d), (r\d), (r\d)$", dbl.ops) if dbl and dbl.mn == "adds" else None
         if not mm or mm.group(2) != mm.group(3):
             return None
@@ -407,7 +439,7 @@ class Disasm:
             st = self.owner.get(x - 1)
             return self.code.get(st) if st is not None else None
 
-        p = prev(a - 10)
+        p = prev(dbl.addr)
         lo = 0
         for _ in range(12):
             if p is None:
@@ -425,6 +457,10 @@ class Disasm:
                 continue
             mm = re.match(rf"{idx}, #(0x[0-9a-f]+|\d+)$", p.ops) if p.mn == "cmp" else None
             if mm:
+                nxt = self.code.get(p.addr + 2)
+                if int(mm.group(1), 0) == 0 and nxt is not None and nxt.mn in ("blt", "bmi"):
+                    p = prev(p.addr)    # the lower-bound check of `cmp #hi ; bgt ; cmp #0 ; blt`
+                    continue
                 n = int(mm.group(1), 0) + 1 - lo
                 break
             mr = re.match(rf"{idx}, (r\d+)$", p.ops) if p.mn == "cmp" else None
@@ -447,8 +483,6 @@ class Disasm:
             p = prev(p.addr)
         if n is None or n > 512:
             return None
-        base = a - 8
-        tab = a + 2
         tab_end = tab + 2 * n
         if any(x in self.owner or x in self.pool for x in range(tab, tab_end)):
             return None
@@ -458,7 +492,9 @@ class Disasm:
             if raw is None:
                 return None
             off = struct.unpack("<h", raw)[0]
-            t = base + 12 + off
+            if odd and not off & 1:
+                return None
+            t = base + off
             if not self.in_mod(t) or tab - 0x2000 > t or (tab <= t < tab_end) \
                     or t > tab_end + 0x2000 or t & 1:
                 return None
@@ -467,7 +503,7 @@ class Disasm:
             self.pool.add(tab + k)
         for t, _ in seeds:
             self.labels[t] = True
-        self.thumb_tables[tab] = (n, base + 12)
+        self.thumb_tables[tab] = (n, base)
         return seeds
 
     def sweep(self):
@@ -568,7 +604,8 @@ def analyse(mod, extra_seeds=(), raw=(), names=None, data_ranges=(), late_seeds=
     for _ in range(4):
         more = []
         for a, ins in list(d.code.items()):
-            if ins.thumb and ins.mn == "add" and re.match(r"pc, r\d$", ins.ops) \
+            if ins.thumb and ((ins.mn == "add" and re.match(r"pc, r\d$", ins.ops))
+                              or (ins.mn == "bx" and re.match(r"r\d$", ins.ops))) \
                     and (a + 2) not in d.thumb_tables:
                 sw = d.thumb_switch(ins)
                 if sw:

@@ -3402,8 +3402,8 @@
 0x0203d264 thunk_Racer_Draw
 0x020528bc MessageBox_Init
 0x02052bd0 MessageBox_State1
-0x020531a4 Obj0EEB_Dtor
-0x020531c0 Obj0EEB_DeletingDtor
+0x020531a4 UnusedMessageBox_Dtor
+0x020531c0 UnusedMessageBox_DeletingDtor
 0x0205341c Obj047_Vfunc14
 0x02053424 Obj047_Vfunc1C
 0x0205ca0c RemotePlane_Ctor
@@ -4089,8 +4089,8 @@
 0x0205316c MessageBox_SetSkipTyping
 0x02053174 MessageBox_State3
 0x02053190 MessageBox_State4
-0x020531e0 Obj0EEB_PopItem
-0x02053214 Obj0EEB_ClearItems
+0x020531e0 UnusedMessageBox_PopItem
+0x02053214 UnusedMessageBox_ClearItems
 0x020534f0 Obj047Collider_TestXZ
 0x0205354c Obj047Collider_GetSize
 0x02053560 Obj047Collider_Dispatch
@@ -5987,3 +5987,17 @@
 0x0205920c HudPosition_GetSuffixSprite  # EUR only: (place, &asset, &pal): English 0x8F8-0x8FB (+0xB pal), else 0x1563-0x1567, pal 0x906
 0x020593d4 HudPosition_GetNumberOffsetX  # EUR only: (place-1) s8 x offset of the place number from per-language tables 0x0209E3E4..
 0x02059420 HudPosition_GetSuffixOffsetY  # EUR only: suffix y offset by language (0, 0, 6, 5, 5); HudPosition_Refresh, ResultsScene
+# propagated from usa arm9 by fingerprint
+0x02063bb4 CPS_SocSetUdpCallback
+0x02063bf8 CPS_SocDup
+0x0206836c cert_parse_date
+0x020683d4 cert_append_dn
+0x02069f80 WcmCountBits
+0x02069fa4 WcmCountLeadingZeros
+# unreferenced collision filters: no caller or pointer in the game
+0x0205ee8c Collision_FilterExclude100Unused1  # range flags & 0x100 == 0 -> 1; unreferenced (same test as Collision_FilterExclude100)
+0x0205eea8 Collision_FilterRequire400Unused  # range flags & 0x400 -> 1; unreferenced
+0x0205eee4 Collision_FilterExclude100Unused2  # range flags & 0x100 == 0 -> 1; unreferenced
+0x0205ef04 Collision_FilterExclude500Unused  # range flags & 0x500 == 0 -> 1; unreferenced
+0x0205ef14 Collision_FilterExclude40100Unused  # range flags & 0x40100 == 0 -> 1; unreferenced
+0x0205ef2c Collision_FilterExclude108Unused  # range flags & 0x108 == 0 -> 1; unreferenced

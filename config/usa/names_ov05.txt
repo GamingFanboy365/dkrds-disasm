@@ -2116,3 +2116,6 @@
 0x0213ad74 DWCi_BACKUPlSetWiFi
 0x0213b010 initPage
 0x0213b034 dwc_bm_init_init
+0x02112434 AOSS_ReadLittleEndian  # aoss.o: n bytes read last-to-first into an int (little-endian load); GetProductInfo, then AOSS_Ntohl
+0x0211760c SendFrameBroadcast  # atermset.o: SendBroadcast(r0, r2, r3), drops arg1; AutoConfigThreadEx sends search/command frames
+0x02117f44 atermset_APC_GetState  # atermset.o: returns APC state 0x02145A1C (set 1/4 by atermset_APC_Init); caller tests == 7

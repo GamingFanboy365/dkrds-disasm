@@ -376,31 +376,217 @@ TrackSeqMain: @ 0x03800080
 	asrs r0, r0, #0x10
 	add r0, pc
 	bx r0
-	.byte 0x5d, 0x01
-	.word 0x00410031, 0x0155014d, 0x0053004b, 0x00ed005b
-	.word 0x00790121, 0x00890081, 0x01370091, 0x00990071
-	.word 0x00a900a1, 0x00b900b1, 0x01670039, 0x00080113
-	.word 0x71207800, 0x0008e1e9, 0x71607800, 0x0008e1e5
-	.word 0x98017801, 0xe1e07141, 0x78000008, 0xe1dc71e0
-	.word 0x78000008, 0xe1d874a0, 0x21027820, 0xa9084388
-	.word 0x2101780a, 0x0051400a, 0x70204308, 0x0008e1cd
-	.word 0x75607800, 0x0008e1c9, 0x76a07800, 0x0008e1c5
-	.word 0x76607800, 0x0008e1c1, 0x76207800, 0x0008e1bd
-	.word 0x76e07800, 0x0008e1b9, 0x73a07800, 0x0008e1b5
-	.word 0x73e07800, 0x0008e1b1, 0x74207800, 0x0008e1ad
-	.word 0x74607800, 0x1c20e1a9, 0x7800303b, 0xd3002803
-	.word 0x6aa1e1a3, 0x18200080, 0xa80862c1, 0x1c207801
-	.word 0x7800303b, 0x30381820, 0x1c207001, 0x7800303b
-	.word 0x1c201c41, 0x7001303b, 0x7820e18f, 0x43882108
-	.word 0x780aa908, 0x400a2101, 0x430800d1, 0x1c207020
-	.word 0x9a079901, 0xfb6cf000, 0xf0001c20, 0xe17cfb57
-	.word 0x99011c20, 0x7812aa08, 0xfd92f7ff, 0x0008e175
-	.word 0x20137801, 0x18085620, 0x78217520, 0x43012020
-	.word 0xe16a7021, 0x21207820, 0xa9084388, 0x2101780a
-	.word 0x0151400a, 0x70204308, 0x2000e15f, 0x74e05608
-	.word 0x2000e15b, 0x71a05608, 0x0008e157, 0x38407800
-	.word 0xe1527220, 0x68004843, 0xd1002800, 0x9801e14d
-	.word 0xf7ff7809, 0xe148fdaf
+	.short 0x015d @ case 0 -> .Larm7_03800482
+	.short 0x0031 @ case 1 -> .Larm7_03800356
+	.short 0x0041 @ case 2 -> .Larm7_03800366
+	.short 0x014d @ case 3 -> .Larm7_03800472
+	.short 0x0155 @ case 4 -> .Larm7_0380047a
+	.short 0x004b @ case 5 -> .Larm7_03800370
+	.short 0x0053 @ case 6 -> .Larm7_03800378
+	.short 0x005b @ case 7 -> .Larm7_03800380
+	.short 0x00ed @ case 8 -> .Larm7_03800412
+	.short 0x0121 @ case 9 -> .Larm7_03800446
+	.short 0x0079 @ case 10 -> .Larm7_0380039e
+	.short 0x0081 @ case 11 -> .Larm7_038003a6
+	.short 0x0089 @ case 12 -> .Larm7_038003ae
+	.short 0x0091 @ case 13 -> .Larm7_038003b6
+	.short 0x0137 @ case 14 -> .Larm7_0380045c
+	.short 0x0071 @ case 15 -> .Larm7_03800396
+	.short 0x0099 @ case 16 -> .Larm7_038003be
+	.short 0x00a1 @ case 17 -> .Larm7_038003c6
+	.short 0x00a9 @ case 18 -> .Larm7_038003ce
+	.short 0x00b1 @ case 19 -> .Larm7_038003d6
+	.short 0x00b9 @ case 20 -> .Larm7_038003de
+	.short 0x0039 @ case 21 -> .Larm7_0380035e
+	.short 0x0167 @ case 22 -> .Larm7_0380048c
+	.short 0x0113 @ case 23 -> .Larm7_03800438
+.Larm7_03800356:
+	movs r0, r1
+	ldrb r0, [r0]
+	strb r0, [r4, #4]
+	b .Larm7_03800732
+.Larm7_0380035e:
+	movs r0, r1
+	ldrb r0, [r0]
+	strb r0, [r4, #5]
+	b .Larm7_03800732
+.Larm7_03800366:
+	movs r0, r1
+	ldrb r1, [r0]
+	ldr r0, [sp, #4]
+	strb r1, [r0, #5]
+	b .Larm7_03800732
+.Larm7_03800370:
+	movs r0, r1
+	ldrb r0, [r0]
+	strb r0, [r4, #7]
+	b .Larm7_03800732
+.Larm7_03800378:
+	movs r0, r1
+	ldrb r0, [r0]
+	strb r0, [r4, #0x12]
+	b .Larm7_03800732
+.Larm7_03800380:
+	ldrb r0, [r4]
+	movs r1, #2
+	bics r0, r1
+	add r1, sp, #0x20
+	ldrb r2, [r1]
+	movs r1, #1
+	ands r2, r1
+	lsls r1, r2, #1
+	orrs r0, r1
+	strb r0, [r4]
+	b .Larm7_03800732
+.Larm7_03800396:
+	movs r0, r1
+	ldrb r0, [r0]
+	strb r0, [r4, #0x15]
+	b .Larm7_03800732
+.Larm7_0380039e:
+	movs r0, r1
+	ldrb r0, [r0]
+	strb r0, [r4, #0x1a]
+	b .Larm7_03800732
+.Larm7_038003a6:
+	movs r0, r1
+	ldrb r0, [r0]
+	strb r0, [r4, #0x19]
+	b .Larm7_03800732
+.Larm7_038003ae:
+	movs r0, r1
+	ldrb r0, [r0]
+	strb r0, [r4, #0x18]
+	b .Larm7_03800732
+.Larm7_038003b6:
+	movs r0, r1
+	ldrb r0, [r0]
+	strb r0, [r4, #0x1b]
+	b .Larm7_03800732
+.Larm7_038003be:
+	movs r0, r1
+	ldrb r0, [r0]
+	strb r0, [r4, #0xe]
+	b .Larm7_03800732
+.Larm7_038003c6:
+	movs r0, r1
+	ldrb r0, [r0]
+	strb r0, [r4, #0xf]
+	b .Larm7_03800732
+.Larm7_038003ce:
+	movs r0, r1
+	ldrb r0, [r0]
+	strb r0, [r4, #0x10]
+	b .Larm7_03800732
+.Larm7_038003d6:
+	movs r0, r1
+	ldrb r0, [r0]
+	strb r0, [r4, #0x11]
+	b .Larm7_03800732
+.Larm7_038003de:
+	adds r0, r4, #0
+	adds r0, #0x3b
+	ldrb r0, [r0]
+	cmp r0, #3
+	blo .Larm7_038003ea
+	b .Larm7_03800732
+.Larm7_038003ea:
+	ldr r1, [r4, #0x28]
+	lsls r0, r0, #2
+	adds r0, r4, r0
+	str r1, [r0, #0x2c]
+	add r0, sp, #0x20
+	ldrb r1, [r0]
+	adds r0, r4, #0
+	adds r0, #0x3b
+	ldrb r0, [r0]
+	adds r0, r4, r0
+	adds r0, #0x38
+	strb r1, [r0]
+	adds r0, r4, #0
+	adds r0, #0x3b
+	ldrb r0, [r0]
+	adds r1, r0, #1
+	adds r0, r4, #0
+	adds r0, #0x3b
+	strb r1, [r0]
+	b .Larm7_03800732
+.Larm7_03800412:
+	ldrb r0, [r4]
+	movs r1, #8
+	bics r0, r1
+	add r1, sp, #0x20
+	ldrb r2, [r1]
+	movs r1, #1
+	ands r2, r1
+	lsls r1, r2, #3
+	orrs r0, r1
+	strb r0, [r4]
+	adds r0, r4, #0
+	ldr r1, [sp, #4]
+	ldr r2, [sp, #0x1c]
+	bl ReleaseTrackChannelAll
+	adds r0, r4, #0
+	bl FreeTrackChannelAll
+	b .Larm7_03800732
+.Larm7_03800438:
+	adds r0, r4, #0
+	ldr r1, [sp, #4]
+	add r2, sp, #0x20
+	ldrb r2, [r2]
+	bl SetTrackMute
+	b .Larm7_03800732
+.Larm7_03800446:
+	movs r0, r1
+	ldrb r1, [r0]
+	movs r0, #0x13
+	ldrsb r0, [r4, r0]
+	adds r0, r1, r0
+	strb r0, [r4, #0x14]
+	ldrb r1, [r4]
+	movs r0, #0x20
+	orrs r1, r0
+	strb r1, [r4]
+	b .Larm7_03800732
+.Larm7_0380045c:
+	ldrb r0, [r4]
+	movs r1, #0x20
+	bics r0, r1
+	add r1, sp, #0x20
+	ldrb r2, [r1]
+	movs r1, #1
+	ands r2, r1
+	lsls r1, r2, #5
+	orrs r0, r1
+	strb r0, [r4]
+	b .Larm7_03800732
+.Larm7_03800472:
+	movs r0, #0
+	ldrsb r0, [r1, r0]
+	strb r0, [r4, #0x13]
+	b .Larm7_03800732
+.Larm7_0380047a:
+	movs r0, #0
+	ldrsb r0, [r1, r0]
+	strb r0, [r4, #6]
+	b .Larm7_03800732
+.Larm7_03800482:
+	movs r0, r1
+	ldrb r0, [r0]
+	subs r0, #0x40
+	strb r0, [r4, #8]
+	b .Larm7_03800732
+.Larm7_0380048c:
+	ldr r0, arm7_data_0380059c @ =0x03806184
+	ldr r0, [r0]
+	cmp r0, #0
+	bne .Larm7_03800496
+	b .Larm7_03800732
+.Larm7_03800496:
+	ldr r0, [sp, #4]
+	ldrb r1, [r1]
+	bl GetVariablePtr
+	b .Larm7_03800732
 .Larm7_038004a0:
 	cmp r5, #0
 	beq .Larm7_038004a8
@@ -480,31 +666,216 @@ TrackSeqMain: @ 0x03800080
 	asrs r0, r0, #0x10
 	add r0, pc
 	bx r0
-	.word 0x0021001d, 0x0035002b, 0x0053003f, 0x02070075
-	.word 0x00bb0097, 0x010300df, 0x014b0127, 0xe0f2802f
-	.word 0x5e282000, 0x802819c0, 0x2000e0ed, 0x1bc05e28
-	.word 0xe0e88028, 0x5e282000, 0x80284378, 0x2f00e0e3
-	.word 0xe0e0d100, 0x5e282000, 0xf7ff1c39, 0x8028f8d7
-	.word 0x2f00e0d9, 0x2000db04, 0x40b85e28, 0xe0d28028
-	.word 0x5e292000, 0x41014278, 0xe0cc8029
+	.short 0x001d @ case 0 -> .Larm7_03800548
+	.short 0x0021 @ case 1 -> .Larm7_0380054c
+	.short 0x002b @ case 2 -> .Larm7_03800556
+	.short 0x0035 @ case 3 -> .Larm7_03800560
+	.short 0x003f @ case 4 -> .Larm7_0380056a
+	.short 0x0053 @ case 5 -> .Larm7_0380057e
+	.short 0x0075 @ case 6 -> .Larm7_038005a0
+	.short 0x0207 @ case 7 -> .Larm7_03800732
+	.short 0x0097 @ case 8 -> .Larm7_038005c2
+	.short 0x00bb @ case 9 -> .Larm7_038005e6
+	.short 0x00df @ case 10 -> .Larm7_0380060a
+	.short 0x0103 @ case 11 -> .Larm7_0380062e
+	.short 0x0127 @ case 12 -> .Larm7_03800652
+	.short 0x014b @ case 13 -> .Larm7_03800676
+.Larm7_03800548:
+	strh r7, [r5]
+	b .Larm7_03800732
+.Larm7_0380054c:
+	movs r0, #0
+	ldrsh r0, [r5, r0]
+	adds r0, r0, r7
+	strh r0, [r5]
+	b .Larm7_03800732
+.Larm7_03800556:
+	movs r0, #0
+	ldrsh r0, [r5, r0]
+	subs r0, r0, r7
+	strh r0, [r5]
+	b .Larm7_03800732
+.Larm7_03800560:
+	movs r0, #0
+	ldrsh r0, [r5, r0]
+	muls r0, r7, r0
+	strh r0, [r5]
+	b .Larm7_03800732
+.Larm7_0380056a:
+	cmp r7, #0
+	bne .Larm7_03800570
+	b .Larm7_03800732
+.Larm7_03800570:
+	movs r0, #0
+	ldrsh r0, [r5, r0]
+	adds r1, r7, #0
+	bl _s32_div_f_veneer
+	strh r0, [r5]
+	b .Larm7_03800732
+.Larm7_0380057e:
+	cmp r7, #0
+	blt .Larm7_0380058c
+	movs r0, #0
+	ldrsh r0, [r5, r0]
+	lsls r0, r7
+	strh r0, [r5]
+	b .Larm7_03800732
+.Larm7_0380058c:
+	movs r0, #0
+	ldrsh r1, [r5, r0]
+	rsbs r0, r7, #0
+	asrs r1, r0
+	strh r1, [r5]
+	b .Larm7_03800732
 arm7_data_03800598: @ 0x03800598
-	.word 0x00010000, 0x03806184, 0x2f002600, 0x2601da03
-	.word 0x04004278, 0xf7fe1407, 0x1c79fde7, 0x14004348
-	.word 0xd0002e00, 0x80284240, 0x2000e0b7, 0x42b85e28
-	.word 0x2201d101, 0x2200e000, 0x21407820, 0x06114388
-	.word 0x21010e0a, 0x0191400a, 0x70204308, 0x2000e0a5
-	.word 0x42b85e28, 0x2201db01, 0x2200e000, 0x21407820
-	.word 0x06114388, 0x21010e0a, 0x0191400a, 0x70204308
-	.word 0x2000e093, 0x42b85e28, 0x2201dd01, 0x2200e000
-	.word 0x21407820, 0x06114388, 0x21010e0a, 0x0191400a
-	.word 0x70204308, 0x2000e081, 0x42b85e28, 0x2201dc01
-	.word 0x2200e000, 0x21407820, 0x06114388, 0x21010e0a
-	.word 0x0191400a, 0x70204308, 0x2000e06f, 0x42b85e28
-	.word 0x2201da01, 0x2200e000, 0x21407820, 0x06114388
-	.word 0x21010e0a, 0x0191400a, 0x70204308, 0x2000e05d
-	.word 0x42b85e28, 0x2201d001, 0x2200e000, 0x21407820
-	.word 0x06114388, 0x21010e0a, 0x0191400a, 0x70204308
-	.byte 0x4b, 0xe0
+	.word 0x00010000
+arm7_data_0380059c: @ 0x0380059c
+	.word 0x03806184
+.Larm7_038005a0:
+	movs r6, #0
+	cmp r7, #0
+	bge .Larm7_038005ae
+	movs r6, #1
+	rsbs r0, r7, #0
+	lsls r0, r0, #0x10
+	asrs r7, r0, #0x10
+.Larm7_038005ae:
+	bl SND_CalcRandom
+	adds r1, r7, #1
+	muls r0, r1, r0
+	asrs r0, r0, #0x10
+	cmp r6, #0
+	beq .Larm7_038005be
+	rsbs r0, r0, #0
+.Larm7_038005be:
+	strh r0, [r5]
+	b .Larm7_03800732
+.Larm7_038005c2:
+	movs r0, #0
+	ldrsh r0, [r5, r0]
+	cmp r0, r7
+	bne .Larm7_038005ce
+	movs r2, #1
+	b .Larm7_038005d0
+.Larm7_038005ce:
+	movs r2, #0
+.Larm7_038005d0:
+	ldrb r0, [r4]
+	movs r1, #0x40
+	bics r0, r1
+	lsls r1, r2, #0x18
+	lsrs r2, r1, #0x18
+	movs r1, #1
+	ands r2, r1
+	lsls r1, r2, #6
+	orrs r0, r1
+	strb r0, [r4]
+	b .Larm7_03800732
+.Larm7_038005e6:
+	movs r0, #0
+	ldrsh r0, [r5, r0]
+	cmp r0, r7
+	blt .Larm7_038005f2
+	movs r2, #1
+	b .Larm7_038005f4
+.Larm7_038005f2:
+	movs r2, #0
+.Larm7_038005f4:
+	ldrb r0, [r4]
+	movs r1, #0x40
+	bics r0, r1
+	lsls r1, r2, #0x18
+	lsrs r2, r1, #0x18
+	movs r1, #1
+	ands r2, r1
+	lsls r1, r2, #6
+	orrs r0, r1
+	strb r0, [r4]
+	b .Larm7_03800732
+.Larm7_0380060a:
+	movs r0, #0
+	ldrsh r0, [r5, r0]
+	cmp r0, r7
+	ble .Larm7_03800616
+	movs r2, #1
+	b .Larm7_03800618
+.Larm7_03800616:
+	movs r2, #0
+.Larm7_03800618:
+	ldrb r0, [r4]
+	movs r1, #0x40
+	bics r0, r1
+	lsls r1, r2, #0x18
+	lsrs r2, r1, #0x18
+	movs r1, #1
+	ands r2, r1
+	lsls r1, r2, #6
+	orrs r0, r1
+	strb r0, [r4]
+	b .Larm7_03800732
+.Larm7_0380062e:
+	movs r0, #0
+	ldrsh r0, [r5, r0]
+	cmp r0, r7
+	bgt .Larm7_0380063a
+	movs r2, #1
+	b .Larm7_0380063c
+.Larm7_0380063a:
+	movs r2, #0
+.Larm7_0380063c:
+	ldrb r0, [r4]
+	movs r1, #0x40
+	bics r0, r1
+	lsls r1, r2, #0x18
+	lsrs r2, r1, #0x18
+	movs r1, #1
+	ands r2, r1
+	lsls r1, r2, #6
+	orrs r0, r1
+	strb r0, [r4]
+	b .Larm7_03800732
+.Larm7_03800652:
+	movs r0, #0
+	ldrsh r0, [r5, r0]
+	cmp r0, r7
+	bge .Larm7_0380065e
+	movs r2, #1
+	b .Larm7_03800660
+.Larm7_0380065e:
+	movs r2, #0
+.Larm7_03800660:
+	ldrb r0, [r4]
+	movs r1, #0x40
+	bics r0, r1
+	lsls r1, r2, #0x18
+	lsrs r2, r1, #0x18
+	movs r1, #1
+	ands r2, r1
+	lsls r1, r2, #6
+	orrs r0, r1
+	strb r0, [r4]
+	b .Larm7_03800732
+.Larm7_03800676:
+	movs r0, #0
+	ldrsh r0, [r5, r0]
+	cmp r0, r7
+	beq .Larm7_03800682
+	movs r2, #1
+	b .Larm7_03800684
+.Larm7_03800682:
+	movs r2, #0
+.Larm7_03800684:
+	ldrb r0, [r4]
+	movs r1, #0x40
+	bics r0, r1
+	lsls r1, r2, #0x18
+	lsrs r2, r1, #0x18
+	movs r1, #1
+	ands r2, r1
+	lsls r1, r2, #6
+	orrs r0, r1
+	strb r0, [r4]
+	b .Larm7_03800732
 .Larm7_0380069a:
 	ldr r0, [sp, #0x10]
 	cmp r0, #0
@@ -519,15 +890,73 @@ arm7_data_03800598: @ 0x03800598
 	asrs r0, r0, #0x10
 	add r0, pc
 	bx r0
-	.word 0x00090031, 0x0079007f, 0x303b1c20, 0x28007800
-	.word 0x1c20d035, 0x7800303b, 0x1c201e41, 0x7001303b
-	.word 0x303b1c20, 0x00807800, 0x6ac01820, 0xe02662a0
-	.word 0x303b1c20, 0x28007800, 0x1e40d021, 0x1c081821
-	.word 0x78003038, 0xd00c2800, 0x06001e40, 0x28000e00
-	.word 0x1c20d107, 0x7800303b, 0x1c201e41, 0x7001303b
-	.word 0x3138e00d, 0x1c207008, 0x7800303b, 0x00801e40
-	.word 0x6ac01820, 0xe00262a0, 0x43c02000
-	.byte 0x09, 0xe0
+	.short 0x0031 @ case 0 -> .Larm7_038006e4
+	.short 0x0009 @ case 1 -> .Larm7_038006bc
+	.short 0x007f @ case 2 -> .Larm7_03800732
+	.short 0x0079 @ case 3 -> .Larm7_0380072c
+.Larm7_038006bc:
+	adds r0, r4, #0
+	adds r0, #0x3b
+	ldrb r0, [r0]
+	cmp r0, #0
+	beq .Larm7_03800732
+	adds r0, r4, #0
+	adds r0, #0x3b
+	ldrb r0, [r0]
+	subs r1, r0, #1
+	adds r0, r4, #0
+	adds r0, #0x3b
+	strb r1, [r0]
+	adds r0, r4, #0
+	adds r0, #0x3b
+	ldrb r0, [r0]
+	lsls r0, r0, #2
+	adds r0, r4, r0
+	ldr r0, [r0, #0x2c]
+	str r0, [r4, #0x28]
+	b .Larm7_03800732
+.Larm7_038006e4:
+	adds r0, r4, #0
+	adds r0, #0x3b
+	ldrb r0, [r0]
+	cmp r0, #0
+	beq .Larm7_03800732
+	subs3 r0, r0, 1
+	adds r1, r4, r0
+	adds r0, r1, #0
+	adds r0, #0x38
+	ldrb r0, [r0]
+	cmp r0, #0
+	beq .Larm7_03800716
+	subs3 r0, r0, 1
+	lsls r0, r0, #0x18
+	lsrs r0, r0, #0x18
+	cmp r0, #0
+	bne .Larm7_03800716
+	adds r0, r4, #0
+	adds r0, #0x3b
+	ldrb r0, [r0]
+	subs r1, r0, #1
+	adds r0, r4, #0
+	adds r0, #0x3b
+	strb r1, [r0]
+	b .Larm7_03800732
+.Larm7_03800716:
+	adds r1, #0x38
+	strb r0, [r1]
+	adds r0, r4, #0
+	adds r0, #0x3b
+	ldrb r0, [r0]
+	subs3 r0, r0, 1
+	lsls r0, r0, #2
+	adds r0, r4, r0
+	ldr r0, [r0, #0x2c]
+	str r0, [r4, #0x28]
+	b .Larm7_03800732
+.Larm7_0380072c:
+	movs r0, #0
+	mvns r0, r0
+	b .Larm7_03800746
 .Larm7_03800732:
 	ldr r0, [r4, #0x20]
 	cmp r0, #0
@@ -590,14 +1019,69 @@ NoteOnCommandProc: @ 0x03800750
 	asrs r0, r0, #0x10
 	add r0, pc
 	bx r0
-	.word 0x000b0017, 0x0013000f, 0x483b000b, 0x483be004
-	.word 0x483be002, 0xe06be000, 0x40088be9, 0x79329500
-	.word 0x18517ca9, 0x0612782a, 0x4b360fd2, 0xf8e2f7ff
-	.word 0x2c001c04, 0x7828d05c, 0x0fc00700, 0xd0022800
-	.word 0x43c32000, 0x9b0ce000, 0x90006a30, 0x9001a803
-	.word 0x1c391c20, 0xf0009a02, 0x2800fd57, 0x2100d107
-	.word 0x30221c20, 0x1c207001, 0xf8bef7ff, 0x6be8e040
-	.word 0x63ec6520
+	.short 0x0017 @ case 0 -> .Larm7_038007b6
+	.short 0x000b @ case 1 -> .Larm7_038007aa
+	.short 0x000f @ case 2 -> .Larm7_038007ae
+	.short 0x0013 @ case 3 -> .Larm7_038007b2
+	.short 0x000b @ case 4 -> .Larm7_038007aa
+.Larm7_038007aa:
+	ldr r0, arm7_data_03800898 @ =0x0000ffff
+	b .Larm7_038007b8
+.Larm7_038007ae:
+	ldr r0, arm7_data_0380089c @ =0x00003f00
+	b .Larm7_038007b8
+.Larm7_038007b2:
+	ldr r0, arm7_data_038008a0 @ =0x0000c000
+	b .Larm7_038007b8
+.Larm7_038007b6:
+	b .Larm7_03800890
+.Larm7_038007b8:
+	ldrh r1, [r5, #0x1e]
+	ands r0, r1
+	str r5, [sp]
+	ldrb r2, [r6, #4]
+	ldrb r1, [r5, #0x12]
+	adds r1, r2, r1
+	ldrb r2, [r5]
+	lsls r2, r2, #0x18
+	lsrs r2, r2, #0x1f
+	ldr r3, arm7_data_038008a4 @ =0x038009a1
+	bl SND_AllocExChannel
+	adds r4, r0, #0
+	cmp r4, #0
+	beq .Larm7_03800890
+	ldrb r0, [r5]
+	lsls r0, r0, #0x1c
+	lsrs r0, r0, #0x1f
+	cmp r0, #0
+	beq .Larm7_038007e6
+	movs r0, #0
+	mvns r3, r0
+	b .Larm7_038007e8
+.Larm7_038007e6:
+	ldr r3, [sp, #0x30]
+.Larm7_038007e8:
+	ldr r0, [r6, #0x20]
+	str r0, [sp]
+	add r0, sp, #0xc
+	str r0, [sp, #4]
+	adds r0, r4, #0
+	adds r1, r7, #0
+	ldr r2, [sp, #8]
+	bl SND_NoteOn
+	cmp r0, #0
+	bne .Larm7_0380080e
+	movs r1, #0
+	adds r0, r4, #0
+	adds r0, #0x22
+	strb r1, [r0]
+	adds r0, r4, #0
+	bl SND_FreeExChannel
+	b .Larm7_03800890
+.Larm7_0380080e:
+	ldr r0, [r5, #0x3c]
+	str r0, [r4, #0x50]
+	str r4, [r5, #0x3c]
 .Larm7_03800814:
 	ldrb r1, [r5, #0xe]
 	cmp r1, #0xff
@@ -670,7 +1154,14 @@ NoteOnCommandProc: @ 0x03800750
 	pop {r4, r5, r6, r7}
 	pop {r3}
 	bx r3
-	.word 0x0000ffff, 0x00003f00, 0x0000c000, snd_seq_ChannelCallback
+arm7_data_03800898: @ 0x03800898
+	.word 0x0000ffff
+arm7_data_0380089c: @ 0x0380089c
+	.word 0x00003f00
+arm7_data_038008a0: @ 0x038008a0
+	.word 0x0000c000
+arm7_data_038008a4: @ 0x038008a4
+	.word snd_seq_ChannelCallback
 
 	thumb_func_start UpdatePlayerChannel
 UpdatePlayerChannel: @ 0x038008a8
@@ -1217,13 +1708,55 @@ ReadArg: @ 0x03800c5c
 	asrs r1, r1, #0x10
 	add r1, pc
 	bx r1
-	.word 0x001b000b, 0x00490023, 0x6aa0002b, 0xf882f000
-	.word 0x6aa01c05, 0x62a01c40, 0xf000e026, 0x1c05f863
-	.word 0xf000e022, 0x1c05f825, 0x6aa0e01e, 0xf872f000
-	.word 0x6aa01c01, 0x62a01c40, 0xf7ff1c30, 0x2800f9a5
-	.word 0x2100d012, 0xe00f5e45, 0xf84cf000, 0x14050400
-	.word 0xf0001c20, 0x0400f847, 0xf7fe1404, 0x1b61fa57
-	.word 0x43481c49, 0x19451400
+	.short 0x000b @ case 0 -> .Larm7_03800c7e
+	.short 0x001b @ case 1 -> .Larm7_03800c8e
+	.short 0x0023 @ case 2 -> .Larm7_03800c96
+	.short 0x0049 @ case 3 -> .Larm7_03800cbc
+	.short 0x002b @ case 4 -> .Larm7_03800c9e
+.Larm7_03800c7e:
+	ldr r0, [r4, #0x28]
+	bl ReadByte
+	adds r5, r0, #0
+	ldr r0, [r4, #0x28]
+	adds3 r0, r0, 1
+	str r0, [r4, #0x28]
+	b .Larm7_03800cdc
+.Larm7_03800c8e:
+	bl Read16
+	adds r5, r0, #0
+	b .Larm7_03800cdc
+.Larm7_03800c96:
+	bl ReadVar
+	adds r5, r0, #0
+	b .Larm7_03800cdc
+.Larm7_03800c9e:
+	ldr r0, [r4, #0x28]
+	bl ReadByte
+	adds r1, r0, #0
+	ldr r0, [r4, #0x28]
+	adds3 r0, r0, 1
+	str r0, [r4, #0x28]
+	adds r0, r6, #0
+	bl GetVariablePtr
+	cmp r0, #0
+	beq .Larm7_03800cdc
+	movs r1, #0
+	ldrsh r5, [r0, r1]
+	b .Larm7_03800cdc
+.Larm7_03800cbc:
+	bl Read16
+	lsls r0, r0, #0x10
+	asrs r5, r0, #0x10
+	adds r0, r4, #0
+	bl Read16
+	lsls r0, r0, #0x10
+	asrs r4, r0, #0x10
+	bl SND_CalcRandom
+	subs r1, r4, r5
+	adds3 r1, r1, 1
+	muls r0, r1, r0
+	asrs r0, r0, #0x10
+	adds r5, r0, r5
 .Larm7_03800cdc:
 	adds r0, r5, #0
 	pop {r4, r5, r6}
@@ -2070,13 +2603,51 @@ SND_NoteOn: @ 0x038012a8
 	asrs r1, r1, #0x10
 	add r1, pc
 	bx r1
-	.word 0x000b0051, 0x0047003b, 0x2801000b, 0x9808d106
-	.word 0x886288a1, 0xffcaf7ff, 0xe0031c02, 0x040288a0
-	.word 0x43028860, 0xd0062a00, 0x1c111c28, 0x1c33320c
-	.word 0xfc3ef7fe, 0x2000e00d, 0x1c28e00b, 0x1c328861
-	.word 0xfc1cf7fe, 0x1c28e005, 0xf7fe1c31, 0xe000fbff
+	.short 0x0051 @ case 0 -> .Larm7_03801324
+	.short 0x000b @ case 1 -> .Larm7_038012de
+	.short 0x003b @ case 2 -> .Larm7_0380130e
+	.short 0x0047 @ case 3 -> .Larm7_0380131a
+	.short 0x000b @ case 4 -> .Larm7_038012de
+.Larm7_038012de:
+	cmp r0, #1
+	bne .Larm7_038012f0
+	ldr r0, [sp, #0x20]
+	ldrh r1, [r4, #4]
+	ldrh r2, [r4, #2]
+	bl GetWaveData
+	adds r2, r0, #0
+	b .Larm7_038012f8
+.Larm7_038012f0:
+	ldrh r0, [r4, #4]
+	lsls r2, r0, #0x10
+	ldrh r0, [r4, #2]
+	orrs r2, r0
+.Larm7_038012f8:
+	cmp r2, #0
+	beq .Larm7_0380130a
+	adds r0, r5, #0
+	adds r1, r2, #0
+	adds r2, #0xc
+	adds r3, r6, #0
+	bl SND_StartExChannelPcm
+	b .Larm7_03801326
+.Larm7_0380130a:
+	movs r0, #0
+	b .Larm7_03801326
+.Larm7_0380130e:
+	adds r0, r5, #0
+	ldrh r1, [r4, #2]
+	adds r2, r6, #0
+	bl SND_StartExChannelPsg
+	b .Larm7_03801326
+.Larm7_0380131a:
+	adds r0, r5, #0
+	adds r1, r6, #0
+	bl SND_StartExChannelNoise
+	b .Larm7_03801326
 .Larm7_03801324:
 	movs r0, #0
+.Larm7_03801326:
 	cmp r0, #0
 	bne .Larm7_0380132e
 	movs r0, #0
@@ -2175,24 +2746,104 @@ SND_ReadInstData: @ 0x038013a0
 	asrs r1, r1, #0x10
 	add r1, pc
 	bx r1
-	.byte 0xa7, 0x00
-	.word 0x00250025, 0x00250025, 0x00a70025, 0x00a700a7
-	.word 0x00a700a7, 0x00a700a7, 0x00a700a7, 0x003d00a7
-	.word 0x0a000071, 0x1ca2182b, 0x88182105, 0x80101c9b
-	.word 0x1e491c92, 0xd1f82900, 0x0a01e038, 0x78421868
-	.word 0x428e5c69, 0x4296db01, 0xf7fddd03, 0x2000ffad
-	.word 0x1a72e02f, 0x434a210c, 0x1c821880, 0x88102106
-	.word 0x80201c92, 0x1e491ca4, 0xd1f82900, 0x2100e01e
-	.word 0x182a0a00, 0x1c49e006, 0xdb032908, 0xff94f7fd
-	.word 0xe0162000, 0x42865c50, 0x200cdcf5, 0x18524341
-	.word 0x21063208, 0x1c928810, 0x1ca48020, 0x29001e49
-	.word 0xe003d1f8
+	.short 0x00a7 @ case 0 -> .Larm7_03801488
+	.short 0x0025 @ case 1 -> .Larm7_03801406
+	.short 0x0025 @ case 2 -> .Larm7_03801406
+	.short 0x0025 @ case 3 -> .Larm7_03801406
+	.short 0x0025 @ case 4 -> .Larm7_03801406
+	.short 0x0025 @ case 5 -> .Larm7_03801406
+	.short 0x00a7 @ case 6 -> .Larm7_03801488
+	.short 0x00a7 @ case 7 -> .Larm7_03801488
+	.short 0x00a7 @ case 8 -> .Larm7_03801488
+	.short 0x00a7 @ case 9 -> .Larm7_03801488
+	.short 0x00a7 @ case 10 -> .Larm7_03801488
+	.short 0x00a7 @ case 11 -> .Larm7_03801488
+	.short 0x00a7 @ case 12 -> .Larm7_03801488
+	.short 0x00a7 @ case 13 -> .Larm7_03801488
+	.short 0x00a7 @ case 14 -> .Larm7_03801488
+	.short 0x00a7 @ case 15 -> .Larm7_03801488
+	.short 0x003d @ case 16 -> .Larm7_0380141e
+	.short 0x0071 @ case 17 -> .Larm7_03801452
+.Larm7_03801406:
+	lsrs r0, r0, #8
+	adds r3, r5, r0
+	adds r2, r4, #2
+	movs r1, #5
+.Larm7_0380140e:
+	ldrh r0, [r3]
+	adds3 r3, r3, 2
+	strh r0, [r2]
+	adds3 r2, r2, 2
+	subs3 r1, r1, 1
+	cmp r1, #0
+	bne .Larm7_0380140e
+	b .Larm7_03801490
+.Larm7_0380141e:
+	lsrs r1, r0, #8
+	adds r0, r5, r1
+	ldrb r2, [r0, #1]
+	ldrb r1, [r5, r1]
+	cmp r6, r1
+	blt .Larm7_0380142e
+	cmp r6, r2
+	ble .Larm7_03801436
+.Larm7_0380142e:
+	bl SNDi_UnlockMutex
+	movs r0, #0
+	b .Larm7_03801496
+.Larm7_03801436:
+	subs r2, r6, r1
+	movs r1, #0xc
+	muls r2, r1, r2
+	adds r0, r0, r2
+	adds r2, r0, #2
+	movs r1, #6
+.Larm7_03801442:
+	ldrh r0, [r2]
+	adds3 r2, r2, 2
+	strh r0, [r4]
+	adds3 r4, r4, 2
+	subs3 r1, r1, 1
+	cmp r1, #0
+	bne .Larm7_03801442
+	b .Larm7_03801490
+.Larm7_03801452:
+	movs r1, #0
+	lsrs r0, r0, #8
+	adds r2, r5, r0
+	b .Larm7_03801468
+.Larm7_0380145a:
+	adds3 r1, r1, 1
+	cmp r1, #8
+	blt .Larm7_03801468
+	bl SNDi_UnlockMutex
+	movs r0, #0
+	b .Larm7_03801496
+.Larm7_03801468:
+	ldrb r0, [r2, r1]
+	cmp r6, r0
+	bgt .Larm7_0380145a
+	movs r0, #0xc
+	muls r1, r0, r1
+	adds r2, r2, r1
+	adds r2, #8
+	movs r1, #6
+.Larm7_03801478:
+	ldrh r0, [r2]
+	adds3 r2, r2, 2
+	strh r0, [r4]
+	adds3 r4, r4, 2
+	subs3 r1, r1, 1
+	cmp r1, #0
+	bne .Larm7_03801478
+	b .Larm7_03801490
 .Larm7_03801488:
 	bl SNDi_UnlockMutex
 	movs r0, #0
 	b .Larm7_03801496
-	.word 0xff7cf7fd
-	.byte 0x01, 0x20
+.Larm7_03801490:
+	bl SNDi_UnlockMutex
+	movs r0, #1
 .Larm7_03801496:
 	add sp, #4
 	pop {r4, r5, r6, r7}
@@ -2255,8 +2906,22 @@ SND_UpdateSharedWork: @ 0x038014a0
 	pop {r3}
 	bx r3
 arm7_data_03801504: @ 0x03801504
-	.word 0x038061a0, 0x68124a03, 0x18120040, 0x52114802
-	.word 0x46c04770, 0x038061a0, 0x00000260
+	.word 0x038061a0
+
+	thumb_func_start SND_SetPlayerGlobalVariable
+SND_SetPlayerGlobalVariable: @ 0x03801508
+	ldr r2, arm7_data_03801518 @ =0x038061a0
+	ldr r2, [r2]
+	lsls r0, r0, #1
+	adds r2, r2, r0
+	ldr r0, arm7_data_0380151c @ =0x00000260
+	strh r1, [r2, r0]
+	bx lr
+	.byte 0xc0, 0x46
+arm7_data_03801518: @ 0x03801518
+	.word 0x038061a0
+arm7_data_0380151c: @ 0x0380151c
+	.word 0x00000260
 
 	thumb_func_start SND_SetPlayerLocalVariable
 SND_SetPlayerLocalVariable: @ 0x03801520
@@ -2864,45 +3529,308 @@ SND_CommandProc: @ 0x03801928
 	asrs r0, r0, #0x10
 	add r0, pc
 	bx r0
-	.word 0x00530045, 0x0069005b, 0x007b0071, 0x00930085
-	.word 0x00b900ad, 0x00d500c5, 0x00f100e3, 0x01a7015b
-	.word 0x00ff01c9, 0x013b0125, 0x01510145, 0x01f301eb
-	.word 0x020301fb, 0x021b0211, 0x024d0225, 0x0239022f
-	.word 0x02550243, 0x990a9809, 0x9b0c9a0b, 0xfb8af7ff
-	.word 0x9809e103, 0xfb68f7ff, 0x9809e0ff, 0x9a0b990a
-	.word 0xf7ff9b0c, 0xe0f8fb93, 0xf7ff9809, 0xe0f4fb85
-	.word 0x990a9809, 0xfb2cf7ff, 0x9809e0ef, 0xf7ff990a
-	.word 0xe0eafae7, 0x990a9809, 0x9b0c9a0b, 0xfa2cf7ff
-	.word 0x9809e0e3, 0x21ff0e02, 0x9200400a, 0x40084979
-	.word 0x9a0b990a, 0xf7ff9b0c, 0xe0d6f9eb, 0x990a9809
-	.word 0xf7ff9a0b, 0xe0d0faa7, 0x990a9809, 0xf7ff9a0b
-	.word 0xe0cafa79, 0x990a9809, 0x04129a0b, 0xf7ff1412
-	.word 0xe0c2fd79, 0x990a9809, 0x14090409, 0xfd66f7ff
-	.word 0x9809e0bb, 0x9a0b990a, 0xf7ff9b0c, 0xe0b4fe99
-	.word 0x990a9809, 0x9b0c9a0b, 0xfe4cf7ff, 0x990be0ad
-	.word 0x40300f48, 0x0f089000, 0x90014030, 0x40300ec8
-	.word 0x0fc89002, 0x0f894030, 0x9a094031, 0xf7fd9b0a
-	.word 0xe09afd2f, 0x9001980c, 0x20009b0b, 0x98099000
-	.word 0x2200990a, 0xfdcef7ff, 0x9809e08f, 0xf7ff990a
-	.word 0xe08afeff, 0x990a9809, 0xf7ff9a0b, 0xe084fedd
-	.word 0x990a9809, 0xfebef7ff, 0x9b0ce07f, 0x990b9a09
-	.word 0x48491c1d, 0x95004005, 0x48481c0d, 0x95014005
-	.word 0x40200e08, 0x0d889002, 0x90034038, 0x48420c11
-	.word 0x91044001, 0x40200c18, 0x483f9005, 0x1c104002
-	.word 0x493f9a0a, 0x1c11400a, 0x403a0e1a, 0x403b0e9b
-	.word 0xfaecf7fd, 0x9a0be059, 0x0a119b0a, 0x40014836
-	.word 0x40229100, 0x98099201, 0x1c1a990c, 0x0a1b4022
-	.word 0xf7fd403b, 0xe048fa97, 0x9a0a9b0b, 0x40201c18
-	.word 0x98099000, 0x40211c11, 0x403a0a12, 0x4b2a0a1d
-	.word 0x1c2b401d, 0xfa46f7fd, 0x9809e037, 0xf970f7fd
-	.word 0x9809e033, 0xf8e6f7fd, 0x9809e02f, 0xf994f7fd
-	.word 0x9809e02b, 0x9a0b990a, 0xf7fd9b0c, 0xe024f8c1
-	.word 0x990a9809, 0xfe72f7fd, 0x9809e01f, 0xf7fd990a
-	.word 0xe01afe5b, 0x990a9809, 0xfebef7fd, 0x9809e015
-	.word 0xf7ff990a, 0xe010f991, 0x990a9809, 0xf96cf7ff
-	.word 0x9809e00b, 0xf7fd990a, 0xe006fe0f, 0x48119909
-	.word 0xe0026001, 0xf7ff9809
-	.byte 0x77, 0xfd
+	.short 0x0045 @ case 0 -> .Larm7_038019a0
+	.short 0x0053 @ case 1 -> .Larm7_038019ae
+	.short 0x005b @ case 2 -> .Larm7_038019b6
+	.short 0x0069 @ case 3 -> .Larm7_038019c4
+	.short 0x0071 @ case 4 -> .Larm7_038019cc
+	.short 0x007b @ case 5 -> .Larm7_038019d6
+	.short 0x0085 @ case 6 -> .Larm7_038019e0
+	.short 0x0093 @ case 7 -> .Larm7_038019ee
+	.short 0x00ad @ case 8 -> .Larm7_03801a08
+	.short 0x00b9 @ case 9 -> .Larm7_03801a14
+	.short 0x00c5 @ case 10 -> .Larm7_03801a20
+	.short 0x00d5 @ case 11 -> .Larm7_03801a30
+	.short 0x00e3 @ case 12 -> .Larm7_03801a3e
+	.short 0x00f1 @ case 13 -> .Larm7_03801a4c
+	.short 0x015b @ case 14 -> .Larm7_03801ab6
+	.short 0x01a7 @ case 15 -> .Larm7_03801b02
+	.short 0x01c9 @ case 16 -> .Larm7_03801b24
+	.short 0x00ff @ case 17 -> .Larm7_03801a5a
+	.short 0x0125 @ case 18 -> .Larm7_03801a80
+	.short 0x013b @ case 19 -> .Larm7_03801a96
+	.short 0x0145 @ case 20 -> .Larm7_03801aa0
+	.short 0x0151 @ case 21 -> .Larm7_03801aac
+	.short 0x01eb @ case 22 -> .Larm7_03801b46
+	.short 0x01f3 @ case 23 -> .Larm7_03801b4e
+	.short 0x01fb @ case 24 -> .Larm7_03801b56
+	.short 0x0203 @ case 25 -> .Larm7_03801b5e
+	.short 0x0211 @ case 26 -> .Larm7_03801b6c
+	.short 0x021b @ case 27 -> .Larm7_03801b76
+	.short 0x0225 @ case 28 -> .Larm7_03801b80
+	.short 0x024d @ case 29 -> .Larm7_03801ba8
+	.short 0x022f @ case 30 -> .Larm7_03801b8a
+	.short 0x0239 @ case 31 -> .Larm7_03801b94
+	.short 0x0243 @ case 32 -> .Larm7_03801b9e
+	.short 0x0255 @ case 33 -> .Larm7_03801bb0
+.Larm7_038019a0:
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	ldr r2, [sp, #0x2c]
+	ldr r3, [sp, #0x30]
+	bl SND_StartSeq
+	b .Larm7_03801bb6
+.Larm7_038019ae:
+	ldr r0, [sp, #0x24]
+	bl SND_StopSeq
+	b .Larm7_03801bb6
+.Larm7_038019b6:
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	ldr r2, [sp, #0x2c]
+	ldr r3, [sp, #0x30]
+	bl SND_PrepareSeq
+	b .Larm7_03801bb6
+.Larm7_038019c4:
+	ldr r0, [sp, #0x24]
+	bl SND_StartPreparedSeq
+	b .Larm7_03801bb6
+.Larm7_038019cc:
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	bl SND_PauseSeq
+	b .Larm7_03801bb6
+.Larm7_038019d6:
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	bl SND_SkipSeq
+	b .Larm7_03801bb6
+.Larm7_038019e0:
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	ldr r2, [sp, #0x2c]
+	ldr r3, [sp, #0x30]
+	bl SNDi_SetPlayerParam
+	b .Larm7_03801bb6
+.Larm7_038019ee:
+	ldr r0, [sp, #0x24]
+	lsrs r2, r0, #0x18
+	movs r1, #0xff
+	ands r2, r1
+	str r2, [sp]
+	ldr r1, arm7_data_03801be0 @ =0x00ffffff
+	ands r0, r1
+	ldr r1, [sp, #0x28]
+	ldr r2, [sp, #0x2c]
+	ldr r3, [sp, #0x30]
+	bl SNDi_SetTrackParam
+	b .Larm7_03801bb6
+.Larm7_03801a08:
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	ldr r2, [sp, #0x2c]
+	bl SND_SetTrackMute
+	b .Larm7_03801bb6
+.Larm7_03801a14:
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	ldr r2, [sp, #0x2c]
+	bl SND_SetTrackAllocatableChannel
+	b .Larm7_03801bb6
+.Larm7_03801a20:
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	ldr r2, [sp, #0x2c]
+	lsls r2, r2, #0x10
+	asrs r2, r2, #0x10
+	bl SND_SetPlayerLocalVariable
+	b .Larm7_03801bb6
+.Larm7_03801a30:
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	lsls r1, r1, #0x10
+	asrs r1, r1, #0x10
+	bl SND_SetPlayerGlobalVariable
+	b .Larm7_03801bb6
+.Larm7_03801a3e:
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	ldr r2, [sp, #0x2c]
+	ldr r3, [sp, #0x30]
+	bl StartTimer
+	b .Larm7_03801bb6
+.Larm7_03801a4c:
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	ldr r2, [sp, #0x2c]
+	ldr r3, [sp, #0x30]
+	bl StopTimer
+	b .Larm7_03801bb6
+.Larm7_03801a5a:
+	ldr r1, [sp, #0x2c]
+	lsrs r0, r1, #0x1d
+	ands r0, r6
+	str r0, [sp]
+	lsrs r0, r1, #0x1c
+	ands r0, r6
+	str r0, [sp, #4]
+	lsrs r0, r1, #0x1b
+	ands r0, r6
+	str r0, [sp, #8]
+	lsrs r0, r1, #0x1f
+	ands r0, r6
+	lsrs r1, r1, #0x1e
+	ands r1, r6
+	ldr r2, [sp, #0x24]
+	ldr r3, [sp, #0x28]
+	bl SND_SetupCapture
+	b .Larm7_03801bb6
+.Larm7_03801a80:
+	ldr r0, [sp, #0x30]
+	str r0, [sp, #4]
+	ldr r3, [sp, #0x2c]
+	movs r0, #0
+	str r0, [sp]
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	movs r2, #0
+	bl SND_SetupAlarm
+	b .Larm7_03801bb6
+.Larm7_03801a96:
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	bl SetChannelTimer
+	b .Larm7_03801bb6
+.Larm7_03801aa0:
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	ldr r2, [sp, #0x2c]
+	bl SetChannelVolume
+	b .Larm7_03801bb6
+.Larm7_03801aac:
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	bl SetChannelPan
+	b .Larm7_03801bb6
+.Larm7_03801ab6:
+	ldr r3, [sp, #0x30]
+	ldr r2, [sp, #0x24]
+	ldr r1, [sp, #0x2c]
+	adds r5, r3, #0
+	ldr r0, arm7_data_03801be4 @ =0x0000ffff
+	ands r5, r0
+	str r5, [sp]
+	adds r5, r1, #0
+	ldr r0, arm7_data_03801be8 @ =0x003fffff
+	ands r5, r0
+	str r5, [sp, #4]
+	lsrs r0, r1, #0x18
+	ands r0, r4
+	str r0, [sp, #8]
+	lsrs r0, r1, #0x16
+	ands r0, r7
+	str r0, [sp, #0xc]
+	lsrs r1, r2, #0x10
+	ldr r0, arm7_data_03801be4 @ =0x0000ffff
+	ands r1, r0
+	str r1, [sp, #0x10]
+	lsrs r0, r3, #0x10
+	ands r0, r4
+	str r0, [sp, #0x14]
+	ldr r0, arm7_data_03801be4 @ =0x0000ffff
+	ands r2, r0
+	adds r0, r2, #0
+	ldr r2, [sp, #0x28]
+	ldr r1, arm7_data_03801bec @ =0x07ffffff
+	ands r2, r1
+	adds r1, r2, #0
+	lsrs r2, r3, #0x18
+	ands r2, r7
+	lsrs r3, r3, #0x1a
+	ands r3, r7
+	bl SND_SetupChannelPcm
+	b .Larm7_03801bb6
+.Larm7_03801b02:
+	ldr r2, [sp, #0x2c]
+	ldr r3, [sp, #0x28]
+	lsrs r1, r2, #8
+	ldr r0, arm7_data_03801be4 @ =0x0000ffff
+	ands r1, r0
+	str r1, [sp]
+	ands r2, r4
+	str r2, [sp, #4]
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x30]
+	adds r2, r3, #0
+	ands r2, r4
+	lsrs r3, r3, #8
+	ands r3, r7
+	bl SND_SetupChannelPsg
+	b .Larm7_03801bb6
+.Larm7_03801b24:
+	ldr r3, [sp, #0x2c]
+	ldr r2, [sp, #0x28]
+	adds r0, r3, #0
+	ands r0, r4
+	str r0, [sp]
+	ldr r0, [sp, #0x24]
+	adds r1, r2, #0
+	ands r1, r4
+	lsrs r2, r2, #8
+	ands r2, r7
+	lsrs r5, r3, #8
+	ldr r3, arm7_data_03801be4 @ =0x0000ffff
+	ands r5, r3
+	adds r3, r5, #0
+	bl SND_SetupChannelNoise
+	b .Larm7_03801bb6
+.Larm7_03801b46:
+	ldr r0, [sp, #0x24]
+	bl SNDi_SetSurroundDecay
+	b .Larm7_03801bb6
+.Larm7_03801b4e:
+	ldr r0, [sp, #0x24]
+	bl SND_SetMasterVolume
+	b .Larm7_03801bb6
+.Larm7_03801b56:
+	ldr r0, [sp, #0x24]
+	bl SND_SetMasterPan
+	b .Larm7_03801bb6
+.Larm7_03801b5e:
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	ldr r2, [sp, #0x2c]
+	ldr r3, [sp, #0x30]
+	bl SND_SetOutputSelector
+	b .Larm7_03801bb6
+.Larm7_03801b6c:
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	bl SND_LockChannel
+	b .Larm7_03801bb6
+.Larm7_03801b76:
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	bl SND_UnlockChannel
+	b .Larm7_03801bb6
+.Larm7_03801b80:
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	bl SND_StopUnlockedChannel
+	b .Larm7_03801bb6
+.Larm7_03801b8a:
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	bl SND_InvalidateSeq
+	b .Larm7_03801bb6
+.Larm7_03801b94:
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	bl SND_InvalidateBank
+	b .Larm7_03801bb6
+.Larm7_03801b9e:
+	ldr r0, [sp, #0x24]
+	ldr r1, [sp, #0x28]
+	bl SND_InvalidateWave
+	b .Larm7_03801bb6
+.Larm7_03801ba8:
+	ldr r1, [sp, #0x24]
+	ldr r0, arm7_data_03801bf0 @ =0x038061a0
+	str r1, [r0]
+	b .Larm7_03801bb6
+.Larm7_03801bb0:
+	ldr r0, [sp, #0x24]
+	bl ReadDriverInfo
 .Larm7_03801bb6:
 	ldr r5, [sp, #0x1c]
 .Larm7_03801bb8:
@@ -2928,7 +3856,14 @@ SND_CommandProc: @ 0x03801928
 	pop {r4, r5, r6, r7}
 	pop {r3}
 	bx r3
-	.word 0x00ffffff, 0x0000ffff, 0x003fffff, 0x07ffffff
+arm7_data_03801be0: @ 0x03801be0
+	.word 0x00ffffff
+arm7_data_03801be4: @ 0x03801be4
+	.word 0x0000ffff
+arm7_data_03801be8: @ 0x03801be8
+	.word 0x003fffff
+arm7_data_03801bec: @ 0x03801bec
+	.word 0x07ffffff
 arm7_data_03801bf0: @ 0x03801bf0
 	.word 0x038061a0
 arm7_data_03801bf4: @ 0x03801bf4
@@ -4185,15 +5120,68 @@ CARDi_TaskThread: @ 0x03802494
 	asrs r0, r0, #0x10
 	add r0, pc
 	bx r0
-	.byte 0x7f, 0x00
-	.word 0x001b007f, 0x002b0021, 0x0031007b, 0x004d003f
-	.word 0x007b005b, 0x00750069, 0xfd26f7ff, 0xf7ffe02e
-	.word 0x6821ff33, 0xe0296088, 0x60076820, 0x6822e026
-	.word 0x691168d0, 0xf7ff6952, 0xe01ffcf3, 0x69106822
-	.word 0x695268d1, 0xfc70f7ff, 0x6822e018, 0x68d16910
-	.word 0xf7ff6952, 0xe011fca7, 0x69106822, 0x695268d1
-	.word 0xfc2ef7ff, 0x6821e00a, 0x69496908, 0xfbf8f7ff
-	.word 0xf7ffe004, 0xe001fbd5
+	.short 0x007f @ case 0 -> .Larm7_038025b8
+	.short 0x007f @ case 1 -> .Larm7_038025b8
+	.short 0x001b @ case 2 -> .Larm7_03802554
+	.short 0x0021 @ case 3 -> .Larm7_0380255a
+	.short 0x002b @ case 4 -> .Larm7_03802564
+	.short 0x007b @ case 5 -> .Larm7_038025b4
+	.short 0x0031 @ case 6 -> .Larm7_0380256a
+	.short 0x003f @ case 7 -> .Larm7_03802578
+	.short 0x004d @ case 8 -> .Larm7_03802586
+	.short 0x005b @ case 9 -> .Larm7_03802594
+	.short 0x007b @ case 10 -> .Larm7_038025b4
+	.short 0x0069 @ case 11 -> .Larm7_038025a2
+	.short 0x0075 @ case 12 -> .Larm7_038025ae
+.Larm7_03802554:
+	bl CARDi_InitStatusRegister
+	b .Larm7_038025b8
+.Larm7_0380255a:
+	bl CARDi_ReadRomIDCore
+	ldr r1, [r4]
+	str r0, [r1, #8]
+	b .Larm7_038025b8
+.Larm7_03802564:
+	ldr r0, [r4]
+	str r7, [r0]
+	b .Larm7_038025b8
+.Larm7_0380256a:
+	ldr r2, [r4]
+	ldr r0, [r2, #0xc]
+	ldr r1, [r2, #0x10]
+	ldr r2, [r2, #0x14]
+	bl CARDi_ReadBackupCore
+	b .Larm7_038025b8
+.Larm7_03802578:
+	ldr r2, [r4]
+	ldr r0, [r2, #0x10]
+	ldr r1, [r2, #0xc]
+	ldr r2, [r2, #0x14]
+	bl CARDi_WriteBackupCore
+	b .Larm7_038025b8
+.Larm7_03802586:
+	ldr r2, [r4]
+	ldr r0, [r2, #0x10]
+	ldr r1, [r2, #0xc]
+	ldr r2, [r2, #0x14]
+	bl CARDi_ProgramBackupCore
+	b .Larm7_038025b8
+.Larm7_03802594:
+	ldr r2, [r4]
+	ldr r0, [r2, #0x10]
+	ldr r1, [r2, #0xc]
+	ldr r2, [r2, #0x14]
+	bl CARDi_VerifyBackupCore
+	b .Larm7_038025b8
+.Larm7_038025a2:
+	ldr r1, [r4]
+	ldr r0, [r1, #0x10]
+	ldr r1, [r1, #0x14]
+	bl CARDi_EraseBackupSectorCore
+	b .Larm7_038025b8
+.Larm7_038025ae:
+	bl CARDi_EraseChipCore
+	b .Larm7_038025b8
 .Larm7_038025b4:
 	ldr r0, [r4]
 	str r7, [r0]
@@ -4263,13 +5251,44 @@ CARDi_OnFifoRecv: @ 0x03802610
 	asrs r2, r2, #0x10
 	add r2, pc
 	bx r2
-	.byte 0x1b, 0x00
-	.word 0x00390049, 0x00390039, 0x00390039, 0x00390039
-	.word 0x00390039, 0x00390039, 0x2a006882, 0x2a01d013
-	.word 0x6001d111, 0x31fc1c01, 0x2110680a, 0x1c01430a
-	.word 0x600a31fc, 0x1c01e007, 0x680a31fc, 0x430a2110
-	.word 0x31fc1c01
-	.byte 0x0a, 0x60
+	.short 0x001b @ case 0 -> .Larm7_03802654
+	.short 0x0049 @ case 1 -> .Larm7_03802682
+	.short 0x0039 @ case 2 -> .Larm7_03802672
+	.short 0x0039 @ case 3 -> .Larm7_03802672
+	.short 0x0039 @ case 4 -> .Larm7_03802672
+	.short 0x0039 @ case 5 -> .Larm7_03802672
+	.short 0x0039 @ case 6 -> .Larm7_03802672
+	.short 0x0039 @ case 7 -> .Larm7_03802672
+	.short 0x0039 @ case 8 -> .Larm7_03802672
+	.short 0x0039 @ case 9 -> .Larm7_03802672
+	.short 0x0039 @ case 10 -> .Larm7_03802672
+	.short 0x0039 @ case 11 -> .Larm7_03802672
+	.short 0x0039 @ case 12 -> .Larm7_03802672
+.Larm7_03802654:
+	ldr r2, [r0, #8]
+	cmp r2, #0
+	beq .Larm7_03802682
+	cmp r2, #1
+	bne .Larm7_03802682
+	str r1, [r0]
+	adds r1, r0, #0
+	adds r1, #0xfc
+	ldr r2, [r1]
+	movs r1, #0x10
+	orrs r2, r1
+	adds r1, r0, #0
+	adds r1, #0xfc
+	str r2, [r1]
+	b .Larm7_03802682
+.Larm7_03802672:
+	adds r1, r0, #0
+	adds r1, #0xfc
+	ldr r2, [r1]
+	movs r1, #0x10
+	orrs r2, r1
+	adds r1, r0, #0
+	adds r1, #0xfc
+	str r2, [r1]
 .Larm7_03802682:
 	adds r1, r0, #0
 	adds r1, #0xfc
@@ -4666,15 +5685,37 @@ SpiPxiCallback: @ 0x03802940
 	asrs r0, r0, #0x10
 	add r0, pc
 	bx r0
-	.word 0x002b0025, 0x002b000d, 0x0015001d, 0xf0001c08
-	.word 0xe00afb0d, 0xf0011c08, 0xe006fbcb, 0xf0001c08
-	.word 0xe002fe8d, 0xf0001c08
-	.byte 0x03, 0xf8
+	.short 0x0025 @ case 0 -> .Larm7_03802980
+	.short 0x002b @ case 1 -> .Larm7_03802986
+	.short 0x000d @ case 2 -> .Larm7_03802968
+	.short 0x002b @ case 3 -> .Larm7_03802986
+	.short 0x001d @ case 4 -> .Larm7_03802978
+	.short 0x0015 @ case 5 -> .Larm7_03802970
+.Larm7_03802968:
+	adds r0, r1, #0
+	bl TP_AnalyzeCommand
+	b .Larm7_03802986
+.Larm7_03802970:
+	adds r0, r1, #0
+	bl MIC_AnalyzeCommand
+	b .Larm7_03802986
+.Larm7_03802978:
+	adds r0, r1, #0
+	bl PM_AnalyzeCommand
+	b .Larm7_03802986
+.Larm7_03802980:
+	adds r0, r1, #0
+	bl NVRAM_AnalyzeCommand_veneer
 .Larm7_03802986:
 	add sp, #4
 	pop {r3}
 	bx r3
-	.word 0x46c04778, 0xe51ff004, NVRAM_AnalyzeCommand
+
+	thumb_func_start NVRAM_AnalyzeCommand_veneer
+NVRAM_AnalyzeCommand_veneer: @ 0x0380298c
+	bx pc
+	.byte 0xc0, 0x46
+	.word 0xe51ff004, NVRAM_AnalyzeCommand
 
 	thumb_func_start SpiCommonThread
 SpiCommonThread: @ 0x03802998
@@ -4699,11 +5740,31 @@ SpiCommonThread: @ 0x03802998
 	asrs r1, r1, #0x10
 	add r1, pc
 	bx r1
-	.byte 0x09, 0x00
-	.word 0x000f001b, 0xf0000015, 0xe7e8f9d1, 0xfaa0f001
-	.word 0xf000e7e5, 0xe7e2fde1, 0xf804f000, 0x46c0e7df
+	.short 0x0009 @ case 0 -> .Larm7_038029ca
+	.short 0x001b @ case 1 -> .Larm7_038029dc
+	.short 0x000f @ case 2 -> .Larm7_038029d0
+	.short 0x0015 @ case 3 -> .Larm7_038029d6
+.Larm7_038029ca:
+	bl TP_ExecuteProcess
+	b .Larm7_038029a2
+.Larm7_038029d0:
+	bl MIC_ExecuteProcess
+	b .Larm7_038029a2
+.Larm7_038029d6:
+	bl PM_ExecuteProcess
+	b .Larm7_038029a2
+.Larm7_038029dc:
+	bl NVRAM_ExecuteProcess_veneer
+	b .Larm7_038029a2
+	.byte 0xc0, 0x46
 arm7_data_038029e4: @ 0x038029e4
-	.word 0x03807e9c, 0x46c04778, 0xe51ff004, NVRAM_ExecuteProcess
+	.word 0x03807e9c
+
+	thumb_func_start NVRAM_ExecuteProcess_veneer
+NVRAM_ExecuteProcess_veneer: @ 0x038029e8
+	bx pc
+	.byte 0xc0, 0x46
+	.word 0xe51ff004, NVRAM_ExecuteProcess
 
 	thumb_func_start SPIi_CheckEntry
 SPIi_CheckEntry: @ 0x038029f4
@@ -5494,20 +6555,100 @@ TP_AnalyzeCommand: @ 0x03802f88
 	asrs r2, r2, #0x10
 	add r2, pc
 	bx r2
-	.byte 0x17, 0x00
-	.word 0x008d002f, 0x21ff0009, 0x04004008, 0xf7ff0c00
-	.word 0xe056fe7f, 0x1c212000, 0xf7ff1c02, 0x2800fd0f
-	.word 0x1c20d14f, 0xf7ff2104, 0xe04afd83, 0x2a006a0a
-	.word 0x1c20d004, 0xf7ff2103, 0xe042fd7b, 0x401022ff
-	.word 0x0c030400, 0xd0012b00, 0xd9042b04, 0x21021c20
-	.word 0xfd6ef7ff, 0x8849e035, 0x42814821, 0x1c20d304
-	.word 0xf7ff2102, 0xe02cfd65, 0x20009100, 0x22021c21
-	.word 0xfce4f7ff, 0xd1042800, 0x21041c20, 0xfd58f7ff
-	.word 0x2101e01f, 0x62014812, 0x6a08e01b, 0xd0042802
-	.word 0x21031c20, 0xfd4cf7ff, 0x2000e013, 0x1c021c21
-	.word 0xfcccf7ff, 0xd1042800, 0x21041c20, 0xfd40f7ff
-	.word 0x2103e007, 0x62014806
-	.byte 0x03, 0xe0
+	.short 0x0017 @ case 0 -> .Larm7_03802ff0
+	.short 0x002f @ case 1 -> .Larm7_03803008
+	.short 0x008d @ case 2 -> .Larm7_03803066
+	.short 0x0009 @ case 3 -> .Larm7_03802fe2
+.Larm7_03802fe2:
+	movs r1, #0xff
+	ands r0, r1
+	lsls r0, r0, #0x10
+	lsrs r0, r0, #0x10
+	bl SetStability
+	b .Larm7_0380309e
+.Larm7_03802ff0:
+	movs r0, #0
+	adds r1, r4, #0
+	adds r2, r0, #0
+	bl SPIi_SetEntry
+	cmp r0, #0
+	bne .Larm7_0380309e
+	adds r0, r4, #0
+	movs r1, #4
+	bl SPIi_ReturnResult
+	b .Larm7_0380309e
+.Larm7_03803008:
+	ldr r2, [r1, #0x20]
+	cmp r2, #0
+	beq .Larm7_03803018
+	adds r0, r4, #0
+	movs r1, #3
+	bl SPIi_ReturnResult
+	b .Larm7_0380309e
+.Larm7_03803018:
+	movs r2, #0xff
+	ands r0, r2
+	lsls r0, r0, #0x10
+	lsrs r3, r0, #0x10
+	cmp r3, #0
+	beq .Larm7_03803028
+	cmp r3, #4
+	bls .Larm7_03803032
+.Larm7_03803028:
+	adds r0, r4, #0
+	movs r1, #2
+	bl SPIi_ReturnResult
+	b .Larm7_0380309e
+.Larm7_03803032:
+	ldrh r1, [r1, #2]
+	ldr r0, arm7_data_038030bc @ =0x00000107
+	cmp r1, r0
+	blo .Larm7_03803044
+	adds r0, r4, #0
+	movs r1, #2
+	bl SPIi_ReturnResult
+	b .Larm7_0380309e
+.Larm7_03803044:
+	str r1, [sp]
+	movs r0, #0
+	adds r1, r4, #0
+	movs r2, #2
+	bl SPIi_SetEntry
+	cmp r0, #0
+	bne .Larm7_0380305e
+	adds r0, r4, #0
+	movs r1, #4
+	bl SPIi_ReturnResult
+	b .Larm7_0380309e
+.Larm7_0380305e:
+	movs r1, #1
+	ldr r0, arm7_data_038030ac @ =0x03808094
+	str r1, [r0, #0x20]
+	b .Larm7_0380309e
+.Larm7_03803066:
+	ldr r0, [r1, #0x20]
+	cmp r0, #2
+	beq .Larm7_03803076
+	adds r0, r4, #0
+	movs r1, #3
+	bl SPIi_ReturnResult
+	b .Larm7_0380309e
+.Larm7_03803076:
+	movs r0, #0
+	adds r1, r4, #0
+	adds r2, r0, #0
+	bl SPIi_SetEntry
+	cmp r0, #0
+	bne .Larm7_0380308e
+	adds r0, r4, #0
+	movs r1, #4
+	bl SPIi_ReturnResult
+	b .Larm7_0380309e
+.Larm7_0380308e:
+	movs r1, #3
+	ldr r0, arm7_data_038030ac @ =0x03808094
+	str r1, [r0, #0x20]
+	b .Larm7_0380309e
 .Larm7_03803096:
 	adds r0, r4, #0
 	movs r1, #1
@@ -5527,7 +6668,9 @@ arm7_data_038030b0: @ 0x038030b0
 arm7_data_038030b4: @ 0x038030b4
 	.word 0x01000000
 arm7_data_038030b8: @ 0x038030b8
-	.word 0x0000ff00, 0x00000107
+	.word 0x0000ff00
+arm7_data_038030bc: @ 0x038030bc
+	.word 0x00000107
 
 	thumb_func_start TP_Init
 TP_Init: @ 0x038030c0
@@ -6243,21 +7386,78 @@ PM_ExecuteProcess: @ 0x0380359c
 	asrs r1, r1, #0x10
 	add r1, pc
 	bx r1
-	.byte 0x0d, 0x00
-	.word 0x006b008b, 0x00490025, 0x21010083, 0x62014824
-	.word 0x482468a1, 0x68e18001, 0x80014823, 0xfa34f000
-	.word 0x2104e037, 0x6201481e, 0x628268a2, 0x624168e1
-	.word 0x0c000410, 0x0e090609, 0xf964f000, 0x21002064
-	.word 0xfa6ef7ff, 0x2103e025, 0x62014815, 0x628168a1
-	.word 0x0c040408, 0xf0001c20, 0x1c01f91f, 0x04203470
-	.word 0xf7ff0c00, 0xe014fa5d, 0x490d2002, 0x68a06208
-	.word 0xf0006248, 0x2063f9a5, 0xf7ff2100, 0xe008fa51
-	.word 0xf00068a0, 0xe004f97b
+	.short 0x000d @ case 0 -> .Larm7_038035f6
+	.short 0x008b @ case 1 -> .Larm7_03803674
+	.short 0x006b @ case 2 -> .Larm7_03803654
+	.short 0x0025 @ case 3 -> .Larm7_0380360e
+	.short 0x0049 @ case 4 -> .Larm7_03803632
+	.short 0x0083 @ case 5 -> .Larm7_0380366c
+.Larm7_038035f6:
+	movs r1, #1
+	ldr r0, arm7_data_0380368c @ =0x03808178
+	str r1, [r0, #0x20]
+	ldr r1, [r4, #8]
+	ldr r0, arm7_data_03803690 @ =0x03808170
+	strh r1, [r0]
+	ldr r1, [r4, #0xc]
+	ldr r0, arm7_data_03803694 @ =0x0380816c
+	strh r1, [r0]
+	bl PMi_DoSleep
+	b .Larm7_0380367e
+.Larm7_0380360e:
+	movs r1, #4
+	ldr r0, arm7_data_0380368c @ =0x03808178
+	str r1, [r0, #0x20]
+	ldr r2, [r4, #8]
+	str r2, [r0, #0x28]
+	ldr r1, [r4, #0xc]
+	str r1, [r0, #0x24]
+	lsls r0, r2, #0x10
+	lsrs r0, r0, #0x10
+	lsls r1, r1, #0x18
+	lsrs r1, r1, #0x18
+	bl PMi_SetRegister
+	movs r0, #0x64
+	movs r1, #0
+	bl SPIi_ReturnResult
+	b .Larm7_0380367e
+.Larm7_03803632:
+	movs r1, #3
+	ldr r0, arm7_data_0380368c @ =0x03808178
+	str r1, [r0, #0x20]
+	ldr r1, [r4, #8]
+	str r1, [r0, #0x28]
+	lsls r0, r1, #0x10
+	lsrs r4, r0, #0x10
+	adds r0, r4, #0
+	bl PMi_GetRegister
+	adds r1, r0, #0
+	adds r4, #0x70
+	lsls r0, r4, #0x10
+	lsrs r0, r0, #0x10
+	bl SPIi_ReturnResult
+	b .Larm7_0380367e
+.Larm7_03803654:
+	movs r0, #2
+	ldr r1, arm7_data_0380368c @ =0x03808178
+	str r0, [r1, #0x20]
+	ldr r0, [r4, #8]
+	str r0, [r1, #0x24]
+	bl PMi_SwitchUtilityProc
+	movs r0, #0x63
+	movs r1, #0
+	bl SPIi_ReturnResult
+	b .Larm7_0380367e
+.Larm7_0380366c:
+	ldr r0, [r4, #8]
+	bl PMi_SetLED
+	b .Larm7_0380367e
 .Larm7_03803674:
 	lsls r0, r0, #0x10
 	lsrs r0, r0, #0x10
 	movs r1, #1
 	bl SPIi_ReturnResult
+.Larm7_0380367e:
 	movs r0, #3
 	bl SPIi_ReleaseException
 .Larm7_03803684:
@@ -6265,7 +7465,12 @@ PM_ExecuteProcess: @ 0x0380359c
 	pop {r4, r5}
 	pop {r3}
 	bx r3
-	.word 0x03808178, 0x03808170, 0x0380816c
+arm7_data_0380368c: @ 0x0380368c
+	.word 0x03808178
+arm7_data_03803690: @ 0x03803690
+	.word 0x03808170
+arm7_data_03803694: @ 0x03803694
+	.word 0x0380816c
 
 	thumb_func_start PM_AnalyzeCommand
 PM_AnalyzeCommand: @ 0x03803698
@@ -6314,20 +7519,101 @@ PM_AnalyzeCommand: @ 0x03803698
 	asrs r0, r0, #0x10
 	add r0, pc
 	bx r0
-	.byte 0x11, 0x00
-	.word 0x00cb001b, 0x003f007f, 0x00a50063, 0x206000b9
-	.word 0xf7ff2100, 0xe05bfa03, 0x48348869, 0x91004001
-	.word 0x1c212003, 0x25ff2202, 0xf7ff402b, 0x2800f97d
-	.word 0x1c20d14e, 0xf7ff2104, 0xe049f9f1, 0x482b8869
-	.word 0x91004001, 0x1c212003, 0x25ff2202, 0xf7ff402b
-	.word 0x2800f96b, 0x1c20d13c, 0xf7ff2104, 0xe037f9df
-	.word 0x1c212003, 0x4d212201, 0xf7ff402b, 0x2800f95d
-	.word 0x1c20d12e, 0xf7ff2104, 0xe029f9d1, 0x1c212003
-	.word 0x26ff2201, 0x041b4033, 0x4d18886e, 0x4333402e
-	.word 0xf94af7ff, 0xd11b2800, 0x21041c20, 0xf9bef7ff
-	.word 0x20ffe016, 0x1c184003, 0xfa3cf000, 0x21002066
-	.word 0xf9b4f7ff, 0xf000e00c, 0x1c01fa2f, 0x04092067
-	.word 0xf7ff0c09, 0xe003f9ab
+	.short 0x0011 @ case 0 -> .Larm7_038036fe
+	.short 0x001b @ case 1 -> .Larm7_03803708
+	.short 0x00cb @ case 2 -> .Larm7_038037b8
+	.short 0x007f @ case 3 -> .Larm7_0380376c
+	.short 0x003f @ case 4 -> .Larm7_0380372c
+	.short 0x0063 @ case 5 -> .Larm7_03803750
+	.short 0x00a5 @ case 6 -> .Larm7_03803792
+	.short 0x00b9 @ case 7 -> .Larm7_038037a6
+.Larm7_038036fe:
+	movs r0, #0x60
+	movs r1, #0
+	bl SPIi_ReturnResult
+	b .Larm7_038037c0
+.Larm7_03803708:
+	ldrh r1, [r5, #2]
+	ldr r0, arm7_data_038037dc @ =0x0000ffff
+	ands r1, r0
+	str r1, [sp]
+	movs r0, #3
+	adds r1, r4, #0
+	movs r2, #2
+	movs r5, #0xff
+	ands r3, r5
+	bl SPIi_SetEntry
+	cmp r0, #0
+	bne .Larm7_038037c0
+	adds r0, r4, #0
+	movs r1, #4
+	bl SPIi_ReturnResult
+	b .Larm7_038037c0
+.Larm7_0380372c:
+	ldrh r1, [r5, #2]
+	ldr r0, arm7_data_038037dc @ =0x0000ffff
+	ands r1, r0
+	str r1, [sp]
+	movs r0, #3
+	adds r1, r4, #0
+	movs r2, #2
+	movs r5, #0xff
+	ands r3, r5
+	bl SPIi_SetEntry
+	cmp r0, #0
+	bne .Larm7_038037c0
+	adds r0, r4, #0
+	movs r1, #4
+	bl SPIi_ReturnResult
+	b .Larm7_038037c0
+.Larm7_03803750:
+	movs r0, #3
+	adds r1, r4, #0
+	movs r2, #1
+	ldr r5, arm7_data_038037dc @ =0x0000ffff
+	ands r3, r5
+	bl SPIi_SetEntry
+	cmp r0, #0
+	bne .Larm7_038037c0
+	adds r0, r4, #0
+	movs r1, #4
+	bl SPIi_ReturnResult
+	b .Larm7_038037c0
+.Larm7_0380376c:
+	movs r0, #3
+	adds r1, r4, #0
+	movs r2, #1
+	movs r6, #0xff
+	ands r3, r6
+	lsls r3, r3, #0x10
+	ldrh r6, [r5, #2]
+	ldr r5, arm7_data_038037dc @ =0x0000ffff
+	ands r6, r5
+	orrs r3, r6
+	bl SPIi_SetEntry
+	cmp r0, #0
+	bne .Larm7_038037c0
+	adds r0, r4, #0
+	movs r1, #4
+	bl SPIi_ReturnResult
+	b .Larm7_038037c0
+.Larm7_03803792:
+	movs r0, #0xff
+	ands r3, r0
+	adds r0, r3, #0
+	bl PM_SetLEDPattern
+	movs r0, #0x66
+	movs r1, #0
+	bl SPIi_ReturnResult
+	b .Larm7_038037c0
+.Larm7_038037a6:
+	bl PM_GetLEDPattern
+	adds r1, r0, #0
+	movs r0, #0x67
+	lsls r1, r1, #0x10
+	lsrs r1, r1, #0x10
+	bl SPIi_ReturnResult
+	b .Larm7_038037c0
 .Larm7_038037b8:
 	adds r0, r4, #0
 	movs r1, #1
@@ -6346,7 +7632,9 @@ arm7_data_038037d0: @ 0x038037d0
 arm7_data_038037d4: @ 0x038037d4
 	.word 0x01000000
 arm7_data_038037d8: @ 0x038037d8
-	.word 0x0000ff00, 0x0000ffff
+	.word 0x0000ff00
+arm7_data_038037dc: @ 0x038037dc
+	.word 0x0000ffff
 
 	thumb_func_start PM_Init
 PM_Init: @ 0x038037e0
@@ -6617,19 +7905,88 @@ PMi_SwitchUtilityProc: @ 0x038039ac
 	asrs r0, r0, #0x10
 	add r0, pc
 	bx r0
-	.byte 0xad, 0x00
-	.word 0x002f0021, 0x004b003d, 0x005b0053, 0x006b0063
-	.word 0x007b0073, 0x008b0083, 0x00a30093, 0x2001009b
-	.word 0xf916f000, 0xf7ff2001, 0xe03effbd, 0xf0002003
-	.word 0x2003f90f, 0xffb6f7ff, 0x2002e037, 0xf908f000
-	.word 0xf7ff2002, 0xe030ffaf, 0xf7ff2004, 0xe02cff2b
-	.word 0xf7ff2004, 0xe028ff19, 0xf7ff2008, 0xe024ff23
-	.word 0xf7ff2008, 0xe020ff11, 0xf7ff200c, 0xe01cff1b
-	.word 0xf7ff200c, 0xe018ff09, 0xf7ff2001, 0xe014ff13
-	.word 0xf7ff2001, 0xe010ff01, 0xf7ff2002, 0xe00cfefd
-	.word 0xf7ff2002, 0xe008ff07, 0xf7ff2040, 0xe004fef5
-	.word 0xf97cf7fb, 0xf7ff2040
-	.byte 0xfd, 0xfe
+	.short 0x00ad @ case 0 -> .Larm7_03803a6e
+	.short 0x0021 @ case 1 -> .Larm7_038039e2
+	.short 0x002f @ case 2 -> .Larm7_038039f0
+	.short 0x003d @ case 3 -> .Larm7_038039fe
+	.short 0x004b @ case 4 -> .Larm7_03803a0c
+	.short 0x0053 @ case 5 -> .Larm7_03803a14
+	.short 0x005b @ case 6 -> .Larm7_03803a1c
+	.short 0x0063 @ case 7 -> .Larm7_03803a24
+	.short 0x006b @ case 8 -> .Larm7_03803a2c
+	.short 0x0073 @ case 9 -> .Larm7_03803a34
+	.short 0x007b @ case 10 -> .Larm7_03803a3c
+	.short 0x0083 @ case 11 -> .Larm7_03803a44
+	.short 0x008b @ case 12 -> .Larm7_03803a4c
+	.short 0x0093 @ case 13 -> .Larm7_03803a54
+	.short 0x00a3 @ case 14 -> .Larm7_03803a64
+	.short 0x009b @ case 15 -> .Larm7_03803a5c
+.Larm7_038039e2:
+	movs r0, #1
+	bl PM_SetLEDPattern
+	movs r0, #1
+	bl PMi_SetLED
+	b .Larm7_03803a6e
+.Larm7_038039f0:
+	movs r0, #3
+	bl PM_SetLEDPattern
+	movs r0, #3
+	bl PMi_SetLED
+	b .Larm7_03803a6e
+.Larm7_038039fe:
+	movs r0, #2
+	bl PM_SetLEDPattern
+	movs r0, #2
+	bl PMi_SetLED
+	b .Larm7_03803a6e
+.Larm7_03803a0c:
+	movs r0, #4
+	bl PMi_SetControl
+	b .Larm7_03803a6e
+.Larm7_03803a14:
+	movs r0, #4
+	bl PMi_ResetControl
+	b .Larm7_03803a6e
+.Larm7_03803a1c:
+	movs r0, #8
+	bl PMi_SetControl
+	b .Larm7_03803a6e
+.Larm7_03803a24:
+	movs r0, #8
+	bl PMi_ResetControl
+	b .Larm7_03803a6e
+.Larm7_03803a2c:
+	movs r0, #0xc
+	bl PMi_SetControl
+	b .Larm7_03803a6e
+.Larm7_03803a34:
+	movs r0, #0xc
+	bl PMi_ResetControl
+	b .Larm7_03803a6e
+.Larm7_03803a3c:
+	movs r0, #1
+	bl PMi_SetControl
+	b .Larm7_03803a6e
+.Larm7_03803a44:
+	movs r0, #1
+	bl PMi_ResetControl
+	b .Larm7_03803a6e
+.Larm7_03803a4c:
+	movs r0, #2
+	bl PMi_ResetControl
+	b .Larm7_03803a6e
+.Larm7_03803a54:
+	movs r0, #2
+	bl PMi_SetControl
+	b .Larm7_03803a6e
+.Larm7_03803a5c:
+	movs r0, #0x40
+	bl PMi_ResetControl
+	b .Larm7_03803a6e
+.Larm7_03803a64:
+	bl SND_BeginSleep
+	movs r0, #0x40
+	bl PMi_SetControl
 .Larm7_03803a6e:
 	add sp, #4
 	pop {r3}
@@ -6821,7 +8178,15 @@ OS_DisableIrqMask_veneer: @ 0x03803bf0
 OS_SetIrqMask_veneer: @ 0x03803bfc
 	bx pc
 	.byte 0xc0, 0x46
-	.word 0xe51ff004, OS_SetIrqMask, 0x68004801, 0x46c04770
+	.word 0xe51ff004, OS_SetIrqMask
+
+	thumb_func_start PM_GetLEDPattern
+PM_GetLEDPattern: @ 0x03803c08
+	ldr r0, arm7_data_03803c10 @ =0x038081a8
+	ldr r0, [r0]
+	bx lr
+	.byte 0xc0, 0x46
+arm7_data_03803c10: @ 0x03803c10
 	.word 0x038081a8
 
 	thumb_func_start PM_SetLEDPattern
@@ -7413,11 +8778,4 @@ arm7_data_03804090: @ 0x03804090
 arm7_data_03804094: @ 0x03804094
 	.word 0x0400010c
 arm7_data_03804098: @ 0x03804098
-	.word 0x0400010e, 0x42904a16, 0x2300d206, 0x86cb4915
-	.word 0x86881a10, 0x47702001, 0x42884913, 0x2301d207
-	.word 0x86cb4910, 0x1a100980, 0x1c188688, 0x490f4770
-	.word 0xd2074288, 0x490b2302, 0x0a0086cb, 0x86881a10
-	.word 0x47702001, 0x4288490a, 0x2303d207, 0x86cb4905
-	.word 0x1a100a80, 0x20018688, 0x20004770, 0x46c04770
-	.word 0x00010000, 0x0380911c, 0x00400000, 0x01000000
-	.word 0x04000000
+	.word 0x0400010e

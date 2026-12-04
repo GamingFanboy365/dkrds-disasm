@@ -2712,7 +2712,7 @@ TussleToken_InitCollisionResult: @ 0x020eb780
 ov00_data_020eb790: @ 0x020eb790
 	.word CollisionResult_Init
 ov00_data_020eb794: @ 0x020eb794
-	.word 0x0205db28
+	.word Collision_FilterExclude100Unused2
 
 	thumb_func_start TussleToken_CanBeTakenBy
 TussleToken_CanBeTakenBy: @ 0x020eb798

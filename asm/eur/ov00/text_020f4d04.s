@@ -479,7 +479,7 @@ ov00_data_020f50b4: @ 0x020f50b4
 ov00_data_020f50b8: @ 0x020f50b8
 	.word 0x3df99785
 ov00_data_020f50bc: @ 0x020f50bc
-	.word 0x0205ef2c
+	.word Collision_FilterExclude108Unused
 
 	thumb_func_start Obj058_Draw
 Obj058_Draw: @ 0x020f50c0

@@ -3475,8 +3475,8 @@
 0x02038e54 Racer_VfuncC8Impl
 0x0203cf38 thunk_Racer_Draw
 #
-0x0205229c Obj0EEB_Dtor  # vtable 0x0209A18C: a subclass of MessageBox that no constructor stores (unused)
-0x020522b8 Obj0EEB_DeletingDtor
+0x0205229c UnusedMessageBox_Dtor  # vtable 0x0209A18C: a subclass of MessageBox that no constructor stores (unused)
+0x020522b8 UnusedMessageBox_DeletingDtor
 0x0203401c Racer_GetStatModifiers  # (racer, kind 0-13) -> 0x18-byte s16 modifier block from table 0x02097C70[info(+0xBC)->0x24]; for vfunc 0x3C
 0x020340b4 Racer_StartBoost  # (racer, kind): +0x808 = &0x02097FA4[kind*0x1C], +0x80C timer = def[4], +0x84C = kind, vfunc 0x5C(1)
 0x0203411c Racer_StartScaledBoost  # (racer, scale): boost kind 10, timer *= scale; scale saved to / read from ghost(+0x1CC)+0xC
@@ -4138,7 +4138,7 @@
 0x020513f0 SoundRecorder_IsInState1  # state == SoundRecorder_State1 (fade-in / setup); from WishesScene_SoundRecorderUpdate
 0x02051434 SoundRecorder_IsInState8  # state == SoundRecorder_State8 (fade out then back to State1); from WishesScene_SoundRecorderUpdate
 0x02051790 SoundRecorder_CopyRecording  # if a new recording +0x10C exists and was accepted (+0xF6): Heap_Alloc copy of it, else 0
-0x02051990 MessageBox_DtorBase  # MessageBox_Dtor body without delete; called by Obj0EEB_Dtor/DeletingDtor
+0x02051990 MessageBox_DtorBase  # MessageBox_Dtor body without delete; called by UnusedMessageBox_Dtor/DeletingDtor
 0x02051aa0 MessageBox_Close  # destroys text sprite +0x9C, state MessageBox_State3 (closes the window); MessageBox = typewriter message box
 0x02051acc MessageBox_SetText  # (this, text id): +0xC8 = id, then MessageBox_Paginate
 0x02051adc MessageBox_ShowText  # (this, text id): SetText; hidden (State4) -> State1 reopens window, else restart in State2
@@ -4157,8 +4157,8 @@
 0x02052264 MessageBox_SetSkipTyping  # +0xB5 = 1: State2 completes each page at once
 0x0205226c MessageBox_State3  # state 0x0209A17C: closes the window (func_02015758), then MessageBox_State4
 0x02052288 MessageBox_State4  # state 0x0209A12C: idle/hidden; on entry +0xB4 = 1
-0x020522d8 Obj0EEB_PopItem  # removes the last of +0xCC entries (8 bytes at +0xD0: flag, sprite) and destroys its sprite
-0x0205230c Obj0EEB_ClearItems  # Obj0EEB_PopItem until count +0xCC is 0; from Obj0EEB dtors
+0x020522d8 UnusedMessageBox_PopItem  # removes the last of +0xCC entries (8 bytes at +0xD0: flag, sprite) and destroys its sprite
+0x0205230c UnusedMessageBox_ClearItems  # UnusedMessageBox_PopItem until count +0xCC is 0; from UnusedMessageBox dtors
 0x020525e8 Obj047Collider_TestXZ  # collider vtable 0x0209D514 slot 2 (Obj047+0x5C): other XZ (+0xC,+0x14) within radius^2 +0x40 -> 1 else -1
 0x02052644 Obj047Collider_GetSize  # collider vtable 0x0209D514 slot 0: out s16[3] = {radius>>4, 0x6400, radius>>4} (cylinder)
 0x02052658 Obj047Collider_Dispatch  # collider vtable 0x0209D514 slot 1: (this, other) -> other->vtable[1](other, this)
@@ -6003,3 +6003,16 @@
 0x0208ba00 SceneList_StaticInit  # clears scene list 0x020D2464, registers List_Dtor
 0x0208ba5c BossScenes_StaticInit  # Scene_Ctor on 6 descriptors (0x020D254C..0x020D259C), registers BossScene_DescriptorDtor
 0x0208bb48 NameTagList_StaticInit  # NameTagList 0x020D25B8 (vtable 0x02099E90), 8 NameTags of 0x38; registers NameTagList_StaticDtor
+0x020624c4 CPS_SocSetUdpCallback  # network.c: current thread's CPS socket (CPS+4 ->+0xA4) +0x38 = r0; SOCLi_CreateSocketCallBack passes SOCLi_UdpRecvCallback
+0x02062508 CPS_SocDup  # network.c: arg thread +0xA4 = current thread's CPS socket; SOCLi_CreateSocketCallBack, before CPS_SocUse
+0x02066c7c cert_parse_date  # ssl.o: ASN.1 UTCTime(0x17, YY<50 -> 20xx)/GeneralizedTime digits -> year<<16|month<<8|day; cert_item validity
+0x02066ce4 cert_append_dn  # ssl.o: appends ", " + n chars to a 0x100-byte DN string (cert_item, buffers +0x5B0/+0x6B0)
+0x02068890 WcmCountBits  # system.c (ARM): popcount via clz loop; WcmWmcbScanEx on the channel mask (&0x3FFE)
+0x020688b4 WcmCountLeadingZeros  # system.c (ARM): returns clz(r0); WcmWmcbScanEx computes 32-clz(channel) for next scan channel
+# unreferenced collision filters: no caller or pointer in the game
+0x0205dad0 Collision_FilterExclude100Unused1  # range flags & 0x100 == 0 -> 1; unreferenced (same test as Collision_FilterExclude100)
+0x0205daec Collision_FilterRequire400Unused  # range flags & 0x400 -> 1; unreferenced
+0x0205db28 Collision_FilterExclude100Unused2  # range flags & 0x100 == 0 -> 1; unreferenced
+0x0205db48 Collision_FilterExclude500Unused  # range flags & 0x500 == 0 -> 1; unreferenced
+0x0205db58 Collision_FilterExclude40100Unused  # range flags & 0x40100 == 0 -> 1; unreferenced
+0x0205db70 Collision_FilterExclude108Unused  # range flags & 0x108 == 0 -> 1; unreferenced

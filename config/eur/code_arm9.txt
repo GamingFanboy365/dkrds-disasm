@@ -29,3 +29,10 @@
 0x02084a1a label
 0x020010b4 thumb
 0x020017b4 thumb
+# unreferenced collision filters (found as .word after their neighbours)
+0x0205ee8c arm
+0x0205eea8 arm
+0x0205eee4 arm
+0x0205ef04 arm
+0x0205ef14 arm
+0x0205ef2c arm

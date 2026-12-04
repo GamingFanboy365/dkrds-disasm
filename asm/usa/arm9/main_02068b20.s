@@ -15,17 +15,75 @@ WcmWmcbEndDCF: @ 0x02068b20
 	asrs r0, r0, #0x10
 	add r0, pc
 	bx r0
-	.word 0x0087000b, 0x00870097, 0x482a0097, 0x482a6801
-	.word 0x280c5808, 0x200ad107, 0xfcdaf000, 0xfc80f000
-	.word 0xbc08b001, 0x48254718, 0xf0122100, 0x2802fdb9
-	.word 0x2803d03d, 0x2808d010, 0x200cd116, 0xfcc8f000
-	.word 0x491c2001, 0x491e680a, 0x22001851, 0xf0004b1d
-	.word 0xb001fd13, 0x4718bc08, 0xf000200a, 0xf000fcb9
-	.word 0xb001fc5f, 0x4718bc08, 0xf000200b, 0x2007fcb1
-	.word 0x680a4910, 0x18514912, 0x4b132200, 0xfcfcf000
-	.word 0xbc08b001, 0x200a4718, 0xfca2f000, 0xfc48f000
-	.word 0xbc08b001
-	.byte 0x18, 0x47
+	.short 0x000b @ case 0 -> .L02068b42
+	.short 0x0087 @ case 1 -> .L02068bbe
+	.short 0x0097 @ case 2 -> .L02068bce
+	.short 0x0087 @ case 3 -> .L02068bbe
+	.short 0x0097 @ case 4 -> .L02068bce
+.L02068b42:
+	ldr r0, data_02068bec @ =0x020d4aac
+	ldr r1, [r0]
+	ldr r0, data_02068bf0 @ =0x00002260
+	ldr r0, [r1, r0]
+	cmp r0, #0xc
+	bne .L02068b5e
+	movs r0, #0xa
+	bl WcmSetPhase
+	bl WcmWmReset
+	add sp, #4
+	pop {r3}
+	bx r3
+.L02068b5e:
+	ldr r0, data_02068bf4 @ =0x02068cd9
+	movs r1, #0
+	bl WM_Disconnect
+	cmp r0, #2
+	beq .L02068be6
+	cmp r0, #3
+	beq .L02068b90
+	cmp r0, #8
+	bne .L02068ba0
+	movs r0, #0xc
+	bl WcmSetPhase
+	movs r0, #1
+	ldr r1, data_02068bec @ =0x020d4aac
+	ldr r2, [r1]
+	ldr r1, data_02068bf8 @ =0x00002140
+	adds r1, r2, r1
+	movs r2, #0
+	ldr r3, data_02068bfc @ =0x000008b4
+	bl WcmNotify
+	add sp, #4
+	pop {r3}
+	bx r3
+.L02068b90:
+	movs r0, #0xa
+	bl WcmSetPhase
+	bl WcmWmReset
+	add sp, #4
+	pop {r3}
+	bx r3
+.L02068ba0:
+	movs r0, #0xb
+	bl WcmSetPhase
+	movs r0, #7
+	ldr r1, data_02068bec @ =0x020d4aac
+	ldr r2, [r1]
+	ldr r1, data_02068bf8 @ =0x00002140
+	adds r1, r2, r1
+	movs r2, #0
+	ldr r3, data_02068c00 @ =0x000008c0
+	bl WcmNotify
+	add sp, #4
+	pop {r3}
+	bx r3
+.L02068bbe:
+	movs r0, #0xa
+	bl WcmSetPhase
+	bl WcmWmReset
+	add sp, #4
+	pop {r3}
+	bx r3
 .L02068bce:
 	movs r0, #0xb
 	bl WcmSetPhase
@@ -37,13 +95,22 @@ WcmWmcbEndDCF: @ 0x02068b20
 	movs r2, #0
 	ldr r3, data_02068c04 @ =0x000008d3
 	bl WcmNotify
+.L02068be6:
 	add sp, #4
 	pop {r3}
 	bx r3
 data_02068bec: @ 0x02068bec
-	.word 0x020d4aac, 0x00002260, WcmWmcbDisconnect
+	.word 0x020d4aac
+data_02068bf0: @ 0x02068bf0
+	.word 0x00002260
+data_02068bf4: @ 0x02068bf4
+	.word WcmWmcbDisconnect
 data_02068bf8: @ 0x02068bf8
-	.word 0x00002140, 0x000008b4, 0x000008c0
+	.word 0x00002140
+data_02068bfc: @ 0x02068bfc
+	.word 0x000008b4
+data_02068c00: @ 0x02068c00
+	.word 0x000008c0
 data_02068c04: @ 0x02068c04
 	.word 0x000008d3
 
@@ -163,13 +230,48 @@ WcmWmcbDisconnect: @ 0x02068cd8
 	asrs r0, r0, #0x10
 	add r0, pc
 	bx r0
-	.word 0x004b000b, 0x004b005b, 0x481b005b, 0x481b6802
-	.word 0x280c5810, 0x200ad107, 0xfbfef000, 0xfba4f000
-	.word 0xbc08b001, 0x21004718, 0x52114815, 0xf0002003
-	.word 0x2000fbf3, 0x680a4910, 0x18514912, 0x4b121c02
-	.word 0xfc3ef000, 0xbc08b001, 0x200a4718, 0xfbe4f000
-	.word 0xfb8af000, 0xbc08b001
-	.byte 0x18, 0x47
+	.short 0x000b @ case 0 -> .L02068cfa
+	.short 0x004b @ case 1 -> .L02068d3a
+	.short 0x005b @ case 2 -> .L02068d4a
+	.short 0x004b @ case 3 -> .L02068d3a
+	.short 0x005b @ case 4 -> .L02068d4a
+.L02068cfa:
+	ldr r0, data_02068d68 @ =0x020d4aac
+	ldr r2, [r0]
+	ldr r0, data_02068d6c @ =0x00002260
+	ldr r0, [r2, r0]
+	cmp r0, #0xc
+	bne .L02068d16
+	movs r0, #0xa
+	bl WcmSetPhase
+	bl WcmWmReset
+	add sp, #4
+	pop {r3}
+	bx r3
+.L02068d16:
+	movs r1, #0
+	ldr r0, data_02068d70 @ =0x00002282
+	strh r1, [r2, r0]
+	movs r0, #3
+	bl WcmSetPhase
+	movs r0, #0
+	ldr r1, data_02068d68 @ =0x020d4aac
+	ldr r2, [r1]
+	ldr r1, data_02068d74 @ =0x00002140
+	adds r1, r2, r1
+	adds r2, r0, #0
+	ldr r3, data_02068d78 @ =0x0000083d
+	bl WcmNotify
+	add sp, #4
+	pop {r3}
+	bx r3
+.L02068d3a:
+	movs r0, #0xa
+	bl WcmSetPhase
+	bl WcmWmReset
+	add sp, #4
+	pop {r3}
+	bx r3
 .L02068d4a:
 	movs r0, #0xb
 	bl WcmSetPhase
@@ -185,9 +287,15 @@ WcmWmcbDisconnect: @ 0x02068cd8
 	pop {r3}
 	bx r3
 data_02068d68: @ 0x02068d68
-	.word 0x020d4aac, 0x00002260, 0x00002282
+	.word 0x020d4aac
+data_02068d6c: @ 0x02068d6c
+	.word 0x00002260
+data_02068d70: @ 0x02068d70
+	.word 0x00002282
 data_02068d74: @ 0x02068d74
-	.word 0x00002140, 0x0000083d
+	.word 0x00002140
+data_02068d78: @ 0x02068d78
+	.word 0x0000083d
 data_02068d7c: @ 0x02068d7c
 	.word 0x0000084f
 
@@ -207,12 +315,44 @@ WcmWmcbConnect: @ 0x02068d80
 	asrs r0, r0, #0x10
 	add r0, pc
 	bx r0
-	.byte 0x1b, 0x00
-	.word 0x0167014d, 0x01670167, 0x01570167, 0x01670167
-	.word 0x01670167, 0x01570157, 0x29098921, 0x2900dc13
-	.word 0xe083da00, 0x44781848, 0x04008900, 0x44781400
-	.word 0x00fb4700, 0x00fb00fb, 0x00fb00fb, 0x014b00fb
-	.word 0x001d006f, 0x291a001d, 0xe097d100, 0x484de06e
+	.short 0x001b @ case 0 -> .L02068db4
+	.short 0x014d @ case 1 -> .L02068ee6
+	.short 0x0167 @ case 2 -> .L02068f00
+	.short 0x0167 @ case 3 -> .L02068f00
+	.short 0x0167 @ case 4 -> .L02068f00
+	.short 0x0167 @ case 5 -> .L02068f00
+	.short 0x0157 @ case 6 -> .L02068ef0
+	.short 0x0167 @ case 7 -> .L02068f00
+	.short 0x0167 @ case 8 -> .L02068f00
+	.short 0x0167 @ case 9 -> .L02068f00
+	.short 0x0167 @ case 10 -> .L02068f00
+	.short 0x0157 @ case 11 -> .L02068ef0
+	.short 0x0157 @ case 12 -> .L02068ef0
+.L02068db4:
+	ldrh r1, [r4, #8]
+	cmp r1, #9
+	bgt .L02068de2
+	cmp r1, #0
+	bge .L02068dc0
+	b .L02068ec8
+.L02068dc0:
+	adds r0, r1, r1
+	add r0, pc
+	ldrh r0, [r0, #8]
+	lsls r0, r0, #0x10
+	asrs r0, r0, #0x10
+	add r0, pc
+	bx r0
+	.short 0x00fb @ case 0 -> .L02068ec8
+	.word 0x00fb00fb, 0x00fb00fb, 0x014b00fb, 0x001d006f
+	.byte 0x1d, 0x00
+.L02068de2:
+	cmp r1, #0x1a
+	bne .L02068de8
+	b .L02068f18
+.L02068de8:
+	b .L02068ec8
+	.byte 0x4d, 0x48
 	.word 0x4a4d6801, 0x3a08588a, 0xd9002a04, 0x1892e08e
 	.word 0x8912447a, 0x14120412, 0x4710447a, 0x001d0011
 	.word 0x0111000b, 0x2200002b, 0x520a4844, 0xf000200c
@@ -226,11 +366,34 @@ WcmWmcbConnect: @ 0x02068d80
 	.word 0x492c680a, 0x22001851, 0xf0004b2b, 0xbc10fb8b
 	.word 0x4718bc08, 0xf000200b, 0x2007fb31, 0x680a491d
 	.word 0x18514924, 0x4b252200, 0xfb7cf000, 0xbc08bc10
-	.word 0xf0004718, 0xbc10facb, 0x4718bc08, 0xf000200b
-	.word 0x2007fb1d, 0x680a4913, 0x1851491a, 0x4b1c8922
-	.word 0xfb68f000, 0xbc08bc10, 0x89e24718, 0x6801480d
-	.word 0x520a4818, 0xf0002008, 0xf000fb09, 0xbc10faaf
-	.word 0x4718bc08
+	.word 0xf0004718, 0xbc10facb, 0x4718bc08
+.L02068ec8:
+	movs r0, #0xb
+	bl WcmSetPhase
+	movs r0, #7
+	ldr r1, data_02068f20 @ =0x020d4aac
+	ldr r2, [r1]
+	ldr r1, data_02068f40 @ =0x00002140
+	adds r1, r2, r1
+	ldrh r2, [r4, #8]
+	ldr r3, data_02068f4c @ =0x00000804
+	bl WcmNotify
+	pop {r4}
+	pop {r3}
+	bx r3
+.L02068ee6:
+	ldrh r2, [r4, #0xe]
+	ldr r0, data_02068f20 @ =0x020d4aac
+	ldr r1, [r0]
+	ldr r0, data_02068f50 @ =0x000022f8
+	strh r2, [r1, r0]
+.L02068ef0:
+	movs r0, #8
+	bl WcmSetPhase
+	bl WcmWmReset
+	pop {r4}
+	pop {r3}
+	bx r3
 .L02068f00:
 	movs r0, #0xb
 	bl WcmSetPhase
@@ -242,6 +405,7 @@ WcmWmcbConnect: @ 0x02068d80
 	movs r2, #0
 	ldr r3, data_02068f54 @ =0x0000081b
 	bl WcmNotify
+.L02068f18:
 	pop {r4}
 	pop {r3}
 	bx r3
@@ -250,7 +414,10 @@ data_02068f20: @ 0x02068f20
 	.word 0x020d4aac, 0x00002260, 0x00002282, 0x00002280
 	.word 0x000007d7, WcmWmcbStartDCF, 0x00001500, 0x00000620
 data_02068f40: @ 0x02068f40
-	.word 0x00002140, 0x000007ed, 0x000007f6, 0x00000804
+	.word 0x00002140, 0x000007ed, 0x000007f6
+data_02068f4c: @ 0x02068f4c
+	.word 0x00000804
+data_02068f50: @ 0x02068f50
 	.word 0x000022f8
 data_02068f54: @ 0x02068f54
 	.word 0x0000081b
@@ -269,9 +436,27 @@ WcmWmcbEndScan: @ 0x02068f58
 	asrs r0, r0, #0x10
 	add r0, pc
 	bx r0
-	.word 0x0023000b, 0x002d002d, 0x2003002d, 0xfac4f000
-	.word 0x1c012000, 0x4b0b1c02, 0xfb12f000, 0xbc08b001
-	.word 0xf0004718, 0xb001fa61, 0x4718bc08
+	.short 0x000b @ case 0 -> .L02068f7a
+	.short 0x0023 @ case 1 -> .L02068f92
+	.short 0x002d @ case 2 -> .L02068f9c
+	.short 0x002d @ case 3 -> .L02068f9c
+	.short 0x002d @ case 4 -> .L02068f9c
+.L02068f7a:
+	movs r0, #3
+	bl WcmSetPhase
+	movs r0, #0
+	adds r1, r0, #0
+	adds r2, r0, #0
+	ldr r3, data_02068fb4 @ =0x00000783
+	bl WcmNotify
+	add sp, #4
+	pop {r3}
+	bx r3
+.L02068f92:
+	bl WcmWmReset
+	add sp, #4
+	pop {r3}
+	bx r3
 .L02068f9c:
 	movs r0, #0xb
 	bl WcmSetPhase
@@ -283,6 +468,7 @@ WcmWmcbEndScan: @ 0x02068f58
 	add sp, #4
 	pop {r3}
 	bx r3
+data_02068fb4: @ 0x02068fb4
 	.word 0x00000783
 data_02068fb8: @ 0x02068fb8
 	.word 0x00000793
@@ -305,31 +491,189 @@ WcmWmcbScanEx: @ 0x02068fbc
 	asrs r0, r0, #0x10
 	add r0, pc
 	bx r0
-	.byte 0x0b, 0x00
-	.word 0x017f0173, 0x017f017f, 0x68014863, 0x58084863
-	.word 0xd1082805, 0xf0002006, 0x2000fa89, 0x1c021c01
-	.word 0xf0004b5f, 0x4a5cfad7, 0x495c6810, 0x29065841
-	.word 0x2907d004, 0x290dd071, 0xe079d074, 0x49592307
-	.word 0x89305243, 0xd1212805, 0x48576812, 0x49575810
-	.word 0xf00a5a51, 0x2700ed78, 0x280089f0, 0x1c35dd16
-	.word 0x97011c34, 0x1c296920, 0x88093150, 0xf9eef001
-	.word 0x9000484f, 0x99012007, 0x1c336922, 0xfa8ef000
-	.word 0x1d241cad, 0x89f01c7f, 0xdbeb4287, 0x68014842
-	.word 0x58084848, 0x1c024948, 0x428a400a, 0x4947d117
-	.word 0xf7ff4008, 0x1c01ec08, 0xd0102900, 0x6802483a
-	.word 0x58144843, 0xf0201c20, 0x2900ebf6, 0x4841d107
-	.word 0x20089000, 0x1c222100, 0xf0001c0b, 0x8970fa67
-	.word 0xec02f7ff, 0x1a082120, 0x0c000400, 0xfa96f000
-	.word 0x40812101, 0x492c104b, 0x4837680a, 0x680a5213
-	.word 0x5810482d, 0x5a51492d, 0xed24f00a, 0x680a4926
-	.word 0x1810482f, 0x1c526802, 0x48306002, 0x4926680a
-	.word 0xf0121851, 0x1c04fa31, 0x482de00a, 0xfa98f012
-	.word 0xe0051c04, 0xf9aaf000, 0xbcf0b003, 0x4718bc08
-	.word 0xd02c2c02, 0xd00e2c03, 0xd10c2c08, 0xf000200c
-	.word 0x2001f9f5, 0x1c0a2100, 0xf0004b22, 0xb003fa43
-	.word 0xbc08bcf0, 0x200b4718, 0xf9e8f000, 0x21002007
-	.word 0x4b1d1c0a, 0xfa36f000, 0xbcf0b003, 0x4718bc08
-	.word 0xf984f000, 0xbcf0b003, 0x4718bc08
+	.short 0x000b @ case 0 -> .L02068fe4
+	.short 0x0173 @ case 1 -> .L0206914c
+	.short 0x017f @ case 2 -> .L02069158
+	.short 0x017f @ case 3 -> .L02069158
+	.short 0x017f @ case 4 -> .L02069158
+.L02068fe4:
+	ldr r0, data_02069174 @ =0x020d4aac
+	ldr r1, [r0]
+	ldr r0, data_02069178 @ =0x00002260
+	ldr r0, [r1, r0]
+	cmp r0, #5
+	bne .L02069002
+	movs r0, #6
+	bl WcmSetPhase
+	movs r0, #0
+	adds r1, r0, #0
+	adds r2, r0, #0
+	ldr r3, data_0206917c @ =0x00000704
+	bl WcmNotify
+.L02069002:
+	ldr r2, data_02069174 @ =0x020d4aac
+	ldr r0, [r2]
+	ldr r1, data_02069178 @ =0x00002260
+	ldr r1, [r0, r1]
+	cmp r1, #6
+	beq .L02069018
+	cmp r1, #7
+	beq .L020690f6
+	cmp r1, #0xd
+	beq .L02069100
+	b .L0206910c
+.L02069018:
+	movs r3, #7
+	ldr r1, data_02069180 @ =0x00002280
+	strh r3, [r0, r1]
+	ldrh r0, [r6, #8]
+	cmp r0, #5
+	bne .L02069068
+	ldr r2, [r2]
+	ldr r0, data_02069184 @ =0x00002288
+	ldr r0, [r2, r0]
+	ldr r1, data_02069188 @ =0x0000228c
+	ldrh r1, [r2, r1]
+	blx DC_InvalidateRange
+	movs r7, #0
+	ldrh r0, [r6, #0xe]
+	cmp r0, #0
+	ble .L02069068
+	adds r5, r6, #0
+	adds r4, r6, #0
+	str r7, [sp, #4]
+.L02069040:
+	ldr r0, [r4, #0x10]
+	adds r1, r5, #0
+	adds r1, #0x50
+	ldrh r1, [r1]
+	bl WCMi_EntryApList
+	ldr r0, data_0206918c @ =0x0000071a
+	str r0, [sp]
+	movs r0, #7
+	ldr r1, [sp, #4]
+	ldr r2, [r4, #0x10]
+	adds r3, r6, #0
+	bl WcmNotifyEx
+	adds3 r5, r5, 2
+	adds3 r4, r4, 4
+	adds3 r7, r7, 1
+	ldrh r0, [r6, #0xe]
+	cmp r7, r0
+	blt .L02069040
+.L02069068:
+	ldr r0, data_02069174 @ =0x020d4aac
+	ldr r1, [r0]
+	ldr r0, data_02069190 @ =0x00002264
+	ldr r0, [r1, r0]
+	ldr r1, data_02069194 @ =0x00c00000
+	adds r2, r0, #0
+	ands r2, r1
+	cmp r2, r1
+	bne .L020690aa
+	ldr r1, data_02069198 @ =0x00003ffe
+	ands r0, r1
+	blx WcmCountBits
+	adds r1, r0, #0
+	cmp r1, #0
+	beq .L020690aa
+	ldr r0, data_02069174 @ =0x020d4aac
+	ldr r2, [r0]
+	ldr r0, data_0206919c @ =0x00002284
+	ldr r4, [r2, r0]
+	adds r0, r4, #0
+	blx _u32_div_f
+	cmp r1, #0
+	bne .L020690aa
+	ldr r0, data_020691a0 @ =0x00000728
+	str r0, [sp]
+	movs r0, #8
+	movs r1, #0
+	adds r2, r4, #0
+	adds r3, r1, #0
+	bl WcmNotifyEx
+.L020690aa:
+	ldrh r0, [r6, #0xa]
+	blx WcmCountLeadingZeros
+	movs r1, #0x20
+	subs r0, r1, r0
+	lsls r0, r0, #0x10
+	lsrs r0, r0, #0x10
+	bl WcmGetNextScanChannel
+	movs r1, #1
+	lsls r1, r0
+	asrs r3, r1, #1
+	ldr r1, data_02069174 @ =0x020d4aac
+	ldr r2, [r1]
+	ldr r0, data_020691a4 @ =0x0000228e
+	strh r3, [r2, r0]
+	ldr r2, [r1]
+	ldr r0, data_02069184 @ =0x00002288
+	ldr r0, [r2, r0]
+	ldr r1, data_02069188 @ =0x0000228c
+	ldrh r1, [r2, r1]
+	blx DC_InvalidateRange
+	ldr r1, data_02069174 @ =0x020d4aac
+	ldr r2, [r1]
+	ldr r0, data_0206919c @ =0x00002284
+	adds r0, r2, r0
+	ldr r2, [r0]
+	adds3 r2, r2, 1
+	str r2, [r0]
+	ldr r0, data_020691a8 @ =0x02068fbd
+	ldr r2, [r1]
+	ldr r1, data_02069184 @ =0x00002288
+	adds r1, r2, r1
+	bl WM_StartScanEx
+	adds r4, r0, #0
+	b .L0206910c
+.L020690f6:
+	ldr r0, data_020691ac @ =0x02068f59
+	bl WM_EndScan
+	adds r4, r0, #0
+	b .L0206910c
+.L02069100:
+	bl WcmWmReset
+	add sp, #0xc
+	pop {r4, r5, r6, r7}
+	pop {r3}
+	bx r3
+.L0206910c:
+	cmp r4, #2
+	beq .L0206916a
+	cmp r4, #3
+	beq .L02069132
+	cmp r4, #8
+	bne .L02069132
+	movs r0, #0xc
+	bl WcmSetPhase
+	movs r0, #1
+	movs r1, #0
+	adds r2, r1, #0
+	ldr r3, data_020691b0 @ =0x00000753
+	bl WcmNotify
+	add sp, #0xc
+	pop {r4, r5, r6, r7}
+	pop {r3}
+	bx r3
+.L02069132:
+	movs r0, #0xb
+	bl WcmSetPhase
+	movs r0, #7
+	movs r1, #0
+	adds r2, r1, #0
+	ldr r3, data_020691b4 @ =0x0000075c
+	bl WcmNotify
+	add sp, #0xc
+	pop {r4, r5, r6, r7}
+	pop {r3}
+	bx r3
+.L0206914c:
+	bl WcmWmReset
+	add sp, #0xc
+	pop {r4, r5, r6, r7}
+	pop {r3}
+	bx r3
 .L02069158:
 	movs r0, #0xb
 	bl WcmSetPhase
@@ -338,15 +682,45 @@ WcmWmcbScanEx: @ 0x02068fbc
 	adds r2, r1, #0
 	ldr r3, data_020691b8 @ =0x0000076d
 	bl WcmNotify
+.L0206916a:
 	add sp, #0xc
 	pop {r4, r5, r6, r7}
 	pop {r3}
 	bx r3
 	.byte 0xc0, 0x46
-	.word 0x020d4aac, 0x00002260, 0x00000704, 0x00002280
-	.word 0x00002288, 0x0000228c, 0x0000071a, 0x00002264
-	.word 0x00c00000, 0x00003ffe, 0x00002284, 0x00000728
-	.word 0x0000228e, WcmWmcbScanEx, WcmWmcbEndScan, 0x00000753
+data_02069174: @ 0x02069174
+	.word 0x020d4aac
+data_02069178: @ 0x02069178
+	.word 0x00002260
+data_0206917c: @ 0x0206917c
+	.word 0x00000704
+data_02069180: @ 0x02069180
+	.word 0x00002280
+data_02069184: @ 0x02069184
+	.word 0x00002288
+data_02069188: @ 0x02069188
+	.word 0x0000228c
+data_0206918c: @ 0x0206918c
+	.word 0x0000071a
+data_02069190: @ 0x02069190
+	.word 0x00002264
+data_02069194: @ 0x02069194
+	.word 0x00c00000
+data_02069198: @ 0x02069198
+	.word 0x00003ffe
+data_0206919c: @ 0x0206919c
+	.word 0x00002284
+data_020691a0: @ 0x020691a0
+	.word 0x00000728
+data_020691a4: @ 0x020691a4
+	.word 0x0000228e
+data_020691a8: @ 0x020691a8
+	.word WcmWmcbScanEx
+data_020691ac: @ 0x020691ac
+	.word WcmWmcbEndScan
+data_020691b0: @ 0x020691b0
+	.word 0x00000753
+data_020691b4: @ 0x020691b4
 	.word 0x0000075c
 data_020691b8: @ 0x020691b8
 	.word 0x0000076d
@@ -368,33 +742,222 @@ WcmWmcbCommon: @ 0x020691bc
 	asrs r2, r2, #0x10
 	add r2, pc
 	bx r2
-	.word 0x0177000b, 0x01a301a3, 0x880201a3, 0xdc112a19
-	.word 0xda542a19, 0xd87c2a06, 0x44781890, 0x04008900
-	.word 0x44781400, 0x00ed4700, 0x00ed00ed, 0x0029001f
-	.word 0x00830069, 0xdc022a1d, 0xd03a2a1d, 0x2a27e069
-	.word 0xe066d04a, 0xf0124862, 0x1c01f855, 0xf011e061
-	.word 0x2800fb4b, 0x2804d001, 0x2001e00c, 0xf968f000
-	.word 0x1c012000, 0x4b5b1c02, 0xf9b6f000, 0xbc10b002
-	.word 0x4718bc08, 0xf000200b, 0x2007f95b, 0x1c0a2100
-	.word 0xf0004b55, 0xb002f9a9, 0xbc08bc10, 0x20034718
-	.word 0xf94ef000, 0x1c012000, 0x4b501c02, 0xf99cf000
-	.word 0xbc10b002, 0x4718bc08, 0xf0124849, 0x1c01f80f
-	.word 0x4847e02f, 0xf0132100, 0x1c01f929, 0x4848e029
-	.word 0x48436804, 0x5c614947, 0x5ca24a47, 0x18e34b47
-	.word 0xf8bef013, 0xe01c1c01, 0x68014841, 0x580b4844
-	.word 0x1c1a4844, 0x42824002, 0x2001d101, 0x2000e000
-	.word 0x0c020400, 0x40034840, 0xd0014283, 0xe0002301
-	.word 0x92002300, 0x4a3e483d, 0x22001889, 0xf9b6f012
-	.word 0x29021c01, 0x2903d057, 0x2908d017, 0x200cd115
-	.word 0xf906f000, 0x6801482e, 0x5e084836, 0xd1022805
-	.word 0x18094833, 0x2100e000, 0x22002001, 0xf0004b32
-	.word 0xb002f94b, 0xbc08bc10, 0x200b4718, 0xf8f0f000
-	.word 0x68014823, 0x5e08482b, 0xd1022805, 0x18094828
-	.word 0x2100e000, 0x22002007, 0xf0004b28, 0xb002f935
-	.word 0xbc08bc10, 0x200c4718, 0xf8daf000, 0x68014818
-	.word 0x5e084820, 0xd1022805, 0x1809481d, 0x2100e000
-	.word 0x22002001, 0xf0004b1e, 0xb002f91f, 0xbc08bc10
-	.byte 0x18, 0x47
+	.short 0x000b @ case 0 -> .L020691e2
+	.short 0x0177 @ case 1 -> .L0206934e
+	.short 0x01a3 @ case 2 -> .L0206937a
+	.short 0x01a3 @ case 3 -> .L0206937a
+	.short 0x01a3 @ case 4 -> .L0206937a
+.L020691e2:
+	ldrh r2, [r0]
+	cmp r2, #0x19
+	bgt .L0206920c
+	cmp r2, #0x19
+	bge .L02069296
+	cmp r2, #6
+	bhi .L020692ea
+	adds r0, r2, r2
+	add r0, pc
+	ldrh r0, [r0, #8]
+	lsls r0, r0, #0x10
+	asrs r0, r0, #0x10
+	add r0, pc
+	bx r0
+	.short 0x00ed @ case 0 -> .L020692ea
+	.short 0x00ed @ case 1 -> .L020692ea
+	.short 0x00ed @ case 2 -> .L020692ea
+	.short 0x001f @ case 3 -> .L0206921c
+	.short 0x0029 @ case 4 -> .L02069226
+	.short 0x0069 @ case 5 -> .L02069266
+	.short 0x0083 @ case 6 -> .L02069280
+.L0206920c:
+	cmp r2, #0x1d
+	bgt .L02069216
+	cmp r2, #0x1d
+	beq .L0206928a
+	b .L020692ea
+.L02069216:
+	cmp r2, #0x27
+	beq .L020692b0
+	b .L020692ea
+.L0206921c:
+	ldr r0, data_020693a8 @ =0x020691bd
+	bl WM_PowerOn
+	adds r1, r0, #0
+	b .L020692ea
+.L02069226:
+	bl WM_Finish
+	cmp r0, #0
+	beq .L02069232
+	cmp r0, #4
+	b .L0206924c
+.L02069232:
+	movs r0, #1
+	bl WcmSetPhase
+	movs r0, #0
+	adds r1, r0, #0
+	adds r2, r0, #0
+	ldr r3, data_020693ac @ =0x00000663
+	bl WcmNotify
+	add sp, #8
+	pop {r4}
+	pop {r3}
+	bx r3
+.L0206924c:
+	movs r0, #0xb
+	bl WcmSetPhase
+	movs r0, #7
+	movs r1, #0
+	adds r2, r1, #0
+	ldr r3, data_020693b0 @ =0x0000066c
+	bl WcmNotify
+	add sp, #8
+	pop {r4}
+	pop {r3}
+	bx r3
+.L02069266:
+	movs r0, #3
+	bl WcmSetPhase
+	movs r0, #0
+	adds r1, r0, #0
+	adds r2, r0, #0
+	ldr r3, data_020693b4 @ =0x00000673
+	bl WcmNotify
+	add sp, #8
+	pop {r4}
+	pop {r3}
+	bx r3
+.L02069280:
+	ldr r0, data_020693a8 @ =0x020691bd
+	bl WM_Disable
+	adds r1, r0, #0
+	b .L020692ea
+.L0206928a:
+	ldr r0, data_020693a8 @ =0x020691bd
+	movs r1, #0
+	bl WM_SetBeaconIndication
+	adds r1, r0, #0
+	b .L020692ea
+.L02069296:
+	ldr r0, data_020693b8 @ =0x020d4aac
+	ldr r4, [r0]
+	ldr r0, data_020693a8 @ =0x020691bd
+	ldr r1, data_020693bc @ =0x00002250
+	ldrb r1, [r4, r1]
+	ldr r2, data_020693c0 @ =0x00002251
+	ldrb r2, [r4, r2]
+	ldr r3, data_020693c4 @ =0x00002200
+	adds r3, r4, r3
+	bl WM_SetWEPKeyEx
+	adds r1, r0, #0
+	b .L020692ea
+.L020692b0:
+	ldr r0, data_020693b8 @ =0x020d4aac
+	ldr r1, [r0]
+	ldr r0, data_020693c8 @ =0x00002264
+	ldr r3, [r1, r0]
+	ldr r0, data_020693cc @ =0x000c0000
+	adds r2, r3, #0
+	ands r2, r0
+	cmp r2, r0
+	bne .L020692c6
+	movs r0, #1
+	b .L020692c8
+.L020692c6:
+	movs r0, #0
+.L020692c8:
+	lsls r0, r0, #0x10
+	lsrs r2, r0, #0x10
+	ldr r0, data_020693d0 @ =0x00030000
+	ands r3, r0
+	cmp r3, r0
+	beq .L020692d8
+	movs r3, #1
+	b .L020692da
+.L020692d8:
+	movs r3, #0
+.L020692da:
+	str r2, [sp]
+	ldr r0, data_020693d4 @ =0x02068d81
+	ldr r2, data_020693d8 @ =0x00002140
+	adds r1, r1, r2
+	movs r2, #0
+	bl WM_StartConnectEx
+	adds r1, r0, #0
+.L020692ea:
+	cmp r1, #2
+	beq .L0206939e
+	cmp r1, #3
+	beq .L02069322
+	cmp r1, #8
+	bne .L02069322
+	movs r0, #0xc
+	bl WcmSetPhase
+	ldr r0, data_020693b8 @ =0x020d4aac
+	ldr r1, [r0]
+	ldr r0, data_020693dc @ =0x00002280
+	ldrsh r0, [r1, r0]
+	cmp r0, #5
+	bne .L0206930e
+	ldr r0, data_020693d8 @ =0x00002140
+	adds r1, r1, r0
+	b .L02069310
+.L0206930e:
+	movs r1, #0
+.L02069310:
+	movs r0, #1
+	movs r2, #0
+	ldr r3, data_020693e0 @ =0x000006af
+	bl WcmNotify
+	add sp, #8
+	pop {r4}
+	pop {r3}
+	bx r3
+.L02069322:
+	movs r0, #0xb
+	bl WcmSetPhase
+	ldr r0, data_020693b8 @ =0x020d4aac
+	ldr r1, [r0]
+	ldr r0, data_020693dc @ =0x00002280
+	ldrsh r0, [r1, r0]
+	cmp r0, #5
+	bne .L0206933a
+	ldr r0, data_020693d8 @ =0x00002140
+	adds r1, r1, r0
+	b .L0206933c
+.L0206933a:
+	movs r1, #0
+.L0206933c:
+	movs r0, #7
+	movs r2, #0
+	ldr r3, data_020693e4 @ =0x000006b8
+	bl WcmNotify
+	add sp, #8
+	pop {r4}
+	pop {r3}
+	bx r3
+.L0206934e:
+	movs r0, #0xc
+	bl WcmSetPhase
+	ldr r0, data_020693b8 @ =0x020d4aac
+	ldr r1, [r0]
+	ldr r0, data_020693dc @ =0x00002280
+	ldrsh r0, [r1, r0]
+	cmp r0, #5
+	bne .L02069366
+	ldr r0, data_020693d8 @ =0x00002140
+	adds r1, r1, r0
+	b .L02069368
+.L02069366:
+	movs r1, #0
+.L02069368:
+	movs r0, #1
+	movs r2, #0
+	ldr r3, data_020693e8 @ =0x000006de
+	bl WcmNotify
+	add sp, #8
+	pop {r4}
+	pop {r3}
+	bx r3
 .L0206937a:
 	movs r0, #0xb
 	bl WcmSetPhase
@@ -414,19 +977,46 @@ WcmWmcbCommon: @ 0x020691bc
 	movs r2, #0
 	ldr r3, data_020693ec @ =0x000006e8
 	bl WcmNotify
+.L0206939e:
 	add sp, #8
 	pop {r4}
 	pop {r3}
 	bx r3
 	.byte 0xc0, 0x46
-	.word WcmWmcbCommon, 0x00000663, 0x0000066c, 0x00000673
+data_020693a8: @ 0x020693a8
+	.word WcmWmcbCommon
+data_020693ac: @ 0x020693ac
+	.word 0x00000663
+data_020693b0: @ 0x020693b0
+	.word 0x0000066c
+data_020693b4: @ 0x020693b4
+	.word 0x00000673
 data_020693b8: @ 0x020693b8
-	.word 0x020d4aac, 0x00002250, 0x00002251, 0x00002200
-	.word 0x00002264, 0x000c0000, 0x00030000, WcmWmcbConnect
+	.word 0x020d4aac
+data_020693bc: @ 0x020693bc
+	.word 0x00002250
+data_020693c0: @ 0x020693c0
+	.word 0x00002251
+data_020693c4: @ 0x020693c4
+	.word 0x00002200
+data_020693c8: @ 0x020693c8
+	.word 0x00002264
+data_020693cc: @ 0x020693cc
+	.word 0x000c0000
+data_020693d0: @ 0x020693d0
+	.word 0x00030000
+data_020693d4: @ 0x020693d4
+	.word WcmWmcbConnect
 data_020693d8: @ 0x020693d8
 	.word 0x00002140
 data_020693dc: @ 0x020693dc
-	.word 0x00002280, 0x000006af, 0x000006b8, 0x000006de
+	.word 0x00002280
+data_020693e0: @ 0x020693e0
+	.word 0x000006af
+data_020693e4: @ 0x020693e4
+	.word 0x000006b8
+data_020693e8: @ 0x020693e8
+	.word 0x000006de
 data_020693ec: @ 0x020693ec
 	.word 0x000006e8
 
@@ -457,10 +1047,25 @@ WcmWmcbIndication: @ 0x020693f0
 	asrs r0, r0, #0x10
 	add r0, pc
 	bx r0
-	.byte 0x0b, 0x00
-	.word 0x00210017, 0x00170027, 0xf000200c, 0xb001f86b
-	.word 0x4718bc08, 0xf80ef000, 0xbc08b001, 0x200c4718
-	.word 0xf860f000
+	.short 0x000b @ case 0 -> .L0206942c
+	.short 0x0017 @ case 1 -> .L02069438
+	.short 0x0021 @ case 2 -> .L02069442
+	.short 0x0027 @ case 3 -> .L02069448
+	.short 0x0017 @ case 4 -> .L02069438
+.L0206942c:
+	movs r0, #0xc
+	bl WcmSetPhase
+	add sp, #4
+	pop {r3}
+	bx r3
+.L02069438:
+	bl WcmWmReset
+	add sp, #4
+	pop {r3}
+	bx r3
+.L02069442:
+	movs r0, #0xc
+	bl WcmSetPhase
 .L02069448:
 	add sp, #4
 	pop {r3}
@@ -1158,14 +1763,49 @@ WCM_TerminateAsync: @ 0x02069930
 	asrs r2, r2, #0x10
 	add r2, pc
 	bx r2
-	.byte 0x59, 0x00
-	.word 0x0059002b, 0x00590069, 0x00390059, 0x00590059
-	.word 0x00590069, 0x00690059, 0xf796001d, 0x2002e87c
-	.word 0xbc30b001, 0x4718bc08, 0xe874f796, 0xb0012000
-	.word 0xbc08bc30, 0x200d4718, 0xfdb2f7ff, 0x483f2209
-	.word 0x48406801, 0x1c20520a, 0xe864f796, 0xb0012003
-	.word 0xbc08bc30
-	.byte 0x18, 0x47
+	.short 0x0059 @ case 0 -> .L020699be
+	.short 0x002b @ case 1 -> .L02069990
+	.short 0x0059 @ case 2 -> .L020699be
+	.short 0x0069 @ case 3 -> .L020699ce
+	.short 0x0059 @ case 4 -> .L020699be
+	.short 0x0059 @ case 5 -> .L020699be
+	.short 0x0039 @ case 6 -> .L0206999e
+	.short 0x0059 @ case 7 -> .L020699be
+	.short 0x0059 @ case 8 -> .L020699be
+	.short 0x0069 @ case 9 -> .L020699ce
+	.short 0x0059 @ case 10 -> .L020699be
+	.short 0x0059 @ case 11 -> .L020699be
+	.short 0x0069 @ case 12 -> .L020699ce
+	.short 0x001d @ case 13 -> .L02069982
+.L02069982:
+	blx OS_RestoreInterrupts
+	movs r0, #2
+	add sp, #4
+	pop {r4, r5}
+	pop {r3}
+	bx r3
+.L02069990:
+	blx OS_RestoreInterrupts
+	movs r0, #0
+	add sp, #4
+	pop {r4, r5}
+	pop {r3}
+	bx r3
+.L0206999e:
+	movs r0, #0xd
+	bl WcmSetPhase
+	movs r2, #9
+	ldr r0, data_02069aa4 @ =0x020d4aac
+	ldr r1, [r0]
+	ldr r0, data_02069aac @ =0x00002280
+	strh r2, [r1, r0]
+	adds r0, r4, #0
+	blx OS_RestoreInterrupts
+	movs r0, #3
+	add sp, #4
+	pop {r4, r5}
+	pop {r3}
+	bx r3
 .L020699be:
 	adds r0, r4, #0
 	blx OS_RestoreInterrupts
@@ -1174,25 +1814,121 @@ WCM_TerminateAsync: @ 0x02069930
 	pop {r4, r5}
 	pop {r3}
 	bx r3
-	.byte 0x38, 0x48
-	.word 0x28015c08, 0x200dd108, 0xfd96f7ff, 0x48312209
-	.word 0x48326801, 0xe054520a, 0xf9baf011, 0x21021c05
-	.word 0xe896f00a, 0x28008828, 0x2801d004, 0x2802d016
-	.word 0xe01bd018, 0xff5cf010, 0xd11f2800, 0xf7ff2001
-	.word 0x2200fd7b, 0x68014823, 0x520a4824, 0xf7961c20
-	.word 0x2000e82e, 0xbc30b001, 0x4718bc08, 0xf0114821
-	.word 0xe00bfc39, 0xf011481f, 0xe007fc5d, 0x48192201
-	.word 0x481b6801, 0x481c540a, 0xfc84f011, 0xd0042802
-	.word 0xd0132803, 0xd0092808, 0x200de010, 0xfd54f7ff
-	.word 0x48102209, 0x48116801, 0xe012520a, 0xf7961c20
-	.word 0x2004e806, 0xbc30b001, 0x4718bc08, 0xf7ff200b
-	.word 0x1c20fd43, 0xeffaf795, 0xb0012007, 0xbc08bc30
-	.word 0x1c204718, 0xeff2f795, 0xb0012003, 0xbc08bc30
-	.word 0x46c04718
+.L020699ce:
+	ldr r0, data_02069ab0 @ =0x0000226b
+	ldrb r0, [r1, r0]
+	cmp r0, #1
+	bne .L020699e8
+	movs r0, #0xd
+	bl WcmSetPhase
+	movs r2, #9
+	ldr r0, data_02069aa4 @ =0x020d4aac
+	ldr r1, [r0]
+	ldr r0, data_02069aac @ =0x00002280
+	strh r2, [r1, r0]
+	b .L02069a92
+.L020699e8:
+	bl WMi_GetStatusAddress
+	adds r5, r0, #0
+	movs r1, #2
+	blx DC_InvalidateRange
+	ldrh r0, [r5]
+	cmp r0, #0
+	beq .L02069a04
+	cmp r0, #1
+	beq .L02069a2c
+	cmp r0, #2
+	beq .L02069a34
+	b .L02069a3c
+.L02069a04:
+	bl WM_Finish
+	cmp r0, #0
+	bne .L02069a4c
+	movs r0, #1
+	bl WcmSetPhase
+	movs r2, #0
+	ldr r0, data_02069aa4 @ =0x020d4aac
+	ldr r1, [r0]
+	ldr r0, data_02069aac @ =0x00002280
+	strh r2, [r1, r0]
+	adds r0, r4, #0
+	blx OS_RestoreInterrupts
+	movs r0, #0
+	add sp, #4
+	pop {r4, r5}
+	pop {r3}
+	bx r3
+.L02069a2c:
+	ldr r0, data_02069ab4 @ =0x020691bd
+	bl WM_Disable
+	b .L02069a4c
+.L02069a34:
+	ldr r0, data_02069ab4 @ =0x020691bd
+	bl WM_PowerOff
+	b .L02069a4c
+.L02069a3c:
+	movs r2, #1
+	ldr r0, data_02069aa4 @ =0x020d4aac
+	ldr r1, [r0]
+	ldr r0, data_02069ab0 @ =0x0000226b
+	strb r2, [r1, r0]
+	ldr r0, data_02069ab8 @ =0x020688bd
+	bl WM_Reset
+.L02069a4c:
+	cmp r0, #2
+	beq .L02069a5a
+	cmp r0, #3
+	beq .L02069a7c
+	cmp r0, #8
+	beq .L02069a6c
+	b .L02069a7c
+.L02069a5a:
+	movs r0, #0xd
+	bl WcmSetPhase
+	movs r2, #9
+	ldr r0, data_02069aa4 @ =0x020d4aac
+	ldr r1, [r0]
+	ldr r0, data_02069aac @ =0x00002280
+	strh r2, [r1, r0]
+	b .L02069a92
+.L02069a6c:
+	adds r0, r4, #0
+	blx OS_RestoreInterrupts
+	movs r0, #4
+	add sp, #4
+	pop {r4, r5}
+	pop {r3}
+	bx r3
+.L02069a7c:
+	movs r0, #0xb
+	bl WcmSetPhase
+	adds r0, r4, #0
+	blx OS_RestoreInterrupts
+	movs r0, #7
+	add sp, #4
+	pop {r4, r5}
+	pop {r3}
+	bx r3
+.L02069a92:
+	adds r0, r4, #0
+	blx OS_RestoreInterrupts
+	movs r0, #3
+	add sp, #4
+	pop {r4, r5}
+	pop {r3}
+	bx r3
+	.byte 0xc0, 0x46
 data_02069aa4: @ 0x02069aa4
 	.word 0x020d4aac
 data_02069aa8: @ 0x02069aa8
-	.word 0x00002260, 0x00002280, 0x0000226b, WcmWmcbCommon
+	.word 0x00002260
+data_02069aac: @ 0x02069aac
+	.word 0x00002280
+data_02069ab0: @ 0x02069ab0
+	.word 0x0000226b
+data_02069ab4: @ 0x02069ab4
+	.word WcmWmcbCommon
+data_02069ab8: @ 0x02069ab8
 	.word WcmWmcbReset
 
 	thumb_func_start WCM_DisconnectAsync
@@ -1894,11 +2630,29 @@ WCM_StartupAsync: @ 0x02069fa8
 	asrs r0, r0, #0x10
 	add r0, pc
 	bx r0
-	.byte 0x45, 0x00
-	.word 0x00310031, 0x0023000f, 0x00310031, 0xf7ff200b
-	.word 0x1c20fa65, 0xed1cf795, 0xbc702007, 0x4718bc08
-	.word 0xf7951c20, 0x2005ed16, 0xbc08bc70
-	.byte 0x18, 0x47
+	.short 0x0045 @ case 0 -> .L0206a06e
+	.short 0x0031 @ case 1 -> .L0206a05a
+	.short 0x0031 @ case 2 -> .L0206a05a
+	.short 0x000f @ case 3 -> .L0206a038
+	.short 0x0023 @ case 4 -> .L0206a04c
+	.short 0x0031 @ case 5 -> .L0206a05a
+	.short 0x0031 @ case 6 -> .L0206a05a
+.L0206a038:
+	movs r0, #0xb
+	bl WcmSetPhase
+	adds r0, r4, #0
+	blx OS_RestoreInterrupts
+	movs r0, #7
+	pop {r4, r5, r6}
+	pop {r3}
+	bx r3
+.L0206a04c:
+	adds r0, r4, #0
+	blx OS_RestoreInterrupts
+	movs r0, #5
+	pop {r4, r5, r6}
+	pop {r3}
+	bx r3
 .L0206a05a:
 	movs r0, #0xb
 	bl WcmSetPhase
@@ -1908,24 +2662,98 @@ WCM_StartupAsync: @ 0x02069fa8
 	pop {r4, r5, r6}
 	pop {r3}
 	bx r3
-	.byte 0x10, 0xf0
-	.word 0x2800ffef, 0xf010d114, 0x2800fc23, 0x200bd009
-	.word 0xfa42f7ff, 0xf7951c20, 0x2007ecfa, 0xbc08bc70
-	.word 0x1c204718, 0xecf2f795, 0xbc702005, 0x4718bc08
-	.word 0xf0104821, 0x2800feab, 0x200bd009, 0xfa2cf7ff
-	.word 0xf7951c20, 0x2007ece4, 0xbc08bc70, 0x481b4718
-	.word 0xf8d4f011, 0xd0042802, 0xd0152803, 0xd0092808
-	.word 0x2002e012, 0xfa18f7ff, 0x48102201, 0x48146801
-	.word 0xe013520a, 0xf7ff200c, 0x1c20fa0f, 0xecc6f795
-	.word 0xbc702001, 0x4718bc08, 0xf7ff200b, 0x1c20fa05
-	.word 0xecbcf795, 0xbc702007, 0x4718bc08, 0xf7951c20
-	.word 0x2003ecb6, 0xbc08bc70, 0x46c04718
+.L0206a06e:
+	bl WM_GetAllowedChannel
+	cmp r0, #0
+	bne .L0206a0a0
+	bl WM_Finish
+	cmp r0, #0
+	beq .L0206a092
+	movs r0, #0xb
+	bl WcmSetPhase
+	adds r0, r4, #0
+	blx OS_RestoreInterrupts
+	movs r0, #7
+	pop {r4, r5, r6}
+	pop {r3}
+	bx r3
+.L0206a092:
+	adds r0, r4, #0
+	blx OS_RestoreInterrupts
+	movs r0, #5
+	pop {r4, r5, r6}
+	pop {r3}
+	bx r3
+.L0206a0a0:
+	ldr r0, data_0206a128 @ =0x020693f1
+	bl WM_SetIndCallback
+	cmp r0, #0
+	beq .L0206a0be
+	movs r0, #0xb
+	bl WcmSetPhase
+	adds r0, r4, #0
+	blx OS_RestoreInterrupts
+	movs r0, #7
+	pop {r4, r5, r6}
+	pop {r3}
+	bx r3
+.L0206a0be:
+	ldr r0, data_0206a12c @ =0x020691bd
+	bl WM_Enable
+	cmp r0, #2
+	beq .L0206a0d2
+	cmp r0, #3
+	beq .L0206a0f8
+	cmp r0, #8
+	beq .L0206a0e4
+	b .L0206a0f8
+.L0206a0d2:
+	movs r0, #2
+	bl WcmSetPhase
+	movs r2, #1
+	ldr r0, data_0206a11c @ =0x020d4aac
+	ldr r1, [r0]
+	ldr r0, data_0206a130 @ =0x00002280
+	strh r2, [r1, r0]
+	b .L0206a10c
+.L0206a0e4:
+	movs r0, #0xc
+	bl WcmSetPhase
+	adds r0, r4, #0
+	blx OS_RestoreInterrupts
+	movs r0, #1
+	pop {r4, r5, r6}
+	pop {r3}
+	bx r3
+.L0206a0f8:
+	movs r0, #0xb
+	bl WcmSetPhase
+	adds r0, r4, #0
+	blx OS_RestoreInterrupts
+	movs r0, #7
+	pop {r4, r5, r6}
+	pop {r3}
+	bx r3
+.L0206a10c:
+	adds r0, r4, #0
+	blx OS_RestoreInterrupts
+	movs r0, #3
+	pop {r4, r5, r6}
+	pop {r3}
+	bx r3
+	.byte 0xc0, 0x46
 data_0206a11c: @ 0x0206a11c
 	.word 0x020d4aac
 data_0206a120: @ 0x0206a120
 	.word 0x00002260
 data_0206a124: @ 0x0206a124
-	.word 0x0000226c, WcmWmcbIndication, WcmWmcbCommon, 0x00002280
+	.word 0x0000226c
+data_0206a128: @ 0x0206a128
+	.word WcmWmcbIndication
+data_0206a12c: @ 0x0206a12c
+	.word WcmWmcbCommon
+data_0206a130: @ 0x0206a130
+	.word 0x00002280
 
 	thumb_func_start WCM_Finish
 WCM_Finish: @ 0x0206a134
@@ -2729,8 +3557,15 @@ WCM_SendDCFDataEx: @ 0x0206a680
 	asrs r0, r0, #0x10
 	add r0, pc
 	bx r0
-	.word 0x00130013, 0x0013002b, 0x00130013, 0x00130013
-	.byte 0x13, 0x00
+	.short 0x0013 @ case 0 -> .L0206a73a
+	.short 0x0013 @ case 1 -> .L0206a73a
+	.short 0x002b @ case 2 -> .L0206a752
+	.short 0x0013 @ case 3 -> .L0206a73a
+	.short 0x0013 @ case 4 -> .L0206a73a
+	.short 0x0013 @ case 5 -> .L0206a73a
+	.short 0x0013 @ case 6 -> .L0206a73a
+	.short 0x0013 @ case 7 -> .L0206a73a
+	.short 0x0013 @ case 8 -> .L0206a73a
 .L0206a73a:
 	ldr r0, data_0206a790 @ =0x020d4abc
 	bl OS_UnlockMutex
@@ -2742,11 +3577,34 @@ WCM_SendDCFDataEx: @ 0x0206a680
 	pop {r4, r5, r6, r7}
 	pop {r3}
 	bx r3
-	.byte 0x14, 0x48
-	.word 0xfe5af008, 0x6a404813, 0xd00c2800, 0x480b2801
-	.word 0xf926f009, 0xf7951c28, 0x2004e988, 0xb00143c0
-	.word 0xbc08bcf0, 0x48054718, 0xf91af009, 0xf7951c28
-	.word 0x1c30e97c, 0xbcf0b001, 0x4718bc08
+.L0206a752:
+	ldr r0, data_0206a7a4 @ =0x020d4ab4
+	bl OS_SleepThread
+	ldr r0, data_0206a7a8 @ =0x020d4ab0
+	ldr r0, [r0, #0x24]
+	cmp r0, #0
+	beq .L0206a77a
+	cmp r0, #1
+	ldr r0, data_0206a790 @ =0x020d4abc
+	bl OS_UnlockMutex
+	adds r0, r5, #0
+	blx OS_RestoreInterrupts
+	movs r0, #4
+	mvns r0, r0
+	add sp, #4
+	pop {r4, r5, r6, r7}
+	pop {r3}
+	bx r3
+.L0206a77a:
+	ldr r0, data_0206a790 @ =0x020d4abc
+	bl OS_UnlockMutex
+	adds r0, r5, #0
+	blx OS_RestoreInterrupts
+	adds r0, r6, #0
+	add sp, #4
+	pop {r4, r5, r6, r7}
+	pop {r3}
+	bx r3
 data_0206a790: @ 0x0206a790
 	.word 0x020d4abc
 data_0206a794: @ 0x0206a794
@@ -2756,7 +3614,11 @@ data_0206a798: @ 0x0206a798
 data_0206a79c: @ 0x0206a79c
 	.word 0x00000f00
 data_0206a7a0: @ 0x0206a7a0
-	.word WcmCpsifWmCallback, 0x020d4ab4, 0x020d4ab0
+	.word WcmCpsifWmCallback
+data_0206a7a4: @ 0x0206a7a4
+	.word 0x020d4ab4
+data_0206a7a8: @ 0x0206a7a8
+	.word 0x020d4ab0
 
 	thumb_func_start WCM_SetRecvDCFCallback
 WCM_SetRecvDCFCallback: @ 0x0206a7ac

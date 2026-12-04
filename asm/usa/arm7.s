@@ -11,7 +11,7 @@
 	.include "asm/usa/arm7/wram_037f8000.s"
 	.include "asm/usa/arm7/wram_037fc064.s"
 	.include "asm/usa/arm7/wram_03800080.s"
-	.include "asm/usa/arm7/wram_0380410c.s"
+	.include "asm/usa/arm7/wram_0380409c.s"
 
 	.section .mainmem, "ax"
 	.include "asm/usa/arm7/mainmem_027e0000.s"

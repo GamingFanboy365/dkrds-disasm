@@ -3,3 +3,4 @@
 0x020e7c48 label
 0x020ecb72 label
 0x020edfa0 label
+0x020eaf48 thumb

@@ -5379,7 +5379,7 @@ Obj14D_StateFly: @ 0x020eb454
 ov00_data_020eb4b8: @ 0x020eb4b8
 	.word 0x027e0bb8
 ov00_data_020eb4bc: @ 0x020eb4bc
-	.word 0x0205ef14
+	.word Collision_FilterExclude40100Unused
 ov00_data_020eb4c0: @ 0x020eb4c0
 	.word ov00_data_020face8
 ov00_data_020eb4c4: @ 0x020eb4c4
@@ -7721,7 +7721,7 @@ Obj151_Init: @ 0x020ec63c
 	bl Object_SetState
 	pop {r4, pc}
 ov00_data_020ec67c: @ 0x020ec67c
-	.word 0x0205ee8c
+	.word Collision_FilterExclude100Unused1
 ov00_data_020ec680: @ 0x020ec680
 	.word ov00_data_020faea8
 
@@ -8267,7 +8267,7 @@ ov00_data_020ecaa4: @ 0x020ecaa4
 ov00_data_020ecaa8: @ 0x020ecaa8
 	.word 0x00001ccd
 ov00_data_020ecaac: @ 0x020ecaac
-	.word 0x0205eea8
+	.word Collision_FilterRequire400Unused
 
 	thumb_func_start Obj09D_Vfunc14
 Obj09D_Vfunc14: @ 0x020ecab0

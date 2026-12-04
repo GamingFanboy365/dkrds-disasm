@@ -2095,8 +2095,21 @@ Obj13BBase_SetMessageEnabled: @ 0x020edca0
 	str r1, [r4, r0]
 .Lov02_020edcc2:
 	pop {r4, pc}
-	.word 0x00892165, 0x4b025841, 0xcb066201, 0x47184b01
-	.word ov02_data_02103264, Object_SetState
+
+	thumb_func_start Obj13BBase_EnterState44
+Obj13BBase_EnterState44: @ 0x020edcc4
+	movs r1, #0x65
+	lsls r1, r1, #2
+	ldr r1, [r0, r1]
+	ldr r3, ov02_data_020edcd4 @ =0x02103264
+	str r1, [r0, #0x20]
+	ldm r3!, {r1, r2}
+	ldr r3, ov02_data_020edcd8 @ =0x0200e55d
+	bx r3
+ov02_data_020edcd4: @ 0x020edcd4
+	.word ov02_data_02103264
+ov02_data_020edcd8: @ 0x020edcd8
+	.word Object_SetState
 
 	thumb_func_start Obj13BBase_Vfunc40
 Obj13BBase_Vfunc40: @ 0x020edcdc

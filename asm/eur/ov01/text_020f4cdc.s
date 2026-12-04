@@ -6016,7 +6016,7 @@ ov01_data_020f7b98: @ 0x020f7b98
 ov01_data_020f7b9c: @ 0x020f7b9c
 	.word 0x0000052e
 ov01_data_020f7ba0: @ 0x020f7ba0
-	.word 0x0205eee4
+	.word Collision_FilterExclude100Unused2
 ov01_data_020f7ba4: @ 0x020f7ba4
 	.word 0x027e0bc8
 ov01_data_020f7ba8: @ 0x020f7ba8

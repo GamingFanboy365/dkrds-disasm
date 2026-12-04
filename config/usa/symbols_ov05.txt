@@ -593,6 +593,7 @@ GetSecurityData 0x02112098 thumb
 GetBssidData 0x021121bc thumb
 GetWPAData 0x02112200 thumb
 GetWEPData 0x021122d0 thumb
+AOSS_ReadLittleEndian 0x02112434 thumb
 GetProductInfo 0x02112458 thumb
 CheckRecvSeqID 0x02112530 thumb
 CheckSeqID 0x02112584 thumb
@@ -679,6 +680,7 @@ SetFrameData 0x0211744c thumb
 GetFirstElement 0x02117510 thumb
 GetElementData 0x02117548 thumb
 GetFrameData 0x0211759c thumb
+SendFrameBroadcast 0x0211760c thumb
 SendBroadcast 0x02117618 thumb
 SendFrameViaInterface 0x0211765c thumb
 ScanAP 0x0211767c thumb
@@ -693,6 +695,7 @@ AtermApc_GetEvent 0x02117e68 thumb
 AtermApc_InitEventBuf 0x02117ea8 thumb
 soFree 0x02117edc thumb
 soAlloc 0x02117f0c thumb
+atermset_APC_GetState 0x02117f44 thumb
 atermset_APC_Init 0x02117f50 thumb
 atermset_APC_Connect 0x02118048 thumb
 atermset_APC_End 0x021180f8 thumb

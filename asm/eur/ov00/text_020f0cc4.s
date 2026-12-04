@@ -8015,7 +8015,7 @@ ov00_data_020f4bb4: @ 0x020f4bb4
 ov00_data_020f4bb8: @ 0x020f4bb8
 	.word 0x3df99785
 ov00_data_020f4bbc: @ 0x020f4bbc
-	.word 0x0205ef2c
+	.word Collision_FilterExclude108Unused
 ov00_data_020f4bc0: @ 0x020f4bc0
 	.word ov00_data_020fba84
 

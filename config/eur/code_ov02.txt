@@ -3,3 +3,4 @@
 0x020ea892 label
 0x020ef8f8 label
 0x020f0d9c label
+0x020edcc4 thumb

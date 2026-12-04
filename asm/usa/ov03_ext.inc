@@ -529,6 +529,10 @@
 	.thumb_set Minimap_RemoveObject, 0x02059909
 	.thumb_set Minimap_Get, 0x02059965
 	.thumb_set Minimap_ResetCurrent, 0x02059971
+	.set Collision_FilterExclude100Unused2, 0x0205db28
+	.type Collision_FilterExclude100Unused2, %function
+	.set Collision_FilterExclude40100Unused, 0x0205db58
+	.type Collision_FilterExclude40100Unused, %function
 	.set MTX_TransApply43, 0x0206eb60
 	.type MTX_TransApply43, %function
 	.set MTX_ScaleApply43, 0x0206ec24

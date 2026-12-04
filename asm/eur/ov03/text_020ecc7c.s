@@ -44,7 +44,7 @@ Obj156_Init: @ 0x020ecc7c
 ov03_data_020eccd4: @ 0x020eccd4
 	.word 0x027e0bf0
 ov03_data_020eccd8: @ 0x020eccd8
-	.word 0x0205eee4
+	.word Collision_FilterExclude100Unused2
 ov03_data_020eccdc: @ 0x020eccdc
 	.word ov03_data_020f28d8
 

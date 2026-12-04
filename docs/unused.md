@@ -240,23 +240,23 @@ annotated as they get named. Counts:
 <!-- unref:start -->
 | version | module | unreferenced / functions |
 |---|---|---|
-| usa | arm7 | 56 / 1117 |
-| usa | arm9 | 107 / 5859 |
-| usa | ov00 | 37 / 487 |
-| usa | ov01 | 45 / 531 |
-| usa | ov02 | 11 / 660 |
-| usa | ov03 | 95 / 507 |
+| usa | arm7 | 8 / 1123 |
+| usa | arm9 | 16 / 5871 |
+| usa | ov00 | 23 / 487 |
+| usa | ov01 | 5 / 531 |
+| usa | ov02 | 6 / 661 |
+| usa | ov03 | 9 / 507 |
 | usa | ov04 | 6 / 359 |
-| usa | ov05 | 62 / 2082 |
+| usa | ov05 | 42 / 2085 |
 | usa | ov07 | 1 / 94 |
-| eur | arm7 | 56 / 1117 |
-| eur | arm9 | 36 / 5881 |
+| eur | arm7 | 8 / 1123 |
+| eur | arm9 | 20 / 5892 |
 | eur | ov00 | 24 / 490 |
-| eur | ov01 | 29 / 531 |
-| eur | ov02 | 16 / 660 |
-| eur | ov03 | 94 / 507 |
-| eur | ov04 | 7 / 359 |
-| eur | ov05 | 62 / 2082 |
+| eur | ov01 | 5 / 531 |
+| eur | ov02 | 6 / 661 |
+| eur | ov03 | 9 / 507 |
+| eur | ov04 | 6 / 359 |
+| eur | ov05 | 42 / 2085 |
 | eur | ov07 | 1 / 95 |
 | demo | arm7 | 10 / 1034 |
 | demo | arm9 | 20 / 716 |
@@ -277,13 +277,29 @@ hand.
 
 Found while naming the vtables (USA addresses):
 
-- `Obj0EEB` (vtable `0x0209A18C`): a subclass of object type 0xEE that
+- `UnusedMessageBox` (vtable `0x0209A18C`): a subclass of object type 0xEE that
   keeps its `Init` and `Update` and only has destructors of its own
   (`0x0205229C`, `0x020522B8`). No constructor stores this vtable and the
   object factory has no case for it.
 - `WifiNameEntryState` (overlay 2, vtable `0x02100858`): a Wi-Fi menu
   state whose vtable no code refers to; the friend-name and user-name
   entry screens use their own state classes.
+
+### Functions only found by hand
+
+Nothing calls or points to these, so the decoder first left them as
+`.word` data between their neighbours; they are now code hints in
+`config/<ver>/code_<module>.txt` (USA addresses, EUR in its names files):
+
+- Six collision-surface filters next to the used ones
+  (`0x0205DAD0`-`0x0205DB70`): two more "flags & 0x100 == 0" copies, and
+  "flags & 0x400", "& 0x500 == 0", "& 0x40100 == 0" and "& 0x108 == 0"
+  variants (`Collision_Filter*Unused`). The bit masks select which
+  collision ranges a probe sees, so these are tests for surface
+  combinations no object ended up using.
+- `Obj13BBase_EnterState44` (overlay 2, `0x020EAF48`): copies field
+  +0x194 to +0x20 and switches the object to the state at vtable
+  offset 0x44.
 
 ## Prototype-only content
 
