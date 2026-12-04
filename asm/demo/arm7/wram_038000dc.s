@@ -3726,7 +3726,7 @@ SND_CommandProc: @ 0x03802e6c
 	b .Larm7_03803294
 .Larm7_038031f0:
 	ldr r0, [sp, #0x24]
-	bl arm7_func_037fee54
+	bl SND_SetMasterVolume
 	b .Larm7_03803294
 .Larm7_038031fc:
 	ldr r0, [sp, #0x24]

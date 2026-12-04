@@ -3647,8 +3647,8 @@ SND_SetOutputSelector: @ 0x037fee1c
 arm7_data_037fee50: @ 0x037fee50
 	.word 0x04000501
 
-	arm_func_start arm7_func_037fee54
-arm7_func_037fee54: @ 0x037fee54
+	arm_func_start SND_SetMasterVolume
+SND_SetMasterVolume: @ 0x037fee54
 	ldr r1, arm7_data_037fee60 @ =0x04000500
 	strb r0, [r1]
 	bx lr
@@ -4348,7 +4348,7 @@ SndThread: @ 0x037ff6c0
 	mov r3, r0
 	bl SND_SetOutputSelector
 	mov r0, #0x7f
-	bl arm7_func_037fee54
+	bl SND_SetMasterVolume
 	bl SND_StartIntervalTimer
 	mov r4, #1
 	mov r5, #0

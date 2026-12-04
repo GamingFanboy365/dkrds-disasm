@@ -766,7 +766,7 @@ EXIi_SetBitRcnt0L 0x037fed1c arm
 PADi_XYButton_Callback 0x037fed3c arm
 PAD_InitXYButton 0x037fed7c arm
 SND_SetOutputSelector 0x037fee1c arm
-arm7_func_037fee54 0x037fee54 arm
+SND_SetMasterVolume 0x037fee54 arm
 SND_EndSleep 0x037fee64 arm
 SVC_SetSoundBias_veneer 0x037feeac arm
 SND_BeginSleep 0x037feeb8 arm
