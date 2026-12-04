@@ -4125,3 +4125,62 @@
 0x02022338 Obj114_Emit  # (this, colour, size, max size, alpha): distance-gated, emits 1 or 2 particles; racer vfunc D8
 0x0202243c Obj114_InitParticle  # slot 0x34: at point +0xCC or +0xD8 (odd i), velocity from yaw, colour +0xF2, size +0xF6
 0x02022514 Obj114_UpdateParticle  # slot 0x38: move, spin, scale x1.3 up to +0xF4, damping, fade (twice if +0xF9)
+0x020509b4 Obj0F3_Vfunc20  # vtable 0x0209A0D0 +0x20: deletes YesNoPrompt +0x114, stops mic sampling, func_0201d058, Object_Destroy(this)
+0x020509f0 Obj0F3_IsInState10  # state pmf +0x18 == Obj0F3_State10 (waiting for the save to finish); from WishesScene_SoundRecorderUpdate
+0x02050bcc Obj0F3_RequestExit  # unless +0xF5 (already leaving): Sound_PlayButton3, state Obj0F3_State5 (fade out, sets +0xF4 done)
+0x02050bec Obj0F3_CreateButtons  # 4 button sprites +0x54..+0x60 from table 0x0209A0F4 (id, x, y; also the touch rects of State2)
+0x02050c28 Obj0F3_DrawWaveColumn  # (this, canvas 0/1, column, height): vertical bar around row 0x1F, colours from 0x0208D190, then flush
+0x02050cb8 Obj0F3_PlotSample  # (this, s8 sample): height |s|*0x14>>7 at column +0xE9 (0-63 canvas +0x68, 64-127 canvas +0xA8), ++col
+0x02050cf0 Obj0F3_ClearWaveform  # clears both 64x64 canvases +0x68/+0xA8, column +0xE9 = 0, flushes them
+0x02050e40 Obj0F3_DrawSoundWaveform  # clears, then plots 128 samples spread over the decoded sound +0x108 (length +8)
+0x02051378 Obj0F3_LoadSavedSound  # loads the saved sound of slot +0xF8 (id from save+0x50C table 0x020D19C8), decodes into +0x108
+0x020513ac Obj0F3_IsInState5  # state == Obj0F3_State5 (fading out to leave the recorder); from WishesScene_SoundRecorderUpdate
+0x020513f0 Obj0F3_IsInState1  # state == Obj0F3_State1 (fade-in / setup); from WishesScene_SoundRecorderUpdate
+0x02051434 Obj0F3_IsInState8  # state == Obj0F3_State8 (fade out then back to State1); from WishesScene_SoundRecorderUpdate
+0x02051790 Obj0F3_CopyRecording  # if a new recording +0x10C exists and was accepted (+0xF6): Heap_Alloc copy of it, else 0
+0x02051990 Obj0EE_DtorBase  # Obj0EE_Dtor body without delete; called by Obj0EEB_Dtor/DeletingDtor
+0x02051aa0 Obj0EE_Close  # destroys text sprite +0x9C, state Obj0EE_State3 (closes the window); Obj0EE = typewriter message box
+0x02051acc Obj0EE_SetText  # (this, text id): +0xC8 = id, then Obj0EE_Paginate
+0x02051adc Obj0EE_ShowText  # (this, text id): SetText; hidden (State4) -> State1 reopens window, else restart in State2
+0x02051bb0 Obj0EE_NextPage  # (this, page): if page < count +0xC3: ++page +0xC2, then reopen (State1) or redisplay (State2)
+0x02051c94 Obj0EE_SetRect  # (this, x0, y0, x1, y1) -> window rect +0x88..+0x94 (ctor: 0x30,0x14,0xD0,0xB0)
+0x02051cb4 Obj0EE_SetPlaceholderText  # (this, wstr): +0xBA = 1, copies wstr to +0xA4; it replaces "XXXXXX" in the text
+0x02051ccc Obj0EE_ReleaseInput  # input handler claim mask +0x62 = 0, +0xBC = 1 (State2 ignores A/Start/touch)
+0x02051cdc Obj0EE_CaptureInput  # input handler claim mask +0x62 = 0x2FFF (all keys), +0xBC = 0
+0x02051cf0 Obj0EE_IsTypingDone  # 1 when +0xB6 is clear (current page fully typed); CutsceneScene_IsSubtitleDone uses it
+0x02051d4c Obj0EE_FreePageTable  # delete[] page table +0xC4
+0x02051d64 Obj0EE_Paginate  # text +0xC8 (with placeholder) wrapped to the rect: page count +0xC3, start/end table +0xC4, page 0
+0x02051ea8 Obj0EE_CreatePageText  # text sprite +0x9C (SpriteList_AddTextAt) for page +0xC2, centred per +0xC0/+0xC1 flags
+0x02052168 Obj0EE_Hide  # (Obj0EC_State7) removes sprites, closes window, remembers text +0xCA and input +0xBE, releases input
+0x020521c8 Obj0EE_Restore  # (Obj0EC_State5) reopens window, recreates the page text if +0xCA, blend, recaptures input
+0x0205222c Obj0EE_SetBlend  # G2x_SetBlendAlpha on the sub (+0xA0 == 1, 0x04001050) or main engine, 0x14/0x0A
+0x02052264 Obj0EE_SetSkipTyping  # +0xB5 = 1: State2 completes each page at once
+0x0205226c Obj0EE_State3  # state 0x0209A17C: closes the window (func_02015758), then Obj0EE_State4
+0x02052288 Obj0EE_State4  # state 0x0209A12C: idle/hidden; on entry +0xB4 = 1
+0x020522d8 Obj0EEB_PopItem  # removes the last of +0xCC entries (8 bytes at +0xD0: flag, sprite) and destroys its sprite
+0x0205230c Obj0EEB_ClearItems  # Obj0EEB_PopItem until count +0xCC is 0; from Obj0EEB dtors
+0x020525e8 Obj047Collider_TestXZ  # collider vtable 0x0209D514 slot 2 (Obj047+0x5C): other XZ (+0xC,+0x14) within radius^2 +0x40 -> 1 else -1
+0x02052644 Obj047Collider_GetSize  # collider vtable 0x0209D514 slot 0: out s16[3] = {radius>>4, 0x6400, radius>>4} (cylinder)
+0x02052658 Obj047Collider_Dispatch  # collider vtable 0x0209D514 slot 1: (this, other) -> other->vtable[1](other, this)
+0x02052828 Obj0F4_HandleListTouch  # touched row (+0x80 labels, 0x28 apart from scroll +0x178): select it, or buy if selected
+0x0205289c Obj0F4_Back  # from the list: Exit; from the buy dialog (State3): close it, rebuild list, State2. Obj0F4 = wish shop
+0x02052968 Obj0F4_StartExit  # state 0x0209A224 = Obj0F4_State4 (fade out)
+0x02052978 Obj0F4_ExitToCredits  # +0x1A0 = 1 then StartExit; State4 then requests scene 0xB7 (credits); item 0x15
+0x02052988 Obj0F4_CreateList  # spawns object 0xF6 (scroll) +0x7C, cursor sprites +0x148/+0x164, item order +0x17E, LayoutList
+0x02052a20 Obj0F4_LayoutList  # per row: name (or "???" 0x125B), price (hidden if owned), coin icon, owned mark; cursor
+0x02052d30 ShopItem_IsAvailable  # (item 0..0x15): unlocked for sale (save flags / adventure 2 / IsOwned per item)
+0x02052db8 ShopItem_Buy  # (item): Progress_SetMiscFlags(table 0x0209A27C), coins (field 0x28) -= price, Hud_Send(0xB)
+0x02052e04 ShopItem_IsOwned  # (item): Progress_HasMiscFlags(item flags); items 0x13-0x15 special (0x15: flag 0x2000 or A2)
+0x02052e60 Obj0F4_SelectItem  # owned: credits item -> ExitToCredits else SE_fail; else fail / not enough coins (0xB75) / State3
+0x02052f0c Obj0F4_DestroyList  # row label/price sprites (0x16 each), cursor +0x148, scroll object +0x7C, +0x164
+0x02052f8c Obj0F4_DestroyConfirm  # sprites of the buy dialog (+0x14C..+0x16C)
+0x02053250 Obj0F4_State3  # buy dialog: text 0xB60, item name, yes 0x81F / no 0x820 (touch, A/B, left/right); yes -> ShopItem_Buy
+0x020535c4 Obj0F4_State4  # fade out, destroys sprites, +0x170 = 1 (done); Game_RequestScene(0xB7) if +0x1A0
+0x0205364c YesNoPrompt_Ctor  # 0x4C-byte popup: input handler at +0, labels 0x81F (+0x1C) / 0x820 (+0x20), frame 0x828 +0x14
+0x02053740 YesNoPrompt_Dtor  # removes its input handler and its 4 sprites (+0x1C, +0x20, +0x14, +0x18)
+0x02053790 YesNoPrompt_Update  # slide in / wait / slide out (+0x24); result +0x2C 1 = first button or A, 2 = second or B
+0x020539ac YesNoPrompt_Cancel  # Close, result +0x2C = 2, Sound_PlayButton3
+0x020539c0 YesNoPrompt_SetMessage  # (this, wchar text): wrapped message sprite +0x18, centres the popup
+0x02053a5c YesNoPrompt_SetOkOnly  # +0x49 = 1: both buttons replaced by one label 0x14F3
+0x02053af0 YesNoPrompt_Close  # next step +0x28 = 3 (slide out), done +0x48 = 1, Input_RemoveHandler
+0x02053b0c RaceScene_DescriptorDtor  # static scene descriptor (Scene_Dtor) next to the RaceScene_Create entry 0x0209A3D8
