@@ -7,8 +7,8 @@
 0x020f086c FrontEndPage_Ctor      # base page, vtable 0x02100258
 0x020f0c38 FrontEndPage_SetTextById # (page, text id or -1, a, b) -> Text_Get + FrontEndPage_SetText
 0x020f0c70 FrontEndPage_SetText   # double-buffered: alternates between two text objects (+0x24/+0x28, index +0x40)
-0x020f157c FrontEndPage_SetTransition # (page, type, arg): resets the transition timers, then FrontEndPage_StartTransition
-0x020f1598 FrontEndPage_StartTransition # switch on type (+0x4918): screen fades via Fader_*, etc.
+0x020f157c WifiPage_GotoState  # (page, transition, state): next state at +0x490C; the transition type goes to +0x4918
+0x020f1598 WifiPage_StartTransition  # switch on the transition type (+0x4918): slides and screen fades
 # menu scene classes (scene table -> creator -> class)
 0x020e23d0 EsrbScene_Dtor        # vtable 0x020FF368: scene 0xCC ESRB_SCREEN
 0x020e23f4 EsrbScene_DeletingDtor
@@ -82,3 +82,248 @@
 0x020fef74 EsrbScene_StaticInit  # registers the scene descriptor
 0x020ff0bc TrackEditorScene_StaticInit  # registers the scene descriptor
 0x020ff2e8 FrontEndScene_StaticInit  # registers the scene descriptor
+# vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
+0x020eb574 Obj13C_Dtor
+0x020eb5bc Obj13C_DeletingDtor
+0x020f08ac FrontEndPage_Dtor  # page vtable: Dtor, DeletingDtor, Start(page, scene), Update, Shutdown, SetupDisplay
+0x020f08c8 FrontEndPage_DeletingDtor
+0x020f08ec FrontEndPage_DtorBase  # non-virtual copy of the destructor, called by the subclasses
+0x020f0908 FrontEndPage_Start
+0x020f0918 FrontEndPage_StartImpl
+0x020f09a0 FrontEndPage_Update
+0x020f0b20 FrontEndPage_Shutdown
+0x020f0b68 FrontEndPage_SetCaption  # (page, text id or -1, ...): label object at the top of the screen
+0x020f0bc4 FrontEndPage_SetTouchCaption
+0x020f0e9c FrontEndPage_CreateBackButton  # MenuIcon handle at +0x20
+0x020f0f0c FrontEndPage_DestroyBackButton
+0x020f0f20 FrontEndPage_IsBackPressed  # back button touched, or B pressed
+0x020f0f44 FrontEndPage_SetScreens  # the scene's two BgScreen objects (+0x10, +0x14)
+0x020f0f4c FrontEndPage_SetupDisplay  # default vtable +0x14: VRAM banks and graphics modes
+0x020f1100 FrontEndPage_InitBackground
+0x020f12c8 FrontEndPage_StartTimer  # (page, seconds): +0x94 = seconds * 30
+0x020f12e4 FrontEndPage_IsTimerDone
+0x020f12f4 FrontEndPage_UpdateTimer  # counts down and redraws the number
+0x020f1848 WifiStateBase_DeletingDtor
+0x020f2244 WifiStateBase_Dtor  # abstract root of the Wi-Fi menu states (vtable 0x02100278)
+0x020f2284 WifiDynState_Dtor  # base of the heap-allocated states (vtable 0x021002B8): IsStatic returns 0
+0x020f2288 WifiDynState_DeletingDtor
+0x020f2240 WifiDynState_IsStatic  # returns 0: the page deletes the state after leaving it
+0x020fc4a0 WifiState_IsStatic  # returns 1: static state objects are never deleted
+0x020fc4a4 WifiState_Dtor  # base of the static states (vtable 0x021009D8): Dtor, DeletingDtor, Enter(state, previous), Update, Leave, IsStatic
+0x020fc4a8 WifiState_DeletingDtor
+0x020f2248 WifiPage_Dtor  # page type 7 (vtable 0x02100298): Nintendo WFC menus, a state machine of WifiState objects
+0x020f2264 WifiPage_DeletingDtor
+0x020f13fc WifiPage_Start  # first state: WifiErrorState if an error is pending, else the main menu (connected) or WifiStartState
+0x020f14c4 WifiPage_Update
+0x020f14a0 WifiPage_Shutdown
+0x020f14b8 WifiPage_SetupDisplay
+0x020f1544 WifiPage_GotoScene  # (page, transition, scene id): +0x4910, copied to page+8 once the transition ends
+0x020f1560 WifiPage_GotoPage  # (page, transition, page type): +0x4914, copied to page+4
+0x020f165c WifiPage_GetOppositeTransition
+0x020f16b8 WifiPage_UpdateTransition  # switch on +0x4918: waits for the slide/fade, then WifiPage_ApplyTransition
+0x020f1758 WifiPage_ApplyTransition  # leaves the current state (+0x4908) and enters the next (+0x490C), or hands over to a scene/page
+0x020f1854 WifiPage_RestoreDisplay  # after the WFC setup utility returns
+0x020f1890 WifiPage_DestroyAll
+0x020f18dc WifiPage_ClearScreen
+0x020f19a0 WifiMenuItem_Init
+0x020f1aa4 WifiMenuItem_Destroy
+0x020f1ab8 WifiMenuItem_Show
+0x020f1ac8 WifiMenuItem_Hide
+0x020f1ad8 WifiMenuItem_SetPosition
+0x020f1b6c WifiMenu_Ctor  # vertical text menu (page+0x4924); registers an input handler
+0x020f1ba0 WifiMenu_Dtor
+0x020f1bbc WifiMenu_Update  # (menu, active)
+0x020f1df0 WifiMenu_AddItem
+0x020f1ea4 WifiMenu_Clear
+0x020f1f10 WifiMenu_GetItem
+0x020f1f18 WifiMenu_SetSelection
+0x020f1f1c WifiMenu_TakeChosen  # returns the chosen index (+0x40) and resets it to -1
+0x020f1f28 MenuSpinner_Init  # left/right arrow pair
+0x020f1fe8 MenuSpinner_Release
+0x020f2000 MenuSpinner_Update
+0x020f20e8 MenuSpinner_SetEnabled
+0x020f20ec MenuSpinner_SetLeftVisible
+0x020f2110 MenuSpinner_SetRightVisible
+0x020f2134 MenuSpinner_TakeLeftPressed
+0x020f2140 MenuSpinner_TakeRightPressed
+0x020f214c MenuTextButton_Init
+0x020f21c4 MenuTextButton_Release
+0x020f21d8 MenuTextButton_Delete
+0x020f21f8 MenuTextButton_SetEnabled
+0x020f21fc MenuTextButton_Update
+0x020f2228 MenuTextButton_SetVisible
+0x020fc504 WifiMainMenuState_Dtor  # vtable 0x02100798, object 0x021010A4: Worldwide / Invite Friends / Join Friends / Friend Roster
+0x020fc508 WifiMainMenuState_DeletingDtor
+0x020f7e34 WifiMainMenuState_Enter
+0x020f7f30 WifiMainMenuState_Update
+0x020f7e1c WifiMainMenuState_Leave
+0x020fc554 WifiDisconnectState_Dtor  # vtable 0x02100978, object 0x02101080: "Disconnecting from Nintendo WFC."
+0x020fc558 WifiDisconnectState_DeletingDtor
+0x020f7d28 WifiDisconnectState_Enter
+0x020f7d60 WifiDisconnectState_Update
+0x020f7d24 WifiDisconnectState_Leave
+0x020fc584 WifiEnterFriendCodeState_Dtor  # vtable 0x02100898, object 0x021011FC: number pad for a friend code
+0x020fc588 WifiEnterFriendCodeState_DeletingDtor
+0x020f9798 WifiEnterFriendCodeState_Enter
+0x020f9888 WifiEnterFriendCodeState_Update
+0x020f9750 WifiEnterFriendCodeState_Leave
+0x020fc5b4 WifiFriendNameState_Dtor  # vtable 0x021007F8, object 0x021010EC: "Enter a temporary name for your friend."
+0x020fc5b8 WifiFriendNameState_DeletingDtor
+0x020fa160 WifiFriendNameState_Enter
+0x020fa1c8 WifiFriendNameState_Update
+0x020fa13c WifiFriendNameState_Leave
+0x020fc5a4 WifiUserNameState_Dtor  # vtable 0x02100838, object 0x021010BC: "Please enter a new user name"
+0x020fc5a8 WifiUserNameState_DeletingDtor
+0x020f9ed8 WifiUserNameState_Enter
+0x020f9f54 WifiUserNameState_Update
+0x020fa118 WifiUserNameState_Leave
+0x020fc594 WifiNameEntryState_Dtor  # vtable 0x02100858: keyboard screen, never constructed (unreferenced vtable)
+0x020fc598 WifiNameEntryState_DeletingDtor
+0x020f9d40 WifiNameEntryState_Enter
+0x020f9da4 WifiNameEntryState_Update
+0x020f9eb4 WifiNameEntryState_Leave
+0x020fc564 WifiFriendMenuState_Dtor  # vtable 0x02100958, object 0x021010CC: My Friend Code / Register Friend Code / Friend Roster
+0x020fc568 WifiFriendMenuState_DeletingDtor
+0x020f9408 WifiFriendMenuState_Enter
+0x020f94c4 WifiFriendMenuState_Update
+0x020f93f0 WifiFriendMenuState_Leave
+0x020fc5c4 WifiFriendRosterState_Dtor  # vtable 0x021007D8, object 0x02101290: friend list with win/loss records, Remove Friend
+0x020fc5c8 WifiFriendRosterState_DeletingDtor
+0x020fa488 WifiFriendRosterState_Enter
+0x020fac28 WifiFriendRosterState_Update
+0x020fa3c4 WifiFriendRosterState_Leave
+0x020fc514 WifiMatchSetupState_Dtor  # vtable 0x02100778: base of the two match option screens (Update is pure)
+0x020fc518 WifiMatchSetupState_DeletingDtor
+0x020f81c0 WifiMatchSetupState_Enter
+0x020f8154 WifiMatchSetupState_Leave
+0x020fc524 WifiWorldwideSetupState_Dtor  # vtable 0x021009B8, object 0x02101120: match options, then matchmaking
+0x020fc528 WifiWorldwideSetupState_DeletingDtor
+0x020f83ac WifiWorldwideSetupState_Enter
+0x020f8598 WifiWorldwideSetupState_Update
+0x020fc544 WifiFriendSetupState_Dtor  # vtable 0x021009F8, object 0x02101160: match options for a friend game
+0x020fc548 WifiFriendSetupState_DeletingDtor
+0x020f8df4 WifiFriendSetupState_Enter
+0x020f8ff0 WifiFriendSetupState_Update
+0x020fc4e4 WifiStartState_Dtor  # vtable 0x02100878, object 0x02100FE8: waits, then opens the top menu
+0x020fc4e8 WifiStartState_DeletingDtor
+0x020f76ec WifiStartState_Enter
+0x020f7704 WifiStartState_Update
+0x020f76dc WifiStartState_Leave
+0x020fc4f4 WifiTopMenuState_Dtor  # vtable 0x02100818, object 0x021010DC: Connect to Nintendo WFC / Friend Settings / Nintendo WFC Setup
+0x020fc4f8 WifiTopMenuState_DeletingDtor
+0x020f7740 WifiTopMenuState_Enter
+0x020f7820 WifiTopMenuState_Update
+0x020f7728 WifiTopMenuState_Leave
+0x020fc534 WifiMatchmakingState_Dtor  # vtable 0x02100A18, object 0x02101104: "Matchmaking..."
+0x020fc538 WifiMatchmakingState_DeletingDtor
+0x020f8a10 WifiMatchmakingState_Enter
+0x020f8a98 WifiMatchmakingState_Update
+0x020f89a4 WifiMatchmakingState_Leave
+0x020fc574 WifiMyFriendCodeState_Dtor  # vtable 0x021008D8, object 0x021011A0: "Your friend code is..."
+0x020fc578 WifiMyFriendCodeState_DeletingDtor
+0x020f95b8 WifiMyFriendCodeState_Enter
+0x020f96fc WifiMyFriendCodeState_Update
+0x020f9598 WifiMyFriendCodeState_Leave
+0x020fc5d4 WifiSetupUtilityState_Dtor  # vtable 0x021008B8, object 0x0210102C: runs the Nintendo WFC setup utility
+0x020fc5d8 WifiSetupUtilityState_DeletingDtor
+0x020fc298 WifiSetupUtilityState_Enter
+0x020fc2b0 WifiSetupUtilityState_Update  # maps the game language to the utility's, runs it, then restores the display
+0x020fc294 WifiSetupUtilityState_Leave
+0x020fc4b4 WifiSaveState_Dtor  # vtable 0x02100738 (heap): "Saving. Do not power off!"
+0x020fc4b8 WifiSaveState_DeletingDtor
+0x020f74cc WifiSaveState_Enter
+0x020f7508 WifiSaveState_Update
+0x020f74c8 WifiSaveState_Leave
+0x020f7014 WifiConfirmState_Dtor  # vtable 0x021007B8 (heap): YES / NO prompt
+0x020f7070 WifiConfirmState_DeletingDtor
+0x020f710c WifiConfirmState_Enter
+0x020f727c WifiConfirmState_Update
+0x020f70d0 WifiConfirmState_Leave
+0x020fc39c WifiTaskState_Dtor  # vtable 0x021008F8 (heap): waits for a background job (func_0205de24), unidentified
+0x020fc3c8 WifiTaskState_DeletingDtor
+0x020fc400 WifiTaskState_Enter
+0x020fc464 WifiTaskState_Update
+0x020fc3fc WifiTaskState_Leave
+0x020f6eb8 WifiMessageState_Dtor  # vtable 0x02100918 (heap): message with an OK button
+0x020f6ef4 WifiMessageState_DeletingDtor
+0x020f6f50 WifiMessageState_Enter
+0x020f6fb4 WifiMessageState_Update
+0x020f6f38 WifiMessageState_Leave
+0x020fc4d4 WifiConnectState_Dtor  # vtable 0x02100998 (heap): "Connecting to Nintendo Wi-Fi Connection..."
+0x020fc4d8 WifiConnectState_DeletingDtor
+0x020f7ba4 WifiConnectState_Enter
+0x020f7bf8 WifiConnectState_Update
+0x020f7b7c WifiConnectState_Leave
+0x020fc4c4 WifiErrorState_Dtor  # vtable 0x02100C0C (heap, 0x414 bytes): shown while a Wi-Fi error is pending
+0x020fc4c8 WifiErrorState_DeletingDtor
+0x020f759c WifiErrorState_Enter
+0x020f7610 WifiErrorState_Update
+0x020f7574 WifiErrorState_Leave
+0x020efb48 MpMenuPage_Dtor  # page type 1 (vtable 0x021001E0); its Start/Update/Shutdown live in the ARM9 static module
+0x020efb54 MpMenuPage_DeletingDtor
+0x020efb8c MpHostPage_Dtor  # page type 2 (vtable 0x02100200): "Player Joining..."; methods in the ARM9 static module
+0x020efb98 MpHostPage_DeletingDtor
+0x020ed36c MpJoinPage_Dtor  # page type 3 (vtable 0x02100108): "Choose a game to join."
+0x020ed388 MpJoinPage_DeletingDtor
+0x020ebce8 MpJoinPage_Start
+0x020ebed0 MpJoinPage_Update
+0x020ebdf0 MpJoinPage_Shutdown
+0x020ebec4 MpJoinPage_SetupDisplay
+0x020efb28 MpCharacterPage_Dtor  # page type 4 (vtable 0x021001C0): "Player Select"
+0x020efb34 MpCharacterPage_DeletingDtor
+0x020ef36c MpCharacterPage_Start
+0x020ef510 MpCharacterPage_Update
+0x020ef490 MpCharacterPage_Shutdown
+0x020ef504 MpCharacterPage_SetupDisplay
+0x020efa44 MpCharacterPage_WriteMessage
+0x020efa94 MpCharacterPage_OnMessage  # link handler
+0x020ee234 MpTrackPage_Dtor  # page type 5 (vtable 0x02100128): "Select a Track" / "Select a trophy"
+0x020ee240 MpTrackPage_DeletingDtor
+0x020ed3c4 MpTrackPage_Start
+0x020ed624 MpTrackPage_Update
+0x020ed580 MpTrackPage_Shutdown
+0x020ed618 MpTrackPage_SetupDisplay
+0x020ee254 MpVehiclePage_Start  # page type 6 (vtable 0x02100160): "Select Vehicle", START GAME
+0x020ee4b0 MpVehiclePage_Update
+0x020ee420 MpVehiclePage_Shutdown
+0x020ee4a4 MpVehiclePage_SetupDisplay
+0x020eeb34 MpVehiclePage_Dtor
+0x020eeb40 MpVehiclePage_DeletingDtor
+0x020f0198 LobbySync_Ctor  # page+0x44 (vtable 0x02100238): exchanges the players' settings over link message 0x22
+0x020f01f0 LobbySync_Dtor
+0x020f021c LobbySync_DeletingDtor
+0x020f0284 LobbySync_Send
+0x020f052c LobbySync_Vfunc0C
+0x020f0550 LobbySync_FillLocal
+0x020f0640 LobbySync_Vfunc14
+0x020f06cc LobbySync_OnMessage  # link handler
+0x020efbac LobbyPlayerList_Ctor  # vtable 0x02100220: player name list
+0x020efc00 LobbyPlayerList_Dtor
+0x020efc14 LobbyPlayerList_DeletingDtor
+0x020efc30 LobbyPlayerList_Refresh
+0x020effcc LobbyPlayerList_Clear
+0x020f002c LobbyPlayerList_Vfunc0C
+0x020f2a1c MultiplayerMenuScene_StateMain  # updates the page; switches page (page+4) or scene (page+8) on request
+0x020f2b90 MultiplayerMenuScene_PreUpdate
+0x020fefa8 TrackSelectScene_StaticInit  # constructs the global object and registers its destructor
+0x020e68f8 TrackSelectScene_Dtor
+0x020fefd0 ResultsScene_StaticInit
+0x020ea408 ResultsScene_Dtor
+0x020feff8 MultiplayerMenuScene_StaticInit  # registers the five scene descriptors (lobby, single-card, Wi-Fi, track select)
+0x020ff0f0 WifiStates_StaticInit  # sets the vtables of the static Wi-Fi menu states and registers their destructors
+# thunks and address-taken handlers (tools/classnames.py)
+0x020ea6a8 thunk_Object_GetSegments_4
+0x020ea830 Obj0C0_Callback1
+0x020ece84 MpJoinPage_Callback1
+0x020ececc MpJoinPage_Callback2
+0x020ecf78 MpJoinPage_Callback3
+0x020ecfe4 MpJoinPage_Callback4
+0x020ee1ac MpTrackPage_Callback1
+0x020ee1b8 MpTrackPage_Callback2
+0x020eead4 MpVehiclePage_Callback1
+0x020eeae0 MpVehiclePage_Callback2
+0x020f5a40 TrackEditorScene_State1
+0x020f6ca4 TrackEditorScene_State2
+0x020f6d04 TrackEditorScene_State3
+0x020f6d10 TrackEditorScene_State4
+0x020f8d54 WifiMatchmakingState_Callback1

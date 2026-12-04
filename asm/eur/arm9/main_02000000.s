@@ -598,8 +598,8 @@ func_02001000: @ 0x02001000
 data_02001008: @ 0x02001008
 	.word 0x00004918
 
-	thumb_func_start func_0200100c
-func_0200100c: @ 0x0200100c
+	thumb_func_start MpMenuPage_Start
+MpMenuPage_Start: @ 0x0200100c
 	push {r3, r4, r5, lr}
 	ldr r3, data_02001070 @ =0x020d3b7c
 	ldr r2, data_02001074 @ =0x020d4314
@@ -661,8 +661,8 @@ data_0200107c: @ 0x0200107c
 data_02001080: @ 0x02001080
 	.word 0x027e0b98
 
-	thumb_func_start func_02001084
-func_02001084: @ 0x02001084
+	thumb_func_start MpMenuPage_Shutdown
+MpMenuPage_Shutdown: @ 0x02001084
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sym_020f395c
@@ -682,10 +682,19 @@ func_02001084: @ 0x02001084
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 data_020010b0: @ 0x020010b0
-	.word 0x027e0b98, 0x21004b01, 0x47182201, 0x020f3d95
+	.word 0x027e0b98
 
-	thumb_func_start func_020010c0
-func_020010c0: @ 0x020010c0
+	thumb_func_start MpMenuPage_SetupDisplay
+MpMenuPage_SetupDisplay: @ 0x020010b4
+	ldr r3, data_020010bc @ =0x020f3d95
+	movs r1, #0
+	movs r2, #1
+	bx r3
+data_020010bc: @ 0x020010bc
+	.word 0x020f3d95
+
+	thumb_func_start MpMenuPage_Update
+MpMenuPage_Update: @ 0x020010c0
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x44
 	ldr r1, data_020013cc @ =0x00004918
@@ -1333,8 +1342,8 @@ data_02001614: @ 0x02001614
 data_02001618: @ 0x02001618
 	.word 0x027e0b84
 
-	thumb_func_start func_0200161c
-func_0200161c: @ 0x0200161c
+	thumb_func_start MpHostPage_Start
+MpHostPage_Start: @ 0x0200161c
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -1460,9 +1469,9 @@ data_0200171c: @ 0x0200171c
 data_02001720: @ 0x02001720
 	.word 0x027e0bc0
 data_02001724: @ 0x02001724
-	.word func_02001f84
+	.word MpHostPage_Callback1
 data_02001728: @ 0x02001728
-	.word func_02002024
+	.word MpHostPage_Callback2
 data_0200172c: @ 0x0200172c
 	.word 0x000010d5
 data_02001730: @ 0x02001730
@@ -1472,8 +1481,8 @@ data_02001734: @ 0x02001734
 data_02001738: @ 0x02001738
 	.word 0xffffe0ff
 
-	thumb_func_start func_0200173c
-func_0200173c: @ 0x0200173c
+	thumb_func_start MpHostPage_Shutdown
+MpHostPage_Shutdown: @ 0x0200173c
 	push {r4, lr}
 	adds r4, r0, #0
 	bl sym_020f395c
@@ -1524,12 +1533,21 @@ data_020017a4: @ 0x020017a4
 data_020017a8: @ 0x020017a8
 	.word 0x027e0bc0
 data_020017ac: @ 0x020017ac
-	.word func_02001f84
+	.word MpHostPage_Callback1
 data_020017b0: @ 0x020017b0
-	.word func_02002024, 0x21004b01, 0x47182201, 0x020f3d95
+	.word MpHostPage_Callback2
 
-	thumb_func_start func_020017c0
-func_020017c0: @ 0x020017c0
+	thumb_func_start MpHostPage_SetupDisplay
+MpHostPage_SetupDisplay: @ 0x020017b4
+	ldr r3, data_020017bc @ =0x020f3d95
+	movs r1, #0
+	movs r2, #1
+	bx r3
+data_020017bc: @ 0x020017bc
+	.word 0x020f3d95
+
+	thumb_func_start MpHostPage_Update
+MpHostPage_Update: @ 0x020017c0
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x94
 	ldr r1, data_02001adc @ =0x0000490c
@@ -2493,8 +2511,8 @@ data_02001f7c: @ 0x02001f7c
 data_02001f80: @ 0x02001f80
 	.word 0x027e0b9c
 
-	thumb_func_start func_02001f84
-func_02001f84: @ 0x02001f84
+	thumb_func_start MpHostPage_Callback1
+MpHostPage_Callback1: @ 0x02001f84
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	adds r5, r1, #0
@@ -2578,8 +2596,8 @@ data_0200201c: @ 0x0200201c
 data_02002020: @ 0x02002020
 	.word 0x027e0b9c
 
-	thumb_func_start func_02002024
-func_02002024: @ 0x02002024
+	thumb_func_start MpHostPage_Callback2
+MpHostPage_Callback2: @ 0x02002024
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	adds r5, r0, #0

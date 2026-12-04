@@ -8760,8 +8760,8 @@ func_020587b4: @ 0x020587b4
 	str r1, [r0, #0x60]
 	bx lr
 
-	thumb_func_start func_020587bc
-func_020587bc: @ 0x020587bc
+	thumb_func_start Minimap_Ctor
+Minimap_Ctor: @ 0x020587bc
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl SpriteList_Init
@@ -8874,11 +8874,11 @@ data_02058894: @ 0x02058894
 data_02058898: @ 0x02058898
 	.word 0x00000d9a
 
-	thumb_func_start func_0205889c
-func_0205889c: @ 0x0205889c
+	thumb_func_start Minimap_Dtor
+Minimap_Dtor: @ 0x0205889c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0205955c
+	bl Minimap_DeleteMarkers
 	ldr r0, data_020588d4 @ =0x020d2ee4
 	movs r1, #0
 	str r1, [r0]

@@ -6018,11 +6018,11 @@ data_0204738c: @ 0x0204738c
 data_02047390: @ 0x02047390
 	.word 0x027e0b98
 data_02047394: @ 0x02047394
-	.word func_02047cfc
+	.word RootScene_Callback1
 data_02047398: @ 0x02047398
-	.word func_02047d18
+	.word RootScene_Callback2
 data_0204739c: @ 0x0204739c
-	.word func_02047d2c
+	.word RootScene_Callback3
 data_020473a0: @ 0x020473a0
 	.word data_02099938
 data_020473a4: @ 0x020473a4
@@ -6862,7 +6862,7 @@ data_02047734: @ 0x02047734
 data_02047a54: @ 0x02047a54
 	.word data_020986b0
 data_02047a58: @ 0x02047a58
-	.word func_02047d58
+	.word RootScene_Callback4
 data_02047a5c: @ 0x02047a5c
 	.word 0x027e0b98
 data_02047a60: @ 0x02047a60
@@ -6878,7 +6878,7 @@ data_02047a70: @ 0x02047a70
 data_02047a74: @ 0x02047a74
 	.word func_0201c628
 data_02047a78: @ 0x02047a78
-	.word func_02047d7c
+	.word RootScene_Callback5
 data_02047a7c: @ 0x02047a7c
 	.word 0x020d0c40
 data_02047a80: @ 0x02047a80
@@ -7205,8 +7205,8 @@ data_02047cf4: @ 0x02047cf4
 data_02047cf8: @ 0x02047cf8
 	.word data_0208cfb4
 
-	thumb_func_start func_02047cfc
-func_02047cfc: @ 0x02047cfc
+	thumb_func_start RootScene_Callback1
+RootScene_Callback1: @ 0x02047cfc
 	ldr r0, data_02047d0c @ =0x020d248c
 	ldrb r0, [r0, #2]
 	cmp r0, #0
@@ -7223,8 +7223,8 @@ data_02047d10: @ 0x02047d10
 data_02047d14: @ 0x02047d14
 	.word 0x020d24d8
 
-	thumb_func_start func_02047d18
-func_02047d18: @ 0x02047d18
+	thumb_func_start RootScene_Callback2
+RootScene_Callback2: @ 0x02047d18
 	ldr r0, data_02047d28 @ =0x020d248c
 	ldrb r1, [r0, #2]
 	cmp r1, #0
@@ -7237,8 +7237,8 @@ func_02047d18: @ 0x02047d18
 data_02047d28: @ 0x02047d28
 	.word 0x020d248c
 
-	thumb_func_start func_02047d2c
-func_02047d2c: @ 0x02047d2c
+	thumb_func_start RootScene_Callback3
+RootScene_Callback3: @ 0x02047d2c
 	ldr r1, data_02047d4c @ =0x020d248c
 	ldrb r0, [r1, #2]
 	cmp r0, #0
@@ -7264,8 +7264,8 @@ data_02047d50: @ 0x02047d50
 data_02047d54: @ 0x02047d54
 	.word 0x00000006
 
-	thumb_func_start func_02047d58
-func_02047d58: @ 0x02047d58
+	thumb_func_start RootScene_Callback4
+RootScene_Callback4: @ 0x02047d58
 	push {r3, lr}
 	bl LevelAssets_ReadAll
 	ldr r0, data_02047d74 @ =0x027e0b88
@@ -7285,8 +7285,8 @@ data_02047d74: @ 0x02047d74
 data_02047d78: @ 0x02047d78
 	.word 0x027e0b80
 
-	thumb_func_start func_02047d7c
-func_02047d7c: @ 0x02047d7c
+	thumb_func_start RootScene_Callback5
+RootScene_Callback5: @ 0x02047d7c
 	ldr r3, data_02047d80 @ =0x0200dffd
 	bx r3
 data_02047d80: @ 0x02047d80

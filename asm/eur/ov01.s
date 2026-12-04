@@ -10,5 +10,4 @@
 	.include "asm/eur/ov01/text_020ecbf8.s"
 	.include "asm/eur/ov01/text_020f0c34.s"
 	.include "asm/eur/ov01/text_020f4cdc.s"
-	.include "asm/eur/ov01/text_020f9180.s"
 

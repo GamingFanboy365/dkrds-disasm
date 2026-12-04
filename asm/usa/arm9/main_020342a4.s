@@ -118,9 +118,9 @@ func_02034304: @ 0x02034304
 	adds r1, r4, r1
 	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
-	bl func_02059908
+	bl Minimap_RemoveObject
 	adds r0, r4, #0
-	bl func_02059928
+	bl Minimap_RemoveRacer
 	ldr r0, data_02034498 @ =0x000007d8
 	ldr r0, [r4, r0]
 	cmp r0, #0
@@ -314,9 +314,9 @@ func_0203449c: @ 0x0203449c
 	adds r1, r4, r1
 	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
-	bl func_02059908
+	bl Minimap_RemoveObject
 	adds r0, r4, #0
-	bl func_02059928
+	bl Minimap_RemoveRacer
 	ldr r0, data_02034638 @ =0x000007d8
 	ldr r0, [r4, r0]
 	cmp r0, #0
@@ -513,9 +513,9 @@ func_0203463c: @ 0x0203463c
 	adds r1, r4, r1
 	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
-	bl func_02059908
+	bl Minimap_RemoveObject
 	adds r0, r4, #0
-	bl func_02059928
+	bl Minimap_RemoveRacer
 	ldr r0, data_020347d0 @ =0x000007d8
 	ldr r0, [r4, r0]
 	cmp r0, #0
@@ -1297,22 +1297,22 @@ func_02034b18: @ 0x02034b18
 	ldr r2, [sp, #0x10]
 	adds r0, r4, #0
 	movs r3, #2
-	bl func_0205985c
+	bl Minimap_AddObject
 	movs r3, #0
 	str r3, [sp]
 	adds r0, r4, #0
 	adds r1, r7, #0
 	adds r2, r6, #0
-	bl func_020598a0
+	bl Minimap_AddRacer
 	ldr r5, [r4, #0x10]
 	bl Net_GetLocalPlayerId
 	cmp r5, r0
 	bne .L02034cf0
-	bl func_02059964
+	bl Minimap_Get
 	adds r1, r4, #0
 	movs r2, #1
 	movs r3, #0
-	bl func_020588d8
+	bl Minimap_FindMarker
 	movs r1, #1
 	adds r0, #0x38
 	strb r1, [r0]

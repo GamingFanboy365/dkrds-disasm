@@ -27,3 +27,5 @@
 0x02082ee2 label
 0x02080fde label
 0x0208331a label
+0x020010b0 thumb
+0x02001798 thumb

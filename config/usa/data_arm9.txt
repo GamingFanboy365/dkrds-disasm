@@ -1,3 +1,5 @@
-# address ranges never decoded as code: <start> <end> [comment]
-0x02094018 0x02096e98  # character conversion tables and vtables (.rodata/.data)
-0x02096ef4 0x02096efc  # vtable entry
+# address ranges never decoded as code: <start> <end> [ptr] [# comment]
+# `ptr`: words in the range are still symbolized as pointers (vtables, pointer tables)
+0x02094018 0x02095cc4  # character conversion tables (.rodata)
+0x02095cc4 0x02096e98 ptr  # vtables and state tables (.rodata/.data)
+0x02096ef4 0x02096efc ptr  # vtable entry

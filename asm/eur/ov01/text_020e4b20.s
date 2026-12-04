@@ -168,7 +168,7 @@ HubScene_Ctor: @ 0x020e4b20
 	bl operator_new
 	cmp r0, #0
 	beq .Lov01_020e4cb0
-	bl func_02059a8c
+	bl Minimap_Ctor
 .Lov01_020e4cb0:
 	ldr r1, ov01_data_020e4ef8 @ =0x00000694
 	str r0, [r4, r1]
@@ -402,14 +402,14 @@ HubScene_Ctor: @ 0x020e4b20
 	ldrsh r2, [r3, r2]
 	movs r1, #0
 	movs r3, #1
-	bl func_0205a5e8
+	bl Minimap_LoadDefault
 	ldr r0, ov01_data_020e4ef8 @ =0x00000694
 	movs r1, #1
 	ldr r0, [r4, r0]
-	bl func_0205a96c
+	bl Minimap_Reset
 	ldr r0, ov01_data_020e4ef8 @ =0x00000694
 	ldr r0, [r4, r0]
-	bl func_0205a30c
+	bl Minimap_InitBackground
 	ldr r0, ov01_data_020e4ef8 @ =0x00000694
 	ldr r1, ov01_data_020e4f30 @ =0x027e0bd4
 	ldr r2, [r4, r0]
@@ -518,7 +518,7 @@ ov01_data_020e4f34: @ 0x020e4f34
 	ldr r1, ov01_data_020e5134 @ =0x027e0bdc
 	adds r0, r4, #0
 	ldr r1, [r1]
-	bl ov01_func_020e5b6c
+	bl HubScene_SpawnObjects
 .Lov01_020e4f82:
 	adds r0, r4, #0
 	adds r0, #0xa0
@@ -745,8 +745,8 @@ ov01_data_020e515c: @ 0x020e515c
 ov01_data_020e5160: @ 0x020e5160
 	.word 0x020d3608
 
-	thumb_func_start ov01_func_020e5164
-ov01_func_020e5164: @ 0x020e5164
+	thumb_func_start HubScene_Update
+HubScene_Update: @ 0x020e5164
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x70
 	adds r4, r0, #0
@@ -762,7 +762,7 @@ ov01_func_020e5164: @ 0x020e5164
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov01_020e5188
-	bl func_0205a600
+	bl Minimap_OnVBlank
 .Lov01_020e5188:
 	bl func_02014b3c
 	bl func_02014b8c
@@ -881,7 +881,7 @@ ov01_func_020e5164: @ 0x020e5164
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov01_020e528a
-	bl func_0205aaa8
+	bl Minimap_RemoveSprites
 .Lov01_020e528a:
 	movs r1, #0xbe
 	adds r0, r4, #0
@@ -893,7 +893,7 @@ ov01_func_020e5164: @ 0x020e5164
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov01_020e52a4
-	bl func_02059e34
+	bl Minimap_Update
 .Lov01_020e52a4:
 	bl Hud_Update
 	movs r0, #0xce
@@ -943,19 +943,19 @@ ov01_func_020e5164: @ 0x020e5164
 	ldr r0, [r4, r0]
 	cmp r0, #0
 	beq .Lov01_020e5318
-	bl func_0205aaa8
+	bl Minimap_RemoveSprites
 .Lov01_020e5318:
 	ldr r0, ov01_data_020e53ac @ =0x00000694
 	movs r1, #0
 	ldr r0, [r4, r0]
-	bl func_0205ab30
+	bl Minimap_SetFlag178
 	ldr r0, ov01_data_020e53ac @ =0x00000694
 	ldr r0, [r4, r0]
-	bl func_02059e34
+	bl Minimap_Update
 	ldr r0, ov01_data_020e53ac @ =0x00000694
 	movs r1, #1
 	ldr r0, [r4, r0]
-	bl func_0205ab30
+	bl Minimap_SetFlag178
 	ldr r0, ov01_data_020e53c4 @ =0x027e0bf0
 	add r3, sp, #0x40
 	ldr r6, [r0]
@@ -1342,7 +1342,7 @@ HubScene_Dtor: @ 0x020e55f8
 	beq .Lov01_020e564c
 	beq .Lov01_020e564c
 	adds r0, r5, #0
-	bl func_02059b6c
+	bl Minimap_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov01_020e564c:
@@ -1458,7 +1458,7 @@ HubScene_DeletingDtor: @ 0x020e5710
 	beq .Lov01_020e5764
 	beq .Lov01_020e5764
 	adds r0, r5, #0
-	bl func_02059b6c
+	bl Minimap_Dtor
 	adds r0, r5, #0
 	bl operator_delete
 .Lov01_020e5764:
@@ -1953,8 +1953,8 @@ ov01_data_020e5b64: @ 0x020e5b64
 ov01_data_020e5b68: @ 0x020e5b68
 	.word 0x027e0be8
 
-	thumb_func_start ov01_func_020e5b6c
-ov01_func_020e5b6c: @ 0x020e5b6c
+	thumb_func_start HubScene_SpawnObjects
+HubScene_SpawnObjects: @ 0x020e5b6c
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	ldr r1, ov01_data_020e5c3c @ =0x020d354c
@@ -2732,7 +2732,7 @@ ov01_func_020e6118: @ 0x020e6118
 	adds r0, r4, #0
 	adds r2, r1, #1
 	str r3, [sp]
-	bl func_0205ab38
+	bl Minimap_AddObject
 	movs r0, #1
 	adds r4, #0xb0
 	str r0, [r4]
@@ -2746,8 +2746,8 @@ ov01_data_020e616c: @ 0x020e616c
 ov01_data_020e6170: @ 0x020e6170
 	.word 0x000012aa
 
-	thumb_func_start ov01_func_020e6174
-ov01_func_020e6174: @ 0x020e6174
+	thumb_func_start Obj0C3_Update
+Obj0C3_Update: @ 0x020e6174
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2798,7 +2798,7 @@ ov01_func_020e6174: @ 0x020e6174
 	movs r2, #3
 	adds r1, #0xb0
 	str r2, [r1]
-	bl func_0205abe4
+	bl Minimap_RemoveObject
 	movs r0, #0
 	adds r4, #0xac
 	add sp, #4
@@ -2835,7 +2835,7 @@ ov01_func_020e6174: @ 0x020e6174
 	adds r0, r4, #0
 	adds r2, r1, #1
 	str r3, [sp]
-	bl func_0205ab38
+	bl Minimap_AddObject
 	movs r0, #0xa
 	adds r4, #0xac
 	add sp, #4
@@ -2872,8 +2872,8 @@ ov01_func_020e6174: @ 0x020e6174
 ov01_data_020e625c: @ 0x020e625c
 	.word 0x000012aa
 
-	thumb_func_start ov01_func_020e6260
-ov01_func_020e6260: @ 0x020e6260
+	thumb_func_start Obj0C3_Dtor
+Obj0C3_Dtor: @ 0x020e6260
 	push {r4, lr}
 	ldr r1, ov01_data_020e628c @ =0x020f8a94
 	adds r4, r0, #0
@@ -2889,7 +2889,7 @@ ov01_func_020e6260: @ 0x020e6260
 	ldr r1, [r1]
 	cmp r1, #3
 	beq .Lov01_020e6282
-	bl func_0205abe4
+	bl Minimap_RemoveObject
 .Lov01_020e6282:
 	adds r0, r4, #0
 	bl func_0200ec10
@@ -2902,8 +2902,8 @@ ov01_data_020e6290: @ 0x020e6290
 ov01_data_020e6294: @ 0x020e6294
 	.word 0x020f9c60
 
-	thumb_func_start ov01_func_020e6298
-ov01_func_020e6298: @ 0x020e6298
+	thumb_func_start Obj0C3_DeletingDtor
+Obj0C3_DeletingDtor: @ 0x020e6298
 	push {r4, lr}
 	ldr r1, ov01_data_020e62cc @ =0x020f8a94
 	adds r4, r0, #0
@@ -2919,7 +2919,7 @@ ov01_func_020e6298: @ 0x020e6298
 	ldr r1, [r1]
 	cmp r1, #3
 	beq .Lov01_020e62ba
-	bl func_0205abe4
+	bl Minimap_RemoveObject
 .Lov01_020e62ba:
 	adds r0, r4, #0
 	bl func_0200ec10
@@ -3052,8 +3052,8 @@ ov01_func_020e6380: @ 0x020e6380
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov01_func_020e63ac
-ov01_func_020e63ac: @ 0x020e63ac
+	thumb_func_start thunk_Object_GetSegments_3
+thunk_Object_GetSegments_3: @ 0x020e63ac
 	push {r2}
 	ldr r2, ov01_data_020e63c0 @ =0xffffffb8
 	adds r0, r2, r0
@@ -3354,7 +3354,7 @@ Obj029_Ctor: @ 0x020e657c
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov01_data_020e65dc: @ 0x020e65dc
-	.word 0x020f8b50
+	.word ov01_data_020f8b50
 ov01_data_020e65e0: @ 0x020e65e0
 	.word ov01_data_020f8b7c
 
@@ -3375,7 +3375,7 @@ Obj029_Dtor: @ 0x020e65e4
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov01_data_020e6604: @ 0x020e6604
-	.word 0x020f8b50
+	.word ov01_data_020f8b50
 ov01_data_020e6608: @ 0x020e6608
 	.word ov01_data_020f8b7c
 
@@ -3397,7 +3397,7 @@ Obj029_DeletingDtor: @ 0x020e660c
 	adds r0, r4, #0
 	pop {r4, pc}
 ov01_data_020e6630: @ 0x020e6630
-	.word 0x020f8b50
+	.word ov01_data_020f8b50
 ov01_data_020e6634: @ 0x020e6634
 	.word ov01_data_020f8b7c
 
@@ -5799,7 +5799,7 @@ ov01_func_020e7830: @ 0x020e7830
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov01_data_020e7848: @ 0x020e7848
-	.word 0x020f8b30
+	.word ov01_data_020f8b30
 
 	thumb_func_start ov01_func_020e784c
 ov01_func_020e784c: @ 0x020e784c
@@ -7826,8 +7826,8 @@ ov01_func_020e8788: @ 0x020e8788
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov01_func_020e879c
-ov01_func_020e879c: @ 0x020e879c
+	thumb_func_start Obj119_Init
+Obj119_Init: @ 0x020e879c
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7892,8 +7892,8 @@ ov01_data_020e8820: @ 0x020e8820
 ov01_data_020e8824: @ 0x020e8824
 	.word 0x00007ed6
 
-	thumb_func_start ov01_func_020e8828
-ov01_func_020e8828: @ 0x020e8828
+	thumb_func_start Obj119_Update
+Obj119_Update: @ 0x020e8828
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r1, r4, #0
@@ -8015,16 +8015,16 @@ ov01_func_020e88c0: @ 0x020e88c0
 ov01_data_020e8914: @ 0x020e8914
 	.word 0x027e0c10
 
-	thumb_func_start ov01_func_020e8918
-ov01_func_020e8918: @ 0x020e8918
+	thumb_func_start Obj119_Dtor
+Obj119_Dtor: @ 0x020e8918
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_020206c8
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov01_func_020e8924
-ov01_func_020e8924: @ 0x020e8924
+	thumb_func_start Obj119_DeletingDtor
+Obj119_DeletingDtor: @ 0x020e8924
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_020206c8
@@ -8051,8 +8051,8 @@ ov01_data_020e894c: @ 0x020e894c
 ov01_data_020e8950: @ 0x020e8950
 	.word func_02021364
 
-	thumb_func_start ov01_func_020e8954
-ov01_func_020e8954: @ 0x020e8954
+	thumb_func_start Obj0BF_Dtor
+Obj0BF_Dtor: @ 0x020e8954
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020e89ac @ =0x020f8d64
@@ -8099,8 +8099,8 @@ ov01_data_020e89b4: @ 0x020e89b4
 ov01_data_020e89b8: @ 0x020e89b8
 	.word 0x027e0c28
 
-	thumb_func_start ov01_func_020e89bc
-ov01_func_020e89bc: @ 0x020e89bc
+	thumb_func_start Obj0BF_DeletingDtor
+Obj0BF_DeletingDtor: @ 0x020e89bc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov01_data_020e8a18 @ =0x020f8d64
@@ -8148,8 +8148,8 @@ ov01_data_020e8a20: @ 0x020e8a20
 ov01_data_020e8a24: @ 0x020e8a24
 	.word 0x027e0c28
 
-	thumb_func_start ov01_func_020e8a28
-ov01_func_020e8a28: @ 0x020e8a28
+	thumb_func_start Obj0BF_Init
+Obj0BF_Init: @ 0x020e8a28
 	push {r4, lr}
 	sub sp, #8
 	movs r2, #6

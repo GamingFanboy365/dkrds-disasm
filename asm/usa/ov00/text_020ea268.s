@@ -234,8 +234,8 @@ ov00_data_020ea428: @ 0x020ea428
 ov00_data_020ea42c: @ 0x020ea42c
 	.word ov00_func_020ea35c
 
-	thumb_func_start ov00_func_020ea430
-ov00_func_020ea430: @ 0x020ea430
+	thumb_func_start Obj074_Init
+Obj074_Init: @ 0x020ea430
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, ov00_data_020ea4c8 @ =0x00000875
@@ -258,7 +258,7 @@ ov00_func_020ea430: @ 0x020ea430
 	adds r0, r4, #0
 	adds r2, r1, #1
 	str r3, [sp]
-	bl func_020598a0
+	bl Minimap_AddRacer
 	movs r1, #0
 	adds r0, r4, #0
 	mvns r1, r1
@@ -317,8 +317,8 @@ ov00_data_020ea4dc: @ 0x020ea4dc
 ov00_data_020ea4e0: @ 0x020ea4e0
 	.word ov00_data_020f82ac
 
-	thumb_func_start ov00_func_020ea4e4
-ov00_func_020ea4e4: @ 0x020ea4e4
+	thumb_func_start Obj074_Update
+Obj074_Update: @ 0x020ea4e4
 	push {r4, r5, r6, lr}
 	sub sp, #0x28
 	ldr r6, ov00_data_020ea694 @ =0x020f822c
@@ -565,8 +565,8 @@ ov00_data_020ea6a4: @ 0x020ea6a4
 ov00_data_020ea6a8: @ 0x020ea6a8
 	.word ov00_data_020f8284
 
-	thumb_func_start ov00_func_020ea6ac
-ov00_func_020ea6ac: @ 0x020ea6ac
+	thumb_func_start Obj074_Dtor
+Obj074_Dtor: @ 0x020ea6ac
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020ea6e0 @ =0x020f82bc
@@ -579,7 +579,7 @@ ov00_func_020ea6ac: @ 0x020ea6ac
 	ldr r0, [r0]
 	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
-	bl func_02059928
+	bl Minimap_RemoveRacer
 	movs r0, #0x43
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -596,8 +596,8 @@ ov00_data_020ea6e4: @ 0x020ea6e4
 ov00_data_020ea6e8: @ 0x020ea6e8
 	.word 0x027e0be4
 
-	thumb_func_start ov00_func_020ea6ec
-ov00_func_020ea6ec: @ 0x020ea6ec
+	thumb_func_start Obj074_DeletingDtor
+Obj074_DeletingDtor: @ 0x020ea6ec
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020ea724 @ =0x020f82bc
@@ -610,7 +610,7 @@ ov00_func_020ea6ec: @ 0x020ea6ec
 	ldr r0, [r0]
 	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
-	bl func_02059928
+	bl Minimap_RemoveRacer
 	movs r0, #0x43
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -2121,7 +2121,7 @@ Obj09E_Init: @ 0x020eb290
 	adds r0, r4, #0
 	adds r2, r1, #1
 	movs r3, #0
-	bl func_0205985c
+	bl Minimap_AddObject
 	ldr r3, ov00_data_020eb34c @ =0x020f8314
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -2204,8 +2204,8 @@ ov00_func_020eb358: @ 0x020eb358
 	add sp, #0x10
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start ov00_func_020eb3a0
-ov00_func_020eb3a0: @ 0x020eb3a0
+	thumb_func_start Obj09E_Update
+Obj09E_Update: @ 0x020eb3a0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -2394,8 +2394,8 @@ ov00_func_020eb4cc: @ 0x020eb4cc
 ov00_data_020eb508: @ 0x020eb508
 	.word ov00_data_020f82f4
 
-	thumb_func_start ov00_func_020eb50c
-ov00_func_020eb50c: @ 0x020eb50c
+	thumb_func_start Obj09E_Dtor
+Obj09E_Dtor: @ 0x020eb50c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020eb534 @ =0x020f8324
@@ -2418,8 +2418,8 @@ ov00_data_020eb534: @ 0x020eb534
 ov00_data_020eb538: @ 0x020eb538
 	.word ov00_data_020f8350
 
-	thumb_func_start ov00_func_020eb53c
-ov00_func_020eb53c: @ 0x020eb53c
+	thumb_func_start Obj09E_DeletingDtor
+Obj09E_DeletingDtor: @ 0x020eb53c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020eb568 @ =0x020f8324
@@ -2610,8 +2610,8 @@ ov00_data_020eb6b8: @ 0x020eb6b8
 ov00_data_020eb6bc: @ 0x020eb6bc
 	.word Obj09E_Draw
 
-	thumb_func_start ov00_func_020eb6c0
-ov00_func_020eb6c0: @ 0x020eb6c0
+	thumb_func_start Obj075_Init
+Obj075_Init: @ 0x020eb6c0
 	push {r4, lr}
 	ldr r1, ov00_data_020eb76c @ =0x00000e2f
 	adds r4, r0, #0
@@ -3097,8 +3097,8 @@ ov00_data_020eba78: @ 0x020eba78
 ov00_data_020eba7c: @ 0x020eba7c
 	.word ov00_data_020f83e4
 
-	thumb_func_start ov00_func_020eba80
-ov00_func_020eba80: @ 0x020eba80
+	thumb_func_start Obj075_Update
+Obj075_Update: @ 0x020eba80
 	push {r3, r4, r5, r6, lr}
 	sub sp, #0x3c
 	ldr r6, ov00_data_020ebcc4 @ =0x020f83dc
@@ -3437,8 +3437,8 @@ ov00_data_020ebcec: @ 0x020ebcec
 ov00_data_020ebcf0: @ 0x020ebcf0
 	.word ov00_data_020f83ac
 
-	thumb_func_start ov00_func_020ebcf4
-ov00_func_020ebcf4: @ 0x020ebcf4
+	thumb_func_start Obj075_Dtor
+Obj075_Dtor: @ 0x020ebcf4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020ebd24 @ =0x020f8430
@@ -3455,7 +3455,7 @@ ov00_func_020ebcf4: @ 0x020ebcf4
 	adds r1, #0xc8
 	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
-	bl func_02059928
+	bl Minimap_RemoveRacer
 	adds r0, r4, #0
 	bl func_0200ec1c
 	adds r0, r4, #0
@@ -3469,8 +3469,8 @@ ov00_data_020ebd2c: @ 0x020ebd2c
 ov00_data_020ebd30: @ 0x020ebd30
 	.word 0x027e0be4
 
-	thumb_func_start ov00_func_020ebd34
-ov00_func_020ebd34: @ 0x020ebd34
+	thumb_func_start Obj075_DeletingDtor
+Obj075_DeletingDtor: @ 0x020ebd34
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov00_data_020ebd6c @ =0x020f8430
@@ -3487,7 +3487,7 @@ ov00_func_020ebd34: @ 0x020ebd34
 	adds r1, #0xc8
 	bl LinkedList_RemoveCounted
 	adds r0, r4, #0
-	bl func_02059928
+	bl Minimap_RemoveRacer
 	adds r0, r4, #0
 	bl func_0200ec1c
 	adds r0, r4, #0
@@ -4072,7 +4072,7 @@ ov00_func_020ec204: @ 0x020ec204
 	adds r2, r1, #1
 	adds r4, r0, #0
 	str r3, [sp]
-	bl func_020598a0
+	bl Minimap_AddRacer
 	ldr r0, ov00_data_020ec280 @ =0x027e0bcc
 	ldr r0, [r0]
 	bl Scene_IsTokenTussle
@@ -4354,7 +4354,7 @@ ov00_func_020ec430: @ 0x020ec430
 	adds r0, r4, #0
 	adds r2, r1, #1
 	str r3, [sp]
-	bl func_020598a0
+	bl Minimap_AddRacer
 	adds r0, r4, #0
 	bl ov00_func_020ec1ec
 	adds r0, r4, #0
@@ -4565,7 +4565,7 @@ ov00_func_020ec5dc: @ 0x020ec5dc
 	cmp r0, #0
 	beq .Lov00_020ec5ee
 	adds r0, r4, #0
-	bl func_02059928
+	bl Minimap_RemoveRacer
 .Lov00_020ec5ee:
 	movs r0, #0x43
 	lsls r0, r0, #2
@@ -4954,7 +4954,7 @@ ov00_func_020ec8e4: @ 0x020ec8e4
 	lsls r0, r0, #4
 	str r1, [r4, r0]
 	adds r0, r4, #0
-	bl func_02059928
+	bl Minimap_RemoveRacer
 	adds r0, r4, #0
 	adds r0, #0x48
 	movs r1, #1
@@ -5363,7 +5363,7 @@ TokenTussleScene_Ctor: @ 0x020ec98c
 	bl operator_new
 	cmp r0, #0
 	beq .Lov00_020ecc5c
-	bl func_020587bc
+	bl Minimap_Ctor
 .Lov00_020ecc5c:
 	movs r1, #0x5f
 	lsls r1, r1, #4
@@ -5379,12 +5379,12 @@ TokenTussleScene_Ctor: @ 0x020ec98c
 	movs r2, #0
 	ldr r1, [r1, #0x1c]
 	movs r3, #1
-	bl func_02059318
+	bl Minimap_LoadDefault
 	movs r0, #0x5f
 	lsls r0, r0, #4
 	ldr r0, [r4, r0]
 	movs r1, #1
-	bl func_0205969c
+	bl Minimap_Reset
 	ldr r0, ov00_data_020ecd40 @ =0x027e0bcc
 	ldr r0, [r0]
 	subs r0, #0x80
@@ -5406,7 +5406,7 @@ TokenTussleScene_Ctor: @ 0x020ec98c
 	movs r1, #0
 	ldr r0, [r4, r0]
 	adds r2, r1, #0
-	bl func_02059368
+	bl Minimap_SetOffset
 	b .Lov00_020eccd4
 .Lov00_020eccb6:
 	movs r0, #0x5f
@@ -5414,7 +5414,7 @@ TokenTussleScene_Ctor: @ 0x020ec98c
 	movs r1, #0
 	ldr r0, [r4, r0]
 	adds r2, r1, #0
-	bl func_02059368
+	bl Minimap_SetOffset
 	b .Lov00_020eccd4
 .Lov00_020eccc6:
 	movs r0, #0x5f
@@ -5422,7 +5422,7 @@ TokenTussleScene_Ctor: @ 0x020ec98c
 	movs r1, #0
 	ldr r0, [r4, r0]
 	adds r2, r1, #0
-	bl func_02059368
+	bl Minimap_SetOffset
 .Lov00_020eccd4:
 	movs r0, #0x5f
 	lsls r0, r0, #4
@@ -5811,19 +5811,19 @@ ov00_data_020ed004: @ 0x020ed004
 ov00_data_020ed008: @ 0x020ed008
 	.word 0x027e0bbc
 ov00_data_020ed00c: @ 0x020ed00c
-	.word ov00_func_020ef10c
+	.word TokenTussleScene_Callback1
 ov00_data_020ed010: @ 0x020ed010
-	.word ov00_func_020ef1cc
+	.word TokenTussleScene_Callback2
 ov00_data_020ed014: @ 0x020ed014
-	.word ov00_func_020ef230
+	.word TokenTussleScene_Callback3
 ov00_data_020ed018: @ 0x020ed018
-	.word ov00_func_020ef308
+	.word TokenTussleScene_Callback4
 ov00_data_020ed01c: @ 0x020ed01c
-	.word ov00_func_020ef358
+	.word TokenTussleScene_Callback5
 ov00_data_020ed020: @ 0x020ed020
-	.word ov00_func_020ef364
+	.word TokenTussleScene_Callback6
 ov00_data_020ed024: @ 0x020ed024
-	.word ov00_func_020ef380
+	.word TokenTussleScene_Callback7
 ov00_data_020ed028: @ 0x020ed028
 	.word 0x020d0f90
 ov00_data_020ed02c: @ 0x020ed02c
@@ -5979,7 +5979,7 @@ TokenTussleScene_Update: @ 0x020ed12c
 	ldr r7, [r5, #0x10]
 	cmp r0, #0
 	beq .Lov00_020ed146
-	bl func_02059330
+	bl Minimap_OnVBlank
 .Lov00_020ed146:
 	bl func_02014afc
 	bl func_02014b4c
@@ -6107,7 +6107,7 @@ TokenTussleScene_Update: @ 0x020ed12c
 	movs r0, #0x5f
 	lsls r0, r0, #4
 	ldr r0, [r5, r0]
-	bl func_02058b64
+	bl Minimap_Update
 .Lov00_020ed266:
 	bl func_0202be74
 	ldr r0, ov00_data_020ed430 @ =0x020d0cdc

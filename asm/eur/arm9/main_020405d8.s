@@ -5828,7 +5828,7 @@ KeyPickup_Init: @ 0x020433dc
 	adds r0, r4, #0
 	adds r2, r1, #1
 	movs r3, #0
-	bl func_0205ab38
+	bl Minimap_AddObject
 	adds r0, r4, #0
 	ldr r1, [r4, #0x20]
 	adds r0, #0xa8
@@ -6037,7 +6037,7 @@ func_020435ac: @ 0x020435ac
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r4, r0, #0
-	bl func_0205abe4
+	bl Minimap_RemoveObject
 	ldr r0, [r4, #0x24]
 	movs r1, #0x38
 	str r0, [sp]

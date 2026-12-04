@@ -891,8 +891,8 @@ ov02_data_020fefa0: @ 0x020fefa0
 ov02_data_020fefa4: @ 0x020fefa4
 	.word EsrbScene_DescriptorDtor
 
-	thumb_func_start ov02_func_020fefa8
-ov02_func_020fefa8: @ 0x020fefa8
+	thumb_func_start TrackSelectScene_StaticInit
+TrackSelectScene_StaticInit: @ 0x020fefa8
 	push {r3, lr}
 	ldr r0, ov02_data_020fefc0 @ =0x02100f08
 	ldr r1, ov02_data_020fefc4 @ =0x020ff48c
@@ -908,12 +908,12 @@ ov02_data_020fefc0: @ 0x020fefc0
 ov02_data_020fefc4: @ 0x020fefc4
 	.word ov02_data_020ff48c
 ov02_data_020fefc8: @ 0x020fefc8
-	.word ov02_func_020e68f8
+	.word TrackSelectScene_Dtor
 ov02_data_020fefcc: @ 0x020fefcc
 	.word 0x02100efc
 
-	thumb_func_start ov02_func_020fefd0
-ov02_func_020fefd0: @ 0x020fefd0
+	thumb_func_start ResultsScene_StaticInit
+ResultsScene_StaticInit: @ 0x020fefd0
 	push {r3, lr}
 	ldr r0, ov02_data_020fefe8 @ =0x02100f24
 	ldr r1, ov02_data_020fefec @ =0x020ffbe4
@@ -929,12 +929,12 @@ ov02_data_020fefe8: @ 0x020fefe8
 ov02_data_020fefec: @ 0x020fefec
 	.word ov02_data_020ffbe4
 ov02_data_020feff0: @ 0x020feff0
-	.word ov02_func_020ea408
+	.word ResultsScene_Dtor
 ov02_data_020feff4: @ 0x020feff4
 	.word 0x02100f18
 
-	thumb_func_start ov02_func_020feff8
-ov02_func_020feff8: @ 0x020feff8
+	thumb_func_start MultiplayerMenuScene_StaticInit
+MultiplayerMenuScene_StaticInit: @ 0x020feff8
 	push {r3, lr}
 	ldr r0, ov02_data_020ff074 @ =0x02100fb8
 	ldr r1, ov02_data_020ff078 @ =0x02100380
@@ -1051,8 +1051,8 @@ ov02_data_020ff0e8: @ 0x020ff0e8
 ov02_data_020ff0ec: @ 0x020ff0ec
 	.word TrackEditorScene_DescriptorDtor
 
-	thumb_func_start ov02_func_020ff0f0
-ov02_func_020ff0f0: @ 0x020ff0f0
+	thumb_func_start WifiStates_StaticInit
+WifiStates_StaticInit: @ 0x020ff0f0
 	push {r3, lr}
 	ldr r0, ov02_data_020ff1ec @ =0x02101064
 	ldr r1, ov02_data_020ff1f0 @ =0x02100798
@@ -1174,7 +1174,7 @@ ov02_data_020ff1f4: @ 0x020ff1f4
 ov02_data_020ff1f8: @ 0x020ff1f8
 	.word 0x021010a4
 ov02_data_020ff1fc: @ 0x020ff1fc
-	.word ov02_func_020fc504
+	.word WifiMainMenuState_Dtor
 ov02_data_020ff200: @ 0x020ff200
 	.word ov02_data_02100978
 ov02_data_020ff204: @ 0x020ff204
@@ -1182,7 +1182,7 @@ ov02_data_020ff204: @ 0x020ff204
 ov02_data_020ff208: @ 0x020ff208
 	.word 0x02101080
 ov02_data_020ff20c: @ 0x020ff20c
-	.word ov02_func_020fc554
+	.word WifiDisconnectState_Dtor
 ov02_data_020ff210: @ 0x020ff210
 	.word 0x021011e4
 ov02_data_020ff214: @ 0x020ff214
@@ -1192,7 +1192,7 @@ ov02_data_020ff218: @ 0x020ff218
 ov02_data_020ff21c: @ 0x020ff21c
 	.word 0x021011fc
 ov02_data_020ff220: @ 0x020ff220
-	.word ov02_func_020fc584
+	.word WifiEnterFriendCodeState_Dtor
 ov02_data_020ff224: @ 0x020ff224
 	.word 0x021010e4
 ov02_data_020ff228: @ 0x020ff228
@@ -1202,7 +1202,7 @@ ov02_data_020ff22c: @ 0x020ff22c
 ov02_data_020ff230: @ 0x020ff230
 	.word 0x021010ec
 ov02_data_020ff234: @ 0x020ff234
-	.word ov02_func_020fc5b4
+	.word WifiFriendNameState_Dtor
 ov02_data_020ff238: @ 0x020ff238
 	.word ov02_data_02100838
 ov02_data_020ff23c: @ 0x020ff23c
@@ -1210,7 +1210,7 @@ ov02_data_020ff23c: @ 0x020ff23c
 ov02_data_020ff240: @ 0x020ff240
 	.word 0x021010bc
 ov02_data_020ff244: @ 0x020ff244
-	.word ov02_func_020fc5a4
+	.word WifiUserNameState_Dtor
 ov02_data_020ff248: @ 0x020ff248
 	.word ov02_data_02100958
 ov02_data_020ff24c: @ 0x020ff24c
@@ -1218,7 +1218,7 @@ ov02_data_020ff24c: @ 0x020ff24c
 ov02_data_020ff250: @ 0x020ff250
 	.word 0x021010cc
 ov02_data_020ff254: @ 0x020ff254
-	.word ov02_func_020fc564
+	.word WifiFriendMenuState_Dtor
 ov02_data_020ff258: @ 0x020ff258
 	.word 0x02101264
 ov02_data_020ff25c: @ 0x020ff25c
@@ -1228,7 +1228,7 @@ ov02_data_020ff260: @ 0x020ff260
 ov02_data_020ff264: @ 0x020ff264
 	.word 0x02101290
 ov02_data_020ff268: @ 0x020ff268
-	.word ov02_func_020fc5c4
+	.word WifiFriendRosterState_Dtor
 ov02_data_020ff26c: @ 0x020ff26c
 	.word ov02_data_02100778
 ov02_data_020ff270: @ 0x020ff270
@@ -1238,7 +1238,7 @@ ov02_data_020ff274: @ 0x020ff274
 ov02_data_020ff278: @ 0x020ff278
 	.word 0x02101120
 ov02_data_020ff27c: @ 0x020ff27c
-	.word ov02_func_020fc524
+	.word WifiWorldwideSetupState_Dtor
 ov02_data_020ff280: @ 0x020ff280
 	.word 0x02101164
 ov02_data_020ff284: @ 0x020ff284
@@ -1248,7 +1248,7 @@ ov02_data_020ff288: @ 0x020ff288
 ov02_data_020ff28c: @ 0x020ff28c
 	.word 0x02101160
 ov02_data_020ff290: @ 0x020ff290
-	.word ov02_func_020fc544
+	.word WifiFriendSetupState_Dtor
 ov02_data_020ff294: @ 0x020ff294
 	.word 0x02100fe4
 ov02_data_020ff298: @ 0x020ff298
@@ -1258,7 +1258,7 @@ ov02_data_020ff29c: @ 0x020ff29c
 ov02_data_020ff2a0: @ 0x020ff2a0
 	.word 0x02100fe8
 ov02_data_020ff2a4: @ 0x020ff2a4
-	.word ov02_func_020fc4e4
+	.word WifiStartState_Dtor
 ov02_data_020ff2a8: @ 0x020ff2a8
 	.word ov02_data_02100818
 ov02_data_020ff2ac: @ 0x020ff2ac
@@ -1266,7 +1266,7 @@ ov02_data_020ff2ac: @ 0x020ff2ac
 ov02_data_020ff2b0: @ 0x020ff2b0
 	.word 0x021010dc
 ov02_data_020ff2b4: @ 0x020ff2b4
-	.word ov02_func_020fc4f4
+	.word WifiTopMenuState_Dtor
 ov02_data_020ff2b8: @ 0x020ff2b8
 	.word ov02_data_02100a18
 ov02_data_020ff2bc: @ 0x020ff2bc
@@ -1274,7 +1274,7 @@ ov02_data_020ff2bc: @ 0x020ff2bc
 ov02_data_020ff2c0: @ 0x020ff2c0
 	.word 0x02101104
 ov02_data_020ff2c4: @ 0x020ff2c4
-	.word ov02_func_020fc534
+	.word WifiMatchmakingState_Dtor
 ov02_data_020ff2c8: @ 0x020ff2c8
 	.word ov02_data_021008d8
 ov02_data_020ff2cc: @ 0x020ff2cc
@@ -1282,7 +1282,7 @@ ov02_data_020ff2cc: @ 0x020ff2cc
 ov02_data_020ff2d0: @ 0x020ff2d0
 	.word 0x021011a0
 ov02_data_020ff2d4: @ 0x020ff2d4
-	.word ov02_func_020fc574
+	.word WifiMyFriendCodeState_Dtor
 ov02_data_020ff2d8: @ 0x020ff2d8
 	.word ov02_data_021008b8
 ov02_data_020ff2dc: @ 0x020ff2dc
@@ -1290,7 +1290,7 @@ ov02_data_020ff2dc: @ 0x020ff2dc
 ov02_data_020ff2e0: @ 0x020ff2e0
 	.word 0x0210102c
 ov02_data_020ff2e4: @ 0x020ff2e4
-	.word ov02_func_020fc5d4
+	.word WifiSetupUtilityState_Dtor
 
 	thumb_func_start FrontEndScene_StaticInit
 FrontEndScene_StaticInit: @ 0x020ff2e8
@@ -1317,8 +1317,8 @@ ov02_data_020ff310: @ 0x020ff310
 ov02_data_020ff314: @ 0x020ff314
 	.word 0x02101360
 ov02_data_020ff318: @ 0x020ff318
-	.word FrontEndScene_DescriptorDtor, EsrbScene_StaticInit, ov02_func_020fefa8, ov02_func_020fefd0
-	.word ov02_func_020feff8, TrackEditorScene_StaticInit, ov02_func_020ff0f0, FrontEndScene_StaticInit
+	.word FrontEndScene_DescriptorDtor, EsrbScene_StaticInit, TrackSelectScene_StaticInit, ResultsScene_StaticInit
+	.word MultiplayerMenuScene_StaticInit, TrackEditorScene_StaticInit, WifiStates_StaticInit, FrontEndScene_StaticInit
 	.word 0x00000000, 0x00000000
 ov02_data_020ff340: @ 0x020ff340
 	.word 0x0000003c, 0x00000001, 0x00000000, 0x00000000
@@ -1347,11 +1347,7 @@ ov02_data_020ff3d0: @ 0x020ff3d0
 ov02_data_020ff3d4: @ 0x020ff3d4
 	.word 0x000ac000
 ov02_data_020ff3d8: @ 0x020ff3d8
-	.word 0x000f4000, 0x00000583, 0x00010000, 0x00055000
-	.word 0x000d0000, 0x000ac000, 0x000f4000, 0x00001248
-	.word 0x00010000, 0x0007c000, 0x000d0000, 0x000ac000
-	.word 0x000f4000, 0x00001249, 0x00010000, 0x000a3000
-	.word 0x000d0000, 0x000ac000, 0x000f4000
+	.incbin "build/usa/extract/overlay9/ov002.bin", 0x1d1d8, 0x4c
 ov02_data_020ff424: @ 0x020ff424
 	.word 0x00000038, 0x00000001, 0x00000000, 0x00000000
 ov02_data_020ff434: @ 0x020ff434
@@ -1394,37 +1390,9 @@ ov02_data_020ff4d0: @ 0x020ff4d0
 ov02_data_020ff528: @ 0x020ff528
 	.word ov02_func_020e6918
 ov02_data_020ff52c: @ 0x020ff52c
-	.word 0x0000003a, 0x0000001e, 0x122e122d, 0x00671228
-	.word 0x00000e8b, 0x00000080, 0x00000000, 0x00000000
-	.word 0x07900000, 0x092c0947, 0x00000018, 0x000000a5
-	.word 0x0000001e, 0x1230122f, 0x005d1229, 0x00000e8c
-	.word 0x00000082, 0x00000000, 0x00000000, 0x07940000
-	.word 0x092d094b, 0x00000019, 0x0000003a, 0x00000096
-	.word 0x122c122b, 0x006d1227, 0x00000e8d, 0x00000081
-	.word 0x00000000, 0x00000000, 0x07930000, 0x092f094a
-	.word 0x0000001a, 0x000000a5, 0x00000096, 0x12321231
-	.word 0x0053122a, 0x00000e8e, 0x00000083, 0x00000000
-	.word 0x00000000, 0x07910000, 0x092c0948, 0x0000001b
+	.incbin "build/usa/extract/overlay9/ov002.bin", 0x1d32c, 0xb0
 ov02_data_020ff5dc: @ 0x020ff5dc
-	.word 0x0000003a, 0x0000001e, 0x115e115d, 0x011c115c
-	.word 0x00000ef3, 0x00000079, 0x00000000, 0x00000000
-	.word 0x07900000
-	.asciz "G\011,\011"
-	.byte 0, 0, 0
-	.word 0x000000a5, 0x0000001e, 0x1160115f, 0x0117115c
-	.word 0x00000ef5, 0x0000007b, 0x00000000, 0x00000000
-	.word 0x07940000, 0x092d094b, 0x00000004, 0x0000003a
-	.word 0x00000096, 0x11621161, 0x0118115c, 0x00000ef4
-	.word 0x0000007a, 0x00000000, 0x00000000, 0x07930000
-	.word 0x092f094a, 0x00000008, 0x000000a5, 0x00000096
-	.word 0x11641163, 0x011a115c, 0x00000ef6, 0x0000007c
-	.word 0x00000000, 0x00000000, 0x07910000, 0x092c0948
-	.word 0x0000000e, 0x0000003a, 0x0000010e, 0x11661165
-	.word 0x0119115c, 0x00000ef7, 0x0000007d, 0x00000000
-	.word 0x00000000, 0x07920000, 0x092d0949, 0x00000010
-	.word 0x000000a5, 0x0000010e, 0x11681167, 0x011b115c
-	.word 0x00001043, 0x00000000, 0x00000000, 0x00000000
-	.word 0x143b0001, 0x092c143c, 0x00000014
+	.incbin "build/usa/extract/overlay9/ov002.bin", 0x1d3dc, 0x108
 ov02_data_020ff6e4: @ 0x020ff6e4
 	.word 0x0000003a, 0x0000001e
 ov02_data_020ff6ec: @ 0x020ff6ec
@@ -1434,78 +1402,7 @@ ov02_data_020ff6ee: @ 0x020ff6ee
 ov02_data_020ff6f0: @ 0x020ff6f0
 	.word 0x0071092e
 ov02_data_020ff6f4: @ 0x020ff6f4
-	.word 0x0000076e, 0x00000015, 0x0000003d, 0x00000051
-	.word 0x07900000
-	.asciz "G\011,\011"
-	.byte 0, 0, 0
-	.word 0x000000a5, 0x0000001e, 0x0935072c, 0x0066092c
-	.word 0x0000076f, 0x00000016, 0x0000003e, 0x00000052
-	.word 0x07900000, 0x092c0947, 0x00000001, 0x0000003a
-	.word 0x00000096, 0x0934072b, 0x005b092e, 0x00000770
-	.word 0x00000017, 0x0000003f, 0x00000053, 0x07900000
-	.word 0x092c0947, 0x00000002, 0x000000a5, 0x00000096
-	.word 0x0936072d, 0x005e092c, 0x00000771, 0x00000018
-	.word 0x00000040, 0x00000054, 0x07900000, 0x092c0947
-	.word 0x00000003, 0x0000003a, 0x0000010e, 0x09390730
-	.word 0x006a092d, 0x00000774, 0x00000019, 0x00000041
-	.word 0x00000055, 0x07940000, 0x092d094b, 0x00000004
-	.word 0x000000a5, 0x0000010e, 0x093a0731, 0x004a092d
-	.word 0x00000775, 0x0000001a, 0x00000042, 0x00000056
-	.word 0x07940000, 0x092d094b, 0x00000005, 0x0000003a
-	.word 0x00000186, 0x0938072f, 0x0052092d, 0x00000773
-	.word 0x0000001b, 0x00000043, 0x00000057, 0x07940000
-	.word 0x092d094b, 0x00000006, 0x000000a5, 0x00000186
-	.word 0x0937072e, 0x0065092d, 0x00000772, 0x0000001c
-	.word 0x00000044, 0x00000058, 0x07940000, 0x092d094b
-	.word 0x00000007, 0x0000003a, 0x000001fe, 0x093b0732
-	.word 0x0049097e, 0x00000776, 0x0000001d, 0x00000045
-	.word 0x00000059, 0x07930000, 0x092f094a, 0x00000008
-	.word 0x000000a5, 0x000001fe, 0x093c0733, 0x006f097e
-	.word 0x00000777, 0x0000001f, 0x00000047, 0x0000005b
-	.word 0x07930000
-	.asciz "J\011/\011\011"
-	.byte 0, 0
-	.word 0x0000003a, 0x00000276, 0x093d0734, 0x00550930
-	.word 0x00000778, 0x0000001e, 0x00000046, 0x0000005a
-	.word 0x07930000
-	.asciz "J\011/\011\n"
-	.byte 0, 0
-	.word 0x000000a5, 0x00000276, 0x093e0735, 0x004c097e
-	.word 0x00000779, 0x00000020, 0x00000048, 0x0000005c
-	.word 0x07930000, 0x092f094a, 0x0000000b, 0x0000003a
-	.word 0x000002ee, 0x093f0736, 0x0073092e, 0x0000077a
-	.word 0x00000023, 0x0000004b, 0x0000005f, 0x07910000
-	.word 0x092c0948, 0x0000000c, 0x000000a5, 0x000002ee
-	.word 0x09400737, 0x0061092e, 0x0000077b, 0x00000022
-	.word 0x0000004a, 0x0000005e, 0x07910000, 0x092c0948
-	.word 0x0000000d, 0x0000003a, 0x00000366, 0x09410738
-	.word 0x0070092e, 0x0000077c, 0x00000021, 0x00000049
-	.word 0x0000005d, 0x07910000, 0x092c0948, 0x0000000e
-	.word 0x000000a5, 0x00000366, 0x09420739, 0x0060097e
-	.word 0x0000077d, 0x00000024, 0x0000004c, 0x00000060
-	.word 0x07910000, 0x092c0948, 0x0000000f, 0x0000003a
-	.word 0x000003de, 0x0943073a, 0x00510bcf, 0x0000077e
-	.word 0x00000025, 0x0000004d, 0x00000061, 0x07920000
-	.word 0x092d0949, 0x00000010, 0x000000a5, 0x000003de
-	.word 0x0944073b, 0x006e0bce, 0x0000077f, 0x00000026
-	.word 0x0000004e, 0x00000062, 0x07920000, 0x092d0949
-	.word 0x00000011, 0x0000003a, 0x00000456, 0x0945073c
-	.word 0x00500bd0, 0x00000780, 0x00000027, 0x0000004f
-	.word 0x00000063, 0x07920000, 0x092d0949, 0x00000012
-	.word 0x000000a5, 0x00000456, 0x0946073d, 0x004f0bcf
-	.word 0x00000781, 0x00000028, 0x00000050, 0x00000064
-	.word 0x07920000, 0x092d0949, 0x00000013, 0x0000003a
-	.word 0x000004ce, 0x115a1159, 0x00e7115b, 0x00000e03
-	.word 0x000000c0, 0x000000c8, 0x000000c4, 0x143b0000
-	.word 0x092c143c, 0x00000014, 0x000000a5, 0x000004ce
-	.word 0x11541153, 0x00e8115b, 0x00000e04, 0x000000c1
-	.word 0x000000c9, 0x000000c5, 0x143b0000, 0x092c143c
-	.word 0x00000015, 0x0000003a, 0x00000546, 0x11561155
-	.word 0x00e9115b, 0x00000e05, 0x000000c2, 0x000000ca
-	.word 0x000000c6, 0x143b0000, 0x092c143c, 0x00000016
-	.word 0x000000a5, 0x00000546, 0x11581157, 0x00ea115b
-	.word 0x00000e06, 0x000000c3, 0x000000cb, 0x000000c7
-	.word 0x143b0000, 0x092c143c, 0x00000017
+	.incbin "build/usa/extract/overlay9/ov002.bin", 0x1d4f4, 0x410
 ov02_data_020ffb04: @ 0x020ffb04
 	.asciz "LEVEL_TRACK_SELECT.lev"
 	.byte 0
@@ -1574,43 +1471,14 @@ ov02_data_020ffc24: @ 0x020ffc24
 	.word 0x00000002, 0xfffffffa, 0xfffffffa, 0xfffffffe
 	.word 0xfffffffd, 0x00000000, 0xfffffffe, 0xfffffffa
 ov02_data_020ffc44: @ 0x020ffc44
-	.word 0x00000009
-	.byte 0x07, 0x00
-.Lov02_020ffc4a:
-	movs r0, r0
-	movs r5, r0
-	movs r0, r0
-	movs r3, r0
-	movs r0, r0
-	movs r1, r0
-	movs r0, r0
-	movs r0, r0
-	movs r0, r0
-	movs r0, r0
-	movs r0, r0
-	movs r0, r0
-	movs r0, r0
-	movs r0, r0
-	movs r0, r0
-	movs r0, r0
-	movs r0, r0
-	ldr r5, [r6, #0x10]
-	lsls r6, r1, #8
-	ldr r1, [r5, #0x1c]
-	lsls r6, r1, #8
-	ldr r5, ov02_data_020ffccc @ =0x00000000
-	lsls r4, r0, #8
-	strh r5, [r4, r1]
-	lsls r4, r0, #8
-	strh r5, [r6, #0x12]
-	lsls r6, r1, #8
-	ldr r7, ov02_data_020ffe98 @ =0x00000001
-	lsls r4, r0, #8
-	asrs r0, r4, #0xc
-	lsls r4, r0, #8
-	.word SceneBase_OnHBlank, ov02_func_020e80f8, ov02_func_020e6ad0, ov02_func_020e6ff0
-	.word ov02_func_020e8298, ov02_func_020e86b8, MenuScene_PreUpdate, MenuScene_StateSlideOut
-	.word MenuScene_StateFadeOut
+	.word 0x00000009, 0x00000007, 0x00000005, 0x00000003
+	.word 0x00000001, 0x00000000, 0x00000000, 0x00000000
+	.word 0x00000000, 0x00000000
+ov02_data_020ffc6c: @ 0x020ffc6c
+	.word ov02_func_020e6934, ov02_func_020e69e8, MenuScene_Start, MenuScene_Update
+	.word ov02_func_020e8274, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
+	.word ov02_func_020e80f8, ov02_func_020e6ad0, ov02_func_020e6ff0, ov02_func_020e8298
+	.word ov02_func_020e86b8, MenuScene_PreUpdate, MenuScene_StateSlideOut, MenuScene_StateFadeOut
 ov02_data_020ffcac: @ 0x020ffcac
 	.asciz "LEVEL_RESULTS.lev"
 	.byte 0, 0
@@ -1619,38 +1487,37 @@ ov02_data_020ffcc0: @ 0x020ffcc0
 ov02_data_020ffcc4: @ 0x020ffcc4
 	.word 0x00000020
 ov02_data_020ffcc8: @ 0x020ffcc8
-	.word 0x0000002d
-ov02_data_020ffccc: @ 0x020ffccc
-	.word 0x00000000, 0x00000000, Obj12C_Init, Obj12C_Update
-	.word Obj12C_Dtor, Obj12C_DeletingDtor, func_0200e66c, func_0200e668
-	.word func_0200e6ac, func_0200e6b0, 0x00000000, 0x00000000
+	.word 0x0000002d, 0x00000000, 0x00000000, Obj12C_Init
+	.word Obj12C_Update, Obj12C_Dtor, Obj12C_DeletingDtor, func_0200e66c
+	.word func_0200e668, func_0200e6ac, func_0200e6b0, 0x00000000
+	.word 0x00000000
 ov02_data_020ffcfc: @ 0x020ffcfc
 	.word Obj13A_Init, Obj13A_Update, Obj13A_Dtor, Obj13A_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_020ffd28: @ 0x020ffd28
-	.word ov02_func_020ea6c4, ov02_func_020ea6a8, func_0200f4c8, func_0200f2f8
+	.word ov02_func_020ea6c4, thunk_Object_GetSegments_4, func_0200f4c8, func_0200f2f8
 	.word func_0200f444, 0x00000000, 0x00000000
 ov02_data_020ffd44: @ 0x020ffd44
 	.word Obj142_Init, Obj142_Update, Obj142_Dtor, Obj142_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_020ffd70: @ 0x020ffd70
-	.word ov02_func_020ea6c4, ov02_func_020ea6a8, func_0200f4c8, func_0200f2f8
+	.word ov02_func_020ea6c4, thunk_Object_GetSegments_4, func_0200f4c8, func_0200f2f8
 	.word func_0200f444, 0x00000000, 0x00000000
 ov02_data_020ffd8c: @ 0x020ffd8c
 	.word Obj0C0_Init, Obj0C0_Update, Obj0C0_Dtor, Obj0C0_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_020ffdb8: @ 0x020ffdb8
-	.word thunk_Obj0C0_Draw, ov02_func_020ea6a8, func_0200f4c8, Obj0DB_Draw
+	.word thunk_Obj0C0_Draw, thunk_Object_GetSegments_4, func_0200f4c8, Obj0DB_Draw
 	.word 0x00000000, 0x00000000
 ov02_data_020ffdd0: @ 0x020ffdd0
 	.word Obj00B_Init, Obj00B_Update, Obj00B_Dtor, Obj00B_DeletingDtor
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_020ffdfc: @ 0x020ffdfc
-	.word thunk_Obj00B_Draw, ov02_func_020ea6a8, func_0200f4c8, Obj00B_Draw
+	.word thunk_Obj00B_Draw, thunk_Object_GetSegments_4, func_0200f4c8, Obj00B_Draw
 ov02_data_020ffe0c: @ 0x020ffe0c
 	.word 0x0000085b
 ov02_data_020ffe10: @ 0x020ffe10
@@ -1658,12 +1525,7 @@ ov02_data_020ffe10: @ 0x020ffe10
 ov02_data_020ffe14: @ 0x020ffe14
 	.word 0x00000ccd
 ov02_data_020ffe18: @ 0x020ffe18
-	.word 0x00000101, 0x000011c3, 0x00000002, 0x000004cd
-	.word 0x00000101, 0x000011c4, 0x00000002, 0x000004cd
-	.word 0x00000101, 0x000011c5, 0x00000002, 0x00001000
-	.word 0x00000101, 0x000011f0, 0x00000002, 0x000004cd
-	.word 0x00000101, 0x000011f1, 0x00000002, 0x000004cd
-	.word 0x00000101
+	.incbin "build/usa/extract/overlay9/ov002.bin", 0x1dc18, 0x54
 ov02_data_020ffe6c: @ 0x020ffe6c
 	.word 0x00000044, 0x00000001
 ov02_data_020ffe74: @ 0x020ffe74
@@ -1675,15 +1537,13 @@ ov02_data_020ffe84: @ 0x020ffe84
 ov02_data_020ffe8c: @ 0x020ffe8c
 	.word 0x00000040, 0x00000001
 ov02_data_020ffe94: @ 0x020ffe94
-	.word 0x0000004c
-ov02_data_020ffe98: @ 0x020ffe98
-	.word 0x00000001, 0x00000000, 0x00000000
+	.word 0x0000004c, 0x00000001, 0x00000000, 0x00000000
 ov02_data_020ffea4: @ 0x020ffea4
 	.word ov02_func_020ead80, ov02_func_020eadbc, ov02_func_020eacc4, ov02_func_020ead00
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_020ffed0: @ 0x020ffed0
-	.word ov02_func_020ea6c4, ov02_func_020ea6a8, func_0200f4c8, func_0200f2f8
+	.word ov02_func_020ea6c4, thunk_Object_GetSegments_4, func_0200f4c8, func_0200f2f8
 	.word func_0200f444, ov02_func_020eaf60, ov02_func_020eaf9c, ov02_func_020eafa0
 	.word ov02_func_020eb014, 0x00000000, 0x00000000
 ov02_data_020ffefc: @ 0x020ffefc
@@ -1691,25 +1551,16 @@ ov02_data_020ffefc: @ 0x020ffefc
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_020fff28: @ 0x020fff28
-	.word ov02_func_020ea6c4, ov02_func_020ea6a8, func_0200f4c8, func_0200f2f8
+	.word ov02_func_020ea6c4, thunk_Object_GetSegments_4, func_0200f4c8, func_0200f2f8
 	.word ov02_func_020eb7ec, ov02_func_020eaf60, ov02_func_020eaf9c, ov02_func_020eafa0
 	.word ov02_func_020eb014, ov02_func_020eb164, ov02_func_020eb7d4, 0x00000000
 	.word 0x00000000
 ov02_data_020fff5c: @ 0x020fff5c
-	.word Obj13C_Init, ov02_func_020eb1e4
-
-	thumb_func_start ov02_func_020fff64
-ov02_func_020fff64: @ 0x020fff64
-	push {r0, r2, r4, r5, r6, lr}
-	lsls r6, r1, #8
-	push {r0, r2, r3, r4, r5, r7, lr}
-	lsls r6, r1, #8
-	b .Lov02_020ffc4a
-	.byte 0x00, 0x02
-	.word func_0200e668, func_0200e6ac, func_0200e6b0, Object_GetSegments
-	.word 0x00000000, 0x00000000
+	.word Obj13C_Init, ov02_func_020eb1e4, Obj13C_Dtor, Obj13C_DeletingDtor
+	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
+	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_020fff88: @ 0x020fff88
-	.word ov02_func_020ea6c4, ov02_func_020ea6a8, func_0200f4c8, func_0200f2f8
+	.word ov02_func_020ea6c4, thunk_Object_GetSegments_4, func_0200f4c8, func_0200f2f8
 	.word ov02_func_020eb650, ov02_func_020eaf60, ov02_func_020eaf9c, ov02_func_020eafa0
 	.word ov02_func_020eb014, ov02_func_020eb164, ov02_func_020eb2f8, 0x00000000
 	.word 0x00000000
@@ -1718,7 +1569,7 @@ ov02_data_020fffbc: @ 0x020fffbc
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_020fffe8: @ 0x020fffe8
-	.word ov02_func_020ea6c4, ov02_func_020ea6a8, func_0200f4c8, func_0200f2f8
+	.word ov02_func_020ea6c4, thunk_Object_GetSegments_4, func_0200f4c8, func_0200f2f8
 	.word ov02_func_020eb25c, ov02_func_020eaf60, ov02_func_020eaf9c, ov02_func_020eafa0
 	.word ov02_func_020eb014, ov02_func_020eb164, ov02_func_020eb2f8, 0x00000000
 	.word 0x00000000
@@ -1727,13 +1578,13 @@ ov02_data_0210001c: @ 0x0210001c
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_02100048: @ 0x02100048
-	.word ov02_func_020ea6c4, ov02_func_020ea6a8, func_0200f4c8, func_0200f2f8
+	.word ov02_func_020ea6c4, thunk_Object_GetSegments_4, func_0200f4c8, func_0200f2f8
 	.word ov02_func_020eba60, ov02_func_020eaf60, ov02_func_020eaf9c, ov02_func_020eafa0
 	.word ov02_func_020eb014, ov02_func_020eb164, ov02_func_020eb2f8, 0x00000000
 	.word 0x00000000, ov02_func_020eb02c, ov02_func_020eb0a4, ov02_func_020ebcc8
 	.word ov02_func_020ebcd4, func_0200e66c, func_0200e668, func_0200e6ac
 	.word func_0200e6b0, Object_GetSegments, 0x00000000, 0x00000000
-	.word ov02_func_020ea6c4, ov02_func_020ea6a8, func_0200f4c8, func_0200f2f8
+	.word ov02_func_020ea6c4, thunk_Object_GetSegments_4, func_0200f4c8, func_0200f2f8
 	.word func_0200f444, ov02_func_020eaf60, ov02_func_020eaf9c, ov02_func_020eafa0
 	.word ov02_func_020eb014
 ov02_data_021000cc: @ 0x021000cc
@@ -1746,19 +1597,19 @@ ov02_data_021000d6: @ 0x021000d6
 ov02_data_021000f8: @ 0x021000f8
 	.word ov02_func_020ed1f8, ov02_func_020ed240, 0x00000000, 0x00000000
 ov02_data_02100108: @ 0x02100108
-	.word ov02_func_020ed36c, ov02_func_020ed388, ov02_func_020ebce8, ov02_func_020ebed0
-	.word ov02_func_020ebdf0, ov02_func_020ebec4, 0x00000000, 0x00000000
+	.word MpJoinPage_Dtor, MpJoinPage_DeletingDtor, MpJoinPage_Start, MpJoinPage_Update
+	.word MpJoinPage_Shutdown, MpJoinPage_SetupDisplay, 0x00000000, 0x00000000
 ov02_data_02100128: @ 0x02100128
-	.word ov02_func_020ee234, ov02_func_020ee240, ov02_func_020ed3c4, ov02_func_020ed624
-	.word ov02_func_020ed580, ov02_func_020ed618
+	.word MpTrackPage_Dtor, MpTrackPage_DeletingDtor, MpTrackPage_Start, MpTrackPage_Update
+	.word MpTrackPage_Shutdown, MpTrackPage_SetupDisplay
 ov02_data_02100140: @ 0x02100140
 	.word 0x000009e3
 ov02_data_02100144: @ 0x02100144
 	.word 0x000009de, 0x000009e4, 0x000009df, 0x000009e5
 	.word 0x000009e0, 0x00000000, 0x00000000
 ov02_data_02100160: @ 0x02100160
-	.word ov02_func_020eeb34, ov02_func_020eeb40, ov02_func_020ee254, ov02_func_020ee4b0
-	.word ov02_func_020ee420, ov02_func_020ee4a4
+	.word MpVehiclePage_Dtor, MpVehiclePage_DeletingDtor, MpVehiclePage_Start, MpVehiclePage_Update
+	.word MpVehiclePage_Shutdown, MpVehiclePage_SetupDisplay
 ov02_data_02100178: @ 0x02100178
 	.word 0x0000003c, 0x00000001
 ov02_data_02100180: @ 0x02100180
@@ -1773,30 +1624,30 @@ ov02_data_02100194: @ 0x02100194
 	.word 0x00000078, 0x00000028, 0x0f880f89, 0x000000e6
 	.word 0x00000028, 0x00000000, 0x00000000
 ov02_data_021001c0: @ 0x021001c0
-	.word ov02_func_020efb28, ov02_func_020efb34, ov02_func_020ef36c, ov02_func_020ef510
-	.word ov02_func_020ef490, ov02_func_020ef504, 0x00000000, 0x00000000
+	.word MpCharacterPage_Dtor, MpCharacterPage_DeletingDtor, MpCharacterPage_Start, MpCharacterPage_Update
+	.word MpCharacterPage_Shutdown, MpCharacterPage_SetupDisplay, 0x00000000, 0x00000000
 ov02_data_021001e0: @ 0x021001e0
-	.word ov02_func_020efb48, ov02_func_020efb54, func_0200100c, func_020010bc
-	.word func_02001084, 0x020010b1, 0x00000000, 0x00000000
+	.word MpMenuPage_Dtor, MpMenuPage_DeletingDtor, MpMenuPage_Start, MpMenuPage_Update
+	.word MpMenuPage_Shutdown, MpMenuPage_SetupDisplay, 0x00000000, 0x00000000
 ov02_data_02100200: @ 0x02100200
-	.word ov02_func_020efb8c, ov02_func_020efb98, func_02001600, func_020017a4
-	.word func_02001720, 0x02001799, 0x00000000, 0x00000000
+	.word MpHostPage_Dtor, MpHostPage_DeletingDtor, MpHostPage_Start, MpHostPage_Update
+	.word MpHostPage_Shutdown, MpHostPage_SetupDisplay, 0x00000000, 0x00000000
 ov02_data_02100220: @ 0x02100220
-	.word ov02_func_020efc00, ov02_func_020efc14, ov02_func_020efc30, ov02_func_020f002c
+	.word LobbyPlayerList_Dtor, LobbyPlayerList_DeletingDtor, LobbyPlayerList_Refresh, LobbyPlayerList_Vfunc0C
 	.word 0x00000000, 0x00000000
 ov02_data_02100238: @ 0x02100238
-	.word ov02_func_020f01f0, ov02_func_020f021c, ov02_func_020f0284, ov02_func_020f052c
-	.word ov02_func_020f0550, ov02_func_020f0640, 0x00000000, 0x00000000
+	.word LobbySync_Dtor, LobbySync_DeletingDtor, LobbySync_Send, LobbySync_Vfunc0C
+	.word LobbySync_FillLocal, LobbySync_Vfunc14, 0x00000000, 0x00000000
 ov02_data_02100258: @ 0x02100258
-	.word ov02_func_020f08ac, ov02_func_020f08c8, ov02_func_020f0908, ov02_func_020f09a0
-	.word ov02_func_020f0b20, 0x00000000, 0x00000000, 0x00000000
-	.word ov02_func_020f2244, ov02_func_020f1848, 0x00000000, 0x00000000
+	.word FrontEndPage_Dtor, FrontEndPage_DeletingDtor, FrontEndPage_Start, FrontEndPage_Update
+	.word FrontEndPage_Shutdown, 0x00000000, 0x00000000, 0x00000000
+	.word WifiStateBase_Dtor, WifiStateBase_DeletingDtor, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 ov02_data_02100298: @ 0x02100298
-	.word ov02_func_020f2248, ov02_func_020f2264, ov02_func_020f13fc, ov02_func_020f14c4
-	.word ov02_func_020f14a0, ov02_func_020f14b8, 0x00000000, 0x00000000
-	.word ov02_func_020f2284, ov02_func_020f2288, 0x00000000, 0x00000000
-	.word 0x00000000, ov02_func_020f2240, 0x00000df7, 0x00010000
+	.word WifiPage_Dtor, WifiPage_DeletingDtor, WifiPage_Start, WifiPage_Update
+	.word WifiPage_Shutdown, WifiPage_SetupDisplay, 0x00000000, 0x00000000
+	.word WifiDynState_Dtor, WifiDynState_DeletingDtor, 0x00000000, 0x00000000
+	.word 0x00000000, WifiDynState_IsStatic, 0x00000df7, 0x00010000
 ov02_data_021002d8: @ 0x021002d8
 	.word 0x00033000
 ov02_data_021002dc: @ 0x021002dc
@@ -1805,11 +1656,7 @@ ov02_data_021002dc: @ 0x021002dc
 	.word 0x000f4000, 0x000010cf, 0x00010000, 0x0007f000
 	.word 0x000d0000, 0x000ac000, 0x000f4000
 ov02_data_02100318: @ 0x02100318
-	.word 0x00000df7, 0x00010000, 0x00046000, 0x000d0000
-	.word 0x000ac000, 0x000f4000, 0x00000df8, 0x00010000
-	.word 0x0007d000, 0x000d0000, 0x000ac000, 0x000f4000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000
+	.incbin "build/usa/extract/overlay9/ov002.bin", 0x1e118, 0x48
 ov02_data_02100360: @ 0x02100360
 	.word 0x00000030, 0x00000001
 ov02_data_02100368: @ 0x02100368
@@ -1830,7 +1677,7 @@ ov02_data_021003b8: @ 0x021003b8
 	.word MultiplayerMenuScene_Dtor, MultiplayerMenuScene_DeletingDtor, MenuScene_Start, MenuScene_Update
 	.word MenuScene_Shutdown, MenuScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word MultiplayerMenuScene_SetupDisplay, MultiplayerMenuScene_Load, MenuScene_StateFadeIn, MenuScene_StateSlideIn
-	.word ov02_func_020f2a1c, ov02_func_020f2b90, MenuScene_StateSlideOut, MenuScene_StateFadeOut
+	.word MultiplayerMenuScene_StateMain, MultiplayerMenuScene_PreUpdate, MenuScene_StateSlideOut, MenuScene_StateFadeOut
 ov02_data_021003f8: @ 0x021003f8
 	.asciz "LEVEL_FE_WIFI.lev"
 	.byte 0, 0
@@ -1958,11 +1805,7 @@ ov02_data_0210064c: @ 0x0210064c
 	.word 0x0000007c, 0x0000005c, 0x00000057, 0x0000005c
 	.word 0x00000057, 0x00000037
 ov02_data_02100684: @ 0x02100684
-	.word 0x0000004d, 0x00000038, 0x000000ac, 0x00000038
-	.word 0x000000ac, 0x00000056, 0x0000008e, 0x00000056
-	.word 0x0000008e, 0x00000092, 0x0000006b, 0x00000092
-	.word 0x0000006b, 0x00000056, 0x0000004d, 0x00000056
-	.word 0x0000004d, 0x00000038, 0x00000000, 0x00000000
+	.incbin "build/usa/extract/overlay9/ov002.bin", 0x1e484, 0x50
 ov02_data_021006d4: @ 0x021006d4
 	.word TrackEditorScene_Dtor, TrackEditorScene_DeletingDtor, MenuScene_Start, MenuScene_Update
 	.word MenuScene_Shutdown, TrackEditorScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
@@ -1973,73 +1816,73 @@ ov02_data_02100714: @ 0x02100714
 	.byte 0, 0
 	.word 0x00000000, 0x00000000
 ov02_data_02100738: @ 0x02100738
-	.word ov02_func_020fc4b4, ov02_func_020fc4b8, ov02_func_020f74cc, ov02_func_020f7508
-	.word ov02_func_020f74c8, ov02_func_020f2240, 0x00000000, 0x00000000
-	.word ov02_func_020f2284, ov02_func_020f2288, 0x00000000, 0x00000000
-	.word 0x00000000, ov02_func_020f2240, 0x00000000, 0x00000000
+	.word WifiSaveState_Dtor, WifiSaveState_DeletingDtor, WifiSaveState_Enter, WifiSaveState_Update
+	.word WifiSaveState_Leave, WifiDynState_IsStatic, 0x00000000, 0x00000000
+	.word WifiDynState_Dtor, WifiDynState_DeletingDtor, 0x00000000, 0x00000000
+	.word 0x00000000, WifiDynState_IsStatic, 0x00000000, 0x00000000
 ov02_data_02100778: @ 0x02100778
-	.word ov02_func_020fc514, ov02_func_020fc518, ov02_func_020f81c0, 0x00000000
-	.word ov02_func_020f8154, ov02_func_020fc4a0, 0x00000000, 0x00000000
+	.word WifiMatchSetupState_Dtor, WifiMatchSetupState_DeletingDtor, WifiMatchSetupState_Enter, 0x00000000
+	.word WifiMatchSetupState_Leave, WifiState_IsStatic, 0x00000000, 0x00000000
 ov02_data_02100798: @ 0x02100798
-	.word ov02_func_020fc504, ov02_func_020fc508, ov02_func_020f7e34, ov02_func_020f7f30
-	.word ov02_func_020f7e1c, ov02_func_020fc4a0, 0x00000000, 0x00000000
+	.word WifiMainMenuState_Dtor, WifiMainMenuState_DeletingDtor, WifiMainMenuState_Enter, WifiMainMenuState_Update
+	.word WifiMainMenuState_Leave, WifiState_IsStatic, 0x00000000, 0x00000000
 ov02_data_021007b8: @ 0x021007b8
-	.word ov02_func_020f7014, ov02_func_020f7070, ov02_func_020f710c, ov02_func_020f727c
-	.word ov02_func_020f70d0, ov02_func_020f2240, 0x00000000, 0x00000000
+	.word WifiConfirmState_Dtor, WifiConfirmState_DeletingDtor, WifiConfirmState_Enter, WifiConfirmState_Update
+	.word WifiConfirmState_Leave, WifiDynState_IsStatic, 0x00000000, 0x00000000
 ov02_data_021007d8: @ 0x021007d8
-	.word ov02_func_020fc5c4, ov02_func_020fc5c8, ov02_func_020fa488, ov02_func_020fac28
-	.word ov02_func_020fa3c4, ov02_func_020fc4a0, 0x00000000, 0x00000000
+	.word WifiFriendRosterState_Dtor, WifiFriendRosterState_DeletingDtor, WifiFriendRosterState_Enter, WifiFriendRosterState_Update
+	.word WifiFriendRosterState_Leave, WifiState_IsStatic, 0x00000000, 0x00000000
 ov02_data_021007f8: @ 0x021007f8
-	.word ov02_func_020fc5b4, ov02_func_020fc5b8, ov02_func_020fa160, ov02_func_020fa1c8
-	.word ov02_func_020fa13c, ov02_func_020fc4a0, 0x00000000, 0x00000000
+	.word WifiFriendNameState_Dtor, WifiFriendNameState_DeletingDtor, WifiFriendNameState_Enter, WifiFriendNameState_Update
+	.word WifiFriendNameState_Leave, WifiState_IsStatic, 0x00000000, 0x00000000
 ov02_data_02100818: @ 0x02100818
-	.word ov02_func_020fc4f4, ov02_func_020fc4f8, ov02_func_020f7740, ov02_func_020f7820
-	.word ov02_func_020f7728, ov02_func_020fc4a0, 0x00000000, 0x00000000
+	.word WifiTopMenuState_Dtor, WifiTopMenuState_DeletingDtor, WifiTopMenuState_Enter, WifiTopMenuState_Update
+	.word WifiTopMenuState_Leave, WifiState_IsStatic, 0x00000000, 0x00000000
 ov02_data_02100838: @ 0x02100838
-	.word ov02_func_020fc5a4, ov02_func_020fc5a8, ov02_func_020f9ed8, ov02_func_020f9f54
-	.word ov02_func_020fa118, ov02_func_020fc4a0, 0x00000000, 0x00000000
-	.word ov02_func_020fc594, ov02_func_020fc598, ov02_func_020f9d40, ov02_func_020f9da4
-	.word ov02_func_020f9eb4, ov02_func_020fc4a0, 0x00000000, 0x00000000
+	.word WifiUserNameState_Dtor, WifiUserNameState_DeletingDtor, WifiUserNameState_Enter, WifiUserNameState_Update
+	.word WifiUserNameState_Leave, WifiState_IsStatic, 0x00000000, 0x00000000
+	.word WifiNameEntryState_Dtor, WifiNameEntryState_DeletingDtor, WifiNameEntryState_Enter, WifiNameEntryState_Update
+	.word WifiNameEntryState_Leave, WifiState_IsStatic, 0x00000000, 0x00000000
 ov02_data_02100878: @ 0x02100878
-	.word ov02_func_020fc4e4, ov02_func_020fc4e8, ov02_func_020f76ec, ov02_func_020f7704
-	.word ov02_func_020f76dc, ov02_func_020fc4a0, 0x00000000, 0x00000000
+	.word WifiStartState_Dtor, WifiStartState_DeletingDtor, WifiStartState_Enter, WifiStartState_Update
+	.word WifiStartState_Leave, WifiState_IsStatic, 0x00000000, 0x00000000
 ov02_data_02100898: @ 0x02100898
-	.word ov02_func_020fc584, ov02_func_020fc588, ov02_func_020f9798, ov02_func_020f9888
-	.word ov02_func_020f9750, ov02_func_020fc4a0, 0x00000000, 0x00000000
+	.word WifiEnterFriendCodeState_Dtor, WifiEnterFriendCodeState_DeletingDtor, WifiEnterFriendCodeState_Enter, WifiEnterFriendCodeState_Update
+	.word WifiEnterFriendCodeState_Leave, WifiState_IsStatic, 0x00000000, 0x00000000
 ov02_data_021008b8: @ 0x021008b8
-	.word ov02_func_020fc5d4, ov02_func_020fc5d8, ov02_func_020fc298, ov02_func_020fc2b0
-	.word ov02_func_020fc294, ov02_func_020fc4a0, 0x00000000, 0x00000000
+	.word WifiSetupUtilityState_Dtor, WifiSetupUtilityState_DeletingDtor, WifiSetupUtilityState_Enter, WifiSetupUtilityState_Update
+	.word WifiSetupUtilityState_Leave, WifiState_IsStatic, 0x00000000, 0x00000000
 ov02_data_021008d8: @ 0x021008d8
-	.word ov02_func_020fc574, ov02_func_020fc578, ov02_func_020f95b8, ov02_func_020f96fc
-	.word ov02_func_020f9598, ov02_func_020fc4a0, 0x00000000, 0x00000000
+	.word WifiMyFriendCodeState_Dtor, WifiMyFriendCodeState_DeletingDtor, WifiMyFriendCodeState_Enter, WifiMyFriendCodeState_Update
+	.word WifiMyFriendCodeState_Leave, WifiState_IsStatic, 0x00000000, 0x00000000
 ov02_data_021008f8: @ 0x021008f8
-	.word ov02_func_020fc39c, ov02_func_020fc3c8, ov02_func_020fc400, ov02_func_020fc464
-	.word ov02_func_020fc3fc, ov02_func_020f2240, 0x00000000, 0x00000000
+	.word WifiTaskState_Dtor, WifiTaskState_DeletingDtor, WifiTaskState_Enter, WifiTaskState_Update
+	.word WifiTaskState_Leave, WifiDynState_IsStatic, 0x00000000, 0x00000000
 ov02_data_02100918: @ 0x02100918
-	.word ov02_func_020f6eb8, ov02_func_020f6ef4, ov02_func_020f6f50, ov02_func_020f6fb4
-	.word ov02_func_020f6f38, ov02_func_020f2240, 0x00000000, 0x00000000
-	.word ov02_func_020f2244, ov02_func_020f1848, 0x00000000, 0x00000000
+	.word WifiMessageState_Dtor, WifiMessageState_DeletingDtor, WifiMessageState_Enter, WifiMessageState_Update
+	.word WifiMessageState_Leave, WifiDynState_IsStatic, 0x00000000, 0x00000000
+	.word WifiStateBase_Dtor, WifiStateBase_DeletingDtor, 0x00000000, 0x00000000
 	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
 ov02_data_02100958: @ 0x02100958
-	.word ov02_func_020fc564, ov02_func_020fc568, ov02_func_020f9408, ov02_func_020f94c4
-	.word ov02_func_020f93f0, ov02_func_020fc4a0, 0x00000000, 0x00000000
+	.word WifiFriendMenuState_Dtor, WifiFriendMenuState_DeletingDtor, WifiFriendMenuState_Enter, WifiFriendMenuState_Update
+	.word WifiFriendMenuState_Leave, WifiState_IsStatic, 0x00000000, 0x00000000
 ov02_data_02100978: @ 0x02100978
-	.word ov02_func_020fc554, ov02_func_020fc558, ov02_func_020f7d28, ov02_func_020f7d60
-	.word ov02_func_020f7d24, ov02_func_020fc4a0, 0x00000000, 0x00000000
+	.word WifiDisconnectState_Dtor, WifiDisconnectState_DeletingDtor, WifiDisconnectState_Enter, WifiDisconnectState_Update
+	.word WifiDisconnectState_Leave, WifiState_IsStatic, 0x00000000, 0x00000000
 ov02_data_02100998: @ 0x02100998
-	.word ov02_func_020fc4d4, ov02_func_020fc4d8, ov02_func_020f7ba4, ov02_func_020f7bf8
-	.word ov02_func_020f7b7c, ov02_func_020f2240, 0x00000000, 0x00000000
+	.word WifiConnectState_Dtor, WifiConnectState_DeletingDtor, WifiConnectState_Enter, WifiConnectState_Update
+	.word WifiConnectState_Leave, WifiDynState_IsStatic, 0x00000000, 0x00000000
 ov02_data_021009b8: @ 0x021009b8
-	.word ov02_func_020fc524, ov02_func_020fc528, ov02_func_020f83ac, ov02_func_020f8598
-	.word ov02_func_020f8154, ov02_func_020fc4a0, 0x00000000, 0x00000000
-	.word ov02_func_020fc4a4, ov02_func_020fc4a8, 0x00000000, 0x00000000
-	.word 0x00000000, ov02_func_020fc4a0, 0x00000000, 0x00000000
+	.word WifiWorldwideSetupState_Dtor, WifiWorldwideSetupState_DeletingDtor, WifiWorldwideSetupState_Enter, WifiWorldwideSetupState_Update
+	.word WifiMatchSetupState_Leave, WifiState_IsStatic, 0x00000000, 0x00000000
+	.word WifiState_Dtor, WifiState_DeletingDtor, 0x00000000, 0x00000000
+	.word 0x00000000, WifiState_IsStatic, 0x00000000, 0x00000000
 ov02_data_021009f8: @ 0x021009f8
-	.word ov02_func_020fc544, ov02_func_020fc548, ov02_func_020f8df4, ov02_func_020f8ff0
-	.word ov02_func_020f8154, ov02_func_020fc4a0, 0x00000000, 0x00000000
+	.word WifiFriendSetupState_Dtor, WifiFriendSetupState_DeletingDtor, WifiFriendSetupState_Enter, WifiFriendSetupState_Update
+	.word WifiMatchSetupState_Leave, WifiState_IsStatic, 0x00000000, 0x00000000
 ov02_data_02100a18: @ 0x02100a18
-	.word ov02_func_020fc534, ov02_func_020fc538, ov02_func_020f8a10, ov02_func_020f8a98
-	.word ov02_func_020f89a4, ov02_func_020fc4a0
+	.word WifiMatchmakingState_Dtor, WifiMatchmakingState_DeletingDtor, WifiMatchmakingState_Enter, WifiMatchmakingState_Update
+	.word WifiMatchmakingState_Leave, WifiState_IsStatic
 ov02_data_02100a30: @ 0x02100a30
 	.word 0x000014aa
 ov02_data_02100a34: @ 0x02100a34
@@ -2052,36 +1895,10 @@ ov02_data_02100a54: @ 0x02100a54
 ov02_data_02100a58: @ 0x02100a58
 	.word 0x00000013
 ov02_data_02100a5c: @ 0x02100a5c
-	.word 0x0000003c, 0x00000032, 0x0000002b, 0x0000003c
-	.word 0x00000033, 0x00000043, 0x0000003c, 0x00000034
-	.word 0x0000005b, 0x0000003c, 0x00000035, 0x00000073
-	.word 0x0000003c, 0x00000036, 0x0000008b, 0x0000003c
-	.word 0x00000037, 0x000000a3, 0x0000003c, 0x00000038
-	.word 0x000000bb, 0x0000003c, 0x00000039, 0x000000d3
-	.word 0x0000003c, 0x00000030, 0x000000eb, 0x0000003c
-	.word 0x00000051, 0x00000013, 0x00000054, 0x00000057
-	.word 0x0000002b, 0x00000054, 0x00000045, 0x00000043
-	.word 0x00000054, 0x00000052, 0x0000005b, 0x00000054
-	.word 0x00000054, 0x00000073, 0x00000054, 0x00000059
-	.word 0x0000008b, 0x00000054, 0x00000055, 0x000000a3
-	.word 0x00000054, 0x00000049, 0x000000bb, 0x00000054
-	.word 0x0000004f, 0x000000d3, 0x00000054, 0x00000050
-	.word 0x000000eb, 0x00000054, 0x00000041, 0x00000023
-	.word 0x0000006c, 0x00000053, 0x0000003a, 0x0000006c
-	.word 0x00000044, 0x00000053, 0x0000006c, 0x00000046
-	.word 0x0000006a, 0x0000006c, 0x00000047, 0x00000082
-	.word 0x0000006c, 0x00000048, 0x0000009a, 0x0000006c
-	.word 0x0000004a, 0x000000b2, 0x0000006c, 0x0000004b
-	.word 0x000000ca, 0x0000006c, 0x0000004c, 0x000000e3
-	.word 0x0000006c, 0x0000005a, 0x00000032, 0x00000084
-	.word 0x00000058, 0x0000004a, 0x00000084, 0x00000043
-	.word 0x00000062, 0x00000084, 0x00000056, 0x0000007a
-	.word 0x00000084, 0x00000042, 0x00000092, 0x00000084
-	.word 0x0000004e, 0x000000aa, 0x00000084, 0x0000004d
-	.word 0x000000c2, 0x00000084, 0x00000000, 0x00000000
+	.incbin "build/usa/extract/overlay9/ov002.bin", 0x1e85c, 0x1b0
 ov02_data_02100c0c: @ 0x02100c0c
-	.word ov02_func_020fc4c4, ov02_func_020fc4c8, ov02_func_020f759c, ov02_func_020f7610
-	.word ov02_func_020f7574, ov02_func_020f2240
+	.word WifiErrorState_Dtor, WifiErrorState_DeletingDtor, WifiErrorState_Enter, WifiErrorState_Update
+	.word WifiErrorState_Leave, WifiDynState_IsStatic
 ov02_data_02100c24: @ 0x02100c24
 	.word 0x00000020
 ov02_data_02100c28: @ 0x02100c28
@@ -2126,7 +1943,7 @@ ov02_data_02100d4c: @ 0x02100d4c
 	.word func_0200e66c, func_0200e668, func_0200e6ac, func_0200e6b0
 	.word Object_GetSegments, 0x00000000, 0x00000000
 ov02_data_02100d78: @ 0x02100d78
-	.word ov02_func_020ea6c4, ov02_func_020ea6a8, func_0200f4c8, func_0200f2f8
+	.word ov02_func_020ea6c4, thunk_Object_GetSegments_4, func_0200f4c8, func_0200f2f8
 	.word func_0200f444
 ov02_data_02100d8c: @ 0x02100d8c
 	.word 0x00000002, 0x00000136, 0x00320039, 0xffffcc00

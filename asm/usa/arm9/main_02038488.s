@@ -5031,9 +5031,9 @@ func_0203ab24: @ 0x0203ab24
 	strb r0, [r1]
 .L0203ab5e:
 	adds r0, r4, #0
-	bl func_02059928
+	bl Minimap_RemoveRacer
 	adds r0, r4, #0
-	bl func_02059908
+	bl Minimap_RemoveObject
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .L0203ab82

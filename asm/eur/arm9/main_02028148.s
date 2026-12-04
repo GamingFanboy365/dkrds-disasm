@@ -1238,8 +1238,8 @@ data_02028a68: @ 0x02028a68
 data_02028a6c: @ 0x02028a6c
 	.word Obj02B_Draw
 
-	thumb_func_start func_02028a70
-func_02028a70: @ 0x02028a70
+	thumb_func_start Obj148_Init
+Obj148_Init: @ 0x02028a70
 	push {r3, r4, r5, lr}
 	movs r2, #0
 	movs r1, #0x41
@@ -1344,8 +1344,8 @@ func_02028afc: @ 0x02028afc
 	pop {r3, r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj148_Update
-Obj148_Update: @ 0x02028b44
+	thumb_func_start BubbleTrap_Update
+BubbleTrap_Update: @ 0x02028b44
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r3, r4, #0
@@ -1892,7 +1892,7 @@ func_02028f44: @ 0x02028f44
 	adds r0, r4, #0
 	bl Object_Destroy
 	adds r0, r4, #0
-	bl func_0205abe4
+	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	bl func_0202c214
 	movs r0, #0x46
@@ -2048,8 +2048,8 @@ Obj11C_Update: @ 0x02029050
 data_020290d0: @ 0x020290d0
 	.word 0x027e0bf0
 
-	thumb_func_start Obj148_Dtor
-Obj148_Dtor: @ 0x020290d4
+	thumb_func_start BubbleTrap_Dtor
+BubbleTrap_Dtor: @ 0x020290d4
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xa4
@@ -2059,8 +2059,8 @@ Obj148_Dtor: @ 0x020290d4
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj148_DeletingDtor
-Obj148_DeletingDtor: @ 0x020290e8
+	thumb_func_start BubbleTrap_DeletingDtor
+BubbleTrap_DeletingDtor: @ 0x020290e8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xa4
@@ -2092,8 +2092,8 @@ Obj11C_DeletingDtor: @ 0x02029110
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02029124
-func_02029124: @ 0x02029124
+	thumb_func_start thunk_BubbleTrap_Update
+thunk_BubbleTrap_Update: @ 0x02029124
 	push {r2}
 	ldr r2, data_02029138 @ =0xffffff5c
 	adds r0, r2, r0
@@ -2107,10 +2107,10 @@ func_02029124: @ 0x02029124
 data_02029138: @ 0x02029138
 	.word 0xffffff5c
 data_0202913c: @ 0x0202913c
-	.word Obj148_Update
+	.word BubbleTrap_Update
 
-	thumb_func_start func_02029140
-func_02029140: @ 0x02029140
+	thumb_func_start thunk_Obj148_Init
+thunk_Obj148_Init: @ 0x02029140
 	push {r2}
 	ldr r2, data_02029154 @ =0xffffff5c
 	adds r0, r2, r0
@@ -2124,7 +2124,7 @@ func_02029140: @ 0x02029140
 data_02029154: @ 0x02029154
 	.word 0xffffff5c
 data_02029158: @ 0x02029158
-	.word func_02028a70
+	.word Obj148_Init
 
 	thumb_func_start BubbleTrap_Init
 BubbleTrap_Init: @ 0x0202915c
@@ -7433,7 +7433,7 @@ func_0202b9ac: @ 0x0202b9ac
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
-	bl func_0205abe4
+	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	adds r0, #0xd4
 	ldr r1, [r0]
@@ -7792,8 +7792,8 @@ data_0202bc50: @ 0x0202bc50
 data_0202bc54: @ 0x0202bc54
 	.word func_0202b97c
 
-	thumb_func_start func_0202bc58
-func_0202bc58: @ 0x0202bc58
+	thumb_func_start thunk_Obj068_Update
+thunk_Obj068_Update: @ 0x0202bc58
 	push {r2}
 	ldr r2, data_0202bc6c @ =0xffffff5c
 	adds r0, r2, r0

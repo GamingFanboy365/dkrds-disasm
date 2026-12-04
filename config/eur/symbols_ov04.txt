@@ -357,4 +357,3 @@ CutTtUnlocked_StaticInit 0x020eac7c thumb
 CutTajUnlocked_StaticInit 0x020eacb0 thumb
 CutWizpigUnlocked_StaticInit 0x020eace4 thumb
 CutSilvercoinUnlocked_StaticInit 0x020ead18 thumb
-ov04_func_020ebbac 0x020ebbac thumb

@@ -832,8 +832,8 @@ func_020287d0: @ 0x020287d0
 	pop {r3, r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02028818
-func_02028818: @ 0x02028818
+	thumb_func_start BubbleTrap_Update
+BubbleTrap_Update: @ 0x02028818
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r3, r4, #0
@@ -1380,7 +1380,7 @@ func_02028c18: @ 0x02028c18
 	adds r0, r4, #0
 	bl Object_Destroy
 	adds r0, r4, #0
-	bl func_02059908
+	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	bl func_0202bee8
 	movs r0, #0x46
@@ -1536,8 +1536,8 @@ Obj11C_Update: @ 0x02028d24
 data_02028da4: @ 0x02028da4
 	.word 0x027e0ba8
 
-	thumb_func_start func_02028da8
-func_02028da8: @ 0x02028da8
+	thumb_func_start BubbleTrap_Dtor
+BubbleTrap_Dtor: @ 0x02028da8
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xa4
@@ -1547,8 +1547,8 @@ func_02028da8: @ 0x02028da8
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_02028dbc
-func_02028dbc: @ 0x02028dbc
+	thumb_func_start BubbleTrap_DeletingDtor
+BubbleTrap_DeletingDtor: @ 0x02028dbc
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xa4
@@ -1580,8 +1580,8 @@ Obj11C_DeletingDtor: @ 0x02028de4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02028df8
-func_02028df8: @ 0x02028df8
+	thumb_func_start thunk_BubbleTrap_Update
+thunk_BubbleTrap_Update: @ 0x02028df8
 	push {r2}
 	ldr r2, data_02028e0c @ =0xffffff5c
 	adds r0, r2, r0
@@ -1595,7 +1595,7 @@ func_02028df8: @ 0x02028df8
 data_02028e0c: @ 0x02028e0c
 	.word 0xffffff5c
 data_02028e10: @ 0x02028e10
-	.word func_02028818
+	.word BubbleTrap_Update
 
 	thumb_func_start func_02028e14
 func_02028e14: @ 0x02028e14
@@ -6921,7 +6921,7 @@ func_0202b680: @ 0x0202b680
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
-	bl func_02059908
+	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	adds r0, #0xd4
 	ldr r1, [r0]
@@ -7280,8 +7280,8 @@ data_0202b924: @ 0x0202b924
 data_0202b928: @ 0x0202b928
 	.word func_0202b650
 
-	thumb_func_start func_0202b92c
-func_0202b92c: @ 0x0202b92c
+	thumb_func_start thunk_Obj068_Update
+thunk_Obj068_Update: @ 0x0202b92c
 	push {r2}
 	ldr r2, data_0202b940 @ =0xffffff5c
 	adds r0, r2, r0
@@ -8096,8 +8096,8 @@ func_0202bf20: @ 0x0202bf20
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0202bf3c
-func_0202bf3c: @ 0x0202bf3c
+	thumb_func_start thunk_Obj094_Update
+thunk_Obj094_Update: @ 0x0202bf3c
 	push {r2}
 	ldr r2, data_0202bf50 @ =0xffffff5c
 	adds r0, r2, r0

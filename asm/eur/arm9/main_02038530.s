@@ -5352,9 +5352,9 @@ func_0203ae50: @ 0x0203ae50
 	strb r0, [r1]
 .L0203ae8a:
 	adds r0, r4, #0
-	bl func_0205ac04
+	bl Minimap_RemoveRacer
 	adds r0, r4, #0
-	bl func_0205abe4
+	bl Minimap_RemoveObject
 	bl Net_IsConnected
 	cmp r0, #0
 	beq .L0203aeae

@@ -4640,13 +4640,7 @@ ov04_data_020ebb74: @ 0x020ebb74
 	.word SceneBase_Shutdown, CutsceneScene_OnVBlank, SceneBase_OnVCount, SceneBase_OnHBlank
 	.word CutWizpigAmuletPart3_Run, CutsceneScene_OnSequenceStep, CutsceneScene_OnFrame, CutsceneScene_OnSkip
 ov04_data_020ebba4: @ 0x020ebba4
-	.word 0x4556454c, 0x49575f4c
-
-	thumb_func_start ov04_func_020ebbac
-ov04_func_020ebbac: @ 0x020ebbac
-	str r2, [r3, r1]
-	.short 0x4749 @ bx sb
-	.asciz "_AMULET_PART3.lev"
+	.asciz "LEVEL_WIZPIG_AMULET_PART3.lev"
 	.byte 0, 0
 ov04_data_020ebbc4: @ 0x020ebbc4
 	.word 0x000000b0, ov04_data_020ebc14, 0x0000005b, 0x00000000

@@ -327,7 +327,7 @@ Obj0D8_Init: @ 0x020243a8
 	adds r0, r4, #0
 	adds r2, r1, #1
 	str r3, [sp]
-	bl func_0205985c
+	bl Minimap_AddObject
 	pop {r3, r4, r5, pc}
 data_0202443c: @ 0x0202443c
 	.word 0x027e0c10
@@ -743,7 +743,7 @@ Obj0D8_Dtor: @ 0x0202478c
 	str r1, [r4]
 	ldr r1, data_020247b4 @ =0x02096608
 	str r1, [r4, #0x48]
-	bl func_02059908
+	bl Minimap_RemoveObject
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -765,7 +765,7 @@ Obj0D8_DeletingDtor: @ 0x020247b8
 	str r1, [r4]
 	ldr r1, data_020247e8 @ =0x02096608
 	str r1, [r4, #0x48]
-	bl func_02059908
+	bl Minimap_RemoveObject
 	movs r0, #0x61
 	lsls r0, r0, #2
 	adds r0, r4, r0
@@ -996,7 +996,7 @@ func_02024890: @ 0x02024890
 	ldr r2, data_02024a20 @ =0x00001283
 	adds r0, r5, #0
 	movs r3, #3
-	bl func_0205985c
+	bl Minimap_AddObject
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 .L020249b2:
@@ -1006,12 +1006,12 @@ func_02024890: @ 0x02024890
 	ldr r2, data_02024a20 @ =0x00001283
 	adds r0, r5, #0
 	movs r3, #0xa
-	bl func_020598a0
-	bl func_02059964
+	bl Minimap_AddRacer
+	bl Minimap_Get
 	adds r1, r5, #0
 	movs r2, #1
 	movs r3, #0
-	bl func_020588d8
+	bl Minimap_FindMarker
 	movs r1, #1
 	lsls r1, r1, #0xc
 	str r1, [r0, #0x2c]
@@ -1034,7 +1034,7 @@ func_02024890: @ 0x02024890
 	ldr r2, data_02024a20 @ =0x00001283
 	adds r0, r5, #0
 	movs r3, #3
-	bl func_0205985c
+	bl Minimap_AddObject
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
 data_02024a04: @ 0x02024a04
@@ -1457,9 +1457,9 @@ func_02024d0c: @ 0x02024d0c
 	adds r0, r4, #0
 	bl func_0202f0bc
 	adds r0, r4, #0
-	bl func_02059908
+	bl Minimap_RemoveObject
 	adds r0, r4, #0
-	bl func_02059928
+	bl Minimap_RemoveRacer
 	movs r1, #0x17
 	lsls r1, r1, #4
 	ldr r0, [r4, r1]
@@ -1837,11 +1837,11 @@ func_02025008: @ 0x02025008
 	bne .L0202507a
 	movs r6, #1
 .L0202507a:
-	bl func_02059964
+	bl Minimap_Get
 	adds r1, r5, #0
 	movs r2, #1
 	movs r3, #0
-	bl func_020588d8
+	bl Minimap_FindMarker
 	adds r7, r0, #0
 	beq .L020250a8
 	movs r0, #0x22
@@ -1857,11 +1857,11 @@ func_02025008: @ 0x02025008
 	movs r3, #1
 	bl HudElement_SetPosition
 .L020250a8:
-	bl func_02059964
+	bl Minimap_Get
 	movs r2, #0
 	adds r1, r5, #0
 	adds r3, r2, #0
-	bl func_020588d8
+	bl Minimap_FindMarker
 	adds r4, r0, #0
 	bne .L020250bc
 	adds r4, r7, #0
@@ -2039,12 +2039,12 @@ func_020251ec: @ 0x020251ec
 	ldr r0, [r0]
 	bl ObjectManager_FindByType
 	adds r6, r0, #0
-	bl func_02059964
+	bl Minimap_Get
 	adds r0, #0xc0
 	ldr r0, [r0]
 	ldr r0, [r0, #8]
 	str r0, [r5, #0x30]
-	bl func_02059964
+	bl Minimap_Get
 	adds r1, r6, #0
 	movs r2, #1
 	bl func_020595a4
@@ -2147,7 +2147,7 @@ func_020252c4: @ 0x020252c4
 	ldrb r0, [r0]
 	cmp r0, #0
 	beq .L020252ea
-	bl func_02059964
+	bl Minimap_Get
 	ldr r1, [r4, #0x30]
 	movs r2, #1
 	bl func_020595a4
@@ -2167,8 +2167,8 @@ data_02025300: @ 0x02025300
 data_02025304: @ 0x02025304
 	.word 0x027e0bb4
 
-	thumb_func_start func_02025308
-func_02025308: @ 0x02025308
+	thumb_func_start Obj11E_Init
+Obj11E_Init: @ 0x02025308
 	push {r3, r4, r5, r6, lr}
 	sub sp, #4
 	adds r5, r0, #0
@@ -2614,7 +2614,7 @@ func_02025608: @ 0x02025608
 	ldr r2, data_020256a4 @ =0x00001283
 	adds r0, r5, #0
 	movs r3, #3
-	bl func_0205985c
+	bl Minimap_AddObject
 	adds r0, r5, #0
 	bl func_0202f060
 	adds r0, r5, #0
@@ -3468,14 +3468,14 @@ Obj0A7_Init: @ 0x02025cc8
 	adds r0, r4, #0
 	adds r2, #0x49
 	str r3, [sp]
-	bl func_0205985c
-	bl func_02059964
+	bl Minimap_AddObject
+	bl Minimap_Get
 	cmp r0, #0
 	beq .L02025d36
 	movs r2, #0
 	adds r1, r4, #0
 	adds r3, r2, #0
-	bl func_020588d8
+	bl Minimap_FindMarker
 	movs r1, #0x6b
 	lsls r1, r1, #2
 	str r0, [r4, r1]
@@ -3779,7 +3779,7 @@ Obj0A7_Dtor: @ 0x02025f84
 	adds r0, #0xe4
 	bl ModelInstance_Release
 	adds r0, r4, #0
-	bl func_02059908
+	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	adds r0, #0x7c
 	bl func_0201e2d4
@@ -3804,7 +3804,7 @@ Obj0A7_DeletingDtor: @ 0x02025fb8
 	adds r0, #0xe4
 	bl ModelInstance_Release
 	adds r0, r4, #0
-	bl func_02059908
+	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	adds r0, #0x7c
 	bl func_0201e2d4
@@ -4558,7 +4558,7 @@ func_02026560: @ 0x02026560
 	adds r0, r4, #0
 	subs r2, r1, #1
 	str r3, [sp]
-	bl func_0205985c
+	bl Minimap_AddObject
 	ldr r3, data_02026628 @ =0x0209689c
 	adds r0, r4, #0
 	ldm r3!, {r1, r2}
@@ -5035,7 +5035,7 @@ Obj057_Dtor: @ 0x02026940
 	adds r0, #0x78
 	bl ModelInstance_Release
 	adds r0, r4, #0
-	bl func_02059908
+	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	adds r0, #0xcc
 	bl func_0201e2d4
@@ -5060,7 +5060,7 @@ Obj057_DeletingDtor: @ 0x02026974
 	adds r0, #0x78
 	bl ModelInstance_Release
 	adds r0, r4, #0
-	bl func_02059908
+	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	adds r0, #0xcc
 	bl func_0201e2d4
@@ -5343,8 +5343,8 @@ Obj038_DeletingDtor: @ 0x02026bb4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02026bc8
-func_02026bc8: @ 0x02026bc8
+	thumb_func_start Obj115_Init
+Obj115_Init: @ 0x02026bc8
 	push {r3, r4, lr}
 	sub sp, #4
 	movs r1, #0xe5
@@ -5428,8 +5428,8 @@ data_02026c68: @ 0x02026c68
 data_02026c6c: @ 0x02026c6c
 	.word 0x000029d2
 
-	thumb_func_start func_02026c70
-func_02026c70: @ 0x02026c70
+	thumb_func_start Obj115_Update
+Obj115_Update: @ 0x02026c70
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, [r0]
@@ -5939,16 +5939,16 @@ func_02026f4c: @ 0x02026f4c
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02027074
-func_02027074: @ 0x02027074
+	thumb_func_start Obj115_Dtor
+Obj115_Dtor: @ 0x02027074
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0202039c
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start func_02027080
-func_02027080: @ 0x02027080
+	thumb_func_start Obj115_DeletingDtor
+Obj115_DeletingDtor: @ 0x02027080
 	push {r4, lr}
 	adds r4, r0, #0
 	bl func_0202039c

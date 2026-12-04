@@ -9,37 +9,37 @@
  },
  "arm9": {
   "bytes": 680600,
-  "code_bytes": 546610,
-  "functions": 5857,
-  "named": 2767,
+  "code_bytes": 546626,
+  "functions": 5859,
+  "named": 2879,
   "raw_insns": 0
  },
  "ov00": {
   "bytes": 94528,
-  "code_bytes": 77058,
-  "functions": 488,
-  "named": 81,
+  "code_bytes": 76914,
+  "functions": 487,
+  "named": 181,
   "raw_insns": 0
  },
  "ov01": {
   "bytes": 85920,
-  "code_bytes": 73934,
-  "functions": 535,
-  "named": 97,
+  "code_bytes": 73544,
+  "functions": 531,
+  "named": 190,
   "raw_insns": 0
  },
  "ov02": {
   "bytes": 126176,
-  "code_bytes": 105526,
-  "functions": 661,
-  "named": 78,
+  "code_bytes": 105454,
+  "functions": 660,
+  "named": 321,
   "raw_insns": 0
  },
  "ov03": {
   "bytes": 59008,
-  "code_bytes": 50852,
-  "functions": 511,
-  "named": 56,
+  "code_bytes": 49788,
+  "functions": 507,
+  "named": 108,
   "raw_insns": 0
  },
  "ov04": {

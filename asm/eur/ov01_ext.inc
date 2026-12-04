@@ -348,7 +348,7 @@
 	.thumb_set operator_delete, 0x02020151
 	.thumb_set operator_delete_array, 0x02020159
 	.thumb_set func_020206c8, 0x020206c9
-	.thumb_set func_020206ec, 0x020206ed
+	.thumb_set Obj042_Update, 0x020206ed
 	.thumb_set func_02020714, 0x02020715
 	.thumb_set func_02020984, 0x02020985
 	.thumb_set func_02020a30, 0x02020a31
@@ -372,8 +372,8 @@
 	.thumb_set func_020215c0, 0x020215c1
 	.thumb_set func_020216b0, 0x020216b1
 	.thumb_set func_020218a8, 0x020218a9
-	.thumb_set func_02026ef4, 0x02026ef5
-	.thumb_set func_02026f9c, 0x02026f9d
+	.thumb_set Obj115_Init, 0x02026ef5
+	.thumb_set Obj115_Update, 0x02026f9d
 	.thumb_set func_02026fc8, 0x02026fc9
 	.thumb_set func_02027064, 0x02027065
 	.thumb_set func_020271cc, 0x020271cd
@@ -509,6 +509,7 @@
 	.thumb_set func_02047484, 0x02047485
 	.thumb_set func_02048a54, 0x02048a55
 	.thumb_set func_02048c40, 0x02048c41
+	.thumb_set func_0204b52c, 0x0204b52d
 	.thumb_set func_0204b608, 0x0204b609
 	.thumb_set func_0204d5c8, 0x0204d5c9
 	.thumb_set func_0204d5f8, 0x0204d5f9
@@ -551,22 +552,22 @@
 	.thumb_set func_0205772c, 0x0205772d
 	.thumb_set func_02057afc, 0x02057afd
 	.thumb_set func_02058638, 0x02058639
-	.thumb_set func_02059a8c, 0x02059a8d
-	.thumb_set func_02059b6c, 0x02059b6d
-	.thumb_set func_02059ba8, 0x02059ba9
-	.thumb_set func_02059e34, 0x02059e35
-	.thumb_set func_0205a30c, 0x0205a30d
-	.thumb_set func_0205a5e8, 0x0205a5e9
-	.thumb_set func_0205a600, 0x0205a601
+	.thumb_set Minimap_Ctor, 0x02059a8d
+	.thumb_set Minimap_Dtor, 0x02059b6d
+	.thumb_set Minimap_FindMarker, 0x02059ba9
+	.thumb_set Minimap_Update, 0x02059e35
+	.thumb_set Minimap_InitBackground, 0x0205a30d
+	.thumb_set Minimap_LoadDefault, 0x0205a5e9
+	.thumb_set Minimap_OnVBlank, 0x0205a601
 	.thumb_set func_0205a904, 0x0205a905
-	.thumb_set func_0205a96c, 0x0205a96d
-	.thumb_set func_0205aaa8, 0x0205aaa9
-	.thumb_set func_0205ab30, 0x0205ab31
-	.thumb_set func_0205ab38, 0x0205ab39
-	.thumb_set func_0205abb0, 0x0205abb1
-	.thumb_set func_0205abe4, 0x0205abe5
-	.thumb_set func_0205ac20, 0x0205ac21
-	.thumb_set func_0205ac40, 0x0205ac41
+	.thumb_set Minimap_Reset, 0x0205a96d
+	.thumb_set Minimap_RemoveSprites, 0x0205aaa9
+	.thumb_set Minimap_SetFlag178, 0x0205ab31
+	.thumb_set Minimap_AddObject, 0x0205ab39
+	.thumb_set Minimap_AddObjectType5, 0x0205abb1
+	.thumb_set Minimap_RemoveObject, 0x0205abe5
+	.thumb_set Minimap_RemoveObjectType5, 0x0205ac21
+	.thumb_set Minimap_Get, 0x0205ac41
 	.thumb_set MTX_Scale43_, 0x020702fd
 	.thumb_set MTX_RotZ43_, 0x02070385
 	.set MTX_Concat43, 0x0207072c

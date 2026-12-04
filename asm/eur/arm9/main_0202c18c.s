@@ -131,8 +131,8 @@ func_0202c24c: @ 0x0202c24c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0202c268
-func_0202c268: @ 0x0202c268
+	thumb_func_start thunk_Obj094_Update
+thunk_Obj094_Update: @ 0x0202c268
 	push {r2}
 	ldr r2, data_0202c27c @ =0xffffff5c
 	adds r0, r2, r0
@@ -1331,7 +1331,7 @@ func_0202cb7c: @ 0x0202cb7c
 	adds r4, r0, #0
 	bl func_0202f060
 	adds r0, r4, #0
-	bl func_0205ac04
+	bl Minimap_RemoveRacer
 	adds r0, r4, #0
 	bl func_0202c45c
 	pop {r4, pc}
@@ -4898,7 +4898,7 @@ Obj08B_Init: @ 0x0202e5a0
 	adds r1, r6, #0
 	adds r2, r7, #0
 	str r3, [sp]
-	bl func_0205ab38
+	bl Minimap_AddObject
 .L0202e706:
 	add sp, #0x14
 	pop {r4, r5, r6, r7, pc}
@@ -5202,8 +5202,8 @@ data_0202e940: @ 0x0202e940
 data_0202e944: @ 0x0202e944
 	.word Obj08B_Draw
 
-	thumb_func_start func_0202e948
-func_0202e948: @ 0x0202e948
+	thumb_func_start Obj147_Init
+Obj147_Init: @ 0x0202e948
 	push {r4, lr}
 	movs r1, #2
 	adds r4, r0, #0
@@ -5234,8 +5234,8 @@ func_0202e948: @ 0x0202e948
 data_0202e984: @ 0x0202e984
 	.word 0x027e0bf0
 
-	thumb_func_start Obj147_Update
-Obj147_Update: @ 0x0202e988
+	thumb_func_start Mine_Update
+Mine_Update: @ 0x0202e988
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -5381,7 +5381,7 @@ func_0202ea74: @ 0x0202ea74
 	adds r0, #0xd4
 	str r1, [r0]
 	adds r0, r4, #0
-	bl func_0205abe4
+	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	bl Object_Destroy
 	adds r0, r4, #0
@@ -5394,8 +5394,8 @@ data_0202eab8: @ 0x0202eab8
 data_0202eabc: @ 0x0202eabc
 	.word 0x027e0ba4
 
-	thumb_func_start Obj147_Dtor
-Obj147_Dtor: @ 0x0202eac0
+	thumb_func_start Mine_Dtor
+Mine_Dtor: @ 0x0202eac0
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xa4
@@ -5405,8 +5405,8 @@ Obj147_Dtor: @ 0x0202eac0
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj147_DeletingDtor
-Obj147_DeletingDtor: @ 0x0202ead4
+	thumb_func_start Mine_DeletingDtor
+Mine_DeletingDtor: @ 0x0202ead4
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xa4
@@ -5419,8 +5419,8 @@ Obj147_DeletingDtor: @ 0x0202ead4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0202eaf0
-func_0202eaf0: @ 0x0202eaf0
+	thumb_func_start thunk_Mine_Update
+thunk_Mine_Update: @ 0x0202eaf0
 	push {r2}
 	ldr r2, data_0202eb04 @ =0xffffff5c
 	adds r0, r2, r0
@@ -5434,10 +5434,10 @@ func_0202eaf0: @ 0x0202eaf0
 data_0202eb04: @ 0x0202eb04
 	.word 0xffffff5c
 data_0202eb08: @ 0x0202eb08
-	.word Obj147_Update
+	.word Mine_Update
 
-	thumb_func_start func_0202eb0c
-func_0202eb0c: @ 0x0202eb0c
+	thumb_func_start thunk_Obj147_Init
+thunk_Obj147_Init: @ 0x0202eb0c
 	push {r2}
 	ldr r2, data_0202eb20 @ =0xffffff5c
 	adds r0, r2, r0
@@ -5451,7 +5451,7 @@ func_0202eb0c: @ 0x0202eb0c
 data_0202eb20: @ 0x0202eb20
 	.word 0xffffff5c
 data_0202eb24: @ 0x0202eb24
-	.word func_0202e948
+	.word Obj147_Init
 
 	thumb_func_start Mine_Init
 Mine_Init: @ 0x0202eb28
@@ -5723,7 +5723,7 @@ func_0202ecdc: @ 0x0202ecdc
 	ldr r2, data_0202ed80 @ =0x00001283
 	adds r0, r4, #0
 	movs r3, #3
-	bl func_0205ab38
+	bl Minimap_AddObject
 .L0202ed30:
 	movs r1, #0x12
 	lsls r1, r1, #4
@@ -6198,7 +6198,7 @@ func_0202f060: @ 0x0202f060
 	adds r0, r5, #0
 	bl func_0202ec90
 	adds r0, r5, #0
-	bl func_0205abe4
+	bl Minimap_RemoveObject
 	adds r0, r5, #0
 	bl Object_Destroy
 	add sp, #8
@@ -6938,8 +6938,8 @@ Obj11B_DeletingDtor: @ 0x0202f66c
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0202f680
-func_0202f680: @ 0x0202f680
+	thumb_func_start Obj145_Init
+Obj145_Init: @ 0x0202f680
 	push {r4, lr}
 	sub sp, #8
 	ldr r3, data_0202f728 @ =0x02098e0c
@@ -7063,8 +7063,8 @@ OilSlick_Draw: @ 0x0202f73c
 data_0202f788: @ 0x0202f788
 	.word 0x027e0bbc
 
-	thumb_func_start Obj145_Update
-Obj145_Update: @ 0x0202f78c
+	thumb_func_start OilSlick_Update
+OilSlick_Update: @ 0x0202f78c
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7132,7 +7132,7 @@ func_0202f7f4: @ 0x0202f7f4
 	adds r1, r5, #0
 	adds r1, #0xd4
 	str r2, [r1]
-	bl func_0205abe4
+	bl Minimap_RemoveObject
 	ldr r6, data_0202f858 @ =0x027e0c48
 	lsls r4, r4, #2
 	ldr r0, [r6, r4]
@@ -7226,8 +7226,8 @@ func_0202f8a8: @ 0x0202f8a8
 	bl func_0202c214
 	pop {r4, pc}
 
-	thumb_func_start func_0202f8b8
-func_0202f8b8: @ 0x0202f8b8
+	thumb_func_start Obj146_Init
+Obj146_Init: @ 0x0202f8b8
 	push {r4, lr}
 	ldr r3, data_0202f930 @ =0x02098e1c
 	adds r4, r0, #0
@@ -7288,8 +7288,8 @@ data_0202f938: @ 0x0202f938
 data_0202f93c: @ 0x0202f93c
 	.word 0x027e0bec
 
-	thumb_func_start Obj146_Update
-Obj146_Update: @ 0x0202f940
+	thumb_func_start OilSlickB_Update
+OilSlickB_Update: @ 0x0202f940
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -7357,7 +7357,7 @@ func_0202f9a8: @ 0x0202f9a8
 	adds r1, r5, #0
 	adds r1, #0xd4
 	str r2, [r1]
-	bl func_0205abe4
+	bl Minimap_RemoveObject
 	ldr r6, data_0202fa0c @ =0x027e0c48
 	lsls r4, r4, #2
 	ldr r0, [r6, r4]
@@ -7420,8 +7420,8 @@ func_0202fa20: @ 0x0202fa20
 	bl func_0202c214
 	pop {r4, pc}
 
-	thumb_func_start Obj145_Dtor
-Obj145_Dtor: @ 0x0202fa30
+	thumb_func_start OilSlick_Dtor
+OilSlick_Dtor: @ 0x0202fa30
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xa4
@@ -7431,8 +7431,8 @@ Obj145_Dtor: @ 0x0202fa30
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj145_DeletingDtor
-Obj145_DeletingDtor: @ 0x0202fa44
+	thumb_func_start OilSlick_DeletingDtor
+OilSlick_DeletingDtor: @ 0x0202fa44
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xa4
@@ -7445,8 +7445,8 @@ Obj145_DeletingDtor: @ 0x0202fa44
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start Obj146_Dtor
-Obj146_Dtor: @ 0x0202fa60
+	thumb_func_start OilSlickB_Dtor
+OilSlickB_Dtor: @ 0x0202fa60
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xa4
@@ -7456,8 +7456,8 @@ Obj146_Dtor: @ 0x0202fa60
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start Obj146_DeletingDtor
-Obj146_DeletingDtor: @ 0x0202fa74
+	thumb_func_start OilSlickB_DeletingDtor
+OilSlickB_DeletingDtor: @ 0x0202fa74
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, #0xa4
@@ -7487,8 +7487,8 @@ data_0202faa4: @ 0x0202faa4
 data_0202faa8: @ 0x0202faa8
 	.word OilSlick_Draw
 
-	thumb_func_start func_0202faac
-func_0202faac: @ 0x0202faac
+	thumb_func_start thunk_OilSlick_Draw_2
+thunk_OilSlick_Draw_2: @ 0x0202faac
 	push {r2}
 	ldr r2, data_0202fac0 @ =0xffffff5c
 	adds r0, r2, r0
@@ -7504,8 +7504,8 @@ data_0202fac0: @ 0x0202fac0
 data_0202fac4: @ 0x0202fac4
 	.word OilSlick_Draw
 
-	thumb_func_start func_0202fac8
-func_0202fac8: @ 0x0202fac8
+	thumb_func_start thunk_OilSlick_Update
+thunk_OilSlick_Update: @ 0x0202fac8
 	push {r2}
 	ldr r2, data_0202fadc @ =0xffffff5c
 	adds r0, r2, r0
@@ -7519,10 +7519,10 @@ func_0202fac8: @ 0x0202fac8
 data_0202fadc: @ 0x0202fadc
 	.word 0xffffff5c
 data_0202fae0: @ 0x0202fae0
-	.word Obj145_Update
+	.word OilSlick_Update
 
-	thumb_func_start func_0202fae4
-func_0202fae4: @ 0x0202fae4
+	thumb_func_start thunk_Obj145_Init
+thunk_Obj145_Init: @ 0x0202fae4
 	push {r2}
 	ldr r2, data_0202faf8 @ =0xffffff5c
 	adds r0, r2, r0
@@ -7536,7 +7536,7 @@ func_0202fae4: @ 0x0202fae4
 data_0202faf8: @ 0x0202faf8
 	.word 0xffffff5c
 data_0202fafc: @ 0x0202fafc
-	.word func_0202f680
+	.word Obj145_Init
 
 	thumb_func_start OilSlick_Init
 OilSlick_Init: @ 0x0202fb00
@@ -7555,8 +7555,8 @@ data_0202fb14: @ 0x0202fb14
 data_0202fb18: @ 0x0202fb18
 	.word func_0202f7f4
 
-	thumb_func_start func_0202fb1c
-func_0202fb1c: @ 0x0202fb1c
+	thumb_func_start thunk_OilSlickB_Update
+thunk_OilSlickB_Update: @ 0x0202fb1c
 	push {r2}
 	ldr r2, data_0202fb30 @ =0xffffff5c
 	adds r0, r2, r0
@@ -7570,10 +7570,10 @@ func_0202fb1c: @ 0x0202fb1c
 data_0202fb30: @ 0x0202fb30
 	.word 0xffffff5c
 data_0202fb34: @ 0x0202fb34
-	.word Obj146_Update
+	.word OilSlickB_Update
 
-	thumb_func_start func_0202fb38
-func_0202fb38: @ 0x0202fb38
+	thumb_func_start thunk_Obj146_Init
+thunk_Obj146_Init: @ 0x0202fb38
 	push {r2}
 	ldr r2, data_0202fb4c @ =0xffffff5c
 	adds r0, r2, r0
@@ -7587,7 +7587,7 @@ func_0202fb38: @ 0x0202fb38
 data_0202fb4c: @ 0x0202fb4c
 	.word 0xffffff5c
 data_0202fb50: @ 0x0202fb50
-	.word func_0202f8b8
+	.word Obj146_Init
 
 	thumb_func_start OilSlickB_Init
 OilSlickB_Init: @ 0x0202fb54
@@ -8272,7 +8272,7 @@ func_02030058: @ 0x02030058
 	pop {r4, pc}
 .L02030084:
 	adds r0, r4, #0
-	bl func_0205abe4
+	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	adds r0, #0xa8
 	ldr r0, [r0]
@@ -8399,7 +8399,7 @@ func_02030164: @ 0x02030164
 	beq .L02030182
 	movs r3, #0
 	str r3, [sp]
-	bl func_0205ab38
+	bl Minimap_AddObject
 .L02030182:
 	pop {r3, pc}
 

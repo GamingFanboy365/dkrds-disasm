@@ -342,7 +342,7 @@
 	.thumb_set operator_delete, 0x0201fe25
 	.thumb_set operator_delete_array, 0x0201fe2d
 	.thumb_set func_0202039c, 0x0202039d
-	.thumb_set func_020203c0, 0x020203c1
+	.thumb_set Obj042_Update, 0x020203c1
 	.thumb_set func_020203e8, 0x020203e9
 	.thumb_set func_02020658, 0x02020659
 	.thumb_set func_02020704, 0x02020705
@@ -366,8 +366,8 @@
 	.thumb_set func_02021294, 0x02021295
 	.thumb_set func_02021384, 0x02021385
 	.thumb_set func_0202157c, 0x0202157d
-	.thumb_set func_02026bc8, 0x02026bc9
-	.thumb_set func_02026c70, 0x02026c71
+	.thumb_set Obj115_Init, 0x02026bc9
+	.thumb_set Obj115_Update, 0x02026c71
 	.thumb_set func_02026c9c, 0x02026c9d
 	.thumb_set func_02026d38, 0x02026d39
 	.thumb_set func_02026ea0, 0x02026ea1
@@ -451,6 +451,10 @@
 	.thumb_set func_02041240, 0x02041241
 	.thumb_set SceneBase_Ctor, 0x020412a5
 	.thumb_set func_02041304, 0x02041305
+	.thumb_set SceneBase_Start, 0x02041319
+	.thumb_set SceneBase_Shutdown, 0x0204131d
+	.set SceneBase_OnVCount, 0x02041320
+	.type SceneBase_OnVCount, %function
 	.set func_02041324, 0x02041324
 	.type func_02041324, %function
 	.set func_02041390, 0x02041390
@@ -536,22 +540,22 @@
 	.thumb_set func_020565c4, 0x020565c5
 	.thumb_set func_02056994, 0x02056995
 	.thumb_set func_020574d0, 0x020574d1
-	.thumb_set func_020587bc, 0x020587bd
-	.thumb_set func_0205889c, 0x0205889d
-	.thumb_set func_020588d8, 0x020588d9
-	.thumb_set func_02058b64, 0x02058b65
-	.thumb_set func_0205903c, 0x0205903d
-	.thumb_set func_02059318, 0x02059319
-	.thumb_set func_02059330, 0x02059331
+	.thumb_set Minimap_Ctor, 0x020587bd
+	.thumb_set Minimap_Dtor, 0x0205889d
+	.thumb_set Minimap_FindMarker, 0x020588d9
+	.thumb_set Minimap_Update, 0x02058b65
+	.thumb_set Minimap_InitBackground, 0x0205903d
+	.thumb_set Minimap_LoadDefault, 0x02059319
+	.thumb_set Minimap_OnVBlank, 0x02059331
 	.thumb_set func_02059634, 0x02059635
-	.thumb_set func_0205969c, 0x0205969d
-	.thumb_set func_020597cc, 0x020597cd
-	.thumb_set func_02059854, 0x02059855
-	.thumb_set func_0205985c, 0x0205985d
-	.thumb_set func_020598d4, 0x020598d5
-	.thumb_set func_02059908, 0x02059909
-	.thumb_set func_02059944, 0x02059945
-	.thumb_set func_02059964, 0x02059965
+	.thumb_set Minimap_Reset, 0x0205969d
+	.thumb_set Minimap_RemoveSprites, 0x020597cd
+	.thumb_set Minimap_SetFlag178, 0x02059855
+	.thumb_set Minimap_AddObject, 0x0205985d
+	.thumb_set Minimap_AddObjectType5, 0x020598d5
+	.thumb_set Minimap_RemoveObject, 0x02059909
+	.thumb_set Minimap_RemoveObjectType5, 0x02059945
+	.thumb_set Minimap_Get, 0x02059965
 	.thumb_set MTX_Scale43_, 0x0206ec0d
 	.thumb_set MTX_RotZ43_, 0x0206ec95
 	.set MTX_Concat43, 0x0206f03c

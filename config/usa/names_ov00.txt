@@ -84,3 +84,106 @@
 0x020f6408 Obj15D_DeletingDtor
 0x020eff9c TokenTussleScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
 0x020f1de8 BalloonChallengeScene_DescriptorDtor  # static scene descriptor (Scene_Dtor)
+# vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
+0x020e7888 Obj052_Init
+0x020e7ab0 Obj052_Update
+0x020e7b4c Obj052_Dtor
+0x020e7b7c Obj052_DeletingDtor
+0x020e8ba0 Obj14E_Init
+0x020e8cbc Obj14E_Update
+0x020e97b8 Obj14D_Dtor
+0x020e97c4 Obj14D_DeletingDtor
+0x020e97d8 Obj14E_Dtor
+0x020e97e4 Obj14E_DeletingDtor
+0x020e98bc Obj0D9_Init
+0x020e9a1c Obj0D9_Update
+0x020e9a5c Obj0D9_Dtor
+0x020e9a8c Obj0D9_DeletingDtor
+0x020e9ae0 Obj151_Init
+0x020e9b28 Obj151_Update
+0x020e9b50 Obj151_Dtor
+0x020e9b5c Obj151_DeletingDtor
+0x020ea430 Obj074_Init
+0x020ea4e4 Obj074_Update
+0x020ea6ac Obj074_Dtor
+0x020ea6ec Obj074_DeletingDtor
+0x020eb6c0 Obj075_Init
+0x020eba80 Obj075_Update
+0x020ebcf4 Obj075_Dtor
+0x020ebd34 Obj075_DeletingDtor
+0x020e2ef8 RaceScene_GetField8DC
+0x020e2f04 RaceScene_SetFlag8E0
+0x020e2f0c RaceScene_ToggleSubScreen  # fades the sub screen out to swap its view (flag +0x8D4)
+0x020e2fa0 RaceScene_UpdateSubScreenFade
+0x020e3030 RaceScene_CheckSubScreenTouch
+0x020e308c RaceScene_ShowSubScreenHud
+0x020e3104 RaceScene_HideSubScreenHud
+0x020e3130 RaceScene_SetState  # (scene, state member-function pointer) -> +0x7F0/+0x7F4, changed flag +0x7F8
+0x020e3154 RaceScene_ChooseNextScene  # +0x7EC from the race mode, result and save progress
+0x020e32a4 RaceScene_SetStateExit
+0x020e32b4 RaceScene_SetNextScene  # +0x7EC
+0x020e32c0 RaceScene_StateIntro  # vtable +0x24: start-line fly-by and countdown
+0x020e3330 RaceScene_StateRace  # vtable +0x28
+0x020e35b8 RaceScene_SaveResults  # coins, trophies, balloons and unlock flags after the finish
+0x020e3840 RaceScene_StateExit  # vtable +0x2C: fade out, then Game_RequestScene(+0x7EC)
+0x020e3d10 RaceScene_FindPlacement  # (scene, type, index) in the level's placement list (+0x8F8)
+0x020e3d60 RaceScene_UpdateRace  # per-frame race logic: positions, laps, finish
+0x020e4484 RaceScene_SendSubScreenHud
+0x020e4618 RaceScene_CreateHud
+0x020e4a90 RaceScene_UpdateHud
+0x020e4ed0 RaceScene_InitPlayers
+0x020e5074 RaceScene_SpawnRacers
+0x020e569c RaceScene_FindObject
+0x020e5730 RaceScene_FindObjectEC  # ObjectManager_FindByHandle(+0x28, 0xEC)
+0x020e573c RaceIntro_Ctor  # input handler for the pre-race sequence
+0x020e57a8 RaceIntro_Dtor
+0x020e5838 RaceIntro_Update
+0x020e6094 RaceIntro_CreateTitle  # track name and challenge description sprites
+0x020e6230 RaceIntro_UpdateEngineSound
+0x020e6420 RaceFinish_Ctor  # input handler for the post-race sequence
+0x020e6488 RaceFinish_Dtor
+0x020e64d0 RaceFinish_Update
+0x020e69c0 RaceScene_PreUpdate  # vtable +0x20
+0x020e6b78 RaceTimer_Ctor
+0x020e6b84 RaceTimer_Reset  # {start frame, pause start, paused total, paused}
+0x020e6b98 RaceTimer_Pause
+0x020e6bb0 RaceTimer_Resume
+0x020e6bd0 RaceTimer_GetElapsed
+0x020e6bf4 RaceScene_UpdateListener
+0x020e6f30 RaceDeps_Ctor  # vtable 0x020F7D44, AssetDeps_Build
+0x020e6f8c RaceDeps_Collect
+0x020e7290 RaceProgressBar_Reset  # vtable 0x020F7D5C: eight racer markers along the sub-screen progress bar
+0x020e72b8 RaceProgressBar_Destroy
+0x020e7318 RaceProgressBar_Create
+0x020e74a0 RaceProgressBar_LoadPalettes
+0x020e74ec RaceProgressBar_GetPathPoint
+0x020e7508 RaceProgressBar_GetMarkerPos
+0x020e757c RaceProgressBar_AddMarker
+0x020e7620 RaceProgressBar_RemoveMarker
+0x020e7640 RaceProgressBar_SetProgress  # (bar, slot, value): only ever increases, clamped to 0..1.0
+0x020e7664 RaceProgressBar_SetMarkerPriorityA
+0x020e768c RaceProgressBar_SetMarkerPriorityB
+0x020e76b4 RaceProgressBar_Update
+# vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
+0x020eb3a0 Obj09E_Update
+0x020eb50c Obj09E_Dtor
+0x020eb53c Obj09E_DeletingDtor
+# thunks and address-taken handlers (tools/classnames.py)
+0x020e4580 RaceScene_State1
+0x020e7850 thunk_Object_GetSegments_2
+0x020e786c thunk_Obj08B_Draw_2
+0x020e8474 thunk_Obj0DB_Draw_2
+0x020e9868 thunk_Obj14E_Update
+0x020e9884 thunk_Obj14E_Init
+0x020e9ca8 thunk_ModelObject_Draw_2
+0x020ef10c TokenTussleScene_Callback1
+0x020ef1cc TokenTussleScene_Callback2
+0x020ef230 TokenTussleScene_Callback3
+0x020ef308 TokenTussleScene_Callback4
+0x020ef358 TokenTussleScene_Callback5
+0x020ef364 TokenTussleScene_Callback6
+0x020ef380 TokenTussleScene_Callback7
+0x020f3584 thunk_Obj0F7_Draw_2
+0x020f3da0 Obj105_State1
+0x020f3dd8 thunk_Obj0F9_Draw_2
+0x020f45e0 thunk_Obj0F8_Draw_2

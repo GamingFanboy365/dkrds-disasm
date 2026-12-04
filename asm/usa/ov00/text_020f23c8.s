@@ -2387,8 +2387,8 @@ ov00_func_020f3570: @ 0x020f3570
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov00_func_020f3584
-ov00_func_020f3584: @ 0x020f3584
+	thumb_func_start thunk_Obj0F7_Draw_2
+thunk_Obj0F7_Draw_2: @ 0x020f3584
 	push {r2}
 	ldr r2, ov00_data_020f3598 @ =0xffffffb8
 	adds r0, r2, r0
@@ -3487,8 +3487,8 @@ ov00_func_020f3d9c: @ 0x020f3d9c
 	movs r0, #0x64
 	bx lr
 
-	thumb_func_start ov00_func_020f3da0
-ov00_func_020f3da0: @ 0x020f3da0
+	thumb_func_start Obj105_State1
+Obj105_State1: @ 0x020f3da0
 	ldr r1, ov00_data_020f3da8 @ =0x00000c84
 	ldr r0, [r0, r1]
 	bx lr
@@ -3524,8 +3524,8 @@ ov00_func_020f3dc4: @ 0x020f3dc4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov00_func_020f3dd8
-ov00_func_020f3dd8: @ 0x020f3dd8
+	thumb_func_start thunk_Obj0F9_Draw_2
+thunk_Obj0F9_Draw_2: @ 0x020f3dd8
 	push {r2}
 	ldr r2, ov00_data_020f3dec @ =0xffffffb8
 	adds r0, r2, r0
@@ -4612,8 +4612,8 @@ ov00_func_020f45cc: @ 0x020f45cc
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov00_func_020f45e0
-ov00_func_020f45e0: @ 0x020f45e0
+	thumb_func_start thunk_Obj0F8_Draw_2
+thunk_Obj0F8_Draw_2: @ 0x020f45e0
 	push {r2}
 	ldr r2, ov00_data_020f45f4 @ =0xffffffb8
 	adds r0, r2, r0

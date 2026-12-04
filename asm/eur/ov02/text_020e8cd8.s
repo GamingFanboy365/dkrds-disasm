@@ -992,8 +992,8 @@ TrackSelectScene_Ctor: @ 0x020e9464
 ov02_data_020e9474: @ 0x020e9474
 	.word ov02_data_021028bc
 
-	thumb_func_start ov02_func_020e9478
-ov02_func_020e9478: @ 0x020e9478
+	thumb_func_start TrackSelectScene_Dtor
+TrackSelectScene_Dtor: @ 0x020e9478
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -1092,7 +1092,7 @@ ov02_func_020e94b4: @ 0x020e94b4
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov02_data_020e953c: @ 0x020e953c
-	.word 0x0210305c
+	.word ov02_data_0210305c
 ov02_data_020e9540: @ 0x020e9540
 	.word 0x027e0bc0
 ov02_data_020e9544: @ 0x020e9544
@@ -1178,7 +1178,7 @@ ov02_func_020e9568: @ 0x020e9568
 	adds r0, r4, #0
 	pop {r4, pc}
 ov02_data_020e95f4: @ 0x020e95f4
-	.word 0x0210305c
+	.word ov02_data_0210305c
 ov02_data_020e95f8: @ 0x020e95f8
 	.word 0x027e0bc0
 ov02_data_020e95fc: @ 0x020e95fc
@@ -4937,7 +4937,7 @@ ov02_data_020eb338: @ 0x020eb338
 ov02_data_020eb33c: @ 0x020eb33c
 	.word 0x04001050
 ov02_data_020eb340: @ 0x020eb340
-	.word 0x02102f44
+	.word ov02_data_02102f44
 
 	thumb_func_start ov02_func_020eb344
 ov02_func_020eb344: @ 0x020eb344
@@ -5412,7 +5412,7 @@ ov02_data_020eb6f4: @ 0x020eb6f4
 ov02_data_020eb6f8: @ 0x020eb6f8
 	.word 0x00001432
 ov02_data_020eb6fc: @ 0x020eb6fc
-	.word 0x02102f3c
+	.word ov02_data_02102f3c
 ov02_data_020eb700: @ 0x020eb700
 	.word ov02_data_02102fec
 ov02_data_020eb704: @ 0x020eb704
@@ -5804,7 +5804,7 @@ ov02_data_020eba04: @ 0x020eba04
 ov02_data_020eba08: @ 0x020eba08
 	.word 0x00000688
 ov02_data_020eba0c: @ 0x020eba0c
-	.word 0x02102fc4
+	.word ov02_data_02102fc4
 ov02_data_020eba10: @ 0x020eba10
 	.word ov02_data_02102fbc
 ov02_data_020eba14: @ 0x020eba14
@@ -8120,7 +8120,7 @@ ov02_data_020ecb98: @ 0x020ecb98
 ov02_data_020ecb9c: @ 0x020ecb9c
 	.word 0x000004ac
 ov02_data_020ecba0: @ 0x020ecba0
-	.word 0x02102f3c
+	.word ov02_data_02102f3c
 ov02_data_020ecba4: @ 0x020ecba4
 	.word ov02_data_02102f6c
 ov02_data_020ecba8: @ 0x020ecba8
@@ -8304,7 +8304,7 @@ ov02_data_020eccf0: @ 0x020eccf0
 ov02_data_020eccf4: @ 0x020eccf4
 	.word 0x000004ac
 ov02_data_020eccf8: @ 0x020eccf8
-	.word 0x02102f3c
+	.word ov02_data_02102f3c
 ov02_data_020eccfc: @ 0x020eccfc
 	.word ov02_data_02102f5c
 ov02_data_020ecd00: @ 0x020ecd00

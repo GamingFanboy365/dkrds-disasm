@@ -390,7 +390,7 @@
 	.thumb_set operator_delete, 0x0201fe25
 	.thumb_set operator_delete_array, 0x0201fe2d
 	.thumb_set func_0202039c, 0x0202039d
-	.thumb_set func_020203c0, 0x020203c1
+	.thumb_set Obj042_Update, 0x020203c1
 	.thumb_set func_020203e8, 0x020203e9
 	.thumb_set func_02020658, 0x02020659
 	.thumb_set func_02020768, 0x02020769
@@ -746,26 +746,26 @@
 	.thumb_set func_02057d98, 0x02057d99
 	.thumb_set func_02057dbc, 0x02057dbd
 	.thumb_set func_02057dc8, 0x02057dc9
-	.thumb_set func_020587bc, 0x020587bd
-	.thumb_set func_0205889c, 0x0205889d
-	.thumb_set func_020588d8, 0x020588d9
-	.thumb_set func_02058b64, 0x02058b65
+	.thumb_set Minimap_Ctor, 0x020587bd
+	.thumb_set Minimap_Dtor, 0x0205889d
+	.thumb_set Minimap_FindMarker, 0x020588d9
+	.thumb_set Minimap_Update, 0x02058b65
 	.thumb_set func_02058ff0, 0x02058ff1
-	.thumb_set func_0205903c, 0x0205903d
-	.thumb_set func_02059078, 0x02059079
-	.thumb_set func_02059250, 0x02059251
-	.thumb_set func_02059318, 0x02059319
-	.thumb_set func_02059330, 0x02059331
-	.thumb_set func_02059368, 0x02059369
-	.thumb_set func_0205969c, 0x0205969d
-	.thumb_set func_020597cc, 0x020597cd
-	.thumb_set func_02059854, 0x02059855
-	.thumb_set func_0205985c, 0x0205985d
-	.thumb_set func_020598a0, 0x020598a1
-	.thumb_set func_02059908, 0x02059909
-	.thumb_set func_02059928, 0x02059929
-	.thumb_set func_02059964, 0x02059965
-	.thumb_set func_02059970, 0x02059971
+	.thumb_set Minimap_InitBackground, 0x0205903d
+	.thumb_set Minimap_DestroyBackground, 0x02059079
+	.thumb_set Minimap_Load, 0x02059251
+	.thumb_set Minimap_LoadDefault, 0x02059319
+	.thumb_set Minimap_OnVBlank, 0x02059331
+	.thumb_set Minimap_SetOffset, 0x02059369
+	.thumb_set Minimap_Reset, 0x0205969d
+	.thumb_set Minimap_RemoveSprites, 0x020597cd
+	.thumb_set Minimap_SetFlag178, 0x02059855
+	.thumb_set Minimap_AddObject, 0x0205985d
+	.thumb_set Minimap_AddRacer, 0x020598a1
+	.thumb_set Minimap_RemoveObject, 0x02059909
+	.thumb_set Minimap_RemoveRacer, 0x02059929
+	.thumb_set Minimap_Get, 0x02059965
+	.thumb_set Minimap_ResetCurrent, 0x02059971
 	.thumb_set func_02059984, 0x02059985
 	.thumb_set func_02059af8, 0x02059af9
 	.thumb_set func_02059b08, 0x02059b09

@@ -6132,7 +6132,7 @@ data_0200ac88: @ 0x0200ac88
 data_0200ac8c: @ 0x0200ac8c
 	.word WifiSession_OnRecvTimeout
 data_0200ac90: @ 0x0200ac90
-	.word func_0200b0c0
+	.word WifiSession_Callback1
 data_0200ac94: @ 0x0200ac94
 	.word WifiSession_OnUpdateServers
 
@@ -6715,8 +6715,8 @@ data_0200b0b8: @ 0x0200b0b8
 data_0200b0bc: @ 0x0200b0bc
 	.word 0x027e0bbc
 
-	thumb_func_start func_0200b0c0
-func_0200b0c0: @ 0x0200b0c0
+	thumb_func_start WifiSession_Callback1
+WifiSession_Callback1: @ 0x0200b0c0
 	ldr r0, data_0200b0c8 @ =0x020a0c20
 	movs r1, #1
 	strb r1, [r0, #0xa]
@@ -8289,7 +8289,7 @@ data_0200bc0c: @ 0x0200bc0c
 data_0200bc10: @ 0x0200bc10
 	.word 0x020a2200
 data_0200bc14: @ 0x0200bc14
-	.word func_0200c2cc
+	.word NetSession_Callback1
 data_0200bc18: @ 0x0200bc18
 	.word 0x020a2d20
 
@@ -8352,7 +8352,7 @@ data_0200bc80: @ 0x0200bc80
 data_0200bc84: @ 0x0200bc84
 	.word 0x020a2200
 data_0200bc88: @ 0x0200bc88
-	.word func_0200c2cc
+	.word NetSession_Callback1
 data_0200bc8c: @ 0x0200bc8c
 	.word 0x020a2d20
 

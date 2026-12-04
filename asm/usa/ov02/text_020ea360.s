@@ -104,8 +104,8 @@ ResultsScene_Ctor: @ 0x020ea3f4
 ov02_data_020ea404: @ 0x020ea404
 	.word ov02_data_020ffbf8
 
-	thumb_func_start ov02_func_020ea408
-ov02_func_020ea408: @ 0x020ea408
+	thumb_func_start ResultsScene_Dtor
+ResultsScene_Dtor: @ 0x020ea408
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -155,7 +155,7 @@ ov02_func_020ea414: @ 0x020ea414
 ov02_data_020ea46c: @ 0x020ea46c
 	.word 0x00000758
 ov02_data_020ea470: @ 0x020ea470
-	.word 0x020ffc6c
+	.word ov02_data_020ffc6c
 ov02_data_020ea474: @ 0x020ea474
 	.word 0x00000694
 ov02_data_020ea478: @ 0x020ea478
@@ -449,8 +449,8 @@ ov02_data_020ea6a0: @ 0x020ea6a0
 ov02_data_020ea6a4: @ 0x020ea6a4
 	.word ov02_data_020ffd28
 
-	thumb_func_start ov02_func_020ea6a8
-ov02_func_020ea6a8: @ 0x020ea6a8
+	thumb_func_start thunk_Object_GetSegments_4
+thunk_Object_GetSegments_4: @ 0x020ea6a8
 	push {r2}
 	ldr r2, ov02_data_020ea6bc @ =0xffffffb8
 	adds r0, r2, r0
@@ -666,8 +666,8 @@ ov02_data_020ea828: @ 0x020ea828
 ov02_data_020ea82c: @ 0x020ea82c
 	.word ov02_data_020ffdfc
 
-	thumb_func_start ov02_func_020ea830
-ov02_func_020ea830: @ 0x020ea830
+	thumb_func_start Obj0C0_Callback1
+Obj0C0_Callback1: @ 0x020ea830
 	push {r4, r5, lr}
 	sub sp, #0x64
 	adds r4, r2, #0
@@ -1091,7 +1091,7 @@ ov02_data_020eab7c: @ 0x020eab7c
 ov02_data_020eab80: @ 0x020eab80
 	.word 0x00000b33
 ov02_data_020eab84: @ 0x020eab84
-	.word ov02_func_020ea830
+	.word Obj0C0_Callback1
 
 	thumb_func_start Obj0C0_Dtor
 Obj0C0_Dtor: @ 0x020eab88
@@ -2362,8 +2362,8 @@ ov02_data_020eb56c: @ 0x020eb56c
 ov02_data_020eb570: @ 0x020eb570
 	.word ov02_data_020fea34
 
-	thumb_func_start ov02_func_020eb574
-ov02_func_020eb574: @ 0x020eb574
+	thumb_func_start Obj13C_Dtor
+Obj13C_Dtor: @ 0x020eb574
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020eb5b4 @ =0x020fff5c
@@ -2396,8 +2396,8 @@ ov02_data_020eb5b4: @ 0x020eb5b4
 ov02_data_020eb5b8: @ 0x020eb5b8
 	.word ov02_data_020fff88
 
-	thumb_func_start ov02_func_020eb5bc
-ov02_func_020eb5bc: @ 0x020eb5bc
+	thumb_func_start Obj13C_DeletingDtor
+Obj13C_DeletingDtor: @ 0x020eb5bc
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020eb600 @ =0x020fff5c
@@ -3306,12 +3306,12 @@ ov02_func_020ebcd4: @ 0x020ebcd4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov02_func_020ebce8
-ov02_func_020ebce8: @ 0x020ebce8
+	thumb_func_start MpJoinPage_Start
+MpJoinPage_Start: @ 0x020ebce8
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
-	bl ov02_func_020f0908
+	bl FrontEndPage_Start
 	movs r0, #0xf
 	ldr r1, [r5, #0xc]
 	lsls r0, r0, #6
@@ -3324,7 +3324,7 @@ ov02_func_020ebce8: @ 0x020ebce8
 	bl func_0201cf94
 	adds r0, r5, #0
 	movs r1, #4
-	bl ov02_func_020f1100
+	bl FrontEndPage_InitBackground
 	movs r2, #0
 	adds r0, r5, #0
 	subs r1, r2, #1
@@ -3412,11 +3412,11 @@ ov02_data_020ebdc4: @ 0x020ebdc4
 ov02_data_020ebdc8: @ 0x020ebdc8
 	.word 0x027e0bbc
 ov02_data_020ebdcc: @ 0x020ebdcc
-	.word ov02_func_020ececc
+	.word MpJoinPage_Callback2
 ov02_data_020ebdd0: @ 0x020ebdd0
-	.word ov02_func_020ecf78
+	.word MpJoinPage_Callback3
 ov02_data_020ebdd4: @ 0x020ebdd4
-	.word ov02_func_020ecfe4
+	.word MpJoinPage_Callback4
 ov02_data_020ebdd8: @ 0x020ebdd8
 	.word 0x027e0bb4
 ov02_data_020ebddc: @ 0x020ebddc
@@ -3430,22 +3430,22 @@ ov02_data_020ebde8: @ 0x020ebde8
 ov02_data_020ebdec: @ 0x020ebdec
 	.word 0x00004918
 
-	thumb_func_start ov02_func_020ebdf0
-ov02_func_020ebdf0: @ 0x020ebdf0
+	thumb_func_start MpJoinPage_Shutdown
+MpJoinPage_Shutdown: @ 0x020ebdf0
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
-	bl ov02_func_020f0b20
+	bl FrontEndPage_Shutdown
 	movs r1, #0
 	adds r0, r5, #0
 	mvns r1, r1
 	movs r2, #1
-	bl ov02_func_020f0b68
+	bl FrontEndPage_SetCaption
 	movs r1, #0
 	adds r0, r5, #0
 	mvns r1, r1
 	movs r2, #1
 	movs r3, #0
-	bl ov02_func_020f0bc4
+	bl FrontEndPage_SetTouchCaption
 	ldr r7, ov02_data_020ebe9c @ =0x00004938
 	movs r4, #0
 .Lov02_020ebe16:
@@ -3526,25 +3526,25 @@ ov02_data_020ebeac: @ 0x020ebeac
 ov02_data_020ebeb0: @ 0x020ebeb0
 	.word 0x027e0bbc
 ov02_data_020ebeb4: @ 0x020ebeb4
-	.word ov02_func_020ececc
+	.word MpJoinPage_Callback2
 ov02_data_020ebeb8: @ 0x020ebeb8
-	.word ov02_func_020ecf78
+	.word MpJoinPage_Callback3
 ov02_data_020ebebc: @ 0x020ebebc
-	.word ov02_func_020ecfe4
+	.word MpJoinPage_Callback4
 ov02_data_020ebec0: @ 0x020ebec0
 	.word 0x027e0b8c
 
-	thumb_func_start ov02_func_020ebec4
-ov02_func_020ebec4: @ 0x020ebec4
+	thumb_func_start MpJoinPage_SetupDisplay
+MpJoinPage_SetupDisplay: @ 0x020ebec4
 	ldr r3, ov02_data_020ebecc @ =0x020f0f4d
 	movs r1, #0
 	movs r2, #1
 	bx r3
 ov02_data_020ebecc: @ 0x020ebecc
-	.word ov02_func_020f0f4c
+	.word FrontEndPage_SetupDisplay
 
-	thumb_func_start ov02_func_020ebed0
-ov02_func_020ebed0: @ 0x020ebed0
+	thumb_func_start MpJoinPage_Update
+MpJoinPage_Update: @ 0x020ebed0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1fc
@@ -3562,7 +3562,7 @@ ov02_func_020ebed0: @ 0x020ebed0
 	str r0, [r4, r1]
 .Lov02_020ebeee:
 	adds r0, r4, #0
-	bl ov02_func_020f09a0
+	bl FrontEndPage_Update
 	ldr r0, ov02_data_020ec1fc @ =0x027e0b9c
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -3588,9 +3588,9 @@ ov02_func_020ebed0: @ 0x020ebed0
 	ldr r0, ov02_data_020ec200 @ =0x00005970
 	movs r1, #1
 	adds r0, r4, r0
-	bl ov02_func_020f1bbc
+	bl WifiMenu_Update
 	adds r0, r4, #0
-	bl ov02_func_020f0f20
+	bl FrontEndPage_IsBackPressed
 	cmp r0, #0
 	beq .Lov02_020ebf58
 	ldr r0, ov02_data_020ec1f8 @ =0x00004918
@@ -3645,7 +3645,7 @@ ov02_func_020ebed0: @ 0x020ebed0
 	ldr r1, ov02_data_020ec204 @ =0x00000764
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov02_func_020f0b68
+	bl FrontEndPage_SetCaption
 	bl func_02014b88
 	adds r3, r0, #0
 	movs r0, #0
@@ -3676,7 +3676,7 @@ ov02_func_020ebed0: @ 0x020ebed0
 	cmp r5, #0
 	beq .Lov02_020ec01c
 	adds r0, r4, #0
-	bl ov02_func_020f0f0c
+	bl FrontEndPage_DestroyBackButton
 	movs r1, #0
 	mvns r1, r1
 	adds r0, r4, #0
@@ -3753,7 +3753,7 @@ ov02_func_020ebed0: @ 0x020ebed0
 	bl .Lov02_020ecb72
 .Lov02_020ec08e:
 	adds r0, r4, #0
-	bl ov02_func_020f0e9c
+	bl FrontEndPage_CreateBackButton
 	ldr r0, ov02_data_020ec1f8 @ =0x00004918
 	movs r1, #4
 	str r1, [r4, r0]
@@ -3777,9 +3777,9 @@ ov02_func_020ebed0: @ 0x020ebed0
 	ldr r1, ov02_data_020ec204 @ =0x00000764
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov02_func_020f0b68
+	bl FrontEndPage_SetCaption
 	adds r0, r4, #0
-	bl ov02_func_020f0e9c
+	bl FrontEndPage_CreateBackButton
 	ldr r0, ov02_data_020ec1fc @ =0x027e0b9c
 	ldrb r0, [r0]
 	cmp r0, #0
@@ -3948,7 +3948,7 @@ ov02_data_020ec218: @ 0x020ec218
 ov02_data_020ec21c: @ 0x020ec21c
 	.word 0x00000916
 ov02_data_020ec220: @ 0x020ec220
-	.word ov02_func_020ece84
+	.word MpJoinPage_Callback1
 ov02_data_020ec224: @ 0x020ec224
 	.word 0x00000913
 ov02_data_020ec228: @ 0x020ec228
@@ -4094,7 +4094,7 @@ ov02_data_020ec234: @ 0x020ec234
 	cmp r0, #0
 	bne .Lov02_020ec340
 	adds r0, r4, #0
-	bl ov02_func_020f0f0c
+	bl FrontEndPage_DestroyBackButton
 .Lov02_020ec340:
 	ldr r0, ov02_data_020ec578 @ =0x027e0b9c
 	ldrb r0, [r0]
@@ -4130,7 +4130,7 @@ ov02_data_020ec234: @ 0x020ec234
 	str r1, [r4, r0]
 .Lov02_020ec388:
 	adds r0, r4, #0
-	bl ov02_func_020f0f20
+	bl FrontEndPage_IsBackPressed
 	cmp r0, #0
 	beq .Lov02_020ec3ba
 	ldr r0, ov02_data_020ec578 @ =0x027e0b9c
@@ -4232,7 +4232,7 @@ ov02_data_020ec234: @ 0x020ec234
 	ldr r0, ov02_data_020ec5a8 @ =0x020d1a08
 	str r1, [r0]
 	adds r0, r4, #0
-	bl ov02_func_020f0918
+	bl FrontEndPage_StartImpl
 	ldr r0, ov02_data_020ec574 @ =0x0000490c
 	ldr r1, [r4, r0]
 	adds r0, #0x14
@@ -4277,7 +4277,7 @@ ov02_data_020ec234: @ 0x020ec234
 	ldr r1, [r1, #0x10]
 	blx r1
 	adds r0, r4, #0
-	bl ov02_func_020f0f0c
+	bl FrontEndPage_DestroyBackButton
 	ldr r0, ov02_data_020ec598 @ =0x00004918
 	movs r1, #6
 	str r1, [r4, r0]
@@ -4376,7 +4376,7 @@ ov02_data_020ec578: @ 0x020ec578
 ov02_data_020ec57c: @ 0x020ec57c
 	.word 0x00004920
 ov02_data_020ec580: @ 0x020ec580
-	.word ov02_func_020ece84
+	.word MpJoinPage_Callback1
 ov02_data_020ec584: @ 0x020ec584
 	.word 0x000007c6
 ov02_data_020ec588: @ 0x020ec588
@@ -4427,7 +4427,7 @@ ov02_data_020ec5b8: @ 0x020ec5b8
 	ldr r1, ov02_data_020ec8f0 @ =0x000007c7
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov02_func_020f0b68
+	bl FrontEndPage_SetCaption
 	ldr r0, ov02_data_020ec8f4 @ =0x02100f34
 	movs r1, #1
 	strb r1, [r0]
@@ -4452,7 +4452,7 @@ ov02_data_020ec5b8: @ 0x020ec5b8
 	movs r1, #0
 	str r1, [r0]
 	adds r0, r4, #0
-	bl ov02_func_020f0e9c
+	bl FrontEndPage_CreateBackButton
 .Lov02_020ec61a:
 	ldr r0, ov02_data_020ec904 @ =0x00004916
 	ldrb r0, [r4, r0]
@@ -4505,11 +4505,11 @@ ov02_data_020ec5b8: @ 0x020ec5b8
 	adds r0, #0x28
 	str r1, [r4, r0]
 	adds r0, r4, #0
-	bl ov02_func_020f0f0c
+	bl FrontEndPage_DestroyBackButton
 	ldr r1, ov02_data_020ec918 @ =0x000007c8
 	adds r0, r4, #0
 	movs r2, #1
-	bl ov02_func_020f0b68
+	bl FrontEndPage_SetCaption
 	movs r2, #0
 	ldr r1, ov02_data_020ec91c @ =0x00000cc7
 	adds r0, r4, #0
@@ -4791,12 +4791,12 @@ ov02_data_020ec5b8: @ 0x020ec5b8
 	cmp r5, #0
 	beq .Lov02_020ec972
 	adds r0, r4, #0
-	bl ov02_func_020f0f0c
+	bl FrontEndPage_DestroyBackButton
 	movs r1, #0
 	adds r0, r4, #0
 	mvns r1, r1
 	movs r2, #1
-	bl ov02_func_020f0b68
+	bl FrontEndPage_SetCaption
 	ldr r0, ov02_data_020ec910 @ =0x00004930
 	b .Lov02_020ec948
 	.byte 0xc0, 0x46
@@ -4965,7 +4965,7 @@ ov02_data_020ec944: @ 0x020ec944
 	adds r0, r4, #0
 	mvns r1, r1
 	movs r2, #1
-	bl ov02_func_020f0b68
+	bl FrontEndPage_SetCaption
 	movs r2, #0
 	mvns r2, r2
 	ldr r0, ov02_data_020ecb98 @ =0x00005970
@@ -4973,7 +4973,7 @@ ov02_data_020ec944: @ 0x020ec944
 	adds r0, r4, r0
 	adds r3, r2, #0
 	str r2, [sp]
-	bl ov02_func_020f1df0
+	bl WifiMenu_AddItem
 .Lov02_020eca58:
 	ldr r0, ov02_data_020ecb94 @ =0x00004944
 	ldr r0, [r4, r0]
@@ -5048,7 +5048,7 @@ ov02_data_020ec944: @ 0x020ec944
 	beq .Lov02_020ecafa
 	ldr r0, ov02_data_020ecb98 @ =0x00005970
 	adds r0, r4, r0
-	bl ov02_func_020f1f1c
+	bl WifiMenu_TakeChosen
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -5058,7 +5058,7 @@ ov02_data_020ec944: @ 0x020ec944
 	str r1, [r4, r0]
 	ldr r0, ov02_data_020ecb98 @ =0x00005970
 	adds r0, r4, r0
-	bl ov02_func_020f1ea4
+	bl WifiMenu_Clear
 	b .Lov02_020ecb72
 .Lov02_020ecafa:
 	ldr r0, [r4, #0x40]
@@ -5547,8 +5547,8 @@ ov02_func_020ece44: @ 0x020ece44
 ov02_data_020ece80: @ 0x020ece80
 	.word 0x00004920
 
-	thumb_func_start ov02_func_020ece84
-ov02_func_020ece84: @ 0x020ece84
+	thumb_func_start MpJoinPage_Callback1
+MpJoinPage_Callback1: @ 0x020ece84
 	push {r4, lr}
 	movs r2, #0x1a
 	ldrsh r2, [r0, r2]
@@ -5591,8 +5591,8 @@ ov02_func_020ece84: @ 0x020ece84
 ov02_data_020ecec8: @ 0x020ecec8
 	.word 0x027e0b9c
 
-	thumb_func_start ov02_func_020ececc
-ov02_func_020ececc: @ 0x020ececc
+	thumb_func_start MpJoinPage_Callback2
+MpJoinPage_Callback2: @ 0x020ececc
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	adds r5, r1, #0
@@ -5678,8 +5678,8 @@ ov02_data_020ecf70: @ 0x020ecf70
 ov02_data_020ecf74: @ 0x020ecf74
 	.word 0x027e0b9c
 
-	thumb_func_start ov02_func_020ecf78
-ov02_func_020ecf78: @ 0x020ecf78
+	thumb_func_start MpJoinPage_Callback3
+MpJoinPage_Callback3: @ 0x020ecf78
 	push {r4, r5, r6, lr}
 	adds r4, r1, #0
 	adds r5, r0, #0
@@ -5730,8 +5730,8 @@ ov02_data_020ecfdc: @ 0x020ecfdc
 ov02_data_020ecfe0: @ 0x020ecfe0
 	.word 0x00005948
 
-	thumb_func_start ov02_func_020ecfe4
-ov02_func_020ecfe4: @ 0x020ecfe4
+	thumb_func_start MpJoinPage_Callback4
+MpJoinPage_Callback4: @ 0x020ecfe4
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r2, [r1, #0xc]
@@ -6185,30 +6185,30 @@ ov02_func_020ed360: @ 0x020ed360
 ov02_data_020ed368: @ 0x020ed368
 	.word ov02_func_020ed00c
 
-	thumb_func_start ov02_func_020ed36c
-ov02_func_020ed36c: @ 0x020ed36c
+	thumb_func_start MpJoinPage_Dtor
+MpJoinPage_Dtor: @ 0x020ed36c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020ed384 @ =0x00005970
 	adds r0, r4, r0
-	bl ov02_func_020f1ba0
+	bl WifiMenu_Dtor
 	adds r0, r4, #0
-	bl ov02_func_020f08ec
+	bl FrontEndPage_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov02_data_020ed384: @ 0x020ed384
 	.word 0x00005970
 
-	thumb_func_start ov02_func_020ed388
-ov02_func_020ed388: @ 0x020ed388
+	thumb_func_start MpJoinPage_DeletingDtor
+MpJoinPage_DeletingDtor: @ 0x020ed388
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020ed3a4 @ =0x00005970
 	adds r0, r4, r0
-	bl ov02_func_020f1ba0
+	bl WifiMenu_Dtor
 	adds r0, r4, #0
-	bl ov02_func_020f08ec
+	bl FrontEndPage_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
@@ -6233,12 +6233,12 @@ ov02_func_020ed3a8: @ 0x020ed3a8
 ov02_data_020ed3c0: @ 0x020ed3c0
 	.word 0x020d1a00
 
-	thumb_func_start ov02_func_020ed3c4
-ov02_func_020ed3c4: @ 0x020ed3c4
+	thumb_func_start MpTrackPage_Start
+MpTrackPage_Start: @ 0x020ed3c4
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl ov02_func_020f0908
+	bl FrontEndPage_Start
 	bl func_0203ea9c
 	bl func_020093c8
 	cmp r0, #0
@@ -6256,7 +6256,7 @@ ov02_func_020ed3c4: @ 0x020ed3c4
 	strb r1, [r5, r0]
 	adds r0, r5, #0
 	movs r1, #0
-	bl ov02_func_020f1100
+	bl FrontEndPage_InitBackground
 	ldr r0, ov02_data_020ed548 @ =0x00004912
 	ldrb r0, [r5, r0]
 	cmp r0, #0
@@ -6443,9 +6443,9 @@ ov02_data_020ed558: @ 0x020ed558
 ov02_data_020ed55c: @ 0x020ed55c
 	.word 0x027e0bbc
 ov02_data_020ed560: @ 0x020ed560
-	.word ov02_func_020ee1ac
+	.word MpTrackPage_Callback1
 ov02_data_020ed564: @ 0x020ed564
-	.word ov02_func_020ee1b8
+	.word MpTrackPage_Callback2
 ov02_data_020ed568: @ 0x020ed568
 	.word 0x00004930
 ov02_data_020ed56c: @ 0x020ed56c
@@ -6459,11 +6459,11 @@ ov02_data_020ed578: @ 0x020ed578
 ov02_data_020ed57c: @ 0x020ed57c
 	.word 0x020d1a04
 
-	thumb_func_start ov02_func_020ed580
-ov02_func_020ed580: @ 0x020ed580
+	thumb_func_start MpTrackPage_Shutdown
+MpTrackPage_Shutdown: @ 0x020ed580
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
-	bl ov02_func_020f0b20
+	bl FrontEndPage_Shutdown
 	ldr r0, [r4, #0x14]
 	bl BgScreen_DestroyLayers
 	ldr r0, [r4, #0x10]
@@ -6472,7 +6472,7 @@ ov02_func_020ed580: @ 0x020ed580
 	adds r0, r4, #0
 	mvns r1, r1
 	movs r2, #0
-	bl ov02_func_020f0b68
+	bl FrontEndPage_SetCaption
 	ldr r0, ov02_data_020ed5f8 @ =0x00004918
 	ldr r0, [r4, r0]
 	cmp r0, #0
@@ -6521,23 +6521,23 @@ ov02_data_020ed604: @ 0x020ed604
 ov02_data_020ed608: @ 0x020ed608
 	.word 0x027e0bbc
 ov02_data_020ed60c: @ 0x020ed60c
-	.word ov02_func_020ee1ac
+	.word MpTrackPage_Callback1
 ov02_data_020ed610: @ 0x020ed610
-	.word ov02_func_020ee1b8
+	.word MpTrackPage_Callback2
 ov02_data_020ed614: @ 0x020ed614
 	.word 0x027e0b7c
 
-	thumb_func_start ov02_func_020ed618
-ov02_func_020ed618: @ 0x020ed618
+	thumb_func_start MpTrackPage_SetupDisplay
+MpTrackPage_SetupDisplay: @ 0x020ed618
 	ldr r3, ov02_data_020ed620 @ =0x020f0f4d
 	movs r1, #0
 	adds r2, r1, #0
 	bx r3
 ov02_data_020ed620: @ 0x020ed620
-	.word ov02_func_020f0f4c
+	.word FrontEndPage_SetupDisplay
 
-	thumb_func_start ov02_func_020ed624
-ov02_func_020ed624: @ 0x020ed624
+	thumb_func_start MpTrackPage_Update
+MpTrackPage_Update: @ 0x020ed624
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x24
 	ldr r2, ov02_data_020ed94c @ =0x00004908
@@ -6555,9 +6555,9 @@ ov02_func_020ed624: @ 0x020ed624
 	str r0, [r4, r1]
 .Lov02_020ed642:
 	adds r0, r4, #0
-	bl ov02_func_020f09a0
+	bl FrontEndPage_Update
 	adds r0, r4, #0
-	bl ov02_func_020f0f20
+	bl FrontEndPage_IsBackPressed
 	cmp r0, #0
 	beq .Lov02_020ed698
 	bl Sound_PlayButton3
@@ -6672,7 +6672,7 @@ ov02_func_020ed624: @ 0x020ed624
 .Lov02_020ed722:
 	adds r0, r4, #0
 	movs r2, #0
-	bl ov02_func_020f0b68
+	bl FrontEndPage_SetCaption
 	bl func_02014b88
 	adds r3, r0, #0
 	movs r0, #0
@@ -6715,11 +6715,11 @@ ov02_func_020ed624: @ 0x020ed624
 	cmp r0, #0
 	bne .Lov02_020ed788
 	adds r0, r4, #0
-	bl ov02_func_020f0e9c
+	bl FrontEndPage_CreateBackButton
 .Lov02_020ed788:
 	adds r0, r4, #0
 	movs r1, #0x1f
-	bl ov02_func_020f12c8
+	bl FrontEndPage_StartTimer
 	ldr r0, ov02_data_020ed94c @ =0x00004908
 	movs r1, #3
 	str r1, [r4, r0]
@@ -6807,7 +6807,7 @@ ov02_func_020ed624: @ 0x020ed624
 	movs r0, #0x1e
 	bl func_0201cfdc
 	adds r0, r4, #0
-	bl ov02_func_020f0f0c
+	bl FrontEndPage_DestroyBackButton
 .Lov02_020ed84c:
 	ldr r0, ov02_data_020ed97c @ =0x00004918
 	ldr r0, [r4, r0]
@@ -6996,7 +6996,7 @@ ov02_data_020ed9a0: @ 0x020ed9a0
 	bl ov02_func_020e56bc
 .Lov02_020ed9ba:
 	adds r0, r4, #0
-	bl ov02_func_020f12f4
+	bl FrontEndPage_UpdateTimer
 	adds r0, r4, #0
 	bl ov02_func_020f13a8
 	cmp r0, #0
@@ -7050,7 +7050,7 @@ ov02_data_020ed9a0: @ 0x020ed9a0
 	adds r0, r4, #0
 	mvns r1, r1
 	adds r3, r2, #0
-	bl ov02_func_020f0bc4
+	bl FrontEndPage_SetTouchCaption
 	b .Lov02_020eda58
 .Lov02_020eda36:
 	ldr r0, ov02_data_020edd00 @ =0x00004930
@@ -7067,7 +7067,7 @@ ov02_data_020ed9a0: @ 0x020ed9a0
 	ldrsh r1, [r2, r1]
 	movs r2, #0
 	adds r3, r2, #0
-	bl ov02_func_020f0bc4
+	bl FrontEndPage_SetTouchCaption
 .Lov02_020eda58:
 	ldr r1, ov02_data_020edd0c @ =0x00004914
 	ldr r0, [r4, r1]
@@ -7113,7 +7113,7 @@ ov02_data_020ed9a0: @ 0x020ed9a0
 	b .Lov02_020edc24
 .Lov02_020edaa8:
 	adds r0, r4, #0
-	bl ov02_func_020f12e4
+	bl FrontEndPage_IsTimerDone
 	cmp r0, #0
 	beq .Lov02_020edae0
 	ldr r1, ov02_data_020edd04 @ =0x00004918
@@ -7573,7 +7573,7 @@ ov02_data_020edd24: @ 0x020edd24
 	str r1, [r4, r0]
 .Lov02_020ede3c:
 	adds r0, r4, #0
-	bl ov02_func_020f12f4
+	bl FrontEndPage_UpdateTimer
 	movs r0, #1
 	movs r6, #0
 	str r0, [sp, #4]
@@ -7993,8 +7993,8 @@ ov02_data_020ee1a4: @ 0x020ee1a4
 ov02_data_020ee1a8: @ 0x020ee1a8
 	.word 0x00000129
 
-	thumb_func_start ov02_func_020ee1ac
-ov02_func_020ee1ac: @ 0x020ee1ac
+	thumb_func_start MpTrackPage_Callback1
+MpTrackPage_Callback1: @ 0x020ee1ac
 	ldrb r2, [r1, #1]
 	ldr r1, ov02_data_020ee1b4 @ =0x00004914
 	str r2, [r0, r1]
@@ -8002,8 +8002,8 @@ ov02_func_020ee1ac: @ 0x020ee1ac
 ov02_data_020ee1b4: @ 0x020ee1b4
 	.word 0x00004914
 
-	thumb_func_start ov02_func_020ee1b8
-ov02_func_020ee1b8: @ 0x020ee1b8
+	thumb_func_start MpTrackPage_Callback2
+MpTrackPage_Callback2: @ 0x020ee1b8
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	ldr r1, ov02_data_020ee224 @ =0x027e0ba0
@@ -8066,34 +8066,34 @@ ov02_data_020ee22c: @ 0x020ee22c
 ov02_data_020ee230: @ 0x020ee230
 	.word 0x0000493c
 
-	thumb_func_start ov02_func_020ee234
-ov02_func_020ee234: @ 0x020ee234
+	thumb_func_start MpTrackPage_Dtor
+MpTrackPage_Dtor: @ 0x020ee234
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov02_func_020f08ec
+	bl FrontEndPage_DtorBase
 	adds r0, r4, #0
 	pop {r4, pc}
 
-	thumb_func_start ov02_func_020ee240
-ov02_func_020ee240: @ 0x020ee240
+	thumb_func_start MpTrackPage_DeletingDtor
+MpTrackPage_DeletingDtor: @ 0x020ee240
 	push {r4, lr}
 	adds r4, r0, #0
-	bl ov02_func_020f08ec
+	bl FrontEndPage_DtorBase
 	adds r0, r4, #0
 	bl operator_delete
 	adds r0, r4, #0
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov02_func_020ee254
-ov02_func_020ee254: @ 0x020ee254
+	thumb_func_start MpVehiclePage_Start
+MpVehiclePage_Start: @ 0x020ee254
 	push {r3, r4, lr}
 	sub sp, #0xc
 	adds r4, r0, #0
-	bl ov02_func_020f0908
+	bl FrontEndPage_Start
 	adds r0, r4, #0
 	movs r1, #0
-	bl ov02_func_020f1100
+	bl FrontEndPage_InitBackground
 	ldr r0, ov02_data_020ee3d4 @ =0x020d1a00
 	ldr r0, [r0]
 	cmp r0, #1
@@ -8160,7 +8160,7 @@ ov02_func_020ee254: @ 0x020ee254
 	ldr r1, ov02_data_020ee3f0 @ =0x00000c42
 	adds r0, r4, #0
 	subs r3, r2, #7
-	bl ov02_func_020f0bc4
+	bl FrontEndPage_SetTouchCaption
 .Lov02_020ee2f2:
 	ldr r0, ov02_data_020ee3e8 @ =0x027e0ba0
 	ldrb r0, [r0]
@@ -8231,13 +8231,13 @@ ov02_func_020ee254: @ 0x020ee254
 	movs r1, #0x3a
 	movs r2, #0x53
 	movs r3, #0x6e
-	bl ov02_func_020f1f28
+	bl MenuSpinner_Init
 .Lov02_020ee38c:
 	ldr r1, ov02_data_020ee418 @ =0x00004924
 	str r0, [r4, r1]
 	ldr r0, [r4, r1]
 	movs r1, #1
-	bl ov02_func_020f20e8
+	bl MenuSpinner_SetEnabled
 	ldr r0, ov02_data_020ee3ec @ =0x00004912
 	ldrb r1, [r4, r0]
 	cmp r1, #0
@@ -8245,11 +8245,11 @@ ov02_func_020ee254: @ 0x020ee254
 	adds r0, #0x12
 	ldr r0, [r4, r0]
 	movs r1, #0
-	bl ov02_func_020f20ec
+	bl MenuSpinner_SetLeftVisible
 	ldr r0, ov02_data_020ee418 @ =0x00004924
 	movs r1, #0
 	ldr r0, [r4, r0]
-	bl ov02_func_020f2110
+	bl MenuSpinner_SetRightVisible
 .Lov02_020ee3b4:
 	adds r0, r4, #0
 	movs r1, #1
@@ -8272,9 +8272,9 @@ ov02_data_020ee3d8: @ 0x020ee3d8
 ov02_data_020ee3dc: @ 0x020ee3dc
 	.word 0x027e0bbc
 ov02_data_020ee3e0: @ 0x020ee3e0
-	.word ov02_func_020eead4
+	.word MpVehiclePage_Callback1
 ov02_data_020ee3e4: @ 0x020ee3e4
-	.word ov02_func_020eeae0
+	.word MpVehiclePage_Callback2
 ov02_data_020ee3e8: @ 0x020ee3e8
 	.word 0x027e0ba0
 ov02_data_020ee3ec: @ 0x020ee3ec

@@ -202,9 +202,16 @@ class Disasm:
         self.data_ranges = []    # [(start, end)] never decoded as code (config/<ver>/data_<module>.txt)
 
     def forced(self, a):
-        for lo, hi in self.data_ranges:
+        for lo, hi, _ in self.data_ranges:
             if lo <= a < hi:
                 return True
+        return False
+
+    def opaque(self, a):
+        """In a data range whose words must not be read as pointers."""
+        for lo, hi, ptr in self.data_ranges:
+            if lo <= a < hi:
+                return not ptr
         return False
 
     def in_mod(self, a):
@@ -661,7 +668,7 @@ class Emitter:
                 if any((a + k) in d.owner for k in range(4)):
                     continue
                 v = m.u32(a)
-                if not is_ptr_range(v, m.cpu) or d.noisy(a) or d.forced(a):
+                if not is_ptr_range(v, m.cpu) or d.noisy(a) or d.opaque(a):
                     continue
                 datawords[a] = v
                 t = v & ~1
@@ -1048,14 +1055,27 @@ def load_names(ver, name):
 
 
 def load_data_ranges(ver, name):
-    """config/<ver>/data_<module>.txt: '<start> <end> [comment]' hex address ranges."""
+    """config/<ver>/data_<module>.txt: '<start> <end> [ptr] [# comment]' hex address ranges.
+
+    A range is never decoded as code. Its words are not treated as pointers either,
+    unless the line carries the `ptr` flag (vtables and other pointer tables)."""
     p = f"config/{ver}/data_{name}.txt"
     out = []
     if os.path.exists(p):
         for ln in open(p):
             ln = ln.split("#", 1)[0].split()
             if len(ln) >= 2:
-                out.append((int(ln[0], 16), int(ln[1], 16)))
+                out.append((int(ln[0], 16), int(ln[1], 16), "ptr" in ln[2:]))
+    return out
+
+
+def module_data_ranges(ver, m):
+    """Data ranges of a module: the configured ones, plus everything from an overlay's
+    static-initializer table to its end (.ctor, .sdata, .data: vtables and state tables)."""
+    out = load_data_ranges(ver, m.name)
+    o = getattr(m, "overlay", None)
+    if o and o["sinit_start"] > o["ram"]:
+        out.append((o["sinit_start"], o["ram"] + o["size"], True))
     return out
 
 
@@ -1117,7 +1137,7 @@ def main():
             if d0.in_mod(t) and d0.trial(t, th):
                 extra.append((t, th))
         dis[m.name] = analyse(m, load_seeds(ver, m.name), raw=load_raw(ver, m.name),
-                              names=load_names(ver, m.name), data_ranges=load_data_ranges(ver, m.name),
+                              names=load_names(ver, m.name), data_ranges=module_data_ranges(ver, m),
                               late_seeds=extra, not_funcs=load_not_funcs(ver, m.name))
     # second pass: functions in the ARM9 static module that only overlays call
     if "arm9" in dis:

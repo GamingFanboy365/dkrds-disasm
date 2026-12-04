@@ -2102,8 +2102,8 @@ func_02059a84: @ 0x02059a84
 	str r1, [r0, #0x60]
 	bx lr
 
-	thumb_func_start func_02059a8c
-func_02059a8c: @ 0x02059a8c
+	thumb_func_start Minimap_Ctor
+Minimap_Ctor: @ 0x02059a8c
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	bl SpriteList_Init
@@ -2216,11 +2216,11 @@ data_02059b64: @ 0x02059b64
 data_02059b68: @ 0x02059b68
 	.word 0x00000d9a
 
-	thumb_func_start func_02059b6c
-func_02059b6c: @ 0x02059b6c
+	thumb_func_start Minimap_Dtor
+Minimap_Dtor: @ 0x02059b6c
 	push {r4, lr}
 	adds r4, r0, #0
-	bl func_0205a82c
+	bl Minimap_DeleteMarkers
 	ldr r0, data_02059ba4 @ =0x020d5810
 	movs r1, #0
 	str r1, [r0]
@@ -2243,8 +2243,8 @@ func_02059b6c: @ 0x02059b6c
 data_02059ba4: @ 0x02059ba4
 	.word 0x020d5810
 
-	thumb_func_start func_02059ba8
-func_02059ba8: @ 0x02059ba8
+	thumb_func_start Minimap_FindMarker
+Minimap_FindMarker: @ 0x02059ba8
 	push {r3, r4}
 	adds r4, r0, #0
 	adds r4, #0xa0
@@ -2282,8 +2282,8 @@ func_02059ba8: @ 0x02059ba8
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02059be4
-func_02059be4: @ 0x02059be4
+	thumb_func_start Minimap_ApplyOffset
+Minimap_ApplyOffset: @ 0x02059be4
 	push {r3, r4}
 	cmp r1, #0
 	beq .L02059bfe
@@ -2411,8 +2411,8 @@ func_02059c1c: @ 0x02059c1c
 	str r0, [r4, #8]
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_02059ce4
-func_02059ce4: @ 0x02059ce4
+	thumb_func_start Minimap_WorldToMap
+Minimap_WorldToMap: @ 0x02059ce4
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r0, #0
@@ -2514,8 +2514,8 @@ func_02059ce4: @ 0x02059ce4
 	pop {r4, r5, r6, r7, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02059db8
-func_02059db8: @ 0x02059db8
+	thumb_func_start Minimap_WrapCoord
+Minimap_WrapCoord: @ 0x02059db8
 	push {r4, lr}
 	movs r3, #0x56
 	lsls r3, r3, #2
@@ -2554,8 +2554,8 @@ func_02059db8: @ 0x02059db8
 data_02059e00: @ 0x02059e00
 	.word 0x0ffff000
 
-	thumb_func_start func_02059e04
-func_02059e04: @ 0x02059e04
+	thumb_func_start Minimap_WrapX
+Minimap_WrapX: @ 0x02059e04
 	push {r4, lr}
 	adds r4, r0, #0
 	adds r0, r1, #0
@@ -2563,12 +2563,12 @@ func_02059e04: @ 0x02059e04
 	blx FX_Mul
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_02059db8
+	bl Minimap_WrapCoord
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02059e1c
-func_02059e1c: @ 0x02059e1c
+	thumb_func_start Minimap_WrapY
+Minimap_WrapY: @ 0x02059e1c
 	push {r4, lr}
 	adds r4, r0, #0
 	rsbs r0, r1, #0
@@ -2576,16 +2576,16 @@ func_02059e1c: @ 0x02059e1c
 	blx FX_Mul
 	adds r1, r0, #0
 	adds r0, r4, #0
-	bl func_02059db8
+	bl Minimap_WrapCoord
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02059e34
-func_02059e34: @ 0x02059e34
+	thumb_func_start Minimap_Update
+Minimap_Update: @ 0x02059e34
 	push {r4, lr}
 	adds r4, r0, #0
 	movs r1, #0
-	bl func_02059eec
+	bl Minimap_UpdateScroll
 	ldrb r0, [r4, #0x18]
 	cmp r0, #0
 	beq .L02059edc
@@ -2668,14 +2668,14 @@ func_02059e34: @ 0x02059e34
 	bl BgScreen_Update
 .L02059edc:
 	adds r0, r4, #0
-	bl func_0205aa7c
+	bl Minimap_SweepMarkers
 	adds r0, r4, #0
 	bl SpriteList_Update
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02059eec
-func_02059eec: @ 0x02059eec
+	thumb_func_start Minimap_UpdateScroll
+Minimap_UpdateScroll: @ 0x02059eec
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
@@ -2709,7 +2709,7 @@ func_02059eec: @ 0x02059eec
 	adds r2, #0xc8
 	adds r1, #0x20
 	adds r3, #0xcc
-	bl func_02059ce4
+	bl Minimap_WorldToMap
 	movs r0, #0x56
 	lsls r0, r0, #2
 	str r6, [r5, r0]
@@ -2842,7 +2842,7 @@ func_0205a000: @ 0x0205a000
 .L0205a020:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0205a0a0
+	bl Minimap_PlaceMarker
 	ldr r0, [r4, #0x20]
 	cmp r0, r6
 	ble .L0205a048
@@ -2857,7 +2857,7 @@ func_0205a000: @ 0x0205a000
 	bge .L0205a048
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0205a210
+	bl Minimap_CreateMarkerSprite
 .L0205a048:
 	ldr r4, [r4, #4]
 	cmp r4, #0
@@ -2886,7 +2886,7 @@ func_0205a050: @ 0x0205a050
 .L0205a070:
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0205a0a0
+	bl Minimap_PlaceMarker
 	ldr r0, [r4, #0x20]
 	cmp r0, r6
 	ble .L0205a098
@@ -2901,7 +2901,7 @@ func_0205a050: @ 0x0205a050
 	bge .L0205a098
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0205a210
+	bl Minimap_CreateMarkerSprite
 .L0205a098:
 	ldr r4, [r4, #4]
 	cmp r4, #0
@@ -2909,8 +2909,8 @@ func_0205a050: @ 0x0205a050
 .L0205a09e:
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0205a0a0
-func_0205a0a0: @ 0x0205a0a0
+	thumb_func_start Minimap_PlaceMarker
+Minimap_PlaceMarker: @ 0x0205a0a0
 	push {r4, r5, lr}
 	sub sp, #0xc
 	adds r4, r1, #0
@@ -2924,7 +2924,7 @@ func_0205a0a0: @ 0x0205a0a0
 	adds r1, #0x20
 	adds r2, #0x20
 	adds r3, #0x24
-	bl func_02059ce4
+	bl Minimap_WorldToMap
 	movs r2, #0x56
 	lsls r2, r2, #2
 	ldr r1, [r5, r2]
@@ -3069,14 +3069,14 @@ func_0205a0a0: @ 0x0205a0a0
 .L0205a1c6:
 	ldr r1, [sp, #4]
 	adds r0, r5, #0
-	bl func_02059e1c
+	bl Minimap_WrapY
 	add sp, #0xc
 	strh r0, [r4, #0x28]
 	pop {r4, r5, pc}
 .L0205a1d4:
 	ldr r1, [sp, #4]
 	adds r0, r5, #0
-	bl func_02059e1c
+	bl Minimap_WrapY
 	movs r1, #2
 	lsls r1, r1, #0xe
 	adds r1, r0, r1
@@ -3091,14 +3091,14 @@ func_0205a0a0: @ 0x0205a0a0
 .L0205a1f0:
 	ldr r1, [sp, #4]
 	adds r0, r5, #0
-	bl func_02059e04
+	bl Minimap_WrapX
 	add sp, #0xc
 	strh r0, [r4, #0x28]
 	pop {r4, r5, pc}
 .L0205a1fe:
 	ldr r1, [sp, #4]
 	adds r0, r5, #0
-	bl func_02059db8
+	bl Minimap_WrapCoord
 	strh r0, [r4, #0x28]
 .L0205a208:
 	add sp, #0xc
@@ -3106,8 +3106,8 @@ func_0205a0a0: @ 0x0205a0a0
 data_0205a20c: @ 0x0205a20c
 	.word 0x0000ffff
 
-	thumb_func_start func_0205a210
-func_0205a210: @ 0x0205a210
+	thumb_func_start Minimap_CreateMarkerSprite
+Minimap_CreateMarkerSprite: @ 0x0205a210
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	adds r5, r1, #0
@@ -3229,7 +3229,7 @@ func_0205a2c0: @ 0x0205a2c0
 	bhs .L0205a300
 	adds r0, r6, #0
 	adds r1, r5, #0
-	bl func_0205ad5c
+	bl MinimapList_Remove
 	adds r0, r6, #0
 	adds r1, r5, #0
 	adds r2, r4, #0
@@ -3244,8 +3244,8 @@ func_0205a2c0: @ 0x0205a2c0
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205a30c
-func_0205a30c: @ 0x0205a30c
+	thumb_func_start Minimap_InitBackground
+Minimap_InitBackground: @ 0x0205a30c
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #0x18]
@@ -3279,8 +3279,8 @@ func_0205a30c: @ 0x0205a30c
 .L0205a346:
 	pop {r4, pc}
 
-	thumb_func_start func_0205a348
-func_0205a348: @ 0x0205a348
+	thumb_func_start Minimap_DestroyBackground
+Minimap_DestroyBackground: @ 0x0205a348
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #0x18]
@@ -3294,8 +3294,8 @@ func_0205a348: @ 0x0205a348
 .L0205a35e:
 	pop {r4, pc}
 
-	thumb_func_start func_0205a360
-func_0205a360: @ 0x0205a360
+	thumb_func_start Minimap_Calibrate
+Minimap_Calibrate: @ 0x0205a360
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x2c
 	adds r5, r0, #0
@@ -3511,8 +3511,8 @@ data_0205a518: @ 0x0205a518
 data_0205a51c: @ 0x0205a51c
 	.word 0x00008acd
 
-	thumb_func_start func_0205a520
-func_0205a520: @ 0x0205a520
+	thumb_func_start Minimap_Load
+Minimap_Load: @ 0x0205a520
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	str r1, [r4, #0x10]
@@ -3597,25 +3597,25 @@ func_0205a520: @ 0x0205a520
 	beq .L0205a5ce
 	adds r0, r4, #0
 	movs r1, #0
-	bl func_0205a360
+	bl Minimap_Calibrate
 	b .L0205a5d6
 .L0205a5ce:
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_0205a96c
+	bl Minimap_Reset
 .L0205a5d6:
 	ldr r0, [r4, #0x10]
 	cmp r0, #0
 	beq .L0205a5e4
 	adds r0, r4, #0
 	movs r1, #1
-	bl func_0205a360
+	bl Minimap_Calibrate
 .L0205a5e4:
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205a5e8
-func_0205a5e8: @ 0x0205a5e8
+	thumb_func_start Minimap_LoadDefault
+Minimap_LoadDefault: @ 0x0205a5e8
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r2, #0
@@ -3624,12 +3624,12 @@ func_0205a5e8: @ 0x0205a5e8
 	adds r3, r4, #0
 	str r2, [sp, #4]
 	movs r2, #0
-	bl func_0205a520
+	bl Minimap_Load
 	add sp, #8
 	pop {r4, pc}
 
-	thumb_func_start func_0205a600
-func_0205a600: @ 0x0205a600
+	thumb_func_start Minimap_OnVBlank
+Minimap_OnVBlank: @ 0x0205a600
 	push {r4, lr}
 	movs r1, #0x57
 	lsls r1, r1, #2
@@ -3643,9 +3643,9 @@ func_0205a600: @ 0x0205a600
 	ldrb r1, [r4, #0x18]
 	cmp r1, #0
 	beq .L0205a634
-	bl func_0205a348
+	bl Minimap_DestroyBackground
 	adds r0, r4, #0
-	bl func_0205a30c
+	bl Minimap_InitBackground
 	pop {r4, pc}
 .L0205a626:
 	ldrb r0, [r4, #0x18]
@@ -3658,8 +3658,8 @@ func_0205a600: @ 0x0205a600
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205a638
-func_0205a638: @ 0x0205a638
+	thumb_func_start Minimap_SetOffset
+Minimap_SetOffset: @ 0x0205a638
 	push {r3, r4}
 	movs r4, #0x56
 	lsls r4, r4, #2
@@ -3677,8 +3677,8 @@ func_0205a638: @ 0x0205a638
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205a658
-func_0205a658: @ 0x0205a658
+	thumb_func_start Minimap_GetOffset
+Minimap_GetOffset: @ 0x0205a658
 	push {r3, r4}
 	movs r4, #0x56
 	lsls r4, r4, #2
@@ -3698,8 +3698,8 @@ func_0205a658: @ 0x0205a658
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205a67c
-func_0205a67c: @ 0x0205a67c
+	thumb_func_start Minimap_AddObjectMarker
+Minimap_AddObjectMarker: @ 0x0205a67c
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	ldr r0, [sp, #0x1c]
@@ -3716,7 +3716,7 @@ func_0205a67c: @ 0x0205a67c
 	adds r0, r6, #0
 	adds r1, r5, #0
 	movs r2, #0
-	bl func_02059ba8
+	bl Minimap_FindMarker
 	cmp r0, #0
 	bne .L0205a730
 	movs r0, #0x3c
@@ -3734,7 +3734,7 @@ func_0205a67c: @ 0x0205a67c
 	str r5, [r4, #8]
 	adds r0, r6, #0
 	adds r1, r7, #0
-	bl func_0205aa08
+	bl MinimapMarker_New
 	str r0, [r4, #0xc]
 	movs r0, #0
 	movs r1, #1
@@ -3801,8 +3801,8 @@ func_0205a67c: @ 0x0205a67c
 data_0205a734: @ 0x0205a734
 	.word 0x7fffffff
 
-	thumb_func_start func_0205a738
-func_0205a738: @ 0x0205a738
+	thumb_func_start Minimap_AddRacerMarker
+Minimap_AddRacerMarker: @ 0x0205a738
 	push {r3, r4, r5, r6, r7, lr}
 	adds r7, r2, #0
 	str r3, [sp]
@@ -3810,7 +3810,7 @@ func_0205a738: @ 0x0205a738
 	movs r3, #0
 	adds r5, r0, #0
 	adds r6, r1, #0
-	bl func_02059ba8
+	bl Minimap_FindMarker
 	cmp r0, #0
 	bne .L0205a7a2
 	movs r0, #0x3c
@@ -3828,7 +3828,7 @@ func_0205a738: @ 0x0205a738
 	str r6, [r4, #8]
 	adds r0, r5, #0
 	adds r1, r7, #0
-	bl func_0205aa08
+	bl MinimapMarker_New
 	str r0, [r4, #0xc]
 	movs r1, #0
 	movs r0, #1
@@ -3859,13 +3859,13 @@ func_0205a738: @ 0x0205a738
 data_0205a7a4: @ 0x0205a7a4
 	.word 0x7fffffff
 
-	thumb_func_start func_0205a7a8
-func_0205a7a8: @ 0x0205a7a8
+	thumb_func_start Minimap_RemoveObjectMarker
+Minimap_RemoveObjectMarker: @ 0x0205a7a8
 	push {r3, r4, r5, lr}
 	adds r3, r2, #0
 	movs r2, #0
 	adds r5, r0, #0
-	bl func_02059ba8
+	bl Minimap_FindMarker
 	adds r4, r0, #0
 	beq .L0205a7f0
 	adds r0, r5, #0
@@ -3887,25 +3887,25 @@ func_0205a7a8: @ 0x0205a7a8
 	cmp r0, #0
 	bne .L0205a7e0
 	adds r0, r5, #0
-	bl func_0205aa58
+	bl MinimapMarker_Delete
 .L0205a7e0:
 	adds r5, #0xa0
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0205ad5c
+	bl MinimapList_Remove
 	adds r0, r4, #0
 	bl operator_delete
 .L0205a7f0:
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205a7f4
-func_0205a7f4: @ 0x0205a7f4
+	thumb_func_start Minimap_RemoveRacerMarker
+Minimap_RemoveRacerMarker: @ 0x0205a7f4
 	push {r3, r4, r5, lr}
 	movs r2, #1
 	movs r3, #0
 	adds r5, r0, #0
-	bl func_02059ba8
+	bl Minimap_FindMarker
 	adds r4, r0, #0
 	beq .L0205a82a
 	ldr r1, [r4, #0xc]
@@ -3917,19 +3917,19 @@ func_0205a7f4: @ 0x0205a7f4
 	cmp r0, #0
 	bne .L0205a81a
 	adds r0, r5, #0
-	bl func_0205aa58
+	bl MinimapMarker_Delete
 .L0205a81a:
 	adds r5, #0xac
 	adds r0, r5, #0
 	adds r1, r4, #0
-	bl func_0205ad5c
+	bl MinimapList_Remove
 	adds r0, r4, #0
 	bl operator_delete
 .L0205a82a:
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0205a82c
-func_0205a82c: @ 0x0205a82c
+	thumb_func_start Minimap_DeleteMarkers
+Minimap_DeleteMarkers: @ 0x0205a82c
 	push {r3, r4, r5, lr}
 	adds r4, r0, #0
 	adds r0, #0xa0
@@ -3981,7 +3981,7 @@ func_0205a874: @ 0x0205a874
 	beq .L0205a900
 	movs r2, #0
 	adds r3, r2, #0
-	bl func_02059ba8
+	bl Minimap_FindMarker
 	adds r1, r5, #0
 	adds r1, #0xc0
 	str r0, [r1]
@@ -3997,7 +3997,7 @@ func_0205a874: @ 0x0205a874
 	adds r1, #0x20
 	adds r2, #0xc8
 	adds r3, #0xcc
-	bl func_02059ce4
+	bl Minimap_WorldToMap
 	adds r0, r5, #0
 	adds r0, #0xc8
 	ldr r1, [r0]
@@ -4052,7 +4052,7 @@ func_0205a904: @ 0x0205a904
 	adds r3, r5, #0
 	adds r2, #0xc8
 	adds r3, #0xcc
-	bl func_02059ce4
+	bl Minimap_WorldToMap
 	adds r0, r5, #0
 	adds r0, #0xc8
 	ldr r1, [r0]
@@ -4098,18 +4098,18 @@ func_0205a904: @ 0x0205a904
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205a96c
-func_0205a96c: @ 0x0205a96c
+	thumb_func_start Minimap_Reset
+Minimap_Reset: @ 0x0205a96c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r4, r1, #0
-	bl func_0205aaa8
+	bl Minimap_RemoveSprites
 	movs r0, #0
 	mvns r0, r0
 	cmp r4, r0
 	bne .L0205a986
 	adds r0, r5, #0
-	bl func_0205a348
+	bl Minimap_DestroyBackground
 	pop {r3, r4, r5, pc}
 .L0205a986:
 	cmp r4, #0
@@ -4185,8 +4185,8 @@ func_0205a9dc: @ 0x0205a9dc
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205aa08
-func_0205aa08: @ 0x0205aa08
+	thumb_func_start MinimapMarker_New
+MinimapMarker_New: @ 0x0205aa08
 	push {r3, r4, r5, r6, r7, lr}
 	adds r6, r0, #0
 	adds r0, #0xb8
@@ -4226,12 +4226,12 @@ func_0205aa08: @ 0x0205aa08
 	str r0, [r4, #0x10]
 	adds r0, r6, #0
 	adds r1, r4, #0
-	bl func_0205ac9c
+	bl MinimapList_Append
 	adds r0, r4, #0
 	pop {r3, r4, r5, r6, r7, pc}
 
-	thumb_func_start func_0205aa58
-func_0205aa58: @ 0x0205aa58
+	thumb_func_start MinimapMarker_Delete
+MinimapMarker_Delete: @ 0x0205aa58
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r0, #0
@@ -4250,8 +4250,8 @@ func_0205aa58: @ 0x0205aa58
 	bl operator_delete
 	pop {r3, r4, r5, pc}
 
-	thumb_func_start func_0205aa7c
-func_0205aa7c: @ 0x0205aa7c
+	thumb_func_start Minimap_SweepMarkers
+Minimap_SweepMarkers: @ 0x0205aa7c
 	push {r4, r5, r6, lr}
 	adds r0, #0xb8
 	ldr r5, [r0]
@@ -4278,8 +4278,8 @@ func_0205aa7c: @ 0x0205aa7c
 .L0205aaa6:
 	pop {r4, r5, r6, pc}
 
-	thumb_func_start func_0205aaa8
-func_0205aaa8: @ 0x0205aaa8
+	thumb_func_start Minimap_RemoveSprites
+Minimap_RemoveSprites: @ 0x0205aaa8
 	adds r1, r0, #0
 	adds r1, #0xb8
 	ldr r2, [r1]
@@ -4359,15 +4359,15 @@ func_0205aac8: @ 0x0205aac8
 	pop {r4, r5, r6, r7}
 	bx lr
 
-	thumb_func_start func_0205ab30
-func_0205ab30: @ 0x0205ab30
+	thumb_func_start Minimap_SetFlag178
+Minimap_SetFlag178: @ 0x0205ab30
 	movs r2, #0x5e
 	lsls r2, r2, #2
 	strb r1, [r0, r2]
 	bx lr
 
-	thumb_func_start func_0205ab38
-func_0205ab38: @ 0x0205ab38
+	thumb_func_start Minimap_AddObject
+Minimap_AddObject: @ 0x0205ab38
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -4383,7 +4383,7 @@ func_0205ab38: @ 0x0205ab38
 	adds r1, r4, #0
 	adds r2, r6, #0
 	adds r3, r5, #0
-	bl func_0205a67c
+	bl Minimap_AddObjectMarker
 	ldr r0, [sp, #0x18]
 	cmp r0, #4
 	bne .L0205ab6c
@@ -4403,8 +4403,8 @@ func_0205ab38: @ 0x0205ab38
 data_0205ab78: @ 0x0205ab78
 	.word 0x020d5810
 
-	thumb_func_start func_0205ab7c
-func_0205ab7c: @ 0x0205ab7c
+	thumb_func_start Minimap_AddRacer
+Minimap_AddRacer: @ 0x0205ab7c
 	push {r4, r5, r6, lr}
 	sub sp, #8
 	adds r6, r0, #0
@@ -4420,7 +4420,7 @@ func_0205ab7c: @ 0x0205ab7c
 	adds r1, r6, #0
 	adds r2, r5, #0
 	adds r3, r4, #0
-	bl func_0205a738
+	bl Minimap_AddRacerMarker
 	add sp, #8
 	movs r0, #1
 	pop {r4, r5, r6, pc}
@@ -4432,8 +4432,8 @@ func_0205ab7c: @ 0x0205ab7c
 data_0205abac: @ 0x0205abac
 	.word 0x020d5810
 
-	thumb_func_start func_0205abb0
-func_0205abb0: @ 0x0205abb0
+	thumb_func_start Minimap_AddObjectType5
+Minimap_AddObjectType5: @ 0x0205abb0
 	push {r3, r4, r5, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -4449,7 +4449,7 @@ func_0205abb0: @ 0x0205abb0
 	str r1, [sp, #4]
 	adds r1, r5, #0
 	adds r2, r4, #0
-	bl func_0205a67c
+	bl Minimap_AddObjectMarker
 	add sp, #8
 	movs r0, #1
 	pop {r3, r4, r5, pc}
@@ -4461,8 +4461,8 @@ func_0205abb0: @ 0x0205abb0
 data_0205abe0: @ 0x0205abe0
 	.word 0x020d5810
 
-	thumb_func_start func_0205abe4
-func_0205abe4: @ 0x0205abe4
+	thumb_func_start Minimap_RemoveObject
+Minimap_RemoveObject: @ 0x0205abe4
 	push {r3, lr}
 	adds r1, r0, #0
 	ldr r0, data_0205ac00 @ =0x020d5810
@@ -4470,7 +4470,7 @@ func_0205abe4: @ 0x0205abe4
 	cmp r0, #0
 	beq .L0205abfa
 	movs r2, #0
-	bl func_0205a7a8
+	bl Minimap_RemoveObjectMarker
 	movs r0, #1
 	pop {r3, pc}
 .L0205abfa:
@@ -4480,15 +4480,15 @@ func_0205abe4: @ 0x0205abe4
 data_0205ac00: @ 0x0205ac00
 	.word 0x020d5810
 
-	thumb_func_start func_0205ac04
-func_0205ac04: @ 0x0205ac04
+	thumb_func_start Minimap_RemoveRacer
+Minimap_RemoveRacer: @ 0x0205ac04
 	push {r3, lr}
 	adds r1, r0, #0
 	ldr r0, data_0205ac1c @ =0x020d5810
 	ldr r0, [r0]
 	cmp r0, #0
 	beq .L0205ac18
-	bl func_0205a7f4
+	bl Minimap_RemoveRacerMarker
 	movs r0, #1
 	pop {r3, pc}
 .L0205ac18:
@@ -4497,8 +4497,8 @@ func_0205ac04: @ 0x0205ac04
 data_0205ac1c: @ 0x0205ac1c
 	.word 0x020d5810
 
-	thumb_func_start func_0205ac20
-func_0205ac20: @ 0x0205ac20
+	thumb_func_start Minimap_RemoveObjectType5
+Minimap_RemoveObjectType5: @ 0x0205ac20
 	push {r3, lr}
 	adds r1, r0, #0
 	ldr r0, data_0205ac3c @ =0x020d5810
@@ -4506,7 +4506,7 @@ func_0205ac20: @ 0x0205ac20
 	cmp r0, #0
 	beq .L0205ac36
 	movs r2, #1
-	bl func_0205a7a8
+	bl Minimap_RemoveObjectMarker
 	movs r0, #1
 	pop {r3, pc}
 .L0205ac36:
@@ -4516,8 +4516,8 @@ func_0205ac20: @ 0x0205ac20
 data_0205ac3c: @ 0x0205ac3c
 	.word 0x020d5810
 
-	thumb_func_start func_0205ac40
-func_0205ac40: @ 0x0205ac40
+	thumb_func_start Minimap_Get
+Minimap_Get: @ 0x0205ac40
 	ldr r0, data_0205ac48 @ =0x020d5810
 	ldr r0, [r0]
 	bx lr
@@ -4525,8 +4525,8 @@ func_0205ac40: @ 0x0205ac40
 data_0205ac48: @ 0x0205ac48
 	.word 0x020d5810
 
-	thumb_func_start func_0205ac4c
-func_0205ac4c: @ 0x0205ac4c
+	thumb_func_start Minimap_ResetCurrent
+Minimap_ResetCurrent: @ 0x0205ac4c
 	adds r1, r0, #0
 	ldr r0, data_0205ac58 @ =0x020d5810
 	ldr r3, data_0205ac5c @ =0x0205a96d
@@ -4536,7 +4536,7 @@ func_0205ac4c: @ 0x0205ac4c
 data_0205ac58: @ 0x0205ac58
 	.word 0x020d5810
 data_0205ac5c: @ 0x0205ac5c
-	.word func_0205a96c
+	.word Minimap_Reset
 
 	thumb_func_start func_0205ac60
 func_0205ac60: @ 0x0205ac60
@@ -4549,12 +4549,12 @@ func_0205ac60: @ 0x0205ac60
 	ldr r0, [r0]
 	adds r2, r4, #0
 	adds r3, r4, #4
-	bl func_02059ce4
+	bl Minimap_WorldToMap
 	ldr r0, data_0205ac98 @ =0x020d5810
 	add r1, sp, #4
 	ldr r0, [r0]
 	add r2, sp, #0
-	bl func_0205a658
+	bl Minimap_GetOffset
 	ldr r1, [r4]
 	ldr r0, [sp, #4]
 	subs r0, r1, r0
@@ -4569,8 +4569,8 @@ func_0205ac60: @ 0x0205ac60
 data_0205ac98: @ 0x0205ac98
 	.word 0x020d5810
 
-	thumb_func_start func_0205ac9c
-func_0205ac9c: @ 0x0205ac9c
+	thumb_func_start MinimapList_Append
+MinimapList_Append: @ 0x0205ac9c
 	ldr r2, [r0, #4]
 	cmp r2, #0
 	beq .L0205aca6
@@ -4693,8 +4693,8 @@ func_0205ad30: @ 0x0205ad30
 	pop {r3, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_0205ad5c
-func_0205ad5c: @ 0x0205ad5c
+	thumb_func_start MinimapList_Remove
+MinimapList_Remove: @ 0x0205ad5c
 	ldr r3, [r0, #4]
 	ldr r2, [r0]
 	cmp r2, r3
@@ -4743,7 +4743,7 @@ func_0205ada0: @ 0x0205ada0
 	beq .L0205adb6
 .L0205adaa:
 	adds r0, r4, #0
-	bl func_0205ad5c
+	bl MinimapList_Remove
 	ldr r1, [r4]
 	cmp r1, #0
 	bne .L0205adaa

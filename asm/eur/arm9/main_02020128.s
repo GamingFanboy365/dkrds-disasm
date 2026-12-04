@@ -834,8 +834,8 @@ data_020206e4: @ 0x020206e4
 data_020206e8: @ 0x020206e8
 	.word data_02097a74
 
-	thumb_func_start func_020206ec
-func_020206ec: @ 0x020206ec
+	thumb_func_start Obj042_Update
+Obj042_Update: @ 0x020206ec
 	push {r4, lr}
 	ldr r1, [r0]
 	adds r4, r0, #0
@@ -3400,7 +3400,7 @@ Obj0A6_Init: @ 0x0202196c
 	adds r0, r4, #0
 	adds r2, #0x51
 	str r3, [sp]
-	bl func_0205ab38
+	bl Minimap_AddObject
 	movs r1, #0x42
 	lsls r1, r1, #2
 	ldr r3, data_020219e0 @ =0x0000159a
@@ -3544,7 +3544,7 @@ Obj0A6_Dtor: @ 0x02021a9c
 	adds r0, #0x78
 	bl ModelInstance_Release
 	adds r0, r4, #0
-	bl func_0205abe4
+	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	adds r0, #0xcc
 	bl func_0201e600
@@ -3569,7 +3569,7 @@ Obj0A6_DeletingDtor: @ 0x02021ad0
 	adds r0, #0x78
 	bl ModelInstance_Release
 	adds r0, r4, #0
-	bl func_0205abe4
+	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	adds r0, #0xcc
 	bl func_0201e600
@@ -4177,8 +4177,8 @@ data_02021f60: @ 0x02021f60
 data_02021f64: @ 0x02021f64
 	.word func_02030494
 
-	thumb_func_start func_02021f68
-func_02021f68: @ 0x02021f68
+	thumb_func_start thunk_Obj093_Update
+thunk_Obj093_Update: @ 0x02021f68
 	push {r2}
 	ldr r2, data_02021f7c @ =0xffffff5c
 	adds r0, r2, r0
@@ -5446,8 +5446,8 @@ Obj114_DeletingDtor: @ 0x02022910
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02022924
-func_02022924: @ 0x02022924
+	thumb_func_start Obj113_Init
+Obj113_Init: @ 0x02022924
 	push {r3, r4, lr}
 	sub sp, #4
 	ldr r1, data_020229e4 @ =0x0000019d
@@ -6086,8 +6086,8 @@ Obj113_DeletingDtor: @ 0x02022df4
 	pop {r4, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start func_02022e08
-func_02022e08: @ 0x02022e08
+	thumb_func_start Obj11A_Init
+Obj11A_Init: @ 0x02022e08
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x34
 	adds r7, r0, #0
@@ -8331,7 +8331,7 @@ Obj002_Init: @ 0x02023f64
 	lsls r6, r6, #0xc
 	ldr r4, data_02024030 @ =0x00002666
 	str r3, [sp]
-	bl func_0205ab38
+	bl Minimap_AddObject
 	b .L02023f9e
 .L02023f98:
 	movs r6, #0xa
@@ -8502,7 +8502,7 @@ Obj002_Dtor: @ 0x020240c8
 	adds r0, #0x78
 	bl ModelInstance_Release
 	adds r0, r4, #0
-	bl func_0205abe4
+	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0
@@ -8524,7 +8524,7 @@ Obj002_DeletingDtor: @ 0x020240f4
 	adds r0, #0x78
 	bl ModelInstance_Release
 	adds r0, r4, #0
-	bl func_0205abe4
+	bl Minimap_RemoveObject
 	adds r0, r4, #0
 	bl Object_Dtor
 	adds r0, r4, #0

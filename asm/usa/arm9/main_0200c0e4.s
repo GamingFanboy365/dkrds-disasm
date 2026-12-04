@@ -256,8 +256,8 @@ func_0200c2b4: @ 0x0200c2b4
 data_0200c2c8: @ 0x0200c2c8
 	.word 0x020a2d00
 
-	thumb_func_start func_0200c2cc
-func_0200c2cc: @ 0x0200c2cc
+	thumb_func_start NetSession_Callback1
+NetSession_Callback1: @ 0x0200c2cc
 	push {r3, lr}
 	ldrh r1, [r0, #2]
 	cmp r1, #0
@@ -2096,15 +2096,15 @@ data_0200d03c: @ 0x0200d03c
 data_0200d040: @ 0x0200d040
 	.word 0x027e0bbc
 data_0200d044: @ 0x0200d044
-	.word func_0200d800
+	.word LinkManager_Callback4
 data_0200d048: @ 0x0200d048
-	.word func_0200d724
+	.word LinkManager_Callback2
 data_0200d04c: @ 0x0200d04c
-	.word func_0200d674
+	.word LinkManager_Callback1
 data_0200d050: @ 0x0200d050
-	.word func_0200d7d4
+	.word LinkManager_Callback3
 data_0200d054: @ 0x0200d054
-	.word func_0200d870
+	.word LinkManager_Callback5
 
 	thumb_func_start func_0200d058
 func_0200d058: @ 0x0200d058
@@ -2139,15 +2139,15 @@ func_0200d058: @ 0x0200d058
 data_0200d09c: @ 0x0200d09c
 	.word 0x027e0bbc
 data_0200d0a0: @ 0x0200d0a0
-	.word func_0200d800
+	.word LinkManager_Callback4
 data_0200d0a4: @ 0x0200d0a4
-	.word func_0200d724
+	.word LinkManager_Callback2
 data_0200d0a8: @ 0x0200d0a8
-	.word func_0200d674
+	.word LinkManager_Callback1
 data_0200d0ac: @ 0x0200d0ac
-	.word func_0200d7d4
+	.word LinkManager_Callback3
 data_0200d0b0: @ 0x0200d0b0
-	.word func_0200d870
+	.word LinkManager_Callback5
 
 	thumb_func_start func_0200d0b4
 func_0200d0b4: @ 0x0200d0b4
@@ -2897,8 +2897,8 @@ func_0200d624: @ 0x0200d624
 data_0200d670: @ 0x0200d670
 	.word 0x027e0bbc
 
-	thumb_func_start func_0200d674
-func_0200d674: @ 0x0200d674
+	thumb_func_start LinkManager_Callback1
+LinkManager_Callback1: @ 0x0200d674
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x38
 	str r0, [sp]
@@ -2984,8 +2984,8 @@ data_0200d71c: @ 0x0200d71c
 data_0200d720: @ 0x0200d720
 	.word 0x0000ffff
 
-	thumb_func_start func_0200d724
-func_0200d724: @ 0x0200d724
+	thumb_func_start LinkManager_Callback2
+LinkManager_Callback2: @ 0x0200d724
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x38
 	str r0, [sp]
@@ -3071,8 +3071,8 @@ data_0200d7cc: @ 0x0200d7cc
 data_0200d7d0: @ 0x0200d7d0
 	.word 0x0000ffff
 
-	thumb_func_start func_0200d7d4
-func_0200d7d4: @ 0x0200d7d4
+	thumb_func_start LinkManager_Callback3
+LinkManager_Callback3: @ 0x0200d7d4
 	push {r3, lr}
 	ldr r0, data_0200d7e8 @ =0x027e0bbc
 	ldr r0, [r0]
@@ -3099,8 +3099,8 @@ func_0200d7ec: @ 0x0200d7ec
 data_0200d7fc: @ 0x0200d7fc
 	.word 0x00004518
 
-	thumb_func_start func_0200d800
-func_0200d800: @ 0x0200d800
+	thumb_func_start LinkManager_Callback4
+LinkManager_Callback4: @ 0x0200d800
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_0200d860 @ =0x027e0bbc
@@ -3162,8 +3162,8 @@ data_0200d868: @ 0x0200d868
 data_0200d86c: @ 0x0200d86c
 	.word 0x00004518
 
-	thumb_func_start func_0200d870
-func_0200d870: @ 0x0200d870
+	thumb_func_start LinkManager_Callback5
+LinkManager_Callback5: @ 0x0200d870
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, data_0200d8b4 @ =0x027e0bbc
@@ -5546,10 +5546,10 @@ PlacementList_Init: @ 0x0200e8a0
 	pop {r3, r4, r5, r6, r7, pc}
 	.byte 0xc0, 0x46
 data_0200e964: @ 0x0200e964
-	.word func_0200e968
+	.word PlacementList_Callback1
 
-	thumb_func_start func_0200e968
-func_0200e968: @ 0x0200e968
+	thumb_func_start PlacementList_Callback1
+PlacementList_Callback1: @ 0x0200e968
 	movs r1, #0
 	str r1, [r0, #4]
 	str r1, [r0]
@@ -6075,8 +6075,8 @@ ModelObject_LoadModel: @ 0x0200ecb0
 	add sp, #4
 	pop {r3, r4, pc}
 
-	thumb_func_start func_0200ed04
-func_0200ed04: @ 0x0200ed04
+	thumb_func_start thunk_ModelObject_Draw
+thunk_ModelObject_Draw: @ 0x0200ed04
 	push {r2}
 	ldr r2, data_0200ed18 @ =0xffffffb8
 	adds r0, r2, r0

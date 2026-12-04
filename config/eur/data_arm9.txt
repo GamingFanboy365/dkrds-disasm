@@ -1,2 +1,2 @@
-# address ranges never decoded as code: <start> <end> [comment]
+# address ranges never decoded as code: <start> <end> [ptr] [# comment]
 0x0209b68c 0x0209b6c4  # function pointer table (.data)

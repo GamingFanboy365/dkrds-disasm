@@ -3565,8 +3565,7 @@ ov05_data_0213f398: @ 0x0213f398
 	.asciz "The server has closed the connection."
 	.byte 0, 0
 ov05_data_0213f3c0: @ 0x0213f3c0
-	.asciz "(iconnection->connectState == GPI_NOT_CONNECTED) || (iconnection->connectState == GPI_CONNECTING) || (iconnection->connectState == GPI_NEGOTIATING) || (iconnection->connectState == GPI_CONNECTED) || (iconnection->connectState == GPI_DISCONNECTED)"
-	.byte 0
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x3e040, 0xf8
 ov05_data_0213f4b8: @ 0x0213f4b8
 	.asciz "gpi.c"
 	.byte 0, 0
@@ -3753,14 +3752,9 @@ ov05_data_0213f930: @ 0x0213f930
 ov05_data_0213f940: @ 0x0213f940
 	.asciz "gpiCheckConnect"
 ov05_data_0213f950: @ 0x0213f950
-	.asciz "gpcm.gs.nintendowifi.net"
-	.byte 0, 0, 0
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x3e5d0, 0x40
 ov05_data_0213f990: @ 0x0213f990
-	.asciz "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
-	.byte 0
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x3e610, 0x40
 ov05_data_0213f9d0: @ 0x0213f9d0
 	.asciz "There was an error creating a socket."
 	.byte 0, 0
@@ -4099,8 +4093,7 @@ ov05_data_0214018c: @ 0x0214018c
 	.asciz "iconnection->numSearches >= 0"
 	.byte 0, 0
 ov05_data_021401ac: @ 0x021401ac
-	.asciz "gpiProcessOperation was passed an operation with an invalid type (%d)\n"
-	.byte 0
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x3ee2c, 0x48
 ov05_data_021401f4: @ 0x021401f4
 	.asciz "gpiRemovePeer"
 	.byte 0, 0
@@ -4232,11 +4225,7 @@ ov05_data_02140574: @ 0x02140574
 	.asciz "gpiStartProfileSearch"
 	.byte 0, 0
 ov05_data_0214058c: @ 0x0214058c
-	.asciz "gpsp.gs.nintendowifi.net"
-	.byte 0, 0, 0
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x3f20c, 0x40
 ov05_data_021405cc: @ 0x021405cc
 	.asciz "Out of memory."
 	.byte 0
@@ -4689,23 +4678,7 @@ ov05_data_02140ff8: @ 0x02140ff8
 ov05_data_02141014: @ 0x02141014
 	.word ov05_data_02141018
 ov05_data_02141018: @ 0x02141018
-	.word 0xffffffff, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x3fc98, 0x110
 ov05_data_02141128: @ 0x02141128
 	.asciz "%s.master.gs.nintendowifi.net"
 	.byte 0, 0
@@ -5020,10 +4993,7 @@ ov05_data_021419d4: @ 0x021419d4
 ov05_data_021419dc: @ 0x021419dc
 	.asciz "NINTENDO-DS"
 ov05_data_021419e8: @ 0x021419e8
-	.word 0x00000080, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
-	.word 0x00000000, 0x00000000, 0x00000000, 0x00000000
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x40668, 0x40
 ov05_data_02141a28: @ 0x02141a28
 	.word 0x01000000, soAlloc, soFree, 0x00000000
 	.word 0xb000a8c0, 0x00ffffff, 0xc800a8c0, 0x2000a8c0
@@ -5116,29 +5086,11 @@ ov05_data_02141d28: @ 0x02141d28
 ov05_data_02141d58: @ 0x02141d58
 	.asciz "1234567890-=qwertyuiop[]asdfghjkl;'`zxcvbnm,./\\"
 ov05_data_02141d88: @ 0x02141d88
-	.word 0x00320031, 0x00340033, 0x00360035, 0x00380037
-	.word 0x00300039, 0x003d002d, 0x00770071, 0x00720065
-	.word 0x00790074, 0x00690075, 0x0070006f, 0x005d005b
-	.word 0x00730061, 0x00660064, 0x00680067, 0x006b006a
-	.word 0x003b006c, 0x00600027, 0x0078007a, 0x00760063
-	.word 0x006e0062, 0x002c006d, 0x002f002e, 0x0020005c
-	.word 0x00000000
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x40a08, 0x64
 ov05_data_02141dec: @ 0x02141dec
-	.word 0x00400021, 0x00240023, 0x005e0025, 0x002a0026
-	.word 0x00290028, 0x002b005f, 0x00570051, 0x00520045
-	.word 0x00590054, 0x00490055, 0x0050004f, 0x007d007b
-	.word 0x00530041, 0x00460044, 0x00480047, 0x004b004a
-	.word 0x003a004c, 0x007e0022, 0x0058005a, 0x00560043
-	.word 0x004e0042, 0x003c004d, 0x003f003e, 0x0020007c
-	.word 0x00000000
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x40a6c, 0x64
 ov05_data_02141e50: @ 0x02141e50
-	.word 0x00320031, 0x00340033, 0x00360035, 0x00380037
-	.word 0x00300039, 0x003d002d, 0x00570051, 0x00520045
-	.word 0x00590054, 0x00490055, 0x0050004f, 0x005d005b
-	.word 0x00530041, 0x00460044, 0x00480047, 0x004b004a
-	.word 0x003b004c, 0x00600027, 0x0058005a, 0x00560043
-	.word 0x004e0042, 0x002c004d, 0x002f002e, 0x0020005c
-	.word 0x00000000
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x40ad0, 0x64
 ov05_data_02141eb4: @ 0x02141eb4
 	.asciz "dwc:/move/child.srl"
 ov05_data_02141ec8: @ 0x02141ec8
@@ -5602,8 +5554,7 @@ ov05_data_02142ce8: @ 0x02142ce8
 ov05_data_02142cf4: @ 0x02142cf4
 	.asciz "%s = %u"
 ov05_data_02142cfc: @ 0x02142cfc
-	.asciz "%s = %d and %s != %u and maxplayers = %d and numplayers < %d and %s = %d and %s != %s"
-	.byte 0, 0
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x4197c, 0x58
 ov05_data_02142d54: @ 0x02142d54
 	.word 0x0075252f
 ov05_data_02142d58: @ 0x02142d58
@@ -5818,12 +5769,7 @@ ov05_data_02143124: @ 0x02143124
 ov05_data_0214312c: @ 0x0214312c
 	.word 0x203a7325, 0x0a0d7325, 0x00000000
 ov05_data_02143138: @ 0x02143138
-	.word 0x54534f50, 0x73252f20, 0x54544820, 0x2e312f50
-	.word 0x430a0d30, 0x65746e6f, 0x742d746e, 0x3a657079
-	.word 0x70706120, 0x6163696c, 0x6e6f6974, 0x772d782f
-	.word 0x662d7777, 0x2d6d726f, 0x656c7275, 0x646f636e
-	.word 0x0a0d6465, 0x74736f48, 0x7325203a, 0x0a0d0a0d
-	.word 0x00000000
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x41db8, 0x54
 ov05_data_0214318c: @ 0x0214318c
 	.word 0x20544547, 0x2073252f, 0x50545448, 0x302e312f
 	.word 0x6f480a0d, 0x203a7473, 0x0a0d7325, 0x00000a0d
@@ -5961,8 +5907,7 @@ ov05_data_0214345c: @ 0x0214345c
 ov05_data_0214347c: @ 0x0214347c
 	.word ov05_data_02143480
 ov05_data_02143480: @ 0x02143480
-	.asciz "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-"
-	.byte 0, 0, 0
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x42100, 0x44
 ov05_data_021434c4: @ 0x021434c4
 	.word 0x00010001
 ov05_data_021434c8: @ 0x021434c8
@@ -5972,57 +5917,11 @@ ov05_data_021434dc: @ 0x021434dc
 	.asciz "BE, GlobalSign nv-sa, Root CA, GlobalSign Root CA"
 	.byte 0, 0
 ov05_data_02143510: @ 0x02143510
-	.word 0x99e60eda, 0xe3a3ce8d, 0xfb7e8a4f, 0x25838bf1
-	.word 0x1f48ea6b, 0xb9b02af1, 0xbd041195, 0xe2d163f0
-	.word 0x1ccf6667, 0x481bcfdd, 0x898dee2b, 0x29af9a8e
-	.word 0xe9ab6580, 0xcb122dc7, 0x704c1cab, 0x0a3da107
-	.word 0x8d15cd30, 0xd4ddf84f, 0x1c15508c, 0xc4ee50ef
-	.word 0xe9fcf72e, 0x7d91f252, 0x35d56de0, 0x435e8e30
-	.word 0xe941f273, 0xb2e36ad5, 0x39563a89, 0x3c066f38
-	.word 0x2a5b6988, 0x54a7c54d, 0xcc896cb8, 0xca3cf99b
-	.word 0xf589fde5, 0x78923c12, 0x74dcd696, 0x6144936e
-	.word 0x46c78dd1, 0x860e75b2, 0xd58a19e8, 0x78d56c6d
-	.word 0xe9a29516, 0xeb380ac8, 0x4f1324f2, 0x13935473
-	.word 0xbc1b3a85, 0x8bb5341e, 0x77b98c05, 0x1fdbb18b
-	.word 0x09ab9120, 0xce906e53, 0xb974377b, 0x22914770
-	.word 0x79166351, 0x41aeb1ae, 0x19c80826, 0xaa46d12b
-	.word 0x2a64d648, 0xff3483d7, 0x6cc12a2c, 0x074a4319
-	.word 0x7cd3e785, 0xef6821f6, 0x9f52f2ea, 0xcf90937f
-	.word 0x00010001
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x42190, 0x104
 ov05_data_02143614: @ 0x02143614
-	.word 0x02143628, 0x00000100, 0x02143660, 0x00000003
-	.word 0x02143610
-	.asciz "IE, Baltimore, CyberTrust, Baltimore CyberTrust Root"
-	.byte 0, 0, 0
-	.word 0x22bb04a3, 0x573d98ab, 0x9a7226e8, 0x29d479b5
-	.word 0x95e8e1e2, 0xe3b0b180, 0x292b8e5b, 0xa1df649a
-	.word 0x09b0ed5d, 0x28db6d05, 0xa262ce2e, 0x88b4fe62
-	.word 0x38eb12da, 0xc09d21eb, 0x52012b41, 0xd377887b
-	.word 0xbac78f1c, 0x6ab588b9, 0xe873e709, 0xd1a74011
-	.word 0x8d62cacc, 0x0b8fe52d, 0xa8d250a6, 0xea28c350
-	.word 0x8725abf5, 0x1c969a8a, 0x3fb867a9, 0xf9f7d50c
-	.word 0xc22f1352, 0x7070d51b, 0x12c08ff0, 0x9acb06ca
-	.word 0x33cad9e1, 0xf8d6777a, 0x68f1b9ec, 0x13484244
-	.word 0xa4c2c0d2, 0xfe605eae, 0xfc05a6b6, 0x5907ddb4
-	.word 0x1859d402, 0xa5f56398, 0x0c90e063, 0x06b25d7d
-	.word 0xea85f37a, 0xae03d4eb, 0x5f3e845e, 0x69ed15ff
-	.word 0x3639f9bc, 0x77cf7572, 0xc9f34d52, 0x3db92c90
-	.word 0x5323c9e5, 0x98241f3f, 0x99075c21, 0x3ac6bd29
-	.word 0x866ee7ec, 0x74976b3a, 0x68bd3363, 0x78f03118
-	.word 0xfcbf768d, 0x2a5d8e9e, 0x904da786, 0x391a27dc
-	.word 0x00010001
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x42294, 0x150
 ov05_data_02143764: @ 0x02143764
-	.word 0x02143778, 0x00000080, 0x021437c8, 0x00000003
-	.word 0x02143760
-	.asciz "US, GTE Corporation, GTE CyberTrust Solutions, Inc., GTE CyberTrust Global Root"
-	.word 0xb6a00f95, 0xe89c50f0, 0xcd88c77a, 0x2e0e17dd
-	.word 0x1bd094b0, 0x94f60e3d, 0xc7948ac0, 0x9790c806
-	.word 0x1a64b8c8, 0x3c6c7e7a, 0x2837e153, 0xb27f6073
-	.word 0x9f075397, 0x586df953, 0x8dafd294, 0x8067886d
-	.word 0x95b2ede6, 0xca3172cf, 0xba721ca5, 0x64e7025c
-	.word 0xa9f9e742, 0x0d3ad62c, 0xaa428dac, 0xe6390124
-	.word 0x85013f9c, 0x87580d57, 0x85d3f845, 0x266993aa
-	.word 0x80487085, 0xc715123f, 0x051fb479, 0x99623b2f
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x423e4, 0xe4
 ov05_data_02143848: @ 0x02143848
 	.word 0x00010001
 ov05_data_0214384c: @ 0x0214384c
@@ -6032,129 +5931,47 @@ ov05_data_02143860: @ 0x02143860
 	.asciz "US, GTE Corporation, GTE CyberTrust Root"
 	.byte 0, 0, 0
 ov05_data_0214388c: @ 0x0214388c
-	.word 0xba4fe6b8, 0x717c98db, 0xb744af7c, 0xd9460fd3
-	.word 0xc193e564, 0xbac78e42, 0x2d358d49, 0xbd8be77a
-	.word 0x593105e5, 0x0a2fb1c6, 0xa79ffb0c, 0x6609a23f
-	.word 0x371e5684, 0xe9871b29, 0x9aca0c7e, 0xf57fa59f
-	.word 0xd5a39415, 0xd88246a2, 0x37d14c68, 0xaf680615
-	.word 0xb3b0f8bd, 0x95f529f0, 0x6116095a, 0x25220a77
-	.word 0xaa454fd4, 0x96e5bdc7, 0xa8d4f9df, 0x24cc428e
-	.word 0x27911ec0, 0x066db54a, 0xc4396380, 0x03385ea2
-	.word 0x00010001
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x4250c, 0x84
 ov05_data_02143910: @ 0x02143910
-	.word 0x02143924, 0x00000080, 0x02143974, 0x00000003
-	.word 0x0214390c
-	.asciz "US, Washington, Nintendo of America Inc, NOA, Nintendo CA, ca@noa.nintendo.com"
-	.byte 0
-	.word 0x9779cdb3, 0xaf8a5d77, 0xd7e8a886, 0xdf771c73
-	.word 0x811f9010, 0x219e41f8, 0xfcbcdf55, 0x4319fb63
-	.word 0x72c4f6f1, 0xadbd4942, 0xf34e6844, 0x4de61dda
-	.word 0x8859f9d8, 0x9b3eaedc, 0x7fca0938, 0xa224dcff
-	.word 0x49787844, 0x4084d493, 0x3eecb810, 0xc8932ddb
-	.word 0x78fdc811, 0x31ad612d, 0xb02686ae, 0xa13f5afd
-	.word 0x4be2bf3d, 0x66ceec49, 0x12265898, 0x77f4fbc0
-	.word 0xfbea1b65, 0x8ce07fcb, 0x4ea302cb, 0x9bea8c5e
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x42590, 0xe4
 ov05_data_021439f4: @ 0x021439f4
 	.word 0x00010001
 ov05_data_021439f8: @ 0x021439f8
 	.word 0x02143a8c, 0x00000080, ov05_data_02143a0c, 0x00000003
 	.word ov05_data_021439f4
 ov05_data_02143a0c: @ 0x02143a0c
-	.word 0x6a3636d2, 0x5bc2d78b, 0x4181da9e, 0xee388f62
-	.word 0xd6550449, 0x1b1cefd0, 0xef471695, 0x3a354818
-	.word 0x6a2bf452, 0x2f3b8f06, 0xafe356ea, 0x179e8d86
-	.word 0x65b49ef7, 0xef4d0275, 0x21a209cb, 0xd09bd851
-	.word 0x0dbad067, 0x73140692, 0x97cb93d4, 0x5c9c002a
-	.word 0xfabc0c4e, 0xf2fc5215, 0x11da6e44, 0x9f086e4a
-	.word 0xf9e32d2f, 0x73863aaa, 0x585346b6, 0xbd0589c8
-	.word 0x73b81183, 0x8d07aa3f, 0xe74d42f4, 0x371c9d40
-	.asciz "ZA, Western Cape, Cape Town, Thawte Consulting cc, Certification Services Division, Thawte Premium Server CA, premium-server@thawte.com"
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x4268c, 0x108
 ov05_data_02143b14: @ 0x02143b14
 	.word 0x00010001
 ov05_data_02143b18: @ 0x02143b18
 	.word ov05_data_02143b2c, 0x00000080, ov05_data_02143bac, 0x00000003
 	.word ov05_data_02143b14
 ov05_data_02143b2c: @ 0x02143b2c
-	.asciz "ZA, Western Cape, Cape Town, Thawte Consulting cc, Certification Services Division, Thawte Server CA, server-certs@thawte.com"
-	.byte 0, 0
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x427ac, 0x80
 ov05_data_02143bac: @ 0x02143bac
-	.word 0x6e50a4d3, 0x6b56ffc8, 0xb65dcfe6, 0x75680cea
-	.word 0xc2aaa247, 0xfc2584da, 0x5147f4a8, 0x20b585da
-	.word 0x1e869474, 0xe9c9750f, 0x06f56108, 0x156e306d
-	.word 0x52e90219, 0x4ddb62c0, 0x6ae29e99, 0xcd38440c
-	.word 0x64e3befe, 0xfec57009, 0xb6296bb1, 0x3bc8492f
-	.word 0x250427d4, 0xe72f9710, 0x28c06d90, 0x4cd79942
-	.word 0xf5c3de43, 0x9f546d21, 0xe158c35d, 0x5bd9e4c0
-	.word 0xb4dcb8b0, 0x3a36df7b, 0x2266b5c2, 0x0d87d612
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x4282c, 0x80
 ov05_data_02143c2c: @ 0x02143c2c
 	.word 0x00010001
 ov05_data_02143c30: @ 0x02143c30
 	.word ov05_data_02143cc4, 0x00000080, ov05_data_02143c44, 0x00000003
 	.word ov05_data_02143c2c
 ov05_data_02143c44: @ 0x02143c44
-	.word 0x11d15ecc, 0xd0695c5d, 0x6ab9d3ab, 0x591f994c
-	.word 0x168e3098, 0x6d462085, 0x85d43f47, 0x6de18420
-	.word 0xeda4f8b3, 0x0f17f10c, 0xf9a7f93b, 0xcfc1d725
-	.word 0x7cf26384, 0x47a2cf63, 0x335bc6f2, 0x0440648e
-	.word 0xb980c168, 0x77451c64, 0xf56ed8c7, 0x503c2995
-	.word 0x78d734e8, 0x6dbaa81f, 0x8f959143, 0x7e5e5745
-	.word 0xa4cafbc5, 0x97eaeb04, 0x6f305437, 0x324701bb
-	.word 0x57dccd33, 0x6169649b, 0x1c1d9bf8, 0x675c4f89
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x428c4, 0x80
 ov05_data_02143cc4: @ 0x02143cc4
-	.asciz "US, VeriSign, Inc., Class 3 Public Primary Certification Authority - G2, (c) 1998 VeriSign, Inc. - For authorized use only, VeriSign Trust Network"
-	.byte 0
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x42944, 0x94
 ov05_data_02143d58: @ 0x02143d58
 	.word 0x00010001
 ov05_data_02143d5c: @ 0x02143d5c
 	.word ov05_data_02143d70, 0x00000100, ov05_data_02143e0c, 0x00000003
 	.word ov05_data_02143d58
 ov05_data_02143d70: @ 0x02143d70
-	.asciz "US, VeriSign, Inc., VeriSign Trust Network, (c) 1999 VeriSign, Inc. - For authorized use only, VeriSign Class 3 Public Primary Certification Authority - G3"
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x429f0, 0x9c
 ov05_data_02143e0c: @ 0x02143e0c
-	.word 0x529cbacb, 0x1a1f78fc, 0x371b6f1e, 0xc9f8bd73
-	.word 0x3012946b, 0x4736f04f, 0x0a91d0f5, 0xa5c817f5
-	.word 0x4016c161, 0x618afb4d, 0x2076e590, 0x7d0611c1
-	.word 0xa66e2cab, 0x8e4111f5, 0x2aad2dfa, 0x67a45961
-	.word 0xe8d04c26, 0x705b52bc, 0xd1580420, 0x69a4c97a
-	.word 0x641783bc, 0xbc8b05ad, 0x8dce58d0, 0xf0ebf58c
-	.word 0x9d0b4942, 0x32672797, 0x93aee16e, 0xbc701c15
-	.word 0x182f4d20, 0xe88892de, 0x1157856c, 0xe37ee91a
-	.word 0xa2541126, 0x83559645, 0xe88930ca, 0xeda3d8dc
-	.word 0x7f3f802a, 0x3e576579, 0x08662015, 0xbf93952f
-	.word 0xa82f47aa, 0x12f09746, 0x0ac2fee2, 0x76e6512b
-	.word 0xb746b7e6, 0xcca60de2, 0x594cc3a8, 0xe8e68955
-	.word 0xea1c5c53, 0x1662f09d, 0x5fc9a70b, 0xc2def00c
-	.word 0xf7afce76, 0x41faf26a, 0x1433a2a6, 0x637ae5c9
-	.word 0x37629ed3, 0x9e6585d5, 0x2453e60e, 0x1d5e1b74
-	.word 0xc75b5312, 0x4983e72c, 0x8aae153b, 0x9757b968
-	.word 0x00010001
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x42a8c, 0x104
 ov05_data_02143f10: @ 0x02143f10
-	.word 0x02143f24, 0x00000080, 0x02143f68, 0x00000003
-	.word 0x02143f0c
-	.asciz "US, VeriSign, Inc., Class 3 Public Primary Certification Authority"
-	.byte 0
-	.word 0x9e595cc9, 0x018a1bf2, 0xdf10b414, 0xe3db4004
-	.word 0x456aaf57, 0x0c848f40, 0xd933d10b, 0xeecf11d9
-	.word 0x251f5802, 0x44a82af7, 0x03ecaa05, 0x9e7f781f
-	.word 0x009ab993, 0xd67d23aa, 0x63a285ac, 0x2772c745
-	.word 0xc64cf4cc, 0x39d27175, 0xf0424fef, 0x900adf75
-	.word 0x6f208ec6, 0xacf80f98, 0x29705f23, 0x86c9a436
-	.word 0x209ab1e7, 0x85a553cb, 0x7dbe3de7, 0x4524fe9a
-	.word 0x1576dc33, 0x71a20fed, 0x2e654c64, 0xa7456881
-	.word 0x00010001
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x42b90, 0xdc
 ov05_data_02143fec: @ 0x02143fec
-	.word 0x02144000, 0x0000007d, 0x02144044, 0x00000003
-	.word 0x02143fe8
-	.asciz "US, RSA Data Security, Inc., Secure Server Certification Authority"
-	.byte 0
-	.word 0xc17ace92, 0x5a3e83ae, 0x578389aa, 0x760125ac
-	.word 0x8eaead0c, 0xebce372c, 0x54647835, 0x4084e503
-	.word 0x8fbfc951, 0x828ae208, 0x8616d208, 0xb1e95537
-	.word 0x76ad0221, 0x059a8168, 0x4bc94ba2, 0x56226625
-	.word 0x8f07886c, 0x6d5981f7, 0x70650784, 0x3e767113
-	.word 0xe34c779b, 0x98568950, 0xa71db948, 0x2e131a29
-	.word 0x9c59114a, 0x49d5151e, 0x3a732c54, 0x97b18269
-	.word 0x706d9c39, 0xdde54867, 0x1ec8d62d, 0x0000007b
+	.incbin "build/usa/extract/overlay9/ov005.bin", 0x42c6c, 0xd8
 ov05_data_021440c4: @ 0x021440c4
 	.asciz "NWCUSBAP"
 	.byte 0, 0, 0

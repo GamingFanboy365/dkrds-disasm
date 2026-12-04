@@ -874,8 +874,8 @@ TrackSelectScene_Ctor: @ 0x020e68e4
 ov02_data_020e68f4: @ 0x020e68f4
 	.word ov02_data_020ff4ac
 
-	thumb_func_start ov02_func_020e68f8
-ov02_func_020e68f8: @ 0x020e68f8
+	thumb_func_start TrackSelectScene_Dtor
+TrackSelectScene_Dtor: @ 0x020e68f8
 	push {r4, lr}
 	adds r4, r0, #0
 	bl Scene_Dtor
@@ -974,7 +974,7 @@ ov02_func_020e6934: @ 0x020e6934
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov02_data_020e69bc: @ 0x020e69bc
-	.word 0x020ffc6c
+	.word ov02_data_020ffc6c
 ov02_data_020e69c0: @ 0x020e69c0
 	.word 0x027e0bbc
 ov02_data_020e69c4: @ 0x020e69c4
@@ -1060,7 +1060,7 @@ ov02_func_020e69e8: @ 0x020e69e8
 	adds r0, r4, #0
 	pop {r4, pc}
 ov02_data_020e6a74: @ 0x020e6a74
-	.word 0x020ffc6c
+	.word ov02_data_020ffc6c
 ov02_data_020e6a78: @ 0x020e6a78
 	.word 0x027e0bbc
 ov02_data_020e6a7c: @ 0x020e6a7c

@@ -663,7 +663,7 @@ ov02_data_020f93e0: @ 0x020f93e0
 ov02_data_020f93e4: @ 0x020f93e4
 	.word 0x000005b4
 ov02_data_020f93e8: @ 0x020f93e8
-	.word ov02_func_020f89bc
+	.word TrackEditorScene_State1
 ov02_data_020f93ec: @ 0x020f93ec
 	.word 0x000005ac
 
@@ -1744,8 +1744,8 @@ ov02_data_020f9c18: @ 0x020f9c18
 ov02_data_020f9c1c: @ 0x020f9c1c
 	.word 0x00001438
 
-	thumb_func_start ov02_func_020f9c20
-ov02_func_020f9c20: @ 0x020f9c20
+	thumb_func_start TrackEditorScene_State2
+TrackEditorScene_State2: @ 0x020f9c20
 	push {r3, r4, r5, lr}
 	adds r4, r1, #0
 	adds r5, r0, #0
@@ -1798,8 +1798,8 @@ ov02_data_020f9c78: @ 0x020f9c78
 ov02_data_020f9c7c: @ 0x020f9c7c
 	.word 0x00001450
 
-	thumb_func_start ov02_func_020f9c80
-ov02_func_020f9c80: @ 0x020f9c80
+	thumb_func_start TrackEditorScene_State3
+TrackEditorScene_State3: @ 0x020f9c80
 	ldr r3, ov02_data_020f9c88 @ =0x0205b7a9
 	ldrb r0, [r1, #1]
 	bx r3
@@ -1807,8 +1807,8 @@ ov02_func_020f9c80: @ 0x020f9c80
 ov02_data_020f9c88: @ 0x020f9c88
 	.word func_0205b7a8
 
-	thumb_func_start ov02_func_020f9c8c
-ov02_func_020f9c8c: @ 0x020f9c8c
+	thumb_func_start TrackEditorScene_State4
+TrackEditorScene_State4: @ 0x020f9c8c
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0xc
 	movs r7, #0
@@ -1910,7 +1910,7 @@ ov02_data_020f9d44: @ 0x020f9d44
 ov02_data_020f9d48: @ 0x020f9d48
 	.word 0x00001454
 ov02_data_020f9d4c: @ 0x020f9d4c
-	.word ov02_func_020f89bc
+	.word TrackEditorScene_State1
 ov02_data_020f9d50: @ 0x020f9d50
 	.word 0x00000de8
 ov02_data_020f9d54: @ 0x020f9d54
@@ -2025,8 +2025,8 @@ TrackEditorScene_Create: @ 0x020f9e1c
 ov02_data_020f9e30: @ 0x020f9e30
 	.word 0x00001484
 
-	thumb_func_start ov02_func_020f9e34
-ov02_func_020f9e34: @ 0x020f9e34
+	thumb_func_start WifiMessageState_Dtor
+WifiMessageState_Dtor: @ 0x020f9e34
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020f9e64 @ =0x02103d28
@@ -2059,8 +2059,8 @@ ov02_data_020f9e68: @ 0x020f9e68
 ov02_data_020f9e6c: @ 0x020f9e6c
 	.word 0x00000408
 
-	thumb_func_start ov02_func_020f9e70
-ov02_func_020f9e70: @ 0x020f9e70
+	thumb_func_start WifiMessageState_DeletingDtor
+WifiMessageState_DeletingDtor: @ 0x020f9e70
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020f9ea8 @ =0x02103d28
@@ -2096,8 +2096,8 @@ ov02_data_020f9eac: @ 0x020f9eac
 ov02_data_020f9eb0: @ 0x020f9eb0
 	.word 0x00000408
 
-	thumb_func_start ov02_func_020f9eb4
-ov02_func_020f9eb4: @ 0x020f9eb4
+	thumb_func_start WifiMessageState_Leave
+WifiMessageState_Leave: @ 0x020f9eb4
 	ldr r0, ov02_data_020f9ec0 @ =0x02104364
 	ldr r3, ov02_data_020f9ec4 @ =0x020f4db9
 	ldr r1, [r0]
@@ -2107,12 +2107,12 @@ ov02_func_020f9eb4: @ 0x020f9eb4
 ov02_data_020f9ec0: @ 0x020f9ec0
 	.word 0x02104364
 ov02_data_020f9ec4: @ 0x020f9ec4
-	.word ov02_func_020f4db8
+	.word WifiMenu_Clear
 ov02_data_020f9ec8: @ 0x020f9ec8
 	.word 0x00004924
 
-	thumb_func_start ov02_func_020f9ecc
-ov02_func_020f9ecc: @ 0x020f9ecc
+	thumb_func_start WifiMessageState_Enter
+WifiMessageState_Enter: @ 0x020f9ecc
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -2121,10 +2121,10 @@ ov02_func_020f9ecc: @ 0x020f9ecc
 	ldr r0, [r0]
 	mvns r1, r1
 	movs r2, #0
-	bl ov02_func_020f473c
+	bl WifiPage_ClearScreen
 	ldr r0, ov02_data_020f9f20 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3d54
+	bl FrontEndPage_DestroyBackButton
 	movs r2, #0
 	mvns r2, r2
 	ldr r0, ov02_data_020f9f20 @ =0x02104364
@@ -2134,15 +2134,15 @@ ov02_func_020f9ecc: @ 0x020f9ecc
 	adds r3, r2, #0
 	adds r0, r1, r0
 	ldr r1, ov02_data_020f9f28 @ =0x00000b76
-	bl ov02_func_020f4d04
+	bl WifiMenu_AddItem
 	ldr r0, ov02_data_020f9f20 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f44bc
+	bl WifiPage_GetOppositeTransition
 	adds r1, r0, #0
 	ldr r0, ov02_data_020f9f20 @ =0x02104364
 	movs r2, #0
 	ldr r0, [r0]
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	movs r1, #1
 	ldr r0, ov02_data_020f9f2c @ =0x0000040c
 	strb r1, [r4, #4]
@@ -2159,8 +2159,8 @@ ov02_data_020f9f28: @ 0x020f9f28
 ov02_data_020f9f2c: @ 0x020f9f2c
 	.word 0x0000040c
 
-	thumb_func_start ov02_func_020f9f30
-ov02_func_020f9f30: @ 0x020f9f30
+	thumb_func_start WifiMessageState_Update
+WifiMessageState_Update: @ 0x020f9f30
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #4]
@@ -2180,7 +2180,7 @@ ov02_func_020f9f30: @ 0x020f9f30
 	ldr r1, [r0]
 	ldr r0, ov02_data_020f9f88 @ =0x00004924
 	adds r0, r1, r0
-	bl ov02_func_020f4e30
+	bl WifiMenu_TakeChosen
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -2196,7 +2196,7 @@ ov02_func_020f9f30: @ 0x020f9f30
 	ldr r0, [r0]
 	ldr r2, [r4, r2]
 	movs r1, #7
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 .Lov02_020f9f80:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2207,8 +2207,8 @@ ov02_data_020f9f88: @ 0x020f9f88
 ov02_data_020f9f8c: @ 0x020f9f8c
 	.word 0x00000408
 
-	thumb_func_start ov02_func_020f9f90
-ov02_func_020f9f90: @ 0x020f9f90
+	thumb_func_start WifiConfirmState_Dtor
+WifiConfirmState_Dtor: @ 0x020f9f90
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020f9fe0 @ =0x02103be8
@@ -2258,8 +2258,8 @@ ov02_data_020f9fe4: @ 0x020f9fe4
 ov02_data_020f9fe8: @ 0x020f9fe8
 	.word 0x0000041c
 
-	thumb_func_start ov02_func_020f9fec
-ov02_func_020f9fec: @ 0x020f9fec
+	thumb_func_start WifiConfirmState_DeletingDtor
+WifiConfirmState_DeletingDtor: @ 0x020f9fec
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020fa040 @ =0x02103be8
@@ -2310,8 +2310,8 @@ ov02_data_020fa044: @ 0x020fa044
 ov02_data_020fa048: @ 0x020fa048
 	.word 0x0000041c
 
-	thumb_func_start ov02_func_020fa04c
-ov02_func_020fa04c: @ 0x020fa04c
+	thumb_func_start WifiConfirmState_Leave
+WifiConfirmState_Leave: @ 0x020fa04c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	movs r0, #0x42
@@ -2340,27 +2340,27 @@ ov02_data_020fa080: @ 0x020fa080
 ov02_data_020fa084: @ 0x020fa084
 	.word 0x00000428
 
-	thumb_func_start ov02_func_020fa088
-ov02_func_020fa088: @ 0x020fa088
+	thumb_func_start WifiConfirmState_Enter
+WifiConfirmState_Enter: @ 0x020fa088
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
 	ldr r0, ov02_data_020fa1d4 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f44bc
+	bl WifiPage_GetOppositeTransition
 	adds r1, r0, #0
 	ldr r0, ov02_data_020fa1d4 @ =0x02104364
 	movs r2, #0
 	ldr r0, [r0]
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	ldr r0, ov02_data_020fa1d4 @ =0x02104364
 	movs r1, #1
 	ldr r0, [r0]
 	movs r2, #0
-	bl ov02_func_020f473c
+	bl WifiPage_ClearScreen
 	ldr r0, ov02_data_020fa1d4 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3d54
+	bl FrontEndPage_DestroyBackButton
 	movs r0, #0x65
 	lsls r0, r0, #0xc
 	str r0, [sp]
@@ -2514,8 +2514,8 @@ ov02_data_020fa1f0: @ 0x020fa1f0
 ov02_data_020fa1f4: @ 0x020fa1f4
 	.word 0x0000042c
 
-	thumb_func_start ov02_func_020fa1f8
-ov02_func_020fa1f8: @ 0x020fa1f8
+	thumb_func_start WifiConfirmState_Update
+WifiConfirmState_Update: @ 0x020fa1f8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #8
 	adds r5, r0, #0
@@ -2586,7 +2586,7 @@ ov02_func_020fa1f8: @ 0x020fa1f8
 	ldr r0, [r0]
 	ldr r2, [r5, r2]
 	movs r1, #7
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	b .Lov02_020fa2fc
 .Lov02_020fa28e:
 	cmp r4, #0
@@ -2644,7 +2644,7 @@ ov02_func_020fa1f8: @ 0x020fa1f8
 	ldr r0, [r0]
 	ldr r2, [r5, r2]
 	movs r1, #7
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 .Lov02_020fa2fc:
 	ldr r0, ov02_data_020fa438 @ =0x027e0c28
 	ldrh r1, [r0, #8]
@@ -2811,32 +2811,32 @@ ov02_data_020fa43c: @ 0x020fa43c
 ov02_data_020fa440: @ 0x020fa440
 	.word 0x00000786
 
-	thumb_func_start ov02_func_020fa444
-ov02_func_020fa444: @ 0x020fa444
+	thumb_func_start WifiSaveState_Leave
+WifiSaveState_Leave: @ 0x020fa444
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov02_func_020fa448
-ov02_func_020fa448: @ 0x020fa448
+	thumb_func_start WifiSaveState_Enter
+WifiSaveState_Enter: @ 0x020fa448
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020fa480 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f44bc
+	bl WifiPage_GetOppositeTransition
 	adds r1, r0, #0
 	ldr r0, ov02_data_020fa480 @ =0x02104364
 	movs r2, #0
 	ldr r0, [r0]
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	ldr r0, ov02_data_020fa480 @ =0x02104364
 	movs r1, #0
 	ldr r0, [r0]
 	mvns r1, r1
 	movs r2, #0
-	bl ov02_func_020f473c
+	bl WifiPage_ClearScreen
 	ldr r0, ov02_data_020fa480 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3d54
+	bl FrontEndPage_DestroyBackButton
 	movs r0, #1
 	strb r0, [r4, #4]
 	movs r0, #0
@@ -2845,8 +2845,8 @@ ov02_func_020fa448: @ 0x020fa448
 ov02_data_020fa480: @ 0x020fa480
 	.word 0x02104364
 
-	thumb_func_start ov02_func_020fa484
-ov02_func_020fa484: @ 0x020fa484
+	thumb_func_start WifiSaveState_Update
+WifiSaveState_Update: @ 0x020fa484
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #4]
@@ -2870,7 +2870,7 @@ ov02_func_020fa484: @ 0x020fa484
 	ldr r2, [r4, #8]
 	ldr r0, [r0]
 	movs r1, #0xa
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	pop {r4, pc}
 .Lov02_020fa4bc:
 	movs r0, #0
@@ -2890,7 +2890,7 @@ ov02_func_020fa484: @ 0x020fa484
 	ldr r2, [r4, #8]
 	ldr r0, [r0]
 	movs r1, #0xa
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 .Lov02_020fa4e4:
 	pop {r4, pc}
 	.byte 0xc0, 0x46
@@ -2899,14 +2899,14 @@ ov02_data_020fa4e8: @ 0x020fa4e8
 ov02_data_020fa4ec: @ 0x020fa4ec
 	.word 0x00000cc7
 
-	thumb_func_start ov02_func_020fa4f0
-ov02_func_020fa4f0: @ 0x020fa4f0
+	thumb_func_start WifiErrorState_Leave
+WifiErrorState_Leave: @ 0x020fa4f0
 	push {r3, lr}
 	ldr r0, ov02_data_020fa50c @ =0x02104364
 	ldr r1, [r0]
 	ldr r0, ov02_data_020fa510 @ =0x00004924
 	adds r0, r1, r0
-	bl ov02_func_020f4db8
+	bl WifiMenu_Clear
 	ldr r0, ov02_data_020fa50c @ =0x02104364
 	movs r2, #0
 	ldr r1, [r0]
@@ -2921,28 +2921,28 @@ ov02_data_020fa510: @ 0x020fa510
 ov02_data_020fa514: @ 0x020fa514
 	.word 0x0000496c
 
-	thumb_func_start ov02_func_020fa518
-ov02_func_020fa518: @ 0x020fa518
+	thumb_func_start WifiErrorState_Enter
+WifiErrorState_Enter: @ 0x020fa518
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, ov02_data_020fa57c @ =0x02104364
 	adds r4, r1, #0
 	ldr r0, [r0]
-	bl ov02_func_020f44bc
+	bl WifiPage_GetOppositeTransition
 	adds r1, r0, #0
 	ldr r0, ov02_data_020fa57c @ =0x02104364
 	movs r2, #0
 	ldr r0, [r0]
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	ldr r0, ov02_data_020fa57c @ =0x02104364
 	movs r1, #0
 	ldr r0, [r0]
 	mvns r1, r1
 	movs r2, #0
-	bl ov02_func_020f473c
+	bl WifiPage_ClearScreen
 	ldr r0, ov02_data_020fa57c @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3d54
+	bl FrontEndPage_DestroyBackButton
 	adds r0, r5, #0
 	movs r1, #1
 	adds r0, #0xc
@@ -2977,8 +2977,8 @@ ov02_data_020fa584: @ 0x020fa584
 ov02_data_020fa588: @ 0x020fa588
 	.word 0x0210445c
 
-	thumb_func_start ov02_func_020fa58c
-ov02_func_020fa58c: @ 0x020fa58c
+	thumb_func_start WifiErrorState_Update
+WifiErrorState_Update: @ 0x020fa58c
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -3032,19 +3032,19 @@ ov02_func_020fa58c: @ 0x020fa58c
 	ldr r1, ov02_data_020fa64c @ =0x00000b76
 	adds r3, r2, #0
 	str r2, [sp]
-	bl ov02_func_020f4d04
+	bl WifiMenu_AddItem
 	ldr r0, ov02_data_020fa640 @ =0x02104364
 	ldr r1, [r0]
 	ldr r0, ov02_data_020fa650 @ =0x00004924
 	adds r0, r1, r0
 	movs r1, #0
-	bl ov02_func_020f4ad0
+	bl WifiMenu_Update
 .Lov02_020fa608:
 	ldr r0, ov02_data_020fa640 @ =0x02104364
 	ldr r1, [r0]
 	ldr r0, ov02_data_020fa650 @ =0x00004924
 	adds r0, r1, r0
-	bl ov02_func_020f4e30
+	bl WifiMenu_TakeChosen
 	movs r1, #0
 	mvns r1, r1
 	cmp r0, r1
@@ -3060,7 +3060,7 @@ ov02_func_020fa58c: @ 0x020fa58c
 	ldr r0, [r0]
 	ldr r2, [r4, r2]
 	movs r1, #7
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 .Lov02_020fa63a:
 	add sp, #4
 	pop {r3, r4, pc}
@@ -3078,8 +3078,8 @@ ov02_data_020fa650: @ 0x020fa650
 ov02_data_020fa654: @ 0x020fa654
 	.word 0x0000040c
 
-	thumb_func_start ov02_func_020fa658
-ov02_func_020fa658: @ 0x020fa658
+	thumb_func_start WifiStartState_Leave
+WifiStartState_Leave: @ 0x020fa658
 	ldr r0, ov02_data_020fa664 @ =0x02104364
 	movs r1, #1
 	ldr r0, [r0]
@@ -3089,22 +3089,22 @@ ov02_func_020fa658: @ 0x020fa658
 ov02_data_020fa664: @ 0x020fa664
 	.word 0x02104364
 
-	thumb_func_start ov02_func_020fa668
-ov02_func_020fa668: @ 0x020fa668
+	thumb_func_start WifiStartState_Enter
+WifiStartState_Enter: @ 0x020fa668
 	push {r3, lr}
 	ldr r0, ov02_data_020fa67c @ =0x02104364
 	movs r1, #0xa
 	ldr r0, [r0]
 	movs r2, #0
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	movs r0, #0
 	pop {r3, pc}
 	.byte 0xc0, 0x46
 ov02_data_020fa67c: @ 0x020fa67c
 	.word 0x02104364
 
-	thumb_func_start ov02_func_020fa680
-ov02_func_020fa680: @ 0x020fa680
+	thumb_func_start WifiStartState_Update
+WifiStartState_Update: @ 0x020fa680
 	push {r3, lr}
 	bl Net_IsConnected
 	cmp r0, #0
@@ -3115,15 +3115,15 @@ ov02_func_020fa680: @ 0x020fa680
 	ldr r2, ov02_data_020fa6a0 @ =0x0210445c
 	ldr r0, [r0]
 	movs r1, #8
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	pop {r3, pc}
 ov02_data_020fa69c: @ 0x020fa69c
 	.word 0x02104364
 ov02_data_020fa6a0: @ 0x020fa6a0
 	.word 0x0210445c
 
-	thumb_func_start ov02_func_020fa6a4
-ov02_func_020fa6a4: @ 0x020fa6a4
+	thumb_func_start WifiTopMenuState_Leave
+WifiTopMenuState_Leave: @ 0x020fa6a4
 	ldr r0, ov02_data_020fa6b0 @ =0x02104364
 	ldr r3, ov02_data_020fa6b4 @ =0x020f4db9
 	ldr r1, [r0]
@@ -3133,12 +3133,12 @@ ov02_func_020fa6a4: @ 0x020fa6a4
 ov02_data_020fa6b0: @ 0x020fa6b0
 	.word 0x02104364
 ov02_data_020fa6b4: @ 0x020fa6b4
-	.word ov02_func_020f4db8
+	.word WifiMenu_Clear
 ov02_data_020fa6b8: @ 0x020fa6b8
 	.word 0x00004924
 
-	thumb_func_start ov02_func_020fa6bc
-ov02_func_020fa6bc: @ 0x020fa6bc
+	thumb_func_start WifiTopMenuState_Enter
+WifiTopMenuState_Enter: @ 0x020fa6bc
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
@@ -3151,28 +3151,28 @@ ov02_func_020fa6bc: @ 0x020fa6bc
 	movs r1, #4
 	ldr r0, [r0]
 	movs r2, #0
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	movs r0, #0
 	str r0, [r4, #8]
 	b .Lov02_020fa6f2
 .Lov02_020fa6de:
 	ldr r0, ov02_data_020fa778 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f44bc
+	bl WifiPage_GetOppositeTransition
 	adds r1, r0, #0
 	ldr r0, ov02_data_020fa778 @ =0x02104364
 	movs r2, #0
 	ldr r0, [r0]
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 .Lov02_020fa6f2:
 	ldr r0, ov02_data_020fa778 @ =0x02104364
 	movs r1, #3
 	ldr r0, [r0]
 	movs r2, #0
-	bl ov02_func_020f473c
+	bl WifiPage_ClearScreen
 	ldr r0, ov02_data_020fa778 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3ce4
+	bl FrontEndPage_CreateBackButton
 	ldr r0, ov02_data_020fa778 @ =0x02104364
 	movs r2, #1
 	ldr r1, [r0]
@@ -3186,7 +3186,7 @@ ov02_func_020fa6bc: @ 0x020fa6bc
 	adds r0, r1, r0
 	ldr r1, ov02_data_020fa788 @ =0x00000cbc
 	adds3 r3, r3, 2
-	bl ov02_func_020f4d04
+	bl WifiMenu_AddItem
 	movs r3, #0
 	mvns r3, r3
 	ldr r0, ov02_data_020fa778 @ =0x02104364
@@ -3196,7 +3196,7 @@ ov02_func_020fa6bc: @ 0x020fa6bc
 	ldr r2, ov02_data_020fa78c @ =0x00001124
 	adds r0, r1, r0
 	ldr r1, ov02_data_020fa790 @ =0x00000cbd
-	bl ov02_func_020f4d04
+	bl WifiMenu_AddItem
 	ldr r3, ov02_data_020fa77c @ =0x00000efe
 	ldr r0, ov02_data_020fa778 @ =0x02104364
 	str r3, [sp]
@@ -3206,7 +3206,7 @@ ov02_func_020fa6bc: @ 0x020fa6bc
 	adds r0, r1, r0
 	ldr r1, ov02_data_020fa798 @ =0x00000cbe
 	adds3 r3, r3, 2
-	bl ov02_func_020f4d04
+	bl WifiMenu_AddItem
 	movs r0, #0
 	ldr r1, [r4, #0xc]
 	mvns r0, r0
@@ -3220,7 +3220,7 @@ ov02_func_020fa6bc: @ 0x020fa6bc
 	ldr r0, ov02_data_020fa780 @ =0x00004924
 	adds r0, r1, r0
 	ldr r1, [r4, #0xc]
-	bl ov02_func_020f4e2c
+	bl WifiMenu_SetSelection
 	movs r0, #1
 	strb r0, [r4, #4]
 	movs r0, #0
@@ -3246,8 +3246,8 @@ ov02_data_020fa794: @ 0x020fa794
 ov02_data_020fa798: @ 0x020fa798
 	.word 0x00000cbe
 
-	thumb_func_start ov02_func_020fa79c
-ov02_func_020fa79c: @ 0x020fa79c
+	thumb_func_start WifiTopMenuState_Update
+WifiTopMenuState_Update: @ 0x020fa79c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1fc
@@ -3265,7 +3265,7 @@ ov02_func_020fa79c: @ 0x020fa79c
 .Lov02_020fa7b8:
 	ldr r0, ov02_data_020faaac @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3d68
+	bl FrontEndPage_IsBackPressed
 	cmp r0, #0
 	beq .Lov02_020fa7f8
 	bl Net_IsConnected
@@ -3288,14 +3288,14 @@ ov02_func_020fa79c: @ 0x020fa79c
 	movs r1, #3
 	ldr r0, [r0]
 	movs r2, #9
-	bl ov02_func_020f43a4
+	bl WifiPage_GotoScene
 	b .Lov02_020faa9a
 .Lov02_020fa7f8:
 	ldr r0, ov02_data_020faaac @ =0x02104364
 	ldr r1, [r0]
 	ldr r0, ov02_data_020faab4 @ =0x00004924
 	adds r0, r1, r0
-	bl ov02_func_020f4e30
+	bl WifiMenu_TakeChosen
 	str r0, [r5, #0xc]
 	cmp r0, #0
 	beq .Lov02_020fa818
@@ -3336,7 +3336,7 @@ ov02_func_020fa79c: @ 0x020fa79c
 	ldr r0, ov02_data_020faab4 @ =0x00004924
 	adds r0, r1, r0
 	movs r1, #2
-	bl ov02_func_020f4e2c
+	bl WifiMenu_SetSelection
 	b .Lov02_020faa9a
 .Lov02_020fa85e:
 	bl func_0200a6f4
@@ -3384,7 +3384,7 @@ ov02_func_020fa79c: @ 0x020fa79c
 	movs r1, #7
 	ldr r0, [r0]
 	adds r2, r4, #0
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	b .Lov02_020faa9a
 .Lov02_020fa8c4:
 	bl func_0200a70c
@@ -3525,7 +3525,7 @@ ov02_func_020fa79c: @ 0x020fa79c
 	ldr r2, [sp, #4]
 	ldr r0, [r0]
 	movs r1, #7
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	b .Lov02_020faa9a
 .Lov02_020fa9f2:
 	ldr r1, ov02_data_020faabc @ =0x00000808
@@ -3570,7 +3570,7 @@ ov02_func_020fa79c: @ 0x020fa79c
 	movs r1, #7
 	ldr r0, [r0]
 	adds r2, r4, #0
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	b .Lov02_020faa9a
 .Lov02_020faa50:
 	bl Sound_PlaySelect1
@@ -3585,7 +3585,7 @@ ov02_func_020fa79c: @ 0x020fa79c
 	ldr r2, ov02_data_020faaf0 @ =0x0210444c
 	ldr r0, [r0]
 	movs r1, #7
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	b .Lov02_020faa9a
 .Lov02_020faa72:
 	bl Sound_PlaySelect1
@@ -3603,7 +3603,7 @@ ov02_func_020fa79c: @ 0x020fa79c
 	str r2, [r5, #8]
 	ldr r0, [r0]
 	movs r1, #5
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 .Lov02_020faa9a:
 	add sp, #0x1fc
 	add sp, #0x1fc
@@ -3653,8 +3653,8 @@ ov02_data_020faaf0: @ 0x020faaf0
 ov02_data_020faaf4: @ 0x020faaf4
 	.word 0x021043c4
 
-	thumb_func_start ov02_func_020faaf8
-ov02_func_020faaf8: @ 0x020faaf8
+	thumb_func_start WifiConnectState_Leave
+WifiConnectState_Leave: @ 0x020faaf8
 	push {r4, lr}
 	ldr r0, ov02_data_020fab18 @ =0x027e0ba4
 	ldr r1, ov02_data_020fab1c @ =0x0000012d
@@ -3675,25 +3675,25 @@ ov02_data_020fab18: @ 0x020fab18
 ov02_data_020fab1c: @ 0x020fab1c
 	.word 0x0000012d
 
-	thumb_func_start ov02_func_020fab20
-ov02_func_020fab20: @ 0x020fab20
+	thumb_func_start WifiConnectState_Enter
+WifiConnectState_Enter: @ 0x020fab20
 	push {r3, r4, lr}
 	sub sp, #0x14
 	adds r4, r0, #0
 	ldr r0, ov02_data_020fab70 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f44bc
+	bl WifiPage_GetOppositeTransition
 	adds r1, r0, #0
 	ldr r0, ov02_data_020fab70 @ =0x02104364
 	movs r2, #0
 	ldr r0, [r0]
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	ldr r0, ov02_data_020fab70 @ =0x02104364
 	movs r1, #0
 	ldr r0, [r0]
 	mvns r1, r1
 	movs r2, #1
-	bl ov02_func_020f473c
+	bl WifiPage_ClearScreen
 	ldr r0, [r4, #8]
 	cmp r0, #1
 	ble .Lov02_020fab52
@@ -3715,8 +3715,8 @@ ov02_func_020fab20: @ 0x020fab20
 ov02_data_020fab70: @ 0x020fab70
 	.word 0x02104364
 
-	thumb_func_start ov02_func_020fab74
-ov02_func_020fab74: @ 0x020fab74
+	thumb_func_start WifiConnectState_Update
+WifiConnectState_Update: @ 0x020fab74
 	push {r3, r4, r5, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1fc
@@ -3780,7 +3780,7 @@ ov02_func_020fab74: @ 0x020fab74
 	movs r1, #0xa
 	ldr r0, [r0]
 	adds r2, r4, #0
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	b .Lov02_020fac68
 .Lov02_020fac04:
 	ldr r0, [r4, #8]
@@ -3820,7 +3820,7 @@ ov02_func_020fab74: @ 0x020fab74
 	movs r1, #0xa
 	ldr r0, [r0]
 	adds r2, r5, #0
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	b .Lov02_020fac68
 .Lov02_020fac58:
 	bl func_02040da0
@@ -3828,7 +3828,7 @@ ov02_func_020fab74: @ 0x020fab74
 	ldr r2, ov02_data_020fac94 @ =0x021043f4
 	ldr r0, [r0]
 	movs r1, #7
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 .Lov02_020fac68:
 	add sp, #0x1fc
 	add sp, #0x1fc
@@ -3857,29 +3857,29 @@ ov02_data_020fac94: @ 0x020fac94
 ov02_data_020fac98: @ 0x020fac98
 	.word ov02_data_02103b28
 
-	thumb_func_start ov02_func_020fac9c
-ov02_func_020fac9c: @ 0x020fac9c
+	thumb_func_start WifiDisconnectState_Leave
+WifiDisconnectState_Leave: @ 0x020fac9c
 	bx lr
 	.byte 0x00, 0x00
 
-	thumb_func_start ov02_func_020faca0
-ov02_func_020faca0: @ 0x020faca0
+	thumb_func_start WifiDisconnectState_Enter
+WifiDisconnectState_Enter: @ 0x020faca0
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020facd4 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f44bc
+	bl WifiPage_GetOppositeTransition
 	adds r1, r0, #0
 	ldr r0, ov02_data_020facd4 @ =0x02104364
 	movs r2, #0
 	ldr r0, [r0]
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	ldr r0, ov02_data_020facd4 @ =0x02104364
 	movs r1, #0
 	ldr r0, [r0]
 	mvns r1, r1
 	movs r2, #1
-	bl ov02_func_020f473c
+	bl WifiPage_ClearScreen
 	bl func_02009e10
 	movs r0, #1
 	strb r0, [r4, #4]
@@ -3889,8 +3889,8 @@ ov02_func_020faca0: @ 0x020faca0
 ov02_data_020facd4: @ 0x020facd4
 	.word 0x02104364
 
-	thumb_func_start ov02_func_020facd8
-ov02_func_020facd8: @ 0x020facd8
+	thumb_func_start WifiDisconnectState_Update
+WifiDisconnectState_Update: @ 0x020facd8
 	push {r4, r5, r6, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1fc
@@ -3962,7 +3962,7 @@ ov02_func_020facd8: @ 0x020facd8
 	movs r1, #0xa
 	ldr r0, [r0]
 	adds r2, r5, #0
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 .Lov02_020fad74:
 	add sp, #0x1fc
 	add sp, #0x1fc
@@ -3981,8 +3981,8 @@ ov02_data_020fad8c: @ 0x020fad8c
 ov02_data_020fad90: @ 0x020fad90
 	.word ov02_data_02103b28
 
-	thumb_func_start ov02_func_020fad94
-ov02_func_020fad94: @ 0x020fad94
+	thumb_func_start WifiMainMenuState_Leave
+WifiMainMenuState_Leave: @ 0x020fad94
 	ldr r0, ov02_data_020fada0 @ =0x02104364
 	ldr r3, ov02_data_020fada4 @ =0x020f4db9
 	ldr r1, [r0]
@@ -3992,31 +3992,31 @@ ov02_func_020fad94: @ 0x020fad94
 ov02_data_020fada0: @ 0x020fada0
 	.word 0x02104364
 ov02_data_020fada4: @ 0x020fada4
-	.word ov02_func_020f4db8
+	.word WifiMenu_Clear
 ov02_data_020fada8: @ 0x020fada8
 	.word 0x00004924
 
-	thumb_func_start ov02_func_020fadac
-ov02_func_020fadac: @ 0x020fadac
+	thumb_func_start WifiMainMenuState_Enter
+WifiMainMenuState_Enter: @ 0x020fadac
 	push {r3, r4, lr}
 	sub sp, #4
 	adds r4, r0, #0
 	ldr r0, ov02_data_020fae80 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f44bc
+	bl WifiPage_GetOppositeTransition
 	adds r1, r0, #0
 	ldr r0, ov02_data_020fae80 @ =0x02104364
 	movs r2, #0
 	ldr r0, [r0]
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	ldr r0, ov02_data_020fae80 @ =0x02104364
 	movs r1, #4
 	ldr r0, [r0]
 	movs r2, #0
-	bl ov02_func_020f473c
+	bl WifiPage_ClearScreen
 	ldr r0, ov02_data_020fae80 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3ce4
+	bl FrontEndPage_CreateBackButton
 	movs r3, #0
 	mvns r3, r3
 	ldr r0, ov02_data_020fae80 @ =0x02104364
@@ -4027,7 +4027,7 @@ ov02_func_020fadac: @ 0x020fadac
 	adds r0, r1, r0
 	movs r1, #0xf6
 	lsls r1, r1, #4
-	bl ov02_func_020f4d04
+	bl WifiMenu_AddItem
 	movs r3, #0
 	mvns r3, r3
 	ldr r0, ov02_data_020fae80 @ =0x02104364
@@ -4037,7 +4037,7 @@ ov02_func_020fadac: @ 0x020fadac
 	ldr r2, ov02_data_020fae8c @ =0x000011b7
 	adds r0, r1, r0
 	ldr r1, ov02_data_020fae90 @ =0x00000f61
-	bl ov02_func_020f4d04
+	bl WifiMenu_AddItem
 	ldr r3, ov02_data_020fae94 @ =0x00000d5f
 	ldr r0, ov02_data_020fae80 @ =0x02104364
 	str r3, [sp]
@@ -4047,7 +4047,7 @@ ov02_func_020fadac: @ 0x020fadac
 	adds r0, r1, r0
 	ldr r1, ov02_data_020fae9c @ =0x00000f62
 	subs r3, #0xf
-	bl ov02_func_020f4d04
+	bl WifiMenu_AddItem
 	ldr r3, ov02_data_020fae94 @ =0x00000d5f
 	ldr r0, ov02_data_020fae80 @ =0x02104364
 	str r3, [sp]
@@ -4057,20 +4057,20 @@ ov02_func_020fadac: @ 0x020fadac
 	adds r0, r1, r0
 	ldr r1, ov02_data_020faea4 @ =0x00000f63
 	subs r3, #0xf
-	bl ov02_func_020f4d04
+	bl WifiMenu_AddItem
 	ldr r0, ov02_data_020fae80 @ =0x02104364
 	ldr r1, [r0]
 	ldr r0, ov02_data_020fae84 @ =0x00004924
 	adds r0, r1, r0
 	movs r1, #2
-	bl ov02_func_020f4e24
+	bl WifiMenu_GetItem
 	bl ov02_func_020f497c
 	ldr r0, ov02_data_020fae80 @ =0x02104364
 	ldr r1, [r0]
 	ldr r0, ov02_data_020fae84 @ =0x00004924
 	adds r0, r1, r0
 	movs r1, #3
-	bl ov02_func_020f4e24
+	bl WifiMenu_GetItem
 	bl ov02_func_020f497c
 	movs r0, #0
 	ldr r1, [r4, #8]
@@ -4085,7 +4085,7 @@ ov02_func_020fadac: @ 0x020fadac
 	ldr r0, ov02_data_020fae84 @ =0x00004924
 	adds r0, r1, r0
 	ldr r1, [r4, #8]
-	bl ov02_func_020f4e2c
+	bl WifiMenu_SetSelection
 	movs r0, #1
 	strb r0, [r4, #4]
 	movs r0, #0
@@ -4113,8 +4113,8 @@ ov02_data_020faea0: @ 0x020faea0
 ov02_data_020faea4: @ 0x020faea4
 	.word 0x00000f63
 
-	thumb_func_start ov02_func_020faea8
-ov02_func_020faea8: @ 0x020faea8
+	thumb_func_start WifiMainMenuState_Update
+WifiMainMenuState_Update: @ 0x020faea8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x1fc
 	sub sp, #0x1fc
@@ -4181,7 +4181,7 @@ ov02_func_020faea8: @ 0x020faea8
 	ldr r0, ov02_data_020fb0a0 @ =0x00004924
 	adds r0, r1, r0
 	movs r1, #3
-	bl ov02_func_020f4e24
+	bl WifiMenu_GetItem
 	bl ov02_func_020f493c
 	b .Lov02_020faf3e
 .Lov02_020faf2c:
@@ -4190,7 +4190,7 @@ ov02_func_020faea8: @ 0x020faea8
 	ldr r0, ov02_data_020fb0a0 @ =0x00004924
 	adds r0, r1, r0
 	movs r1, #3
-	bl ov02_func_020f4e24
+	bl WifiMenu_GetItem
 	bl ov02_func_020f497c
 .Lov02_020faf3e:
 	bl func_0200955c
@@ -4201,7 +4201,7 @@ ov02_func_020faea8: @ 0x020faea8
 	ldr r0, ov02_data_020fb0a0 @ =0x00004924
 	adds r0, r1, r0
 	movs r1, #2
-	bl ov02_func_020f4e24
+	bl WifiMenu_GetItem
 	bl ov02_func_020f493c
 	b .Lov02_020faf6c
 .Lov02_020faf5a:
@@ -4210,12 +4210,12 @@ ov02_func_020faea8: @ 0x020faea8
 	ldr r0, ov02_data_020fb0a0 @ =0x00004924
 	adds r0, r1, r0
 	movs r1, #2
-	bl ov02_func_020f4e24
+	bl WifiMenu_GetItem
 	bl ov02_func_020f497c
 .Lov02_020faf6c:
 	ldr r0, ov02_data_020fb094 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3d68
+	bl FrontEndPage_IsBackPressed
 	cmp r0, #0
 	beq .Lov02_020fafdc
 	movs r2, #1
@@ -4261,14 +4261,14 @@ ov02_func_020faea8: @ 0x020faea8
 	movs r1, #7
 	ldr r0, [r0]
 	adds r2, r4, #0
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	b .Lov02_020fb088
 .Lov02_020fafdc:
 	ldr r0, ov02_data_020fb094 @ =0x02104364
 	ldr r1, [r0]
 	ldr r0, ov02_data_020fb0a0 @ =0x00004924
 	adds r0, r1, r0
-	bl ov02_func_020f4e30
+	bl WifiMenu_TakeChosen
 	str r0, [r5, #8]
 	cmp r0, #3
 	bhi .Lov02_020fb088
@@ -4295,7 +4295,7 @@ ov02_func_020faea8: @ 0x020faea8
 	ldr r2, ov02_data_020fb0bc @ =0x021044a0
 	ldr r0, [r0]
 	movs r1, #7
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	b .Lov02_020fb088
 .Lov02_020fb024:
 	bl Sound_PlaySelect1
@@ -4310,7 +4310,7 @@ ov02_func_020faea8: @ 0x020faea8
 	ldr r2, ov02_data_020fb0c0 @ =0x021044e0
 	ldr r0, [r0]
 	movs r1, #7
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	b .Lov02_020fb088
 .Lov02_020fb046:
 	bl Sound_PlaySelect1
@@ -4325,7 +4325,7 @@ ov02_func_020faea8: @ 0x020faea8
 	movs r1, #3
 	ldr r0, [r0]
 	adds r2, r1, #0
-	bl ov02_func_020f43c0
+	bl WifiPage_GotoPage
 	b .Lov02_020fb088
 .Lov02_020fb068:
 	bl Sound_PlaySelect1
@@ -4340,7 +4340,7 @@ ov02_func_020faea8: @ 0x020faea8
 	ldr r2, ov02_data_020fb0c4 @ =0x02104610
 	ldr r0, [r0]
 	movs r1, #7
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 .Lov02_020fb088:
 	add sp, #0x1fc
 	add sp, #0x1fc
@@ -4375,8 +4375,8 @@ ov02_data_020fb0c0: @ 0x020fb0c0
 ov02_data_020fb0c4: @ 0x020fb0c4
 	.word 0x02104610
 
-	thumb_func_start ov02_func_020fb0c8
-ov02_func_020fb0c8: @ 0x020fb0c8
+	thumb_func_start WifiMatchSetupState_Leave
+WifiMatchSetupState_Leave: @ 0x020fb0c8
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	adds r0, #0x1c
@@ -4402,7 +4402,7 @@ ov02_func_020fb0c8: @ 0x020fb0c8
 	mvns r1, r1
 	movs r2, #1
 	movs r3, #0
-	bl ov02_func_020f3a0c
+	bl FrontEndPage_SetTouchCaption
 	movs r4, #0
 .Lov02_020fb10c:
 	lsls r0, r4, #2
@@ -4412,7 +4412,7 @@ ov02_func_020fb0c8: @ 0x020fb0c8
 	beq .Lov02_020fb128
 	beq .Lov02_020fb124
 	adds r0, r6, #0
-	bl ov02_func_020f4efc
+	bl MenuSpinner_Release
 	adds r0, r6, #0
 	bl operator_delete
 .Lov02_020fb124:
@@ -4426,34 +4426,34 @@ ov02_func_020fb0c8: @ 0x020fb0c8
 ov02_data_020fb130: @ 0x020fb130
 	.word 0x02104364
 
-	thumb_func_start ov02_func_020fb134
-ov02_func_020fb134: @ 0x020fb134
+	thumb_func_start WifiMatchSetupState_Enter
+WifiMatchSetupState_Enter: @ 0x020fb134
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x30
 	adds r5, r0, #0
 	ldr r0, ov02_data_020fb30c @ =0x02104364
 	adds r4, r1, #0
 	ldr r0, [r0]
-	bl ov02_func_020f44bc
+	bl WifiPage_GetOppositeTransition
 	adds r1, r0, #0
 	ldr r0, ov02_data_020fb30c @ =0x02104364
 	movs r2, #0
 	ldr r0, [r0]
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	ldr r0, ov02_data_020fb30c @ =0x02104364
 	movs r1, #0xc
 	ldr r0, [r0]
 	movs r2, #0
-	bl ov02_func_020f473c
+	bl WifiPage_ClearScreen
 	ldr r0, ov02_data_020fb30c @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3ce4
+	bl FrontEndPage_CreateBackButton
 	ldr r0, ov02_data_020fb30c @ =0x02104364
 	movs r2, #1
 	ldr r0, [r0]
 	ldr r1, ov02_data_020fb310 @ =0x00000f81
 	subs r3, r2, #7
-	bl ov02_func_020f3a0c
+	bl FrontEndPage_SetTouchCaption
 	movs r0, #9
 	lsls r0, r0, #0xe
 	str r0, [sp]
@@ -4502,7 +4502,7 @@ ov02_func_020fb134: @ 0x020fb134
 	movs r1, #0x7e
 	movs r2, #0xa
 	movs r3, #0x36
-	bl ov02_func_020f4e3c
+	bl MenuSpinner_Init
 .Lov02_020fb1e4:
 	str r0, [r5, #8]
 	movs r0, #0x18
@@ -4512,7 +4512,7 @@ ov02_func_020fb134: @ 0x020fb134
 	movs r1, #0
 	movs r2, #0x63
 	movs r3, #0xe2
-	bl ov02_func_020f4e3c
+	bl MenuSpinner_Init
 .Lov02_020fb1fa:
 	str r0, [r5, #0xc]
 	movs r0, #0
@@ -4521,7 +4521,7 @@ ov02_func_020fb134: @ 0x020fb134
 	adds r0, r5, r0
 	ldr r0, [r0, #8]
 	movs r1, #1
-	bl ov02_func_020f4ffc
+	bl MenuSpinner_SetEnabled
 	movs r0, #0
 	ldr r1, [r5, #0x10]
 	mvns r0, r0
@@ -4669,34 +4669,34 @@ ov02_data_020fb334: @ 0x020fb334
 ov02_data_020fb338: @ 0x020fb338
 	.word ov02_data_02101e50
 
-	thumb_func_start ov02_func_020fb33c
-ov02_func_020fb33c: @ 0x020fb33c
+	thumb_func_start WifiWorldwideSetupState_Enter
+WifiWorldwideSetupState_Enter: @ 0x020fb33c
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x30
 	adds r5, r0, #0
 	ldr r0, ov02_data_020fb514 @ =0x02104364
 	adds r4, r1, #0
 	ldr r0, [r0]
-	bl ov02_func_020f44bc
+	bl WifiPage_GetOppositeTransition
 	adds r1, r0, #0
 	ldr r0, ov02_data_020fb514 @ =0x02104364
 	movs r2, #0
 	ldr r0, [r0]
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	ldr r0, ov02_data_020fb514 @ =0x02104364
 	movs r1, #0xc
 	ldr r0, [r0]
 	movs r2, #0
-	bl ov02_func_020f473c
+	bl WifiPage_ClearScreen
 	ldr r0, ov02_data_020fb514 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3ce4
+	bl FrontEndPage_CreateBackButton
 	ldr r0, ov02_data_020fb514 @ =0x02104364
 	movs r2, #1
 	ldr r0, [r0]
 	ldr r1, ov02_data_020fb518 @ =0x00000f81
 	subs r3, r2, #7
-	bl ov02_func_020f3a0c
+	bl FrontEndPage_SetTouchCaption
 	movs r0, #9
 	lsls r0, r0, #0xe
 	str r0, [sp]
@@ -4745,7 +4745,7 @@ ov02_func_020fb33c: @ 0x020fb33c
 	movs r1, #0x7e
 	movs r2, #0xa
 	movs r3, #0x36
-	bl ov02_func_020f4e3c
+	bl MenuSpinner_Init
 .Lov02_020fb3ec:
 	str r0, [r5, #8]
 	movs r0, #0x18
@@ -4755,7 +4755,7 @@ ov02_func_020fb33c: @ 0x020fb33c
 	movs r1, #0
 	movs r2, #0x63
 	movs r3, #0xe2
-	bl ov02_func_020f4e3c
+	bl MenuSpinner_Init
 .Lov02_020fb402:
 	str r0, [r5, #0xc]
 	movs r0, #0
@@ -4764,7 +4764,7 @@ ov02_func_020fb33c: @ 0x020fb33c
 	adds r0, r5, r0
 	ldr r0, [r0, #8]
 	movs r1, #1
-	bl ov02_func_020f4ffc
+	bl MenuSpinner_SetEnabled
 	movs r0, #0
 	ldr r1, [r5, #0x10]
 	mvns r0, r0
@@ -4912,8 +4912,8 @@ ov02_data_020fb53c: @ 0x020fb53c
 ov02_data_020fb540: @ 0x020fb540
 	.word ov02_data_02101e50
 
-	thumb_func_start ov02_func_020fb544
-ov02_func_020fb544: @ 0x020fb544
+	thumb_func_start WifiWorldwideSetupState_Update
+WifiWorldwideSetupState_Update: @ 0x020fb544
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x58
 	adds r5, r0, #0
@@ -4935,7 +4935,7 @@ ov02_func_020fb544: @ 0x020fb544
 	lsls r0, r4, #2
 	adds r0, r5, r0
 	ldr r0, [r0, #8]
-	bl ov02_func_020f4f14
+	bl MenuSpinner_Update
 	adds3 r4, r4, 1
 	cmp r4, #2
 	blt .Lov02_020fb566
@@ -4953,7 +4953,7 @@ ov02_func_020fb544: @ 0x020fb544
 	lsls r0, r0, #2
 	adds r0, r5, r0
 	ldr r0, [r0, #8]
-	bl ov02_func_020f4ffc
+	bl MenuSpinner_SetEnabled
 	ldr r0, [r5, #0x34]
 	movs r1, #2
 	adds3 r0, r0, 1
@@ -4963,14 +4963,14 @@ ov02_func_020fb544: @ 0x020fb544
 	adds r0, r5, r0
 	ldr r0, [r0, #8]
 	movs r1, #1
-	bl ov02_func_020f4ffc
+	bl MenuSpinner_SetEnabled
 	bl Sound_PlayPress
 .Lov02_020fb5b2:
 	ldr r0, [r5, #8]
-	bl ov02_func_020f5048
+	bl MenuSpinner_TakeLeftPressed
 	adds r4, r0, #0
 	ldr r0, [r5, #8]
-	bl ov02_func_020f5054
+	bl MenuSpinner_TakeRightPressed
 	cmp r4, #0
 	bne .Lov02_020fb5ca
 	cmp r0, #0
@@ -5106,20 +5106,20 @@ ov02_func_020fb544: @ 0x020fb544
 	lsls r0, r0, #2
 	adds r0, r5, r0
 	ldr r0, [r0, #8]
-	bl ov02_func_020f4ffc
+	bl MenuSpinner_SetEnabled
 	movs r0, #0
 	str r0, [r5, #0x34]
 	lsls r0, r0, #2
 	adds r0, r5, r0
 	ldr r0, [r0, #8]
 	movs r1, #1
-	bl ov02_func_020f4ffc
+	bl MenuSpinner_SetEnabled
 .Lov02_020fb6ee:
 	ldr r0, [r5, #0xc]
-	bl ov02_func_020f5048
+	bl MenuSpinner_TakeLeftPressed
 	adds r4, r0, #0
 	ldr r0, [r5, #0xc]
-	bl ov02_func_020f5054
+	bl MenuSpinner_TakeRightPressed
 	cmp r4, #0
 	bne .Lov02_020fb706
 	cmp r0, #0
@@ -5345,17 +5345,17 @@ ov02_data_020fb89c: @ 0x020fb89c
 	lsls r0, r0, #2
 	adds r0, r5, r0
 	ldr r0, [r0, #8]
-	bl ov02_func_020f4ffc
+	bl MenuSpinner_SetEnabled
 	movs r1, #1
 	lsls r0, r1, #2
 	str r1, [r5, #0x34]
 	adds r0, r5, r0
 	ldr r0, [r0, #8]
-	bl ov02_func_020f4ffc
+	bl MenuSpinner_SetEnabled
 .Lov02_020fb8ce:
 	ldr r0, ov02_data_020fb96c @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3d68
+	bl FrontEndPage_IsBackPressed
 	cmp r0, #0
 	beq .Lov02_020fb8fa
 	bl Sound_PlayButton3
@@ -5370,7 +5370,7 @@ ov02_data_020fb89c: @ 0x020fb89c
 	ldr r2, [r5, #0x30]
 	ldr r0, [r0]
 	movs r1, #7
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 .Lov02_020fb8fa:
 	ldr r0, ov02_data_020fb96c @ =0x02104364
 	ldr r0, [r0]
@@ -5423,7 +5423,7 @@ ov02_data_020fb89c: @ 0x020fb89c
 	ldr r2, ov02_data_020fb97c @ =0x02104484
 	ldr r0, [r0]
 	movs r1, #7
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 .Lov02_020fb966:
 	add sp, #0x58
 	pop {r3, r4, r5, r6, r7, pc}
@@ -5439,8 +5439,8 @@ ov02_data_020fb978: @ 0x020fb978
 ov02_data_020fb97c: @ 0x020fb97c
 	.word 0x02104484
 
-	thumb_func_start ov02_func_020fb980
-ov02_func_020fb980: @ 0x020fb980
+	thumb_func_start WifiMatchmakingState_Leave
+WifiMatchmakingState_Leave: @ 0x020fb980
 	push {r3, lr}
 	ldr r0, ov02_data_020fb9dc @ =0x02104364
 	movs r1, #0
@@ -5448,7 +5448,7 @@ ov02_func_020fb980: @ 0x020fb980
 	mvns r1, r1
 	movs r2, #1
 	movs r3, #0
-	bl ov02_func_020f3a0c
+	bl FrontEndPage_SetTouchCaption
 	ldr r0, ov02_data_020fb9dc @ =0x02104364
 	ldr r0, [r0]
 	adds r0, #0x44
@@ -5465,7 +5465,7 @@ ov02_func_020fb980: @ 0x020fb980
 	mvns r1, r1
 	movs r2, #1
 	movs r3, #0
-	bl ov02_func_020f39a4
+	bl FrontEndPage_SetCaption
 	bl func_02009398
 	cmp r0, #0
 	bne .Lov02_020fb9ce
@@ -5489,34 +5489,34 @@ ov02_data_020fb9e0: @ 0x020fb9e0
 ov02_data_020fb9e4: @ 0x020fb9e4
 	.word 0x027e0bc0
 ov02_data_020fb9e8: @ 0x020fb9e8
-	.word ov02_func_020fbd30
+	.word WifiMatchmakingState_Callback1
 
-	thumb_func_start ov02_func_020fb9ec
-ov02_func_020fb9ec: @ 0x020fb9ec
+	thumb_func_start WifiMatchmakingState_Enter
+WifiMatchmakingState_Enter: @ 0x020fb9ec
 	push {r4, lr}
 	adds r4, r0, #0
 	ldr r0, ov02_data_020fba5c @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f44bc
+	bl WifiPage_GetOppositeTransition
 	adds r1, r0, #0
 	ldr r0, ov02_data_020fba5c @ =0x02104364
 	movs r2, #0
 	ldr r0, [r0]
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	ldr r0, ov02_data_020fba5c @ =0x02104364
 	movs r1, #6
 	ldr r0, [r0]
 	movs r2, #1
-	bl ov02_func_020f473c
+	bl WifiPage_ClearScreen
 	ldr r0, ov02_data_020fba5c @ =0x02104364
 	ldr r1, ov02_data_020fba60 @ =0x000007c7
 	ldr r0, [r0]
 	movs r2, #1
 	movs r3, #0
-	bl ov02_func_020f39a4
+	bl FrontEndPage_SetCaption
 	ldr r0, ov02_data_020fba5c @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3ce4
+	bl FrontEndPage_CreateBackButton
 	ldr r0, ov02_data_020fba5c @ =0x02104364
 	ldr r0, [r0]
 	adds r0, #0x44
@@ -5552,10 +5552,10 @@ ov02_data_020fba68: @ 0x020fba68
 ov02_data_020fba6c: @ 0x020fba6c
 	.word 0x027e0bc0
 ov02_data_020fba70: @ 0x020fba70
-	.word ov02_func_020fbd30
+	.word WifiMatchmakingState_Callback1
 
-	thumb_func_start ov02_func_020fba74
-ov02_func_020fba74: @ 0x020fba74
+	thumb_func_start WifiMatchmakingState_Update
+WifiMatchmakingState_Update: @ 0x020fba74
 	push {r4, r5, r6, lr}
 	sub sp, #0x20
 	adds r4, r0, #0
@@ -5742,7 +5742,7 @@ ov02_func_020fba74: @ 0x020fba74
 	bl func_020558c8
 	ldr r0, ov02_data_020fbcf0 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3d54
+	bl FrontEndPage_DestroyBackButton
 	bl func_02040da0
 	ldr r0, ov02_data_020fbcf0 @ =0x02104364
 	movs r2, #0
@@ -5776,12 +5776,12 @@ ov02_func_020fba74: @ 0x020fba74
 .Lov02_020fbc40:
 	ldr r0, ov02_data_020fbcf0 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3d54
+	bl FrontEndPage_DestroyBackButton
 	ldr r0, ov02_data_020fbcf0 @ =0x02104364
 	movs r1, #3
 	ldr r0, [r0]
 	movs r2, #0xa
-	bl ov02_func_020f43a4
+	bl WifiPage_GotoScene
 	b .Lov02_020fbc64
 .Lov02_020fbc56:
 	ldr r0, ov02_data_020fbcf0 @ =0x02104364
@@ -5796,7 +5796,7 @@ ov02_func_020fba74: @ 0x020fba74
 .Lov02_020fbc68:
 	ldr r0, ov02_data_020fbcf0 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3d68
+	bl FrontEndPage_IsBackPressed
 	cmp r0, #0
 	beq .Lov02_020fbcce
 	bl func_0200a124
@@ -5824,7 +5824,7 @@ ov02_func_020fba74: @ 0x020fba74
 	ldr r2, ov02_data_020fbd24 @ =0x021043f4
 	ldr r0, [r0]
 	movs r1, #7
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	bl Sound_PlayButton3
 	ldr r0, ov02_data_020fbd28 @ =0x027e0ba4
 	ldr r1, ov02_data_020fbd2c @ =0x0000012d
@@ -5888,8 +5888,8 @@ ov02_data_020fbd28: @ 0x020fbd28
 ov02_data_020fbd2c: @ 0x020fbd2c
 	.word 0x0000012d
 
-	thumb_func_start ov02_func_020fbd30
-ov02_func_020fbd30: @ 0x020fbd30
+	thumb_func_start WifiMatchmakingState_Callback1
+WifiMatchmakingState_Callback1: @ 0x020fbd30
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x20
 	adds r5, r1, #0
@@ -5970,8 +5970,8 @@ ov02_data_020fbdc8: @ 0x020fbdc8
 ov02_data_020fbdcc: @ 0x020fbdcc
 	.word 0x027e0b9c
 
-	thumb_func_start ov02_func_020fbdd0
-ov02_func_020fbdd0: @ 0x020fbdd0
+	thumb_func_start WifiFriendSetupState_Enter
+WifiFriendSetupState_Enter: @ 0x020fbdd0
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x30
 	adds r5, r0, #0
@@ -5987,26 +5987,26 @@ ov02_func_020fbdd0: @ 0x020fbdd0
 .Lov02_020fbde8:
 	ldr r0, ov02_data_020fbfb8 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f44bc
+	bl WifiPage_GetOppositeTransition
 	adds r1, r0, #0
 	ldr r0, ov02_data_020fbfb8 @ =0x02104364
 	movs r2, #0
 	ldr r0, [r0]
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	ldr r0, ov02_data_020fbfb8 @ =0x02104364
 	movs r1, #0xc
 	ldr r0, [r0]
 	movs r2, #0
-	bl ov02_func_020f473c
+	bl WifiPage_ClearScreen
 	ldr r0, ov02_data_020fbfb8 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3ce4
+	bl FrontEndPage_CreateBackButton
 	ldr r0, ov02_data_020fbfb8 @ =0x02104364
 	movs r2, #1
 	ldr r0, [r0]
 	ldr r1, ov02_data_020fbfbc @ =0x00000f81
 	subs r3, r2, #7
-	bl ov02_func_020f3a0c
+	bl FrontEndPage_SetTouchCaption
 	movs r0, #9
 	lsls r0, r0, #0xe
 	str r0, [sp]
@@ -6055,7 +6055,7 @@ ov02_func_020fbdd0: @ 0x020fbdd0
 	movs r1, #0x7e
 	movs r2, #0xa
 	movs r3, #0x36
-	bl ov02_func_020f4e3c
+	bl MenuSpinner_Init
 .Lov02_020fbe90:
 	str r0, [r5, #8]
 	movs r0, #0x18
@@ -6065,7 +6065,7 @@ ov02_func_020fbdd0: @ 0x020fbdd0
 	movs r1, #0
 	movs r2, #0x63
 	movs r3, #0xe2
-	bl ov02_func_020f4e3c
+	bl MenuSpinner_Init
 .Lov02_020fbea6:
 	str r0, [r5, #0xc]
 	movs r0, #0
@@ -6074,7 +6074,7 @@ ov02_func_020fbdd0: @ 0x020fbdd0
 	adds r0, r5, r0
 	ldr r0, [r0, #8]
 	movs r1, #1
-	bl ov02_func_020f4ffc
+	bl MenuSpinner_SetEnabled
 	movs r0, #0
 	ldr r1, [r5, #0x10]
 	mvns r0, r0
@@ -6222,8 +6222,8 @@ ov02_data_020fbfe0: @ 0x020fbfe0
 ov02_data_020fbfe4: @ 0x020fbfe4
 	.word ov02_data_02101e50
 
-	thumb_func_start ov02_func_020fbfe8
-ov02_func_020fbfe8: @ 0x020fbfe8
+	thumb_func_start WifiFriendSetupState_Update
+WifiFriendSetupState_Update: @ 0x020fbfe8
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x58
 	adds r5, r0, #0
@@ -6245,7 +6245,7 @@ ov02_func_020fbfe8: @ 0x020fbfe8
 	lsls r0, r4, #2
 	adds r0, r5, r0
 	ldr r0, [r0, #8]
-	bl ov02_func_020f4f14
+	bl MenuSpinner_Update
 	adds3 r4, r4, 1
 	cmp r4, #2
 	blt .Lov02_020fc00a
@@ -6263,7 +6263,7 @@ ov02_func_020fbfe8: @ 0x020fbfe8
 	lsls r0, r0, #2
 	adds r0, r5, r0
 	ldr r0, [r0, #8]
-	bl ov02_func_020f4ffc
+	bl MenuSpinner_SetEnabled
 	ldr r0, [r5, #0x34]
 	movs r1, #2
 	adds3 r0, r0, 1
@@ -6273,14 +6273,14 @@ ov02_func_020fbfe8: @ 0x020fbfe8
 	adds r0, r5, r0
 	ldr r0, [r0, #8]
 	movs r1, #1
-	bl ov02_func_020f4ffc
+	bl MenuSpinner_SetEnabled
 	bl Sound_PlayPress
 .Lov02_020fc056:
 	ldr r0, [r5, #8]
-	bl ov02_func_020f5048
+	bl MenuSpinner_TakeLeftPressed
 	adds r4, r0, #0
 	ldr r0, [r5, #8]
-	bl ov02_func_020f5054
+	bl MenuSpinner_TakeRightPressed
 	cmp r4, #0
 	bne .Lov02_020fc06e
 	cmp r0, #0
@@ -6416,20 +6416,20 @@ ov02_func_020fbfe8: @ 0x020fbfe8
 	lsls r0, r0, #2
 	adds r0, r5, r0
 	ldr r0, [r0, #8]
-	bl ov02_func_020f4ffc
+	bl MenuSpinner_SetEnabled
 	movs r0, #0
 	str r0, [r5, #0x34]
 	lsls r0, r0, #2
 	adds r0, r5, r0
 	ldr r0, [r0, #8]
 	movs r1, #1
-	bl ov02_func_020f4ffc
+	bl MenuSpinner_SetEnabled
 .Lov02_020fc192:
 	ldr r0, [r5, #0xc]
-	bl ov02_func_020f5048
+	bl MenuSpinner_TakeLeftPressed
 	adds r4, r0, #0
 	ldr r0, [r5, #0xc]
-	bl ov02_func_020f5054
+	bl MenuSpinner_TakeRightPressed
 	cmp r4, #0
 	bne .Lov02_020fc1aa
 	cmp r0, #0
@@ -6621,17 +6621,17 @@ ov02_func_020fbfe8: @ 0x020fbfe8
 	lsls r0, r0, #2
 	adds r0, r5, r0
 	ldr r0, [r0, #8]
-	bl ov02_func_020f4ffc
+	bl MenuSpinner_SetEnabled
 	movs r1, #1
 	lsls r0, r1, #2
 	str r1, [r5, #0x34]
 	adds r0, r5, r0
 	ldr r0, [r0, #8]
-	bl ov02_func_020f4ffc
+	bl MenuSpinner_SetEnabled
 .Lov02_020fc334:
 	ldr r0, ov02_data_020fc348 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3d68
+	bl FrontEndPage_IsBackPressed
 	cmp r0, #0
 	beq .Lov02_020fc38e
 	bl Sound_PlayButton3
@@ -6670,7 +6670,7 @@ ov02_data_020fc370: @ 0x020fc370
 	ldr r2, [r5, #0x30]
 	ldr r0, [r0]
 	movs r1, #7
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 .Lov02_020fc38e:
 	ldr r0, ov02_data_020fc400 @ =0x02104364
 	ldr r0, [r0]
@@ -6724,7 +6724,7 @@ ov02_data_020fc370: @ 0x020fc370
 	movs r1, #3
 	ldr r0, [r0]
 	movs r2, #2
-	bl ov02_func_020f43c0
+	bl WifiPage_GotoPage
 .Lov02_020fc3fc:
 	add sp, #0x58
 	pop {r3, r4, r5, r6, r7, pc}
@@ -6739,8 +6739,8 @@ ov02_data_020fc40c: @ 0x020fc40c
 ov02_data_020fc410: @ 0x020fc410
 	.word 0x021042b8
 
-	thumb_func_start ov02_func_020fc414
-ov02_func_020fc414: @ 0x020fc414
+	thumb_func_start WifiFriendMenuState_Leave
+WifiFriendMenuState_Leave: @ 0x020fc414
 	ldr r0, ov02_data_020fc420 @ =0x02104364
 	ldr r3, ov02_data_020fc424 @ =0x020f4db9
 	ldr r1, [r0]
@@ -6750,31 +6750,31 @@ ov02_func_020fc414: @ 0x020fc414
 ov02_data_020fc420: @ 0x020fc420
 	.word 0x02104364
 ov02_data_020fc424: @ 0x020fc424
-	.word ov02_func_020f4db8
+	.word WifiMenu_Clear
 ov02_data_020fc428: @ 0x020fc428
 	.word 0x00004924
 
-	thumb_func_start ov02_func_020fc42c
-ov02_func_020fc42c: @ 0x020fc42c
+	thumb_func_start WifiFriendMenuState_Enter
+WifiFriendMenuState_Enter: @ 0x020fc42c
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	ldr r0, ov02_data_020fc4cc @ =0x02104364
 	adds r4, r1, #0
 	ldr r0, [r0]
-	bl ov02_func_020f44bc
+	bl WifiPage_GetOppositeTransition
 	adds r1, r0, #0
 	ldr r0, ov02_data_020fc4cc @ =0x02104364
 	movs r2, #0
 	ldr r0, [r0]
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	ldr r0, ov02_data_020fc4cc @ =0x02104364
 	movs r1, #3
 	ldr r0, [r0]
 	movs r2, #0
-	bl ov02_func_020f473c
+	bl WifiPage_ClearScreen
 	ldr r0, ov02_data_020fc4cc @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3ce4
+	bl FrontEndPage_CreateBackButton
 	movs r3, #0
 	mvns r3, r3
 	ldr r0, ov02_data_020fc4cc @ =0x02104364
@@ -6784,7 +6784,7 @@ ov02_func_020fc42c: @ 0x020fc42c
 	ldr r2, ov02_data_020fc4d4 @ =0x00001126
 	adds r0, r1, r0
 	ldr r1, ov02_data_020fc4d8 @ =0x00000cbf
-	bl ov02_func_020f4d04
+	bl WifiMenu_AddItem
 	movs r3, #0
 	mvns r3, r3
 	ldr r0, ov02_data_020fc4cc @ =0x02104364
@@ -6795,7 +6795,7 @@ ov02_func_020fc42c: @ 0x020fc42c
 	adds r0, r1, r0
 	movs r1, #0x33
 	lsls r1, r1, #6
-	bl ov02_func_020f4d04
+	bl WifiMenu_AddItem
 	movs r3, #0
 	mvns r3, r3
 	ldr r0, ov02_data_020fc4cc @ =0x02104364
@@ -6805,7 +6805,7 @@ ov02_func_020fc42c: @ 0x020fc42c
 	ldr r2, ov02_data_020fc4e0 @ =0x000011b9
 	adds r0, r1, r0
 	ldr r1, ov02_data_020fc4e4 @ =0x00000f63
-	bl ov02_func_020f4d04
+	bl WifiMenu_AddItem
 	movs r0, #0
 	ldr r1, [r5, #8]
 	mvns r0, r0
@@ -6819,7 +6819,7 @@ ov02_func_020fc42c: @ 0x020fc42c
 	ldr r0, ov02_data_020fc4d0 @ =0x00004924
 	adds r0, r1, r0
 	ldr r1, [r5, #8]
-	bl ov02_func_020f4e2c
+	bl WifiMenu_SetSelection
 	movs r0, #1
 	strb r0, [r5, #4]
 	ldr r1, [r5, #0xc]
@@ -6845,8 +6845,8 @@ ov02_data_020fc4e0: @ 0x020fc4e0
 ov02_data_020fc4e4: @ 0x020fc4e4
 	.word 0x00000f63
 
-	thumb_func_start ov02_func_020fc4e8
-ov02_func_020fc4e8: @ 0x020fc4e8
+	thumb_func_start WifiFriendMenuState_Update
+WifiFriendMenuState_Update: @ 0x020fc4e8
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #4]
@@ -6857,7 +6857,7 @@ ov02_func_020fc4e8: @ 0x020fc4e8
 .Lov02_020fc4f6:
 	ldr r0, ov02_data_020fc5a8 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3d68
+	bl FrontEndPage_IsBackPressed
 	cmp r0, #0
 	beq .Lov02_020fc524
 	bl Sound_PlayButton3
@@ -6872,14 +6872,14 @@ ov02_func_020fc4e8: @ 0x020fc4e8
 	ldr r2, [r4, #0xc]
 	ldr r0, [r0]
 	movs r1, #7
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	pop {r4, pc}
 .Lov02_020fc524:
 	ldr r0, ov02_data_020fc5a8 @ =0x02104364
 	ldr r1, [r0]
 	ldr r0, ov02_data_020fc5ac @ =0x00004924
 	adds r0, r1, r0
-	bl ov02_func_020f4e30
+	bl WifiMenu_TakeChosen
 	str r0, [r4, #8]
 	cmp r0, #0
 	beq .Lov02_020fc540
@@ -6901,7 +6901,7 @@ ov02_func_020fc4e8: @ 0x020fc4e8
 	ldr r2, ov02_data_020fc5b0 @ =0x02104520
 	ldr r0, [r0]
 	movs r1, #7
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	pop {r4, pc}
 .Lov02_020fc562:
 	bl Sound_PlaySelect1
@@ -6916,7 +6916,7 @@ ov02_func_020fc4e8: @ 0x020fc4e8
 	ldr r2, ov02_data_020fc5b4 @ =0x0210457c
 	ldr r0, [r0]
 	movs r1, #7
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	pop {r4, pc}
 .Lov02_020fc584:
 	bl Sound_PlaySelect1
@@ -6931,7 +6931,7 @@ ov02_func_020fc4e8: @ 0x020fc4e8
 	ldr r2, ov02_data_020fc5b8 @ =0x02104610
 	ldr r0, [r0]
 	movs r1, #7
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	pop {r4, pc}
 	.byte 0xc0, 0x46
 ov02_data_020fc5a8: @ 0x020fc5a8
@@ -6945,8 +6945,8 @@ ov02_data_020fc5b4: @ 0x020fc5b4
 ov02_data_020fc5b8: @ 0x020fc5b8
 	.word 0x02104610
 
-	thumb_func_start ov02_func_020fc5bc
-ov02_func_020fc5bc: @ 0x020fc5bc
+	thumb_func_start WifiMyFriendCodeState_Leave
+WifiMyFriendCodeState_Leave: @ 0x020fc5bc
 	push {r3, r4, r5, lr}
 	adds r5, r0, #0
 	adds r0, #0xc
@@ -6963,8 +6963,8 @@ ov02_func_020fc5bc: @ 0x020fc5bc
 	pop {r3, r4, r5, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov02_func_020fc5dc
-ov02_func_020fc5dc: @ 0x020fc5dc
+	thumb_func_start WifiMyFriendCodeState_Enter
+WifiMyFriendCodeState_Enter: @ 0x020fc5dc
 	push {r3, r4, r5, r6, r7, lr}
 	sub sp, #0x10
 	adds r5, r0, #0
@@ -6998,26 +6998,26 @@ ov02_func_020fc5dc: @ 0x020fc5dc
 	movs r1, #9
 	ldr r0, [r0]
 	adds r2, r4, #0
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	movs r0, #1
 	b .Lov02_020fc6fa
 .Lov02_020fc62c:
 	ldr r0, ov02_data_020fc70c @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f44bc
+	bl WifiPage_GetOppositeTransition
 	adds r1, r0, #0
 	ldr r0, ov02_data_020fc70c @ =0x02104364
 	movs r2, #0
 	ldr r0, [r0]
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	ldr r0, ov02_data_020fc70c @ =0x02104364
 	movs r1, #0xb
 	ldr r0, [r0]
 	movs r2, #0
-	bl ov02_func_020f473c
+	bl WifiPage_ClearScreen
 	ldr r0, ov02_data_020fc70c @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3ce4
+	bl FrontEndPage_CreateBackButton
 	movs r0, #0x35
 	lsls r0, r0, #0xc
 	str r0, [sp]
@@ -7114,8 +7114,8 @@ ov02_data_020fc718: @ 0x020fc718
 ov02_data_020fc71c: @ 0x020fc71c
 	.word ov02_data_02101e90
 
-	thumb_func_start ov02_func_020fc720
-ov02_func_020fc720: @ 0x020fc720
+	thumb_func_start WifiMyFriendCodeState_Update
+WifiMyFriendCodeState_Update: @ 0x020fc720
 	push {r4, lr}
 	adds r4, r0, #0
 	ldrb r0, [r4, #4]
@@ -7133,7 +7133,7 @@ ov02_func_020fc720: @ 0x020fc720
 .Lov02_020fc73e:
 	ldr r0, ov02_data_020fc76c @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3d68
+	bl FrontEndPage_IsBackPressed
 	cmp r0, #0
 	beq .Lov02_020fc76a
 	bl Sound_PlayButton3
@@ -7141,7 +7141,7 @@ ov02_func_020fc720: @ 0x020fc720
 	ldr r2, [r4, #8]
 	ldr r0, [r0]
 	movs r1, #7
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	ldr r0, ov02_data_020fc76c @ =0x02104364
 	movs r1, #0
 	mvns r1, r1
@@ -7156,8 +7156,8 @@ ov02_data_020fc76c: @ 0x020fc76c
 ov02_data_020fc770: @ 0x020fc770
 	.word 0x000011b5
 
-	thumb_func_start ov02_func_020fc774
-ov02_func_020fc774: @ 0x020fc774
+	thumb_func_start WifiEnterFriendCodeState_Leave
+WifiEnterFriendCodeState_Leave: @ 0x020fc774
 	push {r4, r5, r6, lr}
 	adds r5, r0, #0
 	adds r6, r5, #0
@@ -7166,7 +7166,7 @@ ov02_func_020fc774: @ 0x020fc774
 .Lov02_020fc77e:
 	lsls r0, r4, #2
 	adds r0, r6, r0
-	bl ov02_func_020f50ec
+	bl MenuTextButton_Delete
 	adds3 r4, r4, 1
 	cmp r4, #0xa
 	blt .Lov02_020fc77e
@@ -7185,34 +7185,34 @@ ov02_func_020fc774: @ 0x020fc774
 	bl DeleteAndClear
 	adds r0, r5, #0
 	adds r0, #0x68
-	bl ov02_func_020f50ec
+	bl MenuTextButton_Delete
 	adds r5, #0x64
 	adds r0, r5, #0
-	bl ov02_func_020f50ec
+	bl MenuTextButton_Delete
 	pop {r4, r5, r6, pc}
 	.byte 0x00, 0x00
 
-	thumb_func_start ov02_func_020fc7bc
-ov02_func_020fc7bc: @ 0x020fc7bc
+	thumb_func_start WifiEnterFriendCodeState_Enter
+WifiEnterFriendCodeState_Enter: @ 0x020fc7bc
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, ov02_data_020fc890 @ =0x02104364
 	adds r7, r1, #0
 	ldr r0, [r0]
-	bl ov02_func_020f44bc
+	bl WifiPage_GetOppositeTransition
 	adds r1, r0, #0
 	ldr r0, ov02_data_020fc890 @ =0x02104364
 	movs r2, #0
 	ldr r0, [r0]
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	ldr r0, ov02_data_020fc890 @ =0x02104364
 	movs r1, #7
 	ldr r0, [r0]
 	movs r2, #0
-	bl ov02_func_020f473c
+	bl WifiPage_ClearScreen
 	ldr r0, ov02_data_020fc890 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3ce4
+	bl FrontEndPage_CreateBackButton
 	movs r4, #0
 .Lov02_020fc7ec:
 	movs r0, #0xc
@@ -7229,7 +7229,7 @@ ov02_func_020fc7bc: @ 0x020fc7bc
 	lsls r6, r4, #2
 	ldrb r1, [r1, r4]
 	adds r3, r3, r6
-	bl ov02_func_020f5060
+	bl MenuTextButton_Init
 .Lov02_020fc80e:
 	lsls r1, r4, #2
 	adds r1, r5, r1
@@ -7250,7 +7250,7 @@ ov02_func_020fc7bc: @ 0x020fc7bc
 	adds r0, r4, #0
 	movs r1, #0x96
 	movs r2, #0x84
-	bl ov02_func_020f5060
+	bl MenuTextButton_Init
 	adds r4, r0, #0
 .Lov02_020fc83e:
 	movs r0, #0xc
@@ -7267,13 +7267,13 @@ ov02_func_020fc7bc: @ 0x020fc7bc
 	adds r0, r4, #0
 	movs r1, #0x7e
 	movs r2, #0xa4
-	bl ov02_func_020f5060
+	bl MenuTextButton_Init
 	adds r4, r0, #0
 .Lov02_020fc864:
 	adds r0, r4, #0
 	movs r1, #0
 	str r4, [r5, #0x64]
-	bl ov02_func_020f513c
+	bl MenuTextButton_SetVisible
 	adds r0, r5, #0
 	movs r2, #0
 	adds r0, #0x6c
@@ -7307,8 +7307,8 @@ ov02_data_020fc8a4: @ 0x020fc8a4
 ov02_data_020fc8a8: @ 0x020fc8a8
 	.word 0x00000f6c
 
-	thumb_func_start ov02_func_020fc8ac
-ov02_func_020fc8ac: @ 0x020fc8ac
+	thumb_func_start WifiEnterFriendCodeState_Update
+WifiEnterFriendCodeState_Update: @ 0x020fc8ac
 	push {r4, r5, r6, r7, lr}
 	sub sp, #0x2c
 	adds r5, r0, #0
@@ -7574,7 +7574,7 @@ ov02_func_020fc8ac: @ 0x020fc8ac
 	lsls r7, r4, #2
 	adds r0, r5, r7
 	ldr r0, [r0, #0x3c]
-	bl ov02_func_020f5110
+	bl MenuTextButton_Update
 	cmp r0, #0
 	bne .Lov02_020fcace
 	adds r0, r5, #0
@@ -7604,7 +7604,7 @@ ov02_func_020fc8ac: @ 0x020fc8ac
 	bne .Lov02_020fcafe
 	ldr r0, [r5, #0x64]
 	movs r1, #1
-	bl ov02_func_020f513c
+	bl MenuTextButton_SetVisible
 	b .Lov02_020fcafe
 .Lov02_020fcaf8:
 	adds3 r4, r4, 1
@@ -7615,7 +7615,7 @@ ov02_func_020fc8ac: @ 0x020fc8ac
 	cmp r6, #0xc
 	bne .Lov02_020fcb20
 	ldr r0, [r5, #0x64]
-	bl ov02_func_020f5110
+	bl MenuTextButton_Update
 	cmp r0, #0
 	bne .Lov02_020fcb22
 	adds r0, r5, #0
@@ -7704,7 +7704,7 @@ ov02_func_020fc8ac: @ 0x020fc8ac
 	ldr r0, ov02_data_020fcbd4 @ =0x02104364
 	movs r1, #7
 	ldr r0, [r0]
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 	bl Sound_PlaySelect1
 	b .Lov02_020fcc52
 .Lov02_020fcbc2:
@@ -7778,10 +7778,10 @@ ov02_data_020fcc20: @ 0x020fcc20
 	adds r0, #0x6c
 	strh r1, [r0]
 	ldr r0, [r5, #0x64]
-	bl ov02_func_020f513c
+	bl MenuTextButton_SetVisible
 .Lov02_020fcc52:
 	ldr r0, [r5, #0x68]
-	bl ov02_func_020f5110
+	bl MenuTextButton_Update
 	cmp r0, #0
 	bne .Lov02_020fcc70
 	adds r0, r5, #0
@@ -7802,7 +7802,7 @@ ov02_data_020fcc20: @ 0x020fcc20
 	bl Sound_PlayPress
 	ldr r0, [r5, #0x64]
 	movs r1, #0
-	bl ov02_func_020f513c
+	bl MenuTextButton_SetVisible
 	cmp r6, #0
 	beq .Lov02_020fcc9c
 	adds r0, r5, #0
@@ -7817,7 +7817,7 @@ ov02_data_020fcc20: @ 0x020fcc20
 .Lov02_020fcc9c:
 	ldr r0, ov02_data_020fcd50 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3d68
+	bl FrontEndPage_IsBackPressed
 	cmp r0, #0
 	beq .Lov02_020fccc8
 	bl Sound_PlayButton3
@@ -7832,7 +7832,7 @@ ov02_data_020fcc20: @ 0x020fcc20
 	ldr r2, [r5, #8]
 	ldr r0, [r0]
 	movs r1, #7
-	bl FrontEndPage_SetTransition
+	bl WifiPage_GotoState
 .Lov02_020fccc8:
 	adds r0, r5, #0
 	adds r0, #0x6c
@@ -7910,8 +7910,8 @@ ov02_data_020fcd5c: @ 0x020fcd5c
 ov02_data_020fcd60: @ 0x020fcd60
 	.word ov02_data_02101e90
 
-	thumb_func_start ov02_func_020fcd64
-ov02_func_020fcd64: @ 0x020fcd64
+	thumb_func_start WifiNameEntryState_Enter
+WifiNameEntryState_Enter: @ 0x020fcd64
 	push {r4, lr}
 	sub sp, #8
 	adds r4, r0, #0
@@ -7919,10 +7919,10 @@ ov02_func_020fcd64: @ 0x020fcd64
 	movs r1, #8
 	ldr r0, [r0]
 	movs r2, #0
-	bl ov02_func_020f473c
+	bl WifiPage_ClearScreen
 	ldr r0, ov02_data_020fcdb8 @ =0x02104364
 	ldr r0, [r0]
-	bl ov02_func_020f3ce4
+	bl FrontEndPage_CreateBackButton
 	movs r3, #0
 	str r3, [sp]
 	ldr r0, ov02_data_020fcdbc @ =0x027e0ba4
@@ -7959,8 +7959,8 @@ ov02_data_020fcdc0: @ 0x020fcdc0
 ov02_data_020fcdc4: @ 0x020fcdc4
 	.word ov02_data_02103e20
 
-	thumb_func_start ov02_func_020fcdc8
-ov02_func_020fcdc8: @ 0x020fcdc8
+	thumb_func_start WifiNameEntryState_Update
+WifiNameEntryState_Update: @ 0x020fcdc8
 	push {r3, r4, r5, r6, r7, lr}
 	adds r5, r0, #0
 	ldr r0, [r5, #0xc]

@@ -10,5 +10,4 @@
 	.include "asm/usa/ov01/text_020ea23c.s"
 	.include "asm/usa/ov01/text_020ee2c4.s"
 	.include "asm/usa/ov01/text_020f236c.s"
-	.include "asm/usa/ov01/text_020f65a4.s"
 

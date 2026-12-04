@@ -2867,3 +2867,134 @@
 0x0201a590 ModelProp_Update  # vtable +0x08
 0x0201a614 ModelProp_Draw  # vtable +0x00
 0x0201a688 ModelProp_Vfunc04
+# vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
+0x0202e65c Mine_Update
+0x0202e794 Mine_Dtor
+0x0202e7a8 Mine_DeletingDtor
+0x0202f460 OilSlick_Update
+0x0202f614 OilSlickB_Update
+0x0202f704 OilSlick_Dtor
+0x0202f718 OilSlick_DeletingDtor
+0x0202f734 OilSlickB_Dtor
+0x0202f748 OilSlickB_DeletingDtor
+0x02032d08 Obj14A_Dtor
+0x02032d38 Obj14A_DeletingDtor
+0x02032d80 Obj14A_Update
+0x02033c54 MineB_Update
+0x02033f60 MineB_Dtor
+0x02033f74 MineB_DeletingDtor
+# vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
+0x020203c0 Obj042_Update
+0x0202e65c Mine_Update
+0x0202e794 Mine_Dtor
+0x0202e7a8 Mine_DeletingDtor
+0x0202f460 OilSlick_Update
+0x0202f614 OilSlickB_Update
+0x0202f704 OilSlick_Dtor
+0x0202f718 OilSlick_DeletingDtor
+0x0202f734 OilSlickB_Dtor
+0x0202f748 OilSlickB_DeletingDtor
+0x02032d08 Obj14A_Dtor
+0x02032d38 Obj14A_DeletingDtor
+0x02032d80 Obj14A_Update
+0x02033c54 MineB_Update
+0x02033f60 MineB_Dtor
+0x02033f74 MineB_DeletingDtor
+0x0203de5c Obj088_Init
+0x0203dfc8 Obj088_Update
+0x0203dfcc Obj088_Dtor
+0x0203dffc Obj088_DeletingDtor
+# vtable slots (tools/vtnames.py): Init / Update / Dtor / DeletingDtor of the class
+0x020225f8 Obj113_Init
+0x02022adc Obj11A_Init
+0x02023e70 Obj044_Dtor
+0x02023e98 Obj044_DeletingDtor
+0x02023ec4 Obj044_Init
+0x02023f10 Obj044_Update
+0x02025308 Obj11E_Init
+0x02026bc8 Obj115_Init
+0x02026c70 Obj115_Update
+0x02027074 Obj115_Dtor
+0x02027080 Obj115_DeletingDtor
+0x02028818 BubbleTrap_Update
+0x02028da8 BubbleTrap_Dtor
+0x02028dbc BubbleTrap_DeletingDtor
+0x020587bc Minimap_Ctor  # race map on the sub screen: marker sprites and two marker lists (+0xA0 objects, +0xAC racers)
+0x0205889c Minimap_Dtor
+0x020588d8 Minimap_FindMarker  # (map, object, list, type-5 only)
+0x02058914 Minimap_ApplyOffset  # adds the current layer's offset (+0xD8/+0xDC) to *x, *y
+0x02058a14 Minimap_WorldToMap
+0x02058ae8 Minimap_WrapCoord
+0x02058b34 Minimap_WrapX
+0x02058b4c Minimap_WrapY
+0x02058b64 Minimap_Update
+0x02058c1c Minimap_UpdateScroll
+0x02058dd0 Minimap_PlaceMarker
+0x02058f40 Minimap_CreateMarkerSprite
+0x0205903c Minimap_InitBackground
+0x02059078 Minimap_DestroyBackground
+0x02059090 Minimap_Calibrate  # world-to-map rotation and scale from two reference points
+0x02059250 Minimap_Load  # background image, reference placements, calibration
+0x02059318 Minimap_LoadDefault
+0x02059330 Minimap_OnVBlank  # pending background reload, scroll registers
+0x02059368 Minimap_SetOffset
+0x02059388 Minimap_GetOffset
+0x020593ac Minimap_AddObjectMarker
+0x02059468 Minimap_AddRacerMarker
+0x020594d8 Minimap_RemoveObjectMarker
+0x02059524 Minimap_RemoveRacerMarker
+0x0205955c Minimap_DeleteMarkers
+0x0205969c Minimap_Reset
+0x0205972c MinimapMarker_New
+0x0205977c MinimapMarker_Delete
+0x020597a0 Minimap_SweepMarkers  # removes the sprite of every object marker not touched this frame
+0x020597cc Minimap_RemoveSprites
+0x02059854 Minimap_SetFlag178
+0x0205985c Minimap_AddObject  # global map (0x020D2EE4); used by item and scenery Init functions
+0x020598a0 Minimap_AddRacer
+0x020598d4 Minimap_AddObjectType5
+0x02059908 Minimap_RemoveObject
+0x02059928 Minimap_RemoveRacer
+0x02059944 Minimap_RemoveObjectType5
+0x02059964 Minimap_Get
+0x02059970 Minimap_ResetCurrent
+0x020599c0 MinimapList_Append
+0x02059a80 MinimapList_Remove
+0x0200100c MpMenuPage_Start  # page type 1 of the multiplayer menu (vtable in ov02)
+0x020010bc MpMenuPage_Update
+0x02001084 MpMenuPage_Shutdown
+0x020010b0 MpMenuPage_SetupDisplay
+0x02001600 MpHostPage_Start  # page type 2
+0x020017a4 MpHostPage_Update
+0x02001720 MpHostPage_Shutdown
+0x02001798 MpHostPage_SetupDisplay
+# thunks and address-taken handlers (tools/classnames.py)
+0x02001f64 MpHostPage_Callback1
+0x02002004 MpHostPage_Callback2
+0x0200b0c0 WifiSession_Callback1
+0x0200c2cc NetSession_Callback1
+0x0200d674 LinkManager_Callback1
+0x0200d724 LinkManager_Callback2
+0x0200d7d4 LinkManager_Callback3
+0x0200d800 LinkManager_Callback4
+0x0200d870 LinkManager_Callback5
+0x0200e968 PlacementList_Callback1
+0x0200ed04 thunk_ModelObject_Draw
+0x02021c3c thunk_Obj093_Update
+0x02028df8 thunk_BubbleTrap_Update
+0x0202b92c thunk_Obj068_Update
+0x0202bf3c thunk_Obj094_Update
+0x0202e7c4 thunk_Mine_Update
+0x0202f780 thunk_OilSlick_Draw_2
+0x0202f79c thunk_OilSlick_Update
+0x0202f7f0 thunk_OilSlickB_Update
+0x020304f0 thunk_Obj0A1_Draw_2
+0x0203050c thunk_Obj0A1_Update
+0x02030528 thunk_Obj0A1_Init
+0x02033fac thunk_MineB_Draw_2
+0x02033fc8 thunk_MineB_Update
+0x02047cfc RootScene_Callback1
+0x02047d18 RootScene_Callback2
+0x02047d2c RootScene_Callback3
+0x02047d58 RootScene_Callback4
+0x02047d7c RootScene_Callback5

@@ -34,6 +34,7 @@ def parse(ver):
         mod = f.split("/")[2]
         cur = None
         run, start = [], None
+        addr = None                       # location counter, known from the last label on
         for ln in open(f).read().split("\n") + [""]:
             m = re.match(r"\s+(arm|thumb|non_word_aligned_thumb)_func_start (\w+)", ln)
             if m:
@@ -46,20 +47,31 @@ def parse(ver):
             w = re.match(r"\s+\.word (.*)$", ln)
             if w:
                 vals = [v.strip() for v in w.group(1).split(",")]
-                if not run and start is None:
-                    start = pending
+                if not run:
+                    start = addr
                 run += vals
+                if addr is not None:
+                    addr += 4 * len(vals)
                 continue
             if lab:
-                pending = int(lab.group(1), 16)
-                if run:
-                    continue   # a label inside a run of words
-                start = None
-                continue
+                addr = int(lab.group(1), 16)
+                if run and start is None:  # the run began without a label (e.g. after padding)
+                    start = addr - 4 * len(run)
+                continue                   # a label does not end a run of words
             if run:
                 runs.append((start, run))
             run, start = [], None
-            pending = None
+            d = re.match(r"\s+\.(asciz|ascii|byte|short|hword) (.*)$", ln)
+            if d and addr is not None:
+                if d.group(1) in ("asciz", "ascii"):
+                    body = d.group(2).strip()[1:-1]
+                    n = len(re.sub(r"\\(x[0-9a-fA-F]{2}|[0-7]{1,3}|.)", "?", body))
+                    addr += n + (d.group(1) == "asciz")
+                else:
+                    n = len(d.group(2).split("@")[0].split(","))
+                    addr += n * (1 if d.group(1) == "byte" else 2)
+            elif ln.strip() and not ln.strip().startswith(("@", ".")):
+                addr = None                # an instruction: wait for the next label
     return runs, refs, funcs
 
 
@@ -80,7 +92,7 @@ def main():
     for start, r in runs:
         for i in range(len(r) - 7):
             if r[i + 4] == b4 and r[i + 6] == b6:
-                vts.append(((start or 0) + 4 * i, r[i:i + 8]))
+                vts.append(((start + 4 * i) if start is not None else None, r[i:i + 8]))
     use = collections.Counter(w for _, v in vts for w in v[:4])
     taken = set(funcs)
     new = {}

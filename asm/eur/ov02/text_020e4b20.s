@@ -8137,7 +8137,7 @@ ov02_data_020e8b48: @ 0x020e8b48
 ov02_data_020e8b4c: @ 0x020e8b4c
 	.word 0x020d3570
 ov02_data_020e8b50: @ 0x020e8b50
-	.word 0x02102f2c
+	.word ov02_data_02102f2c
 ov02_data_020e8b54: @ 0x020e8b54
 	.word 0x020d352a
 ov02_data_020e8b58: @ 0x020e8b58
@@ -8316,7 +8316,7 @@ ov02_data_020e8cc4: @ 0x020e8cc4
 ov02_data_020e8cc8: @ 0x020e8cc8
 	.word 0x00000666
 ov02_data_020e8ccc: @ 0x020e8ccc
-	.word 0x02102f30
+	.word ov02_data_02102f30
 ov02_data_020e8cd0: @ 0x020e8cd0
 	.word 0x027e0b74
 ov02_data_020e8cd4: @ 0x020e8cd4

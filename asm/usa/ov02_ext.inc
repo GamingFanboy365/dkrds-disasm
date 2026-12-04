@@ -47,12 +47,14 @@
 	.type SceneBase_OnHBlank, %function
 	.set OS_EnableInterrupts, 0x01fffa54
 	.type OS_EnableInterrupts, %function
-	.thumb_set func_0200100c, 0x0200100d
-	.thumb_set func_02001084, 0x02001085
-	.thumb_set func_020010bc, 0x020010bd
-	.thumb_set func_02001600, 0x02001601
-	.thumb_set func_02001720, 0x02001721
-	.thumb_set func_020017a4, 0x020017a5
+	.thumb_set MpMenuPage_Start, 0x0200100d
+	.thumb_set MpMenuPage_Shutdown, 0x02001085
+	.thumb_set MpMenuPage_SetupDisplay, 0x020010b1
+	.thumb_set MpMenuPage_Update, 0x020010bd
+	.thumb_set MpHostPage_Start, 0x02001601
+	.thumb_set MpHostPage_Shutdown, 0x02001721
+	.thumb_set MpHostPage_SetupDisplay, 0x02001799
+	.thumb_set MpHostPage_Update, 0x020017a5
 	.thumb_set func_02003140, 0x02003141
 	.thumb_set func_0200326c, 0x0200326d
 	.thumb_set func_0200365c, 0x0200365d
